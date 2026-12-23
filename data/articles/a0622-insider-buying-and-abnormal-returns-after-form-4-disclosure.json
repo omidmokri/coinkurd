@@ -490,6 +490,94 @@
      "جیاوازی گەڕانەوەی ڕاستەقینە لەگەڵ گەڕانەوەی چاوەڕوانکراو بەپێی مۆدێلی پێوەر."
     ]
    ]
+  },
+  "en": {
+   "title": "Insider Buying and Abnormal Return After Form 4 Disclosure",
+   "dek": "Learn how much abnormal return corporate insider buying generates after Form 4 disclosure in authoritative research, why buying is more informative than selling, and how to separate \"routine\" trades from \"opportunistic\" trades.",
+   "sections": [
+    {
+     "h": "Context: Insider buy-to-sell ratio at its highest level since May 2025",
+     "t": [
+      "Based on data from The Washington Service, the insider buy-to-sell ratio reached 0.56 in November, the highest level since May 2025; one trading day before the end of the month, insider purchases had been recorded in 585 companies. However, this same ratio means that sellers still outnumbered buyers by almost two to one.",
+      "The examples were also striking: a Robinhood board member bought 240,500 shares on November 25 at a price of approximately 62.35 USD, and Peter Thiel at Palantir also purchased 850,100 shares with a weighted average price ranging from 142.91 to 144.61 USD.",
+      "Simultaneously, the S&P 500 rose 3.33 percent in the week ending December 19 and closed at 7349.16 points on December 21, while the small-cap Russell 2000 index grew by 2.87 percent in a week. The question is whether insider buying contains information beyond this general market movement."
+     ]
+    },
+    {
+     "h": "Concept: Form 4, Code P, and Abnormal Return",
+     "t": [
+      "From the perspective of the U.S. Securities and Exchange Commission (SEC), executive officers, board members, and holders of more than 10 percent of any class of a company's securities are considered \"insiders\". Form 4 must be filed within two business days following the transaction date, and Code P indicates an open-market or private purchase, while Code S indicates a sale.",
+      "Abnormal Return is the difference between the actual return of a stock and its expected return based on a benchmark model, such as market return or factor models. If insider buying contains private information, a positive abnormal return should be observed following public disclosure.",
+      "The asymmetry between buying and selling has a clear rationale: a manager may sell stock for non-information reasons, such as liquidity needs, diversification, or taxes, but buying with personal money has fewer non-information motives.",
+      "Due to the two-business-day deadline, part of the price reaction may occur before public disclosure; therefore, the external investor only has access to the return after the form filing date, not after the transaction date."
+     ]
+    },
+    {
+     "h": "Research Evidence: Buying is Informative, Selling Less So",
+     "t": [
+      "Lakonishok and Lee (2001, Review of Financial Studies) examined all NYSE, AMEX, and Nasdaq companies during the 1975 to 1995 period. Result: Little price movement is seen at the time of insider trades and reporting, insiders overall exhibit contrarian behavior, return predictability power is mainly in smaller companies, and the informativeness of insider activity comes from buying, whereas selling has no predictive power.",
+      "Jeng, Metrick, and Zeckhauser (1999, NBER) showed that the insider purchase portfolio yielded an abnormal return of about 40 basis points per month, with approximately one-sixth of it realized in the first five days following the transaction.",
+      "Cohen, Malloy, and Pomorski (2012, Journal of Finance) separated \"routine\" trades, which make up more than half of all insider transactions. The abnormal return of routine trades was virtually zero, but the strategy based on opportunistic trades yielded an abnormal return of 82 basis points per month with market-value weighting, and these trades also predicted future company news and events.",
+      "Other evidence shows that insider selling also has meaning in a specific context: \"lowering\" analysts' forecasts to a beatable level is more prominent when the company or insiders are net sellers of the stock following an earnings announcement."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Refining the Insider Buying Signal",
+     "t": [
+      "Consider Code P only; stock grants, option exercises, and transfers are not purchases with personal money.",
+      "Exclude routine trades: a manager who trades in the same month every year conveys little information. Purchases under pre-arranged plans (such as Rule 10b5-1) are also conceptually closer to routine trades.",
+      "Account for company size; a large portion of the predictive power is concentrated in smaller companies, where transaction costs and liquidity are also more serious constraints.",
+      "Use the form filing date as the starting point of measurement rather than the transaction date; otherwise, the achievable return is overestimated.",
+      "The market-wide buy-to-sell ratio is a market-level signal and is not identical to the stock-level signal; Lakonishok and Lee's research examined these two separately."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: From the 0.56 Ratio to Monthly Abnormal Return",
+     "t": [
+      "Step 1: A ratio of 0.56 means that for every buyer, there were about 1.79 sellers; the exact \"almost two to one\" reported.",
+      "Step 2, dollar size of purchases: Robinhood's purchase was approximately 15.00 million USD, and Palantir's purchase was between approximately 121.49 and 122.93 million USD.",
+      "Step 3, simplified abnormal return: 82 basis points per month, without compounding, amounts to about 9.84 percent over 12 months; for 40 basis points, this figure is 4.80 percent. On a hypothetical 10,000 USD portfolio, 82 basis points means about 82 USD per month before transaction costs.",
+      "Step 4, disclosure lag effect: If one-sixth of the 40-basis-point monthly return occurs in the first five days, it is about 6.67 basis points in that same window; part of it may be lost in the two business days prior to Form 4 filing.",
+      "Step 5, market context: The difference between the weekly return of the S&P 500 at 5.22 percent and the Russell 2000 at 2.87 percent is 2.35 percentage points; when small caps lag, abnormal return measurement must be performed against a size-matched benchmark so that general index movement is not attributed to the signal."
+     ]
+    },
+    {
+     "h": "Execution Risk and Pitfalls to Avoid",
+     "t": [
+      "Research figures are based on data from past decades; with the proliferation of free Form 4 databases and algorithmic trader competition, part of this return may have diminished.",
+      "Abnormal returns are reported before transaction costs, bid-ask spreads, and taxes; in small companies, which have the highest predictive power, these costs are higher.",
+      "A large and noisy purchase is not necessarily informative; a purchase under a pre-arranged plan or a symbolic purchase after a sharp price drop may be communicative rather than informative.",
+      "The average return of a diversified portfolio of purchases is not the same as the result of a single stock, and the dispersion of single-stock results is very large. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "You have checked the transaction code and counted only purchases with Code P.",
+    "You have reviewed the transaction history of that same manager to identify routine patterns.",
+    "You have recorded the gap between the transaction date and the Form 4 filing date.",
+    "You have measured the return against a size-matched and industry-matched benchmark.",
+    "You have factored transaction costs and stock liquidity into the calculation."
+   ],
+   "mistakes": [
+    "Equating the informativeness of insider buying and selling, while evidence predominantly supports buying.",
+    "Measuring returns from the transaction date instead of the public disclosure date.",
+    "Counting routine or scheduled trades as an informational signal.",
+    "Extrapolating the average of research portfolios to a single stock."
+   ],
+   "terms": [
+    [
+     "Form 4",
+     "The SEC disclosure form for changes in insider ownership, which must be filed within two business days following the transaction."
+    ],
+    [
+     "Opportunistic vs Routine Trades",
+     "Disaggregating insider trades based on past timing patterns; routine trades have virtually zero abnormal returns."
+    ],
+    [
+     "Abnormal Return",
+     "The difference between actual return and expected return based on a benchmark model."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1670,6 +1758,11 @@
    "by": "gemini",
    "from": "fa",
    "at": "2026-12-23T20:51:16+00:00"
+  },
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:03:04+00:00"
   }
  }
 }

@@ -417,6 +417,188 @@
      "حرکت مورد انتظار قیمت در رویداد که از قیمت اختیار معامله استخراج می‌شود."
     ]
    ]
+  },
+  "en": {
+   "title": "Trading strategies based on the post-earnings announcement anomaly",
+   "dek": "A theoretical and practical guide to designing strategies based on post-earnings announcement anomalies: learn how to assess the quality of a surprise signal by considering the alignment of earnings and revenue, forward guidance, and transaction costs, and why the paper returns of these anomalies diminish after accounting for costs and the publication of research.",
+   "sections": [
+    {
+     "h": "Context: An earnings season where a \"positive surprise\" led to a price decline",
+     "t": [
+      "December earnings reports showed that the sign of the surprise and the sign of the price reaction are not necessarily the same. Lululemon's third-quarter earnings per share were $1.74 against an estimate of $1.00, but the stock fell more than 7% in pre-market trading; the company projected fiscal year 2026 revenue between $10.26 and $10.36 billion, which was lower than analysts' expectation of $10.46 billion.",
+      "Birkenstock reported revenue of 610 million euros (above the 608.7 million consensus) and adjusted earnings of 0.51 euros (above the 0.47 estimate), but its stock fell 21.7% by midday. In contrast, Nike's quarterly revenue fell 11% to $11.02 billion, about $100 million less than the consensus, and the stock fell 2.7% in pre-market trading.",
+      "At the market level, according to data recorded on the site, the S&P 500 closed at 7349.16 and the Nasdaq 100 at 27897.92 on December 21, and the one-week return of the Nasdaq 100 was 7.5%; an environment in which the reaction to corporate news is intertwined with the movement of the entire market."
+     ]
+    },
+    {
+     "h": "Concept: Three families of strategies surrounding earnings announcements",
+     "t": [
+      "Post-Earnings-Announcement Drift (PEAD) is the tendency of a stock's cumulative abnormal return to move in the direction of the earnings surprise. The surprise is usually measured by SUE: the difference between actual and expected earnings divided by the standard deviation. According to Wikipedia, about 25 to 30 percent of the drift occurs in the three-day windows around earnings announcements, and the drift continues for at least 60 days.",
+      "Three families of strategies are built on this phenomenon and related phenomena: (a) the drift strategy, which holds stocks with positive surprises against stocks with negative surprises after the announcement; (b) the pre-announcement strategy, which trades event uncertainty with options; (c) signal quality filters, which discard noisy surprises.",
+      "The main question in all three is signal quality: from which estimate is the surprise measured, have non-recurring items inflated it, and is the company's forward guidance in the opposite direction? Soffer, Thiagarajan, and Walther (2000) showed that managers who have bad news release almost all of it in the pre-announcement, and the way information is presented affects the market reaction.",
+      "“The beginner asks whether this trade will win; the seasoned trader asks what will be left if this same trade is repeated a hundred times.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Effect size, amplifiers, and costs",
+     "t": [
+      "Livnat and Mendenhall (2006) showed that the drift is significantly larger when the surprise is defined by analyst forecasts and actual I/B/E/S earnings than when defined based on a time-series model with Compustat data. Thus, the definition of the signal itself is part of the strategy.",
+      "Jegadeesh and Livnat showed that the drift is stronger when the revenue surprise is in the same direction as the earnings surprise: the average quarterly return of the hedge portfolio was about 1.94% for the earnings-based portfolio and 2.21% for the earnings and sales portfolio; and in the analyst forecast sample, 2.20% versus 3.62%.",
+      "Chordia et al. (2009) found that the drift occurs mainly in very illiquid stocks: the value-weighted monthly return of the strategy of buying high-surprise and selling low-surprise stocks was 0.04% in the most liquid and 2.43% in the least liquid stocks, and transaction costs consume 70 to 100 percent of the paper profit. DellaVigna and Pollet (2009) also showed that for Friday announcements, the stock reaction is a delayed 60 percent versus 40 percent on other days.",
+      "Gao, Xing, and Zhang (2018) showed that at-the-money straddles bought 3 days before an earnings announcement have a significant return of 3.34%, while straddles have a negative return under normal conditions; meaning investors underestimate the uncertainty of the announcement. Shwert (2003), however, warned that many anomalies have weakened or disappeared after the publication of the articles introducing them."
+     ]
+    },
+    {
+     "h": "Analytical framework: Signal matrix, time, and cost",
+     "t": [
+      "Signal: Measure the earnings surprise against analyst consensus, isolate non-recurring items, and set the alignment of the revenue surprise as an entry condition.",
+      "Forward guidance: If next year's guidance is in the opposite direction of the quarterly surprise, consider the signal contradictory and discard it.",
+      "Time: Record the day and time of the announcement; Friday and pre-holiday announcements have a greater delayed reaction.",
+      "Cost: Adjust the paper return with transaction costs and price impact in each liquidity class; the strategy has not been evaluated without this adjustment.",
+      "For the pre-announcement strategy, compare the implied move of the option with the average of the same stock's past actual moves; Nike's options had priced in an 8.29% move before the announcement, close to the 8.65% average of the previous four reports."
+     ]
+    },
+    {
+     "h": "Example on today's data: Screening three reports and net returns",
+     "t": [
+      "Step 1 (Lululemon, removing non-recurring item): Earnings per share includes a $0.56 tariff refund benefit; adjusted earnings become $1.18. The reported surprise was 74% but the adjusted surprise is 18%. The median revenue guidance of $10.31 billion is 1.43% lower than consensus, and the median earnings guidance of $9.465 is 2.22% lower than the $9.68 consensus. The quarterly signal is positive and the guidance is negative: contradictory.",
+      "Step 2 (Birkenstock, unbalanced surprise): The revenue surprise is only 0.21% and the earnings surprise is 8.51%; aligned but with very different intensities. The -21.7% reaction shows the market has priced in information beyond these two numbers, and this case is a noisy example for an SUE-based drift strategy.",
+      "Step 3 (Nike, aligned signal): A $100 million shortfall on $11.02 billion in revenue means a revenue surprise of about -0.90 percent. Earnings per share of $0.37 with a $0.01 deficit from the $0.38 consensus is a -2.63 percent surprise. Both are negative; according to the finding of Jegadeesh and Livnat, this alignment increases the quality of the drift signal.",
+      "Step 4 (Nike pre-announcement strategy): If we take the cost of the straddle as approximately equal to the 8.29% implied move and the realized move is the same 2.7% pre-market, the straddle buyer loses about 67.43% of their cost; the positive average of Gao et al. is not repeated in every single case.",
+      "Step 5 (Net return after cost): The 2.43% monthly return in illiquid stocks, if 70% of it is spent on costs, leaves 0.729% net, and with 100% cost, it becomes zero. Adding the revenue alignment filter has improved the quarterly return by 13.92% and in the analyst sample by 64.55% compared to the earnings-only portfolio."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Anomaly erosion risk: Shwert's evidence shows that published anomalies often weaken; the historical returns of Step 5 are optimistic ceilings, not future expectations.",
+      "Liquidity risk: The greatest drift is in stocks that are more expensive to trade; the price impact of large orders can wipe out all paper profits.",
+      "Single-event interpretation risk: The examples in this article are three single events and are not a statistical test of the strategy; deciding on a stock based on research averages is a mistake. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the surprise with analyst consensus and after removing non-recurring items.",
+    "Check the alignment of earnings and revenue surprises.",
+    "Compare forward guidance with the direction of the quarterly surprise.",
+    "Record the announcement day and the stock's liquidity.",
+    "Report the strategy return after transaction costs and price impact."
+   ],
+   "mistakes": [
+    "Equating \"above expectation\" with a positive signal, without regard for forward guidance.",
+    "Using reported earnings that have been inflated by one-time items.",
+    "Reporting paper returns without deducting transaction costs in illiquid stocks.",
+    "Assuming that published anomalies continue with the same intensity."
+   ],
+   "terms": [
+    [
+     "PEAD",
+     "The drift of a stock's cumulative abnormal return in the direction of the earnings surprise in the weeks following the announcement."
+    ],
+    [
+     "SUE",
+     "Standardized Unexpected Earnings: The difference between actual and expected earnings divided by the standard deviation."
+    ],
+    [
+     "Revenue Surprise",
+     "The difference between reported revenue and market expectation; its alignment with the earnings surprise strengthens the drift."
+    ],
+    [
+     "Implied Move",
+     "The expected price movement in an event, extracted from the option price."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی مامەڵەکردن لەسەر بنەمای ئەنۆمالی دوای ڕاگەیاندنی قازانج",
+   "dek": "ڕێبەری تیۆری و کردەیی بۆ داڕشتنی ستراتژییەکان لەسەر بنەمای ئەنۆمالییەکانی دوای ڕاگەیاندنی قازانج: فێربە چۆن کوالێتی نیشانەی سەرسوڕمان (surprise signal) لەگەڵ ئاراستەی قازانج و داهات، ڕێنمایی داهاتوو و تێچووی مامەڵە هەڵدەسەنگێنیت و بۆچی قازانجی کاغەزی ئەم ئەنۆمالییانە دوای لێدەرکردنی تێچوو و بڵاوکردنەوەی توێژینەوەکان بچووک دەبێتەوە.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: وەرزی قازانج کە تێیدا «سەرسوڕمانی ئەرێنی» بووە هۆی دابەزینی نرخ",
+     "t": [
+      "ڕاپۆرتەکانی قازانجی مانگی کانوونی یەکەم نیشانی دا کە نیشانەی سەرسوڕمان و نیشانەی کاردانەوەی نرخ مەرج نییە یەک بن. قازانجی هەر پشکێکی وەرزی سێیەمی لولولەمۆن ١.٧٤ دۆلار بوو بەرامبەر بە پێشبینی ١.٠٠ دۆلار، بەڵام پشکەکە لە پێش-بازاڕدا زیاتر لە ٧% دابەزی؛ کۆمپانیاکە داهاتی ساڵی دارایی ٢٠٢٦ی لە نێوان ١٠.٢٦ و ١٠.٣٦ ملیار دۆلار پێشبینی کرد کە کەمتر بوو لە چاوەڕوانی ١٠.٤٦ ملیاری شیکاران.",
+      "بیرکێن‌ئەشتۆک بە داهاتی ٦١٠ ملیۆن یۆرۆ (سەرووی کۆدەنگی ٦٠٨.٧ ملیۆن) و قازانجی ڕێکخراوی ٠.٥١ یۆرۆ (سەرووی پێشبینی ٠.٤٧) ڕاپۆرتی دا، بەڵام پشکەکەی تا ناوەڕاستی ڕۆژ ٢١.٧% دابەزی. لە بەرامبەردا، داهاتی وەرزی نایکی ١١% کەم بوو و گەیشتە ١١.٠٢ ملیار دۆلار، نزیکەی ١٠٠ ملیۆن دۆلار کەمتر لە کۆدەنگی، و پشکەکە لە پێش-بازاڕدا ٢.٧% دابەزی.",
+      "لە ئاستی بازاڕدا، بەپێی داتاکانی تۆمارکراو لە ماڵپەڕەکەدا، S&P 500 لە ٢١ی کانوونی یەکەم لە ٧٣٤٩.١٦ خاڵ و نەزدەک ١٠٠ لە ٢٧٨٩٧.٩٢ خاڵ داخران و قازانجی هەفتانەی نەزدەک ١٠٠ یەکسان بوو بە ٧.٥%; ژینگەیەک کە تێیدا کاردانەوە بۆ هەواڵە کۆمپانیاکان لەگەڵ جووڵەی گشتی بازاڕ تێکەڵ دەبێت."
+     ]
+    },
+    {
+     "h": "چەمک: سێ خێزانی ستراتژی دەوروبەری ڕاگەیاندنی قازانج",
+     "t": [
+      "لادانی نرخی دوای ڕاگەیاندنی قازانج (Post-Earnings-Announcement Drift, PEAD) بریتییە لە ئارەزووی قازانجی نائاسایی کۆکراوەی پشک بۆ جووڵە بەرەو ئاراستەی سەرسوڕمانی قازانج. سەرسوڕمان بەزۆری بە SUE دەپێورێت: جیاوازی قازانجی ڕاستەقینە و چاوەڕوانکراو دابەشکراو بەسەر لادانی پێوانەیی. بەپێی پوختەی ویکپیدیا، نزیکەی ٢٥ بۆ ٣٠ لەسەدی لادانەکە لە پەنجەرەی سێ ڕۆژەی دەوروبەری ڕاگەیاندنی قازانج ڕوودەدات و لادانەکە لانیکەم ٦٠ ڕۆژ بەردەوام دەبێت.",
+      "سێ خێزانی ستراتژی لەسەر ئەم دیاردەیە و دیاردە هاوشێوەکان بنیات نراون: (الف) ستراتژی لادان کە دوای ڕاگەیاندن، پشکەکان بە سەرسوڕمانی ئەرێنی بەرامبەر بە پشکەکان بە سەرسوڕمانی نەرێنی ڕادەگرێت؛ (ب) ستراتژی پێش ڕاگەیاندن کە نادڵنیایی ڕووداوەکە بە بژاردەی مامەڵە (option) مامەڵە دەکات؛ (ج) پاڵێوەرەکانی کوالێتی نیشانە کە سەرسوڕمانە پڕ-ژاوەکان فەرامۆش دەکەن.",
+      "پرسیاری سەرەکی لە هەرسێکیاندا، کوالێتی نیشانەکەیە: سەرسوڕمانەکە لە کام پێشبینییەوە پێوراوە، ئایا بڕگە ناتەکەرارەکان گەورەیان کردووە، و ئایا ڕێنمایی داهاتووی کۆمپانیاکە لە ئاراستەی پێچەوانەدایە؟ سافەر، تیاگاراجان و واڵتەر (٢٠٠٠) نیشانیان دا ئەو بەڕێوەبەرانەی هەواڵی خراپیان هەیە نزیکەی هەمووی لە پێش-ڕاگەیاندندا بڵاوی دەکەنەوە و شێوازی پێشکەشکردنی زانیارییەکان کاریگەری لەسەر کاردانەوەی بازاڕ هەیە.",
+      "«تریدەری تازەکار دەپرسێت ئەم مامەڵەیە قازانج دەکات یان نا؛ تریدەری پێگەیشتوو دەپرسێت ئەگەر هەمان مامەڵە سەد جار دووبارە بکەمەوە، لە کۆتاییدا چی دەمێنێتەوە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: قەبارەی کاریگەری، بەهێزکەرەکان و تێچووەکان",
+     "t": [
+      "لیۆنێت و مێندنهال (٢٠٠٦) نیشانیان دا لادان کاتێک سەرسوڕمان بە پێشبینی شیکاران و قازانجی ڕاستەقینەی I/B/E/S پێناسە دەکرێت، بە شێوەیەکی بەرچاو گەورەترە لە پێناسەی بنەما لەسەر مۆدێلی زنجیرەی کاتی لەگەڵ داتاکانی Compustat. کەواتە پێناسەی نیشانەکە خۆی بەشێکە لە ستراتژییەکە.",
+      "جەگدیش و لیۆنێت نیشانیان دا لادان کاتێک بەهێزترە کە سەرسوڕمانی داهات هاوئاراستەی سەرسوڕمانی قازانج بێت: تێکڕای قازانجی وەرزی سەبەتەی پۆششی نزیکەی ١.٩٤% بۆ سەبەتەی بنەما لەسەر قازانج و ٢.٢١% بۆ سەبەتەی قازانج و فرۆش بوو؛ و لە نموونەی پێشبینی شیکاران ٢.٢٠% بەرامبەر بە ٣.٦٢%.",
+      "چۆردیا و هاوکاران (٢٠٠٩) بۆیان دەرکەوت لادان بە پلەی یەکەم لە پشکە زۆر کەم-نەختینەکاندا ڕوودەدات: قازانجی مانگانەی کێش-بەهای ستراتژی کڕینی سەرسوڕمانی بەرز و فرۆشتنی سەرسوڕمانی نزم ٠.٠٤% لە نەختینەترین و ٢.٤٣% لە کەم-نەختینەترین پشکەکاندا بوو، و تێچووی مامەڵە ٧٠ بۆ ١٠٠ لەسەدی قازانجی کاغەزی دەخوات. دێلاڤینیا و پۆلێت (٢٠٠٩)یش نیشانیان دا لە ڕاگەیاندنەکانی ڕۆژی هەینیدا پشک کاردانەوەی دواکەوتووی ٦٠ لەسەد بەرامبەر بە ٤٠ لەسەدی ڕۆژەکانی ترە.",
+      "گاو، شینگ و ژانگ (٢٠١٨) نیشانیان دا ستراڵەکانی ناو پارە (in-the-money straddles) کە ٣ ڕۆژ پێش ڕاگەیاندنی قازانج دەکڕدرێن قازانجی بەرچاوی ٣.٣٤%یان هەیە، لە کاتێکدا ستراڵەکان لە دۆخی ئاساییدا قازانجی نەرێنییان هەیە؛ واتە وەبەرهێنەران نادڵنیایی ڕاگەیاندنەکە کەمتر لەوەی هەیە دەخەمڵێنن. شوێرت (٢٠٠٣) بەڵام هۆشداری دا زۆرێک لە ئەنۆمالییەکان دوای بڵاوکردنەوەی وتارەکانی ناساندنیان لاواز بوون یان لەناوچوون."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: ماتریکسی نیشانە، کات و تێچوو",
+     "t": [
+      "نیشانە: سەرسوڕمانی قازانج لەگەڵ کۆدەنگی شیکاران هەڵبسەنگێنە، بڕگە ناتەکەرارەکان جیا بکەرەوە و هاوئاراستەیی سەرسوڕمانی داهات بکە مەرجی چوونەژوورەوە.",
+      "ڕێنمایی داهاتوو: ئەگەر ڕێنمایی ساڵی داهاتوو لە ئاراستەی پێچەوانەی سەرسوڕمانی وەرزییە، نیشانەکە بە ناکۆک بزانە و فەرامۆشی بکە.",
+      "کات: ڕۆژ و کاتی ڕاگەیاندنەکە تۆمار بکە؛ ڕاگەیاندنەکانی ڕۆژی هەینی و پێش پشووەکان کاردانەوەی دواکەوتووی زیاتریان هەیە.",
+      "تێچوو: قازانجی کاغەزی لەگەڵ تێچووی مامەڵە و کاریگەری نرخی لە هەر چینێکی نەختینەییدا ڕێک بخە؛ ستراتژی بەبێ ئەم ڕێکخستنە هەڵنەسەنگێنراوە.",
+      "بۆ ستراتژی پێش ڕاگەیاندن، جووڵەی تێگەیشتراوی بژاردەی مامەڵە لەگەڵ تێکڕای جووڵە ڕاستەقینەکانی ڕابردووی هەمان پشک بەراورد بکە؛ بژاردەکانی نایکی پێش ڕاگەیاندن جووڵەی ٨.٢٩%یان نرخاندبوو، نزیک بە تێکڕای ٨.٦٥%ی چوار ڕاپۆرتەکەی پێشوو."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پاڵاوتنی سێ ڕاپۆرت و قازانجی پوخت",
+     "t": [
+      "هەنگاوی ١ (لولولەمۆن، سڕینەوەی بڕگەی ناتەکەرار): قازانجی هەر پشکێک ٠.٥٦ دۆلار قازانجی گەڕاندنەوەی باج لەخۆ دەگرێت؛ قازانجی ڕێکخراو دەبێتە ١.١٨ دۆلار. سەرسوڕمانی ڕاگەیەندراو ٧٤% بوو بەڵام سەرسوڕمانی ڕێکخراو ١٨%ە. ناوەڕاستی ڕێنمایی داهات ١٠.٣١ ملیار دۆلار، ١.٤٣% کەمتر لە کۆدەنگی، و ناوەڕاستی ڕێنمایی قازانج ٩.٤٦٥ دۆلار، ٢.٢٢% کەمتر لە کۆدەنگی ٩.٦٨ە. نیشانەی وەرزی ئەرێنی و ڕێنمایی نەرێنییە: ناکۆک.",
+      "هەنگاوی ٢ (بیرکێن‌ئەشتۆک، سەرسوڕمانی ناهاوسەنگ): سەرسوڕمانی داهات تەنها ٠.٢١% و سەرسوڕمانی قازانج ٨.٥١%ە؛ هاوئاراستە بەڵام بە چڕییەکی زۆر جیاواز. کاردانەوەی ٢١.٧- لەسەدی نیشان دەدات بازاڕ زانیاری زیاتر لەم دوو ژمارەیەی نرخاندووە و ئەم حاڵەتە بۆ ستراتژی لادانی بنەما لەسەر SUE نموونەیەکی پڕ-ژاوەیە.",
+      "هەنگاوی ٣ (نایکی، نیشانەی هاوئاراستە): کەمی ١٠٠ ملیۆن دۆلاری لەسەر داهاتی ١١.٠٢ ملیار دۆلاری واتە سەرسوڕمانی داهات نزیکەی ٠.٩٠- لەسەد. قازانجی هەر پشکێک ٠.٣٧ دۆلار بە کەمی ٠.٠١ دۆلار لە کۆدەنگی ٠.٣٨ دۆلار، سەرسوڕمانی ٢.٦٣- لەسەدییە. هەردووکیان نەرێنین؛ بەپێی دۆزینەوەی جەگدیش و لیۆنێت، ئەم هاوئاراستەییە کوالێتی نیشانەی لادان بەرز دەکاتەوە.",
+      "هەنگاوی ٤ (ستراتژی پێش ڕاگەیاندنی نایکی): ئەگەر تێچووی ستراڵەکە نزیکەی یەکسان بە جووڵەی تێگەیشتراوی ٨.٢٩% دابنێین و جووڵەی بەدیهاتوو هەمان ٢.٧%ی پێش-بازاڕ بێت، کڕیاری ستراڵەکە نزیکەی ٦٧.٤٣%ی تێچووەکەی لەدەست دەدات؛ تێکڕای ئەرێنی گاو و هاوکاران لە هەر حاڵەتێکی تاکدا دووبارە نابێتەوە.",
+      "هەنگاوی ٥ (قازانجی پوخت دوای تێچوو): قازانجی مانگانەی ٢.٤٣ لەسەدی لە پشکە کەم-نەختینەکاندا ئەگەر ٧٠%ی بۆ تێچوو بچێت ٠.٧٢٩%ی پوخت دەمێنێتەوە و بە تێچووی ١٠٠ لەسەدی سفر دەبێت. زیادکردنی پاڵێوەری هاوئاراستەی داهات، قازانجی وەرزی ١٣.٩٢% و لە نموونەی شیکاران ٦٤.٥٥% بەراورد بە سەبەتەی تەنها-قازانج باشتر کردووە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "مەترسی داخورانی ئەنۆمالی: بەڵگەکانی شوێرت نیشانی دەدات ئەنۆمالییە بڵاوکراوەکان زۆرجار لاواز دەبن؛ قازانجە مێژووییەکانی هەنگاوی ٥ سەقفی گەشبینانەن، نەک چاوەڕوانی داهاتوو.",
+      "مەترسی نەختینەیی: زۆرترین لادان لەو پشکانەدایە کە مامەڵەکردنیان گرانترە؛ کاریگەری نرخی فەرمانە گەورەکان دەتوانێت هەموو قازانجی کاغەزی لەناو ببات.",
+      "مەترسی لێکدانەوەی ڕووداوی تاک: نموونەکانی ئەم وتارە سێ ڕووداوی تاکن و تاقیکردنەوەی ئاماری ستراتژی نین؛ بڕیاردان لەسەر پشکێک لەسەر بنەمای تێکڕای توێژینەوەیی هەڵەیە. ئەم بابەتە فێرکارییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "سەرسوڕمان لەگەڵ کۆدەنگی شیکاران و دوای سڕینەوەی بڕگە ناتەکەرارەکان هەژمار بکە.",
+    "هاوئاراستەیی سەرسوڕمانی قازانج و داهات تاوتوێ بکە.",
+    "ڕێنمایی داهاتوو لەگەڵ ئاراستەی سەرسوڕمانی وەرزی بەراورد بکە.",
+    "ڕۆژی ڕاگەیاندن و نەختینەیی پشکەکە تۆمار بکە.",
+    "قازانجی ستراتژی دوای تێچووی مامەڵە و کاریگەری نرخ ڕاپۆرت بکە."
+   ],
+   "mistakes": [
+    "یەک زانینی «سەرووی چاوەڕوانی» لەگەڵ نیشانەی ئەرێنی، بەبێ سەرنجدان بە ڕێنمایی داهاتوو.",
+    "بەکارهێنانی قازانجی ڕاگەیەندراو کە بە بڕگە یەک-جارەکان گەورە کراوە.",
+    "ڕاپۆرتی قازانجی کاغەزی بەبێ لێدەرکردنی تێچووی مامەڵە لە پشکە کەم-نەختینەکاندا.",
+    "گریمانەی ئەوەی کە ئەنۆمالییە بڵاوکراوەکان بە هەمان چڕی بەردەوام دەبن."
+   ],
+   "terms": [
+    [
+     "PEAD",
+     "لادانی قازانجی نائاسایی کۆکراوەی پشک لە ئاراستەی سەرسوڕمانی قازانج لە هەفتەکانی دوای ڕاگەیاندن."
+    ],
+    [
+     "SUE",
+     "سەرسوڕمانی ستانداردکراوی قازانج: جیاوازی قازانجی ڕاستەقینە و چاوەڕوانکراو دابەشکراو بەسەر لادانی پێوانەیی."
+    ],
+    [
+     "Revenue Surprise",
+     "جیاوازی داهاتی ڕاگەیەندراو لەگەڵ چاوەڕوانی بازاڕ؛ هاوئاراستەیی لەگەڵ سەرسوڕمانی قازانج، لادانەکە بەهێز دەکات."
+    ],
+    [
+     "Implied Move",
+     "جووڵەی چاوەڕوانکراوی نرخ لە ڕووداوەکەدا کە لە نرخی بژاردەی مامەڵە دەردەهێنرێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1656,5 +1838,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:16:56+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:17:02+00:00"
+  }
  }
 }

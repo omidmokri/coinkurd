@@ -429,6 +429,172 @@
      "مجموع هزینهٔ تأمین مالی و انبارداری منهای بازده رفاه، که فاصلهٔ قیمت آتی و نقد را توضیح می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying Roll Yield and Cost of Carry in Various Commodity Markets",
+   "dek": "A tutorial on quantifying roll yield and cost of carry using current oil, copper, silver, gas, and corn curves: from curve slope to implied convenience yield and its impact on a hypothetical position.",
+   "sections": [
+    {
+     "h": "Context: Oil in backwardation, metals in contango",
+     "t": [
+      "The term structure of commodity futures contracts in December presents a bifurcated picture. In WTI crude oil, the January contract traded at $81.25, February at $80.69, March at $79.91, and the January 2028 contract at only $69.74; a downward-sloping curve or backwardation. Simultaneously, the International Energy Agency reported that global observed inventories fell by 38 million barrels in November, and attacks on oil tankers pushed Brent up 6.2% in the week ending December 18.",
+      "In contrast, the COMEX copper curve is upward-sloping from $5.5415 in the December 2026 contract to $5.8625 in December 2027, and silver rises from $42.635 to $44.630; that is, contango. Natural gas exhibits both states simultaneously: the January contract is $3.571, March is $2.319, and January 2028 is $4.504. The site data also recorded the latest gas price at $3.579, copper at $5.3885, and silver at $40.977."
+     ]
+    },
+    {
+     "h": "Concept: Cost of carry, convenience yield, and roll yield",
+     "t": [
+      "The cost of carry model states that the futures price relative to the spot price is higher by the cost of financing (r) plus storage costs (u) minus the convenience yield (y): F/S − 1 ≈ r + u − y for one year. When y is greater than r + u, the curve becomes backwardated; meaning that holding the physical commodity today has a value that the future contract does not.",
+      "Roll yield is the profit or loss that a long futures position holder earns, assuming the curve remains constant, as the contract approaches maturity and 'moves up' or 'moves down' the curve. In backwardation, the further contract is cheaper and converges to the spot price over time; thus, the roll is positive. In contango, the opposite occurs. Koijen et al. have termed this component 'carry': the portion of expected return that is observable in advance and without a model.",
+      "The reference financing rate in this article is the median of the 4.00% to 4.25% federal funds rate range following the December 9 hike, which is 4.125%."
+     ]
+    },
+    {
+     "h": "Research evidence: Inventory levels determine curve slope",
+     "t": [
+      "Fama and French, with their theory of storage, showed that the difference between futures and spot prices (the basis) is explained by interest rates, storage costs, and convenience yield, and that the seasonality of convenience yield is visible in the basis. They found evidence of predictive power for 10 out of 21 commodities and time-varying expected premiums for 5 commodities.",
+      "Gorton, Hayashi, and Rouwenhorst, using data from 31 commodity futures contracts and physical inventories from 1971 to 2010, showed that convenience yield is a decreasing and non-linear function of inventory and that the contract basis reflects the inventory status; however, they found no evidence that the positioning of futures market participants predicts the risk premium.",
+      "Koijen, Moskowitz, Pedersen, and Vrugt showed that carry predicts returns both in the cross-section and in the time series across various asset classes, including commodities; however, carry strategies are typically exposed to risks of global recession, liquidity, and volatility. In other words, roll yield is not free.",
+      "“Time in the market has two faces: to a good asset held without debt it is an ally; to a leveraged position it is a creditor.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Analytical framework: Three numbers for each curve",
+     "t": [
+      "The first number, the monthly slope at the front of the curve: (near contract price − next contract) ÷ next contract. This is an approximation of the one-month roll yield, and multiplying it by 12 provides an annual scale; for seasonal commodities, this multiplication is misleading.",
+      "The second number, the one-year slope: comparing the near contract with the same-month contract of the following year. This largely removes the seasonal effect and is essential for gas and grains.",
+      "The third number, net implied convenience yield: from the cost of carry relationship, y − u ≈ r − (F/S − 1). If the one-year slope is greater than the financing rate, the market views the commodity as 'abundant'; if it is lower or negative, physical scarcity is being priced in. Then, compare this number with actual inventory data."
+     ]
+    },
+    {
+     "h": "Example using today's data: Oil, copper, silver, gas, and corn",
+     "t": [
+      "Step 1, WTI oil: The monthly roll from February to March is 0.976% and 11.71% on an annualized basis. The one-year slope from January 2027 to January 2028 is negative 14.17%; therefore, the net implied convenience yield is about 18.3%, consistent with the 38 million barrel drop in inventories.",
+      "Step 2, copper: The COMEX one-year slope is positive 5.79%; more than the 4.125% rate, so storage costs minus convenience yield are about 1.665%. On the LME, however, the three-month contract was only $54.7 higher than spot at a price of $11965; that is 0.457% over three months and 1.83% annually, which is less than the financing rate and indicates a net convenience yield of about 2.3%. Two exchanges, two different pictures of scarcity.",
+      "Step 3, silver: The one-year slope is 4.68%, only 0.555% higher than the financing rate; close to 'full carry'. This is while COMEX registered inventories fell by 26.2% in three weeks; if the outflow continues, the convenience yield and lease rate will rise, and this gap could close.",
+      "Step 4, natural gas: The January contract is 53.99% more expensive than the March contract (winter backwardation), but the January 2028 contract is 26.13% more expensive than January 2027. Storage is 219 billion cubic feet above the five-year average; storage abundance is consistent with the one-year contango.",
+      "Step 5, corn: From March to December 2027 (nine months) the slope is 7.71% and 10.28% annually; higher than the financing rate, indicating high grain storage costs.",
+      "Step 6, impact on a hypothetical portfolio: A hypothetical $100,000 long position in WTI, if the curve remains constant for one month, earns about $976 in roll yield. The same amount in the January 2028 gas contract, if the price converges to the $3.571 level by maturity, would record a 20.71% or $20,710 roll loss. These are 'constant curve' scenarios, not forecasts."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Roll yield is only part of the return; changes in the spot price can offset it many times over. For instance, the site data recorded a 15.47% one-month drop in WTI oil, much greater than the 0.976% monthly roll.",
+      "The curve prices in this example are from different days (December 9 to 21) and from a single source, and the settlement price is not the same as the last trade. Carry also reverses suddenly during recessions and liquidity crunches. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you calculated the monthly and one-year curve slopes separately?",
+    "For seasonal commodities, have you used the same-month contract of the following year as the basis for comparison?",
+    "Have you measured the implied convenience yield against the current financing rate and inventory data?",
+    "Have you recorded the date of each curve price next to it?",
+    "Have you compared the share of roll yield against spot price volatility?"
+   ],
+   "mistakes": [
+    "Multiplying the one-month roll of gas or grains by 12 and concluding annually.",
+    "Equating backwardation with 'guaranteed profit'; convergence to the spot price is not certain.",
+    "Comparing the curves of two different exchanges without regard for differences in delivery location and contract specifications.",
+    "Ignoring recession and liquidity risks in carry strategies."
+   ],
+   "terms": [
+    [
+     "Roll Yield",
+     "The return resulting from the movement of a futures contract along a constant curve toward the spot price over time."
+    ],
+    [
+     "Convenience Yield",
+     "The benefit of holding a physical commodity versus a futures contract, which increases with inventory shortages."
+    ],
+    [
+     "Cost of Carry",
+     "The sum of financing and storage costs minus convenience yield, which explains the gap between futures and spot prices."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمیکردنی قازانجی ڕۆڵ و تێچووی هەڵگرتن لە بازاڕە جیاوازەکانی کاڵادا",
+   "dek": "فێرکاریی کەمیکردنی قازانجی ڕۆڵ و تێچووی هەڵگرتن بە بەکارهێنانی چەماوەکانی ئەمڕۆی نەوت، مس، زیو، گاز و گەنمەشامی: لە لێژیی چەماوەکە تا قازانجی بەکارهێنانی ناڕاستەوخۆ و کاریگەرییەکەی لەسەر پێگەیەکی گریمانەیی.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: نەوت لە دۆخی بک‌وێردەیشن (Backwardation)، کانزاکان لە دۆخی کانتنگۆ (Contango)",
+     "t": [
+      "پێکهاتەی کاتیی گرێبەستەکانی داهاتووی کاڵا لە مانگی کانوونی یەکەمدا وێنەیەکی دوولایەنەی هەیە. لە نەوتی خاوی WTI، گرێبەستی کانوونی دووەم بە 81.25 دۆلار، شوبات بە 80.69، ئازار بە 79.91 و کانوونی دووەمی 2028 تەنها بە 69.74 دۆلار مامەڵەی پێوە کراوە؛ چەماوەیەکی دابەزیو یان بک‌وێردەیشن. هاوکات ئاژانسی نێودەوڵەتیی وزە ڕاپۆرتی دا کە یەدەگە بینراوە جیهانییەکان لە تشرینی دووەمدا 38 ملیۆن بەرمیل کەمی کردووە و هێرشەکان بۆ سەر تەنکەرەکانی نەوت نرخی برێنتی لە هەفتەی کۆتایی 18ی کانوونی یەکەمدا 6.2 لەسەد بەرز کردەوە.",
+      "لە بەرامبەردا، چەماوەی مس لە بۆرسەی COMEX لە 5.5415 دۆلار لە گرێبەستی کانوونی یەکەمی 2026 تا 5.8625 دۆلار لە کانوونی یەکەمی 2027 بەرز بووەتەوە و زیو لە 42.635 بۆ 44.630 دۆلار دەگات؛ واتە کانتنگۆ. گازی سروشتی هەردوو دۆخەکەی پێکەوە هەیە: گرێبەستی کانوونی دووەم 3.571، ئازار 2.319 و کانوونی دووەمی 2028 بەرامبەر 4.504 دۆلارە. داتای ماڵپەڕەکەش دوایین نرخی گازی بە 3.579 دۆلار، مس بە 5.3885 و زیوی بە 40.977 دۆلار تۆمار کردووە."
+     ]
+    },
+    {
+     "h": "چەمک: تێچووی هەڵگرتن، قازانجی بەکارهێنان و قازانجی ڕۆڵ",
+     "t": [
+      "مۆدێلی تێچووی هەڵگرتن (Cost of Carry) دەڵێت نرخی داهاتوو بەراورد بە نرخی نەقد بە ئەندازەی تێچووی دابینکردنی دارایی (r) لەگەڵ تێچووی کۆگاکردن (u) کەمکردنی قازانجی بەکارهێنان (Convenience Yield, y) بەرزترە: F/S − 1 ≈ r + u − y بۆ یەک ساڵ. کاتێک y گەورەتر بێت لە r + u، چەماوەکە دەبێتە بک‌وێردەیشن؛ واتە خاوەندارێتیی کاڵای فیزیکی لەمڕۆدا بەهایەکی هەیە کە گرێبەستی داهاتوو نییەتی.",
+      "قازانجی ڕۆڵ (Roll Yield) ئەو قازانج یان زیانەیە کە خاوەنی پێگەی کڕینی داهاتوو، ئەگەر چەماوەکە جێگیر بمێنێتەوە، بە نزیکبوونەوەی گرێبەستەکە لە وادەی کۆتایی و «بەرزبوونەوە» یان «دابەزین» لەسەر چەماوەکە بەدەستی دەهێنێت. لە بک‌وێردەیشن گرێبەستی دوورتر هەرزانترە و بە تێپەڕبوونی کات بەرەو نرخی نەقد دەچێت؛ بۆیە ڕۆڵ ئەرێنییە. لە کانتنگۆ پێچەوانەکەی ڕوودەدات. کۆیجێن و هاوکارانی ئەم بەشەیان بە «کێری» (Carry) ناوبردووە: بەشێک لەو قازانجەی چاوەڕوانکراوە کە لە پێشەوە و بەبێ مۆدێل دەتوانرێت ببینرێت.",
+      "ڕێژەی دابینکردنی دارایی بنەڕەتی لەم وتارەدا ناوەندی مەودای 4.00 تا 4.25 لەسەدی ڕێژەی پارەی فیدراڵی دوای بەرزکردنەوەی 9ی کانوونی یەکەمە، واتە 4.125 لەسەد."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: بوونی کۆگا دیاریکەری لێژیی چەماوەکەیە",
+     "t": [
+      "فاما و فرێنچ بە تیۆریی کۆگاکردن نیشانیان دا جیاوازیی نرخی داهاتوو و نەقد (بنەما) بە ڕێژەی سوود، تێچووی کۆگاکردن و قازانجی بەکارهێنان ڕوون دەکرێتەوە و وەرزیبوونی قازانجی بەکارهێنان لە بنەمادا دەبینرێت. ئەوان بۆ 10 کاڵا لە کۆی 21 کاڵا بەڵگەی هێزی پێشبینیکردن و بۆ 5 کاڵا قازانجی چاوەڕوانکراوی گۆڕاو لە کاتدا دۆزییەوە.",
+      "گۆرتن، هایاشی و ڕۆڤێنھۆرست بە داتای 31 گرێبەستی داهاتووی کاڵا و بوونی فیزیکی لە 1971 تا 2010 نیشانیان دا قازانجی بەکارهێنان کارکردێکی دابەزیو و ناهێڵییە لە بوونی کۆگا و بنەمای گرێبەستەکان دۆخی کۆگا نیشان دەدات؛ بەڵام بەڵگەیان نەدۆزییەوە کە پێگەی چالاکوانانی بازاڕی داهاتوو قازانجی مەترسی پێشبینی بکات.",
+      "کۆیجێن، مۆسکۆڤیتز، پادێرسێن و ڤێرۆگێت نیشانیان دا کێری قازانج هەم لە بڕگە و هەم لە زنجیرەی کاتیدا لە چینە جیاوازەکانی سەرمایە، لەوانە کاڵاکان، پێشبینی دەکات؛ بەڵام ستراتیژییەکانی کێری بەزۆری لە بەرامبەر مەترسیی پاشەکشەی جیهانی، نەقدینەیی و گۆڕانکاریدان. واتە قازانجی ڕۆڵ بێبەرامبەر نییە.",
+      "«کات لە بازاڕدا دوو ڕووی هەیە: بۆ دارایییەکی باشی بێقەرز، هاوپەیمانە و بۆ پۆزیشنێکی لێڤەرێجدار، قەرزخواز.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ ژمارە بۆ هەر چەماوەیەک",
+     "t": [
+      "ژمارەی یەکەم، لێژیی مانگانەی سەرەتای چەماوەکە: (نرخی گرێبەستی نزیک − گرێبەستی داهاتوو) ÷ گرێبەستی داهاتوو. ئەمە نزیککراوەیەکە لە قازانجی ڕۆڵی مانگانە و لێکدانی لە 12 پێوانەی ساڵانە دەدات؛ بۆ کاڵا وەرزییەکان ئەم لێکدانە هەڵخەڵەتێنەرە.",
+      "ژمارەی دووەم، لێژیی ساڵانە: بەراوردکردنی گرێبەستی نزیک لەگەڵ گرێبەستی هەمان مانگی ساڵی داهاتوو. ئەم کارە کاریگەریی وەرزی تا ڕادەیەکی زۆر لادەبات و بۆ گاز و دانەوێڵە پێویستە.",
+      "ژمارەی سێیەم، قازانجی بەکارهێنانی ناڕاستەوخۆی پوخت: لە پەیوەندیی تێچووی هەڵگرتن، y − u ≈ r − (F/S − 1). ئەگەر لێژیی ساڵانە لە ڕێژەی دابینکردنی دارایی زیاتر بێت، بازاڕ کاڵاکە بە «زۆر» دەبینێت؛ ئەگەر کەمتر یان نەرێنی بێت، کەمیی فیزیکی نرخ بۆ دانراوە. پاشان ئەم ژمارەیە لەگەڵ داتای بوونی ڕاستەقینە بەراورد بکە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: نەوت، مس، زیو، گاز و گەنمەشامی",
+     "t": [
+      "هەنگاوی 1، نەوتی WTI: ڕۆڵی مانگانەی شوبات بۆ ئازار بەرامبەر 0.976 لەسەد و لە پێوانەی ساڵانەدا 11.71 لەسەد. لێژیی ساڵانە لە کانوونی دووەمی 2027 تا کانوونی دووەمی 2028 نەرێنی 14.17 لەسەد؛ کەواتە قازانجی بەکارهێنانی ناڕاستەوخۆی پوخت نزیکەی 18.3 لەسەد، هاوتەریب لەگەڵ دابەزینی 38 ملیۆن بەرمیل لە یەدەگەکان.",
+      "هەنگاوی 2، مس: لێژیی ساڵانەی COMEX ئەرێنی 5.79 لەسەد؛ زیاتر لە ڕێژەی 4.125 لەسەد، کەواتە تێچووی کۆگاکردن کەمکردنی قازانجی بەکارهێنان نزیکەی 1.665 لەسەد. لە LME بەڵام گرێبەستی سێ مانگە تەنها 54.7 دۆلار بەرزتر لە نەقد لە نرخی 11965 دۆلار بووە؛ واتە 0.457 لەسەد لە سێ مانگدا و 1.83 لەسەد ساڵانە، کە کەمترە لە ڕێژەی دابینکردنی دارایی و قازانجی بەکارهێنانی پوخت نزیکەی 2.3 لەسەد نیشان دەدات. دوو بۆرسە، دوو وێنەی جیاواز لە کەمی.",
+      "هەنگاوی 3، زیو: لێژیی ساڵانە 4.68 لەسەد، تەنها 0.555 لەسەد بەرزتر لە ڕێژەی دابینکردنی دارایی؛ نزیک بە «هەڵگرتنی تەواو». ئەمە لە کاتێکدایە کە بوونی تۆمارکراوی COMEX لە سێ هەفتەدا 26.2 لەسەد کەمی کرد؛ ئەگەر دەرچوون بەردەوام بێت، قازانجی بەکارهێنان و ڕێژەی کرێ بەرز دەبێتەوە و ئەم مەودایە دەتوانێت دابخرێت.",
+      "هەنگاوی 4، گازی سروشتی: گرێبەستی کانوونی دووەم 53.99 لەسەد گرانترە لە گرێبەستی ئازار (بک‌وێردەیشنی زستانە)، بەڵام گرێبەستی کانوونی دووەمی 2028 بەراورد بە کانوونی دووەمی 2027 بە ئەندازەی 26.13 لەسەد گرانترە. کۆگاکردنی 219 ملیار پێ سێجا بەرزتر لە ناوەندی پێنج ساڵەیە؛ زۆریی کۆگا لەگەڵ کانتنگۆی ساڵانەدا گونجاوە.",
+      "هەنگاوی 5، گەنمەشامی: لە ئازار تا کانوونی یەکەمی 2027 (نۆ مانگ) لێژیی 7.71 لەسەد و ساڵانە 10.28 لەسەد؛ بەرزتر لە ڕێژەی دابینکردنی دارایی، کە تێچووی کۆگاکردنی بەرزی دانەوێڵە نیشان دەدات.",
+      "هەنگاوی 6، کاریگەری لەسەر سەبەتەی گریمانەیی: پێگەی کڕینی گریمانەیی 100000 دۆلاری لە WTI، ئەگەر چەماوەکە یەک مانگ جێگیر بمێنێتەوە، نزیکەی 976 دۆلار قازانجی ڕۆڵ وەردەگرێت. هەمان بڕە پارە لە گرێبەستی کانوونی دووەمی 2028ی گاز، ئەگەر نرخ تا وادەی کۆتایی بۆ ئاستی 3.571 بگەڕێتەوە، 20.71 لەسەد واتە 20710 دۆلار زیانی ڕۆڵ تۆمار دەکات. ئەمانە سیناریۆی «چەماوەی جێگیر»ن، نەک پێشبینی."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "قازانجی ڕۆڵ تەنها بەشێکە لە قازانج؛ گۆڕانی نرخی نەقد دەتوانێت چەند هێندە پوچەڵی بکاتەوە. بۆ نموونە، داتای ماڵپەڕەکە دابەزینی مانگانەی 15.47 لەسەدی نەوتی WTI تۆمار کردووە، زۆر زیاتر لە ڕۆڵی مانگانەی 0.976 لەسەد.",
+      "نرخەکانی چەماوە لەم نموونەیەدا لە ڕۆژی جیاواز (9 تا 21ی کانوونی یەکەم) و لە یەک سەرچاوە کۆکراونەتەوە و نرخی یەکلاکردنەوە لەگەڵ دوایین مامەڵە یەک نییە. کێری هەروەها لە پاشەکشە و فشاری نەقدینەییدا لەناکاو پێچەوانە دەبێتەوە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "لێژیی مانگانە و ساڵانەی چەماوەکەت بە جیا ژماردووە؟",
+    "بۆ کاڵا وەرزییەکان، گرێبەستی هەمان مانگی ساڵی داهاتوت کردووەتە بنەمای بەراورد؟",
+    "قازانجی بەکارهێنانی ناڕاستەوخۆت لەگەڵ ڕێژەی دابینکردنی دارایی ڕۆژ و داتای بوونی کۆگا پێوانە کردووە؟",
+    "مێژووی هەر نرخی چەماوەت لە تەنیشتی تۆمار کردووە؟",
+    "پشکی قازانجی ڕۆڵت لە بەرامبەر گۆڕانی نرخی نەقد بەراورد کردووە؟"
+   ],
+   "mistakes": [
+    "لێکدانی ڕۆڵی مانگانەی گاز یان دانەوێڵە لە 12 و ئەنجامگیریی ساڵانە.",
+    "یەک زانینی بک‌وێردەیشن لەگەڵ «قازانجی مسۆگەر»؛ گەڕانەوە بۆ نرخی نەقد مسۆگەر نییە.",
+    "بەراوردکردنی چەماوەی دوو بۆرسەی جیاواز بەبێ سەرنجدان بە جیاوازیی شوێنی ڕادەستکردن و گرێبەست.",
+    "پشتگوێخستنی مەترسیی پاشەکشە و نەقدینەیی لە ستراتیژییەکانی کێریدا."
+   ],
+   "terms": [
+    [
+     "Roll Yield",
+     "قازانجی بەرهاتوو لە جووڵەی گرێبەستی داهاتوو لەسەر چەماوەی جێگیر بەرەو نرخی نەقد بە تێپەڕبوونی کات."
+    ],
+    [
+     "Convenience Yield",
+     "سوودی هەڵگرتنی کاڵای فیزیکی لە بەرامبەر گرێبەستی داهاتوو، کە بە کەمیی بوونی کۆگا زیاد دەکات."
+    ],
+    [
+     "Cost of Carry",
+     "کۆی تێچووی دابینکردنی دارایی و کۆگاکردن کەمکردنی قازانجی بەکارهێنان، کە مەودای نرخی داهاتوو و نەقد ڕوون دەکاتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2257,5 +2423,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:51+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:57+00:00"
+  }
  }
 }

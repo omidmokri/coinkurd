@@ -381,6 +381,184 @@
      "قیمت تقسیم بر سود پیش‌بینی‌شدهٔ 12 ماه آینده؛ معکوس آن بازده سود آینده است."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring the Impact of Term Premium Changes on Equity Valuation",
+   "dek": "A guide to quantifying how changes in the term premium of the 10-year U.S. Treasury yield transmit to index price-to-earnings ratios via the discount rate and \"equity duration\"; including a breakdown of bond yields into rate expectations and term premium, with step-by-step calculations using this week's data.",
+   "sections": [
+    {
+     "h": "Context: The 10-year yield above 5 percent and the term premium component",
+     "t": [
+      "The 10-year U.S. Treasury yield closed at 5.02 percent on 2026-12-21, with a one-month change of only -0.02 percentage points; this indicates that the high level of long-term rates has stabilized this month. Simultaneously, the S&P 500 closed at 7349.16 and the Nasdaq 100 at 27897.92, rising 5.22 percent and 7.5 percent respectively over the week.",
+      "At its December 9 meeting, the Federal Reserve raised the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent. However, the primary question for equities is what portion of the long-term yield stems from the \"expected path of short-term rates\" and what portion from \"compensation for the risk of holding long-term bonds.\"",
+      "The San Francisco Fed dashboard reports the 10-year yield at 5.06 percent, the expected average overnight rate at 3.74 percent, and the 10-year term premium at 1.32 percent for 2026-12-21. The sum of the two components is exactly the yield, and the term premium accounts for approximately 26.09 percent of the total yield. The discrepancy between 5.06 and the FRED data figure of 5.02 arises from differences in measurement methodology between the two sources, and one source should be kept constant in analysis."
+     ]
+    },
+    {
+     "h": "Concept: Term premium, discount rate, and equity duration",
+     "t": [
+      "The term premium is the additional yield that an investor requires for holding long-term bonds instead of rolling over short-term bonds continuously. This variable is not directly observable and is estimated via models; various Federal Reserve models have shown it at different times to be around 0.6, 0.9, and 1.3 percentage points. For instance, the Kim-Wright series on FRED recorded a figure of 0.9048 percent for 2026-12-04.",
+      "In the dividend discount model (Gordon growth model), the stock price equals next year's cash flow divided by the difference between the discount rate and the growth rate, and the price is sensitive to the chosen growth rate. The equity discount rate can be decomposed into the long-term risk-free rate plus the equity risk premium; the term premium is a component of that long-term risk-free rate. Therefore, if the term premium rises and the equity risk premium or earnings growth expectations do not offset it, the discount rate rises and the price-to-earnings ratio falls.",
+      "The sensitivity of price to the discount rate is called \"equity duration\": a stock whose value is derived largely from distant cash flows is more sensitive to rate changes, similar to long-term bonds. For this reason, indices heavy in growth companies, such as the Nasdaq 100, are typically more vulnerable to term premium shocks."
+     ]
+    },
+    {
+     "h": "Research Evidence: The discount rate, not just earnings, moves prices",
+     "t": [
+      "Dechow, Sloan, and Soliman (2004) in the Review of Accounting Studies showed that price volatility and equity beta are both positively correlated with equity duration, and their duration measure absorbs the Fama-French value factor (book-to-market ratio); this implies that part of the difference in how growth and value stocks behave relative to rates is a difference in duration.",
+      "Bernanke and Kuttner (2005) in the Journal of Finance estimated that a hypothetical unexpected 25-basis-point cut in the federal funds target rate is associated with an approximately 1% increase in broad equity indices, and more importantly, the largest part of the reaction comes from changes in expected excess returns (risk premium), rather than changes in earnings or real rate expectations.",
+      "Cochrane (2011) in his American Finance Association presidential address concluded that almost all volatility in the price-to-dividend ratio is related to changes in the discount rate; a one-percentage-point increase in the dividend yield predicts nearly four percentage points higher future returns, although the 9% R-squared of this relationship is not impressive for short-term forecasting.",
+      "The 2023 experience also shows that the term premium component can be large: the 10-year yield rose by more than 100 basis points from early July to the end of October that year, and various models attributed a significant portion of that to the term premium. Conversely, the $1.725 trillion bond purchase program between December 2008 and March 2010 reduced the 10-year term premium by between 38 and 82 basis points."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Yield decomposition, transmission assumptions, and sensitivity calculation",
+     "t": [
+      "Step one, yield decomposition: Break down the change in the 10-year yield into the change in rate expectations and the change in the term premium. Based on the same dashboard, on 2025-12-02 the yield was 4.17 percent, of which 3.02 percent was rate expectations and 1.15 percentage points was the term premium; thus, the term premium rose by 0.17 percentage points over one year.",
+      "Step two, transmission assumption: Determine what fraction of the term premium change transmits to the equity discount rate. The assumption of full (one-to-one) transmission provides the upper bound of the impact; if earnings growth expectations or the equity risk premium shift simultaneously, the actual impact will be smaller or larger.",
+      "Step three, duration: In the Gordon model, assuming full dividend payout, the inverse of the earnings yield (i.e., the P/E ratio) is an approximation of equity duration. FactSet reports the forward 12-month P/E ratio of the S&P 500 at 16.9, which is lower than the 5-year (19.7) and 10-year (19.1) averages.",
+      "Step four, model comparison: Repeat the same calculation with a second term premium estimate (e.g., the Kim-Wright series); if the result differs significantly from the other model, the model uncertainty itself is part of the risk."
+     ]
+    },
+    {
+     "h": "Example using today's data: The impact of a 0.17 percentage point term premium on the index P/E",
+     "t": [
+      "Step 1: The index forward earnings yield is the inverse of the P/E: 100 divided by 16.9 equals 5.917 percent. Its distance from the 10-year yield of 5.02 percent is only 0.897 percentage points; this narrow gap indicates that the equity risk premium cushion against high rates is low.",
+      "Step 2: Assuming full transmission, we add the one-year 0.17 percentage point increase in the term premium to the earnings yield: the new P/E equals 100 divided by (5.917 + 0.17), which is 16.43; the change relative to 16.9 is -2.78 percent.",
+      "Step 3: This same percentage on the 7349.16 level of the S&P 500 index is equivalent to approximately 204.31 points; meaning the term premium component alone, without any change in earnings, can create such a gap in valuation.",
+      "Step 4, stress scenario: If the term premium rises by 0.5 percentage points (hypothetically), the P/E reaches 15.58, which is a 7.81 percent decline. For an index with higher-than-average duration, such as the Nasdaq 100, the impact will be greater."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The term premium is a model-based variable; just as three Federal Reserve models provide figures ranging from about 0.6 to 1.3 percentage points for the same concept, every result must be tested against multiple estimates, and no single number is the \"market truth.\"",
+      "The one-to-one transmission assumption is the upper bound of the impact. If the term premium increase coincides with improved earnings expectations, or if the equity risk premium compresses, the price may not fall at all; the predictive relationship of the discount rate is also weak over short horizons.",
+      "“The future is not written, but it is not lawless either; between fate and chaos lies a space called probability, where all our work takes place.” — Omid Dabbaghchi Mokri",
+      "This framework is a sensitivity assessment tool, not a forecast of market direction or a price target. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "You have decomposed the 10-year yield into rate expectations and term premium, and recorded the source and date of each component.",
+    "You have placed at least two independent term premium estimates side-by-side.",
+    "You have explicitly stated the assumption of transmission to the equity discount rate and considered the full transmission scenario only as an upper bound of the impact.",
+    "You have estimated the equity or index duration (from P/E or a cash flow model) before calculating sensitivity.",
+    "You have calculated the impact for a stress scenario as well, not just the recent change."
+   ],
+   "mistakes": [
+    "Equating every yield increase with a term premium increase; part of it may simply be a change in the expected path of monetary policy.",
+    "Comparing figures from two sources with different methodologies (e.g., constant-maturity yield and model-based yield) as a single series.",
+    "Ignoring differences in duration; growth indices and value indices do not respond identically to a rate shock.",
+    "Converting a sensitivity result into a price forecast, while earnings and the equity risk premium are also changing simultaneously."
+   ],
+   "terms": [
+    [
+     "Term Premium (صرف سررسید)",
+     "Additional yield for holding long-term bonds instead of rolling over short-term bonds; estimated via model."
+    ],
+    [
+     "Equity Duration (دیرش سهام)",
+     "Sensitivity of stock value to the discount rate; the further the cash flows, the higher the duration."
+    ],
+    [
+     "Gordon Growth Model (مدل رشد گوردون)",
+     "Price equals next year's cash flow divided by the difference between the discount rate and the growth rate."
+    ],
+    [
+     "Forward P/E (نسبت P/E آینده)",
+     "Price divided by forward 12-month earnings; its inverse is the forward earnings yield."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی کاریگەریی گۆڕانکارییەکانی Term Premium لەسەر هەڵسەنگاندنی پشکەکان",
+   "dek": "فێرکاریی چەندێتی‌کردنی ئەوەی چۆن گۆڕانی «سەرەی ماوە» (Term Premium) لە سوودی قەرزە 10 ساڵییەکانی ئەمریکا، لە ڕێگەی ڕێژەی داشکاندن و «ماوەی پشک» (Equity Duration)، دەگوازرێتەوە بۆ ڕێژەی نرخ بە قازانجی شاخصەکان؛ لەگەڵ جیاکردنەوەی سوودی قەرزەکان بۆ چاوەڕوانیی ڕێژەی سوود و سەرەی ماوە و ئەنجامدانی ژمێرکاریی هەنگاو بە هەنگاو لەسەر داتاکانی ئەم هەفتەیە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: سوودی 10 ساڵەی سەرووی 5 لەسەد و پشکی سەرەی ماوە لەو ڕێژەیە",
+     "t": [
+      "سوودی قەرزە خەزێنەییەکانی 10 ساڵەی ئەمریکا لە ڕێکەوتی 2026-12-21 لەسەر 5.02 لەسەد داخرا و گۆڕانکاریی مانگانەکەی تەنیا -0.02 یەکەی لەسەدی بوو؛ واتە ئاستی بەرزی ڕێژەی سوودە درێژخایەنەکان لەم مانگەدا جێگیر بووە. هاوکات شاخصی S&P 500 لە 7349.16 یەکە و ناسداک 100 لە 27897.92 یەکە داخراون و لە ماوەی یەک هەفتەدا بە ڕیز 5.22 و 7.5 لەسەد بەرز بوونەتەوە.",
+      "فیدراڵ ڕیزێڤ لە دانیشتنی 9ی دیسەمبەردا مەودای ئامانجی ڕێژەی فیدراڵی 1/4 یەکەی لەسەد بەرز کردەوە و گەیاندیە 4 تا 4-1/4 لەسەد. بەڵام پرسیاری سەرەکی بۆ پشکەکان ئەوەیە کە چ بەشێکی سوودی درێژخایەن لە «چاوەڕوانیی ڕێڕەوی ڕێژەی سوودی کورتخایەن» دێت و چ بەشێکی لە «قەرەبووی مەترسیی هێشتنەوەی قەرزە درێژخایەنەکان».",
+      "داشبۆردی فیدراڵ ڕیزێڤی سانفرانسیسکۆ بۆ 2026-12-21 سوودی 10 ساڵە 5.06 لەسەد، تێکڕای ڕێژەی شەوانەی چاوەڕوانکراو 3.74 لەسەد و سەرەی ماوەی 10 ساڵە 1.32 لەسەد ڕادەگەیەنێت. کۆی هەردوو بەشەکە بە وردی هەمان سوودە و پشکی سەرەی ماوە لە کۆی سوودەکە نزیکەی 26.09 لەسەد دەبێت. جیاوازیی 5.06 لەگەڵ ژمارەی 5.02ی داتای FRED لە جیاوازیی شێوازی پێوانەکردنی دوو سەرچاوەکە دێت و لە شیکاریدا دەبێت یەک سەرچاوە جێگیر بکرێت."
+     ]
+    },
+    {
+     "h": "چەمک: سەرەی ماوە، ڕێژەی داشکاندن و ماوەی پشک",
+     "t": [
+      "سەرەی ماوە (Term Premium) ئەو سوودە زیادەیەیە کە وەبەرهێنەر بۆ هێشتنەوەی قەرزە درێژخایەنەکان لە جیاتی خولانەوەی بەردەوامی قەرزە کورتخایەنەکان دەیەوێت. ئەم گۆڕاوە ڕاستەوخۆ نابینرێت و بە مۆدێل مەزەندە دەکرێت؛ مۆدێلە جیاوازەکانی فیدراڵ ڕیزێڤ لە ڕێکەوتە جیاوازەکاندا ئەوەیان بە نزیکەی 0.6، 0.9 و 1.3 یەکەی لەسەد نیشان داوە. بۆ نموونە، زنجیرەی Kim-Wright لە FRED بۆ 2026-12-04 ژمارەی 0.9048 لەسەدی تۆمار کردووە.",
+      "لە مۆدێلی داشکاندنی قازانجی دابەشکراو (مۆدێلی گەشەی گۆردۆن)، نرخی پشک یەکسانە بە تێچووی نەختینەی ساڵی داهاتوو دابەش بە جیاوازیی ڕێژەی داشکاندن و ڕێژەی گەشە، و نرخەکە هەستیارە بە ڕێژەی گەشەی هەڵبژێردراو. ڕێژەی داشکاندنی پشک دەکرێت دابەش بکرێت بۆ ڕێژەی بێ مەترسیی درێژخایەن لەگەڵ سەرەی مەترسیی پشک؛ سەرەی ماوە بەشێکە لە هەمان ڕێژەی بێ مەترسیی درێژخایەن. کەواتە ئەگەر سەرەی ماوە بەرز ببێتەوە و سەرەی مەترسیی پشک یان چاوەڕوانیی گەشەی قازانج قەرەبووی نەکەنەوە، ڕێژەی داشکاندن بەرز دەبێتەوە و ڕێژەی نرخ بە قازانج دادەبەزێت.",
+      "هەستیاریی نرخ بە ڕێژەی داشکاندن پێی دەوترێت «ماوەی پشک» (Equity Duration): ئەو پشکەی کە بەشێکی گەورەی بەهاکەی لە تێچووی نەختینەی دوورمەودادایە، وەک قەرزە درێژخایەنەکان بەرامبەر گۆڕانی ڕێژەی سوود هەستیارترە. هەر بۆیە شاخصە قورسەکان لە کۆمپانیا گەشەسەندووەکان، وەک ناسداک 100، بەزۆری بەرامبەر شۆکی سەرەی ماوە لاوازترن."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: ڕێژەی داشکاندن، نەک تەنیا قازانج، نرخ دەجوڵێنێت",
+     "t": [
+      "دیکۆ، ئەسڵۆن و سولەیمان (2004) لە Review of Accounting Studies نیشانیان دا کە نوسانی نرخ و بێتای پشک هەردووکیان پەیوەندیی ئەرێنییان لەگەڵ ماوەی پشک هەیە و پێوەری ماوەکەی ئەوان هۆکاری بەها (ڕێژەی بەهای دەفتەری بە بازاڕ)ی فاما و فرێنچ لە خۆ دەگرێت؛ واتە بەشێک لە جیاوازیی ڕەفتاری پشکە گەشەسەندوو و بەهاکێشەکان بەرامبەر ڕێژەی سوود، جیاوازیی ماوەکەیانە.",
+      "بێرنانکی و کاتنەر (2005) لە Journal of Finance مەزەندەیان کرد کە کەمبوونەوەیەکی چاوەڕواننەکراوی گریمانەیی 25 خاڵی بنەڕەتی لە ڕێژەی ئامانجی فیدراڵی لەگەڵ نزیکەی 1% بەرزبوونەوە لە شاخصە بەرفراوانەکانی پشکدا دەبێت، و لەوە گرنگتر ئەوەیە کە زۆرترین بەشی کاردانەوەکە لە گۆڕانی سوودی زیادەی چاوەڕوانکراو (سەرەی مەترسی) دێت، نەک لە گۆڕانی چاوەڕوانیی قازانج یان ڕێژەی ڕاستەقینە.",
+      "کۆکران (2011) لە وتاری سەرۆکایەتیی کۆمەڵەی دارایی ئەمریکا کۆی کردەوە کە نزیکەی هەموو نوسانی ڕێژەی نرخ بە قازانجی دابەشکراو پەیوەندی بە گۆڕانی ڕێژەی داشکاندنەوە هەیە؛ یەک یەکەی لەسەد بەرزبوونەوە لە سوودی قازانجی دابەشکراو، سوودی داهاتووی نزیکەی چوار یەکەی لەسەد زیاتر پێشبینی دەکات، هەرچەندە هاوکۆلکەی دیاریکردنی 9%ی ئەم پەیوەندییە بۆ پێشبینیی کورتخایەن بەرچاو نییە.",
+      "ئەزموونی 2023یش نیشانی دەدات پشکی سەرەی ماوە دەکرێت گەورە بێت: سوودی 10 ساڵە لە سەرەتای ژوئیە تا کۆتایی ئۆکتۆبەری ئەو ساڵە زیاتر لە 100 خاڵی بنەڕەتی بەرز بووەوە و مۆدێلە جۆراوجۆرەکان بەشێکی بەرچاوی ئەوەیان بۆ سەرەی ماوە گەڕاندەوە. لە ئاراستەی پێچەوانەدا، کڕینی 1.725 تریلیۆن دۆلاری قەرزەکان لە نێوان دیسەمبەری 2008 و مارسی 2010 سەرەی ماوەی 10 ساڵەی نێوان 38 تا 82 خاڵی بنەڕەتی کەم کردەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: جیاکردنەوەی سوود، گریمانەی گواستنەوە و ژمێرکاریی هەستیاری",
+     "t": [
+      "هەنگاوی یەکەم، جیاکردنەوەی سوود: گۆڕانی سوودی 10 ساڵە بۆ گۆڕانی چاوەڕوانیی ڕێژەی سوود و گۆڕانی سەرەی ماوە دابەش بکەن. لەسەر بنەمای هەمان داشبۆرد، لە 2ی دیسەمبەری 2025 سوودەکە 4.17 لەسەد بوو کە 3.02 لەسەدی چاوەڕوانیی ڕێژەی سوود و 1.15 یەکەی لەسەد سەرەی ماوە بوو؛ کەواتە سەرەی ماوە لە یەک ساڵدا 0.17 یەکەی لەسەد بەرز بووەتەوە.",
+      "هەنگاوی دووەم، گریمانەی گواستنەوە: دیاری بکەن چ کەرتێک لە گۆڕانی سەرەی ماوە دەگاتە ڕێژەی داشکاندنی پشک. گریمانەی گواستنەوەی تەواو (یەک بە یەک) سەقفی کاریگەرییەکە دەدات؛ ئەگەر هاوکات چاوەڕوانیی گەشەی قازانج یان سەرەی مەترسیی پشک بجووڵێت، کاریگەریی ڕاستەقینە بچووکتر یان گەورەتر دەبێت.",
+      "هەنگاوی سێیەم، ماوە: لە مۆدێلی گۆردۆن بە گریمانەی پێدانی تەواوی قازانج، پێچەوانەی سوودی قازانج (واتە ڕێژەی P/E) نزیککراوەیەک لە ماوەی پشکە. FactSet ڕێژەی P/Eی داهاتووی 12 مانگەی S&P 500ی 16.9 ڕاگەیاندووە کە لە تێکڕای 5 ساڵە (19.7) و 10 ساڵە (19.1) نزمترە.",
+      "هەنگاوی چوارەم، بەراوردکردنی مۆدێلەکان: هەمان ژمێرکاری بە مەزەندەی دووەمی سەرەی ماوە (بۆ نموونە زنجیرەی Kim-Wright) دووبارە بکەنەوە؛ ئەگەر ئەنجامەکە لەگەڵ مۆدێلی تر جیاوازیی زۆری هەیە، نەبوونی دڵنیایی مۆدێلەکە خۆی بەشێکە لە مەترسییەکە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: کاریگەریی 0.17 یەکەی لەسەد سەرەی ماوە لەسەر P/Eی شاخص",
+     "t": [
+      "هەنگاوی 1: سوودی قازانجی داهاتووی شاخص یەکسانە بە پێچەوانەی P/E: 100 دابەش بە 16.9 دەبێت 5.917 لەسەد. مەودای ئەو لەگەڵ سوودی 10 ساڵەی 5.02 لەسەد تەنیا 0.897 یەکەی لەسەد دەبێت؛ ئەم مەودا تەسکە نیشانی دەدات بالیفتی سەرەی مەترسیی پشک بەرامبەر ڕێژە بەرزەکان کەمە.",
+      "هەنگاوی 2: بە گریمانەی گواستنەوەی تەواو، بەرزبوونەوەی یەک ساڵەی 0.17 یەکەی لەسەدی سەرەی ماوە بۆ سوودی قازانج زیاد دەکەین: P/Eی نوێ یەکسانە بە 100 دابەش بە (5.917 + 0.17) واتە 16.43 دەبێت؛ گۆڕانکاری بەرامبەر 16.9 یەکسانە بە 2.78- لەسەد.",
+      "هەنگاوی 3: هەمان لەسەدی لەسەر ئاستی 7349.16ی شاخصی S&P 500 بەرامبەر نزیکەی 204.31 یەکەیە؛ واتە تەنیا بەشی سەرەی ماوە، بەبێ هیچ گۆڕانکارییەک لە قازانجدا، دەتوانێت وەها مەودایەک لە هەڵسەنگاندندا دروست بکات.",
+      "هەنگاوی 4، سیناریۆی گوشار: ئەگەر سەرەی ماوە 0.5 یەکەی لەسەد (گریمانەیی) بەرز ببێتەوە، P/E دەگاتە 15.58 کە دابەزینی 7.81 لەسەدییە. بۆ شاخصێک بە ماوەی سەرووی تێکڕا، وەک ناسداک 100، کاریگەرییەکە زیاتر دەبێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "سەرەی ماوە گۆڕاوێکی مۆدێلییە؛ هەر وەک چۆن سێ مۆدێلی فیدراڵ ڕیزێڤ بۆ یەک چەمک ژمارەی نزیکەی 0.6 تا 1.3 یەکەی لەسەد دەدەن، هەر ئەنجامێک دەبێت بە چەند مەزەندەیەک تاقی بکرێتەوە و هیچ ژمارەیەکی تاک «ڕاستیی بازاڕ» نییە.",
+      "گریمانەی گواستنەوەی یەک بە یەک سەقفی کاریگەرییەکە. ئەگەر بەرزبوونەوەی سەرەی ماوە هاوکات بێت لەگەڵ باشبوونی چاوەڕوانیی قازانج، یان سەرەی مەترسیی پشک پەست بێت، نرخ لەوانەیە هەر دانەبەزێت؛ پەیوەندیی پێشبینیکەری ڕێژەی داشکاندنیش لە ئاسۆی کورتدا لاوازە.",
+      "«داهاتوو نەنووسراوە، بەڵام بێیاساش نییە؛ لە نێوان چارەنووس و پشێویدا، بۆشایییەک هەیە بە ناوی ئەگەر کە هەموو کارەکانی ئێمە تێیدا ڕوو دەدەن.» — ئومێد دەباغچی مکری",
+      "ئەم چوارچێوەیە ئامێری پێوانی هەستیارییە، نەک پێشبینیی ئاراستەی بازاڕ یان ئامانجی نرخی. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "سوودی 10 ساڵەت بۆ چاوەڕوانیی ڕێژەی سوود و سەرەی ماوە جیا کردووەتەوە و سەرچاوە و ڕێکەوتی هەر بەشێکت تۆمار کردووە.",
+    "بە کەمترین ئاست دوو مەزەندەی سەربەخۆی سەرەی ماوەت تەنیشت یەک داناوە.",
+    "گریمانەی گواستنەوە بۆ ڕێژەی داشکاندنی پشکت بە ڕاشکاوی نووسیوە و سیناریۆی گواستنەوەی تەواوت تەنیا بە سەقفی کاریگەری زانیوە.",
+    "ماوەی پشک یان شاخصەکەت (لە P/E یان مۆدێلی تێچووی نەختینە) پێش ژمێرکاریی هەستیاری مەزەندە کردووە.",
+    "کاریگەرییەکەت بۆ سیناریۆیەکی گوشاریش ژماردووە، نەک تەنیا گۆڕانی ئەم دواییە."
+   ],
+   "mistakes": [
+    "یەکزانینی هەر بەرزبوونەوەیەکی سوود لەگەڵ بەرزبوونەوەی سەرەی ماوە؛ بەشێکی لەوانەیە تەنیا گۆڕانی چاوەڕوانیی ڕێڕەوی سیاسەتی دراویی بێت.",
+    "بەراوردکردنی ژمارەی دوو سەرچاوە بە شێوازی جیاواز (وەک سوودی جێگیر-ماوە و سوودی مۆدێلی) وەک زنجیرەیەکی تاک.",
+    "پشتگوێخستنی جیاوازیی ماوە؛ شاخصی گەشەسەندوو و شاخصی بەهاکێش وەڵامی یەکسان بۆ شۆکی ڕێژەی سوود نادەنەوە.",
+    "گۆڕینی ئەنجامی هەستیاری بۆ پێشبینیی نرخ، لە کاتێکدا قازانج و سەرەی مەترسیی پشکیش هاوکات دەگۆڕێن."
+   ],
+   "terms": [
+    [
+     "Term Premium (صرف سررسید)",
+     "سوودی زیادە بۆ هێشتنەوەی قەرزە درێژخایەنەکان لە جیاتی خولانەوەی قەرزە کورتخایەنەکان؛ بە مۆدێل مەزەندە دەکرێت."
+    ],
+    [
+     "Equity Duration (دیرش سهام)",
+     "هەستیاریی بەهای پشک بە ڕێژەی داشکاندن؛ هەرچەند تێچووی نەختینەکان دوورتر بن، ماوەکە زیاترە."
+    ],
+    [
+     "Gordon Growth Model (مدل رشد گوردون)",
+     "نرخ یەکسانە بە تێچووی نەختینەی ساڵی داهاتوو دابەش بە جیاوازیی ڕێژەی داشکاندن و ڕێژەی گەشە."
+    ],
+    [
+     "Forward P/E (نسبت P/E آینده)",
+     "نرخ دابەش بە قازانجی پێشبینیکراوی 12 مانگی داهاتوو؛ پێچەوانەکەی سوودی قازانجی داهاتووە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2111,5 +2289,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:17:14+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:17:20+00:00"
+  }
  }
 }

@@ -425,6 +425,174 @@
      "بازده ناشی از بازگرداندن دوره‌ای وزن‌ها به هدف، که در پرتفوی متنوع کالایی بخش مهمی از بازده است."
     ]
    ]
+  },
+  "en": {
+   "title": "GSCI and BCOM Commodity Indices: Differences in Weighting Methodology and Their Impact on Composition and Returns",
+   "dek": "Understand why two commodity benchmark indices with their 2027 weights create two different pictures of a market: one based on world production weight, where half is energy, and the other based on a mix of liquidity and production with diversification caps, and how this difference is reflected in the returns of the past week.",
+   "sections": [
+    {
+     "h": "Context: New 2027 Weights and a Volatile Week in Commodities",
+     "t": [
+      "S&P Dow Jones Indices announced the 2027 weights for the S&P GSCI on November 6, 2026, which will be implemented starting from the January roll period, beginning January 8, 2027. In this composition, the energy sector reference share is 51.15610%, and Brent crude continues to hold the largest weight.",
+      "Bloomberg also released the 2027 target weights for the BCOM index on October 29, 2026: energy decreased for the third consecutive year to 29.37%, precious metals saw the largest increase to 19.49%, and grains reached 20.61%, the lowest level in the index's history.",
+      "In the past week, according to the site's records, Brent rose 12.9% to close at $93.9, while the weekly change for gold was -3.5%, natural gas -7.09%, and silver -4.57%. Such divergence is the best test to observe the effect of the weighting methodology."
+     ]
+    },
+    {
+     "h": "Concept: World Production Weight vs. Liquidity and Production Mix with Caps",
+     "t": [
+      "The S&P GSCI, created by Goldman Sachs in 1991, is a World-Production Weighted index: the Commodity Production Weight (CPW) is determined based on a five-year average of global production and trading volume. Its logic is to represent the economic importance of a commodity; its consequence is a heavy concentration on energy.",
+      "BCOM calculates one percent liquidity for each contract and one percent production for each commodity, combining these two with a two-to-one ratio; meaning two-thirds of the weight comes from liquidity and one-third from production. Then, caps are applied: each individual commodity is capped at 15%, each commodity along with its derivatives at 25%, and each related group at 33%.",
+      "The result is that the GSCI is closer to a \"real commodity economy\" index, and the BCOM is closer to a \"diversified commodity basket\" index. Neither defines the commodity market alone; each is a different answer to the question of what a fair weight for a commodity is.",
+      "“Energy is the hidden vein of every economy; when its price jumps, no market can pretend it hasn't heard.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Weighting, Not the Commodity, Drives Index Returns",
+     "t": [
+      "Erb and Harvey (2006, Financial Analysts Journal; NBER version in 2005) showed that the high historical returns of commodity futures portfolios largely stem from the choice of weighting methodology; an equal-weighted long portfolio had near-zero excess returns over 25 years, and the returns of individual contracts were also on average near zero. The source of portfolio return is mostly the \"rebalancing return\" resulting from diversification.",
+      "Gorton and Rouwenhorst (2006, Financial Analysts Journal) argued that the commodity futures premium is more of a reward for providing insurance to producers than a price trend, and its risk premium during the study period was equal to the equity risk premium.",
+      "Tang and Xiong (2012, Financial Analysts Journal) showed that after the growth of index investment, the price correlation of non-energy commodity futures with oil increased, and this trend was significantly stronger in commodities included in the index than in those outside the index. This means the index composition itself affects price behavior."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Questions Before Using a Commodity Index",
+     "t": [
+      "Concentration: What is the share of the largest sector? In the GSCI, energy is more than half the weight, but in the BCOM, no group can exceed 33%.",
+      "Weighting Logic: Does the weight come from production or liquidity? Production weight reflects economic importance, but liquidity weight lowers the cost of large execution.",
+      "Annual Change: Weights are reviewed every year; in 2027, the largest increase for both indices was in precious metals, specifically gold and silver.",
+      "Source of Return: Part of the index return comes from rebalancing and the term structure, not just from spot price changes; comparing an index to the spot price of a single commodity is misleading."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: One Week, Two Indices, Two Results",
+     "t": [
+      "Step 1, Concentration Difference: The energy share in the GSCI minus its share in the BCOM equals 21.7861 percentage points, and the GSCI energy share is 18.1561 units higher than the BCOM's 33% group cap.",
+      "Step 2, Contribution of Brent, Gold, Gas, and Silver to GSCI weekly return (weight multiplied by change): Brent 2.3710, Gold -0.3129, Gas -0.2290, and Silver -0.0497 percentage points; the sum of these four components is 1.7794 percentage points.",
+      "Step 3, The same four commodities in BCOM: Brent 1.1075, Gold -0.5225, Gas -0.4978, and Silver -0.2082 percentage points; the sum is -0.1210 percentage points. This means in the same week, the contribution of these four commodities is positive in one index and negative in the other.",
+      "Step 4, The two-to-one logic in BCOM: For a hypothetical commodity with 6% liquidity and 3% production, the raw weight before caps becomes 5%. This calculation shows why a highly traded but low-production commodity receives a higher weight in BCOM than in GSCI. Note: Reference and target weights shift as prices move throughout the year, and this example only shows the contribution of four components, not the total index return."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Knowing the index name is not enough; a fund or product that tracks the \"commodity market\" may in practice have more than half of its risk in energy. Read the sector weights from the official document of that year.",
+      "Do not extrapolate the past return of a commodity index to the future of commodity prices; part of it comes from rebalancing and the term structure, and Erb and Harvey have warned about extrapolating past performance.",
+      "Index membership can increase the correlation of commodities with oil and reduce the diversification benefit during times of stress. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Check the energy sector share and the largest commodity in the current year's weight document.",
+    "Understand the weighting methodology: world production or a mix of liquidity and production.",
+    "Compare diversification caps with the actual weight of the groups.",
+    "Mark the implementation date of new weights and the roll period on your calendar.",
+    "Estimate the contribution of each component to the return by multiplying the weight by the price change."
+   ],
+   "mistakes": [
+    "Equating GSCI and BCOM as a \"commodity index\" without considering the energy weight.",
+    "Comparing futures index returns with changes in commodity spot prices.",
+    "Assuming weights remain constant throughout the year.",
+    "Ignoring the impact of index investment on commodity correlations."
+   ],
+   "terms": [
+    [
+     "Contract Production Weight (CPW)",
+     "GSCI Commodity Production Weight, which is constructed from a five-year average of global production and trading volume."
+    ],
+    [
+     "Commodity Liquidity Percentage",
+     "The liquidity share of each contract in BCOM, which determines two-thirds of the weight."
+    ],
+    [
+     "Rebalancing Return",
+     "Return resulting from periodically resetting weights to the target, which is an important part of the return in a diversified commodity portfolio."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوەرەکانی کاڵای GSCI و BCOM: جیاوازیی شێوازی کێشکردن و کاریگەرییەکەی لەسەر پێکهاتە و قازانج",
+   "dek": "تێبگە لەوەی بۆچی دوو پێوەری سەرەکیی کاڵا بە کێشەکانی ساڵی 2027-ی خۆیان، دوو وێنەی جیاواز لە بازاڕێک نیشان دەدەن: یەکێکیان بە کێشی بەرهەمهێنانی جیهانی کە نیوەی وزەیە و ئەوی دیکەیان بە تێکەڵەیەک لە شلێتی (نەقدینەیی) و بەرهەمهێنان و سەقفی فرەجۆری، و چۆن ئەم جیاوازییە لە قازانجی هەفتەی ڕابردوودا دەردەکەوێت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: کێشە نوێکانی 2027 و هەفتەیەکی پڕ لە گۆڕانکاری لە کاڵاکاندا",
+     "t": [
+      "کۆمپانیای S&P Dow Jones Indices لە 6ی نۆڤەمبەری 2026 کێشەکانی ساڵی 2027-ی پێوەری S&P GSCI-ی ڕاگەیاند کە لە خولی گۆڕانکاریی ژانویە، بە دەستپێکی 8ی ژانویەی 2027، جێبەجێ دەکرێت. لەم پێکهاتەیەدا، پشکی بەشی وزە 51.15610 لەسەدە و نەوتی برێنت هێشتا گەورەترین کێشی هەیە.",
+      "بلومبێرگیش لە 29ی ئۆکتۆبەری 2026 کێشە ئامانجدارەکانی 2027-ی پێوەری BCOM-ی بڵاوکردەوە: وزە بۆ سێیەم ساڵ لەسەریەک دابەزی و گەیشتە 29.37 لەسەد، کانزا گرانبەهاکان بە زۆرترین بەرزبوونەوە گەیشتنە 19.49 لەسەد و دانەوێڵەکان گەیشتنە 20.61 لەسەد، کە نزمترین ئاستی مێژوویی ئەم پێوەرەیە.",
+      "لە هەفتەی ڕابردوودا، بەپێی تۆماری ماڵپەڕەکە، برێنت 12.9 لەسەد بەرزبووەوە و لەسەر 93.9 دۆلار داخرا، لە کاتێکدا گۆڕانکاریی هەفتانەی زێڕ -3.5 لەسەد، گازی سروشتی -7.09 لەسەد و زیو -4.57 لەسەد بوو. ئەم جۆرە جیاوازییە باشترین تاقیکردنەوەیە بۆ بینینی کاریگەریی شێوازی کێشکردن."
+     ]
+    },
+    {
+     "h": "چەمک: کێشی بەرهەمهێنانی جیهانی بەرامبەر بە تێکەڵەی شلێتی و بەرهەمهێنان لەگەڵ سەقف",
+     "t": [
+      "پێوەری S&P GSCI کە گۆڵدمان ساکس لە 1991 دروستی کرد، پێوەرێکە بە کێشی بەرهەمهێنانی جیهانی (World-Production Weighted): کێشی گرێبەستی هەر کاڵایەک (CPW) لەسەر بنەمای تێکڕای پێنج ساڵەی بەرهەمهێنانی جیهانی و قەبارەی مامەڵەکان دیاری دەکرێت. لۆژیکەکەی نوێنەرایەتیکردنی گرنگیی ئابووریی کاڵاکەیە؛ دەرەنجامەکەشی چڕبوونەوەی زۆرە لەسەر وزە.",
+      "پێوەری BCOM بۆ هەر گرێبەستێک یەک لەسەدی شلێتی و بۆ هەر کاڵایەک یەک لەسەدی بەرهەمهێنان هەژمار دەکات و ئەم دووانە بە ڕێژەی دوو بە یەک تێکەڵ دەکات؛ واتە دوو لەسەر سێی کێشەکە لە شلێتییەوە و یەک لەسەر سێی لە بەرهەمهێنانەوە دێت. پاشان سەقفەکان جێبەجێ دەکرێن: هەر کاڵایەکی تاک بە ئەوپەڕی 15 لەسەد، هەر کاڵایەک لەگەڵ مشتەقەکانی بە ئەوپەڕی 25 لەسەد و هەر گروپێکی پەیوەندیدار بە ئەوپەڕی 33 لەسەد.",
+      "ئەنجامەکە ئەوەیە کە GSCI لە پێوەری «ئابووریی ڕاستەقینەی کاڵاکان» نزیکترە و BCOM لە پێوەری «سەبەتەی فرەجۆری کاڵایی». هیچ کامیان بازاڕی کاڵا بە تەنیا پێناسە ناکەن؛ هەر کامیان وەڵامێکی جیاوازە بۆ ئەم پرسیارەی کە کێشی دادپەروەرانەی کاڵایەک چییە.",
+      "«وزە دەماری شاراوەی هەر ئابوورییەکە؛ کاتێک نرخەکەی باز دەدات، هیچ بازاڕێک ناتوانێت خۆی لە بێئاگایی بدات.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: کێشکردن، نەک کاڵا، قازانجی پێوەرەکە دروست دەکات",
+     "t": [
+      "ئێرب و هارڤی (2006، Financial Analysts Journal؛ وەشانی NBER لە 2005) نیشانیاندا قازانجی مێژوویی بەرزی پۆرتفۆلیۆی داهاتووی کاڵاکان تا ڕادەیەکی زۆر لە هەڵبژاردنی شێوازی کێشکردنەوە سەرچاوە دەگرێت؛ پۆرتفۆلیۆی کڕین بە کێشی یەکسان لە 25 ساڵدا قازانجی زیادەی نزیک بە سفر بوو و قازانجی تاک-گرێبەستەکانیش بە تێکڕا نزیک بە سفر بوو. سەرچاوەی قازانجی پۆرتفۆلیۆ زیاتر «قازانجی هاوسەنگکردنەوەی دووبارە»-یە کە لە فرەجۆرییەوە دێت.",
+      "گۆرتۆن و ڕونهۆرست (2006، Financial Analysts Journal) مشتومڕیان کرد کە پاداشتی داهاتووی کاڵاکان زیاتر لە ڕەوتی نرخ، پاداشتی پێشکەشکردنی دڵنیاییە بە بەرهەمهێنەران و قازانجی مەترسییەکەی لە ماوەی لێکۆڵینەوەکەدا هاوتای قازانجی پشکەکان بوو.",
+      "تانگ و شیۆنگ (2012، Financial Analysts Journal) نیشانیاندا دوای گەشەی وەبەرهێنانی پێوەری، پەیوەندیی نرخی داهاتووی کاڵاکانی غەیری وزە لەگەڵ نەوت بەرزبووەوە و ئەم ڕەوتە لە کاڵاکانی ئەندامی پێوەرەکەدا بە شێوەیەکی بەرچاو بەهێزتر بوو لە کاڵاکانی دەرەوەی پێوەرەکە. واتە پێکهاتەی پێوەرەکە خۆی کاریگەری لەسەر ڕەفتاری نرخ دادەنێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار پرسیار پێش بەکارهێنانی پێوەرێکی کاڵایی",
+     "t": [
+      "چڕبوونەوە: پشکی گەورەترین بەش چەندە؟ لە GSCI وزە زیاتر لە نیوەی کێشەکەیە، بەڵام لە BCOM هیچ گروپێک ناتوانێت لە 33 لەسەد زیاتر بێت.",
+      "لۆژیکی کێش: کێشەکە لە بەرهەمهێنانەوە هاتووە یان لە شلێتی؟ کێشی بەرهەمهێنان گرنگیی ئابووری نیشان دەدات، بەڵام کێشی شلێتی تێچووی جێبەجێکردنی گەورە کەم دەکاتەوە.",
+      "گۆڕانی ساڵانە: کێشەکان هەموو ساڵێک پێداچوونەوەیان بۆ دەکرێت؛ لە 2027 گەورەترین بەرزبوونەوەی هەردوو پێوەرەکە لە کانزا گرانبەهاکان و لە زێڕ و زیودا بوو.",
+      "سەرچاوەی قازانج: بەشێک لە قازانجی پێوەرەکە لە هاوسەنگکردنەوەی دووبارە و پێکهاتەی کاتییەوە دێت، نەک تەنیا لە گۆڕانی نرخی نەقد؛ بەراوردکردنی پێوەر لەگەڵ نرخی نەقدی کاڵایەک هەڵخەڵەتێنەرە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: یەک هەفتە، دوو پێوەر، دوو ئەنجام",
+     "t": [
+      "هەنگاوی 1، جیاوازیی چڕبوونەوە: پشکی وزە لە GSCI کەمکردنەوەی پشکی لە BCOM یەکسانە بە 21.7861 یەکەی لەسەدی و پشکی وزەی GSCI بە ئەندازەی 18.1561 یەکە لە سەقفی گروپی 33 لەسەدیی BCOM بەرزترە.",
+      "هەنگاوی 2، پشکی برێنت، زێڕ، گاز و زیو لە قازانجی هەفتانەی GSCI (کێش لێکدانی گۆڕانکاری): برێنت 2.3710، زێڕ -0.3129، گاز -0.2290 و زیو -0.0497 یەکەی لەسەدی؛ کۆی ئەم چوار بەشە 1.7794 یەکەی لەسەدییە.",
+      "هەنگاوی 3، هەمان چوار کاڵاکە لە BCOM: برێنت 1.1075، زێڕ -0.5225، گاز -0.4978 و زیو -0.2082 یەکەی لەسەدی؛ کۆی -0.1210 یەکەی لەسەدی. واتە لە هەمان هەفتەدا، پشکی ئەم چوار کاڵایە لە پێوەرێکدا ئەرێنی و لەوی دیکەیاندا نەرێنییە.",
+      "هەنگاوی 4، لۆژیکی دوو بە یەک لە BCOM: بۆ کاڵایەکی گریمانەیی بە ڕێژەی شلێتی 6 و ڕێژەی بەرهەمهێنانی 3، کێشی خاوی پێش سەقفەکان یەکسانە بە 5 لەسەد. ئەم هەژمارکردنە نیشان دەدات بۆچی کاڵایەکی زۆر مامەڵەکراو بەڵام کەم بەرهەمهێنراو لە BCOM کێشی زیاتری لە GSCI وەردەگرێت. تێبینی: کێشە سەرەکی و ئامانجدارەکان بە جوڵەی نرخەکان لە درێژایی ساڵدا دەگۆڕێن و ئەم نموونەیە تەنیا پشکی چوار بەشەکە نیشان دەدات، نەک قازانجی کۆی پێوەرەکە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "زانینی ناوی پێوەرەکە بەس نییە؛ سندوق یان بەرهەمێک کە «بازاڕی کاڵا» دەدوێنێت، لە کرداردا ڕەنگە زیاتر لە نیوەی مەترسییەکەی وزە بێت. کێشی بەشەکان لە بەڵگەنامەی فەرمیی هەمان ساڵدا بخوێنەرەوە.",
+      "قازانجی ڕابردووی پێوەرێکی کاڵایی بۆ داهاتووی نرخی کاڵاکان مەخەمڵێنە؛ بەشێکی لە هاوسەنگکردنەوەی دووبارە و پێکهاتەی کاتییەوە هاتووە و ئێرب و هارڤی سەبارەت بە پێشبینیکردنی ئەنجامی ڕابردوو هۆشدارییان داوە.",
+      "ئەندامبوون لە پێوەردا دەتوانێت پەیوەندیی کاڵاکان لەگەڵ نەوت بەرز بکاتەوە و سوودی فرەجۆری لە کاتی فشاردا کەم بکاتەوە. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پشکی بەشی وزە و گەورەترین کاڵا لە بەڵگەنامەی کێشەکانی ساڵی ئێستادا ببینە.",
+    "شێوازی کێشکردن بناسە: بەرهەمهێنانی جیهانی یان تێکەڵەی شلێتی و بەرهەمهێنان.",
+    "سەقفەکانی فرەجۆری لەگەڵ کێشی ڕاستەقینەی گروپەکان بەراورد بکە.",
+    "مێژووی جێبەجێکردنی کێشە نوێیەکان و خولی گۆڕانکاری لە ڕۆژژمێردا دابنێ.",
+    "پشکی هەر بەشێک لە قازانج بە لێکدانی کێش لە گۆڕانی نرخدا مەزەندە بکە."
+   ],
+   "mistakes": [
+    "یەکخستنی GSCI و BCOM وەک «پێوەری کاڵا» بەبێ سەرنجدان بە کێشی وزە.",
+    "بەراوردکردنی قازانجی پێوەری داهاتوو لەگەڵ گۆڕانی نرخی نەقدی کاڵا.",
+    "گریمانەی نەگۆڕمانی کێشەکان لە درێژایی ساڵدا.",
+    "پشتگوێخستنی کاریگەریی وەبەرهێنانی پێوەری لەسەر پەیوەندیی کاڵاکان."
+   ],
+   "terms": [
+    [
+     "Contract Production Weight (CPW)",
+     "کێشی گرێبەستی GSCI کە لە تێکڕای پێنج ساڵەی بەرهەمهێنانی جیهانی و قەبارەی مامەڵەکان دروست دەکرێت."
+    ],
+    [
+     "Commodity Liquidity Percentage",
+     "پشکی شلێتیی هەر گرێبەستێک لە BCOM کە دوو لەسەر سێی کێشەکە دیاری دەکات."
+    ],
+    [
+     "Rebalancing Return",
+     "قازانجی سەرچاوەگرتوو لە گەڕاندنەوەی خولیی کێشەکان بۆ ئامانج، کە لە پۆرتفۆلیۆی فرەجۆری کاڵاییدا بەشێکی گرنگی قازانجە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2149,5 +2317,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:04:47+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:04:52+00:00"
+  }
  }
 }

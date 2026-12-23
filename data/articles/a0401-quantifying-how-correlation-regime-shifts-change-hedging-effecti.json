@@ -438,6 +438,180 @@
      "مدل چندمتغیرهٔ همبستگی متغیر با زمان که GARCH تک‌متغیره را با مدل پارامتری ساده برای همبستگی ترکیب می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the Effect of Correlation Regime Shifts on Hedging Effectiveness",
+   "dek": "An educational guide on quantifying why the optimal hedge ratio and Hedge Effectiveness shift with correlation regime changes, and how to calculate the break-even point for a static hedge using the last two weeks of data for equities, bonds, and gold.",
+   "sections": [
+    {
+     "h": "Context: Two weeks, two hedging instruments, and two different outcomes",
+     "t": [
+      "During the week of December 7–11, following the Federal Reserve rate hike, the S&P 500 closed at 7066.17, down 3.16%. In the same week, the 10-year U.S. Treasury yield fell by 13 basis points to 4.88%; meaning bond prices rose and acted as a hedge. However, gold fell 3.9% on December 10, moving downward alongside equities.",
+      "The following week, the direction reversed: the S&P 500 rose about 3.3% and the 10-year yield increased by 10 basis points to 4.98%. Cboe reported that investors liquidated existing hedges during the previous week's decline, and the one-month SPX skew moved from the 90th percentile to the 57th percentile. In the site's data, the S&P 500 closed at 7349.16 on 2026-12-21 with a weekly gain of 5.22%, the 10-year yield is 5.02%, and the one-week change in gold is -3.5%.",
+      "The practical conclusion of these two weeks is clear: the effectiveness of a hedging instrument is not its static property; it is a function of its correlation with the portfolio in the current regime. It is this correlation that changes sign with inflation news, central bank decisions, or liquidity shocks."
+     ]
+    },
+    {
+     "h": "Concept: Minimum-variance hedge ratio and effectiveness equal to the square of the correlation",
+     "t": [
+      "If a portfolio with standard deviation σp is combined with weight w of an instrument with standard deviation σh, the variance of the combination is σp² + w²σh² + 2wρσpσh. Minimizing this expression with respect to w yields the minimum-variance hedge ratio: w* = −ρσp/σh. Substituting w* into the formula, the remaining variance becomes σp²(1 − ρ²); thus, the share of variance reduction, i.e., hedge effectiveness, is exactly ρ².",
+      "Two implications of this relationship are often overlooked. First, effectiveness works with the square of the correlation: a correlation of -0.5 only eliminates 25% of the variance. Second, w* is constructed with ρ in the estimation period; if the regime changes and the weight remains constant, the variance formula is calculated with the new ρ, and the hedge may increase risk.",
+      "Estimating ρ with a fixed rolling window shows regime changes with a lag. Engle's Dynamic Conditional Correlation (DCC) model was designed for this: it combines the flexibility of univariate GARCH with a parsimonious parametric model for correlations and is estimated using a simple two-step method."
+     ]
+    },
+    {
+     "h": "Research evidence: Correlation in a bear market, the effect of heteroskedasticity, and the stock-bond relationship",
+     "t": [
+      "Longin and Solnik (2001), using extreme value theory, showed that the assumption of joint normality is rejected for the negative tail but not for the positive tail; correlation is not dependent on volatility itself, but on market trends, and it increases in a bear market, not in a bull market. This means that hedging through diversification becomes weaker precisely on days of decline.",
+      "Forbes and Rigobon (2002) warned that heteroskedasticity biases contagion tests based on correlation coefficients; after correction, there is almost no increase in unconditional correlation, and what exists is 'interdependence.' For a risk manager, this means the raw correlation of a volatile period should not be compared with a calm period without adjustment.",
+      "Connolly, Stivers, and Sun (2005) found a negative relationship between stock market uncertainty measures and the future correlation of stock and bond returns: on days of rising implied volatility, bond returns are high relative to stocks, and the diversification benefits of stocks and bonds increase with uncertainty. The week of the Federal Reserve rate hike in December was an example of this pattern.",
+      "Ang and Bekaert (2002), using a regime-switching model, showed that correlations and volatilities increase in bad periods, but diversification remains valuable; the cost of ignoring regimes is small for an all-equity portfolio but becomes large when a conditionally risk-free asset is available."
+     ]
+    },
+    {
+     "h": "Analytical framework: Monitoring the hedge at three levels",
+     "t": [
+      "Level one, sign: Assess the sign of the short-term correlation between the portfolio and the hedging instrument using short and long windows simultaneously; a difference in the sign of the two windows is an early warning of a regime shift.",
+      "Level two, magnitude: Report effectiveness as ρ², not ρ; a moderate negative correlation is a weak hedge.",
+      "Level three, break-even: For the current hedge weight, calculate the correlation at which the hedge no longer reduces risk. It is obtained by equating the hedged and unhedged variance: break-even ρ = −wσh/(2σp). The distance of the current ρ to this threshold is the hedge's margin of safety.",
+      "Rebalancing rule: Instead of a fixed calendar, review the weight when the DCC estimate crosses halfway to the break-even threshold, and keep an alternative hedge with a different mechanism (e.g., put options) for a regime where the stock-bond correlation becomes positive."
+     ]
+    },
+    {
+     "h": "Example using today's data: Static hedge with bonds and gold in two regimes",
+     "t": [
+      "Step 1, effect of the week of December 7–11: With a hypothetical duration of 8 for 10-year bonds, a 13-basis-point drop in yield means an approximate 1.04% increase in bond prices. On a hypothetical $1,000,000 stock portfolio, the stock loss is $31,600 and the bond gain is $10,400; the hedge offset 32.91% of the loss. An equivalent amount of gold, with a 3.9% drop, would have added $39,000 in losses.",
+      "Step 2, optimal hedge ratio: With a hypothetical annual standard deviation of 16% for stocks and 8% for the hedging instrument and a hypothetical correlation of -0.5, the optimal weight w* = 0.5 × 16 / 8 = 1. The unhedged variance is 256 and the hedged variance is 192; a 25% reduction, equal to ρ².",
+      "Step 3, regime shift: If the correlation moves to positive 0.3 (hypothetical) and weight 1 remains constant, the combined variance becomes 396.8; meaning the hedge has increased risk by 55% compared to the unhedged state.",
+      "Step 4, break-even threshold: With the same parameters, the break-even ρ is -0.25; meaning any correlation higher than -0.25, even if still negative, makes the hedge with weight 1 loss-making. The margin of safety of the previous regime was only 0.25 correlation units.",
+      "Step 5, recalibration in the new regime: If a correlation of -0.2 (hypothetical) is estimated, the optimal weight is 0.4 and effectiveness is only 4%; meaning the same instrument is almost ineffective in the new regime, and maintaining the previous weight was a larger error."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Estimation error: Correlation estimated from short data contains noise and mechanically rises during a volatile period; correct for the heteroskedasticity effect before rebalancing the weight.",
+      "Tail risk: Correlation increases precisely in a bear market; historical average effectiveness is not the effectiveness on a crisis day. Calculate the stress scenario with a pessimistic correlation separately.",
+      "Rebalancing cost: Every change in hedge weight has transaction costs and taxes; set the change threshold so that it does not react to noise.",
+      "“Average annual return won't tell you where you stand in the worst year, and life is lived in years, not in averages.” — Omid Dabbaghchi Mokri",
+      "Design the hedge based on the break-even threshold and the pessimistic scenario, not based on the average correlation. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Monitor the correlation of the portfolio and the hedging instrument with two short and long windows.",
+    "Report effectiveness as the square of the correlation.",
+    "Calculate the break-even correlation threshold for the current hedge weight.",
+    "For conditional correlation, use models such as DCC, not just a fixed window.",
+    "Assess the stress scenario with positive stock and bond correlation separately."
+   ],
+   "mistakes": [
+    "Maintaining the estimated hedge ratio from the previous regime.",
+    "Reading a moderate negative correlation as a strong hedge; effectiveness is with ρ².",
+    "Comparing the raw correlation of a volatile period with a calm period without adjustment.",
+    "Assuming that gold or bonds are a safe haven in every shock; December showed the opposite for gold."
+   ],
+   "terms": [
+    [
+     "Minimum-Variance Hedge Ratio",
+     "A weight of the hedging instrument that minimizes the combined variance and is equal to negative correlation multiplied by the ratio of standard deviations."
+    ],
+    [
+     "Hedge Effectiveness",
+     "The share of variance reduction with an optimal hedge, which is equal to the square of the correlation coefficient."
+    ],
+    [
+     "Dynamic Conditional Correlation (DCC)",
+     "A multivariate time-varying correlation model that combines univariate GARCH with a simple parametric model for correlation."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمکردنەوەی کاریگەریی گۆڕانکارییەکانی ڕژێمی پەیوەندیی ئاماری (Correlation) لەسەر کاریگەریی هێجینگ (Hedging)",
+   "dek": "فێرکاریی کەمکردنەوەی ئەوەی کە بۆچی ڕێژەی هێجی ئۆپتیماڵ و کاریگەریی هێج (Hedge Effectiveness) لەگەڵ گۆڕانی ڕژێمی پەیوەندیی ئاماری دەگۆڕێن، و چۆن بە داتای دوو هەفتەی ڕابردووی پشک، قەرزەکان و زێڕ دەکرێت خاڵی یەکسانبوونی (Break-even) هێجێکی جێگیر حیساب بکرێت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دوو هەفتە، دوو ئامرازی هێج و دوو ئەنجامی جیاواز",
+     "t": [
+      "لە هەفتەی ٧ تا ١١ی دیسەمبەر، دوای بەرزکردنەوەی ڕێژەی سوود لەلایەن فیدراڵ ڕیزێڤ، S&P 500 بە دابەزینی ٣.١٦٪ لە ٧٠٦٦.١٧ داخرا. لە هەمان هەفتەدا قازانجی قەرزە ١٠ ساڵییەکانی ئەمریکا ١٣ خاڵی بنەڕەتی (bp) دابەزی و گەیشتە ٤.٨٨٪؛ واتە نرخی قەرزەکان بەرز بووەوە و ڕۆڵی هێجی بینی. بەڵام زێڕ لە ١٠ی دیسەمبەر ٣.٩٪ دابەزی و لەگەڵ پشکەکاندا دابەزی.",
+      "هەفتەی دواتر ئاڕاستەکە گۆڕا: S&P 500 نزیکەی ٣.٣٪ بەرز بووەوە و قازانجی ١٠ ساڵیی ١٠ خاڵی بنەڕەتی بەرز بووەوە و گەیشتە ٤.٩٨٪. Cboe ڕایگەیاند کە لە دابەزینی هەفتەی پێشوودا وەبەرهێنەران هێجە هەبووەکانیان نقد کردووە و چەماوەیی (Skewness) یەک مانگەی SPX لە سەدەی ٩٠ گەیشتە سەدەی ٥٧. لە داتای سایتەکەدا، S&P 500 لە ٢٠٢٦-١٢-٢١ لە ٧٣٤٩.١٦ داخرا بە گەشەی هەفتانەی ٥.٢٢٪، قازانجی ١٠ ساڵیی ٥.٠٢٪ و گۆڕانی یەک هەفتەی زێڕ -٣.٥٪ بوو.",
+      "ئەنجامی کردەیی ئەم دوو هەفتەیە ڕوونە: کاریگەریی ئامرازێکی هێج تایبەتمەندییەکی جێگیری نییە، بەڵکو تابعێکە لە پەیوەندیی ئامارییەکەی لەگەڵ پۆرتفۆلیۆ لە ڕژێمی ئێستادا. هەر ئەم پەیوەندییەیە کە بە هەواڵی هەڵاوسان، بڕیاری بانکی ناوەندی یان شۆکی نەختینەیی نیشانەکەی دەگۆڕێت."
+     ]
+    },
+    {
+     "h": "چەمک: ڕێژەی هێجی کەمترین-ڤاریانس و کاریگەریی یەکسان بە دووجای پەیوەندیی ئاماری",
+     "t": [
+      "ئەگەر پۆرتفۆلیۆ بە لادانی پێوانەیی σp لەگەڵ کێشی w لە ئامرازێک بە لادانی پێوانەیی σh تێکەڵ بکەین، ڤاریانسی تێکەڵەکە یەکسانە بە σp² + w²σh² + 2wρσpσh. کەمکردنەوەی ئەم دەستەواژەیە بەرامبەر بە w، ڕێژەی هێجی کەمترین-ڤاریانس دەدات: w* = −ρσp/σh. بە دانانی w* لە فۆرمولەکەدا، ڤاریانسی ماوە یەکسان دەبێت بە σp²(1 − ρ²)؛ کەواتە بەشی کەمبوونەوەی ڤاریانس، واتە کاریگەریی هێج، بە وردی ρ²یە.",
+      "دوو دەرەنجامی ئەم پەیوەندییە کەمتر دەبینرێت. یەکەم، کاریگەریی بە دووجای پەیوەندیی ئاماری کار دەکات: پەیوەندیی ئاماریی نەرێنی ٠.٥ تەنها ٢٥٪ی ڤاریانس لادەبات. دووەم، w* بە ρ لە ماوەی خەمڵاندندا دروست دەبێت؛ ئەگەر ڕژێم بگۆڕێت و کێشەکە جێگیر بمێنێتەوە، فۆرمولی ڤاریانس بە ρی نوێ حیساب دەکرێت و هێجەکە ڕەنگە مەترسییەکە زیاد بکات.",
+      "خەمڵاندنی ρ بە پەنجەرەی خلیسکاوی جێگیر، گۆڕانی ڕژێم بە دواکەوتنەوە نیشان دەدات. مۆدێلی پەیوەندیی ئاماریی مەرجدار و دینامیکی (DCC)ی ئینگڵ بۆ هەر ئەمە دیزاین کرا: نەرمی GARCHی تاک-گۆڕەکی لەگەڵ مۆدێلی پارامتریی پاشەکەوتکەرانە بۆ پەیوەندییەکان تێکەڵ دەکات و بە ڕێگەی دوو قۆناغی سادە خەمڵێندراوە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: پەیوەندیی ئاماری لە بازاڕی دابەزیندا، کاریگەریی نایەکسانیی ڤاریانس و پەیوەندیی پشک و قەرزەکان",
+     "t": [
+      "لۆنگن و سۆلنیک (Longin and Solnik, 2001) بە تیۆری بەها سنوورییەکان نیشانیان دا کە گریمانەی ئاسایی بوونی هاوبەش بۆ دمە نەرێنییەکە ڕەت دەکرێتەوە بەڵام بۆ دمە ئەرێنییەکە نەخێر؛ پەیوەندیی ئاماری بە خودی نوسانەوە بەند نییە، بەڵکو بە ڕەوتی بازاڕەوە بەندە و لە بازاڕی دابەزیندا زیاد دەکات، نەک لە بازاڕی بەرزبوونەوەدا. واتە هێج بە هەمەجۆرکردن بە وردی لە ڕۆژانی دابەزیندا لاوازتر دەبێت.",
+      "فۆربس و ریگۆبۆن (Forbes and Rigobon, 2002) هۆشدارییان دا کە نایەکسانیی ڤاریانس، تاقیکردنەوەکانی بڵاوبوونەوە (Contagion) بەپێی کۆئێفیسیێنتی پەیوەندیی ئاماری تووشی لادان (Bias) دەکات؛ دوای چاکسازی، نزیکەی هیچ زیادبوونێک لە پەیوەندیی ئاماریی بێ-مەرجدا نابینرێت و ئەوەی هەیە «پەیوەندیی متقابل»ە. بۆ بەڕێوەبەری مەترسی واتە پەیوەندیی ئاماریی خاوی ماوەی پڕ-نوسان نابێت بەبێ چاکسازی لەگەڵ ماوەی ئارامدا بەراورد بکرێت.",
+      "کۆنلی، ستایڤەرز و سان (Connolly, Stivers and Sun, 2005) پەیوەندییەکی نەرێنییان لەنێوان پێوەرەکانی نادڵنیایی بازاڕی پشک و پەیوەندیی ئاماریی داهاتووی قازانجی پشک و قەرزەکان دۆزییەوە: لە ڕۆژانی بەرزبوونەوەی نوسانی ضمنی، قازانجی قەرزەکان بەرامبەر بە پشکەکان بەرزە و سوودەکانی هەمەجۆرکردنی پشک و قەرزەکان بە نادڵنیایی زیاد دەکات. هەفتەی بەرزکردنەوەی ڕێژەی فیدراڵ ڕیزێڤ لە دیسەمبەردا نموونەی هەر ئەم ئەلگۆیە بوو.",
+      "ئەنگ و بێکارت (Ang and Bekaert, 2002) بە مۆدێلی ڕژێم-سویتچینگ نیشانیان دا پەیوەندییە ئامارییەکان و نوسانەکان لە ماوە خراپەکاندا زیاد دەکەن، بەڵام هەمەجۆرکردن هێشتا بەنرخە؛ تێچووی پشتگوێخستنی ڕژێمەکان بۆ پۆرتفۆلیۆی تەنها-پشک بچووکە بەڵام کاتێک دارایی مەرجدار بەبێ مەترسی لەبەردەستدا بێت گەورە دەبێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چاودێریکردنی هێج لە سێ ئاستدا",
+     "t": [
+      "ئاستی یەکەم، نیشانە: نیشانەی پەیوەندیی ئاماریی کورتخایەنی پۆرتفۆلیۆ و ئامرازی هێج بە پەنجەرەی کورت و درێژ بە هاوکات بپێون؛ جیاوازیی نیشانەی دوو پەنجەرەکە هۆشدارییەکی پێشوەختەی گۆڕانی ڕژێمە.",
+      "ئاستی دووەم، قەبارە: کاریگەریی بە شێوەی ρ² ڕاپۆرت بکەن، نەک ρ؛ پەیوەندیی ئاماریی نەرێنیی مامناوەند هێجێکی لاوازە.",
+      "ئاستی سێیەم، یەکسانبوون (Break-even): بۆ کێشی ئێستای هێج، پەیوەندییەکی ئاماری حیساب بکەن کە تێیدا هێجەکە چیتر مەترسی کەم ناکاتەوە. لە یەکسان دانانی ڤاریانسی هێج-کراو و بێ-هێج بەدەست دێت: ρی یەکسانبوون = −wσh/(2σp). مەودای ρی ئێستا تا ئەم سنوورە، حاشییەی ئاسایشی هێجە.",
+      "قاعیدەی ڕێکخستنەوە: لە جیاتی ڕۆژژمێری جێگیر، کاتێک خەمڵاندنی DCC لە نیوەی مەودای تا سنووری یەکسانبوون تێپەڕی کێشەکە پێداچوونەوەی بۆ بکەن، و هێجی جێگرەوە بە میکانیزمی جیاواز (بۆ نموونە ئۆپشنی فرۆشتن) بۆ ڕژێمێک بهێڵنەوە کە تێیدا پەیوەندیی ئاماریی پشک و قەرزەکان ئەرێنی دەبێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: هێجی جێگیر بە قەرزەکان و زێڕ لە دوو ڕژێمدا",
+     "t": [
+      "هەنگاوی ١، کاریگەریی هەفتەی ٧ تا ١١ی دیسەمبەر: بە ماوەی گریمانەیی ٨ بۆ قەرزە ١٠ ساڵییەکان، دابەزینی ١٣ خاڵی بنەڕەتیی قازانج واتە گەشەی نزیکەی ١.٠٤٪ی نرخی قەرزەکان. لەسەر پۆرتفۆلیۆی پشکی گریمانەیی ١٠٠٠٠٠٠ دۆلاری، زیانی پشکەکان ٣١٦٠٠ دۆلار و قازانجی قەرزەکان بە هەمان قەبارە ١٠٤٠٠ دۆلارە؛ هێجەکە ٣٢.٩١٪ی زیانەکەی قەرەبوو کردەوە. زێڕی هاوشێوە بە دابەزینی ٣.٩٪، ٣٩٠٠٠ دۆلار زیانی زیاد دەکرد.",
+      "هەنگاوی ٢، ڕێژەی هێجی ئۆپتیماڵ: بە لادانی پێوانەیی ساڵانەی گریمانەیی ١٦٪ بۆ پشکەکان و ٨٪ بۆ ئامرازی هێج و پەیوەندیی ئاماریی گریمانەیی نەرێنی ٠.٥، کێشی ئۆپتیماڵ w* = ٠.٥ × ١٦ / ٨ = ١ە. ڤاریانسی بێ-هێج ٢٥٦ و ڤاریانسی هێج-کراو ١٩٢یە؛ کەمبوونەوەی ٢٥٪، یەکسان بە ρ².",
+      "هەنگاوی ٣، گۆڕانی ڕژێم: ئەگەر پەیوەندیی ئاماری بۆ ئەرێنی ٠.٣ (گریمانەیی) بڕوات و کێشی ١ جێگیر بمێنێتەوە، ڤاریانسی تێکەڵەکە ٣٩٦.٨ دەبێت؛ واتە هێجەکە مەترسییەکەی ٥٥٪ زیاتر لە دۆخی بێ-هێج کردووە.",
+      "هەنگاوی ٤، سنووری یەکسانبوون: بە هەمان پارامەترەکان ρی یەکسانبوون یەکسانە بە −٠.٢٥؛ واتە هەر پەیوەندییەکی ئاماری لە سەرووی نەرێنی ٠.٢٥، تەنانەت ئەگەر هێشتا نەرێنیش بێت، هێج بە کێشی ١ زیان-بەخش دەکات. حاشییەی ئاسایشی ڕژێمی پێشوو تەنها ٠.٢٥ یەکەی پەیوەندیی ئاماری بوو.",
+      "هەنگاوی ٥، کالیبراسیۆنی دووبارە لە ڕژێمی نوێدا: ئەگەر پەیوەندیی ئاماری نەرێنی ٠.٢ (گریمانەیی) خەمڵێندرێت، کێشی ئۆپتیماڵ ٠.٤ و کاریگەریی تەنها ٤٪ە؛ واتە هەمان ئامراز لە ڕژێمی تازەدا نزیکەی بێ-کاریگەرە و هێشتنەوەی کێشی پێشوو هەڵەیەکی گەورەتر بوو."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور بکەونەوە",
+     "t": [
+      "هەڵەی خەمڵاندن: پەیوەندیی ئاماریی خەمڵێندراو لە داتای کورتدا دەنگ (Noise)ی هەیە و لە ماوەی پڕ-نوساندا بە شێوەی میکانیکی زیاد دەکات؛ پێش ڕێکخستنەوەی کێش، کاریگەریی نایەکسانیی ڤاریانس چاک بکەن.",
+      "مەترسیی دم (Tail Risk): پەیوەندیی ئاماری بە وردی لە بازاڕی دابەزیندا زیاد دەکات؛ کاریگەریی مامناوەندی مێژوویی، کاریگەریی لە ڕۆژی قەیراندا نییە. سیناریۆی توندوتیژی بە پەیوەندیی ئاماریی گەشبینانە بە جیا حیساب بکەن.",
+      "تێچووی ڕێکخستنەوە: هەر گۆڕانکارییەکی کێشی هێج تێچووی مامەڵە و باجی هەیە؛ سنووری گۆڕانکارییەکە بە جۆرێک دابنێن کە کاردانەوە بۆ دەنگ نەبێت.",
+      "«تێکڕای قازانجی ساڵانە پێت ناڵێت لە خراپترین ساڵدا لە کوێ وەستاویت؛ و ژیان لە ساڵەکاندا تێدەپەڕێت، نەک لە تێکڕاکاندا.» — ئومێد دەباغچی مکری",
+      "هێجەکە بەپێی سنووری یەکسانبوون و سیناریۆی گەشبینانە دیزاین بکەن، نەک بەپێی پەیوەندیی ئاماریی مامناوەند. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پەیوەندیی ئاماریی پۆرتفۆلیۆ و ئامرازی هێج بە دوو پەنجەرەی کورت و درێژ چاودێری بکەن.",
+    "کاریگەریی بە شێوەی دووجای پەیوەندیی ئاماری ڕاپۆرت بکەن.",
+    "سنووری پەیوەندیی ئاماریی یەکسانبوون بۆ کێشی ئێستای هێج حیساب بکەن.",
+    "بۆ پەیوەندیی ئاماریی مەرجدار لە مۆدێلەکانی وەک DCC کەڵک وەربگرن، نەک تەنها پەنجەرەی جێگیر.",
+    "سیناریۆی توندوتیژی بە پەیوەندیی ئاماریی ئەرێنیی پشک و قەرزەکان بە جیا بپێون."
+   ],
+   "mistakes": [
+    "جێگیر هێشتنەوەی ڕێژەی هێجی خەمڵێندراو لە ڕژێمی پێشوودا.",
+    "خوێندنەوەی پەیوەندیی ئاماریی نەرێنیی مامناوەند وەک هێجی بەهێز؛ کاریگەریی بە ρ²یە.",
+    "بەراوردکردنی پەیوەندیی ئاماریی خاوی ماوەی پڕ-نوسان لەگەڵ ماوەی ئارام بەبێ چاکسازی.",
+    "گریمانەی ئەوەی کە زێڕ یان قەرزەکان لە هەر شۆکێکدا پەناگەن؛ دیسەمبەر پێچەوانەکەی بۆ زێڕ نیشان دا."
+   ],
+   "terms": [
+    [
+     "Minimum-Variance Hedge Ratio",
+     "کێشێک لە ئامرازی هێج کە ڤاریانسی تێکەڵەکە کەم دەکاتەوە و یەکسانە بە نەرێنیی پەیوەندیی ئاماری لێکدانی ڕێژەی لادانی پێوانەییەکان."
+    ],
+    [
+     "Hedge Effectiveness",
+     "بەشی کەمبوونەوەی ڤاریانس بە هێجی ئۆپتیماڵ کە یەکسانە بە دووجای کۆئێفیسیێنتی پەیوەندیی ئاماری."
+    ],
+    [
+     "Dynamic Conditional Correlation (DCC)",
+     "مۆدێلی فرە-گۆڕەکیی پەیوەندیی ئاماریی گۆڕاو بە کات کە GARCHی تاک-گۆڕەکی لەگەڵ مۆدێلی پارامتریی سادە بۆ پەیوەندیی ئاماری تێکەڵ دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2186,5 +2360,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:35+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:41+00:00"
+  }
  }
 }

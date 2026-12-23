@@ -379,6 +379,186 @@
      "پراکندگی اجرای معاملات یک سهم میان سکوهای متعدد."
     ]
    ]
+  },
+  "en": {
+   "title": "Dark Pools and Off-Exchange Trading: Volume Share and Impact on Price Discovery",
+   "dek": "Learn how half of U.S. equity volume is now executed off-exchange, how this volume is divided between dark pools and internalization, and what research says about its impact on price discovery.",
+   "sections": [
+    {
+     "h": "Context: Volatile December weeks and a market where half is unseen",
+     "t": [
+      "The Dow Jones Industrial Average fell by approximately 1,767 points in the week ending December 12, 2026; a week marked by the Federal Reserve's hawkish tone, 3.7% inflation, and uncertainty regarding AI infrastructure financing. A week later, the tide turned: the S&P 500 closed at 7349.16 on December 21, with a weekly return of 5.22%, and the Nasdaq 100 grew by 7.5% in the same period.",
+      "In such volatility, an important structural question is often overlooked: where is this massive volume executed? According to U.S. Securities and Exchange Commission estimates republished in a December 2 report, 17 national exchanges executed only about 50.1% of equity volume, while off-exchange venues, including Alternative Trading Systems (ATS) and wholesalers, accounted for approximately 49.9% of volume in January 2026.",
+      "According to Cboe, 2025 was the first year that off-exchange trading exceeded half of total U.S. equity volume, reaching 50.6%; that is 3.61 percentage points higher than the previous year."
+     ]
+    },
+    {
+     "h": "Concept: Dark pool, order internalization, and their difference from lit exchanges",
+     "t": [
+      "A dark pool is a trading system that does not publicly display orders before execution. These systems allow for price improvement but do not guarantee order execution; the price is usually derived from lit exchanges, and the trade is reported after execution.",
+      "Not all off-exchange trades are dark pools. Cboe has broken down the 2025 off-exchange volume: 18.7% was executed in ATSs and 81.3% through \"Principal Dealers,\" who primarily execute retail orders against their own inventory (internalization).",
+      "The regulatory aspect is also important: an ATS becomes subject to enhanced requirements when its volume reaches 5% or more of the average daily volume of a stock in four out of the last six months. Therefore, each platform's share of volume is not merely descriptive statistics; it has a legal threshold."
+     ]
+    },
+    {
+     "h": "Research Evidence: When do dark trades aid price discovery and when do they harm it?",
+     "t": [
+      "Zhu (2014) in the Review of Financial Studies shows that informed traders usually trade in the same direction and cluster on the heavy side of the market; consequently, the execution risk in dark pools is higher for them. The implication is that the exchange becomes more attractive to the informed trader and the dark pool more attractive to the uninformed trader, and under certain conditions, adding a dark pool concentrates price information on the exchange and improves price discovery; although this improvement comes with a reduction in exchange liquidity.",
+      "Comerton-Forde & Putniņš (2015) in the Journal of Financial Economics show that dark trades are less informed than lit trades and their high level increases adverse selection risk on the lit exchange. Low levels of non-block dark trades are harmless or even beneficial, but high levels harm informational efficiency; in contrast, no evidence of dark block trades harming price discovery was found.",
+      "O'Hara & Ye (2011), using Trade Reporting Facility (TRF) data, found that more fragmented stocks have lower transaction costs and faster execution speeds, and their prices are closer to a random walk, although they have higher short-term volatility; their interpretation is that the U.S. market is \"a virtual market with multiple entry doors.\"",
+      "Research by the U.S. Treasury's Office of Financial Research (OFR) adds a more nuanced point: off-exchange trades often provide the investor with a better price than the exchange, but they affect the liquidity of odd-lot orders on the exchange; these orders may disappear just before the moment they are needed for execution."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Volume decomposition and measuring price signal quality",
+     "t": [
+      "Step 1, volume decomposition: Divide total volume into three segments: lit exchange, ATS, and internalization; these three segments do not have the same information content.",
+      "Step 2, comparing share of trades vs. share of value (dollars): If the off-exchange share in number of shares is higher than the value share, it means these trades are skewed toward low-priced stocks.",
+      "Step 3, block vs. non-block decomposition: According to evidence, dark block trades have not harmed price discovery, but a high share of non-block dark trades can increase the cost of adverse selection on the exchange.",
+      "Step 4, reliable order book depth: The displayed depth, especially odd-lot orders, is not necessarily available at the moment of execution.",
+      "There is disagreement among sources on the definition of \"dark pool\"; before comparing two numbers, check the definition of each source."
+     ]
+    },
+    {
+     "h": "Example using today's data: The actual share of platforms for a hypothetical stock",
+     "t": [
+      "Step 1: ATS share of total volume. If 50.6% of volume is off-exchange and 18.7% of that is executed in ATSs, the ATS share of total volume is about 9.46%.",
+      "Step 2: The share of principal dealers of total volume is about 41.14%; meaning the larger part of \"dark\" volume is actually order internalization, not dark pools.",
+      "Step 3: Comparison with another definition. Rosenblatt reported the dark pool share in 2025 as 17.74%, because it also counts Single Dealer Platforms (SDP) as dark pools. The difference between the two estimates is 8.28 percentage points, which stems from the definition, not market behavior.",
+      "Step 4: Value-to-trade ratio. For off-exchange, 44.5 divided by 49.9 equals 0.892, and for exchanges, the value share is 55.5% against a trade share of 50.1%, meaning a ratio of 1.108. Dividing these two ratios shows that the average price per share traded off-exchange was about 0.805 times that of the exchange.",
+      "Step 5: Consider a hypothetical stock with an average daily volume of 10 million shares. With the 2025 pattern, about 5.06 million shares are executed off-exchange and only about 0.946 million shares in ATSs. An analyst extracting \"dark pool volume\" from reports must know which number they are seeing."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "Do not interpret large dark pool prints as a directional signal; evidence shows that dark trades are on average less informed and their direction is not specified in the post-trade report.",
+      "Do not equate the apparent depth of the order book with executable liquidity; odd-lot orders may be canceled before execution.",
+      "In weeks like mid-December when the S&P 500 moved 5.22% in one week, the gap between the displayed price and the execution price can be costly for large orders; evaluate execution quality across all platforms. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have examined the off-exchange share by breaking it down into ATS and internalization.",
+    "I have read the definition of \"dark pool\" in the statistical source before comparing.",
+    "I have compared the trade share and value share of volume.",
+    "I have separated block trades from non-block dark trades.",
+    "I have assessed the displayed depth of the order book with caution and the probability of order cancellation."
+   ],
+   "mistakes": [
+    "Equating all off-exchange trades with dark pools.",
+    "Inferring market direction from block prints reported after the trade.",
+    "Comparing statistics from different sources without regard to differences in definitions.",
+    "Assuming that platform fragmentation always reduces market quality."
+   ],
+   "terms": [
+    [
+     "Dark Pool",
+     "A trading system that does not display orders before execution and does not guarantee order execution."
+    ],
+    [
+     "Internalization",
+     "Execution of a client's order by a principal dealer against their own inventory, outside the exchange."
+    ],
+    [
+     "Adverse Selection",
+     "The risk of trading with a more informed counterparty, which increases with the rise in the share of dark trades on the lit exchange."
+    ],
+    [
+     "Market Fragmentation",
+     "The dispersion of a stock's trade execution across multiple platforms."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پوڵە تاریکەکان و مامەڵەکانی دەرەوەی بۆرسە: پشکی قەبارە و کاریگەری لەسەر دۆزینەوەی نرخ",
+   "dek": "فێربن کە نیوەی قەبارەی پشکەکانی ئەمریکا ئێستا لە دەرەوەی بۆرسە جێبەجێ دەکرێت، ئەم قەبارەیە چۆن لە نێوان پوڵە تاریکەکان و ناوخۆیی‌کردندا دابەش دەبێت و توێژینەوەکان سەبارەت بە کاریگەرییەکەی لەسەر دۆزینەوەی نرخ چی دەڵێن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: هەفتە پڕ لە گۆڕانکارییەکانی دیسەمبەر و بازاڕێک کە نیوەی نابینرێت",
+     "t": [
+      "پێنوێنی داوجۆنز لە هەفتەی کۆتاییهاتوو بە 12ی دیسەمبەری 2026 نزیکەی 1,767 خاڵ دابەزی؛ هەفتەیەک کە بە ئاڕاستەی توندی فیدراڵ ڕیزێڤ، هەڵاوسانی 3.7 لەسەدی و گومان لەسەر دابینکردنی دارایی ژێرخانی زیرەکی دەستکردەوە تێپەڕی. هەفتەیەک دواتر دۆخەکە پێچەوانە بووەوە: S&P 500 لە 21ی دیسەمبەر لەسەر 7349.16 خاڵ داخرا و قازانجی هەفتانەکەی 5.22 لەسەد بوو و نەزداک 100 لە هەمان ماوەدا 7.5 لەسەد گەشەی کرد.",
+      "لەو جۆرە گۆڕانکارییانەدا پرسیارێکی پێکهاتەیی گرنگ کەمتر دەبینرێت: ئەم قەبارە زەبەلاحە لە کوێ جێبەجێ دەکرێت؟ بەپێی خەمڵاندنی کۆمیسیۆنی بۆرسە و ئاڵوگۆڕی ئەمریکا کە لە ڕاپۆرتی 2ی دیسەمبەردا بڵاوکرایەوە، 17 بۆرسەی نیشتمانی تەنها نزیکەی 50.1 لەسەدی قەبارەی پشکەکانیان جێبەجێ کردووە و ناوەندەکانی دەرەوەی بۆرسە، بە سیستەمە مامەڵەییەکانی جێگرەوە (ATS) و فرۆشیارانی گەورەی فەرمانەکانەوە، نزیکەی 49.9 لەسەدی قەبارەکەیان لە کانوونی دووەمی 2026 لە دەستدا بووە.",
+      "بەپێی ڕاپۆرتی Cboe، ساڵی 2025 یەکەم ساڵ بوو کە مامەڵەکانی دەرەوەی بۆرسە لە نیوەی کۆی قەبارەی پشکەکانی ئەمریکا تێپەڕی و گەیشتە 50.6 لەسەد؛ واتە 3.61 خاڵی سەدی زیاتر لە ساڵی پێشوو."
+     ]
+    },
+    {
+     "h": "چەمک: پوڵی تاریک، ناوخۆیی‌کردنی فەرمانەکان و جیاوازییان لەگەڵ بۆرسەی شەفاف",
+     "t": [
+      "پوڵی تاریک (Dark Pool) سیستەمێکی مامەڵەییە کە فەرمانەکان پێش جێبەجێکردن بە شێوەیەکی گشتی نیشان نادات. ئەم سیستەمانە ڕێگە بە باشترکردنی نرخ دەدەن، بەڵام جێبەجێکردنی فەرمانەکە مسۆگەر ناکەن؛ نرخەکە بەزۆری لە بۆرسە شەفافەکان (Lit) وەردەگیرێت و مامەڵەکە دوای جێبەجێکردن ڕادەگەیەنرێت.",
+      "هەموو مامەڵەکانی دەرەوەی بۆرسە پوڵی تاریک نین. Cboe قەبارەی دەرەوەی بۆرسەی ساڵی 2025ی جیا کردووەتەوە: 18.7 لەسەدی لە ATSکاندا و 81.3 لەسەدی لە ڕێگەی «مامەڵەکارانی ڕەسەن» (Principal Dealers) جێبەجێ کراوە کە بەزۆری فەرمانە وردەکان لە بەرامبەر بوونی خۆیاندا جێبەجێ دەکەن (ناوخۆیی‌کردن یان Internalization).",
+      "لایەنی چاودێریش گرنگە: کاتێک قەبارەی ATSێک لە چوار مانگ لە شەش مانگی ڕابردوودا بگاتە 5 لەسەد یان زیاتر لە تێکڕای قەبارەی ڕۆژانەی پشکێک، دەکەوێتە بەر مەرجە زیادکراوەکان. کەواتە پشکی هەر سەکۆیەک لە قەبارە، تەنها ئامارێکی وەسفی نییە و سنوورێکی یاسایی هەیە."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: مامەڵە تاریکەکان کەی یارمەتی دۆزینەوەی نرخ دەدەن و کەی زیان دەگەیەنن",
+     "t": [
+      "ژو (Zhu, 2014) لە Review of Financial Studies نیشانی دەدات مامەڵەکارانی ئاگادار بەزۆری بە هەمان ئاڕاستەی مامەڵە دەکەن و لە لایەنی قورسی بازاڕدا کۆ دەبنەوە؛ لە ئەنجامدا مەترسی جێبەجێکردن لە پوڵی تاریکدا بۆ ئەوان زیاترە. دەرەنجامەکە ئەوەیە کە بۆرسە بۆ مامەڵەکاری ئاگادار سەرنجڕاکێشتر و پوڵی تاریک بۆ مامەڵەکاری بێ‌ئاگادار سەرنجڕاکێشتر دەبێت و لە هەندێک بارودۆخدا، زیادکردنی پوڵی تاریک زانیارییە نرخەکان لە بۆرسەدا چڕ دەکاتەوە و دۆزینەوەی نرخ باشتر دەکات؛ هەرچەندە ئەم باشبوونە بە کەمبوونەوەی شلێتی (نەقدینەیی) بۆرسە هاوڕێیە.",
+      "کامەرتۆن-فۆرد و پوتنینش (Comerton-Forde & Putniņš, 2015) لە Journal of Financial Economics نیشانی دەدەن مامەڵە تاریکەکان کەمتر زانیارییان لەسەرە بەراورد بە مامەڵە شەفافەکان و ئاستی بەرزی ئەوان مەترسی هەڵبژاردنی نادروست (Adverse Selection) لە بۆرسەی شەفافدا زیاد دەکات. ئاستە نزمەکانی مامەڵە تاریکە نا-بلۆکییەکان بێ‌زیان یان تەنانەت بەسوودن، بەڵام ئاستە بەرزەکان زیان بە کارایی زانیاری دەگەیەنن؛ لە بەرامبەردا، هیچ بەڵگەیەک لەسەر زیانی مامەڵە بلۆکییە تاریکەکان بۆ دۆزینەوەی نرخ نەبینرا.",
+      "ئۆهارا و یێ (O'Hara & Ye, 2011) بە بەکارهێنانی داتاکانی ناوەندەکانی ڕاگەیاندنی مامەڵە (TRF) بۆیان دەرکەوت پشکە بڵاوترەکان تێچووی مامەڵەی کەمتر و خێرایی جێبەجێکردنی زیاتریان هەیە و نرخەکەیان لە هەنگاوی هەڕەمەکی نزیکترە، هەرچەندە گۆڕانکاری کورتخایەنی بەرزتریان هەیە؛ لێکدانەوەی ئەوان ئەوەیە کە بازاڕی ئەمریکا «بازاڕێکی مەجازییە بە چەند دەرگایەکی چوونەژوورەوە».",
+      "توێژینەوەی ئۆفیسی توێژینەوە داراییەکانی خەزێنەی ئەمریکا (OFR) خاڵێکی وردتر زیاد دەکات: مامەڵەکانی دەرەوەی بۆرسە زۆرجار نرخی باشتر لە بۆرسە بە وەبەرهێنەر دەدەن، بەڵام کاریگەری لەسەر شلێتی فەرمانە وردەکان (Odd-lot) لە بۆرسەدا دادەنێت؛ ئەم فەرمانانە ڕەنگە ڕێک پێش ئەو ساتەی بۆ جێبەجێکردن پێویستن، ون ببن."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: جیاکردنەوەی قەبارە و پێوانی کوالێتی نیشانەی نرخ",
+     "t": [
+      "هەنگاوی یەکەم، جیاکردنەوەی قەبارە: کۆی قەبارە بۆ سێ بەشی بۆرسەی شەفاف، ATS و ناوخۆیی‌کردن دابەش بکەن؛ ئەم سێ بەشە ناوەڕۆکی زانیاری یەکسانیان نییە.",
+      "هەنگاوی دووەم، بەراوردکردنی پشکی ژمارەیی و پشکی ڕیاڵی (دۆلاری): ئەگەر پشکی دەرەوەی بۆرسە لە ژمارەی پشکەکاندا زیاتر بێت لە پشکی بەهای، واتە ئەم مامەڵانە بەرەو پشکە هەرزانەکان مەیلیان هەیە.",
+      "هەنگاوی سێیەم، جیاکردنەوەی بلۆکی و نا-بلۆکی: بەپێی بەڵگەکان، مامەڵە بلۆکییە تاریکەکان زیانیان بە دۆزینەوەی نرخ نەگەیاندووە، بەڵام پشکی بەرزی مامەڵە تاریکە نا-بلۆکییەکان دەتوانێت تێچووی هەڵبژاردنی نادروست لە بۆرسەدا بەرز بکاتەوە.",
+      "هەنگاوی چوارەم، قووڵایی متمانەپێکراوی دەفتەری فەرمانەکان: قووڵایی نیشاندراو، بەتایبەت فەرمانە وردەکان، بە مەرج نییە لە ساتی جێبەجێکردندا بەردەست بن.",
+      "لە پێناسەی «پوڵی تاریک»دا لە نێوان سەرچاوەکاندا جیاوازی هەیە؛ پێش بەراوردکردنی دوو ژمارە، پێناسەی هەر سەرچاوەیەک بپشکنن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پشکی ڕاستەقینەی سەکۆکان لە پشکێکی گریمانەیی",
+     "t": [
+      "هەنگاوی 1: پشکی ATS لە کۆی قەبارە. ئەگەر 50.6 لەسەدی قەبارە لە دەرەوەی بۆرسە بێت و 18.7 لەسەدی لە ATS جێبەجێ بکرێت، پشکی ATS لە کۆی قەبارە نزیکەی 9.46 لەسەد دەبێت.",
+      "هەنگاوی 2: پشکی مامەڵەکارانی ڕەسەن لە کۆی قەبارە یەکسانە بە نزیکەی 41.14 لەسەد؛ واتە بەشە گەورەکەی قەبارەی «تاریک» لە ڕاستیدا ناوخۆیی‌کردنی فەرمانەکانە، نەک پوڵی تاریک.",
+      "هەنگاوی 3: بەراورد لەگەڵ پێناسەیەکی تر. ڕۆزنبڵات پشکی پوڵی تاریکەکانی لە 2025 بە 17.74 لەسەد ڕاگەیاندووە، چونکە سەکۆ تاک-فرۆشیارەکان (SDP)یش بە پوڵی تاریک هەژمار دەکات. جیاوازی دوو خەمڵاندنەکە 8.28 خاڵی سەدییە کە لە پێناسەکەوە دێت، نەک لە ڕەفتاری بازاڕ.",
+      "هەنگاوی 4: ڕێژەی بەهای بۆ ژمارەیی. بۆ دەرەوەی بۆرسە 44.5 دابەش بە 49.9 یەکسانە بە 0.892 و بۆ بۆرسەکان پشکی بەهای 55.5 لەسەد بەرامبەر پشکی ژمارەیی 50.1 لەسەد، واتە ڕێژەی 1.108. دابەشکردنی ئەم دوو ڕێژەیە نیشانی دەدات تێکڕای نرخی هەر پشکێکی مامەڵەکراو لە دەرەوەی بۆرسە نزیکەی 0.805 بەرامبەری بۆرسە بووە.",
+      "هەنگاوی 5: پشکێکی گریمانەیی بە تێکڕای قەبارەی ڕۆژانەی 10 ملیۆن پشک لەبەرچاو بگرن. بە نەخشی 2025، نزیکەی 5.06 ملیۆن پشکی لە دەرەوەی بۆرسە و تەنها نزیکەی 0.946 ملیۆن پشک لە ATSکاندا جێبەجێ دەکرێت. شیکارکارێک کە «قەبارەی پوڵی تاریک» لە ڕاپۆرتەکان وەردەگرێت، دەبێت بزانێت کام ژمارەیە دەبینێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "چاپە گەورەکانی پوڵی تاریک وەک نیشانەی ئاڕاستەدار لێک مەدەنەوە؛ بەڵگەکان نیشانی دەدەن مامەڵە تاریکەکان بە تێکڕا کەمتر زانیارییان لەسەرە و ئاڕاستەکەیان لە ڕاپۆرتی دوای مامەڵەدا دیار نییە.",
+      "قووڵایی ڕواڵەتی دەفتەری فەرمانەکان لەگەڵ شلێتی جێبەجێکراو تێکەڵ مەکەن؛ فەرمانە وردەکان ڕەنگە پێش جێبەجێکردن هەڵبوەشێنرێنەوە.",
+      "لە هەفتەکانی وەک نیوەی دیسەمبەر کە S&P 500 لە هەفتەیەکدا 5.22 لەسەد جووڵا، کەلێنی نێوان نرخی نیشاندراو و نرخی جێبەجێکردن دەتوانێت بۆ فەرمانە گەورەکان تێچووی زۆری هەبێت؛ هەڵسەنگاندنی کوالێتی جێبەجێکردن بەپێی کۆی سەکۆکان ئەنجام بدەن. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پشکی دەرەوەی بۆرسەم بە جیاکردنەوەی ATS و ناوخۆیی‌کردن پشکنیوە.",
+    "پێناسەی «پوڵی تاریک» لە سەرچاوەی ئاماریدا پێش بەراوردکردن خوێندوومەتەوە.",
+    "پشکی ژمارەیی و پشکی بەهای قەبارەم بەراورد کردووە.",
+    "مامەڵە بلۆکییەکانم لە مامەڵە تاریکە نا-بلۆکییەکان جیا کردووەتەوە.",
+    "قووڵایی نیشاندراوی دەفتەری فەرمانەکانم بە وریایی و ئەگەری هەڵوەشاندنەوەی فەرمانەکان پێوانە کردووە."
+   ],
+   "mistakes": [
+    "یەکخستنی هەموو مامەڵەکانی دەرەوەی بۆرسە لەگەڵ پوڵی تاریک.",
+    "وەرگرتنی ئاڕاستەی بازاڕ لە چاپە بلۆکییە ڕاگەیەندراوەکانی دوای مامەڵە.",
+    "بەراوردکردنی ئاماری سەرچاوە جیاوازەکان بەبێ سەرنجدان بە جیاوازی پێناسەکان.",
+    "گریمانەی ئەوەی کە بڵاوبوونەوەی سەکۆکان هەمیشە کوالێتی بازاڕ کەم دەکاتەوە."
+   ],
+   "terms": [
+    [
+     "Dark Pool",
+     "سیستەمێکی مامەڵەیی کە فەرمانەکان پێش جێبەجێکردن نیشان نادات و جێبەجێکردنی فەرمان مسۆگەر ناکات."
+    ],
+    [
+     "Internalization",
+     "جێبەجێکردنی فەرمانی کڕیار لەلایەن مامەڵەکاری ڕەسەنەوە لە بەرامبەر بوونی خۆیدا، لە دەرەوەی بۆرسە."
+    ],
+    [
+     "Adverse Selection",
+     "مەترسی مامەڵەکردن لەگەڵ لایەنی ئاگادارتری بەرامبەر کە بە زیادبوونی پشکی مامەڵە تاریکەکان لە بۆرسەی شەفافدا بەرز دەبێتەوە."
+    ],
+    [
+     "Market Fragmentation",
+     "بڵاوبوونەوەی جێبەجێکردنی مامەڵەکانی پشکێک لە نێوان سەکۆ فرەکاندا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1554,5 +1734,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:07:02+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:07:07+00:00"
+  }
  }
 }

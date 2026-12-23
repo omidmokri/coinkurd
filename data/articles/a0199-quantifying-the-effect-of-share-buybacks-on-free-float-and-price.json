@@ -352,6 +352,180 @@
      "پاداش سهمی؛ پرداخت به کارکنان با سهام یا اختیار خرید سهام که تعداد سهام را افزایش می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the impact of share repurchases on float reduction and price",
+   "dek": "An educational guide on quantifying the impact of share repurchases through three channels: accounting, mechanical, and informational; with a step-by-step calculation of total share reduction, free float reduction, and net reduction after share-based compensation, applied to Micron's December buybacks and Meta's cash flow.",
+   "sections": [
+    {
+     "h": "Context: The $825.4 billion record in S&P 500 buybacks and the December wave",
+     "t": [
+      "Repurchases executed by S&P 500 companies in the first three quarters of 2026 reached $825.4 billion; a record for this period and 15% higher than the previous peak in 2025. Announcements of repurchase programs by U.S. companies reached a record $1.59 trillion by November 30, which is 22% higher than the previous year, with the Information Technology sector alone executing $255.2 billion in buybacks.",
+      "Simultaneously, in the third quarter, for the first time since 2021, capital expenditures exceeded the sum of dividends and buybacks; meaning the competition between AI investment and returning cash to shareholders has intensified. By the beginning of December, 93% of S&P 500 companies by weight were outside of their blackout periods and were able to execute buybacks. The S&P 500 index closed at 7349.16 points in the last recorded data on the site and grew by 5.22% in one week.",
+      "A notable example this month is Micron: according to its quarterly report, the company repurchased 25 million of its shares between December 9 and 17 for $19.12 billion; 2.4 times the total of $7.84 billion spent on this program through December 3. The remaining authorization ceiling for buybacks is $52.04 billion."
+     ]
+    },
+    {
+     "h": "Concept: Free float, IWF factor, and two channels of price impact",
+     "t": [
+      "Free float is the portion of issued shares that actually trades in the market. S&P Dow Jones Indices defines it using the IWF factor: float-adjusted shares available divided by total shares outstanding; shares held by other companies, governments, and insiders (when the group total exceeds 10%) are excluded from the float. Changes of more than 5 percentage points in the IWF are applied immediately, and smaller changes are applied during the annual review.",
+      "Open market repurchases remove shares from the float. Their impact on price can be distinguished through two channels: the mechanical channel, i.e., the reduction in available supply on a downward-sloping demand curve; and the informational channel, i.e., the signal management sends to the market regarding the intrinsic value of the stock. The third part is the accounting channel: dividing fixed earnings by a smaller number of shares increases earnings per share (EPS) without changing total earnings.",
+      "“A token burn creates no scarcity unless it outpaces issuance; a small fire beside an open tap is just scenery.” — Omid Dabbaghchi Mokri. The same logic applies to share repurchases: if the company simultaneously issues new shares for employee compensation, the actual reduction in float is smaller than the announced figure."
+     ]
+    },
+    {
+     "h": "Research evidence: Downward-sloping demand curve, underreaction, and the buyer of last resort",
+     "t": [
+      "Kaul, Mehrotra, and Morck (Journal of Finance, 2000) examined a natural experiment: the change in the TSE 300 index weighting method based on public float, which increased the float and index weight of 31 stocks without conveying new information. These stocks had a significant excess return of 2.3% in the event week, and as volume normalized, no price reversal occurred; evidence that the demand curve for stocks is downward-sloping and that a change in float alone moves the price.",
+      "Ikenberry, Lakonishok, and Vermaelen (JFE, 1995) reported a four-year average abnormal buy-and-hold return of 12.1% for repurchase announcements from 1980 to 1990, and 45.3% for value stocks; meaning the market shows underreaction in the initial response. Peyer and Vermaelen (RFS, 2009) showed that buybacks are often a response to the market's overreaction to bad news and are accompanied by downgrades and overly pessimistic analyst forecasts.",
+      "Hong, Wang, and Yu (JFE, 2008) modeled companies as the \"buyer of last resort\" for their own shares: companies with greater capacity to repurchase during sharp price declines have lower downside risk. Conversely, Kahle (JFE, 2002) showed that the repurchase amount has a positive correlation with total exercisable employee stock options, and the market reacts less positively to the buybacks of companies with many non-executive options; because part of the buyback only compensates for dilution."
+     ]
+    },
+    {
+     "h": "Analytical framework: Three numbers for quantifying the impact of buybacks",
+     "t": [
+      "The first number, gross reduction in share count: shares repurchased divided by total shares outstanding; the basis for the accounting impact on EPS.",
+      "The second number, float reduction: the same shares divided by free float (total shares multiplied by IWF); because the denominator is smaller, the impact on available supply is larger than the impact on total shares.",
+      "The third number, net reduction: repurchases minus shares issued for employee compensation. Calculate the ratio of repurchases to share-based compensation (SBC) expense; a ratio of less than one warns that the company may not have even fully compensated for dilution; confirmation of this is through the change in the number of shares outstanding.",
+      "Then, estimate the mechanical price impact using the approximate relationship of \"percentage float reduction divided by demand elasticity\" in several elasticity scenarios; index evidence shows this impact is not zero, but the actual elasticity of each stock is different."
+     ]
+    },
+    {
+     "h": "Example using today's data: Micron's December buybacks and Meta's cash flow",
+     "t": [
+      "Step 1, gross reduction: 25 million shares out of approximately 1.135 billion Micron shares means 2.20%; the average price per repurchased share was $764.8.",
+      "Step 2, float reduction: If the assumed IWF is 0.9, the free float is 1.0215 billion shares, and 25 million shares (0.025 billion) is equivalent to 2.45% of it; larger than the 2.20% reduction in total shares.",
+      "Step 3, accounting impact: With constant total earnings, a 2.20% reduction in the number of shares increases EPS by 2.25%. The mechanical price impact in the assumed elasticity scenario of 2 is about 1.23%, and in the assumed elasticity of 10, it is about 0.25%; a range on the same order of magnitude as the 2.3% excess return that Kaul et al. observed after the float change.",
+      "Step 4, net reduction at Meta: In the cash flow statement for the 12 months ending September 2026, cash outflow for repurchases was recorded at -$17,040 million and share-based compensation expense at $26,943 million; the ratio of repurchases to share-based compensation is 0.63. In 2025, the same ratio is obtained from -$44,648 versus $20,427, which is 2.19. Simultaneously, capital expenditure cash outflow reached from -$69,691 to -$104,438 million. Meta's stock closed at $722.49 in the last recorded data. In dollar terms, Meta's buybacks in the recent period have been less than the share-based compensation expense; a sign that likely a large portion of it has been spent on compensating for dilution and the net reduction in float is small. For an accurate result, one must also track the change in the number of shares outstanding in the reports."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "The \"announced\" figure is not the same as the \"executed\" figure: $1.59 trillion announced versus $825.4 billion executed in three quarters. A repurchase authorization is not a commitment to buy and may never be fully executed.",
+      "When capital expenditures exceed cash returns, the continuity of buybacks depends on free cash flow; Meta's free cash flow in the last 12 months was $28,649 million, versus $46,109 million in 2025.",
+      "Demand elasticity is not observable, and the scenarios above only show the order of magnitude; the informational and accounting impact should not be equated with real value creation. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "You have calculated the percentage reduction on both total shares and free float.",
+    "You have separated executed buybacks from announced authorizations.",
+    "You have calculated the ratio of repurchases to share-based compensation expense.",
+    "You have assessed the price impact in several elasticity scenarios, not with a single definitive number.",
+    "You have examined the source of funding for buybacks (free cash flow or debt)."
+   ],
+   "mistakes": [
+    "Equating EPS growth resulting from a reduction in share count with operating earnings growth.",
+    "Ignoring share issuance for employees, which offsets the impact of buybacks.",
+    "Assuming that every repurchase announcement is definitely executed.",
+    "Generalizing the historical abnormal returns of announcements to all companies, without regard to whether the stock is value or growth."
+   ],
+   "terms": [
+    [
+     "Free Float",
+     "Free float; the portion of issued shares that is not held by strategic shareholders and is traded in the market."
+    ],
+    [
+     "Investable Weight Factor (IWF)",
+     "Investable Weight Factor; the ratio of float-adjusted shares available to total shares outstanding in S&P methodology."
+    ],
+    [
+     "Open Market Repurchase",
+     "Open market repurchase; the gradual purchase of a company's own shares in the secondary market within the framework of an authorization."
+    ],
+    [
+     "Stock-Based Compensation",
+     "Share-based compensation; payment to employees with shares or stock options that increases the number of shares."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمکردنەوەی کاریگەریی کڕینەوەی پشکەکان لەسەر دابەزینی ڕێژەی ئازاد و نرخ",
+   "dek": "فێرکاریی کەمکردنەوەی کاریگەریی کڕینەوەی پشکەکان لە سێ کەناڵی ژمێریاری، میکانیکی و زانیاری؛ لەگەڵ ئەژمارکردنی هەنگاو بە هەنگاوی دابەزینی کۆی پشکەکان، دابەزینی ڕێژەی ئازاد و دابەزینی پوخت دوای پاداشتی پشک، لەسەر کڕینەوەی دیسەمبەری میکرۆن و تەوژمی نەختینەی مێتا.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: تۆمارکردنی 825.4 ملیار دۆلار کڕینەوە لە S&P 500 و شەپۆلی دیسەمبەر",
+     "t": [
+      "کڕینەوەکانی ئەنجامدراو لە کۆمپانیاکانی S&P 500 لە سێ وەرزی یەکەمی 2026 گەیشتە 825.4 ملیار دۆلار؛ تۆمارێک بۆ ئەم ماوەیە و 15 لەسەد بەرزتر لە لوتکەی پێشوو لە 2025. ڕاگەیاندنی بەرنامەکانی کڕینەوە لە کۆمپانیا ئەمریکییەکان تا 30ی نۆڤەمبەر گەیشتە تۆماری 1.59 تریلیۆن دۆلار کە 22 لەسەد زیاترە لە ساڵی پێشوو و بەشی تەکنەلۆژیای زانیاری بە تەنیا 255.2 ملیار دۆلار کڕینەوەی ئەنجام دا.",
+      "هاوکات لە وەرزی سێیەمدا، بۆ یەکەمجار لە 2021، خەرجییە سەرمایەییەکان لە کۆی قازانجی نەختینەیی و کڕینەوە تێپەڕی؛ واتە کێبڕکێی نێوان زیرەکیی دەستکرد و گەڕاندنەوەی نەختینە بۆ خاوەن پشکەکان جیددی بووەتەوە. تا سەرەتای دیسەمبەر، 93 لەسەدی کۆمپانیاکانی S&P 500 بە پێوەری کێش دەرەوەی ماوەی قەدەغەی مامەڵە (blackout) بوون و دەیانتوانی کڕینەوە ئەنجام بدەن. پێنوێنی S&P 500 لە دوایین داتای تۆمارکراوی ماڵپەڕەکەدا لەسەر 7349.16 خاڵ داخرا و لە یەک هەفتەدا 5.22 لەسەد گەشەی کرد.",
+      "نموونەی پێنوێنی ئەم مانگە میکرۆنە: بەپێی ڕاپۆرتی وەرزی، کۆمپانیا لە نێوان 9 تا 17ی دیسەمبەر 25 ملیۆن پشکی خۆی بە بەهای 19.12 ملیار دۆلار کڕییەوە؛ 2.4 هێندەی کۆی 7.84 ملیار دۆلارەکەی کە تا 3ی دیسەمبەر لەم بەرنامەیەدا خەرجی کردبوو. سەقفی ماوەی مۆڵەتی کڕینەوە 52.04 ملیار دۆلارە."
+     ]
+    },
+    {
+     "h": "چەمک: ڕێژەی ئازاد (Free Float)، هاوکۆلکەی IWF و دوو کەناڵی کاریگەریی نرخ",
+     "t": [
+      "ڕێژەی ئازاد (Free Float) بەشێکە لە پشکە دەرکراوەکان کە بە ڕاستی لە بازاڕدا دەستاودەست دەکرێت. S&P Dow Jones Indices بە هاوکۆلکەی IWF پێناسەی دەکات: پشکە ئازادە بەردەستەکان دابەش بە کۆی پشکە دەرکراوەکان؛ پشکەکانی لای کۆمپانیاکانی تر، حکوومەتەکان و بەڕێوەبەران (کاتێک کۆی گرووپەکە لە 10 لەسەد زیاتر بێت) لە ڕێژەی ئازاد کەم دەکرێنەوە. گۆڕانکارییەکانی زیاتر لە 5 خاڵی سەدی لە IWF بە خێرایی و گۆڕانکارییە بچووکترەکان لە پێداچوونەوەی ساڵانەدا جێبەجێ دەکرێن.",
+      "کڕینەوە لە بازاڕی ئازاد (Open Market Repurchase) پشکەکان لە دەستی ئازادەکان دەردەهێنێت. کاریگەرییەکەی لەسەر نرخ لە دوو کەناڵی جیاوازەوە دەکرێت لێک بدرێتەوە: کەناڵی میکانیکی، واتە کەمکردنەوەی خستنەڕووی بەردەست لەسەر چەماوەی داواکاریی دابەزێن؛ و کەناڵی زانیاری، واتە ئەو پەیامەی بەڕێوەبەرایەتی دەربارەی بەهای ڕاستەقینەی پشکەکە بە بازاڕی دەدات. بەشی سێیەم، کەناڵی ژمێریارییە: دابەشکردنی قازانجی جێگیر بەسەر ژمارەی پشکە کەمترەکاندا، قازانجی هەر پشکێک (EPS) بەرز دەکاتەوە بێ ئەوەی قازانجی کۆی گشتی بگۆڕێت.",
+      "«سووتاندنی تۆکن دەگمەنی دروست ناکات مەگەر لە بەرهەمهێنانی تێپەڕێت؛ ئاگرێکی بچووک لە تەنیشت حەنەفییەکی کراوە تەنها دیمەنە.» — ئومێد دەباغچی مکری. هەمان لۆژیک دەربارەی کڕینەوەی پشکەکانیش ڕاستە: ئەگەر کۆمپانیا هاوکات پشکی نوێ بۆ پاداشتی کارمەندان دەربکات، دابەزینی ڕاستەقینەی ڕێژەی ئازاد بچووکترە لەو ژمارەیەی ڕاگەیەندراوە."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: چەماوەی داواکاریی دابەزێن، کاردانەوەی لاواز و کڕیاری دوا پەناگە",
+     "t": [
+      "Kaul، Mehrotra و Morck (Journal of Finance، 2000) تاقیکردنەوەیەکی سروشتییان لێکۆڵینەوە کرد: گۆڕینی شێوازی کێشکردنی پێنوێنی TSE 300 لەسەر بنەمای ڕێژەی ئازادی گشتی کە ڕێژەی ئازاد و کێشی پێنوێنی 31 پشکی بەرز کردەوە بێ ئەوەی زانیاریی نوێ بگوازێتەوە. ئەم پشکانە لە هەفتەی ڕووداوەکەدا 2.3 لەسەد قازانجی زیادەی بەرچاویان هەبوو و بە ئاساییبوونەوەی قەبارە، گەڕانەوەی نرخ ڕووی نەدا؛ بەڵگەیەکە لەسەر ئەوەی چەماوەی داواکاریی پشکەکان لێژیی دابەزینی هەیە و گۆڕینی ڕێژەی ئازاد بە تەنیا نرخ دەجوڵێنێت.",
+      "Ikenberry، Lakonishok و Vermaelen (JFE، 1995) بۆ ڕاگەیاندنەکانی کڕینەوەی 1980 تا 1990 تێکڕای قازانجی نائاسایی کڕین و هێشتنەوەی چوار ساڵەیان 12.1 لەسەد و بۆ پشکە بەهایییەکان 45.3 لەسەد ڕاگەیاند؛ واتە بازاڕ لە کاردانەوەی سەرەتاییدا کاردانەوەی لاواز نیشان دەدات. Peyer و Vermaelen (RFS، 2009) نیشانیان دا کڕینەوە زۆرجار وەڵامێکە بۆ کاردانەوەی زیاتر لە پێویستی بازاڕ بۆ هەواڵە خراپەکان و لەگەڵ دابەزینی ڕاسپاردە و پێشبینییە زۆر نەرێنییەکانی شیکاراندا دێت.",
+      "Hong، Wang و Yu (JFE، 2008) کۆمپانیاکانیان وەک «کڕیاری دوا پەناگە» بۆ پشکەکانی خۆیان مۆدێل کرد: ئەو کۆمپانیایانەی توانای زیاتریان بۆ کڕینەوە لە دابەزینی توندی نرخدا هەیە، مەترسیی دابەزینی کەمتریان هەیە. لە بەرامبەردا، Kahle (JFE، 2002) نیشانی دا بڕی کڕینەوە لەگەڵ کۆی بژاردەی مامەڵەی بەردەستی کارمەندان پەیوەندیی ئەرێنی هەیە و بازاڕ بۆ کڕینەوەی ئەو کۆمپانیایانەی بژاردەی نائیداریی زۆریان هەیە، کاردانەوەی ئەرێنیی کەمتری نیشان دەدات؛ چونکە بەشێک لە کڕینەوەکە تەنیا قەرەبووی ڕوونکردنەوە (dilution) دەکاتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ ژمارە بۆ پێوانەکردنی کاریگەریی کڕینەوە",
+     "t": [
+      "ژمارەی یەکەم، دابەزینی ناپوختی ژمارەی پشکەکان: پشکە کڕدراوەکان دابەش بە کۆی پشکە دەرکراوەکان؛ بنەمای کاریگەریی ژمێریاری لەسەر EPS.",
+      "ژمارەی دووەم، دابەزینی ڕێژەی ئازاد: هەمان پشک دابەش بە ڕێژەی ئازاد (کۆی پشکەکان لێکدانی IWF)؛ چونکە مەخرجەکە بچووکترە، کاریگەرییەکەی لەسەر خستنەڕووی بەردەست گەورەترە لە کاریگەرییەکەی لەسەر کۆی پشکەکان.",
+      "ژمارەی سێیەم، دابەزینی پوخت: کڕینەوە کەمکردنی دەرکردنی پشک بۆ پاداشتی کارمەندان. ڕێژەی کڕینەوە بۆ تێچووی پاداشتی پشک (SBC) ئەژمار بکەن؛ ڕێژەی کەمتر لە یەک هۆشداری دەدات کە ڕەنگە کۆمپانیاکە تەنانەت ڕوونکردنەوەکەشی بە تەواوی قەرەبوو نەکردبێتەوە؛ پشتڕاستکردنەوەی ئەمە بە گۆڕانی ژمارەی پشکە دەرکراوەکانە.",
+      "پاشان کاریگەریی نرخە میکانیکییەکە بە پەیوەندیی نزیکەیی «سەدی دابەزینی ڕێژەی ئازاد دابەش بە لێژیی داواکاری» لە چەند سیناریۆیەکی لێژییدا هەڵسەنگێنن؛ بەڵگە پێنوێنییەکان نیشانی دەدەن ئەم کاریگەرییە سفر نییە، بەڵام لێژیی ڕاستەقینەی هەر پشکێک جیاوازە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: کڕینەوەی دیسەمبەری میکرۆن و تەوژمی نەختینەی مێتا",
+     "t": [
+      "هەنگاوی 1، دابەزینی ناپوخت: 25 ملیۆن پشک لە نزیکەی 1.135 ملیار پشکی میکرۆن واتە 2.20 لەسەد؛ تێکڕای نرخی هەر پشکێکی کڕدراو 764.8 دۆلار بووە.",
+      "هەنگاوی 2، دابەزینی ڕێژەی ئازاد: ئەگەر IWFی گریمانەیی 0.9 بێت، ڕێژەی ئازاد 1.0215 ملیار پشکە و 25 ملیۆن پشک (0.025 ملیار) بەرامبەرە بە 2.45 لەسەدی ئەو؛ گەورەتر لە 2.20 لەسەدی دابەزینی کۆی پشکەکان.",
+      "هەنگاوی 3، کاریگەریی ژمێریاری: بە قازانجی کۆی جێگیر، دابەزینی 2.20 لەسەدی ژمارەی پشکەکان، EPS بە 2.25 لەسەد بەرز دەکاتەوە. کاریگەریی نرخە میکانیکییەکە لە سیناریۆی لێژیی گریمانەیی 2 نزیکەی 1.23 لەسەد و لە لێژیی گریمانەیی 10 نزیکەی 0.25 لەسەد دەبێت؛ مەودایەک هاوتەریب لەگەڵ 2.3 لەسەد قازانجی زیادە کە Kaul و هاوکارانی دوای گۆڕینی ڕێژەی ئازاد بینییان.",
+      "هەنگاوی 4، دابەزینی پوخت لە مێتا: لە دۆخی تەوژمی نەختینەی 12 مانگی کۆتاییهاتوو بە سێپتەمبەری 2026، دەرچوونی نەختینە بەهۆی کڕینەوە -17,040 ملیۆن دۆلار و تێچووی پاداشتی پشک 26,943 ملیۆن دۆلار تۆمار کراوە؛ ڕێژەی کڕینەوە بۆ پاداشتی پشک 0.63یە. لە ساڵی 2025 هەمان ڕێژە لە -44,648 بەرامبەر 20,427 بەدەست دێت، واتە 2.19. هاوکات دەرچوونی نەختینەی خەرجییە سەرمایەییەکان لە -69,691 گەیشتە -104,438 ملیۆن دۆلار. پشکی مێتا لە دوایین داتای تۆمارکراودا لەسەر 722.49 دۆلار داخرا. بە زمانی دۆلاری، کڕینەوەی مێتا لە ماوەی ئەم دواییەدا کەمتر بووە لە تێچووی پاداشتی پشک؛ نیشانەیەکە کە ئەگەری زۆرە بەشێکی گەورەی بۆ قەرەبووکردنەوەی ڕوونکردنەوە خەرج کرابێت و دابەزینی پوختی ڕێژەی ئازاد بچووکە. بۆ ئەنجامی ورد دەبێت گۆڕانی ژمارەی پشکە دەرکراوەکانیش لە ڕاپۆرتەکاندا بەدواداچوونی بۆ بکرێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "ژمارەی «ڕاگەیەندراو» لەگەڵ ژمارەی «ئەنجامدراو» یەک نییە: 1.59 تریلیۆن دۆلار ڕاگەیاندن بەرامبەر 825.4 ملیار دۆلار ئەنجامدراو لە سێ وەرزدا. مۆڵەتی کڕینەوە بەڵێن نییە بۆ کڕین و ڕەنگە هەرگیز بە تەواوی جێبەجێ نەکرێت.",
+      "کاتێک خەرجییە سەرمایەییەکان لە گەڕانەوەی نەختینە تێپەڕ دەکات، بەردەوامیی کڕینەوە بە تەوژمی نەختینەی ئازاد دەبەسترێتەوە؛ تەوژمی نەختینەی ئازادی مێتا لە 12 مانگی ڕابردوودا 28,649 ملیۆن دۆلار بوو، بەرامبەر 46,109 ملیۆن دۆلار لە 2025.",
+      "لێژیی داواکاری بینراو نییە و سیناریۆکانی سەرەوە تەنیا پلەی گەورەیی نیشان دەدەن؛ کاریگەریی زانیاری و ژمێریاری نابێت لەگەڵ بەهاهێنانی ڕاستەقینەدا تێکەڵ بکرێن. ئەم بابەتە فێرکارییە، ڕاسپاردەی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "سەدی دابەزینتان هەم لەسەر کۆی پشکەکان و هەم لەسەر ڕێژەی ئازاد ئەژمار کردووە.",
+    "کڕینەوەی ئەنجامدراوتان لە مۆڵەتی ڕاگەیەندراو جیا کردووەتەوە.",
+    "ڕێژەی کڕینەوە بۆ تێچووی پاداشتی پشکتان ئەژمار کردووە.",
+    "کاریگەریی نرخیتان لە چەند سیناریۆیەکی لێژییدا، نەک بە ژمارەیەکی یەکلاکەرەوە، هەڵسەنگاندووە.",
+    "سەرچاوەی دابینکردنی کڕینەوە (تەوژمی نەختینەی ئازاد یان قەرز)تان لێکۆڵینەوە کردووە."
+   ],
+   "mistakes": [
+    "یەکخستنی گەشەی EPSی بەرهەمی دابەزینی ژمارەی پشکەکان لەگەڵ گەشەی قازانجی کارکردن.",
+    "پشتگوێخستنی دەرکردنی پشک بۆ کارمەندان کە کاریگەریی کڕینەوە پووچەڵ دەکاتەوە.",
+    "گریمانەی ئەوەی هەر ڕاگەیاندنێکی کڕینەوە حەتمەن جێبەجێ دەکرێت.",
+    "گشتاندنی قازانجی نائاسایی مێژوویی ڕاگەیاندنەکان بۆ هەموو کۆمپانیاکان، بەبێ سەرنجدان بە بەهاییی یان گەشەییبوونی پشکەکە."
+   ],
+   "terms": [
+    [
+     "Free Float",
+     "ڕێژەی ئازاد؛ بەشێک لە پشکە دەرکراوەکان کە لە دەستی خاوەن پشکە ستراتیژییەکاندا نییە و لە بازاڕدا مامەڵەی پێوە دەکرێت."
+    ],
+    [
+     "Investable Weight Factor (IWF)",
+     "هاوکۆلکەی کێشی شیاو بۆ سەرمایەگوزاری؛ ڕێژەی پشکە ئازادە بەردەستەکان بۆ کۆی پشکە دەرکراوەکان لە میتۆدۆلۆژیای S&P."
+    ],
+    [
+     "Open Market Repurchase",
+     "کڕینەوە لە بازاڕی ئازاد؛ کڕینی بەردەوامی پشکەکانی کۆمپانیا لەلایەن خۆیەوە لە بازاڕی لاوەکیدا لە چوارچێوەی مۆڵەتێکدا."
+    ],
+    [
+     "Stock-Based Compensation",
+     "پاداشتی پشک؛ پێدانی پارە بە کارمەندان بە پشک یان بژاردەی کڕینی پشک کە ژمارەی پشکەکان زیاد دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1573,5 +1747,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:18:17+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:18:24+00:00"
+  }
  }
 }

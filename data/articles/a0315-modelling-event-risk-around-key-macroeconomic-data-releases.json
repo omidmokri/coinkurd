@@ -428,6 +428,184 @@
      "صرف روز انتشار: بازده مازاد بالاتر سهام در روزهای انتشار داده‌های برنامه‌ریزی‌شده."
     ]
    ]
+  },
+  "en": {
+   "title": "Modeling event risk around key macroeconomic data",
+   "dek": "Event risk quantification tutorial: Learn how to standardize macro data surprises, incorporate prior data revisions into calculations, assess the two-way price path following releases, and adjust position sizing before the December 2026 employment and inflation reports using an event loss budget.",
+   "sections": [
+    {
+     "h": "Context: Negative employment, higher-than-expected core inflation, and a VIX spike",
+     "t": [
+      "The November 2026 employment report showed a decline of 6,000 jobs, while the Reuters survey expected approximately 90,000 new jobs, with estimates ranging from 50,000 to 210,000; revisions to September and October figures totaled -78,000 jobs. The unemployment rate was 4.0 percent, lower than the 4.2 percent forecast. Around 9:10 AM New York time, the Dollar Index moved from 105.14 to 104.86, the 10-year yield fell by nearly 4 bp to 5.04 percent, and gold rose about 2.5 percent to $3,729.",
+      "Prior to this report, federal funds futures had priced in a 27 bp rate hike for December and 84 bp for the year ahead. Six days later, monthly core inflation was released at an unrounded 0.245 percent against an expectation of 0.2 percent, and annual core inflation at 2.9 percent against an expectation of 2.8 percent.",
+      "The VIX index closed at approximately 26 on December 10, a 26.5 percent increase from the previous session, placing it in the 93.8th percentile of the past year; on December 21, the index returned to 17.0. The S&P 500 closed at 7349.16 on the same day."
+     ]
+    },
+    {
+     "h": "Concept: Event risk as a jump, not normal volatility",
+     "t": [
+      "Event risk is the portion of price risk that is released at a predetermined time, but with an unknown magnitude and direction. Andersen, Bollerslev, Diebold, and Vega demonstrated that data release surprises—the distance of the actual figure from expectations—create jumps in the conditional mean of exchange rates, and bad news has a larger effect than good news. Therefore, the correct model views the release day distribution as a combination of continuous volatility and a jump.",
+      "Three components are necessary for modeling: the magnitude of the surprise relative to the dispersion of expectations, the asset's sensitivity to each unit of surprise, and the price path following the release. Gilbert added a fourth component: release-day returns are related to subsequent data revisions, and this relationship is positive in expansions and negative in recessions; meaning investors care about the final revised figure, not just the initial one."
+     ]
+    },
+    {
+     "h": "Research evidence: Release-day risk premium and pre-announcement drift",
+     "t": [
+      "Savor and Wilson showed that the average excess return on scheduled data release days from 1958 to 2009 was 11.4 bp compared to 1.1 bp for other days; more than 60 percent of the annual equity risk premium was earned on release days, and the Sharpe ratio of these days is 10 times higher. This means the market rewards the bearing of event risk, and this reward is the price of those very jumps.",
+      "Lucca and Moench also recorded large excess returns in U.S. equities in anticipation of monetary decisions; meaning part of the event effect is priced in before the release during the anticipation period. Evidence from Andersen et al. regarding asymmetry also shows that the negative scenario should be given more weight in the risk budget."
+     ]
+    },
+    {
+     "h": "Analytical framework: Five steps of the event risk model",
+     "t": [
+      "Standardized surprise: Actual figure minus the median of expectations, divided by the width of the estimate range or their standard deviation; so that surprises from different data can be compared.",
+      "Effective surprise: Add the prior months' revisions to the current figure's surprise, because the market reacts to the final figure.",
+      "Convert VIX to daily standard deviation by approximating with division by the square root of the number of trading days, and assume a stress coefficient for the release day.",
+      "Event loss budget: Pre-determine the maximum tolerable loss on the release day and derive the position size from it, rather than from a normal stop-loss.",
+      "Two-way path: Assume the price moves first in one direction and then in the other; a tight stop-loss on this path will be triggered even if the final direction is correct."
+     ]
+    },
+    {
+     "h": "Example on today's data: From employment surprise to position sizing",
+     "t": [
+      "Step 1, raw and standardized surprise: The figure of -6,000 minus the expectation of 90,000 equals -96,000 jobs. The width of the estimate range is 160,000 jobs, so the surprise was 0.6 times the total range width, and the actual figure fell 56,000 jobs below the lowest estimate.",
+      "Step 2, effective surprise with revisions: By adding the -78,000 job revision, the full picture is -174,000 jobs below expectations; based on Gilbert's finding, this number is closer to the sustained market reaction than the headline figure.",
+      "Step 3, initial reaction: The Dollar Index moved from 105.14 to 104.86, a change of -0.27 percent, while gold rose about 2.5 percent; the simultaneous jump in multiple markets is the same pattern of conditional mean jumps. The Dollar Index closed at 106.16 on December 21; meaning the initial effect of this jump did not persist in the following days.",
+      "Step 4, two-way path on inflation day: The Dollar Index moved from 104.90 to approximately 104.44 (-0.44 percent) immediately after the release and then rose to approximately 105.29 (+0.81 percent from the low). A stop-loss placed at a distance of less than 0.44 percent would have been triggered before the main move.",
+      "Step 5, daily standard deviation from VIX: With an approximate square root of 15.87 for 252 (contractual) trading days, today's VIX of 17.0 is equivalent to 1.07 percent and the inflation day VIX (26) is equivalent to 1.64 percent daily volatility. For the release day, we assume a stress coefficient of 2 (hypothetical) for a 3.28 percent move.",
+      "Step 6, event loss budget: For a hypothetical $100,000 account and a 0.5 percent loss limit (hypothetical) on the release day, the budget is $500, and the index position size with a 3.28 percent stress move becomes approximately $15,244.",
+      "The ratio of 11.4 to 1.1 bp in the Savor and Wilson study is approximately 10.36; meaning completely avoiding release days also eliminates a large portion of the risk premium. The event risk model is for size control, not for absolute avoidance."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Different sources sometimes report market expectations differently; before calculating the surprise, standardize and document the consensus source, otherwise the sign of the surprise may also be incorrect.",
+      "Converting VIX to daily movement assumes a normal distribution; the release day has fatter tails and the hypothetical stress coefficient may be low. Liquidity at the moment of release also increases price slippage.",
+      "The initial macro data figure is revised and the initial reaction may partially reverse; no event model guarantees price direction and only makes the risk size manageable. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you recorded the median and range of expectations from a specific source?",
+    "Have you included the prior months' revisions in the effective surprise?",
+    "Have you calculated the daily standard deviation from the VIX or the implied volatility of the same asset?",
+    "Have you determined the release day loss limit before the event?",
+    "Is the stop-loss distance consistent with the historical two-way path of release days?"
+   ],
+   "mistakes": [
+    "Comparing raw surprises of different data without standardization.",
+    "Ignoring revisions of previous figures when interpreting the new figure.",
+    "Using normal-day stop-losses on the release day.",
+    "Assuming symmetry in the effect of good and bad news."
+   ],
+   "terms": [
+    [
+     "Event Risk",
+     "Event risk: The risk of a price jump at a known time with unknown magnitude and direction."
+    ],
+    [
+     "Standardized Surprise",
+     "Standardized surprise: The distance of the actual figure from expectations divided by the dispersion of expectations."
+    ],
+    [
+     "Data Revision",
+     "Data revision: The correction of the previously released figure for prior months which affects the interpretation of the new figure."
+    ],
+    [
+     "Announcement Premium",
+     "Release-day premium: The higher excess return of stocks on scheduled data release days."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلکردنی مەترسیی ڕووداو لە دەوروبەری داتاکانی سەرەکیی ئابووریی گشتی",
+   "dek": "فێرکاریی پێوانەکردنی مەترسیی ڕووداو: فێربە چۆن سەرسوڕمانیی داتای گشتی ستاندارد بکەیت، پێداچوونەوەی داتاکانی پێشوو لە حیسابکردندا بەکاربهێنیت، ڕێڕەوی دوولایەنەی نرخ دوای بڵاوبوونەوە هەڵبسەنگێنیت و بە بودجەی زیانی ڕووداو، قەبارەی پۆزیسیۆن پێش ڕاپۆرتی کار و هەڵاوسانی کانوونی یەکەمی 2026 ڕێکبخەیت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: کارکردنی نەرێنی، هەڵاوسانی بنەڕەتیی بەرزتر لە چاوەڕوانی و بازدانی VIX",
+     "t": [
+      "ڕاپۆرتی کارکردنی تشرینی دووەمی 2026 دابەزینی 6,000 هەلی کاری نیشاندا، لە کاتێکدا ڕاپرسیی Reuters چاوەڕوانیی نزیکەی 90,000 هەلی کاری نوێی دەکرد و مەودای خەمڵاندنەکان لە 50,000 تا 210,000 بوو؛ پێداچوونەوەی ئامارەکانی ئەیلوول و تشرینی یەکەمیش بە کۆی گشتی -78,000 هەلی کار بوو. ڕێژەی بێکاری بە 4.0 لەسەد نزمتر بوو لە پێشبینیی 4.2 لەسەد. نزیکەی کاتژمێر 9:10ی بەیانی بە کاتی نیویۆرک، پێوەرەی دۆلار لە 105.14 گەیشتە 104.86، سوودی 10 ساڵە بە دابەزینێکی نزیکەی 4 خاڵی بنەڕەتی هاتە سەر 5.04 لەسەد و زێڕ نزیکەی 2.5 لەسەد تا 3,729 دۆلار بەرزبووەوە.",
+      "پێش ئەم ڕاپۆرتە، گرێبەستەکانی داهاتووی پارەی فیدراڵی 27 خاڵی بنەڕەتی بەرزبوونەوەی سوودیان بۆ کانوونی یەکەم و 84 خاڵی بنەڕەتییان بۆ ساڵی داهاتوو نرخاندبوو. شەش ڕۆژ دواتر، هەڵاوسانی بنەڕەتیی مانگانە بە ژمارەی بێ خڕکردنەوەی 0.245 لەسەد بەرامبەر چاوەڕوانیی 0.2 لەسەد و هەڵاوسانی بنەڕەتیی ساڵانەی 2.9 لەسەد بەرامبەر چاوەڕوانیی 2.8 لەسەد بڵاوکرایەوە.",
+      "پێوەرەی VIX لە 10ی کانوونی یەکەم نزیکەی 26 داخرا کە بەراورد بە دانیشتنی پێشوو 26.5 لەسەد گەشەی کردبوو و لە سەدەی 93.8ی ساڵی ڕابردوودا جێگیر بوو؛ لە 21ی کانوونی یەکەم ئەم پێوەرە گەڕایەوە سەر 17.0. S&P 500 لە هەمان ڕۆژدا لە 7349.16 داخرا."
+     ]
+    },
+    {
+     "h": "چەمک: مەترسیی ڕووداو وەک بازدان، نەک گۆڕانکاریی ئاسایی",
+     "t": [
+      "مەترسیی ڕووداو (Event Risk) بەشێکە لە مەترسیی نرخ کە لە کاتێکی پێشوەختە دیاریکراودا، بەڵام بە قەبارە و ئاراستەیەکی نادیار ئازاد دەبێت. Andersen، Bollerslev، Diebold و Vega نیشانیاندا کە سەرسوڕمانیی بڵاوکردنەوەی داتا، واتە مەودای ژمارەی ڕاستەقینە لە چاوەڕوانی، لە تێکڕای مەرجدارەی نرخی دراودا بازدان دروست دەکات و هەواڵی خراپ کاریگەرییەکی گەورەتری لە هەواڵی باش هەیە. کەواتە مۆدێلی دروست، دابەشبوونی ڕۆژی بڵاوکردنەوە بە تێکەڵەیەک لە گۆڕانکاریی بەردەوام و بازدانێک دەبینێت.",
+      "سێ پێکهاتە بۆ مۆدێلکردن پێویستن: قەبارەی سەرسوڕمان بەراورد بە بڵاوبوونەوەی چاوەڕوانییەکان، هەستیاریی دارایی بەرامبەر هەر یەکەیەک لە سەرسوڕمان، و ڕێڕەوی نرخ دوای بڵاوکردنەوە. پێکهاتەی چوارەمی Gilbert زیاد کرد: قازانجی ڕۆژی بڵاوکردنەوە پەیوەندیی بە پێداچوونەوەکانی داهاتووی داتا هەیە و ئەم پەیوەندییە لە گەشەی ئەرێنیدا ئەرێنی و لە پاشەکشەدا نەرێنییە؛ واتە وەبەرهێنەران گرنگی بە ژمارەی کۆتاییی پێداچوونەوەکراو دەدەن، نەک تەنها ژمارەی سەرەتایی."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: قازانجی مەترسیی ڕۆژی بڵاوکردنەوە و جووڵەی پێش ڕاگەیاندن",
+     "t": [
+      "Savor و Wilson نیشانیاندا کە تێکڕای قازانجی زیادەی ڕۆژانی بڵاوکردنەوەی داتاکانی پلاندانراو لە 1958 تا 2009 بەرامبەر 11.4 خاڵی بنەڕەتی بووە بەرامبەر 1.1 خاڵی بنەڕەتی بۆ ڕۆژانی تر؛ زیاتر لە 60 لەسەدی قازانجی مەترسیی ساڵانەی پشکەکان لە ڕۆژانی بڵاوکردنەوەدا بەدەستهاتووە و ڕێژەی شارپی ئەم ڕۆژانە 10 هێندە زیاترە. ئەمە واتە بازاڕ بۆ بەرگەگرتنی مەترسیی ڕووداو پاداشت دەدات، و ئەم پاداشتە نرخی هەمان بازدانەکانە.",
+      "Lucca و Moenchیش قازانجی زیادەی گەورەیان لە پشکەکانی ئەمریکا لە چاوەڕوانیی بڕیارە دراوییەکاندا تۆمار کرد؛ واتە بەشێک لە کاریگەریی ڕووداو پێش بڵاوکردنەوە و لە ماوەی چاوەڕوانیدا نرخاندنی بۆ دەکرێت. بەڵگەی Andersen و هاوکارانی لەبارەی نایەکسانییەوە نیشانی دەدات کە سیناریۆی نەرێنی دەبێت کێشی زیاتری لە بودجەی مەترسیدا هەبێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێنج هەنگاوی مۆدێلی مەترسیی ڕووداو",
+     "t": [
+      "سەرسوڕمانیی ستاندارد: ژمارەی ڕاستەقینە کەمکردنەوەی ناوەندی چاوەڕوانییەکان، دابەشکردن بەسەر پانیی مەودای خەمڵاندنەکان یان لادانی پێوانەییی ئەوان؛ تا سەرسوڕمانیی داتاکانی جیاواز شیاوی بەراوردکردن بن.",
+      "سەرسوڕمانیی کاریگەر: پێداچوونەوەی مانگەکانی پێشوو زیاد بکە بۆ سەرسوڕمانیی ژمارەی ئێستا، چونکە بازاڕ کاردانەوەی بۆ ژمارەی کۆتایی دەبێت.",
+      "گۆڕینی VIX بۆ لادانی پێوانەییی ڕۆژانە بە نزیککردنەوەی دابەشکردن بەسەر ڕەگی ژمارەی ڕۆژانی مامەڵەکردن، و دانانی کۆفیسیێنتێکی گوشار بۆ ڕۆژی بڵاوکردنەوە.",
+      "بودجەی زیانی ڕووداو: زۆرترین زیانی شیاوی بەرگەگرتن لە ڕۆژی بڵاوکردنەوەدا پێشوەختە دیاری بکە و قەبارەی پۆزیسیۆن لەوێوە دەربهێنە، نەک لە سنووری زیانی ئاسایی.",
+      "ڕێڕەوی دوولایەنە: وا دابنێ نرخ سەرەتا بە ئاراستەیەک و پاشان بە ئاراستەکەی تردا دەجووڵێت؛ سنووری زیانی نزیک لەم ڕێڕەوەدا چالاک دەبێت تەنانەت ئەگەر ئاراستەی کۆتایی دروست بێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لە سەرسوڕمانیی کارکردنەوە تا قەبارەی پۆزیسیۆن",
+     "t": [
+      "هەنگاوی 1، سەرسوڕمانیی خاو و ستاندارد: ژمارەی -6,000 کەمکردنەوەی چاوەڕوانیی 90,000 بەرامبەر -96,000 هەلی کارە. پانیی مەودای خەمڵاندنەکان 160,000 هەلی کارە، کەواتە سەرسوڕمانییەکە 0.6 هێندەی کۆی پانیی مەوداکە بوو و ژمارەی ڕاستەقینە 56,000 هەلی کار لە خوار نزمترین خەمڵاندنەوە بوو.",
+      "هەنگاوی 2، سەرسوڕمانیی کاریگەر لەگەڵ پێداچوونەوە: بە زیادکردنی پێداچوونەوەی -78,000 هەلی کار، وێنەی تەواو -174,000 هەلی کار کەمتر لە چاوەڕوانییە؛ بەپێی دۆزینەوەی Gilbert، ئەم ژمارەیە لە کاردانەوەی بەردەوامی بازاڕ نزیکترە تا ژمارەی سەرەکی.",
+      "هەنگاوی 3، کاردانەوەی سەرەتایی: پێوەرەی دۆلار لە 105.14 گەیشتە 104.86، واتە گۆڕانکاریی -0.27 لەسەد، لە کاتێکدا زێڕ نزیکەی 2.5 لەسەد بەرزبووەوە؛ بازدانی هاوکات لە چەند بازاڕدا هەمان نەخشی بازدانی تێکڕای مەرجدارەیە. پێوەرەی دۆلار لە 21ی کانوونی یەکەم لە 106.16 داخرا؛ واتە کاریگەریی سەرەتاییی ئەم بازدانە لە ڕۆژانی دواتردا بەردەوام نەبوو.",
+      "هەنگاوی 4، ڕێڕەوی دوولایەنە لە ڕۆژی هەڵاوساندا: پێوەرەی دۆلار دەستبەجێ دوای بڵاوکردنەوە لە 104.90 گەیشتە نزیکەی 104.44 (-0.44 لەسەد) و پاشان تا نزیکەی 105.29 بەرزبووەوە (+0.81 لەسەد لە بنکەوە). سنووری زیانێک کە لە مەودای کەمتر لە 0.44 لەسەد دانرابوو، پێش جووڵەی سەرەکی چالاک دەبوو.",
+      "هەنگاوی 5، لادانی پێوانەییی ڕۆژانە لە VIX: بە ڕەگی نزیکەی 15.87 بۆ 252 ڕۆژی مامەڵەکردن (گرێبەستی)، VIXی ئەمڕۆ 17.0 بەرامبەر 1.07 لەسەد و VIXی ڕۆژی هەڵاوسان (26) بەرامبەر 1.64 لەسەد گۆڕانکاریی ڕۆژانەیە. بۆ ڕۆژی بڵاوکردنەوە، کۆفیسیێنتێکی گوشاری 2 (خەمڵێنراو) جووڵەی 3.28 لەسەدی دادەنێین.",
+      "هەنگاوی 6، بودجەی زیانی ڕووداو: بۆ هەژماری خەمڵێنراوی 100,000 دۆلاری و سەقفی زیانی 0.5 لەسەد (خەمڵێنراو) لە ڕۆژی بڵاوکردنەوەدا، بودجەکە 500 دۆلارە و قەبارەی پۆزیسیۆنی پێوەرەکە بە جووڵەی گوشاری 3.28 لەسەد نزیکەی 15,244 دۆلار دەبێت.",
+      "ڕێژەی 11.4 بۆ 1.1 خاڵی بنەڕەتی لە توێژینەوەکەی Savor و Wilson نزیکەی 10.36یە؛ واتە وازهێنانی تەواوی ڕۆژانی بڵاوکردنەوە، بەشێکی گەورەی قازانجی مەترسییش لادەبات. مۆدێلی مەترسیی ڕووداو بۆ کۆنترۆڵکردنی قەبارەیە، نەک بۆ خۆلادانی ڕەها."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "سەرچاوە جیاوازەکان هەندێک جار چاوەڕوانیی بازاڕ جیاواز ڕادەگەیەنن؛ پێش حیسابکردنی سەرسوڕمان، سەرچاوەی کۆدەنگی یەکبخە و بەڵگەنامەی بۆ بکە، ئەگینا نیشانەی سەرسوڕمانیش لەوانەیە هەڵە بێت.",
+      "گۆڕینی VIX بۆ جووڵەی ڕۆژانە گریمانەی دابەشبوونی ئاسایی هەیە؛ ڕۆژی بڵاوکردنەوە کلکی پانتر و گەورەتری هەیە و کۆفیسیێنتی گوشاری خەمڵێنراو لەوانەیە کەم بێت. شلۆقیی ساتەوەختی بڵاوکردنەوەش خلیسکانی نرخ زیاد دەکات.",
+      "ژمارەی سەرەتاییی داتاکانی گشتی پێداچوونەوەیان بۆ دەکرێت و کاردانەوەی سەرەتایی لەوانەیە بەشێکی بگەڕێتەوە؛ هیچ مۆدێلێکی ڕووداو ئاراستەی نرخ مسۆگەر ناکات و تەنها قەبارەی مەترسییەکە شیاوی بەڕێوەبردن دەکات. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئایا ناوەند و مەودای چاوەڕوانییەکانت لە سەرچاوەیەکی دیاریکراوەوە تۆمار کردووە؟",
+    "ئایا پێداچوونەوەی مانگەکانی پێشووت لە سەرسوڕمانیی کارگێڕدا لەبەرچاو گرتووە؟",
+    "ئایا لادانی پێوانەییی ڕۆژانەت لە VIX یان گۆڕانکاریی تێگەیشتووی هەمان دارایی حیساب کردووە؟",
+    "ئایا سەقفی زیانی ڕۆژی بڵاوکردنەوەت پێش ڕووداوەکە دیاری کردووە؟",
+    "ئایا مەودای سنووری زیان لەگەڵ ڕێڕەوی دوولایەنەی مێژوویی ڕۆژانی بڵاوکردنەوەدا گونجاوە؟"
+   ],
+   "mistakes": [
+    "بەراوردکردنی سەرسوڕمانیی خاوی داتاکانی جیاواز بەبێ ستانداردکردن.",
+    "پشتگوێخستنی پێداچوونەوەی ئامارەکانی پێشوو کاتی لێکدانەوەی ژمارەی نوێ.",
+    "بەکارهێنانی سنووری زیانی ڕۆژانی ئاسایی لە ڕۆژی بڵاوکردنەوەدا.",
+    "گریمانەی یەکسانیی کاریگەریی هەواڵی باش و خراپ."
+   ],
+   "terms": [
+    [
+     "Event Risk",
+     "مەترسیی ڕووداو: مەترسیی بازدانی نرخ لە کاتێکی دیاریکراودا بە قەبارە و ئاراستەیەکی نادیار."
+    ],
+    [
+     "Standardized Surprise",
+     "سەرسوڕمانیی ستاندارد: مەودای ژمارەی ڕاستەقینە لە چاوەڕوانی دابەشکردن بەسەر بڵاوبوونەوەی چاوەڕوانییەکان."
+    ],
+    [
+     "Data Revision",
+     "پێداچوونەوەی داتا: چاککردنی ژمارەی بڵاوکراوەی مانگەکانی پێشوو کە کاریگەریی لەسەر لێکدانەوەی ژمارەی نوێ هەیە."
+    ],
+    [
+     "Announcement Premium",
+     "قازانجی ڕۆژی بڵاوکردنەوە: قازانجی زیادەی بەرزتری پشکەکان لە ڕۆژانی بڵاوکردنەوەی داتاکانی پلاندانراو."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2160,5 +2338,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:06:30+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:06:35+00:00"
+  }
  }
 }

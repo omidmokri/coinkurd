@@ -389,6 +389,178 @@
      "حساسیت سبد به تغییر بازده در یک سررسید مشخص از منحنی، با ثابت ماندن سایر نقاط."
     ]
    ]
+  },
+  "en": {
+   "title": "Hedging Strategies for Interest-Rate-Sensitive Portfolios",
+   "dek": "A theoretical and practical guide to interest rate hedging across four layers (DV01, curve, convexity, and real-rate vs. inflation decomposition), with a step-by-step calculation of the hedge ratio in the 5% yield environment of December 2026.",
+   "sections": [
+    {
+     "h": "Context: 5% Yields and Pricing Further Hikes",
+     "t": [
+      "On December 9, 2026, the Federal Reserve raised the policy rate by a quarter percentage point to a range of 4.00% to 4.25%, and futures contracts priced in an average rate of 4.64% by June 2027, compared to the current 4.14%. By December 21, the market had priced in approximately an 80% probability of another 25-basis-point hike on January 27.",
+      "The 10-year Treasury yield closed at 4.98% on December 18, and the 2-year at 4.81%, with site data recording a 5.02% yield for December 21. The 10-year real yield (TIPS) was 2.84% on December 18, whereas it was only 1.93% on December 31, 2025.",
+      "In such an environment, any portfolio whose value is sensitive to interest rates—from bonds and loans to equities with long-duration cash flows—faces a practical question: what portion of rate risk can be hedged, with what instruments, and at what cost? The S&P 500, closing at 7349.16 on December 21, serves as a reminder that rate risk is not merely a bond market issue."
+     ]
+    },
+    {
+     "h": "Concept: Duration, Convexity, and Rate Risk Decomposition",
+     "t": [
+      "Duration is an attempt to quantify the qualitative statement that longer-maturity bonds experience greater price changes in response to rate shifts. Modified duration provides the percentage price change for a one-percentage-point change in yield, and DV01 expresses the same in dollar terms for one basis point.",
+      "Convexity corrects the linear approximation error of duration for large changes. Classic hedging means zeroing out the portfolio's net DV01; a more comprehensive hedge involves matching convexity and sensitivity to different points on the curve (Key-Rate Duration).",
+      "The third layer is the decomposition of nominal rates into real rates and expected inflation. An instrument that only hedges inflation provides no protection against a spike in real rates.",
+      "“Safety from default is not safety from time; even the safest long-term bonds can deliver heavy losses if rates jump.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Static Hedging in a Dynamic World",
+     "t": [
+      "An article in the Journal of Financial and Quantitative Analysis titled \"Duration, Forty Years Later\" identifies maturity as the most significant single source of bond risk and introduces duration as the quantification of this reality. Another study (1992) on the relative impact of duration and convexity showed that the relative importance of convexity increases as rates fall and decreases as rates rise; convexity is usually small compared to duration but can become significant.",
+      "Campbell, Sunderam, and Viceira (2017) showed that the covariance of nominal bond returns with stocks was unusually high in the early 1980s and negative in the 2000s, particularly during the 2000–2002 and 2007–2009 recessions. The message for hedging: the role of bonds as a \"hedge\" for an equity portfolio is not fixed and changes with the inflation regime.",
+      "A Federal Reserve working paper (2003) showed that the implied volatility of 10-year swap rates increases when mortgage prepayment risk rises, as investors expect prepayment hedging to exacerbate rate movements; a significant effect that usually lasts only a few months. This means that the act of hedging itself can amplify volatility.",
+      "Ang and Bekaert (2002) showed that regime-switching models for interest rates forecast better out-of-sample than single-regime models, and regimes in the U.S. align reasonably well with business cycles; therefore, the hedge ratio should be reviewed with the regime."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Layers of Interest Rate Hedging",
+     "t": [
+      "Layer 1, Net DV01: Calculate the total dollar sensitivity of the portfolio and bring it to near zero using an instrument with an opposing DV01 (Treasury futures, swaps, or short positions in bond ETFs).",
+      "Layer 2, Curve: Decompose DV01 across key points (2, 5, 10, and 30 years); the current flat slope of the curve means non-parallel movements can render parallel hedging ineffective.",
+      "Layer 3, Convexity and Tails: For large spikes, use interest rate options; linear hedging with futures is only accurate for small movements.",
+      "Layer 4, Real vs. Inflation: Separate the shares of real rate changes and expected inflation, and select the instrument for each accordingly.",
+      "Periodic Review: Duration changes with the passage of time and shifts in rates; recalculate the hedge ratio at regular intervals and following central bank decisions."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: DV01 Hedging with a 7-10 Year Bond Fund",
+     "t": [
+      "Step 1, Rate Scenario: The gap between the average rate priced for June 2027 and the current rate is 0.50 percentage points or 50 basis points. We assume (hypothetically) that the entire curve shifts in parallel by this amount.",
+      "Step 2, Portfolio DV01: A hypothetical portfolio worth $1,000,000 with a modified duration of 7 years has a DV01 of $700; the linear loss in a 50-basis-point scenario is $35,000. With a hypothetical convexity of 60, the convexity adjustment is $750, and the approximate loss becomes $34,250.",
+      "Step 3, Hedge Ratio: The iShares 7-10 Year Treasury (IEF) fund has an effective duration of 6.89 years and a net asset value of $90.73. To zero out the DV01, one must hold approximately $1,015,965 of it in a short position, which is about 11,198 shares. In the same scenario, the gain on the hedge position is approximately $35,000, neutralizing the linear loss.",
+      "Step 4, Residual Risk: From the beginning of 2026 to December 18, the 10-year real yield rose by 0.91 percentage points and 10-year breakeven inflation by 2.14 percentage points. Nominal DV01 hedging covers both components together, but if the portfolio is only sensitive to real rates (like growth stocks), the inflation instrument does not hedge it. The 10-year minus 2-year slope is also only 0.17 percentage points; a small non-parallel movement can create hedging error."
+     ]
+    },
+    {
+     "h": "Execution Risk and Mistakes to Avoid",
+     "t": [
+      "Duration hedging is a linear approximation; the importance of convexity changes with the level of rates, and in large movements, the difference between the convexity of the portfolio and the hedging instrument creates residual loss.",
+      "The correlation between bonds and stocks is not fixed; in periods where this covariance is positive, bonds not only fail to hedge the equity portfolio but also align the risk in the same direction.",
+      "Include the cost of financing the short position, commissions, and basis risk between the hedging instrument and the portfolio in the calculation, and replace hypothetical assumptions with actual portfolio data. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have calculated the total portfolio DV01 in dollars.",
+    "I have decomposed the portfolio sensitivity across key points of the curve.",
+    "I have estimated the convexity difference between the portfolio and the hedging instrument.",
+    "I have examined the shares of real rates and expected inflation separately.",
+    "I have predetermined the time for reviewing the hedge ratio."
+   ],
+   "mistakes": [
+    "Using nominal maturity duration instead of the effective duration of the hedging instrument.",
+    "Assuming a parallel shift of the curve while its slope is near zero.",
+    "Relying on bonds as a permanent hedge for an equity portfolio.",
+    "Ignoring financing costs and failing to review the hedge ratio after a central bank decision."
+   ],
+   "terms": [
+    [
+     "DV01",
+     "The dollar change in portfolio value for a one-basis-point change in yield."
+    ],
+    [
+     "Convexity",
+     "The curvature of the price-yield relationship that corrects the linear approximation error of duration for large changes."
+    ],
+    [
+     "Key-Rate Duration",
+     "Portfolio sensitivity to a change in yield at a specific maturity on the curve, holding other points constant."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی هێجینگ بۆ پۆرتفۆلیۆکانی هەستیار بە ڕێژەی سوود",
+   "dek": "ڕێبەرێکی تیۆری و کردەیی بۆ پۆشینی مەترسیی ڕێژەی سوود لە چوار چیندا (DV01، چەماوە، چەماوەیی و جیاکردنەوەی ڕێژەی ڕاستەقینە لە هەڵاوسان)، لەگەڵ ژماردنی هەنگاو بە هەنگاوی ڕێژەی پۆشین لە ژینگەی سوودی 5 لەسەدی کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: سوودی 5 لەسەد و نرخاندنی بەرزبوونەوەکانی زیاتر",
+     "t": [
+      "فیدراڵ ڕیزێڤ لە 9ی کانوونی یەکەمی 2026 ڕێژەی سیاسەتی بە بڕی یەک-چوارەمی یەکەیەک لەسەد بۆ مەودای 4.00 تا 4.25 لەسەد بەرزکردەوە و گرێبەستەکانی داهاتووی تێکڕای ڕێژەی 4.64 لەسەدیان تا حوزەیرانی 2027 بەرامبەر بە 4.14 لەسەدی ئێستا نرخاند. تا 21ی کانوونی یەکەم بازاڕ نزیکەی 80 لەسەد ئەگەری بەرزبوونەوەی 25 خاڵی بنەڕەتی دیکەی لە 27ی کانوونی دووەمدا لەبەرچاو گرتبوو.",
+      "سوودی قەواڵەی 10 ساڵە لە 18ی کانوونی یەکەم لەسەر 4.98 لەسەد و قەواڵەی 2 ساڵە لەسەر 4.81 لەسەد داخرا و داتای سایتەکە بۆ 21ی کانوونی یەکەم سوودی 5.02 لەسەدی تۆمار کردووە. سوودی ڕاستەقینەی 10 ساڵە (TIPS) لە 18ی کانوونی یەکەم 2.84 لەسەد بوو، لە کاتێکدا 31ی کانوونی یەکەمی 2025 تەنها 1.93 لەسەد بوو.",
+      "لە ژینگەیەکی وادا هەر سەبەتەیەک کە بەهایەکەی هەستیار بێت بە ڕێژەی سوود، لە قەواڵە و قەرزەوە تا پشکەکان بە دراوی نەختینەی دوورمەودا، ڕووبەڕووی پرسیارێکی کردەیی دەبێتەوە: کام بەشەی مەترسیی ڕێژە دەکرێت پۆشراو بکرێت، بە چ ئامرازێک و بە چ تێچوویەک؟ پێنوێنی S&P 500 بە داخستنی 7349.16 یەکە لە 21ی کانوونی یەکەمدا بیرمان دەخاتەوە کە مەترسیی ڕێژە تەنها کێشەی بازاڕی قەواڵە نییە."
+     ]
+    },
+    {
+     "h": "چەمک: ماوە (Duration)، چەماوەیی (Convexity) و جیاکردنەوەی مەترسیی ڕێژە",
+     "t": [
+      "ماوە (Duration) هەوڵێکە بۆ پێوانەکردنی ئەو ڕستە کوالێتییەی کە قەواڵەکان بە ماوەی درێژترەوە لە بەرامبەر گۆڕانی ڕێژەدا گۆڕانی نرخی زیاتریان هەیە. ماوەی چاککراو ڕێژەی گۆڕانی نرخ بەرامبەر بە گۆڕانی یەک یەکەی لەسەدی سوود دەدات و DV01 هەمان شت بە دۆلار بۆ یەک خاڵی بنەڕەتی دەردەبڕێت.",
+      "چەماوەیی (Convexity) هەڵەی نزیککردنەوەی هێڵیی ماوە بۆ گۆڕانکارییە گەورەکان چاک دەکات. پۆشینی مەترسیی کلاسیک واتە سفرکردنی DV01ی پوختی سەبەتەکە؛ پۆشینی تەواوتر واتە هاوتاکردنی چەماوەیی و هەستیاری بە خاڵە جیاوازەکانی چەماوە (Key-Rate Duration).",
+      "چینی سێیەم، جیاکردنەوەی ڕێژەی ناوی بۆ ڕێژەی ڕاستەقینە و هەڵاوسانی چاوەڕوانکراوە. ئامرازێک کە تەنها هەڵاوسان دەپۆشێت، لە بەرامبەر بازدانی ڕێژەی ڕاستەقینەدا پارێزگاری ناکات.",
+      "«سەلامەتی لە بەرامبەر نەدانەوەی قەرزدا، سەلامەتی لە بەرامبەر کاتدا نییە؛ دڵنیاترین بۆندی درێژخایەنیش ئەگەر ڕێژەکان باز بدەن، دەتوانێت زیانێکی قورس دروست بکات.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: پۆشینی جێگیر لە جیهانێکی دینامیکیدا",
+     "t": [
+      "وتارێک لە Journal of Financial and Quantitative Analysis بە ناونیشانی «ماوە، چل ساڵ دواتر» ماوەی بەسەرچوون بە گرنگترین سەرچاوەی تاکەکەسی مەترسیی قەواڵە دەزانێت و ماوە بە پێوانەکردنی هەمان ڕاستی دەناسێنێت. توێژینەوەیەکی دیکە (1992) لەسەر کاریگەریی ڕێژەیی ماوە و چەماوەیی نیشانی دا گرنگیی ڕێژەییی چەماوەیی بە دابەزینی ڕێژەکان بەرز دەبێتەوە و بە بەرزبوونەوەی ڕێژەکان کەم دەبێتەوە؛ چەماوەیی بەزۆری بەرامبەر بە ماوە بچووکە بەڵام دەکرێت گەورە ببێت.",
+      "کەمپبێڵ، سۆندرام و ڤیسیرا (2017) نیشانیان دا کۆڤاریانسی سوودی قەواڵەی ناوی لەگەڵ پشکەکان لە سەرەتای دەیەی 1980 بە شێوەیەکی نائاسایی بەرز و لە دەیەی 2000، بەتایبەت لە قەیرانەکانی 2000 تا 2002 و 2007 تا 2009، نەرێنی بوو. پەیام بۆ پۆشینی مەترسی: ڕۆڵی قەواڵە وەک «پۆشەر»ی سەبەتەی پشکەکان جێگیر نییە و بە ڕژێمی هەڵاوسان دەگۆڕێت.",
+      "وتاری کاری فیدراڵ ڕیزێڤ (2003) نیشانی دا نوسانی ناڕاستەوخۆی ڕێژەی سووپی 10 ساڵە کاتێک مەترسیی پێشوەختە دانی قەرزی خانووبەرە بەرز دەبێتەوە، زیاد دەکات، چونکە وەبەرهێنەران چاوەڕێن پۆشینی مەترسیی پێشوەختە دانی قەرز جووڵەی ڕێژەکان توندتر بکات؛ کاریگەرییەکی گەورە کە بەزۆری تەنها چەند مانگێک دەخایەنێت. واتە خودی چالاکیی پۆشینی مەترسی دەتوانێت نوسانەکە گەورە بکات.",
+      "ئەنگ و بەکارت (2002) نیشانیان دا مۆدێلەکانی ڕژێم-گۆڕین بۆ ڕێژەی سوود لە دەرەوەی نموونە باشتر لە مۆدێلەکانی تاک-ڕژێمی پێشبینی دەکەن و ڕژێمەکان لە ئەمریکا لەگەڵ سووڕە بازرگانییەکاندا هاوئاهەنگییەکی گونجاویان هەیە؛ بۆیە ڕێژەی پۆشین دەبێت لەگەڵ ڕژێمدا پێداچوونەوەی بۆ بکرێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار چینی پۆشینی مەترسیی ڕێژە",
+     "t": [
+      "چینی 1، DV01ی پوخت: هەستیاریی دۆلاریی کۆی سەبەتەکە بژمێرە و بە ئامرازێک بە DV01ی پێچەوانە (داهاتووی خەزێنە، سووپ یان ETFی قەواڵە لە پۆزیشنی فرۆشتن) بۆ نزیک بە سفر بیهێنە.",
+      "چینی 2، چەماوە: DV01 لەسەر خاڵە کلیلەکان (2، 5، 10 و 30 ساڵە) دابەش بکە؛ لاریی کەمی چەماوە لە ئێستادا واتە جووڵە ناهێڵییەکان دەتوانن پۆشینی هێڵیی بێکاریگەر بکەن.",
+      "چینی 3، چەماوەیی و کۆتاییەکان: بۆ بازدانە گەورەکان لە بژاردەی مامەڵەکردن لەسەر ڕێژە کەڵک وەربگرە؛ پۆشینی هێڵیی بە داهاتوو تەنها بۆ جووڵە بچووکەکان وردە.",
+      "چینی 4، ڕاستەقینە بەرامبەر بە هەڵاوسان: پشکی گۆڕانی ڕێژەی ڕاستەقینە و هەڵاوسانی چاوەڕوانکراو جیا بکەرەوە و ئامرازی هەر کامیان بە جیا هەڵبژێرە.",
+      "پێداچوونەوەی خولی: ماوە بە تێپەڕبوونی کات و گۆڕانی ڕێژە دەگۆڕێت؛ ڕێژەی پۆشین لە ماوەی ڕێکخراودا و دوای بڕیارەکانی بانکی ناوەندی دووبارە بژمێرە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پۆشینی DV01 بە سندووقی قەواڵەی 7 تا 10 ساڵە",
+     "t": [
+      "هەنگاوی 1، سیناریۆی ڕێژە: مەودای تێکڕای ڕێژەی نرخێنراو تا حوزەیرانی 2027 لەگەڵ ڕێژەی ئێستا 0.50 یەکەی لەسەد یان 50 خاڵی بنەڕەتییە. گریمانە دەکەین (گریمانەیی) کۆی چەماوەکە بە هەمان بڕ بە شێوەی هێڵیی جووڵاوە.",
+      "هەنگاوی 2، DV01ی سەبەتە: سەبەتەیەکی گریمانەیی بە بەهای 1000000 دۆلار بە ماوەی چاککراوی 7 ساڵ خاوەنی DV01ی یەکسان بە 700 دۆلارە؛ زیانی هێڵیی لە سیناریۆی 50 خاڵی بنەڕەتیدا 35000 دۆلارە. بە چەماوەیی گریمانەیی 60، چاککردنی چەماوەیی 750 دۆلار و زیانی نزیکەیی 34250 دۆلار دەبێت.",
+      "هەنگاوی 3، ڕێژەی پۆشین: سندووقی iShares 7-10 Year Treasury (IEF) ماوەی کاریگەری 6.89 ساڵ و بەهای پوختی 90.73 دۆلاری هەیە. بۆ سفرکردنی DV01 دەبێت نزیکەی 1015965 دۆلار لەو سندووقە لە پۆزیشنی فرۆشتندا بهێڵیتەوە، واتە نزیکەی 11198 یەکە. لە هەمان سیناریۆدا قازانجی پۆزیشنی پۆشین نزیکەی 35000 دۆلارە و زیانی هێڵیی خەنسا دەکات.",
+      "هەنگاوی 4، مەترسیی ماوە: لە سەرەتای 2026 تا 18ی کانوونی یەکەم، سوودی ڕاستەقینەی 10 ساڵە 0.91 یەکەی لەسەد بەرز بووەتەوە و هەڵاوسانی سەربەسەر 10 ساڵە 2.14 یەکەی لەسەد بووە. پۆشینی DV01ی ناوی هەردوو پێکهاتەکە پێکەوە دەپۆشێت، بەڵام ئەگەر سەبەتەکە تەنها بە ڕێژەی ڕاستەقینە هەستیار بێت (وەک پشکەکانی گەشەسەندوو)، ئامرازی هەڵاوسان ناتوانێت پۆشینی بکات. لاریی 10 ساڵە کەمکردنەوەی 2 ساڵە تەنها 0.17 یەکەی لەسەد بووە؛ جووڵەیەکی ناهێڵیی بچووک دەتوانێت هەڵەی پۆشین دروست بکات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "پۆشین بە ماوە، نزیککردنەوەیەکی هێڵییە؛ گرنگیی چەماوەیی بە گۆڕانی ئاستی ڕێژە دەگۆڕێت و لە جووڵە گەورەکاندا، جیاوازیی چەماوەیی سەبەتە و ئامرازی پۆشین زیانی ماوە دروست دەکات.",
+      "هاوبەستەیی قەواڵە و پشکەکان جێگیر نییە؛ لەو ماوانەی کە ئەم کۆڤاریانسە ئەرێنییە، قەواڵەکان نەک تەنها سەبەتەی پشکەکان ناپۆشن، بەڵکو مەترسییەکەش هاوئاراستە دەکەن.",
+      "تێچووی دابینکردنی دارایی پۆزیشنی فرۆشتن، کرێ و مەترسیی بنەڕەتی لە نێوان ئامرازی پۆشین و سەبەتەکەدا لە ژماردنەکەدا بهێنە و گریمانە گریمانەییەکان بە داتای سەبەتەی ڕاستەقینە بگۆڕە. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "DV01ی کۆی سەبەتەکەم بە دۆلار ژماردووە.",
+    "هەستیاریی سەبەتەکەم لەسەر خاڵە کلیلەکانی چەماوە جیا کردووەتەوە.",
+    "جیاوازیی چەماوەیی سەبەتە و ئامرازی پۆشینم مەزەندە کردووە.",
+    "پشکی ڕێژەی ڕاستەقینە و هەڵاوسانی چاوەڕوانکراوم بە جیا لێکۆڵینەوە بۆ کردووە.",
+    "کاتی پێداچوونەوەی ڕێژەی پۆشینم لە پێشەوە دیاری کردووە."
+   ],
+   "mistakes": [
+    "بەکارهێنانی ماوەی ناوی بەسەرچوون لە جیاتی ماوەی کاریگەری ئامرازی پۆشین.",
+    "گریمانەی جووڵەی هێڵیی چەماوە لە کاتێکدا لارییەکەی نزیک بە سفرە.",
+    "پشت بەستن بە قەواڵەکان وەک پۆشەری هەمیشەیی سەبەتەی پشکەکان.",
+    "فەرامۆشکردنی تێچووی دابینکردنی دارایی و پێداچوونەوە نەکردن بە ڕێژەی پۆشین دوای بڕیاری بانکی ناوەندی."
+   ],
+   "terms": [
+    [
+     "DV01",
+     "گۆڕانی دۆلاریی بەهای سەبەتە بەرامبەر بە گۆڕانی یەک خاڵی بنەڕەتی لە سووددا."
+    ],
+    [
+     "Convexity",
+     "چەماوەیی پەیوەندیی نرخ و سوود کە هەڵەی نزیککردنەوەی هێڵیی ماوە لە گۆڕانکارییە گەورەکاندا چاک دەکات."
+    ],
+    [
+     "Key-Rate Duration",
+     "هەستیاریی سەبەتە بە گۆڕانی سوود لە ماوەیەکی دیاریکراوی چەماوەدا، بە جێگیر مانەوەی خاڵەکانی دیکە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1600,5 +1772,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:08:59+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:04+00:00"
+  }
  }
 }

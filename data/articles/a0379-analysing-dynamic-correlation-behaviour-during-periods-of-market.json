@@ -391,6 +391,172 @@
      "وابستگی متقابل؛ هم‌حرکتی پایداری که در دوره‌های آرام هم وجود دارد."
     ]
    ]
+  },
+  "en": {
+   "title": "Analyzing the behavior of dynamic correlations during periods of market stress",
+   "dek": "Understand why the correlation between assets spikes during days of stress, how the Dynamic Conditional Correlation (DCC) model updates this spike day-by-day, and what effect this change has on the risk of a two-asset portfolio using December 2026 data.",
+   "sections": [
+    {
+     "h": "Context: From the December week of fear to the return of calm",
+     "t": [
+      "During the week of December 7 to 11, the S&P 500 closed at 7066.17, a 3.16% decline, and the technology sector fell 6.60%. The VIX fear index spiked 26.5% on December 10 to reach approximately 26; a figure in the 93.8th percentile of the past year and above the 12-month average of about 18.5. Margin Debt also decreased by $88 billion, or 6.1%, in November, which is a sign of forced liquidation.",
+      "Ten days later, the picture reversed: the S&P 500 reached 7349.16 on December 21, which is 4.00% higher than the December 11 close, and the VIX closed at 17.0. Bitcoin was at $48033.77 on December 22 with a one-month change of -21.6%.",
+      "Bitwise's review from 2020 to November 2026 shows that on days when the Nasdaq 100 moved less than 1 percent, Bitcoin and QQQ moved in the same direction only 54 percent of the time; however, on all three days that QQQ moved more than 5 percent, Bitcoin moved in the same direction. This is exactly the phenomenon of correlation spiking on extreme days."
+     ]
+    },
+    {
+     "h": "Concept: Conditional correlation, not a fixed number",
+     "t": [
+      "Static correlation is the long-term average and is estimated during normal days; however, portfolio risk is determined during days of stress. Dynamic Conditional Correlation (DCC) considers correlation to be a function of recent shocks: if two assets receive a large shock in the same direction simultaneously, today's correlation rises and gradually returns to the long-term average.",
+      "In the DCC model, the Q matrix is updated as follows: today's Q equals (1 − α − β) multiplied by the long-term correlation, plus α multiplied by the product of yesterday's standardized shocks, plus β multiplied by yesterday's Q. Correlation is obtained by dividing the off-diagonal element by the square root of the product of the diagonal elements. α determines the speed of reaction and β determines the persistence.",
+      "“When money is plentiful, every asset has its own story; when the well of liquidity runs dry, every story arrives at the same chapter.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Correlation in the negative tail, volatility bias, and the value of diversification",
+     "t": [
+      "Engle (Journal of Business & Economic Statistics, 2002) introduced the DCC family of models, which combines the flexibility of univariate GARCH with a parsimonious correlation model and is estimated using a simple two-step method.",
+      "Longin and Solnik (Journal of Finance, 2001) showed that the assumption of multivariate normality is rejected in the negative tail but not in the positive tail; correlation is not dependent on volatility itself but on the market trend and increases in a bear market, not in a bull market.",
+      "Forbes and Rigobon (Journal of Finance, 2002) warned that heteroskedasticity biases contagion tests based on the correlation coefficient; after correction, the increase in unconditional correlation almost disappeared, and they termed it \"interdependence.\" Ang and Bekaert (Review of Financial Studies, 2002) also showed that despite the increase in correlation in volatile bear markets, international diversification remains valuable.",
+      "In contrast, Connolly, Stivers, and Sun (2005) found that as stock market uncertainty increases, the future correlation of stocks and bonds decreases and the benefits of stock and bond diversification increase; meaning not all correlations rise during high stress."
+     ]
+    },
+    {
+     "h": "Analytical framework: Monitoring correlation in three layers",
+     "t": [
+      "Update the daily conditional correlation with a model like DCC and compare it with the long-term average; the distance between these two is the portfolio stress index.",
+      "Measure correlation separately for down days and up days, as Longin and Solnik's evidence shows clear asymmetry.",
+      "Before concluding about contagion, adjust for the effect of increased volatility so as not to mistake the apparent spike in correlation with a real change.",
+      "Separate asset pairs that diverge during stress (such as stocks and bonds during periods of uncertainty) and assess their share in the stress scenario."
+     ]
+    },
+    {
+     "h": "Example using today's data: A day of stress and the DCC correlation spike",
+     "t": [
+      "Assumptions: α equals 0.05, β equals 0.93, long-term correlation 0.2, yesterday's correlation 0.3, and standardized variances equal to one. Step 1: The long-term average weight is 0.02. Step 2: Assume a day like December 10 where both assets receive a standardized shock of -3; the off-diagonal element of Q reaches 0.733.",
+      "Step 3: Both diagonal elements become 1.4 and since they are equal, the square root of their product is 1.4; therefore, today's correlation is 0.52. A day of stress has increased the correlation from 0.3 to 0.52.",
+      "Step 4, effect on risk: In an equal-weighted portfolio of two assets with a standardized variance of one, the portfolio variance equals 0.5 multiplied by (1 + correlation); with a correlation of 0.3 it is 0.65 and with 0.52 it is 0.76, meaning a 16.92 percent increase in variance without any change in the volatility of individual assets.",
+      "Step 5, reversion: With β equal to 0.93, the effect of the shock decreases by this small coefficient each calm day, and after two calm days about 0.86 of it remains; this is why after the VIX calms to 17.0, the correlation slowly returns toward the average but not immediately."
+     ]
+    },
+    {
+     "h": "Risk implementation and mistakes to avoid",
+     "t": [
+      "The parameters α and β are estimates and change in different regimes; the number 0.52 in this example is only to demonstrate the mechanism. High correlation on extreme days relies on very few samples; the Bitwise sample had only three days with a move of more than 5 percent.",
+      "Correlation only measures linear dependence and does not fully represent joint tail risk; run stress scenarios separately. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have updated the conditional correlation daily and compared it with the long-term average.",
+    "I have measured the correlation of down days and up days separately.",
+    "I have adjusted for the effect of increased volatility before concluding about contagion.",
+    "I have recalculated the portfolio variance with the stress-period correlation.",
+    "I have identified assets that diverge during stress."
+   ],
+   "mistakes": [
+    "Using multi-year average correlation to measure crisis-day risk.",
+    "Mistaking a correlation spike caused by high volatility for actual contagion.",
+    "Assuming that all correlations rise during stress.",
+    "Drawing conclusions from a very small number of extreme days."
+   ],
+   "terms": [
+    [
+     "DCC",
+     "Dynamic Conditional Correlation; a model that updates correlation day-by-day with recent shocks."
+    ],
+    [
+     "Contagion",
+     "Contagion; a significant increase in market co-movement after a shock, beyond normal dependence."
+    ],
+    [
+     "Interdependence",
+     "Interdependence; stable co-movement that exists even during calm periods."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکردنەوەی ڕەفتاری پەیوەندییە پەرەسەندووەکان (Dynamic Correlations) لە کاتی قەیرانی بازاڕدا",
+   "dek": "تێبگە لەوەی بۆچی پەیوەندی نێوان سەرمایەکان لە ڕۆژانی قەیراندا بەرز دەبێتەوە، چۆن مۆدێلی پەیوەندی مەرجدار و پەرەسەندووی (DCC) ئەم بەرزبوونەوەیە ڕۆژانە نوێ دەکاتەوە، و ئەم گۆڕانکارییە لەگەڵ داتاکانی کانوونی یەکەمی 2026 چ کاریگەرییەکی لەسەر مەترسییەکانی پۆرتفۆلیۆیەکی دوو سەرمایەیی دەبێت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: لە هەفتەی ترسناکی کانوونی یەکەمەوە تا گەڕانەوەی ئارامی",
+     "t": [
+      "لە هەفتەی 7 تا 11ی کانوونی یەکەم، S&P 500 بە دابەزینی 3.16 لەسەدا لە ئاستی 7066.17 داخرا و کەرتی تەکنەلۆژیا 6.60 لەسەدا دابەزی. پێوەرەی ترس VIX لە 10ی کانوونی یەکەم بە بازدانێکی 26.5 لەسەدا گەیشتە نزیکەی 26؛ ژمارەیەک کە لە سەدەی 93.8ی ساڵی ڕابردوو بوو و لە تێکڕای 12 مانگەی نزیکەی 18.5 بەرزتر بوو. قەرزی هەژمارە کرێدیتییەکان (Margin Debt) لە تشرینی دووەمدا 88 ملیار دۆلار، واتە 6.1 لەسەدا، دابەزی کە نیشانەی فرۆشتنی ناچارییە.",
+      "دە ڕۆژ دواتر وێنەکە پێچەوانە بووەوە: S&P 500 لە 21ی کانوونی یەکەم گەیشتە 7349.16، واتە 4.00 لەسەدا بەرزتر لە داخستنی 11ی کانوونی یەکەم، و VIX لە 17.0 داخرا. بیتکۆین لە 22ی کانوونی یەکەم 48033.77 دۆلار بوو بە گۆڕانکارییەکی مانگانەی -21.6 لەسەدا.",
+      "لێکۆڵینەوەی Bitwise لە 2020 تا تشرینی دووەمی 2026 دەری دەخات لەو ڕۆژانەی کە Nasdaq 100 کەمتر لە 1 لەسەدا جوڵاوە، بیتکۆین و QQQ تەنها لە 54 لەسەدا حاڵەتەکاندا هاوئاراستە بوون؛ بەڵام لە هەر سێ ڕۆژەکەدا کە QQQ زیاتر لە 5 لەسەدا جوڵەی کردووە، بیتکۆین هاوئاراستە جوڵاوە. ئەمە بە وردی هەمان دیاردەی بازدانی پەیوەندییە لە ڕۆژانی تونددا."
+     ]
+    },
+    {
+     "h": "چەمک: پەیوەندی مەرجدار، نەک ژمارەیەکی جێگیر",
+     "t": [
+      "پەیوەندی جێگیر (Static Correlation) تێکڕای درێژخایەنە و لە ڕۆژانی ئاساییدا مەزەندە دەکرێت؛ بەڵام مەترسی پۆرتفۆلیۆ لە ڕۆژانی قەیراندا دیاری دەکرێت. پەیوەندی مەرجداری پەرەسەندووی (Dynamic Conditional Correlation) پەیوەندییەکە بە کارکردی شۆکەکانی ئەم دواییە دەزانێت: ئەگەر دوو سەرمایە پێکەوە شۆکی هاوئاراستەی گەورەیان بەرکەوت، پەیوەندی ئەمڕۆ بەرز دەبێتەوە و بە هێواشی بۆ تێکڕای درێژخایەن دەگەڕێتەوە.",
+      "لە مۆدێلی DCCدا، ماتریسی Q بەم شێوەیە نوێ دەکرێتەوە: Qی ئەمڕۆ یەکسانە بە (1 − α − β) لێکدانی پەیوەندی درێژخایەن، لەگەڵ α لێکدانی ئەنجامی لێکدانی شۆکە ستانداردکراوەکانی دوێنێ، لەگەڵ β لێکدانی Qی دوێنێ. پەیوەندی لە دابەشکردنی توخمە دەرەکییەکان (non-diagonal) بەسەر ڕەگی ئەنجامی لێکدانی توخمە سەرەکییەکان (diagonal) بەدەست دێت. α خێرایی کاردانەوە و β مانەوە دیاری دەکات.",
+      "«لە سەردەمی پارەی زۆردا هەر سامانێک چیرۆکی خۆی هەیە؛ کە کانیاوی شلەیی وشک بوو، هەموو چیرۆکەکان دەگەنە یەک بەش.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: پەیوەندی لە کلکی نەرێنی (Negative Tail)، لاری نوسان و بەهای فرەجۆری",
+     "t": [
+      "ئەنگڵ (Journal of Business & Economic Statistics، 2002) خێزانی مۆدێلەکانی DCCی ناساند کە نەرمی GARCHی تاک-گۆڕەکی لەگەڵ مۆدێلی ئابووریانەی پەیوەندی تێکەڵ دەکات و بە ڕێگەی دوو قۆناغی سادە مەزەندە دەکرێت.",
+      "لۆنگن و سۆڵنیک (Journal of Finance، 2001) سەلماندیان گریمانەی ئاساییبوونی فرەگۆڕەکی لە کلکی نەرێنیدا ڕەت دەکرێتەوە بەڵام لە کلکی ئەرێنیدا نا؛ پەیوەندی بە خودی نوسانەوە پەیوەست نییە بەڵکو بە ڕەوتی بازاڕەوە پەیوەستە و لە بازاڕی دابەزیندا زیاد دەکات، نەک لە بازاڕی بەرزبوونەوەدا.",
+      "فۆربس و ڕیگۆبۆن (Journal of Finance، 2002) هۆشدارییان دا کە ناهاوسانی واریانس، تاقیکردنەوەکانی گواستنەوەی (Contagion) پشت بەستوو بە کۆئێفیسیێنتی پەیوەندی بەلاڕێدا دەبات؛ دوای ڕاستکردنەوە، بەرزبوونەوەی پەیوەندی بێ-مەرج نزیکەی نەما و ئەوان ناویان لێنا «پەیوەستبوونی متقابل». ئەنگ و بەکێرت (Review of Financial Studies، 2002)یش سەلماندیان سەرەڕای بەرزبوونەوەی پەیوەندی لە بازاڕە دابەزینە پڕ نوسانەکاندا، فرەجۆرکردنی نێودەوڵەتی هێشتا بەنرخە.",
+      "لە بەرامبەردا، کۆنلی، ستێڤێرز و سان (2005) بۆیان دەرکەوت بە زیادبوونی نادڵنیایی بازاڕی پشک، پەیوەندی داهاتووی پشک و قەرز کەم دەبێتەوە و سوودەکانی فرەجۆرکردنی پشک و قەرز زیاتر دەبێت؛ واتە هەموو پەیوەندییەکان لە قەیرانی بەرزدا بەرز نابنەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چاودێریکردنی پەیوەندی لە سێ چیندا",
+     "t": [
+      "پەیوەندی مەرجداری ڕۆژانە بە مۆدێلێکی وەک DCC نوێ بکەرەوە و بەراوردی بکە بە تێکڕای درێژخایەن؛ مەودای نێوان ئەم دووانە، پێوەری قەیرانی پۆرتفۆلیۆیە.",
+      "پەیوەندی بە جیاوازی بۆ ڕۆژانی دابەزین و بەرزبوونەوە بپێوە، چونکە بەڵگەکانی لۆنگن و سۆڵنیک نایەکسانییەکی ئاشکرا نیشان دەدەن.",
+      "پێش دەرەنجامگیری دەربارەی گواستنەوە، کاریگەری بەرزبوونی نوسان ڕاست بکەرەوە تا بازدانی ڕواڵەتی پەیوەندی لەگەڵ گۆڕانکاری ڕاستەقینە تێکەڵ نەکەیت.",
+      "ئەو جووتە سەرمایانەی کە لە قەیراندا جیا دەبنەوە (وەک پشک و قەرز لە کاتی نادڵنیاییدا) جیا بکەرەوە و پشکی ئەوان لە سیناریۆی قەیراندا بپێوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ڕۆژێکی قەیران و بازدانی پەیوەندی DCC",
+     "t": [
+      "گریمانەکان: α یەکسانە بە 0.05، β یەکسانە بە 0.93، پەیوەندی درێژخایەن 0.2، پەیوەندی دوێنێ 0.3 و واریانسە ستانداردکراوەکان یەکسانن بە یەک. هەنگاوی 1: کێشی تێکڕای درێژخایەن 0.02یە. هەنگاوی 2: ڕۆژێکی وەک 10ی کانوونی یەکەم گریمانە بکە کە هەردوو سەرمایەکە شۆکی ستانداردکراوی -3یان بەرکەوێت؛ توخمی دەرەکی Q دەگاتە 0.733.",
+      "هەنگاوی 3: هەردوو توخمی سەرەکی دەبنە 1.4 و چونکە یەکسانن، ڕەگی ئەنجامی لێکدانەکەیان هەر 1.4ە؛ کەواتە پەیوەندی ئەمڕۆ 0.52یە. ڕۆژێکی قەیران، پەیوەندی لە 0.3ەوە گەیاندووەتە 0.52.",
+      "هەنگاوی 4، کاریگەری لەسەر مەترسی: لە پۆرتفۆلیۆیەکی یەکسان-کێش لە دوو سەرمایە بە واریانسی ستانداردکراوی یەک، واریانسی پۆرتفۆلیۆ یەکسانە بە 0.5 لێکدانی (1 + پەیوەندی)؛ بە پەیوەندی 0.3 یەکسانە بە 0.65 و بە 0.52 یەکسانە بە 0.76، واتە 16.92 لەسەدا بەرزبوونی واریانس بەبێ هیچ گۆڕانکارییەک لە نوسانی هەر سەرمایەیەک بە تەنها.",
+      "هەنگاوی 5، گەڕانەوە: بە β یەکسان بە 0.93، کاریگەری شۆک لە هەر ڕۆژێکی ئارامدا بە هەمان کۆئێفیسیێنت کەم دەبێتەوە و دوای دوو ڕۆژی ئارام نزیکەی 0.86ی دەمێنێتەوە؛ هەر بۆیە دوای ئارامبوونەوەی VIX بۆ 17.0، پەیوەندی وردە وردە بەرەو تێکڕاکە دەگەڕێتەوە بەڵام نەک دەستبەجێ."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "پەرا‌مەترەکانی α و β مەزەندەکراون و لە ڕژێمە جیاوازەکاندا دەگۆڕێن؛ ژمارەی 0.52 لەم نموونەیەدا تەنها بۆ نیشاندانی میکانیزمەکەیە. پەیوەندی بەرز لە ڕۆژانی تونددا پشت بە نموونەی زۆر کەم دەبەستێت؛ نموونەی Bitwise تەنها سێ ڕۆژی بە جوڵەی زیاتر لە 5 لەسەدا هەبوو.",
+      "پەیوەندی تەنها پەیوەستبوونی هێڵی دەپێوێت و مەترسی کلکی هاوبەش بە تەواوی نیشان نادات؛ سیناریۆکانی قەیران بە جیا جێبەجێ بکە. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پەیوەندی مەرجدارم ڕۆژانە نوێ کردووەتەوە و بە تێکڕای درێژخایەن بەراوردم کردووە.",
+    "پەیوەندی ڕۆژانی دابەزین و بەرزبوونەوەم بە جیا پێواوە.",
+    "کاریگەری بەرزبوونی نوسانم پێش دەرەنجامگیری دەربارەی گواستنەوە ڕاست کردووەتەوە.",
+    "واریانسی پۆرتفۆلیۆم بە پەیوەندی سەردەمی قەیران دووبارە ژماردووەتەوە.",
+    "ئەو سەرمایانەی کە لە قەیراندا جیا دەبنەوە دەستنیشانم کردوون."
+   ],
+   "mistakes": [
+    "بەکارهێنانی پەیوەندی تێکڕای چەند ساڵە بۆ پێوانی مەترسی ڕۆژانی قەیران.",
+    "تێکەڵکردنی بازدانی پەیوەندی بەهۆی نوسانی بەرز لەگەڵ گواستنەوەی ڕاستەقینە.",
+    "گریمانەی ئەوەی کە هەموو پەیوەندییەکان لە قەیراندا بەرز دەبنەوە.",
+    "دەرەنجامگیری لە ژمارەیەکی زۆر کەمی ڕۆژانی توند."
+   ],
+   "terms": [
+    [
+     "DCC",
+     "پەیوەندی مەرجداری پەرەسەندوو؛ مۆدێلێک کە پەیوەندی بە شۆکەکانی ئەم دواییە ڕۆژانە نوێ دەکاتەوە."
+    ],
+    [
+     "Contagion",
+     "گواستنەوە (Contagion)؛ بەرزبوونەوەی بەرچاوی هاوئاراستەی بازاڕەکان دوای شۆکێک، زیاتر لە پەیوەستبوونی ئاسایی."
+    ],
+    [
+     "Interdependence",
+     "پەیوەستبوونی متقابل؛ هاوئاراستەی بەردەوام کە لە سەردەمە ئارامەکانیشدا بوونی هەیە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2115,5 +2281,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:07:59+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:08:04+00:00"
+  }
  }
 }

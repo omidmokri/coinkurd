@@ -421,6 +421,92 @@
      "ضریب سالانه‌سازی شارپ در روش Lo که خودهمبستگی‌ها را به‌جای جذر تعداد دوره‌ها لحاظ می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Return Autocorrelation and Sharpe Ratio Adjustment: Lo's Method for Smoothed Returns",
+   "dek": "An educational guide on quantifying the effect of monthly return autocorrelation on the Sharpe ratio: Learn why multiplying the monthly Sharpe by the square root of 12 is misleading for smoothed returns and how to adjust it using Lo's method and the Getmansky, Lo, and Makarov smoothing model.",
+   "sections": [
+    {
+     "h": "Context: Annual Performance Review Season and Volatile Markets",
+     "t": [
+      "The end of the year is the season for comparing fund performance using the Sharpe ratio. This year, the comparison takes place in a volatile context: according to FINRA data reported by BeInCrypto, margin debt fell by $87.6 billion in November alone to $1.36 trillion, and hedge funds moved away from tech stocks.",
+      "In liquid markets with daily pricing, volatility does not remain hidden: Bitcoin closed at $48,033.77 on December 22 with a one-month change of −21.6%, and the S&P 500 was at 7,349.16 points on December 21. The VIX index was 17.0 on the same day and changed by −52.63% in one month.",
+      "However, a fund holding illiquid assets that reports monthly returns based on approximate valuations may show a smooth return curve during the same period. The question this article addresses is: how much does this smoothness artificially inflate the Sharpe ratio?"
+     ]
+    },
+    {
+     "h": "Concept: Smoothing, Autocorrelation, and the Square-Root-of-Time Rule",
+     "t": [
+      "The Sharpe ratio is the mean excess return divided by the standard deviation. The common annualization rule is to multiply the monthly Sharpe by the square root of 12; however, Lo demonstrated that the monthly Sharpe cannot be annualized by multiplying by the square root of 12 except under very specific conditions. The primary condition is the independence of monthly returns.",
+      "Getmansky, Lo, and Makarov modeled the reported return as a weighted average of the true return of the current month and previous months: if the weight of the current month is θ0 and the previous month is θ1, the reported variance is smaller than the true variance by a factor of θ0² + θ1², and the first-order autocorrelation is equal to θ0θ1 divided by this same factor. The result is that the reported return is smoother than the true economic return.",
+      "Lo's method for annualization uses the η coefficient instead of the square root of 12: q divided by the square root of \"q plus twice the sum of (q minus k) multiplied by ρk\" for lags 1 to q−1, where q equals 12 for monthly data. When autocorrelations are positive, the denominator becomes larger and the adjusted annual Sharpe becomes smaller.",
+      "“On the way up, risk looks small exactly when it is piling up; in the crash, it looks huge exactly when part of it has already drained away.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Up to 65% Overestimation and Ranking Shifts",
+     "t": [
+      "Lo demonstrated in the Financial Analysts Journal (2002) that due to the autocorrelation of monthly returns, a hedge fund's annual Sharpe ratio can be overestimated by up to 65%, and fund rankings based on the Sharpe ratio may change dramatically.",
+      "Getmansky, Lo, and Makarov concluded in the Journal of Financial Economics (2004), using data from 908 hedge funds from the TASS database, that the returns of these funds and other alternative investments often exhibit strong autocorrelation, with the most likely explanation being exposure to illiquidity.",
+      "Eling and Schuhmacher compared the Sharpe ratio with 12 other performance metrics using the returns of 2,763 funds in the Journal of Banking & Finance (2007) and found nearly identical rankings. The combined message of these two findings is that changing the metric does not solve the problem; the input, i.e., the smoothed return series, must be corrected. Opdyke (2007) also derived the asymptotic distribution of the Sharpe ratio for general conditions, including autocorrelation, to make statistical comparison of Sharpe ratios possible."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Five Steps to Reviewing a Reported Sharpe Ratio",
+     "t": [
+      "Calculate the first- to third-order autocorrelations of monthly returns; positive and significant autocorrelation in an asset that does not have daily market pricing is the first sign of smoothing.",
+      "Adjust the annual Sharpe ratio using the η coefficient from Lo's method and compare it with simple annualization.",
+      "Reconstruct the true standard deviation using the smoothing model and place the \"unsmoothed\" Sharpe as a second test alongside the Lo result.",
+      "To compare two funds, use an autocorrelation-consistent standard error rather than the formula assuming normality and independence.",
+      "Compare the volatile months of liquid markets with the fund's reported return for the same month; a delay in reaction is a sign of stale valuation."
+     ]
+    },
+    {
+     "h": "Example Using Current Data: The Sharpe Ratio of a Hypothetical Fund with Smoothed Returns",
+     "t": [
+      "Step 1, Simple Sharpe: A hypothetical fund with a monthly excess return of 0.6% and a monthly standard deviation of 1.5% has a monthly Sharpe of 0.4. With the square root of 12 (approximately 3.4641), the simple annual Sharpe is 1.3856.",
+      "Step 2, Smoothing Model: Assume θ0 is 0.7 and θ1 is 0.3 (hypothetical). The ratio of reported to true variance is 0.58 and the first-order autocorrelation is 0.3621.",
+      "Step 3, Lo's Method η Coefficient: With only the first lag, the denominator under the radical is 12 plus 2 multiplied by 11 multiplied by 0.3621, which is 19.966. Its square root is 4.4683 (4.4683 squared is approximately 19.966) and η becomes 2.6856, compared to 3.4641 in the simple method.",
+      "Step 4, Adjusted Sharpe: 0.4 multiplied by 2.6856 is 1.0742; meaning the simple Sharpe has been overestimated by about 29.0%, a figure within the range of overestimation that Lo reported up to 65%.",
+      "Step 5, Second Test with Desmoothing: The square root of 0.58 is approximately 0.7616; therefore, the true monthly standard deviation is 1.5 divided by 0.7616, which is 1.97%, and the true monthly Sharpe is 0.3046. Its annual equivalent becomes 1.0552, which is very close to the Lo method result (1.0742)."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Autocorrelation estimated from a few years of monthly data has a large sampling error; perform the adjustment with a range of ρ values, not a single number.",
+      "Positive autocorrelation is not always a sign of manipulation; Getmansky, Lo, and Makarov considered illiquidity the most likely explanation. But for the investor, the result is the same: the true risk is greater than the reported risk.",
+      "In months when liquid markets like Bitcoin record a one-month change of −21.6%, do not interpret the smooth curve of an illiquid fund as a sign of safety. This is educational material, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you calculated the autocorrelations of the first few lags of monthly returns?",
+    "Have you adjusted the annual Sharpe ratio using the η coefficient from Lo's method?",
+    "Have you compared the result with the unsmoothed Sharpe from the Getmansky, Lo, and Makarov model?",
+    "Have you used an autocorrelation-consistent standard error to compare two funds?",
+    "Have you matched the returns of volatile months with liquid markets?"
+   ],
+   "mistakes": [
+    "Multiplying the monthly Sharpe by the square root of 12 without checking for autocorrelation.",
+    "Changing the performance metric instead of correcting the return series.",
+    "Interpreting a smooth return curve as low risk.",
+    "Adjusting with a point estimate of ρ without sensitivity analysis."
+   ],
+   "terms": [
+    [
+     "Serial Correlation",
+     "The correlation of a period's return with the returns of previous periods, which is positive in smoothed returns."
+    ],
+    [
+     "Return Smoothing",
+     "Reporting returns as a weighted average of true returns over several periods, which makes volatility appear lower than it is."
+    ],
+    [
+     "η (Lo adjustment factor)",
+     "The Sharpe annualization coefficient in Lo's method that incorporates autocorrelations instead of the square root of the number of periods."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1578,5 +1664,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:45+00:00"
+  }
  }
 }

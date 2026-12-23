@@ -473,6 +473,99 @@
      "خانواده‌ای از مدل‌ها برای تخمین همبستگی متغیر با زمان که انعطاف GARCH تک‌متغیره را با ساختار ساده برای همبستگی ترکیب می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Hidden Correlation: Identifying Common Factors Between Seemingly Different Positions",
+   "dek": "Understand why two positions in two different markets can actually be a bet on a single common factor; with a single-factor model, step-by-step calculation of implied correlation and common variance share using Nasdaq 100 and Bitcoin data.",
+   "sections": [
+    {
+     "h": "Context: Simultaneous Deleveraging in Tech Stocks and Bitcoin",
+     "t": [
+      "In November and December 2026, two events that appeared to belong to two separate markets occurred simultaneously. According to BeInCrypto, based on FINRA data, US investors' Margin Debt decreased by $119.3 billion in two months, reaching $1.36 trillion in November; during the same period, the PHLX Semiconductor Sector Index fell by approximately 17.1%, and hedge funds exited AI stocks.",
+      "In the crypto market, according to a Cointribune report, the liquidation of Bitcoin long positions reached $9.97 billion since the beginning of the fourth quarter, which was more than three times the $3.09 billion of the third quarter. Simultaneously, the sharp decline in the Dow Jones in the week ending December 12 was attributed to doubts regarding the financing of AI infrastructure and a reduction in risk appetite.",
+      "According to the site's data, the Nasdaq 100 closed at 27897.92 on December 21, with a weekly change of 7.5% and a monthly change of 5.21%; Bitcoin was at $48033.77 on December 22, with a weekly change of 8.41% and a monthly change of -21.6%. The S&P 500 also rose by 5.22% in the same week. On a one-month horizon, the Nasdaq and Bitcoin have diverged, but in the week of risk-on, they rose almost in tandem. This is the question of this article: what is hidden beneath this tandem movement?"
+     ]
+    },
+    {
+     "h": "Concept: Common Factor, Factor Beta, and Implied Correlation",
+     "t": [
+      "Hidden Correlation means that two positions, which appear different in terms of asset class, market, or strategy, have sensitivity to one or more common factors. In a single-factor model, the return of each position is equal to its beta multiplied by the factor return plus the specific component of that position. If the specific components are independent, the covariance of the two positions comes only from the factor: the product of the two betas and the factor variance.",
+      "Common factors in traders' portfolios include: market beta, interest rate and dollar factor, financing and leverage factor (wherever collateral and margin are shared), liquidity factor, and crowding factor, meaning the overlap of holders and strategies. An important consequence of this formulation is that correlation is not constant: if factor volatility rises, the correlation of two positions increases even without a change in betas.",
+      "To see hidden factors without naming them in advance, one can use Principal Component Analysis (PCA): if a large share of the total portfolio variance is explained by only one or two components, the apparent diversification of the positions is not real. Kritzman et al. have formulated this same idea with the Absorption Ratio as an early warning of market stress."
+     ]
+    },
+    {
+     "h": "Research Evidence: State-Dependent Correlation and Strategy Crowding",
+     "t": [
+      "Longin and Solnik (2001), using extreme value theory, showed that the multivariate normal assumption is rejected in the negative tail but not in the positive tail; market correlation increases in a bear market but not in a bull market, and this increase is related to the market trend, not merely to volatility.",
+      "Forbes and Rigobon (2002) warned that heteroskedasticity biases contagion tests based on correlation coefficients; after correcting for it, no increase in unconditional correlation was observed, and they termed this phenomenon interdependence. Practical meaning: part of the jump in correlation during a crisis is the mechanical effect of the rise in common factor volatility.",
+      "Khandani and Lo (2011) showed that quantitative strategies that were profitable before and after, suffered heavy losses in the week of August 6, 2007; the losses began with widespread deleveraging and a sudden exit of market-making capital, starting from financial sector stocks, stocks with high book-to-market ratios, and momentum short-selling profits. Funds that considered themselves different, in practice, held common positions.",
+      "Lou and Polk measured arbitrage activity with the Comomentum metric, i.e., the correlation of abnormal returns among momentum stocks: when this correlation is high, momentum stocks revert sharply, which is a sign of overreaction caused by crowded trades. For estimating time-varying correlation, the Dynamic Conditional Correlation (DCC) model from Engle (2002) is the standard tool."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Portfolio Factor Map in Five Steps",
+     "t": [
+      "Inventory: Record each position with its dollar weight and write down candidate factors for each: market, rate and dollar, leverage and financing, liquidity, and common narrative theme.",
+      "Beta Estimation in Two Regimes: Estimate beta and correlation separately in calm and stressed periods (or with DCC); the full-period figure usually underestimates the correlation of bear periods.",
+      "Aggregation at the Factor Level: Calculate the sum of weight multiplied by beta for each factor; this number is the actual size of your bet on that factor.",
+      "Common Variance Share: Measure the share of portfolio variance that comes from the common factor or the first PCA component; a high share means apparent diversification.",
+      "Stress Test: Double the factor volatility and recalculate the correlation and portfolio loss; this is the scenario in which correlations converge."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: Nasdaq 100 and Bitcoin in a Hypothetical Account",
+     "t": [
+      "Assume you have a hypothetical account worth $100,000, half of which, $50,000, is in Nasdaq 100 and the other half in Bitcoin. With the site's weekly data changes, the weekly profit of the Nasdaq portion is $3,750 and the Bitcoin portion is $4,205; totaling $7,955 or 7.955% of the account.",
+      "With monthly changes, the picture is different: the Nasdaq portion yielded $2,605 in profit and the Bitcoin portion $10,800 in loss; net -$8,195. It is this one-month divergence that gives a sense of 'diversification', while the recent week showed tandem movement.",
+      "Now, a single-factor model with hypothetical parameters: Nasdaq beta relative to the 'risk appetite and leverage' factor is 1 and Bitcoin beta is 2, weekly factor volatility is 2%, and specific volatility is 1.5% and 3%. Nasdaq variance is 6.25 and its standard deviation is 2.5%; Bitcoin variance is 25 and its standard deviation is 5%; covariance is 8 and implied correlation is 0.64.",
+      "The portfolio factor beta is 1.5 and the variance resulting from the factor is 9; the total portfolio variance is 11.8125, so 76.2% of the risk of this 'two-asset' account comes from a single factor.",
+      "Stress Test: If the factor volatility doubles to 4% and betas remain constant, the covariance becomes 32, variances 18.25 and 73, and correlation becomes 0.88. That is, without any change in the nature of the positions, the correlation reaches 0.88 from 0.64; the same mechanism that Forbes and Rigobon explained regarding heteroskedasticity bias."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Do not use the full-period correlation as the basis for diversification; Longin and Solnik's evidence shows that correlation rises precisely in a bear market, where diversification has the most value.",
+      "View the common leverage risk separately: when tech stocks and Bitcoin are both held with collateral and margin, a margin call in one market can create forced selling in the other; the $119.3 billion decrease in margin debt and the $9.97 billion liquidation of Bitcoin in one quarter is an example of this chain.",
+      "The parameters of the example are hypothetical and only demonstrate the mechanism; the actual beta and volatility of each asset must be estimated with its own data and in different windows, and the estimation error is significant.",
+      "“When two algorithms compete for one opportunity, the winner is whichever arrives first; but when a thousand algorithms make the same mistake together, the loser is the whole market.” — Omid Dabbaghchi Mokri",
+      "The goal of the factor map is to recognize the actual size of bets, not to predict market direction. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have written at least three candidate factors (market, leverage, liquidity) for each position.",
+    "I have estimated the correlation separately in the calm period and the bear period.",
+    "I have calculated the sum of weight multiplied by beta for each factor.",
+    "I know the share of portfolio variance from the common factor or the first component.",
+    "I have tested the scenario of doubling the factor volatility.",
+    "I know which positions have shared collateral or margin accounts."
+   ],
+   "mistakes": [
+    "Equating 'different market' with 'different risk'; the asset class does not determine the factor.",
+    "Interpreting the jump in correlation during a crisis as a structural change, without correcting for the volatility effect.",
+    "Ignoring crowding: a strategy that everyone executes is fragile during a simultaneous exit.",
+    "Relying solely on short-term one-week or one-month correlation for diversification decisions."
+   ],
+   "terms": [
+    [
+     "Factor Beta",
+     "Sensitivity of a position's return to the return of a common factor; the sum of weight multiplied by beta is the size of the portfolio bet on that factor."
+    ],
+    [
+     "Absorption Ratio",
+     "The share of total variance of a collection of assets explained by the first few principal components; a metric for measuring interconnectedness and market stress."
+    ],
+    [
+     "Crowding",
+     "The overlap of holders and strategies in an asset that makes simultaneous exit and sharp price reversal likely."
+    ],
+    [
+     "Dynamic Conditional Correlation",
+     "A family of models for estimating time-varying correlation that combines the flexibility of univariate GARCH with a simple structure for correlation."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2198,5 +2291,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:11:48+00:00"
+  }
  }
 }

@@ -400,6 +400,178 @@
      "جذب فشار خرید یا فروش دیگران در ازای بازده مورد انتظار؛ تفسیر اقتصادی سود بازگشت کوتاه‌مدت."
     ]
    ]
+  },
+  "en": {
+   "title": "Mean Reversion Strategies in High Conditional Beta Stocks",
+   "dek": "Learn why, in high conditional beta stocks, mean reversion should be measured on residual returns after removing the market effect, rather than on raw returns, and how the VIX level and recent forced selling of semiconductor stocks alter liquidity provision returns.",
+   "sections": [
+    {
+     "h": "Context: Forced Selling, Then Rebound",
+     "t": [
+      "Margin debt in the U.S. fell by $87.6 billion in November to $1.36 trillion; the largest monthly dollar decline in FINRA records. Simultaneously, the PHLX Semiconductor Sector index fell approximately 17.1%, and hedge funds distanced themselves from technology stocks.",
+      "During the week of December 7-11, XLK fell approximately 6.60% and the S&P 500 closed at 7066.17 with a 3.16% decline; the following week, XLK rose 7.32% over five sessions and the S&P 500 grew approximately 2.22%.",
+      "According to the site's recorded data, on December 21, the Nasdaq 100 stood at 27897.92 with a weekly growth of 7.5%, the S&P 500 at 7349.16, and the VIX at 17.0. Such a decline and rebound in stocks most sensitive to the market is a classic setting for mean reversion strategies; however, a large portion of this back-and-forth is merely a reflection of the market's own movement."
+     ]
+    },
+    {
+     "h": "Concept: Conditional Beta and Residual Return",
+     "t": [
+      "Conditional Beta is a stock's sensitivity to the market given today's information: the conditional covariance of the stock and the market divided by the conditional variance of the market, or equivalently, the conditional correlation multiplied by the ratio of stock volatility to market volatility. The Dynamic Conditional Correlation (DCC) model is a common way to estimate time-varying volatilities and correlations simultaneously.",
+      "For a high-beta stock, the raw return is a combination of two components: the market component (beta multiplied by market return) and the idiosyncratic or residual component. If we measure mean reversion on raw returns, we are effectively betting on the next direction of the market; if we measure it on the residual, we are betting on the correction of the idiosyncratic price pressure of that specific stock.",
+      "The economic logic of short-term reversal is liquidity provision: Campbell, Grossman, and Wang showed that risk-averse market makers absorb buying or selling pressure and the expected return is the reward for this role; and the daily autocorrelation of returns decreases as trading volume increases."
+     ]
+    },
+    {
+     "h": "Research Evidence: Short-Term Reversal, Liquidity, and Beta",
+     "t": [
+      "Jegadeesh reported significant negative serial correlation in monthly stock returns, and Lehmann showed that one-week \"winners\" and \"losers\" have significant reversals in the following week, which persist after adjusting for measurement error and for reasonable transaction cost levels.",
+      "Nagel considered the returns of short-term reversal strategies as a benchmark for liquidity provision returns and showed that these returns are well-predicted by the VIX, and that their expected return and conditional Sharpe ratio jump during periods of volatility.",
+      "Avramov, Chordia, and Goyal found a strong relationship between short-term reversal and low stock liquidity, but considered the profit of the contrarian strategy to be smaller than the potential transaction cost.",
+      "Frazzini and Pedersen showed that leverage-constrained investors bid up high-beta stock prices and that high beta is associated with low alpha; the BAB factor in the U.S. had a Sharpe ratio of 0.78 from 1926 to March 2012. Also, an increase in funding liquidity risk compresses betas toward one; meaning beta itself shifts during volatility."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Mean Reversion with Market Effect Removal",
+     "t": [
+      "Estimate each stock's conditional beta daily using DCC or a short rolling window and isolate the stocks with the highest beta.",
+      "Construct the residual return: stock return minus conditional beta multiplied by market return. Define the reversal signal only on this residual.",
+      "Adjust the signal intensity with the VIX; liquidity provision returns are higher during periods of high VIX, but the risk is also higher.",
+      "Calculate the beta hedge using the same day's conditional beta and remember that during funding stress, betas shift.",
+      "Deduct transaction costs before any conclusion; a large portion of the reversal profit in illiquid stocks is neutralized by costs.",
+      "“Averaging down on a losing trade is often not analysis; it is bargaining with pride.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Example on Today's Data: Separating Market Movement from Idiosyncratic Movement",
+     "t": [
+      "Step 1, conditional beta of a hypothetical semiconductor stock: conditional correlation 0.8, annual stock volatility 60%, and market volatility 20%; beta is 0.8 multiplied by 60 divided by 20, which is 2.4.",
+      "Step 2, the decline week: The S&P 500 fell 3.16% in the week of December 7-11. The hypothetical stock fell 12%. The market component is 2.4 multiplied by -3.16%, which is -7.58%, and the residual return is -12% minus -7.58%, which is -4.42%. Only this 4.42% is the \"idiosyncratic pressure\" that can be the subject of reversal.",
+      "Step 3, the rebound week: SPY grew 2.22% in the next five sessions, so the expected market component is 5.33%. If the hypothetical stock rises 8%, its residual is 2.67%; meaning 60.41% of the previous week's idiosyncratic pressure has been recovered, not the 8% that the raw return shows.",
+      "Step 4, hedge size: For a hypothetical $10,000 position in this stock, the beta hedge requires a $24,000 short position in the index; meaning the notional value of the hedge is 2.4 times the position itself, and this is the same leverage constraint seen in the BAB evidence.",
+      "Step 5, liquidity conditions: The VIX reached 17.00 on December 21 from 25.40 on December 15, a decrease of 8.4 units. According to Nagel's finding, with a drop in VIX, the expected return of liquidity provision usually decreases as well."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Beta estimation error is transferred directly to the signal: if the true beta compresses toward one during stress and you hedge with an old beta, part of the \"residual\" is actually market risk.",
+      "Short-term reversal is a reward for liquidity provision and carries high risk on volatile days; in illiquid stocks, transaction costs can also consume the entire profit. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "You have estimated the conditional beta with the same day's data and a consistent method.",
+    "The reversal signal is defined on the residual return, not the raw return.",
+    "You have incorporated the VIX level into the position size.",
+    "You have deducted transaction costs and hedging costs from the result.",
+    "You have calculated the notional value of the hedge and the necessary leverage before execution."
+   ],
+   "mistakes": [
+    "Reading the rebound of a high-beta stock after a market rally as mean reversion.",
+    "Using a fixed historical beta in a period where betas have shifted.",
+    "Adding repeatedly to a losing position in the hope of a reversal.",
+    "Ignoring transaction costs in illiquid stocks."
+   ],
+   "terms": [
+    [
+     "Conditional Beta",
+     "A stock's sensitivity to the market with information available at that moment; conditional correlation multiplied by the ratio of stock volatility to market volatility."
+    ],
+    [
+     "Short-Term Reversal",
+     "The tendency of one-week or one-month winners and losers to move in the opposite direction in the following period."
+    ],
+    [
+     "Liquidity Provision",
+     "Absorbing the buying or selling pressure of others in exchange for an expected return; the economic interpretation of short-term reversal profit."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی گەڕانەوە بۆ تێکڕا لە پشکەکاندا بە بێتا (Beta)ی مەرجدار بەرز",
+   "dek": "فێربن بۆچی لە پشکەکان بە بێتای مەرجدار بەرزدا دەبێت گەڕانەوە بۆ تێکڕا لەسەر گەڕانەوەی پاشماوە (Residual Return) دوای لابردنی کاریگەریی بازاڕ بپێورێت، نەک لەسەر گەڕانەوەی خاو، و چۆن ئاستی VIX و فرۆشتنی ناچاریی ئەم دواییەی پشکەکانی نیمچەگەیەنەرەکان، گەڕانەوەی دابینکردنی نەختینەیی دەگۆڕێت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: فرۆشتنی ناچاری، پاشان بازدان",
+     "t": [
+      "قەرزی هەژمارە متمانەییەکان (Margin Debt) لە ئەمریکا لە مانگی نۆڤەمبەردا 87.6 ملیار دۆلار کەمی کرد و گەیشتە 1.36 تریلیۆن دۆلار؛ گەورەترین دابەزینی مانگانەی دۆلاری لە تۆمارەکانی FINRA. هاوکات پێوەرەی نیمچەگەیەنەری PHLX نزیکەی 17.1 لەسەد دابەزی و سندوقەکانی پاراستنی مەترسی (Hedge Funds) لە پشکەکانی تەکنەلۆژیا دوورکەوتنەوە.",
+      "لە هەفتەی 7 بۆ 11ی دیسەمبەردا، XLK نزیکەی 6.60 لەسەد دابەزی و S&P 500 بە 3.16 لەسەد کەمبوونەوە لەسەر 7066.17 داخرا؛ هەفتەی دواتر XLK لە پێنج دانیشتندا 7.32 لەسەد بەرزبووەوە و S&P 500 نزیکەی 2.22 لەسەد گەشەی کرد.",
+      "بەپێی داتاکانی تۆمارکراوی ماڵپەڕەکە، لە 21ی دیسەمبەردا ناسداک 100 لەسەر 27897.92 بە گەشەی هەفتانەی 7.5 لەسەد، S&P 500 لەسەر 7349.16 و VIX لەسەر 17.0 وەستان. ئەم جۆرە دابەزین و گەڕانەوەیە لەو پشکانەی کە زۆرترین هەستیارییان بۆ بازاڕ هەیە، زەمینەی کلاسیکی ستراتیژییەکانی گەڕانەوە بۆ تێکڕایە؛ بەڵام بەشێکی گەورەی ئەم هاتووچۆیە تەنها ڕەنگدانەوەی جوڵەی خودی بازاڕە."
+     ]
+    },
+    {
+     "h": "چەمک: بێتای مەرجدار و گەڕانەوەی پاشماوە",
+     "t": [
+      "بێتای مەرجدار (Conditional Beta) هەستیاریی پشکە بۆ بازاڕ بە زانیارییەکانی ئەمڕۆ: کۆڤاریانسی مەرجداری پشک و بازاڕ دابەش بە ڤاریانسی مەرجداری بازاڕ، یان هاوتایەکەی، هاوبەستەیی مەرجدار لێکدانی ڕێژەی نوسانی پشک بۆ نوسانی بازاڕ. مۆدێلی هاوبەستەیی مەرجداری داینامیک (DCC) ڕێگەیەکی باوە بۆ خەمڵاندنی هاوکاتی نوسانەکان و هاوبەستەیی گۆڕاو بەپێی کات.",
+      "بۆ پشکێک بە بێتای بەرز، گەڕانەوەی خاو تێکەڵەیەکە لە دوو بەش: بەشی بازاڕ (بێتا لێکدانی گەڕانەوەی بازاڕ) و بەشی تایبەت یان پاشماوە. ئەگەر گەڕانەوە بۆ تێکڕا لەسەر گەڕانەوەی خاو بپێوین، لە ڕاستیدا لەسەر ئاڕاستەی داهاتووی بازاڕ بەڵێنمان داوە؛ ئەگەر لەسەر پاشماوە بپێوین، لەسەر چاککردنەوەی فشاری نرخی تایبەت بە هەمان پشک بەڵێنمان داوە.",
+      "لۆژیکی ئابووریی گەڕانەوەی کورتخایەن، دابینکردنی نەختینەییە: کامپبێل، گرۆسمان و وانگ نیشانیان دا بازاڕگەڕانەکان کە لە مەترسی دەترسن، فشاری کڕین یان فرۆشتن هەڵدەمژن و گەڕانەوەی چاوەڕوانکراو گۆڕاوی پاداشتی ئەم ڕۆڵەیە؛ و خۆهاوبەستەیی ڕۆژانەی گەڕانەوە بە زیادبوونی قەبارەی مامەڵەکان کەمدەبێتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: گەڕانەوەی کورتخایەن، نەختینەیی و بێتا",
+     "t": [
+      "جەگدیش هاوبەستەیی زنجیرەیی نەرێنی و زۆر ماناداری لە گەڕانەوەی مانگانەی پشکەکان ڕاگەیاند و لێمان نیشانی دا «براوەکان» و «دۆڕاوەکان»ی هەفتەیەک، لە هەفتەی دواتردا گەڕانەوەی بەرچاویان هەیە کە دوای چاککردنەوەی هەڵەی پێوانەکردن و بۆ ئاستە گونجاوەکانی تێچووی مامەڵە دەمێنێتەوە.",
+      "ناگڵ گەڕانەوەی ستراتیژییەکانی گەڕانەوەی کورتخایەنی بە پێوەری گەڕانەوەی دابینکردنی نەختینەیی دانا و نیشانی دا ئەم گەڕانەوەیە بە VIX بە باشی پێشبینی دەکرێت و گەڕانەوەی چاوەڕوانکراو و ڕێژەی شارپی مەرجداری لە خولەکانی تلاطم (ئاڵۆزی)دا باز دەدات.",
+      "ئاوەرامف، چۆردیا و گۆیاڵ پەیوەندییەکی بەهێزیان لە نێوان گەڕانەوەی کورتخایەن و نەختینەیی نزمی پشک دۆزییەوە، بەڵام قازانجی ستراتیژیی پێچەوانە (Contrarian)یان لە تێچووی مامەڵەی ئەگەری بچووکتر دانا.",
+      "فراتزینی و پەدێرسن نیشانیان دا وەبەرهێنەرانی خاوەن سنوورداریی ئەستۆ (Leverage)، نرخی پشکە پڕبێتاکان بەرز دەکەنەوە و بێتای بەرز لەگەڵ ئەڵفای نزمدا هاوڕێیە؛ عاملی BAB لە ئەمریکا لە 1926 تا مارسی 2012 ڕێژەی شارپی 0.78ی هەبوو. هەروەها زیادبوونی مەترسیی نەختینەیی دابینکردنی دارایی، بێتاکان بەرەو یەک دەگوشێت؛ واتە خودی بێتا لە تلاطمدا دەجوڵێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: گەڕانەوە بۆ تێکڕا بە لابردنی کاریگەریی بازاڕ",
+     "t": [
+      "بێتای مەرجداری هەر پشکێک ڕۆژانە بە DCC یان پەنجەرەی خولاوەی کورت بخەمڵێنن و پشکەکان بە بەرزترین بێتا جیا بکەنەوە.",
+      "گەڕانەوەی پاشماوە دروست بکەن: گەڕانەوەی پشک کەمکردنی بێتای مەرجدار لێکدانی گەڕانەوەی بازاڕ. ئاماژەی گەڕانەوە تەنها لەسەر هەمان پاشماوە پێناسە بکرێت.",
+      "توندیی ئاماژەکە بە VIX ڕێک بخەن؛ گەڕانەوەی دابینکردنی نەختینەیی لە خولەکانی VIXی بەرزدا زیاترە، بەڵام مەترسییەکەشی زیاترە.",
+      "داپۆشینی بێتا بە بێتای مەرجداری هەمان ڕۆژ حیساب بکەن و لە یاد بێت کە لە گرژیی دابینکردنی داراییدا، بێتاکان دەجوڵێن.",
+      "تێچووی مامەڵە پێش هەر ئەنجامگیرییەک کەم بکەنەوە؛ بەشێکی گەورەی قازانجی گەڕانەوە لە پشکە کەم‌نەختینەییەکاندا بە تێچوو خەنسا دەبێتەوە.",
+      "«دابەزاندنی تێکڕای نرخی کڕین لە مامەڵەیەکی دۆڕاودا زۆرجار شیکاری نییە؛ چەنەبازییە لەگەڵ لووتبەرزی.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: جیاکردنەوەی جوڵەی بازاڕ لە جوڵەی تایبەت",
+     "t": [
+      "هەنگاوی 1، بێتای مەرجداری پشکێکی گریمانەیی نیمچەگەیەنەر: هاوبەستەیی مەرجدار 0.8، نوسانی ساڵانەی پشک 60 لەسەد و نوسانی بازاڕ 20 لەسەد؛ بێتا یەکسانە بە 0.8 لێکدانی 60 دابەش بە 20 واتە 2.4.",
+      "هەنگاوی 2، هەفتەی دابەزین: S&P 500 لە هەفتەی 7 بۆ 11ی دیسەمبەردا 3.16 لەسەد دابەزی. پشکە گریمانەییەکە 12 لەسەد هاتە خوارەوە. بەشی بازاڕ 2.4 لێکدانی 3.16- واتە 7.58- لەسەد و گەڕانەوەی پاشماوە 12- کەمکردنی 7.58- واتە 4.42- لەسەد. تەنها ئەم 4.42 لەسەد «فشاری تایبەت»ە کە دەتوانێت بابەتی گەڕانەوە بێت.",
+      "هەنگاوی 3، هەفتەی گەڕانەوە: SPY لە پێنج دانیشتنی دواتردا 2.22 لەسەد گەشەی کرد، کەواتە بەشی بازاڕی چاوەڕوانکراو 5.33 لەسەد. ئەگەر پشکە گریمانەییەکە 8 لەسەد بەرز ببێتەوە، پاشماوەکەی 2.67 لەسەد؛ واتە 60.41 لەسەدی فشاری تایبەتی هەفتەی پێشوو قەرەبوو کراوەتەوە، نەک 8 لەسەد کە گەڕانەوەی خاو نیشانی دەدات.",
+      "هەنگاوی 4، قەبارەی داپۆشین: بۆ پێگەی گریمانەیی 10000 دۆلاری لەم پشکەدا، داپۆشینی بێتا پێویستی بە پێگەی فرۆشتنی 24000 دۆلاری لە پێوەرەکەدا هەیە؛ واتە بەهای ئەسمیی داپۆشین 2.4 هێندەی خودی پێگەکەیە و ئەمە هەمان سنوورداریی ئەستۆیە کە لە بەڵگەکانی BABدا دەبینرێت.",
+      "هەنگاوی 5، بارودۆخی نەختینەیی: VIX لە 25.40 لە 15ی دیسەمبەردا گەیشتە 17.00 لە 21ی دیسەمبەردا، واتە 8.4 یەکە کەمبوونەوە. بەپێی دۆزینەوەی ناگڵ، بە دابەزینی VIX گەڕانەوەی چاوەڕوانکراوی دابینکردنی نەختینەییش بەزۆری کەمدەبێتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵانەی کە دەبێت لێیان دوور بکەونەوە",
+     "t": [
+      "هەڵەی خەمڵاندنی بێتا ڕاستەوخۆ بۆ ئاماژەکە دەگوازرێتەوە: ئەگەر بێتای ڕاستەقینە لە گرژیدا بەرەو یەک بگوشرێت و ئێوە بە بێتای کۆن داپۆشین بکەن، بەشێک لە «پاشماوە» لە ڕاستیدا مەترسیی بازاڕە.",
+      "گەڕانەوەی کورتخایەن پاداشتی دابینکردنی نەختینەییە و لە ڕۆژانی تلاطمدا مەترسیی بەرزی هەیە؛ لە پشکە کەم‌نەختینەییەکاندا تێچووی مامەڵەش دەتوانێت هەموو قازانجەکە ببات. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "بێتای مەرجدارتان بە داتاکانی هەمان ڕۆژ و ڕێگەیەکی جێگیر خەمڵاندووە.",
+    "ئاماژەی گەڕانەوە لەسەر گەڕانەوەی پاشماوە پێناسە کراوە، نەک گەڕانەوەی خاو.",
+    "ئاستی VIXتان لە قەبارەی پێگەدا لەبەرچاو گرتووە.",
+    "تێچووی مامەڵە و تێچووی داپۆشینتان لە ئەنجامەکە کەم کردووەتەوە.",
+    "بەهای ئەسمیی داپۆشین و ئەستۆی پێویستان پێش جێبەجێکردن حیساب کردووە."
+   ],
+   "mistakes": [
+    "خوێندنەوەی بازدانی پشکە پڕبێتاکە دوای گەشەی بازاڕ وەک گەڕانەوە بۆ تێکڕا.",
+    "بەکارهێنانی بێتای جێگیری مێژوویی لە خولێکدا کە بێتاکان جوڵاون.",
+    "زیادکردنی بەدوای یەک بۆ پێگەی زیان‌لێکەوتوو بە هیوای گەڕانەوە.",
+    "پشتگوێخستنی تێچووی مامەڵە لە پشکە کەم‌نەختینەییەکاندا."
+   ],
+   "terms": [
+    [
+     "Conditional Beta",
+     "هەستیاریی پشک بۆ بازاڕ بە زانیارییەکانی بەردەست لە هەمان ساتدا؛ هاوبەستەیی مەرجدار لێکدانی ڕێژەی نوسانی پشک بۆ نوسانی بازاڕ."
+    ],
+    [
+     "Short-Term Reversal",
+     "ئارەزووی براوەکان و دۆڕاوانی هەفتەیەک یان مانگێک بۆ جوڵە لە ئاڕاستەی پێچەوانە لە خولی داهاتوودا."
+    ],
+    [
+     "Liquidity Provision",
+     "هەڵمژینی فشاری کڕین یان فرۆشتنی ئەوانی دیکە لە بەرامبەر گەڕانەوەی چاوەڕوانکراو؛ لێکدانەوەی ئابووریی قازانجی گەڕانەوەی کورتخایەن."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2152,5 +2324,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:17:37+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:17:42+00:00"
+  }
  }
 }

@@ -500,6 +500,174 @@
      "شارپ تعدیل‌شده برای سوگیری انتخاب در آزمون چندگانه و غیرنرمال بودن بازده."
     ]
    ]
+  },
+  "ckb": {
+   "title": "پێوانەی جێگیریی پارامەترەکان: شیکاریی هەستیاری و ئاستی قازانج لە دەوروبەری پارامەتری باشترین",
+   "dek": "فێرکاریی پێوانەکردنی جێگیریی پارامەتر: بە بەکارهێنانی تۆڕێکی گریمانەیی بۆ تێکڕای جووڵاوی بیتکۆین، تێکڕای دراوسێیەتی، ڕێژەی تەختی، کشانی پارامەتر و ژمارەی تاقیکردنەوەکان بە شێوەی هەنگاو بە هەنگاو حیساب دەکەین بۆ ئەوەی لووتکەی تیژی زیادە-گونجاو (Overfitted) لە تەختی جێگیر جیابکەینەوە.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: گۆڕانی ڕژێمی بیتکۆین و تاقیکردنەوەی پارامەترە کۆنەکان",
+     "t": [
+      "بەپێی داتای ماڵپەڕەکە، بیتکۆین لە ٢٢ی دیسەمبەر لەسەر ٤٨٠٣٣.٧٧ دۆلار داخرا؛ لە ڕۆژێکدا ٦.٦٣٪ بەرزبووەوە، بەڵام لە مانگێکدا -٢١.٦٪ و لە ساڵێکدا -٤٥.٨٪ گۆڕانی بەسەردا هاتووە. S&P 500 لە هەمان ماوەدا ٨.٤٨٪ گەشەی ساڵانەی هەبووە. ئەم جۆرە جیاوازییە واتە ڕەفتاری بازاڕ لە ساڵی ڕابردوودا جیاوازییەکی بنەڕەتی لەگەڵ خولی پێشوو هەبووە.",
+      "بیتکۆین دوای لووتکەی نزیکەی ١٢٦,٢٠٠ دۆلار لە ٦ی ئۆکتۆبەری ٢٠٢٥، نزیکەی ٤٢٥ ڕۆژ لە ڕەوتی دابەزیندابووە و دابەزینەکەی گەیشتووەتە ٦٢ بۆ ٦٨٪؛ تەنیا لە ٣ و ٤ی دیسەمبەر ٢٢.٨٪ دابەزی. پێوەرەکانی ترس و تەمەعیش لە ٤ تا ١٧ی دیسەمبەر هەموو ڕۆژێک لە خوار ١٠ بوون. ئەو ستراتیژییەی پارامەترەکەی لە بازاڕی بەرزبوونەوەدا باشتر کراوە، ئێستا لە ژینگەیەکی تەواو جیاوازدا تاقی دەکرێتەوە."
+     ]
+    },
+    {
+     "h": "چەمک: لووتکەی تیژ بەرامبەر بە تەختی قازانج",
+     "t": [
+      "هەر ستراتیژییەکی پارامەتری، بۆ نموونە درێژیی تێکڕای جووڵاو یان سنووری RSI، لەسەر تۆڕێک لە بەهاکان «ئاستی کارایی» (Performance Surface) دروست دەکات. پارامەتری باشترین بەرزترین خاڵی ئەم ئاستەیە، بەڵام ئەوەی گرنگە شێوەی دەوروبەریەتی. لووتکەی تیژ (Sharp Peak) واتە گۆڕانکارییەکی بچووک لە پارامەترەکەدا کاراییەکە تێکدەدات؛ تەختی (Plateau) واتە ناوچەیەکی پان کە کاراییەکەی نزیکە لە یەکتر.",
+      "شیکاریی هەستیاری (Sensitivity Analysis) دەپرسێت: ئەگەر پارامەترەکە کەمێک بجوڵێنرێت، شارپ یان قازانج چەند دەگۆڕێت؟ لووتکەی تیژ بەزۆری نیشانەی گونجاندن لەسەر ژاوەژاوە (Noise)، چونکە ئەگەری کەمە نەخشەی ئابووریی ڕاستەقینە تەنیا لە ژمارەیەکی دیاریکراودا هەبێت و لە ژمارە دراوسێکانی نەبێت.",
+      "«ئەلگۆریتم بێهەستە، بەڵام بێلایەن نییە؛ هەر سنوور و هەر پارامیتەرێکی شوێن پەنجەی ترس یان هیوای ئەو کەسەیە کە نووسیویەتی.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: زیادە-گونجانی بک-تێست و گەڕان بەدوای تەرخانکردندا",
+     "t": [
+      "Bailey، Borwein، López de Prado و Zhu لە Journal of Computational Finance دەنووسن تا ئەو کاتەی توێژەر زیاتر لە یەک پێکهاتە تاقی دەکاتەوە، زیادە-گونجان هەمیشە بوونی هەیە و ئەگەری پۆزەتیڤی هەڵە لەگەڵ ژمارەی تاقیکردنەوەکان لەسەر داتایەک بەرز دەبێتەوە؛ ئاستی هەڵەی ٥٪ تەنیا بۆ یەک تاقیکردنەوە دروستە.",
+      "هەمان نووسەران لە وتارێکی تردا نیشانیاندا کە بە ٥ ساڵ داتا نابێت زیاتر لە ٤٥ پێکهاتەی سەربەخۆ تاقی بکرێتەوە و تەنانەت بە ٧ پێکهاتە لە بک-تێستی دوو ساڵەدا، زۆرترین شارپی چاوەڕوانکراوی ناو-نموونە دەگاتە ١، تەنانەت ئەگەر هیچ شارەزاییەکیش بوونی نەبێت.",
+      "White لە Econometrica تاقیکردنەوەی Reality Check-ی پێشکەش کرد بۆ پێوانەکردنی ئەو گریمانەیەی کە باشترین مۆدێلی گەڕان، بەرتریی ڕاستەقینەی بەسەر پێوەرەکەدا نییە، و Sullivan، Timmermann و White ئەوەیان لەسەر ١٠٠ ساڵ داتای ڕۆژانەی داوجۆنز بەکارهێنا. Harvey و Liu-ش نیشانیاندا کە بەشێکی جێگیری ٥٠٪ لە شارپ هەڵخەڵەتێنەرە و ڕێکخستنی تاقیکردنەوەی فرەیی نالێکهێڵە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێنج پێوەری جێگیریی پارامەتر",
+     "t": [
+      "تێکڕای دراوسێیەتی: شارپی تێکڕای چەند پارامەترێکی دراوسێی باشترین حیساب بکە، نەک تەنیا خودی باشترینەکە.",
+      "ڕێژەی تەختی: تێکڕای دراوسێیەتی دابەش بکە بەسەر شارپی باشترین؛ ڕێژەی نزیک لە یەک نیشانەی ئاستێکی پانە.",
+      "کشانی پارامەتر: ڕێژەی سەدیی گۆڕانی شارپ بەرامبەر بە ڕێژەی سەدیی گۆڕانی پارامەتر بپێوە.",
+      "ژمارەی تاقیکردنەوەکان: ژمارەی کۆی پێکهاتە تاقیکراوەکان تۆمار بکە و لەگەڵ درێژیی داتا بەراورد بکە؛ بە ٥ ساڵ داتا سنوورەکە ٤٥ پێکهاتەی سەربەخۆیە.",
+      "ڕاستکردنەوەی ئاماری: شارپی کۆتایی بە شارپی ڕێکخراو (Deflated Sharpe Ratio) بپێوە کە لادانی هەڵبژاردن لە تاقیکردنەوەی فرەیی و نائاساییبوونی قازانج ڕاست دەکاتەوە؛ پەیوەندیی زنجیرەییش دەتوانێت شارپی ساڵانە تا ٦٥٪ زیاتر لە ڕاستی نیشان بدات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: دوو ناوچەی پارامەتری لە تۆڕێکی گریمانەییدا",
+     "t": [
+      "گریمانە بکە ستراتیژییەکی تێکڕای جووڵاو لەسەر بیتکۆین لە دوو ناوچەدا تاقی کراوەتەوە (هەموو ژمارەکانی شارپ گریمانەیین). ناوچەی A: درێژیی ٤٠ بۆ ٦٠ بە شارپی ٠.٦، ٠.٧، ١.٦، ٠.٥ و ٠.٤. ناوچەی B: درێژیی ١٠٠ بۆ ١٢٠ بە شارپی ٠.٩، ١.٠، ١.١، ١.٠ و ٠.٩. باشترینی ڕەها ١.٦ لە درێژیی ٥٠دایە.",
+      "هەنگاوی ١، تێکڕا و ڕێژەی تەختی: تێکڕای ناوچەی A دەکاتە ٠.٧٦ و ڕێژەکەی بۆ لووتکەکە ٠.٤٧٥ە؛ تێکڕای ناوچەی B دەکاتە ٠.٩٨ و ڕێژەکەی بۆ لووتکەی خۆی ٠.٨٩١ە. ناوچەی B بە لووتکەیەکی نزمترەوە، کاراییەکی چاوەڕوانکراوی بەرزی هەیە لە ئەگەری هەڵەیەکی بچووکی هەڵبژاردندا.",
+      "هەنگاوی ٢، مەودای نوسان: لە ناوچەی A مەودای نێوان زۆرترین و کەمترین شارپ ١.٢ و لە ناوچەی B تەنیا ٠.٢یە.",
+      "هەنگاوی ٣، کشان: جووڵان لە درێژیی ٥٠ بۆ ٥٥، واتە گۆڕانی ١٠٪ی پارامەتر، شارپەکە -٦٨.٧٥٪ دەگۆڕێت؛ جووڵان لە ١١٠ بۆ ١١٥، واتە ٤.٥٥٪، شارپەکە تەنیا -٩.٠٩٪ دەگۆڕێت. کشانی ناوچەی A نزیکەی -٦.٨٨ و ناوچەی B نزیکەی -٢.٠٠ە.",
+      "هەنگاوی ٤، ژمارەی تاقیکردنەوەکان: ئەگەر ٩ بەهای سنووریی گریمانەییش بۆ هەر یەکێک لەم ١٠ درێژییە تاقی کرابێتەوە، ٩٠ پێکهاتە هەیە کە ٢ هێندەی سنووری ٤٥ پێکهاتەیە بۆ ٥ ساڵ داتا؛ کەواتە شارپی ١.٦ بە ئەگەرێکی زۆرەوە بەشێکە لە کاریگەریی هەڵبژاردن.",
+      "هەنگاوی ٥، پەیوەندی بە بازاڕی ئەمڕۆوە: دابەزینی مانگانەی -٢١.٦٪ی بیتکۆین دوای ساڵێکی بەرزبوونەوە واتە داتاکانی دەرەوەی نموونە ڕەفتارێکیان هەیە کە لە بک-تێستدا کەم بینراوە؛ پارامەترێک کە تەنیا لە یەک خاڵدا قازانج دەدات، لەم جۆرە گۆڕانی ڕژێمەدا لاوازترە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "تەختیش گەرەنتی نییە: ئەگەر تەواوی ناوچەکە لەسەر ڕژێمێکی بازاڕ گونجێنرابێت، هەموویان پێکەوە شکست دەهێنن. بۆیە شیکاریی هەستیاری لەگەڵ تاقیکردنەوەی دەرەوەی نموونە و پشتڕاستکردنەوەی تێکەڵ (CSCV) ئەنجام بدە.",
+      "هەر جارێک دوای بینینی ئەنجامەکە پارامەترەکە دەگۆڕیت، تاقیکردنەوەیەکی نوێیە و دەبێت لە ژمارەی تاقیکردنەوەکاندا تۆمار بکرێت؛ ئەگەرنا شارپی ڕاگەیەندراو زیاترە لە ڕاستی. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "شارپی چەند پارامەترێکی دراوسێی باشترین لە تەنیشت خودی باشترینەکە ڕابگەیەنە.",
+    "ڕێژەی تێکڕای دراوسێیەتی بۆ لووتکەکە حیساب بکە.",
+    "ژمارەی کۆی پێکهاتە تاقیکراوەکان تۆمار بکە.",
+    "شارپی کۆتایی بە ڕێگەی ڕێکخستنی تاقیکردنەوەی فرەیی ڕاست بکەرەوە.",
+    "کارایی لە ڕژێمە جیاوازەکانی بازاڕدا بە جیا بپێوە."
+   ],
+   "mistakes": [
+    "هەڵبژاردنی بەرزترین خاڵی بک-تێست بەبێ سەیرکردنی دراوسێکان.",
+    "بەشێکی جێگیری ٥٠٪ لە شارپ لە جیاتی ڕێکخستنی نالێکهێڵ.",
+    "شاردنەوەی تاقیکردنەوە سەرنەکەوتووەکان و ڕاگەیاندنی تەنیا باشترین ئەنجام.",
+    "پشتگوێخستنی پەیوەندیی زنجیرەیی قازانج لە حیسابکردنی شارپدا."
+   ],
+   "terms": [
+    [
+     "Parameter Plateau",
+     "ناوچەیەک لە بۆشایی پارامەتر کە کارایی تێیدا پان و نزیکە لە یەکتر."
+    ],
+    [
+     "Backtest Overfitting",
+     "گونجاندنی ستراتیژی لەسەر ژاوەژاوی داتاکانی ڕابردوو بەهۆی تاقیکردنەوەی پێکهاتەی زۆر."
+    ],
+    [
+     "Deflated Sharpe Ratio",
+     "شارپی ڕێکخراو بۆ لادانی هەڵبژاردن لە تاقیکردنەوەی فرەیی و نائاساییبوونی قازانج."
+    ]
+   ]
+  },
+  "en": {
+   "title": "Assessing Parameter Stability: Sensitivity Analysis and Profitability Levels Around the Optimal Parameter",
+   "dek": "Training on quantifying parameter stability: Using a hypothetical moving average network on Bitcoin, we calculate neighborhood mean, plateau ratio, parameter elasticity, and the number of trials step-by-step to distinguish a sharp overfitted peak from a stable plateau.",
+   "sections": [
+    {
+     "h": "Context: Bitcoin Regime Change and Testing Legacy Parameters",
+     "t": [
+      "According to site data, Bitcoin closed at 48033.77 USD on December 22; it rose 6.63% in one day, but changed by -21.6% in one month and -45.8% in one year. The S&P 500 grew 8.48% annually in the same period. Such divergence means market behavior in the past year has been fundamentally different from the previous period.",
+      "After peaking at approximately 126,200 USD on October 6, 2025, Bitcoin has been in a downtrend for about 425 days, with its decline reaching 62% to 68%; it fell 22.8% on December 3 and 4 alone. The Fear and Greed Index was also below 10 every day from December 4 to 17. A strategy whose parameter was optimized in a bull market is now being tested in a completely different environment."
+     ]
+    },
+    {
+     "h": "Concept: Sharp Peak vs. Profitability Plateau",
+     "t": [
+      "Every parametric strategy, such as moving average length or RSI threshold, creates a 'Performance Surface' over a grid of values. The optimal parameter is the highest point on this surface, but what matters is the shape around it. A sharp peak means a small change in the parameter collapses performance; a plateau means a wide area with similar performance.",
+      "Sensitivity Analysis asks: If the parameter is shifted slightly, how much do the Sharpe ratio or profit change? A sharp peak is usually a sign of overfitting to noise, as a real economic pattern is unlikely to exist only at one precise number and not in its adjacent numbers.",
+      "“An algorithm has no emotions, but it is not neutral; every threshold and every parameter carries the fingerprint of the fear or hope of whoever wrote it.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Backtest Overfitting and Selection Bias",
+     "t": [
+      "Bailey, Borwein, López de Prado, and Zhu write in the Journal of Computational Finance that as long as a researcher tests more than one configuration, overfitting always exists and the probability of a false positive increases with the number of trials on a dataset; a 5% significance level is only valid for a single test.",
+      "The same authors showed in another paper that with 5 years of data, no more than 45 independent configurations should be tested, and even with 7 configurations in a two-year backtest, the expected maximum in-sample Sharpe ratio reaches 1, even if no skill exists.",
+      "White presented the Reality Check test in Econometrica to assess the assumption that the best model from a search has no real superiority over the benchmark, and Sullivan, Timmermann, and White applied it to 100 years of daily Dow Jones data. Harvey and Liu also showed that a fixed 50% haircut on the Sharpe ratio is misleading and that multiple testing adjustment is non-linear."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Five Parameter Stability Metrics",
+     "t": [
+      "Neighborhood Mean: Calculate the average Sharpe ratio of several adjacent optimal parameters, not just the optimum itself.",
+      "Plateau Ratio: Divide the neighborhood mean by the optimal Sharpe ratio; a ratio close to one is a sign of a wide surface.",
+      "Parameter Elasticity: Measure the percentage change in the Sharpe ratio per percentage change in the parameter.",
+      "Number of Trials: Record the total number of configurations tested and compare it with the data length; with 5 years of data, the cap is 45 independent configurations.",
+      "Statistical Correction: Assess the final Sharpe ratio using the Deflated Sharpe Ratio, which corrects for selection bias in multiple testing and non-normality of returns; serial correlation can also inflate the annual Sharpe ratio by up to 65%."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: Two Parameter Regions in a Hypothetical Grid",
+     "t": [
+      "Assume a moving average strategy on Bitcoin has been tested in two regions (all Sharpe numbers are hypothetical). Region A: lengths 40 to 60 with Sharpe ratios of 0.6, 0.7, 1.6, 0.5, and 0.4. Region B: lengths 100 to 120 with Sharpe ratios of 0.9, 1.0, 1.1, 1.0, and 0.9. The absolute optimum is 1.6 at length 50.",
+      "Step 1, Mean and Plateau Ratio: The mean of Region A is 0.76 and its ratio to the peak is 0.475; the mean of Region B is 0.98 and its ratio to its own peak is 0.891. Region B, with a lower peak, has a higher expected performance in case of a small selection error.",
+      "Step 2, Volatility Range: In Region A, the distance between the highest and lowest Sharpe is 1.2, and in Region B, it is only 0.2.",
+      "Step 3, Elasticity: Moving from length 50 to 55, i.e., a 10% parameter change, changes the Sharpe ratio by -68.75%; moving from 110 to 115, i.e., 4.55%, changes the Sharpe ratio by only -9.09%. The elasticity of Region A is about -6.88 and Region B is about -2.00.",
+      "Step 4, Number of Trials: If 9 hypothetical threshold values were also tested for each of these 10 lengths, there are 90 configurations, which is 2 times the 45-configuration cap for 5 years of data; thus, the 1.6 Sharpe ratio is likely part of the selection effect.",
+      "Step 5, Link to Today's Market: Bitcoin's -21.6% monthly decline after a bull year means out-of-sample data has behavior rarely seen in the backtest; a parameter that is profitable at only one point is more fragile in such a regime change."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "A plateau is also not a guarantee: If the entire region is fitted to one market regime, they will all fail together. Therefore, combine sensitivity analysis with out-of-sample testing and Combinatorial Purged Cross-Validation (CPCV).",
+      "Every time you change the parameter after seeing the result, it counts as a new test and must be recorded in the number of trials; otherwise, the reported Sharpe ratio is inflated. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Report the Sharpe ratio of several adjacent optimal parameters alongside the optimum itself.",
+    "Calculate the ratio of the neighborhood mean to the peak.",
+    "Record the total number of configurations tested.",
+    "Correct the final Sharpe ratio using the multiple testing adjustment method.",
+    "Assess performance separately across different market regimes."
+   ],
+   "mistakes": [
+    "Selecting the highest backtest point without looking at neighbors.",
+    "A fixed 50% haircut on the Sharpe ratio instead of non-linear adjustment.",
+    "Hiding unsuccessful tests and reporting only the best result.",
+    "Ignoring serial correlation of returns in Sharpe ratio calculation."
+   ],
+   "terms": [
+    [
+     "Parameter Plateau",
+     "An area of the parameter space where performance is broad and similar."
+    ],
+    [
+     "Backtest Overfitting",
+     "Fitting a strategy to noise in historical data due to testing numerous configurations."
+    ],
+    [
+     "Deflated Sharpe Ratio",
+     "Sharpe ratio adjusted for selection bias in multiple testing and non-normality of returns."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1696,5 +1864,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:13:37+00:00"
+  },
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:13:52+00:00"
+  }
  }
 }

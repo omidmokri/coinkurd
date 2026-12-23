@@ -389,6 +389,168 @@
      "قیمت تقسیم بر سود پیش‌بینی‌شدهٔ دوازده ماه آینده."
     ]
    ]
+  },
+  "en": {
+   "title": "The Valuation Gap Between European and US Equities: The Contribution of Sector Composition to the P/E Differential",
+   "dek": "Understand what portion of the P/E differential between US and European equities stems from differences in sector composition, particularly the weight of technology, and what portion represents a genuine intra-sector discount; using December 2026 data and the weighted harmonic mean, we break down the gap step-by-step.",
+   "sections": [
+    {
+     "h": "Context: The Valuation Gap at the End of 2026",
+     "t": [
+      "According to site data, the S&P 500 index closed at 7349.16 points on December 21, up 8.48 percent over the year; the Euro Stoxx 50 closed at 6160.26 with an annual growth of 8.42 percent, and the German DAX at 25786.97 with 6.19 percent growth. Price returns on both sides of the Atlantic have been similar this year.",
+      "However, the valuation gap persists: on December 18, the S&P 500 was trading at 22.4 times trailing earnings and the STOXX 600 at 17.0 times, implying a 32 percent premium for the US. Based on forward earnings, the STOXX 600 is priced at about 14 times the next twelve months' earnings, and its discount relative to the S&P 500 is about 20 percent, while the five-year average has been about 30 percent."
+     ]
+    },
+    {
+     "h": "Concept: Mix Effect vs. Within-Sector Effect",
+     "t": [
+      "An index's P/E ratio is the weighted harmonic mean of its sectors' P/Es: if the weight of sector i is w and its P/E ratio is P/E, the index P/E is 1 divided by the sum of w/(P/E). Therefore, the P/E difference between two indices has two components: the \"Mix Effect,\" which comes from the difference in sector weights, and the \"Within-Sector Effect,\" which arises from similar companies in a sector being cheaper.",
+      "The sector composition of the two indices is very different. In the November dashboard of S&P Dow Jones Indices, the weight of Information Technology in the S&P 500 sector indices is 34.6 percent and the weight of Financials is 12.6 percent; the P/E of the technology sector is 28.7, the financial sector 16.7, and the S&P 500 excluding Information Technology is 22.1. In the STOXX 600, according to the research institute Flossbach von Storch, technology has a \"minor role\" and financials have a high weight."
+     ]
+    },
+    {
+     "h": "Research Evidence: The Industry Factor, Multiples, and Predictive Power",
+     "t": [
+      "Cavaglia, Brightman, and Aked in the Financial Analysts Journal showed that, contrary to previous findings that considered the country factor dominant, the relative importance of the industry factor in equity returns is increasing and may overcome the country factor. A direct implication of this finding is that comparing the P/E of two countries without controlling for industrial composition can be misleading.",
+      "Liu, Nissim, and Thomas in the Journal of Accounting Research found that forward earnings-based multiples explain stock prices \"remarkably well,\" followed by historical earnings. Therefore, for comparing Europe and the US, the forward P/E ratio is a more accurate benchmark than the trailing ratio.",
+      "Campbell and Shiller, using annual US data from 1871 to 2000 and data from twelve countries, showed that valuation ratios primarily predict future price changes. However, this power is meaningful over long horizons, and the P/E gap alone is not market timing."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Breaking Down the Gap in Four Steps",
+     "t": [
+      "Select the P/E of both indices of the same type (trailing or forward) and the same date; combining the trailing ratio of one with the forward ratio of another creates measurement error.",
+      "Take the weight and P/E of the US index sectors from the official source and reconstruct the index P/E using the harmonic mean to clarify data consistency.",
+      "Replace the US sector weights with the European composition but keep the P/E of each sector constant; the resulting change is the mix effect.",
+      "Consider the remainder of the gap as the within-sector effect and compare it with expected earnings growth; FactSet has estimated 2027 earnings growth for the S&P 500 at 16.4 percent, for the \"Magnificent Seven\" at 14.0 percent, and for the other 493 companies at 17.3 percent."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: What Share of the Gap Comes from Technology Weight?",
+     "t": [
+      "Step 1, Size of the gap: The ratio of 22.4 to 17.0 is 1.3176, meaning a 31.76 percent US premium (the same as the reported ~32 percent); from Europe's perspective, this is a 24.11 percent discount and a 5.4-unit P/E difference.",
+      "Step 2, Reconstructing the US with two baskets: Technology with a weight of 34.6 percent and a P/E of 28.7, and the rest of the index with a weight of 65.4 percent and a P/E of 22.1. The weighted harmonic mean is 24.01; this number is not identical to 22.4 because the data have different dates and methods, so we use it only as a basis for relative comparison.",
+      "Step 3, Replacing the weight: If the technology weight were, for example, 8 percent (hypothetical, to represent an index with low-weight technology) and the P/E of each basket remained constant, the reconstructed P/E would be 22.51. The mix effect is 1.50 P/E units.",
+      "Step 4, Share of the mix effect: 1.50 units out of 5.4 units of difference means 27.78 percent of the gap. If this amount is added to the European P/E, 18.5 is obtained, and the remaining discount is 17.41 percent; this portion represents the within-sector effect and the difference in growth, risk, and discount rates.",
+      "Step 5, Controlling with forward P/E: FactSet reports the forward P/E of the S&P 500 at 16.9 and the five-year average at 19.7. With about 14 times for the STOXX 600, a ratio of 0.8284 and a discount of 17.16 percent is obtained, which is close to the reported ~20 percent figure and lower than the five-year average of about 30 percent."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "The above breakdown is an approximation: US sector data are as of November 30 and based on trailing twelve-month reported earnings, while index ratios have a different date; any change in weight or earnings changes the result.",
+      "The within-sector discount is not necessarily \"cheapness\"; it may reflect lower earnings growth or higher risk. Valuation ratios are a weak tool for timing over a short horizon. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Make the P/E type (trailing or forward) and the date of both indices identical.",
+    "Reconstruct the index P/E from sectors using the weighted harmonic mean, not the simple mean.",
+    "Examine the Information Technology weight in both indices separately.",
+    "Compare the current gap with its historical average, not just with zero.",
+    "Assess the remaining discount alongside expected earnings growth."
+   ],
+   "mistakes": [
+    "The conclusion \"Europe is cheap\" without controlling for sector composition.",
+    "Using the simple mean instead of the harmonic mean for the index P/E.",
+    "Comparing the Euro Stoxx 50 with the S&P 500 instead of the STOXX 600 without considering the difference in coverage.",
+    "Short-term use of the P/E gap as a timing tool."
+   ],
+   "terms": [
+    [
+     "Mix Effect",
+     "The portion of the P/E difference between two indices that arises solely from the difference in sector weights."
+    ],
+    [
+     "Within-Sector Effect",
+     "The portion of the difference that comes from the different valuation of companies in a sector across two markets."
+    ],
+    [
+     "Forward P/E",
+     "Price divided by the expected earnings of the next twelve months."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "جیاوازیی نرخاندنی پشکی ئەوروپا و ئەمریکا: پشکی تێکەڵەی کەرتەکان لە جیاوازیی P/E",
+   "dek": "تێبگە کە چ بەشێکی جیاوازیی P/E پشکەکانی ئەمریکا و ئەوروپا لە جیاوازیی تێکەڵەی کەرتەکانەوە دێت، بەتایبەت کێشی تەکنەلۆژیا، و چ بەشێکی داشکاندنی ڕاستەقینەی ناو کەرتەکانە؛ بە داتاکانی کانوونی یەکەمی 2026 و تێکڕای هارمۆنیکی کێشراو، جیاوازییەکە هەنگاو بە هەنگاو لێک هەڵدەوەشێنینەوە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: جیاوازیی نرخاندن لە کۆتایی 2026",
+     "t": [
+      "بەپێی داتای ماڵپەڕەکە، پێوەرەی S&P 500 لە 21ی کانوونی یەکەم لەسەر 7349.16 خاڵ داخرا و لە ماوەی ساڵێکدا 8.48٪ بەرز بووەتەوە؛ Euro Stoxx 50 لەسەر 6160.26 بە گەشەی ساڵانەی 8.42٪ و DAXی ئەڵمانیا لەسەر 25786.97 بە گەشەی 6.19٪ داخراون. قازانجی نرخی هەردوو دیوی ئۆقیانووسی ئەتڵەسی لەم ساڵەدا لە یەکتر نزیک بوون.",
+      "لەگەڵ ئەوەشدا، مەودای نرخاندن هەر ماوە: لە 18ی کانوونی یەکەم، S&P 500 بە 22.4 هێندەی قازانجی ڕابردوو و STOXX 600 بە 17.0 هێندە مامەڵەیان پێوە دەکرا، واتە 32٪ پریمەم بۆ ئەمریکا. لەسەر بنەمای قازانجی پێشبینیکراو، STOXX 600 نزیکەی 14 هێندەی قازانجی دوازدە مانگی داهاتوو نرخاندنی بۆ کراوە و داشکاندنەکەی بەرامبەر S&P 500 نزیکەی 20٪ە، لە کاتێکدا تێکڕای پێنج ساڵی ڕابردوو نزیکەی 30٪ بووە."
+     ]
+    },
+    {
+     "h": "چەمک: کاریگەریی تێکەڵەی کەرتەکان بەرامبەر داشکاندنی ناو کەرتەکان",
+     "t": [
+      "ڕێژەی P/Eی پێوەرێک، تێکڕای هارمۆنیکی کێشراوی P/Eی کەرتەکانە: ئەگەر کێشی کەرت i یەکسان بێت بە w و ڕێژەکەی P/E بێت، ئەوا P/Eی پێوەرەکە یەکسانە بە 1 دابەش بە کۆی w/(P/E). کەواتە جیاوازیی P/Eی دوو پێوەر دوو بەشی هەیە: «کاریگەریی تێکەڵە» (Mix Effect) کە لە جیاوازیی کێشی کەرتەکانەوە دێت و «کاریگەریی ناو کەرت» (Within-Sector Effect) کە لە هەرزانتربوونی کۆمپانیا هاوشێوەکان لە کەرتێکدا سەرچاوە دەگرێت.",
+      "تێکەڵەی کەرتەکانی دوو پێوەرەکە زۆر جیاوازە. لە داشبۆردی تشرینی دووەمی S&P Dow Jones Indices، کێشی تەکنەلۆژیای زانیاری لە پێوەرە کەرتەکانی S&P 500 یەکسانە بە 34.6٪ و کێشی دارایی 12.6٪ە؛ P/Eی کەرتەی تەکنەلۆژیا 28.7، کەرتی دارایی 16.7 و S&P 500 بەبێ تەکنەلۆژیای زانیاری 22.1 ڕاگەیەندراوە. لە STOXX 600، بە گوتەی دامەزراوەی توێژینەوەی Flossbach von Storch، تەکنەلۆژیا «ڕۆڵێکی لاوەکی» هەیە و دارایی کێشێکی بەرزی هەیە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: هۆکاری پیشەسازی، لێکدەرەکان و هێزی پێشبینیکردن",
+     "t": [
+      "Cavaglia، Brightman و Aked لە Financial Analysts Journal نیشانیان دا کە پێچەوانەی دۆزینەوەکانی پێشوو کە هۆکاری وڵاتیان بە زاڵ دەزانی، گرنگیی ڕێژەیی هۆکاری پیشەسازی لە قازانجی پشکەکاندا ڕوو لە زیادبوونە و لەوانەیە بەسەر هۆکاری وڵاتدا زاڵ بێت. دەرەنجامی ڕاستەوخۆی ئەم دۆزینەوەیە ئەوەیە کە بەراوردکردنی P/Eی دوو وڵات بەبێ کۆنترۆڵکردنی تێکەڵەی پیشەسازی دەکرێت هەڵخەڵەتێنەر بێت.",
+      "Liu، Nissim و Thomas لە Journal of Accounting Research بۆیان دەرکەوت لێکدەرەکانی پشت بەستوو بە قازانجی پێشبینیکراو، نرخی پشکەکان «بە شێوەیەکی بەرچاو باش» ڕوون دەکەنەوە و دوای ئەو قازانجی مێژوویی دێت. کەواتە بۆ بەراوردکردنی ئەوروپا و ئەمریکا، ڕێژەی P/Eی داهاتوو پێوەرێکی وردترە لە ڕێژەی ڕابردوو.",
+      "Campbell و Shiller بە داتای ساڵانەی ئەمریکا لە 1871 تا 2000 و داتای دوازدە وڵات نیشانیان دا ڕێژەکانی نرخاندن بە پلەی یەکەم گۆڕانکارییەکانی داهاتووی نرخ پێشبینی دەکەن. بەڵام ئەم هێزە لە ئاسۆ دوورمەوداکاندا مانای هەیە و جیاوازیی P/E بە تەنیا کات دیاریکردنی بازاڕ نییە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: لێک هەڵوەشاندنەوەی جیاوازییەکە لە چوار هەنگاودا",
+     "t": [
+      "P/Eی هەردوو پێوەرەکە لە یەک جۆر (ڕابردوو یان داهاتوو) و یەک بەروار هەڵبژێرن؛ تێکەڵکردنی ڕێژەی ڕابردووی یەکێک لەگەڵ ڕێژەی داهاتووی ئەوی تر هەڵەی پێوانە دروست دەکات.",
+      "کێش و P/Eی کەرتەکانی پێوەرەی ئەمریکا لە سەرچاوەی فەرمی وەربگرن و P/Eی پێوەرەکە بە تێکڕای هارمۆنیکی دووبارە دروست بکەنەوە تا گونجاویی داتاکان ڕوون بێت.",
+      "کێشی کەرتەکانی ئەمریکا بە تێکەڵەی ئەوروپی بگۆڕن بەڵام P/Eی هەر کەرتێک جێگیر بهێڵن؛ گۆڕانکاریی بەدەستهاتوو، کاریگەریی تێکەڵەیە.",
+      "پاشماوەی جیاوازییەکە بە کاریگەریی ناو کەرت دابنێن و بە گەشەی چاوەڕوانکراوی قازانج بەراوردی بکەن؛ FactSet گەشەی قازانجی 2027ی بۆ S&P 500 بە 16.4٪، بۆ «حەوت زەبەلاحەکە» 14.0٪ و بۆ 493 کۆمپانیاکەی تر 17.3٪ مەزەندە کردووە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: چ پشکێکی جیاوازییەکە لە کێشی تەکنەلۆژیاوە دێت؟",
+     "t": [
+      "هەنگاوی 1، قەبارەی جیاوازییەکە: ڕێژەی 22.4 بۆ 17.0 یەکسانە بە 1.3176، واتە 31.76٪ پریمەمی ئەمریکا (هەمان نزیکەی 32٪ی ڕاگەیەندراو)؛ لە دیدی ئەوروپاوە ئەمە داشکاندنێکی 24.11٪ و جیاوازییەکی 5.4 یەکەیی P/Eیە.",
+      "هەنگاوی 2، دووبارە دروستکردنەوەی ئەمریکا بە دوو سەبەتە: تەکنەلۆژیا بە کێشی 34.6٪ و P/Eی 28.7، و باقی پێوەرەکە بە کێشی 65.4٪ و P/Eی 22.1. تێکڕای هارمۆنیکی کێشراو 24.01 بەدەست دێت؛ ئەم ژمارەیە لەگەڵ 22.4 یەک نییە چونکە داتاکان بەروار و شێوازی جیاوازیان هەیە، بۆیە تەنیا وەک بنەمای بەراوردکردنی ڕێژەیی بەکاری دەهێنین.",
+      "هەنگاوی 3، جێگۆڕکێی کێش: ئەگەر کێشی تەکنەلۆژیا بە گریمانە 8٪ بێت (گریمانەیی، بۆ نیشاندانی پێوەرێک بە تەکنەلۆژیای کێشکەم) و P/Eی هەر سەبەتەیەک جێگیر بمێنێت، P/Eی دووبارە دروستکراوە دەبێتە 22.51. کاریگەریی تێکەڵە یەکسانە بە 1.50 یەکەی P/E.",
+      "هەنگاوی 4، پشکی کاریگەریی تێکەڵە: 1.50 یەکە لە 5.4 یەکە جیاوازی واتە 27.78٪ی جیاوازییەکە. ئەگەر ئەم بڕە بۆ P/Eی ئەوروپا زیاد بکرێت، 18.5 بەدەست دێت و داشکاندنی ماوە 17.41٪ە؛ ئەم بەشە کاریگەریی ناو کەرت و جیاوازیی گەشە، مەترسی و ڕێژەی داشکاندن نیشان دەدات.",
+      "هەنگاوی 5، کۆنترۆڵکردن بە P/Eی داهاتوو: FactSet ڕێژەی P/Eی داهاتووی S&P 500ی بە 16.9 و تێکڕای پێنج ساڵەی بە 19.7 ڕاگەیاندووە. بە نزیکەی 14 هێندە بۆ STOXX 600، ڕێژەی 0.8284 و داشکاندنی 17.16٪ بەدەست دێت کە لە ژمارەی نزیکەی 20٪ی ڕاگەیەندراو نزیکە و لە تێکڕای پێنج ساڵەی نزیکەی 30٪ کەمترە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بین",
+     "t": [
+      "لێک هەڵوەشاندنەوەی سەرەوە نزیککردنەوەیەکە: داتاکانی کەرتەکانی ئەمریکا پەیوەستن بە 30ی تشرینی دووەم و لەسەر بنەمای قازانجی ڕاگەیەندراوی دوازدە مانگی ڕابردووە، لە کاتێکدا ڕێژەکانی پێوەرەکان بەروارێکی تریان هەیە؛ هەر گۆڕانکارییەک لە کێش یان قازانج، ئەنجامەکە دەگۆڕێت.",
+      "داشکاندنی ناو کەرت بە مەرج نییە «هەرزانی» بێت؛ لەوانەیە ڕەنگدانەوەی گەشەی کەمتر لە قازانج یان مەترسیی زیاتر بێت. ڕێژەکانی نرخاندن لە ئاسۆی کورتدا ئامرازێکی لاوازن بۆ کات دیاریکردن. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "جۆری P/E (ڕابردوو یان داهاتوو) و بەرواری هەردوو پێوەرەکە یەک بخەن.",
+    "P/Eی پێوەرەکە لە کەرتەکانەوە بە تێکڕای هارمۆنیکی کێشراو دووبارە دروست بکەنەوە، نەک تێکڕای سادە.",
+    "کێشی تەکنەلۆژیای زانیاری لە هەردوو پێوەرەکەدا بە جیا تاوتوێ بکەن.",
+    "جیاوازیی ئێستا لەگەڵ تێکڕای مێژووییەکەی بەراورد بکەن، نەک تەنیا لەگەڵ سفر.",
+    "داشکاندنی ماوە لە تەنیشت گەشەی چاوەڕوانکراوی قازانج هەڵبسەنگێنن."
+   ],
+   "mistakes": [
+    "دەرەنجامی «ئەوروپا هەرزانە» بەبێ کۆنترۆڵکردنی تێکەڵەی کەرتەکان.",
+    "بەکارهێنانی تێکڕای سادە لە جیاتی هارمۆنیک بۆ P/Eی پێوەر.",
+    "بەراوردکردنی Euro Stoxx 50 لەگەڵ S&P 500 لە جیاتی STOXX 600 بەبێ سەرنجدان بە جیاوازیی پۆشین.",
+    "بەکارهێنانی کورتخایەنی جیاوازیی P/E وەک ئامرازێکی کات دیاریکردن."
+   ],
+   "terms": [
+    [
+     "Mix Effect",
+     "بەشێک لە جیاوازیی P/Eی دوو پێوەر کە تەنیا لە جیاوازیی کێشی کەرتەکانەوە سەرچاوە دەگرێت."
+    ],
+    [
+     "Within-Sector Effect",
+     "بەشێک لە جیاوازییەکە کە لە نرخاندنی جیاوازی کۆمپانیاکانی کەرتێک لە دوو بازاڕدا دێت."
+    ],
+    [
+     "Forward P/E",
+     "نرخ دابەش بە قازانجی پێشبینیکراوی دوازدە مانگی داهاتوو."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2115,5 +2277,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:13:07+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:13:32+00:00"
+  }
  }
 }

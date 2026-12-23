@@ -465,6 +465,176 @@
      "ارزش در معرض ریسک روز رویداد؛ زیان محتمل در سطح اطمینان مشخص با واریانس افزوده‌شدهٔ روز خبر."
     ]
    ]
+  },
+  "en": {
+   "title": "Modeling event risk around inflation and employment reports",
+   "dek": "An educational guide on quantifying equity index event risk on CPI and employment report release days using the \"normal diffusion plus event jump\" model; from standardizing surprises to event-day excess variance and event-day Value at Risk, step-by-step using today's data.",
+   "sections": [
+    {
+     "h": "Context: Negative employment, sticky inflation, and VIX near 26",
+     "t": [
+      "The November employment report, released on December 4, showed non-farm payrolls at negative 6,000, while the Reuters poll expected approximately 90,000, with estimates ranging from 50,000 to 210,000. September and October figures were also revised down by a total of 78,000, and the unemployment rate reached 4.0%. The ten-year yield fell about 4 bp to 5.04%; this yield closed at 5.02% on December 21.",
+      "Prior to the release, federal funds futures had priced in 27 bp of tightening in December and 84 bp for the coming year. On December 10, headline CPI showed a 0.1% monthly decline and 3.7% annual growth; core inflation was 0.2% monthly (unrounded figure 0.245) and 2.9% annually, against an expectation of 2.8%.",
+      "The VIX closed near 26 on December 10 with a 26.5% jump, and the Dow Jones index fell 1,767 points in the week the Federal Reserve remained hawkish and inflation was a sticky 3.7%. Now the S&P 500 is at 7349.16 and the VIX is at 17; meaning the market has entered a quiet period before the next round of data."
+     ]
+    },
+    {
+     "h": "Concept: Event-day returns as \"normal diffusion plus jump\"",
+     "t": [
+      "In the simplest model, the daily index return on normal days comes from a diffusion with constant standard deviation, and on the data release day, an \"event jump\" component is added to it. The mean of the jump depends on the standardized surprise, and its variance is the \"event variance\" that option prices contain prior to the news.",
+      "The standardized surprise is equal to the difference between the actual figure and the consensus, divided by the dispersion of forecasts. Dubinsky et al. introduced models that separate price uncertainty on the announcement day from day-to-day normal volatility and showed that this forecasted uncertainty is quantitatively large, time-varying, and informative about future volatility; the same framework introduced for earnings announcements is also applied to macro data.",
+      "The jump sign is not constant. Boyd, Hu, and Jagannathan showed that unemployment news packages three types of information: future interest rates, equity risk premium, and corporate earnings; and their relative importance changes with the state of the economy. Thus, the event risk model must have a state variable (expansion or recession)."
+     ]
+    },
+    {
+     "h": "Research evidence: Event-day risk premium and state-dependent reaction",
+     "t": [
+      "Savor and Wilson showed that the average excess return on macro data announcement days from 1958 to 2009 was 11.4 bp versus 1.1 bp for other days; meaning more than 60% of the annual equity risk premium was earned on announcement days, and the Sharpe ratio of these days was 10 times higher.",
+      "Boyd et al. found that news of rising unemployment is on average good news for stocks in expansionary periods and bad news in recessions, because interest rate information dominates in expansions and future corporate earnings information dominates in recessions. Andersen et al. also showed that surprises create jumps in conditional mean, and the market reacts more strongly to bad news than to good news.",
+      "Gürkaynak, Sack, and Swanson showed that long-term forward rates react significantly to the unexpected component of many macro data; this is the discount rate channel that transmits inflation news to equity values. Edrington and Lee showed that implied volatility decreases after the release as uncertainty is resolved, and Gilbert showed that the S&P 500 return on the announcement day is related to subsequent data revisions; meaning the initial figure is not the final word."
+     ]
+    },
+    {
+     "h": "Analytical framework: Five steps of the event risk model",
+     "t": [
+      "Calendar and window: Mark the CPI and employment report release days and define the risk window from the previous day's close to the release day's close.",
+      "Surprise: Divide the actual figure minus the consensus by the dispersion of estimates and also record the previous months' revisions separately.",
+      "Event variance: Extract the event-day variance from the difference between the implied volatility of the maturity containing the event day and the volatility of normal days.",
+      "State of the economy: Estimate the reaction coefficient separately for expansion and recession, as the sign of the reaction to employment news changes.",
+      "Risk budget: Adjust the position size so that the event-day Value at Risk does not exceed the normal day budget."
+     ]
+    },
+    {
+     "h": "Example using today's data: Employment surprise and event-day Value at Risk",
+     "t": [
+      "Step 1, employment surprise: The figure of negative 6,000 against a consensus of 90,000 means a negative surprise of 96,000. The range of estimates is 160,000, and if we assume the standard deviation of forecasts is one-quarter of the range (a hypothetical rule of thumb), i.e., 40,000, the standardized surprise is negative 2.4. With a negative 78,000 revision, the total new information is negative 174,000.",
+      "Step 2, core inflation surprise: The unrounded figure of 0.245 against an expectation of 0.2 means 0.045 percentage points higher; rounding to 0.2 hid this surprise in the news headline.",
+      "Step 3, importance of the event day: The ratio of the announcement day return to other days in Savor and Wilson's finding is 10.36 times.",
+      "Step 4, excess variance: With VIX at 17, the normal daily standard deviation is 1.071%. If the event-day standard deviation is assumed to be 1.5 times (hypothetical), i.e., 1.607%, the event-day variance is 2.582 and the normal variance is 1.147, and the excess event variance becomes 1.435.",
+      "Step 5, 95% Value at Risk: With the 1.645 coefficient of the normal distribution, the normal day Value at Risk is 1.762% and the event day is 2.644%; for a hypothetical $100,000 portfolio, this means $2,644 or about 194.31 index points. To keep the risk budget constant, the position size on the event day must reach 0.666 of the normal level. With VIX at 26 on December 10, this same event-day Value at Risk would have been 4.043%."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Reaction sign is not constant: The same weak employment news might be positive for stocks in an expansion and negative in a recession; a model that only measures the magnitude of the surprise will get the direction wrong.",
+      "Initial figure is revised: In the November report, two months prior were reduced by a total of 78,000; relying on the headline figure without revisions removes part of the information.",
+      "Normal distribution underestimates the fat tails of the event day, and the market reacts more strongly to bad news; the 1.5x coefficient and the one-quarter range rule are hypothetical. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "You have recorded the CPI and employment report release dates in the risk calendar.",
+    "You have divided the surprise by the dispersion of forecasts, not just the raw difference.",
+    "You have observed the unrounded figure and the previous months' revisions.",
+    "You have extracted the event-day excess variance from implied volatility.",
+    "You have considered the state of the economy to determine the reaction sign."
+   ],
+   "mistakes": [
+    "Treating event-day risk and normal-day risk as identical in position sizing.",
+    "Relying solely on the rounded figure in the news headline.",
+    "Assuming a symmetric reaction to good and bad news.",
+    "Ignoring the discount rate channel in the stock reaction to inflation news."
+   ],
+   "terms": [
+    [
+     "Event Risk",
+     "Event risk; the portion of volatility that is dependent on a specific release or announcement in the calendar."
+    ],
+    [
+     "Standardized Surprise",
+     "Standardized surprise; the difference between the actual figure and the consensus divided by the dispersion of forecasts."
+    ],
+    [
+     "Event-Day VaR",
+     "Event-day Value at Risk; the potential loss at a specific confidence level with the added variance of the event day."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلکردنی مەترسیی ڕووداو لە دەوروبەری ڕاپۆرتەکانی هەڵاوسان و هەلی کار",
+   "dek": "فێرکاریی پێوانەکردنی مەترسیی ڕووداوی پشکی بازاڕ لە ڕۆژانی بڵاوکردنەوەی CPI و ڕاپۆرتی هەلی کار بە مۆدێلی «پەخشکردنی ئاسایی لەگەڵ بازدانی ڕووداو»؛ لە ستانداردکردنی شۆکەوە تا زیادەی گۆڕانکاریی ڕۆژی هەواڵ و بەهای لەبەردەم مەترسیی ڕۆژی ڕووداو، بە هەنگاوی کردەیی لەسەر داتای ئەمڕۆ.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: هەلی کاری نەرێنی، هەڵاوسانی چەسپاو و VIX نزیک لە 26",
+     "t": [
+      "ڕاپۆرتی هەلی کاری مانگی نۆڤەمبەر کە لە 4ی دیسەمبەر بڵاوکرایەوە، گۆڕانکاریی هەلی کاری کەرتی نادەشتەکی بە نەرێنی 6,000 کەس نیشان دا، لە کاتێکدا ڕاپرسیی ڕۆیتەرز چاوەڕوانی نزیکەی 90,000 کەسی دەکرد و مەزەندەکان لە 50,000 بۆ 210,000 کەس بوون. ژمارەکانی مانگی سێپتەمبەر و ئۆکتۆبەریش بە کۆی گشتی 78,000 کەس کەم بوونەوە و ڕێژەی بێکاری بوو بە 4.0 لەسەد. سوودی دەیان ساڵە نزیکەی 4 خاڵی بنەڕەتی دابەزی و گەیشتە 5.04 لەسەد؛ ئەم سوودە لە 21ی دیسەمبەر لەسەر 5.02 لەسەد داخرا.",
+      "پێش بڵاوکردنەوە، گرێبەستەکانی داهاتووی پارەی فیدراڵی 27 خاڵی بنەڕەتی گرژبوون لە دیسەمبەر و 84 خاڵی بنەڕەتی لە ساڵی داهاتوودا نرخاندبوو. لە 10ی دیسەمبەر، CPIی گشتی 0.1 لەسەد دابەزینی مانگانە و 3.7 لەسەد گەشەی ساڵانەی نیشان دا؛ هەڵاوسانی بنەڕەتیی مانگانە 0.2 لەسەد (ژمارەی خڕنەکراوە 0.245) و ساڵانە 2.9 لەسەد بوو بەرامبەر بە چاوەڕوانیی 2.8 لەسەد.",
+      "VIX لە 10ی دیسەمبەر بە بازدانێکی 26.5 لەسەدی نزیکەی 26 داخرا و پێنوێنی داوجۆنز لەو هەفتەیەی کە فیدراڵ ڕیزێڤ گرژ مایەوە و هەڵاوسانی 3.7 لەسەدی چەسپاو بوو، 1767 خاڵ دابەزی. ئێستا S&P 500 لەسەر 7349.16 و VIX لەسەر 17ە؛ واتە بازاڕ چووەتە قۆناغی ئارامیی پێش خولی داهاتووی داتا."
+     ]
+    },
+    {
+     "h": "چەمک: سوودی ڕۆژی هەواڵ وەک «پەخشکردنی ئاسایی لەگەڵ بازدان»",
+     "t": [
+      "لە سادەترین مۆدێلدا، سوودی ڕۆژانەی پێنوێن لە ڕۆژانی ئاساییدا لە پەخشکردنێک بە لادانی پێوانەیی جێگیرەوە دێت و لە ڕۆژی بڵاوکردنەوەی داتادا بەشێکی «بازدانی ڕووداو»ی بۆ زیاد دەبێت. تێکڕای بازدانەکە بەندە بە شۆکی ستانداردکراو و گۆڕانکارییەکەی هەمان «گۆڕانکاریی ڕووداو»ە کە نرخی بژاردەکان (Options) پێش هەواڵەکە لە خۆیاندا هەیانە.",
+      "شۆکی ستانداردکراو یەکسانە بە جیاوازیی ژمارەی ڕاستەقینە و کۆدەنگی، دابەشکردنی بەسەر بڵاوبوونەوەی پێشبینییەکان. دۆبینسکی و هاوکارانی مۆدێلێکیان ناساند کە نادڵنیایی نرخ لە ڕۆژی ڕاگەیاندندا لە گۆڕانکاریی ئاسایی ڕۆژانە جیا دەکاتەوە و نیشانیان دا ئەم نادڵنیاییە پێشبینیکراوە لە ڕووی چەندێتییەوە گەورەیە، لە کاتدا دەگۆڕێت و زانیاریبەخشە دەربارەی گۆڕانکاریی داهاتوو؛ هەمان ئەو چوارچێوەیەی بۆ ڕاگەیاندنی قازانج ناسێنرا، بۆ داتاکانی ماکرۆش بەکاردێت.",
+      "نیشانەی بازدانەکە جێگیر نییە. بۆید، هو و جاگاناتان نیشانیان دا هەواڵی بێکاری سێ جۆر زانیاری پاکێج دەکات: ڕێژەی سوودی داهاتوو، قازانجی مەترسیی پشک و قازانجی کۆمپانیاکان؛ و گرنگیی ڕێژەییی ئەوان بەپێی دۆخی ئابووری دەگۆڕێت. کەواتە مۆدێلی مەترسیی ڕووداو دەبێت گۆڕاوێکی دۆخی (گەشە یان پاشەکشە)ی هەبێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: قازانجی مەترسیی ڕۆژی هەواڵ و کاردانەوەی بەند بە دۆخ",
+     "t": [
+      "ساوەر و ویڵسن نیشانیان دا تێکڕای سوودی زیادەی ڕۆژانی ڕاگەیاندنی داتاکانی ماکرۆ لە 1958 تا 2009 یەکسان بووە بە 11.4 خاڵی بنەڕەتی بەرامبەر بە 1.1 خاڵی بنەڕەتی بۆ ڕۆژانی تر؛ واتە زیاتر لە 60 لەسەدی قازانجی مەترسیی ساڵانەی پشک لە ڕۆژانی ڕاگەیاندندا بەدەست هاتووە و ڕێژەی شارپی ئەم ڕۆژانە 10 هێندە بووە.",
+      "بۆید و هاوکارانی بۆیان دەرکەوت هەواڵی بەرزبوونەوەی بێکاری بە تێکڕا لە قۆناغەکانی گەشەدا بۆ پشک هەواڵێکی باش و لە پاشەکشەدا هەواڵێکی خراپە، چونکە لە گەشەدا زانیاریی ڕێژەی سوود و لە پاشەکشەدا زانیاریی قازانجی داهاتووی کۆمپانیاکان زاڵە. ئەندەرسن و هاوکارانیش نیشانیان دا شۆکەکان بازدانێک لە تێکڕای مەرجداردا دروست دەکەن و بازاڕ بەرامبەر بە هەواڵی خراپ کاردانەوەیەکی گەورەتری لە هەواڵی باش نیشان دەدات.",
+      "گۆرکایناک، ساک و سوانسۆن نیشانیان دا ڕێژەکانی پێشووی درێژخایەن کاردانەوەی ماناداریان بۆ بەشە چاوەڕواننەکراوەکانی زۆرێک لە داتاکانی ماکرۆ هەیە؛ ئەمە کەناڵی ڕێژەی داشکاندنە کە هەواڵی هەڵاوسان دەگوازێتەوە بۆ بەهای پشک. ئێدرینگتۆن و لی نیشانیان دا گۆڕانکاریی ناڕاستەوخۆ دوای بڵاوکردنەوە بە نەهێشتنی نادڵنیایی کەم دەبێتەوە، و گیلبێرت نیشانی دا سوودی S&P 500 لە ڕۆژی ڕاگەیاندندا پەیوەندیی بە پێداچوونەوەکانی داهاتووی داتاکانەوە هەیە؛ واتە ژمارەی سەرەتایی قسەی کۆتایی نییە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێنج هەنگاوی مۆدێلی مەترسیی ڕووداو",
+     "t": [
+      "خشتە و پەنجەرە: ڕۆژانی بڵاوکردنەوەی CPI و ڕاپۆرتی هەلی کار نیشان بکەن و پەنجەرەی مەترسی لە داخستنی ڕۆژی پێشوو تا داخستنی ڕۆژی بڵاوکردنەوە پێناسە بکەن.",
+      "شۆک: ژمارەی ڕاستەقینە کەمکردنی کۆدەنگی دابەش بکەن بەسەر بڵاوبوونەوەی مەزەندەکان و پێداچوونەوەی مانگەکانی پێشووش بە جیا تۆمار بکەن.",
+      "گۆڕانکاریی ڕووداو: گۆڕانکاریی ڕۆژی هەواڵ لە جیاوازیی گۆڕانکاریی ناڕاستەوخۆی ئەو ماوەیەی کە ڕۆژی هەواڵ لە خۆ دەگرێت لەگەڵ گۆڕانکاریی ڕۆژانی ئاسایی دەربهێنن.",
+      "دۆخی ئابووری: کۆی کاردانەوە بۆ گەشە و پاشەکشە بە جیا مەزەندە بکەن، چونکە نیشانەی کاردانەوە بۆ هەواڵی هەلی کار دەگۆڕێت.",
+      "بوودجەی مەترسی: قەبارەی پێگە (Position) بە جۆرێک ڕێک بخەن کە بەهای لەبەردەم مەترسیی ڕۆژی ڕووداو لە بوودجەی ڕۆژی ئاسایی زیاتر نەبێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: شۆکی هەلی کار و بەهای لەبەردەم مەترسیی ڕۆژی هەواڵ",
+     "t": [
+      "هەنگاوی 1، شۆکی هەلی کار: ژمارەی نەرێنی 6,000 بەرامبەر بە کۆدەنگیی 90,000 واتە شۆکی نەرێنی 96,000 کەس. مەودای مەزەندەکان 160,000 کەسە و ئەگەر لادانی پێوانەیی پێشبینییەکان یەک لەسەر چواری مەوداکە دابنێین (یاسایەکی خەمڵێنراو)، واتە 40,000، شۆکی ستانداردکراو نەرێنی 2.4ە. بە پێداچوونەوەی نەرێنی 78,000 کەسی، کۆی زانیارییە تازەکە نەرێنی 174,000 کەسە.",
+      "هەنگاوی 2، شۆکی هەڵاوسانی بنەڕەتی: ژمارەی خڕنەکراوەی 0.245 بەرامبەر بە چاوەڕوانیی 0.2 واتە 0.045 خاڵی سەدی بەرزتر؛ خڕکردنەوە بۆ 0.2 ئەم شۆکەی لە سەردێڕی هەواڵەکەدا شاردەوە.",
+      "هەنگاوی 3، گرنگیی ڕۆژی هەواڵ: ڕێژەی سوودی ڕۆژی ڕاگەیاندن بۆ ڕۆژانی تر لە دۆزینەوەکەی ساوەر و ویڵسن 10.36 هێندەیە.",
+      "هەنگاوی 4، زیادەی گۆڕانکاری: بە VIX یەکسان بە 17، لادانی پێوانەییی ڕۆژانەی ئاسایی 1.071 لەسەدە. ئەگەر لادانی پێوانەییی ڕۆژی هەواڵ 1.5 هێندە دابنرێت (خەمڵێنراو)، واتە 1.607 لەسەد، گۆڕانکاریی ڕۆژی هەواڵ 2.582 و گۆڕانکاریی ئاسایی 1.147ە و زیادەی گۆڕانکاریی ڕووداو دەبێت بە 1.435.",
+      "هەنگاوی 5، بەهای لەبەردەم مەترسیی 95 لەسەدی: بە کۆی 1.645ی دابەشکردنی ئاسایی، بەهای لەبەردەم مەترسیی ڕۆژی ئاسایی 1.762 لەسەد و ڕۆژی هەواڵ 2.644 لەسەدە؛ بۆ سەبەتەیەکی خەمڵێنراوی 100000 دۆلاری واتە 2644 دۆلار یان نزیکەی 194.31 خاڵی پێنوێن. بۆ جێگیر مانەوەی بوودجەی مەترسی، قەبارەی پێگە لە ڕۆژی هەواڵدا دەبێت بگاتە 0.666ی ئاستی ئاسایی. بە VIX یەکسان بە 26 لە 10ی دیسەمبەر، هەمان بەهای لەبەردەم مەترسیی ڕۆژی هەواڵ دەبوو بە 4.043 لەسەد."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "نیشانەی کاردانەوە جێگیر نییە: هەمان هەواڵی لاوازی هەلی کار لە گەشەدا ڕەنگە بۆ پشک ئەرێنی و لە پاشەکشەدا نەرێنی بێت؛ مۆدێلێک کە تەنیا گەورەییی شۆکەکە دەپێوێت، ئاراستەکە بە هەڵە دەبات.",
+      "ژمارەی سەرەتایی پێداچوونەوەی بۆ دەکرێت: لە ڕاپۆرتی نۆڤەمبەردا، دوو مانگ پێشتر بە کۆی گشتی 78,000 کەس کەم بوونەوە؛ پشت بەستن بە ژمارەی سەردێڕ بەبێ پێداچوونەوەکان، بەشێک لە زانیارییەکان دەسڕێتەوە.",
+      "دابەشکردنی ئاسایی کۆتاییە پانەکانی ڕۆژی هەواڵ کەم مەزەندە دەکات و بازاڕ بەرامبەر بە هەواڵی خراپ کاردانەوەیەکی گەورەتری هەیە؛ کۆی 1.5 هێندە و یاسای یەک لەسەر چواری مەوداکە خەمڵێنراون. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "بەرواری بڵاوکردنەوەی CPI و ڕاپۆرتی هەلی کارت لە خشتەی مەترسیدا تۆمار کردووە.",
+    "شۆکەکەت دابەش کردووە بەسەر بڵاوبوونەوەی پێشبینییەکان، نەک تەنیا جیاوازیی خاو.",
+    "ژمارەی خڕنەکراوە و پێداچوونەوەی مانگەکانی پێشووت بینیوە.",
+    "زیادەی گۆڕانکاریی ڕۆژی هەواڵت لە گۆڕانکاریی ناڕاستەوخۆ دەرهێناوە.",
+    "دۆخی ئابووریت بۆ دیاریکردنی نیشانەی کاردانەوە لەبەرچاو گرتووە."
+   ],
+   "mistakes": [
+    "یەکگرتوو دانانی مەترسیی ڕۆژی هەواڵ و ڕۆژی ئاسایی لە قەبارەی پێگەدا.",
+    "تەنیا پشت بەستن بە ژمارەی خڕکراوە لە سەردێڕی هەواڵدا.",
+    "خەمڵاندنی کاردانەوەی هاوسەنگ بەرامبەر بە هەواڵی باش و خراپ.",
+    "پشتگوێخستنی کەناڵی ڕێژەی داشکاندن لە کاردانەوەی پشک بەرامبەر بە هەواڵی هەڵاوسان."
+   ],
+   "terms": [
+    [
+     "Event Risk",
+     "مەترسیی ڕووداو؛ بەشێک لە گۆڕانکاری کە بەندە بە بڵاوکردنەوە یان ڕاگەیاندنێکی دیاریکراو لە خشتەدا."
+    ],
+    [
+     "Standardized Surprise",
+     "شۆکی ستانداردکراو؛ جیاوازیی ژمارەی ڕاستەقینە و کۆدەنگی دابەشکردنی بەسەر بڵاوبوونەوەی پێشبینییەکان."
+    ],
+    [
+     "Event-Day VaR",
+     "بەهای لەبەردەم مەترسیی ڕۆژی ڕووداو؛ زیانی ئەگەری لە ئاستی متمانەی دیاریکراودا لەگەڵ گۆڕانکاریی زیادکراوی ڕۆژی هەواڵ."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2272,5 +2442,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:08:13+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:08:23+00:00"
+  }
  }
 }

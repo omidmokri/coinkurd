@@ -371,6 +371,178 @@
      "وزن هدف هر طبقهٔ دارایی در سبد نهادی که بازتوازن دوره‌ای برای حفظ آن انجام می‌شود."
     ]
    ]
+  },
+  "en": {
+   "title": "Pension fund month-end rebalancing and the London Fix USD demand pattern",
+   "dek": "Understand how pension fund rebalancing and FX hedging adjustments translate into USD demand or supply during the 4 PM London five-minute Fix window, and how to estimate their magnitude using today's data.",
+   "sections": [
+    {
+     "h": "Context: Strong USD for the year, low-liquidity December, and approaching year-end Fix",
+     "t": [
+      "The US Dollar Index (DXY) closed at 106.16 on 2026-12-21; the one-month return was 2.18% and the one-year return was 7.85%. Simultaneously, EUR/USD recorded a one-month change of -2.28% and a one-year change of -9.14% at the 1.069 reference rate.",
+      "In the equity market, the S&P 500 stood at 7349.16 on the same day, rising 2.42% over the month. This combination—a strong currency throughout the year and rising equities throughout the month—is precisely the environment where month-end and year-end rebalancing becomes relevant.",
+      "A CME Group report (November 2026) notes that examining currency behavior against the USD since 2000 reveals December as one of the most consistent patterns; currency liquidity drops sharply, especially after December 15, and if the USD has outperformed during the year, December typically sees net USD selling.",
+      "On the equity side, JPMorgan strategists (December 17 report) have raised their estimate of stock buying and bond selling resulting from the seasonal rebalancing of US defined-benefit pension funds to approximately $140 billion, up from their $100 billion estimate a week earlier."
+     ]
+    },
+    {
+     "h": "Concept: Rebalancing, FX hedging, and the WMR reference rate",
+     "t": [
+      "Long-term institutional investors such as pension funds, sovereign wealth funds, asset managers, and insurers (Real-Money Investors) have a strategic allocation target. When an asset class or a currency grows beyond its target share, they return to the target weight by selling the excess.",
+      "The second layer is FX hedging. A European fund holding US stocks that maintains a fixed hedge ratio must sell more USD in futures contracts as the USD value of the stocks grows. Melvin and Prins have termed this the \"hedging channel in exchange rate adjustment\" and derive the direction of these trades from past equity returns.",
+      "These orders are typically placed at the 4 PM London reference rate (WMR Fix) because portfolio and index valuations are performed at this rate. Since 2015, the calculation window for this reference rate has been five minutes (previously one minute) and is centered around the calculation time.",
+      "“Rebalancing means each time selling a little of what you love and buying a little of what you don't want; discipline answering emotion in the language of rules.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Pre-Fix predictability and abnormal volatility during the window",
+     "t": [
+      "Melvin and Prins (Journal of Financial Markets, 2015) show that equity market growth during the month predicts a decline in that market's currency value before the month-end Fix; evidence that hedging activity plays a role in determining exchange rates.",
+      "Evans (Journal of Banking & Finance, 2018) examines the price behavior of 21 currencies over a decade around the 4 PM Fix and shows that price changes in this interval exhibit extraordinary volatility and negative serial correlation; meaning part of the pre-Fix movement reverses afterward. He also notes that numerous banks have been fined for trading behavior around the Fix.",
+      "The CME report also confirms this mechanism at the seasonal level: reduced liquidity in the second half of December can create movements of several dozen pips without any macro catalyst."
+     ]
+    },
+    {
+     "h": "Analytical framework: Estimating the direction and magnitude of month-end flows",
+     "t": [
+      "Step 1, equity flow direction: Compare the monthly returns of equity indices. The market that has grown the most, according to the hedging channel, entails selling its own currency at the Fix.",
+      "Step 2, currency flow direction: Look at the annual and monthly USD returns; if the USD has performed better during the year, institutional investor rebalancing in December tends toward net USD selling.",
+      "Step 3, magnitude: Multiply the change in foreign asset value by the hedge ratio to obtain the size of the hedge adjustment; bank estimates of pension fund rebalancing (such as JPMorgan's $140 billion figure) indicate the order of magnitude of the total flow.",
+      "Step 4, timing and microstructure: The flow is executed within the five-minute window, and Evans' evidence of post-Fix reversal indicates the risk of following the pre-Fix movement."
+     ]
+    },
+    {
+     "h": "Example using today's data: A hypothetical European fund with US stocks",
+     "t": [
+      "Assume a hypothetical European pension fund has $1000 million in US stocks and maintains a 50% FX hedge ratio. With a 2.42% monthly growth in the S&P 500, the USD value of the stocks increases by $24.2 million.",
+      "To maintain the 50% hedge ratio, the fund must sell an additional $12.1 million in futures contracts; at a rate of 1.069, this amount is equivalent to approximately 11.32 million EUR.",
+      "If this order is spread evenly across the five-minute Fix window, the share per minute is $2.42 million; the aggregate of same-direction orders from many funds in these few minutes creates price pressure.",
+      "On the USD side: DXY at 106.16 with a one-year return of 7.85% means the level a year ago was approximately 98.43; this strong performance, as per the CME report, sets the stage for net USD selling in December rebalancing.",
+      "On the equity side: The jump in JPMorgan's estimate from $100 to $140 billion represents a 40% increase in the predicted flow size within a week; a sign that end-of-period flow estimates are highly sensitive to data from the final days."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Month-end flow estimates are models, not data; just as JPMorgan's estimate changed from $100 to $140 billion in a week, the direction or magnitude may change until the final day.",
+      "Volatility around the Fix is abnormal and has negative serial correlation; entering late in the direction of the pre-Fix movement can coincide exactly with the post-Fix reversal. In the second half of December, reduced liquidity also increases spreads and price slippage.",
+      "Rebalancing flow is only one force; macro data, central bank decisions, and speculator positioning can neutralize its effect. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you compared the monthly returns of major equity indices before the last day of the month?",
+    "Have you checked the annual and monthly USD returns to gauge the direction of institutional rebalancing?",
+    "Have you estimated the size of the hedge adjustment by multiplying the change in asset value by the hedge ratio?",
+    "Have you converted the exact time of the Fix and its five-minute window into your local time?",
+    "Do you have a plan for wider spreads and greater slippage on low-liquidity days?"
+   ],
+   "mistakes": [
+    "Treating bank flow estimates as definitive and replacing macro analysis with them.",
+    "Following the movement in the minutes before the Fix without considering the reversal afterward.",
+    "Equating equity rebalancing with FX hedge rebalancing; the direction of these two can differ.",
+    "Ignoring the reduction in liquidity in the final weeks of the year."
+   ],
+   "terms": [
+    [
+     "WMR Fix",
+     "The 4 PM London currency reference rate, which is calculated in a five-minute window and serves as the basis for valuing portfolios and indices."
+    ],
+    [
+     "Hedging Channel",
+     "A mechanism in which the FX hedge adjustment of equity investors moves the exchange rate."
+    ],
+    [
+     "Strategic Allocation",
+     "The target weight of each asset class in an institutional portfolio, for which periodic rebalancing is performed to maintain."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "هاوسەنگکردنەوەی کۆتایی مانگی سندووقەکانی خانەنشینی و ئەڵگۆری داواکاری دۆلار لە Fix-ی لەندەن",
+   "dek": "تێبگە کە چۆن هاوسەنگکردنەوەی سندووقەکانی خانەنشینی و ڕێکخستنی دڵنیایی مەترسی دراو (Hedging) لە پەنجەرەی پێنج خولەکیی Fix-ی کاتژمێر 4ی لەندەن دەبێتە هۆی داواکاری یان خستنەڕووی دۆلار و چۆن قەبارەکەی بە داتای ئەمڕۆ مەزەندە بکەین.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دۆلاری بەهێز لە ساڵدا، کانوونی یەکەمی کەم-نەقدینە و نزیکبوونەوە لە Fix-ی کۆتایی ساڵ",
+     "t": [
+      "شاخصی دۆلاری ئەمریکا (DXY) لە 2026-12-21 لەسەر 106.16 داخرا؛ قازانجی یەک مانگە 2.18 لەسەد و قازانجی یەک ساڵە 7.85 لەسەد بووە. هاوکات EUR/USD بە نرخی بنەمای 1.069 گۆڕانکاری یەک مانگەی -2.28 لەسەد و گۆڕانکاری یەک ساڵەی -9.14 لەسەدی تۆمار کردووە.",
+      "لە بازاڕی پشکەکاندا، S&P 500 لە هەمان ڕۆژدا 7349.16 یەکە بوو و لە ماوەی یەک مانگدا 2.42 لەسەد بەرز بووەوە. ئەم تێکەڵەیە، واتە دراوی بەهێز لە درێژایی ساڵ و پشکی ڕوو لە بەرزبوونەوە لە درێژایی مانگ، بە وردی هەمان ئەو بارودۆخەیە کە هاوسەنگکردنەوەی کۆتایی مانگ و کۆتایی ساڵ تێیدا واتای هەیە.",
+      "ڕاپۆرتی CME Group (تشرینی دووەمی 2026) بیر دەخاتەوە کە لێکۆڵینەوە لە ڕەفتاری دراوەکان بەرامبەر دۆلار لە ساڵی 2000ەوە، کانوونی یەکەم وەک یەکێک لە ڕێکخراوترین ئەڵگۆرەکان نیشان دەدات، نەقدینەی دراو بەتایبەت دوای 15ی کانوونی یەکەم بە توندی کەم دەبێتەوە و ئەگەر دۆلار لە ساڵدا ئەنجامی باشتر بەدەست بهێنێت، کانوونی یەکەم بەزۆری هاوڕێیە لەگەڵ فرۆشتنی پوختی دۆلار.",
+      "لە لای پشکەکان، ستراتیژیستەکانی JPMorgan (ڕاپۆرتی 17ی کانوونی یەکەم) مەزەندەی کڕینی پشک و فرۆشتنی قەرزەکان کە لە هاوسەنگکردنەوەی وەرزیی سندووقەکانی خانەنشینی بە سوودی دیاریکراوی ئەمریکا دێت، گەیاندووەتە نزیکەی 140 ملیار دۆلار، لە کاتێکدا هەفتەیەک پێشتر 100 ملیار دۆلاریان مەزەندە کردبوو."
+     ]
+    },
+    {
+     "h": "چەمک: هاوسەنگکردنەوە، دڵنیایی مەترسی دراو (FX Hedging) و نرخی بنەمای WMR",
+     "t": [
+      "سەرمایەگوزارانی دامەزراوەیی درێژخایەن وەک سندووقەکانی خانەنشینی، سندووقەکانی سامانی نیشتمانی، بەڕێوەبەرانی سەرمایە و بیمەکاران (Real-Money Investors) کێشی ئامانجیان (Strategic Allocation) هەیە. کاتێک پۆلێکی دارایی یان دراوێک زیاتر لە پشکی ئامانج گەشە دەکات، بە فرۆشتنی زیادە دەگەڕێنەوە بۆ کێشی ئامانج.",
+      "توێژی دووەم، دڵنیایی مەترسی دراوە (FX Hedging). سندووقێکی ئەورووپی کە پشکی ئەمریکی هەیە و ڕێژەی دڵنیایی جێگیر دەپارێزێت، بە گەشەی بەهای دۆلاری پشکەکان دەبێت دۆلاری زیاتر لە گرێبەستی داهاتوودا بفرۆشێت. مێلڤین و پرینز ئەمەیان بە «کەناڵی دڵنیایی مەترسی لە ڕێکخستنی نرخی دراو» ناوبردووە و ئاراستەی ئەم مامەڵانە لە قازانجی پێشووی پشکەکان دەردەهێنن.",
+      "ئەم فەرمانانە بەزۆری بە نرخی بنەمای کاتژمێر 4ی پاشنیوەڕۆی لەندەن (WMR Fix) دەسپێردرێن، چونکە هەڵسەنگاندنی پۆرتفۆلیۆ و شاخصەکان بە هەمان نرخ ئەنجام دەدرێت. لە ساڵی 2015ەوە پەنجەرەی ژماردنی ئەم نرخە بنەمایە پێنج خولەکە (پێشتر یەک خولەک بوو) و لە دەوری کاتی ژماردن چڕ بووەتەوە.",
+      "«هاوسەنگکردنەوەی پۆرتفۆلیۆ واتە هەر جارە کەمێک لەوەی خۆشت دەوێت بفرۆشیت و کەمێک لەوەی نەتدەویست بکڕیت؛ دیسیپلینێک کە بە زمانی یاسا وەڵامی هەست دەداتەوە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: پێشبینی‌کراویی پێش Fix و ناجێگیری نائاسایی لە پەنجەرەکەیدا",
+     "t": [
+      "مێلڤین و پرینز (Journal of Financial Markets، 2015) نیشانی دەدەن گەشەی بازاڕی پشکەکان لە درێژایی مانگ، دابەزینی بەهای دراوی هەمان بازاڕ پێش Fix-ی کۆتایی مانگ پێشبینی دەکات؛ بەڵگەیەک لەسەر ئەوەی چالاکیی دڵنیایی مەترسی لە دیاریکردنی نرخی دراودا ڕۆڵی هەیە.",
+      "ئیڤانز (Journal of Banking & Finance، 2018) ڕەفتاری نرخی 21 دراو لە ماوەی دەیەیەکدا لە دەوری دیاریکردنی Fix-ی کاتژمێر 4 لێکۆڵینەوەی کردووە و نیشانی دەدات گۆڕانکارییەکانی نرخ لەم ماوەیەدا ناجێگیرییەکی نائاسایی و پەیوەندی زنجیرەیی نەرێنی هەیە؛ واتە بەشێک لە جووڵەی پێش Fix دوای ئەو دەگەڕێتەوە. ئەو هەروەها بیر دەخاتەوە کە بانکی زۆر بەهۆی ڕەفتاری مامەڵەکردن لە دەوری Fix سزادرابوون.",
+      "ڕاپۆرتی CME-ش ئەم سازوکارە لە ئاستی وەرزیدا پشتڕاست دەکاتەوە: کەمبوونەوەی نەقدینە لە نیوەی دووەمی کانوونی یەکەم دەتوانێت بەبێ هیچ هاندەرێکی ماکرۆ، جووڵەیەک بە قەبارەی چەند دەیەیەک پیپ دروست بکات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: مەزەندەکردنی ئاراستە و قەبارەی ڕۆیشتنی کۆتایی مانگ",
+     "t": [
+      "هەنگاوی یەکەم، ئاراستەی ڕۆیشتنی پشکەکان: قازانجی مانگانەی شاخصەکانی پشک بەراورد بکەن. ئەو بازاڕەی زیاتر گەشەی کردووە، بەپێی کەناڵی دڵنیایی مەترسی، فرۆشتنی دراوەکەی خۆی لە Fix-دا بەدوادا دێت.",
+      "هەنگاوی دووەم، ئاراستەی ڕۆیشتنی دراو: قازانجی ساڵانە و مانگانەی دۆلار ببینن؛ ئەگەر دۆلار لە ساڵدا باشتر کاری کردبێت، هاوسەنگکردنەوەی سەرمایەگوزارانی دامەزراوەیی لە کانوونی یەکەمدا بەرەو فرۆشتنی پوختی دۆلار دەچێت.",
+      "هەنگاوی سێیەم، قەبارە: گۆڕانکاری بەهای دارایی دەرەکی لە ڕێژەی دڵنیایی بدەن تا قەبارەی ڕێکخستنی دڵنیایی بەدەست بێت؛ مەزەندەی بانکەکان لە هاوسەنگکردنەوەی سندووقەکانی خانەنشینی (وەک ژمارە 140 ملیار دۆلارییەکەی JPMorgan) پلەی گەورەیی کۆی ڕۆیشتنەکە نیشان دەدات.",
+      "هەنگاوی چوارەم، کاتدانان و پێکهاتەی ورد: ڕۆیشتنەکە لە پەنجەرەی پێنج خولەکیدا جێبەجێ دەبێت و بەڵگەکانی ئیڤانز لەسەر گەڕانەوە دوای Fix، مەترسی بەدواداچوونی جووڵەی پێش ئەوە نیشان دەدات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: سندووقی گریمانەیی ئەورووپی لەگەڵ پشکی ئەمریکی",
+     "t": [
+      "گریمانە بکەن سندووقێکی خانەنشینی ئەورووپی گریمانەیی 1000 ملیۆن دۆلار پشکی ئەمریکی هەیە و ڕێژەی دڵنیایی دراو 50 لەسەد دەپارێزێت. بە گەشەی یەک مانگەی 2.42 لەسەدی S&P 500، بەهای دۆلاری پشکەکان 24.2 ملیۆن دۆلار زیاد دەکات.",
+      "بۆ پاراستنی ڕێژەی دڵنیایی 50 لەسەد، سندووقەکە دەبێت 12.1 ملیۆن دۆلار زیادە لە گرێبەستی داهاتوودا بفرۆشێت؛ بە نرخی 1.069 ئەم بڕە بەرامبەرە بە نزیکەی 11.32 ملیۆن یۆرۆ.",
+      "ئەگەر ئەم فەرمانە بە شێوەیەکی یەکسان لە پەنجەرەی پێنج خولەکیی Fix-دا دابەش بکرێت، پشکی هەر خولەکێک 2.42 ملیۆن دۆلارە؛ کۆی فەرمانە هاوئاراستەکانی زۆرێک لە سندووقەکان لە هەمان چەند خولەکدایە کە پەستانی نرخی دروست دەکات.",
+      "لە لای دۆلار: DXY بە 106.16 و قازانجی یەک ساڵەی 7.85 لەسەد واتە ئاستی ساڵێک پێشتر نزیکەی 98.43 بووە؛ ئەم ئەنجامە بەهێزە، بە لێکدانەوەی ڕاپۆرتی CME، زەمینەی فرۆشتنی پوختی دۆلار لە هاوسەنگکردنەوەی کانوونی یەکەمدا دەڕەخسێنێت.",
+      "لە لای پشکەکان: بازدانی مەزەندەی JPMorgan لە 100 بۆ 140 ملیار دۆلار واتە زیادبوونی 40 لەسەد لە قەبارەی ڕۆیشتنی پێشبینیکراو لە ماوەی هەفتەیەکدا؛ نیشانەیەک کە مەزەندەکانی ڕۆیشتنی کۆتایی خول زۆر هەستیارن بە داتاکانی ڕۆژانی کۆتایی."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵانەیەک کە دەبێت لێیان بەدوور بن",
+     "t": [
+      "مەزەندەکانی ڕۆیشتنی کۆتایی مانگ مۆدێلن، نەک داتا؛ هەروەک چۆن مەزەندەی JPMorgan لە هەفتەیەکدا لە 100 بۆ 140 ملیار دۆلار گۆڕا، ئاراستە یان قەبارە ڕەنگە تا ڕۆژی کۆتایی بگۆڕێت.",
+      "ناجێگیری لە دەوری Fix نائاساییە و پەیوەندی زنجیرەیی نەرێنی هەیە؛ چوونەژوورەوەی درەنگوەخت لە ئاراستەی جووڵەی پێش Fix دەتوانێت بە وردی لەگەڵ گەڕانەوەی دوای ئەو هاوکات بێت. لە نیوەی دووەمی کانوونی یەکەمیشدا کەمبوونەوەی نەقدینە، سپریدی نرخ و خلیسکانی نرخ گەورەتر دەکات.",
+      "ڕۆیشتنی هاوسەنگکردنەوە تەنها یەکێک لە هێزەکانە؛ داتاکانی ماکرۆ، بڕیاری بانکە ناوەندییەکان و پێگەی سفتەبازان دەتوانن کاریگەرییەکەی پووچەڵ بکەنەوە. ئەم بابەتە فێرکارییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "قازانجی مانگانەی شاخصە سەرەکییەکانی پشکەکانتان پێش ڕۆژی کۆتایی مانگ بەراورد کردووە؟",
+    "قازانجی ساڵانە و مانگانەی دۆلارتان بۆ پێوانی ئاراستەی هاوسەنگکردنەوەی دامەزراوەیی پشکنیوە؟",
+    "قەبارەی ڕێکخستنی دڵنیاییتان بە لێکدانی گۆڕانکاری بەهای دارایی لە ڕێژەی دڵنیایی مەزەندە کردووە؟",
+    "کاتی وردی Fix و پەنجەرەی پێنج خولەکییەکەی لە کاتژمێری ناوخۆیی خۆتاندا گۆڕیوە؟",
+    "بۆ سپریدی کراوەتر و خلیسکانی زیاتر لە ڕۆژانی کەم-نەقدینەدا بەرنامەتان هەیە؟"
+   ],
+   "mistakes": [
+    "مەزەندەی ڕۆیشتنی بانکەکان بە یەکلاکەرەوە زانین و جێگرەوەی شیکاری ماکرۆ کردنی.",
+    "بەدواداچوونی جووڵەی خولەکەکانی پێش Fix بەبێ لەبەرچاوگرتنی گەڕانەوەی دوای ئەو.",
+    "یەکخستنی هاوسەنگکردنەوەی پشک و هاوسەنگکردنەوەی دڵنیایی دراو؛ ئاراستەی ئەم دووانە دەکرێت جیاواز بێت.",
+    "پشتگوێخستنی کەمبوونەوەی نەقدینە لە هەفتەکانی کۆتایی ساڵدا."
+   ],
+   "terms": [
+    [
+     "WMR Fix",
+     "نرخی بنەمای دراوی کاتژمێر 4ی پاشنیوەڕۆی لەندەن کە لە پەنجەرەیەکی پێنج خولەکیدا دەژمێردرێت و بنەمای هەڵسەنگاندنی پۆرتفۆلیۆکان و شاخصەکانە."
+    ],
+    [
+     "Hedging Channel",
+     "سازوکارێک کە تێیدا ڕێکخستنی دڵنیایی مەترسی دراوی سەرمایەگوزارانی پشک، نرخی دراو دەجووڵێنێت."
+    ],
+    [
+     "Strategic Allocation",
+     "کێشی ئامانجی هەر پۆلێکی دارایی لە سەبەتەی دامەزراوەییدا کە هاوسەنگکردنەوەی خولی بۆ پاراستنی ئەنجام دەدرێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2042,5 +2214,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:08:43+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:00+00:00"
+  }
  }
 }

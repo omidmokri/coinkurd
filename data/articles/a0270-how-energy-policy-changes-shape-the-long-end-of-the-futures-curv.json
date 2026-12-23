@@ -405,6 +405,182 @@
      "ذخیرهٔ نفت خام دولتی آمریکا برای مقابله با اختلال عرضه که برداشت و بازپرکردن آن هر دو بر منحنی اثر دارد."
     ]
    ]
+  },
+  "en": {
+   "title": "Analyzing the impact of energy policy changes on the long-term structure of the futures curve",
+   "dek": "Understand how OPEC+ quotas, strategic reserves, and carbon pricing are transmitted to the end of the futures curve through supply and demand expectations, and quantify step-by-step the curve slope, spare capacity, and the impact of the U.S. Strategic Petroleum Reserve refill program using December 2026 data.",
+   "sections": [
+    {
+     "h": "Context: Supply deficit, empty inventories, and policy deferred to next year",
+     "t": [
+      "The International Energy Agency (IEA) wrote in its December 11, 2026 report that global oil supply in November fell by 2.3 million barrels per day (mb/d) from the previous month to 103.1 mb/d, observed global inventories dropped by 38 million barrels, and effective OPEC+ spare capacity was only 0.55 mb/d; meanwhile, the group's crude oil supply was reported at 36.27 mb/d and its sustainable capacity at 43.95 mb/d.",
+      "On the policy side, OPEC+ kept production policy unchanged at its November 29 meeting and deferred the decision on 2027 production targets to June 2027. Simultaneously, the U.S. Strategic Petroleum Reserve (SPR) has reached 270.5 million barrels, the lowest level since August 1982, and is scheduled to be replenished by more than 216 million barrels.",
+      "In the market, Brent rose 6.2% in the week ending December 18 and closed at 90.02 USD; according to site data, Brent closed at 93.9 USD on December 22, and its one-year return is 55.28%. In Europe, the carbon market also set the December 2027 contract as the new benchmark from December 15; a clear example of how energy policy is priced directly into distant maturities."
+     ]
+    },
+    {
+     "h": "Concept: Two ends of the curve, two different logics",
+     "t": [
+      "According to the Theory of Storage, the basis (the difference between futures and spot prices) is explained by interest rates, storage costs, and convenience yield. The short end of the curve is more sensitive to current inventory: when storage is low, convenience yield rises and the curve moves into backwardation.",
+      "The long end of the curve depends less on today's inventory and more on supply and demand expectations for several years ahead; exactly the variables that energy policy changes: production quotas, commitments to refill strategic reserves, carbon prices, and investment constraints. A policy that does not move a single barrel today can shift the price of contracts for future years by changing expectations.",
+      "“Money can be printed; energy cannot. Every economy settles its accounts in the end with the laws of physics, not with central bank statements.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Supply expectations, inventory, and supply elasticity",
+     "t": [
+      "Känzig, using OPEC announcements and high-frequency data, identified the \"oil supply news shock\": negative supply news immediately raises prices, gradually reduces production, and increases inventories. Thus, the policy announcement itself moves the price before any physical change occurs.",
+      "Fama and French found predictive power for futures prices in 10 out of 21 commodities and time-varying risk premiums for five. Gorton, Hayashi, and Rouwenhorst, using data for 31 commodities from 1969 to 2006, showed that convenience yield decreases non-linearly as inventory increases; therefore, a policy that empties or fills storage changes the slope of the curve non-linearly.",
+      "Kogan, Livdan, and Yaron showed that the relationship between oil futures price volatility and the curve slope is V-shaped and cannot be explained by storage-only models; investment constraints make supply elasticity time-varying. Pierru, Smith, and Zamrik estimated that OPEC's use of spare capacity may have reduced price volatility by up to half; thus, when spare capacity is small, the policy buffer weakens."
+     ]
+    },
+    {
+     "h": "Analytical framework: Tracking policy to maturity",
+     "t": [
+      "Classify policy based on its impact horizon: emergency reserve drawdowns make the short end cheaper, but the commitment to refill them creates future demand and supports more distant contracts.",
+      "Compare effective spare capacity with current supply, not nominal capacity; the gap between the two shows how much capacity exists on paper but is not currently reaching the market.",
+      "Read the deferral of quota decisions (like the OPEC+ deferral to June 2027) as policy uncertainty for maturities after that date, not as neutral news.",
+      "Express the slope of the near-month to the next month in percentage and annualized terms to make it comparable to financing costs and roll yields."
+     ]
+    },
+    {
+     "h": "Example using today's data: Curve slope, spare capacity, and SPR refill",
+     "t": [
+      "Step 1, short-end slope: The WTI January contract was at 81.58 USD and February at 81.09 USD. The 0.49 USD difference represents 0.60% in one month, and with simple annualization, 7.20% backwardation; the market pays a premium for near-term delivery.",
+      "Step 2, recent movement: Brent rose from 90.02 USD on December 18 to 93.9 USD on December 22; a growth of 4.31% in two trading days.",
+      "Step 3, supply buffer: The effective spare capacity of 0.55 mb/d is equal to 1.52% of OPEC+ supply. The gap between sustainable capacity and supply is 7.68 mb/d, but only 0.55 of it is effective; thus, 7.13 mb/d of capacity is not currently reaching the market. With the evidence from Pierru et al., such a small buffer means any policy news has a larger impact on price.",
+      "Step 4, impact of strategic reserve policy: The drop in reserves from 415.4 to 270.5 million barrels means a 144.9 million barrel drawdown. If 216 million barrels are returned, the reserve will reach 486.5 million barrels and 68.14% of the 714 million barrel capacity. Assuming a 730-day refill period (hypothetical), the additional demand is about 0.296 mb/d; that is 53.8% of the total current effective spare capacity.",
+      "Summary of steps: The refill commitment is demand that is priced into distant maturities, and at the same time, the supply buffer is thin; therefore, the end of the curve is more sensitive than usual to any change in the SPR purchase schedule or the June quota decision. This is a mechanism analysis, not a price forecast."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The curve slope is not an unbiased forecast of future prices: Fama and French showed that part of the difference between futures and spot is a time-varying risk premium. Do not read a backwardated curve as an \"expectation of price decline\" and do not interpret contango as an \"expectation of growth.\"",
+      "A policy announcement is not the same as its execution; the reserve refill program or a carbon market amendment can be delayed or changed, and the curve is repriced on the day of the announcement.",
+      "Example prices come from different dates, and the site's daily data may differ from the exchange's settlement price. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I calculated the slope of the near-month to the next month in monthly and annual percentages.",
+    "I read effective spare capacity separately from nominal capacity.",
+    "I categorized each policy based on its impact horizon (short end or long end of the curve).",
+    "I placed the date of future policy decisions, such as the OPEC+ June meeting, alongside the maturities.",
+    "I read the inventory level alongside the curve slope because the impact of inventory on convenience yield is non-linear."
+   ],
+   "mistakes": [
+    "Equating emergency reserve drawdowns with a permanent price decrease across all maturities.",
+    "Interpreting the curve slope as a definitive forecast of future prices.",
+    "Ignoring the impact of the policy announcement itself before its physical execution.",
+    "Using nominal capacity instead of effective spare capacity when measuring the supply buffer."
+   ],
+   "terms": [
+    [
+     "Convenience Yield",
+     "The benefit of holding physical commodities in storage, which rises during inventory shortages and pushes the curve into backwardation."
+    ],
+    [
+     "Effective Spare Capacity",
+     "The portion of unused production capacity that can actually and quickly reach the market."
+    ],
+    [
+     "Oil Supply News Shock",
+     "The change in oil supply expectations following policy announcements, which moves prices before physical production changes."
+    ],
+    [
+     "Strategic Petroleum Reserve",
+     "The U.S. government's crude oil reserve for countering supply disruptions, whose drawdown and refill both impact the curve."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکردنەوەی کاریگەری گۆڕانکارییەکانی سیاسەتی وزە لەسەر پێکهاتەی درێژخایەنی چەماوەی داهاتوو",
+   "dek": "تێبگە لەوەی کە کوتای ئۆپێک پڵەس، یەدەگە ستراتیژییەکان و نرخاندنی کاربۆن چۆن لە ڕێگەی چاوەڕوانییەکانی خستنەڕوو و داواکارییەوە دەگوازرێنەوە بۆ کۆتایی چەماوەی داهاتوو و بە بەکارهێنانی داتاکانی کانوونی یەکەمی ٢٠٢٦، لێژی چەماوەکە، توانای زیادەی بەرهەمهێنان و کاریگەری بەرنامەی پڕکردنەوەی یەدەگی ستراتیژی ئەمریکا بە هەنگاو بە هەنگاو بە ژمارە دەرببڕە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: کەمی خستنەڕوو، یەدەگی بەتاڵ و سیاسەتێک کە بۆ ساڵی داهاتوو دواخرا",
+     "t": [
+      "ئاژانسی نێودەوڵەتی وزە (IEA) لە ڕاپۆرتی ١١ی کانوونی یەکەمی ٢٠٢٦ نووسیویەتی خستنەڕووی جیهانی نەوت لە تشرینی دووەمدا ٢.٣ ملیۆن بەرمیل لە ڕۆژێکدا (mb/d) بەراورد بە مانگی پێشوو کەمی کردووە و گەیشتووەتە ١٠٣.١ mb/d، یەدەگە بینراوەکانی جیهان ٣٨ ملیۆن بەرمیل دابەزیوە و توانای زیادەی کاریگەری ئۆپێک پڵەس تەنیا ٠.٥٥ mb/d بووە؛ لە کاتێکدا خستنەڕووی نەوتی خاوی ئەم گروپە ٣٦.٢٧ mb/d و توانای بەردەوامی ئەو گروپە ٤٣.٩٥ mb/d ڕاگەیەندراوە.",
+      "لە لایەنی سیاسەتەوە، ئۆپێک پڵەس لە کۆبوونەوەی ٢٩ی تشرینی دووەمدا سیاسەتی بەرهەمهێنانی بەبێ گۆڕان هێشتەوە و بڕیاردان لەسەر ئامانجەکانی بەرهەمهێنانی ٢٠٢٧ی بۆ حوزەیرانی ٢٠٢٧ دواخست. هاوکات یەدەگی ستراتیژی نەوتی ئەمریکا (SPR) گەیشتووەتە ٢٧٠.٥ ملیۆن بەرمیل، کە نزمترین ئاستە لە ئابی ١٩٨٢ەوە، و بڕیارە زیاتر لە ٢١٦ ملیۆن بەرمیل بۆی بگەڕێندرێتەوە.",
+      "لە بازاڕدا، برێنت لە هەفتەی کۆتاییهاتوو بە ١٨ی کانوونی یەکەم ٦.٢٪ بەرز بووەوە و لەسەر ٩٠.٠٢ دۆلار داخرا؛ بەپێی داتای سایتەکە، برێنت لە ٢٢ی کانوونی یەکەم لەسەر ٩٣.٩ دۆلار داخرا و قازانجی ساڵانەکەی ٥٥.٢٨٪یە. لە ئەوروپاش بازاڕی کاربۆن لە ١٥ی کانوونی یەکەمەوە گرێبەستی کانوونی یەکەمی ٢٠٢٧ی کردە پێوەرێکی نوێ؛ نموونەیەکی ڕوون لەوەی کە سیاسەتی وزە ڕاستەوخۆ لەسەر بەروارە دوورەکانی داهاتوو نرخاندنی بۆ دەکرێت."
+     ]
+    },
+    {
+     "h": "چەمک: دوو سەری چەماوەکە، دوو لۆژیکی جیاواز",
+     "t": [
+      "بەپێی تیۆری کۆگاکردن (Theory of Storage)، جیاوازی نرخی داهاتوو و نەخت (Basis) بە ڕێژەی سوود، تێچووی کۆگاکردن و قازانجی سوودمەندی (Convenience Yield) ڕوون دەکرێتەوە. سەری کورتی چەماوەکە زیاتر هەستیارە بە یەدەگی ئێستا: کاتێک کۆگا کەمە، قازانجی سوودمەندی بەرز دەبێتەوە و چەماوەکە دەچێتە دۆخی بکواردیشن (Backwardation).",
+      "سەری درێژی چەماوەکە کەمتر بەستراوەتەوە بە کۆگای ئەمڕۆ و زیاتر بەستراوەتەوە بە چاوەڕوانی خستنەڕوو و داواکاری چەند ساڵی داهاتوو؛ واتە بە وردی ئەو گۆڕانکارانەی کە سیاسەتی وزە دەیانگوڕێت: کوتای بەرهەمهێنان، بەڵێنی پڕکردنەوەی یەدەگە ستراتیژییەکان، نرخی کاربۆن و سنووردارکردنی وەبەرهێنان. سیاسەتێک کە ئەمڕۆ هیچ بەرمیلێک نەجوڵێنێت، دەتوانێت بە گۆڕینی چاوەڕوانی، نرخی گرێبەستەکانی ساڵانی داهاتوو بگۆڕێت.",
+      "«پارە چاپ دەکرێت، وزە نا؛ هەر ئابوورییەک سەرئەنجام لەگەڵ یاساکانی فیزیک حیساب پاک دەکاتەوە، نەک لەگەڵ ڕاگەیەندراوەکانی بانکی ناوەندی.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: چاوەڕوانی خستنەڕوو، کۆگا و نەرمی خستنەڕوو",
+     "t": [
+      "Känzig بە بەکارهێنانی ڕاگەیەندراوەکانی ئۆپێک و داتای فرە-فرێکوێنسی، «شۆکی هەواڵی خستنەڕووی نەوت»ی دەستنیشان کرد: هەواڵی نەرێنی خستنەڕوو دەستبەجێ نرخ بەرز دەکاتەوە، بەرهەمهێنان بە وردە وردە کەمدەکاتەوە و یەدەگەکان زیاد دەکات. کەواتە خودی ڕاگەیەندراوی سیاسەت، پێش هەر گۆڕانکارییەکی فیزیکی، نرخ دەجوڵێنێت.",
+      "Fama و French بۆ ١٠ کاڵا لە ٢١ کاڵا توانای پێشبینیکردنی نرخی داهاتوو و بۆ پێنج کاڵا قازانجی مەترسی گۆڕاویان دۆزییەوە. Gorton، Hayashi و Rouwenhorst بە داتای ٣١ کاڵا لە ١٩٦٩ تا ٢٠٠٦ نیشانیان دا کە قازانجی سوودمەندی بە زیادبوونی کۆگا بە شێوەی نالێژی کەمدەبێتەوە؛ کەواتە سیاسەتێک کە کۆگا بەتاڵ یان پڕ دەکات، لێژی چەماوەکە بە شێوەی نالێژی دەگۆڕێت.",
+      "Kogan، Livdan و Yaron نیشانیان دا پەیوەندی نێوان نوسانی نرخی داهاتووی نەوت و لێژی چەماوەکە بە شێوەی Vیە و بە مۆدێلەکانی تەنیا کۆگاکردن ڕوون ناکرێتەوە؛ سنوورداربوونی وەبەرهێنان نەرمی خستنەڕوو لە کاتدا دەگۆڕێت. Pierru، Smith و Zamrik خەمڵاندیان کە بەکارهێنانی ئۆپێک لە توانای زیادە، نوسانی نرخ ڕەنگە تا نیوە کەم کردبێتەوە؛ کەواتە کاتێک توانای زیادە کەمە، ڕاگرتنی سیاسەتی لاواز دەبێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: بەدواداچوونی سیاسەت تا کاتی گەیشتن بە بەروار",
+     "t": [
+      "سیاسەت بەپێی ئاسۆی کاریگەری پۆلێن بکە: ڕاکێشانی بەپەلە لە یەدەگەکان سەری کورت هەرزان دەکات، بەڵام بەڵێنی پڕکردنەوەی داواکاری داهاتوو دروست دەکات و پشتگیری لە گرێبەستە دوورەکان دەکات.",
+      "توانای زیادەی کاریگەر بەراورد بکە بە خستنەڕووی ئێستا، نەک توانای ناوی؛ جیاوازی ئەم دووانە نیشان دەدات چ بڕە توانایەک لەسەر کاغەز هەیە بەڵام ئێستا ناگاتە بازاڕ.",
+      "دواخستنی بڕیاری کوتا (وەک دواخستنی ئۆپێک پڵەس بۆ حوزەیرانی ٢٠٢٧) بە نادیاری سیاسەتی بۆ بەروارەکانی دوای ئەو ڕێکەوتە بخوێنەرەوە، نەک هەواڵی بێلایەن.",
+      "لێژی مانگی نزیک بە مانگی داهاتوو بە ڕێژە و ساڵانە دەرببڕە تا لەگەڵ تێچووی دابینکردنی دارایی و قازانجی ڕۆڵ (Roll Yield) بەراورد بکرێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لێژی چەماوەکە، توانای زیادە و پڕکردنەوەی SPR",
+     "t": [
+      "هەنگاوی ١، لێژی سەری کورت: گرێبەستی کانوونی دووەمی WTI لەسەر ٨١.٥٨ و شوبات لەسەر ٨١.٠٩ دۆلار بوو. جیاوازی ٠.٤٩ دۆلار، واتە ٠.٦٠٪ لە مانگێکدا و بە گۆڕینی سادە بۆ ساڵ ٧.٢٠٪ بکواردیشن؛ بازاڕ بۆ ڕادەستکردنی نزیک پارەی زیاتر دەدات.",
+      "هەنگاوی ٢، جوڵەی ئەم دواییە: برێنت لە ٩٠.٠٢ دۆلار لە ١٨ی کانوونی یەکەم گەیشتە ٩٣.٩ دۆلار لە ٢٢ی کانوونی یەکەم؛ گەشەیەک بەرامبەر ٤.٣١٪ لە دوو ڕۆژی مامەڵەدا.",
+      "هەنگاوی ٣، ڕاگرتنی خستنەڕوو: توانای زیادەی کاریگەر ٠.٥٥ mb/d بەرامبەر ١.٥٢٪ خستنەڕووی ئۆپێک پڵەسە. جیاوازی توانای بەردەوام و خستنەڕوو ٧.٦٨ mb/dیە، بەڵام تەنیا ٠.٥٥ی کاریگەرە؛ کەواتە ٧.١٣ mb/d توانا ئێستا ناگاتە بازاڕ. بە بەڵگەکانی Pierru و هاوکارانی، وەها ڕاگرتنێکی بچووک واتە هەر هەواڵێکی سیاسەتی کاریگەری گەورەتری لەسەر نرخ دەبێت.",
+      "هەنگاوی ٤، کاریگەری سیاسەتی یەدەگی ستراتیژی: دابەزینی یەدەگ لە ٤١٥.٤ بۆ ٢٧٠.٥ ملیۆن بەرمیل واتە ١٤٤.٩ ملیۆن بەرمیل ڕاکێشان. ئەگەر ٢١٦ ملیۆن بەرمیل بگەڕێتەوە، یەدەگ دەگاتە ٤٨٦.٥ ملیۆن بەرمیل و ٦٨.١٤٪ توانای ٧١٤ ملیۆن بەرمیلی. بە گریمانەی ماوەی ٧٣٠ ڕۆژ بۆ پڕکردنەوە (گریمانەیی)، داواکاری زیادە نزیکەی ٠.٢٩٦ mb/dیە؛ واتە ٥٣.٨٪ کۆی توانای زیادەی کاریگەری ئێستا.",
+      "کۆتاییهێنان بە هەنگاوەکان: بەڵێنی پڕکردنەوە، ئەو داواکارییەیە کە لە بەروارە دوورەکاندا نرخاندنی بۆ دەکرێت و هاوکات ڕاگرتنی خستنەڕوو تەنکە؛ کەواتە کۆتایی چەماوەکە بەرامبەر هەر گۆڕانکارییەک لە کاتی کڕینی SPR یان بڕیاری کوتای حوزەیران هەستیارترە لە دۆخی ئاسایی. ئەمە شیکارییەکی میکانیزمە، نەک پێشبینیکردنی نرخ."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "لێژی چەماوەکە پێشبینیکردنی بێلایەنی نرخی داهاتوو نییە: Fama و French نیشانیان دا بەشێک لە جیاوازی داهاتوو و نەخت قازانجی مەترسی گۆڕاوە. چەماوەی بکواردیشن بە «چاوەڕوانی دابەزینی نرخ» مەخوێنەرەوە و کانتانگۆ بە «چاوەڕوانی گەشە» لێک مەدەرەوە.",
+      "ڕاگەیەندراوی سیاسەت لەگەڵ جێبەجێکردنی یەک نییە؛ بەرنامەی پڕکردنەوەی یەدەگ یان چاکسازی بازاڕی کاربۆن دەکرێت دوابخرێت یان بگۆڕێت، و چەماوەکە لە هەمان ڕۆژی ڕاگەیاندن نرخاندنی بۆ دەکرێتەوە.",
+      "نرخەکانی نموونە لە ڕێکەوتی جیاوازەوە هاتوون و داتاکانی ڕۆژانەی سایت لەگەڵ نرخی یەکلاکردنەوەی بۆرسە ڕەنگە جیاوازی هەبێت. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "لێژی مانگی نزیک بە مانگی داهاتوو بە ڕێژەی مانگانە و ساڵانە ژماردوومە.",
+    "توانای زیادەی کاریگەرم بە جیا لە توانای ناوی خوێندووەتەوە.",
+    "هەر سیاسەتێکم بەپێی ئاسۆی کاریگەرییەکەی (سەری کورت یان سەری درێژی چەماوەکە) پۆلێن کردووە.",
+    "ڕێکەوتی بڕیارە سیاسەتییەکانی داهاتوو، وەک کۆبوونەوەی حوزەیرانی ئۆپێک پڵەس، لە تەنیشت بەروارەکان داناوە.",
+    "ئاستی کۆگا لە تەنیشت لێژی چەماوەکە خوێندوومەتەوە، چونکە کاریگەری کۆگا لەسەر قازانجی سوودمەندی نالێژییە."
+   ],
+   "mistakes": [
+    "یەکزانینی ڕاکێشانی بەپەلە لە یەدەگ لەگەڵ کەمبوونەوەی هەمیشەیی نرخ لە هەموو بەروارەکاندا.",
+    "لێکدانەوەی لێژی چەماوەکە وەک پێشبینی یەکلاکەرەوەی نرخی داهاتوو.",
+    "پشتگوێخستنی کاریگەری خودی ڕاگەیەندراوی سیاسەت پێش جێبەجێکردنی فیزیکی.",
+    "بەکارهێنانی توانای ناوی لە جیاتی توانای زیادەی کاریگەر لە پێوانەکردنی ڕاگرتنی خستنەڕوو."
+   ],
+   "terms": [
+    [
+     "Convenience Yield",
+     "سوودی هەڵگرتنی کاڵای فیزیکی لە کۆگا کە لە کاتی کەمی یەدەگدا بەرز دەبێتەوە و چەماوەکە دەباتە بکواردیشن."
+    ],
+    [
+     "Effective Spare Capacity",
+     "بەشێک لە توانای بەرهەمهێنانی بەکارنەهاتوو کە بە ڕاستی و لە کاتێکی کورتدا دەتوانێت بگاتە بازاڕ."
+    ],
+    [
+     "Oil Supply News Shock",
+     "گۆڕینی چاوەڕوانی خستنەڕووی نەوت لە دوای ڕاگەیەندراوە سیاسەتییەکان کە پێش گۆڕانی فیزیکی بەرهەمهێنان، نرخ دەجوڵێنێت."
+    ],
+    [
+     "Strategic Petroleum Reserve",
+     "یەدەگی نەوتی خاوی دەوڵەتی ئەمریکا بۆ ڕووبەڕووبوونەوەی تێکچوونی خستنەڕوو کە ڕاکێشان و پڕکردنەوەی هەردووکیان کاریگەری لەسەر چەماوەکە هەیە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1640,5 +1816,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:13:59+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:06+00:00"
+  }
  }
 }

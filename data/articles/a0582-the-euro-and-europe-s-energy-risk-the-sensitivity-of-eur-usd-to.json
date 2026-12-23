@@ -425,6 +425,174 @@
      "ارزی که ارزش واقعی آن با قیمت کالای صادراتی اصلی کشور هم‌حرکت است."
     ]
    ]
+  },
+  "en": {
+   "title": "The Euro and European Energy Risk: EUR/USD Sensitivity to TTF Gas Prices",
+   "dek": "Learn why the TTF hub gas price affects the Euro through the terms of trade and energy balance channels, why this sensitivity is unstable, and how to quantify it step-by-step using December 2026 data while isolating dollar and interest rate factors.",
+   "sections": [
+    {
+     "h": "Context: A 26% drop in TTF over four weeks, while the Euro also weakened",
+     "t": [
+      "Based on the December 22, 2026 report, European gas prices (TTF) reached 66.25 EUR/MWh after a more than 4% drop on Monday, the lowest level since August 2026; the four-week change is −25.84% and the twelve-month change is +140.37%. On December 4, the same index was approximately 79.27 EUR, and EU gas reserves were 64.49% full on December 1, compared to 67.84% a week earlier.",
+      "In dollar terms, TTF reached 22.5 USD per MMBtu on December 18 from 23.7 USD on December 11, and the US Henry Hub went from 4.0 to 3.6 USD. US gas futures were 3.579 USD and Brent crude was 93.9 USD on December 22; Brent is 55.28% higher than a year ago.",
+      "However, EUR/USD was 1.069 on December 22 with a one-month change of −2.28%; Euro futures hit a low of 1.0750 on December 10, while the European Central Bank had raised the deposit rate to 2.75%. This means that cheaper gas, at least in this period, has not strengthened the Euro."
+     ]
+    },
+    {
+     "h": "Concept: The Terms of Trade and Energy Balance Channel",
+     "t": [
+      "The Eurozone is a net energy importer. Rising gas and oil prices worsen the terms of trade: more exports must be given for the same volume of imports. The European Central Bank has estimated that the energy component of the terms of trade effect was 3.5 percentage points of GDP, and the negative income effect of purchasing power transfer was about 1.3 percentage points; energy's share of total imports was 10.1%, and the decline in the current account mainly stemmed from the energy balance deficit.",
+      "In the second channel, energy prices are mostly invoiced in dollars; in 2020, 80% of Eurozone crude oil imports were invoiced in dollars. Thus, the decline of the Euro and the high cost of energy simultaneously pressure the terms of trade. For this reason, the Euro can be considered an \"energy-importing currency,\" contrary to commodity-exporting currencies.",
+      "“On paper, a weaker national currency makes exports competitive; in daily life, the bill is paid by the tables set with imported goods.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Commodity Currencies, Daily Frequency, and Unstable Sign",
+     "t": [
+      "Chen and Rogoff (2002) showed that for Australia and New Zealand, the global price of exported commodities has a strong and stable effect on the real exchange rate. Ferraro, Rogoff, and Rossi (2015) found a very short-term relationship at daily frequency between changes in the price of the main export commodity and the exchange rate; however, the predictive power with lagged changes was \"fleeting.\" This means that contemporaneous sensitivity is measurable, but it is not a forecasting tool.",
+      "The sign of the relationship is also not obvious: Amano and van Norden (1993) found for Canada that a 1% improvement in the energy terms of trade leads to a 0.233% decrease in the real exchange rate, which is contrary to the conventional view; Akram (2004) also found a non-linear relationship between oil and the exchange rate for Norway.",
+      "The gas market is also not integrated: Siliverstovs et al. (2005) found that European and North American prices are only slightly linked, so TTF and Henry Hub can diverge. Roheneau et al. (2023) showed that German gas consumption in the second half of 2022 was about 23% below the adjusted baseline, and the short-term price elasticity was estimated at about −0.16; demand response reduces the intensity of the shock on the energy balance."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Separating the Energy Factor from the Dollar Factor",
+     "t": [
+      "Regress the daily return of EUR/USD simultaneously on the TTF return, the dollar index return, and the change in interest rate differentials; the TTF coefficient is meaningful in the presence of the dollar factor, not in isolation.",
+      "Estimate the coefficient in a rolling window (e.g., six months); literature shows that the sign and magnitude of the relationship change over time.",
+      "Add the level of European gas reserves as a conditional variable; when reserves are low, sensitivity to gas price shocks is likely higher.",
+      "Always calculate energy prices in Euros as well; because invoicing is in dollars, a weakening Euro doubles the energy cost for Europe."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: Should the Gas Drop Have Lifted the Euro?",
+     "t": [
+      "Step 1, Hub Divergence: With TTF at 22.5 USD and Henry Hub at 3.6 USD, there is a 18.9 USD gap, and their ratio is 6.25. The weekly change for TTF was −5.06% and for Henry Hub was −10%.",
+      "Step 2, Relative TTF Level: With a twelve-month change of +140.37%, the level a year ago was about 27.56 EUR, and the current price is 20.77% of the 319 EUR record from August 2022.",
+      "Step 3, Hypothetical Sensitivity: If the estimated coefficient of EUR/USD relative to TTF is −0.02 (hypothetical), a 25.84% drop in TTF should have strengthened the Euro by about 0.52%. The actual change was −2.28%; the residual of −2.80 percentage points is related to other factors, including the 2.18% growth of the dollar index in one month.",
+      "Step 4, Oil in Euros: Brent at 93.9 USD with a rate of 1.069 equals 87.84 EUR. The level of Brent a year ago was about 60.47 USD and the EUR/USD rate was about 1.1765; that is 51.40 EUR. The growth of oil prices in Euros is 70.89%, higher than the 55.28% in dollars.",
+      "Step 5, Reserve Pressure: The drop in reserves from 67.84% to 64.49% means 3.35 percentage points in one week; this is the conditional variable that increases the Euro's sensitivity to subsequent gas shocks in the winter."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "The sensitivity coefficient is unstable and can become nearly zero or even reversed during periods when monetary policy or dollar flows are dominant; this month's example showed that the gas drop coincided with a Euro drop.",
+      "TTF is priced in Euros; converting it to dollars brings EUR/USD into the calculation itself and may create a spurious correlation. The rollover of next-month contracts also creates jumps in daily data, as occurred on December 16.",
+      "None of the numbers above are forecasts for the path of the Euro or gas and only show the measurement framework. This is educational material, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I record the TTF price in both Euros and dollars and know the source of both.",
+    "I estimate the sensitivity of EUR/USD to TTF along with the dollar factor and interest rate differentials.",
+    "I update the coefficient in a rolling window and check for sign changes.",
+    "I track European gas reserves as a conditional variable.",
+    "I calculate energy costs in Euros to see the effect of dollar invoicing."
+   ],
+   "mistakes": [
+    "Assuming that cheaper gas always and immediately strengthens the Euro.",
+    "Using contemporaneous daily correlation as a forecasting tool.",
+    "Equating TTF and Henry Hub.",
+    "Ignoring jumps caused by the rollover of the near-month contract."
+   ],
+   "terms": [
+    [
+     "TTF (Title Transfer Facility)",
+     "The Dutch virtual gas hub and the European gas reference price, in EUR/MWh."
+    ],
+    [
+     "Terms of Trade",
+     "The ratio of an economy's export prices to import prices; it worsens for an importer when energy becomes expensive."
+    ],
+    [
+     "Commodity Currency",
+     "A currency whose real value moves in tandem with the price of the country's main export commodity."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "یۆرۆ و مەترسیی وزەی ئەوروپا: هەستیاریی EUR/USD بەرامبەر بە نرخی گازی TTF",
+   "dek": "فێربە بۆچی نرخی گازی هابی TTF لە ڕێگەی کەناڵی ئاڵوگۆڕی بازرگانی و هاوسەنگیی وزەوە کاریگەری لەسەر یۆرۆ دادەنێت، بۆچی ئەم هەستیارییە ناجێگیرە و چۆن دەکرێت بە بەکارهێنانی داتاکانی کانوونی یەکەمی 2026 بە شێوەیەکی هەنگاو بە هەنگاو پێوانە بکرێت و لە هۆکارەکانی دۆلار و سوودی بانکی جیا بکرێتەوە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دابەزینی 26 لەسەدیی TTF لە ماوەی چوار هەفتەدا، لە کاتێکدا یۆرۆش لاوازتر بوو",
+     "t": [
+      "بەپێی ڕاپۆرتی 22ی کانوونی یەکەمی 2026، نرخی گازی ئەوروپا (TTF) دوای دابەزینی زیاتر لە 4 لەسەد لە ڕۆژی دووشەممەدا گەیشتە 66.25 یۆرۆ بۆ هەر مێگاوات-کاتژمێرێک، کە نزمترین ئاستە لە ئابی 2026؛ گۆڕانکاریی چوار هەفتە −25.84 لەسەد و گۆڕانکاریی دوازدە مانگ +140.37 لەسەد بووە. لە 4ی کانوونی یەکەمدا هەمان پێوەر نزیکەی 79.27 یۆرۆ بوو و یەدەگی گازی یەکێتیی ئەوروپا لە 1ی کانوونی یەکەمدا 64.49 لەسەد پڕ بوو، بەرامبەر بە 67.84 لەسەد لە هەفتەی پێشتر.",
+      "بە دۆلار، TTF لە 23.7 دۆلار بۆ هەر ملیۆن بی تی یو لە 11ی کانوونی یەکەمدا گەیشتە 22.5 دۆلار لە 18ی کانوونی یەکەمدا و هێنری هابی ئەمریکا لە 4.0 بۆ 3.6 دۆلار دابەزی. نرخی داهاتووی گازی ئەمریکا لە 22ی کانوونی یەکەمدا 3.579 دۆلار و نەوتی برێنت 93.9 دۆلار بوو؛ برێنت 55.28 لەسەد بەرزترە لە ساڵێک لەمەوبەر.",
+      "لەگەڵ ئەوەشدا، EUR/USD لە 22ی کانوونی یەکەمدا 1.069 بوو و گۆڕانکاریی مانگانەکەی −2.28 لەسەد بوو؛ نرخی داهاتووی یۆرۆ لە 10ی کانوونی یەکەمدا گەیشتە نزمترین ئاستی 1.0750، لە کاتێکدا بانکی ناوەندیی ئەوروپا سوودی سپاردنی بۆ 2.75 لەسەد بەرز کردبووەوە. واتە هەرزانبوونی گاز، بەلایەنی کەمەوە لەم ماوەیەدا، یۆرۆی بەهێز نەکردووە."
+     ]
+    },
+    {
+     "h": "چەمک: کەناڵی ئاڵوگۆڕی بازرگانی و هاوسەنگیی وزە",
+     "t": [
+      "ناوچەی یۆرۆ هاوردەکاری پەتی وزەیە. بەرزبوونەوەی نرخی گاز و نەوت، ئاڵوگۆڕی بازرگانی (Terms of Trade) خراپتر دەکات: بۆ هەمان قەبارەی هاوردە دەبێت کاڵای هەناردەی زیاتر بدرێت. بانکی ناوەندیی ئەوروپا مەزەندەی کردووە پشکی وزە لە کاریگەریی ئاڵوگۆڕی بازرگانیدا 3.5 یەکەی سەدی بەرهەمی ناوخۆیی بووە و کاریگەریی داهاتی نەرێنیی گواستنەوەی هێزی کڕین نزیکەی 1.3 یەکەی سەدی بووە؛ پشکی وزە لە کۆی هاوردە 10.1 لەسەد بوو و دابەزینی هەژماری جاری بە پلەی یەکەم لە کورتهێنانی هاوسەنگیی وزەوە هات.",
+      "لە کەناڵی دووەمدا، نرخی وزە زیاتر بە دۆلار حیساب دەکرێت؛ لە 2020دا، 80 لەسەدی هاوردەی نەوتی خاوی ناوچەی یۆرۆ بە دۆلار حیساب کرا. کەواتە دابەزینی یۆرۆ و گرانبوونی وزە پێکەوە فشار دەخەنە سەر ئاڵوگۆڕی بازرگانی. هەر بۆیە یۆرۆ دەکرێت بە «دراوی هاوردەی وزە» دابنرێت؛ بە پێچەوانەی دراوە کاڵاییەکانی هەناردەکار.",
+      "«دابەزینی بەهای دراوی نیشتمانی لەسەر کاغەز هەناردە کێبڕکێکارتر دەکات، بەڵام لە ژیانی ڕۆژانەدا تێچووەکەی ئەو سفرانە دەیدەن کە بە کاڵای هاوردە پڕ دەکرێن.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: دراوە کاڵاییەکان، فرێکوێنسی ڕۆژانە و نیشانەی ناجێگیر",
+     "t": [
+      "چێن و ڕۆگۆف (2002) نیشانیاندا بۆ ئوسترالیا و نیوزیلاند، نرخی جیهانیی کاڵا هەناردەکراوەکان کاریگەرییەکی بەهێز و جێگیری لەسەر نرخی ڕاستەقینەی دراو هەیە. فێرارۆ، ڕۆگۆف و ڕۆسی (2015) پەیوەندییەکی زۆر کورتخایەنیان لە فرێکوێنسی ڕۆژانەدا لە نێوان گۆڕانی نرخی کاڵای سەرەکیی هەناردەکراو و نرخی دراودا دۆزییەوە؛ بەڵام توانای پێشبینیکردن بە گۆڕانکارییە پچڕپچڕەکان «زودگوزەر» بوو. واتە هەستیاریی هاوکات دەکرێت پێوانە بکرێت، بەڵام ئامرازێک نییە بۆ پێشبینیکردن.",
+      "نیشانەی پەیوەندییەکەش دیار نییە: ئامانۆ و ڤان نۆردن (1993) بۆ کەنەدا بۆیان دەرکەوت باشتربوونی 1 لەسەدی ئاڵوگۆڕی بازرگانیی وزە دەبێتە هۆی دابەزینی 0.233 لەسەدی نرخی ڕاستەقینەی دراو، کە پێچەوانەی دیدگای باوە؛ ئەکرەم (2004)یش بۆ نەرویج پەیوەندییەکی ناهێڵیی لە نێوان نەوت و نرخی دراودا دۆزییەوە.",
+      "بازاڕی گازیش یەکگرتوو نییە: سیلڤیۆرستۆڤ و هاوکارانی (2005) بۆیان دەرکەوت نرخەکانی ئەوروپا و ئەمریکای باکوور تەنها بە ڕێژەیەکی کەم بەیەکەوە بەستراونەتەوە، کەواتە TTF و هێنری هاب دەکرێت لێک جیا ببنەوە. ڕۆهاناو و هاوکارانی (2023) نیشانیاندا بەکاربردنی گازی ئەڵمانیا لە نیوەی دووەمی 2022 نزیکەی 23 لەسەد لە خوار هێڵی بنەمای ڕێکخراوەوە بوو و کشانی نرخی کورتخایەن نزیکەی −0.16 مەزەندە کرا؛ کاردانەوەی خواست توندیی شۆکەکە لەسەر هاوسەنگیی وزە کەمدەکاتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: جیاکردنەوەی هۆکاری وزە لە هۆکاری دۆلار",
+     "t": [
+      "قازانجی ڕۆژانەی EUR/USD هاوکات لەسەر قازانجی TTF، قازانجی پێوەری دۆلار و گۆڕانی جیاوازیی سوودی بانکی براورد بکە؛ کۆنیشاندەری TTF لە بوونی هۆکاری دۆلاردا واتادارە، نەک بە تەنیا.",
+      "کۆنیشاندەرەکە لە پەنجەرەی خولاوەدا (بۆ نموونە شەش مانگە) مەزەندە بکە؛ ئەدەبیاتی ئابووری نیشانی دەدات نیشانە و قەبارەی پەیوەندییەکە بە تێپەڕبوونی کات دەگۆڕێت.",
+      "ئاستی یەدەگی گازی ئەوروپا وەک گۆڕاوێکی مەرجدار زیاد بکە؛ کاتێک یەدەگ نزمە، هەستیاری بەرامبەر بە شۆکی نرخی گاز ئەگەری هەیە زیاتر بێت.",
+      "هەمیشە نرخی وزە بە یۆرۆش حیساب بکە؛ چونکە حیسابکردنەکە بە دۆلارە، لاوازبوونی یۆرۆ تێچووی وزە بۆ ئەوروپا دوو هێندە دەکات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ئایا دابەزینی گاز دەبوو یۆرۆ بەرز بکاتەوە؟",
+     "t": [
+      "هەنگاوی 1، لێکجیابوونەوەی دوو هاب: TTF بە 22.5 دۆلار و هێنری هاب بە 3.6 دۆلار، 18.9 دۆلار جیاوازییان هەیە و ڕێژەکەیان 6.25ە. گۆڕانکاریی هەفتانەی TTF −5.06 لەسەد و هێنری هاب −10 لەسەد بوو.",
+      "هەنگاوی 2، ئاستی ڕێژەیی TTF: بە گۆڕانکاریی دوازدە مانگەی +140.37 لەسەد، ئاستی ساڵێک لەمەوبەر نزیکەی 27.56 یۆرۆ بووە و نرخی ئێستا 20.77 لەسەدی تۆماری 319 یۆرۆیی ئابی 2022یە.",
+      "هەنگاوی 3، هەستیاریی گریمانەیی: ئەگەر کۆنیشاندەری مەزەندەکراوی EUR/USD بەرامبەر بە TTF یەکسان بێت بە −0.02 (گریمانەیی)، دابەزینی 25.84 لەسەدی TTF دەبوو نزیکەی 0.52 لەسەد یۆرۆ بەهێز بکات. گۆڕانکاریی ڕاستەقینە −2.28 لەسەد بوو؛ پاشماوەی −2.80 یەکەی سەدی پەیوەندی بە هۆکارەکانی دیکەوە هەیە، لەوانە گەشەی 2.18 لەسەدی پێوەری دۆلار لە مانگێکدا.",
+      "هەنگاوی 4، نەوت بە یۆرۆ: برێنت 93.9 دۆلار بە نرخی 1.069 یەکسانە بە 87.84 یۆرۆ. ئاستی ساڵێک لەمەوبەری برێنت نزیکەی 60.47 دۆلار و نرخی EUR/USD نزیکەی 1.1765 بووە؛ واتە 51.40 یۆرۆ. گەشەی نرخی نەوت بە یۆرۆ 70.89 لەسەد بووە، زیاتر لە 55.28 لەسەد بە دۆلار.",
+      "هەنگاوی 5، فشاری یەدەگ: دابەزینی یەدەگ لە 67.84 بۆ 64.49 لەسەد واتە 3.35 یەکەی سەدی لە هەفتەیەکدا؛ ئەمە هەمان گۆڕاوی مەرجدارە کە هەستیاریی یۆرۆ بەرامبەر بە شۆکەکانی داهاتووی گاز لە زستاندا بەرز دەکاتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "کۆنیشاندەری هەستیاری ناجێگیرە و لەو ماوانەی سیاسەتی دراویی یان ڕۆیشتنی دۆلار زاڵە، دەکرێت نزیکەی سفر یان تەنانەت پێچەوانەش ببێتەوە؛ نموونەی ئەم مانگە نیشانی دا دابەزینی گاز لەگەڵ دابەزینی یۆرۆ هاوکات بووە.",
+      "TTF بە یۆرۆ نرخ دادەنرێت؛ گۆڕینی بۆ دۆلار خۆی EUR/USD دەخاتە ناو حیسابەکەوە و ڕەنگە پەیوەندییەکی دەستکرد دروست بکات. ڕۆڵ-ئۆڤەری گرێبەستەکانی مانگی داهاتووش لە داتاکانی ڕۆژانەدا بازدان دروست دەکات، وەک ئەوەی لە 16ی کانوونی یەکەمدا ڕوویدا.",
+      "هیچ کام لە ژمارەکانی سەرەوە پێشبینیی ڕێڕەوی یۆرۆ یان گاز نین و تەنها چوارچێوەی پێوانەکردن نیشان دەدەن. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "نرخی TTF هەم بە یۆرۆ و هەم بە دۆلار تۆمار دەکەم و سەرچاوەی هەردووکیشیان دەزانم.",
+    "هەستیاریی EUR/USD بەرامبەر بە TTF لەگەڵ هۆکاری دۆلار و جیاوازیی سوودی بانکی مەزەندە دەکەم.",
+    "کۆنیشاندەرەکە لە پەنجەرەی خولاوەدا نوێ دەکەمەوە و گۆڕانی نیشانەکە دەپشکنم.",
+    "یەدەگی گازی ئەوروپا وەک گۆڕاوێکی مەرجدار بەدواداچوونی بۆ دەکەم.",
+    "تێچووی وزە بە یۆرۆ حیساب دەکەم بۆ ئەوەی کاریگەریی حیسابکردنی دۆلاری ببینرێت."
+   ],
+   "mistakes": [
+    "گریمانەی ئەوەی کە هەرزانبوونی گاز هەمیشە و دەستبەجێ یۆرۆ بەهێز دەکات.",
+    "بەکارهێنانی پەیوەندیی هاوکاتی ڕۆژانە وەک ئامرازێک بۆ پێشبینیکردن.",
+    "یەکزانینی TTF و هێنری هاب.",
+    "پشتگوێخستنی بازدانەکانی بەرهەمی ڕۆڵ-ئۆڤەری گرێبەستی مانگی نزیک."
+   ],
+   "terms": [
+    [
+     "TTF (Title Transfer Facility)",
+     "هابی خەیاڵیی گازی هۆڵەندا و نرخی سەرچاوەی گازی ئەوروپا، بە یۆرۆ بۆ هەر مێگاوات-کاتژمێرێک."
+    ],
+    [
+     "Terms of Trade",
+     "ڕێژەی نرخی هەناردە بۆ هاوردەی ئابوورییەک؛ لەگەڵ گرانبوونی وزە بۆ هاوردەکار خراپتر دەبێت."
+    ],
+    [
+     "Commodity Currency",
+     "دراوێک کە بەهای ڕاستەقینەکەی لەگەڵ نرخی کاڵای هەناردەکراوی سەرەکیی وڵاتەکەدا هاوڕێیە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2231,5 +2399,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:50+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:55+00:00"
+  }
  }
 }

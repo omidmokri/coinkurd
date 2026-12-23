@@ -422,6 +422,182 @@
      "اثر عدم توازن موقعیت هج‌کنندگان بر صرف ریسک و بازده قراردادهای آتی."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring the impact of ETF flows and derivative products on physical prices",
+   "dek": "A tutorial on quantifying the contribution of ETFs, futures positions, and warehouse inventories to gold and silver price formation, by standardizing December 2026 data step-by-step into tonnes and ounces.",
+   "sections": [
+    {
+     "h": "Context: Metal declines, silver outflows from warehouses, and record gold ETF holdings",
+     "t": [
+      "COMEX gold futures closed at $3607.3 on December 22, 2026; −3.5% in a week and −17.78% in a year. Silver closed at $40.977 with a weekly change of −4.57% and an annual change of −38.7%. On December 10, the day the market priced in the Federal Reserve's rate hike outlook, spot gold fell 3.9% and the SPDR Gold Shares (GLD) ETF fell 4.1%.",
+      "On the investment side, the World Gold Council reported that gold ETFs attracted 211 tonnes of inflows in the third quarter, with holdings reaching a record 4256 tonnes, while demand for bars and coins fell to 268 tonnes. In China, however, ETFs sold 8.5 tonnes in November, while physical withdrawals from the Shanghai Gold Exchange reached 144 tonnes.",
+      "In silver, 12.5 million ounces left COMEX warehouses in just one week, and registered inventory fell from 97.39 million ounces at the end of November to 71.42 million ounces on December 14. Simultaneously, money managers held a net short position of 4428 contracts in standard COMEX silver.",
+      "This three-layered picture (ETF, futures market, physical warehouse) poses the central question: how much of the price we see comes from financial instrument flows and how much from physical supply and demand?"
+     ]
+    },
+    {
+     "h": "Concept: Three transmission channels from financial instrument to metal",
+     "t": [
+      "The first channel, creation and redemption: In physically backed ETFs, capital inflows lead to the issuance of new units and the purchase of bullion, while capital outflows lead to the sale of bullion; thus, ETF flow is direct physical demand, albeit with a financial motive.",
+      "The second channel, the futures market: A large portion of price discovery occurs in futures contracts, and arbitrage between futures and spot prices anchors the physical price. The positions of speculators and hedgers affect the price through the risk premium and the \"short squeeze.\"",
+      "The third channel, warehouse inventory: The transfer of metal between registered and eligible categories, or its removal from the warehouse for delivery, changes the market's capacity to respond to sudden demand.",
+      "“In commodity markets, warehouse inventories play the role the order book plays in stocks: the spot price tells you what is happening today, and the warehouse tells you how much room is left for surprise.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Financialization of commodities and position pressure",
+     "t": [
+      "Tang and Xiong (2012) in the Financial Analysts Journal showed that as index investment in commodities grew rapidly from the early 2000s, the futures prices of non-energy commodities in the U.S. became increasingly correlated with oil.",
+      "An NBER report on the same research records an inflow of $200 billion into commodity futures indices from early 2000 to June 30, 2008, and shows that the increase in correlation with oil after 2004 was more pronounced in commodities within popular indices like S&P-GSCI and DJ-UBS, while price co-movement in China remained stable from 2006 to 2008; a natural comparison that separates the effect of index flow from fundamental effects.",
+      "Kang, Rouwenhorst, and Tang (2020) in the Journal of Finance showed that short-term position changes mainly stem from the liquidity demand of non-commercial traders, while long-term changes stem from the hedging demand of commercials, and these two affect expected future returns with opposite signs. De Roon, Nijman, and Veld (2000) showed in 20 futures markets that hedging pressure even has explanatory power for the returns of the underlying asset.",
+      "In the stock market, Ben-David et al. (2018) showed that ETF ownership increases volatility and enhances negative price autocorrelation; the ETF arbitrage mechanism in metals is similar, although directly generalizing those results to gold requires separate testing."
+     ]
+    },
+    {
+     "h": "Analytical framework: Paper vs. metal balance sheet",
+     "t": [
+      "Convert ETF flow into tonnes and compare it with total investment demand and bar and coin demand to determine the share of \"financial demand\" in physical demand.",
+      "Convert the net position of money managers in futures to ounces and tonnes using contract size so it is standardized with ETF holdings and warehouse inventory.",
+      "Monitor the ratio of delivery notices to registered inventory; an increase is a sign of physical pressure, not just paper pressure.",
+      "Separate regional behavioral differences; in the same month that Chinese ETFs were sellers, physical wholesale demand in China was strong.",
+      "Measure the difference between ETF returns and spot prices on volatile days to observe tracking costs and redemption pressure."
+     ]
+    },
+    {
+     "h": "Example using today's data: Standardizing ETFs, futures, and warehouses",
+     "t": [
+      "Step 1, ETF share of investment demand: The 211-tonne ETF inflow in the third quarter was 44.05% of the 479-tonne investment demand and equal to 4.96% of the total 4256-tonne holdings.",
+      "Step 2, dollar value of holdings: Using the standard conversion of 32150.7466 troy ounces per tonne and a price of $3607.3, the 4256-tonne holdings are worth approximately $493.6 billion. Every 1% exit from these holdings means a physical sale of about 42.56 tonnes.",
+      "Step 3, gold futures in tonnes: Money managers hold 132002 long contracts and 24373 short contracts; a net of 107629 contracts. With a standard size of 100 ounces per COMEX gold contract, this position is equivalent to 334.76 tonnes or 7.87% of ETF holdings.",
+      "Step 4, physical pressure in silver: Registered inventory decreased by 25.97 million ounces or 26.67%. 8428 delivery notices up to December 10 at 5000 ounces per contract equals 42.14 million ounces; equivalent to 59% of the December 14 registered inventory. The net short position of money managers (4428 contracts) is equivalent to 22.14 million ounces or 31% of that same inventory.",
+      "Step 5, regional contrast: The 8.5-tonne sale by Chinese ETFs in November was only 5.9% of the 144-tonne withdrawal from the Shanghai exchange. In this month, local paper flow was small compared to physical demand."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "A decrease in registered inventory is not always a physical exit; in the first week of December, about half of the silver decline looked like label reclassification between categories, and eligible inventory is now only slightly higher than the end-of-November level.",
+      "Numbers with different dates (third quarter, November, December week) cannot be carelessly aggregated; report each ratio with its recorded date. Contract size and the tonne conversion factor must also be explicitly written.",
+      "Correlation between flow and price is not causation; the Chinese experience from 2006 to 2008 showed that a comparison group is needed to isolate the flow effect. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have converted all flows and positions into a single unit (tonnes or ounces).",
+    "I have explicitly written the contract size and conversion factor.",
+    "I have recorded the date of each data point next to the calculated ratio.",
+    "I have separated warehouse label reclassification from the actual exit of metal.",
+    "I have analyzed regional flows (U.S., China) separately."
+   ],
+   "mistakes": [
+    "Equating ETF flow with total investment demand.",
+    "Comparing the number of contracts with tonnes without unit conversion.",
+    "Interpreting every decrease in registered inventory as a physical shortage.",
+    "Generalizing the result of one month or one market to a stable causal relationship."
+   ],
+   "terms": [
+    [
+     "Creation/Redemption",
+     "The mechanism of issuing and canceling ETF units which, in physically backed funds, leads to the purchase or sale of bullion."
+    ],
+    [
+     "Registered vs Eligible Inventory",
+     "Registered inventory is metal ready for futures contract delivery; eligible inventory is in an approved warehouse but not registered for delivery."
+    ],
+    [
+     "Hedging Pressure",
+     "The effect of hedger position imbalance on the risk premium and futures contract returns."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی کاریگەریی تەوژمی ETF و بەرهەمە داتاشراوەکان لەسەر نرخی فیزیکی",
+   "dek": "فێرکاریی چەندێتی‌کردنی پشکی ETFەکان، پێگەکانی داهاتوو و کۆگاکراوەکان لە دیاریکردنی نرخی زێڕ و زیودا، بە یەکخستنی یەکەی داتاکانی کانوونی یەکەمی 2026 بە تەن و ئۆنس بە شێوەی هەنگاو بە هەنگاو.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دابەزینی کانزاکان، دەرچوونی زیو لە کۆگاکان و تۆمارکردنی یەدەگی ETFی زێڕ",
+     "t": [
+      "زێڕی داهاتووی بۆرسەی کامێکس لە 22ی کانوونی یەکەمی 2026 لەسەر 3607.3 دۆلار داخرا؛ 3.5-% لە هەفتەیەکدا و 17.78-% لە ساڵێکدا. زیو لە 40.977 دۆلار بە 4.57-%ی هەفتانە و 38.7-%ی ساڵانە داخرا. لە 10ی کانوونی یەکەم، ئەو ڕۆژەی بازاڕ پێشبینیی بەرزکردنەوەی سوودی فیدراڵ ڕیزێڤی نرخاند، زێڕی نەقد 3.9% و سندووقی SPDR Gold Shares (GLD) 4.1% دابەزین.",
+      "لە لایەنی وەبەرهێنانەوە، ئەنجوومەنی جیهانیی زێڕ ڕایگەیاند ETFەکانی زێڕ لە چارەکی سێیەمدا 211 تەن هاتنی پارەیان هەبووە و یەدەگەکانیان گەیشتووەتە ڕیکۆردی 4256 تەن، لە کاتێکدا داواکاری بۆ شمش و سکە بۆ 268 تەن دابەزیوە. لە چین بەڵام ETFەکان لە تشرینی دووەمدا 8.5 تەن فرۆشتوویانە و هاوکات ڕاکێشانی فیزیکی لە بۆرسەی زێڕی شەنگەهای گەیشتووەتە 144 تەن.",
+      "لە زیودا، تەنیا لە هەفتەیەکدا 12.5 ملیۆن ئۆنس لە کۆگاکانی کامێکس دەرچووە و کۆگاکراوی تۆمارکراو (Registered) لە 97.39 ملیۆن ئۆنس لە کۆتایی تشرینی دووەم بۆ 71.42 ملیۆن ئۆنس لە 14ی کانوونی یەکەم دابەزیوە. هاوکات بەڕێوەبەرانی پارە لە زیوی ستانداردی کامێکس پێگەی فرۆشتنی پوختی 4428 گرێبەستیان هەبووە.",
+      "ئەم وێنە سێ چینە (ETF، بازاڕی داهاتوو، کۆگای فیزیکی) پرسیارە سەرەکییەکە دروست دەکات: ئەو نرخەی دەیبینین چەند لە تەوژمی ئامرازە داراییەکانەوە و چەند لە خستنەڕوو و داواکاریی فیزیکییەوە دێت؟"
+     ]
+    },
+    {
+     "h": "چەمک: سێ ڕێڕەوی گواستنەوە لە ئامرازی داراییەوە بۆ کانزا",
+     "t": [
+      "ڕێڕەوی یەکەم، دروستکردن و کڕینەوە: لە ETFی پشتگیری‌کراو بە فیزیکی، هاتنی پارە بۆ دەرکردنی یەکەی نوێ و کڕینی شمش دەبێتە هۆی و دەرچوونی پارەش بۆ فرۆشتنی شمش؛ کەواتە تەوژمی ETF ڕاستەوخۆ داواکاریی فیزیکییە، بەڵام بە هاندەری دارایی.",
+      "ڕێڕەوی دووەم، بازاڕی داهاتوو: بەشێکی گەورەی دۆزینەوەی نرخ لە گرێبەستەکانی داهاتوودا ئەنجام دەدرێت و ئاربیتراژی نێوان داهاتوو و نەقد، نرخی فیزیکی پێوە دەبەستێتەوە. پێگەی سپێکولاتۆرەکان و هێج‌کەرەکان لە ڕێگەی پاداشتی مەترسی و «فشاری داپۆشینی مەترسی» کاریگەری لەسەر نرخ دادەنێت.",
+      "ڕێڕەوی سێیەم، کۆگاکراوی کۆگا: گواستنەوەی کانزا لە نێوان پۆلە تۆمارکراوەکان و شیاوەکان، یان دەرچوونی لە کۆگا بۆ ڕادەستکردن، توانای وەڵامدانەوەی بازاڕ بۆ داواکاریی لەناکاو دەگۆڕێت.",
+      "«لە بازاڕی کاڵادا کۆگاکان هەمان ڕۆڵی دەفتەری داواکارییەکان دەگێڕن لە بازاڕی پشکدا؛ نرخی ساتی دەڵێت ئەمڕۆ چی ڕوو دەدات و کۆگا دەڵێت چەند جێگا بۆ ڕووداوی کتوپڕ ماوەتەوە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: دارایی‌بوونی کاڵاکان و فشاری پێگەکان",
+     "t": [
+      "تانگ و شیۆنگ (2012) لە Financial Analysts Journal نیشانیان دا هاوکات لەگەڵ گەشەی خێرای وەبەرهێنانی ئیندێکسی لە کاڵاکاندا لە سەرەتای دەیەی 2000، نرخی داهاتووی کاڵاکانی نائەنێرجی لە ئەمریکا بە شێوەیەکی پەرەسەندوو لەگەڵ نەوتدا هاوبەست بوو.",
+      "ڕاپۆرتی NBER لە هەمان توێژینەوە، هاتنی 200 ملیار دۆلار بۆ ئیندێکسەکانی داهاتووی کاڵا لە سەرەتای 2000 تا 30ی حوزەیرانی 2008 تۆمار دەکات و نیشانی دەدات بەرزبوونەوەی هاوبەستی لەگەڵ نەوت دوای 2004 لە کاڵاکانی ئیندێکسە پڕهۆگرەکانی S&P-GSCI و DJ-UBS توندتر بوو، لە کاتێکدا هاوڕەوتیی نرخەکان لە چین لە 2006 تا 2008 جێگیر مایەوە؛ بەراوردێکی سروشتی کە کاریگەریی تەوژمی ئیندێکسی لە کاریگەریی بنەڕەتی جیا دەکاتەوە.",
+      "کانگ، ڕۆنوێن‌هۆرست و تانگ (2020) لە Journal of Finance نیشانیان دا گۆڕانکارییە کورت‌خایەنەکانی پێگە بە پلەی یەکەم لە داواکاریی نەقدینەیی مامەڵەکارانی ناتجاری و گۆڕانکارییە درێژخایەنەکان لە داواکاریی داپۆشینی مەترسیی تجارییەکانەوە دێت و ئەم دووانە بە نیشانەی پێچەوانە کاریگەرییان لەسەر گەڕانەوەی چاوەڕوانکراوی داهاتوو هەیە. دێرۆن، نیجمەن و فێڵد (2000) لە 20 بازاڕی داهاتوودا نیشانیان دا فشاری داپۆشینی مەترسی تەنانەت بۆ گەڕانەوەی دارایی بنەڕەتیش هێزی ڕوونکردنەوەی هەیە.",
+      "لە بازاڕی پشکدا، بێن‌دەیڤید و هاوکاران (2018) نیشانیان دا خاوەندارێتیی ETF نۆسانی نرخ بەرز دەکاتەوە و خۆهاوبەستیی نەرێنیی نرخ زیاد دەکات؛ سازوکاری ئاربیتراژی ETF لە کانزاکانیشدا هاوشێوەیە، هەرچەندە گشتاندنی ڕاستەوخۆی ئەو ئەنجامانە بۆ زێڕ پێویستی بە تاقیکردنەوەی جیاواز هەیە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: باڵانسی کاغەز بەرامبەر کانزا",
+     "t": [
+      "تەوژمی ETF بکە بە تەن و لەگەڵ کۆی داواکاریی وەبەرهێنان و داواکاریی شمش و سکە بەراوردی بکە تا پشکی «داواکاریی دارایی» لە داواکاریی فیزیکی دیاری بکرێت.",
+      "پێگەی پوختی بەڕێوەبەرانی پارە لە داهاتوودا لەگەڵ قەبارەی گرێبەست بۆ ئۆنس و تەن بگۆڕە تا لەگەڵ یەدەگی ETF و کۆگاکراوی کۆگا یەکەیان یەک بێت.",
+      "ڕێژەی ڕاگەیاندنەکانی ڕادەستکردن بە کۆگاکراوی تۆمارکراو چاودێری بکە؛ بەرزبوونەوەی نیشانەی فشاری فیزیکییە، نەک تەنیا فشاری کاغەزی.",
+      "جیاوازیی ڕەفتاری ناوچەکان جیا بکەرەوە؛ هەمان مانگ کە ETFە چینییەکان فرۆشیار بوون، داواکاریی فرۆشتنی گەورەی فیزیکی لە چین بەهێز بوو.",
+      "جیاوازیی گەڕانەوەی ETF و نرخی نەقد لە ڕۆژە پڕنۆسانەکاندا بپێوە تا تێچووی بەدواداچوون و فشاری کڕینەوە ببینرێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: یەکخستنی یەکەی ETF، داهاتوو و کۆگا",
+     "t": [
+      "هەنگاوی 1، پشکی ETF لە داواکاریی وەبەرهێنان: هاتنی 211 تەن بۆ ETFەکان لە چارەکی سێیەمدا، 44.05%ی داواکاریی وەبەرهێنانی 479 تەن بوو و یەکسانە بە 4.96%ی کۆی یەدەگی 4256 تەن.",
+      "هەنگاوی 2، بەهای دۆلاریی یەدەگەکان: بە گۆڕینی ستانداردی 32150.7466 ئۆنسی ترۆوا لە هەر تەنێکدا و نرخی 3607.3 دۆلار، یەدەگی 4256 تەن نزیکەی 493.6 ملیار دۆلار دەکات. هەر 1% دەرچوون لەم یەدەگە واتە فرۆشتنی فیزیکیی نزیکەی 42.56 تەن.",
+      "هەنگاوی 3، داهاتووی زێڕ بە تەن: بەڕێوەبەرانی پارە 132002 گرێبەستی کڕین و 24373 گرێبەستی فرۆشتنیان هەیە؛ پوختی 107629 گرێبەست. بە قەبارەی ستانداردی 100 ئۆنس بۆ هەر گرێبەستێکی زێڕی کامێکس، ئەم پێگەیە یەکسانە بە 334.76 تەن یان 7.87%ی یەدەگی ETF.",
+      "هەنگاوی 4، فشاری فیزیکی لە زیودا: کۆگاکراوی تۆمارکراو 25.97 ملیۆن ئۆنس یان 26.67% کەمی کرد. 8428 ڕاگەیاندنی ڕادەستکردن تا 10ی کانوونی یەکەم بە 5000 ئۆنس لە هەر گرێبەستێکدا یەکسانە بە 42.14 ملیۆن ئۆنس؛ یەکسانە بە 59%ی کۆگاکراوی تۆمارکراوی 14ی کانوونی یەکەم. فرۆشتنی پوختی بەڕێوەبەرانی پارە (4428 گرێبەست) یەکسانە بە 22.14 ملیۆن ئۆنس یان 31%ی هەمان کۆگاکراو.",
+      "هەنگاوی 5، ڕووبەڕووبوونەوەی ناوچەیی: فرۆشتنی 8.5 تەن لە ETFە چینییەکان لە تشرینی دووەمدا تەنیا 5.9%ی ڕاکێشانی 144 تەن لە بۆرسەی شەنگەهای بوو. لەم مانگەدا تەوژمی کاغەزیی ناوخۆیی بەرامبەر داواکاریی فیزیکی بچووک بوو."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "کەمبوونەوەی کۆگاکراوی تۆمارکراو هەمیشە دەرچوونی فیزیکی نییە؛ لە هەفتەی یەکەمی کانوونی یەکەمدا نزیکەی نیوەی دابەزینی زیو بە گواستنەوەی لەچکە (تەگ) لە نێوان پۆلەکاندا دەچوو و کۆگاکراوی شیاو ئێستا تەنیا کەمێک لە ئاستی کۆتایی تشرینی دووەم بەرزترە.",
+      "ژمارەکان بە بەرواری جیاواز (چارەکی سێیەم، تشرینی دووەم، هەفتەی کانوونی یەکەم) ناکرێت بە بێ ئاگایی کۆ بکرێنەوە؛ هەر ڕێژەیەک بە بەرواری تۆمارکردنی ڕاپۆرت بکە. قەبارەی گرێبەست و کۆفیسیێنتی گۆڕینی تەنیش دەبێت بە ڕوونی بنووسرێن.",
+      "هاوکاتبوونی تەوژم و نرخ هۆکارێتی نییە؛ ئەزموونی چین لە 2006 تا 2008 نیشانی دا بۆ جیاکردنەوەی کاریگەریی تەوژم پێویست بە گرووپی بەراورد هەیە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "هەموو تەوژم و پێگەکانم کردووە بە یەک یەکە (تەن یان ئۆنس).",
+    "قەبارەی گرێبەست و کۆفیسیێنتی گۆڕینم بە ڕوونی نووسیوە.",
+    "بەرواری هەر داتایەکم لە تەنیشت ڕێژەی ژمێردراو تۆمار کردووە.",
+    "گواستنەوەی لەچکەی کۆگام لە دەرچوونی ڕاستەقینەی کانزا جیا کردووەتەوە.",
+    "تەوژمە ناوچەییەکان (ئەمریکا، چین)م بە جیا شیکار کردووە."
+   ],
+   "mistakes": [
+    "یەکخستنی تەوژمی ETF لەگەڵ کۆی داواکاریی وەبەرهێنان.",
+    "بەراوردکردنی ژمارەی گرێبەستەکان لەگەڵ تەن بە بێ گۆڕینی یەکە.",
+    "لێکدانەوەی هەر کەمبوونەوەیەکی کۆگاکراوی تۆمارکراو وەک کەمیی فیزیکی.",
+    "گشتاندنی ئەنجامی مانگێک یان بازاڕێک بۆ پەیوەندییەکی هۆکارێتیی جێگیر."
+   ],
+   "terms": [
+    [
+     "Creation/Redemption",
+     "سازوکاری دەرکردن و هەڵوەشاندنەوەی یەکەکانی ETF کە لە سندووقەکانی پشتگیری‌کراو بە فیزیکی دەبێتە هۆی کڕین یان فرۆشتنی شمش."
+    ],
+    [
+     "Registered vs Eligible Inventory",
+     "کۆگاکراوی تۆمارکراو ئەو کانزایەیە کە بۆ ڕادەستکردنی گرێبەستی داهاتوو ئامادەیە؛ کۆگاکراوی شیاو لە کۆگای پەسەندکراودایە بەڵام بۆ ڕادەستکردن تۆمار نەکراوە."
+    ],
+    [
+     "Hedging Pressure",
+     "کاریگەریی نەبوونی هاوسەنگیی پێگەی هێج‌کەرەکان لەسەر پاداشتی مەترسی و گەڕانەوەی گرێبەستەکانی داهاتوو."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1647,5 +1823,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:08:56+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:04+00:00"
+  }
  }
 }

@@ -351,6 +351,168 @@
      "گزارشی لحظه‌ای از دارایی‌های زنجیره‌ای یک صرافی در برابر موجودی کاربران."
     ]
    ]
+  },
+  "en": {
+   "title": "Customer Asset Segregation and Compensation Funds: SIPC and Similar Rules",
+   "dek": "Understand what customer asset segregation and the SIPC compensation fund cover and do not cover in the event of a broker's bankruptcy; using numerical scenarios and comparisons with cryptocurrency exchanges.",
+   "sections": [
+    {
+     "h": "Context: New Rules for Digital Asset Custody at Brokers",
+     "t": [
+      "In December 2026, the U.S. Securities and Exchange Commission (SEC) published a proposal for \"Customer Protection Requirements\" for brokers holding non-security crypto assets of customers; simultaneously, a rule was proposed at a U.S. derivatives exchange that customer USDC collateral must be segregated from the custodian's own assets and protected against their bankruptcy.",
+      "This discussion takes place at a time when Bitcoin is closed at 48033.77 in the site's data, having fallen 45.8% in one year, and the S&P 500 stands at 7349.16. In a bear market, the question \"Where is my asset and what happens if the broker goes bankrupt?\" becomes more serious."
+     ]
+    },
+    {
+     "h": "Concept: Customer Asset Segregation and Compensation Fund",
+     "t": [
+      "Customer Asset Segregation means that a broker keeps the customer's assets and cash separate from its own assets so that in the event of bankruptcy, these assets do not reach the company's creditors and are returned to the customer. In the U.S., securities registered in the customer's name are returned directly to them.",
+      "The compensation fund is the second layer. SIPC is a non-profit entity created under the Securities Investor Protection Act, and if a customer's assets held by a member broker are missing, it provides protection up to $500,000 for securities and cash, with a limit of $250,000 for cash.",
+      "SIPC does not compensate for losses resulting from market value declines and does not consider commodity futures as securities; because it only covers securities that the broker holds for the customer, assets such as most cryptocurrencies held on exchanges must be examined separately."
+     ]
+    },
+    {
+     "h": "Research Evidence: When an Intermediary Collapses",
+     "t": [
+      "Duffie (2010) shows that dealer banks in the crisis faced new forms of bank runs, and their failure mechanism, of which the bankruptcy of Bear Stearns and Lehman Brothers in 2008 is a prime example, differs from the traditional run on a commercial bank.",
+      "Aragon and Strahan (2012) found that funds for which Lehman was the prime broker faced funding liquidity drops after the September 15, 2008, bankruptcy, and the stocks they held experienced a greater decline in liquidity; an effect that continued until the beginning of 2009 and was not seen in the fall of Bear Stearns. This means that assets being trapped in the bankruptcy process is a real and measurable cost.",
+      "In the cryptocurrency market, an examination of 80 Bitcoin exchanges showed that 38 exchanges had closed, 25 exchanges suffered a security breach, 15 of which later closed, and a breach was associated with a 13-fold higher probability of closure in the same quarter."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Questions About the Legal Security of Assets",
+     "t": [
+      "Is your asset registered in your name and separate from the broker's assets, or is it merely a claim on their books?",
+      "Is the broker a member of a compensation scheme, and what are its limits for cash and securities?",
+      "Does the Proof of Reserves cover liabilities as well? Proof of Reserves is only a snapshot of on-chain assets and does not show fiat and off-chain assets.",
+      "In the event of bankruptcy, is your claim recorded in dollars as of the bankruptcy filing date, or is the asset itself returned?"
+     ]
+    },
+    {
+     "h": "Example Based on Today's Data: SIPC Limits in Three Hypothetical Scenarios",
+     "t": [
+      "Step 1, Average Account: A hypothetical account including $600,000 in stocks and $300,000 in cash. If, in a simplified manner, 20% of customer assets are missing, the deficit for this account is $180,000, which is less than the $500,000 limit; the cash portion of the deficit is $60,000, which is also less than the $250,000 cash limit.",
+      "Step 2, Large Account: A $1,500,000 hypothetical account with a hypothetical 50% deficit has a $750,000 shortfall; after the maximum $500,000 protection, $250,000 remains uncompensated, which is 16.67% of the total account.",
+      "Step 3, Crypto Exchange Without a Compensation Fund: In the FTX case, an $8 billion hole was discovered, and it is estimated that customers will receive between 118% and 142% of the value of their claim as of the bankruptcy filing date. For a hypothetical $10,000 claim, the receipt is between $11,800 and $14,200; however, because the claim is fixed in dollars, the customer does not share in subsequent changes in the asset's price.",
+      "Step 4, Exchange Risk Base Rate: In the research sample, the share of closed exchanges was 47.5%, and the share of closures following a breach was 60%."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "The scenarios above are simplified: in an actual liquidation, customer assets are first distributed proportionally, and the classification of each account and the duration of the process can change the outcome. Even with a full return of assets, having them trapped during the bankruptcy period carries a liquidity cost.",
+      "SIPC protection is against fraud or the loss of assets held by the broker, not against trading losses. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Verify the broker's membership in a compensation scheme from the official source of that scheme.",
+    "Compare the protection limits for cash and securities with your actual account balance.",
+    "Know which assets in your account are not considered securities.",
+    "On exchanges, read the Proof of Reserves along with the coverage of liabilities and its date.",
+    "Assess the concentration of assets with one intermediary against your capacity to tolerate them being trapped."
+   ],
+   "mistakes": [
+    "Assuming that SIPC compensates for losses resulting from price declines.",
+    "Equating a crypto exchange with an SIPC-member broker.",
+    "Relying on a snapshot Proof of Reserves as proof of solvency.",
+    "Holding cash in excess of the protection limit with a broker without being aware of it."
+   ],
+   "terms": [
+    [
+     "Customer Asset Segregation",
+     "Keeping customer assets separate from the intermediary's assets so that they are returned to the customer in bankruptcy."
+    ],
+    [
+     "SIPC",
+     "A U.S. non-profit entity that compensates for missing assets of customers of member brokers up to a specified limit."
+    ],
+    [
+     "Proof of Reserves",
+     "A snapshot report of an exchange's on-chain assets against user balances."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "جیاکردنەوەی سەروەت و سامانی کڕیار و سندووقەکانی قەرەبووکردنەوە: SIPC و ڕێساکانی هاوشێوە",
+   "dek": "تێبگە لەوەی کە جیاکردنەوەی سەروەت و سامانی کڕیار و سندووقی قەرەبووکردنەوەی SIPC لە کاتی ئیفلاسبوونی بریکاردا چی دادەپۆشن و چی نا؛ بە بەکارهێنانی سیناریۆی ژمارەیی و بەراوردکردن لەگەڵ بۆرسەکانی دراوی دیجیتاڵی.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ڕێساکانی نوێی پاراستنی سەروەت و سامانی دیجیتاڵی لای بریکارەکان",
+     "t": [
+      "لە کانوونی یەکەمی 2026، کۆمیسیۆنی ئاڵوگۆڕی ئەمریکا (SEC) پێشنیارێکی بۆ «پێداویستییەکانی پاراستنی کڕیار» لەو بریکارانەدا بڵاوکردەوە کە سەروەت و سامانی دراوی دیجیتاڵی نائەوراق بەهای کڕیارانیان لایە؛ هاوکات لە بۆرسەیەکی مشتەقی ئەمریکیدا ڕێسایەک خرایە ڕوو کە بارمتەی USDCی کڕیار دەبێت جیا لە سەروەت و سامانی خودی ئەمانەتدارییەکە بێت و لە بەرامبەر ئیفلاسبوونی ئەودا پارێزراو بێت.",
+      "ئەم باسە لە کاتێکدایە کە بیتکۆین لە داتای ماڵپەڕەکەدا لەسەر 48033.77 داخراوە و لە ساڵێکدا 45.8 لەسەد دابەزیوە، و S&P 500 لەسەر 7349.16 وەستاوە. لە بازاڕی دابەزیندا، پرسیاری «سەروەت و سامانەکەم لە کوێیە و ئەگەر بریکار ئیفلاس بێت چی ڕوودەدات» جیددیتر دەبێت."
+     ]
+    },
+    {
+     "h": "چەمک: جیاکردنەوەی سەروەت و سامانی کڕیار و سندووقی قەرەبووکردنەوە",
+     "t": [
+      "جیاکردنەوەی سەروەت و سامانی کڕیار (Customer Asset Segregation) واتە بریکار سەروەت و سامان و پارەی نەقدی کڕیار جیا لە سەروەت و سامانی خۆی ڕابگرێت تا لە کاتی ئیفلاسبووندا، ئەم سامانانە نەگاتە قەرزدارانی کۆمپانیاکە و بۆ کڕیار بگەڕێتەوە. لە ئەمریکا ئەو ئەوراق بەهایانەی بە ناوی کڕیار تۆمار کراون ڕاستەوخۆ بۆی دەگەڕێندرێنەوە.",
+      "سندووقی قەرەبووکردنەوە چینی دووەمە. SIPC دامەزراوەیەکی قازانج نەویستە کە لەسەر بنەمای یاسای پاراستنی وەبەرهێنەرانی ئەوراق بەها دامەزراوە و ئەگەر سەروەت و سامانی کڕیار لای بریکاری ئەندام ون بوو، تا سەقفی 500000 دۆلار بۆ ئەوراق بەها و نەقد، بە سەقفی 250000 دۆلار بۆ نەقد، پاڵپشتی دەکات.",
+      "SIPC زیانی ناشی لە دابەزینی بەهای بازاڕ قەرەبوو ناکاتەوە و گرێبەستەکانی داهاتووی کاڵا بە ئەوراق بەها نازانێت؛ چونکە تەنها ئەو ئەوراق بەهایانە دادەپۆشێت کە بریکار بۆ کڕیار ڕایان دەگرێت، سەروەت و سامانێک وەک زۆربەی دراوە دیجیتاڵییەکان کە لە بۆرسەکاندا ڕادەگیرێن دەبێت بە جیا لێکۆڵینەوەیان بۆ بکرێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: کاتێک ناوەندگیر دەکەوێت",
+     "t": [
+      "دافی (2010) نیشانی دەدات بانکە مامەڵەکارەکان لە قەیراندا ڕووبەڕووی شێوەی نوێی هێرشی بانکی بوونەوە و میکانیزمی شکستەکەیان، کە نموونەی دیارەکەی ئیفلاسبوونی بێر ستێرنز و لیمن برادەرز لە 2008 بوو، لەگەڵ هێرشی نەریتی بۆ سەر بانکی بازرگانی جیاوازە.",
+      "ئاراگۆن و ستراهان (2012) بۆیان دەرکەوت ئەو سندووقانەی لیمن بریکاری سەرەکییان بوو دوای ئیفلاسبوونی 15ی ئەیلوولی 2008 ڕووبەڕووی دابەزینی نەقدینەی دابینکردنی دارایی بوونەوە و پشکەکانی بەردەستیان دابەزینی زیاتریان لە نەقدینەبووندا هەبوو؛ کاریگەرییەک کە تا سەرەتای 2009 بەردەوام بوو و لە کەوتنی بێر ستێرنزدا نەبینرا. واتە گیربوونی سەروەت و سامان لە پرۆسەی ئیفلاسبووندا، تێچوویەکی ڕاستەقینە و پێوانەکراوە.",
+      "لە بازاڕی دراوی دیجیتاڵیدا، لێکۆڵینەوە لە 80 بۆرسەی بیتکۆین نیشانی دا 38 بۆرسە داخراون، 25 بۆرسە تووشی کێشەی ئەمنی بوون کە 15 حاڵەتیان دواتر داخرا و کێشەکە بە ئەگەری 13 هێندەی داخستن لە هەمان وەرزدا هاوڕێ بوو."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار پرسیار دەربارەی ئاسایشی یاسایی سەروەت و سامان",
+     "t": [
+      "ئایا سەروەت و سامانەکەت بە ناوی خۆت و جیا لە سەروەت و سامانی بریکار تۆمار کراوە، یان تەنها قەرزێکە لە تۆمارەکانیدا؟",
+      "ئایا بریکار ئەندامی پلانی قەرەبووکردنەوەیە و سەقفەکەی بۆ نەقد و ئەوراق بەها چەندە؟",
+      "ئایا بڕوانامەی یەدەگ (Proof of Reserves) قەرزەکانیش دادەپۆشێت؟ بڕوانامەی یەدەگ تەنها وێنەیەکی ساتەوەختی سەروەت و سامانە زنجیرەییەکانە و سەروەت و سامانی فیات و دەرەوەی زنجیرە نیشان نادات.",
+      "لە کاتی ئیفلاسبووندا، قەرزەکەت بە دۆلار و لە ڕێکەوتی داواکاری ئیفلاسبوون تۆمار دەکرێت یان خودی سەروەت و سامانەکە دەگەڕێندرێتەوە؟"
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: سەقفی SIPC لە سێ سیناریۆی گریمانەییدا",
+     "t": [
+      "هەنگاوی 1، هەژماری مامناوەند: هەژماری گریمانەیی بریتییە لە 600000 دۆلار پشک و 300000 دۆلار نەقد. ئەگەر بە شێوەیەکی سادەکراو 20 لەسەدی سەروەت و سامانی کڕیاران ون بووبێت، کورتهێنانی ئەم هەژمارە 180000 دۆلارە کە کەمترە لە سەقفی 500000 دۆلاری؛ پشکی نەقد لە کورتهێنانەکە 60000 دۆلارە و لە سەقفی 250000 دۆلاری نەقدیش کەمترە.",
+      "هەنگاوی 2، هەژماری گەورە: هەژماری گریمانەیی 1500000 دۆلاری بە کورتهێنانی گریمانەیی 50 لەسەد، 750000 دۆلار کورتهێنانی هەیە؛ دوای پاڵپشتی ئەوپەڕی 500000 دۆلاری، 250000 دۆلار قەرەبوو نەکراوە دەمێنێتەوە کە 16.67 لەسەدی کۆی هەژمارەکەیە.",
+      "هەنگاوی 3، بۆرسەی دراوی دیجیتاڵی بێ سندووقی قەرەبوو: لە دۆسیەی FTXدا کونێکی 8 ملیار دۆلاری دۆزرایەوە و مەزەندە کراوە کڕیاران لەنێوان 118 تا 142 لەسەدی بەهای قەرزەکەیان لە ڕێکەوتی داواکاری ئیفلاسبوون وەردەگرن. بۆ قەرزی گریمانەیی 10000 دۆلاری، وەرگیراوەکە لەنێوان 11800 و 14200 دۆلارە؛ بەڵام چونکە قەرزەکە بە دۆلار جێگیر کراوە، کڕیار لە گۆڕانکارییەکانی دواتری نرخی سەروەت و سامانەکە پشکی نییە.",
+      "هەنگاوی 4، ڕێژەی بنەڕەتی مەترسی بۆرسە: لە نموونەی توێژینەوەکەدا، پشکی بۆرسە داخراوەکان 47.5 لەسەد و پشکی داخستن دوای کێشەی ئەمنی 60 لەسەد بوو."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "سیناریۆکانی سەرەوە سادەکراون: لە پاکتاوکردنی ڕاستەقینەدا سەرەتا سەروەت و سامانی کڕیاران بە ڕێژە دابەش دەکرێت و پۆلێنکردنی هەر هەژمارێک و ماوەی پرۆسەکە دەتوانێت ئەنجامەکە بگۆڕێت. تەنانەت بە گەڕانەوەی تەواوی سەروەت و سامانەکەش، گیربوونی لە ماوەی ئیفلاسبووندا تێچووی نەقدینەی هەیە.",
+      "پاڵپشتی SIPC لە بەرامبەر ساختەکاری یان ونبوونی سەروەت و سامان لای بریکارە، نەک لە بەرامبەر زیانی مامەڵە. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئەندامێتی بریکار لە پلانی قەرەبووکردنەوە لە سەرچاوەی فەرمیی هەمان پلاندا بپشکنە.",
+    "سەقفی پاڵپشتی بۆ نەقد و ئەوراق بەها لەگەڵ باڵانسی ڕاستەقینەی هەژمارەکەت بەراورد بکە.",
+    "بزانە کام سەروەت و سامانەکانی هەژمارەکەت بە ئەوراق بەها هەژمار ناکرێن.",
+    "لە بۆرسەکاندا، بڕوانامەی یەدەگ لەگەڵ داپۆشینی قەرزەکان و ڕێکەوتەکەی بخوێنەرەوە.",
+    "تەرکیزکردنی سەروەت و سامان لای یەک ناوەندگیر بە توانای بەرگەگرتنی گیربوونی بپێوە."
+   ],
+   "mistakes": [
+    "خەیاڵکردنی ئەوەی SIPC زیانی ناشی لە دابەزینی نرخ قەرەبوو دەکاتەوە.",
+    "بە یەک زانینی بۆرسەی دراوی دیجیتاڵی لەگەڵ بریکاری ئەندامی SIPC.",
+    "پشت بەستن بە بڕوانامەی یەدەگی ساتەوەختی وەک سەلماندنی توانای پێدان.",
+    "ڕاگرتنی نەقد زیاتر لە سەقفی پاڵپشتی لای بریکارێک بەبێ ئاگاداری لێی."
+   ],
+   "terms": [
+    [
+     "Customer Asset Segregation",
+     "ڕاگرتنی سەروەت و سامانی کڕیار جیا لە سەروەت و سامانی ناوەندگیر تا لە ئیفلاسبووندا بۆ کڕیار بگەڕێتەوە."
+    ],
+    [
+     "SIPC",
+     "دامەزراوەیەکی قازانج نەویستی ئەمریکی کە سەروەت و سامانی ونبووی کڕیارانی بریکارە ئەندامەکان تا سەقفێکی دیاریکراو قەرەبوو دەکاتەوە."
+    ],
+    [
+     "Proof of Reserves",
+     "ڕاپۆرتێکی ساتەوەختی سەروەت و سامانە زنجیرەییەکانی بۆرسەیەک لە بەرامبەر باڵانسی بەکارهێنەران."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1524,5 +1686,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:07:51+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:07:55+00:00"
+  }
  }
 }

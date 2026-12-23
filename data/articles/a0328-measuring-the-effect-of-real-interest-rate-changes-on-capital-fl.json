@@ -392,6 +392,176 @@
      "مسیری که سیاست پولی از راه تغییر اهرم واسطه‌ها و ریسک‌گریزی بر قیمت دارایی‌ها اثر می‌گذارد."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring the impact of real interest rate changes on capital flows to risky assets",
+   "dek": "An educational guide on quantifying the impact of real interest rates on market risk appetite: learn to track the footprint of rising real rates on money flows into risky assets using four transparent metrics: the earnings yield spread, fund flow composition, margin account leverage, and the behavior of non-cash-flow assets.",
+   "sections": [
+    {
+     "h": "Context: A 2.84% real yield and a market that is still buying stocks",
+     "t": [
+      "On December 18, 2026, the real yield on 10-year US Treasury Inflation-Protected Securities (TIPS) reached 2.84%; this same metric was 1.93% on December 31, 2025. A few days earlier, on December 9, the Federal Reserve raised the federal funds rate by 25 bp to a range of 4.00% to 4.25%, and the median member projection shifted from 4.125% to 4.625%.",
+      "However, the S&P 500 index closed at 7349.16 on December 21, with a one-year return of 8.48%, while the one-year return for Bitcoin was −45.8% in the same period. The 10-year nominal yield was also recorded at 5.02% on that same day. This divergence forms the central question of this article: which risky assets does a rise in real rates drain money from, and which does it leave almost untouched?"
+     ]
+    },
+    {
+     "h": "Concept: The real rate is both a discount rate and the price of leverage",
+     "t": [
+      "The real interest rate is the nominal yield minus expected inflation, and the TIPS yield is considered its market reading. This rate affects risky assets through two channels. The first is the discount channel: the higher the real rate, the lower the present value of distant cash flows, and assets whose value is tied more to the distant future suffer more. The second is the risk-taking channel: monetary tightening increases risk aversion and reduces the leverage of financial intermediaries.",
+      "The pivotal metric of this article is the \"earnings yield spread relative to the real rate\": the inverse of the Shiller Cyclically Adjusted Price-to-Earnings (CAPE) ratio minus the 10-year real yield. The CAPE earnings yield is constructed based on the 10-year average real earnings and is therefore of the same nature as the TIPS real yield; the difference between the two shows what compensation an equity investor receives for accepting risk, beyond the nearly risk-free real asset.",
+      "Separate flow from price: Fund flow is the amount of money that has moved, and price is the result of this flow colliding with the risk appetite of sellers; the effect of the real rate is sometimes seen in the flow composition before it appears in the price."
+     ]
+    },
+    {
+     "h": "Empirical research: Monetary policy, risk aversion, and the global financial cycle",
+     "t": [
+      "Bekaert, Hoerova, and Lo Duca (2013) showed that the VIX index moves in tandem with the stance of monetary policy. They decomposed the VIX into two components, risk aversion and uncertainty, and found that expansionary monetary policy reduces both, but its effect on risk aversion is stronger; the result held firm within a structural vector autoregression framework and with high-frequency data.",
+      "Bruno and Shin (2015) considered the adjustment of bank leverage as the \"pivot\" of the monetary transmission mechanism through the risk-taking channel and showed that a US monetary policy tightening shock reduces cross-border bank capital flows, and this reduction is accompanied by a strengthening of the dollar. Miranda-Agrippino and Rey (2020) also showed that US monetary tightening leads to a reduction in the leverage of global financial intermediaries, and even countries with floating exchange rates are not immune to this spillover.",
+      "Complementary evidence comes from a non-yield-bearing asset: Erb and Harvey (2013), using monthly data from the inception of TIPS trading in 1997, reported a correlation of -0.82 between the 10-year TIPS real yield and the real price of gold, but in a longer UK sample, this correlation reached -0.31 and explained only 9% of the changes in the real price of gold. The methodological lesson is clear: sensitivity to the real rate is not stable across samples."
+     ]
+    },
+    {
+     "h": "Analytical framework: A four-metric dashboard for flows into risky assets",
+     "t": [
+      "Valuation metric: Subtract the 10-year real yield from the CAPE earnings yield. A negative value means stock prices are relying on earnings growth expectations rather than risk compensation.",
+      "Flow composition metric: Compare equity fund flows with the previous year and compare large-cap flows with small-cap flows; risk appetite may not be eliminated, but rather concentrated in larger assets.",
+      "Leverage metric: Track the change in margin account debt reported by FINRA from the peak; the risk-taking channel appears in leverage before anything else.",
+      "Margin metric: Compare Bitcoin fund flows and the returns of non-cash-flow assets with stock indices; these assets have the highest sensitivity in the discount channel.",
+      "None of these four metrics alone establishes a causal relationship; they show coincidence and must be read alongside identified monetary policy shocks."
+     ]
+    },
+    {
+     "h": "Example using today's data: Calculating the four metrics with December 2026 figures",
+     "t": [
+      "Step 1, decomposing the nominal rate: The 10-year real yield has risen from 1.93% to 2.84%, meaning a 0.91 percentage point increase in less than a year. With a nominal yield of 4.98% on December 18, the breakeven inflation rate is 2.14%; thus, the main pressure has come from the real component, not from inflation expectations.",
+      "Step 2, earnings yield spread: With a CAPE of about 38.3, the earnings yield is 2.61%, which is lower than the 2.84% real yield, and its spread becomes -0.23 percentage points. At the historical average of CAPE, which is 17.8, the earnings yield was 5.62%. For this spread to just reach zero, with constant earnings, the CAPE would need to be 35.21, which is 8.07% lower than the current level; this figure is not a forecast, but shows the magnitude of valuation sensitivity to the real rate.",
+      "Step 3, flow composition: Equity funds attracted about $1.3 trillion, or $1300 billion, in 2026, compared to $921.4 billion in 2025; a growth of 41.09%. But for every $1 of inflow into small-cap stocks, $41 went to large-cap stocks. The higher real rate has not stopped the flow, but has tilted it toward larger companies.",
+      "Step 4, leverage and margin: Margin debt has fallen from a peak of $1.50 trillion to $1.36 trillion, a 9.33% decrease. Bitcoin funds had about $7.78 billion, or $7780 million, in outflows over six weeks; at the inflow rate of the last week, which is $570.9 million, it will take about 13.63 weeks to recover this outflow. The gap between the one-year return of the S&P 500 and Bitcoin is 54.28 percentage points.",
+      "Summary of steps: The 0.91 percentage point increase in the real rate to date is seen most of all at the market margin, i.e., leverage and non-cash-flow assets, and has tolerated the core of the large-cap stock market by compressing the earnings yield spread to -0.23; a pattern consistent with the prediction of the risk-taking channel."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The TIPS yield is not a pure reading of the real rate; research estimates a separate liquidity premium for these securities, and in periods of stress, this premium can make the change in the real rate appear larger or smaller than it actually is.",
+      "Do not assume historical coefficients are a fixed law: The correlation between gold and the real rate changed from -0.82 in the US sample to -0.31 in the long-term UK sample; the sensitivity of flows to the real rate can also change with the monetary regime.",
+      "“The end of cheap money is the moment the house lights come on; no one has changed seats, but now the cost of every choice is visible.” — Omid Dabbaghchi Mokri",
+      "The CAPE metric is not designed for timing entry and exit and can remain at a high level for years; use this dashboard to understand the transmission mechanism of the real rate, not for price forecasting. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Decompose the change in nominal yield into the real component (TIPS) and the breakeven inflation rate.",
+    "Update the CAPE earnings yield spread relative to the 10-year real yield every month.",
+    "Break down fund flows by company size and asset type, not just the total sum.",
+    "Measure the change in margin debt from the cycle peak, not just month-to-month.",
+    "Monitor non-cash-flow assets separately; they are the first place where real rate pressure appears."
+   ],
+   "mistakes": [
+    "Equating nominal and real yields and attributing every yield jump to monetary policy.",
+    "Interpreting money inflows into equity funds as the absence of a real rate effect, ignoring flow composition.",
+    "Using a negative earnings yield spread as a market timing signal.",
+    "Generalizing the correlation of a short period to all monetary regimes."
+   ],
+   "terms": [
+    [
+     "Real Interest Rate (نرخ بهرهٔ واقعی)",
+     "Nominal yield minus expected inflation; the TIPS yield is its market reading."
+    ],
+    [
+     "Excess CAPE Yield (صرف بازده سود CAPE)",
+     "The inverse of the CAPE ratio minus the 10-year real yield; the compensation that stocks provide beyond the nearly risk-free real asset."
+    ],
+    [
+     "Risk-taking Channel (کانال ریسک‌پذیری)",
+     "The path through which monetary policy affects asset prices by changing intermediary leverage and risk aversion."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەی کاریگەریی گۆڕانکارییەکانی ڕێژەی سوودی ڕاستەقینە لەسەر ڕۆیشتنی سەرمایە بۆ دارایییە مەترسیدارەکان",
+   "dek": "فێرکاریی پێوانەکردنی کاریگەریی ڕێژەی سوودی ڕاستەقینە لەسەر مەترسی‌پەژراندنی بازاڕ: فێربن چۆن بە چوار پێوەر، واتە قازانجی پشکەکان، تێکەڵەی ڕۆیشتنی سندووقەکان، قەرزاریی ئەژمێرەکانی مارجین و ڕەفتاری دارایییە بێ‌تەوژمەکان، شوێنپێی بەرزبوونەوەی ڕێژەی ڕاستەقینە لە ڕۆیشتنی پارە بۆ دارایییە مەترسیدارەکان هەڵبگرن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: قازانجی ڕاستەقینەی 2.84 لەسەد و بازاڕێک کە هێشتا پشک دەکڕێت",
+     "t": [
+      "لە 18ی کانوونی یەکەمی 2026 قازانجی ڕاستەقینەی قەواڵە دارایییەکانی 10 ساڵەی خەزێنەی ئەمریکا (TIPS) گەیشتە 2.84 لەسەد؛ هەمان پێوەر لە 31ی کانوونی یەکەمی 2025 بەرامبەر 1.93 لەسەد بوو. چەند ڕۆژێک پێشتر، لە 9ی کانوونی یەکەم، فیدراڵ ڕیزێڤ ڕێژەی سوودی فیدراڵی 25 خاڵی بنچینەیی بەرز کردەوە و گەیاندیە بازنەی 4.00 تا 4.25 لەسەد و ناوەندی پێشبینیی ئەندامان لە 4.125 بۆ 4.625 لەسەد گۆڕا.",
+      "لەگەڵ ئەوەشدا شاخصی S&P 500 لە 21ی کانوونی یەکەم لە 7349.16 خاڵ داخرا و قازانجی یەک‌ساڵەی 8.48 لەسەد بوو، لە کاتێکدا قازانجی یەک‌ساڵەی بیت‌کۆین لە هەمان ماوەدا −45.8 لەسەد بووە. قازانجی ناوی 10 ساڵەش لە هەمان ڕۆژدا 5.02 لەسەد تۆمار کرا. ئەم جیاوازییە پرسیاری سەرەکیی وتارەکە دروست دەکات: بەرزبوونەوەی ڕێژەی ڕاستەقینە پارە لە کام دارایییە مەترسیدارەکان دەکێشێتە دەرەوە و کامیان بە نزیکەیی بێ‌کاریگەر دەهێڵێتەوە؟"
+     ]
+    },
+    {
+     "h": "چەمک: ڕێژەی ڕاستەقینە هەم ڕێژەی داکۆکردنە و هەم نرخی قەرزاری",
+     "t": [
+      "ڕێژەی سوودی ڕاستەقینە (Real Interest Rate) قازانجی ناوی کەمکردنەوەی هەڵاوسانی پێشبینیکراوە و قازانجی TIPS خوێندنەوەی بازاڕیی ئەوە. ئەم ڕێژەیە لە دوو ڕێگاوە کاریگەری لەسەر دارایییە مەترسیدارەکان دادەنێت. ڕێگای یەکەم، ڕێگای داکۆکردنە: هەرچەند ڕێژەی ڕاستەقینە بەرزتر بێت، بەهای ئێستای تەوژمە دارایییەکانی داهاتوو کەمتر دەبێتەوە و ئەو دارایییانەی کە بەهایان زیاتر بە داهاتوویەکی دوورەوە بەستراوەتەوە، زیاتر زیانیان پێ دەگات. ڕێگای دووەم، ڕێگای مەترسی‌پەژراندن (Risk-taking Channel)ە: توندکردنەوەی سیاسەتی دراویی مەترسی‌نەویستی بەرز دەکاتەوە و قەرزاریی نێوەندگیرە دارایییەکان کەم دەکاتەوە.",
+      "پێوەری سەرەکیی ئەم وتارە «قازانجی پشکەکان بەراورد بە ڕێژەی ڕاستەقینە»یە: پێچەوانەی ڕێژەی نرخ بە قازانجی شیلەر (CAPE) کەمکردنەوەی قازانجی ڕاستەقینەی 10 ساڵە. قازانجی CAPE لەسەر بنەمای قازانجی ڕاستەقینەی مامناوەندی 10 ساڵ دروست دەبێت و بۆیە لەگەڵ قازانجی ڕاستەقینەی TIPS هاوجنسە؛ جیاوازیی ئەم دووانە نیشان دەدات وەبەرهێنەری پشک لە بەرامبەر قبوڵکردنی مەترسی، زیاتر لە دارایییەکی نزیک بە بێ‌مەترسیی ڕاستەقینە، چ قەرەبوویەک وەردەگرێت.",
+      "ڕۆیشتن و نرخ لە یەکتر جیا بکەنەوە: ڕۆیشتنی سندووقەکان بڕی ئەو پارەیەیە کە گواستراوەتەوە و نرخ ئەنجامی بەرکەوتنی ئەم ڕۆیشتنە لەگەڵ مەترسی‌پەژراندنی فرۆشیارانە؛ کاریگەریی ڕێژەی ڕاستەقینە هەندێک جار پێش نرخ لە تێکەڵەی ڕۆیشتنەکەدا دەردەکەوێت."
+     ]
+    },
+    {
+     "h": "توێژینەوە ئەزموونییەکان: سیاسەتی دراویی، مەترسی‌نەویستی و سووڕی داراییی جیهانی",
+     "t": [
+      "بەکارت، هۆرووا و لو دۆکا (2013) نیشانیان دا کە شاخصی VIX لەگەڵ هەڵوێستی سیاسەتی دراویی هاوڕێیە. ئەوان VIX-یان بۆ دوو بەشی مەترسی‌نەویستی و نادیاری دابەش کرد و بۆیان دەرکەوت سیاسەتی دراویی فراوانخوازانە هەردووکیان کەم دەکاتەوە، بەڵام کاریگەرییەکەی لەسەر مەترسی‌نەویستی بەهێزترە؛ ئەنجامەکە لە چوارچێوەی خۆڕێکخەریی ڤێکتۆریی پێکهاتەیی و بە داتای خێراش هەر بەردەوام بوو.",
+      "برۆنۆ و شین (2015) ڕێکخستنی قەرزاریی بانکەکانیان وەک «تەوەر»ی میکانیزمی گواستنەوەی دراویی لە ڕێگای مەترسی‌پەژراندن زانی و نیشانیان دا کە شۆکی توندکردنەوەی سیاسەتی دراویی ئەمریکا ڕۆیشتنی سەرمایەی بانکیی سنووربەزێن کەم دەکاتەوە و ئەم کەمبوونەوەیە لەگەڵ بەهێزبوونی دۆلار هاوڕێیە. میراندا-ئاگرێپینۆ و ڕەی (2020)یش نیشانیان دا توندکردنەوەی دراویی ئەمریکا دەبێتە هۆی کەمبوونەوەی قەرزاریی نێوەندگیرە دارایییە جیهانییەکان و تەنانەت وڵاتانی خاوەن ڕێژەی دراوی مەلەوکەر لەم لافاوە پارێزراو نین.",
+      "شایەتیی تەواوکەر لە داراییی بێ‌قازانجی پارەییەوە دێت: ئێرb و هارڤی (2013) بە داتای مانگانە لە سەرەتای مامەڵەکانی TIPS لە 1997 پەیوەندیی قازانجی ڕاستەقینەی 10 ساڵەی TIPS و نرخی ڕاستەقینەی زێڕیان بە نێگەتیڤ 0.82 ڕاگەیاند، بەڵام لە نموونەی درێژتری بەریتانیا ئەم پەیوەندییە گەیشتە نێگەتیڤ 0.31 و تەنیا 9 لەسەدی گۆڕانکارییەکانی نرخی ڕاستەقینەی زێڕی ڕوون کردەوە. وانەی ڕێکارناسی ڕوونە: هەستیاری بە ڕێژەی ڕاستەقینە لە نێوان نموونەکاندا جێگیر نییە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: داشبۆردی چوارپێوەرەیی ڕۆیشتن بۆ دارایییە مەترسیدارەکان",
+     "t": [
+      "پێوەری بەهاپێدان: قازانجی CAPE کەمکردنەوەی قازانجی ڕاستەقینەی 10 ساڵە بکەن. بڕی نێگەتیڤ واتە نرخی پشکەکان زیاتر لە قەرەبووی مەترسی، پشت بە چاوەڕوانیی گەشەی قازانج بەستووە.",
+      "پێوەری تێکەڵەی ڕۆیشتن: ڕۆیشتنی سندووقەکانی پشک لەگەڵ ساڵی پێشوو و ڕۆیشتنی پشکە گەورەکان لەگەڵ پشکە بچووکەکان بەراورد بکەن؛ مەترسی‌پەژراندن ڕەنگە نەمێنێت، بەڵکو لە دارایییە گەورەترەکاندا چڕ ببێتەوە.",
+      "پێوەری قەرزاری: گۆڕانکاریی قەرزی ئەژمێرەکانی مارجین کە لەلایەن FINRA ڕاگەیەندراوە لە لووتکەوە بەدواداچوون بکەن؛ ڕێگای مەترسی‌پەژراندن پێش هەموو شتێک لە قەرزارییدا دەردەکەوێت.",
+      "پێوەری پەراوێز: ڕۆیشتنی سندووقەکانی بیت‌کۆین و قازانجی دارایییە بێ‌تەوژمەکان لەگەڵ شاخصی پشکەکان بەراورد بکەن؛ ئەم دارایییانە لە ڕێگای داکۆکردندا زۆرترین هەستیارییان هەیە.",
+      "هیچ کام لەم چوار پێوەرە بە تەنیا پەیوەندیی هۆکاری دروست ناکات؛ ئەوان هاوکاتی نیشان دەدەن و دەبێت لە تەنیشت شۆکە ناسراوەکانی سیاسەتی دراوییەوە بخوێنرێنەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ژماردنی چوار پێوەرەکە بە ژمارەکانی کانوونی یەکەمی 2026",
+     "t": [
+      "هەنگاوی 1، جیاکردنەوەی ڕێژەی ناوی: قازانجی ڕاستەقینەی 10 ساڵە لە 1.93 بۆ 2.84 لەسەد گەیشتووە، واتە 0.91 خاڵی لەسەدی بەرزبوونەوە لە کەمتر لە ساڵێکدا. بە قازانجی ناوی 4.98 لەسەد لە 18ی کانوونی یەکەم، ڕێژەی سەربەسەری هەڵاوسان 2.14 لەسەد بوو؛ کەواتە پەستانی سەرەکی لە بەشە ڕاستەقینەکەوە هاتووە، نەک لە چاوەڕوانیی هەڵاوسان.",
+      "هەنگاوی 2، قازانجی پشکەکان: بە CAPE نزیکەی 38.3، قازانجی پشکەکان 2.61 لەسەد بوو کە لە قازانجی ڕاستەقینەی 2.84 لەسەد کەمترە و قەرەبووەکەی نێگەتیڤ 0.23 خاڵی لەسەد دەبێت. لە مامناوەندی مێژوویی CAPE واتە 17.8، قازانجی پشکەکان 5.62 لەسەد بووە. بۆ ئەوەی ئەم قەرەبووە تەنیا بگاتە سفر، بە قازانجی جێگیر، CAPE دەبێت 35.21 بێت کە 8.07 لەسەد لە ئاستی ئێستا نزمترە؛ ئەم ژمارەیە پێشبینی نییە، بەڵکو ئەندازەی هەستیاریی بەهاپێدان بە ڕێژەی ڕاستەقینە نیشان دەدات.",
+      "هەنگاوی 3، تێکەڵەی ڕۆیشتن: سندووقەکانی پشک لە 2026 نزیکەی 1.3 تریلیۆن دۆلار، واتە 1300 ملیار دۆلار، ڕایان کێشا بەرامبەر 921.4 ملیار دۆلار لە 2025؛ گەشەی 41.09 لەسەد. بەڵام بەرامبەر هەر 1 دۆلار هاتنەژوورەوە بۆ پشکە بچووکەکان، 41 دۆلار بۆ پشکە گەورەکان چووە. ڕێژەی ڕاستەقینەی بەرزتر ڕۆیشتنەکەی نەوەستاندووە، بەڵکو ئاراستەکەی بەرەو کۆمپانیا گەورەترەکان چەماندووەتەوە.",
+      "هەنگاوی 4، قەرزاری و پەراوێز: قەرزی مارجین لە لووتکەی 1.50 بۆ 1.36 تریلیۆن دۆلار گەیشتووە، واتە 9.33 لەسەد کەمبوونەوە. سندووقەکانی بیت‌کۆین لە شەش هەفتەدا نزیکەی 7.78 ملیار دۆلار، واتە 7780 ملیۆن دۆلار، دەرچوونیان هەبوو؛ بە ئاوازی هاتنەژوورەوەی هەفتەی ڕابردوو، واتە 570.9 ملیۆن دۆلار، قەرەبووکردنەوەی ئەم دەرچوونە نزیکەی 13.63 هەفتەی پێ دەچێت. مەودای قازانجی یەک‌ساڵەی S&P 500 و بیت‌کۆین 54.28 خاڵی لەسەد بوو.",
+      "کۆتاییهێنان بە هەنگاوەکان: بەرزبوونەوەی 0.91 خاڵی ڕێژەی ڕاستەقینە تا ئەمڕۆ زیاتر لە هەموو شتێک لە پەراوێزی بازاڕدا، واتە قەرزاری و دارایییە بێ‌تەوژمەکان، دەبینرێت و ناوکی بازاڕی پشکی گەورەی بە پەستاندنی قازانجی پشکەکان تا نێگەتیڤ 0.23 تاقەت هێناوە؛ شێوازێک کە لەگەڵ پێشبینیی ڕێگای مەترسی‌پەژراندن گونجاوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بن",
+     "t": [
+      "قازانجی TIPS خوێندنەوەی پوختی ڕێژەی ڕاستەقینە نییە؛ توێژینەوەکان بۆ ئەم قەواڵانە قەرەبووی نەختینەیی جیاواز مەزەندە دەکەن و لە سەردەمانی تەنگژەدا، ئەم قەرەبووە دەتوانێت گۆڕانکاریی ڕێژەی ڕاستەقینە گەورەتر یان بچووکتر لە ڕاستی نیشان بدات.",
+      "هاوکۆلکە مێژووییەکان وەک یاسای جێگیر مەزانن: پەیوەندیی زێڕ و ڕێژەی ڕاستەقینە لە نێگەتیڤ 0.82 لە نموونەی ئەمریکا بۆ نێگەتیڤ 0.31 لە نموونەی درێژخایەنی بەریتانیا گۆڕا؛ هەستیاریی ڕۆیشتنەکان بە ڕێژەی ڕاستەقینەش دەتوانێت لەگەڵ ڕژێمی دراویی بگۆڕێت.",
+      "«کۆتاییی سەردەمی پارەی هەرزان واتە داگیرسانی گڵۆپەکانی هۆڵەکە؛ کەس جێی خۆی نەگۆڕیوە، بەڵام ئێستا تێچووی هەر هەڵبژاردنێک دیارە.» — ئومێد دەباغچی مکری",
+      "پێوەری CAPE بۆ کات‌دانانی هاتنەژوورەوە و دەرچوون دیزاین نەکراوە و دەتوانێت ساڵانێک لە ئاستی بەرزدا بمێنێتەوە؛ لەم داشبۆردە بۆ تێگەیشتن لە میکانیزمی گواستنەوەی ڕێژەی ڕاستەقینە کەڵک وەربگرن، نەک بۆ پێشبینیی نرخ. ئەم بابەتە فێرکارییە، ڕێنوێنیی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "گۆڕانکاریی قازانجی ناوی بۆ بەشە ڕاستەقینەکە (TIPS) و ڕێژەی سەربەسەری هەڵاوسان جیا بکەنەوە.",
+    "قازانجی پشکەکانی CAPE بەراورد بە قازانجی ڕاستەقینەی 10 ساڵە هەر مانگێک نوێ بکەنەوە.",
+    "ڕۆیشتنی سندووقەکان بەپێی قەبارەی کۆمپانیا و جۆری دارایی جیا بکەنەوە، نەک تەنیا کۆی گشتی.",
+    "گۆڕانکاریی قەرزی مارجین لە لووتکەی سووڕەکە بپێون، نەک تەنیا مانگ بە مانگ.",
+    "دارایییە بێ‌تەوژمەکان بە جیا چاودێری بکەن؛ ئەوان یەکەم شوێنی دەرکەوتنی پەستانی ڕێژەی ڕاستەقینەن."
+   ],
+   "mistakes": [
+    "یەکخستنی قازانجی ناوی و ڕاستەقینە و پاڵدانی هەر بازدانێکی قازانج بۆ سیاسەتی دراویی.",
+    "لێکدانەوەی هاتنی پارە بۆ سندووقەکانی پشک وەک نەبوونی کاریگەریی ڕێژەی ڕاستەقینە، بە بێ‌سەرنجدان بە تێکەڵەی ڕۆیشتنەکە.",
+    "کەڵک وەرگرتن لە قازانجی پشکەکانی نێگەتیڤ وەک ئاماژەی کات‌دانانی بازاڕ.",
+    "گشتاندنی پەیوەندیی ماوەیەکی کورت بۆ هەموو ڕژێمە دراوییەکان."
+   ],
+   "terms": [
+    [
+     "Real Interest Rate (نرخ بهرهٔ واقعی)",
+     "قازانجی ناوی کەمکردنەوەی هەڵاوسانی پێشبینیکراو؛ قازانجی قەواڵەکانی TIPS خوێندنەوەی بازاڕیی ئەوە."
+    ],
+    [
+     "Excess CAPE Yield (صرف بازده سود CAPE)",
+     "پێچەوانەی ڕێژەی CAPE کەمکردنەوەی قازانجی ڕاستەقینەی 10 ساڵە؛ ئەو قەرەبووەی کە پشکەکان زیاتر لە دارایییە نزیک بە بێ‌مەترسیی ڕاستەقینە دەیبەخشن."
+    ],
+    [
+     "Risk-taking Channel (کانال ریسک‌پذیری)",
+     "ئەو ڕێگایەی کە سیاسەتی دراویی لە ڕێگای گۆڕینی قەرزاریی نێوەندگیرەکان و مەترسی‌نەویستییەوە کاریگەری لەسەر نرخی دارایییەکان دادەنێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2144,5 +2314,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:36+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:43+00:00"
+  }
  }
 }

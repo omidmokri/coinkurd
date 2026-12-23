@@ -386,6 +386,178 @@
      "ضریب اهرم مالی؛ کل دارایی تقسیم بر حقوق صاحبان سهام."
     ]
    ]
+  },
+  "en": {
+   "title": "DuPont Analysis: Decomposing Return on Equity (ROE) into Profit Margin, Asset Turnover, and Leverage",
+   "dek": "Learn how to break down Return on Equity (ROE) into its three components—net profit margin, asset turnover, and financial leverage—allocate changes in ROE among these three components, and assess the quality of profitability, using a step-by-step calculation based on Nike's semi-annual financial statements released this week.",
+   "sections": [
+    {
+     "h": "Context: Nike's earnings decline and the question of its origin",
+     "t": [
+      "Nike released its fiscal second-quarter 2027 results on December 17: revenue of $11.0 billion, down 11%; net income of $543 million, down 31%; and earnings per share of $0.37. However, gross margin improved by 20 bp to 40.8%. The stock fell 2.7% in pre-market trading.",
+      "When earnings drop by 31% but gross margin rises, the ROE figure alone does not reveal whether the problem lies in pricing, asset productivity, or capital structure. Meanwhile, analysts forecast 16.4% earnings growth for the entire S&P 500 in 2027, and the S&P 500 index has risen 8.48% over the past year; therefore, decomposing the source of profitability is essential for comparing a company with the market."
+     ]
+    },
+    {
+     "h": "Concept: The three-part DuPont identity",
+     "t": [
+      "ROE is equal to net income divided by shareholders' equity. By multiplying and dividing by sales and total assets, this ratio transforms into the product of three components: net profit margin (income ÷ sales), asset turnover (sales ÷ assets), and the financial leverage multiplier (assets ÷ shareholders' equity).",
+      "Profit margin measures pricing power and cost control.",
+      "Asset turnover indicates the efficiency of using inventory, receivables, and fixed assets.",
+      "The leverage multiplier shows what portion of the return is derived from debt; ROE built with leverage is more fragile than ROE built with margin.",
+      "“The danger of heavy debt is not only that it is hard to repay; it is that it no longer tolerates any mistake.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Do DuPont components contain new information?",
+     "t": [
+      "Soliman demonstrated that profit margin and asset turnover are two distinct constructs with different characteristics, and that there is a relationship between DuPont components and future stock returns, and even future abnormal returns; meaning the market does not immediately price in all the information from this decomposition.",
+      "Fairfield & Yohn found that decomposing the level of return on assets into turnover and margin does not provide additional information for predicting its one-year change, but decomposing the \"change\" in return on assets into the change in turnover and the change in margin is useful. Practical conclusion: focus on the change in components, not their levels.",
+      "Fama and French estimated the rate of mean reversion in profitability at approximately 38% per year and showed that this reversion is faster when profitability is below the mean. Novy-Marx also showed that gross profitability to assets has nearly the same explanatory power for returns as the book-to-market ratio."
+     ]
+    },
+    {
+     "h": "Analytical framework: From ROE level to change analysis",
+     "t": [
+      "Annualize interim period data (e.g., semi-annual income and sales multiplied by two) so that asset turnover is scaled with balance sheet data.",
+      "Calculate all three components for the current period and the same period of the previous year to eliminate seasonality.",
+      "Decompose the change in ROE using sequential substitution into margin, turnover, and leverage effects; the sum of the three effects should be approximately equal to the total change.",
+      "Assess leverage separately using the long-term debt-to-equity ratio; a decrease in the leverage multiplier due to debt repayment lowers ROE but also reduces risk.",
+      "To avoid the effect of share buybacks, which shrink shareholders' equity and inflate ROE, always report return on assets (margin × turnover) alongside ROE."
+     ]
+    },
+    {
+     "h": "Example using today's data: Nike's semi-annual DuPont",
+     "t": [
+      "Step 1, current period (six months ended November 30, 2026, figures in million USD): net margin is 1255 ÷ 22236, or 5.644%; annualized turnover is 22236 × 2 ÷ 36878, or 1.206x; leverage multiplier is 36878 ÷ 15557, or 2.371; and annualized ROE is 16.13%.",
+      "Step 2, same period last year: margin is 1519 ÷ 24147, or 6.291%; turnover is 1.278x; leverage multiplier is 2.683; and annualized ROE is 21.57%. Thus, ROE has fallen by approximately 5.44 percentage points.",
+      "Step 3, decomposing the change using sequential substitution: the margin effect is -2.22 points, the asset turnover effect is -1.09 points, and the leverage effect is -2.12 percentage points. The sum of these three effects is -5.43, and the 0.01 point difference from the total change is due to rounding.",
+      "Step 4, reading leverage: long-term debt has decreased from 7016 to 5863 million USD, and its ratio to shareholders' equity has fallen from 0.498 to 0.377. About two-fifths of the ROE decline is the result of lower leverage, not operational weakness; this part of the decline has actually strengthened the balance sheet.",
+      "Step 5, comparison with the risk-free rate: the annualized ROE of 16.13% is still 11.11 points higher than the 5.02% yield on ten-year bonds; however, the operational part of the decline (margin and turnover, totaling -3.31 points) is exactly what matters for predicting future changes in profitability according to Fairfield & Yohn."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "In this example, end-of-period balances were used rather than the average of the beginning and end of the period; for a company with a rapidly changing balance sheet, this simplification shifts asset turnover and leverage. Annualizing six months also ignores the seasonality of apparel and footwear sales.",
+      "High ROE due to small shareholders' equity (e.g., after heavy buybacks or accumulated losses) can be misleading; always read the leverage component alongside debt and interest coverage ratios.",
+      "Research evidence regarding DuPont components is based on large samples and is not certain for a single company. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have annualized the interim data before calculating asset turnover.",
+    "I have compared all three components with the same period of the previous year, not the previous quarter.",
+    "I have decomposed the change in ROE into margin, turnover, and leverage effects and reconciled the sum of the effects with the total change.",
+    "I have reported return on assets alongside ROE to observe the effect of leverage.",
+    "I have examined the long-term debt-to-equity ratio separately."
+   ],
+   "mistakes": [
+    "Judging company quality solely based on the level of ROE.",
+    "Interpreting a decrease in leverage resulting from debt repayment as operational weakness.",
+    "Combining one quarter's earnings with balance sheet assets without annualizing.",
+    "Ignoring mean reversion in profitability when extrapolating current ROE."
+   ],
+   "terms": [
+    [
+     "Return on Equity (ROE)",
+     "Return on Equity; net income divided by shareholders' equity."
+    ],
+    [
+     "Asset Turnover",
+     "Asset turnover; sales divided by total assets, a measure of the efficiency of asset utilization."
+    ],
+    [
+     "Equity Multiplier",
+     "Financial leverage multiplier; total assets divided by shareholders' equity."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکاری DuPont: دابەشکردنی گەڕانەوەی سەرمایەی خاوەن پشک (ROE) بۆ قازانجی ڕێژەیی، سووڕی دارایی و قەرز",
+   "dek": "فێربن چۆن گەڕانەوەی سەرمایەی خاوەن پشک (ROE) دابەش بکەن بۆ سێ بەشی قازانجی ڕێژەیی پاک، سووڕی دارایی و قەرزی دارایی، گۆڕانکارییەکانی ROE لە نێوان ئەم سێ بەشەدا دابەش بکەن و کوالێتی قازانجکردن دەستنیشان بکەن؛ بە ئەنجامدانی حیساباتی قۆناغ بە قۆناغ لەسەر ڕاپۆرتە داراییەکانی شەش مانگی نایکی کە هەر ئەم هەفتەیە بڵاوکرایەوە.",
+   "sections": [
+    {
+     "h": "سەرەتا: دابەزینی قازانجی نایکی و پرسیار لەسەر هۆکارەکەی",
+     "t": [
+      "نایکی لە ١٧ی کانوونی یەکەم ئەنجامی وەرزی دووەمی ساڵی دارایی ٢٠٢٧ی بڵاوکردەوە: داهات ١١.٠ ملیار دۆلار بە دابەزینی ١١٪، قازانجی پاک ٥٤٣ ملیۆن دۆلار بە دابەزینی ٣١٪ و قازانجی هەر پشکێک ٠.٣٧ دۆلار؛ لەگەڵ ئەوەشدا قازانجی گشتی ٢٠ خاڵی بنەڕەتی باشتر بوو و گەیشتە ٤٠.٨٪. پشکەکە لە مامەڵەکانی پێش بازاڕدا ٢.٧٪ دابەزی.",
+      "کاتێک قازانج ٣١٪ کەم دەبێتەوە بەڵام قازانجی گشتی بەرز دەبێتەوە، ژمارەی ROE بە تەنیا ناڵێت کێشەکە لە نرخاندندایە، لە بەرهەمداریی دارایی یان لە پێکهاتەی سەرمایەدا. هاوکات شیکاران بۆ کۆی S&P 500 لە ٢٠٢٧ گەشەی ١٦.٤٪ی قازانج پێشبینی دەکەن؛ و پێنوێنی S&P 500 لە ساڵی ڕابردوودا ٨.٤٨٪ بەرز بووەتەوە؛ کەواتە جیاکردنەوەی سەرچاوەی قازانجکردن بۆ بەراوردکردنی کۆمپانیایەک لەگەڵ بازاڕ پێویستە."
+     ]
+    },
+    {
+     "h": "چەمک: یەکگرتوویی سێ بەشی DuPont",
+     "t": [
+      "ROE یەکسانە بە قازانجی پاک دابەشکردنی سەر سەرمایەی خاوەن پشک. بە لێکدان و دابەشکردن لە فرۆش و کۆی دارایی، هەمان ڕێژە دەبێتە ئەنجامی لێکدانی سێ بەش: قازانجی ڕێژەیی پاک (قازانج ÷ فرۆش)، سووڕی دارایی (فرۆش ÷ دارایی) و ڕێژەی قەرزی دارایی (دارایی ÷ سەرمایەی خاوەن پشک).",
+      "قازانجی ڕێژەیی هێزی نرخاندن و کۆنترۆڵی تێچوو دەپێوێت.",
+      "سووڕی دارایی کارایی بەکارهێنانی کەلوپەل، قەرزە وەرگیراوەکان و دارایی جێگیر نیشان دەدات.",
+      "ڕێژەی قەرز نیشان دەدات چ بەشێکی گەڕانەوەکە لە قەرزەوە هاتووە؛ ROE کە بە قەرز دروست بووبێت، شکانپذیرترە لە ROE کە بە قازانجی ڕێژەیی دروست بووبێت.",
+      "«مەترسیی قەرزی زۆر تەنها قورسیی دانەوەی نییە؛ ئەوەیە کە ئیتر بەرگەی هیچ هەڵەیەک ناگرێت.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: ئایا بەشەکانی DuPont زانیاری نوێیان هەیە؟",
+     "t": [
+      "سولیمان (Soliman) نیشانی دا قازانجی ڕێژەیی و سووڕی دارایی دوو پێکهاتەی جیاوازن بە تایبەتمەندی جیاواز و لە نێوان بەشەکانی DuPont لەگەڵ گەڕانەوەی پشک و تەنانەت گەڕانەوەی نائاسایی داهاتوو پەیوەندی هەیە؛ واتە بازاڕ هەموو زانیارییەکانی ئەم دابەشکردنە دەستبەجێ نرخاندن ناکات.",
+      "فێرفێڵد و یون (Fairfield & Yohn) بۆیان دەرکەوت دابەشکردنی ئاستی گەڕانەوەی دارایی بۆ سووڕ و ڕێژە بۆ پێشبینیکردنی گۆڕانکاری ساڵانەی زانیاری زیادە نادات، بەڵام دابەشکردنی «گۆڕانکاری» گەڕانەوەی دارایی بۆ گۆڕانکاری سووڕ و گۆڕانکاری ڕێژە بەسوودە. ئەنجامی کردەیی: سەرنج بخەنە سەر گۆڕانکاری بەشەکان، نەک ئاستەکەیان.",
+      "فاما و فێرنچ ڕێژەی گەڕانەوەی قازانجکردن بۆ ئاستی مامناوەند نزیکەی ٣٨٪ لە ساڵێکدا خەمڵاند و نیشانیان دا ئەم گەڕانەوەیە کاتێک قازانجکردن لە خوار مامناوەندە خێراترە. نۆڤی-مارکس (Novy-Marx)یش نیشانی دا قازانجی گشتی بۆ دارایی نزیکەی هاوکێشی ڕێژەی بەهای دەفتەری بۆ بازاڕ هێزی ڕوونکردنەوەی گەڕانەوەی هەیە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: لە ئاستی ROE بۆ شیکاری گۆڕانکاری",
+     "t": [
+      "داتای خولە ناوەندییەکان ساڵانە بکەن (بۆ نموونە قازانج و فرۆشی شەش مانگە لێکدانی دوو) تا سووڕی دارایی لەگەڵ داتای هاوسەنگی دارایی هاوشێوە بێت.",
+      "هەر سێ بەشەکە بۆ خولی ئێستا و خولی هاوشێوەی ساڵی پێشوو حیساب بکەن تا کاریگەری وەرزی بسڕێتەوە.",
+      "گۆڕانکاری ROE بە جێگرتنەوەی بەدوای یەکدا بۆ بەشی ڕێژە، سووڕ و قەرز دابەش بکەن؛ کۆی سێ کاریگەرییەکە دەبێت نزیکەی یەکسان بێت بە گۆڕانکاری کۆی گشتی.",
+      "قەرز بە جیا لەگەڵ ڕێژەی قەرزی درێژخایەن بۆ سەرمایەی خاوەن پشک بپێون؛ کەمکردنەوەی ڕێژەی قەرز بە دانەوەی قەرز، ROE دادەبەزێنێت بەڵام مەترسیش کەم دەکاتەوە.",
+      "بۆ خۆبەدوورگرتن لە کاریگەری کڕینەوەی پشک، کە سەرمایەی خاوەن پشک بچووک و ROE گەورە دەکات، هەمیشە گەڕانەوەی دارایی (ڕێژە × سووڕ) لە تەنیشت ROE ڕاپۆرت بکەن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: DuPontی شەش مانگەی نایکی",
+     "t": [
+      "قۆناغی ١، خولی ئێستا (شەش مانگی کۆتایی ٣٠ی تشرینی دووەمی ٢٠٢٦، ژمارەکان بە ملیۆن دۆلار): ڕێژەی پاک یەکسانە بە ١٢٥٥ ÷ ٢٢٢٣٦ واتە ٥.٦٤٤٪؛ سووڕی ساڵانەکراو یەکسانە بە ٢٢٢٣٦ × ٢ ÷ ٣٦٨٧٨ واتە ١.٢٠٦ جار؛ ڕێژەی قەرز ٣٦٨٧٨ ÷ ١٥٥٥٧ واتە ٢.٣٧١ و ROE ساڵانەکراو ١٦.١٣٪.",
+      "قۆناغی ٢، خولی هاوشێوەی ساڵی پێشوو: ڕێژە ١٥١٩ ÷ ٢٤١٤٧ واتە ٦.٢٩١٪، سووڕ ١.٢٧٨ جار، ڕێژەی قەرز ٢.٦٨٣ و ROE ساڵانەکراو ٢١.٥٧٪. کەواتە ROE نزیکەی ٥.٤٤ خاڵی ڕێژەیی دابەزیوە.",
+      "قۆناغی ٣، دابەشکردنی گۆڕانکاری بە جێگرتنەوەی بەدوای یەکدا: کاریگەری ڕێژە ٢.٢٢- یەکە، کاریگەری سووڕی دارایی ١.٠٩- یەکە و کاریگەری قەرز ٢.١٢- خاڵی ڕێژەییە. کۆی ئەم سێ کاریگەرییە ٥.٤٣-یە و جیاوازی ٠.٠١ یەکەیی لەگەڵ گۆڕانکاری کۆی گشتی لە خڕکردنەوەوە دێت.",
+      "قۆناغی ٤، خوێندنەوەی قەرز: قەرزی درێژخایەن لە ٧٠١٦ بۆ ٥٨٦٣ ملیۆن دۆلار گەیشتووە و ڕێژەکەی بۆ سەرمایەی خاوەن پشک لە ٠.٤٩٨ بۆ ٠.٣٧٧ کەم بووەتەوە. نزیکەی دوو لەسەر پێنجی دابەزینی ROE بەرهەمی قەرزی کەمترە، نەک لاوازی کردەیی؛ ئەم بەشەی دابەزینەکە لە ڕاستیدا هاوسەنگی دارایی بەهێزتر کردووە.",
+      "قۆناغی ٥، بەراوردکردن لەگەڵ ڕێژەی بێ مەترسی: ROEی ساڵانەکراوی ١٦.١٣٪ هێشتا ١١.١١ خاڵ بەرزترە لە گەڕانەوەی ٥.٠٢٪ی قەواڵە دە ساڵییەکان؛ بەڵام بەشی کردەیی دابەزینەکە (ڕێژە و سووڕ، بە کۆی گشتی ٣.٣١- خاڵ) هەمان ئەو شتەیە کە بەپێی فێرفێڵد و یون بۆ پێشبینیکردنی گۆڕانکاری داهاتووی قازانجکردن گرنگە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "لەو نموونەیەدا لە پاشماوەکانی کۆتایی خولەکە کەڵک وەرگیرا، نەک مامناوەندی سەرەتا و کۆتایی خولەکە؛ بۆ کۆمپانیایەک کە خێرا هاوسەنگی دارایی دەگۆڕێت، ئەم ئاسانکارییە سووڕی دارایی و قەرز دەگۆڕێت. ساڵانەکردنی شەش مانگیش وەرزیبوونی فرۆشی جلوبەرگ و پێڵاو پشتگوێ دەخات.",
+      "ROEی بەرز بەهۆی سەرمایەی خاوەن پشکی بچووک (بۆ نموونە دوای کڕینەوەی قورس یان زیانی کەڵەکەبوو) دەتوانێت هەڵخەڵەتێنەر بێت؛ بەشی قەرز هەمیشە لە تەنیشت ڕێژەی قەرز و داپۆشینی سوود بخوێننەوە.",
+      "بەڵگەی توێژینەوە لەسەر بەشەکانی DuPont مامناوەندی نموونە گەورەکانە و بۆ کۆمپانیایەکی تاک دڵنیایی نییە. ئەم بابەتە فێرکارییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "داتای خولی ناوەندییم پێش حیسابکردنی سووڕی دارایی ساڵانە کردووە.",
+    "هەر سێ بەشەکەم لەگەڵ خولی هاوشێوەی ساڵی پێشوو بەراورد کردووە، نەک وەرزی پێشوو.",
+    "گۆڕانکاری ROEم بۆ کاریگەری ڕێژە، سووڕ و قەرز دابەش کردووە و کۆی کاریگەرییەکانم لەگەڵ گۆڕانکاری کۆی گشتی ڕێکخستووە.",
+    "گەڕانەوەی داراییم لە تەنیشت ROE ڕاپۆرت کردووە تا کاریگەری قەرز ببینرێت.",
+    "ڕێژەی قەرزی درێژخایەن بۆ سەرمایەی خاوەن پشکم بە جیا تاوتوێ کردووە."
+   ],
+   "mistakes": [
+    "دادوەری لەسەر کوالێتی کۆمپانیا تەنیا لەسەر ئاستی ROE.",
+    "لێکدانەوەی کەمبوونەوەی قەرز کە بەهۆی دانەوەی قەرزەوە بووە وەک لاوازی کردەیی.",
+    "تێکەڵکردنی قازانجی وەرزێک لەگەڵ دارایی هاوسەنگی دارایی بەبێ ساڵانەکردن.",
+    "پشتگوێخستنی گەڕانەوەی قازانجکردن بۆ مامناوەند کاتی دەرەنجامگیری ROEی ئێستا."
+   ],
+   "terms": [
+    [
+     "Return on Equity (ROE)",
+     "گەڕانەوەی سەرمایەی خاوەن پشک؛ قازانجی پاک دابەشکردنی سەر سەرمایەی خاوەن پشک."
+    ],
+    [
+     "Asset Turnover",
+     "سووڕی دارایی؛ فرۆش دابەشکردنی سەر کۆی دارایی، پێوەری کارایی بەکارهێنانی داراییەکان."
+    ],
+    [
+     "Equity Multiplier",
+     "ڕێژەی قەرزی دارایی؛ کۆی دارایی دابەشکردنی سەر سەرمایەی خاوەن پشک."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1578,5 +1750,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:17:49+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:17:55+00:00"
+  }
  }
 }

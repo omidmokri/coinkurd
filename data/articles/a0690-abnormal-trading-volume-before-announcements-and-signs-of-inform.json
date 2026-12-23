@@ -379,6 +379,176 @@
      "نسبت حجم معاملات یک قرارداد اختیار به موقعیت باز موجود آن؛ سنجهٔ تازگی و غیرعادی بودن سفارش."
     ]
    ]
+  },
+  "en": {
+   "title": "Abnormal trading volume prior to announcements and signs of insider trading",
+   "dek": "Learn how abnormal stock and options volume is measured before corporate announcements, when it indicates insider trading versus market attention, with a step-by-step calculation based on December 2026 events.",
+   "sections": [
+    {
+     "h": "Context: Recent pre-announcement trading cases",
+     "t": [
+      "On December 8, 2026, the U.S. Securities and Exchange Commission (SEC) filed charges against several individuals for trading based on information obtained one week prior to the announcement of the Activision acquisition; an announcement that took place on January 18, 2022. The estimated profit for the two defendants was 1.1 and 1.6 million USD, respectively.",
+      "Simultaneously, market reports in the same month highlighted instances of unusual call option orders prior to merger news; for example, in MOD stock, an order of 5,500 contracts was recorded against an open interest of only 733 contracts.",
+      "This discussion takes place in an environment where the S&P 500 index, closing at 7349.16 points on December 21, grew by 5.22% in one week, and the VIX fear index at 17.0 points recorded a one-month change of -52.63%. During holiday weeks, volume and liquidity also decrease, especially outside of official hours; meaning the denominator of any \"abnormal volume\" ratio becomes smaller and the metric becomes noisier."
+     ]
+    },
+    {
+     "h": "Concept: Abnormal volume as a footprint of private information",
+     "t": [
+      "Abnormal volume is the difference between the daily volume and the \"normal\" volume of the same asset, usually the average of an estimation window prior to the event. Its simplest form is the ratio of daily volume to the average; a more precise form is the standardized deviation (z) or the residual of the market model for volume.",
+      "The theoretical basis was provided by Kyle (1985) in Econometrica: the informed trader hides their orders within the flow of noise orders, market depth remains constant over time, and by the end of the trading period, all private information is absorbed into the price. The practical implication of this model is that insider information usually enters the price gradually and with volume that is not overly dramatic.",
+      "In the options market, higher leverage causes the informed trader to seek short-term and out-of-the-money (OTM) contracts; therefore, the Volume/Open Interest ratio in these contracts is often more sensitive than the volume of the stock itself.",
+      "“Fairness in the market means everyone reaching the same news at the same moment; the regulation of the future will be less about banning and more about synchronizing.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: What real cases show",
+     "t": [
+      "Meulbroek (1992) in the Journal of Finance, using data from SEC illegal trading cases, showed that abnormal returns on days when informed individuals traded averaged 3%, and nearly half of the price run-up prior to acquisition announcements occurred on these very days; meaning the market detects the informed trader's footprint to some extent.",
+      "Augustin, Brenner, and Subramanyam (2019) in Management Science examined 1,859 U.S. acquisitions between 1996 and 2012: in about 25% of cases, positive abnormal volume was observed in the target stock's options, which was larger in short-term and out-of-the-money call options, while the SEC had only prosecuted about 8% of the sample trades.",
+      "Not all abnormal volumes are signs of fraud. Gervais, Kaniel, and Mingelgrin (2001) showed that stocks with high abnormal volume in a day or week have higher returns in the following month, attributing this effect to increased stock \"visibility\" rather than corporate announcements. Lakonishok and Lee (2001) also found that legal and reported trades by executives at the time of occurrence do not create significant market movement, and their predictive power is mainly from purchases and in smaller companies."
+     ]
+    },
+    {
+     "h": "Analytical framework: Four-step pre-event volume screening",
+     "t": [
+      "Step 1, Baseline: Calculate the mean and standard deviation of volume in a window distant from the event so that potential leakage does not enter the baseline itself; adjust this window during low-volume holiday weeks.",
+      "Step 2, Assess stock and option volume separately: In the options market, also record the Volume/Open Interest ratio and the degree to which the contract is out-of-the-money, as evidence shows the footprint is more prominent in short-term OTM contracts.",
+      "Step 3, Disentangle general explanations: Before attributing to insider information, rule out media rumors, analyst reports, earnings calendars, and index changes; high volume alone may simply reflect attention.",
+      "Step 4, Price and volume alignment: A stronger signal is when abnormal volume is accompanied by abnormal returns in the same direction prior to the announcement, the same pattern seen in real cases."
+     ]
+    },
+    {
+     "h": "Example using today's data: Two events, two different patterns",
+     "t": [
+      "Step 1, Volume/Open Interest ratio in MOD: An order of 5,500 contracts against an open interest of 733 contracts gives a ratio of 7.50, which is consistent with the reported 7.5x figure.",
+      "Step 2, Degree of out-of-the-money: The strike price was 160 USD and the stock price ceiling was 133.37 USD; the 26.63 USD gap means 19.97% above the stock price, with about one month to expiration. The total premium paid, with a 100-share multiplier for each contract, was between 1.573 and 4.070 million USD.",
+      "Step 3, Opposite pattern in KNOT: On the trading day prior to the buyout offer, volume was 107.06 thousand units and about 0.6 times the 30-day average; meaning an implied average of about 178.43 thousand units. The 12.50 USD cash offer had a 25.00% premium relative to the 10.00 USD close, and the 17.1% pre-market jump reached 11.71 USD; thus, part of the premium was not yet priced in, and no positive abnormal volume was seen prior to the announcement.",
+      "Step 4, Footprint scale in research: 25% of 1,859 acquisitions means about 464.75 events with positive abnormal volume, against about 148.72 prosecuted events at an 8% rate; a gap of about 3.12 times. If an informed individual trades over 4 hypothetical days and generates a 3% abnormal return each day, the compound effect becomes about 12.55%.",
+      "Example summary: In MOD, the Volume/Open Interest ratio and the out-of-the-money gap are both in the \"sensitive footprint\" range, but in KNOT, the pre-announcement volume was even lower than normal. This comparison shows that the absence of abnormal volume is not proof of no leakage, and its presence is not definitive proof of misconduct."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "False positive error: High volume can result from media attention or inclusion in high-visibility lists; evidence from Gervais et al. shows this effect occurs without any insider information.",
+      "Selection bias: Prosecuted cases are only a small fraction of suspicious instances; drawing conclusions about the entire market from a few news examples is misleading.",
+      "Holiday season liquidity: Wider spreads and greater price slippage both distort the volume metric and increase the execution cost of any reaction. Trading based on insider information is illegal, and blindly following unusual orders is also usually accompanied by buying expensive, short-term contracts. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have constructed the volume baseline from a window distant from the event.",
+    "I have assessed stock volume and option volume separately.",
+    "I have recorded the Volume/Open Interest ratio and the degree to which the contract is out-of-the-money.",
+    "I have examined rumors, analyst reports, and earnings calendars as alternative explanations.",
+    "I have considered the effect of low-volume holiday weeks on the metric's denominator."
+   ],
+   "mistakes": [
+    "Equating every volume spike with insider trading.",
+    "Using a volume average that includes days close to the event.",
+    "Ignoring the options market and focusing solely on stock volume.",
+    "Drawing general conclusions from a few news cases that only show discovered instances."
+   ],
+   "terms": [
+    [
+     "Abnormal Volume",
+     "The difference between daily trading volume and the normal volume of the same asset in an estimation window, as a ratio or standardized value."
+    ],
+    [
+     "Pre-announcement Run-up",
+     "The rise in target stock price in the days prior to the official announcement of an event such as an acquisition."
+    ],
+    [
+     "Volume/Open Interest",
+     "The ratio of an option contract's trading volume to its existing open interest; a measure of the novelty and abnormality of an order."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "قەبارەی مامەڵەی نائاسایی پێش ڕاگەیاندنەکان و نیشانەکانی مامەڵەکردن لەسەر بنەمای زانیاریی ناوخۆیی",
+   "dek": "فێربە کە چۆن قەبارەی نائاسایی پشک و بژاردەی مامەڵە (Option) پێش ڕاگەیاندنە کۆمپانیاکان دەپێورێت، کەی نیشانەی زانیاریی ناوخۆییە و کەی تەنیا ڕەنگدانەوەی سەرنجی بازاڕە، بە ئەنجامدانی ژمێریاری بە هەنگاو بە هەنگاو لەسەر ڕووداوەکانی کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دۆسیە نوێیەکانی مامەڵەکردن پێش ڕاگەیاندن",
+     "t": [
+      "لە 8ی کانوونی یەکەمی 2026، کۆمیسیۆنی ئاڵوگۆڕ و ئاسایشی ئەمریکا (SEC) دژی چەند کەسێک بە تۆمەتی مامەڵەکردن لەسەر بنەمای ئەو زانیارییانەی کە هەفتەیەک پێش ڕاگەیاندنی کڕینی Activision بەدەستهاتبوون، سکاڵای تۆمار کرد؛ ڕاگەیاندنێک کە لە 18ی کانوونی دووەمی 2022 ئەنجامدرا. قازانجی خەمڵێنراوی دوو تۆمەتبارەکە بە 1.1 و 1.6 ملیۆن دۆلار مەزەندە کراوە.",
+      "هاوکات، ڕاپۆرتەکانی بازاڕ لە هەمان مانگدا نموونەی فەرمانی نائاسایی بژاردەی کڕین (Call Option) پێش هەواڵەکانی یەکگرتن (Merger)یان خستووەتە ڕوو؛ بۆ نموونە، لە پشکی MOD فەرمانێکی 5,500 گرێبەستی لە بەرامبەر پۆزیسیۆنی کراوەی تەنیا 733 گرێبەست تۆمار کرا.",
+      "ئەم باسە لە ژینگەیەکدا دەکرێت کە پێنوێنی S&P 500 بە داخستنی 7349.16 خاڵ لە 21ی کانوونی یەکەم، لە هەفتەیەکدا 5.22٪ گەشەی کردووە و پێنوێنی ترس VIX لەسەر 17.0 خاڵ، گۆڕانکارییەکی مانگانەی بە بڕی -52.63٪ تۆمار کردووە. لە هەفتەکانی پشوودا قەبارە و شلێتی (Liquidity)، بەتایبەت لە دەرەوەی کاتژمێرە فەرمییەکان، کەمدەبێتەوە؛ واتە مەخرجەکەی هەر ڕێژەیەکی «قەبارەی نائاسایی» بچووکتر دەبێت و پێوەرەکە پڕ لە ژاوەژاو (Noise) دەبێت."
+     ]
+    },
+    {
+     "h": "چەمک: قەبارەی نائاسایی وەک شوێنپێی زانیاریی تایبەت",
+     "t": [
+      "قەبارەی نائاسایی (Abnormal Volume) واتە جیاوازیی قەبارەی ڕۆژ لەگەڵ قەبارەی «ئاسایی» هەمان دارایی، کە بەزۆری تێکڕای ماوەیەکی خەمڵاندنە پێش ڕووداوەکە. سادەترین شێوەی بریتییە لە ڕێژەی قەبارەی ڕۆژ بە تێکڕاکە؛ شێوە وردترەکەی، لادانی ستانداردکراو (z) یان پاشماوەی مۆدێلی بازاڕە بۆ قەبارە.",
+      "بنەمای تیۆرییەکەی کایل (1985) لە Econometrica دابینی کرد: مامەڵەکاری ئاگادار فەرمانەکانی لەناو ڕەوتی فەرمانە ژاوەژاوەکاندا دەشارێتەوە، قووڵایی بازاڕ بە درێژایی کات جێگیر دەمێنێتەوە و تا کۆتایی ماوەی مامەڵەکردن هەموو زانیارییە تایبەتەکان لە نرخدا هەڵدەمژرێن. پەیامی کردەیی ئەم مۆدێلە ئەوەیە کە زانیاریی ناوخۆیی بەزۆری بە هێواشی و بە قەبارەیەکی ئەوتۆ کە زۆر بەرچاو نییە، دەچێتە ناو نرخەوە.",
+      "لە بازاڕی بژاردەی مامەڵەدا، قازانجی زیاتر (Leverage) دەبێتە هۆی ئەوەی مامەڵەکاری ئاگادار ڕوو لە گرێبەستە کورتخایەنەکان و دەرەوەی پارە (OTM) بکات؛ بۆیە ڕێژەی قەبارە بە پۆزیسیۆنی کراوە (Volume/Open Interest) لەم گرێبەستانەدا زۆرجار هەستیارترە لە قەبارەی خودی پشکەکە.",
+      "«دادپەروەری لە بازاڕدا واتە هەمووان لە یەک ساتدا بگەنە یەک هەواڵ؛ یاسادانانی داهاتوو کەمتر دەربارەی قەدەغەکردن دەبێت و زیاتر دەربارەی هاوکاتکردن.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: ئەوەی دۆسیە ڕاستەقینەکان نیشانی دەدەن",
+     "t": [
+      "مۆڵبروک (1992) لە Journal of Finance بە داتای دۆسیەکانی مامەڵەی نایاسایی SEC نیشانی دا کە قازانجی نائاسایی لەو ڕۆژانەی کە کەسانی ئاگادار مامەڵەیان کردووە بە تێکڕا 3٪ بووە و نزیکەی نیوەی گەشەی نرخ پێش ڕاگەیاندنی دەستبەسەرداگرتن (Run-up) لە هەمان ڕۆژاندا ڕوو دەدات؛ واتە بازاڕ شوێنپێی مامەڵەکاری ئاگادار تا ڕادەیەک دەناسێتەوە.",
+      "ئۆگستین، برێنەر و سوبرامانیام (2019) لە Management Science، 1,859 دەستبەسەرداگرتنی ئەمریکی لە نێوان ساڵانی 1996 تا 2012یان لێکۆڵینەوە کرد: لە نزیکەی 25٪ی حاڵەتەکاندا قەبارەی نائاسایی ئەرێنی لە بژاردەی مامەڵەی پشکە ئامانجەکاندا بینرا کە لە بژاردەکانی کڕینی کورتخایەن و دەرەوەی پارەدا گەورەتر بوو، لە کاتێکدا SEC تەنیا نزیکەی 8٪ی مامەڵە نموونەیییەکانی بەدواداچوون بۆ کردبوو.",
+      "هەموو قەبارە نائاساییەکان نیشانەی ساختەکاری نین. گرۆیس، کەنێل و مینگێلگرین (2001) نیشانیان دا کە پشکەکان بە قەبارەی نائاسایی بەرز لە ڕۆژێک یان هەفتەیەکدا، لە مانگی دواتردا قازانجی زیاتریان هەیە و ئەم کاریگەرییەیان بۆ زیادبوونی «بەرچاوکەوتنی» پشکەکە گەڕاندەوە، نەک بۆ ڕاگەیاندنە کۆمپانیاکان. لاکۆنیشۆک و لی (2001)یش بۆیان دەرکەوت کە مامەڵە یاسایی و ڕاگەیەندراوەکانی بەڕێوەبەران لە کاتی ڕووداندا، جووڵەیەکی بەرچاو لە بازاڕدا دروست ناکات و هێزی پێشبینیکردنیان زیاتر لە کڕینەکان و لە کۆمپانیا بچووکترەکاندایە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پاڵاوتنی چوار قۆناغەی قەبارە پێش ڕووداو",
+     "t": [
+      "قۆناغی 1، هێڵی بنەما: تێکڕا و لادانی ستانداردی قەبارە لە پەنجەرەیەکدا حیساب بکە کە لە ڕووداوەکە دوورە تاوەکوو دزەکردنی ئەگەری خۆی نەچێتە ناو هێڵی بنەماوە؛ لە هەفتەکانی پشووی کەم‌قەبارەدا ئەم پەنجەرەیە ڕێک بخە.",
+      "قۆناغی 2، قەبارەی پشک و بژاردە بە جیا بپێوە: لە بازاڕی بژاردەدا، ڕێژەی قەبارە بە پۆزیسیۆنی کراوە و ڕادەی دەرەوەی پارەبوونی گرێبەستەکەش تۆمار بکە، چونکە بەڵگەکان نیشان دەدەن شوێنپێ لە گرێبەستە کورتخایەنەکانی OTM دیارترە.",
+      "قۆناغی 3، جیاکردنەوەی ڕوونکردنەوە گشتییەکان: پێش ئەوەی بۆ زانیاریی ناوخۆیی بگەڕێنیتەوە، دەنگۆی میدیایی، ڕاپۆرتی شیکارکاران، خشتەی قازانج و گۆڕانکارییەکانی پێنوێنەکان بسڕەوە؛ قەبارەی بەرز بە تەنیا ڕەنگە تەنیا ڕەنگدانەوەی سەرنج بێت.",
+      "قۆناغی 4، هاوئاراستەیی نرخ و قەبارە: نیشانەی بەهێزتر کاتێکە کە قەبارەی نائاسایی لەگەڵ قازانجی نائاسایی هاوئاراستە بێت و پێش ڕاگەیاندن ڕوو بدات، هەمان ئەو نەخشەیەی کە لە دۆسیە ڕاستەقینەکاندا بینراوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: دوو ڕووداو، دوو نەخشی جیاواز",
+     "t": [
+      "هەنگاوی 1، ڕێژەی قەبارە بە پۆزیسیۆنی کراوە لە MOD: فەرمانی 5,500 گرێبەستی لە بەرامبەر پۆزیسیۆنی کراوەی 733 گرێبەست ڕێژەیەکی یەکسان بە 7.50 هێندە دەدات کە لەگەڵ ژمارەی 7.5 هێندەی ڕاپۆرتەکەدا دەگونجێت.",
+      "هەنگاوی 2، ڕادەی دەرەوەی پارەبوون: نرخی جێبەجێکردن 160 دۆلار و لوتکەی نرخی پشک 133.37 دۆلار بوو؛ جیاوازیی 26.63 دۆلار واتە 19.97٪ بەرزتر لە نرخی پشک، لەگەڵ نزیکەی یەک مانگ تا کاتی تەواوبوون. بەهای کۆی پریمەمی دراو، بە لێکدەری 100 پشک بۆ هەر گرێبەستێک، لە نێوان 1.573 و 4.070 ملیۆن دۆلاردا بووە.",
+      "هەنگاوی 3، نەخشی پێچەوانە لە KNOT: ڕۆژی مامەڵەکردنی پێش پێشنیاری کڕین، قەبارە 107.06 هەزار یەکە و نزیکەی 0.6 هێندەی تێکڕای 30 ڕۆژە بوو؛ واتە تێکڕای خەمڵێنراوی نزیکەی 178.43 هەزار یەکە. پێشنیاری نەقدی 12.50 دۆلاری بەراورد بە داخستنی 10.00 دۆلار، خەرجییەکی 25.00٪ی هەبوو و بازدانی 17.1٪ی پێش بازاڕ گەیشتە نرخی 11.71 دۆلار؛ کەواتە بەشێک لە خەرجییەکە هێشتا نرخ بۆ دانەنرابوو و هیچ قەبارەیەکی نائاسایی ئەرێنیش پێش ڕاگەیاندن نەدەبینرا.",
+      "هەنگاوی 4، پێوانەی شوێنپێ لە توێژینەوەدا: 25٪ی 1,859 دەستبەسەرداگرتن واتە نزیکەی 464.75 ڕووداو بە قەبارەی نائاسایی ئەرێنی، لە بەرامبەر نزیکەی 148.72 ڕووداوی بەدواداچوون بۆ کراو بە ڕێژەی 8٪؛ جیاوازییەک نزیکەی 3.12 هێندە. ئەگەر کەسێکی ئاگادار لە 4 ڕۆژی گریمانەییدا مامەڵە بکات و هەر ڕۆژە قازانجی نائاسایی 3٪ دروست ببێت، کاریگەریی تێکەڵاو نزیکەی 12.55٪ دەبێت.",
+      "کۆتاییهێنان بە نموونە: لە MOD ڕێژەی قەبارە بە پۆزیسیۆنی کراوە و مەودای دەرەوەی پارەبوون هەردووکیان لە مەودای «شوێنپێی هەستیار»دان، بەڵام لە KNOT قەبارەی پێش ڕاگەیاندن تەنانەت لە ئاسایی نزمتر بوو. ئەم بەراوردکارییە نیشان دەدات کە نەبوونی قەبارەی نائاسایی بەڵگەی نەبوونی دزەکردن نییە و بوونیشی بەڵگەی یەکلاکەرەوەی سەرپێچی نییە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "هەڵەی ئەرێنیی هەڵە (False Positive): قەبارەی بەرز ڕەنگە بەهۆی سەرنجی میدیایی یان چوونە ناو لیستە پڕبینەرەکانەوە بێت؛ بەڵگەکانی گرۆیس و هاوکارانی نیشان دەدەن ئەم کاریگەرییە بەبێ هیچ زانیارییەکی ناوخۆیی ڕوو دەدات.",
+      "لایەنگریی هەڵبژاردن: دۆسیە بەدواداچوون بۆ کراوەکان تەنیا بەشێکی بچووکی حاڵەتە گوماناوییەکانن؛ دەرەنجامگرتن لە چەند نموونەیەکی هەواڵی دەربارەی کۆی بازاڕ هەڵخەڵەتێنەرە.",
+      "شلێتیی وەرزی پشووەکان: سپریدی پانتر و خلیسکانی نرخی زیاتر، هەم پێوەری قەبارە تێک دەدات و هەم تێچووی جێبەجێکردنی هەر کاردانەوەیەک بەرز دەکاتەوە. مامەڵەکردن لەسەر بنەمای زانیاریی ناوخۆیی نایاساییە و بەدواداچوونی کوێرانەی فەرمانە نائاساییەکانیش بەزۆری لەگەڵ کڕینی گرێبەستە گران و کورتخایەنەکاندا دەبێت. ئەم بابەتە پەروەردەیییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "هێڵی بنەمای قەبارەم لە پەنجەرەیەک لە ڕووداوەکە دوور دروست کردووە.",
+    "قەبارەی پشک و قەبارەی بژاردەی مامەڵەم بە جیا پێواوە.",
+    "ڕێژەی قەبارە بە پۆزیسیۆنی کراوە و ڕادەی دەرەوەی پارەبوونی گرێبەستەکەم تۆمار کردووە.",
+    "دەنگۆ، ڕاپۆرتی شیکارکار و خشتەی قازانجم وەک ڕوونکردنەوەی جێگرەوە لێکۆڵینەوە لێ کردووە.",
+    "کاریگەریی هەفتەکانی پشووی کەم‌قەبارەی پشووەکانم لەسەر مەخرجی پێوەرەکە لەبەرچاو گرتووە."
+   ],
+   "mistakes": [
+    "بە یەک زانینی هەر بازدانێکی قەبارە لەگەڵ مامەڵەکردن لەسەر بنەمای زانیاریی ناوخۆیی.",
+    "بەکارهێنانی تێکڕای قەبارەیی کە ڕۆژانی نزیک بە ڕووداوەکەش دەگرێتەوە.",
+    "پشتگوێخستنی بازاڕی بژاردەی مامەڵە و تەرکیزکردن تەنیا لەسەر قەبارەی پشک.",
+    "دەرەنجامی گشتی لە چەند دۆسیەیەکی هەواڵی کە تەنیا حاڵەتە دۆزراوەکان نیشان دەدەن."
+   ],
+   "terms": [
+    [
+     "Abnormal Volume",
+     "جیاوازیی قەبارەی مامەڵەی ڕۆژ لەگەڵ قەبارەی ئاسایی هەمان دارایی لە ماوەی خەمڵاندندا، بە شێوەی ڕێژە یان بڕی ستانداردکراو."
+    ],
+    [
+     "Pre-announcement Run-up",
+     "گەشەی نرخی پشکی ئامانج لە ڕۆژانی پێش ڕاگەیاندنی فەرمیی ڕووداوێک وەک دەستبەسەرداگرتن."
+    ],
+    [
+     "Volume/Open Interest",
+     "ڕێژەی قەبارەی مامەڵەی گرێبەستێکی بژاردە بە پۆزیسیۆنی کراوەی ئێستای؛ پێوەری تازەیی و نائاساییبوونی فەرمان."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1586,5 +1756,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:17:40+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:17:47+00:00"
+  }
  }
 }

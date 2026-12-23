@@ -353,6 +353,172 @@
      "هزینه‌ها و ریسک‌هایی مانند هزینهٔ نگه‌داری و افق نامعلوم همگرایی که مانع حذف کامل انحراف قیمت می‌شوند."
     ]
    ]
+  },
+  "en": {
+   "title": "ADR Arbitrage and Local Shares: Price Deviation and Conversion Costs",
+   "dek": "Learn how the price parity of an American Depositary Receipt (ADR) with its local share is constructed from the conversion ratio, exchange rate, and price synchronization, and why conversion costs, holding costs, and the uncertain horizon of convergence keep multi-percent gaps alive for months.",
+   "sections": [
+    {
+     "h": "Context: The 7.5% Nasdaq rally in one week and Asian chipmaker ADRs",
+     "t": [
+      "The Nasdaq 100 index closed at 27897.92 on the December 21 data site, rising 7.5% in just one week; the S&P 500 also stood at 7349.16 with a weekly growth of 5.22%. When buying appetite in the US market heats up, depositary receipts of foreign companies traded in New York can decouple from the same company's local shares.",
+      "Recent example: TSMC's ADR closed at $341.43 on December 9 with a 1.12% gain, while the same company's stock on the Taiwan Stock Exchange recorded its fourth consecutive session of decline. One asset with one cash flow moved in two opposite directions in two markets on the same day.",
+      "The gap can be very large: The SK hynix ADR premium relative to the local share reached 38.90%, and its monthly average increased from 30.67% in July to 39.57% in September; the five-year average of the TSMC ADR premium is mentioned in the same report as 12.6%."
+     ]
+    },
+    {
+     "h": "Concept: Price parity, conversion ratio, and ADR premium or discount",
+     "t": [
+      "The ADR parity value is equal to the conversion ratio multiplied by the local share price, divided by the exchange rate (local currency per one dollar). Each TSMC ADR is equivalent to five Taiwanese shares, and for SK hynix, ten ADRs represent the intrinsic value of one local share. ADR premium means the ADR price minus the parity value, divided by the parity value.",
+      "Theoretical arbitrage is simple: buy cheaper, short sell more expensive, and convert one to the other at the depositary bank. But every loop has a cost: issuance or cancellation fees, currency conversion, fees of two exchanges, borrowing costs for short selling, and foreign investment restrictions. US institutional investors face real barriers to buying Korean stocks directly, such as currency conversion, market access, and settlement differences, and pay a premium for the convenience of ADRs.",
+      "Always measure the ADR premium with synchronized prices; comparing the New York close with the Taipei close, which was recorded hours earlier, artificially creates part of the gap."
+     ]
+    },
+    {
+     "h": "Empirical research: Small mean, volatile deviations, and the location effect",
+     "t": [
+      "Gagnon and Karolyi, by comparing intraday and synchronized prices of 506 dual-listed stocks from 35 countries, showed after currency adjustment that the mean deviation from parity is only 4.9 basis points, but this deviation is volatile and reaches large extreme values. Deviations and their daily changes have a positive relationship with holding cost indicators, even after controlling for transaction costs and foreign investment restrictions.",
+      "Froot and Dabora, in their study of \"Siamese twin\" companies that have shared cash flows, showed that the relative price of each twin moves in tandem with the market where it is traded more; meaning when the more active trading market rises, the relative price of that stock also rises. The synchronized movement of the TSMC ADR with the Nasdaq and its decoupling from Taipei evokes this same pattern.",
+      "De Jong, Rosenthal, and van Dijk, on 12 dual-listed companies in the 1980–2002 period, showed that simple trading rules had abnormal returns of up to nearly 10% per year after adjusting for risk, cost, and margin, but the convergence horizon is unknown and deviations are highly volatile; the result is high idiosyncratic volatility and the frequency of large negative returns, which itself hinders arbitrage."
+     ]
+    },
+    {
+     "h": "Analytical framework: From gross premium to net harvestable gap",
+     "t": [
+      "Step 1: Construct the parity value with the synchronized price of the local share and the exchange rate of the same moment; the Taipei price must be converted with the central bank's closing rate for the New Taiwan Dollar.",
+      "Step 2: Calculate the gross premium and compare it with the historical average of the same ticker, not with zero; for TSMC, the two-year median has been 18.6%.",
+      "Step 3: Deduct the costs of a full round trip: receipt fees, transaction and currency conversion fees, and borrowing costs for the holding period.",
+      "Step 4: Assess the gap expansion scenario; if the premium returns to the historical median level or exceeds it instead of closing, how far will the temporary loss go, and does the margin support it?"
+     ]
+    },
+    {
+     "h": "Example on today's data: TSMC ADR, New Taiwan Dollar rate, and conversion cost",
+     "t": [
+      "Step 1, parity: The TSMC share in Taipei closed at 2030 TWD on Monday after November 20, and the exchange rate is 32.871 TWD per dollar. The parity value of five shares is $308.78. The ADR closed at $318.71 on Friday, November 20; the premium calculated with these two prices is 3.22%, while the report had announced 5.0% with the previous Taipei close. This very difference shows how sensitive the premium is to price synchronization.",
+      "Step 2, conversion ratio test with dividends: The dividend per share is announced as 7.00000137 TWD, equivalent to about $1.08 per ADR; the implied exchange rate is 32.41 TWD. Its difference with 32.871 reminds us that the exchange rate of the calculation day is itself one of the sources of deviation.",
+      "Step 3, net gap per ADR: The gross gap is $9.93. With a hypothetical receipt fee of $0.05, a hypothetical transaction and currency conversion cost of 0.4% of the parity value ($1.24), and a hypothetical borrowing cost of 2% per annum for 30 days on the ADR price ($0.52), the net gap remains $8.12 or 2.63% of the parity value.",
+      "Step 4, horizon risk: If the premium returns to the two-year median of 18.6% instead of closing, the temporary loss of the position of shorting the ADR and buying the local share is about $47.49 per ADR, which is 5.85 times the expected net gap. This is the same risk that De Jong and colleagues consider the main obstacle to arbitrage."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "A high premium is not an opportunity in itself; in SK hynix, the monthly average premium reached from 30.67% to 39.57% in two months, meaning a position built on the closing of the gap would have suffered losses in this same interval.",
+      "Restrictions on receipt issuance and cancellation, foreign ownership caps, and currency control rules in some countries can practically close the conversion path; without a conversion path, price parity is only a theoretical reference.",
+      "Short selling ADRs during periods of hot demand may become expensive or impossible, and margin calls may close the position before convergence. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Is the ADR to local share conversion ratio confirmed from an official source?",
+    "Are the local share price, ADR price, and exchange rate synchronized?",
+    "Is the current premium compared with the historical average or median of the same ticker?",
+    "Have all costs of a full round trip, from receipt fees to borrowing, been deducted?",
+    "Has the temporary loss in the gap expansion scenario been compared with capital and margin?"
+   ],
+   "mistakes": [
+    "Comparing the New York close with the hours-older close of the local exchange and calling it a premium.",
+    "Assuming the equilibrium premium is zero, while some tickers trade with a persistent premium for years.",
+    "Ignoring borrowing costs and the risk of share recall in an ADR short-selling position.",
+    "Using the wrong or outdated exchange rate to convert the local price to dollars."
+   ],
+   "terms": [
+    [
+     "American Depositary Receipt (ADR)",
+     "A receipt that a depositary bank in the US issues against the shares held of a foreign company and is linked to the local share with a specific conversion ratio."
+    ],
+    [
+     "Price Parity",
+     "The dollar value of the underlying shares of an ADR based on the conversion ratio and the synchronized exchange rate."
+    ],
+    [
+     "Limits to Arbitrage",
+     "Costs and risks such as holding costs and the uncertain horizon of convergence that prevent the complete elimination of price deviation."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ئاربیترایژی ADR و پشکی خۆماڵی: لادانی نرخ و تێچووی گۆڕین",
+   "dek": "فێربن چۆن یەکسانی نرخی بەڵگەنامەی سپاردەی ئەمریکی (ADR) لەگەڵ پشکی خۆماڵی لە ڕێژەی گۆڕین، نرخی ئاڵوگۆڕی دراو و هاوکاتی نرخەکان دروست دەبێت، و بۆچی تێچووی گۆڕین، تێچووی ڕاگرتن و ئاسۆی نادیاری یەکگرتنەوە، جیاوازییە چەند لەسەدییەکان بۆ چەندین مانگ زیندوو دەهێڵێتەوە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: گەشەی 7.5 لەسەدی ناسداک لە یەک هەفتەدا و ADRی دروستکەرانی چیپی ئاسیایی",
+     "t": [
+      "پێنوێنی Nasdaq 100 لە داتای ڕۆژی 21ی کانوونی یەکەم لەسەر 27897.92 داخرا و تەنها لە یەک هەفتەدا 7.5 لەسەد بەرز بووەوە؛ S&P 500یش بە گەشەی هەفتانەی 5.22 لەسەد لەسەر 7349.16 وەستا. کاتێک ئارەزووی کڕین لە بازاڕی ئەمریکادا گەرم دەبێت، بەڵگەنامەکانی سپاردەی کۆمپانیا بیانییەکان کە لە نیویۆرک مامەڵەیان پێوە دەکرێت، دەکرێت لە پشکی خۆماڵی هەمان کۆمپانیا جیا ببنەوە.",
+      "نموونەی نوێ: ADRی کۆمپانیای TSMC ڕۆژی 9ی کانوونی یەکەم بە 1.12 لەسەد گەشە لەسەر 341.43 دۆلار داخرا، لە کاتێکدا پشکی هەمان کۆمپانیا لە بۆرسەی تایوان چوارەم دانیشتنی بەدوای یەکی دابەزینی تۆمار کرد. سەرمایەیەک بە یەک ڕەوتی قازانج، لە دوو بازاڕ لە یەک ڕۆژدا بە دوو ئاڕاستەی پێچەوانە جووڵا.",
+      "جیاوازییەکە دەکرێت زۆر گەورە بێت: قازانجی ADRی کۆمپانیای SK hynix بەراورد بە پشکی ناوخۆیی گەیشتە 38.90 لەسەد و تێکڕای مانگانەکەی لە 30.67 لەسەد لە تەممووزدا بۆ 39.57 لەسەد لە ئەیلوولدا بەرز بووەوە؛ تێکڕای پێنج ساڵەی قازانجی ADRی کۆمپانیای TSMC لە هەمان ڕاپۆرتدا 12.6 لەسەد ئاماژەی پێ کراوە."
+     ]
+    },
+    {
+     "h": "چەمک: یەکسانی نرخ، ڕێژەی گۆڕین و قازانج یان کەمکردنی ADR",
+     "t": [
+      "بەهای یەکسانی ADR یەکسانە بە ڕێژەی گۆڕین لێکدانی نرخی پشکی خۆماڵی، دابەشکردنی بەسەر نرخی ئاڵوگۆڕی دراو (دراوی خۆماڵی بەرامبەر بە یەک دۆلار). هەر ADRێکی کۆمپانیای TSMC بەرامبەر بە پێنج پشکی تایوانییە و لە SK hynix دە ADR بەهای ڕاستەقینەی یەک پشکی ناوخۆیی هەیە. قازانجی ADR واتە نرخی ADR کەمکردنی بەهای یەکسانی، دابەشکردنی بەسەر بەهای یەکسانی.",
+      "ئاربیترایژی تیۆری سادەیە: کڕینی هەرزانتر، فرۆشتنی قەرزکراوی گرانتر و گۆڕینی یەکێکیان بۆ ئەوی دیکە لای بانکی سپاردەکار. بەڵام هەر ئەڵقەیەک تێچووی هەیە: کرێی دەرکردن یان هەڵوەشاندنەوەی بەڵگەنامە، گۆڕینی دراو، کرێی دوو بۆرسە، تێچووی قەرزکردن بۆ فرۆشتنی قەرزکراو و سنووردارکردنی وەبەرهێنانی بیانی. وەبەرهێنەرانی دامەزراوەیی ئەمریکی بۆ کڕینی ڕاستەوخۆی پشکی کۆری ڕووبەڕووی بەربەستی ڕاستەقینە وەک گۆڕینی دراو، دەستڕاگەیشتن بە بازاڕ و جیاوازی یەکلاکردنەوە دەبنەوە و بۆ ئاسانکاری ADR قازانج دەدەن.",
+      "قازانجی ADR هەمیشە بە نرخە هاوکاتەکان بپێون؛ بەراوردکردنی داخستنی نیویۆرک لەگەڵ داخستنی تایپێ کە چەند کاتژمێرێک زووتر تۆمار کراوە، بەشێک لە جیاوازییەکە بە دەستکرد دروست دەکات."
+     ]
+    },
+    {
+     "h": "توێژینەوەی ئەزموونی: تێکڕای بچووک، لادانی پڕ لە گۆڕانکاری و کاریگەری شوێنی مامەڵە",
+     "t": [
+      "Gagnon و Karolyi بە بەراوردکردنی نرخەکانی ناو ڕۆژ و هاوکاتی 506 پشکی دوو-لیستکراو لە 35 وڵات، دوای ڕێکخستنی دراوی، نیشانیان دا تێکڕای لادان لە یەکسانی تەنها 4.9 یەکەی بنەڕەتییە، بەڵام ئەم لادانە پڕ لە گۆڕانکارییە و دەگاتە بڕە سنوورییە گەورەکان. لادانەکان و گۆڕانکارییە ڕۆژانەکانیان لەگەڵ پێنوێنەکانی تێچووی ڕاگرتن پەیوەندی ئەرێنییان هەیە، تەنانەت دوای کۆنترۆڵکردنی تێچووی مامەڵە و سنووردارکردنی وەبەرهێنانی بیانی.",
+      "Froot و Dabora لە لێکۆڵینەوەی کۆمپانیا «دووانە سیامییەکان» کە ڕەوتی نەختینەی هاوبەشیان هەیە نیشانیان دا نرخی ڕێژەیی هەر دووانەیەک لەگەڵ ئەو بازاڕەی کە زۆرتر مامەڵەی تێدا دەکرێت هاوجووڵە؛ واتە کاتێک بازاڕی شوێنی مامەڵەی چالاکتر بەرز دەبێتەوە، نرخی ڕێژەیی ئەو پشکەش بەرز دەبێتەوە. جووڵەی هاوکاتی ADRی کۆمپانیای TSMC لەگەڵ ناسداک و جیابوونەوەی لە تایپێ هەمان نەخشە دەردەخات.",
+      "De Jong، Rosenthal و van Dijk لەسەر 12 کۆمپانیای دوو-لیستکراو لە ماوەی 1980 تا 2002 نیشانیان دا بنەما سادەکانی مامەڵەکردن قازانجی نائاسایی تا نزیکەی 10 لەسەد لە ساڵێکدا دوای ڕێکخستنی مەترسی، تێچوو و پارەی گەرەنتی هەبووە، بەڵام ئاسۆی یەکگرتنەوە نادیارە و لادانەکان زۆر پڕ لە گۆڕانکارین؛ ئەنجام، گۆڕانکاری تایبەتی بەرز و زۆری قازانجە نەرێنییە گەورەکانە کە خۆی ڕێگرە لە ئاربیترایژ."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: لە قازانجی گشتی تا جیاوازی پوختی شیاوی وەرگرتن",
+     "t": [
+      "هەنگاوی یەکەم: بەهای یەکسانی بە نرخی هاوکاتی پشکی خۆماڵی و نرخی ئاڵوگۆڕی دراوی هەمان سات دروست بکەن؛ نرخی تایپێ دەبێت بە نرخی داخستنی بانکی ناوەندی بۆ دۆلاری تایوان بگۆڕدرێت.",
+      "هەنگاوی دووەم: قازانجی گشتی حیساب بکەن و بە تێکڕای مێژوویی هەمان هێما بەراوردی بکەن، نەک بە سفر؛ بۆ TSMC ناوەندی دوو ساڵە 18.6 لەسەد بووە.",
+      "هەنگاوی سێیەم: تێچووی یەک خولی تەواو کەم بکەنەوە: کرێی بەڵگەنامە، کرێیەکانی مامەڵە و گۆڕینی دراو، و تێچووی قەرزکردن بۆ ماوەی ڕاگرتن.",
+      "هەنگاوی چوارەم: سیناریۆی فراوانبوونی جیاوازییەکە هەڵسەنگێنن؛ ئەگەر قازانج لە جیاتی داخستن بۆ ئاستی ناوەندی مێژوویی بگەڕێتەوە یان تێپەڕ بکات، زیانی کاتی تا کوێ دەگات و ئایا پارەی گەرەنتی بەرگەی دەگرێت؟"
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ADRی کۆمپانیای TSMC، نرخی دۆلاری تایوان و تێچووی گۆڕین",
+     "t": [
+      "هەنگاوی 1، یەکسانی: پشکی TSMC لە تایپێ ڕۆژی دووشەممە دوای 20ی تشرینی دووەم لەسەر 2030 دۆلاری تایوان داخرا و نرخی ئاڵوگۆڕی دراو 32.871 دۆلاری تایوان بەرامبەر بە هەر دۆلارێکە. بەهای یەکسانی پێنج پشک 308.78 دۆلارە. ADR ڕۆژی هەینی 20ی تشرینی دووەم لەسەر 318.71 دۆلار داخرا بوو؛ قازانجی حیسابکراو بەم دوو نرخە 3.22 لەسەد بوو، لە کاتێکدا ڕاپۆرتەکە بە داخستنی پێشووی تایپێ 5.0 لەسەدی ڕاگەیاندبوو. هەمان جیاوازی نیشان دەدات قازانج تا چەند هەستیارە بە هاوکاتی نرخەکان.",
+      "هەنگاوی 2، تاقیکردنەوەی ڕێژەی گۆڕین بە قازانجی نەختینەیی: قازانجی هەر پشک 7.00000137 دۆلاری تایوان بەرامبەر بە نزیکەی 1.08 دۆلار بۆ هەر ADR ڕاگەیەندراوە؛ نرخی ئاڵوگۆڕی دراوی ناڕاستەوخۆ یەکسانە بە 32.41 دۆلاری تایوان. جیاوازییەکەی لەگەڵ 32.871 بیر دەخاتەوە کە نرخی ئاڵوگۆڕی دراوی ڕۆژی حیسابکردن، خۆی یەکێکە لە سەرچاوەکانی لادان.",
+      "هەنگاوی 3، جیاوازی پوخت بۆ هەر ADR: جیاوازی گشتی 9.93 دۆلارە. بە کرێی گریمانەیی بەڵگەنامە 0.05 دۆلار، تێچووی گریمانەیی مامەڵە و گۆڕینی دراو 0.4 لەسەدی بەهای یەکسانی (1.24 دۆلار) و تێچووی گریمانەیی قەرزکردن 2 لەسەد ساڵانە بۆ 30 ڕۆژ لەسەر نرخی ADR (0.52 دۆلار)، جیاوازی پوخت 8.12 دۆلار یان 2.63 لەسەدی بەهای یەکسانی دەمێنێتەوە.",
+      "هەنگاوی 4، مەترسی ئاسۆ: ئەگەر قازانج لە جیاتی داخستن بۆ ناوەندی دوو ساڵەی 18.6 لەسەد بگەڕێتەوە، زیانی کاتی پێگەی فرۆشتنی ADR و کڕینی پشکی خۆماڵی نزیکەی 47.49 دۆلارە بۆ هەر ADR، واتە 5.85 هێندەی جیاوازی پوختی چاوەڕوانکراو. ئەمە هەمان ئەو مەترسییەیە کە De Jong و هاوکارانی بە ڕێگری سەرەکی ئاربیترایژی دەزانن."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵانەی کە دەبێت لێیان بەدوور بن",
+     "t": [
+      "قازانجی بەرز بە خۆی دەرفەت نییە؛ لە SK hynix قازانجی تێکڕای مانگانە لە دوو مانگدا لە 30.67 بۆ 39.57 لەسەد بەرز بووەوە، واتە پێگەیەک کە لەسەر داخستنی جیاوازییەکە بنیات نرابوو، لە هەمان ماوەدا زیانی دەکرد.",
+      "سنووردارکردنی دەرکردن و هەڵوەشاندنەوەی بەڵگەنامە، سەقفی خاوەندارێتی بیانی و بنەماکانی کۆنترۆڵکردنی دراو لە هەندێک وڵاتدا دەکرێت ڕێگای گۆڕین بە کردەیی دابخات؛ بەبێ ڕێگای گۆڕین، یەکسانی نرخ تەنها سەرچاوەیەکی تیۆرییە.",
+      "فرۆشتنی قەرزکراوی ADR لە ماوەکانی داواکاری گەرمدا دەکرێت گران یان مەحاڵ بێت و بانگهێشتی پارەی گەرەنتی، پێگەکە پێش یەکگرتنەوە دابخات. ئەم بابەتە فێرکارییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێژەی گۆڕینی ADR بۆ پشکی خۆماڵی لە سەرچاوەی فەرمییەوە پشتڕاست کراوەتەوە؟",
+    "نرخی پشکی خۆماڵی، نرخی ADR و نرخی ئاڵوگۆڕی دراو هاوکاتن؟",
+    "قازانجی ئێستا بە تێکڕا یان ناوەندی مێژوویی هەمان هێما بەراورد کراوە؟",
+    "هەموو تێچووی یەک خولی تەواو، لە کرێی بەڵگەنامە تا قەرزکردن، کەم کراونەتەوە؟",
+    "زیانی کاتی لە سیناریۆی فراوانبوونی جیاوازی لەگەڵ سەرمایە و پارەی گەرەنتی بەراورد کراوە؟"
+   ],
+   "mistakes": [
+    "بەراوردکردنی داخستنی نیویۆرک لەگەڵ داخستنی چەند کاتژمێرێک کۆنتر لە بۆرسەی خۆماڵی و ناوهێنانی وەک قازانج.",
+    "گریمانەی سفر بوونی قازانجی هاوسەنگ، لە کاتێکدا هەندێک هێما ساڵانێک بە قازانجی جێگیر مامەڵەیان پێوە دەکرێت.",
+    "پشتگوێخستنی تێچووی قەرزکردن و مەترسی بانگهێشتی پشک لە پێگەی فرۆشتنی قەرزکراوی ADR.",
+    "بەکارهێنانی نرخی ئاڵوگۆڕی دراوی هەڵە یان کۆن بۆ گۆڕینی نرخی خۆماڵی بۆ دۆلار."
+   ],
+   "terms": [
+    [
+     "American Depositary Receipt (ADR)",
+     "بەڵگەنامەیەک کە بانکی سپاردەکار لە ئەمریکا بەرامبەر بە پشکە ڕاگیراوەکانی کۆمپانیایەکی بیانی بڵاوی دەکاتەوە و بە ڕێژەی گۆڕینی دیاریکراو بە پشکی خۆماڵییەوە پەیوەستە."
+    ],
+    [
+     "Price Parity",
+     "بەهای دۆلاری پشکەکانی پشتیوانی ADR بەپێی ڕێژەی گۆڕین و نرخی ئاڵوگۆڕی دراوی هاوکات."
+    ],
+    [
+     "Limits to Arbitrage",
+     "تێچوو و مەترسییەکان وەک تێچووی ڕاگرتن و ئاسۆی نادیاری یەکگرتنەوە کە ڕێگرن لە سڕینەوەی تەواوی لادانی نرخ."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1528,5 +1694,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:12+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:17+00:00"
+  }
  }
 }

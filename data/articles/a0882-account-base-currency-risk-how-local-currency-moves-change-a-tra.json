@@ -352,6 +352,166 @@
      "رابطه‌ای که فاصلهٔ نرخ آتی و نقدی ارز را تقریباً برابر اختلاف نرخ بهرهٔ دو ارز می‌داند."
     ]
    ]
+  },
+  "en": {
+   "title": "Account Base Currency Risk: The impact of local currency volatility on a trader's USD returns",
+   "dek": "A tutorial on quantifying the impact of local currency volatility on a trader's USD returns: from the combined return and combined volatility formulas to risk sizing and approximate hedging costs, using recent one-year data for the Yen and Euro.",
+   "sections": [
+    {
+     "h": "Context: The dollar on track for its eighth week of gains and local currencies under pressure",
+     "t": [
+      "The Dollar Index was at 106.16 on December 21 and has risen 7.85% over the past year; the dollar is on the verge of its eighth consecutive week of gains. In the same period, the EUR/USD rate reached 1.069, with a one-year change of −9.14%; the Australian dollar hit a 17-month low at 0.6400, and the Yen fell below 162 against the dollar, near levels that previously triggered currency intervention.",
+      "For a trader whose account is in a local currency but who measures returns in USD, or vice versa, these movements are not just currency news; they are directly part of their profit and loss. 'Account Base Currency Risk' is often not visible in performance reports because it is recorded in one currency and consumed in another."
+     ]
+    },
+    {
+     "h": "Concept: Combined asset and currency return",
+     "t": [
+      "If the asset return in local currency is r and the change in the value of the local currency against the dollar is s, the USD return is equal to (1+r)×(1+s) minus one. The multiplied term means that the currency return also affects the profit, not just the principal. The variance of the USD return is approximately the sum of the asset variance, the currency variance, and twice their covariance; therefore, the direction of the correlation determines whether the currency exacerbates the risk or offsets part of it.",
+      "There are three common scenarios: an account in local currency and an instrument in USD (USD profit changes upon conversion); an account in USD and living expenses in local currency (real purchasing power changes); and an account in local currency with USD reporting to the investor (reported performance changes)."
+     ]
+    },
+    {
+     "h": "Research evidence: A large portion of currency volatility is systematic, and currency hedging reduces risk",
+     "t": [
+      "Verdelhan (2018) showed that by sorting countries based on dollar beta, two 'high-minus-low' risk factors explain between 18% and 80% of the monthly changes in bilateral exchange rates. This means a large part of a trader's local currency volatility stems from the global dollar cycle and cannot be eliminated by diversifying across several local currencies.",
+      "Campbell, Serfaty-de Medeiros, and Viceira (2010) found that between 1975 and 2005, the US dollar, Euro, and Swiss Franc moved against global stock markets and are attractive for risk-minimizing investors; for bond portfolios, the optimal strategy is close to full currency hedging. Glen and Jorion (1993) also showed that adding currency futures to global bond portfolios provides a statistically significant improvement in risk-adjusted performance."
+     ]
+    },
+    {
+     "h": "Analytical framework: Measurement, decision, and execution",
+     "t": [
+      "Measurement: Record returns in both the account currency and USD, and report the currency contribution separately.",
+      "Position sizing: Define the risk of each trade in the account currency and convert it to USD at the daily rate, as currency volatility itself changes the actual size of the risk.",
+      "Hedging cost: According to covered interest rate parity, the cost or income of hedging is approximately equal to the interest rate differential between the two currencies; the Fed rate is currently in the 4.00% to 4.25% range, and the Bank of Japan rate is 1.50%.",
+      "Correlation: Check whether the local currency weakens or strengthens on days when the market falls; risk-sensitive currencies like the Australian dollar usually move in the same direction as risk."
+     ]
+    },
+    {
+     "h": "Example using today's data: A 10% gain, three different outcomes",
+     "t": [
+      "Step 1, Yen account: Assume a trader has made a hypothetical 10% Yen profit over one year. The dollar has appreciated 3.41% against the Yen; therefore, their USD return is 6.37%.",
+      "Step 2, Euro account: With the same 10% Euro profit and a one-year EUR/USD change of −9.14%, the USD return is effectively −0.05%; the currency decline has consumed the entire trading profit.",
+      "Step 3, Reverse direction: For a trader with a Yen account holding a USD asset with a hypothetical 5% return, the strengthening of the dollar brings the profit to 8.58% in Yen.",
+      "Step 4, Combined volatility: With a hypothetical annual asset volatility of 8% and currency volatility of 6%, if the correlation is zero, the variance of the USD return is 100 (percent squared) and its volatility is 10%; both risks add up, rather than one replacing the other. With a hypothetical correlation of 0.3, the variance reaches 128.8, which is 28.8% higher than in the uncorrelated case.",
+      "Step 5, Risk size and hedging cost: In a hypothetical 10 million Yen account, a 1% risk per trade is 100,000 Yen, which at a rate of 161.684 equals $618.49. The difference between the Fed rate ceiling and the Bank of Japan rate is 2.75 percentage points, which is the approximate estimate of the annual cost of hedging the dollar for a Yen account holder."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The main risk is ignoring the coincidence of a local currency decline with a decline in risky assets: on days of flight to the dollar, a trader with an account in a risk-sensitive currency loses twice. Calculating performance only in the account currency hides this risk.",
+      "Currency hedging involves costs, counterparty risk, and margin requirements, and may yield a different result due to central bank intervention or a sudden rate jump. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record returns in both the account currency and USD.",
+    "Report the contribution of exchange rate changes to profit and loss separately.",
+    "Convert the risk of each trade between the account currency and USD using the daily rate.",
+    "Assess the correlation of the local currency with the traded assets.",
+    "Estimate the approximate hedging cost from the interest rate differential."
+   ],
+   "mistakes": [
+    "Simple addition of asset return and currency return instead of multiplying them.",
+    "Reporting performance only in the account currency and ignoring USD purchasing power.",
+    "Assuming the independence of currency volatility from the volatility of risky assets.",
+    "Believing that diversification across several local currencies eliminates dollar risk."
+   ],
+   "terms": [
+    [
+     "Base Currency",
+     "The currency in which the account balance, margin, and profit and loss are recorded."
+    ],
+    [
+     "Currency Hedge",
+     "Neutralizing the effect of the exchange rate on returns using futures, swaps, or an opposing currency position."
+    ],
+    [
+     "Covered Interest Parity",
+     "The relationship that considers the gap between the forward and spot exchange rates to be approximately equal to the interest rate differential between two currencies."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مەترسیی دراوی بنەمای هەژمار: کاریگەریی گۆڕانکاریی دراوی خۆماڵی لەسەر قازانجی دۆلاریی بازرگان",
+   "dek": "فێرکاریی پێوانەکردنی کاریگەریی گۆڕانکاریی دراوی خۆماڵی لەسەر قازانجی دۆلاریی بازرگان: لە هاوکێشەی قازانجی تێکەڵ و گۆڕانکاریی تێکەڵەوە تا قەبارەی مەترسی و تێچووی خەمڵێنراوی پاراستن (Hedging)، بە بەکارهێنانی داتاکانی ساڵی ڕابردووی یەن و یۆرۆ.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دۆلار لە ڕێڕەوی هەشتەمین هەفتەی بەرزبوونەوەدایە و دراوە خۆماڵییەکان لەژێر گوشاردا",
+     "t": [
+      "شاخصی دۆلار لە ٢١ی کانوونی یەکەم ١٠٦.١٦ بوو و لە ماوەی ساڵێکدا ٧.٨٥٪ گەشەی کردووە؛ دۆلار لە ئاستی هەشتەمین هەفتەی بەدوای یەکی بەرزبوونەوەدایە. لە هەمان ماوەدا ڕێژەی EUR/USD گەیشتە ١.٠٦٩ و گۆڕانکاریی ساڵانەکەی ٩.١٤-٪ بوو؛ دۆلاری ئوسترالی بۆ نزمترین ئاستی ١٧ مانگ لە ٠.٦٤٠٠ دابەزی و یەن بۆ خوار ١٦٢ بەرامبەر دۆلار دابەزی، نزیک لەو ئاستەی کە پێشتر دەستێوەردانی دراوی لێکەوتبووەوە.",
+      "بۆ بازرگانێک کە هەژمارەکەی بە دراوی خۆماڵییە بەڵام قازانجەکەی بە دۆلار دەپێوێت، یان بە پێچەوانەوە، ئەم جوڵانە تەنها هەواڵی دراوی نین؛ بەڵکو ڕاستەوخۆ بەشێکن لە قازانج و زیانی ئەو. مەترسیی «دراوی بنەمای هەژمار» (Account Base Currency Risk) زۆرجار لە ڕاپۆرتی ئەنجامدا نابینرێت، چونکە بە یەک دراو تۆمار دەکرێت و بە دراوێکی تر خەرج دەکرێت."
+     ]
+    },
+    {
+     "h": "چەمک: قازانجی تێکەڵی سەرمایە و دراو",
+     "t": [
+      "ئەگەر قازانجی سەرمایە بە دراوی خۆماڵی r بێت و گۆڕانکاریی بەهای دراوی خۆماڵی بەرامبەر دۆلار s بێت، قازانجی دۆلاری یەکسانە بە (1+r)×(1+s) کەمکردنەوەی یەک. ئەو بەشەی کە لێکدراوە واتە قازانجی دراوی کاریگەری لەسەر قازانجیش دادەنێت، نەک تەنها لەسەر سەرمایەی بنەڕەتی. ڤاریانسی قازانجی دۆلاریش بە نزیکەیی کۆی ڤاریانسی سەرمایە، ڤاریانسی دراو و دوو هێندەی کۆڤاریانسی هەردووکیانە؛ کەواتە ئاڕاستەی پەیوەندییەکە دیاری دەکات کە دراو مەترسییەکە توندتر دەکات یان بەشێکی لادەبات.",
+      "سێ دۆخی باو هەیە: هەژمار بە دراوی خۆماڵی و ئامراز بە دۆلار (قازانجی دۆلاری لە کاتی گۆڕینەوەدا دەگۆڕێت)؛ هەژمار بە دۆلار و تێچووی ژیان بە دراوی خۆماڵی (توانای کڕینی ڕاستەقینە دەگۆڕێت)؛ و هەژمار بە دراوی خۆماڵی لەگەڵ ڕاپۆرتکردنی دۆلاری بۆ وەبەرهێنەر (ئەنجامی ڕاپۆرتکراو دەگۆڕێت)."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: بەشێکی گەورەی گۆڕانکاریی دراو سیستەماتیکە و پاراستنی دراوی مەترسی کەمدەکاتەوە",
+     "t": [
+      "وێردلهان (٢٠١٨) نیشانی دا بە ڕیزبەندکردنی وڵاتان بەپێی بێتای دۆلاری، دوو هۆکاری مەترسیی «بەرز کەمکردنەوەی نزم» لە نێوان ١٨ بۆ ٨٠٪ی گۆڕانکارییە مانگانەکانی ڕێژەی دراوە دوولایەنەکان ڕوون دەکەنەوە. واتە بەشێکی گەورەی گۆڕانکاریی دراوی خۆماڵیی بازرگان دەگەڕێتەوە بۆ سووڕی جیهانیی دۆلار و بە هەمەجۆرکردن لە نێوان چەند دراوێکی خۆماڵیدا لەناو ناچێت.",
+      "کەمپبڵ، سارفاتی-دەمەدیرۆس و ڤیسیرا (٢٠١٠) بۆیان دەرکەوت لە ماوەی ١٩٧٥ بۆ ٢٠٠٥ دۆلاری ئەمریکا، یۆرۆ و فرەنکی سویسری بە پێچەوانەی بازاڕەکانی پشکی جیهانی جوڵاون و بۆ وەبەرهێنەری کەمکەرەوەی مەترسی سەرنجڕاکێشن؛ بۆ پۆرتفۆلیۆی قەرز، ستراتیژیی گونجاو نزیکە لە پاراستنی تەواوی دراوی. گلێن و جۆریۆن (١٩٩٣)یش نیشانیان دا زیادکردنی گرێبەستەکانی داهاتووی دراوی بۆ پۆرتفۆلیۆ جیهانییەکان کە خاوەنی قەرزن، باشتربوونێکی ئاماریی بەرچاو لە ئەنجامی مەترسی و قازانج دروست دەکات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێوانەکردن، بڕیاردان و جێبەجێکردن",
+     "t": [
+      "پێوانەکردن: قازانج هەم بە دراوی هەژمار و هەم بە دۆلار تۆمار بکەن و پشکی دراو بە جیا ڕاپۆرت بکەن.",
+      "قەبارەی پۆزیسیۆن: مەترسیی هەر مامەڵەیەک بە دراوی هەژمار دیاری بکەن و بە ڕێژەی ڕۆژ بۆ دۆلار بیگۆڕن، چونکە گۆڕانکاریی دراو خۆی قەبارەی ڕاستەقینەی مەترسی دەگۆڕێت.",
+      "تێچووی پاراستن: بەپێی یەکسانیی ڕێژەی سوودی پارێزراو، تێچوو یان داهاتی پاراستن بە نزیکەیی یەکسانە بە جیاوازیی ڕێژەی سوودی دوو دراوەکە؛ ڕێژەی فیدراڵی ئێستا لە مەودای ٤.٠٠ بۆ ٤.٢٥٪ و ڕێژەی بانکی ژاپۆن ١.٥٠٪یە.",
+      "پەیوەندی (Correlation): پشکنین بکەن کە ئایا دراوی خۆماڵی لە ڕۆژانی دابەزینی بازاڕدا لاواز دەبێت یان بەهێز؛ دراوە مەترسیدارەکان وەک دۆلاری ئوسترالی بەزۆری هاوئاڕاستە لەگەڵ مەترسی دەجوڵێن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: قازانجێکی ١٠٪، سێ ئەنجامی جیاواز",
+     "t": [
+      "هەنگاوی ١، هەژماری یەنی: گریمان بازرگانێک لە ماوەی ساڵێکدا ١٠٪ قازانجی گریمانەیی یەنی بەدەستهێناوە. دۆلار بەرامبەر یەن ٣.٤١٪ گران بووە؛ کەواتە قازانجی دۆلاریی ئەو ٦.٣٧٪یە.",
+      "هەنگاوی ٢، هەژماری یۆرۆیی: بە هەمان ١٠٪ قازانجی یۆرۆیی و گۆڕانکاریی ساڵانەی ٩.١٤-٪ی EUR/USD، قازانجی دۆلاری بە کردەوە ٠.٠٥-٪یە؛ دابەزینی دراو هەموو قازانجی مامەڵەکەی خواردووە.",
+      "هەنگاوی ٣، ئاڕاستەی پێچەوانە: بۆ بازرگانێک بە هەژماری یەنی کە سەرمایەی دۆلاری بە قازانجی گریمانەیی ٥٪ هەڵگرتووە، بەهێزبوونی دۆلار قازانجەکە دەگەیەنێتە ٨.٥٨٪ی یەنی.",
+      "هەنگاوی ٤، گۆڕانکاریی تێکەڵ: بە گۆڕانکاریی گریمانەیی ساڵانەی سەرمایە ٨٪ و گۆڕانکاریی دراو ٦٪، ئەگەر پەیوەندییەکە سفر بێت ڤاریانسی قازانجی دۆلاری ١٠٠ (سەدا بە توانای دوو) و گۆڕانکارییەکەی ١٠٪یە؛ هەردوو مەترسییەکە کۆ دەبنەوە، نەک یەکێکیان شوێنی ئەوی تر بگرێتەوە. بە پەیوەندیی گریمانەیی ٠.٣ ڤاریانسەکە دەگاتە ١٢٨.٨، واتە ٢٨.٨٪ زیاتر لە دۆخی بێ پەیوەندی.",
+      "هەنگاوی ٥، قەبارەی مەترسی و تێچووی پاراستن: لە هەژماری گریمانەیی ١٠ ملیۆن یەنی، مەترسیی ١٪ی هەر مامەڵەیەک ١٠٠,٠٠٠ یەنە کە بە ڕێژەی ١٦١.٦٨٤ دەکاتە ٦١٨.٤٩ دۆلار. جیاوازیی لوتکەی ڕێژەی فیدراڵی و ڕێژەی بانکی ژاپۆن ٢.٧٥ یەکەی سەدەیە، کە خەمڵاندنی نزیکەیی تێچووی ساڵانەی پاراستنی دۆلارە بۆ خاوەن هەژماری یەنی."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بن",
+     "t": [
+      "مەترسیی سەرەکی، پشتگوێخستنی هاوکاتیی دابەزینی دراوی خۆماڵی لەگەڵ دابەزینی سەرمایە مەترسیدارەکانە: لە ڕۆژانی هەڵاتن بۆ دۆلار، بازرگان بە هەژماری دراوی مەترسیدار دوو جار زیان دەکات. ژماردنی ئەنجام تەنها بە دراوی هەژمار، ئەم مەترسییە دەشارێتەوە.",
+      "پاراستنی دراوی تێچووی هەیە، مەترسیی لایەنی بەرامبەر و پێویستی بە پارەی گەرەنتی هەیە و لەوانەیە بە دەستێوەردانی بانکی ناوەندی یان بازدانی لەناکاوی ڕێژە، ئەنجامێکی جیاوازی هەبێت. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "قازانج هەم بە دراوی هەژمار و هەم بە دۆلار تۆمار بکەن.",
+    "پشکی گۆڕانکاریی ڕێژەی دراو لە قازانج و زیاندا بە جیا ڕاپۆرت بکەن.",
+    "مەترسیی هەر مامەڵەیەک بە ڕێژەی ڕۆژ لە نێوان دراوی هەژمار و دۆلاردا بگۆڕن.",
+    "پەیوەندیی دراوی خۆماڵی لەگەڵ سەرمایە مامەڵەکراوەکان بپێون.",
+    "تێچووی نزیکەیی پاراستن لە جیاوازیی ڕێژەی سوودەوە بخەمڵێنن."
+   ],
+   "mistakes": [
+    "کۆکردنەوەی سادەی قازانجی سەرمایە و قازانجی دراو لە جیاتی لێکدانیان.",
+    "ڕاپۆرتکردنی ئەنجام تەنها بە دراوی هەژمار و پشتگوێخستنی توانای کڕینی دۆلاری.",
+    "گریمانەی سەربەخۆیی گۆڕانکاریی دراو لە گۆڕانکاریی سەرمایە مەترسیدارەکان.",
+    "باوەڕ بەوەی کە هەمەجۆرکردن لە نێوان چەند دراوێکی خۆماڵیدا مەترسیی دۆلار لادەبات."
+   ],
+   "terms": [
+    [
+     "Base Currency",
+     "دراوێک کە پارە، پارەی گەرەنتی و قازانج و زیانی هەژمارەکەی پێ تۆمار دەکرێت."
+    ],
+    [
+     "Currency Hedge",
+     "بێلایەنکردنی کاریگەریی ڕێژەی دراو لەسەر قازانج بە گرێبەستی داهاتوو، سوآپ یان پۆزیسیۆنی پێچەوانەی دراوی."
+    ],
+    [
+     "Covered Interest Parity",
+     "پەیوەندییەک کە مەودای نێوان ڕێژەی داهاتوو و نەقدی دراو بە نزیکەیی یەکسان بە جیاوازیی ڕێژەی سوودی دوو دراوەکە دەزانێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2067,5 +2227,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:08:08+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:08:15+00:00"
+  }
  }
 }

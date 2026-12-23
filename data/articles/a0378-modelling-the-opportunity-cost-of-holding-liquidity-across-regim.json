@@ -449,6 +449,176 @@
      "درصد تغییر تقاضای پول به ازای یک واحد تغییر نرخ بهره در شکل نیمه‌لگاریتمی."
     ]
    ]
+  },
+  "en": {
+   "title": "Modeling opportunity cost and liquidity holdings in different regimes",
+   "dek": "A theoretical and practical guide to determining optimal liquidity size using the Baumol-Tobin inventory model: why operational cash balances shrink with the square root of the interest rate, how to calculate it in the 2020 zero-rate regime, the 2023 peak, and today's rate, and why the precautionary liquidity layer is a function of the volatility regime, not the rate.",
+   "sections": [
+    {
+     "h": "Context: 3-month bill rate above 4 percent and inflation at 3.7 percent",
+     "t": [
+      "On December 9, 2026, the Federal Reserve raised the target range for the federal funds rate by one-quarter of a percentage point to 4 to 4-1/4 percent. In the December 7 auction, 13-week bills were sold at a rate of 4.255 percent, and the stock of short-term Treasury bills reached 7.61 trillion USD at the end of November.",
+      "Annual consumer inflation through November was 3.7 percent; thus, non-interest-bearing cash loses this much purchasing power annually, while liquidity invested in 3-month bills has an approximate real return of 0.555 percentage points. The 10-year yield was also 5.02 percent on December 21.",
+      "Simultaneously, the volatility regime changed rapidly: the VIX was near 36 on November 20 and reached 17.0 on December 21, with a one-month change of -52.63 percent."
+     ]
+    },
+    {
+     "h": "Concept: Two liquidity layers with two different prices",
+     "t": [
+      "The liquidity of any portfolio or business has two layers. The operational layer (Transactions Demand) is for planned payments and inflows/outflows, and its opportunity cost is the interest rate that is foregone. The precautionary layer (Precautionary Demand) is a buffer for unforeseen events, and its size is determined by risk, not the rate.",
+      "Baumol-Tobin model: If Y is total annual withdrawal, b is the fixed cost of each asset-to-cash conversion, and i is the interest rate, the optimal size of each withdrawal C is equal to the square root of 2bY/i, and the average cash balance is C/2 or equivalently Y/2N, where N is the number of withdrawals.",
+      "Key message: The optimal balance changes with the square root of the rate; meaning its elasticity with respect to the interest rate is negative one-half, and a rate jump reduces operational cash less than in direct proportion.",
+      "“Compound interest is invisible at the start and unbelievable at the end; patience is the bridge between the two.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Money demand is sensitive to rates, precautionary cash to risk",
+     "t": [
+      "Ireland (2009) showed that U.S. data after 1980 trace a stable long-run money demand relationship in the form of a Cagan semi-logarithmic function with an interest semi-elasticity of less than 2, and the welfare cost of small deviations from Friedman's zero nominal interest rate rule is \"quite small.\"",
+      "Lucas (2000), using data from 1900 to 1994, estimated that reducing annual inflation from 10 percent to zero is worth slightly less than 1 percent of real income; meaning the cost of holding money in high-inflation regimes is measurable and significant.",
+      "Bates, Kahle & Stulz (2009) found that the cash-to-assets ratio of U.S. industrial firms more than doubled from 1980 to 2006 because corporate cash flows became riskier; the precautionary motive played a significant role, and no consistent evidence was found for the role of agency conflicts."
+     ]
+    },
+    {
+     "h": "Analytical framework: A two-by-two matrix of rate regime and volatility regime",
+     "t": [
+      "Determine the rate regime from the short-term bill rate and update the operational layer using the square root rule.",
+      "Determine the volatility regime from the VIX level or your own cash flow volatility and adjust the precautionary layer accordingly; do not shrink this layer as rates rise.",
+      "Measure the total opportunity cost as the sum of two components: the interest rate multiplied by the average operational balance, plus the yield spread of the precautionary layer relative to the risk-free rate.",
+      "Keep the precautionary layer in a liquid, interest-bearing instrument so that its opportunity cost is limited to the small yield differential rather than the full nominal rate."
+     ]
+    },
+    {
+     "h": "Example using today's data: A hypothetical account in three rate regimes",
+     "t": [
+      "Assumptions (hypothetical): Annual withdrawal of 120,000 USD and a fixed cost of 20 USD per conversion. 2020 regime: range 0 to 1/4 percent, median 0.125 percent. The result of 2bY/i is 3,840,000,000, and its square root reaches 61,967.74 USD with two Newton steps from an initial guess of 60,000; meaning almost half of the annual withdrawal each time.",
+      "2023 regime: range 5-1/4 to 5-1/2 percent, median 5.375 percent. The result of 2bY/i is 89,302,325.58 and the optimal withdrawal size is 9,450.00 USD.",
+      "Today's regime with a 13-week bill rate of 4.255 percent: the result of 2bY/i is 112,808,460.63 and the optimal size is 10,621.15 USD. The average balance is 5,310.58 USD, the annual opportunity cost is 225.97 USD, and the conversion cost is 225.96 USD; the approximate equality of these two components is a feature of the optimal point.",
+      "Square root rule test: Today's rate is 34.04 times the 2020 rate, but the optimal withdrawal has shrunk only 5.83 times; and 5.83 squared is approximately 33.99.",
+      "Precautionary layer: If your hypothetical rule defines a 10,000 USD buffer at a VIX of 17.0 and scales it proportionally with the VIX, it would reach 21,176.47 USD at the past month's level near 36. Such a layer earns 425.50 USD annually in 3-month bills; the same amount as non-interest-bearing cash, with 3.7 percent inflation, loses 370 USD in purchasing power annually."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The Baumol-Tobin model assumes uniform outflow and a fixed conversion cost; in crisis days, the conversion cost (spread, slippage, and settlement delay) jumps, which is the reason for the existence of the precautionary layer.",
+      "Shrinking the precautionary buffer just because the interest rate has risen confuses two independent regimes; the evidence from Bates et al. shows that precautionary cash is a function of cash flow risk.",
+      "The numbers are hypothetical, and for real accounting, the conversion cost, taxes, and default risk of the cash-holding instrument must be assessed separately. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Separate liquidity into operational and precautionary layers.",
+    "Review the operational layer with every change in the rate regime and the square root rule.",
+    "Adjust the precautionary layer based on volatility and cash flow risk.",
+    "Keep precautionary cash in short-term, liquid, and interest-bearing instruments.",
+    "Monitor the real return of cash by subtracting inflation from the short-term bill rate."
+   ],
+   "mistakes": [
+    "Holding total liquidity as non-interest-bearing in a high-rate regime.",
+    "Linear shrinking of operational cash in proportion to rate increases.",
+    "Eliminating the precautionary buffer when market volatility has temporarily calmed.",
+    "Ignoring conversion costs during days of low liquidity."
+   ],
+   "terms": [
+    [
+     "Baumol-Tobin Model",
+     "The money demand inventory model that derives the optimal cash withdrawal size from the balance of conversion costs and interest opportunity costs."
+    ],
+    [
+     "Precautionary Cash",
+     "Liquidity held for unforeseen events whose size is a function of cash flow risk."
+    ],
+    [
+     "Interest Semi-elasticity",
+     "Percentage change in money demand per unit change in the interest rate in semi-logarithmic form."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلکردنی تێچووی هەلی و هەڵگرتنی نەختینە لە ڕژێمە جیاوازەکاندا",
+   "dek": "ڕێبەرێکی تیۆری و پراکتیکی بۆ دیاریکردنی قەبارەی گونجاوی نەختینە بە مۆدێلی یەدەگی بامۆل-توبین: بۆچی یەدەگی نەختینەی کارکردن بە ڕەگی دووجای ڕێژەی سوود بچووک دەبێتەوە، چۆن لە ڕژێمی ڕێژەی سفری ٢٠٢٠، لووتکەی ٢٠٢٣ و ڕێژەی ئەمڕۆدا حیسابی بکەین و بۆچی چینی پارێزگاری نەختینە سەر بە ڕژێمی گۆڕانکارییە نەک ڕێژەی سوود.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ڕێژەی سوودی قەواڵە سێ مانگییەکان سەرووی ٤٪ و هەڵاوسان ٣.٧٪",
+     "t": [
+      "فیدراڵ ڕیزێڤ لە ٩ی کانوونی یەکەمی ٢٠٢٦ مەودای ئامانجی ڕێژەی سوودی فیدراڵی بە چارەکێکی یەکەی سەدی بەرز کردەوە و گەیاندیە ٤ بۆ ٤-١/٤٪. لە زیادکردنی ئاشکرای ٧ی کانووندا، قەواڵەی ١٣ هەفتەیی بە ڕێژەی ٤.٢٥٥٪ فرۆشرا و یەدەگی قەواڵە کورتخایەنەکانی خەزێنە لە کۆتایی مانگی تشرینی دووەمدا گەیشتە ٧.٦١ تریلیۆن دۆلار.",
+      "هەڵاوسانی ساڵانەی بەکاربەر تا تشرینی دووەم ٣.٧٪ بوو؛ کەواتە نەختینەی بێ سوود ساڵانە هەر ئەوەندە هێزی کڕین لەدەست دەدات، لە کاتێکدا نەختینەی وەبەرهێنراو لە قەواڵە سێ مانگییەکاندا قازانجی ڕاستەقینەی نزیکەی ٠.٥٥٥ یەکەی سەدی هەیە. قازانجی ١٠ ساڵەش لە ٢١ی کانووندا ٥.٠٢٪ بوو.",
+      "هاوکات ڕژێمی گۆڕانکاری (VIX) بە خێرایی گۆڕا: VIX لە ٢٠ی تشرینی دووەم نزیکەی ٣٦ بوو و لە ٢١ی کانووندا گەیشتە ١٧.٠، بە گۆڕانکارییەکی مانگانەی -٥٢.٦٣٪."
+     ]
+    },
+    {
+     "h": "چەمک: دوو چینی نەختینە بە دوو نرخی جیاواز",
+     "t": [
+      "نەختینەی هەر سەبەتەیەک یان کار و کاسبییەک دوو چینی هەیە. چینی کارکردن (Transactions Demand) بۆ پارەدان و هاتن و چوونە پلاندانراوەکانە و تێچووی هەلی ئەو، ئەو ڕێژەی سوودەیە کە لەدەست دەچێت. چینی پارێزگاری (Precautionary Demand) وەک قەڵغانێکە بۆ ڕووداوە پێشبینینەکراوەکان و قەبارەکەی مەترسی دیاری دەکات، نەک ڕێژەی سوود.",
+      "مۆدێلی بامۆل-توبین: ئەگەر Y کۆی کێشانەوەی ساڵانە، b تێچووی جێگیری هەر گۆڕینەوەی سەرمایە بۆ نەختینە و i ڕێژەی سوود بێت، قەبارەی گونجاوی هەر کێشانەوەیەک C یەکسانە بە ڕەگی دووجای 2bY/i و یەدەگی مامناوەندی نەختینە C/2 یان هاوتای Y/2N دەبێت کە N ژمارەی کێشانەوەکانە.",
+      "پەیامی سەرەکی: یەدەگی گونجاو بە ڕەگی دووجای ڕێژەی سوود دەگۆڕێت؛ واتە کشانی ئەو بەرامبەر بە ڕێژەی سوود منفی یەک لەسەر دووە و بازدانی ڕێژەی سوود، نەختینەی کارکردن کەمتر لە ڕێژەی ڕاستەوخۆ کەمدەکاتەوە.",
+      "«سوودی لێکدراو لە سەرەتادا بەرچاو ناکەوێت و لە کۆتاییدا باوەڕپێنەکراوە؛ ئارامی ئەو پردەیە کە ئەم دووانە بەیەکەوە دەگەیەنێت.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: داواکاری بۆ پارە هەستیارە بە ڕێژەی سوود، نەختینەی پارێزگاری هەستیارە بە مەترسی",
+     "t": [
+      "ئیرلەند (Ireland, 2009) نیشانی دا داتاکانی ئەمریکا دوای ١٩٨٠ پەیوەندییەکی سەقامگیری درێژخایەنی داواکاری پارە بە شێوەی نیوە-لۆگاریتمی کیگن لەگەڵ نیوە-کشانی سوودی کەمتر لە ٢ دەکێشن و تێچووی خۆشگوزەرانی لادانە کەمەکان لە بنەمای ڕێژەی سوودی سفری فریدمن «زۆر بچووکە».",
+      "لوکاس (Lucas, 2000) بە داتای ١٩٠٠ تا ١٩٩٤ مەزەندەی کرد کەمکردنەوەی هەڵاوسانی ساڵانە لە ١٠٪ بۆ سفر کەمتر لە ١٪ داهاتی ڕاستەقینەی بەهای هەیە؛ واتە تێچووی هەڵگرتنی پارە لە ڕژێمەکانی هەڵاوسانی بەرزدا پێوانەکراو و مانادارە.",
+      "بیتس، کاهله و ستۆڵتز (Bates, Kahle & Stulz, 2009) بۆیان دەرکەوت ڕێژەی نەختینە بۆ سەرمایەی کۆمپانیا پیشەسازییەکانی ئەمریکا لە ١٩٨٠ تا ٢٠٠٦ زیاتر لە دوو هێندە بوو، بەو هۆیەی جەریانی نەختینەی کۆمپانیاکان مەترسیدارتر بوو؛ پاڵنەری پارێزگاری ڕۆڵێکی گرنگی هەبوو و بەڵگەی گونجاو بۆ ڕۆڵی ناکۆکی نوێنەرایەتی نەدۆزرایەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: ماتریکسی دوو لە دووی ڕژێمی ڕێژەی سوود و ڕژێمی گۆڕانکاری",
+     "t": [
+      "ڕژێمی ڕێژەی سوود لە ڕێژەی قەواڵە کورتخایەنەکان دیاری بکەن و چینی کارکردن بە بنەمای ڕەگی دووجا نوێ بکەنەوە.",
+      "ڕژێمی گۆڕانکاری لە ئاستی VIX یان گۆڕانکاری جەریانی نەختینەی خۆتان دیاری بکەن و چینی پارێزگاری بەو پێیە ڕێک بخەن؛ ئەم چینە بە بەرزبوونەوەی ڕێژەی سوود بچووک مەکەنەوە.",
+      "تێچووی هەلی کۆی گشتی بە کۆکردنەوەی دوو بەشەکە هەڵسەنگێنن: ڕێژەی سوود لێکدانی یەدەگی مامناوەندی کارکردن، لەگەڵ جیاوازی قازانجی چینی پارێزگاری لەگەڵ ڕێژەی بێ مەترسی.",
+      "چینی پارێزگاری لە ئامێری نەختینەبوو و سوودداردا هەڵبگرن تا تێچووی هەلی ئەو لە جیاتی ڕێژەی سوودی تەواو، تەنها بە جیاوازییەکی بچووکی قازانج سنووردار بێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: هەژمارێکی گریمانەیی لە سێ ڕژێمی ڕێژەی سووددا",
+     "t": [
+      "گریمانەکان: کێشانەوەی ساڵانەی ١٢٠٠٠٠ دۆلار و تێچووی جێگیری ٢٠ دۆلار بۆ هەر گۆڕینەوەیەک. ڕژێمی ٢٠٢٠: مەودای ٠ بۆ ١/٤٪، ناوەندی ٠.١٢٥٪. ئەنجامی 2bY/i یەکسانە بە ٣٨٤٠٠٠٠٠٠٠ و ڕەگی دووجاکەی بە دوو هەنگاوی نیوتن لە مەزەندەی سەرەتایی ٦٠٠٠٠ دەگاتە ٦١٩٦٧.٧٤ دۆلار؛ واتە نزیکەی نیوەی کێشانەوەی ساڵ لە هەر جارێکدا.",
+      "ڕژێمی ٢٠٢٣: مەودای ٥-١/٤ بۆ ٥-١/٢٪، ناوەندی ٥.٣٧٥٪. ئەنجامی 2bY/i یەکسانە بە ٨٩٣٠٢٣٢٥.٥٨ و قەبارەی گونجاوی کێشانەوە ٩٤٥٠.٠٠ دۆلارە.",
+      "ڕژێمی ئەمڕۆ بە ڕێژەی قەواڵەی ١٣ هەفتەیی ٤.٢٥٥٪: ئەنجامی 2bY/i یەکسانە بە ١١٢٨٠٨٤٦٠.٦٣ و قەبارەی گونجاو ١٠٦٢١.١٥ دۆلارە. یەدەگی مامناوەند ٥٣١٠.٥٨ دۆلار، تێچووی هەلی ساڵانە ٢٢٥.٩٧ دۆلار و تێچووی گۆڕینەوە ٢٢٥.٩٦ دۆلارە؛ یەکسانی نزیکەی ئەم دوو بەشە تایبەتمەندی خاڵی گونجاوە.",
+      "تاقیکردنەوەی بنەمای ڕەگی دووجا: ڕێژەی ئەمڕۆ ٣٤.٠٤ هێندەی ڕێژەی ٢٠٢٠یە، بەڵام کێشانەوەی گونجاو تەنها ٥.٨٣ هێندە بچووک بووەتەوە؛ و ٥.٨٣ بە توانای دوو نزیکەی ٣٣.٩٩یە.",
+      "چینی پارێزگاری: ئەگەر بنەمای گریمانەیی ئێوە قەڵغانی ١٠٠٠٠ دۆلاری لە VIX یەکسان بە ١٧.٠ پێناسە بکات و بە ڕێژەی VIX بیگۆڕێت، لە ئاستی نزیکەی ٣٦ی مانگی ڕابردوو دەگەیشتە ٢١١٧٦.٤٧ دۆلار. چنین چینێک لە قەواڵە سێ مانگییەکاندا ساڵانە ٤٢٥.٥٠ دۆلار سوود وەردەگرێت؛ هەمان بڕە پارە بە شێوەی نەختینەی بێ سوود، بە هەڵاوسانی ٣.٧٪، ساڵانە ٣٧٠ دۆلار هێزی کڕین لەدەست دەدات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بن",
+     "t": [
+      "مۆدێلی بامۆل-توبین جەریانی دەرچوونی یەکسان و تێچووی گۆڕینەوەی جێگیر گریمانە دەکات؛ لە ڕۆژانی قەیراندا تێچووی گۆڕینەوە (سپرید، خلیسکان و دواکەوتنی یەکلاکردنەوە) باز دەدات و هەر ئەمەش هۆکاری بوونی چینی پارێزگارییە.",
+      "بچووککردنەوەی قەڵغانی پارێزگاری تەنها لەبەر ئەوەی ڕێژەی سوود بەرز بووەتەوە، دوو ڕژێمی سەربەخۆ تێکەڵ دەکات؛ بەڵگەی بیتس و هاوکارانی نیشانی دەدات نەختینەی پارێزگاری سەر بە مەترسی جەریانی نەختینەیە.",
+      "ژمارەکان گریمانەیین و بۆ حیسابی ڕاستەقینە دەبێت تێچووی گۆڕینەوە، باج و مەترسی نەهاتنەوەی ئامێری هەڵگرتنی نەختینە بە جیا هەڵسەنگێنرێت. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "نەختینە بۆ دوو چینی کارکردن و پارێزگاری جیا بکەنەوە.",
+    "چینی کارکردن لەگەڵ هەر گۆڕانکارییەکی ڕژێمی ڕێژەی سوود و بنەمای ڕەگی دووجا پێداچوونەوە بۆ بکەن.",
+    "چینی پارێزگاری لەسەر بنەمای گۆڕانکاری و مەترسی جەریانی نەختینە ڕێک بخەن.",
+    "نەختینەی پارێزگاری لە ئامێری کورتخایەن، نەختینەبوو و سوودداردا هەڵبگرن.",
+    "قازانجی ڕاستەقینەی نەختینە بە کەمکردنەوەی هەڵاوسان لە ڕێژەی قەواڵە کورتخایەنەکان چاودێری بکەن."
+   ],
+   "mistakes": [
+    "هەڵگرتنی کۆی نەختینە بە شێوەی بێ سوود لە ڕژێمی ڕێژەی سوودی بەرزدا.",
+    "بچووککردنەوەی هێڵکاری نەختینەی کارکردن بە ڕێژەی بەرزبوونەوەی ڕێژەی سوود.",
+    "لابردنی قەڵغانی پارێزگاری کاتێک گۆڕانکاری بازاڕ بە کاتی هێمن بووەتەوە.",
+    "پشتگوێخستنی تێچووی گۆڕینەوە لە ڕۆژانی نەختینەبوونی کەمدا."
+   ],
+   "terms": [
+    [
+     "Baumol-Tobin Model",
+     "مۆدێلی یەدەگی داواکاری پارە کە قەبارەی گونجاوی کێشانەوەی نەختینە لە هاوسەنگی تێچووی گۆڕینەوە و تێچووی هەلی سوود بەدەست دەهێنێت."
+    ],
+    [
+     "Precautionary Cash",
+     "نەختینەی هەڵگیراو بۆ ڕووداوە پێشبینینەکراوەکان کە قەبارەکەی سەر بە مەترسی جەریانی نەختینەیە."
+    ],
+    [
+     "Interest Semi-elasticity",
+     "ڕێژەی سەدی گۆڕانکاری داواکاری پارە بەرامبەر بە یەک یەکە گۆڕانکاری ڕێژەی سوود لە شێوەی نیوە-لۆگاریتمیدا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1666,5 +1836,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:07:40+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:07:46+00:00"
+  }
  }
 }

@@ -394,6 +394,174 @@
      "تغییر ظاهری میانگین دستمزد به‌دلیل تغییر ترکیب شاغلان، نه تغییر دستمزد افراد."
     ]
    ]
+  },
+  "en": {
+   "title": "Wage Growth Decomposition: The Atlanta Fed Wage Tracker and Inflation Persistence",
+   "dek": "Learn how the Atlanta Fed Wage Growth Tracker is constructed from 12-month matched individual data, why the gap between job switchers and stayers is a signal of inflationary pressure, and how it serves as a test for inflation persistence when combined with productivity and current inflation.",
+   "sections": [
+    {
+     "h": "Context: 3.9% Wage Growth in an Economy with Stagnant Employment",
+     "t": [
+      "The November 2026 employment report was released with nonfarm payrolls nearly unchanged (-6,000) and an unemployment rate of 4.0%, while average hourly earnings grew by 3.0% over 12 months. Simultaneously, headline CPI inflation was 3.7% and core inflation was 2.9% over 12 months.",
+      "The Atlanta Wage Growth Tracker (a 3-month moving average of the median hourly wage growth) stood at 3.9% for November 2026; this figure was 4.1% in August and 4.0% in November 2025. In the published table, the October 2026 figure is blank.",
+      "In the market, the 10-year Treasury yield is at 5.02% and the dollar index is at 106.16; both are sensitive to the question of whether wage growth remains consistent with inflation above target."
+     ]
+    },
+    {
+     "h": "Concept: The Tracker Surveys Fixed Individuals, Not Average Jobs",
+     "t": [
+      "The Atlanta Tracker is constructed from the monthly Current Population Survey (CPS) data: two interviews with the same individual 12 months apart are matched, each individual's hourly wage change is calculated, the median of the distribution of these changes is obtained for each month, and it is finally smoothed with a 3-month moving average.",
+      "This structure has two advantages. First, it reduces the Composition Effect: if low-wage workers exit the market, the average hourly wage appears to rise, but the tracker, which measures the wage change of the same individuals, is less deceived. Second, the median is less sensitive to extreme wages. Conversely, the tracker also incorporates the career progression and experience of the individuals themselves, which is why its level is not equal to the average hourly wage or the Employment Cost Index (ECI).",
+      "The key decomposition is separating Job Switchers from Job Stayers. In November 2026, the median wage growth for switchers was 4.6% and for stayers was 3.4%; in August, the switcher figure was 5.0%.",
+      "“Inflation eats a little of money's meaning every day; whoever misses this thinks they have saved, when they have only waited.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: The Job Ladder, Price Shocks, and Cost Pass-Through",
+     "t": [
+      "Moscarini and Postel-Vinay (2023, NBER) show that productivity differences between jobs create a \"job ladder\"; outside offers accepted by employed workers increase production costs and, due to price stickiness, compress profit margins and create inflationary pressure. As workers climb the ladder, the inflationary effect becomes dominant. This is why the wage gap between switchers and stayers is an important variable.",
+      "Bernanke and Blanchard (2025, American Economic Journal: Macroeconomics) found that most of the pandemic-era inflation surge came from price shocks assuming constant wages, not from a hot labor market; however, a tight labor market has a more persistent effect on wage growth and inflation, and curbing inflation ultimately requires balancing labor supply and demand.",
+      "Peneva and Rudd (2017, Journal of Money, Credit and Banking), using a time-varying parameter VAR model, found little evidence that independent labor cost movements in recent years have had a material effect on price inflation. Thus, the relationship between wages and inflation is bidirectional and unstable and should not be read mechanically."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three Tests for Inflation Persistence with Wage Data",
+     "t": [
+      "Target Consistency Test: Wage growth consistent with 2% inflation is approximately equal to 2% plus the trend of productivity growth. If wage growth is above this threshold, cost pressure on prices remains.",
+      "Ladder Test: Track the gap between switchers and stayers; a shrinking gap means reduced employer competition for employed labor and a reduction in one source of inflationary pressure.",
+      "Real Wage Test: Wage growth minus headline inflation shows whether household purchasing power has improved; positive real wages alongside core inflation lower than headline is a sign that the price shock is being absorbed, not a wage-price spiral.",
+      "Evaluate all three tests with multiple metrics (Tracker, Average Hourly Earnings, ECI); no single metric is complete on its own."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: November 2026 in Three Tests",
+     "t": [
+      "Step 1, Ladder Gap: 4.6 minus 3.4 equals 1.2 percentage points. This gap was 5.0 minus 3.6, or 1.4, in August; thus, the gap has narrowed by 0.2 percentage points.",
+      "Step 2, Real Wage: The 3.9% growth of the tracker minus 3.7% headline inflation equals 0.2 percentage points, and minus 2.9% core inflation equals 1.0 percentage points. Using the average hourly earnings metric (3.0%), the real wage is negative at -0.7 percentage points; the discrepancy between metrics is a message in itself.",
+      "Step 3, Consistency Threshold: The third-quarter productivity report, alongside 4.9% quarterly growth, also provided a figure of 2.4%. If we assume 2.4% as the trend, the threshold is 2% plus 2.4%, or 4.4%, and the tracker growth is 0.5 percentage points below it. Assuming a conservative hypothetical trend productivity of 1.5%, the threshold becomes 3.5% and the tracker is 0.4 percentage points higher.",
+      "Numerical Summary: The ladder gap is narrowing, the tracker has reached 3.9 from 4.1 in August, and the threshold test result depends on the productivity assumption. This means wage data are not currently a sign of intensification, but the productivity assumption determines whether core inflation will sustainably return to target."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Blank months (like October 2026) and the 3-month moving average mean the tracker reacts to trend changes with a lag; do not consider a single number a turning point.",
+      "Do not compare the tracker level directly with average hourly earnings or ECI; definitions differ, and the change in each metric relative to its own history is more meaningful.",
+      "The link between wages and inflation in empirical evidence is weak and variable; the market reaction of bonds and the dollar to a single wage data point may not be aligned with its long-term message. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Compare the total tracker number with the trend of the past three to six months.",
+    "Track the gap between switchers and stayers separately.",
+    "Measure real wages against both headline and core inflation.",
+    "State the trend productivity assumption explicitly and test the sensitivity of the result to it.",
+    "Include at least two other wage metrics alongside the tracker."
+   ],
+   "mistakes": [
+    "Equating the tracker level with average hourly earnings.",
+    "Drawing conclusions from one month despite the moving average and blank months.",
+    "Assuming a wage-price spiral without examining real wages and the ladder gap.",
+    "Ignoring the productivity assumption in the inflation target consistency threshold."
+   ],
+   "terms": [
+    [
+     "Wage Growth Tracker",
+     "The median 12-month hourly wage change of individuals matched in the CPS survey, smoothed with a 3-month moving average."
+    ],
+    [
+     "Job Ladder",
+     "The movement of workers from low-productivity to high-productivity jobs via outside offers that create cost and inflationary pressure."
+    ],
+    [
+     "Composition Effect",
+     "The apparent change in average wages due to changes in the composition of the employed, not changes in individual wages."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکردنەوەی گەشەی مووچە: Atlanta Fed Wage Tracker و سەقامگیریی هەڵاوسان",
+   "dek": "فێربن کە چۆن ئامێری بەدواداچوونی گەشەی مووچەی فیدراڵی ئاتڵانتا (Atlanta Fed Wage Tracker) لە داتای هەمان کەسەکان لە ماوەی ١٢ مانگدا دروست دەکرێت، بۆچی جیاوازیی نێوان گۆڕینی کار و مانەوە لە کار نیشانەی فشاری هەڵاوسانە و چۆن لەگەڵ بەرهەمداری و هەڵاوسانی ئەمڕۆدا دەبێتە تاقیکردنەوەی سەقامگیریی هەڵاوسان.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: مووچەی ٣.٩٪ لە ئابوورییەکی خاوەن کارێکی جێگیردا",
+     "t": [
+      "ڕاپۆرتی کار لە مانگی تشرینی دووەمی ٢٠٢٦ بە نزیکەیی بەبێ گۆڕان لە کارە نەکشتوکاڵییەکان (-٦,٠٠٠) و ڕێژەی بێکاری ٤.٠٪ بڵاوکرایەوە و تێکڕای مووچەی کاتژمێری لە ١٢ مانگدا ٣.٠٪ گەشەی کرد. لە هەمان کاتدا هەڵاوسانی گشتیی نرخی بەکاربەر لە ١٢ مانگدا ٣.٧٪ و هەڵاوسانی بنەڕەتی ٢.٩٪ بوو.",
+      "ئامێری بەدواداچوونی گەشەی مووچەی ئاتڵانتا (تێکڕای جووڵاوی سێ مانگەی ناوەندی گەشەی مووچەی کاتژمێری) بۆ تشرینی دووەمی ٢٠٢٦ لەسەر ٣.٩٪ وەستا؛ ئەم ژمارەیە لە ئابدا ٤.١ و لە تشرینی دووەمی ٢٠٢٥ بەرامبەر ٤.٠ بوو. لە خشتەی بڵاوکراوەدا، ژمارەی تشرینی یەکەمی ٢٠٢٦ بەتاڵە.",
+      "لە بازاڕدا، سوودی قەرزە ١٠ ساڵییەکان لەسەر ٥.٠٢٪ و پێنوێنی دۆلار لەسەر ١٠٦.١٦ تۆمار کراوە؛ هەردووکیان هەستیارن بەرامبەر بەو پرسیارەی کە ئایا گەشەی مووچە هێشتا لەگەڵ هەڵاوسانی سەرووی ئامانجدا گونجاوە یان نا."
+     ]
+    },
+    {
+     "h": "چەمک: ئامێری بەدواداچوون پرسیار لە کەسانی جێگیر دەکات، نەک تێکڕای کارەکان",
+     "t": [
+      "ئامێری بەدواداچوونی ئاتڵانتا لە داتای مانگانەی ڕاپرسیی دانیشتووانی ئێستا (CPS) دروست دەکرێت: دوو چاوپێکەوتن لەگەڵ یەک کەس بە مەودای ١٢ مانگ بەیەکەوە دەبەسترێنەوە، گۆڕانی مووچەی کاتژمێری هەر کەسێک دەپێورێت، ناوەندی دابەشبوونی ئەم گۆڕانکارییانە بۆ هەر مانگێک بەدەست دێت و لە کۆتاییدا بە تێکڕای جووڵاوی سێ مانگە نەرم دەکرێت.",
+      "ئەم پێکهاتەیە دوو سوودی هەیە. یەکەم، کاریگەریی تێکەڵە (Composition Effect) کەم دەکاتەوە: ئەگەر کرێکارانی مووچە کەم لە بازاڕ بچنە دەرەوە، تێکڕای مووچەی کاتژمێری بە ڕواڵەت بەرز دەبێتەوە، بەڵام ئامێری بەدواداچوون کە گۆڕانی مووچەی هەمان کەسەکان دەپێوێت، کەمتر هەڵدەخەڵەتێت. دووەم، ناوەند کەمتر هەستیارە بە مووچە پەڕگیرەکان. لە بەرامبەردا، ئامێری بەدواداچوون پێشکەوتنی پیشەیی و ئەزموونی خودی کەسەکانیش لەخۆ دەگرێت و هەر بۆیە ئاستەکەی لەگەڵ تێکڕای مووچەی کاتژمێری یان پێنوێنی تێچووی کار (ECI) یەکسان نییە.",
+      "شیکردنەوەی سەرەکی، جیاکردنەوەی گۆڕینی کار (Job Switchers) لە مانەوە لە کار (Job Stayers)ە. لە تشرینی دووەمی ٢٠٢٦ گەشەی ناوەندی مووچەی گۆڕینی کار ٤.٦٪ و مانەوە لە کار ٣.٤٪ بوو؛ لە ئابدا، ژمارەی گۆڕینی کار ٥.٠٪ بوو.",
+      "«هەڵئاوسان ڕۆژانە کەمێک لە مانای پارە دەخوات؛ ئەوەی ئەمە نابینێت وا دەزانێت پاشەکەوتی کردووە، لە کاتێکدا تەنها چاوەڕێی کردووە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: پەیژەی پیشەیی، شۆکی نرخ و گواستنەوەی تێچوو",
+     "t": [
+      "مۆسکارینی و پۆستڵ-وینی (٢٠٢٣، NBER) نیشانی دەدەن جیاوازیی بەرهەمداری لەنێوان کارەکاندا «پەیژەیەکی پیشەیی» دروست دەکات؛ پێشنیارە دەرەکییەکان کە کارمەندانی خاوەن کار قبووڵی دەکەن، تێچووی بەرهەمهێنان بەرز دەکەنەوە و بەهۆی لکانی نرخەوە، قازانجی کۆتایی دەگوشێن و فشاری هەڵاوسان دروست دەکەن. هەرچەند کرێکاران لە پەیژەکەدا زیاتر بەرز ببنەوە، کاریگەریی هەڵاوسان زاڵ دەبێت. هەر بۆیە جیاوازیی مووچەی گۆڕینی کار و مانەوە لە کار گۆڕاوێکی گرنگە.",
+      "بێرنانکی و بلانچارد (٢٠٢٥، American Economic Journal: Macroeconomics) بۆیان دەرکەوت زۆربەی بازدانی هەڵاوسانی سەردەمی پەتای کۆرۆنا لە شۆکەکانی نرخەوە بە گریمانەی مووچەی جێگیر هات، نەک لە بازاڕی کاری گەرم؛ بەڵام بازاڕی کاری تەنگ کاریگەرییەکی بەردەوامتری لەسەر گەشەی مووچە و هەڵاوسان هەیە و کۆنترۆڵکردنی هەڵاوسان لە کۆتاییدا پێویستی بە هاوسەنگیی خواست و خستنەڕووی هێزی کار هەیە.",
+      "پەنوا و ڕاد (٢٠١٧، Journal of Money, Credit and Banking) بە مۆدێلی VAR بە پارامێتری گۆڕاو لە کاتدا، بەڵگەی کەمیان دۆزییەوە کە جووڵە سەربەخۆکانی تێچووی هێزی کار لە ساڵانی دواییدا کاریگەریی ماددییان لەسەر هەڵاوسانی نرخ هەبێت. کەواتە پەیوەندیی مووچە و هەڵاوسان دوولایەنە و ناجێگیرە و نابێت بە میکانیکی بخوێنرێتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ تاقیکردنەوەی سەقامگیریی هەڵاوسان بە داتای مووچە",
+     "t": [
+      "تاقیکردنەوەی گونجان لەگەڵ ئامانج: گەشەی مووچەی گونجاو لەگەڵ هەڵاوسانی ٢٪ بە نزیکەیی بەرامبەرە بە ٢ کۆی ڕێڕەوی گەشەی بەرهەمداری. ئەگەر گەشەی مووچە لەم ئاستە بەرزتر بێت، فشاری تێچوو لەسەر نرخەکان دەمێنێتەوە.",
+      "تاقیکردنەوەی پەیژە: جیاوازیی گۆڕینی کار و مانەوە لە کار بەدواداچوون بکەن؛ بچووکبوونەوەی جیاوازییەکە واتە کەمبوونەوەی کێبڕکێی خاوەنکاران بۆ هێزی کاری خاوەن کار و کەمبوونەوەی یەکێک لە سەرچاوەکانی فشاری هەڵاوسان.",
+      "تاقیکردنەوەی مووچەی ڕاستەقینە: گەشەی مووچە کەمکردنی هەڵاوسانی گشتی نیشان دەدات کە هێزی کڕینی خێزان باشتر بووە یان نا؛ مووچەی ڕاستەقینەی ئەرێنی لەگەڵ هەڵاوسانی بنەڕەتیی نزمتر لە گشتی، نیشانەی ئەوەیە کە شۆکی نرخ لە حاڵی مژینە، نەک خولگەی مووچە-نرخ.",
+      "هەر سێ تاقیکردنەوەکە بە چەند پێوەرێک (ئامێری بەدواداچوون، تێکڕای مووچەی کاتژمێری، ECI) بپێون؛ هیچ پێوەرێک بە تەنیا تەواو نییە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: تشرینی دووەمی ٢٠٢٦ لە سێ تاقیکردنەوەدا",
+     "t": [
+      "هەنگاوی ١، جیاوازیی پەیژە: ٤.٦ کەمکردنی ٣.٤ بەرامبەر ١.٢ یەکەی سەدییە. ئەم جیاوازییە لە ئابدا ٥.٠ کەمکردنی ٣.٦ واتە ١.٤ بوو؛ کەواتە جیاوازییەکە ٠.٢ یەکە بچووکتر بووەتەوە.",
+      "هەنگاوی ٢، مووچەی ڕاستەقینە: گەشەی ٣.٩٪ی ئامێری بەدواداچوون کەمکردنی هەڵاوسانی گشتی ٣.٧٪ بەرامبەر ٠.٢ یەکە و کەمکردنی هەڵاوسانی بنەڕەتی ٢.٩٪ بەرامبەر ١.٠ یەکەیە. بە پێوەری تێکڕای مووچەی کاتژمێری (٣.٠٪) مووچەی ڕاستەقینە نەرێنی و بەرامبەر -٠.٧ یەکەیە؛ جیاوازیی پێوەرەکان خۆی پەیامە.",
+      "هەنگاوی ٣، ئاستی گونجان: ڕاپۆرتی بەرهەمداریی وەرزی سێیەم لەگەڵ گەشەی وەرزی ٤.٩٪، ژمارەی ٢.٤٪یشی هێناوە. ئەگەر ٢.٤ بە ڕێڕەو دابنێین، ئاستەکە ٢ کۆی ٢.٤ واتە ٤.٤٪ە و گەشەی ئامێری بەدواداچوون ٠.٥ یەکە لە ژێر ئەوەدایە. بە گریمانەی پارێزکارانەی گریمانەیی بەرهەمداریی ڕێڕەوی ١.٥٪، ئاستەکە دەبێتە ٣.٥ و ئامێری بەدواداچوون ٠.٤ یەکە بەرزترە.",
+      "کۆتاییهێنان بە ژمارە: جیاوازیی پەیژە لە حاڵی تەسکبوونەوەدایە، ئامێری بەدواداچوون لە ٤.١ لە ئابدا گەیشتووەتە ٣.٩ و ئەنجامی تاقیکردنەوەی ئاستەکە بە گریمانەی بەرهەمدارییەوە بەندە. واتە داتاکانی مووچە ئێستا نیشانەی توندبوونەوە نین، بەڵام گریمانەی بەرهەمداری دیاری دەکات ئایا هەڵاوسانی بنەڕەتی بە شێوەیەکی سەقامگیر بۆ ئامانج دەگەڕێتەوە یان نا."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت لێیان بەدوور بن",
+     "t": [
+      "مانگە بەتاڵەکان (وەک تشرینی یەکەمی ٢٠٢٦) و تێکڕای جووڵاوی سێ مانگە واتە ئامێری بەدواداچوون بە دواکەوتنەوە کاردانەوەی بۆ گۆڕانی ئاراستە دەبێت؛ ژمارەیەک بە خاڵی وەرچەرخان مەزانن.",
+      "ئاستی ئامێری بەدواداچوون ڕاستەوخۆ لەگەڵ تێکڕای مووچەی کاتژمێری یان ECI بەراورد مەکەن؛ پێناسەکان جیاوازن و گۆڕانی هەر پێوەرێک بەرامبەر بە ڕابردووی خۆی واتادارترە.",
+      "پەیوەندیی مووچە و هەڵاوسان لە بەڵگە ئەزموونییەکاندا لاواز و گۆڕاوە؛ کاردانەوەی بازاڕی قەرز و دۆلار بەرامبەر بە داتایەکی مووچە لەوانەیە لەگەڵ پەیامی درێژخایەنی ئەودا هاوئاراستە نەبێت. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ژمارەی گشتیی ئامێری بەدواداچوون لەگەڵ ڕێڕەوی سێ بۆ شەش مانگی ڕابردوو بەراورد بکەن.",
+    "جیاوازیی گۆڕینی کار و مانەوە لە کار بە جیا بەدواداچوون بکەن.",
+    "مووچەی ڕاستەقینە هەم لەگەڵ هەڵاوسانی گشتی و هەم لەگەڵ هەڵاوسانی بنەڕەتی بپێون.",
+    "گریمانەی بەرهەمداریی ڕێڕەو بە ڕاشکاوی بنووسن و هەستیاریی ئەنجامەکە بەرامبەر بەوە بپێون.",
+    "بە کەمترین دوو پێوەری تری مووچە لە تەنیشت ئامێری بەدواداچوون دابنێن."
+   ],
+   "mistakes": [
+    "بە یەکسان زانینی ئاستی ئامێری بەدواداچوون لەگەڵ تێکڕای مووچەی کاتژمێری.",
+    "دەرەنجامگرتن لە یەک مانگ لەگەڵ بوونی تێکڕای جووڵاو و مانگە بەتاڵەکان.",
+    "گریمانەی خولگەی مووچە-نرخ بەبێ پشکنینی مووچەی ڕاستەقینە و جیاوازیی پەیژە.",
+    "پشتگوێخستنی گریمانەی بەرهەمداری لە ئاستی گونجان لەگەڵ ئامانجی هەڵاوسان."
+   ],
+   "terms": [
+    [
+     "Wage Growth Tracker",
+     "ناوەندی گۆڕانی ١٢ مانگەی مووچەی کاتژمێری کەسە جووتکراوەکان لە ڕاپرسیی CPS، نەرمکراو بە تێکڕای جووڵاوی سێ مانگە."
+    ],
+    [
+     "Job Ladder",
+     "گواستنەوەی کارمەندان لە کارە بەرهەمداری کەمەوە بۆ بەرهەمداری بەرز لە ڕێگەی پێشنیارە دەرەکییەکانەوە کە تێچوو و فشاری هەڵاوسان دروست دەکات."
+    ],
+    [
+     "Composition Effect",
+     "گۆڕانی ڕواڵەتیی تێکڕای مووچە بەهۆی گۆڕانی پێکهاتەی خاوەن کار، نەک گۆڕانی مووچەی کەسەکان."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1620,5 +1788,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:04:52+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:04:57+00:00"
+  }
  }
 }

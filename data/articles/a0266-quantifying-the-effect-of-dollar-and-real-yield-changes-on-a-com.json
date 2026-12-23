@@ -421,6 +421,178 @@
      "واکنش اولیهٔ قیمت فراتر از سطح تعادلی بلندمدت پس از شوک پولی."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the Impact of Dollar Fluctuations and Real Yields on a Commodity Basket",
+   "dek": "An educational guide on quantifying the contribution of two macroeconomic factors—the Dollar Index and the 10-year real yield—to the returns of a weighted commodity basket; from official BCOM index weights and a two-factor model to decomposing returns into factor contributions and commodity-specific residuals, using data from the current month.",
+   "sections": [
+    {
+     "h": "Context: Dollar at a 20-month high and real yields on the rise",
+     "t": [
+      "The Bloomberg Commodity Index (BCOM) has fallen 1.2% this month as of December 11, with its year-to-date return reaching approximately 19%. The broad Bloomberg Dollar Index has hit a 20-month high, growing 5% over four months; Saxo Bank describes the dollar's strength as the \"primary obstacle for commodities, especially metals.\"",
+      "The 10-year real yield on Treasury Inflation-Protected Securities (TIPS) was 2.84% on December 18; this figure was 2.60% on October 30 and 1.93% on December 31, 2025. According to the site's data, the dollar index has risen 2.18% in one month and 7.85% in one year.",
+      "Commodities, however, have not moved in unison: gold is up 2.61% in one month and down 17.78% in one year, silver has fallen 38.7% in one year, Brent has grown 55.28% in one year, and WTI oil has fallen 15.47% in one month. The question is what share of these movements is attributable to the dollar and real yields."
+     ]
+    },
+    {
+     "h": "Concept: Two-factor model and return decomposition",
+     "t": [
+      "In the two-factor model, the return of commodity i in a period equals the dollar beta multiplied by the percentage change in the dollar index, plus the real yield beta multiplied by the change in real yield (in percentage points), plus the residual. The basket return is the weighted average of component returns, and the basket beta is the weighted average of component betas.",
+      "The dollar channel is simple: commodities are priced in dollars, and a more expensive dollar reduces the purchasing power of non-US consumers. The real yield channel relates to the opportunity cost of holding inventory: a higher real rate reduces the incentive to hold commodity stocks and, for non-cash-flow assets like gold, increases the opportunity cost.",
+      "“The dollar index is the barometer of the world's financial weather; when it rises, risk assets usually find it harder to breathe.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Real rates, the dollar, and commodity co-movement",
+     "t": [
+      "Frankel (2006) argued that low real interest rates lead to high real commodity prices, compared this theory to Dornbusch's Overshooting model, and showed that this relationship is empirically confirmed; one of the channels is the negative effect of interest rates on the propensity to hold inventory.",
+      "Akram (2009) showed that a weaker dollar leads to higher commodity prices and that oil and industrial raw material prices exhibit overshooting behavior. Erb & Harvey (2013) reported a correlation of -0.82 between the 10-year real yield and the real price of gold for monthly data since the inception of TIPS trading in 1997, though this figure decreases to -0.31 in the longer UK sample.",
+      "Tang & Xiong (2012) showed that concurrent with the growth of index investment since the early 2000s, the futures prices of non-energy commodities have become increasingly correlated with oil; meaning common macro factors have a larger share in basket returns and intra-basket diversification is less than it appears."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four steps to decompose basket returns",
+     "t": [
+      "Obtain weights from an official source; for 2027, the BCOM target weight for gold is 14.9297570%, silver 4.5559810%, Brent 8.5855690%, and WTI 6.4144310%. If analyzing only a portion of the index, re-normalize the weights to the sum of the sub-basket.",
+      "Estimate betas using a rolling regression of each commodity's weekly returns against changes in the dollar index and changes in real yields, and assess their stability across sub-periods; the correlation between gold and real yields has varied from -0.82 to -0.31 depending on the period.",
+      "Calculate each factor's contribution: basket beta multiplied by the factor change. The sum of the two contributions is the \"explained return.\"",
+      "Read the residual: actual basket return minus the explained return. A large residual means commodity-specific supply and demand factors (such as inventory, production, or geopolitics) have been dominant.",
+      "Standardize the time window for all inputs; combining a one-month dollar change with a two-month real yield change distorts the factor contributions."
+     ]
+    },
+    {
+     "h": "Example using today's data: A four-commodity basket with BCOM weights",
+     "t": [
+      "Step 1, sub-basket weight: The sum of the four components' weights is 34.485738%. The weighted share of gold in the sub-basket becomes 43.29%.",
+      "Step 2, one-month basket return: With one-month changes in gold (2.61%), silver (-0.14%), Brent (1.44%), and WTI (-15.47%), the weighted sum is -48.5392 and the basket return is -1.41%.",
+      "Step 3, factor changes: The dollar index has risen 2.18% in one month. The real yield reached 2.84% on December 18 from 2.95% on December 3, but has risen 0.24 percentage points since October 30; for approximate consistency with the one-month window, we use the longer 0.24 change and note this discrepancy.",
+      "Step 4, factor contributions with hypothetical basket betas: Dollar beta of -0.8 and real yield beta of -4% per percentage point. The dollar contribution is -1.744%, the real yield contribution is -0.96%, and the explained return is -2.704%.",
+      "Step 5, residual: -1.41 minus -2.704 equals +1.294%. This means the basket fell less than what the two macro factors \"dictated,\" and specific factors, including the 12.9% weekly jump in Brent, have offset part of the dollar pressure.",
+      "Step 6, long-term picture: The real yield has risen 0.91 percentage points from the end of 2025 to December 18; with the same hypothetical beta, the real yield contribution in this period becomes -3.64%, which explains only part of gold's 17.78% annual decline."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The betas in this example are hypothetical, and real betas are unstable; Erb & Harvey's evidence shows that the strength of the relationship between real yields and gold varies significantly across periods and countries.",
+      "The dollar and real yields are correlated; if you include both in the model without controlling for collinearity, the contribution of each factor may be misestimated, although the sum of the two contributions is more valid.",
+      "Return decomposition is a tool for understanding the past, not for predicting future commodity prices; use it to gauge basket sensitivity. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have taken the weights from the official index source and re-normalized them for the sub-basket.",
+    "I have standardized the time window for the dollar change, real yield, and commodity returns.",
+    "I have estimated the betas using rolling regression and tested their stability.",
+    "I have reported the residual separately and examined commodity-specific factors.",
+    "I have controlled for the collinearity between the dollar and real yields."
+   ],
+   "mistakes": [
+    "Attributing all commodity declines to the dollar and ignoring the residual.",
+    "Using nominal yields instead of real yields on inflation-protected securities.",
+    "Summing percentage changes without weighting and re-normalization.",
+    "Generalizing the beta of one period to all monetary policy regimes."
+   ],
+   "terms": [
+    [
+     "Real Yield",
+     "Yield on inflation-protected securities (TIPS); the interest rate after deducting expected inflation."
+    ],
+    [
+     "Factor Attribution",
+     "Decomposing asset returns into the contribution of common factors and a specific residual."
+    ],
+    [
+     "Overshooting",
+     "The initial price reaction exceeding the long-term equilibrium level following a monetary shock."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمیکردنی کاریگەریی گۆڕانکارییەکانی دۆلار و سوودی ڕاستەقینە لەسەر سەبەتەی کاڵاکان",
+   "dek": "فێرکاریی کەمیکردنی پشکی دوو هۆکاری سەرەکی، واتە پێوەرەی دۆلار و سوودی ڕاستەقینەی قەواڵە داراییەکانی ١٠ ساڵە، لە قازانجی سەبەتەیەکی کاڵایی کێشدار؛ لە کێشە فەرمییەکانی پێوەرەی BCOM و مۆدێلی دوو هۆکارییەوە تا دابەشکردنی قازانج بەسەر پشکی هۆکارەکان و پاشماوەی تایبەت بە هەر کاڵایەک، بە داتاکانی هەمان مانگ.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دۆلار لە لووتکەی بیست مانگەی خۆیدایە و سوودی ڕاستەقینەش لە بەرزبوونەوەدایە",
+     "t": [
+      "پێوەرەی کاڵایی بلومبێرگ (BCOM) تا ١١ی دیسەمبەر لەم مانگەدا ١.٢٪ دابەزیوە و قازانجی لە سەرەتای ساڵەوە گەیشتووەتە نزیکەی ١٩٪. پێوەرەی بەرفراوانی دۆلاری بلومبێرگ گەیشتووەتە بەرزترین ئاستی ٢٠ مانگەی خۆی و لە ماوەی چوار مانگدا ٥٪ گەشەی کردووە؛ ساکسۆ بانک بەهێزیی دۆلار بە «کۆسپێکی سەرەکی بۆ کاڵاکان، بەتایبەت کانزاکان» وەسف دەکات.",
+      "سوودی ڕاستەقینەی ١٠ ساڵەی قەواڵە هەڵاوساوییەکان (TIPS) لە ١٨ی دیسەمبەر ٢.٨٤٪ بوو؛ ئەم ژمارەیە لە ٣٠ی ئۆکتۆبەر ٢.٦٠٪ و لە ٣١ی دیسەمبەری ٢٠٢٥ بەرامبەر ١.٩٣٪ بووە. بەپێی داتای ماڵپەڕەکە، پێوەرەی دۆلار لە ماوەی مانگێکدا ٢.١٨٪ و لە ماوەی ساڵێکدا ٧.٨٥٪ بەرز بووەتەوە.",
+      "بەڵام کاڵاکان بە یەک ئاڕاستە نەجوڵاون: زێڕ لە مانگێکدا ٢.٦١٪ بەرز بووەتەوە و لە ساڵێکدا ١٧.٧٨٪ دابەزیوە، زیو لە ساڵێکدا ٣٨.٧٪ دابەزیوە، برێنت لە ساڵێکدا ٥٥.٢٨٪ گەشەی کردووە و نەوتی WTI لە مانگێکدا ١٥.٤٧٪ دابەزینی بەخۆیەوە بینیوە. پرسیارەکە ئەوەیە چ پشکێک لەم جوڵانە دەگەڕێتەوە بۆ دۆلار و سوودی ڕاستەقینە."
+     ]
+    },
+    {
+     "h": "چەمک: مۆدێلی دوو هۆکاری و دابەشکردنی قازانج",
+     "t": [
+      "لە مۆدێلی دوو هۆکاریدا، قازانجی کاڵای i لە ماوەیەکدا بەرامبەرە بە بێتای دۆلار لێکدانی ڕێژەی گۆڕانکاریی پێوەرەی دۆلار، لەگەڵ بێتای سوودی ڕاستەقینە لێکدانی گۆڕانکاریی سوودی ڕاستەقینە (بە یەکەی ڕێژە)، لەگەڵ پاشماوە. قازانجی سەبەتەکە، تێکڕای کێشداری قازانجی پێکهاتەکانە و بێتای سەبەتەکەش تێکڕای کێشداری بێتاکانی پێکهاتەکانە.",
+      "کەناڵی دۆلار سادەیە: کاڵاکان بە دۆلار نرخ دادەنرێن و دۆلاری گرانتر هێزی کڕینی بەکاربەرانی نائەمریکی کەمدەکاتەوە. کەناڵی سوودی ڕاستەقینە دەگەڕێتەوە بۆ تێچووی هەلی هەڵگرتن: ڕێژەی ڕاستەقینەی بەرزتر ئارەزووی هەڵگرتنی کۆگای کاڵا کەمدەکاتەوە و بۆ سەرمایەی بێ جەریانی نەختینە وەک زێڕ، تێچووی هەلی بەرز دەکاتەوە.",
+      "«پێوەری دۆلار پەستانپێوی کەشی دارایی جیهانە؛ کاتێک بەرز دەبێتەوە، سامانە پڕمەترسییەکان زۆربەی جار هەناسەیان تەنگ دەبێت.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: ڕێژەی ڕاستەقینە، دۆلار و هاوجوڵیی کاڵاکان",
+     "t": [
+      "فرانکل (Frankel, 2006) مشتومڕی ئەوەی کرد کە ڕێژەی سوودی ڕاستەقینەی نزم دەبێتە هۆی نرخی ڕاستەقینەی بەرزی کاڵا، ئەم تیۆرییەی بە فراوانتربوون (Overshooting)ی دۆرنبوش بەراورد کرد و نیشانی دا کە ئەم پەیوەندییە لە ڕووی ئەزموونییەوە پشتڕاست دەکرێتەوە؛ یەکێک لە کەناڵەکان کاریگەریی نەرێنیی ڕێژەی سوودە لەسەر ئارەزووی هەڵگرتنی کۆگا.",
+      "ئەکرەم (Akram, 2009) نیشانی دا دۆلاری لاوازتر دەبێتە هۆی نرخی بەرزی کاڵا و نرخی نەوت و ماددە خاوە پیشەسازییەکان ڕەفتاری فراوانتربوونیان هەیە. ئارب و هارڤی (Erb & Harvey, 2013) بۆ داتای مانگانە لە سەرەتای مامەڵەکانی TIPS لە ١٩٩٧ هاوبەستەیی سوودی ڕاستەقینەی ١٠ ساڵە و نرخی ڕاستەقینەی زێڕیان بە نەرێنی ٠.٨٢ ڕاگەیاند، بەڵام لە نموونەی درێژخایەنی بەریتانیادا ئەم ژمارەیە بۆ نەرێنی ٠.٣١ دادەبەزێت.",
+      "تانگ و شیۆنگ (Tang & Xiong, 2012) نیشانیان دا هاوکات لەگەڵ گەشەی وەبەرهێنانی پێوەرەیی لە سەرەتای دەیەی ٢٠٠٠، نرخی داهاتووی کاڵاکانی غەیری وزە بە شێوەیەکی بەرچاو لەگەڵ نەوت هاوبەستە بووە؛ واتە هۆکارە هاوبەشە گەورەکان پشکی گەورەتریان لە قازانجی سەبەتەکەدا هەیە و جۆراوجۆرکردن لەناو سەبەتەکەدا کەمترە لەوەی دەردەکەوێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار هەنگاو بۆ دابەشکردنی قازانجی سەبەتە",
+     "t": [
+      "کێشەکان لە سەرچاوەیەکی فەرمییەوە وەربگرە؛ بۆ ٢٠٢٧ کێشی ئامانجی BCOM بۆ زێڕ ١٤.٩٢٩٧٥٧٠، زیو ٤.٥٥٥٩٨١٠، برێنت ٨.٥٨٥٥٦٩٠ و WTI بەرامبەر ٦.٤١٤٤٣١٠٪یە. ئەگەر تەنها بەشێکی پێوەرەکە شیکاری دەکەیت، کێشەکان بۆ کۆی ژێر سەبەتەکە دووبارە ڕێکبخەرەوە.",
+      "بێتاکان بە ڕێگرێسۆنی خولاوەی قازانجی هەفتانەی هەر کاڵایەک لەسەر گۆڕانکاریی پێوەرەی دۆلار و گۆڕانکاریی سوودی ڕاستەقینە مەزەندە بکە و سەقامگیرییان لە ژێر قۆناغەکاندا هەڵبسەنگێنە؛ هاوبەستەیی زێڕ و سوودی ڕاستەقینە بەپێی قۆناغ لە نەرێنی ٠.٨٢ بۆ نەرێنی ٠.٣١ گۆڕاوە.",
+      "پشکی هەر هۆکارێک حیساب بکە: بێتای سەبەتە لێکدانی گۆڕانکاریی هۆکار. کۆی دوو پشکەکە «قازانجی ڕوونکراوە»یە.",
+      "پاشماوەکە بخوێنەرەوە: قازانجی ڕاستەقینەی سەبەتە کەمکردنی قازانجی ڕوونکراوە. پاشماوەی گەورە واتە هۆکارەکانی خستنەڕوو و داخوازیی تایبەت بە کاڵاکان (وەک کۆگا، بەرهەمهێنان یان جیۆپۆلیتیک) زاڵ بوون.",
+      "پەنجەرەی کاتیی هەموو داتاکان یەکبخە؛ گۆڕانکاریی دۆلاری مانگانە لەگەڵ گۆڕانکاریی سوودی ڕاستەقینەی دوو مانگە تێکەڵکردن، پشکی هۆکارەکان تێکدەدات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: سەبەتەی چوار کاڵایی بە کێشەکانی BCOM",
+     "t": [
+      "هەنگاوی ١، کێشی ژێر سەبەتە: کۆی کێشی چوار پێکهاتەکە ٣٤.٤٨٥٧٣٨٪یە. پشکی کێشداری زێڕ لە ژێر سەبەتەکەدا دەبێتە ٤٣.٢٩٪.",
+      "هەنگاوی ٢، قازانجی مانگانەی سەبەتە: بە گۆڕانکارییە مانگانەکانی زێڕ (٢.٦١)، زیو (نەرێنی ٠.١٤)، برێنت (١.٤٤) و WTI (نەرێنی ١٥.٤٧٪)، کۆی کێشدار نەرێنی ٤٨.٥٣٩٢ و قازانجی سەبەتە نەرێنی ١.٤١٪یە.",
+      "هەنگاوی ٣، گۆڕانکاریی هۆکارەکان: پێوەرەی دۆلار لە مانگێکدا ٢.١٨٪ بەرز بووەتەوە. سوودی ڕاستەقینە لە ٢.٩٥ لە ٣ی دیسەمبەر گەیشتووەتە ٢.٨٤ لە ١٨ی دیسەمبەر، بەڵام لە ٣٠ی ئۆکتۆبەرەوە ٠.٢٤ یەکەی ڕێژە بەرز بووەتەوە؛ بۆ گونجان لەگەڵ پەنجەرەی مانگانە، لە گۆڕانکاریی درێژتری ٠.٢٤ کەڵک وەردەگرین و ئەم ناهەماهەنگییە لەبەرچاو دەگرین.",
+      "هەنگاوی ٤، پشکی هۆکارەکان بە بێتا گریمانەیییەکانی سەبەتە: بێتای دۆلار نەرێنی ٠.٨ و بێتای سوودی ڕاستەقینە نەرێنی ٤٪ بەرامبەر هەر یەکەی ڕێژە. پشکی دۆلار نەرێنی ١.٧٤٤، پشکی سوودی ڕاستەقینە نەرێنی ٠.٩٦ و قازانجی ڕوونکراوە نەرێنی ٢.٧٠٤٪یە.",
+      "هەنگاوی ٥، پاشماوە: نەرێنی ١.٤١ کەمکردنی نەرێنی ٢.٧٠٤ بەرامبەر ئەرێنی ١.٢٩٤٪یە. واتە سەبەتەکە کەمتر لەوەی دوو هۆکارە سەرەکییەکە «پێویستیان دەکرد» دابەزیوە و هۆکارە تایبەتەکان، لەوانە بازدانی ١٢.٩٪ی هەفتانەی برێنت، بەشێکی فشاری دۆلاریان قەرەبوو کردووەتەوە.",
+      "هەنگاوی ٦، وێنەی درێژخایەن: سوودی ڕاستەقینە لە کۆتایی ٢٠٢٥ تا ١٨ی دیسەمبەر ٠.٩١ یەکەی ڕێژە بەرز بووەتەوە؛ بە هەمان بێتای گریمانەیی، پشکی سوودی ڕاستەقینە لەم قۆناغەدا نەرێنی ٣.٦٤٪ دەبێت کە تەنها بەشێکی دابەزینی ١٧.٧٨٪ی ساڵانەی زێڕ ڕوون دەکاتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "بێتاکانی ئەم نموونەیە گریمانەیین و بێتای ڕاستەقینە ناجێگیرە؛ بەڵگەکانی ئارب و هارڤی نیشانی دەدەن هێزی پەیوەندیی سوودی ڕاستەقینە و زێڕ لە نێوان قۆناغەکان و وڵاتاندا گۆڕانکاریی زۆری بەسەردا دێت.",
+      "دۆلار و سوودی ڕاستەقینە بەیەکەوە هاوبەستەن؛ ئەگەر هەردووکیان بەبێ کۆنتڕۆڵکردنی هاوخەتی (multicollinearity) بخەیتە ناو مۆدێلەکەوە، پشکی هەر هۆکارێک لەوانەیە بە هەڵە مەزەندە بکرێت، هەرچەندە کۆی دوو پشکەکە متمانەپێکراوترە.",
+      "دابەشکردنی قازانج ئامرازێکە بۆ تێگەیشتن لە ڕابردوو، نەک پێشبینیکردنی نرخی داهاتووی کاڵاکان؛ بۆ هەڵسەنگاندنی هەستیاریی سەبەتەکە بەکاری بهێنە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "کێشەکانم لە سەرچاوەی فەرمیی پێوەرەکە وەرگرتووە و بۆ ژێر سەبەتەکە دووبارە ڕێکمخستوونەتەوە.",
+    "پەنجەرەی کاتیی گۆڕانکاریی دۆلار، سوودی ڕاستەقینە و قازانجی کاڵاکانم یەکخستووە.",
+    "بێتاکانم بە ڕێگرێسۆنی خولاوە مەزەندە کردووە و سەقامگیرییەکەیانم تاقیکردووەتەوە.",
+    "پاشماوەکەم بە جیا ڕاگەیاندووە و هۆکارە تایبەتەکانی کاڵاکانم لێکۆڵینەوە لێ کردووە.",
+    "هاوخەتیی دۆلار و سوودی ڕاستەقینەم کۆنتڕۆڵ کردووە."
+   ],
+   "mistakes": [
+    "پاڵدانی هەموو دابەزینی کاڵاکان بۆ دۆلار و پشتگوێخستنی پاشماوە.",
+    "بەکارهێنانی قازانجی ناوی (nominal) لە جیاتی قازانجی ڕاستەقینەی قەواڵە هەڵاوساوییەکان.",
+    "کۆکردنەوەی گۆڕانکارییە ڕێژەییەکان بەبێ کێشدانان و دووبارە ڕێکخستنەوە.",
+    "گشتاندنی بێتای قۆناغێک بۆ هەموو ڕژێمەکانی سیاسەتی نەختینەیی."
+   ],
+   "terms": [
+    [
+     "Real Yield",
+     "قازانجی قەواڵە هەڵاوساوییەکان (TIPS)؛ ڕێژەی سوود دوای لێدەرکردنی هەڵاوسانی چاوەڕوانکراو."
+    ],
+    [
+     "Factor Attribution",
+     "دابەشکردنی قازانجی سەرمایە بەسەر پشکی هۆکارە هاوبەشەکان و پاشماوەی تایبەت."
+    ],
+    [
+     "Overshooting",
+     "کاردانەوەی سەرەتایی نرخ زیاتر لە ئاستی هاوسەنگیی درێژخایەن دوای شۆکی نەختینەیی."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2153,5 +2325,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:34+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:41+00:00"
+  }
  }
 }

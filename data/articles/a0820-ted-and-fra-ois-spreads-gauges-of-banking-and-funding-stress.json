@@ -386,6 +386,184 @@
      "تسهیلات ریپوی دائمی فدرال رزرو که تأمین مالی وثیقه‌دار کوتاه‌مدت را در اختیار مؤسسات واجد شرایط می‌گذارد."
     ]
    ]
+  },
+  "en": {
+   "title": "TED spread and FRA-OIS: Gauges of banking and funding stress",
+   "dek": "A theoretical and practical guide to measuring USD funding stress using the TED spread, Libor-OIS, and FRA-OIS, and their alternatives following the cessation of Libor, with calculations based on year-end 2026 stress in the repo market.",
+   "sections": [
+    {
+     "h": "Context: Year-end stress in the USD repo market",
+     "t": [
+      "According to a Reuters report on December 18, 2026, the repo rate for the year-end transition period was priced at approximately 4.34%; 9 basis points above the Federal Reserve's target range of 4.0% to 4.25%. Banks and financial institutions borrowed nearly $99 billion from the Federal Reserve's Standing Repo Facility (SRF) over three trading sessions from late November to early December, and the Federal Reserve announced the purchase of $10 billion in Treasury securities through mid-January.",
+      "Meanwhile, the 10-year US Treasury yield closed at 5.02% on December 21, the US Dollar Index at 106.16, and the VIX reached 17.0 with a one-month change of -52.63%. This implies that the equity market has calmed, but the USD funding pipeline is under pressure at year-end; hence, specialized banking stress gauges are important."
+     ]
+    },
+    {
+     "h": "Concept: What TED and FRA-OIS isolate",
+     "t": [
+      "The TED spread is the difference between interbank lending rates and the short-term US government debt rate. Its standard version on FRED was the difference between the three-month USD Libor and three-month Treasury bills, reflecting perceived credit risk. Outside of crises, this spread typically remains between 10 and 50 basis points.",
+      "The TED spread measures two components: bank credit risk and the \"safe haven\" demand for Treasury securities. The Libor-OIS spread is less prone to this issue because the Overnight Index Swap (OIS) rate represents the expected average policy rate for the same period, and the remaining difference is primarily attributable to bank credit and liquidity risk. FRA-OIS extends this logic to the future: a Forward Rate Agreement (FRA) on the three-month interbank rate versus the OIS for the same period represents the market's expectation of funding stress in the coming months.",
+      "The problem today is that FRED discontinued the TED series on January 31, 2022, and the cessation of Libor led to its partial replacement with SOFR. SOFR is a secured rate and does not directly measure bank credit risk; therefore, an analyst must read stress from the gap between repo rates and the target range and from the usage of Federal Reserve facilities."
+     ]
+    },
+    {
+     "h": "Research evidence: Counterparty risk, liquidity, and repo capacity",
+     "t": [
+      "Taylor & Williams (2009) in the American Economic Journal: Macroeconomics examined the sharp and persistent jump in interest rate spreads during the crisis and found strong evidence that increased counterparty risk played a role in widening spreads; however, they did not find strong evidence of a significant effect of the Term Auction Facility (TAF) on spreads.",
+      "Brunnermeier (2009) in the Journal of Economic Perspectives explains the mechanisms that turned mortgage market losses into widespread disruption, liquidity drying up, defaults, and bailouts after the summer of 2007; the same period when interbank spreads became the primary gauge of the crisis.",
+      "In the post-Libor era, the September 2019 event is the reference model: SOFR was recorded at 2.43% on September 16, 13 basis points higher than the previous business day, and rose to over 5% the next day; bank reserves fell by approximately $120 billion in two business days. A BIS report shows that the intraday repo volatility range, which is usually 10 or at most 20 basis points, jumped to about 700 basis points.",
+      "Recent research at the Federal Reserve argues that repo market capacity, which comes from the liquidity supply of money market funds, is the binding constraint on the size of the Federal Reserve's balance sheet, not the demand for bank reserves."
+     ]
+    },
+    {
+     "h": "Analytical framework: Post-Libor funding stress dashboard",
+     "t": [
+      "Measure the gap between the repo rate and the ceiling of the target range daily; a persistent breach of the ceiling is a sign of liquidity shortage.",
+      "Track the usage of the Standing Repo Facility; a high figure over several consecutive sessions means the private market lacks sufficient capacity.",
+      "For bank credit risk, use unsecured rate spreads against OIS, as SOFR is secured.",
+      "Consider the calendar: Year-end, tax payment dates, and Treasury settlement dates create temporary pressure; the September 2019 event coincided with the settlement of $54 billion in securities and corporate tax payments.",
+      "Separate one-day spikes from multi-week trends; the market expects the year-end transition rate to return toward 4.25%."
+     ]
+    },
+    {
+     "h": "Example using today's data: Year-end stress in basis points and dollars",
+     "t": [
+      "Step 1, distance from the target range ceiling: 4.34 minus 4.25 equals 0.09%, which is 9 basis points. The distance from the midpoint of the range (4.125%) is 0.215% or 21.5 basis points.",
+      "Step 2, comparison with September 2019: The rate the day before the spike was 2.30% and SOFR rose to over 5% the next day; that is at least 270 basis points higher than 2.30. Current stress is on a different scale.",
+      "Step 3, intensity of SRF usage: $99 billion over three sessions means an average of $33 billion per session.",
+      "Step 4, dollar cost of a hypothetical spread: If a hypothetical three-month FRA-OIS is 25 basis points, a bank funding $100 million for three months on an unsecured basis pays $62,500 more than the expected policy rate.",
+      "Step 5, scale with the normal TED range: That same hypothetical 25 basis points is in the middle of the normal 10 to 50 basis point range; the 9 basis point repo spread is also 0.18 of the 50 basis point ceiling."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "Do not equate SOFR-based spreads with the old TED; SOFR is secured and is not an equivalent benchmark for interbank credit risk.",
+      "Separate the calendar effect of year-end from the debt ceiling; the Reuters report says the debt ceiling will likely become binding from February and could shift liquidity flows again.",
+      "Central bank intervention does not always reduce the spread; evidence from the 2008 crisis for the TAF effect was not robust. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have calculated the gap between the repo rate and the ceiling and midpoint of the target range.",
+    "I have tracked the usage of the central bank's repo facility over several sessions.",
+    "I have separated the secured measure from the unsecured measure.",
+    "I have set aside the calendar effect (year-end, taxes, securities settlement).",
+    "I have distinguished the one-day spike from the persistent trend."
+   ],
+   "mistakes": [
+    "Reading the discontinued TED series as current data.",
+    "Equating the repo spread with bank credit risk.",
+    "Ignoring the calendar effects of quarter-end and year-end.",
+    "Assuming that every central bank intervention immediately closes the spread."
+   ],
+   "terms": [
+    [
+     "TED Spread",
+     "The difference between the interbank lending rate and the short-term US government debt rate; its standard series on FRED has been discontinued."
+    ],
+    [
+     "FRA-OIS",
+     "The difference between the rate of a futures contract on the three-month interbank rate and the OIS rate for the same period; a gauge of expected future funding stress."
+    ],
+    [
+     "Counterparty Risk",
+     "The risk that a counterparty will be unable to fulfill its obligations, which played a role in the widening of spreads during the 2008 crisis."
+    ],
+    [
+     "Standing Repo Facility (SRP)",
+     "The Federal Reserve's Standing Repo Facility, which provides short-term secured funding to eligible institutions."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "سپێردی TED و FRA-OIS: پێوەرەکانی گوشاری بانکی و دابینکردنی دارایی",
+   "dek": "ڕێبەرێکی تیۆری و پراکتیکی بۆ پێوانی گوشاری دابینکردنی دۆلار بە سپێردی TED، لایبۆر-OIS و FRA-OIS، و جێگرەوەکانیان دوای وەستانی لایبۆر، لەگەڵ ئەنجامدانی ژمێریاری لەسەر گوشاری کۆتایی ساڵی 2026 لە بازاڕی ڕیپۆدا.",
+   "sections": [
+    {
+     "h": "بەرایی بابەت: گوشاری کۆتایی ساڵ لە بازاڕی ڕیپۆی دۆلار",
+     "t": [
+      "بەپێی ڕاپۆرتی ڕۆیتەرز لە 18ی دیسەمبەری 2026، نرخی ڕیپۆ بۆ ماوەی تێپەڕاندنی کۆتایی ساڵ بە نزیکەی 4.34 لەسەد نرخێنرا؛ 9 خاڵی بنەڕەتی بەرزتر لە مەودای ئامانجی 4.0 بۆ 4.25 لەسەدی فیدراڵ ڕیزێڤ. بانکەکان و دامەزراوە داراییەکان لە سێ دانیشتنی مامەڵەکردندا لە کۆتایی نۆڤەمبەر تا سەرەتای دیسەمبەر نزیکەی 99 ملیار دۆلار لە ئاسانکاریی ڕیپۆی هەمیشەیی (SRP) فیدراڵ ڕیزێڤیان قەرز کرد و فیدراڵ ڕیزێڤ کڕینی 10 ملیار دۆلار قەواڵەی خەزێنەی تا ناوەڕاستی ژانویە ڕاگەیاند.",
+      "هاوکات سوودی 10 ساڵەی ئەمریکا لە 21ی دیسەمبەر لەسەر 5.02 لەسەد و پێنوێنی دۆلار لەسەر 106.16 خاڵ داخرا و VIX بە گۆڕانکارییەکی یەک مانگەی -52.63 لەسەد گەیشتە 17.0. واتە بازاڕی پشکەکان ئارام بووەتەوە، بەڵام بۆریی دابینکردنی دۆلار لە کۆتایی ساڵدا گوشاری لەسەرە؛ هەر بۆیە پێوەرە پسپۆڕییەکانی گوشاری بانکی گرنگن."
+     ]
+    },
+    {
+     "h": "چەمک: TED و FRA-OIS چی لە یەکتر جیا دەکەنەوە",
+     "t": [
+      "سپێردی TED جیاوازیی نرخی قەرزە نێوان بانکییەکان لەگەڵ نرخی قەرزی کورتخایەنی دەوڵەتی ئەمریکایە. وەشانی ستانداردی ئەو لە FRED، جیاوازیی لایبۆری سێ مانگەی دۆلاری لەگەڵ قەواڵەکانی خەزێنەی سێ مانگە بوو و مەترسیی قەرزداریی هەستپێکراوی نیشان دەدا. ئەم سپێردە لە دەرەوەی قەیرانەکاندا بەزۆری لە نێوان 10 تا 50 خاڵی بنەڕەتیدا دەمێنێتەوە.",
+      "سپێردی TED دوو پێکهاتە پێکەوە دەپێوێت: مەترسیی قەرزداریی بانکەکان و داواکاریی «پەناگە» بۆ قەواڵەکانی خەزێنە. سپێردی لایبۆر-OIS ئەم کێشەیەی کەمتر هەیە، چونکە نرخی سواپی پێنوێنی شەوانە (OIS) تێکڕای چاوەڕوانکراوی نرخی سیاسەتی بۆ هەمان ماوە نیشان دەدات و جیاوازییە ماوەکە بەشێکی زۆری بۆ مەترسیی قەرزداری و شلێتیی بانکی دەچێت. FRA-OIS هەمان لۆژیک دەباتە داهاتوو: گرێبەستی نرخی داهاتوو (FRA) لەسەر نرخی سێ مانگەی نێوان بانکی بەرامبەر OISی هەمان ماوە، واتە چاوەڕوانیی بازاڕ لە گوشاری دابینکردنی دارایی لە مانگەکانی داهاتوودا.",
+      "کێشەی ئەمڕۆ ئەوەیە کە FRED زنجیرەی TEDی لە 31ی ژانویەی 2022 سڕییەوە و وەستانی لایبۆر بووە هۆی جێگرەوەی ڕێژەیی ئەو بە SOFR. SOFR نرخێکی بە بارمتەکراوە و مەترسیی قەرزداریی بانک ڕاستەوخۆ ناپێوێت؛ کەواتە شیکارکار دەبێت گوشارەکە لە کەلێنی نرخەکانی ڕیپۆ لەگەڵ مەودای ئامانج و لە بەکارهێنانی ئاسانکارییەکانی فیدراڵ ڕیزێڤ بخوێنێتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: مەترسیی لایەنی بەرامبەر، شلێتی و توانای ڕیپۆ",
+     "t": [
+      "تەیلۆر و ویلیامز (Taylor & Williams, 2009) لە American Economic Journal: Macroeconomics بازدانی توند و بەردەوامی سپێردەکانی نرخی سوودیان لە قەیراندا لێکۆڵینەوە لێ کرد و بەڵگەی بەهێزیان دۆزییەوە کە بەرزبوونەوەی مەترسیی لایەنی بەرامبەر لە بەرزبوونەوەی سپێردەکاندا ڕۆڵی هەبووە؛ بەڵام بەڵگەی بەهێزیان لەسەر کاریگەریی ماناداری ئاسانکاریی تەراتی ماوەدار (TAF) لەسەر سپێردەکان نەدۆزییەوە.",
+      "برونەرمایر (Brunnermeier, 2009) لە Journal of Economic Perspectives ئەو میکانیزمانە ڕوون دەکاتەوە کە زیانی بازاڕی ڕەهنی کردە تێکچوونی بەربڵاو، وشکبوونی شلێتی، نەدانی قەرز و ڕزگارکردنی دارایی دوای هاوینی 2007؛ هەمان ئەو ماوەیەی کە سپێردە نێوان بانکییەکان بوونە پێوەری سەرەکیی قەیرانەکە.",
+      "لە ماوەی دوای لایبۆردا، ڕووداوی سێپتەمبەری 2019 ئەلگۆی ڕێنماییە: SOFR لە 16ی سێپتەمبەر 2.43 لەسەد تۆمار کرا، 13 خاڵی بنەڕەتی بەرزتر لە ڕۆژی کاری پێشوو، و ڕۆژی دواتر گەیشتە زیاتر لە 5 لەسەد؛ یەدەگە بانکییەکان لە دوو ڕۆژی کاردا نزیکەی 120 ملیار دۆلار کەمی کرد. ڕاپۆرتی BIS نیشان دەدات مەودای نوسانی ناو ڕۆژی ڕیپۆ کە بەزۆری 10 یان زۆرترین 20 خاڵی بنەڕەتییە، بۆ نزیکەی 700 خاڵی بنەڕەتی بازیدا.",
+      "توێژینەوەیەکی نوێ لە فیدراڵ ڕیزێڤدا دەڵێت کە توانای بازاڕی ڕیپۆ، کە لە دابینکردنی شلێتیی سندوقەکانی بازاڕی پارە دێت، بەربەستی پابەندکەری قەبارەی باڵانسی فیدراڵ ڕیزێڤە، نەک داواکاریی یەدەگە بانکییەکان."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: داشبۆردی گوشاری دابینکردنی دارایی دوای لایبۆر",
+     "t": [
+      "کەلێنی نرخی ڕیپۆ لەگەڵ سەقفی مەودای ئامانج ڕۆژانە بپێون؛ تێپەڕینی بەردەوام لە سەقفەکە نیشانەی کەمیی شلێتییە.",
+      "بەکارهێنانی ئاسانکاریی ڕیپۆی هەمیشەیی بەدواداچوون بکەن؛ ژمارەی بەرز لە چەند دانیشتنێکی بەدوای یەکدا واتە بازاڕی تایبەت توانای پێویستی نییە.",
+      "بۆ مەترسیی قەرزداریی بانکەکان لە سپێردەکانی نرخی بێ بارمتە بەرامبەر OIS کەڵک وەربگرن، چونکە SOFR بە بارمتەکراوە.",
+      "ساڵنامەکە لەبەرچاو بگرن: کۆتایی ساڵ، بەروارەکانی دانی باج و یەکلاکردنەوەی قەواڵەکانی خەزێنە گوشاری کاتی دروست دەکەن؛ ڕووداوی سێپتەمبەری 2019 هاوکات بوو لەگەڵ یەکلاکردنەوەی 54 ملیار دۆلار قەواڵە و دانی باجی کۆمپانیاکان.",
+      "بازدانی یەک ڕۆژە لە ڕەوتی چەند هەفتەیی جیا بکەنەوە؛ بازاڕ چاوەڕوانە نرخی تێپەڕاندنی ساڵ بەرەو 4.25 لەسەد بگەڕێتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: گوشاری کۆتایی ساڵ بە خاڵی بنەڕەتی و دۆلار",
+     "t": [
+      "هەنگاوی 1، دووری لە سەقفی مەودا: 4.34 کەمکردنەوەی 4.25 یەکسانە بە 0.09 لەسەد، واتە 9 خاڵی بنەڕەتی. دووری لە ناوەڕاستی مەودا (4.125 لەسەد) 0.215 لەسەد یان 21.5 خاڵی بنەڕەتییە.",
+      "هەنگاوی 2، بەراورد لەگەڵ سێپتەمبەری 2019: نرخی ڕۆژی پێش بازدانەکە 2.30 لەسەد بوو و SOFRی ڕۆژی دواتر گەیشتە زیاتر لە 5 لەسەد؛ واتە بەلایەنی کەمەوە 270 خاڵی بنەڕەتی بەرزتر لە 2.30. گوشاری ئێستا لە پێوانەیەکی تردایە.",
+      "هەنگاوی 3، چڕیی بەکارهێنانی SRP: 99 ملیار دۆلار لە سێ دانیشتندا واتە تێکڕای 33 ملیار دۆلار لە هەر دانیشتنێکدا.",
+      "هەنگاوی 4، تێچووی دۆلاریی سپێردێکی گریمانەیی: ئەگەر FRA-OISی سێ مانگەی گریمانەیی 25 خاڵی بنەڕەتی بێت، بانکێک کە 100 ملیۆن دۆلار بۆ سێ مانگ دابینکردنی دارایی بێ بارمتە دەکات، 62,500 دۆلار زیاتر لە نرخی سیاسەتی چاوەڕوانکراو دەدات.",
+      "هەنگاوی 5، پێوانە لەگەڵ مەودای ئاسایی TED: هەمان 25 خاڵی بنەڕەتیی گریمانەیی لە ناوەڕاستی مەودای ئاسایی 10 تا 50 خاڵی بنەڕەتییە؛ سپێردی 9 خاڵی بنەڕەتیی ڕیپۆش بەراورد بە سەقفی 50 خاڵی بنەڕەتی، 0.18ی ئەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "سپێردەکانی بنەما لەسەر SOFR لەگەڵ TEDی کۆن تێکەڵ مەکەن؛ SOFR بە بارمتەکراوە و پێوەری هاوتایی بۆ مەترسیی قەرزداریی نێوان بانکی نییە.",
+      "کاریگەریی ساڵنامەیی کۆتایی ساڵ و سەقفی قەرز جیا بکەنەوە؛ ڕاپۆرتی ڕۆیتەرز دەڵێت سەقفی قەرز ئەگەری هەیە لە فێبریوەرییەوە ببێتە پابەندکەر و دەتوانێت ڕەوتی شلێتی دووبارە بگۆڕێت.",
+      "دەستێوەردانی بانکی ناوەندی هەمیشە سپێردەکە کەم ناکاتەوە؛ بەڵگەی قەیرانی 2008 بۆ کاریگەریی TAF بەهێز نەبوو. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "کەلێنی نرخی ڕیپۆ لەگەڵ سەقف و ناوەڕاستی مەودای ئامانجم ژماردووە.",
+    "بەکارهێنانی ئاسانکاریی ڕیپۆی بانکی ناوەندیم لە چەند دانیشتنێکدا بەدواداچوون بۆ کردووە.",
+    "پێوەری بە بارمتەکراوم لە پێوەری بێ بارمتە جیا کردووەتەوە.",
+    "کاریگەریی ساڵنامەیی (کۆتایی ساڵ، باج، یەکلاکردنەوەی قەواڵە)م لا داوە.",
+    "بازدانی یەک ڕۆژەم لە ڕەوتی بەردەوام جیا کردووەتەوە."
+   ],
+   "mistakes": [
+    "خوێندنەوەی زنجیرەی ڕاگیراوی TED وەک داتای ئێستا.",
+    "تێکەڵکردنی سپێردی ڕیپۆ لەگەڵ مەترسیی قەرزداریی بانکەکان.",
+    "پشتگوێخستنی کاریگەرییە ساڵنامەییەکانی کۆتایی وەرزی و کۆتایی ساڵ.",
+    "گریمانەی ئەوەی کە هەر دەستێوەردانێکی بانکی ناوەندی سپێردەکە دەستبەجێ دادەخات."
+   ],
+   "terms": [
+    [
+     "TED Spread",
+     "جیاوازیی نرخی قەرزی نێوان بانکی لەگەڵ نرخی قەرزی کورتخایەنی دەوڵەتی ئەمریکا؛ زنجیرە ستانداردەکەی لە FRED ڕاگیراوە."
+    ],
+    [
+     "FRA-OIS",
+     "جیاوازیی نرخی گرێبەستی داهاتوو لەسەر نرخی نێوان بانکیی سێ مانگە لەگەڵ نرخی OISی هەمان ماوە؛ پێوەری چاوەڕوانیی گوشاری دابینکردنی دارایی لە داهاتوودا."
+    ],
+    [
+     "Counterparty Risk",
+     "مەترسیی نەتوانینی لایەنی مامەڵەکار لە جێبەجێکردنی بەڵێن کە لە قەیرانی 2008دا لە بەرزبوونەوەی سپێردەکاندا ڕۆڵی هەبووە."
+    ],
+    [
+     "Standing Repo Facility (SRP)",
+     "ئاسانکاریی ڕیپۆی هەمیشەیی فیدراڵ ڕیزێڤ کە دابینکردنی دارایی بە بارمتەکراوی کورتخایەن دەخاتە بەردەستی دامەزراوە شیاوەکان."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2100,5 +2278,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:07:06+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:07:12+00:00"
+  }
  }
 }

@@ -421,6 +421,186 @@
      "بازده مازاد سهام آمریکا در ساعات پیش از اعلام تصمیم نشست‌های برنامه‌ریزی‌شده."
     ]
    ]
+  },
+  "en": {
+   "title": "Federal Reserve Officials' Speeches and the Blackout Period: Impact on Rate Pricing",
+   "dek": "Understand how post-meeting speeches and the mandatory silence before the next meeting shape the pricing of the rate path, and calculate step-by-step the implied probabilities for the January meeting and data sensitivity during the blackout period using today's market data.",
+   "sections": [
+    {
+     "h": "Context: December Rate Hike, Post-Meeting Speeches, and the January Meeting",
+     "t": [
+      "The Federal Open Market Committee (FOMC) raised the target range for the federal funds rate by a quarter percentage point to 4% to 4.25% on December 9, 2026; the vote on the statement was 12 to 0, and the text specified that \"inflation remains elevated.\"",
+      "The reaction on the day of the decision was not aligned with the tone of the decision: the dollar initially jumped but gave back the entire gain and closed the day about 0.14% lower, and the 10-year Treasury yield fell 5.5 basis points to reach about 4.96%. By the end of that week, the 10-year yield had fallen 13 basis points and the 2-year yield had fallen 5 basis points.",
+      "In the week following the meeting, speeches replaced the statement. The President of the Federal Reserve Bank of New York said, \"it will likely be appropriate to tighten the policy stance further next year,\" while the Vice Chair for Supervision emphasized that \"monetary policy is not on a pre-set path.\" The President of the Federal Reserve Bank of Cleveland also wrote that she expects the Committee to raise rates \"a few more times\" in 2027, preferring smaller and gradual increases.",
+      "Now, the Kalshi market is pricing a 78% probability of a 25 basis point hike at the January 27 meeting. As that meeting approaches, these voices go silent and the market enters the \"blackout period.\""
+     ]
+    },
+    {
+     "h": "Concept: Blackout Period and the Two Communication Channels of the Federal Reserve",
+     "t": [
+      "According to Federal Reserve rules, the blackout period begins at 12:00 a.m. Eastern Time on the second Saturday preceding a meeting and ends at 11:59 p.m. on the day after the meeting. During this period, public speeches and interviews by Committee members and staff are restricted; meaning the market is left with only data and price for about two weeks.",
+      "Federal Reserve communication has two channels: \"action\" (rate changes) and \"talk\" (statement, dot plot, speeches). The yield curve reacts primarily to the unexpected component of these messages. Post-meeting speeches effectively shrink the unexpected component before the next meeting; the blackout period halts this guidance process so that the Committee's decision is not contaminated by individual members' messages.",
+      "Rate pricing refers to the path that federal funds futures contracts and prediction markets imply for the policy rate. In the CME methodology, the average effective rate for each month is equal to 100 minus the contract price, and the number of implied 25 basis point hikes is equal to the expected change divided by 0.25."
+     ]
+    },
+    {
+     "h": "Research Evidence: Why the Pre-Meeting Silence Changes Market Sensitivity",
+     "t": [
+      "Ehrmann and Fratzscher (2009) in the Journal of Money, Credit and Banking showed that financial markets are \"significantly\" more sensitive to central bank communication around policy meetings, and short-term rates react three to four times more strongly to news during the blackout period. The main rationale for the silence is this very sensitivity: an ill-considered sentence on the eve of a meeting can shift expectations excessively.",
+      "Kuttner (2001), by decomposing rate changes into anticipated and unanticipated components using federal funds futures data, showed that the reaction of bond rates to the anticipated change is \"essentially zero,\" but to the unanticipated component, it is large and significant. Therefore, speeches that set expectations before the blackout reduce the impact of the decision day; exactly what was seen on December 9.",
+      "Lucca and Moench (2015) in the Journal of Finance documented large excess returns on U.S. stocks in anticipation of scheduled FOMC meeting decisions, an effect not seen in Treasury bonds or money market futures and which did not occur before other macroeconomic announcements. This drift effectively happens within the blackout period.",
+      "Gürkaynak, Sack, and Swanson (2005) also showed that long-term futures rates react significantly to the unanticipated component of many macroeconomic data, meaning long-term inflation expectations are not fully anchored. When officials are silent, this data is the only source of fresh information."
+     ]
+    },
+    {
+     "h": "Analytical Framework: The Three-Stage Communication Calendar",
+     "t": [
+      "Post-meeting stage: Rank speeches based on their distance from the median of the dot plot. A message aligned with the majority has little new information; a dissenting or hedging voice, such as \"we are not on a pre-set path,\" opens the range of scenarios.",
+      "Blackout threshold: Record the last speeches before the second Saturday separately; this is the Committee's last chance to correct market pricing, and if the pricing is far from the dominant message, it is usually corrected here.",
+      "Inside the blackout: Increase the weight of data. Assess the normal sensitivity coefficient of each data point in the blackout period with a larger coefficient and record the change in implied probabilities daily.",
+      "Decision day: Count only the gap between the decision and prior pricing as a \"surprise\"; a decision that had a high probability is not a directional driver on its own."
+     ]
+    },
+    {
+     "h": "Example on today's data: Pricing the rate path before the January blackout",
+     "t": [
+      "Step 1, path to June: Futures contracts imply an average rate of 4.64% by June 2027 versus the current 4.14%. The difference is 0.50 percentage points, which, using the CME method, is equivalent to 2.0 hikes of 25 basis points.",
+      "Step 2, January meeting: With a 78% probability for a 25 basis point hike and a 1% probability for a larger hike (assumed to be 50 basis points for simplicity), the expected change is 20.0 basis points, i.e., 0.8 of a full hike. The remaining probability share up to a full hike is 20%; this is the space that data inside the blackout fills or empties.",
+      "Step 3, alignment of talk: In the dot plot, except for one forecast, the other 17 forecasts all indicated two or three hikes next year, meaning 94.4% of all forecasts. Therefore, last week's speeches mainly repeated the consensus, and the main fresh information was in the betting.",
+      "Step 4, sensitivity inside the blackout: Data such as retail sales usually move the 2-year yield by about 3 basis points. If we apply the three-to-four-fold coefficient of Ehrmann and Fratzscher as a scenario, the same surprise in the blackout period could have an impact of 9 to 12 basis points.",
+      "Step 5, current status: The 10-year yield closed at 5.02% on December 21, which is 0.06 percentage points higher than the 4.96% level on the day of the decision; the dollar index closed at 106.16 and the S&P 500 at 7349.16. Part of the reversal after the decision day can be attributed to the hawkish speeches of the following week, although this causal attribution is not definitive."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Silence does not mean \"lack of news.\" The increased sensitivity of rates to data in this period means implied volatility and the daily range of movement may be larger; position sizing must be adjusted to this higher sensitivity.",
+      "Prediction market probabilities and federal funds futures themselves include risk premiums and are not pure forecasts; the pre-meeting drift has also been documented in past decades and is not guaranteed to repeat.",
+      "Do not consider one official's sentence as representative of the entire Committee; the dot plot showed that views are dispersed. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you noted the start and end dates of the next meeting's blackout period from the official Federal Reserve calendar?",
+    "Have you calculated the implied probability of the next decision using the CME method or a prediction market?",
+    "Have you compared post-meeting speeches with the median of the dot plot?",
+    "Have you considered the data sensitivity coefficient in the blackout period separately from the normal period?",
+    "Have you separated the anticipated part of the decision from the unanticipated part?"
+   ],
+   "mistakes": [
+    "Equating the reaction on the day of the decision with the tone of the statement; on December 9, the rate hike was hawkish, but the dollar and 10-year yield fell.",
+    "Reading officials' silence as a sign of a change in stance; silence is a procedural rule, not a policy message.",
+    "Ignoring that the anticipated change in rates has almost no effect on bond yields.",
+    "Generalizing the pre-meeting stock drift to Treasury bonds, while research did not find such an effect in bonds."
+   ],
+   "terms": [
+    [
+     "Blackout Period",
+     "Blackout period; from the second Saturday before the meeting until the end of the day after the meeting, during which public comments by officials are restricted."
+    ],
+    [
+     "Purdah",
+     "A research term for the same pre-meeting silence in which the sensitivity of rates to news increases."
+    ],
+    [
+     "Monetary Policy Surprise",
+     "The unanticipated component of a rate change, which is separated from the anticipated component using federal funds futures data."
+    ],
+    [
+     "Pre-FOMC Drift",
+     "Excess returns on U.S. stocks in the hours before the announcement of scheduled meeting decisions."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "وتارەکانی بەرپرسانی فیدراڵ ڕیزێڤ و ماوەی بێدەنگی: کاریگەری لەسەر دیاریکردنی نرخ",
+   "dek": "تێبگە لەوەی کە چۆن وتارەکانی دوای کۆبوونەوە و بێدەنگیی ناچاری پێش کۆبوونەوەی داهاتوو، دیاریکردنی ڕێڕەوی نرخەکان دادەڕێژن، و بە بەکارهێنانی داتاکانی ئەمڕۆی بازاڕ، ئەگەرە چاوەڕوانکراوەکانی کۆبوونەوەی کانوونی دووەم و هەستیاریی داتاکان لە ماوەی بێدەنگیدا بە هەنگاو بە هەنگاو هەژمار بکە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بەرزکردنەوەی نرخی کانوونی یەکەم، وتارەکانی دوای کۆبوونەوە و کۆبوونەوەی کانوونی دووەم",
+     "t": [
+      "کۆمیتەی بازاڕی کراوەی فیدراڵی (FOMC) لە 9ی کانوونی یەکەمی 2026 مەودای ئامانجی نرخی فاندسی فیدراڵی بە چارەکێکی یەکەی سەدی بەرزکردەوە و گەیاندیە 4 بۆ 4.25٪؛ دەنگدانی بەیاننامەکە 12 بە 0 بوو و دەقەکەی جەختی کردەوە کە «هەڵاوسان هێشتا بەرزە».",
+      "کاردانەوەی ڕۆژی بڕیارەکە لەگەڵ تۆنی بڕیارەکەدا هاوتەریب نەبوو: دۆلار سەرەتا بەرزبووەوە بەڵام تەواوی بەرزبوونەوەکەی گەڕاندەوە و ڕۆژەکەی بە نزیکەی 0.14٪ نزمتر داخست و سوودی دەی ساڵەی خەزێنە 5.5 خاڵی بنەڕەتی دابەزی و گەیشتە نزیکەی 4.96٪. تا کۆتایی هەمان هەفتە سوودی دەی ساڵە 13 خاڵی بنەڕەتی و سوودی دوو ساڵە 5 خاڵی بنەڕەتی دابەزی بوو.",
+      "لە هەفتەی دوای کۆبوونەوەکەدا، وتارەکان جێگەی بەیاننامەکەیان گرتەوە. سەرۆکی فیدراڵ ڕیزێڤی نیویۆرک وتی «ڕەنگە توندکردنەوەی زیاتری هەڵوێستی سیاسەتی نەختینەیی لە ساڵی داهاتوودا گونجاو بێت»، لە کاتێکدا جێگری سەرۆک لە کاروباری چاودێری جەختی کردەوە کە «سیاسەتی نەختینەیی لەسەر ڕێڕەوێکی پێشوەختە دیاریکراو نییە». سەرۆکی فیدراڵ ڕیزێڤی کلیڤلاندیش نووسیویەتی پێشبینی دەکات کۆمیتەکە لە 2027 «چەند جارێکی تر» نرخەکان بەرز بکاتەوە و بەرزکردنەوەی بچووکتر و پلەبەپلە بە باشتر دەزانێت.",
+      "ئێستا بازاڕی پێشبینی Kalshi ئەگەری بەرزکردنەوەی 25 خاڵی بنەڕەتی لە کۆبوونەوەی 27ی کانوونی دووەم بە 78٪ نرخاندووە. بە نزیکبوونەوە لەو کۆبوونەوەیە، ئەم دەنگانە کپ دەبن و بازاڕ دەچێتە ناو «ماوەی بێدەنگی»یەوە."
+     ]
+    },
+    {
+     "h": "چەمک: ماوەی بێدەنگی (Blackout Period) و دوو کەناڵی پەیوەندیی فیدراڵ ڕیزێڤ",
+     "t": [
+      "بەپێی ڕێسای فیدراڵ ڕیزێڤ، ماوەی بێدەنگی لە کاتژمێر 12ی شەوی کاتی ڕۆژهەڵاتی ئەمریکا لە دووەم شەممەی پێش کۆبوونەوە دەست پێدەکات و کاتژمێر 11:59ی شەوی ڕۆژی دوای کۆبوونەوە کۆتایی دێت. لەم ماوەیەدا وتاری گشتی و چاوپێکەوتنی ئەندامانی کۆمیتە و کارمەندان سنووردارە؛ واتە بازاڕ نزیکەی دوو هەفتە تەنها لەگەڵ داتا و نرخەکاندا دەمێنێتەوە.",
+      "پەیوەندیی فیدراڵ ڕیزێڤ دوو کەناڵی هەیە: «کردار» (گۆڕینی نرخ) و «وتار» (بەیاننامە، نەخشەی خاڵەکان، وتار). چەماوەی سوود بە شێوەیەکی سەرەکی کاردانەوەی بۆ بەشە چاوەڕواننەکراوەکانی ئەم پەیامانە دەبێت. وتارەکانی دوای کۆبوونەوە بە کردەوە بەشە چاوەڕواننەکراوەکە پێش کۆبوونەوەی داهاتوو بچووک دەکەنەوە؛ ماوەی بێدەنگی ئەم پرۆسەی ئاراستەکردنە ڕادەگرێت بۆ ئەوەی بڕیاری کۆمیتەکە بە پەیامی تاکەکەسیی ئەندامان تێکەڵ نەبێت.",
+      "دیاریکردنی نرخ (Rate Pricing) واتە ئەو ڕێڕەوەی کە گرێبەستەکانی داهاتووی فاندسی فیدراڵی و بازاڕەکانی پێشبینی بۆ نرخی سیاسەتی نەختینەیی دایدەنێن. لە ڕێبازی CME، تێکڕای نرخی کاریگەر لە هەر مانگێکدا یەکسانە بە 100 کەمکردنەوەی نرخی گرێبەستەکە و ژمارەی بەرزکردنەوەی 25 خاڵی بنەڕەتیی چاوەڕوانکراو یەکسانە بە گۆڕانی چاوەڕوانکراو دابەشکراو بەسەر 0.25."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: بۆچی بێدەنگیی پێش کۆبوونەوە هەستیاریی بازاڕ دەگۆڕێت",
+     "t": [
+      "ئارمان و فراچەر (2009) لە Journal of Money, Credit and Banking نیشانیاندا کە بازاڕە داراییەکان لە دەوروبەری کۆبوونەوە سیاسییەکان «بە شێوەیەکی بەرچاو» هەستیارترن بەرامبەر بە پەیوەندییەکانی بانکی ناوەندی و نرخە کورتخایەنەکان لە ماوەی بێدەنگیدا سێ بۆ چوار هێندە بە توندی کاردانەوەیان بۆ هەواڵەکان دەبێت. پاساوی سەرەکیی بێدەنگی هەر ئەم هەستیارییەیە: ڕستەیەکی بێ بیرکردنەوە لە ئاستانەی کۆبوونەوەدا دەتوانێت چاوەڕوانییەکان زیاتر لە پێویست بگۆڕێت.",
+      "کاتنەر (2001) بە جیاکردنەوەی گۆڕانی نرخ بۆ بەشی چاوەڕوانکراو و چاوەڕواننەکراو بە داتای داهاتووی فاندسی فیدراڵی نیشانی دا کاردانەوەی نرخی کاغەزە داراییەکان بۆ گۆڕانی چاوەڕوانکراو «بە بنەڕەت سفرە»، بەڵام بۆ بەشی چاوەڕواننەکراو گەورە و مانادارە. کەواتە ئەو وتارانەی کە پێش بێدەنگی چاوەڕوانییەکان ڕێکدەخەن، کاریگەریی ڕۆژی بڕیارەکە بچووک دەکەنەوە؛ ئەوەی کە لە 9ی کانوونی یەکەمدا بینرا.",
+      "لوکا و موئنش (2015) لە Journal of Finance سوودی زیادەی گەورەی پشکەکانی ئەمریکایان لە چاوەڕوانیی بڕیارەکانی کۆبوونەوە پلاندانراوەکاندا بەڵگەدار کرد، کاریگەرییەک کە لە کاغەزەکانی خەزێنە و داهاتووی بازاڕی نەختینەدا نەبینرا و پێش ڕاگەیاندنە گەورەکانی تریش ڕووی نەدا. ئەم جوڵەیە لە کردەوەدا لە ناو دڵی ماوەی بێدەنگیدا ڕوودەدات.",
+      "گۆرکایناک، ساک و سوانسۆن (2005)یش نیشانیاندا نرخەکانی داهاتووی درێژخایەن کاردانەوەی ماناداریان بۆ بەشی چاوەڕواننەکراوی زۆرێک لە داتا گەورەکان هەیە، واتە چاوەڕوانییە درێژخایەنەکانی هەڵاوسان بە تەواوی جێگیر نەکراون. کاتێک بەرپرسان بێدەنگن، هەر ئەم داتایانە تەنها سەرچاوەی زانیاریی تازەن."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: ساڵنامەی سێ قۆناغی پەیوەندییەکان",
+     "t": [
+      "قۆناغی دوای کۆبوونەوە: وتارەکان بەپێی دووری لە ناوەڕاستی نەخشەی خاڵەکان ڕیزبەند بکەن. ئەو پەیامەی کە لەگەڵ زۆرینەدا هاوتەریبە زانیاریی تازەی کەمی هەیە؛ دەنگی دژ یان ئەوانەی پێشبینی جیاواز دەکەن، وەک «لە ڕێڕەوێکی پێشوەختە دیاریکراودا نین»، مەودای سیناریۆکان دەکاتەوە.",
+      "ئاستانی بێدەنگی: دوایین وتارەکانی پێش شەممەی دووەم بە جیا تۆمار بکەن؛ ئەمە دوایین دەرفەتی کۆمیتەکەیە بۆ ڕاستکردنەوەی دیاریکردنی نرخی بازاڕ و ئەگەر دیاریکردنی نرخەکە لەگەڵ پەیامی زاڵدا دوور بێت، بەزۆری هەر لێرەدا ڕاست دەکرێتەوە.",
+      "ناو بێدەنگی: کێشی داتاکان بەرزتر بکەنەوە. کۆفیسیێنتی هەستیاریی ئاسایی هەر داتایەک لە ماوەی بێدەنگیدا بە کۆفیسیێنتێکی گەورەتر بپێون و گۆڕانی ئەگەرە چاوەڕوانکراوەکان ڕۆژانە تۆمار بکەن.",
+      "ڕۆژی بڕیار: تەنها کەلێنی نێوان بڕیارەکە و دیاریکردنی نرخی پێشوو بە «سەرسوڕمان» دابنێن؛ بڕیارێک کە ئەگەری بەرزی هەبووبێت، بە تەنها هاندەری ئاراستەدار نییە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: دیاریکردنی ڕێڕەوی نرخ پێش بێدەنگیی کانوونی دووەم",
+     "t": [
+      "هەنگاوی 1، ڕێڕەو تا حوزەیران: گرێبەستەکانی داهاتوو تێکڕای نرخی 4.64٪ تا حوزەیرانی 2027 بەرامبەر بە 4.14٪ی ئێستا چاوەڕوان دەکەن. جیاوازییەکە 0.50 یەکەی سەدییە و بە ڕێبازی CME یەکسانە بە 2.0 بەرزکردنەوەی 25 خاڵی بنەڕەتی.",
+      "هەنگاوی 2، کۆبوونەوەی کانوونی دووەم: بە ئەگەری 78٪ بۆ بەرزکردنەوەی 25 خاڵی بنەڕەتی و 1٪ بۆ بەرزکردنەوەی گەورەتر (کە بۆ ئاسانکاری 50 خاڵی بنەڕەتی گریمانە دەکرێت)، گۆڕانی چاوەڕوانکراو 20.0 خاڵی بنەڕەتی، واتە 0.8 بەرزکردنەوەی تەواو، دەبێت. پشکی ئەگەری ماوە تا بەرزکردنەوەیەکی تەواو 20٪ە؛ ئەمە هەر ئەو بۆشاییەیە کە داتاکانی ناو بێدەنگی پڕی دەکەنەوە یان بەتاڵی دەکەن.",
+      "هەنگاوی 3، هاوتەریبیی وتار: لە نەخشەی خاڵەکاندا، جگە لە یەک پێشبینی، 17 پێشبینییەکەی تر هەموویان دوو یان سێ بەرزکردنەوەیان لە ساڵی داهاتوودا نیشان دەدا، واتە 94.4٪ی کۆی پێشبینییەکان. کەواتە وتارەکانی هەفتەی ڕابردوو بەزۆری کۆدەنگییەکەیان دووبارە کردەوە و زانیاریی تازەی سەرەکی لە پێشبینییەکاندا بوو.",
+      "هەنگاوی 4، هەستیاریی ناو بێدەنگی: داتایەک وەک فرۆشی تاکەکەسی بەزۆری سوودی دوو ساڵە نزیکەی 3 خاڵی بنەڕەتی دەجوڵێنێت. ئەگەر کۆفیسیێنتی سێ بۆ چوار هێندەی ئارمان و فراچەر وەک سیناریۆ بەکاربهێنین، هەمان سەرسوڕمان لە ماوەی بێدەنگیدا دەتوانێت 9 بۆ 12 خاڵی بنەڕەتی کاریگەری هەبێت.",
+      "هەنگاوی 5، دۆخی ئێستا: سوودی دەی ساڵە لە 21ی کانوونی یەکەم لەسەر 5.02٪ داخست، واتە 0.06 یەکەی سەدی بەرزتر لە ئاستی 4.96٪ی ڕۆژی بڕیار؛ پێوەرەی دۆلار لەسەر 106.16 و S&P 500 لەسەر 7349.16 داخست. بەشێک لە گەڕانەوەکە دوای ڕۆژی بڕیار دەکرێت بۆ وتارە توندەکانی هەفتەی دواتر بگەڕێندرێتەوە، هەرچەندە ئەم پەیوەندییە هۆکارییە یەکلایی نییە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "بێدەنگی بە مانای «بێهەواڵی» نییە. هەستیارتربوونی نرخەکان بەرامبەر بە داتا لەم ماوەیەدا واتە گۆڕانکاریی چاوەڕوانکراو و مەودای جوڵەی ڕۆژانە ڕەنگە گەورەتر بێت؛ قەبارەی پۆزیسیۆن دەبێت لەگەڵ ئەم هەستیارییە بەرزەدا هاوئاهەنگ بێت.",
+      "ئەگەرەکانی بازاڕی پێشبینی و داهاتووی فاندسی فیدراڵی خۆیان قازانجی مەترسییان تێدایە و پێشبینیی خاو نین؛ جوڵەی پێش کۆبوونەوەش لە دەیەکانی ڕابردوودا بەڵگەدار کراوە و گەرەنتیی دووبارەبوونەوەی نییە.",
+      "ڕستەیەکی بەرپرسێک بە نوێنەری تەواوی کۆمیتەکە مەزانە؛ نەخشەی خاڵەکان نیشانی دا دیدگاکان پەرتەوازەن. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "بەرواری دەستپێک و کۆتایی ماوەی بێدەنگیی کۆبوونەوەی داهاتووت لە ساڵنامەی فەرمیی فیدراڵ ڕیزێڤ تۆمار کردووە؟",
+    "ئەگەری چاوەڕوانکراوی بڕیاری داهاتووت بە ڕێبازی CME یان بازاڕی پێشبینی هەژمار کردووە؟",
+    "وتارەکانی دوای کۆبوونەوەت لەگەڵ ناوەڕاستی نەخشەی خاڵەکان بەراورد کردووە؟",
+    "کۆفیسیێنتی هەستیاریی داتاکان لە ماوەی بێدەنگیدا بە جیا لە ماوەی ئاسایی لەبەرچاو گرتووە؟",
+    "بەشی چاوەڕوانکراوی بڕیارەکەت لە بەشی چاوەڕواننەکراو جیا کردووەتەوە؟"
+   ],
+   "mistakes": [
+    "کاردانەوەی ڕۆژی بڕیار لەگەڵ تۆنی بەیاننامەکەدا یەکخستن؛ لە 9ی کانوونی یەکەم بەرزکردنەوەی نرخ توند بوو بەڵام دۆلار و سوودی دەی ساڵە دابەزی.",
+    "خوێندنەوەی بێدەنگیی بەرپرسان وەک نیشانەی گۆڕانی هەڵوێست؛ بێدەنگی ڕێسایەکی پەیڕەوییە، نەک پەیامی سیاسەتی.",
+    "پشتگوێخستنی ئەوەی کە گۆڕانی چاوەڕوانکراوی نرخ بە نزیکەیی هیچ کاریگەرییەکی لەسەر سوودی کاغەزەکان نییە.",
+    "گشتاندنی جوڵەی پێش کۆبوونەوەی پشکەکان بۆ کاغەزەکانی خەزێنە، لە کاتێکدا توێژینەوە هیچ کاریگەرییەکی وای لە کاغەزەکاندا نەدۆزییەوە."
+   ],
+   "terms": [
+    [
+     "Blackout Period",
+     "ماوەی بێدەنگی؛ لە دووەم شەممەی پێش کۆبوونەوە تا کۆتایی ڕۆژی دوای کۆبوونەوە کە لێدوانی گشتیی بەرپرسان سنووردارە."
+    ],
+    [
+     "Purdah",
+     "دەستەواژەی توێژینەوەیی بۆ هەمان بێدەنگیی پێش کۆبوونەوە کە تێیدا هەستیاریی نرخەکان بەرامبەر بە هەواڵەکان بەرز دەبێتەوە."
+    ],
+    [
+     "Monetary Policy Surprise",
+     "بەشی چاوەڕواننەکراوی گۆڕانی نرخ کە بە داتای داهاتووی فاندسی فیدراڵی لە بەشی چاوەڕوانکراو جیا دەکرێتەوە."
+    ],
+    [
+     "Pre-FOMC Drift",
+     "سوودی زیادەی پشکەکانی ئەمریکا لە کاتژمێرەکانی پێش ڕاگەیاندنی بڕیاری کۆبوونەوە پلاندانراوەکان."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2209,5 +2389,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:04:15+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:04:20+00:00"
+  }
  }
 }

@@ -370,6 +370,166 @@
      "تنظیم نوسان؛ تعیین اندازهٔ موقعیت با تقسیم نوسان هدف بر نوسان پیش‌بینی‌شده."
     ]
    ]
+  },
+  "en": {
+   "title": "Analyzing the behavior of momentum and mean-reversion strategies in different regimes",
+   "dek": "Understand why momentum and mean-reversion are two sides of the same coin, each functioning in a specific market regime: with the rapid transition data of the VIX from a fear regime to a calm regime in December 2026, learn how to define the regime, adjust the weight of each strategy with volatility, and assess the risk of a \"momentum crash.\"",
+   "sections": [
+    {
+     "h": "Context: The one-week transition from fear to calm",
+     "t": [
+      "The S&P 500 index fell 11.6% from its October 6 record to November 20, and on December 10, it was still 9.5% below its record. The VIX closed at approximately 26 on December 10, 26.5% higher than the previous day; its recent peak was near 36 on November 20, and the 12-month average was about 18.5, placing the December 10 figure in the 93.8th percentile of the past year.",
+      "A week later, the picture was inverted: the S&P 500 reached 7,301.33 on the Friday of that same week with a 3.33% five-day gain, and the VIX closed at 17.39 with a 14.67% drop in one day. In the site data, the VIX is 17.0 on December 21, with a one-week change of -30.92% and a one-month change of -52.63%; Bitcoin grew 8.41% in one week as of December 22, but its one-month change is -21.6%."
+     ]
+    },
+    {
+     "h": "Concept: Two strategies, two opposing assumptions about market memory",
+     "t": [
+      "Momentum assumes that recent returns will continue; in the time-series version, the sign of the asset's own past return is the basis for the position, and in the cross-sectional version, the relative rank of assets is the basis. Mean reversion assumes that short-term extreme movements will partially reverse, and in practice, its profit is the reward for providing liquidity to hurried sellers or buyers.",
+      "A regime is a set of market conditions that determines the behavior of these two: the direction of past market returns, the level of volatility, and the state of liquidity. Neither of the two strategies is always the winner; in the words of Omid Dabbaghchi Mokri, “A market that is fully predictable soon stops being a market; traders feed on every visible order until randomness takes its seat again.”"
+     ]
+    },
+    {
+     "h": "Research evidence: Market state, momentum crash, and liquidity provision returns",
+     "t": [
+      "Cooper, Gutierrez, and Hameed showed that momentum profit depends on the market state: from 1929 to 1995, the average monthly momentum profit after positive market returns was 0.93% and after negative returns was -0.37%. Daniel and Moskowitz found that momentum crashes are somewhat predictable: they occur in panic states, after market declines, and during high volatility, and are concurrent with rapid market rebounds; a dynamic version based on mean-variance forecasting nearly doubles the alpha and Sharpe ratio.",
+      "Moskowitz, Ooi, and Pedersen found return persistence from 1 to 12 months in 58 futures instruments, which partially reverses at longer horizons, and time-series momentum performed best in extreme markets. Barroso and Santa-Clara showed that momentum risk is time-varying and predictable, and managing it almost eliminates those crashes and nearly doubles the Sharpe ratio. On the other hand, Lehmann documented significant reversal of weekly winners and losers, and Nagel showed that the returns of short-term reversal strategies, which are a proxy for liquidity provision returns, are predicted by the VIX and spike during periods of turmoil."
+     ]
+    },
+    {
+     "h": "Analytical framework: Regime matrix and dynamic allocation",
+     "t": [
+      "First axis, market state: Are market returns positive or negative over the reference horizon (e.g., 12 months)? After a market decline, cross-sectional momentum is weaker and exposed to sharp reversals.",
+      "Second axis, volatility: Compare the VIX with its 12-month average; a ratio greater than 1 is a high-volatility regime where liquidity provision returns (short-term mean reversion) are higher and the risk of a momentum crash is greater.",
+      "Third axis, volatility targeting: Determine the weight of each strategy by dividing the target volatility by the forecasted volatility so that it automatically shrinks in a turmoil regime.",
+      "Fourth axis, horizon alignment: If an asset's weekly and monthly signals are contradictory, the asset is in a transition zone, and confidence in both strategies should be lower."
+     ]
+    },
+    {
+     "h": "Example on today's data: VIX ratio, adjusted weight, and horizon conflict",
+     "t": [
+      "Step 1, regime detection with VIX: The ratio of VIX to the 12-month average on December 10 was 26 to 18.5, which is 1.41, and on December 21, it was 17.0 to 18.5, which is 0.92. In less than two weeks, the market went from a high-volatility regime to below the average, and the VIX itself decreased by 34.6%.",
+      "Step 2, volatility-adjusted weight: With a hypothetical target volatility of 12% and using the VIX as a proxy for forecasted volatility, the position weight becomes 0.46 on December 10 and 0.71 on December 21; meaning the volatility targeting rule has increased the position size by 1.54 times in this interval. For a hypothetical $10,000 account, the position size reaches from $4,600 to $7,100.",
+      "Step 3, market state: The 11.6% decline until November 20 and the 9.5% gap on December 10 meant that only 18.1% of the decline had been recovered by that day; the market was still in a \"post-decline state,\" which, according to evidence, has a 1.30 percentage point difference in average monthly momentum compared to a post-growth state.",
+      "Step 4, horizon conflict in Bitcoin: The one-week signal is a positive 8.41% and the one-month signal is -21.6%. The one-day growth of 6.63% alone has accounted for 79% of the week's return; such a spike after a deep decline is the same pattern of \"reversal concurrent with rapid market growth\" that Daniel and Moskowitz associate with momentum crashes. In the S&P 500, all three horizons—weekly (5.22), monthly (2.42), and yearly (8.48%)—are positive; therefore, the signals are aligned."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Regime lag risk: Metrics such as 12-month returns or the VIX average react with a lag; the December 10 to 21 transition showed that a regime can change in less than two weeks, and a slow rule might change the allocation at exactly the wrong moment.",
+      "Concurrent crash risk: In sharp rebounds after a decline, a momentum short position on yesterday's losers incurs the highest losses; using the VIX as a proxy for the strategy's own volatility is also just an approximation and may underestimate the risk.",
+      "Overfitting risk: Research results are obtained from historical samples and with specific transaction costs; the high turnover cost of short-term mean reversion can erode its profit. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have defined the regime with two axes: market state and volatility level.",
+    "I have calculated the ratio of the VIX to its 12-month average.",
+    "I have adjusted the weight of each strategy with target volatility.",
+    "I have checked the alignment of signals across different horizons.",
+    "I have included transaction and turnover costs in the evaluation of mean reversion."
+   ],
+   "mistakes": [
+    "Executing momentum with a fixed size in a high-volatility regime after a market decline.",
+    "Generalizing the long-term average return of a strategy to all regimes.",
+    "Ignoring the conflict between weekly and monthly signals in high-volatility assets.",
+    "Changing the strategy immediately after a bad week, without a pre-defined rule."
+   ],
+   "terms": [
+    [
+     "Time-Series Momentum",
+     "Time-series momentum; position based on the sign of the asset's own past return."
+    ],
+    [
+     "Momentum Crash",
+     "Momentum crash; a series of severe losses that usually occurs after a market decline and during its rapid rebound."
+    ],
+    [
+     "Volatility Scaling",
+     "Volatility targeting; determining position size by dividing target volatility by forecasted volatility."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکردنەوەی ڕەفتاری ستراتیژییەکانی مۆمێنتەم و گەڕانەوە بۆ تێکڕا لە دۆخە جیاوازەکاندا",
+   "dek": "تێبگە کە بۆچی مۆمێنتەم و گەڕانەوە بۆ تێکڕا دوو ڕووی یەک دراون و هەر کامیان لە دۆخێکی تایبەتی بازاڕدا کار دەکەن: لەگەڵ داتای گۆڕانی خێرای VIX لە دۆخی ترسەوە بۆ دۆخی ئارامی لە کانوونی یەکەمی 2026، فێر ببە چۆن دۆخەکە پێناسە بکەیت، پشکی هەر ستراتیژییەک بەپێی گۆڕانکارییەکان ڕێک بخەیت و مەترسیی «داڕمانی مۆمێنتەم» هەڵبسەنگێنیت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: گۆڕانی یەک هەفتەیی لە ترسەوە بۆ ئارامی",
+     "t": [
+      "پێوەرەی S&P 500 لە تۆمارەکەی 6ی تشرینی یەکەم تا 20ی تشرینی دووەم 11.6٪ دابەزی و لە 10ی کانوونی یەکەم هێشتا 9.5٪ لە خوار تۆمارەکەوە بوو. VIX لە 10ی کانوونی یەکەم لە دەوروبەری 26 داخرا، 26.5٪ بەرزتر لە ڕۆژی پێشوو؛ بەرزترین ئاستی ئەم دواییانەی نزیکەی 36 بوو لە 20ی تشرینی دووەم و تێکڕای 12 مانگەی نزیکەی 18.5 بوو و ژمارەی 10ی کانوونی یەکەم لە سەدەی 93.8ی ساڵی ڕابردوودا بوو.",
+      "هەفتەیەک دواتر وێنەکە پێچەوانە بووەوە: S&P 500 ڕۆژی هەینی هەمان هەفتە بە گەشەی 3.33٪ی پێنج ڕۆژە گەیشتە 7,301.33 و VIX بە دابەزینی 14.67٪ لە یەک ڕۆژدا لەسەر 17.39 داخرا. لە داتای ماڵپەڕەکەدا، VIX لە 21ی کانوونی یەکەم 17.0یە، بە گۆڕانی یەک هەفتەیی -30.92 و یەک مانگەی -52.63٪؛ بیتکۆین لە 22ی کانوونی یەکەم لە یەک هەفتەدا 8.41٪ گەشەی کردووە بەڵام گۆڕانی یەک مانگەکەی -21.6٪ە."
+     ]
+    },
+    {
+     "h": "چەمک: دوو ستراتیژی، دوو گریمانەی دژبەیەک دەربارەی بیرەوەریی بازاڕ",
+     "t": [
+      "مۆمێنتەم (Momentum) گریمانە دەکات کە قازانجەکانی ئەم دواییانە بەردەوام دەبن؛ لە وەشانی زنجیرە کاتییەکەدا، نیشانەی قازانجی ڕابردووی خودی داراییەکە و لە وەشانی مەودایی (cross-sectional) دا، پلەی ڕێژەیی داراییەکان بنەمای پێگەکەیە. گەڕانەوە بۆ تێکڕا (Mean Reversion) گریمانە دەکات کە جوڵە توندە کورتخایەنەکان تا ڕادەیەک دەگەڕێنەوە و لە کرداردا، قازانجەکەی پاداشتی دابینکردنی نەختینەییە بۆ فرۆشیاران یان کڕیارە پەلەپەژەکراوەکان.",
+      "دۆخ (Regime) کۆمەڵێک لە بارودۆخی بازاڕە کە ڕەفتاری ئەم دووانە دیاری دەکات: ئاڕاستەی قازانجی ڕابردووی بازاڕ، ئاستی گۆڕانکارییەکان و دۆخی نەختینەیی. هیچ کامیان لە دوو ستراتیژییەکە هەمیشە براوە نین؛ بە دەربڕینی ئومێد دەباغچی مکری، «بازاڕێک کە بە تەواوی پێشبینیکراو بێت، بەم زووانە ئیتر بازاڕ نییە؛ تریدەرەکان هەر ڕێکخستنێکی ئاشکرا ئەوەندە دەخۆن تا ڕێکەوت دووبارە جێی بگرێتەوە.»"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: دۆخی بازاڕ، داڕمانی مۆمێنتەم و قازانجی دابینکردنی نەختینەیی",
+     "t": [
+      "Cooper، Gutierrez و Hameed نیشانیان دا کە قازانجی مۆمێنتەم بەندە بە دۆخی بازاڕەوە: لە 1929 تا 1995 تێکڕای قازانجی مانگانەی مۆمێنتەم دوای قازانجی ئەرێنیی بازاڕ 0.93٪ و دوای قازانجی نەرێنی -0.37٪ بووە. Daniel و Moskowitz بۆیان دەرکەوت کە داڕمانەکانی مۆمێنتەم تا ڕادەیەک پێشبینیکراون: لە دۆخی ترسدا، دوای دابەزینی بازاڕ و کاتی گۆڕانکاریی بەرز ڕوودەدەن و هاوکاتن لەگەڵ گەڕانەوەی خێرای بازاڕ؛ وەشانی دینامیکیی پشت بەستوو بە پێشبینیی تێکڕا و ڤاریانس، ئەلفا و ڕێژەی شارپ نزیکەی دوو هێندە دەکات.",
+      "Moskowitz، Ooi و Pedersen لە 58 ئامێری داهاتوودا (futures) سەقامگیریی قازانجیان لە 1 تا 12 مانگ دۆزییەوە کە لە ئاسۆ دوورترەکاندا تا ڕادەیەک دەگەڕێتەوە، و مۆمێنتەمی زنجیرە کاتی لە بازاڕە توندەکاندا باشترین ئەنجامی هەبوو. Barroso و Santa-Clara نیشانیان دا کە مەترسیی مۆمێنتەم لە کاتدا گۆڕاو و پێشبینیکراوە و بەڕێوەبردنی، ئەو داڕمانانە نزیکەی لەناو دەبات و ڕێژەی شارپ نزیکەی دوو هێندە دەکات. لە لایەکی دیکەوە، Lehmann گەڕانەوەی بەرچاوی براوە و دۆڕاوە هەفتەیییەکانی تۆمار کرد و Nagel نیشانی دا کە قازانجی ستراتیژییەکانی گەڕانەوەی کورتخایەن، کە نوێنەرێکی قازانجی دابینکردنی نەختینەییە، بە VIX پێشبینی دەکرێت و لە سەردەمە ئاڵۆزەکاندا باز دەدات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: ماتریکسی دۆخ و تەرخانکردنی دینامیکی",
+     "t": [
+      "تەوەری یەکەم، دۆخی بازاڕ: ئایا قازانجی بازاڕ لە ئاسۆی دیاریکراودا (بۆ نموونە 12 مانگ) ئەرێنییە یان نەرێنی؟ دوای دابەزینی بازاڕ، مۆمێنتەمی مەودایی لاوازترە و بەرەوڕووی گەڕانەوەی توند دەبێتەوە.",
+      "تەوەری دووەم، گۆڕانکارییەکان: VIX لەگەڵ تێکڕای 12 مانگەی بەراورد بکە؛ ڕێژەی سەرووی 1 دۆخی پڕ گۆڕانکارییە کە تێیدا قازانجی دابینکردنی نەختینەیی (گەڕانەوە بۆ تێکڕای کورتخایەن) بەرزتر و مەترسیی داڕمانی مۆمێنتەم زیاترە.",
+      "تەوەری سێیەم، ڕێکخستنی گۆڕانکارییەکان: کێشی هەر ستراتیژییەک بە دابەشکردنی گۆڕانکاریی ئامانج بەسەر گۆڕانکاریی پێشبینیکراودا دیاری بکە تا لە دۆخی ئاڵۆزدا بە خۆکار بچووک ببێتەوە.",
+      "تەوەری چوارەم، هاوتاکردنی ئاسۆکان: ئەگەر نیشانەی هەفتەیی و مانگانەی داراییەک دژبەیەک بن، داراییەکە لە ناوچەی گۆڕاندایە و متمانە بە هەردوو ستراتیژییەکە دەبێت کەمتر بێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ڕێژەی VIX، کێشی ڕێکخراو و دژایەتیی ئاسۆکان",
+     "t": [
+      "هەنگاوی 1، دەستنیشانکردنی دۆخ بە VIX: ڕێژەی VIX بۆ تێکڕای 12 مانگە لە 10ی کانوونی یەکەم 26 بۆ 18.5 واتە 1.41 و لە 21ی کانوونی یەکەم 17.0 بۆ 18.5 واتە 0.92یە. لە کەمتر لە دوو هەفتەدا بازاڕ لە دۆخی پڕ گۆڕانکارییەوە بۆ خوار تێکڕا ڕۆیشتووە و خودی VIX 34.6٪ دابەزیوە.",
+      "هەنگاوی 2، کێشی ڕێکخراو بە گۆڕانکارییەکان: بە گۆڕانکاریی ئامانجی گریمانەیی 12٪ و بەکارهێنانی VIX وەک جێگرەوەی گۆڕانکاریی پێشبینیکراو، کێشی پێگە لە 10ی کانوونی یەکەم 0.46 و لە 21ی کانوونی یەکەم 0.71 دەبێت؛ واتە یاسای ڕێکخستنی گۆڕانکارییەکان لەم ماوەیەدا قەبارەی پێگەکەی 1.54 هێندە کردووە. بۆ هەژماری گریمانەیی 10000 دۆلاری، قەبارەی پێگە لە 4600 بۆ 7100 دۆلار دەگات.",
+      "هەنگاوی 3، دۆخی بازاڕ: دابەزینی 11.6٪ تا 20ی تشرینی دووەم و مەودای 9.5٪ لە 10ی کانوونی یەکەم واتە تا ئەو ڕۆژە تەنها 18.1٪ی دابەزینەکە قەرەبوو کرابووەوە؛ بازاڕ هێشتا لە «دۆخی دوای دابەزین» بوو کە بەپێی بەڵگەکان، جیاوازیی تێکڕای مانگانەی مۆمێنتەم تێیدا بەراورد بە دۆخی دوای گەشە 1.30 یەکەی سەدییە.",
+      "هەنگاوی 4، دژایەتیی ئاسۆکان لە بیتکۆین: نیشانەی یەک هەفتەیی ئەرێنیی 8.41٪ و نیشانەی یەک مانگە -21.6٪ە. گەشەی یەک ڕۆژەی 6.63٪ بە تەنها 79٪ی قازانجی هەفتەکەی دروست کردووە؛ ئەم جۆرە بازدانە دوای دابەزینی قووڵ، هەمان شێوازی «گەڕانەوەی هاوکات لەگەڵ گەشەی خێرای بازاڕ»ە کە Daniel و Moskowitz بە داڕمانی مۆمێنتەمەوە پەیوەندی دەدەن. لە S&P 500 هەرسێ ئاسۆی هەفتەیی (5.22)، مانگانە (2.42) و ساڵانە (8.48٪) ئەرێنین؛ کەواتە نیشانەکان هاوتان."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "مەترسیی دواکەوتنی دۆخ: پێوەرەکانی وەک قازانجی 12 مانگە یان تێکڕای VIX بە دواکەوتنەوە کاردانەوەیان دەبێت؛ گۆڕانی 10 بۆ 21ی کانوونی یەکەم نیشانی دا دۆخەکە دەتوانێت لە کەمتر لە دوو هەفتەدا بگۆڕێت و یاسای خاو، تەرخانکردنەکە هەر لەو ساتە هەڵەیەدا بگۆڕێت.",
+      "مەترسیی داڕمانی هاوکات: لە گەڕانەوە توندەکان دوای دابەزین، پێگەی فرۆشتنی مۆمێنتەم لەسەر دۆڕاوەکانی دوێنێ زۆرترین زیان دەدات؛ جێگرەوە گرتنی VIX بۆ گۆڕانکاریی خودی ستراتیژییەکەش تەنها خەمڵاندنە و ڕەنگە مەترسییەکە کەمتر لەوەی هەیە بخەمڵێنێت.",
+      "مەترسیی زیادە-گونجاندن (overfitting): ئەنجامە توێژینەوەییەکان لە نموونە مێژووییەکان و بە تێچووی دیاریکراوی مامەڵە بەدەست هاتوون؛ تێچووی گواستنەوەی بەرزی گەڕانەوە بۆ تێکڕای کورتخایەن دەتوانێت قازانجەکەی لەناو ببات. ئەم بابەتە فێرکارییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "دۆخەکەم بە دوو تەوەری دۆخی بازاڕ و ئاستی گۆڕانکارییەکان پێناسە کردووە.",
+    "ڕێژەی VIX بۆ تێکڕای 12 مانگەکەی هەژمار کردووە.",
+    "کێشی هەر ستراتیژییەکم بە گۆڕانکاریی ئامانج ڕێک خستووە.",
+    "هاوتاکردنی نیشانەکانی ئاسۆ جیاوازەکانم پشکنیوە.",
+    "تێچووی مامەڵە و گواستنەوەم لە هەڵسەنگاندنی گەڕانەوە بۆ تێکڕادا لەبەرچاو گرتووە."
+   ],
+   "mistakes": [
+    "جێبەجێکردنی مۆمێنتەم بە قەبارەی جێگیر لە دۆخی پڕ گۆڕانکاریی دوای دابەزینی بازاڕ.",
+    "گشتاندنی قازانجی تێکڕای درێژخایەنی ستراتیژییەک بۆ هەموو دۆخەکان.",
+    "پشتگوێخستنی دژایەتیی نیشانەی هەفتەیی و مانگانە لە داراییە پڕ گۆڕانکارییەکاندا.",
+    "گۆڕینی ستراتیژی دەستبەجێ دوای هەفتەیەکی خراپ، بەبێ یاسایەکی پێشوەختە دیاریکراو."
+   ],
+   "terms": [
+    [
+     "Time-Series Momentum",
+     "مۆمێنتەمی زنجیرە کاتی؛ پێگە بەپێی نیشانەی قازانجی ڕابردووی خودی داراییەکە."
+    ],
+    [
+     "Momentum Crash",
+     "داڕمانی مۆمێنتەم؛ زنجیرەیەک لە زیانی توند کە بەزۆری دوای دابەزینی بازاڕ و لە گەڕانەوەی خێرایدا ڕوودەدات."
+    ],
+    [
+     "Volatility Scaling",
+     "ڕێکخستنی گۆڕانکارییەکان؛ دیاریکردنی قەبارەی پێگە بە دابەشکردنی گۆڕانکاریی ئامانج بەسەر گۆڕانکاریی پێشبینیکراودا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2106,5 +2266,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:29+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:34+00:00"
+  }
  }
 }

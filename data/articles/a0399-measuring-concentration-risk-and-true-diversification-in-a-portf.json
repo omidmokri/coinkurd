@@ -451,6 +451,180 @@
      "سنجهٔ شمار سهم‌هایی که در حرکت بازار مشارکت دارند، مانند تعداد سهم‌های صعودی در برابر نزولی."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring Concentration Risk and True Diversification in a Portfolio",
+   "dek": "Educational Guide to Quantifying Portfolio Concentration: Learn how to measure the gap between the nominal number of stocks and true diversification using the Herfindahl Index and the \"Effective Number of Assets,\" and calculate the impact of equal-weighting and hybrid-weighting step-by-step using December 2026 S&P 500 weights.",
+   "sections": [
+    {
+     "h": "Context: 38.1% of the Index Held by Ten Companies",
+     "t": [
+      "According to Trefis on December 21, 2026, as of the December 18 close, the ten largest companies accounted for approximately 38.1% of the S&P 500, while by New Year's Eve, this figure was approximately 41.0%. Every one million dollars in the SPY fund represents approximately $381,000 in these ten companies and $156,000 in Nvidia, Microsoft, and Alphabet alone.",
+      "In the same year, the average stock in the index, including dividends, outperformed the index itself by 5.8 units. Nvidia, which began the year with a 7.9% weight, declined by 24.0%; according to the site's data, its one-year change as of December 21 is -18.78%, while the S&P 500 closed at 7349.16 units with a one-year return of 8.48%, and the Russell 2000 closed with a one-year return of 7.49%.",
+      "Market breadth was also fragile: last Tuesday, only 77 stocks in the S&P 500 rose, and the ratio of the equal-weighted index to the market-cap-weighted index reached 1.189, the lowest level since November 13."
+     ]
+    },
+    {
+     "h": "Concept: Nominal Count vs. Effective Number of Assets",
+     "t": [
+      "The Herfindahl-Hirschman Index (HHI) is the sum of the squares of the weights, and its inverse, the \"Effective Number of Assets,\" indicates how many equal-weighted assets the portfolio is equivalent to. A portfolio of several hundred stocks with highly unequal weights may be equivalent to only a few dozen equal-weighted stocks.",
+      "However, weight is only half the story. Meucci proposed an index for the \"Effective Number of Bets\" based on entropy and principal component analysis; it measures diversification in terms of uncorrelated risk sources rather than the number of tickers. Ten tech stocks with a common factor are one large bet, not ten bets.",
+      "“Don't measure a portfolio by the number of its assets; measure it by the number of scenarios it survives.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Correlation in Bear Markets and Estimation Cost",
+     "t": [
+      "Longin and Solnik demonstrated that market correlation depends on the market trend, not volatility per se: correlation increases in bear markets, but not in bull markets. Forbes and Rigobon warned that the correlation coefficient is conditional on market volatility, and after adjusting for this bias, high \"interdependence\" is observed in all periods. Therefore, diversification built on calm-period correlations shrinks during a crisis.",
+      "DeMiguel, Garlappi, and Uppal found that none of the 14 optimization models across seven datasets consistently outperformed the equal-weight (1/N) rule; the estimation window required for mean-variance superiority in a 25-asset portfolio is approximately 3000 months. Booth and Fama also showed that the compound return of a portfolio is greater than the weighted average of the compound returns of its components, and this surplus is derived from diversification.",
+      "T. Rowe Price, in its 2027 outlook, notes that the correlation between stocks and bonds has risen significantly in recent years; meaning that even diversification across asset classes is no longer free, although according to the same report, it has not become impossible."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three Layers of Concentration Measurement",
+     "t": [
+      "Weight Layer: Calculate HHI and the Effective Number of Assets, and report the share of the ten largest and three largest assets separately.",
+      "Factor Layer: Group assets based on common risk factors (industry, investment theme, rate sensitivity) and estimate the Effective Number of Bets.",
+      "Crisis Layer: Estimate correlations separately during bear periods, as correlation rises in a bear market.",
+      "Return Contribution Layer: Measure each group's share of total return; in 2026, the reconstructed index derived only 0.3 units of its growth from the ten largest companies and 8.3 units from the other 492 companies."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Effective Number of Stocks in the S&P 500",
+     "t": [
+      "Step 1, Upper Bound: If the ten largest companies were equal-weighted, each would have a 3.81% or 0.0381 weight, and the sum of their squared weights would be 0.014516. By distributing the remaining 61.9% equally among the other 492 companies, this section adds only 0.000779. The HHI equals 0.015295, and the effective number of stocks is approximately 65.38.",
+      "Step 2, Adjustment for Inequality Within the Top Ten: The top three companies ($156,000 out of $381,000) hold 15.6% of the index, meaning an average of 5.2% each; the other seven companies hold 22.5%, meaning 3.214% each. The HHI reaches 0.016122, and the effective number decreases to 62.03. Actual weights are more unequal, so the real figure is even lower.",
+      "Step 3, Equal and Hybrid Weighting: In the equal-weighted index, these same ten companies have about a 2% weight, meaning 19.05 times less than the market-cap-weighted version. In a 70/30 hybrid of the index and the equal-weighted version, the share of the ten companies becomes 27.27%, consistent with the approximately 27% reported.",
+      "Step 4, Single-Name Risk: Nvidia's starting weight of 7.9% multiplied by a 24.0% decline subtracts approximately -1.9 percentage points from the index return, equal to the reported figure. A single name alone neutralized more than one-fifth of the 8.3-unit contribution of the other 492 companies."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Reducing concentration is not cost-free: In the 22 full years since 2004, the equal-weighted index was a winner in only 10 years, and one million dollars in it grew to 7.99 million, compared to 9.21 million in the market-cap-weighted index. Diversification reduces risk, but does not necessarily increase return.",
+      "The Effective Number of Assets does not capture correlation; dozens of stocks with a common factor behave like a single asset on a crisis day. Always evaluate the Factor Layer and the Crisis Layer alongside the Weight Layer.",
+      "The calculations in this example are approximate and based on reported weights, and the index composition changes daily. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I calculated the HHI and the Effective Number of Assets for the portfolio.",
+    "I reported the share of the ten and three largest assets separately.",
+    "I grouped assets based on common risk factors.",
+    "I estimated correlations separately during bear periods.",
+    "I measured each group's contribution to total return and loss."
+   ],
+   "mistakes": [
+    "Equating the number of tickers with true diversification.",
+    "Relying on calm-period correlations to measure crisis risk.",
+    "Assuming that equal-weighting always provides better returns.",
+    "Optimizing weights with a short estimation window and ignoring estimation error."
+   ],
+   "terms": [
+    [
+     "Herfindahl-Hirschman Index",
+     "The sum of the squared weights of assets; the larger the value, the more concentrated the portfolio."
+    ],
+    [
+     "Effective Number of Bets",
+     "Meucci's index for the number of independent risk sources in a portfolio, based on entropy and principal components."
+    ],
+    [
+     "Diversification Return",
+     "The surplus of a portfolio's compound return over the weighted average of the components' compound returns, resulting from diversification."
+    ],
+    [
+     "Market Breadth",
+     "A metric for the number of stocks participating in market movement, such as the number of advancing versus declining stocks."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەی مەترسیی چڕبوونەوە و هەمەجۆرکردنی ڕاستەقینە لە پۆرتفۆلیۆدا",
+   "dek": "فێرکاریی چەندێتی‌کردنی چڕبوونەوەی پۆرتفۆلیۆ: فێربن چۆن بە شاخصی هێرفیندال و «ژمارەی کاریگەری داراییەکان» مەودای نێوان ژمارەی ئەسمیی پشکەکان و هەمەجۆرکردنی ڕاستەقینە بپێون و بە کێشەکانی کانوونی یەکەمی 2026 لە S&P 500، کاریگەریی کێشکردنی یەکسان و تێکەڵاو هەنگاو بە هەنگاو حیساب بکەن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: 38.1 لە سەدی شاخص لە دەستی دە کۆمپانیادایە",
+     "t": [
+      "بەپێی ڕاپۆرتی Trefis لە 21ی کانوونی یەکەمی 2026، لە پاکێجی 18ی کانوونی یەکەمدا دە کۆمپانیا گەورەکە نزیکەی 38.1 لە سەدی S&P 500یان پێکدەهێنا، لە کاتێکدا شەوی سەری ساڵ نزیکەی 41.0 لە سەد بوو. هەر یەک ملیۆن دۆلار لە سندووقی SPY نزیکەی 381000 دۆلاری لەم دە کۆمپانیایە و 156000 دۆلاری تەنیا لە ئێنڤیدیا، مایکرۆسۆفت و ئەلفابێتە.",
+      "لە هەمان ساڵدا، پشکی مامناوەندی شاخص بە هەژمارکردنی قازانجی دابەشکراو 5.8 یەکە لە خودی شاخص پێشکەوت. ئێنڤیدیا کە ساڵەکەی بە کێشی 7.9 لە سەد دەست پێکرد، 24.0 لە سەد دابەزینی هەبوو؛ بەپێی داتای ماڵپەڕەکە، گۆڕانی ساڵانەی تا 21ی کانوونی یەکەم -18.78 لە سەدە، لە کاتێکدا S&P 500 لەسەر 7349.16 یەکە بە قازانجی ساڵانەی 8.48 لە سەد و ڕاسڵ 2000 بە قازانجی ساڵانەی 7.49 لە سەد داخران.",
+      "پانیی بازاڕیش لاواز بوو: ڕۆژی سێشەممەی هەفتەی ڕابردوو تەنیا 77 پشکی S&P 500 بەرز بوونەوە و ڕێژەی شاخصی هاوکێش بە شاخصی کێشی بازاڕی گەیشتە 1.189، کە نزمترین ئاستە لە 13ی تشرینی دووەمەوە."
+     ]
+    },
+    {
+     "h": "چەمک: ژمارەی ئەسمی بەرامبەر بە ژمارەی کاریگەری داراییەکان",
+     "t": [
+      "شاخصی هێرفیندال-هیرشمان (HHI) کۆی چوارگۆشەی کێشەکانە و پێچەوانەکەی، «ژمارەی کاریگەری داراییەکان» (Effective Number of Assets)، دەڵێت پۆرتفۆلیۆکە هاوتای چەند داراییەکی هاوکێشە. پۆرتفۆلیۆیەکی چەند سەد پشکی بە کێشی زۆر نایەکسان ڕەنگە تەنیا هاوتای چەند دەیەک پشکی هاوکێش بێت.",
+      "بەڵام کێش تەنیا نیوەی چیرۆکەکەیە. Meucci شاخصێکی بۆ «ژمارەی کاریگەری بەڵێنەکان» (Effective Number of Bets) پێشنیار کرد کە لەسەر بنەمای ئەنتڕۆپی و شیکاریی پێکهاتە سەرەکییەکان دروست دەبێت؛ واتە هەمەجۆری بەپێی سەرچاوەی مەترسیی بێ‌هەماهەنگ دەپێوێت، نەک بەپێی ژمارەی هێماکان. دە پشکی تەکنەلۆژی بە هۆکارێکی هاوبەش، یەک بەڵێنی گەورەن، نەک دە بەڵێن.",
+      "«پۆرتفۆلیۆ بە ژمارەی دارایییەکان مەپێوە؛ بە ژمارەی ئەو سیناریۆیانە بیپێوە کە تێیاندا لەسەر پێ دەمێنێتەوە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: هەماهەنگی لە بازاڕی دابەزین و تێچووی خەمڵاندن",
+     "t": [
+      "Longin و Solnik نیشانیان دا هەماهەنگیی بازاڕەکان بە ڕەوتی بازاڕەوە بەندە، نەک بە گۆڕانکاری بەخۆیدا: هەماهەنگی لە بازاڕە دابەزینەکاندا زیاد دەکات، بەڵام لە بازاڕە بەرزبوونەوەکاندا نەخێر. Forbes و Rigobon هۆشدارییان دا کە کۆئێفیسیێنتی هەماهەنگی بە گۆڕانکاریی بازاڕ مەرجدارە و دوای ڕێکخستنی ئەم لادانە، «پەیوەندیی متقابل»ی بەرز لە هەموو خولەکاندا دەبینرێت. کەواتە هەمەجۆرکردنێک کە لەسەر هەماهەنگییە هێمنەکان دروست کرابێت، لە قەیراندا بچووک دەبێتەوە.",
+      "DeMiguel، Garlappi و Uppal لە 14 مۆدێلی باشترکردن لە حەوت کۆمەڵە داتادا هیچ کامیان بە شێوەیەکی جێگیر باشتر لە بنەمای کێشی یەکسان (1/N) نەدۆزییەوە؛ پەنجەرەی خەمڵاندنی پێویست بۆ باڵادەستیی مامناوەند-گۆڕانکاری لە پۆرتفۆلیۆی 25 دارایی نزیکەی 3000 مانگە. Booth و Famaیش نیشانیان دا قازانجی تێکەڵاوی پۆرتفۆلیۆ لە مامناوەندی کێشراوی قازانجی تێکەڵاوی پێکهاتەکان زیاترە و ئەم زیادەیە لە هەمەجۆرکردنەوە دێت.",
+      "T. Rowe Price لە ئاسۆی 2027دا بیر دەخاتەوە کە هەماهەنگیی پشک و قەرزەکان لە ساڵانی ڕابردوودا بە شێوەیەکی بەرچاو بەرز بووەتەوە؛ واتە تەنانەت هەمەجۆرکردن لە نێوان چینەکانی دارایی چیتر بێبەرامبەر نییە، هەرچەند بە وتەی هەمان ڕاپۆرت مەحاڵیش نەبووە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ چینی پێوانی چڕبوونەوە",
+     "t": [
+      "چینی کێش: HHI و ژمارەی کاریگەری داراییەکان حیساب بکەن و پشکی دە داراییە گەورەکە و سێ داراییە گەورەکە بە جیا ڕاپۆرت بکەن.",
+      "چینی هۆکار: داراییەکان بەپێی هۆکاری مەترسیی هاوبەش (پیشەسازی، بابەتی وەبەرهێنان، هەستیاری بە ڕێژە) گرووپبەندی بکەن و ژمارەی کاریگەری بەڵێنەکان بخەمڵێنن.",
+      "چینی قەیران: هەماهەنگییەکان لە خولە دابەزینەکاندا بە جیا مەزەندە بکەن، چونکە هەماهەنگی لە بازاڕی دابەزیندا بەرز دەبێتەوە.",
+      "چینی پشکی قازانج: پشکی هەر گرووپێک لە قازانجی گشتی بپێون؛ لە 2026 شاخصی دووبارە دروستکراو تەنیا 0.3 یەکە لە گەشەکەی لە دە کۆمپانیا گەورەکە و 8.3 یەکە لە 492 کۆمپانیاکەی تر وەرگرت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ژمارەی کاریگەری پشکەکان لە S&P 500",
+     "t": [
+      "هەنگاوی 1، سنووری سەرەوە: ئەگەر دە کۆمپانیا گەورەکە هاوکێش بن، هەر کامیان 3.81 لە سەد یان 0.0381 کێشیان هەیە و پشکی چوارگۆشەی کێشەکانیان 0.014516یە. بە دابەشکردنی یەکسانی 61.9 لە سەدی ماوە لە نێوان 492 کۆمپانیاکەی تر، ئەم بەشە تەنیا 0.000779 زیاد دەکات. HHI یەکسانە بە 0.015295 و ژمارەی کاریگەری پشکەکان نزیکەی 65.38ە.",
+      "هەنگاوی 2، چاکسازی بە نایەکسانی لە ناو دە کۆمپانیادا: سێ کۆمپانیا یەکەمەکە (156000 لە 381000 دۆلار) 15.6 لە سەدی شاخصیان هەیە، واتە هەر کامیان بە مامناوەند 5.2 لە سەد؛ حەوت کۆمپانیاکەی تر 22.5 لە سەد، واتە 3.214 لە سەد. HHI دەگاتە 0.016122 و ژمارەی کاریگەری دادەبەزێت بۆ 62.03. کێشە ڕاستەقینەکان نایەکسانترن، بۆیە ژمارەی ڕاستەقینە لەمەش کەمترە.",
+      "هەنگاوی 3، کێشی یەکسان و تێکەڵاو: لە شاخصی هاوکێشدا هەمان دە کۆمپانیا نزیکەی 2 لە سەد کێشیان هەیە، واتە 19.05 جار کەمتر لە وەشانی کێشی بازاڕی. لە تێکەڵەی 70/30ی شاخص و وەشانی هاوکێشدا، پشکی دە کۆمپانیاکە دەبێتە 27.27 لە سەد، هاوتەریب لەگەڵ نزیکەی 27 لە سەدی ڕاپۆرتکراو.",
+      "هەنگاوی 4، مەترسیی تاک-ناو: کێشی دەستپێکی 7.9 لە سەدی ئێنڤیدیا لێکدانی دابەزینی 24.0 لە سەد، نزیکەی -1.9 یەکە لە سەد لە قازانجی شاخص کەم دەکاتەوە، یەکسان بە ژمارەی ڕاپۆرتکراو. یەک ناو بە تەنیا زیاتر لە یەک-پێنجەمی پشکی 8.3 یەکەیی 492 کۆمپانیاکەی تری پووچەڵ کردەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "کەمکردنەوەی چڕبوونەوە بێ تێچوو نییە: لە 22 ساڵی تەواودا لە 2004ەوە، شاخصی هاوکێش تەنیا لە 10 ساڵدا براوە بوو و یەک ملیۆن دۆلار تێیدا گەیشتە 7.99 ملیۆن، بەرامبەر بە 9.21 ملیۆن لە شاخصی کێشی بازاڕی. هەمەجۆری مەترسی کەم دەکاتەوە، نەک بە زۆر قازانج بەرز بکاتەوە.",
+      "ژمارەی کاریگەری داراییەکان هەماهەنگی نابینێت؛ دەیان پشک بە هۆکارێکی هاوبەش لە ڕۆژی قەیراندا وەک یەک دارایی ڕەفتار دەکەن. هەمیشە چینی هۆکار و چینی قەیران لە تەنیشت چینی کێشەوە بپێون.",
+      "حیساباتی ئەم نموونەیە نزیکەییە و لەسەر بنەمای کێشە ڕاپۆرتکراوەکانە و تێکەڵەی شاخص هەر ڕۆژێک دەگۆڕێت. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "HHI و ژمارەی کاریگەری داراییەکانی پۆرتفۆلیۆم حیساب کرد.",
+    "پشکی دە و سێ داراییە گەورەکەم بە جیا ڕاپۆرت کرد.",
+    "داراییەکانم بەپێی هۆکاری مەترسیی هاوبەش گرووپبەندی کرد.",
+    "هەماهەنگییەکانم بە جیا لە خولە دابەزینەکاندا مەزەندە کرد.",
+    "پشکی هەر گرووپێکم لە قازانج و زیانی گشتی پێوا."
+   ],
+   "mistakes": [
+    "یەک زانینی ژمارەی هێماکان لەگەڵ هەمەجۆرکردنی ڕاستەقینە.",
+    "پشت بەستن بە هەماهەنگییەکانی خولی هێمن بۆ پێوانی مەترسیی قەیران.",
+    "گریمانەی ئەوەی کێشی یەکسان هەمیشە قازانجی باشتر دەدات.",
+    "باشترکردنی کێشەکان بە پەنجەرەی خەمڵاندنی کورت و پشتگوێخستنی هەڵەی خەمڵاندن."
+   ],
+   "terms": [
+    [
+     "Herfindahl-Hirschman Index",
+     "کۆی چوارگۆشەی کێشی داراییەکان؛ هەرچی گەورەتر بێت، پۆرتفۆلیۆکە چڕترە."
+    ],
+    [
+     "Effective Number of Bets",
+     "شاخصی Meucci بۆ ژمارەی سەرچاوە سەربەخۆکانی مەترسی لە پۆرتفۆلیۆدا، لەسەر بنەمای ئەنتڕۆپی و پێکهاتە سەرەکییەکان."
+    ],
+    [
+     "Diversification Return",
+     "زیادەی قازانجی تێکەڵاوی پۆرتفۆلیۆ بەسەر مامناوەندی کێشراوی قازانجی تێکەڵاوی پێکهاتەکاندا کە لە هەمەجۆرکردنەوە دێت."
+    ],
+    [
+     "Market Breadth",
+     "پێوانەی ژمارەی ئەو پشکانەی لە جووڵەی بازاڕدا بەشدارن، وەک ژمارەی پشکە بەرزبووەوەکان بەرامبەر بە دابەزینەکان."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2171,5 +2345,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:07+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:13+00:00"
+  }
  }
 }

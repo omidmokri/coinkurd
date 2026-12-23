@@ -432,6 +432,184 @@
      "احتمال زیان‌های بزرگ و ناگهانی که توزیع بازده را چوله به چپ می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Hedging strategies for long-term carry positions under conditions of rising volatility",
+   "dek": "A theoretical and practical guide to hedging currency carry positions; from carry-to-volatility ratios and volatility-based sizing to tail insurance with options, using today's USD/JPY data.",
+   "sections": [
+    {
+     "h": "Context: The USD and JPY rate gap amid volatility surrounding central banks",
+     "t": [
+      "The Federal Reserve set the policy interest rate to a range of 4.00% to 4.25% on December 9, and the Bank of Japan increased its rate to 1.5% on December 18; however, the USD/JPY pair traded at approximately 161.29 after the Tokyo decision, meaning the rate gap remains in place.",
+      "In the site data, USD/JPY closed at 161.684 on December 22 and rose 1.64% in one month; meanwhile, the VIX index fell 30.92% in one week to reach 17.0. The apparent calm in equities does not necessarily mean calm in the currency market. The Dollar Index also closed at 106.16 on December 21 and strengthened by 2.18% over one month.",
+      "BNY has reported that the realized volatility of high-yield currencies has remained higher than implied volatility and these currencies have moved \"more than the options market has priced in\"; this is the situation that makes carry trades more in need of hedging than ever."
+     ]
+    },
+    {
+     "h": "Concept: Carry return versus crash risk and volatility",
+     "t": [
+      "A carry position means borrowing in a low-interest currency and holding a high-interest currency; its income is the interest rate differential which accumulates quietly and steadily, but its loss is concentrated in sudden jumps in the exchange rate. For this reason, the distribution of carry returns has negative skewness.",
+      "Hedging in this context has three main forms: tail insurance with options, adjusting position size proportional to volatility (Volatility Targeting), and diversifying funding currencies. Each buys a portion of the risk and takes a portion of the return.",
+      "The 25-delta risk reversal is the difference in implied volatility between equal-delta calls and puts; its negative value on USD/JPY means that USD/JPY puts (insurance against JPY strengthening) are more expensive."
+     ]
+    },
+    {
+     "h": "Research evidence: Negative skewness, global volatility risk, and the cost of insurance",
+     "t": [
+      "Brunnermeier, Nagel, and Pedersen (2008) showed that exchange rate movements between high-interest and low-interest currencies have negative skewness, and this skewness stems from the sudden unwinding of carry positions during periods of reduced risk appetite and funding liquidity.",
+      "Menkhoff et al. (2012) found that global currency market volatility risk explains more than 90% of the cross-sectional difference in the returns of five carry portfolios, and these portfolios have low returns precisely during times of unexpected increases in volatility.",
+      "Jurek (2014), using out-of-the-money option data for the 1990–2012 period, showed that hedging crash risk takes at most one-third of the excess carry return; meaning tail insurance is expensive but does not eliminate the entire return. Moreira and Muir (2017) also showed that reducing risk during periods of high volatility improves the Sharpe ratio."
+     ]
+    },
+    {
+     "h": "Analytical framework: Three layers of hedging for long-term carry",
+     "t": [
+      "First layer, carry-to-volatility ratio: Divide the annual rate differential by the implied volatility of the same maturity; when this ratio falls, each unit of risk buys less income.",
+      "Second layer, volatility-based sizing: Adjust the nominal position size equal to the ratio of target volatility to implied volatility so that the dollar risk automatically shrinks as volatility rises.",
+      "Third layer, tail insurance: Cover a portion of the position with out-of-the-money puts and monitor the volatility term structure and risk reversal as the price of this insurance.",
+      "Currency intervention is a discrete policy risk that is not fully captured in continuous volatility models; in July 2026, USD/JPY fell toward 155 after crossing 163."
+     ]
+    },
+    {
+     "h": "Example using today's data: USD carry against JPY with December 22 data",
+     "t": [
+      "Step 1, rate differential: With the floor of the Federal Reserve range and the Bank of Japan rate, the approximate difference is 2.5% per year (actual interbank funding rates are slightly different).",
+      "Step 2, carry income on a hypothetical $100,000 position: $2,500 per year, which is about $208.33 per month.",
+      "Step 3, carry-to-volatility ratio: The one-month implied volatility of USD/JPY is 5.89 and the three-month is 7.06; the ratio for the one-month horizon is 0.42 and for the three-month horizon is 0.35. The three-month volatility is 1.77 times the one-week volatility (4); meaning the market sees event risk as more expensive in longer horizons.",
+      "Step 4, volatility-based sizing: With a hypothetical target volatility of 5%, the position coefficient with one-month volatility is 0.85 and with three-month volatility is 0.71; meaning the $100,000 position is reduced to approximately $85,000 and $71,000, respectively.",
+      "Step 5, intervention scenario test: The July move from 163 to 155 is equal to a 4.91% drop; this loss is equivalent to 1.96 years of carry income and creates a loss of about $4,910 on the hypothetical $100,000 position. With a hypothetical coverage of half the position with puts, the loss before deducting the premium reaches about $2,455.",
+      "Step 6, price of insurance: The one-month USD/JPY risk reversal is negative 1.59; puts are more expensive and the cost of this layer of hedging is higher than the symmetric case."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Hedging with options has a fixed cost and if a crash does not occur, it eats into a portion of the carry income; hedging by reducing size has no premium cost but reacts slowly to overnight price gaps or sudden intervention.",
+      "When realized volatility outpaces implied volatility, sizing based on implied volatility underestimates the risk; comparing both metrics is essential.",
+      "This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Assess the rate differential with the actual funding rates of your account, not just the policy rate.",
+    "Calculate the carry-to-volatility ratio for several maturities and record its trend.",
+    "Determine the target volatility of the position before entering and write down the size reduction rule.",
+    "Monitor the implied volatility term structure and risk reversal every week.",
+    "Test the currency intervention scenario with the largest recent historical move."
+   ],
+   "mistakes": [
+    "Relying on the calm of the equity volatility index to judge currency market risk.",
+    "Buying tail insurance after a volatility jump, when it is at its most expensive state.",
+    "Ignoring the option premium in calculating net carry return.",
+    "Keeping the nominal position size constant while volatility has risen."
+   ],
+   "terms": [
+    [
+     "Carry Trade",
+     "Borrowing in a low-interest currency and holding a high-interest currency to earn the interest rate differential."
+    ],
+    [
+     "Risk Reversal",
+     "The difference in implied volatility between calls and puts with equal delta; a measure of the price of insurance in one direction."
+    ],
+    [
+     "Volatility Targeting",
+     "Adjusting position size inversely to volatility so that dollar risk remains approximately constant."
+    ],
+    [
+     "Crash Risk",
+     "The probability of large and sudden losses that skews the return distribution to the left."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی هێجینگ بۆ پۆزیسیۆنی درێژخایەنی کێری (Carry) لە دۆخی بەرزبوونەوەی نوساندا",
+   "dek": "ڕێبەرێکی تیۆری و کردەیی بۆ پۆشینی مەترسیی پۆزیسیۆنەکانی کێری دراو؛ لە ڕێژەی کێری بۆ نوسان و پێوانەکردن لەسەر بنەمای نوسانەوە تا بیمەی دۆم (Tail) بە ئۆپشن، لەسەر داتای ئەمڕۆی دۆلار/ین.",
+   "sections": [
+    {
+     "h": "بستێنی بابەت: جیاوازیی ڕێژەی دۆلار و ین لە ناوەڕاستی نوسانی دەوروبەری بانکە ناوەندییەکان",
+     "t": [
+      "فیدراڵ ڕیزێڤ لە ٩ی دیسەمبەر ڕێژەی سووی سیاسەتی بۆ بازنەی ٤.٠٠ تا ٤.٢٥٪ بەرز کردەوە و بانکی ناوەندیی ژاپۆن لە ١٨ی دیسەمبەر ڕێژەکەی بۆ ١.٥٪ بەرز کردەوە؛ لەگەڵ ئەوەشدا جووتدراوی دۆلار/ین دوای بڕیارەکەی تۆکیۆ لە دەوروبەری ١٦١.٢٩ مامەڵەی پێوە کرا، واتە جیاوازیی ڕێژەکان هەر ماوە.",
+      "لە داتای سایتەکەدا، دۆلار/ین لە ٢٢ی دیسەمبەر لەسەر ١٦١.٦٨٤ داخرا و لە ماوەی مانگێکدا ١.٦٤٪ بەرز بووەوە؛ لە هەمان کاتدا پێوەرەی VIX لە هەفتەیەکدا ٣٠.٩٢٪ دابەزی و گەیشتە ١٧.٠. ئارامیی ڕواڵەتیی پشکەکان بە مانای ئارامیی بازاڕی دراو نییە. پێوەرەی دۆلاریش لە ٢١ی دیسەمبەر لەسەر ١٠٦.١٦ داخرا و لە ماوەی مانگێکدا ٢.١٨٪ بەهێزتر بوو.",
+      "BNY ڕاپۆرتی داوە کە نوسانی بەدیهاتووی دراوە پڕقازانجەکان بەراورد بە نوسانی گریمانەیی بەرز ماوەتەوە و ئەم دراوانە «زیاتر لەوەی بازاڕی ئۆپشن نرخاندوویەتی» جوڵاون؛ ئەمە هەمان ئەو دۆخەیە کە پۆزیسیۆنی کێری (Carry Trade) زیاتر لە هەر کاتێک پێویستی بە هێجینگ دەکات."
+     ]
+    },
+    {
+     "h": "چەمک: قازانجی کێری بەرامبەر بە مەترسیی داکەوتن و نوسان",
+     "t": [
+      "پۆزیسیۆنی کێری واتە قەرزکردن بە دراوی کەم‌سوود و هەڵگرتنی دراوی پڕسوود؛ داهاتەکەی جیاوازیی ڕێژەی سووە کە بە هێمنی و بەردەوامی کۆ دەبێتەوە، بەڵام زیانەکەی لە بازدانی لەناکاوی نرخی دراودا چڕ دەبێتەوە. هەر بۆیە دابەشبوونی قازانجی کێری چەمانەوەیەکی نەرێنیی هەیە.",
+      "هێجینگ لەم بوارەدا سێ شێوەی سەرەکیی هەیە: بیمەی دۆمی دابەشبوون بە ئۆپشن، بچووککردنەوەی قەبارەی پۆزیسیۆن بەپێی نوسان (Volatility Targeting) و هەمەجۆرکردنی دراوەکانی دابینکردنی دارایی. هەر کامەیان بەشێک لە مەترسییەکە دەکڕێت و بەشێک لە قازانجەکە دەبات.",
+      "ڕیسک‌ریڤێرسالی ٢٥ دێڵتا جیاوازیی نوسانی گریمانەیی کاڵ و پوتی هاودێڵتایە؛ بڕە نەرێنییەکەی لەسەر دۆلار/ین واتە پوتەکانی دۆلار/ین (بیمە بەرامبەر بە بەهێزبوونی ین) گرانترن."
+     ]
+    },
+    {
+     "h": "بەڵگەنامەی توێژینەوەیی: چەمانەوەی نەرێنی، مەترسیی نوسانی جیهانی و تێچووی بیمە",
+     "t": [
+      "بڕۆنەرمایەر، ناگڵ و پەدێرسن (٢٠٠٨) نیشانیان دا جوڵەکانی نرخی دراو لە نێوان دراوە پڕسوود و کەم‌سوودەکاندا چەمانەوەی نەرێنییان هەیە و ئەم چەمانەوەیە بەهۆی کردنەوەی لەناکاوی پۆزیسیۆنەکانی کێری لە سەردەمەکانی کەمبوونەوەی ئارەزووی مەترسی و نەختینەیی دابینکردنی داراییە.",
+      "مەنخۆف و هاوکاران (٢٠١٢) بۆیان دەرکەوت مەترسیی نوسانی جیهانیی بازاڕی دراو زیاتر لە ٩٠٪ی جیاوازیی مەوداییی قازانجی پێنج پۆرتفۆلیۆی کێری ڕوون دەکاتەوە و ئەم پۆرتفۆلیۆیانە بە وردی لە کاتەکانی بەرزبوونەوەی چاوەڕواننەکراوی نوساندا قازانجی کەمیان هەیە.",
+      "یۆرک (٢٠١٤) بە داتاکانی ئۆپشنی دەرەوەی پارە (Out-of-the-money) بۆ ماوەی ١٩٩٠–٢٠١٢ نیشانی دا پۆشینی مەترسیی داکەوتن بەرزترین ئاستی یەک‌سێیەمی قازانجی زیادەی کێری دەبات؛ واتە بیمەی دۆم گرانە بەڵام هەموو قازانجەکە لەناو نابات. مۆرێیرا و مویر (٢٠١٧)یش نیشانیان دا کەمکردنەوەی مەترسی لە سەردەمەکانی نوسانی بەرزدا ڕێژەی شارپ باشتر دەکات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ چینی هێجینگ بۆ کێریی درێژخایەن",
+     "t": [
+      "چینی یەکەم، ڕێژەی کێری بۆ نوسان: جیاوازیی ڕێژەی ساڵانە دابەش بکە بەسەر نوسانی گریمانەیی هەمان وادە؛ کاتێک ئەم ڕێژەیە دادەبەزێت، هەر یەکەیەک مەترسی داهاتی کەمتر دەکڕێت.",
+      "چینی دووەم، پێوانەکردن لەسەر بنەمای نوسان: قەبارەی ئەسمیی پۆزیسیۆنەکە یەکسان بکە بە ڕێژەی نوسانی ئامانج بۆ نوسانی گریمانەیی تا مەترسیی دۆلاری بە بەرزبوونەوەی نوسان بەخۆکاری بچووک ببێتەوە.",
+      "چینی سێیەم، بیمەی دۆم: بەشێک لە پۆزیسیۆنەکە بە پوتێکی دەرەوەی پارە بپۆشە و پێکهاتەی کاتیی نوسان و ڕیسک‌ریڤێرسال وەک نرخی ئەم بیمەیە چاودێری بکە.",
+      "دەستێوەردانی دراوی مەترسییەکی پچڕپچڕی سیاسەتییە کە لە مۆدێلەکانی نوسانی بەردەوامدا بە تەواوی نابینرێت؛ لە ژوئیەی ٢٠٢٦ دۆلار/ین دوای تێپەڕین لە ١٦٣ بەرەو ١٥٥ داکەوت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: کێریی دۆلار بەرامبەر بە ین بە داتاکانی ٢٢ی دیسەمبەر",
+     "t": [
+      "هەنگاوی ١، جیاوازیی ڕێژە: بە بنکەی بازنەی فیدراڵ ڕیزێڤ و ڕێژەی بانکی ناوەندیی ژاپۆن، جیاوازیی نزیکەی ٢.٥٪ لە ساڵێکدایە (ڕێژە ڕاستەقینەکانی دابینکردنی دارایی نێوان بانکی کەمێک جیاوازن).",
+      "هەنگاوی ٢، داهاتی کێری لەسەر پۆزیسیۆنی گریمانەیی ١٠٠٠٠٠ دۆلاری: ٢٥٠٠ دۆلار لە ساڵێکدا، واتە نزیکەی ٢٠٨.٣٣ دۆلار لە مانگێکدا.",
+      "هەنگاوی ٣، ڕێژەی کێری بۆ نوسان: نوسانی گریمانەیی یەک‌مانگەی دۆلار/ین ٥.٨٩ و سێ‌مانگە ٧.٠٦ە؛ ڕێژەکە بۆ ئاسۆی یەک‌مانگە ٠.٤٢ و بۆ ئاسۆی سێ‌مانگە ٠.٣٥ بەدەست دێت. نوسانی سێ‌مانگە ١.٧٧ ئەوەندەی نوسانی یەک‌هەفتەییە (٤)؛ واتە بازاڕ مەترسیی ڕووداو لە ئاسۆ دوورترەکاندا گرانتر دەبینێت.",
+      "هەنگاوی ٤، پێوانەکردن لەسەر بنەمای نوسان: بە نوسانی ئامانجی گریمانەیی ٥٪، کۆێفیسیێنتی پۆزیسیۆن بە نوسانی یەک‌مانگە ٠.٨٥ و بە نوسانی سێ‌مانگە ٠.٧١ە؛ واتە پۆزیسیۆنی ١٠٠٠٠٠ دۆلاری بە ڕیز بۆ نزیکەی ٨٥٠٠٠ و ٧١٠٠٠ دۆلار کەم دەبێتەوە.",
+      "هەنگاوی ٥، تاقیکردنەوەی سیناریۆی دەستێوەردان: جوڵەی ژوئیە لە ١٦٣ بۆ ١٥٥ یەکسانە بە داکەوتنی ٤.٩١٪؛ ئەم زیانە بەرامبەرە بە ١.٩٦ ساڵ داهاتی کێری و لەسەر پۆزیسیۆنی گریمانەیی ١٠٠٠٠٠ دۆلاری نزیکەی ٤٩١٠ دۆلار زیان دروست دەکات. بە پۆشینی گریمانەیی نیوەی پۆزیسیۆنەکە بە پوت، زیانەکە پێش لێدەرکردنی پرێمیۆم دەگاتە نزیکەی ٢٤٥٥ دۆلار.",
+      "هەنگاوی ٦، نرخی بیمە: ڕیسک‌ریڤێرسالی یەک‌مانگەی دۆلار/ین نەرێنی ١.٥٩ە؛ پوتەکان گرانترن و تێچووی ئەم چینەی هێجینگ لە دۆخی هاوسەنگ بەرزترە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "هێجینگ بە ئۆپشن تێچووی جێگیری هەیە و ئەگەر داکەوتن ڕوو نەدات بەشێک لە داهاتی کێری دەخوات؛ هێجینگ بە کەمکردنەوەی قەبارە تێچووی پرێمیۆمی نییە بەڵام بەرامبەر بە جیاوازیی نرخی شەوانە یان دەستێوەردانی لەناکاو هێواش کاردانەوە نیشان دەدات.",
+      "کاتێک نوسانی بەدیهاتوو لە نوسانی گریمانەیی پێش دەکەوێت، پێوانەکردن لەسەر بنەمای نوسانی گریمانەیی مەترسییەکە کەمتر لە ڕاستی نیشان دەدات؛ بەراوردکردنی هەردوو پێوەرەکە پێویستە.",
+      "ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "جیاوازیی ڕێژەکان بە ڕێژە ڕاستەقینەکانی دابینکردنی دارایی هەژمارەکەت بپێوە، نەک تەنها ڕێژەی سیاسەتی.",
+    "ڕێژەی کێری بۆ نوسان بۆ چەند وادەیەک هەژمار بکە و ڕەوتەکەی تۆمار بکە.",
+    "نوسانی ئامانجی پۆزیسیۆنەکە پێش چوونەژوورەوە دیاری بکە و یاسای کەمکردنەوەی قەبارە بنووسە.",
+    "پێکهاتەی کاتیی نوسانی گریمانەیی و ڕیسک‌ریڤێرسال هەموو هەفتەیەک چاودێری بکە.",
+    "سیناریۆی دەستێوەردانی دراوی بە گەورەترین جوڵەی مێژوویی ئەم دواییانە تاقی بکەرەوە."
+   ],
+   "mistakes": [
+    "پشت بەستن بە ئارامیی پێوەرەی نوسانی پشکەکان بۆ بڕیاردان لەسەر مەترسیی بازاڕی دراو.",
+    "کڕینی بیمەی دۆم دوای بازدانی نوسان، کاتێک لە گرانترین دۆخی خۆیدایە.",
+    "فەرامۆشکردنی پرێمیۆمی ئۆپشن لە هەژمارکردنی قازانجی پوختی کێری.",
+    "جێگیر هێشتنی قەبارەی ئەسمیی پۆزیسیۆن لە کاتێکدا نوسان بەرز بووەتەوە."
+   ],
+   "terms": [
+    [
+     "Carry Trade",
+     "قەرزکردن بە دراوی کەم‌سوود و هەڵگرتنی دراوی پڕسوود بۆ بەدەستهێنانی جیاوازیی ڕێژەی سوو."
+    ],
+    [
+     "Risk Reversal",
+     "جیاوازیی نوسانی گریمانەیی کاڵ و پوت بە دێڵتای یەکسان؛ پێوەرێک لە نرخی بیمە لە ئاراستەیەکدا."
+    ],
+    [
+     "Volatility Targeting",
+     "ڕێکخستنی قەبارەی پۆزیسیۆن بە ڕێژەی پێچەوانەی نوسان تا مەترسیی دۆلاری نزیکەی جێگیر بمێنێتەوە."
+    ],
+    [
+     "Crash Risk",
+     "ئەگەری زیانی گەورە و لەناکاو کە دابەشبوونی قازانج چەمانەوە بۆ چەپ دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2178,5 +2356,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:07:53+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:07:58+00:00"
+  }
  }
 }

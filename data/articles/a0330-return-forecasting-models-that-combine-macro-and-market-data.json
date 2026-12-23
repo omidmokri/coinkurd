@@ -373,6 +373,186 @@
      "استفاده از اطلاعاتی که در زمان تصمیم هنوز در دسترس نبوده است."
     ]
    ]
+  },
+  "en": {
+   "title": "Predictive models for return movements by combining macro and market data",
+   "dek": "A theoretical and practical guide to building and evaluating models that combine macro variables (yield curve, leading indicators) and market variables (valuation) to forecast the equity risk premium; with an emphasis on out-of-sample testing, economic constraints, and forecast combination.",
+   "sections": [
+    {
+     "h": "Context: Macro signals and valuation are not aligned",
+     "t": [
+      "The Shiller CAPE ratio for the S&P 500 was approximately 38.3 on December 11, more than double its historical average of 17.8; this ratio reached a peak of 44.2 in December 1999. Simultaneously, the 10-year Treasury yield was 4.98% and the 2-year yield was 4.81% on December 18, and according to the site's data, the 10-year yield closed at 5.02% and the S&P 500 at 7349.16 on December 21.",
+      "On the macro side, the Conference Board reported on December 18 that the Coincident Economic Index (CEI) rose 0.1% in November to 115.2, but the weakness in the Leading Economic Index (LEI) was driven by a decline in building permits, stock prices, and consumer expectations. When valuation, the yield curve, and leading indicators each suggest something different, the methodological question is: how can they be combined into a predictive model without falling for in-sample overfitting?"
+     ]
+    },
+    {
+     "h": "Concept: Predictive regression, historical mean benchmark, and combination",
+     "t": [
+      "The base model is a predictive regression: the next period's excess return on a variable known today, such as earnings yield, yield curve slope, or leading index growth. The benchmark for comparison is the historical mean of excess returns; a model that does not outperform this simple mean in an out-of-sample test has no practical value.",
+      "The common metric for this comparison is the out-of-sample R²: one minus the ratio of the model's mean squared error to the historical mean's mean squared error. A positive value means the model was more accurate than the historical mean. Forecast combination uses a weighted average of forecasts from several simple models instead of selecting a single winning variable.",
+      "“Most patterns we see on a chart are our eyes making meaning; a real pattern is one that survives on data you have never seen.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Single-variable failure, rescue via constraints and combination",
+     "t": [
+      "Welch and Goyal in the Review of Financial Studies (2008) re-examined common variables for predicting the equity risk premium and concluded that these models have performed poorly in both in-sample and out-of-sample forecasting for 30 years, appear unstable, and would not have helped an investor with access only to available information to time the market profitably.",
+      "Campbell and Thompson responded in the same journal that many predictive regressions outperform the historical mean after applying weak constraints on the signs of coefficients and forecasts, and even better results can be obtained with constraints from steady-state valuation models. Rapach, Strauss, and Zhou (2010) showed that forecast combination provides statistically and economically significant out-of-sample gains relative to the historical mean.",
+      "Cochrane, in his American Finance Association presidential address (2011), reported that a 1 percentage point increase in dividend yield predicts returns nearly 4 percentage points higher, but an R² of 9% is \"not impressive.\" Estrella and Hardouvelis also found a positive yield curve slope to be associated with future increases in real economic activity; a bridge between market variables and macro variables.",
+      "An important warning comes from McLean and Pontiff: in a study of 97 cross-sectional return predictor variables, portfolio returns were 26% lower in the out-of-sample period and 58% lower after publication. Every predictive finding loses some of its power after discovery."
+     ]
+    },
+    {
+     "h": "Analytical framework: The production line of a disciplined combination model",
+     "t": [
+      "For each macro or market variable, build a separate regression with an expanding window and use only data that was actually published on that date.",
+      "Apply a sign constraint: if the coefficient is contrary to theory or the risk premium forecast becomes negative, set it to zero.",
+      "Combine univariate forecasts with equal weights or performance-based weights, rather than by selecting an in-sample winner.",
+      "Report the out-of-sample R² and adjust it for the potential decline after publication.",
+      "Include macro variables with their publication lag; an index like the November LEI was published on December 18."
+     ]
+    },
+    {
+     "h": "Example using today's data: Three signals, one combination, and one adjustment",
+     "t": [
+      "Step 1, valuation signal: The earnings yield corresponding to a CAPE of 38.3 is 1 divided by 38.3, which is about 2.61%, versus about 5.62% at the historical average of 17.8; a gap of about 3.01 percentage points.",
+      "Step 2, market-rate signal: The 2.61% earnings yield minus the 5.02% 10-year Treasury yield is -2.41 percentage points; under the Campbell and Thompson sign constraint, such a signal is considered zero rather than negative.",
+      "Step 3, macro signal: The 10-year minus 2-year slope on December 18 was 0.17 percentage points; positive but very flat. In the Estrella and Hardouvelis framework, a positive slope is associated with future growth in real activity, but its small size limits the signal's power.",
+      "Step 4, why combine: Combine two hypothetical models with an error variance of 4 and an error correlation of 0.5 using equal weights; the combination error variance becomes 3, which is 25% lower than either individual model.",
+      "Step 5, out-of-sample R²: If the mean squared error of the historical mean is 20.0 and the combined model is 19.6 (hypothetical numbers), the out-of-sample R² is 0.02, or 2%; small, but positive.",
+      "Step 6, McLean and Pontiff adjustment: A hypothetical 6% return premium seen in-sample reaches about 4.44% with a 26% out-of-sample decline, and about 2.52% with a 58% decline after publication. These numbers are the result of hypothetical inputs and are not a market forecast."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "The biggest risk is look-ahead bias: using revised macro data or selecting variables by looking at the entire sample artificially inflates the out-of-sample R². Welch and Goyal showed that the instability of these models is the main issue, not just their mean weakness.",
+      "Even a positive R² does not mean short-term timing power; as Cochrane reminds us, an R² of 9% is \"not impressive\" and a large portion of return variation remains unexplained. The combination model is a tool for gauging expectations, not a signal machine.",
+      "The example numbers are hypothetical and none are price targets or market direction forecasts. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "All variables were entered into the model with actual publication dates and without revised data.",
+    "The benchmark for comparison is the historical mean of excess returns, not zero.",
+    "Sign constraints have been applied to coefficients and forecasts.",
+    "Forecasts have been combined and the out-of-sample R² has been reported.",
+    "I have considered a conservative adjustment for the post-discovery decline."
+   ],
+   "mistakes": [
+    "Selecting a winning variable by looking at the entire sample and reporting the in-sample R².",
+    "Interpreting a small positive R² as daily or weekly predictive power.",
+    "Ignoring publication lags and revisions of macro data.",
+    "Converting model output into a definitive price target."
+   ],
+   "terms": [
+    [
+     "Out-of-Sample R²",
+     "One minus the ratio of the model's error to the historical mean's error on data the model did not see during fitting."
+    ],
+    [
+     "Forecast Combination",
+     "A weighted average of forecasts from several simple models instead of relying on a single model."
+    ],
+    [
+     "Equity Premium",
+     "Expected stock return minus the risk-free rate."
+    ],
+    [
+     "Look-ahead Bias",
+     "Using information that was not yet available at the time of the decision."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلەکانی پێشبینیکردنی جووڵەی گەڕانەوە بە تێکەڵکردنی داتای ماکرۆ و بازاڕ",
+   "dek": "ڕێبەرێکی تیۆری و پراکتیکی بۆ دروستکردن و هەڵسەنگاندنی ئەو مۆدێلانەی کە گۆڕاوە ماکرۆکان (چەماوەی گەڕانەوە، ئیندێکسە پێشەنگەکان) و گۆڕاوەکانی بازاڕ (هەڵسەنگاندنی نرخ) تێکەڵ دەکەن بۆ پێشبینیکردنی پاداشتی مەترسی پشک؛ بە جەختکردنەوە لەسەر تاقیکردنەوەی دەرەکی (Out-of-Sample)، سنووردارکردنی ئابووری و تێکەڵکردنی پێشبینییەکان.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ئاماژە ماکرۆییەکان و هەڵسەنگاندنی نرخ هاوئاهەنگ نین",
+     "t": [
+      "ڕێژەی CAPE-ی شیلەر بۆ S&P 500 لە ١١ی کانوونی یەکەم نزیکەی ٣٨.٣ بوو، کە زیاتر لە دوو هێندەی تێکڕای مێژوویی ١٧.٨ بوو؛ ئەم ڕێژەیە لە کانوونی یەکەمی ١٩٩٩ گەیشتبووە لوتکەی ٤٤.٢. هاوکات گەڕانەوەی قەرزە ١٠ ساڵییەکان لە ١٨ی کانوونی یەکەم ٤.٩٨٪ و ٢ ساڵییەکان ٤.٨١٪ بوو و بەپێی داتای سایتەکە، گەڕانەوەی ١٠ ساڵییەکان لە ٢١ی کانوونی یەکەم لەسەر ٥.٠٢٪ و S&P 500 لەسەر ٧٣٤٩.١٦ داخرا.",
+      "لە لایەنی ماکرۆوە، Conference Board لە ١٨ی کانوونی یەکەم ڕایگەیاند کە ئیندێکسی هاوکات (CEI) لە تشرینی دووەم ٠.١٪ بەرزبووەتەوە و گەیشتووەتە ١١٥.٢، بەڵام لاوازی ئیندێکسی پێشەنگ (LEI) بەهۆی دابەزینی مۆڵەتی بیناسازی، نرخی پشکەکان و چاوەڕوانییەکانی بەکاربەر بوو. کاتێک هەڵسەنگاندنی نرخ، چەماوەی گەڕانەوە و ئیندێکسە پێشەنگەکان هەر کامیان شتێکی جیاواز دەڵێن، پرسیارە میتۆدۆلۆژییەکە ئەوەیە: چۆن دەکرێت ئەوانە لە مۆدێلێکی پێشبینیکردندا تێکەڵ بکرێن بەبێ ئەوەی تووشی هەڵەی گونجاندنی ناوەکی (In-Sample) بین؟"
+     ]
+    },
+    {
+     "h": "چەمک: ڕێگرێسنی پێشبینیکردن، پێوەری تێکڕای مێژوویی و تێکەڵکردن",
+     "t": [
+      "مۆدێلی بنەڕەتی بریتییە لە ڕێگرێسنی پێشبینیکردن (Predictive Regression): گەڕانەوەی زیادەی خولی داهاتوو لەسەر گۆڕاوێک کە ئەمڕۆ دیارە، وەک گەڕانەوەی قازانج، لاری چەماوەی گەڕانەوە یان گەشەی ئیندێکسی پێشەنگ. پێوەری بەراوردکردن، تێکڕای مێژوویی گەڕانەوەی زیادەیە؛ مۆدێلێک کە لە تاقیکردنەوەی دەرەکیدا (Out-of-Sample) لەم تێکڕایە سادەیە باشتر نەبێت، بەهای پراکتیکی نییە.",
+      "پێوەری باوی ئەم بەراوردکارییە R²ی دەرەکییە: یەک کەمکردنەوەی ڕێژەی تێکڕای دووجای هەڵەی مۆدێل بۆ تێکڕای دووجای هەڵەی تێکڕای مێژوویی. بڕی ئەرێنی واتە مۆدێلەکە لە تێکڕای مێژوویی وردتر بووە. تێکەڵکردنی پێشبینییەکان (Forecast Combination) لە جیاتی هەڵبژاردنی گۆڕاوێکی براوە، تێکڕای کێشدارکراوی پێشبینی چەند مۆدێلێکی سادە بەکاردەهێنێت.",
+      "«زۆربەی ئەو شێوازانەی لە چارتدا دەیانبینین، چاوی ئێمەیە کە مانا دروست دەکات؛ شێوازی ڕاستەقینە ئەوەیە کە لەسەر داتایەکیش زیندوو بمێنێت کە هەرگیز نەتبینیوە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: شکستی تاک-گۆڕاو، ڕزگاربوون بە سنووردارکردن و تێکەڵکردن",
+     "t": [
+      "وێڵچ و گۆیاڵ لە گۆڤاری Review of Financial Studies (٢٠٠٨) گۆڕاوە باوەکانی پێشبینیکردنی پاداشتی مەترسی پشکیان دووبارە تاقی کردەوە و گەیشتنە ئەو ئەنجامەی کە ئەم مۆدێلانە ٣٠ ساڵە هەم لە ناوەوە و هەم لە دەرەوەی نموونە لاواز پێشبینی دەکەن، ناجێگیر دەردەکەون و یارمەتی وەبەرهێنەرێکیان نەدەدا کە تەنها دەستی بە زانیارییە بەردەستەکان دەگەیشت بۆ کات دیاریکردنی قازانج بەخش لە بازاڕدا.",
+      "کامپبێڵ و تۆمپسۆن لە هەمان گۆڤاردا وەڵامیان دایەوە کە زۆرێک لە ڕێگرێسنەکانی پێشبینیکردن، دوای سەپاندنی سنووردارکردنی لاواز لەسەر نیشانەی هاوکۆلکەکان و پێشبینییەکان، لە تێکڕای مێژوویی باشتر کار دەکەن و بە سنووردارکردنی مۆدێلەکانی هەڵسەنگاندنی نرخی دۆخی جێگیر، دەکرێت ئەنجامی باشتر بەدەست بێت. ڕاپاش، ستراوس و ژۆو (٢٠١٠) نیشانیاندا کە تێکەڵکردنی پێشبینییەکان بەراورد بە تێکڕای مێژوویی، دەستکەوتی دەرەکیی ئاماری و ئابووریی بەرچاوی هەیە.",
+      "کۆکرەین لە وتاری سەرۆکایەتی کۆمەڵەی دارایی ئەمریکا (٢٠١١) ڕایگەیاند کە بەرزبوونەوەی ١ یەکەی سەدی لە گەڕانەوەی قازانجی نەختینە، گەڕانەوەی نزیکەی ٤ یەکەی سەدی بەرزتر پێشبینی دەکات، بەڵام R²ی یەکسان بە ٩٪ «بەرچاو نییە». ئێسترێلا و هاردۆڤێلیسیش لاری ئەرێنی چەماوەی گەڕانەوەیان بە بەرزبوونەوەی داهاتووی چالاکی ڕاستەقینەی ئابوورییەوە بەستەوە؛ پردێک لە نێوان گۆڕاوی بازاڕ و گۆڕاوی ماکرۆ.",
+      "ئاگادارییەکی گرنگ لە مکلین و پۆنتیفەوە دێت: لە لێکۆڵینەوەی ٩٧ گۆڕاوی پێشبینیکەری گەڕانەوەی پارچەیی، گەڕانەوەی پۆرتفۆلیۆکان لە خولی دەرەکیدا ٢٦٪ و دوای بڵاوبوونەوە ٥٨٪ کەمتر بوو. هەر دۆزینەوەیەکی پێشبینیکردن، دوای ئاشکرابوون، بەشێک لە هێزەکەی لەدەست دەدات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: هێڵی بەرهەمهێنانی مۆدێلێکی تێکەڵاوی ڕێکخراو",
+     "t": [
+      "بۆ هەر گۆڕاوێکی ماکرۆ یان بازاڕ، ڕێگرێسنی جیاواز بە پەنجەرەی فراوانبوو دروست بکە و تەنها ئەو داتایە بەکاربهێنە کە لەو بەروارەدا بەڕاستی بڵاوکرابووەوە.",
+      "سنووردارکردنی نیشانە بسەپێنە: ئەگەر هاوکۆلکەکە پێچەوانەی تیۆری بوو یان پێشبینی پاداشتی مەترسی نەرێنی بوو، بیکە بە سفر.",
+      "پێشبینییە تاک-گۆڕاوەکان بە کێشی یەکسان یان کێشی پشت بەستوو بە ئەنجامی ڕابردوو تێکەڵ بکە، نەک بە هەڵبژاردنی براوەی ناوەکی.",
+      "R²ی دەرەکی ڕاپۆرت بکە و بە کەمبوونەوەی ئەگەری دوای بڵاوبوونەوە ڕێکی بخە.",
+      "گۆڕاوە ماکرۆییەکان بە دواکەوتنی بڵاوبوونەوەکەیانەوە داخڵ بکە؛ ئیندێکسێکی وەک LEIی مانگی تشرینی دووەم لە ١٨ی کانوونی یەکەم بڵاوکراوەتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: سێ ئاماژە، یەک تێکەڵە و یەک ڕێکخستن",
+     "t": [
+      "هەنگاوی ١، ئاماژەی هەڵسەنگاندنی نرخ: گەڕانەوەی قازانجی هاوتەریب لەگەڵ CAPE یەکسانە بە ١ دابەشکردنی ٣٨.٣ واتە نزیکەی ٢.٦١٪، بەرامبەر نزیکەی ٥.٦٢٪ لە تێکڕای مێژوویی ١٧.٨؛ مەودایەک نزیکەی ٣.٠١ یەکەی سەدی.",
+      "هەنگاوی ٢، ئاماژەی بازاڕ-نرخ: گەڕانەوەی قازانجی ٢.٦١٪ کەمکردنەوەی گەڕانەوەی ٥.٠٢٪ی قەرزە ١٠ ساڵییەکان یەکسانە بە -٢.٤١ یەکەی سەدی؛ لە سنووردارکردنی نیشانەی کامپبێڵ و تۆمپسۆن، ئاماژەیەکی وا لە جیاتی نەرێنی، بە سفر هەژمار دەکرێت.",
+      "هەنگاوی ٣، ئاماژەی ماکرۆ: لاری ١٠ ساڵە کەمکردنەوەی ٢ ساڵە لە ١٨ی کانوونی یەکەم یەکسان بوو بە ٠.١٧ یەکەی سەدی؛ ئەرێنی بەڵام زۆر تەخت. لە چوارچێوەی ئێسترێلا و هاردۆڤێلیس، لاری ئەرێنی لەگەڵ گەشەی داهاتووی چالاکی ڕاستەقینەدا دێت، بەڵام قەبارە بچووکەکەی هێزی ئاماژەکە سنووردار دەکات.",
+      "هەنگاوی ٤، بۆچی تێکەڵکردن: دوو مۆدێلی گریمانەیی بە ڤاریانسی هەڵەی ٤ و هاوبەستەیی هەڵەی ٠.٥ بە کێشی یەکسان تێکەڵ بکە؛ ڤاریانسی هەڵەی تێکەڵەکە دەبێت بە ٣، واتە ٢٥٪ کەمتر لە هەر مۆدێلێکی تاک.",
+      "هەنگاوی ٥، R²ی دەرەکی: ئەگەر تێکڕای دووجای هەڵەی تێکڕای مێژوویی ٢٠.٠ و مۆدێلی تێکەڵاو ١٩.٦ بێت (ژمارەی گریمانەیی)، R²ی دەرەکی یەکسانە بە ٠.٠٢ واتە ٢٪؛ بچووک، بەڵام ئەرێنی.",
+      "هەنگاوی ٦، ڕێکخستنی مکلین و پۆنتیف: پاداشتی گەڕانەوەی گریمانەیی ٦٪ کە لە نموونەکەدا بینراوە، بە کەمبوونەوەی ٢٦٪ی دەرەکی دەگاتە نزیکەی ٤.٤٤ و بە کەمبوونەوەی ٥٨٪ی دوای بڵاوبوونەوە دەگاتە نزیکەی ٢.٥٢٪. ئەم ژمارانە ئەنجامی داتای چوونەژوورەوەی گریمانەیین و پێشبینی بازاڕ نین."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان دوور بکەویتەوە",
+     "t": [
+      "گەورەترین مەترسی، دزەکردنی زانیاری داهاتووە: بەکارهێنانی داتای پێداچوونەوەکراوی ماکرۆ یان هەڵبژاردنی گۆڕاو بە سەیرکردنی تەواوی نموونەکە، R²ی دەرەکی بە دەستکرد بەرز دەکاتەوە. وێڵچ و گۆیاڵ نیشانیاندا کە ناجێگیری ئەم مۆدێلانە کێشەی سەرەکییە، نەک تەنها لاوازی تێکڕاکەیان.",
+      "تەنانەت R²ی ئەرێنیش بە مانای هێزی کات دیاریکردنی کورتخایەن نییە؛ وەک چۆن کۆکرەین بیرمان دەخاتەوە، R²ی یەکسان بە ٩٪ «بەرچاو نییە» و بەشێکی گەوری گۆڕانکارییەکانی گەڕانەوە بە ڕوونکراوەیی دەمێنێتەوە. مۆدێلی تێکەڵاو ئامێری پێوانی چاوەڕوانییەکانە، نەک ئامێری ئاماژە.",
+      "ژمارەی نموونەکان گریمانەیین و هیچ کامیان ئامانجی نرخ یان پێشبینی ئاڕاستەی بازاڕ نین. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "هەموو گۆڕاوەکان بە بەرواری بڵاوبوونەوەی ڕاستەقینە و بەبێ داتای پێداچوونەوەکراو داخڵی مۆدێلەکە کراون.",
+    "پێوەری بەراوردکردن، تێکڕای مێژوویی گەڕانەوەی زیادەیە، نەک سفر.",
+    "سنووردارکردنی نیشانە لەسەر هاوکۆلکەکان و پێشبینییەکان سەپێنراوە.",
+    "پێشبینییەکان تێکەڵ کراون و R²ی دەرەکی ڕاپۆرت کراوە.",
+    "بۆ کەمبوونەوەی دوای دۆزینەوە، ڕێکخستنی پارێزکارانەم لەبەرچاو گرتووە."
+   ],
+   "mistakes": [
+    "هەڵبژاردنی گۆڕاوی براوە بە سەیرکردنی تەواوی نموونەکە و ڕاپۆرتکردنی R²ی ناوەکی.",
+    "لێکدانەوەی R²ی بچووکی ئەرێنی وەک توانای پێشبینیکردنی ڕۆژانە یان هەفتانە.",
+    "پشتگوێخستنی دواکەوتنی بڵاوبوونەوە و پێداچوونەوەی داتاکانی ماکرۆ.",
+    "گۆڕینی دەرەنجامی مۆدێل بۆ ئامانجی نرخی یەکلاکەرەوە."
+   ],
+   "terms": [
+    [
+     "Out-of-Sample R²",
+     "یەک کەمکردنەوەی ڕێژەی هەڵەی مۆدێل بۆ هەڵەی تێکڕای مێژوویی لە داتایەکدا کە مۆدێلەکە لە کاتی گونجاندندا نەیبینیوە."
+    ],
+    [
+     "Forecast Combination",
+     "تێکڕای کێشدارکراوی پێشبینی چەند مۆدێلێکی سادە لە جیاتی پشت بەستن بە مۆدێلێکی تاک."
+    ],
+    [
+     "Equity Premium",
+     "گەڕانەوەی چاوەڕوانکراوی پشکەکان کەمکردنەوەی ڕێژەی بێ مەترسی."
+    ],
+    [
+     "Look-ahead Bias",
+     "بەکارهێنانی زانیارییەک کە لە کاتی بڕیارداندا هێشتا بەردەست نەبووە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1580,5 +1760,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:55+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:11:02+00:00"
+  }
  }
 }

@@ -378,6 +378,178 @@
      "تعداد مؤثر شرط‌ها؛ سنجه‌ای از تعداد منابع مستقل ریسک در سبد."
     ]
    ]
+  },
+  "en": {
+   "title": "Modeling Concentration Risk in Market-Cap Weighted Indices",
+   "dek": "A theoretical and practical guide to constructing three simple models for concentration risk in market-cap weighted indices: the shock scenario model, the \"granular\" idiosyncratic variance model, and the active weight versus equal-weight model; with step-by-step calculations using current S&P 500 and Nasdaq 100 weights.",
+   "sections": [
+    {
+     "h": "Context: Ten companies, approximately two-fifths of the index",
+     "t": [
+      "Based on a December 21 Trefis report, the ten largest companies accounted for approximately 41.0% of the S&P 500 at the end of 2025, and 38.1% in the December 18 package; while the equal-weight index has a weight of about 2% in these same ten names. The share of the ten largest companies had previously reached a record of 41%, which is 14 percentage points higher than the peak of the dot-com bubble.",
+      "Concentration is not merely statistical; it has impacted returns: Nvidia, which started the year with a weight of 7.9%, has fallen 24.0% and has single-handedly reduced the index return by 1.9 percentage points. Nvidia's one-year return in the site's data is -18.78% and Microsoft's is -5.21%, while the S&P 500 has risen 8.48% over one year.",
+      "The situation is more severe in the Nasdaq 100: Apple has a weight of 12.17%, Microsoft 8.36%, Nvidia 7.94%, and Amazon 7.24%."
+     ]
+    },
+    {
+     "h": "Concept: Concentration risk as an idiosyncratic risk that cannot be eliminated",
+     "t": [
+      "In a large equal-weighted portfolio, the idiosyncratic risk of each stock tends toward zero as the number of stocks increases. In a weighted index, weights are not equal, and the idiosyncratic risk of large stocks remains in the index variance by the square of their weights; for this reason, nominal diversification (hundreds of stocks) is not the same as effective diversification.",
+      "Scenario model: The index loss due to a shock to several large names is equal to the sum of the weights multiplied by the shock.",
+      "Granular model: The idiosyncratic variance of the index is equal to the sum of the squared weights multiplied by the squared idiosyncratic volatility of each stock.",
+      "Active weight model: The distance between the weight of each name and the equal-weight index is the size of the hidden bet that an index fund holder is unintentionally making.",
+      "“When an institution grows so large that its fall is forbidden, its profits stay its own and its fears belong to everyone.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Granularity, simple diversification, and the effective number of bets",
+     "t": [
+      "Gabaix showed that the \"averaging out of firm-level shocks\" argument fails when the distribution of firm sizes is fat-tailed, and that the idiosyncratic movements of the 100 largest US firms explain about one-third of the volatility in output growth; the same logic holds for market-cap weighted stock indices.",
+      "DeMiguel, Garlappi & Uppal found that out of 14 optimization models across seven datasets, none consistently outperformed the simple 1/N rule; meaning the equal-weight alternative cannot be rejected based solely on optimization arguments.",
+      "Conversely, Kacperczyk, Sialm & Zheng showed that funds more concentrated in industries performed better after controlling for risk and style; therefore, concentration is not inherently bad, but must be measured and deliberate. For this measurement, Meucci proposed the \"effective number of bets\" index based on entropy and principal components."
+     ]
+    },
+    {
+     "h": "Analytical framework: Three layers of concentration modeling",
+     "t": [
+      "First layer, scenario: Select several large names, define a hypothetical shock, and assess the index loss assuming the rest remain constant; then make the assumption more rigorous by incorporating correlations between names.",
+      "Second layer, idiosyncratic variance: Estimate the idiosyncratic volatility of each name from the residuals of its return regression on the index and assess each name's share in the index's idiosyncratic variance using the squared weight.",
+      "Third layer, active weight: Compare the weight of each name in the weighted index with the weight of the same name in the equal-weight version; this distance is the main source of tracking error between the two versions.",
+      "Repeat the result of all three layers each quarter with fresh weights; weights shift with prices, and yesterday's model is obsolete for today's index."
+     ]
+    },
+    {
+     "h": "Example using today's data: Three large names and a combined portfolio",
+     "t": [
+      "Step 1, scenario: In the SPY fund asset data, Nvidia has a weight of 8.63%, Apple 7.25%, and Microsoft 5.82%; totaling 21.70%. A hypothetical 30% shock to these three names, with the rest remaining constant, would lower the index by 6.51%.",
+      "Step 2, validation with real data: Nvidia's beginning-of-year weight was 7.9% and its decline was 24.0%; the product is 1.90 percentage points, the same 1.9 points reported by Trefis from index reconstruction.",
+      "Step 3, idiosyncratic variance: With a hypothetical idiosyncratic volatility of 35% for all three names, their share in the index's idiosyncratic variance is 19.71 (percent squared). If that same idiosyncratic volatility were spread among 502 equal-weighted stocks (ten large names plus 492 other names), the total idiosyncratic variance would be only 2.44; meaning the three large names carry 8.08 times the idiosyncratic variance of a fully equal-weighted portfolio.",
+      "Step 4, active weight: The ten large names account for 38.1% of the weighted index and about 2% of the equal-weight index; the active weight is 36.1 percentage points. In a 70/30 mix of the two versions, the weight of these ten names becomes 27.27%, which is consistent with the Trefis estimate of about 27%.",
+      "Step 5, concentration risk versus concentration of returns: Trefis reconstruction shows that the ten large names generated only 0.3 points and the 492 other names 8.3 points of this year's return; the ten names' share of the return was 3.49%, while they held about 38.1% of the weight. Concentration risk is two-sided, and this year it has been to the detriment of the weighted index."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The simple scenario model ignores correlation; in a broad sell-off, other stocks also fall with the large names, and the actual loss is greater than the model figure.",
+      "The idiosyncratic volatility used in Step 3 is hypothetical; the actual estimate changes with the time window and reference index, and the result of Step 3 is sensitive to it.",
+      "The equal-weight index also has its own risks: over 22 years, equal-weight was the winner in only 10 years and fell more than the weighted index in 2008. The concentration model is a measurement tool, not a selection mandate. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have obtained the updated index weights from the fund's asset data or the index provider.",
+    "I have calculated the shock scenario loss for several large names.",
+    "I have assessed each large name's share in the index's idiosyncratic variance using the squared weight.",
+    "I have recorded the active weight versus the equal-weight version for the ten large names.",
+    "I have placed the large names' share of returns alongside their share of weight."
+   ],
+   "mistakes": [
+    "Equating the number of stocks in an index with its actual level of diversification.",
+    "Using weights from several months ago in today's risk model.",
+    "Assuming complete independence of large names in crisis scenarios.",
+    "Generalizing this year's outperformance of the equal-weight index to all years."
+   ],
+   "terms": [
+    [
+     "Granular Risk",
+     "Granular risk; risk that is transferred from the idiosyncratic shocks of a few very large units to the entire collection and is not eliminated by increasing the number of members."
+    ],
+    [
+     "Active Weight",
+     "Active weight; the difference between an asset's weight in a portfolio and its weight in the reference index."
+    ],
+    [
+     "Effective Number of Bets",
+     "Effective number of bets; a measure of the number of independent sources of risk in a portfolio."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلکردنی مەترسیی چڕبوونەوە لە پێوەرە کێشدارەکانی بازاڕی گەورە",
+   "dek": "ڕێنمایی تیۆری و پراکتیکی بۆ دروستکردنی سێ مۆدێلی سادە بۆ مەترسیی چڕبوونەوە لە پێوەرە کێشدارەکان بەپێی بەهای بازاڕ: مۆدێلی سیناریۆی شۆک، مۆدێلی گۆڕانکاریی تایبەتی «دانەیی» و مۆدێلی کێشی چالاک بەرامبەر بە پێوەری هاوکێش؛ لەگەڵ ئەنجامدانی حیساباتی هەنگاو بە هەنگاو لەسەر کێشەکانی ئەمڕۆی S&P 500 و Nasdaq 100.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دە کۆمپانیا، نزیکەی دوو لەسەر پێنجی پێوەرەکە",
+     "t": [
+      "بەپێی ڕاپۆرتی ٢١ی دیسەمبەری Trefis، دە کۆمپانیا گەورەکە لە کۆتایی ٢٠٢٥ نزیکەی ٤١.٠٪ی S&P 500 بوون و لە پاکێجی ١٨ی دیسەمبەردا ٣٨.١٪؛ لە کاتێکدا پێوەری هاوکێش لە هەمان دە ناوەکەدا نزیکەی ٢٪ کێشی هەیە. پشکی دە کۆمپانیا گەورەکە پێشتر گەیشتبووە ڕیکۆردی ٤١٪ کە ١٤ یەکەی سەدی لە لووتکەی بوڵقەی دۆت-کۆم بەرزترە.",
+      "چڕبوونەوە تەنها ئاماری نییە و گەیشتووەتە قازانج: ئێنڤیدیا (Nvidia) کە ساڵەکەی بە کێشی ٧.٩٪ دەست پێ کرد، ٢٤.٠٪ دابەزیوە و بە تەنها ١.٩ یەکە لە قازانجی پێوەرەکەی کەم کردووەتەوە. قازانجی یەکساڵەی ئێنڤیدیا لە داتای سایتەکەدا -١٨.٧٨٪ و مایکرۆسۆفت -٥.٢١٪ە، لە کاتێکدا S&P 500 لە یەک ساڵدا ٨.٤٨٪ بەرز بووەتەوە.",
+      "لە Nasdaq 100 دۆخەکە توندترە: ئەپڵ ١٢.١٧، مایکرۆسۆفت ٨.٣٦، ئێنڤیدیا ٧.٩٤ و ئەمازۆن ٧.٢٤٪ کێشیان هەیە."
+     ]
+    },
+    {
+     "h": "چەمک: مەترسیی چڕبوونەوە وەک مەترسییەکی تایبەت کە لەناو ناچێت",
+     "t": [
+      "لە سەبەتەیەکی گەورەی هاوکێشدا، مەترسیی تایبەتی هەر پشکێک بە زیادبوونی ژمارەی پشکەکان بەرەو سفر دەچێت. لە پێوەری کێشداردا، کێشەکان یەکسان نین و مەترسیی تایبەتی پشکە گەورەکان بە چوارگۆشەی کێشەکانیان لە گۆڕانکاریی پێوەرەکەدا دەمێنێتەوە؛ هەر بۆیە فرەچەشنیی ناوەکی (سەدان پشک) لەگەڵ فرەچەشنیی کاریگەر یەک نییە.",
+      "مۆدێلی سیناریۆ: زیانی پێوەرەکە بەهۆی شۆک بۆ چەند ناوێکی گەورە یەکسانە بە کۆی کێشەکان لێکدانی شۆکەکە.",
+      "مۆدێلی دانەیی: گۆڕانکاریی تایبەتی پێوەرەکە یەکسانە بە کۆی چوارگۆشەی کێشەکان لێکدانی چوارگۆشەی لەرینەوەی تایبەتی هەر پشکێک.",
+      "مۆدێلی کێشی چالاک: مەودای کێشی هەر ناوێک لەگەڵ پێوەری هاوکێش، قەبارەی ئەو مەرجە شاردراوەیەیە کە خاوەنی سندوقی پێوەری بە نەویستراوی دەیبەستێت.",
+      "«کاتێک دامەزراوەیەک ئەوەندە گەورە دەبێت کە ڕووخانی قەدەغە بێت، قازانجەکەی بۆ خۆی دەمێنێتەوە و ترسەکەی بۆ هەمووان.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: دانەییبوون، فرەچەشنیی سادە و ژمارەی کاریگەری مەرجەکان",
+     "t": [
+      "گابایکس (Gabaix) نیشانی دا کە پاساوی «تێکڕاکردنی شۆکەکانی کۆمپانیاکان» کاتێک دابەشبوونی قەبارەی کۆمپانیاکان کلک ئەستوورە، لە کار دەکەوێت و جوڵە تایبەتەکانی ١٠٠ کۆمپانیا گەورەکەی ئەمریکا نزیکەی یەک لەسەر سێی لەرینەوەی گەشەی بەرهەمهێنان ڕوون دەکاتەوە؛ هەمان لۆژیک لە پێوەری پشکی کێشداردا جێبەجێ دەبێت.",
+      "دیمیگێل، گارلاپی و ئۆپاڵ (DeMiguel, Garlappi & Uppal) بۆیان دەرکەوت لە ١٤ مۆدێلی باشترکردن لە حەوت کۆمەڵە داتادا، هیچ کامیان بە شێوەیەکی جێگیر لە یاسای سادەی 1/N باشتر نەبوون؛ واتە جێگرەوەی هاوکێش ناکرێت تەنها بە پاساوی باشترکردن ڕەت بکرێتەوە.",
+      "لە بەرامبەردا، کاچپێرچیک، سیالم و ژێنگ (Kacperczyk, Sialm & Zheng) نیشانیان دا سندوقە چڕترەکان لە پیشەسازییەکاندا، دوای کۆنتڕۆڵکردنی مەترسی و شێواز، ئەنجامی باشتر بوونیان هەبووە؛ کەواتە چڕبوونەوە بە سروشت خراپ نییە، بەڵکو دەبێت پێوانەکراو و ئاگادارانە بێت. مێوچی (Meucci) بۆ ئەم پێوانەکردنە پێشنیاری پێوەری «ژمارەی کاریگەری مەرجەکان»ی لەسەر بنەمای ئەنترۆپی و پێکهاتە سەرەکییەکان کرد."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ چینی مۆدێلکردنی چڕبوونەوە",
+     "t": [
+      "چینی یەکەم، سیناریۆ: چەند ناوێکی گەورە هەڵبژێرن، شۆکێکی گریمانەیی پێناسە بکەن و زیانی پێوەرەکە بە گریمانەی جێگیرمانی ئەوانی تر بپێون؛ پاشان گریمانەکە بە پەیوەندیی نێوان ناوەکان سەختتر بکەن.",
+      "چینی دووەم، گۆڕانکاریی تایبەت: لەرینەوەی تایبەتی هەر ناوێک لە پاشماوەی ڕێگرێسۆنی قازانجی ئەو لەسەر پێوەرەکە مەزەندە بکەن و پشکی هەر ناوێک لە گۆڕانکاریی تایبەتی پێوەرەکە بە چوارگۆشەی کێشەکە بپێون.",
+      "چینی سێیەم، کێشی چالاک: کێشی هەر ناوێک لە پێوەری کێشداردا لەگەڵ کێشی هەمان ناو لە وەشانی هاوکێشدا بەراورد بکەن؛ ئەم مەودایە سەرچاوەی سەرەکیی هەڵەی بەدواداچوونە لە نێوان دوو وەشانەکەدا.",
+      "ئەنجامی هەر سێ چینەکە هەر وەرزێک بە کێشە نوێیەکان دووبارە بکەنەوە؛ کێشەکان بە نرخ دەگۆڕێن و مۆدێلی دوێنێ بۆ پێوەری ئەمڕۆ کۆنە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: سێ ناوی گەورە و سەبەتەیەکی تێکەڵ",
+     "t": [
+      "هەنگاوی ١، سیناریۆ: لە داتاکانی دارایی سندوقی SPY، ئێنڤیدیا ٨.٦٣، ئەپڵ ٧.٢٥ و مایکرۆسۆفت ٥.٨٢٪ کێشیان هەیە؛ بە کۆی گشتی ٢١.٧٠٪. شۆکێکی گریمانەیی ٣٠٪ بۆ ئەم سێ ناوە، بە جێگیرمانی ئەوانی تر، پێوەرەکە ٦.٥١٪ دادەبەزێنێت.",
+      "هەنگاوی ٢، پشتڕاستکردنەوە بە داتای ڕاستەقینە: کێشی سەرەتای ساڵی ئێنڤیدیا ٧.٩٪ و دابەزینەکەی ٢٤.٠٪ بوو؛ ئەنجامی لێکدانەکە ١.٩٠ یەکەیە، هەمان ١.٩ یەکەی کە Trefis لە دووبارە دروستکردنەوەی پێوەرەکەدا ڕاپۆرتی کردووە.",
+      "هەنگاوی ٣، گۆڕانکاریی تایبەت: بە لەرینەوەی تایبەتی گریمانەیی ٣٥٪ بۆ هەر سێ ناوەکە، پشکی ئەوان لە گۆڕانکاریی تایبەتی پێوەرەکە ١٩.٧١ (سەدی بە توانای دوو)ە. ئەگەر هەمان لەرینەوەی تایبەت لە نێوان ٥٠٢ پشکی هاوکێشدا (دە ناوە گەورەکە لەگەڵ ٤٩٢ ناوی تر) دابەش بکرێت، گۆڕانکاریی تایبەتی کۆی گشتی تەنها ٢.٤٤ە؛ واتە سێ ناوە گەورەکە ٨.٠٨ هێندەی گۆڕانکاریی تایبەتی سەبەتەیەکی تەواو هاوکێش هەڵدەگرن.",
+      "هەنگاوی ٤، کێشی چالاک: دە ناوە گەورەکە ٣٨.١٪ی پێوەری کێشدار و نزیکەی ٢٪ی پێوەری هاوکێشن؛ کێشی چالاک ٣٦.١ یەکەی سەدییە. لە تێکەڵەی ٧٠ بە ٣٠ لە دوو وەشانەکە، کێشی ئەم دە ناوە دەبێتە ٢٧.٢٧٪ کە لەگەڵ مەزەندەی نزیکەی ٢٧٪ی Trefis هاوتایە.",
+      "هەنگاوی ٥، چڕبوونەوەی مەترسی بەرامبەر چڕبوونەوەی قازانج: دووبارە دروستکردنەوەی Trefis نیشانی دەدات دە ناوە گەورەکە تەنها ٠.٣ یەکە و ٤٩٢ ناوەکەی تر ٨.٣ یەکە لە قازانجی ئەمساڵیان دروست کردووە؛ پشکی دە ناوەکە لە قازانج ٣.٤٩٪ بووە، لە کاتێکدا نزیکەی ٣٨.١٪ی کێشیان هەبووە. مەترسیی چڕبوونەوە دوولایەنەیە و ئەمساڵ بە زیانی پێوەری کێشدار کۆتایی هاتووە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "مۆدێلی سیناریۆی سادە پەیوەندییەکان پشتگوێ دەخات؛ لە فرۆشتنی بەرفراواندا، پشکەکانی تریش لەگەڵ ناوە گەورەکان دادەبەزن و زیانی ڕاستەقینە لە ژمارەی مۆدێلەکە زیاترە.",
+      "لەرینەوەی تایبەتی بەکارهاتوو لە هەنگاوی ٣ گریمانەییە؛ مەزەندەی ڕاستەقینە بە پەنجەرەی کاتی و پێوەری سەرچاوە دەگۆڕێت و ئەنجامی هەنگاوی ٣ پێی هەستیارە.",
+      "پێوەری هاوکێشیش مەترسیی خۆی هەیە: لە ٢٢ ساڵدا، هاوکێش تەنها ١٠ ساڵ براوە بوو و لە ٢٠٠٨ زیاتر لە پێوەری کێشدار دابەزی. مۆدێلی چڕبوونەوە ئامێری پێوانەکردنە، نەک بڕیاری هەڵبژاردن. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "کێشە نوێکراوەکانی پێوەرەکەم لە داتای دارایی سندوق یان بڵاوکەرەوەی پێوەرەکە وەرگرتووە.",
+    "زیانی سیناریۆی شۆکم بۆ چەند ناوێکی گەورە حیساب کردووە.",
+    "پشکی هەر ناوێکی گەورەم لە گۆڕانکاریی تایبەتی پێوەرەکە بە چوارگۆشەی کێشەکە پێوانە کردووە.",
+    "کێشی چالاک بەرامبەر بە وەشانی هاوکێشم بۆ دە ناوە گەورەکە تۆمار کردووە.",
+    "پشکی ناوە گەورەکان لە قازانجم لە تەنیشت پشکی ئەوان لە کێش داناوە."
+   ],
+   "mistakes": [
+    "یەکسان دانانی ژمارەی پشکەکانی پێوەرەکە لەگەڵ ئاستی فرەچەشنیی ڕاستەقینەی ئەو.",
+    "بەکارهێنانی کێشەکانی چەند مانگ لەمەوبەر لە مۆدێلی مەترسیی ئەمڕۆ.",
+    "گریمانەی سەربەخۆیی تەواوی ناوە گەورەکان لە سیناریۆکانی قەیراندا.",
+    "گشتاندنی باشیی ئەمساڵی پێوەری هاوکێش بۆ هەموو ساڵەکان."
+   ],
+   "terms": [
+    [
+     "Granular Risk",
+     "مەترسیی دانەیی؛ مەترسییەک کە لە شۆکە تایبەتەکانی چەند یەکەیەکی زۆر گەورەوە بۆ کۆی کۆمەڵەکە دەگوازرێتەوە و بە زیادبوونی ژمارەی ئەندامەکان لەناو ناچێت."
+    ],
+    [
+     "Active Weight",
+     "کێشی چالاک؛ جیاوازیی کێشی داراییەک لە سەبەتەیەکدا لەگەڵ کێشی ئەو لە پێوەری سەرچاوەدا."
+    ],
+    [
+     "Effective Number of Bets",
+     "ژمارەی کاریگەری مەرجەکان؛ پێوەرێک لە ژمارەی سەرچاوە سەربەخۆکانی مەترسی لە سەبەتەکەدا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2096,5 +2268,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:17:51+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:17:56+00:00"
+  }
  }
 }

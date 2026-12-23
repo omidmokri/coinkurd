@@ -429,6 +429,186 @@
      "مدلی که بازار را در چند حالت با نوسان و همبستگی متفاوت فرض می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Dynamic Hedging Strategies for Long-Term Forex Positions",
+   "dek": "A theoretical and practical guide for dynamically adjusting the hedge ratio for multi-year assets and positions; from cost of carry and interest rate differentials to band rules and volatility triggers, with step-by-step calculations on EUR/USD and USD/JPY rates in December 2026.",
+   "sections": [
+    {
+     "h": "Context: Nine weeks of euro decline and the interest rate differential that determines hedging costs",
+     "t": [
+      "EUR/USD has declined for nine consecutive weeks, the longest streak since 2023, and traded near 1.0650 on December 18, its weakest level since March 2025. The reference rate on December 22 was 1.069, and its one-year change is −9.14%; the dollar index, at 106.16 points, is 7.85% higher than a year ago.",
+      "The European Central Bank raised the deposit rate from 2.50% to 2.75% on December 17, and the Federal Reserve increased the federal funds rate range to 4.00%–4.25% on December 9. In Japan, with USD/JPY crossing 160 and hitting a peak of 161.48, the Finance Minister has warned about the possibility of intervention, and past interventions have moved the pair by 4 to 5 yen within hours.",
+      "The CME quarterly report also reminds us that currency liquidity in December, especially after December 15, becomes extremely thin, and institutional investors, after a year of a strong dollar, sell dollars to rebalance strategic allocations. This is precisely when the owner of a long-term currency asset must review their hedge ratio."
+     ]
+    },
+    {
+     "h": "Concept: From static hedging to variable hedge ratios",
+     "t": [
+      "Static hedging means setting a fixed ratio (e.g., unhedged, half-hedged, or fully hedged) and rolling over futures or forward contracts at maturity. Dynamic hedging means the hedge ratio (h) fluctuates within a predetermined range as market conditions change. The minimum-variance ratio in its simplest form is equal to the correlation multiplied by the ratio of the standard deviation of the spot rate to the hedge contract.",
+      "The cost of hedging in the long term primarily stems from the interest rate differential: according to Covered Interest Parity (CIP), the forward rate of a low-interest currency is higher than the spot rate. Someone hedging a high-interest dollar against the euro pays a cost approximately equal to the rate differential, and the counterparty receives the same amount. Deviations from CIP (currency basis) shift this approximation.",
+      "“Geopolitical risk can't be predicted, but it can be made room for; a portfolio built only for a calm world was not built for the real one.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Conditional hedging, GARCH, and regimes",
+     "t": [
+      "Glen and Jorion (1993), by comparing global portfolios with and without forward contracts, showed that adding forwards creates a statistically significant improvement in risk and return, and they tested conditional strategies both in-sample and out-of-sample. Kroner and Sultan (1993), using a bivariate error correction model and a GARCH structure, estimated time-varying hedge ratios for currency futures that provided greater risk reduction than conventional models and, according to them, covered transaction costs for most investors.",
+      "Campbell, Serfaty-de Medeiros, and Viceira (2010) found that during the 1975–2005 period, the dollar, euro, and Swiss franc moved against global stock markets, and the risk-minimizing strategy for a bond investor is almost full hedging; however, they found little evidence for adjusting currency positions based on changes in interest rate differentials. This result warns that \"dynamic\" should not mean carry chasing.",
+      "Ang and Bekaert (2002) showed that market correlations rise in volatile bear markets, and in a regime-switching model, currency hedging has added benefits. A BIS report also showed that a 1% increase in the Libor-OIS spread, accompanied by 1% higher hedging demand, was associated with a widening of about 45 basis points in the three-month yen-dollar basis, and the hedge ratio of Japanese life insurers on dollar bonds was about 60% to 70%."
+     ]
+    },
+    {
+     "h": "Analytical framework: Base ratio, bands, and triggers",
+     "t": [
+      "Base ratio: The long-term policy (e.g., hedging half the value for stocks and near-full hedging for bonds, consistent with the evidence from Campbell et al.) is written before any tactical decision.",
+      "Permissible band: The hedge ratio changes only within a range, such as half-hedged to fully hedged, and in fixed steps so that decisions do not turn into directional forecasting.",
+      "Volatility and regime trigger: An increase in conditional volatility or entry into a stressed regime raises the ratio; this is the same logic as GARCH and regime-switching models.",
+      "Event trigger: Proximity to levels that monetary authorities consider a \"red line,\" such as 160 in USD/JPY, increases jump risk, and the hedge should be adjusted before the event, not after.",
+      "Cost constraint: The annual cost of carry and the quarterly currency basis are measured, and if they exceed the risk budget, the base ratio is reviewed."
+     ]
+    },
+    {
+     "h": "Example using today's data: A European investor with a dollar asset",
+     "t": [
+      "Step 1, risk size: A hypothetical dollar asset of $10,000,000 at a rate of 1.069 is equivalent to approximately 9.355 million euros.",
+      "Step 2, approximate cost of carry: The median of the Fed range is 4.125% and the European deposit rate is 2.75%; the approximate differential is 1.375% per year. A 100% hedge costs about $137,500 per year (excluding currency basis).",
+      "Step 3, opportunity cost of hedging in the past year: The one-year change of the euro against the dollar was −9.14%; for a euro-based holder of a dollar asset, the unhedged currency gain was about 10.06%, which a full hedge would have eliminated.",
+      "Step 4, reverse scenario: If the euro hypothetically strengthens by 5% (to 1.1225), the euro value of the unhedged asset decreases by 4.76%. With a 75% hedge ratio, the currency loss is limited to about 1.19%.",
+      "Step 5, cost of the dynamic ratio: If the band rule keeps the ratio at an average of 75% throughout the year (hypothetically), the cost of carry is about $103,125; $34,375 less than a full hedge, in exchange for accepting the remaining 25% currency risk.",
+      "Step 6, jump risk in the yen: A 5-yen move during intervention, at a rate of 161.684, is equivalent to 3.09%; for a long dollar-yen position, this means hedge adjustment must be performed before reaching sensitive levels."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Rollover and liquidity risk: Rolling over forwards during the low-liquidity weeks at the end of the year can be done at unfavorable prices and with a widened basis; keep the maturity calendar away from these intervals.",
+      "Model risk: GARCH and regime-switching ratios are estimated on past data and may fail during structural breaks; fixed bands and limited steps mitigate model error.",
+      "Hedging is a tool for volatility reduction, not a source of return; changing the ratio based on directional guessing turns it into speculation. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "The base hedge ratio is written for each asset class.",
+    "The permissible band and the step size for ratio changes are predetermined.",
+    "The annual cost of carry is calculated using daily rates and the currency basis.",
+    "Sensitive intervention levels and central bank calendars are included in the rollover schedule.",
+    "Rollover maturities are kept away from low-liquidity year-end weeks."
+   ],
+   "mistakes": [
+    "Increasing the hedge ratio only after a currency loss, i.e., buying insurance after the accident.",
+    "Ignoring the cost of carry when hedging a high-interest currency against a low-interest currency.",
+    "Turning the dynamic rule into interest rate differential chasing, contrary to research evidence.",
+    "Treating the hedge ratio for stocks and bonds as identical."
+   ],
+   "terms": [
+    [
+     "Hedge Ratio",
+     "The ratio of the value of the hedge contract to the value exposed to currency risk."
+    ],
+    [
+     "Covered Interest Parity (CIP)",
+     "The relationship between the forward and spot rate with the interest rate differential; deviation from this is called the currency basis."
+    ],
+    [
+     "GARCH Hedge",
+     "A hedge ratio that changes with volatility and conditional correlation estimated by a GARCH model."
+    ],
+    [
+     "Regime Switching",
+     "A model that assumes the market exists in several states with different volatility and correlation."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی هێجینگ (Hedge) دینامیک بۆ پۆزیسیۆنە درێژخایەنەکان لە فارێکس",
+   "dek": "ڕێبەرێکی تیۆری و پراکتیکی بۆ ڕێکخستنی دینامیکی ڕێژەی پۆشینی مەترسیی دراو (Hedge Ratio) لە دارایی و پۆزیسیۆنە چەند ساڵییەکاندا؛ لە تێچووی هەڵگرتن و جیاوازیی ڕێژەی سوودەوە تا یاساکانی باند و هاندەرەکانی گۆڕانکاری، بە ئەژمارکردنی هەنگاو بە هەنگاو لەسەر ڕێژەکانی EUR/USD و USD/JPY لە کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "بستێنی بابەت: نۆ هەفتە دابەزینی یۆرۆ و جیاوازیی ڕێژەی سوود کە تێچووی پۆشین دیاری دەکات",
+     "t": [
+      "EUR/USD بۆ نۆ هەفتەی یەک لەدوای یەک دابەزیوە کە درێژترین زنجیرەیە لە 2023ەوە و لە 18ی کانوونی یەکەمدا لە نزیک 1.0650، لاوازترین ئاست لە ئازاری 2025، مامەڵەی پێوەکرا. ڕێژەی بنەمایی 22ی کانوونی یەکەم 1.069 بوو و گۆڕانکاریی ساڵانەکەی −9.14 لەسەدە؛ پێنوێنی دۆلاریش بە 106.16 یەکە، 7.85 لەسەد لە ساڵێک لەمەوبەر بەرزترە.",
+      "بانکی ناوەندیی ئەوروپا لە 17ی کانوونی یەکەمدا ڕێژەی سپاردەی لە 2.50 بۆ 2.75 لەسەد بەرزکردەوە و فیدراڵ ڕیزێڤ لە 9ی کانوونی یەکەمدا مەودای ڕێژەی فاندە فیدراڵییەکانی بۆ 4.00 بۆ 4.25 لەسەد زیاد کرد. لە ژاپۆن، بە تێپەڕبوونی USD/JPY لە 160 و تۆمارکردنی لووتکەی 161.48، وەزیری دارایی سەبارەت بە ئەگەری دەستێوەردان هۆشداری داوە و دەستێوەردانەکانی پێشوو ئەم جووتە دراوەیان لە ماوەی چەند کاتژمێرێکدا 4 بۆ 5 یەن جوڵاندووە.",
+      "ڕاپۆرتی وەرزیی CMEش بیردەخاتەوە کە نەختینەیی دراو لە کانوونی یەکەمدا، بەتایبەت دوای 15ی کانوونی یەکەم، بە توندی کەم دەبێتەوە و وەبەرهێنەرە دامەزراوەییەکان دوای ساڵێک بە دۆلاری بەهێز، بۆ گێڕانەوەی تەرخانکردنی ستراتیژی، دۆلار دەفرۆشن. ئەمە ئەو کاتەیە کە خاوەنی داراییەکی دراوی درێژخایەن دەبێت ڕێژەی پۆشینەکەی پێداچوونەوە بۆ بکات."
+     ]
+    },
+    {
+     "h": "چەمک: لە پۆشینی جێگیرەوە بۆ ڕێژەی پۆشینی گۆڕاو",
+     "t": [
+      "پۆشینی جێگیر واتە دیاریکردنی ڕێژەیەکی نەگۆڕ (بۆ نموونە بێ پۆشین، پۆشینی نیوەی دارایی یان پۆشینی تەواو) و نوێکردنەوەی گرێبەستەکانی داهاتوو (Futures) یان فۆروارد لە کاتی پێگەیشتندا. پۆشینی دینامیک واتە ڕێژەی پۆشین (h) بە گۆڕانی بارودۆخی بازاڕ، لە مەودایەکی پێشوەختە دیاریکراودا، بەرز و نزم دەبێتەوە. ڕێژەی کەمترین ڤاریانس لە سادەترین شێوەدا یەکسانە بە هاوکۆکی (Correlation) لێکدانی ڕێژەی لادانی پێوانەیی نرخی نەقد بە گرێبەستی پۆشین.",
+      "تێچووی پۆشین لە درێژخایەندا بە پلەی یەکەم لە جیاوازیی ڕێژەی سوودەوە دێت: بەپێی یەکسانیی پۆشراوی ڕێژەی سوود (CIP)، نرخی فۆرواردی دراوی کەم-سوود بەراورد بە نرخی نەقد بەرزترە. کەسێک کە دۆلاری پڕ-سوود بەرامبەر بە یۆرۆ دەپۆشێت، نزیکەی بە ئەندازەی جیاوازیی ڕێژەکان تێچوو دەدات و لایەنی بەرامبەر هەمان بڕ وەردەگرێت. لادان لە CIP (بنەمای دراوی) ئەم نزیککردنەوەیە دەگۆڕێت.",
+      "«مەترسیی جیۆپۆلەتیک پێشبینی ناکرێت، بەڵام دەکرێت جێگای بۆ بهێڵیتەوە؛ پۆرتفۆلیۆیەک کە تەنها بۆ جیهانێکی ئارام ڕێکخرابێت، بۆ جیهانی ڕاستەقینە ڕێکنەخراوە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: پۆشینی مەرجدار، GARCH و ڕژێمەکان",
+     "t": [
+      "گلێن و جۆریۆن (1993) بە بەراوردکردنی پۆرتفۆلیۆ جیهانییەکان لەگەڵ و بێ گرێبەستی فۆروارد نیشانیاندا زیادکردنی فۆروارد باشتربوونی واتاداری ئاماری لە مەترسی و قازانجدا دروست دەکات و ستراتیژییە مەرجدارەکانیشیان هەم لەناو نموونە و هەم دەرەوەی نموونە تاقیکردەوە. کرۆنەر و سوڵتان (1993) بە مۆدێلی ڕاستکردنەوەی هەڵەی دوو گۆڕەکی و پێکهاتەی GARCH، ڕێژەی پۆشینی گۆڕاو لە کاتدا بۆ داهاتووی دراو خەمڵاند کە کەمکردنەوەی مەترسیی زیاتری لە مۆدێلە باوەکان دا و بە وتەی ئەوان بۆ زۆربەی وەبەرهێنەران تێچووی مامەڵەکردنی قەرەبوو دەکردەوە.",
+      "کامبڵ، سەرفاتی-دەمەدیرۆس و ڤیسیرا (2010) لە ماوەی 1975 تا 2005 بۆیان دەرکەوت دۆلار، یۆرۆ و فرەنکی سویسری پێچەوانەی ئاڕاستەی بازاڕەکانی پشکی جیهانی جوڵاون و ستراتیژیی کەمکەرەوەی مەترسی بۆ وەبەرهێنەری ئۆراقی دارایی، پۆشینی نزیک بە تەواوە؛ بەڵام بەڵگەی کەمیان بۆ ڕێکخستنی پۆزیسیۆنی دراوی لەسەر بنەمای گۆڕانکارییەکانی جیاوازیی ڕێژەی سوود دۆزییەوە. ئەم ئەنجامە هۆشداری دەدات کە «دینامیک» نابێت بە واتای بەدواداچوونی کێری (Carry) بێت.",
+      "ئەنگ و بەکارت (2002) نیشانیاندا هاوکۆکیی بازاڕەکان لە بازاڕە دابەزیوە پڕ-گۆڕانکارییەکاندا بەرز دەبێتەوە و لە مۆدێلی ڕژێم-گۆڕاندا، پۆشینی دراوی سوودی زیادەی هەیە. ڕاپۆرتی BISیش نیشانی دا بەرزبوونی 1 لەسەدی سپڕێدی لایبۆر-OIS هاوشان لەگەڵ 1 لەسەد داواکاریی پۆشینی زیاتر، لەگەڵ فراوانبوونی نزیکەی 45 خاڵی بنەمایی بنەمای سێ مانگەی یەن-دۆلاردا بوو و ڕێژەی پۆشینی بیمەکارانی تەمەنی ژاپۆنی لەسەر ئۆراقی دۆلاری نزیکەی 60 بۆ 70 لەسەد بوو."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: ڕێژەی بنەمایی، باند و هاندەرەکان",
+     "t": [
+      "ڕێژەی بنەمایی: سیاسەتی درێژخایەن (بۆ نموونە پۆشینی نیوەی بەها بۆ پشکەکان و پۆشینی نزیک بە تەواو بۆ ئۆراقی دارایی، هاوتەریب لەگەڵ بەڵگەکانی کامبڵ و هاوکارانی) پێش هەر بڕیارێکی تاکتیکی دەنووسرێت.",
+      "باندی ڕێگەپێدراو: ڕێژەی پۆشین تەنها لەناو مەودایەکدا وەک پۆشینی نیوە بۆ پۆشینی تەواو و بە هەنگاوی جێگیر دەگۆڕێت تا بڕیارەکان نەبنە پێشبینیکردنی ئاڕاستە.",
+      "هاندەری گۆڕانکاری و ڕژێم: بەرزبوونی گۆڕانکاریی مەرجدار یان چوونە ناو ڕژێمی پڕ-تەنگژە، ڕێژەکە بەرز دەکاتەوە؛ ئەمە هەمان لۆژیکی مۆدێلەکانی GARCH و ڕژێم-گۆڕانە.",
+      "هاندەری ڕووداو: نزیکبوونەوە لەو ئاستانەی کە دەسەڵاتی دراوی بە «هێڵی سوور»یان دەزانێت، وەک 160 لە USD/JPY، مەترسیی بازدان بەرز دەکاتەوە و پۆشین دەبێت پێش ڕووداوەکە ڕێکبخرێت، نەک دوای ئەو.",
+      "سنووردارکردنی تێچوو: تێچووی هەڵگرتنی ساڵانە و بنەمای دراوی هەر وەرزێک دەپێورێت و ئەگەر لە بودجەی مەترسی تێپەڕی، ڕێژەی بنەمایی پێداچوونەوەی بۆ دەکرێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: وەبەرهێنەری ئەوروپی بە دارایی دۆلاری",
+     "t": [
+      "هەنگاوی 1، قەبارەی مەترسی: دارایی دۆلاریی گریمانەیی 10000000 دۆلار بە ڕێژەی 1.069 بەرامبەرە بە نزیکەی 9.355 ملیۆن یۆرۆ.",
+      "هەنگاوی 2، تێچووی هەڵگرتنی نزیکەیی: ناوەندی مەودای فیدراڵی 4.125 لەسەد و ڕێژەی سپاردەی ئەوروپا 2.75 لەسەدە؛ جیاوازیی نزیکەی 1.375 لەسەد لە ساڵێکدا. پۆشینی 100 لەسەدی نزیکەی 137500 دۆلار لە ساڵێکدا تێچووی هەیە (بەبێ ئەژمارکردنی بنەمای دراوی).",
+      "هەنگاوی 3، تێچووی دەرفەتی پۆشین لە ساڵی ڕابردوودا: گۆڕانکاریی ساڵانەی یۆرۆ بەرامبەر بە دۆلار −9.14 لەسەد بوو؛ بۆ خاوەنی یۆرۆیی دارایی دۆلاری، قازانجی دراوی پۆشنەکراو نزیکەی 10.06 لەسەد بوو کە پۆشینی تەواو لەناوی دەبرد.",
+      "هەنگاوی 4، سیناریۆی پێچەوانە: ئەگەر یۆرۆ بە گریمانەیی 5 لەسەد بەهێز بێت (تا 1.1225)، بەهای یۆرۆیی داراییە پۆشنەکراوەکە 4.76 لەسەد کەم دەبێتەوە. بە ڕێژەی پۆشینی 75 لەسەد، زیانی دراوی بۆ نزیکەی 1.19 لەسەد سنووردار دەبێت.",
+      "هەنگاوی 5، تێچووی ڕێژەی دینامیک: ئەگەر یاسای باند لە درێژایی ساڵدا ڕێژەکە بە تێکڕا لەسەر 75 لەسەد ڕابگرێت (گریمانەیی)، تێچووی هەڵگرتن نزیکەی 103125 دۆلارە؛ 34375 دۆلار کەمتر لە پۆشینی تەواو، لە بەرامبەر قبوڵکردنی 25 لەسەد مەترسیی دراوی ماوە.",
+      "هەنگاوی 6، مەترسیی بازدان لە یەن: جوڵەی 5 یەنی لە کاتی دەستێوەرداندا، بە ڕێژەی 161.684، بەرامبەرە بە 3.09 لەسەد؛ بۆ پۆزیسیۆنی درێژخایەنی دۆلار-یەن، ئەمە واتە ڕێکخستنی پۆشین دەبێت پێش گەیشتن بە ئاستە هەستیارەکان ئەنجام بدرێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "مەترسیی نوێکردنەوە و نەختینەیی: نوێکردنەوەی فۆروارد لە هەفتە کەم-نەختینەییەکانی کۆتایی ساڵدا دەکرێت بە نرخی نەگونجاو و بنەمای فراوان ئەنجام بدرێت؛ خشتەی پێگەیشتنەکان لەم مەودایانە دوور ڕابگرن.",
+      "مەترسیی مۆدێل: ڕێژەکانی GARCH و ڕژێم-گۆڕان لەسەر داتای ڕابردوو دەخەمڵێنرێن و لەوانەیە لە شکستی پێکهاتەییدا هەڵە بکەن؛ باندی جێگیر و هەنگاوە سنووردارەکان، هەڵەی مۆدێل کۆنتڕۆڵ دەکات.",
+      "پۆشین ئامرازی کەمکردنەوەی گۆڕانکارییە، نەک سەرچاوەی قازانج؛ گۆڕینی ڕێژە لەسەر بنەمای خەمڵاندنی ئاڕاستە، دەیگۆڕێت بۆ سپێکولاسیۆن. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێژەی بنەمایی پۆشین بۆ هەر چینێکی دارایی نووسراوە.",
+    "باندی ڕێگەپێدراو و قەبارەی هەنگاوی گۆڕانی ڕێژە پێشوەختە دیاریکراوە.",
+    "تێچووی هەڵگرتنی ساڵانە بە ڕێژەکانی ڕۆژ و بنەمای دراوی ئەژمار کراوە.",
+    "ئاستە هەستیارەکانی دەستێوەردان و خشتەی بانکی ناوەندییەکان لە بەرنامەی نوێکردنەوەدا لەبەرچاو گیراوە.",
+    "پێگەیشتنی نوێکردنەوەکان لە هەفتە کەم-نەختینەییەکانی کۆتایی ساڵ دوورە."
+   ],
+   "mistakes": [
+    "بەرزکردنەوەی ڕێژەی پۆشین تەنها دوای زیانی دراوی، واتە کڕینی بیمە دوای ڕووداو.",
+    "پشتگوێخستنی تێچووی هەڵگرتن لە پۆشینی دراوی پڕ-سوود بەرامبەر بە دراوی کەم-سوود.",
+    "گۆڕینی یاسای دینامیک بۆ بەدواداچوونی جیاوازیی ڕێژەی سوود، پێچەوانەی بەڵگە توێژینەوەییەکان.",
+    "یەکگرتنی ڕێژەی پۆشین بۆ پشکەکان و ئۆراقی دارایی."
+   ],
+   "terms": [
+    [
+     "Hedge Ratio",
+     "ڕێژەی بەهای گرێبەستی پۆشین بە بەهای لەبەر مەترسیی دراوی."
+    ],
+    [
+     "Covered Interest Parity (CIP)",
+     "پەیوەندیی نرخی فۆروارد و نەقد بە جیاوازیی ڕێژەی سوود؛ لادان لەوە پێی دەوترێت بنەمای دراوی."
+    ],
+    [
+     "GARCH Hedge",
+     "ڕێژەی پۆشین کە بە گۆڕانکاری و هاوکۆکیی مەرجدار کە بە مۆدێلی GARCH خەمڵێنراوە دەگۆڕێت."
+    ],
+    [
+     "Regime Switching",
+     "مۆدێلێک کە بازاڕ لە چەند دۆخێکدا بە گۆڕانکاری و هاوکۆکیی جیاواز گریمانە دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2176,5 +2356,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:45+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:50+00:00"
+  }
  }
 }

@@ -367,6 +367,180 @@
      "نسبت پوشش بهره؛ سود عملیاتی تقسیم بر هزینهٔ بهره، سنجهٔ توان بازپرداخت بدهی."
     ]
    ]
+  },
+  "en": {
+   "title": "Analyzing Stock Behavior in Full Credit Expansion and Contraction Cycles",
+   "dek": "Understand how the stock market behaves in each phase of the credit cycle and how to quantitatively identify the current phase using December 2026 data through four metrics: financial conditions, quality spread slope, bank lending standards, and issuance mix.",
+   "sections": [
+    {
+     "h": "Context: Financial conditions remain loose, but the high-risk credit tail has cracked",
+     "t": [
+      "The Chicago Fed National Financial Conditions Index (NFCI) stood at -0.433 for the week ending December 11, 2026. Per the Chicago Fed's definition, negative values have historically been associated with financial conditions looser than average; meaning the entire U.S. financial system is still in an expansionary phase.",
+      "However, in the high-risk layer, the picture is different. According to Reuters, the risk premium of CCC-rated bonds relative to BB-rated bonds reached 1,150 bp on the Friday before the report, the highest figure in three years. The total High Yield bond spread has widened by 71 bp since late October to 385, and the Investment Grade bond spread has increased by 15 bp to 101.",
+      "Regarding banks, the Federal Reserve's Senior Loan Officer Opinion Survey (SLOOS) in October 2026 showed that commercial and industrial lending standards for large and medium-sized firms remained largely unchanged, but tightened for small firms, and loan demand was weaker across all sizes. Meanwhile, the S&P 500 closed at 7349.16, the Russell 2000 at 2695.66, and the 10-year Treasury yield was 5.02%."
+     ]
+    },
+    {
+     "h": "Concept: The full credit cycle and its four phases for the stock market",
+     "t": [
+      "The credit cycle is the fluctuation in the availability and cost of loans in the economy and typically passes through four phases: early expansion (balance sheet repair and spread compression), late expansion (rapid loan growth, declining borrower quality, and very tight spreads), contraction (spread widening, tightening standards, and rising defaults), and recovery (deleveraging and bank capital rebuilding).",
+      "Geanakoplos calls this dynamic the 'leverage cycle': without intervention, leverage becomes too high during booms and too low during busts, and asset prices fluctuate along with it, even if all actors behave rationally.",
+      "“A boom doesn't hide mistakes; it only grants them extensions. The longer the boom, the more extensions, and the heavier the final reckoning.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Today's credit sentiment, tomorrow's stock returns",
+     "t": [
+      "López-Salido, Stein, and Zakrajšek, using U.S. data from 1929 to 2015, showed that high credit market sentiment in year t-2 is associated with a decline in economic activity in years t and t+1; in the same year, net debt issuance decreases and net equity issuance increases. This means credit optimism leads to contraction with a lag of approximately two years.",
+      "Gilchrist and Zakrajšek (AER, 2012) decomposed the credit spread into two components: expected default risk and the 'Excess Bond Premium'. Shocks to this premium, independent of the current state of the economy, lead to a decline in economic activity and asset prices, reflecting a reduction in the risk-bearing capacity of the financial sector.",
+      "Baron and Xiong (QJE, 2017), in 20 advanced economies from 1920 to 2012, found that bank credit expansion increases the risk of bank stock crashes but lowers average returns one to three years later; when credit growth exceeds the 95th percentile, the predicted excess return of the bank stock index over the next three years is -37.3%. Mian, Sufi, and Verner, in 30 countries from 1960 to 2012, showed that an increase in household debt to GDP predicts lower growth and higher unemployment in the medium term, and forecasters systematically overestimate growth at the end of a debt boom."
+     ]
+    },
+    {
+     "h": "Analytical framework: Mapping the cycle phase with four metrics",
+     "t": [
+      "Level of financial conditions: A negative NFCI means conditions are looser than average; this index is standardized, and each unit represents one standard deviation. The direction of change is more important than the level.",
+      "Quality slope: The distance between CCC and BB moves earlier than the total spread; widening of the high-risk tail while the investment-grade spread is calm is a typical sign of late expansion.",
+      "Bank loan supply: Tightening standards for small firms in SLOOS usually occurs before large firms and puts small-cap stocks under pressure sooner.",
+      "Issuance mix: Increased equity issuance accompanied by decreased debt issuance is a pattern that López-Salido and colleagues found following the peak of credit sentiment."
+     ]
+    },
+    {
+     "h": "Example using today's data: Spreads, interest coverage, and the small-cap/large-cap gap",
+     "t": [
+      "Step 1, intensity of spread widening: The high-yield spread has risen from 314 to 385 bp, a relative growth of 22.61%; the investment-grade spread from 86 to 101, or 17.44%. The relative growth of the riskier spread is higher; a pattern consistent with the late expansion phase.",
+      "Step 2, refinancing shock: Reuters writes that companies that looked healthy at a 2% financing cost appear much more leveraged at a rate near 10%. A hypothetical company with 1000 in debt and 150 million in operating profit: the interest coverage ratio at a 2% rate is 7.5, and at a 10% rate is 1.5; the interest expense increases 5-fold.",
+      "Step 3, small-cap/large-cap gap: The one-year return of the S&P 500 is 8.48% and the Russell 2000 is 7.49%; a difference of 0.99 percentage points in favor of large-cap stocks. In the last month, the S&P 500 has also outperformed the Russell 2000 by 2.42% to 1.53%. This aligns with the tightening of loans to small firms in SLOOS, although it does not prove a causal relationship on its own.",
+      "Step 4, phase summary: An NFCI at -0.433 means overall conditions are about 0.43 standard deviations looser than average, but the CCC tail is at its widest distance in three years. This combination, according to the framework above, looks more like late expansion than full contraction; an analytical label for monitoring, not price forecasting."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Cycle timing is uncertain: In the evidence from López-Salido et al., the interval from peak sentiment to a decline in activity is about two years, and Baron and Xiong examined one- to three-year intervals; these results are averages and are not designed for short-term market timing.",
+      "Financial conditions derive part of their changes from economic activity and inflation; the Chicago Fed publishes an adjusted version (ANFCI) that removes this component before calculation. Comparing both versions prevents misinterpretation.",
+      "Spread data fluctuate significantly within a short interval, and only a small portion of the high-yield market trades with a spread above 1,000 bp; generalizing this to the entire market is a mistake. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "You have recorded the level and direction of the NFCI every week.",
+    "You are tracking the CCC and BB spread gap separately from the total spread.",
+    "You have read the SLOOS results broken down by small and large firms.",
+    "You have calculated the interest coverage ratio of companies using the current refinancing rate, not the old rate.",
+    "You have compared the performance of small-cap and large-cap stocks alongside credit indices."
+   ],
+   "mistakes": [
+    "Drawing conclusions from the level of financial conditions without paying attention to the direction of its change.",
+    "Ignoring cracks in the high-risk tail because the total spread is still low.",
+    "Using multi-year evidence for short-term entry and exit timing.",
+    "Assuming that every credit contraction immediately leads to a stock market crash."
+   ],
+   "terms": [
+    [
+     "Credit Cycle",
+     "Credit cycle; the fluctuation of loan availability, cost, and quality in the economy between expansion and contraction phases."
+    ],
+    [
+     "Excess Bond Premium",
+     "Excess Bond Premium; the portion of the credit spread not explained by expected default risk, representing the risk-bearing capacity of the financial sector."
+    ],
+    [
+     "NFCI",
+     "Chicago Fed National Financial Conditions Index; a standardized weighted average of risk, credit, and leverage metrics, where a negative value means conditions are looser than average."
+    ],
+    [
+     "Interest Coverage Ratio",
+     "Interest coverage ratio; operating profit divided by interest expense, a measure of debt repayment capacity."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکردنەوەی ڕەفتاری پشکەکان لە سووڕە تەواوەکانی گرژبوون و فراوانبوونی قەرزدا",
+   "dek": "تێبگە لەوەی کە بازاڕی پشک لە هەر قۆناغێکی سووڕی قەرزدا چۆن ڕەفتار دەکات و چۆن بە بەکارهێنانی چوار پێوەر بۆ دۆخی دارایی، لاریی کوالێتیی سپڕدەکان، ستانداردەکانی قەرزی بانکی و تێکەڵەی بڵاوکردنەوە، قۆناغی ئێستای سووڕەکە بە داتاکانی کانوونی یەکەمی 2026 بە شێوەیەکی چەندێتی دەستنیشان بکەیت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دۆخی دارایی هێشتا ئاسانە، بەڵام بەشی پڕمەترسیی قەرز درزی تێ کەوتووە",
+     "t": [
+      "پێوەرەی دۆخی دارایی نیشتمانیی شیکاگۆ (NFCI) لە هەفتەی کۆتاییهاتنی 11ی کانوونی یەکەمی 2026 لەسەر -0.433 بوو. بەپێی پێناسەی فیدراڵ ڕیزەرڤی شیکاگۆ، بەها نەرێنییەکان لە ڕووی مێژووییەوە لەگەڵ دۆخی دارایی ئاسانتر لە تێکڕا هاوتان؛ واتە کۆی سیستەمی دارایی ئەمریکا هێشتا لە قۆناغی فراوانبووندایە.",
+      "بەڵام لە چینە پڕمەترسییەکەدا، وێنەکە جیاوازە. بەپێی ڕاپۆرتی ڕۆیتەرز، قازانجی مەترسیی قەرزە کاغەزییەکانی CCC بەراورد بە قەرزە کاغەزییەکانی BB لە هەینیی پێش بڵاوبوونەوەی ڕاپۆرتەکە گەیشتە 1,150 خاڵی بنەڕەتی کە بەرزترین ژمارەیە لە سێ ساڵی ڕابردوودا. سپڕدی کۆی قەرزە کاغەزییە پڕقازانجەکان (High Yield) لە کۆتاییەکانی تشرینی یەکەمەوە 71 خاڵی بنەڕەتی فراوان بووە و گەیشتووەتە 385 و سپڕدی قەرزە کاغەزییەکانی پلەی وەبەرهێنان 15 خاڵی بنەڕەتی زیادی کردووە و گەیشتووەتە 101.",
+      "لە بانکەکانیشدا، ڕاپرسیی ئەفسەرانی باڵای قەرزی فیدراڵ ڕیزەرڤ (SLOOS) لە تشرینی یەکەمی 2026 نیشانی دا ستانداردەکانی قەرزی بازرگانی و پیشەسازی بۆ کۆمپانیا گەورە و مامناوەندەکان بە نزیکەیی بێ گۆڕانکاری مانەوە، بەڵام بۆ کۆمپانیا بچووکەکان توندتر بوون و داواکاریی قەرز لە هەموو قەبارەکاندا لاوازتر بوو. لە هەمان کاتدا S&P 500 لەسەر 7349.16 و ڕاسڵ 2000 لەسەر 2695.66 خاڵ داخران و قازانجی قەرزە کاغەزییە دە ساڵییەکانی خەزێنە 5.02 لەسەد بوو."
+     ]
+    },
+    {
+     "h": "چەمک: سووڕی تەواوی قەرز و چوار قۆناغەکەی بۆ بازاڕی پشک",
+     "t": [
+      "سووڕی قەرز (Credit Cycle) بریتییە لە گۆڕانی دەستڕاگەیشتن و تێچووی قەرز لە ئابووریدا و بەزۆری بە چوار قۆناغدا تێپەڕ دەبێت: فراوانبوونی سەرەتایی (چاککردنەوەی هاوسەنگییەکان و کەمکردنەوەی سپڕدەکان)، فراوانبوونی کۆتایی (گەشەی خێرای قەرز، دابەزینی کوالێتیی قەرزوەرگرەکان و سپڕدە زۆر توندەکان)، گرژبوون (فراوانبوونی سپڕد، توندبوونی ستانداردەکان و زیادبوونی نەدانی قەرز) و چاکسازی (کەمکردنەوەی قەرز و بنیاتنانەوەی سەرمایەی بانکەکان).",
+      "Geanakoplos ئەم جووڵەیە بە «سووڕی قەرز» ناودەبات: بەبێ دەستێوەردان، قەرز لە سەردەمی بووژانەوەدا زۆر بەرز و لە سەردەمی خراپدا زۆر نزم دەبێتەوە، و نرخی سەروەت و سامانەکانیش لەگەڵیدا دەجووڵێن، تەنانەت ئەگەر هەموو بەشداربووان بە عەقڵانی ڕەفتار بکەن.",
+      "«بووژانەوە هەڵە ناشارێتەوە؛ تەنها مۆڵەتی دەداتێ. تا بووژانەوە درێژتر بێت، مۆڵەتەکان زیاتر و پاکتاوی کۆتایی قورستر.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: هەست و سۆزی قەرزی ئەمڕۆ، قازانجی پشکی سبەی",
+     "t": [
+      "López-Salido، Stein و Zakrajšek بە داتاکانی ئەمریکا لە 1929 تا 2015 نیشانیان دا هەست و سۆزی بەرزی بازاڕی قەرز لە ساڵی t-2 لەگەڵ دابەزینی چالاکیی ئابووری لە ساڵانی t و t+1 هاوتایە؛ لە هەمان ساڵدا، بڵاوکردنەوەی پوختی قەرز کەمدەبێتەوە و بڵاوکردنەوەی پوختی پشک زیاد دەکات. واتە گەشبینیی قەرزی بە دواکەوتنی نزیکەی دوو ساڵ دەگاتە گرژبوون.",
+      "Gilchrist و Zakrajšek (AER، 2012) سپڕدی قەرزیان بۆ دوو بەش دابەش کرد: مەترسیی چاوەڕوانکراوی نەدانی قەرز و «قازانجی زیادەی قەرزە کاغەزییەکان» (Excess Bond Premium). شۆکەکانی ئەم قازانجە، سەربەخۆ لە دۆخی ئێستای ئابووری، دەبێتە هۆی دابەزینی چالاکیی ئابووری و نرخی سەروەت و سامانەکان و ڕەنگدانەوەی کەمبوونەوەی توانای مەترسیهەڵگرتنی کەرتی داراییە.",
+      "Baron و Xiong (QJE، 2017) لە 20 ئابووریی پێشکەوتوودا لە ماوەی 1920 تا 2012 بۆیان دەرکەوت فراوانبوونی قەرزی بانکی، مەترسیی داڕمانی پشکی بانکەکان بەرز دەکاتەوە بەڵام قازانجی تێکڕای یەک تا سێ ساڵ دواتر دادەبەزێنێت؛ کاتێک گەشەی قەرز لە سەدی 95 تێپەڕ دەکات، قازانجی زیادەی پێشبینیکراوی پێوەرەی پشکی بانکی لە سێ ساڵی دواتردا −37.3% دەبێت. Mian، Sufi و Verner لە 30 وڵاتدا لە ماوەی 1960 تا 2012 نیشانیان دا زیادبوونی قەرزی خێزانەکان بۆ GDP، گەشەی نزمتر و بێکاریی بەرزتری مامناوەند پێشبینی دەکات و پێشبینیکەران لە کۆتایی بووژانەوەی قەرزدا، گەشە بە شێوەیەکی سیستەماتیک بەرزتر لە ڕاستی مەزەندە دەکەن."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: نەخشەی قۆناغی سووڕەکە بە چوار پێوەر",
+     "t": [
+      "ئاستی دۆخی دارایی: NFCI نەرێنی واتە دۆخی ئاسانتر لە تێکڕا؛ ئەم پێوەرە ستاندارد کراوە و هەر یەکەیەکی بریتییە لە لادانێکی پێوانەیی. ئاراستەی گۆڕانکاری لە ئاستەکە گرنگترە.",
+      "لاریی کوالێتی: مەودای نێوان CCC و BB زووتر لە سپڕدی گشتی دەجووڵێت؛ فراوانبوونی بەشی پڕمەترسی لە کاتێکدا سپڕدی پلەی وەبەرهێنان ئارامە، نیشانەیەکی باوی فراوانبوونی کۆتاییە.",
+      "دابینکردنی قەرزی بانکی: توندبوونی ستانداردەکان بۆ کۆمپانیا بچووکەکان لە SLOOS بەزۆری پێش کۆمپانیا گەورەکان ڕوودەدات و پشکە بچووکەکان زووتر دەخاتە ژێر گوشارەوە.",
+      "تێکەڵەی بڵاوکردنەوە: زیادبوونی بڵاوکردنەوەی پشک لەگەڵ کەمبوونەوەی بڵاوکردنەوەی قەرز، ئەو ئەڵگۆیە کە بەڵگەکانی López-Salido و هاوکارانی دوای لووتکەی هەست و سۆزی قەرز دۆزیویانەتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتاکانی ئەمڕۆ: سپڕدەکان، داپۆشینی سوود و مەودای پشکە بچووک و گەورەکان",
+     "t": [
+      "هەنگاوی 1، چڕیی فراوانبوونی سپڕد: سپڕدی پڕقازانج لە 314 بۆ 385 خاڵی بنەڕەتی گەیشتووە، واتە گەشەی ڕێژەیی 22.61 لەسەد؛ سپڕدی پلەی وەبەرهێنان لە 86 بۆ 101، واتە 17.44 لەسەد. گەشەی ڕێژەیی سپڕدی پڕمەترسیتر زیاترە؛ ئەڵگۆیەک کە لەگەڵ قۆناغی فراوانبوونی کۆتایی گونجاوە.",
+      "هەنگاوی 2، شۆکی دابینکردنەوەی دارایی: ڕۆیتەرز دەنووسێت ئەو کۆمپانیایانەی کە بە تێچووی دابینکردنی دارایی 2 لەسەد تەندروست دەردەکەوتن، بە ڕێژەی نزیکەی 10 لەسەد زۆر قەرزدارتر دەردەکەون. کۆمپانیایەکی خەیاڵی بە قەرزی 1000 و قازانجی کارگێڕیی 150 ملیۆن دۆلار: ڕێژەی داپۆشینی سوود بە ڕێژەی 2 لەسەد یەکسانە بە 7.5 و بە ڕێژەی 10 لەسەد یەکسانە بە 1.5؛ تێچووی سوود 5 هێندە دەبێت.",
+      "هەنگاوی 3، مەودای پشکە بچووک و گەورەکان: قازانجی یەک ساڵەی S&P 500 یەکسانە بە 8.48 لەسەد و ڕاسڵ 2000 یەکسانە بە 7.49 لەسەد؛ جیاوازیی 0.99 خاڵی سەدی بە قازانجی پشکە گەورەکان. لە مانگی ڕابردووشدا S&P 500 بە 2.42 لەسەد لە ڕاسڵ 2000 بە 1.53 لەسەد پێشتر بووە. ئەمە لەگەڵ توندتربوونی قەرز بۆ کۆمپانیا بچووکەکان لە SLOOS هاوتەریبە، هەرچەندە بە تەنیا پەیوەندیی هۆکاریی نەسەلمێنێت.",
+      "هەنگاوی 4، کۆکردنەوەی قۆناغەکە: NFCI لە -0.433 واتە دۆخی گشتی نزیکەی 0.43 لادانی پێوانەیی ئاسانتر لە تێکڕایە، بەڵام بەشی CCC لە بەرزترین مەودای سێ ساڵی ڕابردوودایە. ئەم تێکەڵەیە، بەپێی چوارچێوەی سەرەوە، زیاتر لە فراوانبوونی کۆتایی دەچێت وەک لە گرژبوونی تەواو؛ نیشانەیەکی شیکارییە بۆ چاودێری، نەک پێشبینیکردنی نرخ."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "کاتی سووڕەکە دڵنیانییە: لە بەڵگەکانی López-Salido و هاوکارانیدا مەودای لووتکەی هەست و سۆز تا دابەزینی چالاکییەکان نزیکەی دوو ساڵە و Baron و Xiong ماوەی یەک تا سێ ساڵەیان لێکۆڵیوەتەوە؛ ئەم ئەنجامانە تێکڕان و بۆ کاتی کورتخایەنی بازاڕ دیزاین نەکراون.",
+      "دۆخی دارایی بەشێک لە گۆڕانکارییەکانی لە چالاکیی ئابووری و هەڵاوسانەوە وەردەگرێت؛ فیدراڵ ڕیزەرڤی شیکاگۆ وەشانی دەستکاریکراو (ANFCI) بڵاو دەکاتەوە کە ئەم بەشە پێش ژماردن لادەدات. بەراوردکردنی هەردوو وەشانیەکە لە تێگەیشتنی هەڵە ڕێگری دەکات.",
+      "داتاکانی سپڕد لە ماوەیەکی کورتدا نوسانی زۆریان هەیە و تەنیا بەشێکی بچووکی بازاڕی پڕقازانج بە سپڕدی سەرووی 1,000 خاڵی بنەڕەتی مامەڵەیان پێوە دەکرێت؛ گشتاندنی بۆ هەموو بازاڕەکە هەڵەیە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئاست و ئاراستەی NFCIت لە هەر هەفتەیەکدا تۆمار کردووە.",
+    "مەودای سپڕدی CCC و BBت بە جیا لە سپڕدی گشتی بەدواداچوون بۆ کردووە.",
+    "ئەنجامەکانی SLOOSت بە جیاکردنەوەی کۆمپانیا بچووک و گەورەکان خوێندووەتەوە.",
+    "ڕێژەی داپۆشینی سوودی کۆمپانیاکانت بە ڕێژەی دابینکردنەوەی دارایی ئێستا، نەک ڕێژە کۆنەکە، ژماردووە.",
+    "ئەنجامی پشکە بچووک و گەورەکانت لە تەنیشت پێوەرەکانی قەرزەوە بەراورد کردووە."
+   ],
+   "mistakes": [
+    "دەرەنجامگرتن لە ئاستی دۆخی دارایی بەبێ سەرنجدان بە ئاراستەی گۆڕانکارییەکەی.",
+    "پشتگوێخستنی درزەکانی بەشی پڕمەترسی چونکە سپڕدی گشتی هێشتا نزمە.",
+    "بەکارهێنانی بەڵگەی چەند ساڵە بۆ کاتدانانی چوونەژوورەوە و دەرچوونی کورتخایەن.",
+    "گریمانەی ئەوەی کە هەر گرژبوونێکی قەرز دەستبەجێ دەبێتە هۆی داڕمانی پشک."
+   ],
+   "terms": [
+    [
+     "Credit Cycle",
+     "سووڕی قەرز؛ نوسانی دەستڕاگەیشتن، تێچوو و کوالێتیی قەرز لە ئابووریدا لە نێوان قۆناغەکانی فراوانبوون و گرژبووندا."
+    ],
+    [
+     "Excess Bond Premium",
+     "قازانجی زیادەی قەرزە کاغەزییەکان؛ بەشێک لە سپڕدی قەرز کە بە مەترسیی چاوەڕوانکراوی نەدانی قەرز ڕوون ناکرێتەوە و توانای مەترسیهەڵگرتنی کەرتی دارایی نیشان دەدات."
+    ],
+    [
+     "NFCI",
+     "پێوەرەی دۆخی دارایی نیشتمانیی شیکاگۆ؛ تێکڕای کێشراوی ستانداردکراوی پێوەرەکانی مەترسی، قەرز و قەرزداری کە بەهای نەرێنییەکەی واتە دۆخی ئاسانتر لە تێکڕا."
+    ],
+    [
+     "Interest Coverage Ratio",
+     "ڕێژەی داپۆشینی سوود؛ قازانجی کارگێڕی دابەش بە تێچووی سوود، پێوەری توانای دانەوەی قەرز."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2100,5 +2274,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:18:18+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:18:45+00:00"
+  }
  }
 }

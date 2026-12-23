@@ -387,6 +387,176 @@
      "تفکیک بازده روزانه به جزء بستن تا باز و جزء باز تا بستن که پژوهش‌ها رفتار متفاوت آن‌ها را نشان داده‌اند."
     ]
    ]
+  },
+  "en": {
+   "title": "Statistics of opening gap fills in stocks and indices",
+   "dek": "Tutorial on quantifying opening gaps: Learn to measure the gap in terms of implied volatility, understand its fill by decomposing overnight and intraday returns, and report fill statistics with standard error.",
+   "sections": [
+    {
+     "h": "Context: A volatile week in indices and the VIX drop before the holidays",
+     "t": [
+      "The Nasdaq 100 closed at 25951.63 on December 14, 2026, with a 1.37% decline, and analysts were discussing the approaching 'death cross'. Just one week later, on 2026-12-21, the same index closed at 27897.92, recording a weekly return of 7.5%.",
+      "The S&P 500 was at 7349.16 on the same day with a weekly return of 5.22%, and the VIX fear index reached 17.00 on December 21 from 25.40 on December 15.",
+      "Such weeks are full of openings that start at a distance from the previous day's closing price. At the same time, the holiday season makes pre-market and post-market trading less liquid and widens the bid-ask spread; thus, the question 'Will today's gap fill or not?' has become hot again."
+     ]
+    },
+    {
+     "h": "Concept: Opening gap, gap fill, and decomposition of overnight and intraday returns",
+     "t": [
+      "The opening gap is the distance of today's opening price from yesterday's closing price. 'Gap fill' means the price returns to the level of yesterday's close in the same session or subsequent sessions. Full fill and partial fill are two different events, and the statistics for each must be recorded separately.",
+      "From a returns perspective, the daily return is composed of two parts: the overnight return (Close-to-Open), which is the gap itself, and the intraday return (Open-to-Close). A gap fill effectively means the intraday return is in the opposite direction of the overnight return and compensates for at least its magnitude. Lou, Polk, and Skouras have studied exactly these two components separately.",
+      "To compare gaps in different volatility regimes, express the gap size in terms of the daily implied standard deviation: VIX divided by the square root of the number of trading days in a year. A half-percent gap in a low VIX environment is a different event than the same gap in a high VIX environment."
+     ]
+    },
+    {
+     "h": "Research evidence: The overnight and intraday struggle and the hidden cost of buying at the open",
+     "t": [
+      "Berkman, Koch, Tuttle, and Zhang (JFQA, 2012) have documented a strong tendency for positive returns in the overnight period followed by a reversal during the trading day. The main factor is the opening price, which is high relative to intraday prices; a phenomenon concentrated in stocks favored by retail investors, creating an implicit trading cost for buyers at the open.",
+      "Lou, Polk, and Skouras (Journal of Financial Economics, 2019) show that overnight and intraday returns each have strong persistence, but there is a compensatory reversal effect between these two periods that lasts for years. In 14 trading strategies, profits were earned either entirely in the overnight period or entirely in the intraday period, and the sign of the profit in the two components was usually opposite.",
+      "The sum of these two findings provides an economic basis for gap fills: the struggle between groups that trade at the open and those that trade during the day. However, neither provides a constant fill rate for all gaps; you must build the statistics yourself with proper conditioning."
+     ]
+    },
+    {
+     "h": "Analytical framework: Building gap fill statistics without statistical error",
+     "t": [
+      "Write the definition before the data: Gap threshold in terms of implied standard deviation, definition of fill (touching yesterday's close in the same session or within a few sessions), and gap direction.",
+      "Apply conditioning: Separate news-driven gaps (earnings, monetary decisions) from non-news gaps; measure retail-heavy stocks separately, as evidence of reversal is concentrated in them.",
+      "Control for liquidity: During holiday days, the spread is wider and slippage is higher, and the results of a sample of normal days should not be extrapolated to them without adjustment.",
+      "Report rate uncertainty: The fill rate is a statistical ratio and has no meaning without standard error and sample size.",
+      "“Randomness likes to look like a pattern, and a pattern sometimes looks like randomness; the art of analysis is doubting both equally.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Example on today's data: Hypothetical S&P 500 gap and statistical significance test",
+     "t": [
+      "Step one, daily implied standard deviation: With VIX at 17.0 and the square root of 252 approximately 15.87, a one-standard-deviation daily move is about 1.071%.",
+      "Step two, hypothetical gap: If the S&P 500 opens with a hypothetical 0.6% upward gap after a 7349.16 close, the gap distance is 44.09 units and the opening price is 7393.25; the gap size is equivalent to 0.56 daily standard deviations.",
+      "Step three, fill condition: To touch yesterday's close, the price must fall about 0.60% from the opening price. If the hypothetical intraday return is -0.4%, the gap does not fill and the total daily return remains about 0.20% positive.",
+      "Step four, significance: Assume that in a hypothetical sample of 400 gaps, 60% have filled. The variance of the ratio is 0.0006 and the standard error is about 0.0245; the approximate two-standard-error interval is from 55.1% to 64.9%.",
+      "Step five, volatility regime: The drop in VIX from 25.40 to 17.00 means a decrease of about 33.07%; the same 0.6% gap had a smaller relative size in the previous week, so the statistics of the two regimes should not be mixed."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "An unfilled gap on high-momentum days, like the week the Nasdaq 100 rose 7.5%, can turn into a sustained move; past fill rates are no guarantee for today's gap.",
+      "In the low-liquidity holiday market, the spread and slippage are higher and the same position size carries more risk; execution costs can wipe out the entire statistical edge.",
+      "Look-ahead bias and selective period selection make fill statistics look optimistic. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you recorded the definition of the gap, its threshold, and the definition of a fill before looking at the data?",
+    "Have you expressed the gap size in terms of daily implied standard deviation?",
+    "Have you separated news-driven and non-news gaps?",
+    "Have you reported the sample size and standard error for the fill rate?",
+    "Have you included the cost of spread and slippage at the open in your calculation?"
+   ],
+   "mistakes": [
+    "Believing that 'all gaps fill' without specifying the time horizon for the fill.",
+    "Combining statistics of high-volatility and low-volatility regime gaps into a single sample.",
+    "Ignoring the implicit cost of buying at the opening price.",
+    "Extrapolating index results to individual stocks and vice versa."
+   ],
+   "terms": [
+    [
+     "Opening Gap",
+     "The distance of the current session's opening price from the previous session's closing price; the overnight return."
+    ],
+    [
+     "Gap Fill",
+     "The return of the price to the previous session's closing level after a gap, within a pre-defined time horizon."
+    ],
+    [
+     "Overnight vs Intraday Return",
+     "Decomposing the daily return into the close-to-open component and the open-to-close component, which research shows have different behaviors."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ئاماری پڕبوونەوەی کەلێنەکانی کردنەوەی بازاڕ لە پشک و پێوەرەکاندا",
+   "dek": "فێربوونی پێوانەکردنی کەلێنەکانی کردنەوەی بازاڕ: فێربە چۆن کەلێن بەپێی گۆڕانکاریی ناڕاستەوخۆ (Implied Volatility) هەڵبسەنگێنیت، پڕبوونەوەی بە جیاکردنەوەی قازانجی شەوانە و ڕۆژانە تێبگەیت و ئاماری پڕبوونەوەکە بە هەڵەی پێوانەیی (Standard Error) ڕاپۆرت بکەیت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: هەفتەیەکی پڕ لە جووڵە لە پێوەرەکاندا و دابەزینی VIX پێش پشووەکان",
+     "t": [
+      "نێسدەک ١٠٠ (Nasdaq 100) لە ١٤ی کانوونی یەکەمی ٢٠٢٦ بە دابەزینی ١.٣٧٪ لە ٢٥٩٥١.٦٣ داخرا و شیکاران باسی نزیکبوونەوەی «خاچی مەرگ»-یان دەکرد. تەنیا هەفتەیەک دواتر، لە ٢٠٢٦-١٢-٢١، هەمان پێوەر لە ٢٧٨٩٧.٩٢ داخرا و قازانجی هەفتانەی ٧.٥٪-ی تۆمار کرد.",
+      "S&P 500 لە هەمان ڕۆژدا ٧٣٤٩.١٦ خاڵ بوو بە قازانجی هەفتانەی ٥.٢٢٪، و پێوەری ترس VIX لە ٢٥.٤٠ لە ١٥ی کانوونی یەکەمەوە گەیشتە ١٧.٠٠ لە ٢١ی کانوونی یەکەم.",
+      "ئەم جۆرە هەفتانە پڕن لە کردنەوەی بازاڕ کە بە دووری لە نرخی داخستنی ڕۆژی پێشوو دەست پێدەکەن. هاوکات، وەرزی پشووەکان مامەڵەکانی پێش بازاڕ و دوای بازاڕ کەم قەبارەتر دەکات و جیاوازی نرخی کڕین و فرۆشتن (Spread) فراوانتر دەکات؛ بۆیە پرسیاری «ئایا کەلێنی ئەمڕۆ پڕ دەبێتەوە یان نا؟» دیسان گەرم بووەتەوە."
+     ]
+    },
+    {
+     "h": "چەمک: کەلێنی کردنەوەی بازاڕ (Opening Gap)، پڕبوونەوەی کەلێن و جیاکردنەوەی قازانجی شەوانە و ڕۆژانە",
+     "t": [
+      "کەلێنی کردنەوەی بازاڕ (Opening Gap) بریتییە لە دووری نرخی کردنەوەی ئەمڕۆ لە نرخی داخستنی دوێنێ. «پڕبوونەوەی کەلێن» (Gap Fill) واتە نرخ لە هەمان دانیشتن یان دانیشتنەکانی دواتردا بگەڕێتەوە بۆ ئاستی داخستنی دوێنێ. پڕبوونەوەی تەواو و پڕبوونەوەی بەشەکی دوو ڕووداوی جیاوازن و ئاماری هەر کامیان دەبێت بە جیا تۆمار بکرێت.",
+      "لە ڕوانگەی قازانجەوە، قازانجی ڕۆژانە لە دوو بەش پێکدێت: قازانجی شەوانە (Close-to-Open) کە هەمان کەلێنە و قازانجی ناو ڕۆژ (Open-to-Close). پڕبوونەوەی کەلێن لە ڕاستیدا واتە قازانجی ناو ڕۆژ پێچەوانەی ئاڕاستەی قازانجی شەوانە بێت و بەلایەنی کەمەوە قەبارەکەی قەرەبوو بکاتەوە. لو، پولک و سکۆراس بە وردی ئەم دوو بەشەیان بە جیا لێکۆڵینەوە لێ کردووە.",
+      "بۆ بەراوردکردنی کەلێنەکان لە ڕژێمە جیاوازەکانی گۆڕانکاریدا، قەبارەی کەلێن بەپێی لادانی پێوانەیی ڕۆژانەی ناڕاستەوخۆ دەرببڕە: VIX دابەش کراوە بەسەر ڕەگی دووجای ژمارەی ڕۆژە مامەڵەییەکانی ساڵ. کەلێنێکی نیو لەسەدی لە VIX-ی نزمدا ڕووداوێکی جیاوازە لە هەمان کەلێن لە VIX-ی بەرزدا."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: ململانێی شەوانە و ڕۆژانە و تێچووی شاراوەی کڕین لە کردنەوەی بازاڕدا",
+     "t": [
+      "بێرکمان، کۆچ، تاتڵ و ژانگ (JFQA, 2012) ئارەزوویەکی بەهێز بۆ قازانجی ئەرێنی لە ماوەی شەوانە و پاشان گەڕانەوە لە درێژایی ڕۆژی مامەڵەدا بەڵگەدار کردووە. هۆکاری سەرەکی، نرخی کردنەوەی بازاڕە کە بەراورد بە نرخەکانی ناو ڕۆژ بەرزە؛ دیاردەیەک کە لەو پشکانەدا کە سەرنجی وەبەرهێنەرانی بچووک (Retail) ڕادەکێشێت چڕ بووەتەوە و بۆ کڕیاران لە کاتی کردنەوەی بازاڕدا تێچووی مامەڵەیی ناڕاستەوخۆ دروست دەکات.",
+      "لو، پولک و سکۆراس (Journal of Financial Economics, 2019) نیشانی دەدەن کە قازانجی شەوانە و ناو ڕۆژ هەر کامیان بەردەوامییەکی بەهێزیان هەیە، بەڵام لە نێوان ئەم دوو ماوەیەدا کاریگەرییەکی گەڕانەوەی قەرەبووکەرەوە هەیە کە ساڵانێک بەردەوام دەبێت. لە ١٤ ستراتیژی مامەڵەدا، قازانج یان بەتەواوی لە ماوەی شەوانە یان بەتەواوی لە ماوەی ڕۆژانە بەدەست هاتووە و بەزۆری نیشانەی قازانج لە دوو بەشەکەدا پێچەوانە بووە.",
+      "کۆکردنەوەی ئەم دوو دۆزینەوەیە بنەمایەکی ئابووری بۆ پڕبوونەوەی کەلێنەکان دەدات: ململانێی نێوان ئەو گرووپانەی کە لە کاتی کردنەوەی بازاڕ و لە درێژایی ڕۆژدا مامەڵە دەکەن. بەڵام هیچ کامیان ڕێژەی پڕبوونەوەی جێگیر بۆ هەموو کەلێنەکان پێشکەش ناکەن؛ ئامارەکە دەبێت خۆت و بە مەرجدارکردنی دروست دروستی بکەیت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: دروستکردنی ئاماری پڕبوونەوەی کەلێن بەبێ هەڵەی ئاماری",
+     "t": [
+      "پێناسەکە پێش داتا بنووسە: سنووری کەلێن بەپێی لادانی پێوانەیی ناڕاستەوخۆ، پێناسەی پڕبوونەوە (دەستلێدانی نرخی داخستنی دوێنێ لە هەمان دانیشتن یان تا چەند دانیشتنێک) و ئاڕاستەی کەلێن.",
+      "مەرجدار بکە: کەلێنە هەواڵییەکان (قازانجی وەرزی، بڕیاری دراوی) لە کەلێنە بێ هەواڵەکان جیا بکەرەوە؛ پشکە پڕ سەرنجەکانی وەبەرهێنەری بچووک بە جیا هەڵبسەنگێنە، چونکە بەڵگەی گەڕانەوە لەواندا چڕ بووەتەوە.",
+      "نەختینەیی (Liquidity) کۆنتڕۆڵ بکە: لە ڕۆژانی پشوودا جیاوازی نرخی کڕین و فرۆشتن فراوانتر و خلیسکانی نرخ (Slippage) زیاترە و ئەنجامی نموونەی ڕۆژە ئاساییەکان نابێت بەبێ دەستکاری بۆ ئەوان بەکار بهێنرێت.",
+      "نادیاری ڕێژەکە ڕاپۆرت بکە: ڕێژەی پڕبوونەوە ڕێژەیەکی ئامارییە و بەبێ هەڵەی پێوانەیی و قەبارەی نموونە هیچ مانایەکی نییە.",
+      "«ڕێکەوت حەز دەکات لە شێواز بچێت و شێوازیش هەندێک جار لە ڕێکەوت دەچێت؛ هونەری شیکاری، گومانکردنە لە هەردووکیان بە یەک ئەندازە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: کەلێنی گریمانەیی S&P 500 و تاقیکردنەوەی ماناداری ئامار",
+     "t": [
+      "هەنگاوی یەکەم، لادانی پێوانەیی ڕۆژانەی ناڕاستەوخۆ: بە VIX یەکسان بە ١٧.٠ و ڕەگی دووجای ٢٥٢ نزیکەی یەکسان بە ١٥.٨٧، جووڵەی یەک لادانی پێوانەیی ڕۆژانە نزیکەی ١.٠٧١٪-ە.",
+      "هەنگاوی دووەم، کەلێنی گریمانەیی: ئەگەر S&P 500 دوای داخستنی ٧٣٤٩.١٦ بە کەلێنی بەرزبوونەوەی گریمانەیی ٠.٦٪ بکرێتەوە، دووری کەلێنەکە ٤٤.٠٩ خاڵ و نرخی کردنەوە ٧٣٩٣.٢٥-ە؛ قەبارەی کەلێنەکە یەکسانە بە ٠.٥٦ لادانی پێوانەیی ڕۆژانە.",
+      "هەنگاوی سێیەم، مەرجی پڕبوونەوە: بۆ دەستلێدانی نرخی داخستنی دوێنێ، نرخ دەبێت لە نرخی کردنەوە نزیکەی ٠.٦٠٪ دابەزێت. ئەگەر قازانجی ناو ڕۆژی گریمانەیی -٠.٤٪ بێت، کەلێنەکە پڕ نابێتەوە و قازانجی کۆی ڕۆژەکە نزیکەی ٠.٢٠٪ ئەرێنی دەمێنێتەوە.",
+      "هەنگاوی چوارەم، ماناداری: گریمانە بکە لە نموونەیەکی گریمانەیی ٤٠٠ کەلێندا، ٦٠٪ پڕ بوونەتەوە. ڤاریانسی ڕێژەکە ٠.٠٠٠٦ و هەڵەی پێوانەیی نزیکەی ٠.٠٢٤٥-ە؛ مەودای نزیکەی دوو هەڵەی پێوانەیی واتە لە ٥٥.١ بۆ ٦٤.٩٪.",
+      "هەنگاوی پێنجەم، ڕژێمی گۆڕانکاری: دابەزینی VIX لە ٢٥.٤٠ بۆ ١٧.٠٠ واتە کەمبوونەوەی نزیکەی ٣٣.٠٧٪؛ هەمان کەلێنی ٠.٦٪ لە هەفتەی پێشوودا قەبارەیەکی ڕێژەیی بچووکتر بوو، بۆیە ئاماری دوو ڕژێمەکە نابێت تێکەڵ بکرێن."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "کەلێنی پڕنەبووەوە لە ڕۆژە پڕ جووڵەکاندا، وەک ئەو هەفتەیەی کە نێسدەک ١٠٠ تێیدا ٧.٥٪ بەرز بووەوە، دەکرێت ببێتە جووڵەیەکی بەردەوام؛ ڕێژەی پڕبوونەوەی ڕابردوو گەرەنتییەک نییە بۆ کەلێنی ئەمڕۆ.",
+      "لە بازاڕی کەم قەبارەی پشووەکاندا، جیاوازی نرخی کڕین و فرۆشتن و خلیسکانی نرخ بەرزترە و هەمان قەبارەی پۆزیسیۆن مەترسی زیاتری هەیە؛ تێچووی جێبەجێکردن دەکرێت هەموو سوودە ئامارییەکە لەناو ببات.",
+      "هەڵەی ڕوانین بۆ داهاتوو (Look-Ahead Bias) و هەڵبژاردنی هەڵبژاردەیی ماوە، ئاماری پڕبوونەوە گەشبینانە نیشان دەدات. ئەم بابەتە فێرکارییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پێناسەی کەلێن، سنوورەکەی و پێناسەی پڕبوونەوەت پێش بینینی داتا تۆمار کردووە؟",
+    "قەبارەی کەلێن بەپێی لادانی پێوانەیی ڕۆژانەی ناڕاستەوخۆ دەربڕیوە؟",
+    "کەلێنە هەواڵییەکان و بێ هەواڵەکانت جیا کردووەتەوە؟",
+    "بۆ ڕێژەی پڕبوونەوە، قەبارەی نموونە و هەڵەی پێوانەییت ڕاپۆرت کردووە؟",
+    "تێچووی جیاوازی نرخی کڕین و فرۆشتن و خلیسکانی نرخ لە کاتی کردنەوەی بازاڕدا لە حیساباتدا هێناوەتە ئاراوە؟"
+   ],
+   "mistakes": [
+    "باوەڕبوون بەوەی کە «هەموو کەلێنەکان پڕ دەبنەوە» بەبێ دیاریکردنی ئاسۆی کاتی پڕبوونەوە.",
+    "تێکەڵکردنی ئاماری کەلێنەکانی ڕژێمی پڕ گۆڕانکاری و کەم گۆڕانکاری لە یەک نموونەدا.",
+    "پشتگوێخستنی تێچووی ناڕاستەوخۆی کڕین لە نرخی کردنەوەی بازاڕدا.",
+    "گشتاندنی ئەنجامی پێوەر بۆ پشکە تاکەکان و بەپێچەوانەوە."
+   ],
+   "terms": [
+    [
+     "Opening Gap",
+     "دووری نرخی کردنەوەی دانیشتنی ئێستا لە نرخی داخستنی دانیشتنی پێشوو؛ هەمان قازانجی شەوانە."
+    ],
+    [
+     "Gap Fill",
+     "گەڕانەوەی نرخ بۆ ئاستی داخستنی دانیشتنی پێشوو دوای کەلێنێک، لە ئاسۆیەکی کاتی پێشوەختە دیاریکراودا."
+    ],
+    [
+     "Overnight vs Intraday Return",
+     "جیاکردنەوەی قازانجی ڕۆژانە بۆ بەشی داخستن بۆ کردنەوە و بەشی کردنەوە بۆ داخستن کە توێژینەوەکان ڕەفتاری جیاوازی ئەوانیان نیشان داوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2059,5 +2229,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:08:44+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:08:49+00:00"
+  }
  }
 }

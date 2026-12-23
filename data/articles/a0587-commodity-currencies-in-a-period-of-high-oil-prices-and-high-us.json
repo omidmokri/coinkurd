@@ -367,6 +367,85 @@
      "فاصلهٔ قیمت نفت سنگین کانادا (Western Canada Select) از نفت شاخص WTI."
     ]
    ]
+  },
+  "en": {
+   "title": "Commodity-linked currencies during periods of high oil prices and high US rates: NOK versus CAD",
+   "dek": "Understand why two oil-linked currencies, the Norwegian Krone and the Canadian Dollar, do not react identically to expensive oil and high US rates, and how to quantify this difference using nominal and real rate differentials, realized oil prices, and energy beta in the December 2026 data.",
+   "sections": [
+    {
+     "h": "Context: Brent near $94 and three central banks in one week",
+     "t": [
+      "Brent closed at $93.9 on December 22, 2026; its weekly gain is 12.9% and its one-year gain is 55.28%. Meanwhile, the 10-year US Treasury yield stands at 5.02%, and the Federal Reserve, in its December meeting, raised the federal funds rate range to 4.00%–4.25% and signaled further hikes for 2027.",
+      "In the same weeks, the Bank of Canada raised its policy rate by 25 basis points to 2.75% and noted that the Canadian Dollar, like most currencies, has weakened against the strong US Dollar. With Canadian inflation slowing from 3.1% to 2.4%, the Loonie recorded its second week of decline at 1.4415 against the US Dollar, and the Canadian 2-year yield remained about 156 basis points below its US counterpart at 3.263%. FXStreet noted that a 5% weekly gain in oil usually helps the Loonie, but it did not this time.",
+      "On the other hand, the Norges Bank kept its policy rate steady at 4.5% on December 16 and stated that the Krone, after significant strengthening in October, has weakened again and is now slightly weaker than the bank's assumption; core inflation has reached 3.0%, and EUR/NOK has faced resistance at the 200-day moving average, around 10.875."
+     ]
+    },
+    {
+     "h": "Concept: Two oil currencies with two different engines",
+     "t": [
+      "NOK and CAD are both considered \"commodity currencies,\" but the value of each is determined by two forces: the terms-of-trade channel, i.e., the effect of oil prices on export revenue, and the interest rate differential channel, i.e., the attractiveness of holding the currency against the Dollar. When oil is expensive and US rates are high, these two forces can act in opposite directions: expensive oil benefits the exporter's currency, while high US rates pull capital toward the Dollar.",
+      "The structural difference between the two economies is also important. Canada's heavy oil is sold at a discount to WTI, and the Canadian economy is deeply dependent on the US; Norway sells North Sea oil and gas at prices close to Brent, and the government's oil revenue is managed through a fund and the central bank's currency transactions. Therefore, the \"oil beta\" of the two currencies and their sensitivity to US rates are not identical."
+     ]
+    },
+    {
+     "h": "Research evidence: The unstable relationship between oil and currency",
+     "t": [
+      "Akram, by examining the possibility of a non-linear relationship, reported a negative relationship between oil prices and the value of the Norwegian Krone, noting that previous studies had found the oil-currency relationship ambiguous. For Canada, Amano and van Norden showed for the 1973–1992 period that causality runs from terms-of-trade to the exchange rate, but a 1% improvement in energy terms-of-trade led to a 0.233% weakening of the real Canadian exchange rate, which contradicts the common view.",
+      "Ferraro, Rogoff, and Rossi showed that at a daily frequency, there is a short-term and stable relationship between changes in the price of the main export commodity and the nominal exchange rate, but the predictive power of past commodity price changes is fleeting. Brunnermeier, Nagel, and Pedersen also showed that carry trades between high-interest and low-interest currencies are exposed to crash risk, as the movement of these currencies has negative skewness and they are closed abruptly when risk appetite decreases."
+     ]
+    },
+    {
+     "h": "Analytical framework: Three pillars for comparing NOK and CAD",
+     "t": [
+      "Rate pillar: Calculate the difference between each currency's policy rate and the Dollar, and between each other, and subtract inflation to obtain an approximate real rate; the currency with a higher real rate is more resilient against high US rates.",
+      "Oil pillar: Assess the realized oil price for each country, not just Brent; the discount on Canadian oil can weaken the transmission of Brent's surge to the CAD.",
+      "Regime pillar: In periods of risk stress, evidence of crash risk shows that even a high-interest currency may weaken simultaneously with expensive oil; therefore, compare each week's reaction against the Dollar and a risk index."
+     ]
+    },
+    {
+     "h": "Example using today's data: Rate differential, realized oil price, and energy beta",
+     "t": [
+      "Step 1, rate differential: Norway's rate of 4.5% minus Canada's rate of 2.75% equals 1.75 percentage points. With the Fed's range midpoint, i.e., 4.125%, the NOK is about 0.375 percentage points above the Dollar, and the CAD is about 1.375 percentage points below. The 156-basis-point gap in the 2-year yield suggests a US 2-year yield of about 4.823%.",
+      "Step 2, approximate real rate: For Norway, 4.5 minus 3.0% core inflation equals 1.5%, and for Canada, 2.75 minus 2.4% inflation equals 0.35%; this means the NOK, in addition to the nominal rate, has a stronger backing in terms of real rates.",
+      "Step 3, realized price: With WTI at $81.85 and a $22.40 discount for Canadian heavy oil, the approximate WCS price is about $59.45, which is about 63.31% of the $93.9 Brent; this comparison uses close but not identical dates and is approximate; FRED data also shows WTI at $77.73 on December 15, which itself is a reminder of the rapid fluctuation of the calculation basis. This very gap explains why Brent's surge is transmitted less to the CAD than to the NOK.",
+      "Step 4, energy beta and carry cost: If we apply Canada's historical coefficient of 0.233 to Brent's 12.9% weekly growth, instead of strengthening, a weakening of about 3.01% in the real CAD rate is predicted; this figure only shows that the sign of the relationship in Canada has been historically unstable. For a hypothetical $100,000 position, the 1.75% annual rate differential generates about $1,750 in annual carry income and about $145.83 monthly; meaning it is sufficient for the NOK to weaken by more than 1.75% against the CAD in one year for this advantage to be wiped out."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The coefficients of Akram and Amano and van Norden are from older periods and may not hold true in the current structure of the two economies; the rate differential also changes with subsequent central bank decisions, and the market expects a pause from the Bank of Canada in January.",
+      "NOK liquidity is lower than CAD, and in periods of decreasing risk appetite, less liquid and high-interest currencies are exposed to the abrupt closing of carry trades; expensive oil is no guarantee of the strengthening of either currency. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record the policy rate of both countries and the Federal Reserve and calculate the differences.",
+    "Obtain the approximate real rate by subtracting core inflation from the policy rate.",
+    "Assess the realized oil price of each country separately from Brent.",
+    "Compare each currency's weekly reaction with changes in oil and the Dollar Index.",
+    "Convert the carry cost into a break-even threshold for currency weakening."
+   ],
+   "mistakes": [
+    "Assuming that all oil-linked currencies strengthen with a Brent surge.",
+    "Ignoring the discount on Canadian heavy oil.",
+    "Comparing nominal rates without considering inflation.",
+    "Viewing carry income without considering the crash risk of a high-interest currency."
+   ],
+   "terms": [
+    [
+     "Terms of Trade",
+     "The ratio of a country's export prices to import prices; it rises for oil exporters when oil prices are high."
+    ],
+    [
+     "Carry Trade",
+     "Borrowing in a low-interest currency and holding a high-interest currency to earn the rate differential, while accepting the risk of exchange rate changes."
+    ],
+    [
+     "WCS Discount",
+     "The price spread of Canadian heavy oil (Western Canada Select) from the benchmark WTI oil."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2127,5 +2206,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:16:31+00:00"
+  }
  }
 }

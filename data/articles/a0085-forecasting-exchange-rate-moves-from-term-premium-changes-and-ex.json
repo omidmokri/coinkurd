@@ -409,6 +409,180 @@
      "قاعدهٔ تیلور؛ قاعده‌ای که نرخ سیاستی را به شکاف تورم و تولید پیوند می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Models for predicting exchange rate movements based on Term Premium and expectations changes",
+   "dek": "Learn why a currency reacts to a \"surprise\" in the expected path of interest rates rather than the central bank's decision itself, and how to identify the sign of the effect of a single yield movement on the currency by separating changes in expectations from changes in the term premium; with Federal Reserve and Bank of Japan decision days in December 2026.",
+   "sections": [
+    {
+     "h": "Context: Two rate hikes that did not strengthen the currency",
+     "t": [
+      "The Federal Reserve raised rates by 25 basis points to a range of 4.00% to 4.25% at its December meeting; after an initial jump, the dollar not only lost its gains but closed about 0.14% lower, and the 10-year yield fell by 5.5 basis points. Over the entire week, the 10-year yield dropped 13 basis points to 4.88% and the 2-year yield fell 5 basis points to 4.74%.",
+      "A week later, the Bank of Japan raised rates by 25 basis points to 1.5%; the yen initially strengthened 0.5% against the dollar but gave back most of it, trading only 0.1% higher with USD/JPY at 161.29. The Japanese 10-year bond yield reached 2.6939%.",
+      "Today, the US 10-year yield is 5.02%, the dollar index is 106.16, and the USD/JPY reference rate is at 161.684. The San Francisco Fed dashboard decomposes the 5.06% 10-year yield of December 21 into 3.74% expected average overnight rate and 1.32 units of term premium."
+     ]
+    },
+    {
+     "h": "Concept: Expectations, surprises, and term premium",
+     "t": [
+      "Long-term yield has two components: the average of expected short-term rates and the term premium, which is the compensation for the risk of holding long-term bonds. Kim and Wright (2005), using a three-factor arbitrage-free model, attributed a large portion of the decline in long-term yields after mid-2004 to a decline in the term premium.",
+      "The currency price incorporates what the market already expects; therefore, only the surprising part of the change in the expected rate path provides new information for the currency. A rate hike that was fully anticipated, if accompanied by a downward revision of the future path, can weaken the currency.",
+      "The base model is two-component: the currency change equals the expectations coefficient multiplied by the rate path surprise, plus the term premium coefficient multiplied by the change in term premium. The key point is that a single yield movement, depending on its origin, can have a co-directional or counter-directional effect on the currency."
+     ]
+    },
+    {
+     "h": "Research evidence: Currency reaction to policy shocks, macro news, and the term structure of risk",
+     "t": [
+      "Eichenbaum and Evans (1995) showed that a US monetary policy contraction shock leads to a persistent and significant strengthening of the dollar in nominal and real terms and a persistent deviation from uncovered interest parity in favor of US rates. Faust et al. (2007) found that the release of stronger-than-expected data immediately strengthens the dollar and simultaneously lowers the relative risk premium of holding foreign currency.",
+      "Clarida and Waldmann (2008), using 10-minute data around inflation announcements in 10 countries, showed that in a central bank with an inflation target and a Taylor rule, bad inflation news is good news for the currency; the coefficient of determination for core inflation was over 0.25. This means the policy expectations channel determines the sign of the data effect.",
+      "Engel (2016) showed that countries with high interest rates have higher expected returns on short-term deposits and that the currency of countries with high real rates is stronger than what the expected path of the real rate differential explains. Lustig, Stathopoulos, and Verdelhan (2019) also showed that carry trade returns decrease as bond maturity increases because local term premiums offset the currency risk premium."
+     ]
+    },
+    {
+     "h": "Analytical framework: Building a two-component surprise model",
+     "t": [
+      "Measuring expectations: Take the rate path from futures markets and the 2-year yield; the 2-year yield mainly reflects near-term expectations.",
+      "Measuring term premium: Take the term premium series from a fixed model and record the difference between models as uncertainty; the Kim-Wright model in FRED shows 0.9048 for December 4, and the San Francisco dashboard shows 1.32.",
+      "Extracting the surprise: Measure the change in the expected path in a short window around the event, not the entire day's movement.",
+      "Two-country dimension: Perform the same decomposition for the counterparty country and enter the differentials into the model.",
+      "“Extreme optimism and extreme pessimism share one root: the belief that you know the future.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Example on today's data: One yield movement, two signs for the dollar",
+     "t": [
+      "Step 1, priced-in path: Futures contracts show an average rate of 4.64% by June 2027 versus the current 4.14%; a 0.50 percentage point increase. However, the 10-year expected average rate is 3.74%, which is 0.40 units below the current rate; the market has priced in a near-term increase and a long-term decrease simultaneously.",
+      "Step 2, Fed week decomposition: Of the 13 basis point drop in the 10-year yield, 5 basis points were seen in the 2-year yield, and 8 basis points, or 61.54%, came from the horizon beyond two years; where the term premium and long-term expectations play the main role.",
+      "Step 3, fading yen reaction: Of the initial 0.5% strengthening of the yen, only 0.1% remained; 80% of the initial reaction faded within a few hours, a sign that the rate hike was already in the price.",
+      "Step 4, two-country differential: The US-Japan 10-year yield differential is 2.3261 percentage points; for the two-country model, this same differential must be broken down into the expectations differential and the term premium differential.",
+      "Step 5, inflation channel: Michigan inflation expectations went from 3.7% to 3.5%, i.e., -0.2 units. With a hypothetical Taylor coefficient of 1.5, the expected policy path is revised by -0.30 percentage points.",
+      "Step 6, two scenarios with hypothetical coefficients (2 for expectations and -1 for term premium): If the 0.30 unit drop in yield is entirely from expectations, the model's effect on the dollar is -0.60%; if the same drop is entirely from the term premium, the effect is 0.30% positive. The gap between the two scenarios is 0.90 percentage points, while the 10-year yield movement is the same in both."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The term premium is not directly observable and model estimates differ; the difference between 0.9048 and 1.32 can be larger than the signal itself.",
+      "The 2-year yield is only an approximation of expectations and has a small premium of its own; in volatile days, this approximation fails.",
+      "Model coefficients are not constant; in a zone of currency intervention or liquidity crisis, the relationship between currency and yield can temporarily break.",
+      "This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have recorded the priced-in rate path before the event.",
+    "I have measured the surprise in a short window around the event.",
+    "I have broken down the yield change into the short-term component and the component beyond two years.",
+    "I have taken the term premium series from a fixed model.",
+    "I have performed the decomposition for both countries of the currency pair."
+   ],
+   "mistakes": [
+    "Reacting to the central bank decision instead of reacting to its surprise.",
+    "Interpreting every yield drop as negative news for the currency.",
+    "Mixing term premium series from different models.",
+    "Ignoring the second side of the currency pair in the model."
+   ],
+   "terms": [
+    [
+     "Term Premium",
+     "Term premium; the compensation that an investor requires for holding long-term bonds instead of rolling over short-term bonds."
+    ],
+    [
+     "Policy Surprise",
+     "Policy surprise; the unanticipated part of the change in the interest rate path relative to market pricing before the event."
+    ],
+    [
+     "Taylor Rule",
+     "Taylor rule; a rule that links the policy rate to the inflation and output gaps."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلەکانی پێشبینیکردنی جووڵەی نرخی دراو لەسەر بنەمای گۆڕانکارییەکانی Term Premium و چاوەڕوانییەکان",
+   "dek": "فێربە بۆچی دراو کاردانەوەی دەبێت بۆ «سەرسوڕمان» لە ڕێڕەوی چاوەڕوانکراوی نرخی سوود نەک بۆ بڕیارەکەی بانکی ناوەندی خۆی، و چۆن بە جیاکردنەوەی گۆڕانی چاوەڕوانییەکان لە گۆڕانی قەرەبووی کاتی (Term Premium)، نیشانەی کاریگەریی جووڵەیەکی یەکەیی سوودی سەر قەرز دیاری بکەیت؛ لەگەڵ ڕۆژانی بڕیاردانی فیدراڵ ڕیزێرف و بانکی ژاپۆن لە کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دوو بەرزبوونەوەی نرخی سوود کە دراوەکەی خاوەنەکەی بەهێز نەکرد",
+     "t": [
+      "فیدراڵ ڕیزێرف لە دانیشتنی کانوونی یەکەمدا نرخی سوودی بە 25 خاڵی بنەڕەتی بۆ مەودای 4.00 تا 4.25 لەسەد بەرزکردەوە؛ دۆلار دوای بازدانێکی سەرەتایی نەک هەر دەستکەوتەکەی لەدەستدا، بەڵکو نزیکەی 0.14 لەسەد نزمتر داخرا و سوودی سەر قەرزی دە ساڵە 5.5 خاڵی بنەڕەتی دابەزی. بە گشتی لە هەمان هەفتەدا سوودی سەر قەرزی دە ساڵە 13 خاڵی بنەڕەتی بۆ 4.88 لەسەد و سوودی سەر قەرزی دوو ساڵە 5 خاڵی بنەڕەتی بۆ 4.74 لەسەد دابەزی.",
+      "هەفتەیەک دواتر بانکی ژاپۆن نرخی سوودی بە 25 خاڵی بنەڕەتی بۆ 1.5 لەسەد بەرزکردەوە؛ یەن سەرەتا 0.5 لەسەد بەرامبەر دۆلار بەهێز بوو بەڵام زۆربەی دەستکەوتەکەی لەدەستدا و بە USD/JPY لەسەر 161.29 تەنها 0.1 لەسەد بەرزتر مامەڵەی پێوەکرا. سوودی سەر قەرزی دە ساڵەی ژاپۆن گەیشتە 2.6939 لەسەد.",
+      "ئەمڕۆ سوودی سەر قەرزی دە ساڵەی ئەمریکا 5.02 لەسەد، پێوەرەی دۆلار 106.16 و نرخی بنەڕەتی USD/JPY لەسەر 161.684ە. داشبۆردی فیدراڵ ڕیزێرفی سان فرانسیسکۆ سوودی دە ساڵەی 5.06 لەسەدی 21ی کانوونی یەکەم بۆ 3.74 لەسەد تێکڕای نرخی شەوانەی چاوەڕوانکراو و 1.32 یەکە قەرەبووی کاتی شیدەکاتەوە."
+     ]
+    },
+    {
+     "h": "چەمک: چاوەڕوانییەکان، سەرسوڕمان و قەرەبووی کاتی",
+     "t": [
+      "سوودی درێژخایەن دوو بەشی هەیە: تێکڕای نرخە کورتخایەنە چاوەڕوانکراوەکان و قەرەبووی کاتی، واتە قەرەبووی مەترسیی هەڵگرتنی قەرزە درێژخایەنەکان. کیم و ڕایت (2005) بە مۆدێلی سێ هۆکاری بێ ئاربیتراژ بەشێکی گەورەی دابەزینی سوودی درێژخایەنیان لەدوای ناوەڕاستی 2004 بۆ دابەزینی قەرەبووی کاتی گەڕاندەوە.",
+      "نرخی دراو ئەوەی لەخۆ گرتووە کە بازاڕ پێشوەختە چاوەڕێی دەکات؛ کەواتە تەنها بەشە سەرسوڕهێنەرەکەی گۆڕانی ڕێڕەوی چاوەڕوانکراوی نرخ، زانیاری نوێیە بۆ دراو. بەرزبوونەوەی نرخی سوود کە بە تەواوی پێشبینی کرابوو، ئەگەر لەگەڵ پێداچوونەوەی دابەزینی ڕێڕەوی داهاتوو بێت، دەتوانێت دراوەکە لاواز بکات.",
+      "مۆدێلی بنەڕەتی دوو بەشییە: گۆڕانی دراو یەکسانە بە کۆفیسیێنتی چاوەڕوانییەکان لێکدانی سەرسوڕمانی ڕێڕەوی نرخ، لەگەڵ کۆفیسیێنتی قەرەبووی کاتی لێکدانی گۆڕانی قەرەبووی کاتی. خاڵی سەرەکی ئەوەیە کە جووڵەیەکی یەکەیی سوودی سەر قەرز، بەپێی سەرچاوەکەی، دەتوانێت کاریگەری هاوڕەوت یان پێچەوانە لەسەر دراو هەبێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: کاردانەوەی دراو بۆ شۆکی سیاسەتی دراویی، هەواڵی گەورە و پێکهاتەی کاتی مەترسی",
+     "t": [
+      "ئایشنباوم و ئیڤانز (1995) نیشانیاندا شۆکی توندکردنەوەی سیاسەتی دراویی ئەمریکا دەبێتە هۆی بەهێزبوونی بەردەوام و ماناداری دۆلار بە شێوەی ناوی و ڕاستەقینە و لادانی بەردەوام لە یەکسانی نرخی سوودی پۆشێنە نەکراو بە قازانجی نرخەکانی ئەمریکا. فاوست و هاوکارانی (2007) بۆیان دەرکەوت بڵاوکردنەوەی داتای بەهێزتر لە چاوەڕوانی، دۆلار دەستبەجێ بەهێز دەکات و هاوکات قەرەبووی مەترسیی نسبیی هەڵگرتنی دراوی بیانی دادەبەزێنێت.",
+      "کلاریدا و والدمن (2008) بە داتای 10 خولەکی دەوروبەری ڕاگەیاندنی هەڵاوسان لە 10 وڵاتدا نیشانیاندا لە بانکی ناوەندیی خاوەن ئامانجی هەڵاوسان و یاسای تێیلۆر، هەواڵی خراپی هەڵاوسان بۆ دراو هەواڵی باشە؛ کۆفیسیێنتی دیاریکردن بۆ هەڵاوسانی بنەڕەتی زیاتر لە 0.25 بوو. واتە کەناڵی چاوەڕوانییە سیاسییەکان، نیشانەی کاریگەریی داتاکە دیاری دەکات.",
+      "ئەنگڵ (2016) نیشانی دا وڵاتانی خاوەن نرخی سوودی بەرز، سوودی چاوەڕوانکراوی بەرزیان لەسەر سپاردەی کورتخایەن هەیە و دراوی وڵاتانی خاوەن نرخی ڕاستەقینەی بەرز، بەهێزترە لەوەی ڕێڕەوی چاوەڕوانکراوی جیاوازی نرخی ڕاستەقینە ڕوونی بکاتەوە. لاستیک، ستاتۆپۆلۆس و ڤێردالان (2019)یش نیشانیاندا سوودی مامەڵەکانی کێری (Carry) بە درێژبوونەوەی وادەی قەرزەکان کەمدەبێتەوە، چونکە قەرەبووە کاتییە خۆجێییەکان، قەرەبووی مەترسیی دراو هەڵدەوەشێننەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: دروستکردنی مۆدێلی سەرسوڕمانی دوو بەشی",
+     "t": [
+      "پێوانی چاوەڕوانییەکان: ڕێڕەوی نرخ لە بازاڕی داهاتوو (Futures) و سوودی قەرزی دوو ساڵە وەربگرە؛ سوودی دوو ساڵە بە پلەی یەکەم چاوەڕوانییە نزیکەکان ڕەنگ دەداتەوە.",
+      "پێوانی قەرەبووی کاتی: زنجیرەی قەرەبووی کاتی لە مۆدێلێکی جێگیر وەربگرە و جیاوازی مۆدێلەکان وەک نادڵنیایی تۆمار بکە؛ مۆدێلی کیم-رایت لە FRED بۆ 4ی کانوونی یەکەم 0.9048 و داشبۆردی سان فرانسیسکۆ 1.32 نیشان دەدات.",
+      "دەرهێنانی سەرسوڕمان: گۆڕانی ڕێڕەوی چاوەڕوانکراو لە پەنجەرەیەکی کورت لە دەوروبەری ڕووداوەکە بپێوە، نەک هەموو جووڵەی ڕۆژەکە.",
+      "ڕەهەندی دوو وڵاتی: هەمان جیاکردنەوە بۆ وڵاتی بەرامبەر ئەنجام بدە و جیاوازییەکان بخەرە ناو مۆدێلەکەوە.",
+      "«گەشبینیی زیادەڕۆ و ڕەشبینیی زیادەڕۆ یەک ڕەگیان هەیە: باوەڕ بەوەی داهاتوو دەزانیت.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: جووڵەیەکی سوودی قەرز، دوو نیشانە بۆ دۆلار",
+     "t": [
+      "هەنگاوی 1، ڕێڕەوی نرخ دانراو: گرێبەستەکانی داهاتوو تێکڕای نرخی 4.64 لەسەد تا حوزەیرانی 2027 بەرامبەر 4.14 لەسەدی ئێستا نیشان دەدەن؛ 0.50 یەکە لەسەد بەرزبوونەوە. بەڵام تێکڕای نرخی چاوەڕوانکراوی دە ساڵە 3.74 لەسەد، واتە 0.40 یەکە ژێر نرخی ئێستا؛ بازاڕ بەرزبوونەوەی نزیک و دابەزینی دووری هاوکات نرخ دانراوە.",
+      "هەنگاوی 2، جیاکردنەوەی هەفتەی فیدراڵ: لە دابەزینی 13 خاڵی بنەڕەتی سوودی دە ساڵە، 5 خاڵ لە سوودی دوو ساڵە بینرا و 8 خاڵ، واتە 61.54 لەسەد، لە ئاسۆی زیاتر لە دوو ساڵ هات؛ شوێنێک کە قەرەبووی کاتی و چاوەڕوانییە دوورەکان ڕۆڵی سەرەکییان هەیە.",
+      "هەنگاوی 3، کاڵبوونەوەی کاردانەوەی یەن: لە بەهێزبوونی سەرەتایی 0.5 لەسەدی یەن، تەنها 0.1 لەسەد مایەوە؛ 80 لەسەدی کاردانەوەی سەرەتایی لە ماوەی چەند کاتژمێرێکدا کاڵ بووەوە، نیشانەی ئەوەی کە بەرزبوونەوەی نرخ پێشوەختە لە نرخەکەدا بوو.",
+      "هەنگاوی 4، جیاوازی دوو وڵاتی: جیاوازی سوودی دە ساڵەی ئەمریکا و ژاپۆن 2.3261 یەکە لەسەد؛ بۆ مۆدێلی دوو وڵاتی دەبێت هەمان جیاوازی بۆ جیاوازی چاوەڕوانییەکان و جیاوازی قەرەبووی کاتی بشکێنرێت.",
+      "هەنگاوی 5، کەناڵی هەڵاوسان: چاوەڕوانی هەڵاوسانی میشیگان لە 3.7 بۆ 3.5 لەسەد گەیشت، واتە -0.2 یەکە. بە کۆفیسیێنتی گریمانەیی تێیلۆر 1.5، ڕێڕەوی سیاسەتی چاوەڕوانکراو -0.30 یەکە لەسەد پێداچوونەوەی بۆ دەکرێت.",
+      "هەنگاوی 6، دوو سیناریۆ بە کۆفیسیێنتی گریمانەیی (2 بۆ چاوەڕوانییەکان و -1 بۆ قەرەبووی کاتی): ئەگەر دابەزینی 0.30 یەکەیی سوودی قەرز بە تەواوی لە چاوەڕوانییەکانەوە بێت، کاریگەری مۆدێلەکە لەسەر دۆلار -0.60 لەسەد؛ ئەگەر هەمان دابەزین بە تەواوی لە قەرەبووی کاتییەوە بێت، کاریگەرییەکە 0.30 لەسەد ئەرێنییە. مەودای دوو سیناریۆکە 0.90 یەکە لەسەد، لە کاتێکدا جووڵەی سوودی دە ساڵە لە هەردووکیاندا یەکسانە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "قەرەبووی کاتی ڕاستەوخۆ نابینرێت و مەزەندەی مۆدێلەکان جیاوازە؛ جیاوازی 0.9048 و 1.32 دەتوانێت لە خودی سیگناڵەکە گەورەتر بێت.",
+      "سوودی دوو ساڵە تەنها نزیککردنەوەی چاوەڕوانییەکانە و خۆی قەرەبوویەکی کەمی هەیە؛ لە ڕۆژە پڕ لە گرژییەکاندا ئەم نزیککردنەوەیە هەڵە دەکات.",
+      "کۆفیسیێنتەکانی مۆدێل جێگیر نین؛ لە ناوچەی دەستوەردانی دراویی یان قەیرانی نەختینەییدا، پەیوەندی دراو و سوودی قەرز دەتوانێت بە کاتی بشکێت.",
+      "ئەم بابەتە پەروەردەیییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێڕەوی نرخی نرخ دانراوم پێش ڕووداوەکە تۆمار کردووە.",
+    "سەرسوڕمانم لە پەنجەرەیەکی کورت لە دەوروبەری ڕووداوەکە پێواوە.",
+    "گۆڕانی سوودی قەرزیم بۆ بەشی کورتخایەن و بەشی زیاتر لە دوو ساڵ شکاندووە.",
+    "زنجیرەی قەرەبووی کاتیم لە مۆدێلێکی جێگیر وەرگرتووە.",
+    "جیاکردنەوەکەم بۆ هەردوو وڵاتی جووتە دراوەکە ئەنجام داوە."
+   ],
+   "mistakes": [
+    "کاردانەوە بۆ بڕیاری بانکی ناوەندی لە جیاتی کاردانەوە بۆ سەرسوڕمانی ئەو.",
+    "لێکدانەوەی هەر دابەزینێکی سوودی قەرز وەک هەواڵی نەرێنی بۆ دراو.",
+    "تێکەڵکردنی زنجیرەکانی قەرەبووی کاتی مۆدێلە جیاوازەکان.",
+    "پشتگوێخستنی لایەنی دووەمی جووتە دراوەکە لە مۆدێلەکەدا."
+   ],
+   "terms": [
+    [
+     "Term Premium",
+     "قەرەبووی کاتی؛ ئەو قەرەبووەی وەبەرهێنەر بۆ هەڵگرتنی قەرزە درێژخایەنەکان لە جیاتی گەڕاندنەوەی قەرزە کورتخایەنەکان دەیەوێت."
+    ],
+    [
+     "Policy Surprise",
+     "سەرسوڕمانی سیاسەتی دراویی؛ بەشە پێشبینی نەکراوەکەی گۆڕانی ڕێڕەوی نرخی سوود بەراورد بە نرخ دانانی بازاڕ پێش ڕووداوەکە."
+    ],
+    [
+     "Taylor Rule",
+     "یاسای تێیلۆر؛ یاسایەک کە نرخی سیاسەتی دراویی بە کەلێنی هەڵاوسان و بەرهەمهێنانەوە دەبەستێتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2189,5 +2363,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:16:21+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:16:24+00:00"
+  }
  }
 }

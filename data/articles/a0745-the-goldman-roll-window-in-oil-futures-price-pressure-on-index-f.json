@@ -371,6 +371,178 @@
      "اعلام یا پیش‌بینی‌پذیر بودن معاملات بزرگ برای جذب تأمین‌کنندگان نقدینگی و کاهش هزینهٔ اجرا."
     ]
    ]
+  },
+  "en": {
+   "title": "The Goldman Roll Window in Oil Futures: Price Pressure During Index Fund Rebalancing Days",
+   "dek": "A theoretical and practical guide to the Goldman Roll: Understand on which days of the month and at what pace S&P GSCI tracking funds roll their oil contracts, the impact of this predictable flow on the calendar spread, and quantify it using WTI and Brent December 2026 data and 2027 weights.",
+   "sections": [
+    {
+     "h": "Context: Brent Above $90 and New 2027 Weights",
+     "t": [
+      "Brent rose 6.2% in the week ending December 18, closing at $90.02, after hitting a four-month low of $82.61 on December 15; the primary driver was Iran's attack on at least eight oil tankers within 24 hours. On December 21, the WTI January contract rose 0.4% to $81.58, and the more active February contract reached $81.09. Brent is recorded at $93.9 in the December 22 site data, and the WTI spot price is recorded at $77.73 in the December 15 FRED data.",
+      "Simultaneously, S&P Dow Jones Indices announced the 2027 weights for the S&P GSCI: WTI at 15.90096% and Brent at 18.37963%, with the energy sector totaling 51.15610% of the index. These weights become effective from the January 2027 roll period, which begins on January 8. The International Energy Agency also reported that global observed inventories fell by 38 million barrels in November."
+     ]
+    },
+    {
+     "h": "Concept: Predictable Index Fund Flows",
+     "t": [
+      "Commodity index funds do not hold the near-month futures contract until maturity; they sell it and buy the next contract. In the S&P GSCI, this roll occurs on the fifth to ninth business days of each month at a pace of 20% per day: the portfolio weight shifts from the near-month to the second-month contract in 60/40, 40/60, and 20/80 increments, respectively. This pattern is known in the market as the \"Goldman Roll,\" as the index was originally designed by Goldman Sachs.",
+      "Since the timing and volume of these trades are known in advance, two competing hypotheses exist. The \"front-running\" hypothesis suggests that informed traders sell the near-month contract and buy the second-month contract before the window, shifting the calendar spread to the fund's disadvantage. The \"sunshine trading\" hypothesis suggests that predictability attracts liquidity providers and reduces execution costs."
+     ]
+    },
+    {
+     "h": "Research Evidence: Front-Running or Increased Liquidity?",
+     "t": [
+      "Mou, in a working paper (SSRN), showed that a front-running strategy on the GSCI roll from 2000 to March 2010 had excess returns with positive skewness and a Sharpe ratio of up to 4.39, and that index investors lost 3.6% in annual returns. An estimate attributed by Wikipedia to this same analysis mentions arbitrage profits of up to $26 billion from 2000 to 2009. This finding is not peer-reviewed and should be read with caution.",
+      "Conversely, Bessembinder, Carrion, Tuttle, and Venkataraman (2016) in the Journal of Financial Economics, using data from a crude oil ETF's rolls, showed that on roll days, bid-ask spreads are narrower, order book depth is greater, and market resilience is better, finding no evidence of systematic use of predatory strategies.",
+      "Taylor (2016) in the Journal of Commodity Markets showed that one-day and multi-day roll strategies, including the Goldman Roll, have significant inefficiencies and proposed a practical multi-day roll that reduces this inefficiency. Tang and Xiong (2012) also showed that concurrently with the growth of index investment since the early 2000s, the correlation of non-energy commodity futures prices with oil increased."
+     ]
+    },
+    {
+     "h": "Analytical Framework: The Roll Calendar and Calendar Spread",
+     "t": [
+      "Construct the calendar: Mark the fifth to ninth business days of each month; for January 2027, the first day of the roll period is January 8.",
+      "Track the calendar spread (near-month contract minus second-month contract) a few days before, during, and after the window. If front-running is dominant, the spread moves to the fund's disadvantage before the window and reverts afterward.",
+      "Isolate the curve structure: In backwardation, the second-month contract is cheaper and the roll generates a positive return for the fund; in contango, the opposite is true. Therefore, the roll effect must be measured relative to the normal slope of the curve.",
+      "Assess execution quality: Spread width and order book depth on roll days, according to Bessembinder et al., may be even better than on normal days."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: WTI Slope and the Roll Volume of a Hypothetical Fund",
+     "t": [
+      "Curve slope: The difference between the January ($81.58) and February ($81.09) contracts is $0.49, which is about 0.60% backwardation over a one-month interval. If this slope remains constant, the simple annualized roll return is about 7.2%; a figure with no guarantee of repetition.",
+      "Crude oil weight in the 2027 GSCI: The sum of WTI and Brent is about 34.28% of the index, meaning more than two-thirds of the energy sector weight.",
+      "Hypothetical roll volume: A hypothetical fund with $10 billion in assets tracking the GSCI has about $1.59 billion in WTI. At a pace of 20% per day, about $0.318 billion of the near-month contract is sold and bought in the second-month contract daily, and the entire position is rolled after five days.",
+      "Hypothetical front-running cost: If the calendar spread hypothetically moves $0.05 to the fund's disadvantage during the roll window, it is a cost of about 0.062% on the $81.09 price, which amounts to about $0.99 million for a $1.59 billion position.",
+      "Recent volatility: The jump in Brent from $82.61 to $90.02 over three trading days was about 8.97%; nearly 144.7 times the hypothetical cost above. Thus, during periods of geopolitical shock, the roll effect is negligible compared to fundamental volatility."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Evidence regarding the Goldman Roll is contradictory: one study considers front-running profits to be large, while another peer-reviewed study shows improved liquidity on roll days. Neither should be assumed to be a universal rule.",
+      "In the current backwardated and volatile market, the calendar spread is influenced more by physical supply and demand and geopolitical risk than by fund flows; the 38-million-barrel decline in inventories in November is an example of this fundamental factor.",
+      "Assess execution costs, actual fund weights, and differences in the roll methodology of various indices before reaching any conclusions. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Mark the fifth to ninth business days of each month on the trading calendar.",
+    "Record the calendar spread of the near-month and second-month contracts before, during, and after the window.",
+    "Determine the state of the curve (backwardation or contango) before interpreting the roll effect.",
+    "Check the new weight of each commodity in the index in the annual S&P GSCI announcement.",
+    "Compare the roll effect with the magnitude of fundamental volatility in the same period."
+   ],
+   "mistakes": [
+    "Attributing every movement of the calendar spread on the fifth to ninth days to index funds.",
+    "Assuming that front-running the roll is always profitable, despite evidence of improved liquidity on roll days.",
+    "Annualizing a one-month roll return and treating it as a definitive return.",
+    "Ignoring the differences in the roll calendars of various commodity indices."
+   ],
+   "terms": [
+    [
+     "Goldman Roll (رول گلدمن)",
+     "The monthly shifting of S&P GSCI contracts from the near-month to the second-month contract on the fifth to ninth business days, at a pace of 20% per day."
+    ],
+    [
+     "Calendar Spread (اسپرد تقویمی)",
+     "The price difference between two futures contracts of a commodity with different maturities."
+    ],
+    [
+     "Backwardation (بکوردیشن)",
+     "A situation where the further-dated contract is cheaper than the nearer-dated contract, and the roll generates a positive return for a long position."
+    ],
+    [
+     "Sunshine Trading (معاملهٔ آفتابی)",
+     "The announcement or predictability of large trades to attract liquidity providers and reduce execution costs."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پەنجەرەی ڕۆڵی گۆڵدمان لە گرێبەستەکانی داهاتووی نەوت: پەستانی نرخ لە ڕۆژانی گواستنەوەی سندوقەکانی پێوەر (Index Funds)",
+   "dek": "ڕێبەری تیۆری و کردەیی ڕۆڵی گۆڵدمان: تێبگە لەوەی کە سندوقەکانی بەدواداچوونی S&P GSCI لە چ ڕۆژێکی مانگدا و بە چ خێراییەک گرێبەستەکانی نەوت دەگوازنەوە، ئەم جوڵە پێشبینیکراوە چی کاریگەرییەکی لەسەر جیاوازیی کاتی (Calendar Spread) هەیە و بە بەکارهێنانی داتای WTI و برێنتی کانوونی یەکەمی 2026 و کێشەکانی 2027، ئەمە بە ژمارە دەرببڕە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: برێنت لە سەرووی 90 دۆلار و کێشە نوێیەکانی 2027",
+     "t": [
+      "برێنت لە هەفتەی کۆتاییهاتوو بە 18ی کانوونی یەکەم 6.2٪ گەشەی کرد و لە 90.02 دۆلار داخرا، دوای ئەوەی لە 15ی کانوونی یەکەم گەیشتبووە نزمترین ئاستی چوار مانگی ڕابردوو واتە 82.61 دۆلار؛ هۆکاری سەرەکی، هێرشی ئێران بوو بۆ سەر لانیکەم هەشت تانکەری نەوت لە ماوەی 24 کاتژمێردا. لە 21ی کانوونی یەکەم گرێبەستی کانوونی دووەمی WTI بە 0.4٪ گەشەوە گەیشتە 81.58 دۆلار و گرێبەستی چالاکتری شوبات گەیشتە 81.09 دۆلار. برێنت لە داتای سایت لە 22ی کانوونی یەکەم 93.9 دۆلار و نرخی نەقدی WTI لە داتای FRED لە 15ی کانوونی یەکەم 77.73 دۆلار تۆمار کراوە.",
+      "هاوکات S&P Dow Jones Indices کێشەکانی 2027ی پێوەری S&P GSCI ڕاگەیاند: WTI بە 15.90096٪ و برێنت بە 18.37963٪، و کەرتی وزە بە کۆی گشتی 51.15610٪ی پێوەرەکە. ئەم کێشانە لە خولی ڕۆڵی کانوونی دووەمی 2027 کە لە 8ی کانوونی دووەم دەست پێدەکات، جێبەجێ دەکرێن. ئاژانسی نێودەوڵەتی وزەش ڕایگەیاند کە یەدەگە بینراوە جیهانییەکان لە تشرینی دووەمدا 38 ملیۆن بەرمیل کەمی کردووە."
+     ]
+    },
+    {
+     "h": "چەمک: جوڵەی پێشبینیکراوی سندوقەکانی پێوەر",
+     "t": [
+      "سندوقەکانی پێوەری کاڵا، گرێبەستی داهاتووی نزیک پێش کاتی تەواوبوون هەڵناگرن؛ دەیفرۆشن و گرێبەستی دواتر دەکڕن. لە S&P GSCI ئەم گواستنەوەیە لە ڕۆژانی کاری پێنجەم تا نۆیەمی هەر مانگێک و بە خێرایی 20٪ لە ڕۆژێکدا ئەنجام دەدرێت: کێشی سەبەتەکە لە گرێبەستی نزیکەوە بۆ گرێبەستی دووەم بە ڕیزبەندی دەگاتە 60/40، 40/60 و 20/80. ئەم نەخشەیە لە بازاڕدا بە «ڕۆڵی گۆڵدمان» (Goldman Roll) ناسراوە، چونکە پێوەرەکە لە بنەڕەتدا لەلایەن گۆڵدمان ساکسەوە دیزاین کراوە.",
+      "لەبەر ئەوەی کات و قەبارەی ئەم مامەڵانە لەپێشەوە دیارە، دوو گریمانەی ڕکابەر هەن. گریمانەی «پێشوەختە مامەڵەکردن» (front-running) دەڵێت مامەڵەکارانی ئاگادار پێش پەنجەرەکە، گرێبەستی نزیک دەفرۆشن و گرێبەستی دووەم دەکڕن و جیاوازیی کاتی بە زیانی سندوقەکە دەگۆڕن. گریمانەی «مامەڵەی ئاشکرا» (sunshine trading) دەڵێت پێشبینیکراوبوون، دابینکەرانی نەقدینە ڕادەکێشێت و تێچووی جێبەجێکردن کەمدەکاتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: پێشوەختە مامەڵەکردن یان نەقدینەی زیاتر؟",
+     "t": [
+      "Mou لە وتارێکی کاردا (SSRN) نیشانی دا ستراتیژی پێشوەختە مامەڵەکردن لەسەر ڕۆڵی GSCI لە 2000 تا ئاداری 2010 قازانجی زیادەی بە چەمانەوەی ئەرێنی و ڕێژەی شارپی تا 4.39 هەبووە و وەبەرهێنەرانی پێوەرەکە ساڵانە 3.6٪ی قازانجیان لەدەست داوە. ئەو خەمڵاندنەی کە ویکپیدیا دەیبەستێتەوە بەم شیکارییە، قازانجی ئاربیتراژ تا 26 ملیار دۆلار لە 2000 تا 2009 دیاری دەکات. ئەم دۆزینەوەیە پێداچوونەوەی زانستی بۆ نەکراوە و دەبێت بە وریاییەوە بخوێنرێتەوە.",
+      "لە بەرامبەردا، Bessembinder، Carrion، Tuttle و Venkataraman (2016) لە Journal of Financial Economics بە بەکارهێنانی داتای ڕۆڵەکانی سندوقێکی مامەڵەکراوی نەوتی خاو نیشانیان دا لە ڕۆژانی ڕۆڵدا جیاوازیی پێشنیارکراوی کڕین و فرۆشتن تەسکتر، قووڵایی دەفتەری فەرمانەکان زیاتر و نەرمی بازاڕ باشترە و هیچ بەڵگەیەکیان لەسەر بەکارهێنانی سیستەماتیکی ستراتیژییە ڕاوچییەکان نەدۆزییەوە.",
+      "Taylor (2016) لە Journal of Commodity Markets نیشانی دا ستراتیژییەکانی ڕۆڵی یەک ڕۆژە و چەند ڕۆژە، لەوانە ڕۆڵی گۆڵدمان، نائەنجامبەخشی بەرچاویان هەیە و ڕۆڵێکی چەند ڕۆژەی کردەیی پێشنیار کرد کە ئەم نائەنجامبەخشییە کەمدەکاتەوە. Tang و Xiong (2012)یش نیشانیان دا هاوکات لەگەڵ گەشەی وەبەرهێنانی پێوەر لە سەرەتای دەیەی 2000، پەیوەندی نرخی داهاتووی کاڵاکانی غەیرە وزە لەگەڵ نەوت زیادی کرد."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: ڕۆژژمێری ڕۆڵ و جیاوازیی کاتی",
+     "t": [
+      "ڕۆژژمێرەکە دروست بکە: ڕۆژانی کاری پێنجەم تا نۆیەمی هەر مانگێک دیاری بکە؛ بۆ کانوونی دووەمی 2027، ڕۆژی یەکەمی خولی ڕۆڵ 8ی کانوونی دووەمە.",
+      "جیاوازیی کاتی (گرێبەستی نزیک کەمکردنەوەی گرێبەستی دووەم) چەند ڕۆژ پێش، لە کاتی و دوای پەنجەرەکە بەدواداچوون بکە. ئەگەر پێشوەختە مامەڵەکردن زاڵ بێت، جیاوازییەکە پێش پەنجەرەکە بە زیانی سندوقەکە دەجوڵێت و دوای ئەوە دەگەڕێتەوە.",
+      "پێکهاتەی چەماوەکە جیا بکەرەوە: لە بکۆردەیشن (backwardation) گرێبەستی دووەم هەرزانترە و ڕۆڵ بۆ سندوقەکە قازانجی ئەرێنی هەیە؛ لە کانتانگۆ بە پێچەوانەوە. کەواتە کاریگەری ڕۆڵ دەبێت بە بەراورد بە لاری ئاسایی چەماوەکە بپێورێت.",
+      "کوالیتی جێبەجێکردن بپێوە: پانی جیاوازییەکە و قووڵایی دەفتەری فەرمانەکان لە ڕۆژانی ڕۆڵدا، بەپێی Bessembinder و هاوکارانی، لەوانەیە تەنانەت لە ڕۆژانی ئاسایی باشتر بێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لاری WTI و قەبارەی ڕۆڵی سندوقێکی گریمانەیی",
+     "t": [
+      "لاری چەماوەکە: جیاوازی گرێبەستی کانوونی دووەم (81.58) و شوبات (81.09) یەکسانە بە 0.49 دۆلار، واتە نزیکەی 0.60٪ بکۆردەیشن لە مەودای یەک مانگدا. ئەگەر ئەم لارییە جێگیر بمێنێتەوە، قازانجی ڕۆڵی سادە و ساڵانەکراو نزیکەی 7.2٪ە؛ ژمارەیەک کە هیچ گەرەنتییەکی بۆ دووبارەبوونەوە نییە.",
+      "کێشی نەوتی خاو لە GSCI 2027: کۆی WTI و برێنت نزیکەی 34.28٪ی پێوەرەکەیە، واتە زیاتر لە دوو لەسەر سێی کێشی کەرتی وزە.",
+      "قەبارەی ڕۆڵی گریمانەیی: سندوقێکی گریمانەیی بە 10 ملیار دۆلار سەرمایەوە کە GSCI بەدواداچوون دەکات، نزیکەی 1.59 ملیار دۆلاری لە WTI هەیە. بە خێرایی 20٪ لە ڕۆژێکدا، ڕۆژانە نزیکەی 0.318 ملیار دۆلار لە گرێبەستی نزیک دەفرۆشرێت و لە گرێبەستی دووەم دەکڕدرێت و دوای پێنج ڕۆژ تەواوی پۆزیشنەکە گواستراوەتەوە.",
+      "تێچووی پێشوەختە مامەڵەکردنی گریمانەیی: ئەگەر جیاوازیی کاتی لە پەنجەرەی ڕۆڵدا بە گریمانە 0.05 دۆلار بە زیانی سندوقەکە بجوڵێت، لەسەر نرخی 81.09 نزیکەی 0.062٪ تێچووە کە بۆ 1.59 ملیار دۆلار پۆزیشن نزیکەی 0.99 ملیۆن دۆلار دەبێت.",
+      "نەوسانی ئەم دواییە: بازدانی برێنت لە 82.61 بۆ 90.02 دۆلار لە ماوەی سێ ڕۆژی مامەڵەدا نزیکەی 8.97٪ بووە؛ نزیکەی 144.7 هێندەی تێچووی گریمانەیی سەرەوە. کەواتە لە خولەکانی شۆکی جیۆپۆلیتیکدا، کاریگەری ڕۆڵ بەرامبەر بە نەوسانی بنەڕەتی کەمە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "بەڵگەکان لەسەر ڕۆڵی گۆڵدمان ناکۆکن: توێژینەوەیەک قازانجی پێشوەختە مامەڵەکردن بە گەورە دەزانێت و توێژینەوەیەکی پێداچوونەوە بۆکراوی تر باشتربوونی نەقدینە لە ڕۆژانی ڕۆڵدا نیشان دەدات. نابێت هیچ کامیان وەک یاسای هەمیشەیی دابنرێت.",
+      "لە بازاڕی بکۆردەیشن و پڕ نەوسانی ئێستادا، جیاوازیی کاتی زیاتر لە دابین و داخوازی فیزیکی و مەترسی جیۆپۆلیتیک کاریگەری وەردەگرێت تا لە جوڵەی سندوقەکان؛ کەمبوونەوەی 38 ملیۆن بەرمیل لە یەدەگەکان لە تشرینی دووەمدا نموونەی ئەم هۆکارە بنەڕەتییەیە.",
+      "تێچووی جێبەجێکردن، کێشی ڕاستەقینەی سندوقەکان و جیاوازی شێوازی ڕۆڵی پێوەرە جیاوازەکان پێش هەر ئەنجامگیرییەک بپێوە. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕۆژانی کاری پێنجەم تا نۆیەمی هەر مانگێک لە ڕۆژژمێری مامەڵەدا دیاری بکە.",
+    "جیاوازیی کاتی گرێبەستی نزیک و دووەم پێش، لە کاتی و دوای پەنجەرەکە تۆمار بکە.",
+    "دۆخی چەماوەکە (بکۆردەیشن یان کانتانگۆ) پێش لێکدانەوەی کاریگەری ڕۆڵ دیاری بکە.",
+    "کێشی نوێی هەر کاڵایەک لە پێوەرەکەدا لە ڕاگەیاندنی ساڵانەی S&P GSCI بپشکنە.",
+    "کاریگەری ڕۆڵ بە قەبارەی نەوسانی بنەڕەتی هەمان خول بەراورد بکە."
+   ],
+   "mistakes": [
+    "پاڵدانی هەر جوڵەیەکی جیاوازیی کاتی لە ڕۆژانی پێنجەم تا نۆیەم بۆ سندوقەکانی پێوەر.",
+    "گریمانەی ئەوەی کە پێشوەختە مامەڵەکردن لەسەر ڕۆڵ هەمیشە قازانجە، لەگەڵ بوونی بەڵگەی باشتربوونی نەقدینە لە ڕۆژانی ڕۆڵدا.",
+    "ساڵانەکردنی قازانجی ڕۆڵی یەک مانگ و بە قازانجی یەکلاکەرەوە دانانی.",
+    "پشتگوێخستنی جیاوازی ڕۆژژمێری ڕۆڵی پێوەرە کاڵاییە جیاوازەکان."
+   ],
+   "terms": [
+    [
+     "Goldman Roll (رول گلدمن)",
+     "گواستنەوەی مانگانەی گرێبەستەکانی S&P GSCI لە گرێبەستی نزیکەوە بۆ گرێبەستی دووەم لە ڕۆژانی کاری پێنجەم تا نۆیەمی مانگ، بە خێرایی 20٪ لە ڕۆژێکدا."
+    ],
+    [
+     "Calendar Spread (اسپرد تقویمی)",
+     "جیاوازی نرخی دوو گرێبەستی داهاتووی کاڵایەک بە کاتی تەواوبوونی جیاواز."
+    ],
+    [
+     "Backwardation (بکوردیشن)",
+     "دۆخێک کە گرێبەستی دوورتر هەرزانترە لە گرێبەستی نزیکتر و ڕۆڵ بۆ پۆزیشنی کڕین قازانجی ئەرێنی دروست دەکات."
+    ],
+    [
+     "Sunshine Trading (معاملهٔ آفتابی)",
+     "ڕاگەیاندن یان پێشبینیکراوبوونی مامەڵە گەورەکان بۆ ڕاکێشانی دابینکەرانی نەقدینە و کەمکردنەوەی تێچووی جێبەجێکردن."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1588,5 +1760,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:05:22+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:05:29+00:00"
+  }
  }
 }

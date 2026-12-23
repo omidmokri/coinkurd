@@ -438,6 +438,180 @@
      "بخشی از اثر ترکیبی که با جمع اثرهای جداگانه توضیح داده نمی‌شود."
     ]
    ]
+  },
+  "en": {
+   "title": "Modeling the combined effect of cognitive biases on actual performance",
+   "dek": "A tutorial on quantifying how three common biases each distort one of the three trading system parameters (win rate, profit-to-loss ratio, and position size) and why their simultaneous effect on geometric capital growth is significantly larger than the sum of their individual effects; using a simple arithmetic model and volatile December 2026 data.",
+   "sections": [
+    {
+     "h": "Context: A month of sharp volatility and rapid sentiment shifts",
+     "t": [
+      "The VIX index rose to nearly 36 on November 20 and closed at about 26 on December 10; a figure that placed it in the 93.8th percentile of the past year. Nine days later, on December 19, the same index closed at 17.39, and the S&P 500 gained 3.33% in five sessions.",
+      "Site data shows the same shift: VIX was 17.0 on December 21 with a one-month change of -52.63%. Bitcoin closed at 48033.77 USD on December 22; with a 6.63% gain in one day but a one-year change of -45.8%, while the S&P 500 has risen 8.48% in one year.",
+      "Such periods, where fear and hope trade places in a few days, are an ideal environment for the simultaneous activation of multiple biases; the question of this article is how their simultaneous effect is modeled."
+     ]
+    },
+    {
+     "h": "Concept: Each bias distorts one parameter",
+     "t": [
+      "The long-term performance of a trading system depends on the geometric growth of capital, not the simple average. For a trade with win rate p, profit-to-loss ratio R, and fraction of capital involved f, the second-order approximation of the growth of each trade is: g ≈ f×μ − f²×σ²/2, where μ = p×R − (1−p) is the expected value and σ² = p×(1−p)×(R+1)² is the variance of the outcome.",
+      "Disposition Effect: Selling winners early and holding losers, reduces R.",
+      "Attention-Induced Trading: Entering noisy symbols, lowers p.",
+      "Overconfidence: Exaggerated estimation of skill, increases f.",
+      "“One bad trade is a lesson; two identical bad trades are a habit.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Three biases, three cost channels",
+     "t": [
+      "Odean (1998), by examining 10,000 brokerage accounts, showed that investors strongly prefer to sell winners over losers, and this behavior is not justified by the subsequent performance of the portfolio. In another study (Odean, 1999), the average return of purchased securities was 3.3% lower than that of sold securities.",
+      "Barber et al. (2022), in Robinhood user data, found that the 20-day abnormal return of the most-bought stocks each day is on average -4.7%; direct evidence of a decrease in success rate in attention-induced trades.",
+      "Barber & Odean (2000), in 66,465 households, showed that the most active trading group earned an annual return of 11.4% versus 17.9% for the market; a 6.5 percentage point gap. The same researchers (2001) showed that men trade 45% more than women, and trading reduces their net returns by 2.65 percentage points annually.",
+      "MacLean, Thorp & Ziemba (2010) remind us that betting more than the Kelly criterion is never beneficial; risk increases and long-term growth drops, and because the calculation of logarithmic growth is very sensitive to the estimation error of the mean, the bet size should be chosen smaller."
+     ]
+    },
+    {
+     "h": "Analytical framework: Testing the additivity of bias effects",
+     "t": [
+      "Step 1: Estimate the base parameters (p, R, and f) from a trading journal without emotional interference, or from systematic execution.",
+      "Step 2: Apply each bias individually and measure the drop in growth g relative to the base case.",
+      "Step 3: Apply all biases simultaneously and calculate the combined g.",
+      "Step 4: Construct the interaction term: combined g minus the additive prediction (base g minus the sum of individual drops). A large negative term means the biases exacerbate each other and correcting one of them is worth more than its apparent share."
+     ]
+    },
+    {
+     "h": "Example on today's data: A hypothetical system in a volatile market",
+     "t": [
+      "Hypothetical base case: Win rate 0.5, profit-to-loss ratio 1.5, and capital fraction 0.08 (about half of Kelly). Expected value is 0.25, variance is 1.5625, approximate Kelly fraction is 0.16, and growth per trade is 0.015.",
+      "Disposition effect alone (hypothetical): R reaches 1.2 from 1.5; expected value becomes 0.1, variance 1.21, and growth 0.0041.",
+      "Attention-induced trading alone (hypothetical): p reaches 0.45 from 0.5; expected value becomes 0.125, variance 1.5469, and growth 0.0050. Overconfidence alone (hypothetical f of 0.24) with an untouched edge gives the same growth of 0.015 and is seemingly costless.",
+      "All three together: Expected value reaches -0.01 and variance reaches 1.1979, and with f equal to 0.24, growth per trade becomes -0.0369. The additive prediction, i.e., 0.015 minus the drops of 0.0109 and 0.01, was -0.0059; so the interaction term is -0.031; meaning the actual growth falls more than five times the absolute value of the additive prediction below it.",
+      "Model lesson: Overconfidence alone seems low-cost, but it is an amplification coefficient for other biases; when the edge has been destroyed by two other biases, the large position size multiplies the loss. On a day like Bitcoin's 6.63% one-day gain after a -45.8% annual drop, all three channels can be active simultaneously."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The parameters are hypothetical and the second-order approximation is not accurate for large fractions or fat-tailed distributions; the qualitative result (negative interaction) is more important than the exact number.",
+      "Estimating p and R from a small journal sample has a large error; the same sensitivity that MacLean et al. warn about regarding the mean estimation error.",
+      "The pre-commitment tool is effective: in the experiment by Fischbacher et al. (2017), automatic stop-loss and take-profit significantly reduced the disposition effect, but a simple reminder did not have this effect. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Extract the win rate, profit-to-loss ratio, and position size from the journal every month.",
+    "Measure the effect of each bias separately and then combined on geometric growth.",
+    "Keep the capital fraction below the estimated Kelly fraction.",
+    "Register exits before entry and as an automatic order.",
+    "On noisy news days, limit entry into high-attention symbols with a written rule."
+   ],
+   "mistakes": [
+    "Summing the cost of biases and ignoring the interaction term.",
+    "Considering overconfidence low-cost because it did not cause damage during a profitable period.",
+    "Evaluating performance with simple average return instead of geometric growth.",
+    "Relying on a mental reminder instead of an automatic exit commitment."
+   ],
+   "terms": [
+    [
+     "Disposition Effect",
+     "The tendency to sell profitable assets early and hold loss-making assets for a long time."
+    ],
+    [
+     "Kelly Criterion",
+     "The fraction of capital that maximizes long-term logarithmic growth; betting more than that reduces growth and increases risk."
+    ],
+    [
+     "Interaction Term",
+     "The part of the combined effect that is not explained by the sum of individual effects."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلکردنی کاریگەریی تێکەڵاوی لادانە هزرییەکان لەسەر ئەنجامی ڕاستەقینە",
+   "dek": "فێرکاریی پێوانەکردنی ئەوەی کە چۆن سێ لادانی باو، هەر کامیان یەکێک لە سێ پێوەرەکەی سیستەمی مامەڵەکردن (ڕێژەی بردنەوە، ڕێژەی قازانج بە زیان و قەبارەی پۆزیسیۆن) تێک دەدەن و بۆچی کاریگەریی هاوکاتی ئەوان لەسەر گەشەی ئەندازەیی سەرمایە زۆر گەورەترە لە کۆی کاریگەرییە جیاوازەکان؛ بە مۆدێلێکی سادەی ژمێریاری و داتای پڕ لە گۆڕانکاریی مانگی دیسەمبەری 2026.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: مانگێک بە گۆڕانکاریی خێرا و گۆڕانی بەپەلەی هەستەکان",
+     "t": [
+      "پێوەرەی VIX لە 20ی نۆڤەمبەر تا نزیکەی 36 بەرز بووەوە و لە 10ی دیسەمبەر لە دەوروبەری 26 داخرا؛ ژمارەیەک کە لە سەدەی 93.8ی ساڵی ڕابردوو بوو. نۆ ڕۆژ دواتر، لە 19ی دیسەمبەر، هەمان پێوەر لە 17.39 داخرا و S&P 500 لە پێنج دانیشتندا 3.33٪ گەشەی کرد.",
+      "داتای سایتەکەش هەمان گۆڕانکاری نیشان دەدات: VIX لە 21ی دیسەمبەر 17.0 بوو بە گۆڕانکاریی مانگانەی -52.63٪. بیتکۆین لە 22ی دیسەمبەر لە 48033.77 دۆلار داخرا؛ بە گەشەی 6.63٪ لە یەک ڕۆژدا بەڵام گۆڕانکاریی ساڵانەی -45.8٪، لە کاتێکدا S&P 500 لە ساڵێکدا 8.48٪ بەرز بووەتەوە.",
+      "ئەم جۆرە ماوانە، کە ترس و هیوا لە چەند ڕۆژێکدا جێگەی خۆیان دەگۆڕن، ژینگەیەکی نموونەیین بۆ چالاکبوونی هاوکاتی چەند لادانێک؛ پرسیاری ئەم وتارە ئەوەیە کە کاریگەریی هاوکاتی ئەوان چۆن مۆدێل دەکرێت."
+     ]
+    },
+    {
+     "h": "چەمک: هەر لادانێک پێوەرێک تێک دەدات",
+     "t": [
+      "ئەنجامی درێژخایەنی سیستەمێکی مامەڵەکردن بەندە بە گەشەی ئەندازەیی (Geometric Growth)ی سەرمایە، نەک بە تێکڕای سادە. بۆ مامەڵەیەک بە ڕێژەی بردنەوەی p، ڕێژەی قازانج بە زیانی R و بەشی سەرمایەی بەشدار f، نزیککراوەی پلەی دووەمی گەشەی هەر مامەڵەیەک بەم شێوەیەیە: g ≈ f×μ − f²×σ²/2، کە تێیدا μ = p×R − (1−p) هیوای بیرکاری و σ² = p×(1−p)×(R+1)² لادانی ئەنجامەکانە.",
+      "کاریگەریی ئارەزوومەندانە (Disposition Effect): فرۆشتنی زووی براوەکان و ڕاگرتنی دۆڕاوەکان، R بچووک دەکاتەوە.",
+      "مامەڵەی هاندراو بە سەرنج (Attention-Induced Trading): چوونە ناو سیمبۆلە پڕدەنگەکان، p دادەبەزێنێت.",
+      "متمانەبەخۆبوونی زیاد لە پێویست (Overconfidence): خەمڵاندنی زیادەڕۆیانە لە لێهاتوویی، f گەورە دەکات.",
+      "«یەک مامەڵەی خراپ وانەیە؛ دوو مامەڵەی خراپی وەک یەک، خوو.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: سێ لادان، سێ کەناڵی تێچوو",
+     "t": [
+      "ئۆدیان (Odean, 1998) بە لێکۆڵینەوە لە 10000 هەژماری برۆکەری نیشانی دا وەبەرهێنەران بە توندی پێیان باشە براوەکان بفرۆشن نەک دۆڕاوەکان، و ئەم ڕەفتارە بە ئەنجامی داهاتووی سەبەتەکە پاساو نادرێت. لە توێژینەوەیەکی تردا (Odean, 1999) تێکڕای قازانجی کاغەزە کڕدراوەکان 3.3٪ کەمتر بوو لە کاغەزە فرۆشراوەکان.",
+      "باربەر و هاوکاران (Barber et al., 2022) لە داتای بەکارهێنەرانی ڕابین‌هود بۆیان دەرکەوت تێکڕای قازانجی نائاسایی 20 ڕۆژەی پشکە زۆر کڕدراوەکانی هەر ڕۆژێک بە تێکڕا -4.7٪ە؛ بەڵگەیەکی ڕاستەوخۆ لەسەر دابەزینی ڕێژەی سەرکەوتن لە مامەڵە هاندراوەکان بە سەرنج.",
+      "باربەر و ئۆدیان (Barber & Odean, 2000) لە 66465 خێزاندا نیشانیان دا زۆرترین گروپی مامەڵەکەر تێکڕای قازانجی ساڵانەی 11.4٪یان بەدەستهێناوە بەرامبەر بە 17.9٪ی بازاڕ؛ جیاوازییەکی 6.5 یەکەی سەدی. هەمان توێژەران (2001) نیشانیان دا پیاوان 45٪ زیاتر لە ژنان مامەڵە دەکەن و مامەڵەکردن، قازانجی پوختی ئەوان ساڵانە 2.65 یەکەی سەدی کەم دەکاتەوە.",
+      "مەک‌لین، تۆrp و زیمبا (MacLean, Thorp & Ziemba, 2010) بیر دەخەنەوە کە بەستنی مەرج زیاتر لە پێوەری گشتی (Kelly) هەرگیز سوودبەخش نییە؛ مەترسی بەرز دەبێتەوە و گەشەی درێژخایەن دادەبەزێت، و چونکە ژماردنی گەشەی لۆگاریتمی زۆر هەستیارە بە هەڵەی خەمڵاندنی تێکڕا، قەبارەی مەرجەکە دەبێت بچووکتر هەڵبژێردرێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: تاقیکردنەوەی کۆکراوەیی کاریگەریی لادانەکان",
+     "t": [
+      "هەنگاوی یەکەم: پێوەرە بنەڕەتییەکان (p، R و f) لە ژۆرناڵی مامەڵەکان بەبێ دەستێوەردانی سۆزداری، یان لە جێبەجێکردنی ڕێسایی، بخەمڵێنن.",
+      "هەنگاوی دووەم: هەر لادانێک بە جیا جێبەجێ بکەن و دابەزینی گەشەی g بەراورد بە دۆخی بنەڕەتی بپێون.",
+      "هەنگاوی سێیەم: هەموو لادانەکان بە هاوکات جێبەجێ بکەن و gی تێکەڵاو بژمێرن.",
+      "هەنگاوی چوارەم: دەستەواژەی کارلێک (Interaction Term) دروست بکەن: gی تێکەڵاو کەمکردنەوەی پێشبینی کۆکراوە (gی بنەڕەتی کەمکردنەوەی کۆی دابەزینە جیاوازەکان). دەستەواژەی نەرێنیی گەورە واتە لادانەکان یەکتر بەهێز دەکەن و چاککردنی یەکێکیان بەهایەکی زیاتری لە بەشە ڕواڵەتییەکەی هەیە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: سیستەمی گریمانەیی لە بازاڕی پڕ گۆڕانکاریدا",
+     "t": [
+      "دۆخی بنەڕەتیی گریمانەیی: ڕێژەی بردنەوە 0.5، ڕێژەی قازانج بە زیان 1.5 و بەشی سەرمایە 0.08 (نزیکەی نیوەی گشتی). هیوای بیرکاری 0.25، لادانی ئەنجام 1.5625، بەشی گشتی نزیککراوەی 0.16 و گەشەی هەر مامەڵە 0.015ە.",
+      "کاریگەریی ئارەزوومەندانە بە تەنیا (گریمانەیی): R لە 1.5 دەگاتە 1.2؛ هیوای بیرکاری 0.1، لادانی ئەنجام 1.21 و گەشە دەبێتە 0.0041.",
+      "مامەڵەی هاندراو بە سەرنج بە تەنیا (گریمانەیی): p لە 0.5 دەگاتە 0.45؛ هیوای بیرکاری 0.125، لادانی ئەنجام 1.5469 و گەشە دەبێتە 0.0050. متمانەبەخۆبوونی زیاد لە پێویست (fی گریمانەیی 0.24) لەگەڵ لێواری دەستلێنەدراو هەمان گەشەی 0.015 دەدات و بە ڕواڵەت بێ تێچووە.",
+      "هەرسێکیان پێکەوە: هیوای بیرکاری دەگاتە -0.01 و لادانی ئەنجام دەگاتە 1.1979 و بە f یەکسان بە 0.24 گەشەی هەر مامەڵە دەبێتە -0.0369. پێشبینی کۆکراوە، واتە 0.015 کەمکردنەوەی دابەزینەکانی 0.0109 و 0.01، یەکسان بوو بە -0.0059؛ کەواتە دەستەواژەی کارلێک -0.031ە؛ واتە گەشەی ڕاستەقینە زیاتر لە پێنج هێندەی بەهای ڕەهای پێشبینی کۆکراوە، نزمتر لەوە دەوەستێت.",
+      "وانەی مۆدێلەکە: متمانەبەخۆبوونی زیاد لە پێویست بە تەنیا کەم تێچوو دەردەکەوێت، بەڵام هاوکێشەی بەهێزکردنی لادانەکانی ترە؛ کاتێک لێوارەکە بە دوو لادانەکەی تر لەناو چووبێت، قەبارەی گەورەی پۆزیسیۆن زیانەکە چەند هێندە دەکات. لە ڕۆژێکدا وەک گەشەی 6.63٪ی یەک ڕۆژەی بیتکۆین دوای دابەزینی ساڵانەی -45.8٪، هەرسێ کەناڵەکە دەتوانن بە هاوکات چالاک بن."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بن",
+     "t": [
+      "پێوەرەکانی نموونەکە گریمانەیین و نزیککراوەی پلەی دووەم بۆ بەشە گەورەکان یان دابەشکارییە کلک‌پانەکان ورد نییە؛ ئەنجامی چۆنایەتی (کارلێکی نەرێنی) گرنگترە لە ژمارەی ورد.",
+      "خەمڵاندنی p و R لە نموونەی بچووکی ژۆرناڵ هەڵەی زۆری هەیە؛ هەمان هەستیاریی کە مەک‌لین و هاوکاران سەبارەت بە هەڵەی خەمڵاندنی تێکڕا هۆشداری دەدەن.",
+      "ئامرازی بەڵێنی پێشوەختە کاریگەرە: لە تاقیکردنەوەی فیشباخەر و هاوکاران (Fischbacher et al., 2017) سنووری زیان و سنووری قازانجی خۆکار کاریگەریی ئارەزوومەندانەی بە شێوەیەکی بەرچاو کەم کردەوە، بەڵام بیرخەرەوەی سادە ئەم کاریگەرییەی نەبوو. ئەم بابەتە فێرکارییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێژەی بردنەوە، ڕێژەی قازانج بە زیان و قەبارەی پۆزیسیۆن هەر مانگێک لە ژۆرناڵ دەربهێنن.",
+    "کاریگەریی هەر لادانێک بە جیا و پاشان بە تێکەڵاوی لەسەر گەشەی ئەندازەیی بپێون.",
+    "بەشی سەرمایە لەژێر بەشی گشتیی خەمڵێنراو ڕاگرن.",
+    "دەرچوونەکان پێش چوونەژوورەوە و بە شێوەی فەرمانی خۆکار تۆمار بکەن.",
+    "لە ڕۆژە پڕدەنگەکانی هەواڵدا، چوونە ناو سیمبۆلە پڕسەرنجەکان بە ڕێسای نووسراو سنووردار بکەن."
+   ],
+   "mistakes": [
+    "کۆکردنەوەی تێچووی لادانەکان و پشتگوێخستنی دەستەواژەی کارلێک.",
+    "بە کەم تێچوو زانینی متمانەبەخۆبوونی زیاد لە پێویست چونکە لە خولی قازانجدا زیانی نەگەیاندووە.",
+    "هەڵسەنگاندنی ئەنجام بە تێکڕای سادەی قازانج لە جیاتی گەشەی ئەندازەیی.",
+    "پشت بەستن بە بیرخەرەوەی هزری لە جیاتی بەڵێنی خۆکاری دەرچوون."
+   ],
+   "terms": [
+    [
+     "Disposition Effect",
+     "ئارەزوو بۆ فرۆشتنی زووی داراییە قازانج‌بەخشەکان و ڕاگرتنی درێژخایەنی داراییە زیان‌بەخشەکان."
+    ],
+    [
+     "Kelly Criterion",
+     "بەشێک لە سەرمایە کە گەشەی لۆگاریتمیی درێژخایەن زۆر دەکات؛ مەرجی زیاتر لەوە گەشە کەم دەکات و مەترسی زیاد دەکات."
+    ],
+    [
+     "Interaction Term",
+     "بەشێک لە کاریگەریی تێکەڵاو کە بە کۆی کاریگەرییە جیاوازەکان ڕوون ناکرێتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2176,5 +2350,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:07:42+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:07:47+00:00"
+  }
  }
 }

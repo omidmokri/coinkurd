@@ -369,6 +369,174 @@
      "معاملهٔ حامل؛ استقراض در ارز کم‌بهره و سرمایه‌گذاری در ارز پربهره که در معرض خطر سقوط است."
     ]
    ]
+  },
+  "en": {
+   "title": "Analyzing the behavior of various strategies during historical systemic shocks",
+   "dek": "Understand why statistical arbitrage, carry trades, momentum, and trend following behave differently during systemic shocks; by classifying shocks based on mechanism, evidence from 2007 to 2020, and calculating this year's deleveraging.",
+   "sections": [
+    {
+     "h": "Context: Deleveraging following record margin debt and sharp market recovery",
+     "t": [
+      "US investors' margin debt reached a record 1.50 trillion USD this year and declined by 119.3 billion USD in two months; November alone wiped out 87.6 billion USD of it, which is the largest monthly dollar decline in FINRA records, exceeding the 118 billion USD decline in late 2008. The PHLX Semiconductor Sector index fell 17.1% during the same period.",
+      "However, the market picture in the recent week is the opposite: according to the site's data, the S&P 500 closed at 7349.16 on December 21 and had a one-week return of 5.22%, and the VIX index reached 17.0, which has changed by -52.63% compared to a month ago. The combination of \"forced deleveraging\" and \"sharp recovery after fear\" is exactly the situation that has differentiated strategy behavior in historical systemic shocks."
+     ]
+    },
+    {
+     "h": "Concept: Every systemic shock exerts a specific type of pressure",
+     "t": [
+      "A systemic shock is better classified by its mechanism, not by the depth of the index decline. The three main mechanisms are: deleveraging and market-maker capital withdrawal (funding liquidity shock), the \"panic and then recovery\" state where market direction suddenly reverses, and the long trend where prices move in one direction for several months.",
+      "Each strategy is more sensitive to one of these mechanisms: leveraged and crowded strategies like statistical arbitrage, carry trades, and relative value bond arbitrage suffer in liquidity shocks; cross-sectional momentum in sharp recoveries; and trend following usually profits in long trends.",
+      "“Fear pushes prices down, but what truly brings a market crashing is not the rise of sellers; it is the disappearance of buyers.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: From August 2007 to March 2020",
+     "t": [
+      "Khandani and Lo in the Journal of Financial Markets showed that market-neutral quantitative strategies suffered heavy losses in the week of August 6, 2007, while they were profitable before and after that; the main factor was market-level deleveraging and the sudden withdrawal of market-making capital from August 8, not a fundamental change in stocks.",
+      "Daniel and Moskowitz in the Journal of Financial Economics (2016) showed that momentum crashes have a predictable component: they occur in a state of panic, after a market decline and during high volatility, and coincide with market recovery. The dynamic version of momentum, adjusted based on mean-variance forecasting, nearly doubled the alpha and Sharpe ratio.",
+      "In contrast, Moskowitz, Ooi, and Pedersen (2012) found time-series momentum in 58 liquid futures instruments that performs best in extreme markets, and Hurst, Ooi, and Pedersen reported the profitability of trend following over 137 years. Brunnermeier, Nagel, and Pedersen also showed that carry trade returns have negative skewness because their sudden unwinding coincides with a decrease in risk appetite and funding liquidity.",
+      "In March 2020, funds active in Treasury bonds whose gross exposure had reached 2.4 trillion USD had an average return of -7% and reduced exposure by nearly 20%; the Federal Reserve lowered the rate to 0 to 0.25% on March 15 and announced the purchase of at least 500 billion USD in Treasury bonds."
+     ]
+    },
+    {
+     "h": "Analytical framework: Shock mechanism vs. strategy matrix",
+     "t": [
+      "For each strategy, identify which mechanism it is sensitive to: leverage and crowding (liquidity shock), sudden reversal (momentum crash), or lack of trend (trend-following loss in a directionless market).",
+      "Monitor leading indicators: changes in margin debt and crowded positions for liquidity shocks; market decline accompanied by high volatility for momentum crash risk.",
+      "Consider correlation: Hurst et al. showed that when the correlation between assets rises, there are fewer truly different trends to exploit, and strategy diversification decreases.",
+      "Perform stress testing with real historical scenarios, including extreme events such as the WTI oil trade to -40.32 USD in April 2020, which does not fit into any normal distribution."
+     ]
+    },
+    {
+     "h": "Example on today's data: The magnitude of deleveraging and its cost to strategies",
+     "t": [
+      "Step 1, intensity of deleveraging: 119.3 billion USD divided by the peak of 1.50 trillion USD equals 7.95%, which is consistent with the reported \"about 8%\". November's share of this total decline is 73.43%; meaning the pressure was concentrated in one month.",
+      "Step 2, two-week compound loss of quantitative strategies in July of this year: a 3.1% decline followed by 2.1% compounded equals -5.13%, not the simple sum of 5.2%.",
+      "Step 3, forced selling in the 2020 shock: a nearly 20% reduction in 2.4 trillion USD exposure created about 0.48 trillion USD of bond supply in a stressed market; the same \"disappearing buyer\" that moves prices beyond fundamentals.",
+      "Step 4, effect of leverage on capital: for a hypothetical fund with 3x leverage, a -7% asset return turns into a 21% loss of capital; with a hypothetical capital of 100,000 USD, this means a 21,000 USD loss.",
+      "Step 5, today's risk for momentum: the -52.63% change in VIX in one month coinciding with the 5.22% weekly growth of the S&P 500 is a sign of recovery after panic; Daniel and Moskowitz identified exactly this situation as the site of momentum crashes. VIX of 17.0 divided by the square root of 12 (about 3.4641) gives an implied monthly volatility of 4.91%."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Backtests that do not cover the 2007, 2008, and 2020 shocks underestimate the true risk of leveraged strategies. Also, the crowding of a strategy is not visible in public data and usually only becomes apparent during deleveraging.",
+      "Trend-following profit in shocks is not guaranteed: in sharp recoveries and directionless markets, this same strategy loses money, and high asset correlation reduces its diversification.",
+      "This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Document the sensitivity mechanism of each strategy (liquidity, reversal, lack of trend).",
+    "Monitor changes in margin debt and signs of crowding on a monthly basis.",
+    "Calculate multi-week losses as compounded, not simple sums.",
+    "Perform stress testing with real and extreme historical events.",
+    "Measure the effect of leverage on capital, not just on assets."
+   ],
+   "mistakes": [
+    "Assuming all quantitative strategies behave identically in a shock.",
+    "Relying on diversification in a period where correlations have risen sharply.",
+    "Ignoring the risk of momentum crash in a sharp recovery after panic.",
+    "Underestimating the risk of carry strategies due to low volatility in calm periods."
+   ],
+   "terms": [
+    [
+     "Momentum Crash",
+     "Severe and continuous loss of the momentum strategy that usually occurs in market recovery after panic."
+    ],
+    [
+     "Deleveraging",
+     "Deleveraging; simultaneous selling of assets to reduce debt, which moves prices independently of fundamentals."
+    ],
+    [
+     "Carry Trade",
+     "Carry trade; borrowing in a low-interest currency and investing in a high-interest currency, which is exposed to crash risk."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکردنەوەی ڕەفتاری ستراتیژییە جیاوازەکان لە شۆکە سیستەمییە مێژووییەکاندا",
+   "dek": "تێبگە کە بۆچی ئاربیتراژی ئاماری، مامەڵەی هەڵگرتن (Carry trade)، مۆمێنتەم و شوێنکەوتنی ڕەوت لە شۆکە سیستەمییەکاندا ڕەفتاری جیاوازیان هەیە؛ بە پۆلێنکردنی شۆک بەپێی میکانیزم، بەڵگەکانی ٢٠٠٧ تا ٢٠٢٠ و ژماردنی کەمکردنەوەی قەرز (Leverage) لەمساڵدا.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: کەمکردنەوەی قەرز دوای تۆمارکردنی قەرزی حاشیەیی و گەڕانەوەی توندی بازاڕ",
+     "t": [
+      "قەرزی حاشیەیی (Margin Debt) وەبەرهێنەرانی ئەمریکی ئەمساڵ گەیشتە ڕیکۆردی ١.٥٠ تریلیۆن دۆلار و لە ماوەی دوو مانگدا ١١٩.٣ ملیار دۆلار کەمی کرد؛ تەنها مانگی نۆڤەمبەر ٨٧.٦ ملیار دۆلاری لێ کەم بووەوە کە گەورەترین دابەزینی مانگانەی دۆلارییە لە تۆمارەکانی FINRA و لە دابەزینی ١١٨ ملیار دۆلاری کۆتایی ٢٠٠٨ تێپەڕی. پێنوێنی نیوەگەیەنەری PHLX لە هەمان ماوەدا ١٧.١٪ دابەزی.",
+      "بەڵام وێنەی بازاڕ لە هەفتەی ڕابردوودا پێچەوانەیە: بەپێی داتای ماڵپەڕەکە، S&P 500 لە ٢١ی دیسەمبەر لەسەر ٧٣٤٩.١٦ داخرا و قازانجی هەفتانەی ٥.٢٢٪ بوو، و پێنوێنی VIX گەیشتە ١٧.٠ کە بەراورد بە مانگێک پێشتر -٥٢.٦٣٪ گۆڕانکاری بەسەردا هاتووە. تێکەڵەی «کەمکردنەوەی ناچاریی قەرز» و «گەڕانەوەی توند دوای ترس» بە وردی ئەو دۆخەیە کە لە شۆکە سیستەمییە مێژووییەکاندا ڕەفتاری ستراتیژییەکانی لە یەکتر جیا کردووەتەوە."
+     ]
+    },
+    {
+     "h": "چەمک: هەر شۆکێکی سیستەمی جۆرە فشارێکی تایبەت دروست دەکات",
+     "t": [
+      "شۆکی سیستەمی باشتر وایە بە میکانیزمەکەی پۆلێن بکرێت، نەک بە قووڵیی دابەزینی پێنوێن. سێ میکانیزمی سەرەکی بریتین لە: کەمکردنەوەی قەرز و دەرچوونی سەرمایەی بازاڕساز (شۆکی نەختینەیی دابینکردنی دارایی)، دۆخی «تۆقین و پاشان گەڕانەوە» کە تێیدا ئاڕاستەی بازاڕ لەناکاو دەگۆڕێت، و ڕەوتی درێژخایەن کە نرخەکان چەند مانگێک بە یەک ئاڕاستەدا دەجوڵێن.",
+      "هەر ستراتیژییەک بەرامبەر بە یەکێک لەم میکانیزمانە هەستیارترە: ستراتیژییە قەرزدارەکان و قەرەباڵغەکان (Crowded) وەک ئاربیتراژی ئاماری، مامەڵەی هەڵگرتن (Carry) و ئاربیتراژی بەهای ڕێژەیی قەرزەکان لە شۆکی نەختینەییدا زیانیان پێ دەگات؛ مۆمێنتەمی کاتی لە گەڕانەوەی تونددا؛ و شوێنکەوتنی ڕەوت بەزۆری لە ڕەوتە درێژخایەنەکاندا قازانج دەکات.",
+      "«ترس نرخ دادەبەزێنێت، بەڵام ئەوەی بە ڕاستی بازاڕ دەڕووخێنێت ونبوونی کڕیارە، نەک زۆربوونی فرۆشیار.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: لە ئابی ٢٠٠٧ تا مارسی ٢٠٢٠",
+     "t": [
+      "Khandani و Lo لە Journal of Financial Markets نیشانیان دا ستراتیژییە چەندێتییەکانی بێلایەنی بازاڕ لە هەفتەی ٦ی ئابی ٢٠٠٧ زیانی قورسیان دا، لە کاتێکدا پێش و پاش ئەوە قازانج بەخش بوون؛ هۆکاری سەرەکی کەمکردنەوەی قەرز لە ئاستی بازاڕ و دەرچوونی لەناکاوی سەرمایەی بازاڕسازی لە ٨ی ئابەوە بوو، نەک گۆڕانکاری بنەڕەتی لە پشکەکاندا.",
+      "Daniel و Moskowitz لە Journal of Financial Economics (٢٠١٦) نیشانیان دا کە داڕمانی مۆمێنتەم بەشێکی پێشبینیکراویان هەیە: لە دۆخی تۆقیندا، دوای دابەزینی بازاڕ و لە کاتی هەڵبەز و دابەزی بەرز ڕوودەدەن و هاوکاتن لەگەڵ گەڕانەوەی بازاڕدا. وەشانی دینامیکی مۆمێنتەم کە بەپێی پێشبینی تێکڕا و گۆڕاوەکان ڕێک دەخرێت، ئەلفا و ڕێژەی شارپی نزیکەی دوو هێندە کرد.",
+      "لە بەرامبەردا، Moskowitz، Ooi و Pedersen (٢٠١٢) مۆمێنتەمی زنجیرەی کاتییان لە ٥٨ ئامێری داهاتووی نەختینەدا دۆزییەوە کە لە بازاڕە سنوورییەکاندا باشترین ئەنجامی هەیە، و Hurst، Ooi و Pedersen قازانج بەخشیی شوێنکەوتنی ڕەوتیان لە ١٣٧ ساڵدا ڕاگەیاند. Brunnermeier، Nagel و Pedersen هەروەها نیشانیان دا قازانجی مامەڵەی هەڵگرتن چەماوەیی نەرێنی هەیە، چونکە کردنەوەی لەناکاوی ئەوان هاوکاتە لەگەڵ کەمبوونەوەی ئارەزووی مەترسی و نەختینەیی دابینکردنی دارایی.",
+      "لە مارسی ٢٠٢٠، سندوقە چالاکەکان لە قەرزە خەزێنەییەکاندا کە ڕووبەڕووبوونەوەی گشتییان گەیشتبووە ٢.٤ تریلیۆن دۆلار، بە تێکڕا قازانجی -٧٪ یان هەبوو و ڕووبەڕووبوونەوەکەیان نزیکەی ٢٠٪ کەم کردەوە؛ فیدراڵ ڕیزێرف لە ١٥ی مارس ڕێژەکەی بۆ ٠ تا یەک لەسەر چواری سەد کەم کردەوە و کڕینی بەلایەنی کەمەوە ٥٠٠ ملیار دۆلار قەرزی خەزێنەیی ڕاگەیاند."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: ماتریکسی میکانیزمی شۆک بەرامبەر بە ستراتیژی",
+     "t": [
+      "بۆ هەر ستراتیژییەک دیاری بکە کە هەستیارە بە کام میکانیزم: قەرز و قەرەباڵغی (شۆکی نەختینەیی)، گۆڕانی لەناکاوی ئاڕاستە (داڕمانی مۆمێنتەم)، یان نەبوونی ڕەوت (زیانی شوێنکەوتنی ڕەوت لە بازاڕی بێ ئاڕاستەدا).",
+      "پێنوێنە پێشەنگەکان چاودێری بکە: گۆڕانی قەرزی حاشیەیی و پێگە قەرەباڵغەکان بۆ شۆکی نەختینەیی؛ دابەزینی بازاڕ لەگەڵ هەڵبەز و دابەزی بەرز بۆ مەترسی داڕمانی مۆمێنتەم.",
+      "پەیوەندییەکان لەبەرچاو بگرە: Hurst و هاوکارانی نیشانیان دا کاتێک پەیوەندی نێوان سەروەتەکان بەرز دەبێتەوە، ڕەوتی بەڕاستی جیاواز بۆ بەکارهێنان کەمتر دەبێت و هەمەجۆرکردنی ستراتیژی کەم دەبێتەوە.",
+      "تاقیکردنەوەی پەستان بە سیناریۆ مێژووییە ڕاستەقینەکان ئەنجام بدە، لەوانە ڕووداوە سنوورییەکان وەک مامەڵەی نەوتی WTI تا -٤٠.٣٢ دۆلار لە نیسانی ٢٠٢٠ کە لە هیچ دابەشبوونێکی ئاساییدا جێگەی نابێتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: قەبارەی کەمکردنەوەی قەرز و تێچووەکەی بۆ ستراتیژییەکان",
+     "t": [
+      "هەنگاوی ١، توندی کەمکردنەوەی قەرز: ١١٩.٣ ملیار دۆلار دابەش کراوە بەسەر لوتکەی ١.٥٠ تریلیۆن دۆلار، دەکاتە ٧.٩٥٪ کە لەگەڵ ڕاپۆرتی «نزیکەی ٨٪» هاوتایە. پشکی نۆڤەمبەر لە کۆی ئەم کەمبوونەوەیە ٧٣.٤٣٪ یە؛ واتە فشارەکە لە مانگێکدا چڕ بووەتەوە.",
+      "هەنگاوی ٢، زیانی تێکەڵەی دوو هەفتەیی ستراتیژییە چەندێتییەکان لە مانگی پووشپەڕی ئەمساڵ: دابەزینی ٣.١٪ و پاشان ٢.١٪ بەشێوەی تێکەڵ یەکسانە بە -٥.١٣٪، نەک کۆکردنەوەی سادەی ٥.٢٪.",
+      "هەنگاوی ٣، فرۆشتنی ناچاری لە شۆکی ٢٠٢٠: کەمکردنەوەی نزیکەی ٢٠٪ ی ڕووبەڕووبوونەوەی ٢.٤ تریلیۆن دۆلاری، نزیکەی ٠.٤٨ تریلیۆن دۆلار خستنەڕووی قەرزی لە بازاڕێکی پڕ پەستاندا دروست کرد؛ هەمان «ونبوونی کڕیار» کە نرخ زیاتر لە بنەماکان دەجوڵێنێت.",
+      "هەنگاوی ٤، کاریگەری قەرز لەسەر سەرمایە: بۆ سندوقێکی خەیاڵی بە قەرزی ٣ هێندە، قازانجی -٧٪ ی سەروەت دەبێتە زیانی ٢١٪ ی سەرمایە؛ بە سەرمایەی خەیاڵی ١٠٠,٠٠٠ دۆلار، واتە ٢١,٠٠٠ دۆلار زیان.",
+      "هەنگاوی ٥، مەترسی ئەمڕۆ بۆ مۆمێنتەم: گۆڕانی -٥٢.٦٣٪ ی VIX لە مانگێکدا هاوکات لەگەڵ گەشەی ٥.٢٢٪ ی هەفتانەی S&P 500، نیشانەی گەڕانەوەیە دوای تۆقین؛ Daniel و Moskowitz بە وردی ئەم دۆخەیان وەک شوێنی ڕوودانی داڕمانی مۆمێنتەم ناساندووە. VIX یەکسانە بە ١٧.٠ دابەش کراوە بەسەر ڕەگی دووەمی ١٢ (نزیکەی ٣.٤٦٤١)، هەڵبەز و دابەزی مانگانەی پێشبینیکراوی ٤.٩١٪ دەدات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "بەک-تێستەکان (Backtests) کە شۆکەکانی ٢٠٠٧، ٢٠٠٨ و ٢٠٢٠ ناگرنەوە، مەترسی ڕاستەقینەی ستراتیژییە قەرزدارەکان کەمتر لەوەی هەیە دەخەمڵێنن. هەروەها قەرەباڵغی ستراتیژییەک لە داتا گشتییەکاندا نابینرێت و بەزۆری تەنها لە کاتی کەمکردنەوەی قەرزدا ئاشکرا دەبێت.",
+      "قازانجی شوێنکەوتنی ڕەوت لە شۆکەکاندا مسۆگەر نییە: لە گەڕانەوە توندەکان و بازاڕە بێ ئاڕاستەکاندا، هەمان ستراتیژی زیان دەکات و پەیوەندی بەرزی سەروەتەکان هەمەجۆرییەکەی کەم دەکاتەوە.",
+      "ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "میکانیزمی هەستیاری هەر ستراتیژییەک (نەختینەیی، گۆڕانی ئاڕاستە، نەبوونی ڕەوت) بنووسە.",
+    "گۆڕانی قەرزی حاشیەیی و نیشانەکانی قەرەباڵغی بەشێوەی مانگانە چاودێری بکە.",
+    "زیانە چەند هەفتەییەکان بە تێکەڵ بژمێرە، نەک کۆکردنەوەی سادە.",
+    "تاقیکردنەوەی پەستان بە ڕووداوە مێژووییە ڕاستەقینە و سنوورییەکان ئەنجام بدە.",
+    "کاریگەری قەرز لەسەر سەرمایە بپێوە، نەک تەنها لەسەر سەروەت."
+   ],
+   "mistakes": [
+    "گریمانەی ئەوەی کە هەموو ستراتیژییە چەندێتییەکان لە شۆکێکدا ڕەفتارێکی یەکسانیان هەیە.",
+    "پشت بەستن بە هەمەجۆرکردن لەو ماوەیەی کە پەیوەندییەکان بە توندی بەرز بوونەتەوە.",
+    "پشتگوێخستنی مەترسی داڕمانی مۆمێنتەم لە گەڕانەوەی توند دوای تۆقین.",
+    "کەمتر خەمڵاندنی مەترسی ستراتیژییە هەڵگرەکان بەهۆی هەڵبەز و دابەزی نزم لە ماوە ئارامەکاندا."
+   ],
+   "terms": [
+    [
+     "Momentum Crash",
+     "زیانی قورس و بەردەوامی ستراتیژی مۆمێنتەم کە بەزۆری لە گەڕانەوەی بازاڕ دوای تۆقین ڕوودەدات."
+    ],
+    [
+     "Deleveraging",
+     "کەمکردنەوەی قەرز؛ فرۆشتنی هاوکاتی سەروەتەکان بۆ کەمکردنەوەی قەرز کە نرخەکان سەربەخۆ لە بنەماکان دەجوڵێنێت."
+    ],
+    [
+     "Carry Trade",
+     "مامەڵەی هەڵگرتن؛ قەرزکردن بە دراوی سوود نزم و وەبەرهێنان لە دراوی سوود بەرز کە لە بەرامبەر مەترسی داڕماندایە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1592,5 +1760,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:04:34+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:04:40+00:00"
+  }
  }
 }

@@ -445,6 +445,174 @@
      "شتاب گرفتن حرکت قیمت وقتی حد ضررهای خوشه‌ای پشت سر هم فعال می‌شوند."
     ]
    ]
+  },
+  "en": {
+   "title": "ATR and Stop-Loss Distance in Currency Pairs: Calibrating Stop-Loss with Realized Volatility",
+   "dek": "A guide to quantifying stop-loss distance using ATR and realized volatility: Learn how to calculate stop-loss distance and position size step-by-step for EUR, GBP, and JPY using the range of central bank decision days in December 2026.",
+   "sections": [
+    {
+     "h": "Context: The week of three central banks and three different ranges",
+     "t": [
+      "On December 17, 2026, the European Central Bank raised rates by 25 bp. EUR/USD was around 1.0709 before the decision, rose to 1.0723 afterward, fell to 1.0684 after the press conference, and returned near 1.0706: a rise, a drop, and a return within a few hours.",
+      "A day later, the Bank of England held rates at 4.00% with a 5-to-4 vote, while the market had priced in an 80% probability of a hike. GBP/USD fell from around 1.2800 to near 1.2714 and closed the day up about 0.30%. On the same day, the Bank of Japan raised rates to 1.50%, and USD/JPY moved from around 160.916 to about 161.40.",
+      "According to site data, on December 22, EUR/USD was 1.069, GBP/USD was 1.2786, and USD/JPY was 161.684. A fixed-pip stop-loss for all three currency pairs does not have the same meaning in such a week."
+     ]
+    },
+    {
+     "h": "Concept: Average True Range and Realized Volatility",
+     "t": [
+      "The True Range is the greatest of three distances: current high minus current low, absolute value of current high minus previous close, and absolute value of current low minus previous close. Its smoothed average, the ATR, was introduced by Welles Wilder for commodities, who suggested a 14-period smoothing. ATR only indicates the magnitude of volatility, not the direction of the trend.",
+      "Realized Volatility measures the same concept using high-frequency returns. The logic of calibrating a stop-loss with volatility is simple: the stop-loss distance must be a multiple of normal market noise so that random fluctuations do not close the trade, and the position size must be adjusted so that with this variable distance, the dollar risk remains constant.",
+      "“A stop loss without position sizing is half a sentence; where you exit matters, but how many units you hold there decides how much it hurts.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Volatility persistence, stop-loss value, and order clustering",
+     "t": [
+      "Andersen, Bollerslev, Diebold, and Labys showed with high-frequency Mark and Yen data against the USD that realized volatility and correlation have prominent, persistent, and long-memory dynamics. Persistence means yesterday's volatility is a reliable estimate for tomorrow's volatility; this is the empirical basis for using ATR in determining stop-loss distance.",
+      "Kaminski and Lo showed that if price is a random walk, a stop-loss rule always reduces expected return; however, in more realistic processes like momentum or regime switching, a stop-loss can generate positive returns. In their test on stock futures, some rules increased returns by 1.5% and reduced volatility by 5%.",
+      "Osler, using data from 9,667 conditional orders from a major bank, showed that the largest cluster of orders is at levels ending in 00, and sell stop-losses accumulate just below 00 and 50; when the rate reaches these levels, trends become unusually fast, and stop-losses are sometimes triggered in waves, creating a price cascade.",
+      "Moreira and Muir showed that portfolios that take less risk in high volatility have a higher Sharpe ratio because the change in volatility is not compensated by a proportional change in expected return; this is the same logic behind reducing position size as ATR increases."
+     ]
+    },
+    {
+     "h": "Analytical framework: Four steps of calibration",
+     "t": [
+      "Calculate the ATR for each currency pair separately and in the same trading timeframe, and express it as a percentage of the price so that the currency pairs become comparable.",
+      "Set the stop-loss distance as a multiple of the ATR (e.g., 1.5 times) and keep that multiple constant across all currency pairs.",
+      "Obtain the position size by dividing the fixed dollar risk by the stop-loss distance multiplied by the value of each pip.",
+      "Shift the final stop-loss level away from the round 00 and 50 levels, because the order cluster there creates slippage and price cascades."
+     ]
+    },
+    {
+     "h": "Example using today's data: Decision day range and position size",
+     "t": [
+      "Step 1, EUR/USD true range on decision day: With a high of 1.0723, a low of 1.0684, and a pre-decision rate of 1.0709 instead of the previous close, the three distances are 0.0039, 0.0014, and 0.0025; thus, the true range is 0.0039, or 39 pips, equal to 0.36% of the price.",
+      "Step 2, GBP/USD on Bank of England decision day: The drop from 1.2800 to 1.2714 is equal to 0.0086 or 86 pips and 0.67% of the price. USD/JPY moved 0.484 yen on the Bank of Japan decision day, meaning 48.4 pips and 0.30%. Thus, the relative range of the Pound in the decision week was almost twice that of the Euro.",
+      "Step 3, stop-loss distance: Assuming for simplification that the ATR is equal to these ranges and using a hypothetical multiplier of 1.5, the EUR/USD stop-loss becomes 58.5 pips and the GBP/USD stop-loss becomes 129 pips.",
+      "Step 4, position size: With a hypothetical $10,000 account and a hypothetical 1% risk, the risk per trade is $100. The value of each pip for a standard 100,000-unit lot is $10; thus, the EUR/USD position size becomes 0.17 lots and the GBP/USD position size becomes 0.08 lots. With a hypothetical fixed 20-pip stop-loss, you would buy 0.5 lots for the same risk, but it would be a distance smaller than the 39-pip range of a normal day.",
+      "Step 5, round level: For a hypothetical EUR/USD long position from 1.0706, the 58.5-pip stop-loss is placed at 1.06475, just below the 1.0650 level. According to Osler's finding, this is the same area as the sell stop-loss cluster; consciously shifting the level is part of the calibration."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "An event day range is not the ATR; the ATR is a 14-period average, and a central bank decision day is usually higher than the average. Conversely, the one-month implied volatility of USD/JPY is near its historical low, so past ATR may underestimate the risk of a jump caused by intervention.",
+      "In a price cascade caused by clustered stop-losses, the order is not executed at the set level, and slippage makes the actual loss greater than the planned risk. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the ATR for each currency pair separately and as a percentage of the price.",
+    "Pre-determine the ATR multiplier and keep it constant across all currency pairs.",
+    "Keep the dollar risk of each trade constant and make the position size variable.",
+    "Compare the stop-loss level with round 00 and 50 levels.",
+    "Mark central bank decision days on the calendar."
+   ],
+   "mistakes": [
+    "Using a fixed-pip stop-loss for all currency pairs.",
+    "Tightening the stop-loss without proportionally reducing or increasing the position size.",
+    "Placing the stop-loss right below a round level, where orders cluster.",
+    "Full reliance on past ATR when implied volatility is low and intervention risk is high."
+   ],
+   "terms": [
+    [
+     "Average True Range (ATR)",
+     "The smoothed average of the true range that measures the magnitude of volatility without indicating the direction of the trend."
+    ],
+    [
+     "Realized Volatility",
+     "Volatility calculated from actual high-frequency returns that has persistent and long-memory dynamics."
+    ],
+    [
+     "Stop-Loss Cascade",
+     "The acceleration of price movement when clustered stop-losses are triggered in succession."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ATR و مەودای ستۆپی زیان لە جووتە دراڤەکاندا: کالیبرەکردنی ستۆپی زیان بە بەکارهێنانی گۆڕانکاریی بەدیهاتوو",
+   "dek": "فێرکاریی پێوانەکردنی مەودای ستۆپی زیان بە ATR و گۆڕانکاریی بەدیهاتوو: فێربن چۆن بە بەکارهێنانی مەودای ڕۆژانی بڕیاردانی بانکە ناوەندییەکان لە کانوونی یەکەمی 2026، مەودای ستۆپی زیان و قەبارەی پۆزیشن لە یۆرۆ، پاوەند و یەن بە شێوەی هەنگاو بە هەنگاو حیساب بکەن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەتەکە: هەفتەی سێ بانکی ناوەندی و سێ مەودای جیاواز",
+     "t": [
+      "لە 17ی کانوونی یەکەمی 2026 بانکی ناوەندیی ئەوروپا ڕێژەی سوودی 25 خاڵی بنەڕەتی بەرزکردەوە. یۆرۆ/دۆلار پێش بڕیارەکە نزیکەی 1.0709 بوو، دوای ئەوە بۆ 1.0723 بەرزبووەوە، پاش کۆنفرانسی ڕۆژنامەوانی بۆ 1.0684 دابەزی و دیسان نزیکەی 1.0706 جێگیر بوو: بەرزبوونەوە، دابەزین و گەڕانەوە لە ماوەی چەند کاتژمێرێکدا.",
+      "ڕۆژێک دواتر بانکی ئینگلتەرا بە دەنگی 5 بەرامبەر 4 ڕێژەی سوودی لە 4.00٪ هێشتەوە، لە کاتێکدا بازاڕ ئەگەری 80٪ی بۆ بەرزکردنەوەی نرخەکە دانابوو. پاوەند/دۆلار لە نزیکەی 1.2800 بۆ نزیکەی 1.2714 دابەزی و ڕۆژەکەی بە نزیکەی 0.30٪ بە ئەرێنی داخست. لە هەمان ڕۆژدا بانکی ژاپۆن ڕێژەی سوودی گەیاندە 1.50٪ و دۆلار/یەن لە نزیکەی 160.916 بۆ نزیکەی 161.40 ڕۆیشت.",
+      "بەپێی داتاکانی ماڵپەڕەکە، لە 22ی کانوونی یەکەمدا یۆرۆ/دۆلار 1.069، پاوەند/دۆلار 1.2786 و دۆلار/یەن 161.684 بوو. ستۆپی زیانێکی جێگیر بە چەند پیپێک بۆ هەر سێ جووتە دراڤەکە لە هەفتەیەکی وادا هەمان واتای نییە."
+     ]
+    },
+    {
+     "h": "چەمک: مەودای ڕاستەقینەی تێکڕا و گۆڕانکاریی بەدیهاتوو",
+     "t": [
+      "مەودای ڕاستەقینە (True Range) گەورەترین بەهای سێ مەوداکەیە: بەرزترین نرخ کەمکردنی نزمترین نرخی خولی ئێستا، بەهای ڕەهای بەرزترین نرخ کەمکردنی نرخی داخستنی پێشوو، و بەهای ڕەهای نزمترین نرخ کەمکردنی نرخی داخستنی پێشوو. تێکڕای نەرمکراوی ئەو، واتە ATR، لەلایەن Welles Wilder بۆ کاڵاکان ناسێندرا و پێشنیاری نەرمکردنی 14 خولی کرد. ATR تەنها قەبارەی گۆڕانکاری نیشان دەدات، نەک ئاراستەی ڕەوتەکە.",
+      "گۆڕانکاریی بەدیهاتوو (Realized Volatility) هەمان چەمک بە بەکارهێنانی گەڕانەوەکانی فرە-خوول (high-frequency returns) دەپێوێت. لۆژیکی کالیبرەکردنی ستۆپی زیان بە گۆڕانکاری سادەیە: مەودای ستۆپی زیان دەبێت چەند هێندەی ژاوەژاوی ئاسایی بازاڕ بێت بۆ ئەوەی گۆڕانکارییە هەڕەمەکییەکان مامەڵەکە دانەخەن، و قەبارەی پۆزیشن دەبێت بە جۆرێک ڕێکبخرێت کە لەگەڵ ئەم مەودایە گۆڕاوەدا، مەترسیی دۆلاری جێگیر بمێنێتەوە.",
+      "«ستۆپ لۆس بەبێ قەبارەی پۆزیشن نیوەی ڕستەیە؛ ئەوەی لە کوێ دەردەچیت گرنگە، بەڵام ئەوەی بە چەند یەکە لەوێ وەستاویت، ئەندازەی ئازارەکە دیاری دەکات.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: سەقامگیریی گۆڕانکاری، بەهای ستۆپی زیان و کۆبوونەوەی فەرمانەکان",
+     "t": [
+      "Andersen، Bollerslev، Diebold و Labys بە بەکارهێنانی داتای فرە-خوولی مارک و یەن بەرامبەر دۆلار نیشانیاندا کە گۆڕانکاری و پەیوەندیی بەدیهاتوو خاوەن دینامیکی دیار، سەقامگیر و خاوەن بیرەوەریی درێژخایەنن. سەقامگیری واتە گۆڕانکاریی دوێنێ خەمڵاندنێکی متمانەپێکراوە بۆ گۆڕانکاریی سبەی؛ ئەمە بنەمای ئەزموونیی بەکارهێنانی ATRە لە دیاریکردنی مەودای ستۆپی زیاندا.",
+      "Kaminski و Lo نیشانیاندا ئەگەر نرخ هەنگاوی هەڕەمەکی بێت، یاسای ستۆپی زیان هەمیشە گەڕانەوەی چاوەڕوانکراو کەمدەکاتەوە؛ بەڵام لە پرۆسە واقیعیترەکاندا وەک مۆمێنتۆم یان گۆڕانی ڕژێم، ستۆپی زیان دەتوانێت قازانجی ئەرێنی دروست بکات. لە تاقیکردنەوەکانیاندا لەسەر داهاتووی پشکەکان، هەندێک یاسا گەڕانەوەیان بە ڕێژەی 1.5٪ زیاد کرد و گۆڕانکارییان بە ڕێژەی 5٪ کەمکردەوە.",
+      "Osler بە بەکارهێنانی داتای 9667 فەرمانی مەرجدار لە بانکێکی گەورە نیشانیدا کە گەورەترین کۆمەڵەی فەرمانەکان لەسەر ئاستەکانی کۆتاییهاتوو بە 00ن و ستۆپی زیانەکانی فرۆشتن ڕاستەوخۆ لە ژێر 00 و 50 کۆدەبنەوە؛ کاتێک نرخ دەگاتە ئەم ئاستە، ڕەوتەکان بە شێوەیەکی نائاسایی خێرا دەبن و ستۆپی زیانەکان هەندێک جار بە شێوەی شەپۆل چالاک دەبن و داڕمانی نرخ دروست دەکەن.",
+      "Moreira و Muir نیشانیاندا ئەو پۆرتفۆلیۆیانەی لە گۆڕانکاریی بەرزدا مەترسیی کەمتر وەردەگرن، ڕێژەی شارپی بەرزتریان هەیە، چونکە گۆڕانی گۆڕانکاری بە گۆڕانی گونجاوی گەڕانەوەی چاوەڕوانکراو قەرەبوو ناکرێتەوە؛ هەمان ئەو لۆژیکەی لە پشت بچووککردنەوەی قەبارەی پۆزیشنە لەگەڵ گەورەبوونی ATRدا هەیە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار هەنگاوی کالیبراسیۆن",
+     "t": [
+      "ATR بۆ هەر جووتە دراڤێک بە جیا و لە هەمان کاتی مامەڵەکردن حیساب بکەن و بە ڕێژەی نرخیش دەریببڕن بۆ ئەوەی جووتە دراڤەکان بەراورد بکرێن.",
+      "مەودای ستۆپی زیان بە ئەنجامی لێکدانی ATR دابنێن (بۆ نموونە یەک و نیو هێندە) و هەمان ئەنجام لە هەموو جووتە دراڤەکاندا بە جێگیری بهێڵنەوە.",
+      "قەبارەی پۆزیشن لە دابەشکردنی مەترسیی دۆلاریی جێگیر بەسەر مەودای ستۆپی زیان لێکدانی بەهای هەر پیپێک بەدەست بهێنن.",
+      "ئاستی کۆتایی ستۆپی زیان لەسەر ئاستە بازنەییەکانی 00 و 50 بگۆڕن، چونکە کۆبوونەوەی فەرمانەکان لەوێدا خلیسکانی نرخ و داڕمانی نرخ دروست دەکات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: مەودای ڕۆژانی بڕیاردان و قەبارەی پۆزیشن",
+     "t": [
+      "هەنگاوی 1، مەودای ڕاستەقینەی یۆرۆ/دۆلار لە ڕۆژی بڕیارداندا: بە بەرزترین نرخی 1.0723، نزمترین نرخی 1.0684 و نرخی پێش بڕیار 1.0709 لە جیاتی نرخی داخستنی پێشوو، سێ مەوداکە بریتین لە 0.0039، 0.0014 و 0.0025؛ کەواتە مەودای ڕاستەقینە 0.0039ە، واتە 39 پیپ، و یەکسانە بە 0.36٪ی نرخەکە.",
+      "هەنگاوی 2، پاوەند/دۆلار لە ڕۆژی بڕیاردانی بانکی ئینگلتەرا: دابەزین لە 1.2800 بۆ 1.2714 یەکسانە بە 0.0086 یان 86 پیپ و 0.67٪ی نرخەکە. دۆلار/یەن لە ڕۆژی بڕیاردانی بانکی ژاپۆن 0.484 یەن گۆڕا، واتە 48.4 پیپ و 0.30٪. کەواتە مەودای ڕێژەیی پاوەند لە هەفتەی بڕیارەکاندا نزیکەی دوو هێندەی یۆرۆ بوو.",
+      "هەنگاوی 3، مەودای ستۆپی زیان: بە گریمانەی سادەکردنەوەی ئەوەی ATR یەکسان بێت بە هەمان ئەم مەودایانە و ئەنجامی گریمانەیی 1.5، ستۆپی زیانی یۆرۆ/دۆلار دەبێتە 58.5 پیپ و پاوەند/دۆلار دەبێتە 129 پیپ.",
+      "هەنگاوی 4، قەبارەی پۆزیشن: بە حیسابێکی گریمانەیی 10000 دۆلاری و مەترسیی گریمانەیی 1٪، مەترسیی هەر مامەڵەیەک 100 دۆلارە. بەهای هەر پیپێک بۆ لاتێکی ستانداردی 100000 یەکەیی 10 دۆلارە؛ کەواتە قەبارەی پۆزیشنی یۆرۆ/دۆلار دەبێتە 0.17 لات و پاوەند/دۆلار دەبێتە 0.08 لات. بە ستۆپی زیانی جێگیری گریمانەیی 20 پیپ، هەمان مەترسیی 0.5 لات دەکڕیت، بەڵام مەودایەکی کەمتر لە مەودای 39 پیپیی ڕۆژێکی ئاسایی بوو.",
+      "هەنگاوی 5، ئاستی بازنەیی: بۆ پۆزیشنی کڕینی گریمانەیی یۆرۆ/دۆلار لە 1.0706، ستۆپی زیانی 58.5 پیپی لە 1.06475 دادەنرێت، ڕاستەوخۆ لە ژێر ئاستی 1.0650. بەپێی دۆزینەوەکەی Osler ئەمە هەمان ناوچەی کۆبوونەوەی ستۆپی زیانەکانی فرۆشتنە؛ گۆڕینی ئاستەکە بە ئاگاییەوە، بەشێکە لە کالیبراسیۆن."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "مەودای ڕۆژێکی ڕووداو، ATR نییە؛ ATR تێکڕای 14 خولە و ڕۆژی بڕیاردانی بانکی ناوەندی بەزۆری بەرزترە لە تێکڕاکە. لە بەرامبەردا، گۆڕانکاریی چاوەڕوانکراوی یەک مانگەی دۆلار/یەن نزیکە لە نزمترین ئاستی مێژوویی خۆی، بۆیە ATRی ڕابردوو لەوانەیە مەترسیی بازدان بەهۆی دەستێوەردان کەمتر خەمڵاندبێت.",
+      "لە داڕمانی نرخدا کە بەهۆی ستۆپی زیانە کۆبووەکانەوە دروست دەبێت، فەرمانەکە لە ئاستی دیاریکراودا جێبەجێ نابێت و خلیسکانی نرخ، زیانی ڕاستەقینە لە مەترسیی پلاندانراو زیاتر دەکات. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ATR بۆ هەر جووتە دراڤێک بە جیا و بە ڕێژەی نرخ حیساب بکەن.",
+    "ئەنجامی ATR لە پێشەوە دیاری بکەن و لە هەموو جووتە دراڤەکاندا بە جێگیری بهێڵنەوە.",
+    "مەترسیی دۆلاریی هەر مامەڵەیەک بە جێگیری بهێڵنەوە و قەبارەی پۆزیشن بە گۆڕاو دابنێن.",
+    "ئاستی ستۆپی زیان لەگەڵ ئاستە بازنەییەکانی 00 و 50 بەراورد بکەن.",
+    "ڕۆژانی بڕیاردانی بانکی ناوەندی لە ڕۆژژمێردا نیشان بکەن."
+   ],
+   "mistakes": [
+    "بەکارهێنانی ستۆپی زیانی جێگیری پیپی بۆ هەموو جووتە دراڤەکان.",
+    "تەنگکردنەوەی ستۆپی زیان بەبێ بچووککردنەوە یان گەورەکردنی گونجاوی پۆزیشن.",
+    "دانانی ستۆپی زیان ڕاستەوخۆ لە ژێر ئاستی بازنەییدا، لەو شوێنەی فەرمانەکان کۆدەبنەوە.",
+    "متمانەی تەواو بە ATRی ڕابردوو کاتێک گۆڕانکاریی چاوەڕوانکراو نزم و مەترسیی دەستێوەردان بەرزە."
+   ],
+   "terms": [
+    [
+     "Average True Range (ATR)",
+     "تێکڕای نەرمکراوی مەودای ڕاستەقینە کە قەبارەی گۆڕانکاری بەبێ نیشاندانی ئاراستەی ڕەوتەکە دەپێوێت."
+    ],
+    [
+     "Realized Volatility",
+     "گۆڕانکارییەک کە لە گەڕانەوەکانی فرە-خوولی ڕاستەقینە حیساب دەکرێت و خاوەن دینامیکی سەقامگیر و بیرەوەریی درێژخایەنە."
+    ],
+    [
+     "Stop-Loss Cascade",
+     "خێرا بوونی جووڵەی نرخ کاتێک ستۆپی زیانە کۆبووەکان یەک لە دوای یەک چالاک دەبن."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2192,5 +2360,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:50+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:56+00:00"
+  }
  }
 }

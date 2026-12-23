@@ -407,6 +407,170 @@
      "بازده مازاد سهام آمریکا در انتظار تصمیم‌های پولی، پیش از اعلام نشست FOMC."
     ]
    ]
+  },
+  "en": {
+   "title": "Modeling event risk around central bank meetings",
+   "dek": "A theoretical and practical guide for modeling the central bank meeting day as a combination of normal volatility and a scenario-driven 'jump': outcome probabilities from prediction markets, conditional equity reaction, event-day variance, and position sizing adjustments ahead of the January Federal Reserve meeting.",
+   "sections": [
+    {
+     "h": "Context: The non-reactive rate hike in December and the 78% probability of another hike in January",
+     "t": [
+      "On December 9, the Federal Reserve raised the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent; the vote was 12 to 0. The S&P 500 rose only 0.37 points or 0.01 percent that day, closing at 7,257.45, and the 10-year Treasury yield fell 5.5 basis points to approximately 4.96 percent. A decision that was fully expected created almost no jump in equities.",
+      "Currently, the S&P 500 is at 7349.16 in the site data, the VIX is at 17.0, and the 10-year yield stands at 5.02 percent. In the Kalshi prediction market for the January 27 meeting, the probability of a 25 basis point hike is priced at 78 percent, holding rates at 21 percent, and a hike of more than 25 basis points at 1 percent. The Bank of Japan also raised rates from 1.25 to 1.50 percent on December 18; the central bank calendar is full of pre-scheduled events."
+     ]
+    },
+    {
+     "h": "Concept: The meeting day as normal volatility plus a scenario-driven jump",
+     "t": [
+      "The meeting day return can be viewed as the sum of two components: the diffusive component, which exists on every normal day, and the jump component, which depends on the decision outcome. If outcome i occurs with probability pi and the conditional equity reaction is Ji, the mean jump is Σ pi·Ji and the jump variance is Σ pi·(Ji − mean)². Total event-day variance is the sum of normal variance and jump variance, assuming the two components are independent.",
+      "The key point is that the conditional reaction depends on the unanticipated part of the decision, not the decision itself. An outcome that the market expects with high probability creates a small jump; a low-probability outcome creates a large jump. For this reason, the model must be fed with market probabilities and not the analyst's personal forecast.",
+      "“After every big move everyone says it was obvious; hindsight bias makes the past look clear and the future look simple, and both are illusions.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: The disproportionate share of announcement days and the role of surprise",
+     "t": [
+      "Savor and Wilson showed that the average excess return on scheduled economic announcement days from 1958 to 2009 was 11.4 basis points versus 1.1 basis points on other days, meaning more than 60 percent of the annual equity risk premium was earned on announcement days, and the Sharpe ratio for those days is 10 times higher. The daily return ratio is approximately 10.36 times.",
+      "Lucca and Moench documented large excess returns for U.S. equities in anticipation of monetary decisions, prior to FOMC meeting announcements; and Cieslak, Morse, and Vissing-Jorgensen showed that the equity premium is effectively earned in weeks 0, 2, 4, and 6 of the FOMC cycle, i.e., the even weeks after the last meeting. Central bank event risk is not limited to the announcement day and is spread across the entire cycle.",
+      "Kuttner, by decomposing the rate change into anticipated and unanticipated components using the federal funds futures market, showed that the bond yield reaction to the anticipated component is effectively zero and large and significant to the unanticipated component. Ehrmann and Fratzscher also found that markets are much more sensitive to central bank communications during the period around meetings, and short-term rates react three to four times more intensely during the quiet period."
+     ]
+    },
+    {
+     "h": "Analytical framework: Four steps from probability to position sizing",
+     "t": [
+      "Step one: Read outcome probabilities from market instruments (rate futures or prediction markets) and ensure the sum of probabilities is close to one.",
+      "Step two: Estimate the conditional equity reaction to each outcome from similar past meetings and tie it to the size of the surprise, not the decision itself.",
+      "Step three: Take the normal daily volatility from the implied volatility index or realized volatility and calculate the event-day variance as the sum of normal variance and jump variance.",
+      "Step four: Scale down the position size by the ratio of the normal day standard deviation to the event day standard deviation so that the one-day risk remains constant on the meeting day."
+     ]
+    },
+    {
+     "h": "Example using today's data: S&P 500 on the eve of the January meeting",
+     "t": [
+      "Normal volatility: VIX at 17.0 with a 252 trading day convention gives a daily standard deviation of 1.071 percent and a daily variance of 1.147 (percent squared).",
+      "Scenarios: Probabilities are 0.78 for a 25 basis point hike, 0.21 for holding rates, and 0.01 for a larger hike. Hypothetical S&P 500 conditional reactions are assumed to be 0, 1.5, and -2.5 percent, respectively, because the first outcome is almost fully priced in. The mean jump is 0.29 percent.",
+      "Jump variance: Three terms of 0.0656, 0.3075, and 0.0778, which sum to 0.4509. Total event-day variance becomes 1.5979 and its standard deviation is 1.264 percent; meaning the meeting day has 1.18 times the standard deviation and 1.39 times the variance of a normal day.",
+      "Position sizing: To keep one-day risk constant, the position must be scaled down by a factor of 0.8473; a hypothetical $100,000 position in the index reaches approximately $84,730. The main share of jump variance comes from the rate-hold scenario with a probability of 0.21, not from the more likely scenario."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Prediction market probabilities can shift over a few days; update the model with any new data or speeches and do not consider today's number as definitive.",
+      "The conditional equity reaction is not just to the rate decision; economic forecasts, the dot plot, and the tone of the press conference can reverse the sign of the jump, just as on the December rate hike day, the S&P 500 closed almost unchanged.",
+      "The assumption of independence between the normal component and the jump component does not hold on volatile days; the actual risk may be larger than the model, and price gaps after the announcement can render stop-losses ineffective. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Are the date and time of the meeting and the central bank quiet period recorded?",
+    "Have outcome probabilities been read from market instruments and is their sum close to one?",
+    "Is the conditional reaction of each scenario tied to the size of the surprise?",
+    "Has the event-day variance been calculated separately from the normal-day variance?",
+    "Has the pre-meeting position size been adjusted based on the ratio of standard deviations?"
+   ],
+   "mistakes": [
+    "Treating the meeting day as a normal day in risk calculation.",
+    "Reacting to the decision itself instead of its unanticipated part.",
+    "Focusing on the likely scenario and ignoring the low-probability scenario that creates the most variance.",
+    "Considering event risk limited to the announcement day, while it is spread across the entire meeting cycle."
+   ],
+   "terms": [
+    [
+     "Event Risk",
+     "Risk that is transferred to asset prices from a scheduled event with an unknown outcome, such as an interest rate decision."
+    ],
+    [
+     "Monetary Policy Surprise",
+     "The unanticipated part of a monetary decision that is extracted from the difference between the decision and the market's futures expectation."
+    ],
+    [
+     "Pre-FOMC Announcement Drift",
+     "Excess returns for U.S. equities in anticipation of monetary decisions, prior to FOMC meeting announcements."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلکردنی مەترسیی ڕووداو لە دەوروبەری کۆبوونەوەکانی بانکی ناوەندی",
+   "dek": "ڕێنماییەکی تیۆری و پراکتیکی بۆ مۆدێلکردنی ڕۆژی کۆبوونەوەی بانکی ناوەندی بە شێوەی تێکەڵەیەک لە گۆڕانکاریی ئاسایی و «بازدان»ێکی سیناریۆ-بنەما: ئەگەری دەرەنجامەکان لە بازاڕی پێشبینیکردن، کاردانەوەی مەرجدار بۆ پشکەکان، گۆڕانکاریی ڕۆژی ڕووداو و دەستکاریکردنی قەبارەی پۆزیسیۆن پێش کۆبوونەوەی مانگی کانوونی دووەمی فیدراڵ ڕیزێڤ.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: بەرزکردنەوەی بێ-کاردانەوەی ڕێژەی سوود لە کانوونی یەکەم و ئەگەری 78 لەسەدی بەرزکردنەوەیەکی تر لە کانوونی دووەم",
+     "t": [
+      "فیدراڵ ڕیزێڤ لە 9ی کانوونی یەکەم مەودای ئامانجی ڕێژەی سوودی فیدراڵیی بە 1/4ی یەکەی سەدی بەرزکردەوە بۆ 4 بۆ 4-1/4 لەسەد؛ دەنگدانەکە 12 بە 0 بوو. S&P 500 لەو ڕۆژەدا تەنها 0.37 یەکە یان 0.01 لەسەد بەرزبووەوە و لەسەر 7,257.45 داخرا، و سوودی قەرزە 10 ساڵییەکان 5.5 خاڵی بنچینەیی دابەزی بۆ نزیکەی 4.96 لەسەد. بڕیارێک کە بە تەواوی چاوەڕوانکراو بوو، نزیکەی هیچ بازدانێکی لە پشکەکاندا دروست نەکرد.",
+      "ئێستا S&P 500 لە داتای سایتەکەدا لەسەر 7349.16 و VIX لەسەر 17.0 و سوودی 10 ساڵییەکان لەسەر 5.02 لەسەد وەستاوە. لە بازاڕی پێشبینیکردنی Kalshi بۆ کۆبوونەوەی 27ی کانوونی دووەم، ئەگەری بەرزکردنەوەی 25 خاڵی بنچینەیی 78 لەسەد، هێشتنەوەی ڕێژەکە 21 لەسەد و بەرزکردنەوەی زیاتر لە 25 خاڵی بنچینەیی 1 لەسەد نرخێنراوە. بانکی ژاپۆنیش لە 18ی کانوونی یەکەم ڕێژەکەی لە 1.25 بۆ 1.50 لەسەد بەرزکردەوە؛ ڕۆژژمێری بانکی ناوەندییەکان پڕە لە ڕووداوی پێشوەختە دیاریکراو."
+     ]
+    },
+    {
+     "h": "چەمک: ڕۆژی کۆبوونەوە وەک گۆڕانکاریی ئاسایی لەگەڵ بازدانێکی سیناریۆ-بنەما",
+     "t": [
+      "سوودی ڕۆژی کۆبوونەوە دەکرێت وەک کۆی دوو بەش ببینرێت: بەشی بڵاوبوونەوە (Diffusive) کە لە هەر ڕۆژێکی ئاساییدا هەیە، و بەشی بازدان کە بەندە بە دەرەنجامی بڕیارەکە. ئەگەر دەرەنجامی i بە ئەگەری pi ڕووبدات و کاردانەوەی مەرجداری پشکەکان Ji بێت، تێکڕای بازدان یەکسانە بە Σ pi·Ji و گۆڕانکاریی بازدان یەکسانە بە Σ pi·(Ji − تێکڕا)². گۆڕانکاریی کۆی ڕۆژی ڕووداو کۆی گۆڕانکاریی ئاسایی و گۆڕانکاریی بازدانە، بە گریمانەی سەربەخۆیی هەردوو بەشەکە.",
+      "خاڵی سەرەکی ئەوەیە کە کاردانەوەی مەرجدار بەندە بە بەشە پێشبینینەکراوەکەی بڕیارەکە، نەک بە خودی بڕیارەکە. ئەو دەرەنجامەی بازاڕ بە ئەگەری بەرز چاوەڕێی دەکات، بازدانێکی بچووک دروست دەکات؛ دەرەنجامی کەم-ئەگەر، بازدانێکی گەورە. هەر بۆیە مۆدێلەکە دەبێت بە ئەگەرەکانی بازاڕ و نەک بە پێشبینیی کەسیی شیکارکار خۆراک بدرێت.",
+      "«دوای هەر جووڵەیەکی گەورە هەمووان دەڵێن دیار بوو؛ لایەنگیریی پاشبینی ڕابردوو ڕوون و داهاتوو سادە پیشان دەدات، و هەردووکیان فریوە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: پشکی نایەکسانی ڕۆژەکانی ڕاگەیاندن و ڕۆڵی لەناکاو",
+     "t": [
+      "Savor و Wilson نیشانیاندا تێکڕای سوودی زیادەی ڕۆژەکانی ڕاگەیاندنی ئابووریی دیاریکراو لە 1958 تا 2009 یەکسان بووە بە 11.4 خاڵی بنچینەیی بەرامبەر بە 1.1 خاڵی بنچینەیی لە ڕۆژەکانی تردا، واتە زیاتر لە 60 لەسەدی قازانجی مەترسیی ساڵانەی پشکەکان لە ڕۆژەکانی ڕاگەیاندندا بەدەستهاتووە و ڕێژەی شارپی ئەو ڕۆژانە 10 هێندەیە. ڕێژەی سوودی ڕۆژانە نزیکەی 10.36 هێندەیە.",
+      "Lucca و Moench سوودی زیادەی گەورەی پشکەکانی ئەمریکایان لە چاوەڕوانیی بڕیارە دراوییەکان، پێش ڕاگەیاندنی کۆبوونەوەی FOMC بەڵگەدار کرد؛ و Cieslak، Morse و Vissing-Jorgensen نیشانیاندا قازانجی پشکەکان بە کردەوە لە هەفتەکانی 0، 2، 4 و 6ی سووڕی FOMC، واتە هەفتە جووتەکانی دوای کۆبوونەوەی کۆتایی، بەدەست دێت. مەترسیی ڕووداوی بانکی ناوەندی تەنها بۆ ڕۆژی ڕاگەیاندن سنووردار نییە و لە تەواوی سووڕەکەدا بڵاوە.",
+      "Kuttner بە جیاکردنەوەی گۆڕانی ڕێژەکە بۆ بەشی پێشبینیکراو و پێشبینینەکراو لەسەر بنەمای بازاڕی داهاتووی فیدراڵ فاندس نیشانی دا کاردانەوەی سوودی قەرزەکان بۆ بەشی پێشبینیکراو بە کردەوە سفرە و بۆ بەشی پێشبینینەکراو گەورە و واتادارە. Ehrmann و Fratzscherیش بۆیان دەرکەوت بازاڕەکان لە ماوەی دەوروبەری کۆبوونەوەکاندا بەرامبەر پەیوەندییەکانی بانکی ناوەندی زۆر هەستیارترن و ڕێژە کورتخایەنەکان لە ماوەی بێدەنگیدا سێ بۆ چوار هێندە بە توندی کاردانەوەیان دەبێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار هەنگاو لە ئەگەرەوە بۆ قەبارەی پۆزیسیۆن",
+     "t": [
+      "هەنگاوی یەکەم: ئەگەری دەرەنجامەکان لە ئامرازەکانی بازاڕ (گرێبەستەکانی داهاتووی ڕێژە یان بازاڕی پێشبینیکردن) بخوێنەرەوە و دڵنیابە کە کۆی ئەگەرەکان نزیکە لە یەک.",
+      "هەنگاوی دووەم: کاردانەوەی مەرجداری پشکەکان بۆ هەر دەرەنجامێک لە کۆبوونەوە هاوشێوەکانی ڕابردوودا مەزەندە بکە و بیبەستەرەوە بە قەبارەی لەناکاو، نەک بە خودی بڕیارەکە.",
+      "هەنگاوی سێیەم: گۆڕانکاریی ئاسایی ڕۆژانە لە پێنوێنی گۆڕانکاریی ناڕاستەوخۆ یان گۆڕانکاریی بەدیهاتوو وەربگرە و گۆڕانکاریی ڕۆژی ڕووداو بە کۆی گۆڕانکاریی ئاسایی و گۆڕانکاریی بازدان هەژمار بکە.",
+      "هەنگاوی چوارەم: قەبارەی پۆزیسیۆن بە ڕێژەی لادانی پێوانەیی ڕۆژی ئاسایی بۆ لادانی پێوانەیی ڕۆژی ڕووداو بچووک بکەرەوە تا مەترسیی یەک ڕۆژە لە ڕۆژی کۆبوونەوەدا جێگیر بمێنێتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: S&P 500 لە ئستانەی کۆبوونەوەی کانوونی دووەم",
+     "t": [
+      "گۆڕانکاریی ئاسایی: VIX یەکسانە بە 17.0 لەگەڵ گرێبەستی 252 ڕۆژی مامەڵەکردن، لادانی پێوانەیی ڕۆژانەی 1.071 لەسەد و گۆڕانکاریی ڕۆژانەی 1.147 (لەسەد بە توان دوو) دەدات.",
+      "سیناریۆکان: ئەگەرەکان 0.78 بۆ بەرزکردنەوەی 25 خاڵی بنچینەیی، 0.21 بۆ هێشتنەوەی ڕێژەکە و 0.01 بۆ بەرزکردنەوەی گەورەترە. کاردانەوە مەرجدارە گریمانەییەکانی S&P 500 بە ڕیزبەندی 0، 1.5 و -2.5 لەسەد گریمانە دەکرێت، چونکە دەرەنجامی یەکەم بە نزیکەیی بە تەواوی لە نرخەکەدایە. تێکڕای بازدان 0.29 لەسەد.",
+      "گۆڕانکاریی بازدان: سێ بڕگەی 0.0656، 0.3075 و 0.0778 کە کۆیەکەیان 0.4509ە. گۆڕانکاریی کۆی ڕۆژی ڕووداو 1.5979 و لادانی پێوانەییەکەی 1.264 لەسەد دەبێت؛ واتە ڕۆژی کۆبوونەوە 1.18 هێندەی ڕۆژی ئاسایی لادانی پێوانەیی و 1.39 هێندە گۆڕانکاریی هەیە.",
+      "قەبارەی پۆزیسیۆن: بۆ ئەوەی مەترسیی یەک ڕۆژە جێگیر بمێنێتەوە، پۆزیسیۆنەکە دەبێت بە کۆی 0.8473 بچووک بکرێتەوە؛ پۆزیسیۆنی گریمانەیی 100000 دۆلاری لە پێنوێنەکەدا دەگاتە نزیکەی 84730 دۆلار. پشکی سەرەکی گۆڕانکاریی بازدان لە سیناریۆی هێشتنەوەی ڕێژەکە بە ئەگەری 0.21 دێت، نەک لە سیناریۆ ئەگەر-بەرزەکە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "ئەگەرەکانی بازاڕی پێشبینیکردن لە چەند ڕۆژێکدا دەکرێت بگۆڕێن؛ مۆدێلەکە بە هەر داتا یان وتارێکی نوێ نوێ بکەرەوە و ژمارەی ئەمڕۆ بە یەکلاکەرەوە مەزانە.",
+      "کاردانەوەی مەرجداری پشکەکان تەنها بۆ بڕیاری ڕێژەکە نییە؛ پێشبینییە ئابوورییەکان، نەخشەی خاڵیی و تۆنی کۆنفرانسی ڕۆژنامەوانی دەکرێت نیشانەی بازدانەکە پێچەوانە بکەنەوە، هەروەک چۆن لە ڕۆژی بەرزکردنەوەی ڕێژەی کانوونی یەکەم، S&P 500 بە نزیکەیی بە بێ گۆڕان داخرا.",
+      "گریمانەی سەربەخۆیی بەشی ئاسایی و بەشی بازدان لە ڕۆژە پڕ-مەترسییەکاندا جێگیر نییە؛ مەترسیی ڕاستەقینە لەوانەیە لە مۆدێلەکە گەورەتر بێت و کەلێنی نرخ دوای ڕاگەیاندن، سنووری زیانەکان بێ-کاریگەر بکات. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "بەروار و کاتی کۆبوونەوە و ماوەی بێدەنگیی بانکی ناوەندی تۆمار کراوە؟",
+    "ئەگەری دەرەنجامەکان لە ئامرازی بازاڕ خوێنراوەتەوە و کۆی ئەگەرەکان نزیکە لە یەک؟",
+    "کاردانەوەی مەرجداری هەر سیناریۆیەک بە قەبارەی لەناکاو بەستراوەتەوە؟",
+    "گۆڕانکاریی ڕۆژی ڕووداو بە جیا لە گۆڕانکاریی ڕۆژی ئاسایی هەژمار کراوە؟",
+    "قەبارەی پۆزیسیۆن پێش کۆبوونەوە لەسەر بنەمای ڕێژەی لادانی پێوانەییەکان دەستکاری کراوە؟"
+   ],
+   "mistakes": [
+    "بە یەک چاو سەیرکردنی ڕۆژی کۆبوونەوە لەگەڵ ڕۆژی ئاسایی لە هەژمارکردنی مەترسیدا.",
+    "کاردانەوە بۆ خودی بڕیارەکە نەک بۆ بەشە پێشبینینەکراوەکەی.",
+    "تەرکیزکردن لەسەر سیناریۆی ئەگەر-بەرز و پشتگوێخستنی سیناریۆی کەم-ئەگەر کە زۆرترین گۆڕانکاری دروست دەکات.",
+    "بە سنووردار زانینی مەترسیی ڕووداو بۆ ڕۆژی ڕاگەیاندن، لە کاتێکدا لە تەواوی سووڕی کۆبوونەوەکاندا بڵاوە."
+   ],
+   "terms": [
+    [
+     "Event Risk",
+     "ئەو مەترسییەی کە لە ڕووداوێکی دیاریکراو بە دەرەنجامی نادیار، وەک بڕیاری ڕێژەی سوود، دەگوازرێتەوە بۆ نرخی سەروەت و سامان."
+    ],
+    [
+     "Monetary Policy Surprise",
+     "بەشە پێشبینینەکراوەکەی بڕیاری دراویی کە لە جیاوازی بڕیارەکە لەگەڵ چاوەڕوانیی بازاڕی داهاتوو دەرهێنراوە."
+    ],
+    [
+     "Pre-FOMC Announcement Drift",
+     "سوودی زیادەی پشکەکانی ئەمریکا لە چاوەڕوانیی بڕیارە دراوییەکان، پێش ڕاگەیاندنی کۆبوونەوەی FOMC."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2155,5 +2319,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:17+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:24+00:00"
+  }
  }
 }

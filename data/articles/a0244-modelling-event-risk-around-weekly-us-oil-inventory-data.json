@@ -441,6 +441,176 @@
      "منفعت نگهداری کالای فیزیکی که با کاهش موجودی به‌صورت غیرخطی افزایش می‌یابد."
     ]
    ]
+  },
+  "en": {
+   "title": "Event risk modeling around U.S. weekly oil inventory data",
+   "dek": "A tutorial on quantifying event risk in the weekly U.S. oil inventory release: constructing a combined crude and products surprise, correcting the measurement error effect on the price reaction coefficient, and determining position sizing for the event window using the December 16 report figures.",
+   "sections": [
+    {
+     "h": "Context: Unexpected inventory draw in a tense week",
+     "t": [
+      "In the report released on December 16, U.S. crude oil inventories for the week ending December 11 fell by 2.1 million barrels to 422.5 million barrels, while a Reuters poll expected an increase of 860,000 barrels. On the same day, Brent rose $2.44 to $85.61, and WTI increased by $1.98 to settle at $78.06.",
+      "Products complicated the picture: gasoline rose by 3.1 million barrels against an expectation of 2.1, and distillates rose by 0.6 million barrels against an expectation of 1.7. Crude oil inventories were about 1% below the five-year average, gasoline about 2% higher, and distillates about 5% lower.",
+      "Simultaneously, geopolitical risk was active: Brent grew 6.2% in the week ending December 18 and rose further on December 21 as Iranian attacks on tankers intensified. According to site records, Brent closed at $93.9 on December 22, with a weekly growth of 12.9%, while WTI was recorded in FRED data on December 15 at $77.73 with a one-month change of -15.47%. Isolating the effect of inventory data from this context is the core of event risk modeling."
+     ]
+    },
+    {
+     "h": "Concept: Scheduled event, noisy surprise, and inventory state",
+     "t": [
+      "Event risk here refers to the distribution of returns in a short window around a scheduled release, which differs from normal days. The primary input is the inventory surprise: actual change minus analyst expectations. Since the report includes both crude oil and products, the surprise must be calculated as a weighted composite.",
+      "The second problem is noise. Halova, Kurov, and Kucher (2014) showed that previous estimates of the price effect of inventory reports are biased due to measurement error in surprises; analyst expectations are only an approximation of the true market expectation, and this error pulls the reaction coefficient toward zero.",
+      "The third problem is state dependence. Gorton, Hayashi, and Rouwenhorst showed that the convenience yield is a decreasing and non-linear function of physical inventory, and the futures risk premium changes with the inventory level; therefore, an identical surprise has a different price effect at low inventory versus high inventory."
+     ]
+    },
+    {
+     "h": "Research evidence: True coefficient larger than simple estimate",
+     "t": [
+      "Halova et al., using intraday data for three oil products and natural gas futures, compared ordinary event regression (OLS) with the identification-through-heteroskedasticity method of Rigobon and Sack. The coefficients of the latter method were about twice as large for oil products and about four times as large for natural gas compared to OLS coefficients.",
+      "Gorton et al., using 31 commodity futures contracts and physical inventory data from 1971 to 2010, showed that price metrics such as futures basis and spot price volatility reflect inventory status and contain information about the risk premium.",
+      "Kanzig (2021), using high-frequency data around OPEC announcements, showed that negative supply news immediately raises oil prices and leads to inventory increases. Practical implication: In weeks where supply and geopolitical news are active, the inventory event window overlaps with other events."
+     ]
+    },
+    {
+     "h": "Applied framework: Five steps of the event risk model",
+     "t": [
+      "Calculate the surprise for each component separately and then aggregate them with weights proportional to the importance of the contract in question.",
+      "Estimate the reaction coefficient from a short intraday window and adjust for measurement error; consider the OLS coefficient as a lower bound.",
+      "Incorporate the inventory state relative to the five-year average; assume higher sensitivity at low inventory levels.",
+      "Determine position sizing based on the event window movement scenario, not normal day volatility.",
+      "Examine overlaps with supply and geopolitical events, and if present, assume a larger scenario."
+     ]
+    },
+    {
+     "h": "Example using today's data: December 16 report figure by figure",
+     "t": [
+      "Step 1, surprises: Crude oil -2.1 minus 0.86, i.e., -2.96 million barrels; gasoline 3.1 minus 2.1, i.e., 1.0; distillates 0.6 minus 1.7, i.e., -1.1 million barrels. The simple sum is -3.06 million barrels; meaning the report showed an unexpected shortage in total, but gasoline was in the opposite direction.",
+      "Step 2, day reaction: Brent rose from $83.17 to $85.61, i.e., about 2.93%, and WTI rose from $76.08 to $78.06, i.e., about 2.60%. If we attribute the entire WTI move to the crude oil surprise, we get about 0.88% per million barrels; a figure that, due to simultaneous news, is an upper bound for crude, not a causal coefficient.",
+      "Step 3, measurement error adjustment: Assume your OLS regression on intraday windows gives a hypothetical coefficient of 0.3% per million barrels. According to the two-fold ratio of Halova et al. for oil products, the adjusted coefficient is 0.6, and the expected effect of the -2.96 million barrel surprise becomes about 1.78%.",
+      "Step 4, position sizing for the event window: With a hypothetical $20,000 account and a hypothetical risk budget of 0.5%, the maximum allowable loss is $100. If we take the window movement scenario as the observed 2.60%, the allowable nominal value is about $3,846, i.e., about 49.3 barrels at a price of $78.06.",
+      "Step 5, comparison with natural gas: A draw of 55 billion cubic feet in the same week left gas inventory 6.2% above the average. Since the coefficient ratio in gas was about four times, the same hypothetical OLS coefficient of 0.3 for gas reaches 1.2%; the event risk of the gas report is more underestimated compared to a simple estimate. According to site records, natural gas closed on December 22 at $3.579 with a weekly change of -7.09%."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "In the release window, low liquidity and price gaps can cause stop-loss orders to execute with slippage; take the movement scenario larger than the average.",
+      "The report day movement is mixed with other news: Brent reached $93.9 in the following week due to attacks on tankers. Attributing the entire movement to the inventory report overstates the coefficient.",
+      "The coefficients in this example are hypothetical and do not predict the future direction of prices. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have calculated the crude oil, gasoline, and distillates surprises separately.",
+    "I have adjusted the reaction coefficient for measurement error.",
+    "I have examined the inventory level relative to the five-year average.",
+    "I have determined the position size using the event window movement scenario.",
+    "I have checked for overlaps with OPEC and geopolitical news."
+   ],
+   "mistakes": [
+    "Looking only at the crude oil figure and ignoring products.",
+    "Accepting the OLS coefficient as the true measure of the effect.",
+    "Using normal day volatility to measure release window risk.",
+    "Assuming identical sensitivity at high and low inventory levels."
+   ],
+   "terms": [
+    [
+     "Inventory Surprise",
+     "The difference between actual inventory change and analyst expectations in the weekly release."
+    ],
+    [
+     "Errors-in-Variables Bias",
+     "The bias of a regression coefficient toward zero when the explanatory variable, such as a surprise, is measured with error."
+    ],
+    [
+     "Convenience Yield",
+     "The benefit of holding a physical commodity which increases non-linearly as inventories decrease."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلکردنی مەترسیی ڕووداو لە دەوروبەری داتاکانی یەدەگی هەفتانەی نەوتی ئەمریکا",
+   "dek": "فێرکاریی پێوانەکردنی مەترسیی ڕووداو لە بڵاوکردنەوەی هەفتانەی یەدەگی نەوتی ئەمریکا: دروستکردنی شۆکی تێکەڵەی نەوتی خاو و بەرهەمەکان، چاککردنی کاریگەریی هەڵەی پێوانەکردن لەسەر کۆئێفیسیێنتی کاردانەوەی نرخ، و دیاریکردنی قەبارەی پۆزیسیۆن بۆ پەنجەرەی ڕووداوەکە بە بەکارهێنانی ژمارەکانی ڕاپۆرتی ١٦ی دیسەمبەر.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دابەزینی چاوەڕواننەکراوی یەدەگ لە هەفتەیەکی پڕ لە گرژی",
+     "t": [
+      "لە ڕاپۆرتی بڵاوکراوەی ١٦ی دیسەمبەردا، یەدەگی نەوتی خاوی ئەمریکا لە هەفتەی کۆتاییهاتوو بە ١١ی دیسەمبەر بە بڕی ٢.١ ملیۆن بەرمیل دابەزی و گەیشتە ٤٢٢.٥ ملیۆن بەرمیل، لە کاتێکدا ڕاپرسیی ڕۆیتەرز چاوەڕوانیی زیادبوونی ٨٦٠,٠٠٠ بەرمیلی دەکرد. لە هەمان ڕۆژدا نرخی برێنت ٢.٤٤ دۆلار بەرز بووەوە و گەیشتە ٨٥.٦١ دۆلار و WTI بە بەرزبوونەوەی ١.٩٨ دۆلار لەسەر ٧٨.٠٦ دۆلار وەستا.",
+      "بەرهەمەکان وێنەکەیان ئاڵۆزتر کرد: بەنزین ٣.١ ملیۆن بەرمیل زیاد بوو لە بەرامبەر چاوەڕوانیی ٢.١، و بەرهەمە پاڵێوراوەکان ٠.٦ ملیۆن بەرمیل زیاد بوون لە بەرامبەر چاوەڕوانیی ١.٧. یەدەگی نەوتی خاو نزیکەی ١٪ لە خوار تێکڕای پێنج ساڵە، بەنزین نزیکەی ٢٪ لە سەرووی ئەو تێکڕایە و بەرهەمە پاڵێوراوەکان نزیکەی ٥٪ لە خوار ئەو تێکڕایە بوون.",
+      "هاوکات مەترسیی جیۆپۆلیتیکیش چالاک بوو: برێنت لە هەفتەی کۆتاییهاتوو بە ١٨ی دیسەمبەر ٦.٢٪ گەشەی کرد و لە ٢١ی دیسەمبەر بە توندبوونەوەی هێرشەکانی ئێران بۆ سەر تانکەرە نەوتییەکان زیاتر بەرز بووەوە. بەپێی تۆماری سایتەکە، برێنت لە ٢٢ی دیسەمبەر لەسەر ٩٣.٩ دۆلار داخرا، بە گەشەی هەفتانەی ١٢.٩٪، لە کاتێکدا WTI لە داتای FRED لە ١٥ی دیسەمبەر ٧٧.٧٣ دۆلار و بە گۆڕانی مانگانەی -١٥.٤٧٪ تۆمار کرابوو. جیاکردنەوەی کاریگەریی داتای یەدەگ لەم زەمینەیە، ناوکی مۆدێلکردنی مەترسیی ڕووداوە."
+     ]
+    },
+    {
+     "h": "چەمک: ڕووداوی کاتدار، شۆکی پڕ لە نۆیز و دۆخی یەدەگ",
+     "t": [
+      "مەترسیی ڕووداو (Event Risk) لێرەدا واتە دابەشبوونی قازانج لە پەنجەرەیەکی کورت لە دەوروبەری بڵاوکردنەوەیەکی کاتدار کە لە ڕۆژە ئاساییەکان جیاوازە. سەرچاوەی سەرەکی، شۆکی یەدەگە: گۆڕانی ڕاستەقینە کەمکردنەوەی چاوەڕوانیی شیکارەکان. چونکە ڕاپۆرتەکە هەم نەوتی خاو و هەم بەرهەمەکانی تێدایە، شۆکەکە دەبێت بە شێوەیەکی تێکەڵە هەژمار بکرێت.",
+      "کێشەی دووەم، نۆیزە. هالوا، کورۆف و کوچەر (٢٠١٤) نیشانیان دا کە خەمڵاندنەکانی پێشووی کاریگەریی نرخی ڕاپۆرتی یەدەگ بەهۆی هەڵەی پێوانەکردن لە شۆکەکاندا هەڵەن؛ چاوەڕوانیی شیکارەکان تەنها نزیکەیەکە لە چاوەڕوانیی ڕاستەقینەی بازاڕ و ئەم هەڵەیە کۆئێفیسیێنتی کاردانەوە بەرەو سفر ڕادەکێشێت.",
+      "کێشەی سێیەم، وابەستەیی بە دۆخەکەیە. گۆرتۆن، هایاشی و ڕۆڤێنھۆرست نیشانیان دا کە قازانجی هەڵگرتنی کاڵا (Convenience Yield) کارکردێکی دابەزێن و ناخەتییە لە یەدەگی فیزیکی و پاداشتی مەترسیی داهاتوو (Futures) بە ئاستی یەدەگ دەگۆڕێت؛ کەواتە شۆکێکی یەکسان لە یەدەگی نزمدا، کاریگەرییەکی نرخیی جیاوازی لە یەدەگی بەرزدا هەیە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: کۆئێفیسیێنتی ڕاستەقینە گەورەتر لە خەمڵاندنی سادە",
+     "t": [
+      "هالوا و هاوکارانی بە داتای نێوان ڕۆژی گرێبەستە داهاتووەکانی سێ بەرهەمی نەوتی و گازی سروشتی، ڕێگرێسۆنی ڕووداوی ئاسایی (OLS)یان لەگەڵ ڕێگەی ناسینەوە لە ڕێگەی سانسۆری ڕیگۆبۆن و ساک بەراورد کرد. کۆئێفیسیێنتەکانی ڕێگەی دووەم بۆ بەرهەمە نەوتییەکان نزیکەی دوو هێندە و بۆ گازی سروشتی نزیکەی چوار هێندەی کۆئێفیسیێنتەکانی OLS بوو.",
+      "گۆرتۆن و هاوکارانی بە ٣١ گرێبەستی داهاتووی کاڵا و داتای یەدەگی فیزیکی لە ١٩٧١ تا ٢٠١٠ نیشانیان دا کە پێوەرە نرخییەکان وەک بنەمای داهاتوو و نۆیزبوونی نرخی نەقد، دۆخی یەدەگ نیشان دەدەن و زانیارییان لەسەر پاداشتی مەترسی هەیە.",
+      "کانزیگ (٢٠٢١) بە داتای فرەجار لە دەوروبەری ڕاگەیاندنەکانی ئۆپێک نیشانی دا هەواڵی نەرێنیی دابینکردن دەستبەجێ نرخی نەوت بەرز دەکاتەوە و دەبێتە هۆی زیادبوونی یەدەگەکان. دەرەنجامی کردەیی: لەو هەفتانەی کە هەواڵی دابینکردن و جیۆپۆلیتیک چالاکە، پەنجەرەی ڕووداوی یەدەگ لەگەڵ ڕووداوەکانی تردا یەک دەگرێتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی کردەیی: پێنج هەنگاوی مۆدێلی مەترسیی ڕووداو",
+     "t": [
+      "شۆکی هەر بەشێک بە جیا هەژمار بکە و پاشان بە کێشی گونجاو لەگەڵ گرنگیی گرێبەستی مەبەست کۆیان بکەرەوە.",
+      "کۆئێفیسیێنتی کاردانەوە لە پەنجەرەی نێوان ڕۆژدا خەمڵاندن بکە و بۆ هەڵەی پێوانەکردن ڕێکی بخە؛ کۆئێفیسیێنتی OLS بە سنووری خوارەوە دابنێ.",
+      "دۆخی یەدەگ بەراورد بە تێکڕای پێنج ساڵە لەبەرچاو بگرە؛ لە یەدەگی نزمدا هەستیاریی زیاتر بە گریمانە بگرە.",
+      "قەبارەی پۆزیسیۆن لەسەر بنەمای سیناریۆی جووڵەی پەنجەرەی ڕووداو دیاری بکە، نەک نۆیزبوونی ڕۆژە ئاساییەکان.",
+      "یەکگرتنەوە لەگەڵ ڕووداوەکانی دابینکردن و جیۆپۆلیتیک بپشکنە و لە ئەگەری بوونیاندا، سیناریۆکە گەورەتر دابنێ."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ڕاپۆرتی ١٦ی دیسەمبەر ژمارە بە ژمارە",
+     "t": [
+      "هەنگاوی ١، شۆکەکان: نەوتی خاو -٢.١ کەمکردنەوەی ٠.٨٦، واتە -٢.٩٦ ملیۆن بەرمیل؛ بەنزین ٣.١ کەمکردنەوەی ٢.١، واتە ١.٠؛ بەرهەمە پاڵێوراوەکان ٠.٦ کەمکردنەوەی ١.٧، واتە -١.١ ملیۆن بەرمیل. کۆی سادە -٣.٠٦ ملیۆن بەرمیلە؛ واتە ڕاپۆرتەکە بە گشتی کەمیی چاوەڕواننەکراوی نیشان دا، بەڵام بەنزین پێچەوانەی ئاراستەکە بوو.",
+      "هەنگاوی ٢، کاردانەوەی ڕۆژ: برێنت لە ٨٣.١٧ بۆ ٨٥.٦١ دۆلار، واتە نزیکەی ٢.٩٣٪، و WTI لە ٧٦.٠٨ بۆ ٧٨.٠٦ دۆلار، واتە نزیکەی ٢.٦٠٪ بەرز بووەوە. ئەگەر هەموو جووڵەی WTI بۆ شۆکی نەوتی خاو بگەڕێنینەوە، نزیکەی ٠.٨٨٪ بەرامبەر هەر ملیۆن بەرمیل بەدەست دێت؛ ژمارەیەک کە بەهۆی هەواڵە هاوکاتەکانەوە سنووری سەرەوەی خاوە، نەک کۆئێفیسیێنتی هۆکاری.",
+      "هەنگاوی ٣، ڕێکخستنی هەڵەی پێوانەکردن: گریمانە بکە ڕێگرێسۆنی OLS-ی تۆ لەسەر پەنجەرە نێوان ڕۆژەکان، کۆئێفیسیێنتی گریمانەیی ٠.٣٪ بەرامبەر هەر ملیۆن بەرمیل بدات. بەپێی ڕێژەی دوو هێندەی هالوا و هاوکارانی بۆ بەرهەمە نەوتییەکان، کۆئێفیسیێنتی ڕێکخراو ٠.٦ دەبێت و کاریگەریی چاوەڕوانکراوی شۆکی -٢.٩٦ ملیۆن بەرمیلی نزیکەی ١.٧٨٪ دەبێت.",
+      "هەنگاوی ٤، قەبارەی پۆزیسیۆن بۆ پەنجەرەی ڕووداو: بە هەژماری گریمانەیی ٢٠,٠٠٠ دۆلار و بودجەی مەترسیی گریمانەیی ٠.٥٪، زۆرترین زیانی ڕێگەپێدراو ١٠٠ دۆلارە. ئەگەر سیناریۆی جووڵەی پەنجەرەکە هەمان ٢.٦٠٪ی بینراو دابنێین، بەهای ئەسمیی ڕێگەپێدراو نزیکەی ٣٨٤٦ دۆلارە، واتە نزیکەی ٤٩.٣ بەرمیل بە نرخی ٧٨.٠٦ دۆلار.",
+      "هەنگاوی ٥، بەراورد لەگەڵ گازی سروشتی: دەرکردنی ٥٥ ملیار پێ سێجا لە هەمان هەفتەدا یەدەگی گازی ٦.٢٪ لە سەرووی تێکڕاکە دانا. چونکە ڕێژەی کۆئێفیسیێنتەکان لە گازدا نزیکەی چوار هێندە بوو، هەمان کۆئێفیسیێنتی OLS-ی گریمانەیی ٠.٣ بۆ گاز دەگاتە ١.٢٪؛ مەترسیی ڕووداوی ڕاپۆرتی گاز بەراورد بە خەمڵاندنی سادە زیاتر بە کەم دەخەمڵێنرێت. بەپێی تۆماری سایتەکە، گازی سروشتی لە ٢٢ی دیسەمبەر لەسەر ٣.٥٧٩ دۆلار و بە گۆڕانی هەفتانەی -٧.٠٩٪ داخرا."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "لە پەنجەرەی بڵاوکردنەوەدا، نەقدینەیی کەم و جیاوازیی نرخ دەتوانێت سنووری زیان بە خلیسکان جێبەجێ بکات؛ سیناریۆی جووڵەکە گەورەتر لە تێکڕا دابنێ.",
+      "جووڵەی ڕۆژی ڕاپۆرت لەگەڵ هەواڵەکانی تر تێکەڵە: برێنت لە هەفتەی دواتردا بە هێرشەکان بۆ سەر تانکەرە نەوتییەکان تا ٩٣.٩ دۆلار گەیشت. گەڕاندنەوەی هەموو جووڵەکە بۆ ڕاپۆرتی یەدەگ، کۆئێفیسیێنتەکە زیاتر لە ڕاستی نیشان دەدات.",
+      "کۆئێفیسیێنتەکانی ئەم نموونەیە گریمانەیین و ئاراستەی داهاتووی نرخ پێشبینی ناکەن. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "شۆکی نەوتی خاو، بەنزین و بەرهەمە پاڵێوراوەکانم بە جیا هەژمار کردووە.",
+    "کۆئێفیسیێنتی کاردانەوەم بۆ هەڵەی پێوانەکردن ڕێک خستووە.",
+    "ئاستی یەدەگم بەراورد بە تێکڕای پێنج ساڵە پشکنیوە.",
+    "قەبارەی پۆزیسیۆنم بە سیناریۆی جووڵەی پەنجەرەی ڕووداو دیاری کردووە.",
+    "یەکگرتنەوە لەگەڵ هەواڵەکانی ئۆپێک و جیۆپۆلیتیکم پشکنیوە."
+   ],
+   "mistakes": [
+    "تەنها سەیرکردنی ژمارەی نەوتی خاو و پشتگوێخستنی بەرهەمەکان.",
+    "پەسەندکردنی کۆئێفیسیێنتی OLS وەک قەبارەی ڕاستەقینەی کاریگەرییەکە.",
+    "بەکارهێنانی نۆیزبوونی ڕۆژە ئاساییەکان بۆ پێوانەکردنی مەترسیی پەنجەرەی بڵاوکردنەوە.",
+    "بە یەکسان دانانی هەستیاری لە یەدەگی بەرز و نزمدا."
+   ],
+   "terms": [
+    [
+     "Inventory Surprise",
+     "جیاوازیی گۆڕانی ڕاستەقینەی یەدەگ و چاوەڕوانیی شیکارەکان لە بڵاوکردنەوەی هەفتانەدا."
+    ],
+    [
+     "Errors-in-Variables Bias",
+     "هەڵەی کۆئێفیسیێنتی ڕێگرێسۆن بەرەو سفر کاتێک گۆڕاوی ڕوونکەرەوە، وەک شۆک، بە هەڵە پێوانە بکرێت."
+    ],
+    [
+     "Convenience Yield",
+     "سوودی هەڵگرتنی کاڵای فیزیکی کە بە کەمبوونەوەی یەدەگ بە شێوەیەکی ناخەتی زیاد دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2143,5 +2313,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:05:37+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:05:43+00:00"
+  }
  }
 }

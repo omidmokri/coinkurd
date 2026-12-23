@@ -431,6 +431,172 @@
      "تفاوت عدد واقعی با میانهٔ پیش‌بینی، تقسیم بر پراکندگی پیش‌بینی‌ها."
     ]
    ]
+  },
+  "en": {
+   "title": "Modeling the impact of nonfarm payroll news on the curve structure",
+   "dek": "A theoretical and practical guide to modeling the response of short and long-term Treasury maturities to the nonfarm payroll report: from standard surprise and revisions to estimating the 2s10s slope change using December data.",
+   "sections": [
+    {
+     "h": "Context: The negative November report and a curve that remains positive",
+     "t": [
+      "The U.S. November employment report showed that nonfarm payrolls were almost unchanged, decreasing by 6,000 jobs, while economists expected about 90,000 new jobs, with a forecast range of 50,000 to 210,000. September and October figures were also revised downward by a total of 78,000 jobs, and the unemployment rate reached 4.0 percent from 4.1 percent.",
+      "The immediate market reaction was clear: the 10-year yield fell by nearly 4 basis points to 5.04 percent, the dollar index fell from 105.14 to 104.86, and gold rose by about 2.5 percent. Today, the 10-year yield is 5.02 percent and the 2-year yield is 4.86 percent, and the 2s10s curve slope is positive 16 basis points; the dollar index is recorded at 106.16 and gold at 3,607.3 USD."
+     ]
+    },
+    {
+     "h": "Concept: Standard surprise and the sensitivity of each maturity",
+     "t": [
+      "To model the effect of employment news on the curve structure, we first define the surprise: the actual number minus the median of forecasts. Since the magnitude of the surprise is meaningless without scale, we divide it by the dispersion of forecasts to obtain the \"standard surprise.\" Then, the change in the yield of each maturity is equal to the sensitivity of that maturity multiplied by the standard surprise.",
+      "The curve slope is constructed from the difference between these sensitivities. The short maturity reacts more to the expected path of the policy rate, while the long maturity, in addition to that, incorporates the term premium and long-term inflation expectations. If weak news lowers the 2-year yield more than the 10-year, the curve experiences \"bull steepening,\" and strong news usually creates \"bear flattening.\"",
+      "Key point: The market does not react only to the current month's number; the revision of the previous two months is also new information. In the November report, the surprise of the headline number was negative 96,000, and with revisions, the total negative information was 174,000 jobs."
+     ]
+    },
+    {
+     "h": "Research evidence: Asymmetric, cycle-dependent, and revision-sensitive response",
+     "t": [
+      "Kuttner, using federal funds futures data, showed that the response of bond yields to the anticipated change in the rate is almost zero and to the unanticipated component is large and significant; therefore, what shifts the curve is the revision of the policy path. Faust et al. also measured the high-frequency response of exchange rates and interest rates to macro announcements and showed that stronger-than-expected news strengthens the dollar on the same day.",
+      "Andersen, Bollerslev, Diebold, and Vega showed that surprises create jumps in the conditional mean and that bad news has a larger effect than good news. Boyd, Hu, and Jagannathan found that news of rising unemployment during an expansion is usually good news for stocks, because during these periods, interest rate information is dominant.",
+      "Regarding revisions, Aruoba showed that U.S. macro data revisions do not have a zero mean, are large relative to the variables themselves, and are predictable with information available at the time of release. Gilbert also showed that the S&P 500 return on the release day is related to future nonfarm payroll revisions, and this relationship is positive in expansions and negative in recessions.",
+      "“The central bank drives with a map whose data is months old; no wonder it sometimes brakes too late and sometimes lets go too late.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Analytical framework: Four inputs for the release-day model",
+     "t": [
+      "First input, total surprise: The headline number minus the median forecast, plus the sum of the previous two months' revisions. Approximate the dispersion from the forecast range and standardize the surprise.",
+      "Second input, employment breakeven point: When the labor supply shrinks, a zero number is not necessarily weak. The estimate cited by Fortune puts the breakeven point at about 20,000 jobs per month; thus, the negative 6,000 number is only 26,000 jobs below breakeven, and the unemployment rate fell as the labor force shrank.",
+      "Third input, pre-release pricing: Before the November report, federal funds futures had priced in 27 basis points of tightening for December and 84 basis points for the coming year. The steeper the priced-in path, the greater the room for downward revision.",
+      "Fourth input, consistent or conflicting data: The four-week moving average of jobless claims has reached 187,000, the lowest since June 1969. When two labor market indicators are conflicting, the curve's sensitivity to each becomes lower."
+     ]
+    },
+    {
+     "h": "Example using today's data: From the November surprise to the next report scenario",
+     "t": [
+      "Step 1, standard surprise: Using the rule of thumb \"range divided by 4\" for the standard deviation of forecasts, the dispersion is 40,000 jobs, and the negative 96,000 surprise is equal to negative 2.4 standard deviations.",
+      "Step 2, 10-year sensitivity: A drop of nearly 4 basis points against a 96,000-job surprise gives a sensitivity of about 4.17 basis points per 100,000 jobs or 1.67 basis points per standard deviation.",
+      "Step 3, 2s10s sensitivity ratio: In the December 1 data release, the 2-year yield went from 4.802 to 4.832 percent (3.0 basis points) and the 10-year from 5.007 to 5.031 percent (2.4 basis points); a ratio of 1.25. With this ratio, the estimated 2-year movement on the November report day is about 5 basis points and the curve steepening is about 1 basis point. This is an estimate, not an observation.",
+      "Step 4, slope in subsequent weeks: The 2s10s slope was 14 basis points on December 11, 17 basis points on December 18, and 16 basis points today. This means the release-day effect is small compared to the Federal Reserve's decision and inflation data.",
+      "Step 5, hypothetical scenario: If the next report has a hypothetical positive surprise of 100,000 jobs, with the same sensitivities, the 10-year will rise by about 4.17 and the 2-year by about 5.21 basis points, and the slope will flatten by 1.04 basis points. For a hypothetical one-million-dollar bond with a hypothetical duration of 8, a 4.17 basis point move is about 3,336 USD in value change. The market had priced in an 80 percent probability for a January rate hike by December 21; a positive surprise will have a smaller effect on this basis than a negative surprise."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "The sensitivities in this example are derived from one or two events, and the 1.25 ratio relates to other data; research shows that the response is asymmetric and changes with the cycle stage. Estimate each coefficient with a sample of several releases.",
+      "Revisions are large and sometimes predictable; relying on the initial number alone can lead to a misinterpretation of the trend. Also, in the low-liquidity weeks at the end of the year, the curve movement may appear larger than it actually is. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you accounted for the surprise and the two-month prior revision together?",
+    "Have you divided the surprise by the dispersion of forecasts?",
+    "Have you updated the employment breakeven point with the change in labor supply?",
+    "Have you recorded the priced-in rate path before the release?",
+    "Have you estimated the 2-year and 10-year sensitivities separately?"
+   ],
+   "mistakes": [
+    "Reading a negative employment number as a recession without considering the shrinking labor force.",
+    "Ignoring previous months' revisions in calculating the surprise.",
+    "Assuming symmetric sensitivity for good and bad news.",
+    "Generalizing a one-day response to the multi-week trend of the curve slope."
+   ],
+   "terms": [
+    [
+     "Nonfarm Payrolls",
+     "The monthly estimate of the change in the number of U.S. nonfarm jobs published by the Bureau of Labor Statistics."
+    ],
+    [
+     "Bull Steepening",
+     "A state where the short-maturity yield decreases more than the long-maturity yield and the curve slope increases."
+    ],
+    [
+     "Standardized Surprise",
+     "The difference between the actual number and the median forecast, divided by the dispersion of forecasts."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلکردنی کاریگەریی هەواڵی دامەزراندنی کەرتی نائابووری (Nonfarm Payrolls) لەسەر پێکهاتەی چەماوە",
+   "dek": "ڕێبەری تیۆری و کردەیی بۆ مۆدێلکردنی کاردانەوەی ماوەکانی کورتخایەن و درێژخایەنی قەواڵەی خەزێنە بەرامبەر ڕاپۆرتی دامەزراندنی کەرتی نائابووری: لە سەرسوڕمانی ستاندارد و پێداچوونەوەکانەوە تا خەمڵاندنی گۆڕانی لاریی 2s10s بە داتاکانی مانگی کانوونی یەکەم.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ڕاپۆرتی نەرێنیی مانگی تشرینی دووەم و چەماوەیەک کە هێشتا ئەرێنییە",
+     "t": [
+      "ڕاپۆرتی دامەزراندنی مانگی تشرینی دووەمی ئەمریکا نیشانی دا کە دامەزراندنی کەرتی نائابووری (Nonfarm Payrolls) بە نزیکەیی بێ گۆڕان بوو و 6000 هەلی کار کەمی کرد، لە کاتێکدا ئابووریناسان پێشبینی نزیکەی 90000 هەلی کاری نوێیان دەکرد و مەودای پێشبینییەکان لە 50000 تا 210000 بوو. ژمارەکانی مانگی ئەیلوول و تشرینی یەکەمیش بە کۆی گشتی 78000 هەلی کار بە کەمتر پێداچوونەوەیان بۆ کرا و ڕێژەی بێکاری لە 4.1 بۆ 4.0 لەسەد دابەزی.",
+      "کاردانەوەی دەستبەجێی بازاڕ ڕوون بوو: سوودی قەواڵەی دەساڵە نزیکەی 4 خاڵی بنچینەیی دابەزی و گەیشتە 5.04 لەسەد، پێوەرەی دۆلار لە 105.14 بۆ 104.86 دابەزی و زێڕ نزیکەی 2.5 لەسەد بەرز بووەوە. ئەمڕۆ سوودی قەواڵەی دەساڵە 5.02 لەسەد و سوودی دووساڵە 4.86 لەسەد و لاریی چەماوەی دوو بۆ دە ساڵ (2s10s) ئەرێنی 16 خاڵی بنچینەیییە؛ پێوەرەی دۆلار لە 106.16 و زێڕ لە 3607.3 دۆلار تۆمار کراون."
+     ]
+    },
+    {
+     "h": "چەمک: سەرسوڕمانی ستاندارد و هەستیاریی هەر ماوەیەک",
+     "t": [
+      "بۆ مۆدێلکردنی کاریگەریی هەواڵی دامەزراندن لەسەر پێکهاتەی چەماوە، سەرەتا سەرسوڕمان (Surprise) پێناسە دەکەین: ژمارەی ڕاستەقینە کەمکردنەوەی ناوەندی پێشبینییەکان. لەبەر ئەوەی قەبارەی سەرسوڕمان بەبێ پێوەر واتای نییە، دابەشی دەکەین بەسەر پەرتبوونی پێشبینییەکاندا تا «سەرسوڕمانی ستاندارد» بەدەست بێت. پاشان گۆڕانی سوودی هەر ماوەیەک یەکسانە بە هەستیاریی ئەو ماوەیە لێکدانی سەرسوڕمانی ستاندارد.",
+      "لاریی چەماوە لە جیاوازیی ئەم هەستیارییانە دروست دەبێت. ماوەی کورتخایەن زیاتر کاردانەوەی دەبێت بەرامبەر ڕێڕەوی چاوەڕوانکراوی ڕێژەی سیاسەتی نەختینەیی و ماوەی درێژخایەن جگە لەوە، قەرەبووی کات (Term Premium) و چاوەڕوانییە درێژخایەنەکانی هەڵاوسانی تێدایە. ئەگەر هەواڵێکی لاواز سوودی دووساڵە زیاتر لە دەساڵە دابەزێنێت، چەماوەکە «بەرزبوونەوەی گا» (Bull Steepening) ئەزموون دەکات و هەواڵی بەهێز بەزۆری «تەختبوونی ورچ» (Bear Flattening) دروست دەکات.",
+      "خاڵی گرنگ: بازاڕ تەنها کاردانەوەی بۆ ژمارەی مانگی ئێستا نییە؛ پێداچوونەوەی دوو مانگی پێشووش زانیاریی تازەیە. لە ڕاپۆرتی تشرینی دووەمدا، سەرسوڕمانی ژمارەی سەرەکی نەرێنی 96000 و لەگەڵ پێداچوونەوەکاندا کۆی زانیارییەکان نەرێنی 174000 هەلی کار بوو."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: وەڵامی نایەکسان، بەستراو بە سووڕ و هەستیار بە پێداچوونەوە",
+     "t": [
+      "کاتنەر بە داتاکانی داهاتووی پارەی فیدراڵی نیشانی دا وەڵامی سوودی قەواڵەکان بۆ گۆڕانی پێشبینیکراوی ڕێژە بە نزیکەیی سفرە و بۆ بەشە پێشبینینەکراوەکە گەورە و واتادارە؛ کەواتە ئەوەی چەماوەکە دەجووڵێنێت پێداچوونەوەی ڕێڕەوی سیاسەتە. فاوست و هاوکارانیش کاردانەوەی خێرای ڕێژەی دراو و ڕێژەی سوود بەرامبەر ڕاگەیاندنە گەورەکان پێوانە کرد و نیشانیان دا هەواڵی بەهێزتر لە چاوەڕوانی، دۆلار لە هەمان ڕۆژدا بەهێز دەکات.",
+      "ئاندێرسن، بۆلێرسێف، دیبۆڵد و ڤێگا نیشانیان دا سەرسوڕمانەکان بازدان لە ناوەندی مەرجدار دروست دەکەن و هەواڵی خراپ کاریگەرییەکی گەورەتری لە هەواڵی باش هەیە. بۆید، هوو و جاگاناتان بۆیان دەرکەوت هەواڵی بەرزبوونەوەی بێکاری لە سەردەمی گەشەدا بەزۆری بۆ پشکەکان هەواڵێکی باشە، چونکە لەم سەردەمەدا زانیارییەکانی پەیوەست بە ڕێژەی سوود زاڵن.",
+      "سەبارەت بە پێداچوونەوەکان، ئاروبا نیشانی دا پێداچوونەوەی داتاکانی ئابووریی ئەمریکا ناوەندی سفر نییە، بەرامبەر بە خودی گۆڕاوەکان گەورەیە و بە زانیارییەکانی کاتی بڵاوکردنەوە دەکرێت پێشبینی بکرێت. گیلبێرت-یش نیشانی دا سوودی S&P 500 لە ڕۆژی بڵاوکردنەوەدا پەیوەندی بە پێداچوونەوەکانی داهاتووی دامەزراندنی کەرتی نائابوورییەوە هەیە و ئەم پەیوەندییە لە گەشەدا ئەرێنی و لە پاشەکشەدا نەرێنییە.",
+      "«بانکی ناوەندی بە نەخشەیەک لێدەخوڕێت کە داتاکانی هی چەند مانگ لەمەوبەرن؛ سەیر نییە کە هەندێک جار درەنگ برێک دەگرێت و هەندێک جار درەنگ بەری دەدات.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار دەرەنجام بۆ مۆدێلی ڕۆژی بڵاوکردنەوە",
+     "t": [
+      "دەرەنجامی یەکەم، سەرسوڕمانی تەواو: ژمارەی سەرەکی کەمکردنەوەی ناوەندی پێشبینی، لەگەڵ کۆی پێداچوونەوەی دوو مانگی پێشوو. پەرتبوون لە مەودای پێشبینییەکانەوە خەمڵاندن بکەن و سەرسوڕمانەکە ستاندارد بکەن.",
+      "دەرەنجامی دووەم، خاڵی یەکسانیی دامەزراندن: کاتێک دابینکردنی هێزی کار بچووک دەبێتەوە، ژمارەی سفر بە زۆرەملێ لاواز نییە. خەمڵاندنێک کە فۆرچوون گێڕاویەتییەوە خاڵی یەکسانی بە نزیکەی 20000 هەلی کار لە مانگێکدا دەزانێت؛ کەواتە ژمارەی نەرێنی 6000 تەنها 26000 هەلی کار لە خوار خاڵی یەکسانییەوەیە و ڕێژەی بێکاری بە بچووکبوونەوەی هێزی کار دابەزی.",
+      "دەرەنجامی سێیەم، نرخاندن پێش بڵاوکردنەوە: پێش ڕاپۆرتی تشرینی دووەم، داهاتووی پارەی فیدراڵی 27 خاڵی بنچینەیی گرژبوونی بۆ کانوونی یەکەم و 84 خاڵی بنچینەیی بۆ ساڵی داهاتوو نرخاندبوو. هەرچەند ڕێڕەوی نرخاندنکراو توندتر بێت، بۆشایی پێداچوونەوەی دابەزین زیاترە.",
+      "دەرەنجامی چوارەم، داتاکانی هاوتەریب یان دژبەر: ناوەندی چوار هەفتەیی داواکارانی بیمەی بێکاری گەیشتووەتە 187000، کەمترین لە حوزەیرانی 1969. کاتێک دوو پێوەری بازاڕی کار ناهەماهەنگن، هەستیاریی چەماوەکە بەرامبەر هەر کامیان کەمتر دەبێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لە سەرسوڕمانی تشرینی دووەمەوە تا سیناریۆی ڕاپۆرتی داهاتوو",
+     "t": [
+      "هەنگاوی 1، سەرسوڕمانی ستاندارد: بە یاسای خەمڵاندنی «مەودا دابەشی 4» بۆ لادانی پێوانەیی پێشبینییەکان، پەرتبوون 40000 هەلی کارە و سەرسوڕمانی نەرێنی 96000 یەکسانە بە نەرێنی 2.4 لادانی پێوانەیی.",
+      "هەنگاوی 2، هەستیاریی دەساڵە: دابەزینی نزیکەی 4 خاڵی بنچینەیی بەرامبەر سەرسوڕمانی 96000 هەلی کار، هەستیارییەکی نزیکەی 4.17 خاڵی بنچینەیی بەرامبەر هەر 100000 هەلی کار یان 1.67 خاڵی بنچینەیی بەرامبەر هەر لادانێکی پێوانەیی دەدات.",
+      "هەنگاوی 3، ڕێژەی هەستیاریی دوو بۆ دە: لە بڵاوکردنەوەی داتای 1ی کانوونی یەکەم، سوودی دووساڵە لە 4.802 بۆ 4.832 لەسەد (3.0 خاڵی بنچینەیی) و دەساڵە لە 5.007 بۆ 5.031 لەسەد (2.4 خاڵی بنچینەیی) چوو؛ ڕێژەی 1.25. بەم ڕێژەیە، جووڵەی خەمڵێنراوی دووساڵە لە ڕۆژی ڕاپۆرتی تشرینی دووەم نزیکەی 5 خاڵی بنچینەیی و بەرزبوونەوەی چەماوەکە نزیکەی 1 خاڵی بنچینەیییە. ئەمە خەمڵاندنە، نەک بینین.",
+      "هەنگاوی 4، لاری لە هەفتەکانی دواتر: لاریی 2s10s لە 11ی کانوونی یەکەم 14 خاڵی بنچینەیی، لە 18ی کانوونی یەکەم 17 خاڵی بنچینەیی و ئەمڕۆ 16 خاڵی بنچینەیی بوو. واتە کاریگەریی ڕۆژی بڵاوکردنەوە بەرامبەر بڕیاری فیدراڵ ڕیزێرو و داتاکانی هەڵاوسان بچووکە.",
+      "هەنگاوی 5، سیناریۆی گریمانەیی: ئەگەر ڕاپۆرتی داهاتوو سەرسوڕمانی ئەرێنیی گریمانەیی 100000 هەلی کاری هەبێت، بە هەمان هەستیارییەکان دەساڵە نزیکەی 4.17 و دووساڵە نزیکەی 5.21 خاڵی بنچینەیی بەرز دەبێتەوە و لاری 1.04 خاڵی بنچینەیی تەختتر دەبێت. بۆ قەواڵەی گریمانەیی یەک ملیۆن دۆلاری بە ماوەی گریمانەیی 8، جووڵەی 4.17 خاڵی بنچینەیی نزیکەی 3336 دۆلار گۆڕانی بەهایە. بازاڕ تا 21ی کانوونی یەکەم ئەگەری 80 لەسەد بۆ بەرزکردنەوەی ڕێژە لە کانوونی دووەم نرخاندبوو؛ سەرسوڕمانی ئەرێنی لەسەر ئەم بنەمایە کاریگەرییەکی بچووکتر لە سەرسوڕمانی نەرێنی دەبێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "هەستیارییەکانی ئەم نموونەیە لە یەک یان دوو ڕووداو بەدەست هاتوون و ڕێژەی 1.25 پەیوەستە بە داتایەکی تر؛ توێژینەوەکان نیشانی دەدەن کاردانەوەکە نایەکسانە و بە قۆناغی سووڕەکە دەگۆڕێت. هەر هاوکۆلکەیەک بە نموونەیەک لە چەند بڵاوکردنەوەیەک خەمڵاندن بکە.",
+      "پێداچوونەوەکان گەورە و هەندێک جار پێشبینیکراون؛ پشت بەستن بە ژمارەی سەرەتایی بە تەنها دەکرێت ببێتە هۆی تێگەیشتنی هەڵە لە ڕەوتەکە. هەروەها لە هەفتەکانی کەم-نەختینەیی کۆتایی ساڵدا، جووڵەی چەماوەکە لەوانەیە لە ڕاستی گەورەتر ببینرێت. ئەم بابەتە پەروەردەیییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "سەرسوڕمانەکەت لەگەڵ پێداچوونەوەی دوو مانگی پێشوو بەیەکەوە حیساب کردووە؟",
+    "سەرسوڕمانەکەت دابەشی پەرتبوونی پێشبینییەکان کردووە؟",
+    "خاڵی یەکسانیی دامەزراندنت بە گۆڕانی دابینکردنی هێزی کار نوێ کردووەتەوە؟",
+    "ڕێڕەوی ڕێژەی نرخاندنکراو پێش بڵاوکردنەوەت تۆمار کردووە؟",
+    "هەستیاریی دووساڵە و دەساڵەت بە جیا خەمڵاندووە؟"
+   ],
+   "mistakes": [
+    "خوێندنەوەی ژمارەی نەرێنیی دامەزراندن وەک پاشەکشە بەبێ سەرنجدان بە بچووکبوونەوەی هێزی کار.",
+    "فەرامۆشکردنی پێداچوونەوەی مانگەکانی پێشوو لە حیسابکردنی سەرسوڕماندا.",
+    "گریمانەی هەستیاریی یەکسان بۆ هەواڵی باش و خراپ.",
+    "گشتاندنی کاردانەوەی یەک ڕۆژ بۆ ڕەوتی چەند هەفتەیی لاریی چەماوە."
+   ],
+   "terms": [
+    [
+     "Nonfarm Payrolls",
+     "خەمڵاندنی مانگانەی گۆڕانی ژمارەی هەلی کاری کەرتی نائابووریی ئەمریکا کە ئیدارەی ئاماری کار بڵاوی دەکاتەوە."
+    ],
+    [
+     "Bull Steepening",
+     "حاڵەتێک کە سوودی ماوەی کورتخایەن زیاتر لە درێژخایەن دابەزێت و لاریی چەماوە زیاتر بێت."
+    ],
+    [
+     "Standardized Surprise",
+     "جیاوازیی ژمارەی ڕاستەقینە لەگەڵ ناوەندی پێشبینی، دابەشی پەرتبوونی پێشبینییەکان."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2263,5 +2429,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:52+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:58+00:00"
+  }
  }
 }

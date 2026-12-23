@@ -423,6 +423,176 @@
      "نرخ اجارهٔ طلا؛ نرخی که دارندهٔ طلا با قرض‌دادن فلز دریافت می‌کند و تقریبی از بازده تسهیلات آن است."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the impact of real interest rate changes on the opportunity cost of holding gold",
+   "dek": "An educational guide to quantifying the opportunity cost of holding one ounce of gold in terms of the real yield of U.S. Treasury Inflation-Protected Securities (TIPS); from defining 'net carry' to calculating the dollar impact of each percentage point change in the real rate, step-by-step using today's data.",
+   "sections": [
+    {
+     "h": "Context: Ten-year real yield near 2.9% and gold under pressure",
+     "t": [
+      "COMEX gold futures closed at 3607.3 USD on December 22. On December 21, spot gold fell 0.9% to 3625.57 USD, as the ten-year Treasury yield rose back above 5% and traders priced in an 85% probability of a 25 basis point Federal Reserve rate hike in January.",
+      "The real yield on ten-year inflation-indexed bonds (DFII10) was 2.84% on December 18; this rate was 1.93% on December 31, 2025, and reached 2.95% on December 3, the highest level of the year. On that same day, December 18, the nominal yield was 4.98% and the implied breakeven inflation was 2.14 percentage points. The ten-year nominal yield closed at 5.02% on December 21, and according to TIPSWatch, the ten-year real yield had risen by 28 basis points just from November 1 to early December.",
+      "On the other hand, rate-insensitive demand is prominent: net purchases by central banks and official institutions are estimated at approximately 321 tons in one quarter, the largest quarterly volume since the fourth quarter of 2024. Gold is now 28.7% below its closing peak of 5318.40 USD on January 29, and the dollar index has risen 7.85% in one year."
+     ]
+    },
+    {
+     "h": "Concept: Opportunity cost, real rate, and net carry of gold",
+     "t": [
+      "Gold generates no cash flow; therefore, the opportunity cost of holding it is the risk-free real yield that the holder foregoes. The closest market proxy for this rate is the yield on TIPS with a maturity matching the investor's horizon. Ang, Bekaert, and Wei demonstrated that changes in the nominal rate must stem from changes in the real rate, expected inflation, or the inflation risk premium, and that the unconditional U.S. real rate curve has been approximately flat at around 1.3%.",
+      "The 'net carry' of gold can be expressed as: real yield minus the gold lease rate minus storage and insurance costs. The lease rate is the income that a large holder earns by lending gold, and research suggests that the convenience yield of gold is better approximated by the lease rate than by the interest-adjusted spread.",
+      "A caveat: TIPS yields are not identical to the pure real rate. Gürkaynak, Sack, and Wright, in estimating the TIPS curve, attempted to isolate the liquidity premium of these securities and extract underlying inflation expectations; therefore, in sensitivity analysis, a portion of the change in TIPS yields may be a change in liquidity rather than a change in the real cost of money."
+     ]
+    },
+    {
+     "h": "Research evidence: Strong, but unstable correlation",
+     "t": [
+      "Erb and Harvey, using month-end data from the inception of TIPS trading in 1997, found a correlation of -0.82 between the ten-year TIPS real yield and the real price of gold; however, in a longer U.K. sample, this correlation reached -0.31 and explained only 9% of the changes in the real price of gold. They also warned that a high real price of gold in the past has been associated with low subsequent returns.",
+      "Hanson and Stein showed that on Federal Reserve decision days, a 100 basis point increase in the two-year nominal yield is associated with a 42 basis point increase in the forward ten-year real rate; meaning monetary policy has a direct channel to the long-term real rate and, consequently, to the opportunity cost of gold.",
+      "Baur and Lucey showed that gold is, on average, a hedge for stocks and a safe haven under extreme conditions, but this property is short-lived. A Kitco report from Saxo Bank also notes that in 2022 and 2023, the price of gold decoupled from real yields, and in 2026, even gold fund flows showed this decoupling, which was largely attributed to government fiscal concerns."
+     ]
+    },
+    {
+     "h": "Analytical framework: From real rate to dollar cost per ounce",
+     "t": [
+      "Match the reference maturity with the holding horizon: use the five-year real yield for a short horizon and the ten-year for a long horizon; on December 18, these were 2.69% and 2.84%, respectively.",
+      "Calculate the dollar opportunity cost: gold price multiplied by the real yield; then subtract the lease rate and add storage costs to arrive at the net carry.",
+      "Assess sensitivity with rolling regressions: estimate the monthly real return of gold against the change in real yields and compare the coefficient across separate windows, as the relationship has broken down in periods such as 2022 and 2023.",
+      "Do not discard control variables: central bank demand and the dollar index explain a portion of gold's movement independent of the real rate.",
+      "“In a world where money is made with a click, scarcity becomes the greatest economic story of all.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Example using today's data: Dollar price per percentage point of real rate",
+     "t": [
+      "Step 1, annual opportunity cost: With a price of 3607.3 USD and a real yield of 2.84%, holding one ounce annually results in 102.45 USD of foregone real income; that is 8.54 USD per month.",
+      "Step 2, impact of the real rate increase in 2026: The real yield has risen from 1.93% to 2.84%, an increase of 0.91 percentage points; this increase alone has raised the annual opportunity cost per ounce by 32.83 USD.",
+      "Step 3, nominal breakeven return: For holding gold to be on par with nominal bonds, it must grow by approximately 2.84% real rate plus 2.14% breakeven inflation, totaling 4.98%. With an assumed storage and insurance cost of 0.12%, the threshold is 5.1% and the equivalent price one year later is 3791.27 USD.",
+      "Step 4, sensitivity to Federal Reserve decisions: If the two-year yield rises by 25 basis points on a decision day (hypothetical), using the Hanson and Stein coefficient, the forward ten-year real rate increases by approximately 10.5 basis points, and the annual opportunity cost per ounce increases by 3.79 USD.",
+      "Step 5, explanatory power: The square of the -0.82 correlation is 67.2%; meaning in the U.S. sample since 1997, about two-thirds of the changes in the real price of gold have moved in tandem with real yields, compared to 9% in the longer U.K. sample. A simplistic ratio also shows that gold has fallen 28.7% from its January 29 peak, while the real yield has risen from 1.94% to 2.95%, or 1.01 percentage points; equivalent to a 28.42% decline per percentage point. A portion of this figure is related to a strong dollar and other factors, and it should not be interpreted as a causal coefficient."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "Instability of the relationship: The -0.82 negative correlation belongs to the post-1997 sample and weakens to -0.31 in the longer U.K. sample; mechanical use of a fixed coefficient is a model risk.",
+      "Decoupling of gold from real rates: In periods where central bank buying or fiscal concerns are dominant, gold may not fall despite high real yields; current official demand increases such risk for single-factor models.",
+      "Data mismatch: Gold prices, nominal yields, and real yields in this example come from different days (December 18 to 22), and storage costs and two-year yield changes are hypothetical. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "You have matched the TIPS maturity with the holding horizon.",
+    "You have converted the opportunity cost into dollars per ounce, not just a percentage.",
+    "You have included the lease rate and storage costs in the net carry.",
+    "You have tested the sensitivity coefficient in rolling windows and periods of decoupling.",
+    "You have analyzed Federal Reserve decision days separately."
+   ],
+   "mistakes": [
+    "Equating TIPS yields with the pure real rate and ignoring the liquidity premium.",
+    "Attributing the entire decline in gold to real rates and forgetting the dollar and official demand.",
+    "Using nominal yields instead of real yields for opportunity cost.",
+    "Assuming the negative correlation between gold and real rates is constant."
+   ],
+   "terms": [
+    [
+     "Real Yield",
+     "Real yield; the yield on inflation-indexed bonds that the holder receives after adjusting for inflation."
+    ],
+    [
+     "Opportunity Cost of Gold",
+     "Gold opportunity cost; the risk-free real income that is foregone by holding non-interest-bearing gold."
+    ],
+    [
+     "Lease Rate",
+     "Gold lease rate; the rate that a gold holder receives by lending the metal, and an approximation of its convenience yield."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمکردنەوەی کاریگەری گۆڕانکارییەکانی ڕێژەی سوودی ڕاستەقینە لەسەر تێچووی هەلی هەڵگرتنی زێڕ",
+   "dek": "فێرکاریی کەمکردنەوەی تێچووی هەلی هەڵگرتنی یەک ئۆنسە زێڕ بەپێی قازانجی ڕاستەقینەی قەواڵە داراییەکانی بەستراو بە هەڵاوسانی ئەمریکا (TIPS)؛ لە پێناسەی «هەڵگرتنی پوخت» (Net Carry) تا ژماردنی دۆلاریی کاریگەری هەر یەکەیەک لەسەدی گۆڕانکاری ڕێژەی ڕاستەقینە، بە شێوەی هەنگاو بە هەنگاو لەسەر داتای ئەمڕۆ.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: قازانجی ڕاستەقینەی دە ساڵە نزیکەی 2.9 لەسەدە و زێڕ لەژێر گوشاردایە",
+     "t": [
+      "گرێبەستی داهاتووی زێڕی کامێکس لە 22ی کانوونی یەکەم لەسەر 3607.3 دۆلار داخرا. لە 21ی کانوونی یەکەم زێڕی نەقد 0.9 لەسەد دابەزی و گەیشتە 3625.57 دۆلار، هاوکات لەگەڵ ئەوەی قازانجی دە ساڵەی خەزێنە بۆ سەرووی 5 لەسەد گەڕایەوە و مامەڵەکاران ئەگەری 85 لەسەدیان بۆ بەرزکردنەوەی 25 خاڵی بنەڕەتی ڕێژەی فیدراڵ ڕیزێڤ لە کانوونی دووەمدا نرخاند.",
+      "قازانجی ڕاستەقینەی قەواڵە دە ساڵەکانی بەستراو بە هەڵاوسان (DFII10) لە 18ی کانوونی یەکەم 2.84 لەسەد بوو؛ ئەم ڕێژەیە لە 31ی کانوونی یەکەمی 2025 بەرامبەر 1.93 لەسەد بوو و لە 3ی کانوونی یەکەم گەیشتە 2.95 لەسەد، کە بەرزترین ئاستی ساڵ بوو. لە هەمان ڕۆژی 18ی کانوونی یەکەم، قازانجی ئەسمی 4.98 لەسەد و هەڵاوسانی سەربەسەر 2.14 خاڵی بنەڕەتی بوو. قازانجی ئەسمی دە ساڵە لە 21ی کانوونی یەکەم لەسەر 5.02 لەسەد داخرا و بەپێی نووسینی تیپس‌واچ، قازانجی ڕاستەقینەی دە ساڵە تەنها لە 1ی تشرینی دووەم تا سەرەتای کانوونی یەکەم 28 خاڵی بنەڕەتی بەرز ببووەوە.",
+      "لە لایەکی ترەوە، داواکاریی بێ هەستیار بە ڕێژەی سوود بەرچاوە: کڕینی پوختی بانکە ناوەندییەکان و دامەزراوە فەرمییەکان بە نزیکەی 321 تەن لە وەرزێکدا خەمڵێنراوە کە گەورەترین قەبارەی وەرزییە لە سێ مانگی چوارەمی 2024ەوە. زێڕ ئێستا 28.7 لەسەد لە خوار لووتکەی داخستنی 5318.40 دۆلاریی 29ی کانوونی دووەمە و پێنوێنی دۆلار لە ساڵێکدا 7.85 لەسەد بەرز بووەتەوە."
+     ]
+    },
+    {
+     "h": "چەمک: تێچووی هەل، ڕێژەی ڕاستەقینە و هەڵگرتنی پوختی زێڕ",
+     "t": [
+      "زێڕ هیچ جەریانێکی نەقدی نییە؛ کەواتە تێچووی هەلی هەڵگرتنی، ئەو قازانجە ڕاستەقینە بێ مەترسییەیە کە خاوەنەکەی لە دەستی دەدات. نزیکترین نوێنەری بازاڕیی ئەم ڕێژەیە، قازانجی قەواڵەکانی TIPSـە کە لەگەڵ ئاسۆی وەبەرهێنەردا هاوتەمەن بێت. ئانگ، بەکارەت و وەی نیشانیان دا گۆڕانی ڕێژەی ئەسمی دەبێت لە گۆڕانی ڕێژەی ڕاستەقینە، هەڵاوسانی چاوەڕوانکراو یان قەرەبووی مەترسی هەڵاوسانەوە بێت و چەماوەی ڕێژەی ڕاستەقینەی بێ مەرجی ئەمریکا نزیکەی 1.3 لەسەد بووە.",
+      "«هەڵگرتنی پوخت» (Net Carry)ـی زێڕ دەکرێت بەم شێوەیە بنووسرێت: قازانجی ڕاستەقینە کەمکردنەوەی ڕێژەی کرێی زێڕ (Lease Rate) کەمکردنەوەی تێچووی کۆگاکردن و بیمە. ڕێژەی کرێ هەمان ئەو داهاتەیە کە خاوەنی گەورە بە قەرزدانی زێڕ بەدەستی دەهێنێت و توێژینەوەکان نیشانی دەدەن قازانجی ئاسانکاری (Convenience Yield)ـی زێڕ بە ڕێژەی کرێ باشتر لە سپڕێدی ڕێکخراو بە سوود خەمڵێندراوە.",
+      "ئاگادارییەک: قازانجی TIPS هەمان ڕێژەی ڕاستەقینەی پوخت نییە. گورکایناک، ساک و ڕایت لە خەمڵاندنی چەماوەی TIPS هەوڵیان دا قەرەبووی شلێتی (Liquidity) ئەم قەواڵانە جیا بکەنەوە و چاوەڕوانییە هەڵاوسانییە بنەڕەتییەکان دەربهێنن؛ بۆیە لە شیکاریی هەستیاریدا، بەشێک لە گۆڕانی قازانجی TIPS ڕەنگە گۆڕانی شلێتی بێت نەک گۆڕانی تێچووی ڕاستەقینەی پارە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: پەیوەندیی بەهێز، بەڵام ناجێگیر",
+     "t": [
+      "ئێرب و هارڤی بە داتای کۆتایی مانگ لە سەرەتای مامەڵەکانی TIPS لە 1997 پەیوەندیی قازانجی ڕاستەقینەی دە ساڵەی TIPS و نرخی ڕاستەقینەی زێڕیان بە نێگەتیڤ 0.82 بەدەستهێنا؛ بەڵام لە نموونەی درێژتری بەریتانیادا ئەم پەیوەندییە گەیشتە نێگەتیڤ 0.31 و تەنها 9 لەسەدی گۆڕانکارییەکانی نرخی ڕاستەقینەی زێڕی ڕوونکردەوە. ئەوان هەروەها هۆشدارییان دا کە نرخی ڕاستەقینەی بەرزی زێڕ لە ڕابردوودا لەگەڵ قازانجی نزمی دواتردا هاوڕێ بووە.",
+      "هێنسن و ستەین نیشانیان دا لە ڕۆژانی ڕاگەیاندنی بڕیاری فیدراڵ ڕیزێڤ، بەرزبوونەوەی 100 خاڵی بنەڕەتی قازانجی ئەسمی دوو ساڵە لەگەڵ بەرزبوونەوەی 42 خاڵی بنەڕەتی ڕێژەی ڕاستەقینەی پێشووی دە ساڵە هاوڕێیە؛ واتە سیاسەتی دراویی کەناڵێکی ڕاستەوخۆی بۆ ڕێژەی ڕاستەقینەی درێژخایەن و لە ئەنجامدا بۆ تێچووی هەلی زێڕ هەیە.",
+      "باوەر و لووسی نیشانیان دا زێڕ بە تێکڕا داپۆشەری مەترسی پشکەکان و لە بارودۆخی تونددا پەناگەی ئارامە، بەڵام ئەم تایبەتمەندییە کورتخایەنە. ڕاپۆرتی کیتکۆ لە ساکسۆبانکیش بیر دەهێنێتەوە کە لە 2022 و 2023 نرخی زێڕ لە قازانجی ڕاستەقینە جیا بووەوە و لە 2026 تەنانەت جەریانی سندووقەکانی زێڕیش ئەم جیابوونەوەیەیان نیشان دا کە بە زۆری بۆ نیگەرانییە داراییەکانی حکومەتەکان گەڕێندرایەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: لە ڕێژەی ڕاستەقینەوە بۆ دۆلاری تێچوو بەپێی هەر ئۆنسەیەک",
+     "t": [
+      "ماوەی پێگەیشتنی سەرچاوە لەگەڵ ئاسۆی هەڵگرتن هاوتەریب بکەن: بۆ ئاسۆی کورت قازانجی ڕاستەقینەی پێنج ساڵە و بۆ ئاسۆی درێژ دە ساڵە؛ لە 18ی کانوونی یەکەم ئەم دووانە 2.69 و 2.84 لەسەد بوون.",
+      "تێچووی هەلی دۆلاریی بژمێرن: نرخی زێڕ لێکدانی قازانجی ڕاستەقینە؛ پاشان ڕێژەی کرێ کەم بکەنەوە و تێچووی کۆگاکردن زیاد بکەن تا هەڵگرتنی پوخت بەدەست بێت.",
+      "هەستیاری بە ڕێگرێسیۆنی خولاو (Rolling Regression) بپێون: قازانجی مانگانەی ڕاستەقینەی زێڕ لەسەر گۆڕانی قازانجی ڕاستەقینە بخەمڵێنن و هاوکۆلکەکە لە پەنجەرەی جیاوازدا بەراورد بکەن، چونکە پەیوەندییەکە لە ماوەکانی وەک 2022 و 2023 تێکشکاوە.",
+      "گۆڕاوە کۆنترۆڵییەکان فەرامۆش مەکەن: داواکاریی بانکە ناوەندییەکان و پێنوێنی دۆلار، بەشێک لە جووڵەی زێڕ سەربەخۆ لە ڕێژەی ڕاستەقینە ڕوون دەکەنەوە.",
+      "«لە جیهانێکدا کە پارە بە یەک کلیک دروست دەکرێت، دەگمەنی دەبێتە گەورەترین چیرۆکی ئابووری.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: نرخی دۆلاریی هەر یەکەیەک لەسەد ڕێژەی ڕاستەقینە",
+     "t": [
+      "هەنگاوی 1، تێچووی هەلی ساڵانە: بە نرخی 3607.3 دۆلار و قازانجی ڕاستەقینەی 2.84 لەسەد، هەڵگرتنی یەک ئۆنسە ساڵانە 102.45 دۆلار داهاتی ڕاستەقینەی لەدەستچووی هەیە؛ واتە 8.54 دۆلار لە مانگێکدا.",
+      "هەنگاوی 2، کاریگەری بەرزبوونەوەی ڕێژەی ڕاستەقینە لە ساڵی 2026: قازانجی ڕاستەقینە لە 1.93 بۆ 2.84 لەسەد گەیشتووە، واتە 0.91 خاڵی بنەڕەتی؛ ئەم بەرزبوونەوەیە بە تەنها تێچووی هەلی ساڵانەی هەر ئۆنسەیەک 32.83 دۆلار بەرز کردووەتەوە.",
+      "هەنگاوی 3، قازانجی سەربەسەری ئەسمی: بۆ ئەوەی هەڵگرتنی زێڕ هاوتای قەواڵە ئەسمییەکان بێت، دەبێت نزیکەی 2.84 لەسەد ڕێژەی ڕاستەقینە بە زیادکردنی 2.14 لەسەد هەڵاوسانی سەربەسەر، واتە 4.98 لەسەد، گەشە بکات. بە تێچووی کۆگاکردن و بیمەی گریمانەیی 0.12 لەسەد، ئاستەنگەکە 5.1 لەسەد و نرخی هاوتای یەک ساڵ دواتر 3791.27 دۆلارە.",
+      "هەنگاوی 4، هەستیاری بە بڕیاری فیدراڵ ڕیزێڤ: ئەگەر لە ڕۆژی بڕیاردا قازانجی دوو ساڵە 25 خاڵی بنەڕەتی بەرز بێتەوە (گریمانەیی)، بە هاوکۆلکەی هێنسن و ستەین ڕێژەی ڕاستەقینەی پێشووی دە ساڵە نزیکەی 10.5 خاڵی بنەڕەتی بەرز دەبێتەوە و تێچووی هەلی ساڵانەی هەر ئۆنسەیەک 3.79 دۆلار زیاتر دەبێت.",
+      "هەنگاوی 5، هێزی ڕوونکردنەوە: دووجای پەیوەندیی نێگەتیڤ 0.82 بەرامبەر 67.2 لەسەدە؛ واتە لە نموونەی ئەمریکا لە 1997 نزیکەی دوو لەسەر سێی گۆڕانکارییەکانی نرخی ڕاستەقینەی زێڕ لەگەڵ قازانجی ڕاستەقینە هاوجووڵە بووە، بەرامبەر 9 لەسەد لە نموونەی درێژی بەریتانیا. ڕێژەیەکی سادەکارانەش نیشان دەدات زێڕ لە لووتکەی 29ی کانوونی دووەم 28.7 لەسەد دابەزیوە، لە کاتێکدا قازانجی ڕاستەقینە لە 1.94 بۆ 2.95 لەسەد، واتە 1.01 خاڵی بنەڕەتی، گەیشتووە؛ هاوتای 28.42 لەسەد دابەزین بەپێی هەر یەکەیەک لەسەد. بەشێک لەم ژمارەیە پەیوەندی بە دۆلاری بەهێز و هۆکارەکانی ترەوە هەیە و نابێت وەک هاوکۆلکەی هۆکاری بخوێنرێتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "ناجێگیریی پەیوەندییەکە: پەیوەندیی نێگەتیڤ 0.82 سەر بە نموونەی دوای 1997ـە و لە نموونەی درێژی بەریتانیا تا نێگەتیڤ 0.31 لاواز دەبێت؛ بەکارهێنانی میکانیکیی هاوکۆلکەیەکی جێگیر، مەترسی مۆدێلەکەیە.",
+      "جیابوونەوەی زێڕ لە ڕێژەی ڕاستەقینە: لەو ماوانەی کە کڕینی بانکە ناوەندییەکان یان نیگەرانیی دارایی زاڵە، زێڕ ڕەنگە سەرەڕای قازانجی ڕاستەقینەی بەرز دانەبەزێت؛ داواکاریی فەرمیی ئێستا مەترسییەکی وا بۆ مۆدێلە تاک هۆکارییەکان بەرز دەکاتەوە.",
+      "نەگونجانی داتا: نرخی زێڕ، قازانجی ئەسمی و قازانجی ڕاستەقینە لەم نموونەیەدا لە ڕۆژانی جیاواز (18 تا 22ی کانوونی یەکەم) هاتوون و تێچووی کۆگاکردن و گۆڕانی قازانجی دوو ساڵە گریمانەیین. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ماوەی پێگەیشتنی TIPSـتان لەگەڵ ئاسۆی هەڵگرتن هاوتەریب کردووە.",
+    "تێچووی هەلتان بە دۆلار بەپێی هەر ئۆنسەیەک گۆڕیوە، نەک تەنها لەسەد.",
+    "ڕێژەی کرێ و تێچووی کۆگاکردنتان لە هەڵگرتنی پوختدا تۆمار کردووە.",
+    "هاوکۆلکەی هەستیاریتان لە پەنجەرە خولاوەکان و ماوەکانی جیابوونەوەدا تاقی کردووەتەوە.",
+    "ڕۆژانی بڕیاری فیدراڵ ڕیزێڤتان بە جیا لێکۆڵینەوە لێ کردووە."
+   ],
+   "mistakes": [
+    "یەک زانینی قازانجی TIPS لەگەڵ ڕێژەی ڕاستەقینەی پوخت و فەرامۆشکردنی قەرەبووی شلێتی.",
+    "پاڵدانی کۆی دابەزینی زێڕ بۆ ڕێژەی ڕاستەقینە و لەبیرکردنی دۆلار و داواکاریی فەرمی.",
+    "بەکارهێنانی قازانجی ئەسمی لە جیاتی قازانجی ڕاستەقینە بۆ تێچووی هەل.",
+    "گریمانەی جێگیربوونی پەیوەندیی نێگەتیڤی زێڕ و ڕێژەی ڕاستەقینە."
+   ],
+   "terms": [
+    [
+     "Real Yield",
+     "قازانجی ڕاستەقینە؛ قازانجی قەواڵە بەستراوەکان بە هەڵاوسان کە دوای قەرەبووی هەڵاوسان دەگاتە خاوەنەکەی."
+    ],
+    [
+     "Opportunity Cost of Gold",
+     "تێچووی هەلی زێڕ؛ داهاتی ڕاستەقینەی بێ مەترسی کە بە هەڵگرتنی زێڕی بێ سوود لە دەست دەچێت."
+    ],
+    [
+     "Lease Rate",
+     "ڕێژەی کرێی زێڕ؛ ڕێژەیەک کە خاوەنی زێڕ بە قەرزدانی کانزاکە وەریدەگرێت و نزیکەیەکە لە قازانجی ئاسانکارییەکەی."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2215,5 +2385,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:08:20+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:08:21+00:00"
+  }
  }
 }

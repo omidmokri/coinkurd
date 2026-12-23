@@ -390,6 +390,184 @@
      "جدایی بازارها که باعث می‌شود عرضه و تقاضای محلی، مستقل از بنیادها، بر بازده اثر بگذارد."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the impact of European Central Bank balance sheet changes on bond yields",
+   "dek": "A tutorial on quantifying the impact of European Central Bank bond purchases and balance sheet normalization on government bond yields: from elasticities estimated in research to converting a reduction scenario into basis points for German Bund yields and Italian spreads.",
+   "sections": [
+    {
+     "h": "Context: Higher rates and a still-large balance sheet",
+     "t": [
+      "The European Central Bank raised the deposit rate from 2.50% to 2.75% on December 17, 2026; the highest level since March 2025. Subsequently, the 10-year German Bund yield reached above 3.22% on December 22, and the Italian (BTP) bond spread relative to the Bund was 102 basis points on December 16.",
+      "The second channel of monetary policy is the balance sheet. The Eurosystem balance sheet on December 11 shows the Public Sector Purchase Programme (PSPP) portfolio at 1,602.1 billion euros and the Pandemic Emergency Purchase Programme (PEPP) portfolio at 1,245.0 billion euros; figures recorded at amortized cost.",
+      "Eurozone inflation reached 3.7% in November, and the central bank has raised its 2027 inflation forecast from 2.5% to 3.1%. In such conditions, the main question for the bond market is: how many basis points will the shrinking of these two portfolios add to yields?"
+     ]
+    },
+    {
+     "h": "Concept: Yield elasticity to the stock of bonds held by the central bank",
+     "t": [
+      "The \"Stock View\" posits that what keeps yields low is the stock of bonds the central bank has removed from the market, not the monthly flow of purchases. The removal of long-term bonds reduces duration risk from the private sector balance sheet and lowers the term premium.",
+      "In balance sheet normalization (QT), there are two forms: passive, meaning not reinvesting the principal of maturing bonds, and active, meaning selling bonds in the market. Quantifying the impact means multiplying the \"size of the stock change\" by the \"yield elasticity\"; the difficulty lies in estimating this elasticity.",
+      "For peripheral countries, there is a third channel: the presence of a buyer of last resort reduces default risk and redenomination risk, keeping the segmented market integrated; therefore, the impact on the spread may be larger than the impact on the Bund."
+     ]
+    },
+    {
+     "h": "Research evidence: From 65 basis points to \"watching paint dry\"",
+     "t": [
+      "Cœuré, Coeuré, Nguyen, and Ugo, using a government bond demand system, estimated that the 2015 to 2017 purchases reduced Eurozone government bond yields by an average of 65 basis points, with this figure varying between 38 and 83 basis points across countries.",
+      "Krishnamurthy, Nagel, and Vissing-Jorgensen showed for Italy, Spain, and Portugal that 37% of the yield reduction was due to lower default risk, 13% to lower redenomination risk, and 50% to the reduction of the market segmentation effect.",
+      "Doh, Forbes, and Luzzetti found that QT announcements raise bond yields and steepen the curve, the impact of active QT is larger than passive, but QT has not significantly affected bond pricing and liquidity; an interpretation that became known as \"watching paint dry\" for passive QT. Evidence from the US and UK also confirms the direction: Gagnon et al. saw the persistent reduction in long-term rates mainly through the risk premium channel, and Joyce et al. estimated that the 200 billion pound purchase lowered medium and long-term yields by about 100 basis points."
+     ]
+    },
+    {
+     "h": "Analytical framework: Four steps to convert balance sheet to yield",
+     "t": [
+      "Extract the stock from the weekly Eurosystem balance sheet and express its change relative to the total portfolio, not in euros.",
+      "Take the elasticity from purchase estimates and explicitly state the symmetry assumption; since QT evidence shows the passive effect is smaller, consider the resulting number a ceiling.",
+      "For peripheral countries, divide the impact among the three components of default risk, redenomination risk, and segmentation, and monitor each component separately.",
+      "Compare the result with the interest rate effect to clarify the relative weight of the two monetary policy channels."
+     ]
+    },
+    {
+     "h": "Example using today's data: A 10% reduction scenario in government bond holdings",
+     "t": [
+      "Step 1, size of the government portfolio: The sum of PSPP and PEPP is 2847.1 billion euros. A hypothetical 10% reduction means about 284.71 billion euros of bonds that the private sector must absorb.",
+      "Step 2, symmetric elasticity: If reversing 10% of the stock reverses 10% of the 65 basis point purchase effect, the yield increase is about 6.5 basis points, with a country range of 3.8 to 8.3 basis points. On a 3.22% Bund, the ceiling of the effect brings the average yield to about 3.285%.",
+      "Step 3, comparison with rates: Take the 25 basis point deposit rate hike on December 17 as a baseline. The scenario effect is about 0.26 times a rate hike; meaning a 10% reduction in stock acts roughly equivalent to one-quarter of a rate hike in terms of long-term yields, with the difference that the rate effect is mainly on the short end of the curve.",
+      "Step 4, Italian spread: Assume the reduced central bank presence widens the spread by 20 basis points (hypothetical). With the breakdown by Krishnamurthy et al., 7.4 points are from default risk, 2.6 points from redenomination risk, and 10 points from segmentation, and the 102 spread reaches 122 basis points.",
+      "Step 5, UK comparison for sensitivity: With the Joyce estimate, 10% of the 200 billion pound purchase is equivalent to about 10 basis points; higher than the Eurozone average figure and close to the top of the country range, which shows that the 6.5 basis point figure is a reasonable median estimate."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "The assumption of symmetry between purchase and normalization is strong; evidence from Doh, Forbes, and Luzzetti shows that passive QT has a smaller effect and announcements create more displacement than gradual execution.",
+      "Bond yields are simultaneously affected by rate and inflation expectations; 3.7% inflation and the 2027 forecast revision can hide any balance sheet effect. Measure the impact using an event window and not by a simple before-and-after comparison.",
+      "Balance sheet figures are at amortized cost and differ from market value; the 10-year US yield in the site data is 5.02%, and global rate spillovers can also move the Bund; simultaneously, the euro at 1.069 dollars and a -9.14% one-year change shows that part of the monetary policy effect is discharged through the currency channel.",
+      "This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you updated the PSPP and PEPP stock from the weekly balance sheet?",
+    "Have you explicitly written the assumption of symmetry between purchase and normalization?",
+    "Have you estimated the impact for the Bund and the peripheral spread separately?",
+    "Have you compared the result with the effect of a rate hike?",
+    "Have you distinguished between active and passive QT?"
+   ],
+   "mistakes": [
+    "Confusing the monthly purchase flow with the stock of bonds.",
+    "Transferring UK or US elasticity without adjusting for market size.",
+    "Attributing the entire yield change to the balance sheet in a week when the rate has also changed.",
+    "Ignoring the segmentation risk in peripheral countries."
+   ],
+   "terms": [
+    [
+     "Quantitative Tightening (QT)",
+     "Shrinking the central bank balance sheet by not reinvesting maturities or selling bonds."
+    ],
+    [
+     "Term Premium",
+     "The additional yield that an investor requires for holding long-term bonds instead of rolling over short-term bonds."
+    ],
+    [
+     "PEPP",
+     "The European Central Bank's Pandemic Emergency Purchase Programme, which covers mostly government bonds."
+    ],
+    [
+     "Market Segmentation",
+     "Market segmentation that causes local supply and demand to affect yields independently of fundamentals."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمکردنەوەی کاریگەری گۆڕانکارییەکانی باڵانسی بانکی ناوەندیی ئەوروپا لەسەر سوودی قەرزەکان",
+   "dek": "فێرکاریی کەمکردنەوەی کاریگەریی کڕین و بچووککردنەوەی باڵانسی بانکی ناوەندیی ئەوروپا لەسەر سوودی قەرزە حکوومییەکان: لەو کشانی (elasticity) مەزەندەکراوانەی لە توێژینەوەکاندا هاتووە تا گۆڕینی سیناریۆی کەمکردنەوەی پاشەکەوت بۆ یەکەی بنەڕەتیی سوودی بۆند (Bund)ی ئەڵمانیا و سپریدی ئیتالیا.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ڕێژەی سوودی بەرزتر و باڵانسێک کە هێشتا گەورەیە",
+     "t": [
+      "بانکی ناوەندیی ئەوروپا لە 17ی کانوونی یەکەمی 2026 ڕێژەی سوودی سپاردەی لە 2.50% بۆ 2.75% بەرز کردەوە؛ بەرزترین ئاست لە ئازاری 2025. دوای ئەوە سوودی بۆندی 10 ساڵەی ئەڵمانیا لە 22ی کانوونی یەکەم گەیشتە سەرووی 3.22% و سپریدی قەرزەکانی ئیتالیا (BTP) بەرامبەر بە بۆند لە 16ی کانوونی یەکەم 102 خاڵی بنەڕەتی بوو.",
+      "کەناڵی دووەمی سیاسەتی دراویی، باڵانسە. خشتەی دۆخی یۆرۆسیستم لە 11ی کانوونی یەکەمدا پۆرتفۆلیۆی کڕینی کەرتی گشتی (PSPP) بە 1,602.1 ملیار یۆرۆ و پۆرتفۆلیۆی فریاگوزاریی پەتای (PEPP) بە 1,245.0 ملیار یۆرۆ نیشان دەدات؛ ئەو ژمارانەی کە بە تێچووی کۆتاییهاتوو (amortized cost) تۆمار دەکرێن.",
+      "هەڵاوسانی ناوچەی یۆرۆ لە تشرینی دووەمدا گەیشتە 3.7% و بانکی ناوەندی پێشبینیی هەڵاوسانی 2027ی لە 2.5% بۆ 3.1% بەرز کردووەتەوە. لە دۆخێکی وادا پرسیاری سەرەکیی بازاڕی قەرزەکان ئەوەیە: بچووکبوونەوەی ئەم دوو پۆرتفۆلیۆیە چەند خاڵی بنەڕەتی دەخاتە سەر سوودەکان؟"
+     ]
+    },
+    {
+     "h": "چەمک: کشانی سوود بەرامبەر بە پاشەکەوتی قەرزەکان لە دەستی بانکی ناوەندی",
+     "t": [
+      "تێڕوانینی «پاشەکەوت» (Stock View) دەڵێت ئەوەی سوود بە نزم دەهێڵێتەوە، پاشەکەوتی ئەو قەرزانەیە کە بانکی ناوەندی لە بازاڕ کێشاویەتییە دەرەوە، نەک ڕەوتی کڕینی مانگانە. دەرچوونی قەرزە درێژخایەنەکان مەترسیی ماوە (duration risk) لە باڵانسی کەرتی تایبەت کەم دەکاتەوە و قازانجی ماوە (Term Premium) دادەبەزێنێت.",
+      "لە بچووککردنەوەی باڵانس (QT) دوو شێوازمان هەیە: ناچالاک، واتە وەبەرهێنان نەکردنەوەی بنەمای ئەو قەرزانەی وادەکەیان تەواو بووە، و چالاک، واتە فرۆشتنی قەرزەکان لە بازاڕدا. کەمکردنەوەی کاریگەری واتە لێکدانی «قەبارەی گۆڕانی پاشەکەوت» لە «کشانی سوود»؛ سەختیی کارەکە لە مەزەندەکردنی هەر ئەو کشانەیە.",
+      "بۆ وڵاتانی پەراوێزیش کەناڵێکی سێیەم هەیە: بوونی کڕیاری کۆتایی، مەترسیی نەدانی قەرز و مەترسیی دەرچوون لە یۆرۆ کەم دەکاتەوە و بازاڕی دابەشکراو یەکگرتوو دەهێڵێتەوە؛ کەواتە کاریگەری لەسەر سپرید ڕەنگە لە کاریگەری لەسەر بۆند گەورەتر بێت."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: لە 65 خاڵی بنەڕەتییەوە تا «سەیرکردنی وشکبوونەوەی بۆیە»",
+     "t": [
+      "کۆین، کۆلیشەر، نگوین و یوگۆ بە سیستەمی داواکاریی قەرزە حکوومییەکان مەزەندەیان کرد کە کڕینەکانی 2015 تا 2017 سوودی قەرزە حکوومییەکانی ناوچەی یۆرۆی بە تێکڕا 65 خاڵی بنەڕەتی کەم کردەوە و ئەم ژمارەیە لە نێوان وڵاتاندا لە 38 تا 83 خاڵی بنەڕەتی گۆڕاوە.",
+      "کریشنامۆرتی، ناگڵ و ویسینگ‌یۆرگنسن بۆ ئیتالیا، ئیسپانیا و پورتوگال نیشانیان دا 37%ی کەمبوونەوەی سوود بەهۆی کەمبوونەوەی مەترسیی نەدانی قەرز، 13% بەهۆی کەمبوونەوەی مەترسیی دەرچوون لە یۆرۆ و 50% بەهۆی کەمبوونەوەی کاریگەریی دابەشبوونی بازاڕ بووە.",
+      "دو، فۆربس و لوزێتی بۆیان دەرکەوت کە ڕاگەیاندنەکانی QT سوودی قەرزەکان بەرز دەکاتەوە و چەماوەکە لێژتر دەکات، کاریگەریی QTی چالاک گەورەترە لە ناچالاک، بەڵام QT بە شێوەیەکی بەرچاو کاریگەری لەسەر نرخاندن و شلێتیی (liquidity) قەرزەکان نەکردووە؛ لێکدانەوەیەک کە بۆ QTی ناچالاک بە «سەیرکردنی وشکبوونەوەی بۆیە» بەناوبانگ بوو. بەڵگەکانی ئەمریکا و بەریتانیاش هەمان ئاراستە پشتڕاست دەکەنەوە: گانیۆن و هاوکارانی کەمبوونەوەی بەردەوامی ڕێژەی سوودە درێژخایەنەکانیان بە پلەی یەکەم لە کەناڵی قازانجی مەترسی بینی و جۆیس و هاوکارانی مەزەندەیان کرد کڕینی 200 ملیار پاوەندی، سوودی مامناوەند و درێژخایەنی نزیکەی 100 خاڵی بنەڕەتی دابەزاند."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار هەنگاوی گۆڕینی باڵانس بۆ سوود",
+     "t": [
+      "پاشەکەوتەکە لە خشتەی دۆخی هەفتانەی یۆرۆسیستم دەربهێنە و گۆڕانکارییەکەی بە ڕێژەی کۆی پۆرتفۆلیۆ دەرببڕە، نەک بە یۆرۆ.",
+      "کشانەکە لە مەزەندەی کڕین وەربگرە و گریمانەی هاوتایی (symmetry) بە ڕاشکاوی بنووسە؛ چونکە بەڵگەکانی QT نیشان دەدەن کاریگەریی ناچالاک بچووکترە، ژمارەی بەدەستهاتوو بە سەقف دابنێ.",
+      "بۆ وڵاتانی پەراوێزی، کاریگەرییەکە لە نێوان سێ بەشی مەترسیی نەدانی قەرز، مەترسیی دەرچوون و دابەشبوون دابەش بکە و هەر بەشێک بە جیا چاودێری بکە.",
+      "ئەنجامەکە لەگەڵ کاریگەریی ڕێژەی سوود بەراورد بکە تا کێشی ڕێژەیی دوو کەناڵەکەی سیاسەتی دراویی ڕوون ببێتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: سیناریۆی کەمبوونەوەی 10 لەسەدیی پاشەکەوتی قەرزە حکوومییەکان",
+     "t": [
+      "هەنگاوی 1، قەبارەی پۆرتفۆلیۆی حکوومی: کۆی PSPP و PEPP یەکسانە بە 2847.1 ملیار یۆرۆ. کەمبوونەوەی گریمانەیی 10% واتە نزیکەی 284.71 ملیار یۆرۆ قەرز کە دەبێت کەرتی تایبەت هەڵیبمژێت.",
+      "هەنگاوی 2، کشانی هاوتایی: ئەگەر گەڕانەوەی 10%ی پاشەکەوت، 10%ی کاریگەریی 65 خاڵی بنەڕەتیی کڕینەکە بگەڕێنێتەوە، بەرزبوونەوەی سوود نزیکەی 6.5 خاڵی بنەڕەتییە و مەودای وڵاتانیش لە 3.8 تا 8.3 خاڵی بنەڕەتییە. لەسەر بۆندی 3.22%، سەقفی کاریگەریی تێکڕای سوود دەگەیەنێتە نزیکەی 3.285%.",
+      "هەنگاوی 3، بەراورد لەگەڵ ڕێژەی سوود: بەرزبوونەوەی 25 خاڵی بنەڕەتیی ڕێژەی سپاردە لە 17ی کانوونی یەکەم بکە بە بنەما. کاریگەریی سیناریۆکە نزیکەی 0.26ی بەرامبەری بەرزبوونەوەی ڕێژەی سوودێکە؛ واتە کەمبوونەوەی 10 لەسەدیی پاشەکەوت لە ڕووی سوودی درێژخایەنەوە نزیکەی یەک لەسەر چواری بەرزبوونەوەی ڕێژەی سوودێک کار دەکات، بەو جیاوازییەوە کە کاریگەریی ڕێژەی سوود بە پلەی یەکەم لەسەر سەرەتای چەماوەکەیە.",
+      "هەنگاوی 4، سپریدی ئیتالیا: گریمانە بکە کەمبوونەوەی ئامادەییی بانکی ناوەندی سپریدەکە 20 خاڵی بنەڕەتی بکاتەوە (گریمانەیی). بە جیاکردنەوەی کریشنامۆرتی و هاوکارانی، 7.4 خاڵ لە مەترسیی نەدانی قەرز، 2.6 خاڵ لە مەترسیی دەرچوون و 10 خاڵ لە دابەشبوونە و سپریدەکە لە 102 دەگاتە 122 خاڵی بنەڕەتی.",
+      "هەنگاوی 5، بەراوردی بەریتانیا بۆ هەستیاری: بە مەزەندەی جۆیس، 10%ی کڕینی 200 ملیار پاوەندی یەکسانە بە نزیکەی 10 خاڵی بنەڕەتی؛ بەرزتر لە ژمارەی تێکڕای ناوچەی یۆرۆ و نزیک بە سەقفی مەودای وڵاتانی، کە نیشان دەدات ژمارەی 6.5 خاڵی بنەڕەتی مەزەندەیەکی مامناوەندیی گونجاوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "گریمانەی هاوتایی لە نێوان کڕین و بچووککردنەوە بەهێزە؛ بەڵگەکانی دو، فۆربس و لوزێتی نیشان دەدات QTی ناچالاک کاریگەریی کەمتری هەیە و ڕاگەیاندنەکان زیاتر لە جێبەجێکردنی وردەوردە، گۆڕانکاری دروست دەکەن.",
+      "سوودی قەرزەکان هاوکات لە چاوەڕوانیی ڕێژەی سوود و هەڵاوسان کاریگەری وەردەگرێت؛ هەڵاوسانی 3.7% و پێداچوونەوەی پێشبینیی 2027 دەتوانێت هەر کاریگەرییەکی باڵانس بشارێتەوە. کاریگەرییەکە بە پەنجەرەی ڕووداو و نەک بە بەراوردێکی سادەی پێش و پاش پێوانە بکە.",
+      "ژمارەکانی خشتەی دۆخ بە تێچووی کۆتاییهاتوون و لەگەڵ بەهای بازاڕ جیاوازن؛ سوودی 10 ساڵەی ئەمریکا لە داتای سایتەکەدا 5.02%یە و لافاوی ڕێژەی سوودە جیهانییەکانیش دەتوانێت بۆندەکە بگۆڕێت؛ هاوکات یۆرۆ بە 1.069 دۆلار و گۆڕانی ساڵانەی -9.14% نیشان دەدات بەشێک لە کاریگەریی سیاسەتی دراویی لە کەناڵی دراوەوە بەتاڵ دەبێتەوە.",
+      "ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پاشەکەوتی PSPP و PEPPت لە خشتەی دۆخی هەفتانەدا نوێ کردووەتەوە؟",
+    "گریمانەی هاوتایی کڕین و بچووککردنەوەت بە ڕاشکاوی نووسیوە؟",
+    "کاریگەرییەکەت بۆ بۆند و سپریدی پەراوێزی بە جیا مەزەندە کردووە؟",
+    "ئەنجامەکەت لەگەڵ کاریگەریی بەرزبوونەوەی ڕێژەی سوودێک بەراورد کردووە؟",
+    "لە نێوان QTی چالاک و ناچالاکدا جیاوازیت داناوە؟"
+   ],
+   "mistakes": [
+    "یەکگرتنی ڕەوتی مانگانەی کڕین لەگەڵ پاشەکەوتی قەرزەکان.",
+    "گواستنەوەی کشانی بەریتانیا یان ئەمریکا بەبێ ڕێکخستنی قەبارەی بازاڕ.",
+    "پاڵدانی کۆی گۆڕانی سوود بۆ باڵانس لەو هەفتەیەی ڕێژەی سوودیش گۆڕاوە.",
+    "پشتگوێخستنی مەترسیی دابەشبوون لە وڵاتانی پەراوێزی."
+   ],
+   "terms": [
+    [
+     "Quantitative Tightening (QT)",
+     "بچووککردنەوەی باڵانسی بانکی ناوەندی بە وەبەرهێنان نەکردنەوەی وادەکان یان فرۆشتنی قەرزەکان."
+    ],
+    [
+     "Term Premium",
+     "سوودی زیادە کە وەبەرهێنەر بۆ هێشتنەوەی قەرزە درێژخایەنەکان لە جیاتی سووڕاندنی قەرزە کورتخایەنەکان دەیەوێت."
+    ],
+    [
+     "PEPP",
+     "بەرنامەی کڕینی فریاگوزاریی پەتای بانکی ناوەندیی ئەوروپا کە زۆربەی قەرزە حکوومییەکان دەگرێتەوە."
+    ],
+    [
+     "Market Segmentation",
+     "جیاکردنەوەی بازاڕەکان کە دەبێتە هۆی ئەوەی خواست و خستنەڕووی خۆجێیی، سەربەخۆ لە بنەماکان، کاریگەری لەسەر سوود دابنێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1624,5 +1802,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:06:55+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:06:58+00:00"
+  }
  }
 }

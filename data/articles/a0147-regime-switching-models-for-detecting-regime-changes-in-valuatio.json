@@ -409,6 +409,166 @@
      "نسبت قیمت به میانگین ده‌سالهٔ سود واقعی که شیلر برای ارزش‌گذاری بلندمدت بازار سهام معرفی کرد."
     ]
    ]
+  },
+  "en": {
+   "title": "Regime-switching models for detecting regime shifts in valuation",
+   "dek": "Learn how the Markov regime-switching model, with filtered probability and expected regime duration, separates true regime shifts from noise, and how this detection relates to a CAPE near 38.",
+   "sections": [
+    {
+     "h": "Context: CAPE near 38 and volatility that halved in a week",
+     "t": [
+      "The Shiller Cyclically Adjusted Price-to-Earnings (CAPE) ratio for the S&P 500 was approximately 38.3 on December 11; more than double the historical average of 17.8 and near the 38.6 level of November 2021. The historical peak of this ratio was 44.2 in December 1999, and the index fell by approximately 49 percent after the March 2000 peak until October 2002.",
+      "Simultaneously, the volatility regime shifted in a few days: the VIX was approximately 26 on December 10, 25.40 on December 15, and reached 17.00 by December 21 (the website data also records the VIX at 17.0), while the twelve-month average is approximately 18.5. The S&P 500 is at 7349.16 today and the ten-year yield is 5.02 percent. Analysts expect 16.4 percent earnings growth for 2027, and the Russell 1000 Value Index with a P/E ratio of 17.0 has outperformed the growth index by more than 28 percentage points."
+     ]
+    },
+    {
+     "h": "Concept: Valuation as a variable with multiple hidden states",
+     "t": [
+      "The Markov regime-switching model assumes the market is in one of several hidden \"regimes\" at any given moment; for example, a calm regime with low volatility and stable valuation multiples, and a stress regime with high volatility and compressed multiples. Each regime has its own mean and volatility, and transitions between regimes are described by a transition probability matrix. Ang and Bekaert modeled regimes using this framework, where correlation and volatility increase during bad times.",
+      "Two outputs of this model are useful for valuation. First, \"filtered probability\": the probability that we are in a given regime today, which is updated with each new observation using Bayesian methods. Second, \"expected regime duration\": if the probability of remaining in a regime is p, its expected duration is 1 divided by (1 − p) periods. These two figures determine whether a one-week drop in volatility is truly a regime shift or just noise.",
+      "Evans and Wachtel showed that in a Markov model, uncertainty can be decomposed into a \"certainty equivalent\" component and a \"regime uncertainty\" component; a point that also holds true in valuation: the primary risk is sometimes not the volatility within a regime, but the probability of a regime shift."
+     ]
+    },
+    {
+     "h": "Research evidence: Better forecasting, but with statistical humility",
+     "t": [
+      "Ang and Bekaert, using interest rate data from the US, Germany, and the UK, showed that regime-switching models forecast better out-of-sample than single-regime models, and regimes, at least in the US, correspond reasonably well with business cycles. In another study, they found that the cost of ignoring regimes for an all-equity portfolio is small, but increases when a conditionally risk-free asset is available.",
+      "On the valuation side, Campbell and Shiller, using annual US data from 1871 to 2000, concluded that valuation ratios are weak at forecasting earnings and dividend growth and predict more of the future price changes. Cochrane, in his presidential address, estimated that a one percentage point increase in the dividend yield predicts a return nearly four percentage points higher, but an R-squared of 9 percent is \"not impressive.\"",
+      "“A fundamental change takes years to form and sometimes only weeks for the crowd to discover; much of the return lies in the gap between those two clocks.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Analytical framework: Building a simple regime filter",
+     "t": [
+      "Step one, defining regimes: Two regimes, calm and stress, with separate stay probabilities. Estimate probabilities from a long history, not the last few weeks.",
+      "Step two, observable signal: Convert a variable like the VIX into a binary event (above or below a threshold) and determine the probability of each state in each regime. A continuous signal is more precise, but the binary version keeps the calculation transparent.",
+      "Step three, daily update: Forecast the prior probability with the transition matrix, then correct it with Bayes' rule and today's observation. The decision regarding which assumption to use to measure the valuation multiple should be tied to the filtered probability, not a single day's number."
+     ]
+    },
+    {
+     "h": "Example on today's data: Regime filter with the last five days of VIX",
+     "t": [
+      "Step 1, hypothetical parameters: Probability of staying in the calm regime is 0.95 and in the stress regime is 0.90; thus, the expected duration of the calm regime is 20 days and the stress regime is 10 days, and the long-term probability of the stress regime is 0.3333. The probability of VIX above 20 in the stress regime is assumed to be 0.8 and in the calm regime 0.1.",
+      "Step 2, three days above the threshold: The VIX on December 15, 16, and 17 was 25.40, 23.77, and 20.38, respectively. Starting from 0.3333, the filtered probability of the stress regime becomes 0.8000 after the first day, 0.9558 after the second day, and 0.9804 after the third day.",
+      "Step 3, return below the threshold: The VIX was 17.39 on December 18 and 17.00 on December 21. Despite two calm observations, the probability of the stress regime first drops only to 0.6271 and then reaches 0.2370; regime persistence prevents a single calm day from being read as a regime shift.",
+      "Step 4, link to valuation: The CAPE earnings yield, i.e., 1 divided by 38.3, is 2.61 percent; 2.41 percentage points lower than the ten-year yield of 5.02 percent. The CAPE on December 11 was 2.15 times its historical average. If it is assumed that in the stress regime the valuation multiple compresses by 15 percent and does not change in the calm regime (both assumptions), the expected change in the multiple is negative 14.71 percent on December 17 and negative 3.55 percent on December 21."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "All filter parameters in this example are hypothetical and the result is highly sensitive to them. Regime models are not always successful in fitting sample moments; before any use, test the stability of parameters in sub-samples.",
+      "A high CAPE does not provide timing on its own: the explanatory power of valuation ratios is low at short horizons and a high valuation regime can last for years. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you estimated transition probabilities from a long history?",
+    "Have you calculated the expected duration of each regime?",
+    "Do you update and record the filtered probability every day?",
+    "Have you tied the valuation assumption to the regime probability, rather than a single observation?",
+    "Have you tested the sensitivity of the result to hypothetical parameters?"
+   ],
+   "mistakes": [
+    "Reading a single day of volatility drop as the end of a stress regime.",
+    "Using a high CAPE as a short-term timing signal.",
+    "Fitting regime parameters to the last few weeks and overfitting.",
+    "Ignoring the uncertainty of the regime itself in risk estimation."
+   ],
+   "terms": [
+    [
+     "Filtered Probability",
+     "The probability of being in each regime given all observations up to today, updated using Bayes' rule."
+    ],
+    [
+     "Transition Matrix",
+     "The matrix of probabilities of staying in or switching between regimes in each period."
+    ],
+    [
+     "CAPE",
+     "The ratio of price to the ten-year average of real earnings, which Shiller introduced for long-term stock market valuation."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلەکانی گۆڕینی ڕژێم بۆ دەستنیشانکردنی گۆڕانی ڕژێم لە هەڵسەنگاندندا",
+   "dek": "فێربە چۆن مۆدێلی گۆڕینی ڕژێمی مارکۆڤ بە ئەگەری پاڵێوراو و درێژیی چاوەڕوانکراوی ڕژێم، گۆڕانی ڕاستەقینەی ڕژێم لە ژاوەژاو جیا دەکاتەوە و ئەم دەستنیشانکردنە چ پەیوەندییەکی بە CAPE نزیک لە 38 هەیە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: CAPE نزیک لە 38 و ئەو نائارامییەی لە یەک هەفتەدا نیوە بوو",
+     "t": [
+      "ڕێژەی نرخ بۆ قازانجی ڕێکخراوی سووڕی شیلەر (CAPE) بۆ S&P 500 لە 11ی کانوونی یەکەم نزیکەی 38.3 بوو؛ زیاتر لە دوو هێندەی تێکڕای مێژوویی 17.8 و نزیک لە ئاستی 38.6 لە تشرینی دووەمی 2021. بەرزترین ئاستی مێژوویی ئەم ڕێژەیە 44.2 بوو لە کانوونی یەکەمی 1999 و پاش لووتکەی ئازاری 2000 تا تشرینی یەکەمی 2002، پشکەکە نزیکەی 49 لەسەد دابەزی.",
+      "هاوکات، ڕژێمی نائارامی لە چەند ڕۆژێکدا گۆڕا: VIX لە 10ی کانوونی یەکەم نزیکەی 26 بوو، لە 15ی کانوونی یەکەم 25.40 و تا 21ی کانوونی یەکەم گەیشتە 17.00 (داتای ماڵپەڕەکەش VIXی بە 17.0 تۆمار کردووە)، لە کاتێکدا تێکڕای دوازدە مانگە نزیکەی 18.5ە. S&P 500 ئەمڕۆ لە 7349.16ە و قازانجی دە ساڵە 5.02 لەسەد بوو. شیکاران چاوەڕوانی گەشەی قازانجی 16.4 لەسەد بۆ 2027 دەکەن و پێنوێنی بەهای ڕاسێڵ 1000 بە ڕێژەی P/E یەکسان بە 17.0 زیاتر لە 28 خاڵی سەدی لە پێنوێنی گەشە پێش کەوتووە."
+     ]
+    },
+    {
+     "h": "چەمک: هەڵسەنگاندن وەک گۆڕەکێک بە چەند دۆخێکی شاراوەوە",
+     "t": [
+      "مۆدێلی گۆڕینی ڕژێمی مارکۆڤ (Markov Regime-Switching) وادادەنێت کە بازاڕ لە هەر ساتێکدا لە یەکێک لە چەند «ڕژێم»ێکی شاراوەدایە؛ بۆ نموونە ڕژێمی ئارام بە نائارامیی کەم و هاوکۆلکەی هەڵسەنگاندنی جێگیر، و ڕژێمی گوشار بە نائارامیی بەرز و تەنگبوونی هاوکۆلکەکان. هەر ڕژێمێک تێکڕا و نائارامیی تایبەت بە خۆی هەیە و گواستنەوە لە نێوان ڕژێمەکان بە ماتریکسی ئەگەری گواستنەوە وەسف دەکرێت. ئانگ و بێکار لەم چوارچێوەیەدا، ئەو ڕژێمانەیان مۆدێل کرد کە تێیدا پەیوەندی و نائارامی لە سەردەمی خراپدا زیاد دەکات.",
+      "دوو دەرەنجامی ئەم مۆدێلە بۆ هەڵسەنگاندن بەسوودە. یەکەم، «ئەگەری پاڵێوراو»: ئەگەری ئەوەی ئەمڕۆ لە هەر ڕژێمێکدا بین، کە بە هەر بینینێکی نوێ بە ڕێگەی بەیزی نوێ دەکرێتەوە. دووەم، «درێژیی چاوەڕوانکراوی ڕژێم»: ئەگەر ئەگەری مانەوە لە ڕژێمێکدا p بێت، درێژیی چاوەڕوانکراوی ئەو 1 دابەش بە (1 − p) خولە. ئەم دوو ژمارەیە دەستنیشانی دەکەن کە ئایا دابەزینی نائارامیی یەک هەفتەیی بەڕاستی گۆڕانی ڕژێمە یان تەنها ژاوەژاوە.",
+      "ئێڤانز و ڤاختێل نیشانیان دا لە مۆدێلی مارکۆڤدا، نادڵنیایی دەکرێت دابەش بکرێت بۆ بەشی «هاوتای دڵنیا» و بەشی «نادڵنیایی ڕژێم»؛ خاڵێک کە لە هەڵسەنگاندنیشدا ڕاستە: مەترسیی سەرەکی هەندێک جار نەک نائارامیی ناو ڕژێم، بەڵکو ئەگەری گواستنەوەی ڕژێمە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: پێشبینیی باشتر، بەڵام بە خاکەڕایی ئامارییەوە",
+     "t": [
+      "ئانگ و بێکار بە داتاکانی ڕێژەی سوودی ئەمریکا، ئەڵمانیا و بەریتانیا نیشانیان دا مۆدێلەکانی گۆڕینی ڕژێم لە دەرەوەی نموونە باشتر لە مۆدێلەکانی تاک-ڕژێمی پێشبینی دەکەن و ڕژێمەکان، لانیکەم لە ئەمریکا، لەگەڵ سووڕە بازرگانییەکاندا هاوئاهەنگییەکی گونجاویان هەیە. لە توێژینەوەیەکی تریاندا بۆیان دەرکەوت تێچووی پشتگوێخستنی ڕژێمەکان بۆ سەبەتەی تەنها-پشک کەمە، بەڵام کاتێک سەرمایەی بە مەرج بێ-مەترسی لەبەردەست بێت، زیاد دەکات.",
+      "لە لایەنی هەڵسەنگاندندا، کامپبێل و شیلەر بە داتای ساڵانەی ئەمریکا لە 1871 تا 2000 گەیشتنە ئەو ئەنجامەی کە ڕێژەکانی هەڵسەنگاندن لە پێشبینیی گەشەی قازانج و قازانجی دابەشکراو لاوازن و زیاتر گۆڕانکارییەکانی داهاتووی نرخ پێشبینی دەکەن. کاکرین لە وتارە سەرۆکایەتییەکەیدا مەزەندەی کرد زیادبوونی یەک خاڵی سەدی لە قازانجی دابەشکراو، قازانجێکی نزیک بە چوار خاڵی سەدی زیاتر پێشبینی دەکات، بەڵام هاوکۆلکەی دیاریکردنی 9 لەسەدی «بەرچاو نییە».",
+      "«ساڵانێک دەخایەنێت تا گۆڕانێکی بنەڕەتی شێوە بگرێت و هەندێک جار تەنها چەند هەفتەیەک تا جەماوەر بیدۆزێتەوە؛ بەشێکی گەورەی قازانج لە مەودای نێوان ئەم دوو کاتەدایە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: دروستکردنی پاڵێوەرێکی ڕژێمی سادە",
+     "t": [
+      "هەنگاوی یەکەم، پێناسەی ڕژێمەکان: دوو ڕژێمی ئارام و گوشار بە ئەگەری مانەوەی جیاواز. ئەگەرەکان لە مێژوویەکی دوورودرێژەوە مەزەندە بکەن، نەک لە چەند هەفتەی ڕابردوو.",
+      "هەنگاوی دووەم، نیشانەی بینراو: گۆڕەکێکی وەک VIX بکەن بە ڕووداوێکی دوو دۆخی (سەروو یان خوارووی ئاستی دیاریکراو) و ئەگەری هەر دۆخێک لە هەر ڕژێمێکدا دیاری بکەن. نیشانەی بەردەوام وردترە، بەڵام وەشانی دوو دۆخی ژمێرکارییەکە ڕوون دەهێڵێتەوە.",
+      "هەنگاوی سێیەم، نوێکردنەوەی ڕۆژانە: ئەگەری پێشوو بە ماتریکسی گواستنەوە پێشبینی بکەن، پاشان بە یاسای بێز و بینینی ئەمڕۆ چاکی بکەن. بڕیاردان لەسەر ئەوەی کە هاوکۆلکەی هەڵسەنگاندن بە چ گریمانەیەک بپێون، بە ئەگەری پاڵێوراوەوە ببەستنەوە، نەک بە ژمارەی یەک ڕۆژ."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پاڵێوەری ڕژێم بە VIXی پێنج ڕۆژی ڕابردوو",
+     "t": [
+      "هەنگاوی 1، پارامەترە گریمانەییەکان: ئەگەری مانەوە لە ڕژێمی ئارام 0.95 و لە ڕژێمی گوشار 0.90؛ کەواتە درێژیی چاوەڕوانکراوی ڕژێمی ئارام 20 ڕۆژ و ڕژێمی گوشار 10 ڕۆژە و ئەگەری درێژخایەنی ڕژێمی گوشار 0.3333یە. ئەگەری VIXی سەروو 20 لە ڕژێمی گوشار 0.8 و لە ڕژێمی ئارام 0.1 گریمانە دەکرێت.",
+      "هەنگاوی 2، سێ ڕۆژ سەرووی ئاستی دیاریکراو: VIX لە 15، 16 و 17ی کانوونی یەکەم بە ڕیز 25.40، 23.77 و 20.38 بوو. بە دەستپێکردن لە 0.3333، ئەگەری پاڵێوراوی ڕژێمی گوشار پاش ڕۆژی یەکەم دەبێتە 0.8000، پاش ڕۆژی دووەم 0.9558 و پاش ڕۆژی سێیەم 0.9804.",
+      "هەنگاوی 3، گەڕانەوە بۆ خوارووی ئاستی دیاریکراو: VIX لە 18ی کانوونی یەکەم 17.39 و لە 21ی کانوونی یەکەم 17.00 بوو. سەرەڕای دوو بینینی ئارام، ئەگەری ڕژێمی گوشار سەرەتا تەنها بۆ 0.6271 دادەبەزێت و پاشان دەگاتە 0.2370؛ لکاوێتیی ڕژێم ڕێگری دەکات ڕۆژێکی ئارام بە مانای گۆڕانی ڕژێم بخوێنرێتەوە.",
+      "هەنگاوی 4، پەیوەندی بە هەڵسەنگاندنەوە: قازانجی CAPE واتە 1 دابەش بە 38.3 یەکسانە بە 2.61 لەسەد؛ 2.41 خاڵی سەدی کەمتر لە قازانجی دە ساڵەی 5.02 لەسەد. CAPE لە 11ی کانوونی یەکەم 2.15 هێندەی تێکڕای مێژووییە. ئەگەر گریمانە بکرێت لە ڕژێمی گوشاردا هاوکۆلکەی هەڵسەنگاندن 15 لەسەد تەنگ دەبێتەوە و لە ڕژێمی ئارامدا گۆڕانی بەسەردا نایەت (هەردوو گریمانەن)، گۆڕانی چاوەڕوانکراوی هاوکۆلکەکە لە 17ی کانوونی یەکەم نێگەتیڤ 14.71 و لە 21ی کانوونی یەکەم نێگەتیڤ 3.55 لەسەد دەبێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "هەموو پارامەترەکانی پاڵێوەر لەم نموونەیەدا گریمانەیین و ئەنجامەکە زۆر هەستیارە پێیان. مۆدێلەکانی ڕژێم لە گونجاندنی گێژاوەکانی نموونەدا هەمیشە سەرکەوتوو نین؛ پێش هەر بەکارهێنانێک، جێگیریی پارامەترەکان لە ژێر-نموونەکاندا تاقی بکەنەوە.",
+      "CAPEی بەرز بە تەنها کات دیاری ناکات: هێزی ڕوونکردنەوەی ڕێژەکانی هەڵسەنگاندن لە ئاسۆ کورتەکاندا نزمە و ڕژێمی هەڵسەنگاندنی بەرز دەکرێت ساڵانێک بەردەوام بێت. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئەگەرەکانی گواستنەوەت لە مێژوویەکی دوورودرێژەوە مەزەندە کردووە؟",
+    "درێژیی چاوەڕوانکراوی هەر ڕژێمێکت ژماردووە؟",
+    "ئەگەری پاڵێوراو هەموو ڕۆژێک نوێ دەکەیتەوە و تۆماری دەکەیت؟",
+    "گریمانەی هەڵسەنگاندنت بە ئەگەری ڕژێمەوە بەستووەتەوە، نەک بە یەک بینین؟",
+    "هەستیاریی ئەنجامەکەت بە پارامەترە گریمانەییەکان تاقی کردووەتەوە؟"
+   ],
+   "mistakes": [
+    "خوێندنەوەی یەک ڕۆژ دابەزینی نائارامی وەک کۆتایی ڕژێمی گوشار.",
+    "بەکارهێنانی CAPEی بەرز وەک نیشانەی کات دیاریکردنی کورتخایەن.",
+    "گونجاندنی پارامەترەکانی ڕژێم لەسەر چەند هەفتەی ڕابردوو و زێدە-گونجاندن.",
+    "پشتگوێخستنی نادڵنیایی خودی ڕژێم لە مەزەندەکردنی مەترسیدا."
+   ],
+   "terms": [
+    [
+     "Filtered Probability",
+     "ئەگەری بوون لە هەر ڕژێمێکدا بە لەبەرچاوگرتنی هەموو بینینەکان تا ئەمڕۆ، نوێکراوە بە یاسای بێز."
+    ],
+    [
+     "Transition Matrix",
+     "ماتریکسی ئەگەری مانەوە یان گواستنەوە لە نێوان ڕژێمەکاندا لە هەر خولێکدا."
+    ],
+    [
+     "CAPE",
+     "ڕێژەی نرخ بۆ تێکڕای دە ساڵەی قازانجی ڕاستەقینە کە شیلەر بۆ هەڵسەنگاندنی درێژخایەنی بازاڕی پشک پێشنیاری کرد."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2157,5 +2317,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:48+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:54+00:00"
+  }
  }
 }

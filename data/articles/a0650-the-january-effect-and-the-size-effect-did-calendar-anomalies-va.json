@@ -406,6 +406,182 @@
      "کسر نسبت شارپ برای جبران آزمودن هم‌زمان عامل‌ها و پنجره‌های متعدد."
     ]
    ]
+  },
+  "en": {
+   "title": "The January Effect and the Size Effect: Have Calendar Anomalies Disappeared After Publication?",
+   "dek": "Understand how the January effect and the size effect were discovered, what post-publication research says about their attenuation, and how to adjust a calendar anomaly to a realistic figure before relying on it by deducting costs, accounting for data bias, and correcting for multiple testing.",
+   "sections": [
+    {
+     "h": "Context: Late December and small-cap stocks in a year where they lagged behind large-cap stocks",
+     "t": [
+      "The Russell 2000 index closed at 2695.66 on December 21; a weekly gain of 2.87% and a one-year gain of 7.49%. The S&P 500 was at 7349.16 on the same day, with a weekly gain of 5.22% and a one-year gain of 8.48%. Small-cap stocks have lagged behind large-cap stocks both over the past year and the past week.",
+      "This situation every year at this time revives an old question: Does December tax-loss selling and the January rebound still work in favor of small-cap stocks? The answer must be read from post-publication evidence, not from the anomaly's reputation."
+     ]
+    },
+    {
+     "h": "Concept: Two Intertwined Anomalies",
+     "t": [
+      "The size effect refers to the higher average returns of small companies after controlling for market risk; the January effect refers to the concentration of a large portion of abnormal returns in the first days of the year. In practice, these two are linked: Keim's research in the Journal of Financial Economics showed that the relationship between dividend yield and stock returns is concentrated in January and this effect becomes negligible in other months.",
+      "The most common explanation is tax-loss selling in December. Odean's data from 10,000 accounts showed that the Proportion of Losses Realized (PLR) in December reaches 0.128 and exceeds the Proportion of Gains Realized (PGR) at 0.108, while from January to November, the PLR is 0.094 and the PGR is 0.152.",
+      "The question of this article is to separate 'discovery' from 'exploitation': if an anomaly is real and persistent, it should remain after publication; if it is the result of data mining or transaction costs, it weakens with publication and capital inflow."
+     ]
+    },
+    {
+     "h": "Research Evidence: Post-Publication Attenuation and Data Bias",
+     "t": [
+      "Schwert at the NBER showed that size, value, weekend, and dividend yield effects have weakened or disappeared after the publication of papers that highlighted them, and the small-cap year-end effect also weakened after being documented in academic literature.",
+      "McLean and Pontiff in a 2013 working paper with 82 published characteristics estimated the out-of-sample decay at about 10% and the post-publication decay at about 35%. The CFA summary of the final version, which examined 97 variables, reports portfolio returns 26 basis points lower in the out-of-sample period and 58 basis points lower post-publication; this means a large part of the decline is attributed to investor learning, not just statistical error.",
+      "Shumway and Warther showed that the missing returns of delisted stocks in the Nasdaq data are large and negative; with a corrected return of -55%, no evidence remains for the existence of a size effect in the Nasdaq. Fama and French also reported in their five-factor model that the main problem with the model is the low returns of small-cap stocks that behave with high investment and low profitability."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Five Filters Before Relying on a Calendar Anomaly",
+     "t": [
+      "Publication Date Filter: Divide returns into pre- and post-publication periods; only the post-publication period is meaningful for today's decision.",
+      "Survival Data Filter: Include the returns of delisted stocks; excluding them artificially inflates the size effect.",
+      "Multiple Testing Filter: Harvey and Liu showed that a constant 50% haircut to the Sharpe ratio is incorrect and the haircut must be non-linear, as at least 316 factors have been tested.",
+      "Cost Filter: Small-cap stocks have larger spreads and market impact; anomaly returns must be measured after round-trip costs.",
+      "“Every success story on social media hides a thousand silences, and no one publishes the statistics of those silences.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Example on Today's Data: From Historical Premium to Net Premium",
+     "t": [
+      "Step 1, Today's Relative Status: The ratio of the Russell 2000 to the S&P 500 is 0.3668. The one-year lag of small-cap stocks is 0.99 percentage points and the weekly lag is 2.35 percentage points.",
+      "Step 2, Post-Publication Premium: If the small-cap January premium in the pre-publication period (hypothetical) is 3%, it reaches 1.26% with a 58% post-publication decay and 1.95% with the 35% estimate from the working paper.",
+      "Step 3, Cost Deduction: With a hypothetical round-trip cost of 1% for small-cap stocks, the net premium is 0.26% in the pessimistic scenario and 0.95% in the optimistic scenario.",
+      "Step 4, Sharpe Ratio Correction: In the Harvey and Liu example, an adjusted Sharpe of 0.438 was obtained with a 52.0% haircut; thus, the initial Sharpe was about 0.9125 and almost half of it was lost after accounting for multiple testing.",
+      "Step 5, Tax Incentive: A hypothetical $100,000 small-cap portfolio with a 10% unrealized loss has a $10,000 loss; with a hypothetical 20% tax rate, selling in December creates $2,000 in tax savings. It is this incentive that brings the December PLR to 0.128; the ratio of PLR to PGR in December is 1.185 and 0.618 for the rest of the year."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Relying on pre-publication statistics: An anomaly that was prominent in past decades has lost a large portion of its returns on average after publication.",
+      "Ignoring delisting bias and transaction costs in small-cap stocks shows a premium that is not harvestable in practice.",
+      "Testing dozens of calendar windows and reporting the best one is the same multiple testing problem that reduces the Sharpe ratio by about half. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Anomaly returns are separated into pre- and post-publication periods.",
+    "The returns of delisted stocks are included in the data.",
+    "The Sharpe ratio is adjusted with a multiple testing haircut.",
+    "Small-cap round-trip costs are deducted from the premium.",
+    "The economic mechanism (such as December tax-loss selling) is verified with data."
+   ],
+   "mistakes": [
+    "Assuming that a published anomaly has remained the same size.",
+    "Using data without delisting returns for small-cap stocks.",
+    "Reporting the best calendar window out of dozens of tests.",
+    "Equating the size effect with the return of any small-cap stock, without regard to profitability and investment."
+   ],
+   "terms": [
+    [
+     "January Effect",
+     "Concentration of abnormal returns, especially in small-cap stocks, in the first days of the calendar year."
+    ],
+    [
+     "Post-Publication Decay",
+     "The decline in an anomaly's returns after the publication of the paper that introduced it."
+    ],
+    [
+     "Delisting Bias",
+     "The error resulting from the absence of actual delisted stock returns in the database, which overstates small-cap returns."
+    ],
+    [
+     "Multiple Testing Haircut",
+     "The haircut to the Sharpe ratio to compensate for testing multiple factors and windows simultaneously."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کاریگەریی کانوونی دووەم و کاریگەریی قەبارە: ئایا ئەنۆمالییە ڕۆژمێرییەکان دوای بڵاوبوونەوەیان لەناوچوون؟",
+   "dek": "تێبگە کە چۆن کاریگەریی کانوونی دووەم و کاریگەریی قەبارە دۆزرانەوە، توێژینەوەکانی دوای بڵاوبوونەوە سەبارەت بە لاوازبوونیان چی دەڵێن، و چۆن ئەنۆمالییەکی ڕۆژمێری پێش ئەوەی پشت بە ئامارە ڕاستەقینەکە ببەستیت، بە کەمکردنەوەی تێچوو، لایەنگریی داتا و تاقیکردنەوەی فرەیی ڕاست بکەیتەوە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەتەکە: کۆتایی کانوونی یەکەم و پشکە بچووکەکان لە ساڵێکدا کە لە پشکە گەورەکان دواکەوتن",
+     "t": [
+      "پێوەرەی Russell 2000 لە ٢١ی کانوونی یەکەم لە ٢٦٩٥.٦٦ یەکە داخرا؛ گەشەی هەفتانەی ٢.٨٧٪ و گەشەی ساڵانەی ٧.٤٩٪. S&P 500 لە هەمان ڕۆژدا ٧٣٤٩.١٦ بوو، بە گەشەی هەفتانەی ٥.٢٢٪ و ساڵانەی ٨.٤٨٪. پشکە بچووکەکان لە ساڵێکدا و لە هەفتەی ڕابردوودا هەردووکیان لە پشکە گەورەکان دواکەوتوون.",
+      "هەمان دۆخ هەموو ساڵێک لەم ڕۆژانەدا پرسیارێکی کۆن زیندوو دەکاتەوە: ئایا فرۆشتنی باجی کانوونی یەکەم و گەڕانەوەی کانوونی دووەم هێشتا بۆ پشکە بچووکەکان کار دەکات؟ وەڵامەکە دەبێت لە بەڵگەکانی دوای بڵاوبوونەوە بخوێنرێتەوە، نەک لە ناوبانگی ئەنۆمالییەکە."
+     ]
+    },
+    {
+     "h": "چەمک: دوو ئەنۆمالیی تێکەڵ",
+     "t": [
+      "کاریگەریی قەبارە (Size Effect) واتە تێکڕای قازانجی بەرزتری کۆمپانیا بچووکەکان دوای کۆنترۆڵکردنی مەترسیی بازاڕ؛ کاریگەریی کانوونی دووەم (January Effect) واتە چڕبوونەوەی بەشێکی گەورەی قازانجی نائاسایی لە ڕۆژانی سەرەتای ساڵدا. ئەم دووانە لە کرداردا بەیەکەوە گرێدراون: توێژینەوەی Keim لە Journal of Financial Economics نیشانی دا پەیوەندیی نێوان قازانجی دابەشکردنی قازانج و قازانجی پشکەکان لە کانوونی دووەمدا چڕ بووەتەوە و لە مانگەکانی تردا ئەم کاریگەرییە کەمە.",
+      "باوترین ڕوونکردنەوە، فرۆشتنە بۆ تۆمارکردنی زیانی باج لە کانوونی یەکەمدا. داتاکانی Odean لە ١٠,٠٠٠ هەژمارەوە نیشانی دا ڕێژەی بەدیهێنانی زیان (PLR) لە کانوونی یەکەمدا دەگاتە ٠.١٢٨ و لە ڕێژەی بەدیهێنانی قازانج (PGR) بە ٠.١٠٨ زیاتر دەبێت، لە کاتێکدا لە کانوونی دووەم تا تشرینی دووەم PLR یەکسانە بە ٠.٠٩٤ و PGR یەکسانە بە ٠.١٥٢.",
+      "پرسیاری ئەم وتارە جیاکردنەوەی «دۆزینەوە» لە «سوودوەرگرتن»ە: ئەگەر ئەنۆمالییەکە ڕاستەقینە و بەردەوام بێت، دەبێت دوای بڵاوبوونەوەش بمێنێتەوە؛ ئەگەر بەرهەمی داتاکاوی یان تێچووی مامەڵە بێت، بە بڵاوبوونەوە و هاتنی سەرمایە لاواز دەبێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: لاوازبوونی دوای بڵاوبوونەوە و لایەنگریی داتا",
+     "t": [
+      "Schwert لە NBER نیشانی دا کاریگەرییەکانی قەبارە، بەها، کۆتایی هەفتە و قازانجی دابەشکردنی قازانج دوای بڵاوبوونەوەی ئەو وتارانەی کە ئەوانیان بەرز کردەوە، لاواز بوون یان لەناوچوون و کاریگەریی کۆتایی ساڵی پشکە بچووکەکانیش دوای تۆمارکردنی لە ئەدەبیاتی ئەکادیمیدا لاوازتر بوو.",
+      "McLean و Pontiff لە وەشانی کاری ٢٠١٣دا بە ٨٢ تایبەتمەندیی بڵاوکراوە، دابەزینی دەرەوەی نموونەکەیان بە نزیکەی ١٠٪ و دابەزینی دوای بڵاوبوونەوەیان بە نزیکەی ٣٥٪ مەزەندە کرد. پوختەی CFA لە وەشانی کۆتاییدا کە ٩٧ گۆڕدراوی لێکۆڵینەوە کرد، قازانجی سەبەتەکە بە ٢٦ یەکەی سەدی کەمتر لە ماوەی دەرەوەی نموونە و ٥٨ یەکەی سەدی کەمتر دوای بڵاوبوونەوە ڕادەگەیەنێت؛ واتە بەشێکی گەورەی دابەزینەکە بۆ فێربوونی وەبەرهێنەران دەگەڕێتەوە، نەک تەنها بۆ هەڵەی ئاماری.",
+      "Shumway و Warther نیشانیان دا قازانجە ونبووەکانی ئەو پشکانەی لە لیستەکە سڕاونەتەوە لە داتای Nasdaq گەورە و نەرێنییە؛ بە قازانجی ڕاستکەرەوەی -٥٥٪، هیچ بەڵگەیەک بۆ بوونی کاریگەریی قەبارە لە Nasdaq نامێنێتەوە. Fama و Frenchیش لە مۆدێلی پێنج-عامیلی ڕایانگەیاند کێشەی سەرەکیی مۆدێلەکە، قازانجی نزمی پشکە بچووکەکانە کە بە وەبەرهێنانی زۆر و قازانجی کەمەوە ڕەفتار دەکەن."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێنج پاڵێو پێش پشت بەستن بە ئەنۆمالییەکی ڕۆژمێری",
+     "t": [
+      "پاڵێوی مێژووی بڵاوبوونەوە: قازانجەکە بۆ ماوەی پێش و دوای بڵاوبوونەوە دابەش بکە؛ تەنها ماوەی دوای بڵاوبوونەوە بۆ بڕیاری ئەمڕۆ واتادارە.",
+      "پاڵێوی داتای مانەوە: قازانجی ئەو پشکانەی لە لیستەکە سڕاونەتەوە داخڵ بکە؛ سڕینەوەیان کاریگەریی قەبارە بە دەستکرد گەورە دەکات.",
+      "پاڵێوی تاقیکردنەوەی فرەیی: Harvey و Liu نیشانیان دا کەمکردنەوەی جێگیری ٥٠٪ لە ڕێژەی شارپ هەڵەیە و کەمکردنەوەکە دەبێت نا-هێڵی بێت، چونکە لانیکەم ٣١٦ هۆکار تاقیکراونەتەوە.",
+      "پاڵێوی تێچوو: پشکە بچووکەکان سپرید و کاریگەریی بازاڕی گەورەتریان هەیە؛ قازانجی ئەنۆمالییەکە دەبێت دوای تێچووی هاتووچۆ پێوانە بکرێت.",
+      "«هەر چیرۆکێکی سەرکەوتن لە تۆڕە کۆمەڵایەتییەکاندا، هەزار بێدەنگی دەشارێتەوە؛ ئاماری ئەو بێدەنگییانە هیچ کەس بڵاوی ناکاتەوە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لە قازانجی مێژووییەوە بۆ قازانجی پوخت",
+     "t": [
+      "هەنگاوی ١، دۆخی ڕێژەیی ئەمڕۆ: ڕێژەی Russell 2000 بۆ S&P 500 یەکسانە بە ٠.٣٦٦٨. دواکەوتنی ساڵانەی پشکە بچووکەکان ٠.٩٩ یەکەی سەدی و دواکەوتنی هەفتانەی ٢.٣٥ یەکەی سەدییە.",
+      "هەنگاوی ٢، قازانجی دوای بڵاوبوونەوە: ئەگەر قازانجی کانوونی دووەمی پشکە بچووکەکان لە ماوەی پێش بڵاوبوونەوە (خەیاڵی) ٣٪ بێت، بە دابەزینی ٥٨٪ی دوای بڵاوبوونەوە دەگاتە ١.٢٦٪ و بە مەزەندەی ٣٥٪ی وەشانی کاری دەگاتە ١.٩٥٪.",
+      "هەنگاوی ٣، کەمکردنەوەی تێچوو: بە تێچووی هاتووچۆی خەیاڵی ١٪ بۆ پشکە بچووکەکان، قازانجی پوخت لە سیناریۆی ڕەشبینانەدا ٠.٢٦٪ و لە سیناریۆی گەشبینانەدا ٠.٩٥٪یە.",
+      "هەنگاوی ٤، ڕاستکردنەوەی ڕێژەی شارپ: لە نموونەکەی Harvey و Liu، شارپی ڕاستکراوەی ٠.٤٣٨ بە کەمکردنەوەی ٥٢.٠٪ بەدەست هاتووە؛ کەواتە شارپی سەرەتایی نزیکەی ٠.٩١٢٥ بووە و نزیکەی نیوەی دوای لەبەرچاوگرتنی تاقیکردنەوەی فرەیی لەناوچووە.",
+      "هەنگاوی ٥، هاندەری باج: سەبەتەی خەیاڵی ١٠٠,٠٠٠ دۆلاریی پشکە بچووکەکان بە زیانی بەدینەهاتووی ١٠٪، زیانێکی ١٠,٠٠٠ دۆلاریی هەیە؛ بە ڕێژەی باجی خەیاڵی ٢٠٪، فرۆشتن لە کانوونی یەکەمدا ٢,٠٠٠ دۆلار پاشەکەوتی باج دروست دەکات. هەر ئەم هاندەرەیە کە PLRی کانوونی یەکەم دەگەیەنێتە ٠.١٢٨؛ ڕێژەی PLR بۆ PGR لە کانوونی یەکەمدا ١.١٨٥ و لە باقی ساڵدا ٠.٦١٨ە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان دوور بکەویتەوە",
+     "t": [
+      "پشت بەستن بە ئاماری پێش بڵاوبوونەوە: ئەو ئەنۆمالییەی لە دەیەکانی ڕابردوودا دیار بوو، دوای بڵاوبوونەوە بە تێکڕا بەشێکی گەورەی قازانجەکەی لەدەست داوە.",
+      "پشتگوێخستنی لایەنگریی سڕینەوە لە لیستەکە و تێچووی مامەڵە لە پشکە بچووکەکاندا، قازانجێک نیشان دەدات کە لە کرداردا ناکرێت بەدەست بهێنرێت.",
+      "تاقیکردنەوەی دەیان پەنجەرەی ڕۆژمێری و ڕاگەیاندنی باشترینیان، هەمان کێشەی تاقیکردنەوەی فرەیییە کە شارپ تا نزیکەی نیوە کەم دەکاتەوە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "قازانجی ئەنۆمالییەکە بۆ ماوەی پێش و دوای بڵاوبوونەوە دابەش کراوە.",
+    "قازانجی پشکە سڕاوەکان لە لیستەکە لە داتاکەدا لەبەرچاو گیراوە.",
+    "ڕێژەی شارپ بە کەمکردنەوەی تاقیکردنەوەی فرەیی ڕاست کراوەتەوە.",
+    "تێچووی هاتووچۆی پشکە بچووکەکان لە قازانجەکە کەم کراوەتەوە.",
+    "میکانیزمی ئابووری (وەک فرۆشتنی باجی کانوونی یەکەم) بە داتا پێوانە کراوە."
+   ],
+   "mistakes": [
+    "گریمانەی ئەوەی کە ئەنۆمالییە بڵاوکراوەکە بە هەمان قەبارە ماوەتەوە.",
+    "بەکارهێنانی داتای بێ قازانجی سڕینەوە لە لیستەکە بۆ پشکە بچووکەکان.",
+    "ڕاگەیاندنی باشترین پەنجەرەی ڕۆژمێری لە نێوان دەیان تاقیکردنەوەدا.",
+    "یەکخستنی کاریگەریی قەبارە لەگەڵ قازانجی هەر پشکێکی بچووک، بەبێ سەرنجدان بە قازانج و وەبەرهێنان."
+   ],
+   "terms": [
+    [
+     "January Effect",
+     "چڕبوونەوەی قازانجی نائاسایی، بەتایبەت لە پشکە بچووکەکاندا، لە ڕۆژانی سەرەتای ساڵی زایینیدا."
+    ],
+    [
+     "Post-Publication Decay",
+     "دابەزینی قازانجی ئەنۆمالییەک دوای بڵاوبوونەوەی ئەو وتارەی کە ناساندوویەتی."
+    ],
+    [
+     "Delisting Bias",
+     "هەڵەی بەرهاتوو لە نەبوونی قازانجی ڕاستەقینەی پشکە سڕاوەکان لە لیستەکە لە بنکەدراوەدا کە قازانجی پشکە بچووکەکان زیاتر لە ڕاستی نیشان دەدات."
+    ],
+    [
+     "Multiple Testing Haircut",
+     "کەمکردنەوەی ڕێژەی شارپ بۆ قەرەبووکردنەوەی تاقیکردنەوەی هاوکاتی هۆکارەکان و پەنجەرە فرەییەکان."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1595,5 +1771,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:16+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:20+00:00"
+  }
  }
 }

@@ -375,6 +375,182 @@
      "تغییر انتظارات عرضهٔ نفت که پیش از تغییر واقعی تولید، قیمت و انتظارات تورمی را جابه‌جا می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring the impact of supply shocks on inflation expectations and the curve",
+   "dek": "An educational guide to quantifying the transmission path of an oil supply shock from Brent prices to consumer inflation, household expectations, breakeven inflation rates, and ultimately nominal yields; by isolating supply shocks from demand shocks and testing the \"anchoring\" of expectations using data from the final week of December 2026.",
+   "sections": [
+    {
+     "h": "Context: Attacks on oil tankers and the weekly Brent surge",
+     "t": [
+      "Brent rose 6.2% in the week ending December 18, closing at $90.02, after hitting a four-month low of $82.61 on December 15. The primary driver was an attack on at least eight oil tankers within a 24-hour period.",
+      "Site data shows Brent closing at $93.9 on December 22, with a 12.9% weekly gain and a 55.28% annual increase. In contrast, WTI was $77.73 on December 15 with a one-month change of -15.47%; a divergence indicating that pressure is concentrated more on seaborne oil than on the global market as a whole.",
+      "The IEA's December report also presents a dual picture: global supply in November fell by 2.3 million barrels per day (mb/d) from the previous month to 103.1, but 2026 demand is also contracting by 2.7 mb/d, and OPEC+ effective spare capacity is only 0.55 mb/d."
+     ]
+    },
+    {
+     "h": "Concept: The four-link chain of supply shock transmission",
+     "t": [
+      "A supply shock pushes prices up and production down, unlike a demand shock which moves both in the same direction. Its effect on the bond market passes through four links: energy prices, headline consumer inflation, inflation expectations (survey-based and market-based), and finally, the components of nominal yields.",
+      "The first and second links are mechanical: the weight of energy in the consumption basket separates headline inflation from core inflation.",
+      "The third link is behavioral: households see gasoline prices daily and their expectations are sensitive to them; the bond market reacts via the Breakeven Inflation rate.",
+      "The fourth link is the anchoring test: if a shock only shifts short-term maturities while the 5-year, 5-year forward (5y5y) rate remains constant, the market has priced the shock as transitory."
+     ]
+    },
+    {
+     "h": "Research evidence: Not all oil shocks have the same signature",
+     "t": [
+      "Kilian (2009) demonstrated that changes in the real price of oil can stem from supply shocks, aggregate demand shocks for industrial commodities, or oil-market-specific demand, each having a different impact on the U.S. economy; for this reason, simple regressions on oil prices are unstable.",
+      "Känzig (2021), using high-frequency data from OPEC announcements, identified a \"supply news shock\": negative supply news immediately raises oil prices, reduces economic activity, and increases prices and inflation expectations.",
+      "Coibion & Gorodnichenko (2015) showed that the rise in household inflation expectations from 2009 to 2011 is explained by the growth in oil prices; meaning the survey channel is highly sensitive to energy.",
+      "Gürkaynak, Sack & Swanson (2005) found that long-term forward rates react significantly to the unexpected component of macroeconomic data; a sign that long-term expectations are not always firmly anchored. Gürkaynak, Sack & Wright (2010) also remind us that the breakeven rate includes the TIPS liquidity premium and must be adjusted for it."
+     ]
+    },
+    {
+     "h": "Analytical framework: Five metrics for tracking the shock",
+     "t": [
+      "Signature metric: Combine price direction and quantity; a supply drop accompanied by a price jump is the signature of a supply shock, but simultaneous demand contraction implies a combined shock.",
+      "Headline inflation pass-through metric: Measure the gap between headline and core inflation; this gap represents the energy and food contribution to price surges.",
+      "Expectations gap metric: Compare the 1-year household expectation with the 5-year breakeven rate; a large gap means households take the shock more seriously than the market.",
+      "Term structure metric: Track the difference between the 5y5y and the 5-year breakeven rate; if short-term breakeven rises while 5y5y remains constant, the curve slope becomes negative, indicating the shock is perceived as transitory.",
+      "Yield decomposition metric: Break down nominal yields into real rates and breakeven rates to see which component is driving the yield jump."
+     ]
+    },
+    {
+     "h": "Example using current data: From $93.9 Brent to a 5.02% yield",
+     "t": [
+      "Step 1, pass-through to headline inflation: November annual inflation was 3.7% and core inflation was 2.9%; the energy index grew 13.9% in the same period. The 0.8 percentage point gap is the portion stemming from energy and food.",
+      "Step 2, size of the fresh shock: Brent rose from $90.02 on December 18 to $93.9 on December 22; a 4.31% increase in two trading days.",
+      "Step 3, expectations gap: The 1-year household expectation in the Michigan survey is 3.5% and the 5-year breakeven rate is 2.13%; the 1.37 percentage point gap reflects the high sensitivity of households to energy prices. For the long horizon, the Michigan 5-year expectation is 3.2% versus a 5y5y of 2.17%, a gap of 1.03 percentage points.",
+      "Step 4, market expectations term structure: The 5y5y is 2.17% and the 5-year breakeven is 2.13%; a difference of only 0.04 percentage points. Despite the 55.28% annual growth in Brent, the bond market has priced in almost no permanent inflation premium.",
+      "Step 5, 10-year yield decomposition: The 5.02% nominal yield minus the 2.16% 10-year breakeven gives an implied real rate of 2.86%; on December 7, the 10-year TIPS real yield was reported at 2.90%. Thus, the high level of yields stems primarily from the real component, not inflation expectations.",
+      "Step 6, hypothetical scenario: If the hypothetical sensitivity of the 5-year breakeven is 0.02 percentage points per 1% Brent growth, the 4.31% shock raises it by 0.09 percentage points to 2.22%. With the 5y5y constant at 2.17%, the difference reaches -0.05; meaning the expectations curve inverts, which is the classic signature of a transitory supply shock."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The divergence between Brent and WTI and the simultaneous demand contraction indicate that the current shock is not pure; attributing the entire price jump to supply overestimates its effect on expectations.",
+      "The breakeven rate is not a pure expectation and contains liquidity and inflation risk premiums; small changes of a few hundredths of a percent should not be carelessly interpreted as a shift in market belief.",
+      "Align data dates: Comparing one day's price with another day's breakeven rate creates timing errors. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Determine the shock signature using the direction of price and the quantity of supply and demand.",
+    "Record the gap between headline and core inflation in every CPI release.",
+    "Measure the household expectation gap and the breakeven rate simultaneously.",
+    "Track the difference between the 5y5y and the 5-year breakeven as an anchoring test.",
+    "Decompose nominal yields into real and inflation components before drawing any conclusions."
+   ],
+   "mistakes": [
+    "Equating every oil price jump with a supply shock without looking at demand.",
+    "Interpreting a rise in nominal yields as an increase in inflation expectations when the real component is the driver.",
+    "Ignoring the TIPS liquidity premium in the breakeven rate.",
+    "Comparing data that have different dates."
+   ],
+   "terms": [
+    [
+     "Breakeven Inflation",
+     "The difference between nominal bond yields and inflation-linked bonds of the same maturity; a market measure of inflation expectations plus risk premiums."
+    ],
+    [
+     "5y5y Forward",
+     "The expected average inflation over a 5-year period starting 5 years from now; a common benchmark for the anchoring of long-term expectations."
+    ],
+    [
+     "Oil Supply News Shock",
+     "Changes in oil supply expectations that shift prices and inflation expectations before actual production changes."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەی کاریگەریی شۆکەکانی خستنەڕوو لەسەر چاوەڕوانییە هەڵاوسانییەکان و چەماوە",
+   "dek": "فێرکاریی چەندێتی‌کردنی ڕێڕەوی گواستنەوەی شۆکێکی خستنەڕووی نەوت لە نرخی برێنتەوە بۆ هەڵاوسانی بەکاربەر، چاوەڕوانییەکانی خێزانەکان، ڕێژەکانی هەڵاوسانی سەربەسەر و لە کۆتاییدا سوودی ناوی؛ بە جیاکردنەوەی شۆکی خستنەڕوو لە شۆکی خواست و تاقیکردنەوەی «لەنگەر»ی چاوەڕوانییەکان لەسەر داتاکانی هەفتەی کۆتایی دیسەمبەری 2026.",
+   "sections": [
+    {
+     "h": "بستێنی بابەت: هێرشەکان بۆ سەر تانکەرەکانی نەوت و بازدانی هەفتانەی برێنت",
+     "t": [
+      "برێنت لە هەفتەی کۆتاییهاتوو بە 18ی دیسەمبەر 6.2٪ بەرز بووەوە و بە 90.02 دۆلار داخرا؛ لە کاتێکدا 15ی دیسەمبەر گەیشتبووە نزمترین ئاستی چوار مانگی ڕابردوو واتە 82.61 دۆلار. پاڵنەری سەرەکی، هێرشکردنە سەر لانیکەم هەشت تانکەری نەوت لە ماوەی 24 کاتژمێردا بوو.",
+      "داتای سایت، نرخی برێنتی لە 22ی دیسەمبەر بە 93.9 دۆلار نیشان دەدات؛ بە گەشەی 12.9٪ لە یەک هەفتەدا و 55.28٪ لە یەک ساڵدا. لە بەرامبەردا، WTI لە 15ی دیسەمبەر 77.73 دۆلار بوو و گۆڕانکاریی مانگانەکەی -15.47٪ بوو؛ جیاوازییەک کە نیشان دەدات پەستانی زیاتر لەسەر نەوتی دەریایی چڕ بووەتەوە نەک لەسەر کۆی بازاڕی جیهانی.",
+      "ڕاپۆرتی دیسەمبەری ئاژانسی نێودەوڵەتیی وزەش وێنەیەکی دوولایەنە دەدات: خستنەڕووی جیهانی لە نۆڤەمبەردا 2.3 ملیۆن بەرمیل لە ڕۆژێکدا بەراورد بە مانگی پێشوو کەمی کرد و گەیشتە 103.1، بەڵام خواستی 2026یش 2.7 ملیۆن بەرمیل لە ڕۆژێکدا کەم دەبێتەوە و توانای زیادەی کاریگەری ئۆپێک پڵەس تەنیا 0.55 ملیۆن بەرمیل لە ڕۆژێکدایە."
+     ]
+    },
+    {
+     "h": "چەمک: زنجیرەی چوار ئەڵقەیی گواستنەوەی شۆکی خستنەڕوو",
+     "t": [
+      "شۆکی خستنەڕوو (Supply Shock) نرخ بەرز و بەرهەمهێنان کەم دەکاتەوە؛ پێچەوانەی شۆکی خواست کە هەردووکیان بە یەک ئاڕاستە دەجوڵێنێت. کاریگەرییەکەی لەسەر بازاڕی قەرز لە چوار ئەڵقەدا تێدەپەڕێت: نرخی وزە، هەڵاوسانی کۆی بەکاربەر، چاوەڕوانییە هەڵاوسانییەکان (ڕاپرسی و بازاڕ) و لە کۆتاییدا پێکهاتەکانی سوودی ناوی.",
+      "ئەڵقەی یەکەم و دووەم میکانیکین: پشکی وزە لە سەبەتەی بەکاربردن، هەڵاوسانی کۆ لە هەڵاوسانی بنەڕەتی جیا دەکاتەوە.",
+      "ئەڵقەی سێیەم ڕەفتارییە: خێزانەکان نرخی بەنزین هەموو ڕۆژێک دەبینن و چاوەڕوانییەکانیان بۆی هەستیارە؛ بازاڕی قەرز بە ڕێژەی هەڵاوسانی سەربەسەر (Breakeven Inflation) کاردانەوە نیشان دەدات.",
+      "ئەڵقەی چوارەم تاقیکردنەوەی لەنگەرە: ئەگەر شۆکەکە تەنیا کاتە کورتخایەنەکان بگۆڕێت و ڕێژەی پێشووی 5 ساڵ دوای 5 ساڵ (5y5y) جێگیر بمێنێتەوە، بازاڕ شۆکەکەی بە کاتی نرخاندووە."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: هەموو شۆکە نەوتییەکان یەک ئیمزایان نییە",
+     "t": [
+      "کیلیان (Kilian, 2009) نیشانی دا گۆڕانی نرخی ڕاستەقینەی نەوت دەکرێت لە شۆکی خستنەڕوو، شۆکی خواستی کۆی کاڵا پیشەسازییەکان یان خواستی تایبەتی بازاڕی نەوتەوە بێت و هەر کامیان کاریگەری جیاوازیان لەسەر ئابووری ئەمریکا هەیە؛ هەر بۆیە ڕێگرێسۆنی سادە لەسەر نرخی نەوت ناجێگیرە.",
+      "کێنزیگ (Känzig, 2021) بە داتای فرەخێرای ڕاگەیاندنەکانی ئۆپێک، «شۆکی هەواڵی خستنەڕوو»ی دەستنیشان کرد: هەواڵی نەرێنیی خستنەڕوو دەستبەجێ نرخی نەوت بەرز دەکاتەوە، چالاکیی ئابووری کەم دەکاتەوە و نرخەکان و چاوەڕوانییە هەڵاوسانییەکان زیاد دەکات.",
+      "کۆایبیۆن و گۆرۆدنیچێنکۆ (Coibion & Gorodnichenko, 2015) نیشانیان دا بەرزبوونی چاوەڕوانییە هەڵاوسانییەکانی خێزانەکان لە 2009 تا 2011 بە گەشەی نرخی نەوت ڕوون دەکرێتەوە؛ واتە کەناڵی ڕاپرسی زۆر بە وزە هەستیارە.",
+      "گۆرکایناک، ساک و سوانسۆن (Gürkaynak, Sack & Swanson, 2005) بۆیان دەرکەوت ڕێژە پێشووە درێژخایەنەکان بە بەشە چاوەڕواننەکراوەکانی داتا مەزنەکان کاردانەوەی ماناداریان هەیە؛ نیشانەیەک لەوەی چاوەڕوانییە درێژخایەنەکان هەمیشە بە توندی لەنگەر نەگیراون. گۆرکایناک، ساک و ڕایت (2010)یش بیر دەخەنەوە کە ڕێژەی سەربەسەر سوودی شلێتی TIPS لەخۆ دەگرێت و دەبێت لێی جیا بکرێتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێنج پێوەر بۆ بەدواداچوونی شۆک",
+     "t": [
+      "پێوەری ئیمزا: ئاڕاستەی نرخ و بڕەکە پێکەوە دابنێن؛ دابەزینی خستنەڕوو لەگەڵ بازدانی نرخ ئیمزای شۆکی خستنەڕووە، بەڵام گرژبوونی هاوکاتی خواست واتە شۆکی تێکەڵ.",
+      "پێوەری تێپەڕین بۆ هەڵاوسانی کۆ: مەودای هەڵاوسانی کۆ و هەڵاوسانی بنەڕەتی بپێون؛ ئەم مەودایە پشکی وزە و خۆراکە لە بازدانی نرخەکاندا.",
+      "پێوەری کەلێنی چاوەڕوانییەکان: چاوەڕوانیی یەکساڵەی خێزان لەگەڵ ڕێژەی سەربەسەری 5 ساڵە بەراورد بکەن؛ کەلێنی گەورە واتە خێزانەکان شۆکەکەیان زیاتر لە بازاڕ بە جدی وەرگرتووە.",
+      "پێوەری پێکهاتەی کاتی: جیاوازی 5y5y و ڕێژەی سەربەسەری 5 ساڵە بەدواداچوون بکەن؛ ئەگەر سەربەسەری کورت بەرز بێتەوە و 5y5y جێگیر بمێنێتەوە، لێژی ئەم چەماوەیە نەرێنی دەبێت و شۆکەکە بە کاتی هەژمار کراوە.",
+      "پێوەری شیکردنەوەی سوود: سوودی ناوی بۆ ڕێژەی ڕاستەقینە و ڕێژەی سەربەسەر بشکێنن تا ببینن بازدانی سوود لە کام بەشەوە هاتووە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لە برێنتی 93.9 دۆلارییەوە تا سوودی 5.02٪",
+     "t": [
+      "هەنگاوی 1، تێپەڕین بۆ هەڵاوسانی کۆ: هەڵاوسانی ساڵانەی نۆڤەمبەر 3.7٪ و هەڵاوسانی بنەڕەتی 2.9٪ بوو؛ پێوەرەی وزە لە هەمان ماوەدا 13.9٪ گەشەی کرد. مەودای 0.8 یەکەی سەدی ئەو بەشەیە کە لە وزە و خۆراکەوە هاتووە.",
+      "هەنگاوی 2، قەبارەی شۆکی تازە: برێنت لە 90.02 دۆلار لە 18ی دیسەمبەر گەیشتە 93.9 دۆلار لە 22ی دیسەمبەر؛ واتە 4.31٪ گەشە لە دوو ڕۆژی مامەڵەدا.",
+      "هەنگاوی 3، کەلێنی چاوەڕوانییەکان: چاوەڕوانیی یەکساڵەی خێزان لە ڕاپرسی میشیگان 3.5٪ە و ڕێژەی سەربەسەری 5 ساڵە 2.13٪؛ کەلێنی 1.37 یەکەی سەدی هەمان هەستیاریی بەرزی خێزانەکانە بە نرخی وزە. بۆ ئاسۆی درێژیش چاوەڕوانیی 5 ساڵەی میشیگان 3.2٪ە لە بەرامبەر 5y5y کە یەکسانە بە 2.17٪ و کەلێنی 1.03 یەکەی سەد.",
+      "هەنگاوی 4، پێکهاتەی کاتیی چاوەڕوانییەکانی بازاڕ: 5y5y یەکسانە بە 2.17 و سەربەسەری 5 ساڵە 2.13؛ جیاوازی تەنیا 0.04 یەکەی سەد. لەگەڵ بوونی گەشەی ساڵانەی 55.28٪ی برێنت، بازاڕی قەرز نزیکەی هیچ سوودێکی هەڵاوسانی بەردەوامی نرخاندووە.",
+      "هەنگاوی 5، شیکردنەوەی سوودی 10 ساڵە: سوودی ناوی 5.02٪ کەمکردنەوەی سەربەسەری 10 ساڵە کە 2.16٪ە، ڕێژەی ڕاستەقینەی تێگەیشراوی 2.86٪ دەدات؛ لە 7ی دیسەمبەر سوودی ڕاستەقینەی TIPSی دەساڵە 2.90٪ ڕاگەیەندرا بوو. کەواتە ئاستی بەرزی سوود بە پلەی یەکەم لە بەشە ڕاستەقینەکەوە دێت، نەک لە چاوەڕوانییە هەڵاوسانییەکان.",
+      "هەنگاوی 6، سیناریۆی گریمانەیی: ئەگەر هەستیاریی گریمانەیی سەربەسەری 5 ساڵە 0.02 یەکەی سەد بێت لە بەرامبەر هەر 1٪ گەشەی برێنت، شۆکی 4.31٪ییەکە 0.09 یەکەی سەد بەرز دەکاتەوە و دەیگەیەنێتە 2.22. بە 5y5yی جێگیر لە 2.17، جیاوازییەکە دەگاتە نەرێنی 0.05؛ واتە چەماوەی چاوەڕوانییەکان پێچەوانە دەبێتەوە کە ئیمزای کلاسیکی شۆکی خستنەڕووی کاتییە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بین",
+     "t": [
+      "جیاوازیی برێنت و WTI و گرژبوونی هاوکاتی خواست نیشان دەدات شۆکی ئێستا خاوێن نییە؛ پاڵدانی کۆی بازدانی نرخ بۆ خستنەڕوو، کاریگەرییەکەی لەسەر چاوەڕوانییەکان بە زیادە مەزەندە دەکات.",
+      "ڕێژەی سەربەسەر چاوەڕوانیی خاوێن نییە و سوودی شلێتی و سوودی مەترسیی هەڵاوسانیشی تێدایە؛ گۆڕانکارییە بچووکەکانی چەند سەدەیەک لەسەد نابێت بە بێ ئاگایی بۆ گۆڕانی باوەڕی بازاڕ لێک بدرێتەوە.",
+      "مێژووی داتاکان هاوتەریب بکەن: بەراوردکردنی نرخی ڕۆژێک لەگەڵ ڕێژەی سەربەسەری ڕۆژێکی تر هەڵەی کاتی دروست دەکات. ئەم بابەتە فێرکارییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئیمزای شۆک بە ئاڕاستەی نرخ و بڕی خستنەڕوو و خواست دیاری بکەن.",
+    "مەودای هەڵاوسانی کۆ و بنەڕەتی لە هەر بڵاوکراوەیەکی CPI تۆمار بکەن.",
+    "کەلێنی چاوەڕوانیی خێزان و ڕێژەی سەربەسەر هاوکات بپێون.",
+    "جیاوازی 5y5y و سەربەسەری 5 ساڵە وەک تاقیکردنەوەی لەنگەر بەدواداچوون بکەن.",
+    "سوودی ناوی پێش هەر دەرەنجامێک بۆ بەشە ڕاستەقینە و هەڵاوسانییەکان شیکار بکەن."
+   ],
+   "mistakes": [
+    "یەک زانینی هەر بازدانێکی نرخی نەوت لەگەڵ شۆکی خستنەڕوو، بەبێ ڕوانین بۆ خواست.",
+    "لێکدانەوەی بەرزبوونەوەی سوودی ناوی بۆ بەرزبوونی چاوەڕوانییە هەڵاوسانییەکان، کاتێک بەشە ڕاستەقینەکە پاڵنەرە.",
+    "پشتگوێخستنی سوودی شلێتی TIPS لە ڕێژەی سەربەسەردا.",
+    "بەراوردکردنی ئەو داتایانەی مێژووی جیاوازیان هەیە."
+   ],
+   "terms": [
+    [
+     "Breakeven Inflation",
+     "جیاوازی سوودی قەرزی ناوی و قەرزی بەستراو بە هەڵاوسانی هاو-ماوە؛ پێوەری بازاڕیی چاوەڕوانیی هەڵاوسان لەگەڵ سوودەکانی مەترسی."
+    ],
+    [
+     "5y5y Forward",
+     "چاوەڕوانیی تێکڕای هەڵاوسان لە ماوەی 5 ساڵەدا کە 5 ساڵ دواتر دەست پێ دەکات؛ پێوەری باوی لەنگەر بوونی چاوەڕوانییە درێژخایەنەکان."
+    ],
+    [
+     "Oil Supply News Shock",
+     "گۆڕانی چاوەڕوانییەکانی خستنەڕووی نەوت کە پێش گۆڕانی ڕاستەقینەی بەرهەمهێنان، نرخ و چاوەڕوانییە هەڵاوسانییەکان دەجوڵێنێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2179,5 +2355,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:07:39+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:07:46+00:00"
+  }
  }
 }

@@ -428,6 +428,188 @@
      "بهره‌گیری از تأخیر به‌روزرسانی قیمت یک سکو برای معامله روی قیمت کهنه."
     ]
    ]
+  },
+  "en": {
+   "title": "Last Look in FX platforms: The hidden cost of order rejection for the trader",
+   "dek": "Learn how 'Last Look' works on FX platforms, why the quoted spread is not the total execution cost, and how to convert the rejection rate into an effective cost in dollars and basis points.",
+   "sections": [
+    {
+     "h": "Context: The high-volume FX market during the low-volatility year-end weeks",
+     "t": [
+      "The over-the-counter (OTC) FX market is the world's largest financial market: based on the Bank for International Settlements (BIS) triennial survey, the average daily turnover reached $9.6 trillion in April 2025, with the Japanese yen accounting for 16.8 percent. A significant portion of this volume is executed through electronic platforms and streaming prices from liquidity providers; the very environment where the Last Look practice is defined.",
+      "In today's data, EUR/USD closed at 1.069 on December 22, with a one-month change of −2.28 percent; USD/JPY stood at 161.684 and GBP/USD at 1.2786. The one-week at-the-money (ATM) option implied volatility for EUR/USD was 5.25 percent on that day, and 6.05 percent for one month, while the one-month volatility for USD/JPY reached 5.89 percent.",
+      "Meanwhile, according to the MUFG daily report on December 21, the market had priced in about an 80 percent probability of a 25 basis point rate hike at the January 27 meeting. On the eve of such events, a trader moving significant volume must know that the price they see on the screen is not necessarily the price at which they trade."
+     ]
+    },
+    {
+     "h": "Concept: The liquidity provider's final opportunity to accept or reject",
+     "t": [
+      "According to Principle 17 of the 'FX Global Code', Last Look is a practice in electronic trading where the party receiving the trade request has the final opportunity to accept or reject the request against the price it has quoted. This control has two components: a 'Validity Check' for the correctness of operational details and credit limit sufficiency, and a 'Price Check' to ensure the requested price is still consistent with the current price available to the client.",
+      "The hidden cost is born from this very point. As specified by the Global Foreign Exchange Committee (GFXC) report, if the request is rejected, the client not only loses the opportunity to trade at the quoted price but may also trade later at a worse price; and during the 'Last Look Window', the market risk rests with the client. Therefore, the effective execution cost equals the quoted spread plus the product of the 'rejection probability' and the 'price slippage after rejection'.",
+      "The same code requires the liquidity provider to disclose whether price changes in both directions affect the decision to accept or reject. This is the difference between 'symmetric' and 'asymmetric' design: in asymmetric design, only movements detrimental to the liquidity provider lead to rejection, and price improvements are not passed on to the client.",
+      "“Risk is not something the market imposes on you; it is something you sign, knowingly or not, with every buy button.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Last Look design shifts execution risk",
+     "t": [
+      "Oomen, in the paper 'Last look' published in the journal Quantitative Finance (2017), compared symmetric and asymmetric designs and various trading protocols, showing that the choice of Last Look design and trading protocol determines the level of execution risk inherent in the process. The practical message of this finding is that two platforms with the same quoted spread can transfer completely different execution risks to the client.",
+      "Cartea, Jaimungal, and Walton, in a model published in Mathematics and Financial Economics, viewed Last Look as a tool to reduce the liquidity provider's losses against latency arbitrageurs and concluded that when only one platform exists, the Last Look option reduces the quoted spread. In other words, a narrower spread shifts part of the cost from the 'price' to the 'rejection probability', and the cost is not eliminated.",
+      "The GFXC Execution Principles Working Group report lists signs of improper use: a relatively low acceptance rate, a difference in acceptance and rejection times, and significant market movement against the client after rejection. Furthermore, any delay beyond what is necessary for price and validity checks is considered contrary to Principle 17, and the liquidity provider must disclose the minimum and maximum window duration."
+     ]
+    },
+    {
+     "h": "Analytical framework: Measuring the effective cost of each liquidity provider",
+     "t": [
+      "Read each liquidity provider's disclosure form: whether the price check is symmetric or asymmetric, the minimum and maximum window duration, and the conditions under which this duration changes.",
+      "For each liquidity provider, record three metrics: rejection rate, response time difference between acceptance and rejection, and price movement in the few seconds after rejection (Reject Markout).",
+      "Calculate the effective cost using the formula 'spread + rejection probability × slippage after rejection' and compare it with a platform without Last Look (Firm Liquidity); the break-even rejection rate is the criterion for choosing between the two.",
+      "If your requests are frequently rejected during the price check, follow the GFXC recommendation to examine the market impact of your own trades; the size or timing of your order might be problematic.",
+      "Keep metrics separately for normal days and high-risk event days (such as a central bank meeting), as the rejection rate on volatile days can be very different from quiet days."
+     ]
+    },
+    {
+     "h": "Example based on today's data: The hidden cost of rejection in EUR/USD and USD/JPY",
+     "t": [
+      "Step 1, quoted spread cost: For a hypothetical 1,000,000 EUR trade with a hypothetical spread of 0.2 pips (each pip is 0.0001), the spread cost is $20.",
+      "Step 2, slippage after rejection: If after each rejection, the price moves on average 0.6 pips against the trader (hypothetical), each rejection costs $60. With a hypothetical rejection rate of 8 percent, the expected hidden cost per request is $4.8.",
+      "Step 3, effective cost: 20 plus 4.8 equals $24.8; meaning the real cost is 24 percent higher than the quoted spread.",
+      "Step 4, in basis points: With a rate of 1.069 on December 22, the dollar value of the trade is $1,069,000, and the effective cost is 0.232 basis points of that.",
+      "Step 5, break-even rejection rate: If a platform without Last Look offers a hypothetical spread of 0.3 pips ($30), as long as the rejection rate is less than 16.67 percent, the platform with Last Look ends up being cheaper.",
+      "Step 6, the same calculation in USD/JPY: For a hypothetical $1,000,000 and a 0.01 yen pip, a 0.6 pip slippage equals 6000 yen, which at a rate of 161.684 becomes about $37.11; with an 8 percent rejection rate, the hidden cost per request is $2.97."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "Comparing platforms solely based on the quoted spread is a common mistake; as the example showed, the rejection rate and slippage after rejection can raise the real cost far above the spread.",
+      "Today's low implied volatility, such as the 5.25 percent one-week volatility for EUR/USD, provides an optimistic picture of the rejection rate; on high-risk event days, re-evaluate the slippage after rejection and the rejection rate.",
+      "Base your metrics on a sufficient sample and accurate time recording, and do not extrapolate one week's results to the whole year. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you read each liquidity provider's Last Look disclosure form and recorded its symmetric or asymmetric design type?",
+    "Do you know the minimum and maximum duration of the Last Look window?",
+    "Do you measure the rejection rate and price movement after rejection separately for each liquidity provider?",
+    "Have you compared the effective cost with the spread of a platform without Last Look?",
+    "Do you keep metrics separate for high-risk event days?"
+   ],
+   "mistakes": [
+    "Equating the quoted spread with the execution cost.",
+    "Ignoring the difference in response time between acceptance and rejection as a sign of improper use.",
+    "Attributing all rejections to the liquidity provider without examining the market impact of your own orders.",
+    "Extrapolating the rejection rate of low-volatility days to central bank decision announcement days."
+   ],
+   "terms": [
+    [
+     "Last Look",
+     "The liquidity provider's final opportunity to accept or reject a trade request against the price it has quoted itself."
+    ],
+    [
+     "Last Look Window",
+     "The time interval of the validity and price check during which market risk rests with the client."
+    ],
+    [
+     "Reject Markout",
+     "Price movement after a request is rejected, which measures the hidden cost of rejection for the trader."
+    ],
+    [
+     "Latency Arbitrage",
+     "Taking advantage of a platform's price update latency to trade on stale prices."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "Last Look لە پلاتفۆرمەکانی دراودا: تێچووی شاراوەی ڕەتکردنەوەی داواکاری بۆ بازرگان",
+   "dek": "فێربن کە «دواین تەماشا» (Last Look) لە سەکۆکانی دراودا چۆن کار دەکات، بۆچی ئەو سپێردەی ڕاگەیەندراوە هەموو تێچووی جێبەجێکردن نییە و چۆن ڕێژەی ڕەتکردنەوەی داواکاری بکەن بە تێچووی کاریگەر بە دۆلار و یەکەی بنەڕەتی.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بازاڕی دراوی قەبارە گەورە لە هەفتە کەم-گۆڕانەکانی کۆتایی ساڵدا",
+     "t": [
+      "بازاڕی دەرەوەی بۆرسە (OTC) گەورەترین بازاڕی دارایی جیهانە: بەپێی ڕاپرسی سێ ساڵانەی بانکی یەکلاکردنەوەی نێودەوڵەتی (BIS)، تێکڕای سووڕی ڕۆژانەی ئەم بازاڕە لە نیسانی 2025 گەیشتە 9.6 تریلیۆن دۆلار و پشکی یەنی ژاپۆنی 16.8 لەسەد بوو. بەشێکی گرنگی ئەم قەبارەیە لە ڕێگەی سەکۆ ئەلیکترۆنییەکان و نرخەکانی دابینکەرانی نەختینەیی جێبەجێ دەکرێت؛ هەمان ئەو ژینگەیەی کە ڕێکاری Last Look تێیدا پێناسە کراوە.",
+      "لە داتای ئەمڕۆدا، EUR/USD لە 22ی کانوونی یەکەم لەسەر 1.069 داخرا و گۆڕانکاری مانگانەکەی −2.28 لەسەد بوو؛ USD/JPY لەسەر 161.684 و GBP/USD لەسەر 1.2786 جێگیر بوو. گۆڕانکاری چاوەڕوانکراوی بژاردەی مامەڵە (ATM)ی یەک هەفتەیی EUR/USD لە هەمان ڕۆژدا 5.25 لەسەد و مانگانەکە 6.05 لەسەد بوو و گۆڕانکاری مانگانەی USD/JPY گەیشتە 5.89 لەسەد.",
+      "هاوکات، بەپێی ڕاپۆرتی ڕۆژانەی MUFG لە 21ی کانوونی یەکەم، بازاڕ نزیکەی 80 لەسەد ئەگەری بەرزکردنەوەی 25 خاڵی بنەڕەتی ڕێژەی سوودی لە دانیشتنی 27ی کانوونی دووەمدا نرخاندبوو. لە ئاکامی ڕووداوێکی لەم شێوەیەدا، بازرگانێک کە قەبارەیەکی بەرچاو دەجووڵێنێت دەبێت بزانێت ئەو نرخەی لەسەر شاشەکە دەیبینێت بە مەرج نییە ئەو نرخە بێت کە مامەڵەی پێوە دەکات."
+     ]
+    },
+    {
+     "h": "چەمک: دواین دەرفەتی دابینکەری نەختینەیی بۆ قبوڵکردن یان ڕەتکردنەوە",
+     "t": [
+      "بەپێی بنەمای 17ی «کۆدی جیهانی دراو» (FX Global Code)، Last Look ڕێکارێکە لە مامەڵە ئەلیکترۆنییەکاندا کە تێیدا ئەو لایەنەی داواکاری مامەڵەکە وەردەگرێت، دواین دەرفەتی هەیە بۆ ئەوەی داواکارییەکە لە بەرامبەر ئەو نرخەی خۆی ڕایگەیاندووە قبوڵ بکات یان ڕەتی بکاتەوە. ئەم کۆنترۆڵە دوو بەشی هەیە: «پشکنینی متمانە» (Validity Check) بۆ دروستی وردەکارییە کارگێڕییەکان و بەشی سەقفی متمانە، و «پشکنینی نرخ» (Price Check) بۆ ئەوەی نرخی داواکارییەکە هێشتا لەگەڵ نرخی ئێستای بەردەست بۆ کڕیار گونجاو بێت.",
+      "تێچووی شاراوە لەم خاڵەوە دروست دەبێت. بەپێی ڕاپۆرتی کۆمیتەی جیهانی دراو (GFXC)، کڕیار لە کاتی ڕەتکردنەوەی داواکاری نەک تەنها دەرفەتی مامەڵەکردن لەسەر نرخی ڕاگەیەندراو لەدەست دەدات، بەڵکو لەوانەیە دواتر بە نرخێکی خراپتر مامەڵە بکات؛ و لە ماوەی «پەنجەرەی دواین تەماشا» (Last Look Window) مەترسی بازاڕ لەسەر شانی کڕیارە. کەواتە تێچووی کاریگەری جێبەجێکردن یەکسانە بە سپێردی ڕاگەیەندراو لەگەڵ ئەنجامی لێکدانی «ئەگەری ڕەتکردنەوە» لە «خلیسکانی نرخ دوای ڕەتکردنەوە».",
+      "هەمان کۆد لە دابینکەری نەختینەیی دەخوازێت ئاشکرای بکات کە ئایا گۆڕانی نرخ لە هەردوو ئاراستەدا کاریگەری لەسەر بڕیاری قبوڵکردن یان ڕەتکردنەوە هەیە یان نا. ئەمە هەمان جیاوازی دیزاینی «هاوتەریب» و «نا-هاوتەریب»ە: لە دیزاینی نا-هاوتەریبدا، تەنها ئەو جووڵانەی کە بە زیانی دابینکەری نەختینەیین دەبنە هۆی ڕەتکردنەوە و باشتربوونی نرخ بۆ کڕیار ناگوازرێتەوە.",
+      "«ڕیسک شتێک نییە بازاڕ بەسەرتدا بیسەپێنێت؛ شتێکە کە بە هەر دوگمەیەکی کڕین، بە ئاگایی یان بێئاگایی، واژۆی دەکەیت.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: دیزاینی دواین تەماشا، مەترسی جێبەجێکردن دەگوازێتەوە",
+     "t": [
+      "Oomen لە وتاری «Last look» لە گۆڤاری Quantitative Finance (2017) دیزاینە هاوتەریب و نا-هاوتەریبەکان و پرۆتۆکۆلە جیاوازەکانی مامەڵەکردنی بەراورد کرد و نیشانی دا کە هەڵبژاردنی دیزاینی دواین تەماشا و پرۆتۆکۆلی مامەڵەکردن، ئاستی مەترسی جێبەجێکردنی شاراوە لە پرۆسەکەدا دیاری دەکات. پەیامی کردەیی ئەم دۆزینەوەیە ئەوەیە کە دوو سەکۆ بە سپێردی ڕاگەیەندراوی یەکسان دەتوانن مەترسی جێبەجێکردنی تەواو جیاواز بۆ کڕیار بگوازنەوە.",
+      "Cartea، Jaimungal و Walton لە مۆدێلێکدا کە لە Mathematics and Financial Economics بڵاوکرایەوە، Last Look-یان وەک ئامرازێک بۆ کەمکردنەوەی زیانی دابینکەری نەختینەیی لە بەرامبەر ئاربیترێژگرانی دواکەوتن (Latency Arbitrage) بینی و گەیشتنە ئەو ئەنجامەی کە کاتێک تەنها یەک سەکۆ هەیە، بژاردەی Last Look سپێردی ڕاگەیەندراو کەم دەکاتەوە. بە واتایەکی تر، سپێردی تەسکتر بەشێک لە تێچووەکە لە «نرخ»ەوە دەگوازێتەوە بۆ «ئەگەری ڕەتکردنەوە» و تێچووەکە لەناو ناچێت.",
+      "ڕاپۆرتی گرووپی کاری بنەماکانی جێبەجێکردنی GFXC نیشانەکانی بەکارهێنانی نادروستی ڕیزبەند کردووە: ڕێژەی قبوڵکردنی بە ڕێژەیەک نزم، جیاوازی کاتی قبوڵکردن و ڕەتکردنەوە، و جووڵەی ماناداری بازاڕ بە زیانی کڕیار دوای ڕەتکردنەوە. هەروەها هەر دواکەوتنێک زیاتر لەوەی بۆ پشکنینی نرخ و متمانە پێویستە، پێچەوانەی بنەمای 17 دانراوە و دابینکەری نەختینەیی دەبێت کەمترین و زۆرترین درێژی پەنجەرەکە ئاشکرا بکات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێوانی تێچووی کاریگەری هەر دابینکەرێکی نەختینەیی",
+     "t": [
+      "فۆڕمی ئاشکراکردنی هەر دابینکەرێکی نەختینەیی بخوێننەوە: هاوتەریب یان نا-هاوتەریب بوونی پشکنینی نرخ، کەمترین و زۆرترین درێژی پەنجەرەکە، و ئەو بارودۆخانەی کە ئەم درێژییە تێیدا دەگۆڕێت.",
+      "بۆ هەر دابینکەرێکی نەختینەیی سێ پێوەر تۆمار بکەن: ڕێژەی ڕەتکردنەوە، جیاوازی کاتی وەڵامدانەوە لە نێوان قبوڵکردن و ڕەتکردنەوە، و جووڵەی نرخ لە چەند چرکەیەک دوای ڕەتکردنەوە (Reject Markout).",
+      "تێچووی کاریگەر بە پەیوەندی «سپێرد + ئەگەری ڕەتکردنەوە × خلیسکانی دوای ڕەتکردنەوە» حیساب بکەن و بەراوردی بکەن لەگەڵ سەکۆی بێ دواین تەماشا (Firm Liquidity)؛ ڕێژەی ڕەتکردنەوەی سەربەسەر، پێوەری بڕیاردانە لە نێوان ئەم دووانەدا.",
+      "ئەگەر داواکارییەکانتان بەردەوام لە پشکنینی نرخدا ڕەت دەکرێنەوە، بە ڕاسپاردەی GFXC کاریگەری بازاڕی مامەڵەکانی خۆتان بپشکنن؛ لەوانەیە قەبارە یان کاتدیاریکردنی داواکارییەکەتان کێشەدار بێت.",
+      "پێوەرەکان بە جیا بۆ ڕۆژانی ئاسایی و ڕۆژانی ڕووداوی پڕمەترسی (وەک دانیشتنی بانکی ناوەندی) بهێڵنەوە، چونکە ڕێژەی ڕەتکردنەوە لە ڕۆژانی پڕگۆڕاندا دەتوانێت لەگەڵ ڕۆژانی ئارامدا زۆر جیاواز بێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: تێچووی شاراوەی ڕەتکردنەوە لە EUR/USD و USD/JPY",
+     "t": [
+      "هەنگاوی 1، تێچووی سپێردی ڕاگەیەندراو: بۆ مامەڵەی گریمانەیی 1,000,000 یۆرۆیی بە سپێردی گریمانەیی 0.2 پیپ (هەر پیپ 0.0001)، تێچووی سپێرد 20 دۆلارە.",
+      "هەنگاوی 2، خلیسکانی دوای ڕەتکردنەوە: ئەگەر دوای هەر ڕەتکردنەوەیەک، نرخ بە تێکڕا 0.6 پیپ بە زیانی بازرگان بجووڵێت (گریمانەیی)، هەر ڕەتکردنەوەیەک 60 دۆلار تێچووی هەیە. بە ڕێژەی ڕەتکردنەوەی گریمانەیی 8 لەسەد، تێچووی شاراوەی چاوەڕوانکراوی هەر داواکارییەک 4.8 دۆلارە.",
+      "هەنگاوی 3، تێچووی کاریگەر: 20 لەگەڵ 4.8 یەکسانە بە 24.8 دۆلار؛ واتە تێچووی ڕاستەقینە 24 لەسەد زیاترە لە سپێردی ڕاگەیەندراو.",
+      "هەنگاوی 4، بەپێی یەکەی بنەڕەتی: بە نرخی 1.069 لە 22ی کانوونی یەکەم، بەهای دۆلاری مامەڵەکە 1,069,000 دۆلارە و تێچووی کاریگەر 0.232 یەکەی بنەڕەتی لێ دەبێت.",
+      "هەنگاوی 5، ڕێژەی ڕەتکردنەوەی سەربەسەر: ئەگەر سەکۆی بێ دواین تەماشا سپێردی گریمانەیی 0.3 پیپ (30 دۆلار) بدات، تا کاتێک ڕێژەی ڕەتکردنەوە کەمترە لە 16.67 لەسەد، سەکۆی خاوەن دواین تەماشا هەرزانتر تەواو دەبێت.",
+      "هەنگاوی 6، هەمان حیساب لە USD/JPY: بۆ 1,000,000 دۆلاری گریمانەیی و پیپی 0.01 یەن، خلیسکانی 0.6 پیپ یەکسانە بە 6000 یەن کە بە نرخی 161.684 نزیکەی 37.11 دۆلار دەبێت؛ بە ڕێژەی ڕەتکردنەوەی 8 لەسەد، تێچووی شاراوەی هەر داواکارییەک 2.97 دۆلارە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "بەراوردکردنی سەکۆکان تەنها لەسەر بنەمای سپێردی ڕاگەیەندراو هەڵەیەکی باوە؛ وەک نموونەکە نیشانی دا، ڕێژەی ڕەتکردنەوە و خلیسکانی دوای ڕەتکردنەوە دەتوانێت تێچووی ڕاستەقینە بە ڕادەیەکی زۆر زیاتر لە سپێرد بەرز بکاتەوە.",
+      "گۆڕانکاری چاوەڕوانکراوی نزمی ئەمڕۆ، وەک گۆڕانکاری یەک هەفتەیی 5.25 لەسەدی EUR/USD، وێنەیەکی گەشبینانە لە ڕێژەی ڕەتکردنەوە دەدات؛ لە ڕۆژانی ڕووداوی پڕمەترسیدا، خلیسکانی دوای ڕەتکردنەوە و ڕێژەی ڕەتکردنەوە دووبارە بپێون.",
+      "پێوەرەکانی خۆتان لەسەر نموونەی پێویست و تۆمارکردنی وردی کاتەکان دابمەزرێنن و ئەنجامی یەک هەفتە بۆ هەموو ساڵەکە گشتگیر مەکەن. ئەم بابەتە فێرکارییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "فۆڕمی ئاشکراکردنی Last Lookی هەر دابینکەرێکی نەختینەییتان خوێندووەتەوە و جۆری دیزاینی هاوتەریب یان نا-هاوتەریبی تۆمار کردووە؟",
+    "کەمترین و زۆرترین درێژی پەنجەرەی دواین تەماشا دەزانن؟",
+    "ڕێژەی ڕەتکردنەوە و جووڵەی نرخ دوای ڕەتکردنەوە بۆ هەر دابینکەرێکی نەختینەیی بە جیا دەپێون؟",
+    "تێچووی کاریگەرتان بە سپێردی سەکۆی بێ دواین تەماشا بەراورد کردووە؟",
+    "پێوەرەکان بۆ ڕۆژانی ڕووداوی پڕمەترسی بە جیا دەهێڵنەوە؟"
+   ],
+   "mistakes": [
+    "یەکخستنی سپێردی ڕاگەیەندراو لەگەڵ تێچووی جێبەجێکردن.",
+    "پشتگوێخستنی جیاوازی کاتی وەڵامدانەوە لە نێوان قبوڵکردن و ڕەتکردنەوە وەک نیشانەی بەکارهێنانی نادروست.",
+    "پاڵدانی هەموو ڕەتکردنەوەکان بۆ دابینکەری نەختینەیی بەبێ پشکنینی کاریگەری بازاڕی داواکارییەکانی خۆتان.",
+    "گشتگیرکردنی ڕێژەی ڕەتکردنەوەی ڕۆژانی کەم-گۆڕان بۆ ڕۆژانی ڕاگەیاندنی بڕیاری بانکی ناوەندی."
+   ],
+   "terms": [
+    [
+     "Last Look",
+     "دواین دەرفەتی دابینکەری نەختینەیی بۆ قبوڵکردن یان ڕەتکردنەوەی داواکاری مامەڵە لە بەرامبەر ئەو نرخەی خۆی ڕایگەیاندووە."
+    ],
+    [
+     "Last Look Window",
+     "ماوەی کاتی پشکنینی متمانە و نرخ کە تێیدا مەترسی بازاڕ لەسەر شانی کڕیارە."
+    ],
+    [
+     "Reject Markout",
+     "جووڵەی نرخ دوای ڕەتکردنەوەی داواکاری، کە تێچووی شاراوەی ڕەتکردنەوە بۆ بازرگان دەپێوێت."
+    ],
+    [
+     "Latency Arbitrage",
+     "سوودوەرگرتن لە دواکەوتنی نوێکردنەوەی نرخی سەکۆیەک بۆ مامەڵەکردن لەسەر نرخی کۆن."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2113,5 +2295,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:39+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:46+00:00"
+  }
  }
 }

@@ -435,6 +435,184 @@
      "تفاوت عدد اعلام‌شدهٔ یک دادهٔ کلان با اجماع پیش‌بینی‌ها که معمولاً با انحراف معیار تاریخی استاندارد می‌شود."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring the impact of employment and inflation news on interest rate parity deviations",
+   "dek": "A tutorial on quantifying how much U.S. employment and inflation data surprises deviate EUR/USD and the Dollar Index from the predicted path of interest rate parity, using the Federal Reserve and European Central Bank rate differentials following the December hikes and two recent news days.",
+   "sections": [
+    {
+     "h": "Context: Two central banks, two data points, and a dollar that outpaced the rate path",
+     "t": [
+      "The Federal Reserve unanimously raised interest rates by 25 basis points on December 9, 2026, to a range of 4.00% to 4.25%; the European Central Bank also increased its deposit rate from 2.50% to 2.75% on December 17. Thus, as both sides tighten, the dollar-euro rate differential remains in favor of the dollar.",
+      "During this same period, two macro data points moved the dollar within minutes. The November employment report showed a decline of 6,000 non-farm payrolls, while the Reuters survey expected about 90,000 new jobs; the Dollar Index moved from 105.14 to 104.86, and EUR/USD rose by about 0.3%. The CPI report on December 10 also initially pushed the dollar down from 104.90 to about 104.44, but it returned to near 105.29 by 9:45 AM New York time.",
+      "According to site data, EUR/USD closed at 1.069 on December 22, with a one-year change of -9.14%; the Dollar Index stood at 106.16 with an annual growth of 7.85%, and the U.S. 10-year Treasury yield was at 5.02%. The question this article addresses is what portion of this path can be explained by interest rate parity and what portion is a news-driven \"deviation.\""
+     ]
+    },
+    {
+     "h": "Concept: Uncovered Interest Parity and the operational definition of deviation",
+     "t": [
+      "Uncovered Interest Parity (UIP) states that a currency with a higher interest rate should expectedly depreciate by the amount of that rate differential so that the returns on two deposits are equal. The covered version (CIP) expresses the same relationship for the forward rate without currency risk and is essentially an arbitrage constraint, not a forecast.",
+      "Deviation from UIP can be defined as \"excess return\": the realized change in the exchange rate minus the change predicted by the interest rate differential. If this deviation is concentrated in short windows around data releases, the \"news\" component can be separated from the \"carry\" component. To do this, the news surprise is equal to the announced figure minus the consensus forecast, and for comparison between data points, it is divided by the historical standard deviation of surprises."
+     ]
+    },
+    {
+     "h": "Research evidence: News jumps, the UIP puzzle, and the Taylor rule",
+     "t": [
+      "Andersen, Bollerslev, Diebold, and Vega (2003, American Economic Review), using six years of high-frequency exchange rate data and macro expectations, showed that announced surprises create \"jumps\" in the conditional mean of the exchange rate and that the reaction is asymmetric: bad news has a larger effect than good news.",
+      "Faust et al. (2007, Journal of Monetary Economics) showed that stronger-than-expected releases strengthen the dollar on the same day while simultaneously reducing the relative risk premium of holding foreign currency; meaning part of the news reaction should be viewed as a change in the risk premium, not just a change in the interest rate path.",
+      "Clarida and Waldman (NBER, 2008), using ten-minute windows around inflation announcements in various countries, showed that in inflation-targeting central banks, \"bad inflation news,\" meaning inflation higher than expected, is good news for the currency; the coefficient of determination for core inflation was over 0.25. Engel (2016, American Economic Review) also summarizes the UIP puzzle: high-rate countries have higher expected returns on deposits, not compensatory depreciation.",
+      "Du, Tepper, and Verdelhan (2018, Journal of Finance) showed that even CIP has large, persistent, and systematic deviations for major currencies that are not explained by credit risk or transaction costs and intensify at the end of quarters. Therefore, in measurement, the deviation caused by bank balance sheet constraints must be separated from the news effect.",
+      "“In the age of forward guidance, a single adjective in a central bank statement can move the market more than a rate decision.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Analytical framework: Five steps to measure the impact of news on deviation",
+     "t": [
+      "Step one: Construct the policy rate differential from the midpoint of the target range and the counterparty's reference rate, and calculate the implied UIP forward rate for the desired horizon.",
+      "Step two: For each data point, define the surprise relative to a specific and fixed consensus and standardize it by the historical standard deviation of surprises.",
+      "Step three: Measure the change in the exchange rate or Dollar Index in the short window before and after the release and compare it with the daily drift caused by the carry.",
+      "Step four: Record the sensitivity as a percentage change per one standard deviation of surprise and compare its sign with the theoretical prediction, including the Taylor rule mechanism.",
+      "Step five: Separately mark quarter-end days and days with multiple simultaneous releases so that the news effect is not confused with the structural CIP deviation."
+     ]
+    },
+    {
+     "h": "Example on today's data: Rate differential, implied forward rate, and two news days",
+     "t": [
+      "Step 1, rate differential: The midpoint of the Fed's range is 4.125%, and with the ECB's 2.75% deposit rate, a differential of 1.375 percentage points is obtained.",
+      "Step 2, one-year implied forward rate: By multiplying 1.069 by the ratio of 1.04125 to 1.0275, the implied UIP rate becomes about 1.0833; meaning UIP predicts about 1.34% expected appreciation for the euro in one year.",
+      "Step 3, scale of deviation: The one-year change of the euro was -9.14%. If we hypothetically and simplistically take last year's differential as roughly the same, the realized deviation from UIP is about 10.48 percentage points against the euro; this number only shows the scale of the issue, not a precise estimate.",
+      "Step 4, employment day: The surprise is equal to -96,000 jobs. With a hypothetical standard deviation of 75,000 jobs for historical surprises, the standardized surprise is -1.28. The change in the Dollar Index from 105.14 to 104.86 is -0.27%, so the sensitivity is about 0.21% per standard deviation of surprise. The 10-year yield also fell by approximately 4 basis points.",
+      "Step 5, comparison with carry: The daily drift caused by the 1.375% differential over 252 trading days is about 0.0055%; thus, the 0.27% move on employment day is equivalent to about 49 days of UIP drift in a few minutes.",
+      "Step 6, CPI day: The initial drop from 104.90 to 104.44 is -0.44%, and reaching 105.29 is 0.37% higher than the pre-release level. The reason for the reversal was the duality of the data: annual core inflation was recorded at 2.9% against an expectation of 2.8%, while monthly headline inflation was -0.1%; the same thing that Clarida and Waldman had shown regarding the importance of core inflation."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Consensus is not uniform: For November CPI, one source reported an expectation of 0.1% monthly growth and another expected -0.1%; the surprise calculated with each consensus has a different sign and magnitude. Fix the consensus source in advance.",
+      "Data is revised: September and October employment were revised down by a total of 78,000 jobs from previous estimates; part of the market reaction is to the revisions, not the current month's figure.",
+      "Do not take a long time window; on CPI day, the initial move reversed in less than an hour, and the euro futures contract reached a low of 1.0750 that same day. The result of a multi-day window is mixed with several other pieces of news.",
+      "This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record the midpoint of the Fed rate range and the counterparty's reference rate with the execution date.",
+    "Select and fix the consensus source for each data point before the release.",
+    "Standardize the surprise with the historical standard deviation so that different data points can be compared.",
+    "Compare the short-window movement with the daily carry drift.",
+    "Measure core and headline inflation separately; currency reaction is more sensitive to core.",
+    "Mark quarter-end days for structural CIP deviation."
+   ],
+   "mistakes": [
+    "Equating UIP and CIP; the former is a forecast and the latter is an arbitrage constraint.",
+    "Attributing the entire annual decline of the euro to news, without deducting the share of the rate differential and risk premium.",
+    "Ignoring revisions to previous months' data in the employment report.",
+    "Assuming that the reaction to good and bad news is symmetric."
+   ],
+   "terms": [
+    [
+     "Uncovered Interest Parity (UIP)",
+     "The condition under which the expected change in the exchange rate is equal to the interest rate differential of two countries."
+    ],
+    [
+     "Covered Interest Parity (CIP)",
+     "The arbitrage relationship between the spot rate, forward rate, and interest rate differential that has shown persistent deviation since the financial crisis."
+    ],
+    [
+     "Announcement Surprise",
+     "The difference between the announced figure of a macro data point and the consensus of forecasts, which is usually standardized by the historical standard deviation."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی کاریگەریی هەواڵەکانی کار و هەڵاوسان لەسەر لادانەکانی یەکسانیی ڕێژەی سوود",
+   "dek": "فێرکاریی پێوانەکردنی ئەوەی کە چۆن سەرسوڕمانەکانی داتای کاری ئەمریکا و هەڵاوسان، EUR/USD و پێوەرەکانی دۆلار لەو ڕێڕەوەی کە بۆ یەکسانیی ڕێژەی سوود پێشبینی کراوە دوور دەخەنەوە؛ بە بەکارهێنانی جیاوازیی ڕێژەی سوودی بانکی فیدراڵی و بانکی ناوەندیی ئەوروپا پاش بەرزکردنەوەکانی دیسەمبەر و دوو ڕۆژی هەواڵیی ڕابردوو.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دوو بانکی ناوەندی، دوو داتا و دۆلارێک کە لە ڕێڕەوی ڕێژەی سوود پێشکەوتووە",
+     "t": [
+      "بانکی فیدراڵی لە 9ی دیسەمبەری 2026 بە کۆی دەنگ ڕێژەی سوودی 25 خاڵی بنچینەیی بەرز کردەوە و گەیاندیە مەودای 4.00 بۆ 4.25 لەسەد؛ بانکی ناوەندیی ئەوروپاش لە 17ی دیسەمبەر ڕێژەی سوودی سپاردنی لە 2.50 بۆ 2.75 لەسەد بەرز کردەوە. بەم شێوەیە، هاوکات لەگەڵ توندتربوونی هەردوو لا، جیاوازیی ڕێژەی سوودی دۆلار و یۆرۆ هێشتا لە بەرژەوەندیی دۆلاردایە.",
+      "لە هەمان ماوەدا دوو داتای گەورە، دۆلاریان لە ماوەی چەند خولەکێکدا جوڵاند. ڕاپۆرتی کاری نۆڤەمبەر، دابەزینی 6,000 هەلی کاری کەرتی نادەشتەکی نیشان دا، لە کاتێکدا ڕاپرسیی ڕۆیتەرز چاوەڕوانی نزیکەی 90,000 هەلی کاری نوێی دەکرد؛ پێوەری دۆلار لە 105.14 بۆ 104.86 دابەزی و EUR/USD نزیکەی 0.3 لەسەد بەرز بووەوە. ڕاپۆرتی CPI لە 10ی دیسەمبەریش سەرەتا دۆلاری لە 104.90 بۆ نزیکەی 104.44 دابەزاند، بەڵام تا کاتژمێر 9:45 بە کاتی نیویۆرک بۆ نزیکەی 105.29 گەڕاندیەوە.",
+      "بەپێی داتاکانی ماڵپەڕەکە، EUR/USD لە 22ی دیسەمبەر لەسەر 1.069 داخرا و گۆڕانکاریی ساڵانەکەی -9.14 لەسەد بووە؛ پێوەری دۆلار لەسەر 106.16 بە گەشەی ساڵانەی 7.85 لەسەد و قازانجی قەواڵەی دەیەی ئەمریکا لەسەر 5.02 لەسەد وەستا. پرسیاری ئەم وتارە ئەوەیە کە چ بەشێکی ئەم ڕێڕەوە دەکرێت بە یەکسانیی ڕێژەی سوود ڕوون بکرێتەوە و چ بەشێکی «لادان»ی بەرهەمی هەواڵە."
+     ]
+    },
+    {
+     "h": "چەمک: یەکسانیی ڕێژەی سوودی داپۆشراونەکراو و پێناسەی کردەیی لادان",
+     "t": [
+      "یەکسانیی ڕێژەی سوودی داپۆشراونەکراو (Uncovered Interest Parity, UIP) دەڵێت ئەو دراوەی ڕێژەی سوودی بەرزتری هەیە دەبێت بە شێوەی چاوەڕوانکراو بە ئەندازەی هەمان جیاوازیی ڕێژەی سوود لاواز ببێت تا قازانجی دوو سپاردنەکە یەکسان بێت. وەشانی داپۆشراو (CIP) هەمان پەیوەندی بۆ ڕێژەی داهاتوو (Forward) و بێ مەترسیی دراویی دەردەبڕێت و لە بنەڕەتدا قەیدێکی ئاربیترەژە، نەک پێشبینی.",
+      "لادان لە UIP دەکرێت بە «قازانجی زیادە» پێناسە بکرێت: گۆڕانکاریی ڕاستەقینەی ڕێژەی دراو کەمکردنەوەی ئەو گۆڕانکارییەی کە جیاوازیی ڕێژەی سوود پێشبینی دەکرد. ئەگەر ئەم لادانە لە پەنجەرە کورتەکانی دەوروبەری بڵاوکردنەوەی داتاکان چڕ بووبێتەوە، دەکرێت پشکی «هەواڵ» لە پشکی «هەڵگری ڕێژە» (Carry) جیا بکرێتەوە. بۆ ئەم کارە، سەرسوڕمانی هەواڵیی (Surprise) یەکسانە بە ژمارەی ڕاگەیەندراو کەمکردنەوەی کۆدەنگیی پێشبینییەکان، و بۆ بەراورد لەنێوان داتاکان لەسەر لادانی پێوانەیی مێژوویی سەرسوڕمانەکان دابەش دەکرێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: بازدانی هەواڵیی، مەتەڵی UIP و یاسای تێیلۆر",
+     "t": [
+      "Andersen، Bollerslev، Diebold و Vega (2003، American Economic Review) بە شەش ساڵ داتای لەحزەیی ڕێژەی دراو و چاوەڕوانییە گەورەکان نیشانیان دا سەرسوڕمانەکانی ڕاگەیەندراو لە تێکڕای مەرجدارەی ڕێژەی دراو «بازدان» دروست دەکەن و کاردانەوەکە نایەکسانە: هەواڵی خراپ کاریگەریی گەورەتری لە هەواڵی باش هەیە.",
+      "Faust و هاوکاران (2007، Journal of Monetary Economics) نیشانیان دا بڵاوکردنەوەی بەهێزتر لە چاوەڕوانی، دۆلار لە هەمان ڕۆژدا بەهێز دەکات و هاوکات قازانجی مەترسیی ڕێژەیی هەڵگرتنی دراوی بیانی کەم دەکاتەوە؛ واتە بەشێک لە کاردانەوەی هەواڵیی دەبێت لە چوارچێوەی گۆڕانکاریی قازانجی مەترسی ببینرێت، نەک تەنها گۆڕانکاریی ڕێڕەوی ڕێژەی سوود.",
+      "Clarida و Waldman (NBER، 2008) بە پەنجەرەی دە خولەکیی دەوروبەری ڕاگەیاندنی هەڵاوسان لە وڵاتانی جیاوازدا نیشانیان دا لە بانکە ناوەندییە ئامانجدارەکانی هەڵاوسان، «هەواڵی خراپی هەڵاوسان» واتە هەڵاوسانی بەرزتر لە چاوەڕوانی، بۆ دراو هەواڵی باشە؛ هاوکۆلکەی دیاریکردن بۆ هەڵاوسانی بنەڕەتی زیاتر لە 0.25 بوو. Engel (2016، American Economic Review) مەتەڵی UIP کۆ دەکاتەوە: وڵاتانی خاوەن ڕێژەی سوودی بەرز، قازانجی چاوەڕوانکراوی بەرزتریان لەسەر سپاردن هەیە، نەک لاوازبوونی قەرەبووکەرەوە.",
+      "Du، Tepper و Verdelhan (2018، Journal of Finance) نیشانیان دا تەنانەت CIP بۆ دراوە سەرەکییەکان لادانی گەورە، بەردەوام و سیستماتیکی هەیە کە بە مەترسیی قەرز یان تێچووی مامەڵە ڕوون ناکرێتەوە و لە کۆتایی وەرزەکاندا توندتر دەبێت. کەواتە لە پێوانەکردندا، دەبێت لادانی بەرهەمی قەیدەکانی ترازنامەی بانکەکان لە کاریگەریی هەواڵ جیا بکرێتەوە.",
+      "«لە سەردەمی ئاراستەکردنی چاوەڕوانییەکاندا، یەک ئاوەڵناو لە ڕاگەیەندراوی بانکی ناوەندیدا هەندێک جار زیاتر لە بڕیارێکی ڕێژەی سوود بازاڕ دەجووڵێنێت.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاریی: پێنج هەنگاوی پێوانەکردنی کاریگەریی هەواڵ لەسەر لادان",
+     "t": [
+      "هەنگاوی یەکەم، جیاوازیی ڕێژەی سیاسەتی لە خاڵی ناوەندیی مەودای ئامانج و ڕێژەی ڕێنمایی لایەنی بەرامبەر دروست بکەن و ڕێژەی داهاتووی ضمنیی UIP بۆ ئاسۆی مەبەست حیساب بکەن.",
+      "هەنگاوی دووەم، بۆ هەر داتایەک سەرسوڕمانەکە بەرامبەر بە کۆدەنگییەکی دیاریکراو و جێگیر پێناسە بکەن و بە لادانی پێوانەیی مێژوویی سەرسوڕمانەکان ستاندارد بکەن.",
+      "هەنگاوی سێیەم، گۆڕانکاریی ڕێژەی دراو یان پێوەری دۆلار لە پەنجەرەی کورتی پێش و پاش بڵاوکردنەوە بپێون و بە ڕانشی ڕۆژانەی بەرهەمی هەڵگری ڕێژە بەراوردی بکەن.",
+      "هەنگاوی چوارەم، هەستیاری بە شێوەی لەسەدی گۆڕانکاری بەرامبەر بە یەک لادانی پێوانەیی سەرسوڕمان تۆمار بکەن و نیشانەکەی بە پێشبینیی تیۆری، لەوانە میکانیزمی یاسای تێیلۆر، بەراورد بکەن.",
+      "هەنگاوی پێنجەم، ڕۆژانی کۆتایی وەرز و ڕۆژانی خاوەن چەند بڵاوکردنەوەی هاوکات بە جیا نیشانە بکەن تا کاریگەریی هەواڵ لەگەڵ لادانی پێکهاتەیی CIP تێکەڵ نەبێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: جیاوازیی ڕێژە، ڕێژەی داهاتووی ضمنی و دوو ڕۆژی هەواڵی",
+     "t": [
+      "هەنگاوی 1، جیاوازیی ڕێژە: خاڵی ناوەندیی مەودای بانکی فیدراڵی 4.125 لەسەد و لەگەڵ ڕێژەی سپاردنی 2.75 لەسەدی بانکی ناوەندیی ئەوروپا، جیاوازیی 1.375 یەکەی لەسەد بەدەست دێت.",
+      "هەنگاوی 2، ڕێژەی داهاتووی ضمنیی یەک ساڵە: بە لێکدانی 1.069 لە ڕێژەی 1.04125 بۆ 1.0275، ڕێژەی ضمنیی UIP نزیکەی 1.0833 دەبێت؛ واتە UIP بۆ یۆرۆ نزیکەی 1.34 لەسەد بەهێزبوونی چاوەڕوانکراو لە یەک ساڵدا پێشبینی دەکات.",
+      "هەنگاوی 3، پێوانەی لادان: گۆڕانکاریی ساڵانەی یۆرۆ -9.14 لەسەد بووە. ئەگەر بە شێوەی خەیاڵی و ئاسانکارانە جیاوازیی ساڵی ڕابردووش هەر ئەم ئەندازەیە بگرین، لادانی ڕاستەقینەی UIP نزیکەی 10.48 یەکەی لەسەد بە زیانی یۆرۆیە؛ ئەم ژمارەیە تەنها پێوانەی کێشەکە نیشان دەدات، نەک مەزەندەی ورد.",
+      "هەنگاوی 4، ڕۆژی کار: سەرسوڕمان یەکسانە بە -96,000 هەلی کار. بە لادانی پێوانەیی خەیاڵیی 75,000 هەلی کار بۆ سەرسوڕمانە مێژووییەکان، سەرسوڕمانی ستاندارد 1.28- دەبێت. گۆڕانکاریی پێوەری دۆلار لە 105.14 بۆ 104.86 یەکسانە بە 0.27- لەسەد، کەواتە هەستیاری نزیکەی 0.21 لەسەد بەرامبەر بە هەر لادانی پێوانەیی سەرسوڕمانە. قازانجی دەیەییش نزیکەی 4 خاڵی بنچینەیی دابەزی.",
+      "هەنگاوی 5، بەراورد لەگەڵ هەڵگری ڕێژە: ڕانشی ڕۆژانەی بەرهەمی جیاوازیی 1.375 لەسەد لە 252 ڕۆژی مامەڵەدا نزیکەی 0.0055 لەسەد دەبێت؛ کەواتە جوڵەی 0.27 لەسەدی ڕۆژی کار هاوتای نزیکەی 49 ڕۆژ ڕانشی UIP لە چەند خولەکێکدایە.",
+      "هەنگاوی 6، ڕۆژی CPI: دابەزینی سەرەتایی لە 104.90 بۆ 104.44 یەکسانە بە 0.44- لەسەد و گەیشتن بە 105.29 یەکسانە بە 0.37 لەسەد بەرزتر لە ئاستی پێش بڵاوکردنەوە. هۆکاری گەڕانەوەکە، دووڕوویی داتا بوو: هەڵاوسانی ساڵانەی بنەڕەتی 2.9 لەسەد بەرامبەر چاوەڕوانیی 2.8 لەسەد تۆمار کرا، لە کاتێکدا هەڵاوسانی مانگانەی گشتی 0.1 لەسەد نەرێنی بوو؛ هەمان ئەو شتەی کە Clarida و Waldman دەربارەی گرنگیی هەڵاوسانی بنەڕەتی نیشانیان دابوو."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "کۆدەنگی یەکسان نییە: بۆ CPIی نۆڤەمبەر، سەرچاوەیەک چاوەڕوانیی گەشەی 0.1 لەسەدی مانگانەی ڕاگەیاندووە و سەرچاوەیەکی تر چاوەڕوانیی 0.1- لەسەد؛ سەرسوڕمانی حیسابکراو بە هەر کۆدەنگییەک نیشانە و ئەندازەی جیاوازی هەیە. سەرچاوەی کۆدەنگی لە پێشەوە جێگیر بکەن.",
+      "داتاکان پێداچوونەوەیان بۆ دەکرێت: کاری سێپتەمبەر و ئۆکتۆبەر پێکەوە 78,000 هەلی کار نزمتر لە مەزەندەی پێشوو پێداچوونەوەیان بۆ کرا؛ بەشێک لە کاردانەوەی بازاڕ بۆ پێداچوونەوەکانە، نەک بۆ ژمارەی مانگی ئێستا.",
+      "پەنجەرەی کاتی درێژ مەکەن؛ لە ڕۆژی CPI جوڵەی سەرەتایی لە کەمتر لە کاتژمێرێکدا پێچەوانە بووەوە و گرێبەستی داهاتووی یۆرۆ لە هەمان ڕۆژدا گەیشتە نزمترین ئاستی 1.0750. ئەنجامی پەنجەرەی چەند ڕۆژە لەگەڵ چەند هەواڵێکی تر تێکەڵ دەبێت.",
+      "ئەم بابەتە فێرکارییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "خاڵی ناوەندیی مەودای ڕێژەی بانکی فیدراڵی و ڕێژەی ڕێنمایی لایەنی بەرامبەر بە مێژووی جێبەجێکردن تۆمار بکەن.",
+    "سەرچاوەی کۆدەنگیی هەر داتایەک پێش بڵاوکردنەوە هەڵبژێرن و جێگیر بکەن.",
+    "سەرسوڕمان بە لادانی پێوانەیی مێژوویی ستاندارد بکەن تا داتاکانی جیاواز شیاوی بەراورد بن.",
+    "جوڵەی پەنجەرەی کورت بە ڕانشی ڕۆژانەی هەڵگری ڕێژە بەراورد بکەن.",
+    "هەڵاوسانی بنەڕەتی و گشتی بە جیا بپێون؛ کاردانەوەی دراو بۆ بنەڕەتی هەستیارترە.",
+    "ڕۆژانی کۆتایی وەرز بۆ لادانی پێکهاتەیی CIP نیشانە بکەن."
+   ],
+   "mistakes": [
+    "یەک گرتنی UIP و CIP؛ یەکەمیان پێشبینییە و دووەمیان قەیدی ئاربیترەژە.",
+    "پاڵدانی کۆی دابەزینی ساڵانەی یۆرۆ بۆ هەواڵ، بەبێ کەمکردنەوەی پشکی جیاوازیی ڕێژە و قازانجی مەترسی.",
+    "پشتگوێخستنی پێداچوونەوەی داتاکانی مانگەکانی پێشوو لە ڕاپۆرتی کاردا.",
+    "مەزەندەی ئەوەی کە کاردانەوە بۆ هەواڵی باش و خراپ هاوتایە."
+   ],
+   "terms": [
+    [
+     "Uncovered Interest Parity (UIP)",
+     "ئەو مەرجەی کە تێیدا گۆڕانکاریی چاوەڕوانکراوی ڕێژەی دراو یەکسانە بە جیاوازیی ڕێژەی سوودی دوو وڵات."
+    ],
+    [
+     "Covered Interest Parity (CIP)",
+     "پەیوەندیی ئاربیترەژی نێوان ڕێژەی نەقد، ڕێژەی داهاتوو و جیاوازیی ڕێژەی سوود کە پاش قەیرانی دارایی لادانی بەردەوام نیشان دەدات."
+    ],
+    [
+     "Announcement Surprise",
+     "جیاوازیی ژمارەی ڕاگەیەندراوی داتایەکی گەورە لەگەڵ کۆدەنگیی پێشبینییەکان کە بەزۆری بە لادانی پێوانەیی مێژوویی ستاندارد دەکرێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2225,5 +2403,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:17+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:25+00:00"
+  }
  }
 }

@@ -381,6 +381,182 @@
      "بازده منهای نرخ بدون ریسک؛ صورت کسر نسبت شارپ."
     ]
    ]
+  },
+  "en": {
+   "title": "Opportunity cost of cash in a trading account: The 5% risk-free return as a minimum benchmark",
+   "dek": "An educational guide on quantifying the cost of idle cash in a trading account during a period when Treasury securities yield nearly 5%, and why the return of a strategy should be measured at the total account level after deducting the risk-free rate.",
+   "sections": [
+    {
+     "h": "Context: The risk-free rate is no longer near zero",
+     "t": [
+      "On December 9, the Federal Reserve voted 12 to 0 to raise the target range for the federal funds rate by 1/4 percentage point, bringing it to 4 to 4-1/4 percent. In that week's auction, 13-week Treasury bills were sold at a rate of 4.255 percent, and 10-year notes at a yield of 4.977 percent; the total amount of short-term Treasury bills (T-bills) outstanding reached $7.61 trillion at the end of November, with their share of total marketable securities reaching 23.4 percent.",
+      "According to site data, the yield on 10-year U.S. Treasury notes closed at 5.02 percent on December 21. Annual consumer inflation through November was 3.7 percent, and the real yield on 10-year inflation-protected securities (TIPS) was 2.84 percent on December 18. The repo rate for crossing the year-end is also priced at approximately 4.34 percent, which is 9 basis points above the target range. For comparison, the S&P 500, closing at 7349.16, grew by 8.48 percent over one year; this means the gap between stocks and risk-free securities, unlike the past decade, is only a few percentage points. In such an environment, the round number of 5 percent is a reasonable minimum benchmark for evaluating any idle capital."
+     ]
+    },
+    {
+     "h": "Concept: Idle cash is also a position",
+     "t": [
+      "The opportunity cost of cash is the return that the same money could have earned in the safest available alternative. In a trading account, a portion of capital usually remains idle as margin or a precautionary reserve and often earns no interest. When the risk-free rate was near zero, this cost was invisible; at current rates, it consumes a large portion of the account's annual return.",
+      "Two common errors arise from this: reporting returns only on invested capital, and comparing returns to zero instead of the risk-free rate. The correct metric is the total account return minus the risk-free rate; the same numerator as the Sharpe ratio.",
+      "“Not taking risk is a risk too: the risk of falling behind, of erosion, of missed opportunities. The question is not whether to take risk, but which risk to choose with open eyes.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Treasury bills are a serious competitor",
+     "t": [
+      "Bessembinder in the Journal of Financial Economics (2018) showed that most common stocks in the CRSP database since 1926 have had lifetime buy-and-hold returns lower than one-month Treasury bills; only the top 4 percent of companies account for all the net wealth created by the market, while the rest combined performed only on par with Treasury bills. This means that exceeding the risk-free rate benchmark for concentrated strategies is by no means obvious.",
+      "Lo in the Financial Analysts Journal (2002) showed that the components of the Sharpe ratio, namely expected return and volatility, are subject to estimation error, and serial correlation can inflate the annual Sharpe ratio by up to 65 percent. Bailey and López de Prado also warned that conducting multiple tests without controlling for the number of tests leads to overly optimistic performance expectations. Thus, the small gap to the risk-free rate is more statistical than it appears."
+     ]
+    },
+    {
+     "h": "Analytical framework: Evaluating the account against the minimum benchmark",
+     "t": [
+      "Record the share of idle cash in the account each month and consider its return to be zero or the actual rate paid by the broker.",
+      "Define the minimum benchmark: the short-term Treasury bill rate for short horizons and a number close to the 10-year yield for multi-year horizons.",
+      "Calculate the return at the total account level, not just on invested capital, and then evaluate the excess return over the benchmark.",
+      "Calculate the required rate on invested capital to reach the benchmark; if this rate is unrealistic, the account structure is the problem, not just the strategy.",
+      "Look at the real return as well: inflation erodes a portion of every nominal return."
+     ]
+    },
+    {
+     "h": "Example using today's data: An account that has a nominal return but lags behind the benchmark",
+     "t": [
+      "Step 1, account structure: A hypothetical $20,000 account where 60 percent is idle cash, meaning $12,000 in cash and $8,000 in invested capital.",
+      "Step 2, lost income: At the 4.255 percent rate of the 13-week T-bill, $12,000 in cash would have earned about $510.60 per year; with the 5 percent round benchmark, $600.",
+      "Step 3, erosion of purchasing power: With 3.7 percent inflation, the same non-interest-bearing cash loses about $444 in purchasing power in one year; while the 5 percent benchmark has a real return of about 1.3 percent after inflation.",
+      "Step 4, total account return: If the invested capital generates a hypothetical 12 percent return, the profit is $960; meaning the account return is only 4.8 percent, less than the 5 percent benchmark. If the cash had been kept in Treasury bills, the total profit would be $1470.60 and the account return 7.35 percent.",
+      "Step 5, required rate on invested capital: To reach 5 percent on the total account, $1000 in profit is needed. With non-interest-bearing cash, the invested capital must generate 12.5 percent; if the cash earns $510.60 in interest, this figure drops to about 6.12 percent.",
+      "Step 6, excess return: The 4.8 percent account return minus the 4.255 percent risk-free rate is only 0.545 percentage points; with a hypothetical annual volatility of 6 percent, the Sharpe ratio becomes about 0.09, a figure that is practically indistinguishable from zero given Lo's estimation errors."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The risk-free rate is not constant: the 13-week T-bill rate changes with every Federal Reserve decision, and the 10-year yield carries price volatility risk; holding cash in long-term bonds in the name of \"risk-free\" creates interest rate risk itself. Cash required for margin should also not be locked up for a few extra basis points of return.",
+      "The minimum benchmark is a measurement tool, not an invitation to increase risk. Reducing cash to close the gap to 5 percent can create hidden leverage; sometimes the best response to a Sharpe ratio near zero is to downsize the strategy, not to enlarge it.",
+      "Account numbers and returns in this example are hypothetical, and interest payment conditions on cash vary by broker. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I know the share of my account's idle cash and have recorded its actual return.",
+    "I report the return at the total account level, not just on invested capital.",
+    "I have chosen the minimum benchmark appropriate for the horizon: short-term bill or long-term yield.",
+    "I have calculated the required rate on invested capital to reach the benchmark.",
+    "I have observed the excess return after deducting the risk-free rate and inflation."
+   ],
+   "mistakes": [
+    "Comparing strategy returns to zero instead of the risk-free rate.",
+    "Ignoring the erosion of inflation on non-interest-bearing cash.",
+    "Reducing safety cash to reach the benchmark and creating hidden leverage.",
+    "Relying on a small Sharpe ratio without considering estimation error."
+   ],
+   "terms": [
+    [
+     "Opportunity Cost",
+     "The return of the best lost alternative; for cash, the rate of the safest available short-term securities."
+    ],
+    [
+     "Hurdle Rate",
+     "The minimum return that a strategy or account must exceed for its risk to be justified."
+    ],
+    [
+     "T-bill",
+     "Short-term U.S. government Treasury bill, which is usually the closest practical equivalent to the risk-free rate."
+    ],
+    [
+     "Excess Return",
+     "Return minus the risk-free rate; the numerator of the Sharpe ratio."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "تێچووی دەرفەتی نەختینە لە هەژماری مامەڵەدا: قازانجی بێ مەترسی 5 لەسەد وەک پێوەرێکی کەمترین",
+   "dek": "فێرکاریی پێوانەکردنی ئەوەی کە نەختینەی بێکار لە هەژماری مامەڵەدا لەو ماوەیەی کە قەواڵەی خەزێنە نزیکەی 5 لەسەد قازانج دەدەن، چ تێچوویەکی هەیە، و بۆچی قازانجی ستراتیژێک دەبێت لە ئاستی کۆی هەژمارەکە و دوای لێدەرکردنی ڕێژەی بێ مەترسی هەڵبسەنگێنرێت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەتەکە: ڕێژەی بێ مەترسی ئیتر نزیک بە سفر نییە",
+     "t": [
+      "فیدراڵ ڕیزێرف لە 9ی دیسەمبەر بە دەنگی 12 بەرامبەر 0، مەودای ئامانجی ڕێژەی فاندسی فیدراڵی 1/4 یەکەی لەسەدی بەرز کردەوە و گەیاندیە 4 بۆ 4-1/4 لەسەد. لە زیادکردنی ئاشکرای هەمان هەفتەدا، قەواڵەکانی خەزێنەی 13 هەفتەیی بە ڕێژەی 4.255 لەسەد فرۆشران و قەواڵەکانی 10 ساڵە بە قازانجی 4.977 لەسەد؛ کۆی قەواڵە کورتخایەنەکان (T-bills) لە سووڕدا لە کۆتایی نۆڤەمبەر گەیشتە 7.61 تریلیۆن دۆلار و پشکی ئەوان لە کۆی قەواڵە مامەڵەپێکراوەکان گەیشتە 23.4 لەسەد.",
+      "بەپێی داتای ماڵپەڕەکە، قازانجی قەواڵەی 10 ساڵەی ئەمریکا لە 21ی دیسەمبەر لەسەر 5.02 لەسەد داخرا. هەڵاوسانی ساڵانەی بەکاربەر تا نۆڤەمبەر 3.7 لەسەد بوو و قازانجی ڕاستەقینەی قەواڵە بەستراوەکان بە هەڵاوسان (TIPS) لە 18ی دیسەمبەر 2.84 لەسەد بوو. ڕێژەی ڕیپۆ بۆ تێپەڕاندنی ساڵیش نزیکەی 4.34 لەسەد نرخێنراوە، واتە 9 خاڵی بنەڕەتی بەرزتر لە مەودای ئامانج. بۆ بەراورد، S&P 500 بە داخستنی 7349.16 لە یەک ساڵدا 8.48 لەسەد گەشەی کردووە؛ واتە مەودای پشکەکان لەگەڵ قەواڵە بێ مەترسییەکان، بە پێچەوانەی دەیەی ڕابردوو، چەند یەکەیەکی لەسەد زیاتر نییە. لە ژینگەیەکی وادا، ژمارەی خڕی 5 لەسەد پێوەرێکی کەمترینی گونجاوە بۆ هەڵسەنگاندنی هەر سەرمایەیەکی بێکار."
+     ]
+    },
+    {
+     "h": "چەمک: نەختینەی بێکاریش پۆزیشنێکە",
+     "t": [
+      "تێچووی دەرفەت (Opportunity Cost)ی نەختینە، ئەو قازانجەیە کە هەمان پارە لە سەلامەتترین جێگرەوەی بەردەستدا دەیانتوانی بەدەستی بهێنن. لە هەژماری مامەڵەدا، بەشێک لە سەرمایە بەزۆری وەک بارمتە یان یەدەگی پێویست بێکار دەمێنێتەوە و زۆرجار هیچ سوودێکی نییە. کاتێک ڕێژەی بێ مەترسی نزیک بە سفر بوو، ئەم تێچووە نەبینراو بوو؛ بەڵام بە ڕێژەکانی ئێستا، بەشێکی گەورەی قازانجی ساڵانەی هەژمارەکە دەخوات.",
+      "دوو هەڵەی باو لەمەوە سەرچاوە دەگرن: ڕاپۆرتکردنی قازانج تەنها لەسەر سەرمایەی بەکارهاتوو، و بەراوردکردنی قازانج لەگەڵ سفر نەک ڕێژەی بێ مەترسی. پێوەری دروست، کۆی قازانجی هەژمارەکە کەمکردنی ڕێژەی بێ مەترسییە؛ هەمان ژمارەی کەرتەکەی ڕێژەی شارپ.",
+      "«ڕیسکنەکردنیش ڕیسکە: ڕیسکی دواکەوتن، داخوران و دەرفەتە لەدەستچووەکان. پرسیار ئەوە نییە ڕیسک بکەیت یان نا؛ ئەوەیە کام ڕیسک بە ئاگاییەوە هەڵبژێریت.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: قەواڵەی خەزێنە ڕکابەرێکی جدییە",
+     "t": [
+      "Bessembinder لە Journal of Financial Economics (2018) نیشانی دا زۆربەی پشکە ئاساییەکانی ناو بنکەدراوەی CRSP لە 1926ەوە تا ئێستا، قازانجی کڕین و هێشتنەوەی تەمەنیان کەمتر بووە لە قەواڵەی خەزێنەی یەک مانگی؛ تەنها 4 لەسەدی سەرکەوتووترین کۆمپانیاکان کۆی سامانی پوختی دروستکراو لەلایەن بازاڕەوە ڕوون دەکەنەوە و ئەوانی دیکە بە گشتی تەنها هاوتای قەواڵەی خەزێنە بوون. واتە تێپەڕاندن لە پێوەری ڕێژەی بێ مەترسی بۆ ستراتیژە چڕکراوەکان هەرگیز شتێکی ئاشکرا نییە.",
+      "Lo لە Financial Analysts Journal (2002) نیشانی دا پێکهاتەکانی ڕێژەی شارپ، واتە قازانجی چاوەڕوانکراو و لادان، هاوڕێن لەگەڵ هەڵەی مەزەندەکردن و پەیوەندی زنجیرەیی دەتوانێت شارپی ساڵانە تا 65 لەسەد زیاتر لە ڕاستی نیشان بدات. Bailey و López de Pradoیش هۆشدارییان دا کە تاقیکردنەوەی تاقیکردنەوە زۆرەکان بەبێ کۆنترۆڵکردنی ژمارەی تاقیکردنەوەکان دەبێتە هۆی چاوەڕوانییەکی زۆر گەشبینانە بۆ ئەنجامەکان. کەواتە مەودای بچووک تا ڕێژەی بێ مەترسی، ئاماریترە لەوەی کە دەردەکەوێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: هەڵسەنگاندنی هەژمار بەرامبەر بە پێوەری کەمترین",
+     "t": [
+      "پشکی نەختینەی بێکاری هەژمارەکە لە هەر مانگێکدا تۆمار بکەن و قازانجەکەی بە سفر یان ڕێژەی ڕاستەقینەی دراو لەلایەن بریکارەکەوە لەبەرچاو بگرن.",
+      "پێوەری کەمترین دیاری بکەن: ڕێژەی قەواڵەی خەزێنەی کورتخایەن بۆ ئاسۆ کورتەکان و ژمارەیەک نزیک بە قازانجی 10 ساڵە بۆ ئاسۆ چەند ساڵییەکان.",
+      "قازانج لە ئاستی کۆی هەژمارەکەدا حیساب بکەن، نەک تەنها لەسەر سەرمایەی بەکارهاتوو، و پاشان قازانجی زیادە لەسەر پێوەرەکە هەڵبسەنگێنن.",
+      "ڕێژەی پێویست لەسەر سەرمایەی بەکارهاتوو بۆ گەیشتن بە پێوەرەکە حیساب بکەن؛ ئەگەر ئەم ڕێژەیە ناواقعییە، پێکهاتەی هەژمارەکە کێشەی هەیە نەک تەنها ستراتیژەکە.",
+      "قازانجی ڕاستەقینەش ببینن: هەڵاوسان بەشێک لە هەر قازانجێکی ناوەکی پوچەڵ دەکاتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: هەژمارێک کە قازانجی ناوەکی هەیە بەڵام لە پێوەرەکە دواکەوتووە",
+     "t": [
+      "هەنگاوی 1، پێکهاتەی هەژمار: هەژماری گریمانەیی 20000 دۆلاری کە 60 لەسەدی نەختینەی بێکارە، واتە 12000 دۆلار نەختینە و 8000 دۆلار سەرمایەی بەکارهاتوو.",
+      "هەنگاوی 2، داهاتی لەدەستچوو: بە ڕێژەی 4.255 لەسەدی قەواڵەی 13 هەفتەیی، 12000 دۆلار نەختینە لە ساڵێکدا نزیکەی 510.60 دۆلار داهاتی هەبوو؛ بە پێوەری خڕی 5 لەسەد، 600 دۆلار.",
+      "هەنگاوی 3، داخورانی هێزی کڕین: بە هەڵاوسانی 3.7 لەسەد، هەمان نەختینەی بێ سوود لە ساڵێکدا نزیکەی 444 دۆلار هێزی کڕین لەدەست دەدات؛ لە کاتێکدا پێوەری 5 لەسەدی دوای هەڵاوسان نزیکەی 1.3 لەسەد قازانجی ڕاستەقینەی هەیە.",
+      "هەنگاوی 4، کۆی قازانجی هەژمار: ئەگەر سەرمایەی بەکارهاتوو قازانجی گریمانەیی 12 لەسەد دروست بکات، قازانج 960 دۆلارە؛ واتە قازانجی هەژمار تەنها 4.8 لەسەد، کەمتر لە پێوەری 5 لەسەد. ئەگەر نەختینە لە قەواڵەی خەزێنەدا هەڵگیرابا، کۆی قازانج 1470.60 دۆلار و قازانجی هەژمار 7.35 لەسەد دەبوو.",
+      "هەنگاوی 5، ڕێژەی پێویست لەسەر سەرمایەی بەکارهاتوو: بۆ 5 لەسەد لەسەر کۆی هەژمار، 1000 دۆلار قازانج پێویستە. بە نەختینەی بێ سوود، سەرمایەی بەکارهاتوو دەبێت 12.5 لەسەد دروست بکات؛ ئەگەر نەختینە 510.60 دۆلار سوود وەربگرێت، ئەم ژمارەیە دەگاتە نزیکەی 6.12 لەسەد.",
+      "هەنگاوی 6، قازانجی زیادە: قازانجی 4.8 لەسەدی هەژمار کەمکردنی 4.255 لەسەدی ڕێژەی بێ مەترسی تەنها 0.545 یەکەی لەسەدە؛ بە لادانی ساڵانەی گریمانەیی 6 لەسەد، ڕێژەی شارپ نزیکەی 0.09 دەبێت، ژمارەیەک کە بە هەڵەکانی مەزەندەکردنی Lo بە کردەوە لە سفر جیا ناکرێتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بن",
+     "t": [
+      "ڕێژەی بێ مەترسی جێگیر نییە: ڕێژەی قەواڵەی 13 هەفتەیی بە هەر بڕیارێکی فیدراڵ ڕیزێرف دەگۆڕێت و قازانجی 10 ساڵە مەترسی لادانی نرخی هەیە؛ هێشتنەوەی نەختینە لە قەواڵەی درێژخایەندا بە ناوی «بێ مەترسی» خۆی مەترسی ڕێژەی سوود دروست دەکات. ئەو نەختینەیەش کە بۆ بارمتە پێویستە، نابێت بۆ چەند خاڵێکی بنەڕەتی قازانجی زیاتر قفڵ بکرێت.",
+      "پێوەری کەمترین ئامرازی هەڵسەنگاندنە، نەک بانگهێشت بۆ زیادکردنی مەترسی. کەمکردنەوەی نەختینە بۆ قەرەبووکردنەوەی مەودای تا 5 لەسەد دەتوانێت ئەستۆپۆڵی شاراوە دروست بکات؛ هەندێکجار باشترین وەڵام بۆ شارپی نزیک بە سفر، بچووککردنەوەی ستراتیژەکەیە نەک گەورەکردنی.",
+      "ژمارەکانی هەژمار و قازانجەکان لەم نموونە گریمانەییەدان و مەرجەکانی پێدانی سوود لەسەر نەختینە لە هەر بریکارێکدا جیاوازە. ئەم بابەتە فێرکارییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پشکی نەختینەی بێکاری هەژمارەکەم دەزانم و قازانجی ڕاستەقینەی ئەوم تۆمار کردووە.",
+    "قازانج لە ئاستی کۆی هەژمارەکەدا ڕاپۆرت دەکەم، نەک تەنها لەسەر سەرمایەی بەکارهاتوو.",
+    "پێوەری کەمترینم بەپێی ئاسۆکە هەڵبژاردووە: قەواڵەی کورتخایەن یان قازانجی درێژخایەن.",
+    "ڕێژەی پێویست لەسەر سەرمایەی بەکارهاتوو بۆ گەیشتن بە پێوەرەکە حیساب کردووە.",
+    "قازانجی زیادەم دوای لێدەرکردنی ڕێژەی بێ مەترسی و هەڵاوسان بینیوە."
+   ],
+   "mistakes": [
+    "بەراوردکردنی قازانجی ستراتیژ لەگەڵ سفر نەک ڕێژەی بێ مەترسی.",
+    "گوێنەدان بە داخورانی هەڵاوسان لەسەر نەختینەی بێ سوود.",
+    "کەمکردنەوەی نەختینەی سەلامەتی بۆ گەیشتن بە پێوەرەکە و دروستکردنی ئەستۆپۆڵی شاراوە.",
+    "متمانەکردن بە ڕێژەی شارپی بچووک بەبێ لەبەرچاوگرتنی هەڵەی مەزەندەکردن."
+   ],
+   "terms": [
+    [
+     "Opportunity Cost",
+     "قازانجی باشترین جێگرەوەی لەدەستچوو؛ بۆ نەختینە، ڕێژەی سەلامەتترین قەواڵەی کورتخایەنی بەردەست."
+    ],
+    [
+     "Hurdle Rate",
+     "کەمترین قازانج کە ستراتیژێک یان هەژمارێک دەبێت لێی تێپەڕێت تا مەترسییەکەی پاساو هەبێت."
+    ],
+    [
+     "T-bill",
+     "قەواڵەی خەزێنەی کورتخایەنی دەوڵەتی ئەمریکا کە بەزۆری نزیکترین هاوتای کردەیی ڕێژەی بێ مەترسییە."
+    ],
+    [
+     "Excess Return",
+     "قازانج کەمکردنی ڕێژەی بێ مەترسی؛ ژمارەی کەرتەکەی ڕێژەی شارپ."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1570,5 +1746,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:11:33+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:11:37+00:00"
+  }
  }
 }

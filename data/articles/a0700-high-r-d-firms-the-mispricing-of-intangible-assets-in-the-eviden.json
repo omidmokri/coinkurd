@@ -374,6 +374,186 @@
      "دارایی‌های نامشهود؛ منابع اقتصادی بدون شکل فیزیکی مانند دانش فنی، نشان تجاری و پتنت."
     ]
    ]
+  },
+  "en": {
+   "title": "Companies with High R&D Expenses: Mispricing of Intangible Assets in the Evidence of Chan et al.",
+   "dek": "Understand why immediate expensing of R&D in accounting understates the earnings and book value of innovative companies, and how to quantify this intangible asset by constructing 'R&D capital' using the method of Chan, Lakonishok, and Sougiannis.",
+   "sections": [
+    {
+     "h": "Context: New Records for R&D Expenses in the December Reporting Season",
+     "t": [
+      "Micron, in its fiscal Q1 2027 report released on December 17, 2026, reported R&D expenses of $1,855 million, compared to $1,171 million in the same quarter of the previous year. This represents a 58.41% year-over-year growth (though slightly lower than the $1,913 million in the previous quarter), while revenue for the same quarter was $63,613 million, bringing the R&D-to-revenue intensity to 2.92%.",
+      "Apple also increased its R&D expenses in fiscal year 2026 by 32% from $34.55 billion to $45.77 billion, and now spends nearly one dollar on research and development for every ten dollars of revenue. Apple's share price closed at $342.01 in the latest recorded site data, with a one-year return of 25.65%; the Nasdaq 100 index closed at 27,897.92 points on the same day with a one-year return of 11.51%.",
+      "The question of this article is simple but its answer is quantitative: When accounting records these billions of dollars as expenses for the same year and creates no assets on the balance sheet, does the stock price correctly reflect the true value of this intangible capital?"
+     ]
+    },
+    {
+     "h": "Concept: R&D Capital and the Bias of Immediate Expensing",
+     "t": [
+      "According to US accounting standards, intangible assets created by a company through R&D are not reported in financial statements, and the total expenditure is deducted from earnings in the same year. The result is two simultaneous distortions: the current earnings of high R&D-spending companies are understated, and their book value is reported lower than reality.",
+      "Chan, Lakonishok, and Sougiannis construct 'R&D capital' to correct this distortion: they assume the productivity of each dollar of annual expenditure declines linearly by 20%, implying a five-year useful life. By their estimate, the value of R&D capital is on average about 29% of the book value of equity for R&D-intensive companies; a figure not seen on the official balance sheet.",
+      "The direct implication for the analyst is that ratios such as book-to-market (B/M) or P/E are not comparable for these companies with low-intangible industries; a company that appears 'expensive' or 'high-risk' may simply have made its investments through the income statement."
+     ]
+    },
+    {
+     "h": "Research Evidence: Indifferent Average, but Mispricing in the Tails",
+     "t": [
+      "The first finding of Chan et al. (Journal of Finance, 2001) is counterintuitive: the stock returns of R&D-intensive companies are on average equal to the returns of companies without R&D. Thus, the market does not generally ignore R&D. The R&D intensity in their sample doubled from 1.70% of sales in 1975 to 3.75% in 1995.",
+      "However, companies with high R&D relative to their market value show strong signs of mispricing. In the subgroup that had poor past returns, the average excess return in the following three years was 6.12% per year; the authors' interpretation is that the market over-extrapolates poor past performance into the future. Also, R&D intensity, holding other factors constant, has a positive relationship with return volatility.",
+      "Eberhart, Maxwell, and Siddique, in 8,313 cases of unexpected and significant R&D increases between 1951 and 2001, found both positive and significant abnormal returns for shareholders and positive abnormal operating performance in the long term, concluding that the market is slow to fully recognize this benefit. Hirshleifer, Hsu, and Li (JFE, 2013) showed that 'innovation efficiency', i.e., patents or citations per dollar of R&D, is a strong predictor of future returns, and limited investor attention plays a role in this.",
+      "Lev, Nissim, and Thomas also report that stock prices initially value unamortized R&D at less than its true value. However, McLean and Pontiff have shown that the returns of portfolios based on published anomalies decrease on average by 58% after publication; therefore, this evidence should be considered an analytical metric, not a guaranteed profit."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Adjusting Financial Statements for Intangible Assets",
+     "t": [
+      "Step one: Construct R&D capital from the last five years of expenditures with linear declining weights (the weight of each older year is 20% less).",
+      "Step two: Calculate the R&D-to-market value ratio (RD/ME); the key variable for Chan et al. is this ratio, not R&D to sales.",
+      "Step three: Add R&D capital to the book value and compare the adjusted B/M with the reported B/M; the gap between the two indicates the size of the hidden asset.",
+      "Step four: Place past returns alongside the ratios; evidence of mispricing is seen more in the combination of 'high R&D + poor past returns'. Then, assess the quality of R&D output with a metric such as innovation efficiency."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: Constructing R&D Capital and Adjusting the B/M Ratio",
+     "t": [
+      "Step 1, actual data: The growth of Apple's R&D expenses from 34.55 to 45.77 billion dollars is 32.47%, which is consistent with the rounded figure of 32% from the source. Micron's R&D intensity (2.92% of revenue) is comparable to the 3.75% average of the Chan sample in 1995, and its ratio is 0.78.",
+      "Step 2, hypothetical company: R&D expenditures for the last five years, starting from this year, are 1000, 900, 800, 700, and 600 million dollars (hypothetical). With a linear decline rate of 20% (0.2), the R&D capital equals 2600 million dollars.",
+      "Step 3: If the hypothetical book value is 8000 and the hypothetical market value is 20000 million dollars, the reported B/M is 0.40 and the adjusted B/M is 0.53. R&D capital is equivalent to 32.5% of the book value; close to the approximately 29% average reported by Chan et al.",
+      "Step 4: The RD/ME ratio of this company is 5%. This same company, with a reported B/M of 0.40, falls into the 'growth' stock category, but after adjustment, 32.5% is added to its book value, and its distance from value stocks decreases. If its past return is also poor, it falls exactly into the subgroup where research evidence has found mispricing; this is a hypothesis for further investigation, not a price prediction."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "The assumption of a five-year life and a 20% decline is an approximation; Chan et al. themselves admit that the five-year assumption may be too long for some industries. In an industry like semiconductors, the technology cycle is shorter, and R&D capital is overestimated.",
+      "R&D intensity has a positive relationship with return volatility; therefore, any portfolio concentrated on these stocks has a larger tail risk. And because part of the anomaly returns has disappeared after publication, historical returns should not be extrapolated into the future.",
+      "“Patience means giving your idea the chance to show whether it is right or wrong; whoever wants results every day lets no idea breathe.” — Omid Dabbaghchi Mokri",
+      "The market's slow reaction in the evidence is measured in years, not days. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "You have constructed R&D capital from the last five years of expenditures with declining weights, not from a single year's figure.",
+    "You have calculated the R&D-to-market value ratio separately from R&D to sales.",
+    "You have placed the reported and adjusted B/M side by side.",
+    "You have examined the stock's past return alongside R&D intensity.",
+    "You have matched the hypothetical useful life with the technology cycle of that industry.",
+    "You have also assessed the quality of R&D output (patents, citations, or products), not just the amount of expenditure."
+   ],
+   "mistakes": [
+    "Direct comparison of the P/E of an R&D-intensive company with a company whose investment is recorded on the balance sheet.",
+    "Assuming that every increase in R&D automatically creates value; innovation efficiency varies greatly among companies.",
+    "Extrapolating historical excess returns into the future without considering the post-publication decay effect.",
+    "Ignoring the higher stock volatility with high R&D intensity in position sizing."
+   ],
+   "terms": [
+    [
+     "R&D Capital",
+     "R&D capital; the weighted sum of R&D expenditures of recent years assuming a linear decline in the productivity of each dollar of expenditure."
+    ],
+    [
+     "R&D Intensity",
+     "R&D intensity; the ratio of R&D expenditures to sales or to the market value of equity."
+    ],
+    [
+     "Innovative Efficiency",
+     "Innovation efficiency; the number of patents or citations per unit of R&D expenditure."
+    ],
+    [
+     "Intangible Assets",
+     "Intangible assets; economic resources without physical form such as technical knowledge, brand, and patents."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کۆمپانیاکان بە تێچووی بەرزی توێژینەوە و پەرەپێدان: نرخاندنی هەڵەی سەرمایەی نەبینراو لە بەڵگەکانی Chan و هاوکارانیدا",
+   "dek": "تێبگە لەوەی بۆچی خەرجکردنی دەستبەجێی توێژینەوە و پەرەپێدان (R&D) لە ژمێریاریدا، قازانج و بەهای کتێبیی کۆمپانیا داهێنەرەکان کەمتر لەوەی هەیە نیشان دەدات و چۆن بە دروستکردنی «سەرمایەی R&D» بە ڕێگاکەی Chan، Lakonishok و Sougiannis دەکرێت ئەم سەرمایە نەبینراوە بە ژمارە دەرببڕدرێت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: تۆمارە نوێکانی تێچووی توێژینەوە و پەرەپێدان لە وەرزی ڕاپۆرتەکانی کانوونی یەکەم",
+     "t": [
+      "مایکڕۆن لە ڕاپۆرتی وەرزی یەکەمی ساڵی دارایی 2027 کە 17ی کانوونی یەکەمی 2026 بڵاوکرایەوە، تێچووی توێژینەوە و پەرەپێدانی (R&D) بە 1,855 ملیۆن دۆلار ڕاگەیاند؛ بەرامبەر بە 1,171 ملیۆن دۆلار لە هەمان وەرزی ساڵی پێشوو. ئەمە واتە گەشەی 58.41 لەسەد لە یەک ساڵدا (هەرچەندە بەراورد بە 1,913 ملیۆن دۆلاری وەرزی پێشوو کەمێک کەمترە)، لە کاتێکدا داهاتی هەمان وەرز 63,613 ملیۆن دۆلار بوو و چڕیی R&D بۆ داهات گەیشتە 2.92 لەسەد.",
+      "ئەپڵیش لە ساڵی دارایی 2026 تێچووی R&Dی بە 32 لەسەد گەشەپێدان لە 34.55 بۆ 45.77 ملیار دۆلار بەرزکردەوە و ئێستا نزیکەی لە هەر دە دۆلار داهات، یەک دۆلار بۆ توێژینەوە و پەرەپێدان خەرج دەکات. پشکی ئەپڵ لە دوایین داتای تۆمارکراوی ماڵپەڕەکەدا لەسەر 342.01 دۆلار داخرا و قازانجی یەک ساڵەی 25.65 لەسەد بوو؛ پێوەرەی ناسداک 100 لە هەمان ڕۆژدا 27897.92 خاڵ بە قازانجی یەک ساڵەی 11.51 لەسەد تۆمار کرا.",
+      "پرسیاری ئەم وتارە سادەیە بەڵام وەڵامەکەی بە ژمارە دەدرێتەوە: کاتێک ژمێریاری ئەم ملیاران دۆلارە وەک تێچووی هەمان ساڵ تۆمار دەکات و هیچ سەرمایەیەک لە هاوسەنگیی داراییدا دروست ناکات، ئایا نرخی پشکەکان بەهای ڕاستەقینەی ئەم سەرمایە نەبینراوە بە دروستی ڕەنگ دەداتەوە؟"
+     ]
+    },
+    {
+     "h": "چەمک: سەرمایەی توێژینەوە و پەرەپێدان و لایەنگریی خەرجکردنی دەستبەجێ",
+     "t": [
+      "بەپێی ستانداردەکانی ژمێریاری ئەمریکا، ئەو سەرمایە نەبینراوانەی کۆمپانیا خۆی بە R&D دروستی دەکات لە ڕاپۆرتە داراییەکاندا نیشان نادرێن و کۆی خەرجییەکان، لە هەمان ساڵدا لە قازانج دەردەکرێت. ئەنجامەکەی دوو لادانی هاوکاتە: قازانجی ئێستای کۆمپانیا خاوەن تێچووی بەرزی R&D کەمتر لەوەی هەیە و بەهای کتێبییان نزمتر لەوەی هەیە نیشان دەدرێت.",
+      "Chan، Lakonishok و Sougiannis بۆ چاککردنەوەی ئەم لادانە «سەرمایەی R&D» دروست دەکەن: گریمانە دەکەن بەرهەمداریی هەر دۆلارێک تێچووی ساڵانە بە شێوەی هێڵی بیست لەسەد کەمدەبێتەوە، واتە تەمەنی سوودبەخشی پێنج ساڵە. بە مەزەندەی ئەوان، بەهای سەرمایەی R&D بە تێکڕا نزیکەی 29 لەسەدی بەهای کتێبیی مافی خاوەن پشکەکانی کۆمپانیا خاوەن R&Dکانە؛ ژمارەیەک کە لە هاوسەنگیی دارایی فەرمیدا نابینرێت.",
+      "دەرەنجامی ڕاستەوخۆ بۆ شیکارکار ئەوەیە کە ڕێژەکانی وەک بەهای کتێبی بۆ بازاڕ (B/M) یان P/E بۆ ئەم کۆمپانیایانە لەگەڵ پیشەسازییە کەم-نەبینراوەکاندا بەراورد ناکرێن؛ کۆمپانیایەک کە «گران» یان «پڕمەترسی» دەردەکەوێت، ڕەنگە تەنها وەبەرهێنانەکەی لە ڕێگەی ڕاپۆرتی قازانج و زیانەوە ئەنجام دابێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: تێکڕای بێلایەن، بەڵام نرخاندنی هەڵە لە زنجیرەکاندا",
+     "t": [
+      "دۆزینەوەی یەکەمی Chan و هاوکارانی (Journal of Finance، 2001) پێچەوانەی چاوەڕوانییە: قازانجی پشکی کۆمپانیا خاوەن R&Dکان بە تێکڕا یەکسانە بە قازانجی کۆمپانیا بێ R&Dکان. کەواتە بازاڕ بە گشتی R&D پشتگوێ ناخات. چڕیی R&D لە نموونەکەی ئەواندا لە 1.70 لەسەدی فرۆش لە 1975 بۆ 3.75 لەسەد لە 1995 دوو هێندە بوو.",
+      "بەڵام ئەو کۆمپانیایانەی R&Dی بەرزیان هەیە بەراورد بە بەهای بازاڕی پشکەکانیان، نیشانەی بەهێزی نرخاندنی هەڵەیان هەیە. لەو گروپە لاوەکییەی کە قازانجی پێشووی لاوازیان هەبووە، تێکڕای قازانجی زیادە لە سێ ساڵی دواتردا 6.12 لەسەد بووە لە ساڵێکدا؛ لێکدانەوەی نووسەران ئەوەیە کە بازاڕ ئەنجامی لاوازی ڕابردوو زیاتر لە پێویست بۆ داهاتوو درێژ دەکاتەوە. هەروەها چڕیی R&D، بە جێگیربوونی هۆکارەکانی تر، پەیوەندیی ئەرێنیی لەگەڵ گۆڕانی قازانجدا هەیە.",
+      "Eberhart، Maxwell و Siddique لە 8,313 حاڵەتی زیادبوونی چاوەڕواننەکراو و واتاداری R&D لە نێوان 1951 بۆ 2001، هەم قازانجی نائاسایی ئەرێنی و واتاداریان بۆ خاوەن پشکەکان و هەم ئەنجامی کارکردنی نائاسایی ئەرێنی لە درێژخایەندا دۆزییەوە و گەیشتنە ئەو ئەنجامەی کە بازاڕ لە ناسینەوەی تەواوی ئەم سوودەدا خاوە. Hirshleifer، Hsu و Li (JFE، 2013) نیشانیاندا «کارایی داهێنان»، واتە پاتێنت یان ئاماژەدان بەرامبەر بە هەر دۆلارێک R&D، پێشبینیکەرێکی بەهێزی قازانجی داهاتووە و سەرنجی سنوورداری وەبەرهێنەران ڕۆڵی تێدا هەیە.",
+      "Lev، Nissim و Thomasیش ڕاپۆرت دەکەن کە نرخی پشکەکان لە سەرەتادا R&Dی خەرجنەکراو کەمتر لە بەهای ڕاستەقینە دەخەمڵێنێت. لەگەڵ ئەوەشدا McLean و Pontiff نیشانیانداوە قازانجی پۆرتفۆلیۆکانی پشت بەستوو بە نائاساییە بڵاوکراوەکان دوای بڵاوکردنەوە بە تێکڕا 58 لەسەد کەمتر دەبێتەوە؛ کەواتە ئەم بەڵگانە دەبێت وەک پێوەری شیکاری سەیر بکرێن، نەک قازانجی مسۆگەر."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: ڕێکخستنی ڕاپۆرتە داراییەکان بۆ سەرمایەی نەبینراو",
+     "t": [
+      "هەنگاوی یەک: سەرمایەی R&D لە خەرجییەکانی پێنج ساڵی ڕابردوو بە کێشی دابەزیوی هێڵی دروست بکە (کێشی هەر ساڵێکی کۆنتر، بیست لەسەد کەمتر).",
+      "هەنگاوی دوو: ڕێژەی R&D بۆ بەهای بازاڕی پشک (RD/ME) حیساب بکە؛ گۆڕاوی سەرەکیی Chan و هاوکارانی هەر ئەم ڕێژەیەیە، نەک R&D بۆ فرۆش.",
+      "هەنگاوی سێ: سەرمایەی R&D بۆ بەهای کتێبی زیاد بکە و B/Mی ڕێکخراو لەگەڵ B/Mی تۆمارکراو بەراورد بکە؛ کەلێنی نێوان ئەم دووانە، قەبارەی سەرمایە شاردراوەکە نیشان دەدات.",
+      "هەنگاوی چوار: قازانجی ڕابردوو لە تەنیشت ڕێژەکان دابنێ؛ بەڵگەی نرخاندنی هەڵە زیاتر لە تێکەڵەی «R&Dی بەرز + قازانجی ڕابردووی لاواز»دا بینراوە. پاشان کوالێتیی بەرهەمی R&D بە پێوەرێک وەک کارایی داهێنان بپێوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: دروستکردنی سەرمایەی R&D و ڕێکخستنی ڕێژەی B/M",
+     "t": [
+      "هەنگاوی 1، داتای ڕاستەقینە: گەشەی تێچووی R&Dی ئەپڵ لە 34.55 بۆ 45.77 ملیار دۆلار یەکسانە بە 32.47 لەسەد کە لەگەڵ ژمارەی خڕکراوەی 32 لەسەدی سەرچاوەکەدا گونجاوە. چڕیی R&Dی مایکڕۆن (2.92 لەسەدی داهات) لەگەڵ تێکڕای 3.75 لەسەدی نموونەکەی Chan لە 1995 بەراورد دەکرێت و ڕێژەکەی دەبێتە 0.78.",
+      "هەنگاوی 2، کۆمپانیای گریمانەیی: خەرجییەکانی R&Dی پێنج ساڵی ڕابردوو بە ڕیز لەمساڵەوە 1000، 900، 800، 700 و 600 ملیۆن دۆلارە (گریمانەیی). بە ڕێژەی دابەزینی هێڵی بیست لەسەد (0.2)، سەرمایەی R&D یەکسان دەبێت بە 2600 ملیۆن دۆلار.",
+      "هەنگاوی 3: ئەگەر بەهای کتێبیی گریمانەیی 8000 و بەهای بازاڕی گریمانەیی 20000 ملیۆن دۆلار بێت، B/Mی تۆمارکراو 0.40 و B/Mی ڕێکخراو 0.53یە. سەرمایەی R&D بەرامبەرە بە 32.5 لەسەدی بەهای کتێبی؛ نزیکە لە تێکڕای نزیکەی 29 لەسەدی کە Chan و هاوکارانی ڕاپۆرتیان کردووە.",
+      "هەنگاوی 4: ڕێژەی RD/MEی ئەم کۆمپانیایە 5 لەسەدە. هەمان کۆمپانیا بە B/Mی تۆمارکراوی 0.40 لە پۆلی پشکی «گەشەسەندوو»دا دادەنرێت، بەڵام دوای ڕێکخستن، 32.5 لەسەد بۆ بەهای کتێبییەکەی زیاد دەبێت و مەوداکەی لەگەڵ پشکی بەهاییدا کەمتر دەبێتەوە. ئەگەر قازانجی ڕابردووشی لاواز بێت، بە وردی لەو گروپە لاوەکییەدا دادەنرێت کە بەڵگەی توێژینەوەیی نرخاندنی هەڵەیان تێدا دۆزیوەتەوە؛ ئەمە گریمانەیەکە بۆ لێکۆڵینەوەی زیاتر، نەک پێشبینیکردنی نرخ."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "گریمانەی تەمەنی پێنج ساڵە و دابەزینی بیست لەسەدی مەزەندەیەکە؛ خودی Chan و هاوکارانی دان بەوەدا دەنێن کە گریمانەی پێنج ساڵە ڕەنگە بۆ هەندێک پیشەسازی زۆر درێژ بێت. لە پیشەسازییەکی وەک نیوەگەیەنەرەکاندا، سووڕی تەکنەلۆژیا کورتترە و سەرمایەی R&D زیاتر لەوەی هەیە دەخەمڵێنرێت.",
+      "چڕیی R&D پەیوەندیی ئەرێنیی لەگەڵ گۆڕانی قازانجدا هەیە؛ کەواتە هەر پۆرتفۆلیۆیەکی چڕکراوە لەسەر ئەم پشکانە، مەترسیی کلکی گەورەتری هەیە. و چونکە بەشێک لە قازانجی نائاساییەکان دوای بڵاوکردنەوە لەناوچووە، قازانجە مێژووییەکان نابێت بۆ داهاتوو درێژ بکرێنەوە.",
+      "«ئارامی واتە دەرفەت بدەیت بە بیرۆکەکەت تا ڕاست یان هەڵەبوونی خۆی پیشان بدات؛ ئەوەی هەموو ڕۆژێک ئەنجامی دەوێت، مەودای هەناسەدان بە هیچ بیرۆکەیەک نادات.» — ئومێد دەباغچی مکری",
+      "خاویی کاردانەوەی بازاڕ لە بەڵگەکاندا، بە چەند ساڵ پێوراوە، نەک ڕۆژانە. ئەم بابەتە فێرکارییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "سەرمایەی R&Dت لە خەرجییەکانی پێنج ساڵی ڕابردوو بە کێشی دابەزیوەوە دروست کردووە، نەک لە ژمارەی یەک ساڵ.",
+    "ڕێژەی R&D بۆ بەهای بازاڕی پشکت بە جیا لە R&D بۆ فرۆش حیساب کردووە.",
+    "B/Mی تۆمارکراو و ڕێکخراوت لە تەنیشت یەک داناوە.",
+    "قازانجی ڕابردووی پشکەکەت لە تەنیشت چڕیی R&Dدا تاوتوێ کردووە.",
+    "تەمەنی سوودبەخشی گریمانەییت لەگەڵ سووڕی تەکنەلۆژیای هەمان پیشەسازی گونجاندووە.",
+    "کوالێتیی بەرهەمی R&D (پاتێنت، ئاماژەدان یان بەرهەم)یشت پێوانە کردووە، نەک تەنها بڕی تێچووەکە."
+   ],
+   "mistakes": [
+    "بەراوردی ڕاستەوخۆی P/Eی کۆمپانیای خاوەن تێچووی بەرزی R&D لەگەڵ کۆمپانیایەک کە وەبەرهێنانەکەی لە هاوسەنگیی داراییدا تۆمار دەکرێت.",
+    "گریمانەی ئەوەی کە هەر زیادبوونێکی R&D بە خۆکاری سەرمایە دروست دەکات؛ کارایی داهێنان لە نێوان کۆمپانیاکاندا زۆر جیاوازە.",
+    "درێژکردنەوەی قازانجی زیادەی مێژوویی بۆ داهاتوو بەبێ سەرنجدان بە کەمبوونەوەی کاریگەرییەکە دوای بڵاوکردنەوەی توێژینەوەکە.",
+    "پشتگوێخستنی گۆڕانی بەرزی پشکەکان بە چڕیی بەرزی R&D لە قەبارەی پێگەدا."
+   ],
+   "terms": [
+    [
+     "R&D Capital",
+     "سەرمایەی توێژینەوە و پەرەپێدان؛ کۆی کێشراوی خەرجییەکانی R&Dی ساڵانی ڕابردوو بە گریمانەی دابەزینی هێڵیی بەرهەمداریی هەر دۆلارێک تێچوو."
+    ],
+    [
+     "R&D Intensity",
+     "چڕیی توێژینەوە و پەرەپێدان؛ ڕێژەی خەرجییەکانی R&D بۆ فرۆش یان بۆ بەهای بازاڕی پشک."
+    ],
+    [
+     "Innovative Efficiency",
+     "کارایی داهێنان؛ ژمارەی پاتێنت یان ئاماژەدان بەرامبەر بە هەر یەکەیەک تێچووی R&D."
+    ],
+    [
+     "Intangible Assets",
+     "سەرمایە نەبینراوەکان؛ سەرچاوە ئابوورییەکان بەبێ شێوەی فیزیکی وەک زانیاریی تەکنیکی، نیشانەی بازرگانی و پاتێنت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1552,5 +1732,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:18:15+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:18:22+00:00"
+  }
  }
 }

@@ -390,6 +390,180 @@
      "فرضیهٔ بارش شهاب؛ نوسان از یک بازار به بازار دیگر سرریز می‌شود."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring Volatility Spillover Between Growth and Defensive Sectors",
+   "dek": "An educational guide on quantifying the direction and intensity of volatility transmission between growth stocks (technology) and defensive stocks (consumer staples) using the Diebold-Yilmaz spillover index, based on the sharp two-week rotation in Wall Street.",
+   "sections": [
+    {
+     "h": "Context: Two Weeks, Two Opposite Directions",
+     "t": [
+      "In the week ending December 11, the U.S. technology sector (XLK ETF) fell 6.60%, the S&P 500 closed at 7066.17 with a 3.16% decline, and the VIX fear index rose 7.29% weekly to 23.25.",
+      "The following week, the trend reversed: XLK rose 7.32% over five sessions, outperforming the market by 5.1 percentage points, while the consumer staples sector (XLP), representing defensive stocks, fell 2.10% and the S&P 500 gained approximately 2.22%.",
+      "Prior to this rotation, XLP had gained about 11% over three months, while the S&P 500 had fallen about 5%; this represented a nearly 15 percentage point lead for the defensive sector.",
+      "According to recorded site data, the VIX closed at 17.0 on December 21 with a one-week change of -30.92%; the Nasdaq 100 stood at 27897.92 with a 7.5% weekly gain, and the S&P 500 stood at 7349.16 with a 5.22% weekly gain. The question this article addresses is: in such rotations, from which sector to which sector is volatility transmitted, and how can this transmission be measured?"
+     ]
+    },
+    {
+     "h": "Concept: \"Heat Wave\" or \"Meteor Shower\"",
+     "t": [
+      "Engle, Ito, and Lin proposed two competing hypotheses: in the \"Heat Wave\" hypothesis, the volatility of each market depends only on its own past; in the \"Meteor Shower\" hypothesis, volatility spills over from one market to the next. This same framework can be applied to stock market sectors: does technology turbulence return only to itself, or does it reach defensive stocks as well?",
+      "Diebold and Yilmaz converted this question into a single number. In their method, a Vector Autoregression (VAR) model is estimated on sector volatility, and Forecast Error Variance Decomposition (FEVD) shows what share of each sector's forecast variance comes from shocks in other sectors. The generalized version of this method is not sensitive to variable ordering and provides both the total spillover index and directional spillover.",
+      "In this text, \"growth\" refers to sectors like technology whose earnings are sensitive to future expectations and the cost of capital, and \"defensive\" refers to sectors like consumer staples that may have relatively stable demand during an economic slowdown."
+     ]
+    },
+    {
+     "h": "Research Evidence: Volatility Spillover is Jump-like, Not Gradual",
+     "t": [
+      "In a study of 19 global stock markets since the early 1990s, Diebold and Yilmaz showed that return spillover has a slow, increasing trend without jumps, whereas volatility spillover has no trend but exhibits clear jumps. Practical implication: volatility spillover should be viewed in rolling windows, not with a long-term average.",
+      "In a second work, on daily volatility of U.S. stocks, bonds, currencies, and commodities from January 1999 to January 2010, spillover between markets was limited until the 2007 crisis, increased with the intensification of the crisis, and significant spillover from the stock market to other markets was observed after the collapse of Lehman Brothers in September 2008.",
+      "Engle and colleagues found evidence in intraday currency data generally against the Heat Wave hypothesis; meaning volatility spillover is the rule, not the exception.",
+      "Longin and Solnik showed that correlation is related to market trends, not just volatility: correlation increases in bear markets but not in bull markets. To track time-varying correlation alongside the spillover index, Engle's Dynamic Conditional Correlation (DCC) model is a common tool estimated via simple two-step methods."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Five Steps to Build a Sectoral Spillover Index",
+     "t": [
+      "Construct a daily volatility series for each sector (e.g., XLK and XLP); volatility based on daily range or realized volatility from intraday data are common. Take the logarithm of volatility to reduce skewness.",
+      "Estimate a VAR on the series and take the generalized variance decomposition for a multi-day horizon so that the result is not dependent on variable ordering.",
+      "Read three numbers: total spillover (average of non-diagonal shares), \"to others\" and \"from others\" spillover for each sector, and the difference between these two, which is net spillover.",
+      "Repeat the model in a rolling window; because volatility spillover is jump-like, the change in the direction of net spillover is more important than its average level.",
+      "Read the spillover index alongside DCC correlation and VIX levels to distinguish volatility jumps from correlation changes.",
+      "“Social media cut the spread of emotion from days to seconds; tomorrow's market is above all a test of how fast you can stay calm.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: From XLK and XLP Rotation to the Spillover Table",
+     "t": [
+      "Step 1, the gap between the two sectors in the week ending December 18: XLK return minus XLP return is 7.32 minus (-2.10), which is 9.42 percentage points. The ratio of the size of the two sectors' movement is 7.32 divided by 2.10, which is 3.49 times.",
+      "Step 2, the range of technology rotation in two weeks: from -6.60% to +7.32%, a 13.92 percentage point shift in weekly return; a clear sign of high volatility in the growth sector.",
+      "Step 3, calming of fear: VIX reached 17.00 on December 21 from 25.40 on December 15; the relative change is (17.00 minus 25.40) divided by 25.40 multiplied by 100, which is -33.07%.",
+      "Step 4, spillover table with hypothetical numbers: assume variance decomposition shows 18% of the growth sector's forecast variance came from defensive sector shocks and 39% of the defensive sector's variance came from growth sector shocks. The total spillover index is the average of these two shares, which is 28.5%.",
+      "Step 5, hypothetical net spillover: the growth sector gives 39 units to the defensive and takes 18 units from it; the net spillover of the growth sector is 21 percentage points. In this hypothetical table, technology is a net transmitter of volatility, and the recent two-week rotation is consistent with such a pattern, but only a real estimation on daily data can confirm it."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "The spillover index is descriptive, not a definitive predictor: high spillover says volatilities are linked, not which direction the price is headed. Also, because volatility spillover is jump-like, the result is sensitive to the length of the rolling window and the forecast horizon and should be tested with several settings.",
+      "VIX is the total implied volatility of the S&P 500 and does not isolate sector volatility; correlation also rises in a bear market, so diversification between growth and defensive weakens just when it is needed most. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "You have constructed the volatility series for each sector using the same method and period.",
+    "Generalized variance decomposition has been used so that variable ordering does not change the result.",
+    "You have reported total, directional, and net spillover separately.",
+    "You have tested the result across several rolling window lengths.",
+    "You have viewed DCC correlation and VIX levels alongside the spillover index."
+   ],
+   "mistakes": [
+    "Equating return spillover with volatility spillover; the former changes slowly and the latter is jump-like.",
+    "Reading the net spillover number as a price direction signal.",
+    "Relying on a long-term average instead of a rolling window.",
+    "Assuming defensive stocks are always immune to growth stock turbulence."
+   ],
+   "terms": [
+    [
+     "Volatility Spillover",
+     "Volatility spillover; the share of an asset's or sector's forecast variance that comes from shocks in another asset."
+    ],
+    [
+     "Generalized FEVD",
+     "Generalized Forecast Error Variance Decomposition; a version that is not sensitive to variable ordering in a VAR."
+    ],
+    [
+     "Meteor Shower Hypothesis",
+     "Meteor Shower hypothesis; volatility spills over from one market to another."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەی بڵاوبوونەوەی گۆڕانکاریی نرخ لە نێوان سێکتەرەکانی بەرگری و گەشە",
+   "dek": "فێرکاریی پێوانەکردنی ئاراستە و توندیی گواستنەوەی گۆڕانکاریی نرخ لە نێوان پشکەکانی گەشە (تەکنەلۆژیا) و پشکەکانی بەرگری (کاڵا سەرەکییەکانی بەکاربەر) بە بەکارهێنانی پێوەرەی بڵاوبوونەوەی Diebold–Yilmaz، لەسەر بنەمای گۆڕانکارییە خێراکانی دوو هەفتەی ڕابردووی وۆڵ ستریت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دوو هەفتە، دوو ئاراستەی پێچەوانە",
+     "t": [
+      "لە هەفتەی کۆتاییهاتوو بە ١١ی دیسەمبەر، سێکتەری تەکنەلۆژیای ئەمریکا (سندووقی XLK) ٦.٦٠٪ دابەزی، S&P 500 بە کەمبوونەوەی ٣.١٦٪ لەسەر ٧٠٦٦.١٧ داخرا و پێوەرەی ترس VIX بە گەشەی هەفتانەی ٧.٢٩٪ گەیشتە ٢٣.٢٥.",
+      "هەفتەی دواتر دۆخەکە پێچەوانە بووەوە: XLK لە پێنج دانیشتندا ٧.٣٢٪ بەرز بووەوە و ٥.١ خاڵی سەدی لە بازاڕ پێشکەوت، لە کاتێکدا سێکتەری کاڵا سەرەکییەکانی بەکاربەر (XLP)، کە نوێنەری پشکەکانی بەرگرییە، ٢.١٠٪ دابەزی و S&P 500 نزیکەی ٢.٢٢٪ گەشەی کرد.",
+      "پێش ئەم گۆڕانکارییە، XLP لە سێ مانگدا نزیکەی ١١٪ گەشەی کردبوو، لە کاتێکدا S&P 500 نزیکەی ٥٪ دابەزیبوو؛ ئەمەش واتە پێشەنگییەکی نزیک بە ١٥ خاڵی سەدی بۆ سێکتەری بەرگری.",
+      "بەپێی داتاکانی تۆمارکراوی ماڵپەڕەکە، VIX لە ٢١ی دیسەمبەر لەسەر ١٧.٠ داخرا و گۆڕانکاریی هەفتانەکەی -٣٠.٩٢٪ بوو؛ ناسداک ١٠٠ لەسەر ٢٧٨٩٧.٩٢ بە گەشەی هەفتانەی ٧.٥٪ و S&P 500 لەسەر ٧٣٤٩.١٦ بە گەشەی هەفتانەی ٥.٢٢٪ وەستان. پرسیاری ئەم وتارە ئەوەیە کە لەم جۆرە گۆڕانکارییانەدا، گۆڕانکاریی نرخ لە کام سێکتەرەوە بۆ کام سێکتەر دەگوازرێتەوە و چۆن دەتوانرێت ئەم گواستنەوەیە بپێورێت."
+     ]
+    },
+    {
+     "h": "چەمک: «شەپۆلی گەرما» یان «بارانی ئەستێرەیی»",
+     "t": [
+      "ئەنگڵ، ئیتۆ و لین دوو گریمانەیان خستە بەرامبەر یەکتر: لە گریمانەی «شەپۆلی گەرما» (Heat Wave) گۆڕانکاریی نرخی هەر بازاڕێک تەنها بە ڕابردووی هەمان بازاڕ بەندە؛ لە گریمانەی «بارانی ئەستێرەیی» (Meteor Shower) گۆڕانکاریی نرخ لە بازاڕێکەوە بۆ بازاڕی داهاتوو دەڕژێت. هەمان چوارچێوە دەتوانرێت بۆ سێکتەرەکانی بازاڕێکی پشکیش بەکاربهێنرێت: ئایا تلاوتانی تەکنەلۆژیا تەنها بۆ خۆی دەگەڕێتەوە یان دەگاتە پشکەکانی بەرگریش؟",
+      "دیبۆڵد و ییلماز ئەم پرسیارەیان کردە ژمارەیەک. لە ڕێکارەکەیاندا، مۆدێلێکی خۆگۆڕی ڤێکتۆری (VAR) لەسەر گۆڕانکاریی نرخی سێکتەرەکان خەمڵێندراوە و شیکاریی گۆڕانپێریی هەڵەی پێشبینی (FEVD) نیشان دەدات چ بەشێک لە گۆڕانپێریی پێشبینیی هەر سێکتەرێک لە شۆکەکانی سێکتەرەکەی ترەوە هاتووە. وەشانی گشتگیری ئەم ڕێکارە بە ڕیزبەندیی گۆڕاوەکان هەستیار نییە و هەم پێوەرەی بڵاوبوونەوەی گشتی و هەم بڵاوبوونەوەی ئاراستەدار (Directional) دەدات.",
+      "لەو دەقەدا «گەشە» واتە ئەو سێکتەرانەی وەک تەکنەلۆژیا کە قازانجەکەیان بە چاوەڕوانییەکانی داهاتوو و تێچووی سەرمایە هەستیارە، و «بەرگری» واتە ئەو سێکتەرانەی وەک کاڵا سەرەکییەکانی بەکاربەر کە لە خاوبوونەوەی ئابووریدا ڕەنگە داواکارییەکی بەراوردکاریی جێگیریان هەبێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: بڵاوبوونەوەی گۆڕانکاریی نرخ بازدەرە، نەک هێواش",
+     "t": [
+      "دیبۆڵد و ییلماز لە توێژینەوەی ١٩ بازاڕی پشکی جیهانی لە سەرەتای دەیەی ١٩٩٠ نیشانیان دا بڵاوبوونەوەی قازانج ڕەوتێکی هێمن و ڕوو لە زیادبوونی هەیە بەڵام بازدانی نییە، لە کاتێکدا بڵاوبوونەوەی گۆڕانکاریی نرخ ڕەوتی نییە بەڵام بازدانی ئاشکرای هەیە. پەیامی کردەیی: بڵاوبوونەوەی گۆڕانکاریی نرخ دەبێت لە پەنجەرە خولاوەکاندا ببینرێت، نەک بە تێکڕایەکی درێژخایەن.",
+      "لە کاری دووەمدا، لەسەر گۆڕانکاریی ڕۆژانەی پشک، قەواڵە، دراو و کاڵا لە ئەمریکا لە کانوونی دووەمی ١٩٩٩ تا کانوونی دووەمی ٢٠١٠، بڵاوبوونەوە لە نێوان بازاڕەکان تا قەیرانی ٢٠٠٧ سنووردار بوو، بە توندبوونی قەیرانەکە زیادی کرد و دوای داڕمانی لیمان برادەرز لە سێپتەمبەری ٢٠٠٨ بڵاوبوونەوەیەکی گرنگ لە بازاڕی پشکەوە بۆ بازاڕەکانی تر بینرا.",
+      "ئەنگڵ و هاوکارانی لە داتاکانی نێوان ڕۆژی دراودا بەڵگەیان بەگشتی دژی گریمانەی شەپۆلی گەرما دۆزییەوە؛ واتە ڕژانی گۆڕانکاریی نرخ یاسایە، نەک بەدەر.",
+      "لۆنگن و سۆڵنیک نیشانیان دا پەیوەندیی ئاماری لەگەڵ ڕەوتی بازاڕ پەیوەندیدارە، نەک تەنها لەگەڵ گۆڕانکاریی نرخ: پەیوەندیی ئاماری لە بازاڕە دابەزیوەکاندا زیاد دەکات بەڵام لە بازاڕە بەرزبووەکاندا نا. بۆ بەدواداچوونی پەیوەندیی ئاماریی گۆڕاو بە کات لە تەنیشت پێوەرەی بڵاوبوونەوە، مۆدێلی پەیوەندیی ئاماریی مەرجدار و دینامیکی ئەنگڵ (DCC) ئامرازێکی باوە کە بە ڕێکارە دوو قۆناغییە سادەکان دەخەمڵێندرێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێنج هەنگاو بۆ دروستکردنی پێوەرەی بڵاوبوونەوەی سێکتەری",
+     "t": [
+      "بۆ هەر سێکتەرێک (بۆ نموونە XLK و XLP) زنجیرەیەک گۆڕانکاریی ڕۆژانە دروست بکەن؛ گۆڕانکاریی نرخ لەسەر بنەمای مەودای ڕۆژانە یان گۆڕانکاریی نرخ بەدیهاتوو لە داتاکانی نێوان ڕۆژدا باون. لۆگاریتمی گۆڕانکاریی نرخ بخەنە ناو مۆدێلەکەوە تا چەمانەوە کەم ببێتەوە.",
+      "مۆدێلێکی VAR لەسەر زنجیرەکان بخەمڵێنن و شیکاریی گۆڕانپێریی گشتگیر بۆ ئاسۆی چەند ڕۆژە وەربگرن تا ئەنجامەکە بە ڕیزبەندیی گۆڕاوەکان بەند نەبێت.",
+      "سێ ژمارە بخوێننەوە: بڵاوبوونەوەی گشتی (تێکڕای بەشە نادیاگۆناڵەکان)، بڵاوبوونەوەی «بۆ ئەوانی تر» و «لەوانی تر» بۆ هەر سێکتەرێک، و جیاوازیی ئەم دووانە واتە بڵاوبوونەوەی پوخت.",
+      "مۆدێلەکە لە پەنجەرەی خولاوەدا دووبارە بکەنەوە؛ چونکە بڵاوبوونەوەی گۆڕانکاریی نرخ بازدەرە، گۆڕانی ئاراستەی بڵاوبوونەوەی پوخت لە ئاستی تێکڕاکەی گرنگترە.",
+      "پێوەرەی بڵاوبوونەوە لە تەنیشت پەیوەندیی ئاماریی DCC و ئاستی VIX بخوێننەوە تا بازدانی گۆڕانکاریی نرخ لە گۆڕانی پەیوەندیی ئاماری جیا بکەنەوە.",
+      "«تۆڕە کۆمەڵایەتییەکان خێراییی تەشەنەی هەڵچوونیان لە ڕۆژەوە گەیاندە چرکە؛ بازاڕی سبەی پێش هەموو شتێک تاقیکردنەوەی خێراییی هێمنییە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لە گۆڕانکاریی XLK و XLP تا خشتەی بڵاوبوونەوە",
+     "t": [
+      "هەنگاوی ١، کەلێنی دوو سێکتەرەکە لە هەفتەی کۆتاییهاتوو بە ١٨ی دیسەمبەر: قازانجی XLK کەمکردنەوەی قازانجی XLP یەکسانە بە ٧.٣٢ کەمکردنەوەی (٢.١٠-) واتە ٩.٤٢ خاڵی سەدی. ڕێژەی قەبارەی جووڵەی دوو سێکتەرەکەش ٧.٣٢ دابەشکردنی ٢.١٠ واتە ٣.٤٩ هێندەیە.",
+      "هەنگاوی ٢، مەودای گۆڕانکاریی تەکنەلۆژیا لە دوو هەفتەدا: لە ٦.٦٠-٪ بۆ ٧.٣٢+٪، واتە گواستنەوەی ١٣.٩٢ خاڵی سەدی لە قازانجی هەفتانە؛ نیشانەیەکی ڕوونی گۆڕانکاریی نرخی بەرزی سێکتەری گەشە.",
+      "هەنگاوی ٣، هێمنبوونەوەی ترس: VIX لە ٢٥.٤٠ لە ١٥ی دیسەمبەر گەیشتە ١٧.٠٠ لە ٢١ی دیسەمبەر؛ گۆڕانکاریی ڕێژەیی یەکسانە بە (١٧.٠٠ کەمکردنەوەی ٢٥.٤٠) دابەشکردنی ٢٥.٤٠ لێکدانی ١٠٠، واتە ٣٣.٠٧-٪.",
+      "هەنگاوی ٤، خشتەی بڵاوبوونەوە بە ژمارە گریمانەییەکان: گریمانە بکەن شیکاریی گۆڕانپێری نیشان بدات ١٨٪ لە گۆڕانپێریی پێشبینیی سێکتەری گەشە لە شۆکەکانی سێکتەری بەرگری و ٣٩٪ لە گۆڕانپێریی سێکتەری بەرگری لە شۆکەکانی سێکتەری گەشە هاتووە. پێوەرەی بڵاوبوونەوەی گشتی تێکڕای ئەم دوو بەشەیە واتە ٢٨.٥٪.",
+      "هەنگاوی ٥، بڵاوبوونەوەی پوختی گریمانەیی: سێکتەری گەشە ٣٩ یەکە دەداتە بەرگری و ١٨ یەکە لەو وەردەگرێت؛ بڵاوبوونەوەی پوختی سێکتەری گەشە ٢١ خاڵی سەدییە. لەم خشتە گریمانەییەدا، تەکنەلۆژیا نێرەری پوختی گۆڕانکاریی نرخە و گۆڕانکاریی دوو هەفتەی ڕابردوو لەگەڵ ئەم جۆرە نەخشەیە گونجاوە، بەڵام تەنها خەمڵاندنی ڕاستەقینە لەسەر داتای ڕۆژانە دەتوانێت پشتڕاستی بکاتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "پێوەرەی بڵاوبوونەوە وەسفییە، نەک پێشبینیکەری یەکلاکەرەوە: بڵاوبوونەوەی بەرز دەڵێت گۆڕانکارییەکان بەیەکەوە گرێدراون، نەک ئەوەی نرخ بەرەو کام ئاراستە دەچێت. هەروەها چونکە بڵاوبوونەوەی گۆڕانکاریی نرخ بازدەرە، ئەنجامەکە بە درێژیی پەنجەرەی خولاوە و ئاسۆی پێشبینی هەستیارە و دەبێت بە چەند ڕێکخستنێک تاقی بکرێتەوە.",
+      "VIX گۆڕانکاریی نرخی گشتیی S&P 500ـە و گۆڕانکاریی نرخی سێکتەرەکان جیا ناکاتەوە؛ پەیوەندیی ئاماریش لە بازاڕی دابەزیودا بەرز دەبێتەوە، بۆیە هەمەجۆرکردن لە نێوان گەشە و بەرگریدا ڕێک کاتێک لاواز دەبێت کە زۆرترین پێویستی پێیەتی. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "زنجیرەی گۆڕانکاریی نرخی هەر سێکتەرێکت بە ڕێکارێکی یەکسان و هاوکات دروست کردووە.",
+    "شیکاریی گۆڕانپێریی گشتگیر بەکار هاتووە تا ڕیزبەندیی گۆڕاوەکان ئەنجامەکە نەگۆڕێت.",
+    "بڵاوبوونەوەی گشتی، ئاراستەدار و پوختت بە جیا ڕاپۆرت کردووە.",
+    "ئەنجامەکەت لە چەند درێژییەکی پەنجەرەی خولاوەدا تاقی کردووەتەوە.",
+    "پەیوەندیی ئاماریی DCC و ئاستی VIXـت لە تەنیشت پێوەرەی بڵاوبوونەوە بینیوە."
+   ],
+   "mistakes": [
+    "یەکخستنی بڵاوبوونەوەی قازانج لەگەڵ بڵاوبوونەوەی گۆڕانکاریی نرخ؛ یەکەمیان بە هێواشی دەگۆڕێت و دووەمیان بازدەرە.",
+    "خوێندنەوەی ژمارەی بڵاوبوونەوەی پوخت وەک ئاماژەی ئاراستەی نرخ.",
+    "پشت بەستن بە تێکڕایەکی درێژخایەن لە جیاتی پەنجەرەی خولاوە.",
+    "گریمانەی ئەوەی کە پشکەکانی بەرگری هەمیشە لە تلاوتانی پشکەکانی گەشە پارێزراون."
+   ],
+   "terms": [
+    [
+     "Volatility Spillover",
+     "بڵاوبوونەوەی گۆڕانکاریی نرخ؛ بەشێک لە گۆڕانپێریی پێشبینیی سەرمایەیەک یان سێکتەرێک کە لە شۆکەکانی سەرمایەیەکی ترەوە دێت."
+    ],
+    [
+     "Generalized FEVD",
+     "شیکاریی گۆڕانپێریی هەڵەی پێشبینیی گشتگیر؛ وەشانی کە بە ڕیزبەندیی گۆڕاوەکان لە VAR هەستیار نییە."
+    ],
+    [
+     "Meteor Shower Hypothesis",
+     "گریمانەی بارانی ئەستێرەیی؛ گۆڕانکاریی نرخ لە بازاڕێکەوە بۆ بازاڕێکی تر دەڕژێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2114,5 +2288,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:17:31+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:17:37+00:00"
+  }
  }
 }

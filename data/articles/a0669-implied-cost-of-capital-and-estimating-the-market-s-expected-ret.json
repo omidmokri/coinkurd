@@ -391,6 +391,182 @@
      "بازده مورد انتظار ضمنی منهای نرخ بدون ریسک."
     ]
    ]
+  },
+  "en": {
+   "title": "Implied Cost of Capital and Estimating Expected Market Returns",
+   "dek": "A tutorial on quantifying expected stock market returns from prices and earnings forecasts: What is the implied cost of capital, what does research say about its predictive power, and what figure is derived using this week's S&P 500 data and the 10-year Treasury yield.",
+   "sections": [
+    {
+     "h": "Context: 5% bond yields and stock market valuation on the threshold of 2027",
+     "t": [
+      "The U.S. 10-year Treasury yield closed at 5.02% on December 21, 2026, and MUFG analysts have reported that the market is pricing in an approximately 80% probability of a 25-basis-point rate hike on January 27. On the same day, the S&P 500 closed at 7349.16 points.",
+      "Valuation indicators do not send a uniform message: According to FactSet, the 12-month forward P/E ratio is 16.9, which is lower than the 5-year (19.7) and 10-year (19.1) averages, but the Shiller CAPE ratio was approximately 38.3 on December 11; more than double the historical average of 17.8. Analysts forecast earnings growth of 16.4% for 2027.",
+      "In such a situation, the primary question is: What expected return is embedded in today's market price?"
+     ]
+    },
+    {
+     "h": "Concept: The discount rate that equates the price with the forecasted earnings stream",
+     "t": [
+      "The Implied Cost of Capital (ICC) is the rate of return that, when used to discount forecasted earnings or dividends, results exactly in the current price of a stock or index. Unlike models that construct expected returns from beta and historical returns, the ICC is forward-looking and is extracted from today's price and analyst forecasts.",
+      "The simplest version is the Gordon Growth Model, which derives stock value based on dividends and a constant growth rate and is highly sensitive to the chosen growth rate. Gebhardt, Lee, and Swaminathan used the Residual Income discount model, and Easton improved the implied rate of return in the PEG ratio with a model of earnings and earnings growth.",
+      "The implied equity risk premium is equal to the ICC minus the risk-free rate; Damodaran updates this method monthly for the S&P 500."
+     ]
+    },
+    {
+     "h": "Research evidence: Does the ICC predict future returns?",
+     "t": [
+      "Lee, Ng, and Swaminathan argue that, theoretically, the ICC is a good substitute for time-varying expected returns. They constructed the ICC for the entire market by aggregating company estimates and showed that it predicts future market returns.",
+      "Easton showed that estimates based on the PEG ratio have a high correlation with more precise estimates but are biased downward; this bias is much larger in estimates based on the P/E ratio, and their correlation is much lower. Therefore, the earnings yield (E/P) alone is not an appropriate estimate of the cost of capital.",
+      "Gebhardt, Lee, and Swaminathan also constructed a market-based implied cost of capital using the residual income model to serve as an alternative to estimates based on factor models."
+     ]
+    },
+    {
+     "h": "Analytical framework: Three estimates and a range",
+     "t": [
+      "First estimate, forward earnings yield: The inverse of the forward P/E. According to Easton's findings, this figure is a biased lower bound and is only a starting point.",
+      "Second estimate, Gordon: The ratio of forward dividends to price plus long-term growth; test the sensitivity of the result with several different assumptions for growth.",
+      "Third estimate, Easton's PEG: The square of the rate of return is equal to the difference between the forecasted earnings of the second year and the first year divided by the price.",
+      "Finally, compare a range of estimates with the 10-year Treasury yield to derive the implied risk premium and evaluate it against Damodaran's independent estimate."
+     ]
+    },
+    {
+     "h": "Example using today's data: Expected return embedded in the S&P 500",
+     "t": [
+      "Step 1, implied forward earnings: By dividing 7349.16 by the forward P/E of 16.9, the forward earnings per share of the index is approximately 434.86 points (December 21 price and December 18 report P/E).",
+      "Step 2, forward earnings yield: 1 divided by 16.9 equals 5.92%; its distance from the 5.02% 10-year Treasury yield is only 0.90 percentage points.",
+      "Step 3, Gordon with hypothetical assumptions: If the payout ratio is 0.6 and long-term growth is 4% (both assumptions), the ICC equals 7.55% and the implied risk premium becomes 2.53 percentage points.",
+      "Step 4, Easton's PEG: With a forecasted growth of 16.4%, the second-year earnings become 506.18 and the difference between the two years is 71.32. Dividing this by the price yields a square of the rate of return of 0.0097, the square root of which is slightly less than 10%.",
+      "Step 5, independent estimate: Damodaran reported the implied risk premium on December 1 as 4.62% with a risk-free rate of 4.96%; meaning an implied expected return of 9.58%. Our range of estimates is from 7.55% to nearly 10%, demonstrating the high sensitivity of the result to the growth assumption."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Easterwood and Nutt showed that analysts underreact to negative information and overreact to positive information, which is consistent with systematic optimism; FactSet has also reported the average difference between the beginning-of-year estimate and final earnings over the past 25 years as 5.9%. Overestimated earnings inflate the ICC. Furthermore, the 16.4% growth in the example relates to the 2027 calendar year and is only an approximate substitute for short-term growth.",
+      "The Gordon model is highly sensitive to the chosen growth rate; a small change in the growth assumption shifts the ICC estimate by the same magnitude.",
+      "The ICC estimates expected return, not the price path; the discrepancy between indicators such as forward P/E and CAPE is a reminder of model uncertainty. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have taken the price and earnings forecast from the same date or close dates.",
+    "I have placed at least three estimation methods side by side.",
+    "I have tested the sensitivity of the ICC to the long-term growth assumption.",
+    "I have compared my estimate with an independent source such as Damodaran.",
+    "I have calculated the risk premium using a risk-free rate of the same maturity."
+   ],
+   "mistakes": [
+    "Equating the earnings yield (E/P) with the cost of capital.",
+    "Ignoring analyst optimism in earnings forecasts.",
+    "Reporting a single definitive number instead of a range of estimates.",
+    "Using the ICC as a short-term market timing tool."
+   ],
+   "terms": [
+    [
+     "Implied Cost of Capital",
+     "The discount rate that equates the present value of forecasted earnings with the market price."
+    ],
+    [
+     "Residual Income Model",
+     "A valuation model based on book value plus the present value of earnings in excess of the cost of capital."
+    ],
+    [
+     "PEG Ratio",
+     "The P/E ratio divided by the short-term earnings growth rate."
+    ],
+    [
+     "Implied Equity Risk Premium",
+     "Implied expected return minus the risk-free rate."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "تێچووی سەرمایەی زەمنی (Implied Cost of Capital) و مەزەندەکردنی گەڕانەوەی چاوەڕوانکراوی بازاڕ",
+   "dek": "فێرکاریی چەندێتی‌کردنی گەڕانەوەی چاوەڕوانکراوی بازاڕی پشک لە ڕێگەی نرخەکان و پێشبینیی قازانجەوە: تێچووی سەرمایەی زەمنی چییە، توێژینەوەکان لەبارەی توانای پێشبینیکردنی چی دەڵێن و بە داتای ئەم هەفتەیەی S&P 500 و گەڕانەوەی قەواڵەی دەساڵە چ ژمارەیەک بەدەست دێت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: گەڕانەوەی 5 لەسەدی قەواڵەکان و هەڵسەنگاندنی بازاڕی پشک لە ئاستانەی 2027",
+     "t": [
+      "گەڕانەوەی قەواڵەی دەساڵەی ئەمریکا لە 21ی کانوونی یەکەمی 2026 لەسەر 5.02 لەسەد داخرا و شیکارانی MUFG ڕاپۆرتیان داوە کە بازاڕ بۆ بەرزکردنەوەی 25 خاڵی بنەڕەتیی ڕێژەی سوود لە 27ی کانوونی دووەمدا نزیکەی 80 لەسەد ئەگەری نرخاندن دەکات. لە هەمان ڕۆژدا S&P 500 لە 7349.16 خاڵدا داخرا.",
+      "پێوەرەکانی هەڵسەنگاندن پەیامی یەکگرتوو نادەن: بەپێی ڕاپۆرتی فکت‌سێت، ڕێژەی P/Eی ئاییندەی 12 مانگە 16.9ە کە لە تێکڕای 5 ساڵە (19.7) و 10 ساڵە (19.1) نزمترە، بەڵام ڕێژەی CAPEی شیلەر لە 11ی کانوونی یەکەمدا نزیکەی 38.3 بوو؛ زیاتر لە دوو هێندەی تێکڕای مێژوویی 17.8. شیکاران گەشەی قازانجی 16.4 لەسەد بۆ ساڵی 2027 پێشبینی دەکەن.",
+      "لە دۆخێکی وادا پرسیاری سەرەکی ئەوەیە: نرخی ئەمڕۆی بازاڕ، چ گەڕانەوەیەکی چاوەڕوانکراوی لە خۆیدا شاردووەتەوە؟"
+     ]
+    },
+    {
+     "h": "چەمک: ڕێژەی دابەزاندن (Discount rate) کە نرخ لەگەڵ ڕەوتی قازانجی پێشبینیکراو یەکسان دەکات",
+     "t": [
+      "تێچووی سەرمایەی زەمنی (Implied Cost of Capital یان ICC) ئەو ڕێژەی گەڕانەوەیەیە کە ئەگەر ڕەوتی قازانج یان قازانجی دابەشکراوی پێشبینیکراوی پێ دابەزێنین، بە وردی دەگەینە نرخی ئێستای پشک یان پێوەرەکە. بە پێچەوانەی ئەو مۆدێلانەی گەڕانەوەی چاوەڕوانکراو لە بێتا و گەڕانەوەی مێژوویی دروست دەکەن، ICC ڕووی لە داهاتووە و لە نرخی ئەمڕۆ و پێشبینیی شیکاران دەرهێنراوە.",
+      "سادەترین وەشانی، مۆدێلی گەشەی گۆردۆنە کە بەهای پشک لەسەر بنەمای قازانجی دابەشکراو و ڕێژەی گەشەی جێگیر بەدەست دەهێنێت و زۆر هەستیارە بە ڕێژەی گەشەی هەڵبژێردراو. گێبهارت، لی و سوامیناتان مۆدێلی دابەزاندنی قازانجی پاشماوە (Residual Income)یان بەکارهێنا و ئیستۆن بە مۆدێلێک لە قازانج و گەشەی قازانج، ڕێژەی گەڕانەوەی زەمنی لە ڕێژەی PEGدا باشتر کرد.",
+      "سودی مەترسیی زەمنیی پشک یەکسانە بە ICC کەمکردنەوەی ڕێژەی بێ‌مەترسی؛ دامۆداران هەمان ڕێگە مانگانە بۆ S&P 500 نوێ دەکاتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: ئایا ICC گەڕانەوەی داهاتوو پێشبینی دەکات؟",
+     "t": [
+      "لی، ئینگ و سوامیناتان مشتومڕ دەکەن کە لە ڕووی تیۆرییەوە، ICC جێگرەوەیەکی باشە بۆ گەڕانەوەی چاوەڕوانکراوی گۆڕاو لە کاتدا. ئەوان ICCی کۆی بازاڕیان لە کۆکردنەوەی مەزەندەی کۆمپانیاکان دروست کرد و نیشانیان دا کە گەڕانەوەی داهاتووی بازاڕ پێشبینی دەکات.",
+      "ئیستۆن نیشانی دا مەزەندەکانی بنەما لەسەر ڕێژەی PEG لەگەڵ مەزەندە وردترەکان هاوتەریبییەکی بەرزیان هەیە، بەڵام بەرەو خوارەوە لاربوونەوەیان هەیە؛ و ئەم لاربوونەوەیە لە مەزەندەکانی بنەما لەسەر ڕێژەی P/E زۆر گەورەترە و هاوتەریبییان زۆر کەمترە. کەواتە گەڕانەوەی قازانج (E/P) بە تەنیا مەزەندەیەکی گونجاو نییە بۆ تێچووی سەرمایە.",
+      "گێبهارت، لی و سوامیناتان هەروەها بە مۆدێلی قازانجی پاشماوە، تێچووی سەرمایەیەکی زەمنیی بازاڕتەوەرەیان دروست کرد تا جێگرەوەیەک بێت بۆ مەزەندەکانی بنەما لەسەر مۆدێلە عامڵییەکان."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ مەزەندە و بازنەیەک",
+     "t": [
+      "مەزەندەی یەکەم، گەڕانەوەی قازانجی ئاییندە: پێچەوانەی P/Eی ئاییندە. ئەم ژمارەیە بەپێی دۆزینەوەی ئیستۆن سنووری خوارەوە و لاربووەوەیە و تەنیا خاڵی دەستپێکە.",
+      "مەزەندەی دووەم، گۆردۆن: ڕێژەی قازانجی دابەشکراوی ئاییندە بۆ نرخ کۆی گەشەی درێژخایەن؛ بە چەند گریمانەی جیاواز بۆ گەشە، هەستیاریی ئەنجامەکە بپێون.",
+      "مەزەندەی سێیەم، PEGی ئیستۆن: دووجای ڕێژەی گەڕانەوە یەکسانە بە جیاوازیی قازانجی پێشبینیکراوی ساڵی دووەم و ساڵی یەکەم دابەش بە نرخ.",
+      "لە کۆتاییدا، بازنەیەک لە مەزەندەکان لەگەڵ گەڕانەوەی قەواڵەی دەساڵە بەراورد بکەن تا سودی مەترسیی زەمنی بەدەست بێت و ئەو لەگەڵ مەزەندەی سەربەخۆی دامۆداران بپێون."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: گەڕانەوەی چاوەڕوانکراوی شاردراوە لە S&P 500",
+     "t": [
+      "هەنگاوی 1، قازانجی ئاییندەی زەمنی: بە دابەشکردنی 7349.16 بەسەر P/Eی ئاییندەی 16.9، قازانجی هەر پشکێکی ئاییندەی پێوەرەکە نزیکەی 434.86 خاڵ بەدەست دێت (نرخی 21ی کانوونی یەکەم و P/Eی ڕاپۆرتی 18ی کانوونی یەکەم).",
+      "هەنگاوی 2، گەڕانەوەی قازانجی ئاییندە: 1 دابەش بە 16.9 یەکسانە بە 5.92 لەسەد؛ مەودای ئەو لەگەڵ گەڕانەوەی 5.02 لەسەدی قەواڵەی دەساڵە تەنیا 0.90 خاڵی سەدییە.",
+      "هەنگاوی 3، گۆردۆن بە گریمانە گریمانەییەکان: ئەگەر ڕێژەی پێدانی قازانج 0.6 و گەشەی درێژخایەن 4 لەسەد بێت (هەردوو گریمانەن)، ICC یەکسانە بە 7.55 لەسەد و سودی مەترسیی زەمنی 2.53 خاڵی سەدی دەبێت.",
+      "هەنگاوی 4، PEGی ئیستۆن: بە گەشەی پێشبینیکراوی 16.4 لەسەد، قازانجی ساڵی دووەم 506.18 و جیاوازیی دوو ساڵەکە 71.32 دەبێت. دابەشکردنی بەسەر نرخ، دووجای ڕێژەی گەڕانەوە 0.0097 بەدەست دەهێنێت کە ڕەگی دووەمی کەمێک کەمترە لە 10 لەسەد.",
+      "هەنگاوی 5، مەزەندەی سەربەخۆ: دامۆداران سودی مەترسیی زەمنیی یەکی کانوونی یەکەمی 4.62 لەسەد بە ڕێژەی بێ‌مەترسیی 4.96 لەسەد ڕاپۆرت کردووە؛ واتە گەڕانەوەی چاوەڕوانکراوی زەمنی 9.58 لەسەد. بازنەی مەزەندەکانی ئێمە لە 7.55 تا نزیکەی 10 لەسەد دەبێت و هەستیاریی بەرزی ئەنجامەکە بە گریمانەی گەشە نیشان دەدات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بین",
+     "t": [
+      "ئیسترۆد و نات نیشانیان دا شیکاران بەرامبەر زانیاریی نەرێنی کەم‌کاردانەوە و بەرامبەر زانیاریی ئەرێنی زۆرکاردانەوە نیشان دەدەن کە لەگەڵ گەشبینیی سیستەماتیکدا گونجاوە؛ فکت‌سێتیش تێکڕای جیاوازیی مەزەندەی سەرەتای ساڵ لەگەڵ قازانجی کۆتایی لە 25 ساڵی ڕابردوودا 5.9 لەسەد ڕاپۆرت کردووە. قازانجی زیاد مەزەندەکراو، ICC بەرز دەکاتەوە. لەوە بەدەر، گەشەی 16.4 لەسەدی نموونەکە پەیوەستە بە ساڵی ساڵنامەیی 2027 و تەنیا جێگرەوەیەکی نزیکەیی گەشەی کورتخایەنە.",
+      "مۆدێلی گۆردۆن زۆر هەستیارە بە ڕێژەی گەشەی هەڵبژێردراو؛ گۆڕانکاریی بچووک لە گریمانەی گەشەدا، مەزەندەی ICC بە هەمان ئەندازە دەجوڵێنێت.",
+      "ICC گەڕانەوەی چاوەڕوانکراو مەزەندە دەکات، نەک ڕێڕەوی نرخ؛ جیاوازیی پێوەرەکانی وەک P/Eی ئاییندە و CAPE بیرهێنەرەوەی نەبوونی دڵنیایی مۆدێلەکەیە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "نرخ و پێشبینیی قازانجم لە یەک بەروار یان بەروارە نزیکەکانەوە وەرگرتووە.",
+    "بە کەمترین ئاست سێ ڕێگەی مەزەندەکردنم تەنیشت یەک داناوە.",
+    "هەستیاریی ICC بە گریمانەی گەشەی درێژخایەنم تاقیکردووەتەوە.",
+    "مەزەندەکەی خۆمم لەگەڵ سەرچاوەیەکی سەربەخۆ وەک دامۆداران بەراورد کردووە.",
+    "سودی مەترسیم بە ڕێژەی بێ‌مەترسیی هاوسەروەخت ژماردووە."
+   ],
+   "mistakes": [
+    "یەکگرتنی گەڕانەوەی قازانج (E/P) لەگەڵ تێچووی سەرمایە.",
+    "پشتگوێخستنی گەشبینیی شیکاران لە پێشبینیکردنی قازانجدا.",
+    "ڕاپۆرتکردنی ژمارەیەکی یەکلاکەرەوە لە جیاتی بازنەیەک لە مەزەندەکان.",
+    "بەکارهێنانی ICC وەک ئامرازێکی کاتدانانی کورتخایەنی بازاڕ."
+   ],
+   "terms": [
+    [
+     "Implied Cost of Capital",
+     "ڕێژەی دابەزاندن کە بەهای ئێستای قازانجە پێشبینیکراوەکان لەگەڵ نرخی بازاڕ یەکسان دەکات."
+    ],
+    [
+     "Residual Income Model",
+     "مۆدێلی هەڵسەنگاندن لەسەر بنەمای بەهای دەفتەری کۆی بەهای ئێستای قازانجی زیادە لەسەر تێچووی سەرمایە."
+    ],
+    [
+     "PEG Ratio",
+     "ڕێژەی P/E دابەش بە ڕێژەی گەشەی کورتخایەنی قازانج."
+    ],
+    [
+     "Implied Equity Risk Premium",
+     "گەڕانەوەی چاوەڕوانکراوی زەمنی کەمکردنەوەی ڕێژەی بێ‌مەترسی."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1622,5 +1798,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:19+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:24+00:00"
+  }
  }
 }

@@ -466,6 +466,184 @@
      "تفاوت نسبی ریسک واقعی پس از گرد کردن حجم با ریسک هدف."
     ]
    ]
+  },
+  "en": {
+   "title": "Position Sizing in Small Accounts: Minimum Lot Constraints and Target Risk Deviation",
+   "dek": "An educational guide on quantifying volume rounding errors in small Forex accounts: When the smallest trade unit is a microlot, the actual risk per trade can deviate by tens of percent from the target risk; calculated step-by-step for EUR/USD and USD/JPY in December 2026.",
+   "sections": [
+    {
+     "h": "Context: The thin holiday market and USD/JPY above 161",
+     "t": [
+      "In the final weeks of the year, trading volume decreases; market guides for this period warn that wider spreads and larger fluctuations mean the same fixed volume carries more risk, and their practical advice is to reduce size. For a small account, \"reducing\" is not always possible; the floor is determined by the minimum trade volume.",
+      "EUR/USD closed at 1.069 on December 22, 2026, with a one-month change of -2.28% and a one-year change of -9.14%; USD/JPY was at 161.684. These rates determine the value of each pip in USD and consequently affect the minimum possible risk per trade."
+     ]
+    },
+    {
+     "h": "Concept: Position size is discrete, target risk is continuous",
+     "t": [
+      "The classic position sizing formula: Volume equals target dollar risk divided by (stop-loss distance in pips multiplied by the pip value for one unit of volume). The output of this formula is a continuous number, but the broker only accepts integer multiples of the smallest unit.",
+      "In Forex, a standard lot is 100,000 units of the base currency, a minilot is 10,000, and a microlot is 1,000 units; one pip in EUR/USD, meaning movement in the fourth decimal place (0.0001), is worth $10 on a standard lot, $1 on a minilot, and $0.10 on a microlot. In JPY pairs, the pip is the second decimal place, and its dollar value depends on the current exchange rate.",
+      "\"Target risk deviation\" is the relative difference between the actual risk after rounding and the target risk. In a large account, this deviation is negligible, but when the ideal volume is only one or two microlots, rounding up or down can shift the risk by several tens of percent."
+     ]
+    },
+    {
+     "h": "Research evidence: Why over-betting is costly",
+     "t": [
+      "Kelly (1956) showed that a gambler betting on the total capital in each round, if continued indefinitely, will go bankrupt with a probability of one; optimal growth is achieved by betting a fraction of the capital.",
+      "MacLean, Thorp, and Ziemba (2010) concluded that the Kelly criterion suggestion can be very large and very risky in the short term; the Kelly fraction trades growth for security, it is never worth betting more than Kelly, and the further you exceed it, the higher the risk and the lower the long-term growth. Also, because logarithmic calculations are highly sensitive to mean estimation error, caution dictates that the bet size should be smaller. Systematic rounding up in a small account is exactly that \"exceeding.\"",
+      "Bousti, Riva, and Boyd (2016) combined the Kelly criterion with a drawdown probability constraint and showed that with a bound on this probability, the problem becomes a convex optimization. Heimer and Simsek (2019) also showed in the US retail Forex market that the 2010 leverage cap regulation reduced trading volume by 23% and decreased the losses of over-leveraged traders by 40%."
+     ]
+    },
+    {
+     "h": "Analytical framework: The rounding rule with a deviation budget",
+     "t": [
+      "First, calculate the ideal volume precisely, then write down both rounding options (down and up) with their actual risks.",
+      "Set a predetermined deviation budget; for example, that the actual risk never exceeds the target risk. If even the smallest possible volume breaks this ceiling, reject the trade or redesign the stop-loss with analytical logic, not to accommodate the volume.",
+      "Add the spread cost to the risk; in a small account, its share of the total risk is significant and increases during low-liquidity hours.",
+      "Pre-calculate and note the maximum stop-loss distance compatible with one microlot for each currency pair.",
+      "“Big profit doesn't come from big size; it comes from long repetition of a sensible size.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Example using today's data: A $500 account and a $200 account",
+     "t": [
+      "Step 1, target risk: In a hypothetical $500 account with a 1% target risk, the dollar risk per trade is $5. With a hypothetical stop-loss of 25 pips on EUR/USD, the risk per microlot is $2.5 and the ideal volume is exactly 2 microlots, i.e., 0.02 standard lots; zero deviation.",
+      "Step 2, hypothetical stop-loss of 35 pips: The risk per microlot is $3.5 and the ideal volume is 1.43 microlots. Rounding down (1 microlot) calculates the risk at $3.5 or 0.7% of the account, i.e., -30% deviation; rounding up (2 microlots) is $7 or 1.4%, i.e., +40% deviation from the target risk.",
+      "Step 3, hypothetical $200 account: The target risk is $2 and the ideal volume is 0.57 microlots, but less than 1 microlot is not possible. The actual risk is $3.5 or 1.75% of the account: 75% more than the target. The maximum stop-loss that fits with 1 microlot in a $2 budget is 20 pips.",
+      "Step 4, spread: The average EUR/USD spread on the IG table is 1.04 pips; on one microlot, it is $0.104, which is 2.97% of the $3.5 risk.",
+      "Step 5, USD/JPY: One pip (0.01 JPY) on $1000 is equal to 10 JPY, which at the rate of 161.684 becomes about $0.0618. With the same 35-pip stop-loss, the risk per microlot is $2.16, and in the $200 account, the actual risk is 1.08%, i.e., only 8% higher than the target. The choice of currency pair, not just the stop-loss, determines the rounding error."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The most common mistake is automatic rounding up: in our example, the actual risk became 40% or even 75% higher than the target. If this is repeated in all trades, the effective size systematically exceeds the plan; the same area where Kelly criterion research shows reduced growth and increased risk.",
+      "Moving the stop-loss to accommodate volume sacrifices the analytical logic of the trade to the mathematics of volume. Also, the pip value of non-dollar pairs changes with the daily rate, and the spread widens during low-liquidity hours, such as year-end holidays.",
+      "The example numbers are constructed with a hypothetical account and stop-loss, and the reference spread table is from a previous period; check each broker's spread and minimum volume separately. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Has the ideal volume been calculated precisely before rounding?",
+    "Has the actual risk of both rounding options been written down?",
+    "Has the target risk deviation ceiling been predetermined?",
+    "Has the pip value been updated with the current currency pair rate?",
+    "Has the spread cost been added to the trade risk?",
+    "Is the maximum stop-loss compatible with one microlot known for each currency pair?"
+   ],
+   "mistakes": [
+    "Automatically rounding volume up in every trade.",
+    "Tightening the stop-loss just to accommodate the minimum volume.",
+    "Assuming a fixed pip value for JPY pairs.",
+    "Ignoring the spread during low-liquidity holiday hours."
+   ],
+   "terms": [
+    [
+     "Micro Lot",
+     "Trading 1,000 units of the base currency, equivalent to one-hundredth of a standard lot."
+    ],
+    [
+     "Pip Value",
+     "The monetary value of a one-pip movement for a given volume; in non-dollar pairs, it changes with the daily rate."
+    ],
+    [
+     "Fractional Kelly",
+     "Betting a fraction of the suggested Kelly criterion size to trade part of the growth for more security."
+    ],
+    [
+     "Target Risk Deviation",
+     "The relative difference between the actual risk after volume rounding and the target risk."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "قەبارەی پۆزیسیۆن لە هەژمارە بچووکەکاندا: سنووردارکردنی کەمترین لات و لادان لە مەترسیی ئامانج",
+   "dek": "فێرکاریی پێوانەکردنی هەڵەی خڕکردنەوەی قەبارە لە هەژمارە بچووکەکانی فۆرێکس: کاتێک بچووکترین یەکەی مامەڵە یەک میکرۆلاتە، مەترسیی ڕاستەقینەی هەر مامەڵەیەک دەکرێت بە دەیان لەسەد لە مەترسیی ئامانج دوور بکەوێتەوە؛ بە ئەژمارکردنی هەنگاو بە هەنگاو لەسەر یۆرۆ-دۆلار و دۆلار-ین لە کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: بازاڕی کەم-قووڵی پشووەکان و دۆلار-ین لە سەرووی 161",
+     "t": [
+      "لە هەفتەکانی کۆتایی ساڵدا، قەبارەی مامەڵەکان کەم دەبێتەوە؛ ڕێبەرەکانی مامەڵەکردن لەم ماوەیەدا هۆشداری دەدەن کە سپرێدی فراوانتر و گۆڕانکارییە گەورەکان واتە هەمان قەبارەی جێگیر مەترسیی زیاتری هەڵگرتووە و ئامۆژگاریی کردەییان بچووککردنەوەی قەبارەیە. بۆ هەژماری بچووک، «بچووککردنەوە» هەمیشە مومکین نییە؛ بنەبانەکەی کەمترین قەبارەی مامەڵە دیاری دەکات.",
+      "یۆرۆ-دۆلار لە 22ی کانوونی یەکەمی 2026 لەسەر 1.069 داخرا، بە گۆڕانکاریی مانگانەی -2.28 و ساڵانەی -9.14 لەسەد؛ دۆلار-ین لەسەر 161.684 بوو. هەر ئەم نرخە بەهای هەر پیپێک بە دۆلار دیاری دەکەن و لە ئەنجامدا کاریگەرییان لەسەر بچووکترین مەترسیی مومکینی هەر مامەڵەیەک دەبێت."
+     ]
+    },
+    {
+     "h": "چەمک: قەبارەی پۆزیسیۆن پچڕپچڕە، مەترسیی ئامانج بەردەوامە",
+     "t": [
+      "هاوکێشەی کلاسیکی قەبارەی پۆزیسیۆن: قەبارە یەکسانە بە مەترسیی دۆلاریی ئامانج دابەش بە (دووریی سنووری زیان بە پیپ لێکدانی بەهای هەر پیپێک بۆ یەک یەکەی قەبارە). دەرەنجامی ئەم هاوکێشەیە ژمارەیەکی بەردەوامە، بەڵام برۆکەر تەنیا ئەندازەی دروستی بچووکترین یەکە وەردەگرێت.",
+      "لە فۆرێکسدا، لاتی ستاندارد 100000 یەکەی دراوی بنچینەییە، مینی‌لات 10000 و میکرۆلات 1000 یەکەیە؛ یەک پیپ یۆرۆ-دۆلار، واتە جووڵە لە ژمارەی چوارەمی پاش فاریزە (0.0001)، لەسەر لاتی ستاندارد 10 دۆلار، لەسەر مینی‌لات 1 دۆلار و لەسەر میکرۆلات 0.10 دۆلار بەهای هەیە. لە جووتە دراوەکانی ین، پیپ ژمارەی دووەمی پاش فاریزەیە و بەها دۆلارییەکەی بەستراوەتەوە بە نرخی ڕۆژ.",
+      "«لادان لە مەترسیی ئامانج» جیاوازیی ڕێژەیی مەترسیی ڕاستەقینە پاش خڕکردنەوە لەگەڵ مەترسیی ئامانجە. لە هەژماری گەورەدا ئەم لادانە کەمە، بەڵام کاتێک قەبارەی ئایدیاڵ تەنیا یەک یان دوو میکرۆلات بێت، خڕکردنەوە بۆ سەرەوە یان خوارەوە دەتوانێت مەترسییەکە چەند دەیەک لەسەد بگۆڕێت."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: بۆچی زیاد لە پێویست بەستن (شرط بستن) تێچووی هەیە",
+     "t": [
+      "کێلی (1956) نیشانی دا قومارچی بە بەستن لەسەر کۆی سەرمایە لە هەر نۆرەیەکدا، ئەگەر بێ کۆتایی بەردەوام بێت، بە ئەگەری یەک تووشی مایەپووچی دەبێت؛ گەشەی ئۆپتیماڵ بە بەستن لەسەر بەشێک لە سەرمایە بەدەست دێت.",
+      "مەک‌لین، تۆروپ و زیمبا (2010) کۆیان کردەوە کە پێشنیاری پێوەری کێلی دەکرێت زۆر گەورە و لە کورتخایەندا زۆر پڕمەترسی بێت؛ بەشی کێلی گەشە بە ئاسایش دەگۆڕێتەوە، هەرگیز شایەنی ئەوە نییە زیاتر لە کێلی ببەستیت، و هەرچەند لەوە تێپەڕیت مەترسی بەرز دەبێتەوە و گەشەی درێژخایەن کەم دەبێتەوە. هەروەها چونکە ئەژمارکردنە لۆگاریتمییەکان زۆر هەستیارن بە هەڵەی خەمڵاندنی ناوەند، وریایی دەخوازێت قەبارەی بەستنەکە بچووکتر بێت. خڕکردنەوەی ڕێکخراوانە بۆ سەرەوە لە هەژماری بچووکدا ڕێک هەمان «تێپەڕین»ە.",
+      "بوستی، ڕیۆ و بۆید (2016) پێوەری کێلییان لەگەڵ مەرجی ئەگەری دابەزینی سەرمایە تێکەڵ کرد و نیشانیان دا بە دانانی سنوورێک لەسەر ئەم ئەگەرە، کێشەکە دەبێتە ئۆپتیمایزکردنی چەماوەیی (convex). هایمەر و سیمشەک (2019)یش لە بازاڕی فۆرێکسی تاکەکەسیی ئەمریکادا نیشانیان دا سەقفی لێڤەرێجی ڕێساکانی 2010 قەبارەی مامەڵەکانی 23 لەسەد کەم کردەوە و زیانی مامەڵەکارانی پڕلێڤەرێجی 40 لەسەد کەم کردەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: یاسای خڕکردنەوە لەگەڵ بوودجەی لادان",
+     "t": [
+      "سەرەتا قەبارەی ئایدیاڵ بە وردی ئەژمار بکە، پاشان هەردوو بژاردەی خڕکردنەوە بۆ خوارەوە و سەرەوە لەگەڵ مەترسیی ڕاستەقینەیان بنووسە.",
+      "بوودجەیەکی لادان لەپێشەوە دیاری بکە؛ بۆ نموونە ئەوەی مەترسیی ڕاستەقینە هەرگیز لە مەترسیی ئامانج زیاتر نەبێت. ئەگەر کەمترین قەبارەی مومکینیش ئەم سەقفە بشکێنێت، مامەڵەکە ڕەت بکەرەوە یان سنووری زیان بە لۆژیکی شیکاری، نەک بۆ جێکردنەوەی قەبارە، دیزاین بکەرەوە.",
+      "تێچووی سپرێد زیاد بکە بۆ مەترسییەکە؛ لە هەژماری بچووکدا پشکی ئەو لە مەترسیی کۆدا هەستپێکراوە و لە کاتەکانی کەم-نەقدینەییدا زیاتر دەبێت.",
+      "زۆرترین دووریی سنووری زیان کە گونجاو بێت لەگەڵ یەک میکرۆلات بۆ هەر جووتە دراوێک لەپێشەوە ئەژمار بکە و تۆماری بکە.",
+      "«قازانجی گەورە لە قەبارەی گەورەوە نایەت؛ لە دووبارەبوونەوەی درێژی قەبارەیەکی گونجاوەوە دێت.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: هەژمارێکی 500 دۆلاری و هەژمارێکی 200 دۆلاری",
+     "t": [
+      "هەنگاوی 1، مەترسیی ئامانج: لە هەژماری گریمانەیی 500 دۆلاری بە مەترسیی ئامانجی 1 لەسەد، مەترسیی دۆلاریی هەر مامەڵەیەک 5 دۆلارە. بە سنووری زیانی گریمانەیی 25 پیپ لەسەر یۆرۆ-دۆلار، مەترسیی هەر میکرۆلاتێک 2.5 دۆلار و قەبارەی ئایدیاڵ بە وردی 2 میکرۆلات، واتە 0.02 لاتی ستانداردە؛ لادان سفر.",
+      "هەنگاوی 2، سنووری زیانی گریمانەیی 35 پیپ: مەترسیی هەر میکرۆلاتێک 3.5 دۆلار و قەبارەی ئایدیاڵ 1.43 میکرۆلاتە. خڕکردنەوە بۆ خوارەوە (1 میکرۆلات) مەترسییەکە بە 3.5 دۆلار یان 0.7 لەسەدی هەژمارەکە ئەژمار دەکات، واتە 30- لەسەد لادان؛ خڕکردنەوە بۆ سەرەوە (2 میکرۆلات) 7 دۆلار یان 1.4 لەسەد، واتە 40+ لەسەد لادان لە مەترسیی ئامانج.",
+      "هەنگاوی 3، هەژماری گریمانەیی 200 دۆلاری: مەترسیی ئامانج 2 دۆلار و قەبارەی ئایدیاڵ 0.57 میکرۆلاتە، بەڵام کەمتر لە 1 میکرۆلات مومکین نییە. مەترسیی ڕاستەقینە 3.5 دۆلار یان 1.75 لەسەدی هەژمارەکەیە: 75 لەسەد زیاتر لە ئامانج. زۆرترین سنووری زیان کە بە 1 میکرۆلات لە بوودجەی 2 دۆلاریدا جێ دەبێتەوە 20 پیپە.",
+      "هەنگاوی 4، سپرێد: ناوەندی سپرێدی یۆرۆ-دۆلار لە خشتەی IG یەکسانە بە 1.04 پیپ؛ لەسەر یەک میکرۆلات 0.104 دۆلار، واتە 2.97 لەسەدی مەترسیی 3.5 دۆلاری.",
+      "هەنگاوی 5، دۆلار-ین: یەک پیپ (0.01 ین) لەسەر 1000 دۆلار یەکسانە بە 10 ین کە بە نرخی 161.684 دەبێتە نزیکەی 0.0618 دۆلار. بە هەمان سنووری زیانی 35 پیپ، مەترسیی هەر میکرۆلاتێک 2.16 دۆلارە و لە هەژماری 200 دۆلاریدا مەترسیی ڕاستەقینە 1.08 لەسەد، واتە تەنیا 8 لەسەد بەرزتر لە ئامانج. هەڵبژاردنی جووتە دراو، نەک تەنیا سنووری زیان، هەڵەی خڕکردنەوە دیاری دەکات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "باوترین هەڵە خڕکردنەوەی خۆکار بۆ سەرەوەیە: لە نموونەکەماندا مەترسیی ڕاستەقینە 40 یان تەنانەت 75 لەسەد لە ئامانج زیاتر بوو. ئەگەر ئەم کارە لە هەموو مامەڵەکاندا دووبارە ببێتەوە، قەبارەی کاریگەر بە شێوەیەکی ڕێکخراوانە لە بەرنامەکە تێپەڕ دەکات؛ هەمان ئەو ناوچەیەی کە توێژینەوەکانی پێوەری کێلی کەمبوونەوەی گەشە و بەرزبوونەوەی مەترسیی تێدا نیشان دەدەن.",
+      "گۆڕینی سنووری زیان بۆ جێکردنەوەی قەبارە، لۆژیکی شیکاریی مامەڵەکە دەکاتە قوربانیی بیرکاریی قەبارە. هەروەها بەهای پیپی جووتە دراوە نادۆلارییەکان بە نرخی ڕۆژ دەگۆڕێت و سپرێد لە کاتەکانی کەم-نەقدینەییدا، وەک پشووەکانی کۆتایی ساڵ، فراوانتر دەبێت.",
+      "ژمارەکانی نموونەکە بە هەژمار و سنووری زیانی گریمانەیی دروست کراون و خشتەی سپرێدی سەرچاوە پەیوەستە بە ماوەی ڕابردوو؛ سپرێد و کەمترین قەبارەی هەر برۆکەرێک بە جیا بپشکنە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئایا قەبارەی ئایدیاڵ پێش خڕکردنەوە بە وردی ئەژمار کراوە؟",
+    "ئایا مەترسیی ڕاستەقینەی هەردوو بژاردەی خڕکردنەوە نووسراوە؟",
+    "ئایا سەقفی لادان لە مەترسیی ئامانج لەپێشەوە دیاری کراوە؟",
+    "ئایا بەهای پیپ بە نرخی ڕۆژی جووتە دراوەکە نوێ کراوەتەوە؟",
+    "ئایا تێچووی سپرێد بۆ مەترسیی مامەڵەکە زیاد کراوە؟",
+    "ئایا زۆرترین سنووری زیانی گونجاو لەگەڵ یەک میکرۆلات بۆ هەر جووتە دراوێک دیارە؟"
+   ],
+   "mistakes": [
+    "خڕکردنەوەی خۆکاری قەبارە بۆ سەرەوە لە هەر مامەڵەیەکدا.",
+    "تەنگکردنی سنووری زیان تەنیا بۆ جێکردنەوەی کەمترین قەبارە.",
+    "گریمانەی بەهای پیپی جێگیر بۆ جووتە دراوەکانی ین.",
+    "پشتگوێخستنی سپرێد لە کاتەکانی کەم-نەقدینەییی پشووەکاندا."
+   ],
+   "terms": [
+    [
+     "Micro Lot",
+     "مامەڵەی 1000 یەکەی دراوی بنچینەیی، بەرامبەر بە یەک لەسەد لاتی ستاندارد."
+    ],
+    [
+     "Pip Value",
+     "بەهای دراویی جووڵەی یەک پیپ بۆ قەبارەیەکی دیاریکراو؛ لە جووتە دراوە نادۆلارییەکاندا بە نرخی ڕۆژ دەگۆڕێت."
+    ],
+    [
+     "Fractional Kelly",
+     "بەستن لەسەر بەشێک لە قەبارەی پێشنیارکراوی پێوەری کێلی بۆ گۆڕینەوەی بەشێک لە گەشە بە ئاسایشی زیاتر."
+    ],
+    [
+     "Target Risk Deviation",
+     "جیاوازیی ڕێژەیی مەترسیی ڕاستەقینە پاش خڕکردنەوەی قەبارە لەگەڵ مەترسیی ئامانج."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1641,5 +1819,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:32+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:37+00:00"
+  }
  }
 }

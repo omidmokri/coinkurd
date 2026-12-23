@@ -431,6 +431,186 @@
      "افزایش معنادار هم‌حرکتی بازارها در بحران، فراتر از وابستگی متقابل عادی."
     ]
    ]
+  },
+  "en": {
+   "title": "Risk Management Strategies in Conditions of Increasing Asset Correlation",
+   "dek": "A theoretical and practical guide to portfolio risk management when asset correlation rises: from measuring conditional correlation and the diversification ratio to volatility targeting and stress testing with this week's market data.",
+   "sections": [
+    {
+     "h": "Context: The week everything fell together",
+     "t": [
+      "On December 10, 2026, the VIX fear index jumped 26.5% to close at approximately 26; a figure in the 93.8th percentile of the past year and well above the 12-month average of about 18.5. On the same day, spot gold fell 3.9% and silver 8.0%; meaning 'safe haven' assets were sold off alongside tech stocks.",
+      "Leverage pressure exacerbated this co-movement: US margin debt fell by $87.6 billion in November and the Philadelphia Semiconductor Index dropped 17.1%. Forced selling means selling any liquid asset, regardless of its fundamentals. In contrast, Treasury bonds maintained their role as a hedge that same week: the 10-year yield fell 13 bp to reach 4.88%.",
+      "Currently, the VIX is at 17.0 in the site data, with a one-month change of -52.63%; the S&P 500 has risen 5.22% in one week, but Bitcoin has changed by -21.6% and gold by 2.61% over one month. Correlations have diverged again during the quiet period, and this is the best time to design a risk plan for the next period of high correlation."
+     ]
+    },
+    {
+     "h": "Concept: Diversification is a function of correlation, and correlation is not constant",
+     "t": [
+      "The volatility of a two-asset portfolio is composed of three components: the volatility share of each asset and the covariance term, which grows or shrinks with the correlation coefficient (ρ). When ρ approaches one, the diversification benefit disappears and portfolio volatility approaches the weighted average of the volatilities.",
+      "The Diversification Ratio is the weighted average of asset volatilities divided by portfolio volatility; the closer it is to one, the lower the diversification. This ratio is a simple indicator for daily monitoring of 'diversification erosion'.",
+      "“When everyone listens to the same smart model, that model's intelligence becomes a collective risk.” — Omid Dabbaghchi Mokri; crowding into a narrative or a strategy creates hidden correlation that is only seen on the day of forced selling."
+     ]
+    },
+    {
+     "h": "Research evidence: Correlation rises in a bear market",
+     "t": [
+      "Longin and Solnik showed with extreme value theory that the correlation of international stock markets depends on the market trend, not on volatility per se: it increases in bear markets, but not in bull markets. Forbes and Rigobon warned that heteroscedasticity biases correlation-based contagion tests, and after adjustment, a large part of 'contagion' turns into permanent interdependence.",
+      "Engle proposed a simple way to estimate time-varying correlation with the Dynamic Conditional Correlation (DCC) model. Ballé, Bekaert, and Engelbrecht showed that macro fundamentals have a small share in explaining stock and bond correlation; and T. Rowe Price reminds us in its 2027 outlook that the correlation between stocks and bonds has risen noticeably in recent years and depends on the dominance of growth or inflation expectations.",
+      "On the other hand, DeMiguel, Garlappi, and Uppal showed that across 14 models and seven datasets, no model consistently outperformed the equal-weighted portfolio; meaning accurate estimation of the correlation matrix is difficult and simple, robust rules have value. Bitwise research also shows that Bitcoin moved in the same direction as the Nasdaq fund on every one of the three days it moved more than 5%."
+     ]
+    },
+    {
+     "h": "Analytical framework: Five tools for the high-correlation period",
+     "t": [
+      "Monitoring conditional correlation: Instead of long-term historical correlation, follow conditional correlation (e.g., DCC or a short window) and define a warning threshold.",
+      "Stress testing with crisis correlation: Calculate portfolio volatility not just with current correlation, but also with bear-market correlation, as evidence shows it rises during those times.",
+      "Volatility Targeting: When the estimated portfolio volatility exceeds the target, reduce the total risk size, not just one asset.",
+      "Monitoring market leverage: A drop in margin debt and forced selling are signs of rising short-term correlation.",
+      "Simple and robust rule: Alongside optimization, keep a simple portfolio like an equal-weighted one as a benchmark."
+     ]
+    },
+    {
+     "h": "Example using today's data: A 50/50 portfolio of S&P 500 and Bitcoin",
+     "t": [
+      "Step 1, Assumptions: Weight of each asset is 0.5 (hypothetical), S&P 500 volatility is today's VIX figure of 17.0, and Bitcoin volatility is 50 (hypothetical). Two scenarios: quiet correlation of 0.2 and crisis correlation of 0.8 (both hypothetical). Portfolio variance in the quiet scenario is 782.25 and its volatility is about 27.97% (square root of variance).",
+      "Step 2, Crisis scenario: With ρ equal to 0.8, variance becomes 1037.25 and volatility is about 32.21%; meaning portfolio risk has increased by 15.16% without any change in weights.",
+      "Step 3, Diversification ratio: The weighted average of volatilities is 33.5; the ratio in the quiet scenario is 1.198 and in the crisis is 1.040, meaning most of the diversification benefit is lost.",
+      "Step 4, Volatility targeting: To stay at 27.97% volatility in the crisis scenario, the exposure coefficient must be 0.8684; in a hypothetical $10,000 portfolio, this means about $8684 in risky assets and $1316 in cash.",
+      "Step 5, Stress test with December 10th VIX: If stock volatility returns to 26 and ρ is 0.8, variance becomes 1314 and volatility is about 36.25%; the exposure coefficient for the same target reaches 0.7716."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The VIX is the short-term implied volatility of the S&P 500, not realized volatility; using it as an input is a simplification and may be accompanied by lag or spikes on crisis days.",
+      "Correlation estimated from a high-volatility period is biased; as Forbes and Rigobon showed, a rise in the number is not necessarily a structural change. For decision-making, keep both quiet and crisis correlations.",
+      "Reducing exposure at the peak of pressure has transaction costs and slippage; the volatility targeting rule must be defined in advance with a specific threshold, not in the moment of excitement.",
+      "This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Do you update the conditional correlation of the portfolio's main assets weekly?",
+    "Have you tested portfolio volatility with crisis correlation as well?",
+    "Do you monitor the diversification ratio?",
+    "Is the volatility targeting threshold written in advance?",
+    "Do you follow signs of forced selling such as a drop in margin debt?"
+   ],
+   "mistakes": [
+    "Relying on long-term average correlation during a bear market.",
+    "Assuming any asset that had low correlation in a quiet period is a safe haven.",
+    "Adding more assets from the same risk family and calling it diversification.",
+    "Precise optimization with a matrix that has a large estimation error."
+   ],
+   "terms": [
+    [
+     "Dynamic Conditional Correlation (DCC)",
+     "A model for estimating time-varying correlation between assets."
+    ],
+    [
+     "Diversification Ratio",
+     "The weighted average of asset volatilities divided by portfolio volatility; an indicator of the amount of diversification benefit."
+    ],
+    [
+     "Volatility Targeting",
+     "Adjusting the exposure size so that the estimated portfolio volatility remains at the target level."
+    ],
+    [
+     "Contagion",
+     "Significant increase in market co-movement during a crisis, beyond normal interdependence."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی بەڕێوەبردنی مەترسی لە بارودۆخی بەرزبوونەوەی هاوتەریبیی داراییەکان",
+   "dek": "ڕێبەرێکی تیۆری و کردەیی بۆ بەڕێوەبردنی مەترسیی سەبەتەی دارایی کاتێک هاوتەریبیی داراییەکان بەرز دەبێتەوە: لە پێوانی هاوتەریبیی مەرجدار و ڕێژەی فرەجۆرکردنەوە تا ئامانجگرتنی گۆڕانکاری و تاقیکردنەوەی پەستان بە داتای ئەم هەفتەیەی بازاڕەکان.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ئەو هەفتەیەی هەموویان پێکەوە دابەزین",
+     "t": [
+      "لە ١٠ی دیسەمبەری ٢٠٢٦، پێوەرەی ترس VIX بە بازێکی ٢٦.٥٪ نزیکەی ٢٦ داخرا؛ ژمارەیەک لە سەدەی ٩٣.٨ی ساڵی ڕابردوو و زۆر بەرزتر لە تێکڕای ١٢ مانگەی نزیکەی ١٨.٥. هەمان ڕۆژ زێڕی نەخت ٣.٩٪ و زیو ٨.٠٪ دابەزی؛ واتە داراییەکانی «پەناگە»ش هاوشانی پشکەکانی تەکنەلۆژیا فرۆشران.",
+      "پەستانی قەرز (Leverage) ئەم هاوئاراستەیەی توندتر کرد: قەرزی مارجین لە ئەمریکا لە مانگی نۆڤەمبەر ٨٧.٦ ملیار دۆلار کەمی کرد و پێوەرەی نیمچەگەیەنەرەکانی فیلادێلفیا ١٧.١٪ دابەزی. فرۆشتنی ناچاری واتە فرۆشتنی هەر داراییەکی خاوەن نەختینە، بەبێ ڕەچاوکردنی بنەماکانی. لە بەرامبەردا، قەواڵە خەزێنەییەکان لە هەمان هەفتەدا ڕۆڵی دڵنیاییان پاراست: قازانجی ١٠ ساڵە ١٣ خاڵی بنەڕەتی دابەزی و گەیشتە ٤.٨٨٪.",
+      "ئێستا VIX لە داتای سایتەکە ١٧.٠یە و گۆڕانکاریی مانگانەکەی -٥٢.٦٣٪یە؛ پێوەرەی S&P 500 لە یەک هەفتەدا ٥.٢٢٪ بەرز بووەتەوە بەڵام بیتکۆین لە یەک مانگدا -٢١.٦٪ و زێڕ ٢.٦١٪ گۆڕانکارییان بەسەردا هاتووە. هاوتەریبییەکان لە ماوەی ئارامیدا دیسان لێک جیا بوونەتەوە و ئەمە باشترین کاتە بۆ داڕشتنی پلانی مەترسیی قۆناغی داهاتووی هاوتەریبیی بەرز."
+     ]
+    },
+    {
+     "h": "چەمک: فرەجۆرکردنەوە (Diversification) تابعێکی هاوتەریبییە و هاوتەریبی جێگیر نییە",
+     "t": [
+      "گۆڕانکاریی سەبەتەی دوو دارایی لە سێ بەش پێکهاتووە: پشکی گۆڕانکاریی هەر داراییەک و کۆپلەی کۆڤاریانس کە بە هاوکۆلکەی هاوتەریبی (ρ) گەورە یان بچووک دەبێت. کاتێک ρ بەرەو یەک دەچێت، قازانجی فرەجۆرکردنەوە ون دەبێت و گۆڕانکاریی سەبەتەکە نزیک دەبێتەوە لە تێکڕای کێشراوی گۆڕانکارییەکان.",
+      "ڕێژەی فرەجۆرکردنەوە (Diversification Ratio) واتە تێکڕای کێشراوی گۆڕانکاریی داراییەکان دابەش بە گۆڕانکاریی سەبەتەکە؛ هەرچەندە لە یەک نزیکتر بێت، فرەجۆرکردنەوە کەمترە. ئەم ڕێژەیە پێوەرێکی سادەی چاودێریی ڕۆژانەی «داخورانی فرەجۆرکردنەوە»یە.",
+      "«کاتێک هەمووان گوێ لە یەک مۆدێلی زیرەک بگرن، زیرەکیی ئەو مۆدێلە دەبێتە ڕیسکێکی بەکۆمەڵ.» — ئومێد دەباغچی مکری؛ قەرەباڵغی لە گێڕانەوەیەک یان ستراتیژییەکدا، هاوتەریبییەکی شاراوە دروست دەکات کە تەنیا لە ڕۆژی فرۆشتنی ناچاریدا دەبینرێت."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: هاوتەریبی لە بازاڕی دابەزیندا بەرز دەبێتەوە",
+     "t": [
+      "لۆنژێن و سۆلینک بە تیۆریی بەها سنوورییەکان نیشانیان دا کە هاوتەریبیی بازاڕەکانی پشکی نێودەوڵەتی بە ڕەوتی بازاڕەوە بەندە، نەک بە گۆڕانکاری بە خۆی: لە بازاڕە دابەزینەکاندا بەرز دەبێتەوە، بەڵام لە بازاڕە بەرزبوونەوەکاندا نەخێر. فۆربس و ڕیگۆبۆن هۆشدارییان دا کە نایەکسانیی ڤاریانس، تاقیکردنەوەکانی گواستنەوەی مەترسی (Contagion) کە پشت بە هاوکۆلکەی هاوتەریبی دەبەستن، تووشی لایەنگری دەکات و دوای ڕاستکردنەوە، بەشێکی گەورەی «گواستنەوە» دەبێتە وابەستەیی یەکترەی هەمیشەیی.",
+      "ئەنگڵ بە مۆدێلی هاوتەریبیی مەرجداری دینامیکی (DCC) ڕێگەیەکی سادەی بۆ خەمڵاندنی هاوتەریبیی گۆڕاو لە کاتدا پێشنیار کرد. باڵە، بەکارەت و ئینگلبێرشت نیشانیان دا بنەماکانی ماکرۆ پشکی کەمیان هەیە لە ڕوونکردنەوەی هاوتەریبیی پشک و قەواڵەکان؛ و تی. ڕۆ پرایس لە دیدگای ٢٠٢٧دا بیر دەخاتەوە کە هاوتەریبیی پشک و قەواڵەکان لە ساڵانی ڕابردوودا بە شێوەیەکی بەرچاو بەرز بووەتەوە و بە زاڵبوونی چاوەڕوانییەکانی گەشە یان هەڵاوسانەوە بەندە.",
+      "لە لایەکی دیکەوە، دێمیگڵ، گارلاپی و ئۆپاڵ نیشانیان دا لە ١٤ مۆدێل و حەوت کۆمەڵە داتادا، هیچ مۆدێلێک بە شێوەیەکی جێگیر لە سەبەتەی هاوکێش باشتر نەبوو؛ واتە خەمڵاندنی وردی ماتریسی هاوتەریبی ئەستەمە و بنەما سادە و خۆڕاگرەکان خاوەن بەهان. توێژینەوەی بیتوایزیش نیشانی دەدات بیتکۆین لە هەر سێ ڕۆژێکدا کە سندوقی نەزداک زیاتر لە ٥٪ جووڵاوە، هاوئاراستە لەگەڵیدا جووڵاوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێنج ئامراز بۆ قۆناغی هاوتەریبیی بەرز",
+     "t": [
+      "چاودێریی هاوتەریبیی مەرجدار: لە جیاتی هاوتەریبیی مێژوویی درێژخایەن، هاوتەریبیی مەرجدار (بۆ نموونە DCC یان پەنجەرەی کورت) بەدواداچوون بکەن و سنووری هۆشداری دیاری بکەن.",
+      "تاقیکردنەوەی پەستان بە هاوتەریبیی قەیران: گۆڕانکاریی سەبەتەکە جگە لە هاوتەریبیی ئێستا، بە هاوتەریبیی قۆناغی دابەزینیش حیساب بکەن، چونکە بەڵگەکان دەڵێن هەر ئەو کاتە بەرز دەبێتەوە.",
+      "ئامانجگرتنی گۆڕانکاری (Volatility Targeting): کاتێک گۆڕانکاریی خەمڵێنراوی سەبەتەکە لە ئامانجەکە بەرزتر بووەوە، قەبارەی گشتیی مەترسییەکە کەم بکەنەوە، نەک تەنیا یەک دارایی.",
+      "چاودێریی قەرزی بازاڕ: دابەزینی قەرزی مارجین و فرۆشتنی ناچاری نیشانەی بەرزبوونەوەی هاوتەریبیی کورتخایەنە.",
+      "بنەمای سادە و خۆڕاگر: لە تەنیشت باشترکردن (Optimization)، سەبەتەیەکی سادە وەک هاوکێش وەک پێوەر بهێڵنەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: سەبەتەی نیوە-نیوەی S&P 500 و بیتکۆین",
+     "t": [
+      "هەنگاوی ١، گریمانەکان: کێشی هەر داراییەک ٠.٥ (گریمانەیی)، گۆڕانکاریی S&P 500 یەکسان بە ژمارەی ئەمڕۆی VIX واتە ١٧.٠ و گۆڕانکاریی بیتکۆین ٥٠ (گریمانەیی). دوو سیناریۆ: هاوتەریبیی ئارام ٠.٢ و هاوتەریبیی قەیران ٠.٨ (هەردووکیان گریمانەیین). ڤاریانسی سەبەتەکە لە سیناریۆی ئارامدا ٧٨٢.٢٥ە و گۆڕانکارییەکەی نزیکەی ٢٧.٩٧٪یە (ڕەگی دووجای ڤاریانس).",
+      "هەنگاوی ٢، سیناریۆی قەیران: بە ρ یەکسان بە ٠.٨، ڤاریانس دەبێتە ١٠٣٧.٢٥ و گۆڕانکارییەکەی نزیکەی ٣٢.٢١٪ دەبێت؛ واتە مەترسیی سەبەتەکە بەبێ هیچ گۆڕانکارییەک لە کێشەکاندا ١٥.١٦٪ زیاتر بووە.",
+      "هەنگاوی ٣، ڕێژەی فرەجۆرکردنەوە: تێکڕای کێشراوی گۆڕانکارییەکان ٣٣.٥ە؛ ڕێژەکە لە سیناریۆی ئارامدا ١.١٩٨ و لە قەیراندا ١.٠٤٠یە، واتە زۆربەی قازانجی فرەجۆرکردنەوە لەناو دەچێت.",
+      "هەنگاوی ٤، ئامانجگرتنی گۆڕانکاری: بۆ مانەوە لەسەر گۆڕانکاریی ٢٧.٩٧٪ لە سیناریۆی قەیراندا، هاوکۆلکەی ڕووبەڕووبوونەوە دەبێت ٠.٨٦٨٤ بێت؛ لە سەبەتەیەکی گریمانەیی ١٠,٠٠٠ دۆلاریدا واتە نزیکەی ٨٦٨٤ دۆلار لە داراییە مەترسیدارەکان و ١٣١٦ دۆلار نەختینە.",
+      "هەنگاوی ٥، تاقیکردنەوەی پەستان بە VIXی دەی دیسەمبەر: ئەگەر گۆڕانکاریی پشکەکان بگەڕێتەوە بۆ ٢٦ و ρ یەکسان بە ٠.٨ بێت، ڤاریانس دەبێتە ١٣١٤ و گۆڕانکارییەکەی نزیکەی ٣٦.٢٥٪ دەبێت؛ هاوکۆلکەی ڕووبەڕووبوونەوە بۆ هەمان ئامانج دەگاتە ٠.٧٧١٦."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "VIX گۆڕانکاریی گریمانەیی کورتخایەنی S&P 500ە، نەک گۆڕانکاریی بەدیهاتوو؛ بەکارهێنانی وەک داتای سەرەتایی ئاسانکارییە و لە ڕۆژانی قەیراندا لەوانەیە تووشی دواکەوتن یان بازدان بێت.",
+      "هاوتەریبیی خەمڵێنراو لە قۆناغی پڕ گۆڕانکاریدا لایەنگری تێدایە؛ وەک چۆن فۆربس و ڕیگۆبۆن نیشانیان دا، بەرزبوونەوەی ژمارەکە بە مەرج ناگەیەنێت گۆڕانکاریی پێکهاتەیی بێت. بۆ بڕیاردان، هاوتەریبیی ئارام و قەیران هەردووکیان بهێڵنەوە.",
+      "کەمکردنەوەی ڕووبەڕووبوونەوە لە لووتکەی پەستاندا تێچووی مامەڵە و خلیسکانی نرخی (Slippage) هەیە؛ بنەمای ئامانجگرتنی گۆڕانکاری دەبێت لە پێشەوە و بە سنووری دیاریکراو دابنرێت، نەک لە ساتەوەختی هەڵچووندا.",
+      "ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "هاوتەریبیی مەرجداری داراییە سەرەکییەکانی سەبەتەکە بە هەفتانە نوێ دەکەیتەوە؟",
+    "گۆڕانکاریی سەبەتەکەت بە هاوتەریبیی قەیرانیش تاقی کردووەتەوە؟",
+    "ڕێژەی فرەجۆرکردنەوە چاودێری دەکەیت؟",
+    "سنووری ئامانجگرتنی گۆڕانکاری لە پێشەوە نووسراوە؟",
+    "نیشانەکانی فرۆشتنی ناچاری وەک دابەزینی قەرزی مارجین بەدواداچوون دەکەیت؟"
+   ],
+   "mistakes": [
+    "پشت بەستن بە هاوتەریبیی تێکڕای درێژخایەن لە قۆناغی دابەزیندا.",
+    "پەناگە زانینی هەر داراییەک کە لە قۆناغی ئارامدا هاوتەریبیی نزمی هەبووە.",
+    "زیادکردنی دارایی زیاتر لە خێزانێکی مەترسی و ناونانی بە فرەجۆرکردنەوە.",
+    "باشترکردنی ورد بە ماتریسێک کە هەڵەی خەمڵاندنی گەورەی هەیە."
+   ],
+   "terms": [
+    [
+     "Dynamic Conditional Correlation (DCC)",
+     "مۆدێلێک بۆ خەمڵاندنی هاوتەریبیی گۆڕاو لە کاتدا لە نێوان داراییەکاندا."
+    ],
+    [
+     "Diversification Ratio",
+     "تێکڕای کێشراوی گۆڕانکاریی داراییەکان دابەش بە گۆڕانکاریی سەبەتەکە؛ پێوەرێکی ئاستی قازانجی فرەجۆرکردنەوە."
+    ],
+    [
+     "Volatility Targeting",
+     "ڕێکخستنی قەبارەی ڕووبەڕووبوونەوە تا گۆڕانکاریی خەمڵێنراوی سەبەتەکە لەسەر ئاستی ئامانجەکە بمێنێتەوە."
+    ],
+    [
+     "Contagion",
+     "بەرزبوونەوەی ماناداری هاوئاراستەیی بازاڕەکان لە قەیراندا، زیاتر لە وابەستەیی یەکترەی ئاسایی."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2207,5 +2387,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:06:56+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:07:01+00:00"
+  }
  }
 }

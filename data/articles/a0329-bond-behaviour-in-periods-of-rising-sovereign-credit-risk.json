@@ -356,6 +356,166 @@
      "روزی که خزانه‌داری بدون افزایش سقف بدهی، توان تأمین مالی تعهدات خود را از دست می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Analyzing Bond Behavior During Periods of Rising Sovereign Credit Risk",
+   "dek": "Understand the channels through which bonds react when sovereign credit risk rises; from term premiums and credit default swaps to the paradox of \"flight to quality\" into the very bonds whose risk has increased, with step-by-step calculations based on U.S. debt data and emerging markets in December 2026.",
+   "sections": [
+    {
+     "h": "Context: High Deficits, Approaching Debt Ceiling, and Widening Spreads",
+     "t": [
+      "The U.S. budget deficit reached $588 billion in the first two months of fiscal year 2027, and federal debt interest costs grew by $32 billion, or 17 percent, to $216 billion. According to Reuters, the debt ceiling is expected to become binding in February, and the year-end repo rate is priced at approximately 4.34 percent, which is 9 basis points above the Federal Reserve's target range.",
+      "The 10-year Treasury yield was recorded at 5.02 percent on December 21, and the San Francisco Fed estimates the 10-year term premium at 1.32 percentage points. In emerging markets, the EMBI GD index spread widened by about 12 basis points to 219 basis points, and Colombia's sovereign risk premium rose from 787 basis points to over 1,000; in Europe, the spread between Italian BTPs and German Bunds was 102 basis points on December 16."
+     ]
+    },
+    {
+     "h": "Concept: The Two Faces of Sovereign Credit Risk",
+     "t": [
+      "Sovereign credit risk is the probability that a government will not meet its debt obligations in full or on time. For countries that issue debt in foreign currencies, this risk is directly reflected in bond spreads and Credit Default Swap (CDS) prices. For a reserve currency issuer like the U.S., the risk appears more in the form of \"technical delays\" in payments, rising term premiums, and pressure on short-term securities maturing near the X-date.",
+      "The key point is the flight-to-quality paradox: even when the risk of the primary issuer rises, capital may return to those same bonds during periods of stress because they represent the deepest collateral market. At the same time, Omid Dabbaghchi Mokri reminds us: “When government debt grows so large that the central bank can't raise rates without fearing the interest bill, monetary policy stays independent in appearance only.” The 17 percent growth in interest costs explains why this question is important today."
+     ]
+    },
+    {
+     "h": "Research Evidence: Global Factors, Debt Ceiling Deadlocks, and Self-Fulfilling Crises",
+     "t": [
+      "Longstaff, Pan, Pedersen, and Singleton, using extensive sovereign CDS data, showed that most sovereign credit risk depends on global factors: a principal component explains 64 percent of the variance in spreads, and on average, about one-third of the spread is a risk premium rather than default risk. Thus, the simultaneous widening of emerging market spreads reflects global risk appetite more than the situation of individual countries.",
+      "Federal Reserve research on the 2011 and 2013 debt ceiling deadlocks showed that the yields of all Treasury securities rose by 4 to 8 basis points in both periods, and the excess yield of securities whose principal payments were subject to delay was significantly higher in 2013. However, in August 2011, following the downgrade of the U.S. to AA+, the 10-year yield fell from 2.56 to 2.34 percent and gold jumped 3.7 percent; meaning flight-to-quality overcame credit risk.",
+      "De Grauwe and Ji showed that a significant portion of the jump in spreads for Eurozone periphery countries in 2010-2011 was decoupled from debt-to-GDP ratios and was linked to self-fulfilling negative market sentiment. Cantor and Packer also found that credit ratings have an independent effect on yields, beyond public information, especially for sub-investment grade bonds."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Decomposing Channels Before Interpreting Yield Movements",
+     "t": [
+      "Long-term yield decomposition: Divide the 10-year yield into the average expected rate and the term premium. An increase in government fiscal risk is usually seen first in the term premium, not in rate expectations.",
+      "Monitoring the Treasury curve: Near the X-date, securities maturing within the danger window exhibit excess yields; this indicator reacts earlier than the 10-year yield.",
+      "Converting CDS to probability: Estimate the risk-neutral probability of default by dividing the CDS spread by (1 minus the recovery rate), keeping in mind that a portion of this figure is a risk premium.",
+      "Isolating the global factor: Before attributing a country's spread widening to domestic factors, assess the movement of the Dollar Index and emerging market index spreads; the 2.18 percent monthly growth in the Dollar Index is an example of this shared pressure."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: From Term Premium to Portfolio Loss",
+     "t": [
+      "Step 1, Term Premium Share: According to the San Francisco Fed, the 10-year yield is 5.06 percent, the average expected rate is 3.74, and the term premium is 1.32. The sum of the two components equals 5.06, and the term premium's share of the yield is 26.09 percent.",
+      "Step 2, Interest Pressure: The interest cost for the same period last year was $184 billion, and the precise growth is 17.39 percent. The November deficit also increased from $173 to $184 billion, or 6.36 percent.",
+      "Step 3, Converting CDS to Probability: During the 2023 deadlock, the U.S. 1-year CDS reached 166 basis points. With a hypothetical recovery rate of 40 percent, the 1-year risk-neutral default probability equals 2.77 percent; a figure that reflects risk premiums and technical considerations more than the actual probability of default.",
+      "Step 4, Portfolio Impact: Consider a hypothetical $10,000 bond portfolio with a hypothetical modified duration of 8. If yields rise by 8 basis points as in past deadlocks, the approximate price change is -0.64 percent and the loss is -$64; in the 4 basis point scenario, the loss is limited to -$32."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Do not assume that an increase in the credit risk of a reserve currency issuer always raises long-term yields; the August 2011 experience showed that flight-to-quality can reverse the direction. The primary effect often appears in short-term securities near the X-date, repo market liquidity, and assets like gold; gold futures were recorded at $3607.3 on December 22, and its one-year change is -17.78 percent, so gold is not solely influenced by sovereign risk today either.",
+      "Do not consider the default probability extracted from CDS as the actual probability; according to Longstaff et al., about one-third of the spread is a risk premium. Also, the duration approximation is less accurate for large yield shifts and ignores convexity. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have decomposed the long-term yield into the expected rate and the term premium.",
+    "I have reviewed the debt ceiling calendar and the potential X-date.",
+    "I have converted the CDS spread into a probability using a specified recovery rate.",
+    "I have separated the share of the global factor and the dollar from the domestic factor.",
+    "I have estimated the bond portfolio's sensitivity to yield shifts using duration."
+   ],
+   "mistakes": [
+    "Equating the behavior of reserve currency issuer bonds with emerging market bonds.",
+    "Interpreting the risk-neutral CDS probability as the actual probability of default.",
+    "Attributing every spread widening to a country's domestic factors.",
+    "Ignoring the pressure of the debt ceiling on short-term securities and the repo market."
+   ],
+   "terms": [
+    [
+     "Sovereign CDS",
+     "A contract insuring against government bond default, the spread of which is the market price for the issuer's credit risk."
+    ],
+    [
+     "Term Premium",
+     "The additional yield an investor demands for holding long-term bonds instead of repeatedly rolling over short-term bonds."
+    ],
+    [
+     "X-Date",
+     "The day on which the Treasury loses the ability to finance its obligations without an increase in the debt ceiling."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکاریی ڕەفتاری قەرزەکان لە ماوەکانی بەرزبوونەوەی مەترسیی قەرزی حکوومی",
+   "dek": "تێبگە لەوەی کاتێک مەترسیی قەرزی حکوومەتەکان بەرز دەبێتەوە، قەرزەکان لە چ کەناڵێکەوە کاردانەوەیان دەبێت؛ لە پریمیمی ماوە و سووپی نەدانی قەرزەوە تا پارادۆکسی «پەنابردن بۆ هەمان ئەو قەرزانەی مەترسییان بەرز بووەتەوە»، بە ئەژمارکردنی هەنگاو بە هەنگاو لەسەر داتاکانی قەرزی ئەمریکا و بازاڕە تازەپێگەیشتووەکان لە کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: کورتهێنانی بەرز، سەقفی قەرزی نزیک و فراوانبوونی سپڕدەکان",
+     "t": [
+      "کورتهێنانی بودجەی ئەمریکا لە دوو مانگی یەکەمی ساڵی دارایی 2027 گەیشتە 588 ملیار دۆلار و تێچووی سووی قەرزی فیدراڵی بە 32 ملیار دۆلار، واتە 17 لەسەد گەشە، گەیشتە 216 ملیار دۆلار. بەپێی ڕاپۆرتی ڕۆیتەرز، پێشبینی دەکرێت سەقفی قەرز لە شوباتدا ناچاری بێت و نرخی ڕیپۆی کۆتایی ساڵ بە نزیکەی 4.34 لەسەد، واتە 9 خاڵی بنەڕەتی بەرزتر لە مەودای ئامانجی فیدراڵ ڕیزێڤ، نرخاندنی بۆ کراوە.",
+      "سوودی قەرزی 10 ساڵە لە 21ی کانوونی یەکەم 5.02 لەسەد تۆمار کرا و فیدراڵ ڕیزێڤی سانفرانسیسکۆ پریمیمی ماوەی (Term Premium) 10 ساڵەی بە 1.32 خاڵی سەدی مەزەندە کردووە. لە بازاڕە تازەپێگەیشتووەکاندا، سپڕدی پێوەرەی EMBI GD نزیکەی 12 خاڵی بنەڕەتی فراوان بوو و گەیشتە 219 خاڵی بنەڕەتی و پریمیمی مەترسیی وڵاتی کۆڵۆمبیا لە 787 خاڵی بنەڕەتییەوە بۆ سەرووی 1,000 بەرز بووەوە؛ لە ئەورووپا سپڕدی BTPی ئیتاڵیا و بۆندی ئەڵمانیا لە 16ی کانوونی یەکەم 102 خاڵی بنەڕەتی بوو."
+     ]
+    },
+    {
+     "h": "چەمک: دوو ڕووی مەترسیی قەرزی حکوومی",
+     "t": [
+      "مەترسیی قەرزی حکوومی (Sovereign Credit Risk) ئەگەری ئەوەیە کە حکوومەت پابەندییەکانی قەرزەکەی بە تەواوی یان لە کاتی خۆیدا نەدات. بۆ ئەو وڵاتانەی بە دراوی کەسانی دیکە قەرزیان هەیە، ئەم مەترسییە ڕاستەوخۆ لە سپڕدی قەرزەکان و نرخی سووپی نەدانی قەرز (CDS) دەبینرێت. بۆ دەرکەری دراوی یەدەگ وەک ئەمریکا، مەترسی زیاتر بە شێوەی «دواکەوتنی تەکنیکی» لە پێدان، بەرزبوونەوەی پریمیمی ماوە و گوشار بۆ سەر قەرزە کورتخایەنەکانی نزیک بە ڕێکەوتی X دەردەکەوێت.",
+      "خاڵی سەرەکی، پارادۆکسی پەنابردنە: تەنانەت کاتێک مەترسیی دەرکەری سەرەکی بەرز دەبێتەوە، لەوانەیە سەرمایە لە کاتی تەنگژەدا بگەڕێتەوە بۆ هەمان قەرزەکان، چونکە قووڵترین بازاڕی بارمتەیە. لە هەمان کاتدا، ئومێد دەباغچی مکری بیر دەخاتەوە: «کاتێک قەرزی حکومەت ئەوەندە گەورە دەبێت کە بانکی ناوەندی نەتوانێت بێ ترس لە تێچووی سوودەکەی ڕێژە بەرز بکاتەوە، سیاسەتی پارەیی تەنها بە ڕواڵەت سەربەخۆ دەمێنێتەوە.» گەشەی 17 لەسەدیی تێچووی سوو دەردەخات بۆچی ئەم پرسیارە ئەمڕۆ گرنگە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: هۆکارە جیهانییەکان، بنبەستی سەقفی قەرز و قەیرانە خۆبەدیهێنەرەکان",
+     "t": [
+      "Longstaff، Pan، Pedersen و Singleton بە داتای بەرفراوانی CDSی حکوومی نیشانیان دا زۆربەی مەترسیی قەرزی حکوومەتەکان بەستراوەتەوە بە هۆکارە جیهانییەکانەوە: پێکهاتەیەکی سەرەکی 64 لەسەدی گۆڕانکاریی سپڕدەکان ڕوون دەکاتەوە و بە تێکڕا نزیکەی یەک لەسەر سێی سپڕد، پریمیمی مەترسییە نەک مەترسیی نەدانی قەرز. کەواتە فراوانبوونی هاوکاتی سپڕدە تازەپێگەیشتووەکان زیاتر لەوەی هەواڵی دۆخی تاک بە تاکی وڵاتان بدات، ئارەزووی جیهانی بۆ مەترسی نیشان دەدات.",
+      "توێژینەوەی فیدراڵ ڕیزێڤ لەسەر بنبەستەکانی سەقفی قەرزی 2011 و 2013 نیشانی دا سوودی هەموو قەرزەکانی خەزێنە لە هەردوو ماوەکەدا 4 بۆ 8 خاڵی بنەڕەتی بەرز بووەوە و سوودی زیادەی ئەو بەڵگەنامانەی پێدانی بنەماکەیان لە بەرامبەر دواکەوتندا بوو، لە 2013دا بە شێوەیەکی بەرچاو زیاتر بوو. لەگەڵ ئەوەشدا لە ئابی 2011 و دوای دابەزینی پلەی ئەمریکا بۆ AA+، سوودی 10 ساڵە لە 2.56 بۆ 2.34 لەسەد دابەزی و زێڕ 3.7 لەسەد بازیدا؛ واتە پەنابردن زاڵ بوو بەسەر مەترسیی قەرزدا.",
+      "De Grauwe و Ji نیشانیان دا بەشێکی گرنگی بازی سپڕدی وڵاتانی دەوروبەری ناوچەی یۆرۆ لە 2010 تا 2011 لە قەرز بۆ بەرهەمهێنان جیا بوو و بە هەستە نەرێنییە خۆبەدیهێنەرەکانی بازاڕەوە بەسترا بوو. Cantor و Packerیش بۆیان دەرکەوت پلەبەندییە قەرزییەکان، زیاتر لە زانیارییە گشتییەکان، کاریگەریی سەربەخۆیان لەسەر سوود بەتایبەت لە قەرزەکانی خوار پلەی وەبەرهێنان هەیە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاریی: جیاکردنەوەی کەناڵەکان پێش لێکدانەوەی جووڵەی سوود",
+     "t": [
+      "شیکردنەوەی سوودی درێژخایەن: سوودی 10 ساڵە دابەش بکە بۆ تێکڕای نرخی چاوەڕوانکراو و پریمیمی ماوە. بەرزبوونەوەی مەترسیی دارایی حکوومەت بەزۆری سەرەتا لە پریمیمی ماوەدا دەبینرێت، نەک لە چاوەڕوانییەکانی نرخ.",
+      "چاودێریکردنی چەماوەی بەڵگەنامەکانی خەزێنە: نزیک بە ڕێکەوتی X، ئەو بەڵگەنامانەی ماوەیان لە پەنجەرەی مەترسیدایە، سوودی زیادە پەیدا دەکەن؛ ئەم پێوەرە زووتر لە سوودی 10 ساڵە کاردانەوەی دەبێت.",
+      "گۆڕینی CDS بۆ ئەگەر: ئەگەری نەدانی قەرزی مەترسی-بێلایەن بە نزیکەیی بە دابەشکردنی سپڕدی CDS لەسەر (1 کەمکردنەوەی نرخی گەڕانەوە) مەزەندە بکە و لەبیرت بێت کە بەشێک لەم ژمارەیە پریمیمی مەترسییە.",
+      "جیاکردنەوەی هۆکاری جیهانی: پێش پاڵپێوەنانی فراوانبوونی سپڕدی وڵاتێک بۆ هۆکارە ناوخۆییەکان، جووڵەی پێوەرەی دۆلار و سپڕدی پێوەرە تازەپێگەیشتووەکان بپێوە؛ گەشەی مانگانەی 2.18 لەسەدیی پێوەرەی دۆلار نموونەیەکە لەم گوشارە هاوبەشە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لە پریمیمی ماوەوە تا زیانی سەبەتەی قەرزەکان",
+     "t": [
+      "هەنگاوی 1، پشکی پریمیمی ماوە: بەپێی فیدراڵ ڕیزێڤی سانفرانسیسکۆ، سوودی 10 ساڵە 5.06 لەسەد، تێکڕای نرخی چاوەڕوانکراو 3.74 و پریمیمی ماوە 1.32یە. کۆی دوو بەشەکە یەکسانە بە 5.06 و پشکی پریمیمی ماوە لە سوود 26.09 لەسەدە.",
+      "هەنگاوی 2، گوشاری سوو: تێچووی سووی ماوەی هاوشێوەی ساڵی پێشوو یەکسان بووە بە 184 ملیار دۆلار و گەشەی وردی 17.39 لەسەدە. کورتهێنانی مانگی تشرینی دووەمیش لە 173 بۆ 184 ملیار دۆلار، واتە 6.36 لەسەد، بەرز بووەتەوە.",
+      "هەنگاوی 3، گۆڕینی CDS بۆ ئەگەر: لە بنبەستی 2023دا، CDSی یەک ساڵەی ئەمریکا گەیشتە 166 خاڵی بنەڕەتی. بە نرخی گەڕانەوەی گریمانەیی 40 لەسەد، ئەگەری نەدانی قەرزی مەترسی-بێلایەنی یەک ساڵە یەکسان دەبێت بە 2.77 لەسەد؛ ژمارەیەک کە زیاتر پریمیمی مەترسی و ڕەچاوکردنە تەکنیکییەکان نیشان دەدات تا ئەگەری ڕاستەقینەی نەدانی قەرز.",
+      "هەنگاوی 4، کاریگەری لەسەر سەبەتە: سەبەتەی قەرزی گریمانەیی 10,000 دۆلاری بە ماوەی ڕێکخراوی گریمانەیی 8 لەبەرچاو بگرە. ئەگەر وەک بنبەستەکانی پێشوو سوود 8 خاڵی بنەڕەتی بەرز ببێتەوە، گۆڕانکاریی نزیکەیی نرخ 0.64- لەسەد و زیان 64- دۆلارە؛ لە سیناریۆی 4 خاڵی بنەڕەتی، زیان بۆ 32- دۆلار سنووردار دەبێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "وا مەزانە بەرزبوونەوەی مەترسیی قەرزی دەرکەری یەدەگ هەمیشە سوودی درێژخایەن بەرز دەکاتەوە؛ ئەزموونی ئابی 2011 نیشانی دا پەنابردن دەتوانێت ئاراستەکە پێچەوانە بکاتەوە. کاریگەریی سەرەکی زۆرجار لە بەڵگەنامە کورتخایەنەکانی نزیک بە ڕێکەوتی X، شلێتیی بازاڕی ڕیپۆ و داراییەکانی وەک زێڕ دەردەکەوێت؛ نرخی داهاتووی زێڕ لە 22ی کانوونی یەکەم 3607.3 دۆلار تۆمار کرا و گۆڕانکاریی یەک ساڵەی -17.78 لەسەدە، کەواتە زێڕیش ئەمڕۆ تەنیا لەژێر کاریگەریی مەترسیی حکوومیدا نییە.",
+      "ئەگەری نەدانی قەرزی دەرکەوتوو لە CDS بە ئەگەری ڕاستەقینە مەزانە؛ بەپێی Longstaff و هاوکارانی نزیکەی یەک لەسەر سێی سپڕد پریمیمی مەترسییە. هەروەها نزیککردنەوەی ماوە بۆ جووڵە گەورەکانی سوود وردیی کەمتری هەیە و چەماوەیی پشتگوێ دەخات. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "سوودی درێژخایەنم بۆ نرخی چاوەڕوانکراو و پریمیمی ماوە شیکردووەتەوە.",
+    "ڕۆژژمێری سەقفی قەرز و ڕێکەوتی ئەگەریی Xم لێکداوەتەوە.",
+    "سپڕدی CDSم بە نرخی گەڕانەوەی دیاریکراو بۆ ئەگەر گۆڕیوە.",
+    "پشکی هۆکاری جیهانی و دۆلارم لە هۆکاری ناوخۆیی جیا کردووەتەوە.",
+    "هەستیاریی سەبەتەی قەرزەکان بۆ جووڵەی سوودم بە ماوە مەزەندە کردووە."
+   ],
+   "mistakes": [
+    "بە یەکسان زانینی ڕەفتاری قەرزەکانی دەرکەری دراوی یەدەگ لەگەڵ قەرزەکانی بازاڕە تازەپێگەیشتووەکان.",
+    "لێکدانەوەی ئەگەری مەترسی-بێلایەنی CDS وەک ئەگەری ڕاستەقینەی نەدانی قەرز.",
+    "پاڵپێوەنانی هەر فراوانبوونێکی سپڕد بۆ هۆکارە ناوخۆییەکانی وڵات.",
+    "پشتگوێخستنی گوشاری سەقفی قەرز لەسەر بەڵگەنامە کورتخایەنەکان و بازاڕی ڕیپۆ."
+   ],
+   "terms": [
+    [
+     "Sovereign CDS",
+     "گرێبەستی بیمەی نەدانی قەرزی حکوومی کە سپڕدەکەی نرخی بازاڕە بۆ مەترسیی قەرزی دەرکەر."
+    ],
+    [
+     "Term Premium",
+     "سوودی زیادەی کە وەبەرهێنەر بۆ هێشتنەوەی قەرزە درێژخایەنەکان لە جیاتی نوێکردنەوەی بەردەوامی قەرزە کورتخایەنەکان داوای دەکات."
+    ],
+    [
+     "X-Date",
+     "ئەو ڕۆژەی خەزێنە بەبێ بەرزکردنەوەی سەقفی قەرز، توانای دابینکردنی دارایی پابەندییەکانی خۆی لەدەست دەدات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2116,5 +2276,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:46+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:51+00:00"
+  }
  }
 }

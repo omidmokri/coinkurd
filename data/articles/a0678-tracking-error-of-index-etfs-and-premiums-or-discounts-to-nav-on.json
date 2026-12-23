@@ -413,6 +413,170 @@
      "محدودیت‌های سرمایه و ریسک که مانع بسته شدن کامل شکاف قیمت و ارزش می‌شوند."
     ]
    ]
+  },
+  "en": {
+   "title": "Tracking error of index ETFs and premium or discount to NAV on volatile days",
+   "dek": "Learn why the price of an index ETF deviates from its Net Asset Value (NAV) on volatile days, how to calculate tracking error from the difference in daily returns, and how changes in the premium can decouple the fund's price return from the index return.",
+   "sections": [
+    {
+     "h": "Context: A volatile month and unprecedented inflows into ETFs",
+     "t": [
+      "The VIX index closed at approximately 26 on December 10, following a 26.5% jump, placing it in the 93.8th percentile of the past year; in the same week, the Dow Jones fell 1,767 points, marking its second-worst week of 2026. Currently, the VIX is at 17.0 with a weekly decline of -30.92%, and the S&P 500 closed at 7349.16 on December 21.",
+      "Meanwhile, according to InvestmentNews, approximately 2 trillion USD flowed into U.S. ETFs and exchange-traded products in 2026, which is nearly 40% more than in 2025, with equity funds attracting about 1.3 trillion USD of that total. As the share of index capital grows, tracking quality and the price-to-NAV spread become increasingly important for investors."
+     ]
+    },
+    {
+     "h": "Concept: Two distinct gaps, one in NAV and one in price",
+     "t": [
+      "Tracking error, by common definition, is the standard deviation of the difference between portfolio and index returns; an index fund is expected to replicate the index return exactly before fees and have minimal tracking error. The average of this difference is called the \"tracking difference,\" which better reflects fees and structural leakages.",
+      "The second gap is between the trading price and the NAV. If a fund's NAV is 100.00 USD and the market price is 100.80 USD, the premium is 0.8%, and a price of 99.20 USD represents a 0.8% discount. Tracking error based on NAV measures portfolio management quality; however, the investor's actual experience is based on price.",
+      "The mechanism of creation and redemption of units by Authorized Participants is intended to close this gap; however, Shleifer and Vishny remind us that true arbitrage requires capital and risk-taking, and in extreme conditions, when prices diverge from fundamental value, it may become ineffective."
+     ]
+    },
+    {
+     "h": "Research evidence: Size, persistence, and the role of liquidity",
+     "t": [
+      "Engle and Sarkar (2006) found the standard deviation of the premium for U.S. domestic ETFs to be 15 basis points on average, with a half-life of about 5.6 minutes; for 16 international ETFs, the average premium was 34.8 basis points, and the durations lasted approximately 3 hours and sometimes several days.",
+      "Patajisto (2017) showed that deviations usually lie within a band of about 200 basis points and are larger in funds holding international or less liquid securities; after controlling for stale pricing, the average band is still about 100 basis points. Rappoport and Tuzun reported an average mispricing of 8 basis points for equity ETFs and 31 basis points for bond ETFs.",
+      "Haddad, Moreira, and Muir (2021) examined the bond market crisis during COVID-19: bond ETFs traded below NAV, and the best explanation was the acute need for liquidity among specific bond investors such as mutual funds. Conversely, Ben-David, Franzoni, and Moussawi (2018) showed that stocks with higher ETF ownership have higher volatility; meaning the ETF arbitrage channel itself can transmit volatility to the underlying asset.",
+      "A more recent example: On January 30, 2026, the silver fund SLV traded for a time at a 19.33% discount to NAV, while the GLD discount was 2.84% at the same time."
+     ]
+    },
+    {
+     "h": "Analytical framework: Monitoring ETFs on a volatile day",
+     "t": [
+      "Compare the daily NAV return with the index return and construct the mean and standard deviation of the difference over a rolling window.",
+      "Record the closing premium or discount separately and compare it with the typical band for that category (domestic equity, international, bond).",
+      "Decompose the price return into two components: NAV return and change in premium; the latter can be larger than annual fees on days of fear.",
+      "If the underlying asset market is closed or illiquid, the NAV is stale and the apparent discount may be price discovery, not mispricing."
+     ]
+    },
+    {
+     "h": "Example using today's data: Tracking error and the discount effect",
+     "t": [
+      "Step 1, tracking difference and error: Assume the daily NAV return difference between an index ETF and the index over five days is 12, -8, 12, -8, and 2 basis points (hypothetical). The mean is 2 basis points; the deviations from the mean are 10, -10, and 0, the sum of squares is 400, and the sample variance is 100; the daily tracking error is 10 basis points.",
+      "Step 2, volatile day discount: Assume a bond ETF's NAV is 50.00 USD and the closing price is 49.40 USD (hypothetical); the discount is 1.2% or 120 basis points, which is 3.9 times the 31-basis-point average that Rappoport and Tuzun reported for bond ETFs and 8 times the 15-basis-point standard deviation of the premium for domestic equity ETFs.",
+      "Step 3, decoupling of price return from NAV: A fund with a hypothetical NAV of 100 and an initial premium of 0.1% has a price of 100.1. If on a day of fear the NAV drops to 97 (a 3% decline) and the premium turns into a 1.2% discount, the price becomes 95.836 and the price return is -4.26%; that is 1.26 percentage points more than the NAV decline, solely due to the change in premium.",
+      "Step 4, comparison with market volatility: The VIX has reached 17.0 from about 26 on December 10; a ratio of 1.53. In a high-fear week, that same 120-basis-point discount equals 1.2%, while the annual expense of many index ETFs is only a fraction of a percent; a single volatile day can affect an investor's return more than the annual fee."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "A market order during a moment of turmoil may be executed at a large discount; comparing the price with the Indicative NAV (iNAV) before execution is essential.",
+      "“Book value, market value and intrinsic value are three photographs of one face in three different lights; an analyst is someone who recognizes the face behind all three.” — Omid Dabbaghchi Mokri",
+      "A bond ETF discount during a crisis is not always \"cheap\"; the NAV may be based on stale prices, and the ETF may reflect a more realistic price. Making a decision based on the assumption of \"inevitable return to NAV\" ignores the risk of arbitrage constraints.",
+      "The numbers for return difference, NAV, and premium are hypothetical and only illustrate the calculation mechanism. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have the tracking error based on NAV and the tracking difference been calculated separately?",
+    "Has the premium or discount been compared with the typical band for that ETF category?",
+    "Has the price return been decomposed into NAV return and change in premium?",
+    "Have the trading hours of the underlying asset market and the potential staleness of the NAV been checked?"
+   ],
+   "mistakes": [
+    "Equating low tracking error with a seamless price experience on days of fear.",
+    "Interpreting every discount as an arbitrage opportunity without considering the necessary costs and capital.",
+    "Comparing the premium of a bond ETF with the benchmark of equity ETFs."
+   ],
+   "terms": [
+    [
+     "Tracking Error",
+     "The standard deviation of the difference between the fund's return and the reference index."
+    ],
+    [
+     "NAV Premium/Discount",
+     "The distance of the ETF market price from the Net Asset Value per unit, as a percentage of NAV."
+    ],
+    [
+     "Limits to Arbitrage",
+     "Capital and risk constraints that prevent the price-to-value gap from closing completely."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "لادانی لە شوێنپێهەڵگرتنی ETFی شاخصی و پرێمیۆم یان دیسکاونت بۆ NAV لە ڕۆژە پڕتەلاطمەکاندا",
+   "dek": "فێربن بۆچی نرخی ETFی شاخصی لە ڕۆژە پڕتەلاطمەکاندا لە بەهای پوختی دارایی (NAV) دوور دەکەوێتەوە، چۆن لادانی شوێنپێهەڵگرتن لە جیاوازیی گەڕانەوەی ڕۆژانە هەژمار بکەن و چۆن گۆڕانی پرێمیۆم دەتوانێت گەڕانەوەی نرخی سندوق لە گەڕانەوەی شاخص جیا بکاتەوە.",
+   "sections": [
+    {
+     "h": "بستێنی بابەت: مانگێکی پڕ لە نوسان و هاتنی بێوێنەی سەرمایە بۆ ناو ETFکان",
+     "t": [
+      "شاخصی VIX لە ١٠ی دیسەمبەر بە بازێکی ٢٦.٥ لەسەدی لە دەوروبەری ٢٦ داخرا و لە سەدەی ٩٣.٨ی ساڵی ڕابردوودا جێگیر بوو؛ لە هەمان هەفتەدا داو جۆنز ١,٧٦٧ یەکە دابەزی و دووەم خراپترین هەفتەی ساڵی ٢٠٢٦ی تۆمار کرد. ئێستا VIX بە دابەزینی هەفتانەی -٣٠.٩٢ لەسەد لەسەر ١٧.٠یە و S&P 500 لە ٢١ی دیسەمبەر لەسەر ٧٣٤٩.١٦ داخرا.",
+      "هاوکات، بەپێی InvestmentNews نزیکەی ٢ تریلیۆن دۆلار لە ساڵی ٢٠٢٦ چووەتە ناو ETFکان و بەرهەمە مامەڵەپێکراوەکانی ئەمریکا کە نزیکەی ٤٠ لەسەد زیاترە لە ساڵی ٢٠٢٥ و سندوقەکانی پشک نزیکەی ١.٣ تریلیۆن دۆلاریان ڕاکێشاوە. هەرچەند پشکی سەرمایەی شاخصی گەورەتر بێت، کوالێتیی شوێنپێهەڵگرتن و دووریی نرخ لە NAV بۆ وەبەرهێنەر گرنگتر دەبێت."
+     ]
+    },
+    {
+     "h": "چەمک: دوو کەلێنی جیاواز، یەکێک لە NAV و یەکێک لە نرخ",
+     "t": [
+      "لادانی شوێنپێهەڵگرتن (Tracking Error) بە پێناسەی باو، لادانی پێوانەیی جیاوازیی گەڕانەوەی پۆرتفۆلیۆ و شاخصە؛ چاوەڕوان دەکرێت سندوقی شاخصی پێش خەرجییەکان گەڕانەوەی شاخص بە وردی دووبارە بکاتەوە و کەمترین لادانی شوێنپێهەڵگرتنی هەبێت. تێکڕای هەمان جیاوازی بە «جیاوازیی شوێنپێهەڵگرتن» (Tracking Difference) ناودەبرێت کە زیاتر خەرجییەکان و دزەکردنە پێکهاتەییەکان نیشان دەدات.",
+      "کەلێنی دووەم لەنێوان نرخی مامەڵە و NAVدایە. ئەگەر NAVی سندوقێک ١٠٠.٠٠ دۆلار و نرخی بازاڕ ١٠٠.٨٠ دۆلار بێت، پرێمیۆم ٠.٨ لەسەد دەبێت و نرخی ٩٩.٢٠ دۆلار بە واتای دیسکاونتی ٠.٨ لەسەد دێت. لادانی شوێنپێهەڵگرتن لەسەر بنەمای NAV کوالێتیی بەڕێوەبردنی پۆرتفۆلیۆ دەپێوێت؛ بەڵام ئەزموونی ڕاستەقینەی وەبەرهێنەر لەسەر بنەمای نرخە.",
+      "سازوکاری دروستکردن و کڕینەوەی یەکەکان لەلایەن بەشداربووانی ڕێگەپێدراوەوە بڕیارە ئەم کەلێنە دابخات؛ بەڵام شلایفەر و ویشنی بیر دەخەنەوە کە ئاربیتاجی ڕاستەقینە سەرمایە و مەترسی دەوێت و لە دۆخی تونددا، کاتێک نرخەکان لە بەهای بنەڕەتی دوور دەکەونەوە، ڕەنگە بێکاریگەر بێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: قەبارە، بەردەوامی و ڕۆڵی شلێتی (نەقدینەیی)",
+     "t": [
+      "ئەنگڵ و سەرکار (٢٠٠٦) لادانی پێوانەیی پرێمیۆمی ETFە ناوخۆییەکانی ئەمریکایان بە تێکڕا ١٥ خاڵی بنەڕەتی و نیوەتەمەنی ئەویان نزیکەی ٥.٦ خولەک دۆزییەوە؛ لە ١٦ ETFی نێودەوڵەتیدا تێکڕای پرێمیۆم ٣٤.٨ خاڵی بنەڕەتی بوو و ماوەکان نزیکەی ٣ کاتژمێر و هەندێک جار چەند ڕۆژ دەخایاند.",
+      "پتاجیستۆ (٢٠١٧) نیشانی دا لادانەکان بەزۆری لە باندێکی نزیکەی ٢٠٠ خاڵی بنەڕەتیدان و لە سندوقەکانی خاوەن قەواڵەی نێودەوڵەتی یان کەم-شلێتی گەورەترن؛ دوای کۆنترۆڵکردنی نرخاندنی کۆن، باندی تێکڕا هێشتا نزیکەی ١٠٠ خاڵی بنەڕەتییە. ڕاپاپۆرت و توزون تێکڕای نرخاندنی هەڵەیان بۆ ETFی پشک ٨ و بۆ ETFی قەواڵە ٣١ خاڵی بنەڕەتی ڕاگەیاند.",
+      "حەداد، مۆرێرا و مویر (٢٠٢١) قەیرانی قەواڵەیان لە کۆڤید-١٩دا لێکۆڵینەوە کرد: ETFی قەواڵەکان لە خوار NAV مامەڵەیان پێوە کرا و باشترین ڕوونکردنەوە، پێویستیی توندی نەقدینەیی لای وەبەرهێنەرانی تایبەتی قەواڵە وەک سندوقە هاوبەشەکان بوو. لە بەرامبەردا، بێن-دەیڤید، فرانزۆنی و مووسەوی (٢٠١٨) نیشانیان دا پشکەکانی خاوەن پشکی زیاتری ETF نوسانی بەرزتریان هەیە؛ واتە کەناڵی ئاربیتاجی ETF خۆی دەتوانێت نوسان بگوازێتەوە بۆ دارایی بنەڕەتی.",
+      "نموونەی تازەتر: لە ٣٠ی ژانویەی ٢٠٢٦ سندوقی زیوی SLV بۆ ماوەیەک بە دیسکاونتی ١٩.٣٣ لەسەد بەرامبەر بە NAV مامەڵەی پێوە کرا، لە کاتێکدا دیسکاونتی GLD لە هەمان کاتدا ٢.٨٤ لەسەد بوو."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چاودێریی ETF لە ڕۆژی پڕتەلاطمدا",
+     "t": [
+      "گەڕانەوەی ڕۆژانەی NAV لەگەڵ گەڕانەوەی شاخص بەراورد بکەن و تێکڕا و لادانی پێوانەیی جیاوازییەکە لە پەنجەرەی گۆڕاودا دروست بکەن.",
+      "پرێمیۆم یان دیسکاونتی کۆتایی بە جیا تۆمار بکەن و لەگەڵ باندی باوی هەمان پۆل (پشکی ناوخۆیی، نێودەوڵەتی، قەواڵە) بەراورد بکەن.",
+      "گەڕانەوەی نرخ بۆ دوو بەش دابەش بکەن: گەڕانەوەی NAV و گۆڕانی پرێمیۆم؛ بەشی دووەم لە ڕۆژانی ترسدا دەتوانێت گەورەتر بێت لە خەرجییە ساڵانەکان.",
+      "ئەگەر بازاڕی دارایی بنەڕەتی داخراوە یان کەم-شلێتە، NAV کۆنە و دیسکاونتی ڕواڵەتی ڕەنگە دۆزینەوەی نرخ بێت، نەک نرخاندنی هەڵە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لادانی شوێنپێهەڵگرتن و کاریگەریی دیسکاونت",
+     "t": [
+      "هەنگاوی ١، جیاوازی و لادانی شوێنپێهەڵگرتن: گریمانە بکەن جیاوازیی گەڕانەوەی ڕۆژانەی NAVی ETFی شاخصی و شاخص لە پێنج ڕۆژدا بە ڕیز ١٢، -٨، ١٢، -٨ و ٢ خاڵی بنەڕەتی بێت (گریمانەیی). تێکڕا ٢ خاڵی بنەڕەتییە؛ لادانەکان لە تێکڕا ١٠ و -١٠ و ٠ن، کۆی چوارگۆشەکان ٤٠٠ و ڤاریانسی نموونە ١٠٠ دەبێت؛ لادانی شوێنپێهەڵگرتنی ڕۆژانە ١٠ خاڵی بنەڕەتییە.",
+      "هەنگاوی ٢، دیسکاونتی ڕۆژی پڕتەلاطم: گریمانە بکەن NAVی ETFی قەواڵە ٥٠.٠٠ دۆلار و نرخی کۆتایی ٤٩.٤٠ دۆلار بێت (گریمانەیی)؛ دیسکاونت ١.٢ لەسەد یان ١٢٠ خاڵی بنەڕەتییە، واتە ٣.٩ هێندەی تێکڕای ٣١ خاڵی بنەڕەتی کە ڕاپاپۆرت و توزون بۆ ETFی قەواڵە ڕایانگەیاند و ٨ هێندەی لادانی پێوانەیی ١٥ خاڵی بنەڕەتیی پرێمیۆمی ETFی ناوخۆیی پشک.",
+      "هەنگاوی ٣، جیابوونەوەی گەڕانەوەی نرخ لە NAV: سندوقێک بە NAVی گریمانەیی ١٠٠ و پرێمیۆمی سەرەتایی ٠.١ لەسەد نرخی ١٠٠.١ی هەیە. ئەگەر لە ڕۆژی ترسدا NAV بگاتە ٩٧ (دابەزینی ٣ لەسەد) و پرێمیۆم بگۆڕێت بۆ دیسکاونتی ١.٢ لەسەد، نرخ دەبێتە ٩٥.٨٣٦ و گەڕانەوەی نرخ دەبێتە -٤.٢٦ لەسەد؛ واتە ١.٢٦ خاڵی سەدی زیاتر لە دابەزینی NAV، تەنها بەهۆی گۆڕانی پرێمیۆم.",
+      "هەنگاوی ٤، بەراورد لەگەڵ نوسانی بازاڕ: VIX لە نزیکەی ٢٦ لە ١٠ی دیسەمبەر گەیشتووەتە ١٧.٠؛ ڕێژەی ١.٥٣. لە هەفتەی پڕترسدا، هەمان دیسکاونتی ١٢٠ خاڵی بنەڕەتی یەکسانە بە ١.٢ لەسەد، لە کاتێکدا خەرجیی ساڵانەی زۆرێک لە ETFی شاخصی تەنها بەشێکە لە سەدێک؛ ڕۆژێکی پڕتەلاطم دەتوانێت زیاتر لە خەرجیی ساڵانە کاریگەری لەسەر گەڕانەوەی وەبەرهێنەر دابنێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "سەفارشی بازاڕ لە ساتەوەختی ئاڵۆزیدا ڕەنگە بە دیسکاونتی گەورە جێبەجێ بکرێت؛ بەراوردکردنی نرخ لەگەڵ NAVی ساتەوەختی (iNAV) پێش جێبەجێکردن پێویستە.",
+      "«بەهای دەفتەری، بەهای بازاڕ و بەهای ناوەکی سێ وێنەن لە یەک ڕووخسار لە سێ ڕووناکیی جیاوازدا؛ شیکار ئەو کەسەیە کە ڕووخسارەکە لە پشت هەر سێ وێنەکەوە بناسێتەوە.» — ئومێد دەباغچی مکری",
+      "دیسکاونتی ETFی قەواڵە لە قەیراندا هەمیشە «هەرزانی» نییە؛ ڕەنگە NAV لەسەر بنەمای نرخە کۆنەکان بێت و ETF نرخە ڕاستەقینەکەی نیشان بدات. بڕیاردان لەسەر بنەمای گریمانەی «گەڕانەوەی حەتمی بۆ NAV» مەترسیی سنوورداریی ئاربیتاج پشتگوێ دەخات.",
+      "ژمارەکانی جیاوازیی گەڕانەوە، NAV و پرێمیۆم لە نموونەکەدا گریمانەیین و تەنها سازوکاری هەژمارکردن نیشان دەدەن. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئایا لادانی شوێنپێهەڵگرتن لەسەر بنەمای NAV و جیاوازیی شوێنپێهەڵگرتن بە جیا هەژمار کراون؟",
+    "ئایا پرێمیۆم یان دیسکاونت لەگەڵ باندی باوی هەمان پۆلی ETF بەراورد کراوە؟",
+    "ئایا گەڕانەوەی نرخ بۆ گەڕانەوەی NAV و گۆڕانی پرێمیۆم دابەش کراوە؟",
+    "ئایا کاتی مامەڵەکانی بازاڕی دارایی بنەڕەتی و کۆنیی ئەگەریی NAV لێکۆڵینەوەی بۆ کراوە؟"
+   ],
+   "mistakes": [
+    "یەکسان دانانی لادانی شوێنپێهەڵگرتنی کەم لەگەڵ ئەزموونی نرخی بێ-ئێش لە ڕۆژانی ترسدا.",
+    "تەفسیرکردنی هەر دیسکاونتێک وەک دەرفەتی ئاربیتاج بەبێ لەبەرچاوگرتنی خەرجی و سەرمایەی پێویست.",
+    "بەراوردکردنی پرێمیۆمی ETFی قەواڵە لەگەڵ پێوەری ETFی پشک."
+   ],
+   "terms": [
+    [
+     "Tracking Error",
+     "لادانی پێوانەیی جیاوازیی گەڕانەوەی سندوق و شاخصی ڕێپێدراو."
+    ],
+    [
+     "NAV Premium/Discount",
+     "دووریی نرخی بازاڕی ETF لە بەهای پوختی دارایی هەر یەکە، بە سەدی NAV."
+    ],
+    [
+     "Limits to Arbitrage",
+     "سنووردارێتییەکانی سەرمایە و مەترسی کە ڕێگرن لە داخستنی تەواوی کەلێنی نرخ و بەها."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1663,5 +1827,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:16:42+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:16:47+00:00"
+  }
  }
 }

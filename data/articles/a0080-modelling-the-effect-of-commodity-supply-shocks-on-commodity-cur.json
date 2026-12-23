@@ -413,6 +413,184 @@
      "ظرفیت مازاد؛ تولیدی که می‌توان در کوتاه‌مدت به بازار افزود و سپر شوک عرضه است."
     ]
    ]
+  },
+  "en": {
+   "title": "Modeling the Impact of Commodity Supply Shocks on Commodity-Linked Currencies",
+   "dek": "A tutorial on quantifying the impact of oil and metal supply shocks on the CAD, AUD, and NOK: Learn why a 12.9% jump in Brent in one week did not lead to the strengthening of exporters' currencies, and how to combine export share, shock type, and interest rate differentials in a simple model.",
+   "sections": [
+    {
+     "h": "Context: The Persian Gulf supply shock and the currencies that did not react",
+     "t": [
+      "Brent crude closed at 93.9 USD on December 22, 2026; 12.9% higher than a week prior and 55.28% higher than a year ago. Previously, Brent had risen 6.2% in the week ending December 18, settling at 90.02 USD, with reports attributing this surge to intensified attacks on oil tankers.",
+      "According to the December report by the International Energy Agency (IEA), global oil supply fell by 2.3 million barrels per day in November to 103.1 million barrels; exports from Persian Gulf countries dropped by nearly 1 million barrels per day, and OPEC+ effective spare capacity was estimated at only 0.55 million barrels per day. This is the classic definition of a \"supply shock\": a shortage from the production side, not from a demand boom.",
+      "However, USD/CAD was trading slightly above 1.4400 that same week, near a 21-month high, and FXStreet wrote that the 5% weekly oil rally \"usually helps the Canadian dollar, but this time it did not.\" The Australian dollar reached a 17-month low at 0.6400, and the US Dollar Index hit a 21-month high at 106.25. Norges Bank also stated that the krone had weakened again after its October strengthening and was now \"somewhat weaker than the bank's assumption.\""
+     ]
+    },
+    {
+     "h": "Concept: Commodity currency, terms of trade, and the origin of the shock",
+     "t": [
+      "A \"commodity currency\" is the currency of a country where primary commodities account for a large share of exports; consequently, the global price of those commodities affects the real exchange rate through the \"terms of trade,\" i.e., the ratio of export prices to import prices. Chen and Rogoff demonstrated this regarding Australia, Canada, and New Zealand.",
+      "The key point is that not all price jumps are the same. Kilian showed that an increase in the real price of oil can stem from a supply shock, an aggregate demand shock for industrial goods, or a market-specific oil demand shock, each having a different effect. For an exporter's currency, a supply shock occurring in another country (e.g., disruption in the Persian Gulf) increases export revenue, but if that same shock is accompanied by risk aversion and a strengthening dollar, the net effect can be neutral or even negative.",
+      "Therefore, a minimal model has three components: (a) the change in commodity price multiplied by its weight in the export basket, (b) the sensitivity coefficient of the exchange rate to the commodity price index, and (c) the financial component, including interest rate differentials and the general strength of the dollar. The origin of the shock determines which component dominates."
+     ]
+    },
+    {
+     "h": "Research evidence: The relationship exists, but it is unstable and contemporaneous",
+     "t": [
+      "Cashin, Céspedes, and Sahay constructed a monthly commodity export price index for 58 commodity-exporting countries from 1980 to 2002 and found a long-term relationship between the real exchange rate and real commodity prices in only about one-third of the countries. Thus, the label \"commodity currency\" should not be taken for granted.",
+      "Amano and van Norden found in 1973–1992 Canadian data that the real exchange rate is cointegrated with the terms of trade, but a 1% improvement in energy terms of trade led to a 0.233% weakening of the real exchange rate; a result the authors themselves consider contrary to the prevailing view. This finding warns that the sign of the energy coefficient for Canada is not definitive.",
+      "Ferraro, Rogoff, and Rossi found a \"very short-term\" and stable relationship between changes in the price of the main export commodity and the nominal exchange rate in daily data, but when they used lagged changes, the predictive power was \"fleeting.\" Chen, Rogoff, and Rossi also showed that commodity currencies predict commodity prices better than the other way around. Practical conclusion: Use the model for contemporaneous explanation, not for predicting the exchange rate based on yesterday's oil price."
+     ]
+    },
+    {
+     "h": "Analytical framework: Four steps to disentangle the shock",
+     "t": [
+      "Step 1, magnitude of the supply shock: Express the decrease in production or exports as a ratio of total global supply and compare it with spare capacity; the lower the spare capacity, the larger the price effect of the same shortage.",
+      "Step 2, export weight: Multiply the price change by the commodity's weight in the country's export basket. A currency that does not export the affected commodity does not benefit from this channel.",
+      "Step 3, financial component: Assess the short-term interest rate differential with the US and the trend of the dollar index separately; if the dollar is hitting a multi-month high, part of the commodity effect is neutralized.",
+      "Step 4, contemporaneous test: Compare the model's prediction with the actual movement of the same period and label the gap as the \"financial residual,\" not a trading signal."
+     ]
+    },
+    {
+     "h": "Example using today's data: The Canadian dollar in the week of the oil jump",
+     "t": [
+      "Step 1, magnitude of the shock: October supply was 105.4 million barrels per day, and the 2.3 million decrease represents 2.18% of global supply. The 0.55 million spare capacity is only 0.53% of November supply; meaning the market has no buffer to compensate for the shortage.",
+      "Step 2, commodity model prediction: With a hypothetical weight of 0.2 for oil in the export basket and a hypothetical coefficient of 0.5 for exchange rate sensitivity to the commodity index, a 5% weekly oil rally should strengthen the Canadian dollar by about 0.5%.",
+      "Step 3, reality: The Canadian dollar traded at 1.4415 against the US dollar, equivalent to 69.37 US cents, and weakened by 0.2% over the entire week. The gap between prediction and reality is 0.7 percentage points.",
+      "Step 4, financial component: The yield on the Canadian two-year note was 3.263%, about 156 bp lower than the US equivalent; thus, the US two-year yield is approximately 4.823%. Simultaneously, the dollar index closed at 106.16 on December 21, rising 2.18% in one month. This rate gap and dollar strength explain a large portion of the remaining 0.7 percentage points.",
+      "Step 5, sign test: If we apply the Amano and van Norden coefficient, a 5% improvement in energy terms of trade shows a 1.165% weakening of the real exchange rate instead of strengthening. For a hypothetical 100,000 USD position, the difference between the two models (0.5% strengthening vs. 1.165% weakening) is equivalent to 1,665 USD; meaning the choice of model is more important than the shock itself.",
+      "Copper carries the same message: Copper closed at 5.3885 USD per pound on December 22, rising 2.77% in one week, and London three-month copper was around 11,965 USD per ton; yet the Australian dollar hit a 17-month low while the dollar index hit a 21-month high; meaning in this period, the financial component, i.e., general dollar strength, has overcome the commodity channel."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "“In a tense world, supply chains migrate from efficiency to reliability; the cheapest route is no longer the best one. The surest one is.” — Omid Dabbaghchi Mokri",
+      "Model coefficients, whether from literature or your own fitting, change over time; Kilian explains that changing shock composition is the reason for the instability of oil-price-based regressions. Do not extrapolate a decade-old coefficient to the current week without testing.",
+      "The relationship between currency and commodity is more contemporaneous than predictive; using yesterday's oil price to predict tomorrow's exchange rate, according to evidence, has no stable advantage. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "You have identified the origin of the shock (supply, aggregate demand, or specific demand) before any calculation.",
+    "You have expressed the magnitude of the shock as a ratio of global supply and spare capacity.",
+    "You have included the commodity's weight in the country's export basket, not just the price headline.",
+    "You have assessed the financial component (interest rate differential and dollar index) separately.",
+    "You have compared the sign and magnitude of the coefficient with more than one study."
+   ],
+   "mistakes": [
+    "Assuming that every oil jump strengthens the Canadian dollar or the krone.",
+    "Using a historical fixed coefficient in a period where the composition of shocks has changed.",
+    "Ignoring the general strengthening of the US dollar when evaluating commodity-linked currencies.",
+    "Using lagged commodity price changes as an exchange rate prediction signal."
+   ],
+   "terms": [
+    [
+     "Commodity Currency",
+     "A currency that, due to the large share of primary commodities in exports, moves in tandem with the global price of those commodities."
+    ],
+    [
+     "Terms of Trade",
+     "Terms of trade; the ratio of a country's export prices to import prices."
+    ],
+    [
+     "Supply Shock",
+     "Price change resulting from disruption or change in production and supply, versus demand shocks."
+    ],
+    [
+     "Spare Capacity",
+     "Spare capacity; production that can be added to the market in the short term and acts as a buffer for supply shocks."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلکردنی کاریگەریی شۆکەکانی خستنەڕووی کاڵا لەسەر دراوە کاڵامەحوەرەکان",
+   "dek": "فێرکاریی پێوانەکردنی کاریگەریی شۆکی خستنەڕووی نەوت و کانزاکان لەسەر دۆلاری کەنەدی، دۆلاری ئوسترالی و کرۆنی نەرویژی: فێربن بۆچی بەرزبوونەوەی ١٢.٩٪ی برێنت لە یەک هەفتەدا نەبووە هۆی بەهێزبوونی دراوی وڵاتانی هەناردەکار و چۆن پشکی هەناردە، جۆری شۆک و جیاوازیی ڕێژەی سوود لە مۆدێلێکی سادەدا پێکەوە دابنێن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: شۆکی خستنەڕووی کەنداو و ئەو دراوانەی کاردانەوەیان نەبوو",
+     "t": [
+      "نەوتی برێنت لە ٢٢ی دیسەمبەری ٢٠٢٦ لەسەر ٩٣.٩ دۆلار داخرا؛ ١٢.٩٪ بەرزتر لە هەفتەیەک پێشتر و ٥٥.٢٨٪ بەرزتر لە ساڵێک پێشتر. پێش ئەوە، برێنت لە هەفتەی کۆتاییهاتوو بە ١٨ی دیسەمبەر ٦.٢٪ گەشەی کردبوو و لەسەر ٩٠.٠٢ دۆلار وەستابوو و ڕاپۆرتەکان ئەم بەرزبوونەوەیەیان بۆ توندبوونی هێرش بۆ سەر نەوتهەڵگرەکان دەگێڕایەوە.",
+      "بەپێی ڕاپۆرتی دیسەمبەری ئاژانسی نێودەوڵەتیی وزە (IEA)، خستنەڕووی جیهانیی نەوت لە نۆڤەمبەردا ٢.٣ ملیۆن بەرمیل لە ڕۆژێکدا کەمی کرد و گەیشتە ١٠٣.١ ملیۆن بەرمیل؛ هەناردەی وڵاتانی کەنداو نزیکەی ١ ملیۆن بەرمیل لە ڕۆژێکدا دابەزی و توانای زیادەی کاریگەری ئۆپێک پڵەس تەنیا ٠.٥٥ ملیۆن بەرمیل لە ڕۆژێکدا مەزەندە کرا. ئەمە پێناسەیەکی کلاسیکی «شۆکی خستنەڕوو»یە: کەمی لە لایەنی بەرهەمهێنانەوە، نەک لە گەشەی خواست.",
+      "لەگەڵ ئەوەشدا، USD/CAD لە هەمان هەفتەدا کەمێک سەرووی ١.٤٤٠٠ و نزیک لووتکەی ٢١ مانگە بوو و FXStreet نووسی کە گەشەی ٥٪ی هەفتانەی نەوت «بەزۆری یارمەتی دۆلاری کەنەدی دەدات و ئەمجارە نەیدا». دۆلاری ئوسترالی گەیشتە نزمترین ئاستی ١٧ مانگە لە ٠.٦٤٠٠ و پێنوێنی دۆلاری ئەمریکا لووتکەی ٢١ مانگەی لە ١٠٦.٢٥ تۆمار کرد. Norges Bankیش وتی کرۆن دوای بەهێزبوونی ئۆکتۆبەر دیسان لاواز بووەتەوە و ئێستا «تا ڕادەیەک لاوازترە لەوەی بانکەکە پێشبینی کردبوو»."
+     ]
+    },
+    {
+     "h": "چەمک: دراوی کاڵامەحوەر، پەیوەندیی ئاڵوگۆڕ و سەرچاوەی شۆک",
+     "t": [
+      "«دراوی کاڵامەحوەر» (Commodity Currency) دراوی وڵاتێکە کە کاڵا سەرەتاییەکان پشکێکی گەورەی هەناردەکەیان پێکدەهێنن؛ لە ئەنجامدا نرخی جیهانیی ئەو کاڵایانە لە ڕێگەی «پەیوەندیی ئاڵوگۆڕ» (Terms of Trade) واتە ڕێژەی نرخی هەناردە بۆ هاوردە، کاریگەری لەسەر نرخی دراوی ڕاستەقینە دادەنێت. Chen و Rogoff لەبارەی ئوسترالیا، کەنەدا و نیوزیلاند هەمان شتیان سەلماند.",
+      "خاڵی سەرەکی ئەوەیە کە هەموو بەرزبوونەوەکانی نرخ وەک یەک نین. Kilian نیشانی دا بەرزبوونەوەی نرخی ڕاستەقینەی نەوت دەکرێت لە شۆکی خستنەڕوو، شۆکی خواستی گشتی بۆ کاڵا پیشەسازییەکان، یان شۆکی خواستی تایبەتی بازاڕی نەوتەوە بێت و هەر کامیان کاریگەرییەکی جیاوازی هەیە. بۆ دراوی هەناردەکار، شۆکی خستنەڕوو کە لە وڵاتێکی تر ڕوویداوە (بۆ نموونە کێشە لە کەنداو) داهاتی هەناردە بەرز دەکاتەوە، بەڵام ئەگەر هەمان شۆک لەگەڵ هەڵاتن لە مەترسی و بەهێزبوونی دۆلاردا بێت، کاریگەریی کۆتایی دەکرێت بێلایەن یان تەنانەت نەرێنی بێت.",
+      "کەواتە مۆدێلێکی کەمینە سێ بەشی هەیە: (الف) گۆڕانی نرخی کاڵا لێکدانی کێشەکەی لە سەبەتەی هەناردەدا، (ب) کۆنیشاندەری هەستیاریی نرخی دراو بەرامبەر بە پێنوێنی نرخی کاڵای هەناردەکراو، و (ج) بەشی دارایی کە بریتییە لە جیاوازیی ڕێژەی سوود و هێزی گشتیی دۆلار. سەرچاوەی شۆک دیاری دەکات کام بەشە زاڵە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: پەیوەندی هەیە، بەڵام ناسەقامگیر و هاوکاتە",
+     "t": [
+      "Cashin، Céspedes و Sahay بۆ ٥٨ وڵاتی هەناردەکەری کاڵا لە ماوەی ١٩٨٠ تا ٢٠٠٢ پێنوێنی مانگانەی نرخی هەناردەی کاڵایان دروست کرد و پەیوەندیی درێژخایەنی نێوان نرخی دراوی ڕاستەقینە و نرخی ڕاستەقینەی کاڵایان تەنیا لە نزیکەی یەک لەسەر سێی وڵاتاندا دۆزییەوە. کەواتە نیشانەی «دراوی کاڵامەحوەر» نابێت بە شتێکی مسۆگەر وەربگیرێت.",
+      "Amano و van Norden لە داتای ١٩٧٣ تا ١٩٩٢ی کەنەدا بۆیان دەرکەوت کە نرخی دراوی ڕاستەقینە لەگەڵ پەیوەندیی ئاڵوگۆڕدا هاوکۆبوونە، بەڵام باشتربوونی ١٪ی پەیوەندیی ئاڵوگۆڕی وزە بووەتە هۆی لاوازبوونی ٠.٢٣٣٪ی نرخی دراوی ڕاستەقینە؛ ئەنجامێک کە نووسەران خۆیان بە پێچەوانەی دیدگای باو دەیبینن. ئەم دۆزینەوەیە هۆشداری دەدات کە نیشانەی کۆنیشاندەری وزە بۆ کەنەدا یەکلاکەرەوە نییە.",
+      "Ferraro، Rogoff و Rossi لە داتای ڕۆژانەدا پەیوەندیی «زۆر کورتخایەن» و سەقامگیریان لە نێوان گۆڕانی نرخی کاڵای هەناردەکراوی سەرەکی و نرخی دراوی ئەسمی دۆزییەوە، بەڵام کاتێک لە گۆڕانکارییەکان بە دواکەوتنەوە کەڵکیان وەرگرت، هێزی پێشبینیکردن «کورتخایەن» بوو. Chen، Rogoff و Rossiیش نیشانیان دا دراوە کاڵامەحوەرەکان نرخی کاڵا باشتر پێشبینی دەکەن تا بە پێچەوانەوە. ئەنجامی کردەیی: مۆدێلەکە بۆ ڕوونکردنەوەی هاوکات بەکاربهێنن، نەک بۆ پێشبینیکردنی نرخی دراو لەسەر بنەمای نرخی دوێنێی نەوت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار هەنگاو بۆ جیاکردنەوەی شۆک",
+     "t": [
+      "هەنگاوی یەکەم، قەبارەی شۆکی خستنەڕوو: کەمبوونەوەی بەرهەمهێنان یان هەناردە بە ڕێژەی کۆی خستنەڕووی جیهانی دەرببڕن و بەراوردی بکەن لەگەڵ توانای زیادە؛ هەرچەند توانای زیادە کەمتر بێت، هەمان کەمی کاریگەریی نرخی گەورەتری دەبێت.",
+      "هەنگاوی دووەم، کێشی هەناردە: گۆڕانی نرخ لە کێشی کاڵاکە لە سەبەتەی هەناردەی وڵاتەکەدا لێکبدەن. دراوێک کە کاڵای زیانلێکەوتوو هەناردە ناکات، لەم کەناڵەوە سوودمەند نابێت.",
+      "هەنگاوی سێیەم، بەشی دارایی: جیاوازیی ڕێژەی سوودی کورتخایەن لەگەڵ ئەمریکا و ڕەوتی پێنوێنی دۆلار بە جیا هەڵسەنگێنن؛ ئەگەر دۆلار خەریکی تۆمارکردنی لووتکەی چەند مانگەیە، بەشێک لە کاریگەریی کاڵایی بێلایەن دەبێت.",
+      "هەنگاوی چوارەم، تاقیکردنەوەی هاوکاتی: پێشبینیی مۆدێلەکە لەگەڵ جووڵەی ڕاستەقینەی هەمان ماوە بەراورد بکەن و بۆشاییەکە بە «ماوەی دارایی» ناو ببەن، نەک نیشانەی مامەڵەکردن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: دۆلاری کەنەدی لە هەفتەی بەرزبوونەوەی نەوت",
+     "t": [
+      "هەنگاوی ١، قەبارەی شۆک: خستنەڕووی ئۆکتۆبەر بەرامبەر ١٠٥.٤ ملیۆن بەرمیل لە ڕۆژێکدا بووە و کەمبوونەوەی ٢.٣ ملیۆنی واتە ٢.١٨٪ی خستنەڕووی جیهانی. توانای زیادەی ٠.٥٥ ملیۆنی تەنیا ٠.٥٣٪ی خستنەڕووی نۆڤەمبەرە؛ واتە بازاڕ قەڵغانێکی بۆ قەرەبووکردنەوەی کەمییەکە نییە.",
+      "هەنگاوی ٢، پێشبینیی مۆدێلی کاڵایی: بە کێشی گریمانەیی ٠.٢ بۆ نەوت لە سەبەتەی هەناردە و کۆنیشاندەری گریمانەیی ٠.٥ بۆ هەستیاریی نرخی دراو بەرامبەر پێنوێنی کاڵایی، گەشەی ٥٪ی هەفتانەی نەوت دەبێت دۆلاری کەنەدی نزیکەی ٠.٥٪ بەهێز بکات.",
+      "هەنگاوی ٣، ڕاستی: دۆلاری کەنەدی بە نرخی ١.٤٤١٥ بەرامبەر هەر دۆلارێکی ئەمریکی مامەڵەی پێوە کرا کە بەرامبەر ٦٩.٣٧ سەنتی ئەمریکییە، و لە کۆی هەفتەکەدا ٠.٢٪ لاواز بوو. بۆشایی نێوان پێشبینی و ڕاستی ٠.٧ یەکەی سەدییە.",
+      "هەنگاوی ٤، بەشی دارایی: قازانجی ئۆراقی دووساڵەی کەنەدا ٣.٢٦٣٪ و نزیکەی ١٥٦ خاڵی بنەڕەتی نزمتر بوو لە هاوتا ئەمریکییەکەی؛ کەواتە قازانجی دووساڵەی ئەمریکا نزیکەی ٤.٨٢٣٪ە. هاوکات پێنوێنی دۆلار لە ٢١ی دیسەمبەر لەسەر ١٠٦.١٦ داخرا و لە یەک مانگدا ٢.١٨٪ بەرز بووەوە. ئەم بۆشاییەی نرخ و هێزی دۆلار بەشێکی گەورەی ٠.٧ یەکەی سەدیی ماوەتەوە ڕوون دەکاتەوە.",
+      "هەنگاوی ٥، تاقیکردنەوەی نیشانە: ئەگەر کۆنیشاندەری Amano و van Norden بەکاربهێنین، باشتربوونی ٥٪ی پەیوەندیی ئاڵوگۆڕی وزە لە جیاتی بەهێزبوون، لاوازبوونی ١.١٦٥٪ی نرخی دراوی ڕاستەقینە نیشان دەدات. بۆ پۆزیسیۆنی گریمانەیی ١٠٠٠٠٠ دۆلاری، جیاوازیی نێوان دوو مۆدێلەکە (٠.٥٪ بەهێزبوون بەرامبەر ١.١٦٥٪ لاوازبوون) بەرامبەر ١٦٦٥ دۆلارە؛ واتە هەڵبژاردنی مۆدێل لە خودی شۆکەکە گرنگترە.",
+      "مسیش هەمان پەیامی هەیە: مس ٢٢ی دیسەمبەر لەسەر ٥.٣٨٨٥ دۆلار بۆ هەر پاوەندێک داخرا و لە یەک هەفتەدا ٢.٧٧٪ بەرز بووەوە، و مس سێ مانگەی لەندەن نزیکەی ١١٩٦٥ دۆلار بۆ هەر تەنێک بوو؛ لەگەڵ ئەوەشدا دۆلاری ئوسترالی نزمترین ئاستی ١٧ مانگەی دروست کرد و هاوکات پێنوێنی دۆلار لووتکەی ٢١ مانگەی تۆمار کرد؛ واتە لەم ماوەیەدا بەشی دارایی، واتە هێزی گشتیی دۆلار، بەسەر کەناڵی کاڵاییدا زاڵ بووە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "«لە جیهانێکی پڕ گرژیدا، زنجیرەی دابینکردن لە کارایییەوە بەرەو دڵنیایی کۆچ دەکات؛ هەرزانترین ڕێگا چیتر باشترین ڕێگا نییە، دڵنیاترینیانە.» — ئومێد دەباغچی مکری",
+      "کۆنیشاندەرەکانی مۆدێل، چ لە ئەدەبیاتەوە بێت و چ لە ڕێکخستنی خۆتانەوە، بە تێپەڕبوونی کات دەگۆڕێن؛ Kilian ڕوونی دەکاتەوە کە گۆڕانی تێکەڵەی شۆکەکان هۆکاری ناسەقامگیریی ڕێگرێسیۆنەکانی بنەماکراو لەسەر نرخی نەوتە. کۆنیشاندەری دەیەیەک بە بێ تاقیکردنەوە بۆ هەفتەی ئێستا مەخەنە پاڵ.",
+      "پەیوەندیی دراو و کاڵا زیاتر هاوکاتە تا پێشبینیکەر؛ بەکارهێنانی نرخی دوێنێی نەوت بۆ پێشبینیکردنی نرخی دراوی سبەی، بەپێی بەڵگەکان، سوودێکی سەقامگیری نییە. ئەم بابەتە فێرکارییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "سەرچاوەی شۆک (خستنەڕوو، خواستی گشتی یان خواستی تایبەت)تان پێش هەر ژماردنێک دیاری کردووە.",
+    "قەبارەی شۆک بە ڕێژەی خستنەڕووی جیهانی و توانای زیادە دەربڕیوە.",
+    "کێشی کاڵا لە سەبەتەی هەناردەی وڵاتەکەدا لەبەرچاو گرتووە، نەک تەنیا سەردێڕی نرخ.",
+    "بەشی دارایی (جیاوازیی ڕێژەی سوود و پێنوێنی دۆلار)تان بە جیا هەڵسەنگاندووە.",
+    "نیشانە و قەبارەی کۆنیشاندەرتان لەگەڵ زیاتر لە توێژینەوەیەک بەراورد کردووە."
+   ],
+   "mistakes": [
+    "گریمانەی ئەوەی کە هەر بەرزبوونەوەیەکی نەوت دۆلاری کەنەدی یان کرۆن بەهێز دەکات.",
+    "بەکارهێنانی کۆنیشاندەری جێگیری مێژوویی لە ماوەیەکدا کە تێکەڵەی شۆکەکان گۆڕاوە.",
+    "گوێنەدان بە بەهێزبوونی گشتیی دۆلاری ئەمریکا لە کاتی هەڵسەنگاندنی دراوە کاڵامەحوەرەکان.",
+    "بەکارهێنانی گۆڕانکارییەکان بە دواکەوتنی نرخی کاڵا وەک نیشانەی پێشبینیکردنی نرخی دراو."
+   ],
+   "terms": [
+    [
+     "Commodity Currency",
+     "دراوێک کە بە هۆی پشکی گەورەی کاڵا سەرەتاییەکان لە هەناردەدا، لەگەڵ نرخی جیهانیی ئەو کاڵایانەدا هاوجووڵە."
+    ],
+    [
+     "Terms of Trade",
+     "پەیوەندیی ئاڵوگۆڕ؛ ڕێژەی نرخی هەناردە بۆ نرخی هاوردەی وڵاتێک."
+    ],
+    [
+     "Supply Shock",
+     "گۆڕانی نرخ کە بە هۆی کێشە یان گۆڕان لە بەرهەمهێنان و خستنەڕوودا بێت، بەرامبەر شۆکەکانی خواست."
+    ],
+    [
+     "Spare Capacity",
+     "توانای زیادە؛ بەرهەمهێنانێک کە دەکرێت لە کورتخایەندا بۆ بازاڕ زیاد بکرێت و قەڵغانی شۆکی خستنەڕووە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2205,5 +2383,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:34+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:40+00:00"
+  }
  }
 }

@@ -407,6 +407,174 @@
      "فعال شدن موج‌وار حد ضررها که هر موج قیمت را به سطح تجمع بعدی می‌راند."
     ]
    ]
+  },
+  "en": {
+   "title": "Stop-loss clustering at round numbers: Osler's evidence from bank conditional orders",
+   "dek": "Understand why stop-loss and take-profit orders in the FX market accumulate at round numbers and just behind them, what Carol Osler's evidence from nearly 9,700 conditional orders at a major bank reveals, and how to apply this knowledge to stop-loss placement and position sizing.",
+   "sections": [
+    {
+     "h": "Context: USD/JPY a few steps from the 162 round level",
+     "t": [
+      "The USD/JPY currency pair closed at 161.684 on December 22, 2026, rising 1.64% over the month. The yen reached below 162 against the dollar on December 16, while it had fallen below 163 in July, at which time Japan and the U.S. conducted coordinated purchases of over 15 trillion yen (approximately 96 billion dollars).",
+      "Tokyo officials intensified warnings on December 9 as the rate approached 161, but refrained from commenting on a specific level. The MUFG intervention vulnerability index is around 70 out of 100, compared to approximately 75 and 97 before the April and July 2026 interventions, respectively. In a market where everyone is fixated on the round numbers 160, 161, 162, and 163, the key question is: where exactly are the conditional orders accumulated?"
+     ]
+    },
+    {
+     "h": "Concept: Conditional order, price clustering, and the asymmetry of take-profit and stop-loss",
+     "t": [
+      "A conditional order is an instruction that is activated only when the price reaches a specific rate. A take-profit is usually a limit order and is executed against the trend; a stop-loss becomes a market order once activated, and its execution price can differ significantly from the stop price.",
+      "This mechanical difference has an important consequence: take-profits accumulated at a level act like an order-absorbing wall, slowing or reversing the movement, but accumulated stop-losses, once activated, trade in the direction of the movement and can accelerate it. Osler considers this same asymmetry to be the explanation for two familiar technical analysis patterns: trend reversal at support and resistance levels and faster movement after the breakout of those levels.",
+      "In market terminology, price clustering means that a disproportionate share of orders is placed on specific digit endings, such as 00 and 50."
+     ]
+    },
+    {
+     "h": "Research evidence: 9,667 real orders and the price cascade",
+     "t": [
+      "Osler's data includes 9,667 conditional orders recorded at a major trading bank from September 1, 1999, to April 11, 2000, in the USD/JPY, USD/GBP, and EUR/USD markets, 43% of which were in USD/JPY. The largest cluster is on rates ending in 00, where on average about 8.7% of orders are placed; weaker clusters are seen on 50, and rates not ending in 0 or 5 are rarely requested.",
+      "The pivotal point is asymmetry: 9.3% of take-profits are executed exactly on 00, but this share for stop-losses is only 4.4%. Buy stop-losses accumulate just above round numbers, and sell stop-losses just below 00 and 50. In other words, the round number is the take-profit level, and \"one step behind\" it is the stop-loss level.",
+      "In subsequent research, Osler showed that exchange rate trends become unusually fast when they reach stop-loss cluster levels; the reaction to stop-losses is larger and more persistent than the reaction to take-profits, and most results are significant on a multi-hour horizon, not a multi-day one; stop-losses sometimes activate in waves and fuel a price cascade.",
+      "Menkhoff and Taylor, in a review of technical analysis literature in the FX market, reported that about 90% or more of survey respondents use technical analysis on some horizon; this prevalence reinforces the simultaneous attention to round levels. On the other hand, Lo et al. showed that under the random walk hypothesis, the stop-loss rule always reduces expected returns and can only generate positive returns in processes with momentum or regime shifts."
+     ]
+    },
+    {
+     "h": "Analytical framework: Order cluster map and stop-loss spacing",
+     "t": [
+      "List the 00 and 50 levels near the price and mark each twice: the number itself as the probable take-profit zone and the area slightly behind it as the probable stop-loss zone.",
+      "Consider the direction of movement: in an uptrend, sellers' buy stop-losses are above the round number, and in a downtrend, buyers' sell stop-losses are below it; crossing this area can accelerate the movement for several hours.",
+      "Do not place your stop-loss right behind the round number, exactly where the crowd puts it; either move it significantly further away and reduce the position size, or choose a level independent of round numbers.",
+      "Add event-driven news, such as intervention warnings, to the map; when round levels overlap with policy levels, the probability of wave-like order activation is higher.",
+      "Osler's data relates to one bank and an approximately eight-month period; consider it a probability map, not today's actual order book."
+     ]
+    },
+    {
+     "h": "Example using today's data: Distance to round levels and its effect on position sizing",
+     "t": [
+      "Step 1, distance to round levels: With USD/JPY closing at 161.684, the distance to 162 is 0.316 yen and to 161 is 0.684 yen. The distance to 160, the level where the 2024 intervention occurred when it was crossed, is 1.684 yen or 1.04%, while the distance to 162 is only 0.195%.",
+      "Step 2, cluster intensity: If orders were uniformly distributed between 100 two-digit endings, the 00 share would be only 1%; the 8.7% share means a concentration 8.7 times the uniform case. The ratio of take-profit to stop-loss exactly on 00 is also 2.11.",
+      "Step 3, moving the stop-loss away and position sizing: Consider a trader with a USD/JPY short position who has set the risk per trade at 100 dollars (hypothetical). This risk equals 16168.4 yen. If they place the stop-loss right on 162, with a distance of 0.316 yen, the allowed volume is about 51,166 dollars. If they move it to 162.40 (hypothetical) to move away from the cluster zone behind the round number, the distance becomes 0.716 yen and the allowed volume becomes about 22,582 dollars; meaning the volume must be reduced to 0.441 of the previous amount to keep the dollar risk constant.",
+      "Step 4, comparison with EUR/USD: EUR/USD closed at 1.069, and EUR futures fell to 1.0750 on December 10 and settled at 1.0755. The distance of the spot rate to the 1.0750 floor is only 0.006, and a full round level lies between these two; at such a short distance, a stop-loss placed right behind the round number is effectively in the normal daily volatility zone. GBP/USD, the third market in Osler's sample, also closed at 1.2786, and the same logic applies to its round levels."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "A stop-loss becomes a market order after activation, and the execution price can differ significantly from the stop price; in a price cascade or during central bank intervention, this slippage is larger. A limit stop-loss may also not execute at all.",
+      "“Greed enlarges the position and fear shrinks the stop distance; both do the same thing: they take the decision out of your hands.” — Omid Dabbaghchi Mokri",
+      "Osler's evidence is mostly significant on an hourly horizon and not on a daily one; do not make it the basis for predicting market direction. The goal of this framework is smarter stop-loss placement and position size adjustment. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Mark the 00 and 50 levels near the price on the chart.",
+    "Assume the area slightly behind each round number is a probable stop-loss cluster zone.",
+    "Before placing a stop-loss, measure its distance to the nearest round number.",
+    "Every time you move the stop-loss further away, reduce the volume proportionally to keep the dollar risk constant.",
+    "Record sensitive policy levels, such as the intervention range, alongside round levels."
+   ],
+   "mistakes": [
+    "Placing a stop-loss exactly one or two units behind a round number, right where the crowd puts it.",
+    "Moving the stop-loss away without reducing the trade volume.",
+    "Equating the take-profit level (the round number itself) with the stop-loss level (behind it).",
+    "Generalizing Osler's hourly evidence to predict multi-day trends."
+   ],
+   "terms": [
+    [
+     "Stop-loss Order (سفارش حد ضرر)",
+     "A conditional order that turns into a market order upon the price reaching the stop level and trades in the direction of the price movement."
+    ],
+    [
+     "Price Clustering (تجمع قیمت)",
+     "A disproportionate share of orders being placed on specific digit endings such as 00 and 50."
+    ],
+    [
+     "Price Cascade (آبشار قیمتی)",
+     "The wave-like activation of stop-losses, where each wave drives the price to the next cluster level."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کۆبوونەوەی ستۆپ لۆسەکان لە ژمارە بازنەییەکاندا: بەڵگەکانی Osler لەسەر فەرمانە مەرجدارەکانی بانکەکان",
+   "dek": "تێبگە کە بۆچی فەرمانەکانی ستۆپ لۆس و تەیک پڕۆفیت لە بازاڕی دراودا لەسەر ژمارە بازنەییەکان و ڕاست لە پشت ئەوانەوە کۆ دەبنەوە، بەڵگەکانی کارۆڵ ئۆسلەر لە نزیکەی 9,700 فەرمانی مەرجداری بانکێکی گەورە چی دەڵێن و چۆن ئەم زانیارییە لە دیاریکردنی مەودای ستۆپ لۆس و قەبارەی پۆزیشن بەکاربهێنیت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دۆلار-ین لە چەند هەنگاوێکی ئاستی بازنەیی 162",
+     "t": [
+      "جووت دراوی دۆلار-ین لە 22ی دیسەمبەری 2026 لە 161.684 داخرا و لە ماوەی مانگێکدا 1.64٪ بەرزبووەوە. ین لە 16ی دیسەمبەردا بەرامبەر دۆلار بۆ خوار 162 دابەزی، لە کاتێکدا لە مانگی ژوئیەدا بۆ خوار 163 دابەزی بوو و ژاپۆن و ئەمریکا لەو کاتەدا زیاتر لە 15 تریلیۆن ین (نزیکەی 96 ملیار دۆلار) کڕینی هاوئاهەنگیان ئەنجام دا.",
+      "بەرپرسانی تۆکیۆ لە 9ی دیسەمبەردا لەگەڵ نزیکبوونەوەی نرخ بۆ 161 هۆشدارییەکانیان توندتر کرد، بەڵام خۆیان لە لێدوان لەسەر ئاستێکی دیاریکراو بەدوور گرت. شاخصی لاوازیی دەستێوەردانی MUFG نزیکەی 70 لە 100ە، لە کاتێکدا پێش دەستێوەردانەکانی ئەپریل و ژوئیەی 2026 بە ڕیز نزیکەی 75 و 97 بوو. لە بازاڕێکدا کە هەمووان چاویان لە ژمارە بازنەییەکانی 160، 161، 162 و 163 بڕیوە، پرسیاری سەرەکی ئەوەیە: فەرمانە مەرجدارەکان بە وردی لە کوێ کۆبوونەتەوە؟"
+     ]
+    },
+    {
+     "h": "چەمک: فەرمانی مەرجدار، کۆبوونەوەی نرخ و نایەکسانی تەیک پڕۆفیت و ستۆپ لۆس",
+     "t": [
+      "فەرمانی مەرجدار (Conditional Order) فەرمانێکە کە تەنها بە گەیشتنی نرخ بە نرخێکی دیاریکراو چالاک دەبێت. تەیک پڕۆفیت (Take-profit) بەزۆری فەرمانی سنووردارە و بە پێچەوانەی ئاراستەی ڕەوتەکە جێبەجێ دەکرێت؛ ستۆپ لۆس (Stop-loss) دوای چالاکبوون دەبێتە فەرمانی بازاڕ و نرخی جێبەجێکردنی دەکرێت بە شێوەیەکی بەرچاو لە نرخی وەستان جیاواز بێت.",
+      "ئەم جیاوازییە میکانیزمییە دەرەنجامێکی گرنگی هەیە: تەیک پڕۆفیتەکان کە لە ئاستێکدا کۆبوونەتەوە وەک دیواری ڕاکێشانی فەرمان کار دەکەن و جوڵەکە هێواش دەکەنەوە یان پێچەوانەی دەکەنەوە، بەڵام ستۆپ لۆسە کۆبووەوەکان کاتێک چالاک دەبن لە ئاراستەی جوڵەکەدا مامەڵە دەکەن و دەتوانن خێرایی پێ ببەخشن. ئۆسلەر هەمان ئەم نایەکسانییە بە هۆکاری دوو ئەلگۆری ناسراوی شیکاری تەکنیکی دەزانێت: پێچەوانەبوونەوەی ڕەوت لە ئاستەکانی پاڵپشتی و بەرگری و جوڵەی خێراتر دوای شکاندنی ئەو ئاستانە.",
+      "بە دەستەواژەی بازاڕ، کۆبوونەوەی نرخ (Price Clustering) واتە بەشێکی نایەکسان لە فەرمانەکان لەسەر کۆتاییە ژمارەییە تایبەتەکان، وەک 00 و 50، جێگیر دەبن."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: 9,667 فەرمانی ڕاستەقینە و ئاوەڵەی نرخی",
+     "t": [
+      "داتاکانی ئۆسلەر بریتییە لە 9,667 فەرمانی مەرجداری تۆمارکراو لە بانکێکی گەورەی مامەڵەکار لە 1ی سێپتەمبەری 1999 تا 11ی ئەپریلی 2000 لە سێ بازاڕی دۆلار-ین، دۆلار-پاوەند و یۆرۆ-دۆلار کە 43٪یان لە دۆلار-ین بووە. گەورەترین کۆبوونەوە لەسەر نرخەکانی کۆتاییهاتوو بە 00ە کە بە تێکڕا نزیکەی 8.7٪ی فەرمانەکانی تێدایە؛ کۆبوونەوەی لاوازتر لەسەر 50 دەبینرێت و ئەو نرخەی کە بە 0 یان 5 کۆتایی نایەن بە دەگمەن داوا دەکرێن.",
+      "خاڵی سەرەکی، نایەکسانییە: 9.3٪ی تەیک پڕۆفیتەکان بە وردی لەسەر 00 جێبەجێ دەبن، بەڵام ئەم بەشە بۆ ستۆپ لۆسەکان تەنها 4.4٪ە. ستۆپ لۆسەکانی کڕین ڕاست لە سەرووی ژمارە بازنەییەکان و ستۆپ لۆسەکانی فرۆشتن ڕاست لە خوار 00 و 50 کۆ دەبنەوە. بە دەربڕینێکی تر، ژمارەی بازنەیی ئاستی تەیک پڕۆفیتە و «یەک هەنگاو لە پشت»ی ئاستی ستۆپ لۆسە.",
+      "ئۆسلەر لە توێژینەوەی دواتردا نیشانی دا کە ڕەوتەکانی نرخی دراو کاتێک دەگەنە ئاستەکانی کۆبوونەوەی ستۆپ لۆس بە شێوەیەکی نائاسایی خێرا دەبن، کاردانەوە بەرامبەر ستۆپ لۆسەکان گەورەتر و بەردەوامترە لە کاردانەوە بەرامبەر تەیک پڕۆفیتەکان و زۆربەی ئەنجامەکان لە ئاسۆی چەند کاتژمێرێکدا مانادارن، نەک چەند ڕۆژێک؛ ستۆپ لۆسەکان هەندێک جار بە شێوەی شەپۆل چالاک دەبن و دەبنە هۆی ئاوەڵەی نرخی (Price Cascade).",
+      "مێنکهۆف و تایلۆر لە پێداچوونەوەی ئەدەبیاتی شیکاری تەکنیکی لە بازاڕی دراودا ڕایانگەیاند کە نزیکەی 90٪ یان زیاتری بەشداربووانی ڕاپرسییەکان لە ئاسۆیەکی دیاریکراودا شیکاری تەکنیکی بەکاردەهێنن؛ هەمان ئەم بڵاوبوونەوەیە، سەرنجی هاوکات بۆ سەر ئاستە بازنەییەکان بەهێز دەکات. لە لایەکی ترەوە لو و هاوکارانی نیشانیان دا کە لە گریمانەی هەنگاوی هەڕەمەکیدا، یاسای ستۆپ لۆس هەمیشە قازانجی چاوەڕوانکراو کەمدەکاتەوە و تەنها لەو پرۆسانەدا کە خاوەن مۆمێنتۆم یان گۆڕانی ڕژێمن دەتوانێت قازانجی ئەرێنی دروست بکات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: نەخشەی کۆبوونەوەی فەرمان و دیاریکردنی مەودای ستۆپ لۆس",
+     "t": [
+      "ئاستەکانی 00 و 50ی نزیک نرخ لیست بکە و هەر یەکێکیان دوو جار نیشانە بکە: خودی ژمارەکە وەک ناوچەی ئەگەری تەیک پڕۆفیتەکان و ناوچەی کەمێک لە پشتی ئەو وەک ناوچەی ئەگەری ستۆپ لۆسەکان.",
+      "ئاراستەی جوڵەکە لەبەرچاو بگرە: لە بەرزبوونەوەدا، ستۆپ لۆسەکانی کڕینی فرۆشیاران لە سەرووی ژمارە بازنەییەکە و لە دابەزیندا، ستۆپ لۆسەکانی فرۆشتنی کڕیاران لە خوار ئەوەوەن؛ تێپەڕین لەم ناوچەیە دەتوانێت جوڵەکە بۆ چەند کاتژمێرێک خێرا بکات.",
+      "ستۆپ لۆسەکەت ڕاست لە پشت ژمارە بازنەییەکە، هەمان ئەو شوێنەی کە خەڵک دایدەنێت، مەدانێ؛ یان بە شێوەیەکی بەرچاو دوورتر بیبە و قەبارەی پۆزیشنەکە بچووک بکەرەوە، یان ئاستێکی سەربەخۆ لە ژمارە بازنەییەکان هەڵبژێرە.",
+      "هەواڵە ڕووداوەییەکان وەک هۆشداری دەستێوەردان بۆ نەخشەکە زیاد بکە؛ کاتێک ئاستە بازنەییەکان لەگەڵ ئاستە سیاسییەکاندا یەک دەگرنەوە، ئەگەری چالاکبوونی شەپۆلی فەرمانەکان زیاترە.",
+      "داتاکانی ئۆسلەر پەیوەستە بە بانکێک و ماوەیەکی نزیکەی هەشت مانگی؛ وەک نەخشەی ئەگەری سەیری بکە، نەک دەفتەری فەرمانی ڕاستەقینەی ئەمڕۆ."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: مەودای تا ئاستە بازنەییەکان و کاریگەری لەسەر قەبارەی پۆزیشن",
+     "t": [
+      "هەنگاوی 1، مەودای تا ئاستە بازنەییەکان: بە داخستنی دۆلار-ین لە 161.684، مەودای تا 162 یەکسانە بە 0.316 ین و تا 161 یەکسانە بە 0.684 ین. مەودای تا 160، ئەو ئاستەی کە دەستێوەردانی 2024 لە کاتی تێپەڕین بەسەریدا ڕوویدا، 1.684 ین یان 1.04٪ە، لە کاتێکدا مەودای تا 162 تەنها 0.195٪ە.",
+      "هەنگاوی 2، چڕی کۆبوونەوە: ئەگەر فەرمانەکان بە یەکسانی لە نێوان 100 کۆتایی دوو ژمارەییدا دابەش ببوونایە، بەشی 00 تەنها 1٪ بوو؛ بەشی 8.7٪ واتە چڕییەک 8.7 هێندەی دۆخی یەکسان. ڕێژەی تەیک پڕۆفیت بۆ ستۆپ لۆس بە وردی لەسەر 00یش 2.11ە.",
+      "هەنگاوی 3، دوورخستنەوەی ستۆپ لۆس و قەبارەی پۆزیشن: مامەڵەکارێک بە پۆزیشنی فرۆشتنی دۆلار-ین لەبەرچاو بگرە کە مەترسی هەر مامەڵەیەکی 100 دۆلار (گریمانەیی) دیاری کردووە. ئەم مەترسییە یەکسانە بە 16168.4 ین. ئەگەر ستۆپ لۆسەکە ڕاست لەسەر 162 دابنێت، بە مەودای 0.316 ین قەبارەی ڕێگەپێدراو نزیکەی 51166 دۆلارە. ئەگەر بیبات بۆ 162.40 (گریمانەیی) تا لە ناوچەی کۆبوونەوەی پشتی ژمارە بازنەییەکە دوور بکەوێتەوە، مەوداکە 0.716 ین و قەبارەی ڕێگەپێدراو نزیکەی 22582 دۆلار دەبێت؛ واتە قەبارەکە دەبێت بۆ 0.441ی بڕی پێشوو کەم بکرێتەوە تا مەترسی دۆلاری جێگیر بمێنێتەوە.",
+      "هەنگاوی 4، بەراورد لەگەڵ یۆرۆ-دۆلار: یۆرۆ-دۆلار لە 1.069 داخرا و ئاتی یۆرۆ لە 10ی دیسەمبەردا تا 1.0750 دابەزی و لە 1.0755 تسویە کرا. مەودای نرخی نەقد تا کەفی 1.0750 تەنها 0.006ە و ئاستێکی بازنەیی تەواو لە نێوان ئەم دووانەدا هەیە؛ لەم مەودا کورتەدا، ستۆپ لۆسێک کە ڕاست لە پشت ژمارە بازنەییەکە دابنرێت بە کردەوە لە ناوچەی نوسانی ئاسایی ڕۆژانەیە. پاوەند-دۆلار، سێیەم بازاڕی نموونەی ئۆسلەر، لە 1.2786 داخرا و هەمان لۆژیک بۆ ئاستە بازنەییەکانی ئەویش ڕاستە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "ستۆپ لۆس دوای چالاکبوون دەبێتە فەرمانی بازاڕ و نرخی جێبەجێکردن دەکرێت بە شێوەیەکی بەرچاو لە نرخی وەستان جیاواز بێت؛ لە ئاوەڵەی نرخی یان لە کاتی دەستێوەردانی بانکی ناوەندی، ئەم لغزشە گەورەترە. ستۆپ لۆسی سنوورداریش لەوانەیە هەر جێبەجێ نەبێت.",
+      "«چاوچنۆکی قەبارەی پۆزیشن گەورە دەکات و ترس مەودای ستۆپ لۆس بچووک؛ هەردووکیان یەک کار دەکەن: بڕیار لە دەستی تۆ دەردەهێنن.» — ئومێد دەباغچی مکری",
+      "بەڵگەکانی ئۆسلەر زیاتر لە ئاسۆی کاتژمێریدا مانادارە و لە ئاسۆی ڕۆژانەدا نە؛ وەک بنەمای پێشبینی ئاراستەی بازاڕ بەکاری مەهێنە. ئامانجی ئەم چوارچێوەیە، زیرەکانەتر دانانی ستۆپ لۆس و ڕێکخستنی قەبارەی پۆزیشنە. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئاستەکانی 00 و 50ی نزیک نرخ لەسەر نەخشەکە نیشانە بکە.",
+    "ناوچەی کەمێک لە پشتی هەر ژمارە بازنەییەک وەک ناوچەی ئەگەری کۆبوونەوەی ستۆپ لۆس دابنێ.",
+    "پێش تۆمارکردنی ستۆپ لۆس، مەودای ئەو تا نزیکترین ژمارەی بازنەیی بپێوە.",
+    "هەر جارێک ستۆپ لۆس دوورتر دەبەیت، قەبارەکە بە ڕێژەی گونجاو بچووک بکەرەوە تا مەترسی دۆلاری جێگیر بمێنێتەوە.",
+    "ئاستە هەستیارە سیاسییەکان، وەک مەودای دەستێوەردان، لە تەنیشت ئاستە بازنەییەکان تۆمار بکە."
+   ],
+   "mistakes": [
+    "دانانی ستۆپ لۆس بە وردی یەک یان دوو یەکە لە پشت ژمارە بازنەییەکە، هەمان ئەو شوێنەی کە خەڵک دایدەنێت.",
+    "دوورخستنەوەی ستۆپ لۆس بەبێ بچووککردنەوەی قەبارەی مامەڵەکە.",
+    "یەک زانینی ئاستی تەیک پڕۆفیتەکان (خودی ژمارە بازنەییەکە) لەگەڵ ئاستی ستۆپ لۆسەکان (پشتی ئەو).",
+    "گشتاندنی بەڵگە کاتژمێرییەکانی ئۆسلەر بۆ پێشبینی ڕەوتی چەند ڕۆژە."
+   ],
+   "terms": [
+    [
+     "Stop-loss Order (سفارش حد ضرر)",
+     "فەرمانی مەرجدار کە بە گەیشتنی نرخ بە ئاستی وەستان دەبێتە فەرمانی بازاڕ و لە ئاراستەی جوڵەی نرخدا مامەڵە دەکات."
+    ],
+    [
+     "Price Clustering (تجمع قیمت)",
+     "جێگیربوونی بەشێکی نایەکسان لە فەرمانەکان لەسەر کۆتاییە ژمارەییە تایبەتەکان وەک 00 و 50."
+    ],
+    [
+     "Price Cascade (آبشار قیمتی)",
+     "چالاکبوونی شەپۆلی ستۆپ لۆسەکان کە هەر شەپۆلێک نرخ بۆ ئاستی کۆبوونەوەی داهاتوو ڕادەکێشێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2146,5 +2314,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:31+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:37+00:00"
+  }
  }
 }

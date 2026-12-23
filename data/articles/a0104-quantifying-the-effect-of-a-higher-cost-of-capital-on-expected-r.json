@@ -479,6 +479,92 @@
      "مۆدێلێک کە نرخداری بە کاشی ساڵی داهاتوو دابەشکراو بەسەر جیاوازی ڕێژەی داشکاندن و گەشە دەزانێت."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the impact of rising capital costs on the expected returns of technology stocks",
+   "dek": "A tutorial on quantifying how an increase in the cost of capital simultaneously lowers the current price of technology stocks and raises future expected returns, using the Gordon Growth Model, equity duration, and the implied equity risk premium.",
+   "sections": [
+    {
+     "h": "Context: 2.90% real yield and a Nasdaq that keeps rising",
+     "t": [
+      "The real yield on 10-year Treasury Inflation-Protected Securities (TIPS) has risen by 28 basis points since November 1 to reach 2.90%, against a nominal yield of 5.01% and a breakeven inflation rate of 2.11%. Data shows the 10-year nominal yield at 5.02% on 2026-12-21.",
+      "However, technology stocks have not retreated: the Nasdaq Composite rose 5.51% last week, while the 10-year yield jumped from 4.90% to 4.99%. The Nasdaq 100 closed at 27897.92 on 2026-12-21 and has grown 11.51% over the past year.",
+      "Analysts forecast 16.4% earnings growth for the S&P 500 and 14.0% growth for the \"Magnificent Seven\" for 2027, and the Shiller CAPE ratio is around 38.3, more than double the historical average of 17.8; the S&P 500 index also closed at 7349.16 on 2026-12-21. The question of this article: If the cost of capital rises, by how much and in what direction do the expected returns of technology stocks change?"
+     ]
+    },
+    {
+     "h": "Concept: Cost of capital, equity duration, and the two faces of a shock",
+     "t": [
+      "The cost of equity capital is equal to the risk-free rate plus the risk premium. Damodaran estimated the implied equity risk premium for the US stock market at 4.62% on December 1, 2026, with a risk-free rate of 4.96%. In the Gordon Growth Model, price equals next year's cash flow divided by (discount rate minus growth), and the price is highly sensitive to the chosen growth rate.",
+      "\"Equity Duration\" is the average time to receive cash flows. In the Gordon model, this duration is approximately 1 / (r − g); technology stocks, where a large portion of their value is in distant cash flows, have higher duration and are more sensitive to changes in the discount rate.",
+      "The key point is that a cost of capital shock has two faces: it lowers the current price (realized loss) and simultaneously raises future expected returns. Cochrane emphasized in his American Finance Association presidential address that the change in the discount rate is the central question of asset pricing, and it appears that the entirety of changes in the price-to-dividend ratio corresponds to changes in the discount rate."
+     ]
+    },
+    {
+     "h": "Research evidence: Duration, volatility, and short-term return premium",
+     "t": [
+      "Dechow, Sloan, and Soliman showed that price volatility and stock beta are both positively correlated with equity duration, and their duration measure captures the Fama-French book-to-market factor; meaning growth stocks, including technology, are effectively long-duration assets.",
+      "Weber showed that stocks with high cash flow duration have 1.10% lower monthly returns than short-duration stocks in the cross-section; factor models explain only 50% of this difference, and the difference is three times larger after periods of high investor sentiment. This finding warns that high duration does not necessarily yield higher expected returns.",
+      "Cochrane reports that a one percentage point increase in the dividend yield predicts roughly four percentage points higher returns, but the 9% coefficient of determination is not impressive. AQR research also found the link between interest rates and the performance of value versus growth stocks to be weak, unstable, and economically small, warning that factor timing based on interest rate signals is likely to perform poorly."
+     ]
+    },
+    {
+     "h": "Analytical framework: Three numbers for every rate shock",
+     "t": [
+      "The first number, the cost of technology equity capital: risk-free rate plus beta multiplied by the implied equity risk premium. The second number, the immediate price effect: the ratio of (r − g) before to after the shock minus one, which is compared with the linear approximation of duration multiplied by the rate change. The third number, the recovery horizon: immediate loss divided by the annual increase in expected return.",
+      "A complementary comparison is the CAPE earnings yield (inverse CAPE) versus the 10-year real yield. When this gap becomes negative, stocks offer little return premium against inflation-protected risk-free bonds, and sensitivity to any further increase in the cost of capital is higher."
+     ]
+    },
+    {
+     "h": "Example using today's data: A 28-basis-point shock on a hypothetical technology stock",
+     "t": [
+      "Step 1, market expected return: 4.96 + 4.62 = 9.58%. Step 2, cost of capital for a technology stock with a hypothetical beta of 1.2: 4.96 + 1.2 × 4.62 = 10.50%.",
+      "Step 3, with a hypothetical long-term growth of 7%, the Gordon duration is 1 / (0.1050 − 0.07) = 28.57 years. If the risk-free rate rises by the 28-basis-point increase in real yield and the risk premium remains constant, the cost of capital becomes 10.50 + 0.28 = 10.78%.",
+      "Step 4, exact price effect: (0.0350 / 0.0378 − 1) × 100 = −7.41%. Linear duration approximation: −28.57 × 0.28 = −8.00%; the difference between the two numbers is the convexity effect.",
+      "Step 5, recovery horizon: future expected return has risen by 0.28 percentage points; recovering the 7.41% loss with this surplus takes about 7.41 / 0.28 = 26.46 years, a number close to the stock's duration. The long-term shareholder is ultimately indifferent, but the short-term shareholder only experiences the loss.",
+      "Step 6, valuation gap: CAPE earnings yield is 1 / 38.3 × 100 = 2.61%, and against the 2.90% real yield, the gap is 2.61 − 2.90 = −0.29 percentage points negative."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The Gordon model is highly sensitive to the growth rate; if the hypothetical growth approaches the discount rate, duration and sensitivity become extremely large and the result becomes meaningless. Always test several growth scenarios.",
+      "An increase in the cost of capital is not always accompanied by a constant risk premium; in practice, earnings growth (like the 16.4% forecast for 2027) can neutralize or exacerbate the rate effect. Beta and growth are hypothetical.",
+      "Do not use this calculation for entry and exit timing; AQR evidence shows that timing based on interest rates performs poorly. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Take the risk-free rate and risk premium from the same source and the same date.",
+    "Calculate the implied duration of the stock from (r − g) and compare it with its beta and volatility.",
+    "Calculate the price effect using both the exact formula and the linear approximation.",
+    "Compare the loss recovery horizon with your own investment horizon.",
+    "Monitor the gap between the CAPE earnings yield and the real bond yield monthly."
+   ],
+   "mistakes": [
+    "Equating the price drop caused by a discount rate increase with a decrease in future expected returns; these two move in opposite directions.",
+    "Assuming that high duration always yields higher returns; cross-sectional evidence shows the contrary.",
+    "Using a growth rate close to the discount rate in the Gordon model.",
+    "Ignoring convexity and relying solely on the linear duration approximation for large shocks."
+   ],
+   "terms": [
+    [
+     "Cost of Equity",
+     "Expected return of shareholders; risk-free rate plus risk premium adjusted by beta."
+    ],
+    [
+     "Implied Equity Risk Premium",
+     "The risk premium that the current market price implies with expected cash flows."
+    ],
+    [
+     "Equity Duration",
+     "The time-weighted average of stock cash flows; a measure of price sensitivity to the discount rate."
+    ],
+    [
+     "Gordon Growth Model",
+     "A model that considers price to be next year's cash flow divided by the difference between the discount rate and growth."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2223,6 +2309,11 @@
    "by": "gemini",
    "from": "fa",
    "at": "2026-12-23T20:37:34+00:00"
+  },
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:01:49+00:00"
   }
  }
 }

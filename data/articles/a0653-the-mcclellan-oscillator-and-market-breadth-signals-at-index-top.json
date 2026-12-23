@@ -418,6 +418,178 @@
      "میزان مشارکت سهام در حرکت شاخص، با شمارش سهام صعودی و نزولی یا سهام بالای میانگین‌ها."
     ]
    ]
+  },
+  "en": {
+   "title": "The McClellan Oscillator and Market Breadth Signals at Index Peaks and Troughs",
+   "dek": "Learn how the McClellan Oscillator and its Summation Index measure stock participation at index peaks and troughs, and how to reconstruct hidden averages and tomorrow's participation threshold from today's published data.",
+   "sections": [
+    {
+     "h": "Context: The Index Rose, Market Breadth Lagged",
+     "t": [
+      "In the week ending December 21, the S&P 500 rose 5.22% to 7349.16, and the Nasdaq 100 closed the week up 7.5%, but the Russell 2000 rose only 2.87%; the spread between the Nasdaq 100 and the Russell was 4.63 percentage points.",
+      "Market breadth indicators were also inconsistent: in early December, only 36% of technology stocks had returned above their 50-day moving average, the equal-weighted S&P 500 had risen 5.9% since November 20 compared to 7.1% for the market-cap-weighted version, and the money flow breadth ratio had fallen from a peak of 80% to 45%.",
+      "In the December 22 NYSE data, the McClellan Oscillator is 96 and the Summation Index is -341, while they were 98 and -438 the previous day. The question of this article: What do these two numbers say, and what do they not say, about index peaks and troughs?"
+     ]
+    },
+    {
+     "h": "Concept: Two Exponential Averages of Net Advancing Stocks",
+     "t": [
+      "Market Breadth asks how many stocks are participating in the index's movement. The base input is \"Net Advances\": the number of advancing stocks minus declining stocks on any given day.",
+      "The McClellan Oscillator is the difference between the 19-day and 39-day exponential moving averages of these Net Advances. The smoothing factor for the 19-day average is 2 ÷ 20, or 0.1, and for the 39-day average is 2 ÷ 40, or 0.05; thus, the oscillator actually measures the momentum of participation, not its level.",
+      "The McClellan Summation Index is constructed from the daily sum of the oscillator and shows the medium-term trend of participation. A negative and downward-sloping value means that declining stocks have dominated in recent weeks, and its reversal from extreme negative values is usually associated with medium-term troughs.",
+      "The classic divergence is this: the price index makes a new high, but the oscillator or the Summation Index records a lower high; this means the growth is carried by fewer stocks. At troughs, conversely, breadth improvement before price can be a sign that forced selling has ended."
+     ]
+    },
+    {
+     "h": "Research Evidence: Simple Rules, Data Mining, and Market Breadth",
+     "t": [
+      "Brock, Lakonishok, and LeBaron (1992) tested two simple moving average and range breakout rules on the Dow Jones from 1897 to 1986; returns after buy signals were higher and less volatile than after sell signals, and returns after sell signals were negative.",
+      "Sullivan, Timmermann, and White (1999) re-evaluated the same set with 100 years of daily data and a \"reality check\" bootstrap method to control for the effect of data mining; the main lesson for any breadth indicator is that thresholds should not be tuned so that they appear perfect on historical data.",
+      "Simon and Wiggins (2001) showed that the volatility index, the put-to-call ratio, and the \"Trading Index\" (TRIN)—constructed from advancing and declining stocks and their volume—had significant predictive power for future S&P returns over 10, 20, and 30-day horizons from January 1989 to June 1999; meaning participation and sentiment indicators contain information at short horizons.",
+      "Baker and Wurgler (2006) showed that when investor sentiment is high, small, young, and volatile stocks have lower subsequent returns. The lagging of small-cap stocks in rallies can also be interpreted from this perspective."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Reading Breadth at Peaks and Troughs",
+     "t": [
+      "Near a peak: Observe three things together: the price high, the oscillator high, and the direction of the Summation Index. A price high without oscillator confirmation and with a negative Summation Index indicates weak participation, not the exact timing of a reversal.",
+      "Near a trough: The entry of the Summation Index into oversold territory followed by the oscillator's return above zero is a sign of selling exhaustion; look for confirmation in the improvement of the ratio of stocks above their moving averages.",
+      "Tomorrow's Threshold: From the moving average update relationship, one can calculate how many Net Advances are required for tomorrow's oscillator to rise. This number is not a signal; it is a metric to understand how much new participation a rally requires.",
+      "“At the bottom the crowd talks about the end of the world, at the top about a brand-new world; the world is the same in both, only the crowd's mood has changed.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Example on Today's Data: Reconstructing Averages from December 22 Data",
+     "t": [
+      "Step 1, Net Advances: 1385 advancing stocks minus 1278 declining stocks equals 107; relative to the sum of these two groups, 4.02%.",
+      "Step 2, Oscillator Change: From 98 to 96, which is -2. Since the oscillator change equals 0.05 × (Net Advances − yesterday's EMA19) − 0.05 × yesterday's oscillator, yesterday's EMA19 is approximately 49 and yesterday's EMA39 is approximately -49.",
+      "Step 3, Today's Averages: EMA19 becomes 54.8 and EMA39 becomes -41.2, and their difference is the 96 that was published; thus, the reconstruction is consistent.",
+      "Step 4, Tomorrow's Threshold: Tomorrow's oscillator will only rise if Net Advances are greater than EMA19 plus today's oscillator: approximately 150.8 stocks. December 22 was below this threshold with 107 stocks.",
+      "Step 5, Summation Index: -438 plus 96 equals -342, which is consistent with the published -341 except for rounding. The Summation Index is still negative, although it has improved by 97 units in one day; the 5.22% weekly growth of the S&P 500 has not yet been accompanied by a full improvement in participation."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Published figures are rounded, so reconstructed averages are approximate; a small change in decimals shifts the EMA19 estimate by several units.",
+      "NYSE advance/decline data also includes funds, preferred stocks, and fixed-income securities and is not always the same participation you see in the S&P 500 or Nasdaq.",
+      "Breadth divergence can last for months, and rules tuned on historical data are subject to data mining. Consider breadth as a complement to trend analysis, not a market timer for peaks or troughs. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have specified the source of the advance/decline data and the relevant exchange.",
+    "I have examined the oscillator and the Summation Index concurrently with the index price.",
+    "I have calculated the Net Advances threshold for the oscillator to rise.",
+    "I have reconciled breadth with the equal-weighted index and the percentage of stocks above moving averages.",
+    "I have applied oversold thresholds without optimizing them on historical data."
+   ],
+   "mistakes": [
+    "Equating breadth divergence with the exact timing of an index reversal.",
+    "Reading the oscillator without the Summation Index and the medium-term trend.",
+    "Comparing breadth data from one exchange with an index whose stocks are different.",
+    "Tuning thresholds on historical data so that signals appear perfect."
+   ],
+   "terms": [
+    [
+     "McClellan Oscillator",
+     "The difference between the 19-day and 39-day exponential moving averages of net advancing stocks; a metric of participation momentum."
+    ],
+    [
+     "McClellan Summation Index",
+     "The daily cumulative sum of the McClellan Oscillator; a metric of the medium-term market breadth trend."
+    ],
+    [
+     "Market Breadth",
+     "The extent of stock participation in index movement, by counting advancing and declining stocks or stocks above moving averages."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ئێسیلاتۆری مک‌کێلان و ئاماژەکانی پانتایی بازاڕ لە لوتکەکان و بنکەکانی پشکدا",
+   "dek": "فێرببن کە چۆن ئێسیلاتۆری مک‌کێلان و پاوانی کۆکردنەوەکەی بەشداربوونی پشکەکان لە لوتکەکان و بنکەکانی پشکدا دەپێون و چۆن لە داتای بڵاوکراوەی ئەمڕۆدا، ناونجە شاردراوەکە و ئاستانەی بەشداریی سبەی سەرلەنوێ دروست بکەنەوە.",
+   "sections": [
+    {
+     "h": "ژێرخانی بابەت: پشک بەرز بووەوە، پانتایی بازاڕ دواکەوت",
+     "t": [
+      "لەو هەفتەیەی کە لە 21ی کانوونی یەکەم کۆتایی هات، S&P 500 بە 5.22 درصد گەشە گەیشتە 7349.16 خاڵ و نێزداک 100 هەفتەکەی بە 7.5 درصد گەشە داخست، بەڵام ڕاسڵ 2000 تەنها 2.87 درصد بەرز بووەوە؛ مەودای نێوان نێزداک 100 و ڕاسڵ 4.63 خاڵی درصد بوو.",
+      "نیشانەکانی پانتایی بازاڕیش یەکدەست نەبوون: لە سەرەتای کانوونی یەکەمدا تەنها 36 درصدی پشکەکانی تەکنۆلۆژیا بۆ سەروی ناونجی 50 ڕۆژە گەڕابوونەوە، S&P 500 بە کێشی یەکسان لە 20ی تشرینی دووەمەوە 5.9 درصد بەرامبەر بە 7.1 درصدی وەشانە کێشراوەکە بەرز بووەوە و ڕێژەی پانتایی ڕێڕەوی پارە لە لوتکەی 80 درصدەوە گەیشتبووە 45 درصد.",
+      "لە داتای 22ی کانوونی یەکەمی بۆڕسەی نیویۆرکدا، ئێسیلاتۆری مک‌کێلان 96 و پاوانی کۆکردنەوە (Summation Index) -341ە، لە کاتێکدا ڕۆژی پێشوو 98 و -438 بوون. پرسیاری ئەم وتارە: ئەم دوو ژمارەیە دەربارەی لوتکەکان و بنکەکانی پشک چ دەڵێن و چ ناڵێن؟"
+     ]
+    },
+    {
+     "h": "چەمک: دوو ناونجی هێمایی لە خاوێنەی پشکە پێشڕەوەکان",
+     "t": [
+      "پانتایی بازاڕ (Market Breadth) دەپرسێت چەند پشک لە جووڵەی پشکدا بەشدارن. چوونەژووری بنەڕەتی «خاوێنی پێشڕەوەکان»ە: ژمارەی پشکە بەرزبووەوەکان کەمکردنەوەی دابەزیوەکان لە هەر ڕۆژێکدا.",
+      "ئێسیلاتۆری مک‌کێلان جیاوازیی ناونجی جووڵاوی هێمایی 19 ڕۆژە و 39 ڕۆژەی هەمان خاوێنی پێشڕەوەکانە. لێواری هاوسەنگکردنی ناونجی 19 ڕۆژە 2 ÷ 20 واتە 0.1 و ناونجی 39 ڕۆژە 2 ÷ 40 واتە 0.05ە؛ کەواتە ئێسیلاتۆری لە ڕاستیدا خێرایی بەشداری دەپێوێت، نەک ئاستەکەی.",
+      "پاوانی کۆکردنەوەی مک‌کێلان لە کۆکردنەوەی ڕۆژانەی ئێسیلاتۆری دروست دەبێت و ڕێڕەوی ناوەندماوەی بەشداری پیشان دەدات. بڕە نەرێنی و ڕوو بە خوارەکەی واتە لە هەفتەکانی ڕابردوودا پشکە دابەزیوەکان زاڵ بوون و گەڕانەوەی لە بڕە سنووردارە نەرێنییەکانەوە، بە معمول لەگەڵ بنکە ناوەندماوەکاندا دەبینرێت.",
+      "جیاوازی کلاسیک ئەوەیە: پاوانی نرخ لوتکەی نوێ دروست دەکات بەڵام ئێسیلاتۆری یان پاوانی کۆکردنەوە لوتکەیەکی نزمتر تۆمار دەکات؛ واتە گەشە لەسەر شانی پشکی کەمترە. لە بنکەکاندا بە پێچەوانەوە، باشتربوونی پانتایی پێش نرخ دەکرێت نیشانەی کۆتایی هاتنی فرۆشتنی ناچاری بێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: ڕێساکانی سادە، داتاکۆکردنەوە و پانتایی بازاڕ",
+     "t": [
+      "بروک، لاکۆنیشوک و لەبارۆن (1992) دوو ڕیسای سادەی ناونجی جووڵاو و شکاندنی مەودایان لەسەر دوجۆنز لە 1897 تا 1986 تاقی کردەوە; قازانج دوای ئاماژەکانی کڕین بەرزتر و کەم-لەرینەوەتر لە ئاماژەکانی فرۆشتن بوو و قازانج دوای ئاماژەکانی فرۆشتن نەرێنی بوو.",
+      "سالیڤان، تیمەرمان و وایت (1999) هەمان کۆمەڵەیان بە 100 ساڵ داتای ڕۆژانە و ڕێبازی بۆتستراپی «پشکنیونی ڕاستییەکان»ەوە سەرلەنوێ هەڵسەنگاندەوە بۆ ئەوەی کاریگەری داتاکۆکردنەوە کۆنترۆڵ بکەن؛ دەرسە سەرەکییەکە بۆ هەر پاوانی پانتاییەک ئەوەیە کە ئاستانەکان دەبێت بە جۆرێک ڕێکنەخرێن کە لەسەر ڕابردوو بێگەرد بن.",
+      "سایمون و ویگینز (2001) پیشانیان دا کە پاوانی لەرزین، ڕێژەی پوت بۆ کال و «پاوانی معاملاتی» (TRIN) کە لە پشکە پێشڕەو و پاشڕەو و قەبارەکەیان دروست دەبێت، لە کانوونی دووهەمی 1989 تا حوزەیرانی 1999 لە ئاسۆکانی 10، 20 و 30 ڕۆژەدا توانا پێشبینییەکی ماناداریان بۆ داهاتووی S&P هەبووە؛ واتە پاوانی بەشداری و خرۆشان لە ئاسۆی کورتاخایەنددا زانیارییان هەیە.",
+      "بەیکەر و ڤێرگڵەر (2006) پیشانیان دا کاتێک خرۆشانی وەبەرهێنەران بەرزە، پشکە بچووک، گەنج و پر-لەرینەوەکان قازانجی داهاتووی نزمتریان دەبێت. دواکەوتنی پشکە بچووکەکان لە ڕالییەکاندا لەم گۆشەیەشەوە شیاوی لێکدانەوەیە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: خوێندنەوەی پانتایی لە لوتکە و بنکەدا",
+     "t": [
+      "لە نزیک لوتکەدا: سێ شت بەیەکەوە ببینە؛ لوتکەی نرخ، لوتکەی ئێسیلاتۆری و ئاراستەی پاوانی کۆکردنەوە. لوتکەی نرخ بێ پەسەندکردنی ئێسیلاتۆری و بە پاوانی کۆکردنەوەی نەرێنییەوە، بەشداری لاواز پیشان دەدات، نەک کاتی وردی گەڕانەوە.",
+      "لە نزیک بنکەدا: چوونەژووری پاوانی کۆکردنەوە بۆ ناوچەی تێرێبوونی فرۆشتن و پاشان گەڕانەوەی ئێسیلاتۆری بۆ سەروی سفر، نیشانەی خاڵیبوونەوەی فرۆشتنە؛ پەسەندکردنەکەی لە باشتربوونی ڕێژەی پشکەکان لە سەروی ناونجەکانەوە بەدوایدا بگەڕێن.",
+      "ئاستانەی سبەی: لە پەیوەندی نوێکردنەوەی ناونجەکانەوە دەکرێت بژمێردرێت کە چەند ژمارە لە خاوێنی پێشڕەو پێویستە تا ئێسیلاتۆری سبەی بەرز ببێتەوە. ئەم ژمارەیە ئاماژە نییە؛ پێوەرێکە بۆ ئەوەی بزانن ڕالییەکە چەند بەشدارییەکی نوێی پێویستە.",
+      "«جەماوەر لە بنی نرخدا باسی کۆتاییی جیهان دەکات و لە لووتکەدا باسی جیهانێکی تازە؛ جیهان لە هەردوو حاڵەتدا هەمانە، تەنها حاڵی جەماوەر گۆڕاوە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: دروستکردنەوەی ناونجەکان لە داتای 22ی کانوونی یەکەم",
+     "t": [
+      "گامی 1، خاوێنی پێشڕەوەکان: 1385 پشکی پێشڕەو کەمکردنەوەی 1278 پاشڕەو یەکسانە بە 107؛ بەرامبەر بە کۆی ئەم دوو گرووپە 4.02 درصد.",
+      "گامی 2، گۆڕانی ئێسیلاتۆری: لە 98ەوە بۆ 96، واتە -2. لەبەر ئەوەی گۆڕانی ئێسیلاتۆری یەکسانە بە 0.05 × (خاوێنی پێشڕەوەکان − EMA19ی دوێنێ) − 0.05 × ئێسیلاتۆری دوێنێ، EMA19ی دوێنێ نزیکەی 49 و EMA39ی دوێنێ نزیکەی -49 بەدەست دێت.",
+      "گامی 3، ناونجەکانی ئەمڕۆ: EMA19 دەبێتە 54.8 و EMA39 دەبێتە -41.2 و جیاوازییەکەیان هەمان 96ە کە بڵاو کراوەتەوە؛ کەواتە دروستکردنەوەکە هاوسەنگە.",
+      "گامی 4، ئاستانەی سبەی: ئێسیلاتۆری سبەی تەنها کاتێک بەرز دەبێتەوە کە خاوێنی پێشڕەوەکان لە EMA19 سەرجەم ئێسیلاتۆری ئەمڕۆ زیاتر بێت: نزیکەی 150.8 پشک. ڕۆژی 22ی کانوونی یەکەم بە 107 پشکەوە لە ژێر ئەم ئاستانەیەدا بوو.",
+      "گامی 5، پاوانی کۆکردنەوە: -438 سەرجەم 96 یەکسانە بە -342 کە لەگەڵ -341ی بڵاوکراوەدا تەنها لەبەر خڕکردنەوەی یەکێکیان جیاوازە. پاوانی کۆکردنەوە هێشتا نەرێنییە، گەرچی لە یەک ڕۆژدا 97 خاڵ باشتر بووە؛ گەشەی هەفتانەی 5.22 درصدی S&P 500 هێشتا لەگەڵ باشتربوونی تەواوی بەشداریدا تێکەڵ نەبووە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت لەوان خۆ بە دوور بگرن",
+     "t": [
+      "ژمارە بڵاوکراوەکان خڕ کراونەتەوە، کەواتە ناونجە سەرلەنوێ دروستکراوەکان نزیکەیین؛ گۆڕانکارییەکی بچووک لە دەیییەکاندا، مەزەندەی EMA19 چەند خاڵێک دەجووڵێنێت.",
+      "داتای پێشڕەو و پاشڕەوی بۆڕسەی نیویۆرک سندوقەکان، پشکە نایابەکان و قەواڵەکانی داهاتی جێگریش لەخۆ دەگرێت و هەمیشە ئەو بەشدارییە نییە کە لە S&P 500 یان نێزداکدا دەیبینن.",
+      "جیاوازی پانتایی دەکرێت بۆ چەند مانگێک بەردەوام بێت و ئەو ڕێسایانەی لەسەر ڕابردوو ڕێکخراون لە ژێر کاریگەری داتاکۆکردنەوەدان. پانتایی بە تەواوکەری شیکاری ڕێڕەو بزانن، نەک کاتژمێری لوتکە یان بنکە. ئەم بابەتە پەروەردەییە، ڕێنمایی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "سەرچاوەی داتای پێشڕەو و پاشڕەو و بۆڕسەی پەیوەندیدارمم دیاری کردووە.",
+    "ئێسیلاتۆری و پاوانی کۆکردنەوەم لەگەڵ پاوانی نرخدا لە یەک کاتدا پشکنیوە.",
+    "ئاستانەی خاوێنی پێشڕەوەکان بۆ بەرزبوونەوەی ئێسیلاتۆری ژماردووە.",
+    "پانتاییم لەگەڵ پاوانی کێش-یەکسان و درصدی پشکەکان لە سەروی ناونجەکانەوە گونجاندووە.",
+    "ئاستانەکانی تێرێبوون بێ چاکسازی لەسەر ڕابردوو بە کار هێناوە."
+   ],
+   "mistakes": [
+    "یەکگرتنی جیاوازی پانتایی لەگەڵ کاتی وردی گەڕانەوەی پاوانی.",
+    "خوندنەوەی ئێسیلاتۆری بێ پاوانی کۆکردنەوە و ڕێڕەوی ناوەندماوە.",
+    "بەراوردکردنی داتای پانتایی بۆڕسەیەک لەگەڵ پاوانیک کە پشکەکانی جیاوازن.",
+    "ڕێکخستنی ئاستانەکان لەسەر ڕابردوو تا ئاماژەکان بێگەرد دەردەکەون."
+   ],
+   "terms": [
+    [
+     "McClellan Oscillator",
+     "جیاوازیی ناونجی جووڵاوی هێمایی 19 و 39 ڕۆژەی خاوێنی پشکە پێشڕەوەکان؛ پێوەری خێرایی بەشداری."
+    ],
+    [
+     "McClellan Summation Index",
+     "کۆکردنەوەی کۆکراوەی ڕۆژانەی ئێسیلاتۆری مک‌کێلان؛ پێوەری ڕێڕەوی ناوەندماوەی پانتایی بازاڕ."
+    ],
+    [
+     "Market Breadth",
+     "ڕێژەی بەشداری پشکەکان لە جووڵەی پاوانی، بە ژماردنی پشکە بەرزبووەوەکان و دابەزیوەکان یان پشکەکانی سەروی ناونجەکانەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2120,5 +2292,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:11:10+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:11:17+00:00"
+  }
  }
 }

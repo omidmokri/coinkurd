@@ -425,6 +425,182 @@
      "خرید اسناد خزانهٔ کوتاه‌مدت توسط فدرال رزرو برای نگه‌داشتن ذخایر بانک‌ها در سطح کافی."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the Impact of Central Bank Balance Sheet Changes on Currency Risk Premia",
+   "dek": "An educational guide on quantifying the contribution of relative central bank balance sheets to exchange rate movements and isolating it from currency risk premia, using recent Federal Reserve data, ECB and Bank of Japan decisions, and current EUR/USD pricing.",
+   "sections": [
+    {
+     "h": "Context: Treasury Buybacks and Rate Spreads",
+     "t": [
+      "Following a pause that began in mid-August, the Federal Reserve has resumed Reserve Management Purchases (RMP): approximately $10 billion in short-term Treasury bills between December 14 and January 14, plus $12.4 billion in replacement purchases. The Federal Reserve's assets stand at approximately $6.7 trillion and, according to the same report, may grow by $100 to $200 billion.",
+      "Simultaneously, rate paths have diverged: the Federal Reserve raised the target range to 4.00%–4.25%, the European Central Bank increased the deposit rate from 2.50% to 2.75%, and the Bank of Japan raised its policy rate from 1.25% to 1.50%.",
+      "In the provided data, EUR/USD has a one-year change of -9.14% at 1.069, the Dollar Index is up 7.85% at 106.16 points, and USD/JPY is at 161.684 yen. The question this article addresses: what share of these movements can be attributed to relative balance sheet changes and what share to currency risk premia?"
+     ]
+    },
+    {
+     "h": "Concept: Relative Balance Sheet, Interest Rate Parity, and Risk Premia",
+     "t": [
+      "According to Uncovered Interest Parity (UIP), a high-yield currency should depreciate by the interest rate differential to equalize returns between two currencies. Any excess return remaining after this adjustment is the \"Currency Risk Premium\"; that is, the compensation an investor demands for bearing the risk of holding a currency.",
+      "Lustig, Roussanov, and Verdelhan demonstrated that a large portion of the excess return differential between currencies is explained by a global \"slope factor,\" and in subsequent research, they showed that the excess return of the \"dollar carry\" is compensation for selling the dollar during bad times, when the price of risk in the U.S. is high. Thus, the currency risk premium is not constant and changes with the risk cycle.",
+      "A central bank's balance sheet enters this equation through three channels: changes in short-term money market rate spreads, changes in expectations regarding future policy (the signaling channel), and changes in the relative supply of safe assets for each currency, which directly affects the risk premium. The key variable is the size of one central bank's balance sheet \"relative to\" another, not its absolute size."
+     ]
+    },
+    {
+     "h": "Research Evidence: The 0.35 Elasticity and QT Asymmetry",
+     "t": [
+      "Dedola, Georgiadis, Gräb, and Mehl (2021) in the Journal of Monetary Economics, by instrumenting relative balance sheet changes with QE announcements, concluded that QE policies have a large and persistent effect on exchange rates.",
+      "A summary of this same research in the ECB Research Bulletin clarifies the figures: if the ECB's balance sheet grows by 1 percentage point relative to the Federal Reserve over 9 months, the euro ends up approximately 0.35% below its baseline path after 9 months. A typical QE announcement has increased the relative balance sheet by about 20% and weakened the euro by about 7%; the ratio of these two is the 0.35 elasticity.",
+      "The same source, using the 0.35 elasticity, estimated that the 16 percentage point expansion of the Federal Reserve's balance sheet relative to the ECB after March 2020 should have strengthened the euro by approximately 5.6%.",
+      "On the tightening side, reviewing the QT experience in various countries shows that QT announcements raise government bond yields and that active QT has a larger effect than passive QT, but its impact on government bond pricing and liquidity has not been significant. Therefore, one should not uncritically extrapolate the QE-era elasticity to the QT era."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Decomposing Currency Movements into Three Components",
+     "t": [
+      "Step 1, Balance Sheet Growth: Extract the one-year change in \"securities held outright\" for each central bank from the official report (for the Federal Reserve, Table H.4.1) and convert it to a percentage.",
+      "Step 2, Relative Balance Sheet: Subtract the domestic bank's balance sheet growth from the foreign bank's growth. A positive number means the foreign monetary policy has been relatively more expansionary.",
+      "Step 3, Balance Sheet Component: Multiply the relative balance sheet by the elasticity. The 0.35 elasticity is an estimate for a specific currency pair and period; consider it a starting point, not a global constant.",
+      "Step 4, Residual: The actual movement minus the balance sheet component is the share of the rate spread and risk premium. A large residual in the same direction as dollar strengthening during volatile periods is consistent with the interpretation of the dollar carry and counter-cyclical risk premia.",
+      "The total balance sheet is not the same as \"bank reserves\"; also read the asset composition (short-term bills vs. mortgage-backed securities) and liabilities such as the Treasury account and reverse repos alongside the total figure."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Federal Reserve, ECB, and EUR/USD",
+     "t": [
+      "Step 1, One-year growth of Federal Reserve securities: In Table H.4.1, securities held outright are $6,478,384 million, which is an increase of $224,296 million compared to a year ago. The previous year's value was $6,254,088 million, and the growth is 3.59%.",
+      "The composition has also changed: Treasury bills are up $394,370 million, and the change in mortgage-backed securities was -$184,116 million; meaning the growth came from the shortest maturities.",
+      "Step 2, Relative Balance Sheet: Assume the ECB's balance sheet has shrunk by 5% over the same period (hypothetical; replace with the actual figure from the ECB's weekly report). The Federal Reserve's balance sheet has grown by approximately 8.59 percentage points relative to the ECB.",
+      "Step 3, Balance Sheet Component: With an elasticity of 0.35, this change alone should have strengthened the euro by approximately 3.01% against the dollar.",
+      "Step 4, Residual: The actual change in EUR/USD over the same year was -9.14%. The gap between the actual movement and the balance sheet component is 12.15 percentage points to the euro's detriment; this is the share of the rate spread and risk premium. At today's rates, the difference between the Federal Reserve's policy rate and the ECB's deposit rate is 1.5 percentage points, which explains only a small part of this gap.",
+      "Step 5, Impact of the New Program: The $10 billion purchase plus $12.4 billion in replacements equals $0.0224 trillion, or 0.33% of the $6.7 trillion in assets. A $100 to $200 billion growth means 1.49% to 2.99%; with an elasticity of 0.35 and assuming the ECB balance sheet remains constant (a simplifying assumption), the balance sheet component for the euro is a 0.52% to 1.05% strengthening.",
+      "“A central bank's balance sheet is not just an accounting figure; it is a map of every crisis it has weathered and every rescue it has not yet taken back.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Execution Risk and Mistakes to Avoid",
+     "t": [
+      "The 0.35 elasticity was estimated from the QE period and the euro-dollar pair; for the yen, where the Bank of Japan raised rates with a 7-to-2 vote, or for QT periods, a separate elasticity must be estimated.",
+      "Reserve Management Purchases are conducted with the technical goal of providing reserves, and the market may not interpret them as a policy signal like QE; in this case, the signaling channel is nearly zero and the impact on the currency is smaller than the estimate.",
+      "The currency risk premium is counter-cyclical; in volatile days, it may completely mask the balance sheet effect. Do not consider the example's residual as a price forecast. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have calculated the balance sheet growth for both central banks from official reports and for the same time interval.",
+    "I have constructed the relative balance sheet, not just the figure for one bank.",
+    "I have applied the elasticity by citing the source, currency pair, and its period.",
+    "I have examined the asset composition (short-term or long-term) alongside the total figure.",
+    "I have compared the residual with the rate spread to clarify the share of the risk premium."
+   ],
+   "mistakes": [
+    "Equating Reserve Management Purchases with QE and expecting the same effect on the exchange rate.",
+    "Using the absolute size of a balance sheet instead of the relative size of two central banks.",
+    "Extrapolating the expansion-era elasticity to the balance sheet contraction era without testing.",
+    "Ignoring the counter-cyclical risk premium and attributing the entire currency movement to monetary policy."
+   ],
+   "terms": [
+    [
+     "Currency Risk Premium",
+     "The excess return of holding a currency after deducting the interest rate differential; the same as the deviation from Uncovered Interest Parity."
+    ],
+    [
+     "Relative Balance Sheet",
+     "The size of a central bank's balance sheet relative to the central bank of the counter-currency; the primary explanatory variable in estimating the effect of QE on the exchange rate."
+    ],
+    [
+     "Reserve Management Purchases",
+     "The purchase of short-term Treasury bills by the Federal Reserve to keep bank reserves at a sufficient level."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمکردنەوەی کاریگەری گۆڕانکارییەکانی هاوسەنگیی بانکی ناوەندی لەسەر پریمیمی مەترسیی دراو",
+   "dek": "فێربوونی کەمکردنەوەی پشکی هاوسەنگیی ڕێژەیی بانکی ناوەندی لە جووڵەی نرخی دراو و جیاکردنەوەی لە پریمیمی مەترسی، بە بەکارهێنانی داتای نوێی فیدراڵ ڕیزێڤ، بڕیارەکانی ECB و بانکی ژاپۆن و نرخی ئەمڕۆی EUR/USD.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: کڕینەوەی ئۆراقی خەزێنە و جیاوازیی نرخەکان",
+     "t": [
+      "فیدراڵ ڕیزێڤ دوای وەستانێک کە لە ناوەڕاستی ئاب دەستی پێکردبوو، کڕینی بەڕێوەبردنی یەدەگ (RMP)ی دەست پێکردووەتەوە: نزیکەی 10 ملیار دۆلار سەنەدی خەزێنەی کورتخایەن لە نێوان 14 کانوونی یەکەم و 14 کانوونی دووەم، لەگەڵ 12.4 ملیار دۆلار کڕینی جێگرەوە. داراییەکانی فیدراڵ ڕیزێڤ نزیکەی 6.7 تریلیۆن دۆلارە و بەپێی هەمان ڕاپۆرت لەوانەیە 100 بۆ 200 ملیار دۆلار گەورەتر ببێت.",
+      "هاوکات ڕێڕەوی نرخەکان لە یەک جیا بوونەتەوە: فیدراڵ ڕیزێڤ بازنەی نرخەکەی بۆ 4.00 بۆ 4.25 لەسەد بەرز کردەوە، بانکی ناوەندی ئەوروپا نرخی سپاردەی لە 2.50 بۆ 2.75 لەسەد گەیاند و بانکی ژاپۆن نرخی سیاسەتی لە 1.25 بۆ 1.50 لەسەد زیاد کرد.",
+      "لە داتای سایتەکەدا، EUR/USD بە 1.069 گۆڕانکاریی ساڵانەی -9.14 لەسەدی هەیە، شاخصی دۆلار بە 106.16 یەکە 7.85 لەسەد بەرز بووەتەوە و USD/JPY لە 161.684 یەنە. پرسیاری ئەم وتارە: چ پشکێک لەم جووڵانە دەکرێت بۆ گۆڕانکاریی ڕێژەیی هاوسەنگییەکان بگەڕێندرێتەوە و چ پشکێک بۆ پریمیمی مەترسیی دراو؟"
+     ]
+    },
+    {
+     "h": "چەمک: هاوسەنگیی ڕێژەیی، یەکسانیی نرخی سوود و پریمیمی مەترسی",
+     "t": [
+      "بەپێی یەکسانیی داپۆشراوی نرخی سوود (UIP)، دراوی خاوەن سوودی بەرز دەبێت بە ئەندازەی جیاوازیی نرخەکان دابەزێت تا قازانجی دوو دراوەکە یەکسان بێت. هەرچەند قازانجی زیادە دوای ئەم ڕێکخستنە بمێنێتەوە، «پریمیمی مەترسیی دراو» (Currency Risk Premium)ە؛ واتە ئەو پاداشتەی وەبەرهێنەر بۆ بەرگەگرتنی مەترسیی هەڵگرتنی دراوێک داوای دەکات.",
+      "لۆستیگ، ڕۆسانۆڤ و ڤێردێلان نیشانیان دا بەشێکی گەورەی جیاوازیی قازانجی زیادە لە نێوان دراوەکاندا «عاملێکی لێژی»ی جیهانی ڕوونی دەکاتەوە، و لە توێژینەوەی دواتردا نیشانیان دا قازانجی زیادەی «کری دۆلار» قەرەبوویەکە بۆ فرۆشتنی دۆلار لە سەردەمی خراپدا، کاتێک نرخی مەترسی لە ئەمریکا بەرزە. کەواتە پریمیمی مەترسیی دراو جێگیر نییە و لەگەڵ سووڕی مەترسیدا دەگۆڕێت.",
+      "هاوسەنگیی بانکی ناوەندی لە سێ کەناڵەوە دەچێتە ناو ئەم هاوکێشەیەوە: گۆڕانی جیاوازیی نرخە کورتخایەنەکانی بازاڕی پارە، گۆڕانی چاوەڕوانییەکان دەربارەی سیاسەتی داهاتوو (کەناڵی ئاماژەدان) و گۆڕانی دابینکردنی ڕێژەیی داراییە ئەمنەکانی هەر دراوێک کە ڕاستەوخۆ کاریگەری لەسەر پریمیمی مەترسی دادەنێت. گۆڕەکی سەرەکی، قەبارەی هاوسەنگیی بانکی ناوەندی «بەراورد بە» ئەوی ترە، نەک قەبارەی ڕەهای ئەو."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: کشانی 0.35 و نایەکسانیی QT",
+     "t": [
+      "دەدۆلا، گێۆرگیادیس، گراب و مێهل (2021) لە Journal of Monetary Economics بە ئامرازکردنی گۆڕانی هاوسەنگیی ڕێژەیی لەگەڵ ڕاگەیاندنەکانی QE گەیشتنە ئەو ئەنجامەی کە سیاسەتەکانی QE کاریگەریی گەورە و بەردەوامیان لەسەر نرخی دراو هەیە.",
+      "کورتەی هەمان توێژینەوە لە بولتەنی توێژینەوەیی ECB ژمارەکان ڕوون دەکاتەوە: ئەگەر هاوسەنگیی ECB بەراورد بە فیدراڵ ڕیزێڤ لە ماوەی 9 مانگدا 1 یەکەی لەسەدی گەورەتر ببێت، یۆرۆ دوای 9 مانگ نزیکەی 0.35 لەسەد لە خوار ڕێڕەوی بنەڕەتییەوە دەبێت. ڕاگەیاندنێکی ئاسایی QE هاوسەنگیی ڕێژەیی نزیکەی 20 لەسەد بەرز کردووەتەوە و یۆرۆی نزیکەی 7 لەسەد دابەزاندووە؛ ڕێژەی ئەم دووانە هەمان کشانی 0.35ە.",
+      "هەمان سەرچاوە بە کشانی 0.35 مەزەندەی کرد کە گەورەبوونی 16 یەکەی لەسەدی هاوسەنگیی فیدراڵ ڕیزێڤ بەراورد بە ECB دوای ئازاری 2020 دەبوایە یۆرۆی نزیکەی 5.6 لەسەد بەهێز کردبێت.",
+      "لە لایەنی گرژبووندا، پێداچوونەوەی ئەزموونی QT لە وڵاتانی جیاوازدا نیشانی دەدات ڕاگەیاندنی QT قازانجی ئۆراقی دەوڵەتی بەرز دەکاتەوە و QTی چالاک کاریگەریی گەورەتری لە QTی پاسیڤ هەیە، بەڵام کاریگەرییەکەی لەسەر نرخاندن و نەقدبوونەوەی ئۆراقی دەوڵەتی بەرچاو نەبووە. کەواتە نابێت کشانی سەردەمی QE بە بێ گۆڕان بۆ سەردەمی QT بەکار بهێنرێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: شیکردنەوەی جووڵەی دراو بۆ سێ بەش",
+     "t": [
+      "هەنگاوی یەکەم، گەشەی هاوسەنگی: گۆڕانی ساڵانەی «ئۆراقی هەڵگیراو بە شێوەی یەکلاکەرەوە»ی هەر بانکی ناوەندی لە ڕاپۆرتی فەرمی (بۆ فیدراڵ ڕیزێڤ، خشتەی H.4.1) دەربهێنن و بیکەن بە لەسەد.",
+      "هەنگاوی دووەم، هاوسەنگیی ڕێژەیی: گەشەی هاوسەنگیی بانکی ناوخۆیی لە گەشەی بانکی دەرەکی کەم بکەن. ژمارەی ئەرێنی واتە سیاسەتی دراویی دەرەکی بە ڕێژەیی فراوانتر بووە.",
+      "هەنگاوی سێیەم، بەشی هاوسەنگی: هاوسەنگیی ڕێژەیی لە کشانەکەدا لێکبدەن. کشانی 0.35 مەزەندەی جووتە دراوێک و ماوەیەکە؛ وەک خاڵی دەستپێک سەیری بکەن، نەک جێگیری جیهانی.",
+      "هەنگاوی چوارەم، پاشماوە: جووڵەی ڕاستەقینە کەمکردنەوەی بەشی هاوسەنگی، پشکی جیاوازیی نرخەکان و پریمیمی مەترسییە. پاشماوەی گەورە و هاوئاراستە لەگەڵ بەهێزبوونی دۆلار لە سەردەمە پڕمەترسییەکاندا، لەگەڵ تەعبیری کری دۆلار و پریمیمی مەترسیی دژە-سووڕی گونجاوە.",
+      "هاوسەنگیی گشتی لەگەڵ «یەدەگی بانکەکان» یەک نییە؛ تێکەڵەی دارایی (سەنەدی کورتخایەن بەرامبەر ئۆراقی ڕەهنی) و قەرزەکانی وەک حیسابی خەزێنە و ڕیڤێرس-ڕیپۆش لە تەنیشت ژمارەی گشتی بخوێننەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: فیدراڵ ڕیزێڤ، ECB و EUR/USD",
+     "t": [
+      "هەنگاوی 1، گەشەی ساڵانەی ئۆراقی فیدراڵ ڕیزێڤ: لە خشتەی H.4.1، ئۆراقی هەڵگیراو 6,478,384 ملیۆن دۆلارە کە بەراورد بە ساڵێک پێشتر 224,296 ملیۆن دۆلار زیادی کردووە. بڕی ساڵی پێشوو 6,254,088 ملیۆن دۆلار و گەشەکە 3.59 لەسەدە.",
+      "تێکەڵەکەش گۆڕاوە: سەنەدی خەزێنە 394,370 ملیۆن دۆلار بەرز بووەتەوە و گۆڕانی ئۆراقی ڕەهنی -184,116 ملیۆن دۆلار بووە؛ واتە گەشەکە لە کورتترین ماوەکانەوە هاتووە.",
+      "هەنگاوی 2، هاوسەنگیی ڕێژەیی: گریمانە بکەن هاوسەنگیی ECB لە هەمان ماوەدا 5 لەسەد بچووک بووبێتەوە (گریمانەیی؛ ژمارەی ڕاستەقینە لە ڕاپۆرتی هەفتانەی ECB جێگیر بکەن). هاوسەنگیی فیدراڵ ڕیزێڤ بەراورد بە ECB نزیکەی 8.59 یەکەی لەسەدی گەورەتر بووە.",
+      "هەنگاوی 3، بەشی هاوسەنگی: بە کشانی 0.35، ئەم گۆڕانە بە تەنیا دەبوایە یۆرۆی نزیکەی 3.01 لەسەد بەرامبەر دۆلار بەهێز بکردایە.",
+      "هەنگاوی 4، پاشماوە: گۆڕانی ڕاستەقینەی EUR/USD لە هەمان ساڵدا -9.14 لەسەد بووە. جیاوازیی جووڵەی ڕاستەقینە و بەشی هاوسەنگی 12.15 یەکەی لەسەدە بە زیانی یۆرۆ؛ ئەمە پشکی جیاوازیی نرخەکان و پریمیمی مەترسییە. بە نرخەکانی ئەمڕۆ، جیاوازیی نرخی سیاسەتی فیدراڵ ڕیزێڤ و نرخی سپاردەی ECB 1.5 یەکەی لەسەدە کە تەنیا بەشێکی بچووکی ئەم جیاوازییە ڕوون دەکاتەوە.",
+      "هەنگاوی 5، کاریگەریی بەرنامەی نوێ: کڕینی 10 ملیار دۆلاری لەگەڵ 12.4 ملیار جێگرەوە یەکسانە بە 0.0224 تریلیۆن دۆلار یان 0.33 لەسەدی داراییەکانی 6.7 تریلیۆنی. گەشەی 100 بۆ 200 ملیار دۆلاری واتە 1.49 بۆ 2.99 لەسەد؛ بە کشانی 0.35 و جێگیرمانی هاوسەنگیی ECB (گریمانەی ئاسانکار) بەشی هاوسەنگی بۆ یۆرۆ 0.52 بۆ 1.05 لەسەد بەهێزبوونە.",
+      "«باڵانسی بانکی ناوەندی تەنها ژمارەیەکی ژمێریاری نییە؛ نەخشەی هەموو ئەو قەیرانانەیە کە پێیاندا تێپەڕیوە و هەموو ئەو یارمەتییانەی هێشتا وەری نەگرتوونەتەوە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "کشانی 0.35 لە سەردەمی QE و جووتە یۆرۆ-دۆلار مەزەندە کراوە؛ بۆ یەن، کە بانکی ژاپۆن نرخەکەی بە دەنگی 7 بە 2 بەرز کردەوە، یان بۆ سەردەمەکانی QT دەبێت کشانی جیاواز مەزەندە بکرێت.",
+      "کڕینی بەڕێوەبردنی یەدەگ بە ئامانجی تەکنیکیی دابینکردنی یەدەگ ئەنجام دەدرێت و بازاڕ لەوانەیە وەک QE وەک ئاماژەی سیاسەتی لێک نەداتەوە؛ لەم حاڵەتەدا کەناڵی ئاماژەدان نزیکەی سفر و کاریگەری لەسەر دراو بچووکتر لە مەزەندەکەیە.",
+      "پریمیمی مەترسیی دراو دژە-سووڕییە؛ لە ڕۆژە پڕمەترسییەکاندا لەوانەیە کاریگەریی هاوسەنگی بە تەواوی داپۆشێت. پاشماوەی نموونەکە بە پێشبینیی نرخ مەزانن. ئەم بابەتە فێرکارییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "گەشەی هاوسەنگیی هەردوو بانکی ناوەندیم لە ڕاپۆرتی فەرمی و بۆ ماوەیەکی زمانیی یەکسان حیساب کردووە.",
+    "هاوسەنگیی ڕێژەییم دروست کردووە، نەک تەنیا ژمارەی بانکێک.",
+    "کشانەکەم بە ئاماژەدان بە سەرچاوە، جووتە دراو و ماوەکەی بەکار هێناوە.",
+    "تێکەڵەی داراییەکان (کورتخایەن یان درێژخایەن)م لە تەنیشت ژمارەی گشتی لێک داوەتەوە.",
+    "پاشماوەکەم لەگەڵ جیاوازیی نرخەکان بەراورد کردووە تا پشکی پریمیمی مەترسی ڕوون ببێتەوە."
+   ],
+   "mistakes": [
+    "یەکگرتنی کڕینی بەڕێوەبردنی یەدەگ لەگەڵ QE و چاوەڕوانیی هەمان کاریگەری لەسەر نرخی دراو.",
+    "بەکارهێنانی قەبارەی ڕەهای هاوسەنگی لە جیاتی قەبارەی ڕێژەییی دوو بانکی ناوەندی.",
+    "گشتاندنی کشانی سەردەمی فراوانبوون بۆ سەردەمی گرژبوونی هاوسەنگی بە بێ تاقیکردنەوە.",
+    "پشتگوێخستنی پریمیمی مەترسیی دژە-سووڕی و گەڕاندنەوەی کۆی جووڵەی دراو بۆ سیاسەتی دراویی."
+   ],
+   "terms": [
+    [
+     "Currency Risk Premium",
+     "قازانجی زیادەی هەڵگرتنی دراوێک دوای کەمکردنەوەی جیاوازیی نرخی سوود؛ هەمان لادان لە یەکسانیی داپۆشراوی نرخی سوود."
+    ],
+    [
+     "Relative Balance Sheet",
+     "قەبارەی هاوسەنگیی بانکی ناوەندی بەراورد بە بانکی ناوەندیی دراوی بەرامبەر؛ گۆڕەکی ڕوونکەرەوەی سەرەکی لە مەزەندەی کاریگەریی QE لەسەر نرخی دراو."
+    ],
+    [
+     "Reserve Management Purchases",
+     "کڕینی سەنەدی خەزێنەی کورتخایەن لەلایەن فیدراڵ ڕیزێڤ بۆ هێشتنەوەی یەدەگی بانکەکان لە ئاستی پێویستدا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2169,5 +2345,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:11:17+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:11:24+00:00"
+  }
  }
 }

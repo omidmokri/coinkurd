@@ -427,6 +427,186 @@
      "قاعدهٔ افشای ماهانهٔ کیفیت اجرا توسط مراکز اجرا در بازار آمریکا که اصلاحیهٔ آن از 2026 اجرایی شده است."
     ]
    ]
+  },
+  "en": {
+   "title": "Payment for Order Flow (PFOF) and Retail Execution Quality",
+   "dek": "Learn how Payment for Order Flow works, why it is significant in stocks and options, and how to quantify the true cost of execution using effective spread, price improvement, and Rule 605 reports.",
+   "sections": [
+    {
+     "h": "Context: Nearly $3 billion for retail option orders",
+     "t": [
+      "According to a Hedgeweek report on December 15, 2026, market makers paid nearly $3 billion for retail option order flow in the first nine months of 2026; more than double the amount paid for stock orders. Jane Street held about 17% of the market with $461 million, Citadel Securities paid over $1 billion, and Dash-IMC paid about $790 million, with these three accounting for about 80% of total payments.",
+      "The same report states that the average bid-ask spread for options expiring within a week is 12.6%, and retail traders account for more than half of the activity in zero-days-to-expiration (0DTE) options on the S&P 500.",
+      "The S&P 500 index closed at 7349.16 on December 21, with a weekly change of 5.22%; the VIX was at 17.0. In weeks when implied volatility declines, the option spread and the value of retail order flow are a matter of calculation for the market maker, not conjecture."
+     ]
+    },
+    {
+     "h": "Concept: Broker, Wholesaler, and Routing Conflicts of Interest",
+     "t": [
+      "In PFOF, the broker sends the customer's order to a wholesaler or market maker instead of an exchange and receives payment in return. The market maker finds retail orders valuable because they generally have less information about the future direction of price; part of the spread profit reaches the customer as price improvement, and part reaches the broker as PFOF.",
+      "The correct metric for execution quality is the \"effective spread\": twice the distance of the execution price from the bid-ask midpoint. Price improvement means executing better than the best quoted price. The main question is not whether PFOF exists, but whether the customer's total cost, including the effective spread, is higher or lower than the alternative path.",
+      "Ernst and Spatt also highlight a second conflict of interest: because PFOF is much larger in options than in stocks, the broker has an incentive to steer the customer toward an asset class that yields higher payments."
+     ]
+    },
+    {
+     "h": "Research Evidence: Stocks, Options, and Retail Trader Behavior",
+     "t": [
+      "Ernst and Spatt show that in stocks, PFOF is small and retail traders receive meaningful price improvement, especially when the spread is at the minimum; however, in single-stock options, PFOF is large and retail traders receive less price improvement and worse prices from market makers who pay PFOF to the broker.",
+      "Schwarz, Barber, Huang, Jorion, and Odean, using 85,000 simultaneous market orders in six accounts at five brokers, showed that the average round-trip cost at the account level varies from 0.07% to 0.46%, excluding commissions. This dispersion arises because wholesalers provide different prices to different brokers for the same trade, and the difference in PFOF does not explain this large dispersion.",
+      "Battalio, Griffith, and Van Ness showed in the options market that some brokers sell marketable orders and send non-marketable limit orders to exchanges with large liquidity rebates; however, evidence from the PHLX protocol change shows that sending limit orders to exchanges that purchase order flow can improve their execution quality. This means the effect of PFOF depends on the order type.",
+      "Barber et al., using Robinhood user data, showed that the average 20-day abnormal return for highly bought stocks is -4.7%; the behavioral cost of a retail trader can be larger than the execution cost."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Measuring Execution Quality in Four Steps",
+     "t": [
+      "Read Rule 605 reports: The 2024 amendments by the U.S. Securities and Exchange Commission have been effective since August 1, 2026, and make it more feasible to compare execution quality across venues.",
+      "Measure the effective spread directly: Compare your execution price with the midpoint at the time of submission; the test by Schwarz et al. showed that brokers receive different prices for the same order.",
+      "Separate the asset class: A good result in stocks does not generalize to options, because PFOF is larger there and price improvement is lower.",
+      "Separate the order type: For non-marketable limit orders, the fill rate and speed are more important than price improvement.",
+      "“Smart regulation does not tame the market; it sets rules in which transparency is cheaper than deception.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Hidden Costs in Stocks and Options",
+     "t": [
+      "Step 1, Reconciling market data: $461 million equals 0.461 and $790 million equals 0.79 billion dollars; thus, the three market makers have paid at least $2.251 billion in total. If this figure is about 80% of the total, the entire market is about $2.81 billion, which is consistent with \"nearly $3 billion\". Since option payments are more than double those of stocks, stock PFOF in the same period was less than $1.5 billion.",
+      "Step 2, Stock execution cost: For a hypothetical $10,000 trade, the round-trip cost is $7 in the best account and $46 in the worst; a $39 difference. With 100 hypothetical round-trips per year, this difference reaches $3,900, while the commission for both is displayed as zero.",
+      "Step 3, Option execution cost: For a hypothetical option with an expiration of less than a week and a $2 premium, a 12.6% spread means $0.252; executing a market order on the opposite side costs half that, i.e., $0.126 per underlying share, which reaches $12.6 per contract with a 100-share contract multiplier. The round-trip is $25.2 or 12.6% of the premium.",
+      "Step 4, Comparison: The stock round-trip cost in the worst account is 0.46% of the trade, but in short-term options, it is 12.6% of the premium; a ratio of about 27.4 times. This gap explains why option PFOF is larger and why the order path matters more there."
+     ]
+    },
+    {
+     "h": "Execution Risk and Mistakes to Avoid",
+     "t": [
+      "\"Zero commission\" does not mean zero cost; the 0.07% to 0.46% dispersion of round-trip costs in the Schwarz et al. test was measured without commissions.",
+      "In short-term options, a market order on a 12.6% spread can consume a large portion of the expected return before any price movement.",
+      "Rule 605 reports are averages and the composition of orders is not the same across brokers; comparing them raw without separating by size and order type is misleading.",
+      "PFOF alone is not a criterion for good or bad execution; the criteria are effective spread and fill rate. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Read your broker's and their wholesalers' routing disclosure and Rule 605 reports.",
+    "Calculate the effective spread of your last few trades relative to the midpoint.",
+    "Evaluate the execution quality of stocks and options separately.",
+    "In short-term options, prefer limit orders over market orders and record the fill rate.",
+    "Multiply the annual round-trip cost by your actual number of trades."
+   ],
+   "mistakes": [
+    "Equating zero commission with zero execution cost.",
+    "Generalizing the result of price improvement in stocks to the options market.",
+    "Using market orders in illiquid options with wide spreads.",
+    "Judging a broker solely based on the presence or absence of PFOF."
+   ],
+   "terms": [
+    [
+     "Payment for Order Flow (PFOF)",
+     "The amount a market maker pays a broker to receive retail customer orders."
+    ],
+    [
+     "Price Improvement",
+     "Executing an order at a price better than the best quoted market price."
+    ],
+    [
+     "Effective Spread",
+     "Twice the distance of the execution price from the midpoint; a metric for the true cost of execution."
+    ],
+    [
+     "Rule 605",
+     "The rule for monthly disclosure of execution quality by execution venues in the U.S. market, the amendment of which has been effective since 2026."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پارەدان بۆ ڕێڕەوی فەرمانەکان (PFOF) و کوالێتیی جێبەجێکردن بۆ مامەڵەکارانی تاک",
+   "dek": "فێربە کە پارەدان بۆ ڕێڕەوی فەرمانەکان چۆن کار دەکات، بۆچی لە پشکە بچووکەکان و بژاردەکاندا (Options) گەورەیە، و چۆن تێچووی ڕاستەقینەی جێبەجێکردن بە بەکارهێنانی جیاوازیی نرخ (Effective Spread)، باشترکردنی نرخ و ڕاپۆرتەکانی Rule 605 دەگۆڕین بۆ ژمارە.",
+   "sections": [
+    {
+     "h": "چوارچێوەی بابەت: نزیکەی 3 ملیار دۆلار بۆ فەرمانەکانی بژاردەی تاک",
+     "t": [
+      "بەپێی ڕاپۆرتی Hedgeweek لە 15ی کانوونی یەکەمی 2026، بازاڕسازەکان لە نۆ مانگی یەکەمی 2026 نزیکەی 3 ملیار دۆلاریان بۆ ڕێڕەوی فەرمانەکانی بژاردەی تاک داوە؛ ئەمە زیاتر لە دوو هێندەی ئەو بڕەیە کە بۆ فەرمانەکانی پشک دراوە. Jane Street بە 461 ملیۆن دۆلار نزیکەی 17 لەسەدی بازاڕی بەدەستەوە بووە، Citadel Securities زیاتر لە 1 ملیار دۆلار و Dash-IMC نزیکەی 790 ملیۆن دۆلاریان داوە و ئەم سێ کۆمپانیایە پێکەوە نزیکەی 80 لەسەدی پارەدانەکانیان کۆنترۆڵ کردووە.",
+      "هەمان ڕاپۆرت دەڵێت تێکڕای جیاوازیی نرخی پێشنیارکراو (Spread) بۆ ئەو بژاردانەی لە ماوەی یەک هەفتەدا کاتیان بەسەر دەچێت 12.6 لەسەدە و مامەڵەکارانی تاک زیاتر لە نیوەی چالاکیی بژاردە سفر-ڕۆژەکان (0DTE) لەسەر S&P 500 پێکدەهێنن.",
+      "پێوەرەی S&P 500 لە 21ی کانوونی یەکەم لە 7349.16 داخرا و گۆڕانکاریی هەفتانەکەی 5.22 لەسەد بوو؛ VIXیش لە 17.0 بوو. لەو هەفتانەی کە نائارامیی گریمانەکراو (Implied Volatility) دادەبەزێت، جیاوازیی نرخی بژاردەکان و بەهای ڕێڕەوی فەرمانی تاک بۆ بازاڕساز بابەتێکی حیسابکردنە، نەک خەمڵاندن."
+     ]
+    },
+    {
+     "h": "چەمک: برۆکەر، فرۆشیاری گەورە و ناکۆکیی بەرژەوەندییەکان لە ئاراستەکردندا",
+     "t": [
+      "لە PFOFدا، برۆکەر فەرمانی کڕیار لەبری ئەوەی بۆ بۆرسە بینێرێت، بۆ فرۆشیارێکی گەورە (Wholesaler) یان بازاڕساز دەنێرێت و لە بەرامبەردا پارە وەردەگرێت. بازاڕساز فەرمانی تاک بە بەنرخ دەزانێت، چونکە بەگشتی زانیاریی کەمتری لەسەر ئاراستەی داهاتووی نرخ هەیە؛ بەشێک لە قازانجی جیاوازیی نرخ بە شێوەی باشترکردنی نرخ (Price Improvement) دەگاتە کڕیار و بەشێکیشی بە شێوەی PFOF دەگاتە برۆکەر.",
+      "پێوەری دروستی کوالێتیی جێبەجێکردن «جیاوازیی نرخی کاریگەر» (Effective Spread)ە: دوو هێندەی مەودای نێوان نرخی جێبەجێکراو و خاڵی ناوەندیی نرخی کڕین و فرۆشتن. باشترکردنی نرخ واتە جێبەجێکردن بە نرخێکی باشتر لە باشترین نرخی ڕاگەیەندراو. پرسیاری سەرەکی ئەوە نییە کە ئایا PFOF بوونی هەیە، بەڵکو ئەوەیە کە تێچووی کۆی کڕیار، بە جیاوازیی نرخی کاریگەرەوە، لە ڕێگەی جێگرەوە زیاترە یان کەمتر.",
+      "Ernst و Spatt ئاماژە بە ناکۆکییەکی تری بەرژەوەندی دەکەن: چونکە PFOF لە بژاردەکاندا زۆر گەورەترە لە پشکەکان، برۆکەر هاندراوە کڕیار بەرەو داراییەک ڕابکێشێت کە پارەدانی زیاتری هەیە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: پشک، بژاردە و ڕەفتاری مامەڵەکەری تاک",
+     "t": [
+      "Ernst و Spatt نیشانی دەدەن کە لە پشکەکاندا PFOF بچووکە و مامەڵەکارانی تاک باشترکردنی نرخی بەرچاو وەردەگرن، بەتایبەت کاتێک جیاوازیی نرخ لە کەمترین ئاستدایە؛ بەڵام لە بژاردەی پشکە تاکەکاندا PFOF گەورەیە و مامەڵەکارانی تاک لەو بازاڕسازانەی کە PFOF بە برۆکەر دەدەن، باشترکردنی نرخی کەمتر و نرخی خراپتر وەردەگرن.",
+      "Schwarz، Barber، Huang، Jorion و Odean بە 85000 فەرمانی بازاڕی هاوکات لە شەش هەژمار لای پێنج برۆکەر نیشانیان دا کە تێکڕای تێچووی هاتووچۆ لە ئاستی هەژماردا لە 0.07 لەسەد تا 0.46 لەسەد دەگۆڕێت، بەبێ کۆمیسیۆن. ئەم جیاوازییە لەوەوەیە کە فرۆشیارە گەورەکان بۆ هەمان مامەڵە بە برۆکەرە جیاوازەکان نرخی جیاواز دەدەن و جیاوازیی PFOF ئەم جیاوازییە گەورەیە ڕوون ناکاتەوە.",
+      "Battalio، Griffith و Van Ness لە بازاڕی بژاردەکاندا نیشانیان دا هەندێک برۆکەر فەرمانە جێبەجێکراوەکان دەفرۆشن و فەرمانە سنووردارە جێبەجێ نەکراوەکان بۆ ئەو بۆرسانە دەنێرن کە داشکاندنی گەورەی نەختینەییان هەیە؛ بەڵام بەڵگەی گۆڕانی پرۆتۆکۆلی PHLX نیشانی دەدات ناردنی فەرمانی سنووردار بۆ ئەو بۆرسانەی ڕێڕەوی فەرمان دەکڕن دەتوانێت کوالێتیی جێبەجێکردنی باشتر بکات. واتە کاریگەریی PFOF بە جۆری فەرمانەوە بەستراوەتەوە.",
+      "Barber و هاوکارانی لە داتای بەکارهێنەرانی Robinhood نیشانیان دا تێکڕای قازانجی نائاسایی 20 ڕۆژە بۆ پشکە زۆر کڕدراوەکانی ڕۆژ یەکسانە بە -4.7 لەسەد؛ تێچووی ڕەفتاریی مامەڵەکەری تاک دەکرێت لە تێچووی جێبەجێکردن گەورەتر بێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێوانی کوالێتیی جێبەجێکردن لە چوار هەنگاودا",
+     "t": [
+      "ڕاپۆرتەکانی Rule 605 بخوێننەوە: هەموارکردنەوەکانی 2024ی کۆمیسیۆنی بۆرسەی ئەمریکا لە 1ی ئابی 2026 جێبەجێ کراون و بەراوردکردنی کوالێتیی جێبەجێکردن لە نێوان ناوەندەکاندا ئاسانتر دەکەن.",
+      "جیاوازیی نرخی کاریگەر بە ڕاستەوخۆ بپێون: نرخی جێبەجێکردنی خۆتان لەگەڵ خاڵی ناوەندیی کاتی ناردن بەراورد بکەن؛ تاقیکردنەوەی Schwarz و هاوکارانی نیشانی دا برۆکەرەکان بە فەرمانی یەکسان نرخی جیاواز وەردەگرن.",
+      "جۆری داراییەکە جیا بکەنەوە: ئەنجامی باش لە پشکەکاندا بۆ بژاردەکان ناگشتێنرێت، چونکە PFOF لەوێ گەورەترە و باشترکردنی نرخ کەمترە.",
+      "جۆری فەرمانەکە جیا بکەنەوە: بۆ فەرمانی سنوورداری جێبەجێ نەکراو، ڕێژە و خێرایی پڕبوونەوە گرنگترە لە باشترکردنی نرخ.",
+      "«ڕێکخستنی زیرەک بازاڕ دەستەمۆ ناکات؛ یاسا دادەنێت بە شێوەیەک کە ڕوونی لە فێڵ هەرزانتر بێت.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: تێچووی شاراوە لە پشک و بژاردەکاندا",
+     "t": [
+      "هەنگاوی 1، گونجاندنی داتاکانی بازاڕ: 461 ملیۆن دۆلار یەکسانە بە 0.461 و 790 ملیۆن دۆلار یەکسانە بە 0.79 ملیار دۆلار؛ کەواتە سێ بازاڕساز پێکەوە لانیکەم 2.251 ملیار دۆلاریان داوە. ئەگەر ئەم ژمارەیە نزیکەی 80 لەسەدی کۆی گشتی بێت، کۆی بازاڕەکە نزیکەی 2.81 ملیار دۆلار دەبێت کە لەگەڵ «نزیکەی 3 ملیار دۆلار» دەگونجێت. چونکە پارەدانی بژاردە زیاتر لە دوو هێندەی پشکەکانە، PFOFی پشکەکان لەم ماوەیەدا کەمتر لە 1.5 ملیار دۆلار بووە.",
+      "هەنگاوی 2، تێچووی جێبەجێکردنی پشک: بۆ مامەڵەیەکی گریمانەیی 10000 دۆلاری، تێچووی هاتووچۆ لە باشترین هەژماردا 7 دۆلار و لە خراپتریندا 46 دۆلارە؛ جیاوازییەکە 39 دۆلارە. بە 100 هاتووچۆی گریمانەیی لە ساڵێکدا، ئەم جیاوازییە دەگاتە 3900 دۆلار، لە کاتێکدا کۆمیسیۆنی هەردووکیان سفر نیشان دەدرێت.",
+      "هەنگاوی 3، تێچووی جێبەجێکردنی بژاردە: بۆ بژاردەیەکی گریمانەیی بە کاتی بەسەرچوونی کەمتر لە یەک هەفتە و پریمیمی 2 دۆلار، جیاوازیی نرخی 12.6 لەسەدی واتە 0.252 دۆلار؛ جێبەجێکردنی فەرمانی بازاڕ لە لایەنی بەرامبەردا نیوەی ئەوە، واتە 0.126 دۆلار بۆ هەر پشکێکی بنەڕەتی، تێچووی هەیە کە بە لێکدانی گرێبەستی 100 دەگاتە 12.6 دۆلار لە هەر گرێبەستێکدا. هاتووچۆ 25.2 دۆلار یان 12.6 لەسەدی پریمیمە.",
+      "هەنگاوی 4، بەراورد: تێچووی هاتووچۆی پشک لە خراپترین هەژماردا 0.46 لەسەدی مامەڵەکەیە، بەڵام لە بژاردەی کورتخایەندا 12.6 لەسەدی پریمیمە؛ ڕێژەیەک نزیکەی 27.4 هێندە. هەمان کەلێن ڕوون دەکاتەوە بۆچی PFOFی بژاردە گەورەترە و بۆچی ڕێڕەوی فەرمان لەوێ گرنگیی زیاتری هەیە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "«کۆمیسیۆنی سفر» بە واتای تێچووی سفر نییە؛ جیاوازیی 0.07 تا 0.46 لەسەدی تێچووی هاتووچۆ لە تاقیکردنەوەی Schwarz و هاوکارانیدا بەبێ کۆمیسیۆن پێوانە کراوە.",
+      "لە بژاردە کورتخایەنەکاندا، فەرمانی بازاڕ لەسەر جیاوازیی نرخی 12.6 لەسەدی دەتوانێت بەشێکی گەورەی قازانجی چاوەڕوانکراو پێش هەر جووڵەیەکی نرخ بەکار بهێنێت.",
+      "ڕاپۆرتەکانی Rule 605 تێکڕان و تێکەڵەی فەرمانەکان لە نێوان برۆکەرەکاندا یەکسان نییە؛ بەراوردکردنی خاوی ئەوان بەبێ جیاکردنەوەی قەبارە و جۆری فەرمان هەڵخەڵەتێنەرە.",
+      "PFOF بە تەنیا پێوەری باشی یان خراپیی جێبەجێکردن نییە؛ پێوەرەکە، جیاوازیی نرخی کاریگەر و ڕێژەی پڕبوونەوەیە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕاپۆرتەکانی ئاشکراکردنی ئاراستەکردن و Rule 605ی برۆکەر و فرۆشیارە گەورەکانی بخوێننەوە.",
+    "جیاوازیی نرخی کاریگەری چەند مامەڵەی کۆتایی خۆتان بەرامبەر بە خاڵی ناوەندی حیساب بکەن.",
+    "کوالێتیی جێبەجێکردنی پشک و بژاردەکان بە جیا هەڵسەنگێنن.",
+    "لە بژاردە کورتخایەنەکاندا، فەرمانی سنووردار لەسەر فەرمانی بازاڕ هەڵبژێرن و ڕێژەی پڕبوونەوە تۆمار بکەن.",
+    "تێچووی هاتووچۆی ساڵانە لەگەڵ ژمارەی مامەڵە ڕاستەقینەکانی خۆتان لێک بدەن."
+   ],
+   "mistakes": [
+    "یەکخستنی کۆمیسیۆنی سفر لەگەڵ تێچووی جێبەجێکردنی سفر.",
+    "گشتاندنی ئەنجامی باشترکردنی نرخ لە پشکەکاندا بۆ بازاڕی بژاردەکان.",
+    "بەکارهێنانی فەرمانی بازاڕ لە بژاردە کەم-نەختینەییەکاندا بە جیاوازیی نرخی پان.",
+    "دادوەری لەسەر برۆکەر تەنیا لەسەر بنەمای بوون یان نەبوونی PFOF."
+   ],
+   "terms": [
+    [
+     "Payment for Order Flow (PFOF)",
+     "ئەو بڕە پارەیەی بازاڕساز بە برۆکەر دەیدات بۆ وەرگرتنی فەرمانی کڕیارانی تاک."
+    ],
+    [
+     "Price Improvement",
+     "جێبەجێکردنی فەرمان بە نرخێک باشتر لە باشترین نرخی ڕاگەیەندراوی بازاڕ."
+    ],
+    [
+     "Effective Spread",
+     "دوو هێندەی مەودای نرخی جێبەجێکردن لە خاڵی ناوەندی؛ پێوەری تێچووی ڕاستەقینەی جێبەجێکردن."
+    ],
+    [
+     "Rule 605",
+     "یاسای ئاشکراکردنی مانگانەی کوالێتیی جێبەجێکردن لەلایەن ناوەندەکانی جێبەجێکردن لە بازاڕی ئەمریکادا کە هەموارکردنەوەکەی لە 2026 جێبەجێ کراوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1588,5 +1768,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:06:37+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:06:42+00:00"
+  }
  }
 }

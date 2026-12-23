@@ -354,6 +354,168 @@
      "میزان هم‌حرکتی بازده یک سهم با بازار و صنعت؛ بالا بودن آن نشانهٔ اطلاعات خاص کمتر در قیمت است."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the impact of passive flows on market anomalies",
+   "dek": "An educational guide to quantifying the impact of passive flows on stock market anomalies: from the $2 trillion ETF record in 2026 to evidence of anomaly decay and the risk premium of high-ETF-ownership stocks, with step-by-step calculations.",
+   "sections": [
+    {
+     "h": "Context: The record year for ETFs and index rebalancing",
+     "t": [
+      "Investors allocated approximately $2 trillion to U.S. exchange-traded funds (ETFs) and products in 2026; nearly 40 percent more than in 2025. Equity funds attracted about $1.3 trillion, compared to $921.4 billion the previous year, and for every $1 of inflow into small-cap funds, $41 went into large-cap funds.",
+      "In the same month, the annual Nasdaq-100 index rebalancing was executed prior to the December 21 market open, and JPMorgan strategists estimated that the seasonal pension fund rebalancing would generate approximately $140 billion in stock purchases. According to site data, the S&P 500 returned 8.48 percent over one year, and the Russell 2000 returned 7.49 percent over the same period."
+     ]
+    },
+    {
+     "h": "Concept: Inelastic demand and cross-sectional anomalies",
+     "t": [
+      "An anomaly is a pattern in cross-sectional stock returns that risk models do not explain, such as the value or momentum effect. Its survival depends on two forces: the mispricing that creates it and the arbitrage capital that eliminates it. Passive flow plays no conscious role in either; it buys a basket in proportion to index weights, regardless of valuation.",
+      "This characteristic creates two channels of impact. The information channel: when a larger share of ownership is held by funds that do not purchase fundamental information, the incentive for information production and price quality may diminish. The non-fundamental demand channel: money flowing into and out of a fund through the creation and redemption mechanism exerts pressure on all stocks in the basket simultaneously.",
+      "“Markets add up individual decisions and impose the sum on everyone; no one sets the price of bread alone, yet everyone pays it.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Anomaly decay and the ETF footprint",
+     "t": [
+      "McLean and Pontiff, by examining 97 predictor variables from 79 studies, showed that out-of-sample portfolio returns are 26 percent lower, and 58 percent lower after publication; meaning about 32 percent of the decline is attributed to post-publication informed trading. Furthermore, the correlation between predictor portfolios increases after publication; a sign of trading overlap.",
+      "Chordia, Subrahmanyam, and Tong report that the strategy returns based on index anomalies have nearly halved following decimalization, and that hedge fund assets, short selling, and factor turnover have driven this decline. Novy-Marx and Velikov also show that most anomalies with a monthly one-way turnover of less than 50 percent still have a significant net spread after transaction costs.",
+      "Regarding ETFs, Ben-David, Franzoni, and Moussawi show in the Journal of Finance that stocks with higher ETF ownership exhibit higher volatility and stronger negative autocorrelation, and earn a risk premium of up to 56 basis points per month. Israeli, Lee, and Sridharan also associate increased ETF ownership with higher transaction costs, a lower earnings response coefficient, reduced analyst coverage, and increased return comovement."
+     ]
+    },
+    {
+     "h": "Analytical framework: Three metrics for quantifying the impact of passive flow",
+     "t": [
+      "The first metric, flow asymmetry intensity: the ratio of money inflow into large-cap funds versus small-cap funds. The higher this ratio, the more inelastic buying pressure is concentrated on large-cap stocks, and anomalies that work in small-cap stocks are less affected or benefited by this flow.",
+      "The second metric, post-publication decay: adjust the gross premium of each anomaly by the 58 percent post-publication decay factor and then subtract transaction costs. The third metric, ETF ownership per stock: in stocks with high ownership, a portion of the excess return may be compensation for non-fundamental volatility risk, rather than the discovery of a new anomaly."
+     ]
+    },
+    {
+     "h": "Example using today's data: From fund flows to net anomaly premium",
+     "t": [
+      "Step 1, equity flow growth: inflows into equity funds reached $1.3 trillion (i.e., 1300 billion dollars) from $921.4 billion; a growth of 41.09 percent.",
+      "Step 2, size asymmetry: if small-cap funds attracted $20.8 billion and a 1 to 41 ratio holds, the implied inflow into large-cap funds is approximately $852.8 billion.",
+      "Step 3, anomaly decay: for a hypothetical anomaly with an in-sample premium of 1 percent per month, the expected post-publication premium is 0.42 percent. If the hypothetical transaction cost is 0.15 percent per month, the net premium reaches 0.27 percent.",
+      "Step 4, comparison with ETF premium: a premium of 56 basis points, i.e., 0.56 percent per month, for stocks with high ETF ownership, is approximately 6.72 percent per year on a simple basis; larger than the 3.24 percent annual net premium of our hypothetical anomaly. Thus, in stocks with high ETF ownership, separating these two sources of return is essential.",
+      "Step 5, cross-sectional pressure: the estimated rebalancing purchase increased from $100 to $140 billion, a 40 percent increase in one week. The one-year return gap between the S&P 500 and the Russell 2000 is 0.99 percentage points; a difference that, given the 41-to-1 flow ratio, is much smaller than intuitively expected."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The relationship between ETF ownership and stock characteristics is endogenous: funds hold stocks that are more liquid to begin with. Causal inference without exogenous events, such as index inclusion or rebalancing, is risky. Also, the version of the Israeli et al. research cited here is a working paper, and the details of the estimates should be reviewed in the full text.",
+      "Anomaly decay is not uniform; McLean and Pontiff show that post-publication decline is greater for predictors with higher in-sample returns, and residual returns are higher in illiquid stocks with high idiosyncratic risk. Actual execution in these stocks is more costly.",
+      "This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record the large-to-small fund flow ratio every quarter.",
+    "Adjust the premium of every anomaly with post-publication decay.",
+    "Measure the strategy's monthly turnover against a 50 percent threshold.",
+    "Include each stock's ETF ownership as a control variable.",
+    "Mark index rebalancing dates on your trading calendar."
+   ],
+   "mistakes": [
+    "Attributing any excess return in high-ETF-ownership stocks to an anomaly.",
+    "Using the in-sample premiums from papers as future expectations.",
+    "Ignoring transaction costs in high-turnover strategies.",
+    "Drawing causal conclusions from the correlation between fund growth and anomaly decay."
+   ],
+   "terms": [
+    [
+     "Passive Flow",
+     "Money flow invested in stocks without fundamental analysis and in proportion to index weights."
+    ],
+    [
+     "Post-publication Decay",
+     "The decline in an anomaly's return following the publication of research regarding it."
+    ],
+    [
+     "Return Synchronicity",
+     "The degree of a stock's return comovement with the market and industry; a high level is a sign of less idiosyncratic information in the price."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمیکردنی کاریگەریی تەوژمە ناچالاکەکان لەسەر ئەنۆمالییەکانی بازاڕ",
+   "dek": "فێرکاریی کەمیکردنی کاریگەریی تەوژمە ناچالاکەکان لەسەر ئەنۆمالییەکانی بازاڕی پشک: لە تۆمارکردنی ٢ تریلیۆن دۆلاری سندووقە مامەڵەپێکراوەکان لە ٢٠٢٦ەوە تا بەڵگەکانی داکشانی ئەنۆمالییەکان و قازانجی مەترسیی پشکە خاوەندارێتی بەرزەکانی ETF، بە ئەژمارکردنی هەنگاو بە هەنگاو.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ساڵی تۆمارکردنی سندووقە مامەڵەپێکراوەکان و ڕێکخستنەوەی پێوەرەکان",
+     "t": [
+      "سەرمایەگوزاران لە ٢٠٢٦ نزیکەی ٢ تریلیۆن دۆلاریان سپاردە سندووق و بەرهەمە مامەڵەپێکراوەکانی ئەمریکی (ETF)؛ نزیکەی ٤٠ لەسەد زیاتر لە ٢٠٢٥. سندووقەکانی پشک نزیکەی ١.٣ تریلیۆن دۆلاریان ڕاکێشا، بەرامبەر بە ٩٢١.٤ ملیار دۆلاری ساڵی پێشوو، و بەرامبەر بە هەر ١ دۆلار هاتنەژوورەوە بۆ سندووقەکانی کۆمپانیا بچووکەکان، ٤١ دۆلار چوو بۆ سندووقەکانی کۆمپانیا گەورەکان.",
+      "لە هەمان مانگدا ڕێکخستنەوەی ساڵانەی پێوەری Nasdaq-100 پێش کردنەوەی بازاڕ لە ٢١ی کانوونی یەکەم جێبەجێ کرا و ستراتیجنوسانی JPMorgan مەزەندەیان کرد ڕێکخستنەوەی وەرزیی سندووقەکانی خانەنشینی نزیکەی ١٤٠ ملیار دۆلار کڕینی پشک دروست بکات. لە داتای ماڵپەڕەکەدا، S&P 500 لە ساڵێکدا ٨.٤٨ لەسەد و ڕاسڵ ٢٠٠٠ لە هەمان ماوەدا ٧.٤٩ لەسەد قازانجیان داوە."
+     ]
+    },
+    {
+     "h": "چەمک: داواکاریی بێ-کێش و ئەنۆمالییە کاتییەکان",
+     "t": [
+      "ئەنۆمالی (Anomaly) بریتییە لە نەخشەیەک لە قازانجی کاتیی پشکەکان کە مۆدێلەکانی مەترسی ڕوونی ناکەنەوە، وەک کاریگەریی بەها یان مۆمێنتەم. مانەوەی بە دوو هێزەوە بەستراوەتەوە: هەڵەی نرخاندن کە دروستی دەکات و سەرمایەی ئاربیتراژی کە لەناوی دەبات. تەوژمی ناچالاک (Passive Flow) لە هیچ کامیاندا ڕۆڵی ئاگایانەی نییە؛ سەبەتەیەک بە ڕێژەی کێشی پێوەرەکە دەکڕێت، بێ گوێدانە نرخاندن.",
+      "ئەم تایبەتمەندییە دوو کەناڵی کاریگەری دروست دەکات. کەناڵی زانیاری: کاتێک بەشێکی زیاتری خاوەندارێتی لە دەستی سندووقگەلێکدایە کە زانیاریی بنەڕەتی ناکڕن، هاندانی بەرهەمهێنانی زانیاری و کوالێتیی نرخ ڕەنگە کەم ببێتەوە. کەناڵی داواکاریی نا-بنەڕەتی: هاتنەژوورەوە و دەرچوونی پارە بۆ سندووق لە ڕێگەی میکانیزمی دروستکردن و کڕینەوەی یەکەکان، بە شێوەیەکی هاوکات گوشار دەخاتە سەر هەموو پشکەکانی سەبەتەکە.",
+      "«بازاڕەکان بڕیارە تاکەکەسییەکان کۆ دەکەنەوە و ئەنجامەکەی بەسەر هەموواندا دەسەپێنن؛ کەس بە تەنها نرخی نان دیاری ناکات، بەڵام هەمووان دەیدەن.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: داکشانی ئەنۆمالییەکان و شوێنپێی سندووقە مامەڵەپێکراوەکان",
+     "t": [
+      "مکلین و پۆنتیف بە لێکۆڵینەوە لە ٩٧ گۆڕەکی پێشبینیکەر لە ٧٩ توێژینەوەدا نیشانیان دا قازانجی سەبەتەکان لە دەرەوەی نموونە ٢٦ لەسەد و دوای بڵاوبوونەوە ٥٨ لەسەد کەمترە؛ واتە نزیکەی ٣٢ لەسەد کەمبوونەوە بۆ مامەڵەی ئاگادارانە لە دوای بڵاوبوونەوە دەگەڕێتەوە. هەروەها پەیوەندیی نێوان سەبەتە پێشبینیکەرەکان دوای بڵاوبوونەوە لەگەڵ یەکتر بەرز دەبێتەوە؛ نیشانەی یەکتربڕینی مامەڵەکانە.",
+      "چۆردیا، سوبرامانیام و تۆنگ ڕاپۆرت دەکەن قازانجی ستراتیژییەک کە لەسەر ئەنۆمالییەکانی پێوەر بنیات نراوە، دوای دەیەییبوونی نرخەکان نزیکەی نیوە بووەتەوە و سەرمایەی سندووقەکانی پاراستنی مەترسی، فرۆشتنی قەرز و سووڕی مامەڵەکان هۆکاری ئەم کەمبوونەوەیە بوون. نۆڤی-مارکس و ڤێلیکۆڤیش نیشانی دەدەن زۆربەی ئەو ئەنۆمالییانەی کە سووڕی یەک-لایەنەی مانگانەیان کەمتر لە ٥٠ لەسەدە، دوای تێچووی مامەڵە هێشتا سپریدی پوختی ماناداریان هەیە.",
+      "سەبارەت بە سندووقە مامەڵەپێکراوەکان، بێن-دەیڤید، فرانزۆنی و مووساوی لە Journal of Finance نیشانی دەدەن ئەو پشکانەی خاوەندارێتی ETF-یان بەرزترە، نائارامیی زیاتر و خۆپەیوەندیی نەرێنیی بەهێزتریان هەیە و تا ٥٦ یەکەی بنەڕەتی لە مانگێکدا قازانجی مەترسی بەدەست دەهێنن. ئیسرائیلی، لی و سریدهاران-یش بەرزبوونەوەی خاوەندارێتی ETF بە تێچووی مامەڵەی بەرزتر، کەمبوونەوەی کۆئێفیسیێنتی کاردانەوە بە قازانجی داهاتوو، کەمبوونەوەی ڕووپۆشی شیکاران و بەرزبوونەوەی هاو-جووڵەیی قازانج پەیوەندیدار دەزانن."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ پێوەر بۆ کەمیکردنی کاریگەریی تەوژمی ناچالاک",
+     "t": [
+      "پێوەری یەکەم، توندیی نایەکسانیی تەوژم: ڕێژەی هاتنەژوورەوەی پارە بۆ سندووقە گەورەکان بەرامبەر بە سندووقە بچووکەکان. هەرچەند ئەم ڕێژەیە بەرزتر بێت، گوشاری کڕینی بێ-کێش زیاتر لەسەر پشکە گەورەکان چڕ دەبێتەوە و ئەو ئەنۆمالییانەی لە پشکە بچووکەکاندا کار دەکەن، کەمتر لەم تەوژمە زیان یان قازانج دەبینن.",
+      "پێوەری دووەم، داکشانی دوای بڵاوبوونەوە: قازانجی پوختی هەر ئەنۆمالییەک بە کۆئێفیسیێنتی کەمبوونەوەی ٥٨ لەسەدی دوای بڵاوبوونەوە ڕێک بخەن و پاشان تێچووی مامەڵە کەم بکەنەوە. پێوەری سێیەم، خاوەندارێتی ETF لە هەر پشکێکدا: لە پشکە خاوەندارێتی بەرزەکاندا، بەشێک لە قازانجی زیادە ڕەنگە قەرەبووی مەترسیی نائارامیی نا-بنەڕەتی بێت، نەک دۆزینەوەی ئەنۆمالییەکی نوێ."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لە تەوژمی سندووقەکانەوە تا قازانجی پوختی ئەنۆمالی",
+     "t": [
+      "هەنگاوی ١، گەشەی تەوژمی پشک: هاتنەژوورەوە بۆ سندووقەکانی پشک لە ٩٢١.٤ ملیار دۆلارەوە گەیشتە ١.٣ تریلیۆن، واتە ١٣٠٠ ملیار دۆلار؛ گەشەیەک بە ڕێژەی ٤١.٠٩ لەسەد.",
+      "هەنگاوی ٢، نایەکسانیی قەبارە: ئەگەر سندووقەکانی کۆمپانیا بچووکەکان ٢٠.٨ ملیار دۆلاریان ڕاکێشابێت و ڕێژەی ١ بە ٤١ جێگیر بێت، هاتنەژوورەوەی ناڕاستەوخۆ بۆ سندووقەکانی کۆمپانیا گەورەکان نزیکەی ٨٥٢.٨ ملیار دۆلارە.",
+      "هەنگاوی ٣، داکشانی ئەنۆمالی: بۆ ئەنۆمالییەکی گریمانەیی بە قازانجی ناو-نموونەیی ١ لەسەد لە مانگێکدا، قازانجی چاوەڕوانکراو دوای بڵاوبوونەوە ٠.٤٢ لەسەد دەبێت. ئەگەر تێچووی مامەڵەی گریمانەیی ٠.١٥ لەسەد لە مانگێکدا بێت، قازانجی پوخت دەگاتە ٠.٢٧ لەسەد.",
+      "هەنگاوی ٤، بەراورد لەگەڵ قازانجی ETF: قازانجی ٥٦ یەکەی بنەڕەتی، واتە ٠.٥٦ لەسەد لە مانگێکدا، بۆ پشکە خاوەندارێتی ETF بەرزەکان، بە شێوەیەکی سادەی ساڵانە نزیکەی ٦.٧٢ لەسەد دەبێت؛ گەورەتر لە قازانجی پوختی ساڵانەی ٣.٢٤ لەسەدی ئەنۆمالییە گریمانەییەکەمان. کەواتە لە پشکە خاوەندارێتی بەرزەکانی ETF، جیاکردنەوەی ئەم دوو سەرچاوەی قازانجە پێویستە.",
+      "هەنگاوی ٥، گوشاری کاتی: مەزەندەی کڕینی ڕێکخستنەوە لە ١٠٠ ملیارەوە گەیشتە ١٤٠ ملیار دۆلار، واتە ٤٠ لەسەد بەرزبوونەوە لە هەفتەیەکدا. جیاوازیی قازانجی ساڵانەی S&P 500 و ڕاسڵ ٢٠٠٠-یش ٠.٩٩ یەکەی سەدییە؛ جیاوازییەک کە بە ڕێژەی ٤١ بە ١-ی تەوژمەکان زۆر بچووکترە لە چاوەڕوانیی هزری."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "پەیوەندیی خاوەندارێتی ETF و تایبەتمەندییەکانی پشک ناوەکییە: سندووقەکان ئەو پشکانە دەهێڵنەوە کە لە سەرەتاوە نەختینەییترن. گەیشتن بە ئەنجامی هۆکاری بەبێ ڕووداوی دەرەکی، وەک هاتنەژوورەوە بۆ پێوەر یان ڕێکخستنەوەی، پڕمەترسییە. هەروەها وەشانی ئاماژەپێکراوی ئەم بابەتە لە توێژینەوەی ئیسرائیلی و هاوکارانی وەشانی کارە و وردەکاریی مەزەندەکان دەبێت لە دەقی تەواودا بپشکنرێت.",
+      "داکشانی ئەنۆمالی یەکسان نییە؛ مکلین و پۆنتیف نیشانی دەدەن داکشانی دوای بڵاوبوونەوە بۆ پێشبینیکەرەکان بە قازانجی ناو-نموونەیی بەرزتر، زیاترە و لە پشکە کەم-نەختینەییەکان و خاوەن مەترسیی تایبەتی بەرزدا قازانجی ماوە زیاترە. جێبەجێکردنی ڕاستەقینە لەم پشکانەدا تێچووی زیاتری هەیە.",
+      "ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێژەی تەوژمی سندووقە گەورەکان بۆ بچووکەکان لە هەر وەرزێکدا تۆمار بکە.",
+    "قازانجی هەر ئەنۆمالییەک بە داکشانی دوای بڵاوبوونەوە ڕێک بخە.",
+    "سووڕی مانگانەی ستراتیژەکە بە ئاستەنگی ٥٠ لەسەد بپێوە.",
+    "خاوەندارێتی ETF-ی هەر پشکێک وەک گۆڕەکی کۆنتڕۆڵ دابنێ.",
+    "مێژووی ڕێکخستنەوەی پێوەرەکان لە ڕۆژژمێری مامەڵەدا دابنێ."
+   ],
+   "mistakes": [
+    "سەلماندنی هەر قازانجێکی زیادە لە پشکە خاوەندارێتی بەرزەکانی ETF بۆ ئەنۆمالی.",
+    "بەکارهێنانی قازانجی ناو-نموونەییی وتارەکان وەک چاوەڕوانیی داهاتوو.",
+    "گوێ نەدان بە تێچووی مامەڵە لە ستراتیژە پڕ-سووڕەکاندا.",
+    "گەیشتن بە ئەنجامی هۆکاری لە پەیوەندیی نێوان گەشەی سندووقەکان و داکشانی ئەنۆمالی."
+   ],
+   "terms": [
+    [
+     "Passive Flow",
+     "تەوژمی پارەیەک کە بەبێ شیکاریی بنەڕەتی و بە ڕێژەی کێشی پێوەر لە پشکەکاندا سەرمایەگوزاری دەکرێت."
+    ],
+    [
+     "Post-publication Decay",
+     "کەمبوونەوەی قازانجی ئەنۆمالییەک دوای بڵاوبوونەوەی توێژینەوە لەسەری."
+    ],
+    [
+     "Return Synchronicity",
+     "ڕێژەی هاو-جووڵەیی قازانجی پشکێک لەگەڵ بازاڕ و پیشەسازی؛ بەرزبوونی نیشانەی زانیاریی تایبەتی کەمترە لە نرخدا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1547,5 +1709,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:17:22+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:17:29+00:00"
+  }
  }
 }

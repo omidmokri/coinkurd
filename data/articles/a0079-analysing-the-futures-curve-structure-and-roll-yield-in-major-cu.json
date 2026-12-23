@@ -413,6 +413,182 @@
      "برابری فوروارد با اسپات تعدیل‌شده با تفاوت نرخ بهره؛ انحراف از آن را بیس ارزی می‌نامند."
     ]
    ]
+  },
+  "en": {
+   "title": "Analysis of the forward curve structure and roll yield in major currency pairs",
+   "dek": "A tutorial on quantifying the slope of currency forward and futures curves based on interest rate differentials, and calculating roll yield in EUR/USD, USD/JPY, and GBP/USD using central bank rates following the December 2026 decisions; accompanied by research evidence on the forward premium puzzle and crash risk.",
+   "sections": [
+    {
+     "h": "Context: Four central banks, four different interest rate paths",
+     "t": [
+      "December 2026 was a month of monetary policy divergence. The Federal Reserve raised rates to the 4.00 to 4.25 percent range, the European Central Bank increased the deposit rate from 2.50 to 2.75 percent, the Bank of Japan raised the rate from 1.25 to 1.50 percent, and the Bank of England kept the rate at 4 percent with a 5 to 4 vote.",
+      "MUFG analysts reported on December 21 that the market is pricing in about an 80 percent probability for a 25-basis-point Fed rate hike on January 27 and slightly over 50 percent for another hike in March. The CME Euro futures contract also dropped to 1.0750 on December 10 and settled at 1.0755.",
+      "Reference rates on December 22: EUR/USD at 1.069, USD/JPY at 161.684, and GBP/USD at 1.2786. These rates are the starting point of the futures curve for each currency pair."
+     ]
+    },
+    {
+     "h": "Concept: Forward points, curve slope, and roll yield",
+     "t": [
+      "Based on Covered Interest Parity (CIP), the forward price of a currency pair equals the spot rate multiplied by the ratio of (1 + interest rate of the quote currency) to (1 + interest rate of the base currency) for the same maturity. Therefore, the slope of the currency futures curve, unlike commodities, stems fundamentally from interest rate differentials rather than physical supply and demand.",
+      "If the base currency interest rate is lower, the curve is upward-sloping (forward premium), and if it is higher, it is downward-sloping (forward discount). \"Roll Yield\" is the return that a futures contract holder earns, assuming the spot remains constant, from the convergence of the contract price to the spot price until maturity; in the currency market, this yield is the same as the \"carry\" of the interest rate differential.",
+      "The complete curve is constructed from interest rates of each maturity; when the market prices in future rate hikes, forward points for longer maturities change more rapidly."
+     ]
+    },
+    {
+     "h": "Empirical research: The forward premium puzzle, CIP deviation, and crash risk",
+     "t": [
+      "Fama showed that most changes in the forward rate are changes in the risk premium, and the premium component and the future spot expectation component are negatively correlated; meaning the forward is not an unbiased predictor of the future spot, and the roll yield is not on average neutralized by spot movement.",
+      "Duffie, Tepper, and Vayanos found large, persistent, and systematic deviations from covered parity in major currencies that are not explained by credit risk or transaction costs and are more severe for contracts that fall at the end of bank balance sheet quarters. Thus, the actual curve may deviate from the theoretical formula.",
+      "Brunnermeier, Nagel, and Pedersen showed that exchange rate movement between high-interest and low-interest currencies has negative skewness, caused by the sudden unwinding of carry trades during periods of reduced risk appetite and funding liquidity. Lustig, Stathopoulos, and Verdelhan also found that carry trade returns decrease as the maturity of foreign bonds increases."
+     ]
+    },
+    {
+     "h": "Analytical framework: Four steps to reading the currency futures curve",
+     "t": [
+      "Aggregate the same-maturity interest rates of the two currencies; the policy rate is only an approximation for short maturities.",
+      "Calculate the theoretical forward price and compare it with the market futures price; read the difference as CIP deviation or end-of-quarter effect.",
+      "Divide the annualized roll yield by the holding horizon and measure it against the realized volatility of the spot over the same horizon.",
+      "Assess crash risk separately: fund positioning and the probability of intervention may wipe out a multi-month roll yield in a few hours."
+     ]
+    },
+    {
+     "h": "Example using today's data: One-year curve and roll yield of three currency pairs",
+     "t": [
+      "Step 1, Dollar rate: The midpoint of the 4.00 to 4.25 percent range is 4.125 percent. With an 80 percent probability of a 25-basis-point hike in January, the expected rate thereafter becomes about 4.325 percent; meaning the far end of the dollar curve is upward-sloping.",
+      "Step 2, EUR/USD with a 2.75 percent deposit rate: The theoretical one-year forward is 1.0833, forward points are about 0.0143, and the forward premium is 1.34 percent. The holder of a long Euro contract, if the spot remains constant, has an annualized roll yield of about -1.34 percent.",
+      "Step 3, USD/JPY with a 1.50 percent Bank of Japan rate: The theoretical one-year forward is 157.61 and the forward discount is -4.07 yen or -2.52 percent; the holder of a long dollar contract against the yen, with a constant spot, earns an annualized roll yield of about 2.52 percent, and each quarterly roll is about 0.63 percent.",
+      "Step 4, GBP/USD with a 4 percent Bank of England rate: The theoretical one-year forward is 1.2801, approximately equal to the spot; the pound/dollar curve is flat and the roll yield is negligible.",
+      "Step 5, Carry versus volatility: The monthly roll yield of USD/JPY is about 0.21 percent, while the spot has moved 1.64 percent in just the last month; meaning the one-month spot movement was about 7.81 times the monthly carry."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The positive roll yield of USD/JPY faces the risk of intervention: the MUFG intervention vulnerability index is near 70 out of 100, while it was about 75 and 97 before the April and July 2026 interventions.",
+      "Policy rates are approximate substitutes for same-maturity interbank rates, and deviations from covered parity, especially at quarter-end, move the actual price away from the theoretical forward.",
+      "Roll yield is not a guaranteed return; the negative skewness of carry trades means small and continuous profits may be offset by a single large and sudden loss. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have updated the same-maturity interest rates for both currencies.",
+    "I have compared the theoretical forward with the market futures price.",
+    "I have measured the roll yield against the realized volatility of the spot over the same horizon.",
+    "I have the central bank decision dates and quarter-end dates on the calendar.",
+    "I have examined intervention risk and fund positioning."
+   ],
+   "mistakes": [
+    "Assuming the forward is an unbiased predictor of the future spot.",
+    "Using the policy rate instead of the same-maturity rate for long maturities.",
+    "Ignoring negative skewness and crash risk in carry trades.",
+    "Extrapolating short-maturity carry to long maturities."
+   ],
+   "terms": [
+    [
+     "Forward Points",
+     "The difference between forward and spot prices, resulting from the interest rate differential of two currencies."
+    ],
+    [
+     "Roll Yield",
+     "The return resulting from the convergence of the futures contract price to the spot, assuming the spot remains constant."
+    ],
+    [
+     "Forward Premium Puzzle",
+     "The finding that the forward premium is not an unbiased predictor of spot change."
+    ],
+    [
+     "Covered Interest Parity",
+     "The equality of the forward with the spot adjusted by the interest rate differential; deviations from this are called currency basis."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکاریی پێکهاتەی چەماوەی داهاتوو و قازانجی رۆڵ لە جووتە دراوە سەرەکییەکاندا",
+   "dek": "فێرکاریی پێوانەکردنی لاریی چەماوەی گرێبەستەکانی داهاتوو و فۆرواردی دراو لەسەر بنەمای جیاوازیی رێژەی سوود، و ژماردنی قازانجی رۆڵ لە EUR/USD، USD/JPY و GBP/USD بە رێژەکانی بانکی ناوەندی دوای بڕیارەکانی کانوونی یەکەمی 2026؛ لەگەڵ بەڵگەی توێژینەوەیی سەبارەت بە مەتەڵی پاداشتی فۆروارد و مەترسیی داڕمان.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: چوار بانکی ناوەندی، چوار رێڕەوی جیاوازی رێژەی سوود",
+     "t": [
+      "کانوونی یەکەمی 2026 مانگی جیاوازیی سیاسەتە نەختینەییەکان بوو. فیدراڵ رێزێرڤ رێژەکەی بۆ مەودای 4.00 تا 4.25 لەسەد بەرزکردەوە، بانکی ناوەندی ئەوروپا رێژەی سپاردەی لە 2.50 بۆ 2.75 لەسەد بەرزکردەوە، بانکی ژاپۆن رێژەکەی لە 1.25 بۆ 1.50 لەسەد زیاد کرد و بانکی ئینگلتەرا بە دەنگی 5 بەرامبەر 4 رێژەکەی لە 4 لەسەد هێشتەوە.",
+      "شیکارانی MUFG لە 21ی کانوونی یەکەم راپۆرتیان دا کە بازاڕ بۆ بەرزکردنەوەی 25 خاڵی بنەڕەتیی رێژەی فیدراڵ رێزێرڤ لە 27ی کانوونی دووەم نزیکەی 80 لەسەد و بۆ بەرزکردنەوەیەکی دیکە لە ئاداردا کەمێک زیاتر لە 50 لەسەد ئەگەری نرخاندن دەکات. گرێبەستی داهاتووی یۆرۆی CMEیش لە 10ی کانوونی یەکەم تا 1.0750 دابەزی و لە 1.0755 یەکلایی بووەوە.",
+      "رێژە بنەڕەتییەکانی 22ی کانوونی یەکەم: EUR/USD بەرامبەر 1.069، USD/JPY بەرامبەر 161.684 و GBP/USD بەرامبەر 1.2786. ئەم رێژانە خاڵی دەستپێکی چەماوەی داهاتووی هەر جووتە دراوێکن."
+     ]
+    },
+    {
+     "h": "چەمک: خاڵەکانی فۆروارد، لاریی چەماوە و قازانجی رۆڵ",
+     "t": [
+      "لەسەر بنەمای یەکسانیی رێژەی سوودی داپۆشراو (Covered Interest Parity)، نرخی فۆرواردی جووتە دراوێک بەرامبەرە بە نرخی سپات لێکدراوی رێژەی (1 + رێژەی سوودی دراوی بەرامبەر) بۆ سەر (1 + رێژەی سوودی دراوی بنەما) بۆ هەمان وادە. کەواتە لاریی چەماوەی داهاتووی دراو، بە پێچەوانەی کاڵاکان، بە بنەڕەت لە جیاوازیی رێژەی سوودەوە دێت نەک لە خستنەڕوو و داخوازیی فیزیکی.",
+      "ئەگەر رێژەی سوودی دراوی بنەما نزمتر بێت، چەماوەکە هەڵکشاوە (پاداشتی فۆروارد) و ئەگەر بەرزتر بێت، داکشاوە (کەمکردنەوەی فۆروارد). «قازانجی رۆڵ» (Roll Yield) ئەو قازانجەیە کە خاوەنی گرێبەستی داهاتوو، بە گریمانەی جێگیرمانی سپات، لە نزیکبوونەوەی نرخی گرێبەست بۆ سپات تا کاتی وادە بەدەستی دەهێنێت؛ لە بازاڕی دراودا ئەم قازانجە هەمان «کێری» (Carry) جیاوازیی رێژەی سوودە.",
+      "چەماوەی تەواو لە رێژەکانی سوودی هەر وادەیەک دروست دەبێت؛ کاتێک بازاڕ بەرزبوونەوەی رێژەی داهاتوو نرخاندن دەکات، خاڵەکانی فۆرواردی وادە دوورترەکان خێراتر دەگۆڕێن."
+     ]
+    },
+    {
+     "h": "توێژینەوە ئەزموونییەکان: مەتەڵی پاداشتی فۆروارد، لادانی CIP و مەترسیی داڕمان",
+     "t": [
+      "فاما نیشانی دا زۆربەی گۆڕانکارییەکانی نرخی فۆروارد، گۆڕانە لە پاداشتی مەترسی و پێکهاتەی پاداشت و پێکهاتەی چاوەڕوانیی سپاتی داهاتوو پەیوەندیی نەرێنییان هەیە؛ واتە فۆروارد پێشبینیکەرێکی بێلایەنی سپاتی داهاتوو نییە و قازانجی رۆڵ بە تێکڕا لەگەڵ جووڵەی سپاتدا خەسار ناکرێت.",
+      "دو، تەپەر و ڤۆردلهان لادانە گەورە، بەردەوام و رێکخراوەییەکانیان لە یەکسانیی داپۆشراو لە دراوە سەرەکییەکاندا دۆزییەوە کە بە مەترسیی قەرز یان تێچووی مامەڵە روون ناکرێنەوە و بۆ ئەو گرێبەستانەی کە کۆتایی وەرز دەکەونە سەر هاوسەنگیی بانکییەکان، توندترن. کەواتە چەماوەی راستەقینە لەوانەیە لە هاوکێشە تیۆرییەکە دوور بکەوێتەوە.",
+      "بۆرنرمایر، ناگڵ و پادرسن نیشانیان دا جووڵەی نرخی دراو لەنێوان دراوە پڕسوود و کەم‌سوودەکاندا چەماوەیی (Skewness) نەرێنیی هەیە و هۆکارەکەشی داخستنی لەناکاوی مامەڵەکانی کێرییە لە سەردەمەکانی کەمبوونەوەی ئارەزووی مەترسی و نەختینەیی دابینکردنی دارایی. لاستیک، ستاتۆپۆلۆس و ڤۆردلهان هەروەها بۆیان دەرکەوت قازانجی مامەڵەکانی کێری بە بەرزبوونەوەی وادەی قەرزە دەرەکییەکان کەم دەبێتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار هەنگاو بۆ خوێندنەوەی چەماوەی داهاتووی دراو",
+     "t": [
+      "رێژەکانی سوودی هاووادەی دوو دراوەکە کۆ بکەرەوە؛ رێژەی سیاسەتی تەنیا نزیککردنەوەی وادە کورتەکانە.",
+      "نرخی فۆرواردی تیۆری بژمێرە و لەگەڵ نرخی داهاتووی بازاڕ بەراوردی بکە؛ جیاوازییەکە وەک لادانی CIP یان کاریگەریی کۆتایی وەرز بخوێنەرەوە.",
+      "قازانجی رۆڵی ساڵانە دابەش بکە بەسەر ئاسۆی هەڵگرتن و لەگەڵ گۆڕانکاریی بەدیهاتووی سپات لە هەمان ئاسۆدا هەڵی بسەنگێنە.",
+      "مەترسیی داڕمان بە جیا هەڵبسەنگێنە: پێگەی سندوقەکان و ئەگەری دەستێوەردان لەوانەیە قازانجی رۆڵی چەند مانگە لە چەند کاتژمێرێکدا لەناو ببات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: چەماوەی یەک ساڵە و قازانجی رۆڵی سێ جووتە دراو",
+     "t": [
+      "هەنگاوی 1، رێژەی دۆلار: ناوەندی مەودای 4.00 تا 4.25 لەسەد، 4.125 لەسەد. بە 80 لەسەد ئەگەری بەرزکردنەوەی 25 خاڵی بنەڕەتی لە کانوونی دووەم، رێژەی چاوەڕوانکراو دوای ئەوە دەبێتە نزیکەی 4.325 لەسەد؛ واتە سەری چەماوەی دۆلار روو لە هەڵکشانە.",
+      "هەنگاوی 2، EUR/USD بە رێژەی سپاردەی 2.75 لەسەد: فۆرواردی یەک ساڵەی تیۆری 1.0833، خاڵەکانی فۆروارد نزیکەی 0.0143 و پاداشتی فۆروارد 1.34 لەسەد. خاوەنی گرێبەستی کڕینی یۆرۆ، ئەگەر سپات جێگیر بمێنێتەوە، ساڵانە نزیکەی -1.34 لەسەد قازانجی رۆڵی هەیە.",
+      "هەنگاوی 3، USD/JPY بە رێژەی 1.50 لەسەد بانکی ژاپۆن: فۆرواردی یەک ساڵەی تیۆری 157.61 و کەمکردنەوەی فۆروارد -4.07 یەن یان -2.52 لەسەد؛ خاوەنی گرێبەستی کڕینی دۆلار بەرامبەر یەن، بە جێگیرمانی سپات، ساڵانە نزیکەی 2.52 لەسەد قازانجی رۆڵ بەدەست دەهێنێت و هەر رۆڵێکی سێ مانگە نزیکەی 0.63 لەسەد دەبێت.",
+      "هەنگاوی 4، GBP/USD بە رێژەی 4 لەسەد بانکی ئینگلتەرا: فۆرواردی یەک ساڵەی تیۆری 1.2801، نزیکەی بەرامبەر سپات؛ چەماوەی پاوەند/دۆلار تەختە و قازانجی رۆڵ کەمە.",
+      "هەنگاوی 5، کێری بەرامبەر گۆڕانکاری: قازانجی رۆڵی مانگانەی USD/JPY نزیکەی 0.21 لەسەد، لە کاتێکدا سپات تەنیا لە مانگی رابردوودا 1.64 لەسەد جووڵاوە؛ واتە جووڵەی مانگانەی سپات نزیکەی 7.81 بەرامبەری کێری مانگانە بووە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "قازانجی رۆڵی ئەرێنیی USD/JPY بەرامبەر مەترسیی دەستێوەردانە: پێنوێنی زیانپێگەیشتنی دەستێوەردانی MUFG نزیکەی 70 لە 100ە، لە کاتێکدا پێش دەستێوەردانەکانی نیسان و تەمموزی 2026 نزیکەی 75 و 97 بووە.",
+      "رێژەکانی سیاسەت جێگرەوەی نزیکەی رێژەکانی نێوان بانکیی هاووادەن و لادان لە یەکسانیی داپۆشراو، بەتایبەت لە کۆتایی وەرزدا، نرخی راستەقینە لە فۆرواردی تیۆری دوور دەخاتەوە.",
+      "قازانجی رۆڵ قازانجێکی مسۆگەر نییە؛ چەماوەیی نەرێنیی مامەڵەکانی کێری واتە قازانجە بچووک و بەردەوامەکان لەوانەیە بە زیانێکی گەورە و لەناکاو قەرەبوو بکرێنەوە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "رێژەکانی سوودی هاووادەی هەردوو دراوەکەم نوێ کردووەتەوە.",
+    "فۆرواردی تیۆریم لەگەڵ نرخی داهاتووی بازاڕ بەراورد کردووە.",
+    "قازانجی رۆڵم لەگەڵ گۆڕانکاریی بەدیهاتووی سپات لە هەمان ئاسۆدا هەڵسەنگاندووە.",
+    "بەروارەکانی بڕیاری بانکە ناوەندییەکان و کۆتایی وەرز لە رۆژژمێردا هەیە.",
+    "مەترسیی دەستێوەردان و پێگەی سندوقەکانم لێکۆڵیوەتەوە."
+   ],
+   "mistakes": [
+    "گریمانەی ئەوەی فۆروارد پێشبینیکەرێکی بێلایەنی سپاتی داهاتووە.",
+    "بەکارهێنانی رێژەی سیاسەت لە جیاتی رێژەی هاووادە بۆ وادە درێژەکان.",
+    "پشتگوێخستنی چەماوەیی نەرێنی و مەترسیی داڕمان لە مامەڵەکانی کێریدا.",
+    "گشتاندنی کێریی وادە کورت بۆ وادە درێژەکان."
+   ],
+   "terms": [
+    [
+     "Forward Points",
+     "جیاوازیی نرخی فۆروارد و سپات، کە لە جیاوازیی رێژەی سوودی دوو دراوەکە سەرچاوە دەگرێت."
+    ],
+    [
+     "Roll Yield",
+     "قازانجی سەرچاوەگرتوو لە نزیکبوونەوەی نرخی گرێبەستی داهاتوو بۆ سپات بە گریمانەی جێگیرمانی سپات."
+    ],
+    [
+     "Forward Premium Puzzle",
+     "ئەم دۆزینەوەیەی کە پاداشتی فۆروارد پێشبینیکەرێکی بێلایەنی گۆڕانی سپات نییە."
+    ],
+    [
+     "Covered Interest Parity",
+     "یەکسانیی فۆروارد لەگەڵ سپاتی رێکخراو بە جیاوازیی رێژەی سوود؛ لادان لێی بە بنەمای دراو (Currency Basis) ناودەبرێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2173,5 +2349,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:23+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:28+00:00"
+  }
  }
 }

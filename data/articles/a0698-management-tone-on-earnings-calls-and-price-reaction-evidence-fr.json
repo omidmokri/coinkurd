@@ -382,6 +382,178 @@
      "حالت هیجانی گوینده که از ویژگی‌های صوتی صدا استخراج می‌شود."
     ]
    ]
+  },
+  "en": {
+   "title": "Executive Tone in Earnings Conference Calls and Price Reaction: Evidence from Textual Analysis",
+   "dek": "Understand why the verbal and even vocal tone of executives in earnings conference calls contains information beyond earnings figures, how it is quantified using financial dictionaries, and what errors invalidate textual analysis.",
+   "sections": [
+    {
+     "h": "Context: When the number is good but the price goes down",
+     "t": [
+      "On December 18, Micron forecasted revenue of approximately $68 billion and earnings per share of $43.15 for the second fiscal quarter, which was higher than analyst estimates; however, because it fell short of some higher market expectations, shares of Micron, SanDisk, and SK Hynix fell more than 5% in pre-market trading.",
+      "On the same day, Nike reported that quarterly revenue had declined 11% year-over-year to $11.02 billion, about $100 million less than the consensus; earnings per share were $0.37, which was $0.01 below expectations, and the stock fell 2.7% in pre-market trading.",
+      "These two reactions occurred in an environment where analysts estimate 16.4% earnings growth for the S&P 500 for 2027; this means expectations are high and any qualitative signal from executives, including their tone, carries more weight. According to the site data, the Nasdaq 100 grew 7.5% in the week ending December 21, and the S&P 500 closed at 7349.16 on that same day."
+     ]
+    },
+    {
+     "h": "Concept: Textual Tone, Vocal Affect, and Financial Dictionary",
+     "t": [
+      "Textual Tone is usually measured by counting positive and negative words. Loughran and McDonald showed that word lists created for other disciplines misclassify common words in financial texts; in 10-K reports from 1994 to 2008, nearly three-quarters of the words that the Harvard dictionary considers negative are not negative in a financial context (such as 'liability').",
+      "They created an alternative list for negative words and five other lists that better reflect the tone of financial text. This is the 'context-specific dictionary' that was stronger than the general dictionary in subsequent research.",
+      "Vocal Affect is another layer: Mayew and Venkatachalam, using voice sentiment analysis software, showed that the positive and negative excitement of executives regarding the company's financial future contains information.",
+      "A conference call has two parts: the prepared text, which is carefully edited, and the Q&A session, where the executive speaks under the pressure of analysts' questions; this difference is the main reason for separating the tone of these two parts."
+     ]
+    },
+    {
+     "h": "Research Evidence: Tone Overcomes Earnings Surprise",
+     "t": [
+      "Price, Doran, Peterson, and Bliss (2012), by analyzing the computerized content of quarterly earnings calls, showed that linguistic tone is a significant predictor of abnormal returns and trading volume, and in the 60 trading days following the call, the effect of tone overcomes the effect of earnings surprise.",
+      "In the same research, the Q&A session has additional explanatory power for the Post-Earnings Announcement Drift (PEAD), and this effect is mainly concentrated in companies that do not pay dividends; furthermore, the context-specific dictionary was stronger than the general Harvard IV-4 dictionary.",
+      "In the Mayew and Venkatachalam sample, 1,647 calls from 691 companies were examined in 2007: the more negative the emotional state, the lower the future stock return; the effects were more intense during the analysts' questioning, and analysts only reacted to positive signals and received negative signals late.",
+      "Davis, Piger, and Sedor reported a positive relationship between optimistic language and a negative relationship between pessimistic language with the company's future performance and a significant incremental market reaction to this language, using about 24,000 earnings announcements between 1998 and 2003."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Building a Reliable Tone Index",
+     "t": [
+      "Replace the general dictionary with a financial dictionary; otherwise, words like 'debt', 'cost', or 'risk', which are neutral in financial reports, will artificially make the tone appear negative.",
+      "Construct the tone for the prepared section and the Q&A section separately, and record their difference as a separate variable.",
+      "Measure the tone as 'incremental': in the abnormal return regression, control for earnings surprise and guidance surprise to clarify what information the tone contains beyond the numbers.",
+      "Define the horizon; the evidence from Price et al. is on a 60-trading-day window, not a multi-minute reaction."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: Nike's Surprise and Hypothetical Tone Index",
+     "t": [
+      "Step 1, Nike's earnings surprise: EPS of $0.37 and a shortfall of $0.01 means the consensus estimate was $0.38, and the surprise is equal to negative 2.63%.",
+      "Step 2, revenue surprise: revenue consensus was about $11.12 billion and a shortfall of $100 million is equal to about negative 0.90%; the 2.7% negative pre-market reaction is larger than both numbers, and part of it must be sought in qualitative information, including guidance and tone.",
+      "Step 3, hypothetical tone index using the formula (positive minus negative) divided by (positive plus negative): if the prepared text has 60 positive words and 40 negative words, the tone is 0.20; if the Q&A section has 20 positive words and 35 negative words, its tone is negative 0.27 and the difference between the two sections is negative 0.47.",
+      "Step 4, dictionary error: if the general dictionary counts 160 negative words (hypothetical) in the same text and nearly three-quarters of them are not negative in a financial context, only about 40 truly negative words remain; this means the general tone index can be several times more pessimistic than reality."
+     ]
+    },
+    {
+     "h": "Execution Risk and Mistakes to Avoid",
+     "t": [
+      "Executives are aware of the existence of textual analysis and can 'sanitize' the prepared text; that is why the Q&A section contains more information and should not be averaged together with the prepared text.",
+      "Vocal evidence depends on specific software and a one-year sample; generalizing it to all markets and periods without out-of-sample testing is risky.",
+      "A one-day reaction to a report (such as a pre-market drop) is not the same as a multi-year statistical test; the examples above only demonstrate the method.",
+      "This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have used a dictionary specific to financial texts.",
+    "I have measured the tone of the prepared text and the Q&A separately.",
+    "I have controlled for earnings and revenue surprise in the model.",
+    "I have pre-determined the horizon for measuring price reaction.",
+    "I have tested the result in an out-of-sample period."
+   ],
+   "mistakes": [
+    "Using a general dictionary and viewing neutral financial words as negative.",
+    "Ignoring the fact that analysts absorb negative signals late.",
+    "Equating the instantaneous reaction with the 60-day effect of tone.",
+    "Drawing conclusions from one or two individual earnings reports."
+   ],
+   "terms": [
+    [
+     "Textual Tone",
+     "A quantitative index of text optimism or pessimism, usually based on the ratio of positive and negative words using a financial dictionary."
+    ],
+    [
+     "Post-Earnings-Announcement Drift",
+     "The continuation of price movement in the direction of the earnings news in the days and weeks following the announcement."
+    ],
+    [
+     "Vocal Affect",
+     "The emotional state of the speaker, which is extracted from the vocal characteristics of the voice."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "لەحن و شێوازی بەڕێوەبەران لە کۆنفرانسی تەلەفۆنی قازانج و کاردانەوەی نرخ: بەڵگەکانی شیکاری دەق",
+   "dek": "تێبگە کە بۆچی لەحنی قسەکردن و تەنانەت دەنگی بەڕێوەبەران لە کۆنفرانسی تەلەفۆنی قازانج (Earnings Call) زیاتر لە ژمارەی قازانج زانیاری لەخۆ دەگرێت، چۆن بە بەکارهێنانی فەرهەنگی دارایی دەپێورێت و چ هەڵەیەک شیکاری دەق بێ متمانە دەکات.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: کاتێک ژمارەکان باشن بەڵام نرخ دادەبەزێت",
+     "t": [
+      "لە ١٨ی کانوونی یەکەمدا، کۆمپانیای میکرۆن بۆ چارەکی دووەمی دارایی داهاتی نزیکەی ٦٨ ملیار دۆلار و قازانجی هەر پشکێکی ٤٣.١٥ دۆلاری پێشبینی کرد کە لە خەمڵاندنی شیکاران بەرزتر بوو، بەڵام لەبەر ئەوەی لە هەندێک چاوەڕوانیی بەرزتری بازاڕ کەمتر بوو، پشکەکانی میکرۆن، ساندیسک و ئێس کەی هاینیکس پێش کردنەوەی بازاڕ زیاتر لە ٥٪ دابەزین.",
+      "لە هەمان ڕۆژدا، نایکی ڕایگەیاند داهاتی چارەکەکە ١١٪ بەراورد بە ساڵی پێشوو دابەزیوە و گەیشتووەتە ١١.٠٢ ملیار دۆلار، نزیکەی ١٠٠ ملیۆن دۆلار کەمتر لە کۆی گشتی؛ قازانجی هەر پشکێک ٠.٣٧ دۆلار بوو کە ٠.٠١ دۆلار لە چاوەڕوانی کەمتر بوو و پشکەکە لە مامەڵەکانی پێش بازاڕدا ٢.٧٪ دابەزی.",
+      "ئەم دوو کاردانەوەیە لە دۆخێکدا ڕوویدا کە شیکاران بۆ ساڵی ٢٠٢٧ گەشەی قازانجی ١٦.٤٪ی S&P 500یان خەمڵاندووە؛ واتە چاوەڕوانییەکان بەرزن و هەر ئاماژەیەکی کوالێتی لە بەڕێوەبەرانەوە، لەوانەش لەحنی قسەکردنیان، کێشی زیاتر پەیدا دەکات. بەپێی داتاکانی ماڵپەڕەکە، نەزداک ١٠٠ لە هەفتەی کۆتایی ٢١ی کانوونی یەکەمدا ٧.٥٪ گەشەی کرد و S&P 500 لە هەمان ڕۆژدا لە ٧٣٤٩.١٦ داخرا."
+     ]
+    },
+    {
+     "h": "چەمک: لەحنی دەقی، لەحنی دەنگی و فەرهەنگی دارایی",
+     "t": [
+      "لەحنی دەقی (Textual Tone) بەزۆری بە ژماردنی وشە ئەرێنی و نەرێنییەکان دەپێورێت. لۆگران و ماکدۆناڵد نیشانیان دا ئەو لیستە وشانەی بۆ بوارەکانی دیکە دروستکراون، وشە باوەکانی دەقە داراییەکان بە هەڵە پۆلێن دەکەن؛ لە ڕاپۆرتەکانی 10-Kی ساڵانی ١٩٩٤ تا ٢٠٠٨ نزیکەی سێ بەشی ئەو وشانەی فەرهەنگی هارڤارد بە نەرێنی دایان دەنێت، لە سیاقی داراییدا نەرێنی نین (وەک liability بە واتای قەرز).",
+      "ئەوان لیستێکی جێگرەوەیان بۆ وشە نەرێنییەکان و پێنج لیستی دیکەیان دروست کرد کە لەحنی دەقی دارایی باشتر ڕەنگ دەداتەوە. ئەمە هەمان «فەرهەنگی تایبەت بە سیاق»ە کە لە توێژینەوەکانی دواتردا لە فەرهەنگی گشتی بەهێزتر بوو.",
+      "لەحنی دەنگی (Vocal Affect) چینێکی دیکەیە: میۆ و ڤێنکاتاشالام بە نەرمەکاڵای شیکاری هەستی دەنگ نیشانیان دا خرۆشانی ئەرێنی و نەرێنی بەڕێوەبەران سەبارەت بە داهاتووی دارایی کۆمپانیا زانیاری لەخۆ دەگرێت.",
+      "کۆنفرانسی تەلەفۆنی دوو بەشی هەیە: دەقی ئامادەکراو کە بە وردی دەستکاری دەکرێت و بەشی پرسیار و وەڵام کە بەڕێوەبەر لەژێر فشاری پرسیاری شیکاراندا قسە دەکات؛ هەر ئەم جیاوازییە هۆکاری سەرەکیی جیاکردنەوەی لەحنی ئەم دوو بەشەیە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: لەحن زاڵ دەبێت بەسەر سەرسوڕمانی قازانجدا",
+     "t": [
+      "پرایس، دوران، پیتەرسۆن و بلیس (٢٠١٢) بە شیکاری ناوەڕۆکی کۆمپیوتەریی کۆنفرانسەکانی قازانجی وەرزی نیشانیان دا لەحنی زمانەوانی پێشبینیکەرێکی واتادار بۆ گەڕانەوەی نائاسایی و قەبارەی مامەڵەکانە و لە ٦٠ ڕۆژی مامەڵەکردنی دوای کۆنفرانسەکە، کاریگەریی لەحن بەسەر کاریگەریی سەرسوڕمانی قازانجدا زاڵ دەبێت.",
+      "لە هەمان توێژینەوەدا، بەشی پرسیار و وەڵام هێزی ڕوونکردنەوەی زیاتری بۆ جوڵەی نرخ دوای ڕاگەیاندنی قازانج (PEAD) هەیە و ئەم کاریگەرییە زیاتر لەو کۆمپانیایانەدا چڕ بووەتەوە کە قازانجی نەختینە نادەن؛ هەروەها فەرهەنگی تایبەت بە سیاق لە فەرهەنگی گشتی Harvard IV-4 بەهێزتر بوو.",
+      "لە نموونەی میۆ و ڤێنکاتاشالامدا، ١٦٤٧ کۆنفرانس لە ٦٩١ کۆمپانیا لە ساڵی ٢٠٠٧ لێکۆڵینەوەی بۆ کرا: هەرچەند دۆخی هەستکردن نەرێنیتر بوو، گەڕانەوەی داهاتووی پشکەکە کەمتر بوو؛ کاریگەرییەکان لە کاتی پرسیارکردنی شیکاراندا توندتر بوون و شیکاران تەنها کاردانەوەیان بۆ ئاماژە ئەرێنییەکان هەبوو و ئاماژە نەرێنییەکانیان درەنگ وەردەگرت.",
+      "دەیڤس، پیگەر و سێدۆر بە نزیکەی ٢٤٠٠٠ ڕاگەیاندنی قازانج لە نێوان ١٩٩٨ و ٢٠٠٣ پەیوەندیی ئەرێنیی زمانی گەشبینانە و پەیوەندیی نەرێنیی زمانی ڕەشبینانە لەگەڵ ئەدای داهاتووی کۆمپانیا و کاردانەوەی زیادەی واتاداری بازاڕ بۆ ئەم زمانەیان ڕاگەیاند."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: دروستکردنی پێوەرێکی لەحنی جێگەی متمانە",
+     "t": [
+      "فەرهەنگی دارایی جێگەی فەرهەنگی گشتی بکەرەوە؛ ئەگەرنا وشەکانی وەک «قەرز»، «تێچوو» یان «مەترسی» کە لە ڕاپۆرتە داراییەکاندا بێلایەنن، لەحنەکە بە شێوەیەکی دەستکرد نەرێنی نیشان دەدەن.",
+      "لەحن بۆ بەشی ئامادەکراو و بەشی پرسیار و وەڵام بە جیا دروست بکە و جیاوازییەکەیان وەک گۆڕاوێکی جیا تۆمار بکە.",
+      "لەحن بە شێوەی «زیادە» بپێوە: لە ڕێگرێسۆنی گەڕانەوەی نائاسایی، سەرسوڕمانی قازانج و سەرسوڕمانی ڕێنمایی (Guidance) کۆنتڕۆڵ بکە تا ڕوون بێت لەحن چ زانیارییەکی زیاتر لە ژمارەکانی هەیە.",
+      "ئاسۆکە دیاری بکە؛ بەڵگەکانی پرایس و هاوکارانی لەسەر پەنجەرەی ٦٠ ڕۆژی مامەڵەکردنە، نەک کاردانەوەی چەند خولەکی."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: سەرسوڕمانی نایکی و پێوەری لەحنی گریمانەیی",
+     "t": [
+      "هەنگاوی ١، سەرسوڕمانی قازانجی نایکی: قازانجی هەر پشکێک ٠.٣٧ دۆلار و کورتهێنانی ٠.٠١ دۆلار، واتە خەمڵاندنی کۆی گشتی ٠.٣٨ دۆلار بووە و سەرسوڕمانەکە یەکسانە بە نەرێنی ٢.٦٣٪.",
+      "هەنگاوی ٢، سەرسوڕمانی داهات: کۆی گشتی داهات نزیکەی ١١.١٢ ملیار دۆلار و کورتهێنانی ١٠٠ ملیۆن دۆلار یەکسانە بە نزیکەی نەرێنی ٠.٩٠٪؛ کاردانەوەی نەرێنی ٢.٧٪ی پێش بازاڕ لە هەردوو ژمارەکە گەورەترە و بەشێکی دەبێت لە زانیارییە کوالێتییەکان، لەوانەش ڕێنمایی و لەحن، بەدوایدا بگەڕێیت.",
+      "هەنگاوی ٣، پێوەری لەحنی گریمانەیی بە هاوکێشەی (ئەرێنی کەمکردنەوەی نەرێنی) دابەشکردنی (ئەرێنی کۆکردنەوەی نەرێنی): ئەگەر دەقی ئامادەکراو ٦٠ وشەی ئەرێنی و ٤٠ وشەی نەرێنی هەبێت، لەحنەکە یەکسانە بە ٠.٢٠؛ ئەگەر بەشی پرسیار و وەڵام ٢٠ وشەی ئەرێنی و ٣٥ وشەی نەرێنی هەبێت، لەحنەکەی نەرێنی ٠.٢٧ و جیاوازیی دوو بەشەکە نەرێنی ٠.٤٧ە.",
+      "هەنگاوی ٤، هەڵەی فەرهەنگ: ئەگەر فەرهەنگی گشتی لە هەمان دەقدا ١٦٠ وشەی نەرێنی (گریمانەیی) بژمێرێت و نزیکەی سێ بەشیان لە سیاقی داراییدا نەرێنی نەبن، تەنها نزیکەی ٤٠ وشەی بەڕاستی نەرێنی دەمێنێتەوە؛ واتە پێوەری لەحنی گشتی دەتوانێت چەند هێندە ڕەشبینانەتر لە ڕاستی بێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "بەڕێوەبەران لە بوونی شیکاری دەق ئاگادارن و دەتوانن دەقی ئامادەکراو «پاکژ» بکەنەوە؛ بۆیە بەشی پرسیار و وەڵام زانیاری زیاتری هەیە و نابێت لەگەڵ دەقی ئامادەکراودا بەیەکەوە تێکەڵ بکرێت.",
+      "بەڵگەی دەنگی پشت بە نەرمەکاڵای تایبەت و نموونەی یەک ساڵە دەبەستێت؛ گشتاندنی بۆ هەموو بازاڕەکان و خولەکان بەبێ تاقیکردنەوەی دەرەوەی نموونە مەترسیدارە.",
+      "کاردانەوەی یەک ڕۆژە بۆ ڕاپۆرتێک (وەک دابەزینی پێش بازاڕ) لەگەڵ تاقیکردنەوەی ئاماریی چەند ساڵە یەک نییە؛ نموونەکانی سەرەوە تەنها ڕێگاکە نیشان دەدەن.",
+      "ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "لە فەرهەنگی تایبەت بە دەقە داراییەکان کەڵکم وەرگرتووە.",
+    "لەحنی دەقی ئامادەکراو و پرسیار و وەڵامم بە جیا پێواوە.",
+    "سەرسوڕمانی قازانج و داهاتم لە مۆدێلەکەدا کۆنتڕۆڵ کردووە.",
+    "ئاسۆی پێوانی کاردانەوەی نرخیم لە پێشەوە دیاری کردووە.",
+    "ئەنجامەکەم لە نموونەی دەرەوەی خولی گونجاندن تاقی کردووەتەوە."
+   ],
+   "mistakes": [
+    "بەکارهێنانی فەرهەنگی گشتی و نەرێنی بینینی وشە بێلایەنە داراییەکان.",
+    "گوێنەدان بەوەی شیکاران ئاماژە نەرێنییەکان درەنگ وەردەگرن.",
+    "یەکخستنی کاردانەوەی ساتەوەختی لەگەڵ کاریگەریی ٦٠ ڕۆژەی لەحن.",
+    "دەرئەنجامگرتن لە یەک یان دوو ڕاپۆرتی قازانجی تاک."
+   ],
+   "terms": [
+    [
+     "Textual Tone",
+     "پێوەری چەندێتیی گەشبینی یان ڕەشبینیی دەق، بەزۆری لەسەر بنەمای ڕێژەی وشە ئەرێنی و نەرێنییەکان لەگەڵ فەرهەنگی دارایی."
+    ],
+    [
+     "Post-Earnings-Announcement Drift",
+     "بەردەوامیی جوڵەی نرخ لە ئاراستەی هەواڵی قازانج لە ڕۆژان و هەفتەکانی دوای ڕاگەیاندن."
+    ],
+    [
+     "Vocal Affect",
+     "دۆخی هەستکردنی قسەکەر کە لە تایبەتمەندییە دەنگییەکانی دەنگ دەردەهێنرێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1572,5 +1744,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:18:07+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:18:12+00:00"
+  }
  }
 }

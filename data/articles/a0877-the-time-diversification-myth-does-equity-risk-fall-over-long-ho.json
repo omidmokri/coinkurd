@@ -407,6 +407,174 @@
      "تمایل بازده‌ها به بازگشت به سطح میانگین که واریانس بلندمدت را کاهش می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "The Myth of Time Diversification: Does Equity Risk Decline Over Long Horizons?",
+   "dek": "Understand why the reduction in volatility of the \"annual average\" over a long horizon does not imply a reduction in terminal wealth risk, and what two centuries of data reveal about long-term equity risk.",
+   "sections": [
+    {
+     "h": "Market Context: An 11.6% Drop, a Rapid Recovery, and Expensive Valuations",
+     "t": [
+      "The S&P 500 fell 11.6% from its October 6 record to November 20 and remained 9.5% below that peak on December 10; however, on December 21 it closed at 7349.16, bringing its one-year return to 8.48%.",
+      "Simultaneously, the Shiller CAPE ratio stood at approximately 38.3 on December 11, more than double its historical average of 17.8, the VIX index was at 17.0, and the U.S. 10-year Treasury yield was 5.02%. In such an environment, the familiar refrain that \"stocks are safe in the long run\" is heard more frequently than ever and must be rigorously evaluated."
+     ]
+    },
+    {
+     "h": "Concept: What Time Diversification Claims and Where It Fails",
+     "t": [
+      "The premise of time diversification is that as the investment horizon lengthens, good and bad years offset one another, thereby reducing risk. If annual returns are independent, the standard deviation of the \"average annual return\" shrinks with the square root of the horizon, but the standard deviation of \"accumulated wealth\" grows with the square root of the horizon; an investor lives with terminal wealth, not with the annual average.",
+      "Two forces alter this picture. Mean reversion reduces long-term variance, but parameter uncertainty—particularly regarding expected returns—persists even with two centuries of data, making equities significantly more volatile from the perspective of a long-term investor.",
+      "The key distinction lies between the \"probability\" of a loss and the \"magnitude\" of a loss: as the horizon increases, the probability of underperforming the risk-free rate may decrease, but the cost of hedging against this very underperformance does not decrease and, conversely, increases."
+     ]
+    },
+    {
+     "h": "Empirical Evidence: Two Centuries of Data Across 39 Countries",
+     "t": [
+      "Bodie (1995) demonstrated that, contrary to conventional wisdom, the cost of insuring against achieving a return below the risk-free rate does not decline as the horizon increases, and the opposite is true; that is, the value of a protective put option rises as the horizon lengthens.",
+      "Pastor and Stambaugh (2012), combining mean reversion and parameter uncertainty, concluded that from an investor's perspective, equities are considerably more volatile over long horizons.",
+      "Anarkulova, Sderberg, and O'Doherty (2022), using data from 39 developed countries spanning 1841 to 2019, estimated that a diversified investor with a 30-year horizon faces a 12% probability of lagging inflation—a figure inconsistent with the notion that \"stocks are safe in the long run.\"",
+      "Bessembinder (2018) showed that the majority of common stocks in the CRSP database since 1926 have had a lifetime total return lower than one-month Treasury bills, and the top 4% of firms account for all net market gains; thus, time does not diversify single-stock risk. Benartzi and Thaler (1995) also showed that frequent portfolio evaluation combined with loss aversion diminishes tolerance for volatility."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Assessing Risk Based on Terminal Wealth",
+     "t": [
+      "Calculate risk for accumulated wealth at the end of the horizon, not for the annual average; estimate the accumulated standard deviation by multiplying annual volatility by the square root of the horizon.",
+      "Alongside the probability of a shortfall, evaluate the magnitude of the shortfall in an adverse scenario (e.g., two standard deviations); this is precisely what prices the cost of a protective put option.",
+      "Incorporate expected return uncertainty into the model; today's expensive valuations widen the scope of this uncertainty.",
+      "For single stocks or concentrated portfolios, discard the assumption of time diversification; the positive skewness of equity returns means the majority of them will trail short-term bonds."
+     ]
+    },
+    {
+     "h": "Application to Today's Data: One, Four, and Twenty-Five Years with a VIX of 17",
+     "t": [
+      "Step 1, Volatility: We take a VIX of 17.0 as an approximation of annual volatility (a simplifying assumption). Assuming annual independence, the standard deviation of accumulated wealth is 34 percentage points over a 4-year horizon and 85 percentage points over a 25-year horizon, whereas the standard deviation of the annual average over 25 years is only 3.4.",
+      "Step 2, Probability: With a hypothetical equity risk premium of 5% per year, the expected accumulated excess return over 25 years is 125 units. Its distance from zero in terms of standard deviations moves from 0.29 in one year to 1.47 in 25 years; that is, the probability of lagging the risk-free rate declines.",
+      "Step 3, Magnitude: In a bad-scenario of two standard deviations, the accumulated log excess return is -29 units in one year and -45 units in 25 years. Thus, although the adverse scenario has become less probable, the magnitude of its loss is 16 units larger—the exact logic explaining why protective put options become more expensive.",
+      "Step 4, Real-World Data: A 12% probability of a real loss over a 30-year horizon means that out of every 100 diversified investors, approximately 12 individuals will possess less purchasing power after three decades.",
+      "Step 5, Today's Starting Point: The CAPE earnings yield is 2.61%, compared to 5.62% for the historical average of 17.8 and a 10-year Treasury yield of 5.02%; a negative gap of 2.41 percentage points indicates that the expected equity risk premium from today's starting point is more uncertain than the 5% assumption used in Step 2."
+     ]
+    },
+    {
+     "h": "Execution and Pitfalls to Avoid",
+     "t": [
+      "Confusing annualized standard deviation with terminal wealth risk is the most common error; graphs of average annual returns obscure the dispersion of wealth.",
+      "The 11.6% drop this past autumn demonstrated that even within a single quarter, frequent portfolio evaluation and loss aversion can lead to selling at the bottom; a long horizon is meaningful only for someone who stays the course.",
+      "Do not generalize the results of a single country with a successful history, such as the United States, to all markets; a 39-country sample provides a more prudent picture. This article is educational and does not constitute financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you measured risk based on terminal wealth rather than the annual average?",
+    "Have you evaluated the magnitude of the loss in an adverse scenario alongside its probability?",
+    "Have you incorporated the uncertainty of expected returns into your estimation?",
+    "Have you factored the valuation starting point (such as CAPE) into your return assumption?",
+    "Have you discarded the assumption of time diversification for single stocks or concentrated portfolios?"
+   ],
+   "mistakes": [
+    "The conclusion that \"stocks are safe in the long run\" derived from the reduction in annualized standard deviation.",
+    "Generalizing the historical experience of the United States to all markets.",
+    "Ignoring the increasing cost of shortfall insurance over long horizons.",
+    "Assuming a constant equity risk premium regardless of the valuation starting point."
+   ],
+   "terms": [
+    [
+     "Time Diversification",
+     "The claim that the risk of investing in equities decreases as the investment horizon lengthens."
+    ],
+    [
+     "Shortfall Risk",
+     "The probability and magnitude of terminal wealth falling short of a benchmark, such as the risk-free rate or inflation."
+    ],
+    [
+     "Mean Reversion",
+     "The tendency of returns to revert toward their mean level, which reduces long-term variance."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ئەفسانەی فرەجۆریی کاتی: ئایا مەترسیی پشکەکان لە ئاسۆی دوورمەودادا کەمدەبێتەوە؟",
+   "dek": "تێبگە کە بۆچی کەمبوونەوەی «تێکڕای ساڵانەی» گۆڕانکارییەکان لە ئاسۆی دوورمەودادا بە مانای کەمبوونەوەی مەترسیی سەروەت و سامانی کۆتایی نییە و بەڵگەکانی دوو سەدە داتا دەربارەی مەترسیی درێژخایەنی پشکەکان چی دەڵێن.",
+   "sections": [
+    {
+     "h": "بستێنی بابەت: دابەزینی ١١.٦ لەسەدی، گەڕانەوەی خێرا و نرخاندنی گران",
+     "t": [
+      "پێوەرەی S&P 500 لە تۆماری ٦ی ئۆکتۆبەر تا ٢٠ی نۆڤەمبەر ١١.٦ لەسەد دابەزی و لە ١٠ی دیسەمبەر هێشتا ٩.٥ لەسەد لە خوار ئەو تۆمارەوە بوو؛ بەڵام لە ٢١ی دیسەمبەر لە ٧٣٤٩.١٦ یەکەدا داخرا و قازانجی ساڵانەکەی گەیشتە ٨.٤٨ لەسەد.",
+      "هاوکات ڕێژەی CAPEی شیلەر لە ١١ی دیسەمبەر نزیکەی ٣٨.٣ بوو، زیاتر لە دوو هێندەی تێکڕای مێژوویی ١٧.٨، پێوەرەی VIX لە ١٧.٠ یەکەدایە و قازانجی قەواڵە داراییەکانی ١٠ ساڵەی ئەمریکا ٥.٠٢ لەسەدە. لە وەها کەشێکدا ڕستەی ناسراوی «لە درێژخایەندا پشکەکان بێ مەترسین» زیاتر لە هەر کاتێک دەبیسترێت و دەبێت بە وردی هەڵبسەنگێنرێت."
+     ]
+    },
+    {
+     "h": "چەمک: فرەجۆریی کاتی چی دەڵێت و لە کوێدا هەڵە دەکات",
+     "t": [
+      "بانگەشەی فرەجۆریی کاتی (Time Diversification) ئەوەیە کە بە درێژبوونەوەی ئاسۆکە، ساڵە باش و خراپەکان یەکتر هەڵدەوەشێننەوە و مەترسییەکە کەمدەبێتەوە. ئەگەر قازانجی ساڵانە سەربەخۆ بێت، لادانی پێوانەیی «تێکڕای قازانجی ساڵانە» بە ڕەگی دووجای ئاسۆکە بچووک دەبێتەوە، بەڵام لادانی پێوانەیی «سەروەت و سامانی کەڵەکەبوو» بە ڕەگی دووجای ئاسۆکە گەورە دەبێت؛ وەبەرهێنەر بە سەروەت و سامانی کۆتایی دەژی، نەک بە تێکڕای ساڵانە.",
+      "دوو هێز ئەم وێنەیە دەگۆڕن. گەڕانەوە بۆ تێکڕا (Mean Reversion) گۆڕانکاریی درێژخایەن کەمدەکاتەوە، بەڵام نادڵنیایی دەربارەی پارامەترەکان، بەتایبەت قازانجی چاوەڕوانکراو، تەنانەت بە دوو سەدە داتاش هەر دەمێنێتەوە و لە دیدی وەبەرهێنەری پشکەکانەوە لە ئاسۆی دوورمەودادا بە ڕادەیەکی زۆر گۆڕانکاریی زیاتری تێدایە.",
+      "خاڵی سەرەکی جیاوازیی «ئەگەر»ی زیان و «قەبارە»ی زیانە: بە زیادبوونی ئاسۆکە، ئەگەری دواکەوتن لە ڕێژەی بێ مەترسی ڕەنگە کەم بێتەوە، بەڵام تێچووی بیمەکردن لە بەرامبەر هەر هەمان دواکەوتن کەم نابێتەوە و بە پێچەوانەوە زیاد دەکات."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: دوو سەدە داتا و ٣٩ وڵات",
+     "t": [
+      "بادی (١٩٩٥) نیشانی دا کە پێچەوانەی تێڕوانینی باو، تێچووی بیمە لە بەرامبەر بەدەستهێنانی قازانجی کەمتر لە ڕێژەی بێ مەترسی بە زیادبوونی ئاسۆکە کەم نابێتەوە و پێچەوانەکەی ڕاستە؛ واتە بەهای پوتی پارێزەر بە درێژبوونەوەی ئاسۆکە بەرز دەبێتەوە.",
+      "پاستۆر و ستەمباو (٢٠١٢) بە تێکەڵکردنی گەڕانەوە بۆ تێکڕا و نادڵنیایی پارامەترەکان گەیشتنە ئەو ئەنجامەی کە لە دیدی وەبەرهێنەرەوە، پشکەکان لە ئاسۆ دوورمەوداکاندا بە شێوەیەکی بەرچاو گۆڕانکاریی زیاتریان تێدایە.",
+      "ئانارکۆلۆوا، سێدربێرگ و ئۆدۆهێرتی (٢٠٢٢) بە داتای ٣٩ وڵاتی پێشکەوتوو لە ١٨٤١ تا ٢٠١٩ مەزەندەیان کرد کە وەبەرهێنەری فرەجۆر بە ئاسۆی ٣٠ ساڵە ١٢ لەسەد ئەگەری هەیە لە هەڵاوسان دوابکەوێت؛ ژمارەیەک کە لەگەڵ وێنەی «پشکەکان لە درێژخایەندا بێ مەترسین» ناگونجێت.",
+      "بیسمبایندەر (٢٠١٨) نیشانی دا کە زۆربەی پشکە ئاساییەکان لە بنکەدراوەی CRSP لە ١٩٢٦ەوە قازانجی کۆی خولییان کەمتر بووە لە قەواڵە خەزێنەییەکانی یەک مانگە و ٤ لەسەدی سەرەکیترین کۆمپانیاکان کۆی قازانجی پوختی بازاڕ ڕوون دەکەنەوە؛ کەواتە کات، مەترسیی تاکە پشک فرەجۆر ناکات. بێنارتزی و تالەر (١٩٩٥)یش نیشانیان دا کە هەڵسەنگاندنی دووبارەی پۆرتفۆلیۆ لەگەڵ زیان-لێدەرەوی، بەرگەی گۆڕانکاری کەم دەکاتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: هەڵسەنگاندنی مەترسی لەسەر بنەمای سەروەت و سامانی کۆتایی",
+     "t": [
+      "مەترسی بۆ سەروەت و سامانی کەڵەکەبوو لە کۆتایی ئاسۆکەدا حیساب بکە، نەک بۆ تێکڕای ساڵانە؛ لادانی پێوانەیی کەڵەکەبوو بە لێکدانی گۆڕانکاریی ساڵانە لە ڕەگی دووجای ئاسۆکە مەزەندە بکە.",
+      "تەنیشت ئەگەری کەمی، قەبارەی کەمی لە سیناریۆی خراپدا (بۆ نموونە دوو لادانی پێوانەیی) هەڵبسەنگێنە؛ ئەمە هەمان ئەو شتەیە کە تێچووی پوتی پارێزەر نرخەکەی دیاری دەکات.",
+      "نادڵنیایی قازانجی چاوەڕوانکراو بۆ مۆدێلەکە زیاد بکە؛ نرخاندنی گرانی ئەمڕۆ مەودای ئەم نادڵنیاییە زیاتر دەکات.",
+      "بۆ تاکە پشک یان سەبەتەی چڕکراوە، گریمانەی فرەجۆریی کاتی وەلا بنێ؛ چەمانەوەی ئەرێنیی قازانجی پشکەکان واتە زۆربەیان لە قەواڵە داراییە کورتخایەنەکان دوادەکەون."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: یەک، چوار و بیست و پێنج ساڵ بە VIX یەکسان بە ١٧",
+     "t": [
+      "هەنگاوی ١، گۆڕانکاری: VIX لە ١٧.٠ وەک نزیککراوەی گۆڕانکاریی ساڵانە وەردەگرین (گریمانەی ئاسانکار). بە گریمانەی سەربەخۆیی ساڵەکان، لادانی پێوانەیی سەروەت و سامانی کەڵەکەبوو لە ئاسۆی ٤ ساڵە ٣٤ و لە ٢٥ ساڵە ٨٥ یەکەی سەدییە، لە کاتێکدا لادانی پێوانەیی تێکڕای ساڵانە لە ٢٥ ساڵدا تەنیا ٣.٤ە.",
+      "هەنگاوی ٢، ئەگەر: بە قازانجی مەترسیی گریمانەیی ٥ لەسەد لە ساڵێکدا، قازانجی زیادەی کەڵەکەبووی چاوەڕوانکراو لە ٢٥ ساڵدا ١٢٥ یەکەیە. مەودای ئەو لە سفر بەپێی لادانی پێوانەیی لە ٠.٢٩ لە ساڵێکدا بۆ ١.٤٧ لە ٢٥ ساڵدا دەگات؛ واتە ئەگەری دواکەوتن لە ڕێژەی بێ مەترسی کەم دەبێتەوە.",
+      "هەنگاوی ٣، قەبارە: لە سیناریۆی خراپی دوو لادانی پێوانەیی، قازانجی زیادەی لۆگاریتمیی کەڵەکەبوو لە ساڵێکدا -٢٩ و لە ٢٥ ساڵدا -٤٥ یەکەیە. کەواتە هەرچەند سیناریۆی خراپ ئەگەری کەمتر بووە، قەبارەی زیانەکەی ١٦ یەکە گەورەترە؛ هەمان ئەو لۆژیکەی کە گرانتربوونی پوتی پارێزەر ڕوون دەکاتەوە.",
+      "هەنگاوی ٤، داتای ڕاستەقینە: ئەگەری ١٢ لەسەدی زیانی ڕاستەقینە لە ئاسۆی ٣٠ ساڵە واتە لە هەر ١٠٠ وەبەرهێنەری فرەجۆر، نزیکەی ١٢ کەس دوای سێ دەیە هێزی کڕینی کەمتریان هەبووە.",
+      "هەنگاوی ٥، خاڵی دەستپێکی ئەمڕۆ: قازانجی سوودی CAPE یەکسانە بە ٢.٦١ لەسەد، لە بەرامبەر ٥.٦٢ لەسەد لە تێکڕای مێژوویی ١٧.٨ و ٥.٠٢ لەسەد قازانجی قەواڵە داراییەکانی ١٠ ساڵە؛ کەلێنی نەرێنیی ٢.٤١ یەکەیی نیشان دەدات کە قازانجی مەترسیی چاوەڕوانکراو لە خاڵی دەستپێکی ئەمڕۆوە نادڵنیاترە لە گریمانەی ٥ لەسەدی هەنگاوی ٢."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "تێکەڵکردنی لادانی پێوانەیی ساڵانەکراو لەگەڵ مەترسیی سەروەت و سامانی کۆتایی، باوترین هەڵەیە؛ نەخشەی تێکڕای قازانجی ساڵانە، بڵاوبوونەوەی سەروەت و سامان دەشارێتەوە.",
+      "دابەزینی ١١.٦ لەسەدیی پایزی ئەمساڵ نیشانی دا کە تەنانەت لە وەرزێکدا، هەڵسەنگاندنی دووبارەی پۆرتفۆلیۆ و زیان-لێدەرەوی دەتوانێت ببێتە هۆی فرۆشتن لە بنکەدا؛ ئاسۆی دوورمەودا تەنیا بۆ کەسێک مانای هەیە کە لە ڕێگاکەدا بمێنێتەوە.",
+      "ئەنجامی وڵاتێکی خاوەن مێژووی سەرکەوتوو، وەک ئەمریکا، بۆ هەموو بازاڕەکان گشتگیر مەکە؛ نموونەی ٣٩ وڵاتییەکە وێنەیەکی وشیارانەتری دەدات. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "مەترسییەکەت لەسەر بنەمای سەروەت و سامانی کۆتایی هەڵسەنگاندووە، نەک تێکڕای ساڵانە؟",
+    "قەبارەی زیان لە سیناریۆی خراپدا لە تەنیشت ئەگەرەکەیەوە بینیوتە؟",
+    "نادڵنیایی قازانجی چاوەڕوانکراوت لە مەزەندەکردنەکەدا لەبەرچاو گرتووە؟",
+    "خاڵی دەستپێکی نرخاندن (وەک CAPE)ت لە گریمانەی قازانجدا بەکارهێناوە؟",
+    "بۆ تاکە پشک یان سەبەتەی چڕکراوە، گریمانەی فرەجۆریی کاتیت وەلا ناوە؟"
+   ],
+   "mistakes": [
+    "ئەنجامگیریی «پشکەکان لە درێژخایەندا بێ مەترسین» لە کەمبوونەوەی لادانی پێوانەیی ساڵانەکراو.",
+    "گشتگیرکردنی ئەزموونی مێژوویی ئەمریکا بۆ هەموو بازاڕەکان.",
+    "پشتگوێخستنی تێچووی ڕوو لە زیادبوونی بیمەی کەمی لە ئاسۆی دوورمەودادا.",
+    "گریمانەی قازانجی مەترسیی جێگیر بەبێ سەرنجدان بە نرخاندنی خاڵی دەستپێک."
+   ],
+   "terms": [
+    [
+     "Time Diversification",
+     "ئەم بانگەشەیەی کە مەترسیی وەبەرهێنان لە پشکەکاندا بە درێژبوونەوەی ئاسۆکە کەمدەبێتەوە."
+    ],
+    [
+     "Shortfall Risk",
+     "ئەگەر و قەبارەی دواکەوتنی سەروەت و سامانی کۆتایی لە پێوەرێک، وەک ڕێژەی بێ مەترسی یان هەڵاوسان."
+    ],
+    [
+     "Mean Reversion",
+     "ئارەزووی قازانجەکان بۆ گەڕانەوە بۆ ئاستی تێکڕا کە گۆڕانکاریی درێژخایەن کەمدەکاتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2109,5 +2277,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:06:18+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:06:24+00:00"
+  }
  }
 }

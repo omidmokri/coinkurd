@@ -423,6 +423,176 @@
      "فراتر رفتن نرخ ارز از سطح بلندمدت خود پس از شوک پولی، به دلیل تعدیل سریع‌تر بازار دارایی‌ها نسبت به بازار کالا."
     ]
    ]
+  },
+  "en": {
+   "title": "Mean Reversion Strategies in Major Currency Pairs Based on Yield Differentials",
+   "dek": "A theoretical and practical guide to constructing the \"fair value\" of a currency pair based on interest rate differentials, measuring price deviation from it using z-scores and half-life of reversion, and estimating the negative carry cost that every mean reversion strategy in major currency pairs must pay.",
+   "sections": [
+    {
+     "h": "Context: Three central banks, one week, and a yield differential that remains wide",
+     "t": [
+      "On December 9, the Federal Reserve raised the target range for the federal funds rate by a quarter of a percentage point to 4 to 4-1/4 percent; on December 17, the European Central Bank increased the deposit rate from 2.50 to 2.75 percent, and on December 18, the Bank of Japan raised its policy rate from 1.25 to 1.50 percent.",
+      "However, USD/JPY closed at 161.684 in the latest site record, with an annual change of 3.41 percent; meaning the Japanese rate hike has not strengthened the yen; on the day of the Bank of Japan's decision, the pair also rebounded from a daily low of 161.00 to around 161.30.",
+      "EUR/USD also closed at 1.069 and has changed by -9.14 percent in one year. The 10-year US yield remains high at 5.02 percent; so the question today is to what extent these price levels are justified by rate differentials and to what extent deviation from them is reliable."
+     ]
+    },
+    {
+     "h": "Concept: Reversion to the fair value defined by the yield differential",
+     "t": [
+      "In this family of strategies, the mean is not a fixed number. First, the \"fair value\" of the currency pair is constructed by regressing the exchange rate on the Yield Differential of the two countries; then, the residual of this regression, i.e., the distance of the price from the fair value, is the measure of cheapness or expensiveness, and the strategy assumes that this residual returns to zero.",
+      "Dornbusch provided the theoretical basis for this behavior: because the asset market adjusts faster than the goods market, the exchange rate overshoots its long-term level in response to a monetary shock (Overshooting) and then, on the path of reversion, the interest rate differential is compensated by the expectation of depreciation or appreciation.",
+      "But this is only half the picture. Fama showed that most changes in future exchange rates are changes in the risk premium, and this premium is negatively correlated with the future spot rate expectation; meaning the high-yield currency does not necessarily depreciate by the amount of the rate differential, and the deviation from interest parity can be persistent."
+     ]
+    },
+    {
+     "h": "Research evidence: Slow reversion, persistent risk premium, and sudden crashes",
+     "t": [
+      "Rogoff concluded that consensus estimates of the half-life of deviations from purchasing power parity show three to five years, and these deviations decay at a rate of about 15 percent per year. Thus, there is fundamental mean reversion, but on a horizon much longer than that of a trader.",
+      "Engel showed that currencies of high-interest countries have higher expected returns on short-term deposits and, at the same time, are sometimes stronger than what the expected path of the real interest rate differential justifies; meaning the residual of the fair value model is itself part of the risk premium, not just a pricing error.",
+      "Brunnermeier, Nagel, and Pedersen showed that exchange rate movement between high-yield and low-yield currencies has negative skewness, caused by the sudden unwinding of carry trades during periods of declining risk appetite and funding liquidity. Clarida, Davis, and Pedersen also showed with 18 years of daily data that in a high-volatility regime, the Fama regression coefficient becomes positive and greater than one; the relationship between the exchange rate and the interest rate differential depends on the volatility regime."
+     ]
+    },
+    {
+     "h": "Analytical framework: Four steps to constructing a reversion signal",
+     "t": [
+      "Fair value: Regress the exchange rate on the policy rate differential or the two-year yield of the two countries in a rolling window and re-estimate the coefficient every month to capture regime changes in the model.",
+      "Z-score: Divide the residual by its historical standard deviation; only large deviations, not every small fluctuation, are candidates for a signal.",
+      "Half-life: Estimate the half-life of reversion using a first-order autoregressive model on the residual; if the half-life is longer than your holding horizon, the signal is practically unusable.",
+      "Carry cost: A position betting on the reversion of a high-yield currency pays the rate differential every day; compare this cost with the expected return over the same horizon.",
+      "“Every new high also moves the measure of normal; yesterday's madness becomes today's average, and that silent shift is the most dangerous part of every boom.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Example on today's data: USD/JPY residual relative to a hypothetical fair value",
+     "t": [
+      "Step 1, policy rate differential: The midpoint of the Federal Reserve's range is 4.125 percent, and after deducting the Bank of Japan's 1.50 percent rate, a differential of 2.625 percentage points or 262.5 basis points is obtained, which is consistent with LSEG's 250–275 basis point estimate. For the euro, the differential with the 2.75 percent deposit rate is 1.375 percentage points.",
+      "Step 2, fair value: In a hypothetical model with an intercept of 140 yen and a coefficient of 5 yen per percentage point of rate differential, the fair value is 153.125, and the residual relative to the close of 161.684 is 8.559 yen.",
+      "Step 3, z-score: With a hypothetical standard deviation of 4 yen for the residual, the z-score is 2.14; meaning the price is more than two standard deviations above the model's fair value.",
+      "Step 4, half-life: With a hypothetical daily autoregressive coefficient of 0.98, the half-life is 0.6931 (natural logarithm of 2) divided by 0.0202 (the negative of the logarithm of 0.98), which is 34.31 days. After 20 days, 0.6676 of the residual, i.e., 5.714 yen, remains, and the expected reversion is 2.845 yen.",
+      "Step 5, carry cost: A short position in USD/JPY pays the 2.625 percent annual differential; in 34.3 days, this cost is 0.2467 percent or about 0.3989 yen, against half of the residual, i.e., 4.2795 yen of expected reversion in the same half-life; a ratio of about 10.73 times, provided that the fair value remains constant during this period."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The coefficients are hypothetical; with a change in the volatility regime, the rate differential coefficient can even change sign. A signal fitted on a calm window may act in reverse in a high-volatility regime.",
+      "Government intervention can make the reversion sudden and large, but its timing is unpredictable. LSEG reported that after the July intervention, USD/JPY fell from above 163 toward 155; MUFG now considers the intervention vulnerability index to be near 70 out of 100, compared to about 75 and 97 before the April and July interventions.",
+      "Betting against a high-yield currency means standing against a crowded trade; but if the unwinding of carry trades does not occur, the negative carry cost accumulates month by month. Measure the position size based on the no-reversion scenario, not the favorable scenario. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have constructed the fair value in a rolling window with regular re-estimation of the coefficient.",
+    "I have calculated the z-score of the residual using its own historical standard deviation, not price volatility.",
+    "I have estimated the half-life of reversion and compared it with the holding horizon.",
+    "I have calculated the negative carry cost for the entire holding horizon.",
+    "I have examined the volatility regime and intervention risk before entering."
+   ],
+   "mistakes": [
+    "Assuming the mean is constant while rate differentials shift at every central bank meeting.",
+    "Ignoring the negative carry cost in the strategy backtest.",
+    "Equating the multi-year half-life of purchasing power parity with a multi-week trading horizon.",
+    "Relying on government intervention as a timed catalyst."
+   ],
+   "terms": [
+    [
+     "Yield Differential",
+     "The interest rate or bond yield differential between two countries, which is the basis for the fair value and carry cost of a currency pair."
+    ],
+    [
+     "Half-life of Mean Reversion",
+     "The time required for half of the price deviation from the mean to disappear."
+    ],
+    [
+     "Overshooting",
+     "The exchange rate exceeding its long-term level after a monetary shock, due to the faster adjustment of the asset market compared to the goods market."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتیژییەکانی گەڕانەوە بۆ تێکڕا لە جووتە دراوە سەرەکییەکاندا لەسەر بنەمای جیاوازیی قازانج",
+   "dek": "ڕێبەرێکی تیۆری و کردەیی بۆ دروستکردنی «نرخی دادپەروەرانە»ی جووتە دراوێک لەسەر بنەمای جیاوازیی نرخی سوود، پێوانی لادانی نرخ لێی بە بەکارهێنانی z-score و نیوەتەمەنی گەڕانەوە، و خەمڵاندنی تێچووی هەڵگرتنی نەرێنی کە هەر ستراتیژییەکی گەڕانەوە بۆ تێکڕا لە جووتە دراوە سەرەکییەکاندا دەبێت بیدات.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: سێ بانکی ناوەندی، یەک هەفتە و جیاوازیی نرخێک کە هێشتا فراوانە",
+     "t": [
+      "فیدراڵ ڕیزێڤ لە ٩ی کانوونی یەکەم مەودای ئامانجی نرخی فیدراڵی بە چارەکێکی یەکەی سەدی بەرزکردەوە بۆ ٤ تا ٤-١/٤٪؛ بانکی ناوەندی ئەوروپا لە ١٧ی کانوونی یەکەم نرخی سوودی سپاردنی لە ٢.٥٠ بۆ ٢.٧٥٪ بەرزکردەوە و بانکی ژاپۆنیش لە ١٨ی کانوونی یەکەم نرخی سیاسەتی لە ١.٢٥ بۆ ١.٥٠٪ بەرزکردەوە.",
+      "لەگەڵ ئەوەشدا دۆلار/ین لە کۆتا تۆماری ماڵپەڕەکەدا لەسەر ١٦١.٦٨٤ داخرا، بە گۆڕانکارییەکی ساڵانەی ٣.٤١٪؛ واتە بەرزکردنەوەی نرخی ژاپۆن نەبووەتە هۆی بەهێزکردنی ین؛ لە ڕۆژی بڕیاری بانکی ژاپۆنیشدا جووتە دراوەکە لە نزمترین ئاستی ڕۆژانەی ١٦١.٠٠ بۆ نزیکەی ١٦١.٣٠ گەڕایەوە.",
+      "یۆرۆ/دۆلار لەسەر ١.٠٦٩ داخرا و لە ساڵێکدا -٩.١٤٪ گۆڕانکاری بەخۆیەوە بینیوە. قازانجی ١٠ ساڵەی ئەمریکا بە ٥.٠٢٪ هێشتا بەرزە؛ بۆیە پرسیاری ئەمڕۆ ئەوەیە کە ئەم ئاستە نرخانە تا چەند بە جیاوازیی نرخەکان پاساو دەدرێن و لادان لێی تا چەند جێگەی متمانەیە."
+     ]
+    },
+    {
+     "h": "چەمک: گەڕانەوە بۆ نرخی دادپەروەرانە کە جیاوازیی قازانج دیاری دەکات",
+     "t": [
+      "لەو خێزانەی ستراتیژییانەدا، تێکڕا ژمارەیەکی نەگۆڕ نییە. سەرەتا «نرخی دادپەروەرانە»ی جووتە دراوەکە بە ڕێگرێسۆنی نرخی دراو لەسەر جیاوازیی قازانج (Yield Differential)ی دوو وڵات دروست دەکرێت؛ پاشان پاشماوەی ئەو ڕێگرێسۆنە، واتە مەودای نرخ لە نرخی دادپەروەرانە، پێوەری هەرزانی یان گرانبوونیەتی و گریمانەی ستراتیژییەکە ئەوەیە کە ئەم پاشماوەیە بۆ سفر دەگەڕێتەوە.",
+      "بنەمای تیۆری ئەم ڕەفتارەی دۆرنبوش دانا: چونکە بازاڕی دارایی خێراتر لە بازاڕی کاڵا خۆی دەگونجێنێت، نرخی دراو لە کاردانەوە بەرامبەر بە شۆکی دراویی لە ئاستی درێژخایەنی خۆی تێدەپەڕێت (Overshooting) و پاشان لە ڕێگەی گەڕانەوەدا، جیاوازیی نرخی سوود بە چاوەڕوانیی لاوازبوون یان بەهێزبوون قەرەبوو دەکرێتەوە.",
+      "بەڵام ئەمە تەنیا نیوەی وێنەکەیە. فاما نیشانی دا زۆربەی گۆڕانکارییەکانی نرخی داهاتووی دراو، گۆڕانکاریی قازانجی مەترسییە و ئەم قازانجە لەگەڵ چاوەڕوانیی نرخی نەقدی داهاتوو پەیوەندییەکی نەرێنی هەیە؛ واتە دراوی خاوەن قازانجی بەرز بە مەرج نییە بە ئەندازەی جیاوازیی نرخ لاواز ببێت و لادان لە یەکسانیی سوود دەکرێت بەردەوام بێت."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: گەڕانەوەی خاو، قازانجی مەترسیی بەردەوام و داڕمانی لەناکاو",
+     "t": [
+      "ڕۆگۆف کۆی کردەوە کە خەمڵاندنە کۆدەنگەکانی نیوەتەمەنی لادان لە یەکسانیی هێزی کڕین سێ بۆ پێنج ساڵ نیشان دەدەن و ئەم لادانانە بە ڕێژەی نزیکەی ١٥٪ لە ساڵێکدا دەتوێنەوە. کەواتە گەڕانەوە بۆ تێکڕای بنەڕەتی هەیە، بەڵام لە ئاسۆیەکی زۆر دوورتر لە ئاسۆی بازرگان.",
+      "ئەنگڵ نیشانی دا دراوی وڵاتانی خاوەن سوودی بەرز، قازانجی چاوەڕوانکراوی بەرزتریان لەسەر سپاردنە کورتخایەنەکان هەیە و لە هەمان کاتدا هەندێک جار بەهێزترن لەوەی کە ڕێڕەوی چاوەڕوانکراوی جیاوازیی نرخی سوودی ڕاستەقینە پاساوی دەدات؛ واتە پاشماوەی مۆدێلی نرخی دادپەروەرانە خۆی بەشێکە لە قازانجی مەترسی، نەک تەنیا هەڵەی نرخاندن.",
+      "بڕۆنرمایر، ناگڵ و پەدێرسن نیشانیان دا جووڵەی نرخی دراو لە نێوان دراوە خاوەن سوودە بەرز و نزمەکاندا چەماوەیی نەرێنی هەیە و هۆکارەکەشی کردنەوەی لەناکاوی مامەڵەکانی هەڵگرتن (Carry Trade)ە لە سەردەمانی دابەزینی ئارەزووی مەترسی و نەختینەی دابینکردنی دارایی. کلاریدا، دەیڤس و پەدێرسنیش بە داتای ڕۆژانەی ١٨ ساڵە نیشانیان دا لە ڕژێمی نوسانی بەرزدا، کۆنیشاندەری ڕێگرێسۆنی فاما ئەرێنی و گەورەتر لە یەک دەبێت؛ پەیوەندیی نرخی دراو و جیاوازیی نرخی سوود بە ڕژێمی نوسانەوە بەستراوەتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار هەنگاوی دروستکردنی ئاماژەی گەڕانەوە",
+     "t": [
+      "نرخی دادپەروەرانە: نرخی دراو لەسەر جیاوازیی نرخی سیاسەت یان قازانجی دوو ساڵەی دوو وڵات لە پەنجەرەیەکی خولاوەدا ڕێگرێس بکەن و کۆنیشاندەرەکە هەر مانگێک دووبارە بخەمڵێنن تا گۆڕانی ڕژێم لە مۆدێلەکەدا ببینرێت.",
+      "z-score: پاشماوەکە دابەشی لادانی پێوانەیی مێژوویی بکەن؛ تەنیا لادانە گەورەکان، نەک هەر نوسانێکی بچووک، کاندیدی ئاماژەن.",
+      "نیوەتەمەن: بە مۆدێلێکی خۆڕێگرێسۆنی پلەی یەکەم لەسەر پاشماوەکە، نیوەتەمەنی گەڕانەوە بخەمڵێنن؛ ئەگەر نیوەتەمەنەکە لە ئاسۆی هەڵگرتنی ئێوە درێژترە، ئاماژەکە بە کردەیی بەکارهێنراو نییە.",
+      "تێچووی هەڵگرتن: ئەو پێگەیەی لەسەر گەڕانەوەی دراوی خاوەن سوودی بەرز بەڵێن دەدات، هەموو ڕۆژێک جیاوازیی نرخەکە دەدات؛ ئەم تێچووە لەگەڵ گەڕانەوەی چاوەڕوانکراو لە هەمان ئاسۆدا بەراورد بکەن.",
+      "«هەر لووتکەیەکی تازە پێوەری ئاساییبوونیش دەگوازێتەوە؛ ئەوەی دوێنێ شێتی بوو ئەمڕۆ تێکڕایە، و هەر ئەم گواستنەوە بێدەنگە مەترسیدارترین بەشی هەر گەشانەوەیەکە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پاشماوەی دۆلار/ین بەراورد بە نرخی دادپەروەرانەی گریمانەیی",
+     "t": [
+      "هەنگاوی ١، جیاوازیی نرخی سیاسەت: ناوەندی مەودای فیدراڵ ڕیزێڤ ٤.١٢٥٪یە و پاش لێدەرکردنی نرخی ١.٥٠٪ی بانکی ژاپۆن، جیاوازیی ٢.٦٢٥ یەکەی سەدی یان ٢٦٢.٥ یەکەی بنەڕەتی بەدەست دێت کە لەگەڵ خەمڵاندنی ٢٥٠-٢٧٥ یەکەی بنەڕەتی LSEG گونجاوە. بۆ یۆرۆ، جیاوازییەکە لەگەڵ نرخی سپاردنی ٢.٧٥٪، ١.٣٧٥ یەکەی سەدییە.",
+      "هەنگاوی ٢، نرخی دادپەروەرانە: لە مۆدێلێکی گریمانەییدا بە بڕینی تەوەری ١٤٠ ین و کۆنیشاندەری ٥ ین بەرامبەر بە هەر یەکەی سەدی جیاوازیی نرخ، نرخی دادپەروەرانە ١٥٣.١٢٥یە و پاشماوەکە بەراورد بە داخستنی ١٦١.٦٨٤ یەکسانە بە ٨.٥٥٩ ین.",
+      "هەنگاوی ٣، z-score: بە لادانی پێوانەیی گریمانەیی ٤ ین بۆ پاشماوەکە، z-score یەکسانە بە ٢.١٤؛ واتە نرخ زیاتر لە دوو لادانی پێوانەیی لەسەرووی نرخی دادپەروەرانەی مۆدێلەکەوەیە.",
+      "هەنگاوی ٤، نیوەتەمەن: بە کۆنیشاندەری خۆڕێگرێسۆنی ڕۆژانەی گریمانەیی ٠.٩٨، نیوەتەمەن یەکسانە بە ٠.٦٩٣١ (لۆگاریتمی سروشتی ٢) دابەشی ٠.٠٢٠٢ (پێچەوانەی لۆگاریتمی ٠.٩٨) واتە ٣٤.٣١ ڕۆژ. پاش ٢٠ ڕۆژ، ٠.٦٦٧٦ی پاشماوەکە واتە ٥.٧١٤ ین دەمێنێتەوە و گەڕانەوەی چاوەڕوانکراو ٢.٨٤٥ ینە.",
+      "هەنگاوی ٥، تێچووی هەڵگرتن: پێگەی فرۆشتنی دۆلار/ین جیاوازیی ٢.٦٢٥٪ی ساڵانە دەدات؛ لە ٣٤.٣ ڕۆژدا ئەم تێچووە ٠.٢٤٦٧٪ یان نزیکەی ٠.٣٩٨٩ ینە، بەرامبەر بە نیوەی پاشماوەکە واتە ٤.٢٧٩٥ ین گەڕانەوەی چاوەڕوانکراو لە هەمان نیوەتەمەندا؛ ڕێژەیەک نزیکەی ١٠.٧٣ هێندە، بەو مەرجەی نرخی دادپەروەرانە لەم ماوەیەدا نەگۆڕ بمێنێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "کۆنیشاندەرەکان گریمانەیین؛ بە گۆڕانی ڕژێمی نوسان، کۆنیشاندەری جیاوازیی نرخ دەکرێت تەنانەت نیشانەکەشی بگۆڕێت. ئاماژەیەک کە لەسەر پەنجەرەیەکی ئارام ڕێکخراوە، لە ڕژێمی پڕنوساندا دەکرێت بە پێچەوانە کار بکات.",
+      "دەستێوەردانی دەوڵەتی دەکرێت گەڕانەوەکە لەناکاو و گەورە بکات، بەڵام کاتەکەی پێشبینیکراو نییە. LSEG ڕاپۆرتی دا پاش دەستێوەردانی تەممووز، دۆلار/ین لە سەرووی ١٦٣ بەرەو ١٥٥ دابەزی؛ MUFG ئێستا پێوەرەکانی لاوازیی دەستێوەردان بە نزیکەی ٧٠ لە ١٠٠ دەزانێت، بەرامبەر بە نزیکەی ٧٥ و ٩٧ پێش دەستێوەردانەکانی نیسان و تەممووز.",
+      "بەڵێن دان دژی دراوی خاوەن سوودی بەرز واتە وەستان دژی مامەڵەیەکی قەرەباڵغ؛ بەڵام ئەگەر کردنەوەی مامەڵەکانی هەڵگرتن ڕوونەدات، تێچووی هەڵگرتنی نەرێنی مانگ بە مانگ کەڵەکە دەبێت. قەبارەی پێگەکە بە سیناریۆی نەگەڕانەوە بپێون، نەک بە سیناریۆی دڵخواز. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "نرخی دادپەروەرانەم لە پەنجەرەی خولاوەدا و بە دووبارە خەمڵاندنی ڕێکخراوی کۆنیشاندەرەکە دروست کردووە.",
+    "z-scoreی پاشماوەکەم بە لادانی پێوانەیی مێژوویی خودی پاشماوەکە ژماردووە، نەک بە نوسانی نرخ.",
+    "نیوەتەمەنی گەڕانەوەم خەمڵاندووە و لەگەڵ ئاسۆی هەڵگرتندا بەراوردم کردووە.",
+    "تێچووی هەڵگرتنی نەرێنیم بۆ تەواوی ئاسۆی هەڵگرتنەکە ژماردووە.",
+    "ڕژێمی نوسان و مەترسیی دەستێوەردانم پێش چوونەژوورەوە پشکنیوە."
+   ],
+   "mistakes": [
+    "بە نەگۆڕ داناینی تێکڕا لە کاتێکدا جیاوازیی نرخەکان هەر دانیشتنێکی بانکی ناوەندی دەجووڵێت.",
+    "گوێنەدان بە تێچووی هەڵگرتنی نەرێنی لە بک-تێستی ستراتیژیی گەڕانەوەدا.",
+    "یەکخستنی نیوەتەمەنی چەند ساڵەی یەکسانیی هێزی کڕین لەگەڵ ئاسۆی مامەڵەی چەند هەفتەییدا.",
+    "پشت بەستن بە دەستێوەردانی دەوڵەت وەک کەتالیزۆرێکی کات دیاریکراو."
+   ],
+   "terms": [
+    [
+     "Yield Differential",
+     "جیاوازیی نرخی سوود یان قازانجی قەواڵەی دوو وڵات کە بنەمای نرخی دادپەروەرانە و تێچووی هەڵگرتنی جووتە دراوەکەیە."
+    ],
+    [
+     "Half-life of Mean Reversion",
+     "ماوەی پێویست بۆ ئەوەی نیوەی لادانی نرخ لە تێکڕا لەناو بچێت."
+    ],
+    [
+     "Overshooting",
+     "تێپەڕینی نرخی دراو لە ئاستی درێژخایەنی خۆی پاش شۆکی دراویی، بەهۆی گونجانی خێراتری بازاڕی دارایی بەراورد بە بازاڕی کاڵا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2201,5 +2371,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:51+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:59+00:00"
+  }
  }
 }

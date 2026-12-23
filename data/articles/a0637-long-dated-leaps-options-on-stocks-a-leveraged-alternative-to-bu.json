@@ -441,6 +441,91 @@
      "تفاوت تغییرپذیری ضمنی در قیمت اختیار با تغییرپذیری تحقق‌یافته."
     ]
    ]
+  },
+  "en": {
+   "title": "Long-term equity LEAPS: Leveraged alternatives to stock ownership and their time cost",
+   "dek": "A theoretical and practical guide to long-term equity LEAPS as an alternative to direct stock ownership: decomposing intrinsic and time value, measuring leverage and break-even points, and step-by-step calculation of time cost using current Apple stock data.",
+   "sections": [
+    {
+     "h": "Context: The options trading boom and the decline in implied volatility in December",
+     "t": [
+      "Exchange-traded derivatives volume reached 126.21 billion contracts in the first 10 months of 2026, a 30.1% increase year-over-year, with the share of retail accounts authorized for options trading rising from 4-8% to 15-17%. In the Cboe daily report for December 16, the equity put-call ratio was 0.69, with equity call volume at 2,383,365 contracts versus 1,646,481 put contracts.",
+      "Simultaneously, the VIX index, which had approached 36 in late November, closed at 17.0 on December 21; a one-month change of -52.63%. Apple stock closed at $342.01 on the same day, with a one-year return of 25.65%, and the S&P 500 at 7349.16.",
+      "In such an environment, LEAPS appear attractive to investors seeking exposure to stock growth with less capital. This article quantifies the true cost of this alternative."
+     ]
+    },
+    {
+     "h": "Concept: LEAPS, intrinsic value, time value, and leverage",
+     "t": [
+      "As defined by Cboe, LEAPS have the same characteristics as standard options but with maturities of up to 3 years, allowing long-term investors to participate in company growth without direct stock ownership.",
+      "An option price has two components: \"Intrinsic Value\" (the stock price minus the strike price, if positive) and \"Time Value\" (the excess of the option price over the intrinsic value). Time value decays to zero at maturity; this is the \"time cost\" that a LEAPS buyer pays instead of the financing cost of purchasing stock. The pricing framework for these two components originates from the Black-Scholes model (1973).",
+      "LEAPS leverage arises from participating in stock price appreciation by paying only a fraction of the stock price; however, unlike stocks, if the price at maturity is below the strike price, the entire premium is lost."
+     ]
+    },
+    {
+     "h": "Research evidence: Options are expensive and the buyer pays a cost",
+     "t": [
+      "Coval and Shumway (Journal of Finance, 2001) showed that at-the-money zero-beta straddles lose approximately 3% per week on average; a sign that buying options, beyond time decay, pays a risk premium to the seller.",
+      "Bollerslev, Tauchen, and Zhou (Review of Financial Studies, 2009) termed the difference between implied and realized volatility the \"variance risk premium\" and showed that this premium explains a non-trivial portion of stock market return variations. For a LEAPS buyer, the practical implication is that implied volatility in option pricing is typically higher than the volatility that is subsequently realized.",
+      "Barberis and Huang (NBER, 2007), using cumulative prospect theory, showed that assets with positive skewness can be \"overpriced\" and have negative average excess returns. A call option is an asset with positive skewness; thus, its psychological appeal may contribute to its expensiveness."
+     ]
+    },
+    {
+     "h": "Analytical framework: Five questions before replacing stock with LEAPS",
+     "t": [
+      "Express time value as a percentage of the stock price and on an annualized basis, and compare it with the financing cost of stock ownership or the foregone dividend yield.",
+      "Calculate the break-even point at maturity: strike price plus premium; the required stock growth to reach this point is the minimum return needed just to cover the cost.",
+      "Assess the level of implied volatility against its history; buying options when the VIX is at a peak means paying a higher variance risk premium.",
+      "Explicitly write out the downside scenario: in large declines, the percentage loss of LEAPS can be several times that of the stock, up to 100% of the capital.",
+      "Determine position size based on the premium paid, not the notional value of the stock being controlled."
+     ]
+    },
+    {
+     "h": "Example using current data: A hypothetical two-year LEAPS on Apple stock",
+     "t": [
+      "Step 1, Price Decomposition: With a stock price of $342.01, consider a hypothetical call option with a strike price of $280 and a 2-year maturity, priced at $90. The intrinsic value is $62.01 and the time value is $27.99.",
+      "Step 2, Time Cost: The time value equals 8.18% of the stock price, which is linearly 4.09% per year and approximately $0.0383 per day. In practice, decay is faster in the final months and slower at the beginning of the option's life.",
+      "Step 3, Leverage and Break-even: The $90 premium is 26.32% of the stock price, so each dollar of capital controls approximately $3.80 of stock. The break-even point at maturity is $370, meaning the stock must grow by 8.18% for the buyer to just cover the cost; the same as the time value percentage from Step 2.",
+      "Step 4, Two hypothetical scenarios at maturity: With 20% growth, the stock reaches $410.41 and the option value becomes $130.41; a 44.9% return versus 20% for the stock. With a 20% decline, the stock is at $273.61, below the strike price, and the option becomes worthless; a 100% loss versus 20% for the stock.",
+      "Step 5, Comparison with short-term options: If an at-the-money three-month call option is priced at $17, all of which is time value, its linear decay is approximately $0.187 per day, which is 4.88 times that of the LEAPS. The daily time cost of LEAPS is lower, but $27.99 is paid over the entire two-year period."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Option prices in this example are hypothetical, and the actual price depends on implied volatility, interest rates, dividends, and the liquidity of that specific maturity. LEAPS often have wider bid-ask spreads, and the option holder, unlike a shareholder, does not receive dividends.",
+      "The VIX decline from approximately 36 to 17.0 in one month shows how quickly implied volatility changes; a decrease in implied volatility after purchase, even without a change in stock price, lowers the option value.",
+      "None of the numbers above constitute a recommendation to buy or sell any specific option or stock. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate intrinsic and time value separately before any decision.",
+    "Convert time value into an annualized percentage of the stock price.",
+    "Write down the break-even point and the required growth to reach it.",
+    "Compare the VIX level or the stock's implied volatility with its history.",
+    "Examine the scenario of a stock decline below the strike price for the entire capital invested."
+   ],
+   "mistakes": [
+    "Equating the premium paid with the risk of the stock being controlled.",
+    "Ignoring the variance risk premium in the option price.",
+    "Assuming that LEAPS time decay is negligible because it is small on a daily basis.",
+    "Being attracted to the positive skewness of call options without assessing the expected return."
+   ],
+   "terms": [
+    [
+     "LEAPS",
+     "Exchange-traded options with maturities of up to three years that have the characteristics of standard options."
+    ],
+    [
+     "Time Value",
+     "The excess of an option's price over its intrinsic value, which decays to zero at maturity."
+    ],
+    [
+     "Variance Risk Premium",
+     "The difference between implied volatility in an option's price and realized volatility."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2152,5 +2237,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:05:48+00:00"
+  }
  }
 }

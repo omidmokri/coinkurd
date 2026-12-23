@@ -473,6 +473,94 @@
      "بەشێک لە گەڕانەوەی زێڕ کە مۆدێلی گۆڕانکارییەکان ڕوونی ناکاتەوە و جێگیرییەکەی نیشانەی بوونی هۆکاری ترە."
     ]
    ]
+  },
+  "en": {
+   "title": "Predictive models for short-term gold price movements based on real yield changes",
+   "dek": "Learn why the strong correlation between gold levels and real yields does not necessarily translate into an accurate model for predicting multi-day gold movements, and how to build and evaluate a change model, its sensitivity coefficient, and its residuals step-by-step using December 2026 data.",
+   "sections": [
+    {
+     "h": "Gold under pressure from real rates and expectations of further rate hikes",
+     "t": [
+      "COMEX gold futures closed at $3607.3 on December 22, 2026, with a daily change of -0.79%, a weekly change of -3.5%, and a one-year change of -17.78%. Simultaneously, the nominal yield on the 10-year US Treasury note was recorded at 5.02% on December 21, and the DXY index stood at 106.16, having grown by 7.85% over the year.",
+      "The real yield on 10-year inflation-indexed bonds (TIPS) was 2.84% on December 18; this rate was 2.95% on December 3, 2.60% on October 30, and only 1.93% at the end of 2025. On December 21, spot gold fell 0.9% to $3625.57, the 10-year yield crossed 5% again, and traders priced in an 85% probability of a 25 bp rate hike in January.",
+      "The central question of this article arises here: Can short-term changes in real yields explain and predict multi-day or multi-week gold movements, or is the relationship observed at long-term levels weak and unstable over short horizons?"
+     ]
+    },
+    {
+     "h": "Real yields, the opportunity cost of gold, and two model families",
+     "t": [
+      "Gold pays no coupons or dividends; therefore, the real yield on risk-free bonds is the opportunity cost of holding it. Nominal yields can be decomposed into three components: the real rate, expected inflation, and the inflation risk premium. Ang, Bekaert, and Wei demonstrated with a regime-switching model that the unconditional real rate curve in the US is nearly flat at about 1.3%, but in one regime, the term structure of real rates becomes sharply downward sloping.",
+      "According to TIPSWatch, in the early days of December, the 10-year real yield was 2.90% and the nominal yield was 5.01%, with the Breakeven Inflation rate—the difference between the two—at 2.11%. The 10-year real yield had risen 28 bp from November 1 to that point.",
+      "Common models fall into two families. The level model relates the price of gold to the level of real yields and usually shows a high correlation. The change model relates the log return of gold in each period to the change in real yields and the change in the DXY index in the same period: ΔlnP = α + β·Δr + γ·ΔDXY + ε. The coefficient β is gold's short-term sensitivity to each one percentage point change in the real rate, and ε is the part that the model does not explain.",
+      "Monetary policy channel: Hanson and Stein showed that on days of Federal Reserve policy announcements, a 100 bp increase in the 2-year nominal yield is associated with a 42 bp increase in the 10-year forward real rate; thus, monetary news reaches gold through the real rate path."
+     ]
+    },
+    {
+     "h": "Strong correlation of levels, weak explanatory power in other samples",
+     "t": [
+      "Erb and Harvey, using end-of-month data since the inception of TIPS trading in 1997, reported that the correlation between the 10-year TIPS real yield and the real price of gold is -0.82. However, in the longer UK sample, this correlation reaches -0.31, and the real rate explains only 9% of the changes in the real price of gold.",
+      "The R-squared for the US is about 0.67; meaning that in the US levels sample, about two-thirds of the variance is explained, while in the UK sample, this share reaches 9%. This gap shows that the estimated coefficient is sensitive to the sample period and country and cannot be assumed to be constant.",
+      "Reboredo, using copula functions, found a positive and significant mean dependence between gold and the depreciation of the dollar, as well as a symmetric tail dependence between gold and exchange rates; therefore, any short-term gold model without a dollar control variable is incomplete.",
+      "In September 2026, the 10-year real yield reached 2.63%, the highest level in over 20 years, and Saxo Bank noted that the price of gold had decoupled from real yields in 2022-23, and this time, government fiscal concerns are the main driver of the decoupling. The historical relationship may break down for months."
+     ]
+    },
+    {
+     "h": "Building the change model in five steps",
+     "t": [
+      "Synchronize the horizon and data: Pair the daily or weekly return of gold futures with the change in TIPS real yields and the change in the DXY index for the same days; asynchronous dates magnify estimation error.",
+      "Decompose the change in nominal yields: Record the real rate share and the breakeven rate share separately, because according to the findings of Ang, Bekaert, and Wei, these components behave differently in different regimes.",
+      "Estimate the β coefficient on a rolling window and evaluate its stability; a sign change or a sharp drop in β is a sign of a regime shift, not an opportunity.",
+      "Analyze monetary policy announcement days separately; according to Hanson and Stein, a significant share of real rate movement occurs on these very days.",
+      "Track the model's residual (ε): If it is large and consistent in sign for several consecutive weeks, another factor such as the dollar, central bank purchases, or fiscal concerns is dominating the market, and a forecast based solely on the real rate is not reliable."
+     ]
+    },
+    {
+     "h": "Simple model on the movement from December 3 to 22, 2026",
+     "t": [
+      "Step 1, real rate change: The 10-year real yield went from 2.95% on December 3 to 2.84% on December 18; that is a 0.11 percentage point decrease. Step 2, gold movement: Gold futures closed at $3793.30 on December 6 and at $3607.3 on December 22; the return for this period is -4.90%.",
+      "Step 3, model forecast: With a hypothetical β coefficient of -10% per one percentage point increase in the real rate, a 0.11 point decrease should have produced about a 1.10% increase for gold. Step 4, residual: The difference between the actual gold return and the model forecast is -6.00 percentage points; the size of the residual is about 5.45 times the size of the forecast.",
+      "Step 5, one-year horizon for comparison: The real rate reached 2.84% from 1.93% at the end of 2025, a 0.91 percentage point increase, and the one-year change in gold was -17.78%. The approximate ratio of these two is about -19.54% per percentage point; in this horizon, the direction of movement is consistent with theory, whereas in the two-week horizon, the direction was opposite.",
+      "Step 6, monetary decision channel: If on a decision announcement day, the 2-year yield hypothetically surprises by rising 25 bp, the Hanson and Stein coefficient shows an increase of about 10.5 bp in the forward real rate, and with the same hypothetical β, the model's effect on gold would be about -1.05%.",
+      "Example result: In the short horizon, the DXY index rose 2.18% in one month and the expectation of a rate hike strengthened; these factors make up a large part of the residual and show that the single-variable model was insufficient in this period."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "The biggest mistake is transferring the correlation of levels to the change model. A correlation of -0.82 in levels does not mean predictive power for next week's movement, and the UK sample with 9% explanatory power shows the fragility of this relationship.",
+      "The β coefficient changes in different regimes; a coefficient estimated over a calm period gives a large error during a period of gold decoupling from real rates. Asynchronous data, such as the December 18 real rate versus the December 22 gold price in the example above, also create measurement error.",
+      "The output of such a model is a statistical estimate with high uncertainty and should not be used as a definitive price forecast. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you collected gold, real rate, and dollar data for the same dates?",
+    "Have you decomposed the nominal yield change into the real rate and the breakeven inflation rate?",
+    "Have you estimated the β coefficient on a rolling window and checked its stability?",
+    "Have you included the DXY index control variable in the model?",
+    "Have you marked Federal Reserve decision announcement days separately?",
+    "Have you tested the model out-of-sample?"
+   ],
+   "mistakes": [
+    "Using the correlation of levels instead of a change model for short-term forecasting.",
+    "Ignoring the dollar and government fiscal concerns in explaining gold movements.",
+    "Assuming the sensitivity coefficient is constant across all interest rate regimes.",
+    "Pairing asynchronous data and interpreting the resulting error as a signal."
+   ],
+   "terms": [
+    [
+     "Real Yield",
+     "Bond yields after deducting expected inflation; in practice, the yield on TIPS bonds, which represents the opportunity cost of holding gold."
+    ],
+    [
+     "Breakeven Inflation",
+     "The difference between nominal yield and real yield of the same maturity; the market's estimate of expected inflation plus the risk premium."
+    ],
+    [
+     "Residual",
+     "The portion of gold returns that the change model does not explain, and whose persistence is a sign of the presence of other factors."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2211,6 +2299,11 @@
    "by": "gemini",
    "from": "fa",
    "at": "2026-12-23T20:50:57+00:00"
+  },
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:03:00+00:00"
   }
  }
 }

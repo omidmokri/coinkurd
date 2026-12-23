@@ -388,6 +388,190 @@
      "فاصلهٔ سود یا درآمد اعلام‌شده از انتظار اجماع تحلیلگران، معمولاً به درصد."
     ]
    ]
+  },
+  "en": {
+   "title": "Strategies for filtering technical signals with fundamental data",
+   "dek": "Learn how to filter a technical signal, such as the Nasdaq 100 Death Cross in December 2026, using fundamental data like expected earnings growth, earnings surprise, and balance sheet quality, and why research evidence suggests that combining these two types of information is more accurate than relying on either alone.",
+   "sections": [
+    {
+     "h": "Context: The Nasdaq Death Cross and the 16.4% earnings growth forecast",
+     "t": [
+      "On December 14, 2026, the Nasdaq 100 index closed at 25,951.63, down 1.37%, with its 50-day moving average only about 6 points above the 200-day moving average; the gap between the two averages had narrowed from about 623 points on December 3 to about 451 points on December 7. In technical analysis literature, such a condition is called a \"Death Cross\" and is usually considered a bearish signal, although educational sources themselves emphasize that this signal sometimes does not persist.",
+      "In the same week, the fundamental picture showed a different direction: analysts' estimates for annual earnings growth for S&P 500 companies in 2027 were 16.4% and revenue growth was 9.9%; expected earnings growth for the seven largest companies was estimated at 14.0% and for the other 493 companies at 17.3%. The Nasdaq 100 closed at 27,897.92 on December 21, showing a 7.5% increase compared to a week earlier; the S&P 500 also closed at 7,349.16 on the same day, with a weekly gain of 5.22%.",
+      "At the stock level, the conflict between the two types of data was also evident: Micron's quarterly revenue was reported at $63.61 billion against expectations of $62.16 billion, and the stock fell 4.3% in after-hours trading after a 7.6% gain in the regular session. In contrast, Nike's revenue fell 11% and its stock dropped 2.7% pre-market. This article demonstrates how these two information streams can be combined into an explicit filter rule."
+     ]
+    },
+    {
+     "h": "Concept: Signal for timing, filter for verifying conditions",
+     "t": [
+      "The technical signal answers \"when\"; the fundamental data answers \"under what conditions.\" In filter architecture, a price signal is accepted only when a pre-defined fundamental variable crosses a specific threshold. There are three common patterns: a gating filter that completely eliminates an inconsistent signal; a weighted filter that increases or decreases the position size based on a fundamental score; and a combined scoring model that incorporates both types of data into a single forecast.",
+      "A classic example of a fundamental variable usable in a filter is the Piotroski F-Score: a sum of 9 binary signals regarding profitability, leverage, liquidity, and operating efficiency; for example, one point if return on assets or operating cash flow is positive, and another point if operating cash flow exceeds return on assets. More continuous variables like gross profitability to assets or earnings surprise can also act as filters.",
+      "An important conceptual point is that a fundamental filter should not repeat the same information that price has already reflected. If past price returns largely reflect the earnings stream, adding that earnings variable only repeats the correlation and does not create new discriminatory power."
+     ]
+    },
+    {
+     "h": "Research evidence: Complementary information, not a substitute",
+     "t": [
+      "Brock, Lakonishok, and LeBaron (1992) tested two simple rules, moving averages and trading range breakouts, on the Dow Jones index from 1897 to 1986 and found that returns after buy signals were higher and less volatile than returns after sell signals. However, Sullivan, Timmermann, and White (1999), using the \"Reality Check\" bootstrap method and extending those same 26 rules over 100 years of daily Dow Jones data, quantified data snooping bias; meaning every technical rule must be measured against a broad search among rules.",
+      "Neely, Rapach, Tu, and Zhou (2014) showed that technical indicators have significant in-sample and out-of-sample predictive power for the equity risk premium, provide complementary information with macroeconomic variables, and that combining both types of information significantly improves the forecast compared to using either separately. This is the most direct research support for the combined filter idea.",
+      "At the stock level, Piotroski (2000) showed on 14,043 companies with high book-to-market ratios over 21 years that less than 44% of these companies have positive market-adjusted returns, but selecting financially strong companies increases returns by at least 7.5% per year; the average adjusted return of the strong group was 0.134 and the weak group was -0.096, and the 0.230 difference was significant at the 1% level. Novy-Marx (2013) also showed that gross profitability to assets has almost the same power as the book-to-market ratio in explaining returns.",
+      "Chordia and Shivakumar (2006) found that price momentum is absorbed by the systematic component of earnings momentum. The practical message of this finding for filter design is that the price momentum signal and the earnings momentum filter are partially overlapping; therefore, a fundamental variable must be chosen that has the most information independent of price."
+     ]
+    },
+    {
+     "h": "Analytical framework: Designing a filter in five steps",
+     "t": [
+      "Step one, precise definition of the technical signal with a fixed parameter: for example, the intersection of the 50-day and 200-day averages, the same common definition of a Death Cross, without changing the parameter after seeing the result.",
+      "Step two, selection of a fundamental variable with independent economic logic: for the index, the trend of earnings growth estimates; for the stock, earnings and revenue surprise, management guidance, and a quality score like F-Score or gross profitability.",
+      "Step three, determining the data availability date: each fundamental number enters the model only from the day of public release, not from the end of the fiscal period.",
+      "Step four, selecting the architecture: gating to remove inconsistent signals or weighted to adjust position size; and determining the threshold before testing.",
+      "Step five, out-of-sample testing and comparing the entire set of tested rules with methods like Reality Check to control for data snooping bias.",
+      "“Before every trade, read the opposing case aloud; if you cannot write the strongest argument of the other side, you have not yet understood the market.” — Omid Dabbaghchi Mokri. A fundamental filter actually places this counter-argument into the system as a measurable variable."
+     ]
+    },
+    {
+     "h": "Example on today's data: Nasdaq Death Cross and earnings surprises",
+     "t": [
+      "Step 1, speed of convergence of averages: the distance between the two averages reached 451 from 623 in 4 trading days, a 27.6% decrease; the technical signal was forming.",
+      "Step 2, historical record of this same signal in the reference report: the one-year return after the previous four crosses was 17.5%, 54.0%, -13.7%, and 40.1%; the simple average is 24.5% and only one of the four cases was negative. The signal alone has not been a reliable bearish predictor.",
+      "Step 3, applying the gating fundamental filter: our hypothetical rule accepts the index's bearish signal only when the expected earnings growth for the next year is negative or declining. With an expected growth of 16.4%, the condition is not met and the signal is marked as \"low confidence.\" The Nasdaq went from 25,951.63 on December 14 to 27,897.92 on December 21; that is a 7.50% gain, contrary to the signal's direction.",
+      "Step 4, filter at the stock level for Micron: the revenue surprise was 2.33% and the EPS surprise ($39.93 vs $38.44) was 3.88%, but the next quarter's revenue guidance surprise ($68.0 vs $67.38 billion) was only 0.92%. A filter that only looks at past surprise would confirm the 7.6% upward gap; a filter that also weights guidance would see the small difference in future expectations, which was aligned with the 4.3% after-hours drop.",
+      "Step 5, counter-example, Nike: revenue of $11.02 billion was about $100 million less than expected; a shortfall equivalent to 0.91% of revenue. EPS was $0.37, $0.01 less than expected, meaning an expectation of $0.38 and a surprise of -2.6%. Any bullish technical signal on this stock would be rejected in our gating filter."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Look-ahead bias is the most common error in fundamental filters: financial statements are released with a delay and analysts' estimates are continuously revised. If you attribute the final number to the end-of-period date, the filter performs better in backtesting than in reality.",
+      "Adding each filter is a new degree of freedom for optimization. Combining several technical signals with several fundamental thresholds quickly creates hundreds of rules and exacerbates the same data-mining problem that Sullivan, Timmermann, and White quantified for technical rules.",
+      "A fundamental filter slows down reaction speed: in the Micron example, the past positive surprise and the negative price reaction were simultaneous. A filter does not replace risk management, stop-loss, and position sizing, and none of the numbers in this article are price predictions. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Is the technical signal defined with a fixed parameter before testing?",
+    "Is each fundamental data point entered into the model only from the date of public release?",
+    "Does the fundamental variable have information independent of past price returns?",
+    "Are management guidance and estimate revisions considered alongside past surprise?",
+    "Is the total number of tested rules recorded and included in the statistical evaluation?",
+    "Is the out-of-sample performance reported separately?"
+   ],
+   "mistakes": [
+    "Using a revised earnings estimate that had not yet been released at the time of the signal.",
+    "Adjusting the filter threshold after seeing the result to improve backtested returns.",
+    "Equating past earnings surprise with changes in future expectations.",
+    "Relying on the Death Cross signal without looking at its volatile historical record."
+   ],
+   "terms": [
+    [
+     "Death Cross",
+     "The crossing of a short-term moving average (usually 50-day) below a long-term average (usually 200-day), which is usually considered a bearish signal."
+    ],
+    [
+     "F-Score",
+     "The sum of nine binary financial statement signals by Piotroski to measure a company's financial strength."
+    ],
+    [
+     "Data Snooping",
+     "Bias resulting from testing numerous rules on a dataset and reporting the best ones."
+    ],
+    [
+     "Earnings Surprise",
+     "The gap between reported earnings or revenue and the analysts' consensus expectation, usually in percentage."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی پاڵاوتنی ئاماژە تەکنیکییەکان بە بەکارهێنانی داتای بنەڕەتی",
+   "dek": "فێربن چۆن ئاماژەیەکی تەکنیکی، وەک «تەقاطع مەرگ»-ی ناسداک ١٠٠ لە کانوونی یەکەمی ٢٠٢٦، لە ڕێگەی داتای بنەڕەتییەوە وەک گەشەی چاوەڕوانکراوی قازانج، سەرسوڕمانی داهات و کوالێتیی هاوسەنگیی دارایی بپاڵێون، و بۆچی بەڵگە توێژینەوەییەکان تێکەڵکردنی ئەم دوو جۆرە زانیارییە بە وردتر دەزانن لەوەی تەنها پشت بە یەکێکیان ببەسترێت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: تەقاطع مەرگی ناسداک و پێشبینیی گەشەی ١٦.٤٪-ی قازانج",
+     "t": [
+      "لە ١٤ی کانوونی یەکەمی ٢٠٢٦، پێنوێنی ناسداک ١٠٠ بە دابەزینی ١.٣٧٪ لەسەر ٢٥٩٥١.٦٣ خاڵ داخرا و تێکڕای جووڵاوی ٥٠ ڕۆژەی تەنها نزیکەی ٦ خاڵ لە سەرووی تێکڕای ٢٠٠ ڕۆژەوە بوو؛ مەودای نێوان دوو تێکڕاکە لە نزیکەی ٦٢٣ خاڵ لە ٣ی کانوونی یەکەمەوە بۆ نزیکەی ٤٥١ خاڵ لە ٧ی کانوونی یەکەم کەم ببووەوە. ئەم دۆخە لە ئەدەبیاتی شیکاریی تەکنیکیدا بە «تەقاطع مەرگ» (Death Cross) ناودەبرێت و بەزۆری وەک نیشانەیەکی دابەزین سەیر دەکرێت، هەرچەندە سەرچاوە پەروەردەییەکان خۆیان جەخت دەکەنەوە کە ئەم ئاماژەیە هەندێک جار بەردەوام نابێت.",
+      "لە هەمان هەفتەدا، دیمەنی بنەڕەتی ئاراستەیەکی تری نیشان دەدا: مەزەندەی شیکاران بۆ گەشەی ساڵانەی قازانجی کۆمپانیاکانی S&P 500 لە ساڵی ٢٠٢٧ بەرامبەر بە ١٦.٤٪ و گەشەی داهات ٩.٩٪ بوو؛ گەشەی چاوەڕوانکراوی قازانجی حەوت کۆمپانیا گەورەکە ١٤.٠٪ و قازانجی ٤٩٣ کۆمپانیاکەی تر ١٧.٣٪ مەزەندە کرا. ناسداک ١٠٠ لە ٢١ی کانوونی یەکەم لەسەر ٢٧٨٩٧.٩٢ خاڵ داخرا کە بەراورد بە هەفتەیەک پێشتر ٧.٥٪ گەشەی نیشان دەدا؛ S&P 500-یش لە هەمان ڕۆژدا لەسەر ٧٣٤٩.١٦ خاڵ داخرا و گەشەی هەفتانەی ٥.٢٢٪-ی هەبوو.",
+      "لە ئاستی پشکیشدا ناکۆکیی نێوان دوو جۆرە داتاکە ئاشکرا بوو: داهاتی سێ مانگی مایکرۆن ٦٣.٦١ ملیار دۆلار بەرامبەر بە چاوەڕوانیی ٦٢.١٦ ملیار دۆلار تۆمار کرا و پشکەکە دوای گەشەی ٧.٦٪ لە دانیشتنی ئاساییدا، لە مامەڵەکانی دوای بازاڕدا ٤.٣٪ دابەزی. لە بەرامبەردا، داهاتی نایکی ١١٪ کەمی کرد و پشکەکەی پێش بازاڕ ٢.٧٪ دابەزی. ئەم وتارە نیشان دەدات چۆن دەکرێت ئەم دوو ڕەوتەی زانیاری لە یاسایەکی ڕوونی پاڵاوتندا تێکەڵ بکرێن."
+     ]
+    },
+    {
+     "h": "چەمک: ئاماژە بۆ کاتدیاریکردن، پاڵێوەر بۆ پشتڕاستکردنەوەی دۆخەکان",
+     "t": [
+      "ئاماژەی تەکنیکی وەڵامی «کەی» دەداتەوە؛ داتای بنەڕەتی وەڵامی «لە چ دۆخێکدا» دەداتەوە. لە تەلارسازیی پاڵاوتندا، ئاماژەی نرخ تەنها کاتێک پەسەند دەکرێت کە گۆڕەکی بنەڕەتیی پێشوەختە دیاریکراو لە ئاستێکی دیاریکراو تێپەڕێت. سێ شێوازی باو هەیە: پاڵێوەری دەروازەیی (Gating) کە ئاماژەی نەگونجاو بە تەواوی لادەبات؛ پاڵێوەری کێشدار (Weighted) کە قەبارەی پۆزیسیۆنەکە بە خاڵی بنەڕەتی بچووک یان گەورە دەکات؛ و مۆدێلی خاڵبەندیی تێکەڵ کە هەردوو جۆرە داتاکە لە پێشبینییەکی تاکدا کۆ دەکاتەوە.",
+      "نموونەی کلاسیکی گۆڕەکی بنەڕەتیی بەکارهاتوو لە پاڵاوتندا، F-Score-ی پیوترۆسکییە: کۆی ٩ ئاماژەی دووانەیی دەربارەی قازانج، قەرز و شلەیی و کارایی کارگێڕی؛ بۆ نموونە ئەگەر بەرهەمی دارایی یان ڕەوتی پارەی کارگێڕی ئەرێنی بێت یەک خاڵ، و ئەگەر ڕەوتی پارەی کارگێڕی لە بەرهەمی دارایی زیاتر بێت یەک خاڵی تر. گۆڕەکی بەردەوامتر وەک قازانجی گشتی بۆ دارایی یان سەرسوڕمانی قازانجیش دەتوانن ڕۆڵی پاڵێوەر ببینن.",
+      "خاڵی چەمکیی گرنگ ئەوەیە کە پاڵێوەری بنەڕەتی نابێت هەمان ئەو زانیارییانە دووبارە بکاتەوە کە نرخ پێشتر ڕەنگیداوەتەوە. ئەگەر بەرهەمی ڕابردووی نرخ خۆی تا ڕادەیەکی زۆر ڕەنگدانەوەی ڕەوتی قازانج بێت، زیادکردنی ئەو گۆڕەکی قازانجە تەنها پەیوەندییەکە دووبارە دەکاتەوە و هێزی جیاکردنەوەی نوێ دروست ناکات."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: زانیاریی تەواوکەر، نەک جێگرەوە",
+     "t": [
+      "براک، لاکۆنیشۆک و لەبارۆن (١٩٩٢) دوو یاسای سادە، تێکڕای جووڵاو و شکانی مەودای مامەڵەکردن، لەسەر پێنوێنی داوجۆنز لە ١٨٩٧ تا ١٩٨٦ تاقیکردەوە و بۆیان دەرکەوت بەرهەمی دوای ئاماژەکانی کڕین زیاتر و کەم-لەرەلەرترە لە بەرهەمی دوای ئاماژەکانی فرۆشتن. بەڵام سالیڤان، تیمەرمان و وایت (١٩٩٩) بە ڕێگەی بۆتستراپی «Reality Check» و فراوانکردنی هەمان ٢٦ یاسا لەسەر ١٠٠ ساڵ داتای ڕۆژانەی داوجۆنز، لایەنگریی داتا-کۆڵینەوە (Data Snooping)-یان بە ژمارە دەربڕی؛ واتە هەر یاسایەکی تەکنیکی دەبێت لە بەرامبەر گەڕانی بەرفراوان لەنێوان یاساکاندا هەڵسەنگێندرێت.",
+      "نیلی، ڕاپاچ، تۆ و ژۆ (٢٠١٤) نیشانیان دا پێنوێنە تەکنیکییەکان هێزی پێشبینیی واتادار لەناو-نموونەیی و دەرەوە-نموونەیی بۆ قازانجی مەترسیی پشک هەیە، لەگەڵ گۆڕەکە مەزنەکاندا زانیاریی تەواوکەر دابین دەکەن و تێکەڵکردنی هەردوو جۆرە زانیارییەکە پێشبینییەکە بەراورد بە بەکارهێنانی جیاوازی هەر کامیان بە شێوەیەکی واتادار باشتر دەکات. ئەمە ڕاستەوخۆترین پشتیوانیی توێژینەوەییە بۆ بیرۆکەی پاڵێوەری تێکەڵ.",
+      "لە ئاستی پشکدا، پیوترۆسکی (٢٠٠٠) لەسەر ١٤٠٤٣ کۆمپانیا بە ڕێژەی بەهای دەفتەری بۆ بازاڕی بەرز لە ٢١ ساڵدا نیشانی دا کەمتر لە ٤٤٪-ی ئەم کۆمپانیایانە بەرهەمی ڕێکخراو لەگەڵ بازاڕی ئەرێنییان هەیە، بەڵام هەڵبژاردنی کۆمپانیا بەهێزەکان لە ڕووی داراییەوە بەرهەمەکە بەلایەنی کەمەوە ٧.٥٪ لە ساڵێکدا بەرز دەکاتەوە؛ تێکڕای بەرهەمی ڕێکخراوی گرووپی بەهێز ٠.١٣٤ و گرووپی لاواز -٠.٠٩٦ و جیاوازیی ٠.٢٣٠ لە ئاستی ١٪ واتادار بوو. نۆڤی-مارکس (٢٠١٣)یش نیشانی دا قازانجی گشتی بۆ دارایی نزیکەی هەمان هێزی ڕێژەی بەهای دەفتەری بۆ بازاڕی لە ڕوونکردنەوەی بەرهەمدا هەیە.",
+      "چۆردیا و شیواکومار (٢٠٠٦) بۆیان دەرکەوت مۆمێنتۆمی نرخ لەلایەن بەشی سیستەماتیکی مۆمێنتۆمی قازانجەوە هەڵدەمژرێت. پەیامی کردەیی ئەم دۆزینەوەیە بۆ دیزاینی پاڵێوەر ئەوەیە کە ئاماژەی مۆمێنتۆمی نرخ و پاڵێوەری مۆمێنتۆمی قازانج تا ڕادەیەک هاوتەریبن؛ کەواتە دەبێت گۆڕەکی بنەڕەتییەک هەڵبژێردرێت کە زۆرترین زانیاریی سەربەخۆ لە نرخەکەی هەیە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: دیزاینی پاڵێوەر لە پێنج هەنگاودا",
+     "t": [
+      "هەنگاوی یەکەم، پێناسەی وردی ئاماژەی تەکنیکی بە پارامەتری جێگیر: بۆ نموونە تەقاطعی تێکڕای ٥٠ ڕۆژە و ٢٠٠ ڕۆژە، هەمان پێناسەی باوی تەقاطع مەرگ، بەبێ گۆڕینی پارامەتر دوای بینینی ئەنجامەکە.",
+      "هەنگاوی دووەم، هەڵبژاردنی گۆڕەکی بنەڕەتی بە لۆژیکی ئابووریی سەربەخۆ: بۆ پێنوێن، ڕەوتی مەزەندەی گەشەی قازانج؛ بۆ پشک، سەرسوڕمانی قازانج و داهات، ڕێنمایی بەڕێوەبەرایەتی و خاڵی کوالێتی وەک F-Score یان قازانجی گشتی.",
+      "هەنگاوی سێیەم، دیاریکردنی مێژووی بەردەستبوونی داتا: هەر ژمارەیەکی بنەڕەتی تەنها لە ڕۆژی بڵاوکردنەوەی گشتییەوە دەچێتە ناو مۆدێلەکەوە، نەک لە کۆتایی خولی دارایی.",
+      "هەنگاوی چوارەم، هەڵبژاردنی تەلارسازی: دەروازەیی بۆ لادانی ئاماژە نەگونجاوەکان یان کێشدار بۆ ڕێکخستنی قەبارەی پۆزیسیۆن؛ و دیاریکردنی ئاستی تێپەڕین پێش تاقیکردنەوە.",
+      "هەنگاوی پێنجەم، تاقیکردنەوەی دەرەوە-نموونەیی و بەراوردکردنی کۆی کۆمەڵەی یاسا تاقیکراوەکان بە ڕێگەی وەک Reality Check تا لایەنگریی داتا-کۆڵینەوە کۆنترۆڵ بکرێت.",
+      "«پێش هەر مامەڵەیەک، بەڵگەی پێچەوانە بە دەنگی بەرز بخوێنەوە؛ ئەگەر نەتوانیت بەهێزترین بەڵگەی لایەنی بەرامبەر بنووسیت، هێشتا لە بازاڕ تێنەگەیشتوویت.» — ئومێد دەباغچی مکری. پاڵێوەری بنەڕەتی لە ڕاستیدا هەر ئەم هۆکارە پێچەوانەیە بە شێوەی گۆڕەکێکی پێوانەکراو لە سیستەمەکەدا دادەنێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: تەقاطع مەرگی ناسداک و سەرسوڕمانەکانی قازانج",
+     "t": [
+      "هەنگاوی ١، خێرایی یەکگرتنی تێکڕاکان: مەودای نێوان دوو تێکڕاکە لە ٤ ڕۆژی کارکردندا لە ٦٢٣ بۆ ٤٥١ خاڵ گەیشت، واتە ٢٧.٦٪ کەمبوونەوە؛ ئاماژەی تەکنیکی لە حاڵی دروستبووندا بوو.",
+      "هەنگاوی ٢، کارنامەی مێژوویی هەمان ئاماژە لە ڕاپۆرتی سەرچاوەدا: بەرهەمی یەک ساڵەی دوای چوار تەقاطعەکەی پێشوو ١٧.٥، ٥٤.٠، ١٣.٧- و ٤٠.١٪ بووە؛ تێکڕای سادە ٢٤.٥٪ و تەنها یەکێک لە چوار حاڵەتەکە نەرێنی بووە. ئاماژەکە بە تەنها پێشبینییەکی دابەزینی جێگەی متمانەی نەبووە.",
+      "هەنگاوی ٣، جێبەجێکردنی پاڵێوەری بنەڕەتیی دەروازەیی: یاسای گریمانەیی ئێمە ئاماژەی دابەزینی پێنوێن تەنها کاتێک پەسەند دەکات کە گەشەی چاوەڕوانکراوی قازانجی ساڵی داهاتوو نەرێنی یان بەرەو کەمبوونەوە بێت. بە گەشەی چاوەڕوانکراوی ١٦.٤٪، مەرجەکە بەدی نەهاتووە و ئاماژەی «کەم-متمانە» نیشان دەکرێت. ناسداک لە ٢٥٩٥١.٦٣ لە ١٤ی کانوونی یەکەم بۆ ٢٧٨٩٧.٩٢ لە ٢١ی کانوونی یەکەم گەیشت؛ واتە ٧.٥٠٪ گەشە، بە پێچەوانەی ئاراستەی ئاماژەکە.",
+      "هەنگاوی ٤، پاڵێوەر لە ئاستی پشک بۆ مایکرۆن: سەرسوڕمانی داهات بەرامبەر بە ٢.٣٣٪ و سەرسوڕمانی قازانجی هەر پشکێک (٣٩.٩٣ بەرامبەر بە ٣٨.٤٤ دۆلار) بەرامبەر بە ٣.٨٨٪-ە، بەڵام سەرسوڕمانی ڕێنمایی داهاتی وەرزی داهاتوو (٦٨.٠ بەرامبەر بە ٦٧.٣٨ ملیار دۆلار) تەنها ٠.٩٢٪-ە. پاڵێوەرێک کە تەنها سەرسوڕمانی ڕابردوو ببینێت، کەلێنی بەرزبوونەوەی ٧.٦٪-ی پشتڕاست دەکردەوە؛ پاڵێوەرێک کە ڕێنماییەکەش کێش بدات، جیاوازییە بچووکەکەی چاوەڕوانیی داهاتووی دەبینی کە لەگەڵ دابەزینی ٤.٣٪-ی دوای بازاڕدا هاوئاراستە بوو.",
+      "هەنگاوی ٥، نموونەی بەرامبەر، نایکی: داهاتی ١١.٠٢ ملیار دۆلار نزیکەی ١٠٠ ملیۆن دۆلار کەمتر لە چاوەڕوانی بوو؛ کەمییەک بەرامبەر بە ٠.٩١٪-ی داهات. قازانجی هەر پشکێک ٠.٣٧ دۆلار بە ٠.٠١ دۆلار کەمتر لە چاوەڕوانی، واتە چاوەڕوانیی ٠.٣٨ دۆلار و سەرسوڕمانی ٢.٦-٪. هەر ئاماژەیەکی بەرزبوونەوەی تەکنیکی لەسەر ئەم پشکە، لە پاڵێوەری دەروازەیی ئێمەدا ڕەت دەکرایەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بین",
+     "t": [
+      "لایەنگریی ڕوانین بۆ داهاتوو (Look-ahead Bias) باوترین هەڵەی پاڵێوەرە بنەڕەتییەکانە: ڕاپۆرتە داراییەکان بە دواکەوتنەوە بڵاو دەبنەوە و مەزەندەی شیکاران بەردەوام پێداچوونەوەیان بۆ دەکرێت. ئەگەر ژمارەی کۆتایی بۆ مێژووی کۆتایی خولەکە بگەڕێنیتەوە، پاڵێوەرەکە لە تاقیکردنەوەی ڕابردوودا لەوەی هەیە باشتر نیشان دەدات.",
+      "زیادکردنی هەر پاڵێوەرێک پلەیەکی ئازادیی نوێیە بۆ باشترکردن. تێکەڵکردنی چەند ئاماژەیەکی تەکنیکی لەگەڵ چەند ئاستێکی بنەڕەتی بە خێرایی سەدان یاسا دروست دەکات و هەمان کێشەی داتا-کۆڵینەوە توندتر دەکات کە سالیڤان، تیمەرمان و وایت بۆ یاسا تەکنیکییەکان بە ژمارە دەریانبڕی.",
+      "پاڵێوەری بنەڕەتی خێرایی کاردانەوە کەم دەکاتەوە: لە نموونەی مایکرۆن، سەرسوڕمانی ئەرێنیی ڕابردوو و کاردانەوەی نەرێنیی نرخ هاوکات بوون. پاڵێوەر جێگەی بەڕێوەبردنی مەترسی، سنووری زیان و پێوانەکردنی پۆزیسیۆن ناگرێتەوە و هیچ کامیان لە ژمارەکانی ئەم وتارە پێشبینیی نرخ نین. ئەم بابەتە پەروەردەییە، ڕێنمایی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئایا ئاماژەی تەکنیکی پێش تاقیکردنەوە بە پارامەتری جێگیر پێناسە کراوە؟",
+    "ئایا هەر داتایەکی بنەڕەتی تەنها لە مێژووی بڵاوکردنەوەی گشتییەوە چووەتە ناو مۆدێلەکەوە؟",
+    "ئایا گۆڕەکی بنەڕەتی زانیاریی سەربەخۆ لە بەرهەمی ڕابردووی نرخەکەی هەیە؟",
+    "ئایا ڕێنمایی بەڕێوەبەرایەتی و پێداچوونەوەی مەزەندەکان لە تەنیشت سەرسوڕمانی ڕابردوو دەبینرێن؟",
+    "ئایا ژمارەی کۆی یاسا تاقیکراوەکان تۆمار و لە هەڵسەنگاندنی ئاماریدا لەبەرچاو گیراوە؟",
+    "ئایا کارکردی دەرەوە-نموونەیی بە جیا ڕاپۆرت کراوە؟"
+   ],
+   "mistakes": [
+    "بەکارهێنانی مەزەندەی قازانجی ڕێکخراو کە لە کاتی ئاماژەکەدا هێشتا بڵاو نەکرابووەوە.",
+    "ڕێکخستنی ئاستی پاڵێوەر دوای بینینی ئەنجامەکە تا بەرهەمی ڕابردوو باشتر بێت.",
+    "یەکزانینی سەرسوڕمانی قازانجی ڕابردوو لەگەڵ گۆڕانی چاوەڕوانییەکانی داهاتوو.",
+    "پشت بەستن بە ئاماژەی تەقاطع مەرگ بەبێ ڕوانین بۆ کارنامەی مێژوویی لەرەلەری ئەو."
+   ],
+   "terms": [
+    [
+     "Death Cross",
+     "تێپەڕینی تێکڕای جووڵاوی کورت-ماوە (بەزۆری ٥٠ ڕۆژە) بۆ ژێر تێکڕای درێژ-ماوە (بەزۆری ٢٠٠ ڕۆژە) کە بەزۆری نیشانەی دابەزین سەیر دەکرێت."
+    ],
+    [
+     "F-Score",
+     "کۆی نۆ ئاماژەی دووانەییی ڕاپۆرتە داراییەکانی پیوترۆسکی بۆ پێوانەکردنی هێزی دارایی کۆمپانیا."
+    ],
+    [
+     "Data Snooping",
+     "لایەنگرییەک کە لە ئەنجامی تاقیکردنەوەی یاسای زۆر لەسەر کۆمەڵە داتایەک و ڕاپۆرتکردنی باشترینیان دروست دەبێت."
+    ],
+    [
+     "Earnings Surprise",
+     "مەودای قازانج یان داهاتی ڕاگەیەندراو لە چاوەڕوانیی کۆدەنگیی شیکاران، بەزۆری بە ڕێژە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1624,5 +1808,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:26+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:33+00:00"
+  }
  }
 }

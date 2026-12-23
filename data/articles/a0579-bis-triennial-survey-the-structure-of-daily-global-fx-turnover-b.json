@@ -400,6 +400,170 @@
      "ریسک اینکه یک طرف معامله ارزی را که بدهکار است تحویل ندهد."
     ]
    ]
+  },
+  "en": {
+   "title": "BIS Triennial Report: Structure of Global FX Daily Turnover by Instrument and Trading Center",
+   "dek": "Understand how the $9.6 trillion daily FX market turnover in the BIS Triennial Survey is distributed among spot, outright forwards, FX swaps, and options, and across London, New York, Singapore, and Hong Kong, and how this structure impacts the liquidity and volatility of major currency pairs this week.",
+   "sections": [
+    {
+     "h": "Context: Low year-end liquidity and sudden volatility in the Pound and Yen",
+     "t": [
+      "Last week demonstrated that 'where' and 'with what instrument' a trade is executed is as important as 'what' is traded. On December 18, 2026, the Bank of England held rates at 4.00% with a 5-4 vote, while the market had priced in an 80% probability of a rate hike; upon the release of the decision at noon London time, GBP/USD fell from approximately 1.2800 to near 1.2714, closing the day about 0.30% higher.",
+      "At the Monday, December 21 open, initial prices for EUR/USD were reported at 1.0676 and USD/JPY at 161.66, with analysts noting that liquidity remains very thin until Asian centers enter. The ECB reference rate on December 22 recorded EUR/USD at 1.069, USD/JPY at 161.684, and GBP/USD at 1.2786."
+     ]
+    },
+    {
+     "h": "Concept: The Triennial Survey and two slices of trading turnover",
+     "t": [
+      "The Triennial Central Bank Survey, coordinated by the BIS, is the most comprehensive picture of the size of the over-the-counter (OTC) FX market. Based on the April 2025 round, average daily turnover was $9.6 trillion; 28% higher than the $7.5 trillion in 2022. The US dollar was on one side of 89.2% of trades, and the euro's share reached 28.9%.",
+      "The first slice is 'instrument': spot (immediate delivery), outright forward, FX swap (a combination of a near and a far leg), currency swap, and options. The second slice is 'trading center'; that is, the country where the trading desk is located, not necessarily the customer's residence.",
+      "FX swaps are primarily instruments for funding and liquidity management, not directional positioning; therefore, their high share means a large portion of daily turnover is tied to the dollar money market."
+     ]
+    },
+    {
+     "h": "Empirical Research: Order flow, cross-center spillovers, and liquidity",
+     "t": [
+      "Evans and Lyons showed that order flow carries information; their model for daily mark/dollar changes had an R-squared of over 60%, and every $1 billion of net dollar buying pushed the dollar price up by 0.5%. Thus, the concentration of order flow in a center gives that center a price discovery role.",
+      "Engle, Ito, and Lin, by comparing the 'heat wave' hypothesis (volatility depends only on the local country) and the 'meteor shower' hypothesis (volatility spillovers from one market to the next throughout the day), showed that evidence generally contradicts the heat wave; that is, volatility starting in Tokyo is transmitted to London and New York.",
+      "Mancini, Ranaldo, and Wrampelmeyer reported significant differences in liquidity across currency pairs, the substantial cost of illiquidity, and the strong co-movement of currency liquidity with stock and bond markets. Du, Tepper, and Verdelhan also showed that deviations from covered interest parity are more severe in forward contracts appearing on bank balance sheets at quarter-end."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Reading turnover structure for execution management",
+     "t": [
+      "Compare the instrument mix with the previous survey round (2022): the spot share rose from 28% to 31% and the outright forward share from 15% to 19%, while the FX swap share decreased from 51% to 42% and the options share rose from 4% to 7%.",
+      "Relate trading hours to the trading center: the sales desks of the four centers of the UK, US, Singapore, and Hong Kong handle 75% of total trades, with the UK leading at about 38%. The London-New York overlap hours have the deepest order book.",
+      "Also consider settlement risk: according to the BIS, in April 2025, about 90% of daily settlement was conducted using methods that eliminate or reduce settlement risk, but $1.4 trillion daily remains exposed to risk."
+     ]
+    },
+    {
+     "h": "Example using today's data: From BIS statistics to the Pound's drop at London noon",
+     "t": [
+      "Step 1, total growth: The ratio of 9.6 to 7.5 trillion dollars confirms a 28.0% three-year growth.",
+      "Step 2, instrument share of absolute dollars: Spot at $3 trillion is 31.25%, FX swaps at $4 trillion is 41.67%, and outright forwards at $1.8 trillion is 18.75% of $9.6 trillion; the rounded figures are consistent with the 31%, 42%, and 19% BIS shares.",
+      "Step 3, growth of each instrument: FX swap turnover grew from $3.8 to $4 trillion, i.e., 5.26%. With a 28% spot share in 2022, that year's spot turnover was about $2.1 trillion, and its growth to $3 trillion is 42.86%; meaning market growth came primarily from spot and directional instruments.",
+      "Step 4, geographical concentration: The UK's share to the US is about 2 times, and the sum of the approximate shares of the four centers is 75.8%, which is consistent with the 75% BIS figure, considering rounding.",
+      "Step 5, settlement risk: The sum of 5, 7.6, and 1.4 trillion dollars is $14 trillion in daily settlement, and the gross bilateral share becomes 10%.",
+      "Step 6, shock in the heart of the main center: The drop in GBP/USD from 1.2800 to 1.2714 at London noon was equivalent to -0.67%; a move that occurred in the world's largest trading center and was recovered by the end of the day."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "The triennial statistics are a one-month (April) snapshot and do not show the hour-by-hour structure of the market; on low-liquidity days like the Monday open or year-end holidays, prices may move sharply.",
+      "The co-movement of currency liquidity with stocks and bonds means that in a crisis, FX market depth decreases simultaneously with other markets; a liquidity spiral can multiply execution costs.",
+      "Do not equate the share of centers with the share of clients or currencies, and consider quarter-end a specific period for forward and swap pricing. This content is educational, not financial advice. Omid Dabbaghchi Mokri."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have aligned the order execution time with the working hours of the main centers.",
+    "I have consciously chosen the trading instrument (spot, forward, swap, or option).",
+    "I have marked low-liquidity days and central bank decisions on the calendar.",
+    "I have considered the effect of quarter-end on swap and forward points."
+   ],
+   "mistakes": [
+    "Reading the entire $9.6 trillion as speculative spot trades.",
+    "Ignoring volatility spillovers from one center to the next throughout the day.",
+    "Assuming constant liquidity across all hours and all currency pairs.",
+    "Neglecting settlement risk in gross bilateral trades."
+   ],
+   "terms": [
+    [
+     "FX Swap",
+     "Combining the simultaneous buying and selling of a currency at two near and far delivery dates; the most traded instrument in the FX market."
+    ],
+    [
+     "Order Flow",
+     "Net initiator buy orders minus sell orders; carries information for exchange rate changes."
+    ],
+    [
+     "Settlement Risk",
+     "The risk that one party to a trade fails to deliver the currency they owe."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ڕاپۆرتی سێ ساڵەی BIS: پێکهاتەی سووڕی ڕۆژانەی بازاڕی جیهانیی دراو بەپێی ئامراز و ناوەندی مامەڵەکردن",
+   "dek": "تێبگە کە چۆن سووڕی ڕۆژانەی 9.6 تریلیۆن دۆلاری بازاڕی دراو لە ڕاپرسیی سێ ساڵەی BIS-دا لە نێوان سپۆت، فۆروارد، سووپی دراو و بژاردەی مامەڵەکردن و لە نێوان لەندەن، نیویۆرک، سەنگاپوور و هۆنگ کۆنگ دابەش بووە و ئەم پێکهاتەیە چ کاریگەرییەکی لەسەر شلەیی (نەقدینەیی) و گۆڕانکاریی جووت دراوە سەرەکییەکان لەم هەفتەیەدا هەیە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: شلەیی کەم لە کۆتایی ساڵ و گۆڕانکارییە لەناکاوەکانی پاوەند و یەن",
+     "t": [
+      "هەفتەی ڕابردوو نیشانی دا کە «لە کوێ» و «بە چ ئامرازێک» مامەڵە دەکرێت، بە ئەندازەی «چی» گرنگە. لە ڕۆژی 18ی دیسەمبەری 2026، بانکی ئینگلتەرا بە دەنگی 5 بە 4 ڕێژەی سوودی لە 4.00 لەسەد هێشتەوە، لە کاتێکدا بازاڕ ئەگەری 80 لەسەدی بەرزکردنەوەی ڕێژەی سوودی نرخاندبوو؛ بە بڵاوبوونەوەی بڕیارەکە لە نیوەڕۆی کاتی لەندەن، GBP/USD لە نزیکەی 1.2800 بۆ نزیکەی 1.2714 دابەزی و ڕۆژەکەی بە نزیکەی 0.30 لەسەد بەرزتر داخست.",
+      "لە کردنەوەی بازاڕی دووشەممە 21ی دیسەمبەردا، نرخی سەرەتایی EUR/USD 1.0676 و USD/JPY 161.66 ڕاگەیەندرا و شیکاران بیرخستنەوە کە شلەیی تا هاتنی ناوەندە ئاسیاییەکان زۆر کەمە. نرخی ڕێژەیی بانکی ناوەندی ئەوروپا لە 22ی دیسەمبەردا، EUR/USD-ی بە 1.069، USD/JPY-ی بە 161.684 و GBP/USD-ی بە 1.2786 تۆمار کردووە."
+     ]
+    },
+    {
+     "h": "چەمک: ڕاپرسیی سێ ساڵە و دوو بڕگەی سووڕی مامەڵەکان",
+     "t": [
+      "ڕاپرسیی سێ ساڵەی بانکە ناوەندییەکان (Triennial Central Bank Survey) کە BIS ڕێکی دەخات، گشتگیرترین وێنەی قەبارەی بازاڕی دەرەوەی بۆرسە (OTC)-ی دراوە. لەسەر بنەمای خولی نیسانی 2025، تێکڕای سووڕی ڕۆژانە 9.6 تریلیۆن دۆلار بوو؛ 28 لەسەد زیاتر لە 7.5 تریلیۆن دۆلار لە 2022. دۆلار لە یەک لای 89.2 لەسەدی مامەڵەکاندا ئامادە بوو و پشکی یۆرۆ گەیشتە 28.9 لەسەد.",
+      "بڕگەی یەکەم، «ئامراز»ە: سپۆت (ڕادەستکردنی دەستبەجێ)، فۆرواردی یەکلاکەرەوە (Outright Forward)، سووپی دراو (FX Swap) کە تێکەڵەیەک لە مامەڵەیەکی نزیک و مامەڵەیەکی دوورە، سووپی دراوی تێکەڵ (Currency Swap) و بژاردەی مامەڵەکردن. بڕگەی دووەم، «ناوەندی مامەڵەکردن»ە؛ واتە ئەو وڵاتەی کە مێزی فرۆشتنی مامەڵەکەی تێدایە، نەک بە مەرج شوێنی نیشتەجێبوونی کڕیار.",
+      "سووپی دراو بە پلەی یەکەم ئامرازی دابینکردنی دارایی و بەڕێوەبردنی شلەییە، نەک هەڵوێستگرتنی ئاراستەدار؛ بۆیە پشکی بەرزی واتە بەشێکی گەورەی سووڕی ڕۆژانە بە بازاڕی پارەی دۆلارییەوە گرێدراوە."
+     ]
+    },
+    {
+     "h": "توێژینەوە ئەزموونییەکان: ڕەوتی فەرمان، لێشاوی نێوان ناوەندەکان و شلەیی",
+     "t": [
+      "ئێڤانز و لاینز نیشانیان دا کە ڕەوتی فەرمان (Order Flow) هەڵگری زانیارییە؛ مۆدێلەکەیان بۆ گۆڕانکارییە ڕۆژانەکانی مارک/دۆلار ڕێژەی دیاریکردنی سەرووی 60 لەسەدی هەبوو و هەر 1 ملیار دۆلار کڕینی پوختی دۆلار، نرخی دۆلاری 0.5 لەسەد بەرز دەکردەوە. کەواتە چڕبوونەوەی ڕەوتی فەرمان لە ناوەندێکدا، ڕۆڵی دۆزینەوەی نرخ دەدات بەو ناوەندە.",
+      "ئێنگڵ، ئیتۆ و لین بە بەراوردکردنی گریمانەی «شەپۆلی گەرما» (گۆڕانکاری تەنها پەیوەستە بە هەمان وڵات) و «بارانی ئەستێرە» (لێشاوی گۆڕانکاری لە بازاڕێکەوە بۆ بازاڕی داهاتوو لە درێژایی شەو و ڕۆژدا) نیشانیان دا کە بەڵگەکان بەگشتی دژی شەپۆلی گەرمان؛ واتە گۆڕانکارییەک کە لە تۆکیۆ دەست پێ دەکات بۆ لەندەن و نیویۆرک دەگوازرێتەوە.",
+      "مانچینی، ڕانالدو و ڤارامپڵمایر جیاوازییەکی بەرچاوی شلەیی لە نێوان جووت دراوەکان، تێچووی بەرچاوی نەبوونی شلەیی و هاوڕەوتیی توندی شلەیی دراوەکان لەگەڵ بازاڕی پشک و قەرزەکانیان ڕاگەیاند. دۆ، تەپەر و ڤێردێلهان-یش نیشانیان دا کە لادان لە یەکسانیی ڕێژەی سوودی داپۆشراو لە گرێبەستە فۆرواردەکاندا کە لە کۆتایی وەرز لە هاوسەنگیی بانکەکاندا دەردەکەون، توندترە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: خوێندنەوەی پێکهاتەی سووڕ بۆ بەڕێوەبردنی جێبەجێکردن",
+     "t": [
+      "تێکەڵەی ئامرازەکان لەگەڵ خولی پێشووی ڕاپرسی (2022) بەراورد بکەن: پشکی سپۆت لە 28 بۆ 31 لەسەد و پشکی فۆرواردی یەکلاکەرەوە لە 15 بۆ 19 لەسەد بەرز بووەوە، لە کاتێکدا پشکی سووپی دراو لە 51 بۆ 42 لەسەد دابەزی و پشکی بژاردەی مامەڵەکردن لە 4 بۆ 7 لەسەد بەرز بووەوە.",
+      "کاتی مامەڵە بە ناوەندی مامەڵەکردنەوە ببەستنەوە: مێزی فرۆشتنی چوار ناوەندی بەریتانیا، ئەمریکا، سەنگاپوور و هۆنگ کۆنگ 75 لەسەدی کۆی مامەڵەکان ئەنجام دەدەن و بەریتانیا بە نزیکەی 38 لەسەد پێشەنگە. کاتەکانی هاوبەشیی لەندەن و نیویۆرک قووڵترین دەفتەری فەرمانیان هەیە.",
+      "مەترسیی یەکلاییکردنەوەش ببینن: بەپێی ڕاپۆرتی BIS، لە نیسانی 2025 نزیکەی 90 لەسەدی یەکلاییکردنەوەی ڕۆژانە بەو ڕێگایانە ئەنجام درا کە مەترسیی یەکلاییکردنەوە لادەبەن یان کەمی دەکەنەوە، بەڵام ڕۆژانە 1.4 تریلیۆن دۆلار هێشتا لە بەر مەترسیدایە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لە ئاماری BIS-ەوە تا دابەزینی پاوەند لە نیوەڕۆی لەندەن",
+     "t": [
+      "هەنگاوی 1، گەشەی کۆی گشتی: ڕێژەی 9.6 بۆ 7.5 تریلیۆن دۆلار، گەشەی 28.0 لەسەدیی سێ ساڵە پشتڕاست دەکاتەوە.",
+      "هەنگاوی 2، پشکی ئامرازەکان لە دۆلاری ڕەها: سپۆت 3 تریلیۆن واتە 31.25 لەسەد، سووپی دراو 4 تریلیۆن واتە 41.67 لەسەد و فۆرواردی یەکلاکەرەوە 1.8 تریلیۆن واتە 18.75 لەسەد لە 9.6 تریلیۆن؛ ژمارە خڕکراوەکان لەگەڵ پشکەکانی 31، 42 و 19 لەسەدی BIS هاوتایە.",
+      "هەنگاوی 3، گەشەی هەر ئامرازێک: سووڕی سووپی دراو لە 3.8 بۆ 4 تریلیۆن دۆلار، واتە 5.26 لەسەد گەشەی کرد. بە پشکی 28 لەسەدی سپۆت لە 2022، سووڕی سپۆتی ئەو ساڵە نزیکەی 2.1 تریلیۆن دۆلار بووە و گەشەکەی تا 3 تریلیۆن، 42.86 لەسەد بووە؛ واتە گەشەی بازاڕ بە پلەی یەکەم لە سپۆت و ئامرازە ئاراستەدارەکانەوە هاتووە.",
+      "هەنگاوی 4، چڕبوونەوەی جوگرافی: پشکی بەریتانیا بۆ ئەمریکا نزیکەی 2 هێندەیە و کۆی پشکە خەمڵێنراوەکانی چوار ناوەندەکە 75.8 لەسەد دەبێت کە لەگەڵ ژمارەی 75 لەسەدی BIS، بە لەبەرچاوگرتنی خڕکردنەوە، گونجاوە.",
+      "هەنگاوی 5، مەترسیی یەکلاییکردنەوە: کۆی 5، 7.6 و 1.4 تریلیۆن دۆلار، 14 تریلیۆن دۆلار یەکلاییکردنەوەی ڕۆژانەیە و پشکی پوختی دوولایەنە 10 لەسەد دەبێت.",
+      "هەنگاوی 6، شۆک لە دڵی ناوەندی سەرەکی: دابەزینی GBP/USD لە 1.2800 بۆ 1.2714 لە نیوەڕۆی لەندەن، بەرامبەر بوو بە -0.67 لەسەد؛ جوڵەیەک کە لە گەورەترین ناوەندی مامەڵەکردنی جیهان ڕوویدا و تا کۆتایی ڕۆژ قەرەبوو کرایەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "ئاماری سێ ساڵە، وێنەی یەک مانگە (نیسان) و پێکهاتەی کاتژمێر بە کاتژمێری بازاڕ نیشان نادات؛ لە ڕۆژانی شلەیی کەم وەک کردنەوەی دووشەممە یان پشووەکانی کۆتایی ساڵ، نرخەکان لەوانەیە بە توندی بجووڵێن.",
+      "هاوڕەوتیی شلەیی دراو لەگەڵ پشک و قەرزەکان واتە لە قەیراندا، قووڵایی بازاڕی دراو هاوکات لەگەڵ بازاڕەکانی تر کەم دەبێتەوە؛ گێژەلووکەی شلەیی دەتوانێت تێچووی جێبەجێکردن چەند هێندە بکات.",
+      "پشکی ناوەندەکان لەگەڵ پشکی کڕیاران یان دراوەکان تێکەڵ مەکەن و کۆتایی وەرز بۆ نرخاندنی فۆروارد و سووپ بە ماوەیەکی تایبەت بزانن. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "کاتی جێبەجێکردنی فەرمانم لەگەڵ کاتەکانی کاری ناوەندە سەرەکییەکاندا گونجاندووە.",
+    "ئامرازی مامەڵەکردن (سپۆت، فۆروارد، سووپ یان بژاردە)-م بە ئاگاییەوە هەڵبژاردووە.",
+    "ڕۆژانی شلەیی کەم و بڕیارەکانی بانکە ناوەندییەکانم لە ڕۆژژمێردا نیشان کردووە.",
+    "کاریگەریی کۆتایی وەرز لەسەر خاڵەکانی سووپ و فۆرواردم لەبەرچاو گرتووە."
+   ],
+   "mistakes": [
+    "خوێندنەوەی کۆی 9.6 تریلیۆن دۆلار وەک مامەڵەی سپێکولاتیو (سەرمایەگوزاریی مەترسیدار)ی سپۆت.",
+    "پشتگوێخستنی لێشاوی گۆڕانکاری لە ناوەندێکەوە بۆ ناوەندی داهاتوو لە درێژایی شەو و ڕۆژدا.",
+    "گریمانەی شلەیی جێگیر لە هەموو کاتژمێرەکان و هەموو جووت دراوەکاندا.",
+    "بێباکی لە مەترسیی یەکلاییکردنەوە لە مامەڵە پوختە دوولایەنەکاندا."
+   ],
+   "terms": [
+    [
+     "FX Swap",
+     "تێکەڵکردنی کڕین و فرۆشتنی هاوکاتی دراوێک لە دوو ڕێکەوتی ڕادەستکردنی نزیک و دوور؛ پڕمامەڵەترین ئامرازی بازاڕی دراو."
+    ],
+    [
+     "Order Flow",
+     "پوختی فەرمانەکانی کڕینی دەستپێکەر کەمکردنەوەی فرۆشتن؛ هەڵگری زانیاری بۆ گۆڕینی نرخی دراو."
+    ],
+    [
+     "Settlement Risk",
+     "مەترسیی ئەوەی کە لایەنێکی مامەڵە ئەو دراوەی کە قەرزدارە ڕادەستی نەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2110,5 +2274,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:18+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:24+00:00"
+  }
  }
 }

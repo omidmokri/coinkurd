@@ -363,6 +363,176 @@
      "بازده سهم پس از کم کردن بازده مورد انتظار بر پایهٔ بازار یا مدل عاملی."
     ]
    ]
+  },
+  "en": {
+   "title": "Retail Trader Flow and Its Impact on Short-Term Returns: Evidence from Robinhood Data",
+   "dek": "Understand why the dispersed flow of retail traders differs from their herding flow and how to isolate the attention effect from market returns, by calculating based on margin debt contraction and today's Nasdaq 100 data.",
+   "sections": [
+    {
+     "h": "Context: Leverage Retrenchment and Increased Retail Presence in Options",
+     "t": [
+      "According to BeInCrypto's report on FINRA data, US margin debt decreased by $119.3 billion in two months after reaching a record $1.50 trillion, with a decline of $87.6 billion in November alone, reaching $1.36 trillion; this represents the largest one-month dollar drop in FINRA records, coinciding with a 17.1% decline in the PHLX Semiconductor Sector Index.",
+      "Meanwhile, retail presence in options has increased. According to Traders Magazine's report on CBOE data, the share of retail accounts authorized for options trading at online brokerages has reached approximately 15% to 17%, and 55% to 60% of zero-day-to-expiration (0DTE) options volume is retail. HedgeWeek also reported that market makers paid nearly $3 billion in the first nine months of 2026 for retail options order flow.",
+      "Fund flows are also directed toward large-cap companies: for every $1 of inflow into small-cap funds, $41 has gone to large-cap companies. As of the latest site update, the Nasdaq 100 closed at 27897.92 with a weekly change of 7.5%, and the S&P 500 closed at 7349.16."
+     ]
+    },
+    {
+     "h": "Concept: Attention-Induced Trading and Transient Price Pressure",
+     "t": [
+      "Barber and Odean (2008) tested the \"Attention-Induced Trading\" hypothesis: the retail investor cannot search through thousands of stocks, so they only consider buying stocks that have previously captured their attention. The result is that retail traders are net buyers of high-attention stocks, and preferences only play a role after attention has determined the choice set.",
+      "When these purchases become simultaneous and unidirectional, meaning herding behavior occurs, the market maker faces one-sided inventory and shifts the price to compensate for inventory risk. This price pressure, if not supported by fundamental information, reverses in the following days; this reversal is the effect of retail flow on short-term returns.",
+      "“The crowd sells you certainty and the market sells you uncertainty; the first seems cheaper, but the second is more honest.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Population Average Differs from Population Herding",
+     "t": [
+      "Barber, Huang, Odean, and Schwartz (2022, Journal of Finance), using Robinhood user data, showed that the average 20-day abnormal return of stocks that were most bought each day was -4.7%. Robinhood system outages also disproportionately reduced trading in high-attention stocks.",
+      "Eaton, Green, Roseman, and Wu (2022, Journal of Financial Economics) used these same outages as a natural experiment. In retail-favored stocks, the reduction in Robinhood user presence was associated with lower market order imbalance, higher liquidity, and lower volatility, but outages at traditional brokerages had the opposite effect; meaning that herding by inexperienced traders harms liquidity, while other retail trades improve market quality.",
+      "Welch (2022, Journal of Finance) provided a complementary picture: Robinhood users increased their holdings during the March 2020 crash, their consensus portfolio was more tilted toward large-cap stocks with high trading volume, and their timing and consensus portfolio performed well from mid-2018 to mid-2020. Research in the European Journal of Finance (2016) also showed that retail order flow, in aggregate, contains real dispersed information.",
+      "At the individual account level, Odean (1999, American Economic Review), using records from 10,000 brokerage accounts, showed that the average return of purchased securities was 3.3% lower than that of sold securities; meaning that excessive trading, even before costs, reduced returns."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Separating Dispersed Flow from Herding Flow",
+     "t": [
+      "Concentration Index: Measure retail flow by concentration; if a large portion of retail buying is concentrated on a few high-attention stocks, the Barber et al. model is more relevant than the Welch consensus portfolio model.",
+      "Leverage Index: Track the monthly change in margin debt; its rapid decline usually implies forced selling and one-sided price pressure, not dispersed decisions.",
+      "Options Index: Examine the retail share in short-term options; when more than half of 0DTE trades are retail, market maker hedging pressure can exacerbate intraday movements.",
+      "Horizon and Benchmark: Measure the effect of herding flow using abnormal returns (after subtracting market returns and beta) and over a multi-week horizon, not with one-day raw returns."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Raw Return vs. Abnormal Return of a High-Attention Stock",
+     "t": [
+      "Step 1, Magnitude of Leverage Retrenchment: The two-month decline of $119.3 billion from the $1.50 trillion record is equal to 119.3 ÷ (1.50 × 100 × 10) × 100, which is 7.95%, consistent with the reported \"about 8%\". The November drop relative to the previous balance is 87.6 ÷ (1.36 × 100 × 10 + 87.6) × 100, which is 6.05%.",
+      "Step 2, Expected Market Return: Assume a hypothetical stock with a beta of 1.5 relative to the Nasdaq 100 is on the list of most-bought retail stocks. With a 5.21% one-month change in the index, the market share of its return is approximately 1.5 × 5.21, which is 7.815%.",
+      "Step 3, Adding the Attention Effect: If this stock experiences an average 20-day abnormal return of -4.7% (the one-month horizon is taken as approximately equal to 20 trading days), the expected raw return is 7.815 + (-4.7), which is 3.115%; meaning the buyer might see a raw profit and still be behind the benchmark by an abnormal return of -4.7%. The daily average of this effect is -4.7 ÷ 20, which is -0.235%.",
+      "Step 4, Dollar Amount: For a hypothetical $10,000 capital, this same average abnormal return is equivalent to 10,000 × (-4.7) ÷ 100, which is -$470 relative to the benchmark, before commissions and spreads.",
+      "Step 5, Direction of Fund Flows: With a $20.8 billion inflow into small-cap funds and a 41-to-1 ratio, the approximate corresponding inflow to large-cap companies is 20.8 × 41, which is about $852.8 billion; this figure is reconstructed only from the reported ratio and is not an official figure."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "The -4.7% figure is the average of a historical sample and does not repeat for every stock or every period; the dispersion of returns for high-attention stocks is large, and an outlier can hide any average.",
+      "Not all retail flow is \"dumb money\"; evidence from Eaton et al. and Welch shows that dispersed retail trades can improve market quality. Labeling all retail flow as a contrarian signal is a generalization error.",
+      "The purpose of this analysis is to understand the mechanism of price pressure, not to recommend stocks or entry and exit times. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "You have distinguished between concentrated (herding) and dispersed retail flow.",
+    "You have measured returns after subtracting market returns and beta.",
+    "You have tracked the monthly change in margin debt alongside price.",
+    "You have examined the retail share in short-term options to assess intraday risk.",
+    "You have set the evaluation horizon to several weeks, not one day."
+   ],
+   "mistakes": [
+    "Buying a stock just because it is at the top of an app's most-bought list.",
+    "Comparing raw returns to zero instead of comparing them to the expected market return.",
+    "Treating every retail flow as a contrarian signal, regardless of its concentration.",
+    "Ignoring commissions, spreads, and the cost of high-frequency trading."
+   ],
+   "terms": [
+    [
+     "Attention-Induced Trading",
+     "A purchase made from among stocks that have captured the investor's attention due to news, volume, or price movement, instead of evaluating all options."
+    ],
+    [
+     "Herding",
+     "The simultaneous alignment of trades by a group of investors that makes the market maker's inventory one-sided and weakens liquidity."
+    ],
+    [
+     "Abnormal Return",
+     "A stock's return after subtracting the expected return based on the market or a factor model."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "جریان مامەڵەکارانی تاک و کاریگەرییەکەی لەسەر قازانجی کورتخایەن: بەڵگەکانی داتاکانی Robinhood",
+   "dek": "تێبگە کە بۆچی جریانی پەرژاوی مامەڵەکارانی تاک لە جریانی گەلەیی ئەوان جیاوازە و چۆن دەکرێت کاریگەریی سەرنج لە قازانجی بازاڕ جیا بکرێتەوە، بە ئەژمارکردن لەسەر کەمبوونەوەی قەرزی مارجین و داتای ئەمڕۆی Nasdaq 100.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: پاشەکشەی قەرز و ئامادەییی زیاتری مامەڵەکارانی تاک لە بژاردەی مامەڵەدا",
+     "t": [
+      "بەپێی ڕاپۆرتی BeInCrypto لە داتاکانی FINRA، قەرزی هەژمارەکانی مارجین لە ئەمریکا دوای تۆمارکردنی 1.50 تریلیۆن دۆلار، لە ماوەی دوو مانگدا 119.3 ملیار دۆلار کەم بووەوە و تەنها لە مانگی نۆڤەمبەردا 87.6 ملیار دۆلار کەمی کرد و گەیشتە 1.36 تریلیۆن دۆلار؛ ئەمە گەورەترین دابەزینی دۆلاریی مانگانە بوو لە تۆمارەکانی FINRAدا، کە هاوکات بوو لەگەڵ دابەزینی 17.1 لەسەدی شاخصی نیمچەگەیەنەری PHLX.",
+      "لە هەمان کاتدا، ئامادەییی تاک لە بژاردەی مامەڵەدا زیاتر بووە. بەپێی ڕاپۆرتی Traders Magazine لە CBOE، پشکی هەژمارەکانی تاک کە مۆڵەتی مامەڵەی بژاردەیان هەیە لە کۆمپانیاکانی کارگێڕیی ئۆنلاین گەیشتووەتە نزیکەی 15 بۆ 17 لەسەد و 55 بۆ 60 لەسەدی مامەڵەکانی بژاردەی سفرڕۆژە (0DTE) هی تاکە. هەروەها HedgeWeek ڕایگەیاند کە دروستکەرانی بازاڕ لە نۆ مانگی یەکەمی 2026 نزیکەی 3 ملیار دۆلاریان بۆ جریانی داواکاریی بژاردەی مامەڵەی تاک خەرج کردووە.",
+      "جریانی سندوقەکانیش بەرەو کۆمپانیا گەورەکانە: بەرامبەر هەر 1 دۆلار کە دەچێتە ناو سندوقەکانی کۆمپانیا بچووکەکان، 41 دۆلار چووەتە لای کۆمپانیا گەورەکان. لە دوایین تۆماری ماڵپەڕەکەدا، Nasdaq 100 لەسەر 27897.92 بە گۆڕانکاریی هەفتانەی 7.5 لەسەد و S&P 500 لەسەر 7349.16 داخراون."
+     ]
+    },
+    {
+     "h": "چەمک: مامەڵەی سەرچاوەگرتوو لە سەرنج و پەستانی کاتیی نرخ",
+     "t": [
+      "باربەر و ئۆدین (2008) گریمانەی «مامەڵەی سەرچاوەگرتوو لە سەرنج» (Attention-Induced Trading)-یان تاقی کردەوە: وەبەرهێنەری تاک ناتوانێت بەدوای هەزاران پشکدا بگەڕێت، بۆیە تەنها ئەو پشکانە بۆ کڕین لەبەرچاو دەگرێت کە پێشتر سەرنجی ڕاکێشاون. ئەنجامەکە ئەوەیە کە مامەڵەکارانی تاک کڕیاری ڕاستەقینەی پشکە پڕسەرنجەکانن و پێشینەکان تەنها دوای ئەوەی سەرنج کۆمەڵەی هەڵبژاردنەکەی دیاری کرد، ڕۆڵ دەبینن.",
+      "کاتێک ئەم کڕینانە هاوکات و هاوئاراستە دەبن، واتە ڕەفتاری گەلەیی (Herding) ڕوودەدات، دروستکەری بازاڕ ڕووبەڕووی مەوجوودی یەک ئاراستە دەبێتەوە و نرخەکە بۆ قەرەبووکردنەوەی مەترسیی مەوجوودەکە دەگۆڕێت. ئەم پەستانەی نرخ، ئەگەر زانیاریی بنەڕەتی لەپشت نەبێت، لە ڕۆژانی دواتردا دەگەڕێتەوە؛ ئەم گەڕانەوەیە، کاریگەریی جریانی تاک لەسەر قازانجی کورتخایەنە.",
+      "«جەماوەر دڵنیاییت پێدەفرۆشێت و بازاڕ نادڵنیایی؛ یەکەمیان هەرزانتر دەردەکەوێت، بەڵام دووەمیان ڕاستگۆترە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: تێکڕای جەماوەر لەگەڵ گەلەییبوونی جەماوەر جیاوازە",
+     "t": [
+      "باربەر، هوانگ، ئۆدین و شوارتز (2022، Journal of Finance) بە داتاکانی بەکارهێنەرانی ڕۆبن‌هود نیشانیان دا تێکڕای قازانجی نائاسایی 20 ڕۆژەی ئەو پشکانەی کە هەر ڕۆژ زۆرترین کڕینیان هەبووە -4.7 لەسەد بووە. پچڕانەکانی سیستەمی ڕۆبن‌هودیش مامەڵەی پشکە پڕسەرنجەکانی بە ڕێژەیەکی نادادپەروەرانە کەم دەکردەوە.",
+      "ئایتۆن، گرین، ڕۆزمەن و وو (2022، Journal of Financial Economics) لە هەمان پچڕانەکان وەک تاقیکردنەوەیەکی سروشتی کەڵکیان وەرگرت. لە پشکە پڕسەرنجەکانی تاکدا، کەمبوونەوەی ئامادەییی بەکارهێنەرانی ڕۆبن‌هود لەگەڵ بێهاوسەنگیی کەمتر لە داواکارییەکانی بازاڕ، شلێتیی زیاتر و نائارامیی کەمتر هاوڕێ بوو، بەڵام پچڕانی کارگێڕییە نەریتییەکان کاریگەریی پێچەوانەی هەبوو؛ واتە گەلەییبوونی مامەڵەکارانی کەمئەزموون زیان بە شلێتی دەگەیەنێت و مامەڵەکانی تری تاک کوالێتیی بازاڕ باشتر دەکەن.",
+      "وێڵش (2022، Journal of Finance) وێنەیەکی تەواوکەری دا: بەکارهێنەرانی ڕۆبن‌هود لە داڕمانی مارسی 2020 داراییەکانی خۆیان زیاد کرد، سەبەتەی کۆدەنگییان زیاتر بەرەو پشکە گەورەکان بە قەبارەی مامەڵەی بەرز مەیلی هەبوو و کاتدانان و سەبەتەی کۆدەنگییان لە نیوەی 2018 تا نیوەی 2020 ئەنجامی باشی هەبوو. توێژینەوەیەک لە European Journal of Finance (2016)یش نیشانی دا جریانی داواکاریی تاک بە گشتی زانیاریی پەرژاوی ڕاستەقینەی هەیە.",
+      "لە ئاستی هەژماری تاکەکەسی، ئۆدین (1999، American Economic Review) بە تۆماری 10,000 هەژماری کارگێڕیی نیشانی دا تێکڕای قازانجی ئەو پشکانەی کڕدراون 3.3 لەسەد کەمتر بووە لەو پشکانەی فرۆشراون؛ واتە مامەڵەی زۆر، تەنانەت پێش تێچووش، قازانجی کەم کردووەتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: جیاکردنەوەی جریانی پەرژاو لە جریانی گەلەیی",
+     "t": [
+      "شاخصی چڕبوونەوە: جریانی تاک بەپێی چڕبوونەوە بپێوە؛ ئەگەر بەشێکی گەورەی کڕینی تاک لەسەر چەند پشکێکی پڕسەرنج چڕ بووبێتەوە، ئەلگۆی باربەر و هاوکارانی پەیوەندیدارترە وەک ئەلگۆی سەبەتەی کۆدەنگیی وێڵش.",
+      "شاخصی قەرز: گۆڕانکاریی مانگانەی قەرزی مارجین بەدواداچوون بکە؛ کەمبوونەوەی خێرای ئەو بەزۆری واتە فرۆشتنی ناچاری و پەستانی نرخی یەک ئاراستە، نەک بڕیاری پەرژاو.",
+      "شاخصی بژاردەی مامەڵە: پشکی تاک لە بژاردە کورتخایەنەکاندا بپشکنە؛ کاتێک زیاتر لە نیوەی مامەڵەکانی سفرڕۆژە هی تاکە، پەستانی داپۆشینی مەترسیی دروستکەرانی بازاڕ دەتوانێت جووڵەکانی ناو ڕۆژەکە توندتر بکات.",
+      "ئاسۆ و پێوەر: کاریگەریی جریانی گەلەیی بە قازانجی نائاسایی (دوای کەمکردنەوەی قازانجی بازاڕ و بێتا) و لە ئاسۆی چەند هەفتەدا بپێوە، نەک بە قازانجی خاوی یەک ڕۆژە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: قازانجی خاو بەرامبەر قازانجی نائاسایی پشکێکی پڕسەرنج",
+     "t": [
+      "هەنگاوی 1، قەبارەی پاشەکشەی قەرز: کەمبوونەوەی دوومانگەی 119.3 ملیار دۆلار لە تۆماری 1.50 تریلیۆن دۆلار بەرامبەر 119.3 ÷ (1.50 × 100 × 10) × 100 واتە 7.95 لەسەد، کە لەگەڵ «نزیکەی 8 لەسەد»ی ڕاپۆرتەکە هاوئاهەنگە. دابەزینی نۆڤەمبەریش بەراورد بە پاشماوەی پێش خۆی بەرامبەر 87.6 ÷ (1.36 × 100 × 10 + 87.6) × 100 واتە 6.05 لەسەد.",
+      "هەنگاوی 2، قازانجی چاوەڕوانکراو لە بازاڕ: گریمانە بکە پشکێکی خەیاڵی بە بێتای 1.5 بەرامبەر Nasdaq 100 لە لیستی پڕکڕترینەکانی تاکدا بێت. بە گۆڕانکاریی مانگانەی 5.21 لەسەدی شاخصەکە، پشکی بازاڕ لە قازانجەکەیدا نزیکەی 1.5 × 5.21 واتە 7.815 لەسەد.",
+      "هەنگاوی 3، زیادکردنی کاریگەریی سەرنج: ئەگەر ئەم پشکە تێکڕای قازانجی نائاسایی 20 ڕۆژەی -4.7 لەسەد ئەزموون بکات (ئاسۆی مانگێک بە نزیکەیی بە 20 ڕۆژی مامەڵە یەکسان دانراوە)، قازانجی خاوی چاوەڕوانکراو 7.815 + (-4.7) واتە 3.115 لەسەد؛ واتە کڕیار ڕەنگە قازانجی خاو ببینێت و هێشتا بە قازانجی نائاسایی -4.7 لەسەد لە پێوەرەکە دواکەوتبێت. سەرانەی ڕۆژانەی ئەم کاریگەرییە -4.7 ÷ 20 واتە -0.235 لەسەد.",
+      "هەنگاوی 4، قەبارەی دۆلاری: بۆ سەرمایەی خەیاڵی 10,000 دۆلاری، هەمان تێکڕای قازانجی نائاسایی بەرامبەر 10,000 × (-4.7) ÷ 100 واتە -470 دۆلار بەراورد بە پێوەرەکە، پێش کرێی کارگێڕیی و سپرێد.",
+      "هەنگاوی 5، ئاراستەی جریانی سندوقەکان: بە هاتنی 20.8 ملیار دۆلار بۆ سندوقەکانی کۆمپانیا بچووکەکان و ڕێژەی 41 بە 1، هاتنی نزیکەیی بۆ کۆمپانیا گەورەکان 20.8 × 41 واتە نزیکەی 852.8 ملیار دۆلارە؛ ئەم ژمارەیە تەنها لە ڕێژەی ڕاگەیەندراو دروست کراوەتەوە و ژمارەی فەرمی نییە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "ژمارەی -4.7 لەسەد تێکڕای نموونەیەکی مێژووییە و بۆ هەر پشکێک یان هەر خولێک دووبارە نابێتەوە؛ پەرژاوی قازانجی پشکە پڕسەرنجەکان گەورەیە و یەک حاڵەتی نائاسایی دەتوانێت هەر تێکڕایەک بشارێتەوە.",
+      "هەموو جریانی تاک «پارەی نەزان» نییە؛ بەڵگەکانی ئایتۆن و هاوکاران و وێڵش نیشانی دەدەن مامەڵەی پەرژاوی تاک دەتوانێت کوالێتیی بازاڕ باشتر بکات. نیشانەکردنی هەموو جریانی تاک وەک ئاماژەی پێچەوانە، هەڵەی گشتاندنە.",
+      "ئامانجی ئەم شیکارییە ناسینی میکانیزمی پەستانی نرخە، نەک ناساندنی پشک یان کاتی چوونەژوورەوە و دەرچوون. ئەم بابەتە پەروەردەیییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "جیاوازیت لە نێوان جریانی تاکی چڕ (گەلەیی) و پەرژاودا داناوە.",
+    "قازانجت دوای کەمکردنەوەی قازانجی بازاڕ و بێتا پێواوە.",
+    "گۆڕانکاریی مانگانەی قەرزی مارجینت لە تەنیشت نرخدا بەدواداچوون کردووە.",
+    "پشکی تاک لە بژاردە کورتخایەنەکانت بۆ هەڵسەنگاندنی مەترسیی ناو ڕۆژەکە پشکنیوە.",
+    "ئاسۆی هەڵسەنگاندنت چەند هەفتە داناوە، نەک یەک ڕۆژ."
+   ],
+   "mistakes": [
+    "کڕینی پشکێک تەنها لەبەر ئەوەی لە سەرووی لیستی پڕکڕترینەکانی ئەپڵیکەیشنێکدایە.",
+    "بەراوردکردنی قازانجی خاو لەگەڵ سفر لە جیاتی بەراوردکردن لەگەڵ قازانجی چاوەڕوانکراو لە بازاڕ.",
+    "وەرگرتنی هەر جریانی تاکی وەک ئاماژەی پێچەوانە، بەبێ سەرنجدان بە چڕبوونەوەکەی.",
+    "پشتگوێخستنی کرێی کارگێڕیی، سپرێد و تێچووی مامەڵەی دووبارە."
+   ],
+   "terms": [
+    [
+     "Attention-Induced Trading",
+     "کڕینێک کە لە جیاتی هەڵسەنگاندنی هەموو بژاردەکان، لە نێوان ئەو پشکانەدا ئەنجام دەدرێت کە بەهۆی هەواڵ، قەبارە یان جووڵەی نرخ سەرنجی وەبەرهێنەریان ڕاکێشاوە."
+    ],
+    [
+     "Herding",
+     "هاوئاراستەبوونی هاوکاتی مامەڵەی گرووپێک لە وەبەرهێنەران کە مەوجوودی دروستکەری بازاڕ یەک ئاراستە و شلێتی لاواز دەکات."
+    ],
+    [
+     "Abnormal Return",
+     "قازانجی پشک دوای کەمکردنەوەی قازانجی چاوەڕوانکراو لەسەر بنەمای بازاڕ یان مۆدێلی عاملی."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1586,5 +1756,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:25+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:31+00:00"
+  }
  }
 }

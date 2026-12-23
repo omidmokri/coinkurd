@@ -401,6 +401,176 @@
      "انحراف فصلی؛ فاصلهٔ موجودی جاری از میانگین همان هفته در سال‌های گذشته، به‌صورت مطلق، درصدی یا استانداردشده."
     ]
    ]
+  },
+  "en": {
+   "title": "Trading strategies based on inventory deviation from the seasonal average",
+   "dek": "Learn how to convert gas and oil inventory deviations from the five-year seasonal average into a quantitative metric, separate it from the weekly report surprise, and interpret it alongside the theory of storage and this week's data.",
+   "sections": [
+    {
+     "h": "Context: A 219 Bcf gas surplus and a slight crude oil deficit",
+     "t": [
+      "The U.S. weekly gas storage report for the week ending December 11 showed a withdrawal of 55 billion cubic feet (Bcf), bringing total inventory to 3,756 Bcf; a figure 219 Bcf above the five-year average of 3,537 Bcf and even above the five-year historical range. The American Gas Association (AGA) reported the same situation as 6.2 percent above the average and 4.2 percent above the previous year.",
+      "The price reaction was swift: the January 2027 futures contract closed at $3.607 per million British thermal units (MMBtu) on December 17, which was 7.44 percent lower than the previous day's settlement of $3.897. According to site data, natural gas closed at 3.579 on December 22, with a one-week change of -7.09 percent.",
+      "In crude oil, the picture is the opposite: WTI oil closed at $77.73 on December 15 according to site data, and U.S. commercial inventory fell by 2.1 million barrels to 422.5 million barrels, standing about 1 percent below the five-year average, while gasoline is about 2 percent higher and distillates are about 5 percent lower than the average. This article demonstrates how to construct a measurable variable from 'deviation from the seasonal average'."
+     ]
+    },
+    {
+     "h": "Concept: Seasonal deviation, not raw inventory levels",
+     "t": [
+      "Gas and petroleum product inventories have a strong seasonal cycle: they are injected in the summer and withdrawn in the winter. Therefore, the raw inventory level alone contains little information; what is meaningful is the distance of today's inventory from the average of the same week in previous years. This distance can be expressed in absolute terms (Bcf), as a percentage, or standardized (z-score).",
+      "The Theory of Storage is the theoretical basis for this metric: the difference between futures and spot prices (basis) is explained by interest rates, storage costs, and the convenience yield. When inventory is higher than the seasonal normal, the value of holding the physical commodity, and consequently the convenience yield, decreases.",
+      "“When everyone is telling the same story, price no longer hears it; it has already been priced in.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Inventory, convenience yield, and risk premium",
+     "t": [
+      "Gorton, Hayashi, and Rouwenhorst in the Review of Finance (2013), using data from 31 commodity futures contracts and physical inventories between 1971 and 2010, showed that the risk premium of commodity futures contracts depends over time on the level of physical inventory, and the convenience yield is a decreasing and non-linear function of inventory. They found no evidence that the positioning of futures market participants predicts the risk premium.",
+      "Fama and French in the Journal of Business (1987) confirmed the change in basis in response to interest rates and seasonal patterns of convenience yield, and found predictive power for 10 out of 21 commodities and time-varying risk premiums for five commodities; meaning the seasonal dimension is an inherent part of pricing, not noise.",
+      "Xiaoyi Mu in Energy Economics (2007) showed that weather surprises have a significant effect on both the conditional mean and conditional volatility of gas prices, and volatility is noticeably higher on the day the storage report is released. Thus, any strategy based on inventory must work with two separate components: the level of deviation and the report surprise."
+     ]
+    },
+    {
+     "h": "Analytical framework: Four variables for a seasonal deviation strategy",
+     "t": [
+      "First variable, level deviation: Inventory minus the five-year average of the same week, divided by that same average. This variable indicates the structural state of the market and the probability of a decrease in convenience yield.",
+      "Second variable, weekly surprise: The reported change minus the market expectation. This is a short-term component and, according to evidence, increases volatility on the day of release.",
+      "Third variable, shape of the futures curve: Inventory deviation must be read alongside the basis and the difference between contracts; the AGA reported that on December 10, the average of the next 12-month contracts closed $0.90 lower than the near-month contract. In winter, the seasonal premium can mask the effect of inventory surplus on the curve shape.",
+      "Fourth variable, position size: Each Henry Hub futures contract is equivalent to 10,000 MMBtu; therefore, the risk of any price movement must be calculated in dollars relative to capital, not by the number of contracts."
+     ]
+    },
+    {
+     "h": "Example using today's data: Natural gas versus crude oil",
+     "t": [
+      "Step 1, absolute and percentage deviation of gas: 3,756 minus 3,537 equals 219 Bcf; dividing it by the five-year average gives a 6.19 percent deviation, which is consistent with the AGA's 6.2 percent figure.",
+      "Step 2, standardized deviation: If we hypothetically consider the historical standard deviation of inventory for this week of the year to be 150 Bcf, the z-score becomes 1.46; meaning inventory is about one and a half standard deviations above the seasonal normal. The number 150 is purely hypothetical and must be calculated from EIA historical data.",
+      "Step 3, weekly surprise: A withdrawal of 55 Bcf against an expectation of 43 Bcf, a surprise of 12 Bcf in favor of inventory reduction. This figure offsets only 5.48 percent of the seasonal surplus; if such an excess withdrawal were repeated every week, it would take 18.25 weeks to fully close the gap, which exceeds the end of the withdrawal season.",
+      "Step 4, magnitude of price reaction: A drop from $3.897 to $3.607 means $0.29 or 7.44 percent. The nominal value of one contract at a price of $3.579 is $35,790, and this same $0.29 move creates a $2,900 change in value on one contract.",
+      "Step 5, comparison with crude oil: Crude oil deviation is about 1 percent negative, but in the same week, a 2.1 million barrel drop against an expectation of an 860,000 barrel increase created a 2,960,000 barrel surprise. The result is that in crude oil, the level signal is weak and the surprise signal is strong, and in gas, it is the opposite.",
+      "Step 6, hypothetical risk control: With a hypothetical capital of $100,000 and 1 percent risk, the loss limit is $1,000, which on one contract is equivalent to a stop-loss distance of $0.1 or 2.79 percent from the price of $3.579; meaning less than half of the one-day move on December 17."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Seasonal deviation is a slow-moving variable and may persist for months; Step 3 showed that even consecutive surprises do not close the surplus in one season. Timed use of it without regard for weather and the shape of the curve carries high risk.",
+      "The five-year average is itself variable and includes anomalous years; also, the price on the day of the report has higher volatility and order execution slippage is higher on these days. Furthermore, in winter, heating demand in unusual cold can drive prices up independently of the storage level.",
+      "This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Measure inventory deviation relative to the average of the same week in the past five years, not relative to the raw level.",
+    "Record the report surprise (actual change minus expectation) separately from the level deviation.",
+    "Read the deviation simultaneously with the basis and the difference between near and far contracts.",
+    "Include weather forecasts as a control variable alongside the inventory signal.",
+    "Calculate position size using the nominal value of the contract and the stop-loss distance in dollars."
+   ],
+   "mistakes": [
+    "Comparing winter inventory with summer inventory without seasonal adjustment.",
+    "Equating a one-week surprise with a change in the structural state of the market.",
+    "Ignoring the high volatility of the report release day and order execution slippage.",
+    "Generalizing the gas signal to crude oil, while the storage situation of the two markets is different."
+   ],
+   "terms": [
+    [
+     "Convenience Yield",
+     "Convenience yield; the implicit benefit of holding a physical commodity which decreases non-linearly as inventory increases."
+    ],
+    [
+     "Theory of Storage",
+     "Theory of storage; explanation of the basis using interest rates, storage costs, and convenience yield."
+    ],
+    [
+     "Seasonal Deviation",
+     "Seasonal deviation; the distance of current inventory from the average of the same week in previous years, expressed in absolute, percentage, or standardized terms."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی مامەڵەکردن لەسەر بنەمای لادانی کۆگاکراو لە تێکڕای وەرزی",
+   "dek": "فێربن چۆن لادانی کۆگاکراوی گاز و نەوت لە تێکڕای وەرزیی پێنج ساڵە بکەن بە پێوەرێکی چەندێتی، لە سەرسووڕمانی هەفتانەی ڕاپۆرتەکە جیای بکەنەوە و لەگەڵ تیۆری کۆگاکردن و داتای ئەم هەفتەیەدا بیخوێننەوە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: زیادەی ٢١٩ ملیار پێ سێجا گاز و کەمییەکی کەم لە نەوتی خاو",
+     "t": [
+      "ڕاپۆرتی هەفتانەی کۆگاکردنی گازی ئەمریکا لە هەفتەی کۆتاییهاتوو بە ١١ی کانوونی یەکەم، کشانەوەی ٥٥ ملیار پێ سێجا (Bcf) نیشان دا و کۆی کۆگاکراوەکەی گەیاندە ٣,٧٥٦ Bcf؛ ژمارەیەک کە ٢١٩ Bcf لە تێکڕای پێنج ساڵەی ٣,٥٣٧ Bcf بەرزترە و تەنانەت لە مەودای مێژوویی پێنج ساڵەش بەرزترە. کۆمەڵەی گازی ئەمریکا (AGA) هەمان دۆخی بە ٦.٢٪ بەرزتر لە تێکڕا و ٤.٢٪ بەرزتر لە ساڵی پێشوو ڕاگەیاند.",
+      "کاردانەوەی نرخ خێرا بوو: گرێبەستی داهاتووی کانوونی دووەمی ٢٠٢٧ لە ١٧ی کانوونی یەکەم لەسەر ٣.٦٠٧ دۆلار بۆ هەر ملیۆن بی‌تی‌یو (MMBtu) داخرا کە ٧.٤٤٪ نزمتر بوو لە تسویەی ٣.٨٩٧ دۆلاری ڕۆژی پێشوو. بەپێی داتای سایتەکە، گازی سروشتی لە ٢٢ی کانوونی یەکەم لەسەر ٣.٥٧٩ داخرا و گۆڕانکاریی هەفتانەکەی -٧.٠٩٪ بوو.",
+      "لە نەوتی خاودا وێنەکە پێچەوانەیە: نەوتی WTI بەپێی داتای سایتەکە لە ١٥ی کانوونی یەکەم لەسەر ٧٧.٧٣ دۆلار داخرا و کۆگاکراوی بازرگانیی ئەمریکا بە دابەزینی ٢.١ ملیۆن بەرمیل گەیشتە ٤٢٢.٥ ملیۆن بەرمیل و نزیکەی ١٪ لە خوار تێکڕای پێنج ساڵەوەیە، لە کاتێکدا بەنزین نزیکەی ٢٪ بەرزتر و بەرهەمە پاڵێوراوەکان نزیکەی ٥٪ لە خوار تێکڕاوەن. ئەم وتارە نیشان دەدات چۆن دەکرێت لە «لادان لە تێکڕای وەرزی» گۆڕاوێکی پێوانەکراو دروست بکرێت."
+     ]
+    },
+    {
+     "h": "چەمک: لادانی وەرزی، نەک ئاستی خاوی کۆگاکراو",
+     "t": [
+      "کۆگاکراوی گاز و بەرهەمە نەوتییەکان سووڕێکی وەرزیی توندیان هەیە: لە هاویندا تێکردن و لە زستاندا کشانەوە. بۆیە ئاستی خاوی کۆگاکراو بە تەنیا زانیارییەکی کەمی هەیە؛ ئەوەی واتای هەیە مەودای کۆگاکراوی ئەمڕۆیە لە تێکڕای هەمان هەفتە لە ساڵانی پێشوو. ئەم مەودایە دەکرێت بە شێوەی ڕەها (Bcf)، ڕێژەیی یان ستانداردکراو (z-score) دەرببڕدرێت.",
+      "تیۆری کۆگاکردن (Theory of Storage) بنەمای تیۆریی ئەم پێوەرەیە: جیاوازی نرخی داهاتوو و نەخت (بیس) بە ڕێژەی سوو، تێچووی کۆگاکردن و قازانجی سوودمەندی (Convenience Yield) ڕوون دەکرێتەوە. کاتێک کۆگاکراو لە ئاستی ئاسایی وەرزی بەرزترە، بەهای هەڵگرتنی کاڵای فیزیکی و لە ئەنجامدا قازانجی سوودمەندی کەمدەبێتەوە.",
+      "«کاتێک هەمووان هەمان چیرۆک دەگێڕنەوە، نرخ ئیتر ئەو چیرۆکە نابیستێت؛ پێشتر قووتی داوە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: کۆگاکراو، قازانجی سوودمەندی و قەرەبووی مەترسی",
+     "t": [
+      "Gorton، Hayashi و Rouwenhorst لە Review of Finance (٢٠١٣) بە داتای ٣١ گرێبەستی داهاتووی کاڵا و کۆگاکراوی فیزیکی لە نێوان ١٩٧١ تا ٢٠١٠ نیشانیان دا قەرەبووی مەترسیی گرێبەستەکانی داهاتووی کاڵا بە درێژایی کات بە ئاستی کۆگاکراوی فیزیکییەوە بەندە و قازانجی سوودمەندی کارکردێکی دابەزیو و ناهێڵیی کۆگاکراوە. ئەوان هیچ بەڵگەیەک نەدۆزییەوە کە هەڵوێستی چالاکانی بازاڕی داهاتوو قەرەبووی مەترسی پێشبینی بکات.",
+      "Fama و French لە Journal of Business (١٩٨٧) گۆڕانی بیس-یان لە وەڵام بە ڕێژەی سوو و نەخشە وەرزییەکانی قازانجی سوودمەندی پشتڕاست کردەوە و بۆ ١٠ کاڵا لە ٢١ کاڵا توانای پێشبینی و بۆ پێنج کاڵا قەرەبووی مەترسیی گۆڕاو لە کاتدا دۆزییەوە؛ واتە ڕەهەندی وەرزی بەشێکی بنەڕەتیی نرخاندنە، نەک نۆیز.",
+      "Xiaoyi Mu لە Energy Economics (٢٠٠٧) نیشانی دا سەرسووڕمانی کەشوهەوا هەم لەسەر تێکڕای مەرجدار و هەم لەسەر گۆڕانکاریی مەرجداری نرخی گاز کاریگەریی ماناداری هەیە و گۆڕانکاری لە ڕۆژی بڵاوکردنەوەی ڕاپۆرتی کۆگاکردن بە شێوەیەکی بەرچاو بەرزترە. کەواتە هەر ستراتیژییەکی بنەما لەسەر کۆگاکراو دەبێت بە دوو بەشی جیاواز کار بکات: ئاستی لادان و سەرسووڕمانی ڕاپۆرت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار گۆڕاو بۆ ستراتیژییەکی لادانی وەرزی",
+     "t": [
+      "گۆڕاوی یەکەم، لادانی ئاست: کۆگاکراو کەمکردنەوەی تێکڕای پێنج ساڵەی هەمان هەفتە، دابەشکردن بەسەر هەمان تێکڕا. ئەم گۆڕاوە دۆخی پێکهاتەیی بازاڕ و ئەگەری دابەزینی قازانجی سوودمەندی نیشان دەدات.",
+      "گۆڕاوی دووەم، سەرسووڕمانی هەفتانە: گۆڕانی ڕاگەیەندراو کەمکردنەوەی چاوەڕوانیی بازاڕ. ئەم بەشە کورتخایەنە و بەپێی بەڵگەکان، گۆڕانکاریی ڕۆژی بڵاوکردنەوە بەرز دەکاتەوە.",
+      "گۆڕاوی سێیەم، شێوەی چەماوەی داهاتوو: لادانی کۆگاکراو دەبێت لەگەڵ بیس و جیاوازیی گرێبەستەکان بخوێنرێتەوە؛ AGA ڕایگەیاند لە ١٠ی کانوونی یەکەم تێکڕای گرێبەستەکانی ١٢ مانگی داهاتوو ٠.٩٠ دۆلار نزمتر لە گرێبەستی نزیک داخرا. لە زستاندا، قەرەبووی وەرزی دەتوانێت کاریگەریی زیادەی کۆگاکراو لەسەر شێوەی چەماوەکە داپۆشێت.",
+      "گۆڕاوی چوارەم، قەبارەی هەڵوێست: هەر گرێبەستی داهاتووی هنری‌هاب بەرامبەر ١٠,٠٠٠ MMBtuیە؛ بۆیە مەترسیی هەر جووڵەیەکی نرخی دەبێت بە دۆلار و بە ڕێژە لەگەڵ سەرمایە هەژمار بکرێت، نەک بە ژمارەی گرێبەست."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: گازی سروشتی بەرامبەر نەوتی خاو",
+     "t": [
+      "هەنگاوی ١، لادانی ڕەها و ڕێژەیی گاز: ٣,٧٥٦ کەمکردنەوەی ٣,٥٣٧ بەرامبەر ٢١٩ Bcfیە؛ دابەشکردنی بەسەر تێکڕای پێنج ساڵە، لادانی ٦.١٩٪ دەدات کە لەگەڵ ژمارەی ٦.٢٪ی AGA هاوتایە.",
+      "هەنگاوی ٢، لادانی ستانداردکراو: ئەگەر لادانی پێوەری مێژوویی کۆگاکراو لەم هەفتەیەی ساڵ بە شێوەی گریمانەیی ١٥٠ Bcf لەبەرچاو بگرین، z-score بەرامبەر ١.٤٦ دەبێت؛ واتە کۆگاکراو نزیکەی یەک و نیو لادانی پێوەر بەرزتر لە ئاستی ئاسایی وەرزییە. ژمارەی ١٥٠ تەنیا گریمانەییە و دەبێت لە داتای مێژوویی EIA هەژمار بکرێت.",
+      "هەنگاوی ٣، سەرسووڕمانی هەفتانە: کشانەوەی ٥٥ Bcf بەرامبەر چاوەڕوانیی ٤٣ Bcf، سەرسووڕمانی ١٢ Bcf بە قازانجی کەمکردنەوەی کۆگاکراوە. ئەم ژمارەیە تەنیا ٥.٤٨٪ی زیادەی وەرزی قەرەبوو دەکاتەوە؛ ئەگەر کشانەوەیەکی وا زیادە هەر هەفتە دووبارە ببێتەوە، داخستنی تەواوی مەوداکە ١٨.٢٥ هەفتەی پێ دەچێت کە لە کۆتایی وەرزی کشانەوە تێپەڕ دەبێت.",
+      "هەنگاوی ٤، قەبارەی کاردانەوەی نرخ: دابەزینی ٣.٨٩٧ بۆ ٣.٦٠٧ دۆلار واتە ٠.٢٩ دۆلار یان ٧.٤٤٪. بەهای ناوی یەک گرێبەست بە نرخی ٣.٥٧٩ دۆلار بەرامبەر ٣٥,٧٩٠ دۆلارە، و هەمان جووڵەی ٠.٢٩ دۆلاری لەسەر یەک گرێبەست ٢,٩٠٠ دۆلار گۆڕانی بەها دروست دەکات.",
+      "هەنگاوی ٥، بەراورد لەگەڵ نەوتی خاو: لادانی نەوتی خاو نزیکەی ١٪ نەرێنییە، بەڵام لە هەمان هەفتە دابەزینی ٢.١ ملیۆن بەرمیلی بەرامبەر چاوەڕوانیی بەرزبوونەوەی ٨٦٠,٠٠٠ بەرمیل، سەرسووڕمانی ٢,٩٦٠,٠٠٠ بەرمیلی دروست کرد. ئەنجام ئەوەی کە لە نەوتی خاودا ئاماژەی ئاست لاواز و ئاماژەی سەرسووڕمان بەهێزە، و لە گازدا پێچەوانەیە.",
+      "هەنگاوی ٦، کۆنترۆڵی مەترسیی گریمانەیی: بە سەرمایەی گریمانەیی ١٠٠,٠٠٠ دۆلار و مەترسیی ١٪، سەقفی زیان ١,٠٠٠ دۆلارە کە لەسەر یەک گرێبەست بەرامبەر مەودای سنووری زیانی ٠.١ دۆلار یان ٢.٧٩٪ لە نرخی ٣.٥٧٩ دۆلارە؛ واتە کەمتر لە نیوەی جووڵەی یەک ڕۆژەی ١٧ی کانوونی یەکەم."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵانەی کە دەبێت لێیان دوور بکەویتەوە",
+     "t": [
+      "لادانی وەرزی گۆڕاوێکی خاوە و ڕەنگە مانگەکان بەردەوام بێت؛ هەنگاوی ٣ نیشانی دا تەنانەت سەرسووڕمانە بەدوای یەکەکان زیادەکە لە وەرزێکدا داناخات. بەکارهێنانی کات-دیاریکراو لێی بەبێ سەرنجدان بە کەشوهەوا و شێوەی چەماوە، مەترسیی بەرزی هەیە.",
+      "تێکڕای پێنج ساڵە خۆی گۆڕاوە و ساڵانی نائاسایی لەخۆ دەگرێت؛ هەروەها نرخی ڕۆژی ڕاپۆرت گۆڕانکاریی زیاتری هەیە و خلیسکانی جێبەجێکردنی فەرمان لەم ڕۆژانەدا بەرزترە. سەرەڕای ئەوە، لە زستاندا داواکاریی گەرمکەرەوە لە سەرمای نائاساییدا دەتوانێت نرخ سەربەخۆ لە ئاستی کۆگا بەرز بکاتەوە.",
+      "ئەم بابەتە فێرکارییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "لادانی کۆگاکراو بەراورد بە تێکڕای هەمان هەفتە لە پێنج ساڵی ڕابردوو بپێون، نەک بەراورد بە ئاستی خاو.",
+    "سەرسووڕمانی ڕاپۆرت (گۆڕانی ڕاستەقینە کەمکردنەوەی چاوەڕوانی) جیا لە لادانی ئاست تۆمار بکەن.",
+    "لادان لەگەڵ بیس و جیاوازیی گرێبەستە نزیک و دوورەکان هاوکات بخوێننەوە.",
+    "پێشبینیی کەشوهەوا وەک گۆڕاوی کۆنترۆڵ لە تەنیشت ئاماژەی کۆگاکراو دابنێن.",
+    "قەبارەی هەڵوێست بە بەهای ناوی گرێبەست و مەودای سنووری زیان بە دۆلار هەژمار بکەن."
+   ],
+   "mistakes": [
+    "بەراوردکردنی کۆگاکراوی زستان لەگەڵ کۆگاکراوی هاوین بەبێ ڕێکخستنی وەرزی.",
+    "یەکگرتنی سەرسووڕمانی یەک هەفتە لەگەڵ گۆڕانی دۆخی پێکهاتەیی بازاڕ.",
+    "پشتگوێخستنی گۆڕانکاریی بەرزی ڕۆژی بڵاوکردنەوەی ڕاپۆرت و خلیسکانی جێبەجێکردنی فەرمان.",
+    "گشتاندنی ئاماژەی گاز بۆ نەوتی خاو، لە کاتێکدا دۆخی کۆگای دوو بازاڕەکە جیاوازە."
+   ],
+   "terms": [
+    [
+     "Convenience Yield",
+     "قازانجی سوودمەندی؛ سوودی شاراوەی هەڵگرتنی کاڵای فیزیکی کە بە بەرزبوونەوەی کۆگاکراو بە شێوەی ناهێڵی کەمدەبێتەوە."
+    ],
+    [
+     "Theory of Storage",
+     "تیۆری کۆگاکردن؛ ڕوونکردنەوەی بیس بە ڕێژەی سوو، تێچووی کۆگاکردن و قازانجی سوودمەندی."
+    ],
+    [
+     "Seasonal Deviation",
+     "لادانی وەرزی؛ مەودای کۆگاکراوی ئێستا لە تێکڕای هەمان هەفتە لە ساڵانی ڕابردوو، بە شێوەی ڕەها، ڕێژەیی یان ستانداردکراو."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1620,5 +1790,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:04:29+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:04:35+00:00"
+  }
  }
 }

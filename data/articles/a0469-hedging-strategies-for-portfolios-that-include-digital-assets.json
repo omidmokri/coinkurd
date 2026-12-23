@@ -471,6 +471,90 @@
      "جیاوازی لادانی ناڕاستەوخۆی گرێبەستەکانی دوور لە نرخ لەگەڵ گرێبەستەکانی نزیک نرخ کە نرخی ترس لە جووڵە توندەکان نیشان دەدات."
     ]
    ]
+  },
+  "en": {
+   "title": "Hedging Strategies for Portfolios Containing Digital Assets",
+   "dek": "Theoretical and Practical Guide to Risk Mitigation in Crypto-Inclusive Portfolios: Learn why research evidence does not support Bitcoin as a stable hedge, and how to calculate—step by step using December 2026 data—crypto's contribution to portfolio losses, the linear hedge effect, and put option insurance pricing.",
+   "sections": [
+    {
+     "h": "Market Context: Annual Drawdown, Put Demand, and Downside Risk Premium",
+     "t": [
+      "On December 22, 2026, Bitcoin closed at 48033.77 USD. Despite an 8.41 percent weekly gain, it registered -21.6 percent over the month and -45.8 percent over the year. Ethereum closed at 1546.79 USD, down -48.6 percent over the year, whereas the S&P 500 rose 8.48 percent and gold closed at 3607.3 USD, down -17.78 percent over the year. In other words, during a year when equities yielded positive returns, both crypto and gold experienced declines, with the digital asset segment serving as the primary source of loss.",
+      "The options market has also priced in fears of further declines. According to CryptoSlate on December 6, open interest stood at 113,342 Bitcoin in call contracts and 83,796 Bitcoin in put contracts, with total open interest across all maturities reaching 19.7 billion USD. The implied volatility for Christmas-maturity puts, situated roughly 20 percent below the spot price, was 118 percent, compared to 97 percent for at-the-money contracts; puts at this equal distance exhibited 32 percentage points higher implied volatility."
+     ]
+    },
+    {
+     "h": "Concepts: Hedging, Diversification, and Safe Haven",
+     "t": [
+      "In financial literature, three distinct roles are defined: a \"diversifier\" is an asset with a positive but imperfect correlation with the portfolio; a \"hedge\" is an asset with a zero or negative average correlation; and a \"safe haven\" is an asset that exhibits a zero or negative correlation precisely during days or weeks of severe market downturns. The hedging question in a crypto-inclusive portfolio is twofold: does crypto hedge the portfolio, and if not, how should crypto's own risk be hedged?",
+      "There are three families of instruments to hedge crypto-specific risk: (1) static hedging via weight reduction and periodic rebalancing; (2) linear hedging via shorting futures or perpetual contracts proportional to the hedge ratio, which proportionally reduces portfolio losses but similarly caps gains; (3) non-linear hedging via purchasing a protective put or combining a purchased put with a written call (collar), which defines a loss floor whose cost is embedded in the put price, namely the implied volatility."
+     ]
+    },
+    {
+     "h": "Research Evidence: Bitcoin Is Not a Stable Hedge",
+     "t": [
+      "Bouri et al., employing a Dynamic Conditional Correlation (DCC) model and daily and weekly data from July 2011 to December 2015, investigated whether Bitcoin acts as a hedge or safe haven against equity indices, bonds, oil, gold, commodity indices, and the US dollar index. Result: Bitcoin is a weak hedge and is only suitable for diversification; it has served as a strong safe haven exclusively against severe weekly declines in Asian equities, and these properties vary across time horizons.",
+      "Klein, Pham Thu, and Walther estimated time-varying correlations using a BEKK-GARCH model. While gold assumes a flight-to-quality role during crisis periods, Bitcoin behaves \"exactly the opposite,\" showing positive correlation with bear markets. They found no evidence of Bitcoin's sustained hedging capability within a portfolio and reported similar findings for the broad crypto index CRIX. Practical takeaway: treat crypto as a risk component in a blended portfolio rather than a hedging instrument.",
+      "Liu and Tsyvinski demonstrated that cryptocurrency returns are driven by factors intrinsic to the crypto market: network factors measuring user adoption, a strong time-series momentum effect, and investor attention metrics. The direct implication for hedging is that equity or bond hedging tools, which are sensitive to macroeconomic equity factors, do not cover crypto-specific risk; effective hedging must be executed using instruments on the digital asset itself, such as futures or options."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Selecting Hedging Instruments Based on Cost and Objective",
+     "t": [
+      "Define your objective: reducing total portfolio volatility, establishing a loss floor, or maintaining a long-term position while limiting short-term drawdowns. Each objective requires a different instrument.",
+      "Linear Hedging with Futures or Perpetual Contracts: Involves low upfront costs, but funding rates, margin requirements, and short-side liquidation risk must be taken into account.",
+      "Put Option Hedging: The loss floor is defined, but when the implied volatility premium of puts is high, the cost of insurance becomes expensive. Read the spread in implied volatility between out-of-the-money puts and at-the-money contracts as the market's fear gauge.",
+      "Static Hedging: Reducing crypto weighting and periodic rebalancing is the lowest-cost method and requires no derivative instruments, but it does not protect against rapid, sudden downturns."
+     ]
+    },
+    {
+     "h": "Example Based on Current Data: Hypothetical Portfolio, Linear Hedge, and Put Insurance Pricing",
+     "t": [
+      "Step 1, Crypto's Contribution to Annual Loss: Consider a hypothetical 100,000 USD portfolio allocated 70 percent to the S&P 500 index, 20 percent to Bitcoin, and 10 percent to Ethereum. The contribution of equities to annual return is 5.94 percentage points, while Bitcoin contributes -9.16 and Ethereum -4.86 percentage points; the total portfolio return is -8.08 percent, or approximately -8080 USD. 30 percent of the portfolio's weight has wiped out more than the entire profit of the other 70 percent.",
+      "Step 2, Linear Hedging: A hypothetical position of 0.5 Bitcoin priced at 48033.77 USD has a value of 24016.89 USD. If a drawdown matching last month (-21.6 percent) recurs, the unhedged loss is -5187.65 USD. By shorting futures at a hypothetical hedge ratio of 0.8, only 20 percent of this loss remains, amounting to roughly -1037.53 USD (excluding funding rates and the basis between futures and spot prices). In the event of a price increase, this same hedge similarly eliminates 80 percent of the gains.",
+      "Step 3, Insurance Pricing: In the December 6 report, a put situated approximately 20 percent below the 43,671 index level was near 34,936.80 USD. Its implied volatility was 118 percent versus 97 percent for the at-the-money level; that is, 21 percentage points higher and roughly 1.22 times greater. The put-to-call ratio for open interest was also 0.74. These figures indicate that insuring against deep losses was priced higher at that time relative to routine movements."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Hedging with perpetual contracts in volatile markets can itself become a source of risk: if the short-side margin is inadequate, a temporary price spike can liquidate the hedge position and leave the portfolio unhedged precisely at the moment of the subsequent downturn. The hedge ratio in the example above is hypothetical and changes dynamically with time-varying correlations and volatility.",
+      "The evidence from Bouri et al. and Klein et al. demonstrates that Bitcoin's hedging property is unstable and horizon-dependent; therefore, substituting gold or bonds with crypto as a portfolio hedge lacks empirical backing. Options market data corresponds to a specific point in time and changes with every maturity. This material is educational and does not constitute financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Define the role of each asset: diversifier, hedge, or safe haven, and treat crypto as a risk component.",
+    "Calculate crypto's contribution to total portfolio volatility and losses using actual weights and returns.",
+    "Prior to hedging with futures or perpetual contracts, evaluate the funding rates and margin required to withstand price spikes.",
+    "Before purchasing puts, compare the implied volatility of out-of-the-money puts with at-the-money contracts.",
+    "Review the hedge ratio periodically, as correlations are not stable.",
+    "Incorporate crypto-specific factors, such as momentum and investor attention, into hedge design."
+   ],
+   "mistakes": [
+    "Assuming that Bitcoin protects the portfolio during crises in the manner of gold.",
+    "Over-leveraged full hedging with insufficient margin, leading to the liquidation of the hedging leg.",
+    "Purchasing puts without regard to the implied volatility premium and the cost of rolling over insurance at each maturity.",
+    "Ignoring time horizon discrepancies; hedging characteristics are not identical across daily and weekly data."
+   ],
+   "terms": [
+    [
+     "Safe Haven",
+     "An asset that maintains a zero or negative correlation with the portfolio even during periods of severe market downturns."
+    ],
+    [
+     "Hedge Ratio",
+     "The ratio of the hedging contract's value to the underlying position's value, which determines what proportion of price changes is neutralized."
+    ],
+    [
+     "Protective Put",
+     "Purchasing put options on an existing asset, which establishes a loss floor at the strike price."
+    ],
+    [
+     "Implied Volatility Skew",
+     "The difference in implied volatility between out-of-the-money contracts and at-the-money contracts, reflecting the price of fear regarding extreme movements."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2151,6 +2235,11 @@
    "by": "gemini",
    "from": "fa",
    "at": "2026-12-23T19:22:57+00:00"
+  },
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:01:21+00:00"
   }
  }
 }

@@ -422,6 +422,178 @@
      "سقف مشارکت؛ بیشینهٔ سهم سفارش از حجم معاملات روزانهٔ دارایی."
     ]
    ]
+  },
+  "en": {
+   "title": "Liquidity-Adjusted Position Sizing Models",
+   "dek": "A theoretical and practical guide to position sizing when market depth is thin: how to incorporate market impact costs, participation caps, and Liquidity-Adjusted Value at Risk (L-VaR) into the position sizing formula, with a step-by-step calculation using today's VIX and Bitcoin data.",
+   "sections": [
+    {
+     "h": "Context: Low market depth alongside a decline in the fear index",
+     "t": [
+      "A Goldman Sachs note, reported by CryptoBriefing, stated that the depth of the best bid/ask level in E-mini S&P 500 futures was $1.5 million, while the long-term average for this metric is between $13 million and $18 million, with the $7 million level considered the liquidity stress threshold. Under these conditions, relatively small orders have moved prices by 0.4% to 0.6%.",
+      "On the other hand, according to FRED data, the VIX index fell from 25.40 on December 15 to 17.00 on December 21, and the S&P 500 closed at 7349.16 points based on site data. In the crypto market, Bitcoin moved 6.63% on December 22 and closed at $48033.77.",
+      "The combination of 'calm implied volatility' and 'thin depth' is a situation where classic position sizing models, which only consider stop-loss distance, underestimate true risk."
+     ]
+    },
+    {
+     "h": "Concept: True risk equals price risk plus exit cost",
+     "t": [
+      "In classic measurement, position size equals the allowed dollar risk divided by the percentage stop-loss distance. This formula assumes the exit occurs exactly at the stop-loss price; an assumption that is violated in a thin market.",
+      "The liquidity-adjusted version has three components: stop-loss distance, exit market impact cost, and daily volume participation cap. Almgren and Chriss formulated this logic as 'Liquidity-Adjusted Value at Risk' or L-VaR, which considers the optimal balance between volatility risk and liquidity cost.",
+      "“Financial freedom does not come from big wins; it comes from small losses you never let grow big.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Non-linear price impact and unstable liquidity",
+     "t": [
+      "Amihud defined the illiquidity measure as the average ratio of absolute daily returns to dollar volume and showed that stock returns have a negative contemporaneous relationship with unexpected illiquidity, and this effect is stronger in small-cap stocks.",
+      "Almgren et al., using 29,509 orders from Citigroup trading desks, estimated the temporary price impact cost exponent at 0.600 and rejected the square-root assumption at the 95% confidence level; coefficients of γ = 0.314 and η = 0.142 were obtained. Practical implication: cost grows non-linearly with the volume participation ratio.",
+      "Bouchaud et al. explain that large orders must be sliced to pass through the 'liquidity funnel,' which explains the square-root law of price impact.",
+      "Brunnermeier and Pedersen showed that market liquidity and funding liquidity reinforce each other and that margin requirements can be destabilizing. Nagel also showed that the returns to liquidity provision are predictable by the VIX and jump during periods of turbulence; meaning the cost of exit rises exactly when the need to exit is greatest."
+     ]
+    },
+    {
+     "h": "Analytical framework: The three-step adjusted position sizing formula",
+     "t": [
+      "Step one, effective risk: stop-loss distance plus estimated exit cost under stress conditions. Initial size equals dollar risk divided by effective risk.",
+      "Step two, participation cap: size should not exceed a small percentage of daily dollar volume to ensure exit is possible in one day without heavy slicing.",
+      "Step three, L-VaR control: potential daily loss is calculated based on volatility plus liquidity cost, and size is limited to the dollar risk ceiling. The final size is the smallest number from these three steps.",
+      "Monitor market depth metrics such as best bid/ask depth alongside the VIX; a decline in the VIX alone does not guarantee improved liquidity."
+     ]
+    },
+    {
+     "h": "Example using today's data: A hypothetical account in a thin market",
+     "t": [
+      "Step 1, classic model: A hypothetical $100,000 account with 1% risk has a dollar risk of $1,000. With a hypothetical 2% stop-loss, the classic position size is $50,000.",
+      "Step 2, effective risk: By adding the highest reported price impact of 0.6%, the effective risk becomes 2.6% and the adjusted size becomes $38,461.5; about 23.1% smaller than the classic model.",
+      "Step 3, depth stress intensity: Current depth is only 0.115 times the long-term average floor and 0.214 times the stress threshold.",
+      "Step 4, participation cap: For an asset with a hypothetical daily dollar volume of $2,000,000 and a hypothetical 1% participation cap, the position cap is $20,000. The final size is the smallest number, i.e., $20,000, and its actual dollar risk is $520.",
+      "Step 5, L-VaR: The implied daily volatility from the VIX is 1.07%. With a hypothetical coefficient of 2.33 for a one-sided confidence level, the price VaR is 2.49% and the L-VaR, adding the 0.6% exit cost, is 3.09%; the size cap from this path is $32,362.5.",
+      "Step 6, gap risk: The VIX fell 33.07% in six days, but Bitcoin moved 6.63% in one day. If a $20,000 position faces such a move without the stop-loss executing, the loss is $1,326; meaning 1.33 times the risk budget."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The price impact cost is not constant; with the 0.600 exponent estimated by Almgren et al., as the participation ratio increases, the cost per unit also rises, and consequently, doubling the position more than doubles the total execution cost. Estimate the cost for each size separately.",
+      "Liquidity evaporates in a crisis, and the market and funding liquidity loop can create forced selling; therefore, estimate the cost parameter from a stress period, not from calm days.",
+      "Stop-losses do not execute during price gaps; for volatile assets or weekend trades, test the risk budget with a gap scenario and limit the size based on the worst-case scenario. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Effective risk includes the calculated exit cost under stress conditions.",
+    "Daily dollar volume and asset participation cap have been determined.",
+    "Daily L-VaR has been estimated using implied or realized volatility.",
+    "The final size is the smallest number of the three steps.",
+    "The price gap scenario has been compared with the risk budget."
+   ],
+   "mistakes": [
+    "Determining position size only by stop-loss distance and ignoring exit costs.",
+    "Estimating price impact cost from calm days and using it in a stress period.",
+    "Treating a VIX decline as a sufficient sign of market depth improvement.",
+    "Assuming cost is linear relative to order size."
+   ],
+   "terms": [
+    [
+     "L-VaR",
+     "Liquidity-Adjusted Value at Risk; volatility risk plus the cost of liquidating a position."
+    ],
+    [
+     "Amihud Illiquidity",
+     "Amihud illiquidity measure; the average ratio of absolute daily returns to dollar volume."
+    ],
+    [
+     "Participation Cap",
+     "Participation cap; the maximum share of an order in the daily trading volume of an asset."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلەکانی Position Sizing لەسەر بنەمای مەترسیی ڕێکخراو لەگەڵ شلەیی",
+   "dek": "ڕێنمایی تیۆری و پراکتیکی بۆ دیاریکردنی قەبارەی پۆزیشن کاتێک قووڵایی بازاڕ تەنکە: چۆن تێچووی کاریگەریی نرخ، بنکەی بەشداری لە قەبارە و بەهای ڕووبەڕووبوونەوەی مەترسیی ڕێکخراو لەگەڵ شلەیی (L-VaR) بخەیتە ناو فۆرمۆڵی قەبارەی پۆزیشنەوە، لەگەڵ ژمێرکاریی قۆناغ بە قۆناغ لەسەر داتای ئەمڕۆی VIX و بیتکۆین.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: کەمیی قووڵایی بازاڕ لەپاڵ دابەزینی پێوەرەکانی ترس",
+     "t": [
+      "یاداشتەکەی گۆڵدمەن ساچز کە کریپتۆبریڤینگ ڕایگەیاند، قووڵایی باشترین ئاستی دێفدەری داواکاری لە گرێبەستە داهاتووەکانی E-mini ی S&P 500 بە 1.5 ملیۆن دۆلار ڕاگەیاند، لە کاتێکدا تێکڕای ماوە درێژی ئەم پێوەرە لە نێوان 13 تا 18 ملیۆن دۆلاردایە و ئاستی 7 ملیۆن دۆلار وەک هێڵی سووری پەستانی شلەیی سەیر دەکرێت. لە هەمان بارودۆخدا، داواکارییە نەگۆڕەکان نرخەکەیان 0.4 تا 0.6 سەددی جووڵاندووە.",
+      "لە لایەکی ترەوە، پێوەری VIX بەپێی داتای FRED لە 25.40 لە 15ی کانوونی یەکەمەوە گەیشتە 17.00 لە 21ی کانوونی یەکەم و S&P 500 لەسەر بنەمای داتای ماڵپەڕەکە لە 7349.16 یەکەدا داخرا. لە بازاڕی کریپتۆدا، بیتکۆین لە 22ی کانوونی یەکەمدا 6.63 سەددی جووڵا و لە 48033.77 دۆلار داخرا.",
+      "تێکەڵەی «لەلەرینەوەی شاراوەی ئارام» و «قووڵایی تەنک» ئەو دۆخەیە کە تێیدا مۆدێلە کلاسیکییەکانی قەبارەی پۆزیشن، کە تەنها مەودای خاڵی زیانبینین دەبینن، مەترسییە ڕاستەقینەکە کەمتر لە قەبارەی خۆی هەڵسەنگاندن دەکەن."
+     ]
+    },
+    {
+     "h": "چەمک: مەترسیی ڕاستەقینە یەکسانە بە مەترسیی نرخ کۆ بە تێچووی دەرچوون",
+     "t": [
+      "لە پێوانەی کلاسیکدا، قەبارەی پۆزیشن یەکسانە بە مەترسییە دراوە ڕێگەپێدراوەکە دابەشکراو بەسەر مەودای سەددیی خاڵی زیانبینین. ئەم فۆرمۆڵە گریمانە دەکات کە دەرچوون بە وردی لە نرخی خاڵی زیانبینیندا ئەنجام دراوە؛ گریمانەیەک کە لە بازاڕی کەمقووڵاییدا پێشێل دەبێت.",
+      "وەشانە ڕێکخراوەکە لەگەڵ شلەیی سێ پێکهاتەی هەیە: مەودای خاڵی زیانبینین، تێچووی کاریگەریی نرخی دەرچوون (Market Impact) و بنکەی بەشداری لە قەبارەی ڕۆژانەدا (Participation Cap). ئاڵمگرێن و کریس هەمان لۆژیکیان لە چوارچێوەی «بەهای ڕووبەڕووبوونەوەی مەترسیی ڕێکخراو لەگەڵ شلەیی» یان L-VaR دا ڕێکخست کە باشترین هاوسەنگی لە نێوان مەترسیی لەلەرینەوە و تێچووی شلەییدا ڕەچاو دەکات.",
+      "«ئازادیی دارایی لە قازانجی گەورەوە نایەت؛ لەو زیانە بچووکانەوە دێت کە هەرگیز نەتهێشت گەورە ببن.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: کاریگەریی نرخی ناهێڵی و شلەیی ناسەقامگیر",
+     "t": [
+      "ئامیهود پێوەری نەبوونی شلەیی بە تێکڕای ڕێژەی بەهای ڕەهای گەڕانەوەی ڕۆژانە بۆ قەبارەی دراوی پێناسە کرد و نیشانی دا کە گەڕانەوەی پشکەکان پەیوەندییەکی نەرێنیی هاوکات لەگەڵ نەبوونی شلەییدا هەیە و ئەم کاریگەرییە لە پشکی کۆمپانیا بچووکەکاندا بەهێزترە.",
+      "ئاڵمگرێن و هاوکارانی بە 29,509 داواکاری لە مێزە بازرگانییەکانی سیتیگرۆپ، پێناسەی تێچووی کاتیی کاریگەریی نرخیان بە 0.600 هەڵسەنگاند و گریمانەی ڕەگی دووەم لە ئاستی دڵنیایی 95 سەددی ڕەت کردەوە؛ ضریبەکانی γ بە 0.314 و η بە 0.142 بەدەست هاتن. دەرئەنجامی پراکتیکی: تێچوو بە ڕێژەی بەشداری لە قەبارەدا، بە شێوەیەکی ناهێڵی گەشە دەکات.",
+      "بۆشۆ و هاوکارانی ڕوون دەکەنەوە کە داواکارییە گەورەکان دەبێت پارچە پارچە بکرێن بۆ ئەوەی بە «قیفی شلەیی» دا تێپەڕن و هەر ئەمەش یاسای کاریگەریی نرخی ڕەگی دووەم ڕوون دەکاتەوە.",
+      "بڕۆنەرمایر و پێدەرسەن نیشانیان دا کە شلەیی بازاڕ و شلەیی دابینکردنی دارایی یەکدی بەهێز دەکەن و پێداویستییەکانی بارمتە دەتوانن ناسەقامگیر بن. ناگڵیش نیشانی دا کە گەڕانەوەی دابینکردنی شلەیی بە VIX پێشبینیکراوە و لە سەردەمە ئاڵۆزەکاندا هەڵبەز و دابەز دەکات؛ واتە تێچووی دەرچوون بە دقیق ئەو کاتە بەرز دەبێتەوە کە زۆرترین پێویستی بە دەرچوون هەیە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: فۆرمۆڵی سێ قۆناغی قەبارەی پۆزیشنی ڕێکخراو",
+     "t": [
+      "قۆناغی یەکەم، مەترسیی کاریگەر: مەودای خاڵی زیانبینین کۆ بە تێچووی خەمڵێنراوی دەرچوون لە بارودۆخی پەستاندا. قەبارەی سەرەتایی یەکسانە بە مەترسیی دراوی دابەشکراو بەسەر مەترسیی کاریگەردا.",
+      "قۆناغی دووەم، بنکەی بەشداری: قەبارە دەبێت لە سەددییەکی بچووکی قەبارەی دراوی ڕۆژانە تێنەپەڕێت بۆ ئەوەی دەرچوون لە یەک ڕۆژدا و بێ پارچەپارچەکردنی قورس بکرێت.",
+      "قۆناغی سێیەم، کۆنترۆڵی L-VaR: زیانی ئەگەریی ڕۆژانە لەسەر بنەمای لەلەرینەوە کۆ بە تێچووی شلەیی هەڵسەنگاندن دەکرێت و قەبارە بە بنکەی مەترسیی دراوی سنووردار دەکرێت. قەبارەی کۆتایی، بچووکترین ژمارەیە لەم سێ قۆناغەدا.",
+      "پێوەرەکانی قووڵایی بازاڕ وەک قووڵایی باشترین ئاستی دێفدەری داواکاری لەپاڵ VIX دا چاودێری بکەن؛ دابەزینی VIX بە تەنها باشبوونی شلەیی مسۆگەر ناکات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: هەژمارێکی گریمانەیی لە بازاڕی کەمقووڵاییدا",
+     "t": [
+      "هەنگاوی 1، مۆدێلی کلاسیک: هەژماری گریمانەیی 100000 دۆلار بە مەترسیی 1 سەددی، مەترسییەکی دراوی 1000 دۆلاری هەیە. بە خاڵی زیانبینینی گریمانەیی 2 سەددی، قەبارەی کلاسیکی پۆزیشن 50000 دۆلارە.",
+      "هەنگاوی 2، مەترسیی کاریگەر: بە زیادکردنی بەرزترین کاریگەریی نرخی ڕاگەیەندراو واتە 0.6 سەددی، مەترسیی کاریگەر دەبێتە 2.6 سەددی و قەبارەی ڕێکخراو دەبێتە 38461.5 دۆلار؛ نزیکەی 23.1 سەددی بچووکتر لە مۆدێلی کلاسیک.",
+      "هەنگاوی 3، توندیی پەستانی قووڵایی: قووڵایی ئێستا تەنها 0.115 هێندەی بنکەی تێکڕای ماوە درێژ و 0.214 هێندەی سنووری پەستانە.",
+      "هەنگاوی 4، بنکەی بەشداری: بۆ سامانێک بە قەبارەی دراوی ڕۆژانەی گریمانەیی 2000000 دۆلار و بنکەی بەشداریی گریمانەیی 1 سەددی، بنکەی پۆزیشن 20000 دۆلارە. قەبارەی کۆتایی بچووکترین ژمارەیە، واتە 20000 دۆلارە و مەترسییە دراوی ڕاستەقینەکەی 520 دۆلارە.",
+      "هەنگاوی 5، L-VaR: لەلەرینەوەی ڕۆژانەی شاراوە لە VIXەوە یەکسانە بە 1.07 سەددی. بە ضریبی گریمانەیی 2.33 بۆ ئاستی دڵنیایی یەک لایەنە، VaR ی نرخی 2.49 سەددی و L-VaR بە زیادکردنی 0.6 سەددی تێچووی دەرچوون 3.09 سەددییە; بنکەی قەبارە لەم ڕێگەیەوە 32362.5 دۆلار بەدەست دێت.",
+      "هەنگاوی 6، مەترسیی کەلێن: VIX لە شەش ڕۆژدا 33.07 سەددی دابەزی، بەڵام بیتکۆین لە یەک ڕۆژدا 6.63 سەددی جووڵا. ئەگەر پۆزیشنی 20000 دۆلاری بەو جۆرە جووڵەیە بێ جێبەجێکردنی خاڵی زیانبینین رووبەڕوو ببێتەوە، زیانەکە 1326 دۆلارە؛ واتە 1.33 هێندەی بودجەی مەترسی."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت خۆیان لێ بە دوور بگرین",
+     "t": [
+      "تێچووی کاریگەریی نرخ جێگیر نییە؛ بە پێناسەی 0.600 کە ئاڵمگرێن و هاوکارانی هەڵسەنگاندنیان بۆ کرد، بە گەورەتر بوونی ڕێژەی بەشداری، تێچووی هەر یەکەیەکیش بەرز دەبێتەوە و لە ئەنجامدا دووقاتکردنی پۆزیشن، تێچووی گشتیی جێبەجێکردن زیاتر لە دووقات دەکات. خەمڵاندنی تێچوو بۆ هەر قەبارەیەک بە جیا ئەنجام بدە.",
+      "شلەیی لە قەیراندا بە هەڵم دەبێت و ئەڵقەی شلەیی بازاڕ و دابینکردنی دارایی دەتوانێت فرۆشتنی زۆرەملێ دروست بکات؛ کەواتە پارامەتری تێچوو لە ماوەی پەستاندا خەمڵاندن بکە، نەک لە ڕۆژە ئارامەکاندا.",
+      "خاڵی زیانبینین لە کەلێنی نرخدا جێبەجێ ناکرێت; بۆ سامانە لەلەرینەوە بەرزەکان یان مامەڵەکانی کۆتایی هەفتە، بودجەی مەترسی بە سیناریۆی کەلێن تاقی بکەرەوە و قەبارە لەسەر بنەمای خراپترین دۆخ سنووردار بکە. ئەم بابەتە پەروەردەیییە، ئامۆژگاریی مالی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "مەترسیی کاریگەر تێچووی دەرچوون لە بارودۆخی پەستاندا هەڵسەنگاندنی بۆ کراوە.",
+    "قەبارەی دراوی ڕۆژانە و بنکەی بەشداریی سامان دیاری کراوە.",
+    "L-VaR ی ڕۆژانە بە لەلەرینەوەی شاراوە یان دەرکەوتوو خەمڵاندنی بۆ کراوە.",
+    "قەبارەی کۆتایی بچووکترین ژمارەی سێ قۆناغەکەیە.",
+    "سیناریۆی کەلێنی نرخ لەگەڵ بودجەی مەترسیدا بەراورد کراوە."
+   ],
+   "mistakes": [
+    "دیاریکردنی قەبارەی پۆزیشن تەنها بە مەودای خاڵی زیانبینین و پشتگوێخستنی تێچووی دەرچوون.",
+    "خەمڵاندنی تێچووی کاریگەریی نرخ لە ڕۆژە ئارامەکانەوە و بەکارهێنانی لە ماوەی پەستاندا.",
+    "سەیرکردنی دابەزینی VIX وەک نیشانەیەکی بەس بۆ باشبوونی قووڵایی بازاڕ.",
+    "هەڵسەنگاندنی تێچوو بە هێڵی بەرامبەر قەبارەی داواکاری."
+   ],
+   "terms": [
+    [
+     "L-VaR",
+     "بەهای ڕووبەڕووبوونەوەی مەترسیی ڕێکخراو لەگەڵ شلەیی؛ مەترسیی لەلەرینەوە کۆ بە تێچووی شلەکردنی پۆزیشن."
+    ],
+    [
+     "Amihud Illiquidity",
+     "پێوەری نەبوونی شلەییی ئامیهود؛ تێکڕای ڕێژەی بەهای ڕەهای گەڕانەوەی ڕۆژانە بۆ قەبارەی دراوی."
+    ],
+    [
+     "Participation Cap",
+     "بنکەی بەشداری؛ زۆرترین پشکی داواکاری لە قەبارەی مامەڵە ڕۆژانەکانی سامان."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2132,5 +2304,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:06:04+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:07:36+00:00"
+  }
  }
 }

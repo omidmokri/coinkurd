@@ -391,6 +391,180 @@
      "هم‌حرکتی نقدینگی میان ارزهای مختلف و با بازارهای سهام و اوراق."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring the impact of physical and verbal interventions on market depth and liquidity",
+   "dek": "A tutorial on quantifying the impact of foreign exchange intervention: Learn through which channels physical intervention and verbal warnings alter the price, volatility, and liquidity of the yen market, and calculate the size of the intervention relative to market depth and the persistence of the effect step-by-step using Japan's 2026 intervention data and today's USD/JPY rate.",
+   "sections": [
+    {
+     "h": "Context: USD/JPY above the 160 red line and Tokyo's repeated warnings",
+     "t": [
+      "USD/JPY closed at 161.684 on December 22, 2026. This is the third time this year the pair has crossed 160; a level Tokyo has considered a red line all year. Satsuki Katayama, the Minister of Finance, has warned that Japan may intervene again, and this time Washington has also declared readiness to support. Meanwhile, the Dollar Index closed at 106.16 on December 21 with a one-year growth of 7.85 percent; meaning the pressure on the yen is part of the dollar's general strength.",
+      "The Bank of Japan raised interest rates by 25 basis points to 1.5 percent on December 18; the yen initially strengthened by 0.5 percent but gave back most of it, remaining only 0.1 percent higher. The MUFG intervention vulnerability index is near 70 out of 100, while it was around 75 and 97 before the April and July 2026 interventions.",
+      "The last major physical intervention occurred in July: Japan's Ministry of Finance sold a total of 15,399.3 billion yen and bought yen from July to September. The question of this article is what such an intervention and the verbal warnings preceding it do to market depth and liquidity. According to Al Jazeera, the yen reached below 162 against the dollar on December 16, close to the floor that triggered intervention in July (below 163)."
+     ]
+    },
+    {
+     "h": "Concept: Channels of intervention impact and the definition of depth and liquidity",
+     "t": [
+      "Physical intervention (Actual Intervention) is the actual buying or selling of currency by the monetary authority, while verbal intervention (Oral Intervention) is merely communication. The literature separates two channels: the Portfolio Effect, which comes from changing the relative supply of assets, and the expectations effect, which arises from changing investors' beliefs about the future rate. Sarno and Taylor have also proposed a third channel: resolving coordination failures among traders.",
+      "Market depth (Market Depth) is the volume that is absorbed without noticeable price movement, and liquidity is usually measured by the Bid-Ask Spread and the price impact of orders. Intervention changes both: a large government order consumes part of the depth, and the probability of a sudden price jump forces market makers to widen the spread and reduce the offered volume."
+     ]
+    },
+    {
+     "h": "Empirical research: Impact on price, volatility, and liquidity cost",
+     "t": [
+      "Dominguez and Frankel estimated that a typical 'secret' intervention of $100 million has less than a 0.1 percent impact on the exchange rate, but the impact of an intervention news report can be up to 4 percent higher; meaning the expectations channel is much stronger than the net volume. Fatum and Hutchison showed for Japan that an intervention larger than $1 billion and coordinated with the Federal Reserve has the highest success rate.",
+      "Fratzscher et al., using daily data from 33 countries from 1995 to 2011, found a success rate of over 80 percent under certain criteria and showed that shifting the rate level in a floating system requires large volume, publicity, and communication support. In another study, Fratzscher evaluated verbal intervention as an independent tool.",
+      "On the liquidity side, Pasquariello showed that interventions, whether effective or not, can weaken liquidity and impose significant transaction costs on investors. Mancini, Ranaldo, and Wrampelmeyer documented the strong co-movement of currency liquidity with each other and with stock and bond markets. Ito and Hashimoto also found a negative correlation between the number of transactions and the width of the bid-ask spread during business hours."
+     ]
+    },
+    {
+     "h": "Analytical framework: Measuring the impact in three time windows",
+     "t": [
+      "Express the size of the intervention relative to daily market turnover, not as an absolute figure; BIS data provides total turnover and the share of each currency.",
+      "Measure the impact in three windows: minutes to hours (price jump and spread), days (reversal or persistence), and weeks (impact on trend). According to reports, past interventions have moved USD/JPY by 4 to 5 yen in a few hours.",
+      "For verbal intervention, calculate the percentage of the initial movement reversal; a quick reversal means the market has not believed the message without the backing of action.",
+      "Simultaneously read market positioning: The yen short position of leveraged funds was in the 87th and 99th percentiles before the April and July interventions and is now in the 38th percentile."
+     ]
+    },
+    {
+     "h": "Example using today's data: Intervention size, market depth, and persistence of effect",
+     "t": [
+      "Step 1, intervention sum: 7,975.6 billion yen on July 30, 5,552.3 billion yen on July 31, and 1,871.4 billion yen on August 3; total 15,399.3 billion yen, which equals the total figure reported by the Ministry of Finance.",
+      "Step 2, comparison with depth: The daily turnover of the currency market is $9.6 trillion and the yen's share is 16.8 percent; the daily turnover of yen legs is about $1.6128 trillion (upper bound, as each transaction has two currencies). The first day's intervention at an approximate rate of 163 is about $48.93 billion, meaning 3.03 percent of the yen's daily turnover in one day.",
+      "Step 3, physical impact: USD/JPY moved from above 163 toward 155; a movement of about 8 yen or 4.91 percent. An intervention that is about 3 percent of one day's turnover has moved the price several times its share; a sign of the dominance of the expectations channel and the momentary shallowness of the market at the moment the government order enters.",
+      "Step 4, verbal and policy impact: After the December 18 rate hike, 0.4 percent of the initial 0.5 percent yen strengthening was reversed; meaning 80 percent of the initial movement was lost. Today, the rate of 161.684 is about 1.684 yen or 1.04 percent above the 160 red line.",
+      "Interpretation: Verbal warning without action is accompanied by a quick price reversal; but proximity to the red line keeps the risk of a jump high, and this risk manifests itself in wider spreads and less depth. This analysis is not a prediction of the timing or direction of intervention."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Japan often does not confirm intervention immediately, and verbal warning is not the same as actual yen buying; interpreting a sudden price movement as 'definitive intervention' before the official figure is released is a mistake.",
+      "At the moment of intervention, the bid-ask spread and price slippage may multiply; stop-loss and market orders are executed at a much further price in these conditions because intervention increases transaction costs.",
+      "The interest rate differential of about 250 to 275 basis points continues to support demand for dollar assets; the impact of intervention may be temporary. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I converted the intervention size to a percentage of the currency's daily turnover.",
+    "I measured the price impact separately in three hourly, daily, and weekly windows.",
+    "I calculated the percentage of the initial movement reversal after each warning or policy decision.",
+    "I read the market's leveraged positioning alongside the vulnerability index.",
+    "I verified the official intervention figure from the Ministry of Finance report."
+   ],
+   "mistakes": [
+    "Equating verbal warning with physical intervention.",
+    "Measuring the size of intervention with an absolute figure instead of relative to market depth.",
+    "Ignoring the increase in transaction costs and slippage on the day of intervention.",
+    "Assuming the persistence of the intervention effect despite the persistent interest rate differential."
+   ],
+   "terms": [
+    [
+     "Oral Intervention",
+     "Statements by a monetary authority about the exchange rate without actual buying or selling, with the goal of changing expectations."
+    ],
+    [
+     "Portfolio Effect",
+     "The impact of intervention through changing the relative supply of currency assets in investors' portfolios."
+    ],
+    [
+     "Market Depth",
+     "The volume of an order that the market absorbs without noticeable price movement."
+    ],
+    [
+     "Liquidity Commonality",
+     "The co-movement of liquidity between different currencies and with stock and bond markets."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی کاریگەریی دەستێوەردانی فیزیکی و زارەکی لەسەر قووڵایی و شلێویی بازاڕ",
+   "dek": "فێربوونی چۆنیەتیی پێوانەکردنی کاریگەریی دەستێوەردانی دراویی: فێربە کە چۆن دەستێوەردانی فیزیکی و هۆشداریی زارەکی لە ڕێگەی چ کەناڵێکەوە نرخ، گۆڕانکاری و شلێویی بازاڕی یەن دەگۆڕن، و بە بەکارهێنانی داتاکانی دەستێوەردانی ژاپۆن لە ساڵی 2026 و نرخی ئەمڕۆی دۆلار/یەن، قەبارەی دەستێوەردانەکە بەراورد بە قووڵایی بازاڕ و مانەوەی کاریگەرییەکەی بە هەنگاو بە هەنگاو حیساب بکە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەتەکە: دۆلار/یەن لە سەرووی هێڵی سووری 160 و هۆشدارییە بەدوایەکداهاتووەکانی تۆکیۆ",
+     "t": [
+      "دۆلار/یەن لە 22ی کانوونی یەکەمی 2026 لەسەر 161.684 داخرا. ئەمە سێیەم جارە لەم ساڵدا ئەم جووت دراوە لە 160 تێپەڕ دەبێت؛ ئەو ئاستەی کە تۆکیۆ بە درێژایی ساڵ بە هێڵی سووری داناوە. ساتسوکی کاتایاما، وەزیری دارایی، هۆشداری داوە کە ژاپۆن ڕەنگە جارێکی تر دەست بە کار بێت و ئەم جارە واشنتۆنیش ئامادەیی خۆی بۆ پشتیوانی ڕاگەیاندووە. هاوکات شاخصی دۆلار لە 21ی کانوونی یەکەم لەسەر 106.16 بە گەشەی ساڵانەی 7.85 لەسەد داخرا؛ واتە گوشار بۆ سەر یەن بەشێکە لە بەهێزیی گشتیی دۆلار.",
+      "بانکی ژاپۆن لە 18ی کانوونی یەکەم ڕێژەی سوودی بە 25 خاڵی بنەڕەتی بۆ 1.5 لەسەد بەرز کردەوە؛ یەن سەرەتا 0.5 لەسەد بەهێز بوو بەڵام زۆربەی گەڕایەوە و تەنها 0.1 لەسەد بەرزتر مایەوە. شاخصی لاوازیی دەستێوەردانی MUFG نزیکەی 70 لە 100ە، لە کاتێکدا پێش دەستێوەردانەکانی نیسان و تەممووزی 2026 نزیکەی 75 و 97 بوو.",
+      "دواین دەستێوەردانی فیزیکیی گەورە لە تەممووزدا ڕوویدا: وەزارەتی دارایی ژاپۆن لە تەممووزەوە تا ئەیلوول بە کۆی گشتی 15399.3 ملیار یەن دۆلاری فرۆشت و یەنی کڕی. پرسیاری ئەم وتارە ئەوەیە کە دەستێوەردانێکی لەم شێوەیە و هۆشدارییە زارەکییەکانی پێش ئەو، چی بەسەر قووڵایی و شلێویی بازاڕدا دەهێنن. بەپێی ڕاپۆرتی ئەلجەزیرە، یەن لە 16ی کانوونی یەکەم گەیشتە خوار 162 بەرامبەر دۆلار، نزیک بەو بنکەیەی کە لە تەممووزدا (خوار 163) بووە هۆی دەستێوەردان."
+     ]
+    },
+    {
+     "h": "چەمک: کەناڵەکانی کاریگەریی دەستێوەردان و پێناسەی قووڵایی و شلێویی",
+     "t": [
+      "دەستێوەردانی فیزیکی (Actual Intervention) کڕین یان فرۆشتنی ڕاستەقینەی دراوە لەلایەن دەسەڵاتی دراوییەوە و دەستێوەردانی زارەکی (Oral Intervention) تەنها پەیوەندییە. ئەدەبیاتی دارایی دوو کەناڵ جیا دەکاتەوە: کاریگەریی سەبەتەی دارایی (Portfolio Effect) کە لە گۆڕانی دابینکردنی ڕێژەیی داراییەکانەوە دێت و کاریگەریی چاوەڕوانییەکان کە لە گۆڕانی باوەڕی وەبەرهێنەران سەبارەت بە نرخی داهاتوو سەرچاوە دەگرێت. Sarno و Taylor کەناڵێکی سێیەمیان پێشنیار کردووە: چارەسەرکردنی شکستی هەماهەنگی لەنێوان بازرگاناندا.",
+      "قووڵایی بازاڕ (Market Depth) ئەو قەبارەیەیە کە بەبێ جووڵەی هەستپێکراوی نرخ هەڵدەمژرێت و شلێویی بەزۆری بە جیاوازیی کڕین و فرۆشتن (Bid-Ask Spread) و کاریگەریی نرخی فەرمانەکان دەپێورێت. دەستێوەردان هەردووکیان دەگۆڕێت: فەرمانی گەورەی دەوڵەتی بەشێک لە قووڵاییەکە بەکاردەهێنێت و ئەگەری بازدانی لەناکاوی نرخ، بازاڕسازەکان ناچار دەکات جیاوازییەکە فراوان بکەن و قەبارەی پێشنیارکراو کەم بکەنەوە."
+     ]
+    },
+    {
+     "h": "توێژینەوە ئەزموونییەکان: کاریگەریی نرخ، گۆڕانکاری و تێچووی شلێویی",
+     "t": [
+      "Dominguez و Frankel مەزەندەیان کرد کە دەستێوەردانی «شاردراوە»ی ئاسایی بە قەبارەی 100 ملیۆن دۆلار کەمتر لە 0.1 لەسەد کاریگەریی لەسەر نرخی دراو هەیە، بەڵام کاریگەریی ڕاپۆرتی هەواڵی دەستێوەردانەکە دەتوانێت تا 4 لەسەد زیاتر بێت؛ واتە کەناڵی چاوەڕوانییەکان زۆر بەهێزترە لە قەبارەی ڕووت. Fatum و Hutchison بۆ ژاپۆن نیشانیان دا کە دەستێوەردانی گەورەتر لە 1 ملیار دۆلار و هەماهەنگ لەگەڵ فیدراڵ ڕیزێڤ زۆرترین ڕێژەی سەرکەوتنی هەیە.",
+      "Fratzscher و هاوکارانی بە بەکارهێنانی داتای ڕۆژانەی 33 وڵات لە 1995 تا 2011 ڕێژەی سەرکەوتنی زیاتر لە 80 لەسەدیان لەژێر هەندێک پێوەردا دۆزییەوە و نیشانیان دا کە گۆڕینی ئاستی نرخ لە سیستەمی مەلەواندا پێویستی بە قەبارەی گەورە، ئاشکرابوون و پشتیوانیی پەیوەندییەکان هەیە. Fratzscher لە توێژینەوەیەکی تردا دەستێوەردانی زارەکی وەک ئامرازێکی سەربەخۆ هەڵسەنگاندووە.",
+      "لە لایەنی شلێوییەوە، Pasquariello نیشانی دا کە دەستێوەردانەکان، جا کاریگەر بن یان نا، دەتوانن شلێویی لاواز بکەن و تێچووی مامەڵەی بەرچاو بەسەر وەبەرهێنەراندا بسەپێنن. Mancini، Ranaldo و Wrampelmeyer هاوڕێژیی بەهێزی شلێویی دراوەکان لەگەڵ یەکتر و لەگەڵ بازاڕەکانی پشک و قەرز بە دیکۆمێنت کرد. Ito و Hashimoto هەروەها پەیوەندیی نەرێنیی نێوان ژمارەی مامەڵەکان و پانیی جیاوازیی کڕین و فرۆشتنیان لە کاتژمێرەکانی کارکردندا دۆزییەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێوانەکردنی کاریگەری لە سێ پەنجەرەی کاتیدا",
+     "t": [
+      "قەبارەی دەستێوەردان بەراورد بە سووڕی ڕۆژانەی بازاڕ دەرببڕە، نەک بە ژمارەی ڕووت؛ داتاکانی BIS سووڕی گشتی و پشکی هەر دراوێک دەدات.",
+      "کاریگەرییەکە لە سێ پەنجەرەدا بپێوە: خولەکەکان تا کاتژمێرەکان (بازدانی نرخ و جیاوازی)، ڕۆژەکان (گەڕانەوە یان مانەوە) و هەفتەکان (کاریگەری لەسەر ڕەوت). بەپێی ڕاپۆرتەکان، دەستێوەردانەکانی پێشوو دۆلار/یەنیان لە چەند کاتژمێرێکدا 4 تا 5 یەن جووڵاندووە.",
+      "بۆ دەستێوەردانی زارەکی، لەسەدی گەڕانەوەی جووڵەی سەرەتایی حیساب بکە؛ گەڕانەوەی خێرا واتە بازاڕ پەیامەکەی بەبێ پشتیوانیی کرداری باوەڕ پێنەکردووە.",
+      "هاوکات پێگەی بازاڕ بخوێنەرەوە: پێگەی فرۆشتنی یەنی سندوقە قەرزەکان پێش دەستێوەردانەکانی نیسان و تەممووز لە سەدەی 87 و 99 بوو و ئێستا لە سەدەی 38دایە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: قەبارەی دەستێوەردان، قووڵایی بازاڕ و مانەوەی کاریگەری",
+     "t": [
+      "هەنگاوی 1، کۆی دەستێوەردان: 7975.6 ملیار یەن لە 30ی تەممووز، 5552.3 ملیار یەن لە 31ی تەممووز و 1871.4 ملیار یەن لە 3ی ئاب؛ کۆی 15399.3 ملیار یەن کە لەگەڵ ژمارەی کۆی ڕاپۆرتی وەزارەتی دارایی یەکسانە.",
+      "هەنگاوی 2، بەراورد لەگەڵ قووڵایی: سووڕی ڕۆژانەی بازاڕی دراو 9.6 تریلیۆن دۆلار و پشکی یەن 16.8 لەسەدە؛ سووڕی ڕۆژانەی پێیەکانی یەن نزیکەی 1.6128 تریلیۆن دۆلارە (ئاستی بەرز، چونکە هەر مامەڵەیەک دوو دراوی هەیە). دەستێوەردانی ڕۆژی یەکەم بە نرخی نزیکەی 163 نزیکەی 48.93 ملیار دۆلارە، واتە 3.03 لەسەدی سووڕی ڕۆژانەی یەن لە ڕۆژێکدا.",
+      "هەنگاوی 3، کاریگەریی فیزیکی: دۆلار/یەن لە سەرووی 163 بەرەو 155 ڕۆیشت؛ جووڵەیەک نزیکەی 8 یەن یان 4.91 لەسەد. دەستێوەردانێک کە نزیکەی 3 لەسەدی سووڕی ڕۆژێکە، چەند هێندەی پشکەکەی نرخەکەی جووڵاندووە؛ نیشانەی زاڵبوونی کەناڵی چاوەڕوانییەکان و کەمقووڵیی لەناکاوی بازاڕ لە کاتی هاتنی فەرمانی دەوڵەتیدا.",
+      "هەنگاوی 4، کاریگەریی زارەکی و سیاسەتی: دوای بەرزکردنەوەی ڕێژەی سوودی 18ی کانوونی یەکەم، لە بەهێزبوونی سەرەتایی 0.5 لەسەدیی یەن 0.4 لەسەد گەڕایەوە؛ واتە 80 لەسەدی جووڵەی سەرەتایی لەدەست چوو. ئەمڕۆ نرخی 161.684 نزیکەی 1.684 یەن یان 1.04 لەسەد بەرزترە لە هێڵی سووری 160.",
+      "لێکدانەوە: هۆشداریی زارەکی بەبێ کردار، لەگەڵ گەڕانەوەی خێرای نرخدا دەبێت؛ بەڵام نزیکی لە هێڵی سوور مەترسیی بازدان بەرز ڕادەگرێت و ئەم مەترسییە خۆی لە جیاوازییە فراوانترەکان و قووڵایی کەمتردا نیشان دەدات. ئەم شیکارییە پێشبینیکردنی کات یان ئاڕاستەی دەستێوەردان نییە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "ژاپۆن زۆرجار دەستێوەردانەکە دەستبەجێ پشتڕاست ناکاتەوە و هۆشداریی زارەکی لەگەڵ کڕینی ڕاستەقینەی یەن یەک نییە؛ تێگەیشتن لە جووڵەی لەناکاوی نرخ وەک «دەستێوەردانی یەکلاکەرەوە» پێش بڵاوکردنەوەی ژمارەی فەرمی هەڵەیە.",
+      "لە کاتی دەستێوەرداندا، جیاوازیی کڕین و فرۆشتن و خلیسکانی نرخ ڕەنگە چەند هێندە ببێت؛ سنووری زیان و فەرمانی بازاڕ لەم دۆخەدا بە نرخێکی زۆر دوورتر جێبەجێ دەبێت، چونکە دەستێوەردان تێچووی مامەڵە بەرز دەکاتەوە.",
+      "جیاوازیی ڕێژەی سوودی نزیکەی 250 تا 275 خاڵی بنەڕەتی هێشتا داواکاریی دارایی دۆلاری پشتیوانی دەکات؛ کاریگەریی دەستێوەردان ڕەنگە کاتی بێت. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "قەبارەی دەستێوەردانم گۆڕی بۆ لەسەدی سووڕی ڕۆژانەی دراوەکە.",
+    "کاریگەریی نرخیم لە سێ پەنجەرەی کاتژمێری، ڕۆژانە و هەفتانەدا بە جیا پێوا.",
+    "لەسەدی گەڕانەوەی جووڵەی سەرەتایی دوای هەر هۆشداری یان بڕیارێکی سیاسەتی حیساب کرد.",
+    "پێگەی قەرزەی بازاڕم لە تەنیشت شاخصی لاوازییەوە خوێندەوە.",
+    "ژمارەی فەرمیی دەستێوەردانم لە ڕاپۆرتی وەزارەتی دارایی پشتڕاست کردەوە."
+   ],
+   "mistakes": [
+    "یەکزانینی هۆشداریی زارەکی لەگەڵ دەستێوەردانی فیزیکی.",
+    "پێوانەکردنی قەبارەی دەستێوەردان بە ژمارەی ڕووت لە جیاتی بەراورد بە قووڵایی بازاڕ.",
+    "پشتگوێخستنی بەرزبوونەوەی تێچووی مامەڵە و خلیسکان لە ڕۆژی دەستێوەرداندا.",
+    "گریمانەی مانەوەی کاریگەریی دەستێوەردان لەگەڵ بوونی جیاوازیی بەردەوامی ڕێژەی سوود."
+   ],
+   "terms": [
+    [
+     "Oral Intervention",
+     "لێدوانەکانی دەسەڵاتی دراویی سەبارەت بە نرخی دراو بەبێ کڕین یان فرۆشتنی ڕاستەقینە، بە ئامانجی گۆڕینی چاوەڕوانییەکان."
+    ],
+    [
+     "Portfolio Effect",
+     "کاریگەریی دەستێوەردان لە ڕێگەی گۆڕینی دابینکردنی ڕێژەیی داراییە دراوییەکان لە سەبەتەی وەبەرهێنەراندا."
+    ],
+    [
+     "Market Depth",
+     "قەبارەی فەرمانێک کە بازاڕ بەبێ جووڵەی هەستپێکراوی نرخ هەڵیدەمژێت."
+    ],
+    [
+     "Liquidity Commonality",
+     "هاوڕێژیی شلێویی لەنێوان دراوە جیاوازەکان و لەگەڵ بازاڕەکانی پشک و قەرز."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1687,5 +1861,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:03+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:08+00:00"
+  }
  }
 }

@@ -390,6 +390,180 @@
      "مازاد بازده بر هدف تقسیم بر انحراف نزولی؛ نسخهٔ نزولی نسبت شارپ."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring true portfolio risk with Downside Deviation and Downside Beta",
+   "dek": "Learn how to measure portfolio risk solely from the loss side using Downside Deviation and Downside Beta, and why classic standard deviation provides an incomplete picture of true risk in the asymmetric market of recent weeks.",
+   "sections": [
+    {
+     "h": "Context: The weekly stock market rebound following two weeks of decline",
+     "t": [
+      "The S&P 500 index closed at 7349.16 on December 21, 2026, gaining 5.22% over the week; the Nasdaq 100 rose 7.5% in the same period, and the VIX volatility index reached 17, with a −52.63% change over one month.",
+      "However, the market had shown its other side shortly before: the Dow Jones fell 1767 points during the week the Federal Reserve adopted a hawkish stance, marking the second-worst week of 2026. The Nasdaq 100 also closed at 25951.63 on December 14, down 1.37%, sitting only about 6 points above its long-term moving average.",
+      "In such a market, classic standard deviation measures upside jumps and declines with equal weight, whereas investors are harmed by losses, not gains. The question of this article is how to quantitatively measure true portfolio risk solely from the downside."
+     ]
+    },
+    {
+     "h": "Concept: Semi-variance, Downside Deviation, and Conditional Beta",
+     "t": [
+      "Downside Deviation is the square root of the mean of the squared returns that fall below a Target Return, while returns above the target are counted as zero. The Sortino Ratio divides the excess return over the target by this metric, and its intuitive interpretation is the annualized standard deviation of returns below the target.",
+      "Downside Beta is the covariance of asset returns with the market divided by the variance of the market, with the distinction that it only considers periods where market returns were below a threshold. Estrada considers variance a \"questionable and restrictive\" measure of risk and introduces semi-variance of returns as a more plausible metric.",
+      "Formulas in simple terms: DD = √(Σ min(Rt − T, 0)² ÷ N) and β⁻ = Cov(Ri, Rm | Rm < T) ÷ Var(Rm | Rm < T); where T is the target rate, N is the total number of periods, Ri is the portfolio return, and Rm is the market return."
+     ]
+    },
+    {
+     "h": "Research Evidence: The downside risk premium in the cross-section of stock returns",
+     "t": [
+      "Ang, Chen, and Xing (2006) in the Review of Financial Studies showed that the cross-section of stock returns reflects a downside risk premium of approximately 6% per year, and stocks that have higher co-movement with the market during declines have higher average returns. According to them, this premium is not explained by regular beta, nor by joint skewness, liquidity risk, size, value, or momentum.",
+      "The same authors in an earlier working paper (2001) defined downside risk by the higher correlation of a stock with the market during downturns and examined its link to the momentum effect.",
+      "Estrada (2007) also concluded in his empirical test that the evidence \"clearly\" supports downside beta and its pricing model over classic beta and CAPM.",
+      "Conversely, a study in the Journal of Banking & Finance, by examining the returns of 2763 hedge funds and comparing the Sharpe ratio with 12 other performance metrics, obtained nearly identical rankings. Thus, the superiority of downside metrics is not automatic and is more apparent in portfolios with asymmetric return distributions."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four steps to measure risk from the loss side",
+     "t": [
+      "Step 1, Setting the target rate: Zero, the risk-free rate, or the required return for a specific financial goal. Every choice changes the Downside Deviation figure, so report it explicitly.",
+      "Step 2, Calculating Downside Deviation: Square only the returns below the target, but divide the sum by the total number of periods so that the frequency of losses is also reflected in the metric.",
+      "Step 3, Separating Beta: Estimate Downside and Upside Beta separately. If Downside Beta is clearly larger than Upside Beta, the portfolio suffers more than its share during declines; the same characteristic for which research has found a risk premium.",
+      "Step 4, Comparing rankings: Report the Sortino Ratio alongside the Sharpe Ratio; the difference in portfolio rankings between these two metrics is a sign of return distribution asymmetry."
+     ]
+    },
+    {
+     "h": "Example using today's data: The bullish S&P 500 week and a hypothetical portfolio",
+     "t": [
+      "Step one, The effect of a bullish week: The 5.22% growth of the S&P 500 in the recent week has a value of 27.25 (the square of 5.22) in classic variance, but in downside semi-variance with a target of zero, its contribution is zero. This means the recent jump increases risk measured by standard deviation without increasing loss risk.",
+      "Step two, Hypothetical data: Consider a six-month portfolio. In the three negative market months, market returns were -2%, -4%, and -6%, and portfolio returns were -1%, -7%, and -10%; in the three positive months, the market returned 1%, 3%, and 5%, and the portfolio returned 5%, 7%, and 9% (all hypothetical).",
+      "Step three, Downside Beta: The average of the market's negative months is -4, and the portfolio's average in those same months is -6. The sum of the product of deviations is 18, and the sum of the market's squared deviations is 8; thus, Downside Beta equals 2.25. Using the same method for the three positive months, Upside Beta is exactly 1.",
+      "Step four, Downside Deviation and Sortino with a zero target: The mean of squared losses over the total six months is 25, and its square root, the monthly Downside Deviation, is 5%. The average monthly return is 0.5%, so the monthly Sortino Ratio is 0.1. The upside semi-variance (25.83) is nearly the same as the downside semi-variance; meaning this portfolio's standard deviation appears nearly symmetric, while its sensitivity to market declines is 2.25 times and to market growth is 1 time.",
+      "Step five, Stress test: After the April 2025 death cross, the Nasdaq 100 floor was only 5.3% lower. If the market experiences a decline of the same magnitude, the estimated loss for this portfolio using Downside Beta is 11.9%, creating a loss of about $11,900 on a hypothetical $100,000 account; the estimate using Upside Beta was only 5.3%."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Estimating Downside Beta with a small number of negative months is very unstable; in the example above, we only had 3 observations, and changing one number is enough to shift the result. In practice, use at least a few years of data or daily returns and also look at the confidence interval of the estimate.",
+      "The target rate and data frequency (daily or monthly) change the Downside Deviation number; comparing two portfolios is only meaningful with the same target and frequency.",
+      "The sharp drop in the VIX index over the past month does not mean future downside risk has decreased; historical metrics are backward-looking, and the volatility regime can change suddenly.",
+      "“You don't discover your risk tolerance on a questionnaire; you discover it in your first real drawdown, when the number on the screen is no longer hypothetical.” — Omid Dabbaghchi Mokri",
+      "Downside Deviation is not a substitute for Maximum Drawdown and stress testing, but a complement to them; rare tail losses are diluted in the mean of squares. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have specified and recorded the target rate and data frequency before calculation.",
+    "I have divided the Downside Deviation by the total number of periods, not just the loss-making periods.",
+    "I have estimated and compared Downside and Upside Beta separately.",
+    "I have reported the Sortino Ratio alongside the Sharpe Ratio and examined the difference in rankings.",
+    "I have tested the portfolio loss estimate with a real market decline scenario."
+   ],
+   "mistakes": [
+    "Dividing squared losses only by the number of loss-making periods, which hides the frequency of losses.",
+    "Estimating Downside Beta from a few limited observations and relying on it completely.",
+    "Comparing the Sortino of two portfolios with different target rates or frequencies.",
+    "Equating recent low volatility with low future downside risk."
+   ],
+   "terms": [
+    [
+     "Downside Deviation",
+     "The square root of the mean of squared returns below the target rate; a volatility metric solely from the loss side."
+    ],
+    [
+     "Downside Beta",
+     "The sensitivity of asset returns to the market, only during periods when the market was below a threshold."
+    ],
+    [
+     "Sortino Ratio",
+     "Excess return over the target divided by Downside Deviation; the downside version of the Sharpe Ratio."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانی مەترسیی ڕاستەقینەی پۆرتفۆلیۆ بە بەکارهێنانی نوسانی دابەزین (Downside Deviation) و بێتای دابەزین",
+   "dek": "فێربن چۆن بە بەکارهێنانی نوسانی دابەزین و بێتای دابەزین، مەترسیی پۆرتفۆلیۆ تەنیا لە لایەنی زیانەوە بپێون و بۆچی لادانی پێوانەیی کلاسیک لە بازاڕی نائەنجامی هەفتەکانی ڕابردوودا وێنەیەکی ناتەواو لە مەترسیی ڕاستەقینە دەدات.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بازدانی هەفتانەی بازاڕی پشکەکان دوای دوو هەفتە دابەزین",
+     "t": [
+      "پێوەرەی S&P 500 لە ڕۆژی 21ی دیسەمبەری 2026 لە 7349.16 یەکە داخرا و لە ماوەی یەک هەفتەدا 5.22٪ گەشەی کرد؛ ناسداک 100 لە هەمان ماوەدا 7.5٪ بەرز بووەوە و پێوەری نوسانی VIX بە گۆڕانی −52.63٪ لە ماوەی یەک مانگدا گەیشتە 17 یەکە.",
+      "بەڵام هەمان بازاڕ کەمێک پێشتر ڕوویەکی تری خۆی نیشان دابوو: داوجۆنز لەو هەفتەیەی فیدراڵ ڕیزێڤ هەڵوێستێکی توندگیرانەی گرتەبەر، 1767 یەکە دابەزی و ئەو هەفتەیە بووە دووەم خراپترین هەفتەی ساڵی 2026. ناسداک 100یش لە 14ی دیسەمبەر بە دابەزینی 1.37٪ لە 25951.63 یەکە داخرا و تەنیا نزیکەی 6 یەکە لە سەرووی تێکڕای جووڵاوی درێژخایەنی خۆیەوە مایەوە.",
+      "لە بازاڕێکی وادا، لادانی پێوانەیی کلاسیک، بازدانی بەرزبوونەوە و دابەزین بە یەک کێش دەپێوێت؛ لە کاتێکدا وەبەرهێنەر لە زیان زیانی پێ دەگات، نەک لە قازانج. پرسیاری ئەم وتارە ئەوەیە کە چۆن مەترسیی ڕاستەقینەی پۆرتفۆلیۆ تەنیا لە لایەنی دابەزینەوە و بە شێوەیەکی چەندێتی بپێوین."
+     ]
+    },
+    {
+     "h": "چەمک: نیوە-وەریانسی، لادانی دابەزین و بێتای مەرجدار",
+     "t": [
+      "نوسان یان لادانی دابەزین (Downside Deviation) ڕەگی دووەمی تێکڕای چوارگۆشەی ئەو گەڕانەوانەیە کە لە نرخێکی ئامانج (Target Return) کەمترن و گەڕانەوەکانی سەرووی ئامانج لەوێدا سفر ئەژمار دەکرێن. ڕێژەی سۆرتینۆ (Sortino Ratio) زیادەی گەڕانەوە لەسەر ئامانج دابەش دەکات بەسەر هەمان پێوەردا و تێگەیشتنی سۆزدارییەکەی، لادانی پێوانەیی ساڵانەی گەڕانەوەکانی ژێر ئامانجە.",
+      "بێتای دابەزین (Downside Beta) هەمان کۆڤاریانسی گەڕانەوەی سەرمایە لەگەڵ بازاڕ دابەش بەسەر واریانسی بازاڕە، بەو جیاوازییەی کە تەنیا ئەو ماوانە لەبەرچاو دەگرێت کە گەڕانەوەی بازاڕ لە خوار ئاستی دیاریکراو بووە. ئیسترادا واریانس بە «پێوەرێکی جێگەی گومان و سنووردارکەر» بۆ مەترسی دەزانێت و نیوە-وەریانسی گەڕانەوە وەک پێوەرێکی باوەڕپێکراوتر دەناسێنێت.",
+      "هاوکێشەکان بە زمانی سادە: DD = √(Σ min(Rt − T, 0)² ÷ N) و β⁻ = Cov(Ri, Rm | Rm < T) ÷ Var(Rm | Rm < T)؛ کە تێیدا T نرخی ئامانج، N ژمارەی گشتیی ماوەکان، Ri گەڕانەوەی پۆرتفۆلیۆ و Rm گەڕانەوەی بازاڕە."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: قازانجی مەترسیی دابەزین لە بڕگەی گەڕانەوەی پشکەکان",
+     "t": [
+      "ئەنگ، چێن و شینگ (2006) لە Review of Financial Studies نیشانیان دا کە بڕگەی گەڕانەوەی پشکەکان قازانجی مەترسیی دابەزینی نزیکەی 6٪ لە ساڵێکدا ڕەنگ دەداتەوە و ئەو پشکانەی لە کاتی دابەزینی بازاڕدا هاو-جووڵەیی توندتریان لەگەڵیدا هەیە، تێکڕای گەڕانەوەی بەرزتریان هەیە. بە وتەی ئەوان ئەم پاداشتە نە بە بێتای ئاسایی ڕوون دەکرێتەوە و نە بە چەماوەیی هاوبەش، مەترسیی شلێتی، قەبارە، بەها یان مۆمێنتەم.",
+      "هەمان نووسەران لە وەشانی کاری پێشوودا (2001) مەترسیی دابەزینیان بە پەیوەندیی بەرزتری پشک لەگەڵ بازاڕ لە ماوەکانی دابەزیندا پێناسە کرد و پەیوەندییەکەیان لەگەڵ کاریگەریی مۆمێنتەم لێکۆڵینەوە لێ کرد.",
+      "ئیسترادا (2007)یش لە تاقیکردنەوە ئەزموونییەکەیدا گەیشتە ئەو ئەنجامەی کە بەڵگەکان «بە ڕوونی» پشتگیری لە بێتای دابەزین و مۆدێلی نرخاندنی بنەما لەسەر ئەو دەکەن بەرامبەر بە بێتای کلاسیک و CAPM.",
+      "لە بەرامبەردا، توێژینەوەیەک لە Journal of Banking & Finance بە لێکۆڵینەوەی گەڕانەوەی 2763 سندوقی پاراستنی مەترسی و بەراوردکردنی ڕێژەی شارپ لەگەڵ 12 پێوەری تری ئەنجامدان، پلەبەندییەکی نزیکەی یەکسانی بەدەست هێنا. کەواتە باڵادەستیی پێوەرەکانی دابەزین خۆکار نییە و زیاتر لەو پۆرتفۆلیۆیانەدا دەردەکەوێت کە دابەشبوونی ناتەواوی گەڕانەوەیان هەیە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار هەنگاو بۆ پێوانی مەترسی لە لایەنی زیانەوە",
+     "t": [
+      "هەنگاوی 1، دیاریکردنی نرخی ئامانج: سفر، نرخی بێ مەترسی یان گەڕانەوەی پێویست بۆ ئامانجێکی دارایی دیاریکراو. هەر هەڵبژاردنێک ژمارەی لادانی دابەزین دەگۆڕێت، بۆیە بە ڕوونی ڕاپۆرتی بکەن.",
+      "هەنگاوی 2، ژماردنی لادانی دابەزین: تەنیا گەڕانەوەکانی ژێر ئامانج چوارگۆشە بکەن، بەڵام کۆی گشتییەکەی دابەش بەسەر ژمارەی گشتیی ماوەکان بکەن تا فرێکوێنسیی زیانیش لە پێوەرەکەدا ببینرێت.",
+      "هەنگاوی 3، جیاکردنەوەی بتا: بێتای دابەزین و بەرزبوونەوە بە جیا مەزەندە بکەن. ئەگەر بێتای دابەزین بە ئاشکرا گەورەتر لە بێتای بەرزبوونەوە بێت، پۆرتفۆلیۆ لە دابەزینەکاندا زیاتر لە پشکی خۆی زیانی پێ دەگات؛ هەمان تایبەتمەندییەک کە توێژینەوەکان قازانجی مەترسییان بۆ دۆزیوەتەوە.",
+      "هەنگاوی 4، بەراوردکردنی پلەکان: ڕێژەی سۆرتینۆ لە تەنیشت ڕێژەی شارپ ڕاپۆرت بکەن؛ جیاوازیی پلەی پۆرتفۆلیۆکان لەم دوو پێوەرەدا، نیشانەی نەبوونی تەواویی دابەشبوونی گەڕانەوەیە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: هەفتەی بەرزبوونەوەی S&P 500 و پۆرتفۆلیۆیەکی گریمانەیی",
+     "t": [
+      "هەنگاوی یەکەم، کاریگەریی هەفتەیەکی بەرزبوونەوە: گەشەی 5.22٪ی S&P 500 لە هەفتەی ڕابردوودا لە واریانسی کلاسیکدا پشکێکی یەکسان بە 27.25 (چوارگۆشەی 5.22) هەیە، بەڵام لە نیوە-وەریانسی دابەزیندا بە ئامانجی سفر پشکەکەی سفرە. واتە بازدانی ئەم دواییە مەترسیی پێوراو بە لادانی پێوانەیی بەرز دەکاتەوە، بێ ئەوەی مەترسیی زیان زیاد بکات.",
+      "هەنگاوی دووەم، داتاکانی گریمانەیی: پۆرتفۆلیۆیەکی شەش مانگی لەبەرچاو بگرن. لە سێ مانگی نەرێنیی بازاڕدا، گەڕانەوەی بازاڕ نەرێنی 2، نەرێنی 4 و نەرێنی 6٪ و گەڕانەوەی پۆرتفۆلیۆ نەرێنی 1، نەرێنی 7 و نەرێنی 10٪ بووە؛ لە سێ مانگی ئەرێنیدا، بازاڕ 1، 3 و 5٪ و پۆرتفۆلیۆ 5، 7 و 9٪ گەڕانەوەیان هەبووە (هەمووی گریمانەیین).",
+      "هەنگاوی سێیەم، بێتای دابەزین: تێکڕای مانگە نەرێنییەکانی بازاڕ نەرێنی 4 و تێکڕای پۆرتفۆلیۆ لە هەمان مانگەکاندا نەرێنی 6ە. کۆی ئەنجامی لێکدانی لادانەکان 18 و کۆی چوارگۆشەی لادانەکانی بازاڕ 8ە؛ کەواتە بێتای دابەزین یەکسان بە 2.25 دەبێت. بە هەمان ڕێگە بۆ سێ مانگی ئەرێنی، بێتای بەرزبوونەوە بە وردی 1 بەدەست دێت.",
+      "هەنگاوی چوارەم، لادانی دابەزین و سۆرتینۆ بە ئامانجی سفر: تێکڕای چوارگۆشەی زیانەکان لەسەر کۆی شەش مانگ 25ە و ڕەگی دووەمی، واتە لادانی دابەزینی مانگانە، 5٪ دەبێت. تێکڕای گەڕانەوەی مانگانە 0.5٪ە، کەواتە ڕێژەی سۆرتینۆی مانگانە 0.1ە. نیوە-وەریانسی بەرزبوونەوە (25.83) نزیکەی هاوتای نیوە-وەریانسی دابەزینە؛ واتە لادانی پێوانەیی ئەم پۆرتفۆلیۆیە بە نزیکەیی تەواو نیشان دەدات، لە کاتێکدا هەستیارییەکەی بۆ دابەزینی بازاڕ 2.25 هێندە و بۆ گەشەی بازاڕ 1 هێندەیە.",
+      "هەنگاوی پێنجەم، تاقیکردنەوەی پەستان: دوای تێپەڕینی مەرگی ئەپریلی 2025، بنکەی ناسداک 100 تەنیا 5.3٪ نزمتر بوو. ئەگەر بازاڕ دابەزینێکی بەو ئەندازەیە ئەزموون بکات، مەزەندەی دابەزینی ئەم پۆرتفۆلیۆیە بە بێتای دابەزین 11.9٪ە و لەسەر حیسابی گریمانەیی 100000 دۆلاری نزیکەی 11900 دۆلار زیان دروست دەکات؛ مەزەندە بە بێتای بەرزبوونەوە تەنیا 5.3٪ بوو."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بین",
+     "t": [
+      "مەزەندەی بێتای دابەزین بە ژمارەیەکی کەم لە مانگە نەرێنییەکان زۆر ناجێگیرە؛ لە نموونەکەی سەرەوەدا تەنیا 3 بینینمان هەبوو و گۆڕانی یەک ژمارە بەسە بۆ ئەوەی ئەنجامەکە بگۆڕێت. لە کرداردا لە لانیکەم چەند ساڵ داتا یان گەڕانەوەی ڕۆژانە کەڵک وەربگرن و مەودای دڵنیایی مەزەندەکەش ببینن.",
+      "نرخی ئامانج و فرێکوێنسیی داتا (ڕۆژانە یان مانگانە) ژمارەی لادانی دابەزین دەگۆڕن؛ بەراوردکردنی دوو پۆرتفۆلیۆ تەنیا بە ئامانج و فرێکوێنسیی یەکسان واتای هەیە.",
+      "دابەزینی توندی پێوەری VIX لە مانگی ڕابردوودا بە واتای کەمبوونەوەی مەترسیی دابەزینی داهاتوو نییە؛ پێوەرە مێژووییەکان ڕابردوو-بینن و ڕژێمی نوسان دەکرێت لەناکاو بگۆڕێت.",
+      "«بەرگەگرتنی ڕیسکی خۆت لە پرسیارنامەدا ناناسیت؛ لە یەکەم دابەزینی ڕاستەقینەدا دەیناسیت، کاتێک ژمارەی سەر شاشە ئیتر گریمانەیی نییە.» — ئومێد دەباغچی مکری",
+      "لادانی دابەزین جێگرەوەی زۆرترین دابەزینی سەرمایە و تاقیکردنەوەی سیناریۆی قەیران نییە، بەڵکو تەواوکەریانە؛ زیانە زنجیرەیییە دەگمەنەکان لە تێکڕای چوارگۆشەکاندا تەنک دەبنەوە. ئەم بابەتە پەروەردەیییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "نرخی ئامانج و فرێکوێنسیی داتام پێش ژماردن دیاری و تۆمار کردووە.",
+    "لادانی دابەزینم دابەش بەسەر ژمارەی گشتیی ماوەکان کردووە، نەک تەنیا ماوە زیانبەخشەکان.",
+    "بێتای دابەزین و بەرزبوونەوەم بە جیا مەزەندە و بەراورد کردووە.",
+    "ڕێژەی سۆرتینۆم لە تەنیشت شارپ ڕاپۆرت کردووە و جیاوازیی پلەکانم لێکۆڵینەوە لێ کردووە.",
+    "مەزەندەی دابەزینی پۆرتفۆلیۆم بە سیناریۆیەکی دابەزینی ڕاستەقینەی بازاڕ تاقی کردووەتەوە."
+   ],
+   "mistakes": [
+    "دابەشکردنی چوارگۆشەی زیانەکان تەنیا بەسەر ژمارەی ماوە زیانبەخشەکان، کە فرێکوێنسیی زیان دەشارێتەوە.",
+    "مەزەندەی بێتای دابەزین لە چەند بینینێکی سنووردار و متمانەی تەواو پێی.",
+    "بەراوردکردنی سۆرتینۆی دوو پۆرتفۆلیۆ بە نرخی ئامانج یان فرێکوێنسیی جیاواز.",
+    "بە یەک زانینی نوسانی نزمی ئەم دواییە لەگەڵ مەترسیی دابەزینی کەم لە داهاتوودا."
+   ],
+   "terms": [
+    [
+     "Downside Deviation",
+     "ڕەگی دووەمی تێکڕای چوارگۆشەی گەڕانەوەکانی ژێر نرخی ئامانج؛ پێوەری نوسان تەنیا لە لایەنی زیانەوە."
+    ],
+    [
+     "Downside Beta",
+     "هەستیاریی گەڕانەوەی سەرمایە بۆ بازاڕ، تەنیا لەو ماوانەی کە بازاڕ لە خوار ئاستی دیاریکراو بووە."
+    ],
+    [
+     "Sortino Ratio",
+     "زیادەی گەڕانەوە لەسەر ئامانج دابەش بەسەر لادانی دابەزین؛ وەشانی دابەزینی ڕێژەی شارپ."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2091,5 +2265,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:12+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:19+00:00"
+  }
  }
 }

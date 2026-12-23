@@ -409,6 +409,178 @@
      "کوچک‌ترین واحد رایج تغییر نرخ؛ در بیشتر جفت‌ها چهارمین رقم اعشار و در جفت‌های ین دومین رقم اعشار."
     ]
    ]
+  },
+  "en": {
+   "title": "Bid-Ask Spread in Forex: Comparing the Interbank Market, ECN, and Retail Brokers",
+   "dek": "Learn how the bid-ask spread is formed at each layer of the currency market, why \"raw spread plus commission\" accounts are not directly comparable to standard accounts, and how to calculate the true cost of each trade in USD and basis points.",
+   "sections": [
+    {
+     "h": "Context: Thin Year-End Liquidity",
+     "t": [
+      "EUR/USD closed at 1.069 on December 22, 2026, with a one-year change of −9.14%; USD/JPY stood at 161.684 and GBP/USD at 1.2786. These figures are recorded in a season where, according to the CME Group, currency market liquidity in December, especially after December 15, drops sharply and can create multi-pip moves without a major macro catalyst.",
+      "This week's reports on low-volume holiday markets remind us of the familiar consequence: as buyers and sellers decrease, the bid-ask gap widens, market orders are filled further from the observed price, and a fixed position size carries more risk. Thus, the question \"what is my spread\" during these weeks is a question about the true cost."
+     ]
+    },
+    {
+     "h": "Concept: Three Layers, Three Pricing Models",
+     "t": [
+      "The over-the-counter currency market, with an average daily turnover of 9.6 trillion USD in April 2025, is the world's largest financial market, yet it does not have a single price. At the first layer is the interbank market, where large banks quote prices to one another, and the spread is the result of competition among dealers.",
+      "At the second layer is the agency broker or Electronic Communication Network (ECN/STP), which acts as an intermediary to route the client's order to the interbank market or liquidity providers, with its revenue primarily being commissions. At the third layer is the market maker or \"B-book\" broker, which takes the other side of the client's trade, and its revenue comes from the added spread and the net result of client trades; some of these brokers do not disclose their model and only hedge unwanted flows.",
+      "A raw spread near zero does not mean a free trade; in commission-based accounts, the cost is hidden in the commission per lot rather than the spread."
+     ]
+    },
+    {
+     "h": "Research Evidence: Competition, Volatility, and Time of Day",
+     "t": [
+      "Huang and Masulis (1999) showed that the spread in the spot currency market decreases with increased competition—that is, the number of active dealers—even after controlling for the effect of volatility; their estimate is that the entry of one additional competing dealer reduces the average quoted spread by 1.7%.",
+      "Bollerslev and Melvin (1994), using continuous DEM/USD data, showed that the size of the spread is positively related to exchange rate uncertainty; meaning that in volatile periods, dealers widen the bid-ask gap to compensate for information risk.",
+      "In contrast, a study of the EBS electronic brokerage system confirmed the U-shaped pattern of intraday activity and volatility, finding a negative correlation between the number of trades and spread width, as well as between volatility and spread, during business hours. The synthesis of these two results is: volatility arising from the entry of more traders is associated with a lower spread, but information uncertainty widens the spread."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Total Round-Trip Cost",
+     "t": [
+      "Measure the total cost in a single unit: spread in pips multiplied by the value of each pip, plus commission, and if necessary, doubled for opening and closing.",
+      "Replace the minimum spread with the average spread; \"from zero\" figures are usually the minimum of a past period.",
+      "Include the trading time in the cost: during low-activity hours and holidays, both the spread and slippage become larger.",
+      "Ask about the broker's execution model (agency or market maker), as conflicts of interest are inherent in the B-book model."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: One Lot of EUR/USD at 1.069",
+     "t": [
+      "Step 1, value of each pip: For a hypothetical 100,000-unit trade and a pip size of 0.0001, each pip is worth 10 USD; the notional value of the position at the 1.069 rate is 106,900 USD.",
+      "Step 2, standard account: An average spread of 1.1 pips means an 11 USD cost per round trip, equivalent to 1.03 basis points of the notional value.",
+      "Step 3, raw spread account: An average of 0.1 pips means 1 USD, plus a 3.50 USD commission per lot; if the commission is charged once, the total cost is 4.50 USD, and if charged on both opening and closing, it is 8.00 USD. Even in the latter case, the cost is 3.00 USD less than the standard account.",
+      "Step 4, USD/JPY: With a pip size of 0.01, each pip for 100,000 units is 1,000 JPY, and at the 161.684 rate, it is approximately 6.18 USD; an average standard spread of 1.3 pips means 8.03 USD.",
+      "Step 5, compounding effect: With 200 hypothetical trades per year on a hypothetical 10,000 USD account, the standard account cost is 2,200 USD or 22% of capital, and the two-way commission case is 1,600 USD or 16%; the spread determines the profitability threshold before any analysis."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Brokers' quoted averages refer to a past period, and the actual spread during major news, market openings, and holidays can multiply; price slippage is also not reflected in any of these figures.",
+      "Comparing accounts based solely on spread, without commission and without knowing the broker's execution model, provides an incomplete picture; in the market maker model, your counterparty is the broker itself. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Note the average spread of each currency pair from the broker's official page and its time period.",
+    "Specify the commission in USD per lot and how it is charged (one-way or two-way).",
+    "Convert the round-trip cost to basis points and compare it with the profit target of each trade.",
+    "Estimate the annual cost based on your actual number of trades.",
+    "Ask about the broker's execution model and potential conflicts of interest before opening an account."
+   ],
+   "mistakes": [
+    "Comparing a broker's minimum spread with another broker's average spread.",
+    "Ignoring commission in raw spread accounts.",
+    "High-frequency trading during low-activity hours and holidays assuming a normal spread.",
+    "Assuming the interbank market and a retail account have the same price."
+   ],
+   "terms": [
+    [
+     "Bid-Ask Spread",
+     "The quoted bid-ask price gap that represents the immediate cost of liquidity."
+    ],
+    [
+     "ECN / Agency model",
+     "A model in which the broker is an intermediary and routes the client's order to liquidity providers."
+    ],
+    [
+     "B-book",
+     "A market-making model in which the broker takes the other side of the client's trade."
+    ],
+    [
+     "Pip",
+     "The smallest common unit of rate change; in most pairs, the fourth decimal place, and in JPY pairs, the second decimal place."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "جیاوازیی نرخی کڕین و فرۆشتن لە فارێکس: بەراوردکردنی بازاڕی نێوان بانکییەکان، ECN و برۆکەرەکانی تاکەکەسی",
+   "dek": "فێربن کە چۆن جیاوازیی نرخی کڕین و فرۆشتن (سپێرد) لە هەر چینێکی بازاڕی دراودا دروست دەبێت، بۆچی هەژمارەکانی «سپێردی خاو لەگەڵ کۆمیسیۆن» لەگەڵ هەژمارە ستانداردەکان ڕاستەوخۆ بەراورد ناکرێن و چۆن تێچووی ڕاستەقینەی هەر مامەڵەیەک بە دۆلار و یەکەی بنەڕەتی هەژمار بکەن.",
+   "sections": [
+    {
+     "h": "زەمینەی بابەت: کەمبوونەوەی نەختینەیی لە کۆتایی ساڵدا",
+     "t": [
+      "یۆرۆ/دۆلار لە ٢٢ی کانوونی یەکەمی ٢٠٢٦ لە ١.٠٦٩ داخرا و گۆڕانکاریی ساڵانەکەی ٩.١٤٪-ە؛ دۆلار/ین لە ١٦١.٦٨٤ و پاوەند/دۆلار لە ١.٢٧٨٦ وەستان. ئەم ژمارانە لە وەرزێکدا تۆمار دەکرێن کە بە وتەی بۆرسەی شیکاگۆ، نەختینەیی بازاڕی دراو لە کانوونی یەکەمدا، بەتایبەت دوای ١٥ی کانوونی یەکەم، بە توندی کەمدەبێتەوە و دەتوانێت بەبێ بوونی هۆکارێکی گرنگی ماکرۆ، جوڵەی چەندین دەیەی پیپ دروست بکات.",
+      "ڕاپۆرتەکانی ئەم هەفتەیە دەربارەی بازاڕە بێجوڵەکانی پشووەکان، هەمان دەرەنجامی ناسراو بیردەخەنەوە: بە کەمبوونەوەی کڕیار و فرۆشیاران، مەودای نرخی کڕین و فرۆشتن فراوان دەبێت، فەرمانەکانی بازاڕ لە نرخێکی دوورتر لە نرخی بینراو جێبەجێ دەبن و قەبارەی جێگیری پۆزیسیۆن مەترسیی زیاتر هەڵدەگرێت. کەواتە پرسیاری «سپێردی من چەندە» لەم هەفتانەدا پرسیارێکە دەربارەی تێچووی ڕاستەقینە."
+     ]
+    },
+    {
+     "h": "چەمک: سێ چین، سێ مۆدێلی نرخاندن",
+     "t": [
+      "بازاڕی دراوی دەرەوەی بۆرسە (OTC) بە تێکڕای سووڕی ڕۆژانەی ٩.٦ تریلیۆن دۆلار لە نیسانی ٢٠٢٥ گەورەترین بازاڕی دارایی جیهانە، بەڵام نرخێکی یەکگرتووی نییە. لە چینی یەکەمدا، بازاڕی نێوان بانکییەکان هەیە کە بانکە گەورەکان تێیدا نرخ بۆ یەکتر دادەنێن و سپێردی بەرهەم هاتوو، ئەنجامی کێبڕکێی نێوان دڵاڵەکانە.",
+      "لە چینی دووەمدا، برۆکەری بریکار یان تۆڕی پەیوەندییە ئەلیکترۆنییەکان (ECN/STP) هەیە کە وەک نێوەندگیر فەرمانی کڕیار دەگەیەنێتە بازاڕی نێوان بانکییەکان یان دابینکەرانی نەختینەیی و داهاتەکەی زیاتر کۆمیسیۆنە. لە چینی سێیەمدا، برۆکەری بازاڕساز یان «بی-بووک» (B-book) هەیە کە لایەنی بەرامبەری مامەڵەی کڕیار دەگرێت و داهاتەکەی لە سپێردی زیادکراو و ئەنجامی خاوێنی مامەڵەی کڕیارانە؛ هەندێک لەم برۆکەرانە مۆدێلی کارکردنی خۆیان ئاشکرا ناکەن و تەنها ئەو ڕەوتانە دادەپۆشن کە نایانەوێت.",
+      "سپێردی خاوی نزیک لە سفر بە مانای مامەڵەی بێبەرامبەر نییە؛ لە هەژمارە کۆمیسیۆنییەکاندا، تێچووەکە لەبری سپێرد، لە کۆمیسیۆنی هەر لاتێکدا شاردراوەتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: کێبڕکێ، گۆڕانکاری و کاتی ڕۆژ",
+     "t": [
+      "هوانگ و ماسۆلیس (١٩٩٩) نیشانیاندا کە سپێرد لە بازاڕی نەختینەیی دراودا بە زیادبوونی کێبڕکێ، واتە ژمارەی دڵاڵە چالاکەکان، کەمدەبێتەوە، تەنانەت دوای کۆنتڕۆڵکردنی کاریگەریی گۆڕانکارییەکان؛ مەزەندەی ئەوان ئەوەیە کە هاتنی دڵاڵێکی کێبڕکێکاری دیکە، تێکڕای سپێردی ڕاگەیەندراو ١.٧٪ کەمدەکاتەوە.",
+      "بولەرسێف و مێلڤین (١٩٩٤) بە داتای بەردەوامی مارک/دۆلار نیشانیاندا کە قەبارەی سپێرد پەیوەندییەکی ئەرێنی لەگەڵ نادڵنیایی نرخی دراودا هەیە؛ واتە لە ماوەی پڕ گۆڕانکاریدا، دڵاڵەکان بۆ قەرەبووکردنەوەی مەترسیی زانیاری، مەودای کڕین و فرۆشتن فراوان دەکەن.",
+      "لە بەرامبەردا، توێژینەوەی سیستەمی برۆکەری ئەلیکترۆنی EBS شێوازی U-شێوەی چالاکی و گۆڕانکاریی ناو ڕۆژی پشتڕاست کردەوە و لە کاتژمێرەکانی کارکردندا، پەیوەندییەکی نەرێنی لە نێوان ژمارەی مامەڵەکان و پانیی سپێرد و هەروەها لە نێوان گۆڕانکاری و سپێرد دۆزییەوە. کۆی ئەم دوو ئەنجامە ئەوەیە: ئەو گۆڕانکارییەی لە هاتنی مامەڵەکەرانی زیاترەوە دێت، لەگەڵ سپێردی کەمتردا دەبێت، بەڵام نادڵنیایی زانیاری سپێرد فراوان دەکات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: تێچووی کۆی هاتووچۆ",
+     "t": [
+      "تێچووی کۆی گشتی بە یەکەیەک بپێون: سپێرد بە پیپ لێکدانی بەهای هەر پیپێک، لەگەڵ کۆمیسیۆن، و ئەگەر پێویست بوو دوو هێندە بۆ کردنەوە و داخستنی مامەڵە.",
+      "تێکڕای سپێرد جێگەی سپێردی کەمترین بگرێتەوە؛ ژمارەکانی «لە سفرەوە» بەزۆری کەمترین بڕی ماوەیەکی ڕابردوون.",
+      "کاتی مامەڵە لە تێچووەکەدا جێگیر بکەن: لە کاتژمێرەکانی چالاکی کەم و پشووەکاندا، سپێرد و خلیسکانی نرخ هەردووکیان گەورەتر دەبن.",
+      "مۆدێلی جێبەجێکردنی برۆکەر (بریکار یان بازاڕساز) بپرسن، چونکە ناکۆکی بەرژەوەندی لە مۆدێلی بی-بووکدا سروشتییە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: یەک لات یۆرۆ/دۆلار لە ١.٠٦٩",
+     "t": [
+      "هەنگاوی ١، بەهای هەر پیپێک: بۆ مامەڵەیەکی گریمانەیی ١٠٠٠٠٠ یەکەیی و قەبارەی پیپی ٠.٠٠٠١، هەر پیپێک ١٠ دۆلار بەهای هەیە؛ بەهای ناوی پۆزیسیۆنەکە لە نرخی ١.٠٦٩ یەکسانە بە ١٠٦٩٠٠ دۆلار.",
+      "هەنگاوی ٢، هەژماری ستاندارد: تێکڕای سپێردی ١.١ پیپ واتە ١١ دۆلار تێچوو بۆ هەر هاتووچۆیەک، بەرامبەر بە ١.٠٣ یەکەی بنەڕەتی لە بەهای ناوی.",
+      "هەنگاوی ٣، هەژماری سپێردی خاو: تێکڕای ٠.١ پیپ واتە ١ دۆلار، لەگەڵ کۆمیسیۆنی ٣.٥٠ دۆلار بۆ هەر لاتێک؛ ئەگەر کۆمیسیۆن جارێک وەربگیرێت تێچووی کۆی ٤.٥٠ دۆلارە و ئەگەر لە کردنەوە و داخستن هەردووکیان وەربگیرێت ٨.٠٠ دۆلارە. تەنانەت لە حاڵەتی دووەمدا، تێچووەکە ٣.٠٠ دۆلار کەمترە لە هەژماری ستاندارد.",
+      "هەنگاوی ٤، دۆلار/ین: بە قەبارەی پیپی ٠.٠١، هەر پیپێک بۆ ١٠٠٠٠٠ یەکە یەکسانە بە ١٠٠٠ ین و لە نرخی ١٦١.٦٨٤ نزیکەی ٦.١٨ دۆلارە؛ تێکڕای سپێردی ستاندارد ١.٣ پیپ واتە ٨.٠٣ دۆلار.",
+      "هەنگاوی ٥، کاریگەریی دووبارەبوونەوە: بە ٢٠٠ مامەڵەی گریمانەیی لە ساڵێکدا لەسەر هەژماری گریمانەیی ١٠٠٠٠ دۆلاری، تێچووی هەژماری ستاندارد ٢٢٠٠ دۆلار یان ٢٢٪ی سەرمایەیە و حاڵەتی کۆمیسیۆنی دوولایەنە ١٦٠٠ دۆلار یان ١٦٪؛ سپێرد پێش هەر شیکارییەک، ئاستی قازانج دیاری دەکات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "تێکڕاکانی ڕاگەیەندراوی برۆکەرەکان پەیوەستن بە ماوەیەکی ڕابردوو و سپێردی ڕاستەقینە لە هەواڵە گرنگەکان، کردنەوەی هەفتە و ڕۆژانی پشوودا دەتوانێت چەند هێندە بێت؛ خلیسکانی نرخیش لە هیچ کام لەم ژمارانەدا نابینرێت.",
+      "بەراوردکردنی هەژمارەکان تەنها بە سپێرد، بەبێ کۆمیسیۆن و بەبێ ناسینی مۆدێلی جێبەجێکردنی برۆکەر، وێنەیەکی ناتەواو دەدات؛ لە مۆدێلی بازاڕسازدا، لایەنی بەرامبەرت خودی برۆکەرەکەیە. ئەم بابەتە فێرکارییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "تێکڕای سپێردی هەر جووتە دراوێک لە پەڕەی فەرمیی برۆکەر و ماوەی کاتییەکەی تۆمار بکەن.",
+    "کۆمیسیۆن بە دۆلار بۆ هەر لاتێک و شێوازی وەرگرتنی (یەک لایەنە یان دوو لایەنە) دیاری بکەن.",
+    "تێچووی هاتووچۆ بکەن بە یەکەی بنەڕەتی و لەگەڵ ئامانجی قازانجی هەر مامەڵەیەک بەراورد بکەن.",
+    "تێچووی ساڵانە بە ژمارەی ڕاستەقینەی مامەڵەکانتان مەزەندە بکەن.",
+    "مۆدێلی جێبەجێکردنی برۆکەر و ناکۆکی بەرژەوەندی ئەگەری پێش کردنەوەی هەژمار بپرسن."
+   ],
+   "mistakes": [
+    "بەراوردکردنی کەمترین سپێردی برۆکەرێک لەگەڵ تێکڕای سپێردی برۆکەرێکی دیکە.",
+    "پشتگوێخستنی کۆمیسیۆن لە هەژمارەکانی سپێردی خاو.",
+    "مامەڵەی زۆر لە کاتژمێرەکانی چالاکی کەم و پشووەکان بە گریمانەی سپێردی ئاسایی.",
+    "گریمانەی ئەوەی کە بازاڕی نێوان بانکی و هەژماری تاکەکەسی یەک نرخن."
+   ],
+   "terms": [
+    [
+     "Bid-Ask Spread",
+     "مەودای نرخی کڕین و فرۆشتنی ڕاگەیەندراو کە تێچووی دەستبەجێی نەختینەیی نیشان دەدات."
+    ],
+    [
+     "ECN / Agency model",
+     "مۆدێلێک کە برۆکەر تێیدا نێوەندگیرە و فەرمانی کڕیار دەگەیەنێتە دابینکەرانی نەختینەیی."
+    ],
+    [
+     "B-book",
+     "مۆدێلی بازاڕسازی کە برۆکەر تێیدا لایەنی بەرامبەری مامەڵەی کڕیار دەگرێت."
+    ],
+    [
+     "Pip",
+     "بچووکترین یەکەی باوی گۆڕانی نرخ؛ لە زۆربەی جووتەکاندا چوارەمین ژمارەی پاش فاریزە و لە جووتەکانی ین دووەمین ژمارەی پاش فاریزە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2135,5 +2307,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:20+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:25+00:00"
+  }
  }
 }

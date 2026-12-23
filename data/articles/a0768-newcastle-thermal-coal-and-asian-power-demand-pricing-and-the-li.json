@@ -407,6 +407,180 @@
      "یک میلیون واحد حرارتی بریتانیا؛ واحد رایج قیمت‌گذاری گاز و LNG."
     ]
    ]
+  },
+  "en": {
+   "title": "Newcastle Thermal Coal and Asian Electricity Demand: Pricing and the Relationship with LNG",
+   "dek": "A tutorial on quantifying coal and LNG competition in Asian power plants: Learn how to convert Newcastle prices to USD per million BTU, assess fuel costs per MWh, and determine the fuel-switching breakeven price using this week's data.",
+   "sections": [
+    {
+     "h": "Context: Coal at a Three-Year High and LNG in Retreat",
+     "t": [
+      "The Newcastle thermal coal futures contract reached $160.65 per ton on December 15, the highest level since September 2023. Simultaneously, global coal consumption is projected to grow by 0.7%, or 65 million tons, reaching 8.9 billion tons, while global production is estimated to be 2.4% lower than the 2025 record.",
+      "In the gas market, the price of LNG for January delivery to Northeast Asia was approximately $27 per million BTU on December 4 and reached $22.5 by December 18. The average Japanese LNG import price in November is estimated at approximately $16.66. US Henry Hub gas also closed at $3.579 on December 22, and Brent at $93.9.",
+      "On the supply side, Indonesian thermal coal exports reached approximately 422 million tons in the first eleven months of the year, compared to 470 million tons the previous year, and China's coal and lignite imports grew by 0.4% to 433.22 million tons."
+     ]
+    },
+    {
+     "h": "Concept: Coal and LNG Competition in Asian Power Generation",
+     "t": [
+      "In East Asian power plants, coal and liquefied natural gas (LNG) are substitutes. Therefore, the Newcastle price cannot be analyzed without the LNG price; when gas becomes expensive, Japan, South Korea, and even Germany increase coal-fired power generation to reduce LNG consumption.",
+      "The comparison tool is the \"fuel cost per MWh\": fuel price in USD per million BTU multiplied by the power plant's Heat Rate. According to EIA data for 2025, the average heat rate for coal-fired plants is 10,647 and for gas-fired plants is 7,781 BTU per kWh; meaning gas has higher efficiency and can be more expensive while remaining competitive.",
+      "For this reason, Kpler writes that the fundamentals of fuel switching in premium Asia-Pacific markets—namely South Korea, Japan, and Taiwan—favor coal; in Korea, average coal-fired generation increased by about 3 GW compared to the previous year, reaching 21 GW and displacing gas."
+     ]
+    },
+    {
+     "h": "Research Evidence: The Gas Market Is Not Integrated and Market Power Shapes Prices",
+     "t": [
+      "Siliverstovs et al. (2005) in Energy Economics, by analyzing the cointegration of gas prices in Europe, North America, and Japan, showed that European and Japanese markets have high internal integration but a much weaker link with North America. This means the Henry Hub price is not a direct guide for gas costs in Asia.",
+      "Neumann (2009), using a Kalman filter on 2,059 daily gas price pairs in North America and Europe, showed that the expansion of LNG trade has increased price convergence on both sides of the Atlantic. However, Ritz (2014) showed that global gas prices, despite being connected via LNG, remain far apart, and a model incorporating market power, including Qatar's short-term sales to Japan, explains this gap.",
+      "The implication for coal is clear: what moves Newcastle is the price of LNG delivered in Asia, not US gas. With $3.579 at Henry Hub and $22.5 in Northeast Asia, the gap between these two markets is nearly $18.92 per million BTU."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Calculating the Fuel-Switching Breakeven Price",
+     "t": [
+      "Step 1: Convert the coal price per ton to USD per million BTU using its calorific value; each BTU is approximately 252.2 calories.",
+      "Step 2: Calculate the fuel cost per MWh for coal and gas using the heat rate of each type of power plant.",
+      "Step 3: Find the LNG breakeven price, which is the price at which the cost of gas fuel equals that of coal. The distance between the current LNG price and this figure indicates the switching pressure.",
+      "Step 4: Supplement the calculation with physical flow data, such as the 29% monthly jump in India's coal imports to 14.6 million tons in October, to confirm or refute the result."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Coal-Fired vs. LNG Electricity Costs",
+     "t": [
+      "1) Energy Conversion: Assuming a calorific value of 6,000 kcal/kg (hypothetical, for simplicity), each ton of coal contains approximately 23.79 million BTU of energy. At a price of $160.65, the cost is $6.75 per million BTU.",
+      "2) Electricity Fuel Cost: Coal-fired plants require 10.647 million BTU per MWh, so the fuel cost is $71.87. Gas-fired plants require 7.781 million BTU; with LNG at $22.5, the cost is $175.07, and with the Japanese import average at $16.66, it is $129.63.",
+      "3) Breakeven Price: LNG only reaches parity with coal below $9.24 per million BTU. The current Asian price is 2.44 times this level; even after a 16.67% drop from $27 to $22.5 in two weeks, switching still favors coal.",
+      "4) Sensitivity: If Newcastle returns to Kpler's projected level of $145 for January 2027, the coal cost becomes $6.10 per million BTU and the LNG breakeven price becomes approximately $8.35; meaning a decrease in coal prices alone does not change the competitive relationship."
+     ]
+    },
+    {
+     "h": "Execution Risks and Mistakes to Avoid",
+     "t": [
+      "“An economy whose heat and motion depend on a single route is vulnerable to a single strait; energy security is economic security in work clothes.” — Omid Dabbaghchi Mokri",
+      "EIA heat rates are averages for the US fleet, and Asian power plants can be more or less efficient; the actual calorific value of coal also varies from shipment to shipment. Carbon costs, shipping, and technical plant limitations are also absent from this simple calculation.",
+      "The fuel-switching breakeven price is a framework for understanding, not a price forecast; shocks passing through the Strait of Hormuz or Indonesian supply can shift both sides of the equation simultaneously. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Convert coal and LNG prices to a common unit of USD per million BTU.",
+    "Determine the calorific value of the reference shipment before conversion.",
+    "Apply the heat rate for each type of power plant separately.",
+    "Use the price of LNG delivered to Asia as the benchmark, not Henry Hub.",
+    "Compare the result with import data from China, India, Japan, and Korea."
+   ],
+   "mistakes": [
+    "Directly comparing USD per ton of coal with USD per million BTU of gas.",
+    "Assuming that cheap US gas is immediately transferred to Asia.",
+    "Ignoring the difference in efficiency between coal-fired and gas-fired power plants.",
+    "Generalizing a breakeven calculation into a definitive price forecast."
+   ],
+   "terms": [
+    [
+     "Heat Rate",
+     "The amount of fuel energy (BTU) required to produce one kilowatt-hour of electricity; a lower number means higher efficiency."
+    ],
+    [
+     "Fuel Switching",
+     "Shifting power generation between fuels based on their relative costs."
+    ],
+    [
+     "NAR (Net As Received)",
+     "The net calorific value of coal as-received, the basis for shipment pricing."
+    ],
+    [
+     "MMBtu",
+     "One million British Thermal Units; the common unit for pricing gas and LNG."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "خەڵووزی گەرمکەری نیوکاسڵ و داواکاری کارەبای ئاسیا: نرخاندن و پەیوەندی لەگەڵ LNG",
+   "dek": "فێرکاریی پێوانەکردنی کێبڕکێی خەڵووز و LNG لە وێستگەکانی کارەبای ئاسیا: فێربن چۆن نرخی نیوکاسڵ بۆ هەر دۆلارێک لەسەر ملیۆن BTU بگۆڕن، تێچووی سووتەمەنی بۆ هەر مێگاوات-کاتژمێرێک هەڵبسەنگێنن و نرخی یەکسانبوونی جێگرەوەی سووتەمەنی بە داتای ئەم هەفتەیە بدۆزنەوە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: خەڵووز لە لووتکەی سێ ساڵە و LNG لە پاشەکشەدا",
+     "t": [
+      "گرێبەستی داهاتووی خەڵووزی گەرمکەری نیوکاسڵ لە ١٥ی کانوونی یەکەم گەیشتە ١٦٠.٦٥ دۆلار بۆ هەر تەنێک، کە بەرزترین ئاستە لە ئەیلوولی ٢٠٢٣ەوە. هاوکات پێشبینی دەکرێت بەکاربردنی جیهانیی خەڵووز ٠.٧٪، واتە ٦٥ ملیۆن تەن، گەشە بکات و بگاتە ٨.٩ ملیار تەن، لە کاتێکدا بەرهەمهێنانی جیهانی ٢.٤٪ کەمتر لە ڕیکۆردی ٢٠٢٥ مەزەندە کراوە.",
+      "لە بازاڕی گازدا، نرخی ڕادەستکردنی مانگی کانوونی دووەمی LNG بۆ باکووری ڕۆژهەڵاتی ئاسیا لە ٤ی کانوونی یەکەم نزیکەی ٢٧ دۆلار بۆ هەر ملیۆن BTU بوو و تا ١٨ی کانوونی یەکەم بۆ ٢٢.٥ دۆلار دابەزی. تێکڕای نرخی هاوردەکردنی LNGی ژاپۆن لە تشرینی دووەم نزیکەی ١٦.٦٦ دۆلار مەزەندە کراوە. گازی Henry Hubی ئەمریکاش لە ٢٢ی کانوونی یەکەم لە ٣.٥٧٩ دۆلار داخرا و برێنت لە ٩٣.٩ دۆلار.",
+      "لە لایەنی دابینکردنەوە، هەناردەکردنی خەڵووزی گەرمکەری ئەندەنووسیا لە یانزە مانگی یەکەمی ساڵدا گەیشتە نزیکەی ٤٢٢ ملیۆن تەن، بەرامبەر بە ٤٧٠ ملیۆن تەن لە ساڵی پێشوو، و هاوردەکردنی خەڵووز و لیگنیتی چین ٠.٤٪ گەشەی کرد و گەیشتە ٤٣٣.٢٢ ملیۆن تەن."
+     ]
+    },
+    {
+     "h": "چەمک: کێبڕکێی خەڵووز و LNG لە بەرهەمهێنانی کارەبای ئاسیا",
+     "t": [
+      "لە وێستگەکانی کارەبای ڕۆژهەڵاتی ئاسیا، خەڵووز و گازی سروشتیی شلکراو (LNG) جێگرەوەی یەکترین. بۆیە نرخی نیوکاسڵ ناکرێت بەبێ نرخی LNG شیکاری بکرێت؛ کاتێک گاز گران دەبێت، ژاپۆن، کۆریای باشوور و تەنانەت ئەڵمانیاش بەرهەمهێنانی کارەبای خەڵووزسۆز بەرز دەکەنەوە بۆ ئەوەی بەکاربردنی LNG کەم بکەنەوە.",
+      "ئامرازی بەراوردکردن، «تێچووی سووتەمەنی بۆ هەر مێگاوات-کاتژمێرێک»ە: نرخی سووتەمەنی بە دۆلار بۆ هەر ملیۆن BTU لێکدانی ڕێژەی گەرمایی (Heat Rate) وێستگەکە. بەپێی داتای EIA بۆ ٢٠٢٥، ڕێژەی گەرمایی مامناوەندی وێستگەکانی خەڵووزسۆز ١٠٦٤٧ و گازسۆز ٧٧٨١ BTU بۆ هەر کیلۆوات-کاتژمێرێکە؛ واتە گاز کارایی بەرزتری هەیە و بۆ کێبڕکێ دەکرێت گرانتر بێت.",
+      "هەر بۆیە Kpler دەنووسێت بنەماکانی جێگرەوەی سووتەمەنی (Fuel Switching) لە بازاڕە پێشکەوتووەکانی ئاسیا-ئۆقیانووسی هێمن، واتە کۆریای باشوور، ژاپۆن و تایوان، بە قازانجی خەڵووزە؛ لە کۆریا مامناوەندی بەرهەمهێنانی خەڵووزسۆز نزیکەی ٣ گیگاوات بەراورد بە ساڵی پێشوو زیادی کرد و گەیشتە ٢١ گیگاوات و جێگەی گازی گرتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: بازاڕی گاز یەکگرتوو نییە و هێزی بازاڕ نرخ دیاری دەکات",
+     "t": [
+      "Siliverstovs و هاوکارانی (٢٠٠٥) لە Energy Economics بە شیکاریی هاو-تەبایی نرخەکانی گاز لە ئەورووپا، ئەمریکای باکوور و ژاپۆن نیشانیان دا بازاڕەکانی ئەورووپا و ژاپۆن لە ناو خۆیاندا یەکگرتووییەکی بەرزیان هەیە، بەڵام لەگەڵ ئەمریکای باکوور پەیوەندییەکی زۆر لاوازیان هەیە. ئەمە واتە نرخی Henry Hub ڕێنماییەکی ڕاستەوخۆ نییە بۆ تێچووی گاز لە ئاسیا.",
+      "Neumann (٢٠٠٩) بە فلتەری کالمان لەسەر ٢٠٥٩ جووت نرخی ڕۆژانەی گاز لە ئەمریکای باکوور و ئەورووپا نیشانی دا فراوانبوونی بازرگانیی LNG یەکگرتوویی نرخ لە هەردوو دیوی ئۆقیانووسی ئەتڵەسی زیاد کردووە. بەڵام Ritz (٢٠١٤) نیشانی دا نرخەکانی گاز لە جیهاندا، سەرەڕای پەیوەندی لە ڕێگەی LNG، مەودایەکی زۆریان لەگەڵ یەکتر هەیە و مۆدێلێک بە هێزی بازاڕ، لەوانە فرۆشتنە کورتخایەنەکانی قەتەر بۆ ژاپۆن، ئەم کەلێنە ڕوون دەکاتەوە.",
+      "دەرەنجام بۆ خەڵووز ڕوونە: ئەوەی نیوکاسڵ دەجووڵێنێت نرخی LNGی ڕادەستکراو لە ئاسیایە، نەک گازی ئەمریکا. بە ٣.٥٧٩ دۆلار لە Henry Hub و ٢٢.٥ دۆلار لە باکووری ڕۆژهەڵاتی ئاسیا، کەلێنی ئەم دوو بازاڕە نزیکەی ١٨.٩٢ دۆلار بۆ هەر ملیۆن BTUیە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: ژماردنی نرخی یەکسانبوونی جێگرەوەی سووتەمەنی",
+     "t": [
+      "هەنگاوی یەکەم: نرخی خەڵووز بۆ هەر تەنێک بە بەهای گەرماییەکەی بۆ دۆلار بۆ هەر ملیۆن BTU بگۆڕن؛ هەر BTU نزیکەی ٢٥٢.٢ کالۆرییە.",
+      "هەنگاوی دووەم: تێچووی سووتەمەنی بۆ هەر مێگاوات-کاتژمێرێک بۆ خەڵووز و گاز بە ڕێژەی گەرمایی هەر جۆرە وێستگەیەک حیساب بکەن.",
+      "هەنگاوی سێیەم: نرخی یەکسانبوونی LNG بدۆزنەوە، واتە ئەو نرخەی کە تێیدا تێچووی سووتەمەنی گاز لەگەڵ خەڵووز یەکسان دەبێت. مەودای نرخی ڕۆژانەی LNG تا ئەم ژمارەیە، فشاری جێگرەوە نیشان دەدات.",
+      "هەنگاوی چوارەم: داتاکانی ڕۆیشتنی فیزیکی، وەک بازدانی ٢٩٪ی مانگانەی هاوردەکردنی خەڵووزی هیندستان بۆ ١٤.٦ ملیۆن تەن لە تشرینی یەکەم، بۆ پشتڕاستکردنەوە یان ڕەتکردنەوەی دەرەنجامی ژماردنەکە لە تەنیشتی دابنێن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: تێچووی کارەبای خەڵووزسۆز بەرامبەر بە LNG",
+     "t": [
+      "١) گۆڕینی وزە: بە گریمانەی بەهای گەرمایی ٦٠٠٠ کیلۆکالۆری بۆ هەر کیلۆگرامێک (گریمانەیی، بۆ ئاسانکاری)، هەر تەنێک خەڵووز نزیکەی ٢٣.٧٩ ملیۆن BTU وزەی هەیە. بە نرخی ١٦٠.٦٥ دۆلار، تێچووەکەی ٦.٧٥ دۆلار بۆ هەر ملیۆن BTUیە.",
+      "٢) تێچووی سووتەمەنی کارەبا: خەڵووزسۆز پێویستی بە ١٠.٦٤٧ ملیۆن BTU بۆ هەر مێگاوات-کاتژمێرێکە، کەواتە تێچووی سووتەمەنییەکەی ٧١.٨٧ دۆلارە. گازسۆز پێویستی بە ٧.٧٨١ ملیۆن BTUیە؛ بە LNG لە ٢٢.٥ دۆلار، تێچووەکە ١٧٥.٠٧ دۆلارە و بە تێکڕای هاوردەکردنی ژاپۆن لە ١٦.٦٦ دۆلار، ١٢٩.٦٣ دۆلارە.",
+      "٣) نرخی یەکسانبوون: LNG تەنها لە خوار ٩.٢٤ دۆلار بۆ هەر ملیۆن BTU لەگەڵ خەڵووز یەکسان دەبێت. نرخی ڕۆژانەی ئاسیا ٢.٤٤ هێندەی ئەم ئاستەیە؛ تەنانەت دوای دابەزینی ١٦.٦٧٪ لە ٢٧ بۆ ٢٢.٥ دۆلار لە دوو هەفتەدا، جێگرەوە هێشتا بە قازانجی خەڵووزە.",
+      "٤) هەستیاری: ئەگەر نیوکاسڵ بۆ ئاستی پێشبینیکراوی ١٤٥ دۆلاری Kpler بۆ کانوونی دووەمی ٢٠٢٧ بگەڕێتەوە، تێچووی خەڵووز ٦.١٠ دۆلار بۆ هەر ملیۆن BTU و نرخی یەکسانبوونی LNG نزیکەی ٨.٣٥ دۆلار دەبێت؛ واتە دابەزینی نرخی خەڵووز بە تەنیا پەیوەندیی کێبڕکێیەکە ناگۆڕێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "«ئابوورییەک گەرمی و جووڵەی بە یەک ڕێگاوە بەسترابێت، لە بەردەم یەک گەرووی دەریاییدا بێپەنایە؛ ئاسایشی وزە هەمان ئاسایشی ئابوورییە بە جلی کارەوە.» — ئومێد دەباغچی مکری",
+      "ڕێژە گەرماییەکانی EIA مامناوەندی کەشتیوانیی ئەمریکایە و وێستگەکانی ئاسیا دەکرێت کاراتر یان ناکاراتر بن؛ بەهای گەرمایی خەڵووزی ڕاستەقینەش لە بارێکەوە بۆ بارێکی تر جیاوازە. تێچووی کاربۆن، گواستنەوە، و سنووردارکردنە تەکنیکییەکانی وێستگەکان لەم ژماردنە سادەیەدا نەهاتوون.",
+      "نرخی یەکسانبوونی جێگرەوەی سووتەمەنی چوارچێوەیەکی تێگەیشتنە، نەک پێشبینیکردنی نرخ؛ شۆکەکانی تێپەڕبوون لە گەرووی هورمز یان دابینکردنی ئەندەنووسیا دەتوانن هەردوو لای هاوکێشەکە هاوکات بگۆڕن. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "نرخی خەڵووز و LNG بۆ یەکەی هاوبەشی دۆلار بۆ هەر ملیۆن BTU بگۆڕن.",
+    "بەهای گەرمایی باری سەرچاوە پێش گۆڕین دیاری بکەن.",
+    "ڕێژەی گەرمایی هەر جۆرە وێستگەیەک بە جیا بەکار بهێنن.",
+    "نرخی LNGی ڕادەستکراوی ئاسیا بکەنە پێوەر، نەک Henry Hub.",
+    "دەرەنجامەکە لەگەڵ داتاکانی هاوردەکردنی چین، هیندستان، ژاپۆن و کۆریا بەراورد بکەن."
+   ],
+   "mistakes": [
+    "بەراوردکردنی ڕاستەوخۆی دۆلار بۆ هەر تەنێک خەڵووز لەگەڵ دۆلار بۆ هەر ملیۆن BTUی گاز.",
+    "گریمانەی ئەوەی هەرزانیی گازی ئەمریکا دەستبەجێ دەگوازرێتەوە بۆ ئاسیا.",
+    "گوێنەدان بە جیاوازیی کارایی وێستگەی خەڵووزسۆز و گازسۆز.",
+    "گشتاندنی ژماردنێکی یەکسانبوون بۆ پێشبینیکردنی یەکلاکەرەوەی نرخ."
+   ],
+   "terms": [
+    [
+     "Heat Rate",
+     "بڕی وزەی سووتەمەنی (BTU)ی پێویست بۆ بەرهەمهێنانی یەک کیلۆوات-کاتژمێر کارەبا؛ ژمارەی کەمتر واتە کارایی زیاتر."
+    ],
+    [
+     "Fuel Switching",
+     "گواستنەوەی بەرهەمهێنانی کارەبا لە نێوان سووتەمەنییەکان لەسەر بنەمای تێچووی ڕێژەیییان."
+    ],
+    [
+     "NAR (Net As Received)",
+     "بەهای گەرمایی پوختی خەڵووز لە دۆخی ڕادەستکردندا، بنەمای نرخاندنی بارەکان."
+    ],
+    [
+     "MMBtu",
+     "یەک ملیۆن یەکەی گەرمایی بەریتانی؛ یەکەی باوی نرخاندنی گاز و LNG."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1615,5 +1789,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:41+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:46+00:00"
+  }
  }
 }

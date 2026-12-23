@@ -406,6 +406,174 @@
      "خانواده‌ای از معیارهای ریسک افت که حداکثر افت و میانگین افت حالت‌های حدی آن‌اند."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring concentration risk and its impact on maximum drawdown",
+   "dek": "An educational guide on quantifying portfolio concentration using the Herfindahl index and \"Effective N,\" and how a large weight can multiply the maximum drawdown and its recovery time; using unprecedented concentration data from the S&P 500.",
+   "sections": [
+    {
+     "h": "Context: An index driven by a few stocks",
+     "t": [
+      "In October, three stocks—NVIDIA, Apple, and Microsoft—accounted for 21% of the S&P 500; nearly double the previous record of 13% in the 1980s. In the SPY ETF, the weights of NVIDIA, Apple, and Microsoft were 8.63%, 7.25%, and 5.82% respectively, with the top ten stocks collectively holding 39.27% of the weight.",
+      "Concentration works in both directions. NVIDIA closed at $141.44 on December 21: a 14.42% gain in one week but an 18.78% decline over one year. Microsoft also fell 7.93% in one month. Meanwhile, the S&P 500 rose 8.48% and the Nasdaq 100 rose 11.51% over the year.",
+      "As of December 16, the S&P 500 was about 11.0% and the Nasdaq 100 was about 16.2% below their 52-week highs. Margin debt fell by $88 billion (6.1%) in November to $1.36 trillion; reports attribute this to forced selling following the semiconductor stock decline. Concentration plus leverage is the classic recipe for deep drawdowns."
+     ]
+    },
+    {
+     "h": "Concept: Herfindahl, Effective N, and Maximum Drawdown",
+     "t": [
+      "The Herfindahl-Hirschman Index (HHI) is the sum of the squares of the weights. If weights are in percentages, the HHI ranges between 0 and 10,000 (a single-asset portfolio with 100% weight), and the \"Effective N\" is 10,000 divided by the HHI; this represents how many equal-weighted assets the portfolio is equivalent to in terms of diversification. A portfolio with seven symbols might have an Effective N of only four and a half in terms of risk.",
+      "Maximum Drawdown (MDD) is the largest loss from a peak to the subsequent trough and indicates how persistent losses remain. Magdon-Ismail and Atiya provided analytical results linking MDD to the mean return and Sharpe ratio, and MDD is used in metrics such as the Calmar ratio.",
+      "The link between these two is simple: when a large weight is placed in a fat-tailed asset, that asset's decline is transferred to the portfolio drawdown roughly in proportion to its weight, failing to neutralize its apparent diversification. Chekhlov, Uryasev, and Zabarankin proposed the \"Conditional Drawdown\" family to control this risk, which includes maximum drawdown and average drawdown as limiting cases."
+     ]
+    },
+    {
+     "h": "Research evidence: Skewed returns, concentration, and granular shocks",
+     "t": [
+      "Bessembinder showed that most common stocks in the CRSP database since 1926 have had lower buy-and-hold returns than one-month Treasury bills, and only the top 4% of firms explain all net wealth creation in the U.S. market. According to him, this positive skewness explains why poorly diversified active strategies often lag the market average.",
+      "In contrast, Kacperczyk, Sialm, and Zheng, using data from U.S. active funds from 1984 to 1999, found that funds more concentrated in industries perform better after controlling for risk and style. The conclusion is that concentration is not inherently bad; concentration without an information advantage and without a drawdown budget is dangerous.",
+      "Gabaix showed that when the firm size distribution is fat-tailed, idiosyncratic shocks do not cancel out in the aggregate; the idiosyncratic movements of the 100 largest U.S. firms explain about one-third of GDP growth fluctuations. The same logic applies to concentrated stock indices. DeMiguel, Garlappi, and Uppal also showed that none of the 14 optimization models consistently outperformed the equal-weight rule."
+     ]
+    },
+    {
+     "h": "Analytical framework: Drawdown budget for each position",
+     "t": [
+      "Step 1: Calculate the HHI and Effective N and compare them to the nominal number of symbols; the gap between these two indicates hidden concentration.",
+      "Step 2: For each large position, assign a hypothetical \"stress drawdown\" (e.g., historical drawdown or a drawdown twice that of the index) and calculate its contribution to the portfolio drawdown: weight multiplied by drawdown.",
+      "Step 3: Convert the portfolio drawdown into the return required for recovery: drawdown divided by (100 minus drawdown). This relationship is asymmetric and grows faster with the depth of the drawdown.",
+      "Step 4: Derive the weight ceiling from the drawdown budget; that is, the maximum weight whose stress drawdown does not push the total portfolio drawdown above the set limit. Include leverage separately, as the decline in margin debt in November showed that forced selling deepens the drawdown."
+     ]
+    },
+    {
+     "h": "Example using current data: Three large stocks and a hypothetical concentrated portfolio",
+     "t": [
+      "Step 1, Index concentration: The combined weight of the three large stocks in SPY is 21.70%, and their contribution to the index HHI alone is 160.91 points. If the rest of the index is assumed to be perfectly diversified, these three stocks limit the Effective N to about 62.15, even though the index has 500 symbols.",
+      "Step 2, Hypothetical portfolio: 40% in one stock and six 10% positions. The HHI is 2200 and the Effective N is 4.55, despite having seven symbols.",
+      "Step 3, Stress drawdown: If the large stock has a hypothetical 40% drawdown and the rest of the portfolio has a drawdown equal to the 11.0% distance of the S&P 500 from its peak, and the troughs are simultaneous, the portfolio drawdown becomes 22.6%; more than double the index.",
+      "Step 4, Recovery: To recover from a 22.6% drawdown, a 29.2% return is required; whereas the index's 11.0% drawdown is recovered with 12.36%.",
+      "Step 5, Weight ceiling: With a hypothetical drawdown budget of 15% and the same assumptions, the weight of the large stock (w) is obtained from the equation 40w + 11.0(1 - w) = 15: w equals 0.1379, or about 13.79%."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "“A fifty percent loss needs a hundred percent gain to recover; the math of a crash is asymmetric, so caution must be asymmetric too.” — Omid Dabbaghchi Mokri",
+      "The assumption of simultaneous troughs and constant drawdowns is a simplification; in a crisis, correlations rise and the portfolio drawdown can exceed the linear estimate. Historical maximum drawdown is also not a risk ceiling and depends on the length of the track record; Magdon-Ismail and Atiya have proposed scaling laws to compare records of different lengths.",
+      "Concentration also exists in market-cap-weighted indices: buying the S&P 500 index means accepting about 21.70% weight in three stocks. Furthermore, the 2027 earnings growth forecast for the \"Magnificent Seven\" is 14.0% and for the other 493 companies is 17.3%; thus, the assumption of the permanent superiority of large stocks is also testable. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the portfolio HHI and Effective N monthly.",
+    "Record the hypothetical stress drawdown and its contribution to the portfolio drawdown for each large position.",
+    "Report the return required to recover from the drawdown alongside the drawdown figure.",
+    "Derive the weight ceiling for each position from the drawdown budget.",
+    "Examine hidden concentration in market-cap-weighted index funds."
+   ],
+   "mistakes": [
+    "Counting the number of symbols instead of the Effective N.",
+    "Equating historical maximum drawdown with the worst possible drawdown.",
+    "Ignoring the effect of leverage and forced selling on the depth of the drawdown.",
+    "Generalizing the success of a few top stocks to all large stocks."
+   ],
+   "terms": [
+    [
+     "Herfindahl-Hirschman Index",
+     "The sum of the squares of the portfolio weights; the larger it is, the more concentrated the portfolio."
+    ],
+    [
+     "Maximum Drawdown",
+     "The largest loss from a peak to the subsequent trough in a specified period."
+    ],
+    [
+     "Conditional Drawdown",
+     "A family of drawdown risk measures where maximum drawdown and average drawdown are its limiting cases."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانی مەترسیی چڕبوون و کاریگەرییەکەی لەسەر زۆرترین دابەزینی سەرمایە",
+   "dek": "فێرکاریی چەندێتیی چڕبوونی پۆرتفۆلیۆ بە بەکارهێنانی پێوەرەکانی هێرفیندال و «ژمارەی کاریگەری داراییەکان»، و ئەوەی چۆن کێشێکی گەورە دەتوانێت زۆرترین دابەزینی سەرمایە و کاتی قەرەبووکردنەوەی چەند هێندە بکات؛ بە بەکارهێنانی داتاکانی چڕبوونی بێوێنەی S&P 500.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەتەکە: ئەو پێوەرەی کە چەند پشکێک ئاراستەی دەکەن",
+     "t": [
+      "لە مانگی تشرینی یەکەمدا، سێ پشکی ئێنڤیدیا، ئەپڵ و مایکرۆسۆفت ٢١ لەسەدی S&P 500-یان بەدەستەوە بوو؛ نزیکەی دوو هێندەی پێوانەی پێشووی ١٣ لەسەدی دەیەی ١٩٨٠. لە داراییەکانی سندوقی SPY کێشی ئێنڤیدیا ٨.٦٣، ئەپڵ ٧.٢٥ و مایکرۆسۆفت ٥.٨٢ لەسەد بوو و دە پشکی یەکەم بە کۆی گشتی ٣٩.٢٧ لەسەدی کێشەکەیان پێکهێنابوو.",
+      "چڕبوون لە هەردوو ئاراستەکەدا کاریگەری هەیە. ئێنڤیدیا لە ٢١ی کانوونی یەکەم لەسەر ١٤١.٤٤ دۆلار داخرا: ١٤.٤٢ لەسەد گەشە لە یەک هەفتەدا بەڵام ١٨.٧٨ لەسەد دابەزین لە یەک ساڵدا. مایکرۆسۆفت-یش لە یەک مانگدا ٧.٩٣ لەسەد دابەزینی هەبوو. لە هەمان کاتدا S&P 500 لە یەک ساڵدا ٨.٤٨ و ناسداک ١٠٠ لە یەک ساڵدا ١١.٥١ لەسەد بەرز بوونەتەوە.",
+      "تا ١٦ی کانوونی یەکەم، S&P 500 نزیکەی ١١.٠ و ناسداک ١٠٠ نزیکەی ١٦.٢ لەسەد لە خوار لوتکەی ٥٢ هەفتەیی بوون. قەرزی مارجین لە تشرینی دووەمدا ٨٨ ملیار دۆلار (٦.١ لەسەد) کەم بووەوە و گەیشتە ١.٣٦ تریلیۆن دۆلار؛ ڕاپۆرتەکە ئەمە دەگەڕێنێتەوە بۆ فرۆشتنی ناچاری لەدوای دابەزینی پشکەکانی نیمچەگەیەنەرەکان. چڕبوون لەگەڵ بەکارهێنانی قەرز (لێڤەرێج)، تێکەڵەیەکی کلاسیکی دابەزینی قووڵە."
+     ]
+    },
+    {
+     "h": "چەمک: هێرفیندال، ژمارەی کاریگەری داراییەکان و زۆرترین دابەزین",
+     "t": [
+      "پێوەری هێرفیندال-هیرشمان (HHI) کۆی دووجای کێشەکانە. ئەگەر کێشەکان بە لەسەدی بن، HHI لە نێوان سفر و ١٠٠٠٠ (پۆرتفۆلیۆی تاک-دارایی بە کێشی ١٠٠ لەسەد) دەبێت و «ژمارەی کاریگەری داراییەکان» (Effective N) دەکاتە ١٠٠٠٠ دابەش بەسەر HHI؛ واتە پۆرتفۆلیۆکە لە ڕووی جۆراوجۆرییەوە بەرامبەرە بە چەند داراییەک بە کێشی یەکسان. پۆرتفۆلیۆیەک بە حەوت هێماوە لەوانەیە لە ڕووی مەترسییەوە تەنها چوار و نیو دارایی کاریگەری هەبێت.",
+      "زۆرترین دابەزینی سەرمایە (Maximum Drawdown) گەورەترین زیانە لە لوتکەیەکەوە تا نزمترین خاڵی دواتر و نیشان دەدات زیانەکان تا چەند بەردەوام دەبن. مەگدۆن-ئیسماعیل و عەتیە ئەنجامی شیکارییان پێشکەش کردووە کە MDD بە تێکڕای قازانج و ڕێژەی شارپ دەبەستێتەوە و MDD لە پێوەرەکانی وەک ڕێژەی کالمار (Calmar) بەکاردێت.",
+      "پەیوەندی نێوان ئەم دووانە سادەیە: کاتێک کێشێکی گەورە لە داراییەکدا هەیە کە خاوەنی دابەزینی قووڵە، دابەزینی ئەو داراییە نزیکەی بە ڕێژەی کێشەکەی دەگوازرێتەوە بۆ دابەزینی پۆرتفۆلیۆکە و جۆراوجۆریی ڕواڵەتییەکەی پووچەڵ ناکاتەوە. چەخڵەف، ئۆریاسێف و زابارانکین بۆ کۆنترۆڵکردنی ئەم مەترسییە، خێزانی «دابەزینی مەرجدار» (Conditional Drawdown)-یان پێشنیار کرد کە زۆرترین دابەزین و تێکڕای دابەزین وەک دۆخی سنووری لەخۆ دەگرێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: قازانجی چەماوە، چڕبوون و شۆکە دانەییەکان",
+     "t": [
+      "بیسمبیندر نیشانی دا زۆربەی پشکە ئاساییەکانی ناو بنکەدراوەی CRSP لە ١٩٢٦ەوە قازانجی کڕین و هێشتنەوەیان کەمتر بووە لە سندەکانی خەزێنەی یەک مانگە و تەنها ٤ لەسەدی کۆمپانیا هەرە گەورەکان هەموو دروستکردنی سامانی پوختی بازاڕی ئەمریکا ڕوون دەکەنەوە. بە وتەی ئەو، هەر ئەم چەماوە ئەرێنییە ڕوون دەکاتەوە بۆچی ستراتیژییە چالاکەکان بە جۆراوجۆریی لاوازەوە زۆرجار لە تێکڕای بازاڕ دوا دەکەون.",
+      "لە بەرامبەردا، کاچپەرچیک، سیالم و ژێنگ بە داتای سندوقە چالاکەکانی ئەمریکا لە ١٩٨٤ تا ١٩٩٩ بۆیان دەرکەوت سندوقە چڕترەکان لە پیشەسازییەکاندا، دوای کۆنترۆڵکردنی مەترسی و شێواز، ئەنجامی باشتر بەدەست دەهێنن. ئەنجامەکە ئەوەیە کە چڕبوون بە سروشت خراپ نییە؛ چڕبوون بەبێ سوودی زانیاری و بەبێ بودجەی دابەزین، مەترسیدارە.",
+      "گابێ نیشانی دا کاتێک دابەشبوونی قەبارەی کۆمپانیاکان خاوەنی دابەزینی قووڵە، شۆکە تایبەتەکانی کۆمپانیاکان بە گشتی پووچەڵ نابنەوە؛ جوڵە تایبەتەکانی سەد کۆمپانیای گەورەی ئەمریکا نزیکەی یەک لەسەر سێی گۆڕانکارییەکانی گەشەی بەرهەمهێنان ڕوون دەکەنەوە. هەمان لۆژیک لەسەر پێوەرەکانی پشکی چڕکراوە جێبەجێ دەبێت. دێمیگێل، گارلاپی و ئۆپاڵ-یش نیشانیان دا هیچ کام لە ١٤ مۆدێلی باشترکردن بە شێوەیەکی بەردەوام لە بنەمای کێشی یەکسان باشتر نەبوون."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: بودجەی دابەزین بۆ هەر پێگەیەک",
+     "t": [
+      "هەنگاوی یەکەم: HHI و ژمارەی کاریگەری داراییەکان حیساب بکەن و لە تەنیشت ژمارەی ناوی هێماکان دایبنێن؛ مەودای نێوان ئەم دووانە، چڕبوونی شاراوە نیشان دەدات.",
+      "هەنگاوی دووەم: بۆ هەر پێگەیەکی گەورە «دابەزینی گوشار»-ێکی گریمانەیی دیاری بکەن (بۆ نموونە دابەزینی مێژوویی یان دابەزینێک دوو هێندەی پێوەرەکە) و پشکی ئەو لە دابەزینی پۆرتفۆلیۆ، کێش لێکدانی دابەزین، حیساب بکەن.",
+      "هەنگاوی سێیەم: دابەزینی پۆرتفۆلیۆ بگۆڕن بۆ قازانجی پێویست بۆ قەرەبووکردنەوە: دابەزین دابەش بەسەر (١٠٠ کەمکردنەوەی دابەزین). ئەم پەیوەندییە نایەکسانە و لەگەڵ قووڵبوونی دابەزین خێراتر گەشە دەکات.",
+      "هەنگاوی چوارەم: سنووری کێش لە بودجەی دابەزین دەربهێنن؛ واتە زۆرترین کێشێک کە دابەزینی گوشارەکەی، دابەزینی کۆی پۆرتفۆلیۆ لە سنووری دیاریکراو بەرزتر نەکات. لێڤەرێج بە جیا داخڵ بکەن، چونکە کەمبوونەوەی قەرزی مارجین لە تشرینی دووەمدا نیشانی دا فرۆشتنی ناچاری دابەزینەکە قووڵتر دەکات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: سێ پشکی گەورە و پۆرتفۆلیۆیەکی گریمانەیی چڕ",
+     "t": [
+      "هەنگاوی ١، چڕبوونی پێوەر: کێشی سێ پشکی گەورە لە SPY بە کۆی گشتی ٢١.٧٠ لەسەد دەبێت و پشکی ئەوان لە HHI-ی پێوەرەکە بە تەنها ١٦٠.٩١ یەکە دەبێت. ئەگەر باقی پێوەرەکە بە تەواوی بڵاوکراوە دابنرێت، ئەم سێ پشکە سنووری ژمارەی کاریگەری داراییەکان بۆ نزیکەی ٦٢.١٥ سنووردار دەکەن، هەرچەندە پێوەرەکە ٥٠٠ هێمای هەیە.",
+      "هەنگاوی ٢، پۆرتفۆلیۆی گریمانەیی: ٤٠ لەسەد لە یەک پشک و شەش پێگەی ١٠ لەسەدی. HHI بەرامبەر ٢٢٠٠ و ژمارەی کاریگەری داراییەکان ٤.٥٥ دەبێت، سەرەڕای بوونی حەوت هێما.",
+      "هەنگاوی ٣، دابەزینی گوشار: ئەگەر پشکی گەورە دابەزینی گریمانەیی ٤٠ لەسەدی هەبێت و باقی پۆرتفۆلیۆکە دابەزینێکی هاوتای مەودای ١١.٠ لەسەدی S&P 500 لە لوتکەوە هەبێت و نزمترین خاڵەکان هاوکات بن، دابەزینی پۆرتفۆلیۆ ٢٢.٦ لەسەد دەبێت؛ زیاتر لە دوو هێندەی پێوەرەکە.",
+      "هەنگاوی ٤، قەرەبووکردنەوە: بۆ گەڕانەوە لە دابەزینی ٢٢.٦ لەسەدی، قازانجی ٢٩.٢ لەسەد پێویستە؛ لە کاتێکدا دابەزینی ١١.٠ لەسەدی پێوەرەکە بە ١٢.٣٦ لەسەد قەرەبوو دەکرێتەوە.",
+      "هەنگاوی ٥، سنووری کێش: بە بودجەی دابەزینی گریمانەیی ١٥ لەسەد و هەمان گریمانەکان، کێشی پشکی گەورە (w) لە پەیوەندی 40w + 11.0(1 - w) = 15 بەدەست دێت: w بەرامبەر ٠.١٣٧٩ واتە نزیکەی ١٣.٧٩ لەسەد."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "«زیانی پەنجا لە سەد بۆ قەرەبووکردنەوە، قازانجی سەد لە سەدی دەوێت؛ بیرکاریی داڕمان ناهاوسەنگە، کەواتە وریاییش دەبێت ناهاوسەنگ بێت.» — ئومێد دەباغچی مکری",
+      "گریمانەی هاوکاتبوونی نزمترین خاڵەکان و دابەزینە جێگیرەکان سادەکردنەوەیە؛ لە قەیراندا پەیوەندییەکان بەرز دەبنەوە و دابەزینی پۆرتفۆلیۆ دەتوانێت لە خەمڵاندنی هێڵی زیاتر بێت. زۆرترین دابەزینی مێژوویی سنووری مەترسی نییە و بەستراوەتەوە بە درێژی ماوەی پێشینە؛ مەگدۆن-ئیسماعیل و عەتیە بۆ بەراوردکردنی پێشینەکان بە درێژی جیاواز، یاسای پێوانەکردنیان پێشنیار کردووە.",
+      "چڕبوون لە پێوەرەکانی کێش-بەهاشدا هەیە: کڕینی پێوەری S&P 500 واتە قبوڵکردنی نزیکەی ٢١.٧٠ لەسەد کێش لە سێ پشکدا. هەروەها پێشبینی گەشەی قازانجی ٢٠٢٧ بۆ «حەوت سەرسوڕهێنەرەکە» ١٤.٠ لەسەد و بۆ ٤٩٣ کۆمپانیاکەی تر ١٧.٣ لەسەد دەبێت؛ کەواتە گریمانەی باڵادەستی هەمیشەیی پشکە گەورەکان تاقیکردنەوەیە. ئەم بابەتە فێرکارییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "HHI و ژمارەی کاریگەری داراییەکانی پۆرتفۆلیۆ بە مانگانە حیساب بکەن.",
+    "بۆ هەر پێگەیەکی گەورە دابەزینی گوشاری گریمانەیی و پشکی ئەو لە دابەزینی پۆرتفۆلیۆ تۆمار بکەن.",
+    "قازانجی پێویست بۆ قەرەبووکردنەوەی دابەزین لە تەنیشت ژمارەی دابەزینەکە ڕاپۆرت بکەن.",
+    "سنووری کێشی هەر پێگەیەک لە بودجەی دابەزین دەربهێنن.",
+    "چڕبوونی شاراوە لە سندوقە پێوەرییەکانی کێش-بەهاشدا بپشکنن."
+   ],
+   "mistakes": [
+    "ژماردنی ژمارەی هێماکان لە جیاتی ژمارەی کاریگەری داراییەکان.",
+    "بە یەک زانینی زۆرترین دابەزینی مێژوویی لەگەڵ خراپترین دابەزینی مومکین.",
+    "پشتگوێخستنی کاریگەری لێڤەرێج و فرۆشتنی ناچاری لەسەر قووڵیی دابەزین.",
+    "گشتاندنی سەرکەوتنی چەند پشکێکی پلە یەک بۆ هەموو پشکە گەورەکان."
+   ],
+   "terms": [
+    [
+     "Herfindahl-Hirschman Index",
+     "کۆی دووجای کێشەکانی پۆرتفۆلیۆ؛ هەرچی گەورەتر بێت، پۆرتفۆلیۆکە چڕترە."
+    ],
+    [
+     "Maximum Drawdown",
+     "گەورەترین زیان لە لوتکەیەکەوە تا نزمترین خاڵی دواتر لە ماوەیەکی دیاریکراودا."
+    ],
+    [
+     "Conditional Drawdown",
+     "خێزانێک لە پێوەرەکانی مەترسی دابەزین کە زۆرترین دابەزین و تێکڕای دابەزین دۆخە سنوورییەکانی ئەون."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2158,5 +2326,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:18+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:25+00:00"
+  }
  }
 }

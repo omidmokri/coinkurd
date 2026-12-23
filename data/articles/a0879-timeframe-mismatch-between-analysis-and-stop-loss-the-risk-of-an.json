@@ -384,6 +384,178 @@
      "تنظیم اندازهٔ ریسک به نسبت معکوس با نوسان جاری."
     ]
    ]
+  },
+  "en": {
+   "title": "Inconsistency between analysis timeframe and stop-loss: The risk of choosing an inappropriate time horizon",
+   "dek": "An educational guide on quantifying the inconsistency between the hypothesis horizon, analysis timeframe, and stop-loss distance, with a step-by-step calculation based on the December Bitcoin crash and research evidence regarding the value of stop-losses across different horizons.",
+   "sections": [
+    {
+     "h": "Context: The two-day Bitcoin crash and the cooling of fear in equities",
+     "t": [
+      "In the Binance BTC/USDT perpetual contract, the price fell from $58,900 on December 2, 2026, to $45,474 on December 4; a 22.8% decline in two days. The price dropped as low as $40,797 on December 5 and was trading near $44,200 on the morning of December 15.",
+      "Site data shows that Bitcoin closed at $48,033.77 on December 22; its one-week change was 8.41% and its one-month change was -21.6%. In the stock market, the VIX index, which was around 26 on December 10, reached 17.0 on December 21, with a one-month change of -52.63%.",
+      "In such volatility regime shifts, many traders lose money not because of faulty analysis, but because of a mismatch between the analysis horizon and the stop-loss distance; this article addresses this very inconsistency."
+     ]
+    },
+    {
+     "h": "Concept: Every timeframe has its own noise",
+     "t": [
+      "Every trading idea has three temporal components: the hypothesis horizon (the time required for the scenario to materialize), the analysis timeframe (the chart on which the hypothesis is built), and the risk timeframe (the volatility upon which the stop-loss is determined). Inconsistency means these three do not belong to the same family.",
+      "Case one: Analysis on a daily or four-hour chart, but a stop-loss based on 15-minute volatility. The stop-loss falls within the normal noise of the hypothesis horizon and is triggered before the hypothesis is tested. The second case is the opposite: short-term analysis with a long-term stop-loss; the risk of each trade becomes large, and the position size will be either excessively small or overly risky.",
+      "The Average True Range (ATR) indicator, introduced by Wilder, measures the range of volatility in any timeframe; Wilder suggested a 14-period smoothing. ATR does not show the direction of the trend and only measures the degree of volatility, which is why it is a suitable tool for scaling the stop-loss to the timeframe."
+     ]
+    },
+    {
+     "h": "Research evidence: The time horizon determines the value of the stop-loss",
+     "t": [
+      "Kaminski & Lo (2014) show that under the random walk hypothesis, a stop-loss rule always reduces expected returns; however, in processes such as momentum or regime shifts, it can generate a positive 'stop-loss premium'. Their key point is that at longer sampling frequencies, some stop-loss policies can increase expected returns; in their test on S&P futures, returns increased by up to 1.5% and volatility decreased by 5%.",
+      "Moskowitz, Ooi & Pedersen (2012) found return persistence in 58 liquid instruments over a 1 to 12-month horizon, which partially reverses at longer horizons. This means the return structure is horizon-dependent, and a stop-loss that is logical for one horizon may act in the opposite direction in another.",
+      "Osler (2005) showed that prices move with unusual speed at levels where stop-loss orders are clustered, and stop-losses are sometimes triggered in waves; her results are significant for a few hours, not a few days. Therefore, short-term stop-losses at obvious levels are most exposed to these cascades.",
+      "Moreira & Muir showed that portfolios that take less risk during high volatility have a higher Sharpe ratio, because changes in volatility are not compensated by a proportional change in expected returns. This finding supports adjusting the stop-loss distance and position size with current volatility."
+     ]
+    },
+    {
+     "h": "Analytical framework: Aligning horizon, stop-loss, and size",
+     "t": [
+      "Write the hypothesis horizon in terms of time before entering (e.g., 'a few days to two weeks') and adapt the analysis timeframe to it.",
+      "Measure the stop-loss using the ATR of the analysis timeframe, not the entry timeframe; more precise entry on a smaller chart is permissible, but the risk scale must come from the analysis chart.",
+      "Calculate position size by dividing the fixed monetary risk by the stop-loss distance so that as volatility increases, the size automatically decreases.",
+      "Set the stop-loss before entering; experiments by Richards et al. showed that the ability to commit in advance to automatic selling at a loss reduces the Disposition Effect.",
+      "If a stop-loss scaled to the horizon does not provide a tolerable monetary risk, the correct approach is to reduce the size, not to bring the stop-loss closer to the noise."
+     ]
+    },
+    {
+     "h": "Example using today's data: One hypothesis, two stop-losses",
+     "t": [
+      "Step 1, data review: The drop from $58,900 to $45,474 is -22.79%, which is consistent with the reported 22.8% figure. Down to the $40,797 low, the drop from the starting point reached -30.74%.",
+      "Step 2, four-hour hypothesis: Hypothetical account of $10,000, hypothetical risk of 1% meaning $100, and a hypothetical four-hour ATR of 2%. A stop-loss of 1.5 times the ATR means a 3% distance; the position size becomes $3,333.33.",
+      "Step 3, inconsistent stop-loss: The same hypothesis, but a stop-loss based on the 15-minute chart. Each four-hour candle is 16 15-minute candles, and if volatility is scaled by the square root of time under the random walk assumption, the 15-minute volatility is about one-fourth, i.e., 0.5%. A stop-loss of 1.5 times that becomes 0.75%.",
+      "Step 4, consequence: For the same $100 risk, the position size reaches $13,333.33, i.e., 4 times larger; while the stop-loss distance is only 0.375 of a four-hour ATR and is easily triggered within the normal noise of the horizon upon which the hypothesis is built.",
+      "Step 5, stress test with the December crash: The 22.8% two-day move is equivalent to 7.6 times the 3% stop-loss and 30.4 times the 0.75% stop-loss. In price gaps, a position four times larger also makes execution slippage four times larger."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The square root of time rule is only an approximation; in markets with momentum or regime shifts, volatility at longer horizons can be greater than this scale. Measure the ATR of each timeframe directly.",
+      "The -52.63% change in VIX in one month shows that volatility does not have a fixed regime; a stop-loss set during a tense week may be too far during a calm week, and vice versa.",
+      "Do not place stop-losses at obvious and round levels and account for the probability of slippage in gaps within your monetary risk. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have written the hypothesis horizon in terms of time.",
+    "The analysis timeframe is consistent with the hypothesis horizon.",
+    "The stop-loss distance is derived from the ATR of the analysis timeframe, not the entry timeframe.",
+    "Position size is calculated from fixed monetary risk divided by the stop-loss distance.",
+    "I have factored the price gap and slippage scenario into the risk."
+   ],
+   "mistakes": [
+    "Daily analysis with a stop-loss set on a five-minute chart.",
+    "Increasing position size under the pretext of a close stop-loss.",
+    "Keeping the stop-loss distance constant while the volatility regime has changed.",
+    "Moving the stop-loss after entry instead of setting it before the trade."
+   ],
+   "terms": [
+    [
+     "Average True Range (ATR)",
+     "Average True Range; Wilder's volatility indicator that does not show trend direction."
+    ],
+    [
+     "Stopping Premium",
+     "The net effect of a stop-loss rule on expected returns, which depends on the return process and sampling frequency."
+    ],
+    [
+     "Volatility Scaling",
+     "Adjusting risk size in inverse proportion to current volatility."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ناسازگاری تایم‌فریم تحلیل و حد ضرر: ریسک هەڵبژاردنی ئاسۆی کاتیی نەگونجاو",
+   "dek": "فێرکاریی پێوانەکردنی ناسازگاری لە نێوان ئاسۆی گریمانە، تایم‌فریمی شیکاری و مەودای حد ضرر، بە ئەژمارکردنی هەنگاو بە هەنگاو لەسەر دابەزینی دیسەمبەری بیت‌کۆین و بەڵگە توێژینەوەییەکان دەربارەی بەهای حد ضرر لە ئاسۆ جیاوازەکاندا.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دابەزینی دوو ڕۆژەی بیت‌کۆین و کەمبوونەوەی ترس لە پشکەکان",
+     "t": [
+      "لە گرێبەستی بەردەوامی BTC/USDTی بایننس، نرخ لە 58,900 دۆلار لە 2ی دیسەمبەری 2026 گەیشتە 45,474 دۆلار لە 4ی دیسەمبەر؛ دابەزینێکی 22.8 لەسەدی لە دوو ڕۆژدا. نرخ لە 5ی دیسەمبەر تا 40,797 دۆلاریش دابەزی و بەیانیی 15ی دیسەمبەر نزیکەی 44,200 دۆلار مامەڵەی پێوە دەکرا.",
+      "داتاکانی ماڵپەڕەکە نیشان دەدات بیت‌کۆین لە 22ی دیسەمبەر لەسەر 48033.77 دۆلار داخرا؛ گۆڕانکاریی هەفتانەکەی 8.41 لەسەد و گۆڕانکاریی مانگانەکەی -21.6 لەسەد بوو. لە بازاڕی پشکدا، پێنوێنی VIX کە لە 10ی دیسەمبەر نزیکەی 26 بوو، لە 21ی دیسەمبەر گەیشتە 17.0 و گۆڕانکاریی مانگانەکەی -52.63 لەسەد بوو.",
+      "لەو جۆرە گۆڕانکارییەی ڕژێمی نوساندا، زۆرێک لە مامەڵەکاران نەک بەهۆی شیکاریی هەڵە، بەڵکو بەهۆی نەگونجانی ئاسۆی شیکاری لەگەڵ مەودای حد ضرر زیان دەکەن؛ بابەتی ئەم وتارە هەر ئەم ناسازگارییەیە."
+     ]
+    },
+    {
+     "h": "چەمک: هەر تایم‌فریمێک نۆیز (دەنگەدەنگ)ی تایبەت بە خۆی هەیە",
+     "t": [
+      "هەر بیرۆکەیەکی مامەڵەکردن سێ بەشی کاتیی هەیە: ئاسۆی گریمانە (ماوەی پێویست بۆ هاتنەدیی سیناریۆکە)، تایم‌فریمی شیکاری (نەخشەیەک کە گریمانەکەی لەسەر بنیات نراوە) و تایم‌فریمی ریسک (نوسانێک کە حد ضرر لەسەر بنەمای ئەو دیاری کراوە). ناسازگاری واتە ئەم سێیە لە یەک خێزان نەبن.",
+      "حاڵەتی یەکەم: شیکاری لەسەر نەخشەی ڕۆژانە یان چوار کاتژمێری، بەڵام حد ضرر بە نوسانی پازدە خولەکی. حد ضرر دەکەوێتە ناو مەودای نۆیزە ئاساییەکانی ئاسۆی گریمانە و پێش تاقیکردنەوەی گریمانەکە چالاک دەبێت. حاڵەتی دووەم پێچەوانەیە: شیکاریی کورت‌خایەن لەگەڵ حد ضرری درێژخایەن؛ ریسکی هەر مامەڵەیەک گەورە دەبێت و قەبارەی پۆزیشن یان زۆر بچووک یان زۆر پڕریسکی دەبێت.",
+      "پێنوێنی تێکڕای مەودای ڕاستەقینە (ATR) کە ویڵدەر دایمەزراند، مەودای نوسان لە هەر تایم‌فریمێکدا دەپێوێت؛ ویڵدەر نەرمکردنەوەی 14 خولی پێشنیار کردووە. ATR ئاراستەی ڕەوتەکە نیشان نادات و تەنها پلەی نوسان دەپێوێت، هەر بۆیە ئامرازێکی گونجاوە بۆ هاوتاکردنی حد ضرر لەگەڵ تایم‌فریم."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: ئاسۆی کاتی، بەهای حد ضرر دیاری دەکات",
+     "t": [
+      "کامینسکی و لۆ (Kaminski & Lo, 2014) نیشانی دەدەن کە لەژێر گریمانەی هەنگاوی هەڕەمەکیدا، یاسای حد ضرر هەمیشە قازانجی چاوەڕوانکراو کەمدەکاتەوە؛ بەڵام لە پرۆسەکاندا وەک مۆمێنتۆم یان گۆڕانی ڕژێم دەتوانێت «قازانجی وەستان»ی ئەرێنی دروست بکات. خاڵی سەرەکییان ئەوەیە کە لە فریکوێنسییە نموونەییەکانی درێژتردا، هەندێک سیاسەتی حد ضرر دەتوانن قازانجی چاوەڕوانکراو زیاد بکەن؛ لە تاقیکردنەوەکەیاندا لەسەر ئاتی S&P، قازانج تا 1.5 لەسەد زیاد و نوسان 5 لەسەد کەم بووەوە.",
+      "مۆسکۆویتز، ئۆی و پێدەرسن (Moskowitz, Ooi & Pedersen, 2012) لە 58 ئامێری نەقدکراودا سەقامگیریی قازانجیان لە ئاسۆی 1 تا 12 مانگ دۆزییەوە کە لە ئاسۆ درێژترەکاندا تا ڕادەیەک دەگەڕێتەوە. واتە پێکهاتەی قازانج بە ئاسۆوە بەندە و حد ضررێک کە بۆ ئاسۆیەک لۆژیکییە، لە ئاسۆیەکی تردا لەوانەیە بە ئاراستەی پێچەوانە کار بکات.",
+      "ئۆسلەر (Osler, 2005) نیشانی دا نرخەکان لەو ئاستەکانەی کە فەرمانەکانی حد ضرر تێیاندا چڕ بوونەتەوە، بە خێراییەکی نائاسایی دەجوڵێن و حد ضررەکان هەندێک جار بە شەپۆل چالاک دەبن؛ ئەنجامەکانی ئەو بۆ چەند کاتژمێرێک مانادارە، نەک چەند ڕۆژ. کەواتە حد ضررە کورت‌خایەنەکان لە ئاستە ئاشکراکاندا، زیاتر لە هەموو شتێک لە بەرامبەر ئەم لافاوانەدا لاوازن.",
+      "مۆرێیرا و مویر (Moreira & Muir) نیشانیان دا ئەو پۆرتفۆیانەی کە لە کاتی نوسانی بەرزدا ریسکی کەمتر وەردەگرن، ڕێژەی شارپی بەرزتریان هەیە، چونکە گۆڕانکارییەکانی نوسان بە گۆڕانکاریی گونجاوی قازانجی چاوەڕوانکراو قەرەبوو ناکرێتەوە. ئەم دۆزینەوەیە پشتیوانیی ڕێکخستنی مەودای حد ضرر و قەبارەی پۆزیشن لەگەڵ نوسانی ئێستادایە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: هاوتەریبکردنی ئاسۆ، حد ضرر و قەبارە",
+     "t": [
+      "ئاسۆی گریمانە پێش چوونەژوورەوە بە زمانی کات بنووسن (بۆ نموونە «چەند ڕۆژ تا دوو هەفتە») و تایم‌فریمی شیکاری لەگەڵیدا بگونجێنن.",
+      "حد ضرر بە ATRی هەمان تایم‌فریمی شیکاری بپێون، نەک تایم‌فریمی چوونەژوورەوە؛ چوونەژوورەوەی وردتر لەسەر نەخشەی بچووکتر ڕێگەپێدراوە، بەڵام پێوەری ریسک دەبێت لە نەخشەی شیکارییەوە بێت.",
+      "قەبارەی پۆزیشن لە دابەشکردنی ریسکی ڕیاڵی جێگیر بەسەر مەودای حد ضرر بەدەست بهێنن تا بە گەورەبوونی نوسان، قەبارەکە بە خۆکاری بچووک ببێتەوە.",
+      "حد ضرر پێش چوونەژوورەوە تۆمار بکەن؛ تاقیکردنەوەی ڕیچاردز و هاوکارانی نیشانی دا توانای پابەندبوونی پێشوەختە بە فرۆشتنی خۆکار لە زیاندا، کاریگەریی ئارەزووی هێشتنەوەی زیان (Disposition Effect) کەمدەکاتەوە.",
+      "ئەگەر حد ضرر بە هاوتای ئاسۆ، ریسکی ڕیاڵیی قابیلی قبووڵ نادات، ڕێگەی ڕاست بچووککردنەوەی قەبارەیە، نەک نزیککردنەوەی حد ضرر لە نۆیز."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: یەک گریمانە، دوو حد ضرر",
+     "t": [
+      "هەنگاوی 1، پێداچوونەوەی داتا: دابەزین لە 58,900 بۆ 45,474 دۆلار یەکسانە بە 22.79- لەسەد کە لەگەڵ ژمارەی 22.8 لەسەدی ڕاپۆرتەکەدا گونجاوە. تا بنکەی 40,797 دۆلار، دابەزین لە خاڵی دەستپێکەوە گەیشتە 30.74- لەسەد.",
+      "هەنگاوی 2، گریمانەی چوار کاتژمێری: هەژماری گریمانەیی 10,000 دۆلار، ریسکی گریمانەیی 1 لەسەد واتە 100 دۆلار، و ATRی چوار کاتژمێریی گریمانەیی 2 لەسەد. حد ضرر 1.5 هێندەی ATR واتە 3 لەسەد مەودا؛ قەبارەی پۆزیشن 3333.33 دۆلار دەبێت.",
+      "هەنگاوی 3، حد ضرری نەگونجاو: هەمان گریمانە، بەڵام حد ضرر بە نەخشەی پازدە خولەکی. هەر کەندڵێکی چوار کاتژمێری 16 کەندڵی پازدە خولەکییە و ئەگەر لەژێر گریمانەی هەنگاوی هەڕەمەکیدا نوسان بە ڕەگی دووەمی کات پێوانە بکرێت، نوسانی پازدە خولەکی نزیکەی یەک لەسەر چوار، واتە 0.5 لەسەد دەبێت. حد ضرر 1.5 هێندەی ئەو 0.75 لەسەد دەبێت.",
+      "هەنگاوی 4، دەرەنجام: بۆ هەمان ریسکی 100 دۆلاری، قەبارەی پۆزیشن دەگاتە 13333.33 دۆلار، واتە 4 هێندە؛ لە کاتێکدا مەودای حد ضرر تەنها 0.375ی ATRێکی چوار کاتژمێرییە و لە نۆیزە ئاساییەکانی هەمان ئاسۆ کە گریمانەکەی لەسەر بنیات نراوە، بە ئاسانی چالاک دەبێت.",
+      "هەنگاوی 5، تاقیکردنەوەی پەستان بە دابەزینی دیسەمبەر: جوڵەی 22.8 لەسەدیی دوو ڕۆژە بەرامبەرە بە 7.6 هێندەی حد ضرری سێ لەسەدی و 30.4 هێندەی حد ضرری 0.75 لەسەدی. لە کەلێنەکانی نرخدا، پۆزیشنی چوار هێندە گەورەتر، خلیسکانی جێبەجێکردنیش چوار هێندە گەورەتر دەکات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی ریسک و ئەو هەڵانەی کە دەبێت لێیان بەدوور بین",
+     "t": [
+      "یاسای ڕەگی دووەمی کات تەنها نزیکەییە؛ لە بازاڕەکانی خاوەن مۆمێنتۆم یان گۆڕانی ڕژێمدا، نوسانی ئاسۆ درێژترەکان دەتوانێت لەم پێوانەیە زیاتر بێت. ATRی هەر تایم‌فریمێک ڕاستەوخۆ بپێون.",
+      "گۆڕانکاریی -52.63 لەسەدیی VIX لە مانگێکدا نیشان دەدات نوسان ڕژێمێکی جێگیری نییە؛ حد ضررێک کە لە هەفتەی پڕپەستاندا ڕێکخراوە، لە هەفتەی ئارامدا لەوانەیە زۆر دوور بێت و بەپێچەوانەوە.",
+      "حد ضرر لە ئاستە ئاشکرا و بازنەییەکاندا دانەنێن و ئەگەری خلیسکان لە کەلێنەکاندا لە ریسکی ڕیاڵیدا لەبەرچاو بگرن. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئاسۆی گریمانەم بە زمانی کات نووسیوە.",
+    "تایم‌فریمی شیکاری لەگەڵ ئاسۆی گریمانە گونجاوە.",
+    "مەودای حد ضرر لە ATRی تایم‌فریمی شیکارییەوە هاتووە، نەک تایم‌فریمی چوونەژوورەوە.",
+    "قەبارەی پۆزیشن لە ریسکی ڕیاڵیی جێگیر دابەشکراو بەسەر مەودای حد ضرر ئەژمار کراوە.",
+    "سیناریۆی کەلێنی نرخ و خلیسکانم لە ریسکدا لەبەرچاو گرتووە."
+   ],
+   "mistakes": [
+    "شیکاریی ڕۆژانە بە حد ضررێک کە لەسەر نەخشەی پێنج خولەکی دانراوە.",
+    "گەورەکردنی قەبارەی پۆزیشن بە بیانووی حد ضرری نزیک.",
+    "جێگیر هێشتنەوەی مەودای حد ضرر لە کاتێکدا ڕژێمی نوسان گۆڕاوە.",
+    "گواستنەوەی حد ضرر دوای چوونەژوورەوە لە جیاتی تۆمارکردنی پێش مامەڵەکە."
+   ],
+   "terms": [
+    [
+     "Average True Range (ATR)",
+     "تێکڕای مەودای ڕاستەقینە؛ پێنوێنی نوسانی ویڵدەر کە ئاراستەی ڕەوتەکە نیشان نادات."
+    ],
+    [
+     "Stopping Premium",
+     "کاریگەریی پوختی یاسای حد ضرر لەسەر قازانجی چاوەڕوانکراو کە بە پرۆسەی قازانج و فریکوێنسیی نموونەگرتنەوە بەندە."
+    ],
+    [
+     "Volatility Scaling",
+     "ڕێکخستنی قەبارەی ریسک بە ڕێژەی پێچەوانە لەگەڵ نوسانی ئێستا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1577,5 +1749,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:07:08+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:07:14+00:00"
+  }
  }
 }

@@ -340,6 +340,172 @@
      "پدیده‌ای که در آن بازار تغییرات متنی گزارش‌های مالی را با تأخیر در قیمت منعکس می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "10-K Annual Report Textual Changes and Future Returns: The Lazy Prices Research",
+   "dek": "Understand why changes in the language and structure of 10-K annual reports compared to the previous year contain information about future earnings, risk, and returns that the market absorbs slowly, and how to measure the textual similarity of two reports with a simple calculation; just on the eve of the 2026 annual report filing season.",
+   "sections": [
+    {
+     "h": "Context: The Annual Report Filing Season Has Begun",
+     "t": [
+      "U.S. companies are currently preparing their 10-K annual report drafts. A December 21 analysis by the law firm Mayer Brown reminds us that in 2026, the \"Management's Discussion and Analysis\" (MD&A) section was the most frequent subject of SEC staff comments, and companies must address risks such as tariff clawback claims and the use of artificial intelligence by cyber attackers.",
+      "Another analysis on December 8 recommends that risk factors be revised based on the company's actual experience with tariffs, that risks that have occurred should not be described as hypothetical, and that instead of adding generic risk factors, developments specific to each business should be written. This means the text of many of this year's 10-Ks will truly change.",
+      "Meanwhile, the market is at peak activity: The S&P 500 closed at 7349.16 on December 21, and the Nasdaq 100 has a one-year return of 11.51%; an environment where investor attention is focused more on price and rapid news than on hundreds of pages of text."
+     ]
+    },
+    {
+     "h": "Concept: Laziness in Reporting and Laziness in Pricing",
+     "t": [
+      "An annual report is a recurring document: a large portion of the text each year is copied almost verbatim from the previous year. When management rewrites sections such as risk factors, legal proceedings, or MD&A, something has usually happened in the business that is worth mentioning; and this change is often a sign of bad news.",
+      "\"Lazy Prices\" means the market does not price these changes on the day of publication because line-by-line comparison of two long documents is costly. The measurement tool is simple: textual similarity of two consecutive reports, for example using the Jaccard index or cosine similarity; the lower the similarity, the greater the change."
+     ]
+    },
+    {
+     "h": "Research Evidence: Textual Change, Future Returns, and Profitability",
+     "t": [
+      "Cohen, Malloy & Nguyen (2020) in the Journal of Finance showed that changes in the language and structure of financial reports have strong implications for future returns: a portfolio that sells \"changers\" and buys \"non-changers\" has generated up to 188 basis points of monthly alpha. 10-K changes predict earnings, profitability, future news, and even corporate bankruptcy, and because no effect is seen on the day of publication, the authors consider it a sign of investor inattention.",
+      "Loughran & McDonald (2011) showed that word lists from other disciplines misclassify common words in financial texts; nearly three-quarters of the words that the Harvard dictionary considers negative are not negative in a financial context. They built an alternative negative list and five other lists that are the basis of financial text analysis today.",
+      "Li (2008) showed that the annual reports of less profitable companies are harder to read and that companies with more readable reports have more persistent positive earnings; thus, text length and complexity, like its change, carry information."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Structured Comparison of Two Consecutive Reports",
+     "t": [
+      "Compare sections separately: Risk factors, legal proceedings, and MD&A have the highest information content.",
+      "Calculate the similarity index (Jaccard or cosine) for each section and compare it with the company's own historical average and that of its peers.",
+      "Use financial word lists to measure tone, not general dictionaries.",
+      "Record changes in length and readability as well; a sudden increase in complexity alongside a drop in earnings is a separate warning sign.",
+      "This year, changes related to tariffs, artificial intelligence, and cybersecurity are common across many companies; measure the change relative to peers so that mandatory general rewrites are not confused with company-specific news."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Jaccard Similarity and Reported Alpha Scale",
+     "t": [
+      "Step one, hypothetical data: The risk factors section last year had 400 unique words and this year has 440 unique words, and 360 words are common between the two years. The size of the union of the two sets is 480 words.",
+      "Step two: The Jaccard similarity is 0.75; meaning 0.25 of the words in the two sections are different. If the historical average for this same company is, for example, 0.95, this section has clearly been rewritten.",
+      "Step three, effect scale: The ceiling of the reported alpha is 188 basis points per month, which simply and without compounding, amounts to about 2256 basis points or 22.56 percent per year. This figure is the maximum of a long-short portfolio in the historical sample, not the expected return for a single stock.",
+      "Step four, readability: If the length of the hypothetical report increases from 60,000 to 75,000 words, it has grown by 25 percent; according to Li's finding, such an increase accompanied by a drop in earnings warrants closer examination."
+     ]
+    },
+    {
+     "h": "Execution Risk and Mistakes to Avoid",
+     "t": [
+      "Not every textual change is bad news; changes in format, new regulatory requirements, or corporate mergers also lower similarity. Before drawing conclusions, read the reason for the rewrite.",
+      "Harvey, Liu, and Zhu have warned that with hundreds of factors tested, a new factor must have a t-statistic higher than 3.0 and many findings are likely false; therefore, after the public release of an anomaly, it is logical to expect its effect to diminish.",
+      "This method is a research tool for understanding textual information, and its result for a specific company is not definitive. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Place this year's 10-K and last year's side-by-side, section by section.",
+    "Calculate the similarity index of each section and compare it with the company's history.",
+    "Measure the tone with a financial word list.",
+    "Record the change in the report's length and readability.",
+    "Separate general rewrites caused by regulations from company-specific changes."
+   ],
+   "mistakes": [
+    "Relying on a news summary and not reading the full text of risk factors.",
+    "Using a general dictionary to measure the tone of financial texts.",
+    "Equating the monthly alpha of a research portfolio with the expected return of a single stock.",
+    "Interpreting every format or regulatory change as negative news."
+   ],
+   "terms": [
+    [
+     "Form 10-K",
+     "The comprehensive annual report of U.S. companies to the SEC, including financial statements, risk factors, and management analysis."
+    ],
+    [
+     "Jaccard Similarity",
+     "The ratio of the number of common elements of two sets to the total number of elements in their union; a measure for the similarity of two texts."
+    ],
+    [
+     "Lazy Prices",
+     "A phenomenon in which the market reflects textual changes in financial reports in prices with a delay."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "گۆڕانکارییەکانی دەقی ڕاپۆرتی ساڵانەی 10-K و قازانجی داهاتوو: توێژینەوەی Lazy Prices",
+   "dek": "تێبگە لەوەی بۆچی گۆڕینی زمان و پێکهاتەی ڕاپۆرتی ساڵانەی 10-K بەراورد بە ساڵی پێشوو، زانیاری لەسەر قازانج، مەترسی و قازانجی داهاتوو لەخۆ دەگرێت کە بازاڕ بە خاوی هەستی پێ دەکات، و چۆن هاوشێوەیی دەقی دوو ڕاپۆرت بە ژمێرەیەکی سادە هەڵدەسەنگێنیت؛ ڕێک لە ئاستانەی وەرزی بڵاوکردنەوەی ڕاپۆرتە ساڵانەکانی 2026.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: وەرزی نووسینی ڕاپۆرتە ساڵانەکان دەستی پێ کردووە",
+     "t": [
+      "کۆمپانیا ئەمریکییەکان ئەم ڕۆژانە ڕەشنووسی ڕاپۆرتی ساڵانەی 10-K ئامادە دەکەن. شیکاریی دامەزراوەی یاسایی مایر براون لە 21ی دیسەمبەر بیر دەخاتەوە کە لە 2026 بەشی «شیکاریی بەڕێوەبەرایەتی» (MD&A) زۆرترین بابەتی تێبینیی شارەزایانی SEC بووە و کۆمپانیاکان دەبێت مەترسییەکانی وەک داوای گەڕاندنەوەی باج و بەکارهێنانی زیرەکیی دەستکرد لەلایەن هێرشبەرانی سایبەرییەوە تاوتوێ بکەن.",
+      "شیکارییەکی دیکە لە 8ی دیسەمبەر پێشنیار دەکات هۆکارەکانی مەترسی لەسەر بنەمای ئەزموونی ڕاستەقینەی کۆمپانیاکان لە باج پێداچوونەوەیان بۆ بکرێت، ئەو مەترسییەی ڕوویداوە بە گریمانەیی وەسف نەکرێت و لە جیاتی زیادکردنی هۆکاری مەترسیی گشتی، گۆڕانکارییە تایبەتەکانی هەر کار و کاسبییەک بنووسرێت. واتە دەقی زۆرێک لە 10-Kەکانی ئەمساڵ بەڕاستی دەگۆڕێت.",
+      "لە هەمان کاتدا بازاڕ لە لووتکەی چالاکیدایە: S&P 500 لە 21ی دیسەمبەر لەسەر 7349.16 خاڵ داخرا و نزدک 100 قازانجی ساڵانەی 11.51٪ی هەیە؛ ژینگەیەک کە سەرنجی وەبەرهێنەر زیاتر لەسەر نرخ و هەواڵی خێرایە نەک دەقی سەدان لاپەڕەیی."
+     ]
+    },
+    {
+     "h": "چەمک: تەمبەڵی لە ڕاپۆرتنووسین و تەمبەڵی لە نرخدا",
+     "t": [
+      "ڕاپۆرتی ساڵانە بەڵگەنامەیەکی دووبارەبووەوەیە: بەشێکی گەورەی دەقی هەر ساڵێک نزیکەی بە تەواوی لە ساڵی پێشوو کۆپی دەکرێت. کاتێک بەڕێوەبەرایەتی بەشەکانی وەک هۆکارەکانی مەترسی، سکاڵای یاسایی یان MD&A دەنووسێتەوە، بەزۆری ڕووداوێک لە کار و کاسبییەکەدا ڕوویداوە کە شایەنی باسە؛ و ئەم گۆڕانکارییە زۆرجار نیشانەی هەواڵی خراپە.",
+      "«نرخە تەمەڵەکان» (Lazy Prices) واتە بازاڕ ئەم گۆڕانکارییانە لە ڕۆژی بڵاوکردنەوەدا نرخ بۆ دانانێت، چونکە بەراوردکردنی دێڕ بە دێڕی دوو بەڵگەنامەی درێژ تێچووی زۆرە. ئامێری هەڵسەنگاندن سادەیە: هاوشێوەیی دەقی دوو ڕاپۆرتی بەدوایەکداهاتوو، بۆ نموونە بە پێوەرەی جاکارد یان هاوشێوەیی کۆسینوسی؛ هەرچەند هاوشێوەیی کەمتر بێت، گۆڕانکاری زیاترە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: گۆڕانی دەق، قازانج و قازانجی داهاتوو",
+     "t": [
+      "کۆهێن، ماڵۆی و نگوین (Cohen, Malloy & Nguyen, 2020) لە Journal of Finance نیشانیان دا گۆڕینی زمان و پێکهاتەی ڕاپۆرتە داراییەکان دەرەنجامی بەهێزی بۆ قازانجی داهاتوو هەیە: ئەو پۆرتفۆلیۆیەی «گۆڕەرەکان» دەفرۆشێت و «نەگۆڕەکان» دەکڕێت تا 188 خاڵی بنەڕەتی ئاڵفای مانگانەی دروست کردووە. گۆڕانی 10-K قازانج، قازانجی داهاتوو، هەواڵی داهاتوو و تەنانەت مایەپووچبوونی کۆمپانیا پێشبینی دەکات، و چونکە کاریگەرییەک لە ڕۆژی بڵاوکردنەوەدا نابینرێت، نووسەران بە نیشانەی بێسەرنجیی وەبەرهێنەرانی دەزانن.",
+      "لافۆران و مەکدانڵد (Loughran & McDonald, 2011) نیشانیان دا پێرستی وشەیی بوارەکانی دیکە، وشە باوەکانی دەقە داراییەکان بە هەڵە پۆلێن دەکەن؛ نزیکەی سێ چارەکی ئەو وشانەی فەرهەنگی هارڤارد بە نەرێنی دەزانێت لە دەقی داراییدا نەرێنی نین. ئەوان پێرستی نەرێنیی جێگرەوە و پێنج پێرستی دیکەیان دروست کرد کە ئەمڕۆ بنەمای شیکاریی دەقی داراییە.",
+      "لی (Li, 2008) نیشانی دا ڕاپۆرتی ساڵانەی کۆمپانیا کەم قازانجەکان خوێندنەوەی سەختترە و ئەو کۆمپانیایانەی ڕاپۆرتی خوێندراوەتریان هەیە، قازانجی ئەرێنیی بەردەوامتریان هەیە؛ کەواتە درێژی و ئاڵۆزیی دەقیش وەک گۆڕانکارییەکەی هەڵگری زانیارییە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: بەراوردکردنی پێکهاتەیی دوو ڕاپۆرتی بەدوایەکداهاتوو",
+     "t": [
+      "بەشەکان بە جیا بەراورد بکەن: هۆکارەکانی مەترسی، سکاڵای یاسایی و MD&A زۆرترین باری زانیارییان هەیە.",
+      "پێوەری هاوشێوەیی (جاکارد یان کۆسینوسی) بۆ هەر بەشێک هەژمار بکەن و لەگەڵ تێکڕای مێژوویی هەمان کۆمپانیا و هاوپیشەکان بەراورد بکەن.",
+      "بۆ هەڵسەنگاندنی تۆن، لە پێرستی وشەی دارایی کەڵک وەربگرن، نەک فەرهەنگە گشتییەکان.",
+      "گۆڕانی درێژی و خوێندراوەیی تۆمار بکەن؛ بەرزبوونەوەی لەناکاوی ئاڵۆزی لەپاڵ دابەزینی قازانج، نیشانەی هۆشداریی جیاوازە.",
+      "ئەمساڵ گۆڕانکارییەکانی پەیوەست بە باج، زیرەکیی دەستکرد و ئاسایشی سایبەری لە زۆرێک لە کۆمپانیاکان گشتییە؛ گۆڕانکارییەکە بەراورد بە هاوپیشەکان هەڵسەنگێنن تا نووسینەوە ناچارییە گشتییەکان لەگەڵ هەواڵی تایبەتی کۆمپانیا تێکەڵ نەبێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: هاوشێوەیی جاکارد و پێوانەی ئاڵفای ڕاپۆرتکراو",
+     "t": [
+      "هەنگاوی یەکەم، داتای گریمانەیی: بەشی هۆکارەکانی مەترسیی ساڵی پێشوو 400 وشەی تاک و ئەمساڵ 440 وشەی تاکی هەیە و 360 وشە لە نێوان دوو ساڵەکەدا هاوبەشە. قەبارەی کۆمەڵەی دوو کۆمەڵەکە 480 وشەیە.",
+      "هەنگاوی دووەم: هاوشێوەیی جاکارد یەکسانە بە 0.75؛ واتە 0.25ی وشەکانی دوو بەشەکە جیاوازە. ئەگەر تێکڕای مێژوویی هەمان کۆمپانیا بە گریمانە 0.95 بێت، ئەم بەشە بە ئاشکرا نووسراوەتەوە.",
+      "هەنگاوی سێیەم، پێوانەی کاریگەری: سەقفی ئاڵفای ڕاپۆرتکراو 188 خاڵی بنەڕەتییە لە مانگێکدا کە بە شێوەی سادە و بێ تێکەڵکردن، لە ساڵێکدا نزیکەی 2256 خاڵی بنەڕەتی یان 22.56٪ دەبێت. ئەم ژمارەیە زۆرترین ئاستی پۆرتفۆلیۆیەکی درێژ و کورت لە نموونەی مێژووییدا، نەک قازانجی چاوەڕوانکراو بۆ پشکێک.",
+      "هەنگاوی چوارەم، خوێندراوەیی: ئەگەر درێژیی ڕاپۆرتی گریمانەیی لە 60000 بۆ 75000 وشە بەرز ببێتەوە، 25٪ گەشەی کردووە؛ بەپێی دۆزینەوەکەی لی، چنین بەرزبوونەوەیەک لەگەڵ دابەزینی قازانج شایەنی لێکۆڵینەوەی وردترە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "هەموو گۆڕانکارییەکی دەقی هەواڵی خراپ نییە؛ گۆڕانی قالب، پێداویستییە تازەکانی ڕێساکان یان تێکەڵبوونی کۆمپانیاکان هاوشێوەیی کەم دەکاتەوە. پێش دەرەنجامگرتن، هۆکاری نووسینەوەکە بخوێنەرەوە.",
+      "هارڤی، لیو و ژو هۆشدارییان داوە کە بە سەدان هۆکاری تاقیکراوە، هۆکاری تازە دەبێت ئامارەی t سەرووی 3.0ی هەبێت و زۆرێک لە دۆزینەوەکان ئەگەری هەیە هەڵە بن؛ کەواتە دوای بڵاوکردنەوەی گشتیی نائاساییەک، چاوەڕوانیی کەمبوونەوەی کاریگەرییەکەی لۆژیکییە.",
+      "ئەم ڕێگەیە ئامێری توێژینەوەییە بۆ ناسینی زانیارییە دەقییەکان و دەرەنجامەکەی بۆ کۆمپانیایەکی تایبەت یەکلایی نییە. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "10-Kی ئەمساڵ و پارساڵ بەش بەش لە تەنیشت یەک دابنێن.",
+    "پێوەری هاوشێوەیی هەر بەشێک هەژمار بکەن و لەگەڵ مێژووی کۆمپانیا بەراورد بکەن.",
+    "تۆنەکە بە پێرستی وشەی دارایی هەڵسەنگێنن.",
+    "گۆڕانی درێژی و خوێندراوەیی ڕاپۆرتەکە تۆمار بکەن.",
+    "نووسینەوە گشتییەکانی سەرچاوەگرتوو لە ڕێساکان لە گۆڕانکارییە تایبەتەکانی کۆمپانیا جیا بکەنەوە."
+   ],
+   "mistakes": [
+    "تەنها پشت بەستن بە کورتەی هەواڵی و نەخوێندنەوەی دەقی تەواوی هۆکارەکانی مەترسی.",
+    "بەکارهێنانی فەرهەنگی وشەی گشتی بۆ هەڵسەنگاندنی تۆنی دەقە داراییەکان.",
+    "یەکخستنی ئاڵفای مانگانەی پۆرتفۆلیۆی توێژینەوەیی لەگەڵ قازانجی چاوەڕوانکراوی پشکێک.",
+    "لێکدانەوەی هەر گۆڕانکارییەکی قالب یان ڕێسایی وەک هەواڵی نەرێنی."
+   ],
+   "terms": [
+    [
+     "Form 10-K",
+     "ڕاپۆرتی ساڵانەی گشتگیری کۆمپانیا ئەمریکییەکان بۆ SEC کە بریتین لە ڕاپۆرتە داراییەکان، هۆکارەکانی مەترسی و شیکاریی بەڕێوەبەرایەتی."
+    ],
+    [
+     "Jaccard Similarity",
+     "ڕێژەی ژمارەی توخمە هاوبەشەکانی دوو کۆمەڵە بە ژمارەی کۆی توخمەکانی کۆمەڵەی ئەوان؛ پێوەرێک بۆ هاوشێوەیی دوو دەق."
+    ],
+    [
+     "Lazy Prices",
+     "دیاردەیەک کە تێیدا بازاڕ گۆڕانکارییە دەقییەکانی ڕاپۆرتە داراییەکان بە دواکەوتنەوە لە نرخدا ڕەنگ دەداتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1501,5 +1667,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:18:02+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:18:09+00:00"
+  }
  }
 }

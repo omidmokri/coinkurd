@@ -461,6 +461,174 @@
      "نوسان ضمنی بازدهی اوراق خزانهٔ آمریکا از اختیار معامله‌های یک‌ماهه؛ معادل VIX در بازار اوراق."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring Volatility Spillover from the US Bond Market to Global Markets",
+   "dek": "A tutorial on quantifying volatility spillover using the Diebold-Yilmaz index: from Forecast Error Variance Decomposition to directional spillover, using this week's data from US, German, and Japanese bonds.",
+   "sections": [
+    {
+     "h": "Context: A week of monetary policy decisions and synchronized yield movements",
+     "t": [
+      "The Federal Reserve raised rates by a quarter of a percentage point at its December meeting to 4.00 to 4.25 percent; however, in that same week, the US 10-year yield fell by 13 bp to 4.88 percent. By December 18, this yield returned to 4.98 percent, and FRED data on its website recorded it at 5.02 percent on December 21.",
+      "In the same period, the German 10-year yield (Bund) rose from above 3.15 percent on December 17 to above 3.22 percent on December 22, and the Bank of Japan raised rates by 25 bp to 1.50 percent, the highest level since 1995; the Japanese 10-year yield rose 3.41 bp on December 18 to reach 2.6939 percent.",
+      "In the stock market, the VIX volatility index closed at 17.0 on December 21; 30.92 percent lower than a week ago and 52.63 percent lower than a month ago. The DAX grew by 1.69 percent and the Nikkei 225 by 4.7 percent over the week. The question is: what share of these global movements is explained by US bond volatility?"
+     ]
+    },
+    {
+     "h": "Concept: Volatility spillover, interdependence, and the directional index",
+     "t": [
+      "Volatility Spillover means that a portion of a market's future uncertainty originates from shocks in another market. Engle, Ito, and Lin described this with the \"meteor shower\" metaphor: intraday volatility is transmitted from one market to the next, and their evidence generally rejects the competing hypothesis, the \"heat wave,\" where volatility only has local autocorrelation.",
+      "Diebold and Yilmaz converted this idea into an index. In a Vector Autoregression (VAR) model, Forecast Error Variance Decomposition (FEVD) shows what percentage of each market's forecast variance comes from shocks in other markets. The sum of off-diagonal shares divided by the total is the \"Total Spillover Index.\" In the 2012 version, the generalized framework is not sensitive to the ordering of variables and also provides directional spillover.",
+      "To measure bond volatility, the MOVE index is the common reference; it measures the implied volatility of yields from a basket of one-month options on two, five, ten, and thirty-year bonds and is sometimes called the \"VIX for bonds.\""
+     ]
+    },
+    {
+     "h": "Research evidence: Spillovers are jumpy and US monetary policy is the engine",
+     "t": [
+      "Diebold and Yilmaz found in global stock markets that return spillover has a smooth trend without jumps, but volatility spillover has no trend and shows clear jumps. In their 2012 study on stocks, bonds, currencies, and commodities in the US from January 1999 to January 2010, cross-market spillover was limited until the onset of the 2007 financial crisis and increased as the crisis intensified.",
+      "Miranda-Agrippino and Rey showed that US monetary tightening creates co-movement in international financial variables and leads to deleveraging of global financial intermediaries; even countries with floating exchange rates are exposed to similar financial spillovers. Neely also showed that the Federal Reserve's unconventional monetary policy announcements in 2008 and 2009 significantly reduced long-term international bond yields.",
+      "But every increase in correlation does not mean spillover. Forbes and Rigobon showed that heteroskedasticity biases correlation-coefficient-based spillover tests, and after correction, there is almost no increase in unconditional correlation; they called this \"Interdependence.\""
+     ]
+    },
+    {
+     "h": "Analytical framework: Constructing the spillover index in four steps",
+     "t": [
+      "Step 1, Data: Construct a daily volatility series for each market (e.g., the daily range of 10-year yields or implied volatility like MOVE and VIX).",
+      "Step 2, Model: Fit a VAR on the logarithm of volatilities and calculate the generalized FEVD for a specific horizon (e.g., ten days).",
+      "Step 3, Indices: Total spillover, spillover \"to others\" (sum of column minus diagonal), \"from others\" (sum of row minus diagonal), and net (the difference between the two).",
+      "Step 4, Rolling Window: Repeat the index in moving windows so that jumps, which according to Diebold and Yilmaz are the main feature of volatility spillover, can be seen; at the same time, to avoid the Forbes and Rigobon error, do not use raw correlation as a measure of spillover."
+     ]
+    },
+    {
+     "h": "Example using today's data: A hypothetical spillover table between US, German, and Japanese bonds",
+     "t": [
+      "Step 1, Actual movements: The Bund yield rose from 3.15 to 3.22 percent, meaning 7 bp; the US 10-year yield rose from 4.98 to 5.02 percent, meaning 4 bp. The VIX level before the weekly drop was about 24.61.",
+      "Step 2, Hypothetical FEVD table (percent, each row is a receiver and the sum of each row is 100): US from itself 70, from Germany 20, and from Japan 10; Germany from US 35, from itself 55, and from Japan 10; Japan from US 25, from Germany 15, and from itself 60. The sum of off-diagonal shares is 115 and the Total Spillover Index is 38.33 percent.",
+      "Step 3, US directional spillover: To others 60 and from others 30; so the US net spillover is positive 30, meaning it is a net transmitter.",
+      "Step 4, Zero-sum control: Germany's net is 35 minus 45, meaning negative 10, and Japan's net is 20 minus 40, meaning negative 20; the sum of nets becomes zero, which confirms the table's accuracy.",
+      "Step 5, Interpretation: The numbers in the table are hypothetical and only show the method. To measure it for real, the VAR must be fitted on the daily series; however, the pattern of synchronized yield movements this week, along with the Bank of Japan's rate hike, shows that the \"from others\" share for the US can also rise."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "“The bond market speaks less than the stock market, but when it speaks, the other markets usually fall silent.” — Omid Dabbaghchi Mokri",
+      "The spillover index is sensitive to the forecast horizon, window length, and definition of volatility, and the result of one estimate cannot be generalized without sensitivity testing. The MOVE index went from about 55 in late 2025 to 115 in early 2026; meaning the bond volatility regime became 2.09 times larger in less than a year, and the estimation window must encompass this regime change.",
+      "The correlation between MOVE and VIX is imperfect, and it is better to be one of several inputs, not an independent trading signal; high correlation on volatile days may also just be the effect of heteroskedasticity. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Construct the volatility series for each market with a consistent definition and aligned time interval.",
+    "Use generalized FEVD so that the ordering of variables does not change the result.",
+    "Set the sum of net spillovers to zero to control for errors.",
+    "Follow the index in a rolling window to see the jumps.",
+    "Mark monetary policy events (Federal Reserve, Bank of Japan) on the index chart."
+   ],
+   "mistakes": [
+    "Equating an increase in correlation with spillover.",
+    "Using Cholesky decomposition without testing variable ordering.",
+    "Generalizing the index of one window to all periods.",
+    "Relying on MOVE alone as a signal."
+   ],
+   "terms": [
+    [
+     "Spillover Index",
+     "The share of a market's forecast error variance that comes from shocks in other markets, as a percentage of the total."
+    ],
+    [
+     "FEVD",
+     "Forecast Error Variance Decomposition; shows which shocks contribute to the future uncertainty of a variable."
+    ],
+    [
+     "MOVE Index",
+     "Implied volatility of US Treasury yields from one-month options; equivalent to VIX in the bond market."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی بڵاوبوونەوەی نائارامی لە بازاڕی قەرزەکانەوە بۆ بازاڕە جیهانییەکان",
+   "dek": "فێرکاریی چەندێتی‌کردنی بڵاوبوونەوەی نائارامی بە بەکارهێنانی پێوەرەکانی دیبولد و ییلماز: لە خشتەی شیکاریی گۆڕانکاریی هەڵەی پێشبینیکراو (FEVD) تا بڵاوبوونەوەی ئاراستەدار، بە بەکارهێنانی داتاکانی ئەم هەفتەیەی قەرزەکانی ئەمریکا، ئەڵمانیا و ژاپۆن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: هەفتەی بڕیارە دراوییەکان و جووڵەی هاوکاتی سوودەکان",
+     "t": [
+      "بانکی ناوەندیی ئەمریکا (فیدراڵ ڕیزێڤ) لە کۆبوونەوەی دیسەمبەردا ڕێژەی سوودی بە چارەکێکی یەکەی سەدی بەرزکردەوە و گەیاندیە 4.00 بۆ 4.25 لەسەد؛ لەگەڵ ئەوەشدا لە هەمان هەفتەدا سوودی قەرزی دە ساڵەی ئەمریکا 13 خاڵی بنەڕەتی دابەزی و گەیشتە 4.88 لەسەد. تا 18ی دیسەمبەر ئەم سوودە جارێکی دیکە بۆ 4.98 لەسەد گەڕایەوە و داتای FRED لە ماڵپەڕەکەیدا لە 21ی دیسەمبەردا 5.02 لەسەدی تۆمار کردووە.",
+      "لە هەمان ماوەدا، سوودی قەرزی دە ساڵەی ئەڵمانیا (Bund) لە سەرووی 3.15 لەسەد لە 17ی دیسەمبەر گەیشتە سەرووی 3.22 لەسەد لە 22ی دیسەمبەر و بانکی ژاپۆن ڕێژەی سوودی بە 25 خاڵی بنەڕەتی بۆ 1.50 لەسەد بەرزکردەوە، کە بەرزترین ئاستە لە ساڵی 1995ەوە؛ سوودی قەرزی دە ساڵەی ژاپۆن لە 18ی دیسەمبەر 3.41 خاڵی بنەڕەتی بەرز بووەوە و گەیشتە 2.6939 لەسەد.",
+      "لە بازاڕی پشکەکاندا، پێوەری نائارامی VIX لە 21ی دیسەمبەر لەسەر 17.0 داخرا؛ 30.92 لەسەد کەمتر لە هەفتەیەک پێشتر و 52.63 لەسەد کەمتر لە مانگێک پێشتر. DAX لە هەفتەکەدا 1.69 و نیکی 225 لە هەفتەکەدا 4.7 لەسەد گەشەیان کرد. پرسیارەکە ئەوەیە: نائارامیی قەرزەکانی ئەمریکا چ بەشێکی ئەم جووڵە جیهانییانە ڕوون دەکاتەوە؟"
+     ]
+    },
+    {
+     "h": "چەمک: بڵاوبوونەوەی نائارامی، پەیوەندیی متقابل و پێوەری ئاراستەدار",
+     "t": [
+      "بڵاوبوونەوەی نائارامی (Volatility Spillover) واتە بەشێک لە نادڵنیایی داهاتووی بازاڕێک لە شۆکەکانی بازاڕێکی دیکەوە سەرچاوە بگرێت. ئینگڵ، ئیتۆ و لین ئەمەیان بە وێنەی «بارینی ئەستێرە» وەسف کرد: نائارامیی نێوان ڕۆژ لە بازاڕێکەوە بۆ بازاڕی دواتر دەگوازرێتەوە، و بەڵگەکانیان بەگشتی ئەو گریمانە ڕکابەرە ڕەت دەکەنەوە کە پێی وایە «شەپۆلی گەرما» تەنها پەیوەندیی ناوخۆیی هەیە.",
+      "دیبولد و ییلماز ئەم بیرۆکەیەیان کردە پێوەر. لە مۆدێلی خۆڕێکخەریی ڤێکتۆری (VAR)دا، شیکاریی گۆڕانکاریی هەڵەی پێشبینیکراو (FEVD) نیشان دەدات چەند لەسەدی گۆڕانکاریی پێشبینیکراوی هەر بازاڕێک لە شۆکەکانی بازاڕەکانی دیکەوە دێت. کۆی پشکەکانی دەرەوەی تیرەی سەرەکی دابەش بە کۆی گشتی، «پێوەری بڵاوبوونەوەی گشتی»یە. لە وەشانی 2012دا، چوارچێوەی گشتگیر بە ڕیزبەندیی گۆڕاوەکان هەستیار نییە و بڵاوبوونەوەی ئاراستەداریش دەدات.",
+      "بۆ پێوانەکردنی نائارامیی قەرزەکان، پێوەری MOVE سەرچاوەیەکی باوە؛ نائارامیی شاراوەی سوودەکان لە سەبەتەیەک لە بژاردەی کڕین و فرۆشتنی یەک مانگەی سەر قەرزەکانی دوو، پێنج، دە و سی ساڵە دەپێوێت و هەندێک جار بە «VIXی قەرزەکان» ناودەبرێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: بڵاوبوونەوەکان بە بازدان ڕوودەدەن و سیاسەتی دراویی ئەمریکا بزوێنەریەتی",
+     "t": [
+      "دیبولد و ییلماز لە بازاڕەکانی پشکی جیهانیدا بۆیان دەرکەوت بڵاوبوونەوەی سوودەکان ڕەوتێکی نەرم و بێ بازدانی هەیە، بەڵام بڵاوبوونەوەی نائارامی ڕەوتێکی نییە و بازدانی ئاشکرا نیشان دەدات. لە توێژینەوەی 2012دا لەسەر پشک، قەرز، دراو و کاڵا لە ئەمریکا لە کانوونی دووەمی 1999 تا کانوونی دووەمی 2010، بڵاوبوونەوەی نێوان بازاڕەکان تا دەستپێکی قەیرانی دارایی 2007 سنووردار بوو و بە توندبوونی قەیرانەکە زیادی کرد.",
+      "میراندا-ئاگرێپینۆ و ڕی نیشانیان دا کە توندکردنەوەی دراویی ئەمریکا هاوجووڵیی گۆڕاوە داراییە نێودەوڵەتییەکان دروست دەکات و دەبێتە هۆی کەمکردنەوەی قەرزی نێوەندگیرە داراییە جیهانییەکان؛ تەنانەت وڵاتانی خاوەن ڕێژەی ئاڵوگۆڕی دراوی مەلەوکەر (شناور)یش لە بەرامبەر بڵاوبوونەوە داراییە هاوشێوەکاندا بێبەری نین. نیلیش نیشانی دا کە ڕاگەیاندنەکانی سیاسەتی دراویی نائاسایی فیدراڵ ڕیزێڤ لە 2008 و 2009دا سوودی درێژخایەنی قەرزە نێودەوڵەتییەکانی بە شێوەیەکی بەرچاو کەم کردەوە.",
+      "بەڵام هەر بەرزبوونەوەیەکی پەیوەندی (Correlation) بە مانای بڵاوبوونەوە نییە. فۆربس و ڕیگۆبۆن نیشانیان دا کە نایەکسانیی گۆڕانکاری (Heteroskedasticity)، تاقیکردنەوەکانی بڵاوبوونەوەی پشت بەستوو بە کۆئەندامی پەیوەندی بە هەڵە دەبات و دوای ڕاستکردنەوە، نزیکەی هیچ بەرزبوونەوەیەک لە پەیوەندیی بێ مەرجدا نابینرێت؛ ئەوان ئەمەیان بە «پەیوەندیی متقابل» (Interdependence) ناوبرد."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: دروستکردنی پێوەری بڵاوبوونەوە لە چوار هەنگاودا",
+     "t": [
+      "هەنگاوی 1، داتا: بۆ هەر بازاڕێک زنجیرەیەکی نائارامیی ڕۆژانە دروست بکەن (بۆ نموونە مەودای ڕۆژانەی سوودی دە ساڵە یان نائارامیی شاراوە وەک MOVE و VIX).",
+      "هەنگاوی 2، مۆدێل: مۆدێلێکی VAR لەسەر لۆگاریتمی نائارامییەکان دابنێن و FEVDی گشتگیر بۆ ئاسۆیەکی دیاریکراو (بۆ نموونە دە ڕۆژ) حیساب بکەن.",
+      "هەنگاوی 3، پێوەرەکان: بڵاوبوونەوەی گشتی، بڵاوبوونەوەی «بۆ ئەوانی دیکە» (کۆی ستوونەکە کەمکردنی تیرەی سەرەکی)، «لە ئەوانی دیکەوە» (کۆی ڕیزەکە کەمکردنی تیرەی سەرەکی) و پوختەی ئەم دووانە.",
+      "هەنگاوی 4، پەنجەرەی خلیسکاو: پێوەرەکە لە پەنجەرە جووڵاوەکاندا دووبارە بکەنەوە تا بازدانەکان، کە بە وتەی دیبولد و ییلماز تایبەتمەندیی سەرەکیی بڵاوبوونەوەی نائارامییە، ببینرێت؛ هاوکات بۆ خۆبەدوورگرتن لە هەڵەی فۆربس و ڕیگۆبۆن، پەیوەندیی خاو مەکەنە پێوەری بڵاوبوونەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: خشتەی بڵاوبوونەوەی گریمانەیی لە نێوان قەرزەکانی ئەمریکا، ئەڵمانیا و ژاپۆن",
+     "t": [
+      "هەنگاوی 1، جووڵە ڕاستەقینەکان: سوودی Bund لە 3.15 بۆ 3.22 لەسەد واتە 7 خاڵی بنەڕەتی بەرز بووەوە؛ سوودی دە ساڵەی ئەمریکا لە 4.98 بۆ 5.02 لەسەد واتە 4 خاڵی بنەڕەتی. ئاستی VIX پێش دابەزینی هەفتانە نزیکەی 24.61 بووە.",
+      "هەنگاوی 2، خشتەی FEVDی گریمانەیی (لەسەد، هەر ڕیزێک وەرگرە و کۆی هەر ڕیزێک 100): ئەمریکا لە خۆی 70، لە ئەڵمانیا 20 و لە ژاپۆن 10؛ ئەڵمانیا لە ئەمریکا 35، لە خۆی 55 و لە ژاپۆن 10؛ ژاپۆن لە ئەمریکا 25، لە ئەڵمانیا 15 و لە خۆی 60. کۆی پشکەکانی دەرەوەی تیرەی سەرەکی 115 و پێوەری بڵاوبوونەوەی گشتی 38.33 لەسەد دەبێت.",
+      "هەنگاوی 3، بڵاوبوونەوەی ئاراستەداری ئەمریکا: بۆ ئەوانی دیکە 60 و لە ئەوانی دیکەوە 30؛ کەواتە پوختەی بڵاوبوونەوەی ئەمریکا ئەرێنی 30یە، واتە نێرەری پوختە.",
+      "هەنگاوی 4، کۆنترۆڵی کۆی سفر: پوختەی ئەڵمانیا 35 کەمکردنی 45 واتە نەرێنی 10 و پوختەی ژاپۆن 20 کەمکردنی 40 واتە نەرێنی 20یە؛ کۆی پوختەکان سفر دەبێت کە دروستیی خشتەکە پشتڕاست دەکاتەوە.",
+      "هەنگاوی 5، لێکدانەوە: ژمارەکانی خشتەکە گریمانەیین و تەنها ڕێگاکە نیشان دەدەن. بۆ پێوانەی ڕاستەقینە دەبێت VAR لەسەر زنجیرەی ڕۆژانە دابنرێت؛ بەڵام نەخشی جووڵەی هاوئاراستەی سوودەکان لەم هەفتەیەدا، لەگەڵ بەرزبوونەوەی ڕێژەی سوودی بانکی ژاپۆن، نیشان دەدات پشکی «لە ئەوانی دیکەوە» بۆ ئەمریکاش دەکرێت بەرز ببێتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بین",
+     "t": [
+      "«بازاڕی بۆند کەمتر لە بازاڕی پشک قسە دەکات، بەڵام کە قسە دەکات، زۆرجار بازاڕەکانی تر بێدەنگ دەبن.» — ئومێد دەباغچی مکری",
+      "پێوەری بڵاوبوونەوە بە ئاسۆی پێشبینیکردن، درێژیی پەنجەرەکە و پێناسەی نائارامی هەستیارە و ئەنجامی خەمڵاندنێک ناکرێت بەبێ تاقیکردنەوەی هەستیاری گشتی بکرێت. پێوەری MOVE لە نزیکەی 55 لە کۆتایی 2025 گەیشتە 115 لە سەرەتای 2026؛ واتە ڕژێمی نائارامیی قەرزەکان لە کەمتر لە ساڵێکدا 2.09 هێندە بوو و پەنجەرەی خەمڵاندنەکە دەبێت ئەم گۆڕانکاریی ڕژێمە لەخۆ بگرێت.",
+      "پەیوەندیی MOVE و VIX ناتەواوە و باشترە یەکێک بێت لە چەند دەرەنجامێک، نەک نیشانەی بازرگانیی سەربەخۆ؛ پەیوەندیی بەرز لە ڕۆژە پڕ نائارامییەکاندا ڕەنگە تەنها کاریگەریی نایەکسانیی گۆڕانکاری بێت. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "زنجیرەی نائارامیی هەر بازاڕێک بە پێناسەیەکی یەکسان و ماوەیەکی زمانیی هاوتەریب دروست بکەن.",
+    "لە FEVDی گشتگیر کەڵک وەربگرن تا ڕیزبەندیی گۆڕاوەکان ئەنجامەکە نەگۆڕێت.",
+    "کۆی پوختەی بڵاوبوونەوەکان بۆ کۆنترۆڵی هەڵە بە سفر دابنێن.",
+    "پێوەرەکە لە پەنجەرەی خلیسکاودا بەدواداچوون بکەن تا بازدانەکان ببینرێن.",
+    "ڕووداوەکانی سیاسەتی دراوی (فیدراڵ ڕیزێڤ، بانکی ژاپۆن) لەسەر نەخشەی پێوەرەکە نیشانە بکەن."
+   ],
+   "mistakes": [
+    "بە یەک زانینی بەرزبوونەوەی پەیوەندی لەگەڵ بڵاوبوونەوە.",
+    "بەکارهێنانی شیکاریی چۆلسکی بەبێ تاقیکردنەوەی ڕیزبەندیی گۆڕاوەکان.",
+    "گشتاندنی پێوەری پەنجەرەیەک بۆ هەموو خولەکان.",
+    "پشت بەستن بە MOVE بەتەنیا وەک نیشانە."
+   ],
+   "terms": [
+    [
+     "Spillover Index",
+     "پشکی گۆڕانکاریی هەڵەی پێشبینیکراوی بازاڕەکان کە لە شۆکەکانی بازاڕەکانی دیکەوە دێت، بە لەسەدی کۆی گشتی."
+    ],
+    [
+     "FEVD",
+     "شیکاریی گۆڕانکاریی هەڵەی پێشبینیکراو؛ نیشان دەدات نادڵنیایی داهاتووی گۆڕاوێک لە کام شۆکەوە دابین دەکرێت."
+    ],
+    [
+     "MOVE Index",
+     "نائارامیی شاراوەی سوودی قەرزەکانی خەزێنەی ئەمریکا لە بژاردەی کڕین و فرۆشتنی یەک مانگەی؛ هاوتای VIX لە بازاڕی قەرزەکاندا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2241,5 +2409,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:17+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:36+00:00"
+  }
  }
 }

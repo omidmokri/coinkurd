@@ -369,6 +369,90 @@
      "تفاوت قیمت فعال‌سازی سفارش با قیمتی که سفارش عملاً در آن اجرا می‌شود."
     ]
    ]
+  },
+  "en": {
+   "title": "Flash crashes of the Pound in October 2016 and the Yen in January 2019: An anatomy of currency Flash Crashes",
+   "dek": "Understand why, in a market with trillions of dollars in daily volume, a major currency pair can drop nearly 10 percent in less than a minute and recover minutes later; and quantify stop-loss slippage and forced liquidation thresholds using today's Pound and Yen data.",
+   "sections": [
+    {
+     "h": "Context: The Thursday afternoon shock of the Pound and Yen in the intervention zone",
+     "t": [
+      "On December 18, the Bank of England's Monetary Policy Committee kept interest rates at 4.00 percent with a 5-to-4 vote, while the market had priced in an 80 percent probability of a rate hike. According to BabyPips, upon the release of the decision, GBP/USD dropped from around 1.2800 to a daily low near 1.2714, then recovered the losses and closed the day about 0.30 percent higher.",
+      "This intraday drop was about 0.67 percent; a shock that is normal for a surprise news event. But the history of the currency market has recorded events with magnitudes more than ten times this figure, without any news of such weight being released at that moment. The reference rate for GBP/USD was recorded at 1.2786 on December 22, and the one-month change for the Pound has been -2.2 percent.",
+      "On the other hand, USD/JPY was recorded at 161.684 on December 22 with a monthly growth of 1.64 percent. MUFG, in its December 21 report, estimated its intervention vulnerability index at near 70 out of 100; this index was around 75 and 97 before the interventions of April and July 2026. The Yen short position of leveraged funds is now in the 38th percentile of the historical distribution, compared to the 87th and 99th percentiles at those two junctures."
+     ]
+    },
+    {
+     "h": "Concept: Currency flash crash; when liquidity collapses faster than price",
+     "t": [
+      "A flash crash (or flash event) is a very sharp movement in a range of a few seconds to a few minutes, most of which reverses quickly and is disproportionate to the fundamental information of that moment. The Committee on the Global Financial System of the Bank for International Settlements (BIS) considers the Pound event to have occurred in the early hours of Asian trading and describes it as the result of the coincidence of several factors, with high weight given to the time of day and \"mechanical amplifiers,\" including hedging flows related to options.",
+      "The mechanism can be seen as a four-link chain: the depth of the order book is thin during low-trading hours; an initial sell flow pushes the price to levels where stop-loss orders have accumulated; the execution of these orders and the delta hedging of options create fresh selling; and market makers pull back in the face of uninformed volatility. Osler showed that the currency rate trend becomes unusually fast when reaching stop-loss accumulation levels, and these orders sometimes trigger in waves, creating a price cascade.",
+      "“A sense of control in the market is a sweet illusion; the only things truly in your hands are the size of your entry, the place of your exit and the moment you step aside.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Anatomy of 2016 and 2019 and the role of algorithms",
+     "t": [
+      "Pound, October 7, 2016: Examination by Bank of England experts shows that the Pound to Dollar rate dropped nearly 10 percent in about 40 seconds, and most of this movement reversed in the next ten minutes. Prominent factors included the temporary withdrawal of some participants from market-making roles, selling to limit the risk of option positions, and the automatic halting of Pound futures contracts, which likely reduced spot market liquidity as well.",
+      "Yen, January 3, 2019: The Reserve Bank of Australia reports that in about 30 seconds, the Australian Dollar dropped about 7 percent against the Yen and 3 percent against the US Dollar, and the Yen strengthened 3 percent against the Dollar. Market conditions returned in a few minutes, and the bid-ask spread normalized in less than an hour. Liquidity was seasonally low at that hour of the day and that time of year, Japanese banks, which are part of the main market makers, were closed due to a public holiday, and retail brokers were liquidating loss-making client positions with automatic stop-loss orders.",
+      "Regarding the role of algorithmic trading, Chaboud and colleagues in the Journal of Finance showed that these trades improve price efficiency on average, and the high correlation of algorithmic strategies, at least on average, does not undermine market quality. However, Breedon and colleagues, in their review of the removal of the Swiss Franc ceiling in 2015, found that algorithmic traders withdrew liquidity and created uninformed volatility, while human traders acted in reverse. The common message is that the danger is not in the average, but in the tails of the distribution."
+     ]
+    },
+    {
+     "h": "Analytical framework: Four simultaneous conditions for the fragility of a currency pair",
+     "t": [
+      "Time and calendar: The gap between the New York close and the Tokyo open, holidays at one of the major centers, and year-end days; both events occurred in such a window.",
+      "One-sided and leveraged positioning: The higher the short or long position of leveraged funds and retail accounts in the higher percentiles of the historical distribution, the greater the fuel for forced liquidation; the positioning percentile metric in the MUFG report is an example of such a gauge.",
+      "Cluster of conditional orders: Round levels, obvious lows and highs, and the boundaries of option barriers are the gathering points for stop-losses and hedging.",
+      "Fragility of liquidity provision: Any sign of market maker withdrawal, a halt in the related futures market, or a sudden widening of the spread is a warning that the order book is no longer a shock absorber.",
+      "When three of these four conditions are simultaneously present, it is logical to determine the position size based on a gap scenario, not based on the stop-loss distance on the chart."
+     ]
+    },
+    {
+     "h": "Example on today's data: Stop-loss slippage in a 10 percent Pound crash scenario",
+     "t": [
+      "Step 1: Assume we have a hypothetical 100,000 Pound long position in GBP/USD at today's price of 1.2786 and a hypothetical stop-loss placed at 1.2700. The planned loss is 860 USD.",
+      "Step 2: If an event of the same magnitude as October 2016, i.e., a drop of nearly 10 percent, repeats, the price drops to about 1.1507. A market stop-loss order is executed at the best available price after being triggered, and in an empty order book, the best possible price may be near the bottom.",
+      "Step 3: With execution at 1.1507, the actual loss becomes 12,790 USD, which is 14.87 times the planned loss. For a hypothetical 50,000 USD account, this figure equals 25.58 percent of capital, while the initial plan showed only 1.72 percent risk.",
+      "Step 4, Yen: If the Yen strengthens 3 percent against the Dollar as in January 2019, USD/JPY reaches about 156.83 from 161.684. With a hypothetical 25x leverage, a 4 percent adverse move wipes out the entire margin, and a 7 percent move in AUD/JPY is equivalent to 175 percent of the margin; meaning forced liquidation occurs before the price reaches the bottom and itself becomes fuel for the cascade."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "A market stop-loss does not guarantee price; it only guarantees exit. In a flash crash, the distance from the trigger price to the execution price can be several times the distance from the stop-loss to the entry, and these very orders, in Osler's terms, exacerbate the trend.",
+      "High leverage during low-liquidity hours and before holidays shifts risk from the level of analysis to the level of market mechanics: a position whose analysis is correct may be forcibly closed before the price recovers. The rapid recovery of the price in both events does not restore an account that was previously liquidated.",
+      "The practical result of risk assessment based on the gap scenario is reducing position size, avoiding the nearest round levels for stop-losses, and being aware of the broker's liquidation policy. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Check the financial center holiday calendar and the shallow market hours before holding a position overnight.",
+    "Calculate the gap scenario loss, not just the loss to the stop-loss, as a percentage of the total account.",
+    "Monitor the positioning percentile of leveraged funds and intervention risk indices for exposed currencies.",
+    "Know the broker's policy regarding automatic liquidation, margin call level, and the type of stop-loss execution.",
+    "Do not place stop-losses exactly on round levels or obvious lows that everyone sees."
+   ],
+   "mistakes": [
+    "Assuming that the high liquidity of the currency market in the average also exists at every moment.",
+    "Equating the stop-loss distance with the maximum possible loss.",
+    "Using the same leverage in deep and shallow market hours.",
+    "Interpreting the rapid price recovery after a crash as a lack of risk, while forced liquidation has occurred before the recovery."
+   ],
+   "terms": [
+    [
+     "Flash Event",
+     "A very sharp and short price movement that largely reverses quickly and is not proportional to the fundamental news of that moment."
+    ],
+    [
+     "Stop-loss Cascade",
+     "A price cascade resulting from the successive triggering of accumulated stop-loss orders at levels close to each other."
+    ],
+    [
+     "Slippage",
+     "The difference between the order trigger price and the price at which the order is actually executed."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1552,5 +1636,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:11:56+00:00"
+  }
  }
 }

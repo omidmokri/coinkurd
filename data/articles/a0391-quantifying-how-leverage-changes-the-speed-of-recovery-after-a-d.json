@@ -484,6 +484,186 @@
      "لیکوییدیشن؛ بستن اجباری موقعیت اهرمی توسط صرافی یا کارگزار وقتی وجه تضمین کافی نیست."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the effect of leverage on recovery speed after a drawdown",
+   "dek": "A tutorial on quantifying the relationship between leverage, drawdown depth, and the time required to return to the previous peak; using this year's Bitcoin drawdown figures and the unprecedented volume of liquidations in Q4 2026.",
+   "sections": [
+    {
+     "h": "Context: Bitcoin's over 65% drawdown and deleveraging",
+     "t": [
+      "Following its all-time high of 126,199 USD in October 2025, Bitcoin reached an annual low of 40,832 USD on December 5 and traded at approximately 44,700 USD until December 18; meaning it fell more than 65% from its peak. According to site data, the price was 48,033.77 on December 22, with a one-year return of -45.8%.",
+      "In the same quarter, liquidations of Bitcoin long futures positions reached 9.97 billion USD. In the US stock market, margin account debt shrank by 119.3 billion USD in two months, with a decrease of 87.6 billion USD in November alone, which is the largest one-month drop recorded in FINRA data.",
+      "The contrast between the two markets is instructive: the Nasdaq 100 has risen 11.51% over one year according to site data, but the same mathematical logic that deepened the crypto leverage drawdown applies to any leveraged stock account."
+     ]
+    },
+    {
+     "h": "Concept: The asymmetry of drawdown and recovery and the leverage coefficient",
+     "t": [
+      "If capital drops by a fraction D, a return equal to D divided by (1 − D) is required to return to the previous peak. This relationship is convex: the deeper the drawdown, the faster the required return grows compared to the drawdown itself.",
+      "Leverage exacerbates this asymmetry twice. First, it magnifies the depth of the account drawdown approximately by the leverage coefficient. Second, it reduces the geometric growth rate via volatility drag; meaning the hole is deeper and the climb-out speed is slower.",
+      "Avellaneda and Zhang showed that the value of a leveraged fund with coefficient β includes the term ((β−β²)/2)∫σ²; for any β greater than one, this term is negative, and the holder has a negative position against the realized variance of the underlying asset."
+     ]
+    },
+    {
+     "h": "Research evidence: Path erosion, Kelly, and drawdown control",
+     "t": [
+      "Cheng and Madhavan provide a simple example: a 2x fund reaches 80 USD with a 10% index drop and returns to 96 USD the next day with a 10% index rise. The index reaches 99 from 100 on the same path; meaning the index loss is 1% and the fund loss is 4%. According to them, if volatility is high enough, the median investor experiences value erosion in the long run.",
+      "MacLean, Thorp, and Ziemba emphasize that betting more than the Kelly criterion is never profitable: by exceeding it, risk increases and long-term growth decreases; and because calculations are highly sensitive to mean estimation error, bet sizes should be chosen smaller.",
+      "Grossman and Zhou (1993) examined the optimal investment policy for those who do not want to lose more than a fixed percentage of their maximum wealth; in this policy, investment in the risky asset is proportional to the \"surplus\" Wt − αMt.",
+      "In the Bitcoin perpetual futures market, research on BitMEX data showed that traders who were liquidated had an average leverage of 60x, and to bring the daily probability of a margin call to 1%, the long position leverage should be about 3x."
+     ]
+    },
+    {
+     "h": "Analytical framework: Three numbers before choosing leverage",
+     "t": [
+      "The first number, account drawdown depth in a worst-case scenario: multiply the hypothetical underlying asset drop by the leverage coefficient. If the result approaches 100%, recovery is practically impossible.",
+      "The second number, approximate geometric growth rate: expected return multiplied by leverage, minus half the square of leverage multiplied by variance. The leverage that maximizes this number is the Kelly leverage, and beyond that, it leads to both lower growth and deeper drawdowns.",
+      "The third number, approximate recovery time: the natural logarithm of the \"recovery factor\" (one divided by one minus the drawdown) divided by the geometric growth rate gives the number of years required, assuming constant conditions.",
+      "The Grossman and Zhou drawdown control rule can be operationalized: if the maximum allowed drawdown is 20% (hypothetical), α is 0.8; the surplus at the wealth peak is 0.2 and reaches 0.1 after a 10% drop. Thus, the risky position size must be reduced to 0.5 times the initial level."
+     ]
+    },
+    {
+     "h": "Example using today's data: Bitcoin and a hypothetical account with three leverage levels",
+     "t": [
+      "Bitcoin's drawdown from peak to trough: one minus the ratio of 40,832 to 126,199 is 0.6764, meaning 67.64%. To return from the trough to the peak, a 209.07% gain was required; and even from the price of 48,033.77 USD, a 162.73% gain is still required.",
+      "Now consider a hypothetical account taking a position on an asset with an expected annual return of 0.08 and annual volatility of 0.20 (both hypothetical, with a variance of 0.04). The approximate geometric growth rate with 1x leverage is 0.06, with 2x leverage is 0.08, and with 3x leverage is 0.06 again. The Kelly leverage is 0.08 divided by 0.04, which is 2.",
+      "Now apply a sudden 30% drop in the underlying asset (hypothetical, in one step). The account drawdown with 1x, 2x, and 3x leverage is 0.3, 0.6, and 0.9 respectively, and the required recovery factor becomes 1.4286, 2.5, and 10; meaning the required return to break even is 42.86%, 150%, and 900%.",
+      "Recovery time using the natural logarithm of the recovery factor (0.3567, 0.9163, and 2.3026) divided by the growth rate of each leverage level: about 5.95 years with 1x leverage, about 11.45 years with 2x leverage, and about 38.38 years with 3x leverage. 2x leverage had the highest growth rate, but made recovery after the hit nearly twice as long."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Omid Dabbaghchi Mokri summarizes this point as follows: “Drawdown is measured in percentages but lived in time; the hardest part of a crash is not its depth but the length of the road back.”",
+      "Liquidation risk: With 60x leverage, a move of about 1.67% against the position wipes out the entire margin; in such a case, there is no \"recovery\" at all, because the account was closed before the price returned.",
+      "Estimation error: Kelly leverage is sensitive to the mean return; if the actual return is lower than the estimate, the chosen leverage falls above the optimal leverage, and both growth and recovery are harmed. For this reason, a fraction of Kelly is more reasonable.",
+      "The calculations in this article assume constant return and volatility, while real markets change regimes and drawdowns may be deeper than history. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Account drawdown depth in a hypothetical worst-case scenario, calculated before choosing leverage.",
+    "The return required to compensate for that drawdown, examined with the D divided by (1 − D) relationship.",
+    "Geometric growth rate of each leverage level, compared by subtracting volatility drag.",
+    "Chosen leverage is lower than the estimated Kelly leverage.",
+    "Rule for reducing position size after a drawdown, written down before entry.",
+    "Distance of the liquidation price from the entry price, compared with the daily volatility of the asset."
+   ],
+   "mistakes": [
+    "Assuming that a fifty percent drop is compensated by a fifty percent gain.",
+    "Increasing leverage after a drawdown to \"return sooner\" to the previous peak.",
+    "Choosing leverage based on good days' returns and ignoring volatility drag.",
+    "Relying on the largest historical drawdown as the definitive ceiling for future drawdowns."
+   ],
+   "terms": [
+    [
+     "Drawdown",
+     "Drawdown; the percentage distance of an account's value from its previous highest level."
+    ],
+    [
+     "Volatility Drag",
+     "Volatility drag; the reduction in geometric growth rate relative to the arithmetic mean, which grows with the square of leverage."
+    ],
+    [
+     "Kelly Criterion",
+     "Kelly criterion; the position size that maximizes the long-term logarithmic growth rate of wealth."
+    ],
+    [
+     "Liquidation",
+     "Liquidation; the forced closing of a leveraged position by an exchange or broker when there is insufficient margin."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمکردنەوەی کاریگەریی قەرز (Leverage) لەسەر خێرایی گەڕانەوە دوای دابەزینی سەرمایە",
+   "dek": "فێرکاریی کەمکردنەوەی پەیوەندیی نێوان قەرز، قووڵیی دابەزینی سەرمایە و کاتی پێویست بۆ گەڕانەوە بۆ لوتکەی پێشوو؛ بە بەکارهێنانی ئامارەکانی دابەزینی ئەمساڵی بیتکۆین و قەبارەی بێوێنەی لیکوییدیشنەکان لە چارەکی چوارەمی 2026.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دابەزینی زیاتر لە 65 لەسەدی بیتکۆین و کەمکردنەوەی قەرز",
+     "t": [
+      "بیتکۆین دوای گەیشتن بە لوتکەی مێژوویی 126,199 دۆلار لە ئۆکتۆبەری 2025، لە 5ی دیسەمبەردا گەیشتە نزمترین ئاستی ساڵانەی 40,832 دۆلار و تا 18ی دیسەمبەر بە نزیکەی 44,700 دۆلار مامەڵەی پێوە دەکرا؛ واتە زیاتر لە 65 لەسەد لە لوتکەکەی دوور کەوتەوە. بەپێی داتاکانی ماڵپەڕەکە، نرخ لە 22ی دیسەمبەر 48033.77 بووە و قازانجی ساڵانەکەی بە نێگەتیڤ 45.8 لەسەد تۆمار کراوە.",
+      "لە هەمان چارەکدا، لیکوییدیشنی پۆزیسیۆنەکانی کڕینی ئاتی (Futures) بیتکۆین گەیشتە 9.97 ملیار دۆلار. لە بازاڕی پشکەکانی ئەمریکاشدا، قەرزی هەژمارەکانی مارجین لە ماوەی دوو مانگدا 119.3 ملیار دۆلار بچووک بووەوە و تەنیا لە نۆڤەمبەردا 87.6 ملیار دۆلار کەم بووەوە، کە گەورەترین دابەزینی مانگانەی تۆمارکراوە لە داتاکانی FINRA.",
+      "دژایەتیی نێوان ئەم دوو بازاڕە جێگەی سەرنجە: ناسداک 100 بەپێی داتاکانی ماڵپەڕەکە لە ساڵێکدا 11.51 لەسەد بەرز بووەتەوە، بەڵام هەمان لۆژیکی بیرکاری کە دابەزینی قەرزیی کریپتۆی قووڵ کردەوە، بۆ هەر هەژمارێکی قەرزیی پشکەکانیش ڕاستە."
+     ]
+    },
+    {
+     "h": "چەمک: نایەکسانیی دابەزین و گەڕانەوە و کۆفیسیێنتی قەرز",
+     "t": [
+      "ئەگەر سەرمایە بە ئەندازەی کەرتێکی D دابەزێت، بۆ گەڕانەوە بۆ لوتکەی پێشوو پێویست بە قازانجێکی یەکسان بە D دابەشکردنی (1 − D) دەکات. ئەم پەیوەندییە چەماوەیە: هەرچەند دابەزینەکە قووڵتر بێت، ئەو قازانجەی بۆ قەرەبووکردنەوە پێویستە، خێراتر لە خودی دابەزینەکە گەشە دەکات.",
+      "قەرز (Leverage) ئەم نایەکسانییە دووجار توندتر دەکات. یەکەم، قووڵیی دابەزینی هەژمارەکە بە نزیکەیی بە ئەندازەی کۆفیسیێنتی قەرزەکە گەورە دەکات. دووەم، بە کێشانی نوسان (Volatility Drag) ڕێژەی گەشەی ئەندازەیی کەم دەکاتەوە؛ واتە هەم چاڵەکە قووڵترە و هەم خێرایی بەرزبوونەوەکە کەمترە.",
+      "ئەڤێلانێدا و ژانگ نیشانیان دا کە بەهای سندوقێکی قەرزی بە کۆفیسیێنتی β بریتییە لە ڕستەی ((β−β²)/2)∫σ²؛ بۆ هەر β-یەک گەورەتر لە یەک، ئەم ڕستەیە نێگەتیڤە و خاوەنەکەی بەرامبەر بە گۆڕانکاریی ڕاستەقینەی دارایی بنەڕەتی، پۆزیسیۆنێکی نێگەتیڤی هەیە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: داخورانی ڕێڕەو، کلی و کۆنترۆڵی دابەزین",
+     "t": [
+      "چێنگ و مادهاڤان نموونەیەکی سادە دەهێننەوە: سندوقێکی دوو بەرابەر بە دابەزینی 10 لەسەدیی شاخصەکە دەگاتە 80 دۆلار و ڕۆژی دواتر بە گەشەی 10 لەسەدیی شاخصەکە دەگەڕێتەوە بۆ 96 دۆلار. شاخصەکە لە هەمان ڕێڕەودا لە 100 دەگاتە 99؛ واتە زیانی شاخصەکە 1 لەسەد و زیانی سندوقەکە 4 لەسەدە. بە وتەی ئەوان، ئەگەر نوسان بە ئەندازەی پێویست بەرز بێت، وەبەرهێنەری مامناوەند لە درێژخایەندا داخورانی بەها ئەزموون دەکات.",
+      "ماکلین، سۆرف و زیمبا جەخت دەکەنەوە کە بەستنی مەرج زیاتر لە پێوەری کلی (Kelly) هەرگیز بە قازانج نییە: بە تێپەڕین لەو، مەترسی زیاد و گەشەی درێژخایەن کەم دەبێتەوە؛ و چونکە ژمێرکارییەکان زۆر هەستیارن بە هەڵەی خەمڵاندنی ناوەند، قەبارەی مەرجەکان دەبێت بچووکتر هەڵبژێردرێن.",
+      "گرۆسمان و ژۆ (1993) سیاسەتی ئۆپتیماڵ بۆ وەبەرهێنانیان لێکۆڵینەوە کرد کە نایەوێت زیاتر لە ڕێژەیەکی جێگیری زۆرترین سەروەتەکەی لەدەست بدات؛ لەم سیاسەتەدا، وەبەرهێنان لە دارایی پڕمەترسیدا گونجاوە لەگەڵ «زیادە»ی Wt − αMt.",
+      "لە بازاڕی ئاتیی بەردەوامی بیتکۆیندا، توێژینەوەیەک لەسەر داتاکانی BitMEX نیشانی دا ئەو مامەڵەکارانەی لیکویید کران بە تێکڕا قەرزی 60 بەرابەریان هەبوو و بۆ گەیاندنی ئەگەری ڕۆژانەی بانگهێشتی پارەی زەمانەت بۆ 1 لەسەد، قەرزی پۆزیسیۆنی کڕین دەبێت نزیکەی 3 بەرابەر بێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ ژمارە پێش هەڵبژاردنی قەرز",
+     "t": [
+      "ژمارەی یەکەم، قووڵیی دابەزینی هەژمار لە سیناریۆی خراپدا: دابەزینی گریمانەیی دارایی بنەڕەتی لە کۆفیسیێنتی قەرزەکە بدە. ئەگەر ئەنجامەکە نزیک بوو لە 100 لەسەد، گەڕانەوە بە کردەوە مەحاڵە.",
+      "ژمارەی دووەم، ڕێژەی گەشەی ئەندازەیی نزیککراوە: قازانجی چاوەڕوانکراو لێکدانی قەرز، کەمکردنی نیوەی دووجای قەرز لێکدانی نوسان. ئەو قەرزەی ئەم ژمارەیە بەرز دەکاتەوە، قەرزی کلییە و زیاتر لەوە، هەم گەشەی کەمتر و هەم دابەزینی قووڵتر بەدوای خۆیدا دەهێنێت.",
+      "ژمارەی سێیەم، کاتی نزیککراوەی گەڕانەوە: لۆگاریتمی سروشتیی «کۆفیسیێنتی گەڕانەوە» (یەک دابەشکردنی یەک کەمکردنی دابەزین) دابەشکردنی ڕێژەی گەشەی ئەندازەیی، ژمارەی ساڵانی پێویست بە گریمانەی جێگیریی بارودۆخەکە دەدات.",
+      "یاسای کۆنترۆڵی دابەزینی گرۆسمان و ژۆ دەکرێت جێبەجێ بکرێت: ئەگەر لوتکەی دابەزینی ڕێگەپێدراو 20 لەسەد بێت (گریمانەیی)، α یەکسانە بە 0.8؛ زیادە لە لوتکەی سەروەتدا 0.2یە و دوای 10 لەسەد دابەزین دەگاتە 0.1. کەواتە قەبارەی پۆزیسیۆنی پڕمەترسی دەبێت بۆ 0.5 بەرابەری ئاستی سەرەتایی کەم بکرێتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: بیتکۆین و هەژمارێکی گریمانەیی بە سێ ئاستی قەرز",
+     "t": [
+      "دابەزینی بیتکۆین لە لوتکەوە بۆ بنکە: یەک کەمکردنی ڕێژەی 40,832 بۆ 126,199 یەکسانە بە 0.6764، واتە 67.64 لەسەد. بۆ گەڕانەوە لە بنکەوە بۆ لوتکە، گەشەی 209.07 لەسەدی پێویست بوو؛ و تەنانەت لە نرخی 48033.77 دۆلارەوە، هێشتا 162.73 لەسەد گەشە پێویستە.",
+      "ئێستا هەژمارێکی گریمانەیی لەبەرچاو بگرن کە لەسەر داراییەک بە قازانجی ساڵانەی چاوەڕوانکراوی 0.08 و نوسانی ساڵانەی 0.20 (هەردوو گریمانەیی، بە گۆڕانکاریی 0.04) پۆزیسیۆن وەردەگرێت. ڕێژەی گەشەی ئەندازەیی نزیککراوە بە قەرزی 1 بەرابەر 0.06، بە قەرزی 2 بەرابەر 0.08 و بە قەرزی 3 دیسان 0.06ە. قەرزی کلی یەکسانە بە 0.08 دابەشکردنی 0.04، واتە 2یە.",
+      "ئێستا دابەزینێکی لەناکاوی 30 لەسەدیی دارایی بنەڕەتی (گریمانەیی، لە یەک هەنگاودا) جێبەجێ بکەن. دابەزینی هەژمار بە قەرزی 1، 2 و 3 بە ڕیز 0.3، 0.6 و 0.9ە و کۆفیسیێنتی گەڕانەوەی پێویست دەبێتە 1.4286، 2.5 و 10؛ واتە قازانجی پێویست بۆ قەرەبووکردنەوە 42.86، 150 و 900 لەسەدە.",
+      "کاتی گەڕانەوە بە لۆگاریتمی سروشتیی کۆفیسیێنتی گەڕانەوە (0.3567، 0.9163 و 2.3026) دابەشکردنی ڕێژەی گەشەی هەر ئاستێکی قەرز: نزیکەی 5.95 ساڵ بە قەرزی 1، نزیکەی 11.45 ساڵ بە قەرزی 2 و نزیکەی 38.38 ساڵ بە قەرزی 3. قەرزی 2 زۆرترین ڕێژەی گەشەی هەبوو، بەڵام گەڕانەوە دوای لێدانەکەی نزیکەی دوو هێندە درێژتر کرد."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "ئومێد دەباغچی مکری ئەم خاڵە بەم شێوەیە کورت دەکاتەوە: «کەمبوونەوەی سەرمایە بە ڕێژەی سەدی دەپێورێت، بەڵام بە کات ئەزموون دەکرێت؛ قورسترین بەشی داڕمان قووڵییەکەی نییە، درێژیی ڕێگای گەڕانەوەیە.»",
+      "مەترسیی لیکوییدیشن: بە قەرزی 60 بەرابەر، جوڵەیەکی نزیکەی 1.67 لەسەدی پێچەوانەی ئاڕاستەکە، هەموو پارەی زەمانەتەکە لەناو دەبات؛ لە حاڵەتێکی وادا هەرگیز «گەڕانەوە» بوونی نییە، چونکە هەژمارەکە پێش گەڕانەوەی نرخەکە داخراوە.",
+      "هەڵەی خەمڵاندن: قەرزی کلی هەستیارە بە تێکڕای قازانج؛ ئەگەر قازانجی ڕاستەقینە کەمتر بێت لە خەمڵاندنەکە، قەرزی هەڵبژێردراو لە قەرزی ئۆپتیماڵ بەرزتر دەکەوێت و گەشە و گەڕانەوە هەردووکیان زیانیان پێ دەگات. هەر بۆیە، بەشێک لە کلی لۆژیکیترە.",
+      "ژمێرکارییەکانی ئەم وتارە گریمانەی جێگیریی قازانج و نوسانی هەیە، لە کاتێکدا بازاڕە ڕاستەقینەکان ڕژێم دەگۆڕن و دابەزینەکان لەوانەیە قووڵتر بن لە مێژووەکەیان. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "قووڵیی دابەزینی هەژمار لە سیناریۆیەکی خراپی گریمانەییدا، پێش هەڵبژاردنی قەرز ژمێرکراوە.",
+    "قازانجی پێویست بۆ قەرەبووکردنەوەی ئەو دابەزینە بە پەیوەندیی D دابەشکردنی (1 − D) لێکۆڵینەوەی بۆ کراوە.",
+    "ڕێژەی گەشەی ئەندازەیی هەر ئاستێکی قەرز، بە کەمکردنی کێشانی نوسان، بەراورد کراوە.",
+    "قەرزی هەڵبژێردراو کەمترە لە قەرزی کلیی خەمڵێنراو.",
+    "یاسای کەمکردنەوەی قەبارەی پۆزیسیۆن دوای دابەزین، پێش چوونەژوورەوە نووسراوە.",
+    "دووریی نرخی لیکوییدیشن لە نرخی چوونەژوورەوە بە نوسانی ڕۆژانەی داراییەکە بەراورد کراوە."
+   ],
+   "mistakes": [
+    "گریمانەی ئەوەی کە دابەزینی پەنجا لەسەدی بە گەشەی پەنجا لەسەدی قەرەبوو دەکرێتەوە.",
+    "زیادکردنی قەرز دوای دابەزین بۆ «زووتر گەڕانەوە» بۆ لوتکەی پێشوو.",
+    "هەڵبژاردنی قەرز بەپێی قازانجی ڕۆژە باشەکان و پشتگوێخستنی کێشانی نوسان.",
+    "پشت بەستن بە زۆرترین دابەزینی مێژوویی وەک لوتکەی یەکلاکەرەوەی دابەزینی داهاتوو."
+   ],
+   "terms": [
+    [
+     "Drawdown",
+     "دابەزینی سەرمایە؛ دووریی ڕێژەیی بەهای هەژمار لە بەرزترین ئاستی پێشووی."
+    ],
+    [
+     "Volatility Drag",
+     "کێشانی نوسان؛ کەمبوونەوەی ڕێژەی گەشەی ئەندازەیی بەراورد بە تێکڕای حیسابی، کە بە دووجای قەرز گەورە دەبێت."
+    ],
+    [
+     "Kelly Criterion",
+     "پێوەری کلی؛ قەبارەی پۆزیسیۆنێک کە ڕێژەی گەشەی لۆگاریتمیی درێژخایەنی سەروەت بەرز دەکاتەوە."
+    ],
+    [
+     "Liquidation",
+     "لیکوییدیشن؛ داخستنی زۆرەملێی پۆزیسیۆنی قەرزی لەلایەن بۆرسە یان بریکارەوە کاتێک پارەی زەمانەت بەس نییە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1675,5 +1855,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:11:40+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:11:45+00:00"
+  }
  }
 }

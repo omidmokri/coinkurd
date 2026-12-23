@@ -434,6 +434,176 @@
      "درون‌یابی دو سررسید بر حسب دقیقه برای ساختن افق ثابت 30 روزه."
     ]
    ]
+  },
+  "en": {
+   "title": "Methodology for calculating the VIX from S&P 500 option prices and the correct interpretation of its value",
+   "dek": "Learn how the VIX value is constructed from the mid-quote prices of hundreds of S&P 500 options, why it represents variance rather than a directional forecast, and how to translate it into a monthly movement range using today's data.",
+   "sections": [
+    {
+     "h": "Context: Rapid VIX decline following tense weeks",
+     "t": [
+      "The VIX index closed at approximately 26 on December 10, following a 26.5% jump; this level was at the 93.8th percentile of the past year, while the 12-month average was around 18.5 and the recent peak was near 36 on November 20. Subsequently, according to official FRED data, it fell from 25.40 on December 15 to 17.00 on December 21.",
+      "The Cboe weekly report reveals a more subtle point: in a week where the S&P 500 fell by approximately 3.2%, the VIX rose by only 1.6 points, whereas the typical relationship would have expected a 3.3-point increase; the one-month SPX skew also moved from the 90th percentile to the 57th percentile.",
+      "At the time of the latest site entry, the S&P 500 is at 7349.16 and the VIX is at 17.0. The question this article addresses is what exactly this number is constructed from and what it does not convey."
+     ]
+    },
+    {
+     "h": "Concept: The VIX is the square root of 30-day variance extracted from an option portfolio",
+     "t": [
+      "According to the Cboe methodology document, the VIX measures the 30-day expected volatility of the S&P 500 index. Its input is the mid-quote price of each option with strike price Ki, not the last traded price; and after reaching two put options with consecutive strike prices that have zero bid prices, further options are excluded.",
+      "For each expiration, variance is obtained by a weighted sum of the prices of out-of-the-money options; the weight of each option is directly proportional to the distance between strike prices and inversely proportional to the square of the strike price. For this reason, out-of-the-money put options, which serve as crash insurance, have a significant share in the final number. Then, the two near-term and next-term expirations are interpolated in minutes to a constant 30-day horizon, and the resulting square root is multiplied by 100.",
+      "This method is \"model-free\": Britten-Jones and Neuberger (2000) derived it under the assumption of a diffusion process, and Jiang and Tian generalized it to processes with jumps. Thus, the VIX is not the Black-Scholes implied volatility of a specific option, but rather the price of a variance swap.",
+      "“The market is a mirror, not an oracle; what you see in it shows your fears and hopes of today more than it shows the future.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Information content, risk premium, and event effect",
+     "t": [
+      "Jiang and Tian (2005, Review of Financial Studies), using SPX option data, showed that model-free implied volatility contains all the information of Black-Scholes implied volatility and is a more efficient predictor of future realized volatility.",
+      "Bollerslev, Tauchen, and Zhou (2009, Review of Financial Studies) showed that the difference between implied and realized variance, i.e., the Variance Risk Premium, explains a significant portion of the time-series variation in stock market returns after 1990, and a high premium is associated with higher future returns. Practical conclusion: The VIX is always \"expectation + premium\".",
+      "Johnson (2017, Journal of Financial and Quantitative Analysis) showed that the shape of the VIX term structure carries information about the variance risk price, not the expected change in the VIX itself. Ederington and Lee (1996, JFQA) also observed that implied volatility rises before the release of important news and usually falls after the uncertainty is resolved."
+     ]
+    },
+    {
+     "h": "Analytical framework: Five rules for correctly reading the number",
+     "t": [
+      "Unit: The VIX is the annualized standard deviation in percentage terms; for a 30-day horizon, it must be divided by the square root of the number of periods, rather than being read directly as a monthly movement percentage.",
+      "Direction: The variance number has no sign; a high VIX means a larger priced range in both directions, although put option demand makes it more sensitive to fear of a decline.",
+      "Premium: Since the VIX contains the variance risk premium, comparing it with realized volatility is necessary; a positive difference is normal and is not, by itself, a sign of overvaluation.",
+      "Relative level: The one-year percentile and the distance from the 12-month average are more descriptive than the raw number; the value of 26 in December was at the 93.8th percentile.",
+      "Calendar and term structure: A rise in the VIX is expected before announced events, and a decline is expected afterward; read the slope of the term structure separately."
+     ]
+    },
+    {
+     "h": "Example using today's data: Reconstructing the Cboe sample and translating the number 17",
+     "t": [
+      "Step 1, interpolation weights: In the official Cboe sample, the near-term expiration is 34,484 minutes away and the next-term expiration is 44,954 minutes away, with a target horizon of 43,200 minutes. The weight of the near-term expiration is 1754 divided by 10470, which is 0.1675, and the weight of the next-term expiration is 8716 divided by 10470, which is 0.8325.",
+      "Step 2, total variance: The variance of the near-term expiration is 0.019233906 and the next-term expiration is 0.019423884. Their product with the remaining time (0.0656088 and 0.0855289 years) becomes 0.0012619 and 0.0016613, respectively. The weighted average of these two, multiplied by 525,600 divided by 43,200, equals 0.019399; since 0.13927842 squared is approximately this same 0.019398, the VIX equals 100 multiplied by 0.13927842, which is 13.93; the same number reported by Cboe.",
+      "Step 3, translating today's number: With the VIX at 17.0 and approximating the square root of 12 as 3.4641, the 30-day implied standard deviation is about 4.91 percent; on the S&P 500 at 7349.16, this means a one-standard-deviation range of about 360.84 points in each direction. This range is a probability, not a price target.",
+      "Step 4, comparison in variance terms: A drop from 25.40 to 17.00 means a decrease of 8.40 units or 33.1 percent in the VIX number, but the priced variance has reached 0.448 (289 to 645.16) and has shrunk by about 55.2 percent."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "A low VIX does not mean security; implied variance can jump in a single session, just as it rose 26.5 percent on December 10.",
+      "Do not equate the VIX number with the implied volatility of a specific option or with the VIX futures price; the futures contract has a different expiration and the term structure prices the risk premium separately.",
+      "When the market falls but the VIX does not rise as much as the typical relationship suggests, the cause may be the selling of previous hedges; do not mistake this for a prediction of calm. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Convert the VIX unit to your own analysis horizon, rather than reading it as a monthly movement percentage.",
+    "Compare today's number with the one-year percentile and the 12-month average.",
+    "Place the calendar of upcoming events alongside the number.",
+    "Examine the slope of the term structure separately from the VIX level.",
+    "Calculate changes in variance terms as well, not just in index units."
+   ],
+   "mistakes": [
+    "Reading the VIX as a forecast of market direction.",
+    "Ignoring the variance risk premium and assuming the VIX equals future volatility.",
+    "Comparing the VIX to a fixed absolute number without regard for regime and percentile.",
+    "Equating the spot VIX with the VIX futures contract."
+   ],
+   "terms": [
+    [
+     "Model-Free Implied Volatility",
+     "Implied volatility extracted from a portfolio of options of all strike prices without assuming the Black-Scholes model."
+    ],
+    [
+     "Variance Risk Premium",
+     "The difference between implied variance and realized variance; the price that buyers of volatility hedges pay."
+    ],
+    [
+     "Constant Maturity Interpolation",
+     "Interpolating two expirations in minutes to construct a constant 30-day horizon."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شێوازی ژماردنی VIX لە نرخی بژاردەکانی S&P 500 و لێکدانەوەی دروستی ژمارەکەی",
+   "dek": "فێربن کە چۆن ژمارەی VIX لە تێکڕای نرخی پێشنیارکراوی کڕین و فرۆشتنی سەدان بژاردەی مامەڵەی S&P 500 دروست دەبێت، بۆچی بریتییە لە ڤاریانس و نەک پێشبینی ئاراستە، و چۆن لەسەر داتای ئەمڕۆ بۆ مەودای جووڵەی مانگانە وەری دەگێڕن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دابەزینی خێرای VIX دوای هەفتە پڕ لە گرژییەکان",
+     "t": [
+      "پێوەرەی VIX لە ١٠ی دیسەمبەر بە بەرزبوونەوەی ٢٦.٥ لەسەد نزیکەی ٢٦ داخرا؛ ئەم ئاستە لە سەدەی ٩٣.٨ی ساڵی ڕابردوودا بوو، لە کاتێکدا تێکڕای ١٢ مانگە نزیکەی ١٨.٥ و بەرزترین ئاستی ئەم دواییانە نزیکەی ٣٦ لە ٢٠ی نۆڤەمبەر بوو. پاشان بەپێی داتای فەرمیی FRED لە ٢٥.٤٠ لە ١٥ی دیسەمبەر گەیشتە ١٧.٠٠ لە ٢١ی دیسەمبەر.",
+      "ڕاپۆرتی هەفتانەی Cboe خاڵێکی وردتر نیشان دەدات: لەو هەفتەیەی کە S&P 500 نزیکەی ٣.٢ لەسەد دابەزی، VIX تەنها ١.٦ یەکە بەرز بووەوە، لە کاتێکدا پەیوەندییە ئاساییەکە چاوەڕێی بەرزبوونەوەی ٣.٣ یەکەی دەکرد؛ چەماوەیی (Skew) یەک مانگەی SPXیش لە سەدەی ٩٠ گەیشتە سەدەی ٥٧.",
+      "لە دوایین تۆماری ماڵپەڕەکەدا، S&P 500 لەسەر ٧٣٤٩.١٦ و VIX لەسەر ١٧.٠ە. پرسیاری ئەم وتارە ئەوەیە کە ئەم ژمارەیە بە وردی لە چی دروست بووە و چی ناڵێت."
+     ]
+    },
+    {
+     "h": "چەمک: VIX ڕەگی دووجای ڤاریانسی ٣٠ ڕۆژەیە کە لە سەبەتەی بژاردەکان دەرهێنراوە",
+     "t": [
+      "بەپێی بەڵگەنامەی میتۆدۆلۆژیای Cboe، VIX لادانی چاوەڕوانکراوی ٣٠ ڕۆژەی پێوەرەی S&P 500 دەپێوێت. دەروازەکەی نرخی ناوەندی پێشنیاری کڕین و فرۆشتن (Mid-Quote)ی هەر بژاردەیەکە بە نرخی ڕێککەوتنی Ki، نەک دوایین مامەڵە؛ و پاش گەیشتن بە دوو بژاردەی فرۆشتن بە نرخی ڕێککەوتنی یەک لەدوای یەک کە پێشنیاری کڕینی سفریان هەیە، بژاردە دوورەکان فەرامۆش دەکرێن.",
+      "بۆ هەر وادەیەکی کۆتایی، ڤاریانس بە کۆکردنەوەی کێشدارکراوی نرخی بژاردەکانی دەرەوەی پارە (Out-of-the-Money) بەدەست دێت؛ کێشی هەر بژاردەیەک پەیوەندی ڕاستەوخۆی بە مەودای نرخە ڕێککەوتووەکان و پەیوەندی پێچەوانەی بە دووجای نرخی ڕێککەوتنەوە هەیە. هەر بۆیە بژاردەکانی فرۆشتنی دوور لە پارە، کە بیمەی دابەزینن، پشکێکی بەرچاویان لە ژمارەی کۆتاییدا هەیە. پاشان دوو وادەی نزیک و داهاتوو بەپێی خولەک بۆ ئاسۆی جێگیری ٣٠ ڕۆژە ناوخۆیی دەکرێن و ڕەگی دووجای ئەنجامەکە لە ١٠٠ دەدرێت.",
+      "ئەم شێوازە «سەربەخۆ لە مۆدێل» (Model-Free)ە: بریتن-جۆنز و نۆبێرگەر (٢٠٠٠) ئەوەیان لەژێر گریمانەی پرۆسەی بڵاوبوونەوە دەرهێنا و جیانگ و تیان ئەوەیان بۆ پرۆسە خاوەن بازدانەکان گشتاند. کەواتە VIX لادانی ناڕاستەوخۆی بلەک-شۆڵزی بژاردەیەکی دیاریکراو نییە، بەڵکو نرخی گرێبەستێکی ڤاریانسە.",
+      "«بازاڕ ئاوێنەیە، نەک فاڵگرەوە؛ ئەو وێنەیەی تێیدا دەیبینیت، زیاتر لە داهاتوو، ترس و هیواکانی ئەمڕۆت پیشان دەدات.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: ناوەڕۆکی زانیاری، قازانجی مەترسی و کاریگەری ڕووداو",
+     "t": [
+      "جیانگ و تیان (٢٠٠٥، Review of Financial Studies) بە داتاکانی بژاردەی SPX نیشانیان دا لادانی ناڕاستەوخۆی سەربەخۆ لە مۆدێل، هەموو زانیارییەکانی لادانی ناڕاستەوخۆی بلەک-شۆڵزی لە خۆ گرتووە و پێشبینییەکی کاراترە بۆ لادانی بەدیهاتووی داهاتوو.",
+      "بوڵەرسێف، تاچێن و ژۆو (٢٠٠٩، Review of Financial Studies) نیشانیان دا جیاوازی ڤاریانسی ناڕاستەوخۆ و بەدیهاتوو، واتە قازانجی مەترسی ڤاریانس (Variance Risk Premium)، بەشێکی بەرچاوی گۆڕانکارییە کاتییەکانی قازانجی بازاڕی پشک دوای ١٩٩٠ ڕوون دەکاتەوە و قازانجی بەرز لەگەڵ قازانجی بەرزی داهاتوو هاوڕێیە. ئەنجامی کردەیی: VIX هەمیشە «چاوەڕوانی + قازانج»ە.",
+      "جۆنسن (٢٠١٧، Journal of Financial and Quantitative Analysis) نیشانی دا شێوەی پێکهاتەی کاتیی VIX زانیاری نرخی مەترسی ڤاریانس هەڵدەگرێت، نەک گۆڕانی چاوەڕوانکراوی خودی VIX. ئادێرینگتۆن و لی (١٩٩٦، JFQA)یش بینییان لادانی ناڕاستەوخۆ پێش بڵاوبوونەوەی هەواڵی گرنگ بەرز دەبێتەوە و دوای نەهێشتنی نادڵنیایی بەزۆری دادەبەزێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێنج بنەما بۆ خوێندنەوەی دروستی ژمارەکە",
+     "t": [
+      "یەکە: VIX لادانی پێوانەیی ساڵانەیە بەپێی لەسەد؛ بۆ ئاسۆی ٣٠ ڕۆژە دەبێت دابەشی ڕەگی ژمارەی خولەکان بکرێت، نەک ڕاستەوخۆ وەک لەسەدی جووڵەی مانگانە بخوێنرێتەوە.",
+      "ئاراستە: ژمارەی ڤاریانس نیشانەی نییە؛ VIXی بەرز واتە مەودای نرخ دانراوی گەورەتر لە هەردوو لا، هەرچەندە داواکاری بژاردەی فرۆشتن وای لێ دەکات زیاتر بە ترس لە دابەزین هەستیار بێت.",
+      "قازانج: چونکە VIX قازانجی مەترسی ڤاریانسی لە خۆ گرتووە، بەراوردکردنی لەگەڵ لادانی بەدیهاتوو پێویستە؛ جیاوازی ئەرێنی ئاساییە و بە تەنها نیشانەی گرانبوون نییە.",
+      "ئاستی ڕێژەیی: سەدەی ساڵانە و مەودای تا تێکڕای ١٢ مانگە ڕوونترە لە ژمارەی خاو؛ ژمارەی ٢٦ لە دیسەمبەر لە سەدەی ٩٣.٨ بوو.",
+      "ساڵنامە و پێکهاتەی کاتی: پێش ڕووداوە ڕاگەیەندراوەکان بەرزبوونەوەی VIX و دوای ئەوە دابەزینی چاوەڕوان دەکرێت؛ لێژی پێکهاتەی کاتی بە جیا بخوێننەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: دووبارە دروستکردنەوەی نموونەی Cboe و وەرگێڕانی ژمارەی ١٧",
+     "t": [
+      "هەنگاوی ١، کێشەکانی ناوخۆیی کردن: لە نموونەی فەرمیی Cboe وادەی کۆتایی نزیک ٣٤,٤٨٤ خولەک و وادەی کۆتایی داهاتوو ٤٤,٩٥٤ خولەک مەودای هەیە و ئاسۆی ئامانج ٤٣,٢٠٠ خولەکە. کێشی وادەی کۆتایی نزیک ١٧٥٤ دابەشی ١٠٤٧٠، واتە ٠.١٦٧٥، و کێشی وادەی کۆتایی داهاتوو ٨٧١٦ دابەشی ١٠٤٧٠، واتە ٠.٨٣٢٥ە.",
+      "هەنگاوی ٢، ڤاریانسی کۆ: ڤاریانسی وادەی کۆتایی نزیک ٠.٠١٩٢٣٣٩٠٦ و وادەی کۆتایی داهاتوو ٠.٠١٩٤٢٣٨٨٤ە. ئەنجامی لێکدانیان لە کاتی ماوە (٠.٠٦٥٦٠٨٨ و ٠.٠٨٥٥٢٨٩ ساڵ) بە ڕیز دەبێتە ٠.٠٠١٢٦١٩ و ٠.٠٠١٦٦١٣. تێکڕای کێشدارکراوی ئەم دووانە، لێکدراو لە ٥٢٥,٦٠٠ دابەشی ٤٣,٢٠٠، یەکسانە بە ٠.٠١٩٣٩٩؛ چونکە ٠.١٣٩٢٧٨٤٢ بە توان دوو نزیکەی هەمان ٠.٠١٩٣٩٨ە، VIX یەکسانە بە ١٠٠ لێکدراو لە ٠.١٣٩٢٧٨٤٢، واتە ١٣.٩٣ دەبێت؛ هەمان ژمارەی ڕاپۆرتی Cboe.",
+      "هەنگاوی ٣، وەرگێڕانی ژمارەی ئەمڕۆ: بە VIX یەکسان بە ١٧.٠ و نزیککردنەوەی ڕەگی ١٢ بۆ ٣.٤٦٤١، لادانی پێوانەیی ناڕاستەوخۆی ٣٠ ڕۆژە نزیکەی ٤.٩١ لەسەدە؛ لەسەر S&P 500 لە ٧٣٤٩.١٦ واتە مەودای یەک لادانی پێوانەیی نزیکەی ٣٦٠.٨٤ یەکە لە هەر لا. ئەم مەودایە ئەگەرە، نەک ئامانجی نرخی.",
+      "هەنگاوی ٤، بەراورد بە زمانی ڤاریانس: دابەزین لە ٢٥.٤٠ بۆ ١٧.٠٠ واتە کەمبوونەوەی ٨.٤٠ یەکە یان ٣٣.١ لەسەد لە ژمارەی VIX، بەڵام ڤاریانسی نرخ دانراو بە ڕێژەی ٢٨٩ بۆ ٦٤٥.١٦ واتە گەیشتووەتە ٠.٤٤٨ و نزیکەی ٥٥.٢ لەسەد بچووک بووەتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان دوور بکەویتەوە",
+     "t": [
+      "VIXی نزم بە مانای ئاسایش نییە؛ ڤاریانسی ناڕاستەوخۆ دەکرێت لە یەک دانیشتندا باز بدات، هەروەک چۆن لە ١٠ی دیسەمبەر ٢٦.٥ لەسەد بەرز بووەوە.",
+      "ژمارەی VIX لەگەڵ لادانی ناڕاستەوخۆی بژاردەیەکی دیاریکراو یان لەگەڵ نرخی داهاتووی VIX تێکەڵ مەکەن؛ گرێبەستی داهاتوو وادەی کۆتایی تری هەیە و پێکهاتەی کاتی قازانجی مەترسی بە جیا نرخ بۆ دادەنێت.",
+      "کاتێک بازاڕ دادەبەزێت بەڵام VIX کەمتر لە پەیوەندییە ئاساییەکە بەرز دەبێتەوە، هۆکارەکەی دەکرێت فرۆشتنی پارێزگارییە پێشووەکان بێت؛ ئەمە لەگەڵ پێشبینی ئارامبوون تێکەڵ مەکەن. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "یەکەی VIX بۆ ئاسۆی شیکاری خۆت بگۆڕە، نەک ئەوەی وەک لەسەدی جووڵەی مانگانە بیخوێنیتەوە.",
+    "ژمارەی ئەمڕۆ لەگەڵ سەدەی ساڵانە و تێکڕای ١٢ مانگە بەراورد بکە.",
+    "ساڵنامەی ڕووداوە چاوەڕوانکراوەکان لە تەنیشت ژمارەکە دابنێ.",
+    "لێژی پێکهاتەی کاتی بە جیا لە ئاستی VIX لێک بدەرەوە.",
+    "گۆڕانکارییەکان بە زمانی ڤاریانسیش بژمێرە، نەک تەنها یەکەی پێوەرەکە."
+   ],
+   "mistakes": [
+    "خوێندنەوەی VIX وەک پێشبینی ئاراستەی بازاڕ.",
+    "فەرامۆشکردنی قازانجی مەترسی ڤاریانس و گریمانەی ئەوەی کە VIX یەکسانە بە لادانی داهاتوو.",
+    "بەراوردکردنی VIX لەگەڵ ژمارەی ڕەهای جێگیر بەبێ سەرنجدان بە ڕژێم و سەدە.",
+    "تێکەڵکردنی VIXی نەخت لەگەڵ گرێبەستی داهاتووی VIX."
+   ],
+   "terms": [
+    [
+     "Model-Free Implied Volatility",
+     "لادانی ناڕاستەوخۆ کە بەبێ گریمانەی مۆدێلی بلەک-شۆڵز لە سەبەتەی بژاردەکانی هەموو نرخە ڕێککەوتووەکان دەرهێنراوە."
+    ],
+    [
+     "Variance Risk Premium",
+     "جیاوازی ڤاریانسی ناڕاستەوخۆ و ڤاریانسی بەدیهاتوو؛ ئەو نرخەی کە کڕیارانی پارێزگاری لادان دەییدەن."
+    ],
+    [
+     "Constant Maturity Interpolation",
+     "ناوخۆیی کردنی دوو وادەی کۆتایی بەپێی خولەک بۆ دروستکردنی ئاسۆی جێگیری ٣٠ ڕۆژە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1619,5 +1789,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:04:44+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:04:49+00:00"
+  }
  }
 }

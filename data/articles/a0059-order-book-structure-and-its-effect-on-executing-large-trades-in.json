@@ -400,6 +400,186 @@
      "اثر قیمتی؛ جابه‌جایی قیمتی که خود اجرای سفارش ایجاد می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Analyzing the Order Book Structure and Its Impact on Large Trade Execution in Forex",
+   "dek": "Understand how the order book in the FX market is constructed from price levels, depth, and hidden orders, and why executing a large order moves the price itself; with a step-by-step estimation of the price impact of a hypothetical order on EUR/USD and the distance of USD/JPY to today's critical levels.",
+   "sections": [
+    {
+     "h": "Context: Yen near intervention levels and the thin year-end market",
+     "t": [
+      "USD/JPY closed at 161.684 in the last site update and has risen 1.64% in a month; the Dollar Index is also at 106.16 with a monthly growth of 2.18%, while EUR/USD has recorded a monthly change of −2.28% at 1.069.",
+      "Al Jazeera reported that the Yen fell below 162 against the dollar last week, while it had gone below 163 in July and Japan and the US conducted coordinated purchases of over 15 trillion Yen (about 96 billion USD). The MUFG intervention vulnerability index is about 70 out of 100, compared to about 75 and 97 before the April and July interventions.",
+      "Simultaneously, year-end holidays make the market thin: the bid-ask spread widens and market orders are filled further away from the observed price. In such an environment, the main question for a large order is how much volume the order book can absorb without a noticeable price shift."
+     ]
+    },
+    {
+     "h": "Concept: Order Book, Depth, and Order Flow",
+     "t": [
+      "The Limit Order Book is a list of buy and sell orders at different price levels. The best bid and ask prices form the \"top of the book\" and the accumulated volume at each level is called \"depth\". A market order larger than the volume of the first level consumes several levels and worsens the average execution price.",
+      "Unlike the stock market, the FX market does not have a single book: it is an over-the-counter (OTC) market with an average daily turnover of 9.6 trillion USD in April 2025, spread across interbank platforms, market-maker banks, and proprietary platforms. Therefore, the depth a trader sees on a broker's screen is only a fraction of the actual depth.",
+      "Part of the depth is not visible at all. In electronic stock markets, hidden orders accounted for 44% of order volume, and hiding size was valuable for patient traders; the logic of iceberg orders in FX platforms is the same.",
+      "“In a market where machines trade with machines, risk is not only in price; it is in the speed with which a small error spreads from one algorithm to the next.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Order Flow Makes Price",
+     "t": [
+      "Evans and Lyons (2002) showed that order flow is the determinant of the exchange rate because it conveys information; their model for daily Mark/Dollar changes had an R-squared of over 60%, and every 1 billion USD of net dollar buying raised the dollar price by 0.5%.",
+      "Kant, Kukanov, and Stoikov found that in short intervals, price changes mainly come from order flow imbalance at the best prices and have a linear relationship whose slope is inversely proportional to market depth; the relationship between price and trade volume was noisier.",
+      "Osler showed that when the rate reaches levels where stop-losses are clustered, trends become unusually fast; the reaction to stop-losses is larger and more persistent than the reaction to take-profit orders, and these orders sometimes trigger in waves, creating a price cascade.",
+      "Shabou et al. (2014) showed that algorithmic trading improves price efficiency and that algorithm strategies are highly correlated, although they do not weaken market quality on average. Mancini et al. also found strong liquidity co-movement between currencies and with the stock and bond markets, showing that liquidity risk is priced."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Estimating Price Impact Before Order Submission",
+     "t": [
+      "Convert the order size to USD and build an initial estimate of the shift using a price impact metric such as the Evans-Lyons coefficient; this coefficient comes from daily interbank data and only indicates the order of magnitude.",
+      "Assess the top-of-book depth at the time of execution; since the slope of price impact is inversely proportional to depth, halving the depth during low-volume hours means doubling the shift for the same imbalance.",
+      "Mark round levels and stop-loss cluster areas on the chart; executing a large portion of an order right before these levels can trigger a stop-loss cascade and increase your costs.",
+      "Divide the order into smaller slices and across different platforms, and if possible, send a portion as hidden or iceberg to reduce information leakage."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: Hypothetical 200 Million Euro Order and USD/JPY Critical Levels",
+     "t": [
+      "Step 1, Dollar Size: A hypothetical asset manager wants to sell 200 million Euros. At a rate of 1.069, the dollar value of the order is 213.8 million USD.",
+      "Step 2, Price Impact Estimate: With a coefficient of 0.5% per 1 billion USD, the estimated impact is 0.1069%; that is about 0.00114 units on EUR/USD or nearly 11.4 pips.",
+      "Step 3, Approximate Cost: If the price shifts linearly by the full impact amount during execution (simplifying assumption), the average slippage is half the impact and the cost is about 114,276 USD.",
+      "Step 4, Holiday Thinness Impact: If the top-of-book depth drops from 20 to 10 million Euros (hypothetical), with the inverse slope of depth, the same order flow imbalance creates 2 times the shift; therefore, the Step 2 estimate is optimistic on low-volume days.",
+      "Step 5, Distance to USD/JPY Round Levels: From 161.684 to 162, the distance is 0.316 Yen or 0.1954%, and to 163, the distance is 1.316 Yen or 0.814%. The clustering of stop-losses just after round numbers and the proximity to the intervention zone make both these levels sensitive for executing large orders."
+     ]
+    },
+    {
+     "h": "Execution Risk and Mistakes to Avoid",
+     "t": [
+      "The Evans-Lyons coefficient was derived from 1990s Mark/Dollar data and only provides an order of magnitude for today's EUR/USD or USD/JPY; do not assume it is a definitive cost figure.",
+      "Near intervention levels, the order book can be depleted in seconds and stop-losses can trigger in waves; the correlation of algorithmic strategies can also exacerbate the simultaneous withdrawal of market makers during moments of pressure.",
+      "Currency liquidity is co-moving with stocks and bonds; so on a day when the stock market is under pressure, expect lower depth in the FX market as well. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you calculated the dollar value of the order before execution?",
+    "Have you compared the estimated price impact with the actual top-of-book depth at the time of execution?",
+    "Have you marked round levels and potential stop-loss cluster areas on the chart?",
+    "Have you factored in the holiday calendar and low-volume year-end hours into your execution timing?",
+    "For a large order, have you considered splitting into slices and using hidden orders?"
+   ],
+   "mistakes": [
+    "Equating the broker screen depth with the total depth of the fragmented FX market.",
+    "Sending a large market order all at once during low-volume hours and ignoring slippage.",
+    "Placing stop-losses exactly behind round numbers, where the stop-loss cluster creates a price cascade.",
+    "Using old research coefficients as a definitive cost without testing on today's data."
+   ],
+   "terms": [
+    [
+     "Order Flow Imbalance",
+     "Order flow imbalance; the difference in buying and selling pressure at the best prices, which is the main driver of price change in short intervals."
+    ],
+    [
+     "Market Depth",
+     "Market depth; the volume of limit orders accumulated at price levels close to the current price."
+    ],
+    [
+     "Iceberg Order",
+     "Iceberg order; an order where only a small fraction of its size is displayed in the book."
+    ],
+    [
+     "Price Impact",
+     "Price impact; the price shift that the execution of the order itself creates."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکاریی پێکهاتەی کتێبی فەرمانەکان و کاریگەرییەکەی لەسەر جێبەجێکردنی مامەڵە گەورەکان لە فارێکس",
+   "dek": "تێبگە لەوەی کە کتێبی فەرمانەکان لە بازاڕی دراودا چۆن لە چینەکانی نرخ، قووڵایی و فەرمانی شاراوە دروست دەبێت و بۆچی جێبەجێکردنی فەرمانێکی گەورە، خۆی نرخ دەجوڵێنێت؛ بە خەمڵاندنی هەنگاو بە هەنگاوی کاریگەریی نرخی فەرمانێکی گریمانەیی لەسەر یۆرۆ/دۆلار و مەودای دۆلار/یەن تا ئاستە هەستیارەکانی ئەمڕۆ.",
+   "sections": [
+    {
+     "h": "بستێنی بابەت: یەن لە نزیک ئاستی دەستێوەردان و بازاڕی کەم‌قووڵایی کۆتایی ساڵ",
+     "t": [
+      "دۆلار/یەن لە دوایین تۆماری سایتەکەدا لەسەر 161.684 داخرا و لە ماوەی مانگێکدا 1.64٪ بەرز بووەتەوە؛ شاخصی دۆلاریش لەسەر 106.16 و بە گەشەی مانگانەی 2.18٪ جێگیرە، لە کاتێکدا یۆرۆ/دۆلار بە 1.069 گۆڕانی مانگانەی -2.28٪ی تۆمار کردووە.",
+      "ئەلجەزیرە ڕایگەیاند یەن هەفتەی ڕابردوو بەرامبەر دۆلار بۆ خوار 162 دابەزی، لە کاتێکدا لە مانگی تەمموزدا بۆ خوار 163 چووبوو و ژاپۆن و ئەمریکا زیاتر لە 15 تریلیۆن یەن (نزیکەی 96 ملیار دۆلار) کڕینی هاوئاهەنگیان ئەنجام دا. شاخصی لاوازیی دەستێوەردانی MUFG نزیکەی 70 لە 100ە، بەرامبەر نزیکەی 75 و 97 پێش دەستێوەردانەکانی نیسان و تەمموز.",
+      "هاوکات، پشووەکانی کۆتایی ساڵ بازاڕ کەم‌قووڵ دەکات: سپریدی کڕین و فرۆشتن دەکرێتەوە و فەرمانەکانی بازاڕ دوورتر لە نرخی بینراو پڕ دەبنەوە. لەم جۆرە دۆخەدا، پرسیاری سەرەکی بۆ فەرمانێکی گەورە ئەوەیە کە کتێبی فەرمانەکان چەند قەبارە بەبێ جوڵەی بەرچاوی نرخ هەڵدەمژێت."
+     ]
+    },
+    {
+     "h": "چەمک: کتێبی فەرمانەکان، قووڵایی و ڕەوتی فەرمان",
+     "t": [
+      "کتێبی فەرمانی سنووردار (Limit Order Book) لیستەی فەرمانەکانی کڕین و فرۆشتنە لە ئاستە جیاوازەکانی نرخدا. باشترین نرخی کڕین و فرۆشتن «سەری کتێبەکە» دروست دەکەن و قەبارەی کۆبووەوە لە هەر ئاستێکدا «قووڵایی» ناودەبرێت. فەرمانێکی بازاڕ کە لە قەبارەی ئاستی یەکەم گەورەتر بێت، چەند ئاستێک دەخوات و تێکڕای نرخی جێبەجێکردن خراپتر دەکات.",
+      "بازاڕی دراو بە پێچەوانەی بۆرسەی پشکەکان کتێبێکی یەکگرتووی نییە: بازاڕێکی دەرەوەی بۆرسە (OTC)یە بە تێکڕای سووڕی ڕۆژانەی 9.6 تریلیۆن دۆلار لە نیسانی 2025 کە لە نێوان پلاتفۆرمە نێوان‌بانکییەکان، بانکەکانی بازاڕساز و پلاتفۆرمە تایبەتەکاندا دابەش بووە. کەواتە ئەو قووڵاییەی بازرگانێک لەسەر شاشەی بریکارەکە دەیبینێت، تەنها بەشێکە لە قووڵاییە ڕاستەقینەکە.",
+      "بەشێک لە قووڵاییەکە هەر نابینرێت. لە بازاڕە ئەلیکترۆنییەکانی پشکدا، فەرمانە شاراوەکان 44٪ی قەبارەی فەرمانەکانیان پێکدەهێنا و شاردنەوەی قەبارە بۆ بازرگانە ئارامەکان بەنرخ بوو؛ لۆژیکی فەرمانە سەهۆڵییەکان (Iceberg) لە پلاتفۆرمە دراوییەکانیشدا هەر ئەوەیە.",
+      "«لە بازاڕێکدا کە ماشینەکان لەگەڵ یەکتر مامەڵە دەکەن، ڕیسک تەنها لە نرخدا نییە؛ لەو خێرایییەدایە کە هەڵەیەکی بچووک لە ئەلگۆریتمێکەوە بۆ ئەلگۆریتمێکی تر تەشەنە دەکات.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: ڕەوتی فەرمان نرخ دروست دەکات",
+     "t": [
+      "ئێڤانس و لاینز (2002) نیشانیان دا ڕەوتی فەرمان (Order Flow) بەو هۆیەوە دیاریکەری نرخی دراوە کە زانیاری دەگوازێتەوە؛ مۆدێلەکەیان بۆ گۆڕانکارییە ڕۆژانەییەکانی مارک/دۆلار کۆئێفیسیێنتی دیاریکەری سەرووی 60٪ی هەبوو و هەر 1 ملیار دۆلار کڕینی پوختی دۆلار، نرخی دۆلاری 0.5٪ بەرز دەکردەوە.",
+      "کانت، کوکانۆڤ و ستۆیکۆڤ بۆیان دەرکەوت لە ماوە کورتەکاندا، گۆڕانی نرخ بە پلەی یەکەم لە ناهاوسەنگیی ڕەوتی فەرمان لە باشترین نرخەکانەوە دێت و پەیوەندییەکی هێڵیی هەیە کە لێژییەکەی لەگەڵ قووڵایی بازاڕ پەیوەندیی پێچەوانەی هەیە؛ پەیوەندیی نرخ لەگەڵ قەبارەی مامەڵە پڕ لە ژاوەژاو بوو.",
+      "ئێسلەر نیشانی دا کاتێک نرخ دەگاتە ئەو ئاستەی کە سنووری زیانەکان (Stop-loss) تێیاندا کۆبوونەتەوە، ڕەوتەکان بە شێوەیەکی نائاسایی خێرا دەبن؛ کاردانەوە بەرامبەر سنووری زیانەکان گەورەتر و بەردەوامترە لە کاردانەوە بەرامبەر فەرمانەکانی سنووری قازانج و ئەم فەرمانانە هەندێک جار بە شەپۆل چالاک دەبن و ئاوەڵەی نرخ دروست دەکەن.",
+      "شابۆ و هاوکارانی (2014) نیشانیان دا مامەڵە ئەلگۆریتمییەکان کارایی نرخ باشتر دەکات و ستراتیژیی ئەلگۆریتمەکان زۆر هاوئاهەنگە، هەرچەندە بە تێکڕایی کوالێتی بازاڕ لاواز ناکات. مانچینی و هاوکارانیش هاوکاریی بەهێزی شلێتی (نەقدینەیی) لە نێوان دراوەکان و لەگەڵ بازاڕی پشک و قەرزەکان دۆزییەوە و نیشانیان دا مەترسیی شلێتی نرخ‌دانراوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاریی: خەمڵاندنی کاریگەریی نرخ پێش ناردنی فەرمان",
+     "t": [
+      "قەبارەی فەرمانەکە بکە بە دۆلار و بە پێوەرێکی کاریگەریی نرخ وەک کۆئێفیسیێنتی ئێڤانس-لاینز، خەمڵاندنی سەرەتایی جوڵەکە دروست بکە؛ ئەم کۆئێفیسیێنتە لە داتای ڕۆژانەی نێوان‌بانکی هاتووە و تەنها پلەی گەورەیی نیشان دەدات.",
+      "قووڵایی سەری کتێبەکە لە کاتی جێبەجێکردندا بپێوە؛ چونکە لێژیی کاریگەریی نرخ لەگەڵ قووڵایی پەیوەندیی پێچەوانەی هەیە، نیوەبوونی قووڵایی لە کاتژمێرە کەم‌قەبارەکاندا واتە دوو هێندەبوونی جوڵە بۆ هەمان ناهاوسەنگی.",
+      "ئاستە خڕەکان و ناوچەکانی کۆبوونەوەی سنووری زیان لەسەر نەخشەکە نیشانە بکە؛ جێبەجێکردنی بەشێکی گەورەی فەرمانەکە ڕێک پێش ئەم ئاستە دەتوانێت ئاوەڵەی سنووری زیان چالاک بکات و تێچووەکەت بەرز بکاتەوە.",
+      "فەرمانەکە بۆ پارچەی بچووکتر و لە پلاتفۆرمە جیاوازەکاندا دابەش بکە و ئەگەر کرا بەشێکی بە شێوەی شاراوە یان سەهۆڵیی بنێرە تا دزەکردنی زانیاری کەمتر بێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: فەرمانی گریمانەیی 200 ملیۆن یۆرۆیی و ئاستە هەستیارەکانی دۆلار/یەن",
+     "t": [
+      "هەنگاوی 1، قەبارەی دۆلاری: بەڕێوەبەرێکی دارایی گریمانەیی دەیەوێت 200 ملیۆن یۆرۆ بفرۆشێت. بە نرخی 1.069 بەهای دۆلاریی فەرمانەکە 213.8 ملیۆن دۆلارە.",
+      "هەنگاوی 2، خەمڵاندنی کاریگەریی نرخ: بە کۆئێفیسیێنتی 0.5٪ بەرامبەر هەر 1 ملیار دۆلار، کاریگەریی خەمڵێنراو 0.1069٪ە؛ واتە نزیکەی 0.00114 یەکە لەسەر یۆرۆ/دۆلار یان نزیکەی 11.4 پیپ.",
+      "هەنگاوی 3، تێچووی خەمڵێنراو: ئەگەر نرخ لە ماوەی جێبەجێکردندا بە شێوەی هێڵی بە ئەندازەی تەواوی کاریگەرییەکە بجوڵێت (گریمانەی ئاسانکار)، تێکڕای خلیسکانی نرخ نیوەی کاریگەرییەکەیە و تێچووەکە نزیکەی 114276 دۆلار دەبێت.",
+      "هەنگاوی 4، کاریگەریی کەم‌قووڵایی پشووەکان: ئەگەر قووڵایی سەری کتێبەکە لە 20 بۆ 10 ملیۆن یۆرۆ دابەزێت (گریمانەیی)، بە لێژیی پێچەوانەی قووڵایی، هەمان ناهاوسەنگیی ڕەوتی فەرمان 2 هێندە جوڵە دروست دەکات؛ کەواتە خەمڵاندنی هەنگاوی 2 لە ڕۆژە کەم‌قەبارەکاندا گەشبینانەیە.",
+      "هەنگاوی 5، مەودای تا ئاستە خڕەکانی دۆلار/یەن: لە 161.684 تا 162 مەوداکە 0.316 یەن یان 0.1954٪ە و تا 163 مەوداکە 1.316 یەن یان 0.814٪ە. کۆبوونەوەی سنووری زیانەکان ڕێک دوای ژمارە خڕەکان و نزیکی لە ناوچەی دەستێوەردان، هەردوو ئەم ئاستە بۆ جێبەجێکردنی فەرمانە گەورەکان هەستیار دەکات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "کۆئێفیسیێنتی ئێڤانس-لاینز لە داتاکانی مارک/دۆلاری دەیەی 1990 بەدەست هاتووە و بۆ یۆرۆ/دۆلار یان دۆلار/یەنی ئەمڕۆ تەنها پلەی گەورەیی دەدات؛ وەک ژمارەی کۆتایی تێچوو سەیری مەکە.",
+      "لە نزیکی ئاستەکانی دەستێوەردان، کتێبی فەرمانەکان دەتوانێت لە چەند چرکەدا بەتاڵ ببێت و سنووری زیانەکان بە شەپۆل چالاک ببن؛ هاوئاهەنگیی ستراتیژییە ئەلگۆریتمییەکانیش دەتوانێت لە ساتەکانی فشاردا پاشەکشەی هاوکاتی بازاڕسازەکان توندتر بکات.",
+      "شلێتیی دراوەکان لەگەڵ پشک و قەرزەکان هاوکارە؛ کەواتە ئەو ڕۆژەی بازاڕی پشک لەژێر فشارە، چاوەڕوانی قووڵایی کەمتر لە بازاڕی دراویش بکە. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "بەهای دۆلاریی فەرمانەکەت پێش جێبەجێکردن حیساب کردووە؟",
+    "کاریگەریی نرخی خەمڵێنراوت لەگەڵ قووڵایی ڕاستەقینەی سەری کتێبەکە لە کاتی جێبەجێکردندا بەراورد کردووە؟",
+    "ئاستە خڕەکان و ناوچە ئەگەرییەکانی کۆبوونەوەی سنووری زیانت لەسەر نەخشەکە دیاری کردووە؟",
+    "ڕۆژژمێری پشووەکان و کاتژمێرە کەم‌قەبارەکانی کۆتایی ساڵت لە کات‌دانانی جێبەجێکردندا لەبەرچاو گرتووە؟",
+    "بۆ فەرمانی گەورە، دابەشکردن بۆ پارچەکان و بەکارهێنانی فەرمانی شاراوەت تاوتوێ کردووە؟"
+   ],
+   "mistakes": [
+    "یەکگرتنی قووڵایی شاشەی بریکار لەگەڵ قووڵایی کۆی بازاڕی بڵاوەی دراو.",
+    "ناردنی یەکجاریی فەرمانی بازاڕی گەورە لە کاتژمێرە کەم‌قەبارەکاندا و پشتگوێخستنی خلیسکانی نرخ.",
+    "دانانی سنووری زیان ڕێک لە پشتی ژمارە خڕەکان، ئەو شوێنەی کۆبوونەوەی سنووری زیانەکان ئاوەڵەی نرخ دروست دەکات.",
+    "بەکارهێنانی کۆئێفیسیێنتە توێژینەوەییە کۆنەکان وەک تێچووی کۆتایی، بەبێ تاقیکردنەوە لەسەر داتای ئەمڕۆ."
+   ],
+   "terms": [
+    [
+     "Order Flow Imbalance",
+     "ناهاوسەنگیی ڕەوتی فەرمان؛ جیاوازیی فشاری کڕین و فرۆشتن لە باشترین نرخەکاندا کە لە ماوە کورتەکاندا هاندەری سەرەکیی گۆڕانی نرخە."
+    ],
+    [
+     "Market Depth",
+     "قووڵایی بازاڕ؛ قەبارەی فەرمانە سنووردارە کۆبووەوەکان لە ئاستەکانی نرخی نزیک لە نرخی ئێستا."
+    ],
+    [
+     "Iceberg Order",
+     "فەرمانی سەهۆڵیی؛ فەرمانێک کە تەنها بەشێکی بچووک لە قەبارەکەی لە کتێبەکەدا نیشان دەدرێت."
+    ],
+    [
+     "Price Impact",
+     "کاریگەریی نرخ؛ جوڵەی نرخی کە خودی جێبەجێکردنی فەرمانەکە دروستی دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2150,5 +2330,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:06+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:11+00:00"
+  }
  }
 }

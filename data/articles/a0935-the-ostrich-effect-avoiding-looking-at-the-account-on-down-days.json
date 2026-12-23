@@ -506,6 +506,95 @@
      "کاریگەریی چێژ یان ئازار بە زانینی هەواڵێک، جیا لە بەهای بڕیاردانی."
     ]
    ]
+  },
+  "en": {
+   "title": "The Ostrich Effect: Avoiding account monitoring during drawdown days",
+   "dek": "Understand why investors avoid checking their accounts during drawdown days and the cost of this avoidance; from the intense fear in the Bitcoin market in December 2026 to calculating portfolio weight drift in an unmonitored account.",
+   "sections": [
+    {
+     "h": "Context: Bitcoin's decline of over 65% and weeks of extreme fear",
+     "t": [
+      "After reaching an all-time high of 126,199 USD in October 2025, Bitcoin hit an annual low of 40,832 USD on December 5, falling more than 65% from its peak. The Fear and Greed Index remained below 10 every day from December 4 to 17; the previous longest single-digit streak was only eight days.",
+      "On-chain data shows that short-term holders realized a total loss of 14.48 billion USD over the three days between December 5 and 17, with the market value for this group standing at 259.5 billion USD against a cost basis of 339.1 billion USD. Selling at a loss has continued for 45 consecutive days, the third-longest streak in the network's history.",
+      "During the same period, Bitcoin closed at 48,033.77 USD on December 22, while the Nasdaq 100 rose 7.5% in one week. For many retail investors, the common reaction on such days is not to open the brokerage app; a behavior known in behavioral economics as the \"Ostrich Effect.\""
+     ]
+    },
+    {
+     "h": "Concept: Hedonic utility of information and burying one's head in the sand",
+     "t": [
+      "The Ostrich Effect refers to the selective avoidance of information that is likely to be unpleasant. The model by Karlsson, Loewenstein, and Seppi links the decision to acquire information to the Hedonic Utility of information: paying attention to news amplifies its psychological impact and shifts the mental reference point more quickly.",
+      "The model's prediction is asymmetric: after good initial news, an individual seeks more information; after bad news, they \"bury their head in the sand.\" This is consistent with prospect theory, which attributes value to gains and losses relative to a reference point rather than final wealth, and the value function is typically convex in the loss domain.",
+      "The issue is not just emotional. An unmonitored account also changes: asset weights drift, margin is consumed, and necessary decisions are delayed. Avoiding looking does not eliminate risk; it only hides it from view."
+     ]
+    },
+    {
+     "h": "Research evidence: Account login data and frequency of portfolio evaluation",
+     "t": [
+      "Karlsson, Loewenstein, and Seppi (2009) in the Journal of Risk and Uncertainty examined the account monitoring behavior of Scandinavian and American investors across two datasets. In both, investors checked their portfolios more frequently in a bull market than in a stagnant or bear market.",
+      "Sicherman, Loewenstein, Seppi, and Utkus (2016), using daily panel data of online account logins, showed that account logins decrease by 9.5% following market declines and that attention also drops when the VIX volatility index is high. The level of attention had a strong correlation with gender, age, wealth, and asset composition.",
+      "The other side of the coin is excessively frequent evaluation. Benartzi and Thaler (1995), with the concept of Myopic Loss Aversion, showed that frequent portfolio evaluation, even for long-term investors, makes behavior more risk-averse. Haigh and List (2005) found that professional Chicago market traders exhibit this behavior even more than students.",
+      "Barber and Odean (2008) also showed that attention precedes preferences and determines the retail investor's choice set. Thus, attention is a scarce resource where both under-attention and over-attention have costs."
+     ]
+    },
+    {
+     "h": "Analytical framework: Scheduled monitoring instead of emotional monitoring",
+     "t": [
+      "Determine the frequency of account checks in advance and independently of market direction; for example, a fixed weekly review, so that neither a market decline eliminates it nor excitement multiplies it.",
+      "In each review, read only a few pre-defined numbers: total value, weight of each asset, drawdown from peak, and distance to the defined risk limit. This reduces the psychological impact of daily volatility details.",
+      "Write action rules conditional on numbers, not on mood; for example, \"If an asset's weight moves outside the target range, perform a rebalancing.\"",
+      "Consider a rise in the VIX or extreme market fear as a signal for that same scheduled review; evidence shows this is exactly when investor attention drops."
+     ]
+    },
+    {
+     "h": "Example using today's data: What an unmonitored account experienced in one month",
+     "t": [
+      "Step 1, Drawdown size: The price of 48,033.77 USD is 61.94% lower than the 126,199 USD peak, and at the 40,832 USD low, this decline was 67.64%. From the low to the December 22 close, a 17.64% recovery was recorded.",
+      "Step 2, Hidden loss of short-term holders: The difference between cost basis and market value is 79.6 billion USD, which is 23.47% of the cost basis; a loss that a large portion of which has not yet been realized.",
+      "Step 3, Portfolio weight drift: Consider a (hypothetical) 10,000 USD portfolio with 40% Bitcoin and 60% Nasdaq 100 fund. With a one-month change of -21.6% for Bitcoin, the 4,000 USD portion reaches 3,136 USD, and with a one-month growth of 5.21% for the Nasdaq, the 6,000 USD portion reaches 6,312.6 USD.",
+      "Step 4, Result: The total value is 9,448.6 USD and the Bitcoin weight has become 33.19%; meaning 6.81 percentage points away from the target. An investor who has not opened the account has seen neither this 5.51% loss nor the composition drift.",
+      "Step 5, Size of the Ostrich Effect: If an investor (hypothetically) logs into their account 20 times a month under normal conditions, a 9.5% decrease after a market decline means about 18.1 logins. The average effect seems small, but it is more severe in individuals who stop looking entirely."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The cure for the Ostrich Effect is not constant looking; excessive monitoring, according to evidence on myopic loss aversion, can lead to emotional decisions and selling at the bottom.",
+      "In leveraged accounts, ignoring the account can lead to liquidation; in these accounts, scheduled reviews should be shorter and more specific.",
+      "The numbers are hypothetical and are provided to demonstrate weight drift and the attention effect, not to suggest a specific asset mix. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Write down the fixed account review schedule in advance.",
+    "Define a short list of numbers for each review.",
+    "Specify the target weight and allowed range for each asset.",
+    "Do not skip the scheduled review during days of extreme fear.",
+    "Write action rules conditional on numbers, not on feelings."
+   ],
+   "mistakes": [
+    "Not looking at the account in the hope that the decline will recover on its own.",
+    "Compensating for previous avoidance by looking minute-by-minute.",
+    "Ignoring the change in asset weights during volatile periods.",
+    "Equating unrealized loss with the absence of loss."
+   ],
+   "terms": [
+    [
+     "Ostrich Effect",
+     "Selective avoidance of acquiring information after initial bad news."
+    ],
+    [
+     "Selective Attention",
+     "Unequal attention to portfolio information depending on market direction."
+    ],
+    [
+     "Myopic Loss Aversion",
+     "The combination of loss aversion and frequent portfolio evaluation that makes behavior more risk-averse."
+    ],
+    [
+     "Hedonic Utility of Information",
+     "The effect of knowing news as pleasure or pain, separate from its decision-making value."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1735,6 +1824,11 @@
    "by": "gemini",
    "from": "fa",
    "at": "2026-12-23T20:46:40+00:00"
+  },
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:02:42+00:00"
   }
  }
 }

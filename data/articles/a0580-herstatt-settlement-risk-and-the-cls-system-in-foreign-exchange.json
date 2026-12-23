@@ -396,6 +396,184 @@
      "زیان ناشی از جایگزینی معامله‌ای که طرف مقابل آن نکول کرده، به نرخ جدید بازار."
     ]
    ]
+  },
+  "en": {
+   "title": "Herstatt settlement risk and the CLS system in FX transactions",
+   "dek": "Understand why in FX trading, the potential loss is not just the rate change, but the entire principal amount; from the 1974 Herstatt Bank failure to the Payment-versus-Payment (PvP) mechanism in CLS and fresh BIS data that still shows 1.4 trillion USD of daily settlement exposed to this risk.",
+   "sections": [
+    {
+     "h": "Context: Year-end, holidays, and 1.4 trillion USD at risk",
+     "t": [
+      "The FX market is the world's largest financial market: average daily turnover in the over-the-counter FX market reached 9.6 trillion USD in April 2025. Based on the same survey, the BIS estimates that of the average daily settlement, more than 1.4 trillion USD, or 10 percent, is settled on a gross bilateral basis; the same method where one party may pay its currency and not receive the counterparty's currency.",
+      "The final days of December 2026 have combined two factors sensitive to settlement risk: US stock markets are closed on December 25, and the repo rate for December 31 to January 2 is priced at approximately 4.34 percent, which is 9 basis points above the Federal Reserve's target range. Meanwhile, EUR/USD was at 1.069 and USD/JPY was at 161.684 on December 22, and the Dollar Index was recorded at 106.16 points.",
+      "The Global Foreign Exchange Committee (GFXC) has also published a new FX settlement survey based on April 2026 transactions and data from 49 institutions, which classifies settlement into a hierarchy of five methods, from the safest to the riskiest."
+     ]
+    },
+    {
+     "h": "Concept: Principal risk versus replacement cost risk",
+     "t": [
+      "FX settlement risk is the probability that one party to a transaction will not deliver the currency it owes. The unique characteristic of this risk in FX transactions stems from the fact that the two legs of the transaction in two currencies are settled in two national payment systems and often in two different time zones.",
+      "The name \"Herstatt risk\" comes from the German bank Herstatt: on June 26, 1974, the bank's license was revoked at the end of the business day, at 4:30 PM local time. Banks that had paid German marks expected to receive dollars in New York the same day, but after 3:30 PM German time, equivalent to 10:30 AM New York time, dollar payments ceased and counterparties lost the entire principal amount.",
+      "So there are two layers of risk: Principal Risk, which covers the entire amount paid, and Replacement Cost Risk, which is only equal to the rate change from the time of the transaction until its replacement. The Payment-versus-Payment (PvP) mechanism eliminates the first type of risk by settling both legs simultaneously."
+     ]
+    },
+    {
+     "h": "Research evidence: CLS, market efficiency, and residual risk",
+     "t": [
+      "Galati (2002) explains in the BIS Quarterly Review that G10 central banks developed a three-track strategy in 1996 to reduce systemic FX settlement risk, and CLS Bank began operations in September 2002 with 7 currencies. In CLS, both legs of the transaction are settled simultaneously, and payments are made between 07:00 and 12:00 Central European Time, a window that at least partially falls within the business hours of 6 out of 7 real-time gross settlement systems.",
+      "Kahn and Roberds, in research published in 2001 in the Carnegie-Rochester Conference Series, emphasized that FX transactions are exposed to a unique type of settlement risk and evaluated CLS as its potential solution.",
+      "Lee, Ranaldo, and Tsuruga (2026), in an IMF working paper, took Hungary's forint joining CLS in 2015 as a natural experiment and, using the difference-in-differences method, showed that excess currency returns decreased by about 10 basis points, exchange rate volatility decreased, and deviations from triangular arbitrage narrowed. Evidence from special US holidays showed that the mechanism of the effect operates through exposure to time zone differences.",
+      "BIS data in 2026 shows the picture is not complete: of the average daily settlement, about 5 trillion USD (36 percent) is settled via Payment-versus-Payment, 7.6 trillion USD (54 percent) via methods such as pre-settlement netting, and more than 1.4 trillion USD (10 percent) via gross bilateral settlement."
+     ]
+    },
+    {
+     "h": "Analytical framework: Measuring and mitigating settlement risk",
+     "t": [
+      "For each counterparty, measure the size of the principal risk from the moment the payment becomes irrevocable until the final confirmation of receiving the counterparty's currency; this window is longer in Asian-American currency pairs due to the time zone difference.",
+      "Follow the order of methods according to the risk hierarchy: first Payment-versus-Payment, then netting, and gross bilateral settlement only if necessary and with a credit limit.",
+      "Align the holiday calendars of both currency countries; on a day when one payment system is closed, the other leg of the transaction may remain uncoupled for a full day.",
+      "“Instant settlement removes the days of waiting, and with them the chance to fix a mistake; in a tokenized world, the way back must be designed before the transaction.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Example using today's data: Principal amount versus rate movement",
+     "t": [
+      "Step 1, total daily settlement in BIS data: The sum of the three methods is 14.0 trillion USD, and the share of gross bilateral is 10.0 percent of that, which is consistent with the reported figure.",
+      "Step 2, hypothetical transaction: Selling 100 million EUR against USD at today's rate of 1.069. The dollar leg is 106.9 million USD. If the euro is paid and the counterparty goes bankrupt before paying the dollars, the entire 106.9 million USD is at risk of loss.",
+      "Step 3, comparison with market risk: The one-month change in EUR/USD has been -2.28 percent. If the transaction is replaced with a move of the same magnitude, the replacement cost is 2.44 million USD; the principal risk is 43.8 times this figure.",
+      "Step 4, currency pair with greater time zone difference: Buying 100 million USD against JPY at a rate of 161.684 means paying 16168.4 million JPY. The yen leg is finalized during Tokyo business hours and the dollar leg hours later in New York; in gross settlement, this entire amount is uncovered during this entire interval.",
+      "Step 5, the same transaction with PvP: Since both legs are settled simultaneously, in the event of counterparty default, only the replacement cost remains. With a one-day change of 0.04 percent in USD/JPY, this cost is about 0.04 million USD, against the 100 million USD principal amount."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "PvP eliminates principal risk but not liquidity risk: if the counterparty does not pay, the currency you need does not arrive on time and must be sourced from the money market; at year-end, when repo rates are priced above the target range, this cost is higher.",
+      "Not all currencies and all transactions are eligible for CLS, and some settlements are therefore done on a gross bilateral basis; assuming that \"all FX transactions are settled safely\" is not consistent with the 10 percent BIS data.",
+      "For the retail trader, settlement risk usually appears in the form of broker counterparty risk; account segregation and the broker's regulatory body have the same importance that CLS has for banks. The numbers in this example are hypothetical. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Is the settlement method—PvP, netting, or gross bilateral—specified for every transaction?",
+    "Has the time interval between the irrevocable payment and the receipt of the counterparty's currency been measured?",
+    "Has the holiday calendar for both currencies been checked?",
+    "Has a counterparty credit limit been set for gross bilateral settlement?",
+    "Is liquidity risk considered even in PvP settlement?"
+   ],
+   "mistakes": [
+    "Measuring counterparty risk in FX transactions only by rate change and ignoring the principal amount.",
+    "Assuming that CLS covers all currencies and all transactions.",
+    "Ignoring the time zone difference in Asian currency pairs.",
+    "Equating the elimination of settlement credit risk with the elimination of liquidity risk."
+   ],
+   "terms": [
+    [
+     "Herstatt Risk",
+     "The risk of losing the entire principal amount of the currency that has been paid, before receiving the counterparty's currency."
+    ],
+    [
+     "Payment versus Payment (PvP)",
+     "A mechanism that finalizes the payment of one currency only if the counterparty's currency is paid simultaneously."
+    ],
+    [
+     "CLS",
+     "A multilateral FX settlement institution that has been performing simultaneous settlement of both legs of FX transactions since September 2002."
+    ],
+    [
+     "Replacement Cost Risk",
+     "The loss resulting from replacing a transaction that the counterparty has defaulted on, at the new market rate."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مەترسیی یەکلاکردنەوەی بانکی هێرشتا و سیستەمی CLS لە مامەڵەکانی دراودا",
+   "dek": "تێبگە لەوەی بۆچی لە مامەڵەی دراودا، زیانی ئەگەری تەنیا گۆڕانکاری نرخ نییە، بەڵکو تەواوی بنەمای بڕەکەیە؛ لە ئیفلاسبوونی بانکی هێرشتا لە 1974 تا میکانیزمی پێدان بەرامبەر پێدان (PvP) لە CLS و داتا نوێیەکانی BIS کە هێشتا 1.4 تریلیۆن دۆلار یەکلاکردنەوەی ڕۆژانە لە بەرامبەر ئەم مەترسییەدا نیشان دەدات.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: کۆتایی ساڵ، پشووەکان و 1.4 تریلیۆن دۆلار لە بەرامبەر مەترسیدا",
+     "t": [
+      "بازاڕی دراو گەورەترین بازاڕی دارایی جیهانە: تێکڕای سووڕی ڕۆژانەی بازاڕی دەرەوەی بۆرسەی دراو لە نیسانی 2025 گەیشتە 9.6 تریلیۆن دۆلار. لەسەر بنەمای هەمان ڕاپرسی، BIS مەزەندەی کردووە کە لە تێکڕای یەکلاکردنەوەی ڕۆژانە، زیاتر لە 1.4 تریلیۆن دۆلار، واتە 10 لەسەد، بەشێوەی ناخالصی دوولایەنە یەکلاکراوەتەوە؛ هەمان ئەو ڕێگەیەی کە تێیدا لایەنێک لەوانەیە دراوەکەی خۆی بدات و دراوی لایەنەکەی بەرامبەر وەرنەگرێت.",
+      "ڕۆژەکانی کۆتایی دیسەمبەری 2026 دوو هۆکاری هەستیار بە مەترسیی یەکلاکردنەوەی خستووەتە تەنیشت یەک: بازاڕەکانی پشکی ئەمریکا لە 25ی دیسەمبەر پشوون و نرخی ڕیپۆی پەیوەندیدار بە 31ی دیسەمبەر تا 2ی ژانویە نزیکەی 4.34 لەسەد، واتە 9 یەکەی بنەڕەتی بەرزتر لە مەودای ئامانجی فیدراڵ ڕیزەرڤ، نرخ بۆ دانراوە. لە هەمان کاتدا یۆرۆ-دۆلار لە 22ی دیسەمبەر لەسەر 1.069 و دۆلار-ین لەسەر 161.684 بوو و شاخصی دۆلار 106.16 یەکە تۆمار کرا.",
+      "کۆمیتەی جیهانیی بازاڕی دراو (GFXC)یش ڕاپرسییە نوێیەکەی یەکلاکردنەوەی دراو لەسەر بنەمای مامەڵەکانی نیسانی 2026 و داتای 49 دامەزراوە بڵاوکردووەتەوە کە یەکلاکردنەوە لە زنجیرەیەک لە پێنج ڕێگە، لە سەلامەتترینەوە تا مەترسیدارترین، پۆلێن دەکات."
+     ]
+    },
+    {
+     "h": "چەمک: مەترسیی بنەمای بڕە بەرامبەر مەترسیی تێچووی جێگرەوە",
+     "t": [
+      "مەترسیی یەکلاکردنەوەی دراو واتە ئەگەری ئەوەی لایەنێکی مامەڵە ئەو دراوەی کە قەرزدارە ڕادەستی نەکات. تایبەتمەندیی ناوازەی ئەم مەترسییە لە مامەڵەکانی دراودا لەوەوە سەرچاوە دەگرێت کە دوو لای مامەڵەکە بە دوو دراو، لە دوو سیستەمی پێدانی نیشتمانی و زۆرجار لە دوو ناوچەی کاتی جیاوازدا یەکلا دەکرێنەوە.",
+      "ناوی «مەترسیی هێرشتا» لە بانکی ئەڵمانیی هێرشتاوە دێت: لە 26ی حوزەیرانی 1974 مۆڵەتی ئەم بانکە لە کۆتایی ڕۆژی کاری، کاتژمێر 4:30ی پاشنیوەڕۆ بە کاتی ناوخۆ، هەڵوەشایەوە. ئەو بانکانەی مارکی ئەڵمانییان دابوو چاوەڕوان بوون هەمان ڕۆژ دۆلار لە نیویۆرک وەربگرن، بەڵام دوای کاتژمێر 3:30ی پاشنیوەڕۆی ئەڵمانیا، بەرامبەر 10:30ی بەیانیی نیویۆرک، پێدانە دۆلارییەکان وەستان و لایەنەکانی بەرامبەر تەواوی بنەمای بڕەکەیان لەدەست دا.",
+      "کەواتە دوو چینی مەترسی هەیە: مەترسیی بنەمای بڕە (Principal Risk) کە تەواوی بڕی پێدراو دەگرێتەوە، و مەترسیی تێچووی جێگرەوە (Replacement Cost Risk) کە تەنیا یەکسانە بە گۆڕانکاری نرخ لە کاتی مامەڵەوە تا جێگرتنەوەی. میکانیزمی پێدان بەرامبەر پێدان (Payment versus Payment) بە یەکلاکردنەوەی هاوکاتی دوو لا، مەترسیی جۆری یەکەم لەناو دەبات."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: CLS، کارایی بازاڕ و مەترسیی ماوە",
+     "t": [
+      "گالاتی (2002) لە ڕاپۆرتی وەرزیی BIS ڕوونی دەکاتەوە کە بانکە ناوەندییەکانی گرووپی دە لە 1996 ستراتیژییەکی سێ ڕێگەییان بۆ کەمکردنەوەی مەترسیی سیستەمی یەکلاکردنەوەی دراو داڕشت و بانکی CLS لە سێپتەمبەری 2002 بە 7 دراو دەستی بە کار کرد. لە CLS دوو لای مامەڵەکە هاوکات یەکلا دەکرێنەوە و پێدانەکان لە نێوان کاتژمێر 07:00 تا 12:00 بە کاتی ئەوروپای ناوەندی ئەنجام دەدرێن، ئەو بازنەیەی کە بەشێکی کەمی لە کاتژمێرە کارییەکانی 6 سیستەم لە 7 سیستەمی یەکلاکردنەوەی ناخالصی ئانی دایە.",
+      "کان و ڕابردز، لە توێژینەوەیەکدا کە لە 2001 لە کۆمەڵەی کۆنفرانسی کارنگی-راچستەر بڵاوکرایەوە، جەختیان کردەوە کە مامەڵەکانی دراو لە بەرامبەر جۆرێکی ناوازە لە مەترسیی یەکلاکردنەوەدان و CLSیان وەک چارەسەری ئەگەریی ئەو مەترسییە هەڵسەنگاند.",
+      "لی، ڕانالدۆ و تسوروگا (2026) لە کارنامەی توێژینەوەی سندوقی دراوی نێودەوڵەتی، پەیوەستبوونی فۆرینتی هەنگاریا بە CLS لە 2015یان وەک تاقیکردنەوەیەکی سروشتی وەرگرت و بە ڕێگەی جیاوازی لە جیاوازیدا نیشانیان دا کە قازانجی زیادەی دراو نزیکەی 10 یەکەی بنەڕەتی کەم بووەوە، نوسانی نرخی دراو کەم بووەوە و لادان لە ئاربیتاجی سێگۆشەیی کەم بووەوە. بەڵگەکانی پشووی تایبەتی ئەمریکا نیشانی دا میکانیزمی کاریگەرییەکە لە ڕێگەی کەوتنە بەر مەترسیی جیاوازیی ناوچەی کاتی تێدەپەڕێت.",
+      "داتاکانی BIS لە 2026 نیشان دەدات وێنەکە تەواو نییە: لە تێکڕای یەکلاکردنەوەی ڕۆژانە، نزیکەی 5 تریلیۆن دۆلار (36 لەسەد) لە ڕێگەی پێدان بەرامبەر پێدان، 7.6 تریلیۆن دۆلار (54 لەسەد) بە ڕێگەگەلێک وەک تەهاتوری پێش یەکلاکردنەوە، و زیاتر لە 1.4 تریلیۆن دۆلار (10 لەسەد) بە ناخالصی دوولایەنە یەکلاکراوەتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێوانە و کەمکردنەوەی مەترسیی یەکلاکردنەوە",
+     "t": [
+      "بۆ هەر لایەنێکی بەرامبەر، قەبارەی مەترسیی بنەمای بڕە لە ساتی نەگەڕانەوەی پێدان تا پشتڕاستکردنەوەی کۆتایی وەرگرتنی دراوی بەرامبەر بپێون؛ ئەم بازنەیە لە جووت دراوەکانی ئاسیا-ئەمریکا بە هۆی جیاوازیی ناوچەی کاتی درێژترە.",
+      "ڕیزبەندی ڕێگەکان بەپێی زنجیرەی مەترسی ڕەچاو بکەن: سەرەتا پێدان بەرامبەر پێدان، پاشان تەهاتور، و یەکلاکردنەوەی ناخالصی دوولایەنە تەنیا لە حاڵەتی ناچاریدا و بە سەقفی کرێدیت.",
+      "ساڵنامەی پشووی دوو وڵاتی دراوەکە لە تەنیشت یەک دابنێن؛ ئەو ڕۆژەی سیستەمێکی پێدان داخراوە، لای دیکەی مامەڵەکە لەوانەیە یەک ڕۆژی تەواو بێ جووت بمێنێتەوە.",
+      "«یەکلاکردنەوەی دەستبەجێ ڕۆژانی چاوەڕوانی لادەبات و لەگەڵیدا دەرفەتی ڕاستکردنەوەی هەڵەش؛ لە جیهانی تۆکنکراودا ڕێگای گەڕانەوە دەبێت پێش مامەڵە دیزاین بکرێت.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: بنەمای بڕە بەرامبەر جووڵەی نرخ",
+     "t": [
+      "هەنگاوی 1، کۆی یەکلاکردنەوەی ڕۆژانە لە داتای BIS: کۆی سێ ڕێگەکە یەکسانە بە 14.0 تریلیۆن دۆلار و پشکی ناخالصی دوولایەنە 10.0 لەسەدی ئەوەیە، کە لەگەڵ ژمارەی ڕاپۆرتکراو گونجاوە.",
+      "هەنگاوی 2، مامەڵەی گریمانەیی: فرۆشتنی 100 ملیۆن یۆرۆ بەرامبەر دۆلار بە نرخی ئەمڕۆ 1.069. لای دۆلارییەکە 106.9 ملیۆن دۆلارە. ئەگەر یۆرۆ بدرێت و لایەنی بەرامبەر پێش پێدانی دۆلار ئیفلاس بکات، کۆی 106.9 ملیۆن دۆلارەکە لە بەرامبەر زیاندایە.",
+      "هەنگاوی 3، بەراورد لەگەڵ مەترسیی بازاڕ: گۆڕانکاری یەک مانگەی یۆرۆ-دۆلار ‎-2.28 لەسەد بووە. ئەگەر جێگرتنەوەی مامەڵە بە جووڵەیەک بە هەمان ئەندازە ئەنجام بدرێت، تێچووی جێگرەوە 2.44 ملیۆن دۆلارە؛ مەترسیی بنەمای بڕە 43.8 هێندەی ئەم ژمارەیەیە.",
+      "هەنگاوی 4، جووت دراو بە جیاوازیی ناوچەی کاتی زیاتر: کڕینی 100 ملیۆن دۆلار بەرامبەر ین بە نرخی 161.684 واتە پێدانی 16168.4 ملیۆن ین. لای ین لە کاتژمێرە کارییەکانی تۆکیۆ کۆتایی دێت و لای دۆلار کاتژمێرێک دوای ئەوە لە نیویۆرک؛ لە یەکلاکردنەوەی ناخالصدا، کۆی ئەم بڕە لە تەواوی ئەم ماوەیەدا بێ پۆشەشه.",
+      "هەنگاوی 5، هەمان مامەڵە بە PvP: چونکە دوو لا هاوکات یەکلا دەکرێنەوە، لە حاڵەتی نکۆڵیکردنی لایەنی بەرامبەر تەنیا تێچووی جێگرەوە دەمێنێتەوە. بە گۆڕانکاری یەک ڕۆژەی 0.04 لەسەدی دۆلار-ین، ئەم تێچووە نزیکەی 0.04 ملیۆن دۆلارە، بەرامبەر بنەمای بڕەی 100 ملیۆن دۆلارییەکە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەگەلێک کە دەبێت لێیان بەدوور بن",
+     "t": [
+      "PvP مەترسیی بنەمای بڕە لەناو دەبات بەڵام مەترسیی نەقدینەی نا: ئەگەر لایەنی بەرامبەر پێدان نەکات، دراوی پێویستی ئێوە لە وادەی خۆیدا ناگات و دەبێت لە بازاڕی پارە دابین بکرێت؛ لە کۆتایی ساڵدا کە نرخەکانی ڕیپۆ بەرزتر لە مەودای ئامانج نرخ بۆ دانراون، ئەم تێچووە زیاترە.",
+      "هەموو دراوەکان و هەموو مامەڵەکان مەرجی CLSیان تێدا نییە و بەشێک لە یەکلاکردنەوەکان بەم هۆکارە ناخالصی دوولایەنە ئەنجام دەدرێن؛ گریمانەی ئەوەی کە «هەموو مامەڵەکانی دراو بە سەلامەتی یەکلا دەکرێنەوە» لەگەڵ داتای 10 لەسەدی BIS گونجاو نییە.",
+      "بۆ مامەڵەکاری ورد، مەترسیی یەکلاکردنەوە زۆرجار بە شێوەی مەترسیی لایەنی بەرامبەری کارگوزار دەردەکەوێت؛ جیاکردنەوەی هەژمار و دامەزراوەی چاودێری کارگوزار هەمان ئەو گرنگییەی هەیە کە CLS بۆ بانکەکان هەیەتی. ژمارەکانی ئەم نموونەیە گریمانەیین. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئایا بۆ هەر مامەڵەیەک ڕێگەی یەکلاکردنەوە، PvP، تەهاتور یان ناخالصی دوولایەنە، دیاریکراوە؟",
+    "ئایا بازنەی کاتی لە نێوان پێدانی نەگەڕانەوە و وەرگرتنی دراوی بەرامبەر پێوانە کراوە؟",
+    "ئایا ساڵنامەی پشووی هەردوو دراوەکە پشکنراوە؟",
+    "ئایا بۆ یەکلاکردنەوەی ناخالصی دوولایەنە سەقفی کرێدیتی لایەنی بەرامبەر دیاریکراوە؟",
+    "ئایا مەترسیی نەقدینە تەنانەت لە یەکلاکردنەوەی PvPدا بینراوە؟"
+   ],
+   "mistakes": [
+    "پێوانەکردنی مەترسیی لایەنی بەرامبەر لە مامەڵەکانی دراودا تەنیا بە گۆڕانکاری نرخ و پشتگوێخستنی بنەمای بڕە.",
+    "گریمانەی ئەوەی کە CLS هەموو دراوەکان و هەموو مامەڵەکان دادەپۆشێت.",
+    "پشتگوێخستنی جیاوازیی ناوچەی کاتی لە جووت دراوەکانی ئاسیا.",
+    "یەک زانینی لەناوبردنی مەترسیی کرێدیتی یەکلاکردنەوە لەگەڵ لەناوبردنی مەترسیی نەقدینە."
+   ],
+   "terms": [
+    [
+     "Herstatt Risk",
+     "مەترسیی لەدەستچوونی تەواوی بنەمای بڕەی دراوێک کە دراوە، پێش وەرگرتنی دراوی بەرامبەر."
+    ],
+    [
+     "Payment versus Payment (PvP)",
+     "میکانیزمێک کە پێدانی دراوێک تەنیا لە حاڵەتی پێدانی هاوکاتی دراوی بەرامبەر کۆتایی پێ دێنێت."
+    ],
+    [
+     "CLS",
+     "دامەزراوەی یەکلاکردنەوەی فرەلایەنەی دراو کە لە سێپتەمبەری 2002 یەکلاکردنەوەی هاوکاتی دوو لای مامەڵە دراوییەکان ئەنجام دەدات."
+    ],
+    [
+     "Replacement Cost Risk",
+     "زیانی سەرچاوەگرتوو لە جێگرتنەوەی مامەڵەیەک کە لایەنی بەرامبەرەکەی نکۆڵی لێ کردووە، بە نرخی نوێی بازاڕ."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2123,5 +2301,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:29+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:34+00:00"
+  }
  }
 }

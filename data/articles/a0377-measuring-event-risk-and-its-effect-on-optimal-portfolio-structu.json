@@ -394,6 +394,166 @@
      "میانگین زیان در بدترین بخش توزیع، فراتر از آستانهٔ VaR؛ سنجه‌ای حساس به دم توزیع."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring event risk and its impact on optimal portfolio structure",
+   "dek": "Event risk quantification tutorial: Learn how to apply implied option movement, the distribution of historical reactions, and jump constraints to determine position sizing and optimal equity weight for the calendar-heavy week of late December 2026.",
+   "sections": [
+    {
+     "h": "Context: A week full of dated events",
+     "t": [
+      "Late December 2026 is a clear example of event risk. Today, December 23, November PCE data is released at 8:30 AM ET. In the crypto market, according to Coinbase Markets, 41 percent of open Bitcoin option positions on this exchange are concentrated in contracts expiring on December 25; Bitcoin closed at 48033.77 USD on December 22.",
+      "In equities, Nike options had priced in an 8.29 percent move in either direction ahead of the earnings report; close to the 8.65 percent average absolute move after the previous four reports, which ranged from 3.64 to 15.50 percent. After the release, the stock fell 2.7 percent in pre-market trading to 33.08 USD.",
+      "The VIX volatility index closed around 26 on December 10 with a 26.5 percent jump, but based on site data, it returned to 17.0 on December 21; a one-month change of -52.63 percent. The S&P 500 was also at 7349.16 points on the same day. Low implied volatility alongside a calendar full of events is exactly the situation that masks event risk."
+     ]
+    },
+    {
+     "h": "Concept: Event risk as price jump and volatility jump",
+     "t": [
+      "Event risk is the risk of a sudden and discontinuous price change due to a specific occurrence: macro data release, earnings report, central bank decision, or option expiration. Unlike normal volatility described by standard deviation, event risk is measured by the probability of occurrence and the distribution of jump size. Liu, Longstaff, and Pan (2003) emphasize that major events often cause sudden changes in stock prices and in volatility itself.",
+      "In the classic Merton portfolio problem, the optimal share of the risky asset is equal to the risk premium divided by the product of the risk aversion coefficient and variance, and the higher the risk aversion, the lower the tendency to hold stocks. However, this formula assumes continuity of the price path; when a jump is introduced into the model, the optimal structure changes."
+     ]
+    },
+    {
+     "h": "Research evidence: Lower leverage, concentrated risk premium, and fat tails",
+     "t": [
+      "The main finding of Liu, Longstaff, and Pan (2003) is that an investor facing event risk has less tendency for leveraged positions or short selling; because a sudden jump takes away the opportunity for continuous portfolio adjustment.",
+      "Savor and Wilson (2013) showed that the average excess return on macro announcement days is 11.4 basis points versus 1.1 basis points on other days, and the Sharpe ratio of these days is 10 times higher; meaning the market pays a separate premium for event risk. In the currency market, Farhi et al. (2009) also estimated with out-of-the-money options that disaster risk explains more than one-third of the currency risk premium in developed countries.",
+      "For measurement, Expected Shortfall (ES) is superior to Value at Risk (VaR); Acerbi and Tasche showed that VaR is generally not a coherent measure and ES is estimable even where common VaR estimators fail, although in discontinuous distributions its definition must be chosen carefully."
+     ]
+    },
+    {
+     "h": "Analytical framework: Event risk budget alongside volatility budget",
+     "t": [
+      "Step 1, event calendar: For each asset, record the dates of specific events and the implied movement of the options market. Step 2, jump distribution: From the historical reactions of the same event, extract the average and worst move; implied movement is only one point of this distribution.",
+      "Step 3, jump budget: Determine the maximum allowable loss for each event separately from the daily volatility budget and derive the position size by dividing this limit by the worst move. Step 4, leverage constraint: Limit the total weight of the risky asset such that a major market jump does not cause the portfolio loss to exceed the pre-determined limit."
+     ]
+    },
+    {
+     "h": "Example on today's data: Nike, VIX, and optimal equity weight",
+     "t": [
+      "Implied range: With a price of 34.52 USD and an 8.29 percent implied move, the range is from 31.66 to 37.38 USD. The actual move was 2.7 percent, which is about 0.33 times the implied move.",
+      "Comparison with normal volatility: VIX at 17.0 with the common approximation of 16 for the square root of the number of trading days in a year, indicates a normal daily move of about 1.0625 percent for the index; Nike's implied move is about 7.8 times this figure.",
+      "Position sizing: For a hypothetical 100000 USD portfolio with an event loss limit of 0.5 percent (500 USD), if the worst historical move of 15.50 percent is the basis, the position limit is 3225.81 USD, i.e., about 3.23 percent of the portfolio; with an 8.29 percent implied move, this limit becomes 6031.36 USD. A hypothetical 10000 USD position loses 1550 USD in the worst-case scenario, which is 3.1 times the budget.",
+      "Total equity weight: With a hypothetical risk premium of 0.05, hypothetical risk aversion of 3, and 17 percent volatility from VIX, the Merton fraction is 0.05 ÷ (3 × 0.17 × 0.17), which is about 57.67 percent. If we want a hypothetical 20 percent market jump not to wipe out more than 10 percent of the portfolio, the weight must be at most 50 percent; the event constraint lowers the optimal weight by 7.67 percentage points."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Implied movement is not a forecast and is not the worst-case scenario: Nike's past reactions were scattered from 3.64 to 15.50 percent. In addition to price, volatility itself jumps after the event and may simultaneously invalidate stop-loss and model assumptions.",
+      "Concentration risk: Several simultaneous events, such as data release and option expiration in one week, can create correlated losses; aggregate the event budget at the portfolio level, not for each position separately. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you recorded the event calendar for all portfolio assets?",
+    "Have you compared the implied movement with the distribution of historical reactions for the same event?",
+    "Have you defined the event risk budget separately from the daily volatility budget?",
+    "Have you tested the position size with the worst historical move, not just the implied move?",
+    "Have you limited the total equity weight with a market jump constraint?",
+    "Have you reported Expected Shortfall instead of VaR?"
+   ],
+   "mistakes": [
+    "Using low VIX as a sign of low event risk.",
+    "Equating implied movement with the maximum possible movement.",
+    "Using leverage on the eve of dated events.",
+    "Not aggregating the risk of several simultaneous events at the portfolio level."
+   ],
+   "terms": [
+    [
+     "Event Risk",
+     "The risk of a discontinuous price and volatility jump due to a specific occurrence, such as an earnings report or monetary decision."
+    ],
+    [
+     "Implied Move",
+     "The range of price movement that the options market prices for a specific event."
+    ],
+    [
+     "Expected Shortfall",
+     "The average loss in the worst part of the distribution, beyond the VaR threshold; a measure sensitive to the distribution tail."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی مەترسیی ڕووداو و کاریگەرییەکەی لەسەر پێکهاتەی باشی پۆرتفۆلیۆ",
+   "dek": "فێرکاریی پێوانەکردنی مەترسیی ڕووداو: فێربن چۆن جووڵەی ناڕاستەوخۆی بژاردەی کڕین و فرۆشتن (Option)، دابەشبوونی کاردانەوە مێژووییەکان و سنووری بازدان (Jump constraint) بەکاربهێنن بۆ دیاریکردنی قەبارەی پۆست و کێشی باشی پشکەکان لە هەفتەی پڕ لە ڕووداوی کۆتایی کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: هەفتەیەک پڕ لە ڕووداوی دیاریکراو",
+     "t": [
+      "کۆتایی کانوونی یەکەمی 2026 نموونەیەکی ڕوونی مەترسیی ڕووداوە. ئەمڕۆ، 23ی کانوونی یەکەم، داتاکانی PCEی مانگی تشرینی دووەم کاتژمێر 8:30 بە کاتی ڕۆژهەڵاتی ئەمریکا بڵاودەکرێتەوە. لە بازاڕی دراوی دیجیتاڵیدا، بەپێی ڕاپۆرتی Coinbase Markets، 41 لەسەدی پۆستە کراوەکانی بژاردەی کڕین و فرۆشتنی بیتکۆین لەم بۆرسەیەدا لەسەر گرێبەستەکانی کاتی تەواوبوونی 25ی کانوونی یەکەم چڕ بوونەتەوە؛ بیتکۆین لە 22ی کانوونی یەکەمدا بە 48033.77 دۆلار داخرا.",
+      "لە پشکەکاندا، بژاردەکانی Nike پێش ڕاپۆرتی قازانج، جووڵەیەکی 8.29 لەسەدییان لە هەر ئاراستەیەکدا نرخاندبوو؛ نزیک لە تێکڕای 8.65 لەسەدی جووڵەی ڕەها دوای چوار ڕاپۆرتی پێشوو کە مەوداکەی لە 3.64 تا 15.50 لەسەد بوو. دوای بڵاوبوونەوە، پشکەکە لە مامەڵەکانی پێش کردنەوەی بازاڕدا 2.7 لەسەد دابەزی و گەیشتە 33.08 دۆلار.",
+      "پێوەرەی ناجێگیریی VIX لە 10ی کانوونی یەکەم بە بازدانێکی 26.5 لەسەدی نزیکەی 26 داخرا، بەڵام بەپێی داتای ماڵپەڕەکە لە 21ی کانوونی یەکەم گەڕایەوە بۆ 17.0؛ گۆڕانکاریی یەک مانگە -52.63 لەسەد بوو. S&P 500یش لە هەمان ڕۆژدا 7349.16 یەکە بوو. ناجێگیریی ناڕاستەوخۆی نزم لەگەڵ ڕۆژژمێرێکی پڕ لە ڕووداو، بە وردی ئەو دۆخەیە کە مەترسیی ڕووداو دەشارێتەوە."
+     ]
+    },
+    {
+     "h": "چەمک: مەترسیی ڕووداو وەک بازدانی نرخ و بازدانی ناجێگیری",
+     "t": [
+      "مەترسیی ڕووداو (Event Risk) مەترسیی گۆڕانکاریی لەناکاو و پچڕپچڕی نرخە بەهۆی ڕووداوێکی دیاریکراوەوە: بڵاوکردنەوەی داتای ماکرۆ، ڕاپۆرتی قازانج، بڕیاری بانکی ناوەندی یان کاتی تەواوبوونی بژاردەکان. بە پێچەوانەی ناجێگیریی ئاسایی کە بە لادانی پێوانەیی وەسف دەکرێت، مەترسیی ڕووداو بە ئەگەری ڕوودان و دابەشبوونی قەبارەی بازدان دەپێورێت. Liu، Longstaff و Pan (2003) جەخت دەکەنەوە کە ڕووداوە گەورەکان زۆرجار گۆڕانکاریی لەناکاو لە نرخی پشکەکان و لە خودی ناجێگیریدا دروست دەکەن.",
+      "لە کێشەی کلاسیکی پۆرتفۆلیۆی Merton، پشکی باشی دارایی پڕمەترسی یەکسانە بە قازانجی مەترسی دابەشکراو بەسەر ئەنجامی لێکدانی کۆئێفیسیێنتی مەترسی-ڕەتکردنەوە و گۆڕانپێوەر (Variance) و هەرچەند مەترسی-ڕەتکردنەوە بەرزتر بێت، ئارەزوو بۆ هێشتنەوەی پشک کەمترە. بەڵام ئەم هاوکێشەیە گریمانەی بەردەوامیی ڕێڕەوی نرخ دەکات؛ کاتێک بازدان دەچێتە ناو مۆدێلەکەوە، پێکهاتەی باش دەگۆڕێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: کەمکردنەوەی قەرزاربوون (Leverage)، قازانجی مەترسیی چڕ و کلکە ئەستوورەکان",
+     "t": [
+      "دۆزینەوەی سەرەکیی Liu، Longstaff و Pan (2003) ئەوەیە کە ئەو وەبەرهێنەرەی ڕووبەڕووی مەترسیی ڕووداو دەبێتەوە، ئارەزووی کەمتری بۆ پۆستی قەرزاربوو یان فرۆشتنی کورت (Short selling) هەیە؛ چونکە بازدانی لەناکاو دەرفەتی ڕێکخستنی بەردەوامی پۆرتفۆلیۆ لەو وەردەگرێتەوە.",
+      "Savor و Wilson (2013) نیشانیاندا کە تێکڕای قازانجی زیادەی ڕۆژانی ڕاگەیاندنی ماکرۆ 11.4 یەکەی بنەڕەتییە بەرامبەر 1.1 یەکەی بنەڕەتی لە ڕۆژانی تردا و ڕێژەی شارپی ئەم ڕۆژانە 10 هێندەیە؛ واتە بازاڕ بۆ مەترسیی ڕووداو قازانجی جیاواز دەدات. لە بازاڕی دراویشدا Farhi و هاوکارانی (2009) بە بژاردەکانی دەرەوەی پارە (Out-of-the-money) خەمڵاندیان کە مەترسیی کارەسات زیاتر لە یەک لەسەر سێی قازانجی مەترسیی دراو لە وڵاتانی پێشکەوتوودا ڕوون دەکاتەوە.",
+      "بۆ پێوانەکردن، زیانی چاوەڕوانکراو لە کلکدا (Expected Shortfall) لەسەر بەهای بەر مەترسی (VaR) باشترە؛ Acerbi و Tasche نیشانیاندا کە VaR بە گشتی پێوەرێکی یەکگرتوو نییە و ES تەنانەت لەو شوێنانەش کە خەمڵێنەرە باوەکانی VaR شکست دەهێنن، دەکرێت بخەمڵێنرێت، هەرچەندە لە دابەشبوونە پچڕپچڕەکاندا دەبێت پێناسەکەی بە وردی هەڵبژێردرێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: بودجەی مەترسیی ڕووداو لەگەڵ بودجەی ناجێگیری",
+     "t": [
+      "هەنگاوی یەکەم، ڕۆژژمێری ڕووداو: بۆ هەر داراییەک، کاتی ڕووداوە دیاریکراوەکان و جووڵەی ناڕاستەوخۆی بازاڕی بژاردەکان تۆمار بکەن. هەنگاوی دووەم، دابەشبوونی بازدان: لە کاردانەوە مێژووییەکانی هەمان ڕووداو، تێکڕا و خراپترین جووڵە دەربهێنن؛ جووڵەی ناڕاستەوخۆ تەنها یەک خاڵە لەم دابەشبوونە.",
+      "هەنگاوی سێیەم، بودجەی بازدان: سنووری زیانی ڕێگەپێدراوی هەر ڕووداوێک جیا لە بودجەی ناجێگیریی ڕۆژانە دیاری بکەن و قەبارەی پۆستەکە لە دابەشکردنی ئەم سنوورە بەسەر خراپترین جووڵەدا بەدەست بهێنن. هەنگاوی چوارەم، سنووردارکردنی قەرزاربوون: کێشی گشتیی دارایی پڕمەترسی بە جۆرێک سنووردار بکەن کە بازدانێکی گەورەی بازاڕ، زیانی پۆرتفۆلیۆ لە سنووری پێشوەختە دیاریکراو تێپەڕ نەکات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: Nike، VIX و کێشی باشی پشک",
+     "t": [
+      "مەودای ناڕاستەوخۆ: بە نرخی 34.52 دۆلار و جووڵەی ناڕاستەوخۆی 8.29 لەسەد، مەوداکە لە 31.66 تا 37.38 دۆلارە. جووڵەی ڕاستەقینە 2.7 لەسەد بوو، واتە نزیکەی 0.33 هێندەی جووڵەی ناڕاستەوخۆ.",
+      "بەراورد لەگەڵ ناجێگیریی ئاسایی: VIX یەکسانە بە 17.0 بە نزیککردنەوەی باوی 16 بۆ ڕەگی دووجای ژمارەی ڕۆژانی مامەڵەی ساڵ، جووڵەی ڕۆژانەی ئاسایی نزیکەی 1.0625 لەسەد بۆ پێوەرەکە نیشان دەدات؛ جووڵەی ناڕاستەوخۆی Nike نزیکەی 7.8 هێندەی ئەم ژمارەیەیە.",
+      "قەبارەی پۆست: بۆ پۆرتفۆلیۆیەکی گریمانەیی 100000 دۆلاری بە سنووری زیانی ڕووداوی 0.5 لەسەد (500 دۆلار)، ئەگەر خراپترین جووڵەی مێژوویی 15.50 لەسەد بنەما بێت، سنووری پۆست 3225.81 دۆلارە، واتە نزیکەی 3.23 لەسەدی پۆرتفۆلیۆ؛ بە جووڵەی ناڕاستەوخۆی 8.29 لەسەد ئەم سنوورە دەبێتە 6031.36 دۆلار. پۆستی گریمانەیی 10000 دۆلاری لە خراپترین سیناریۆدا 1550 دۆلار زیان دەدات، واتە 3.1 هێندەی بودجە.",
+      "کێشی گشتیی پشک: بە قازانجی مەترسیی گریمانەیی 0.05، مەترسی-ڕەتکردنەوەی گریمانەیی 3 و ناجێگیریی 17 لەسەد لە VIX، کەرتەکەی Merton یەکسانە بە 0.05 ÷ (3 × 0.17 × 0.17) واتە نزیکەی 57.67 لەسەد. ئەگەر بمانەوێت بازدانێکی گریمانەیی 20 لەسەدی بازاڕ زیاتر لە 10 لەسەدی پۆرتفۆلیۆ لەناو نەبات، کێشەکە دەبێت بەرزترین ئاستی 50 لەسەد بێت؛ سنووری ڕووداو، کێشی باش 7.67 یەکەی لەسەدی دادەبەزێنێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان دوور بکەونەوە",
+     "t": [
+      "جووڵەی ناڕاستەوخۆ پێشبینی نییە و خراپترین حاڵەتیش نییە: کاردانەوەکانی پێشووی Nike لە 3.64 تا 15.50 لەسەد بڵاو بوونەتەوە. جگە لە نرخ، خودی ناجێگیریش دوای ڕووداوەکە باز دەدات و ڕەنگە سنووری زیان و گریمانەکانی مۆدێلەکە بەیەکەوە بێبەها بکات.",
+      "مەترسیی چڕبوونەوە: چەند ڕووداوێک بەیەکەوە، وەک بڵاوکردنەوەی داتا و کاتی تەواوبوونی بژاردەکان لە یەک هەفتەدا، دەتوانن زیانی هاوبەست دروست بکەن؛ بودجەی ڕووداو لە ئاستی پۆرتفۆلیۆدا کۆ بکەنەوە، نەک بۆ هەر پۆستێک بە جیا. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕۆژژمێری ڕووداوەکانی هەموو داراییەکانی پۆرتفۆلیۆت تۆمار کردووە؟",
+    "جووڵەی ناڕاستەوخۆت لەگەڵ دابەشبوونی کاردانەوە مێژووییەکانی هەمان ڕووداو بەراورد کردووە؟",
+    "بودجەی مەترسیی ڕووداوت جیا لە بودجەی ناجێگیریی ڕۆژانە پێناسە کردووە؟",
+    "قەبارەی پۆستت بە خراپترین جووڵەی مێژوویی، نەک تەنها جووڵەی ناڕاستەوخۆ، تاقی کردووەتەوە؟",
+    "کێشی گشتیی پشکەکانت بە سنوورێکی بازدانی بازاڕ سنووردار کردووە؟",
+    "زیانی چاوەڕوانکراو لە کلکدا (ES)ت لە جیاتی VaR ڕاپۆرت کردووە؟"
+   ],
+   "mistakes": [
+    "بەکارهێنانی VIXی نزم وەک نیشانەی کەمیی مەترسیی ڕووداو.",
+    "بە یەک زانینی جووڵەی ناڕاستەوخۆ لەگەڵ زۆرترین جووڵەی مومکین.",
+    "بەکارهێنانی قەرزاربوون لە ئاستی ڕووداوە دیاریکراوەکاندا.",
+    "کۆنەکردنەوەی مەترسیی چەند ڕووداوێکی هاوکات لە ئاستی پۆرتفۆلیۆدا."
+   ],
+   "terms": [
+    [
+     "Event Risk",
+     "مەترسیی بازدانی پچڕپچڕی نرخ و ناجێگیری بەهۆی ڕووداوێکی دیاریکراوەوە، وەک ڕاپۆرتی قازانج یان بڕیاری دراویی."
+    ],
+    [
+     "Implied Move",
+     "مەودای جووڵەی نرخ کە بازاڕی بژاردەکان بۆ ڕووداوێکی دیاریکراو نرخاندنی بۆ دەکات."
+    ],
+    [
+     "Expected Shortfall",
+     "تێکڕای زیان لە خراپترین بەشی دابەشبووندا، زیاتر لە سنووری VaR؛ پێوەرێکی هەستیار بە کلکی دابەشبوون."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2133,5 +2293,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:07:18+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:07:24+00:00"
+  }
  }
 }

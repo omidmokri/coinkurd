@@ -404,6 +404,180 @@
      "بستن قرارداد در حال انقضا و بازکردن همان موقعیت در ماه بعد."
     ]
    ]
+  },
+  "en": {
+   "title": "Physical Delivery Days for Metal Futures Contracts: First Notice Day and Price Behavior",
+   "dek": "Understand the obligations created by the First Notice Day in gold and silver futures contracts, why volume and price shift around it, and how to quantify delivery pressure using COMEX warehouse inventories and inter-month spreads.",
+   "sections": [
+    {
+     "h": "Context: Silver Outflows from COMEX Warehouses in the December Delivery Month",
+     "t": [
+      "In the week ending with the December 15 report, 12.5 million ounces of silver left COMEX warehouses, and total inventory decreased by 29.21 million ounces from November 20. Delivery notices for the December contract reached 8,428 contracts by December 10; equivalent to 42.14 million ounces and approximately 56 percent of Registered inventory. Registered inventory fell 26.2 percent in three weeks, reaching its lowest level since 2023.",
+      "Another report brought Registered inventory from 97.39 million ounces at the end of November to 71.42 million ounces on December 14, noting that part of this decline was a label shift between Registered and Eligible inventory. Simultaneously, the silver futures price closed at 40.977 USD on December 22, with a weekly change of -4.57 percent; gold was 3607.3 USD on the same day."
+     ]
+    },
+    {
+     "h": "Concept: First Notice Day, Last Trading Day, and Volume Transfer",
+     "t": [
+      "The First Notice Day is the first day that the buyer of a physically delivered contract may be selected to receive the commodity; anyone holding a long position after this may be forced to take physical delivery. The Last Trading Day is the final day the contract is tradable, and settlement depends on the physical or cash market.",
+      "Contract size makes the obligation real: each COMEX silver contract is equal to 5,000 ounces and each gold contract is 100 ounces. For this reason, most brokerages close positions exposed to delivery before the First Notice Day, and traders roll the position to the next contract by monitoring the volume of the expiring contract and the next month.",
+      "The result of this mechanism is predictable behavior: the front month usually has the highest volume, but as expiration approaches, volume shifts to the next month. In the delivery month, the front-month price becomes increasingly dependent on physical supply and demand in the warehouse, rather than speculative flows."
+     ]
+    },
+    {
+     "h": "Research Evidence: Theory of Storage, Inventory, and Roll Costs",
+     "t": [
+      "Fama and French in the Journal of Business showed that the theory of storage explains the difference between futures and spot prices (basis) using interest rates, storage costs, and convenience yield, finding evidence of predictive power for 10 out of 21 commodities.",
+      "Gorton, Hayashi, and Rouwenhorst, using data from 31 futures contracts and physical inventory from 1969 to 2006, showed that convenience yield decreases non-linearly as inventory increases, and the risk premium depends on the inventory level. The rapid decline in Registered silver inventory in December is the very variable these models focus on.",
+      "Regarding price behavior on roll days, research in the Journal of Commodity Markets showed that common one-day and multi-day roll strategies, including the Goldman roll, have significant inefficiencies that persist across different markets and hours. A working paper on front-running the Goldman index roll also reported a Sharpe ratio of up to 4.39 for a front-running strategy in the 2000 to March 2010 period and estimated that index investors lost 3.6 percent of annual returns."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Metrics for Delivery Pressure",
+     "t": [
+      "Ratio of notices to Registered inventory: The larger the share of delivery notices relative to deliverable inventory, the higher the probability of a front-month squeeze.",
+      "Shape of the front-month and next-month spread: Inversion of the spread (front month more expensive than the next month) is a sign of positive convenience yield and immediate demand for the metal.",
+      "Implied Carry: The difference between two months, annualized and compared to the funding rate; if it is lower than the cost of money, the market pays a premium for immediate holding of the metal.",
+      "Roll timing: Shifting the position over several days instead of one busy day reduces the cost of roll inefficiency."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Silver Month Spreads and Roll Costs",
+     "t": [
+      "Step 1, Obligation size: The nominal value of one silver contract at a price of 40.977 is 204,885 USD, and one gold contract at a price of 3607.3 is 360,730 USD; this is the amount a long position holder may pay to receive the metal after the First Notice Day.",
+      "Step 2, Notice volume: 8,428 contracts multiplied by 5,000 ounces equals 42,140,000 ounces. If this figure is 56 percent of Registered inventory, the implied Registered inventory was approximately 75.25 million ounces.",
+      "Step 3, Curve shape: In the contract list, the December 2026 contract was at 42.635 and January 2027 was at 42.540; a difference of -0.095 USD per ounce, meaning -475 USD per contract. The front month is more expensive than the next month: a sign of immediate demand in the delivery month.",
+      "Step 4, Implied carry from January to March: The March 2027 contract was at 42.795; a difference of 0.255 USD, meaning 0.5994 percent in 61 days and about 3.59 percent annualized. The 10-year US Treasury yield is 5.02 percent; although the short-term rate is a more accurate benchmark, the gap between these two numbers shows that the full cost of carry is not priced into the curve.",
+      "Step 5, Cost of rolling a hypothetical 10-contract position from January to March: 10 multiplied by 5,000 multiplied by 0.255 equals 12,750 USD; a cost that becomes even larger if executed on a busy day with slippage."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Holding a long position after the First Notice Day without the ability to pay the full contract value or the readiness to receive the metal leads to forced position closure by the broker or the obligation of actual delivery.",
+      "Every decline in Registered inventory does not mean physical exit of the metal; part of it is a label shift to Eligible inventory, and interpreting it hastily exaggerates the squeeze picture.",
+      "Rolling on the same days that major indices are rolled puts the trader on the expensive side of the flow. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "The First Notice Day and Last Trading Day for every open contract are recorded in the calendar.",
+    "The full nominal value of the contract is compared with the cash capacity of the account.",
+    "The ratio of delivery notices to COMEX Registered inventory is monitored.",
+    "The front-month and next-month spread and implied carry are calculated.",
+    "Rolling is planned over several days and before the busiest days."
+   ],
+   "mistakes": [
+    "Relying on the front month in the final days, when volume has shifted to the next month.",
+    "Equating total warehouse inventory with deliverable Registered inventory.",
+    "Ignoring convenience yield when comparing futures prices with spot prices.",
+    "Rolling the entire position in one day using a market order."
+   ],
+   "terms": [
+    [
+     "First Notice Day",
+     "The first day that the buyer of a physically delivered contract may be selected to receive the commodity."
+    ],
+    [
+     "Registered vs Eligible",
+     "Registered inventory is metal ready for contract delivery; Eligible inventory is in an approved warehouse but has not yet been registered for delivery."
+    ],
+    [
+     "Convenience Yield",
+     "The benefit of physically holding a commodity, which in the theory of storage explains the basis along with interest rates and storage costs."
+    ],
+    [
+     "Roll",
+     "Closing an expiring contract and opening the same position in the next month."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ڕۆژانی ڕادەستکردنی فیزیکیی گرێبەستە ئایندەییەکانی کانزاکان: یەکەم ڕۆژی ئاگادارکردنەوە و ڕەفتاری نرخ",
+   "dek": "تێبگە لەوەی کە یەکەم ڕۆژی ئاگادارکردنەوە (First Notice Day) لە گرێبەستە ئایندەییەکانی زێڕ و زیودا چ پابەندبوونێک دروست دەکات، بۆچی قەبارە و نرخ لە دەوروبەریدا دەجووڵێن و چۆن بە بەکارهێنانی کۆگاکانی COMEX و جیاوازیی نێوان مانگەکان (Spread)، فشاری ڕادەستکردن بە ژمارە دەپێویت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەتەکە: دەرچوونی زیو لە کۆگاکانی COMEX لە مانگی ڕادەستکردنی کانوونی یەکەمدا",
+     "t": [
+      "لەو هەفتەیەی کە بە ڕاپۆرتی ١٥ی کانوونی یەکەم کۆتایی هات، ١٢.٥ ملیۆن ئۆنس زیو لە کۆگاکانی COMEX دەرچوو و کۆی پاشەکەوت لە ٢٠ی تشرینی دووەمەوە ٢٩.٢١ ملیۆن ئۆنس کەمی کرد. ئاگادارکردنەوەکانی ڕادەستکردنی گرێبەستی کانوونی یەکەم تا ١٠ی کانوونی یەکەم گەیشتە ٨,٤٢٨ گرێبەست؛ کە دەکاتە ٤٢.١٤ ملیۆن ئۆنس و نزیکەی ٥٦٪ی پاشەکەوتی تۆمارکراو (Registered). پاشەکەوتی تۆمارکراو لە ماوەی سێ هەفتەدا ٢٦.٢٪ دابەزی و گەیشتە نزمترین ئاست لە ساڵی ٢٠٢٣ەوە.",
+      "ڕاپۆرتێکی دیکە پاشەکەوتی تۆمارکراوی لە ٩٧.٣٩ ملیۆن ئۆنس لە کۆتایی تشرینی دووەمەوە گەیاندە ٧١.٤٢ ملیۆن ئۆنس لە ١٤ی کانوونی یەکەم و ئاماژەی بەوە کرد کە بەشێک لەم دابەزینە، گۆڕینی نیشانە بووە لە نێوان پاشەکەوتی تۆمارکراو و پاشەکەوتی شیاو (Eligible). هاوکات نرخی ئایندەیی زیو لە ٢٢ی کانوونی یەکەم لە ٤٠.٩٧٧ دۆلار داخرا، بە گۆڕانکاریی هەفتانەی -٤.٥٧٪؛ زێڕ لە هەمان ڕۆژدا ٣٦٠٧.٣ دۆلار بوو."
+     ]
+    },
+    {
+     "h": "چەمک: یەکەم ڕۆژی ئاگادارکردنەوە، دوایین ڕۆژی مامەڵە و گواستنەوەی قەبارە",
+     "t": [
+      "یەکەم ڕۆژی ئاگادارکردنەوە ئەو ڕۆژەیە کە کڕیاری گرێبەستێکی خاوەن ڕادەستکردنی فیزیکی لەوانەیە هەڵبژێردرێت بۆ وەرگرتنی کاڵاکە؛ هەرکەسێک پێگەی کڕین (Long position) دوای ئەو ڕۆژە بهێڵێتەوە، لەوانەیە ناچار بە ڕادەستکردنی ڕاستەقینە بکرێت. دوایین ڕۆژی مامەڵە، ئەو ڕۆژەیە کە گرێبەستەکە تێیدا مامەڵەی پێوە دەکرێت و یەکلاکردنەوەی بەپێی بازاڕی فیزیکی یان نەختینە دەبێت.",
+      "قەبارەی گرێبەست پابەندبوونەکە ڕاستەقینە دەکات: هەر گرێبەستێکی زیوی COMEX یەکسانە بە ٥,٠٠٠ ئۆنس و هەر گرێبەستێکی زێڕ ١٠٠ ئۆنسە. هەر بۆیە زۆربەی کۆمپانیاکانی کارگێڕی، ئەو پێگانەی کە لە بەرامبەر ڕادەستکردندان پێش یەکەم ڕۆژی ئاگادارکردنەوە دادەخەن و مامەڵەکاران بە چاودێریکردنی قەبارەی گرێبەستی نزیک لە کۆتایی و مانگی دواتر، پێگەکە دەگوازنەوە بۆ گرێبەستی داهاتوو (Roll).",
+      "ئەنجامی ئەم میکانیزمە ڕەفتارێکی پێشبینیکراوە: مانگی نزیک (Front month) زۆرترین قەبارەی هەیە، بەڵام بە نزیکبوونەوە لە کۆتاییهاتن، قەبارەکە دەچێتە مانگی داهاتوو. لە مانگی ڕادەستکردندا، نرخی مانگی نزیک زیاتر لە پێشوو بەستراوەتەوە بە خواست و خستنەڕووی فیزیکی لە کۆگاکاندا، نەک بە جووڵەی سپێکولاسیۆن."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: تیۆری کۆگاکردن، پاشەکەوت و تێچووی گواستنەوە",
+     "t": [
+      "Fama و French لە گۆڤاری Journal of Business نیشانیاندا کە تیۆری کۆگاکردن، جیاوازیی نرخی ئایندەیی و نەختینە (Basis) بە ڕێژەی سوود، تێچووی کۆگاکردن و قازانجی سوودمەندی (Convenience Yield) ڕوون دەکاتەوە و بۆ ١٠ کاڵا لە ٢١ کاڵا بەڵگەی توانای پێشبینیکردنیان دۆزییەوە.",
+      "Gorton، Hayashi و Rouwenhorst بە بەکارهێنانی داتای ٣١ گرێبەستی ئایندەیی و پاشەکەوتی فیزیکی لە ١٩٦٩ تا ٢٠٠٦ نیشانیاندا کە قازانجی سوودمەندی بە زیادبوونی پاشەکەوت بە شێوەی ناهێڵی کەمدەبێتەوە و پاداشتی مەترسی بەستراوەتەوە بە ئاستی پاشەکەوت. دابەزینی خێرای پاشەکەوتی تۆمارکراوی زیو لە کانوونی یەکەمدا هەمان ئەو گۆڕاوەیە کە ئەم مۆدێلانە جەختی لەسەر دەکەن.",
+      "سەبارەت بە ڕەفتاری نرخ لە ڕۆژانی گواستنەوەدا، توێژینەوەیەک لە گۆڤاری Journal of Commodity Markets نیشانی دا کە ستراتیژە باوەکانی گواستنەوەی یەک ڕۆژە و چەند ڕۆژە، لەوانە گواستنەوەی گۆڵدمان، نادروستییەکی بەرچاویان هەیە کە لە بازاڕ و کاتە جیاوازەکاندا بەردەوامە. وتارێکی توێژینەوەیی سەبارەت بە پێشوەختە جووڵان بۆ گواستنەوەی پێوەرەکانی گۆڵدمان، بۆ ستراتیژی پێشوەختە جووڵان، ڕێژەی شارپی تا ٤.٣٩ لە ماوەی ٢٠٠٠ تا ئاداری ٢٠١٠ ڕاگەیاند و مەزەندەی کرد کە وەبەرهێنەرانی پێوەرەکە ٣.٦٪ قازانجی ساڵانەیان لەدەست داوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار پێوەر بۆ فشاری ڕادەستکردن",
+     "t": [
+      "ڕێژەی ئاگادارکردنەوەکان بە پاشەکەوتی تۆمارکراو: هەرچەند ئاگادارکردنەوەکانی ڕادەستکردن بەشێکی گەورەتری پاشەکەوتی شیاوی ڕادەستکردن بن، ئەگەری تەنگژەی مانگی نزیک زیاترە.",
+      "شێوەی جیاوازیی مانگی نزیک و مانگی داهاتوو: پێچەوانەبوونەوەی جیاوازییەکە (مانگی نزیک گرانتر لە مانگی داهاتوو) نیشانەی قازانجی سوودمەندیی ئەرێنی و خواستی دەستبەجێ بۆ کانزاکەیە.",
+      "قازانجی گریمانەیی هەڵگرتن (Implied Carry): جیاوازیی دوو مانگ، ساڵانە کراو و بەراوردکراو لەگەڵ ڕێژەی دابینکردنی دارایی؛ ئەگەر لە تێچووی پارە کەمتر بێت، بازاڕ بۆ هەڵگرتنی دەستبەجێی کانزاکە پاداشت دەدات.",
+      "کاتی گواستنەوە: گواستنەوەی پێگە لە چەند ڕۆژێکدا لە جیاتی یەک ڕۆژی قەرەباڵغ، تێچووی نادروستیی گواستنەوە کەمدەکاتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: جیاوازیی مانگەکانی زیو و تێچووی گواستنەوە",
+     "t": [
+      "هەنگاوی ١، قەبارەی پابەندبوون: بەهای ناوی یەک گرێبەستی زیو بە نرخی ٤٠.٩٧٧ یەکسانە بە ٢٠٤,٨٨٥ دۆلار و یەک گرێبەستی زێڕ بە نرخی ٣٦٠٧.٣ یەکسانە بە ٣٦٠,٧٣٠ دۆلار؛ ئەمە ئەو بڕەیە کە خاوەنی پێگەی کڕین دوای یەکەم ڕۆژی ئاگادارکردنەوە لەوانەیە بۆ وەرگرتنی کانزاکە بیدات.",
+      "هەنگاوی ٢، قەبارەی ئاگادارکردنەوەکان: ٨,٤٢٨ گرێبەست لێکدانی ٥,٠٠٠ ئۆنس یەکسانە بە ٤٢,١٤٠,٠٠٠ ئۆنس. ئەگەر ئەم ژمارەیە ٥٦٪ی پاشەکەوتی تۆمارکراو بێت، پاشەکەوتی تۆمارکراوی گریمانەیی نزیکەی ٧٥.٢٥ ملیۆن ئۆنس بووە.",
+      "هەنگاوی ٣، شێوەی چەماوەکە: لە لیستی گرێبەستەکاندا، گرێبەستی کانوونی یەکەمی ٢٠٢٦ بە ٤٢.٦٣٥ و کانوونی دووەمی ٢٠٢٧ بە ٤٢.٥٤٠ بوو؛ جیاوازیی -٠.٠٩٥ دۆلار لە هەر ئۆنسێک واتە -٤٧٥ دۆلار بۆ هەر گرێبەستێک. مانگی نزیک گرانترە لە مانگی داهاتوو: نیشانەی خواستی دەستبەجێ لە مانگی ڕادەستکردندا.",
+      "هەنگاوی ٤، قازانجی گریمانەیی هەڵگرتن لە کانوونی دووەم تا ئادار: گرێبەستی ئاداری ٢٠٢٧ بە ٤٢.٧٩٥ بوو؛ جیاوازیی ٠.٢٥٥ دۆلار، واتە ٠.٥٩٩٤٪ لە ٦١ ڕۆژدا و نزیکەی ٣.٥٩٪ ساڵانە. قازانجی ١٠ ساڵەی ئەمریکا ٥.٠٢٪یە؛ هەرچەند ڕێژەی کورتخایەن پێوەرێکی وردترە، بەڵام مەودای نێوان ئەم دوو ژمارەیە نیشان دەدات کە تێچووی هەڵگرتنی تەواو لە چەماوەی نرخدا دانەنراوە.",
+      "هەنگاوی ٥، تێچووی گواستنەوەی پێگەیەکی گریمانەیی ١٠ گرێبەستی لە کانوونی دووەم بۆ ئادار: ١٠ لێکدانی ٥,٠٠٠ لێکدانی ٠.٢٥٥ یەکسانە بە ١٢,٧٥٠ دۆلار؛ تێچوویەک کە ئەگەر لە ڕۆژێکی قەرەباڵغ و بە خلیسکانی نرخ (Slippage) ئەنجام بدرێت، گەورەتریش دەبێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "هێشتنەوەی پێگەی کڕین دوای یەکەم ڕۆژی ئاگادارکردنەوە بەبێ توانای پێدانی بەهای تەواوی گرێبەست یان ئامادەیی بۆ وەرگرتنی کانزاکە، دەبێتە هۆی داخستنی زۆرەملێی پێگەکە لەلایەن کارگێڕ یان پابەندبوون بە ڕادەستکردنی ڕاستەقینە.",
+      "هەر دابەزینێکی پاشەکەوتی تۆمارکراو بە مانای دەرچوونی فیزیکیی کانزاکە نییە؛ بەشێکی گۆڕینی نیشانەیە بۆ پاشەکەوتی شیاو و لێکدانەوەی پەلەپەلی بۆی، وێنەی تەنگژەکە گەورە دەکات.",
+      "گواستنەوە لەو ڕۆژانەی کە پێوەرە گەورەکان دەگوازرێنەوە، مامەڵەکار دەخاتە لایەنی تێچووی زۆری جووڵەکە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "مێژووی یەکەم ڕۆژی ئاگادارکردنەوە و دوایین ڕۆژی مامەڵەی هەر گرێبەستێکی کراوە لە ڕۆژژمێردا تۆمار کراوە.",
+    "بەهای ناوی تەواوی گرێبەست لەگەڵ توانای نەختینەی هەژمار بەراورد کراوە.",
+    "ڕێژەی ئاگادارکردنەوەکانی ڕادەستکردن بە پاشەکەوتی تۆمارکراوی COMEX چاودێری دەکرێت.",
+    "جیاوازیی مانگی نزیک و مانگی داهاتوو و قازانجی گریمانەیی هەڵگرتن ژمێردراوە.",
+    "گواستنەوە لە چەند ڕۆژێکدا و پێش قەرەباڵغترین ڕۆژەکان پلانی بۆ دانراوە."
+   ],
+   "mistakes": [
+    "پشت بەستن بە مانگی نزیک لە ڕۆژانی کۆتاییدا، کاتێک قەبارە چووەتە مانگی داهاتوو.",
+    "تێکەڵکردنی کۆی پاشەکەوتی کۆگا لەگەڵ پاشەکەوتی تۆمارکراوی شیاوی ڕادەستکردن.",
+    "گوێ نەدان بە قازانجی سوودمەندی کاتی بەراوردکردنی نرخی ئایندەیی لەگەڵ نرخی نەختینە.",
+    "گواستنەوەی تەواوی پێگە لە یەک ڕۆژدا و بە فەرمانی بازاڕ."
+   ],
+   "terms": [
+    [
+     "First Notice Day",
+     "یەکەم ڕۆژ کە کڕیاری گرێبەستێکی خاوەن ڕادەستکردنی فیزیکی لەوانەیە هەڵبژێردرێت بۆ وەرگرتنی کاڵاکە."
+    ],
+    [
+     "Registered vs Eligible",
+     "پاشەکەوتی تۆمارکراو ئەو کانزایەیە کە بۆ ڕادەستکردنی گرێبەست ئامادەیە؛ پاشەکەوتی شیاو لە کۆگای پەسەندکراودا هەیە بەڵام هێشتا بۆ ڕادەستکردن تۆمار نەکراوە."
+    ],
+    [
+     "Convenience Yield",
+     "سوودی هەڵگرتنی فیزیکیی کاڵا کە لە تیۆری کۆگاکردندا بنەماکە لەگەڵ ڕێژەی سوود و تێچووی کۆگاکردن ڕوون دەکاتەوە."
+    ],
+    [
+     "Roll",
+     "داخستنی گرێبەستی نزیک لە کۆتایی و کردنەوەی هەمان پێگە لە مانگی داهاتوودا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1643,5 +1817,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:16+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:22+00:00"
+  }
  }
 }

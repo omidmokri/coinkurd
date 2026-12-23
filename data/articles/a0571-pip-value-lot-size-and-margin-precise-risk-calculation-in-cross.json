@@ -491,6 +491,186 @@
      "جفت‌ارزی که دلار آمریکا در آن نیست و نرخش از دو نرخ دلاری به دست می‌آید."
     ]
    ]
+  },
+  "en": {
+   "title": "Pip Value, Lot Size, and Margin: Precise Risk Calculation in Cross and Exotic Currency Pairs",
+   "dek": "A tutorial on quantifying risk in cross and exotic currency pairs: Using today's EUR/USD, GBP/USD, and USD/JPY rates, we convert pip values into USD, derive lot size from the stop-loss, and demonstrate the gap between margin requirements and planned risk.",
+   "sections": [
+    {
+     "h": "Context: Central Bank Week and Multi-Pip Volatility",
+     "t": [
+      "Last week demonstrated that a \"pip\" does not carry the same weight across different currency pairs. On December 17, the European Central Bank raised three key rates by 25 basis points; EUR/USD rose to approximately 1.0723 following the decision and fell to about 1.0684 after Lagarde's press conference, representing a range of about 39 pips in a few hours.",
+      "A day later, the Bank of England's Monetary Policy Committee held rates at 4.00 percent with a 5-to-4 vote, and GBP/USD fell from around 1.2800 to a daily low of 1.2714, a move of 86 pips. Simultaneously, Turkey's policy rate remained at 36 percent, and the USD/TRY rate was at 51.09. According to the site's data, on December 22, EUR/USD closed at 1.069, GBP/USD at 1.2786, and USD/JPY at 161.684."
+     ]
+    },
+    {
+     "h": "Concept: Pip, Lot, and Quote Currency",
+     "t": [
+      "A pip in most currency pairs is the movement in the fourth decimal place, i.e., 0.0001, and in yen pairs, the second decimal place, i.e., 0.01. A standard lot is 100,000 units of the base currency, a mini-lot is 10,000, and a micro-lot is 1,000 units. The key point is that the pip value is always first obtained in the quote currency—the second currency in the pair; in EUR/USD, one pip in a standard lot is 10 USD because the quote currency is the dollar itself.",
+      "In cross currency pairs such as EUR/GBP or GBP/JPY, the quote currency is not the dollar, and the pip value must be converted to the account currency using the current rate. Thus, the pip value changes with every movement in the exchange rate. In exotic pairs such as USD/TRY, the value of each pip may be very small, but the number of pips moved per day is very high; therefore, risk must be measured in account currency, not in the number of pips.",
+      "Margin is the portion of the position's notional value that the broker holds as collateral. The U.S. Commodity Futures Trading Commission (CFTC) has set a minimum deposit of 2 percent for major currencies and 5 percent of the notional value for other currencies, meaning a maximum leverage of 50x and 20x, respectively. The European Union (ESMA) has set a cap of 30:1 for major pairs and 20:1 for non-major pairs.",
+      "“Leverage is less a tool for profit than a tool for capital efficiency; in a professional's hands it ties up less money, in a beginner's hands all of it.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Retail Leverage, Liquidity, and Crash Risk",
+     "t": [
+      "Heimer and Simsek, in the Journal of Financial Economics, measured the effect of the 2010 leverage restriction in the U.S. retail forex market using a difference-in-differences method: trading volume decreased by 23 percent, losses for highly leveraged traders fell by 40 percent, and broker operating capital dropped by 25 percent, but the relative bid-ask spread did not change. This means lower leverage did not increase transaction costs and reduced losses.",
+      "Karnaukh, Ranaldo, and Söderlind, in the Review of Financial Studies, showed that currency liquidity decreases with funding constraints and global risk, and \"evaporates\" more in critical conditions for riskier currencies. For risk calculation, this means that spreads and slippage in exotics widen precisely when a stop-loss needs to be executed.",
+      "Brunnermeier, Nagel, and Pedersen showed that exchange rate movements between high-interest and low-interest currencies have negative skewness, and sudden unwinding of carry trades occurs during periods of reduced risk appetite. Pairs like GBP/JPY or lira pairs are exactly exposed to this crash risk."
+     ]
+    },
+    {
+     "h": "Analytical Framework: From Stop-Loss to Lot Size and Margin",
+     "t": [
+      "Step 1: Write the pip value for a standard lot in the quote currency (0.0001 or 0.01 multiplied by 100,000).",
+      "Step 2: Convert it to the account currency; if the account currency is USD and the quote currency is GBP, multiply by the GBP/USD rate, and if the quote currency is JPY, divide by the USD/JPY rate.",
+      "Step 3: Divide the risk amount by the product of the stop-loss distance (in pips) and the pip value per lot to obtain the lot size.",
+      "Step 4: Convert the notional value to the account currency and multiply by the margin rate; for a non-major pair, the margin is 5 percent of the notional value.",
+      "Step 5: Calculate the gap scenario separately; in yen, past Japanese interventions have moved the USD/JPY rate by 4 to 5 yen in a few hours, and a stop-loss is not guaranteed in such a move."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: EUR/GBP and GBP/JPY for a Hypothetical USD Account",
+     "t": [
+      "Step 1, Cross Rate: With December 22 data, EUR/GBP is 0.8361 and GBP/JPY is 206.73 (derived from dividing and multiplying dollar rates).",
+      "Step 2, EUR/GBP Pip Value: One pip in a standard lot is 10 GBP, which at the GBP/USD rate equals 12.786 USD; this is 27.86 percent more than the 10 USD of an EUR/USD pip.",
+      "Step 3, GBP/JPY Pip Value: The yen pip is 0.01, so each standard lot is 1,000 JPY per pip, which at the USD/JPY rate equals 6.185 USD. In USD/TRY, the same 0.0001 in a standard lot is 10 TRY, which is only 0.1957 USD.",
+      "Step 4, Lot Size: A hypothetical 10,000 USD account with a hypothetical 1 percent risk, i.e., 100 USD, and a hypothetical 40-pip stop-loss in GBP/JPY: the allowed size is 0.404 lots.",
+      "Step 5, Margin: The notional value of 0.404 lots is 40,400 GBP and 51,655 USD; with a 5 percent deposit for a non-major pair, the required margin becomes 2,583 USD, meaning 25.83 percent of the account is tied up in collateral while the planned risk is only 1 percent.",
+      "Step 6, Gap Scenario: If the yen moves 5 yen in a few hours like in past interventions, i.e., 500 pips, the loss on this position would be 1,249 USD or 12.49 percent of the account, more than 12 times the planned risk."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Cross pip value is not constant: If GBP/USD or USD/JPY moves, the dollar value of each pip also changes; recalculate lot size with the current rate.",
+      "Do not equate free margin with risk; low required margin only allows for more leverage, and ESMA has reported that 74 to 89 percent of retail CFD accounts typically lose money.",
+      "In exotics, spreads, overnight swaps, and slippage widen during crises, and these costs must be included in the risk amount before entering. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Identify the pair's quote currency and write the pip value in that currency first.",
+    "Convert the pip value to the account currency using the current rate, not last week's rate.",
+    "Calculate lot size from the risk amount and stop-loss distance, not from free margin.",
+    "Know the pair's leverage cap: 30:1 for majors and 20:1 for non-majors under ESMA rules.",
+    "Assess the price gap scenario separately before central bank rate announcements."
+   ],
+   "mistakes": [
+    "Using the number 10 USD for the pip of all pairs, even when the quote currency is not the dollar.",
+    "Measuring exotic risk by the number of pips instead of the monetary amount.",
+    "Assuming that a stop-loss is executed precisely during a currency intervention or central bank news.",
+    "Ignoring wider spreads during periods of tension, which is greater in riskier currencies."
+   ],
+   "terms": [
+    [
+     "Pip",
+     "The smallest conventional unit of rate change; in most pairs, the fourth decimal place, and in yen pairs, the second."
+    ],
+    [
+     "Quote Currency",
+     "The second currency of the pair, in which the initial pip value is calculated."
+    ],
+    [
+     "Margin",
+     "A deposit held with the broker as a percentage of the position's notional value."
+    ],
+    [
+     "Cross Pair",
+     "A currency pair that does not contain the U.S. dollar and whose rate is derived from two dollar-based rates."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "نرخی پیپ، قەبارەی لۆت و مارجین: ژماردنی وردی مەترسی لە جووتە دراوە خاچەکان و ئێکزۆتیکەکاندا",
+   "dek": "فێرکاریی پێوانەکردنی مەترسی لە جووتە دراوە خاچەکان و ئێکزۆتیکەکاندا: بە نرخەکانی ئەمڕۆی EUR/USD، GBP/USD و USD/JPY نرخی پیپ دەکەین بە دۆلار، قەبارەی لۆت لە سنووری زیان (Stop Loss) دەردەهێنین و نیشانی دەدەین مارجین و مەترسیی کەلێن (Gap Risk) چ مەودایەکیان لەگەڵ مەترسیی پلاندانراودا هەیە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: هەفتەی بانکە ناوەندییەکان و گۆڕانکاریی چەند دەیەیەک پیپی",
+     "t": [
+      "هەفتەی ڕابردوو نیشانی دا کە «یەک پیپ» لە جووتە دراوە جیاوازەکاندا کێشی یەکسانی نییە. بانکی ناوەندیی ئەورووپا لە ١٧ی کانوونی یەکەم سێ نرخی سەرەکیی بە ٢٥ خاڵی بنەڕەتی (bp) بەرز کردەوە و EUR/USD دوای بڕیارەکە تا نزیکەی 1.0723 بەرز بووەوە و دوای کۆنگرە ڕۆژنامەوانییەکەی لاگارد تا نزیکەی 1.0684 دابەزی؛ واتە مەودایەکی نزیکەی ٣٩ پیپ لە چەند کاتژمێرێکدا.",
+      "ڕۆژێک دواتر، کۆمیتەی سیاسەتی دراویی بانکی ئینگلتەرا بە دەنگی ٥ بەرامبەر ٤ نرخەکەی لە 4.00 لەسەد هێشتەوە و GBP/USD لە نزیکەی 1.2800 تا نزمترین ئاستی ڕۆژانەی 1.2714 دابەزی، واتە ٨٦ پیپ. هاوکات نرخی سیاسەتی تورکیا لە ٣٦ لەسەد مایەوە و نرخی دۆلار بەرامبەر لیرە لەسەر 51.09 بوو. بەپێی داتای ماڵپەڕەکە، EUR/USD لە ٢٢ی کانوونی یەکەم لەسەر 1.069، GBP/USD لەسەر 1.2786 و USD/JPY لەسەر 161.684 داخرا."
+     ]
+    },
+    {
+     "h": "چەمک: پیپ، لۆت و دراوی بەرامبەر (Quote Currency)",
+     "t": [
+      "پیپ (Pip) لە زۆربەی جووتە دراوەکاندا جووڵە لە ڕیزبەندی چوارەمی دەییدایە، واتە 0.0001، و لە جووتە دراوەکانی یەن لە ڕیزبەندی دووەمی دەییدایە، واتە 0.01. لۆتی ستاندارد ١٠٠,٠٠٠ یەکەی دراوی بنەڕەتییە، مینی‌لۆت ١٠,٠٠٠ و میکرۆلۆت ١,٠٠٠ یەکەیە. خاڵی سەرەکی ئەوەیە کە نرخی پیپ هەمیشە سەرەتا بە دراوی بەرامبەر (Quote Currency)، واتە دراوی دووەمی جووتەکە، بەدەست دێت؛ لە EUR/USD یەک پیپ لە لۆتی ستاندارددا ١٠ دۆلارە چونکە دراوی بەرامبەر خۆی دۆلارە.",
+      "لە جووتە دراوە خاچەکاندا (Cross) وەک EUR/GBP یان GBP/JPY، دراوی بەرامبەر دۆلار نییە و نرخی پیپ دەبێت بە نرخی ڕۆژ بگۆڕدرێت بۆ دراوی هەژمارەکە. کەواتە نرخی پیپ بە هەر جووڵەیەکی نرخی ئاڵوگۆڕ دەگۆڕێت. لە جووتە ئێکزۆتیکەکاندا (Exotic) وەک USD/TRY، نرخی هەر پیپێک ڕەنگە زۆر بچووک بێت بەڵام ژمارەی پیپە جووڵاوەکان لە ڕۆژێکدا زۆر زۆرە؛ هەر بۆیە مەترسییەکە دەبێت بە پارەی هەژمارەکە بپێورێت، نەک بە ژمارەی پیپ.",
+      "مارجین (Margin) بەشێکە لە بەهای ناوی پۆزیشنەکە کە بریکار (Broker) وەک بارمتە دایدەنێت. کۆمیسیۆنی مامەڵە داهاتووەکانی کاڵای ئەمریکا (CFTC) کەمترین سپاردەی ٢ لەسەد بۆ دراوە سەرەکییەکان و ٥ لەسەد بۆ دراوەکانی دیکەی دیاری کردووە؛ واتە ئەستۆپ (Leverage) بە ئەوپەڕی ٥٠ و ٢٠ هێندە. یەکێتیی ئەورووپا (ESMA) سنووری 30:1 بۆ جووتە سەرەکییەکان و 20:1 بۆ جووتە نا-سەرەکییەکانی داناوە.",
+      "«لێڤەرێج زیاتر لەوەی ئامرازی قازانج بێت، ئامرازی کاراییی سەرمایەیە؛ لە دەستی پرۆفیشناڵدا پارەی کەمتر دەخاتە کار و لە دەستی تازەکاردا، هەموو پارەکە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: ئەستۆپی کەم، نەقدینەیی و مەترسیی داڕمان",
+     "t": [
+      "Heimer و Simsek لە Journal of Financial Economics کاریگەریی سنووردارکردنی ئەستۆپی ساڵی ٢٠١٠ لە بازاڕی فارێکسی تاکەکەسیی ئەمریکایان بە ڕێگەی جیاوازی لە جیاوازیدا (Difference-in-Differences) پێوا: قەبارەی مامەڵەکان ٢٣ لەسەد کەم بووەوە، زیانی مامەڵەکارانی خاوەن ئەستۆپی بەرز ٤٠ لەسەد کەم بووەوە و سەرمایەی کارپێکردنی بریکارەکان ٢٥ لەسەد دابەزی، بەڵام سپریدی کڕین و فرۆشتنی ڕێژەیی گۆڕانی بەسەردا نەهات. واتە ئەستۆپی کەمتر تێچووی مامەڵەی بەرز نەکردەوە و زیانەکەی کەم کردەوە.",
+      "Karnaukh، Ranaldo و Söderlind لە Review of Financial Studies نیشانیان دا نەقدینەیی دراوەکان بە سنووردارکردنی دابینکردنی دارایی و مەترسیی جیهانی کەم دەبێتەوە و لە دۆخی قەیراناویدا بۆ دراوە مەترسیدارترەکان زیاتر «هەڵدەمژرێت». بۆ ژماردنی مەترسی ئەمە واتە سپرید و خلیسکانی نرخ (Slippage) لە ئێکزۆتیکەکاندا هەر ئەو کاتە گەورە دەبێت کە سنووری زیان دەبێت جێبەجێ بکرێت.",
+      "Brunnermeier، Nagel و Pedersen نیشانیان دا جووڵەی نرخی دراو لە نێوان دراوە خاوەن سوودە بەرزەکان و کەمەکاندا چەماوەیی نەرێنیی هەیە و داخستنی لەناکاوی مامەڵە کری (Carry Trade) لە قۆناغەکانی کەمبوونەوەی ئارەزووی مەترسی ڕوو دەدات. جووتە دراوەکانی وەک GBP/JPY یان جووتە لیرەییەکان ڕێک لە بەرامبەر هەمان مەترسیی داڕماندان."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: لە سنووری زیانەوە بۆ قەبارەی لۆت و مارجین",
+     "t": [
+      "هەنگاوی یەکەم: نرخی پیپ لە لۆتی ستاندارددا بە دراوی بەرامبەر بنووسە (0.0001 یان 0.01 لێکدانی ١٠٠,٠٠٠).",
+      "هەنگاوی دووەم: بیگۆڕە بۆ دراوی هەژمارەکە؛ ئەگەر دراوی هەژمارەکە دۆلار و دراوی بەرامبەر پاوەندە، لە نرخی GBP/USD لێکی بدە و ئەگەر دراوی بەرامبەر یەنە، دابەشی USD/JPY بکە.",
+      "هەنگاوی سێیەم: بڕی مەترسییەکە دابەشی ئەنجامی لێکدانی مەودای سنووری زیان (پیپ) لە نرخی پیپی هەر لۆتێک بکە تا قەبارەی لۆت بەدەست دێت.",
+      "هەنگاوی چوارەم: بەهای ناوی بگۆڕە بۆ دراوی هەژمارەکە و لە نرخی مارجین لێکی بدە؛ بۆ جووتە نا-سەرەکییەکان مارجین ٥ لەسەدی بەهای ناوییە.",
+      "هەنگاوی پێنجەم: سیناریۆی کەلێن (Gap) بە جیا بژمێرە؛ لە یەن، دەستێوەردانەکانی ڕابردووی ژاپۆن نرخی USD/JPY-یان لە چەند کاتژمێرێکدا ٤ تا ٥ یەن جووڵاندووە و سنووری زیان لەو جۆرە جووڵەیەدا گەرەنتیی نییە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: EUR/GBP و GBP/JPY بۆ هەژمارێکی دۆلاریی خەیاڵی",
+     "t": [
+      "هەنگاوی ١، نرخی خاچ: بە داتای ٢٢ی کانوونی یەکەم، EUR/GBP بەرامبەر 0.8361 و GBP/JPY بەرامبەر 206.73-ە (ئەنجامی دابەشکردن و لێکدانی نرخە دۆلارییەکان).",
+      "هەنگاوی ٢، نرخی پیپی EUR/GBP: یەک پیپ لە لۆتی ستاندارددا ١٠ پاوەندە کە بە GBP/USD بەرامبەر 12.786 دۆلار دەبێت؛ واتە ٢٧.٨٦ لەسەد زیاتر لە ١٠ دۆلاری یەک پیپی EUR/USD.",
+      "هەنگاوی ٣، نرخی پیپی GBP/JPY: پیپی یەن 0.01-ە، کەواتە هەر لۆتێکی ستاندارد ١٠٠٠ یەنە لە هەر پیپێکدا کە بە USD/JPY بەرامبەر 6.185 دۆلار دەبێت. لە USD/TRY هەمان 0.0001 لە لۆتی ستاندارددا ١٠ لیرەیە، واتە تەنیا 0.1957 دۆلار.",
+      "هەنگاوی ٤، قەبارەی لۆت: هەژماری خەیاڵی ١٠,٠٠٠ دۆلار بە مەترسیی خەیاڵی ١ لەسەد، واتە ١٠٠ دۆلار، و سنووری زیانی خەیاڵی ٤٠ پیپ لە GBP/JPY: قەبارەی ڕێگەپێدراو 0.404 لۆتە.",
+      "هەنگاوی ٥، مارجین: بەهای ناوی 0.404 لۆت بەرامبەر ٤٠,٤٠٠ پاوەند و ٥١,٦٥٥ دۆلارە؛ بە سپاردەی ٥ لەسەد بۆ جووتە نا-سەرەکییەکان، مارجینی پێویست ٢,٥٨٣ دۆلار دەبێت، واتە ٢٥.٨٣ لەسەدی هەژمارەکە سەرقاڵی بارمتەیە لە کاتێکدا مەترسیی پلاندانراو تەنیا ١ لەسەدە.",
+      "هەنگاوی ٦، سیناریۆی کەلێن: ئەگەر یەن وەک دەستێوەردانەکانی ڕابردوو ٥ یەن لە چەند کاتژمێرێکدا بجووڵێت، واتە ٥٠٠ پیپ، زیانی ئەم پۆزیشنە ١,٢٤٩ دۆلار یان ١٢.٤٩ لەسەدی هەژمارەکە دەبێت، زیاتر لە ١٢ هێندەی مەترسیی پلاندانراو."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "نرخی پیپی خاچ جێگیر نییە: ئەگەر GBP/USD یان USD/JPY بجووڵێت، نرخی دۆلاریی هەر پیپێکیش دەگۆڕێت؛ قەبارەی لۆت بە نرخی ڕۆژ دووبارە بژمێرە.",
+      "مارجینی ئازاد بە مەترسی مەزانە؛ نزمبوونی مارجینی پێویست تەنیا دەرفەتی ئەستۆپی زیاتر دەدات و ESMA ڕاپۆرتی داوە ٧٤ تا ٨٩ لەسەدی هەژمارە تاکەکەسییەکانی CFD بەزۆری زیان دەکەن.",
+      "لە ئێکزۆتیکەکاندا سپرید، سواپی شەوانە و خلیسکانی نرخ لە قەیراندا گەورە دەبێت و ئەم تێچووانە دەبێت پێش چوونەژوورەوە لە بڕی مەترسییەکەدا لەبەرچاو بگیرێن. ئەم بابەتە فێرکارییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "دراوی بەرامبەری جووتەکە دیاری بکە و نرخی پیپ سەرەتا بە هەمان دراو بنووسە.",
+    "نرخی پیپ بە نرخی ڕۆژ بگۆڕە بۆ دراوی هەژمارەکە، نەک بە نرخی هەفتەی ڕابردوو.",
+    "قەبارەی لۆت لە بڕی مەترسی و مەودای سنووری زیان بژمێرە، نەک لە مارجینی ئازاد.",
+    "سنووری ئەستۆپی جووتەکە بزانە: 30:1 بۆ سەرەکی و 20:1 بۆ نا-سەرەکی لە ڕێساکانی ESMA.",
+    "پێش ڕاگەیاندنی نرخی بانکە ناوەندییەکان، سیناریۆی کەلێنی نرخ بە جیا بپێوە."
+   ],
+   "mistakes": [
+    "بەکارهێنانی ژمارەی ١٠ دۆلار بۆ پیپی هەموو جووتەکان، تەنانەت کاتێک دراوی بەرامبەر دۆلار نییە.",
+    "پێوانەکردنی مەترسیی ئێکزۆتیکەکان بە ژمارەی پیپ نەک بە بڕی پارە.",
+    "خەیاڵکردنی ئەوەی سنووری زیان لە دەستێوەردانی دراویدا یان هەواڵی بانکی ناوەندی بە وردی جێبەجێ دەبێت.",
+    "پشتگوێخستنی سپریدی کراوەتر لە قۆناغەکانی گرژییدا، کە لە دراوە مەترسیدارەکاندا زیاترە."
+   ],
+   "terms": [
+    [
+     "Pip",
+     "بچووکترین یەکەی باوی گۆڕانی نرخ؛ لە زۆربەی جووتەکاندا ڕیزبەندی چوارەمی دەیی و لە جووتەکانی یەن ڕیزبەندی دووەم."
+    ],
+    [
+     "Quote Currency",
+     "دراوی دووەمی جووتەکە کە نرخی پیپی یەکەم بەو دەژمێردرێت."
+    ],
+    [
+     "Margin",
+     "سپاردەیەک کە بە ڕێژەیەک لە بەهای ناویی پۆزیشنەکە لای بریکار دەهێڵدرێتەوە."
+    ],
+    [
+     "Cross Pair",
+     "جووتە دراوێک کە دۆلاری ئەمریکای تێدا نییە و نرخەکەی لە دوو نرخی دۆلارییەوە بەدەست دێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2231,5 +2411,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:13:05+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:13:12+00:00"
+  }
  }
 }

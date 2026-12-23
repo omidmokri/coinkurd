@@ -394,6 +394,174 @@
      "هم‌حرکتی جهانی قیمت دارایی‌ها، جریان سرمایه و اهرم که سیاست پولی آمریکا محرک اصلی آن است."
     ]
    ]
+  },
+  "en": {
+   "title": "Emerging Market Equities and a Strong Dollar: The Sensitivity of the MSCI EM Index to the DXY",
+   "dek": "Learn how a strong dollar affects emerging market equities through channels beyond trade, and how to quantify the sensitivity of the MSCI EM index to the US Dollar Index (DXY) using country weights, local and USD-denominated returns, and December 2026 data.",
+   "sections": [
+    {
+     "h": "Context: Eight Consecutive Weeks of Dollar Gains and Pressure on Emerging Market Capital Flows",
+     "t": [
+      "The US dollar headed toward its eighth consecutive week of gains in December 2026, with the dollar index rising above 106.6. The DXY closed at 106.16 on December 21, reflecting a one-month gain of 2.18% and a one-year gain of 7.85%. According to State Street, the dollar index rose 2.46% in November alone, while the currency component of the GBI-EM GD index fell by 2.1%.",
+      "Capital flows have also slowed: according to Reuters, $24.2 billion exited emerging market debt funds, and net inflows into equities and bonds in these markets reached $101 billion by the end of November, compared to $281 billion in the same period the previous year.",
+      "In Korea, foreign investors sold a net 871.3 billion won in equities on December 16, and the won weakened to 1,350 won per dollar; a rate that had fallen to 1,314.4 won on December 7. Nevertheless, the KOSPI has risen 8.63% in one month."
+     ]
+    },
+    {
+     "h": "Concept: The Dollar as a Global Risk Factor",
+     "t": [
+      "The sensitivity of the MSCI EM index to the DXY is typically measured as a Beta coefficient: the slope of the regression of the index's USD-denominated returns on the percentage change in the dollar index, i.e., the covariance of the two returns divided by the variance of dollar changes. A negative beta means that dollar appreciation is accompanied by a decline in the USD-denominated returns of emerging market equities.",
+      "This sensitivity has two components. The Currency Translation component: for a USD-based investor, the weakening of the local currency erodes part of the local return. The Financial component: a strong dollar weakens the balance sheets of USD-denominated borrowers and the risk-taking capacity of lenders, reduces the growth of cross-border USD banking flows, and lowers real investment in emerging economies; an effect beyond the standard trade channel.",
+      "“When the dollar strengthens, dollar debt grows heavier in every corner of the world; a currency's strength is a weight on the shoulders of all its debtors.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: From Banking Flows to Bond Risk Premia",
+     "t": [
+      "Avdjiev, Bruno, Koch, and Shin demonstrated that a stronger dollar is associated with lower growth in cross-border USD banking flows and lower real investment in emerging economies, concluding that a strong dollar has real macroeconomic effects, not just financial ones.",
+      "Miranda-Agrippino and Rey showed that US monetary tightening triggers co-movement in international financial variables and a significant reduction in the leverage of global financial intermediaries, and countries with floating exchange rates are not immune to this spillover. Hofmann, Shim, and Shin found that in emerging economies, currency appreciation is accompanied by a compression of government bond spreads, even for local-currency bonds, and the determining exchange rate is the bilateral rate against the dollar, not the trade-weighted rate.",
+      "Lustig, Roussanov, and Verdelhan identified a \"slope\" factor in the currency market that explains the bulk of the difference in excess returns between currencies and is a global factor. Eichengreen and Gupta, during the 2013 \"Taper Tantrum,\" showed that countries with larger, more liquid markets and higher capital inflows in previous years experienced greater pressure on exchange rates, reserves, and stock prices because investors find it easier to rebalance portfolios in those markets."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Steps to Measure Sensitivity",
+     "t": [
+      "Measure returns in USD: Sensitivity to the DXY only makes sense for USD-denominated returns; convert the returns of local indices to USD using the exchange rate change for the same period.",
+      "Incorporate country weights: The four countries of China, Taiwan, India, and Korea together account for 76.8% of the MSCI EM weight; total sensitivity is the weighted average of these countries' sensitivities.",
+      "Estimate beta with a rolling window: Repeat the regression of monthly returns on DXY changes over multi-year rolling windows to observe the instability of the coefficient across different regimes.",
+      "Monitor the financial channel separately: Emerging market USD bond spreads, fund flows, and net foreign selling indicate whether dollar growth is transmitted through the financial channel or is merely currency translation."
+     ]
+    },
+    {
+     "h": "Example Using Current Data: Measuring Sensitivity with November and December 2026 Data",
+     "t": [
+      "Step 1, November currency sensitivity: The ratio of the change in the GBI-EM GD currency component to the change in the DXY is -2.1 divided by 2.46, which is -0.85; meaning in November, every 1% rise in the dollar was accompanied by approximately a 0.85% drop in the basket of emerging local currencies.",
+      "Step 2, Capital flows: Net inflows of $101 billion compared to $281 billion the previous year represent a 64.06% decline. The net sale of 871.3 billion won by foreigners in Korea at a rate of 1,350 won is about $0.65 billion in one day.",
+      "Step 3, Proxy index: With MSCI weights for China (27.6), India (15.3), and Korea (13.3), which together make up 56.2% of the index, and using Hang Seng, Nifty 50, and KOSPI as proxies, the weighted one-month return is 1.67% in local currency. Korea's share alone is 2.04 percentage points; without Korea, the weighted average of China and India becomes -0.49%. Thus, the proxy's growth in a month when the DXY rose 2.18% is mainly due to one country.",
+      "Step 4, Currency translation in Korea: The won went from 1,314.4 to 1,350 against the dollar, a 2.71% weakening. If a stock grew 3% (hypothetically) in won during the same interval, its USD return coefficient is 1.03 multiplied by 1,314.4 divided by 1,350, which is 1.0028; thus, the USD return is only 0.28%.",
+      "Step 5, Scenario analysis: For a hypothetical $10,000 portfolio with a hypothetical beta of -1.2 relative to the DXY, a 1% dollar shock mechanically estimates a $120 unrealized loss. This figure is not a forecast; it is the output of an assumption, and its accuracy depends on the stability of the beta."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Unstable beta: Sensitivity to the dollar changes in different monetary regimes, and a single estimate, especially from one month of data, is insufficient for risk management.",
+      "Confusing local and USD returns: KOSPI is reported in won and Hang Seng in Hong Kong dollars; comparing them directly to the DXY without currency conversion underestimates sensitivity.",
+      "Country dispersion: The index average can mask the growth of a concentrated market with the weakness of others; examine each country's weight and its sectoral composition separately. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have converted index returns to USD before comparing them with the DXY.",
+    "I have taken the country weights in the MSCI EM from the latest MSCI document.",
+    "I have estimated the beta in rolling windows and not a single period.",
+    "I have monitored USD bond spreads and fund flows alongside stock prices.",
+    "I have calculated each country's share in the total return separately."
+   ],
+   "mistakes": [
+    "Comparing the local returns of indices with the change in the DXY.",
+    "Generalizing one month of sensitivity to all monetary regimes.",
+    "Ignoring the financial channel and focusing solely on the dollar's trade channel.",
+    "Using a trade-weighted exchange rate instead of the bilateral rate against the dollar."
+   ],
+   "terms": [
+    [
+     "Dollar Beta",
+     "The slope of the regression of an asset's USD-denominated return on the percentage change in the dollar index."
+    ],
+    [
+     "Currency Translation Effect",
+     "The effect of local currency exchange rate changes on asset returns when returns are measured in USD."
+    ],
+    [
+     "Global Financial Cycle",
+     "The global co-movement of asset prices, capital flows, and leverage, for which US monetary policy is the primary driver."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پشکی بازاڕە تازەپێگەیشتووەکان و دۆلاری بەهێز: هەستیاریی پێنوێنی MSCI EM بەرامبەر بە DXY",
+   "dek": "فێربن کە دۆلاری بەهێز لە چ کەناڵێکەوە، جگە لە کەناڵی بازرگانی، کاریگەری لەسەر پشکی بازاڕە تازەپێگەیشتووەکان دادەنێت و چۆن هەستیاریی پێنوێنی MSCI EM بەرامبەر بە پێنوێنی دۆلار (DXY) بە لەبەرچاوگرتنی کێشی وڵاتان، قازانجی دراوی ناوخۆیی و دۆلاری و داتاکانی کانوونی یەکەمی 2026 پێوانە بکەن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: هەشت هەفتە گەشەی بەردەوامی دۆلار و گوشار بۆ سەر ڕۆیشتنی سەرمایەی بازاڕە تازەپێگەیشتووەکان",
+     "t": [
+      "دۆلاری ئەمریکا لە کانوونی یەکەمی 2026 بەرەو هەشتەمین هەفتەی گەشەی بەردەوام ڕۆیشت و پێنوێنی دۆلار لە 106.6 تێپەڕی. DXY لە 21ی کانوونی یەکەم لە 106.16 داخرا، بە گەشەی مانگانەی 2.18 لەسەد و ساڵانەی 7.85 لەسەد. بەپێی ڕاپۆرتی State Street، پێنوێنی دۆلار تەنیا لە تشرینی دووەمدا 2.46 لەسەد گەشەی کرد و بەشی دراویی پێنوێنی GBI-EM GD، 2.1 لەسەد دابەزی.",
+      "ڕۆیشتنی سەرمایەش خاو بووەتەوە: بەپێی ڕاپۆرتی ڕۆیتەرز، 24.2 ملیار دۆلار لە سندوقەکانی قەرزی بازاڕە تازەپێگەیشتووەکان دەرچوو و کۆی ڕۆیشتنی سەرمایە بۆ ناو پشک و قەواڵەکانی ئەم بازاڕانە تا کۆتایی تشرینی دووەم گەیشتە 101 ملیار دۆلار، بەرامبەر بە 281 ملیار دۆلار لە هەمان ماوەی ساڵی پێشوو.",
+      "لە کۆریا، وەبەرهێنەرانی بیانی لە 16ی کانوونی یەکەم 871.3 ملیار وۆن پشکیان بە شێوەی پاک فرۆشت و وۆن بەرامبەر بە هەر دۆلارێک بۆ 1350 وۆن لاواز بوو؛ نرخێک کە لە 7ی کانوونی یەکەم بۆ 1314.4 وۆن دابەزیبوو. لەگەڵ ئەوەشدا KOSPI لە یەک مانگدا 8.63 لەسەد گەشەی کردووە."
+     ]
+    },
+    {
+     "h": "چەمک: دۆلار وەک هۆکاری مەترسیی جیهانی",
+     "t": [
+      "هەستیاریی پێنوێنی MSCI EM بەرامبەر بە DXY بەزۆری بە شێوەی لێژیی بێتا (Beta) دەپێورێت: لێژیی ڕێگرێسۆنی قازانجی دۆلاریی پێنوێنەکە لەسەر گۆڕانی لەسەدیی پێنوێنی دۆلار، واتە کۆڤاریانسی دوو قازانجەکە دابەشی ڤاریانسی گۆڕانکارییەکانی دۆلار. بێتای نەرێنی واتە گەشەی دۆلار لەگەڵ دابەزینی قازانجی دۆلاریی پشکی بازاڕە تازەپێگەیشتووەکاندا دەبێت.",
+      "ئەم هەستیارییە دوو بەشی هەیە. بەشی وەرگێڕانی دراویی (Currency Translation): بۆ وەبەرهێنەری دۆلاری، لاوازبوونی دراوی ناوخۆیی بەشێک لە قازانجی ناوخۆیی لەناو دەبات. بەشی دارایی: دۆلاری بەهێز هاوسەنگیی قەرزوەرگرانی دۆلاری و توانای مەترسیهەڵگرتنی قەرزدەران لاواز دەکات، گەشەی ڕۆیشتنی بانکیی دۆلاریی سنووربەزێن کەم دەکاتەوە و وەبەرهێنانی ڕاستەقینە لە ئابوورییە تازەپێگەیشتووەکاندا دادەبەزێنێت؛ کاریگەرییەک کە لە کەناڵی بازرگانیی ستاندارد زیاترە.",
+      "«کاتێک دۆلار گران دەبێت، قەرزی دۆلاری لە هەر گۆشەیەکی جیهان قورستر دەبێت؛ هێزی دراوێک بارێکە لەسەر شانی هەموو قەرزدارەکانی.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: لە ڕۆیشتنی بانکییەوە تا خەرجیی مەترسیی قەواڵەکان",
+     "t": [
+      "Avdjiev، Bruno، Koch و Shin نیشانیان دا کە دۆلاری بەهێزتر لەگەڵ گەشەی کەمتر لە ڕۆیشتنی بانکیی دۆلاریی سنووربەزێن و وەبەرهێنانی ڕاستەقینەی کەمتر لە ئابوورییە تازەپێگەیشتووەکاندا دەبێت و گەیشتنە ئەو ئەنجامەی کە دۆلاری بەهێز کاریگەریی ڕاستەقینەی ماکرۆیی هەیە، نەک تەنیا کاریگەریی دارایی.",
+      "Miranda-Agrippino و Rey نیشانیان دا کە توندکردنەوەی دراویی ئەمریکا دەبێتە هۆی هاوڕەوتیی گۆڕاوە داراییە نێودەوڵەتییەکان و کەمبوونەوەی بەرچاوی لێڤەرێجی نێوەندگیرە داراییە جیهانییەکان و ئەو وڵاتانەی دراوی مەلەوانیشیان هەیە لەم لافاوە بەدەر نین. Hofmann، Shim و Shin بۆیان دەرکەوت لە ئابوورییە تازەپێگەیشتووەکاندا بەهێزبوونی دراو لەگەڵ تەنگبوونەوەی سپرێدی قەواڵە دەوڵەتییەکان، تەنانەت قەواڵە بە دراوی ناوخۆیی، دەبێت و نرخی دراوی دیاریکەر، نرخی دوولایەنە بەرامبەر بە دۆلارە، نەک نرخی کێشراوی بازرگانی.",
+      "Lustig، Roussanov و Verdelhan هۆکارێکی «لێژی»-یان لە بازاڕی دراودا دۆزییەوە کە بەشێکی زۆری جیاوازیی قازانجی زیادەی نێوان دراوەکان ڕوون دەکاتەوە و هۆکارێکی جیهانییە. Eichengreen و Gupta لە سەردەمی «تیپەر تانترم»-ی 2013 نیشانیان دا ئەو وڵاتانەی بازاڕی گەورەتر و شلتر و هاتنی سەرمایەی زیاتریان لە ساڵانی پێشوو هەبوو، گوشاری زیاتریان لەسەر نرخی دراو، یەدەگ و نرخی پشک ئەزموون کرد؛ چونکە وەبەرهێنەران لەوانەدا بە ئاسانی پۆرتفۆلیۆکەیان ڕێکدەخەنەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار هەنگاو بۆ پێوانەکردنی هەستیاری",
+     "t": [
+      "قازانج بە دۆلار بپێون: هەستیاری بەرامبەر بە DXY تەنیا لەسەر قازانجی دۆلاری مانای هەیە؛ قازانجی پێنوێنە ناوخۆییەکان بە گۆڕانی نرخی دراوی هەمان ماوە بۆ دۆلار بگۆڕن.",
+      "کێشی وڵاتان لەبەرچاو بگرن: چوار وڵاتی چین، تایوان، هیندستان و کۆریا پێکەوە 76.8 لەسەدی کێشی MSCI EM پێکدەهێنن؛ هەستیاریی کۆ، تێکڕای کێشراوی هەستیاریی ئەم وڵاتانەیە.",
+      "بێتا بە پەنجەرەی خلیسکاو (Rolling Window) مەزەندە بکەن: ڕێگرێسۆنی قازانجی مانگانە لەسەر گۆڕانی DXY لە پەنجەرەی خلیسکاوی چەند ساڵەدا دووبارە بکەنەوە تا ناجێگیریی لێژییەکە لە ڕژێمە جیاوازەکاندا ببینرێت.",
+      "کەناڵی دارایی بە جیا چاودێری بکەن: سپرێدی قەواڵە دۆلارییە تازەپێگەیشتووەکان، ڕۆیشتنی سندوقەکان و فرۆشتنی پاکی بیانییەکان نیشان دەدات ئایا گەشەی دۆلار لە کەناڵی داراییەوە دەگوازرێتەوە یان تەنیا وەرگێڕانی دراوییە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پێوانەکردنی هەستیاری بە داتای تشرینی دووەم و کانوونی یەکەمی 2026",
+     "t": [
+      "هەنگاوی 1، هەستیاریی دراویی تشرینی دووەم: ڕێژەی گۆڕانی بەشی دراویی GBI-EM GD بۆ گۆڕانی DXY بەرامبەرە بە -2.1 دابەشی 2.46 واتە -0.85؛ واتە لە تشرینی دووەمدا هەر 1 لەسەد گەشەی دۆلار لەگەڵ نزیکەی 0.85 لەسەد دابەزینی سەبەتەی دراوە ناوخۆییە تازەپێگەیشتووەکاندا بوو.",
+      "هەنگاوی 2، ڕۆیشتنی سەرمایە: هاتنی پاکی 101 ملیار دۆلاری بەرامبەر بە 281 ملیار دۆلاری ساڵی پێشوو واتە کەمبوونەوەی 64.06 لەسەد. فرۆشتنی پاکی 871.3 ملیار وۆنی بیانییەکان لە کۆریا بە نرخی 1350 وۆن، نزیکەی 0.65 ملیار دۆلارە لە ڕۆژێکدا.",
+      "هەنگاوی 3، پێنوێنی جێگرەوە: بە کێشەکانی MSCI بۆ چین (27.6)، هیندستان (15.3) و کۆریا (13.3) کە پێکەوە 56.2 لەسەدی پێنوێنەکەن، و بە Hang Seng، Nifty 50 و KOSPI وەک جێگرەوە، قازانجی مانگانەی کێشراو بەرامبەرە بە 1.67 لەسەد بە دراوی ناوخۆیی. پشکی کۆریا بە تەنیا 2.04 یەکەی لەسەدییە؛ بەبێ کۆریا، تێکڕای کێشراوی چین و هیندستان دەبێتە -0.49 لەسەد. کەواتە گەشەی جێگرەوە لەو مانگەی کە DXY 2.18 لەسەد بەرز بووەوە، بەزۆری بەرهەمی یەک وڵاتە.",
+      "هەنگاوی 4، وەرگێڕانی دراویی لە کۆریا: وۆن لە 1314.4 بۆ 1350 بەرامبەر بە دۆلار گەیشت، واتە 2.71 لەسەد لاوازبوون. ئەگەر پشکێک لە هەمان ماوەدا 3 لەسەد (خەیاڵی) بە وۆن گەشەی کردبێت، لێژیی قازانجی دۆلارییەکەی 1.03 لێکدانی 1314.4 دابەشی 1350، واتە 1.0028ە؛ کەواتە قازانجی دۆلاری تەنیا 0.28 لەسەد بووە.",
+      "هەنگاوی 5، شیکاریی سیناریۆ: بۆ سەبەتەیەکی خەیاڵیی 10000 دۆلاری بە بێتای خەیاڵیی -1.2 بەرامبەر بە DXY، شۆکی 1 لەسەدیی دۆلار بە شێوەیەکی میکانیکی 120 دۆلار زیانی خەیاڵیی مەزەندە دەکات. ئەم ژمارەیە پێشبینی نییە؛ دەرەنجامی گریمانەیەکە و وردییەکەی بەستراوەتەوە بە جێگیریی بێتا."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "بێتای ناجێگیر: هەستیاری بەرامبەر بە دۆلار لە ڕژێمە دراوییە جیاوازەکاندا دەگۆڕێت و مەزەندەیەکی تاک، بەتایبەت لە یەک مانگ داتا، بۆ بەڕێوەبردنی مەترسی بەس نییە.",
+      "تێکەڵکردنی قازانجی ناوخۆیی و دۆلاری: KOSPI بە وۆن و Hang Seng بە دۆلاری هۆنگ کۆنگ ڕادەگەیەنرێن؛ بەراوردکردنی ڕاستەوخۆیان لەگەڵ DXY بەبێ گۆڕینی دراوی، هەستیارییەکە لەوەی هەیە کەمتر نیشان دەدات.",
+      "پەرتبوونی وڵاتان: تێکڕای پێنوێنەکە دەتوانێت گەشەی بازاڕێکی چڕکراوە بە لاوازیی ئەوانی تر داپۆشێت؛ کێشی هەر وڵاتێک و پێکهاتەی بەشییەکەی بە جیا لێکۆڵینەوەی بۆ بکەن. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "قازانجی پێنوێنەکانم پێش بەراوردکردن لەگەڵ DXY کردووە بە دۆلار.",
+    "کێشی وڵاتان لە MSCI EM-م لە دوایین بەڵگەنامەی MSCI وەرگرتووە.",
+    "بێتا-م لە پەنجەرەی خلیسکاو و نەک لە ماوەیەکی تاک مەزەندە کردووە.",
+    "سپرێدی قەواڵە دۆلارییەکان و ڕۆیشتنی سندوقەکانم لە تەنیشت نرخی پشکەکانەوە چاودێری کردووە.",
+    "پشکی هەر وڵاتێک لە قازانجی کۆ-م بە جیا ژماردووە."
+   ],
+   "mistakes": [
+    "بەراوردکردنی قازانجی ناوخۆیی پێنوێنەکان لەگەڵ گۆڕانی DXY.",
+    "گشتاندنی هەستیاریی یەک مانگ بۆ هەموو ڕژێمە دراوییەکان.",
+    "پشتگوێخستنی کەناڵی دارایی و تەنیا سەرنجدان لەسەر کەناڵی بازرگانیی دۆلار.",
+    "بەکارهێنانی نرخی دراوی کێشراوی بازرگانی لە جیاتی نرخی دوولایەنە بەرامبەر بە دۆلار."
+   ],
+   "terms": [
+    [
+     "Dollar Beta",
+     "لێژیی ڕێگرێسۆنی قازانجی دۆلاریی داراییەک لەسەر گۆڕانی لەسەدیی پێنوێنی دۆلار."
+    ],
+    [
+     "Currency Translation Effect",
+     "کاریگەریی گۆڕانی نرخی دراوی ناوخۆیی لەسەر قازانجی داراییەکە کاتێک قازانج بە دۆلار دەپێورێت."
+    ],
+    [
+     "Global Financial Cycle",
+     "هاوڕەوتیی جیهانیی نرخی داراییەکان، ڕۆیشتنی سەرمایە و لێڤەرێج کە سیاسەتی دراویی ئەمریکا پاڵنەری سەرەکییەتی."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2170,5 +2338,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:13:55+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:00+00:00"
+  }
  }
 }

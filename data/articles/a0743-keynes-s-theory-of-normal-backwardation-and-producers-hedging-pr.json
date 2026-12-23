@@ -379,6 +379,178 @@
      "گزارش هفتگی CFTC از موقعیت‌های باز گروه‌های مختلف معامله‌گران در بازارهای آتی."
     ]
    ]
+  },
+  "en": {
+   "title": "Keynes's Theory of Normal Backwardation and Producer Hedging Pressure",
+   "dek": "A theoretical and practical guide to understanding why futures prices can remain below expected spot prices; learn to measure hedging pressure using the COT report and test it against the Theory of Storage using today's oil and gas data.",
+   "sections": [
+    {
+     "h": "Context: Declining oil inventories and the inverted gas curve",
+     "t": [
+      "The International Energy Agency reported in its December report that global observed oil stocks fell by 38 million barrels in November, and effective OPEC+ spare capacity is only 0.55 million barrels per day. WTI oil closed at $77.73 on December 15, with a one-month change of -15.47%.",
+      "In the US gas market, according to the American Gas Association, on December 10, the average of the twelve-month contracts (Strip) closed $0.90 below the near-month contract; the largest discount since January 28, 2026. This means the curve was in backwardation, even though inventories were 6.2% above the average. Natural gas closed at $3.579 on December 22. This picture revives an old question: who pays to transfer price risk?"
+     ]
+    },
+    {
+     "h": "Concept: Normal backwardation and producer price insurance",
+     "t": [
+      "Keynes, in A Treatise on Money (1930), argued that backwardation is not an abnormal state, as commodity producers are more inclined than consumers to hedge price risk. The result is Normal Backwardation: the futures contract price is set lower than the expected spot price at maturity.",
+      "The logic is insurance: short hedgers, on average, reward long speculators for assuming the risk. Gorton and Rouwenhorst emphasized that the returns of futures contracts are the reward for providing price protection, not the result of predictable commodity price trends.",
+      "Two concepts must be distinguished: observed backwardation (futures price lower than today's spot price) is not the same as normal backwardation (futures price lower than the expected spot price). The former is seen on the curve; the latter can only be tested with long-term realized returns."
+     ]
+    },
+    {
+     "h": "Research evidence: Hedging pressure, inventories, and the debate between two theories",
+     "t": [
+      "Bessembinder, in the Review of Financial Studies (1992), showed that the returns of currency and agricultural futures contracts change with the net position of hedgers, and the results support hedging pressure as one of the determinants of the futures premium.",
+      "De Roon, Nijman, and Veld, in the Journal of Finance (2000), using data from 20 futures markets across four groups—financial, agricultural, metal, and currency—showed that both own-market hedging pressure and cross-market hedging pressure significantly affect futures returns, and this effect persists after controlling for price pressure.",
+      "In contrast, Gorton, Hayashi, and Rouwenhorst, using data from 31 commodities from 1969 to 2006, found that the risk premium changes with the level of physical inventories and rejected the Keynesian hedging pressure hypothesis as a significant determinant of the premium. Fama and French (1987) also applied the Theory of Storage to explain the basis and found evidence of time-varying premiums for only 5 out of 21 commodities."
+     ]
+    },
+    {
+     "h": "Analytical framework: Measuring hedging pressure with the COT report",
+     "t": [
+      "Construct the hedging pressure index in the style of de Roon et al.: hedgers' short positions minus their long positions, divided by the sum of their positions. A positive value means hedgers are net sellers and, according to Keynes's theory, should pay a premium.",
+      "In the disaggregated COT report, view the Producer/Merchant/Processor/User group and the Swap Dealer group separately; part of the hedging risk appears in the latter group, and judgment based solely on the first group is incomplete.",
+      "Read hedging pressure alongside inventories: according to Gorton et al., low inventories have been associated with higher returns for the backwardation strategy; if both are in the same direction, it is difficult to separate their effects.",
+      "Interpret the slope of the curve with seasonality; Fama and French showed that the basis reacts to interest rates and the seasonal pattern of the convenience yield."
+     ]
+    },
+    {
+     "h": "Example using today's data: WTI oil hedging pressure on December 14",
+     "t": [
+      "Step 1, Producer/Merchant group: The long position is 660,817 and the short position is 273,517 contracts. The hedging pressure index is (273,517 − 660,817) divided by 934,334, which is about -0.4145; this group is net long, not net short, in total.",
+      "Step 2, Swap Dealers: 573,516 short against 146,508 long; the index is about 0.5930 and the net short is 427,008 contracts.",
+      "Step 3, Total of the two commercial groups: 807,325 long and 847,033 short, meaning a net short of 39,708 contracts and a hedging pressure index of about 0.0240; a positive but small pressure. Money managers on the same date had 140,312 long and 147,987 short, meaning a net short of 7,675 contracts or about 0.42% of the open interest of 1,846,367.",
+      "Step 4, Hypothetical Keynesian premium: If the expected spot price is $77.73 and hedgers pay a hypothetical premium of 2%, the futures price is about $76.18 and the buyer's expected return is about 2.03%. This figure is hypothetical; the data above show very small net pressure.",
+      "Step 5, Gas curve slope: With a near-month price of $3.97 on December 10 and a $0.90 discount, the Strip was about $3.07; a backwardation of about 22.7%. This slope is mainly seasonal and does not prove the Keynesian premium on its own."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The most important error is equating the curve slope with the risk premium. Observed backwardation may only reflect low inventories or a seasonal pattern; Gorton et al.'s evidence rejects the hedging pressure hypothesis as a significant determinant of the premium, while de Roon et al. found a significant effect. Do not assume either theory is absolute.",
+      "The COT classification is based on the trader's primary activity, and every position of a commercial group is not necessarily a net hedge; the example numbers are hypothetical and educational. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Distinguish observed backwardation from normal backwardation (relative to the expected price).",
+    "Calculate the hedging pressure index separately for each COT group.",
+    "Examine the Swap Dealer group alongside producers.",
+    "Assess the level of inventories simultaneously with hedging pressure.",
+    "Remove the seasonal effect before interpreting the curve slope."
+   ],
+   "mistakes": [
+    "Interpreting every backwardation as a harvestable risk premium.",
+    "Assuming that the producer group in the COT is always net short.",
+    "Ignoring the Theory of Storage and the role of inventories.",
+    "Generalizing the results of one commodity or one period to all futures markets."
+   ],
+   "terms": [
+    [
+     "Normal Backwardation",
+     "A situation where the futures contract price is lower than the expected spot price at maturity, and the difference is the reward for accepting risk."
+    ],
+    [
+     "Hedging Pressure",
+     "The imbalance of long and short positions of hedgers in a futures market."
+    ],
+    [
+     "Theory of Storage",
+     "A theory that explains the basis using interest rates, storage costs, and the convenience yield of inventories."
+    ],
+    [
+     "Commitments of Traders (COT)",
+     "The CFTC's weekly report of open positions of different trader groups in futures markets."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "تیۆری بکواردیشنی ئاسایی کینز و پەستانی هێجینگ (Hedging) لەلایەن بەرھەمھێنەرانەوە",
+   "dek": "ڕێبەرێکی تیۆری و پراکتیکی بۆ تێگەیشتن لەوەی بۆچی نرخی داھاتوو (Futures) دەکرێت لە خوار نرخی نەقدی چاوەڕوانکراوەوە بمێنێتەوە؛ فێربن چۆن پەستانی هێجینگ بە ڕاپۆرتی COT بپێون و لە بەرامبەر تیۆری کۆگاکردن (Storage Theory) لەسەر داتای ئەمڕۆی نەوت و گاز تاقی بکەنەوە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: کەمبوونەوەی یەدەگی نەوت و چەماوەی پێچەوانەی گاز",
+     "t": [
+      "ئاژانسی نێودەوڵەتی وزە لە ڕاپۆرتی کانوونی یەکەمدا ڕایگەیاند کە یەدەگی بینراوی جیھانی نەوت لە تشرینی دووەمدا ٣٨ ملیۆن بەرمیل کەمی کردووە و توانای زیادەی کاریگەری ئۆپێک پڵەس تەنھا ٠.٥٥ ملیۆن بەرمیل لە ڕۆژێکدایە. نەوتی WTI لە ١٥ی کانوونی یەکەمدا لەسەر ٧٧.٧٣ دۆلار داخرا، بە گۆڕانکاری مانگانەی -١٥.٤٧٪.",
+      "لە بازاڕی گازی ئەمریکادا، بەپێی ڕاپۆرتی کۆمەڵەی گازی ئەمریکا، لە ١٠ی کانوونی یەکەمدا تێکڕای گرێبەستەکانی دوازدە مانگە (Strip) ٠.٩٠ دۆلار لە خوار گرێبەستی مانگی نزیکەوە داخرا؛ گەورەترین داشکاندن لە ٢٨ی کانوونی دووەمی ٢٠٢٦. واتە چەماوەکە لە دۆخی بکواردیشندا بوو، ئەگەرچی یەدەگەکان ٦.٢٪ لە سەرووی تێکڕاوە بوون. گازی سروشتی لە ٢٢ی کانوونی یەکەمدا لەسەر ٣.٥٧٩ دۆلار داخرا. ئەم وێنەیە پرسیارێکی کۆن زیندوو دەکاتەوە: کێ پارە دەدات بۆ گواستنەوەی مەترسی نرخ؟"
+     ]
+    },
+    {
+     "h": "چەمک: بکواردیشنی ئاسایی و بیمەی نرخی بەرھەمھێنەر",
+     "t": [
+      "کینز (Keynes) لە «نامەیەک دەربارەی پارە» (١٩٣٠) مشتومڕی ئەوەی کرد کە بکواردیشن دۆخێکی نائاسایی نییە، چونکە بەرھەمھێنەرانی کاڵا زیاتر لە بەکاربەران ئارەزووی داپۆشینی مەترسی نرخیان ھەیە. ئەنجامەکەی، بکواردیشنی ئاسایی (Normal Backwardation)یە: نرخی گرێبەستی داھاتوو لە خوار نرخی نەقدی چاوەڕوانکراو لە کاتی پێگەیشتندا جێگیر دەبێت.",
+      "لۆژیکەکەی بیمەیە: داپۆشەرانی فرۆشیار (Short Hedgers) بە تێکڕا پاداشتی سفتەبازانی کڕیار دەدەن بۆ ئەوەی مەترسییەکە وەربگرن. گۆرتۆن و ڕاوێنھۆرست جەختیان کردەوە کە قازانجی گرێبەستەکانی داھاتوو پاداشتی دابینکردنی پاراستنی نرخییە، نەک بەرھەمی ڕەوتە پێشبینیکراوەکانی نرخی کاڵا.",
+      "دەبێت دوو چەمک لێک جیا بکرێنەوە: بکواردیشنی بینراو (نرخی داھاتوو کەمتر لە نرخی نەقدی ئەمڕۆ) لەگەڵ بکواردیشنی ئاسایی (نرخی داھاتوو کەمتر لە نرخی نەقدی چاوەڕوانکراو) یەک نین. یەکەمیان لەسەر چەماوەکە دەبینین؛ دووەمیان تەنھا بە قازانجی بەدیھاتووی درێژخایەن دەکرێت تاقی بکرێتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: پەستانی هێجینگ، یەدەگەکان و ململانێی دوو تیۆری",
+     "t": [
+      "بێسمبیندەر (Bessembinder) لە گۆڤاری Review of Financial Studies (١٩٩٢) نیشانی دا کە قازانجی گرێبەستەکانی داھاتووی دراو و بەرھەمە کشتوکاڵییەکان لەگەڵ پێگەی پوختی داپۆشەران دەگۆڕێت و ئەنجامەکان پشتگیری لە پەستانی هێجینگ وەک یەکێک لە دیاریکەرەکانی قازانجی داھاتوو دەکەن.",
+      "دی ڕۆن، نایمان و ڤێڵد لە Journal of Finance (٢٠٠٠) بە داتای ٢٠ بازاڕی داھاتوو لە چوار گروپی دارایی، کشتوکاڵی، کانزایی و دراویدا نیشانیان دا کە ھەم پەستانی هێجینگی بازاڕی خۆی و ھەم پەستانی هێجینگی بازاڕەکانی ھاوگروپ، قازانجی گرێبەستەکانی داھاتوو بە شێوەیەکی مانادار دەخەنە ژێر کاریگەرییەوە و ئەم کاریگەرییە دوای کۆنترۆڵکردنی پەستانی نرخیش ھەر دەمێنێتەوە.",
+      "لە بەرامبەردا، گۆرتۆن، ھایاشی و ڕاوێنھۆرست بە داتای ٣١ کاڵا لە ١٩٦٩ تا ٢٠٠٦ بۆیان دەرکەوت کە قازانجی مەترسی لەگەڵ ئاستی یەدەگە فیزیکییەکان دەگۆڕێت و گریمانەی پەستانی هێجینگی کینزییان وەک دیاریکەرێکی گرنگی قازانج ڕەتکردەوە. فاما و فرێنج (١٩٨٧)یش تیۆری کۆگاکردنیان بۆ ڕوونکردنەوەی بنەمای نرخ (Basis) بەکارھێنا و بەڵگەی قازانجی گۆڕاو لە کاتدا تەنھا بۆ ٥ کاڵا لە ٢١ کاڵا دۆزییەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێوانی پەستانی هێجینگ بە ڕاپۆرتی COT",
+     "t": [
+      "پێوەری پەستانی هێجینگ بە شێوازی دی ڕۆن و ھاوکارانی دروست بکەن: پێگەی فرۆشی داپۆشەران کەمکردنی پێگەی کڕینیان، دابەشکردنی بەسەر کۆی پێگەکانیان. بڕی ئەرێنی واتە داپۆشەران بە پوختی فرۆشیارن و بەپێی تیۆری کینز دەبێت قازانج بدەن.",
+      "لە ڕاپۆرتی وردەکاری COT، گروپی بەرھەمھێنەر/بازرگان/پڕۆسێسەر/بەکاربەر و گروپی دڵاڵانی سوآپ (Swap Dealers) بە جیا ببینن؛ بەشێک لە مەترسی داپۆشین لە گروپی دووەمدا دەردەکەوێت و بڕیاردان تەنھا لەسەر بنەمای گروپی یەکەم ناتەواوە.",
+      "پەستانی هێجینگ لەگەڵ یەدەگەکاندا بخوێننەوە: بەپێی گۆرتۆن و ھاوکاران، یەدەگی کەم لەگەڵ قازانجی بەرزتر ستراتیژی بکواردیشنیان پێوە بووە؛ ئەگەر ھەردووکیان ھاوتەریب بن، لێکجیاکردنەوەی کاریگەرییەکەیان ئەستەمە.",
+      "لاری چەماوەکە بە وەرزین (Seasonality) لێک بدەنەوە؛ فاما و فرێنج نیشانیان دا کە بنەمای نرخ کاردانەوەی بۆ ڕێژەی سوود و نەخشی وەرزی قازانجی سوودمەندی (Convenience Yield) ھەیە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پەستانی هێجینگی نەوتی WTI لە ١٤ی کانوونی یەکەمدا",
+     "t": [
+      "ھەنگاوی ١، گروپی بەرھەمھێنەر/بازرگان: پێگەی کڕین ٦٦٠٨١٧ و فرۆش ٢٧٣٥١٧ گرێبەستە. پێوەری پەستانی هێجینگ یەکسانە بە (٢٧٣٥١٧ - ٦٦٠٨١٧) دابەشکردنی بەسەر ٩٣٤٣٣٤ واتە نزیکەی -٠.٤١٤٥؛ ئەم گروپە بە کۆی گشتی بە پوختی کڕیارە، نەک فرۆشیار.",
+      "ھەنگاوی ٢، دڵاڵانی سوآپ: فرۆشی ٥٧٣٥١٦ لە بەرامبەر کڕینی ١٤٦٥٠٨؛ پێوەرەکە نزیکەی ٠.٥٩٣٠ و پوختی فرۆشی ٤٢٧٠٠٨ گرێبەستە.",
+      "ھەنگاوی ٣، کۆی دوو گروپە بازرگانییەکە: کڕینی ٨٠٧٣٢٥ و فرۆشی ٨٤٧٠٣٣، واتە پوختی فرۆشی ٣٩٧٠٨ گرێبەست و پێوەری پەستانی هێجینگ نزیکەی ٠.٠٢٤٠؛ پەستانێکی ئەرێنی بەڵام بچووک. بەڕێوەبەرانی پارە لە ھەمان ڕێکەوتدا ١٤٠٣١٢ کڕین و ١٤٧٩٨٧ فرۆشیان ھەبوو، واتە پوختی فرۆشی ٧٦٧٥ گرێبەست یان نزیکەی ٠.٤٢٪ی پێگەی کراوەی ١٨٤٦٣٦٧.",
+      "ھەنگاوی ٤، قازانجی کینزی گریمانەیی: ئەگەر نرخی نەقدی چاوەڕوانکراو یەکسان بێت بە ٧٧.٧٣ دۆلار و داپۆشەران قازانجی گریمانەیی ٢٪ بدەن، نرخی داھاتوو نزیکەی ٧٦.١٨ دۆلار و قازانجی چاوەڕوانکراوی کڕیار نزیکەی ٢.٠٣٪ دەبێت. ئەم ژمارەیە گریمانەییە؛ داتاکانی سەرەوە پەستانی پوختی زۆر بچووک نیشان دەدەن.",
+      "ھەنگاوی ٥، لاری چەماوەی گاز: بە نرخی مانگی نزیک ٣.٩٧ دۆلار لە ١٠ی کانوونی یەکەم و داشکاندنی ٠.٩٠ دۆلاری، Strip نزیکەی ٣.٠٧ دۆلار بوو؛ بکواردیشنێکی نزیکەی ٢٢.٧٪. ئەم لارییە زیاتر وەرزییە و بە تەنھا قازانجی کینزی نەسەلمێنێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو ھەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "گرنگترین ھەڵە، یەکخستنی لاری چەماوە لەگەڵ قازانجی مەترسییە. بکواردیشنی بینراو ڕەنگە تەنھا ڕەنگدانەوەی یەدەگی کەم یان نەخشی وەرزی بێت؛ بەڵگەکانی گۆرتۆن و ھاوکاران گریمانەی پەستانی هێجینگ وەک دیاریکەرێکی گرنگی قازانج ڕەت دەکاتەوە، لە کاتێکدا دی ڕۆن و ھاوکاران کاریگەری ماناداریان دۆزیوەتەوە. ھیچ کامیان لە دوو تیۆرییەکە بە ڕەھا مەزانن.",
+      "پۆلێنکردنی COT لەسەر بنەمای چالاکیی زاڵی مامەڵەکارە و ھەر پێگەیەکی گروپی بازرگانی بە مەرج نییە داپۆشینی پوخت بێت؛ ژمارەکانی نموونەکە گریمانەیی و فێرکارین. ئەم بابەتە فێرکارییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "بکواردیشنی بینراو لە بکواردیشنی ئاسایی (بەپێی نرخی چاوەڕوانکراو) جیا بکەنەوە.",
+    "پێوەری پەستانی هێجینگ بۆ ھەر گروپێکی COT بە جیا حیساب بکەن.",
+    "گروپی دڵاڵانی سوآپ لە تەنیشت بەرھەمھێنەرانەوە تاوتوێ بکەن.",
+    "ئاستی یەدەگەکان ھاوکات لەگەڵ پەستانی هێجینگ بپێون.",
+    "کاریگەری وەرزی پێش لێکدانەوەی لاری چەماوە فەرامۆش بکەن."
+   ],
+   "mistakes": [
+    "لێکدانەوەی ھەر بکواردیشنێک وەک قازانجی مەترسی وەرگیراو.",
+    "گریمانەی ئەوەی کە گروپی بەرھەمھێنەر لە COT ھەمیشە بە پوختی فرۆشیارە.",
+    "فەرامۆشکردنی تیۆری کۆگاکردن و ڕۆڵی یەدەگەکان.",
+    "گشتاندنی ئەنجامی یەک کاڵا یان یەک خول بۆ ھەموو بازاڕەکانی داھاتوو."
+   ],
+   "terms": [
+    [
+     "Normal Backwardation",
+     "دۆخێک کە نرخی گرێبەستی داھاتوو لە خوار نرخی نەقدی چاوەڕوانکراو لە کاتی پێگەیشتندایە و جیاوازییەکە، پاداشتی وەرگرتنی مەترسییە."
+    ],
+    [
+     "Hedging Pressure",
+     "نەبوونی ھاوسەنگی پێگەکانی کڕین و فرۆشی داپۆشەران لە بازاڕێکی داھاتوودا."
+    ],
+    [
+     "Theory of Storage",
+     "تیۆرییەک کە بنەمای نرخ بە ڕێژەی سوود، تێچووی کۆگاکردن و قازانجی سوودمەندی یەدەگەکان ڕوون دەکاتەوە."
+    ],
+    [
+     "Commitments of Traders (COT)",
+     "ڕاپۆرتی ھەفتانەی CFTC لە پێگەکانی کراوەی گروپە جیاوازەکانی مامەڵەکاران لە بازاڕەکانی داھاتوودا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1586,5 +1758,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:04:08+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:04:16+00:00"
+  }
  }
 }

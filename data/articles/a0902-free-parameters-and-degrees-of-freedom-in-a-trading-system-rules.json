@@ -371,6 +371,170 @@
      "نسبت سود ماهانهٔ برون‌نمونه به سود ماهانهٔ درون‌نمونه در آزمون پیش‌رونده."
     ]
    ]
+  },
+  "en": {
+   "title": "Number of free parameters and degrees of freedom in a trading system: Rule of thumb and evidence",
+   "dek": "Understand that every free parameter consumes a portion of historical data information, and how by counting configurations, the trade-to-parameter ratio, and Walk-Forward testing, one can quantify the risk of overfitting before trusting a backtest.",
+   "sections": [
+    {
+     "h": "Context: A 50% drop in VIX in one month and parameters tuned for a different regime",
+     "t": [
+      "The VIX index closed at 17.0 on the December 21 data site, and its one-month change is -52.63%; meaning one month ago, this index was near 35.89. In the same period, the S&P 500 closed at 7349.16 and rose 5.22% in just one week. A system that has optimized its volatility filter threshold on the past month's data is now operating in a regime where that threshold is almost meaningless.",
+      "This regime shift brings back the old question of system design: How many degrees of freedom does the system have, and how much independent information do the data provide for estimating this number of parameters? Every adjustable number, from moving average length to stop-loss coefficient, takes one degree of freedom from the data."
+     ]
+    },
+    {
+     "h": "Concept: Free parameter, independent configuration, and degrees of freedom",
+     "t": [
+      "A free parameter is a value that the optimizer selects from the data. If a system has k parameters and several values are tested for each, the number of configurations is the product of these values, not their sum. Effective degrees of freedom mean the count of independent observations, such as trades, after subtracting what was spent on estimating the parameters.",
+      "The phenomenon of Data Snooping occurs when a dataset is used more than once for inference or model selection; in financial time series, where there is usually only one history, this problem is practically unavoidable, and any satisfactory result may simply be luck.",
+      "General rule: Configurations that produce roughly the same trades are not independent; however, every new parameter that introduces a different logic multiplies the search space."
+     ]
+    },
+    {
+     "h": "Research evidence: The 45-configuration ceiling, Sharpe pruning, and the cost of estimation error",
+     "t": [
+      "Bailey, Borwein, López de Prado, and Zhu show that if only 5 years of data are available, no more than 45 independent model configurations should be tested; otherwise, the researcher is expected to find a strategy with an in-sample Sharpe ratio of 1.57, even if no edge exists. With a 2-year backtest, testing only 7 independent configurations is sufficient for the expected maximum in-sample Sharpe to reach 1.",
+      "The same group, in the paper on the probability of backtest overfitting, emphasizes that as long as the researcher tests more than one configuration, overfitting is always present, and the 5% error probability is only valid if the test is run exactly once. The Deflated Sharpe Ratio was built specifically to correct for selection bias resulting from multiple tests.",
+      "Harvey and Liu show that the 50% Sharpe rule of thumb for pruning is incorrect and that the necessary pruning is non-linear; in their example using the BHY method, the adjusted annual Sharpe is 0.438 and the pruning is 52.0%, and at least 316 factors have been tested in the literature. DeMiguel, Garlappi, and Uppal also show that for mean-variance optimization with 25 assets to outperform the 1/N portfolio, an estimation window of about 3000 months is required."
+     ]
+    },
+    {
+     "h": "Analytical framework: Four measurable rules of thumb",
+     "t": [
+      "Counting the search space: Calculate the product of the tested values of all parameters and compare it with the ceiling of independent configurations proportional to the data length; for 5 years of data, this ceiling in the research by Bailey et al. is 45.",
+      "Number of trades per window: The optimizer needs at least 30 to 50 trades in each in-sample window; every additional parameter divides this same constant number among more degrees of freedom.",
+      "Walk-Forward test: Parameters are optimized on the in-sample window and tested on the next window, then the entire window slides forward. The out-of-sample window should be about one-third to one-fifth of the in-sample window, and you should have at least four or five out-of-sample windows.",
+      "Walk-Forward Efficiency: Out-of-sample monthly profit divided by in-sample monthly profit; many traders consider an efficiency of half or more to be acceptable."
+     ]
+    },
+    {
+     "h": "Example on today's data: A four-parameter trend system on the S&P 500",
+     "t": [
+      "Assume a hypothetical system on the S&P 500 has four parameters: trend period length with 5 values, entry threshold with 6 values, stop-loss coefficient with 4 values, and VIX filter threshold with 5 values. The search space is 600 configurations, which is 13.33 times the 45-configuration ceiling for 5 years of data.",
+      "If two parameters are removed or fixed and only the period length (5 values) and entry threshold (6 values) are optimized, the search space reaches 30 configurations, which is below the 45 ceiling. With 120 hypothetical trades in the in-sample window, the share of each parameter goes from 30 trades in the four-parameter state to 60 trades in the two-parameter state.",
+      "The Walk-Forward test is performed with a 24-month in-sample window and a 6-month out-of-sample window; the 0.25 ratio is between one-third and one-fifth. The hypothetical in-sample profit is $24,000 and the hypothetical out-of-sample profit is $3,000; the monthly profit is $1,000 and $500 respectively, and the Walk-Forward efficiency becomes 0.5, which is right on the acceptance threshold.",
+      "Structural implication: In a mean-variance portfolio with 25 assets, the number of free parameters includes 25 means and 325 independent covariance elements, totaling 350 parameters; for this reason, the required window reaches about 3000 months, i.e., 250 years. A trading system is smaller, but it follows the same logic."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Do not hide the actual number of tests: Configurations that were tested and discarded also count in the search space; reporting only the best result systematically inflates the Sharpe ratio.",
+      "Standard statistical methods like holding out a portion of data (Hold-out) are often unreliable and imprecise in the context of investment backtesting; if that same out-of-sample portion is looked at multiple times for parameter selection, it is no longer out-of-sample.",
+      "Regime shift, like the sharp drop in VIX in the last month, can invalidate even healthy parameters; sufficient degrees of freedom is a necessary condition, not a sufficient one. This is educational, not financial advice. Omid Dabbaghchi Mokri."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you recorded the product of all tested parameter values?",
+    "Have you compared the search space with the ceiling of independent configurations proportional to the data length?",
+    "Does each in-sample window have at least 30 to 50 trades?",
+    "Have at least four or five out-of-sample windows been executed in the Walk-Forward test?",
+    "Has the reported Sharpe been adjusted for the number of tests?"
+   ],
+   "mistakes": [
+    "Summing the number of parameter values instead of multiplying them when counting configurations.",
+    "Adding a new filter after seeing out-of-sample results and continuing to label it as an independent test.",
+    "Using a fixed 50% pruning for Sharpe, while the necessary pruning is non-linear.",
+    "Equating the number of candles with the number of independent observations, while the main criterion is the number of trades."
+   ],
+   "terms": [
+    [
+     "Degrees of Freedom",
+     "The number of independent observations remaining after subtracting what was spent on estimating the system's parameters."
+    ],
+    [
+     "Backtest Overfitting",
+     "Selecting parameters that maximize historical simulated performance but do not repeat in fresh data."
+    ],
+    [
+     "Walk-Forward Efficiency",
+     "The ratio of out-of-sample monthly profit to in-sample monthly profit in a Walk-Forward test."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ژمارەی پارامەترە ئازادەکان و پلەی ئازادیی سیستەمی مامەڵەکردن: بنەمای گشتی و بەڵگەکان",
+   "dek": "تێبگە کە هەر پارامەترێکی ئازاد بەشێک لە زانیاریی داتا مێژووییەکان بەکاردەهێنێت و چۆن بە ژماردنی پێکهاتەکان، ڕێژەی مامەڵە بۆ پارامەتر و تاقیکردنەوەی پێشکەوتوو (Walk-Forward) دەتوانیت پێش متمانەکردن بە بک-تێستێک، مەترسیی زێدە-گونجاندن (Overfitting) بکەیت بە ژمارە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەتەکە: دابەزینی نیوەی VIX لە یەک مانگدا و ئەو پارامەترانەی بۆ دۆخێکی دیکە دانرابوون",
+     "t": [
+      "پێنوێنی VIX لە داتای ڕۆژی ٢١ی کانوونی یەکەم لەسەر ١٧.٠ داخرا و گۆڕانکاریی یەک مانگەی -٥٢.٦٣٪یە؛ واتە مانگێک لەمەوبەر ئەم پێنوێنە نزیکەی ٣٥.٨٩ بوو. لە هەمان ماوەدا S&P 500 لەسەر ٧٣٤٩.١٦ داخرا و تەنها لە یەک هەفتەدا ٥.٢٢٪ بەرز بووەوە. سیستەمێک کە سنووری پاڵێوەری گۆڕانکارییەکەی لەسەر داتای مانگی ڕابردوو باشتر کردبێت، ئێستا لە دۆخێکدا کار دەکات کە ئەو سنوورە تێیدا نزیکەی بێمانایە.",
+      "ئەم گۆڕانکارییەی دۆخە، پرسیاری کۆنی دیزاینی سیستەم دووبارە دەورووژێنێت: سیستەم چەند پلەی ئازادی هەیە و داتاکان بۆ خەمڵاندنی ئەم ژمارەیەی پارامەترەکان چەند زانیاریی سەربەخۆ دابین دەکەن؟ هەر ژمارەیەکی ڕێکخراو، لە درێژیی تێکڕای جووڵاوەوە تا ڕێژەی سنووری زیان، پلەیەک ئازادی لە داتا وەردەگرێت."
+     ]
+    },
+    {
+     "h": "چەمک: پارامەتری ئازاد، پێکهاتەی سەربەخۆ و پلەی ئازادی",
+     "t": [
+      "پارامەتری ئازاد ئەو بڕەیە کە باشکەر (Optimizer) لەسەر داتا هەڵی دەبژێرێت. ئەگەر سیستەم k پارامەتری هەبێت و بۆ هەر کامیان چەند بڕێک تاقی بکرێتەوە، ژمارەی پێکهاتەکان ئەنجامی لێکدانی ئەم بڕانەیە، نەک کۆی گشتییان. پلەی ئازادیی کاریگەر واتە ژمارەی چاودێرییە سەربەخۆکان، بۆ نموونە مامەڵەکان، دوای لێدەرکردنی ئەوەی بۆ خەمڵاندنی پارامەترەکان تەرخان کراوە.",
+      "دیاردەی پشکنینی داتا (Data Snooping) کاتێک ڕوودەدات کە کۆمەڵە داتایەک زیاتر لە جارێک بۆ دەرەنجام یان هەڵبژاردنی مۆدێل بەکار بێت؛ لە زنجیرە کاتییە داراییەکاندا کە بەزۆری تەنها یەک مێژوویان هەیە، ئەم کێشەیە بە کردەوە ناچارە و هەر دەرەنجامێکی دڵخۆشکەر ڕەنگە تەنها بە ڕێکەوت بێت.",
+      "بنەمای گشتی: ئەو پێکهاتانەی نزیکەی هەمان مامەڵە بەرهەم دەهێنن سەربەخۆ نین؛ بەڵام هەر پارامەترێکی نوێ کە لۆژیکێکی جیاواز دەخاتە ناوەوە، بۆشایی گەڕانەکە چەند بەرامبەر دەکات."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: سەقفی ٤٥ پێکهاتە، بڕینی شارپ و تێچووی هەڵەی خەمڵاندن",
+     "t": [
+      "Bailey، Borwein، López de Prado و Zhu نیشانی دەدەن ئەگەر تەنها ٥ ساڵ داتا لەبەردەست بێت، نابێت زیاتر لە ٤٥ پێکهاتەی سەربەخۆی مۆدێل تاقی بکرێتەوە؛ ئەگەرنا چاوەڕوان دەکرێت توێژەر ستراتیژییەک بە ڕێژەی شارپی ناو-نموونەیی ١.٥٧ بدۆزێتەوە، تەنانەت ئەگەر هیچ لێوارێکیش نەبێت. بە بک-تێستێکی ٢ ساڵە، تاقیکردنەوەی تەنها ٧ پێکهاتەی سەربەخۆ بەسە بۆ ئەوەی زۆرترین شارپی چاوەڕوانکراوی ناو-نموونەیی بگاتە ١.",
+      "هەمان گرووپ لە وتاری ئەگەری زێدە-گونجاندنی بک-تێست جەخت دەکەنەوە کە تا کاتێک توێژەر زیاتر لە پێکهاتەیەک تاقی دەکاتەوە، زێدە-گونجاندن هەمیشە ئامادەیە و ئەگەری هەڵەی ٥٪ تەنها کاتێک دروستە کە تاقیکردنەوەکە بە وردی یەک جار ئەنجام بدرێت. ڕێژەی شارپی ڕێکخراو (Deflated Sharpe Ratio) بە وردی بۆ ڕاستکردنەوەی لایەنگریی هەڵبژاردن کە لە تاقیکردنەوە فرەکانەوە سەرچاوە دەگرێت، دروست کراوە.",
+      "Harvey و Liu نیشانی دەدەن بڕینی بنەمای گشتیی ٥٠٪ی شارپ هەڵەیە و بڕینی پێویست نا-هێڵییە؛ لە نموونەکەیاندا بە ڕێگەی BHY شارپی ساڵانەی ڕێکخراو ٠.٤٣٨ و بڕینەکە ٥٢.٠٪یە، و بەلایەنی کەمەوە ٣١٦ هۆکار لە ئەدەبیاتدا تاقی کراونەتەوە. DeMiguel، Garlappi و Uppal هەروەها نیشانی دەدەن بۆ ئەوەی باشکردنی تێکڕا-گۆڕاو (Mean-Variance) بە ٢٥ دارایی لە سەبەتەی یەکسانی 1/N باشتر کار بکات، پەنجەرەی خەمڵاندنی نزیکەی ٣٠٠٠ مانگ پێویستە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار بنەمای گشتیی پێوانەکراو",
+     "t": [
+      "ژماردنی بۆشایی گەڕان: ئەنجامی لێکدانی بڕە تاقیکراوەکانی هەموو پارامەترەکان حیساب بکە و لەگەڵ سەقفی پێکهاتە سەربەخۆکان بەپێی درێژیی داتا بەراورد بکە؛ بۆ ٥ ساڵ داتا ئەم سەقفە لە توێژینەوەی Bailey و هاوکارانی ٤٥ە.",
+      "ژمارەی مامەڵەکان لە هەر پەنجەرەیەکدا: باشکەر بەلایەنی کەمەوە پێویستی بە ٣٠ تا ٥٠ مامەڵە لە هەر پەنجەرەیەکی ناو-نموونەییدا هەیە؛ هەر پارامەترێکی زیادە هەمان ژمارەی جێگیر لە نێوان پلەکانی ئازادیی زیاتردا دابەش دەکات.",
+      "تاقیکردنەوەی پێشکەوتوو: پارامەترەکان لەسەر پەنجەرەی ناو-نموونەیی باش دەکرێن و لەسەر پەنجەرەی دواتر تاقی دەکرێنەوە و پاشان تەواوی پەنجەرەکە بەرەو پێش دەخلیسکێت. پەنجەرەی دەر-نموونەیی نزیکەی یەک-سێیەم تا یەک-پێنجەمی پەنجەرەی ناو-نموونەیی بێت و بەلایەنی کەمەوە چوار یان پێنج پەنجەرەی دەر-نموونەییت هەبێت.",
+      "کارایی پێشکەوتوو (Walk-Forward Efficiency): قازانجی مانگانەی دەر-نموونەیی دابەش بە قازانجی مانگانەی ناو-نموونەیی؛ زۆرێک لە مامەڵەکاران کارایی نیوە یان زیاتر بە پەسەندکراو دەزانن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: سیستەمی ڕەوتی چوار-پارامەتری لەسەر S&P 500",
+     "t": [
+      "وا دابنێ سیستەمێکی خەیاڵی لەسەر S&P 500 چوار پارامەتری هەیە: درێژیی ماوەی ڕەوت بە ٥ بڕ، سنووری چوونەژوورەوە بە ٦ بڕ، ڕێژەی سنووری زیان بە ٤ بڕ و سنووری پاڵێوەری VIX بە ٥ بڕ. بۆشایی گەڕان ٦٠٠ پێکهاتەیە کە ١٣.٣٣ بەرامبەری سەقفی ٤٥ پێکهاتەیە بۆ ٥ ساڵ داتا.",
+      "ئەگەر دوو پارامەتر لاببرێن یان جێگیر بکرێن و تەنها درێژیی ماوە (٥ بڕ) و سنووری چوونەژوورەوە (٦ بڕ) باش بکرێن، بۆشایی گەڕان دەگاتە ٣٠ پێکهاتە کە لە خوار سەقفی ٤٥ەوەیە. بە ١٢٠ مامەڵەی خەیاڵی لە پەنجەرەی ناو-نموونەییدا، پشکی هەر پارامەتر لە ٣٠ مامەڵە لە دۆخی چوار-پارامەتریدا دەگاتە ٦٠ مامەڵە لە دۆخی دوو-پارامەتریدا.",
+      "تاقیکردنەوەی پێشکەوتوو بە پەنجەرەی ناو-نموونەیی ٢٤ مانگە و دەر-نموونەیی ٦ مانگە ئەنجام دەدرێت؛ ڕێژەی ٠.٢٥ لە نێوان یەک-سێیەم و یەک-پێنجەمدا دەبێت. قازانجی خەیاڵیی ناو-نموونەیی ٢٤٠٠٠ دۆلار و قازانجی خەیاڵیی دەر-نموونەیی ٣٠٠٠ دۆلارە؛ قازانجی مانگانە بە ڕیز ١٠٠٠ و ٥٠٠ دۆلارە و کارایی پێشکەوتوو ٠.٥ دەبێت کە ڕێک لەسەر سنووری پەسەندکردنە.",
+      "دەرەنجامی پێکهاتەیی: لە سەبەتەی تێکڕا-گۆڕاو بە ٢٥ دارایی، ژمارەی پارامەترە ئازادەکان کە ٢٥ تێکڕا و ٣٢٥ توخمی سەربەخۆی هاو-گۆڕاو دەگرێتەوە، کۆی گشتی ٣٥٠ پارامەترە؛ هەر بۆیە پەنجەرەی پێویست دەگاتە نزیکەی ٣٠٠٠ مانگ واتە ٢٥٠ ساڵ. سیستەمی مامەڵەکردن بچووکترە، بەڵام هەمان لۆژیکی هەیە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "ژمارەی ڕاستەقینەی تاقیکردنەوەکان مەشارەوە: ئەو پێکهاتانەی تاقی کراونەتەوە و دانراونەتە لاوە، لە ژماردنی بۆشایی گەڕاندا حیساب دەکرێن؛ ڕاپۆرتکردنی تەنها باشترین دەرەنجام، شارپ بە شێوەیەکی سیستەماتیک زیاتر لە ڕاستی نیشان دەدات.",
+      "ڕێگە ستانداردە ئامارییەکان وەک هێشتنەوەی بەشێک لە داتا (Hold-out) لە بواری بک-تێستی وەبەرهێناندا زۆرجار متمانەپێنەکراو و نادروستن؛ ئەگەر هەمان بەشی دەر-نموونەیی چەند جارێک بۆ هەڵبژاردنی پارامەتر سەیر بکرێت، ئیتر دەر-نموونەیی نییە.",
+      "گۆڕانکاریی دۆخ، وەک دابەزینی توندی VIX لە مانگی ڕابردوودا، دەتوانێت پارامەترە ساغەکانیش بێ-متمانە بکات؛ پلەی ئازادیی پێویست مەرجی پێویستە، نەک بەس. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئایا ئەنجامی لێکدانی هەموو بڕە تاقیکراوەکانی پارامەترەکانت تۆمار کردووە؟",
+    "ئایا بۆشایی گەڕانت لەگەڵ سەقفی پێکهاتە سەربەخۆکان بەپێی درێژیی داتا بەراورد کردووە؟",
+    "ئایا هەر پەنجەرەیەکی ناو-نموونەیی بەلایەنی کەمەوە ٣٠ تا ٥٠ مامەڵەی هەیە؟",
+    "ئایا بەلایەنی کەمەوە چوار یان پێنج پەنجەرەی دەر-نموونەیی لە تاقیکردنەوەی پێشکەوتوودا ئەنجام دراوە؟",
+    "ئایا شارپی ڕاپۆرتکراو بۆ ژمارەی تاقیکردنەوەکان ڕێکخراوە؟"
+   ],
+   "mistakes": [
+    "کۆکردنەوەی ژمارەی بڕەکانی پارامەترەکان لە جیاتی لێکدانیان لە ژماردنی پێکهاتەکاندا.",
+    "زیادکردنی پاڵێوەری نوێ دوای بینینی دەرەنجامی دەر-نموونەیی و بەردەوامبوون لە ناوبردنی وەک تاقیکردنەوەی سەربەخۆ.",
+    "بەکارهێنانی بڕینی جێگیری ٥٠٪ بۆ شارپ، لە کاتێکدا بڕینی پێویست نا-هێڵییە.",
+    "بە یەکسان زانینی ژمارەی مۆمەکان لەگەڵ ژمارەی چاودێرییە سەربەخۆکان، لە کاتێکدا پێوەری سەرەکی ژمارەی مامەڵەکانە."
+   ],
+   "terms": [
+    [
+     "Degrees of Freedom",
+     "ژمارەی چاودێرییە سەربەخۆ ماوەکان دوای لێدەرکردنی ئەوەی بۆ خەمڵاندنی پارامەترەکانی سیستەم تەرخان کراوە."
+    ],
+    [
+     "Backtest Overfitting",
+     "هەڵبژاردنی پارامەترانێک کە کارایی شێوەکاریکراوی مێژوویی زۆر دەکەن بەڵام لە داتای نوێدا دووبارە نابنەوە."
+    ],
+    [
+     "Walk-Forward Efficiency",
+     "ڕێژەی قازانجی مانگانەی دەر-نموونەیی بۆ قازانجی مانگانەی ناو-نموونەیی لە تاقیکردنەوەی پێشکەوتوودا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1579,5 +1743,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:14+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:19+00:00"
+  }
  }
 }

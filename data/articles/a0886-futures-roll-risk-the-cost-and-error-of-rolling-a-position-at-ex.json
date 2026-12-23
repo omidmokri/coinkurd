@@ -389,6 +389,174 @@
      "منفعت نگهداری کالای فیزیکی که در نظریهٔ انبارداری بخشی از بیس را توضیح می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Futures Contract Roll Risk: The Cost and Error of Extending Positions at Maturity",
+   "dek": "Learn where roll yield originates, why it yields different results in backwardation and contango, and how to calculate the cost and error of extension step-by-step using today's oil, Brent, and natural gas curves.",
+   "sections": [
+    {
+     "h": "Context: January Contract Expiration in a Volatile Market",
+     "t": [
+      "In the NYMEX light sweet crude oil contract list, the January 2027 contract (CLF2027) is recorded at $81.25 with a maturity of December 21, 2026, and the February contract (CLG2027) at $80.69; this means the US oil futures curve is in backwardation, and the further contract is cheaper.",
+      "In Brent, on November 30, the January contract was $94.94 before expiration, and the more active February contract was $90.46; a $4.48 gap. In natural gas, the January contract fell 7.44% in one day to settle at $3.607 after recording a storage of 3,756 billion cubic feet, which is 219 billion cubic feet above the five-year average.",
+      "Site data also shows this volatile picture: Brent at $93.9 with a 55.28% growth in one year, natural gas at $3.579, and WTI oil at $77.73 in the latest FRED data. In such a market, anyone rolling a futures position from one maturity to the next faces a risk not seen in the spot price chart: roll risk."
+     ]
+    },
+    {
+     "h": "Concept: Roll, Roll Yield, and Extension Error",
+     "t": [
+      "A futures contract has an expiration date. A trader who does not wish to take delivery of the commodity must close the near contract and open the next one before maturity; this is called a roll. The price difference between the two contracts at the moment of the roll constitutes a portion of the position's actual return, known as roll yield.",
+      "In contango, the further contract is more expensive, and rolling a long position buys a more expensive contract each time; in backwardation, the opposite occurs. The theory of storage explains that this difference, or basis, depends on interest rates, storage costs, and convenience yield, and Fama and French have documented the change in basis in response to interest rates and the seasonality of convenience yield.",
+      "Extension error has three main forms: error in timing (staying in the contract until low-liquidity days), error in interpretation (equating roll yield with guaranteed profit), and error in sizing (keeping the number of contracts constant while the notional value has changed)."
+     ]
+    },
+    {
+     "h": "Research Evidence: The Term Structure Explains Most of the Return",
+     "t": [
+      "Gorton, Hayashi, and Rouwenhorst, using data from 31 commodity futures and physical inventories from 1969 to 2006, showed that the futures risk premium changes with the level of warehouse inventory, convenience yield decreases non-linearly as inventory increases, and part of the return of momentum and backwardation strategies comes from selecting low-inventory commodities.",
+      "Erb and Harvey showed that an equal-weighted, long-only commodity futures portfolio had nearly zero excess return over 25 years, and such a portfolio is effectively a bet on the future term structure of prices; strategies that combine term structure and momentum had higher returns and lower risk.",
+      "Today's example of these findings is the USO fund: according to a recent report, backwardation helped this fund grow 95% in one year, while spot oil rose 45%; a 50 percentage point difference that came from the roll and the curve structure. Over five years, USO also grew 187% compared to 25% for the monthly average of WTI."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Steps Before Every Roll",
+     "t": [
+      "Assess the curve slope: the percentage difference between the near and next contract, divided by the price of the next contract.",
+      "Isolate seasonality: In natural gas, the January contract is $3.571, February $3.114, and March $2.319, but the January 2028 contract reaches $4.504 again; this shape comes from the heating season, not from a sign of permanent scarcity.",
+      "Know the index roll calendar: The January roll period for the S&P GSCI index begins on January 8, 2027, and energy accounts for 51.15610% of its weight; the flow of roll orders during these days is predictable.",
+      "Observe maturity concentration: The largest USO position was the January contract with 37% of net assets and the February contract with 9%; funds and indices create temporary supply and demand pressure on the two maturities when transferring."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Calculating Roll Yield and Error",
+     "t": [
+      "Step 1, one-month oil slope: The roll from CLF2027 to CLG2027 has a $0.56 difference per barrel, which is 0.694% relative to the February contract.",
+      "Step 2, impact on volume: With a hypothetical notional value of $1,000,000, you hold 12,307.69 barrels before the roll and 12,393.11 barrels after the roll; 85.42 barrels more, without new capital. This \"profit\" is only realized when the February contract price rises toward the spot price until maturity.",
+      "Step 3, one-year slope: The difference between CLF2027 and CLF2028 is $11.51 or 16.50%; meaning if the curve remains constant, the annual roll yield will be around this figure; an assumption that rarely holds in today's volatile market.",
+      "Step 4, seasonal error in gas: The roll from NGF2027 to NGG2027 shows a 14.68% roll yield on paper, but the roll from NGZ2027 to NGF2028 is in contango and costs 12.61%. Therefore, generalizing the winter month slope to the entire year is a serious error.",
+      "Step 5, Brent: The $4.48 gap between January and February is 4.95% relative to the February contract; a figure that is several times the one-month WTI slope in the December 20 list, showing that the cost or yield of the roll is not identical even between two benchmark oils of the same type."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Roll yield is not a price forecast; today's backwardation can turn into contango with a political news change or inventory growth. The finding by Gorton et al. shows that convenience yield decreases as inventory rises, so monitoring storage reports is part of roll risk management.",
+      "In the cryptocurrency market, perpetual contracts do not have a roll but incur holding costs through the funding rate; Omid Dabbaghchi Mokri expresses this as follows: “The funding rate on perpetual contracts is the pulse of crowding; when one side of the market pays heavily just to keep its position, the crowd itself has become the risk.”",
+      "Do not postpone the roll to the final, low-liquidity days, rebalance the position size after each roll with the notional value, and do not equate the index or fund return with the spot price return. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Before the roll, calculate the price of the two maturities and the percentage slope between them.",
+    "Separate the seasonal pattern of the curve from the structural trend.",
+    "Note the roll calendar of major indices and funds.",
+    "After the roll, re-size the number of contracts with the target notional value.",
+    "Monitor warehouse storage reports as a sign of curve slope change."
+   ],
+   "mistakes": [
+    "Equating roll yield with guaranteed profit.",
+    "Staying in the near contract until the final, low-liquidity days.",
+    "Generalizing the winter month slope of natural gas to the entire year.",
+    "Comparing the futures fund return with the spot price without considering the roll."
+   ],
+   "terms": [
+    [
+     "Roll Yield",
+     "The portion of the futures position return that arises from the price difference between the near maturity and the next maturity when extending the position."
+    ],
+    [
+     "Backwardation / Contango",
+     "A situation where the further contract is cheaper (backwardation) or more expensive (contango) than the near contract."
+    ],
+    [
+     "Convenience Yield",
+     "The benefit of holding a physical commodity, which explains part of the basis in the theory of storage."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مەترسیی ڕۆڵکردنی گرێبەستەکانی داهاتوو: تێچوو و هەڵەی درێژکردنەوەی پۆزیسیۆن لە کاتی گەیشتن بە وادە",
+   "dek": "فێربن کە قازانجی ڕۆڵ لە کوێوە دێت، بۆچی لە دۆخی بەکوارێیشن (Backwardation) و کانتانگۆ (Contango) ئەنجامی جیاوازی هەیە و چۆن بە بەکارهێنانی چەماوەی ئەمڕۆی نەوت، برێنت و گازی سروشتی، تێچوو و هەڵەی درێژکردنەوە بە هەنگاو بە هەنگاو حیساب بکەن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: کۆتاییهاتنی وادەی گرێبەستەکانی کانوونی دووەم لە بازاڕێکی پڕ لە گۆڕانکاری",
+     "t": [
+      "لە پێڕستی گرێبەستەکانی نەوتی خاوی سووکی نایمکس (NYMEX)، گرێبەستی کانوونی دووەمی ٢٠٢٧ (CLF2027) بە وادەی ٢١ی کانوونی یەکەمی ٢٠٢٦ لەسەر ٨١.٢٥ دۆلار و گرێبەستی شوباتی ٢٠٢٧ (CLG2027) لەسەر ٨٠.٦٩ دۆلار تۆمار کراوە؛ واتە چەماوەی داهاتووی نەوتی ئەمریکا لە دۆخی پاشەکەوتی نرخ (Backwardation) دایە و گرێبەستە دوورترەکە هەرزانترە.",
+      "لە برێنت، لە ٣٠ی تشرینی دووەم گرێبەستی کانوونی دووەم پێش کۆتاییهاتنی وادەکەی ٩٤.٩٤ دۆلار و گرێبەستی چالاکتری شوبات ٩٠.٤٦ دۆلار بوو؛ جیاوازییەکی ٤.٤٨ دۆلاری. لە گازی سروشتیشدا گرێبەستی کانوونی دووەم پاش تۆمارکردنی کۆگای ٣٧٥٦ ملیار پێ سێجا، کە ٢١٩ ملیار پێ سێجا لە تێکڕای پێنج ساڵە بەرزترە، لە یەک ڕۆژدا ٧.٤٤٪ دابەزی و لەسەر ٣.٦٠٧ دۆلار یەکلایی بووەوە.",
+      "داتاکانی ماڵپەڕەکەش هەمان وێنەی پڕ لە گۆڕانکاری نیشان دەدەن: برێنت لەسەر ٩٣.٩ دۆلار بە گەشەی ٥٥.٢٨٪ لە ساڵێکدا، گازی سروشتی لەسەر ٣.٥٧٩ دۆلار و نەوتی WTI لە دوایین داتای FRED لەسەر ٧٧.٧٣ دۆلار. لە بازاڕێکی وادا، کەسێک کە پۆزیسیۆنی داهاتوو لە وادەیەکەوە بۆ وادەی داهاتوو دەگوازێتەوە، ڕووبەڕووی مەترسییەک دەبێتەوە کە لە نەخشەی نرخی نەقدیدا نابینرێت: مەترسیی ڕۆڵ (Roll Risk)."
+     ]
+    },
+    {
+     "h": "چەمک: ڕۆڵ، قازانجی ڕۆڵ و هەڵەی درێژکردنەوە",
+     "t": [
+      "گرێبەستی داهاتوو وادەی کۆتاییهاتنی هەیە. بازرگانێک کە نایەوێت کاڵاکە وەربگرێتەوە، دەبێت پێش گەیشتن بە وادەکە گرێبەستە نزیکەکە دابخات و گرێبەستی داهاتوو بکاتەوە؛ بەم کارە دەڵێن ڕۆڵ (Roll). جیاوازی نرخی دوو گرێبەستەکە لە ساتەوەختی ڕۆڵکردندا، بەشێک لە قازانجی ڕاستەقینەی پۆزیسیۆنەکە پێکدەهێنێت کە پێی دەڵێن قازانجی ڕۆڵ (Roll Yield).",
+      "لە کانتانگۆ (Contango)، گرێبەستە دوورترەکە گرانترە و ڕۆڵکردنی پۆزیسیۆنی کڕین هەموو جارێک گرێبەستێکی گرانتر دەکڕێت؛ لە بەکوارێیشن، بە پێچەوانەوەیە. تیۆری کۆگاکردن ڕوونی دەکاتەوە کە ئەم جیاوازییە یان «بیس» (Basis) پەیوەستە بە ڕێژەی سوود، تێچووی کۆگاکردن و قازانجی سوودمەندی (Convenience Yield) و فاما و فرنچ گۆڕانی بیس-یان لە کاردانەوە بە ڕێژەی سوود و وەرزیبوونی قازانجی سوودمەندی بەڵگەدار کردووە.",
+      "هەڵەی درێژکردنەوە سێ شێوەی سەرەکی هەیە: هەڵە لە کاتدا (مانەوە لە گرێبەستەکە تا ڕۆژانی کەم-نەقدینە)، هەڵە لە لێکدانەوەدا (بە یەک زانینی قازانجی ڕۆڵ لەگەڵ قازانجی یەکلاکەرەوە) و هەڵە لە قەبارەدا (جێگیر ڕاگرتنی ژمارەی گرێبەستەکان لە کاتێکدا بەهای ئەسمییەکەی گۆڕاوە)."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: پێکهاتەی کاتی، زۆربەی قازانجەکە ڕوون دەکاتەوە",
+     "t": [
+      "گۆرتۆن، هایاشی و ڕۆونهۆرست بە داتای ٣١ گرێبەستی داهاتووی کاڵایی و کۆگای فیزیکی لە ١٩٦٩ تا ٢٠٠٦ نیشانیان دا کە قازانجی مەترسی داهاتووەکان بە ئاستی کۆگای عەمبار دەگۆڕێت، قازانجی سوودمەندی بە زیادبوونی کۆگا بە شێوەیەکی ناهێڵی کەمدەبێتەوە و بەشێک لە قازانجی ستراتیژییەکانی مۆمێنتۆم و بەکوارێیشن لە هەڵبژاردنی کاڵای کەم-کۆگادا دێت.",
+      "ئەرب و هارڤی نیشانیان دا سەبەتەی هاوکێش و تەنها کڕینی داهاتووە کاڵاییەکان لە ٢٥ ساڵدا نزیکەی قازانجی زیادەی سفری هەبووە و سەبەتەیەکی لەو جۆرە لە کرداردا مەرجێکە لەسەر پێکهاتەی کاتی داهاتووی نرخەکان؛ ئەو ستراتیژییانەی کە پێکهاتەی کاتی و مۆمێنتۆم پێکەوە بەکاردەهێنن، قازانجی بەرزتر و مەترسی کەمتریان هەبووە.",
+      "نموونەی ئەمڕۆی ئەم دۆزینەوانە سندووقی USO-یە: بەپێی ڕاپۆرتی ئەم دواییە، بەکوارێیشن یارمەتی گەشەی ٩٥٪ی ئەم سندووقەی لە ساڵێکدا دا، لە کاتێکدا نەوتی نەقدی ٤٥٪ بەرز بووەوە؛ جیاوازییەکی ٥٠ یەکەی سەدی کە لە ڕۆڵ و پێکهاتەی چەماوەکەوە هاتووە. لە پێنج ساڵیشدا USO ١٨٧٪ گەشەی کرد لە بەرامبەر ٢٥٪ بۆ تێکڕای مانگانەی WTI."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار هەنگاو پێش هەر ڕۆڵێک",
+     "t": [
+      "لێژی چەماوەکە بپێون: ڕێژەی جیاوازی گرێبەستی نزیک و داهاتوو، دابەشکردن بەسەر نرخی گرێبەستی داهاتوو.",
+      "وەرزیبوون جیا بکەنەوە: لە گازی سروشتیدا، گرێبەستی کانوونی دووەم ٣.٥٧١، شوبات ٣.١١٤ و ئازار ٢.٣١٩ دۆلارە، بەڵام کانوونی دووەمی ٢٠٢٨ دیسان دەگاتە ٤.٥٠٤ دۆلار؛ ئەم شێوەیە لە وەرزی گەرمکردنەوە دێت، نەک لە نیشانەی کەمی هەمیشەیی.",
+      "ڕۆژمێری ڕۆڵی پێوەرەکان بناسن: خولی ڕۆڵی کانوونی دووەمی پێوەری S&P GSCI لە ٨ی کانوونی دووەمی ٢٠٢٧ دەست پێ دەکات و وزە ٥١.١٥٦١٠٪ی کێشەکەیەتی؛ ڕەوتی فەرمانەکانی ڕۆڵ لەم ڕۆژانەدا پێشبینیکراوە.",
+      "تەرکیزی وادەکە ببینن: گەورەترین پۆزیسیۆنی USO گرێبەستی کانوونی دووەم بە ٣٧٪ی پوختی دارایی و گرێبەستی شوبات بە ٩٪ بوو؛ سندووقەکان و پێوەرەکان لە کاتی گواستنەوەدا، فشاری خستنەڕوو و داواکاری کاتی لەسەر دوو وادەکە دروست دەکەن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: حیسابکردنی قازانج و هەڵەی ڕۆڵ",
+     "t": [
+      "هەنگاوی ١، لێژی یەک مانگەی نەوت: ڕۆڵکردن لە CLF2027 بۆ CLG2027 لە هەر بەرمیلێک ٠.٥٦ دۆلار جیاوازی هەیە کە بەرامبەر بە گرێبەستی شوبات ٠.٦٩٤٪ە.",
+      "هەنگاوی ٢، کاریگەری لەسەر قەبارە: بە بەهای ئەسمیی گریمانەیی ١٠٠٠٠٠٠ دۆلار، پێش ڕۆڵ ١٢٣٠٧.٦٩ بەرمیل و پاش ڕۆڵ ١٢٣٩٣.١١ بەرمیلتان لەبەردەستە؛ ٨٥.٤٢ بەرمیل زیاتر، بەبێ سەرمایەی نوێ. ئەم «قازانجە» تەنها کاتێک بەدی دێت کە نرخی گرێبەستی شوبات تا وادەکەی بەرەو نرخی نەقدی بەرز ببێتەوە.",
+      "هەنگاوی ٣، لێژی یەک ساڵە: جیاوازی CLF2027 و CLF2028 بەرامبەرە بە ١١.٥١ دۆلار یان ١٦.٥٠٪؛ واتە ئەگەر چەماوەکە جێگیر بمێنێتەوە، قازانجی ڕۆڵی ساڵانە نزیکەی هەمان ژمارە دەبێت؛ گریمانەیەک کە لە بازاڕی پڕ لە گۆڕانکاری ئەمڕۆدا بە دەگمەن بەدی دێت.",
+      "هەنگاوی ٤، هەڵەی وەرزی لە گازدا: ڕۆڵکردن لە NGF2027 بۆ NGG2027 لەسەر کاغەز ١٤.٦٨٪ قازانجی ڕۆڵ نیشان دەدات، بەڵام ڕۆڵکردن لە NGZ2027 بۆ NGF2028 لە کانتانگۆدایە و ١٢.٦١٪ تێچووی هەیە. کەواتە گشتاندنی لێژی یەک مانگی زستانە بۆ هەموو ساڵەکە هەڵەیەکی گەورەیە.",
+      "هەنگاوی ٥، برێنت: جیاوازی ٤.٤٨ دۆلاری کانوونی دووەم و شوبات بەرامبەر بە گرێبەستی شوبات ٤.٩٥٪ە؛ ژمارەیەک کە چەند هێندەی لێژی یەک مانگەی WTI لە پێڕستی ٢٠ی کانوونی یەکەمە و نیشان دەدات تێچوو یان قازانجی ڕۆڵ تەنانەت لە نێوان دوو نەوتی پێوەری هاوشێوەشدا یەک نییە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بن",
+     "t": [
+      "قازانجی ڕۆڵ پێشبینی نرخ نییە؛ بەکوارێیشنی ئەمڕۆ دەکرێت بە گۆڕانکارییەکی هەواڵی سیاسی یان گەشەی کۆگا ببێت بە کانتانگۆ. دۆزینەوەی گۆرتۆن و هاوکارانی نیشان دەدات قازانجی سوودمەندی بە بەرزبوونەوەی کۆگا کەمدەبێتەوە، کەواتە چاودێریکردنی ڕاپۆرتەکانی کۆگا بەشێکە لە بەڕێوەبردنی مەترسیی ڕۆڵ.",
+      "لە بازاڕی دراوی دیجیتاڵیدا، گرێبەستە هەمیشەییەکان ڕۆڵیان نییە بەڵام تێچووی ڕاگرتن لە ڕێگەی ڕێژەی دابینکردنی دارایی (Funding Rate) وەردەگرن؛ ئومێد دەباغچی مکری ئەمە بەم شێوەیە دەردەبڕێت: «ڕێژەی فاندینگ لە گرێبەستە هەمیشەییەکاندا (Perpetual) لێدانی دڵی قەرەباڵغییە؛ کاتێک لایەکی بازاڕ بۆ مانەوە لە پۆزیشنەکەیدا زۆر دەدات، قەرەباڵغی خۆی بووەتە مەترسی.»",
+      "ڕۆڵکردن مەخەنە ڕۆژانی کۆتایی و کەم-نەقدینە، قەبارەی پۆزیسیۆنەکە پاش هەر ڕۆڵێک بە بەهای ئەسمی جارێکی تر ڕێک بخەنەوە و قازانجی پێوەر یان سندووقەکە بە قازانجی نرخی نەقدی مەزانن. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پێش ڕۆڵکردن، نرخی دوو وادەکە و ڕێژەی لێژی نێوانیان حیساب بکەن.",
+    "شێوازی وەرزی چەماوەکە لە ڕەوتی پێکهاتەیی جیا بکەنەوە.",
+    "ڕۆژمێری ڕۆڵی پێوەرەکان و سندووقە گەورەکان لەبەرچاو بگرن.",
+    "پاش ڕۆڵکردن، ژمارەی گرێبەستەکان بە بەهای ئەسمیی ئامانج جارێکی تر هاوشێوە بکەنەوە.",
+    "ڕاپۆرتەکانی کۆگای عەمبار وەک نیشانەی گۆڕانی لێژی چەماوەکە چاودێری بکەن."
+   ],
+   "mistakes": [
+    "بە یەک زانینی قازانجی ڕۆڵ لەگەڵ قازانجی مسۆگەر.",
+    "مانەوە لە گرێبەستی نزیک تا ڕۆژانی کۆتایی و کەم-نەقدینە.",
+    "گشتاندنی لێژی یەک مانگی زستانەی گازی سروشتی بۆ هەموو ساڵەکە.",
+    "بەراوردکردنی قازانجی سندووقی داهاتوو لەگەڵ نرخی نەقدی بەبێ لەبەرچاوگرتنی ڕۆڵ."
+   ],
+   "terms": [
+    [
+     "Roll Yield",
+     "بەشێک لە قازانجی پۆزیسیۆنی داهاتوو کە لە جیاوازی نرخی وادەی نزیک و وادەی داهاتوو لە کاتی درێژکردنەوەی پۆزیسیۆن دروست دەبێت."
+    ],
+    [
+     "Backwardation / Contango",
+     "دۆخێک کە گرێبەستە دوورترەکە هەرزانتر (پاشەکەوتی نرخ) یان گرانتر (کانتانگۆ) لە گرێبەستە نزیکەکە بێت."
+    ],
+    [
+     "Convenience Yield",
+     "سوودی ڕاگرتنی کاڵای فیزیکی کە لە تیۆری کۆگاکردندا بەشێک لە بیس ڕوون دەکاتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2119,5 +2287,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:27+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:33+00:00"
+  }
  }
 }

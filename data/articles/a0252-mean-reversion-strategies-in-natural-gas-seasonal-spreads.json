@@ -383,6 +383,182 @@
      "وضعیتی که قیمت قرارداد دورتر از قرارداد نزدیک‌تر بالاتر است."
     ]
    ]
+  },
+  "en": {
+   "title": "Mean reversion strategies in natural gas seasonal spreads",
+   "dek": "Learn why and to what extent seasonal natural gas calendar spreads revert to the mean, how to adjust the \"mean\" using inventory levels, and step-by-step how to calculate the deviation score and dollar risk per contract using the Henry Hub futures curve as of December 2026.",
+   "sections": [
+    {
+     "h": "Context: Inventories above the five-year range and a steep winter curve",
+     "t": [
+      "The inventory report for the week ending December 11, 2026, showed a withdrawal of 55 billion cubic feet (Bcf), higher than the market's expected withdrawal of 43 Bcf. However, total gas in storage reached 3,756 Bcf, which is 219 Bcf above the five-year average of 3,537 and above the five-year historical range.",
+      "The January 2027 contract fell 7.44% on December 17, from $3.897 to $3.607 per million British thermal units (MMBtu). The American Gas Association reported that on December 10, the futures strip was $0.90 lower than the front-month, the largest discount since January 28, 2026. The continuous gas contract closed at $3.579 on December 22, with a weekly change of -7.09%.",
+      "In the same month, the WTI oil price change was -15.47%, but the gas structure is driven primarily by weather and inventories. The futures curve on December 20 was as follows: February 3.114, March 2.319, April 2.296, and January 2028 at $4.504. This curve is the main subject of this article."
+     ]
+    },
+    {
+     "h": "Concept: Calendar spread, theory of storage, and conditional mean",
+     "t": [
+      "A calendar spread is the price difference between two futures contracts with different delivery months; for example, January minus February or March minus April. In natural gas, this difference has a seasonal nature because heating demand in cold winters drives prices up, and storage acts as a bridge between the injection season and the withdrawal season.",
+      "The Theory of Storage explains the difference between futures and spot prices using interest rates, storage costs, and convenience yield. Its practical implication is that the \"mean\" of a seasonal spread is not a fixed number: when inventories are abundant, the convenience yield is low and winter-to-spring spreads are narrower; when inventories are low, the same spread widens. Therefore, mean reversion must be measured relative to a mean conditional on inventories.",
+      "The March-April spread is called the \"Widow Maker\" in market literature because it compares the last month of the withdrawal season with the first month of the injection season, and a late cold snap can multiply it several times over in a few days."
+     ]
+    },
+    {
+     "h": "Research evidence: Seasonality of convenience yield, inventories, and spread stationarity",
+     "t": [
+      "Fama and French, in a study of 21 commodities, found evidence that the basis reacts to both interest rates and the seasonality of convenience yield; meaning the seasonal pattern is a structural part of the curve, not an inefficiency.",
+      "Gorton, Hayashi, and Rouwenhorst, using data from 31 commodities from 1971 to 2010, showed that convenience yield is a decreasing and non-linear function of inventories, and the futures basis and spot price volatility reflect the state of inventories. This is the same logic as adjusting the mean with inventories.",
+      "Mu showed that weather surprises have a significant effect on both the conditional mean and conditional volatility of gas prices, and volatility is noticeably higher on the day of the inventory report release. Therefore, the speed of spread reversion does not remain constant on report days and during temperature waves.",
+      "Girma and Paulson showed that spreads between crude oil and products are stationary and that risky arbitrage opportunities in them have historically been profitable, although they emphasize that one cannot be certain these opportunities still exist. Giat et al. also attributed the profitability of the simple spread rule to temporary mispricing of close substitutes; two consecutive gas contracts are a clear example of close substitutes."
+     ]
+    },
+    {
+     "h": "Analytical framework: Mean reversion adjusted for inventories",
+     "t": [
+      "Step one, constructing the spread series: For each pair of months (January-February, March-April, this winter-next winter), the daily spread is constructed for past years on the same calendar date to eliminate the seasonal effect.",
+      "Step two, conditioning the mean: Historical years are grouped based on the deviation of inventories from the five-year average, and only years with a similar inventory status are used as the basis for the mean and standard deviation.",
+      "Step three, reversion model: The deviation of the spread from the conditional mean is modeled with an Ornstein-Uhlenbeck process or AR(1); the drift is negative when the spread is above the mean. The speed of reversion is estimated separately for inventory report days.",
+      "Step four, sizing based on dollar value: Each Henry Hub contract is 10,000 MMBtu, so each cent of spread change has a specific dollar value, and the stop-loss must be defined in dollars, not cents.",
+      "“A strategy that only works in one kind of market is not a strategy; it is a season, and seasons end.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Example using today's data: Henry Hub curve spreads on December 20",
+     "t": [
+      "Calculating spreads: January-February $0.457, February-March $0.795, March-April only $0.023, and January 2028 minus January 2027 is $0.933. The narrow March-April spread alongside the winter-to-winter contango is the exact picture that the theory of storage predicts under conditions of abundant inventories.",
+      "Calculating inventory status: The 219 Bcf surplus over the 3,537 average is equivalent to 6.19%, which is consistent with the American Gas Association's 6.2% figure. The 55 Bcf withdrawal against the 43 Bcf expectation was a 12 Bcf bullish surprise, yet the front-month contract still fell 7.44%; meaning temperature forecasts outweighed past data.",
+      "Deviation score: If the hypothetical conditional mean of the March-April spread in years with similar inventories is $0.15 and its hypothetical standard deviation is $0.10, the deviation score is -1.27; meaning a deviation exists but has not reached the hypothetical threshold of 2.",
+      "Dollar value and size: The value of the January-February spread per contract is $4,570, and each 0.001 cent tick is equivalent to $10. For a hypothetical $100,000 account with a hypothetical 1% risk ($1,000) and a hypothetical stop-loss of $0.05 on the spread ($500 per pair of contracts), a maximum of 2 pairs of contracts is permitted."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Historical stationarity is no guarantee for the future; even studies that have found spread arbitrage profits are skeptical about their persistence. A late cold snap can push the March-April spread from a few cents to several tens of cents in a few days, and its tail risk is asymmetric.",
+      "Volatility jumps on inventory report days and after temperature surprises; stop-losses set based on normal day volatility are insufficient on these days. Contract expiration and rolling positions also have costs and execution risks. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Compare the spread with the same calendar date in past years.",
+    "Take the mean and standard deviation only from years with similar inventory status.",
+    "Check the weekly inventory report calendar and temperature forecasts before entering.",
+    "Define the stop-loss in dollars per pair of contracts.",
+    "Consider the expiration date of both legs and the cost of rolling."
+   ],
+   "mistakes": [
+    "Using the raw multi-year mean without adjusting for inventory levels.",
+    "Assuming the risk of the March-April spread is symmetric.",
+    "Generalizing normal day volatility to inventory report days.",
+    "Interpreting a withdrawal surprise as a definitive signal without regard to temperature forecasts."
+   ],
+   "terms": [
+    [
+     "Calendar Spread",
+     "The price difference between two futures contracts of a commodity with different delivery months."
+    ],
+    [
+     "Convenience Yield",
+     "The implicit benefit of holding the physical commodity, which decreases non-linearly as inventories increase."
+    ],
+    [
+     "Theory of Storage",
+     "A theory that explains the basis using interest rates, storage costs, and convenience yield."
+    ],
+    [
+     "Contango",
+     "A situation where the price of the further contract is higher than the nearer contract."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی گەڕانەوە بۆ تێکڕا لە جیاوازییەکانی (Spread) وەرزیی گازی سروشتیدا",
+   "dek": "فێربن بۆچی و تا چەند جیاوازییە وەرزییەکانی گازی سروشتی دەگەڕێنەوە بۆ تێکڕا، چۆن «تێکڕا» بە ئاستی یەدەگەکان ڕێکبخەن و بە بەکارهێنانی چەماوەی گرێبەستەکانی داهاتووی هێنری هاب بۆ کانوونی یەکەمی 2026، نمرەی لادان و مەترسیی دۆلاری هەر گرێبەستێک بە هەنگاو بە هەنگاو حیساب بکەن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: یەدەگەکان لە سەرووی مەودای پێنج ساڵە و چەماوەی لێژی زستانە",
+     "t": [
+      "ڕاپۆرتی یەدەگەکان بۆ هەفتەی کۆتاییهاتوو بە 11ی کانوونی یەکەمی 2026، کشانەوەی 55 ملیار پێ سێجا (Bcf)ی نیشان دا، کە لە کشانەوەی 43 ملیاریی چاوەڕوانکراوی بازاڕ زیاتر بوو. لەگەڵ ئەوەشدا، کۆی گازی ناو یەدەگەکان گەیشتە 3,756 ملیار پێ سێجا، کە 219 ملیار لە تێکڕای پێنج ساڵەی 3,537 زیاتر و لە سەرووی مەودای مێژوویی پێنج ساڵەوە بوو.",
+      "گرێبەستی کانوونی دووەمی 2027 لە 17ی کانوونی یەکەمدا بە دابەزینی 7.44 لەسەد، لە 3.897 بۆ 3.607 دۆلار بۆ هەر ملیۆن بی‌تی‌یو (MMBtu) گەیشت. کۆمەڵەی گازی ئەمریکا ڕایگەیاند کە لە 10ی کانوونی یەکەمدا، زنجیرەی گرێبەستەکانی داهاتوو (Strip) 0.90 دۆلار نزمتر لە مانگی نزیک بوو، کە گەورەترین داشکاندن بوو لە 28ی کانوونی دووەمی 2026ەوە. گرێبەستی بەردەوامی گاز لە 22ی کانوونی یەکەمدا لە 3.579 دۆلار داخرا بە گۆڕانکاریی هەفتانەی -7.09 لەسەد.",
+      "لە هەمان مانگدا گۆڕانکاریی نرخی نەوتی WTI -15.47 لەسەد بوو، بەڵام پێکهاتەی گاز زیاتر لە هەر شتێک بەندە بە کەشوهەوا و یەدەگەکانەوە. چەماوەی گرێبەستەکان لە 20ی کانوونی یەکەمدا بەم شێوەیە بوو: شوبات 3.114، ئازار 2.319، نیسان 2.296 و کانوونی دووەمی 2028 بەرامبەر 4.504 دۆلار. ئەم چەماوەیە تەوەری سەرەکیی ئەم وتارەیە."
+     ]
+    },
+    {
+     "h": "چەمک: جیاوازیی وەرزی (Calendar Spread)، تیۆریی کۆگاکردن و تێکڕای مەرجدار",
+     "t": [
+      "جیاوازیی وەرزی (Calendar Spread) بریتییە لە جیاوازیی نرخی دوو گرێبەستی داهاتوو بە مانگی ڕادەستکردنی جیاواز؛ بۆ نموونە کانوونی دووەم کەمکردنەوەی شوبات یان ئازار کەمکردنەوەی نیسان. لە گازی سروشتیدا ئەم جیاوازییە سروشتێکی وەرزیی هەیە، چونکە داواکاریی گەرمکەرەوە لە زستانە ساردەکاندا نرخ بەرز دەکاتەوە و کۆگاکردن پردێکە لە نێوان وەرزی پڕکردنەوە و وەرزی کشانەوەدا.",
+      "تیۆریی کۆگاکردن (Theory of Storage) جیاوازیی نرخی داهاتوو و نەختینە بە ڕێژەی سوو، تێچووی کۆگاکردن و قازانجی بەکارهێنان (Convenience Yield) ڕوون دەکاتەوە. دەرەنجامی کردەیییەکەی ئەوەیە کە «تێکڕا»ی جیاوازییەکی وەرزی ژمارەیەکی جێگیر نییە: کاتێک یەدەگەکان زۆرن، قازانجی بەکارهێنان کەمە و جیاوازییەکانی زستان بۆ بەهار تەسکترن؛ کاتێک یەدەگەکان کەمن، هەمان جیاوازی فراوانتر دەبێت. کەواتە گەڕانەوە بۆ تێکڕا دەبێت بەراورد بکرێت بە تێکڕای مەرجدار بە یەدەگەکان.",
+      "جیاوازیی ئازار-نیسان لە ئەدەبیاتی بازاڕدا بە «بێوەژن دروستکەر» (Widow Maker) ناودەبرێت، چونکە کۆتا مانگی وەرزی کشانەوە بە یەکەم مانگی وەرزی پڕکردنەوە بەراورد دەکات و شەپۆلێکی سەرمای درەنگوەخت دەتوانێت لە چەند ڕۆژێکدا چەند هێندەی بکات."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: وەرزیبوونی قازانجی بەکارهێنان، یەدەگەکان و جێگیریی جیاوازییەکان",
+     "t": [
+      "فاما و فرنچ لە لێکۆڵینەوەی 21 کاڵادا بەڵگەیان دۆزییەوە کە بنەما (Basis) هەم بە ڕێژەی سوو و هەم بە وەرزیبوونی قازانجی بەکارهێنان کاردانەوەی هەیە؛ واتە نەخشی وەرزی بەشێکی پێکهاتەییی چەماوەکەیە نەک نائەنجامی.",
+      "گۆرتۆن، هایاشی و ڕۆڤێنھۆرست بە داتای 31 کاڵا لە 1971 تا 2010 نیشانیان دا کە قازانجی بەکارهێنان کارپێکەرێکی دابەزیو و ناهێڵیی یەدەگەکانە و بنەمای داهاتوو و گۆڕانکاریی نرخی نەختینە، دۆخی یەدەگەکان نیشان دەدەن. ئەمە هەمان لۆژیکی ڕێکخستنی تێکڕایە بە یەدەگەکان.",
+      "مۆ نیشانی دا کە سەرسوڕمانی کەشوهەوایی کاریگەریی بەرچاوی هەیە لەسەر تێکڕای مەرجدار و گۆڕانکاریی مەرجداری نرخی گاز و گۆڕانکاری لە ڕۆژی بڵاوکردنەوەی ڕاپۆرتی یەدەگەکاندا بە شێوەیەکی بەرچاو بەرزترە. کەواتە خێرایی گەڕانەوەی جیاوازییەکە لە ڕۆژانی ڕاپۆرت و شەپۆلە گەرمییەکاندا جێگیر نامێنێت.",
+      "گیرما و پاڵسۆن نیشانیان دا کە جیاوازییەکانی نێوان نەوتی خاو و بەرهەمەکان جێگیرن و دەرفەتەکانی ئاربیترژی مەترسیدار تێیاندا لە ڕووی مێژووییەوە قازانج بەخش بوون، هەرچەندە خۆیان جەخت دەکەنەوە کە ناتوانرێت دڵنیا بین ئەم دەرفەتانە هێشتا بوونیان هەیە. گیتف و هاوکارانیش قازانجی یاسای جیاوازیی سادەیان گەڕاندەوە بۆ نرخاندنی هەڵەی کاتیی جێگرەوە نزیکەکان؛ دوو گرێبەستی بەدوای یەکی گاز نموونەی ڕوونی جێگرەوەی نزیکن."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: گەڕانەوە بۆ تێکڕای ڕێکخراو بە یەدەگەکان",
+     "t": [
+      "هەنگاوی یەکەم، دروستکردنی زنجیرەی جیاوازی: بۆ هەر جووت مانگێک (کانوونی دووەم-شوبات، ئازار-نیسان، زستانی ئەمساڵ-زستانی داهاتوو) جیاوازیی ڕۆژانە لە ساڵانی ڕابردوودا لە هەمان ڕێکەوتی ڕۆژمێریدا دروست دەکرێت تا کاریگەریی وەرزەکە بسڕدرێتەوە.",
+      "هەنگاوی دووەم، مەرجدارکردنی تێکڕا: ساڵە مێژووییەکان بەپێی لادانی یەدەگەکان لە تێکڕای پێنج ساڵە پۆلێن دەکرێن و تەنها ساڵانی خاوەن دۆخی یەدەگی هاوشێوە دەبنە بنەمای تێکڕا و لادانی پێوانەیی.",
+      "هەنگاوی سێیەم، مۆدێلی گەڕانەوە: لادانی جیاوازی لە تێکڕای مەرجدار بە پرۆسەی ئۆرنشتاین-ئۆڵنبێک یان AR(1) مۆدێل دەکرێت؛ ڕەوتەکە کاتێک جیاوازییەکە لە تێکڕا بەرزترە نەرێنییە. خێرایی گەڕانەوە لە ڕۆژانی ڕاپۆرتی یەدەگەکاندا بە جیا مەزەندە دەکرێت.",
+      "هەنگاوی چوارەم، قەبارەدانان بەپێی بەهای دۆلاری: هەر گرێبەستێکی هێنری هاب 10,000 ملیۆن بی‌تی‌یوە، کەواتە هەر سەنتێک گۆڕانکاریی جیاوازی، بەهای دۆلاریی دیاریکراوی هەیە و سنووری زیان دەبێت بە دۆلار دیاری بکرێت نەک بە سەنت.",
+      "«ستراتیژییەک کە تەنها لە یەک جۆر بازاڕدا کار بکات، ستراتیژی نییە؛ وەرزێکە کە کۆتایی دێت.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: جیاوازییەکانی چەماوەی هێنری هاب لە 20ی کانوونی یەکەمدا",
+     "t": [
+      "حیسابکردنی جیاوازییەکان: کانوونی دووەم-شوبات 0.457 دۆلار، شوبات-ئازار 0.795 دۆلار، ئازار-نیسان تەنها 0.023 دۆلار و کانوونی دووەمی 2028 کەمکردنەوەی کانوونی دووەمی 2027 بەرامبەر 0.933 دۆلارە. جیاوازیی تەسکەی ئازار-نیسان لەپاڵ کۆنتانگۆی (Contango) زستان بۆ زستان، هەمان ئەو وێنەیەیە کە تیۆریی کۆگاکردن لە دۆخی یەدەگی زۆردا پێشبینیی دەکات.",
+      "حیسابکردنی دۆخی یەدەگەکان: زیادەی 219 ملیار پێ سێجایی لەسەر تێکڕای 3,537 بەرامبەرە بە 6.19 لەسەد کە لەگەڵ ژمارەی 6.2 لەسەدی کۆمەڵەی گازی ئەمریکا گونجاوە. کشانەوەی 55 ملیاری بەرامبەر چاوەڕوانیی 43 ملیار، 12 ملیار سەرسوڕمانی بەرزبوونەوە بوو، بەڵام گرێبەستی مانگی نزیک هێشتا 7.44 لەسەد دابەزی؛ واتە پێشبینیی پلەی گەرمی زاڵ بوو بەسەر داتاکانی ڕابردوودا.",
+      "نمرەی لادان: ئەگەر تێکڕای مەرجداری گریمانەیی جیاوازیی ئازار-نیسان لە ساڵانی خاوەن یەدەگی هاوشێوەدا 0.15 دۆلار و لادانی پێوانەییی گریمانەیییەکەی 0.10 دۆلار بێت، نمرەی لادان -1.27ە؛ واتە لادان هەیە بەڵام نەگەیشتووەتە ئاستی گریمانەییی 2.",
+      "بەهای دۆلاری و قەبارە: بەهای جیاوازیی کانوونی دووەم-شوبات لە هەر گرێبەستێکدا 4,570 دۆلارە و هەر تیکێکی 0.001 دۆلاری بەرامبەر 10 دۆلارە. بۆ هەژماری گریمانەییی 100,000 دۆلاری بە مەترسیی گریمانەییی 1 لەسەد (1,000 دۆلار) و سنووری زیانی گریمانەییی 0.05 دۆلار لەسەر جیاوازییەکە (500 دۆلار لە هەر جووت گرێبەستێکدا)، بەرزترین ڕێژە 2 جووت گرێبەستە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "جێگیریی مێژوویی گەرەنتییەک نییە بۆ داهاتوو؛ تەنانەت ئەو توێژینەوانەی قازانجی ئاربیترژی جیاوازییان دۆزیوەتەوە، سەبارەت بە بەردەوامییەکەی گومانیان هەیە. شەپۆلی سەرمای درەنگوەخت دەتوانێت جیاوازیی ئازار-نیسان لە چەند ڕۆژێکدا لە چەند سەنتێکەوە بگەیەنێتە چەند دەیەک سەنت و مەترسیی کلکەکەی (Tail risk) نایەکسانە.",
+      "گۆڕانکاری لە ڕۆژی ڕاپۆرتی یەدەگەکان و دوای سەرسوڕمانە پلەی گەرمییەکاندا باز دەدات؛ ئەو سنووری زیانانەی لەسەر بنەمای گۆڕانکاریی ڕۆژانی ئاسایی ڕێکخراون، لەم ڕۆژانەدا بەس نین. بەسەرچوونی گرێبەستەکان و گواستنەوەی پێگەش تێچوو و مەترسیی جێبەجێکردنی هەیە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "جیاوازییەکە بە هەمان ڕێکەوتی ڕۆژمێری لە ساڵانی ڕابردوودا بەراورد بکەن.",
+    "تێکڕا و لادانی پێوانەیی تەنها لە ساڵانی خاوەن دۆخی یەدەگی هاوشێوە وەربگرن.",
+    "ڕۆژمێری ڕاپۆرتی هەفتانەی یەدەگەکان و پێشبینیی پلەی گەرمی پێش چوونە ناوەوە بپشکنن.",
+    "سنووری زیان بە دۆلار لە هەر جووت گرێبەستێکدا دیاری بکەن.",
+    "ڕێکەوتی بەسەرچوونی هەردوو بنەما و تێچووی گواستنەوە لەبەرچاو بگرن."
+   ],
+   "mistakes": [
+    "بەکارهێنانی تێکڕای خاوی چەند ساڵە بەبێ ڕێکخستن بە ئاستی یەدەگەکان.",
+    "گریمانەی یەکسانبوونی مەترسیی جیاوازیی ئازار-نیسان.",
+    "گشتاندنی گۆڕانکاریی ڕۆژانی ئاسایی بۆ ڕۆژانی ڕاپۆرتی یەدەگەکان.",
+    "لێکدانەوەی سەرسوڕمانێکی کشانەوە وەک ئاماژەیەکی یەکلاکەرەوە بەبێ سەرنجدان بە پێشبینیی پلەی گەرمی."
+   ],
+   "terms": [
+    [
+     "Calendar Spread",
+     "جیاوازیی نرخی دوو گرێبەستی داهاتووی کاڵایەک بە مانگی ڕادەستکردنی جیاواز."
+    ],
+    [
+     "Convenience Yield",
+     "قازانجی شاراوەی هەڵگرتنی کاڵای فیزیکی کە بە زیادبوونی یەدەگەکان بە شێوەیەکی ناهێڵیی کەمدەبێتەوە."
+    ],
+    [
+     "Theory of Storage",
+     "تیۆرییەک کە بنەما بە ڕێژەی سوو، تێچووی کۆگاکردن و قازانجی بەکارهێنان ڕوون دەکاتەوە."
+    ],
+    [
+     "Contango",
+     "دۆخێک کە نرخی گرێبەستی دوورتر لە گرێبەستی نزیکتر بەرزترە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1608,5 +1784,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:08:33+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:08:40+00:00"
+  }
  }
 }

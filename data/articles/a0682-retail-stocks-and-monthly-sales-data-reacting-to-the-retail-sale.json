@@ -370,6 +370,168 @@
      "تغییر عدد ماه قبل در گزارش جدید که بخشی از اطلاعات خالص گزارش است."
     ]
    ]
+  },
+  "en": {
+   "title": "Retail stocks and monthly sales data: Reaction to the Retail Sales report",
+   "dek": "Learn how to transform surprises, revisions, and inflation adjustments in the US Retail Sales report into a net information metric and assess the reaction of retail stocks to the November 2026 report.",
+   "sections": [
+    {
+     "h": "Context: Headline sales flat, Control Group stronger than expected",
+     "t": [
+      "The US preliminary Retail Sales report for November, released on December 16, showed headline sales at $748.7 billion, unchanged; the precise figure was +0.006%, while the market expectation was 0.0%. October growth was revised from 0.2% to 0.3%, and sales were 6.2% higher compared to November 2025.",
+      "However, below the headline number, the picture was different: sales excluding autos were 0.0% versus an expectation of −0.1%, and the Control Group, which is used directly in the GDP consumption calculation, grew by 0.7% versus an expectation of 0.4%; although its previous month's figure was revised down from 0.6% to 0.4%. Before the report, the market had priced in exactly 50 basis points of Federal Reserve rate hikes by June, and no movement was seen in federal funds futures thereafter.",
+      "Consumer confidence metrics are also not aligned: the Michigan index rose from 51.5 to 56.4 in December, but the Conference Board confidence index fell 10.2 points to 92.2. In the stock market, Amazon closed at $269.62 on December 21, gaining 6.45% in one week, while the Russell 2000 rose 2.87% in the same period."
+     ]
+    },
+    {
+     "h": "Concept: Surprise, report composition, and transmission channels to retail stocks",
+     "t": [
+      "The market does not react to the number itself, but to the surprise: the difference between the reported figure and the consensus expectation, which is divided by the historical standard deviation of surprises for comparability. In the November report, the headline surprise was zero, but the Control Group surprise was positive.",
+      "Retail stocks are affected through two channels: the earnings channel, as stronger sales increase companies' expected revenue and profit margins; and the rate channel, as stronger consumption increases the probability of tighter monetary policy and raises the discount rate. The net effect of these two changes depending on the state of the economy.",
+      "Another important point is the difference between nominal and real sales. The Consumer Price Index fell 0.1% in November, and annual inflation was 3.7%; therefore, unchanged nominal sales actually mean a slight growth in real purchase volume."
+     ]
+    },
+    {
+     "h": "Research evidence: Macro news and asymmetric market reaction",
+     "t": [
+      "Flannery and Protopapadakis (2002) in the Review of Financial Studies tested the effect of 17 macro announcements on stock returns and volatility and found six priced factors: three nominal factors (CPI, PPI, and a monetary index) and three real factors (trade balance, employment report, and housing starts). It is noteworthy that retail sales are not on this list; meaning its effect on the overall market may be transmitted more through sectors and rate expectations.",
+      "Andersen, Bollerslev, Diebold, and Vega (2003) showed that macro announcement surprises create jumps in mean prices and that the market reaction is asymmetric: bad news has a greater effect than good news. Boyd, Hu, and Jagannathan (2005) also showed that the meaning of macro news for stocks depends on the state of the economy: in expansions, interest rate information dominates, and in recessions, information about future corporate earnings.",
+      "Lemmon and Portniaguina (2006) found that investor sentiment, measured by consumer confidence, predicts the returns of small-cap stocks and stocks with low institutional ownership. This finding is more important for smaller retailers that have weight in indices such as the Russell 2000."
+     ]
+    },
+    {
+     "h": "Analytical framework: Standardized surprise, revision, and inflation adjustment",
+     "t": [
+      "Step 1, calculate the surprise for each line of the report separately: headline, ex-auto, ex-auto and gas, and the Control Group. Step 2, subtract the previous month's revision from the current month's surprise to obtain net information. Step 3, convert nominal sales to real sales using the CPI. Step 4, determine whether the earnings channel or the rate channel is dominant based on the state of the economy.",
+      "Step 5, measure the reaction against a comparison group: the abnormal return of retail stocks minus the index return on the report day. This comparison partially neutralizes the effect of other events on the same day. The next report, along with the November revision, will be released on January 15, 2027."
+     ]
+    },
+    {
+     "h": "Example using today's data: Net information of the November report",
+     "t": [
+      "Step 1, surprises: Control Group 0.7 minus 0.4, which is 0.3 percentage points positive; sales ex-auto 0.0 minus −0.1, which is 0.1 percentage points positive; headline number zero.",
+      "Step 2, net information of the Control Group: previous month's revision from 0.6% to 0.4%, which is −0.2 units. The two-month net information is 0.3 minus 0.2, which is 0.1 percentage points; a large part of the positive surprise has been neutralized by the negative revision.",
+      "Step 3, standardized surprise with a hypothetical standard deviation of 0.4 percentage points for the Control Group surprise: raw 0.75 and net 0.25 standard deviations. With a hypothetical sensitivity of 1.2% abnormal return per standard deviation, the expected reaction of retail stocks is 0.9% and 0.3%, respectively.",
+      "Step 4, real sales: annual nominal growth of 6.2% minus 3.7% inflation is about 2.5% real growth. On a monthly basis, unchanged sales combined with a 0.1% drop in CPI means about 0.1% real volume growth.",
+      "Step 5, weekly return gap: Amazon 6.45%, S&P 500 5.22%, and Russell 2000 2.87%; the 3.58 percentage point difference shows that in one week, the market preferred large and online retail over small companies, although this movement cannot be attributed solely to the sales report."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "The preliminary report is revised later, and as we saw in the October Control Group, the revision can neutralize a large part of the surprise. Making decisions based on the headline number without reading the revisions and the lines below is a common mistake.",
+      "Retail sales are nominal and can distort the picture of real volume during periods of inflation or changes in gasoline prices. The sensitivities and standard deviations in this article are hypothetical and should be estimated using the historical data of each stock. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the surprise for each line of the report separately.",
+    "Subtract the previous month's revision from the current month's surprise.",
+    "Convert nominal sales to real sales using the CPI.",
+    "Assess the state of the economy to determine the dominance of the earnings or rate channel.",
+    "Measure the reaction as an abnormal return relative to the index."
+   ],
+   "mistakes": [
+    "Relying on the headline number and ignoring the Control Group.",
+    "Forgetting the previous month's revision.",
+    "Interpreting nominal sales as real volume growth.",
+    "Attributing the entire weekly stock movement to a single report."
+   ],
+   "terms": [
+    [
+     "Control Group",
+     "The subset of retail sales excluding autos, gasoline, building materials, and food services, which is used in consumption estimation."
+    ],
+    [
+     "Economic Surprise",
+     "The difference between the reported figure and the consensus expectation, usually standardized by historical standard deviation."
+    ],
+    [
+     "Revision",
+     "The change in the previous month's figure in the new report, which is part of the report's net information."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پشکی فرۆشتنی تاکەکەسی و داتاکانی فرۆشتنی مانگانە: کاردانەوە بەرامبەر ڕاپۆرتی Retail Sales",
+   "dek": "فێربن چۆن سەرسوڕمان، پێداچوونەوە و ڕێکخستنی هەڵاوسانی ڕاپۆرتی فرۆشتنی تاکەکەسیی ئەمریکا بکەن بە پێوەرێکی پوختی زانیاری و کاردانەوەی پشکەکانی فرۆشتنی تاکەکەسی لەسەر ڕاپۆرتی تشرینی دووەمی 2026 هەڵبسەنگێنن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: فرۆشتنی گشتیی جێگیر، گرووپی کۆنتڕۆڵ بەهێزتر لە چاوەڕوانی",
+     "t": [
+      "ڕاپۆرتی سەرەتایی فرۆشتنی تاکەکەسیی ئەمریکا بۆ تشرینی دووەم کە لە 16ی کانوونی یەکەم بڵاوکرایەوە، فرۆشتنی گشتیی بە 748.7 ملیار دۆلار و بێ گۆڕانکاری نیشان دا؛ ژمارەی وردتر 0.006+ لەسەد بوو و چاوەڕوانیی بازاڕیش 0.0 لەسەد بوو. گەشەی تشرینی یەکەم لە 0.2 بۆ 0.3 لەسەد پێداچوونەوەی بۆ کرا و فرۆشتن بەراورد بە تشرینی دووەمی 2025، 6.2 لەسەد بەرزتر بوو.",
+      "بەڵام لە ژێر ئاستی ژمارەی سەرەکیدا دیمەنەکە جیاواز بوو: فرۆشتن بەبێ ئۆتۆمبێل 0.0 لەسەد بەرامبەر چاوەڕوانیی 0.1- لەسەد، و گرووپی کۆنتڕۆڵ (Control Group) کە ڕاستەوخۆ لە هەژمارکردنی بەکاربردنی بەرهەمی ناوخۆیی گشتیدا بەکاردێت، 0.7 لەسەد بەرامبەر چاوەڕوانیی 0.4 لەسەد گەشەی کرد؛ هەرچەندە ژمارەی مانگی پێشووی لە 0.6 بۆ 0.4 لەسەد کەم بووەوە. بازاڕ پێش ڕاپۆرتەکە بە وردی 50 خاڵی بنەڕەتی بەرزبوونەوەی نرخی فیدراڵ ڕیزێڤی تا حوزەیران نرخاندبوو و دوای ئەوە هیچ جووڵەیەک لە گرێبەستەکانی داهاتووی فەندی فیدراڵیدا نەبینرا.",
+      "پێوەرەکانی متمانەی بەکاربەرانیش هاوتەریب نین: پێنوێنی میشیگان لە کانوونی یەکەم لە 51.5 گەیشتە 56.4، بەڵام پێنوێنی متمانەی کۆنفرانس بۆرد 10.2 خاڵ دابەزی و گەیشتە 92.2. لە بازاڕی پشکدا، ئەمازۆن لە 21ی کانوونی یەکەم لەسەر 269.62 دۆلار داخرا و لە یەک هەفتەدا 6.45 لەسەد گەشەی کرد، لە کاتێکدا ڕاسڵ 2000 لە هەمان ماوەدا 2.87 لەسەد بەرز بووەوە."
+     ]
+    },
+    {
+     "h": "چەمک: سەرسوڕمان، تێکەڵەی ڕاپۆرت و کەناڵەکانی کاریگەری لەسەر پشکەکانی فرۆشتنی تاکەکەسی",
+     "t": [
+      "بازاڕ کاردانەوەی بۆ خودی ژمارەکە نییە، بەڵکو کاردانەوەی بۆ سەرسوڕمان (Surprise) هەیە: جیاوازیی ژمارەی ڕاگەیەندراو لەگەڵ چاوەڕوانیی کۆدەنگی، کە بۆ بەراوردکاری دابەش دەکرێت بەسەر لادانی پێوانەیی مێژوویی سەرسوڕمانەکان. لە ڕاپۆرتی تشرینی دووەمدا، سەرسوڕمانی ژمارەی سەرەکی سفر بوو بەڵام سەرسوڕمانی گرووپی کۆنتڕۆڵ ئەرێنی بوو.",
+      "پشکەکانی فرۆشتنی تاکەکەسی لە دوو کەناڵەوە کاریگەرییان لەسەر دەبێت: کەناڵی قازانج، چونکە فرۆشتنی بەهێزتر داهات و حاشییەی قازانجی چاوەڕوانکراوی کۆمپانیاکان بەرز دەکاتەوە؛ و کەناڵی نرخ، چونکە بەکاربردنی بەهێزتر ئەگەری سیاسەتی دراویی توندتر زیاتر دەکات و نرخی داشکاندن بەرز دەکاتەوە. ئەنجامی ئەم دووانە بەپێی دۆخی ئابووری دەگۆڕێت.",
+      "خاڵێکی گرنگی دیکە، جیاوازیی فرۆشتنی ناوی و ڕاستەقینەیە. پێنوێنی نرخی بەکاربەر لە تشرینی دووەم 0.1 لەسەد دابەزی و هەڵاوسانی ساڵانە 3.7 لەسەد بوو؛ بۆیە فرۆشتنی ناوی بەبێ گۆڕانکاری لە کردەدا بە واتای گەشەی کەم لە قەبارەی ڕاستەقینەی کڕین دێت."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: هەواڵی ماکرۆ و کاردانەوەی نایەکسانی بازاڕ",
+     "t": [
+      "فلانەری و پرۆتۆپاپاداکیس (2002) لە Review of Financial Studies کاریگەریی ڕاگەیاندنی 17 زنجیرەی ماکرۆیان لەسەر قازانج و ناجێگیریی پشکەکان تاقی کردەوە و شەش هۆکاری نرخێنراویان دۆزییەوە: سێ هۆکاری ناوی (CPI، PPI و پێنوێنێکی دراویی) و سێ هۆکاری ڕاستەقینە (هاوسەنگیی بازرگانی، ڕاپۆرتی کار و دروستکردنی خانووبەرە). خاڵی جێگەی سەرنج ئەوەیە کە فرۆشتنی تاکەکەسی لەم لیستەدا نییە؛ واتە کاریگەرییەکەی لەسەر کۆی بازاڕ ڕەنگە زیاتر لە ڕێگەی کەرتەکان و چاوەڕوانییەکانی نرخەوە بگوازرێتەوە.",
+      "ئەندەرسن، بۆلەرسیلف، دیبۆڵد و ڤێگا (2003) نیشانیان دا سەرسوڕمانەکانی ڕاگەیاندنە ماکرۆییەکان بازدان لە تێکڕای نرخدا دروست دەکەن و کاردانەوەی بازاڕ نایەکسانە: هەواڵی خراپ کاریگەریی زیاتری لە هەواڵی باش هەیە. بۆید، هۆ و جاگاناتان (2005)یش نیشانیان دا واتای هەواڵێکی ماکرۆ بۆ پشکەکان بە دۆخی ئابوورییەوە بەندە: لە گەشەسەندن، زانیاریی نرخی سوو زاڵە و لە پاشەکشەدا، زانیاریی قازانجی داهاتووی کۆمپانیاکان.",
+      "لەمۆن و پۆرتنیاگینا (2006) بۆیان دەرکەوت هەستی وەبەرهێنەر کە بە متمانەی بەکاربەر دەپێورێت، قازانجی پشکە بچووکەکان و پشکەکان بە خاوەندارێتیی دامەزراوەیی کەم پێشبینی دەکات. ئەم دۆزینەوەیە بۆ فرۆشیارە بچووکترەکان کە لە پێنوێنەکانی وەک ڕاسڵ 2000 کێشیان هەیە، گرنگیی زیاتری هەیە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سەرسوڕمانی ستانداردکراو، پێداچوونەوە و ڕێکخستنی هەڵاوسان",
+     "t": [
+      "هەنگاوی یەکەم، سەرسوڕمان بۆ هەر دێڕێکی ڕاپۆرت بە جیا هەژمار بکەن: ژمارەی سەرەکی، بەبێ ئۆتۆمبێل، بەبێ ئۆتۆمبێل و بەنزین و گرووپی کۆنتڕۆڵ. هەنگاوی دووەم، پێداچوونەوەی مانگی پێشوو لە سەرسوڕمانی مانگی ئێستا کەم بکەنەوە تا زانیاریی پوخت بەدەست بێت. هەنگاوی سێیەم، فرۆشتنی ناوی بە CPI بۆ فرۆشتنی ڕاستەقینە بگۆڕن. هەنگاوی چوارەم، بە لەبەرچاوگرتنی دۆخی ئابووری دیاری بکەن کەناڵی قازانج زاڵە یان کەناڵی نرخ.",
+      "هەنگاوی پێنجەم، کاردانەوەکە بە گرووپی بەراورد هەڵبسەنگێنن: قازانجی نائاسایی پشکەکانی فرۆشتنی تاکەکەسی کەمکردنەوەی قازانجی پێنوێن لە ڕۆژی ڕاپۆرتەکەدا. ئەم بەراوردکارییە کاریگەریی ڕووداوەکانی دیکەی هەمان ڕۆژ تا ڕادەیەک بێلایەن دەکات. ڕاپۆرتی داهاتوو لەگەڵ پێداچوونەوەی تشرینی دووەم لە 15ی کانوونی دووەمی 2027 بڵاو دەبێتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: زانیاریی پوختی ڕاپۆرتی تشرینی دووەم",
+     "t": [
+      "هەنگاوی 1، سەرسوڕمانەکان: گرووپی کۆنتڕۆڵ 0.7 کەمکردنەوەی 0.4 واتە 0.3 یەکەی لەسەد ئەرێنی؛ فرۆشتن بەبێ ئۆتۆمبێل 0.0 کەمکردنەوەی 0.1- واتە 0.1 یەکەی لەسەد ئەرێنی؛ ژمارەی سەرەکی سفر.",
+      "هەنگاوی 2، زانیاریی پوختی گرووپی کۆنتڕۆڵ: پێداچوونەوەی مانگی پێشوو لە 0.6 بۆ 0.4 لەسەد، واتە 0.2- یەکە. زانیاریی پوختی دوو مانگەکە یەکسانە بە 0.3 کەمکردنەوەی 0.2 واتە 0.1 یەکەی لەسەد؛ بەشێکی گەورەی سەرسوڕمانی ئەرێنی بە پێداچوونەوەی نەرێنی بێلایەن کراوەتەوە.",
+      "هەنگاوی 3، سەرسوڕمانی ستانداردکراو بە لادانی پێوانەیی گریمانەیی 0.4 یەکەی لەسەد بۆ سەرسوڕمانی گرووپی کۆنتڕۆڵ: خاو 0.75 و پوخت 0.25 لادانی پێوانەیی. بە هەستیاریی گریمانەیی 1.2 لەسەد قازانجی نائاسایی بەرامبەر هەر لادانێکی پێوانەیی، کاردانەوەی چاوەڕوانکراوی پشکەکانی فرۆشتنی تاکەکەسی بە ڕیز 0.9 و 0.3 لەسەد دەبێت.",
+      "هەنگاوی 4، فرۆشتنی ڕاستەقینە: گەشەی ساڵانەی ناوی 6.2 لەسەد کەمکردنەوەی هەڵاوسانی 3.7 لەسەد، نزیکەی 2.5 لەسەد گەشەی ڕاستەقینەیە. لە ئاستی مانگانەدا، فرۆشتنی بێ گۆڕانکاری لەگەڵ دابەزینی 0.1 لەسەدی CPI واتە نزیکەی 0.1 لەسەد گەشەی قەبارەی ڕاستەقینە.",
+      "هەنگاوی 5، کەلێنی قازانجی هەفتانە: ئەمازۆن 6.45 لەسەد، S&P 500 5.22 لەسەد و ڕاسڵ 2000 2.87 لەسەد؛ جیاوازیی 3.58 یەکەی لەسەد نیشان دەدات لە یەک هەفتەدا بازاڕ فرۆشتنی تاکەکەسیی گەورە و ئۆنلاینی بەسەر کۆمپانیا بچووکەکاندا پێ باشتر بووە، هەرچەندە ئەم جووڵەیە ناکرێت تەنها بۆ ڕاپۆرتی فرۆشتن بگەڕێندرێتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "ڕاپۆرتی سەرەتایی دواتر پێداچوونەوەی بۆ دەکرێت و وەک ئەوەی لە گرووپی کۆنتڕۆڵی تشرینی یەکەمدا بینیمان، پێداچوونەوە دەتوانێت بەشێکی گەورەی سەرسوڕمان بێلایەن بکات. بڕیاردان لەسەر بنەمای ژمارەی سەرەکی بەبێ خوێندنەوەی پێداچوونەوەکان و دێڕەکانی ژێرەوە، هەڵەیەکی باوە.",
+      "فرۆشتنی تاکەکەسی ناویە و لە سەردەمەکانی هەڵاوسان یان گۆڕانی نرخی بەنزیندا دەتوانێت دیمەنی قەبارەی ڕاستەقینە تێک بدات. هەستیارییەکان و لادانە پێوانەیییەکانی ئەم وتارە گریمانەیین و دەبێت بە داتای مێژوویی هەر پشکێک مەزەندە بکرێن. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "سەرسوڕمانی هەر دێڕێکی ڕاپۆرت بە جیا هەژمار بکەن.",
+    "پێداچوونەوەی مانگی پێشوو لە سەرسوڕمانی مانگی ئێستا کەم بکەنەوە.",
+    "فرۆشتنی ناوی بە CPI بۆ فرۆشتنی ڕاستەقینە بگۆڕن.",
+    "دۆخی ئابووری بۆ دەستنیشانکردنی زاڵبوونی کەناڵی قازانج یان نرخ هەڵبسەنگێنن.",
+    "کاردانەوەکە بە شێوەی قازانجی نائاسایی بەرامبەر پێنوێن هەڵبسەنگێنن."
+   ],
+   "mistakes": [
+    "پشت بەستن بە ژمارەی سەرەکی و پشتگوێخستنی گرووپی کۆنتڕۆڵ.",
+    "لەبیرکردنی پێداچوونەوەی مانگی پێشوو.",
+    "لێکدانەوەی فرۆشتنی ناوی وەک گەشەی قەبارەی ڕاستەقینە.",
+    "پاڵدانی کۆی جووڵەی هەفتانەی پشکەکان بۆ ڕاپۆرتێک."
+   ],
+   "terms": [
+    [
+     "Control Group",
+     "ژێرکۆمەڵەی فرۆشتنی تاکەکەسی بەبێ ئۆتۆمبێل، بەنزین، کەرەستەی بیناسازی و چێشتخانەکان کە لە مەزەندەی بەکاربردندا بەکاردێت."
+    ],
+    [
+     "Economic Surprise",
+     "جیاوازیی ژمارەی ڕاگەیەندراو لەگەڵ چاوەڕوانیی کۆدەنگی، بەزۆری ستانداردکراو بە لادانی پێوانەیی مێژوویی."
+    ],
+    [
+     "Revision",
+     "گۆڕانی ژمارەی مانگی پێشوو لە ڕاپۆرتی نوێدا کە بەشێکە لە زانیاریی پوختی ڕاپۆرتەکە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2102,5 +2264,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:17:11+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:17:16+00:00"
+  }
  }
 }

@@ -392,6 +392,174 @@
      "نسبت تغییر قیمت یک فلز به تغییر طلا در همان بازه؛ معیار حساسیت در افت‌ها."
     ]
    ]
+  },
+  "en": {
+   "title": "Dispersion of Precious Metals Prices in Market Downturns: Silver, Platinum, and Palladium vs. Gold",
+   "dek": "Understand why silver, platinum, and palladium do not behave like gold during market downturns and how to measure their dispersion using beta relative to gold, return range, and price ratios, based on the December 2026 downturns.",
+   "sections": [
+    {
+     "h": "Context: Gold's decline with silver's double beta",
+     "t": [
+      "The expectation of a Federal Reserve rate hike in December put precious metals under pressure. On December 10, spot gold fell 3.9% to approximately $3,682, but silver dropped 8.0% to $43.14. The Gold Miners Index (GDX) also fell 6.9%.",
+      "The pattern repeated a few days later: on December 21, gold fell 0.9% and silver 1.8%, coinciding with the 10-year US Treasury yield reaching above 5%. Palladium also fell below $920, nearing a one-year low, and has declined 44.25% since the beginning of the year.",
+      "In the site's data, gold has a one-year return of -17.78% at $3607.3, silver -38.7% at $40.977, and platinum -35.23% at $1304.0. The question of this article: Why are \"precious metals\" not a single asset class during downturns, and how can we quantify this dispersion?"
+     ]
+    },
+    {
+     "h": "Concept: Dispersion, beta relative to gold, and price ratios",
+     "t": [
+      "Dispersion here refers to the distance between the returns of metals over a specific period. We have three simple tools to measure it: \"beta relative to gold,\" which is the ratio of each metal's change to gold's change on the same day or week; \"return range,\" meaning the distance between the best and worst performing metal; and price ratios such as the gold-to-silver ratio.",
+      "The economic logic of dispersion lies in the composition of demand. Gold is primarily a store-of-value asset; silver is both monetary and industrial; platinum and palladium are mainly industrial, with over 80% of palladium demand coming from automotive catalysts. The higher the share of industrial demand, the more the metal behaves like a cyclical commodity during a downturn driven by interest rates and growth.",
+      "Substitution between platinum group metals also directs dispersion: The World Platinum Investment Council has reported that the \"substitution ratio\" between the two metals has reached 1:1 from 2:1; meaning the demand for these two metals is tied to the technical decisions of automakers, not to the factors that determine the price of gold."
+     ]
+    },
+    {
+     "h": "Research evidence: Gold is a haven, others not necessarily",
+     "t": [
+      "Baur and Lucey (2010) showed that gold is, on average, a hedge for stocks and a \"safe haven\" during extreme stock market conditions. This claim is about gold, not the entire group of metals.",
+      "Hillier, Draper, and Faff (2006), using daily data for gold, platinum, and silver, found that all three metals have low correlation with stock index returns and have hedging capabilities, especially during \"abnormal\" volatility periods; the optimal weight of gold in global equity portfolios was estimated at about 9.5%. The main advantage is seen during periods of uncertainty.",
+      "Batten, Ciner, and Lucey, by examining gold, silver, platinum, and palladium, found little evidence that identical macro factors drive the volatility of all four metals and concluded that these commodities are too distinct to be considered a single asset class.",
+      "Scribano and Granger found a strong contemporaneous relationship between gold and silver returns, but this dependence was weaker out-of-sample; meaning even the closest pair does not have a constant ratio."
+     ]
+    },
+    {
+     "h": "Analytical framework: Measuring dispersion in each downturn",
+     "t": [
+      "Step 1: Isolate the days or weeks when gold has declined and calculate the beta relative to gold for each metal. A beta higher than 1 means the metal has behaved as a leveraged version of gold during the downturn.",
+      "Step 2: Construct the return range and the average portfolio return in the same interval to see if the combination of metals has reduced or increased the loss.",
+      "Step 3: Track the gold-to-silver and gold-to-platinum ratios. A rise in the ratio during a downturn means the more industrial metal has retreated faster.",
+      "Step 4: Observe the positioning of speculators alongside the price. Money managers have the largest net short position in silver since February 2024, while they have been net buyers 90% of the time over the last 20 years; extreme positioning can exacerbate dispersion in both directions."
+     ]
+    },
+    {
+     "h": "Example using today's data: Three metals in one week and one year",
+     "t": [
+      "Step 1, beta on the day of the decline: The ratio of silver's decline to gold's on December 10 was 2.05 and on December 21 was 2.0; meaning silver fell approximately twice as much as gold on both days.",
+      "Step 2, the last week from the site's data: Gold -3.5%, silver -4.57%, and platinum -0.12%. The weekly beta of silver is 1.31 and platinum is 0.03. The average of the three metals is -2.73% and the return range is 4.45 percentage points; platinum practically remained decoupled from gold's decline this week.",
+      "Step 3, hypothetical portfolio: $10,000 with equal weight in the three metals (hypothetical) lost $273 this week, compared to $350 for the same amount in all-gold. But in the one-year horizon, the portfolio average is -30.57% compared to -17.78% for gold; diversification helped in one week and increased the loss over one year.",
+      "Step 4, ratios: The gold-to-silver ratio today is 88.03, higher than the 85.85 reported in last week's report; the gold-to-platinum ratio is 2.766. The current price of silver is 66.13% below its historical peak of $121."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The beta of silver and platinum relative to gold is not constant; the gold-silver relationship has become weaker even in classic out-of-sample research. Do not extrapolate a one- or two-day beta to other periods.",
+      "The prices in the site's data are from COMEX futures contracts and for platinum from a separate source; standardize the closing time and contract type before comparing. Palladium is not in the site's data and its figure is from a news report.",
+      "Do not attribute the safe-haven property that research has shown for gold to silver, platinum, or palladium, and do not draw long-term conclusions from a short-term decline. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have calculated the beta of each metal relative to gold only on days when gold declined.",
+    "I have compared the return range and portfolio average across several time horizons.",
+    "I track the gold-to-silver and gold-to-platinum ratios as a time series.",
+    "I have included the share of industrial demand for each metal in interpreting the downturns.",
+    "I have standardized the source, closing time, and contract type of the prices."
+   ],
+   "mistakes": [
+    "Lumping precious metals together as a safe haven.",
+    "Assuming a constant gold-to-silver ratio and trading based on its certain reversion.",
+    "Drawing long-term conclusions from one week of behavior, such as platinum remaining decoupled from gold's decline.",
+    "Ignoring speculator positioning in interpreting the severity of silver's decline."
+   ],
+   "terms": [
+    [
+     "Safe Haven",
+     "An asset that is uncorrelated or inversely correlated with the stock market under extreme conditions."
+    ],
+    [
+     "Gold/Silver Ratio",
+     "The price of one ounce of gold divided by the price of one ounce of silver; a measure of the relative value of the two metals."
+    ],
+    [
+     "Beta to Gold",
+     "The ratio of a metal's price change to gold's change in the same interval; a measure of sensitivity in downturns."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پراکەندەیی نرخی کانزا گرانبەهاکان لە دابەزینی بازاڕدا: زیو، پلاتین و پەلادیۆم بەرامبەر بە زێڕ",
+   "dek": "تێبگە لەوەی بۆچی زیو، پلاتین و پەلادیۆم لە دابەزینی بازاڕدا وەک زێڕ ڕەفتار ناکەن و چۆن پراکەندەییەکەیان بە بەکارهێنانی بێتا بەرامبەر بە زێڕ، مەودای گەڕانەوە و ڕێژەی نرخەکان لەسەر دابەزینەکانی کانوونی یەکەمی 2026 هەڵدەسەنگێنیت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دابەزینی زێڕ لەگەڵ بێتای دوو هێندەی زیو",
+     "t": [
+      "چاوەڕوانی بەرزکردنەوەی ڕێژەی سووی فیدراڵ ڕیزێڤ لە کانوونی یەکەمدا، کانزا گرانبەهاکانی خستە ژێر گوشارەوە. لە 10ی کانوونی یەکەمدا، زێڕی نەقد 3.9٪ دابەزی و گەیشتە نزیکەی 3,682 دۆلار، بەڵام زیو 8.0٪ دابەزی و گەیشتە 43.14 دۆلار. پێنوێنی کانزاکارانی زێڕ (GDX)یش 6.9٪ دابەزی.",
+      "ئەو دیاردەیە چەند ڕۆژێک دواتر دووبارە بووەوە: لە 21ی کانوونی یەکەمدا زێڕ 0.9٪ و زیو 1.8٪ دابەزی، هاوکات لەگەڵ گەیشتنی گەڕانەوەی 10 ساڵەی ئەمریکا بۆ سەرووی 5٪. پەلادیۆمیش بۆ خوار 920 دۆلار و نزیک بە نزمترین ئاستی ساڵانە دابەزی و لە سەرەتای ساڵەوە 44.25٪ دابەزیوە.",
+      "لە داتای ماڵپەڕەکەدا، زێڕ بە 3607.3 دۆلار گەڕانەوەی ساڵانەی -17.78٪، زیو بە 40.977 دۆلار -38.7٪ و پلاتین بە 1304.0 دۆلار -35.23٪یان هەیە. پرسیاری ئەم وتارە: بۆچی «کانزا گرانبەهاکان» لە دابەزینەکاندا سەرمایەیەکی یەکگرتوو نین و چۆن ئەم پراکەندەییە بە ژمارە دەردەبڕین؟"
+     ]
+    },
+    {
+     "h": "چەمک: پراکەندەیی، بێتا بەرامبەر بە زێڕ و ڕێژەی نرخەکان",
+     "t": [
+      "پراکەندەیی (Dispersion) لێرەدا واتە مەودای نێوان گەڕانەوەی کانزاکان لە یەکتر لە ماوەیەکی دیاریکراودا. سێ ئامێری سادەمان بۆ پێوانەکردنی هەیە: «بێتا بەرامبەر بە زێڕ» کە ڕێژەی گۆڕانی هەر کانزایەکە بەرامبەر بە گۆڕانی زێڕ لە هەمان ڕۆژ یان هەفتەدا، «مەودای گەڕانەوە» واتە مەودای نێوان باشترین و خراپترین کانزا، و ڕێژەی نرخەکان وەک ڕێژەی زێڕ بۆ زیو.",
+      "لۆژیکی ئابووری پراکەندەیی لە تێکەڵەی خواستدایە. زێڕ زیاتر سەرمایەی پاشەکەوتی بەهایە؛ زیو هەم دراوە و هەم پیشەسازییە؛ پلاتین و پەلادیۆم بە پلەی یەکەم پیشەسازین و زیاتر لە 80٪ی خواستی پەلادیۆم لە کاتالیزۆری ئۆتۆمبێلەکانەوە دێت. هەرچەند پشکی خواستی پیشەسازی زیاتر بێت، کانزاکە لە دابەزینی بەهۆی ڕێژەی سوو و گەشەدا زیاتر وەک کاڵایەکی سووڕی ڕەفتار دەکات.",
+      "جێگرتنەوە لە نێوان کانزاکانی گروپی پلاتینیش پراکەندەییەکە ئاراستە دەکات: ئەنجومەنی جیهانی وەبەرهێنانی پلاتین ڕاپۆرتی داوە کە «ڕێژەی جێگرتنەوە» لە نێوان دوو کانزاکەدا لە 2:1 بۆ 1:1 گۆڕاوە؛ واتە خواستی ئەم دوو کانزایە بە بڕیارە تەکنیکییەکانی دروستکەرانی ئۆتۆمبێلەوە بەستراوەتەوە، نەک بەو هۆکارانەی نرخی زێڕ دیاری دەکەن."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: زێڕ پەناگەیە، ئەوانی تر بەو شێوەیە نین",
+     "t": [
+      "باوەر و لوسی (2010) نیشانیاندا زێڕ بە تێکڕا پارێزەری مەترسی پشکەکانە و لە دۆخی توندی بازاڕی پشکدا «پەناگەی ئارام» (Safe Haven)ە. ئەم بانگەشەیە لەسەر زێڕە، نەک هەموو گروپی کانزاکان.",
+      "هیلیەر، درەیپەر و فاف (2006) بە داتای ڕۆژانەی زێڕ، پلاتین و زیو بۆیان دەرکەوت هەرسێ کانزاکە پەیوەندییەکی نزمیان لەگەڵ گەڕانەوەی پێنوێنی پشکەکان هەیە و توانای پاراستنی مەترسییان هەیە، بەتایبەت لە ماوەکانی نائارامی «ناڕێک»دا؛ کێشی گونجاوی زێڕ لە پۆرتفۆلیۆ جیهانییەکانی پشکدا بە نزیکەی 9.5٪ خەمڵێنرا. سوودی سەرەکی لە ماوەکانی نادڵنیاییدا دەردەکەوێت.",
+      "بێتێن، چاینەر و لوسی بە لێکۆڵینەوە لە زێڕ، زیو، پلاتین و پەلادیۆم بەڵگەی کەمیان دۆزییەوە کە هۆکارە گەورەکان بە یەکسانی نائارامی هەر چوار کانزاکە ئاراستە بکەن و گەیشتنە ئەو ئەنجامەی ئەم کاڵایانە بۆ ئەوەی وەک چینێکی سەرمایەی یەکگرتوو سەیر بکرێن، زۆر لە یەکتر جیاوازن.",
+      "ئێسکریبانۆ و گرەینجەر پەیوەندییەکی هاوکاتی بەهێزیان لە نێوان گەڕانەوەی زێڕ و زیودا دۆزییەوە، بەڵام ئەم وابەستەییە لە دەرەوەی نموونەدا لاوازتر بوو؛ واتە تەنانەت نزیکترین جووتەکان ڕێژەیەکی جێگیریان نییە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێوانەکردنی پراکەندەیی لە هەر دابەزینێکدا",
+     "t": [
+      "هەنگاوی یەکەم: ئەو ڕۆژانە یان هەفتانەی کە زێڕ دابەزیوە جیا بکەرەوە و بۆ هەر کانزایەک بێتای بەرامبەر بە زێڕ هەژمار بکە. بێتای سەرووی 1 واتە کانزاکە لە دابەزیندا، بە شێوەی قەرز (Leveraged) وەک زێڕ ڕەفتاری کردووە.",
+      "هەنگاوی دووەم: مەودای گەڕانەوە و تێکڕای گەڕانەوەی سەبەتەکە لە هەمان ماوەدا دروست بکە بۆ ئەوەی بزانیت تێکەڵەی کانزاکان زیانەکەی کەم کردووە یان زیاتر.",
+      "هەنگاوی سێیەم: ڕێژەی زێڕ بۆ زیو و زێڕ بۆ پلاتین بەدواداچوون بکە. بەرزبوونەوەی ڕێژەکە لە دابەزیندا واتە کانزای پیشەسازیتر خێراتر پاشەکشەی کردووە.",
+      "هەنگاوی چوارەم: پێگەی سفتەبازەکان لە تەنیشت نرخەوە ببینە. بەڕێوەبەرانی پارە لە زیودا گەورەترین فرۆشی نەتۆیان لە شوباتی 2024ەوە هەیە، لە کاتێکدا لە 20 ساڵی ڕابردوودا 90٪ی کاتەکە کڕیاری نەتۆ بوون؛ پێگەی توند دەتوانێت پراکەندەیی لە هەردوو ئاراستەدا توندتر بکات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: سێ کانزا لە یەک هەفتە و یەک ساڵدا",
+     "t": [
+      "هەنگاوی 1، بێتا لە ڕۆژی دابەزیندا: ڕێژەی دابەزینی زیو بەرامبەر بە زێڕ لە 10ی کانوونی یەکەمدا 2.05 و لە 21ی کانوونی یەکەمدا 2.0 بوو؛ واتە زیو لە هەردوو ڕۆژەکەدا نزیکەی دوو هێندەی زێڕ دابەزی.",
+      "هەنگاوی 2، هەفتەی ڕابردوو لە داتای ماڵپەڕەکە: زێڕ -3.5٪، زیو -4.57٪ و پلاتین -0.12٪. بێتای هەفتانەی زیو 1.31 و پلاتین 0.03ە. تێکڕای سێ کانزاکە -2.73٪ و مەودای گەڕانەوە 4.45 یەکەی سەدییە؛ پلاتین لەم هەفتەیەدا بە کردەوە لە دابەزینی زێڕ جیا مایەوە.",
+      "هەنگاوی 3، سەبەتەی گریمانەیی: 10,000 دۆلار بە کێشی یەکسان لە سێ کانزاکە (گریمانەیی) لەم هەفتەیەدا 273 دۆلار زیانی داوە، بەرامبەر بە 350 دۆلار بۆ هەمان بڕی تەنها زێڕ. بەڵام لە ئاسۆی یەک ساڵدا تێکڕای سەبەتەکە -30.57٪ بەرامبەر بە -17.78٪ی زێڕە؛ هەمەجۆرکردن لە یەک هەفتەدا یارمەتیدەر بوو و لە یەک ساڵدا زیانەکەی گەورەتر کرد.",
+      "هەنگاوی 4، ڕێژەکان: ڕێژەی زێڕ بۆ زیو ئەمڕۆ 88.03ە، بەرزتر لە 85.85 کە لە ڕاپۆرتی هەفتەی ڕابردوودا هاتبوو؛ ڕێژەی زێڕ بۆ پلاتین 2.766ە. نرخی ئێستای زیو 66.13٪ لە خوار لوتکەی مێژوویی 121 دۆلارییەکەیەوەیە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "بێتای زیو و پلاتین بەرامبەر بە زێڕ جێگیر نییە؛ پەیوەندی زێڕ و زیو تەنانەت لە توێژینەوە کلاسیکییەکانی دەرەوەی نموونەدا لاوازتر بووە. بێتای یەک یان دوو ڕۆژ بۆ ماوەکانی تر بەکار مەهێنە.",
+      "نرخەکانی داتای ماڵپەڕەکە لە گرێبەستەکانی داهاتووی کامێکس و بۆ پلاتین لە سەرچاوەیەکی جیاوازەوەیە؛ کاتی داخستن و جۆری گرێبەستەکە پێش بەراوردکردن یەک بخە. پەلادیۆم لە داتای ماڵپەڕەکەدا نییە و ژمارەکەی لە ڕاپۆرتی هەواڵییەوەیە.",
+      "تایبەتمەندی پەناگەیی کە توێژینەوەکان بۆ زێڕ نیشانیان داوە، بە زیو، پلاتین یان پەلادیۆمەوە مەلکێنە و لە دابەزینێکی کورت ئەنجامی درێژخایەن وەرنەگرە. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "بێتای هەر کانزایەک بەرامبەر بە زێڕم تەنها لە ڕۆژەکانی دابەزینی زێڕدا هەژمار کردووە.",
+    "مەودای گەڕانەوە و تێکڕای سەبەتەکەم لە چەند ئاسۆیەکی کاتیدا بەراورد کردووە.",
+    "ڕێژەی زێڕ بۆ زیو و زێڕ بۆ پلاتین بە شێوەی زنجیرەی کاتی بەدواداچوون دەکەم.",
+    "پشکی خواستی پیشەسازی هەر کانزایەکم لە لێکدانەوەی دابەزینەکاندا لەبەرچاو گرتووە.",
+    "سەرچاوە، کاتی داخستن و جۆری گرێبەستی نرخەکانم یەکخستووە."
+   ],
+   "mistakes": [
+    "یەکخستنی کانزا گرانبەهاکان وەک پەناگەیەکی ئارام.",
+    "گریمانەی ڕێژەی جێگیری زێڕ بۆ زیو و مامەڵەکردن لەسەر بنەمای گەڕانەوەی یەکجاری بۆی.",
+    "ئەنجامی درێژخایەن لە ڕەفتاری یەک هەفتە، وەک جیا مانەوەی پلاتین لە دابەزینی زێڕ.",
+    "پشتگوێخستنی پێگەی سفتەبازەکان لە لێکدانەوەی توندی دابەزینی زیو."
+   ],
+   "terms": [
+    [
+     "Safe Haven",
+     "سەرمایەیەک کە لە دۆخی توندی بازاڕی پشکدا لەگەڵی ناهاوئاهەنگە یان ئاراستەی پێچەوانەی هەیە."
+    ],
+    [
+     "Gold/Silver Ratio",
+     "نرخی یەک ئۆنس زێڕ دابەشکردنی نرخی یەک ئۆنس زیو؛ پێوەری بەهای ڕێژەیی دوو کانزاکە."
+    ],
+    [
+     "Beta to Gold",
+     "ڕێژەی گۆڕانی نرخی کانزایەک بۆ گۆڕانی زێڕ لە هەمان ماوەدا؛ پێوەری هەستیاری لە دابەزینەکاندا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2137,5 +2305,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:11:12+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:11:17+00:00"
+  }
  }
 }

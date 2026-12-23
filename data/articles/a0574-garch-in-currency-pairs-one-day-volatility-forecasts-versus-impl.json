@@ -452,6 +452,176 @@
      "نوسانی که از قیمت بازار اختیار معامله استخراج می‌شود و انتظار بازار و صرف ریسک نوسان را با هم دارد."
     ]
    ]
+  },
+  "en": {
+   "title": "GARCH in Currency Pairs: One-Day Volatility Forecasting and Comparison with Implied Volatility",
+   "dek": "An educational guide on quantifying one-day volatility forecasts using GARCH(1,1) and comparing them with implied volatility, with step-by-step calculations for USD/JPY following the Bank of Japan rate hike and the pound shock on the Bank of England decision day.",
+   "sections": [
+    {
+     "h": "Context: Low implied volatility in a market sensitive to every central bank decision",
+     "t": [
+      "According to a MUFG report published by FXStreet, one-month implied volatility for USD/JPY is near the bottom of its historical range, while the bank's intervention vulnerability index is approximately 70 out of 100. At the time of the last site update, USD/JPY closed at 161.684, with a one-day change of 0.04 percent.",
+      "The Bank of Japan raised rates by 25 basis points to 1.5 percent; the yen initially strengthened 0.5 percent against the dollar but gave back most of those gains, with USD/JPY trading only 0.1 percent lower at 161.29. In London, the pound fell from around 1.2800 to near 1.2714 following a 5-to-4 vote to hold rates, before closing the day about 0.30 percent higher.",
+      "BNY also reported that in emerging market currencies, realized volatility has been higher than implied volatility, and these currencies have moved more over the past six weeks than the options market had priced in. This gap between 'volatility predicted from past prices' and 'volatility priced into options' is the subject of this article."
+     ]
+    },
+    {
+     "h": "Concept: GARCH(1,1) constructs tomorrow's volatility from today's shock and yesterday's memory",
+     "t": [
+      "The GARCH(1,1) model considers tomorrow's conditional variance to be composed of three parts: a constant (omega), an alpha coefficient multiplied by today's squared return, and a beta coefficient multiplied by today's conditional variance. The sum of alpha and beta is 'persistence': the closer it is to one, the longer the effect of a shock lingers. Long-term variance is equal to omega divided by one minus persistence.",
+      "Implied Volatility, by contrast, is extracted from option prices and contains the market's expectation plus the volatility risk premium. Therefore, the difference between the two is not merely a forecasting error; part of it is the price the option buyer pays for insurance.",
+      "Volatility clustering in the currency market is a long-documented phenomenon. Engle, Ito, and Lin (1990) showed that daily currency volatility does not depend solely on the history of that specific market but spills over from one trading center to the next; their evidence generally argued against the 'heat wave' hypothesis.",
+      "“Volatility is a cost to the investor and raw material to the trader; one wave, two definitions, depending on whether you want to surf it or build a house on the shore.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Simple GARCH is hard to beat, but implied volatility is often ahead",
+     "t": [
+      "Hansen and Lunde (2005, Journal of Applied Econometrics) compared 330 ARCH-family models out-of-sample on the German mark-to-dollar rate and IBM stock returns. For the exchange rate, they found no evidence that models more complex than GARCH(1,1) performed better; however, for IBM stock, GARCH(1,1) was clearly weaker than models that incorporate leverage effects.",
+      "Jorion (1995, Journal of Finance), using currency options, showed that time-series models, even with parameters estimated ex post, lag behind implied volatility (ISD); however, that same implied volatility is a biased predictor and overreacts to future volatility.",
+      "An NBER study (1998) on dollar-mark, dollar-yen, and mark-yen options showed that implied correlation at one- and three-month horizons predicts better than historical correlation, RiskMetrics exponential moving averages, and bivariate GARCH(1,1), and consistently provides them with additional information, but the reverse is not true."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Systematic comparison of GARCH forecasts with implied volatility",
+     "t": [
+      "Estimation: Estimate GARCH(1,1) parameters on the daily log returns of the same currency pair and examine persistence; persistence very close to one is a sign of regime change or short data.",
+      "Horizon Matching: Compare the one-day forecast with the implied volatility of the same horizon, not with one-month implied volatility; for longer horizons, the path of mean reversion to long-term variance must be aggregated.",
+      "Interpreting the Gap: Implied volatility higher than GARCH usually indicates a risk premium or an upcoming event; GARCH higher than implied volatility, as BNY observed in emerging market currencies, means the options market has not yet fully priced in recent shocks.",
+      "Events: Mark central bank decision days separately; GARCH incorporates the shock of that day only after it occurs, whereas implied volatility contains it prior to the event."
+     ]
+    },
+    {
+     "h": "Example using today's data: One-day USD/JPY forecast and the effect of a pound shock",
+     "t": [
+      "Step 1, Parameters (all hypothetical): Alpha 0.05, beta 0.93, and annual long-term volatility of 10 percent. Long-term daily volatility is 10 ÷ 15.8745, which is 0.630 percent, and its variance is 0.3969; therefore, omega equals 0.3969 × (1 − 0.05 − 0.93), which is 0.007938.",
+      "Step 2, USD/JPY: Today's return is 0.04 percent and its square is 0.0016. With a hypothetical today's conditional variance of 0.25 (0.5 percent daily volatility), tomorrow's forecast is 0.007938 + 0.05 × 0.0016 + 0.93 × 0.25, which is 0.2405. Its square root is about 0.4904 percent daily (check: 0.4904 × 0.4904 = 0.2405) and its annualized equivalent is 0.4904 × 15.8745, which is 7.785 percent.",
+      "Step 3, Comparison with Implied Volatility: If the hypothetical same-horizon implied volatility is 8 percent, the gap is 8 − 7.785, which is 0.215 volatility units; small and consistent with a normal volatility risk premium. With implied volatility that MUFG considers near a historical low, this small gap mostly signifies cheap insurance against intervention risk.",
+      "Step 4, Pound Shock: The intraday drop of GBP/USD from 1.2800 to 1.2714 is (1.2714 − 1.2800) ÷ 1.2800, which is -0.672 percent. If this same shock is applied to the daily return, its square is 0.4516 and tomorrow's forecast is 0.007938 + 0.05 × 0.4516 + 0.93 × 0.25, which is 0.2630; its square root is 0.5128 percent (check: 0.5128 × 0.5128 = 0.2630) and its annualized value is 8.140 percent, which is 0.355 units higher than in Step 2.",
+      "Step 5, Shock Memory: Persistence is 0.05 + 0.93, which is 0.98. The variance's distance from the long-term level is multiplied by 0.98 each day: after two days 0.9604, four days 0.9224, eight days 0.8508, and ten days 0.8508 × 0.9604, which is 0.8171; meaning after ten trading days, about 81.71 percent of the shock's effect still remains."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "GARCH sees a shock only after it occurs; for a central bank decision day or currency intervention, its forecast is underestimated in advance. On such days, implied volatility better incorporates the event, even though it is biased according to Jorion's findings.",
+      "The daily data in this example is the ECB reference rate and only closing prices; intraday movement, such as the pound's volatility on the Bank of England decision day, is not captured and results in an underestimation of variance.",
+      "The parameters in this example are hypothetical and must be re-estimated for each currency pair and period; no number in this article is an exchange rate forecast or a trading recommendation. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "You have estimated GARCH parameters on the daily returns of the same currency pair.",
+    "You have checked the model's persistence and received a warning for a value close to one.",
+    "You have compared the forecast with the implied volatility of the same horizon.",
+    "You have marked central bank decision days separately in the data.",
+    "You have included the data source (closing price or intraday) in the interpretation."
+   ],
+   "mistakes": [
+    "Comparing a one-day GARCH forecast with one-month implied volatility.",
+    "Interpreting the gap between implied volatility and GARCH as a pricing error, without accounting for the risk premium.",
+    "Using an asymmetric stock model for currencies, or vice versa, without out-of-sample testing.",
+    "Ignoring jump risk on intervention and monetary policy decision days."
+   ],
+   "terms": [
+    [
+     "GARCH(1,1)",
+     "A model that constructs tomorrow's conditional variance from a constant, today's squared return, and today's conditional variance."
+    ],
+    [
+     "Persistence",
+     "The sum of the alpha and beta coefficients in GARCH; it determines the rate at which the effect of a shock on volatility fades."
+    ],
+    [
+     "Implied Volatility",
+     "Volatility extracted from option market prices, which contains both market expectations and the volatility risk premium."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "GARCH لە جووت‌دراوەکاندا: پێشبینیکردنی نوسانی یەک ڕۆژە و بەراوردکردن لەگەڵ نوسانی زەمینی",
+   "dek": "فێرکاریی چەندێتی‌کردنی پێشبینیکردنی نوسانی یەک ڕۆژە بە GARCH(1,1) و بەراوردکردنی لەگەڵ نوسانی زەمینی، بە ئەژمارکردنی هەنگاو بە هەنگاو لەسەر USD/JPY دوای بەرزکردنەوەی ڕێژەی بانکی ژاپۆن و شۆکی پاوەند لە ڕۆژی بڕیاری بانکی ئینگلتەرا.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: نوسانی زەمینیی نزم لە بازاڕێکدا کە بە هەر بڕیارێکی بانکی ناوەندی دەلەرزێت",
+     "t": [
+      "بەپێی نووسینی MUFG لە ڕاپۆرتێکدا کە FXStreet بڵاوی کردەوە، نوسانی زەمینیی یەک مانگەی USD/JPY نزیکە لە بنمیچی مێژوویی خۆی، لە کاتێکدا پێوەرەکانی لاوازیی دەستێوەردانی ئەم بانکە نزیکەی 70 لە 100ە. لە دوایین تۆماری ماڵپەڕەکەدا، USD/JPY لەسەر 161.684 داخراوە و گۆڕانکاریی یەک ڕۆژەکەی 0.04٪ بووە.",
+      "بانکی ژاپۆن ڕێژەکەی 25 خاڵی بنەڕەتی بەرز کردەوە و گەیاندیە 1.5٪؛ یەن سەرەتا 0.5٪ بەرامبەر دۆلار بەهێز بوو بەڵام زۆربەی گەڕاندەوە و USD/JPY لە 161.29 تەنها 0.1٪ نزمتر مامەڵەی پێوە کرا. لە لەندەن، پاوەند دوای دەنگدانی 5 بە 4 بۆ هێشتنەوەی ڕێژەکە، لە نزیکەی 1.2800 بۆ نزیک 1.2714 دابەزی و پاشان ڕۆژەکەی بە نزیکەی 0.30٪ بەرزتر داخست.",
+      "BNY هەروەها ڕایگەیاند لە دراوە تازەپێگەیشتووەکاندا، نوسانی بەدیهاتوو بەرزتر بووە لە نوسانی زەمینی و ئەم دراوانە شەش هەفتە زیاتر لەوەی بازاڕی بژاردەی مامەڵە (Option) نرخاندبووی، جووڵەیان کردووە. ئەم کەلێنەی نێوان «نوسانی پێشبینیکراو لە نرخی ڕابردوو» و «نوسانی نرخێنراو لە بژاردەی مامەڵەدا» بابەتی ئەم وتارەیە."
+     ]
+    },
+    {
+     "h": "چەمک: GARCH(1,1) نوسانی سبەی لە شۆکی ئەمڕۆ و بیرەوەریی دوێنێ دروست دەکات",
+     "t": [
+      "مۆدێلی GARCH(1,1) گۆڕاوی مەرجدار (Conditional Variance)ی سبەی بە سێ بەش دەزانێت: نەگۆڕێک (ئۆمێگا)، لێکدانی کۆئێفیسیێنتی ئەلفا لە چوارگۆشەی قازانجی ئەمڕۆ و لێکدانی کۆئێفیسیێنتی بێتا لە گۆڕاوی مەرجداری ئەمڕۆ. کۆی ئەلفا و بێتا «بەردەوامی» (Persistence)یە: هەرچەند لە یەک نزیکتر بێت، کاریگەریی شۆکێک درەنگتر نامێنێت. گۆڕاوی درێژخایەن یەکسانە بە ئۆمێگا دابەش بە یەک کەمکردنەوەی بەردەوامی.",
+      "نوسانی زەمینی (Implied Volatility) بە پێچەوانەوە، لە نرخی بژاردەی مامەڵە دەردەهێنرێت و چاوەڕوانیی بازاڕ بە زیادکردنی قەرەبووی مەترسیی نوسان لە خۆ دەگرێت. کەواتە جیاوازیی ئەم دووانە، تەنها هەڵەی پێشبینیکردن نییە؛ بەشێکی ئەو نرخەیە کە کڕیاری بژاردەی مامەڵە بۆ بیمە دەیدات.",
+      "کۆمەڵەبوونی نوسان لە بازاڕی دراودا دیاردەیەکی کۆن و بەڵگەکراوە. ئینگڵ، ئیتۆ و لین (1990) نیشانیان دا نوسانی ڕۆژانەی دراو تەنها بە مێژووی هەمان بازاڕەوە بەند نییە و لە ناوەندێکی مامەڵەوە بۆ ناوەندی داهاتوو دەپەڕێتەوە؛ بەڵگەکانیان بە گشتی دژی گریمانەی «شەپۆلی گەرما» بوو.",
+      "«هەڵبەزودابەز بۆ وەبەرهێنەر تێچووە و بۆ تریدەر کەرەستەی خاو؛ یەک شەپۆل، دوو پێناسە، بە پێی ئەوەی بتەوێت سواری شەپۆل بیت یان لە کەناری دەریا خانوو دروست بکەیت.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: GARCHی سادە بە سەختی شکست دەهێنێت، بەڵام نوسانی زەمینی زۆرجار پێشەنگە",
+     "t": [
+      "هانسن و لونده (2005، Journal of Applied Econometrics) 330 مۆدێلیان لە خێزانی ARCH لە دەرەوەی نموونە لەسەر نرخی مارکی ئەڵمانیا بەرامبەر دۆلار و قازانجی پشکی IBM بەراورد کرد. بۆ نرخی دراو، هیچ بەڵگەیەکیان نەدۆزیەوە کە مۆدێلە ئاڵۆزترەکان لە GARCH(1,1) باشتر کار بکەن؛ بەڵام بۆ پشکی IBM، GARCH(1,1) بە ئاشکرا لەو مۆدێلانەی کە کاریگەریی لێڤەرێج (Leverage effect) لەبەرچاو دەگرن، لاوازتر بوو.",
+      "جوریۆن (1995، Journal of Finance) بە بژاردەی مامەڵەی دراو نیشانی دا مۆدێلەکانی زنجیرەی کاتی، تەنانەت بە خاڵی کۆئێفیسیێنتەکان کە بە شێوەی پاشین (ex post) خەمڵێنراون، لە نوسانی زەمینی (ISD) دوا دەکەون؛ بەڵام هەمان نوسانی زەمینی پێشبینیکەرێکی لارە و بەرامبەر نوسانی داهاتوو زیاتر لە پێویست دەگۆڕێت.",
+      "توێژینەوەیەک لە NBER (1998) لەسەر بژاردەی مامەڵەی دۆلار-مارک، دۆلار-یەن و مارک-یەن نیشانی دا پەیوەندیی زەمینی لە ئاسۆی یەک و سێ مانگەدا لە پەیوەندیی مێژوویی، تێکڕای جووڵاوی ئەکسپۆنێنشیالی RiskMetrics و GARCH(1,1)ی دوو گۆڕاوە باشتر پێشبینی دەکات و هەمیشە زانیاریی زیادەیان پێ دەدات، بەڵام پێچەوانەکەی ڕاست نییە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: بەراوردکردنی ڕێکخراوی پێشبینیکردنی GARCH لەگەڵ نوسانی زەمینی",
+     "t": [
+      "خەمڵاندن: کۆئێفیسیێنتەکانی GARCH(1,1) لەسەر قازانجە ڕۆژانە لۆگاریتمییەکانی هەمان جووت‌دراو بخەمڵێنن و بەردەوامییەکەی بپشکنن؛ بەردەوامیی زۆر نزیک لە یەک، نیشانەی گۆڕانی ڕژێم یان داتای کورتە.",
+      "هاوئاسۆکردن: پێشبینیکردنی یەک ڕۆژە لەگەڵ نوسانی زەمینیی هەمان ئاسۆ بەراورد بکەن، نەک لەگەڵ نوسانی زەمینیی یەک مانگە؛ بۆ ئاسۆی درێژتر دەبێت ڕێگەی گەڕانەوە بۆ گۆڕاوی درێژخایەن کۆ بکرێتەوە.",
+      "لێکدانەوەی کەلێن: نوسانی زەمینیی بەرزتر لە GARCH بەزۆری قەرەبووی مەترسی یان ڕووداوی داهاتوو نیشان دەدات؛ GARCHی بەرزتر لە نوسانی زەمینی، وەک ئەوەی BNY لە دراوە تازەپێگەیشتووەکاندا بینی، واتە بازاڕی بژاردەی مامەڵە هێشتا شۆکەکانی ئەم دواییەی بە تەواوی نرخ نەکردووە.",
+      "ڕووداوەکان: ڕۆژی بڕیاری بانکی ناوەندی بە جیا نیشانە بکەن؛ GARCH شۆکی ئەو ڕۆژە دوای ڕوودانەکەی دەخاتە ناو مۆدێلەکەوە، بەڵام نوسانی زەمینی پێش ڕووداوەکە لە خۆی دەگرێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پێشبینیکردنی یەک ڕۆژەی USD/JPY و کاریگەریی شۆکی پاوەند",
+     "t": [
+      "هەنگاوی 1، کۆئێفیسیێنتەکان (هەمووی گریمانەیین): ئەلفا 0.05، بێتا 0.93 و نوسانی درێژخایەنی ساڵانەی 10٪. نوسانی ڕۆژانەی درێژخایەن 10 ÷ 15.8745 واتە 0.630٪ و گۆڕاوەکەی 0.3969ە؛ کەواتە ئۆمێگا یەکسانە بە 0.3969 × (1 − 0.05 − 0.93) واتە 0.007938 دەبێت.",
+      "هەنگاوی 2، USD/JPY: قازانجی ئەمڕۆ 0.04٪ە و چوارگۆشەکەی 0.0016ە. بە گۆڕاوی مەرجداری گریمانەیی ئەمڕۆ 0.25 (نوسانی ڕۆژانەی 0.5٪)، پێشبینیی سبەی 0.007938 + 0.05 × 0.0016 + 0.93 × 0.25 واتە 0.2405 دەبێت. ڕەگی دووجای نزیکەی 0.4904٪ی ڕۆژانەیە (کۆنترۆڵ: 0.4904 × 0.4904 = 0.2405) و هاوتای ساڵانەکەی 0.4904 × 15.8745 واتە 7.785٪ە.",
+      "هەنگاوی 3، بەراوردکردن لەگەڵ نوسانی زەمینی: ئەگەر نوسانی زەمینیی گریمانەیی هاوئاسۆ 8٪ بێت، کەلێنەکە 8 − 7.785 واتە 0.215 یەکەی نوسانە؛ بچووکە و لەگەڵ قەرەبووی مەترسیی نوسانی ئاسایی گونجاوە. بەو نوسانە زەمینییەی MUFG بە نزیک لە بنمیچی مێژوویی دەزانێت، ئەم کەلێنە بچووکە زیاتر بە واتای بیمەی هەرزان بەرامبەر مەترسیی دەستێوەردانە.",
+      "هەنگاوی 4، شۆکی پاوەند: دابەزینی ناوڕۆژی GBP/USD لە 1.2800 بۆ 1.2714 یەکسانە بە (1.2714 − 1.2800) ÷ 1.2800 واتە -0.672٪. ئەگەر هەمان شۆک لە قازانجی ڕۆژانەدا جێگیر بێت، چوارگۆشەکەی 0.4516 و پێشبینیی سبەی 0.007938 + 0.05 × 0.4516 + 0.93 × 0.25 واتە 0.2630 دەبێت؛ ڕەگی دووجای 0.5128٪ە (کۆنترۆڵ: 0.5128 × 0.5128 = 0.2630) و ساڵانەکەی 8.140٪ە، واتە 0.355 یەکە بەرزتر لە هەنگاوی 2.",
+      "هەنگاوی 5، بیرەوەریی شۆک: بەردەوامیی 0.05 + 0.93 واتە 0.98ە. مەودای گۆڕاو لە ئاستی درێژخایەن هەر ڕۆژە لە 0.98 دەدرێت: دوای دوو ڕۆژ 0.9604، چوار ڕۆژ 0.9224، هەشت ڕۆژ 0.8508 و دە ڕۆژ 0.8508 × 0.9604 واتە 0.8171؛ واتە دوای دە ڕۆژی مامەڵە، نزیکەی 81.71٪ی کاریگەریی شۆکەکە هێشتا ماوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "GARCH شۆک تەنها دوای ڕوودان دەبینێت؛ بۆ ڕۆژی بڕیاری بانکی ناوەندی یان دەستێوەردانی دراوی، پێشبینییەکەی لە پێشەوە کەمترە لە واقیع. لەو ڕۆژانەدا، نوسانی زەمینی ڕووداوەکە باشتر لە خۆ دەگرێت، هەرچەند بەپێی دۆزینەوەکەی جوریۆن لارە.",
+      "داتای ڕۆژانەی ئەم نموونەیە نرخی ڕێژەی بانکی ناوەندیی ئەوروپا و تەنها نرخی داخستنە؛ جووڵەی ناوڕۆژ، وەک نوسانی پاوەند لە ڕۆژی بڕیاری بانکی ئینگلتەرا، تێیدا نابینرێت و گۆڕاوەکە کەمتر لە واقیع نیشان دەدات.",
+      "کۆئێفیسیێنتەکانی ئەم نموونەیە گریمانەیین و بۆ هەر جووت‌دراو و خولێک دەبێت دووبارە بخەمڵێنرێن؛ هیچ ژمارەیەک لەم وتارەدا پێشبینیکردنی نرخی دراو یان پێشنیاری مامەڵە نییە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "کۆئێفیسیێنتەکانی GARCHت لەسەر قازانجە ڕۆژانەکانی هەمان جووت‌دراو خەمڵاندووە.",
+    "بەردەوامیی مۆدێلەکەت پشکنیوە و بڕی نزیک لە یەکت بە هۆشداری وەرگرتووە.",
+    "پێشبینییەکەت لەگەڵ نوسانی زەمینیی هەمان ئاسۆ بەراورد کردووە.",
+    "ڕۆژانی بڕیاری بانکی ناوەندیت لە داتاکەدا بە جیا نیشانە کردووە.",
+    "سەرچاوەی داتا (نرخی داخستن یان ناوڕۆژ)ت لە لێکدانەوەکەدا لەبەرچاو گرتووە."
+   ],
+   "mistakes": [
+    "بەراوردکردنی پێشبینیکردنی یەک ڕۆژەی GARCH لەگەڵ نوسانی زەمینیی یەک مانگە.",
+    "لێکدانەوەی کەلێنی نوسانی زەمینی و GARCH وەک هەڵەی نرخ، بەبێ لەبەرچاوگرتنی قەرەبووی مەترسی.",
+    "بەکارهێنانی مۆدێلی نایەکسانی پشک بۆ دراو، یان پێچەوانەکەی، بەبێ تاقیکردنەوەی دەرەوەی نموونە.",
+    "پشتگوێخستنی مەترسیی بازدان (Jump risk) لە ڕۆژانی دەستێوەردان و بڕیاری دراویدا."
+   ],
+   "terms": [
+    [
+     "GARCH(1,1)",
+     "مۆدێلێک کە گۆڕاوی مەرجداری سبەی لە نەگۆڕێک، چوارگۆشەی قازانجی ئەمڕۆ و گۆڕاوی مەرجداری ئەمڕۆ دروست دەکات."
+    ],
+    [
+     "Persistence",
+     "کۆی کۆئێفیسیێنتەکانی ئەلفا و بێتا لە GARCHدا؛ خێرایی نەمانەوەی کاریگەریی شۆک لەسەر نوسان دیاری دەکات."
+    ],
+    [
+     "Implied Volatility",
+     "نوسانێک کە لە نرخی بازاڕی بژاردەی مامەڵە دەردەهێنرێت و چاوەڕوانیی بازاڕ و قەرەبووی مەترسیی نوسان پێکەوە لە خۆ دەگرێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2168,5 +2338,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:23+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:30+00:00"
+  }
  }
 }

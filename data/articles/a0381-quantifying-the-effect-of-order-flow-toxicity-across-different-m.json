@@ -412,6 +412,180 @@
      "میانگین نسبت قدرمطلق بازده روزانه به حجم دلاری معاملات."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the Impact of Order Flow Toxicity on Various Markets",
+   "dek": "An educational guide on quantifying Order Flow Toxicity: How informed flow exposes market makers to adverse selection, how it is measured using the VPIN index, price impact coefficients, and the illiquidity ratio, and the extent of its impact on stocks, currencies, Treasury bonds, and cryptocurrencies using December 2026 data.",
+   "sections": [
+    {
+     "h": "Context: One-sided flows in four markets in one month",
+     "t": [
+      "December 2026 saw several clear examples of one-sided order flow. In cryptocurrency, short-term Bitcoin holders recorded a total of $14.48 billion in realized net losses over the three days of December 5, 11, and 17, and the one-month price change for Bitcoin on December 22 was -21.6%, although it rose 6.63% that same day and closed at $48,033.77.",
+      "In stocks, Micron fell about 8% in thin after-hours trading after rising more than 7% in the regular session. In currencies, USD/JPY was at 161.25 before the Federal Reserve's decision announcement on December 9, immediately reached 161.58, and closed at 161.684 on December 22; the S&P 500 also stood at 7,349.16 on December 21 with a weekly gain of 5.22% after fluctuations surrounding the Fed's decision. Market infrastructure has also changed: about 49.9% of US stock volume is executed off-exchange, and according to Cboe, 81.3% of off-exchange volume is conducted through Principal Dealers.",
+      "The common question regarding these events is what share of the order flow was \"informed\" and what cost the market maker paid for it; that is, to what extent the order flow was toxic."
+     ]
+    },
+    {
+     "h": "Concept: Adverse Selection, Flow Toxicity, and the VPIN Index",
+     "t": [
+      "A market maker faces two types of counterparties: traders who trade for liquidity reasons and traders who possess superior information. Order flow is toxic when it exposes the market maker to Adverse Selection; that is, the market maker is consistently on the side against which the price subsequently moves. The rational reaction of the market maker is to widen the spread, reduce depth, or exit entirely.",
+      "Easley, López de Prado, and O'Hara introduced the VPIN index, which is updated in \"volume time\": trades are grouped into buckets of equal volume, and in each bucket, the absolute difference between buy and sell volume is divided by the total volume; the average of this ratio over several recent buckets is the VPIN. The more persistent the imbalance, the higher the probability of informed flow and the resulting volatility.",
+      "“Liquidity built by algorithms vanishes with a single line of conditional code; in the machine age, market depth must be measured on the stormy day, not in snapshots of calm ones.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: From Order Flow to Price Impact in Each Market",
+     "t": [
+      "In currencies, Evans and Lyons showed that order flow determines exchange rates because it conveys information: their model for daily Mark-Dollar changes has an R-squared of over 60%, and $1 billion of net dollar buying raises the dollar price by 0.5%.",
+      "In stocks, Chordia, Roll, and Subrahmanyam showed that order imbalance in either direction reduces liquidity, total market returns are significantly affected by contemporaneous and lagged imbalances, and returns revert after days with severe negative imbalances and large negative returns. Amihud also showed that unexpected illiquidity has a negative relationship with contemporaneous returns, and its effect is stronger on small-cap stocks.",
+      "In Treasury bonds, a Federal Reserve note shows that excess buying or selling pressure can explain about one-quarter of day-to-day yield changes, and in the examined event, the cumulative imbalance reached over $2 billion in selling pressure, while short-term spikes usually did not exceed $1 billion.",
+      "However, the toxicity measure itself is a subject of debate: Andersen and Bondarenko showed that VPIN is a poor predictor of short-term volatility, did not peak before the 2010 flash crash but rather peaked after it, and has a mechanical relationship with trading intensity."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three measures for comparing toxicity across markets",
+     "t": [
+      "First measure, volume imbalance (VPIN or its simplified version): Suitable for centralized markets with trade-by-trade data such as cryptocurrencies and futures contracts.",
+      "Second measure, flow price impact coefficient (percentage price change per $1 billion of net flow): Suitable for the currency and Treasury bond markets where trader flow data is available.",
+      "Third measure, Amihud illiquidity ratio (absolute return divided by dollar volume): Suitable for stocks, especially for comparing the regular session and after-hours.",
+      "In each market, the measure must be reconciled with order book depth; when Bitcoin's 2% depth is about 30% lower than its previous peak, a fixed trade size creates a larger price movement."
+     ]
+    },
+    {
+     "h": "Example using today's data: Measuring toxicity in three markets",
+     "t": [
+      "Cryptocurrency, hypothetical VPIN: Consider five hypothetical volume buckets of 1,000 BTC each with buy volumes of 520, 610, 700, 820, and 450. The absolute imbalance of each bucket is |2×Buy − 1000|: 40, 220, 400, 640, and 100. The sum of 1,400 divided by the total volume of 5,000 gives a VPIN of 0.28.",
+      "Currency, price impact coefficient: The jump in USD/JPY from 161.25 to 161.58 is equivalent to 0.20%. If we use the 0.5% per $1 billion coefficient from Evans and Lyons as a baseline, this movement is equivalent to a net flow of about $0.41 billion; a purely illustrative figure, as the coefficient comes from the Mark-Dollar market and a different decade.",
+      "Stocks, Amihud ratio: Consider Micron's approximately 8% drop. If the hypothetical after-hours dollar volume is $1 billion and the hypothetical regular session dollar volume for a 7% move is $10 billion, the Amihud ratio is 8% in after-hours and 0.7% per $1 billion in the regular session; meaning the price was about 11.43 times more sensitive to flow in the thin session.",
+      "Treasury bonds: The imbalance of over $2 billion in the Federal Reserve note event was at least 2 times the usual $1 billion ceiling for short-term spikes; this simple ratio is a criterion for identifying abnormal flow."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "A high VPIN is not necessarily a precursor to a crash and may simply reflect high volume; the critique by Andersen and Bondarenko shows that relying on a single measure without testing its performance is dangerous. Classifying trades into buys and sells also contains errors, and this error enters the index directly.",
+      "Price impact coefficients are derived from a specific market and period and change with shifts in market structure, such as the migration of half of stock volume to off-exchange venues. The hypothetical parameters of these examples must be replaced with real data from each market. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Select the measure appropriate for the available data (VPIN, price impact coefficient, or Amihud) for each market.",
+    "Measure imbalance in volume time, not just hourly time.",
+    "Compare the measure with the order book depth at that exact moment.",
+    "Analyze thin sessions (after-hours, holidays, news announcements) separately.",
+    "Test the predictive performance of each measure out-of-sample."
+   ],
+   "mistakes": [
+    "Equating high volume with informed flow.",
+    "Transferring coefficients from one market and one decade to another without re-estimation.",
+    "Ignoring the buy/sell classification error in calculating imbalance.",
+    "Judging liquidity based on the snapshot of quiet days."
+   ],
+   "terms": [
+    [
+     "Order Flow Toxicity",
+     "A situation where order flow exposes the market maker to adverse selection."
+    ],
+    [
+     "VPIN",
+     "The probability of informed trading using volume synchronization; the average of buy and sell imbalance in equal volume buckets."
+    ],
+    [
+     "Adverse Selection",
+     "The loss that the less-informed party, usually the market maker, incurs from trading with a more informed party."
+    ],
+    [
+     "Amihud Illiquidity",
+     "The average ratio of absolute daily returns to dollar trading volume."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمیکردنی کاریگەری ژەهراویبوونی ڕەوتی فەرمانەکان لەسەر بازاڕە جیاوازەکان",
+   "dek": "فێرکاریی کەمیکردنی ژەهراویبوونی ڕەوتی فەرمان (Order Flow Toxicity): ئەوەی کە چۆن ڕەوتی ئاگادارانە، بازاڕساز دەخاتە بەر هەڵبژاردنی نادروست، چۆن بە پێوەرەکانی VPIN، کۆفیسیێنتی کاریگەریی نرخ و ڕێژەی نەبوونی نەختینەیی دەپێورێت و کاریگەرییەکەی لە پشک، دراو، قەواڵەی خەزێنە و دراوی دیجیتاڵیدا بە داتاکانی کانوونی یەکەمی 2026 چەندە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ڕەوتە یەک ئاڕاستەییەکان لە چوار بازاڕدا لە ماوەی یەک مانگدا",
+     "t": [
+      "کانوونی یەکەمی 2026 چەند نموونەی ئاشکرای ڕەوتی فەرمانی یەک ئاڕاستەیی هەبوو. لە دراوی دیجیتاڵیدا، خاوەنە کورتخایەنەکانی بیتکۆین لە سێ ڕۆژی 5، 11 و 17ی کانوونی یەکەمدا بە کۆی گشتی 14.48 ملیار دۆلار زیانی پوختیان تۆمار کرد و گۆڕانکاریی مانگانەی نرخی بیتکۆین لە 22ی کانوونی یەکەمدا -21.6 لەسەد بوو، هەرچەندە هەمان ڕۆژ 6.63 لەسەد گەشەی کرد و لە 48033.77 دۆلاردا داخرا.",
+      "لە پشکدا، مایکرۆن پاش گەشەی زیاتر لە 7 لەسەد لە دانیشتنی ئاساییدا، لە مامەڵە کەم قووڵییەکانی پاش بازاڕدا نزیکەی 8 لەسەد دابەزی. لە دراودا، USD/JPY پێش ڕاگەیاندنی بڕیاری فیدراڵ ڕیزێڤ لە 9ی کانوونی یەکەمدا لە 161.25 بوو و دەستبەجێ گەیشتە 161.58 و لە 22ی کانوونی یەکەمدا لە 161.684 داخرا؛ S&P 500یش پاش نوسانەکانی دەوروبەری بڕیاری فیدراڵ ڕیزێڤ، لە 21ی کانوونی یەکەمدا بە گەشەی هەفتانەی 5.22 لەسەد لە 7349.16 وەستا. لە ژێرخانی بازاڕیشدا پێکهاتەکە گۆڕاوە: نزیکەی 49.9 لەسەدی قەبارەی پشکی ئەمریکا لە دەرەوەی بۆرسەکان جێبەجێ دەکرێت و بەپێی ڕاپۆرتی Cboe، 81.3 لەسەدی قەبارەی دەرەوەی بۆرسە لە ڕێگەی مامەڵەکارە سەرەکییەکان (Principal Dealers) ئەنجام دەدرێت.",
+      "پرسیاری هاوبەشی ئەم ڕووداوانە ئەوەیە کە چ بەشێک لە ڕەوتی فەرمان «ئاگادارانە» بووە و بازاڕساز بەرامبەر بەوە چ تێچوویەکی داوە؛ واتە ڕەوتی فەرمان تا چ ڕادەیەک ژەهراوی بووە."
+     ]
+    },
+    {
+     "h": "چەمک: هەڵبژاردنی نادروست، ژەهراویبوونی ڕەوت و پێوەری VPIN",
+     "t": [
+      "بازاڕساز بەرامبەر بە دوو جۆر لایەنی مامەڵەکار دەوەستێتەوە: ئەو مامەڵەکارانەی بە هۆکاری نەختینەیی مامەڵە دەکەن و ئەو مامەڵەکارانەی زانیاریی باشتریان هەیە. ڕەوتی فەرمان کاتێک ژەهراوییە کە بازاڕساز بخاتە بەر هەڵبژاردنی نادروست (Adverse Selection)؛ واتە بازاڕساز بەردەوام لەو لایەنەدا بێت کە نرخ دواتر دژی ئەو دەجوڵێت. کاردانەوەی عەقڵانیی بازاڕساز، فراوانکردنی سپرێد، کەمکردنەوەی قووڵی یان دەرچوونی تەواوەتییە.",
+      "ئایزلی، لۆپێز دی پرادۆ و ئۆهارا پێوەری VPIN-یان ناساند کە لە «کاتی قەبارەیی»دا نوێ دەکرێتەوە: مامەڵەکان لە سەتڵگەلێکدا بە قەبارەی یەکسان پۆلێن دەکرێن و لە هەر سەتڵێکدا بەهای ڕەهای جیاوازیی قەبارەی کڕین و فرۆشتن دابەشی قەبارەی گشتی دەکرێت؛ تێکڕای ئەم ڕێژەیە لەسەر چەند سەتڵی کۆتایی هەمان VPIN-ە. هەرچەندە نایەکسانییەکە بەردەوامتر بێت، ئەگەری بوونی ڕەوتی ئاگادارانە و نوسانی بەرهەمی ئەو زیاترە.",
+      "«ئەو شلەییەی ئەلگۆریتمەکان دروستی دەکەن، بە یەک دێڕی مەرج ون دەبێت؛ لە سەردەمی ماشێندا قووڵایی بازاڕ دەبێت لە ڕۆژی گەردەلووندا بپێورێت، نەک لە وێنەی ڕۆژە ئارامەکاندا.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: لە ڕەوتی فەرمانەوە تا کاریگەریی نرخ لە هەر بازاڕێکدا",
+     "t": [
+      "لە دراودا، ئیڤانز و لیۆنز نیشانیان دا ڕەوتی فەرمان دیاریکەری نرخی دراوە، چونکە زانیاری دەگوازێتەوە: مۆدێلەکەیان بۆ گۆڕانکارییە ڕۆژانەکانی مارک-دۆلار کۆفیسیێنتی دیاریکەری زیاتر لە 60 لەسەدی هەیە و یەک ملیار دۆلار کڕینی پوختی دۆلار، نرخی دۆلار 0.5 لەسەد بەرز دەکاتەوە.",
+      "لە پشکدا، چۆردیا، ڕۆڵ و سەبرامانیام نیشانیان دا نایەکسانیی فەرمان لە هەردوو ئاڕاستەدا نەختینەیی کەمدەکاتەوە، قازانجی گشتیی بازاڕ بە توندی لە نایەکسانیی هاوکات و بە دواکەوتوو کاریگەری وەردەگرێت و پاش ڕۆژانی خاوەن نایەکسانیی نەرێنیی توند و قازانجی نەرێنیی گەورە، قازانج دەگەڕێتەوە. ئامیهۆدیش نیشانی دا نەبوونی نەختینەیی چاوەڕواننەکراو لەگەڵ قازانجی هاوکات پەیوەندیی نەرێنیی هەیە و کاریگەرییەکەی لەسەر پشکە بچووکەکان بەهێزترە.",
+      "لە قەواڵەی خەزێنەدا، یاداشتی فیدراڵ ڕیزێڤ نیشانی دەدات پەستانی کڕین یان فرۆشتنی زیادە دەتوانێت نزیکەی چارەکێکی گۆڕانکارییەکانی ڕۆژانەی قازانج ڕوون بکاتەوە و لەو ڕووداوەی لێکۆڵینەوەی لێ کراوە نایەکسانیی کۆکراوە گەیشتە زیاتر لە 2 ملیار دۆلار پەستانی فرۆشتن، لە کاتێکدا بازدانە کورتەکان بەزۆری لە 1 ملیار دۆلار تێپەڕی نەدەکرد.",
+      "بەڵام پێوەری ژەهراویبوون خۆی جێگەی مشتومڕە: ئەندەرسن و بۆندارێنکۆ نیشانیان دا VPIN پێشبینیکەرێکی لاوازە بۆ نوسانی کورتخایەن، پێش داڕمانی لەناکاوی 2010 نەگەیشتە لوتکە بەڵکو پاش ئەوە لوتکەی تۆمار کرد، و پەیوەندییەکی میکانیکی لەگەڵ چڕیی مامەڵەکاندا هەیە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ پێوەر بۆ بەراوردکردنی ژەهراویبوون لەنێوان بازاڕەکاندا",
+     "t": [
+      "پێوەری یەکەم، نایەکسانیی قەبارەیی (VPIN یان وەشانی ئاسانکراوی): گونجاو بۆ بازاڕە چەقێنراوەکان بە داتای مامەڵە-بە-مامەڵە وەک دراوی دیجیتاڵی و گرێبەستە داهاتووەکان.",
+      "پێوەری دووەم، کۆفیسیێنتی کاریگەریی نرخی ڕەوت (سەدی گۆڕانکاریی نرخ بەرامبەر بە هەر ملیار دۆلار ڕەوتی پوخت): گونجاو بۆ بازاڕی دراو و قەواڵەی خەزێنە کە داتای ڕەوتی مامەڵەکاران لەبەردەستە.",
+      "پێوەری سێیەم، ڕێژەی نەبوونی نەختینەیی ئامیهۆد (بەهای ڕەهای قازانج دابەشی قەبارەی دۆلاری): گونجاو بۆ پشک، بەتایبەت بۆ بەراوردکردنی دانیشتنی ئاسایی و پاش بازاڕ.",
+      "لە هەر بازاڕێکدا، پێوەرەکە دەبێت لەگەڵ قووڵیی دەفتەری فەرماندا هاوئاهەنگ بکرێت؛ کاتێک قووڵیی 2 لەسەدی بیتکۆین نزیکەی 30 لەسەد لە لوتکەی پێشوو کەمترە، قەبارەیەکی جێگیری مامەڵە جوڵەیەکی نرخیی گەورەتر دروست دەکات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پێوانی ژەهراویبوون لە سێ بازاڕدا",
+     "t": [
+      "دراوی دیجیتاڵی، VPIN-ی گریمانەیی: پێنج سەتڵی قەبارەیی گریمانەیی هەر کامیان 1000 بیتکۆین بە قەبارەی کڕینی 520، 610، 700، 820 و 450 لەبەرچاو بگرن. بەهای ڕەهای نایەکسانیی هەر سەتڵێک یەکسانە بە |2×کڕین − 1000|: 40، 220، 400، 640 و 100. کۆی 1400 دابەشی قەبارەی گشتی 5000، VPIN-ی 0.28 دەدات.",
+      "دراو، کۆفیسیێنتی کاریگەریی نرخ: بازدانی USD/JPY لە 161.25 بۆ 161.58 یەکسانە بە 0.20 لەسەد. ئەگەر کۆفیسیێنتی 0.5 لەسەد بەرامبەر بە هەر ملیار دۆلارەکەی ئیڤانز و لیۆنز بکەینە بنەما، ئەم جوڵەیە یەکسانە بە ڕەوتی پوختی نزیکەی 0.41 ملیار دۆلار؛ ژمارەیەک تەنها بۆ نواندن، چونکە کۆفیسیێنتەکە لە بازاڕی مارک-دۆلار و دەیەیەکی ترەوە هاتووە.",
+      "پشک، ڕێژەی ئامیهۆد: دابەزینی نزیکەی 8 لەسەدی مایکرۆن لەبەرچاو بگرن. ئەگەر قەبارەی دۆلاریی گریمانەیی پاش بازاڕ 1 ملیار دۆلار و قەبارەی دۆلاریی گریمانەیی دانیشتنی ئاسایی بۆ جوڵەیەکی 7 لەسەدی 10 ملیار دۆلار بێت، ڕێژەی ئامیهۆد لە پاش بازاڕدا 8 لەسەد و لە دانیشتنی ئاساییدا 0.7 لەسەد بەرامبەر بە هەر ملیار دۆلارێکە؛ واتە نرخ لە دانیشتنی کەم قووڵیدا نزیکەی 11.43 هێندە هەستیارتر بووە بەرامبەر بە ڕەوت.",
+      "قەواڵەی خەزێنە: نایەکسانیی زیاتر لە 2 ملیار دۆلاری لە ڕووداوی یاداشتی فیدراڵ ڕیزێڤدا لانیکەم 2 هێندەی سەقفی ئاسایی 1 ملیار دۆلاری بازدانە کورتەکان بوو؛ هەمان ئەم ڕێژە سادەیە، پێوەرێکە بۆ ناسینەوەی ڕەوتی نائاسایی."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "VPIN-ی بەرز بە مەرج نییە پێشەکیی داڕمان بێت و لەوانەیە تەنها ڕەنگدانەوەی قەبارەی بەرز بێت؛ ڕەخنەی ئەندەرسن و بۆندارێنکۆ نیشانی دەدات پشت بەستن بە پێوەرێک بەبێ تاقیکردنەوەی کارکردییەکەی مەترسیدارە. پۆلێنکردنی مامەڵەکان بۆ کڕین و فرۆشتنیش هەڵەی هەیە و ئەم هەڵەیە ڕاستەوخۆ دەچێتە ناو پێوەرەکەوە.",
+      "کۆفیسیێنتەکانی کاریگەریی نرخ لە بازاڕ و ماوەیەکی تایبەتەوە بەدەست هاتوون و بە گۆڕانی پێکهاتەی بازاڕ، وەک گواستنەوەی نیوەی قەبارەی پشک بۆ دەرەوەی بۆرسەکان، دەگۆڕێن. پارامەترە گریمانەییەکانی ئەم نموونانە دەبێت بە داتای ڕاستەقینەی هەر بازاڕێک جێگۆڕکێ بکرێن. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "بۆ هەر بازاڕێک پێوەری گونجاو لەگەڵ داتای بەردەست (VPIN، کۆفیسیێنتی کاریگەریی نرخ یان ئامیهۆد) هەڵبژێرە.",
+    "نایەکسانی لە کاتی قەبارەییدا بپێوە، نەک تەنها کاتی کاتژمێری.",
+    "پێوەرەکە لەگەڵ قووڵیی دەفتەری فەرمان لە هەمان ساتدا بەراورد بکە.",
+    "دانیشتنە کەم قووڵییەکان (پاش بازاڕ، پشووەکان، ڕاگەیاندنی هەواڵ) بە جیا شیکاری بکە.",
+    "کارکردی پێشبینیکردنی هەر پێوەرێک لە دەرەوەی نموونە تاقی بکەرەوە."
+   ],
+   "mistakes": [
+    "بە یەک زانینی قەبارەی بەرز لەگەڵ ڕەوتی ئاگادارانە.",
+    "گواستنەوەی کۆفیسیێنتەکانی بازاڕێک و دەیەیەک بۆ بازاڕێکی تر بەبێ دووبارە خەمڵاندن.",
+    "پشتگوێخستنی هەڵەی پۆلێنکردنی کڕین و فرۆشتن لە ژماردنی نایەکسانیدا.",
+    "بڕیاردان لەسەر نەختینەیی بەپێی وێنەی ڕۆژە ئارامەکان."
+   ],
+   "terms": [
+    [
+     "Order Flow Toxicity",
+     "دۆخێک کە ڕەوتی فەرمان بازاڕساز دەخاتە بەر هەڵبژاردنی نادروست."
+    ],
+    [
+     "VPIN",
+     "ئەگەری مامەڵەی ئاگادارانە بە هاوکاتکردنی قەبارەیی؛ تێکڕای نایەکسانیی کڕین و فرۆشتن لە سەتڵە قەبارەییە یەکسانەکاندا."
+    ],
+    [
+     "Adverse Selection",
+     "زیانێک کە لایەنی کەم زانیار، بەزۆری بازاڕساز، لە مامەڵەکردن لەگەڵ لایەنی ئاگادارتر تووشی دەبێت."
+    ],
+    [
+     "Amihud Illiquidity",
+     "تێکڕای ڕێژەی بەهای ڕەهای قازانجی ڕۆژانە بە قەبارەی دۆلاریی مامەڵەکان."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2164,5 +2338,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:08:41+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:08:48+00:00"
+  }
  }
 }

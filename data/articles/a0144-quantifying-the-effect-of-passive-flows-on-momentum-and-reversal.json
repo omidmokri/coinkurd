@@ -385,6 +385,178 @@
      "تمایل بخشی از بازدهٔ کوتاه‌مدت به بازگشت؛ در سهام با مالکیت ETF بالا قوی‌تر دیده شده است."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the impact of passive flows on momentum and reversal anomalies",
+   "dek": "An educational guide on quantifying the three channels through which passive fund and ETF flows shape stock momentum and reversal, with a step-by-step calculation based on 2026 flows and the December Nasdaq 100 rebalancing.",
+   "sections": [
+    {
+     "h": "Context: A year with $2 trillion in ETF inflows",
+     "t": [
+      "In 2026, investors poured approximately $2 trillion into U.S. funds and exchange-traded products (ETFs); nearly 40% more than in 2025. Equity funds attracted about $1.3 trillion, compared to $921.4 billion the previous year.",
+      "The distribution of this capital was highly asymmetric: small-cap funds received only $20.8 billion, about 30% less than the five-year average, and for every $1 of inflow into small-caps, $41 went to large-caps.",
+      "Site data reflects this same picture in pricing: in the week ending December 21, the Nasdaq 100 closed up 7.5%, the S&P 500 up 5.22%, and the Russell 2000 up 2.87%. Simultaneously, the annual Nasdaq 100 rebalancing was executed prior to the December 21 market open, and new companies were added to the index.",
+      "On the other hand, the Russell 1000 Value index outperformed the Growth index by more than 28 basis points; this indicates that index flows and style rotation are simultaneously active in the market, and isolating the effect of each on anomalies requires quantitative tools."
+     ]
+    },
+    {
+     "h": "Concept: What passive flow adds to price",
+     "t": [
+      "The momentum anomaly refers to the persistence of relative returns of past winners and losers over a medium-term horizon; the reversal anomaly refers to the portion of these returns that reverts over short or long horizons. The question is whether passive money, which buys based on index weight rather than valuation, strengthens or weakens these two phenomena.",
+      "In theory, market-cap-weighted flow does not change relative prices; each stock is purchased in proportion to its value. The effect enters through three channels: the shift of money from active to passive funds, buying or selling pressure during index events such as inclusions and exclusions, and the ETF arbitrage mechanism that transmits non-fundamental shocks to underlying stocks.",
+      "“In the market, the crowd is a herd spooked by the sound of its own hooves; the faster it runs, the more terrifying the sound.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Flow, co-movement, and reversal",
+     "t": [
+      "Vayanos and Woolley (2013) in the Review of Financial Studies presented a theory for momentum and reversal based on money flow between investment funds. In this model, flows begin with changes in fund manager performance and, in addition to momentum and reversal, create co-movement, lead-lag effects, and price acceleration; the current shift from active to passive funds is a clear example of such inter-fund flows.",
+      "Ben-David, Franzoni, and Moussawi (2018) in the Journal of Finance showed that stocks with higher ETF ownership have significantly higher volatility, ETF ownership increases negative price autocorrelation, and these stocks earn a risk premium of up to 56 basis points per month. Negative autocorrelation is the signature of short-term reversal.",
+      "Research from Stanford University on the \"dark side of ETFs\" linked increased ETF ownership to higher transaction costs, increased co-movement of stock returns with the market and industry, a decrease in the future earnings response coefficient, and a reduction in the number of covering analysts; meaning prices contain less fundamental information.",
+      "Lou and Polk (2022) introduced the \"Comomentum\" metric to measure arbitrageur crowding: when the abnormal correlation between momentum stocks is high, their returns revert sharply. Daniel and Moskowitz (2016) also showed that momentum crashes occur in panic states, following market declines and during high volatility, and a dynamic strategy nearly doubles the alpha and Sharpe ratio."
+     ]
+    },
+    {
+     "h": "Analytical framework: Separating the effect of flow from information",
+     "t": [
+      "For each stock, include the share of ETF and index fund ownership as a control variable in the momentum return regression and measure momentum separately in stocks with high and low passive ownership.",
+      "Mark index events (rebalancing, fast entry, exclusion) with a specific time window; remove returns around these events from the momentum signal or analyze them separately.",
+      "Construct a crowding index: the correlation of residual returns of winner stocks with each other; a high level is a warning of reversal.",
+      "Monitor market conditions using volatility and recent drawdowns, as momentum crashes are concentrated in these states.",
+      "Record the flow gap between large-cap and small-cap companies every month; this gap explains part of the relative size return without fundamental change."
+     ]
+    },
+    {
+     "h": "Example using today's data: Flow pressure on large-caps and an index event",
+     "t": [
+      "Step 1, implicit inflow to large-caps: If for every $1 of inflow into small-cap funds, $41 went to large-caps, and small-cap inflow was $20.8 billion, the implicit inflow to large-caps is approximately $852.8 billion; that is 65.6% of the $1.3 trillion inflow into equity funds.",
+      "Step 2, weekly return gap: The weekly growth of the Nasdaq 100 minus the Russell 2000 is 4.63 percentage points, and the S&P 500 minus the Russell 2000 is 2.35 percentage points. This gap is consistent with the direction of the flow, but does not prove a causal relationship on its own.",
+      "Step 3, index inclusion event: Suppose the tracking assets of an index are $500 billion, the weight of the new stock is 0.5%, and its average daily trading volume is $1 billion (all hypothetical). The forced demand is $2.5 billion, equivalent to 2.5 full days of the stock's trading, at a specific time; pressure that creates directional movement before the event and potential reversal after it.",
+      "Step 4, scale of the ETF risk premium: The premium of up to 56 basis points per month reported by Ben-David et al., on an annual basis and without compounding, equals 672 basis points or 6.72%; this magnitude shows that flow-induced volatility is priced risk and should not be equated with momentum alpha."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The coincidence of the flow gap and the return gap is not proof of causality; earnings growth and industry narratives can also create the same pattern. Without a control group and an event window, the effect of flow is overestimated.",
+      "Momentum in stocks with high passive ownership may be more a matter of flow pressure than information; such momentum reverts faster if the flow stops and joins momentum crashes in panic states.",
+      "Fund ownership data is published with a lag and does not accurately show daily flow; conclusions from one week or one event are not generalizable. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have included the passive ownership share of each stock as a control variable.",
+    "I have separated index events from the momentum sample.",
+    "I have calculated and monitored the crowding metric (Comomentum).",
+    "I have recorded the large-cap and small-cap flow gap monthly.",
+    "I have checked the volatility status and recent market drawdown before interpreting momentum."
+   ],
+   "mistakes": [
+    "Assuming that market-cap-weighted flow has no effect on relative price.",
+    "Equating the ETF-induced volatility risk premium with momentum alpha.",
+    "Ignoring reversal after index inclusion and exclusion events.",
+    "Drawing causal conclusions from the coincidence of one week of data."
+   ],
+   "terms": [
+    [
+     "Passive Flows",
+     "Money that enters or exits stocks based on index rules and the weight of its components, rather than valuation."
+    ],
+    [
+     "Comomentum",
+     "Abnormal correlation of momentum stock returns with each other; a metric for arbitrageur crowding."
+    ],
+    [
+     "Short-term Reversal",
+     "The tendency of a portion of short-term returns to revert; observed to be stronger in stocks with high ETF ownership."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمکردنەوەی کاریگەریی تەوژمە ناچالاکەکان لەسەر ئەنۆمالییەکانی مۆمێنتەم و گەڕانەوە",
+   "dek": "فێرکاریی کەمکردنەوەی ئەو سێ کەناڵەی کە تەوژمی سندوقە ناچالاکەکان و ETFەکان لە ڕێگەیانەوە مۆمێنتەم و گەڕانەوەی پشکەکان دروست دەکەن، بە ئەنجامدانی حیساباتی هەنگاو بە هەنگاو لەسەر تەوژمەکانی ٢٠٢٦ و ڕێکخستنەوەی دیسەمبەری ناسداک ١٠٠.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ساڵێک بە ٢ تریلیۆن دۆلار هاتنەناوەوە بۆ ناو ETFەکان",
+     "t": [
+      "سەرمایەگوزاران لە ٢٠٢٦ نزیکەی ٢ تریلیۆن دۆلاریان خستە ناو سندوقەکان و بەرهەمە مامەڵەپێکراوەکانی ئەمریکا (ETF)؛ نزیکەی ٤٠٪ زیاتر لە ٢٠٢٥. سندوقەکانی پشک نزیکەی ١.٣ تریلیۆن دۆلاریان ڕاکێشا، بەرامبەر بە ٩٢١.٤ ملیار دۆلاری ساڵی پێشوو.",
+      "دابەشکردنی ئەم پارەیە بە شێوەیەکی نایەکسان بوو: سندوقی کۆمپانیا بچووکەکان تەنها ٢٠.٨ ملیار دۆلاریان وەرگرت، نزیکەی ٣٠٪ کەمتر لە تێکڕای پێنج ساڵە، و بەرامبەر بە هەر ١ دۆلار کە چووە ناو کۆمپانیا بچووکەکان، ٤١ دۆلار چووە ناو کۆمپانیا گەورەکان.",
+      "داتاکانی سایت هەمان وێنە لە نرخدا نیشان دەدەن: لە هەفتەی کۆتایی ٢١ی دیسەمبەر، ناسداک ١٠٠ بە ٧.٥٪، S&P 500 بە ٥.٢٢٪ و ڕاسڵ ٢٠٠٠ بە ٢.٨٧٪ گەشە داخراون. هاوکات ڕێکخستنەوەی ساڵانەی ناسداک ١٠٠ پێش کردنەوەی بازاڕ لە ٢١ی دیسەمبەر جێبەجێ کرا و کۆمپانیا تازەکان بوونە بەشێک لە پێوەرەکە.",
+      "لە لایەکی ترەوە، پێوەری بەهای ڕاسڵ ١٠٠٠ زیاتر لە ٢٨ خاڵی سەدی لە پێوەری گەشە پێشتر بوو؛ واتە تەوژمەکانی پێوەر و گۆڕانی شێوازی مامەڵە هاوکات لە بازاڕدا چالاکن و جیاکردنەوەی کاریگەریی هەر یەکێکیان لەسەر ئەنۆمالییەکان پێویستی بە ئامێری چەندایەتی هەیە."
+     ]
+    },
+    {
+     "h": "چەمک: تەوژمی ناچالاک چی بۆ نرخ زیاد دەکات",
+     "t": [
+      "ئەنۆمالیی مۆمێنتەم واتە بەردەوامیی قازانجی ڕێژەییی براوەکان و دۆڕاوەکانی پێشوو لە ئاسۆی مامناوەنددا؛ ئەنۆمالیی گەڕانەوە (Reversal) واتە بەشێک لەم قازانجە لە ئاسۆی کورت یان درێژدا دەگەڕێتەوە. پرسیارەکە ئەوەیە کە پارەی ناچالاک، کە لەسەر بنەمای کێشی پێوەر و نەک هەڵسەنگاندنی بەها دەکڕێت، ئەم دوو دیاردەیە بەهێز دەکات یان لاواز.",
+      "تەوژمی کێشکراو بە بەهای بازاڕ، لە تیۆریدا نرخە ڕێژەیییەکان ناگۆڕێت؛ هەر پشکێک بە ڕێژەی بەهاکەی دەکڕدرێت. کاریگەرییەکە لە سێ کەناڵەوە دێت: گواستنەوەی پارە لە سندوقە چالاکەکانەوە بۆ ناچالاکەکان، فشاری کڕین یان فرۆشتن لە ڕووداوەکانی پێوەر وەک هاتنەناوەوە و دەرچوون، و میکانیزمی ئاربیترژی ETF کە شۆکە نا-بنەماییەکان دەگوازێتەوە بۆ پشکە بنەڕەتییەکان.",
+      "«جەماوەر لە بازاڕدا ڕانەمەڕێکە کە لە دەنگی پێی خۆی دەسڵەمێتەوە؛ تا خێراتر ڕابکات، دەنگەکە ترسناکتر دەبێت.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: تەوژم، هاو-جووڵەیی و گەڕانەوە",
+     "t": [
+      "وایانۆس و وولی (٢٠١٣) لە Review of Financial Studies تیۆرییەکیان بۆ مۆمێنتەم و گەڕانەوە لەسەر بنەمای تەوژمی پارە لە نێوان سندوقەکانی سەرمایەگوزاری پێشکەش کرد. لەم مۆدێلەدا تەوژمەکان بە گۆڕانی کارایی بەڕێوەبەری سندوقەکان دەست پێ دەکەن و جگە لە مۆمێنتەم و گەڕانەوە، هاو-جووڵەیی، کاریگەریی پێش و پاش و توندکردنی جووڵەی نرخەکانیش دروست دەکەن؛ گواستنەوەی ئەمڕۆ لە سندوقە چالاکەکانەوە بۆ ناچالاکەکان نموونەیەکی ڕوونی هەمان تەوژمە نێوان-سندوقییەکانە.",
+      "بن-دەیڤید، فرانتسۆنی و مووسەوی (٢٠١٨) لە Journal of Finance نیشانیان دا پشکەکانی خاوەندارێتیی ETFی بەرزتر، نوسانی بە شێوەیەکی بەرچاو زیاتریان هەیە، خاوەندارێتیی ETF خۆ-هاوبەشیی نەرێنیی نرخ زیاد دەکات و ئەم پشکانە قازانجی مەترسی تا ٥٦ خاڵی بنەڕەتی لە مانگێکدا بەدەست دەهێنن. خۆ-هاوبەشیی نەرێنی هەمان ئیمزای گەڕانەوەی کورت-خایەنە.",
+      "توێژینەوەیەکی زانکۆی ستانفۆرد لەسەر «ڕووی تاریکی ETFەکان» زیادبوونی خاوەندارێتیی ETFی بە تێچووی مامەڵەی بەرزتر، زیادبوونی هاوکاتیی قازانجی پشک لەگەڵ بازاڕ و پیشەسازی، کەمبوونەوەی هاوکۆلکەی کاردانەوەی قازانجی داهاتوو و کەمبوونەوەی ژمارەی شیکارانی چاودێر بەستەوە؛ واتە نرخەکان زانیاریی بنەمایی کەمتریان لە خۆ گرتووە.",
+      "لۆ و پۆڵک (٢٠٢٢) پێوەری «هاو-مۆمێنتەم» (Comomentum)یان بۆ پێوانی قەرەباڵغیی ئاربیترژکاران ناساند: کاتێک هاوبەشیی نائاسایی لە نێوان پشکەکانی مۆمێنتەم بەرزە، قازانجەکەیان بە توندی دەگەڕێتەوە. دانیێڵ و مووسکۆویتز (٢٠١٦)یش نیشانیان دا کە داڕمانی مۆمێنتەم لە دۆخی تۆقیندا، دوای دابەزینی بازاڕ و کاتی نوسانی بەرز ڕوو دەدەن و ستراتیژییەکی پویا ئەلفا و ڕێژەی شارپ نزیکەی دوو هێندە دەکات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: جیاکردنەوەی کاریگەریی تەوژم لە زانیاری",
+     "t": [
+      "بۆ هەر پشکێک، پشکی خاوەندارێتیی ETF و سندوقە پێوەرییەکان وەک گۆڕاوێکی کۆنترۆڵ لە ڕێگرێسیۆنی قازانجی مۆمێنتەم دابنێ و مۆمێنتەم بە جیا لە پشکەکانی خاوەندارێتیی ناچالاکی بەرز و نزمدا بپێوە.",
+      "ڕووداوەکانی پێوەر (ڕێکخستنەوە، هاتنەناوەوەی خێرا، دەرچوون) بە پەنجەرەی کاتی دیاریکراو نیشانە بکە؛ قازانجی دەوروبەری ئەم ڕووداوانە لە سیگناڵی مۆمێنتەم بسڕەوە یان بە جیا شیکاری بکە.",
+      "پێوەری قەرەباڵغی دروست بکە: هاوبەشیی قازانجە ماوەتەوەکانی پشکە براوەکان لەگەڵ یەکتر؛ بەرزبوونی ئەوە هۆشداریی گەڕانەوەیە.",
+      "دۆخی بازاڕ بە نوسان و دابەزینی ئەم دواییە چاودێری بکە، چونکە داڕمانی مۆمێنتەم لە هەمان دۆخدا چڕ بووەتەوە.",
+      "کەلێنی تەوژم لە نێوان کۆمپانیا گەورە و بچووکەکاندا هەر مانگێک تۆمار بکە؛ ئەم کەلێنە بەشێک لە قازانجی ڕێژەییی قەبارە بەبێ گۆڕانی بنەمایی ڕوون دەکاتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: فشاری تەوژم لەسەر کۆمپانیا گەورەکان و ڕووداوێکی پێوەر",
+     "t": [
+      "هەنگاوی ١، هاتنەناوەوەی ناڕاستەوخۆ بۆ کۆمپانیا گەورەکان: ئەگەر بەرامبەر بە هەر ١ دۆلار هاتنەناوەوە بۆ سندوقە بچووکەکان ٤١ دۆلار چووبێتە لای گەورەکان و هاتنەناوەوەی بچووکەکان ٢٠.٨ ملیار دۆلار بووبێت، هاتنەناوەوەی ناڕاستەوخۆی گەورەکان نزیکەی ٨٥٢.٨ ملیار دۆلارە؛ واتە ٦٥.٦٪ لە ١.٣ تریلیۆن دۆلاری هاتنەناوەوەی سندوقەکانی پشک.",
+      "هەنگاوی ٢، کەلێنی قازانجی هەفتانە: گەشەی هەفتانەی ناسداک ١٠٠ کەمکردنەوەی ڕاسڵ ٢٠٠٠ یەکسانە بە ٤.٦٣ خاڵی سەدی و S&P 500 کەمکردنەوەی ڕاسڵ ٢٠٠٠ یەکسانە بە ٢.٣٥ خاڵی سەدی. ئەم کەلێنە لەگەڵ ئاڕاستەی تەوژم گونجاوە، بەڵام بە تەنها پەیوەندیی هۆکاریی نەسەلمێنێت.",
+      "هەنگاوی ٣، ڕووداوی هاتنەناوەوە بۆ پێوەر: گریمانە بکە سەرمایەکانی شوێنکەوتووی پێوەرێک ٥٠٠ ملیار دۆلار، کێشی پشکی تازەهاتوو ٠.٥٪ و تێکڕای قەبارەی مامەڵەی ڕۆژانەی ١ ملیار دۆلار بێت (هەمووی گریمانەیین). داواکاریی ناچاری ٢.٥ ملیار دۆلار، واتە بەرامبەر بە ٢.٥ ڕۆژی مامەڵەی تەواوی پشکەکە، لە کاتێکی دیاریکراودایە؛ فشارێک کە پێش ڕووداوەکە جووڵەی هاوئاڕاستە و دوای ئەو ئەگەری گەڕانەوە دروست دەکات.",
+      "هەنگاوی ٤، پێوانەی قازانجی مەترسیی ETF: قازانجی تا ٥٦ خاڵی بنەڕەتی لە مانگێکدا کە بن-دەیڤید و هاوکارانی ڕاپۆرتیان کرد، لە پێوانەی ساڵانە و بەبێ تێکەڵکردن یەکسانە بە ٦٧٢ خاڵی بنەڕەتی یان ٦.٧٢٪؛ ئەم گەورەییە نیشان دەدات نوسانی بەرهەمی تەوژم، مەترسییەکی نرخ-دانراوە و نابێت لەگەڵ ئەلفای مۆمێنتەم تێکەڵ بکرێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "هاوکاتیی کەلێنی تەوژم و کەلێنی قازانج هۆکاری هۆکارێتی نییە؛ گەشەی قازانج و گێڕانەوە پیشەسازییەکانیش دەتوانن هەمان نەخشە دروست بکەن. بەبێ گرووپی کۆنترۆڵ و پەنجەرەی ڕووداو، کاریگەریی تەوژم بە زیادە مەزەندە دەکرێت.",
+      "مۆمێنتەم لەو پشکانەی خاوەندارێتیی ناچالاکی بەرزیان هەیە لەوانەیە زیاتر لە جۆری فشاری تەوژم بێت نەک زانیاری؛ مۆمێنتەمێکی لەو جۆرە لە کاتی وەستانی تەوژمدا خێراتر دەگەڕێتەوە و لە دۆخی تۆقیندا دەچێتە پاڵ داڕمانی مۆمێنتەم.",
+      "داتاکانی خاوەندارێتیی سندوقەکان بە دواکەوتنەوە بڵاو دەبنەوە و تەوژمی ڕۆژانە بە وردی نیشان نادەن؛ دەرەنجامگرتن لە یەک هەفتە یان یەک ڕووداو، گشتگیر ناکرێت. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پشکی خاوەندارێتیی ناچالاکی هەر پشکێکم وەک گۆڕاوێکی کۆنترۆڵ داناوە.",
+    "ڕووداوەکانی پێوەرم لە نموونەی مۆمێنتەم جیا کردووەتەوە.",
+    "پێوەری قەرەباڵغی (هاو-مۆمێنتەم)م حیساب و چاودێری کردووە.",
+    "کەلێنی تەوژمی کۆمپانیا گەورە و بچووکەکانم بە مانگانە تۆمار کردووە.",
+    "دۆخی نوسان و دابەزینی ئەم دواییەی بازاڕم پێش شیکاریی مۆمێنتەم پشکنیوە."
+   ],
+   "mistakes": [
+    "گریمانەی ئەوەی کە تەوژمی کێشکراو بە بەهای بازاڕ هیچ کاریگەرییەکی لەسەر نرخی ڕێژەیی نییە.",
+    "تێکەڵکردنی قازانجی مەترسیی نوسانی بەرهەمی ETF لەگەڵ ئەلفای مۆمێنتەم.",
+    "پشتگوێخستنی گەڕانەوە دوای ڕووداوەکانی هاتنەناوەوە و دەرچوونی پێوەر.",
+    "دەرەنجامی هۆکاری لە هاوکاتیی یەک هەفتەی داتا."
+   ],
+   "terms": [
+    [
+     "Passive Flows",
+     "پارەیەک کە لەسەر بنەمای یاساکانی پێوەر و کێشی پێکهاتەکانی، نەک هەڵسەنگاندنی بەها، دەچێتە ناو پشکەکان یان لێیان دەردەچێت."
+    ],
+    [
+     "Comomentum",
+     "هاوبەشیی نائاسایی قازانجی پشکەکانی مۆمێنتەم لەگەڵ یەکتر؛ پێوەرێک بۆ قەرەباڵغیی ئاربیترژکاران."
+    ],
+    [
+     "Short-term Reversal",
+     "ئارەزووی بەشێک لە قازانجی کورت-خایەن بۆ گەڕانەوە؛ لە پشکەکانی خاوەندارێتیی ETFی بەرزدا بەهێزتر بینراوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2097,5 +2269,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:08:55+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:01+00:00"
+  }
  }
 }

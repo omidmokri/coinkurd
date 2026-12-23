@@ -415,6 +415,174 @@
      "منحنی قیمت آتی‌های VIX در سررسیدهای مختلف که شیب آن قیمت ریسک واریانس را منعکس می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Hedging strategies using volatility derivative products",
+   "dek": "Understand why VIX futures and options are effective insurance during crises and costly during calm periods, and calculate the hedge ratio, number of contracts, and contango cost step-by-step using December 2026 data.",
+   "sections": [
+    {
+     "h": "Context: The decline of the fear index from 36 to 17 in one month",
+     "t": [
+      "The VIX volatility index reached nearly 36 on November 20, 2026, closed at approximately 26 on December 10 after a 26.5% jump in a single session, and stood at 17.0 on December 21 according to site data; the one-month change is -52.63% and the one-week change is -30.92%. The 12-month average of the index has been approximately 18.5.",
+      "In the week of December 7 to 11, the S&P 500 index closed at 7066.17 with a 3.16% decline, and the VIX rose 7.29% to 23.25. One week later, the S&P 500 reached 7301.33 with a 3.33% gain, and the VIX closed at 17.39. This rapid fluctuation in the price of insurance forms the main question of this article: when is hedging with volatility derivatives cheap and when is it expensive?",
+      "In the VIX futures market, according to the Commodity Futures Trading Commission (CFTC) Commitments of Traders report as of December 8, non-commercial traders held 80,529 long contracts and 108,685 short contracts, with total open interest at 313,638 contracts."
+     ]
+    },
+    {
+     "h": "Concept: Volatility as an insurance asset and its carrying cost",
+     "t": [
+      "The VIX is the 30-day implied volatility of S&P 500 options and is not tradable itself; the hedging instrument is the VIX futures contract, options on the VIX, or a variance swap. The negative correlation of VIX changes with stock returns makes these instruments a portfolio insurance.",
+      "However, insurance is not free. The difference between implied variance and realized variance is called the Variance Risk Premium; the insurance buyer pays this premium on average. In futures contracts, this cost appears as contango: the futures price is higher than the expected VIX level, and if the index remains constant, the futures price slides toward the spot price.",
+      "“A volatility number tells you how hard you'll be shaken, not why you should still be on board; models measure instability and leave meaning to us.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: The value of hedging in a crisis, its cost in calm periods",
+     "t": [
+      "Szado, in a study of the 2008 crisis, showed that adding 2.5% VIX futures to a portfolio improved the period return from -20% to -16%, and adding 10% improved it to -4%; the maximum drawdown also decreased from -32% to -14%.",
+      "Bollerslev, Tauchen, and Zhou showed that the variance risk premium explains a non-negligible portion of stock market return variations after 1990. Ang et al. also found that stocks sensitive to aggregate market volatility shocks have lower average returns; meaning the market accepts lower returns for insurance-like assets.",
+      "Johnson showed that the slope of the VIX term structure contains information about the price of variance risk, rather than predicting VIX changes, and predicts the excess returns of VIX futures and variance swaps. Whaley's research on tradable volatility products also described the \"contango trap\": the price of these products systematically declines over time.",
+      "On the put option side, AQR research showed that protective put options have had little efficacy in reducing drawdowns and, due to path dependency and high costs resulting from the volatility risk premium, have sometimes exacerbated losses; a simple alternative is static position sizing."
+     ]
+    },
+    {
+     "h": "Analytical framework: Measuring the hedge ratio and cost budget",
+     "t": [
+      "Measure empirical sensitivity: Divide the percentage change in the VIX by the percentage change in the stock index over a specific period and apply the unit (point) change of the VIX to the dollar value of the contract.",
+      "Obtain the number of contracts by dividing the target portfolio loss by the profit per contract in the same scenario; the multiplier for each contract is $1000 per index point.",
+      "Budget the carrying cost separately: Multiply the difference between the futures and spot prices by the number of contracts and the multiplier, and compare it with the expected annual return of the portfolio.",
+      "Read the slope of the term structure before entering; a steep contango means insurance is more expensive."
+     ]
+    },
+    {
+     "h": "Example using today's data: Hedging a hypothetical portfolio with VIX futures",
+     "t": [
+      "Step 1, insurance price path: From 26 on December 10 to 17.0 on December 21, the VIX has changed by -34.62%.",
+      "Step 2, sensitivity of the week of December 7 to 11: The VIX was 23.25 at the end of the week with a 7.29% rise, so the level at the start of the week was approximately 21.67, an increase of 1.58 points. The ratio of the percentage change in VIX to the stock index decline is 2.31 times.",
+      "Step 3, number of contracts: For a hypothetical $1,000,000 portfolio, a 3.16% decline equals $31,600. Each contract yielded $1,580 in profit that same week, so 20 contracts were needed for full compensation. The nominal value of this amount at the current level of 17.0 is $340,000, which is 34% of the portfolio; much higher than the 2.5% to 10% weight in Szado's study, because that week's jump was small.",
+      "Step 4, carrying cost: If the next month's futures price is hypothetically 1.5 points higher than the spot and the VIX remains constant, the monthly slippage of 20 contracts is $30,000, which is 3% of the portfolio. Three months of holding costs 9%; more than the 8.48% one-year return of the S&P 500.",
+      "Step 5, market position: The net position of non-commercials is -28,156 contracts, and their short position constitutes 34.7% of total open interest; meaning a large part of the market is on the short side of insurance."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "The hedge ratio was derived from a specific week; in a real crisis, the VIX jump could be several times higher, leading to over-hedging with 20 contracts, or in a calm stock decline, the VIX might remain almost flat, providing no profit from the hedge.",
+      "The VIX futures contract depends on the expected level of the index at maturity, not today's spot number; using 17.0 instead of the actual futures price makes the nominal value and cost an approximation. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Measure VIX sensitivity to the stock index over several different periods, not just one week.",
+    "Use the $1000 multiplier per point when calculating nominal value.",
+    "Record the contango cost separately as a monthly budget.",
+    "Read the slope of the VIX term structure before entering.",
+    "Compare static position sizing as an alternative."
+   ],
+   "mistakes": [
+    "Holding VIX futures permanently without accounting for slippage caused by contango.",
+    "Calculating nominal value using the VIX spot number instead of the futures contract price.",
+    "Buying insurance after a fear index jump, when it is most expensive.",
+    "Assuming that protective put options always reduce drawdowns."
+   ],
+   "terms": [
+    [
+     "Variance Risk Premium",
+     "The difference between implied variance and realized variance; the average cost that a volatility insurance buyer pays."
+    ],
+    [
+     "Contango",
+     "A situation where the futures price is higher than the spot price or the expected level and slides down toward it over time."
+    ],
+    [
+     "VIX Term Structure",
+     "The curve of VIX futures prices at different maturities, the slope of which reflects the price of variance risk."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی هێجینگ بە بەکارهێنانی بەرهەمە دەرچووەکانی نوسان",
+   "dek": "تێبگە لەوەی بۆچی گرێبەستەکانی داهاتوو (Futures) و بژاردەکانی (Options) VIX لە کاتی قەیراندا بیمەیەکی کاریگەرن و لە کاتی ئارامیدا تێچوویەکی زۆریان هەیە، هەروەها بە بەکارهێنانی داتای کانوونی یەکەمی 2026، ڕێژەی پۆشینی ریسک، ژمارەی گرێبەستەکان و تێچووی کانتانگۆ بە شێوەی هەنگاو بە هەنگاو حیساب بکە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دابەزینی پێوەری ترس لە 36 بۆ 17 لە ماوەی یەک مانگدا",
+     "t": [
+      "پێوەری نوسانی VIX لە 20ی تشرینی دووەمی 2026 گەیشتە نزیکەی 36، لە 10ی کانوونی یەکەمدا بە بازدانێکی 26.5 لەسەدی لە یەک دانیشتندا لە دەوروبەری 26 داخرا و بەپێی داتای ماڵپەڕەکە لە 21ی کانوونی یەکەمدا لەسەر 17.0 وەستا؛ گۆڕانکاریی یەک مانگە -52.63 لەسەد و گۆڕانکاریی یەک هەفتەیی -30.92 لەسەد بووە. تێکڕای 12 مانگەی پێوەرەکە نزیکەی 18.5 بووە.",
+      "لە هەفتەی 7 بۆ 11ی کانوونی یەکەمدا پێوەری S&P 500 بە دابەزینی 3.16 لەسەد لەسەر 7066.17 داخرا و VIX بە گەشەی 7.29 لەسەد گەیشتە 23.25. هەفتەیەک دواتر S&P 500 بە گەشەی 3.33 لەسەد گەیشتە 7301.33 و VIX لەسەر 17.39 داخرا. ئەم نوسانە خێرایە لە نرخی بیمەدا، پرسیاری سەرەکی ئەم وتارە دروست دەکات: پۆشینی ریسک بە بەرهەمی دەرچووی نوسان کەی هەرزانە و کەی گران؟",
+      "لە بازاڕی داهاتووی VIX، بەپێی ڕاپۆرتی پابەندبوونەکانی بازرگانانی کۆمیسیۆنی مامەڵە داهاتووەکانی کاڵا (CFTC) تا 8ی کانوونی یەکەم، بازرگانانی ناتاجیری 80529 گرێبەستی کڕین و 108685 گرێبەستی فرۆشتنیان هەبوو و کۆی پۆزیسیۆنە کراوەکان 313638 گرێبەست بوو."
+     ]
+    },
+    {
+     "h": "چەمک: نوسان وەک داراییەکی بیمەیی و تێچووی ڕاگرتنی",
+     "t": [
+      "VIX نوسانی تێگەیشتراوی (Implied Volatility) سی ڕۆژەی بژاردەکانی S&P 500ە و خۆی ناکرێت مامەڵەی پێوە بکرێت؛ ئامرازی پۆشینی ریسک، گرێبەستی داهاتووی VIX، بژاردە لەسەر VIX یان سووپی واریانس (Variance Swap)ە. پەیوەندی پێچەوانەی گۆڕانکارییەکانی VIX لەگەڵ قازانجی پشکەکان، ئەم ئامرازانە دەکاتە بیمەی پۆرتفۆلیۆ.",
+      "بەڵام بیمە بێبەرامبەر نییە. جیاوازی نێوان واریانسی تێگەیشتراو و واریانسی بەدیهاتوو، بە قازانجی ریسکی واریانس (Variance Risk Premium) ناودەبرێت؛ کڕیاری بیمە بە تێکڕا ئەم قازانجە دەدات. لە گرێبەستەکانی داهاتوودا، ئەم تێچووە بە شێوەی کانتانگۆ (Contango) دەردەکەوێت: نرخی داهاتوو لە ئاستی چاوەڕوانکراوی VIX بەرزترە و ئەگەر پێوەرەکە جێگیر بمێنێتەوە، نرخی داهاتوو بەرەو نرخی نەخت (Spot) دادەبەزێت.",
+      "«ژمارەی ناجێگیری دەڵێت چەند دەهەژێیت، بەڵام ناڵێت بۆچی دەبێت هێشتا سوار بیت؛ مۆدێلەکان ناسەقامگیری دەپێون و مانا دەسپێرنە ئێمە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: بەهای پۆشینی ریسک لە کاتی قەیراندا، تێچووەکەی لە کاتی ئارامیدا",
+     "t": [
+      "Szado لە لێکۆڵینەوەی قەیرانی 2008دا نیشانی دا زیادکردنی 2.5 لەسەدی داهاتووی VIX بۆ پۆرتفۆلیۆ، قازانجی ماوەکەی لە -20 بۆ -16 لەسەد و زیادکردنی 10 لەسەدی بۆ -4 لەسەد بەرزکردەوە؛ زۆرترین دابەزینی سەرمایەش لە -32 بۆ -14 لەسەد کەم بووەوە.",
+      "Bollerslev، Tauchen و Zhou نیشانیان دا قازانجی ریسکی واریانس بەشێکی گرنگی گۆڕانکارییەکانی قازانجی بازاڕی پشکەکان لە دوای 1990 ڕوون دەکاتەوە. Ang و هاوکارانیشی دۆزییانەوە ئەو پشکانەی کە بەرامبەر شۆکەکانی نوسانی گشتی بازاڕ هەستیارییان بەرزە، قازانجی تێکڕای کەمتریان هەیە؛ واتە بازاڕ بۆ داراییە بیمەییەکان قازانجی کەمتر قبوڵ دەکات.",
+      "Johnson نیشانی دا لاریی پێکهاتەی کاتیی VIX زانیاری لەسەر نرخی ریسکی واریانس هەیە، نەک پێشبینیکردنی گۆڕانکاریی VIX، و قازانجی زیادەی داهاتووی VIX و سووپی واریانس پێشبینی دەکات. توێژینەوەی Whaley لەسەر بەرهەمە مامەڵەپێکراوەکانی نوسان، «تەڵەی کانتانگۆ»ی وەسف کرد: نرخی ئەم بەرهەمانە بە تێپەڕبوونی کات بە شێوەیەکی سیستەماتیک دادەبەزێت.",
+      "لە لایەنی بژاردەی فرۆشتن (Put Option)، توێژینەوەی AQR نیشانی دا بژاردەی فرۆشتنی پارێزەر (Protective Put) لە کەمکردنەوەی دابەزینی سەرمایەدا کارایی کەمی هەبووە و بەهۆی وابەستەیی بە ڕێڕەو و گرانبوونی بەهۆی قازانجی ریسکی نوسان، هەندێک جار دابەزینەکەی زیاتر کردووە؛ جێگرەوەی سادە، کەمکردنەوەی جێگیری قەبارەی پۆزیسیۆنە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێوانی ڕێژەی پۆشینی ریسک و بودجەی تێچوو",
+     "t": [
+      "هەستیاریی ئەزموونی بپێوە: گۆڕانکاریی لەسەدی VIX دابەش بکە بەسەر گۆڕانکاریی لەسەدی پێوەری پشکەکان لە ماوەیەکی دیاریکراودا و گۆڕانکاریی یەکەی (خاڵی) VIX بۆ بەهای دۆلاری گرێبەستەکە بەکار بهێنە.",
+      "ژمارەی گرێبەستەکان لە دابەشکردنی زیانی ئامانجی پۆرتفۆلیۆ بەسەر قازانجی هەر گرێبەستێک لە هەمان سیناریۆدا بەدەست بهێنە؛ کۆئێفیسیێنتی هەر گرێبەستێک 1000 دۆلارە بەرامبەر بە هەر خاڵێکی پێوەرەکە.",
+      "تێچووی ڕاگرتن بە جیا بودجەبەند بکە: جیاوازی نرخی داهاتوو و نەخت لە ژمارەی گرێبەستەکان و کۆئێفیسیێنتەکە بدە و لەگەڵ قازانجی ساڵانەی چاوەڕوانکراوی پۆرتفۆلیۆ بەراوردی بکە.",
+      "لاریی پێکهاتەی کاتی پێش چوونەژوورەوە بخوێنەرەوە؛ کانتانگۆی توند واتە بیمە گرانترە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پۆشینی پۆرتفۆلیۆی گریمانەیی بە داهاتووی VIX",
+     "t": [
+      "هەنگاوی 1، ڕێڕەوی نرخی بیمە: لە 26 لە 10ی کانوونی یەکەمەوە تا 17.0 لە 21ی کانوونی یەکەم، VIX بە ڕێژەی -34.62 لەسەد گۆڕاوە.",
+      "هەنگاوی 2، هەستیاریی هەفتەی 7 بۆ 11ی کانوونی یەکەم: VIX لە کۆتایی هەفتەدا 23.25 بوو بە گەشەی 7.29 لەسەد، کەواتە ئاستی دەستپێکی هەفتە نزیکەی 21.67 و زیادبوونی 1.58 خاڵ بووە. ڕێژەی گۆڕانکاریی لەسەدی VIX بۆ دابەزینی پێوەری پشکەکان 2.31 هێندەیە.",
+      "هەنگاوی 3، ژمارەی گرێبەستەکان: بۆ پۆرتفۆلیۆیەکی گریمانەیی 1000000 دۆلاری، دابەزینی 3.16 لەسەدی بەرامبەرە بە 31600 دۆلار. هەر گرێبەستێک لە هەمان هەفتەدا 1580 دۆلار قازانجی دەدا، کەواتە بۆ قەرەبووکردنەوەی تەواو 20 گرێبەست پێویست بوو. بەهای ئەسمیی ئەم ژمارەیە لە ئاستی ئێستای 17.0 بەرامبەرە بە 340000 دۆلار، واتە 34 لەسەدی پۆرتفۆلیۆ؛ زۆر زیاتر لە کێشی 2.5 بۆ 10 لەسەدی لە لێکۆڵینەوەکەی Szado، چونکە بازدانی ئەو هەفتەیە بچووک بوو.",
+      "هەنگاوی 4، تێچووی ڕاگرتن: ئەگەر نرخی داهاتووی مانگی داهاتوو بە گریمانە 1.5 خاڵ لە نرخی نەخت بەرزتر بێت و VIX جێگیر بمێنێتەوە، خلیسکانی مانگانەی 20 گرێبەست 30000 دۆلارە، واتە 3 لەسەدی پۆرتفۆلیۆ. سێ مانگ ڕاگرتن 9 لەسەد تێچووی هەیە؛ زیاتر لە قازانجی ساڵانەی 8.48 لەسەدی S&P 500.",
+      "هەنگاوی 5، پۆزیسیۆنی بازاڕ: پوختەی پۆزیسیۆنی ناتاجیرەکان -28156 گرێبەستە و پۆزیسیۆنی فرۆشتنی ئەوان 34.7 لەسەدی کۆی پۆزیسیۆنە کراوەکان پێکدەهێنێت؛ واتە بەشێکی گەورەی بازاڕ لە لایەنی فرۆشتنی بیمە وەستاوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی ریسک و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "ڕێژەی پۆشینی ریسک لە هەفتەیەکی دیاریکراوەوە بەدەست هات؛ لە قەیرانی ڕاستەقینەدا بازدانی VIX دەکرێت چەند هێندە بێت و 20 گرێبەستەکە ببێتە پۆشینی زیادە، یان لە دابەزینی هێمنی پشکەکاندا VIX نزیکەی جێگیر بمێنێتەوە و پۆشینەکە هیچ قازانجێک نەدات.",
+      "گرێبەستی داهاتووی VIX وابەستەیە بە ئاستی چاوەڕوانکراوی پێوەرەکە لە کاتی تەواوبووندا، نەک بە ژمارەی نەختی ئەمڕۆ؛ بەکارهێنانی 17.0 لە جیاتی نرخی داهاتووی ڕاستەقینە، بەهای ئەسمی و تێچووەکە بە گریمانەیی دەکات. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "هەستیاریی VIX بەرامبەر پێوەری پشکەکان لە چەند ماوەیەکی جیاوازدا بپێوە، نەک تەنها یەک هەفتە.",
+    "کۆئێفیسیێنتی 1000 دۆلاری هەر خاڵێک لە حیسابکردنی بەهای ئەسمیدا بەکار بهێنە.",
+    "تێچووی کانتانگۆ بە شێوەی بودجەی مانگانە بە جیا تۆمار بکە.",
+    "لاریی پێکهاتەی کاتی VIX پێش چوونەژوورەوە بخوێنەرەوە.",
+    "کەمکردنەوەی جێگیری قەبارەی پۆزیسیۆن وەک جێگرەوە بەراورد بکە."
+   ],
+   "mistakes": [
+    "ڕاگرتنی بەردەوامی داهاتووی VIX بەبێ حیسابکردنی خلیسکانی بەهۆی کانتانگۆ.",
+    "حیسابکردنی بەهای ئەسمی بە ژمارەی نەختی VIX لە جیاتی نرخی گرێبەستی داهاتوو.",
+    "کڕینی بیمە دوای بازدانی پێوەری ترس، کاتێک گرانترینە.",
+    "گریمانەی ئەوەی کە بژاردەی فرۆشتنی پارێزەر هەمیشە دابەزینی سەرمایە کەم دەکاتەوە."
+   ],
+   "terms": [
+    [
+     "Variance Risk Premium",
+     "جیاوازی نێوان واریانسی تێگەیشتراو و واریانسی بەدیهاتوو؛ تێچووی تێکڕایی کە کڕیاری بیمەی نوسان دەیبەخشێت."
+    ],
+    [
+     "Contango",
+     "دۆخێک کە نرخی داهاتوو لە نرخی نەخت یان ئاستی چاوەڕوانکراو بەرزترە و بە تێپەڕبوونی کات بەرەو ئەو ئاستە دادەبەزێت."
+    ],
+    [
+     "VIX Term Structure",
+     "چەماوەی نرخی داهاتووەکانی VIX لە کاتی تەواوبوونی جیاوازدا کە لارییەکەی نرخی ریسکی واریانس نیشان دەدات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1636,5 +1804,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:48+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:53+00:00"
+  }
  }
 }

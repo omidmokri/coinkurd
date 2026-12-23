@@ -404,6 +404,178 @@
      "سنجش زیان سبد در سناریوی شدید اما باورپذیر برای یافتن اقدام‌های کاهش ریسک."
     ]
    ]
+  },
+  "en": {
+   "title": "Analyzing the behavior of various strategies during major historical shocks",
+   "dek": "Understand how cross-sectional momentum, trend following, carry trades, liquidity provision, volatility targeting, and tail hedging have behaved during crises such as 2008 and the 2022 UK Gilt crisis, and how these patterns can be used to stress-test a portfolio.",
+   "sections": [
+    {
+     "h": "Context: Autumn correction, forced selling, and rapid recovery",
+     "t": [
+      "The S&P 500 fell 11.6% from its October 6 record to November 20, and as of December 10, it was still 9.5% below that record. In the week ending December 12, the Dow Jones fell 1,767 points, following the Federal Reserve's hawkish stance, 3.7% inflation, and uncertainty regarding AI infrastructure financing.",
+      "Simultaneously, margin debt decreased by $119.3 billion in two months, which is greater than the $118 billion drop in late 2008. However, the market recovered quickly: the S&P 500 closed at 7349.16 at the last site update, with a weekly gain of 5.22%, and the VIX reached 17.0 with a weekly change of −30.92%.",
+      "Gold also did not play the role of a safe haven consistently: it closed at $3607.3 per ounce with a one-year change of −17.78% and a weekly change of −3.5%. Such a combination, i.e., a sharp drop followed by a sharp recovery, is exactly the condition that differentiates various strategies."
+     ]
+    },
+    {
+     "h": "Concept: Every strategy has a 'shape' of reaction to a shock",
+     "t": [
+      "A strategy's behavior during a shock can be summarized by two questions: Does it generate profit or loss in the drawdown phase? And what about in the recovery phase? Strategies that suffer in both phases are more dangerous in a portfolio, and those that generate profit in the drawdown phase act as insurance.",
+      "A good stress test, according to Breuer et al., must have three characteristics: the scenario must be plausible, severe, and point to a risk-mitigation action; their idea is to define a plausibility region based on the distribution of risk factors, rather than a mechanical repetition of a historical day.",
+      "Historical shocks have two common mechanisms: a sudden drop in funding liquidity and simultaneous forced selling. After the Lehman bankruptcy on September 15, 2008, stocks held by Lehman-affiliated funds experienced greater drops in market liquidity, and this effect persisted until the beginning of 2009."
+     ]
+    },
+    {
+     "h": "Research evidence: From momentum crashes to the brilliance of trend following",
+     "t": [
+      "Cross-sectional momentum: Daniel and Moskowitz showed that momentum crashes are rare and persistent, occur in panic states following market drops and high volatility, and coincide with market recoveries; meaning the main damage occurs in the recovery phase. The dynamic version based on mean-variance forecasting almost doubles the alpha and Sharpe ratio.",
+      "Time-series momentum: Moskowitz, Ooi, and Pedersen showed in 58 liquid instruments that a one- to 12-month return persistence exists, and a diversified portfolio of this strategy performs best in extreme markets.",
+      "Carry trades: Brunnermeier, Nagel, and Pedersen showed that the movement of high-interest currencies relative to low-interest ones has negative skewness, due to the sudden unwinding of carry trades during periods of declining risk appetite and funding liquidity.",
+      "Volatility targeting: Harvey et al., with a 10% annual volatility target, showed that the Sharpe ratio of risky assets improves from 0.40 to 0.48–0.51, and the probability of extreme negative returns decreases.",
+      "Institutional forced selling: In the 2022 UK Gilt crisis, the yield of medium- and long-term bonds rose by more than 100 bp in a few days, and the net selling of the LDI sector exceeded £36 billion; collateral-based strategies became a source of pressure themselves during this shock."
+     ]
+    },
+    {
+     "h": "Analytical framework: A two-phase map for the portfolio",
+     "t": [
+      "Mark each portfolio component in two columns: 'drawdown phase' and 'recovery phase': trend following is usually positive in a drawdown, cross-sectional momentum is negative in a recovery, and carry trades are negative in a drawdown.",
+      "Assess the funding mechanism separately: A strategy executed with leverage or short-term collateral suffers in a liquidity shock regardless of its trading logic.",
+      "Write the risk-mitigation rule before the shock: Volatility targeting automatically reduces position size as volatility increases.",
+      "“A small market can breed a big crisis if all the big players share the same position in it; the size of the risk is set by how crowded the trade is, not by the size of the market.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Example on today's data: Required recovery, position sizing, and tail-hedging value",
+     "t": [
+      "Step 1, compensation math: The 11.6% drop in the S&P 500 required a 13.12% gain to return to the record. It is this asymmetry that makes the recovery phase costly for strategies that are short at the bottom.",
+      "Step 2, volatility targeting: With a 10% target and today's VIX of 17.0, the position coefficient is 0.5882; for a hypothetical $100,000 account, this means a $58,820 position. If the VIX reaches 40 in a hypothetical shock, the coefficient drops to 0.25.",
+      "Step 3, Sharpe improvement: Increasing the Sharpe ratio from 0.40 to 0.48–0.51 means an improvement factor of 1.2 to 1.275; a meaningful improvement but not a miracle, as its main source is the reduction of the left tail.",
+      "Step 4, tail hedging in 2008: In the CISDM case study, adding 10% VIX futures contracts brought the period return from −20% to −4%, i.e., a 16 percentage point improvement, and reduced the maximum drawdown from −32% to −14%, which is 56.25% smaller.",
+      "Step 5, scale of forced selling: Today's two-month drop in margin debt is $1.3 billion larger than the drop in late 2008; in terms of mechanism, the current shock resembles the forced selling of leveraged players, although the rapid price recovery is different from 2008."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "No two shocks are identical; mechanical repetition of a historical day is a plausible but insufficient scenario. Build the plausibility region based on the distribution of risk factors and test combined scenarios as well.",
+      "Tail hedging has a carry cost and the 2008 study is a specific period; in calm periods, that same hedge can erode portfolio returns month by month.",
+      "Traditional safe havens do not always work: Gold changed by −17.78% in a year when the S&P 500 grew by 8.48%. Correlations change during shocks and must be re-estimated with fresh data. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have assessed the behavior of each portfolio strategy separately in the drawdown phase and the recovery phase.",
+    "I have specified the dependence of each strategy on leverage and short-term funding.",
+    "I have a written risk-mitigation rule, such as volatility targeting.",
+    "I have calculated the carry cost of tail hedging during calm periods.",
+    "I have designed stress scenarios to be plausible, severe, and actionable."
+   ],
+   "mistakes": [
+    "Assuming that cross-sectional momentum behaves like trend following in every crisis.",
+    "Ignoring the recovery phase in the stress test.",
+    "Equating diversification in normal days with protection on a shock day.",
+    "Absolute reliance on a traditional safe haven without examining its recent behavior."
+   ],
+   "terms": [
+    [
+     "Momentum Crash",
+     "Severe and consecutive losses of the momentum strategy, which usually occur simultaneously with market recovery after a drop and high volatility."
+    ],
+    [
+     "Volatility Targeting",
+     "Adjusting position size inversely to estimated volatility so that portfolio volatility remains near the target."
+    ],
+    [
+     "Stress Test",
+     "Measuring portfolio loss in a severe but plausible scenario to find risk-mitigation actions."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکردنەوەی ڕەفتاری ستراتیژییە جیاوازەکان لە شۆکە مێژووییە گەورەکاندا",
+   "dek": "تێبگە لەوەی کە مۆمێنتەمی کاتی، شوێنکەوتنی ڕەوت، مامەڵەی هەڵگرتن، دابینکردنی نەختینەیی، ئامانجکردنی هەڵبەز و دابەز و دڵنیایی لێواری (Tail Hedging) لە قەیرانەکانی وەک ٢٠٠٨ و قەیرانی بۆندەکانی بەریتانیا لە ٢٠٢٢ چۆن ڕەفتاریان کردووە و چۆن دەکرێت ئەم نەخشانە بۆ تاقیکردنەوەی پەستانی (Stress Test) پۆرتفۆلیۆیەک بەکاربهێنرێن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ڕاستکردنەوەی پاییزە، فرۆشتنی ناچاری و گەڕانەوەی خێرا",
+     "t": [
+      "S&P 500 لە ڕیکۆردی ٦ی ئۆکتۆبەر تا ٢٠ی نۆڤەمبەر ١١.٦٪ دابەزی و تا ١٠ی دیسەمبەر هێشتا ٩.٥٪ لە خوار ئەو ڕیکۆردەوە بوو. لە هەفتەی کۆتایی ١٢ی دیسەمبەردا، داوجۆنز ١٧٦٧ خاڵ دابەزی، ئەمەش بەدوای هەڵوێستی توندی فیدراڵ ڕیزێڤ، هەڵاوسانی ٣.٧٪ و گومان لەسەر دابینکردنی دارایی ژێرخانی زیرەکی دەستکرد هات.",
+      "هاوکات، قەرزی هەژمارە کرێدیتییەکان لە دوو مانگدا ١١٩.٣ ملیار دۆلار کەم بووەوە کە لە دابەزینی ١١٨ ملیار دۆلاری کۆتایی ٢٠٠٨ زیاترە. بەڵام بازاڕ بە خێرایی گەڕایەوە: S&P 500 لە کۆتا تۆماری سایتەکەدا لەسەر ٧٣٤٩.١٦ داخرا، بە گەشەی هەفتانەی ٥.٢٢٪، و VIX بە گۆڕانی هەفتانەی ٣٠.٩٢٪− گەیشتە ١٧.٠.",
+      "زێڕیش ڕۆڵی پەناگەی بە یەکسانی نەگێڕا: داخستنی ٣٦٠٧.٣ دۆلار لە ئۆنسەیەکدا بە گۆڕانی ساڵانەی ١٧.٧٨٪− و هەفتانەی ٣.٥٪−. ئەم تێکەڵەیە، واتە دابەزینی توند و پاشان گەڕانەوەی توند، بە وردی ئەو بارودۆخەیە کە ستراتیژییە جیاوازەکان لە یەکتر جیا دەکاتەوە."
+     ]
+    },
+    {
+     "h": "چەمک: هەر ستراتیژییەک «شێوە»یەک کاردانەوەی بۆ شۆک هەیە",
+     "t": [
+      "ڕەفتاری ستراتیژییەک لە شۆکدا دەکرێت بە دوو پرسیار کورت بکرێتەوە: لە قۆناغی دابەزیندا قازانج دەکات یان زیان؟ و لە قۆناغی گەڕانەوەدا چۆن؟ ئەو ستراتیژییانەی لە هەردوو قۆناغەکەدا زیانیان بەردەکەوێت، لە پۆرتفۆلیۆدا مەترسیدارترن، و ئەوانەی لە قۆناغی دابەزیندا قازانج دەکەن، ڕۆڵی بیمەیان هەیە.",
+      "تاقیکردنەوەی پەستانی (Stress Test) باش، بە وتەی برۆوەر و هاوکارانی، دەبێت سێ تایبەتمەندی هەبێت: سیناریۆکە باوەڕپێکراو بێت، توند بێت و ئاماژە بە کردەی کەمکردنەوەی مەترسی بکات؛ بیرۆکەکەیان دیاریکردنی ناوچەی باوەڕپێکراوییە بەپێی دابەشبوونی هۆکارەکانی مەترسی، نەک دووبارەکردنەوەی میکانیکی ڕۆژێکی مێژوویی.",
+      "شۆکە مێژووییەکان دوو میکانیزمی هاوبەشیان هەیە: دابەزینی لەناکاوی نەختینەیی دابینکردنی دارایی و فرۆشتنی ناچاری هاوکات. دوای ئیفلاسکردنی لیمن لە ١٥ی سێپتێمبەری ٢٠٠٨، ئەو پشکانەی سندوقە پەیوەندیدارەکان بە لیمن خاوەنی بوون، دابەزینی زیاتریان لە نەختینەیی بازاڕدا ئەزموون کرد و ئەم کاریگەرییە تا سەرەتای ٢٠٠٩ مایەوە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: لە دابەزینی مۆمێنتەم تا درەوشانەوەی شوێنکەوتنی ڕەوت",
+     "t": [
+      "مۆمێنتەمی کاتی: دانیال و مۆسکۆویتز نیشانیان دا دابەزینەکانی مۆمێنتەم دەگمەن و بەردەوامن، لە دۆخی ترس دوای دابەزینی بازاڕ و هەڵبەز و دابەزی بەرز ڕوودەدەن و هاوکاتن لەگەڵ گەڕانەوەی بازاڕ؛ واتە زیانی سەرەکی لە قۆناغی گەڕانەوەدایە. وەشانی پویای پشت بەستوو بە پێشبینی ناوەند و ڤاریانس، ئەلفا و ڕێژەی شارپ نزیکەی دوو هێندە دەکات.",
+      "مۆمێنتەمی زنجیرەی کاتی: مۆسکۆویتز، ئۆی و پادێرسن لە ٥٨ ئامێری نەختینەییدا نیشانیان دا بەردەوامی بەرهەمی یەک تا ١٢ مانگە هەیە و پۆرتفۆلیۆی هەمەجۆری ئەم ستراتیژییە لە بازاڕە سنوورییەکاندا باشترین ئەنجامی هەیە.",
+      "مامەڵەی هەڵگرتن: برۆنەرمایەر، ناگڵ و پادێرسن نیشانیان دا جووڵەی دراوە پڕ قازانجەکان بەرامبەر بە کەم قازانجەکان چەمانەوەی نەرێنی هەیە، بەهۆی کردنەوەی لەناکاوی مامەڵەکانی هەڵگرتن لە قۆناغەکانی دابەزینی ئارەزووی مەترسی و نەختینەیی دابینکردنی دارایی.",
+      "ئامانجکردنی هەڵبەز و دابەز: هارڤی و هاوکارانی بە ئامانجی هەڵبەز و دابەزی ساڵانەی ١٠٪ نیشانیان دا ڕێژەی شارپی داراییە مەترسیدارەکان لە ٠.٤٠ بۆ ٠.٤٨ تا ٠.٥١ باشتر دەبێت و ئەگەری بەرهەمە سنوورییە نەرێنییەکان کەم دەبێتەوە.",
+      "فرۆشتنی ناچاری دامەزراوەیی: لە قەیرانی بۆندەکانی بەریتانیا لە ٢٠٢٢، بەرهەمی بۆندە مامناوەند و درێژخایەنەکان لە چەند ڕۆژێکدا زیاتر لە ١٠٠ خاڵی بنەڕەتی بەرز بووەوە و فرۆشتنی پوختی بەشی LDI لە ٣٦ ملیار پاوەند تێپەڕی؛ ستراتیژییە پشت بەستووەکان بە بارمتە لەم شۆکەدا خۆیان بوونە سەرچاوەی پەستان."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: نەخشەی دوو قۆناغی بۆ پۆرتفۆلیۆ",
+     "t": [
+      "هەر بەشێکی پۆرتفۆلیۆ لە دوو ستوونی «قۆناغی دابەزین» و «قۆناغی گەڕانەوە» نیشانە بکەن: شوێنکەوتنی ڕەوت بەزۆری لە دابەزیندا ئەرێنییە، مۆمێنتەمی کاتی لە گەڕانەوەدا نەرێنییە و مامەڵەی هەڵگرتن لە دابەزیندا نەرێنییە.",
+      "میکانیزمی دابینکردنی دارایی بە جیا هەڵسەنگێنن: ستراتیژییەک کە بە ئەڵتەرناتیڤ یان بارمتەی کورتخایەن جێبەجێ دەکرێت، لە شۆکی نەختینەییدا بە جیا لە لۆژیکی مامەڵەکردنەکەی زیانی بەردەکەوێت.",
+      "یاسای کەمکردنەوەی مەترسی پێش شۆک بنووسن: ئامانجکردنی هەڵبەز و دابەز، قەبارەی پێگە بە زیادبوونی هەڵبەز و دابەز بە شێوەی خۆکار بچووک دەکاتەوە.",
+      "«بازاڕێکی بچووک دەتوانێت قەیرانێکی گەورە بخوڵقێنێت ئەگەر هەموو یاریزانە گەورەکان تێیدا هەمان پۆزیشنیان هەبێت؛ قەبارەی مەترسی قەرەباڵغیی مامەڵەکە دیاری دەکات، نەک قەبارەی بازاڕەکە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: گەڕانەوەی پێویست، قەبارەی پێگە و بەهای دڵنیایی لێواری",
+     "t": [
+      "هەنگاوی ١، بیرکاری قەرەبووکردنەوە: دابەزینی ١١.٦٪ی S&P 500 بۆ گەڕانەوە بۆ ڕیکۆرد پێویستی بە گەشەی ١٣.١٢٪ بوو. هەر ئەم نایەکسانییەیە کە قۆناغی گەڕانەوە بۆ ئەو ستراتیژییانەی لە بنکەدا کورتن، تێچووی زۆر دەکات.",
+      "هەنگاوی ٢، ئامانجکردنی هەڵبەز و دابەز: بە ئامانجی ١٠٪ و VIXی ئەمڕۆی ١٧.٠، کۆفیسیێنتی پێگە ٠.٥٨٨٢یە؛ بۆ هەژماری گریمانەیی ١٠٠٠٠٠ دۆلاری واتە ٥٨٨٢٠ دۆلار پێگە. ئەگەر VIX لە شۆکێکی گریمانەییدا بگاتە ٤٠، کۆفیسیێنتەکە بۆ ٠.٢٥ کەم دەبێتەوە.",
+      "هەنگاوی ٣، باشترکردنی شارپ: بەرزبوونەوەی ڕێژەی شارپ لە ٠.٤٠ بۆ ٠.٤٨ تا ٠.٥١ واتە کۆفیسیێنتی باشتربوون ١.٢ بۆ ١.٢٧٥؛ باشتربوونێکی مانادارە بەڵام نەک موعجیزە، چونکە سەرچاوەی سەرەکی کەمبوونەوەی لێواری چەپە.",
+      "هەنگاوی ٤، دڵنیایی لێواری لە ٢٠٠٨: لە لێکۆڵینەوەی کەیسی CISDM، زیادکردنی ١٠٪ گرێبەستی داهاتووی VIX بەرهەمی قۆناغەکەی لە ٢٠− بۆ ٤−٪ گەیاند، واتە ١٦ خاڵی سەدی باشتربوون، و زۆرترین دابەزینی سەرمایەی لە ٣٢− بۆ ١٤−٪ کەمکردەوە کە ٥٦.٢٥٪ بچووکترە.",
+      "هەنگاوی ٥، پێوانەی فرۆشتنی ناچاری: دابەزینی دوو مانگەی قەرزی کرێدیتی ئەمڕۆ ١.٣ ملیار دۆلار لە دابەزینی کۆتایی ٢٠٠٨ گەورەترە؛ لە ڕووی میکانیزمەوە، شۆکی ئێستا لە فرۆشتنی ناچاری ئەڵتەرناتیڤەکان دەچێت، هەرچەندە گەڕانەوەی خێرای نرخەکان لەگەڵ ٢٠٠٨ جیاوازە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "هیچ دوو شۆکێک وەک یەک نین؛ دووبارەکردنەوەی میکانیکی ڕۆژێکی مێژوویی، سیناریۆیەکی باوەڕپێکراو بەڵام ناتەواوە. ناوچەی باوەڕپێکراوی بەپێی دابەشبوونی هۆکارەکانی مەترسی دروست بکە و سیناریۆ تێکەڵەکانیش تاقی بکەرەوە.",
+      "دڵنیایی لێواری تێچووی هەڵگرتنی هەیە و لێکۆڵینەوەی ٢٠٠٨ قۆناغێکی تایبەتە؛ لە قۆناغە ئارامەکاندا، هەمان دڵنیایی دەتوانێت بەرهەمی پۆرتفۆلیۆ مانگ بە مانگ بخوات.",
+      "پەناگە نەریتییەکان هەمیشە کار ناکەن: زێڕ لەو ساڵەی S&P 500 گەشەی ٨.٤٨٪ی هەبوو، ١٧.٧٨٪− گۆڕا. پەیوەندییەکان لە شۆکەکاندا دەگۆڕێن و دەبێت بە داتای نوێوە دووبارە هەڵسەنگێندرێن. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕەفتاری هەر ستراتیژییەکی پۆرتفۆلیۆم بە جیا لە قۆناغی دابەزین و قۆناغی گەڕانەوەدا هەڵسەنگاندووە.",
+    "پەیوەندی هەر ستراتیژییەک بە ئەڵتەرناتیڤ و دابینکردنی دارایی کورتخایەنەوە دیاریم کردووە.",
+    "یاسایەکی نووسراوی کەمکردنەوەی مەترسیم هەیە، وەک ئامانجکردنی هەڵبەز و دابەز.",
+    "تێچووی هەڵگرتنی دڵنیایی لێواریم لە قۆناغە ئارامەکاندا ژماردووە.",
+    "سیناریۆکانی پەستانم بە شێوەیەکی باوەڕپێکراو، توند و جێبەجێکراو دیزاین کردووە."
+   ],
+   "mistakes": [
+    "گریمانەی ئەوەی کە مۆمێنتەمی کاتی لە هەر قەیرانێکدا وەک شوێنکەوتنی ڕەوت ڕەفتار دەکات.",
+    "پشتگوێخستنی قۆناغی گەڕانەوە لە تاقیکردنەوەی پەستاندا.",
+    "یەکخستنی هەمەجۆرکردن لە ڕۆژە ئاساییەکاندا لەگەڵ پاراستن لە ڕۆژی شۆکدا.",
+    "پشت بەستنی ڕەها بە پەناگەیەکی نەریتی بەبێ لێکۆڵینەوە لە ڕەفتاری ئەم دواییەی."
+   ],
+   "terms": [
+    [
+     "Momentum Crash",
+     "زیانە توند و بەدوای یەکەکان لە ستراتیژی مۆمێنتەمدا کە بەزۆری هاوکات لەگەڵ گەڕانەوەی بازاڕ دوای دابەزین و هەڵبەز و دابەزی بەرز ڕوودەدەن."
+    ],
+    [
+     "Volatility Targeting",
+     "ڕێکخستنی قەبارەی پێگە بە ڕێژەی پێچەوانەی هەڵبەز و دابەزی خەمڵێندراو تا هەڵبەز و دابەزی پۆرتفۆلیۆ نزیک ئامانج بمێنێتەوە."
+    ],
+    [
+     "Stress Test",
+     "هەڵسەنگاندنی زیانی پۆرتفۆلیۆ لە سیناریۆیەکی توند بەڵام باوەڕپێکراودا بۆ دۆزینەوەی کردەکان بۆ کەمکردنەوەی مەترسی."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2168,5 +2340,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:54+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:00+00:00"
+  }
  }
 }

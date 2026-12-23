@@ -470,6 +470,186 @@
      "نسبت حجم سفارش به حجم بازار در افق اجرا؛ ورودی اصلی مدل‌های هزینهٔ اثر."
     ]
    ]
+  },
+  "en": {
+   "title": "TWAP and VWAP execution algorithms for large currency orders",
+   "dek": "Learn how a large currency order is divided into time or volume slices using TWAP and VWAP algorithms, how its market impact cost is estimated, and what data the choice between these two benchmarks depends on in the fragmented Forex market.",
+   "sections": [
+    {
+     "h": "Context: Weak Euro, higher implied volatility, and year-end hedging orders",
+     "t": [
+      "Euro futures on the CME fell to a daily low of 1.0750 after the US inflation release and settled at 1.0755; the lowest level since March 2025. According to the same source, the Euro has fallen about 4.5% since early November, and the CVOL implied volatility index has risen simultaneously.",
+      "Site data shows the same picture: the EUR/USD reference rate was 1.069 on December 22, with a change of -0.4% in one week and -2.28% in one month; USD/JPY was recorded at 161.684 on the same day. In such an environment, companies and funds that must adjust their currency hedges before the end of the year face an execution question: send the large order at once or spread it throughout the day?",
+      "Market scale is the primary factor. Based on the BIS triennial survey, the average daily turnover of the over-the-counter foreign exchange market was 9.6 trillion USD in April 2025; however, liquidity is not uniform across hours and platforms, and this heterogeneity makes the execution algorithm a quantitative decision."
+     ]
+    },
+    {
+     "h": "Concept: TWAP is time-slicing, VWAP is volume-slicing",
+     "t": [
+      "TWAP (Time-Weighted Average Price) divides the total order into equal slices at equal time intervals. In the Almgren and Chriss model, optimal execution is a trade-off between volatility risk and temporary and permanent market impact costs; when risk aversion is zero, the optimal execution schedule is linear in time, which is TWAP, and when risk aversion becomes infinite, immediate sale is optimal.",
+      "VWAP (Volume-Weighted Average Price) weights the slices by the expected share of each time interval in the total daily volume. Its goal is to minimize the distance of the execution price from the market VWAP, not necessarily to minimize the cost relative to the decision price. Its quality depends on the prediction of the intraday volume curve; Bialkowski, Darolles, and Le Fol decomposed volume into a market component and a specific component, updating the specific component with ARMA and SETAR models to reduce VWAP tracking risk.",
+      "In Forex, there is no centralized volume data, and each bank or platform sees only a portion of the flow; therefore, the volume curve is usually constructed from the data of a reference platform or from the trader's own historical pattern, and its error is part of the execution risk."
+     ]
+    },
+    {
+     "h": "Research evidence: U-shaped activity, 3/5 power of market impact, and fix-time volatility",
+     "t": [
+      "NBER research on the EBS electronic brokerage system confirmed the U-shaped intraday activity (number of trades and price changes) and return volatility for Tokyo and London participants, but not for New York; also, a negative correlation between the number of trades and spread width was reported during business hours. Practical conclusion: VWAP takes a larger share in high-volume hours, which are the hours with narrower spreads.",
+      "Almgren et al., using 29,509 orders from Citigroup trading desks, rejected the square-root model at the 95% confidence level and estimated the temporary cost power at 0.600, fixing it at 3/5; the temporary cost coefficient η was obtained as 0.142 and the permanent impact coefficient γ as 0.314. These coefficients were estimated for US stocks, and their transfer to currencies is valid only for the order of magnitude of the cost.",
+      "Research published in the Journal of Banking & Finance regarding the 4 PM WMR fix examined 10 years of data for 21 currencies and showed extraordinary volatility and negative serial correlation of price changes around the fix; the same interval for which numerous banks were fined due to trading behavior. An algorithm that takes a large share of the order to these minutes faces a different risk than the rest of the day."
+     ]
+    },
+    {
+     "h": "Analytical framework: Benchmark selection, horizon, and participation rate",
+     "t": [
+      "The first step is determining the evaluation benchmark: if the portfolio manager is measured against the daily VWAP, VWAP is logical; if the goal is to minimize the distance from the decision-moment price, the Almgren and Chriss framework and the trade-off between time risk and impact cost are more appropriate.",
+      "The second step is estimating the participation rate: the ratio of order volume to available volume in the execution horizon. The larger this ratio, the faster the temporary cost grows with the 3/5 power, and a longer horizon or a combination of multiple platforms becomes necessary.",
+      "The third step is adjusting the volume curve: slices should be larger during the overlapping hours of London and New York and smaller during low-volume hours, and the fix interval should be controlled with a separate share limit.",
+      "The fourth step is live monitoring: if the actual volume deviates from the forecast, the remaining slices are readjusted; the same idea of dynamic updating of the volume's specific component.",
+      "“Diversification is not only in assets but in timing; whoever puts all their money in on one day has bet on that one day.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Example on today's data: Buying 50 million Euros with TWAP and VWAP",
+     "t": [
+      "Assumption (Hypothetical): A company with a Euro payment obligation must buy 50,000,000 Euros against the Dollar. With today's reference rate of 1.069, the dollar value of the order is 53,450,000 USD. The execution horizon is 4 hours, with one slice per hour.",
+      "Step 1, TWAP: 12,500,000 Euros per hour. If the hypothetical average prices for the four hours are 1.0690, 1.0695, 1.0700, and 1.0710, the simple average is 1.069875.",
+      "Step 2, VWAP: With hypothetical volume shares of 40, 25, 15, and 20 percent for the four hours, the slices become 20,000,000, 12,500,000, 7,500,000, and 10,000,000 Euros, and the average execution price is 1.069675.",
+      "Step 3, Comparison: The difference between the two methods is 0.0002 USD per Euro, which is 10,000 USD on the total order. The TWAP slippage relative to the reference rate is 0.000875 USD, which becomes 43,750 USD and about 8.19 basis points of the order value.",
+      "Step 4, Estimating temporary impact with the 3/5 power model: If the available volume in the execution horizon (hypothetical) is 1,600,000,000 Euros, its ratio to the order is 32, and the participation rate is 0.03125. The fifth root of 32 is 2, so its 3/5 power is 8 and the participation factor becomes 0.125. With a hypothetical daily volatility of 0.005 and a coefficient of 0.142, the temporary cost is 0.00008875 or 0.8875 basis points, which is about 4,743.69 USD.",
+      "Interpretation: In this example, most of the execution distance from the reference rate is caused by price movement during the horizon, not the order impact; meaning time risk outweighs impact cost. In a period where the one-month change of the Euro has been -2.28%, shortening the horizon or adding a front-loaded share is the same trade-off that the Almgren and Chriss model formulates."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "Predictability: TWAP's equal-sized and regular slices are identifiable by other participants. Randomizing the size and timing of slices and avoiding a fixed pattern reduces this risk.",
+      "Volume curve error: In Forex, the volume of each platform is only a part of the market, and the U-pattern is not identical in all centers; a curve built from incomplete data makes VWAP a misleading benchmark.",
+      "Borrowed coefficients: The 0.142 and 0.314 coefficients come from US stocks and must be re-estimated for currency pairs using the trader's own execution data. Also, placing large slices in the fix minutes increases both volatility risk and compliance risk. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "The execution measurement benchmark (daily VWAP, entry price, or decision price) has been written down before sending the order.",
+    "The order participation rate has been calculated relative to the available volume in the execution horizon.",
+    "The intraday volume curve has been adjusted based on the active hours of trading centers.",
+    "The order share in the 4 PM London fix interval has a separate cap.",
+    "The size and timing of slices have been randomized so that a fixed pattern is not visible."
+   ],
+   "mistakes": [
+    "Equating VWAP with lowest cost; VWAP only measures the distance from the market average.",
+    "Using a stock exchange volume curve or a small platform for the entire currency market.",
+    "Extending the execution horizon in a volatile market without measuring time risk.",
+    "Ignoring the non-linear growth of impact cost with increasing participation rate."
+   ],
+   "terms": [
+    [
+     "TWAP (Time-Weighted Average Price)",
+     "Dividing the order into equal slices at equal time intervals; in the Almgren and Chriss model, the optimal schedule for a risk-neutral trader."
+    ],
+    [
+     "VWAP (Volume-Weighted Average Price)",
+     "Volume-weighted average price; the VWAP algorithm sets slices proportional to the predicted share of each interval in the daily volume."
+    ],
+    [
+     "اثر موقت بازار (Temporary Impact)",
+     "The immediate liquidity cost of a trade that is not persistent, versus the permanent impact that shifts the equilibrium price."
+    ],
+    [
+     "نرخ مشارکت (Participation Rate)",
+     "The ratio of order volume to market volume in the execution horizon; the main input for impact cost models."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ئەلگۆریتمەکانی جێبەجێکردنی TWAP و VWAP بۆ فەرمانی گەورەی دراو",
+   "dek": "فێرببن چۆن فەرمانێکی گەورەی دراو بە ئەلگۆریتمەکانی TWAP و VWAP بۆ پارچەی کاتی یان قەبارەیی دابەش دەکرێت، تێچووی کاریگەریی بازاڕەکەی چۆن مەزەندە دەکرێت و هەڵبژاردن لە نێوان ئەم دوو پێوەرە لە بازاڕی پەرشوبڵاوی فارێکسدا بەستراوەتەوە بە چ داتایەک.",
+   "sections": [
+    {
+     "h": "بستێنی بابەت: یۆرۆی لاواز، نوسانی چاوەڕوانکراوی بەرزتر و فەرمانی هەجکردنی کۆتایی ساڵ",
+     "t": [
+      "گرێبەستەکانی داهاتووی یۆرۆ لە CME دوای بڵاوبوونەوەی هەڵاوسانی ئەمریکا بۆ نزمترین ئاستی ڕۆژانەی 1.0750 دابەزی و لە 1.0755 یەکلایی بووەوە؛ نزمترین ئاست لە ئازاری 2025. بەپێی هەمان سەرچاوە، یۆرۆ لە سەرەتای تشرینی دووەمەوە نزیکەی 4.5٪ دابەزیوە و شاخصی نوسانی چاوەڕوانکراوی CVOL هاوکات بەرز بووەتەوە.",
+      "داتای سایتەکەش هەمان وێنە نیشان دەدات: نرخی بنەمایی EUR/USD لە 22ی کانوونی یەکەم 1.069 بوو، بە گۆڕانی -0.4٪ لە هەفتەیەکدا و -2.28٪ لە مانگێکدا؛ USD/JPY لە هەمان ڕۆژدا 161.684 تۆمار کرا. لەم جۆرە دۆخەدا کۆمپانیا و سندوقەکان کە دەبێت پێش کۆتایی ساڵ هەجکردنی دراوەکەیان ڕێک بخەن، ڕووبەڕووی پرسیارێکی جێبەجێکردن دەبنەوە: فەرمانە گەورەکە بەیەکجار بنێرن یان لە درێژایی ڕۆژدا بڵاوی بکەنەوە؟",
+      "پێوانەی بازاڕ هۆکاری سەرەکییە. بەپێی ڕاپرسی سێ ساڵانەی BIS، سووڕی بازاڕی دەرەوەی بۆرسەی دراو لە نیسانی 2025 بە تێکڕا 9.6 تریلیۆن دۆلار لە ڕۆژێکدا بوو؛ لەگەڵ ئەوەشدا شلێتی (نەقدینەیی) لە نێوان کاتژمێرەکان و سەکۆکاندا یەکسان نییە و ئەم ناهاوسەنگییە، ئەلگۆریتمی جێبەجێکردن دەکاتە بڕیارێکی چەندێتی."
+     ]
+    },
+    {
+     "h": "چەمک: TWAP پارچەکردنی کاتییە، VWAP پارچەکردنی قەبارەییە",
+     "t": [
+      "TWAP (تێکڕای نرخی کێشراوی کاتی) فەرمانی گشتی بۆ پارچەی یەکسان لە مەودای کاتی یەکساندا دابەش دەکات. لە مۆدێلی Almgren و Chriss، جێبەجێکردنی باشترین هاوسەنگییەکە لە نێوان مەترسی نوسان و تێچووی کاریگەریی کاتی و هەمیشەیی بازاڕ؛ کاتێک مەترسی-گریزی سفر بێت، بەرنامەی جێبەجێکردنی باشترین لە کاتدا هێڵییە، واتە هەمان TWAP، و کاتێک مەترسی-گریزی بێسنوور بێت، فرۆشتنی دەستبەجێ باشترینە.",
+      "VWAP (تێکڕای نرخی کێشراوی قەبارەیی) پارچەکان بە پشکی چاوەڕوانکراوی هەر مەودایەکی کاتی لە قەبارەی گشتی ڕۆژ کێش دەکات. ئامانجەکەی کەمکردنەوەی مەودای نرخی جێبەجێکردن لە VWAPی بازاڕە، نەک بە زۆر کەمکردنەوەی تێچوو بەراورد بە نرخی بڕیار. کوالێتییەکەی بەستراوەتەوە بە پێشبینیکردنی چەماوەی قەبارەی ناو ڕۆژ؛ Bialkowski، Darolles و Le Fol قەبارەیان بۆ بەشێکی بازاڕی و بەشێکی تایبەت لێک هەڵوەشاند و بەشە تایبەتەکەیان بە مۆدێلەکانی ARMA و SETAR نوێ کردەوە تا مەترسی شوێنکەوتنی VWAP کەمتر بێت.",
+      "لە فارێکسدا داتای قەبارەی ناوەندکراو بوونی نییە و هەر بانک یان سەکۆیەک تەنها بەشێک لە ڕەوتەکە دەبینێت؛ بۆیە چەماوەی قەبارە بەزۆری لە داتای سەکۆیەکی بنەمایی یان لە نەخشی مێژوویی خودی مامەڵەکار دروست دەکرێت و هەڵەکەی بەشێکە لە مەترسی جێبەجێکردن."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: شێوەی Uی چالاکی، توانای 3/5ی کاریگەریی بازاڕ و نوسانی دەوری فیکس",
+     "t": [
+      "توێژینەوەی NBER لەسەر سیستەمی کارگێڕی ئەلیکترۆنی EBS شێوەی Uی چالاکی ناو ڕۆژ (ژمارەی مامەڵە و گۆڕانی نرخ) و نوسانی بەرهەمی بۆ بەشداربووانی تۆکیۆ و لەندەن پشتڕاست کردەوە، بەڵام بۆ نیویۆرک نا؛ هەروەها پەیوەندی نەرێنی لە نێوان ژمارەی مامەڵە و پانی سپرێد لە کاتژمێرەکانی کارکردندا ڕاگەیەندرا. ئەنجامی کردەیی: VWAP لە کاتژمێرە پڕ مامەڵەکاندا پشکی گەورەتر وەردەگرێت کە هەمان کاتژمێرەکانی سپرێدی تەنگترە.",
+      "Almgren و هاوکارانی بە 29,509 فەرمان لە مێزەکانی مامەڵەی Citigroup، مۆدێلی ڕیشەی دووەمیان لە ئاستی متمانەی 95٪ ڕەت کردەوە و توانای تێچووی کاتییان 0.600 مەزەندە کرد و لەسەر 3/5 جێگیریان کرد؛ هاوکۆلکەی تێچووی کاتی η یەکسان بە 0.142 و هاوکۆلکەی کاریگەریی هەمیشەیی γ یەکسان بە 0.314 بەدەست هات. ئەم هاوکۆلکەیانە بۆ پشکەکانی ئەمریکا مەزەندە کراون و گواستنەوەیان بۆ دراو تەنها بۆ ڕیزبەندی گەورەیی تێچوو دروستە.",
+      "توێژینەوەی بڵاوکراوە لە Journal of Banking & Finance دەربارەی فیکسی کاتژمێر 4ی پاشنیوەڕۆی WMR، داتای 21 دراوی لە دەیەیەکدا لێکۆڵینەوە لێ کرد و نوسانی نائاسایی و پەیوەندی یەک لە دوای یەکی نەرێنی گۆڕانی نرخ لە دەوروبەری فیکس نیشان دا؛ هەمان مەودایەک کە بانکەکانی زۆر بەهۆی ڕەفتاری مامەڵەکردن تێیدا سزا دران. ئەلگۆریتمێک کە پشکێکی گەورەی فەرمانەکە دەباتە ئەم خولەکانە، ڕووبەڕووی مەترسییەکی جیاواز لە باقی ڕۆژ دەبێتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: هەڵبژاردنی پێوەر، ئاسۆ و ڕێژەی بەشداریکردن",
+     "t": [
+      "هەنگاوی یەکەم دیاریکردنی پێوەری هەڵسەنگاندنە: ئەگەر بەڕێوەبەری سندوق بە VWAPی ڕۆژ هەڵدەسەنگێندرێت، VWAP لۆژیکییە؛ ئەگەر ئامانج کەمکردنەوەی مەودای نرخی ساتەوەختی بڕیار بێت، چوارچێوەی Almgren و Chriss و هاوسەنگی مەترسی کات و تێچووی کاریگەری گونجاوترە.",
+      "هەنگاوی دووەم مەزەندەکردنی ڕێژەی بەشداریکردنە: ڕێژەی قەبارەی فەرمان بە قەبارەی بەردەست لە ئاسۆی جێبەجێکردن. هەرچەند ئەم ڕێژەیە گەورەتر بێت، تێچووی کاتی بە توانای 3/5 خێراتر گەشە دەکات و ئاسۆی درێژتر یان تێکەڵکردنی چەند سەکۆ پێویست دەبێت.",
+      "هەنگاوی سێیەم ڕێکخستنی چەماوەی قەبارەیە: پارچەکان لە کاتژمێرەکانی هاوبەشی لەندەن و نیویۆرک گەورەتر و لە کاتژمێرە کەم مامەڵەکاندا بچووکتر بن و مەودای فیکس بە سنووردارکردنی پشکی جیاواز کۆنتڕۆڵ بکرێت.",
+      "هەنگاوی چوارەم چاودێری زیندووە: ئەگەر قەبارەی ڕاستەقینە لە پێشبینی دوور کەوتەوە، پارچە ماوەکان دووبارە ڕێک دەخرێنەوە؛ هەمان بیرۆکەی نوێکردنەوەی دینامیکی بەشی تایبەتی قەبارە.",
+      "«فرەچەشنی تەنها لە داراییدا نییە، لە کاتی چوونەژوورەوەشدایە؛ ئەوەی هەموو پارەکەی لە یەک ڕۆژدا دەخاتە ناو بازاڕ، لەسەر هەمان یەک ڕۆژ گرەوی کردووە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: کڕینی 50 ملیۆن یۆرۆ بە TWAP و VWAP",
+     "t": [
+      "خەمڵاندن (فەرز): کۆمپانیایەک بە پابەندی پێدانی یۆرۆیی دەبێت 50,000,000 یۆرۆ بەرامبەر دۆلار بکڕێت. بە نرخی بنەمایی ئەمڕۆ 1.069، بەهای دۆلاری فەرمانەکە 53,450,000 دۆلارە. ئاسۆی جێبەجێکردن 4 کاتژمێرە و هەر کاتژمێرێک پارچەیەکی هەیە.",
+      "هەنگاوی 1، TWAP: هەر کاتژمێر 12,500,000 یۆرۆ. ئەگەر نرخە تێکڕاییە خەمڵێنراوەکانی چوار کاتژمێرەکە 1.0690، 1.0695، 1.0700 و 1.0710 بن، تێکڕای سادە 1.069875ە.",
+      "هەنگاوی 2، VWAP: بە پشکی قەبارەیی خەمڵێنراوی 40، 25، 15 و 20٪ بۆ چوار کاتژمێرەکە، پارچەکان دەبنە 20,000,000، 12,500,000، 7,500,000 و 10,000,000 یۆرۆ و تێکڕای نرخی جێبەجێکردن 1.069675ە.",
+      "هەنگاوی 3، بەراورد: جیاوازی دوو ڕێگاکە 0.0002 دۆلارە بەرامبەر هەر یۆرۆیەک، واتە 10,000 دۆلار لەسەر کۆی فەرمانەکە. خلیسکانی TWAP بەراورد بە نرخی بنەمایی 0.000875 دۆلارە کە دەکاتە 43,750 دۆلار و نزیکەی 8.19 یەکەی بنەمایی لە بەهای فەرمانەکە.",
+      "هەنگاوی 4، مەزەندەکردنی کاریگەری کاتی بە مۆدێلی توانای 3/5: ئەگەر قەبارەی بەردەست لە ئاسۆی جێبەجێکردن (خەمڵێنراو) 1,600,000,000 یۆرۆ بێت، ڕێژەکەی بۆ فەرمانەکە 32یە و ڕێژەی بەشداریکردن 0.03125ە. ڕیشەی پێنجەمی 32 یەکسانە بە 2، کەواتە توانای 3/5ەکەی 8ە و هۆکاری بەشداریکردن 0.125 دەبێت. بە نوسانی ڕۆژانەی خەمڵێنراوی 0.005 و هاوکۆلکەی 0.142، تێچووی کاتی 0.00008875 یان 0.8875 یەکەی بنەماییە، واتە نزیکەی 4,743.69 دۆلار.",
+      "لێکدانەوە: لەم نموونەیەدا زۆربەی مەودای جێبەجێکردن لە نرخی بنەمایی دەگەڕێتەوە بۆ جووڵەی نرخ لە درێژایی ئاسۆکە، نەک کاریگەری فەرمانەکە؛ واتە مەترسی کات زاڵە بەسەر تێچووی کاریگەری. لەو ماوەیەی کە گۆڕانی مانگانەی یۆرۆ -2.28٪ بووە، کورتکردنەوەی ئاسۆ یان زیادکردنی پشکی پێش-بارکراو هەمان ئەو هاوسەنگییەیە کە مۆدێلی Almgren و Chriss فۆرمولەی دەکات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بین",
+     "t": [
+      "پێشبینیکراوی: پارچە یەکسان و ڕێکەکانی TWAP بۆ بەشداربووانی دیکە دەناسرێنەوە. هەڕەمەکی کردنی قەبارە و کاتی پارچەکان و خۆبەدوورگرتن لە نەخشی جێگیر ئەم مەترسییە کەم دەکاتەوە.",
+      "هەڵەی چەماوەی قەبارە: لە فارێکسدا قەبارەی هەر سەکۆیەک تەنها بەشێکە لە بازاڕ و نەخشی U لە هەموو ناوەندەکاندا یەکسان نییە؛ چەماوەیەک کە لە داتای ناتەواو دروست بکرێت، VWAP دەکاتە پێوەرێکی چەواشەکار.",
+      "هاوکۆلکە قەرزکراوەکان: هاوکۆلکەکانی 0.142 و 0.314 لە پشکەکانی ئەمریکاوە هاتوون و بۆ جووت-دراوەکان دەبێت بە داتای جێبەجێکردنی خودی مامەڵەکار دووبارە مەزەندە بکرێنەوە. هەروەها دانانی پارچە گەورەکان لە خولەکەکانی فیکس، مەترسی نوسان و مەترسی گونجان پێکەوە بەرز دەکاتەوە. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پێوەری هەڵسەنگاندنی جێبەجێکردن (VWAPی ڕۆژ، نرخی چوونەژوورەوە یان نرخی بڕیار) پێش ناردنی فەرمان نووسراوە.",
+    "ڕێژەی بەشداریکردنی فەرمان بەراورد بە قەبارەی بەردەست لە ئاسۆی جێبەجێکردن ژمێردراوە.",
+    "چەماوەی قەبارەی ناو ڕۆژ بەپێی کاتژمێرە چالاکەکانی ناوەندەکانی مامەڵەکردن ڕێک خراوە.",
+    "پشکی فەرمان لە مەودای فیکسی کاتژمێر 4ی پاشنیوەڕۆی لەندەن سەقفێکی جیاوازی هەیە.",
+    "قەبارە و کاتی پارچەکان هەڕەمەکی کراوە تا نەخشی جێگیر نەبینرێت."
+   ],
+   "mistakes": [
+    "بە یەکسان دانانی VWAP لەگەڵ کەمترین تێچوو؛ VWAP تەنها مەودای تێکڕای بازاڕ دەپێوێت.",
+    "بەکارهێنانی چەماوەی قەبارەی بۆرسەی پشک یان سەکۆیەکی بچووک بۆ کۆی بازاڕی دراو.",
+    "درێژکردنەوەی ئاسۆی جێبەجێکردن لە بازاڕی پڕ نوساندا بەبێ پێوانی مەترسی کات.",
+    "پشتگوێخستنی گەشەی ناهێڵیی تێچووی کاریگەری بە زیادبوونی ڕێژەی بەشداریکردن."
+   ],
+   "terms": [
+    [
+     "TWAP (Time-Weighted Average Price)",
+     "دابەشکردنی فەرمان بۆ پارچەی یەکسان لە مەودای کاتی یەکساندا؛ لە مۆدێلی Almgren و Chriss بەرنامەی باشترینە بۆ مامەڵەکارێکی بێلایەن بەرامبەر مەترسی."
+    ],
+    [
+     "VWAP (Volume-Weighted Average Price)",
+     "تێکڕای نرخی کێشراو بە قەبارە؛ ئەلگۆریتمی VWAP پارچەکان بەپێی پشکی پێشبینیکراوی هەر مەودایەک لە قەبارەی ڕۆژ دادەنێت."
+    ],
+    [
+     "اثر موقت بازار (Temporary Impact)",
+     "تێچووی شلێتی دەستبەجێی مامەڵەیەک کە بەردەوام نییە، بەرامبەر کاریگەری هەمیشەیی کە نرخی هاوسەنگی دەگۆڕێت."
+    ],
+    [
+     "نرخ مشارکت (Participation Rate)",
+     "ڕێژەی قەبارەی فەرمان بە قەبارەی بازاڕ لە ئاسۆی جێبەجێکردن؛ داتای سەرەکی مۆدێلەکانی تێچووی کاریگەری."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1655,5 +1835,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:15+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:22+00:00"
+  }
  }
 }

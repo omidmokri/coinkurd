@@ -425,6 +425,174 @@
      "اختلاف بازده اوراق دلاری دولت‌های نوظهور با اوراق خزانهٔ آمریکا با سررسید مشابه؛ معیار صرف ریسک اعتباری این کشورها."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring the Transmission of Policy Shocks from the Federal Reserve to Emerging Markets",
+   "dek": "A tutorial on quantifying the transmission of Federal Reserve policy shocks to emerging markets: from the surprise component in futures pricing to the decomposition of USD bond yields, local currency, and capital flows, using December 2026 data.",
+   "sections": [
+    {
+     "h": "Context: The December rate hike and renewed pressure on emerging assets",
+     "t": [
+      "In its December 2026 meeting, the Federal Reserve unanimously voted to raise the target range for the federal funds rate by 25 basis points to 4.00%–4.25%. Following this decision, futures contracts priced the average rate through June 2027 at approximately 4.64%, compared to the current 4.14%; this implies the market still expects further tightening.",
+      "The reaction of emerging markets was not uniform. The emerging market currency index fell by about 0.1%, and the South African rand weakened by 0.5% against the dollar, but the emerging market equity index rose by 0.3%. Regarding capital flows, emerging market debt funds recorded $24.2 billion in outflows during the recent period, and net inflows into equities and bonds of these markets reached $101 billion by the end of November, compared to $281 billion in the same period last year.",
+      "Meanwhile, the dollar index closed at 106.16 on December 21, and the 10-year US Treasury yield closed at 5.02%; the dollar is 2.18% stronger than a month ago and 7.85% stronger than a year ago. These two variables are the primary channels for transmitting US policy shocks abroad."
+     ]
+    },
+    {
+     "h": "Concept: Policy shock, the surprise component, and transmission channels",
+     "t": [
+      "A \"Monetary Policy Shock\" is the portion of a central bank's decision that the market had not previously priced in. A hike that was fully anticipated is already reflected in prices, and meaningful transmission should be measured by changes in expectations for the future path, not by the decision itself. For this reason, the implied path of futures contracts before and after the announcement is the primary input variable for any transmission model.",
+      "At least three transmission channels are recognized: the rate and risk premium channel (EM USD bond yield = Treasury yield + spread), the currency channel (dollar strengthening and local currency depreciation), and the risk-taking and intermediary leverage channel (reduction in bank and portfolio capital flows). To measure this, we decompose each channel separately to determine where the shock originated.",
+      "The \"Global Financial Cycle\" is the theoretical framework for this discussion: US monetary tightening increases the co-movement of international financial variables and forces global financial intermediaries to deleverage, even in countries with floating exchange rates."
+     ]
+    },
+    {
+     "h": "Research evidence: From the global financial cycle to the differentiation of fundamentals",
+     "t": [
+      "Miranda-Agrippino and Rey (Review of Economic Studies, 2020) show that US monetary tightening leads to a significant reduction in the leverage of global financial intermediaries, and countries with floating exchange rates are also exposed to similar financial spillovers; meaning a floating exchange rate regime alone is not a complete buffer.",
+      "Bruno and Shin (Journal of Monetary Economics, 2015) demonstrated the risk-taking channel with data: a US contractionary shock reduces cross-border bank capital flows, and this reduction is accompanied by a strengthening of the dollar. Neely (Journal of Banking & Finance, 2015) also showed that Federal Reserve unconventional policy announcements in 2008–2009 significantly lowered long-term international bond yields and the value of the dollar; thus, the direction of transmission is symmetric on both sides of the cycle.",
+      "Regarding differences between countries, two findings are complementary. Eichengreen, Bini-Smaghi, and Hutchison (NBER, 2014) divided countries into a \"resilient\" group with current account surpluses, high reserves, and low external debt, and a \"fragile\" group. Eichengreen and Gupta (Emerging Markets Review, 2015) also found that during the \"taper tantrum\" period, countries with larger, more liquid markets and higher capital inflows in previous years experienced greater pressure on currencies, reserves, and equities because investors could move their portfolios more easily."
+     ]
+    },
+    {
+     "h": "Analytical framework: Four metrics for tracking transmission",
+     "t": [
+      "Surprise metric: The difference between the average implied futures rate for a 6-month horizon and the current rate, expressed in terms of the number of 25-basis-point hikes. The change in this figure after the announcement is the size of the actual shock.",
+      "Decomposition of USD bond yields: Divide the change in index yield into the spread component and the Treasury yield component; the larger the spread component, the more the shock has passed through the risk premium channel.",
+      "Currency sensitivity: Calculate the ratio of the change in the local currency component of the bond index to the change in the dollar index over the same period; a coefficient close to 1 means emerging market currencies have retreated almost in tandem with the dollar.",
+      "Capital flows and positioning: Compare this year's net inflows with the previous year and place positioning data alongside them; according to BNY, emerging market currencies are in their most underweight position since the first half of 2020, and by their estimate, the market will not return to carry trades before the Fed's pricing stabilizes."
+     ]
+    },
+    {
+     "h": "Example using today's data: Step-by-step decomposition of transmission in December 2026",
+     "t": [
+      "Step 1, Size of expected shock: The average implied rate for June 2027, which is 4.64%, minus the current rate of 4.14%, equals 0.50 percentage points or 50 basis points; dividing this by the 25-basis-point December step means the market has priced in the equivalent of 2 more hikes.",
+      "Step 2, USD bond decomposition: In November, the EMBI GD index yield rose by about 16 basis points to 7.25%, while its spread widened by about 12 basis points to 219 basis points. Thus, the Treasury yield component was 4 basis points and the spread component was 75% of the yield increase; the spread at the beginning of the month was 207 basis points.",
+      "Step 3, Currency sensitivity: The currency component of the GBI-EM GD index fell by 2.1% in November, and the dollar index rose by 2.46%; the ratio of these two is 0.85. For the Colombian peso, which depreciated by 9.49%, this same ratio is 3.86; an example of a country with \"more fragile\" fundamentals whose risk premium rose from 787 to over 1000 basis points, meaning an increase of at least 213 basis points.",
+      "Step 4, Total return control: The local currency bond return was negative 1.07%, while carry was 0.47% and price was 0.60% positive; the sum of these two is 1.07%, and therefore the currency component is about negative 2.14%, which is consistent with the 2.1% drop in the currency component. This means all the loss came from the currency channel.",
+      "Step 5, Flows and heterogeneity: This year's $101 billion net inflow is 35.94% of last year's $281 billion figure and $180 billion less. In equities, the reaction is also heterogeneous: the one-year return of KOSPI is 27.68% and Nifty is -0.76%; a gap of 28.44 percentage points, which shows that transmission does not have a single coefficient across all markets."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Coincidence of two events is not causation. The decline in emerging market currencies in November is part of a broad strengthening of the dollar, commodity prices, and each country's internal events; without a short time window around the announcement, the Fed shock component will be overestimated.",
+      "Correlation increases mechanically during volatile periods. Before concluding about \"transmission,\" control for the heteroskedasticity effect and measure coefficients across several sub-periods, as the realized volatility of high-yield currencies has been higher than implied volatility according to BNY reports.",
+      "None of the above coefficients are price predictions or position recommendations; these are measurement tools and change with every new piece of data. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record the implied path of federal funds futures before and after each meeting and express the shock in terms of the number of 25-basis-point steps.",
+    "Decompose the change in EMBI yield into the spread component and the Treasury component.",
+    "Measure the ratio of the GBI-EM currency component decline to the change in the dollar index on a monthly basis.",
+    "Divide countries into resilient and fragile groups using current account, reserves, and external debt.",
+    "Read the flow of emerging market bond and equity funds alongside positioning data."
+   ],
+   "mistakes": [
+    "Equating an anticipated decision with a policy shock.",
+    "Assuming that a floating exchange rate completely decouples an economy from US financial spillovers.",
+    "Using a single transmission coefficient for all emerging markets, without regard for market depth and macroeconomic fundamentals.",
+    "Ignoring the bank leverage channel and focusing solely on bond yields."
+   ],
+   "terms": [
+    [
+     "Monetary Policy Shock",
+     "The unanticipated part of a central bank's decision or message, measured by the change in the price of interest rate instruments around the announcement."
+    ],
+    [
+     "Global Financial Cycle",
+     "The global co-movement of asset prices, capital flows, and intermediary leverage, of which US monetary policy is one of the primary drivers."
+    ],
+    [
+     "EMBI Spread",
+     "The difference in yield between emerging market government USD bonds and US Treasury bonds of similar maturity; a measure of these countries' credit risk premium."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی گواستنەوەی شۆکەکانی سیاسەتی دراویی فیدراڵ ڕیزێڤ بۆ بازاڕە تازەپێگەیشتووەکان",
+   "dek": "فێرکاریی پێوانەکردنی گواستنەوەی شۆکی سیاسەتی فیدراڵ ڕیزێڤ بۆ بازاڕە تازەپێگەیشتووەکان: لە بەشی چاوەڕواننەکراوی نرخاندنی گرێبەستەکانی داهاتوو (Futures) تا جیاکردنەوەی قازانجی قەرزە دۆلارییەکان، دراوی ناوخۆیی و ڕۆیشتنی سەرمایە، بە بەکارهێنانی داتاکانی کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "بنەمای بابەتەکە: بەرزکردنەوەی ڕێژەی سوود لە کانوونی یەکەم و گوشاری نوێ بۆ سەر داراییە تازەپێگەیشتووەکان",
+     "t": [
+      "فیدراڵ ڕیزێڤ لە کۆبوونەوەی کانوونی یەکەمی 2026 بە دەنگێکی یەکگرتوو مەودای ئامانجی ڕێژەی سوودی فیدراڵی بە 25 خاڵی بنەڕەتی (bp) بەرزکردەوە و گەیاندیە 4.00 بۆ 4.25 لەسەد. دوای ئەم بڕیارە، گرێبەستەکانی داهاتوو تێکڕای ڕێژەی سوودیان تا حوزەیرانی 2027 بە نزیکەی 4.64 لەسەد نرخاند، بەرامبەر بە 4.14 لەسەدی ئێستا؛ ئەمەش واتە بازاڕ هێشتا چاوەڕوانی توندکردنەوەی زیاتری سیاسەتی دراوییە.",
+      "کاردانەوەی بازاڕە تازەپێگەیشتووەکان یەکگرتوو نەبوو. پێوەرەی دراوە تازەپێگەیشتووەکان نزیکەی 0.1 لەسەد دابەزی و ڕاندی ئەفریقای باشوور 0.5 لەسەد بەرامبەر بە دۆلار لاواز بوو، بەڵام پێوەرەی پشکە تازەپێگەیشتووەکان 0.3 لەسەد بەرز بووەوە. لە بواری ڕۆیشتنی سەرمایەدا، سندوقەکانی قەرزی تازەپێگەیشتوو لە ماوەی ڕابردوودا 24.2 ملیار دۆلار کشانەوەیان تۆمار کرد و هاتنی پوختەی سەرمایە بۆ پشک و قەرزەکانی ئەم بازاڕانە تا کۆتایی تشرینی دووەم گەیشتە 101 ملیار دۆلار، بەرامبەر بە 281 ملیار دۆلار لە هەمان ماوەی ساڵی پێشوو.",
+      "لە هەمان کاتدا پێوەرەی دۆلار لە 21ی کانوونی یەکەم لەسەر 106.16 و قازانجی قەرزەکانی 10 ساڵەی ئەمریکا لەسەر 5.02 لەسەد داخرا؛ دۆلار بەراورد بە مانگێک پێش ئێستا 2.18 لەسەد و بەراورد بە ساڵێک پێش ئێستا 7.85 لەسەد بەهێزترە. ئەم دوو گۆڕاوە، کەناڵە سەرەکییەکانی گواستنەوەی شۆکی سیاسەتی ئەمریکان بۆ دەرەوە."
+     ]
+    },
+    {
+     "h": "چەمک: شۆکی سیاسەتی دراویی، بەشی چاوەڕواننەکراو و کەناڵەکانی گواستنەوە",
+     "t": [
+      "«شۆکی سیاسەتی دراویی» (Monetary Policy Shock) ئەو بەشەی بڕیاری بانکی ناوەندییە کە بازاڕ پێشتر نرخی بۆ دانەنابوو. ئەو بەرزبوونەوەیەی کە بەتەواوی چاوەڕوانکراو بوو، لە نرخەکاندا لە پێشەوە بوونی هەیە و گواستنەوەی کاریگەر دەبێت بە گۆڕانی چاوەڕوانییەکانی ڕێڕەوی داهاتوو بپێورێت، نەک بە خودی بڕیارەکە. هەر بۆیە، ڕێڕەوی ناچاریی گرێبەستەکانی داهاتوو پێش و پاش ڕاگەیاندن، گۆڕاوی سەرەکیی هەر مۆدێلێکی گواستنەوەیە.",
+      "بە کەمترین ئاست سێ کەناڵی گواستنەوە ناسراوە: کەناڵی ڕێژەی سوود و قازانجی مەترسی (قازانجی قەرزە دۆلارییەکانی بازاڕە تازەپێگەیشتووەکان = قازانجی خەزێنە + سپرێد)، کەناڵی دراویی (بەهێزبوونی دۆلار و دابەزینی دراوی ناوخۆیی) و کەناڵی مەترسی-قبوڵکردن و لێڤەرێجی نێوەندگیرەکان (کەمبوونەوەی ڕۆیشتنی سەرمایەی بانکی و پۆرتفۆلیۆ). بۆ پێوانەکردن، هەر کەناڵێک بە جیا شیدەکەینەوە تا دەربکەوێت شۆکەکە لە کوێوە هاتووە.",
+      "«سوڕی دارایی جیهانی» (Global Financial Cycle) چوارچێوەی تیۆریی ئەم باسەیە: توندکردنەوەی دراویی ئەمریکا هاوڕێژیی گۆڕاوە داراییە نێودەوڵەتییەکان بەرز دەکاتەوە و نێوەندگیرە داراییە جیهانییەکان ناچار دەکات لێڤەرێج کەم بکەنەوە، تەنانەت لەو وڵاتانەش کە ڕێژەی دراوی مەلەویان هەیە."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: لە سوڕی دارایی جیهانییەوە تا جیاکاریی بنەماکان",
+     "t": [
+      "میراندا-ئەگریپینۆ و ڕەی (Review of Economic Studies، 2020) نیشانی دەدەن توندکردنەوەی دراویی ئەمریکا دەبێتە هۆی کەمبوونەوەی بەرچاوی لێڤەرێجی نێوەندگیرە داراییە جیهانییەکان و ئەو وڵاتانەی خاوەن ڕێژەی دراوی مەلەونیش لە بەرامبەر لافاوی دارایی هاوشێوەدا لاوازن؛ واتە ڕژێمی دراوی مەلەو بە تەنیا قەڵغانێکی تەواو نییە.",
+      "برۆنۆ و شین (Journal of Monetary Economics، 2015) کەناڵی مەترسی-قبوڵکردنیان بە داتا نیشان دا: شۆکی توندکردنەوەی ئەمریکا ڕۆیشتنی سەرمایەی بانکیی سنووربەزێن کەم دەکاتەوە و ئەم کەمبوونەوەیە هاوڕێیە لەگەڵ بەهێزبوونی دۆلار. نیلی (Journal of Banking & Finance، 2015)یش نیشانی دا ڕاگەیاندنەکانی سیاسەتی نائاسایی فیدراڵ لە 2008 تا 2009 قازانجی درێژخایەنی قەرزە نێودەوڵەتییەکان و بەهای دۆلاری بە شێوەیەکی بەرچاو دابەزاند؛ کەواتە ئاڕاستەی گواستنەوە لە هەردوو لای سوڕەکەدا هاوشێوەیە.",
+      "سەبارەت بە جیاوازیی نێوان وڵاتان، دوو دۆزینەوە تەواوکەری یەکترن. ئایزەنمەن، بینیچی و هاچیسۆن (NBER، 2014) وڵاتانیان بۆ گرووپی «بەرگریکار» بە زیادەی حیسابی جاری، یەدەگی بەرز و قەرزی دەرەکیی کەم، و گرووپی «لاواز» دابەش کرد. ئایکێن گرین و گوپتا (Emerging Markets Review، 2015)یش بۆیان دەرکەوت لە ماوەی «وتووێژی کەمکردنەوەی کڕینی قەرزەکان»دا ئەو وڵاتانەی بازاڕی گەورەتر و شلتر و هاتنی سەرمایەی زیاتریان لە ساڵانی پێشوو هەبوو، گوشاری زیاتریان لەسەر دراو، یەدەگ و پشکەکان بینی، چونکە وەبەرهێنەران دەیانتوانی بە ئاسانی پۆرتفۆلیۆکەیان بگۆڕن."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار پێوەر بۆ بەدواداچوونی گواستنەوە",
+     "t": [
+      "پێوەری چاوەڕواننەکراو: جیاوازیی تێکڕای ڕێژەی ناچاریی داهاتوو بۆ ئاسۆی 6 مانگە لەگەڵ ڕێژەی ئێستا، بەپێی ژمارەی بەرزکردنەوەکانی 25 خاڵی بنەڕەتی. گۆڕانی ئەم ژمارەیە پاش ڕاگەیاندن، قەبارەی شۆکی ڕاستەقینەیە.",
+      "شیکردنەوەی قازانجی قەرزە دۆلارییەکان: گۆڕانی قازانجی پێوەرەکە بۆ بەشی سپرێد و بەشی قازانجی خەزێنە دابەش بکەن؛ هەرچەند بەشی سپرێد گەورەتر بێت، شۆکەکە زیاتر لە کەناڵی قازانجی مەترسییەوە تێپەڕیوە.",
+      "هەستیاریی دراویی: ڕێژەی گۆڕانی بەشی دراویی پێوەرەی قەرزە ناوخۆییەکان بۆ گۆڕانی پێوەرەی دۆلار لە هەمان ماوەدا حیساب بکەن؛ کۆفیسیێنتی نزیک لە 1 واتە دراوە تازەپێگەیشتووەکان نزیکەی هاوشانی دۆلار پاشەکشەیان کردووە.",
+      "ڕۆیشتنی سەرمایە و پێگەیاندن: هاتنی پوختەی ئەمساڵ لەگەڵ ساڵی پێشوو بەراورد بکەن و داتاکانی پێگەکان لە تەنیشتی دابنێن؛ بەپێی ڕاپۆرتی BNY، دراوە تازەپێگەیشتووەکان لە کەمکێشترین پێگەدان لە نیوەی یەکەمی 2020وە و بە پێشبینیی ئەوان، بازاڕ پێش جێگیربوونی نرخاندنی فیدراڵ ناگەڕێتەوە بۆ مامەڵەکانی کێری (Carry Trade)."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: شیکردنەوەی هەنگاو بە هەنگاوی گواستنەوە لە کانوونی یەکەمی 2026",
+     "t": [
+      "هەنگاوی 1، قەبارەی شۆکی چاوەڕوانکراو: تێکڕای ڕێژەی ناچاریی حوزەیرانی 2027 واتە 4.64 لەسەد کەمکردنی ڕێژەی ئێستای 4.14 لەسەد یەکسانە بە 0.50 خاڵی سەدی یان 50 خاڵی بنەڕەتی؛ دابەشکردنی بەسەر هەنگاوی 25 خاڵی بنەڕەتیی کانوونی یەکەم واتە بازاڕ بەهای 2 بەرزکردنەوەی تری نرخاندووە.",
+      "هەنگاوی 2، شیکردنەوەی قەرزە دۆلارییەکان: لە تشرینی دووەمدا قازانجی پێوەرەی EMBI GD نزیکەی 16 خاڵی بنەڕەتی بەرز بووەوە و گەیشتە 7.25 لەسەد، لە کاتێکدا سپرێدەکەی نزیکەی 12 خاڵی بنەڕەتی فراوان بوو و گەیشتە 219 خاڵی بنەڕەتی. کەواتە بەشی قازانجی خەزێنە 4 خاڵی بنەڕەتی و بەشی سپرێد 75 لەسەدی بەرزبوونی قازانج بووە؛ سپرێدی سەرەتای مانگیش 207 خاڵی بنەڕەتی بووە.",
+      "هەنگاوی 3، هەستیاریی دراویی: بەشی دراویی پێوەرەی GBI-EM GD لە تشرینی دووەمدا 2.1 لەسەد دابەزی و پێوەرەی دۆلار 2.46 لەسەد بەرز بووەوە؛ ڕێژەی ئەم دووانە 0.85ە. بۆ پێسۆی کۆڵۆمبیا کە 9.49 لەسەد لاواز بوو، هەمان ڕێژە 3.86ە؛ نموونەی وڵاتێک بە بنەمای «لاوازتر» کە قازانجی مەترسییەکەی لە 787ەوە گەیشتە سەرووی 1000 خاڵی بنەڕەتی، واتە بە کەمترین ئاست 213 خاڵی بنەڕەتی بەرزبوونەوە.",
+      "هەنگاوی 4، کۆنترۆڵی کۆی قازانج: قازانجی قەرزەکانی دراوی ناوخۆیی نێگەتیڤ 1.07 لەسەد بوو، لە کاتێکدا کێری 0.47 و نرخ 0.60 لەسەد پۆزەتیڤ بوون؛ کۆی ئەم دووانە 1.07 لەسەد دەبێت و کەواتە بەشی دراو نزیکەی نێگەتیڤ 2.14 لەسەد دەبێت کە لەگەڵ دابەزینی 2.1 لەسەدی بەشی دراویدا گونجاوە. واتە هەموو زیانەکە لە کەناڵی دراوییەوە هاتووە.",
+      "هەنگاوی 5، ڕۆیشتن و ناهاوڕێژیی: هاتنی پوختەی 101 ملیار دۆلاری ئەمساڵ 35.94 لەسەدی ژمارەی 281 ملیار دۆلاری ساڵی پێشوو و 180 ملیار دۆلار کەمترە. لە پشکەکانیشدا کاردانەوەکە ناهاوڕێژەیە: قازانجی یەکساڵەی کاسپی 27.68 لەسەد و نیفتی -0.76 لەسەد؛ کەلێنێکی 28.44 خاڵی سەدی کە نیشان دەدات گواستنەوە لەسەر هەموو بازاڕەکان کۆفیسیێنتێکی یەکسانی نییە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بین",
+     "t": [
+      "هاوکاتبوونی دوو ڕووداو هۆکار نییە. دابەزینی دراوە تازەپێگەیشتووەکان لە تشرینی دووەمدا بەشێکە لە بەهێزبوونی بەرفراوانی دۆلار، نرخی کاڵاکان و ڕووداوە ناوخۆییەکانی هەر وڵاتێک؛ بەبێ پەنجەرەی کاتیی کورت لە دەوری ڕاگەیاندن، بەشی شۆکی فیدراڵ بە هەڵە بەرزتر مەزەندە دەکرێت.",
+      "هاوپەیوەندی لە ماوە پڕنوسانەکاندا بە شێوەیەکی میکانیکی بەرز دەبێتەوە. پێش دەرەنجامگرتن لەسەر «گواستنەوە»، کاریگەریی ناهاوڕێژیی واریانس کۆنترۆڵ بکەن و کۆفیسیێنتەکان لە چەند ژێرماوەیەکدا بپێون، چونکە نوسانی بەدیهاتووی دراوە پڕقازانجەکان بەپێی ڕاپۆرتی BNY لە نوسانی ناچاری زیاتر بووە.",
+      "هیچ کام لە کۆفیسیێنتەکانی سەرەوە پێشبینیی نرخ یان پێشنیاری پێگە نین؛ ئەمانە ئامێری پێوانەن و بە هەر داتایەکی نوێ دەگۆڕێن. ئەم بابەتە فێرکارییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێڕەوی ناچاریی داهاتووی ڕێژەی فیدراڵ پێش و پاش هەر کۆبوونەوەیەک تۆمار بکەن و شۆکەکە بەپێی ژمارەی هەنگاوی 25 خاڵی بنەڕەتی دەرببڕن.",
+    "گۆڕانی قازانجی EMBI بۆ بەشی سپرێد و بەشی خەزێنە شیدەکەنەوە.",
+    "ڕێژەی دابەزینی بەشی دراویی GBI-EM بۆ گۆڕانی پێوەرەی دۆلار بە مانگانە بپێون.",
+    "وڵاتان بە حیسابی جاری، یەدەگ و قەرزی دەرەکی بۆ گرووپی بەرگریکار و لاواز دابەش بکەن.",
+    "ڕۆیشتنی سندوقەکانی قەرز و پشکە تازەپێگەیشتووەکان لە تەنیشت داتاکانی پێگەکان بخوێننەوە."
+   ],
+   "mistakes": [
+    "یەکخستنی بڕیاری پێشبینیکراو لەگەڵ شۆکی سیاسەتی دراویی.",
+    "گریمانەی ئەوەی کە ڕێژەی دراوی مەلەو ئابووری لە لافاوی دارایی ئەمریکا بەتەواوی جیا دەکاتەوە.",
+    "بەکارهێنانی کۆفیسیێنتێکی گواستنەوە بۆ هەموو بازاڕە تازەپێگەیشتووەکان، بەبێ سەرنجدان بە قوڵایی بازاڕ و بنەما گشتییەکان.",
+    "پشتگوێخستنی کەناڵی لێڤەرێجی بانکی و تەرکیزکردن تەنیا لەسەر قازانجی قەرزەکان."
+   ],
+   "terms": [
+    [
+     "Monetary Policy Shock",
+     "بەشی پێشبینینەکراوی بڕیار یان پەیامی بانکی ناوەندی کە بە گۆڕانی نرخی ئامێرەکانی ڕێژەی سوود لە دەوری ڕاگەیاندن دەپێورێت."
+    ],
+    [
+     "Global Financial Cycle",
+     "هاوڕێژیی جیهانیی نرخی داراییەکان، ڕۆیشتنی سەرمایە و لێڤەرێجی نێوەندگیرەکان کە سیاسەتی دراویی ئەمریکا یەکێکە لە هاندەرە سەرەکییەکانی."
+    ],
+    [
+     "EMBI Spread",
+     "جیاوازیی قازانجی قەرزە دۆلارییەکانی حکوومەتە تازەپێگەیشتووەکان لەگەڵ قەرزەکانی خەزێنەی ئەمریکا بە وادەی هاوشێوە؛ پێوەری قازانجی مەترسیی قەرزاریی ئەم وڵاتانە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2191,5 +2359,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:05:40+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:05:47+00:00"
+  }
  }
 }

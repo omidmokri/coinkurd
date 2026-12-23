@@ -376,6 +376,176 @@
      "نرخ تنزیل؛ بازده مورد انتظاری که جریان‌های نقدی آینده با آن به ارزش امروز تبدیل می‌شوند."
     ]
    ]
+  },
+  "en": {
+   "title": "Market Capitalization to GDP Ratio (Buffett Indicator): Applications and Limitations",
+   "dek": "Understand what the Buffett Indicator measures, why it is currently around 218 percent and double its historical average, and what adjustments are necessary to avoid drawing incorrect conclusions from it.",
+   "sections": [
+    {
+     "h": "Context: The Buffett Indicator at 217.9 percent",
+     "t": [
+      "According to Stockcircle data updated on December 23, 2026, the Buffett Indicator has reached 217.9 percent: the total value of the U.S. stock market is approximately 72 trillion USD and GDP (Q3 2026) is approximately 33.1 trillion USD. The same source cites the historical average at 108 percent.",
+      "On the other hand, the U.S. economy grew at an annual rate of 4.3 percent in real terms in the third quarter, so the denominator of the fraction is also expanding. The S&P 500 index, according to site data, was 7349.16 on December 21, having grown 5.22 percent in one week and 8.48 percent in one year; the Nasdaq 100 also rose 7.5 percent in one week.",
+      "Another valuation metric presents a similar picture: the Shiller CAPE ratio was approximately 38.3 on December 11, more than double its historical average of 17.8; this ratio reached a peak of 44.2 in December 1999."
+     ]
+    },
+    {
+     "h": "Concept: A fraction with a financial numerator and an economic denominator",
+     "t": [
+      "The Buffett Indicator divides the market value of all publicly traded stocks in a country by the nominal GDP of that same country. The numerator is forward-looking and sensitive to the discount rate; the denominator is the annual production flow of the domestic economy. Therefore, a high ratio implies either an expectation of higher earnings, a lower discount rate, or a larger share of corporate profits in the economy.",
+      "Stockcircle provides a common classification: below 75 percent is \"significantly undervalued,\" between 90 and 115 percent is \"fairly valued,\" and above 140 percent is \"significantly overvalued.\" These thresholds are conventional and are not derived from an economic model.",
+      "This indicator is a \"level ratio,\" not a timing signal; it indicates where valuation stands relative to the economy, but it does not say when or through what path the market will return to the mean."
+     ]
+    },
+    {
+     "h": "Research Evidence: The Predictive Power of Valuation Ratios",
+     "t": [
+      "Campbell and Shiller (2001), using annual U.S. data from 1871 to 2000 and quarterly data from twelve countries since 1970, examined the application of price-to-earnings and dividend-to-price ratios and concluded that these ratios perform poorly in predicting future fundamental variables, and their primary utility is in predicting future stock price changes.",
+      "Cochrane (2011), in his presidential address to the American Finance Association, showed that almost all changes in the price-to-dividend ratio correspond to changes in the discount rate, but described the 9 percent coefficient of determination for return prediction as \"not impressive\"; meaning valuation ratios shift long-term average returns, but prediction error remains high.",
+      "Siegel (2016) showed that changes in the GAAP earnings calculation method can distort CAPE-based forecasts, and by adjusting the data, the projected return of U.S. stocks increases significantly. The same warning regarding structural changes in the numerator and denominator applies to the Buffett Indicator.",
+      "A CFA Institute analysis in November 2026 quantified this horizon difference: the coefficient of determination for CAPE with short-term future S&P 500 returns is between 0.03 and 0.26, but it reaches 0.86 for 16-year future nominal returns; it concludes that CAPE is a weak tool for market timing."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three Adjustments Before Interpretation",
+     "t": [
+      "Foreign Earnings Adjustment: Large U.S. companies derive a significant portion of their sales outside the U.S.; according to S&P Dow Jones Indices, the foreign sales share of the S&P 500 was 43.6 percent in 2017. The domestic denominator (GDP) does not measure these global earnings.",
+      "Interest Rate Adjustment: Since the numerator is sensitive to the discount rate, the level of the ratio must be viewed alongside the real yield of long-term bonds; the same ratio level has different meanings at low versus high rates.",
+      "Market Composition Adjustment: The increase in the share of technology companies with high profit margins and share buybacks has changed the historical relationship between market value and production; completed buybacks by S&P 500 companies reached 825.4 billion USD in the first three quarters of 2026.",
+      "Always cross-reference the Buffett Indicator with another independent metric, such as CAPE; the alignment of two metrics increases confidence in identifying the valuation level, not in timing."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Reconstructing and Adjusting the Buffett Indicator",
+     "t": [
+      "Step one, reconstructing the ratio: 72 divided by 33.1 equals 2.175, or 217.5 percent. The 0.4 unit difference from the published figure of 217.9 is due to rounding the market value to 72 trillion USD.",
+      "Step two, distance from the mean: 217.9 divided by 108 equals 2.02. For comparison, the current CAPE of 38.3 divided by the average of 17.8 equals 2.15; two independent metrics are both approximately double the historical average.",
+      "Step three, returning to the 140 percent threshold via two paths: if production remains constant, market value must reach 1.40 multiplied by 33.1, or 46.34 trillion USD, which is 35.64 percent lower than the current level; if prices remain constant, nominal production must reach 51.43 trillion USD, or 55.38 percent growth.",
+      "Step four, approximate foreign earnings adjustment: if we take the domestic sales share as one minus 43.6 percent, or 56.4 percent, and generalize it to the entire ratio, the \"domestic\" ratio becomes 217.9 multiplied by 0.564, or approximately 122.9 percent. This figure is approximate because the foreign sales figure relates to 2017 and only the S&P 500."
+     ]
+    },
+    {
+     "h": "Execution Risk and Mistakes to Avoid",
+     "t": [
+      "“At the peak of a bubble, doubt seems rude; and when asking questions is counted as rudeness, the answer is near.” — Omid Dabbaghchi Mokri",
+      "Timing Error: CFA evidence shows that the explanatory power of valuation ratios is negligible over a short horizon; a high ratio can remain high or go higher for years.",
+      "Cross-Country Comparison Error: The natural level of this ratio depends on the size of the stock market, the share of multinational companies, and the degree of corporate listings in each country; direct comparison of the U.S. with other countries is misleading.",
+      "Source Inconsistency: The same page that cites the historical average at 108 percent also reports another long-term trend; before making any judgment, check the underlying calculation method. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "The numerator and denominator of the ratio are taken from specific sources with clear dates.",
+    "The reference historical average and its calculation period have been verified.",
+    "The share of corporate foreign earnings has been considered in the interpretation.",
+    "The ratio has been read alongside long-term real interest rates.",
+    "Another independent metric, such as CAPE, has been examined for cross-verification."
+   ],
+   "mistakes": [
+    "Using the Buffett Indicator as a short-term timing signal.",
+    "Directly comparing the level of this ratio between countries with different stock market structures.",
+    "Ignoring corporate foreign earnings that are not captured in domestic production.",
+    "Relying on conventional thresholds like \"overvalued\" as if they were economic laws."
+   ],
+   "terms": [
+    [
+     "Buffett Indicator",
+     "Buffett Indicator; the ratio of a country's total stock market value to its nominal GDP."
+    ],
+    [
+     "CAPE",
+     "Price-to-Earnings Ratio (CAPE); Shiller's valuation metric based on the ten-year average of real earnings."
+    ],
+    [
+     "Discount Rate",
+     "Discount rate; the expected rate of return used to convert future cash flows into present value."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ڕێژەی بەهای بازاڕ بە تێکڕای بەرهەمی ناوخۆیی (پێوەرەکەی بافێت): بەکارهێنان و سنووردارێتییەکان",
+   "dek": "تێبگە لەوەی کە پێوەرەکەی بافێت چی دەپێوێت، بۆچی ئێستا لە دەوروبەری 218 لەسەدە و دوو هێندەی تێکڕای مێژووییە، و چ ڕێکخستنێک پێویستە بۆ ئەوەی ئەنجامی هەڵەی لێ وەرنەگیرێت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: پێوەرەکەی بافێت لە 217.9 لەسەددا",
+     "t": [
+      "بەپێی داتاکانی Stockcircle کە لە 23ی کانوونی یەکەمی 2026 نوێکراوەتەوە، پێوەرەکەی بافێت (Buffett Indicator) گەیشتووەتە 217.9 لەسەد: کۆی بەهای بازاڕی پشکەکانی ئەمریکا نزیکەی 72 تریلیۆن دۆلار و تێکڕای بەرهەمی ناوخۆیی (وەرزی سێیەمی 2026) نزیکەی 33.1 تریلیۆن دۆلارە. هەمان سەرچاوە تێکڕای مێژوویی بە 108 لەسەد دەستنیشان دەکات.",
+      "لە لایەکی دیکەوە، ئابووریی ئەمریکا لە وەرزی سێیەمدا بە ڕێژەی ساڵانەی 4.3 لەسەد گەشەی ڕاستەقینەی کردووە، کەواتە مەخرجەکەی کەرتەکەش لە گەورەبووندایە. پێوەری S&P 500 بەپێی داتاکانی ماڵپەڕەکە لە 21ی کانوونی یەکەم 7349.16 بووە و لە یەک هەفتەدا 5.22 لەسەد و لە یەک ساڵدا 8.48 لەسەد گەشەی کردووە؛ ناسداک 100یش لە یەک هەفتەدا 7.5 لەسەد بەرز بووەتەوە.",
+      "پێوەرێکی دیکەی هەڵسەنگاندنیش هەمان وێنەی هەیە: ڕێژەی CAPEی شیلەر لە 11ی کانوونی یەکەم نزیکەی 38.3 بووە، کە زیاترە لە دوو هێندەی تێکڕای مێژوویی 17.8؛ ئەم ڕێژەیە لە کانوونی یەکەمی 1999 گەیشتبووە لوتکەی 44.2."
+     ]
+    },
+    {
+     "h": "چەمک: کەرتی بە سۆرەتێکی دارایی و مەخرجێکی ئابووری",
+     "t": [
+      "پێوەرەکەی بافێت، بەهای بازاڕی هەموو ئەو پشکانەی لە وڵاتێکدا قبوڵکراون، دابەشی تێکڕای بەرهەمی ناوخۆییی ناوی هەمان وڵات دەکات. سۆرەتی کەرتەکە، نرخێکی ئایندەبین و هەستیارە بە ڕێژەی داشکاندن؛ مەخرجەکە، ڕەوتی بەرهەمهێنانی ساڵانەی ئابووریی ناوخۆیییە. کەواتە ڕێژەی بەرز یان بە واتای چاوەڕوانیی قازانجی بەرزترە، یان ڕێژەی داشکاندنی نزمتر، یان پشکی زیاتری قازانجی کۆمپانیاکان لە ئابووریدا.",
+      "Stockcircle پۆلێنکردنێکی باو پێشکەش دەکات: خوار 75 لەسەد «بە شێوەیەکی بەرچاو کەم-بەها»، لە نێوان 90 بۆ 115 لەسەد «هەڵسەنگاندنی دادپەروەرانە» و سەرووی 140 لەسەد «بە شێوەیەکی بەرچاو زۆر-بەها». ئەم سنوورانە ڕێککەوتنین و لە مۆدێلێکی ئابوورییەوە دەرنەهێنراون.",
+      "ئەم پێوەرە «ڕێژەی ئاست»ە، نەک ئاماژەی کات دیاریکردن؛ دەڵێت هەڵسەنگاندنەکە بەرامبەر بە ئابووری لە کوێدایە، بەڵام ناڵێت بازاڕ کەی و بە چ ڕێگەیەک دەگەڕێتەوە بۆ تێکڕاکە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: هێزی پێشبینیکردنی ڕێژەکانی هەڵسەنگاندن",
+     "t": [
+      "Campbell و Shiller (2001) بە داتای ساڵانەی ئەمریکا لە 1871 تا 2000 و داتای وەرزیی دوازدە وڵات لە 1970 بەکارهێنانی ڕێژەکانی نرخ بە قازانج و قازانجی دابەشکراو بە نرخ-یان لێکۆڵینەوە کرد و گەیشتنە ئەو ئەنجامەی کە ئەم ڕێژانە لە پێشبینیکردنی گۆڕاوە بنەڕەتییەکانی ئایندەدا کاراییەکی لاوازیان هەیە و بەکارهێنانی سەرەکییان پێشبینیکردنی گۆڕانکارییەکانی ئایندەی نرخی پشکەکانە.",
+      "Cochrane (2011) لە وتاری سەرۆکایەتیی کۆمەڵەی داراییی ئەمریکادا نیشانی دا نزیکەی هەموو گۆڕانکارییەکانی ڕێژەی نرخ بە قازانجی دابەشکراو لەگەڵ گۆڕانی ڕێژەی داشکاندندا دەگونجێت، بەڵام هاوکۆلکەی دیاریکردنی 9 لەسەدیی پێشبینیکردنی قازانجەکەی بە «بەرچاو نییە» وەسف کرد؛ واتە ڕێژەکانی هەڵسەنگاندن تێکڕای قازانجی درێژخایەن دەگۆڕن، بەڵام هەڵەی پێشبینیکردن بەرز دەمێنێتەوە.",
+      "Siegel (2016) نیشانی دا گۆڕان لە شێوازی ژماردنی قازانج بەپێی GAAP دەتوانێت پێشبینییە بنەماکراوەکان لەسەر CAPE تێک بدات و بە چاککردنی داتاکان، قازانجی پێشبینیکراوی پشکەکانی ئەمریکا بە شێوەیەکی بەرچاو بەرزتر دەبێتەوە. هەمان هۆشداری دەربارەی گۆڕانکارییە پێکهاتەییەکانی سۆرەت و مەخرج، بۆ پێوەرەکەی بافێت-یش ڕاستە.",
+      "شیکاریی پەیمانگەی CFA لە تشرینی دووەمی 2026 ئەم جیاوازیی ئاسۆیەکی بە ژمارە کردووە: هاوکۆلکەی دیاریکردنی CAPE لەگەڵ قازانجەکانی ئایندەی کورتخایەنی S&P 500 لە نێوان 0.03 بۆ 0.26 دایە، بەڵام لەگەڵ قازانجی ناویی 16 ساڵەی ئایندەدا دەگاتە 0.86؛ و ئەنجام دەگرێت کە CAPE ئامرازێکی لاوازە بۆ کات دیاریکردنی بازاڕ."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ ڕێکخستن پێش لێکدانەوە",
+     "t": [
+      "ڕێکخستنی داهاتی دەرەکی: کۆمپانیا گەورەکانی ئەمریکا بەشێکی گەورەی فرۆشەکانیان لە دەرەوەی ئەمریکادایە؛ بەپێی S&P Dow Jones Indices، پشکی فرۆشی دەرەکیی S&P 500 لە 2017 یەکسان بوو بە 43.6 لەسەد. مەخرجە ناوخۆیییەکە (GDP) ئەم قازانجە جیهانییە ناپێوێت.",
+      "ڕێکخستنی ڕێژەی سوود: چونکە سۆرەتی کەرتەکە هەستیارە بە ڕێژەی داشکاندن، ئاستی ڕێژەکە دەبێت لە تەنیشت قازانجی ڕاستەقینەی قەواڵە درێژخایەنەکان ببینرێت؛ هەمان ئاستی ڕێژەکە لە ڕێژە نزم و بەرزەکاندا واتای جیاوازی هەیە.",
+      "ڕێکخستنی پێکهاتەی بازاڕ: بەرزبوونەوەی پشکی کۆمپانیا تەکنەلۆژییەکان بە حاشییەی قازانجی بەرز و کڕینەوەی پشکەکان، پەیوەندیی مێژوویی بەهای بازاڕ و بەرهەمهێنانی گۆڕیوە؛ کڕینەوەی تەواوکراوی کۆمپانیاکانی S&P 500 لە سێ وەرزی یەکەمی 2026 گەیشتە 825.4 ملیار دۆلار.",
+      "پێوەرەکەی بافێت هەمیشە لەگەڵ پێوەرێکی سەربەخۆی دیکەدا، وەک CAPE، بگونجێنە؛ هاوئاڕاستەیی دوو پێوەرەکە، متمانە بە دەستنیشانکردنی ئاستی هەڵسەنگاندن زیاتر دەکات، نەک بە کات دیاریکردن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: دووبارە دروستکردنەوە و ڕێکخستنی پێوەرەکەی بافێت",
+     "t": [
+      "هەنگاوی یەکەم، دووبارە دروستکردنەوەی ڕێژەکە: 72 دابەشی 33.1 یەکسانە بە 2.175، واتە 217.5 لەسەد. جیاوازیی 0.4 یەکەیی لەگەڵ ژمارەی بڵاوکراوەی 217.9 لە خڕکردنەوەی بەهای بازاڕ بۆ 72 تریلیۆن دۆلارەوە سەرچاوە دەگرێت.",
+      "هەنگاوی دووەم، دووری لە تێکڕاکە: 217.9 دابەشی 108 یەکسانە بە 2.02. بۆ بەراورد، CAPEی ئێستا 38.3 دابەشی تێکڕای 17.8، یەکسانە بە 2.15؛ دوو پێوەری سەربەخۆ هەردووکیان نزیکەی دوو هێندەی تێکڕای مێژوویین.",
+      "هەنگاوی سێیەم، گەڕانەوە بۆ سنووری 140 لەسەد بە دوو ڕێگە: ئەگەر بەرهەمهێنان جێگیر بمێنێتەوە، بەهای بازاڕ دەبێت بگاتە 1.40 لێکدانی 33.1، واتە 46.34 تریلیۆن دۆلار کە 35.64 لەسەد کەمترە لە ئاستی ئێستا؛ ئەگەر نرخەکان جێگیر بمێننەوە، بەرهەمهێنانی ناویی دەبێت بگاتە 51.43 تریلیۆن دۆلار، واتە 55.38 لەسەد گەشە بکات.",
+      "هەنگاوی چوارەم، ڕێکخستنی نزیکەیی داهاتی دەرەکی: ئەگەر پشکی فرۆشی ناوخۆیی یەک کەمکردنی 43.6 لەسەد، واتە 56.4 لەسەد، وەربگرین و بە گشتیی ڕێژەکەدا بڵاوی بکەینەوە، ڕێژەی «ناوخۆیی» 217.9 لێکدانی 0.564، واتە نزیکەی 122.9 لەسەد دەبێت. ئەم ژمارەیە نزیکەییە، چونکە ژمارەی فرۆشی دەرەکی پەیوەستە بە 2017 و تەنها S&P 500ە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "«لە لووتکەی بڵقدا، گومانکردن بێڕێزی دەردەکەوێت؛ و کاتێک پرسیارکردن بە بێڕێزی دابنرێت، وەڵام نزیکە.» — ئومێد دەباغچی مکری",
+      "هەڵەی کات دیاریکردن: بەڵگەکانی CFA نیشانی دەدات هێزی ڕوونکردنەوەی ڕێژەکانی هەڵسەنگاندن لە ئاسۆی کورتدا کەمە؛ ڕێژەی بەرز دەتوانێت ساڵانێک بەرز بمێنێتەوە یان بەرزتر ببێتەوە.",
+      "هەڵەی بەراوردی نێوان وڵاتان: ئاستی سروشتیی ئەم ڕێژەیە بە ئەندازەی بۆرسە، پشکی کۆمپانیا فرەنەتەوەیییەکان و ڕێژەی قبوڵکردنی کۆمپانیاکان لە بۆرسەی هەر وڵاتێکدا دەبەستێتەوە؛ بەراوردی ڕاستەوخۆی ئەمریکا لەگەڵ وڵاتانی دیکە چەواشەکارانەیە.",
+      "نەگونجاویی سەرچاوەکان: هەمان لاپەڕەی کە تێکڕای مێژوویی بە 108 لەسەد دەڵێت، ڕەوتێکی درێژخایەنی دیکەش ڕاپۆرت دەکات؛ پێش هەر بڕیاردانێک، شێوازی ژماردنی بنەماکە بپشکنە. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "سۆرەت و مەخرجی ڕێژەکە لە سەرچاوەی دیاریکراو و بە مێژووی ڕوون وەرگیراوە.",
+    "تێکڕای مێژوویی بنەما و ماوەی ژماردنەکەی پشکێنراوە.",
+    "پشکی داهاتی دەرەکیی کۆمپانیاکان لە لێکدانەوەدا لەبەرچاو گیراوە.",
+    "ڕێژەکە لە تەنیشت ڕێژەی سوودی ڕاستەقینەی درێژخایەن خوێنراوەتەوە.",
+    "پێوەرێکی سەربەخۆی دیکە وەک CAPE بۆ گونجاندن پشکێنراوە."
+   ],
+   "mistakes": [
+    "بەکارهێنانی پێوەرەکەی بافێت وەک ئاماژەی کات دیاریکردنی کورتخایەن.",
+    "بەراوردی ڕاستەوخۆی ئاستی ئەم ڕێژەیە لە نێوان وڵاتانێکدا کە پێکهاتەی بۆرسەی جیاوازیان هەیە.",
+    "پشتگوێخستنی قازانجی دەرەکیی کۆمپانیاکان کە لە بەرهەمهێنانی ناوخۆییدا نابینرێت.",
+    "پشت بەستن بە سنوورە ڕێککەوتنییەکان وەک «زۆر-بەها» وەک ئەوەی یاسایەکی ئابووری بن."
+   ],
+   "terms": [
+    [
+     "Buffett Indicator",
+     "پێوەرەکەی بافێت؛ ڕێژەی بەهای کۆی بازاڕی پشکەکانی وڵاتێک بە تێکڕای بەرهەمی ناوخۆییی ناویی ئەو وڵاتە."
+    ],
+    [
+     "CAPE",
+     "ڕێژەی نرخ بە تێکڕای دەیەی قازانجی ڕاستەقینە؛ پێوەری هەڵسەنگاندنی شیلەر."
+    ],
+    [
+     "Discount Rate",
+     "ڕێژەی داشکاندن؛ قازانجی چاوەڕوانکراو کە ڕەوتە نەختینەییەکانی ئایندە پێی دەگۆڕێن بۆ بەهای ئەمڕۆ."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1579,5 +1749,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:11:44+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:11:49+00:00"
+  }
  }
 }

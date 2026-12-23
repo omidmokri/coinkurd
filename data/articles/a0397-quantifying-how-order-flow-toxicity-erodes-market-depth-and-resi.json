@@ -407,6 +407,186 @@
      "تفاضل عرضه و تقاضا در بهترین قیمت‌های خرید و فروش که اثر قیمتی کوتاه‌مدت را توضیح می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the impact of order toxicity on market depth and resiliency",
+   "dek": "An educational guide on quantifying how toxic order flow reduces order book depth, multiplies the price impact of each unit of imbalance, and slows market recovery following a shock; calculated using current depth and price data.",
+   "sections": [
+    {
+     "h": "Context: The shallow holiday market and the removal of the trade-through rule",
+     "t": [
+      "In the final weeks of December, liquidity is seasonally low: pre-market and after-hours trading volumes are even thinner, bid-ask spreads can widen, and market orders are filled further from the observed price. The VIX fear index, which closed at approximately 26 on December 10, reached 17 on December 21; an apparent calm that does not necessarily imply greater depth.",
+      "At the market structure level, the U.S. Securities and Exchange Commission (SEC) decided on December 18 to repeal Rule 611 of Regulation NMS, the prohibition on 'trade-throughs'; a change that will be implemented 180 days after its publication in the Federal Register. Off-exchange trading has often accounted for more than half of U.S. equity volume since the end of 2024.",
+      "In the cryptocurrency market, liquidations of Bitcoin long positions reached $9.97 billion in Q4 2026, and in November, Binance accounted for 49.9% of the $1.88 trillion derivatives volume across 12 major exchanges, with the futures-to-spot volume ratio reaching 7.06x. These are conditions under which one-sided, informed flow can drain depth."
+     ]
+    },
+    {
+     "h": "Concept: Flow toxicity, depth, and resiliency",
+     "t": [
+      "Order flow is 'toxic' when it exposes market makers to adverse selection; that is, their counterparty knows more about the future price than they do. Easley, López de Prado, and O'Hara proposed the VPIN index to measure this, which is updated in volume time.",
+      "Kyle described liquidity with several dimensions, two of which are the subject of this article: depth, the volume absorbed without significant price movement, and resiliency, the speed at which the price and order book recover after a shock. In Kyle's basic model, market depth is constant over time and all private information is absorbed into the price by the end of trading; in the real world, toxicity breaks this assumption.",
+      "The transmission mechanism is simple: the higher the probability of informed flow, the fewer limit orders market makers place near the price. Because the price impact of order imbalance is inversely proportional to depth, a reduction in depth turns each unit of flow into a larger price movement and also slows the recovery of the book."
+     ]
+    },
+    {
+     "h": "Research evidence: From VPIN to the price impact of imbalance",
+     "t": [
+      "Cont, Kukanov, and Stoikov, using TAQ data for 50 U.S. stocks, showed that in short intervals, price changes are primarily driven by order flow imbalance at the best prices, the relationship is linear, and its slope is inversely proportional to market depth; whereas the relationship between price and trade volume is noisy and unstable.",
+      "Handa and Schwartz explained that trading with limit orders carries two risks: an adverse information event can result in unwanted execution, and a lack of limit orders exacerbates short-term volatility. This is the link between toxicity and depth: the provider of depth is the first victim of informed flow.",
+      "Evidence regarding VPIN itself is not uniform. Easley et al. consider it a useful indicator of short-term volatility caused by toxicity, but Andersen and Bondarenko showed that VPIN is a weak predictor of short-term volatility, did not reach a historical peak before the 2010 flash crash but rather after it, and has a mechanical relationship with trading intensity.",
+      "Kirilenko et al., in their analysis of the same flash crash in E-mini futures, showed that a large automated sell program was executed rapidly and the trading pattern of high-frequency traders did not change during the price drop. In contrast, Bessembinder et al. found that on contract rollover days, when large trades are predictable and lack private information, spreads are narrower, depth is greater, and resiliency is better. A Federal Reserve note also indicates that excess buying or selling pressure explains about one-quarter of the day-to-day changes in Treasury yields."
+     ]
+    },
+    {
+     "h": "Analytical framework: Three layers for measuring the impact of toxicity",
+     "t": [
+      "Layer one, toxicity measure: VPIN or the buy-sell imbalance ratio in volume buckets; but only when accompanied by an out-of-sample performance test, as recommended by VPIN critics.",
+      "Layer two, depth: The sum of orders at the best price or at a fixed distance from the mid-price, and the slope of the price impact of imbalance within that same interval.",
+      "Layer three, resiliency: After each shock, the fraction of depth reduction that is restored per minute and its recovery half-life.",
+      "Interpretation rule: High toxicity combined with low depth and slow resiliency is the most fragile combination; high toxicity with fast resiliency usually only indicates trading intensity."
+     ]
+    },
+    {
+     "h": "Example using today's data: E-mini depth, a hypothetical market maker rule, and recovery half-life",
+     "t": [
+      "Step 1, price impact coefficient: A Goldman Sachs note reported E-mini best-price liquidity at $1.5 million, compared to a long-term average of $13 to $18 million. The median of this range is $15.5 million; because price impact is inversely proportional to depth, the same imbalance moves the price about 10.33 times. Up to the $7 million stress line, this coefficient is 2.21 times.",
+      "Step 2, hypothetical market maker rule: Assume the market maker adjusts depth as D = 15.5 × (1 − VPIN). With a hypothetical VPIN of 0.3, the depth is $10.85 million, and with a hypothetical VPIN of 0.6, the depth is $6.2 million; that is, below the $7 million stress line and with a 1.75x price impact.",
+      "Step 3, resiliency: Assume that in a normal state, half of the depth deficit is recovered each minute, and in a toxic state, only 0.1 of it. After five minutes, in the normal state, 0.03125 of the deficit remains, and in the toxic state, 0.59. In the toxic state, after six minutes, 0.531 of the deficit remains, and after seven minutes, 0.478 remains; meaning the recovery half-life is between six and seven minutes, compared to one minute in the normal state.",
+      "Step 4, execution cost in low depth: In the Kraken CAD market over a weekend, the first trade was filled at 31,000 CAD per Bitcoin, but the average for selling 10.42 Bitcoin was 25,505 CAD; that is, 17.73% lower. At the December 22 price of $48,033.77, a hypothetical order of 10 Bitcoin has a nominal value of $480,337.7, and every percent of slippage on it costs $4,803.38."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "No single toxicity measure is a standalone predictor of a crisis; VPIN reached its peak after the 2010 crash, and part of that is merely a reflection of trading intensity.",
+      "High volume is not the same as high depth; the relationship between price and trade volume is noisy, and what determines price impact is imbalance and depth.",
+      "In the holiday market, keep order sizes smaller, because wider spreads and higher volatility mean the same number of shares carries more risk.",
+      "“In a market where wash trading is cheap, the depth of the order book tells more truth than the big volume figure at the top of the page.” — Omid Dabbaghchi Mokri",
+      "The models in this article are tools for measuring market quality and do not predict price direction. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have calculated the toxicity measure in volume buckets and with an out-of-sample test.",
+    "I have measured depth separately at the best price and at a fixed distance from the mid-price.",
+    "I have estimated the slope of the price impact of imbalance.",
+    "I have measured the depth recovery half-life after a shock.",
+    "I have separated low-volume hours and holidays from the normal sample."
+   ],
+   "mistakes": [
+    "Judging liquidity solely based on the price spread at the best level.",
+    "Using trade volume instead of order flow imbalance.",
+    "Relying on a single toxicity measure without performance testing.",
+    "Ignoring the slowness of depth recovery when executing consecutive orders."
+   ],
+   "terms": [
+    [
+     "Order Flow Toxicity",
+     "A situation where order flow exposes market makers to adverse selection."
+    ],
+    [
+     "VPIN",
+     "The probability of informed trading concurrent with volume; a measure of buy-sell imbalance that is updated in volume time."
+    ],
+    [
+     "Resiliency",
+     "The speed of price and order book depth recovery after a trading shock."
+    ],
+    [
+     "Order Flow Imbalance",
+     "The difference between supply and demand at the best bid and ask prices, which explains short-term price impact."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمکردنەوەی کاریگەری ژەهراویبوونی فەرمانەکان لەسەر قووڵایی و خۆڕاگریی بازاڕ",
+   "dek": "فێرکاریی کەمکردنەوەی ئەوەی چۆن ڕۆیشتنی فەرمانی ژەهراوی قووڵایی دەفتەری فەرمانەکان کەم دەکاتەوە، کاریگەریی نرخی هەر یەکەیەک لە ناهاوسەنگی چەند بەرامبەر دەکات و گەڕانەوەی بازاڕ دوای شۆک خاو دەکاتەوە؛ بە ئەژمارکردن لەسەر داتاکانی قووڵایی و نرخی هەمان ڕۆژەکان.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بازاڕی قووڵایی کەم لە پشووەکان و هەڵوەشاندنەوەی یاسای پاراستنی نرخە ڕاگەیەندراوەکان",
+     "t": [
+      "لە هەفتەکانی کۆتایی دیسەمبەردا، نەقدینەیی بە شێوەی وەرزی کەم دەبێتەوە: مامەڵەکانی پێش و پاش بازاڕ هێشتا قەبارەیان کەمترە، جیاوازی نرخی پێشنیارکراوی کڕین و فرۆشتن دەکرێت فراوان بێت و فەرمانی بازاڕ دوورتر لە نرخی بینراو پڕ دەبێتەوە. پێوەرەی ترس VIXیش کە ١٠ی دیسەمبەر نزیکەی ٢٦ داخرا بوو، ٢١ی دیسەمبەر گەیشتە ١٧؛ ئارامییەکی ڕواڵەتی کە بە مانا ئەوە نییە قووڵایی زیاترە.",
+      "لە ئاستی پێکهاتەی بازاڕدا، کۆمیسیۆنی بۆرسەی ئەمریکا (SEC) لە ١٨ی دیسەمبەر بڕیاری دا یاسای ٦١١ی ڕێسای NMS، واتە قەدەغەکردنی «تێپەڕین لە نرخ» (Trade-through) هەڵبوەشێنێتەوە؛ گۆڕانکارییەک کە ١٨٠ ڕۆژ دوای بڵاوبوونەوە لە فیدراڵ ڕێجیستەر جێبەجێ دەکرێت. مامەڵەکانی دەرەوەی بۆرسە لە کۆتایی ٢٠٢٤ زۆرجار زیاتر لە نیوەی قەبارەی پشکەکانی ئەمریکای لەخۆ گرتووە.",
+      "لە بازاڕی دراوی دیجیتاڵیدا، لیکوێدبوونی پۆزیسیۆنەکانی کڕینی بیتکۆین لە وەرزی چوارەمی ٢٠٢٦ گەیشتە ٩.٩٧ ملیار دۆلار، و لە نۆڤەمبەردا باینانس بە ١.٨٨ تریلیۆن دۆلار، ٤٩.٩ لەسەدی قەبارەی مشتەقەکانی ١٢ بۆرسەی گەورەی هەبوو و ڕێژەی قەبارەی ئاییندە بە نەقد گەیشتە ٧.٠٦ بەرامبەر. ئەمانە ئەو دۆخانەن کە تێیدا ڕۆیشتنی یەک لایەنە و ئاگادار دەتوانێت قووڵایی بەتاڵ بکاتەوە."
+     ]
+    },
+    {
+     "h": "چەمک: ژەهراویبوونی ڕۆیشتن، قووڵایی و خۆڕاگری",
+     "t": [
+      "ڕۆیشتنی فەرمان کاتێک «ژەهراوییە» کە بازاڕسازان بخاتە بەر هەڵبژاردنی نادروست (Adverse Selection)؛ واتە لایەنی بەرامبەریان زیاتر لە خۆیان دەربارەی نرخی داهاتوو بزانن. ئیزلی، لۆپێز دێ پرادۆ و ئۆهارا بۆ پێوانی ئەوە پێوەری VPIN-یان پێشنیار کرد کە لە کاتی قەبارەییدا نوێ دەبێتەوە.",
+      "کایل نەقدینەیی بە چەند ڕەهەندێک وەسف کرد کە دوو ڕەهەندیان بابەتی ئەم وتارەیە: قووڵایی، واتە ئەو قەبارەیەی بەبێ جووڵانی بەرچاوی نرخ هەڵدەمژرێت، و خۆڕاگری (Resiliency)، واتە خێرایی گەڕانەوەی نرخ و دەفتەری فەرمانەکان دوای شۆکێک. لە مۆدێلی بنەڕەتی کایلدا قووڵایی بازاڕ بە درێژایی کات جێگیرە و هەموو زانیارییە تایبەتەکان تا کۆتایی مامەڵەکان لە نرخدا هەڵدەمژرێن؛ لە دنیای ڕاستەقینەدا، ژەهراویبوون ئەم گریمانەیە دەشکێنێت.",
+      "سازوکاری گواستنەوە سادەیە: هەرچی ئەگەری ڕۆیشتنی ئاگادار بەرزتر بێت، بازاڕساز فەرمانی سنووردارکراوی کەمتر لە تەنیشت نرخ دادەنێت. چونکە کاریگەریی نرخی ناهاوسەنگی فەرمان لەگەڵ قووڵایی پەیوەندی پێچەوانەی هەیە، کەمبوونەوەی قووڵایی هەر یەکەیەک لە ڕۆیشتن دەکاتە جووڵەیەکی نرخی گەورەتر و گەڕانەوەی دەفتەریش خاو دەکاتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: لە VPIN-ەوە تا کاریگەریی نرخی ناهاوسەنگی",
+     "t": [
+      "کانت، کۆکانۆڤ و ستۆیکۆڤ بە داتاکانی TAQ بۆ ٥٠ پشکی ئەمریکی نیشانیان دا لە ماوە کورتەکاندا، گۆڕانی نرخ بە پلەی یەکەم لە ناهاوسەنگی ڕۆیشتنی فەرمان لە باشترین نرخەکانەوە سەرچاوە دەگرێت، پەیوەندییەکە هێڵییە و لێژاییەکەی لەگەڵ قووڵایی بازاڕ پەیوەندی پێچەوانەی هەیە؛ لە کاتێکدا پەیوەندی نرخ لەگەڵ قەبارەی مامەڵە پڕ لە ژاوەژاو و ناجێگیرە.",
+      "هاندا و شوارتز ڕوونیان کردەوە مامەڵە بە فەرمانی سنووردارکراو دوو مەترسی هەیە: ڕووداوێکی زانیاریی نادروست دەتوانێت جێبەجێکردنی نەخوازراو دروست بکات، و کەمی فەرمانی سنووردارکراو ناجێگیری کورتخایەن توندتر دەکات. ئەمە هەمان پەیوەندی ژەهراویبوون و قووڵاییە: دابینکەری قووڵایی، قوربانی یەکەمی ڕۆیشتنی ئاگادارە.",
+      "بەڵگەکان دەربارەی خودی VPIN یەکدەست نین. ئیزلی و هاوکارانی بە نیشاندەری سوودبەخشی ناجێگیری کورتخایەن بەهۆی ژەهراویبوون دەزانن، بەڵام ئەندەرسن و بۆندارێنکۆ نیشانیان دا VPIN پێشبینیکەرێکی لاوازە بۆ ناجێگیری کورتخایەن، پێش داڕمانی لەناکاوی ٢٠١٠ نەگەیشتە لوتکەی مێژوویی بەڵکو پاش ئەوە گەیشت، و لەگەڵ توندی مامەڵەکان پەیوەندییەکی میکانیکی هەیە.",
+      "کیریلێنکۆ و هاوکارانی لە شیکاری هەمان داڕمانی لەناکاو لە ئاییندەی E-mini نیشانیان دا بەرنامەیەکی فرۆشتنی خۆکاری گەورە بە خێرایی جێبەجێ کرا و شێوازی مامەڵەکردنی مامەڵەکارانی خێرا (HFT) کاتی دابەزینی نرخ گۆڕانکاری بەسەردا نەهات. لە بەرامبەردا، بێسمبیندر و هاوکارانی بۆیان دەرکەوت لە ڕۆژانی گۆڕینی گرێبەستەکان، کە مامەڵە گەورەکان پێشبینیکراون و زانیاری تایبەتیان نییە، جیاوازییەکان تەنگتر، قووڵایی زیاتر و خۆڕاگری باشترە. یاداشتی فیدراڵ ڕیزێڤیش نیشانی دەدات پەستانی کڕین یان فرۆشتنی زیادە نزیکەی چارەکێکی گۆڕانکارییەکانی ڕۆژانەی بازگێڕانی قەواڵە داراییەکانی خەزێنە ڕوون دەکاتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ چین بۆ پێوانی کاریگەریی ژەهراویبوون",
+     "t": [
+      "چینی یەکەم، پێوەری ژەهراویبوون: VPIN یان ڕێژەی ناهاوسەنگی کڕین و فرۆشتن لە سەتڵە قەبارەییەکان؛ بەڵام تەنها لەگەڵ تاقیکردنەوەی کارکردنی دەرەوەی نموونە، وەک ئەوەی ڕەخنەگرانی VPIN پێشنیاری دەکەن.",
+      "چینی دووەم، قووڵایی: کۆی فەرمانەکان لە باشترین نرخ یان لە مەودای جێگیر لە نرخی ناوەند، و لێژایی کاریگەریی نرخی ناهاوسەنگی لە هەمان مەودادا.",
+      "چینی سێیەم، خۆڕاگری: دوای هەر شۆکێک، بەشێک لە کەمبوونەوەی قووڵایی کە لە هەر خولەکێکدا دروست دەبێتەوە و نیوەتەمەنی گەڕانەوەی.",
+      "یاسای لێکدانەوە: ژەهراویبوونی بەرز لەگەڵ قووڵایی کەم و خۆڕاگری خاو، شکنترین تێکەڵەیە؛ ژەهراویبوونی بەرز لەگەڵ خۆڕاگری خێرا زۆرجار تەنها توندی مامەڵەکان نیشان دەدات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: قووڵایی E-mini، یاسایەکی گریمانەیی بازاڕساز و نیوەتەمەنی گەڕانەوە",
+     "t": [
+      "هەنگاوی ١، کۆی کاریگەریی نرخ: یاداشتی گۆڵدمان ساکس نەقدینەیی باشترین نرخی E-mini-ی ١.٥ ملیۆن دۆلار ڕاگەیاند، لە بەرامبەر تێکڕای درێژخایەنی ١٣ تا ١٨ ملیۆن دۆلار. ناوەندی ئەم مەودایە ١٥.٥ ملیۆنە؛ چونکە کاریگەریی نرخ لەگەڵ قووڵایی پەیوەندی پێچەوانەی هەیە، هەمان ناهاوسەنگی نزیکەی ١٠.٣٣ بەرامبەر نرخ دەجووڵێنێت. تا هێڵی پەستانی ٧ ملیۆنی، ئەم کۆیە ٢.٢١ بەرامبەرە.",
+      "هەنگاوی ٢، یاسای گریمانەیی بازاڕساز: گریمانە بکەن بازاڕساز قووڵایی بە شێوەی D = 15.5 × (1 − VPIN) ڕێکبخات. بە VPIN-ی گریمانەیی ٠.٣ قووڵایی ١٠.٨٥ ملیۆن دۆلار و بە VPIN-ی گریمانەیی ٠.٦ قووڵایی ٦.٢ ملیۆن دۆلار دەبێت؛ واتە ژێر هێڵی پەستانی ٧ ملیۆنی و بە کاریگەریی نرخی ١.٧٥ بەرامبەر.",
+      "هەنگاوی ٣، خۆڕاگری: گریمانە بکەن لە دۆخی ئاساییدا هەر خولەکێک نیوەی کەمی قووڵایی قەرەبوو بکرێتەوە و لە دۆخی ژەهراویدا تەنها ٠.١-ی. دوای پێنج خولەک، لە دۆخی ئاساییدا ٠.٠٣١٢٥ لە کەمییەکە دەمێنێتەوە و لە دۆخی ژەهراویدا ٠.٥٩. لە دۆخی ژەهراویدا دوای شەش خولەک ٠.٥٣١ و دوای حەوت خولەک ٠.٤٧٨ لە کەمییەکە ماوەتەوە؛ واتە نیوەتەمەنی گەڕانەوە لە نێوان شەش و حەوت خولەکدایە، لە بەرامبەر یەک خولەک لە دۆخی ئاساییدا.",
+      "هەنگاوی ٤، تێچووی جێبەجێکردن لە قووڵایی کەمدا: لە بازاڕی دۆلاری کەنەدای کراکن لە کۆتایی هەفتەیەکدا، یەکەم مامەڵە ٣١,٠٠٠ دۆلاری کەنەدا بۆ هەر بیتکۆینێک پڕ بوو بەڵام تێکڕای فرۆشتنی ١٠.٤٢ بیتکۆین ٢٥,٥٠٥ دۆلار بوو؛ واتە ١٧.٧٣ لەسەد نزمتر. بە نرخی ٤٨,٠٣٣.٧٧ دۆلاری ٢٢ی دیسەمبەر، فەرمانێکی گریمانەیی بە قەبارەی ١٠ بیتکۆین بەهای ئەسمیی ٤٨٠,٣٣٧.٧ دۆلاری هەیە و هەر لەسەدێک خلیسکان لەسەری ٤,٨٠٣.٣٨ دۆلار تێچوو دروست دەکات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "هیچ پێوەرێکی ژەهراویبوون بە تەنها پێشبینیکەری قەیران نییە؛ VPIN لە داڕمانی ٢٠١٠ دوای ڕووداوەکە گەیشتە لوتکە و بەشێک لەوە تەنها ڕەنگدانەوەی توندی مامەڵەکانە.",
+      "قەبارەی بەرز لەگەڵ قووڵایی بەرز یەک نییە؛ پەیوەندی نرخ لەگەڵ قەبارەی مامەڵە پڕ لە ژاوەژاوە و ئەوەی کاریگەریی نرخ دیاری دەکات ناهاوسەنگی و قووڵاییە.",
+      "لە بازاڕی پشووەکاندا، قەبارەی فەرمان بچووکتر وەربگرە، چونکە جیاوازییە فراوانترەکان و ناجێگیری زیاتر واتە هەمان ژمارەی پشک مەترسی زیاتری هەیە.",
+      "«لە بازاڕێکدا کە مامەڵەی ساختە هەرزانە، قووڵایی دەفتەری داواکارییەکان ڕاستگۆترە لە ژمارە گەورەکەی قەبارەی مامەڵە لە سەری لاپەڕەکە.» — ئومێد دەباغچی مکری",
+      "مۆدێلەکانی ئەم وتارە ئامێری پێوانی کوالێتی بازاڕن و ئاراستەی نرخ پێشبینی ناکەن. ئەم بابەتە فێرکارییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پێوەری ژەهراویبوون لە سەتڵە قەبارەییەکان و بە تاقیکردنەوەی دەرەوەی نموونە ئەژمار کردووە.",
+    "قووڵایی لە باشترین نرخ و لە مەودای جێگیر لە نرخی ناوەند بە جیا پێوان کردووە.",
+    "لێژایی کاریگەریی نرخی ناهاوسەنگی خەمڵاندووە.",
+    "نیوەتەمەنی گەڕانەوەی قووڵایی دوای شۆکی پێوان کردووە.",
+    "کاتژمێرە قەبارە کەمەکان و پشووەکانی لە نموونەی ئاسایی جیا کردووەتەوە."
+   ],
+   "mistakes": [
+    "دادوەری دەربارەی نەقدینەیی تەنها لەسەر بنەمای جیاوازی نرخ لە باشترین ئاست.",
+    "بەکارهێنانی قەبارەی مامەڵە لە جیاتی ناهاوسەنگی ڕۆیشتنی فەرمان.",
+    "پشت بەستن بە پێوەرێکی ژەهراویبوون بەبێ تاقیکردنەوەی کارکردن.",
+    "گوێنەدان بە خاوی گەڕانەوەی قووڵایی کاتی جێبەجێکردنی فەرمانە بەدوایەکداهاتووەکان."
+   ],
+   "terms": [
+    [
+     "Order Flow Toxicity",
+     "دۆخێک کە ڕۆیشتنی فەرمان، بازاڕسازان دەخاتە بەر هەڵبژاردنی نادروست."
+    ],
+    [
+     "VPIN",
+     "ئەگەری مامەڵەی ئاگادار هاوتەریب لەگەڵ قەبارە؛ پێوەرێکی ناهاوسەنگی کڕین و فرۆشتن کە لە کاتی قەبارەییدا نوێ دەبێتەوە."
+    ],
+    [
+     "Resiliency",
+     "خێرایی گەڕانەوەی نرخ و قووڵایی دەفتەری فەرمانەکان دوای شۆکێکی مامەڵەکردن."
+    ],
+    [
+     "Order Flow Imbalance",
+     "جیاوازی خستنەڕوو و داواکاری لە باشترین نرخەکانی کڕین و فرۆشتن کە کاریگەریی نرخی کورتخایەن ڕوون دەکاتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1716,5 +1896,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:13:03+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:13:09+00:00"
+  }
  }
 }

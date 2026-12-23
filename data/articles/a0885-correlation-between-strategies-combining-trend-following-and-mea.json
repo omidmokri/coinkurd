@@ -382,6 +382,182 @@
      "ضریبی بین منفی 1 و مثبت 1 که هم‌حرکتی بازده دو استراتژی را می‌سنجد."
     ]
    ]
+  },
+  "en": {
+   "title": "Correlation Between Strategies: Combining Trend-Following and Mean-Reversion Systems to Reduce Drawdown",
+   "dek": "An educational guide on quantifying how combining a trend-following system with a mean-reversion system, characterized by low or negative correlation, reduces portfolio volatility and drawdown; with step-by-step calculations using today's data for Bitcoin, Gold, and the S&P 500.",
+   "sections": [
+    {
+     "h": "Context: A prolonged bear market with sharp mean-reversion spikes",
+     "t": [
+      "In December 2026, Bitcoin is experiencing its longest bear market in history: approximately 425 days since the October 2025 peak, a decline of about 62% to 68%, and 9 consecutive weeks of losses, the longest streak on record. This is precisely the environment for which Trend-Following systems are designed.",
+      "However, within this same trend, Bitcoin surged by nearly 8% in a single day, closing at 48033.77 with a one-day return of 6.63% and a one-week return of 8.41% in the site's data, while its one-year return is -45.8%. Such spikes are the profit of Mean-Reversion systems and the loss of Trend-Following systems.",
+      "The situation in other markets is also dual: Gold at 3607.3 USD with a one-year return of -17.78% and a one-month return of +2.61%, and the S&P 500 at 7349.16 with a one-year return of 8.48% and a one-week return of 5.22%. The question this article addresses is how much the combination of two opposing logics reduces Drawdown."
+     ]
+    },
+    {
+     "h": "Concept: Return correlation between two strategies and the diversification effect",
+     "t": [
+      "A trend-following system assumes that past returns will continue over a multi-month horizon; a mean-reversion system assumes that extreme short-term movements will partially reverse. Because these two often take opposing positions on many days, their return correlation is typically low or negative.",
+      "The volatility of a two-strategy portfolio is derived from the variance formula: the sum of the squared weights multiplied by the variance of each strategy, plus twice the product of the weights, standard deviations, and the correlation coefficient. The lower the correlation, the smaller the third term, and the lower the portfolio volatility compared to the average volatility of the components.",
+      "“Every profitable strategy has stretches when it seems completely useless; whoever abandons it in those stretches has paid the cost and missed the reward.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Trend in the monthly horizon, reversion in the weekly horizon",
+     "t": [
+      "Moskowitz, Ooi, and Pedersen (2012) found significant \"time-series momentum\" across all 58 liquid futures instruments examined: return persistence in the 1 to 12-month horizon, which partially reverses over longer horizons. A diversified portfolio of this strategy performed best in extreme markets.",
+      "Hurst, Ooi, and Pedersen (2017) showed that trend-following has been consistently profitable over the past 137 years, but as correlation between assets rises, there are \"fewer truly different trends to bet on.\"",
+      "On the other hand, Lehmann (1990) showed that one-week winners and losers exhibit significant reversal in the following week, and this profit persists even after reasonable transaction costs.",
+      "Barroso and Santa-Clara (2015) demonstrated that momentum risk is time-varying and predictable, and managing it nearly eliminates crashes and nearly doubles the Sharpe ratio; a result showing that simple capital-based equal weighting is not the best combination."
+     ]
+    },
+    {
+     "h": "Analytical framework: Building a trend-following and mean-reversion portfolio",
+     "t": [
+      "Define horizons separately: The trend signal should be based on multi-month to one-year returns, and the mean-reversion signal on weekly returns, so that the two systems do not act on the same data with two contradictory interpretations.",
+      "Determine weights based on risk, not capital; a system with higher volatility will dominate the entire portfolio without adjustment.",
+      "Measure correlation on a rolling basis and separately during crisis periods, as the long-term average correlation changes during stressful days.",
+      "Be cautious in weight optimization: In 14 models examined, none consistently outperformed the simple 1/N rule, as estimation error destroys the optimization's profit."
+     ]
+    },
+    {
+     "h": "Example using today's data: Volatility and drawdown of the combined portfolio",
+     "t": [
+      "Step 1, signal direction today: In a simple mechanical model, the trend signal takes the direction of the one-year return, and the mean-reversion signal takes the opposite direction of the one-week return. For the S&P 500, the one-year return is 8.48% and the one-week return is 5.22% positive, so the two signals are opposing. For Gold, the one-year return is -17.78% and the one-week return is -3.5%, again opposing. In Bitcoin, the one-year return is -45.8% and the one-week return is 8.41% positive, so both signals are in the same direction. In 2 out of 3 markets, the two systems have opposing positions.",
+      "Step 2, portfolio volatility with negative correlation: With a hypothetical annual volatility of 15% for the trend-following system and 10% for the mean-reversion system, a hypothetical weight of 0.5 for each, and a hypothetical correlation of -0.3, the portfolio variance is 58.75 and its volatility is 7.66%.",
+      "Step 3, comparison with positive correlation: If the hypothetical correlation is +0.5, the variance reaches 118.75 and the volatility reaches 10.90%; meaning that shifting the correlation from -0.3 to +0.5 increases portfolio volatility by 42.3%. The simple average volatility of the two components is 12.5%.",
+      "Step 4, a volatile non-trending month and a trending month: If in a hypothetical non-trending month, the trend system loses 8% and the mean-reversion system gains 6%, the 0.5/0.5 portfolio loses only 1%; and if in a hypothetical trending month, the trend system gains 10% and the mean-reversion system loses 4%, the portfolio gains 3%. The bad month's drawdown has been reduced from 8% to 1%, at the cost of reducing the good month's profit from 10% to 3%."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Correlation is not constant: In sharp spikes like the 22.8% two-day drop in Bitcoin on December 3 and 4, both systems may lose simultaneously, because the mean-reversion system enters before the move ends and the trend-following system exits after the reversal.",
+      "The numbers in the example are hypothetical and do not account for transaction costs; the short-term mean-reversion system has high turnover, and costs can eliminate the diversification benefit.",
+      "Optimizing weights on past data, especially with a short window, has a large estimation error. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Define the time horizon for each system separately and in writing.",
+    "Measure the return correlation of the two systems on a rolling basis and during crisis periods.",
+    "Adjust weights based on risk contribution.",
+    "Include transaction costs and the turnover of the mean-reversion system in the backtest.",
+    "Report the maximum portfolio drawdown alongside the drawdown of each component."
+   ],
+   "mistakes": [
+    "Assuming negative correlation remains constant under all market conditions.",
+    "Equal-weighting based on capital instead of risk.",
+    "Abandoning one of the systems exactly during its period of temporary weakness.",
+    "Over-optimizing weights with short historical data."
+   ],
+   "terms": [
+    [
+     "Time Series Momentum",
+     "The persistence of an asset's past returns in the 1 to 12-month horizon; the foundation of trend-following systems."
+    ],
+    [
+     "Short-Term Reversal",
+     "The partial reversal of extreme short-term returns, such as one-week winners and losers."
+    ],
+    [
+     "Drawdown",
+     "The decline in portfolio value from the previous peak to the subsequent trough."
+    ],
+    [
+     "Correlation",
+     "A coefficient between -1 and +1 that measures the co-movement of the returns of two strategies."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پەیوەندیی نێوان ستراتیژەکان: تێکەڵکردنی سیستەمەکانی شوێنکەوتنی ڕەوت و گەڕانەوە بۆ کەمکردنەوەی دابەزین",
+   "dek": "فێرکاریی پێوانەکردنی ئەوەی کە تێکەڵکردنی سیستەمێکی شوێنکەوتنی ڕەوت لەگەڵ سیستەمێکی گەڕانەوە، بە پەیوەندییەکی نزم یان نەرێنی، چەندە گۆڕانکاری و دابەزینی سەرمایەی پۆرتفۆلیۆ کەم دەکاتەوە؛ بە ئەنجامدانی حیساباتی هەنگاو بە هەنگاو لەسەر داتای ئەمڕۆی بیتکۆین، زێڕ و S&P 500.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بازاڕێکی دابەزیوی درێژخایەن لەگەڵ بازدانە خێراکانی گەڕانەوە",
+     "t": [
+      "بیتکۆین لە کانوونی یەکەمی 2026 درێژترین بازاڕی دابەزیوی مێژووی خۆی ئەزموون دەکات: نزیکەی 425 ڕۆژ لە لوتکەی تشرینی یەکەمی 2025، دابەزینێک بە ڕێژەی نزیکەی 62 بۆ 68 لەسەد و 9 هەفتەی بەدوای یەکی زیان، کە درێژترین زنجیرەی تۆمارکراوە. ئەمە بە وردی ئەو ژینگەیەیە کە سیستەمەکانی شوێنکەوتنی ڕەوت (Trend-Following) بۆی دروست کراون.",
+      "بەڵام لە هەمان ڕەوتدا، بیتکۆین لە ڕۆژێکدا نزیکەی 8 لەسەد بازیدا و لە داتای ماڵپەڕەکەدا بە قازانجی ڕۆژانەی 6.63 لەسەد و هەفتانەی 8.41 لەسەد لەسەر 48033.77 داخرا، لە کاتێکدا قازانجی ساڵانەکەی ‎-45.8 لەسەدە. ئەم جۆرە بازدانانە قازانجی سیستەمەکانی گەڕانەوە (Mean-Reversion) و زیانی سیستەمەکانی شوێنکەوتنی ڕەوتن.",
+      "دۆخەکە لە بازاڕەکانی تریشدا دوولایەنەیە: زێڕ لەسەر 3607.3 دۆلار بە قازانجی ساڵانەی ‎-17.78 لەسەد و مانگانەی ئەرێنی 2.61 لەسەد، و S&P 500 لەسەر 7349.16 بە قازانجی ساڵانەی 8.48 لەسەد و هەفتانەی 5.22 لەسەد. پرسیاری ئەم وتارە ئەوەیە کە تێکەڵکردنی دوو لۆژیکی دژبەیەک، دابەزینی سەرمایە (Drawdown) چەند کەم دەکاتەوە."
+     ]
+    },
+    {
+     "h": "چەمک: پەیوەندیی قازانجی نێوان دوو ستراتیژ و کاریگەریی فرەچەشنکردن",
+     "t": [
+      "سیستەمی شوێنکەوتنی ڕەوت گریمانە دەکات کە قازانجی ڕابردوو لە ئاسۆی چەند مانگدا بەردەوام دەبێت؛ سیستەمی گەڕانەوە گریمانە دەکات کە جوڵە کورتخایەنە توندەکان تا ڕادەیەک دەگەڕێنەوە. چونکە ئەم دووانە لە زۆربەی ڕۆژەکاندا هەڵوێستی دژبەیەک دەگرن، پەیوەندیی قازانجەکەیان (Correlation) بەزۆری نزم یان نەرێنییە.",
+      "گۆڕانکاریی پۆرتفۆلیۆی دوو ستراتیژ لە پەیوەندیی ڤاریانسەوە بەدەست دێت: کۆی چوارگۆشەی کێشەکان لێکدانی ڤاریانسی هەر ستراتیژێک، لەگەڵ دوو هێندەی ئەنجامی لێکدانی کێشەکان، لادانی پێوانەیی و کۆفیسیێنتی پەیوەندی. هەرچەند پەیوەندییەکە کەمتر بێت، بڕگەی سێیەم بچووکتر دەبێت و گۆڕانکاریی پۆرتفۆلیۆکە لە تێکڕای گۆڕانکاریی پێکهاتەکان کەمتر دەبێت.",
+      "«هەر ستراتیژییەکی قازانجبەخش ماوەی وای هەیە کە بە تەواوی بێسوود دەردەکەوێت؛ ئەوەی لە هەمان ماوەدا وازی لێ بهێنێت، تێچووەکەی داوە و پاداشتەکەی وەرنەگرتووە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: ڕەوت لە ئاسۆی مانگانەدا، گەڕانەوە لە ئاسۆی هەفتانەدا",
+     "t": [
+      "مۆسکۆویتز، ئۆی و پادرسن (2012) لە هەر 58 ئامرازە ئایندەییە (Futures) شلەی لێکۆڵینەوە لێکراودا، «مۆمێنتەمی زنجیرەی کاتی»ی ماناداریان دۆزییەوە: بەردەوامیی قازانج لە ئاسۆی 1 بۆ 12 مانگ کە لە ئاسۆ درێژترەکاندا تا ڕادەیەک دەگەڕێتەوە. پۆرتفۆلیۆی فرەچەشنی ئەم ستراتیژە باشترین ئەنجامی لە بازاڕە توندەکاندا هەبوو.",
+      "هێرست، ئۆی و پادرسن (2017) نیشانیان دا کە ڕەوتگرتن لە 137 ساڵی ڕابردوودا بەردەوام قازانج بەخش بووە، بەڵام کاتێک پەیوەندیی نێوان داراییەکان بەرز دەبێتەوە، «ڕەوتی بەڕاستی جیاواز بۆ بەستنی بەڵێن» کەمتر دەمێنێتەوە.",
+      "لە لایەکی ترەوە، لێمان (1990) نیشانی دا کە پشکە براوە و دۆڕاوەکانی یەک هەفتە لە هەفتەی دواتردا گەڕانەوەیەکی بەرچاویان هەیە و ئەم قازانجە دوای تێچووە مامناوەندەکانی مامەڵەکردنیش هەر دەمێنێتەوە.",
+      "بارۆسۆ و سانتا-کلارا (2015) نیشانیان دا کە مەترسیی مۆمێنتەم بە درێژایی کات گۆڕاوە و پێشبینیکراوە و بەڕێوەبردنی، ڕووخانەکان نزیکەی لەناو دەبات و ڕێژەی شارپ نزیکەی دوو هێندە دەکات؛ ئەنجامێک کە نیشان دەدات یەکسانکردنی کێشەکان بە سادەیی لەسەر بنەمای سەرمایە، باشترین تێکەڵە نییە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: دروستکردنی پۆرتفۆلیۆی شوێنکەوتنی ڕەوت و گەڕانەوە",
+     "t": [
+      "ئاسۆکان بە جیا پێناسە بکەن: ئاماژەی شوێنکەوتنی ڕەوت لەسەر قازانجی چەند مانگ بۆ یەک ساڵ و ئاماژەی گەڕانەوە لەسەر قازانجی هەفتانە، تا دوو سیستەمەکە لەسەر یەک داتا بە دوو لێکدانەوەی دژبەیەک دانەنیشن.",
+      "کێشەکان لەسەر بنەمای مەترسی دیاری بکەن، نەک سەرمایە؛ سیستەمێک کە گۆڕانکاریی زیاتری هەیە بەبێ ڕێکخستن، بەسەر تەواوی پۆرتفۆلیۆکەدا زاڵ دەبێت.",
+      "پەیوەندییەکە بە شێوەی خولاو (Rolling) و لە ماوەی قەیرانەکاندا بە جیا بپێون، چونکە پەیوەندیی تێکڕای درێژخایەن لە ڕۆژە پڕکێشەکاندا دەگۆڕێت.",
+      "لە باشترکردنی کێشەکاندا وریابن: لە 14 مۆدێلی لێکۆڵینەوە لێکراودا هیچ کامیان بە بەردەوامی لە بنەمای سادەی 1/N باشتر نەبوون، چونکە هەڵەی خەمڵاندنی قازانج، باشترکردنەکە لەناو دەبات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: گۆڕانکاری و دابەزینی پۆرتفۆلیۆی تێکەڵ",
+     "t": [
+      "هەنگاوی 1، ئاڕاستەی ئاماژەکان ئەمڕۆ: لە مۆدێلێکی میکانیکیی سادەدا، ئاماژەی شوێنکەوتنی ڕەوت ئاڕاستەی قازانجی ساڵانە و ئاماژەی گەڕانەوە پێچەوانەی ئاڕاستەی قازانجی هەفتانە وەردەگرێت. بۆ S&P 500 قازانجی ساڵانە 8.48 و هەفتانە 5.22 لەسەد ئەرێنییە، کەواتە دوو ئاماژەکە دژبەیەکترن. بۆ زێڕ قازانجی ساڵانە ‎-17.78 و هەفتانە ‎-3.5 لەسەدە، دیسان دژبەیەکترن. لە بیتکۆیندا قازانجی ساڵانە ‎-45.8 و هەفتانە ئەرێنی 8.41 لەسەدە، کەواتە هەردوو ئاماژەکە هاوئاڕاستەن. لە 2 بازاڕ لە کۆی 3 بازاڕ، دوو سیستەمەکە هەڵوێستی دژبەیەکتر دەگرن.",
+      "هەنگاوی 2، گۆڕانکاریی پۆرتفۆلیۆ بە پەیوەندیی نەرێنی: بە گۆڕانکاریی ساڵانەی گریمانەیی 15 لەسەد بۆ سیستەمی شوێنکەوتنی ڕەوت و 10 لەسەد بۆ سیستەمی گەڕانەوە، کێشی گریمانەیی 0.5 بۆ هەر کامیان و پەیوەندیی گریمانەیی ‎-0.3، ڤاریانسی پۆرتفۆلیۆ 58.75 و گۆڕانکارییەکەی 7.66 لەسەدە.",
+      "هەنگاوی 3، بەراورد بە پەیوەندیی ئەرێنی: ئەگەر پەیوەندیی گریمانەیی ئەرێنی 0.5 بێت، ڤاریانس بۆ 118.75 و گۆڕانکاری بۆ 10.90 لەسەد بەرز دەبێتەوە؛ واتە گواستنەوەی پەیوەندی لە ‎-0.3 بۆ ئەرێنی 0.5، گۆڕانکاریی پۆرتفۆلیۆ 42.3 لەسەد زیاتر دەکات. تێکڕای سادەی گۆڕانکاریی دوو پێکهاتەکە 12.5 لەسەدە.",
+      "هەنگاوی 4، مانگێکی پڕگۆڕانکاریی بێ ڕەوت و مانگێکی ڕەوتدار: ئەگەر لە مانگی گریمانەیی بێ ڕەوتدا، سیستەمی شوێنکەوتنی ڕەوت 8 لەسەد زیان و سیستەمی گەڕانەوە 6 لەسەد قازانج بکات، پۆرتفۆلیۆی 0.5 بە 0.5 تەنها 1 لەسەد زیان دەبینێت؛ و ئەگەر لە مانگی گریمانەیی ڕەوتداردا، شوێنکەوتنی ڕەوت 10 لەسەد قازانج و گەڕانەوە 4 لەسەد زیان بکات، پۆرتفۆلیۆ 3 لەسەد قازانج دەکات. دابەزینی مانگی خراپ لە 8 لەسەد بۆ 1 لەسەد کەم بووەتەوە، بە نرخی کەمکردنەوەی قازانجی مانگی باش لە 10 بۆ 3 لەسەد."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بن",
+     "t": [
+      "پەیوەندی جێگیر نییە: لە بازدانە توندەکاندا وەک دابەزینی 22.8 لەسەدیی دوو ڕۆژەی بیتکۆین لە 3 و 4ی کانوونی یەکەم، هەردوو سیستەمەکە لەوانەیە بەیەکەوە زیان بکەن، چونکە سیستەمی گەڕانەوە زووتر لە کۆتایی جوڵەکە دەچێتە ناوەوە و سیستەمی شوێنکەوتنی ڕەوت دوای گەڕانەوەکە دەردەچێت.",
+      "ژمارەکان گریمانەیین و تێچووی مامەڵەکردنیان لەبەرچاو نەگرتووە؛ سیستەمی گەڕانەوەی کورتخایەن سووڕی بەرزی هەیە و تێچوو دەتوانێت سوودی فرەچەشنکردنەکە لەناو ببات.",
+      "باشترکردنی کێشەکان لەسەر داتای ڕابردوو، بەتایبەت بە پەنجەرەی کورت، هەڵەی خەمڵاندنی گەورەی هەیە. ئەم بابەتە فێرکارییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئاسۆی کاتیی هەر سیستەمێک بە جیا و بە نووسراو پێناسە بکەن.",
+    "پەیوەندیی قازانجی دوو سیستەمەکە بە شێوەی خولاو و لە ماوەی قەیرانەکاندا بپێون.",
+    "کێشەکان لەسەر بنەمای پشکی مەترسی ڕێک بخەن.",
+    "تێچووی مامەڵەکردن و سووڕی سیستەمی گەڕانەوە لە تاقیکردنەوەکەدا دابنێن.",
+    "دابەزینی ئەوپەڕی پۆرتفۆلیۆ لە تەنیشت دابەزینی هەر پێکهاتەیەک ڕاپۆرت بکەن."
+   ],
+   "mistakes": [
+    "گریمانەی جێگیربوونی پەیوەندیی نەرێنی لە هەموو دۆخەکانی بازاڕدا.",
+    "یەکسانکردنی کێشەکان لەسەر بنەمای سەرمایە لە جیاتی مەترسی.",
+    "لادانی یەکێک لە سیستەمەکان هەر لەو ماوەیەی کە لاوازیی کاتیی هەیە.",
+    "باشترکردنی وردی کێشەکان بە داتای کورتی ڕابردوو."
+   ],
+   "terms": [
+    [
+     "Time Series Momentum",
+     "بەردەوامیی قازانجی ڕابردووی داراییەک لە ئاسۆی 1 بۆ 12 مانگ؛ بنەمای سیستەمەکانی شوێنکەوتنی ڕەوت."
+    ],
+    [
+     "Short-Term Reversal",
+     "گەڕانەوەی بەشێک لە قازانجی توند و کورتخایەن، وەک براوە و دۆڕاوی یەک هەفتە."
+    ],
+    [
+     "Drawdown",
+     "دابەزینی بەهای پۆرتفۆلیۆ لە بەرزترین ئاستی پێشوو تا نزمترین ئاستی دواتر."
+    ],
+    [
+     "Correlation",
+     "کۆفیسیێنتێک لە نێوان نەرێنی 1 و ئەرێنی 1 کە هاوجوڵیی قازانجی دوو ستراتیژەکە دەپێوێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2088,5 +2264,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:09+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:14+00:00"
+  }
  }
 }

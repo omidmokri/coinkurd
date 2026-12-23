@@ -393,6 +393,176 @@
      "غافلگیری موجودی؛ تفاوت تغییر گزارش‌شدهٔ ذخایر با انتظار پیشین بازار."
     ]
    ]
+  },
+  "en": {
+   "title": "Trading strategies based on inventory and demand signals",
+   "dek": "Learn how to transform weekly inventory reports, the distance of reserves from the five-year average, and the slope of the futures curve into a quantitative framework for identifying scarcity or surplus, and why one must separate demand shocks from supply shocks before any interpretation.",
+   "sections": [
+    {
+     "h": "Context: Unexpected decline in oil reserves and the curve in backwardation",
+     "t": [
+      "The U.S. Energy Information Administration reported that crude oil reserves decreased by 2.1 million barrels in the week ending December 11, reaching 422.5 million barrels, while analysts expected an increase of 860,000 barrels. On the same day, Brent rose $2.44 to reach $85.61, and West Texas grew by $1.98 to reach $78.06.",
+      "With this figure, crude oil reserves are 1% below the five-year average; gasoline reserves increased by 3.1 and are about 2% above the five-year average, and distillate reserves are about 5% below it.",
+      "In the site log, Brent closed at $93.9 with a weekly growth of 12.9%, and the last spot price of West Texas on FRED is $77.73 with a one-month change of −15.47%; attacks on oil tankers explain part of this movement. Simultaneously, the number of U.S. oil rigs has increased by four to reach 476, and in copper, with a price of $5.3885 per pound and a weekly growth of 2.77%, the spread between the near and next contracts in China has reached over 6,000 yuan per ton, and inventory remains low."
+     ]
+    },
+    {
+     "h": "Concept: Theory of Storage and Convenience Yield",
+     "t": [
+      "The Theory of Storage explains the difference between futures and spot prices, i.e., the basis, using interest rates, storage costs, and convenience yield. Convenience yield is the benefit of holding the physical commodity available; when reserves are low, this benefit rises and the spot price sits higher than the futures price (backwardation).",
+      "Gorton, Hayashi, and Rouwenhorst showed that convenience yield is a decreasing and non-linear function of inventory: a decrease in reserves when the level is low has a much larger effect than the same decrease at a high inventory level. For this reason, the inventory signal must be read relatively, not absolutely.",
+      "“Scarcity alone creates no value; the world is full of scarce things nobody wants. Value is scarcity someone has a reason for.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Inventory, risk premium, and the nature of the shock",
+     "t": [
+      "Gorton et al., using data from 31 commodity futures contracts between 1971 and 2010, showed that the futures risk premium changes with the level of physical inventory and that price metrics such as the basis and past returns reflect the inventory status; however, the position of futures market participants does not predict the risk premium.",
+      "Fama and French, in an examination of 21 commodities, found evidence of predictive power for 10 commodities and a variable expected premium for 5 commodities. Erb and Harvey also identified the term structure and momentum as sources of above-average returns and warned against generalizing past performance.",
+      "Halova, Kurov, and Kucher showed that simple estimates of price reaction to inventory surprises are biased due to measurement error; the adjusted coefficients for petroleum products are about twice as large, and for natural gas about four times as large, as the simple estimate.",
+      "Kilian showed that oil price shocks come from three sources: supply, aggregate demand for industrial commodities, and oil-market-specific demand. Kilian and Murphy identified the speculative component using inventory data and attributed the 2003–2008 jump to an unexpected increase in global consumption in the business cycle, not a supply shortage."
+     ]
+    },
+    {
+     "h": "Analytical framework: Four layers of inventory and demand signals",
+     "t": [
+      "Surprise: Measure the difference between the actual change in reserves and the market expectation, not the change itself; the price only reacts to the unexpected portion.",
+      "Relative level: Record the distance of reserves from the seasonal five-year average; due to the non-linear relationship, a surprise at a low inventory level carries more weight.",
+      "Confirmation from the curve: Measure the slope of near and far contracts; backwardation in the same direction as the decline in reserves confirms the scarcity signal.",
+      "Shock decomposition: Before concluding, ask whether the decline in reserves came from strong demand or a supply disruption; the implications of these two for the sustainability of the movement are not the same."
+     ]
+    },
+    {
+     "h": "Example on today's data: Scoring the weekly oil report",
+     "t": [
+      "Step 1, Surprise: The actual change was −2.1 and the expectation was +0.86 million barrels; the surprise is −2.96 million barrels, which is equal to 0.70% of the total 422.5 million reserves.",
+      "Step 2, Distance from the five-year average: If 422.5 million barrels is 1% below the average, the average is about 426.8 million barrels and the deficit is about 4.3 million barrels.",
+      "Step 3, Curve slope: The West Texas January contract is $81.25 and the March contract is $79.91; the two-month backwardation is 1.677%. Up to the January 2028 contract at $69.74, the difference is 16.50%; this means the market views near-term scarcity as short-lived.",
+      "Step 4, Actual reaction size: The daily growth of Brent was 2.93% and West Texas was 2.60%. If the hypothetical simple sensitivity is 0.3% per million barrels, the adjusted coefficient of approximately two times becomes 0.6 and the estimated reaction becomes 1.776%; the remainder of the movement likely came from supply news such as attacks on oil tankers.",
+      "Step 5, Summarizing the signals: The negative surprise, reserves below average, and backwardation are in the same direction; however, gasoline reserves above average and the increase in rigs show that the product demand side and future U.S. supply are not in sync. Therefore, the scarcity signal is short-term and its sustainability depends on the decomposition of the shock."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Weekly reports are noisy and are revised; the sensitivity coefficient in this example is hypothetical and only demonstrates the method.",
+      "When the price jumps with geopolitical news, the share of the inventory signal in the movement becomes small and single-factor interpretation is misleading. The combination of shocks changes over time and makes historical relationships unstable.",
+      "Steep backwardation increases the risk of contract rollover and the volatility of the near contract; adjust the position size based on the volatility of the near contract, not the average of the curve. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you calculated the inventory surprise relative to market expectation?",
+    "Have you recorded the distance of reserves from the seasonal five-year average?",
+    "Have you measured the slope of the futures curve at near and far maturities?",
+    "Have you viewed product reserves alongside crude oil?",
+    "Have you determined the origin of the shock, supply or demand, before interpreting?"
+   ],
+   "mistakes": [
+    "Reacting to the raw change in reserves instead of its unexpected portion.",
+    "Assuming the effect of inventory on price is linear at all reserve levels.",
+    "Attributing the entire movement on the day of the report to inventory data and ignoring supply news.",
+    "Generalizing the past returns of term structure strategies without out-of-sample testing."
+   ],
+   "terms": [
+    [
+     "Convenience Yield",
+     "Convenience yield; the benefit of holding the physical commodity which increases non-linearly as inventory decreases."
+    ],
+    [
+     "Backwardation",
+     "Backwardation; a situation where the price of the near contract is higher than further contracts."
+    ],
+    [
+     "Inventory Surprise",
+     "Inventory surprise; the difference between the reported change in reserves and the prior market expectation."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی مامەڵەکردن لەسەر بنەمای ئاماژەکانی کۆگاکراو و خواست",
+   "dek": "فێربن چۆن ڕاپۆرتە هەفتانەییەکانی کۆگاکراو، مەودای یەدەگەکان لە تێکڕای پێنج ساڵە و لێژیی چەماوەی گرێبەستە داهاتووەکان بکەن بە چوارچێوەیەکی چەندایەتی بۆ دەستنیشانکردنی کەمی یان زیادەیی، و بۆچی دەبێت پێش هەر لێکدانەوەیەک، شۆکی خواست لە شۆکی خستنەڕوو جیا بکرێتەوە.",
+   "sections": [
+    {
+     "h": "بستێنی بابەت: دابەزینی چاوەڕواننەکراوی یەدەگی نەوت و چەماوە لە دۆخی بک‌وۆردەیشن (Backwardation)",
+     "t": [
+      "بەڕێوەبەرایەتی زانیاری وزەی ئەمریکا ڕایگەیاند یەدەگی نەوتی خاو لە هەفتەی کۆتاییهاتوو بە ١١ی دیسەمبەر ٢.١ ملیۆن بەرمیل دابەزیوە و گەیشتووەتە ٤٢٢.٥ ملیۆن بەرمیل، لە کاتێکدا شیکاران چاوەڕوانی زیادبوونی ٨٦٠٠٠٠ بەرمیلیان دەکرد. هەمان ڕۆژ برێنت ٢.٤٤ دۆلار بەرزبووەوە و گەیشتە ٨٥.٦١ دۆلار و وێست تەکساس ١.٩٨ دۆلار گەشەی کرد و بوو بە ٧٨.٠٦ دۆلار.",
+      "بەو ژمارەیەوە، یەدەگی نەوتی خاو ١ لەسەدا لە خوار تێکڕای پێنج ساڵەیە؛ یەدەگی بەنزین ٣.١ زیاد بووە و نزیکەی ٢ لەسەدا لە سەرووی تێکڕای پێنج ساڵەیە و یەدەگی نەوت-گاز نزیکەی ٥ لەسەدا لە خوار ئەوەوەیە.",
+      "لە تۆماری ماڵپەڕدا، برێنت لەسەر ٩٣.٩ دۆلار و بە گەشەی هەفتانەی ١٢.٩ لەسەدا داخراوە و دوایین نرخی نەقدی وێست تەکساس لە FRED بەرامبەر ٧٧.٧٣ دۆلارە بە گۆڕانی مانگانەی ١٥.٤٧- لەسەدا؛ هێرشەکان بۆ سەر تانکەرەکانی نەوت بەشێک لەم جوڵەیە ڕوون دەکەنەوە. هاوکات ژمارەی دەرگاکانی نەوتی ئەمریکا بە چوار دەرگا زیادبوونی کردووە بۆ ٤٧٦ و لە مس، بە نرخی ٥.٣٨٨٥ دۆلار لە پاوەند و گەشەی هەفتانەی ٢.٧٧ لەسەدا، جیاوازی گرێبەستی نزیک و داهاتوو لە چین گەیشتووەتە زیاتر لە ٦٠٠٠ یوئان لە تەنێکدا و کۆگاکراو هێشتا کەمە."
+     ]
+    },
+    {
+     "h": "چەمک: تیۆریی کۆگاکردن و قازانجی سوودبەخش",
+     "t": [
+      "تیۆریی کۆگاکردن (Theory of Storage) جیاوازی نرخی داهاتوو و نەقد، واتە بیس (Basis)، بە ڕێژەی سوود، تێچووی کۆگاکردن و قازانجی سوودبەخش (Convenience Yield) ڕوون دەکاتەوە. قازانجی سوودبەخش سوودی دەستڕاگەیشتن بە کاڵای فیزیکییە؛ کاتێک یەدەگەکان کەمە، ئەم سوودە بەرز دەبێتەوە و نرخی نەقد لە داهاتوو بەرزتر دەوەستێت (بک‌وۆردەیشن).",
+      "گۆرتۆن، هایاشی و ڕۆوێنھۆرست نیشانیان دا قازانجی سوودبەخش کارکردێکی دابەزێن و ناهێڵیی کۆگاکراوە: دابەزینی یەدەگەکان کاتێک ئاستەکەی کەمە کاریگەرییەکی زۆر گەورەتری لە هەمان دابەزین لە ئاستی بەرزی کۆگاکراودا هەیە. هەر بۆیە ئاماژەی کۆگاکراو دەبێت بە ڕێژەیی بخوێنرێتەوە، نەک ڕەها.",
+      "«دەگمەنی بە تەنها بەها دروست ناکات؛ جیهان پڕە لە شتی دەگمەن کە کەس نایانەوێت. بەها ئەو دەگمەنییەیە کە کەسێک هۆکاری بۆی هەیە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: کۆگاکراو، قەرەبووی مەترسی و سروشتی شۆک",
+     "t": [
+      "گۆرتۆن و هاوکارانی بە داتای ٣١ گرێبەستی داهاتووی کاڵایی لە نێوان ١٩٧١ تا ٢٠١٠ نیشانیان دا قەرەبووی مەترسی داهاتووەکان بە ئاستی کۆگاکراوی فیزیکی دەگۆڕێت و پێوەرە نرخییەکان وەک بیس و قازانجەکانی ڕابردوو دۆخی کۆگاکراو ڕەنگ دەدەنەوە؛ بەڵام پێگەی چالاکانی بازاڕی داهاتوو قەرەبووی مەترسی پێشبینی ناکات.",
+      "فاما و فرێنچ لە لێکۆڵینەوەی ٢١ کاڵادا بەڵگەی هێزی پێشبینیکردنیان بۆ ١٠ کاڵا و قەرەبووی چاوەڕوانکراوی گۆڕاو بۆ ٥ کاڵا دۆزییەوە. ئارب و هارڤیش پێکهاتەی کاتی و مۆمێنتۆمیان بە سەرچاوەی قازانجی بەرزتر لە تێکڕا زانی و سەبارەت بە گشتاندنی ئەنجامی ڕابردوو هۆشدارییان دا.",
+      "هالۆوا، کورۆف و کوچەر نیشانیان دا مەزەندە سادەکانی کاردانەوەی نرخ بە سەرسوڕمانی کۆگاکراو بەهۆی هەڵەی پێوانەکردنەوە لارین؛ هاوکۆلکە چاککراوەکان بۆ بەرهەمە نەوتییەکان نزیکەی دوو هێندە و بۆ گازی سروشتی نزیکەی چوار هێندەی مەزەندەی سادەیە.",
+      "کیلیان نیشانی دا شۆکەکانی نرخی نەوت لە سێ سەرچاوەوە دێن: خستنەڕوو، خواستی گشتی کاڵا پیشەسازییەکان و خواستی تایبەتی بازاڕی نەوت. کیلیان و مۆرفی بەشی سفتەبازانەیان بە داتای کۆگاکراو دەستنیشان کرد و بازدانی ٢٠٠٣ تا ٢٠٠٨یان بە زیادبوونی چاوەڕواننەکراوی بەکارهێنانی جیهانی لە سووڕی بازرگانیدا دایە پاڵ، نەک کەمی خستنەڕوو."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار چینی ئاماژەی کۆگاکراو و خواست",
+     "t": [
+      "سەرسوڕمان: جیاوازی گۆڕانی ڕاستەقینەی یەدەگەکان لەگەڵ چاوەڕوانی بازاڕ بپێون، نەک خودی گۆڕانەکە؛ نرخ تەنها بە بەشی چاوەڕواننەکراو کاردانەوەی دەبێت.",
+      "ئاستی ڕێژەیی: مەودای یەدەگەکان لە تێکڕای پێنج ساڵەی وەرزی تۆمار بکەن؛ بەهۆی پەیوەندی ناهێڵییەوە، سەرسوڕمانێک لە ئاستی نزمی کۆگاکراودا کێشی زیاتری هەیە.",
+      "پشتڕاستکردنەوە لە چەماوە: لێژیی گرێبەستە نزیک و دوورەکان بپێون؛ بک‌وۆردەیشن هاوتەریب لەگەڵ دابەزینی یەدەگەکان، ئاماژەی کەمی پشتڕاست دەکاتەوە.",
+      "جیاکردنەوەی شۆک: پێش دەرەنجامگیری بپرسن دابەزینی یەدەگەکان لە خواستی بەهێزەوە هاتووە یان لە تێکچوونی خستنەڕوو؛ لێکەوتەکانی ئەم دووانە بۆ بەردەوامی جوڵەکە یەکسان نین."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: خاڵبەندی بۆ ڕاپۆرتی هەفتانەی نەوت",
+     "t": [
+      "هەنگاوی ١، سەرسوڕمان: گۆڕانی ڕاستەقینە ٢.١- و چاوەڕوانی ٠.٨٦+ ملیۆن بەرمیل بوو؛ سەرسوڕمان ٢.٩٦- ملیۆن بەرمیلە کە بەرامبەر ٠.٧٠ لەسەدا کۆی یەدەگی ٤٢٢.٥ ملیۆنییە.",
+      "هەنگاوی ٢، مەودا لە تێکڕای پێنج ساڵە: ئەگەر ٤٢٢.٥ ملیۆن بەرمیل ١ لەسەدا لە خوار تێکڕا بێت، تێکڕا نزیکەی ٤٢٦.٨ ملیۆن بەرمیل و کەمییەکە نزیکەی ٤.٣ ملیۆن بەرمیلە.",
+      "هەنگاوی ٣، لێژیی چەماوە: گرێبەستی کانوونی دووەمی وێست تەکساس ٨١.٢٥ و گرێبەستی ئازار ٧٩.٩١ دۆلارە؛ بک‌وۆردەیشنی دوومانگە ١.٦٧٧ لەسەدایە. تا گرێبەستی کانوونی دووەمی ٢٠٢٨ بە ٦٩.٧٤ دۆلار، جیاوازی ١٦.٥٠ لەسەدایە؛ واتە بازاڕ کەمیی نزیک بە کورتخایەن دەبینێت.",
+      "هەنگاوی ٤، قەبارەی کاردانەوەی ڕاستەقینە: گەشەی ڕۆژانەی برێنت ٢.٩٣ لەسەدا و وێست تەکساس ٢.٦٠ لەسەدا بوو. ئەگەر هەستیاری سادەی گریمانەیی ٠.٣ لەسەدا بەرامبەر هەر ملیۆن بەرمیل بێت، هاوکۆلکەی چاککراوی نزیکەی دووهێندە ٠.٦ و کاردانەوەی مەزەندەکراو ١.٧٧٦ لەسەدا دەبێت؛ پاشماوەی جوڵەکە ئەگەری زۆرە لە هەواڵەکانی خستنەڕوو وەک هێرش بۆ سەر تانکەرەکان هاتبێت.",
+      "هەنگاوی ٥، کۆکردنەوەی ئاماژەکان: سەرسوڕمانی نەرێنی، یەدەگی خوار تێکڕا و بک‌وۆردەیشن هاوتەریبن؛ بەڵام یەدەگی بەنزین لە سەرووی تێکڕا و زیادبوونی دەرگاکان نیشان دەدات لایەنی خواستی بەرهەم و خستنەڕووی داهاتووی ئەمریکا هاودەنگ نین. کەواتە ئاماژەی کەمی کورتخایەنە و بەردەوامییەکەی بە جیاکردنەوەی شۆکەوە بەندە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "ڕاپۆرتە هەفتانەییەکان پڕ لە ژاوەژاو (Noise)ن و پێداچوونەوەیان بۆ دەکرێت؛ هاوکۆلکەی هەستیاری لەم نموونەیەدا گریمانەییە و تەنها ڕێگاکە نیشان دەدات.",
+      "کاتێک نرخ بە هەواڵە جیۆپۆلیتیکییەکان باز دەدات، پشکی ئاماژەی کۆگاکراو لە جوڵەکە بچووک دەبێتەوە و لێکدانەوەی تاک-هۆکاری هەڵخەڵەتێنەرە. تێکەڵەی شۆکەکان بە درێژایی کات دەگۆڕێت و پەیوەندییە مێژووییەکان ناسەقامگیر دەکات.",
+      "بک‌وۆردەیشنی توند مەترسی گواستنەوەی گرێبەست و ناجێگیری گرێبەستی نزیک بەرز دەکاتەوە؛ قەبارەی پێگە بە ناجێگیری گرێبەستی نزیک ڕێک بخەن، نەک بە تێکڕای چەماوە. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "سەرسوڕمانی کۆگاکراوت بەراورد بە چاوەڕوانی بازاڕ ژماردووە؟",
+    "مەودای یەدەگەکان لە تێکڕای پێنج ساڵەی وەرزی تۆمار کردووە؟",
+    "لێژیی چەماوەی داهاتووت لە بەروارە نزیک و دوورەکان پێواوە؟",
+    "یەدەگی بەرهەمەکانت لە تەنیشت نەوتی خاو بینیوە؟",
+    "سەرچاوەی شۆک، خستنەڕوو یان خواست، پێش لێکدانەوە دیاری کردووە؟"
+   ],
+   "mistakes": [
+    "کاردانەوە بە گۆڕانی خاوی یەدەگەکان لە جیاتی بەشی چاوەڕواننەکراوی.",
+    "هێڵیی گریمانەکردنی کاریگەری کۆگاکراو لەسەر نرخ لە هەموو ئاستەکانی یەدەگدا.",
+    "پاڵدانی کۆی جوڵەی ڕۆژی ڕاپۆرت بە داتاکانی کۆگاکراو و پشتگوێخستنی هەواڵەکانی خستنەڕوو.",
+    "گشتاندنی قازانجی ڕابردووی ستراتیژییەکانی پێکهاتەی کاتی بەبێ تاقیکردنەوەی دەرەوەی نموونە."
+   ],
+   "terms": [
+    [
+     "Convenience Yield",
+     "قازانجی سوودبەخش؛ سوودی هەڵگرتنی کاڵای فیزیکی کە بە دابەزینی کۆگاکراو بە شێوەی ناهێڵیی زیاد دەبێت."
+    ],
+    [
+     "Backwardation",
+     "بک‌وۆردەیشن؛ دۆخێک کە نرخی گرێبەستی نزیک بەرزترە لە گرێبەستە دوورەکان."
+    ],
+    [
+     "Inventory Surprise",
+     "سەرسوڕمانی کۆگاکراو؛ جیاوازی گۆڕانی ڕاپۆرتکراوی یەدەگەکان لەگەڵ چاوەڕوانی پێشووی بازاڕ."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2171,5 +2341,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:09+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:14+00:00"
+  }
  }
 }

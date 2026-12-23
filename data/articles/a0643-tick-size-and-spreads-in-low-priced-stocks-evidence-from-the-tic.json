@@ -338,6 +338,174 @@
      "حجم سفارش‌های موجود در بهترین قیمت خرید و فروش ملی."
     ]
    ]
+  },
+  "en": {
+   "title": "Tick Size and Spread in Low-Priced Stocks: Evidence from the Tick Size Pilot Program",
+   "dek": "Understand why increasing the price increment in the SEC pilot program widened the spread for small orders but increased the depth for large orders, and how to calculate the relative tick and round-trip cost for low-priced stocks.",
+   "sections": [
+    {
+     "h": "Context: Small-cap stocks in a thin year-end market",
+     "t": [
+      "The Russell 2000 index closed at 2695.66 on December 21; a one-week growth of 2.87% and a one-year growth of 7.49%. Meanwhile, the holiday season has thinned the market: with fewer buyers and sellers, the Bid-Ask Spread widens and the slippage of market orders, especially in small-cap stocks, increases.",
+      "The number of reverse stock splits, which low-priced stocks usually perform to increase their nominal price, reached 260 in 2026, compared to 347 in 2025. A change in nominal price directly alters the \"relative tick size,\" keeping the age-old market structure question alive: what should the minimum price increment be?"
+     ]
+    },
+    {
+     "h": "Concept: Nominal tick, relative tick, and constrained spread",
+     "t": [
+      "The Tick Size is the smallest permitted distance between two quoted prices. What matters for transaction costs is the relative tick, i.e., the tick divided by the stock price. In a $5 stock, a one-cent tick is 0.2% of the price, but a five-cent tick is 1%.",
+      "When a stock's natural spread is smaller than the tick, the spread becomes \"Tick-Constrained\": the market maker cannot quote tighter than one tick. Conversely, a larger tick gives more value to limit orders at each price level and increases order book depth. This is the trade-off between the cost of small orders and the capacity of large orders."
+     ]
+    },
+    {
+     "h": "Research Evidence: The SEC's natural experiment on 1,200 stocks",
+     "t": [
+      "The Tick Size Pilot program ran from October 3, 2016, to October 2, 2018. Three test groups each had 400 stocks, and the first group quoted with a $0.05 price increment. The program also tested the \"Trade-at\" rule; a rule that did not allow trading centers without quotes to match prices with protected quotes.",
+      "The evaluation report showed that the quoted spread of groups 1 and 2 increased by about 14% and group 3 by about 23.58%, while the control group changed by only 0.73%. Depth at the National Best Bid and Offer (NBBO) in groups 1 and 2 increased by 335% and 369% respectively, and by 25.46% in the control group. However, the increase in the volume-weighted effective spread of group 1 was not statistically significant.",
+      "Chung, Lee, and Rosh (2020), using order books from all exchanges, showed that liquidity for large orders, including cumulative depth and multi-trade price impact, improved. Albuquerque, Song, and Yao (2020) found that the price of low-spread stocks in the test groups decreased between 1.75% and 3.2% compared to the control group, and the increase in the present value of transaction costs explained only a small part of it; meaning that trading friction affects the cost of capital.",
+      "This finding is consistent with Amihud's (2002) research, which considers the expected return of stocks partly as an illiquidity premium and finds its effect stronger in small-cap company stocks."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Optimal tick for your order size",
+     "t": [
+      "Calculate the relative tick for each stock and compare it with the actual spread; if the spread is usually equal to one tick, the stock is tick-constrained.",
+      "For small orders, the quoted spread is the primary cost metric; for large orders, cumulative depth and multi-trade price impact are important.",
+      "The SEC's 2024 ruling, with an implementation date of November 2025, has projected a $0.005 increment for stocks priced at $1.00 and above, based on the time-weighted quoted spread, and has reduced the access fee cap to $0.001 per share; thus, the tick size of each stock is periodically redefined."
+     ]
+    },
+    {
+     "h": "Example on today's data: Round-trip cost in a hypothetical $5 stock",
+     "t": [
+      "Step 1, constrained spread: Consider a hypothetical $5 stock with a natural spread of $0.03. With a one-cent tick, crossing the spread for 1,000 hypothetical shares costs $30; with a five-cent tick, the minimum spread becomes $0.05 and the cost $50, which is 1.67 times higher.",
+      "Step 2, why the average was only 14%: Many test stocks had a spread larger than $0.05 before the program and were not constrained; the 67% increase occurs only for low-spread stocks, and this same group experienced the largest price decline.",
+      "Step 3, depth: If the pre-program depth at the best price is 1,000 hypothetical shares, a 335% increase brings it to 4,350 shares. The control group's depth reached 1,658 shares after a 25.46% increase; thus, its previous depth was about 1321.54 shares.",
+      "Step 4, valuation effect: A 1.75% to 3.2% price decrease for the hypothetical $5 stock is equivalent to $0.0875 to $0.16. With today's $0.005 rule, the relative tick of the same stock is 0.1%, one-tenth of the tick of the first test group."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "In low-priced stocks, transaction costs consume a large portion of expected returns; a trader who enters with a market order and small volume pays the entire spread, and on thin days like the holiday season, also incurs more slippage.",
+      "The results of the pilot program concern the stocks of the test groups and the 2016 to 2018 period and are not directly generalizable to any other stock or any other period. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the relative tick (tick divided by price) of each stock.",
+    "Check whether the stock's spread is usually equal to one tick or larger than it.",
+    "Assess order cost using the spread for small volume and cumulative depth for large volume.",
+    "After a stock split or reverse split, recalculate the new relative tick.",
+    "On low-volume days, use limit orders instead of market orders."
+   ],
+   "mistakes": [
+    "Comparing the dollar spread of two stocks with very different prices without converting to percentages.",
+    "Generalizing the average spread increase to stocks whose spreads are tick-constrained.",
+    "Ignoring order book depth when executing large orders.",
+    "Assuming a constant tick size, while the new rule periodically redefines it."
+   ],
+   "terms": [
+    [
+     "Tick Size",
+     "The smallest permitted price increment in quotes and orders."
+    ],
+    [
+     "Tick-Constrained Spread",
+     "A spread that cannot become tighter than one tick due to the tick size."
+    ],
+    [
+     "Trade-at",
+     "A rule that prohibits trading centers without quotes from matching prices with protected quotes."
+    ],
+    [
+     "NBBO Depth",
+     "The volume of orders available at the National Best Bid and Offer."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "قەبارەی تیک و سپرید لە پشکە نرخ نزمەکاندا: بەڵگەکانی بەرنامەی تاقیکاری Tick Size Pilot",
+   "dek": "تێبگە کە بۆچی گەورەکردنی گامی نرخ لە بەرنامەی تاقیکاری SEC سپریدی فەرمانە بچووکەکانی بەرز کردەوە بەڵام قووڵایی فەرمانە گەورەکانی زیاد کرد، و چۆن تیکی ڕێژەیی و تێچووی هاتووچۆ بۆ پشکە نرخ نزمەکان حیساب بکەیت.",
+   "sections": [
+    {
+     "h": "بستێنی بابەت: پشکە بچووکەکان لە بازاڕی کەم قووڵایی کۆتایی ساڵدا",
+     "t": [
+      "پێنوێنی ڕاسڵ 2000 لە 21ی کانوونی یەکەمدا لە 2695.66 داخرا؛ گەشەی هەفتانەی 2.87 لەسەد و ساڵانەی 7.49 لەسەد. هاوکات، وەرزی پشووەکان بازاڕی کەم قووڵ کردووەتەوە: بە کەمبوونەوەی کڕیار و فرۆشیار، مەودای نرخی کڕین و فرۆشتن (Bid-Ask Spread) دەکرێتەوە و خلیسکانی فەرمانەکانی بازاڕ، بەتایبەت لە پشکە بچووکەکاندا، زیاتر دەبێت.",
+      "ژمارەی دابەشکردنی پێچەوانەی پشک (Reverse Split)، کە بەزۆری پشکە نرخ نزمەکان بۆ بەرزکردنەوەی نرخی ئەسمی ئەنجامی دەدەن، لە 2026 گەیشتە 260 حاڵەت، بەرامبەر بە 347 حاڵەت لە 2025. گۆڕانی نرخی ئەسمی ڕاستەوخۆ «قەبارەی ڕێژەیی تیک» دەگۆڕێت و هەر ئەمە، پرسیاری کۆنی پێکهاتەی بازاڕ زیندوو ڕادەگرێت: بچووکترین گامی نرخ چەند دەبێت بێت؟"
+     ]
+    },
+    {
+     "h": "چەمک: تیکی ئەسمی، تیکی ڕێژەیی و سپریدی سنووردارکراو",
+     "t": [
+      "قەبارەی تیک (Tick Size) بچووکترین مەودای ڕێگەپێدراوە لەنێوان دوو نرخی پێشنیارکراودا. ئەوەی بۆ تێچووی مامەڵە گرنگە تیکی ڕێژەیییە، واتە تیک دابەش بە نرخی پشک. لە پشکێکی پێنج دۆلاریدا، تیکی یەک سەنت 0.2 لەسەدی نرخە بەڵام تیکی پێنج سەنت 1 لەسەد.",
+      "کاتێک سپریدی سروشتی پشک لە تیک بچووکتر بێت، سپریدەکە «سنووردار بە تیک» (Tick-Constrained) دەبێت: بازاڕساز ناتوانێت لە تیکێک تەنگتر نرخ بدات. لە بەرامبەردا، تیکی گەورەتر بە فەرمانە سنووردارەکان لە هەر ئاستێکی نرخدا بەهای زیاتر دەدات و قووڵایی دەفتەری فەرمانەکان بەرز دەکاتەوە. ئەمە هەمان ئاڵوگۆڕی نێوان تێچووی فەرمانی بچووک و توانای فەرمانی گەورەیە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: تاقیکردنەوەی سروشتی SEC لەسەر 1,200 پشک",
+     "t": [
+      "بەرنامەی تاقیکاری تیک (Tick Size Pilot) لە 3ی تشرینی یەکەمی 2016 تا 2ی تشرینی یەکەمی 2018 جێبەجێ کرا. سێ گرووپی تاقیکاری هەر کامیان 400 پشکیان هەبوو و گرووپی یەکەم بە گامی نرخی 0.05 دۆلاری کوتەیشنیان دەدا. بەرنامەکە یاسای «Trade-at»یشی تاقی کردەوە؛ یاسایەک کە ڕێگەی بە ناوەندە مامەڵەیییە بێ کوتەیشنەکان نەدەدا نرخی خۆیان لەگەڵ کوتەیشنە پشتگیریکراوەکان بگونجێنن.",
+      "ڕاپۆرتی هەڵسەنگاندن نیشانی دا سپریدی کوتەیشنکراوی گرووپەکانی 1 و 2 نزیکەی 14 لەسەد و گرووپی 3 نزیکەی 23.58 لەسەد بەرز بووەوە، لە کاتێکدا گرووپی کۆنترۆڵ تەنیا 0.73 لەسەد گۆڕا. قووڵایی لە باشترین نرخی نیشتمانی (NBBO) لە گرووپەکانی 1 و 2 بە ڕیز 335 و 369 لەسەد بەرز بووەوە و لە گرووپی کۆنترۆڵ 25.46 لەسەد. بەرزبوونەوەی سپریدی کاریگەری کێشراوی گرووپی 1 بەڵام لە ڕووی ئامارییەوە مانادار نەبوو.",
+      "چانگ، لی و ڕۆش (2020) بە دەفتەری فەرمانی هەموو بۆرسەکان نیشانیان دا کە نەقدبوونەوە بۆ فەرمانە گەورەکان، لەوانە قووڵایی کۆکراوە و کاریگەری نرخی چەند مامەڵەیەک، باشتر بوو. ئالبووکێرکی، سانگ و یاو (2020) بۆیان دەرکەوت نرخی پشکە کەم سپریدەکان لە گرووپە تاقیکارییەکاندا لەنێوان 1.75 تا 3.2 لەسەد بەراورد بە گرووپی کۆنترۆڵ دابەزی و بەرزبوونەوەی بەهای ئێستای تێچووی مامەڵە تەنیا بەشێکی بچووکی ئەوەی ڕوون دەکردەوە؛ واتە لێکخشانی مامەڵەیی کاریگەری لەسەر تێچووی سەرمایە هەیە.",
+      "ئەم دۆزینەوەیە لەگەڵ توێژینەوەی ئامیهود (2002) هاوتایە کە قازانجی چاوەڕوانکراوی پشکەکان تا ڕادەیەک بە قەرەبووی نەبوونی نەقدبوونەوە دەزانێت و کاریگەرییەکەی لە پشکە کۆمپانیا بچووکەکاندا بەهێزتر دەدۆزێتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: تیکی گونجاو بۆ قەبارەی فەرمانی تۆ",
+     "t": [
+      "تیکی ڕێژەیی بۆ هەر پشکێک حیساب بکە و سپریدی ڕاستەقینە لەگەڵیدا بەراورد بکە؛ ئەگەر سپرید بەزۆری یەکسان بێت بە تیکێک، پشکەکە سنووردارە بە تیک.",
+      "بۆ فەرمانە بچووکەکان، سپریدی کوتەیشنکراو پێوەرێکی سەرەکی تێچووە؛ بۆ فەرمانە گەورەکان، قووڵایی کۆکراوە و کاریگەری نرخی چەند مامەڵەیەک گرنگە.",
+      "بڕیارنامەی SEC لە 2024، بە مێژووی جێبەجێکردنی تشرینی دووەمی 2025، گامی 0.005 دۆلاری بۆ پشکەکان بە نرخی 1.00 دۆلار و زیاتر، لەسەر بنەمای تێکڕای کاتی سپریدی کوتەیشنکراو، پێشبینی کردووە و سەقفی کرێی دەستڕاگەیشتنی بۆ 0.001 دۆلار لە هەر پشکێک کەم کردووەتەوە؛ کەواتە قەبارەی تیکی هەر پشکێک بە خول دەستنیشان دەکرێتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: تێچووی هاتووچۆ لە پشکێکی پێنج دۆلاری خەیاڵیدا",
+     "t": [
+      "هەنگاوی 1، سپریدی سنووردارکراو: پشکێکی خەیاڵی پێنج دۆلاری بە سپریدی سروشتی 0.03 دۆلار لەبەرچاو بگرە. بە تیکی یەک سەنت، تێپەڕین لە سپرید بۆ 1,000 پشکی خەیاڵی 30 دۆلار تێچووی هەیە؛ بە تیکی پێنج سەنت کەمترین سپرید 0.05 دۆلار و تێچووەکە 50 دۆلار دەبێت، واتە 1.67 هێندە.",
+      "هەنگاوی 2، بۆچی تێکڕا تەنیا 14 لەسەد بوو: زۆرێک لە پشکە تاقیکارییەکان پێش بەرنامەکە سپریدێکی گەورەتریان لە 0.05 دۆلار هەبوو و سنووردار نەبوون؛ بەرزبوونەوەی 67 لەسەدی تەنیا بۆ پشکە کەم سپریدەکان ڕوو دەدات و هەر ئەم گرووپە زۆرترین دابەزینی نرخی ئەزموون کرد.",
+      "هەنگاوی 3، قووڵایی: ئەگەر قووڵایی پێش بەرنامەکە لە باشترین نرخدا 1,000 پشکی خەیاڵی بێت، بەرزبوونەوەی 335 لەسەدی دەیگەیەنێتە 4,350 پشک. قووڵایی گرووپی کۆنترۆڵ دوای بەرزبوونەوەی 25.46 لەسەدی گەیشتە 1,658 پشک؛ کەواتە قووڵایی پێشووی نزیکەی 1321.54 پشک بوو.",
+      "هەنگاوی 4، کاریگەری بەها دانان: دابەزینی 1.75 تا 3.2 لەسەدی نرخ بۆ پشکێکی پێنج دۆلاری خەیاڵی بەرامبەرە بە 0.0875 تا 0.16 دۆلار. بە یاسای 0.005 دۆلاری ئەمڕۆ، تیکی ڕێژەیی هەمان پشک 0.1 لەسەدە، یەک دەیەی تیکی گرووپی یەکەمی تاقیکردنەوەکە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "لە پشکە نرخ نزمەکاندا، تێچووی مامەڵە بەشێکی گەورەی قازانجی چاوەڕوانکراو دەخوات؛ مامەڵەکارێک کە بە فەرمانی بازاڕ و قەبارەی بچووک دەچێتە ژوورەوە، تەواوی سپریدەکە دەدات و لە ڕۆژە کەم قووڵەکاندا وەک وەرزی پشووەکان، خلیسکانی زیاتریش دەچێژێت.",
+      "ئەنجامەکانی بەرنامەی تاقیکاری لەبارەی پشکە گرووپە تاقیکارییەکان و ماوەی 2016 تا 2018ە و ڕاستەوخۆ بۆ هەر پشکێک یان هەر ماوەیەکی تر گشتگیر ناکرێت. ئەم بابەتە پەروەردەیییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "تیکی ڕێژەیی (تیک دابەش بە نرخ)ی هەر پشکێک حیساب بکە.",
+    "پشکنین بکە سپریدی پشکەکە بەزۆری یەکسانە بە تیکێک یان گەورەتر لەوە.",
+    "تێچووی فەرمانەکە بە سپرید بۆ قەبارەی بچووک و بە قووڵایی کۆکراوە بۆ قەبارەی گەورە بپێوە.",
+    "دوای دابەشکردن یان دابەشکردنی پێچەوانەی پشک، تیکی ڕێژەیی نوێ دووبارە حیساب بکە.",
+    "لە ڕۆژە کەم قەبارەکاندا، لە جیاتی فەرمانی بازاڕ لە فەرمانی سنووردار کەڵک وەربگرە."
+   ],
+   "mistakes": [
+    "بەراوردکردنی سپریدی دۆلاری دوو پشک بە نرخگەلی زۆر جیاواز بەبێ گۆڕین بۆ لەسەد.",
+    "گشتگیرکردنی تێکڕای بەرزبوونەوەی سپرید بۆ ئەو پشکانەی سپریدەکەیان سنووردارە بە تیک.",
+    "پشتگوێخستنی قووڵایی دەفتەری فەرمانەکان کاتی جێبەجێکردنی فەرمانە گەورەکان.",
+    "گریمانەی جێگیر مانەوەی قەبارەی تیک، لە کاتێکدا یاسای نوێ بە خول دەستنیشانی دەکاتەوە."
+   ],
+   "terms": [
+    [
+     "Tick Size",
+     "بچووکترین گامی ڕێگەپێدراوی نرخ لە کوتەیشن و فەرماندا."
+    ],
+    [
+     "Tick-Constrained Spread",
+     "سپریدێک کە بەهۆی قەبارەی تیکەوە ناتوانێت لە تیکێک تەنگتر بێت."
+    ],
+    [
+     "Trade-at",
+     "یاسایەک کە ناوەندە بێ کوتەیشنەکان لە گونجاندنی نرخ لەگەڵ کوتەیشنە پشتگیریکراوەکان قەدەغە دەکات."
+    ],
+    [
+     "NBBO Depth",
+     "قەبارەی فەرمانە بەردەستەکان لە باشترین نرخی کڕین و فرۆشتنی نیشتمانیدا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -984,5 +1152,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:08:05+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:08:09+00:00"
+  }
  }
 }

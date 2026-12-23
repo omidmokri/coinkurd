@@ -415,6 +415,182 @@
      "معکوس نسبت قیمت به سود؛ سود هر سهم تقسیم بر قیمت."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring the impact of changes in earnings growth expectations on valuation",
+   "dek": "A tutorial on quantifying valuation sensitivity to earnings growth expectations: Learn how to measure the asymmetric impact of a small change in long-term growth on the S&P 500 using the Gordon Growth Model and forward P/E ratios, and stress-test 2027 earnings estimates against the historical error record of analysts.",
+   "sections": [
+    {
+     "h": "Context: 16.4% expected growth for 2027 earnings",
+     "t": [
+      "According to FactSet on December 18, 2026, analysts estimate S&P 500 earnings growth in 2027 at 16.4% and revenue growth at 9.9%; for the \"Magnificent Seven,\" earnings growth is 14.0% and for the other 493 companies, 17.3%. The bottom-up aggregate EPS estimate for the index for 2027 is $427.70.",
+      "The S&P 500 closed at 7349.16 on December 21, and the U.S. 10-year Treasury yield is 5.02%. The Shiller CAPE ratio was approximately 38.3 on December 11, more than double the historical average of 17.8.",
+      "A micro-example of this mechanism was seen in Micron's December 17 report: revenue of $63.61 billion and adjusted EPS of $39.93, both higher than expected, yet the stock fell 4.3% after market close. The market reacts to changes in expectations, not the absolute number."
+     ]
+    },
+    {
+     "h": "Concept: Valuation as the difference between discount rate and growth",
+     "t": [
+      "In the Gordon Growth Model, price equals next year's dividend divided by (r − g); r is the expected rate of return and g is the long-term growth rate. By dividing both sides by earnings, the price-to-earnings (P/E) ratio becomes the payout ratio divided by (r − g). The source itself reminds us that the price derived from this model is sensitive to the chosen growth rate.",
+      "The key mathematical point is that P/E is proportional to the inverse of (r − g); therefore, when the gap between r and g is small, a small change in growth expectations has a large and asymmetric impact on price. Stocks with more distant cash flows, i.e., longer \"Equity Duration,\" are more sensitive for this reason.",
+      "“Growth in a boom is like a teenager's growth spurt: everyone admires the height, and no one asks whether the bones have grown just as strong.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: The share of earnings growth, discount rate, and expectation errors",
+     "t": [
+      "Campbell and Shiller, by linearizing the present value model, showed that the dividend-to-price ratio depends on expected future dividend growth and future discount rates, and tested this on data from 1871 to 1986. Cochrane, in his American Finance Association presidential address, concluded that almost all variation in the dividend-to-price ratio comes from changes in the discount rate; therefore, the effect of growth expectations must be measured separately from the discount rate.",
+      "La Porta showed that systematic errors in earnings growth expectations explain part of the high returns of value stocks, as earnings growth expectations are overly extreme. Dreman and Berry found that the consensus 12-month EPS growth forecast averaged 17.7%, more than double the actual growth, and forecasts at the beginning of the year are on average 11.2% higher than actual earnings.",
+      "Dechow, Sloan, and Soliman showed that price volatility and stock beta are positively correlated with equity duration. Weber also found that stocks with high cash flow duration have 1.10% lower monthly returns than short-duration stocks, and this difference is three times larger after periods of high investor sentiment."
+     ]
+    },
+    {
+     "h": "Analytical framework: Separating the growth effect from the discount rate effect",
+     "t": [
+      "Construct the forward P/E from the following year's EPS estimate and place the earnings yield (E/P) alongside the 10-year Treasury yield to clarify the approximate risk premium gap.",
+      "Extract implied growth using the Gordon Model and explicit assumptions (payout ratio and expected return) and report the assumptions separately.",
+      "Measure sensitivity symmetrically: an equal-sized positive and negative change in g; the asymmetry of the result is itself important information regarding risk.",
+      "Stress-test the EPS estimate against the analysts' error record; FactSet reports the average gap between the beginning-of-year estimate and the final figure over 25 years as 5.9%."
+     ]
+    },
+    {
+     "h": "Example using today's data: Forward P/E, implied growth, and S&P 500 sensitivity",
+     "t": [
+      "Step 1, Forward P/E: 7349.16 divided by 427.70 equals 17.18, and the earnings yield is 5.82%; that is only 0.80 percentage points higher than the 10-year Treasury yield.",
+      "Step 2, Implied growth: With a 40% payout ratio and a 9% expected return (both hypothetical), the (r − g) gap is 2.33% and the implied long-term growth is 6.67%.",
+      "Step 3, Asymmetry: If the long-term growth expectation decreases by 0.5 percentage points (hypothetical), (r − g) reaches 2.83 and the theoretical price falls by 17.67%; if it increases by the same amount, (r − g) equals 1.83 and the theoretical price rises by 27.32%. A half-percentage-point change in g creates a move of more than one-sixth of the price.",
+      "Step 4, EPS stress test: With the 0.6% FactSet average adjustment, EPS becomes 425.30 and P/E becomes 17.28. But if actual earnings are lower than the estimate by the 11.2% average error of Dreman and Berry, EPS would be about 384.62 and the actual P/E would be 19.11.",
+      "Step 5, Review of the current year: The beginning-of-year forward P/E was 22.0; price grew by 7.4% and forward EPS by 33.6%, so the P/E reached 17.69, consistent with the 17.7 figure reported on November 5. This means that in 2026, the growth of earnings expectations did the bulk of the work, and the valuation multiple compressed."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The Gordon Model explodes when g approaches r; the result of Step 3 depends on the hypothetical assumptions of Step 2 and should not be read as the fair value of the index.",
+      "Price changes may stem from the discount rate rather than growth expectations; according to Cochrane, the bulk of valuation ratio volatility comes from the discount rate. A lower P/E is not necessarily \"cheaper\" if the earnings estimate is optimistic.",
+      "Neither a high CAPE nor a low P/E provides market timing, and these calculations are not price forecasts. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I constructed the forward P/E from the following year's EPS estimate and compared the earnings yield with the bond yield.",
+    "I explicitly stated the payout ratio and expected return assumptions.",
+    "I measured price sensitivity for equal-sized increases and decreases in g.",
+    "I stress-tested the EPS estimate against the history of analyst optimism.",
+    "I examined the discount rate effect separately from the growth expectation effect."
+   ],
+   "mistakes": [
+    "Reading the forward P/E without considering the systematic error of earnings estimates.",
+    "Assuming a symmetric effect for increases and decreases in growth expectations.",
+    "Attributing every price movement to changes in earnings growth, ignoring the discount rate.",
+    "Reacting to the absolute earnings number instead of its gap with market expectations."
+   ],
+   "terms": [
+    [
+     "Gordon Growth Model",
+     "A model that considers price equal to next year's dividend divided by the difference between the expected return and the long-term growth rate."
+    ],
+    [
+     "Forward P/E",
+     "The ratio of price to estimated earnings for the next 12 months instead of past earnings."
+    ],
+    [
+     "Equity Duration",
+     "The weighted average time of receiving a stock's cash flows; the longer it is, the greater the sensitivity to the discount rate and growth expectations."
+    ],
+    [
+     "Earnings Yield",
+     "The inverse of the price-to-earnings ratio; earnings per share divided by price."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی کاریگەریی گۆڕانکارییەکانی چاوەڕوانیی گەشەی قازانج لەسەر نرخاندن",
+   "dek": "فێربوونی چۆنیەتیی پێوانەکردنی هەستیاریی نرخاندن بەرامبەر بە چاوەڕوانیی گەشەی قازانج: فێرببن چۆن بە بەکارهێنانی مۆدێلی گەشەی گۆردۆن و ڕێژەی نرخ بۆ قازانجی داهاتوو (Forward P/E)، کاریگەریی نایەکسانی گۆڕانکارییەکی بچووک لە گەشەی درێژخایەندا لەسەر S&P 500 بپێون و خەمڵاندنەکانی قازانجی ساڵی 2027 لەگەڵ مێژووی هەڵەی شیکارکاران تاقیکردنەوەی پەستان (Stress Test) بکەن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: گەشەی 16.4 لەسەدیی چاوەڕوانکراو بۆ قازانجی 2027",
+     "t": [
+      "بەپێی ڕاپۆرتی FactSet لە 18ی کانوونی یەکەمی 2026، شیکارکاران گەشەی قازانجی S&P 500 لە ساڵی 2027 بە 16.4 لەسەد و گەشەی داهات بە 9.9 لەسەد دەخەمڵێنن؛ بۆ «حەوت زەبەلاحەکە» گەشەی قازانج 14.0 لەسەد و بۆ 493 کۆمپانیاکەی تر 17.3 لەسەد. خەمڵاندنی خوارەوە بۆ سەرەوەی قازانجی هەر پشکێک (EPS) بۆ شاخصەکە لە ساڵی 2027 بەرامبەرە بە 427.70 دۆلار.",
+      "S&P 500 لە 21ی کانوونی یەکەم لەسەر 7349.16 خاڵ داخرا و سوودی قەرزە دە ساڵییەکانی ئەمریکا 5.02 لەسەد بوو. ڕێژەی CAPEی شیلەر لە 11ی کانوونی یەکەم نزیکەی 38.3 بوو، کە زیاترە لە دوو هێندەی تێکڕای مێژوویی 17.8.",
+      "نموونەیەکی بچووکی ئەم میکانیزمە لە ڕاپۆرتی 17ی کانوونی یەکەمی مایکرۆن دەبینرێت: داهات 63.61 ملیار دۆلار و EPSی ڕێکخراو 39.93 دۆلار بوو، هەردووکیان لەوەی چاوەڕوان دەکرا بەرزتر بوون، بەڵام پشکەکە دوای داخستنی بازاڕ 4.3 لەسەد دابەزی. بازاڕ کاردانەوەی دەبێت بۆ گۆڕانی چاوەڕوانی، نەک بۆ ژمارەی ڕەها."
+     ]
+    },
+    {
+     "h": "چەمک: نرخاندن وەک جیاوازیی ڕێژەی داشکاندن و گەشە",
+     "t": [
+      "لە مۆدێلی گەشەی گۆردۆن (Gordon Growth Model)، نرخ بەرامبەرە بە قازانجی دابەشکراوی ساڵی داهاتوو دابەشکراو بەسەر (r − g)؛ r ڕێژەی سوودی چاوەڕوانکراو و g گەشەی درێژخایەنە. بە دابەشکردنی هەردوو لایەن بەسەر قازانجدا، ڕێژەی نرخ بۆ قازانج (P/E) دەبێتە ڕێژەی دابەشکردنی قازانج دابەشکراو بەسەر (r − g). سەرچاوەکە خۆی بیردەخاتەوە کە نرخی بەرهاتوو لەم مۆدێلەدا هەستیارە بەو ڕێژەی گەشەیەی هەڵبژێردراوە.",
+      "خاڵی سەرەکیی بیرکاری ئەوەیە کە P/E لەگەڵ پێچەوانەی (r − g) گونجاوە؛ بۆیە کاتێک مەودای نێوان r و g بچووکە، گۆڕانکارییەکی بچووک لە چاوەڕوانیی گەشەدا کاریگەرییەکی گەورە و نایەکسانی لەسەر نرخ دەبێت. پشکەکان بە دراوی نەختینەی دوورتر، واتە «ماوەی پشک» (Equity Duration) درێژتر، بەم هۆکارە هەستیارترن.",
+      "«گەشە لە سەردەمی بووژانەوەدا وەک باڵاکردنی هەرزەکارێک وایە؛ هەمووان سەیری باڵاکەی دەکەن و کەس ناپرسێت ئایا ئێسکەکانیشی بە هەمان ئەندازە پتەو بوون یان نا.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: پشکی گەشەی قازانج، ڕێژەی داشکاندن و هەڵەی چاوەڕوانییەکان",
+     "t": [
+      "کامپبێڵ و شیلەر بە هێڵکارییکردنی مۆدێلی نرخی ئێستا نیشانیاندا کە ڕێژەی قازانجی دابەشکراو بۆ نرخ بەستراوەتەوە بە چاوەڕوانیی گۆڕانکارییەکانی داهاتووی قازانجی دابەشکراو و ڕێژەکانی داشکاندنی داهاتوو و ئەوەیان لەسەر داتاکانی 1871 تا 1986 تاقیکردەوە. کۆکرەین لە وتاری سەرۆکایەتیی کۆمەڵەی دارایی ئەمریکادا کۆی کردەوە کە نزیکەی هەموو گۆڕانکارییەکانی ڕێژەی نرخ بۆ قازانجی دابەشکراو لە گۆڕانی ڕێژەی داشکاندنەوە دێت؛ بۆیە کاریگەریی چاوەڕوانیی گەشە دەبێت جیا لە ڕێژەی داشکاندن بپێورێت.",
+      "لا پۆرتا نیشانی دا کە هەڵە سیستەماتیکەکان لە چاوەڕوانیی گەشەی قازانجدا، بەشێک لە قازانجی بەرزی پشکە بەهاکان (Value Stocks) ڕووندەکاتەوە، چونکە چاوەڕوانییەکانی گەشەی قازانج زۆر لە ڕادەبەدەر توندڕەون. درێمان و بێری بۆیان دەرکەوت کە تێکڕای پێشبینیی کۆدەنگیی گەشەی 12 مانگەی EPS بەرامبەرە بە 17.7 لەسەد و زیاتر لە دوو هێندەی گەشەی ڕاستەقینە بووە و پێشبینییەکان لە سەرەتای ساڵدا بە تێکڕا 11.2 لەسەد لە قازانجی ڕاستەقینە بەرزترن.",
+      "دیکۆ، سلۆان و سۆلیمان نیشانیاندا کە نوسانی نرخ و بێتای پشک پەیوەندیی ئەرێنییان لەگەڵ ماوەی پشک هەیە. وێبەریش بۆی دەرکەوت پشکەکان بە ماوەی دراوی نەختینەی بەرز، مانگانە 1.10 لەسەد قازانجی کەمتریان لە پشکە ماوە کورتەکان هەیە و ئەم جیاوازییە دوای ماوەکانی هەستی بەرزی وەبەرهێنەران سێ هێندە گەورەترە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: جیاکردنەوەی کاریگەریی گەشە لە کاریگەریی ڕێژەی داشکاندن",
+     "t": [
+      "P/Eی داهاتوو لە خەمڵاندنی EPSی ساڵی داهاتوو دروست بکەن و قازانجی پشک (E/P) لە تەنیشت سوودی قەرزە دە ساڵییەکان دابنێن تا مەودای قەرەبووی مەترسیی نزیکەیی ڕوون ببێتەوە.",
+      "گەشەی تێگەیشتوو (Implied Growth) بە مۆدێلی گۆردۆن و گریمانە ڕاشکاوەکان (ڕێژەی دابەشکردنی قازانج و سوودی چاوەڕوانکراو) دەربهێنن و گریمانەکان بە جیا ڕاپۆرت بکەن.",
+      "هەستیاری بە شێوەیەکی یەکسان بپێون: گۆڕانکارییەکی ئەرێنی و گۆڕانکارییەکی نەرێنیی هاوشێوە لە g؛ نایەکسانیی ئەنجامەکە، خۆی زانیارییەکی گرنگە دەربارەی مەترسی.",
+      "خەمڵاندنی EPS بە مێژووی هەڵەی شیکارکاران تاقیکردنەوەی پەستان بکەن؛ FactSet تێکڕای مەودای خەمڵاندنی سەرەتای ساڵ و ژمارەی کۆتایی لە ماوەی 25 ساڵدا بە 5.9 لەسەد ڕاپۆرت دەکات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: P/Eی داهاتوو، گەشەی تێگەیشتوو و هەستیاریی S&P 500",
+     "t": [
+      "هەنگاوی 1، P/Eی داهاتوو: 7349.16 دابەشکراو بەسەر 427.70 بەرامبەرە بە 17.18 و قازانجی پشک 5.82 لەسەد؛ واتە تەنها 0.80 یەکەی لەسەدی لە سوودی قەرزە دە ساڵییەکان بەرزترە.",
+      "هەنگاوی 2، گەشەی تێگەیشتوو: بە ڕێژەی دابەشکردنی قازانجی 40 لەسەد و سوودی چاوەڕوانکراوی 9 لەسەد (هەردووکیان گریمانەیین)، مەودای r − g بەرامبەرە بە 2.33 لەسەد و گەشەی درێژخایەنی تێگەیشتوو 6.67 لەسەد.",
+      "هەنگاوی 3، نایەکسانی: ئەگەر چاوەڕوانیی گەشەی درێژخایەن 0.5 یەکەی لەسەد (گریمانەیی) کەم ببێتەوە، r − g دەگاتە 2.83 و نرخی تیۆری 17.67 لەسەد دادەبەزێت؛ ئەگەر هەمان بڕ زیاد بکات، r − g بەرامبەر دەبێت بە 1.83 و نرخی تیۆری 27.32 لەسەد بەرز دەبێتەوە. نیو یەکەی لەسەد گۆڕانکاری لە g، جووڵەیەک زیاتر لە یەک لەسەر شەشی نرخ دروست دەکات.",
+      "هەنگاوی 4، تاقیکردنەوەی پەستانی EPS: بە ڕێکخستنی تێکڕای 0.6 لەسەدی FactSet، EPS بەرامبەر دەبێت بە 425.30 و P/E بەرامبەر دەبێت بە 17.28. بەڵام ئەگەر قازانجی ڕاستەقینە بە ئەندازەی تێکڕای هەڵەی 11.2 لەسەدی درێمان و بێری کەمتر لە خەمڵاندن بێت، EPS نزیکەی 384.62 و P/Eی ڕاستەقینە 19.11 دەبێت.",
+      "هەنگاوی 5، پێداچوونەوەی ساڵی ئێستا: P/Eی داهاتووی سەرەتای ساڵ 22.0 بوو؛ نرخ 7.4 لەسەد و EPSی داهاتوو 33.6 لەسەد گەشەی کرد، بۆیە P/E گەیشتە 17.69، هاوتەریب لەگەڵ ژمارەی 17.7 کە لە 5ی تشرینی دووەم ڕاپۆرت کرا. واتە لە 2026 گەشەی چاوەڕوانییەکانی قازانج بەشی سەرەکیی کارەکەی کرد و ڕێژەی نرخاندن پەستێنرا."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور بکەویتەوە",
+     "t": [
+      "مۆدێلی گۆردۆن کاتێک g نزیک دەبێتەوە لە r دەتەقێتەوە؛ ئەنجامی هەنگاوی 3 بە گریمانە گریمانەییەکانی هەنگاوی 2 بەستراوەتەوە و نابێت وەک نرخی دادپەروەرانەی شاخصەکە بخوێنرێتەوە.",
+      "گۆڕانی نرخ ڕەنگە لە ڕێژەی داشکاندنەوە بێت نەک لە چاوەڕوانیی گەشە؛ بە وتەی کۆکرەین بەشی سەرەکیی نوسانی ڕێژەکانی نرخاندن لە ڕێژەی داشکاندنەوە دێت. P/Eی نزمتر بە مەرج نییە «هەرزانتر» بێت ئەگەر خەمڵاندنی قازانج گەشبینانە بێت.",
+      "CAPEی بەرز یان P/Eی نزم هیچ کامیان کات دیاریکردنی بازاڕ (Market Timing) ناکەن و ئەم ژمێریارییانە پێشبینیی نرخ نین. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "P/Eی داهاتووم لە خەمڵاندنی EPSی ساڵی داهاتوو دروست کرد و قازانجی پشکم لەگەڵ سوودی قەرزەکان بەراورد کرد.",
+    "گریمانەکانی ڕێژەی دابەشکردنی قازانج و سوودی چاوەڕوانکراوم بە ڕاشکاوی نووسی.",
+    "هەستیاریی نرخ بۆ زیادبوون و کەمبوونی هاوشێوەی g پێوانە کرد.",
+    "خەمڵاندنی EPSم بە مێژووی گەشبینیی شیکارکاران تاقیکردنەوەی پەستان کرد.",
+    "کاریگەریی ڕێژەی داشکاندنم جیا لە کاریگەریی چاوەڕوانیی گەشە لێکۆڵینەوە لێ کرد."
+   ],
+   "mistakes": [
+    "خوێندنەوەی P/Eی داهاتوو بەبێ لەبەرچاوگرتنی هەڵەی سیستەماتیکی خەمڵاندنەکانی قازانج.",
+    "گریمانەی کاریگەریی یەکسان بۆ زیادبوون و کەمبوونی چاوەڕوانیی گەشە.",
+    "پاڵدانی هەر جووڵەیەکی نرخ بۆ گۆڕانی گەشەی قازانج، بەبێ گوێدانە ڕێژەی داشکاندن.",
+    "کاردانەوە بۆ ژمارەی ڕەهای قازانج لە جیاتی مەودای نێوان ئەو و چاوەڕوانیی بازاڕ."
+   ],
+   "terms": [
+    [
+     "Gordon Growth Model",
+     "مۆدێلێک کە نرخ بەرامبەر دەزانێت بە قازانجی دابەشکراوی ساڵی داهاتوو دابەشکراو بەسەر جیاوازیی سوودی چاوەڕوانکراو و ڕێژەی گەشەی درێژخایەن."
+    ],
+    [
+     "Forward P/E",
+     "ڕێژەی نرخ بۆ قازانجی خەمڵێنراوی 12 مانگی داهاتوو لە جیاتی قازانجی ڕابردوو."
+    ],
+    [
+     "Equity Duration",
+     "تێکڕای کێشدارکراوی کاتی وەرگرتنی دراوی نەختینەی پشک؛ هەرچەندە درێژتر بێت، هەستیاری بەرامبەر بە ڕێژەی داشکاندن و چاوەڕوانیی گەشە زیاترە."
+    ],
+    [
+     "Earnings Yield",
+     "پێچەوانەی ڕێژەی نرخ بۆ قازانج؛ قازانجی هەر پشکێک دابەشکراو بەسەر نرخ."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1666,5 +1842,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:05+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:12+00:00"
+  }
  }
 }

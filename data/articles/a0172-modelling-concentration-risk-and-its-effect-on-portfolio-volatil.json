@@ -396,6 +396,174 @@
      "بخشی از نوسان سهم که به بازار مربوط نیست و با تنوع کاهش می‌یابد؛ در سطح شرکت نسبت به بازار افزایش یافته است."
     ]
    ]
+  },
+  "en": {
+   "title": "Modeling concentration risk and its impact on portfolio volatility",
+   "dek": "A tutorial on quantifying concentration risk using the Herfindahl index and \"Effective N\" of stocks, and converting it into the idiosyncratic risk share of portfolio variance; with a step-by-step calculation based on today's Nasdaq 100 weights and the 2026 experience of the S&P 500 index.",
+   "sections": [
+    {
+     "h": "Context: Ten companies, more than one-third of the index",
+     "t": [
+      "According to Trefis on December 21, the ten largest companies accounted for approximately 41.0% of the S&P 500 at the end of last year, and 38.1% in the December 18 package. Nvidia began the year with a weight of 7.9% as the index's largest company, fell 24.0%, and single-handedly subtracted 1.9 units from the index return. The contribution of the ten largest companies to index growth was only 0.3 units, while 8.3 units came from the other 492 companies.",
+      "Concentration is more intense in the Nasdaq 100: Apple has a weight of 12.17%, Microsoft 8.36%, and Nvidia 7.94%, and Anthropic, which was added to the index on December 21 under the fast-entry rule, is the eighth largest weight at 4.52%. This index closed at 27897.92 on December 21 and had grown 7.5% in one week; in the week ending December 18, the Nasdaq 100 also rose about 5.8% and the S&P 500 about 3.3%.",
+      "The S&P 500 closed at 7349.16 units on December 21 and is 8.48% higher than a year ago, but the average of the stocks in the same index in 2026, including dividends, has outperformed the index itself by 5.8 units; therefore, concentration this year has been a source of risk rather than a source of return."
+     ]
+    },
+    {
+     "h": "Concept: Herfindahl index, Effective N of stocks, and idiosyncratic risk",
+     "t": [
+      "Concentration risk can be measured by the Herfindahl-Hirschman Index (HHI): the sum of the squares of the weights. Its inverse is the \"Effective N\" of stocks; a portfolio with one hundred equal stocks has an effective number of one hundred, but an index with one hundred members and a few large weights may behave like a basket with fewer than twenty stocks.",
+      "In a single-factor model, portfolio variance has two components: systematic risk, which depends on beta and market volatility, and idiosyncratic risk, which is equal to the idiosyncratic volatility of each stock multiplied by the sum of the squares of the weights. If the idiosyncratic volatility of stocks is approximately equal, the idiosyncratic component becomes directly proportional to the HHI; concentration means risk for which the market does not pay a separate premium, but which increases portfolio volatility.",
+      "Technical note: Multi-class stocks must be consolidated before calculation. In the Nasdaq 100 list, the number of symbols is 101 because some companies have two classes of shares; the two Alphabet classes are collectively a single risk."
+     ]
+    },
+    {
+     "h": "Research evidence: More diversification is needed, optimization is fragile",
+     "t": [
+      "Campbell, Lettau, Malkiel, and Xu (Journal of Finance, 2001) showed that from 1962 to 1997, firm-level volatility increased significantly relative to market volatility; as a result, the correlation between stocks decreased, and the number of stocks required to reach a certain level of diversification increased. The message for today: \"ten to fifteen stocks are enough\" is not a fixed rule.",
+      "DeMiguel, Garlappi, and Uppal (Review of Financial Studies, 2009) found that none of the 14 optimization models across seven datasets consistently outperformed the equal-weight rule; for sample mean-variance to overcome equal-weighting, about 3000 months of data are needed with 25 assets and about 6000 months with 50 assets. This means that reducing concentration via equal-weighting is, in practice, less error-prone than complex optimization.",
+      "On the other hand, Kacperczyk, Sialm, and Zheng (Journal of Finance, 2005) found that active funds more concentrated in industries performed better after controlling for risk and style; conscious concentration in an area with an informational advantage is not the same as passive concentration resulting from market-cap weighting.",
+      "Conclusion: Concentration must be measured and budgeted consciously; the unintended concentration that comes from market-cap weighting increases idiosyncratic risk without any claim of an informational advantage."
+     ]
+    },
+    {
+     "h": "Analytical framework: Concentration budget in four steps",
+     "t": [
+      "Step one, consolidating weights: Group different classes of a company and, if possible, highly correlated companies into one cluster.",
+      "Step two, HHI and Effective N: Calculate the sum of the squares of the weights; if the exact weight of the small part of the portfolio is not available, distribute it equally to obtain the lower bound of the HHI.",
+      "Step three, variance decomposition: Estimate the systematic component using implied market volatility and the idiosyncratic component using an assumed idiosyncratic volatility multiplied by the HHI, and assess the idiosyncratic risk share.",
+      "Step four, weight ceiling: Define a ceiling for each name or cluster to keep the idiosyncratic risk share within the determined limit, and perform reviews periodically, not after a loss."
+     ]
+    },
+    {
+     "h": "Example using today's data: Effective N of Nasdaq 100 stocks",
+     "t": [
+      "Step 1, weights: The two Alphabet classes total 8.69%. Eleven large companies (after consolidating Alphabet) make up 69.26% of the index, and the remaining 30.74% is distributed among 89 other symbols.",
+      "Step 2, HHI: The share of large companies in the HHI is 516.43 (in percentage squared) and the share of the remainder, assuming equal distribution, is 10.62; the total is 527.05. The Effective N of stocks is 18.97, meaning an index with over one hundred symbols behaves in terms of idiosyncratic risk like an equal-weighted basket of about nineteen stocks.",
+      "Step 3, variance: Assume the idiosyncratic volatility of each stock is 30% (hypothetical) and beta is one. The idiosyncratic component for the index is 47.43 and for the equal-weighted basket of one hundred is 9. With an index volatility of 17.0 as market volatility, the systematic component is 289; the total variance of the index becomes 336.43 and the equal-weighted basket 298; the ratio is 1.13 times, and idiosyncratic risk is 14.10% of the index variance.",
+      "Step 4, effect of one name: The contribution of one stock to the index return is approximately the weight multiplied by its return. For Nvidia with an initial weight of 7.9% and a 24.0% decline, the effect is about -1.90 units, which is consistent with Trefis's 1.9-unit estimate."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Assuming equal idiosyncratic volatility for all stocks underestimates the risk of large tech stocks; the correlation between them in practice makes the concentration even higher than the HHI figure.",
+      "Concentration is more dangerous when combined with leverage; the idiosyncratic risk of a few large names can turn into market risk through forced liquidation of margin accounts.",
+      "Weights change with daily prices and index rebalancing, and the fast entry of a large company can shift the HHI overnight. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have consolidated the different share classes of a company.",
+    "I have calculated the HHI and the Effective N of stocks for the portfolio.",
+    "I have estimated the idiosyncratic risk share of the total variance.",
+    "I have defined a weight ceiling for each name or correlated cluster.",
+    "I track the effect of index rebalancing and the entry of new members."
+   ],
+   "mistakes": [
+    "Equating the nominal number of index members with the Effective N of stocks.",
+    "Relying on the fixed rule that \"ten to fifteen stocks are enough for diversification.\"",
+    "Replacing equal-weighting with error-prone mean-variance optimization using short data.",
+    "Justifying passive concentration with evidence from conscious concentrated funds."
+   ],
+   "terms": [
+    [
+     "Herfindahl-Hirschman Index (HHI)",
+     "The sum of the squares of the portfolio component weights; the larger it is, the higher the concentration."
+    ],
+    [
+     "Effective Number of Stocks",
+     "The inverse of HHI; the number of equal-weighted stocks that have the same level of concentration."
+    ],
+    [
+     "Idiosyncratic Risk",
+     "The portion of stock volatility that is not related to the market and is reduced by diversification; it has increased at the firm level relative to the market."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلکردنی مەترسیی چڕبوونەوە و کاریگەرییەکەی لەسەر گۆڕانکاریی پۆرتفۆلیۆ",
+   "dek": "فێرکاریی پێوانەکردنی مەترسیی چڕبوونەوە بە بەکارهێنانی پێوەرەکانی هێرفیندال و «ژمارەی کاریگەری پشکەکان»، و گۆڕینی بۆ پشکی مەترسیی تایبەت لە گۆڕانکاریی پۆرتفۆلیۆدا؛ بە ئەنجامدانی هەنگاو بە هەنگاوی حیسابات لەسەر کێشی ئەمڕۆی ناسداک 100 و ئەزموونی ساڵی 2026ی پێوەری S&P 500.",
+   "sections": [
+    {
+     "h": "بنەمای بابەتەکە: دە کۆمپانیا، زیاتر لە سێ یەکی پێوەرەکە",
+     "t": [
+      "بەپێی ڕاپۆرتی Trefis لە 21ی دیسەمبەر، دە کۆمپانیا گەورەکە لە کۆتایی ساڵی ڕابردوودا نزیکەی 41.0 لەسەدی S&P 500یان پێکدەهێنا و لە پاکێجی 18ی دیسەمبەردا 38.1 لەسەد بوون. ئێنڤیدیا ساڵەکەی بە کێشی 7.9 لەسەد وەک گەورەترین کۆمپانیای پێوەرەکە دەست پێکرد، 24.0 لەسەد دابەزی و بە تەنیا 1.9 یەکە لە قازانجی پێوەرەکەی کەمکردەوە. پشکی دە کۆمپانیا گەورەکە لە گەشەی پێوەرەکە تەنیا 0.3 یەکە بوو و 8.3 یەکەکەی دیکە لە 492 کۆمپانیاکەی ترەوە هات.",
+      "لە ناسداک 100دا چڕبوونەوەکە توندترە: ئەپڵ 12.17، مایکرۆسۆفت 8.36 و ئێنڤیدیا 7.94 لەسەد کێشیان هەیە و Anthropic کە لە 21ی دیسەمبەرەوە بە یاسای چوونەژوورەوەی خێرا بۆ پێوەرەکە زیادکرا، بە 4.52 لەسەد هەشتەمین کێشە. ئەم پێوەرە لە 21ی دیسەمبەر لەسەر 27897.92 داخرا و لە هەفتەیەکدا 7.5 لەسەد گەشەی کردبوو؛ لە هەفتەی کۆتاییهاتوو بە 18ی دیسەمبەریش ناسداک 100 نزیکەی 5.8 لەسەد و S&P 500 نزیکەی 3.3 لەسەد بەرز بوونەوە.",
+      "S&P 500 لە 21ی دیسەمبەر لەسەر 7349.16 یەکە داخرا و 8.48 لەسەد لە ساڵێک لەمەوبەر بەرزترە، بەڵام تێکڕای پشکەکانی هەمان پێوەر لە 2026 بە هەژمارکردنی قازانجی نەختینەیی 5.8 یەکە لە پێوەرەکە خۆی پێشکەوتووتر بووە؛ کەواتە چڕبوونەوەی ئەمساڵ زیاتر لەوەی سەرچاوەی قازانج بێت، سەرچاوەی مەترسی بووە."
+     ]
+    },
+    {
+     "h": "چەمک: پێوەری هێرفیندال، ژمارەی کاریگەری پشکەکان و مەترسیی تایبەت",
+     "t": [
+      "مەترسیی چڕبوونەوە دەکرێت بە پێوەری هێرفیندال-هیرشمان (HHI) بپێورێت: کۆی چوارگۆشەی کێشەکان. پێچەوانەکەی «ژمارەی کاریگەری پشکەکان» (Effective N)ە؛ پۆرتفۆلیۆیەک بە سەد پشکی یەکسان، ژمارەی کاریگەری سەدی هەیە، بەڵام پێوەرێک بە سەد ئەندام و چەند کێشێکی گەورە ڕەنگە وەک سەبەتەیەک بە کەمتر لە بیست پشک ڕەفتار بکات.",
+      "لە مۆدێلی تاک-پێوەردا، گۆڕانکاریی پۆرتفۆلیۆ دوو بەشی هەیە: مەترسیی سیستماتیک کە بە بێتا و گۆڕانکاریی بازاڕەوە بەندە، و مەترسیی تایبەت کە یەکسانە بە گۆڕانکاریی تایبەتی هەر پشکێک لێکدانی کۆی چوارگۆشەی کێشەکان. ئەگەر گۆڕانکاریی تایبەتی پشکەکان نزیکەی یەکسان بێت، بەشە تایبەتەکە ڕاستەوخۆ لەگەڵ HHI دەگونجێت؛ چڕبوونەوە واتە مەترسییەک کە بازاڕ لەبەرامبەریدا قازانجی جیاواز نادات، بەڵام گۆڕانکاریی پۆرتفۆلیۆ بەرز دەکاتەوە.",
+      "تێبینیی تەکنیکی: پشکە فرە-پۆلەکان دەبێت پێش حیسابکردن یەکبخرێن. لە لیستی ناسداک 100دا ژمارەی هێماکان 101ە، چونکە هەندێک کۆمپانیا دوو پۆلی پشکیان هەیە؛ دوو پۆلەکەی ئاڵفابێت بە کۆی گشتی یەک مەترسین."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: جۆراوجۆریی پێویست زیاتر بووە، باشترکردن (Optimization) شکانپێکەرە",
+     "t": [
+      "کامبڵ، لێتاو، ماڵکیڵ و شو (Journal of Finance، 2001) نیشانیاندا لە 1962 تا 1997 گۆڕانکاری لە ئاستی کۆمپانیا بەراورد بە گۆڕانکاریی بازاڕ بە شێوەیەکی بەرچاو زیادی کرد؛ لە ئەنجامدا پەیوەندیی نێوان پشکەکان کەمبووەوە و ژمارەی پشکە پێویستەکان بۆ گەیشتن بە ئاستێکی دیاریکراوی جۆراوجۆری زیاتر بوو. پەیام بۆ ئەمڕۆ: «دە-پانزە پشک بەسە» یاسایەکی جێگیر نییە.",
+      "دیمیگێل، گارلاپی و ئۆپاڵ (Review of Financial Studies، 2009) لە 14 مۆدێلی باشترکردن لە حەوت کۆمەڵەداتای جیاوازدا هیچ کامیانی بە شێوەیەکی جێگیر لە یاسای کێشی یەکسان باشتر نەدۆزییەوە؛ بۆ زاڵبوونی تێکڕا-گۆڕانکاریی نموونەیی بەسەر کێشی یەکساندا، بە 25 دارایی نزیکەی 3000 مانگ و بە 50 دارایی نزیکەی 6000 مانگ داتای پێویستە. واتە کەمکردنەوەی چڕبوونەوە بە کێشی یەکسان، لە کردەدا لە باشترکردنی ئاڵۆز کەم-هەڵەترە.",
+      "لە لایەکی دیکەوە، کاچپەرچیک، سیالەم و ژێنگ (Journal of Finance، 2005) بۆیان دەرکەوت سندوقە چالاکە چڕترەکان لە پیشەسازییەکاندا، دوای کۆنترۆڵکردنی مەترسی و شێواز، ئەنجامی باشتر بوونیان هەبووە؛ چڕبوونەوەی هۆشیارانە لە بوارێکی خاوەن قازانجی زانیاری لەگەڵ چڕبوونەوەی پاسیڤی (ناچالاک)ی بەرهەمی کێشی بازاڕ یەک نییە.",
+      "کۆتایی: چڕبوونەوە دەبێت بە هۆشیارییەوە بپێورێت و بودجەی بۆ دابنرێت؛ چڕبوونەوەی نەخوازراو کە لە کێشدانان لەسەر بنەمای بەهای بازاڕەوە دێت، مەترسیی تایبەت بەبێ بانگەشەی قازانجی زانیاری بەرز دەکاتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: بودجەی چڕبوونەوە لە چوار هەنگاودا",
+     "t": [
+      "هەنگاوی یەکەم، یەکخستنی کێشەکان: پۆلە جیاوازەکانی یەک کۆمپانیا و ئەگەر بکرێت کۆمپانیا زۆر پەیوەندیدارەکان لە یەک کۆمەڵەدا کۆ بکەنەوە.",
+      "هەنگاوی دووەم، HHI و ژمارەی کاریگەری: کۆی چوارگۆشەی کێشەکان حیساب بکەن؛ ئەگەر کێشی وردی بەشی بچووکی سەبەتەکە لەبەردەست نییە، بە شێوەیەکی یەکسان دابەشی بکەن تا سنووری خوارەوەی HHI بەدەست دێت.",
+      "هەنگاوی سێیەم، شیکردنەوەی گۆڕانکاری: بەشە سیستماتیکەکە بە گۆڕانکاریی گریمانەیی بازاڕ و بەشە تایبەتەکە بە گۆڕانکاریی تایبەتی گریمانەیی لێکدانی HHI مەزەندە بکەن و پشکی مەترسیی تایبەت بپێون.",
+      "هەنگاوی چوارەم، سەقفی کێش: بۆ هەر ناو یان کۆمەڵەیەک سەقفێک دیاری بکەن کە پشکی مەترسیی تایبەت لە ئاستی دیاریکراودا ڕابگرێت، و پێداچوونەوەکە بە شێوەی خولی ئەنجام بدەن، نەک دوای زیان."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ژمارەی کاریگەری پشکەکانی ناسداک 100",
+     "t": [
+      "هەنگاوی 1، کێشەکان: دوو پۆلەکەی ئاڵفابێت بە کۆی گشتی 8.69 لەسەدن. یازدە کۆمپانیا گەورەکە (دوای یەکخستنی ئاڵفابێت) 69.26 لەسەدی پێوەرەکە دروست دەکەن و 30.74 لەسەدی ماوەکە لەنێوان 89 هێمای دیکەدا دابەش بووە.",
+      "هەنگاوی 2، HHI: پشکی کۆمپانیا گەورەکان لە HHI یەکسانە بە 516.43 (بەپێی لەسەد بۆ توان دوو) و پشکی ماوەکە، بە گریمانەی دابەشبوونی یەکسان، 10.62یە؛ کۆی گشتی 527.05. ژمارەی کاریگەری پشکەکان 18.97ە، واتە پێوەرێک بە زیاتر لە سەد هێما لە ڕووی مەترسیی تایبەتەوە وەک سەبەتەیەک بە یەکسانی نزیکەی نۆزدە پشک ڕەفتار دەکات.",
+      "هەنگاوی 3، گۆڕانکاری: گۆڕانکاریی تایبەتی هەر پشکێک 30 لەسەد دابنێن (گریمانەیی) و بێتاکە یەک. بەشە تایبەتەکە بۆ پێوەرەکە 47.43 و بۆ سەبەتەی سەد دانەیی بە کێشی یەکسان 9یە. بە پێوەری گۆڕانکاریی 17.0 وەک گۆڕانکاریی بازاڕ، بەشە سیستماتیکەکە 289ە؛ گۆڕانکاریی کۆی پێوەرەکە 336.43 و سەبەتەی کێشی یەکسان 298 دەبێت؛ ڕێژەی 1.13 هێندە، و مەترسیی تایبەت 14.10 لەسەدی گۆڕانکاریی پێوەرەکەیە.",
+      "هەنگاوی 4، کاریگەریی یەک ناو: پشکی یەک پشک لە قازانجی پێوەرەکە نزیکەی کێش لێکدانی قازانجەکەیەتی. بۆ ئێنڤیدیا بە کێشی سەرەتایی 7.9 لەسەد و دابەزینی 24.0 لەسەدی، کاریگەرییەکە نزیکەی 1.90 یەکەی نەرێنییە کە لەگەڵ مەزەندەی 1.9 یەکەیی Trefis دەگونجێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بین",
+     "t": [
+      "گریمانەی گۆڕانکاریی تایبەتی یەکسان بۆ هەموو پشکەکان، مەترسیی پشکە گەورەکانی تەکنەلۆژیا کەمتر لەوەی هەیە دەخەمڵێنێت؛ پەیوەندیی نێوانیان لە کردەدا چڕبوونەوەکە لە ژمارەی HHIش زیاتر دەکات.",
+      "چڕبوونەوە لە تەنیشت قەرز (Leverage) مەترسیدارترە؛ مەترسیی تایبەتی چەند ناوێکی گەورە بە فرۆشتنی ناچاریی هەژمارە قەرزییەکان دەکرێت ببێتە مەترسیی بازاڕ.",
+      "کێشەکان بە نرخی ڕۆژانە و بازچینی (Rebalancing) پێوەرەکە دەگۆڕێن و چوونەژوورەوەی خێرای کۆمپانیایەکی گەورە دەکرێت HHI بە شەو و ڕۆژێک بگۆڕێت. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پۆلە جیاوازەکانی پشکی یەک کۆمپانیام یەکخستووە.",
+    "HHI و ژمارەی کاریگەری پشکەکانی سەبەتەکەم حیساب کردووە.",
+    "پشکی مەترسیی تایبەت لە گۆڕانکاریی کۆیم مەزەندە کردووە.",
+    "بۆ هەر ناو یان کۆمەڵەیەکی پەیوەندیدار سەقفی کێشم دیاری کردووە.",
+    "کاریگەریی بازچینیی پێوەرەکە و چوونەژوورەوەی ئەندامە نوێیەکان بەدواداچوون دەکەم."
+   ],
+   "mistakes": [
+    "یەکخستنی ژمارەی ناوی ئەندامانی پێوەرەکە لەگەڵ ژمارەی کاریگەری پشکەکان.",
+    "پشت بەستن بە یاسای جێگیری «دە-پانزە پشک بۆ جۆراوجۆری بەسە».",
+    "جێگۆڕکێکردنی کێشی یەکسان بە باشترکردنی پڕ-هەڵەی تێکڕا-گۆڕانکاری بە داتای کورت.",
+    "پاساوهێنانی چڕبوونەوەی پاسیڤی بە بەڵگەی سندوقە چڕە هۆشیارانەکان."
+   ],
+   "terms": [
+    [
+     "Herfindahl-Hirschman Index (HHI)",
+     "کۆی چوارگۆشەی کێشەکانی بەشەکانی پۆرتفۆلیۆ؛ هەرچی گەورەتر بێت، چڕبوونەوە زیاترە."
+    ],
+    [
+     "Effective Number of Stocks",
+     "پێچەوانەی HHI؛ ژمارەی پشکەکان بە کێشی یەکسان کە هەمان ئاستی چڕبوونەوەیان هەیە."
+    ],
+    [
+     "Idiosyncratic Risk",
+     "بەشێک لە گۆڕانکاریی پشک کە پەیوەندی بە بازاڕەوە نییە و بە جۆراوجۆری کەم دەبێتەوە؛ لە ئاستی کۆمپانیا بەراورد بە بازاڕ زیادی کردووە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2098,5 +2266,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:16:06+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:16:13+00:00"
+  }
  }
 }

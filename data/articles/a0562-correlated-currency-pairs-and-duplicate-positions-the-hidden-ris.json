@@ -375,6 +375,172 @@
      "وابستگی متقابل؛ هم‌حرکتی پایدار و ساختاری بازارها که با افزایش گذرای همبستگی در دورهٔ بحران فرق دارد."
     ]
    ]
+  },
+  "en": {
+   "title": "Correlated Currency Pairs and Duplicate Positions: The Hidden Risk of Simultaneously Buying EUR/USD and GBP/USD",
+   "dek": "Learn why buying EUR/USD and GBP/USD simultaneously is, in practice, a larger bet on the dollar, and how to quantify the actual risk of this dual portfolio step-by-step using correlation coefficients and the variance formula.",
+   "sections": [
+    {
+     "h": "Context: Eight Weeks of Dollar Growth and the Co-directional Decline of the Euro and Pound",
+     "t": [
+      "The US Dollar Index reached the brink of its eighth consecutive week of growth, rising above 106.6 this week; meanwhile, the euro against the dollar hit its lowest level since March 2025. The latest site record shows the dollar index at 106.16 units with a one-month growth of 2.18%.",
+      "In this same month, EUR/USD closed at 1.069 with a change of -2.28%, and GBP/USD closed at 1.2786 with a change of -2.2%. Two currency pairs that appear to be two separate \"ideas\" on paper have, in practice, recorded almost identical movements because the price denominator of both shares a common factor: the dollar.",
+      "The CFTC position report for the week ending December 14 confirms this same picture: the net speculative position on the dollar is $29.5 billion long, and on the euro and pound, it is -75.8 and -13.4 thousand contracts, respectively (the negative sign indicates net short). A large part of the market has effectively closed a single bet through two channels."
+     ]
+    },
+    {
+     "h": "Concept: Duplicate Position and the Actual Risk of a Dual Portfolio",
+     "t": [
+      "A \"Duplicate Position\" means two trades that are ostensibly separate, but their common risk factor is so dominant that on a bad day, they behave like a single, larger trade. Buying EUR/USD and GBP/USD simultaneously is essentially selling the dollar against a basket of two European currencies.",
+      "The risk of such a portfolio cannot be measured by simple addition or by assuming independence. If the risk of each position is σ and the correlation coefficient of the returns is ρ, the standard deviation of the portfolio is equal to the square root of σ₁² + σ₂² + 2ρσ₁σ₂. When ρ approaches one, the dual portfolio has almost the same risk as a double position, and \"diversification\" remains only in appearance.",
+      "“A good portfolio is a conversation, not a chorus; if every asset says the same thing, on a bad day no one is left to disagree.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Correlation is Not Constant and Increases in a Bear Market",
+     "t": [
+      "Engle, in the Dynamic Conditional Correlation (DCC) model, showed that the correlation between assets must be estimated as time-varying; this family of models combines the flexibility of univariate GARCH with simple, low-parameter models for correlation and can be estimated using two-step methods.",
+      "Forbes and Rigobon showed that heteroskedasticity biases tests based on the correlation coefficient: in volatile periods, raw correlation appears high, while after adjustment, there is almost no real increase, and what remains is \"interdependence.\" For a trader, this means that the high correlation of EUR/USD and GBP/USD today is primarily structural, not transient.",
+      "Longin and Solnik, using extreme value theory, found that the assumption of joint normality is rejected in the negative tail and that correlation depends on the market trend: it increases in bear markets, but not in bull markets. Therefore, a correlation estimated during a calm period underestimates the risk of down days."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Measuring Cumulative Risk Before a Second Entry",
+     "t": [
+      "Step one, determining the common factor: In both currency pairs, the dollar is the second currency; therefore, before any entry, one must ask whether the trade idea is about the euro and the pound or about the dollar.",
+      "Step two, estimating rolling correlation on daily returns over a multi-month window and comparing it with the correlation of down days, as Longin and Solnik's evidence shows that correlation is higher in a bear market.",
+      "Step three, calculating the portfolio risk using the dual variance formula and comparing it with the total account risk limit, not the risk limit of each trade.",
+      "Step four, isolating specific events for each currency: The European Central Bank's decision to raise the deposit rate from 2.50% to 2.75% and the Bank of England's decision to maintain the 4.00% rate with a 5-to-4 vote are examples that can temporarily break the correlation."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: A Hypothetical Account with Two Simultaneous Buys",
+     "t": [
+      "Assume we have a hypothetical $10,000 account and accept 1% risk for each trade. The risk of each position is $100. If the hypothetical correlation of the two currency pairs is 0.8, the portfolio risk becomes $189.74, not $100, nor the $141.42 of the complete independence scenario.",
+      "This means a trader who thinks they have two 1% risks is, in practice, exposing about 1.90% of the account to a single factor. To return the total risk to $100, the size of each position must be multiplied by a factor of 0.527.",
+      "One-month data shows the same: if $100,000 in nominal value had been bought in each currency pair, the EUR/USD result would have been -$2,280 and the GBP/USD result -$2,200; totaling -$4,480, which is almost double the loss of one position. The difference in the one-month return of the two pairs was only 0.08 percentage points.",
+      "However, the correlation is not perfect: on the day of the Bank of England's decision, GBP/USD fell from about 1.2800 to a low of 1.2714, which is a 0.67% movement that came from the pound-specific factor. In the one-year horizon, the change in EUR/USD was -9.14% and the change in GBP/USD was -5.18%, and the 3.96 percentage point gap shows that high short-term correlation is compatible with long-term divergence."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Correlation estimated in a calm period is underestimated during days of pressure; never set the portfolio risk limit using the long-term average correlation, and model the near-one correlation scenario separately.",
+      "High correlation in volatile periods may be partly due to the heteroskedasticity effect; to compare periods, use a conditional estimate like DCC, not the raw coefficient of a fixed window.",
+      "When the market is crowded in one direction, such as the heavy net short position on the euro in the CFTC report, simultaneous exit can move both pairs together and sharply; this risk is not seen in any historical correlation coefficient. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Before a second entry, ask which currency the trade idea is about and what the common factor of the two positions is.",
+    "Estimate the rolling correlation of daily returns separately for down days as well.",
+    "Calculate the portfolio risk using the dual variance formula and assess it against the total account risk limit.",
+    "View the calendars of the European Central Bank and Bank of England decisions side-by-side; each currency's specific event temporarily breaks the correlation.",
+    "Size each position small enough so that the cumulative risk does not exceed the set limit."
+   ],
+   "mistakes": [
+    "Failing to aggregate the risk of two trades that have a common factor and counting them as two independent risks.",
+    "Relying on the average correlation of a calm period, while correlation increases in a bear market.",
+    "Interpreting a one-day short-term divergence as the end of the structural correlation of the two currency pairs.",
+    "Ignoring the crowding of positions in the CFTC report when assessing the risk of a simultaneous exit."
+   ],
+   "terms": [
+    [
+     "Duplicate Position",
+     "Duplicate position; two trades with a common dominant risk factor that, in practice, behave like a single larger position."
+    ],
+    [
+     "Dynamic Conditional Correlation (DCC)",
+     "Dynamic Conditional Correlation; a model that estimates the correlation between assets as time-varying and in line with volatility."
+    ],
+    [
+     "Interdependence",
+     "Interdependence; the stable and structural co-movement of markets that differs from the transient increase in correlation during a crisis period."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "جووت‌دراوەکانی هاوڕێژە و پۆزیشنی دووبارە: مەترسیی شاراوەی کڕینی هاوکاتی EUR/USD و GBP/USD",
+   "dek": "فێربن بۆچی کڕینی هاوکاتی EUR/USD و GBP/USD لە پراکتیکدا مەرجێکی گەورەترە لەسەر دۆلار و چۆن مەترسیی ڕاستەقینەی ئەم سەبەتە دووانەییە بە بەکارهێنانی هاوکێشەی هاوڕێژەیی و فۆرمۆڵی ڤاریانس، بە شێوەی هەنگاو بە هەنگاو و چەندایەتی، دیاری بکەن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەتەکە: هەشت هەفتە گەشەی دۆلار و دابەزینی هاوتەریبی یۆرۆ و پاوەند",
+     "t": [
+      "شاخصی دۆلاری ئەمریکا لە ئستانەی هەشتەمین هەفتەی بەردەوامی گەشەدایە و لەم هەفتەیەدا لە 106.6 تێپەڕی؛ هاوکات یۆرۆ بەرامبەر دۆلار گەیشتە نزمترین ئاستی خۆی لە مانگی مارسی 2025. دوایین تۆماری ماڵپەڕەکە، شاخصی دۆلار بە 106.16 یەکە لەگەڵ گەشەی مانگانەی 2.18 لەسەد نیشان دەدات.",
+      "لە هەمان مانگدا، EUR/USD بە داخستنی 1.069 گۆڕانکارییەکی -2.28 لەسەد و GBP/USD بە داخستنی 1.2786 گۆڕانکارییەکی -2.2 لەسەدیان هەبووە. دوو جووت‌دراو کە لەسەر کاغەز وەک دوو «بیرۆکەی» جیاواز دەردەکەون، لە پراکتیکدا نزیکەی هەمان جوڵەیان تۆمار کردووە، چونکە مەخرەجی نرخی هەردوکیان شتێکی هاوبەشیان هەیە: دۆلار.",
+      "ڕاپۆرتی پۆزیشینەکانی CFTC لە هەفتەی کۆتایی 14ی دیسەمبەردا هەمان وێنە پشتڕاست دەکاتەوە: پۆزیشینی پوختی سفتەبازان لەسەر دۆلار 29.5 ملیار دۆلار کڕینە و لەسەر یۆرۆ و پاوەند بە ڕیزبەندی -75.8 و -13.4 هەزار گرێبەستە (نیشانەی نەرێنی واتە فرۆشتنی پوخت). بەشێکی گەورەی بازاڕ بە کردەوە مەرجێکی یەکگرتووی لە دوو ڕێگاوە بەستووە."
+     ]
+    },
+    {
+     "h": "چەمک: پۆزیشنی دووبارە و مەترسیی ڕاستەقینەی سەبەتەیەکی دووانەیی",
+     "t": [
+      "«پۆزیشنی دووبارە» (Duplicate Position) واتە دوو مامەڵە کە بە ڕواڵەت جیاوازن، بەڵام هۆکاری مەترسییە هاوبەشەکەیان ئەوەندە زاڵە کە لە ڕۆژی خراپدا وەک مامەڵەیەکی گەورەتر ڕەفتار دەکەن. کڕینی هاوکاتی EUR/USD و GBP/USD لە بنەڕەتدا فرۆشتنی دۆلارە بەرامبەر بە سەبەتەیەک لە دوو دراوی ئەوروپی.",
+      "مەترسیی ئەم جۆرە سەبەتەیە ناکرێت بە کۆکردنەوەی سادە یان بە گریمانەی سەربەخۆیی بپێورێت. ئەگەر مەترسیی هەر پۆزیشینێک σ و هاوڕێژەیی بازدانییەکان ρ بێت، لادانی پێوانەیی سەبەتەکە یەکسانە بە ڕەگی دووجای σ₁² + σ₂² + 2ρσ₁σ₂. کاتێک ρ نزیک دەبێتەوە لە یەک، سەبەتە دووانەییەکە نزیکەی هەمان مەترسیی پۆزیشینێکی دوو هێندەی هەیە و «فرەچەشنی» تەنها لە ڕواڵەتدا دەمێنێتەوە.",
+      "«پۆرتفۆلیۆی باش وەک گفتوگۆیە، نەک گۆرانیی بەکۆمەڵ؛ ئەگەر هەموو دارایییەکان یەک قسە بکەن، لە ڕۆژی خراپدا کەس نامێنێت دژایەتی بکات.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: هاوڕێژەیی جێگیر نییە و لە بازاڕی دابەزیندا بەرز دەبێتەوە",
+     "t": [
+      "ئەنگڵ (Engle) لە مۆدێلی هاوڕێژەیی مەرجدار و دینامیکیدا (DCC) نیشانی دا کە هاوڕێژەیی نێوان داراییەکان دەبێت بەپێی کات گۆڕاو بێت؛ ئەم خێزانە لە مۆدێلەکان نەرمی GARCHی تاک‌گۆڕەکی لەگەڵ مۆدێلە سادە و کەم‌پارامەترەکان بۆ هاوڕێژەیی تێکەڵ دەکەن و بە ڕێگەی دوو قۆناغی دەکرێت مەزەندە بکرێن.",
+      "فۆربز و ڕیگۆبۆن نیشانیان دا کە نایەکسانیی ڤاریانس (Heteroskedasticity) تاقیکردنەوەکانی بنەما لەسەر هاوڕێژەیی بە هەڵە دەبات: لە قۆناغە پڕ لە نوسانەکاندا، هاوڕێژەیی خاو بەرز دەردەکەوێت، لە کاتێکدا دوای ڕێکخستن، بەرزبوونەوەی ڕاستەقینە نزیکەی بوونی نییە و ئەوەی دەمێنێتەوە «پەیوەندیی متقابل» (Interdependence)ە. بۆ مامەڵەکار ئەمە واتە هاوڕێژەیی بەرزی ئەمڕۆی EUR/USD و GBP/USD بە پلەی یەکەم پێکهاتەییە، نەک کاتی.",
+      "لۆنگن و سۆڵنیک بە تیۆریی بەها سنوورییەکان بۆیان دەرکەوت گریمانەی ئاساییبوونی هاوبەش لە زنجیرەی نەرێنیدا ڕەت دەکرێتەوە و هاوڕێژەیی بە ڕەوتی بازاڕەوە بەندە: لە بازاڕە دابەزینەکاندا بەرز دەبێتەوە، بەڵام لە بازاڕە گەشەسەندووەکاندا نا. کەواتە ئەو هاوڕێژەیەی کە لە قۆناغی ئارامدا مەزەندە کراوە، مەترسیی ڕۆژانی دابەزین کەمتر لەوەی هەیە نیشان دەدات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێوانی مەترسیی کۆکراوە پێش چوونەژوورەوەی دووەم",
+     "t": [
+      "هەنگاوی یەکەم، دیاریکردنی هۆکاری هاوبەش: لە هەردوو جووت‌دراوەکەدا، دۆلار دراوی دووەمە؛ کەواتە پێش هەر چوونەژوورەوەیەک دەبێت بپرسین ئایا بیرۆکەی مامەڵەکە لەسەر یۆرۆ و پاوەندە یان لەسەر دۆلار.",
+      "هەنگاوی دووەم، مەزەندەکردنی هاوڕێژەیی خولاوە لەسەر بازدانە ڕۆژانەکان لە پەنجەرەیەکی چەند مانگیدا و بەراوردکردنی لەگەڵ هاوڕێژەیی ڕۆژانی دابەزین، چونکە بەڵگەکانی لۆنگن و سۆڵنیک نیشانی دەدەن هاوڕێژەیی لە بازاڕی دابەزیندا بەرزترە.",
+      "هەنگاوی سێیەم، ژماردنی مەترسیی سەبەتەکە بە فۆرمۆڵی ڤاریانسی دووانەیی و بەراوردکردنی لەگەڵ سەقفی مەترسیی کۆی هەژمارەکە، نەک لەگەڵ سەقفی مەترسیی هەر مامەڵەیەک.",
+      "هەنگاوی چوارەم، جیاکردنەوەی ڕووداوە تایبەتەکانی هەر دراوێک: بڕیاری بانکی ناوەندیی ئەوروپا بۆ بەرزکردنەوەی ڕێژەی سپاردە لە 2.50 بۆ 2.75 لەسەد و بڕیاری بانکی ئینگلتەرا بۆ هێشتنەوەی ڕێژەی 4.00 لەسەد بە دەنگی 5 بە 4، نموونەیەک لەو ڕووداوانەن کە دەتوانن هاوڕێژەیی بە کاتی بشکێنن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: هەژمارێکی گریمانەیی بە دوو کڕینی هاوکات",
+     "t": [
+      "گریمانە بکەن هەژمارێکی گریمانەیی 10000 دۆلاریمان هەیە و بۆ هەر مامەڵەیەک 1 لەسەد مەترسی قبوڵ دەکەین. مەترسیی هەر پۆزیشینێک 100 دۆلارە. ئەگەر هاوڕێژەیی گریمانەیی دوو جووت‌دراوەکە 0.8 بێت، مەترسیی سەبەتەکە یەکسان دەبێت بە 189.74 دۆلار، نەک 100 دۆلار و نەک 141.42 دۆلاری حاڵەتی سەربەخۆیی تەواو.",
+      "واتە مامەڵەکارێک کە گومانی ئەوەی هەیە دوو مەترسیی 1 لەسەدی هەیە، لە پراکتیکدا نزیکەی 1.90 لەسەدی هەژمارەکەی خستووەتە بەردەم هۆکارێکی یەکگرتوو. بۆ گەڕاندنەوەی مەترسیی کۆی گشتی بۆ 100 دۆلار، دەبێت قەبارەی هەر پۆزیشینێک لە ڕێژەی 0.527 بدرێت.",
+      "داتای مانگانە هەمان شت نیشان دەدات: ئەگەر بە ناوێکی گریمانەیی 100000 دۆلار لە هەر جووت‌دراوێک کڕدرابوو، ئەنجامی EUR/USD یەکسان دەبوو بە -2280 دۆلار و ئەنجامی GBP/USD یەکسان دەبوو بە -2200 دۆلار؛ بە کۆی گشتی -4480 دۆلار، واتە نزیکەی دوو هێندەی زیانی پۆزیشینێک. جیاوازیی بازدانی مانگانەی دوو جووتەکە تەنها 0.08 یەکەی لەسەدی بووە.",
+      "بەڵام هاوڕێژەیی تەواو نییە: ڕۆژی بڕیاری بانکی ئینگلتەرا، GBP/USD لە نزیکەی 1.2800 بۆ بنمیچی 1.2714 دابەزی، واتە جوڵەیەکی 0.67 لەسەدی کە لە هۆکاری تایبەتی پاوەندەوە دەهات. لە ئاسۆی ساڵانەشدا گۆڕانکاریی EUR/USD یەکسان بووە بە -9.14 لەسەد و گۆڕانکاریی GBP/USD یەکسان بووە بە -5.18 لەسەد و کەلێنی 3.96 یەکەی لەسەدی نیشان دەدات هاوڕێژەیی کورتخایەنی بەرز لەگەڵ جیاوازیی درێژخایەن دەکرێت کۆ بکرێنەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "هاوڕێژەیی مەزەندەکراو لە قۆناغی ئارامدا، لە ڕۆژانی فشاردا کەمتر لەوەی هەیە دەردەکەوێت؛ هەرگیز سەقفی مەترسیی سەبەتەکە بە هاوڕێژەیی ناوەندیی درێژخایەن ڕێک مەخەن و سیناریۆی هاوڕێژەیی نزیک لە یەک بە جیا دابنێن.",
+      "هاوڕێژەیی بەرز لە قۆناغە پڕ لە نوسانەکاندا ڕەنگە بەشێک بێت لە کاریگەریی نایەکسانیی ڤاریانس؛ بۆ بەراوردکردنی قۆناغەکان لە مەزەندەی مەرجدار وەک DCC کەڵک وەربگرن، نەک هاوڕێژەی خاوی پەنجەرەیەکی جێگیر.",
+      "کاتێک بازاڕ لە یەک لایەندا قەرەباڵغە، وەک پۆزیشینی پوختی فرۆشتنی قورس لەسەر یۆرۆ لە ڕاپۆرتی CFTC، دەرچوونی هاوکات دەتوانێت هەردوو جووتەکە پێکەوە و بە توندی بجوڵێنێت؛ ئەم مەترسییە لە هیچ هاوڕێژەیەکی مێژووییدا نابینرێت. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پێش چوونەژوورەوەی دووەم بپرسن بیرۆکەی مامەڵەکە لەسەر کام دراوەیە و هۆکاری هاوبەشی دوو پۆزیشینەکە چییە.",
+    "هاوڕێژەیی خولاوەی بازدانە ڕۆژانەکان بە جیا بۆ ڕۆژانی دابەزینیش مەزەندە بکەن.",
+    "مەترسیی سەبەتەکە بە فۆرمۆڵی ڤاریانسی دووانەیی بژمێرن و لەگەڵ سەقفی مەترسیی کۆی هەژمارەکە بەراورد بکەن.",
+    "خشتەی بڕیارەکانی بانکی ناوەندیی ئەوروپا و بانکی ئینگلتەرا پێکەوە ببینن؛ ڕووداوی تایبەتی هەر دراوێک هاوڕێژەیی بە کاتی دەشکێنێت.",
+    "قەبارەی هەر پۆزیشینێک ئەوەندە بچووک بکەنەوە کە مەترسیی کۆکراوە لە سەقفی دیاریکراو بەرزتر نەبێت."
+   ],
+   "mistakes": [
+    "کۆنەکردنەوەی مەترسیی دوو مامەڵەیەک کە هۆکاری هاوبەشیان هەیە و ژماردنیان وەک دوو مەترسیی سەربەخۆ.",
+    "پشت بەستن بە هاوڕێژەیی ناوەندیی قۆناغی ئارام، لە کاتێکدا هاوڕێژەیی لە بازاڕی دابەزیندا بەرز دەبێتەوە.",
+    "لێکدانەوەی جیاوازیی کورتی یەک ڕۆژە وەک کۆتاییهاتنی هاوڕێژەیی پێکهاتەیی دوو جووت‌دراوەکە.",
+    "گوێنەدان بە قەرەباڵغیی پۆزیشینەکان لە ڕاپۆرتی CFTC کاتی پێوانی مەترسیی دەرچوونی هاوکات."
+   ],
+   "terms": [
+    [
+     "Duplicate Position",
+     "پۆزیشنی دووبارە؛ دوو مامەڵە بە هۆکاری مەترسیی زاڵی هاوبەش کە لە پراکتیکدا وەک پۆزیشینێکی گەورەتر ڕەفتار دەکەن."
+    ],
+    [
+     "Dynamic Conditional Correlation (DCC)",
+     "هاوڕێژەیی مەرجداری دینامیکی؛ مۆدێلێک کە هاوڕێژەیی نێوان داراییەکان بەپێی کات و هاوتەریب لەگەڵ نوسان مەزەندە دەکات."
+    ],
+    [
+     "Interdependence",
+     "پەیوەندیی متقابل؛ هاوجوڵەیی بەردەوام و پێکهاتەیی بازاڕەکان کە لەگەڵ بەرزبوونەوەی کاتیی هاوڕێژەیی لە قۆناغی قەیراندا جیاوازە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2077,5 +2243,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:50+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:54+00:00"
+  }
  }
 }

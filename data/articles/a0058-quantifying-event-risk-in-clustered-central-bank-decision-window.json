@@ -481,6 +481,178 @@
      "جمع واریانس روزهای عادی و مربع جهش‌های رویدادی در یک پنجرهٔ زمانی، مبنای تنظیم اندازهٔ موقعیت."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying Event Risk in Dense Central Bank Decision Time Windows",
+   "dek": "An educational guide on quantifying event risk when multiple central banks make decisions on consecutive days: from isolating surprises to variance budgeting and position sizing, using data from the December 9–18 window.",
+   "sections": [
+    {
+     "h": "Context: Six monetary decisions in eight trading days",
+     "t": [
+      "Between December 9 and 18, the currency market faced one of the densest monetary policy calendars of the year: the Federal Reserve raised the federal funds rate range by 25 bp to 4–4.25%; the Swiss National Bank kept the rate at 0%; the European Central Bank (ECB) raised the deposit rate from 2.50% to 2.75%; the Bank of England kept the rate at 4% with a 5-to-4 vote; and the Bank of Japan raised the rate to 1.50% on December 18 with a 7-to-2 vote.",
+      "This density means a currency pair may undergo two or three \"event jumps\" in a few days. USD/JPY was exposed to both the Federal Reserve and Bank of Japan decisions, and EUR/GBP faced the simultaneous ECB and Bank of England decisions on the same day. Today, GBP/USD closed at 1.2786, USD/JPY at 161.684, and EUR/USD at 1.069, and the next window is approaching: the market had priced in an 80% probability for a 25 bp Federal Reserve hike on January 27 by December 21."
+     ]
+    },
+    {
+     "h": "Concept: Event risk as jump variance",
+     "t": [
+      "Event risk can be viewed as a component separate from normal volatility. If we call the \"base\" daily volatility σ, the variance of an n-day window without events is n multiplied by σ²; however, in a window containing multiple central bank decisions, the square of each event jump is added to this sum. Thus, total variance = base variance + sum of squared jumps. This additivity holds only when jumps are independent; in a dense window, this assumption itself is questionable.",
+      "Each event's jump depends on the \"surprise,\" not the decision itself. Surprise can be defined as the difference between the actual rate change and the priced-in change: before the Federal Reserve meeting, the probability of a 25 bp hike was 96.3%, so the expected change was 24.075 bp and the surprise was only 0.925 bp. For the ECB, with a 93% probability, the surprise was 1.75 bp.",
+      "However, rate surprise is not the whole story. Research shows that the statement and forward guidance are a separate component of the decision's impact; therefore, a day where the rate is exactly as expected can still have a large jump."
+     ]
+    },
+    {
+     "h": "Research evidence: Jump, asymmetry, and two factors",
+     "t": [
+      "Andersen, Bollerslev, Diebold, and Vega showed with high-frequency exchange rate data that announcement surprises create \"jumps in the conditional mean\" and the reaction is asymmetric: bad news has a larger impact than good news. This means the distribution of the event-day movement is not symmetric.",
+      "Kearns and Manners, in an event study using intraday data from four countries, estimated that an unanticipated 25 bp tightening leads to a rapid currency appreciation of about 0.35%, and if the change is merely pulling forward a previously expected change, the impact is about 0.2%.",
+      "Gürkaynak, Sack, and Swanson showed that two factors are needed to explain asset reactions to monetary policy: the \"current target rate\" factor and the \"future policy path\" factor; and statements have a much larger impact on long-term yields. Faust et al. also found that stronger-than-expected news strengthens the dollar on the same day but can also incorporate future expected weakening or a mere risk premium change.",
+      "In the stock market, Savor and Wilson showed that the average excess return on macro data announcement days from 1958 to 2009 was 11.4 bp versus 1.1 bp on other days; that is, about 10.36 times higher. Event risk has a price, and the market pays a premium to bear it.",
+      "“Central bank transparency reduces surprises, but it also makes the market addicted to guidance; a market that always wants a roadmap gets lost at the first silence.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Analytical framework: Variance budgeting for a dense window",
+     "t": [
+      "Step 1: List all central bank decisions affecting both currencies of a pair in a table and record the priced-in probability and expected change for each. A currency pair whose both central banks have decisions in the window has two jumps.",
+      "Step 2: Determine a representative jump for each event; either from the range of past actual reactions or from research sensitivity multiplied by the possible surprise. For \"near fifty-fifty\" decisions, consider a larger jump, as any outcome is a major surprise.",
+      "Step 3: Add the square of the jumps to the base variance and convert the result into \"equivalent days\": squared jump divided by base daily variance. This number shows how many normal days each event is weighted, and position size should be adjusted based on the total window volatility, not the volatility of quiet days.",
+      "Warning sign: MUFG wrote on December 21 that the one-month implied volatility of USD/JPY is near the bottom of its historical range, while its intervention vulnerability index is near 70 out of 100. When implied volatility is low and the calendar is full, the price of event insurance may underestimate the actual risk."
+     ]
+    },
+    {
+     "h": "Example using today's data: Bank of England jump and GBP/USD risk budget",
+     "t": [
+      "Step 1, Bank of England surprise: The market had priced in an 80% probability for a 25 bp hike; the expected change was 20 bp, and since the rate remained unchanged, the surprise was negative 20 bp.",
+      "Step 2, Jump size: GBP/USD fell from about 1.2800 to a low of 1.2714 after the announcement; that is a 0.672% drop. Dividing by 20 bp and multiplying by 25, this reaction is equivalent to 0.84% per 25 bp; about 2.4 times the 0.35% estimate of Kearns and Manners. The 5-to-4 vote was also a signal about the future path.",
+      "Step 3, Comparison with other events: USD/JPY went from 161.25 to 161.58 (0.205%) at the Federal Reserve decision; the intraday range of EUR/USD on the ECB day was 0.364% of the 1.0709 rate between 1.0723 and 1.0684; and USD/CHF rose from 0.8529 to 0.8586 (0.668%) despite the Bank of Switzerland's decision being as expected. The Bank of Japan also initially strengthened the yen by 0.5%.",
+      "Step 4, Variance budget: With a hypothetical base daily volatility of 0.5%, the variance of 8 trading days is 2. The 0.672% jump adds 0.4516 to it; equivalent to 1.81 normal days and 18.42% of the total variance of 2.4516. For USD/JPY with two jumps of 0.205 and 0.5, the event variance is 0.2920, equivalent to 1.17 normal days.",
+      "Step 5, Position size: The window volatility with the jump is about 1.5658% and without it is 1.4142%. With a hypothetical $10,000 account and a stop-loss of one standard deviation equal to $100, the principal position size decreases from $7071.14 to $6386.51; that is, 9.68% smaller just because of one event.",
+      "Step 6, Looking at the next window: With an 80% probability for January 27, the expected change is 20 bp. If the Federal Reserve keeps the rate unchanged, the surprise is 20 bp, and with a sensitivity of 0.35% per 25 bp, the reference jump will be about 0.28%. This is a scenario, not a forecast."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Variance additivity assumes the independence of jumps. When two central banks decide on the same day or one decision changes expectations for the other, the jumps become correlated and the actual budget can be larger. Asymmetric reaction to bad news also means the negative tail should not be covered with a symmetric number.",
+      "Do not overlook non-monetary risk: As MUFG wrote, Japan intervened in the yen market in April and July 2026. The intervention jump has nothing to do with the central bank calendar but is added to the same window.",
+      "The numbers in this example are from a single event and a hypothetical base volatility, and research coefficients were estimated in other periods. Update the data before any use. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you listed all central bank decisions related to both currencies of the pair in the window?",
+    "Have you written the priced-in probability and possible surprise for each decision in basis points?",
+    "Have you converted the representative jump of each event into \"equivalent days\"?",
+    "Have you adjusted the position size using the total window volatility, not the volatility of quiet days?",
+    "Have you assessed non-calendar risks like intervention and low holiday liquidity separately?"
+   ],
+   "mistakes": [
+    "Assuming a fully priced-in decision is risk-free; statements and votes can create jumps.",
+    "Summing jumps assuming independence on a day when two central banks decide simultaneously.",
+    "Using a jump number symmetrically, while the reaction to bad news is larger.",
+    "Reading low implied volatility as an absence of risk when the event calendar is full."
+   ],
+   "terms": [
+    [
+     "Event Risk",
+     "The portion of volatility that comes from pre-scheduled or sudden events and appears as a jump in price."
+    ],
+    [
+     "Policy Surprise",
+     "The difference between the actual rate change and the change the market had priced in before the meeting, in basis points."
+    ],
+    [
+     "Variance Budget",
+     "The sum of the variance of normal days and the square of event jumps in a time window, the basis for adjusting position size."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمکردنەوەی مەترسیی ڕووداو لە پەنجەرە کاتییە چڕەکانی بڕیارەکانی بانکی ناوەندی",
+   "dek": "فێرکاریی کەمکردنەوەی مەترسیی ڕووداو کاتێک چەند بانکی ناوەندی لە چەند ڕۆژی بەدوای یەکدا بڕیار دەدەن: لە جیاکردنەوەی شۆکەوە تا بودجەی گۆڕانکاری و قەبارەی پۆزیسیۆن، بە بەکارهێنانی داتاکانی پەنجەرەی ٩ تا ١٨ی کانوونی یەکەم.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: شەش بڕیاری دراویی لە هەشت ڕۆژی مامەڵەدا",
+     "t": [
+      "لە نێوان ٩ تا ١٨ی کانوونی یەکەم، بازاڕی دراو ڕووبەڕووی یەکێک لە چڕترین خشتەکانی سیاسەتی دراویی ساڵ بووەوە: فیدراڵ ڕیزێڤ مەودای ڕێژەی سوودی فیدراڵیی ٢٥ خاڵی بنەڕەتی بەرز کردەوە و گەیاندیە ٤ بۆ ٤.٢٥٪؛ بانکی نیشتمانیی سویسرا ڕێژەکەی لە سفردا هێشتەوە؛ بانکی ناوەندیی ئەورووپا (ECB) ڕێژەی سوودی سپاردنی لە ٢.٥٠ بۆ ٢.٧٥٪ بەرز کردەوە؛ بانکی ئینگلتەرا بە دەنگی ٥ بەرامبەر ٤ ڕێژەکەی لە ٤٪ هێشتەوە و بانکی ژاپۆن لە ڕۆژی ١٨ی کانوونی یەکەم ڕێژەکەی بە دەنگی ٧ بەرامبەر ٢ بۆ ١.٥٠٪ بەرز کردەوە.",
+      "ئەم چڕییە واتە جووتە دراوێک لەوانەیە لە چەند ڕۆژدا، دوو یان سێ «بازدانی ڕووداوی» تێپەڕێنێت. USD/JPY هەم لە بڕیاری فیدراڵ ڕیزێڤ و هەم لە بڕیاری بانکی ژاپۆن لە بەرامبەر مەترسیدا بوو و EUR/GBP لە یەک ڕۆژدا ڕووبەڕووی دوو بڕیاری هاوکاتی ECB و بانکی ئینگلتەرا بووەوە. ئەمڕۆ GBP/USD لە ١.٢٧٨٦، USD/JPY لە ١٦١.٦٨٤ و EUR/USD لە ١.٠٦٩ داخراون و پەنجەرەی داهاتووش نزیکە: بازاڕ تا ٢١ی کانوونی یەکەم ئەگەری ٨٠٪ی بۆ بەرزکردنەوەی ٢٥ خاڵی بنەڕەتیی فیدراڵ ڕیزێڤ لە ٢٧ی کانوونی دووەم نرخاندبوو."
+     ]
+    },
+    {
+     "h": "چەمک: مەترسیی ڕووداو وەک گۆڕانکاریی بازدانی",
+     "t": [
+      "مەترسیی ڕووداو (Event Risk) دەکرێت وەک بەشێکی جیاواز لە نوسانی ئاسایی ببینرێت. ئەگەر نوسانی ڕۆژانەی «بنەڕەتی» بە σ ناوببەین، گۆڕانکاریی پەنجەرەیەکی n ڕۆژەی بێ ڕووداو یەکسانە بە n لێکدانی σ²؛ بەڵام لە پەنجەرەیەکدا کە چەند بڕیارێکی بانکی ناوەندیی هەیە، چوارگۆشەی هەر بازدانێکی ڕووداویش بۆ ئەم کۆیە زیاد دەبێت. کەواتە کۆی گۆڕانکاری = گۆڕانکاریی بنەڕەتی + کۆی چوارگۆشەی بازدانەکان. ئەم کۆبوونەوەیە تەنیا کاتێک دروستە کە بازدانەکان سەربەخۆ بن؛ لە پەنجەرەی چڕدا ئەم گریمانەیە خۆی جێگەی گومانە.",
+      "بازدانی هەر ڕووداوێک بە «شۆک»ەوە بەندە، نەک بە خودی بڕیارەکە. شۆک دەکرێت بە جیاوازیی گۆڕانی ڕاستەقینەی ڕێژە لەگەڵ گۆڕانی نرخێنراو پێناسە بکرێت: پێش دانیشتنی فیدراڵ ڕیزێڤ ئەگەری بەرزکردنەوەی ٢٥ خاڵی بنەڕەتی ٩٦.٣٪ بوو، کەواتە گۆڕانی چاوەڕوانکراو ٢٤.٠٧٥ خاڵی بنەڕەتی و شۆکەکە تەنیا ٠.٩٢٥ خاڵی بنەڕەتی بوو. بۆ ECB بە ئەگەری ٩٣٪، شۆکەکە ١.٧٥ خاڵی بنەڕەتی بوو.",
+      "بەڵام شۆکی ڕێژە هەموو چیرۆکەکە نییە. توێژینەوەکان نیشانی دەدەن بەیاننامە و ڕێنمایی داهاتوو بەشێکی جیاواز لە کاریگەریی بڕیارەکەن؛ کەواتە ڕۆژێک کە ڕێژە بە وردی بەپێی چاوەڕوانییە، دەکرێت بازدانێکی گەورەی هەبێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: بازدان، نایەکسانی و دوو هۆکار",
+     "t": [
+      "ئاندێرسن، بۆلێرسێلف، دیبۆڵد و ڤێگا بە بەکارهێنانی داتای لەحزەیی نرخی دراو نیشانیان دا کە شۆکی بەیاننامەکان «بازدان لە تێکڕای مەرجدار» دروست دەکەن و کاردانەوەکە نایەکسانە: هەواڵی خراپ کاریگەرییەکی گەورەتری لە هەواڵی باش هەیە. ئەمە واتە دابەشبوونی جووڵەی ڕۆژی ڕووداو یەکسان نییە.",
+      "کێرنز و مێنێرز لە لێکۆڵینەوەیەکی ڕووداویدا بە داتای ناو ڕۆژی چوار وڵات مەزەندەیان کرد کە گرژبوونی پێشبینینەکراوی ٢٥ خاڵی بنەڕەتی دەبێتە هۆی بەهێزبوونی خێرای نزیکەی ٠.٣٥٪ی دراوەکە و ئەگەر گۆڕانەکە تەنیا پێشخستنی گۆڕانێک بێت کە لەپێشەوە چاوەڕوان کراوە، کاریگەرییەکە نزیکەی ٠.٢٪ە.",
+      "گۆرکایناک، ساک و سوانسۆن نیشانیان دا بۆ ڕوونکردنەوەی کاردانەوەی سەروەتەکان بەرامبەر سیاسەتی دراویی دوو هۆکار پێویستە: هۆکاری «ڕێژەی ئامانجی ئێستا» و هۆکاری «ڕێڕەوی داهاتووی سیاسەت»؛ و بەیاننامەکان کاریگەرییەکی زۆر گەورەتریان لەسەر قازانجی درێژخایەن هەیە. فاوست و هاوکارانیش بۆیان دەرکەوت هەواڵی بەهێزتر لە چاوەڕوانی، دۆلار لە هەمان ڕۆژدا بەهێز دەکات بەڵام دەکرێت لاوازبوونی چاوەڕوانکراوی داهاتوو یان گۆڕانی تەنیا مەترسیش لەخۆ بگرێت.",
+      "لە بازاڕی پشکدا، ساڤۆر و ویڵسۆن نیشانیان دا تێکڕای قازانجی زیادەی ڕۆژانی ڕاگەیاندنی داتای گەورە لە ١٩٥٨ تا ٢٠٠٩ یەکسان بووە بە ١١.٤ خاڵی بنەڕەتی بەرامبەر ١.١ خاڵی بنەڕەتی لە ڕۆژانی تردا؛ واتە نزیکەی ١٠.٣٦ هێندە. مەترسیی ڕووداو نرخێکی هەیە و بازاڕ بۆ بەرگەگرتنی، قازانج دەدات.",
+      "«ڕوونیی بانکی ناوەندی سەرسوڕمان کەم دەکاتەوە، بەڵام بازاڕیش بە ڕێنمایی ئالوودە دەکات؛ بازاڕێک کە هەمیشە نەخشەی ڕێگای بوێت، لە یەکەم بێدەنگیدا ون دەبێت.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: بودجەی گۆڕانکاری بۆ پەنجەرەی چڕ",
+     "t": [
+      "هەنگاوی یەکەم: هەموو بڕیارەکانی بانکی ناوەندی کە کاریگەرییان لەسەر دوو دراوی جووتێک هەیە لە خشتەیەکدا بنووسن و بۆ هەر کامیان ئەگەری نرخێنراو و گۆڕانی چاوەڕوانکراو تۆمار بکەن. جووتە دراوێک کە هەردوو بانکی ناوەندییەکەی لە پەنجەرەکەدا بڕیاریان هەیە، دوو بازدانی هەیە.",
+      "هەنگاوی دووەم: بۆ هەر ڕووداوێک بازدانێکی نوێنەر دیاری بکەن؛ یان لە مەودای کاردانەوە ڕاستەقینەکانی ڕابردوو، یان لە هەستیاریی توێژینەوەیی لێکدانی شۆکی مومکین. بۆ بڕیارەکانی «نزیک بە پەنجا-پەنجا» بازدانێکی گەورەتر لەبەرچاو بگرن، چونکە هەر ئەنجامێک شۆکێکی گەورەیە.",
+      "هەنگاوی سێیەم: چوارگۆشەی بازدانەکان بۆ گۆڕانکاریی بنەڕەتی زیاد بکەن و ئەنجامەکە بۆ «ڕۆژی هاوتای» بگۆڕن: چوارگۆشەی بازدان دابەشکردنی گۆڕانکاریی ڕۆژانەی بنەڕەتی. ئەم ژمارەیە نیشان دەدات هەر ڕووداوێک چەند ڕۆژی ئاسایی کێشی هەیە و قەبارەی پۆزیسیۆن دەبێت بەپێی نوسانی کۆی پەنجەرەکە، نەک نوسانی ڕۆژە ئارامەکان، ڕێک بخرێت.",
+      "نیشانەی هۆشداری: MUFG لە ٢١ی کانوونی یەکەم نووسی نوسانی ناچاریی یەک مانگەی USD/JPY نزیک بنکەی مەودای مێژووییە، لە کاتێکدا شاخصی لاوازیی دەستێوەردانی نزیک ٧٠ لە ١٠٠ە. کاتێک نوسانی ناچاری نزمە و خشتەکە پڕە، نرخی بیمەی ڕووداو دەکرێت مەترسیی ڕاستەقینە کەمتر لە ڕاستی نیشان بدات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: بازدانی بانکی ئینگلتەرا و بودجەی مەترسیی GBP/USD",
+     "t": [
+      "هەنگاوی ١، شۆکی بانکی ئینگلتەرا: بازاڕ ئەگەری ٨٠٪ی بۆ بەرزکردنەوەی ٢٥ خاڵی بنەڕەتی نرخاندبوو؛ گۆڕانی چاوەڕوانکراو ٢٠ خاڵی بنەڕەتی بوو و چونکە ڕێژەکە جێگیر مایەوە، شۆکەکە نێگەتیڤ ٢٠ خاڵی بنەڕەتی بوو.",
+      "هەنگاوی ٢، قەبارەی بازدان: GBP/USD دوای ڕاگەیاندن لە نزیکەی ١.٢٨٠٠ بۆ بنکەی ١.٢٧١٤ دابەزی؛ واتە دابەزینی ٠.٦٧٢٪. بە دابەشکردن بەسەر ٢٠ خاڵی بنەڕەتی و لێکدان لە ٢٥، ئەم کاردانەوەیە هاوتای ٠.٨٤٪ بەرامبەر هەر ٢٥ خاڵی بنەڕەتییە؛ نزیکەی ٢.٤ هێندەی مەزەندەی ٠.٣٥٪ی کێرنز و مێنێرز. دەنگی ٥ بەرامبەر ٤ نیشانەیەک بوو دەربارەی ڕێڕەوی داهاتوو.",
+      "هەنگاوی ٣، بەراورد لەگەڵ ڕووداوەکانی تر: USD/JPY لە بڕیاری فیدراڵ ڕیزێڤ لە ١٦١.٢٥ بۆ ١٦١.٥٨ چوو (٠.٢٠٥٪)؛ مەودای ناو ڕۆژی EUR/USD لە ڕۆژی ECB لە نێوان ١.٠٧٢٣ و ١.٠٦٨٤ هاوتای ٠.٣٦٤٪ی نرخی ١.٠٧٠٩ بوو؛ و USD/CHF سەرەڕای بڕیاری بەپێی چاوەڕوانیی بانکی سویسرا لە ٠.٨٥٢٩ بۆ ٠.٨٥٨٦ گەیشت (٠.٦٦٨٪). بانکی ژاپۆنیش یەنی سەرەتا ٠.٥٪ بەهێز کرد.",
+      "هەنگاوی ٤، بودجەی گۆڕانکاری: بە نوسانی ڕۆژانەی بنەڕەتیی گریمانەیی ٠.٥٪، گۆڕانکاریی ٨ ڕۆژی مامەڵە یەکسانە بە ٢. بازدانی ٠.٦٧٢٪، ٠.٤٥١٦ بۆی زیاد دەکات؛ هاوتای ١.٨١ ڕۆژی ئاسایی و ١٨.٤٢٪ی کۆی گۆڕانکاریی ٢.٤٥١٦. بۆ USD/JPY بە دوو بازدانی ٠.٢٠٥ و ٠.٥، گۆڕانکاریی ڕووداوی ٠.٢٩٢٠ و هاوتای ١.١٧ ڕۆژی ئاساییە.",
+      "هەنگاوی ٥، قەبارەی پۆزیسیۆن: نوسانی پەنجەرە بە بازدان نزیکەی ١.٥٦٥٨٪ و بێ ئەو ١.٤١٤٢٪ە. بە حیسابی گریمانەیی ١٠٠٠٠ دۆلاری و سەقفی زیانی یەک لادانی پێوانەیی یەکسان بە ١٠٠ دۆلار، ئەسڵی پۆزیسیۆن لە ٧٠٧١.١٤ بۆ ٦٣٨٦.٥١ دۆلار کەم دەبێتەوە؛ واتە ٩.٦٨٪ بچووکتر تەنیا بەهۆی ڕووداوێکەوە.",
+      "هەنگاوی ٦، ڕوانین بۆ پەنجەرەی داهاتوو: بە ئەگەری ٨٠٪ بۆ ٢٧ی کانوونی دووەم، گۆڕانی چاوەڕوانکراو ٢٠ خاڵی بنەڕەتییە. ئەگەر فیدراڵ ڕیزێڤ ڕێژەکە جێگیر بهێڵێت، شۆکەکە ٢٠ خاڵی بنەڕەتی و بە هەستیاریی ٠.٣٥٪ بەرامبەر ٢٥ خاڵی بنەڕەتی، بازدانی بنەما نزیکەی ٠.٢٨٪ دەبێت. ئەمە سیناریۆیە، نەک پێشبینی."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "کۆبوونەوەی گۆڕانکاری گریمانەی سەربەخۆیی بازدانەکانی هەیە. کاتێک دوو بانکی ناوەندی لە یەک ڕۆژدا بڕیار دەدەن یان بڕیاری یەکێکیان چاوەڕوانییەکان لە ئەوی تر دەگۆڕێت، بازدانەکان هاوبەستە دەبن و بودجەی ڕاستەقینە دەکرێت گەورەتر بێت. کاردانەوەی نایەکسان بەرامبەر هەواڵی خراپیش واتە کۆتایی نێگەتیڤ نابێت بە ژمارەیەکی یەکسان داپۆشرێت.",
+      "مەترسیی نادراویی لەبیر مەکەن: بە نووسینی MUFG، ژاپۆن لە نیسان و تەممووزی ٢٠٢٦ لە بازاڕی یەن دەستێوەردانی کرد. بازدانی دەستێوەردان پەیوەندی بە خشتەی بانکی ناوەندییەکانەوە نییە بەڵام بۆ هەمان پەنجەرە زیاد دەبێت.",
+      "ژمارەکانی ئەم نموونەیە لە ڕووداوێکی تاک و نوسانێکی بنەڕەتیی گریمانەیین و کۆئەندامە توێژینەوەییەکان لە خولەکانی تردا مەزەندە کراون. پێش هەر بەکارهێنانێک داتاکە نوێ بکەنەوە. ئەم بابەتە فێرکارییە، ڕاسپاردەی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "هەموو بڕیارەکانی بانکی ناوەندیی پەیوەندیدار بە هەردوو دراوی جووتەکە لە پەنجەرەکەدا لیست کردووە؟",
+    "بۆ هەر بڕیارێک ئەگەری نرخێنراو و شۆکی مومکینتان بە خاڵی بنەڕەتی نووسیوە؟",
+    "بازدانی نوێنەری هەر ڕووداوێکتان بۆ «ڕۆژی هاوتا» گۆڕیوە؟",
+    "قەبارەی پۆزیسیۆنتان بە نوسانی کۆی پەنجەرەکە، نەک نوسانی ڕۆژە ئارامەکان، ڕێک خستووە؟",
+    "مەترسییە نادەورییەکان وەک دەستێوەردان و کەمبوونی نەقدینەی پشووەکانتان بە جیا هەڵسەنگاندووە؟"
+   ],
+   "mistakes": [
+    "بڕیارێک کە بە تەواوی نرخێنراوە بە بێ مەترسی زانین؛ بەیاننامە و دەنگەکان دەتوانن بازدان دروست بکەن.",
+    "کۆکردنەوەی بازدانەکان بە گریمانەی سەربەخۆیی لە ڕۆژێکدا کە دوو بانکی ناوەندی هاوکات بڕیار دەدەن.",
+    "بەکارهێنانی یەکسانی ژمارەی بازدان، لە کاتێکدا کاردانەوە بەرامبەر هەواڵی خراپ گەورەترە.",
+    "خوێندنەوەی نوسانی ناچاریی نزم وەک نەبوونی مەترسی، کاتێک خشتەی ڕووداوەکان پڕە."
+   ],
+   "terms": [
+    [
+     "Event Risk",
+     "بەشێک لە نوسان کە لە ڕووداوە پێشوەختە کاتدارکراوەکان یان لەناکاوەکانەوە دێت و بە شێوەی بازدان لە نرخدا دەردەکەوێت."
+    ],
+    [
+     "Policy Surprise",
+     "جیاوازیی گۆڕانی ڕاستەقینەی ڕێژە لەگەڵ گۆڕانێک کە بازاڕ پێش دانیشتن نرخاندبووی، بەپێی خاڵی بنەڕەتی."
+    ],
+    [
+     "Variance Budget",
+     "کۆی گۆڕانکاریی ڕۆژانی ئاسایی و چوارگۆشەی بازدانە ڕووداوییەکان لە پەنجەرەیەکی کاتیدا، بنەمای ڕێکخستنی قەبارەی پۆزیسیۆن."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2326,5 +2498,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:47+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:54+00:00"
+  }
  }
 }

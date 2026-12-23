@@ -380,6 +380,172 @@
      "سبد با وزن برابر که در آزمون‌های خارج از نمونه رقیب سختی برای مدل‌های بهینه‌سازی بوده است."
     ]
    ]
+  },
+  "en": {
+   "title": "Modeling Concentration Risk in Technology-Focused Portfolios",
+   "dek": "An educational guide on quantifying concentration risk in tech-heavy portfolios using the HHI, effective number of stocks, and correlation ceilings, applied to the actual returns of five major tech stocks and the current concentration of the S&P 500.",
+   "sections": [
+    {
+     "h": "Context: The 41% share of the top ten companies and intra-tech divergence",
+     "t": [
+      "At the end of 2025, the ten largest companies accounted for 41% of the S&P 500 market capitalization; NVIDIA alone held a weight of 7.17%, Alphabet 6.39%, and Apple 5.86%. A 2026 report noted this 41% share was 14 percentage points higher than the peak of the dot-com bubble, stating that approximately 35 cents of every dollar in the index goes to the \"Magnificent Seven.\"",
+      "However, concentration does not imply uniform movement. Based on site data, the one-year return for NVIDIA is -18.78%, Microsoft -5.21%, Alphabet -4.07%, Meta 8.74%, and Apple 25.65%, while the Nasdaq 100 has risen 11.51% at 27897.92 points.",
+      "FactSet also expects the earnings growth of the \"Magnificent Seven\" in 2027 to be 14.0%, and the earnings growth of the other 493 companies to be 17.3%; meaning analysts expect higher earnings growth outside the large-cap group for the coming year. The difference between the two is 3.3 percentage points."
+     ]
+    },
+    {
+     "h": "Concept: Effective number of stocks and correlation ceiling",
+     "t": [
+      "Concentration risk has two layers. The first layer is weight: the Herfindahl-Hirschman Index (HHI) is the sum of the squares of the weights, and its inverse provides the \"effective number of stocks\"; a portfolio with 5 unequal stocks may behave in practice like 4 or fewer stocks.",
+      "The second layer is correlation. If all stocks have volatility σ and pairwise correlation ρ, the portfolio variance is equal to σ² × [ρ + (1 − ρ) × HHI]. As the number of stocks increases, HHI approaches zero, but the variance never drops below σ² × ρ. In a portfolio concentrated in one industry, ρ is high, and adding more stocks from the same industry provides little benefit.",
+      "Therefore, the right question is not \"How many stocks do I have?\"; the question is how many independent sources of risk I have and what the weight of each is."
+     ]
+    },
+    {
+     "h": "Research evidence: Intentional versus unintentional concentration",
+     "t": [
+      "Kacperczyk, Sialm, and Zheng (2005), using data from U.S. active funds from 1984 to 1999, showed that funds more concentrated in specific industries performed better after controlling for risk and style; their interpretation is the manager's informational advantage in those industries. Concentration is justified when backed by a defensible informational edge.",
+      "DeMiguel, Garlappi, and Uppal (2009) tested 14 optimization models on seven datasets, and none consistently outperformed the 1/N equal-weight portfolio; the estimation window required for the mean-variance method to excel in a 25-asset portfolio is approximately 3000 months. Heavy weighting based on return estimation magnifies estimation error rather than providing an advantage.",
+      "French and Poterba (1991) showed that over 98% of Japanese investors' equity portfolios were domestic, and this lack of diversification resulted from investor choice, not institutional constraints. Concentration in the most familiar stocks, today in the form of U.S. technology, is a new manifestation of that same bias."
+     ]
+    },
+    {
+     "h": "Analytical framework: Three tests for a tech-focused portfolio",
+     "t": [
+      "Weight test: Calculate the HHI and the effective number of stocks, and define a ceiling for the weight of the largest name and the largest industry.",
+      "Correlation test: Construct a correlation matrix of returns separately during volatile periods; correlation during downturns is usually higher than the average and determines that same ρ value in the variance formula.",
+      "Scenario test: Assume a simultaneous decline for the entire tech group and observe the portfolio loss alongside the benchmark index loss. An index investor is also exposed to this same risk due to the 41% weight of the ten companies.",
+      "Before any heavy weighting, ask what informational advantage you have; if you do not have a clear answer, the 1/N portfolio evidence is a fairer benchmark."
+     ]
+    },
+    {
+     "h": "Example using today's data: A five-stock tech portfolio",
+     "t": [
+      "Step 1, weights and HHI: A hypothetical portfolio including NVIDIA 25%, Microsoft 25%, Apple 20%, Alphabet 15%, and Meta 15%. The HHI is 0.21 and the effective number of stocks is 4.76, less than the 5 stocks we have on paper.",
+      "Step 2, one-year return with site data: 0.25 × (-18.78) + 0.25 × (-5.21) + 0.2 × 25.65 + 0.15 × (-4.07) + 0.15 × 8.74 equals -0.167%, versus 11.51% for the Nasdaq 100; a lag of 11.677 percentage points. The gap between the best and worst stock is 44.43 percentage points.",
+      "Step 3, diversification ceiling: With a hypothetical correlation of 0.6 among these five stocks, the portfolio variance is 0.684 times the variance of a single stock. A 20-stock equal-weight portfolio (HHI = 0.05) from different industries with a hypothetical correlation of 0.3 has a relative variance of 0.335; the concentrated portfolio's variance is 2.04 times higher; meaning reducing correlation has a much greater effect than increasing the number of stocks.",
+      "Step 4, downturn scenario: If the ten largest companies simultaneously decline by 30% (hypothetically) and the rest of the index remains constant, the S&P 500 declines by 12.3% due to their 41% weight; the five-stock portfolio above experiences the full 30%."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Correlations and volatilities are hypothetical and change in practice; a simple one-factor model does not isolate common risks such as interest rates, chip supply chains, and AI regulations. For a real decision, estimate the full matrix from volatile period data.",
+      "“A drawdown you had pictured in your plan is pain; a drawdown you hadn't pictured is a crisis.” — Omid Dabbaghchi Mokri",
+      "Concentration may be hidden: A tech ETF, a growth fund, and direct stocks can repeat the same few names. Aggregate the weights at the final stock level. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have calculated the portfolio's HHI and effective number of stocks.",
+    "I have aggregated the weight of each stock across all funds and accounts.",
+    "I have estimated the correlation separately during downturn periods.",
+    "I have observed the portfolio loss in a simultaneous industry-wide downturn scenario.",
+    "I have documented the informational reason for every heavy weight."
+   ],
+   "mistakes": [
+    "Equating the number of stocks with the number of independent risk sources.",
+    "Assuming that large tech stocks always move together and in the same direction.",
+    "Ignoring hidden concentration in index funds and ETFs.",
+    "Using correlations from calm periods to estimate downturn risk."
+   ],
+   "terms": [
+    [
+     "Herfindahl-Hirschman Index (HHI)",
+     "The sum of the squares of portfolio weights; its inverse is the effective number of stocks."
+    ],
+    [
+     "Effective Number of Stocks",
+     "The number of stocks with equal weight that have the same concentration as the actual portfolio."
+    ],
+    [
+     "1/N Portfolio",
+     "An equal-weight portfolio that has been a tough competitor for optimization models in out-of-sample tests."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلکردنی مەترسیی چڕبوون لە پۆرتفۆلیۆکانی تەکنەلۆژیا-تەوەر",
+   "dek": "فێرکاریی پێوانەکردنی مەترسیی چڕبوون لە پۆرتفۆلیۆکانی تەکنەلۆژیا-تەوەر بە بەکارهێنانی پێوەرەکانی HHI، ژمارەی کاریگەری پشکەکان و سەقفی هاوکۆڵێری، لەسەر قازانجی ڕاستەقینەی پێنج پشکی گەورەی تەکنەلۆژیا و چڕبوونی ئێستای S&P 500.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: پشکی 41 لەسەدیی دە کۆمپانیا و جیاوازیی ناو تەکنەلۆژیا",
+     "t": [
+      "لە کۆتایی ساڵی 2025، دە کۆمپانیای گەورە 41 لەسەدی بەهای بازاڕی S&P 500-یان بەدەستەوە بوو؛ تەنیا کۆمپانیای ئێنڤیدیا 7.17 لەسەد، ئەلفابێت 6.39 لەسەد و ئەپڵ 5.86 لەسەد کێشیان هەبوو. ڕاپۆرتێک لە 2026 هەمان پشکی 41 لەسەدیی بە 14 خاڵی سەدی بەرزتر لە لووتکەی بوڵقەی دۆت-کۆم دانا و نووسی نزیکەی 35 سەنت لە هەر دۆلارێکی پێوەرەکە بۆ «حەوت زەبەلاحەکە» دەچێت.",
+      "بەڵام چڕبوون بە واتای جووڵەی یەکسان نییە. لە داتاکانی ماڵپەڕەکەدا، قازانجی ساڵانەی ئێنڤیدیا -18.78، مایکرۆسۆفت -5.21، ئەلفابێت -4.07، مێتا 8.74 و ئەپڵ 25.65 لەسەد بوو، لە کاتێکدا ناسداک 100 بە 27897.92 یەکە، 11.51 لەسەد بەرز بووەتەوە.",
+      "فاکت-سێت (FactSet) پێشبینی دەکات گەشەی قازانجی «حەوت زەبەلاحەکە» لە 2027 یەکسان بێت بە 14.0 لەسەد و گەشەی قازانجی 493 کۆمپانیاکەی تر 17.3 لەسەد بێت؛ واتە شیکاران بۆ ساڵی داهاتوو گەشەی قازانجی بەرزتر لە دەرەوەی گرووپی گەورەکان پێشبینی دەکەن. جیاوازیی ئەم دووانە 3.3 خاڵی سەدییە."
+     ]
+    },
+    {
+     "h": "چەمک: ژمارەی کاریگەری پشکەکان و سەقفی هاوکۆڵێری",
+     "t": [
+      "مەترسیی چڕبوون دوو چین (لەیەر)ی هەیە. چینی یەکەم کێشە: پێوەری هێرفیندال-هیرشمان (HHI) کۆی چوارگۆشەی کێشەکانە و پێچەوانەکەی «ژمارەی کاریگەری پشکەکان» دەدات؛ پۆرتفۆلیۆیەک بە 5 پشکی نایەکسان ڕەنگە لە کرداردا وەک 4 پشک یان کەمتر ڕەفتار بکات.",
+      "چینی دووەم هاوکۆڵێرییە. ئەگەر هەموو پشکەکان نوسانی σ و هاوکۆڵێریی دووانەیی ρ-یان هەبێت، ڤاریانسی پۆرتفۆلیۆ یەکسانە بە σ² × [ρ + (1 − ρ) × HHI]. بە زیادبوونی ژمارەی پشک، HHI بەرەو سفر دەچێت بەڵام ڤاریانس هەرگیز لە σ² × ρ نزمتر نابێتەوە. لە پۆرتفۆلیۆیەکدا کە لەسەر پیشەسازییەک چڕ بووەتەوە، ρ بەرزە و زیادکردنی پشکی زیاتر لە هەمان پیشەسازی یارمەتییەکی کەم دەدات.",
+      "کەواتە پرسیاری ڕاست «چەند پشکم هەیە؟» نییە؛ پرسیارەکە ئەوەیە چەند سەرچاوەی مەترسیی سەربەخۆم هەیە و کێشی هەر کامیان چەندە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: چڕبوونی ئاگایانە بەرامبەر بە چڕبوونی نەخوازراو",
+     "t": [
+      "کاچپێرچیک، سیالم و ژێنگ (2005) بە بەکارهێنانی داتای سندووقە چالاکەکانی ئەمریکا لە 1984 تا 1999 نیشانیان دا ئەو سندووقانەی لە پیشەسازییە تایبەتەکاندا چڕترن، دوای کۆنتڕۆڵکردنی مەترسی و شێواز، ئەنجامی باشتر بەدەست دەهێنن؛ لێکدانەوەکەیان سوودی زانیاریی بەڕێوەبەرە لەو پیشەسازییانەدا. چڕبوون کاتێک جێگەی پاساوە کە پشتگیریی زانیاریی بەرگریلێکراوی لەگەڵ بێت.",
+      "دیمیگێل، گارلاپی و ئۆپال (2009) 14 مۆدێلی باشترکردنیان لەسەر حەوت کۆمەڵە داتا تاقی کردەوە و هیچ کامیان بە شێوەیەکی جێگیر لە سەبەتەی کێشی یەکسانی 1/N باشتر نەبوو؛ پەنجەرەی خەمڵاندنی پێویست بۆ باڵادەستیی ڕێگەی تێکڕا-ڤاریانس لە سەبەتەی 25 داراییدا نزیکەی 3000 مانگە. کێشدانانی قورس لەسەر بنەمای خەمڵاندنی قازانج، زیاتر لەوەی سوود بێت، هەڵەی خەمڵاندن گەورە دەکات.",
+      "فرێنچ و پۆتێربا (1991) نیشانیان دا زیاتر لە 98 لەسەدی پۆرتفۆلیۆی پشکی وەبەرهێنەرانی ژاپۆنی ناوخۆیی بووە و ئەم کەمیی جۆراوجۆرییە بەرهەمی هەڵبژاردنی وەبەرهێنەران بووە، نەک سنووردارکردنی دامەزراوەیی. چڕبوون لەسەر ئاشناترین پشکەکان، ئەمڕۆ لە چوارچێوەی تەکنەلۆژیای ئەمریکادا، شێوەیەکی نوێی هەمان لایەنگیرییە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ تاقیکردنەوە بۆ پۆرتفۆلیۆی تەکنەلۆژیا-تەوەر",
+     "t": [
+      "تاقیکردنەوەی کێش: HHI و ژمارەی کاریگەری پشکەکان هەژمار بکەن و سەقفێک بۆ کێشی گەورەترین ناو و گەورەترین پیشەسازی دیاری بکەن.",
+      "تاقیکردنەوەی هاوکۆڵێری: ماتریسی هاوکۆڵێریی قازانجەکان لە ماوە پڕکێشەکاندا بە جیا دروست بکەن؛ هاوکۆڵێری لە دابەزینەکاندا بەزۆری بەرزترە لە تێکڕا و هەمان ژمارەی ρ لە پەیوەندیی ڤاریانسدا دیاری دەکات.",
+      "تاقیکردنەوەی سیناریۆ: دابەزینێکی هاوکات بۆ تەواوی گرووپی تەکنەلۆژیا گریمانە بکەن و زیانی پۆرتفۆلیۆ و زیانی پێوەری سەرەکی پێکەوە ببینن. وەبەرهێنەری پێوەرەکەش بەهۆی کێشی 41 لەسەدیی دە کۆمپانیاکە، لە بەرامبەر هەمان مەترسیدایە.",
+      "پێش هەر کێشێکی قورس، بپرسن چ سوودێکی زانیاریتان هەیە؛ ئەگەر وەڵامێکی ڕوونیان نییە، بەڵگەی سەبەتەی 1/N پێوەرێکی دادپەروەرانەترە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پۆرتفۆلیۆی پێنج-پشکی تەکنەلۆژیا",
+     "t": [
+      "هەنگاوی 1، کێشەکان و HHI: پۆرتفۆلیۆی گریمانەیی بریتییە لە ئێنڤیدیا 25، مایکرۆسۆفت 25، ئەپڵ 20، ئەلفابێت 15 و مێتا 15 لەسەد. HHI یەکسانە بە 0.21 و ژمارەی کاریگەری پشکەکان 4.76-ە، کەمتر لەو 5 پشکەی کە لەسەر کاغەز هەیانە.",
+      "هەنگاوی 2، قازانجی ساڵانە بە داتای ماڵپەڕەکە: 0.25 × (-18.78) + 0.25 × (-5.21) + 0.2 × 25.65 + 0.15 × (-4.07) + 0.15 × 8.74 یەکسانە بە -0.167 لەسەد، بەرامبەر بە 11.51 لەسەدی ناسداک 100؛ دواکەوتنی 11.677 خاڵی سەدی. مەودای نێوان باشترین و خراپترین پشک 44.43 خاڵی سەدییە.",
+      "هەنگاوی 3، سەقفی جۆراوجۆری: بە هاوکۆڵێریی گریمانەیی 0.6 لەنێوان ئەم پێنج پشکەدا، ڤاریانسی پۆرتفۆلیۆ 0.684 هێندەی ڤاریانسی پشکێکە. پۆرتفۆلیۆی 20 پشکی بە کێشی یەکسان (HHI = 0.05) لە پیشەسازییە جیاوازەکانەوە بە هاوکۆڵێریی گریمانەیی 0.3، ڤاریانسی ڕێژەیی 0.335-ی هەیە؛ ڤاریانسی پۆرتفۆلیۆی چڕکراوە 2.04 هێندەیە؛ واتە کەمکردنەوەی هاوکۆڵێری زۆر زیاتر لە زیادکردنی ژمارەی پشک کاریگەری هەیە.",
+      "هەنگاوی 4، سیناریۆی دابەزین: ئەگەر دە کۆمپانیا گەورەکە هاوکات 30 لەسەد دابەزن (گریمانەیی) و ئەوانی تری پێوەرەکە جێگیر بمێنن، S&P 500 بەهۆی کێشی 41 لەسەدییانەوە 12.3 لەسەد دادەبەزێت؛ پۆرتفۆلیۆی پێنج-پشکیی سەرەوە هەموو ئەو 30 لەسەدەیەی ئەزموون دەکات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "هاوکۆڵێرییەکان و نوسانەکانی نموونەکە گریمانەیین و لە کرداردا دەگۆڕێن؛ مۆدێلی تاک-هۆکاری سادە، مەترسییە هاوبەشەکانی وەک ڕێژەی سوود، زنجیرەی دابینکردنی چیپ و ڕێساکانی زیرەکیی دەستکرد بە جیا نیشان نادات. بۆ بڕیاری ڕاستەقینە ماتریسی تەواو لە داتای پڕکێشەدا خەمڵاندن بکەن.",
+      "«دابەزینێک کە پێشوەختە لە پلانەکەتدا وێنات کردبوو، ئازارە؛ دابەزینێک کە وێنات نەکردبوو، قەیرانە.» — ئومێد دەباغچی مکری",
+      "چڕبوون ڕەنگە شاراوە بێت: یەک ETF-ی تەکنەلۆژیا، یەک سندووقی گەشە و پشکە ڕاستەوخۆکان دەکرێت هەمان چەند ناوێک دووبارە بکەنەوە. کێشەکان لە ئاستی کۆتایی پشکەکاندا کۆ بکەنەوە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "HHI و ژمارەی کاریگەری پشکەکانی پۆرتفۆلیۆکەم هەژمار کردووە.",
+    "کێشی هەر پشکێکم لە هەموو سندووقەکان و هەژمارەکاندا پێکەوە کۆ کردووەتەوە.",
+    "هاوکۆڵێری لە ماوەکانی دابەزیندا بە جیا خەمڵاندووە.",
+    "زیانی پۆرتفۆلیۆم لە سیناریۆیەکی دابەزینی هاوکاتی تەواوی پیشەسازییەکەدا بینیوە.",
+    "هۆکاری زانیاریی هەر کێشێکی قورسم بە نووسراو تۆمار کردووە."
+   ],
+   "mistakes": [
+    "یەکگرتنی ژمارەی پشک لەگەڵ ژمارەی سەرچاوەی مەترسیی سەربەخۆ.",
+    "گریمانەی ئەوەی کە پشکە گەورەکانی تەکنەلۆژیا هەمیشە پێکەوە و بە یەک ئاراستە دەجووڵێن.",
+    "پشتگوێخستنی چڕبوونی شاراوە لە سندووقە پێوەرییەکان و ETF-ەکاندا.",
+    "بەکارهێنانی هاوکۆڵێریی ماوە ئارامەکان بۆ خەمڵاندنی مەترسیی دابەزین."
+   ],
+   "terms": [
+    [
+     "Herfindahl-Hirschman Index (HHI)",
+     "کۆی چوارگۆشەی کێشەکانی پۆرتفۆلیۆ؛ پێچەوانەکەی ژمارەی کاریگەری پشکەکانە."
+    ],
+    [
+     "Effective Number of Stocks",
+     "ژمارەی پشکەکان بە کێشی یەکسان کە هەمان چڕبوونی پۆرتفۆلیۆی ڕاستەقینەیان هەیە."
+    ],
+    [
+     "1/N Portfolio",
+     "سەبەتەی کێشی یەکسان کە لە تاقیکردنەوەکانی دەرەوەی نموونەدا ڕکابەرێکی سەخت بووە بۆ مۆدێلەکانی باشترکردن."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2110,5 +2276,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:11:19+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:11:26+00:00"
+  }
  }
 }

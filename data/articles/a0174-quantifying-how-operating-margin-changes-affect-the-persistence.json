@@ -443,6 +443,184 @@
      "اقلام تعهدی؛ بخشی از سود که هنوز به جریان نقد تبدیل نشده و ماندگاری کمتری دارد."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the impact of operating margin changes on price trend sustainability",
+   "dek": "An educational guide on quantifying the 'quality' of operating margin expansion using three tests—operating leverage, cash backing, and future investment depreciation—and linking it to price trend persistence; with a step-by-step breakdown of Oracle's fiscal Q2 2027 report.",
+   "sections": [
+    {
+     "h": "Context: 57% operating profit growth and negative free cash flow",
+     "t": [
+      "The S&P 500 closed at 7349.16 on December 21, rising 5.22% in one week; the Nasdaq 100 grew 7.5% in the same week. The tech stock rebound has once again brought up an old question: which margin expansion makes a price trend sustainable, and which is merely a quarterly spike?",
+      "On December 14, Oracle reported that quarterly revenue rose 38% to $22.1 billion and GAAP operating profit rose 57% to $7.4 billion; in the same quarter, free cash flow was negative $24.4 billion. The stock rose 3.2% in after-hours trading, and remaining performance obligations reached $638 billion.",
+      "This report is a perfect case study for this article, because while the operating margin has risen, its source, its cash backing, and the future costs created by today's heavy investment are three separate questions."
+     ]
+    },
+    {
+     "h": "Concept: Operating margin, operating leverage, and the quality of margin expansion",
+     "t": [
+      "Operating margin is operating profit divided by revenue. The Degree of Operating Leverage (DOL) is the percentage change in operating profit divided by the percentage change in revenue; a number greater than 1 means costs have grown slower than revenue and a portion of the cost is fixed.",
+      "The change in operating profit can be decomposed into two components: the 'volume effect,' meaning revenue growth multiplied by the previous margin, and the 'margin effect,' meaning new revenue multiplied by the change in margin. The volume effect depends on demand, and the margin effect depends on cost structure; the sustainability of these two is not the same.",
+      "The quality of margin expansion is also measured by two other questions: is operating profit supported by cash flow, and will today's capital expenditures return tomorrow as depreciation in the income statement?"
+     ]
+    },
+    {
+     "h": "Empirical research: Mean reversion, DuPont decomposition, and earnings fixation",
+     "t": [
+      "Fama and French (2000) showed that profitability in a competitive environment reverts to the mean, and the estimated rate of reversion is about 38% per year; this reversion becomes faster when profitability is further from the mean. Fairfield and Yohn (2001) found that changes in margin and changes in asset turnover are separately useful for predicting the change in the following year's return on assets.",
+      "Soliman (2008) in The Accounting Review showed that the two DuPont components, margin and asset turnover, have different characteristics and are linked to future abnormal returns. Novy-Marx (2011), using a new measure of operating leverage, showed that this leverage predicts cross-sectional returns.",
+      "Sloan (1996) showed that earnings persistence depends on their accrual and cash components, but prices behave as if investors are 'fixated' on earnings themselves; a hedge portfolio of low-accruals versus high-accruals had a 10.4% return with a t-statistic of 4.71. Jegadeesh and Livnat also found that post-earnings announcement drift is stronger when revenue surprise is in the same direction as earnings surprise.",
+      "Titman, Wei, and Xie (2004) showed that firms that aggressively increase their capital investment subsequently have negative benchmark-adjusted returns; a direct link between a spike in capital expenditure and future trend weakness."
+     ]
+    },
+    {
+     "h": "Analytical framework: Three tests of margin quality",
+     "t": [
+      "Source test: Calculate the DOL and the contribution of the volume effect and margin effect. Expansion that comes primarily from revenue growth accompanied by revenue surprise has, according to drift evidence, a firmer foundation than expansion that comes only from cost cutting.",
+      "Cash test: Compare operating profit with free cash flow. A large and growing gap means a significant portion of the price trend is built on a figure that the market may reprice later.",
+      "Future depreciation test: Divide the increase in capital expenditure by the useful life and assess its impact on the margin of future quarters.",
+      "Reversion test: Adjust the distance of the current margin from the firm's long-term mean using the research-based reversion rate to obtain the expected margin for the following year.",
+      "“Every big win carries a hidden question: can I build it again? If the answer is no, that win is not yet skill, only an event.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Example using today's data: Dissecting Oracle's margin",
+     "t": [
+      "Step 1, growth: Revenue growth is 37.56%, operating expense growth is 29.42%, and operating profit growth is 57.05%.",
+      "Step 2, operating leverage: The DOL is 1.52; every 1% of revenue growth has generated about 1.52% of operating profit growth.",
+      "Step 3, margin: The operating margin reached 33.64% from 29.46%, meaning a 4.18 percentage point expansion.",
+      "Step 4, decomposition: The increase in operating profit is $2699 million. The volume effect (revenue increase of 6031 multiplied by the previous margin) is 1776.73 and the margin effect is 923.32 million dollars; meaning about 65.8% of profit growth came from volume.",
+      "Step 5, cash backing: Operating profit is 7430 and free cash flow is negative 24418 million dollars; the gap is 31848 million dollars and the quarter's capital expenditure has risen from 12033 to 30825 million dollars, meaning 18792 million dollars more.",
+      "Step 6, future depreciation: If this increase in capital expenditure is depreciated over a hypothetical useful life of 24 quarters (6 years), it adds 783 million dollars of depreciation each quarter; with constant revenue, this reduces the margin by 3.54 percentage points, meaning 84.7% of this quarter's 4.18 point expansion.",
+      "Step 7, mean reversion: With a hypothetical long-term mean of 30% and a reversion rate of 38% per year, the 3.64 point gap shrinks to 2.26 points after one year, and the expected margin is 32.26%."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "The 38% reversion rate is a large-sample mean and can be very different for a firm with a competitive advantage or a specific investment cycle.",
+      "Combining future depreciation with constant revenue is intentionally pessimistic; if remaining performance obligations convert to revenue, the volume effect can offset the depreciation.",
+      "Do not mix GAAP and non-GAAP margins in a single comparison; Oracle's non-GAAP operating profit growth was 39%, not 57%.",
+      "This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have calculated revenue, expense, and operating profit growth from the income statement.",
+    "I have separated the volume effect and the margin effect.",
+    "I have compared operating profit with free cash flow.",
+    "I have estimated the future depreciation of capital expenditures.",
+    "I have adjusted the distance of the margin from the long-term mean using the reversion rate."
+   ],
+   "mistakes": [
+    "Equating every margin expansion with sustainable profitability improvement.",
+    "Ignoring negative free cash flow alongside growing operating profit.",
+    "Mixing GAAP and non-GAAP figures in a time series.",
+    "Linear extrapolation of one quarter's margin for several years into the future."
+   ],
+   "terms": [
+    [
+     "Degree of Operating Leverage (DOL)",
+     "Percentage change in operating profit divided by percentage change in revenue."
+    ],
+    [
+     "Operating Margin",
+     "Operating margin; the ratio of operating profit to revenue."
+    ],
+    [
+     "Accruals",
+     "Accruals; the portion of earnings that has not yet converted to cash flow and has lower persistence."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمکردنەوەی کاریگەری گۆڕانکارییەکانی پەراوێزی کارکردن لەسەر بەردەوامیی ڕێڕەوی نرخ",
+   "dek": "فێربوونی کەمکردنەوەی «کوالێتی» فراوانبوونی پەراوێزی کارکردن بە سێ تاقیکردنەوەی هێزی کارکردن (Operating Leverage)، پشتگیریی نەختینەیی و دابەزینی بەهای داهاتووی وەبەرهێنان، و بەستنەوەی بە بەردەوامیی ڕێڕەوی نرخ؛ بە جیاکردنەوەی هەنگاو بە هەنگاوی ڕاپۆرتی وەرزی دووەمی دارایی 2027ی ئۆراکڵ.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: گەشەی 57 لەسەدیی قازانجی کارکردن و تەوژمی نەختینەی ئازادی نەرێنی",
+     "t": [
+      "پێوەرەی S&P 500 لە 21ی کانوونی یەکەم لەسەر 7349.16 داخرا و لە یەک هەفتەدا 5.22 لەسەد بەرزبووەوە؛ نەزداک 100 لە هەمان هەفتەدا 7.5 لەسەد گەشەی کرد. گەڕانەوەی پشکەکانی تەکنەلۆژیا جارێکی دیکە پرسیارە کۆنەکەی هێناوەتە پێشەوە: کام فراوانبوونی پەراوێز، ڕێڕەوی نرخ بەردەوام دەکات و کامەیان تەنها بازدانێکی وەرزییە؟",
+      "ئۆراکڵ لە 14ی کانوونی یەکەم ڕایگەیاند داهاتی وەرزی 38 لەسەد بۆ 22.1 ملیار دۆلار و قازانجی کارکردنی GAAP 57 لەسەد بۆ 7.4 ملیار دۆلار بەرزبووەتەوە؛ لە هەمان وەرزدا تەوژمی نەختینەی ئازادی نەرێنی 24.4 ملیار دۆلار بوو. پشک لە مامەڵەکانی دوای بازاڕ 3.2 لەسەد بەرزبووەوە و پابەندییە جێبەجێنەکراوەکان گەیشتە 638 ملیار دۆلار.",
+      "ئەم ڕاپۆرتە نموونەیەکی تەواوە بۆ ئەم وتارە، چونکە پەراوێزی کارکردن بەرزبووەتەوە بەڵام سەرچاوەکەی، پشتگیریی نەختینەییەکەی و تێچووی داهاتووی کە وەبەرهێنانی قورسی ئەمڕۆ دروستی دەکات، سێ پرسیاری جیاوازن."
+     ]
+    },
+    {
+     "h": "چەمک: پەراوێزی کارکردن، هێزی کارکردن و کوالێتیی فراوانبوونی پەراوێز",
+     "t": [
+      "پەراوێزی کارکردن بریتییە لە قازانجی کارکردن دابەش بە داهات. پلەی هێزی کارکردن (DOL) بریتییە لە ڕێژەی گۆڕانی قازانجی کارکردن دابەش بە ڕێژەی گۆڕانی داهات؛ ژمارەی گەورەتر لە 1 واتە تێچووەکان هێواشتر لە داهات گەشەیان کردووە و بەشێک لە تێچووەکان جێگیرن.",
+      "گۆڕانی قازانجی کارکردن دەکرێت بۆ دوو بەش دابەش بکرێت: «کاریگەری قەبارە» واتە گەشەی داهات لێکدانی پەراوێزی پێشوو، و «کاریگەری پەراوێز» واتە داهاتی نوێ لێکدانی گۆڕانی پەراوێز. کاریگەری قەبارە بەستراوەتەوە بە خواست و کاریگەری پەراوێز بەستراوەتەوە بە پێکهاتەی تێچوو؛ بەردەوامیی ئەم دووانە یەکسان نییە.",
+      "کوالێتیی فراوانبوونی پەراوێز بە دوو پرسیاری دیکەش دەپێورێت: ئایا قازانجی کارکردن بە تەوژمی نەختینە پشتگیری دەکرێت، و ئایا تێچووە سەرمایەییەکانی ئەمڕۆ، سبەی بە شێوەی دابەزینی بەها (استهلاک) دەگەڕێنەوە بۆ ناو قازانج و زیان؟"
+     ]
+    },
+    {
+     "h": "توێژینەوە ئەزموونییەکان: گەڕانەوە بۆ ناوەند، جیاکردنەوەی دوپۆنت و جێگیربوون لەسەر قازانج",
+     "t": [
+      "فاما و فرنچ (2000) نیشانیاندا قازانجکردن لە ژینگەی کێبڕکێدا دەگەڕێتەوە بۆ ناوەند و ڕێژەی خەمڵێنراوی گەڕانەوە نزیکەی 38 لەسەد لە ساڵێکدایە؛ ئەم گەڕانەوەیە کاتێک قازانجکردن لە ناوەند دوورترە، خێراتر دەبێت. فایرفێڵد و یان (2001) بۆیان دەرکەوت گۆڕانی پەراوێز و گۆڕانی سووڕی سەرمایە، بە جیا، بۆ پێشبینیکردنی گۆڕانی گەڕانەوەی سەرمایەی ساڵی داهاتوو بەسوودن.",
+      "سولەیمان (2008) لە The Accounting Review نیشانیدا دوو بەشەکەی دوپۆنت، پەراوێز و سووڕی سەرمایە، تایبەتمەندی جیاوازیان هەیە و بە گەڕانەوە نائاساییەکانی داهاتوو بەستراونەتەوە. نۆڤی-مارکس (2011) بە پێوەرێکی نوێی هێزی کارکردن نیشانیدا ئەم هێزە گەڕانەوەکانی کاتی پێشبینی دەکات.",
+      "سلۆن (1996) نیشانیدا بەردەوامیی قازانج بە پشکی بڕگە قەرەبووییەکان (accruals) و نەختینەییەکەی بەستراوەتەوە، بەڵام نرخەکان بە جۆرێک ڕەفتار دەکەن وەک ئەوەی وەبەرهێنەران لەسەر خودی قازانجەکە «جێگیر» بووبێتن؛ سەبەتەی پۆشەری کەم-قەرەبوویی بەرامبەر بە زۆر-قەرەبوویی 10.4 لەسەد گەڕانەوەی لەگەڵ t یەکسان بە 4.71 هەبوو. جەگدیش و لیۆناتیش بۆیان دەرکەوت ڕەوتی دوای ڕاگەیاندنی قازانج کاتێک بەهێزترە کە سەرسوڕمانی داهات هاوتەریب بێت لەگەڵ سەرسوڕمانی قازانج.",
+      "تیتمان، وەی و شی (2004) نیشانیاندا ئەو کۆمپانیایانەی وەبەرهێنانی سەرمایەیی خۆیان بە توندی بەرز دەکەنەوە، دواتر گەڕانەوەی ڕێکخراو بە پێوەری نەرێنییان هەیە؛ بەستنەوەیەکی ڕاستەوخۆ لە نێوان بازدانی تێچووی سەرمایەیی و لاوازیی ڕێڕەوی داهاتوو."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ تاقیکردنەوەی کوالێتیی پەراوێز",
+     "t": [
+      "تاقیکردنەوەی سەرچاوە: DOL و پشکی کاریگەری قەبارە و کاریگەری پەراوێز حیساب بکەن. فراوانبوونێک کە بە پلەی یەکەم لە گەشەی داهات لەگەڵ سەرسوڕمانی داهات دێت، بەپێی بەڵگەکانی ڕەوت، بنەمایەکی پتەوتری هەیە لە فراوانبوونێک کە تەنها لە کەمکردنەوەی تێچوو دێت.",
+      "تاقیکردنەوەی نەختینە: قازانجی کارکردن لەگەڵ تەوژمی نەختینەی ئازاد بەراورد بکەن. کەلێنی گەورە و ڕوو لە گەشە واتە بەشێکی گەورەی ڕێڕەوی نرخ لەسەر ژمارەیەک بنیات نراوە کە بازاڕ ڕەنگە دواتر نرخەکەی دابنێتەوە.",
+      "تاقیکردنەوەی دابەزینی بەهای داهاتوو: بەرزبوونەوەی تێچووی سەرمایەیی دابەش بە تەمەنی سوودبەخش بکەن و کاریگەرییەکەی لەسەر پەراوێزی وەرزەکانی داهاتوو بپێون.",
+      "تاقیکردنەوەی گەڕانەوە: مەودای پەراوێزی ئێستا لە ناوەندی درێژخایەنی کۆمپانیا بە ڕێژەی گەڕانەوەی توێژینەوەیی ڕێکبخەن تا پەراوێزی چاوەڕوانکراوی ساڵی داهاتوو بەدەست بێت.",
+      "«هەر قازانجێکی گەورە پرسیارێکی شاراوەی لەگەڵە: دەتوانم دووبارە دروستی بکەمەوە؟ ئەگەر وەڵامەکە نەخێر بێت، ئەو قازانجە هێشتا لێهاتوویی نییە، تەنها ڕووداوێکە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لەتکردنی پەراوێزی ئۆراکڵ",
+     "t": [
+      "هەنگاوی 1، گەشەکان: گەشەی داهات 37.56 لەسەد، گەشەی تێچووەکانی کارکردن 29.42 لەسەد و گەشەی قازانجی کارکردن 57.05 لەسەدە.",
+      "هەنگاوی 2، هێزی کارکردن: DOL یەکسانە بە 1.52؛ هەر 1 لەسەد گەشەی داهات نزیکەی 1.52 لەسەد گەشەی قازانجی کارکردنی دروست کردووە.",
+      "هەنگاوی 3، پەراوێز: پەراوێزی کارکردن لە 29.46 بۆ 33.64 لەسەد بەرزبووەوە، واتە 4.18 یەکەی لەسەدی فراوانبوون.",
+      "هەنگاوی 4، شیکردنەوە: بەرزبوونەوەی قازانجی کارکردن 2699 ملیۆن دۆلارە. کاریگەری قەبارە (بەرزبوونەوەی داهات 6031 لێکدانی پەراوێزی پێشوو) 1776.73 و کاریگەری پەراوێز 923.32 ملیۆن دۆلارە؛ واتە نزیکەی 65.8 لەسەدی گەشەی قازانج لە قەبارەوە هاتووە.",
+      "هەنگاوی 5، پشتگیریی نەختینەیی: قازانجی کارکردن 7430 و تەوژمی نەختینەی ئازاد نەرێنی 24418 ملیۆن دۆلارە؛ کەلێنەکە 31848 ملیۆن دۆلارە و تێچووی سەرمایەیی وەرز لە 12033 بۆ 30825 ملیۆن دۆلار بەرزبووەتەوە، واتە 18792 ملیۆن دۆلار زیاتر.",
+      "هەنگاوی 6، دابەزینی بەهای داهاتوو: ئەگەر ئەم بەرزبوونەوەی تێچووی سەرمایەییە بە تەمەنی سوودبەخشی گریمانەیی 24 وەرز (6 ساڵ) دابەزێندرێت، هەر وەرزێک 783 ملیۆن دۆلار دابەزینی بەها زیاد دەکات؛ بە داهاتی جێگیر، ئەمە 3.54 یەکەی لەسەدی پەراوێزەکە کەم دەکاتەوە، واتە 84.7 لەسەدی فراوانبوونی 4.18 یەکەیی ئەم وەرزە.",
+      "هەنگاوی 7، گەڕانەوە بۆ ناوەند: بە ناوەندی درێژخایەنی گریمانەیی 30 لەسەد و ڕێژەی گەڕانەوەی 38 لەسەد لە ساڵێکدا، مەودای 3.64 یەکەیی دوای ساڵێک بۆ 2.26 یەکە بچووک دەبێتەوە و پەراوێزی چاوەڕوانکراو 32.26 لەسەدە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "ڕێژەی گەڕانەوەی 38 لەسەدی ناوەندی نموونەی گەورەیە و بۆ کۆمپانیایەک بە خاڵی بەهێزی کێبڕکێ یان سووڕی وەبەرهێنانی تایبەت دەکرێت زۆر جیاواز بێت.",
+      "تێکەڵکردنی دابەزینی بەهای داهاتوو لەگەڵ داهاتی جێگیر بە ئەنقەست ڕەشبینانەیە؛ ئەگەر پابەندییە جێبەجێنەکراوەکان ببن بە داهات، کاریگەری قەبارە دەتوانێت دابەزینی بەها قەرەبوو بکاتەوە.",
+      "پەراوێزی GAAP و نا-GAAP لە یەک بەراورددا تێکەڵ مەکە؛ گەشەی قازانجی کارکردنی نا-GAAPی ئۆراکڵ 39 لەسەد بوو، نەک 57 لەسەد.",
+      "ئەم بابەتە فێرکارییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "گەشەی داهات، تێچوو و قازانجی کارکردنم لە لیستی قازانج و زیان حیساب کردووە.",
+    "کاریگەری قەبارە و کاریگەری پەراوێزم جیا کردووەتەوە.",
+    "قازانجی کارکردنم لەگەڵ تەوژمی نەختینەی ئازاد بەراورد کردووە.",
+    "دابەزینی بەهای داهاتووی تێچووە سەرمایەییەکانم خەمڵاندووە.",
+    "مەودای پەراوێز لە ناوەندی درێژخایەنم بە ڕێژەی گەڕانەوە ڕێکخستووە."
+   ],
+   "mistakes": [
+    "یەکسان دانانی هەر فراوانبوونێکی پەراوێز بە باشتربوونی بەردەوامی قازانجکردن.",
+    "پشتگوێخستنی تەوژمی نەختینەی ئازادی نەرێنی لە تەنیشت قازانجی کارکردنی ڕوو لە گەشە.",
+    "تێکەڵکردنی ژمارەکانی GAAP و نا-GAAP لە زنجیرەیەکی کاتیدا.",
+    "خەمڵاندنی هێڵیی پەراوێزی وەرزێک بۆ چەند ساڵی داهاتوو."
+   ],
+   "terms": [
+    [
+     "Degree of Operating Leverage (DOL)",
+     "ڕێژەی گۆڕانی قازانجی کارکردن دابەش بە ڕێژەی گۆڕانی داهات."
+    ],
+    [
+     "Operating Margin",
+     "پەراوێزی کارکردن؛ ڕێژەی قازانجی کارکردن بۆ داهات."
+    ],
+    [
+     "Accruals",
+     "بڕگە قەرەبووییەکان (Accruals)؛ بەشێک لە قازانج کە هێشتا نەبووە بە تەوژمی نەختینە و بەردەوامییەکی کەمتری هەیە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1640,5 +1818,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:16:20+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:16:25+00:00"
+  }
  }
 }

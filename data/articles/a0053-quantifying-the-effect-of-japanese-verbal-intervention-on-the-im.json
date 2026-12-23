@@ -418,6 +418,176 @@
      "واریانس رویداد؛ واریانس اضافه‌ای که نوسان ضمنی سررسید کوتاه به روز یک خبر یا اقدام نسبت می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the Impact of Bank of Japan Verbal Interventions on the Implied Volatility Surface",
+   "dek": "A tutorial on quantifying how verbal warnings from Japanese officials regarding the yen are priced into the level, term structure, and skew of USD/JPY implied volatility; by extracting 'event variance' and comparing it with the actual displacement of the July intervention, step-by-step using today's data.",
+   "sections": [
+    {
+     "h": "Context: USD/JPY above the 160 red line and calm implied volatility",
+     "t": [
+      "The USD/JPY rate closed at 161.684 yen on December 22; 1.64% higher than a month ago and 3.41% higher than a year ago. The pair rose to 161.48 in the first week of December, crossing the 160 level for the third time this year; a level that reports suggest Tokyo has considered a red line all year. The dollar index has also grown by 7.85% over the same year.",
+      "The language of officials has become progressively tougher: Satsuki Katayama, the Minister of Finance, has warned that Japan may re-enter the market, and Washington has stated it supports Tokyo's efforts. In April, after the rate reached 160.73, Japan's top currency official also called a warning 'final'.",
+      "However, the MUFG Bank intervention vulnerability index, which is constructed based on one-month implied volatility and downside option skew, is near 70 out of 100, whereas it was approximately 75 and 97 before the April and July interventions, respectively; one-month implied volatility is also reported near the bottom of its historical range. The Bank of Japan raised the rate by 25 basis points to 1.5% on December 18, but USD/JPY returned to around 161.30 after the decision."
+     ]
+    },
+    {
+     "h": "Concept: The three dimensions of the implied volatility surface and the position of verbal warnings",
+     "t": [
+      "The Implied Volatility Surface of a currency pair can be read in three dimensions: the level of at-the-money (ATM) option volatility; the term structure, i.e., the difference in volatility between one-week, one-month, and three-month maturities; and the skew, which in the FX market is usually measured by risk reversal with equal delta, showing the price difference between yen calls and yen puts.",
+      "Ederington and Lee showed that implied volatility incorporates the expected effect of important news before its release, and usually decreases after the release as uncertainty is resolved. A verbal warning is like unscheduled news: it increases the probability of a sudden downward jump in USD/JPY, but does not specify the time of 'uncertainty resolution'; therefore, the theoretical expectation is that its effect is seen more in the skew and short-term maturities than in the level of long-term maturity volatility.",
+      "For more precise measurement, Jiang and Tian showed that model-free implied volatility contains all the information of Black-Scholes implied volatility and is a more efficient predictor of future realized volatility; hence, in an event study, it is better to track the change in model-free variance for each maturity, rather than just the volatility of a single strike price."
+     ]
+    },
+    {
+     "h": "Research Evidence: Publicity, coordination, and the effect on variance",
+     "t": [
+      "Dominguez and Frankel, using daily data on Bundesbank interventions and newspaper reports, separated the portfolio and expectations channels and estimated that a $100 million 'secret' intervention has an effect of less than 0.1% on the exchange rate, but the effect of a news report on the intervention can be up to 4% additional. This finding is the core logic of verbal intervention: public information can be stronger than money itself.",
+      "Dominguez, in daily and weekly GARCH models for the dollar-mark and dollar-yen in the 1985-1991 period, showed that public Federal Reserve intervention reduced volatility over the entire period, while secret operations by the Federal Reserve and the Bundesbank usually increased volatility. Sarno and Taylor also concluded that intervention is effective especially when it is public, coordinated, and signals policy intent, and can resolve a coordination failure in the FX market.",
+      "Fatoum and Hutchison, using sign tests and matched samples on Japanese daily data, showed that sterilized intervention has a systematic effect on the rate in the short term (less than one month), and large interventions, over $1 billion and coordinated with the Federal Reserve, have the highest success rate. Fratzscher et al., using data from 33 countries from 1995 to 2011, found the success rate in some criteria to be over 80% and identified large volume, publicity, and support with communication as the conditions for shifting the rate level in a floating regime. Fratzscher (2008) also directly measured, using an event study method, to what extent currency communication or 'verbal intervention' has been an effective policy tool."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Event study on level, slope, and skew",
+     "t": [
+      "Event list: Record each statement with the exact time and grade it based on the intensity of the vocabulary; for example, from 'we may enter the market again' to 'final warning'. Separate the days when actual intervention occurred using official Ministry of Finance statistics, as Tokyo often does not confirm intervention immediately.",
+      "Dependent variables: Measure the change in one-week, one-month, and three-month ATM volatility, the change in the slope of the term structure (one-week minus one-month), and the change in risk reversal in the window of one day before to one day after the statement, and preferably use model-free variance.",
+      "Extracting event variance: Decompose the total variance of the short maturity into the variance of normal days and the 'event day' excess variance; this is the same logic as Ederington and Lee, where volatility before news contains the expected effect of that news.",
+      "Regression: Estimate the above changes against the degree of statement intensity, controlling for the simultaneous return of the spot rate, US data release days, and Bank of Japan decisions, and compare the result with the positioning of leveraged funds.",
+      "“Social media tells you what people say; wallets tell you what people do. When the two drift apart, the truth is in the wallet.” — Omid Dabbaghchi Mokri; in the FX market, the gap between officials' words and option prices is exactly this distance."
+     ]
+    },
+    {
+     "h": "Example using today's data: How much jump probability does a verbal warning price in?",
+     "t": [
+      "Step 1, distance to the previous intervention zone: In July, the rate came from above 163 towards 155. The distance of today's rate to 163 is 0.81%, and the displacement of that intervention was 4.91%.",
+      "Step 2, size of operations: Out of a total of 15,399.3 billion yen of third-quarter intervention, 7,975.6 billion yen was carried out on the first day, i.e., July 30; a share equal to 51.8%. The MUFG index is also 93.3% of the pre-April intervention level and 72.2% of the pre-July intervention level today.",
+      "Step 3, normal daily movement: Assume one-month implied volatility is 9% per annum (hypothetical number, consistent with 'near the bottom of the range'). With the square root of 252 trading days, the one-standard-deviation daily movement is 0.567%, and the July intervention displacement was equivalent to 8.66 daily standard deviations.",
+      "Step 4, event day variance: Assume that after a sharp warning, one-week volatility reaches 12% (hypothetical) and the week has 5 trading days, only one of which is an 'event day'. The total weekly variance is 720 units, the share of four normal days is 324, and the event day variance is 396; meaning 4.89 times a normal day.",
+      "Step 5, implied jump probability: The normal daily variance is 0.3215 and the event day excess variance is 1.2506. If we attribute this excess to a jump of the same size as the July intervention, with a jump square of 24.108, the market prices a probability of about 5.19% for such a move on that day. This number is educational and only shows how a spike in the short-term slope is translated into implied probability."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Event overlap: December warnings coincided with the Federal Reserve meeting and the December 18 Bank of Japan decision; without controlling for these days, the effect of the rate decision is attributed to verbal intervention.",
+      "Secret intervention: Dominguez's finding shows that secret operations can increase volatility; because Tokyo often does not confirm intervention immediately, labeling the event based only on daily news may be erroneous.",
+      "Positioning: The yen short position of leveraged funds is now in the 38th percentile, against the 87th and 99th percentiles before the two previous interventions; part of the skew and term structure may reflect positions, not just the language of officials. Volatility numbers in the example are hypothetical and do not replace actual option market data. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "You have recorded the exact time and text of each statement and graded the intensity of the vocabulary.",
+    "You have separated the actual intervention days using official Japanese Ministry of Finance statistics.",
+    "You have measured the change in level, term structure slope, and risk reversal separately.",
+    "You have used model-free variance instead of the volatility of a single strike price.",
+    "You have controlled for Bank of Japan decision days and US data."
+   ],
+   "mistakes": [
+    "Equating verbal warning with actual intervention; these two are not the same, and Tokyo often confirms late.",
+    "Looking only at the ATM volatility level and ignoring skew and short-term maturities.",
+    "Generalizing the success rate of large and coordinated interventions to every verbal warning.",
+    "Ignoring fund positioning in interpreting skew."
+   ],
+   "terms": [
+    [
+     "Verbal Intervention",
+     "Verbal intervention; official statements regarding the exchange rate to influence expectations, without buying or selling currency."
+    ],
+    [
+     "Risk Reversal",
+     "Risk reversal; the difference in implied volatility of calls and puts with equal delta, which measures skew."
+    ],
+    [
+     "Event Variance",
+     "Event variance; the excess variance that the implied volatility of a short maturity attributes to the day of news or action."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمکردنەوەی کاریگەریی دەستێوەردانە زارەکییەکانی بانکی ناوەندیی ژاپۆن لەسەر پێکهاتەی لەرەلەری ناڕاستەوخۆ",
+   "dek": "فێربوونی کەمکردنەوەی ئەوەی کە چۆن هۆشدارییە زارەکییەکانی بەرپرسانی ژاپۆنی سەبارەت بە یەن، لەسەر ئاست، پێکهاتەی کاتی و چەماوەیی لەرەلەری ناڕاستەوخۆی USD/JPY نرخ دادەنێت؛ بە دەرهێنانی «لێدانی گۆڕانکاری» (Variance) و بەراوردکردنی لەگەڵ جووڵەی ڕاستەقینەی دەستێوەردانی مانگی تەممووز، بە شێوەی هەنگاو بە هەنگاو لەسەر داتای ئەمڕۆ.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: USD/JPY لە سەرووی هێڵی سووری 160 و لەرەلەری ناڕاستەوخۆی هێمن",
+     "t": [
+      "نرخی USD/JPY لە 22ی کانوونی یەکەم لەسەر 161.684 یەن داخرا؛ 1.64٪ بەرزتر لە مانگێک لەمەوبەر و 3.41٪ بەرزتر لە ساڵێک لەمەوبەر. ئەم جووتە دراوە لە هەفتەی یەکەمی کانوونی یەکەمدا تا 161.48 بەرز بووەوە و بۆ سێیەم جار لەم ساڵدا ئاستی 160ی تێپەڕاند؛ ئاستێک کە بەپێی ڕاپۆرتەکان، تۆکیۆ بە درێژایی ساڵ بە هێڵی سووری داناوە. شاخصی دۆلاریش لە هەمان ساڵدا 7.85٪ گەشەی کردووە.",
+      "زمانی بەرپرسان هەنگاو بە هەنگاو توندتر بووە: ساتسوکی کاتایاما، وەزیری دارایی، هۆشداری داوە کە ژاپۆن ڕەنگە دیسان بچێتەوە بازاڕەکەوە و واشنتۆنیش ڕایگەیاندووە کە پشتیوانی لە هەوڵەکانی تۆکیۆ دەکات. لە نیسانیشدا دوای گەیشتنی نرخ بۆ 160.73، باڵاترین بەرپرسی دراوی ژاپۆن هۆشدارییەکی بە «کۆتایی» ناو برد.",
+      "لەگەڵ ئەوەشدا، شاخصی لاوازیی دەستێوەردانی بانکی MUFG کە لەوانە لەسەر لەرەلەری ناڕاستەوخۆی یەک مانگە و چەماوەیی دابەزینی بژاردەکان (Options) دروست کراوە، نزیکەی 70 لە 100ە، لە کاتێکدا پێش دەستێوەردانەکانی نیسان و تەممووز بە ڕیز نزیکەی 75 و 97 بوو؛ لەرەلەری ناڕاستەوخۆی یەک مانگەش نزیکەی بنمیچی مێژوویی خۆی ڕاگەیەندراوە. بانکی ژاپۆن نرخەکەی لە 18ی کانوونی یەکەمدا 25 خاڵی بنەڕەتی تا 1.5٪ بەرز کردەوە، بەڵام USD/JPY دوای بڕیارەکە دیسان گەڕایەوە بۆ نزیکەی 161.30."
+     ]
+    },
+    {
+     "h": "چەمک: سێ ڕەهەندی پێکهاتەی لەرەلەری ناڕاستەوخۆ و پێگەی هۆشداری زارەکی",
+     "t": [
+      "پێکهاتەی لەرەلەری ناڕاستەوخۆ (Implied Volatility Surface)ی جووتە دراوێک دەکرێت بە سێ ڕەهەند بخوێنرێتەوە: ئاستی لەرەلەری بژاردەکانی لە پارە (ATM)؛ پێکهاتەی کاتی، واتە جیاوازی لەرەلەری ماوەکانی یەک هەفتە، یەک مانگ و سێ مانگ؛ و چەماوەیی (Skew) کە لە بازاڕی دراودا بەزۆری بە مەترسی ڕیڤێرسال (Risk Reversal) بە دێلتای یەکسان دەپێورێت و جیاوازی نرخی بژاردەکانی کڕینی یەن و فرۆشتنی یەن نیشان دەدات.",
+      "ئێدرینگتۆن و لی نیشانیان دا لەرەلەری ناڕاستەوخۆ پێش بڵاوبوونەوەی هەواڵێکی گرنگ، کاریگەریی چاوەڕوانکراوی ئەو هەواڵە لە خۆیدا جێگیر دەکات و دوای بڵاوبوونەوە، بە نەهێشتنی نادیاری، بەزۆری کەمدەبێتەوە. هۆشداری زارەکی وەک هەواڵێکی کات دیارینەکراوە: ئەگەری بازدانێکی لەناکاوی دابەزین لە USD/JPY بەرز دەکاتەوە، بەڵام کاتی «نەهێشتنی نادیاری» دیاری ناکات؛ بۆیە چاوەڕوانی تیۆری ئەوەیە کە کاریگەرییەکەی زیاتر لە چەماوەیی و ماوە کورتەکاندا ببینرێت نەک لە ئاستی لەرەلەری ماوە درێژەکان.",
+      "بۆ پێوانەی وردتر، جیانگ و تیان نیشانیان دا لەرەلەری ناڕاستەوخۆی بێ مۆدێل (Model-Free) هەموو زانیارییەکانی لەرەلەری ناڕاستەوخۆی بلاک-شۆڵز لە خۆ دەگرێت و پێشبینییەکی کاراترە بۆ لەرەلەری بەدیهاتووی داهاتوو؛ بۆیە لە لێکۆڵینەوەی ڕووداویدا باشترە گۆڕانکاریی لێدانی بێ مۆدێلی هەر ماوەیەک، نەک تەنها لەرەلەری نرخێکی جێبەجێکردن، بەدواداچوونی بۆ بکرێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: ئاشکرابوون، هاوئاهەنگی و کاریگەری لەسەر لێدانی گۆڕانکاری",
+     "t": [
+      "دۆمینگز و فرانکل بە داتای ڕۆژانەی دەستێوەردانی بۆندسبانک و هەواڵی ڕۆژنامەکان، دوو کەناڵی سەبەتەی دارایی و چاوەڕوانییەکانیان جیا کردەوە و مەزەندەیان کرد کە 100 ملیۆن دۆلار دەستێوەردانی «شاراوە» کاریگەرییەکی کەمتر لە 0.1٪ لەسەر نرخی دراو هەیە، بەڵام کاریگەریی ڕاپۆرتی هەواڵی دەستێوەردانەکە دەکرێت تا 4٪ زیادە بێت. ئەم دۆزینەوەیە ناوەکی لۆژیکی دەستێوەردانی زارەکییە: زانیاریی ئاشکرا دەکرێت لە خودی پارە بەهێزتر بێت.",
+      "دۆمینگز لە مۆدێلەکانی GARCHی ڕۆژانە و هەفتانە بۆ دۆلار-مارک و دۆلار-یەن لە ماوەی 1985 تا 1991 نیشانی دا دەستێوەردانی ئاشکرای فیدراڵ ڕیزێڤ لە کۆی ماوەکەدا لەرەلەری کەم کردووەتەوە، لە کاتێکدا ئۆپەراسیۆنە شاراوەکانی فیدراڵ ڕیزێڤ و بۆندسبانک بەزۆری لەرەلەرییان زیاد کردووە. سارنۆ و تایلۆر-یش کۆتاییان بەوە هێنا کە دەستێوەردان بەتایبەت کاتێک ئاشکرا، هاوئاهەنگ و نیشانەی نیەتی سیاسەتی بێت، کاریگەرە و دەکرێت شکستێکی هاوئاهەنگی (Coordination Failure) لە بازاڕی دراودا چارەسەر بکات.",
+      "فاتۆم و هاچیسۆن بە تاقیکردنەوەی نیشانە و نموونەی جووتکراو لەسەر داتای ڕۆژانەی ژاپۆن نیشانیان دا دەستێوەردانی عەقیمکراو لە کورتخایەندا (کەمتر لە مانگێک) لەسەر نرخ کاریگەریی سیستەماتیکی هەیە و دەستێوەردانە گەورەکان، سەرووی 1 ملیار دۆلار و هاوئاهەنگ لەگەڵ فیدراڵ ڕیزێڤ، زۆرترین ڕێژەی سەرکەوتنیان هەیە. فراتزشر و هاوکارانی بە داتای 33 وڵات لە 1995 تا 2011 ڕێژەی سەرکەوتنیان لە هەندێک پێوەردا زیاتر لە 80٪ دۆزییەوە و مەرجی جووڵەی ئاستی نرخ لە ڕژێمی مەلەواندا (Floating) بە قەبارەی گەورە، ئاشکرابوون و پشتیوانی بە پەیوەندییەکان دانا. فراتزشر (2008)یش بە شێوەی ڕاستەوخۆ بە ڕێگەی لێکۆڵینەوەی ڕووداوی پێوانی کرد کە پەیوەندییە دراوییەکان یان «دەستێوەردانی زارەکی» تا چەند ئامرازێکی سیاسیی کاریگەر بووە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: لێکۆڵینەوەی ڕووداوی لەسەر ئاست، لێژی و چەماوەیی",
+     "t": [
+      "لیستی ڕووداوەکان: هەر بەیاننامەیەک بە کاتی ورد تۆمار بکە و بەپێی توندی وشەکان پلەبەندی بکە؛ بۆ نموونە لە «ڕەنگە دیسان بچینەوە بازاڕەکەوە» تا «هۆشداری کۆتایی». ئەو ڕۆژانەی کە دەستێوەردانی ڕاستەقینە ڕوویداوە بە ئاماری فەرمیی وەزارەتی دارایی جیا بکەرەوە، چونکە تۆکیۆ زۆرجار دەستێوەردانەکە دەستبەجێ پشتڕاست ناکاتەوە.",
+      "گۆڕاوە وابەستەکان: گۆڕانکاری لەرەلەری ATMی یەک هەفتە، یەک مانگ و سێ مانگ، گۆڕانکاری لێژیی پێکهاتەی کاتی (یەک هەفتە کەمکردنەوەی یەک مانگ) و گۆڕانکاری مەترسی ڕیڤێرسال لە پەنجەرەی یەک ڕۆژ پێش تا یەک ڕۆژ دوای بەیاننامەکە بپێوە و بە باشترە لە لێدانی گۆڕانکاری بێ مۆدێل کەڵک وەربگرە.",
+      "دەرهێنانی لێدانی گۆڕانکاری ڕووداو: لێدانی گۆڕانکاری کۆی ماوە کورتەکە بۆ لێدانی گۆڕانکاری ڕۆژە ئاساییەکان و لێدانی گۆڕانکاری زیادەی «ڕۆژی ڕووداو» شیک بکەرەوە؛ ئەمە هەمان لۆژیکی ئێدرینگتۆن و لییە کە لەرەلەری پێش هەواڵ، کاریگەریی چاوەڕوانکراوی لە خۆیدا هەیە.",
+      "رێگرێسیۆن: گۆڕانکارییە سەرەوەکان لەسەر پلەی توندی بەیاننامەکە، بە کۆنترۆڵکردنی بەرهەمی هاوکاتی نرخی نەختینە، ڕۆژانی بڵاوبوونەوەی داتای ئەمریکا و بڕیارەکانی بانکی ژاپۆن مەزەندە بکە و ئەنجامەکە بە پێگەیاندنی سندوقە هەوڵدەرەکان (Leveraged Funds) بەراورد بکە.",
+      "«تۆڕە کۆمەڵایەتییەکان دەڵێن خەڵک چی دەڵێن و جزدانەکان دەڵێن خەڵک چی دەکەن؛ کاتێک ئەم دووانە لە یەک دوور دەکەونەوە، ڕاستی لە جزدانەکەدایە.» — ئومێد دەباغچی مکری؛ لە بازاڕی دراودا مەودای نێوان قسەی بەرپرسان و نرخی بژاردەکان هەمان مەودایە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: هۆشداری زارەکی چەند ئەگەری بازدان نرخ دادەنێت؟",
+     "t": [
+      "هەنگاوی 1، مەودا تا ناوچەی دەستێوەردانی پێشوو: لە تەممووزدا نرخ لە سەرووی 163 بەرەو 155 هات. مەودای نرخی ئەمڕۆ تا 163 یەکسانە بە 0.81٪ و جووڵەی ئەو دەستێوەردانە 4.91٪ بووە.",
+      "هەنگاوی 2، قەبارەی ئۆپەراسیۆن: لە کۆی 15399.3 ملیار یەن دەستێوەردانی وەرزی سێیەم، 7975.6 ملیار یەن لە ڕۆژی یەکەم واتە 30ی تەممووز ئەنجامدرا؛ پشکێک یەکسان بە 51.8٪. شاخصی MUFGیش ئەمڕۆ 93.3٪ی ئاستی پێش دەستێوەردانی نیسان و 72.2٪ی ئاستی پێش دەستێوەردانی تەممووزە.",
+      "هەنگاوی 3، جووڵەی ئاسایی ڕۆژانە: گریمان لەرەلەری ناڕاستەوخۆی یەک مانگە 9٪ی ساڵانە بێت (ژمارەی گریمانەیی، هاوتەریب لەگەڵ «نزیک بنمیچی دامێنە»). بە ڕەگی دووجای 252 ڕۆژی مامەڵە، جووڵەی یەک لادانی پێوانەیی ڕۆژانە 0.567٪ە و جووڵەی دەستێوەردانی تەممووز بەرامبەر 8.66 لادانی پێوانەیی ڕۆژانە بووە.",
+      "هەنگاوی 4، لێدانی گۆڕانکاری ڕۆژی ڕووداو: گریمان دوای هۆشدارییەکی توند، لەرەلەری یەک هەفتە بگاتە 12٪ (گریمانەیی) و هەفتە 5 ڕۆژی مامەڵەی هەبێت کە تەنها یەکێکیان «ڕۆژی ڕووداو»ە. لێدانی گۆڕانکاری کۆی هەفتە 720 یەکە، پشکی چوار ڕۆژی ئاسایی 324 و لێدانی گۆڕانکاری ڕۆژی ڕووداو 396ە؛ واتە 4.89 هێندەی ڕۆژێکی ئاسایی.",
+      "هەنگاوی 5، ئەگەری ناڕاستەوخۆی بازدان: لێدانی گۆڕانکاری ڕۆژانەی ئاسایی 0.3215ە و لێدانی گۆڕانکاری زیادەی ڕۆژی ڕووداو 1.2506ە. ئەگەر ئەم زیادەیە بۆ بازدانێکی هاوتەریب لەگەڵ دەستێوەردانی تەممووز دابنێین، بە دووجای بازدانەکە 24.108، بازاڕ ئەگەرێکی نزیکەی 5.19٪ بۆ وەها جووڵەیەک لەو ڕۆژەدا نرخ دادەنێت. ئەم ژمارەیە فێرکارییە و تەنها نیشان دەدات چۆن بازدانێک لە لێژیی کورتخایەندا بۆ ئەگەری ناڕاستەوخۆ وەردەگێڕدرێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "یەکتربڕینی ڕووداوەکان: هۆشدارییەکانی کانوونی یەکەم لەگەڵ دانیشتنی فیدراڵ ڕیزێڤ و بڕیاری 18ی کانوونی یەکەمی بانکی ژاپۆن هاوکات بوو؛ بەبێ کۆنترۆڵکردنی ئەم ڕۆژانە، کاریگەریی بڕیاری نرخ بە ناوی دەستێوەردانی زارەکییەوە دەنووسرێت.",
+      "دەستێوەردانی شاراوە: دۆزینەوەی دۆمینگز نیشان دەدات ئۆپەراسیۆنی شاراوە دەکرێت لەرەلەری بەرز بکاتەوە؛ چونکە تۆکیۆ زۆرجار دەستێوەردانەکە دەستبەجێ پشتڕاست ناکاتەوە، نیشانەکردنی ڕووداو تەنها بەپێی هەواڵی ڕۆژ ڕەنگە هەڵەی تێدا بێت.",
+      "پێگەیاندن: پێگەی فرۆشتنی یەنی سندوقە هەوڵدەرەکان ئێستا لە سەدەی 38ە، بەرامبەر سەدەکانی 87 و 99 پێش دوو دەستێوەردانەکەی پێشوو؛ بەشێک لە چەماوەیی و پێکهاتەی کاتی ڕەنگە ڕەنگدانەوەی پێگەیاندنەکان بێت نەک تەنها زمانی بەرپرسان. ژمارەکانی لەرەلەری لە نموونەدا گریمانەیین و جێگەی داتای ڕاستەقینەی بازاڕی بژاردە ناگرنەوە. ئەم بابەتە فێرکارییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "کاتی ورد و دەقی هەر بەیاننامەیەک تۆمار بکە و توندی وشەکان پلەبەندی بکە.",
+    "ڕۆژانی دەستێوەردانی ڕاستەقینە بە ئاماری فەرمیی وەزارەتی دارایی ژاپۆن جیا بکەرەوە.",
+    "گۆڕانکاری ئاست، لێژیی پێکهاتەی کاتی و مەترسی ڕیڤێرسال بە جیا بپێوە.",
+    "لێدانی گۆڕانکاری بێ مۆدێل لە جیاتی لەرەلەری نرخێکی جێبەجێکردن بەکار بهێنە.",
+    "ڕۆژانی بڕیاری بانکی ژاپۆن و داتای ئەمریکا کۆنترۆڵ بکە."
+   ],
+   "mistakes": [
+    "بە یەکسان دانانی هۆشداری زارەکی لەگەڵ دەستێوەردانی ڕاستەقینە؛ ئەم دووانە یەک نین و تۆکیۆ زۆرجار درەنگ پشتڕاست دەکاتەوە.",
+    "تەنها سەیرکردنی ئاستی لەرەلەری ATM و پشتگوێخستنی چەماوەیی و ماوە کورتەکان.",
+    "گشتاندنی ڕێژەی سەرکەوتنی دەستێوەردانە گەورە و هاوئاهەنگەکان بۆ هەر هۆشدارییەکی زارەکی.",
+    "پشتگوێخستنی پێگەیاندنی سندوقەکان لە شیکردنەوەی چەماوەییدا."
+   ],
+   "terms": [
+    [
+     "Verbal Intervention",
+     "دەستێوەردانی زارەکی؛ لێدوانە فەرمییەکان سەبارەت بە نرخی دراو بۆ کاریگەری لەسەر چاوەڕوانییەکان، بەبێ کڕین یان فرۆشتنی دراو."
+    ],
+    [
+     "Risk Reversal",
+     "مەترسی ڕیڤێرسال؛ جیاوازی لەرەلەری ناڕاستەوخۆی بژاردەی کڕین و فرۆشتن بە دێلتای یەکسان کە چەماوەیی دەپێوێت."
+    ],
+    [
+     "Event Variance",
+     "لێدانی گۆڕانکاری ڕووداو؛ لێدانی گۆڕانکاری زیادەیەک کە لەرەلەری ناڕاستەوخۆی ماوە کورت بۆ ڕۆژی هەواڵێک یان کردارێک دایدەنێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1700,5 +1870,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:08:13+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:08:20+00:00"
+  }
  }
 }

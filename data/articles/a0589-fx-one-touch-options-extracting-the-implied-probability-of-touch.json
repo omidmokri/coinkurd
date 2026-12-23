@@ -444,6 +444,178 @@
      "تفاوت نوسان ضمنی اختیار خرید و فروش 25 دلتا؛ نشانگر چولگی مورد انتظار بازار."
     ]
    ]
+  },
+  "en": {
+   "title": "FX One-Touch Options: Extracting the Implied Probability of Touching a Price Level",
+   "dek": "Learn how the price of an FX One-Touch option converts into a risk-neutral probability of touching a price level, why this probability is approximately double the 'finish above level' probability, and how today's EUR/USD implied volatility and skew shift this figure.",
+   "sections": [
+    {
+     "h": "Context: The Euro in its ninth week of decline and calm implied volatility",
+     "t": [
+      "EUR/USD closed at 1.069 on December 22; the one-month change was -2.28% and the one-year change was -9.14%. According to FXStreet, the Euro held its gains for only one day after the European Central Bank rate hike, traded near 1.0650, and has declined for nine consecutive weeks.",
+      "The European Central Bank raised the deposit rate from 2.50% to 2.75% on December 17. Despite this event, the options market is calm: according to the Saxo table on December 22, the one-month at-the-money (ATM) implied volatility for EUR/USD was 6.05 and the one-week was 5.25, and the 25-delta one-month risk reversal was recorded at -0.87.",
+      "In such a market, the common question for a spot trader is: 'What is the probability that the price will reach a certain level within the next few weeks?' A One-Touch option prices exactly this question, and its price can be converted into an implied probability."
+     ]
+    },
+    {
+     "h": "Concept: One-Touch price as a discounted probability",
+     "t": [
+      "A One-Touch is a type of barrier option with a fixed payout: if the exchange rate touches the barrier level even once during the life of the contract, a fixed amount is paid; otherwise, nothing. The binary options family in the Black-Scholes model has a price equal to the 'risk-neutral probability of payout multiplied by the amount, discounted to present value.'",
+      "The difference between a One-Touch and a European binary is the path: a European binary only measures the maturity price, while a One-Touch measures the path maximum or minimum. The Reflection Principle for the Wiener process states that the probability of 'finishing above the level' is half the probability of 'reaching the level'; therefore, in a driftless model, the probability of touching is twice the probability of finishing beyond the barrier.",
+      "In the FX market, the risk-neutral drift comes from the difference between domestic and foreign interest rates; the same spread that Garman and Kohlhagen added to Black-Scholes in 1983. When the drift is not zero, the simple symmetry of reflection is slightly skewed in favor of the drift direction."
+     ]
+    },
+    {
+     "h": "Research evidence: Discrete monitoring, smile, and static hedging",
+     "t": [
+      "Broadie, Glasserman, and Kou (1997) showed that contracts monitoring the barrier at discrete moments match the continuous price formula with remarkable accuracy by shifting the barrier by a factor of exp(β σ √Δt) with β approximately 0.5826; a One-Touch with daily monitoring has a lower probability of touching than the continuous version.",
+      "Bates (1996) showed in German Mark options that a stochastic volatility model without jumps cannot explain the volatility 'smile' and additional implied kurtosis. For a One-Touch, this means constant volatility underestimates the probability of touching distant levels.",
+      "Carr, Ellis, and Gupta (1998) constructed static hedges for several exotic options using vanilla options and considered their method valid for the smile and volatility 'term structure'; the link between the One-Touch price and the smile level comes from this hedging logic. Castagna and Mercurio (2007) provided the theoretical backing for the Vanna-Volga method, which the FX options desk uses to adjust the price of these instruments."
+     ]
+    },
+    {
+     "h": "Analytical framework: From price to probability in four steps",
+     "t": [
+      "Step one: Align the horizon and volatility; for a multi-week horizon, use the one-month ATM volatility and scale it to the horizon using the square root of time.",
+      "Step two: Express the barrier distance from the spot price in terms of σ√T; this is the 'z-score'.",
+      "Step three: Read the probability of finishing beyond the barrier from the normal distribution table and double it according to the reflection principle; at ±1σ and ±2σ, the table directly gives the share outside the range.",
+      "Step four: Divide the market One-Touch price (as a percentage of the payout amount) by the discount factor to obtain the market implied probability; its distance from the simple model estimate shows the effect of skew, drift, and discrete monitoring."
+     ]
+    },
+    {
+     "h": "Example on today's data: Probability of touching EUR/USD upside levels",
+     "t": [
+      "Step 1: We assume 256 trading days in a year and a 16-day horizon (hypothetical) so that the time ratio is 0.0625 and its square root is 0.25. With a one-month volatility of 6.05%, the horizon standard deviation is 1.5125%.",
+      "Step 2: One-sigma barrier: Using the logarithmic approximation for small moves, the upper barrier is 1.069 multiplied by 1.015125, which is about 1.08517; the distance is 0.01617 or approximately 161.7 pips.",
+      "Step 3: Probability of touching: The normal distribution share within ±1σ is 0.682689; the probability of finishing above the barrier is 0.158655, and according to the reflection principle, the probability of touching becomes 0.3173 or 31.73%; this is the same 'outside the range' share in the table.",
+      "Step 4: Two-sigma barrier: The distance is 3.025% and the barrier is about 1.10134; the probability of touching is 0.0455 or 4.55%. Doubling the distance has reduced the probability by about seven times.",
+      "Step 5: From price to probability: Assume a $100,000 payout and a 0.995 discount factor (hypothetical). The simple model value for a one-sigma barrier is $31,571. If a market maker quotes this same contract at 28% of the payout amount (hypothetical), the market implied probability is 0.2814; that is about 3.6 percentage points lower than the model without skew. The negative risk reversal of -0.87, which indicates that Euro puts are more expensive than calls, is consistent with the lower cost of touching upside levels."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The extracted probability is risk-neutral, not real-world; it contains the risk premium and hedging demand and should not be read as a market direction forecast.",
+      "The constant volatility assumption ignores fat tails; in a currency pair like USD/JPY with a one-month risk reversal of -1.59 and a history of intervention, the probability of touching downside levels can be significantly higher than the simple estimate.",
+      "“Low probability is not zero probability; in a market with millions of trades every day, rare events get their turn sooner or later.” — Omid Dabbaghchi Mokri",
+      "Retail binary options are banned in the European Union, and ESMA reported that 74-89% of retail accounts lose money in similar products; this article's example is only a probability analysis tool, not a product introduction.",
+      "Barrier levels, market maker, discount factor, and horizon are hypothetical in the example and only show the calculation mechanism. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Is the implied volatility aligned with the contract horizon and converted using the square root of time?",
+    "Is the barrier distance expressed in terms of σ√T, not just in pips?",
+    "Has the probability of finishing beyond the barrier been doubled according to the reflection principle?",
+    "Has the market price been divided by the discount factor?",
+    "Has the direction of the risk reversal been compared with the direction of the barrier?"
+   ],
+   "mistakes": [
+    "Confusing the probability of touching with the probability of finishing at a level; the former is approximately twice the latter.",
+    "Using ATM volatility for distant barriers without considering the smile.",
+    "Ignoring discrete monitoring in contracts that check the barrier only at specific moments.",
+    "Interpreting risk-neutral probability as a definitive market forecast."
+   ],
+   "terms": [
+    [
+     "One-Touch Option",
+     "An option with a fixed payout that is paid if the price touches the barrier level during the life of the contract."
+    ],
+    [
+     "Reflection Principle",
+     "A theorem regarding the path maximum of a Wiener process that considers the probability of touching to be twice the probability of finishing beyond the level."
+    ],
+    [
+     "Risk Reversal",
+     "The difference in implied volatility between a 25-delta call and put; an indicator of market-expected skew."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "بژاردەکانی One-Touchی دراو: دەرهێنانی ئەگەری شاراوەی بەرکەوتنی ئاستێکی نرخ",
+   "dek": "فێربە چۆن نرخی بژاردەیەکی One-Touchی دراو دەگۆڕێت بۆ ئەگەری بێلایەنی-مەترسیی بەرکەوتنی ئاستێک، بۆچی ئەم ئەگەرە نزیکەی دوو هێندەی ئەگەری «کۆتاییهاتن لە سەرووی ئاستەکەوە»یە و چۆن نوسانی شاراوە و چەماوەیی (skew) ئەمڕۆی EUR/USD ئەم ژمارەیە دەجوڵێنن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: یۆرۆ لە نۆیەمین هەفتەی دابەزین و نوسانی شاراوەی هێمن",
+     "t": [
+      "EUR/USD لە ٢٢ی کانوونی یەکەم لەسەر ١.٠٦٩ داخرا؛ گۆڕانکاریی یەک مانگە -٢.٢٨٪ و گۆڕانکاریی یەک ساڵە -٩.١٤٪ بوو. بەپێی FXStreet، یۆرۆ دوای بەرزکردنەوەی سووی بانکی ناوەندی ئەوروپا تەنیا بۆ یەک ڕۆژ قازانجەکانی پاراست، نزیکەی ١.٠٦٥٠ مامەڵەی پێوەکرا و نۆ هەفتەیە بەدوای یەکدا دابەزیوە.",
+      "بانکی ناوەندی ئەوروپا لە ١٧ی کانوونی یەکەم سووی سپاردنی لە ٢.٥٠ بۆ ٢.٧٥٪ بەرزکردەوە. سەرەڕای ئەم ڕووداوە، بازاڕی بژاردەکان هێمنە: بەپێی خشتەی Saxo لە ٢٢ی کانوونی یەکەم، نوسانی شاراوەی ATMی یەک مانگەی EUR/USD یەکسان بوو بە ٦.٠٥ و یەک هەفتەیی ٥.٢٥ بوو و مەترسیی ڕیڤێرسالی ٢٥ دێڵتای یەک مانگە -٠.٨٧ تۆمار کرا.",
+      "لە بازاڕێکی وادا پرسیاری باوی مامەڵەکاری نەقد ئەمەیە: «ئەگەری ئەوەی نرخ تا چەند هەفتەی داهاتوو بگاتە فڵان ئاست چەندە؟» بژاردەی One-Touch بە وردی وەڵامی ئەم پرسیارە دەداتەوە و نرخەکەی دەکرێت بگۆڕدرێت بۆ ئەگەری شاراوە."
+     ]
+    },
+    {
+     "h": "چەمک: نرخی One-Touch وەک ئەگەری داشکێنراو",
+     "t": [
+      "One-Touch جۆرێکە لە بژاردەی بەربەست (barrier option) بە پارەدانی جێگیر: ئەگەر نرخی دراو لە ماوەی تەمەنی گرێبەستەکەدا تەنانەت یەک جاریش ئاستی بەربەستەکە بەرکەوێت، بڕە پارەیەکی جێگیر دەدرێت؛ ئەگەرنا هیچ. خێزانی بژاردە دووانەییەکان (Binary) لە مۆدێلی بلاک-شۆڵزدا نرخێکیان هەیە یەکسان بە «ئەگەری بێلایەنی-مەترسیی پارەدانەکە لێکدانی بڕەکە، داشکێنراو بۆ نرخی ئێستا».",
+      "جیاوازیی One-Touch لەگەڵ دووانەیی ئەوروپی لە ڕێڕەوەکەدایە: دووانەیی ئەوروپی تەنیا نرخی کاتی پێگەیشتن دەپێوێت، بەڵام One-Touch زۆرترین یان کەمترینی ڕێڕەوەکە. بنەمای ڕەنگدانەوە (Reflection Principle) بۆ پرۆسەی وینەر دەڵێت ئەگەری «کۆتاییهاتن لە سەرووی ئاستەکەوە» نیوەی ئەگەری «گەیشتن بە ئاستەکەیە»؛ کەواتە لە مۆدێلی بێ پاڵنەر (drift)، ئەگەری بەرکەوتن دوو هێندەی ئەگەری کۆتاییهاتن لە دەرەوەی بەربەستەکەیە.",
+      "لە بازاڕی دراودا، پاڵنەری بێلایەنی-مەترسی لە جیاوازیی سووی ناوخۆیی و دەرەکییەوە دێت؛ هەمان ئەو جیاوازییەی کە گارمن و کۆڵهاگن لە ١٩٨٣ بۆ بلاک-شۆڵزیان زیاد کرد. کاتێک پاڵنەر سفر نەبێت، هاوسەنگیی سادەی ڕەنگدانەوە کەمێک بەرەو قازانجی ئاراستەی پاڵنەرەکە تێک دەچێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: چاودێریی پچڕپچڕ، زەردەخەنە (smile) و هەژماری جێگیر",
+     "t": [
+      "برادی، گڵێسەرمان و کۆ (١٩٩٧) نیشانیاندا ئەو گرێبەستانەی بەربەستەکە لە ساتە پچڕپچڕەکاندا چاودێری دەکەن بە گواستنەوەی بەربەستەکە بە ئەندازەی لێکدەرەی exp(β σ √Δt) بە β نزیکەی ٠.٥٨٢٦، بە وردییەکی بەرچاو لە فۆرمۆڵەی بەردەوامی نرخەکە نزیک دەبنەوە؛ One-Touch بە چاودێریی ڕۆژانە، ئەگەری بەرکەوتنی کەمتری لە وەشانی بەردەوام هەیە.",
+      "بیتس (١٩٩٦) لە بژاردەکانی مارکی ئەڵمانیدا نیشانیدا مۆدێلی نوسانی هەڕەمەکی بەبێ بازدان (jump) ناتوانێت «زەردەخەنەی» نوسان و کشانی زیادەی شاراوە ڕوون بکاتەوە. بۆ One-Touch ئەمە واتە نوسانی جێگیر، ئەگەری بەرکەوتنی ئاستە دوورەکان لەوەی هەیە کەمتر مەزەندە دەکات.",
+      "کار، ئەلیس و گوپتا (١٩٩٨) بۆ چەند بژاردەیەکی نائاسایی هەژماری جێگیریان بە بژاردە ئاساییەکان دروست کرد و ڕێگاکەی خۆیان بۆ زەردەخەنە و «فراون»ی نوسانیش بە دروست زانی؛ بەستنەوەی نرخی One-Touch بە ئاستی زەردەخەنە لەم لۆژیکەی هەژمارکردنەوە دێت. کاستانیا و مێرکوریۆ (٢٠٠٧) ڕێگای Vanna-Volgaیان کە مێزی بژاردەی دراو بۆ ڕێکخستنی نرخی ئەم ئامێرانە بەکاری دەهێنێت، پشتگیریی تیۆرییان کرد."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: لە نرخەوە بۆ ئەگەر لە چوار هەنگاودا",
+     "t": [
+      "هەنگاوی یەکەم: ئاسۆ و نوسان هاوتەریب بکەن؛ بۆ ئاسۆی چەند هەفتەیی لە نوسانی ATMی یەک مانگە کەڵک وەربگرن و بە ڕەگی دووجای کات بیگەیننە ئاسۆکە.",
+      "هەنگاوی دووەم: مەودای بەربەست لە نرخی ساتەوەخت بەپێی σ√T دەرببڕن؛ ئەمە هەمان «خاڵی z»یە.",
+      "هەنگاوی سێیەم: ئەگەری کۆتاییهاتن لە دەرەوەی بەربەست لە خشتەی دابەشبوونی ئاسایی بخوێننەوە و بەپێی بنەمای ڕەنگدانەوە دوو هێندەی بکەن؛ لە ±1σ و ±2σ خشتەکە ڕاستەوخۆ پشکی دەرەوەی مەوداکە دەدات.",
+      "هەنگاوی چوارەم: نرخی بازاڕی One-Touch (بە ڕێژەیەک لە بڕی پارەدان) دابەشی هۆکاری داشکاندن بکەن تا ئەگەری شاراوەی بازاڕ بەدەست بێت؛ مەوداکەی تا مەزەندەی مۆدێلی سادە، کاریگەریی چەماوەیی، پاڵنەر و چاودێریی پچڕپچڕ نیشان دەدات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ئەگەری بەرکەوتنی ئاستەکانی سەرووی EUR/USD",
+     "t": [
+      "هەنگاوی ١: ساڵ بە ٢٥٦ ڕۆژی مامەڵەکردن و ئاسۆ بە ١٦ ڕۆژ دادەنێین (خەیاڵی) تا ڕێژەی کات ببێت بە ٠.٠٦٢٥ و ڕەگی دووجاکەی ببێت بە ٠.٢٥. بە نوسانی یەک مانگەی ٦.٠٥٪، لادانی پێوانەیی ئاسۆ یەکسانە بە ١.٥١٢٥٪.",
+      "هەنگاوی ٢: بەربەستی یەک سیگما: بە نزیککردنەوەی لۆگاریتم بۆ جوڵە بچووکەکان، بەربەستی سەرەوە ١.٠٦٩ لێکدانی ١.٠١٥١٢٥ واتە نزیکەی ١.٠٨٥١٧؛ مەوداکە ٠.٠١٦١٧ یان نزیکەی ١٦١.٧ پیپە.",
+      "هەنگاوی ٣: ئەگەری بەرکەوتن: پشکی دابەشبوونی ئاسایی لە ناو ±1σ یەکسانە بە ٠.٦٨٢٦٨٩؛ ئەگەری کۆتاییهاتن لە سەرووی بەربەست ٠.١٥٨٦٥٥ و بەپێی بنەمای ڕەنگدانەوە ئەگەری بەرکەوتن دەبێت بە ٠.٣١٧٣ یان ٣١.٧٣٪؛ هەمان پشکی «دەرەوەی مەودا» لە خشتەکەدا.",
+      "هەنگاوی ٤: بەربەستی دوو سیگما: مەوداکە ٣.٠٢٥٪ و بەربەست نزیکەی ١.١٠١٣٤ە؛ ئەگەری بەرکەوتن ٠.٠٤٥٥ یان ٤.٥٥٪. دوو هێندەبوونی مەوداکە ئەگەرەکەی نزیکەی حەوت هێندە کەم کردووەتەوە.",
+      "هەنگاوی ٥: لە نرخەوە بۆ ئەگەر: گریمانە بکەن پارەدان ١٠٠٠٠٠ دۆلار و هۆکاری داشکاندن ٠.٩٩٥ بێت (خەیاڵی). بەهای مۆدێلی سادە بۆ بەربەستی یەک سیگما ٣١٥٧١ دۆلارە. ئەگەر نرخداڕێژەرێک هەمان گرێبەست بە ٢٨٪ی بڕی پارەدان ڕابگەیەنێت (خەیاڵی)، ئەگەری شاراوەی بازاڕ ٠.٢٨١٤ە؛ واتە نزیکەی ٣.٦ یەکەی سەدی کەمتر لە مۆدێلی بێ چەماوەیی. مەترسیی ڕیڤێرسالی نەرێنی -٠.٨٧ کە بژاردەی فرۆشتنی یۆرۆ گرانتر لە بژاردەی کڕین نیشان دەدات، لەگەڵ هەرزانتربوونی بەرکەوتنی ئاستەکانی سەرەوە هاوئاراستەیە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "ئەگەری دەرهێنراو بێلایەنی-مەترسییە، نەک ئەگەری ڕاستەقینە؛ قازانجی مەترسی و داواکاریی هەژمارکردن لە ناویەتی و نابێت وەک پێشبینیی ئاراستەی بازاڕ بخوێنرێتەوە.",
+      "گریمانەی نوسانی جێگیر، کلکە پانەکان (fat tails) پشتگوێ دەخات؛ لە جووتە دراوێکی وەک USD/JPY بە مەترسیی ڕیڤێرسالی یەک مانگەی -١.٥٩ و مێژووی دەستێوەردان، ئەگەری بەرکەوتنی ئاستەکانی خوارەوە دەکرێت زۆر زیاتر لە مەزەندەی سادە بێت.",
+      "«ئەگەری کەم هەمان ئەگەری سفر نییە؛ لە بازاڕێکدا کە هەموو ڕۆژێک ملیۆنان مامەڵەی تێدایە، ڕووداوە دەگمەنەکانیش زوو یان درەنگ نۆبەیان دێت.» — ئومێد دەباغچی مکری",
+      "بژاردە دووانەییە وردەکان لە یەکێتیی ئەوروپادا قەدەغە کراون و ESMA ڕاپۆرتی داوە ٧٤-٨٩٪ی هەژمارە وردەکان لە بەرهەمە هاوشێوەکاندا زیان دەکەن؛ نموونەی ئەم وتارە تەنیا ئامێری شیکاریی ئەگەرە، نەک ناساندنی بەرهەم.",
+      "ئاستەکانی بەربەست، نرخداڕێژەر، هۆکاری داشکاندن و ئاسۆ لە نموونە خەیاڵییەکاندا هەن و تەنیا میکانیزمی ژمێریاری نیشان دەدەن. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئایا نوسانی شاراوە لەگەڵ ئاسۆی گرێبەست هاوتەریب کراوە و بە ڕەگی دووجای کات گۆڕدراوە؟",
+    "ئایا مەودای بەربەست بەپێی σ√T دەربڕدراوە، نەک تەنیا بەپێی پیپ؟",
+    "ئایا ئەگەری کۆتاییهاتن لە دەرەوەی بەربەست بەپێی بنەمای ڕەنگدانەوە دوو هێندە کراوە؟",
+    "ئایا نرخی بازاڕ دابەشی هۆکاری داشکاندن کراوە؟",
+    "ئایا ئاراستەی مەترسیی ڕیڤێرسال لەگەڵ ئاراستەی بەربەست بەراورد کراوە؟"
+   ],
+   "mistakes": [
+    "تێکەڵکردنی ئەگەری بەرکەوتن لەگەڵ ئەگەری کۆتاییهاتن لە ئاستێکدا؛ ئەوەی یەکەم نزیکەی دوو هێندەی ئەوەی دووەمە.",
+    "بەکارهێنانی نوسانی ATM بۆ بەربەستە دوورەکان بەبێ سەرنجدان بە زەردەخەنە.",
+    "پشتگوێخستنی چاودێریی پچڕپچڕ لەو گرێبەستانەی بەربەستەکە تەنیا لە ساتە دیاریکراوەکاندا دەپشکنن.",
+    "لێکدانەوەی ئەگەری بێلایەنی-مەترسی وەک پێشبینییەکی یەکلاکەرەوەی بازاڕ."
+   ],
+   "terms": [
+    [
+     "One-Touch Option",
+     "بژاردەیەک بە پارەدانی جێگیر کە ئەگەر نرخ لە ماوەی تەمەنی گرێبەستەکەدا ئاستی بەربەستەکە بەرکەوێت، پارە دەدرێت."
+    ],
+    [
+     "Reflection Principle",
+     "تێرمێک دەربارەی زۆرترینی ڕێڕەوی پرۆسەی وینەر کە ئەگەری بەرکەوتن دوو هێندەی ئەگەری کۆتاییهاتن لە دەرەوەی ئاستەکە دەزانێت."
+    ],
+    [
+     "Risk Reversal",
+     "جیاوازیی نوسانی شاراوەی بژاردەی کڕین و فرۆشتنی ٢٥ دێڵتا؛ نیشاندەری چەماوەیی چاوەڕوانکراوی بازاڕ."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1703,5 +1875,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:16:48+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:16:56+00:00"
+  }
  }
 }

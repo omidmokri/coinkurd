@@ -422,6 +422,174 @@
      "همبستگی بازده سهام و اوراق که نشانه و اندازه‌اش با عدم قطعیت و رژیم کلان تغییر می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring Risk Spillover from the Bond Market to Other Assets",
+   "dek": "An educational guide on quantifying risk spillover from the Treasury market to equities, gold, and corporate credit: from Diebold-Yilmaz variance decomposition and CoVaR to calculating sensitivities following the 10-year yield jump above 5% in December 2026.",
+   "sections": [
+    {
+     "h": "Context: 10-Year Yields Above 5% and Heterogeneous Asset Reactions",
+     "t": [
+      "The U.S. 10-year Treasury yield rose 6 basis points in the week ending December 18, closing at 4.98% after a 10-basis-point jump on Friday. In the same week, the S&P 500 rose approximately 3.3% and the Nasdaq 100 rose about 5.8%; this implies that rate pressure, at least in the short term, did not spill over into equities.",
+      "However, gold behaved differently: as the 10-year yield crossed 5%, gold bullion fell 0.9% to $3625.57, and traders priced in an 85% probability of a 25-basis-point rate hike in January. In the credit market, high-yield spreads widened by 71 basis points since late October to reach 385. Gold futures also closed at $3607.3 on December 22, with a weekly change of -3.5%.",
+      "The 10-year yield closed at 5.02% on December 21, the S&P 500 at 7349.16, and the VIX index at 17.0. The question this article addresses is how to measure the bond market's share in the risk of other assets, distinct from coincidental co-movement."
+     ]
+    },
+    {
+     "h": "Concept: Directional Spillover, Conditional Correlation, and CoVaR",
+     "t": [
+      "Risk Spillover refers to the portion of an asset's volatility or loss that originates from a shock in another market. Diebold and Yilmaz measure this share using Forecast Error Variance Decomposition in a Generalized Vector Autoregression, which is invariant to variable ordering and provides both total spillover and directional spillover, for example, from bonds to equities and commodities.",
+      "The second metric looks at the tail of the distribution. CoVaR defines the Value at Risk (VaR) of the entire system conditional on a component being in a state of distress. If we consider the bond market as the component, ΔCoVaR shows how much worse the tail loss of equities or gold becomes when bonds are in distress.",
+      "“An inverted yield curve means money today has become dearer than money tomorrow; with that inversion, the market quietly announces its worry about the future.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Bond-Equity Co-movement is Variable",
+     "t": [
+      "Diebold and Yilmaz (International Journal of Forecasting, 2012) measured daily volatility spillover among U.S. stock, bond, currency, and commodity markets from January 1999 to January 2010 and demonstrated that directional spillover is time-varying; therefore, there is no fixed 'once-and-for-all' number.",
+      "Bela, Bekart, and Engelbrecht (Review of Financial Studies, 2010), using a dynamic factor model, found that macro fundamentals play a small role in explaining the correlation between stock and bond returns. Connolly, Stivers, and Sun (JFQA, 2005) showed that stock market uncertainty is negatively related to future stock-bond correlation, and on days of rising implied volatility, bond returns are higher relative to stocks; meaning diversification benefits increase with higher uncertainty.",
+      "A methodological warning was provided by Forbes and Rigobon (Journal of Finance, 2002): heteroskedasticity biases correlation-based spillover tests, and after correction, most 'spillovers' turn into normal 'interdependence'."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Steps to Measure Spillover from Bonds",
+     "t": [
+      "Define the bond shock: The change in the 10-year yield in basis points over a specific window (day, week, or around a rate announcement) and isolate it from changes in the curve slope, such as the 2s10s spread.",
+      "Measure each asset's sensitivity: Asset return divided by the change in bond yield over the same window, and compare its sign with the stock-bond correlation regime.",
+      "Estimate the directional share using variance decomposition in a rolling window to determine if the bond share in the volatility of equities, gold, and credit is increasing or decreasing.",
+      "Examine the tail separately: On days when bond yields jump in the upper percentiles, monitor the tail loss of other assets using CoVaR and changes in credit spreads."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: From Yield Jump to Hypothetical Portfolio Loss",
+     "t": [
+      "Step 1, Curve Slope: On December 18, the 10-year yield was 4.98% and the 2-year was 4.81%; the spread is 0.17 percentage points or 17 basis points positive, so the curve is not inverted. From that day to December 21, the 10-year yield reached 5.02%, meaning another 4 basis points.",
+      "Step 2, Gold Sensitivity: A 0.9% drop in gold on a day when yields rose about 4 basis points gives an approximate sensitivity of -0.225% per basis point. In contrast, in the week that yields rose 6 basis points, the S&P 500 rose about 3.3%; a positive 0.55% sensitivity per basis point indicates that equities moved more with the growth narrative than with rates during this period.",
+      "Step 3, Credit Channel: The high-yield spread has moved from 314 to 385 basis points and the investment-grade spread from 86 to 101; the widening ratio of 71 to 15 is 4.73 times. Rate spillover is much stronger in the credit risk tail.",
+      "Step 4, Hypothetical Portfolio: Consider a hypothetical portfolio with $40,000 in bonds with an 8-year duration and $10,000 in gold. A hypothetical 10-basis-point shock, using duration approximation, reduces the bond value by 0.8% or $320, and with the sensitivity from Step 2, gold by 2.25% or $225; the total loss is $545, of which 41.28% comes from gold, an asset that is not directly bonds.",
+      "Step 5, Volatility Regime: The one-month change in the VIX is -52.63% and the index stands at 17.0; therefore, the level a month ago was approximately 35.89. According to the findings of Connolly et al., lower uncertainty is associated with higher stock-bond correlation; meaning in the current environment, the bond diversification shield is expected to be weaker than last month."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "The sensitivities in Step 2 are derived from one day and one week of data and are for demonstration of the method only; reliable estimation requires a multi-month rolling window, standard errors, and control for other drivers such as the dollar and corporate news.",
+      "Duration approximation ignores convexity for large shocks, and correlation mechanically rises during high-volatility periods; correct for the heteroskedasticity effect before labeling it 'spillover'.",
+      "None of the above numbers are forecasts of returns or prices and should not be the basis for trading decisions. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Always record the bond shock in basis points and with a specific time window.",
+    "Follow the 2s10s slope alongside the yield level.",
+    "Update the sensitivity of equities, gold, and credit to bonds in a rolling window.",
+    "Read high-yield and investment-grade spreads together to gauge the risk tail.",
+    "Record the VIX level to identify the stock-bond correlation regime."
+   ],
+   "mistakes": [
+    "Equating one-day co-movement with structural spillover.",
+    "Assuming the sign of stock-bond correlation is constant across all regimes.",
+    "Ignoring the credit channel and focusing only on index equities.",
+    "Using linear duration for large yield shocks."
+   ],
+   "terms": [
+    [
+     "Directional Spillover",
+     "The share of one market's shocks in the forecast error variance of another market, estimated with Generalized Vector Autoregression."
+    ],
+    [
+     "CoVaR",
+     "The Value at Risk of the entire system conditional on a component being in distress; its difference from the normal state is ΔCoVaR."
+    ],
+    [
+     "Stock-Bond Correlation",
+     "The correlation of stock and bond returns, whose sign and magnitude change with uncertainty and the macro regime."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی بڵاوبوونەوەی مەترسی لە بازاڕی قەرزەوە بۆ داراییەکانی دیکە",
+   "dek": "فێرکاریی چەندێتی‌کردنی بڵاوبوونەوەی مەترسی لە بازاڕی قەرزی خەزێنەوە بۆ پشک، زێڕ و متمانەی کۆمپانیاکان: لە شیکاریی لێکدابەشکردنی گۆڕانکاریی دیبولد-ییلماز و CoVaR-ەوە تا پێوانەکردنی هەستیارییەکان لەگەڵ بازدانی گەڕانەوەی ١٠ ساڵە بۆ سەرووی ٥ لەسەد لە کانوونی یەکەمی ٢٠٢٦.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: گەڕانەوەی ١٠ ساڵەی سەرووی ٥ لەسەد و کاردانەوەی جیاوازی داراییەکان",
+     "t": [
+      "گەڕانەوەی قەرزی ١٠ ساڵەی خەزێنەی ئەمریکا لە هەفتەی کۆتاییهاتوو بە ١٨ی کانوونی یەکەم ٦ خاڵی بنەڕەتی بەرزبووەوە و ڕۆژی هەینی بە بازدانێکی ١٠ خاڵی بنەڕەتی لەسەر ٤.٩٨ لەسەد داخرا. لە هەمان هەفتەدا S&P 500 نزیکەی ٣.٣ لەسەد و ناسداک ١٠٠ نزیکەی ٥.٨ لەسەد گەشەی کرد؛ واتە پەستانی ڕێژەی سوود، بەلایەنی کەمەوە لە کورتخایەندا، بۆ سەر پشکەکان نەگوازرایەوە.",
+      "بەڵام زێڕ ڕەفتارێکی دیکەی هەبوو: بە تێپەڕبوونی گەڕانەوەی ١٠ ساڵە لە ٥ لەسەد، ئۆنسەی زێڕ ٠.٩ لەسەد دابەزی و گەیشتە ٣٦٢٥.٥٧ دۆلار و مامەڵەکاران ئەگەری ٨٥ لەسەدیان بۆ بەرزبوونەوەی ٢٥ خاڵی بنەڕەتیی ڕێژەی سوود لە کانوونی دووەمدا نرخاند. لە بازاڕی متمانەشدا سپریدی قەرزە خاوەن گەڕانەوە بەرزەکان لە کۆتاییەکانی تشرینی یەکەمەوە ٧١ خاڵی بنەڕەتی فراوان بوو و گەیشتە ٣٨٥. گرێبەستی داهاتووی زێڕیش لە ٢٢ی کانوونی یەکەم لەسەر ٣٦٠٧.٣ دۆلار داخرا، بە گۆڕانکاریی هەفتانەی -٣.٥ لەسەد.",
+      "گەڕانەوەی ١٠ ساڵە لە ٢١ی کانوونی یەکەم لەسەر ٥.٠٢ لەسەد داخرا، S&P 500 لەسەر ٧٣٤٩.١٦ و پێنوێنی VIX لەسەر ١٧.٠. پرسیاری ئەم وتارە ئەوەیە کە چۆن دەکرێت پشکی بازاڕی قەرز لە مەترسیی داراییەکانی دیکەدا، بەدەر لە هاوکاتیی ڕێکەوت، پێوانە بکرێت."
+     ]
+    },
+    {
+     "h": "چەمک: بڵاوبوونەوەی ئاڕاستەدار، پەیوەندیی مەرجدار و CoVaR",
+     "t": [
+      "«بڵاوبوونەوەی مەترسی» (Risk Spillover) واتە ئەو بەشەی گۆڕانکاری یان زیانی داراییەک کە لە شۆکی بازاڕێکی دیکەوە دێت. دیبولد و ییلماز ئەم بەشە بە «لێکدابەشکردنی گۆڕانکاریی هەڵەی پێشبینی» (Forecast Error Variance Decomposition) لە خودگۆڕانکارییەکی ڤێکتۆریی گشتگیردا دەپێون کە بە ڕیزبەندیی گۆڕاوەکان هەستیار نییە و هەم بڵاوبوونەوەی گشتی و هەم بڵاوبوونەوەی ئاڕاستەدار، بۆ نموونە لە قەرزەوە بۆ پشک و کاڵا، دەدات.",
+      "پێوەرەی دووەم سەیری کۆتایی دابەشکارییەکە دەکات. CoVaR گۆڕانی بەهای لەبەر مەترسی (VaR)ی کۆی سیستەمەکە بە مەرجی کەوتنە دۆخی پەستانی بەشێک پێناسە دەکات. ئەگەر «بەش»ەکە بازاڕی قەرز دابنێین، ΔCoVaR نیشان دەدات زیانی کۆتایی پشک یان زێڕ کاتێک قەرز لە پەستاندایە چەند خراپتر دەبێت.",
+      "«کاتێک چەماوەی داهاتی بۆندەکان پێچەوانە دەبێتەوە، واتە پارەی ئەمڕۆ لە پارەی سبەی گرانتر بووە؛ بازاڕ بەم پێچەوانەبوونەوەیە، بێدەنگ دڵەڕاوکێی خۆی لە داهاتوو ڕادەگەیەنێت.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: هاوڕەوتیی قەرز و پشک گۆڕاوە",
+     "t": [
+      "دیبولد و ییلماز (International Journal of Forecasting، ٢٠١٢) بڵاوبوونەوەی ڕۆژانەی گۆڕانکاریی نێوان بازاڕەکانی پشک، قەرز، دراو و کاڵای ئەمریکایان لە کانوونی دووەمی ١٩٩٩ تا کانوونی دووەمی ٢٠١٠ پێوانە کرد و نیشانیان دا بڵاوبوونەوەی ئاڕاستەدار لە کاتدا دەگۆڕێت؛ کەواتە ژمارەی جێگیری «یەک جار بۆ هەمیشە» بوونی نییە.",
+      "بێلێ، بێکارێت و ئینگلبێرشت (Review of Financial Studies، ٢٠١٠) بە مۆدێلی عاملیی پویا بۆیان دەرکەوت بنەما ماکرۆییەکان پشکێکی کەمیان لە ڕوونکردنەوەی پەیوەندیی گەڕانەوەی پشک و قەرزدا هەیە. کانلی، ستێڤێرز و سان (JFQA، ٢٠٠٥) نیشانیان دا نادڵنیایی بازاڕی پشک لەگەڵ پەیوەندیی داهاتووی پشک و قەرز پەیوەندیی نەرێنیی هەیە و لە ڕۆژانی بەرزبوونەوەی گۆڕانکاریی ناڕاستەوخۆدا، گەڕانەوەی قەرز بەراورد بە پشک بەرزترە؛ واتە سوودەکانی هەمەجۆرکردن بە نادڵنیایی زیاتر دەبێت.",
+      "هۆشداریی ڕێوشوێنناسییان لەلایەن فۆربس و ڕیگۆبۆن (Journal of Finance، ٢٠٠٢) دراوە: ناهاوسەنگیی گۆڕانکاری، تاقیکردنەوەکانی بڵاوبوونەوەی پشت بەستوو بە کۆئێفیسیێنتی پەیوەندی بە هەڵە دەبات و پاش چاکسازی، زۆربەی «بڵاوبوونەوە»کان دەبن بە «پەیوەندیی متەقابیل»ی ئاسایی."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار هەنگاو بۆ پێوانەکردنی بڵاوبوونەوە لە قەرزەوە",
+     "t": [
+      "شۆکی قەرز پێناسە بکەن: گۆڕانی گەڕانەوەی ١٠ ساڵە بەپێی خاڵی بنەڕەتی لە پەنجەرەی دیاریکراودا (ڕۆژ، هەفتە یان دەوروبەری ڕاگەیاندنی ڕێژەی سوود) و لە گۆڕانی لێژیی چەماوەکە، بۆ نموونە مەودای ٢ و ١٠ ساڵە، جیا بکەنەوە.",
+      "هەستیاریی هەر داراییەک بپێون: گەڕانەوەی دارایی دابەش بە گۆڕانی گەڕانەوەی قەرز لە هەمان پەنجەرەدا، و نیشانەکەی لەگەڵ ڕژێمی پەیوەندیی پشک و قەرز بەراورد بکەن.",
+      "پشکی ئاڕاستەدار بە لێکدابەشکردنی گۆڕانکاری لە پەنجەرەی خولاوەدا مەزەندە بکەن تا دەربکەوێت پشکی قەرز لە گۆڕانکاریی پشک، زێڕ و متمانەدا لە زیادبووندایە یان کەمبوونەوە.",
+      "کۆتاییەکان جیا ببینن: لەو ڕۆژانەی گەڕانەوەی قەرز لە سەدەکەکانی سەرەوەدا باز دەدات، زیانی کۆتایی داراییەکانی دیکە بە CoVaR و گۆڕانی سپریدی متمانەیی کۆنتڕۆڵ بکەن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لە بازدانی گەڕانەوە تا زیانی پۆرتفۆلیۆی گریمانەیی",
+     "t": [
+      "هەنگاوی ١، لێژیی چەماوە: لە ١٨ی کانوونی یەکەم گەڕانەوەی ١٠ ساڵە ٤.٩٨ و ٢ ساڵە ٤.٨١ لەسەد بوو؛ مەودای ٠.١٧ خاڵی سەد یان ١٧ خاڵی بنەڕەتی ئەرێنییە، کەواتە چەماوەکە پێچەوانە نییە. لەو ڕۆژەوە تا ٢١ی کانوونی یەکەم گەڕانەوەی ١٠ ساڵە گەیشتە ٥.٠٢ لەسەد، واتە ٤ خاڵی بنەڕەتیی دیکە.",
+      "هەنگاوی ٢، هەستیاریی زێڕ: دابەزینی ٠.٩ لەسەدیی زێڕ لە ڕۆژێکدا کە گەڕانەوە نزیکەی ٤ خاڵی بنەڕەتی بەرز بووەوە، هەستیاریی نزیکەی -٠.٢٢٥ لەسەد بەرامبەر بە هەر خاڵێکی بنەڕەتی دەدات. لە بەرامبەردا، لە هەفتەیەکدا کە گەڕانەوە ٦ خاڵی بنەڕەتی بەرز بووەوە S&P 500 نزیکەی ٣.٣ لەسەد گەشەی کرد؛ هەستیاریی ٠.٥٥ لەسەد ئەرێنی بەرامبەر بە هەر خاڵێکی بنەڕەتی نیشان دەدات پشکەکان لەم ماوەیەدا زیاتر لەگەڵ گێڕانەوەی گەشە جووڵاون تا لەگەڵ ڕێژەی سوود.",
+      "هەنگاوی ٣، کەناڵی متمانە: سپریدی خاوەن گەڕانەوە بەرزەکان لە ٣١٤ بۆ ٣٨٥ خاڵی بنەڕەتی و سپریدی پلەی وەبەرهێنان لە ٨٦ بۆ ١٠١ گەیشتووە؛ ڕێژەی فراوانبوون ٧١ بۆ ١٥ واتە ٤.٧٣ هێندە. بڵاوبوونەوەی ڕێژەی سوود لە کۆتایی مەترسیی متمانەییدا زۆر بەهێزترە.",
+      "هەنگاوی ٤، پۆرتفۆلیۆی گریمانەیی: سەبەتەیەکی گریمانەیی بە ٤٠٠٠٠ دۆلار قەرز بە ماوەی ٨ ساڵ و ١٠٠٠٠ دۆلار زێڕ لەبەرچاو بگرن. شۆکی گریمانەیی ١٠ خاڵی بنەڕەتی، بە نزیکەیی ماوە، بەهای قەرز ٠.٨ لەسەد واتە ٣٢٠ دۆلار کەم دەکاتەوە و بە هەستیاریی هەنگاوی ٢، زێڕ ٢.٢٥ لەسەد واتە ٢٢٥ دۆلار؛ زیانی کۆی ٥٤٥ دۆلارە، کە ٤١.٢٨ لەسەدی لە زێڕەوەیە، داراییەک کە ڕاستەوخۆ قەرز نییە.",
+      "هەنگاوی ٥، ڕژێمی گۆڕانکاری: گۆڕانی یەک مانگەی VIX -٥٢.٦٣ لەسەد و پێنوێنەکە لەسەر ١٧.٠ وەستاوە؛ کەواتە ئاستی مانگێک لەمەوبەر نزیکەی ٣٥.٨٩ بووە. بەپێی دۆزینەوەی کانلی و هاوکاران، نادڵنیایی کەمتر لەگەڵ پەیوەندیی بەرزتری پشک و قەرز هاوڕێیە؛ واتە لە بۆشایی ئێستادا قەڵغانی هەمەجۆرکردنی قەرز بەراورد بە مانگی ڕابردوو لاوازتر چاوەڕوان دەکرێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بین",
+     "t": [
+      "هەستیارییەکانی هەنگاوی ٢ لە یەک ڕۆژ و یەک هەفتە داتا هاتوون و تەنیا بۆ نیشاندانی ڕێوشوێنن؛ مەزەندەی متمانەپێکراو پێویستی بە پەنجەرەی خولاوەی چەند مانگە، هەڵەی ستاندارد و کۆنتڕۆڵی هاندەرەکانی دیکە وەک دۆلار و هەواڵە کۆمپانیاییەکان هەیە.",
+      "نزیککردنەوەی ماوە بۆ شۆکە گەورەکان چەماوەیی لەبەرچاو ناگرێت، و پەیوەندی لە ماوە پڕ گۆڕانکارییەکاندا بە شێوەیەکی میکانیکی بەرز دەبێتەوە؛ پێش ناو نانی «بڵاوبوونەوە» کاریگەریی ناهاوسەنگیی گۆڕانکاری چاک بکەن.",
+      "هیچ کام لە ژمارەکانی سەرەوە پێشبینیی گەڕانەوە یان نرخ نین و نابێت بنەمای بڕیاری مامەڵەکردن بن. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "شۆکی قەرز هەمیشە بەپێی خاڵی بنەڕەتی و بە پەنجەرەی کاتیی دیاریکراو تۆمار بکەن.",
+    "لێژیی ٢ بۆ ١٠ ساڵە لە تەنیشت ئاستی گەڕانەوە بەدواداچوون بکەن.",
+    "هەستیاریی پشک، زێڕ و متمانە بۆ قەرز لە پەنجەرەی خولاوەدا نوێ بکەنەوە.",
+    "سپریدی خاوەن گەڕانەوە بەرزەکان و پلەی وەبەرهێنان بۆ پێوانەکردنی کۆتایی مەترسی لە تەنیشت یەک بخوێننەوە.",
+    "ئاستی VIX بۆ دەستنیشانکردنی ڕژێمی پەیوەندیی پشک و قەرز تۆمار بکەن."
+   ],
+   "mistakes": [
+    "یەکخستنی هاوکاتیی یەک ڕۆژە لەگەڵ بڵاوبوونەوەی پێکهاتەیی.",
+    "گریمانەی جێگیربوونی نیشانەی پەیوەندیی پشک و قەرز لە هەموو ڕژێمەکاندا.",
+    "پشتگوێخستنی کەناڵی متمانە و تەرکیزکردن تەنیا لەسەر پشکی پێنوێن.",
+    "بەکارهێنانی ماوەی هێڵی بۆ شۆکە گەورەکانی گەڕانەوە."
+   ],
+   "terms": [
+    [
+     "Directional Spillover",
+     "پشکی شۆکەکانی بازاڕێک لە گۆڕانکاریی هەڵەی پێشبینیی بازاڕێکی دیکەدا، مەزەندەکراو بە خودگۆڕانکاریی ڤێکتۆریی گشتگیر."
+    ],
+    [
+     "CoVaR",
+     "بەهای لەبەر مەترسیی کۆی سیستەم بە مەرجی کەوتنە پەستانی بەشێک؛ جیاوازییەکەی لەگەڵ دۆخی ئاسایی، ΔCoVaRە."
+    ],
+    [
+     "Stock-Bond Correlation",
+     "پەیوەندیی گەڕانەوەی پشک و قەرز کە نیشانە و پێوانەکەی بە نادڵنیایی و ڕژێمی ماکرۆ دەگۆڕێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2174,5 +2342,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:05:41+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:05:47+00:00"
+  }
  }
 }

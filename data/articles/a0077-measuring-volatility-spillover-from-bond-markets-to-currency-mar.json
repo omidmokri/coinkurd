@@ -377,6 +377,176 @@
      "فرضیهٔ Engle، Ito و Lin که نوسان از یک بازار به بازار بعدی در طول روز سرریز می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring volatility spillover from the bond market to the currency market during interest rate shocks",
+   "dek": "A tutorial on quantifying volatility spillover from bonds to currencies: Understand how volatility is transmitted from bond yields to exchange rates during interest rate shocks, and how to quantify the 'transmitter' and 'receiver' shares using a forecast error variance decomposition table.",
+   "sections": [
+    {
+     "h": "Context: Two rate hikes in ten days and the yen in the 161 range",
+     "t": [
+      "On December 9, 2026, the Federal Reserve raised the policy rate to 4.00-4.25% with a unanimous vote; USD/JPY was at 161.25 before the announcement and immediately reached 161.58. Nine days later, the Bank of Japan raised the rate by 25 bp to 1.5%, and the pair rebounded from a daily low of 161.00 to near 161.30.",
+      "In the bond market, the US 10-year yield fell 13 bp to 4.88% in the week of the Fed decision, while futures priced in an average rate of 4.64% by June 2027 against the current 4.14%. According to the site data, the 10-year yield closed at 5.02% on December 21, the dollar index at 106.16, and USD/JPY at 161.684 on December 22."
+     ]
+    },
+    {
+     "h": "Concept: Volatility spillover, net transmitter, and net receiver",
+     "t": [
+      "Volatility spillover means that a portion of one market's volatility can be explained by shocks in another market. Engle, Ito, and Lin pitted two hypotheses against each other in the currency market: the 'heat wave,' where volatility depends only on the history of the same market, and the 'meteor shower,' where volatility spills over from one market to the next; their evidence was generally against the heat wave.",
+      "Diebold and Yilmaz turned this idea into a calculable index: in a vector autoregression (VAR), the forecast error variance decomposition shows what share of the forecast error variance of each market comes from shocks in other markets. The sum of these cross-shares is the 'total spillover,' and the difference between what a market gives to others and receives from them is the 'net directional spillover.'",
+      "In an interest rate shock, the transmission channel is clear: bond yields reprice interest rate differentials, and the exchange rate, especially in pairs with large rate differentials like USD/JPY, absorbs that same repricing with a short delay."
+     ]
+    },
+    {
+     "h": "Research evidence: Spillover is limited in calm periods and jumps during crises",
+     "t": [
+      "Diebold and Yilmaz measured daily volatility spillover among US stock, bond, currency, and commodity markets from January 1999 to January 2010. Spillover between markets was very limited until the 2007 financial crisis and increased as the crisis intensified; the most significant wave occurred after the Lehman bankruptcy in September 2008, spreading from the stock market to other markets.",
+      "Andersen, Bollerslev, Diebold, and Vega showed with intraday data of the dollar against major currencies that surprises in macroeconomic announcements lead to sudden jumps in the conditional mean of exchange rates, and the market reaction is asymmetric: bad news has a larger effect than good news.",
+      "Forbes and Rigobon warn that the correlation coefficient depends on the level of volatility; in volatile periods, correlation rises even without a change in the structure of the link between markets. Therefore, an increase in the correlation between bonds and currencies after a shock should not immediately be called 'spillover.'"
+     ]
+    },
+    {
+     "h": "Analytical framework: Four steps to measure bond-to-currency spillover",
+     "t": [
+      "Variable selection: Daily realized volatility of 2-year or 10-year bond yields and the volatility of a currency pair sensitive to rate differentials, such as USD/JPY, and the dollar index if necessary.",
+      "Estimating a VAR on a rolling window and calculating the generalized variance decomposition for a multi-day horizon; in the generalized framework, variance decomposition is not sensitive to the ordering of variables.",
+      "Comparing windows before and after the rate announcement: If the 'from bonds to currency' share rises after the central bank's decision, the interest rate channel is active.",
+      "Controlling for the effect of volatility on correlation according to Forbes and Rigobon, so that a temporary jump in volatility is not mistaken for a structural change."
+     ]
+    },
+    {
+     "h": "Example on today's data: USD/JPY reaction and a hypothetical spillover table",
+     "t": [
+      "Step 1, instantaneous reaction: At the Fed announcement, the USD/JPY change was 0.33 yen or 0.20%; at the Bank of Japan announcement, the rebound from 161.00 to 161.30 was 0.19%. The difference in the expected rate path in futures is also 0.50 percentage points.",
+      "Step 2, hypothetical variance decomposition table (percent, 10-day horizon) for three markets: bonds, currency, and stocks: Bond row: 80 from itself, 12 from currency, 8 from stocks. Currency row: 25 from bonds, 65 from itself, 10 from stocks. Stock row: 15 from bonds, 5 from currency, 80 from itself. The sum of cross-shares is 75 and the total spillover is 25.0%.",
+      "Step 3, directional spillover: Bonds give 40 units to others and take 20 units, so its net spillover is 20 and it is a 'net transmitter.' Currency gives 17 units and takes 35 units, so its net spillover is -18 and it is a 'net receiver.'",
+      "Step 4, interpretation: If in the window after the two December decisions, the 'currency from bonds' cell rises above the hypothetical level of Step 2, the interest rate shock has become the main channel of currency volatility; these numbers are hypothetical and only demonstrate the method."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The spillover index is sensitive to window length, forecast horizon, and the number of VAR lags; test the result with several different settings and do not report only the best number.",
+      "USD/JPY trades in a range where Japanese authorities have intervened before; currency intervention is a shock that does not come from the bond market and can distort the spillover table. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you calculated the realized volatility of bonds and currencies using the same method and frequency?",
+    "Have you used the generalized and order-independent version for variance decomposition?",
+    "Have you compared the windows before and after the rate announcement separately?",
+    "Have you tested the sensitivity of the result to window length and forecast horizon?",
+    "Have you marked non-bond events like currency intervention in the sample period?"
+   ],
+   "mistakes": [
+    "Equating an increase in correlation with spillover, without correcting for the volatility level effect.",
+    "Using Cholesky variance decomposition, the result of which depends on the ordering of variables.",
+    "Drawing conclusions from a single event instead of systematically comparing several rate shocks.",
+    "Ignoring the difference in trading hours between the US bond market and the Asian currency market."
+   ],
+   "terms": [
+    [
+     "Volatility Spillover",
+     "A portion of a market's volatility that is explained by shocks in another market."
+    ],
+    [
+     "Forecast Error Variance Decomposition",
+     "Decomposing the forecast error variance of each VAR variable into the share of its own shocks and those of other variables."
+    ],
+    [
+     "Net Directional Spillover",
+     "The difference between the spillover a market gives to others and receives from them; positive means net transmitter."
+    ],
+    [
+     "Meteor Shower Hypothesis",
+     "The Engle, Ito, and Lin hypothesis that volatility spills over from one market to the next throughout the day."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی گواستنەوەی ناجێگیری لە بازاڕی قەرزەوە بۆ بازاڕی دراو لە کاتی شۆکی ڕێژەی سووددا",
+   "dek": "فێرکاریی چەندێتی‌کردنی گواستنەوەی ناجێگیری لە قەرزەوە بۆ دراو: تێبگە کە لە کاتی شۆکی ڕێژەی سووددا، ناجێگیری چۆن لە قازانجی قەرزەوە بۆ ڕێژەی دراوەکان دەگوازرێتەوە و چۆن بە خشتەی شیکاریی گۆڕانکاریی هەڵەی پێشبینی دەکرێت پشکی «گواستەرەوە» و «وەرگر» بە ژمارە دەرببڕدرێت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دوو بەرزکردنەوەی ڕێژەی سوود لە دە ڕۆژدا و یەن لە ئاستی 161",
+     "t": [
+      "فیدراڵ ڕیزێڤ لە 9ی دیسەمبەری 2026 بە دەنگێکی یەکگرتوو ڕێژەی سیاسەتی دراویی بۆ 4.00 تا 4.25 لەسەد بەرزکردەوە؛ USD/JPY پێش ڕاگەیاندنەکە 161.25 بوو و دەستبەجێ گەیشتە 161.58. نۆ ڕۆژ دواتر، بانکی ناوەندیی ژاپۆن ڕێژەکەی 25 خاڵی بنەڕەتی بۆ 1.5 لەسەد بەرزکردەوە و ئەم جووتە دراوە لە نزمترین ئاستی ڕۆژانەی 161.00 بۆ نزیکەی 161.30 گەڕایەوە.",
+      "لە بازاڕی قەرزدا، قازانجی 10 ساڵەی ئەمریکا لە هەفتەی بڕیارەکەی فیدراڵدا 13 خاڵی بنەڕەتی دابەزی و گەیشتە 4.88 لەسەد، لە کاتێکدا گرێبەستەکانی داهاتووی تێکڕای ڕێژەی 4.64 لەسەدیان تا ژوئەنی 2027 بەرامبەر بە 4.14 لەسەدی ئێستا نرخاند. لە داتای سایتەکەدا، قازانجی 10 ساڵە ڕۆژی 21ی دیسەمبەر لەسەر 5.02 لەسەد، پێنوێنی دۆلار لەسەر 106.16 و USD/JPY ڕۆژی 22ی دیسەمبەر لەسەر 161.684 داخرا."
+     ]
+    },
+    {
+     "h": "چەمک: گواستنەوەی ناجێگیری، گواستەرەوەی پوخت و وەرگری پوخت",
+     "t": [
+      "گواستنەوەی ناجێگیری (Volatility Spillover) واتە بەشێک لە ناجێگیریی بازاڕێک بتوانرێت بە هۆی شۆکەکانی بازاڕێکی ترەوە ڕوون بکرێتەوە. Engle، Ito و Lin دوو گریمانەیان لە بازاڕی دراودا خستە ڕکابەری یەکتر: «شەپۆلی گەرما» کە تێیدا ناجێگیری تەنها بە مێژووی هەمان بازاڕەوە بەندە، و «بارانی ئەستێرەیی» کە تێیدا ناجێگیری لە بازاڕێکەوە بۆ بازاڕێکی تر دەڕژێت؛ بەڵگەکانی ئەوان بەگشتی دژی شەپۆلی گەرما بوون.",
+      "Diebold و Yilmaz ئەم بیرۆکەیەیان کردە پێنوێنێکی شیاوی ژماردن: لە مۆدێلی خۆگۆڕانی ڤێکتۆری (VAR)دا، شیکاریی گۆڕانکاریی هەڵەی پێشبینی (Forecast Error Variance Decomposition) نیشان دەدات چ پشکێک لە گۆڕانکاریی هەڵەی پێشبینی هەر بازاڕێک لە شۆکەکانی بازاڕەکانی ترەوە دێت. کۆی ئەم پشکە تێکەڵانە «گواستنەوەی گشتی»یە و جیاوازیی ئەوەی بازاڕێک دەیداتە ئەوانی تر و لەوانی وەردەگرێت، «گواستنەوەی پوختی ئاڕاستەکراو»ە.",
+      "لە شۆکی ڕێژەی سووددا، کەناڵی گواستنەوە ڕوونە: قازانجی قەرز جیاوازیی ڕێژەی سوود دووبارە نرخاندن دەکاتەوە و ڕێژەی دراو، بەتایبەت لەو جووتانەی جیاوازیی ڕێژەی گەورەیان هەیە وەک USD/JPY، هەمان دووبارە نرخاندن بە پاشکەوتنێکی کەمەوە وەردەگرێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: گواستنەوە لە ئارامیدا سنووردار و لە قەیراندا بازدەرە",
+     "t": [
+      "Diebold و Yilmaz گواستنەوەی ناجێگیریی ڕۆژانەی نێوان بازاڕەکانی پشک، قەرز، دراو و کاڵای ئەمریکایان لە ژانویەی 1999 تا ژانویەی 2010 پێوانە کرد. گواستنەوەی نێوان بازاڕەکان تا قەیرانی دارایی 2007 زۆر سنووردار بوو و بە توندبوونی قەیرانەکە زیادی کرد؛ گرنگترین شەپۆل دوای ئیفلاسکردنی لێمان لە سێپتەمبەری 2008 لە بازاڕی پشکەوە گەیشتە بازاڕەکانی تر.",
+      "Andersen، Bollerslev، Diebold و Vega بە داتای لەحزەیی ڕێژەی دۆلار بەرامبەر دراوە سەرەکییەکان نیشانیان دا کە سەرسوڕمان لە ڕاگەیاندنە ئابوورییە گەورەکان دەبێتە هۆی بازدانی لەناکاو لە تێکڕای مەرجدارەی ڕێژەی دراو و کاردانەوەی بازاڕەکە نایەکسانە: هەواڵی خراپ کاریگەرییەکی گەورەتری لە هەواڵی باش هەیە.",
+      "Forbes و Rigobon هۆشداری دەدەن کە کۆئەندامی هاوبەشی (Correlation) بە ئاستی ناجێگیرییەوە بەندە؛ لە قۆناغە پڕ ناجێگیرییەکاندا، هاوبەشی تەنانەت بەبێ گۆڕانی پێکهاتەی پەیوەندیی نێوان بازاڕەکان بەرز دەبێتەوە. کەواتە بەرزبوونی هاوبەشیی قەرز و دراو دوای شۆکێک نابێت دەستبەجێ «گواستنەوە» ناوزەد بکرێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار هەنگاو بۆ پێوانەکردنی گواستنەوەی قەرز بۆ دراو",
+     "t": [
+      "هەڵبژاردنی گۆڕاوەکان: ناجێگیریی بەدیهاتووی ڕۆژانەی قازانجی قەرزی 2 یان 10 ساڵە و ناجێگیریی جووتە دراوێکی هەستیار بە جیاوازیی ڕێژە، وەک USD/JPY، و لە ئەگەری پێویستدا پێنوێنی دۆلار.",
+      "خەمڵاندنی VAR لەسەر پەنجەرەی خلیسکاو و ژماردنی شیکاریی گۆڕانکاریی گشتگیر بۆ ئاسۆی چەند ڕۆژە؛ لە چوارچێوەی گشتگیردا، شیکاریی گۆڕانکاری بە ڕیزبەندیی گۆڕاوەکان هەستیار نییە.",
+      "بەراوردکردنی پەنجەرەکانی پێش و پاش ڕاگەیاندنی ڕێژە: ئەگەر پشکی «لە قەرزەوە بۆ دراو» دوای بڕیاری بانکی ناوەندی بەرز بووەوە، کەناڵی ڕێژەی سوود چالاکە.",
+      "کۆنترۆڵکردنی کاریگەریی ناجێگیری لەسەر هاوبەشی بەپێی Forbes و Rigobon، تا بازدانی کاتیی ناجێگیری بە گۆڕانی پێکهاتەیی هەڵە لێک نەدرێتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: کاردانەوەی USD/JPY و خشتەیەکی گریمانەیی گواستنەوە",
+     "t": [
+      "هەنگاوی 1، کاردانەوەی لەحزەیی: لە ڕاگەیاندنی فیدراڵدا، گۆڕانی USD/JPY یەکسان بوو بە 0.33 یەن یان 0.20 لەسەد؛ لە ڕاگەیاندنی بانکی ژاپۆندا، گەڕانەوە لە 161.00 بۆ 161.30 یەکسان بوو بە 0.19 لەسەد. جیاوازیی ڕێڕەوی چاوەڕوانکراوی ڕێژە لە گرێبەستەکانی داهاتووشدا 0.50 خاڵی سەدییە.",
+      "هەنگاوی 2، خشتەی گریمانەیی شیکاریی گۆڕانکاری (لەسەد، ئاسۆی 10 ڕۆژ) بۆ سێ بازاڕی قەرز، دراو و پشک: ڕیزی قەرز: 80 لە خۆی، 12 لە دراو، 8 لە پشک. ڕیزی دراو: 25 لە قەرز، 65 لە خۆی، 10 لە پشک. ڕیزی پشک: 15 لە قەرز، 5 لە دراو، 80 لە خۆی. کۆی پشکە تێکەڵانە 75 و گواستنەوەی گشتی 25.0 لەسەد دەبێت.",
+      "هەنگاوی 3، گواستنەوەی ئاڕاستەکراو: قەرز 40 یەکە دەداتە ئەوانی تر و 20 یەکە وەردەگرێت، کەواتە گواستنەوەی پوختی 20یە و «گواستەرەوەی پوخت»ە. دراو 17 یەکە دەدات و 35 یەکە وەردەگرێت، کەواتە گواستنەوەی پوختی -18ە و «وەرگری پوخت»ە.",
+      "هەنگاوی 4، لێکدانەوە: ئەگەر لە پەنجەرەی پاش دوو بڕیارەکەی دیسەمبەردا، خانەی «دراو لە قەرز» لە ئاستی گریمانەیی هەنگاوی 2 بەرزتر بووەوە، شۆکی ڕێژەی سوود بووەتە کەناڵی سەرەکیی ناجێگیریی دراو؛ ئەم ژمارانە گریمانەیین و تەنها ڕێگاکە نیشان دەدەن."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "پێنوێنی گواستنەوە بە درێژیی پەنجەرە، ئاسۆی پێشبینی و ژمارەی پشووەکانی VAR هەستیارە؛ ئەنجامەکە بە چەند ڕێکخستنێکی جیاواز تاقی بکەرەوە و تەنها باشترین ژمارە ڕاپۆرت مەکە.",
+      "USD/JPY لە مەودایەکدا مامەڵەی پێوە دەکرێت کە بەرپرسانی ژاپۆن پێشتر دەستێوەردانیان تێدا کردووە؛ دەستێوەردانی دراوی شۆکێکە کە لە بازاڕی قەرزەوە نایەت و دەتوانێت خشتەی گواستنەوە تێک بدات. ئەم بابەتە فێرکارییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ناجێگیریی بەدیهاتووی قەرز و دراوت بە یەک ڕێگا و یەک فرێکوێنسی پێوانە کردووە؟",
+    "بۆ شیکاریی گۆڕانکاری لە وەشانی گشتگیر و سەربەخۆ لە ڕیزبەندی کەڵکت وەرگرتووە؟",
+    "پەنجەرەکانی پێش و پاش ڕاگەیاندنی ڕێژەت بە جیا بەراورد کردووە؟",
+    "هەستیاریی ئەنجام بە درێژیی پەنجەرە و ئاسۆی پێشبینیت تاقی کردووەتەوە؟",
+    "ڕووداوە نائەرزەکان وەک دەستێوەردانی دراوی لە ماوەی نموونەکەدا نیشانەت کردووە؟"
+   ],
+   "mistakes": [
+    "یەکزانینی بەرزبوونی هاوبەشی لەگەڵ گواستنەوە، بەبێ چاککردنی کاریگەریی ئاستی ناجێگیری.",
+    "بەکارهێنانی شیکاریی گۆڕانکاریی چۆڵسکی کە ئەنجامەکەی بە ڕیزبەندیی گۆڕاوەکانەوە بەندە.",
+    "دەرەنجامگرتن لە ڕووداوێکی تاک لە جیاتی بەراوردکردنی ڕێکخراوانەی چەند شۆکێکی ڕێژەی سوود.",
+    "پشتگوێخستنی جیاوازیی کاتەکانی مامەڵەی بازاڕی قەرزی ئەمریکا و بازاڕی دراوی ئاسیا."
+   ],
+   "terms": [
+    [
+     "Volatility Spillover",
+     "بەشێک لە ناجێگیریی بازاڕێک کە بە هۆی شۆکەکانی بازاڕێکی ترەوە ڕوون دەکرێتەوە."
+    ],
+    [
+     "Forecast Error Variance Decomposition",
+     "لێکجیاکردنەوەی گۆڕانکاریی هەڵەی پێشبینی هەر گۆڕاوێکی VAR بۆ پشکی شۆکەکانی خۆی و گۆڕاوەکانی تر."
+    ],
+    [
+     "Net Directional Spillover",
+     "جیاوازیی گواستنەوەیەک کە بازاڕێک دەیداتە ئەوانی تر و لەوانی وەریدەگرێت؛ ئەرێنی واتە گواستەرەوەی پوخت."
+    ],
+    [
+     "Meteor Shower Hypothesis",
+     "گریمانەی Engle، Ito و Lin کە ناجێگیری لە بازاڕێکەوە بۆ بازاڕی دواتر لە درێژایی ڕۆژدا دەڕژێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2097,5 +2267,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:03+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:08+00:00"
+  }
  }
 }

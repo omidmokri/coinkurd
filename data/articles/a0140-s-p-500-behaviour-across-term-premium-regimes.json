@@ -386,6 +386,176 @@
      "میانگین وزنی زمان دریافت جریان‌های نقدی سهام و معیار حساسیت قیمت آن به نرخ تنزیل."
     ]
    ]
+  },
+  "en": {
+   "title": "Analyzing the behavior of the S&P 500 index in different Term Premium regimes",
+   "dek": "A theoretical and practical guide to understanding whether an increase in 10-year yields stems from rate expectations or the term premium, and why this distinction is critical for valuing the S&P 500 in today's environment.",
+   "sections": [
+    {
+     "h": "Context: 5% yields, positive term premium, and expensive stocks",
+     "t": [
+      "The U.S. 10-year Treasury yield was recorded at 5.02% on December 21. Simultaneously, the S&P 500 closed at 7349.16, showing a 5.22% weekly gain and an 8.48% annual gain, while the VIX volatility index fell by approximately 52.63% over one month to 17.",
+      "The term premium estimate for the 10-year bond in the Kim-Wright model was 0.9048% on December 4, and the 10-year forward term premium reached 1.5353% on December 11. This means the market demands a positive compensation for holding long-term debt above the expected path of short-term rates.",
+      "On the other hand, the Shiller CAPE ratio was approximately 38.3 on December 11, more than double the historical average of 17.8; and analysts expect 16.4% earnings growth for 2027. The combination of a positive term premium and high valuations is exactly what makes regime differentiation necessary."
+     ]
+    },
+    {
+     "h": "Concept: Two identical 10-year yields with two different messages",
+     "t": [
+      "The nominal 10-year yield can be broken down into two components: the average expected short-term rate over the next ten years, and the term premium, which compensates for accepting rate and inflation risk over the long horizon. The term premium is not directly observable and is estimated from term structure models; the Kim-Wright model is a three-factor, arbitrage-free model fitted to Treasury yields since 1990.",
+      "For stocks, this distinction is decisive. If yields rise due to expectations of stronger growth, the numerator of the valuation—future earnings—also improves; however, if the rise comes from the term premium, only the discount rate has increased without any compensation in cash flows. In his American Finance Association presidential address, Cochrane calls the change in the discount rate the \"central question\" of asset pricing.",
+      "Negative or near-zero term premium regime: Typically periods of central bank bond buying or safe-haven demand; for example, the $1.725 trillion in purchases from December 2008 to March 2010 reduced the 10-year term premium by 38 to 82 basis points.",
+      "High and rising term premium regime: Periods such as July to October 2023, when the 10-year yield rose by more than 100 basis points and various models attributed a significant portion of that to the term premium."
+     ]
+    },
+    {
+     "h": "Research evidence: The term premium is cyclical and the stock-bond relationship is unstable",
+     "t": [
+      "Fama and French showed that expected returns on stocks and long-term bonds have a term premium with a business cycle pattern: low near peaks and high near troughs. Their general message is that expected returns are lower when economic conditions are strong and higher when they are weak.",
+      "Kim and Wright attributed a large portion of the decline in long-term yields after mid-2004 to the fall in the term premium and showed that about two-thirds of the nominal term premium decline was from the real term premium. Dai, Singleton, and Yang also used a regime-switching model to show that risk premium behavior differs significantly between high-volatility and low-volatility regimes.",
+      "Baele, Bekaert, and Inghelbrecht found that macroeconomic fundamentals play a small role in explaining the correlation between stock and bond returns; therefore, the correlation between these two assets must be measured separately in each regime, rather than assumed to be constant.",
+      "Term premium estimation is model-dependent: Three Federal Reserve system models have estimated this same concept at approximately 0.6%, 0.9%, and 1.3% on different dates. Regime classification should be tested with more than one model."
+     ]
+    },
+    {
+     "h": "Analytical framework: Regime classification and three questions for stocks",
+     "t": [
+      "Step 1: Decompose the 10-year yield into the rate expectation component and the term premium, and record the weekly change of each component separately.",
+      "Step 2: Define the regime using analytical thresholds; in this article, we use hypothetical thresholds of zero and one percent: below zero is \"compressed,\" between zero and one is \"normal,\" and above one is \"high-premium.\"",
+      "Step 3: Compare the cyclically adjusted earnings yield gap (inverse of CAPE) with the real bond yield; in a high-premium regime, this gap is the most sensitive valuation variable.",
+      "Step 4: View high-duration stocks separately. Dechow et al. showed that price volatility and stock beta are positively correlated with stock duration; therefore, an increase in the term premium tests growth and long-term-oriented stocks more severely."
+     ]
+    },
+    {
+     "h": "Example using today's data: Current regime and index sensitivity",
+     "t": [
+      "Step 1, approximate decomposition: With a 5.02% yield and a 0.9048% term premium, the rate expectation component is approximately 4.12%, and the term premium constitutes about 18.02% of the yield. Because the two numbers were recorded on different dates, this decomposition is approximate.",
+      "Step 2, determining the regime: The 0.9048% term premium is between the hypothetical thresholds of zero and one, so the regime is \"normal\"; however, the forward term premium is 1.5353%, which is 0.6305 percentage points higher, indicating that the market demands more compensation for the further horizon and the regime is close to the \"high-premium\" boundary.",
+      "Step 3, valuation gap: The CAPE-equivalent earnings yield is 2.61%, and the 10-year real yield was 2.84% on December 18; a gap of negative 0.23 percentage points. With the historical average CAPE, this earnings yield would be 5.62%. The 10-year real yield has also risen from 1.93% at the end of 2025 to 2.84%, an increase of 0.91 percentage points.",
+      "Step 4, hypothetical sensitivity: Assume the term premium rises by 0.5 percentage points and is fully transmitted to the stock discount rate, and the index's hypothetical duration is 20 years. The approximate decline is 10%, and the index reaches 7349.16 to approximately 6614.24. This same shock is much smaller for bonds, which have about a 4% price decline per 0.5 percentage point increase in yield."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "Full transmission of the term premium to the stock discount rate is a simplifying assumption; the equity risk premium can simultaneously move in the opposite direction. Research shows that predicting stock returns with valuation variables has limited explanatory power; Cochrane considers an R-squared of 9% to be \"not impressive.\"",
+      "The 10-year to 2-year spread was only 0.17 percentage points on December 18 (4.98 vs 4.81). A nearly flat curve can make the separation of expectations and premium unstable; update the regime with weekly data.",
+      "Regime classification is a tool for understanding conditions, not a timing signal; thresholds are arbitrary, and with a change in the term premium estimation model, the regime for a specific day can change. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you decomposed the change in the 10-year yield into the rate expectation component and the term premium?",
+    "Have you compared the term premium with more than one model (Kim-Wright, ACM)?",
+    "Have you recorded the date of each number so that the decomposition is not misleading due to asynchronous data?",
+    "Have you calculated the earnings yield gap and the real bond yield in the current regime?",
+    "Have you measured the sensitivity of high-duration stocks separately from the entire index?"
+   ],
+   "mistakes": [
+    "Equating every yield increase with bad news for stocks, without distinguishing its origin.",
+    "Relying on a single term premium model and ignoring estimation error.",
+    "Assuming a constant correlation between stocks and bonds in all regimes.",
+    "Using regime classification as a definitive entry or exit signal."
+   ],
+   "terms": [
+    [
+     "Term Premium",
+     "The additional compensation that an investor demands for holding long-term bonds instead of repeatedly rolling over short-term bonds."
+    ],
+    [
+     "CAPE",
+     "The ratio of price to the ten-year average of real earnings; its inverse is the cyclically adjusted earnings yield."
+    ],
+    [
+     "Equity duration",
+     "The weighted average time of receiving stock cash flows and a measure of its price sensitivity to the discount rate."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکردنەوەی ڕەفتاری پێنوێنی S&P 500 لە دۆخە جیاوازەکانی Term Premium",
+   "dek": "ڕێبەرێکی تیۆری و پراکتیکی بۆ ئەوەی تێبگەیت بەرزبوونەوەی سوودی قەرزە دە ساڵییەکان لە کام بەشەوە هاتووە، چاوەڕوانیی سوود یان قەرەبووی کاتی (Term Premium)، و بۆچی ئەم جیاکردنەوەیە بۆ هەڵسەنگاندنی S&P 500 لە دۆخی ئەمڕۆدا گرنگە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: سوودی 5 لەسەد، قەرەبووی کاتیی ئەرێنی و پشکی گران",
+     "t": [
+      "سوودی قەرزە دە ساڵییەکانی خەزێنەی ئەمریکا لە 21ی کانوونی یەکەم 5.02 لەسەد تۆمار کراوە. هاوکات S&P 500 بە 7349.16 خاڵ داخراوە کە گەشەی 5.22 لەسەدی هەفتانە و 8.48 لەسەدی ساڵانە نیشان دەدات و پێنوێنی گۆڕانکاری VIX بە 17 خاڵ لە ماوەی یەک مانگدا نزیکەی 52.63 لەسەد دابەزیوە.",
+      "خەمڵاندنی قەرەبووی کاتیی قەرزە دە ساڵییەکان لە مۆدێلی کیم-ڕایت لە 4ی کانوونی یەکەم 0.9048 لەسەد بوو و قەرەبووی کاتیی داهاتووی ساتەوەختی دە ساڵ دواتر لە 11ی کانوونی یەکەم گەیشتە 1.5353 لەسەد. واتە بازاڕ بۆ هەڵگرتنی قەرزی درێژخایەن، زیاتر لە ڕێڕەوی چاوەڕوانکراوی سوودی کورتخایەن، قەرەبووی ئەرێنی دەوێت.",
+      "لە لایەکی ترەوە، ڕێژەی CAPEی شیلەر لە 11ی کانوونی یەکەم نزیکەی 38.3 بوو، زیاتر لە دوو هێندەی تێکڕای مێژوویی 17.8؛ و شیکاران گەشەی 16.4 لەسەدی قازانج بۆ ساڵی 2027 چاوەڕوان دەکەن. تێکەڵەی قەرەبووی کاتیی ئەرێنی و هەڵسەنگاندنی بەرز، هەمان ئەو دۆخەیە کە جیاکردنەوەی دۆخەکان پێویست دەکات."
+     ]
+    },
+    {
+     "h": "چەمک: دوو سوودی دە ساڵیی یەکسان بە دوو پەیامی جیاواز",
+     "t": [
+      "سوودی ناوی دە ساڵیی دەکرێت بۆ دوو بەش دابەش بکرێت: تێکڕای سوودی کورتخایەنی چاوەڕوانکراو لە دە ساڵی داهاتوودا، و قەرەبووی کاتی کە قەرەبووی قبوڵکردنی مەترسیی سوود و هەڵاوسانە لە ئاسۆی درێژخایەندا. قەرەبووی کاتی بە ڕاشکاوی نابینرێت و لە مۆدێلەکانی پێکهاتەی کاتی خەمڵێندراوە؛ مۆدێلی کیم-ڕایت مۆدێلێکی سێ هۆکاریی بێ ئاربیتراژە کە لە 1990ەوە لەسەر سوودی خەزێنە ڕێکخراوە.",
+      "بۆ پشکەکان، ئەم جیاکردنەوەیە یەکلاکەرەوەیە. ئەگەر سوود بەهۆی چاوەڕوانیی گەشەی بەهێزترەوە بەرز ببێتەوە، ڕووی کەرتەکەی هەڵسەنگاندن واتە قازانجی داهاتووش باشتر دەبێت؛ بەڵام ئەگەر بەرزبوونەوەکە لە قەرەبووی کاتییەوە بێت، تەنها ڕێژەی دابەزین (discount rate) بەرز بووەتەوە و هیچ قەرەبوویەکی لە دراوی نەختینەدا نییە. کۆکرین لە وتاری سەرۆکایەتیی کۆمەڵەی دارایی ئەمریکادا گۆڕانی ڕێژەی دابەزین بە «پرسیاری ناوەندی»ی نرخاندنی سەرمایەکان ناودەبات.",
+      "دۆخی قەرەبووی کاتیی نەرێنی یان نزیک بە سفر: بەزۆری سەردەمەکانی کڕینی قەرز لەلایەن بانکی ناوەندی یان داواکاریی پەناگەی ئارام؛ بۆ نموونە کڕینەکانی 1.725 تریلیۆن دۆلاری کانوونی یەکەمی 2008 تا ئازاری 2010 قەرەبووی کاتیی دە ساڵیی نێوان 38 تا 82 خاڵی بنەڕەتی کەم کردەوە.",
+      "دۆخی قەرەبووی کاتیی بەرز و ڕوو لە زیادبوون: سەردەمەکانی وەک تەممووز تا تشرینی یەکەمی 2023 کە سوودی دە ساڵیی زیاتر لە 100 خاڵی بنەڕەتی بەرز بووەوە و مۆدێلە جۆراوجۆرەکان بەشێکی گرنگی ئەوەیان بۆ قەرەبووی کاتی گەڕاندەوە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: قەرەبووی کاتی خولاوە (cyclical)یە و پەیوەندیی پشک و قەرز ناجێگیرە",
+     "t": [
+      "فاما و فڕێنچ نیشانیان دا کە سوودی چاوەڕوانکراوی پشک و قەرزی درێژخایەن قەرەبووی ماوەی (maturity premium)ی لەگەڵ نەخشی خولی بازرگانیدا هەیە: نزیک لوتکەکان نزم و نزیک بنەکان بەرز. پەیامی گشتییان ئەوەیە کە سوودی چاوەڕوانکراو کاتێک دۆخی ئابووری بەهێزە کەمتر و کاتێک لاوازە زیاترە.",
+      "کیم و ڕایت بەشێکی گەورەی دابەزینی سوودە درێژخایەنەکانی دوای ناوەڕاستی 2004یان بۆ دابەزینی قەرەبووی کاتی گەڕاندەوە و نیشانیان دا نزیکەی دوو لەسەر سێی دابەزینی قەرەبووی کاتیی ناوی، لە قەرەبووی کاتیی ڕاستەقینەوە بووە. دای، سینگڵتۆن و یانگیش بە مۆدێلی گۆڕانی دۆخ نیشانیان دا ڕەفتاری قەرەبووی مەترسی لە دۆخە پڕ گۆڕان و کەم گۆڕانەکاندا جیاوازییەکی بەرچاوی هەیە.",
+      "بێڵ، بەکارت و ئینگلبێرشت بۆیان دەرکەوتووە کە بنەماکانی ئابووریی گشتی پشکێکی کەمیان لە ڕوونکردنەوەی پەیوەندیی سوودی پشک و قەرزدا هەیە؛ کەواتە پەیوەندیی ئەم دوو سەرمایەیە لە هەر دۆخێکدا دەبێت بە جیا هەڵبسەنگێنرێت، نەک جێگیر دابنرێت.",
+      "خەمڵاندنی قەرەبووی کاتی بە مۆدێلەوە بەستراوەتەوە: سێ مۆدێلی سیستەمی فیدراڵ ڕیزێڤ هەمان چەمک لە مێژووی جیاوازدا نزیکەی 0.6، 0.9 و 1.3 خاڵی سەدی خەمڵاندووە. دۆخبەندی دەبێت بە زیاتر لە مۆدێلێک تاقی بکرێتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: دۆخبەندی و سێ پرسیار بۆ پشکەکان",
+     "t": [
+      "هەنگاوی یەکەم: سوودی دە ساڵیی بۆ بەشی چاوەڕوانیی سوود و قەرەبووی کاتی دابەش بکە و گۆڕانی هەفتانەی هەر بەشێک بە جیا تۆمار بکە.",
+      "هەنگاوی دووەم: دۆخەکە بە ئاستەنگە شیکارییەکان پێناسە بکە؛ لەم وتارەدا ئاستەنگە گریمانەییەکانی سفر و یەک خاڵی سەدی بەکار دەهێنین: ژێر سفر «پەستێنراو»، نێوان سفر و یەک «ئاسایی»، سەرووی یەک «پڕ قەرەبوو».",
+      "هەنگاوی سێیەم: کەلێنی سوودی قازانجی ڕێکخراوی خولی (پێچەوانەی CAPE) لەگەڵ سوودی ڕاستەقینەی قەرز بەراورد بکە؛ لە دۆخی پڕ قەرەبوودا ئەم کەلێنە هەستیارترین گۆڕاوی هەڵسەنگاندنە.",
+      "هەنگاوی چوارەم: پشکەکان بە ماوەی (duration)ی بەرزەوە بە جیا ببینە. دیچۆ و هاوکارانی نیشانیان دا گۆڕانی نرخ و بێتای پشکەکان لەگەڵ ماوەی پشکەکان پەیوەندیی ئەرێنییان هەیە؛ کەواتە بەرزبوونەوەی قەرەبووی کاتی، پشکی گەشەسەندوو و درێژخایەن زیاتر تاقی دەکاتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: دۆخی ئێستا و هەستیاریی پێنوێن",
+     "t": [
+      "هەنگاوی 1، دابەشکردنی نزیکەیی: بە سوودی 5.02 لەسەد و قەرەبووی کاتیی 0.9048 لەسەد، بەشی چاوەڕوانیی سوود نزیکەی 4.12 لەسەد و قەرەبووی کاتی نزیکەی 18.02 لەسەدی سوودەکە پێک دەهێنێت. چونکە دوو ژمارەکە لە دوو مێژووی جیاوازدا تۆمار کراون، ئەم دابەشکردنە نزیکەییە.",
+      "هەنگاوی 2، دیاریکردنی دۆخ: قەرەبووی کاتیی 0.9048 لە نێوان ئاستەنگە گریمانەییەکانی سفر و یەکدایە، کەواتە دۆخەکە «ئاسایی»یە؛ بەڵام قەرەبووی کاتیی داهاتوو 1.5353 لەسەد و 0.6305 خاڵی سەدی بەرزترە و نیشان دەدات بازاڕ قەرەبووی زیاتری بۆ ئاسۆی دوورتر دەوێت و دۆخەکە نزیکە لە سنووری «پڕ قەرەبوو».",
+      "هەنگاوی 3، کەلێنی هەڵسەنگاندن: سوودی قازانجی هاوتای CAPE یەکسانە بە 2.61 لەسەد و سوودی ڕاستەقینەی دە ساڵیی لە 18ی کانوونی یەکەم 2.84 لەسەد بوو؛ کەلێنی نەرێنی 0.23 خاڵی سەدی. بە تێکڕای مێژوویی CAPE، هەمان سوودی قازانج 5.62 لەسەد دەبوو. سوودی ڕاستەقینەی دە ساڵیش لە 1.93 لەسەد لە کۆتایی 2025ەوە بۆ 2.84 لەسەد، واتە 0.91 خاڵی سەدی بەرز بووەتەوە.",
+      "هەنگاوی 4، هەستیاریی گریمانەیی: گریمانە بکە قەرەبووی کاتی 0.5 خاڵی سەدی بەرز ببێتەوە و بەتەواوی بۆ ڕێژەی دابەزینی پشک بگوازرێتەوە، و ماوەی گریمانەیی پێنوێن 20 ساڵ بێت. دابەزینی نزیکەیی 10 لەسەد دەبێت و پێنوێنی 7349.16 دەگاتە نزیکەی 6614.24. هەمان تەکان بۆ قەرزێک کە نزیکەی 4 لەسەد دابەزینی نرخی لە بەرامبەر 0.5 خاڵی سەدی بەرزبوونەوەی سووددا هەیە، زۆر بچووکترە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "گواستنەوەی تەواوی قەرەبووی کاتی بۆ ڕێژەی دابەزینی پشک گریمانەیەکی ئاسانکارانەیە؛ قەرەبووی مەترسیی پشک دەکرێت هاوکات بە ئاڕاستەی پێچەوانە بجوڵێت. توێژینەوەکان نیشان دەدەن پێشبینیکردنی سوودی پشک بە گۆڕاوەکانی هەڵسەنگاندن هێزی ڕوونکردنەوەی سنوورداری هەیە؛ کۆکرین کۆی دیاریکراوی 9 لەسەد بە «بەرچاو نییە» دەزانێت.",
+      "جیاوازیی دە ساڵیی و دوو ساڵیی لە 18ی کانوونی یەکەم تەنها 0.17 خاڵی سەدی بوو (4.98 بەرامبەر 4.81). چەماوەی نزیکەی تەخت دەکرێت دابەشکردنی چاوەڕوانی و قەرەبوو ناجێگیر بکات؛ دۆخەکە بە داتای هەفتانە نوێ بکەرەوە.",
+      "دۆخبەندی ئامرازی تێگەیشتن لە دۆخەکانە، نەک نیشانەی کات دیاریکردن؛ ئاستەنگەکان هەڵبژێردراون و بە گۆڕانی مۆدێلی خەمڵاندنی قەرەبووی کاتی، دۆخی ڕۆژێکی دیاریکراو دەکرێت بگۆڕێت. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "گۆڕانی سوودی دە ساڵیی بۆ بەشی چاوەڕوانیی سوود و قەرەبووی کاتی دابەش کردووە؟",
+    "قەرەبووی کاتی لەگەڵ زیاتر لە مۆدێلێک (کیم-ڕایت، ACM) بەراورد کردووە؟",
+    "مێژووی هەر ژمارەیەکت تۆمار کردووە تا دابەشکردنەکە بە داتای ناهاوکات هەڵە نەبێت؟",
+    "کەلێنی سوودی قازانج و سوودی ڕاستەقینەی قەرزت لە دۆخی ئێستادا ژماردووە؟",
+    "هەستیاریی پشکەکان بە ماوەی بەرزەوە بە جیا لە کۆی پێنوێنەکە هەڵسەنگاندووە؟"
+   ],
+   "mistakes": [
+    "بە یەکسان زانینی هەر بەرزبوونەوەیەکی سوود لەگەڵ هەواڵی خراپ بۆ پشکەکان، بەبێ جیاکردنەوەی سەرچاوەکەی.",
+    "پشت بەستن بە مۆدێلێکی قەرەبووی کاتی و پشتگوێخستنی هەڵەی خەمڵاندن.",
+    "گریمانەی پەیوەندیی جێگیر لە نێوان پشک و قەرز لە هەموو دۆخەکاندا.",
+    "بەکارهێنانی دۆخبەندی وەک نیشانەی یەکلاکەرەوەی چوونەژوورەوە یان دەرچوون."
+   ],
+   "terms": [
+    [
+     "Term Premium",
+     "قەرەبووی زیادەی کە وەبەرهێنەر بۆ هەڵگرتنی قەرزی درێژخایەن لە جیاتی درێژکردنەوەی بەردەوامی قەرزی کورتخایەن دەیەوێت."
+    ],
+    [
+     "CAPE",
+     "ڕێژەی نرخ بە تێکڕای دە ساڵەی قازانجی ڕاستەقینە؛ پێچەوانەکەی سوودی قازانجی ڕێکخراوی خولییە."
+    ],
+    [
+     "Equity duration",
+     "تێکڕای کێشراوی کاتی وەرگرتنی دراوی نەختینەی پشکەکان و پێوەری هەستیاریی نرخی ئەو بە ڕێژەی دابەزین."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2178,5 +2348,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:07:34+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:07:40+00:00"
+  }
  }
 }

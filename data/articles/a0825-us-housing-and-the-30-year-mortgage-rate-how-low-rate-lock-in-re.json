@@ -369,6 +369,174 @@
      "حق وام‌گیرندهٔ وام ثابت برای تسویهٔ زودهنگام که رفتار اوراق رهنی و نوسان نرخ‌ها را شکل می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "The U.S. Housing Market and the 30-Year Mortgage Rate: The Impact of Low-Rate Lock-in on Supply",
+   "dek": "Understand why a 7.15% mortgage rate reduces both housing demand and supply, how much research estimates the lock-in effect, and how to quantify the cost of abandoning a low-rate mortgage.",
+   "sections": [
+    {
+     "h": "Context: The 7.15% Mortgage Rate and Multi-Year Lows in Home Sales",
+     "t": [
+      "According to Freddie Mac, the average 30-year fixed-rate mortgage reached 7.15% on December 17, 2026; it was 7.23% the previous week and 6.21% a year ago. Meanwhile, the 10-year Treasury yield was recorded at 5.02% on 2026-12-21.",
+      "The National Association of Realtors (NAR) reported that existing home sales in November fell 6.2% from the previous month and 14.7% from a year ago. Inventory reached 1.50 million units with a 5.2-month supply (4.2 months in November 2025), and the median price was $409,400, a 0.1% annual decline.",
+      "In the stock market, the Russell 2000, which gives higher weight to small companies sensitive to financing costs, closed at 2695.66 on 2026-12-21. The question this article addresses is why prices are not crashing despite high rates and weak sales; the key answer is the \"mortgage lock-in\" effect."
+     ]
+    },
+    {
+     "h": "Concept: The Low-Rate Mortgage Lock-in and Its Effect on Housing Supply",
+     "t": [
+      "Almost all of the 50 million active mortgages in the U.S. have fixed rates, and most were locked in at rates significantly lower than current market rates. An owner who sells and buys another home loses their cheap mortgage and must borrow at the market rate; this opportunity cost deters them from selling (Mortgage Rate Lock-In).",
+      "The result is that high rates have two opposing effects simultaneously: they reduce demand by making monthly payments more expensive, but they also reduce supply by locking in sellers. This is why transaction volume falls, but prices do not necessarily follow suit.",
+      "This mechanism depends on contract structure. In Australia, where most mortgages have floating rates, policy rate hikes are quickly passed through to existing loans, and the lock-in effect does not manifest in the American fashion.",
+      "“When a home turns from shelter into an asset, a new generation must compete with investors just to have a roof; the housing crisis is, at heart, a crisis in the meaning of home.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Reduced Mobility, Lost Sales, and the Net Effect on Price",
+     "t": [
+      "Fonseca and Liu (Journal of Finance, 2024), using individual credit data, show that a one-percentage-point decrease in the gap between the locked-in rate at origination and the current rate reduces mobility by 9% overall, and by about 16% in the 2022–2024 period, and this relationship is asymmetric.",
+      "FHFA research (Butzer et al., 2024) estimates that for every percentage point the market rate is above the initial mortgage rate, the probability of selling decreases by 18.1%. The lock-in effect reduced sales of homes with fixed-rate mortgages by 57% in the fourth quarter of 2023 and prevented 1.33 million sales between the second quarter of 2022 and the fourth quarter of 2023. The reduction in supply pushed prices up by 5.7%, overcoming the direct effect of high rates (a 3.3% decrease).",
+      "Di Maggio et al. (American Economic Review, 2017) show that for adjustable-rate mortgages, a payment reduction of up to 50% increases car purchases by up to 35%; meaning the mortgage contract structure determines the channel through which monetary policy passes. Hanson (JFE, 2014) also notes that the prepayment option in fixed-rate mortgages changes the duration of mortgage-backed securities and amplifies interest rate volatility."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Measuring Lock-in Pressure in Monthly Data",
+     "t": [
+      "Rate Gap: Compare the current 30-year mortgage rate with the average rate of existing mortgages; each percentage point of the gap, according to FHFA estimates, reduces the probability of selling by about 18.1%.",
+      "Mortgage Spread relative to 10-year Treasuries: This gap shows what portion of the mortgage rate comes from the bond market and what portion comes from prepayment risk and credit premiums.",
+      "Supply Indicators: Read inventory and months of supply alongside sales volume; a simultaneous decline in sales and inventory is a sign of lock-in, not just weak demand.",
+      "Buyer Composition: The share of first-time buyers (31% in November) indicates what portion of demand depends on new mortgages at market rates."
+     ]
+    },
+    {
+     "h": "Example Using Current Data: The Cost of Abandoning a Low-Rate Mortgage",
+     "t": [
+      "Step 1, Spread: The 7.15% mortgage rate minus the 5.02% 10-year yield equals 2.13 percentage points. The mortgage rate is also 0.94 percentage points higher than it was a year ago.",
+      "Step 2, Hypothetical Household: A hypothetical mortgage balance of $300,000 with a hypothetical locked-in rate of 3.5%. The first-year interest (approximation without amortization) is $10,500, which reaches $21,450 at a 7.15% rate; this means $10,950 per year or about $912.5 per month in additional cost for moving.",
+      "Step 3, Probability of Sale: This household's rate gap is 3.65 percentage points. If we apply the 18.1% FHFA effect multiplicatively for three percentage points, the probability of sale reaches about 0.5494 times the base case, meaning a reduction of about 45.06%.",
+      "Step 4, Market: Inventory of 1.50 million units with a 5.2-month supply implies an implied annual sales rate of about 3.46 million units. In the FHFA research, the net effect of lock-in and high rates on price was 2.4 percentage points positive."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Research coefficients are not linear; Fonseca and Liu report an asymmetric relationship, and the effect in 2022–2024 (16%) was larger than the overall average (9%). Simple multiplication of coefficients for large gaps is only an approximate estimate.",
+      "Lock-in wears off over time: Job changes, marriage, divorce, and death create forced sales, and supply returns slowly even with high rates. Reading one month of data instead of a trend is a common error.",
+      "Do not directly generalize U.S. market results to markets with floating-rate mortgages; the contract structure changes the transmission channel. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you calculated the gap between the current mortgage rate and the average rate of existing mortgages?",
+    "Are you tracking the mortgage rate spread relative to the 10-year yield?",
+    "Have you read inventory and months of supply alongside sales volume?",
+    "Do you know the mortgage contract structure (fixed or floating) of the market under review?",
+    "Have you based your analysis on a multi-month trend instead of a single monthly report?"
+   ],
+   "mistakes": [
+    "Interpreting a decline in sales volume as a definitive sign of a price crash.",
+    "Applying research coefficients linearly to very large rate gaps.",
+    "Ignoring the mortgage spread and assuming the mortgage rate is only a function of the policy rate.",
+    "Generalizing the U.S. experience to markets where mortgages have floating rates."
+   ],
+   "terms": [
+    [
+     "Mortgage Rate Lock-In",
+     "Owners refraining from selling and moving because their existing mortgage rate is much lower than the current market rate."
+    ],
+    [
+     "Months' Supply",
+     "Inventory of listed homes divided by the monthly sales pace; the number of months it would take to sell the total inventory at the current speed."
+    ],
+    [
+     "Prepayment Option",
+     "The fixed-rate borrower's right to early repayment, which shapes the behavior of mortgage-backed securities and interest rate volatility."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "بازاڕی خانووبەرەی ئەمریکا و سوودی قەرزی ٣٠ ساڵە: کاریگەریی بەندبوونی قەرزە سوودکەمەکان لەسەر خستنەڕوو",
+   "dek": "تێبگە لەوەی بۆچی سوودی قەرزی ٧.١٥٪ هەم خواست و هەم خستنەڕووی خانووبەرە کەم دەکاتەوە، توێژینەوەکان چەند کاریگەریی بەندبوونەکەیان بە مەزەندە داناوە و چۆن تێچووی وازهێنان لە قەرزێکی سوودکەم هەژمار بکەین.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: سوودی قەرزی ٧.١٥٪ و فرۆشتنی خانووبەرە لە نزمترین ئاستی چەند ساڵەی خۆیدا",
+     "t": [
+      "بەپێی ڕاپۆرتی فرێدی ماک، تێکڕای سوودی قەرزی خانووبەرەی ٣٠ ساڵە بە سوودی جێگیر لە ١٧ی دیسەمبەری ٢٠٢٦ گەیشتە ٧.١٥٪؛ هەفتەی پێشوو ٧.٢٣٪ و ساڵێک لەمەوبەر ٦.٢١٪ بوو. هاوکات قازانجی بۆندەکانی ١٠ ساڵەی خەزێنە لە ٢٠٢٦-١٢-٢١ بە ٥.٠٢٪ تۆمار کرا.",
+      "کۆمەڵەی نیشتمانیی ڕاوێژکارانی خانووبەرەی ئەمریکا (NAR) ڕایگەیاند فرۆشتنی خانووەکانی ئێستا لە نۆڤەمبەر بەراورد بە مانگی پێشوو ٦.٢٪ و بەراورد بە ساڵی پێشوو ١٤.٧٪ دابەزیوە. کۆگاکراو گەیشتە ١.٥٠ ملیۆن یەکە و خستنەڕووی ٥.٢ مانگە (٤.٢ مانگ لە نۆڤەمبەری ٢٠٢٥) و ناوەندی نرخ بە دابەزینی ٠.١٪ی ساڵانە ٤٠٩٤٠٠ دۆلار بوو.",
+      "لە بازاڕی پشکەکاندا، ڕاسڵ ٢٠٠٠ کە کێشی زیاتر دەداتە کۆمپانیا بچووکەکان کە هەستیارن بە تێچووی دابینکردنی دارایی، لە ٢٠٢٦-١٢-٢١ لە ٢٦٩٥.٦٦ داخرا. پرسیاری ئەم وتارە ئەوەیە بۆچی لەگەڵ بوونی سوودی بەرز و فرۆشتنی لاواز، نرخەکان دانابەزن؛ وەڵامی سەرەکی «بەندبوونی قەرز»ە."
+     ]
+    },
+    {
+     "h": "چەمک: بەندبوونی قەرزی سوودکەم و کاریگەرییەکەی لەسەر خستنەڕووی خانووبەرە",
+     "t": [
+      "نزیکەی هەموو ٥٠ ملیۆن قەرزی چالاکی خانووبەرە لە ئەمریکا سوودی جێگیریان هەیە و زۆربەیان بە سوودێک بەستراونەتەوە کە زۆر لە سوودی ئێستا نزمترە. خاوەن خانوویەک کە بیفرۆشێت و خانوویەکی تر بکڕێت، قەرزە هەرزانەکەی لەدەست دەدات و دەبێت بە سوودی بازاڕ قەرز وەربگرێت؛ ئەم تێچووی دەرفەتە ڕێگری لێ دەکات لە فرۆشتن (Mortgage Rate Lock-In).",
+      "ئەنجامەکە ئەوەیە کە سوودی بەرز هاوکات دوو کاریگەریی دژ بەیەکی هەیە: خواست بە گرانکردنی قیستەکان کەم دەکاتەوە، بەڵام خستنەڕوویش بە بەندکردنی فرۆشیاران کەم دەکاتەوە. هەر بۆیە قەبارەی مامەڵەکان دادەبەزێت بەڵام نرخەکان بە مەرج نییە لەگەڵیدا دابەزن.",
+      "ئەم میکانیزمە بەستراوەتەوە بە پێکهاتەی گرێبەستەکەوە. لە ئوسترالیا کە زۆربەی قەرزەکان سوودی گۆڕاویان هەیە، بەرزبوونەوەی سوودی سیاسەتی دراویی خێرا دەگوازرێتەوە بۆ قەرزە هەبووەکان و بەندبوون بە شێوە ئەمریکییەکەی دروست نابێت.",
+      "«کاتێک خانوو لە پەناگاوە دەبێتە سامان، نەوەی نوێ بۆ هەبوونی سەربانێک دەبێت لەگەڵ وەبەرهێنەران کێبڕکێ بکات؛ قەیرانی نیشتەجێبوون لە بنەڕەتدا قەیرانی مانای ماڵە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: کەمبوونەوەی گواستنەوە، فرۆشتنی لەدەستچوو و کاریگەریی کۆتایی لەسەر نرخ",
+     "t": [
+      "فۆنسێکا و لیو (Journal of Finance، ٢٠٢٤) بە داتاکانی متمانەی فرێدی نیشانی دەدەن یەک یەکەی سەدی دابەزین لە مەودای سوودی بەندکراو لە کاتی وەرگرتنی قەرز لە سوودی ئێستا، گواستنەوە بە گشتی ٩٪ و لە ماوەی ٢٠٢٢ تا ٢٠٢٤ نزیکەی ١٦٪ کەم دەکاتەوە و ئەم پەیوەندییە نایەکسانە.",
+      "توێژینەوەی FHFA (باتزەر و هاوکارانی، ٢٠٢٤) مەزەندە دەکات بەرامبەر بە هەر یەکەی سەدی کە سوودی بازاڕ لە سوودی سەرەتایی قەرز بەرزتر بێت، ئەگەری فرۆشتن ١٨.١٪ کەمدەبێتەوە. بەندبوون لە چارەکی چوارەمی ٢٠٢٣ فرۆشتنی خانووەکانی خاوەن قەرزی جێگیری ٥٧٪ کەم کردەوە و لە نێوان چارەکی دووەمی ٢٠٢٢ تا چارەکی چوارەمی ٢٠٢٣ ڕێگری لە ١.٣٣ ملیۆن فرۆشتن کرد. کەمبوونەوەی خستنەڕوو نرخەکانی ٥.٧٪ بەرز کردەوە و بەسەر کاریگەریی ڕاستەوخۆی سوودی بەرزدا (کەمبوونەوەی ٣.٣٪) زاڵ بوو.",
+      "دی ماجیۆ و هاوکارانی (American Economic Review، ٢٠١٧) نیشانی دەدەن لە قەرزەکان بە سوودی گۆڕاو، کەمبوونەوەی قیست تا ٥٠٪ کڕینی ئۆتۆمبێل تا ٣٥٪ بەرز دەکاتەوە؛ واتە شێوەی گرێبەستی قەرز دیاری دەکات سیاسەتی دراویی لە کام کەناڵەوە تێپەڕێت. هانسۆن (JFE، ٢٠١٤)یش بیر دەخاتەوە بژاردەی پێشوەختەدانەوە لە قەرزە جێگیرەکاندا، ماوەی بۆندە ڕەهنییەکان دەگۆڕێت و نائارامیی سوودی بانکی بەهێز دەکات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێوانی فشاری بەندبوون لە داتای مانگانەدا",
+     "t": [
+      "جیاوازیی سوود: سوودی ئێستای قەرزی ٣٠ ساڵە لەگەڵ تێکڕای سوودی قەرزە هەبووەکان بەراورد بکە؛ هەر یەکەی سەدی جیاوازی، بەپێی مەزەندەی FHFA، ئەگەری فرۆشتن نزیکەی ١٨.١٪ کەمدەکاتەوە.",
+      "سپریدی قەرز بەراورد بە بۆندەکانی ١٠ ساڵە: ئەم مەودایە نیشان دەدات چ بەشێکی سوودی قەرز لە بازاڕی بۆند و چ بەشێکی لە مەترسیی پێشوەختەدانەوە و قازانجی متمانە دێت.",
+      "نیشاندەرەکانی خستنەڕوو: کۆگاکراو و مانگەکانی خستنەڕوو لەپاڵ قەبارەی فرۆشتن بخوێنەرەوە؛ دابەزینی هاوکاتی فرۆشتن و کۆگاکراو نیشانەی بەندبوونە، نەک تەنها لاوازیی خواست.",
+      "پێکهاتەی کڕیاران: پشکی کڕیارانی جاری یەکەم (٣١٪ لە نۆڤەمبەر) نیشان دەدات چ بەشێکی خواست بەستراوەتەوە بە قەرزی نوێ بە سوودی بازاڕ."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: تێچووی وازهێنان لە قەرزێکی سوودکەم",
+     "t": [
+      "هەنگاوی یەکەم، سپرید: سوودی قەرزی ٧.١٥٪ کەمکردنی قازانجی ١٠ ساڵەی ٥.٠٢٪ یەکسانە بە ٢.١٣ یەکەی سەدی. سوودی قەرز بەراورد بە ساڵێک لەمەوبەریش ٠.٩٤ یەکەی سەدی بەرزترە.",
+      "هەنگاوی دووەم، خێزانی گریمانەیی: پاشماوەی قەرزی گریمانەیی ٣٠٠٠٠٠ دۆلار بە سوودی بەندکراوی گریمانەیی ٣.٥٪. سوودی ساڵی یەکەم (مەزەندە بەبێ دابەزاندن) ١٠٥٠٠ دۆلارە و بە سوودی ٧.١٥٪ دەگاتە ٢١٤٥٠ دۆلار؛ واتە ١٠٩٥٠ دۆلار لە ساڵێکدا یان نزیکەی ٩١٢.٥ دۆلار لە مانگێکدا تێچووی زیادە بۆ گواستنەوە.",
+      "هەنگاوی سێیەم، ئەگەری فرۆشتن: جیاوازیی سوودی ئەم خێزانە ٣.٦٥ یەکەی سەدییە. ئەگەر کاریگەریی ١٨.١٪ی FHFA بۆ سێ یەکەی سەدی بە شێوەی لێکدان جێبەجێ بکەین، ئەگەری فرۆشتن دەگاتە نزیکەی ٠.٥٤٩٤ی دۆخی بنەڕەتی، واتە کەمبوونەوەی نزیکەی ٤٥.٠٦٪.",
+      "هەنگاوی چوارەم، بازاڕ: کۆگاکراوی ١.٥٠ ملیۆن یەکە بە خستنەڕووی ٥.٢ مانگە واتە ڕێژەی ساڵانەی فرۆشتنی تێگەیشتوو نزیکەی ٣.٤٦ ملیۆن یەکە. لە توێژینەوەی FHFA کاریگەریی کۆتایی بەندبوون و سوودی بەرز لەسەر نرخ ٢.٤ یەکەی سەدی ئەرێنی بووە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "هاوکۆلکە توێژینەوەییەکان هێڵینین؛ فۆنسێکا و لیو پەیوەندییەکە بە نایەکسان ڕاپۆرت دەکەن و کاریگەرییەکە لە ٢٠٢٢ تا ٢٠٢٤ (١٦٪) گەورەتر بوو لە تێکڕای گشتی (٩٪). لێکدانی سادەی هاوکۆلکەکان لە جیاوازییە گەورەکاندا تەنها مەزەندەیەکی نزیکە.",
+      "بەندبوون بە تێپەڕبوونی کات دادەخورێت: گۆڕینی کار، هاوسەرگیری، جیابوونەوە و مردن فرۆشتنی ناچاری دروست دەکەن و خستنەڕوو تەنانەت بە سوودی بەرزیش بە هێواشی دەگەڕێتەوە. خوێندنەوەی داتای یەک مانگ لە جیاتی ڕەوت، هەڵەیەکی باوە.",
+      "ئەنجامەکانی بازاڕی ئەمریکا ڕاستەوخۆ مەبەستە بۆ ئەو بازاڕانەی قەرزی سوودی گۆڕاویان هەیە؛ پێکهاتەی گرێبەست کەناڵی گواستنەوە دەگۆڕێت. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "جیاوازیی سوودی ئێستای قەرز لەگەڵ تێکڕای سوودی قەرزە هەبووەکانت هەژمار کردووە؟",
+    "سپریدی سوودی قەرز بەراورد بە قازانجی ١٠ ساڵە دەخوێنیتەوە؟",
+    "کۆگاکراو و مانگەکانی خستنەڕوو لەپاڵ قەبارەی فرۆشتن خوێندراوەتەوە؟",
+    "پێکهاتەی گرێبەستی قەرز (جێگیر یان گۆڕاو)ی بازاڕی لێکۆڵینەوەکە دەزانیت؟",
+    "ڕەوتی چەند مانگەت لە جیاتی ڕاپۆرتێکی مانگانە کردووەتە بنەما؟"
+   ],
+   "mistakes": [
+    "لێکدانەوەی دابەزینی قەبارەی فرۆشتن وەک نیشانەی یەکلاکەرەوەی دابەزینی نرخ.",
+    "جێبەجێکردنی هێڵیی هاوکۆلکە توێژینەوەییەکان لەسەر جیاوازییە زۆر گەورەکانی سوود.",
+    "پشتگوێخستنی سپریدی قەرز و گریمانەی ئەوەی سوودی قەرز تەنها شوێنکەوتەی سوودی سیاسەتی دراوییە.",
+    "گشتاندنی ئەزموونی ئەمریکا بۆ ئەو بازاڕانەی قەرزەکانیان سوودی گۆڕاویان هەیە."
+   ],
+   "terms": [
+    [
+     "Mortgage Rate Lock-In",
+     "خۆبەدوورگرتنی خاوەن خانووەکان لە فرۆشتن و گواستنەوە بەو هۆیەی سوودی قەرزە هەبووەکەیان زۆر لە سوودی ئێستای بازاڕ نزمترە."
+    ],
+    [
+     "Months' Supply",
+     "کۆگاکراوی خانووە خستنەڕووکراوەکان دابەشکردنی خێرایی مانگانەی فرۆشتن؛ ژمارەی ئەو مانگانەی کە فرۆشتنی کۆی کۆگاکراو بە خێرایی ئێستا دەخایەنێت."
+    ],
+    [
+     "Prepayment Option",
+     "مافی قەرزوەرگر لە قەرزی جێگیر بۆ یەکلاکردنەوەی پێشوەختە کە ڕەفتاری بۆندە ڕەهنییەکان و نائارامیی سوودەکان دیاری دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1546,5 +1714,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:08:49+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:08:54+00:00"
+  }
  }
 }

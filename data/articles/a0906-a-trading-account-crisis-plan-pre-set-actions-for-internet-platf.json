@@ -348,6 +348,172 @@
      "توقف سامانهٔ کارگزار یا بورس که ثبت، تغییر یا لغو سفارش را برای همهٔ کاربران ناممکن می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Trading Account Crisis Plan: Pre-determining Actions for Internet, Platform, and Power Outages",
+   "dek": "A theoretical and practical guide to writing a trading account crisis plan: Learn how to adjust position sizing, server-side orders, and alternative pathways before an internet, platform, or power outage occurs, so that losses during the period of inaccessibility are pre-measured and limited.",
+   "sections": [
+    {
+     "h": "Context: Two platform outages in one week",
+     "t": [
+      "On December 15, 2026, Dukascopy Japan announced that trading on MT4 accounts was unavailable for approximately four hours, from roughly 12:30 PM to 4:20 PM Japan Standard Time. Two days later, the desktop version outage of Schwab's thinkorswim platform extended into a second day, with clients only able to access their accounts via the web version, mobile app, and the company's website; the cause has not yet been announced, and this incident followed a nearly two-week outage of the Principal Financial Group systems.",
+      "A year earlier, a data center cooling system failure halted CME exchange trading for over 11 hours: from major currency pairs on the EBS platform to WTI oil, Nasdaq 100, and gold futures. A market that had a daily average of 26.3 million contracts in October of that year had no tradable prices for hours."
+     ]
+    },
+    {
+     "h": "Concept: Business Continuity Plan at the account scale",
+     "t": [
+      "The trading account crisis plan is the individual version of the Business Continuity Plan that FINRA Rule 4370 requires of American brokers: data backup and recovery, identification of critical systems, alternative communication with customers and employees, an alternative physical location, and annual review. The individual trader defines these same elements for their three points of failure.",
+      "Internet outage: Your access is cut, but the market and broker are working. Platform outage: The broker or exchange is down, and you cannot place orders even with a stable internet connection. Power outage: Both of your layers, computer and modem, shut down. The common principle is 'pre-determination': the decision on what to do in each scenario is made and written down in calm conditions before a crisis.",
+      "“Tomorrow's risks look less like price crashes and more like lost access: a lost key, a frozen account, a contract that no longer executes. Managing future risk is managing access.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Broker outages change market behavior",
+     "t": [
+      "Eaton, Green, Roseman, and Wu in the Journal of Financial Economics (2022) used brokerage platform outages as a natural experiment. In stocks popular among retail investors, the Robinhood outage was associated with a decrease in order imbalance, increased liquidity, and reduced return volatility, whereas the opposite relationship held true after outages at traditional brokers.",
+      "Barber, Huang, Odean, and Schwarz in the Journal of Finance (2022) also showed that Robinhood outages disproportionately reduce trading in high-attention stocks. The message of these two studies for a crisis plan is clear: an outage is not a rare or marginal event, but one that occurs frequently enough for researchers to use it as a measurement tool.",
+      "The XTB experience, where according to Finance Magnates clients could not close positions for several hours, shows that the main risk is not the inability to enter, but the inability to exit."
+     ]
+    },
+    {
+     "h": "Analytical framework: Pre-determination table for three types of outages",
+     "t": [
+      "For every open position, place the stop-loss as a server-side order with the broker, not as an alert or script running on your computer; in an internet or power outage, only an order residing on the broker's server will function.",
+      "Test alternative access paths in advance: mobile internet or a secondary provider, the mobile and web versions of the platform, and the broker's telephone trading desk number. In the recent Schwab outage, client access was maintained precisely through these web and mobile channels.",
+      "Determine position size with an 'inaccessibility assumption': The loss from a large daily move during an outage period should not exceed the account risk limit, because in a platform outage, even a server-side order might not execute.",
+      "Keep an offline list: Open positions, volume, entry price, and stop-loss, updated at the end of each day and kept on paper or a phone, in accordance with the paper and electronic backup principle of Rule 4370.",
+      "Periodic review: At least once a year, and after any change in broker or equipment, test the plan with a deliberate internet disconnection exercise."
+     ]
+    },
+    {
+     "h": "Example using today's data: Bitcoin position sizing assuming inaccessibility",
+     "t": [
+      "Step 1, outage duration: The 12:30 PM to 4:20 PM interval is 230 minutes or about 3.83 hours; this matches the 'about four hours' reported.",
+      "Step 2, reference move: Bitcoin closed at 48033.77 on December 22, and its one-day change was 6.63%. A hypothetical $10,000 account with a hypothetical 0.1 Bitcoin position has a nominal value of $4803.38, and this one-day move would impact it by $318.46, or 3.18% of the account.",
+      "Step 3, allowed size: If the hypothetical loss limit during the inaccessibility period is 2% of the account, i.e., $200, the allowed nominal value becomes $3016.59 and the allowed volume becomes approximately 0.0628 Bitcoin.",
+      "Step 4, hypothetical backup power: A UPS with a 300 Wh battery and 0.8 efficiency, powering a modem and laptop with a total consumption of 70 watts, lasts about 3.43 hours; less than the 3.83-hour outage in Step 1. Therefore, full coverage of such an outage requires a larger battery or a mobile path."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "A server-side order does not help during a broker or exchange outage; in the CME outage, there were no tradable prices, and upon reopening, execution may occur with a price gap.",
+      "The VIX index closed at 17.0 on December 21, and its one-month change was -52.63%; current calm is no reason to abandon the plan, as outages usually occur on high-volume, high-volatility days. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Is the stop-loss for all open positions registered as a server-side order with the broker?",
+    "Have you tested the secondary internet path and the mobile version of the platform in the last month?",
+    "Are the telephone trading desk number and account number recorded somewhere offline?",
+    "Have you calculated the size of each position assuming inaccessibility during a large daily move?",
+    "Is the offline list of positions updated today?",
+    "Have you measured the backup power duration based on the actual consumption of your equipment?"
+   ],
+   "mistakes": [
+    "Relying on price alerts or bots on a personal computer instead of server-side orders.",
+    "Testing the alternative path only on the day of a crisis, when the password or mobile app is not up to date.",
+    "Writing a plan without a clear decision table, which leads to emotional decision-making at the moment of an outage.",
+    "Equating a personal internet outage with a platform outage; the solution for the former is within your reach, while the latter is not."
+   ],
+   "terms": [
+    [
+     "Business Continuity Plan",
+     "A plan that specifies before a crisis how critical systems are backed up, replaced, and recovered."
+    ],
+    [
+     "Server-Side Order",
+     "An order that is maintained and executed on the broker or exchange server and is not dependent on the trader's computer being powered on."
+    ],
+    [
+     "Platform Outage",
+     "A halt in the broker or exchange system that makes registering, changing, or canceling orders impossible for all users."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "بەرنامەی قەیرانی هەژماری مامەڵەکردن: پێشوەختە دیاریکردنی هەنگاوەکان لە کاتی پچڕانی ئینتەرنێت، پلاتفۆرم و کارەبا",
+   "dek": "ڕێنمایی تیۆری و کردەیی بۆ نووسینی بەرنامەی قەیرانی هەژماری مامەڵەکردن: فێربن چۆن پێش پچڕانی ئینتەرنێت، پلاتفۆرم یان کارەبا، قەبارەی پۆزیسیۆن، فەرمانەکانی سەر سێرڤەر و ڕێگە چارە جێگرەوەکان بە جۆرێک ڕێکبخەن کە زیانی ماوەی بێدەستڕاگەیشتن پێشوەختە پێوانە و سنووردار کرابێت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دوو پچڕانی پلاتفۆرم لە یەک هەفتەدا",
+     "t": [
+      "لە ١٥ی دیسەمبەری ٢٠٢٦ کۆمپانیای Dukascopy ژاپۆن ڕایگەیاند مامەڵەکردن لەسەر هەژمارەکانی MT4 بۆ نزیکەی چوار کاتژمێر، لە نزیکەی ١٢:٣٠ تا ٤:٢٠ی پاشنیوەڕۆ بە کاتی ژاپۆن، لەبەردەست نەبووە. دوو ڕۆژ دواتر، پچڕانی وەشانی دێسکتۆپی پلاتفۆرمی thinkorswim-ی کۆمپانیای Schwab گەیشتە ڕۆژی دووەم و کڕیاران تەنها لە ڕێگەی وەشانی وێب و مۆبایل و ماڵپەڕی کۆمپانیاکە دەستیان پێی ڕادەگەیشت؛ هۆکارەکەی هێشتا ڕانەگەیەندراوە و ئەم ڕووداوە دوای پچڕانی نزیک بە دوو هەفتەیی سیستەمەکانی Principal Financial Group ڕوویدا.",
+      "ساڵێک پێشتر، تێکچوونی سیستەمی ساردکەرەوەی ناوەندی داتا، مامەڵەکانی بۆرسەی CME-ی بۆ زیاتر لە ١١ کاتژمێر ڕاگرت: لە جووتە دراوە سەرەکییەکان لەسەر پلاتفۆرمی EBS تا گرێبەستەکانی داهاتووی نەوتی WTI، ناسداک ١٠٠ و زێڕ. بازاڕێک کە لە ئۆکتۆبەری هەمان ساڵدا تێکڕای ڕۆژانەی ٢٦.٣ ملیۆن گرێبەستی هەبوو، بۆ چەندین کاتژمێر نرخی مامەڵەکردنی نەبوو."
+     ]
+    },
+    {
+     "h": "چەمک: بەرنامەی بەردەوامیی کار لە ئاستی یەک هەژمار",
+     "t": [
+      "بەرنامەی قەیرانی هەژماری مامەڵەکردن وەشانی تاکەکەسیی هەمان بەرنامەی بەردەوامیی کار (Business Continuity Plan)ـە کە یاسای ٤٣٧٠ی دەزگای چاودێری FINRA لە بریکارە ئەمریکییەکان دەخوازێت: پشتیوانیکردنی داتا و گەڕاندنەوەی، ناسینەوەی سیستەمە گرنگەکان، پەیوەندیی جێگرەوە لەگەڵ کڕیار و کارمەندان، شوێنی فیزیکیی جێگرەوە و پێداچوونەوەی ساڵانە. مامەڵەکاری تاکەکەسی هەمان ئەم توخمانە بۆ سێ خاڵی شکستەکەی خۆی دیاری دەکات.",
+      "پچڕانی ئینتەرنێت: دەستڕاگەیشتنی تۆ پچڕاوە بەڵام بازاڕ و بریکار کار دەکەن. پچڕانی پلاتفۆرم: بریکار یان بۆرسە لە کار کەوتووە و تەنانەت بە ئینتەرنێتی ساغیشەوە ناتوانیت فەرمان بدەیت. پچڕانی کارەبا: هەردوو چینی تۆ، کۆمپیوتەر و مۆدێم، دەکوژێنەوە. بنەمای هاوبەش «پێشوەختە دیاریکردن»ـە: بڕیاردان لەسەر ئەوەی لە هەر حاڵەتێکدا چی بکەیت، لە ئارامیدا و پێش قەیران دەگیرێت و دەنووسرێت.",
+      "«ڕیسکەکانی سبەی کەمتر لە داڕمانی نرخ دەچن و زیاتر لە بڕانی دەستڕاگەیشتن: کلیلی ونبوو، هەژماری داخراو، گرێبەستێک کە ئیتر جێبەجێ نابێت. بەڕێوەبردنی ڕیسکی داهاتوو، بەڕێوەبردنی دەستڕاگەیشتنە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: پچڕانی بریکار ڕەفتاری بازاڕ دەگۆڕێت",
+     "t": [
+      "Eaton، Green، Roseman و Wu لە Journal of Financial Economics (2022) پچڕانی پلاتفۆرمی بریکارییان وەک تاقیکردنەوەیەکی سروشتی بەکارهێنا. لە پشکە بەناوبانگەکان لای وەبەرهێنەرانی ورد، پچڕانی Robinhood هاوڕێ بوو لەگەڵ کەمبوونەوەی ناهاوسەنگیی فەرمانەکان، زیادبوونی نەقدینەیی و کەمبوونەوەی گۆڕانکاریی قازانج، لە کاتێکدا دوای پچڕانی بریکارە نەریتییەکان پەیوەندیی پێچەوانە هەبوو.",
+      "Barber، Huang، Odean و Schwarz لە Journal of Finance (2022)ـیش نیشانیان دا پچڕانی Robinhood مامەڵەی پشکە سەرنجڕاکێشەکان بە ڕێژەیەکی نادادپەروەرانە کەم دەکاتەوە. پەیامی ئەم دوو توێژینەوەیە بۆ بەرنامەی قەیران ڕوونە: پچڕان ڕووداوێکی دەگمەن و پەراوێزی نییە، بەڵکو ئەوەندە دووبارە دەبێتەوە کە توێژەران وەک ئامرازێک بۆ پێوانەکردن بەکاریان هێناوە.",
+      "ئەزموونی XTB کە بەپێی ڕاپۆرتی Finance Magnates کڕیارەکانی چەند کاتژمێرێک نەیانتوانی پۆزیسیۆنەکان دابخەن، نیشانی دەدات مەترسیی سەرەکی نەک نەتوانین لە چوونەژوورەوە، بەڵکو نەتوانین لە دەرچوونە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: خشتەی پێشوەختە دیاریکردن بۆ سێ جۆر پچڕان",
+     "t": [
+      "بۆ هەر پۆزیسیۆنێکی کراوە، سنووری زیان (Stop Loss) بە شێوەی فەرمانی سەر سێرڤەر (Server-Side) لای بریکار تۆمار بکە، نەک ئاگادارکەرەوە یان سکریپتێک کە لەسەر کۆمپیوتەرەکەت جێبەجێ دەبێت؛ لە پچڕانی ئینتەرنێت یان کارەبادا، تەنها ئەو فەرمانە کار دەکات کە لەسەر سێرڤەری بریکار دانیشتووە.",
+      "ڕێگەی جێگرەوەی دەستڕاگەیشتن پێشوەختە تاقی بکەرەوە: ئینتەرنێتی مۆبایل یان ئۆپەراتۆری دووەم، وەشانی مۆبایل و وێبی پلاتفۆرم و ژمارەی مێزی مامەڵەی تەلەفۆنیی بریکار. لە پچڕانی ئەم دواییەی Schwab، دەستڕاگەیشتنی کڕیاران بە وردی لە ڕێگەی هەمان ڕێگە وێبی و مۆبایلەکانەوە پارێزرا.",
+      "قەبارەی پۆزیسیۆن بە «گریمانەی بێدەستڕاگەیشتن» دیاری بکە: زیانی جوڵەیەکی گەورەی ڕۆژانە لە ماوەی پچڕاندا نابێت لە سنووری مەترسیی هەژمار زیاتر بێت، چونکە لە پچڕانی پلاتفۆرمدا تەنانەت فەرمانی سەر سێرڤەریش لەوانەیە جێبەجێ نەبێت.",
+      "لیستی ئۆفلاین هەڵبگرە: پۆزیسیۆنە کراوەکان، قەبارە، نرخی چوونەژوورەوە و سنووری زیان، نوێکراوە لە کۆتایی هەر ڕۆژێکدا و لەسەر کاغەز یان تەلەفۆن، بەپێی بنەمای پشتیوانیکردنی کاغەزی و ئەلیکترۆنیی یاسای ٤٣٧٠.",
+      "پێداچوونەوەی خولی: بەلایەنی کەمەوە ساڵی جارێک، و دوای هەر گۆڕانکارییەکی بریکار یان کەرەستەکان، بەرنامەکە بە مەشقێکی پچڕانی بە ئەنقەستی ئینتەرنێت تاقی بکەرەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: قەبارەی پۆزیسیۆنی بیتکۆین بە گریمانەی بێدەستڕاگەیشتن",
+     "t": [
+      "هەنگاوی ١، ماوەی پچڕان: مەودای ١٢:٣٠ تا ٤:٢٠ی پاشنیوەڕۆ یەکسانە بە ٢٣٠ خولەک یان نزیکەی ٣.٨٣ کاتژمێر؛ واتە «نزیکەی چوار کاتژمێر»ـی ڕاگەیەندراو.",
+      "هەنگاوی ٢، جوڵەی سەرچاوە: بیتکۆین لە داتای ماڵپەڕی ڕۆژی ٢٢ی دیسەمبەر لەسەر ٤٨٠٣٣.٧٧ داخرا و گۆڕانکاریی ڕۆژانەکەی ٦.٦٣٪ بوو. هەژماری گریمانەیی ١٠٠٠٠ دۆلاری بە پۆزیسیۆنی گریمانەیی ٠.١ بیتکۆین، بەهای ئەسمیی ٤٨٠٣.٣٨ دۆلاری هەیە و هەمان جوڵەی ڕۆژانە ٣١٨.٤٦ دۆلار، واتە ٣.١٨٪ی هەژمار، کاریگەری دەبێت.",
+      "هەنگاوی ٣، قەبارەی ڕێگەپێدراو: ئەگەر سنووری گریمانەیی زیان لە ماوەی بێدەستڕاگەیشتندا ٢٪ی هەژمار، واتە ٢٠٠ دۆلار بێت، بەهای ئەسمیی ڕێگەپێدراو دەبێتە ٣٠١٦.٥٩ دۆلار و قەبارەی ڕێگەپێدراو نزیکەی ٠.٠٦٢٨ بیتکۆین دەبێت.",
+      "هەنگاوی ٤، کارەبای پشتیوانیی گریمانەیی: یەک UPS بە پاتریی ٣٠٠ وات-کاتژمێر و بەرهەمداریی ٠.٨ کە مۆدێم و لاپتۆپ بە بەکارهێنانی کۆی ٧٠ وات تێر دەکات، نزیکەی ٣.٤٣ کاتژمێر دەمێنێتەوە؛ کەمتر لە ٣.٨٣ کاتژمێری پچڕانی هەنگاوی ١. کەواتە داپۆشینی تەواوی پچڕانێکی وا پێویستی بە پاتریی گەورەتر یان ڕێگەی مۆبایل هەیە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "فەرمانی سەر سێرڤەر لە پچڕانی خودی بریکار یان بۆرسەدا یارمەتی نادات؛ لە پچڕانی CME هیچ نرخێکی مامەڵەکردن نەبوو و دوای کردنەوەی، جێبەجێکردن لەوانەیە بە کەلێنی نرخ ئەنجام بدرێت.",
+      "پێنوێنی VIX ڕۆژی ٢١ی دیسەمبەر لەسەر ١٧.٠ داخرا و گۆڕانکاریی مانگانەکەی -٥٢.٦٣٪ بوو؛ ئارامیی ئێستا هۆکار نییە بۆ وازهێنان لە بەرنامەکە، چونکە پچڕانەکان بەزۆری لە ڕۆژە قەرەباڵغ و پڕگۆڕانکارییەکاندا ڕوودەدەن. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "سنووری زیانی هەموو پۆزیسیۆنە کراوەکان بە شێوەی فەرمانی سەر سێرڤەر لای بریکار تۆمار کراوە؟",
+    "ڕێگەی ئینتەرنێتی دووەم و وەشانی مۆبایلی پلاتفۆرمت لە مانگی ڕابردوودا تاقی کردووەتەوە؟",
+    "ژمارەی مێزی مامەڵەی تەلەفۆنی و ژمارەی هەژمار لە شوێنێکی ئۆفلاین تۆمار کراوە؟",
+    "قەبارەی هەر پۆزیسیۆنێکت بە گریمانەی بێدەستڕاگەیشتن لە جوڵەیەکی گەورەی ڕۆژانەدا حیساب کردووە؟",
+    "لیستی ئۆفلاینی پۆزیسیۆنەکان ئەمڕۆ نوێ کراوەتەوە؟",
+    "کاتی مانەوەی کارەبای پشتیوانیت بە بەکارهێنانی ڕاستەقینەی کەرەستەکان پێوانە کردووە؟"
+   ],
+   "mistakes": [
+    "پشت بەستن بە ئاگادارکەرەوەی نرخ یان ڕۆبۆت لەسەر کۆمپیوتەری کەسی لە جیاتی فەرمانی سەر سێرڤەر.",
+    "تاقیکردنەوەی ڕێگەی جێگرەوە تەنها لە ڕۆژی قەیراندا، کاتێک وشەی نهێنی یان ئەپڵیکەیشنی مۆبایل نوێ نییە.",
+    "نووسینی بەرنامە بەبێ خشتەی بڕیاری دیاریکراو، کە لە ساتی پچڕاندا دەبێتە هۆی بڕیاردانی سۆزداری.",
+    "بە یەک زانینی پچڕانی ئینتەرنێتی کەسی لەگەڵ پچڕانی پلاتفۆرم؛ چارەسەری یەکەمیان لەبەردەستی تۆدایە و دووەمیان نا."
+   ],
+   "terms": [
+    [
+     "Business Continuity Plan",
+     "بەرنامەیەک کە پێش قەیران دیاری دەکات سیستەمە گرنگەکان چۆن پشتیوانی، جێگرەوە و گەڕاندنەوەیان بۆ دەکرێت."
+    ],
+    [
+     "Server-Side Order",
+     "فەرمانێک کە لەسەر سێرڤەری بریکار یان بۆرسە دەهێڵدرێتەوە و جێبەجێ دەکرێت و بە داگیرسانی کۆمپیوتەری مامەڵەکارەوە بەند نییە."
+    ],
+    [
+     "Platform Outage",
+     "ڕاوەستانی سیستەمی بریکار یان بۆرسە کە تۆمارکردن، گۆڕانکاری یان هەڵوەشاندنەوەی فەرمان بۆ هەموو بەکارهێنەران ئەستەم دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1506,5 +1672,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:02+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:08+00:00"
+  }
  }
 }

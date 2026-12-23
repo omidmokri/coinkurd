@@ -476,6 +476,174 @@
      "فاصلهٔ پارامتر برآوردشده از مقدار واقعی که بهینه‌ساز میانگین-واریانس آن را تقویت می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Estimation Error in Portfolio Optimization: Ledoit-Wolf Covariance Matrix Shrinkage",
+   "dek": "An educational guide on quantifying estimation error in sample covariance matrices and the Ledoit-Wolf shrinkage method: why mean-variance optimizers amplify errors, how shrinkage pulls extreme coefficients toward the center, and what difference it makes for estimated versus actual risk on today's data.",
+   "sections": [
+    {
+     "h": "Context: The covariance that halved in a week",
+     "t": [
+      "The VIX index closed at approximately 26 on December 10, at the 93.8th percentile of the past year, and according to FRED data, it fell from 25.40 on December 15 to 17.00 on December 21. In terms of variance, the scale of priced-in risk for U.S. equities halved in less than a week.",
+      "In the same period, according to site records, the S&P 500 rose 5.22% in a week and gold changed by -3.5%; the 10-year Treasury yield is at 5.02%. A portfolio that calculates its weights based on the covariance of the past few weeks works with an input that is itself shifting.",
+      "The question of this article: When the covariance matrix is estimated with error, what does optimization do, and how does Ledoit-Wolf shrinkage mitigate this error?"
+     ]
+    },
+    {
+     "h": "Concept: The optimizer is an error maximizer",
+     "t": [
+      "Mean-variance optimization requires the inverse of the covariance matrix. When the number of assets is large relative to the number of observations, the sample matrix is usually not well-conditioned and may not even be invertible; inverting such a matrix amplifies estimation error. The optimizer specifically targets correlations that have been randomly estimated as excessively negative or positive.",
+      "Shrinkage is the optimal weighted average of two estimators: the sample matrix, which is unbiased but high-variance, and a structured target matrix, which is biased but stable. Ledoit and Wolf in 2003 used the single-factor market matrix as the target, and in 2004, the scaled identity matrix; its general form is (1 minus α) times the sample matrix plus α times the target, and the optimal coefficient α is calculated using their closed-form formula.",
+      "The geometric effect of shrinkage is that it improves the ratio of the smallest to largest eigenvalue and pulls extreme coefficients toward central values; these are the very coefficients that cause the most damage to the optimizer.",
+      "“Models understand the past well, because the past can no longer change itself.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Shrinkage, Constraints, and Simplicity",
+     "t": [
+      "Ledoit and Wolf (2003, Journal of Empirical Finance), using NYSE and AMEX stock returns from 1972 to 1995, showed that portfolios selected with a shrunk matrix have significantly lower out-of-sample variance. In the paper \"Honey, I Shrunk the Sample Covariance Matrix,\" they explicitly wrote that no one should use the sample covariance matrix for portfolio optimization, and that shrinkage significantly increases the realized information ratio.",
+      "Jagannathan and Ma (2003, Journal of Finance) showed that applying a non-negative weight constraint, even if theoretically \"wrong,\" reduces the risk of the estimated optimal portfolio, and with this constraint, the sample matrix performs as well as factor and shrinkage estimators; meaning the constraint is also a form of implicit shrinkage.",
+      "DeMiguel, Garlappi, and Uppal (2009, Review of Financial Studies) found that none of 14 models across seven datasets consistently outperformed the 1/N equal-weight rule; the estimation window required for the mean-variance strategy to outperform was about 3000 months for 25 assets and 6000 months for 50 assets. Longin and Solnik (2001) also observed that correlation increases in bear markets; meaning the target parameter itself is not constant."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four steps for a reliable covariance matrix",
+     "t": [
+      "Calculate the parameter-to-data ratio: An N-asset matrix has N(N+1)/2 independent parameters; if this number is close to the total number of observations, the sample matrix is ill-conditioned.",
+      "Choose the shrinkage target appropriate for the portfolio: A single-factor matrix for stocks, a constant correlation matrix, or a scaled identity matrix for multi-asset portfolios.",
+      "Estimate the shrinkage coefficient using the closed-form formula, not by guessing; standard implementations calculate this coefficient automatically.",
+      "Compare the output against a simple benchmark: The 1/N portfolio and the portfolio with a non-negative weight constraint are two inexpensive and rigorous benchmarks."
+     ]
+    },
+    {
+     "h": "Example on today's data: U.S. stocks and gold with shrunk correlation",
+     "t": [
+      "Step 1, Problem Dimensions: For a hypothetical 50-asset portfolio with 60 monthly observations, the matrix has 1275 parameters and the total data is 3000 numbers; a ratio of 0.425. According to DeMiguel et al., for 50 assets, about 6000 months, or 500 years of data, is required.",
+      "Step 2, Inputs: We take the implied volatility of U.S. stocks from the VIX at 17.00% and assume gold volatility is 20%; thus, variances are 289 and 400, and the product of standard deviations is 340. Assume the short window estimated the sample correlation at -0.50, while the hypothetical long-term true correlation is 0.10. With a hypothetical shrinkage coefficient of 0.6 toward the 0.10 target, the shrunk correlation becomes 0.6 times 0.10 plus 0.4 times -0.50, which is -0.14.",
+      "Step 3, Minimum-variance stock weight: With sample correlation 570 divided by 1029, which is 0.5539, and with shrunk correlation 447.6 divided by 784.2, which is 0.5708. The weights are close; the main difference is in the risk estimate.",
+      "Step 4, Estimated versus actual risk: With sample correlation, portfolio variance is estimated at 84.26, but with true correlation, the same weights have a variance of 185.07; meaning the estimate shows only 0.455 of the actual risk. With shrunk correlation, the estimated variance is 144.52 and the actual is 184.50, and the ratio reaches 0.783. Shrinkage does not eliminate risk; it reduces the hidden optimism in the estimate."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Shrinkage reduces estimation error, but it does not predict regime shifts; correlation rises in a bear market, and any historical matrix, shrunk or not, is late at that moment.",
+      "Do not manually adjust the shrinkage coefficient to achieve a desired result; this replaces estimation error with data-mining error.",
+      "Do not equate improved out-of-sample variance with higher returns; Ledoit-Wolf evidence is about risk, and estimating expected returns is a separate and larger problem. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the ratio of the number of matrix parameters to the number of observations.",
+    "Choose a shrinkage target appropriate to the type of assets.",
+    "Compare the estimated portfolio risk with out-of-sample risk.",
+    "Benchmark the result against the 1/N portfolio and the portfolio with a non-negative weight constraint.",
+    "Review the estimation window with changes in the volatility regime."
+   ],
+   "mistakes": [
+    "Direct use of the sample covariance matrix in the optimizer.",
+    "Relying on the in-sample variance of the optimal portfolio as the true risk.",
+    "Assuming correlation remains constant in bear markets.",
+    "Manually adjusting the shrinkage coefficient based on past performance."
+   ],
+   "terms": [
+    [
+     "Shrinkage Estimator",
+     "The optimal weighted average of the sample matrix and a structured target matrix to reduce estimation error."
+    ],
+    [
+     "Well-Conditioned Matrix",
+     "A matrix whose inversion does not amplify estimation error."
+    ],
+    [
+     "Estimation Error",
+     "The distance of the estimated parameter from the true value, which the mean-variance optimizer amplifies."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "هەڵەی خەمڵاندن لە باشترکردنی پۆرتفۆلیۆدا: گرژکردنی ماتریسی کۆڤاریانسی Ledoit-Wolf",
+   "dek": "فێرکاریی پێوانەکردنی هەڵەی خەمڵاندن لە ماتریسی کۆڤاریانسی نموونەیی و ڕێگەی گرژکردنی لدویت-وۆڵف: بۆچی باشترکەری تێکڕا-ڤاریانس هەڵەکان گەورە دەکات، گرژکردن چۆن کۆئەندامە سنوورییەکان بەرەو ناوەند ڕادەکێشێت و لەسەر داتای ئەمڕۆ چ جیاوازییەک لە مەترسیی خەمڵێنراو و ڕاستەقینەدا دروست دەکات.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: کۆڤاریانسێک کە لە یەک هەفتەدا نیوە بوو",
+     "t": [
+      "شاخصی VIX لە ١٠ی کانوونی یەکەمدا لە دەوروبەری ٢٦ داخرا، کە دەکەوێتە سەدەی ٩٣.٨ی ساڵی ڕابردوو، و بەپێی داتاکانی FRED لە ٢٥.٤٠ لە ١٥ی کانوونی یەکەمدا گەیشتە ١٧.٠٠ لە ٢١ی کانوونی یەکەمدا. بە زمانی ڤاریانس، پێوەری مەترسیی نرخ بۆ دانراوی پشکەکانی ئەمریکا لە کەمتر لە هەفتەیەکدا بۆ کەمتر لە نیوە دابەزی.",
+      "لە هەمان ماوەدا، بەپێی تۆماری ماڵپەڕەکە، S&P 500 لە یەک هەفتەدا ٥.٢٢٪ بەرز بووەوە و زێڕ -٣.٥٪ گۆڕانکاری بەسەردا هات؛ سوودی قەواڵە ١٠ ساڵییەکان لەسەر ٥.٠٢٪ وەستاوە. پۆرتفۆلیۆیەک کە کێشەکانی لە کۆڤاریانسی چەند هەفتەی ڕابردوو هەژمار بکات، کار لەگەڵ داتایەک دەکات کە خۆی لە حاڵی گۆڕاندایە.",
+      "پرسیاری ئەم وتارە: کاتێک ماتریسی کۆڤاریانس بە هەڵە خەمڵێنرا، باشترکردن چی دەکات و گرژکردنی لدویت-وۆڵف چۆن ئەم هەڵەیە کۆنتڕۆڵ دەکات؟"
+     ]
+    },
+    {
+     "h": "چەمک: باشترکەر، گەورەکاری هەڵەیە",
+     "t": [
+      "باشترکردنی تێکڕا-ڤاریانس پێویستی بە پێچەوانەی ماتریسی کۆڤاریانس هەیە. کاتێک ژمارەی داراییەکان بەرامبەر بە ژمارەی بینینەکان زۆرە، ماتریسی نموونەیی بەزۆری «خۆ-ڕێکخراو» (Well-Conditioned) نییە و تەنانەت ڕەنگە نەتوانرێت پێچەوانە بکرێتەوە؛ پێچەوانەکردنی ماتریسێکی لەم جۆرە هەڵەی خەمڵاندن گەورە دەکات. باشترکەرەکە ڕاستەوخۆ دەچێتە سەر ئەو پەیوەندییانەی کە بە هەڵکەوت بە شێوەیەکی نەرێنی یان ئەرێنی زۆر خەمڵێنراون.",
+      "گرژکردن (Shrinkage) تێکڕای کێشراوی ئۆپتیمالی دوو خەمڵێنەرە: ماتریسی نموونەیی کە بێلایەنە بەڵام پڕ لە هەڵەیە و ماتریسێکی ئامانجی پێکهاتەیی کە لایەنگرە بەڵام جێگیرە. لدویت و وۆڵف لە ٢٠٠٣دا ئامانجەکەیان ماتریسی تاک-عاملی بازاڕ و لە ٢٠٠٤دا ماتریسی هاوتای پێوانەکراویان دانا؛ شێوە گشتییەکەی (١ کەمکردنەوەی α) لێکدانی ماتریسی نموونەیی لەگەڵ α لێکدانی ئامانجە و کۆئەندامی ئۆپتیمالی α بە هاوکێشەی داخراوی ئەوان هەژمار دەکرێت.",
+      "کاریگەری ئەندازەیی گرژکردن ئەوەیە کە ڕێژەی بچووکترین بۆ گەورەترین بەهای تایبەت باشتر دەکات و کۆئەندامە سنوورییەکان بەرەو بەها ناوەندییەکان ڕادەکێشێت؛ واتە هەمان ئەو کۆئەندامانەی کە زۆرترین زیان بە باشترکەرەکە دەگەیەنن.",
+      "«مۆدێلەکان ڕابردوو باش تێدەگەن، چونکە ڕابردوو ئیتر ناتوانێت خۆی بگۆڕێت.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: گرژکردن، بەربەست و سادەیی",
+     "t": [
+      "لدویت و وۆڵف (٢٠٠٣، Journal of Empirical Finance) بە بەکارهێنانی قازانجی پشکەکانی NYSE و AMEX لە ١٩٧٢ تا ١٩٩٥ نیشانیان دا پۆرتفۆلیۆ هەڵبژێردراوەکان بە ماتریسی گرژکراو، ڤاریانسی دەرەوەی نموونەیی بە شێوەیەکی بەرچاو کەمتریان هەیە. لە وتاری «خۆشەویستم، ماتریسەکەم گرژ کرد» بە ڕاشکاوی نووسییان کە نابێت کەس ماتریسی کۆڤاریانسی نموونەیی بۆ باشترکردنی پۆرتفۆلیۆ بەکاربهێنێت و گرژکردن ڕێژەی زانیارییە بەدیهاتووەکان بە شێوەیەکی بەرچاو بەرز دەکاتەوە.",
+      "جاگاناتان و ما (٢٠٠٣، Journal of Finance) نیشانیان دا سەپاندنی بەربەستی کێشی نانەرێنی، تەنانەت ئەگەر لە ڕووی تیۆرییەوە «هەڵە» بێت، مەترسیی پۆرتفۆلیۆی ئۆپتیمالی خەمڵێنراو کەمدەکاتەوە و بەم بەربەستە، ماتریسی نموونەیی بە باشی وەک خەمڵێنەرە عاملی و گرژکراوەکان کار دەکات؛ واتە بەربەستەکەش جۆرێکە لە گرژکردنی ناڕاستەوخۆ.",
+      "دیمیگێل، گارلاپی و ئۆپال (٢٠٠٩، Review of Financial Studies) لە ١٤ مۆدێل لە حەوت کۆمەڵە داتادا هیچ کامیانی بە شێوەیەکی جێگیر باشتر لە بنەمای کێشی یەکسانی 1/N نەدۆزییەوە؛ پەنجەرەی خەمڵاندنی پێویست بۆ باڵادەستیی ستراتیژیی تێکڕا-ڤاریانس نزیکەی ٣٠٠٠ مانگ بۆ ٢٥ دارایی و ٦٠٠٠ مانگ بۆ ٥٠ دارایی بوو. لانگین و سۆڵنیک (٢٠٠١)یش بینییان پەیوەندی لە بازاڕە دابەزیوەکاندا زیاد دەکات؛ واتە خودی پارامەتری ئامانج جێگیر نییە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار هەنگاو بۆ ماتریسی کۆڤاریانسی جێگەی متمانە",
+     "t": [
+      "ڕێژەی پارامەتر بۆ داتا هەژمار بکە: ماتریسی N دارایی N(N+1)/2 پارامەتری سەربەخۆی هەیە؛ ئەگەر ئەم ژمارەیە لە ژمارەی کۆی بینینەکان نزیک بێت، ماتریسی نموونەیی خراپ-حاڵە.",
+      "ئامانجی گرژکردن بەپێی پۆرتفۆلیۆ هەڵبژێرە: ماتریسی تاک-عاملی بۆ پشکەکان، ماتریسی پەیوەندی جێگیر یان هاوتای پێوانەکراو بۆ سەبەتەی فرەدارایی.",
+      "کۆئەندامی گرژکردن بە هاوکێشەی داخراو بخەمڵێنە، نەک بە خەمڵاندن؛ جێبەجێکردنە ستانداردەکان ئەم کۆئەندامە بە خۆکاری هەژمار دەکەن.",
+      "دەرەنجامەکە بە پێوەرێکی سادە بەراورد بکە: پۆرتفۆلیۆی 1/N و پۆرتفۆلیۆی بە بەربەستی کێشی نانەرێنی دوو پێوەری هەرزان و توندن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پشکەکانی ئەمریکا و زێڕ بە پەیوەندیی گرژکراو",
+     "t": [
+      "هەنگاوی ١، ڕەهەندەکانی کێشەکە: بۆ سەبەتەیەکی گریمانەیی ٥٠ دارایی بە ٦٠ بینینی مانگانە، ماتریسەکە ١٢٧٥ پارامەتری هەیە و کۆی داتا ٣٠٠٠ ژمارەیە؛ ڕێژەی ٠.٤٢٥. بەپێی دیمیگێل و هاوکاران، بۆ ٥٠ دارایی نزیکەی ٦٠٠٠ مانگ، واتە ٥٠٠ ساڵ داتا پێویستە.",
+      "هەنگاوی ٢، دەروازەکان: نوسانی ناڕاستەوخۆی پشکەکانی ئەمریکا لە VIX یەکسان بە ١٧.٠٠٪ و نوسانی زێڕ بە گریمانەیی ٢٠٪ دادەنێین؛ کەواتە ڤاریانسەکان ٢٨٩ و ٤٠٠ و ئەنجامی لێکدانی لادانی ستاندارد ٣٤٠یە. گریمانە بکە پەنجەرەی کورتی پەیوەندیی نموونەیی -٠.٥٠ خەمڵاندبێت، لە کاتێکدا پەیوەندیی ڕاستەقینەی درێژخایەنی گریمانەیی ٠.١٠یە. بە کۆئەندامی گرژکردنی گریمانەیی ٠.٦ بەرەو ئامانجی ٠.١٠، پەیوەندیی گرژکراو ٠.٦ لێکدانی ٠.١٠ لەگەڵ ٠.٤ لێکدانی -٠.٥٠، واتە -٠.١٤ دەبێت.",
+      "هەنگاوی ٣، کێشی کەمترین-ڤاریانسی پشکەکان: بە پەیوەندیی نموونەیی ٥٧٠ دابەشکردنی ١٠٢٩ واتە ٠.٥٥٣٩ و بە پەیوەندیی گرژکراو ٤٤٧.٦ دابەشکردنی ٧٨٤.٢ واتە ٠.٥٧٠٨. کێشەکان نزیکن؛ جیاوازی سەرەکی لە خەمڵاندنی مەترسیدایە.",
+      "هەنگاوی ٤، مەترسیی خەمڵێنراو بەرامبەر بە ڕاستەقینە: بە پەیوەندیی نموونەیی، ڤاریانسی پۆرتفۆلیۆ ٨٤.٢٦ خەمڵێنراوە، بەڵام بە پەیوەندیی ڕاستەقینەی هەمان کێشەکان ڤاریانسی ١٨٥.٠٧ هەیە؛ واتە خەمڵاندنەکە تەنها ٠.٤٥٥ی مەترسیی ڕاستەقینە نیشان دەدات. بە پەیوەندیی گرژکراو، ڤاریانسی خەمڵێنراو ١٤٤.٥٢ و ڕاستەقینە ١٨٤.٥٠یە و ڕێژەکە دەگاتە ٠.٧٨٣. گرژکردن مەترسییەکە لانابات؛ گەشبینیی شاراوە لە خەمڵاندنەکەدا کەمدەکاتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "گرژکردن هەڵەی خەمڵاندن کەمدەکاتەوە، بەڵام گۆڕانی ڕژێم پێشبینی ناکات؛ پەیوەندی لە بازاڕی دابەزیودا بەرز دەبێتەوە و هەر ماتریسێکی مێژوویی، گرژکراو بێت یان نا، لەو ساتەدا درەنگە.",
+      "کۆئەندامی گرژکردن بۆ گەیشتن بە دەرەنجامی دڵخواز بە دەستی ڕێک مەخە؛ ئەم کارە هەڵەی خەمڵاندن بە هەڵەی داتا-کۆڵینەوە دەگۆڕێت.",
+      "باشترکردنی ڤاریانسی دەرەوەی نموونەیی لەگەڵ قازانجی زیاتر تێکەڵ مەکە؛ بەڵگەکانی لدویت-وۆڵف لەسەر مەترسییە و خەمڵاندنی قازانجی چاوەڕوانکراو کێشەیەکی جیاواز و گەورەترە. ئەم بابەتە فێرکارییە، ڕێنمایی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێژەی ژمارەی پارامەترەکانی ماتریس بۆ ژمارەی بینینەکان هەژمار بکە.",
+    "ئامانجی گرژکردن بەپێی جۆری داراییەکان هەڵبژێرە.",
+    "مەترسیی خەمڵێنراوی پۆرتفۆلیۆ لەگەڵ مەترسیی دەرەوەی نموونەیی بەراورد بکە.",
+    "دەرەنجامەکە بە پۆرتفۆلیۆی 1/N و پۆرتفۆلیۆی بە بەربەستی کێشی نانەرێنی تاقی بکەرەوە.",
+    "پەنجەرەی خەمڵاندن بە گۆڕانی ڕژێمی نوسان پێداچوونەوە بۆ بکە."
+   ],
+   "mistakes": [
+    "بەکارهێنانی ڕاستەوخۆی ماتریسی کۆڤاریانسی نموونەیی لە باشترکەرەکەدا.",
+    "متمانەکردن بە ڤاریانسی ناو-نموونەیی پۆرتفۆلیۆی ئۆپتیمال وەک مەترسیی ڕاستەقینە.",
+    "گریمانەی جێگیرمانی پەیوەندی لە بازاڕە دابەزیوەکاندا.",
+    "ڕێکخستنی دەستیی کۆئەندامی گرژکردن بەپێی ئەنجامی ڕابردوو."
+   ],
+   "terms": [
+    [
+     "Shrinkage Estimator",
+     "تێکڕای کێشراوی ئۆپتیمالی ماتریسی نموونەیی و ماتریسێکی ئامانجی پێکهاتەیی بۆ کەمکردنەوەی هەڵەی خەمڵاندن."
+    ],
+    [
+     "Well-Conditioned Matrix",
+     "ماتریسێک کە پێچەوانەکردنی هەڵەی خەمڵاندن گەورە ناکات."
+    ],
+    [
+     "Estimation Error",
+     "مەودای پارامەتری خەمڵێنراو لە بەهای ڕاستەقینە کە باشترکەری تێکڕا-ڤاریانس بەهێزی دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2207,5 +2375,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:04:53+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:05:01+00:00"
+  }
  }
 }

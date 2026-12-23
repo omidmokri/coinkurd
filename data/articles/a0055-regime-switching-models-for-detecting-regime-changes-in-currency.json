@@ -448,6 +448,184 @@
      "مدلی که همبستگی را به‌صورت پیوسته و روزبه‌روز در کنار نوسان‌های GARCH برآورد می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Regime-switching models for detecting regime shifts in currency correlations",
+   "dek": "Learn how to estimate the probability of the FX market entering a high-correlation \"dollar-centric\" regime in real-time using a Markov regime-switching model, and evaluate its impact on the variance of a currency portfolio step-by-step, using data from December 2026.",
+   "sections": [
+    {
+     "h": "Context: Eight weeks of dollar gains and the co-movement of the Euro and Yen",
+     "t": [
+      "The dollar index was on track for its eighth consecutive weekly gain in the week ending December 17, 2026, rising above 106.6; the dollar reached levels against the euro not seen since March 2025. Site data recorded a close of 106.16 units for December 21 and a 2.18% gain over one month.",
+      "During the same period, Euro futures on the Chicago exchange fell to 1.0750 and settled at 1.0755, with the euro losing about 4.5% of its value since the beginning of November; simultaneously, implied volatility (CVOL index) rose. The EUR/USD reference rate closed at 1.069 on December 22, with a one-month change of −2.28%.",
+      "The instructive point is the Yen: the Bank of Japan raised the rate by 25 basis points to 1.5% on December 18 with a 7-to-2 vote. The Yen initially strengthened by 0.5%, but gave back most of this gain, remaining only 0.1% higher, and USD/JPY traded at 161.29. Site data for December 22 show a rate of 161.684 and a 1.64% one-month gain for USD/JPY.",
+      "When a major domestic event (the Japanese rate hike) fails to decouple a currency from the general trend, the market is likely in a regime where the \"dollar factor\" outweighs local factors, and the correlation between currency pairs has increased. The question of this article is how to detect such a shift quantitatively and in real-time."
+     ]
+    },
+    {
+     "h": "Concept: Correlation as a variable with hidden states",
+     "t": [
+      "In a Markov Regime-Switching model, it is assumed that the market is in one of several hidden \"states\" at any given moment, and each state has its own mean, volatility, and correlation matrix. We do not see the state directly; we only see the returns and estimate the probability of being in each state based on them.",
+      "The transition between states is described by a \"transition matrix\": the probability of remaining in each regime in the next period. Two practical outputs are derived from this probability: the expected duration of each regime, which is equal to one divided by the probability of exiting it, and the long-term share of time the market spends in each regime.",
+      "The main output for the analyst is the \"filtered probability\": the probability of being in the high-correlation regime given the information available up to today. This probability is updated using Bayes' rule: a forecast from the transition matrix, then adjusted by the likelihood of the new data in each regime.",
+      "“Risk means the future has more than one shape; whoever prepares for only one of them has unknowingly bet that the others won't come.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Correlation rises on bad days",
+     "t": [
+      "Hamilton (1989) in Econometrica built the base framework: modeling occasional and discrete shifts in the growth rate of a non-stationary time series. The same logic was later transferred from economic growth rates to market volatility and correlation.",
+      "Ang and Bekaert (2002) in the Review of Financial Studies solved the international asset allocation problem with a regime-switching process where correlations and volatilities increase during bad periods. Conclusion: International diversification remains valuable, and currency hedging adds more benefit; the cost of ignoring regimes for an all-equity portfolio is small, but it becomes large when a conditional risk-free asset is in the portfolio.",
+      "Longin and Solnik (2001) in the Journal of Finance showed that correlation increases in bear markets but not in bull markets, and this increase is more related to the trend direction than to the volatility level alone. For currencies, this means correlation should be measured separately in both tails.",
+      "In the FX market itself, NBER research on carry trade regimes using 18 years of daily data and 5 carry portfolios showed that the famous Fama regression slope is dependent on the volatility regime: when volatility is in the top quartile, the coefficient becomes positive and greater than one. This means currency relationships even change their sign in different regimes.",
+      "Two continuous alternatives are also available: Engle's (2002) Dynamic Conditional Correlation (DCC) model, which estimates correlation day-by-day without a discrete state, and implied correlation from FX options, which in an NBER study had better predictive power for one- and three-month horizons than historical correlation, RiskMetrics exponential moving average, and bivariate GARCH."
+     ]
+    },
+    {
+     "h": "Analytical framework: Five steps to monitor the correlation regime",
+     "t": [
+      "Step one, define the observation: Write the daily returns of EUR/USD and USD/JPY with a consistent direction (foreign currency against the dollar) and construct the \"dollar factor\" alongside it, i.e., the average movement of currencies against the dollar.",
+      "Step two, model estimation: Fit a two- or three-state model with a separate covariance matrix for each state using the maximum likelihood method; choose the number of states based on information criteria and economic interpretability, not the best fit.",
+      "Step three, filtered probability only: Use the filtered probability for real-time decision-making; the smoothed probability uses future data and makes results deceptive in backtesting.",
+      "Step four, independent verification: Compare the regime probability with DCC and implied correlation from the options market; divergence between them is a warning in itself.",
+      "Step five, translation to risk: Translate the regime shift directly into portfolio variance and hedge ratio, not into price direction forecasts."
+     ]
+    },
+    {
+     "h": "Example on today's data: Probability of the \"dollar-centric\" regime and portfolio variance",
+     "t": [
+      "Step 1, sensitivity to the dollar: In the past month, EUR/USD changed by −2.28%, USD/JPY by +1.64%, and the dollar index by +2.18%. The ratio of EUR/USD movement to the index is −1.05 and the ratio of USD/JPY movement is 0.75 (the negative sign means inverse movement with the index); both currencies have moved in the same direction as the dollar factor, despite the rate hike in Japan.",
+      "Step 2, hypothetical transition matrix: Assume the probability of remaining in the calm regime (low correlation) is 0.95 and in the dollar-centric regime (high correlation) is 0.90 per week (hypothetical). The expected duration of the calm regime is 20 weeks and the dollar-centric regime is 10 weeks, and the long-term share of the dollar-centric regime becomes 0.33.",
+      "Step 3, Bayes filter: If the probability of the dollar-centric regime last week was 0.40 (hypothetical), the forecasted probability for this week is 0.39. Assuming this week's data is 2 times more likely in the dollar-centric regime than 0.5 in the calm regime (hypothetical likelihoods), the filtered probability reaches 0.72.",
+      "Step 4, impact on the portfolio: A hypothetical portfolio with 0.5 weight in Euro and 0.5 in Yen against the dollar, with 8% and 10% annual volatility (hypothetical). With a correlation of 0.2 in the calm regime, the variance is 49 (7% volatility), and with a correlation of 0.7 in the dollar-centric regime, the variance is 69; i.e., 1.41 times higher. The variance weighted by the filtered probability is 63.4.",
+      "Interpretation: A portfolio designed with historical average correlation has less diversification than imagined in the dollar-centric regime. This calculation is not a forecast of currency direction; it only shows how much the risk of a fixed portfolio shifts with a regime change."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The model does not provide the regime label; the analyst does. If you name the states after seeing the result, you have created a retrospective story. Even in the Ang and Bekaert study, the cost of ignoring regimes for an all-equity portfolio was small; therefore, the value of the model depends on the portfolio structure.",
+      "The filtered probability always reacts with a delay. Currency intervention or a sudden central bank decision can break the regime in one day; the Yen's short reaction to the Japanese rate hike showed that the market sometimes gives weight to local news for only a few hours.",
+      "A structural break is not the same as a recurring regime; the Markov model assumes states return. If the market mechanism changes forever, old parameters become misleading. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have aligned the direction of all currency pairs before calculating the correlation.",
+    "I have chosen the number of states based on information criteria and economic meaning.",
+    "In backtesting, I have used only the filtered probability, not the smoothed one.",
+    "I have calculated the expected duration of each regime from the transition matrix.",
+    "I have compared the result with DCC and implied option correlation."
+   ],
+   "mistakes": [
+    "Using the total period average correlation for a portfolio held in a crisis regime.",
+    "Treating correlation in bear and bull markets as the same; evidence shows these two are not symmetric.",
+    "Interpreting regime probability as a directional trading signal instead of a risk management input.",
+    "Ignoring the risk of central bank intervention that can suddenly cut the regime."
+   ],
+   "terms": [
+    [
+     "Markov Regime-Switching",
+     "A model in which data is generated from several hidden states with different parameters and the transition between states follows a Markov chain."
+    ],
+    [
+     "Filtered Probability",
+     "The probability of being in a state with information available up to today; without using future data."
+    ],
+    [
+     "Dynamic Conditional Correlation (DCC)",
+     "A model that estimates correlation continuously and day-by-day alongside GARCH volatilities."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلەکانی گۆڕینی ڕژێم بۆ دەستنیشانکردنی گۆڕانی ڕژێم لە پەیوەندییە دراوییەکاندا",
+   "dek": "فێربە چۆن بە مۆدێلی مارکۆڤی گۆڕینی ڕژێم، ئەگەری چوونەژوورەوەی بازاڕی دراو بۆ ناو ڕژێمی «دۆلار-تەوەر» بە پەیوەندییەکی بەرزەوە بە شێوەی سات بە سات مەزەندە بکەیت و کاریگەرییەکەی لەسەر ڤاریانسی سەبەتەیەکی دراوی، بە بەکارهێنانی داتاکانی کانوونی یەکەمی 2026، بە قۆناغ بە قۆناغ هەڵبسەنگێنیت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: هەشت هەفتە گەشەی دۆلار و جووڵەی هاوتەریبی یۆرۆ و یەن",
+     "t": [
+      "شاخصی دۆلار لە هەفتەی کۆتاییهاتوو بە 17ی کانوونی یەکەمی 2026 لەسەر ڕێڕەوی هەشتەمین گەشەی هەفتانەی بەدوای یەکدا بوو و لە 106.6 یەکە تێپەڕی؛ دۆلار بەرامبەر یۆرۆ گەیشتە ئاستێک کە لە ئازاری 2025ەوە نەبینرابوو. داتاکانی سایتەکە داخستنی 106.16 یەکەیان بۆ 21ی کانوونی یەکەم و گەشەی 2.18 لەسەدیان لە مانگێکدا تۆمار کردووە.",
+      "لە هەمان ماوەدا، ئاتی یۆرۆ لە بۆرسەی شیکاگۆ بۆ 1.0750 دابەزی و لە 1.0755 تسویە کرا و یۆرۆ لە سەرەتای تشرینی دووەمەوە نزیکەی 4.5 لەسەد بەهای لەدەست دا؛ هاوکات نوسانی ضمنی (شاخصی CVOL) بەرز بووەوە. نرخی ڕێژەیی EUR/USD لە 22ی کانوونی یەکەم لەسەر 1.069 و بە گۆڕانی مانگانەی −2.28 لەسەد داخرا.",
+      "تێبینییەکی فێرکاری لە یەندایە: بانکی ژاپۆن لە 18ی کانوونی یەکەم نرخەکەی 25 خاڵی بنەڕەتی بە دەنگی 7 بەرامبەر 2 بۆ 1.5 لەسەد بەرز کردەوە. یەن سەرەتا 0.5 لەسەد بەهێز بوو، بەڵام زۆربەی ئەو قازانجەی گەڕاندەوە و تەنها 0.1 لەسەد بەرزتر مایەوە و USD/JPY لەسەر 161.29 مامەڵەی پێوە کرا. داتاکانی سایتەکە بۆ 22ی کانوونی یەکەم نرخی 161.684 و گەشەی مانگانەی 1.64 لەسەدی USD/JPY نیشان دەدەن.",
+      "کاتێک هەواڵێکی گرنگی ناوخۆیی (بەرزکردنەوەی نرخی ژاپۆن) نەتوانێت دراوەکە لە ڕێڕەوی گشتی جیا بکاتەوە، ئەگەری ئەوە هەیە بازاڕ لە ڕژێمێکدا بێت کە «عامیلی دۆلار» بەسەر عامیلە ناوخۆییەکاندا زاڵە و پەیوەندی نێوان جووتە دراوەکان بەرز بووەتەوە. پرسیاری ئەم وتارە ئەوەیە کە چۆن ئەم گۆڕانکارییە بە شێوەی چەندایەتی و سات بە سات دەستنیشان بکەین."
+     ]
+    },
+    {
+     "h": "چەمک: پەیوەندی وەک گۆڕاوێک بە دۆخی شاراوەوە",
+     "t": [
+      "لە مۆدێلی گۆڕینی ڕژێمی مارکۆڤ (Markov Regime-Switching)، وادادەنرێت بازاڕ لە هەر ساتێکدا لە یەکێک لە چەند «دۆخێکی» شاراوەدایە و هەر دۆخێک تێکڕا، نوسان و ماتریسی پەیوەندی تایبەت بە خۆی هەیە. ئێمە دۆخەکە بە ڕاستەوخۆ نابینین؛ تەنها قازانجەکان دەبینین و لەسەر بنەمای ئەوان ئەگەری بوون لە هەر دۆخێکدا مەزەندە دەکەین.",
+      "گواستنەوە لە نێوان دۆخەکاندا بە «ماتریسی گواستنەوە» وەسف دەکرێت: ئەگەری مانەوە لە هەر ڕژێمێکدا لە خولی داهاتوودا. لەم ئەگەرە دوو دەرەنجامی کردەیی بەدەست دێت: تەمەنی چاوەڕوانکراوی هەر ڕژێمێک کە یەکسانە بە یەک دابەشکردنی ئەگەری دەرچوون لێی، و پشکی درێژخایەنی ئەو کاتەی بازاڕ لە هەر ڕژێمێکدا بەسەری دەبات.",
+      "دەرەنجامی سەرەکی بۆ شیکارکەر «ئەگەری فلتەرکراو»ە: ئەگەری بوون لە ڕژێمی پەیوەندی-بەرزدا بەو زانیارییانەی تا ئەمڕۆ لەبەردەستدان. ئەم ئەگەرە بە یاسای بەییز نوێ دەکرێتەوە: پێشبینی لە ماتریسی گواستنەوە، پاشان ڕێکخستن بە دروست-نەمایی داتای نوێ لە هەر ڕژێمێکدا.",
+      "«ڕیسک واتە داهاتوو لە یەک شێوە زیاتری هەیە؛ هەر کەسێک تەنها بۆ یەکێک لەو شێوانە ئامادە بووبێت، بێ ئەوەی بزانێت، لەسەر نەهاتنی ئەوانی تر گرەوی کردووە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: پەیوەندی لە ڕۆژە خراپەکاندا بەرز دەبێتەوە",
+     "t": [
+      "هەمیڵتۆن (1989) لە Econometrica چوارچێوەی بنەڕەتی دروست کرد: مۆدێلکردنی گواستنەوە کاتی و پچڕپچڕەکان لە ڕێژەی گەشەی زنجیرەیەکی کاتی نامانا. هەمان لۆژیک دواتر لە ڕێژەی گەشەی ئابوورییەوە بۆ نوسان و پەیوەندی بازاڕەکان گواسترایەوە.",
+      "ئەنگ و بەکارت (2002) لە Review of Financial Studies کێشەی دابەشکردنی نێودەوڵەتی سەرمایەیان بە پرۆسەی گۆڕینی ڕژێم چارەسەر کرد کە پەیوەندییەکان و نوسانەکان لە خولە خراپەکاندا زیاد دەکەن. دەرەنجام: جۆراوجۆری نێودەوڵەتی هێشتا بەنرخە و داپۆشینی مەترسی دراوی سوودی زیاتر زیاد دەکات؛ تێچووی پشتگوێخستنی ڕژێمەکان بۆ سەبەتەی تەواو-پشک کەمە، بەڵام کاتێک سەرمایەی بێ-مەترسی مەرجدار لە سەبەتەکەدا هەبێت، گەورە دەبێت.",
+      "لۆنگن و سۆلنیک (2001) لە Journal of Finance نیشانیان دا پەیوەندی لە بازاڕە دابەزیوەکاندا زیاد دەکات بەڵام لە بازاڕە بەرزبووەکاندا نا، و ئەم زیادبوونە زیاتر پەیوەندی بە ئاراستەی ڕەوتەکەوە هەیە نەک تەنها بە ئاستی نوسانەوە. بۆ دراوەکان ئەمە واتە پەیوەندی دەبێت لە هەردوو کۆتاییەکەدا بە جیا هەڵبسەنگێنرێت.",
+      "لە خودی بازاڕی دراودا، توێژینەوەی NBER دەربارەی ڕژێمەکانی کری-ترەید بە داتای ڕۆژانەی 18 ساڵ و 5 سەبەتەی کری نیشانی دا لاری بەناوبانگی ڕێگرێسۆنی فاما بەستراوە بە ڕژێمی نوسانەوە: کاتێک نوسان لە چارەکی سەرەوەدایە، کۆئێفیسیێنتەکە ئەرێنی و گەورەتر لە یەک دەبێت. واتە پەیوەندییە دراوییەکان لە ڕژێمە جیاوازەکاندا تەنانەت نیشانەکەی خۆشیان دەگۆڕن.",
+      "دوو جێگرەوەی بەردەوامیش لەبەردەستدان: مۆدێلی پەیوەندی مەرجداری دینامیکی (DCC)ی ئەنگڵ (2002) کە پەیوەندی ڕۆژ بە ڕۆژ و بەبێ دۆخی پچڕپچڕ مەزەندە دەکات، و پەیوەندی ضمنی لە بژاردەی مامەڵە دراوییەکان کە لە توێژینەوەیەکی NBERدا لە ئاسۆی یەک و سێ مانگەی پێشبینییەکی باشتر لە پەیوەندی مێژوویی، تێکڕای جووڵاوی ئەکسپۆنێنشیالی RiskMetrics و GARCHی دوو-گۆڕاوەی هەبوو."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێنج قۆناغ بۆ چاودێریکردنی ڕژێمی پەیوەندی",
+     "t": [
+      "قۆناغی یەکەم، پێناسەی بینراو: قازانجی ڕۆژانەی EUR/USD و USD/JPY بە ئاراستەیەکی هاوشێوە (دراوی بیانی بەرامبەر دۆلار) بنووسە و لەگەڵیدا «عامیلی دۆلار»، واتە تێکڕای جووڵەی دراوەکان بەرامبەر دۆلار، دروست بکە.",
+      "قۆناغی دووەم، مەزەندەکردنی مۆدێل: مۆدێلێکی دوو یان سێ دۆخی بە ماتریسی کۆڤاریانسی جیاواز بۆ هەر دۆخێک بە ڕێگەی زۆرترین دروست-نەمایی دابنێ؛ ژمارەی دۆخەکان بە پێوەری زانیاری و لێکدانەوەی ئابووری هەڵبژێرە، نەک بە زۆرترین گونجان.",
+      "قۆناغی سێیەم، تەنها ئەگەری فلتەرکراو: بۆ بڕیاری سات بە سات لە ئەگەری فلتەرکراو کەڵک وەربگرە؛ ئەگەری نەرمکراو لە داتاکانی داهاتوو کەڵک وەردەگرێت و لە بەک-تێستدا دەرەنجامەکان هەڵخەڵەتێنەر دەکات.",
+      "قۆناغی چوارەم، پشتڕاستکردنەوەی سەربەخۆ: ئەگەری ڕژێم لەگەڵ DCC و پەیوەندی ضمنی بازاڕی بژاردەی مامەڵە بەراورد بکە؛ جیاوازی نێوانیان خۆی هۆشدارییەکە.",
+      "قۆناغی پێنجەم، وەرگێڕان بۆ مەترسی: گۆڕانی ڕژێم ڕاستەوخۆ بۆ ڤاریانسی سەبەتە و ڕێژەی داپۆشین وەرگێڕە، نەک بۆ پێشبینی ئاراستەی نرخ."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ئەگەری ڕژێمی «دۆلار-تەوەر» و ڤاریانسی سەبەتە",
+     "t": [
+      "قۆناغی 1، هەستیاری بە دۆلار: لە مانگی ڕابردوودا EUR/USD −2.28 لەسەد، USD/JPY +1.64 لەسەد و شاخصی دۆلار +2.18 لەسەد گۆڕاون. ڕێژەی جووڵەی EUR/USD بۆ شاخصەکە −1.05 و ڕێژەی جووڵەی USD/JPY یەکسانە بە 0.75 (نیشانەی نەرێنی واتە جووڵەی پێچەوانە لەگەڵ شاخصەکە)؛ هەردوو دراوەکە هاوتەریب لەگەڵ عامیلی دۆلار جووڵاون، سەرەڕای بەرزکردنەوەی نرخ لە ژاپۆن.",
+      "قۆناغی 2، ماتریسی گواستنەوەی گریمانەیی: وادابنێ ئەگەری مانەوە لە ڕژێمی ئارام (پەیوەندی کەم) 0.95 و لە ڕژێمی دۆلار-تەوەر (پەیوەندی بەرز) 0.90 لە هەفتەیەکدا بێت (گریمانەیی). تەمەنی چاوەڕوانکراوی ڕژێمی ئارام 20 هەفتە و ڕژێمی دۆلار-تەوەر 10 هەفتەیە و پشکی درێژخایەنی ڕژێمی دۆلار-تەوەر دەبێتە 0.33.",
+      "قۆناغی 3، فلتەری بەییز: ئەگەر ئەگەری ڕژێمی دۆلار-تەوەر لە هەفتەی پێشوو 0.40 بووبێت (گریمانەیی)، ئەگەری پێشبینیکراو بۆ ئەم هەفتەیە 0.39ە. بە گریمانەی ئەوەی داتای ئەم هەفتەیە لە ڕژێمی دۆلار-تەوەر 2 هێندە ئەگەری زیاترە لە 0.5 لە ڕژێمی ئارامدا (دروست-نەماییە گریمانەییەکان)، ئەگەری فلتەرکراو دەگاتە 0.72.",
+      "قۆناغی 4، کاریگەری لەسەر سەبەتە: سەبەتەیەکی گریمانەیی بە کێشی 0.5 لە یۆرۆ و 0.5 لە یەن بەرامبەر دۆلار، بە نوسانی ساڵانەی 8 و 10 لەسەد (گریمانەیی). بە پەیوەندی 0.2 لە ڕژێمی ئارام ڤاریانس 49 (نوسانی 7 لەسەد) و بە پەیوەندی 0.7 لە ڕژێمی دۆلار-تەوەر ڤاریانس 69ە؛ واتە 1.41 هێندە. ڤاریانسی کێشراو بە ئەگەری فلتەرکراو 63.4ە.",
+      "لێکدانەوە: سەبەتەیەک کە بە پەیوەندی تێکڕای مێژوویی دیزاین کراوە، لە ڕژێمی دۆلار-تەوەردا جۆراوجۆرییەکی کەمتری لەوە هەیە کە وادەردەکەوێت. ئەم ژماردنە پێشبینی ئاراستەی دراوەکان نییە؛ تەنها نیشان دەدات مەترسی سەبەتەیەکی جێگیر بە گۆڕانی ڕژێم چەند دەگۆڕێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "تاگ یان نیشانەی ڕژێم مۆدێلەکە نایبەخشێت، شیکارکەر دەیبەخشێت. ئەگەر دۆخەکان دوای بینینی دەرەنجامەکە ناونیشان بکەیت، چیرۆکێکی ڕابردووبینانەت دروست کردووە. تەنانەت لە توێژینەوەکەی ئەنگ و بەکارتدا تێچووی پشتگوێخستنی ڕژێمەکان بۆ سەبەتەی تەواو-پشک کەم بوو؛ کەواتە بەهای مۆدێلەکە بەستراوەتەوە بە پێکهاتەی سەبەتەکەوە.",
+      "ئەگەری فلتەرکراو هەمیشە بە دواکەوتنەوە کاردانەوە نیشان دەدات. دەستێوەردانی دراوی یان بڕیارێکی لەناکاو لەلایەن بانکی ناوەندییەوە دەتوانێت ڕژێمەکە لە ڕۆژێکدا بشکێنێت؛ کاردانەوەی کورتی یەن بۆ بەرزکردنەوەی نرخی ژاپۆن نیشانی دا بازاڕ هەندێک جار تەنها چەند کاتژمێرێک کێش بۆ هەواڵە ناوخۆییەکان دادەنێت.",
+      "شکستی پێکهاتەیی لەگەڵ ڕژێمی دووبارەبووەوە یەک نییە؛ مۆدێلی مارکۆڤ وادادەنێت دۆخەکان دەگەڕێنەوە. ئەگەر میکانیزمی بازاڕ بۆ هەمیشە بگۆڕێت، پارامەترە کۆنەکان هەڵخەڵەتێنەر دەبن. ئەم بابەتە فێرکارییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئاراستەی هەموو جووتە دراوەکانم پێش ژماردنی پەیوەندی هاوشێوە کردووە.",
+    "ژمارەی دۆخەکانم بە پێوەری زانیاری و واتای ئابووری هەڵبژاردووە.",
+    "لە بەک-تێستدا تەنها لە ئەگەری فلتەرکراو کەڵکم وەرگرتووە، نەک نەرمکراو.",
+    "تەمەنی چاوەڕوانکراوی هەر ڕژێمێکم لە ماتریسی گواستنەوەوە ژماردووە.",
+    "دەرەنجامەکەم لەگەڵ DCC و پەیوەندی ضمنی بژاردەی مامەڵە بەراورد کردووە."
+   ],
+   "mistakes": [
+    "بەکارهێنانی پەیوەندی تێکڕای کۆی خولەکە بۆ سەبەتەیەک کە لە ڕژێمی قەیراندا ڕادەگیرێت.",
+    "یەکگرتنی پەیوەندی لە بازاڕی دابەزیو و بەرزبوودا؛ بەڵگەکان نیشانی دەدەن ئەم دووانە هاوتەریب نین.",
+    "لێکدانەوەی ئەگەری ڕژێم وەک نیشانەی مامەڵەی ئاراستەدار لە جیاتی چوونەژوورەوەی بەڕێوەبردنی مەترسی.",
+    "پشتگوێخستنی مەترسی دەستێوەردانی بانکی ناوەندی کە دەتوانێت ڕژێمەکە لەناکاو بپچڕێت."
+   ],
+   "terms": [
+    [
+     "Markov Regime-Switching",
+     "مۆدێلێک کە تێیدا داتا لە چەند دۆخێکی شاراوە بە پارامەتری جیاواز بەرهەم دێت و گواستنەوە لە نێوان دۆخەکاندا شوێن زنجیرەی مارکۆڤ دەکەوێت."
+    ],
+    [
+     "Filtered Probability",
+     "ئەگەری بوون لە دۆخێکدا بە زانیاری بەردەست تا ئەمڕۆ؛ بەبێ بەکارهێنانی داتاکانی داهاتوو."
+    ],
+    [
+     "Dynamic Conditional Correlation (DCC)",
+     "مۆدێلێک کە پەیوەندی بە شێوەی بەردەوام و ڕۆژ بە ڕۆژ لە تەنیشت نوسانەکانی GARCH مەزەندە دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2174,5 +2352,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:08:54+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:00+00:00"
+  }
  }
 }

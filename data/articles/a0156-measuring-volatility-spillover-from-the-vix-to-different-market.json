@@ -430,6 +430,174 @@
      "شاخص نوسان مورد انتظار سی‌روزهٔ S&P 500 که از قیمت اختیار معامله‌ها محاسبه می‌شود."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring volatility spillover from the VIX to various market sectors",
+   "dek": "An educational guide on quantifying the intensity and direction of VIX fear index shocks as they transmit to technology stocks, small-cap companies, and the broader market, using the Diebold and Yilmaz framework and two contrasting weeks in December 2026.",
+   "sections": [
+    {
+     "h": "Context: Two contrasting weeks; the surge and subsequent retreat of fear",
+     "t": [
+      "On December 10, 2026, the VIX index surged 26.5% and 5.5 points to reach approximately 26; the driver was concern over AI financing, which hit technology stocks. This level was at the 93.8th percentile of the past year and significantly higher than the twelve-month average of approximately 18.5.",
+      "During the week of December 7–11, the VIX rose 7.29% to close at 23.25; the S&P 500 fell 3.16%, the technology sector (XLK) dropped 6.60%, and the Russell 2000 lagged the S&P 500 by 1.41 percentage points. The following week, the VIX closed on Friday with a 14.67% decline at 17.39, and Cboe reported that investors used the market dip to unwind hedges.",
+      "According to site data, the VIX closed at 17.0 on December 21 with a weekly change of -30.92%; in the same week, the S&P 500 closed at 7349.16 with a 5.22% gain, the Nasdaq 100 at 27897.92 with a 7.5% gain, and the Russell 2000 at 2695.66 with a 2.87% gain. These two contrasting weeks serve as a natural laboratory for measuring volatility spillover."
+     ]
+    },
+    {
+     "h": "Concept: Volatility spillover and directional index",
+     "t": [
+      "The VIX is the 30-day expected volatility of the S&P 500, derived from option prices. Volatility spillover refers to the portion of uncertainty in forecasting a market's volatility that originates from shocks in another market. In the Diebold and Yilmaz framework, this share is derived from the forecast error variance decomposition in a Vector Autoregression (VAR) model.",
+      "Three indices are constructed from this decomposition: total spillover (the average of off-diagonal elements), directional spillover 'to others' and 'from others', and net spillover, which is the difference between the two. The 2012 generalized version is not sensitive to variable ordering; thus, one can ask whether the VIX is a net transmitter of shocks to sectors or a receiver."
+     ]
+    },
+    {
+     "h": "Research evidence: Spillover intensifies during crises",
+     "t": [
+      "Diebold and Yilmaz (2012, International Journal of Forecasting), using daily data on U.S. stocks, bonds, currencies, and commodities from 1999 to 2010, showed that cross-market spillover was limited before the financial crisis and increased as the crisis intensified; specifically, after the collapse of Lehman Brothers, spillover from the stock market to other markets became significant.",
+      "Connolly, Stivers, and Sun (2005, JFQA) demonstrated that on days when implied volatility rises, bond returns are higher relative to stocks, and the diversification benefits of stocks and bonds increase with market uncertainty. Silvennoinen and Thorp (2013) also found that higher VIX increases the correlation of commodity returns with stocks for about half of the pairs.",
+      "Bekaert, Hoerova, and Lo Duca (2013, Journal of Monetary Economics) decomposed the VIX into two components: risk aversion and uncertainty, showing that expansionary monetary policy reduces both, with a stronger effect on risk aversion. In the current environment of rising rates, this implies that the VIX floor may be higher than in periods of cheap money.",
+      "“As automated trading spreads, volatility may become less frequent but more sudden: longer calms and shorter, sharper shocks.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Analytical framework: From simple sensitivity to spillover matrix",
+     "t": [
+      "Level one, event sensitivity: Divide the weekly change of each sector by the weekly change of the VIX and record this ratio separately for weeks of VIX increases and decreases to observe asymmetry.",
+      "Level two, converting VIX to expected daily movement: Divide the VIX by the square root of the number of trading days in a year to obtain the range of one standard deviation of the S&P 500 daily movement.",
+      "Level three, spillover matrix: Fit a VAR model using daily realized volatility data of sectors and the VIX, calculate the generalized variance decomposition over a ten-day horizon, and track the total and directional indices in a rolling window.",
+      "Level four, sectoral interpretation: Separate sectors with high growth and leverage weights, such as technology and small-caps, from low-volatility portfolios with high defensive industry weights; for example, in the SPLV fund, the utilities share is 27%."
+     ]
+    },
+    {
+     "h": "Example using today's data: Asymmetric sector sensitivity and a hypothetical matrix",
+     "t": [
+      "Step 1, fear surge week: The Russell 2000 change was -4.57%. The ratio of change to the 7.29% VIX growth is -0.91 for technology, -0.43 for the S&P 500, and -0.63 for the Russell 2000; meaning every 1% VIX growth was accompanied by approximately a 0.91% decline in technology.",
+      "Step 2, fear retreat week: With a -30.92% change in the VIX, the ratio for the Nasdaq 100 is -0.24, for the S&P 500 is -0.17, and for the Russell 2000 is -0.09. Sensitivity in the VIX decline week for all three sectors is much smaller than in the increase week; fear spreads faster than calm.",
+      "Step 3, translating VIX to daily movement: With the square root of 252 trading days equal to 15.87, today's VIX of 17.0 equates to a daily movement of approximately 1.07%; at the December 10 peak with a VIX of about 26, this figure reached 1.64%.",
+      "Step 4, hypothetical spillover matrix: Assume the variance decomposition shares in percent are as follows: VIX row 70, 20, 10; technology row 35, 55, 10; small-cap row 30, 15, 55. The sum of off-diagonal elements is 120 and the total spillover index is 40%. VIX spillover to others is 65 and from others is 30, so the net VIX spillover is 35 units and the VIX is a net transmitter."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Weekly ratio is correlation, not causation; the VIX and stocks are simultaneously fed by a single piece of news, such as concerns about AI financing. To determine the direction of spillover, a VAR model and variance decomposition are required.",
+      "The spillover index is sensitive to window length and forecast horizon and jumps during crises; do not generalize the value of a calm window to a volatile period.",
+      "A decrease in skewness slope and the unwinding of hedges, as reported by Cboe, can lower the VIX without a fundamental change in risk; a low VIX does not necessarily mean low spillover.",
+      "This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record the sensitivity of each sector to the VIX separately for weeks of VIX increases and decreases.",
+    "Convert the VIX to expected daily movement to compare it with the actual range.",
+    "Use generalized variance decomposition so that the result is not dependent on the order of variables.",
+    "Track the spillover index in a rolling window, not as a static estimate.",
+    "Incorporate the state of monetary policy when interpreting the VIX level."
+   ],
+   "mistakes": [
+    "Symmetry assumption: Sector reactions to VIX increases and decreases are not identical.",
+    "Confusing spillover with co-movement resulting from a common news item.",
+    "Interpreting a low VIX as an absence of risk, when hedges may simply have been unwound.",
+    "Ignoring the effect of volatility on the correlation between assets, from bonds to commodities."
+   ],
+   "terms": [
+    [
+     "Volatility Spillover Index",
+     "The off-diagonal share of forecast error variance decomposition that shows what portion of each market's uncertainty comes from shocks in other markets."
+    ],
+    [
+     "Net Directional Spillover",
+     "The difference between the spillover a market transmits to others and the spillover it receives from them; positive means a net transmitter."
+    ],
+    [
+     "VIX",
+     "The 30-day expected volatility index of the S&P 500, calculated from option prices."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی بڵاوبوونەوەی ناجێگیری لە VIX-ەوە بۆ کەرتە جیاوازەکانی بازاڕ",
+   "dek": "فێرکاریی چەندێتی‌کردنی ئەوەی کە چۆن شۆکەکانی پێنوێنی ترس (VIX) بە چ توندییەک و بە چ ئاراستەیەک دەگوازرێنەوە بۆ پشکەکانی تەکنەلۆژیا، کۆمپانیا بچووکەکان و کۆی بازاڕ؛ بە بەکارهێنانی چوارچێوەی Diebold و Yilmaz و دوو هەفتەی پێچەوانەی کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دوو هەفتەی پێچەوانە؛ هەڵکشانی ترس و کەمبوونەوەی",
+     "t": [
+      "پێنوێنی VIX لە 10ی کانوونی یەکەمی 2026 بە هەڵکشانی 26.5 لەسەدی و 5.5 یەکە گەیشتە نزیکەی 26؛ هۆکارەکەشی نیگەرانی لە دابینکردنی دارایی بۆ زیرەکی دەستکرد بوو کە پشکەکانی تەکنەلۆژیای دایە بەر شاڵاو. ئەم ئاستە لە سەدەی 93.8ی ساڵی ڕابردوو بوو و زۆر بەرزتر بوو لە تێکڕای دوازدە مانگەی نزیکەی 18.5.",
+      "لە هەفتەی 7 بۆ 11ی کانوونی یەکەم، VIX بە گەشەی 7.29 لەسەدی لەسەر 23.25 داخرا؛ S&P 500 بە ڕێژەی 3.16 لەسەد دابەزی، کەرتی تەکنەلۆژیا (XLK) 6.60 لەسەد دابەزی و ڕاسڵ 2000 بە ئەندازەی 1.41 خاڵی سەدی لە S&P 500 دواکەوت. لە هەفتەی دواتردا، VIX ڕۆژی هەینی بە دابەزینی 14.67 لەسەدی لەسەر 17.39 داخرا و Cboe ڕایگەیاند کە وەبەرهێنەران دابەزینی بازاڕیان بۆ نقدکردنی پارێزگارییەکانی مەترسی بەکارهێناوە.",
+      "بەپێی داتاکانی ماڵپەڕەکە، VIX لە 21ی کانوونی یەکەم لەسەر 17.0 داخرا بە گۆڕانکاریی هەفتانەی 30.92- لەسەد؛ لە هەمان هەفتەدا S&P 500 لەسەر 7349.16 بە 5.22 لەسەد گەشە، ناسداک 100 لەسەر 27897.92 بە 7.5 لەسەد گەشە و ڕاسڵ 2000 لەسەر 2695.66 بە 2.87 لەسەد گەشە داخراون. ئەم دوو هەفتە پێچەوانەیە، تاقیگەیەکی سروشتیی پێوانی بڵاوبوونەوەی ناجێگیرییە."
+     ]
+    },
+    {
+     "h": "چەمک: بڵاوبوونەوەی ناجێگیری و پێنوێنی ئاراستەدار",
+     "t": [
+      "VIX ناجێگیریی چاوەڕوانکراوی سی ڕۆژەی S&P 500ە کە لە نرخی بژاردەی مامەڵەکان (Options) دەردەهێنرێت. بڵاوبوونەوەی ناجێگیری (Volatility Spillover) واتە ئەو بەشەی نادڵنیایی پێشبینیکردنی ناجێگیریی بازاڕێک کە لە شۆکەکانی بازاڕێکی ترەوە دێت. لە چوارچێوەی Diebold و Yilmaz، ئەم بەشە لە شیکردنەوەی گۆڕانکاریی هەڵەی پێشبینیکردن لە مۆدێلێکی خۆگۆڕی ڤێکتۆری (VAR) بەدەست دێت.",
+      "سێ پێنوێن لەم شیکردنەوەیە دروست دەکرێت: بڵاوبوونەوەی گشتی (تێکڕای بەشی خانە نادیاغۆناڵەکان)، بڵاوبوونەوەی ئاراستەدار «بۆ ئەوانی تر» و «لەوانی تر»، و بڵاوبوونەوەی پوخت کە جیاوازیی ئەم دووانەیە. وەشانی گشتگیرکراوی 2012 هەستیار نییە بە ڕیزبەندیی گۆڕاوەکان؛ کەواتە دەکرێت بپرسین ئایا VIX نێرەری پوختی شۆکە بۆ کەرتەکان یان وەرگری."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: بڵاوبوونەوە لە قەیرانەکاندا توندتر دەبێت",
+     "t": [
+      "Diebold و Yilmaz (2012، International Journal of Forecasting) بە داتای ڕۆژانەی پشک، قەرز، دراو و کاڵاکانی ئەمریکا لە 1999 تا 2010 نیشانیان دا کە بڵاوبوونەوەی نێوان بازاڕەکان تا پێش قەیرانی دارایی سنووردار بوو و بە توندبوونی قەیرانەکە زیادی کرد؛ بەتایبەت دوای داڕمانی لیمن برادەرز، بڵاوبوونەوە لە بازاڕی پشکەوە بۆ بازاڕەکانی تر گرنگ بوو.",
+      "Connolly، Stivers و Sun (2005، JFQA) نیشانیان دا لەو ڕۆژانەی ناجێگیریی ناڕاستەوخۆ بەرز دەبێتەوە، قازانجی قەرزەکان بەراورد بە پشک بەرزترە و سوودەکانی هەمەجۆرکردنی پشک و قەرز لەگەڵ نادڵنیایی بازاڕ زیاد دەکات. Silvennoinen و Thorp (2013)یش بۆیان دەرکەوت VIXی بەرزتر، پەیوەندیی قازانجی کاڵاکان لەگەڵ پشک بۆ نزیکەی نیوەی جووتەکان زیاد دەکات.",
+      "Bekaert، Hoerova و Lo Duca (2013، Journal of Monetary Economics) VIXیان بۆ دوو بەشی خۆلادان لە مەترسی و نادڵنیایی شیکردەوە و نیشانیان دا سیاسەتی دراویی فراوانخواز هەردووکیان کەمدەکاتەوە و کاریگەرییەکەی لەسەر خۆلادان لە مەترسی بەهێزترە. لە بۆشایی بەرزبوونەوەی ڕێژەی سوودی ئێستادا، ئەمە واتە لەوانەیە بنمیچی VIX بەرزتر بێت لە سەردەمەکانی پارەی هەرزان.",
+      "«لەگەڵ بڵاوبوونەوەی مامەڵەی ئۆتۆماتیکیدا، لەوانەیە هەڵبەزودابەز کەمتر دووبارە بێتەوە بەڵام لەناکاوتر بێت: ئارامیی درێژتر و لەرزینی کورتتر و توندتر.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: لە هەستیاریی سادەوە بۆ ماتریسی بڵاوبوونەوە",
+     "t": [
+      "ئاستی یەکەم، هەستیاریی ڕووداو: گۆڕانکاریی هەفتانەی هەر کەرتێک دابەش بکە بەسەر گۆڕانکاریی هەفتانەی VIX و ئەم ڕێژەیە بە جیا بۆ هەفتەکانی بەرزبوونەوە و دابەزینی VIX تۆمار بکە تا نایەکسانییەکە ببینرێت.",
+      "ئاستی دووەم، گۆڕینی VIX بۆ جووڵەی ڕۆژانەی چاوەڕوانکراو: VIX دابەش بکە بەسەر ڕەگی ژمارەی ڕۆژە مامەڵەییەکانی ساڵ تا مەودای لادانێکی پێوانەیی ڕۆژانەی S&P 500 بەدەست بێت.",
+      "ئاستی سێیەم، ماتریسی بڵاوبوونەوە: بە داتای ناجێگیریی بەدیهاتووی ڕۆژانەی کەرتەکان و VIX مۆدێلێکی VAR دابنێ، شیکردنەوەی گۆڕانکاریی گشتگیرکراو لە ئاسۆی دە ڕۆژەدا وەربگرە و پێنوێنی گشتی و ئاراستەدار لە پەنجەرەی خلیسکێنەدا بەدواداچوون بکە.",
+      "ئاستی چوارەم، لێکدانەوەی کەرتەکان: ئەو کەرتانەی کێشی بەرزی گەشە و قەرزیان هەیە، وەک تەکنەلۆژیا و کۆمپانیا بچووکەکان، لە سەبەتە کەم‌ناجێگیرەکان بە کێشی بەرزی پیشەسازیی بەرگری جیا بکەرەوە؛ بۆ نموونە لە سندوقی SPLV پشکی خزمەتگوزارییە گشتییەکان 27 لەسەدە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: هەستیاریی نایەکسانی کەرتەکان و ماتریسێکی گریمانەیی",
+     "t": [
+      "هەنگاوی 1، هەفتەی هەڵکشانی ترس: گۆڕانکاریی ڕاسڵ 2000 بەرامبەر 4.57- لەسەد بوو. ڕێژەی گۆڕانکاری بۆ گەشەی 7.29 لەسەدی VIX بۆ تەکنەلۆژیا 0.91-، بۆ S&P 500 0.43- و بۆ ڕاسڵ 2000 0.63-ە؛ واتە هەر 1 لەسەد گەشەی VIX لەگەڵ نزیکەی 0.91 لەسەد دابەزینی تەکنەلۆژیا بوو.",
+      "هەنگاوی 2، هەفتەی کەمبوونەوەی ترس: بە گۆڕانکاریی 30.92- لەسەدی VIX، ڕێژەکە بۆ ناسداک 100 بەرامبەر 0.24-، بۆ S&P 500 0.17- و بۆ ڕاسڵ 2000 0.09-ە. هەستیاری لە هەفتەی دابەزینی VIX بۆ هەرسێ کەرتەکە زۆر بچووکترە لە هەفتەی بەرزبوونەوە؛ بڵاوبوونەوەی ترس خێراترە لە بڵاوبوونەوەی ئارامی.",
+      "هەنگاوی 3، وەرگێڕانی VIX بۆ جووڵەی ڕۆژانە: بە ڕەگی 252 ڕۆژی مامەڵەیی کە بەرامبەرە بە 15.87، VIXی ئەمڕۆ واتە 17.0 هاوتای جووڵەی ڕۆژانەی نزیکەی 1.07 لەسەدە؛ لە لووتکەی 10ی کانوونی یەکەم بە VIXی نزیکەی 26 ئەم ژمارەیە دەگەیشتە 1.64 لەسەد.",
+      "هەنگاوی 4، ماتریسی بڵاوبوونەوەی گریمانەیی: گریمانە بکە پشکەکانی شیکردنەوەی گۆڕانکاری بە لەسەد بەم شێوەیە بێت: ڕیزی VIX بەرامبەر 70، 20 و 10؛ ڕیزی تەکنەلۆژیا 35، 55 و 10؛ ڕیزی کۆمپانیا بچووکەکان 30، 15 و 55. کۆی خانە نادیاغۆناڵەکان 120 و پێنوێنی بڵاوبوونەوەی گشتی 40 لەسەدە. بڵاوبوونەوەی VIX بۆ ئەوانی تر 65 و لەوانی تر 30ە، کەواتە بڵاوبوونەوەی پوختی VIX بەرامبەر 35 یەکە و VIX نێرەری پوختە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "ڕێژەی هەفتانە پەیوەندییە، نەک هۆکارێتی؛ VIX و پشکەکان لە هەواڵێکی یەکگرتوو، وەک نیگەرانی دەربارەی دابینکردنی دارایی زیرەکی دەستکرد، هاوکات خۆراک دەدرێن. بۆ ئاراستەی بڵاوبوونەوە پێویست بە مۆدێلی VAR و شیکردنەوەی گۆڕانکاری هەیە.",
+      "پێنوێنی بڵاوبوونەوە هەستیارە بە درێژیی پەنجەرە و ئاسۆی پێشبینیکردن و لە قەیرانەکاندا هەڵکشانی هەیە؛ بڕی پەنجەرەیەکی ئارام بۆ قۆناغێکی پڕ لە ئاڵۆزی گشتگیر مەکە.",
+      "کەمبوونەوەی لێژیی چەماوەیی و نقدکردنی پارێزگارییەکان، کە Cboe ڕایگەیاند، دەتوانێت VIX بەبێ گۆڕانکاریی بنەڕەتیی مەترسی دابەزێنێت؛ VIXی نزم بەو مانایە نییە کە بڵاوبوونەوە کەمە.",
+      "ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "هەستیاریی هەر کەرتێک بەرامبەر VIX بە جیا بۆ هەفتەکانی بەرزبوونەوە و دابەزینی VIX تۆمار بکە.",
+    "VIX بگۆڕە بۆ جووڵەی ڕۆژانەی چاوەڕوانکراو تا لەگەڵ مەودای ڕاستەقینە بەراورد بکرێت.",
+    "لە شیکردنەوەی گۆڕانکاریی گشتگیرکراو کەڵک وەربگرە تا ئەنجامەکە بەستراوە نەبێت بە ڕیزبەندیی گۆڕاوەکان.",
+    "پێنوێنی بڵاوبوونەوە لە پەنجەرەی خلیسکێنەدا بەدواداچوون بکە، نەک لە خەمڵاندنێکی جێگیردا.",
+    "دۆخی سیاسەتی دراویی لە لێکدانەوەی ئاستی VIXدا لەبەرچاو بگرە."
+   ],
+   "mistakes": [
+    "گریمانەی یەکسانی: کاردانەوەی کەرتەکان بەرامبەر بەرزبوونەوە و دابەزینی VIX یەک نییە.",
+    "تێکەڵکردنی بڵاوبوونەوە لەگەڵ هاوجووڵیی ناشی لە هەواڵێکی هاوبەش.",
+    "لێکدانەوەی VIXی نزم وەک نەبوونی مەترسی، لە کاتێکدا لەوانەیە تەنها پارێزگارییەکان نقد کرابن.",
+    "پشتگوێخستنی کاریگەریی ناجێگیری لەسەر پەیوەندیی نێوان سەروەت و سامانەکان، لە قەرزەوە تا کاڵاکان."
+   ],
+   "terms": [
+    [
+     "Volatility Spillover Index",
+     "بەشی نادیاغۆناڵی شیکردنەوەی گۆڕانکاریی هەڵەی پێشبینیکردن کە نیشان دەدات چ بەشێکی نادڵنیایی هەر بازاڕێک لە شۆکی بازاڕەکانی ترەوە دێت."
+    ],
+    [
+     "Net Directional Spillover",
+     "جیاوازیی ئەو بڵاوبوونەوەیەی بازاڕێک بۆ ئەوانی تری دەنێرێت و ئەو بڵاوبوونەوەیەی لەوانی وەردەگرێت؛ ئەرێنی واتە نێرەری پوخت."
+    ],
+    [
+     "VIX",
+     "پێنوێنی ناجێگیریی چاوەڕوانکراوی سی ڕۆژەی S&P 500 کە لە نرخی بژاردەی مامەڵەکانەوە دەژمێردرێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2190,5 +2358,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:18+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:23+00:00"
+  }
  }
 }

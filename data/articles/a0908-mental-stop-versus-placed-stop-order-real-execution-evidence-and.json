@@ -358,6 +358,172 @@
      "تعهد پیش از رویداد به یک اقدام مشخص، مانند فروش خودکار در زیان."
     ]
    ]
+  },
+  "en": {
+   "title": "Mental Stop-Loss versus Placed Order: Evidence of Real-World Execution and the Risk of Deviating from the Plan",
+   "dek": "Understand why a stop-loss that exists only in the trader's mind is frequently delayed during moments of pressure, what laboratory and field evidence says about the effect of a placed stop-loss order, and how to quantify the cost of deviating from the plan using this week's data.",
+   "sections": [
+    {
+     "h": "Context: The Bank of England Surprise and Bitcoin's 65% Drop from the Peak",
+     "t": [
+      "On December 18, 2026, the market had priced in an 80% probability of a Bank of England rate hike, but the Monetary Policy Committee kept the rate at 4.00% with a 5-to-4 vote. Upon the release of the decision, GBP/USD fell from approximately 1.2800 to near 1.2714 and then closed the day about 0.30% higher. The December 22 reference rate for this currency pair is 1.2786.",
+      "In the cryptocurrency market, Bitcoin fell from the October 2025 peak of $126,199 to a low of $40,832 on December 5, distancing itself by more than 65% from the peak. The December 22 closing price on Binance was 48033.77.",
+      "Both events raise a practical question: What did a trader who kept their stop-loss only in their mind actually do during those few minutes or months?"
+     ]
+    },
+    {
+     "h": "Concept: Mental Stop-Loss, Stop Order, and Ex-ante Commitment",
+     "t": [
+      "A stop-loss order is an instruction that, upon the price reaching a specified level, is triggered and becomes a market order. A market order guarantees the execution of the trade, but it does not guarantee the execution price.",
+      "A mental stop is the same exit level, with the difference that its execution depends on the trader's instantaneous decision. Behaviorally, the difference between the two is the difference between an \"ex-ante commitment\" and an \"in-the-moment decision\"; a moment where, according to prospect theory, the value function in the loss domain is typically convex, and the individual tends toward risk-seeking when choosing between a certain loss and risk."
+     ]
+    },
+    {
+     "h": "Empirical Research: Reminders Are Not Enough, Automatic Commitment Works",
+     "t": [
+      "Odean, by examining the trading records of 10,000 accounts at a discount brokerage, showed that investors strongly prefer to sell winning stocks over losing ones; a behavior that is not justified by subsequent portfolio performance. This is the disposition effect.",
+      "Fischbacher, Hoffmann, and Schudy directly compared mental and placed stop-losses in a controlled experiment: the group that had the option of automatic selling with stop-loss and take-profit significantly reduced the disposition effect, but the group that only received a \"reminder\" of the sales plan when the price reached the limit showed no such reduction. Their conclusion: the ability to make an ex-ante commitment to automatic selling at a loss is the cause of the reduction in the disposition effect.",
+      "Kaminski and Lo showed that at longer sampling frequencies, some stop-loss policies can increase expected returns and significantly reduce volatility. Conversely, Osler showed that stop-loss orders at clustered levels exacerbate trends and sometimes trigger waves, contributing to price cascades."
+     ]
+    },
+    {
+     "h": "Analytical Framework: From Written Plan to System Order",
+     "t": [
+      "Determine the exit level before entry based on market structure and place it as an order at that same moment; the findings of Fischbacher et al. show that placing, and not merely remembering, changes behavior.",
+      "Derive the position size from the stop-loss distance, not the other way around; the risk of each trade should be a fixed percentage of the account.",
+      "Accept and measure the risk of slippage: a stop order becomes a market order and may be executed worse than the specified level during price gaps or low liquidity.",
+      "Avoid crowded and obvious levels, as the accumulation of stop-losses at them can create price cascades."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: The Cost of Deviating from the Plan on the Day of the Bank of England Decision",
+     "t": [
+      "Step 1, Permissible Risk: A hypothetical $10,000 account with 1% risk per trade means a maximum planned loss of $100.",
+      "Step 2, Position Size: Hypothetical purchase of GBP/USD at 1.2800 with a hypothetical stop-loss at 1.2750; the distance is 0.0050 and the position size becomes 20,000 units of GBP.",
+      "Step 3, Delayed Mental Stop-Loss: If the trader hesitates at the moment of the drop and exits at the session low of 1.2714, the loss is $172, which is 1.72% of the account; 72% more than the planned loss. (Slippage may also occur with a placed order, but the exit level is locked in advance.)",
+      "Step 4, The Behavioral Reinforcement Trap: The pound closed about 0.30% higher on the same day; the trader who did not exit at all saw no loss this time. It is this random \"reward\" that normalizes the removal of the stop-loss in the mind.",
+      "Step 5, The Other Side of the Coin: In Bitcoin, the drop from $126,199 to $40,832 was -67.64%, and a 209.07% gain is required to return to the peak. A stop-loss that remained in the mind and was not executed caused the loss to multiply several times over the plan on such a path."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "A placed order is also not without risk: in the January 2019 yen event, the Australian dollar fell 3% against the US dollar in about 30 seconds, seasonal liquidity was low, and retail brokerages liquidated positions with automatic stop-loss orders; conditions returned to normal within a few minutes.",
+      "“Every time you break your rule and still profit, the market has given you a small loan; that loan always falls due on the worst possible day.” — Omid Dabbaghchi Mokri",
+      "Moving a placed stop-loss further away is the same mental stop-loss in another guise. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have written down the exit level before entry and placed it in the system simultaneously.",
+    "I have calculated the position size based on the stop-loss distance and a fixed risk percentage.",
+    "I am aware of the timing of central bank decision releases and low-liquidity hours.",
+    "I have factored the probability of stop order slippage into the loss calculation.",
+    "I record and review every deviation from the plan in the trading journal."
+   ],
+   "mistakes": [
+    "Relying on a reminder or price alert instead of a placed order.",
+    "Holding a losing position in the hope of a recovery and selling a winning position prematurely.",
+    "Placing a stop-loss at obvious and crowded levels.",
+    "Drawing conclusions from a single instance of breaking the rule that happened to be profitable."
+   ],
+   "terms": [
+    [
+     "Stop-Loss Order",
+     "An order that becomes a market order upon the price reaching the specified level."
+    ],
+    [
+     "Disposition Effect",
+     "The tendency to sell gains prematurely and hold losses for too long."
+    ],
+    [
+     "Ex-ante Commitment",
+     "Pre-event commitment to a specific action, such as automatic selling at a loss."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستۆپی زیان لە مێشک بەرامبەر بە فەرمانی تۆمارکراو: بەڵگەی جێبەجێکردنی ڕاستەقینە و مەترسیی لادان لە پلان",
+   "dek": "تێبگە کە بۆچی ستۆپی زیانێک کە تەنیا لە مێشکی مامەڵەکاردا بێت، لە ساتەوەختی گوشاردا چەندین جار دوادەخرێت، بەڵگە تاقیگەیی و مەیدانییەکان سەبارەت بە کاریگەریی فەرمانی ستۆپی زیانی تۆمارکراو چی دەڵێن و چۆن تێچووی لادان لە پلان بە داتای ئەم هەفتەیە بە ژمارە دەرببڕیت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: سەرسوڕمانی بانکی ئینگلتەرا و دابەزینی ٦٥٪ی بیتکۆین لە لووتکە",
+     "t": [
+      "لە ١٨ی کانوونی یەکەمی ٢٠٢٦ بازاڕ ئەگەری ٨٠٪ی بەرزکردنەوەی سوودی بانکی ئینگلتەرای نرخاندبوو، بەڵام لیژنەی سیاسەتی دراڤی بە دەنگی ٥ بە ٤ سوودەکەی لە ٤.٠٠٪ هێشتەوە. بە بڵاوبوونەوەی بڕیارەکە، GBP/USD لە نزیکەی ١.٢٨٠٠ بۆ نزیکەی ١.٢٧١٤ دابەزی و پاشان ڕۆژەکەی بە نزیکەی ٠.٣٠٪ بەرزتر داخست. نرخی ڕێژەیی ٢٢ی کانوونی یەکەم بۆ ئەم جووت دراوە ١.٢٧٨٦ە.",
+      "لە بازاڕی دراوی دیجیتاڵیدا، بیتکۆین لە لووتکەی ١٢٦,١٩٩ دۆلاریی تشرینی یەکەمی ٢٠٢٥ تا بنکەی ٤٠,٨٣٢ دۆلار لە ٥ی کانوونی یەکەم دابەزی و زیاتر لە ٦٥٪ لە لووتکە دوورکەوتەوە. نرخی کۆتایی ٢٢ی کانوونی یەکەم لە بایننس ٤٨٠٣٣.٧٧ بووە.",
+      "هەردوو ڕووداوەکە پرسیارێکی کردەیی دەورووژێنن: ئەو مامەڵەکارەی ستۆپی زیانەکەی تەنیا لە مێشکیدا بوو، لەو چەند خولەک یان چەند مانگەدا بەڕاستی چی کرد؟"
+     ]
+    },
+    {
+     "h": "چەمک: ستۆپی زیانی مێشکی، فەرمانی وەستان و پابەندبوونی پێشوەختە",
+     "t": [
+      "فەرمانی وەستان یان ستۆپی زیان (Stop-Loss Order) فەرمانێکە کە بە گەیشتنی نرخ بە ئاستێکی دیاریکراو، چالاک دەبێت و دەبێتە فەرمانی بازاڕ (Market Order). فەرمانی بازاڕ جێبەجێکردنی مامەڵەکە مسۆگەر دەکات، بەڵام نرخی جێبەجێکردن مسۆگەر ناکات.",
+      "ستۆپی زیانی مێشکی (Mental Stop) هەمان ئاستی دەرچوونە، بەو جیاوازییەی کە جێبەجێکردنی بەستراوەتەوە بە بڕیاری ساتەوەختی مامەڵەکارەوە. لە ڕووی ڕەفتارییەوە، جیاوازیی ئەم دووانە، جیاوازیی نێوان «پابەندبوونی پێشوەختە» (Ex-ante Commitment) و «بڕیاری ساتەوەخت»ە؛ ساتێک کە بەپێی تیۆریی پێشبینی، فانکشنی بەها لە ناوچەی زیاندا بەزۆری چەماوەیە و تاک لە هەڵبژاردنی نێوان زیانی یەکلاکەرەوە و مەترسیدا، بەرەو مەترسیخوازی دەچێت."
+     ]
+    },
+    {
+     "h": "توێژینەوە ئەزموونییەکان: بیرخەرەوە بەس نییە، پابەندبوونی خۆکار کار دەکات",
+     "t": [
+      "ئۆدین بە لێکۆڵینەوەی تۆمارەکانی مامەڵەی ١٠,٠٠٠ هەژمار لە برۆکەرێکی داشکێنراودا نیشانی دا وەبەرهێنەران بە توندی پێیان باشترە پشکە قازانجدارەکان بفرۆشن نەک زیانبارەکان؛ ڕەفتارێک کە بە ئەنجامی دواتری پۆرتفۆلیۆکە پاساو ناهێنرێتەوە. ئەمە هەمان کاریگەریی ئارەزوومەندی (Disposition Effect)یە.",
+      "فیشباخەر، هۆفمان و شودەر لە تاقیکردنەوەیەکی کۆنترۆڵکراودا ڕاستەوخۆ ستۆپی زیانی مێشکی و تۆمارکراویان بەراورد کرد: ئەو گروپەی توانای فرۆشتنی خۆکاری بە ستۆپی زیان و ستۆپی قازانجی هەبوو، کاریگەریی ئارەزوومەندیی بە شێوەیەکی بەرچاو کەم کردەوە، بەڵام ئەو گروپەی تەنیا کاتی گەیشتنی نرخ بە ئاستەکە، «بیرخەرەوە»ی پلانی فرۆشتنی وەردەگرت، کەمبوونەوەیەکی وای نیشان نەدا. ئەنجامەکەیان: توانای پابەندبوونی پێشوەختە بە فرۆشتنی خۆکار لە زیاندا، هۆکاری کەمبوونەوەی کاریگەریی ئارەزوومەندییە.",
+      "کامینسکی و لو نیشانیان دا لە فرێکوێنسیی نموونەوەرگرتنی درێژتردا، هەندێک سیاسەتی ستۆپی زیان دەتوانن قازانجی چاوەڕوانکراو زیاد بکەن و نائارامی بە شێوەیەکی بەرچاو کەم بکەنەوە. لە بەرامبەردا، ئۆسلەر نیشانی دا فەرمانەکانی ستۆپی زیان لە ئاستە کۆکراوەکاندا، ڕەوتەکان توندتر دەکەن و هەندێک جار بە شەپۆل چالاک دەبن و دەبنە هۆی داڕمانی نرخ."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: لە پلانی نووسراوەوە بۆ فەرمان لە سیستەمدا",
+     "t": [
+      "ئاستی دەرچوون پێش چوونەژوورەوە و لەسەر بنەمای پێکهاتەی بازاڕ دیاری بکە و هەر ئەو ساتە بە شێوەی فەرمان تۆماری بکە؛ دۆزینەوەی فیشباخەر و هاوکارانی نیشان دەدات تۆمارکردن، نەک تەنیا بیرهێنانەوە، ڕەفتار دەگۆڕێت.",
+      "قەبارەی پۆزیسیۆن لە مەودای ستۆپی زیانەوە دەربهێنە، نەک بە پێچەوانەوە؛ مەترسیی هەر مامەڵەیەک دەبێت ڕێژەیەکی جێگیری هەژمارەکە بێت.",
+      "مەترسیی خلیسکانی نرخ (Slippage) قبوڵ بکە و بیپێوە: فەرمانی وەستان دەبێتە فەرمانی بازاڕ و لە کەلێنی نرخ یان کەمبوونی نەقدینەدا، لەوانەیە خراپتر لە ئاستی دیاریکراو جێبەجێ بکرێت.",
+      "لە ئاستە قەرەباڵغ و ئاشکراکان دوور بکەوەرەوە، چونکە کۆبوونەوەی ستۆپی زیانەکان لەواندا دەتوانێت داڕمانی نرخ دروست بکات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: تێچووی لادان لە پلان لە ڕۆژی بڕیاری بانکی ئینگلتەرا",
+     "t": [
+      "هەنگاوی ١، مەترسیی ڕێگەپێدراو: هەژماری خەیاڵیی ١٠,٠٠٠ دۆلاری بە مەترسیی ١٪ لە هەر مامەڵەیەکدا، واتە زۆرترین زیانی پلاندانراو ١٠٠ دۆلارە.",
+      "هەنگاوی ٢، قەبارەی پۆزیسیۆن: کڕینی خەیاڵیی GBP/USD لە ١.٢٨٠٠ بە ستۆپی زیانی خەیاڵیی ١.٢٧٥٠؛ مەوداکە ٠.٠٠٥٠یە و قەبارەی پۆزیسیۆن دەبێتە ٢٠,٠٠٠ یەکەی پاوەند.",
+      "هەنگاوی ٣، ستۆپی زیانی مێشکی بە دواکەوتنەوە: ئەگەر مامەڵەکار لە ساتەوەختی دابەزینەکەدا دوودڵ بێت و لە بنکەی دانیشتنەکەدا، ١.٢٧١٤، دەرچێت، زیانەکە ١٧٢ دۆلار واتە ١.٧٢٪ی هەژمارەکەیە؛ ٧٢٪ زیاتر لە زیانی پلاندانراو. (بە فەرمانی تۆمارکراویش لەوانەیە خلیسکان ڕوو بدات، بەڵام ئاستی دەرچوون لە پێشەوە قفڵ کراوە.)",
+      "هەنگاوی ٤، تەڵەی بەهێزکردنی ڕەفتار: پاوەند هەر ئەو ڕۆژە نزیکەی ٠.٣٠٪ بەرزتر داخرا؛ ئەو مامەڵەکارەی هەر نەچووە دەرەوە، ئەم جارە زیانی نەکرد. هەر ئەم «پاداشتە» هەڕەمەکییەیە کە لابردنی ستۆپی زیان لە مێشکدا ئاسایی دەکات.",
+      "هەنگاوی ٥، ڕووەکەی تری دراوەکە: لە بیتکۆیندا، دابەزین لە ١٢٦,١٩٩ بۆ ٤٠,٨٣٢ دۆلار یەکسان بوو بە -٦٧.٦٤٪ و بۆ گەڕانەوە بۆ لووتکە، گەشەیەکی ٢٠٩.٠٧٪ پێویستە. ستۆپی زیانێک کە لە مێشکدا مایەوە و جێبەجێ نەبوو، لە ڕێگەیەکی وادا زیانەکەی گەیاندە چەند هێندەی پلانەکە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان دوور بکەویتەوە",
+     "t": [
+      "فەرمانی تۆمارکراویش بێ مەترسی نییە: لە ڕووداوی یەنی کانوونی دووەمی ٢٠١٩، لە نزیکەی ٣٠ چرکەدا دۆلاری ئوسترالی ٣٪ بەرامبەر دۆلاری ئەمریکی دابەزی، نەقدینەی وەرزی کەم بوو و برۆکەرە وردەکان پۆزیسیۆنەکانیان بە فەرمانی ستۆپی زیانی خۆکار نقد کرد؛ دۆخەکە لە ماوەی چەند خولەکێکدا گەڕایەوە باری ئاسایی.",
+      "«هەر جارێک یاساکەت دەشکێنیت و قازانج دەکەیت، بازاڕ قەرزێکی بچووکی پێداویت؛ کاتی دانەوەی ئەم قەرزە هەمیشە خراپترین ڕۆژی مومکینە.» — ئومێد دەباغچی مکری",
+      "گواستنەوەی ستۆپی زیانی تۆمارکراو بەرەو دوورتر، هەمان ستۆپی زیانی مێشکییە بە ڕواڵەتێکی تر. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئاستی دەرچوون پێش چوونەژوورەوە نووسراوە و هاوکات لە سیستەمدا تۆمار کراوە.",
+    "قەبارەی پۆزیسیۆن لە مەودای ستۆپی زیان و ڕێژەی مەترسیی جێگیرەوە هەژمار کراوە.",
+    "کاتی بڵاوبوونەوەی بڕیارەکانی بانکی ناوەندی و کاتژمێرەکانی کەم-نەقدینەییم دەزانم.",
+    "ئەگەری خلیسکانی فەرمانی وەستانم لە هەژمارکردنی زیاندا لەبەرچاو گرتووە.",
+    "هەر لادانێک لە پلان لە دەفتەری مامەڵەکاندا تۆمار و پێداچوونەوەی بۆ دەکەم."
+   ],
+   "mistakes": [
+    "پشت بەستن بە بیرخەرەوە یان ئاگادارکەرەوەی نرخ لە جیاتی فەرمانی تۆمارکراو.",
+    "ڕاگرتنی پۆزیسیۆنی زیانبار بە هیوای گەڕانەوە و فرۆشتنی زووەوەختی پۆزیسیۆنی قازانجدار.",
+    "دانانی ستۆپی زیان لەسەر ئاستە ئاشکرا و قەرەباڵغەکان.",
+    "ئەنجامگیری لە یەک جار شکاندنی یاساکە کە بە ڕێکەوت قازانجدار بووە."
+   ],
+   "terms": [
+    [
+     "Stop-Loss Order",
+     "فەرمانێک کە بە گەیشتنی نرخ بە ئاستی دیاریکراو دەبێتە فەرمانی بازاڕ."
+    ],
+    [
+     "Disposition Effect",
+     "ئارەزووی فرۆشتنی زووەوەختی قازانجەکان و ڕاگرتنی درێژخایەنی زیانەکان."
+    ],
+    [
+     "Ex-ante Commitment",
+     "پابەندبوونی پێش ڕووداو بە کردارێکی دیاریکراوەوە، وەک فرۆشتنی خۆکار لە زیاندا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1557,5 +1723,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:22+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:27+00:00"
+  }
  }
 }

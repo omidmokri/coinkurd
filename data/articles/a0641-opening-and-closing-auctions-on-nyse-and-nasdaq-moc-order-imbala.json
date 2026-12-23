@@ -377,6 +377,176 @@
      "پیام دوره‌ای بورس دربارهٔ حجم جفت‌شده، جهت و اندازهٔ عدم تعادل و قیمت‌های تسویهٔ احتمالی پیش از حراج."
     ]
    ]
+  },
+  "en": {
+   "title": "Opening and Closing Auctions on the NYSE and Nasdaq: MOC Order Imbalance and End-of-Day Price Movement",
+   "dek": "Learn how opening and closing auctions on U.S. exchanges determine the closing price, what information the order imbalance message provides, and how to quantify the size of an MOC imbalance relative to typical auction volume, using data from the major December 2026 expiration week.",
+   "sections": [
+    {
+     "h": "Context: The major December expiration and low end-of-day liquidity",
+     "t": [
+      "Friday, December 18, 2026, was a major quarterly options expiration day: one estimate suggested the expiration of options with an underlying value of over $9 trillion, and another estimate indicated approximately $7.6 trillion in notional value; the report emphasized that these figures do not represent the actual movement of trillions of dollars. Simultaneously, the best bid/offer depth in E-mini S&P 500 futures had reached $6.3 million, about 53% below the one-year average.",
+      "In the week leading up to that day, the S&P 500 rose about 3.3% and the Nasdaq 100 rose about 5.8%. On December 21, the S&P 500 closed at 7349.16 and the Nasdaq 100 at 27897.92, and the VIX, at 17.0 units, had a weekly change of -30.92%. On such days, a large portion of volume shifts to the final few minutes and the closing auction."
+     ]
+    },
+    {
+     "h": "Concept: Single-price auction, MOC order, and imbalance message",
+     "t": [
+      "The opening and closing auction (Opening/Closing Cross on Nasdaq) matches all eligible orders at a single moment and a single price; the price that matches the highest volume. A Market-on-Close (MOC) order is executed in this auction without a price limit, and a Limit-on-Close (LOC) order is executed only at the specified price or better.",
+      "Nasdaq publishes net order imbalance information starting at 3:50 PM: every 10 seconds until 3:55, and every second from 3:55 to 4:00. MOC orders must arrive before 3:55 and LOC orders before 3:58. The message includes the near and far clearing prices, the number of matched shares, and the imbalance direction (B for buy, S for sell, N for no imbalance). Publication times on other exchanges, including the NYSE, differ.",
+      "Imbalance = the difference between the volume of buy and sell market orders that have not yet been matched; its size must be read relative to the matched volume and typical auction volume.",
+      "The Far Price considers only auction orders, while the Near Price also includes orders from the continuous book; the distance between these two indicates potential pressure."
+     ]
+    },
+    {
+     "h": "Research evidence: Who trades at the close and how the price reacts",
+     "t": [
+      "Bogousslavsky and Muravyev (2023, Journal of Financial Markets) showed that closing auctions in 2018 accounted for about 7.5% of daily U.S. equity volume, compared to 3.1% in 2010. The price impact in the auction is lower than in continuous trading, auction price deviations on average revert quickly and almost completely, and the ratio of auction volume to intraday volume jumps after a stock enters the S&P 500 and remains permanently high; an effect attributed to the growth of index funds.",
+      "Chordia, Roll, and Subrahmanyam (2002, Journal of Financial Economics), using daily order imbalance data on the NYSE, showed that an imbalance in either direction reduces liquidity, total market returns are strongly affected by contemporaneous and lagged imbalances, and after days with severe negative imbalances and large negative returns, market returns revert.",
+      "Today's conditions increase this sensitivity: earlier in November, the best bid/offer depth in S&P futures was reported at only $1.5 million, against a long-term average of about $13 to $18 million, and a level below $7 million was considered a sign of stress."
+     ]
+    },
+    {
+     "h": "Analytical framework: Reading the imbalance message in four questions",
+     "t": [
+      "Relative size: Divide the imbalance by the typical closing auction volume of that stock, not by the total daily volume.",
+      "Message trend: Does the imbalance shrink from 3:50 onwards (absorbed by opposing orders) or does it remain large?",
+      "Distance of the Near and Far prices from the last continuous price: A large distance means opposing liquidity is low.",
+      "Context of the day: Options expiration, index rebalancing, and fund rebalancing create mechanical and predictable imbalances that do not necessarily contain fundamental information.",
+      "“Every chart is the biography of millions of decisions, none of which knew they were writing a shared story.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Example using today's data: The size of an MOC imbalance relative to the auction",
+     "t": [
+      "Step 1 (Typical auction volume): For a hypothetical stock with an average daily volume of 20,000,000 shares, if the closing auction share is 7.5%, the typical auction volume is about 1,500,000 shares. The auction share has increased by about 2.42 times since 2010.",
+      "Step 2 (Sample imbalance): With a hypothetical buy order of 1,000,000 shares and a hypothetical sell order of 700,000 shares, the buy imbalance is 300,000 shares, which is 20% of the typical auction volume; a size that can move the closing price.",
+      "Step 3 (Small imbalance in large volume): In another sample of 10 million shares to buy against 9.8 million shares to sell, the imbalance is only 0.2 million shares or 2.04% of the matched volume; high volume alone is not a sign of price pressure.",
+      "Step 4 (Today's liquidity): The $6.3 million depth of E-mini futures, which is 53% below the one-year average, indicates an average of about $13.40 million; meaning every million dollars of orders consumes a larger share of the depth.",
+      "Step 5 (Index movement): The 7349.16 close on December 21 with a daily change of 0.66% indicates the previous day's close was about 7300.97; a difference of about 48.19 units. Part of such a movement is formed in the final minutes and the auction, and based on the finding of Chordia et al., if the imbalance was mechanical, there is a probability of its reversal."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "An MOC order does not guarantee a price and on a day with a large imbalance, it may be executed at a price far from the last continuous trade; after the submission deadline, cancellation is also limited. NYSE and Nasdaq rules and timings are not identical and must be checked against the official documentation of each exchange before any use.",
+      "The published imbalance is a snapshot and opposing orders enter until the final seconds; the finding of rapid reversal of auction deviations means that drawing a directional conclusion from an imbalance message is often incorrect.",
+      "The numbers in steps 1 and 2 are hypothetical and used to demonstrate the method. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I know the imbalance publication times and the MOC and LOC submission deadlines of the relevant exchange.",
+    "I have measured the imbalance relative to the typical auction volume of the same stock.",
+    "I have followed the trend of consecutive imbalance messages, not a single message.",
+    "I have compared the distance of the Near and Far prices with the last continuous price.",
+    "I have considered the mechanical events of the day (expiration, index rebalancing)."
+   ],
+   "mistakes": [
+    "Interpreting high auction volume as directional pressure without looking at the size of the imbalance.",
+    "Assuming NYSE and Nasdaq auction rules are identical.",
+    "Extracting fundamental information from an imbalance that has a mechanical origin.",
+    "Using an MOC order with the assumption that the execution price will be close to the last trade."
+   ],
+   "terms": [
+    [
+     "Closing Auction / Closing Cross",
+     "The end-of-day single-price auction that determines the official closing price."
+    ],
+    [
+     "Market-on-Close (MOC)",
+     "An order that is executed in the closing auction without a price limit."
+    ],
+    [
+     "Net Order Imbalance Indicator",
+     "The exchange's periodic message regarding matched volume, direction and size of the imbalance, and potential clearing prices before the auction."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مەزادکردنی کردنەوە و داخستن لە NYSE و ناسداک: ناهاوسەنگیی فەرمانی MOC و جووڵەی نرخی کۆتایی ڕۆژ",
+   "dek": "فێربن کە چۆن مەزادەکانی کردنەوە و داخستن لە بۆرسەکانی ئەمریکا نرخی کۆتایی دیاری دەکەن، پەیامی ناهاوسەنگیی فەرمان (Imbalance) چ زانیارییەک دەدات، و چۆن قەبارەی ناهاوسەنگییەکی MOC بەراورد بە قەبارەی ئاسایی مەزاد، لەسەر داتای هەفتەی گەورەی کاتی پێگەیشتنی کانوونی یەکەمی 2026 بە شێوەی چەندێتی هەڵبسەنگێنن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: کاتی پێگەیشتنی گەورەی کانوونی یەکەم و نەختینەیی کەم لە کۆتایی ڕۆژدا",
+     "t": [
+      "ڕۆژی هەینی 18ی کانوونی یەکەمی 2026 ڕۆژی پێگەیشتنی وەرزیی گەورەی بژاردەکان (Options) بوو: خەمڵاندنێک باس لە پێگەیشتنی بژاردەکان بە بەهای بنەڕەتیی زیاتر لە 9 تریلیۆن دۆلار و خەمڵاندنێکی دیکە باس لە نزیکەی 7.6 تریلیۆن دۆلار بەهای ناوی دەکرد؛ ڕاپۆرتەکە جەختی کردەوە کە ئەم ژمارانە بە مانای گواستنەوەی ڕاستەقینەی تریلیۆنەها دۆلار نین. هاوکات قووڵایی باشترین فەرمانەکان لە گرێبەستەکانی داهاتووی E-mini S&P 500 گەیشتبووە 6.3 ملیۆن دۆلار، کە نزیکەی 53٪ لە خوار تێکڕای ساڵانەوە بوو.",
+      "لەو هەفتەیەی کە بەو ڕۆژە کۆتایی هات، S&P 500 نزیکەی 3.3٪ و ناسداک 100 نزیکەی 5.8٪ بەرز بوونەوە. لە 21ی کانوونی یەکەم S&P 500 لەسەر 7349.16 و ناسداک 100 لەسەر 27897.92 داخرا و VIX بە 17.0 یەکە، گۆڕانکاریی هەفتانەی -30.92٪ی هەبوو. لەم جۆرە ڕۆژانەدا بەشێکی گەورەی قەبارەی مامەڵەکان دەگوازرێتەوە بۆ چەند خولەکی کۆتایی و مەزادی داخستن."
+     ]
+    },
+    {
+     "h": "چەمک: مەزادی تاک-نرخ، فەرمانی MOC و پەیامی ناهاوسەنگی",
+     "t": [
+      "مەزادی کردنەوە و داخستن (لە ناسداک Opening/Closing Cross) هەموو فەرمانە شیاوەکان لە یەک سات و بە یەک نرخی دیاریکراو یەکدەخات؛ ئەو نرخەی کە زۆرترین قەبارە پێکەوە دەبەستێتەوە. فەرمانی بازاڕ لە داخستندا (Market-on-Close یان MOC) بەبێ دیاریکردنی نرخ لەم مەزادەدا جێبەجێ دەبێت و فەرمانی سنووردار لە داخستندا (LOC) تەنیا لە نرخی دیاریکراو یان باشتردا جێبەجێ دەبێت.",
+      "ناسداک لە کاتژمێر 3:50ی پاشنیوەڕۆوە زانیاریی ناهاوسەنگیی پوختی فەرمانەکان بڵاو دەکاتەوە: تا 3:55 هەر 10 چرکە جارێک و لە 3:55 تا 4:00 هەر چرکەیەک. فەرمانی MOC دەبێت پێش 3:55 و فەرمانی LOC پێش 3:58 بگات. پەیامەکە نرخی یەکلاکردنەوەی نزیک و دوور، ژمارەی پشکە یەکخراوەکان و ئاڕاستەی ناهاوسەنگی (B کڕین، S فرۆشتن، N بێ ناهاوسەنگی) لەخۆ دەگرێت. کاتی بڵاوکردنەوە لە بۆرسەکانی دیکە، لەوانە NYSE، جیاوازە.",
+      "ناهاوسەنگی = جیاوازیی قەبارەی فەرمانەکانی کڕین و فرۆشتنی بێ دیاریکردنی نرخ کە هێشتا یەکنەخراون؛ قەبارەکەی دەبێت بەراورد بە قەبارەی یەکخراو و قەبارەی ئاسایی مەزاد بخوێنرێتەوە.",
+      "نرخی دوور (Far Price) تەنیا فەرمانەکانی مەزاد لەبەرچاو دەگرێت و نرخی نزیک (Near Price) فەرمانەکانی دەفتەری بەردەوامیش دەخاتە ناوەوە؛ مەودای نێوان ئەم دووانە، پەستانی ئەگەری نیشان دەدات."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: کێ لە داخستندا مامەڵە دەکات و نرخ چۆن کاردانەوەی دەبێت",
+     "t": [
+      "بۆگۆسلاڤسکی و مۆراڤیف (2023، Journal of Financial Markets) نیشانیان دا مەزادەکانی داخستن لە 2018 نزیکەی 7.5٪ی قەبارەی ڕۆژانەی پشکەکانی ئەمریکایان پێک دەهێنا، بە بەراورد بە 3.1٪ لە 2010. کاریگەریی نرخ لە مەزاددا کەمترە لە مامەڵە بەردەوامەکان، لادانەکانی نرخی مەزاد بە تێکڕا خێرا و نزیکەی بەتەواوی دەگەڕێنەوە، و ڕێژەی قەبارەی مەزاد بە قەبارەی ناو ڕۆژ دوای چوونە ناو پشکەکە بۆ S&P 500 باز دەدات و بە شێوەیەکی هەمیشەیی بەرز دەمێنێتەوە؛ کاریگەرییەک کە بۆ گەشەی سندوقەکانی شاخص (Index Funds) دەگەڕێنرێتەوە.",
+      "چۆردیا، ڕۆڵ و سوبارامانیام (2002، Journal of Financial Economics) بە داتای ناهاوسەنگیی ڕۆژانەی فەرمان لە NYSE نیشانیان دا ناهاوسەنگی لە هەر ئاڕاستەیەکدا بێت نەختینەیی کەمدەکاتەوە، قازانجی گشتیی بازاڕ بە توندی لە ناهاوسەنگیی هاوکات و بە دواکەوتوو کاریگەری وەردەگرێت، و دوای ڕۆژانی خاوەن ناهاوسەنگیی نەرێنیی توند و قازانجی نەرێنیی گەورە، قازانجی بازاڕ دەگەڕێتەوە.",
+      "بارودۆخی ئەمڕۆ ئەم هەستیارییە زیاتر دەکات: پێشتر لە تشرینی دووەم، قووڵایی باشترین فەرمان لە داهاتووی S&P تەنیا 1.5 ملیۆن دۆلار ڕاگەیەندرا، لە بەرامبەر تێکڕای درێژخایەنی نزیکەی 13 تا 18 ملیۆن دۆلار، و ئاستی خوار 7 ملیۆن دۆلار وەک نیشانەی گرژی سەیر دەکرا."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: خوێندنەوەی پەیامی ناهاوسەنگی لە چوار پرسیاردا",
+     "t": [
+      "قەبارەی ڕێژەیی: ناهاوسەنگی دابەشی قەبارەی ئاسایی مەزادی داخستنی ئەو پشکە بکەن، نەک قەبارەی گشتیی ڕۆژ.",
+      "ڕەوتی پەیامەکان: ئایا ناهاوسەنگی لە 3:50 بەدواوە بچووک دەبێتەوە (مژینی لەلایەن فەرمانە پێچەوانەکانەوە) یان گەورە دەمێنێتەوە؟",
+      "مەودای نرخی نزیک و دوور لە دوا نرخی بەردەوام: مەودای زۆر واتە نەختینەیی پێچەوانە کەمە.",
+      "زەمینەی ڕۆژ: پێگەیشتنی بژاردەکان، گۆڕانی پێکهاتەی شاخص و هاوسەنگکردنەوەی سندوقەکان ناهاوسەنگیی میکانیکی و پێشبینیکراو دروست دەکەن کە بە مەرج نییە زانیاریی بنەڕەتییان هەبێت.",
+      "«هەر چارتێک ژیاننامەی ملیۆنان بڕیارە کە هیچیان نەیاندەزانی خەریکی نووسینی چیرۆکێکی هاوبەشن.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: قەبارەی ناهاوسەنگییەکی MOC بەراورد بە مەزاد",
+     "t": [
+      "هەنگاوی 1 (قەبارەی ئاسایی مەزاد): بۆ پشکێکی خەیاڵی بە تێکڕای قەبارەی ڕۆژانەی 20,000,000 پشک، ئەگەر پشکی مەزادی داخستن 7.5٪ بێت، قەبارەی ئاسایی مەزاد نزیکەی 1,500,000 پشکە. پشکی مەزاد بەراورد بە 2010 نزیکەی 2.42 هێندە بووە.",
+      "هەنگاوی 2 (ناهاوسەنگیی نموونە): بە فەرمانی کڕینی خەیاڵیی 1,000,000 پشک و فرۆشتنی خەیاڵیی 700,000 پشک، ناهاوسەنگیی کڕین 300,000 پشکە، واتە 20٪ی قەبارەی ئاسایی مەزاد؛ قەبارەیەک کە دەتوانێت نرخی کۆتایی بگۆڕێت.",
+      "هەنگاوی 3 (ناهاوسەنگیی بچووک لە قەبارەی گەورەدا): لە نموونەیەکی دیکەدا 10 ملیۆن پشک کڕین لە بەرامبەر 9.8 ملیۆن پشک فرۆشتن، ناهاوسەنگی تەنیا 0.2 ملیۆن پشک یان 2.04٪ی قەبارەی یەکخراوە؛ قەبارەی بەرز بە تەنیا نیشانەی پەستانی نرخ نییە.",
+      "هەنگاوی 4 (نەختینەیی ئەمڕۆ): قووڵایی 6.3 ملیۆن دۆلاریی داهاتووی E-mini کە 53٪ لە خوار تێکڕای ساڵانەوەیە، تێکڕایەکی نزیکەی 13.40 ملیۆن دۆلار نیشان دەدات؛ واتە هەر ملیۆنێک دۆلار فەرمان، پشکێکی زیاتر لە قووڵاییەکە بەکاردەهێنێت.",
+      "هەنگاوی 5 (جووڵەی شاخص): داخستنی 7349.16 لە 21ی کانوونی یەکەم بە گۆڕانکاریی ڕۆژانەی 0.66٪، داخستنی ڕۆژی پێشوو نزیکەی 7300.97 نیشان دەدات؛ جیاوازییەکی نزیکەی 48.19 یەکە. بەشێک لەم جۆرە جووڵەیە لە خولەکە کۆتاییەکان و مەزاددا دروست دەبێت و لەسەر بنەمای دۆزینەوەی چۆردیا و هاوکارانی، ئەگەر ناهاوسەنگییەکە میکانیکی بووبێت، ئەگەری گەڕانەوەی هەیە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بن",
+     "t": [
+      "فەرمانی MOC نرخ مسۆگەر ناکات و لە ڕۆژی ناهاوسەنگیی گەورەدا لەوانەیە بە نرخێک دوور لە دوا مامەڵەی بەردەوام جێبەجێ بکرێت؛ دوای وادەی تۆمارکردنیش ئەگەری هەڵوەشاندنەوە سنووردارە. یاسا و کاتەکانی NYSE و ناسداک یەک نین و پێش هەر بەکارهێنانێک دەبێت لە بەڵگەنامە فەرمییەکانی هەر بۆرسەیەک بپشکنرێن.",
+      "ناهاوسەنگیی بڵاوکراوە وێنەیەکی ساتەوەختە و فەرمانە پێچەوانەکان تا دوا چرکەکان دەگەن؛ دۆزینەوەی گەڕانەوەی خێرای لادانەکانی مەزاد واتە دەرەنجامی ئاڕاستەدار لە پەیامێکی ناهاوسەنگی زۆرجار هەڵەیە.",
+      "ژمارەکانی هەنگاوی 1 و 2 خەیاڵین و بۆ نیشاندانی ڕێگاکە بەکارهاتوون. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "کاتەکانی بڵاوکردنەوەی ناهاوسەنگی و وادەی تۆمارکردنی MOC و LOCی بۆرسەی پەیوەندیدار دەزانم.",
+    "ناهاوسەنگییەکەم بەراورد بە قەبارەی ئاسایی مەزادی هەمان پشک پێوانە کردووە.",
+    "ڕەوتی پەیامە بەدوایەکەکانم لە ناهاوسەنگی بەدواداچوون کردووە، نەک پەیامێکی تاک.",
+    "مەودای نرخی نزیک و دوورم لەگەڵ دوا نرخی بەردەوام بەراورد کردووە.",
+    "ڕووداوە میکانیکییەکانی ڕۆژ (پێگەیشتن، هاوسەنگکردنەوەی شاخص)م لەبەرچاو گرتووە."
+   ],
+   "mistakes": [
+    "لێکدانەوەی قەبارەی بەرزی مەزاد وەک پەستانی ئاڕاستەدار، بەبێ سەیرکردنی قەبارەی ناهاوسەنگی.",
+    "یەکخستنی یاساکانی مەزادی NYSE و ناسداک بە هەڵە.",
+    "وەرگرتنی زانیاریی بنەڕەتی لە ناهاوسەنگییەک کە سەرچاوەی میکانیکی هەیە.",
+    "بەکارهێنانی فەرمانی MOC بەو خەیاڵەی کە نرخی جێبەجێکردن نزیک دەبێت لە دوا مامەڵە."
+   ],
+   "terms": [
+    [
+     "Closing Auction / Closing Cross",
+     "مەزادی تاک-نرخی کۆتایی ڕۆژ کە نرخی فەرمیی داخستن دیاری دەکات."
+    ],
+    [
+     "Market-on-Close (MOC)",
+     "فەرمانێک کە بەبێ دیاریکردنی نرخ لە مەزادی داخستندا جێبەجێ دەبێت."
+    ],
+    [
+     "Net Order Imbalance Indicator",
+     "پەیامی خولیی بۆرسە دەربارەی قەبارەی یەکخراو، ئاڕاستە و قەبارەی ناهاوسەنگی و نرخەکانی یەکلاکردنەوەی ئەگەری پێش مەزاد."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2075,5 +2245,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:07:23+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:07:29+00:00"
+  }
  }
 }

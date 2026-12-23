@@ -364,6 +364,180 @@
      "پذیرش طرف مقابل سفارش‌های فشاری در ازای پاداش مورد انتظار."
     ]
    ]
+  },
+  "en": {
+   "title": "Mean Reversion Strategies for Stocks with Extreme Price Deviations",
+   "dek": "A theoretical and practical guide to measuring extreme stock price deviations from their statistical equilibrium, distinguishing liquidity-driven deviations from information-driven ones, and calculating the deviation score and reversion speed step-by-step using data from the final week of December 2026.",
+   "sections": [
+    {
+     "h": "Context: Extreme Single-Stock Volatility Following Deleveraging",
+     "t": [
+      "December 2026 has provided clear examples of extreme single-stock price deviations. Micron shares fell approximately 8% in after-hours trading to around $790 after rising more than 7% during Thursday's session and closing just below $860, despite a better-than-expected report. Nike shares also fell 2.7% to $33.08 in pre-market trading following an 11% decline in quarterly earnings.",
+      "These fluctuations occurred in the context of deleveraging: Margin Debt fell by $87.6 billion in November alone, and the Philadelphia Semiconductor Index plummeted 17.1%. The week prior to December 14, the S&P 500 fell more than 3%, but the market subsequently rebounded, and the S&P 500 closed at 7349.16 on December 21 with a weekly gain of 5.22%; Nvidia gained 14.42% in that same week, while its one-year return is -18.78%.",
+      "The VIX index also reached 17.0 on December 21, with a one-month change of -52.63%. This combination—large single-stock jumps in an environment where overall market fear has rapidly subsided—is precisely the setting where Mean Reversion strategies see both opportunity and traps."
+     ]
+    },
+    {
+     "h": "Concept: Extreme Deviation, Statistical Equilibrium, and Reversion Half-Life",
+     "t": [
+      "Mean reversion implies that when a variable deviates from its equilibrium level, a drift pulls it back toward equilibrium. The reference model is the Ornstein–Uhlenbeck process, which is the continuous-time equivalent of a discrete AR(1) process: if the current value is above the long-term mean, the drift is negative, and vice versa. In stocks, the appropriate variable is usually not the price itself, but the residual of the stock return after removing the effect of the market or common factors.",
+      "Two questions form the core of every reversion strategy. First, how extreme is the deviation? This is measured by the standardized score (Z-Score) of the residual. Second, why did the deviation occur? If forced selling pressure or a lack of liquidity is the cause, the liquidity provider is rewarded for taking on risk; however, if new fundamental information has entered the price, the \"mean\" itself has shifted, and no reversion will occur.",
+      "“Selling in panic means handing your asset to someone calmer than you; in the market, calm is always the buyer of frightened assets.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Short-Term Reversion as a Reward for Liquidity Provision",
+     "t": [
+      "Lo and MacKinlay, using variance ratio tests on weekly returns from 1962 to 1985, strongly rejected the random walk hypothesis for indices and size-sorted portfolios. Lehmann also showed that one-week \"winners\" and \"losers\" have a systematic tendency to revert significantly, and the profit of this strategy remains after correcting for measurement error and accounting for reasonable transaction costs.",
+      "Nagel interpreted the returns of short-term reversion strategies as the return for liquidity provision and showed that this return is well-predicted by the VIX index: expected returns and conditional Sharpe ratios jump during periods of turmoil because capital-constrained intermediaries reduce liquidity supply.",
+      "Avellaneda and Lee modeled the residual of stock returns after PCA factors as a mean-reverting process and, after deducting transaction costs, reported an average annualized Sharpe ratio of 1.44; however, this figure was only 0.9 from 2003 to 2007. Gatev, Goetzmann, and Rouwenhorst also found annual excess returns of up to 11% for pairs trading in daily data from 1962 to 2002, attributing it to the temporary mispricing of close substitutes.",
+      "The time horizon is decisive: Jegadeesh and Titman showed that over a 3- to 12-month horizon, past winners continue to win (momentum). Thus, mean reversion is a short-term phenomenon, and the same deviation, if extended to a multi-month horizon, may continue in the direction of the trend."
+     ]
+    },
+    {
+     "h": "Analytical Framework: From Raw Deviation to Reliable Signal",
+     "t": [
+      "Step one, removing the market effect: The stock return minus the beta coefficient multiplied by the index return gives the idiosyncratic residual. A deviation in which the entire market participates does not have an idiosyncratic reversion.",
+      "Step two, standardization: The residual is divided by its historical standard deviation so that the deviation of high-volatility and low-volatility stocks can be compared.",
+      "Step three, identifying the cause: A deviation coinciding with an earnings report or a change in company guidance is likely informational; a deviation without news during days of forced selling is likely liquidity-driven.",
+      "Step four, adjusting size with the volatility regime: Since the return for liquidity provision changes with the VIX, expected returns and position sizing should be considered smaller in calm regimes."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: Micron and Nvidia Deviation Scores",
+     "t": [
+      "Micron: The move from approximately $860 to around $790 is equivalent to -8.14%. Assuming a hypothetical daily standard deviation of 3%, the deviation score is approximately -2.71, which exceeds the hypothetical threshold of 2.",
+      "If the residual follows an AR(1) process with a hypothetical coefficient of 0.8, the expected deviation after three days remains approximately -4.17%; meaning that even in the reversion model, half of the deviation still persists after three days. However, because this move occurred simultaneously with an earnings report and revenue guidance, according to step three, part of it is informational, and the simple reversion model overestimates it.",
+      "Nvidia: The weekly return is 14.42% versus 5.22% for the index. With a hypothetical beta of 1.5, the idiosyncratic residual is 6.59%, and with a hypothetical weekly standard deviation of 4%, the deviation score is 1.65; below the hypothetical threshold of 2, so this jump, despite its striking appearance, is not \"extreme\" from a statistical perspective.",
+      "Volatility regime: The VIX, with a level of 17.0 and a monthly change of -52.63%, was approximately 35.89 a month ago. Based on Nagel's findings, the reward for liquidity provision was higher in that more volatile regime and is lower now. The decline in the Avellaneda and Lee Sharpe ratio from 1.44 to 0.9 is also equivalent to a 37.5% reduction and shows how much less profitable these same strategies become in calm periods."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "The main risk is the shifting of the mean itself: when fundamental information has changed, buying after a drop or selling after a jump means standing against a redefinition of value. Over a multi-month horizon, Jegadeesh and Titman's momentum evidence warns that the deviation can continue.",
+      "Short-term reversion returns are highly sensitive to transaction costs, and their erosion during calm periods is documented. The hypothetical parameters of this article (volatility, beta, AR coefficient) must be estimated with actual data for each stock and tested out-of-sample. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Clean the stock return of market effects or common factors before any calculation.",
+    "Measure the deviation with a standardized score, not with raw percentages.",
+    "Check for the presence of news or earnings reports coinciding with the deviation.",
+    "Incorporate the market volatility regime (VIX) into expected returns.",
+    "Subtract round-trip transaction costs from expected returns."
+   ],
+   "mistakes": [
+    "Equating a jump caused by new information with a deviation caused by liquidity pressure.",
+    "Using parameters estimated in a volatile period for a calm period.",
+    "Holding a reversion position over a multi-month horizon, which is the domain of momentum.",
+    "Ignoring beta and interpreting a jump in the same direction as the overall market as an idiosyncratic deviation."
+   ],
+   "terms": [
+    [
+     "Short-Term Reversal",
+     "The tendency of extreme one-week or one-month returns to revert in the next period; from Nagel's perspective, the reward for liquidity provision."
+    ],
+    [
+     "Ornstein–Uhlenbeck Process",
+     "A stochastic process with drift toward a long-term mean; the continuous-time equivalent of AR(1)."
+    ],
+    [
+     "Z-Score",
+     "The distance of the return residual from the mean, divided by its standard deviation."
+    ],
+    [
+     "Liquidity Provision",
+     "Accepting the counterparty of forced orders in exchange for an expected reward."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی گەڕانەوە بۆ تێکڕا لە پشکەکاندا لەگەڵ لادانی توندی نرخ",
+   "dek": "ڕێبەرێکی تیۆری و پراکتیکی بۆ پێوانی لادانی توندی نرخی پشک لە هاوسەنگییە ئامارییەکەی، جیاکردنەوەی لادانی سەرچاوەگرتوو لە نەختینەیی لە لادانی سەرچاوەگرتوو لە زانیاری، و هەژمارکردنی هەنگاو بە هەنگاوی نمرەی لادان و خێرایی گەڕانەوە بە بەکارهێنانی داتاکانی هەفتەی کۆتایی دیسەمبەری 2026.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: نۆسانی توندی پشکە تاکەکان دوای دەرکردنی قەرز (Leverage)",
+     "t": [
+      "دیسەمبەری 2026 نموونەی ڕوونی لادانی توندی نرخی پشکە تاکەکانی تێدایە. پشکەکانی مایکرۆن دوای گەشەی زیاتر لە 7 لەسەد لە دانیشتنی ڕۆژی پێنجشەممە و داخستنی نرخ بە کەمێک کەمتر لە 860 دۆلار، لە مامەڵەکانی دوای بازاڕدا نزیکەی 8 لەسەد دابەزی و گەیشتە دەوروبەری 790 دۆلار؛ ئەوەش لەگەڵ ئەوەی ڕاپۆرتەکەی لەوەی چاوەڕوان دەکرا باشتر بوو. پشکەکانی نایکی-ش دوای کەمبوونەوەی 11 لەسەدی داهاتی وەرزی، لە پێش-بازاڕدا 2.7 لەسەد دابەزی و گەیشتە 33.08 دۆلار.",
+      "ئەم نۆسانانە لە چوارچێوەی دەرکردنی قەرز (Leverage) ڕوویانداوە: قەرزی هەژمارە کرێدیتییەکان (Margin Debt) تەنها لە مانگی نۆڤەمبەردا 87.6 ملیار دۆلار کەم بووەوە و پێوەرەی نیمچەگەیەنەرەکانی فیلادێلفیا 17.1 لەسەد داکشا. هەفتەی پێش 14ی دیسەمبەر پێوەرەی S&P 500 زیاتر لە 3 لەسەد دابەزی، بەڵام دواتر بازاڕ گەڕایەوە و S&P 500 لە 21ی دیسەمبەر بە گەشەی هەفتانەی 5.22 لەسەد لە 7349.16 داخرا؛ ئێنڤیدیا لە هەمان هەفتەدا 14.42 لەسەد گەشەی کرد، لە کاتێکدا قازانجی ساڵانەکەی -18.78 لەسەد بوو.",
+      "پێوەرەی VIX-یش لە 21ی دیسەمبەر گەیشتە 17.0 و گۆڕانی مانگانەکەی -52.63 لەسەد بوو. ئەم تێکەڵەیە، واتە بازدانی گەورەی پشکە تاکەکان لە ژینگەیەکدا کە ترسی گشتی بازاڕ بە خێرایی کەم بووەتەوە، بە وردی ئەو زەمینەیەیە کە ستراتیژییەکانی گەڕانەوە بۆ تێکڕا (Mean Reversion) تێیدا هەم دەرفەت و هەم تەڵە دەبینن."
+     ]
+    },
+    {
+     "h": "چەمک: لادانی توند، هاوسەنگی ئاماری و نیوەتەمەنی گەڕانەوە",
+     "t": [
+      "گەڕانەوە بۆ تێکڕا واتە کاتێک گۆڕاوێک لە ئاستی هاوسەنگییەکەی دوور دەکەوێتەوە، پاڵنەرێک هەیە کە دەیگەڕێنێتەوە بۆ لای هاوسەنگی. مۆدێلی سەرەکی، پرۆسەی ئۆرنستاین-ئۆڵنبێک (Ornstein–Uhlenbeck)ە کە هاوتای بەردەوامی پرۆسەی AR(1)ی پچڕپچڕە: ئەگەر بڕی ئێستا لە تێکڕای درێژخایەن بەرزتر بێت، پاڵنەرەکە نەرێنییە و بە پێچەوانەشەوە. لە پشکەکاندا، گۆڕاوی گونجاو بەزۆری خودی نرخ نییە، بەڵکو پاشماوەی قازانجی پشکەکەیە دوای لابردنی کاریگەری بازاڕ یان هۆکارە هاوبەشەکان.",
+      "دوو پرسیار ناوکی هەر ستراتیژییەکی گەڕانەوە پێکدەهێنن. یەکەم، لادانەکە چەند توندە؟ کە بە نمرەی ستانداردکراو (Z-Score)ی پاشماوەکان دەپێورێت. دووەم، بۆچی لادانەکە ڕوویداوە؟ ئەگەر فشاری فرۆشتنی ناچاری یان کەمی نەختینەیی هۆکارەکە بێت، دابینکەری نەختینەیی بۆ وەرگرتنی مەترسییەکە پاداشت وەردەگرێت؛ بەڵام ئەگەر زانیاری بنەڕەتی نوێ چووبێتە ناو نرخەکەوە، «تێکڕا»کە خۆی گۆڕاوە و گەڕانەوەیەک لە ئارادا نییە.",
+      "«فرۆشتن لە تۆقیندا واتە دارایییەکەت بدەیتە کەسێک کە لە تۆ ئارامتر بوو؛ لە بازاڕدا، ئارامی هەمیشە کڕیاری دارایییە ترساوەکانە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: گەڕانەوەی کورتخایەن وەک پاداشتی دابینکردنی نەختینەیی",
+     "t": [
+      "لۆ و مەککینلی بە تاقیکردنەوەی ڕێژەی گۆڕانکاری لەسەر قازانجە هەفتانەکانی 1962 تا 1985، گریمانەی هەنگاوی هەڕەمەکییان بۆ پێوەرەکان و سەبەتە ڕیزبەندکراوەکان بەپێی قەبارە بە توندی ڕەتکردەوە. لێمان-یش نیشانی دا «براوەکان» و «دۆڕاوەکان»ی یەک هەفتە ئارەزوویەکی سیستەماتیکییان بۆ گەڕانەوەی بەرچاو هەیە و قازانجی ئەم ستراتیژییە دوای چاککردنی هەڵەی پێوانەکردن و بۆ ئاستە گونجاوەکانی تێچووی مامەڵە هەر دەمێنێتەوە.",
+      "ناگڵ قازانجی ستراتیژییەکانی گەڕانەوەی کورتخایەنی وەک قازانجی دابینکردنی نەختینەیی لێکدایەوە و نیشانی دا ئەم قازانجە بە پێوەرەی VIX بە باشی پێشبینی دەکرێت: قازانجی چاوەڕوانکراو و ڕێژەی شارپی مەرجدار لە سەردەمانی ئاژاوەدا باز دەدات، چونکە نێوەندگیرییە سنووردارکراوەکان لە ڕووی سەرمایەوە، دابینکردنی نەختینەیی کەم دەکەنەوە.",
+      "ئاولانیدا و لی پاشماوەی قازانجی پشکەکان دوای هۆکارەکانی PCAیان وەک پرۆسەیەکی گەڕاوە مۆدێل کرد و دوای کەمکردنەوەی تێچووی مامەڵە، ڕێژەی شارپی ساڵانەی تێکڕای 1.44یان ڕاگەیاند؛ بەڵام ئەم ژمارەیە لە 2003 تا 2007 تەنها 0.9 بوو. گەیتف، گوتزمان و ڕۆوێنھۆرست-یش لە داتا ڕۆژانەکانی 1962 تا 2002 بۆ مامەڵە جووتەکان، قازانجی زیادەی ساڵانەی تا 11 لەسەدیان دۆزییەوە و دایانپاڵ بۆ نرخاندنی هەڵەی کاتیی جێگرەوە نزیکەکان.",
+      "ئاسۆی کاتی یەکلاکەرەوەیە: جەگدیش و تیتمان نیشانیان دا لە ئاسۆی 3 تا 12 مانگدا، براوەکانی ڕابردوو بەردەوام دەبن لە بردنەوە (مۆمێنتۆم). کەواتە گەڕانەوە بۆ تێکڕا دیاردەیەکی کورتخایەنە و هەمان لادان ئەگەر بۆ ئاسۆی چەند مانگ درێژ ببێتەوە، ڕەنگە بە ئاراستەی ڕەوتەکە بەردەوام بێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: لە لادانی خاوەوە بۆ سیگناڵی جێگەی متمانە",
+     "t": [
+      "هەنگاوی یەکەم، لابردنی کاریگەری بازاڕ: قازانجی پشکەکە کەمکردنەوەی کۆئێفیسیێنتی بێتا لێکدانی قازانجی پێوەرەکە، پاشماوەی تایبەت دەدات. ئەو لادانەی کە بازاڕ بە گشتی تێیدا بەشدارە، گەڕانەوەی تایبەتی نییە.",
+      "هەنگاوی دووەم، ستانداردکردن: پاشماوەکە دابەش دەکرێت بەسەر لادانی پێوانەیی مێژوویی خۆیدا تا لادانی پشکە پڕنۆسانەکان و کەم‌نۆسانەکان بەراورد بکرێت.",
+      "هەنگاوی سێیەم، دەستنیشانکردنی هۆکار: لادانێک کە هاوکات بێت لەگەڵ ڕاپۆرتی قازانج یان گۆڕانی ڕێنمایی کۆمپانیا، ئەگەری زۆرە زانیاری بێت؛ لادانی بێ هەواڵ لە ڕۆژانی فرۆشتنی ناچاری، ئەگەری زۆرە نەختینەیی-تەوەر بێت.",
+      "هەنگاوی چوارەم، ڕێکخستنی قەبارە بەپێی ڕژێمی نۆسان: چونکە قازانجی دابینکردنی نەختینەیی لەگەڵ VIX دەگۆڕێت، چاوەڕوانی قازانج و قەبارەی پۆزیسیۆنەکە دەبێت لە ڕژێمە ئارامەکاندا بە بچووکتر لەبەرچاو بگیرێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: نمرەی لادانی مایکرۆن و ئێنڤیدیا",
+     "t": [
+      "مایکرۆن: جووڵە لە دەوروبەری 860 بۆ دەوروبەری 790 دۆلار هاوتای -8.14 لەسەدە. بە گریمانەی لادانی پێوانەیی ڕۆژانەی گریمانەیی 3 لەسەد، نمرەی لادانەکە دەبێتە نزیکەی -2.71 کە لە ئاستی گریمانەیی 2 تێپەڕیوە.",
+      "ئەگەر پاشماوەکە لە پرۆسەی AR(1) بە کۆئێفیسیێنتی گریمانەیی 0.8 پەیڕەوی بکات، لادانی چاوەڕوانکراو دوای سێ ڕۆژ نزیکەی -4.17 لەسەد دەمێنێتەوە؛ واتە تەنانەت لە مۆدێلی گەڕانەوەشدا، نیوەی لادانەکە دوای سێ ڕۆژ هێشتا ماوە. بەڵام چونکە ئەم جووڵەیە هاوکات بووە لەگەڵ ڕاپۆرتی قازانج و ڕێنمایی داهات، بەپێی هەنگاوی سێیەم بەشێکی زانیارییە و مۆدێلی گەڕانەوەی سادە بە هەڵە بە بەرزتر مەزەندەی دەکات.",
+      "ئێنڤیدیا: قازانجی هەفتانەی 14.42 لەسەد بەرامبەر بە 5.22 لەسەدی پێوەرەکەیە. بە بێتای گریمانەیی 1.5، پاشماوەی تایبەت 6.59 لەسەد دەبێت و بە لادانی پێوانەیی هەفتانەی گریمانەیی 4 لەسەد، نمرەی لادانەکە دەبێتە 1.65؛ لە خوار ئاستی گریمانەیی 2، کەواتە ئەم بازدانە سەرەڕای دەرکەوتە سەرنجڕاکێشەکەی، لە ڕوانگەی ئامارییەوە «توند» نییە.",
+      "ڕژێمی نۆسان: VIX بە ئاستی 17.0 و گۆڕانی مانگانەی -52.63 لەسەد، مانگێک پێشتر نزیکەی 35.89 بووە. لەسەر بنەمای دۆزینەوەکەی ناگڵ، پاداشتی دابینکردنی نەختینەیی لەو ڕژێمە پڕکێشەترەدا بەرزتر بووە و ئێستا کەمترە. دابەزینی ڕێژەی شارپی ئاولانیدا و لی لە 1.44 بۆ 0.9-یش هاوتای 37.5 لەسەد کەمبوونەوەیە و نیشانی دەدات ئەم ستراتیژییانە لە سەردەمانی ئارامدا چەند کەم‌قازانج دەبن."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "مەترسی سەرەکی، گواستنەوەی خودی تێکڕاکەیە: کاتێک زانیارییە بنەڕەتییەکان گۆڕاون، کڕین دوای داکشان یان فرۆشتن دوای بازدان بە واتای وەستانە لە بەرامبەر پێناسەکردنەوەی بەها. لە ئاسۆی چەند مانگدا، بەڵگەکانی مۆمێنتۆمی جەگدیش و تیتمان هۆشداری دەدەن کە لادانەکە دەکرێت بەردەوام بێت.",
+      "قازانجی گەڕانەوەی کورتخایەن بۆ تێچووی مامەڵە زۆر هەستیارە و داخورانی لە سەردەمانی ئارامدا بەڵگەدار کراوە. پارامەترە گریمانەییەکانی ئەم وتارە (نۆسان، بێتا، کۆئێفیسیێنتی AR) دەبێت بە داتای ڕاستەقینەی هەر پشکێک مەزەندە بکرێن و لە دەرەوەی نموونەکە تاقی بکرێنەوە. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "قازانجی پشکەکە پێش هەر هەژمارکردنێک لە کاریگەری بازاڕ یان هۆکارە هاوبەشەکان پاک بکەرەوە.",
+    "لادانەکە بە نمرەی ستانداردکراو بپێوە، نەک بە ڕێژەی خاو.",
+    "بوونی هەواڵ یان ڕاپۆرتی قازانج هاوکات لەگەڵ لادانەکە بپشکنە.",
+    "ڕژێمی نۆسانی بازاڕ (VIX) لە چاوەڕوانی قازانجدا لەبەرچاو بگرە.",
+    "تێچووی هاتووچۆی مامەڵە لە قازانجی چاوەڕوانکراو کەم بکەرەوە."
+   ],
+   "mistakes": [
+    "یەکخستنی بازدانی سەرچاوەگرتوو لە زانیاری نوێ لەگەڵ لادانی سەرچاوەگرتوو لە فشاری نەختینەیی.",
+    "بەکارهێنانی پارامەترە مەزەندەکراوەکان لە سەردەمی پڕکێشەدا بۆ سەردەمی ئارام.",
+    "هێشتنەوەی پۆزیسیۆنی گەڕانەوە لە ئاسۆی چەند مانگدا کە قەڵەمڕەوی مۆمێنتۆمە.",
+    "پشتگوێخستنی بێتا و لێکدانەوەی بازدانی هاوئاراستە لەگەڵ کۆی بازاڕ وەک لادانی تایبەت."
+   ],
+   "terms": [
+    [
+     "Short-Term Reversal",
+     "ئارەزووی قازانجە توندەکان لە یەک هەفتە یان یەک مانگدا بۆ گەڕانەوە لە خولی داهاتوودا؛ لە ڕوانگەی ناگڵەوە، پاداشتی دابینکردنی نەختینەیی."
+    ],
+    [
+     "Ornstein–Uhlenbeck Process",
+     "پرۆسەی هەڕەمەکی بە پاڵنەر بەرەو تێکڕای درێژخایەن؛ هاوتای بەردەوامی AR(1)."
+    ],
+    [
+     "Z-Score",
+     "مەودای پاشماوەی قازانج لە تێکڕا، دابەشکردنی بەسەر لادانی پێوانەییەکەیدا."
+    ],
+    [
+     "Liquidity Provision",
+     "وەرگرتنی لایەنی بەرامبەری فەرمانە فشارییەکان لە بەرامبەر پاداشتی چاوەڕوانکراودا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2116,5 +2290,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:08:34+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:08:40+00:00"
+  }
  }
 }

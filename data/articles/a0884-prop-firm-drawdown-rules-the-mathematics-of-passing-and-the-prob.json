@@ -404,6 +404,178 @@
      "حد افتی که با هر سقف تازهٔ حساب بالا می‌آید و فاصله تا مرز شکست را نسبت به سقف ثابت نگه می‌دارد."
     ]
    ]
+  },
+  "en": {
+   "title": "Prop Firm Drawdown Rules: The Mathematics of Passing and the Probability of Failure",
+   "dek": "An educational guide on quantifying prop firm challenge rules: Understand how the profit target, total drawdown limit, and daily loss limit collectively form a 'Gambler's Ruin' problem, and why the risk size per trade determines the probability of passing more than anything else.",
+   "sections": [
+    {
+     "h": "Context: Rules that shift every week",
+     "t": [
+      "The weekly report on prop firm rule changes for the period of December 12 to 19, 2026, shows that challenge parameters are not static: in one instance, the profit target for the first stage of a two-step challenge remained at 10%, in another, the fixed total drawdown limit increased from 12% to 15%, one firm's daily loss limit changed from 3% of 'beginning-of-day equity' to a fixed 3% of 'account size', and another firm set the drawdown limit at 8% for the evaluation stage and 6% for the funded account.",
+      "These changes occur during weeks when the popular markets for these accounts have been volatile: the Nasdaq 100 rose 7.5% in one week, and the one-month change for EUR/USD was −2.28%. For a trader who is only 8% away from the failure threshold, such volatility means that position size, not market direction, determines the fate of the challenge."
+     ]
+    },
+    {
+     "h": "Concept: The challenge as a random walk between two barriers",
+     "t": [
+      "Drawdown is the distance of account value from its historical peak, and Maximum Drawdown (MDD) is the largest value of this distance throughout the account's history. In a challenge, this concept becomes an 'absorbing barrier': if the account hits the drawdown line, the game is over; if it hits the profit target, the stage is passed.",
+      "This structure is the classic Gambler's Ruin problem. If we call the distance to the failure threshold S and the distance from the failure threshold to the target M, in a fair game, the probability of ruin is (M−S)/M; for example, when the target is to double the equity, this probability is exactly one-half. In an asymmetric game, the ratio r = q/p (probability of loss to win in each step) enters the formula.",
+      "A more subtle point is that a gambler with limited wealth who continues a fair game indefinitely will eventually and inevitably go bankrupt against an opponent with unlimited wealth. A challenge account that lacks a statistical edge is in exactly this situation; the only thing that keeps the probability of passing away from zero is the existence of the profit target as a second barrier.",
+      "A 'static' drawdown limit is measured from the initial equity, but a 'trailing' drawdown limit rises with every new peak; in the latter type, the profit earned does not increase your distance to the failure threshold."
+     ]
+    },
+    {
+     "h": "Research evidence: Persistent skill is rare and drawdown grows with time",
+     "t": [
+      "Research on Taiwanese day traders from 1992 to 2006 showed that less than 1% of this population can predictably and persistently earn positive abnormal returns after fees; the top 500 traders of the previous year earned 37.9 basis points per day after fees in the following year, and the bottom group earned −28.9 basis points.",
+      "In the Brazilian stock futures market, of all individuals who began day trading between 2013 and 2015 and continued for at least 300 days, 97% lost money, and only 0.4% earned more than the wage of a bank teller ($54 per day).",
+      "Mathematically, the behavior of maximum drawdown in a Brownian motion over a long horizon depends on the drift: with positive logarithmic drift, it grows linearly; with zero drift, it is proportional to the square root of time; and with negative drift, it grows linearly. Therefore, a challenge without a deadline for a strategy without an edge moves closer to the drawdown line over time.",
+      "Kelly (1956) showed that a gambler who bets their entire capital every time will go bankrupt with a probability of one if they continue indefinitely; and 'Kelly with risk constraints' research shows that one can limit the bet fraction such that the probability of reaching an undesirable drawdown level does not exceed a certain limit. This is exactly the logic of risk sizing in a challenge."
+     ]
+    },
+    {
+     "h": "Analytical framework: Converting rules into risk units",
+     "t": [
+      "Divide the distance to the drawdown line and the distance to the target by the risk of each trade so that both are converted into 'number of R units'; the problem of passing is solved on these integers.",
+      "Estimate the edge from a real and sufficient track record; without an edge, the probability of passing depends only on the ratio of the two distances, and no position size improves it.",
+      "Translate the daily loss limit into the 'maximum consecutive loss allowed in one day' and assess the probability of its occurrence using your loss rate.",
+      "In a trailing account, the distance to the failure threshold remains constant relative to the historical peak; therefore, for the same edge, the probability of passing is lower than in an account with a static drawdown limit, and the calculation below serves as an optimistic upper bound."
+     ]
+    },
+    {
+     "h": "Example using today's data: A hypothetical $100,000 account with this week's rules",
+     "t": [
+      "Consider a hypothetical $100,000 account with a 10% profit target and an 8% static drawdown limit (parameters reported this week). The target equals $10,000 and the distance to the failure threshold is $8,000.",
+      "Step 1, fair game: With S equal to 8 and M equal to 18 (i.e., 8 plus 10), the probability of passing is 44.4% and the probability of failure is 55.6%; independent of how much the risk of each trade is.",
+      "Step 2, hypothetical edge with a win rate of 0.55, a reward-to-risk ratio of one-to-one, and 1% risk per trade: The distances become 8 and 18 units. The ratio r is 0.8182; by successive multiplications, r to the power of 8 equals 0.2009 and to the power of 18 equals 0.0270, and the probability of passing is obtained from the relation (1 − r^8) divided by (1 − r^18), which equals 82.13%.",
+      "Step 3, the same edge with 2% risk per trade: The distances shrink to 4 and 9 units; r to the power of 9 equals 0.1644 and the probability of passing is 66.04%. This means doubling the risk per trade, with the same skill, reduces the chance of passing by about 16.09 percentage points.",
+      "Step 4, a 3% daily limit with 1% risk means three consecutive losses are enough for the day to be closed; the probability that the first three trades of a day are all losing, with a hypothetical loss rate of 0.45, is 9.11%."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The model above assumes trades are independent and the result of each trade is exactly one unit; slippage, opening gaps, and volatile news can exceed the daily limit with a single trade and increase the actual probability of failure.",
+      "Firm rules, from the basis of calculating the daily limit to the total drawdown limit, may change within a few days; every calculation must be repeated with the text of the current rules of that account, not with a number you saw last week.",
+      "“Ruin in the market rarely comes from one big mistake; more often it comes from an ordinary mistake repeated a few times at a big size.” — Omid Dabbaghchi Mokri",
+      "Evidence from day traders shows that persistent edge is the exception, not the rule; therefore, assuming a win rate higher than reality is the most dangerous input in this calculation. This is educational material, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Read the type of drawdown limit (static or trailing) and the basis of the daily limit from the text of the current rules.",
+    "Convert the distance to the drawdown line and to the target into the number of risk units.",
+    "Estimate the win rate and reward-to-risk ratio from a sufficient sample of real trades.",
+    "Calculate and compare the probability of passing for two or three different risk sizes.",
+    "Assess the probability of hitting the daily limit based on the number of allowed consecutive losses."
+   ],
+   "mistakes": [
+    "Increasing the risk of each trade to 'reach the target sooner', while with a real edge, smaller risk increases the chance of passing.",
+    "Assuming static and trailing drawdown limits are the same.",
+    "Estimating edge from a few profitable days and ignoring that persistent skill is rare in the trader population.",
+    "Trading at the moment of important news releases, when a price gap can simultaneously break the daily limit and the total limit."
+   ],
+   "terms": [
+    [
+     "Maximum Drawdown (MDD)",
+     "The largest drop in account value from a historical peak to the next trough."
+    ],
+    [
+     "Gambler's Ruin",
+     "The problem of the probability of a random walk reaching one of two absorbing barriers; in a fair game, the probability of ruin is (M−S)/M."
+    ],
+    [
+     "Trailing Drawdown",
+     "A drawdown limit that rises with every new account peak and keeps the distance to the failure threshold constant relative to the peak."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "بنەماکانی دابەزینی سەرمایەی کۆمپانیاکانی دابینکردنی سەرمایە (Prop Firm): بیرکاریی سەرکەوتن و ئەگەری شکست",
+   "dek": "فێرکاریی پێوانەکردنی بنەماکانی چاڵێنجی کۆمپانیاکانی دابینکردنی سەرمایە: تێبگە کە چۆن ئامانجی قازانج، سنووری دابەزینی گشتی و سەقفی زیانی ڕۆژانە پێکەوە «کێشەی مایەپووچبوونی قومارچی» دروست دەکەن و بۆچی قەبارەی مەترسیی هەر مامەڵەیەک، زیاتر لە هەر شتێکی تر، ئەگەری سەرکەوتن دیاری دەکات.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ئەو یاسایانەی هەموو هەفتەیەک دەگۆڕێن",
+     "t": [
+      "ڕاپۆرتی هەفتانەی گۆڕانکاریی یاساکانی کۆمپانیاکانی دابینکردنی سەرمایە بۆ ماوەی ١٢ تا ١٩ی دیسەمبەری ٢٠٢٦ نیشان دەدات کە پارامێترەکانی چاڵێنجەکان جێگیر نین: لە حاڵەتێکدا ئامانجی قازانجی قۆناغی یەکەمی چاڵێنجی دوو قۆناغی هەر بە ١٠٪ مایەوە، لە حاڵەتێکی تردا سنووری دابەزینی جێگیری گشتی لە ١٢٪ بۆ ١٥٪ بەرز بووەوە، سەقفی زیانی ڕۆژانەی کۆمپانیایەک لە ٣٪ی «سەرمایەی سەرەتای ڕۆژ» بۆ ٣٪ی جێگیری «قەبارەی هەژمار» گۆڕا و کۆمپانیایەکی تر سنووری دابەزینی لە قۆناغی هەڵسەنگاندندا ٨٪ و لە هەژماری دابینکراودا ٦٪ ڕاگەیاند.",
+      "ئەم گۆڕانکارییانە لەو هەفتانەدا ڕوودەدەن کە بازاڕە بەناوبانگەکانی ئەم هەژمارانە پڕ لە نائارامی بوون: نەزداک ١٠٠ لە یەک هەفتەدا ٧.٥٪ بەرز بووەتەوە و گۆڕانکاریی یەک مانگەی یۆرۆ/دۆلار ٢.٢٨٪- بووە. بۆ مامەڵەکارێک کە تەنیا ٨٪ دوورە لە سنووری شکست، ئەم نائارامییە واتە قەبارەی پۆزیسیۆن، نەک ئاراستەی بازاڕ، چارەنووسی چاڵێنجەکە دیاری دەکات."
+     ]
+    },
+    {
+     "h": "چەمک: چاڵێنج وەک هەنگاوێکی هەڕەمەکی لەنێوان دوو بەربەستدا",
+     "t": [
+      "دابەزینی سەرمایە (Drawdown) بریتییە لە مەودای بەهای هەژمار لە بەرزترین سەقفی مێژوویی خۆی و زۆرترین دابەزین (MDD) گەورەترین بڕی ئەم مەودایەیە لە درێژایی مێژووی هەژمارەکەدا. لە چاڵێنجدا، ئەم چەمکە دەبێتە «بەربەستێکی ڕاکێشەر»: ئەگەر هەژمارەکە بگاتە هێڵی دابەزین، یارییەکە تەواوە؛ ئەگەر بگاتە ئامانجی قازانج، قۆناغەکە سەرکەوتووە.",
+      "ئەم پێکهاتەیە هەمان کێشەی کلاسیکی مایەپووچبوونی قومارچی (Gambler's Ruin)ـە. ئەگەر مەودای تا سنووری شکست بە S و مەودای لە سنووری شکست تا ئامانج بە M ناوببەین، لە یارییەکی دادپەروەرانەدا ئەگەری مایەپووچبوون یەکسانە بە (M−S)/M؛ بۆ نموونە کاتێک ئامانج دوو هێندەکردنی سەرمایە بێت، ئەم ئەگەرە بە وردی نیوەیە. لە یارییەکی نایەکساندا، ڕێژەی r = q/p (ئەگەری دۆڕان بە بردنەوە لە هەر هەنگاوێکدا) دەچێتە ناو هاوکێشەکەوە.",
+      "خاڵە وردەکەی تر ئەوەیە کە قومارچییەک بە سەرمایەی سنووردارەوە کە یارییەکی دادپەروەرانە بە بێ کۆتایی درێژە پێ بدات، بەرامبەر بە لایەنێک بە سەرمایەی بێسنوورەوە لە کۆتاییدا و بە ناچاری مایەپووچ دەبێت. هەژماری چاڵێنج کە خاوەنی پێشەنگیی ئاماری نییە، بە وردی لەم دۆخەدایە؛ تەنیا شتێک کە ئەگەری سەرکەوتن لە سفر دوور دەخاتەوە، بوونی ئامانجی قازانجە وەک بەربەستی دووەم.",
+      "سنووری دابەزینی «جێگیر» (Static) لە سەرمایەی سەرەتاییەوە دەپێورێت، بەڵام سنووری دابەزینی «دوایەککەوتوو» (Trailing) لەگەڵ هەر سەقفێکی نوێدا بەرز دەبێتەوە؛ لە جۆری دووەمدا، قازانجی بەدەستهاتوو مەودای تۆ تا سنووری شکست گەورەتر ناکات."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: لێهاتوویی بەردەوام دەگمەنە و دابەزین لەگەڵ کاتدا گەشە دەکات",
+     "t": [
+      "توێژینەوە لەسەر مامەڵەکارانی ڕۆژانەی تایوان لە ساڵانی ١٩٩٢ تا ٢٠٠٦ دەریکەوت کەمتر لە ١٪ی ئەم کۆمەڵەیە دەتوانن بە شێوەیەکی پێشبینیکراو و بەردەوام قازانجی نائاسایی پۆزەتیڤ دوای کرێی مامەڵە بەدەست بهێنن؛ ٥٠٠ مامەڵەکارە سەرکەوتووەکەی ساڵی پێشوو لە ساڵی دواتردا ڕۆژانە ٣٧.٩ یەکەی بنەڕەتی (bp) دوای کرێی مامەڵە بەدەستیان هێنا و گرووپی خوارەوە ٢٨.٩- یەکەی بنەڕەتی.",
+      "لە بازاڕی داهاتووی پشکەکانی بەڕازیل، لە هەموو ئەو کەسانەی لەنێوان ٢٠١٣ تا ٢٠١٥ مامەڵەی ڕۆژانەیان دەست پێکرد و لانیکەم ٣٠٠ ڕۆژ بەردەوام بوون، ٩٧٪ زیانیان کرد و تەنیا ٠.٤٪ زیاتر لە مووچەی کارمەندێکی بانکی (٥٤ دۆلار لە ڕۆژێکدا) داهاتیان هەبوو.",
+      "لە ڕووی بیرکارییەوە، ڕەفتاری زۆرترین دابەزین لە جووڵەیەکی براونیدا لە ئاسۆیەکی دوورودرێژدا بەندە بە ڕەوت (Drift): بە ڕەوتی پۆزەتیڤی لۆگاریتمی، بە ڕەوتی سفر هاوتەریب لەگەڵ ڕەگی دووەمی کات و بە ڕەوتی نێگەتیڤ بە شێوەی هێڵی گەشە دەکات. کەواتە چاڵێنج بەبێ مۆڵەت بۆ ستراتیژییەکی بێ پێشەنگی، بە تێپەڕبوونی کات لە هێڵی دابەزین نزیکتر دەبێتەوە.",
+      "کێلی (١٩٥٦) سەلماندی قومارچییەک کە هەر جارێک هەموو سەرمایەکەی دابنێت، ئەگەر بێ کۆتایی درێژە پێ بدات بە ئەگەری یەک مایەپووچ دەبێت؛ و توێژینەوەی «کێلی بە مەرجی مەترسی» نیشان دەدات دەکرێت ڕێژەی دانان بە شێوەیەک سنووردار بکرێت کە ئەگەری گەیشتن بە ئاستێکی دابەزینی نەخوازراو لە سنوورێکی دیاریکراو زیاتر نەبێت. ئەمە بە وردی لۆژیکی قەبارەی مەترسییە لە چاڵێنجدا."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: گۆڕینی یاساکان بۆ یەکەی مەترسی",
+     "t": [
+      "مەودای تا هێڵی دابەزین و مەودای تا ئامانج دابەش بکە بەسەر مەترسیی هەر مامەڵەیەکدا تا هەردوکیان دەبن بە «ژمارەی یەکەی R»؛ کێشەی سەرکەوتن لەسەر هەمان ژمارە تەواوەکان چارەسەر دەبێت.",
+      "پێشەنگی لە مێژووی ڕاستەقینە و پێویستدا مەزەندە بکە؛ بەبێ پێشەنگی، ئەگەری سەرکەوتن تەنیا بەندە بە ڕێژەی دوو مەوداکە و هیچ قەبارەیەکی پۆزیسیۆن باشتر ناکرێت.",
+      "سەقفی زیانی ڕۆژانە بکە بە «زۆرترین زیانی بەدوای یەکدا ڕێگەپێدراو لە ڕۆژێکدا» و ئەگەری ڕوودانی بە ڕێژەی دۆڕانی خۆت بپێوە.",
+      "لە هەژماری دوایەککەوتوودا، مەودای تا سنووری شکست بەرامبەر بە سەقفی مێژوویی جێگیر دەمێنێتەوە؛ بۆیە بۆ هەمان پێشەنگی، ئەگەری سەرکەوتن نزمترە لە هەژماری خاوەن سنووری دابەزینی جێگیر و ژماردنی خوارەوە بە سنووری سەرەوەی گەشبینانە دەژمێردرێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: هەژماری خەیاڵی ١٠٠٠٠٠ دۆلاری بە یاساکانی ئەم هەفتەیە",
+     "t": [
+      "هەژماری خەیاڵی ١٠٠٠٠٠ دۆلاری بە ئامانجی قازانجی ١٠٪ و سنووری دابەزینی جێگیری ٨٪ (پارامێترە ڕاگەیەندراوەکانی ئەم هەفتەیە) لەبەرچاو بگرە. ئامانج یەکسانە بە ١٠٠٠٠ دۆلار و مەودای تا سنووری شکست ٨٠٠٠ دۆلارە.",
+      "هەنگاوی ١، یاریی دادپەروەرانە: بە S یەکسان بە ٨ و M یەکسان بە ١٨ (واتە ٨ لەگەڵ ١٠)، ئەگەری سەرکەوتن ٤٤.٤٪ و ئەگەری شکست ٥٥.٦٪ە؛ سەربەخۆ لەوەی مەترسیی هەر مامەڵەیەک چەند بێت.",
+      "هەنگاوی ٢، پێشەنگیی خەیاڵی بە ڕێژەی بردنەوەی ٠.٥٥ و ڕێژەی قازانج بە زیانی یەک بە یەک، و مەترسیی ١٪ لە هەر مامەڵەیەکدا: مەوداکان دەبن بە ٨ و ١٨ یەکە. ڕێژەی r یەکسانە بە ٠.٨١٨٢؛ بە لێکدانی بەدوای یەکی r بە توانای ٨ یەکسانە بە ٠.٢٠٠٩ و بە توانای ١٨ یەکسانە بە ٠.٠٢٧٠ و ئەگەری سەرکەوتن لە پەیوەندیی (١ - r بە توانای ٨) دابەش بە (١ - r بە توانای ١٨) یەکسانە بە ٨٢.١٣٪ بەدەست دێت.",
+      "هەنگاوی ٣، هەمان پێشەنگی بە مەترسیی ٢٪ لە هەر مامەڵەیەکدا: مەوداکان بۆ ٤ و ٩ یەکە بچووک دەبنەوە؛ r بە توانای ٩ یەکسانە بە ٠.١٦٤٤ و ئەگەری سەرکەوتن ٦٦.٠٤٪ە. واتە دوو هێندەکردنی مەترسیی هەر مامەڵەیەک، بە هەمان لێهاتوویی، نزیکەی ١٦.٠٩ یەکەی سەدی لە ئەگەری سەرکەوتن کەم دەکاتەوە.",
+      "هەنگاوی ٤، سەقفی ڕۆژانەی ٣٪ بە مەترسیی ١٪ واتە سێ زیانی بەدوای یەک بەسە بۆ ئەوەی ڕۆژەکە دابخرێت؛ ئەگەری ئەوەی سێ مامەڵەی یەکەمی ڕۆژێک هەموویان زیانبەخش بن، بە ڕێژەی دۆڕانی خەیاڵی ٠.٤٥ یەکسانە بە ٩.١١٪."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "مۆدێلی سەرەوە مامەڵەکان بە سەربەخۆ و ئەنجامی هەر مامەڵەیەک بە وردی یەک یەکە دادەنێت؛ خلیسکانی نرخ، کەلێنی کردنەوە و هەواڵە پڕ لە نائارامییەکان دەتوانن بە یەک مامەڵە لە سەقفی ڕۆژانە تێپەڕن و ئەگەری ڕاستەقینەی شکست بەرزتر بکەنەوە.",
+      "یاسای کۆمپانیاکان، لە بنەمای ژماردنی سەقفی ڕۆژانە تا سنووری دابەزینی گشتی، لەوانەیە لە مەودای چەند ڕۆژێکدا بگۆڕێن؛ هەر ژماردنێک دەبێت بە دەقی یاساکانی ئێستای هەمان هەژمار دووبارە بکرێتەوە، نەک بەو ژمارەیەی هەفتەی ڕابردوو بینیوتە.",
+      "«مایەپووچبوون لە بازاڕدا کەمتر بە هەڵەیەکی گەورە ڕوو دەدات و زیاتر بە هەڵەیەکی ئاسایی کە چەند جار بە قەبارەی گەورە دووبارە بووەتەوە.» — ئومێد دەباغچی مکری",
+      "بەڵگەی مامەڵەکارانی ڕۆژانە نیشان دەدات پێشەنگیی بەردەوام ئیستسنایە، نەک یاسا؛ کەواتە دانانی ڕێژەی بردنەوەی بەرزتر لە ڕاستی، مەترسیدارترین داتای ئەم ژماردنەیە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "جۆری سنووری دابەزین (جێگیر یان دوایەککەوتوو) و بنەمای سەقفی ڕۆژانە لە دەقی یاساکانی ئێستا بخوێنەرەوە.",
+    "مەودای تا هێڵی دابەزین و تا ئامانج بگۆڕە بۆ ژمارەی یەکەی مەترسی.",
+    "ڕێژەی بردنەوە و ڕێژەی قازانج بە زیان لە نموونەیەکی پێویستی مامەڵە ڕاستەقینەکان مەزەندە بکە.",
+    "ئەگەری سەرکەوتن بۆ دوو یان سێ قەبارەی مەترسیی جیاواز بژمێرە و بەراورد بکە.",
+    "ئەگەری بەرکەوتن بە سەقفی ڕۆژانە لەسەر بنەمای ژمارەی زیانی بەدوای یەکی ڕێگەپێدراو بپێوە."
+   ],
+   "mistakes": [
+    "گەورەکردنی مەترسیی هەر مامەڵەیەک بۆ «زووتر گەیشتن بە ئامانج»، لە کاتێکدا بە پێشەنگیی ڕاستەقینە، مەترسیی بچووکتر ئەگەری سەرکەوتن بەرز دەکاتەوە.",
+    "یەکسان دانانی سنووری دابەزینی جێگیر و دوایەککەوتوو.",
+    "مەزەندەکردنی پێشەنگی لە چەند ڕۆژێکی قازانجدار و پشتگوێخستنی ئەوەی کە لێهاتوویی بەردەوام لە کۆمەڵەی مامەڵەکاراندا دەگمەنە.",
+    "مامەڵەکردن لە کاتی بڵاوبوونەوەی هەواڵە گرنگەکان، کاتێک کەلێنێکی نرخی دەتوانێت هاوکات سەقفی ڕۆژانە و سنووری گشتی بشکێنێت."
+   ],
+   "terms": [
+    [
+     "Maximum Drawdown (MDD)",
+     "گەورەترین دابەزینی بەهای هەژمار لە سەقفێکی مێژووییەوە تا نزمترین ئاستی دوای خۆی."
+    ],
+    [
+     "Gambler's Ruin",
+     "کێشەی ئەگەری گەیشتنی هەنگاوێکی هەڕەمەکی بە یەکێک لە دوو بەربەستە ڕاکێشەرەکە؛ لە یارییەکی دادپەروەرانەدا ئەگەری مایەپووچبوون (M−S)/Mـە."
+    ],
+    [
+     "Trailing Drawdown",
+     "سنووری دابەزینێک کە لەگەڵ هەر سەقفێکی نوێی هەژماردا بەرز دەبێتەوە و مەودای تا سنووری شکست بەرامبەر بە سەقفەکە جێگیر ڕادەگرێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1599,5 +1771,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:08:51+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:08:58+00:00"
+  }
  }
 }

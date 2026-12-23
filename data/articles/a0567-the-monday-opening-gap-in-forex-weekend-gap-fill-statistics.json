@@ -395,6 +395,172 @@
      "گرایش گپ‌های بزرگ آخر هفته به بازگشت در روزهای بعد."
     ]
    ]
+  },
+  "en": {
+   "title": "Monday Opening Gap in Forex: Statistics on Weekend Gap Filling",
+   "dek": "Learn how the Monday opening gap forms in the currency market, what research evidence says about its reversal, and how to properly measure the \"gap fill rate\" using statistical testing and transaction costs.",
+   "sections": [
+    {
+     "h": "Context: The Euro that fell for nine consecutive weeks and opened higher on Monday",
+     "t": [
+      "The Euro was trading near 1.0650 USD at the end of trading on Friday, December 18; the lowest level since March 2025. EUR/USD has fallen for nine consecutive weeks, the longest streak since 2023, while the European Central Bank had raised the deposit rate to 2.75 percent.",
+      "Approximate opening prices for Monday, December 21, were reported as 1.0676 for EUR/USD, 161.66 for USD/JPY, and 1.2772 for GBP/USD, along with the standard warning that Monday morning liquidity is very low until Asian centers enter, and prices may fluctuate.",
+      "The weekend was not without news: further attacks on oil tankers caused the January WTI contract to rise 0.4 percent on Monday. The ECB reference rate for EUR/USD on December 22 was recorded at 1.069, for USD/JPY at 161.684, and for GBP/USD at 1.2786."
+     ]
+    },
+    {
+     "h": "Concept: The weekend gap and the precise definition of \"filling\"",
+     "t": [
+      "The currency market is effectively closed from Friday afternoon in New York until Monday morning in Wellington and Sydney, but news does not stop. The weekend gap is the difference between the first tradable price on Monday and the last price on Friday, and \"gap filling\" means the price returns to the Friday level before a specific horizon.",
+      "Any fill statistic is meaningless without three definitions: the Friday reference price (last trade or settlement price), the gap size threshold (e.g., in terms of standard deviation), and the fill horizon (a few hours or by the end of the week). Changing any of these three significantly shifts the fill rate.",
+      "“Probability is mathematical humility: a language that lets us speak about the future without pretending to know it.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Weekend overreaction, closed-hour variance, and stop-loss cascades",
+     "t": [
+      "Dao, McGroarty, and Urquhart (2016), using daily data from January 1, 2002, to May 31, 2014, for 16 currency pairs (seven major and nine emerging pairs), defined a large gap as the top five percent of the weekend return distribution; only one of the 16 pairs did not show significant reversal, and the largest reversals were in that top five percent. They assumed a round-trip cost of 0.08 percent for major pairs.",
+      "French and Roll (1986) showed that the return variance of a three-day weekend is only 10.7 percent higher than the variance of a normal day, and the variance of each trading hour is about 70 times that of a closed weekend hour; thus, most gaps are small, and a large gap is an exception.",
+      "Osler (2005) showed that when exchange rates reach stop-loss accumulation levels, trends become unusually fast, and these orders sometimes trigger in waves; their effect is significant on an hourly horizon, not a daily one. Edrington and Lee (1996) also reported a tendency for implied volatility to fall on Friday and rise on Monday."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Constructing fill statistics without statistical error",
+     "t": [
+      "Step 1: For each week, take the Friday reference price and the first Monday price from a consistent source; combining a daily reference rate with a broker's opening price creates systematic error. Step 2: Express the gap in terms of weekend standard deviation so that low-volatility and high-volatility weeks can be compared.",
+      "Step 3: Categorize gaps based on size and report the fill rate separately for each category; the results of Dao et al. are only for the top five percent of gaps. Step 4: Construct a confidence interval for each fill rate, and Step 5: Assess the potential profit after transaction costs and the wider Monday morning spread."
+     ]
+    },
+    {
+     "h": "Example using today's data: EUR/USD gap on December 21",
+     "t": [
+      "The gap from 1.0650 to 1.0676 is 0.0026, or 26 pips, which is equivalent to 0.244 percent of the Friday price.",
+      "If we assume the daily standard deviation of EUR/USD is 0.45 percent, with the French and Roll coefficient, the weekend variance is 0.2242 and its standard deviation is about 0.4735 percent. Thus, this gap is only 0.52 standard deviations; the top five percent threshold in a normal distribution is about 0.779 percent, and this gap does not fall into the \"large gap\" category of Dao et al.",
+      "The ECB reference rate on December 22 was 1.069 with a daily change of -0.16 percent; meaning the Monday reference rate was about 1.0707, and at both reference points, the price remained above 1.0650. However, single-price daily data does not show whether the intraday low reached the Friday level; intraday data is needed for fill statistics.",
+      "For a hypothetical 100,000 Euro position, a full gap fill is worth 260 USD; the 0.08 percent round-trip cost is about 85.41 USD, and the potential net is 174.59 USD.",
+      "If in a hypothetical sample of 200 gaps, 60 percent were filled on the same day, the estimate variance is 0.0012 and the standard error is about 0.0346; the 95 percent confidence interval is from 53.22 to 66.78 percent. Thus, \"most gaps are filled\" is a claim that is not easily proven with a small sample."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "A gap formed by real weekend news may never be filled; betting on a reversal in such a week means standing against new information. The Friday level is also often a site of stop-loss accumulation, and reaching it can accelerate the move.",
+      "In the first hour of Monday, the spread is wider and order slippage is higher; the profit on paper from a gap fill is reduced by the actual cost of execution. Historical evidence is also no guarantee of repetition.",
+      "This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have taken the Friday and Monday reference prices from the same source.",
+    "I have expressed the gap in terms of weekend standard deviation.",
+    "I have determined the fill horizon before seeing the data.",
+    "I have calculated a confidence interval for the fill rate.",
+    "I have deducted the round-trip cost and Monday morning spread.",
+    "I have checked weekend news to identify news-driven gaps."
+   ],
+   "mistakes": [
+    "Reporting a fill rate without defining the horizon and gap threshold.",
+    "Generalizing the results of large gaps to all gaps.",
+    "Using a daily reference rate to judge intraday movement.",
+    "Ignoring transaction costs when calculating gap fill profit."
+   ],
+   "terms": [
+    [
+     "Weekend Gap",
+     "The distance between the first tradable price of the week and the last price of the previous week."
+    ],
+    [
+     "Gap Fill",
+     "The return of the price to the pre-gap level within a predetermined time horizon."
+    ],
+    [
+     "Weekend Overreaction",
+     "The tendency of large weekend gaps to reverse in the following days."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەلێنی کردنەوەی دووشەممە لە فارێکس: ئاماری پڕبوونەوەی کەلێنەکانی کۆتایی هەفتە",
+   "dek": "فێربن کە چۆن کەلێنی کردنەوەی دووشەممە لە بازاڕی دراودا دروست دەبێت، بەڵگە زانستییەکان سەبارەت بە گەڕانەوەی چی دەڵێن و چۆن دەکرێت «ڕێژەی پڕبوونەوەی کەلێن» بە تاقیکردنەوەی ئاماری و تێچووی مامەڵە بە دروستی هەڵبسەنگێنرێت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: یۆرۆیەک کە نۆ هەفتەی لەسەریەک دابەزی و ڕۆژی دووشەممە بەرزتر کرایەوە",
+     "t": [
+      "یۆرۆ لە کۆتایی مامەڵەکانی ڕۆژی هەینی ١٨ی کانوونی یەکەم بە نزیکەی ١.٠٦٥٠ دۆلار مامەڵەی پێوە دەکرا؛ نزمترین ئاست لە ئازاری ٢٠٢٥ەوە. EUR/USD نۆ هەفتەی لەسەریەک دابەزیوە کە درێژترین زنجیرەیە لە ٢٠٢٣ەوە و ئەمەش لە کاتێکدایە کە بانکی ناوەندی ئەوروپا ڕێژەی سوودی سپاردنی بۆ ٢.٧٥٪ بەرز کردبووەوە.",
+      "نرخە خەمڵێنراوەکانی کردنەوەی دووشەممە ٢١ی کانوونی یەکەم بۆ EUR/USD بە ١.٠٦٧٦، بۆ USD/JPY بە ١٦١.٦٦ و بۆ GBP/USD بە ١.٢٧٧٢ ڕاگەیەندرا، لەگەڵ ئەم ئاگادارییە هەمیشەیییەی کە شلەیی (نەقدینەیی) بەیانی دووشەممە تا هاتنی ناوەندە ئاسیاییەکان زۆر کەمە و نرخەکان لەوانەیە تووشی نائارامی ببن.",
+      "کۆتایی هەفتەش بێ هەواڵ نەبوو: هێرشە زیاترەکان بۆ سەر کەشتییە نەوتهەڵگرەکان بووە هۆی ئەوەی گرێبەستی کانوونی دووەمی WTI لە ڕۆژی دووشەممە ٠.٤٪ بەرز ببێتەوە. نرخی ڕێژەیی بانکی ناوەندی ئەوروپا بۆ EUR/USD لە ٢٢ی کانوونی یەکەم لەسەر ١.٠٦٩، بۆ USD/JPY لەسەر ١٦١.٦٨٤ و بۆ GBP/USD لەسەر ١.٢٧٨٦ تۆمار کرا."
+     ]
+    },
+    {
+     "h": "چەمک: کەلێنی کۆتایی هەفتە و پێناسەی وردی «پڕبوونەوە»",
+     "t": [
+      "بازاڕی دراو لە ئێوارەی هەینی لە نیویۆرکەوە تا بەیانی دووشەممە لە وێڵینگتۆن و سیدنی بە کردەیی داخراوە، بەڵام هەواڵ ڕاناوەستێت. کەلێنی کۆتایی هەفتە جیاوازی یەکەم نرخی مامەڵەکراوی دووشەممەیە لەگەڵ کۆتا نرخی هەینی و «پڕبوونەوەی کەلێن» واتە نرخەکە پێش ئاسۆیەکی دیاریکراو بگەڕێتەوە بۆ ئاستی هەینی.",
+      "هەر ئامارێکی پڕبوونەوە بێ سێ پێناسە بێمانایە: نرخی بنەمای هەینی (کۆتا مامەڵە یان نرخی یەکلاکردنەوە)، سنووری قەبارەی کەلێن (بۆ نموونە بەپێی لادانی پێوانەیی) و ئاسۆی پڕبوونەوە (چەند کاتژمێر یان تا کۆتایی هەفتە). گۆڕینی هەر یەکێک لەمانە، ڕێژەی پڕبوونەوە بە توندی دەگۆڕێت.",
+      "«ئەگەر، خاکەڕاییی بیرکارییە؛ زمانێکە کە ڕێگەمان دەدات باسی داهاتوو بکەین بێ ئەوەی وا نیشان بدەین کە دەیزانین.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە زانستییەکان: کاردانەوەی زیاد لە پێویستی کۆتایی هەفتە، گۆڕانکاری کاتژمێرەکانی پشوو و داڕمانی ستۆپی زیان",
+     "t": [
+      "داو، ماکگروارتی و ئۆرکهارت (٢٠١٦) بە بەکارهێنانی داتای ڕۆژانەی ١ی کانوونی دووەمی ٢٠٠٢ تا ٣١ی ئایاری ٢٠١٤ بۆ ١٦ جووت دراو (حەوت جووتی سەرەکی و نۆ جووتی تازەپێگەیشتوو)، کەلێنی گەورەیان بە پێنج لەسەدی سەرەوە و خوارەوەی دابەشبوونی قازانجی کۆتایی هەفتە پێناسە کرد؛ تەنها یەکێک لە ١٦ جووتەکە گەڕانەوەی ماناداری نیشان نەدا و گەورەترین گەڕانەوەکان لە هەمان پێنج لەسەدی کۆتاییدا بوون. ئەوان تێچووی هاتووچۆی مامەڵەیان بۆ جووتە سەرەکییەکان ٠.٠٨٪ دانا.",
+      "فرێنچ و ڕۆڵ (١٩٨٦) نیشانیان دا کە گۆڕانکاری قازانجی کۆتایی هەفتەیەکی سێ ڕۆژە تەنها ١٠.٧٪ زیاترە لە گۆڕانکاری ڕۆژێکی ئاسایی و گۆڕانکاری هەر کاتژمێرێکی مامەڵە نزیکەی ٧٠ هێندەی کاتژمێرێکی پشووی کۆتایی هەفتەیە؛ کەواتە زۆربەی کەلێنەکان بچووکن و کەلێنی گەورە بەدەرە.",
+      "ئەسڵەر (٢٠٠٥) نیشانی دا کاتێک نرخی دراو دەگاتە ئاستەکانی کۆبوونەوەی ستۆپی زیان، ڕەوتەکان بە شێوەیەکی نائاسایی خێرا دەبن و ئەم فەرمانانە هەندێک جار بە شەپۆل چالاک دەبن؛ کاریگەرییان لە ئاسۆی کاتژمێریدا مانادارە، نەک ڕۆژانە. ئیدێرینگتۆن و لی (١٩٩٦)یش ئارەزووی نائارامی چاوەڕوانکراو بۆ دابەزین لە هەینی و بەرزبوونەوە لە دووشەممەدا ڕاپۆرت کرد."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: دروستکردنی ئاماری پڕبوونەوە بێ هەڵەی ئاماری",
+     "t": [
+      "هەنگاوی یەکەم، بۆ هەر هەفتەیەک نرخی بنەمای هەینی و یەکەم نرخی دووشەممە لە سەرچاوەیەکی جێگیرەوە وەربگرن؛ تێکەڵکردنی نرخی ڕێژەیی ڕۆژانە لەگەڵ نرخی کردنەوەی برۆکەر هەڵەی سیستەماتیک دروست دەکات. هەنگاوی دووەم، کەلێنەکە بەپێی لادانی پێوانەیی کۆتایی هەفتە دەرببڕن تا هەفتە کەم-نائارام و پڕ-نائارامەکان بەراورد بکرێن.",
+      "هەنگاوی سێیەم، کەلێنەکان بەپێی قەبارە پۆلێن بکەن و ڕێژەی پڕبوونەوە بۆ هەر پۆلێک بە جیا ڕاپۆرت بکەن؛ ئەنجامەکانی داو و هاوکارانی تەنها بۆ کەلێنەکانی پێنج لەسەدی کۆتاییە. هەنگاوی چوارەم، بۆ هەر ڕێژەی پڕبوونەوەیەک مەودای متمانە دروست بکەن و هەنگاوی پێنجەم، قازانجی گریمانەیی دوای تێچووی مامەڵە و سپریدی کراوەتری بەیانی دووشەممە هەڵبسەنگێنن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: کەلێنی EUR/USD لە ٢١ی کانوونی یەکەم",
+     "t": [
+      "کەلێنەکە لە ١.٠٦٥٠ بۆ ١.٠٦٧٦ یەکسانە بە ٠.٠٠٢٦ واتە ٢٦ پیپ کە دەکاتە ٠.٢٤٤٪ نرخی هەینی.",
+      "ئەگەر لادانی پێوانەیی ڕۆژانەی EUR/USD بە ٠.٤٥٪ دابنێین، بە هاوکۆلکەی فرێنچ و ڕۆڵ گۆڕانکاری کۆتایی هەفتە ٠.٢٢٤٢ و لادانی پێوانەییەکەی نزیکەی ٠.٤٧٣٥٪ دەبێت. کەواتە ئەم کەلێنە تەنها ٠.٥٢ لادانی پێوانەیییە؛ سنووری پێنج لەسەدی سەرەوە لە دابەشبوونی ئاساییدا نزیکەی ٠.٧٧٩٪ دەبێت و ئەم کەلێنە لە پۆلی «کەلێنی گەورە»ی داو و هاوکارانیدا جێگیر نابێت.",
+      "نرخی ڕێژەیی بانکی ناوەندی ئەوروپا لە ٢٢ی کانوونی یەکەم ١.٠٦٩ بوو بە گۆڕانی ڕۆژانەی -٠.١٦٪؛ واتە نرخی ڕێژەیی دووشەممە نزیکەی ١.٠٧٠٧ بووە و لە هەردوو خاڵی بنەماییدا، نرخەکە لە سەرووی ١.٠٦٥٠ ماوەتەوە. بەڵام داتای تاک-نرخی ڕۆژانە نیشان نادات کە نزمترین ئاستی ڕۆژانە گەیشتووەتە ئاستی هەینی یان نا؛ بۆ ئاماری پڕبوونەوە پێویست بە داتای ڕۆژانە هەیە.",
+      "بۆ پۆستێکی گریمانەیی ١٠٠٠٠٠ یۆرۆیی، پڕبوونەوەی تەواوی کەلێنی ٢٦٠ دۆلار بەهای هەیە؛ تێچووی هاتووچۆی ٠.٠٨٪ نزیکەی ٨٥.٤١ دۆلارە و قازانجی پوختی گریمانەیی ١٧٤.٥٩ دۆلار دەبێت.",
+      "ئەگەر لە نموونەیەکی گریمانەیی ٢٠٠ کەلێندا، ٦٠٪ لە هەمان ڕۆژدا پڕ بووبێتنەوە، گۆڕانکاری خەمڵاندن ٠.٠٠١٢ و هەڵەی ستاندارد نزیکەی ٠.٠٣٤٦ە؛ مەودای متمانەی ٩٥٪ لە ٥٣.٢٢ تا ٦٦.٧٨٪ە. کەواتە «زۆربەی کەلێنەکان پڕ دەبنەوە» بانگەشەیەکە کە بە نموونەی بچووک بە ئاسانی نەسەلمێنرێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بین",
+     "t": [
+      "کەلێنێک کە بە هەواڵی ڕاستەقینەی کۆتایی هەفتە دروست بووە لەوانەیە هەرگیز پڕ نەبێتەوە؛ بەستنی مەرج لەسەر گەڕانەوە لە هەفتەیەکی وادا واتە وەستان لە بەرامبەر زانیاری نوێ. ئاستی هەینی زۆرجار شوێنی کۆبوونەوەی ستۆپی زیانەکانە و گەیشتن بەو ئاستە دەتوانێت جووڵەکە خێرا بکات.",
+      "لە کاتژمێری یەکەمی دووشەممەدا سپرید کراوەترە و خلیسکانی فەرمان زیاترە؛ ئەو قازانجەی لەسەر کاغەز لە پڕبوونەوەی کەلێن بەدەست دێت بە تێچووی ڕاستەقینەی جێبەجێکردن بچووک دەبێتەوە. بەڵگە مێژووییەکانیش گەرەنتی بۆ دووبارەبوونەوە نین.",
+      "ئەم بابەتە پەروەردەیییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "نرخی بنەمای هەینی و دووشەممەم لە سەرچاوەیەکی یەکسانەوە وەرگرتووە.",
+    "کەلێنەکەم بەپێی لادانی پێوانەیی کۆتایی هەفتە دەربڕیوە.",
+    "ئاسۆی پڕبوونەوەم پێش بینینی داتا دیاری کردووە.",
+    "بۆ ڕێژەی پڕبوونەوە مەودای متمانەم ژماردووە.",
+    "تێچووی هاتووچۆ و سپریدی بەیانی دووشەممەم کەم کردووەتەوە.",
+    "هەواڵەکانی کۆتایی هەفتەم بۆ دەستنیشانکردنی کەلێنی هەواڵی پشکنیوە."
+   ],
+   "mistakes": [
+    "ڕاپۆرتکردنی ڕێژەی پڕبوونەوە بێ پێناسەی ئاسۆ و سنووری کەلێن.",
+    "گشتاندنی ئەنجامی کەلێنە گەورەکان بۆ هەموو کەلێنەکان.",
+    "بەکارهێنانی نرخی ڕێژەیی ڕۆژانە بۆ بڕیاردان لەسەر جووڵەی ڕۆژانە.",
+    "پشتگوێخستنی تێچووی مامەڵە لە ژماردنی قازانجی پڕبوونەوەی کەلێن."
+   ],
+   "terms": [
+    [
+     "Weekend Gap",
+     "دووری یەکەم نرخی مامەڵەکراوی هەفتە لەگەڵ کۆتا نرخی هەفتەی پێشوو."
+    ],
+    [
+     "Gap Fill",
+     "گەڕانەوەی نرخ بۆ ئاستی پێش کەلێن لە ئاسۆیەکی کاتیی پێشوەختە دیاریکراودا."
+    ],
+    [
+     "Weekend Overreaction",
+     "ئارەزووی کەلێنە گەورەکانی کۆتایی هەفتە بۆ گەڕانەوە لە ڕۆژانی دواتردا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2113,5 +2279,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:09+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:13+00:00"
+  }
  }
 }

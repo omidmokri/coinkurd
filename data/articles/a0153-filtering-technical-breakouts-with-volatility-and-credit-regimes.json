@@ -390,6 +390,182 @@
      "سوگیری ناشی از آزمودن قواعد متعدد روی یک داده و گزارش بهترین نتیجه."
     ]
    ]
+  },
+  "en": {
+   "title": "Strategies for Filtering Technical Breakouts with Volatility and Credit Regimes",
+   "dek": "A theoretical and practical guide on how to evaluate the breakout of a resistance level or trading range using two external filters—volatility regime (VIX) and credit regime (high-yield bond spreads)—and how to adjust position sizing accordingly; with step-by-step calculations using this week's S&P 500 and Russell 2000 data.",
+   "sections": [
+    {
+     "h": "Context: Volatility Has Subsided, Credit Has Not",
+     "t": [
+      "According to site data, the S&P 500 closed at 7349.16 on December 21 with a weekly gain of 5.22%, and the Russell 2000 closed at 2695.66 with a weekly gain of 2.87%. The VIX returned to 17.0, whereas it was around 26 on December 10, and its 12-month average is approximately 18.5.",
+      "In the credit market, the picture is different: according to a Reuters report, the U.S. high-yield bond spread has widened by 71 basis points since late October to reach 385, and the investment-grade bond spread has risen by 15 basis points to reach 101; the CCC-to-BB bond premium also reached 1,150 basis points, the highest in three years of data. Simultaneously, the low-volume holiday market is accompanied by wider bid-ask spreads and greater slippage; conditions in which false breakouts are more common."
+     ]
+    },
+    {
+     "h": "Concept: Technical Breakout as a Conditional Event",
+     "t": [
+      "A technical breakout is the price crossing above the ceiling of a trading range or a resistance level. The idea behind the regime filter is that the probability of a breakout continuing depends on the environment: a breakout in a low-volatility market with open credit is not the same as the same pattern in a market with tightening credit.",
+      "The volatility regime can be measured by the ratio of the VIX to its long-term average, and the credit regime by the change in high-yield bond spreads. The former indicates how much the market is trembling; the latter indicates how much investors demand to be paid for bearing default risk. The filter does not eliminate the breakout signal; it determines its weight and size.",
+      "“Credit is trust with a price tag; when it is cheap, everyone trusts everyone, and when it gets expensive, we learn who trusted whom too much.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Breakouts Work, but Are Conditional",
+     "t": [
+      "Brock, Lakonishok, and LeBaron in the Journal of Finance (1992) tested two simple rules, moving averages and trading range breakouts, on the Dow Jones index from 1897 to 1986 and found that buy signals had higher returns and lower volatility than sell signals. However, Sullivan, Timmermann, and White, using the Reality Check bootstrap method, showed that evaluating these rules without controlling for data snooping bias is misleading.",
+      "Moreira and Muir showed that portfolios that take less risk during high volatility produce large alpha and higher Sharpe ratios because the change in volatility is not compensated by a proportional change in expected returns. Daniel and Moskowitz also showed that momentum crashes are somewhat predictable and occur in panic states, following market declines and during high volatility.",
+      "On the credit side, Gilchrist and Zakrajšek in the American Economic Review (2012) decomposed the credit spread into two components and showed that a shock to the \"Excess Bond Premium\" leads to a decline in economic activity and asset prices, and its increase is a sign of a decrease in the risk-taking capacity of the financial sector. Therefore, credit is a leading filter for price signals."
+     ]
+    },
+    {
+     "h": "Analytical Framework: A Two-by-Two Matrix for Every Breakout",
+     "t": [
+      "Volatility Regime: Calculate the ratio of the VIX to its 12-month average; below 1 is calm, above 1 is tense.",
+      "Credit Regime: Measure the percentage change in the high-yield spread over the last few months; continuous widening means credit is tightening, even if the absolute level of the spread is still low.",
+      "Breadth Confirmation: Compare the breakout of the large-cap index with the small-cap index; small-cap stocks are more sensitive to financing conditions.",
+      "Scale the position size by the ratio of target volatility to current volatility and add a reduction coefficient in a negative credit regime.",
+      "In the low-volume holiday market, reduce the size and defer breakout confirmation to the daily close, not intraday movement."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Does the S&P 500 Breakout Pass the Two Filters?",
+     "t": [
+      "Step 1, Volatility Regime: VIX of 17.0 divided by the 12-month average of 18.5 is approximately 0.92, meaning a calm regime. This same ratio on December 10 with a VIX of about 26 was 1.41.",
+      "Step 2, Credit Regime: A high-yield spread of 385 with 71 basis points of widening means the late-October level was about 314; the relative change is about 22.61%. For the investment-grade spread, from 86 to 101 is about 17.44%. With a hypothetical threshold of 20%, the credit filter is in a warning state.",
+      "Step 3, Breadth Confirmation: The weekly gain of the Russell 2000 of 2.87% divided by the 5.22% gain of the S&P 500 is about 0.55; small-cap stocks have only followed about half of the large-cap index's move, consistent with the credit warning.",
+      "Step 4, Volatility Scaling: With a hypothetical target volatility of 15%, the exposure coefficient is 15 divided by 17.0, which is about 0.88; on December 10, this coefficient was 15 divided by 26, which is about 0.58.",
+      "Step 5, Final Size: For a hypothetical base position of $10,000, the volatility coefficient of 0.88 and a hypothetical reduction coefficient of 0.5 in the credit warning regime result in a final size of $4,400. Result: The volatility filter permits the breakout, the credit filter halves the size."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Any threshold you choose for the filters is a new parameter and increases the risk of overfitting; the warning from Sullivan, Timmermann, and White regarding data snooping also applies to the filters themselves. Set thresholds before testing and evaluate them on separate periods.",
+      "Regimes change quickly: The VIX went from about 26 to 17.0 in less than two weeks. A filter that is updated with a delay will keep you too large or too small at the worst moment. In the low-volume holiday market, execution slippage can also consume the entire advantage of a breakout.",
+      "The thresholds and sizes in this example are hypothetical and none are trading signals. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have calculated the ratio of the VIX to its long-term average before evaluating the breakout.",
+    "I have observed the change in high-yield and investment-grade spreads over the last few months.",
+    "I have confirmed or rejected the large-cap index breakout with small-cap stocks.",
+    "I have scaled the size by target volatility and reduced it in a negative credit regime.",
+    "I have fixed the filter thresholds before historical testing."
+   ],
+   "mistakes": [
+    "Trusting a breakout just because the VIX has come down.",
+    "Looking at the absolute level of the credit spread instead of its direction and speed of change.",
+    "Optimizing filter thresholds on the same data used to test the rule.",
+    "Confirming a breakout with intraday movement in a low-volume holiday market."
+   ],
+   "terms": [
+    [
+     "Breakout",
+     "The price crossing above or below the ceiling or floor of a trading range or a key level."
+    ],
+    [
+     "Credit Spread",
+     "The difference in yield between corporate bonds and government bonds of the same maturity; the price of default risk and market risk appetite."
+    ],
+    [
+     "Volatility Scaling",
+     "Adjusting position size relative to the ratio of target volatility to current volatility."
+    ],
+    [
+     "Data Snooping",
+     "Bias resulting from testing multiple rules on one dataset and reporting the best result."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی پاڵاوتنی شکستی تەکنیکی لەگەڵ ڕژێمی گۆڕانکاری و متمانە",
+   "dek": "ڕێنمایی تیۆری و کردەیی لەسەر ئەوەی چۆن شکستی ئاستی بەرگری یان مەودای مامەڵەکردن بە دوو پاڵێوەری دەرەکی، ڕژێمی گۆڕانکاری (VIX) و ڕژێمی متمانە (جیاوازی قازانجی قەرزەکان)، هەڵبسەنگێنین و قەبارەی پۆزیشنەکە بەپێی ئەوان ڕێکبخەین؛ بە ئەنجامدانی ژمێریاری بە قۆناغ لەسەر داتای ئەم هەفتەیەی S&P 500 و Russell 2000.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: گۆڕانکاری هێور بووەوە، متمانە نەخێر",
+     "t": [
+      "بەپێی داتای سایتەکە، S&P 500 لە ٢١ی کانوونی یەکەم لەسەر 7349.16 بە گەشەی هەفتانەی 5.22٪ داخرا و Russell 2000 لەسەر 2695.66 بە گەشەی هەفتانەی 2.87٪. VIX گەڕایەوە بۆ 17.0، لە کاتێکدا لە ١٠ی کانوونی یەکەم نزیکەی 26 بوو و تێکڕای ١٢ مانگەی نزیکەی 18.5ە.",
+      "لە بازاڕی متمانەدا وێنەکە جیاوازە: بەپێی ڕاپۆرتی ڕۆیتەرز، جیاوازی قازانجی قەرزە پڕقازانجەکانی ئەمریکا لە کۆتاییەکانی تشرینی یەکەمەوە 71 خاڵی بنەڕەتی فراوان بووە و گەیشتووەتە 385 و جیاوازی قازانجی قەرزە پلە وەبەرهێنانەکان 15 خاڵی بنەڕەتی بەرز بووەتەوە و گەیشتووەتە 101؛ قازانجی قەرزەکانی CCC بەراورد بە BBیش گەیشتە 1,150 خاڵی بنەڕەتی، کە زۆرترینە لە سێ ساڵی ڕابردوودا. هاوکات، بازاڕی کەم‌قەبارەی پشووەکان لەگەڵ جیاوازی کڕین و فرۆشتنی فراوانتر و خلیسکانی زیاتردا ڕووبەڕووە؛ دۆخێک کە تێیدا شکستە ساختەکان باوترن."
+     ]
+    },
+    {
+     "h": "چەمک: شکستی تەکنیکی وەک ڕووداوێکی مەرجدار",
+     "t": [
+      "شکستی تەکنیکی (Breakout) تێپەڕینی نرخە لە سەرووی مەودایەکی مامەڵەکردن یان ئاستی بەرگری. بیرۆکەی پاڵێوەری ڕژێم ئەوەیە کە ئەگەری بەردەوامبوونی شکستەکە بەستراوەتەوە بە ژینگەکەوە: شکستێک لە بازاڕێکی خاوەن گۆڕانکاری کەم و متمانەی کراوە، لەگەڵ هەمان نەخشە لە بازاڕێکی خاوەن متمانەی تەنگبوودا یەک نییە.",
+      "ڕژێمی گۆڕانکاری (Volatility Regime) دەکرێت بە ڕێژەی VIX بۆ تێکڕای درێژخایەنی پێوانە بکرێت و ڕژێمی متمانە (Credit Regime) بە گۆڕانی جیاوازی قازانجی قەرزە پڕقازانجەکان. یەکەمیان دەڵێت بازاڕ چەند دەلەرزێت؛ دووەمیان دەڵێت وەبەرهێنەران بۆ بەرگەگرتنی مەترسی نەدانی قەرز چەند پارەیان دەوێت. پاڵێوەر، ئاماژەی شکستەکە لانابات؛ کێش و قەبارەکەی دیاری دەکات.",
+      "«قەرز، متمانەیەکە کە نرخی بۆ دانراوە؛ کاتێک هەرزانە هەمووان متمانە بە یەکتر دەکەن، و کە گران بوو دەردەکەوێت کێ زیاد لە ئەندازە متمانەی بە کێ کردبوو.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: شکستەکان کار دەکەن، بەڵام بە مەرج",
+     "t": [
+      "Brock، Lakonishok و LeBaron لە Journal of Finance (1992) دوو بنەمای سادە، تێکڕای جووڵاو و شکستی مەودای مامەڵەکردن، لەسەر پێنوێنی داوجۆنز لە 1897 تا 1986 تاقیکردەوە و بۆیان دەرکەوت ئاماژەکانی کڕین قازانجی زیاتر و گۆڕانکاری کەمتریان لە ئاماژەکانی فرۆشتن هەیە. بەڵام Sullivan، Timmermann و White بە ڕێگەی بوتستراپی Reality Check نیشانیاندا هەڵسەنگاندنی ئەم بنەمایانە بەبێ کۆنترۆڵکردنی لایەنگری گەڕان بەدوای داتادا (Data Snooping) چەواشەکارییە.",
+      "Moreira و Muir نیشانیاندا ئەو پۆرتفۆلیۆیانەی لە گۆڕانکاری بەرزدا مەترسی کەمتر وەردەگرن ئاڵفای گەورە و ڕێژەی شارپی بەرزتر بەرهەم دەهێنن، چونکە گۆڕانی گۆڕانکاری بە گۆڕانی گونجاوی قازانجی چاوەڕوانکراو قەرەبوو ناکرێتەوە. Daniel و Moskowitzیش نیشانیاندا کە کەوتنەکانی مۆمێنتۆم تا ڕادەیەک پێشبینیکراون و لە دۆخەکانی ترس، دوای دابەزینی بازاڕ و لە کاتی گۆڕانکاری بەرزدا ڕوودەدەن.",
+      "لە لایەنی متمانەدا، Gilchrist و Zakrajšek لە American Economic Review (2012) جیاوازی متمانەیان بۆ دوو بەش دابەش کرد و نیشانیاندا شۆک بۆ «قازانجی زیادەی قەرزەکان» (Excess Bond Premium) دەبێتە هۆی دابەزینی چالاکی ئابووری و نرخی سەروەت و سامانەکان و بەرزبوونەوەی نیشانەی کەمبوونەوەی توانای مەترسی‌هەڵگرتنی کەرتی داراییە. کەواتە متمانە، پاڵێوەرێکی پێشەنگە بۆ ئاماژەکانی نرخ."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: ماتریکسی دوو لە دوو بۆ هەر شکستێک",
+     "t": [
+      "ڕژێمی گۆڕانکاری: ڕێژەی VIX بۆ تێکڕای ١٢ مانگە حیساب بکە؛ لە خوار ١ هێور، لە سەرووی ١ پڕکێشە.",
+      "ڕژێمی متمانە: گۆڕانی ڕێژەیی جیاوازی قازانجی پڕقازانج لە چەند مانگی ڕابردوودا هەڵبسەنگێنە؛ فراوانبوونی بەردەوام واتە متمانە خەریکە تەنگ دەبێتەوە، تەنانەت ئەگەر ئاستی ڕەهای جیاوازییەکە هێشتا نزم بێت.",
+      "پشتڕاستکردنەوەی پانایی: شکستی پێنوێنی گەورە بە پێنوێنی پشکە بچووکەکان بەراورد بکە؛ پشکە بچووکەکان بۆ دۆخی دابینکردنی دارایی هەستیارترن.",
+      "قەبارەی پۆزیشن بە ڕێژەی گۆڕانکاری ئامانج بۆ گۆڕانکاری ئێستا پێوانە بکە و لە ڕژێمی متمانەی نەرێنیدا کۆفیسیێنتێکی کەمکردنەوە زیاد بکە.",
+      "لە بازاڕی کەم‌قەبارەی پشووەکاندا، قەبارەکە بچووکتر بکەرەوە و پشتڕاستکردنەوەی شکستەکە بۆ داخستنی ڕۆژانە، نەک جووڵەی ناو ڕۆژەکە، دوابخە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: شکستی S&P 500 لە دوو پاڵێوەرەکە تێدەپەڕێت؟",
+     "t": [
+      "هەنگاوی ١، ڕژێمی گۆڕانکاری: VIX یەکسانە بە 17.0 دابەشکردنی تێکڕای ١٢ مانگەی 18.5 نزیکەی 0.92یە، واتە ڕژێمی هێور. هەمان ڕێژە لە ١٠ی کانوونی یەکەم بە VIX نزیکەی 26 یەکسان بوو بە 1.41.",
+      "هەنگاوی ٢، ڕژێمی متمانە: جیاوازی قازانجی پڕقازانجی 385 لەگەڵ 71 خاڵی بنەڕەتی فراوانبوون واتە ئاستی کۆتایی تشرینی یەکەم نزیکەی 314 بووە؛ گۆڕانی ڕێژەیی نزیکەی 22.61٪. بۆ جیاوازی قازانجی پلە وەبەرهێنان، لە 86 بۆ 101 واتە نزیکەی 17.44٪. بە ئاستی پێشبینیکراوی 20٪، پاڵێوەری متمانە لە دۆخی ئاگادارکردنەوەدایە.",
+      "هەنگاوی ٣، پشتڕاستکردنەوەی پانایی: گەشەی هەفتانەی Russell 2000 یەکسانە بە 2.87٪ دابەشکردنی گەشەی 5.22٪ی S&P 500 نزیکەی 0.55یە؛ پشکە بچووکەکان تەنها نزیکەی نیوەی جووڵەی پێنوێنی گەورەیان لەگەڵ کردووە، هاوتەریب لەگەڵ ئاگادارکردنەوەی متمانە.",
+      "هەنگاوی ٤، پێوانەی گۆڕانکاری: بە گۆڕانکاری ئامانجی پێشبینیکراوی 15٪، کۆفیسیێنتی ڕووبەڕووبوونەوە 15 دابەشکردنی 17.0 نزیکەی 0.88یە؛ لە ١٠ی کانوونی یەکەم ئەم کۆفیسیێنتە 15 دابەشکردنی 26 واتە نزیکەی 0.58 بوو.",
+      "هەنگاوی ٥، قەبارەی کۆتایی: بۆ پۆزیشنی بنەڕەتی پێشبینیکراوی 10000 دۆلاری، کۆفیسیێنتی گۆڕانکاری 0.88 و کۆفیسیێنتی کەمکردنەوەی پێشبینیکراوی 0.5 لە ڕژێمی ئاگادارکردنەوەی متمانەدا، قەبارەی کۆتایی دەبێتە 4400 دۆلار. ئەنجام: پاڵێوەری گۆڕانکاری شکستەکە ڕێگەپێدراو دەکات، پاڵێوەری متمانە قەبارەکە نیوە دەکات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "هەر ئاستێک بۆ پاڵێوەرەکان هەڵدەبژێریت، پارامەترێکی تازەیە و مەترسی باشترکردنی زیاد لە پێویست (Over-optimization) بەرز دەکاتەوە؛ ئاگادارکردنەوەی Sullivan، Timmermann و White لەسەر گەڕان بەدوای داتادا، لەسەر خودی پاڵێوەرەکانیش ڕاستە. ئاستەکان پێش تاقیکردنەوە دیاری بکە و لەسەر ماوەی جیاواز هەڵیانبسەنگێنە.",
+      "ڕژێمەکان بە خێرایی دەگۆڕێن: VIX لە کەمتر لە دوو هەفتەدا لە نزیکەی 26 گەیشتە 17.0. پاڵێوەرێک کە بە دواکەوتنەوە نوێ بکرێتەوە، تۆ لە خراپترین ساتدا زۆر گەورە یان بچووک دەهێڵێتەوە. لە بازاڕی کەم‌قەبارەی پشووەکانیشدا خلیسکانی جێبەجێکردن دەکرێت هەموو سوودی شکستێک لەناو ببات.",
+      "ئاستەکان و قەبارەکانی ئەم نموونەیە پێشبینیکراون و هیچ کامیان ئاماژەی مامەڵەکردن نین. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێژەی VIX بۆ تێکڕای درێژخایەنم پێش هەڵسەنگاندنی شکست حیساب کردووە.",
+    "گۆڕانی جیاوازی قازانجی پڕقازانج و پلە وەبەرهێنانم لە چەند مانگی ڕابردوودا بینیوە.",
+    "شکستی پێنوێنی گەورەم بە پشکە بچووکەکان پشتڕاست یان ڕەت کردووەتەوە.",
+    "قەبارەکەم بە گۆڕانکاری ئامانج پێوانە کردووە و لە ڕژێمی متمانەی نەرێنیدا کەمم کردووەتەوە.",
+    "ئاستەکانی پاڵێوەرەکانم پێش تاقیکردنەوەی مێژوویی جێگیر کردووە."
+   ],
+   "mistakes": [
+    "متمانەکردن بە شکست تەنها لەبەر ئەوەی VIX دابەزیوە.",
+    "سەیرکردنی ئاستی ڕەهای جیاوازی متمانە لە جیاتی ئاراستە و خێرایی گۆڕانەکەی.",
+    "باشترکردنی ئاستەکانی پاڵێوەر لەسەر هەمان ئەو داتایەی کە بنەماکەی لەسەر تاقیکراوەتەوە.",
+    "پشتڕاستکردنەوەی شکست بە جووڵەی ناو ڕۆژەکە لە بازاڕی کەم‌قەبارەی پشووەکاندا."
+   ],
+   "terms": [
+    [
+     "Breakout",
+     "تێپەڕینی نرخ لە سەرووی یان خوارەوەی مەودایەکی مامەڵەکردن یان ئاستێکی سەرەکی."
+    ],
+    [
+     "Credit Spread",
+     "جیاوازی قازانجی قەرزە کۆمپانیاکان لەگەڵ قەرزە دەوڵەتییەکان بە هەمان ماوە؛ نرخی مەترسی نەدانی قەرز و مەترسی‌هەڵگرتنی بازاڕ."
+    ],
+    [
+     "Volatility Scaling",
+     "ڕێکخستنی قەبارەی پۆزیشن بە ڕێژەی گۆڕانکاری ئامانج بۆ گۆڕانکاری ئێستا."
+    ],
+    [
+     "Data Snooping",
+     "لایەنگری بەهۆی تاقیکردنەوەی بنەماکانی زۆر لەسەر یەک داتا و ڕاپۆرتکردنی باشترین ئەنجام."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2110,5 +2286,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:11:37+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:11:42+00:00"
+  }
  }
 }

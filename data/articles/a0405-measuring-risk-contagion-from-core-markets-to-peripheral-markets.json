@@ -423,6 +423,178 @@
      "سهم نوسان یک بازار که با شوک‌های بازارهای دیگر توضیح داده می‌شود، بر پایهٔ تجزیهٔ واریانس."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring Risk Contagion from Core Markets to Peripheral Markets",
+   "dek": "Learn how to distinguish actual contagion from normal market co-movement and quantify the transmission of shocks from Wall Street to emerging markets by adjusting for heteroskedasticity, using directional spillover indices, and analyzing this week's capital flow data.",
+   "sections": [
+    {
+     "h": "Context: Capital Outflow from Emerging Markets Amid Potential Federal Reserve Rate Hikes",
+     "t": [
+      "In December 2026, the question arose again as to whether stress in the core market, i.e., the United States, spills over into peripheral markets. According to Reuters, $24.2 billion flowed out of emerging market debt funds, and although $1.4 billion returned last week, the total net inflow into equities and bonds of these markets reached $101 billion by the end of November, compared to $281 billion in the same period the previous year. Simultaneously, futures contracts were pricing in a 50 percent probability of two consecutive Federal Reserve rate hikes.",
+      "In the debt market, the EMBI GD index spread widened by about 12 bp to reach 219 bp, and the yield on sovereign foreign currency bonds in these markets was -0.54 percent in November. BNY order flow data also shows that emerging market currencies are at their lowest holding weight since the first half of 2020.",
+      "However, the equity picture is not uniform: in the week ending December 21, the S&P 500 rose about 5.22 percent, Korea's KOSPI grew 3.1 percent, and India's Nifty 50 changed by -1.42 percent. This heterogeneity shows that contagion cannot be judged by a single glance at price directions."
+     ]
+    },
+    {
+     "h": "Concept: Contagion, Interdependence, and Directional Spillover",
+     "t": [
+      "In financial literature, \"contagion\" usually refers to a significant increase in market co-movement following a shock, rather than their constant co-movement. Forbes and Rigobon showed that the correlation coefficient is conditional on market volatility; meaning that in turbulent periods, even without a change in the transmission mechanism, raw correlation mechanically rises. They termed persistent high co-movement as \"Interdependence.\"",
+      "The second approach is directional spillover. Diebold and Yilmaz, using forecast error variance decomposition in a generalized VAR model—which is not sensitive to variable ordering—measure the total spillover and the \"from\" and \"to\" spillovers for each market. In this framework, the core market is the one that explains a larger share of others' volatility.",
+      "The third approach focuses on tails: Bae, Karolyi, and Stulz defined contagion as the simultaneity of extreme return shocks in different countries and modeled it using multinomial logistic regression."
+     ]
+    },
+    {
+     "h": "Research Evidence: From Correlation Correction to the Global Financial Cycle",
+     "t": [
+      "After correcting for heteroskedasticity bias, Forbes and Rigobon found almost no increase in unconditional correlation during the Asian crisis (1997), the peso devaluation (1994), and the U.S. market crash (1987); a result summarized by the paper's title: \"No Contagion, Only Interdependence.\"",
+      "Bae, Karolyi, and Stulz showed on daily returns of emerging markets in the 1990s that contagion is predictable and depends on regional interest rates, exchange rate changes, and conditional volatility of equity returns. Diebold and Yilmaz measured volatility spillovers in daily U.S. stock, bond, currency, and commodity data from January 1999 to January 2010.",
+      "Miranda-Agrippino and Rey showed that U.S. monetary tightening leads to a reduction in the leverage of global financial intermediaries, and countries with floating exchange rates are not immune to similar financial spillovers. Kodres and Pritsker also explained that investors, by adjusting their portfolios, transmit a shock from one market to markets that do not share common macroeconomic risks, even in the absence of news."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three Tests Before Labeling \"Contagion\"",
+     "t": [
+      "The first test, correlation correction: Adjust the crisis-period correlation using the Forbes-Rigobon formula. If δ is the relative increase in the source market's variance, the square of the adjusted correlation is equal to ρ² divided by (1 + δ(1 − ρ²)). You have evidence of contagion only if the adjusted correlation is higher than the tranquil-period correlation.",
+      "The second test, direction of transmission: Measure the net spillover of each market (from minus to) in a rolling window to determine whether the shock is moving from the U.S. to Korea and India or vice versa.",
+      "The third test, tails and channels: Count the number of days that simultaneous negative extreme returns occur and compare it with transmission channel variables, i.e., interest rates, exchange rates, and conditional volatility.",
+      "For δ, the ratio of the square of the implied volatility index (VIX) in two periods can be used as an approximate proxy for variance; this is only an approximation and does not replace the realized variance of returns."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: Is Turbulent-Period Correlation Contagion?",
+     "t": [
+      "Step 1, implied volatility level one month ago: The VIX closed at 17.0 on December 21, and its one-month change was -52.63 percent; therefore, the level one month ago was about 35.89.",
+      "Step 2, relative increase in variance in the turbulent period compared to today: The ratio of the squares of the two levels minus one, i.e., δ, is 3.457.",
+      "Step 3, assume the daily return correlation of KOSPI with the S&P 500 in the turbulent period was 0.75 and in the tranquil period was 0.6 (hypothetical numbers). The square of the raw crisis-period correlation is 0.5625 and the square of the tranquil-period correlation is 0.36.",
+      "Step 4, the denominator of the Forbes-Rigobon correction is 2.512 and the square of the adjusted correlation is 0.224; meaning less than the 0.36 of the tranquil period. Thus, in this hypothetical example, the jump in raw correlation is entirely explained by the rise in volatility and is not evidence of contagion.",
+      "Step 5, weekly movement ratio: The weekly growth of KOSPI to the S&P 500 is 0.59 and for Nifty 50 it is negative 0.27. In the one-month horizon, the ratio of KOSPI to the S&P 500 reaches 3.57; this heterogeneity shows that local factors have a large share and one week of data does not replace an official beta estimate.",
+      "Step 6, capital flow channel: The decrease in net inflow to emerging markets from 281 to 101 billion dollars is a 64.06 percent drop, and the 12 bp widening of the spread from the 207 level is equivalent to a 5.80 percent relative increase."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Raw correlation almost always rises during crisis days; without correcting for heteroskedasticity, you label every co-movement as contagion and unnecessarily make hedging expensive.",
+      "Contagion can occur without news and through the portfolio adjustment channel; therefore, the absence of a direct economic link between two markets is not sufficient reason to ignore transmission risk.",
+      "“Collective error is soothing; when everyone loses together, no one feels foolish. And the market takes a big cut of that shared comfort.” — Omid Dabbaghchi Mokri",
+      "Spillover indices are sensitive to window length and forecast horizon, and implied volatility is only an approximate substitute for variance. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have corrected the crisis-period correlation using the Forbes-Rigobon formula.",
+    "I have defined the tranquil period and the turbulent period before calculation and without looking at the result.",
+    "I have observed the net \"from\" and \"to\" spillovers in a rolling window.",
+    "I have examined the transmission channels, i.e., interest rates, exchange rates, and conditional volatility.",
+    "I have placed fund flow data and bond spreads alongside stock prices."
+   ],
+   "mistakes": [
+    "Equating persistent interdependence with contagion.",
+    "Concluding from one week of returns instead of statistical estimation of beta or spillover.",
+    "Ignoring the order of variables in standard VAR; the generalized version eliminates this dependency.",
+    "Assuming that a floating exchange rate immunizes a peripheral market from U.S. monetary spillovers."
+   ],
+   "terms": [
+    [
+     "Contagion",
+     "A significant increase in market co-movement after a shock, beyond the normal level of interdependence."
+    ],
+    [
+     "Interdependence",
+     "High and persistent market co-movement in all periods."
+    ],
+    [
+     "Spillover Index",
+     "The share of a market's volatility that is explained by shocks from other markets, based on variance decomposition."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی گواستنەوەی مەترسی لە بازاڕە سەرەکییەکانەوە بۆ بازاڕە لاوەکییەکان",
+   "dek": "فێربن چۆن گواستنەوەی ڕاستەقینە لە هاوڕێژیی ئاسایی بازاڕەکان جیا بکەنەوە و بە چاککردنی نایەکسانیی گۆڕانکاری (heteroscedasticity)، پێوەرەکانی لێشاوی ئاڕاستەدار و داتاکانی لێشاوی سەرمایەی ئەم هەفتەیە، گواستنەوەی شۆک لە وۆڵ ستریتەوە بۆ بازاڕە تازەپێگەیشتووەکان بە شێوەی چەندێتی بپێون.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دەرچوونی سەرمایە لە بازاڕە تازەپێگەیشتووەکان لە سێبەری ئەگەری بەرزبوونەوەی دووبارەی ڕێژەی سووی فیدراڵ ڕیزێڤ",
+     "t": [
+      "لە کانوونی یەکەمی ٢٠٢٦ جارێکی دیکە ئەم پرسیارە هاتە ئاراوە کە ئایا گرژی لە بازاڕی سەرەکیدا، واتە ئەمریکا، بۆ بازاڕە لاوەکییەکان دەگوازرێتەوە یان نا. بەپێی ڕاپۆرتی ڕۆیتەرز، ٢٤.٢ ملیار دۆلار لە سندوقەکانی قەرزەکانی بازاڕە تازەپێگەیشتووەکان دەرچوو و هەرچەندە هەفتەی ڕابردوو ١.٤ ملیار دۆلار گەڕایەوە، بەڵام کۆی هاتنی پوخت بۆ پشک و قەرزەکانی ئەم بازاڕانە تا کۆتایی تشرینی دووەم ١٠١ ملیار دۆلار بوو؛ بەرامبەر بە ٢٨١ ملیار دۆلار لە هەمان ماوەی ساڵی پێشوو. هاوکات گرێبەستەکانی داهاتوو ئەگەری ٥٠٪ بۆ دوو بەرزبوونەوەی بەدوای یەکی ڕێژەی سووی فیدراڵ ڕیزێڤیان نرخاندبوو.",
+      "لە بازاڕی قەرزیشدا، سپریدی پێوەری EMBI GD نزیکەی ١٢ خاڵی بنەڕەتی فراوان بوو و گەیشتە ٢١٩ خاڵی بنەڕەتی و داهاتی قەرزە دراوییەکانی دەوڵەتی ئەم بازاڕانە لە تشرینی دووەمدا -٠.٥٤٪ بوو. داتاکانی لێشاوی فەرمانی BNY-ش نیشانی دەدەن کە دراوە تازەپێگەیشتووەکان لە کەمکێشترین دۆخی هەڵگرتندا لە نیوەی یەکەمی ٢٠٢٠دان.",
+      "بەڵام وێنەی پشکەکان یەکدەست نییە: لە هەفتەی کۆتاییهاتوو بە ٢١ی کانوونی یەکەم، S&P 500 نزیکەی ٥.٢٢٪ بەرز بووەوە، KOSPIی کۆریا ٣.١٪ گەشەی کرد و Nifty 50ی هیندستان -١.٤٢٪ گۆڕانی بەسەردا هات. هەر ئەم نایەکسانییە نیشان دەدات کە گواستنەوە ناکرێت تەنها بە سەیرکردنی ئاڕاستەی نرخەکان بڕیاری لەسەر بدرێت."
+     ]
+    },
+    {
+     "h": "چەمک: گواستنەوە، پەیوەندیی متقابڵ و لێشاوی ئاڕاستەدار",
+     "t": [
+      "لە ئەدەبیاتی داراییدا، «گواستنەوە» (Contagion) بەزۆری بە واتای بەرزبوونەوەی ماناداری هاوڕێژیی بازاڕەکان دوای شۆکێک دێت، نەک هاوڕێژیی هەمیشەییان. فۆربز و ریگوبۆن نیشانیان دا کە کۆئێفیسیێنتی هاوڕێژی بەستراوەتەوە بە گۆڕانکاریی بازاڕەوە؛ واتە لە ماوە پڕتەلاطمەکاندا، تەنانەت بەبێ گۆڕان لە میکانیزمی گواستنەوەدا، هاوڕێژیی خاو بە شێوەیەکی میکانیکی بەرز دەبێتەوە. ئەوان هاوڕێژیی بەرزی بەردەوامیان بە «پەیوەندیی متقابڵ» (Interdependence) ناو برد.",
+      "ڕێبازی دووەم، لێشاوی ئاڕاستەدارە. دیبۆڵد و یڵماز بە شیکردنەوەی گۆڕانکاریی هەڵەی پێشبینی لە مۆدێلێکی VARی گشتگیردا، کە هەستیار نییە بە ڕیزبەندیی گۆڕاوەکان، کۆی لێشاو و لێشاوی «بەخشەر» و «وەرگر» بۆ هەر بازاڕێک دەپێون. بازاڕی سەرەکی لەم چوارچێوەیەدا، ئەو بازاڕەیە کە پشکی زیاتری گۆڕانکاریی ئەوانی دیکە ڕوون دەکاتەوە.",
+      "ڕێبازی سێیەم سەرنج دەخاتە سەر زنجیرەکان: بائه، کارۆلی و ستۆڵز گواستنەوەیان بە هاوکاتیی شۆکەکانی داهاتی سنووری لە وڵاتانی جیاوازدا پێناسە کرد و بە ڕێگرێسۆنی لۆجیستیکی فرەجۆر مۆدێلیان کرد."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: لە ڕاستکردنەوەی هاوڕێژییەوە تا سووڕی دارایی جیهانی",
+     "t": [
+      "فۆربز و ریگوبۆن دوای ڕاستکردنەوەی لادانی نایەکسانیی گۆڕانکاری، لە قەیرانی ئاسیا (١٩٩٧)، دابەزینی بەهای پێزۆ (١٩٩٤) و داڕمانی بازاڕی ئەمریکا (١٩٨٧) نزیکەی هیچ بەرزبوونەوەیەکیان لە هاوڕێژیی بێمەرجدا نەدۆزییەوە؛ ئەنجامێک کە کورتکراوەکەی ناونیشانی وتارەکەیە: «گواستنەوە نییە، تەنها پەیوەندیی متقابڵە».",
+      "بائه، کارۆلی و ستۆڵز لەسەر داهاتی ڕۆژانەی بازاڕە تازەپێگەیشتووەکان لە دەیەی ١٩٩٠ نیشانیان دا کە گواستنەوە پێشبینیکراوە و بەستراوەتەوە بە ڕێژەی سووی ناوچەیی، گۆڕانکارییەکانی ڕێژەی دراو و گۆڕانکاریی مەرجدار بۆ داهاتی پشکەکان. دیبۆڵد و یڵماز لە داتاکانی ڕۆژانەی پشک، قەرز، دراو و کاڵا لە ئەمریکا لە کانوونی دووەمی ١٩٩٩ تا کانوونی دووەمی ٢٠١٠ لێشاوەکانی گۆڕانکارییان پێوا.",
+      "میراندا-ئاگرێپینۆ و ڕی نیشانیان دا کە توندکردنەوەی دراویی ئەمریکا دەبێتە هۆی کەمبوونەوەی قەرز وەرگرتنی نێوەندگیرە داراییە جیهانییەکان و ئەو وڵاتانەش کە ڕێژەی دراوی مەلەویان هەیە لە لێشاوە داراییە هاوشێوەکان پارێزراو نین. کۆدێرس و پریتسکەر-یش ڕوونیان کردەوە کە وەبەرهێنەران بە دەستکاریکردنی پۆرتفۆلیۆی خۆیان، شۆکی بازاڕێک تەنانەت بەبێ هەواڵیش بۆ ئەو بازاڕانە دەگوازنەوە کە مەترسیی گشتیی هاوبەشیان نییە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ تاقیکردنەوە پێش نیشانکردنی «گواستنەوە»",
+     "t": [
+      "تاقیکردنەوەی یەکەم، ڕاستکردنەوەی هاوڕێژی: هاوڕێژیی ماوەی قەیران بە فۆرمۆڵی فۆربز-ریگوبۆن ڕێک بخەن. ئەگەر δ بەرزبوونەوەی ڕێژەیی گۆڕانکاریی بازاڕی سەرچاوە بێت، چوارگۆشەی هاوڕێژیی ڕاستکراو یەکسانە بە ρ² دابەش بە (١ + δ(١ − ρ²)). تەنها ئەگەر هاوڕێژیی ڕاستکراو لە هاوڕێژیی ماوەی ئارام زیاتر بوو، بەڵگەی گواستنەوەتان هەیە.",
+      "تاقیکردنەوەی دووەم، ئاڕاستەی گواستنەوە: لێشاوی پوختی هەر بازاڕێک (بەخشەر کەمکردنەوەی وەرگر) لە پەنجەرەی خلیسکاودا بپێون تا دەربکەوێت شۆکەکە لە ئەمریکاوە بۆ کۆریا و هیندستان دەچێت یان بەپێچەوانەوە.",
+      "تاقیکردنەوەی سێیەم، زنجیرەکان و کەناڵەکان: ژمارەی ئەو ڕۆژانە بژمێرن کە داهاتی سنووریی نەرێنی بە هاوکاتی ڕوودەدات و بەراوردی بکەن لەگەڵ گۆڕاوەکانی کەناڵی گواستنەوە، واتە ڕێژەی سوو، ڕێژەی دراو و گۆڕانکاریی مەرجدار.",
+      "بۆ δ دەکرێت لە ڕێژەی چوارگۆشەی پێوەری گۆڕانکاریی ناڕاستەوخۆ (VIX) لە دوو ماوەدا وەک جێگرەوەیەکی نزیکەیی گۆڕانکاری کەڵک وەربگیرێت؛ ئەمە تەنها نزیکەیییەکە و جێگەی گۆڕانکاریی بەدیهاتووی داهات ناگرێتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ئایا هاوڕێژیی ماوەی پڕتەلاطم گواستنەوەیە؟",
+     "t": [
+      "هەنگاوی ١، ئاستی گۆڕانکاریی ناڕاستەوخۆ لە مانگێک پێش ئێستا: VIX لە ٢١ی کانوونی یەکەم لەسەر ١٧.٠ داخرا و گۆڕانی مانگانەکەی -٥٢.٦٣٪ بوو؛ کەواتە ئاستی مانگێک پێش ئێستا نزیکەی ٣٥.٨٩ بووە.",
+      "هەنگاوی ٢، بەرزبوونەوەی ڕێژەیی گۆڕانکاری لە ماوەی پڕتەلاطمدا بەراورد بە ئەمڕۆ: ڕێژەی چوارگۆشەی دوو ئاستەکە کەمکردنەوەی یەک، واتە δ یەکسانە بە ٣.٤٥٧.",
+      "هەنگاوی ٣، گریمانە بکەن هاوڕێژیی داهاتی ڕۆژانەی KOSPI لەگەڵ S&P 500 لە ماوەی پڕتەلاطمدا ٠.٧٥ و لە ماوەی ئارامدا ٠.٦ بووە (ژمارەی گریمانەیی). چوارگۆشەی هاوڕێژیی خاوی ماوەی قەیران ٠.٥٦٢٥ و چوارگۆشەی هاوڕێژیی ماوەی ئارام ٠.٣٦یە.",
+      "هەنگاوی ٤، مەخرجەی ڕاستکردنەوەی فۆربز-ریگوبۆن یەکسانە بە ٢.٥١٢ و چوارگۆشەی هاوڕێژیی ڕاستکراو ٠.٢٢٤ە؛ واتە کەمتر لە ٠.٣٦ی ماوەی ئارام. کەواتە لەم نموونە گریمانەییەدا، بازدانی هاوڕێژیی خاو بەتەواوی بە بەرزبوونەوەی گۆڕانکاری ڕوون دەکرێتەوە و بەڵگەیەک نییە بۆ گواستنەوە.",
+      "هەنگاوی ٥، ڕێژەی جووڵەی هەفتانە: گەشەی هەفتانەی KOSPI بۆ S&P 500 یەکسانە بە ٠.٥٩ و بۆ Nifty 50 نەرێنی ٠.٢٧یە. لە ئاسۆی مانگێکدا ڕێژەی KOSPI بۆ S&P 500 دەگاتە ٣.٥٧؛ ئەم نایەکسانییە نیشان دەدات کە هۆکارە ناوخۆییەکان پشکی گەورەیان هەیە و یەک هەفتە داتا جێگەی خەمڵاندنی بێتای فەرمی ناگرێتەوە.",
+      "هەنگاوی ٦، کەناڵی لێشاوی سەرمایە: کەمبوونەوەی هاتنی پوخت بۆ بازاڕە تازەپێگەیشتووەکان لە ٢٨١ بۆ ١٠١ ملیار دۆلار، دابەزینێکی ٦٤.٠٦٪یە و فراوانبوونی ١٢ خاڵی بنەڕەتیی سپرید لە ئاستی ٢٠٧، بەرامبەرە بە ٥.٨٠٪ بەرزبوونەوەی ڕێژەیی."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "هاوڕێژیی خاو لە ڕۆژانی قەیراندا نزیکەی هەمیشە بەرز دەبێتەوە؛ بەبێ ڕاستکردنەوەی نایەکسانیی گۆڕانکاری، هەر هاوڕێژییەک بە گواستنەوە ناودەبەن و پاراستنی مەترسی بەبێ هۆکار گران دەکەن.",
+      "گواستنەوە دەکرێت بەبێ هەواڵ و لە کەناڵی دەستکاریکردنی پۆرتفۆلیۆوە ڕووبدات؛ بۆیە نەبوونی پەیوەندیی ڕاستەوخۆی ئابووری لە نێوان دوو بازاڕدا، هۆکارێکی تەواو نییە بۆ پشتگوێخستنی مەترسیی گواستنەوە.",
+      "«هەڵەی بەکۆمەڵ ئارامبەخشە؛ کاتێک هەمووان پێکەوە زیان دەکەن، کەس هەست بە گەمژەیی ناکات. و بازاڕ لەم ئارامییە بەکۆمەڵە پشکێکی گەورە دەبات.» — ئومێد دەباغچی مکری",
+      "پێوەرەکانی لێشاو هەستیارن بە درێژیی پەنجەرە و ئاسۆی پێشبینی و گۆڕانکاریی ناڕاستەوخۆ تەنها جێگرەوەیەکی نزیکەیی گۆڕانکارییە. ئەم بابەتە پەروەردەیییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "هاوڕێژیی ماوەی قەیرانم بە فۆرمۆڵی فۆربز-ریگوبۆن ڕاست کردووەتەوە.",
+    "ماوەی ئارام و ماوەی پڕتەلاطمم پێش ژماردن و بەبێ سەیرکردنی ئەنجامەکە دیاری کردووە.",
+    "لێشاوی پوختی بەخشەر و وەرگرم لە پەنجەرەی خلیسکاودا بینیوە.",
+    "کەناڵەکانی گواستنەوە، واتە ڕێژەی سوو، ڕێژەی دراو و گۆڕانکاریی مەرجدارم لێکۆڵینەوە لێ کردووە.",
+    "داتاکانی لێشاوی سندوقەکان و سپریدی قەرزەکانم لە تەنیشت نرخی پشکەکان داناوە."
+   ],
+   "mistakes": [
+    "تێکەڵکردنی پەیوەندیی متقابڵی بەردەوام لەگەڵ گواستنەوە.",
+    "ئەنجامگرتن لە یەک هەفتە داهات لە جیاتی خەمڵاندنی ئاماریی بێتا یان لێشاو.",
+    "پشتگوێخستنی ڕیزبەندیی گۆڕاوەکان لە VARی ستاندارددا؛ وەشانی گشتگیر ئەم پەیوەندییە لادەبات.",
+    "گریمانەی ئەوەی کە ڕێژەی دراوی مەلەو بازاڕی لاوەکی لە لێشاوی دراویی ئەمریکا دەپارێزێت."
+   ],
+   "terms": [
+    [
+     "Contagion",
+     "بەرزبوونەوەی ماناداری هاوڕێژیی بازاڕەکان دوای شۆک، زیاتر لە ئاستی ئاسایی پەیوەندی."
+    ],
+    [
+     "Interdependence",
+     "هاوڕێژیی بەرز و بەردەوامی بازاڕەکان لە هەموو ماوەکاندا."
+    ],
+    [
+     "Spillover Index",
+     "پشکی گۆڕانکاریی بازاڕێک کە بە شۆکەکانی بازاڕەکانی دیکە ڕوون دەکرێتەوە، لەسەر بنەمای شیکردنەوەی گۆڕانکاری."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2147,5 +2319,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:17+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:24+00:00"
+  }
  }
 }

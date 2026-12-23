@@ -433,6 +433,188 @@
      "فشار پوشش ریسک؛ عدم‌توازن موقعیت پوشش‌دهندگان که طبق پژوهش‌ها با صرف ریسک بازار آتی رابطه دارد."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring institutional buying and selling pressure via speculative positioning data",
+   "dek": "A tutorial on quantifying institutional buying and selling pressure in the FX market using weekly position flows from the Financial Traders in Futures (TFF) report, breaking down Asset Managers' real money from Leveraged Funds' fast money, with step-by-step calculations for GBP, CAD, and JPY during the week of the Bank of England decision.",
+   "sections": [
+    {
+     "h": "Context: The Bank of England's five-to-four vote and position shifts",
+     "t": [
+      "The Bank of England's Monetary Policy Committee kept interest rates at 4 percent with a 5-to-4 majority in the meeting ending December 16, 2026, and announced that a rate hike from February is possible. The market had priced in an 80 percent probability of a rate hike prior to the announcement; GBP/USD fell from approximately 1.2800 to a low of 1.2714 after the announcement, yet closed the day about 0.30 percent higher.",
+      "Based on site data, GBP/USD closed at 1.2786 on December 22, with a change of −2.2 percent in one month and −5.18 percent in one year. The Dollar Index was at 106.16 units on December 21, 7.85 percent higher than a year ago, and USD/JPY was at 161.684.",
+      "The summary of the position reports for the week ending December 14 shows that the net speculative position for the Pound was −13.4 thousand and the net position of Leveraged Funds was −6.5 thousand contracts. The question this article poses is which institutional group was buying and which was selling behind these numbers."
+     ]
+    },
+    {
+     "h": "Concept: Position stock versus position flow",
+     "t": [
+      "The U.S. Commodity Futures Trading Commission (CFTC) TFF report breaks down open futures positions among Dealers, Asset Managers/Institutional, and Leveraged Funds. Asset Managers (pension funds, insurance companies, and investment funds) are typically 'real money' with longer horizons and hedging needs, while Leveraged Funds are the 'fast money' or speculative capital seen in headlines as speculative.",
+      "The net position (longs minus shorts) is a 'stock' and reflects past accumulation; however, buying or selling pressure in the current week comes from the 'flow', i.e., the weekly change in the net position. To compare across currencies, this flow must be divided by the total Open Interest to arrive at 'pressure intensity'. Divergence between real money flow and fast money flow is the most informative part of the data.",
+      "The definition of 'speculator' is not uniform: in the same week, the net speculative position for the Yen was +14.8 thousand, while Leveraged Funds held −20.9 thousand contracts. Any pressure metric must be constructed on a group with a consistent definition.",
+      "“We draw a trendline on the chart, but in truth we are drawing it on the behavior of a crowd; when it breaks, the crowd has changed its story.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Strong contemporaneous flow, weak predictive power",
+     "t": [
+      "Klitgaard and Weir (2004) in the New York Fed's Economic Policy Review found a strong correlation between changes in net speculative positions and exchange rate movements in the same week: knowing the direction of the position change gave a 75 percent chance of correctly guessing the currency direction, and these changes tracked 30 to 45 percent of the exchange rate movement; however, positions did not predict the following week's movement.",
+      "Kang, Rouwenhorst, and Tang (2020) in the Journal of Finance showed that short-term position changes mainly stem from the liquidity demand of non-commercial traders, and long-term changes from the hedging demand of commercial traders, with these two components affecting expected returns with opposite signs.",
+      "De Roon, Nijman, and Veld (2000) in the Journal of Finance, using data from 20 futures markets including currencies, showed that hedging pressure in the same market and related markets significantly explains future returns and even has explanatory power for the underlying asset returns.",
+      "Summary: Position flows are more 'contemporaneous' with price than 'leading'. Their correct application is identifying which group is driving price action and the sustainability of that move, rather than predicting the direction of the following week."
+     ]
+    },
+    {
+     "h": "Analytical framework: Pressure intensity index and institutional divergence",
+     "t": [
+      "Flow of each group: Weekly change in long positions minus weekly change in short positions, calculated separately for Asset Managers and Leveraged Funds.",
+      "Pressure intensity: Net flow divided by the total Open Interest of the same contract, multiplied by 100; this figure allows for the comparison of the Pound, Canadian Dollar, and Yen.",
+      "Institutional divergence: Asset Manager pressure intensity minus Leveraged Fund pressure intensity. A large divergence means real money and fast money are on opposite sides, and one side will eventually be forced to retreat.",
+      "Temporal normalization: Divide the pressure intensity by the historical standard deviation of the weekly flows of the same contract to isolate unusual weeks from typical volatility.",
+      "Contextualizing with cumulative position: For example, per MUFG's estimate, the Yen short position of Leveraged Funds is currently only in the 38th percentile of the historical distribution; therefore, the fresh selling flow has not yet reached the congestion zone."
+     ]
+    },
+    {
+     "h": "Example using today's data: Pound, Canadian Dollar, and Yen in the week ending December 14",
+     "t": [
+      "Step 1, Pound: Asset Managers hold 59,299 long contracts and 100,021 short contracts; net is 59,299 − 100,021 = −40,722. In the same week, their change in longs was +7,673 and their change in shorts was −9,513 contracts; net flow is 7,673 − (−9,513) = 17,186 long contracts. Leveraged Funds, in contrast, had a change of −3,894 in longs and +9,799 in shorts; net flow is −3,894 − 9,799 = −13,693 contracts.",
+      "Step 2, Pound pressure intensity and divergence: With Open Interest of 349,916 contracts, Asset Manager pressure intensity is 17,186 ÷ 349,916 × 100 = 4.91 percent and Leveraged Funds is −13,693 ÷ 349,916 × 100 = −3.91 percent; divergence is 4.91 + 3.91 = 8.82 percentage points. The net position of Asset Managers the previous week was −40,722 − 17,186 = −57,908; thus, in one week, they closed 17,186 ÷ 57,908 × 100 = 29.68 percent of their net shorts.",
+      "Step 3, Canadian Dollar: Asset Manager flow is 4,030 − 3,364 = 666 contracts and Leveraged Fund flow is −453 − 15,524 = −15,977 contracts. With Open Interest of 407,768, fast money pressure intensity is −15,977 ÷ 407,768 × 100 = −3.92 percent and real money is only 666 ÷ 407,768 × 100 = 0.16 percent: selling pressure is almost entirely speculative.",
+      "Step 4, Yen: Asset Manager flow is 673 − 8,442 = −7,769 and Leveraged Fund flow is −8,033 − 12,207 = −20,240 contracts. With Open Interest of 471,364, pressure intensity is −7,769 ÷ 471,364 × 100 = −1.65 and −20,240 ÷ 471,364 × 100 = −4.29 percent, respectively; both groups were sellers of the Yen in the same direction.",
+      "Step 5, Hypothetical normalization: If the historical standard deviation of weekly flows for Asset Managers in the Pound is 2 percent of Open Interest (hypothetical), the standard score for this week is 4.91 ÷ 2 = 2.46; meaning real money buying in the Pound, coinciding with the Bank of England decision, was an unusual week, and this can explain why the $0.0086 drop of 1.2800 − 1.2714 = 0.0086, equivalent to 0.0086 ÷ 1.2800 × 100 = 0.67 percent, was recovered on the same day."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The data pertains to Tuesday and is published with a delay; the flow of the Bank of England decision, which occurred after December 14, is not yet fully visible in this report. Klitgaard and Weir's evidence also states that positions do not predict the following week's movement.",
+      "The Chicago futures market is a small part of the global FX market and does not show over-the-counter flows; also, part of the Asset Managers' position is hedging of underlying assets, not a directional view.",
+      "Mixing the definition of 'speculator' in a time series, or comparing flow without dividing by Open Interest, invalidates the result. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have calculated the weekly flow separately for Asset Managers and Leveraged Funds.",
+    "I have divided the net flow by the Open Interest of the same contract so that currencies are comparable.",
+    "I have examined the divergence of real money and fast money alongside the cumulative position of each group.",
+    "I have factored the delay between the data date and the week's major events into the interpretation.",
+    "I use a consistent definition for a speculator across the entire time series."
+   ],
+   "mistakes": [
+    "Reading the cumulative net position instead of the weekly flow as 'today's pressure'.",
+    "Comparing the number of contracts of different currencies without normalization by Open Interest.",
+    "Converting position flows into an automated signal for the direction of the following week.",
+    "Equating the 'speculative' headline in news agencies with the Leveraged Funds position in the TFF report."
+   ],
+   "terms": [
+    [
+     "Traders in Financial Futures (TFF)",
+     "The format of the weekly CFTC report that breaks down financial futures positions among Dealers, Asset Managers, and Leveraged Funds."
+    ],
+    [
+     "Positioning Flow",
+     "Position flow; the weekly change in a group's net position that indicates current buying or selling pressure."
+    ],
+    [
+     "Open Interest",
+     "Open Interest; the number of open contracts that have not yet been settled and is the basis for normalizing flows."
+    ],
+    [
+     "Hedging Pressure",
+     "Hedging pressure; the imbalance in the position of hedgers which, according to research, is related to the futures market risk premium."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەی پەستانی کڕین و فرۆشتنی دامەزراوەیی لە ڕێگەی داتاکانی پێگەی speculative",
+   "dek": "فێرکاریی پێوانەکردنی پەستانی کڕین و فرۆشتنی دامەزراوەیی لە بازاڕی دراودا بە بەکارهێنانی ڕۆیشتنی هەفتانەی پێگەکان لە ڕاپۆرتی «بازرگانانی داهاتووی دارایی» (TFF)، بە جیاکردنەوەی پارەی ڕاستەقینەی بەڕێوەبەرانی سەرمایە لە پارەی خێرای سندوقە قەرزکراوەکان و ئەنجامدانی حیساباتی هەنگاو بە هەنگاو لەسەر پاوەند، دۆلاری کەنەدی و یەن لە هەفتەی بڕیاری بانکی ئینگلتەرا.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دەنگی پێنج بە چواری بانکی ئینگلتەرا و گواستنەوەی پێگەکان",
+     "t": [
+      "کۆمیتەی سیاسەتی دراڤیی بانکی ئینگلتەرا لە دانیشتنی کۆتایی ١٦ی کانوونی یەکەمی ٢٠٢٦ بە زۆرینەی ٥ بە ٤ ڕێژەی سوودی لە ٤٪ هێشتەوە و ڕایگەیاند کە بەرزکردنەوەی ڕێژەی سوود لە شوباتەوە ئەگەری هەیە. بازاڕ پێش ڕاگەیاندنەکە، ئەگەری ٨٠٪ی بۆ بەرزکردنەوەی ڕێژەی سوود نرخاندبوو؛ GBP/USD دوای ڕاگەیاندنەکە لە نزیکەی ١.٢٨٠٠ بۆ نزمترین ئاستی ١.٢٧١٤ دابەزی و لەگەڵ ئەوەشدا ڕۆژەکەی بە نزیکەی ٠.٣٠٪ بەرزتر داخست.",
+      "بە پشتبەستن بە داتاکانی ماڵپەڕەکە، GBP/USD لە ٢٢ی کانوونی یەکەم لەسەر ١.٢٧٨٦ داخرا، بە گۆڕانکاریی ٢.٢-٪ لە مانگێکدا و ٥.١٨-٪ لە ساڵێکدا. پێنوێنی دۆلار لە ٢١ی کانوونی یەکەم ١٠٦.١٦ یەکە و ٧.٨٥٪ بەرزتر لە ساڵێک لەمەوبەر بوو و USD/JPY لەسەر ١٦١.٦٨٤ بوو.",
+      "کۆتاییهێنان بە ڕاپۆرتی پێگەکانی هەفتەی کۆتایی ١٤ی کانوونی یەکەم نیشانی دەدات کە پێگەی پوختی سفتەبازیی پاوەند ١٣.٤ هەزار و پێگەی پوختی سندوقە قەرزکراوەکان ٦.٥- هەزار گرێبەست بووە. پرسیاری ئەم وتارە ئەوەیە کە لە پشت ئەم ژمارانەوە، کام گروپی دامەزراوەیی خەریکی کڕین و کامیان خەریکی فرۆشتن بوون."
+     ]
+    },
+    {
+     "h": "چەمک: پاشەکەوتی پێگە بەرامبەر بە ڕۆیشتنی پێگە",
+     "t": [
+      "ڕاپۆرتی TFFی کۆمیسیۆنی بازرگانیی کاڵاکانی داهاتووی ئەمریکا (CFTC) پێگە کراوەکانی داهاتووی دراو لە نێوان نێوەندگیەرەکان، بەڕێوەبەرانی سەرمایە/دامەزراوەیی و سندوقە قەرزکراوەکان جیا دەکاتەوە. بەڕێوەبەرانی سەرمایە (سندوقەکانی خانەنشینی، بیمەکان و سندوقەکانی وەبەرهێنان) بەزۆری «پارەی ڕاستەقینە»ن لەگەڵ ئاسۆی دوورتر و پێویستیی دڵنیایی (پۆششی ریسک)، و سندوقە قەرزکراوەکان هەمان «پارەی خێرا» یان سفتەبازین کە لە سەردێڕەکاندا بە ناوی speculative دەبینرێن.",
+      "پێگەی پوخت (کڕین کەمکردنەوەی فرۆشتن) «پاشەکەوت»ێکە و گێڕانەوەی کۆبوونەوەی ڕابردووە؛ بەڵام پەستانی کڕین یان فرۆشتن لە هەفتەی ئێستادا لە «ڕۆیشتن»ەوە دێت، واتە گۆڕانکاریی هەفتانەی پێگەی پوخت. بۆ بەراورد لە نێوان دراوەکاندا، ئەم ڕۆیشتنە دەبێت بەسەر کۆی پێگەی کراو (Open Interest) دابەش بکرێت تا دەگەینە «چڕیی پەستان». جیاوازیی نێوان ڕۆیشتنی پارەی ڕاستەقینە و پارەی خێرا، زانیاریبەخشترین بەشی داتاکەیە.",
+      "پێناسەی «سفتەباز» یەک نییە: لە هەمان هەفتەدا، پێگەی پوختی سفتەبازیی یەن ١٤.٨+ هەزار بوو، لە کاتێکدا سندوقە قەرزکراوەکان ٢٠.٩- هەزار گرێبەستیان هەبوو. هەر پێوەرێکی پەستان دەبێت لەسەر گروپێک بە پێناسەیەکی جێگیر دروست بکرێت.",
+      "«هێڵی ڕەوت لەسەر هێڵکاری دەکێشین، بەڵام لە ڕاستیدا لەسەر ڕەفتاری خەڵک دەیکێشین؛ شکانی واتە خەڵکەکە چیرۆکەکەی گۆڕیوە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: ڕۆیشتنی هاوکاتی بەهێز، پێشبینیی لاواز",
+     "t": [
+      "کلیتگارد و وێر (٢٠٠٤) لە Economic Policy Reviewی فیدراڵ ڕیزێڤی نیویۆرک پەیوەندییەکی بەهێزیان لە نێوان گۆڕانکاریی پێگەی پوختی سفتەبازان و جووڵەی نرخی دراو لە هەمان هەفتەدا دۆزییەوە: زانینی ئاڕاستەی گۆڕانکاریی پێگە، ٧٥٪ دەرفەتی خەمڵاندنی دروستی ئاڕاستەی دراوی دەدا و ئەم گۆڕانکارییانە ٣٠ تا ٤٥٪ی جووڵەی نرخی دراویان بەدواداچوون دەکرد؛ بەڵام پێگەکان جووڵەی هەفتەی داهاتوویان پێشبینی نەدەکرد.",
+      "کانگ، ڕۆنڤێن‌هۆرست و تانگ (٢٠٢٠) لە Journal of Finance نیشانیان دا گۆڕانکارییە کورتخایەنەکانی پێگە بەزۆری لە داواکاریی نەقدینەیی بازرگانانی ناتجارییەوە دێت و گۆڕانکارییە درێژخایەنەکان لە داواکاریی دڵنیایی (پۆششی ریسک)ی بازرگانانی تجارییەوە، و ئەم دوو پێکهاتەیە بە نیشانەی پێچەوانە کاریگەری لەسەر قازانجی چاوەڕوانکراو دادەنێن.",
+      "دێرۆن، نەیجمەن و ڤێڵد (٢٠٠٠) لە Journal of Finance بە داتای ٢٠ بازاڕی داهاتوو، لەوانە دراوەکان، نیشانیان دا پەستانی دڵنیایی (پۆششی ریسک) لە هەمان بازاڕ و لە بازاڕە پەیوەندیدارەکاندا قازانجی داهاتوو بە شێوەیەکی واتادار ڕوون دەکاتەوە و تەنانەت بۆ قازانجی سەرمایەی بنەڕەتیش هێزی ڕوونکردنەوەی هەیە.",
+      "کۆتایی: ڕۆیشتنی پێگەکان زیاتر «هاوکات» لەگەڵ نرخە تا «پێشڕەو». بەکارهێنانی دروستی ئەوە، دیاریکردنی ئەوەیە کە جووڵەی نرخ کام گروپ دروستی دەکات و بەردەوامیی ئەو جووڵەیە، نەک پێشبینیی ئاڕاستەی هەفتەی داهاتوو."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێنوێنی چڕیی پەستان و جیاوازیی دامەزراوەیی",
+     "t": [
+      "ڕۆیشتنی هەر گروپ: گۆڕانکاریی هەفتانەی پێگەی کڕین کەمکردنەوەی گۆڕانکاریی هەفتانەی پێگەی فرۆشتن، بە جیا بۆ بەڕێوەبەرانی سەرمایە و سندوقە قەرزکراوەکان.",
+      "چڕیی پەستان: ڕۆیشتنی پوخت دابەش بەسەر کۆی پێگەی کراوەی هەمان گرێبەست، لێکدان لە ١٠٠؛ ئەم ژمارەیە بەراوردکردنی پاوەند، دۆلاری کەنەدی و یەن دەگونجێنێت.",
+      "جیاوازیی دامەزراوەیی: چڕیی پەستانی بەڕێوەبەرانی سەرمایە کەمکردنەوەی چڕیی پەستانی سندوقە قەرزکراوەکان. جیاوازیی گەورە واتە پارەی ڕاستەقینە و پارەی خێرا لە دوو لای دژدان و لایەک لە کۆتاییدا ناچار بە کشانەوە دەبێت.",
+      "نۆرمالکردنی کاتی: چڕیی پەستان دابەش بکەن بەسەر لادانی پێوانەیی مێژوویی ڕۆیشتنە هەفتانەکانی هەمان گرێبەست تا هەفتە نائاساییەکان لە نوسانی ئاسایی جیا بکرێنەوە.",
+      "بنەماڕێژی بە پێگەی کۆکراوە: بۆ نموونە، بە خەمڵاندنی MUFG پێگەی فرۆشتنی یەنی سندوقە قەرزکراوەکان ئێستا تەنها لە سەدەی ٣٨ی دابەشبوونی مێژووییدایە؛ کەواتە ڕۆیشتنی فرۆشتنی نوێ هێشتا نەگەیشتووەتە ناوچەی قەرەباڵغی."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پاوەند، دۆلاری کەنەدی و یەن لە هەفتەی کۆتایی ١٤ی کانوونی یەکەم",
+     "t": [
+      "هەنگاوی ١، پاوەند: بەڕێوەبەرانی سەرمایە ٥٩٢٩٩ گرێبەستی کڕین و ١٠٠٠٢١ گرێبەستی فرۆشتنیان هەیە؛ پوخت ٥٩٢٩٩ - ١٠٠٠٢١ = ٤٠٧٢٢-. لە هەمان هەفتەدا گۆڕانکاریی کڕینەکانیان ٧٦٧٣+ و گۆڕانکاریی فرۆشتنەکانیان ٩٥١٣- گرێبەست بوو؛ ڕۆیشتنی پوخت ٧٦٧٣ - (٩٥١٣-) = ١٧١٨٦ گرێبەستی کڕین. سندوقە قەرزکراوەکان بەرامبەر ٣٨٩٤- گرێبەست گۆڕانکاریی کڕین و ٩٧٩٩+ گۆڕانکاریی فرۆشتنیان هەبوو؛ ڕۆیشتنی پوخت ٣٨٩٤- - ٩٧٩٩ = ١٣٦٩٣- گرێبەست.",
+      "هەنگاوی ٢، چڕیی پەستان و جیاوازیی پاوەند: بە پێگەی کراوەی ٣٤٩٩١٦ گرێبەست، چڕیی پەستانی بەڕێوەبەرانی سەرمایە ١٧١٨٦ ÷ ٣٤٩٩١٦ × ١٠٠ = ٤.٩١٪ و سندوقە قەرزکراوەکان ١٣٦٩٣- ÷ ٣٤٩٩١٦ × ١٠٠ = ٣.٩١-٪ە؛ جیاوازی ٤.٩١ + ٣.٩١ = ٨.٨٢ یەکەی سەدی. پێگەی پوختی هەفتەی پێشووی بەڕێوەبەرانی سەرمایە ٤٠٧٢٢- - ١٧١٨٦ = ٥٧٩٠٨- بووە؛ کەواتە ئەوان لە هەفتەیەکدا ١٧١٨٦ ÷ ٥٧٩٠٨ × ١٠٠ = ٢٩.٦٨٪ی فرۆشتنی پوختی خۆیان داخستووە.",
+      "هەنگاوی ٣، دۆلاری کەنەدی: ڕۆیشتنی بەڕێوەبەرانی سەرمایە ٤٠٣٠ - ٣٣٦٤ = ٦٦٦ گرێبەست و ڕۆیشتنی سندوقە قەرزکراوەکان ٤٥٣- - ١٥٥٢٤ = ١٥٩٧٧- گرێبەستە. بە پێگەی کراوەی ٤٠٧٧٦٨، چڕیی پەستانی پارەی خێرا ١٥٩٧٧- ÷ ٤٠٧٧٦٨ × ١٠٠ = ٣.٩٢-٪ و پارەی ڕاستەقینە تەنها ٦٦٦ ÷ ٤٠٧٧٦٨ × ١٠٠ = ٠.١٦٪ە: پەستانی فرۆشتن بە نزیکەیی تەواو سفتەبازانەیە.",
+      "هەنگاوی ٤، یەن: ڕۆیشتنی بەڕێوەبەرانی سەرمایە ٦٧٣ - ٨٤٤٢ = ٧٧٦٩- و ڕۆیشتنی سندوقە قەرزکراوەکان ٨٠٣٣- - ١٢٢٠٧ = ٢٠٢٤٠- گرێبەستە. بە پێگەی کراوەی ٤٧١٣٦٤، چڕیی پەستان بە ڕیز ٧٧٦٩- ÷ ٤٧١٣٦٤ × ١٠٠ = ١.٦٥- و ٢٠٢٤٠- ÷ ٤٧١٣٦٤ × ١٠٠ = ٤.٢٩-٪ە؛ هەردوو گروپ هاوئاڕاستە فرۆشیاری یەن بوون.",
+      "هەنگاوی ٥، نۆرمالکردنی گریمانەیی: ئەگەر لادانی پێوانەیی مێژوویی ڕۆیشتنی هەفتانەی بەڕێوەبەرانی سەرمایە لە پاوەند ٢٪ی پێگەی کراو بێت (گریمانەیی)، نمرەی ستانداردی ئەم هەفتەیە ٤.٩١ ÷ ٢ = ٢.٤٦ە؛ واتە کڕینی پارەی ڕاستەقینە لە پاوەند، هاوکات لەگەڵ بڕیاری بانکی ئینگلتەرا، هەفتەیەکی نائاسایی بووە و هەر ئەمە دەتوانێت ڕوونی بکاتەوە بۆچی دابەزینی ١.٢٨٠٠ - ١.٢٧١٤ = ٠.٠٠٨٦ دۆلاری، بەرامبەر ٠.٠٠٨٦ ÷ ١.٢٨٠٠ × ١٠٠ = ٠.٦٧٪، لە هەمان ڕۆژدا قەرەبوو کرایەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی ریسک و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "داتاکان پەیوەستن بە ڕۆژی سێشەممە و بە دواکەوتنەوە بڵاو دەبنەوە؛ ڕۆیشتنی بڕیاری بانکی ئینگلتەرا کە دوای ١٤ی کانوونی یەکەم ڕوویداوە، لەم ڕاپۆرتەدا هێشتا بە تەواوی نابینرێت. بەڵگەکانی کلیتگارد و وێریش دەڵێن پێگەکان جووڵەی هەفتەی داهاتوو پێشبینی ناکەن.",
+      "بازاڕی داهاتووی شیکاگۆ بەشێکی بچووکی بازاڕی جیهانیی دراوە و ڕۆیشتنی دەرەوەی بۆرسە نیشان نادات؛ هەروەها بەشێک لە پێگەی بەڕێوەبەرانی سەرمایە دڵنیایی (پۆششی ریسک)ی سەرمایە بنەڕەتییەکانە، نەک دیدگای ئاڕاستەدار.",
+      "تێکەڵکردنی پێناسەی «سفتەباز» لە زنجیرەیەکی کاتیدا، یان بەراوردکردنی ڕۆیشتن بەبێ دابەشکردن بەسەر پێگەی کراو، ئەنجامەکە بێبایەخ دەکات. ئەم بابەتە فێرکارییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕۆیشتنی هەفتانەم بە جیا بۆ بەڕێوەبەرانی سەرمایە و سندوقە قەرزکراوەکان حیساب کردووە.",
+    "ڕۆیشتنی پوختم بەسەر پێگەی کراوەی هەمان گرێبەست دابەش کردووە تا دراوەکان بەراورد بکرێن.",
+    "جیاوازیی پارەی ڕاستەقینە و پارەی خێرام لە تەنیشت پێگەی کۆکراوەی هەر گروپێک لێکداوەتەوە.",
+    "دواکەوتنی نێوان بەرواری داتا و ڕووداوە گرنگەکانی هەفتەم لە لێکدانەوەدا لەبەرچاو گرتووە.",
+    "لە پێناسەیەکی جێگیر بۆ سفتەباز لە تەواوی زنجیرە کاتییەکەدا بەکاردەهێنم."
+   ],
+   "mistakes": [
+    "خوێندنەوەی پێگەی پوختی کۆکراوە لە جیاتی ڕۆیشتنی هەفتانە وەک «پەستانی ئەمڕۆ».",
+    "بەراوردکردنی ژمارەی گرێبەستی دراوە جیاوازەکان بەبێ نۆرمالکردن لەگەڵ پێگەی کراو.",
+    "گۆڕینی ڕۆیشتنی پێگەکان بۆ ئاماژەی ئۆتۆماتیکیی ئاڕاستەی هەفتەی داهاتوو.",
+    "یەکزانینی سەردێڕی «سفتەبازی» لە هەواڵدەرییەکان لەگەڵ پێگەی سندوقە قەرزکراوەکان لە ڕاپۆرتی TFF."
+   ],
+   "terms": [
+    [
+     "Traders in Financial Futures (TFF)",
+     "قاڵبی ڕاپۆرتی هەفتانەی CFTC کە پێگەکانی داهاتووی دارایی لە نێوان نێوەندگیەرەکان، بەڕێوەبەرانی سەرمایە و سندوقە قەرزکراوەکان جیا دەکاتەوە."
+    ],
+    [
+     "Positioning Flow",
+     "ڕۆیشتنی پێگە؛ گۆڕانکاریی هەفتانەی پێگەی پوختی گروپێک کە پەستانی کڕین یان فرۆشتنی ئێستا نیشان دەدات."
+    ],
+    [
+     "Open Interest",
+     "پێگەی کراو؛ ژمارەی گرێبەستە کراوەکان کە هێشتا یەکلایی نەبوونەتەوە و بنەمای نۆرمالکردنی ڕۆیشتنەکانە."
+    ],
+    [
+     "Hedging Pressure",
+     "پەستانی دڵنیایی (پۆششی ریسک)؛ نایەکسانیی پێگەی دڵنیایی‌دەران کە بەپێی توێژینەوەکان لەگەڵ قازانجی ریسکی بازاڕی داهاتوو پەیوەندی هەیە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2149,5 +2331,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:56+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:16:05+00:00"
+  }
  }
 }

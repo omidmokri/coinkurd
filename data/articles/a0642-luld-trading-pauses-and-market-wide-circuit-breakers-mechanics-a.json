@@ -398,6 +398,174 @@
      "انتقال نوسانی که حد قیمتی مانع بروزش شده به روزها یا دقایق بعد."
     ]
    ]
+  },
+  "en": {
+   "title": "LULD Trading Halts and Market Circuit Breakers: Mechanisms and Price Behavior Post-Halt",
+   "dek": "Understand how the Limit Up-Limit Down (LULD) mechanism for individual stocks and market-wide circuit breakers for the U.S. market function, how to measure the index's distance to halt thresholds in terms of standard deviation, and what research indicates regarding price and liquidity following a halt.",
+   "sections": [
+    {
+     "h": "Context: From VIX near 36 to the calm below 18",
+     "t": [
+      "The recent peak of the VIX fear index was near 36 on November 20, and on December 10, amid concerns over AI financing, it jumped 26.5% to reach approximately 26. During the week of December 7 to 11, the S&P 500 closed at 7066.17, down 3.16%.",
+      "A week later, the picture reversed: the S&P 500 closed at 7301.33 on December 19 with a five-session gain of 3.33%, and the VIX closed at 17.39. Data from the site for the December 21 close recorded the index at 7349.16 and the VIX at 17.0.",
+      "In such periods, the common question is how far the market can fall without interruption and, if a halt occurs, what is reasonable to expect after the reopening."
+     ]
+    },
+    {
+     "h": "Concept: Two layers of protection, one for stocks and one for the entire market",
+     "t": [
+      "The Limit Up-Limit Down (LULD) mechanism creates an upper and lower price band around a reference price for each stock. These bands are 5, 10, or 20 percent, or the lesser of a fixed amount of several cents and 75 percent, depending on the stock price. If the price reaches the edge of the band and does not return within 15 seconds, trading for that stock is halted for five minutes.",
+      "Tier 1 includes all S&P 500 and Russell 1000 stocks and certain ETFs; Tier 2 includes other NMS securities except rights and warrants. Bands are doubled in the final 25 minutes of the session for Tier 1 and Tier 2 stocks priced at $3.00 or less.",
+      "The Market-Wide Circuit Breaker has three thresholds: 7 percent (Level 1), 13 percent (Level 2), and 20 percent (Level 3). Level 1 or 2 halts trading for the entire market for 15 minutes if triggered before 3:25 PM New York time; thereafter, only Level 3 triggers a halt.",
+      "“Clear regulation does for investors what lights do for a road; it doesn't lower the speed, it lowers the crashes.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Halts do not cool the market",
+     "t": [
+      "Hautsch & Horvath (2019) showed that trading halts improve price discovery during the pause, but have an adverse effect on price stability and liquidity after the pause; halts ultimately do not \"cool\" the market and create additional volatility. Furthermore, the mere existence of this rule changes trader behavior in anticipation of a halt.",
+      "Kim & Rhee (1997) tested three hypotheses of price limit critics on the Tokyo Stock Exchange: volatility spillover to subsequent days, delayed price discovery, and trading interference. Their evidence confirmed all three hypotheses and showed that price limits might be ineffective.",
+      "The SEC Division of Economic and Risk Analysis (Moise & Flaherty, 2017) review of the LULD pilot program recorded a large number of limit states and halts in Tier 2 securities; a large portion of these events occurred at the beginning of the trading day. Also, the frequency of halts increased in Tier 2 and decreased in Tier 1, and clearly erroneous trades did not decrease."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three questions before every trade on a volatile day",
+     "t": [
+      "What is the distance to the threshold? Calculate circuit breaker thresholds from the reference close and express the distance in terms of implied daily standard deviation (VIX divided by the square root of the number of trading days in a year).",
+      "What happens to my order during a halt? A market stop-loss order at the moment of reopening may be executed far from the pre-halt price; a limit order turns this risk into the risk of non-execution.",
+      "What is reasonable to expect after reopening? Evidence points to volatility and poor liquidity after a pause; plan your position size and stop-loss distance separately for the first minutes of the reopening."
+     ]
+    },
+    {
+     "h": "Example using today's data: S&P 500 at 7349.16 and NVIDIA at 141.44",
+     "t": [
+      "Step 1, circuit breaker thresholds: If the 7349.16 close is the reference for the next day, a 7 percent drop equals 514.44 points, and Level 1 is triggered at 6834.72, Level 2 at 6393.77, and Level 3 at 5879.33.",
+      "Step 2, distance in terms of standard deviation: With VIX at 17.0 and the square root of 252 trading days being approximately 15.87, the implied daily standard deviation is 1.07 percent, and the 7 percent threshold is 6.54 standard deviations away. With VIX near 36 on November 20, the daily standard deviation was 2.27 percent and the distance was only 3.08 standard deviations.",
+      "Step 3, LULD band for a single stock: For NVIDIA with a 141.44 dollar close, assuming a 5 percent band and a reference price near this figure, the upper limit is 148.51 and the lower limit is 134.37 dollars; meaning the half-band width is 7.07 dollars.",
+      "Step 4, doubling of the band at the end of the day: In the final 25 minutes, the 5 percent band reaches 10 percent and the lower limit drops to 127.30 dollars. Thus, a stock that would have been halted with a 7.07 dollar move in the middle of the day has room to move up to 14.14 dollars near the market close.",
+      "Conclusion: The 3.16 percent weekly drop of the week of December 7 to 11 did not even reach half of the 7 percent one-day threshold; however, the distance in terms of standard deviation shrinks rapidly as VIX rises, and the probability of a halt in volatile individual stocks is much higher than for the entire market."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The LULD reference price is a short-term moving average, not the previous day's close; the example calculation is approximate and must be replaced with real-time exchange data.",
+      "The assumption that \"a halt calms the market\" is not consistent with the evidence; after reopening, volatility and spreads may increase.",
+      "Approximating standard deviation with VIX assumes a normal distribution and underestimates the fat tails of crisis days. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the 7, 13, and 20 percent thresholds every day from the reference close.",
+    "Express the distance to the threshold in terms of implied standard deviation.",
+    "Know the LULD tier and stock price before trading.",
+    "Consider the doubled band for the final 25 minutes of the session.",
+    "Choose the type of stop-loss order considering the risk of reopening after a halt."
+   ],
+   "mistakes": [
+    "Expecting automatic price calm after reopening.",
+    "Equating an LULD single-stock halt with a market-wide halt.",
+    "Using a market order in the first minutes of reopening without considering the spread.",
+    "Ignoring that after 3:25 PM only Level 3 triggers a halt."
+   ],
+   "terms": [
+    [
+     "Limit Up-Limit Down (LULD)",
+     "The single-stock price band mechanism that triggers a five-minute halt if the price stays on the edge of the band."
+    ],
+    [
+     "Market-Wide Circuit Breaker",
+     "The market-wide halt of U.S. stock trading during a 7, 13, or 20 percent drop in the S&P 500 index."
+    ],
+    [
+     "Volatility Spillover",
+     "Transferring the volatility that the price limit prevented from occurring to subsequent days or minutes."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ڕاوەستانەکانی مامەڵەکردنی LULD و بڕکەرەکانی بازاڕ: میکانیزم و ڕەفتاری نرخ دوای ڕاوەستان",
+   "dek": "تێبگە لەوەی کە میکانیزمی سنووری سەرەوە و خوارەوە (LULD) بۆ پشکە تاکەکان و بڕکەرەکانی گشتیی بازاڕی ئەمریکا چۆن کار دەکەن، چۆن مەودای ئەمڕۆی پێوەر تا ئاستەکانی ڕاوەستان بەپێی لادانی پێوانەیی بپێویت، و توێژینەوەکان دەربارەی نرخ و شلێتی (نەقدینەیی) دوای ڕاوەستان چی دەڵێن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: لە VIX-ی نزیک ٣٦ تا ئارامیی خوار ١٨",
+     "t": [
+      "لووتکەی ئەم دواییەی پێوەری ترس VIX لە ٢٠ی نۆڤەمبەر نزیک ٣٦ بوو و لە ١٠ی دیسەمبەر، بەهۆی نیگەرانی لە دابینکردنی دارایی بۆ زیرەکی دەستکرد، بە بازێکی ٢٦.٥٪ گەیشتە نزیکەی ٢٦. لە هەفتەی ٧ تا ١١ی دیسەمبەر، S&P 500 بە دابەزینی ٣.١٦٪ لە ٧٠٦٦.١٧ داخرا.",
+      "هەفتەیەک دواتر وێنەکە پێچەوانە بووەوە: S&P 500 لە ١٩ی دیسەمبەر بە گەشەی ٣.٣٣٪ لە پێنج دانیشتندا لە ٧٣٠١.٣٣ و VIX لە ١٧.٣٩ داخرا. داتای ماڵپەڕی داخستنی ٢١ی دیسەمبەر پێوەرەکەی ٧٣٤٩.١٦ و VIX-ی ١٧.٠ تۆمار کردووە.",
+      "لەو جۆرە ماوانەدا پرسیاری باو ئەوەیە کە بازاڕ تا کوێ دەتوانێت بەبێ وەستان دابەزێت و ئەگەر ڕاوەستان ڕوویدا، دوای کردنەوەی دیسانەوە چی چاوەڕوان دەکرێت."
+     ]
+    },
+    {
+     "h": "چەمک: دوو چینی پارێزگاری، یەکێک بۆ پشک و یەکێک بۆ تەواوی بازاڕ",
+     "t": [
+      "میکانیزمی سنووری سەرەوە و خوارەوە (Limit Up-Limit Down) بۆ هەر پشکێک باندێکی نرخی سەرەوە و خوارەوە لە دەوری تێکڕای نرخی بنچینەیی دروست دەکات. ئەم باندانە بەپێی نرخی پشک ٥، ١٠ یان ٢٠٪ یان کەمترینی بڕێکی جێگیری چەند سەنت و ٧٥٪-ن. ئەگەر نرخ گەیشتە لێواری باندەکە و لە ماوەی ١٥ چرکەدا نەگەڕایەوە ناوی، مامەڵەی ئەو پشکە بۆ پێنج خولەک ڕادەوەستێت.",
+      "پۆلی ١ هەموو پشکەکانی S&P 500 و Russell 1000 و هەندێک سندووقی مامەڵەکراو دەگرێتەوە؛ پۆلی ٢ پاشماوەی کاغەزە داراییەکانی NMS-ە جگە لە مافی پشک و وارانت. باندەکان لە ٢٥ خولەکی کۆتایی دانیشتنەکە بۆ پۆلی ١ و پشکەکانی پۆلی ٢ بە نرخی ٣.٠٠ دۆلار یان کەمتر دوو هێندە دەبن.",
+      "بڕکەری گشتیی بازاڕ (Market-Wide Circuit Breaker) سێ ئاستی هەیە: ٧٪ (ئاستی ١)، ١٣٪ (ئاستی ٢) و ٢٠٪ (ئاستی ٣). ئاستی ١ یان ٢ پێش کاتژمێر ٣:٢٥ی پاشنیوەڕۆ بە کاتی نیویۆرک مامەڵەی تەواوی بازاڕ بۆ ١٥ خولەک ڕادەگرێت؛ دوای ئەوە تەنها ئاستی ٣ ڕاوەستان دروست دەکات.",
+      "«یاسای ڕوون بۆ وەبەرهێنەر هەمان کار دەکات کە گڵۆپ بۆ ڕێگا دەیکات؛ خێرایی کەم ناکاتەوە، پێکدادان کەم دەکاتەوە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: ڕاوەستان، بازاڕ سارد ناکاتەوە",
+     "t": [
+      "هاوچ و هۆرات (Hautsch & Horvath, 2019) نیشانیان دا ڕاوەستانی مامەڵەکردن دۆزینەوەی نرخ لە ماوەی پشوودا باشتر دەکات، بەڵام دوای پشوو کاریگەری نەرێنی لەسەر سەقامگیری نرخ و شلێتی هەیە؛ ڕاوەستانەکان لە کۆتاییدا بازاڕ «سارد» ناکەنەوە و نائارامی زیادە دروست دەکەن. هەروەها بوونی ئەم یاسایە ڕەفتاری مامەڵەکاران لە چاوەڕوانیی ڕاوەستاندا دەگۆڕێت.",
+      "کیم و ڕی (Kim & Rhee, 1997) لە بۆرسەی تۆکیۆ سێ گریمانەی ڕەخنەگرانی سنووری نوسان (نۆسانی نرخ)-یان تاقی کردەوە: لافاوی نوسان بۆ ڕۆژانی دواتر، دواکەوتن لە دۆزینەوەی نرخ و تێکچوونی مامەڵە. بەڵگەکانیان هەرسێ گریمانەکەی پشتڕاست کردەوە و نیشانی دا سنووری نوسان ڕەنگە بێکاریگەر بێت.",
+      "لێکۆڵینەوەی بەشی شیکاری ئابووری و مەترسی SEC (Moise & Flaherty, 2017) لەسەر پلانی تاقیکاریی LULD ژمارەیەکی زۆری دۆخی سنووری و ڕاوەستانی لە کاغەزەکانی پۆلی ٢ تۆمار کرد؛ بەشێکی گەورەی ئەم ڕووداوانە لە سەرەتای ڕۆژی مامەڵەکردندا ڕووی داوە. هەروەها فرەیی ڕاوەستان لە پۆلی ٢ زیاد و لە پۆلی ١ کەم بوو و مامەڵە هەڵەکان بە ئاشکرا کەم نەبوونەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ پرسیار پێش هەر مامەڵەیەک لە ڕۆژێکی پڕنوساندا",
+     "t": [
+      "مەودا تا ئاستەکە چەندە؟ ئاستەکانی بڕکەر لەسەر بنەمای داخستنی بنچینەیی حیساب بکە و مەوداکە بەپێی لادانی پێوانەیی ڕۆژانەی زەمنی (VIX دابەش بە ڕەگی دووەمی ژمارەی ڕۆژانی مامەڵەکردنی ساڵ) دەرببڕە.",
+      "فەرمانەکەم لە کاتی ڕاوەستاندا چی لێ دێت؟ فەرمانی سنووری زیان لە بازاڕدا لە ساتەوەختی کردنەوەی دیسانەوە ڕەنگە بە مەودایەکی زۆر لە نرخی پێش ڕاوەستان جێبەجێ بکرێت؛ فەرمانی سنووردار ئەم مەترسییە دەگۆڕێت بۆ مەترسیی جێبەجێ نەبوون.",
+      "دوای کردنەوەی دیسانەوە چی چاوەڕوان دەکرێت؟ بەڵگەکان ئاماژە بە نوسان و شلێتی لاواز دوای پشوو دەکەن؛ قەبارەی پۆزیسیۆن و مەودای سنووری زیان بۆ خولەکەکانی سەرەتای کردنەوەی دیسانەوە بە جیا بەرنامە بۆ دابنێ."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: S&P 500 لە ٧٣٤٩.١٦ و ئێنڤیدیا لە ١٤١.٤٤",
+     "t": [
+      "هەنگاوی ١، ئاستەکانی بڕکەر: ئەگەر داخستنی ٧٣٤٩.١٦ بنچینەی ڕۆژی دواتر بێت، دابەزینی ٧٪ یەکسانە بە ٥١٤.٤٤ یەکە و ئاستی ١ لە ٦٨٣٤.٧٢، ئاستی ٢ لە ٦٣٩٣.٧٧ و ئاستی ٣ لە ٥٨٧٩.٣٣ چالاک دەبێت.",
+      "هەنگاوی ٢، مەودا بەپێی لادانی پێوانەیی: بە VIX-ی ١٧.٠ و ڕەگی دووەمی ٢٥٢ ڕۆژی مامەڵەکردن نزیکەی ١٥.٨٧، لادانی پێوانەیی ڕۆژانەی زەمنی ١.٠٧٪-ە و ئاستی ٧٪-یەکە ٦.٥٤ لادانی پێوانەیی مەودای هەیە. بە VIX-ی نزیک ٣٦ لە ٢٠ی نۆڤەمبەر، لادانی پێوانەیی ڕۆژانە ٢.٢٧٪ و مەوداکە تەنها ٣.٠٨ لادانی پێوانەیی بوو.",
+      "هەنگاوی ٣، باندی LULD بۆ پشکێک: بۆ ئێنڤیدیا بە داخستنی ١٤١.٤٤ دۆلار، ئەگەر باندی ٥٪ و نرخی بنچینەیی نزیک بەم ژمارەیە دابنێین، سنووری سەرەوە ١٤٨.٥١ و سنووری خوارەوە ١٣٤.٣٧ دۆلارە؛ واتە پانیی نیوە-باندەکە ٧.٠٧ دۆلارە.",
+      "هەنگاوی ٤، دوو هێندەبوونی باند لە کۆتایی ڕۆژ: لە ٢٥ خولەکی کۆتاییدا، باندی ٥٪ دەگاتە ١٠٪ و سنووری خوارەوە بۆ ١٢٧.٣٠ دۆلار دادەبەزێت. کەواتە پشکێک کە لە ناوەڕاستی ڕۆژدا بە ٧.٠٧ دۆلار جوڵە ڕادەوەستا، نزیک داخستنی بازاڕ تا ١٤.١٤ دۆلار بۆ جوڵە جێگەی هەیە.",
+      "ئەنجام: دابەزینی هەفتانەی ٣.١٦٪-ی هەفتەی ٧ تا ١١ی دیسەمبەر تەنانەت نەگەیشتە نیوەی ئاستی ٧٪-ی یەک ڕۆژ؛ بەڵام مەودا بەپێی لادانی پێوانەیی بە بەرزبوونەوەی VIX بە خێرایی بچووک دەبێتەوە و ئەگەری ڕاوەستان لە پشکە تاکە پڕنوسانەکاندا زۆر زیاترە لە تەواوی بازاڕ."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "نرخی بنچینەیی LULD تێکڕای جووڵاوی کورتخایەنە، نەک داخستنی ڕۆژی پێشوو؛ حیسابکردنی نموونەکە خەمڵاندنە و دەبێت بە داتای ساتەوەختی بۆرسە بگۆڕدرێت.",
+      "گریمانەی «ڕاوەستان، بازاڕ ئارام دەکاتەوە» لەگەڵ بەڵگەکاندا ناگونجێت؛ دوای کردنەوەی دیسانەوە، نوسان و سپرید (جیاوازی نرخ) ڕەنگە زیاتر بێت.",
+      "خەمڵاندنی لادانی پێوانەیی بە VIX گریمانەی دابەشبوونی ئاسایی هەیە و کۆتاییە پانەکانی ڕۆژانی قەیران کەم دەخەمڵێنێت. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئاستەکانی ٧، ١٣ و ٢٠٪-ەکە هەموو ڕۆژێک لە داخستنی بنچینەیی حیساب بکە.",
+    "مەودا تا ئاستەکە بەپێی لادانی پێوانەیی زەمنی دەرببڕە.",
+    "پۆلی LULD و نرخی پشک پێش مامەڵەکردن بناسە.",
+    "بۆ ٢٥ خولەکی کۆتایی دانیشتنەکە باندی دوو هێندە لەبەرچاو بگرە.",
+    "جۆری فەرمانی سنووری زیان بە لەبەرچاوگرتنی مەترسیی کردنەوەی دیسانەوە دوای ڕاوەستان هەڵبژێرە."
+   ],
+   "mistakes": [
+    "چاوەڕوانیی ئارامیی ئۆتۆماتیکیی نرخ دوای کردنەوەی دیسانەوە.",
+    "تێکەڵکردنی ڕاوەستانی پشکێکی تاک (LULD) لەگەڵ ڕاوەستانی گشتیی بازاڕ.",
+    "بەکارهێنانی فەرمانی بازاڕی لە خولەکەکانی سەرەتای کردنەوەی دیسانەوە بەبێ لەبەرچاوگرتنی سپرید.",
+    "گوێ نەدان بەوەی کە دوای ٣:٢٥ی پاشنیوەڕۆ تەنها ئاستی ٣ ڕاوەستان دروست دەکات."
+   ],
+   "terms": [
+    [
+     "Limit Up-Limit Down (LULD)",
+     "میکانیزمی باندی نرخی پشکێکی تاک کە بە مانەوەی نرخ لەسەر لێواری باندەکە، ڕاوەستانی پێنج خولەکی دروست دەکات."
+    ],
+    [
+     "Market-Wide Circuit Breaker",
+     "ڕاوەستانی گشتیی مامەڵەی پشکەکانی ئەمریکا لە کاتی دابەزینی ٧، ١٣ یان ٢٠٪-ی پێوەری S&P 500."
+    ],
+    [
+     "Volatility Spillover",
+     "گواستنەوەی نوسانێک کە سنووری نرخ ڕێگری لە دەرکەوتنی کردووە بۆ ڕۆژان یان خولەکەکانی دواتر."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2100,5 +2268,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:07:49+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:07:50+00:00"
+  }
  }
 }

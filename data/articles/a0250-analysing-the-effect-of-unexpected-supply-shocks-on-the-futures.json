@@ -361,6 +361,172 @@
      "ظرفیت مازاد؛ تولیدی که در مدت کوتاه قابل افزودن به عرضه است."
     ]
    ]
+  },
+  "en": {
+   "title": "Analyzing the impact of unexpected supply shocks on term structure and volatility",
+   "dek": "Understand how an unexpected supply shock initially steepens the front of the futures curve, why price volatility depends on the curve slope and spare capacity, and how to quantify these two using Brent and WTI oil data for December 2026.",
+   "sections": [
+    {
+     "h": "Context: Simultaneous attack on oil tankers and the jump in the Brent front curve",
+     "t": [
+      "Brent reached a four-month low of $82.61 on December 15 and closed the week at $90.02 after Iran targeted at least eight oil tankers within a 24-hour period; this is 8.97% higher than that low. Data from the site shows the Brent closing price on December 22 at $93.9 and a one-week change of 12.9%.",
+      "In the US, the January WTI contract traded at $81.58 and the February contract at $81.09 on December 21; the nearer price is $0.49 more expensive than the further price. The FRED series for WTI had recorded $77.73 on December 15 with a one-month change of -15.47%.",
+      "The December report from the International Energy Agency (IEA) shows that global supply fell by 2.3 million barrels per day in November to 103.1, observed inventories dropped by 38 million barrels, and OPEC+ effective spare capacity is only 0.55 million barrels per day."
+     ]
+    },
+    {
+     "h": "Concept: Curve slope, convenience yield, and supply elasticity",
+     "t": [
+      "Term structure refers to the price of a commodity's futures contracts for different maturities. According to the theory of storage, the difference between futures and spot prices (basis) is explained by interest rates, storage costs, and convenience yield. When inventory is low, holding the physical commodity today becomes valuable, the convenience yield rises, and the curve moves into backwardation.",
+      "An unexpected supply shock directly hits near-term inventory; therefore, the front of the curve reacts more than distant contracts. However, the magnitude of the reaction depends on supply elasticity: if spare capacity is low, the shock cannot be absorbed by increasing production and must be absorbed by price changes; the result is higher volatility.",
+      "“When immediate delivery costs more than future delivery, the market, without saying a word, is afraid of today's shortage; the futures curve tells the story the spot price hides.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Type of shock, supply news, and V-shaped volatility",
+     "t": [
+      "Kilian (American Economic Review, 2009) showed that oil price shocks are not identical: supply shocks, aggregate demand shocks for industrial commodities, and oil-market-specific demand shocks have different effects on prices and the economy. Thus, before interpreting any jump, its origin must be identified.",
+      "Känzig (American Economic Review, 2021), using high-frequency data of OPEC announcements, showed that negative supply news immediately raises oil prices, gradually reduces production, and increases inventories; meaning that even before a physical shortage, the expectation of a shortage is priced into the futures market.",
+      "Kogan, Livdan, and Yaron (Journal of Finance, 2009) found the relationship between oil futures price volatility and the curve slope to be V-shaped: volatility is high in both steep backwardation and steep contango. Their explanation is investment constraints and variable supply elasticity, not merely storage.",
+      "Fama and French (1987) found evidence of predictability for 10 out of 21 commodities, and Gorton, Hayashi, and Rouwenhorst, using data from 31 futures contracts from 1969 to 2006, showed that convenience yield decreases non-linearly as inventory increases."
+     ]
+    },
+    {
+     "h": "Analytical framework: Three metrics for tracking supply shocks",
+     "t": [
+      "Front-curve slope: Convert the difference between the first and second contracts to a percentage of the second contract and annualize it so that slopes can be compared across different times and markets.",
+      "Physical and futures basis: In severe shocks, physical shipments trade at a large premium to futures; this premium is a sign of immediate shortage.",
+      "Spare capacity to supply ratio: The smaller this ratio, the higher the probability of volatility, according to the findings of Kogan et al.",
+      "Origin of the shock: Using Kilian's framework, separate supply from demand; a jump caused by global demand changes the curve slope differently than a supply disruption."
+     ]
+    },
+    {
+     "h": "Example using today's data: Curve slope, physical premium, and spare capacity",
+     "t": [
+      "Step 1, WTI slope: The $0.49 difference divided by $81.09 equals 0.60% per month, which annualized is about 7.25%.",
+      "Step 2, comparison with Brent on November 30: The January contract was $94.94 and February was $90.46; a difference of $4.48, which is 4.95% per month and about 59.43% annualized. The Brent front slope on that day was approximately eight times the current WTI slope.",
+      "Step 3, physical premium: Physical Brent was more than $30 above futures in early October and $2.12 below on November 9; a swing of at least $32.12 in less than six weeks.",
+      "Step 4, spare capacity: 0.55 divided by 103.1 means only 0.53% of global supply can be increased quickly. Step 5, impact on account: For a hypothetical 1000-barrel position at $93.9, the nominal value is $93,900, and a day with a 6% drop like December 11 creates a $5,634 loss."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The curve slope moves mechanically on contract expiration days and in low-volume year-end markets; comparing Brent and WTI on two different dates is only to demonstrate the method. Peace or war headlines can move Brent by up to 13% in a single day.",
+      "The V-shaped relationship is a statistical pattern and does not have a fixed threshold; volatility should be monitored alongside spare capacity and inventory. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have converted the difference between the first and second contracts to an annualized percentage.",
+    "I have identified the origin of the shock (supply or demand) before interpreting it.",
+    "I have read the spare capacity and inventory changes from an official source.",
+    "I have examined the physical and futures price difference separately.",
+    "I have tested the position size with a one-day severe shock scenario."
+   ],
+   "mistakes": [
+    "Equating a spot price jump with a change in the entire curve.",
+    "Comparing the curve slope without annualizing it.",
+    "Assuming that contango always means low volatility; evidence shows the V-shaped pattern.",
+    "Ignoring expiration days and contract roll-over."
+   ],
+   "terms": [
+    [
+     "Backwardation",
+     "Backwardation; a state where the near contract is more expensive than the distant contract."
+    ],
+    [
+     "Convenience Yield",
+     "Convenience yield; the benefit of holding physical commodity during a time of shortage."
+    ],
+    [
+     "Spare Capacity",
+     "Spare capacity; production that can be added to supply in a short period."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکردنەوەی کاریگەریی شۆکەکانی خستنەڕووی چاوەڕواننەکراو لەسەر پێکهاتەی ماوە و گۆڕانکاریی نرخ",
+   "dek": "تێبگە کە چۆن شۆکی خستنەڕووی چاوەڕواننەکراو سەرەتا لێژیی بەشی پێشەوەی چەماوەی گرێبەستە داهاتووەکان توند دەکات، بۆچی گۆڕانکاریی نرخ بەندە بە لێژیی چەماوەکە و توانای زیادەی بەرهەمهێنان، و چۆن ئەم دووانە بە داتای نەوتی برێنت و WTI لە کانوونی یەکەمی 2026 بە ژمارە دەردەبڕیت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: هێرشی هاوکات بۆ سەر تانکەرەکانی نەوت و بازدانی بەشی پێشەوەی چەماوەی برێنت",
+     "t": [
+      "برێنت لە 15ی کانوونی یەکەم گەیشتە نزمترین ئاستی چوار مانگی ڕابردووی کە 82.61 دۆلار بوو، دوای ئەوەی ئێران لە ماوەی 24 کاتژمێردا لانیکەم هەشت تانکەری نەوتی کردە ئامانج، هەفتەکەی لە 90.02 دۆلار داخست؛ واتە 8.97٪ بەرزتر لەو نزمترین ئاستە. داتای ماڵپەڕەکە نرخی کۆتایی برێنتی لە 22ی کانوونی یەکەم بە 93.9 دۆلار و گۆڕانی هەفتانەی بە 12.9٪ نیشان دەدات.",
+      "لە ئەمریکا، گرێبەستی کانوونی دووەمی WTI لە 21ی کانوونی یەکەم بە 81.58 و گرێبەستی شوبات بە 81.09 دۆلار مامەڵەیان پێوەکرا؛ نرخی نزیکتر 0.49 دۆلار گرانترە لە نرخی دوورتر. زنجیرەی FRED بۆ WTI لە 15ی کانوونی یەکەم 77.73 دۆلاری بە گۆڕانی مانگانەی -15.47٪ تۆمار کردبوو.",
+      "ڕاپۆرتی کانوونی یەکەمی ئاژانسی نێودەوڵەتی وزە (IEA) نیشان دەدات کە خستنەڕووی جیهانی لە تشرینی دووەمدا 2.3 ملیۆن بەرمیل لە ڕۆژێکدا کەمی کردووە و گەیشتووەتە 103.1، کۆگاکانی بینراو 38 ملیۆن بەرمیل کەمی کردووە و توانای زیادەی کاریگەری ئۆپێک پڵەس تەنها 0.55 ملیۆن بەرمیلە لە ڕۆژێکدا."
+     ]
+    },
+    {
+     "h": "چەمک: لێژیی چەماوە، قازانجی بەکارهێنان و نەرمی خستنەڕوو",
+     "t": [
+      "پێکهاتەی ماوە (Term Structure) واتە نرخی گرێبەستە داهاتووەکانی کاڵایەک بۆ وادەی جیاواز. بەپێی تیۆری کۆگاکردن، جیاوازی نرخی داهاتوو و نەخت (Basis) بە ڕێژەی سوو، تێچووی کۆگاکردن و قازانجی بەکارهێنان (Convenience Yield) ڕوون دەکرێتەوە. کاتێک کۆگا کەمە، خاوەندارێتی کاڵای فیزیکی لە ئەمڕۆدا بەنرخ دەبێت، قازانجی بەکارهێنان بەرز دەبێتەوە و چەماوەکە دەچێتە دۆخی دواکەوتن (Backwardation).",
+      "شۆکی خستنەڕووی چاوەڕواننەکراو ڕاستەوخۆ کاریگەری لەسەر کۆگای نزیک دادەنێت؛ بۆیە بەشی پێشەوەی چەماوەکە زیاتر لە گرێبەستە دوورەکان کاردانەوەی دەبێت. بەڵام قەبارەی کاردانەوەکە بەندە بە نەرمی خستنەڕوو: ئەگەر توانای زیادە کەم بێت، شۆکەکە ناتوانێت بە زیادکردنی بەرهەمهێنان چارەسەر بکرێت و دەبێت بە گۆڕانی نرخ چارەسەر بکرێت؛ ئەنجامەکەی، گۆڕانکاریی نرخی زیاترە.",
+      "«کاتێک ڕادەستکردنی دەستبەجێ گرانتر بێت لە ڕادەستکردنی داهاتوو، بازاڕ بێدەنگ لە کەمیی ئەمڕۆ دەترسێت؛ پێکهاتەی گرێبەستەکانی فیوچەرز ئەو چیرۆکە دەگێڕێتەوە کە نرخی ساتی دەیشارێتەوە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: جۆری شۆک، هەواڵی خستنەڕوو و گۆڕانکاریی نرخی V-شێوە",
+     "t": [
+      "کیلیان (American Economic Review، 2009) نیشانی دا کە شۆکەکانی نرخی نەوت وەک یەک نین: شۆکی خستنەڕوو، شۆکی داواکاری گشتی بۆ کاڵای پیشەسازی و شۆکی داواکاری تایبەت بە بازاڕی نەوت کاریگەری جیاوازیان لەسەر نرخ و ئابووری هەیە. کەواتە پێش لێکدانەوەی هەر بازدانێک، دەبێت سەرچاوەکەی دیاری بکرێت.",
+      "کێنزیگ (American Economic Review، 2021) بە داتای خێرای ڕاگەیاندنەکانی ئۆپێک نیشانی دا کە هەواڵی نەرێنی خستنەڕوو دەستبەجێ نرخی نەوت بەرز دەکاتەوە، بەرهەمهێنان بە هێواشی کەمدەکاتەوە و کۆگاکان زیاد دەکات؛ واتە تەنانەت پێش کەمی فیزیکی، چاوەڕوانی کەمی لە نرخی داهاتوودا تۆمار دەکرێت.",
+      "کۆگان، لیودان و یارۆن (Journal of Finance، 2009) پەیوەندی گۆڕانکاریی نرخی داهاتووی نەوت لەگەڵ لێژیی چەماوەکەیان بە V-شێوە دۆزییەوە: گۆڕانکاریی نرخ هەم لە دواکەوتنی توند و هەم لە پێشکەوتنی (Contango) توند بەرزە. ڕوونکردنەوەکەیان سنوورداربوونی وەبەرهێنان و نەرمی گۆڕاوی خستنەڕووە، نەک تەنها کۆگاکردن.",
+      "فاما و فرنچ (1987) بەڵگەی پێشبینی‌کردنیان بۆ 10 کاڵا لە 21 کاڵا دۆزییەوە، و گۆرتۆن، هایاشی و ڕۆوێنھۆرست بە داتای 31 گرێبەستی داهاتوو لە 1969 تا 2006 نیشانیان دا کە قازانجی بەکارهێنان بە زیادبوونی کۆگا بە شێوەی نالێکن (non-linear) کەمدەبێتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ پێوەر بۆ بەدواداچوونی شۆکی خستنەڕوو",
+     "t": [
+      "لێژیی بەشی پێشەوەی چەماوە: جیاوازی گرێبەستی یەکەم و دووەم بکە بە ڕێژەیەک لە گرێبەستی دووەم و ساڵانەی بکە تا لێژییەکان لە کات و بازاڕە جیاوازەکاندا بەراورد بکرێن.",
+      "جیاوازی فیزیکی و داهاتوو: لە شۆکە توندەکاندا، بارە فیزیکییەکان بە جیاوازییەکی زۆر بەراورد بە داهاتوو مامەڵەیان پێوە دەکرێت؛ ئەم جیاوازییە نیشانەی کەمی دەستبەجێیە.",
+      "توانای زیادە بەراورد بە خستنەڕوو: هەرچەند ئەم ڕێژەیە بچووکتر بێت، بەپێی دۆزینەوەی کۆگان و هاوکارانی، ئەگەری گۆڕانکاریی نرخی زیاترە.",
+      "سەرچاوەی شۆک: بە چوارچێوەی کیلیان، خستنەڕوو لە داواکاری جیا بکەرەوە؛ بازدانی ناشی لە داواکاری جیهانی، لێژیی چەماوەکە بە جیاواز لە تێکچوونی خستنەڕوو دەگۆڕێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لێژیی چەماوە، جیاوازی فیزیکی و توانای زیادە",
+     "t": [
+      "هەنگاوی 1، لێژیی WTI: جیاوازی 0.49 دۆلاری دابەشکردن بەسەر 81.09 دەکاتە 0.60٪ لە مانگێکدا کە ساڵانەکراوە دەبێتە نزیکەی 7.25٪.",
+      "هەنگاوی 2، بەراورد لەگەڵ برێنت لە 30ی تشرینی دووەم: گرێبەستی کانوونی دووەم 94.94 و شوبات 90.46 دۆلار بوو؛ جیاوازی 4.48 دۆلار، واتە 4.95٪ لە مانگێکدا و نزیکەی 59.43٪ ساڵانە. لێژیی بەشی پێشەوەی برێنت لەو ڕۆژەدا نزیکەی هەشت هێندەی لێژیی ئێستای WTI بووە.",
+      "هەنگاوی 3، جیاوازی فیزیکی: برێنتی فیزیکی لە سەرەتای تشرینی یەکەم زیاتر لە 30 دۆلار بەرزتر لە داهاتوو بوو و لە 9ی تشرینی دووەم 2.12 دۆلار نزمتر؛ گۆڕانکارییەکی لانیکەم 32.12 دۆلاری لە کەمتر لە شەش هەفتەدا.",
+      "هەنگاوی 4، توانای زیادە: 0.55 دابەشکردن بەسەر 103.1 واتە تەنها 0.53٪ خستنەڕووی جیهانی دەتوانرێت بە خێرایی زیاد بکرێت. هەنگاوی 5، کاریگەری لەسەر هەژمار: بۆ پۆزیسیۆنی گریمانەیی 1000 بەرمیلی لە 93.9 دۆلار، بەهای ناوی 93900 دۆلارە و یەک ڕۆژ بە دابەزینی 6٪ وەک 11ی کانوونی یەکەم، 5634 دۆلار زیان دروست دەکات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "لێژیی چەماوە لە ڕۆژانی وادەی گرێبەست و لە بازاڕە قەرەباڵغ نەکراوەکانی کۆتایی ساڵ بە شێوەیەکی میکانیکی دەجوڵێت؛ بەراوردی برێنت و WTI لە دوو ڕێکەوتی جیاواز تەنها بۆ نیشاندانی ڕێگاکەیە. سەردێڕەکانی ئاشتی یان جەنگ دەتوانن برێنت لە یەک ڕۆژدا تا 13٪ بجووڵێنن.",
+      "پەیوەندی V-شێوە نەخشەیەکی ئامارییە و سنوورێکی جێگیری نییە؛ گۆڕانکاریی نرخ دەبێت لەگەڵ توانای زیادە و کۆگاکان چاودێری بکرێت. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "جیاوازی گرێبەستی یەکەم و دووەمم کردووە بە ڕێژەی ساڵانە.",
+    "سەرچاوەی شۆک (خستنەڕوو یان داواکاری)م پێش لێکدانەوە دیاری کردووە.",
+    "توانای زیادە و گۆڕانی کۆگاکانم لە سەرچاوەی فەرمییەوە خوێندووەتەوە.",
+    "جیاوازی نرخی فیزیکی و داهاتووم بە جیا تاوتوێ کردووە.",
+    "قەبارەی پۆزیسیۆنەکەم بە سیناریۆی یەک ڕۆژ شۆکی توند تاقی کردووەتەوە."
+   ],
+   "mistakes": [
+    "بە یەک زانینی بازدانی نرخی نەخت لەگەڵ گۆڕانی تەواوی چەماوەکە.",
+    "بەراوردکردنی لێژیی چەماوە بەبێ ساڵانەکردنی.",
+    "گریمانەی ئەوەی کە پێشکەوتنی چەماوە هەمیشە بە واتای گۆڕانکاریی نرخی کەمە؛ بەڵگەکان نەخشی V-شێوە نیشان دەدەن.",
+    "گوێنەدان بە ڕۆژانی وادەی گرێبەست و گواستنەوەی گرێبەست."
+   ],
+   "terms": [
+    [
+     "Backwardation",
+     "دواکەوتن؛ دۆخێک کە گرێبەستی نزیک گرانترە لە گرێبەستی دوور."
+    ],
+    [
+     "Convenience Yield",
+     "قازانجی بەکارهێنان؛ سوودی هەڵگرتنی کاڵای فیزیکی لە کاتی کەمی."
+    ],
+    [
+     "Spare Capacity",
+     "توانای زیادە؛ بەرهەمهێنانێک کە لە ماوەیەکی کورتدا دەکرێت زیاد بکرێت بۆ خستنەڕوو."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1574,5 +1740,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:07:57+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:08:00+00:00"
+  }
  }
 }

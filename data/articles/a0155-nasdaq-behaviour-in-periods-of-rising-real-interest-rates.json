@@ -402,6 +402,178 @@
      "تفاوت بازده اسمی و واقعی هم‌سررسید؛ تقریبی از انتظارات تورمی بازار."
     ]
    ]
+  },
+  "en": {
+   "title": "Analyzing the Behavior of the Nasdaq Index During Periods of Rising Real Interest Rates",
+   "dek": "Understand why rising real interest rates do not always lead to a decline in the Nasdaq and how a simple discount model can be used to isolate the contribution of the real rate and growth expectations from index movements.",
+   "sections": [
+    {
+     "h": "Context: A 2.84% real yield and a Nasdaq that rose 11.51% in one year",
+     "t": [
+      "The real yield on 10-year U.S. Treasury Inflation-Protected Securities (TIPS) reached 2.84% on December 18, 2026; this figure was 1.93% on December 31, 2025. This means that in less than a year, approximately 0.91 percentage points have been added to the real rate.",
+      "During the same period, the Nasdaq 100 index, closing at 27897.92 on December 21, recorded a one-year return of 11.51% and a weekly return of 7.5%, with the 10-year nominal yield standing at 5.02%.",
+      "The week ending December 18 was a clear example of this apparent discrepancy: the Nasdaq Composite index rose 5.51% to close at 24,888.18, while the 10-year yield jumped from 4.90% to 4.99% in a single day. Simultaneously, on December 9, the Federal Reserve voted 12 to 0 to raise the target rate to the 4% to 4-1/4% range."
+     ]
+    },
+    {
+     "h": "Concept: Real rate, equity duration, and two opposing forces",
+     "t": [
+      "Nominal yield can be broken down into two components: the real rate and breakeven inflation. Based on the December 18 data, the 10-year breakeven inflation is 2.14 percentage points; therefore, the bulk of the high level of nominal yield comes from the real rate, not from inflation expectations.",
+      "The real rate is the price of time, and stocks whose large portion of cash flows are in the distant future have a longer \"Equity Duration.\" The Nasdaq 100, due to the high weight of growth technology companies, is conceptually considered a high-duration index.",
+      "However, price is not solely a function of the discount rate. If an increase in the real rate occurs simultaneously with an improvement in the earnings growth outlook, both the numerator (cash flow) and the denominator (discount rate) increase, and the net result can be positive. In other words, the cause of the real rate increase is more important than the increase itself.",
+      "“Value comes from the work a thing does in the world, price from the number of people who want it today; the first changes slowly, the second with every headline.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Duration, Discount Rate, and Monetary Policy Transmission",
+     "t": [
+      "Dechow, Sloan, and Soliman (2004) showed that price volatility and equity beta are both positively correlated with equity duration, and the book-to-market ratio is only a crude measure of this duration.",
+      "Weber (2018) found that stocks with high cash flow duration have, on average, 1.10% lower monthly returns than short-duration stocks; factor models explain only 50% of this gap, and this difference is three times larger following periods of high investor optimism. The simple annualized equivalent of this gap is about 13.2%.",
+      "Cochrane (2011), in his American Finance Association presidential address, emphasized that almost all changes in the dividend-price ratio come from changes in the discount rate; a one-percentage-point increase in dividend yield predicts about four percentage points of higher future returns, although its 9% coefficient of determination is not striking.",
+      "Hanson and Stein (2015) showed that on Federal Reserve announcement days, a 100-basis-point increase in the 2-year nominal yield is associated with a 42-basis-point increase in the 10-year forward real rate; meaning monetary policy directly reaches the same rate that discounts long-term stocks."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Decomposing Nasdaq Movement into Rate and Growth Components",
+     "t": [
+      "Step 1: Decompose the change in nominal yield into the change in the real rate and breakeven inflation. For example, the real yield rose 28 basis points from the beginning of November to early December, reaching 2.90% at that time, while breakeven inflation was 2.11%.",
+      "Step 2: Using the Gordon model, take the price as proportional to 1 divided by (r minus g); r is the real rate plus the equity risk premium, and g is the long-term real growth of cash flows. In this framework, duration is approximately equal to 1 divided by (r minus g).",
+      "Step 3: Compare the index's real return with the predicted change from the rate channel. The gap between these two is the implied growth or risk premium compression that the market has priced in.",
+      "Step 4: Label the origin of the rate shock: Has the real rate risen due to a hawkish Federal Reserve surprise or due to growth news? The first type of shock is usually more detrimental to long-duration stocks."
+     ]
+    },
+    {
+     "h": "Example using today's data: What growth has the Nasdaq priced in?",
+     "t": [
+      "Assume the Nasdaq equity risk premium is 4 percentage points and long-term real growth is 3.5% (both hypothetical). The discount rate at the end of 2025 was 5.93% and is now 6.84%. The gap between r and g has increased from 2.43 to 3.34 percentage points.",
+      "The initial implied duration is about 41.15 years; therefore, every 10-basis-point increase in the real rate alone reduces value by about 4.12%.",
+      "If growth remained constant, the new-to-old price ratio would be 0.7275, meaning a 27.25% decline. But the Nasdaq 100 has risen 11.51% in one year.",
+      "To be consistent with this growth, the new gap between r and g must be 2.1792; therefore, implied growth must reach 4.6608%, meaning the market has added about 1.16 percentage points to long-term growth or reduced the risk premium by the same amount.",
+      "For comparison, if a Federal Reserve surprise raises the 2-year yield by 25 basis points, the Hanson and Stein coefficient shows about a 0.105-percentage-point increase in the 10-year forward real rate; with the hypothetical duration of this example, this itself is about 4.32% pressure on value."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "The 1.16-percentage-point implied growth is a large number; the more expectations are embedded in the price, the greater the index's sensitivity to disappointment in earnings growth. Weber's finding regarding the widening gap after high optimism provides this very warning.",
+      "The Gordon model is very simple and sensitive to risk premium and growth assumptions; a small change in these assumptions alters the result. View the output as a range of scenarios, not a definitive number.",
+      "This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have decomposed the 10-year yield change into the real rate and breakeven inflation.",
+    "I have identified the origin of the rate shock (monetary policy or growth news).",
+    "I have calculated the index's implied duration with explicit assumptions.",
+    "I have compared the implied growth or risk premium compression with the historical earnings of companies.",
+    "I have tested the sensitivity of the result to risk premium and growth assumptions."
+   ],
+   "mistakes": [
+    "Assuming that every increase in the real rate automatically leads to a Nasdaq decline.",
+    "Equating nominal and real yields and ignoring breakeven inflation.",
+    "Interpreting implied growth as a fact, rather than an expectation that could fail.",
+    "Ignoring the index's concentration in a few large companies when using average duration."
+   ],
+   "terms": [
+    [
+     "Real Yield",
+     "The yield on bonds after deducting expected inflation; in the U.S., it is measured by the TIPS yield."
+    ],
+    [
+     "Equity Duration",
+     "The time-weighted average of equity cash flows and a measure of price sensitivity to the discount rate."
+    ],
+    [
+     "Breakeven Inflation",
+     "The difference between nominal and real yields of the same maturity; an approximation of market inflation expectations."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکردنەوەی ڕەفتاری پێوەرەی ناسداک لە ماوەکانی بەرزبوونەوەی ڕێژەی سوودی ڕاستەقینە",
+   "dek": "تێبگە کە بۆچی بەرزبوونەوەی ڕێژەی سوودی ڕاستەقینە هەمیشە نابێتە هۆی دابەزینی ناسداک و چۆن دەکرێت بە مۆدێلێکی سادەی داکۆتیکردن (discount)، پشکی ڕێژەی ڕاستەقینە و پشکی پێشبینییەکانی گەشە لە جووڵەی پێوەرەکە جیا بکرێتەوە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: سوودی ڕاستەقینەی 2.84٪ و ناسداکێک کە لە ساڵێکدا 11.51٪ بەرزبووەتەوە",
+     "t": [
+      "سوودی ڕاستەقینەی قەواڵە داراییەکانی بەستراو بە هەڵاوسانی 10 ساڵەی ئەمریکا (TIPS) لە 18ی کانوونی یەکەمی 2026 گەیشتە 2.84٪؛ ئەم ژمارەیە لە 31ی کانوونی یەکەمی 2025 بەرامبەر بوو بە 1.93٪. واتە لە کەمتر لە ساڵێکدا نزیکەی 0.91 یەکەی سەدی بۆ ڕێژەی ڕاستەقینە زیاد بووە.",
+      "لە هەمان ماوەدا پێوەرەی ناسداک 100 بە داخستنی لەسەر 27897.92 یەکە لە 21ی کانوونی یەکەم، سوودی ساڵانەی 11.51٪ و سوودی هەفتانەی 7.5٪ی تۆمار کردووە و سوودی ناوی 10 ساڵە لە 5.02٪ وەستاوە.",
+      "هەفتەی کۆتاییهاتوو بە 18ی کانوونی یەکەم نموونەیەکی ڕوونی ئەم ناتەباییە ڕواڵەتییە بوو: پێوەرەی تێکەڵەی ناسداک بە 5.51٪ گەشەوە لەسەر 24,888.18 داخرا، لە کاتێکدا سوودی 10 ساڵە لە یەک ڕۆژدا لە 4.90 بۆ 4.99٪ بازی دا. هاوکات فیدراڵ ڕیزێرف لە 9ی کانوونی یەکەم بە دەنگی 12 بە 0 ڕێژەی ئامانجی گەیاندە مەودای 4 بۆ 4-1/4٪."
+     ]
+    },
+    {
+     "h": "چەمک: ڕێژەی ڕاستەقینە، ماوەی پشک (Duration) و دوو هێزی دژبەر",
+     "t": [
+      "سوودی ناوی دەکرێت بۆ دوو بەش دابەش بکرێت: ڕێژەی ڕاستەقینە و هەڵاوسانی سەربەسەر (Breakeven). بە داتای 18ی کانوونی یەکەم، هەڵاوسانی سەربەسەری 10 ساڵە بەرامبەرە بە 2.14 یەکەی سەدی؛ کەواتە بەشێکی زۆری ئاستی بەرزی سوودی ناوی لە ڕێژەی ڕاستەقینەوە دێت، نەک لە پێشبینییەکانی هەڵاوسان.",
+      "ڕێژەی ڕاستەقینە نرخی کاتە و ئەو پشکانەی کە بەشێکی گەورەی تێچووی نەختینەیان لە داهاتووی دووردا جێگیرە، «ماوەی پشک» (Equity Duration)ی درێژتریان هەیە. ناسداک 100 بەهۆی کێشی بەرزی کۆمپانیا تەکنەلۆژییە گەشەسەندووەکان، لە ڕووی چەمکییەوە بە پێوەرێکی خاوەن ماوەی درێژ دەژمێردرێت.",
+      "بەڵام نرخ تەنها شوێنکەوتووی ڕێژەی داکۆتیکردن نییە. ئەگەر بەرزبوونەوەی ڕێژەی ڕاستەقینە هاوکات بێت لەگەڵ باشبوونی ئاسۆی گەشەی قازانج، ئەوا ژمارەی کەرتەکە (تێچووی نەختینە) و مەخرجەکەی (ڕێژەی داکۆتیکردن) هەردووکیان بەرز دەبنەوە و ئەنجامی کۆتایی دەکرێت ئەرێنی بێت. بە دەربڕینێکی تر، هۆکاری بەرزبوونەوەی ڕێژەی ڕاستەقینە گرنگترە لە خودی بەرزبوونەوەکە.",
+      "«بەها لەو کارەوە دێت کە شتێک لە جیهاندا دەیکات، و نرخ لە ژمارەی ئەوانەی ئەمڕۆ دەیانەوێت؛ یەکەمیان هێواش دەگۆڕێت، دووەمیان بە هەر هەواڵێک.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: ماوەی پشک، ڕێژەی داکۆتیکردن و گواستنەوەی سیاسەتی دراویی",
+     "t": [
+      "دەچۆ، ئەسلۆن و سولەیمان (2004) نیشانیان دا کە نوسانی نرخ و بێتای پشکەکان هەردووکیان پەیوەندییەکی ئەرێنییان لەگەڵ ماوەی پشک هەیە و ڕێژەی بەهای دەفتەری بە بازاڕ تەنها پێوەرێکی خاوی ئەم ماوەیەیە.",
+      "وێبەر (2018) بۆی دەرکەوت پشکەکانی خاوەن ماوەی تێچووی نەختینەی بەرز بە تێکڕا مانگانە 1.10٪ سوودی کەمتریان لە پشکە ماوە کورتەکان هەیە، مۆدێلە عامڵییەکان تەنها 50٪ی ئەم جیاوازییە ڕوون دەکەنەوە و ئەم جیاوازییە دوای ماوەکانی گەشبینی بەرزی وەبەرهێنەران سێ هێندە گەورەترە. هاوتا سادە ساڵانەکەی ئەم جیاوازییە نزیکەی 13.2٪ە.",
+      "کۆکران (2011) لە وتاری سەرۆکایەتی کۆمەڵەی دارایی ئەمریکا جەختی کردەوە کە نزیکەی هەموو گۆڕانکارییەکانی ڕێژەی نرخ بە قازانجی دابەشکراو لە گۆڕانی ڕێژەی داکۆتیکردنەوە دێت؛ یەک یەکەی سەدی بەرزبوونەوە لە سوودی قازانجی دابەشکراو، نزیکەی چوار یەکەی سەدی سوودی بەرزتر لە داهاتوودا پێشبینی دەکات، هەرچەندە هاوکۆلکەی دیاریکردنی 9٪ەکەی بەرچاو نییە.",
+      "هانسۆن و ستەین (2015) نیشانیان دا لە ڕۆژانی ڕاگەیاندنی فیدراڵ ڕیزێرف، 100 خاڵی بنەڕەتی بەرزبوونەوەی سوودی ناوی 2 ساڵە لەگەڵ 42 خاڵی بنەڕەتی بەرزبوونەوەی ڕێژەی ڕاستەقینەی پێشووی 10 ساڵە هاوتەریبە؛ واتە سیاسەتی دراویی ڕاستەوخۆ دەگاتە ئەو ڕێژەیەی کە پشکە درێژخایەنەکان داکۆتی دەکات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: جیاکردنەوەی جووڵەی ناسداک بۆ پشکی ڕێژە و پشکی گەشە",
+     "t": [
+      "هەنگاوی یەکەم، گۆڕانی سوودی ناوی بۆ گۆڕانی ڕێژەی ڕاستەقینە و هەڵاوسانی سەربەسەر لێک هەڵوەشێنە. بۆ نموونە، سوودی ڕاستەقینە لە سەرەتای تشرینی دووەم تا سەرەتای کانوونی یەکەم 28 خاڵی بنەڕەتی بەرز بووەوە و لەو کاتەدا گەیشتە 2.90٪، لە کاتێکدا هەڵاوسانی سەربەسەر 2.11٪ بوو.",
+      "هەنگاوی دووەم، بە مۆدێلی گۆردۆن نرخەکە بە ڕێژەی 1 دابەش بە (r کەمکردنەوەی g) وەربگرە؛ r ڕێژەی ڕاستەقینە بە زیادکردنی قەرەبووی مەترسی پشک و g گەشەی ڕاستەقینەی درێژخایەنی تێچووی نەختینەیە. لەم قالبەدا، ماوەی پشک نزیکەی یەکسانە بە 1 دابەش بە (r کەمکردنەوەی g).",
+      "هەنگاوی سێیەم، سوودی ڕاستەقینەی پێوەرەکە لەگەڵ گۆڕانی پێشبینیکراو لە کەناڵی ڕێژە بەراورد بکە. جیاوازی نێوان ئەم دووانە، گەشەی تێگەیشتوو یان پەستانی قەرەبووی مەترسییە کە بازاڕ نرخاندوویەتی.",
+      "هەنگاوی چوارەم، سەرچاوەی شۆکی ڕێژەکە دیاری بکە: ئایا ڕێژەی ڕاستەقینە بە سەرسوڕمانی توندکردنەوەی فیدراڵ ڕیزێرف بەرز بووەتەوە یان بە هەواڵی گەشە؟ شۆکی جۆری یەکەم بەزۆری بۆ پشکە ماوە درێژەکان زیانبەخشترە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ناسداک چ گەشەیەکی نرخاندووە؟",
+     "t": [
+      "وا دابنێ قەرەبووی مەترسی پشکی ناسداک 4 یەکەی سەدی و گەشەی ڕاستەقینەی درێژخایەن 3.5٪ بێت (هەردووکیان گریمانەیین). ڕێژەی داکۆتیکردن لە کۆتایی 2025 بەرامبەر 5.93٪ و ئێستا 6.84٪ە. مەودای r و g لە 2.43 بۆ 3.34 یەکەی سەدی بەرز بووەتەوە.",
+      "ماوەی پشکی تێگەیشتووی سەرەتایی نزیکەی 41.15 ساڵە؛ کەواتە هەر 10 خاڵی بنەڕەتی بەرزبوونەوەی ڕێژەی ڕاستەقینە، بە تەنها نزیکەی 4.12٪ لە بەهاکە کەم دەکاتەوە.",
+      "ئەگەر گەشە جێگیر بمایە، ڕێژەی نرخی نوێ بە کۆن بەرامبەر 0.7275 دەبوو، واتە دابەزینی 27.25٪. بەڵام ناسداک 100 لە ساڵێکدا 11.51٪ بەرز بووەتەوە.",
+      "بۆ گونجان لەگەڵ ئەم گەشەیە، مەودای نوێی r و g دەبێت 2.1792 بێت؛ کەواتە گەشەی تێگەیشتوو دەبێت بگاتە 4.6608٪، واتە بازاڕ نزیکەی 1.16 یەکەی سەدی بۆ گەشەی درێژخایەن زیاد کردووە یان بە هەمان ئەندازە لە قەرەبووی مەترسی کەم کردووەتەوە.",
+      "بۆ بەراورد، ئەگەر سەرسوڕمانی فیدراڵ ڕیزێرف سوودی 2 ساڵە 25 خاڵی بنەڕەتی بەرز بکاتەوە، هاوکۆلکەی هانسۆن و ستەین نزیکەی 0.105 یەکەی سەدی بەرزبوونەوە لە ڕێژەی ڕاستەقینەی پێشووی 10 ساڵە نیشان دەدات؛ بە ماوەی پشکی گریمانەیی ئەم نموونەیە، ئەمە خۆی نزیکەی 4.32٪ فشارە لەسەر بەهاکە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "گەشەی تێگەیشتووی 1.16 یەکەی سەدی ژمارەیەکی گەورەیە؛ هەرچەندە پێشبینییەکان زیاتر لە نرخدا جێگیر بکرێن، هەستیاری پێوەرەکە بەرامبەر بێهیوایی لە گەشەی قازانج زیاتر دەبێت. دۆزینەوەکەی وێبەر سەبارەت بە گەورەتربوونی جیاوازییەکە دوای گەشبینی بەرز، هەر ئەم ئاگادارییە دەدات.",
+      "مۆدێلی گۆردۆن زۆر سادەیە و هەستیارە بە گریمانەکانی قەرەبووی مەترسی و گەشە؛ گۆڕانکارییەکی بچووک لەم گریمانانەدا ئەنجامەکە دەگۆڕێت. دەرەنجامەکە وەک مەودایەک لە سیناریۆکان ببینە، نەک ژمارەیەکی یەکلاکەرەوە.",
+      "ئەم بابەتە پەروەردەیییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "گۆڕانی سوودی 10 ساڵەم بۆ ڕێژەی ڕاستەقینە و هەڵاوسانی سەربەسەر لێک هەڵوەشاندووە.",
+    "سەرچاوەی شۆکی ڕێژەکەم (سیاسەتی دراویی یان هەواڵی گەشە) دیاری کردووە.",
+    "ماوەی پشکی تێگەیشتووی پێوەرەکەم بە گریمانە ڕاشکاوەکان ژماردووە.",
+    "گەشە یان پەستانی قەرەبووی مەترسی تێگەیشتووم لەگەڵ مێژووی قازانجی کۆمپانیاکان بەراورد کردووە.",
+    "هەستیاری ئەنجامەکە بەرامبەر گریمانەکانی قەرەبووی مەترسی و گەشەم تاقی کردووەتەوە."
+   ],
+   "mistakes": [
+    "گریمانەی ئەوەی کە هەر بەرزبوونەوەیەکی ڕێژەی ڕاستەقینە بە خۆکاری دەبێتە هۆی دابەزینی ناسداک.",
+    "یەکخستنی سوودی ناوی و ڕاستەقینە و پشتگوێخستنی هەڵاوسانی سەربەسەر.",
+    "لێکدانەوەی گەشەی تێگەیشتوو وەک ڕاستییەک، نەک پێشبینییەک کە دەکرێت سەرنەکەوێت.",
+    "بێئاگایی لە چڕبوونەوەی پێوەرەکە لە چەند کۆمپانیایەکی گەورەدا لە کاتی بەکارهێنانی ماوەی پشکی تێکڕا."
+   ],
+   "terms": [
+    [
+     "Real Yield",
+     "سوودی قەواڵەکان دوای لێدەرکردنی هەڵاوسانی پێشبینیکراو؛ لە ئەمریکا بە سوودی TIPS دەپێورێت."
+    ],
+    [
+     "Equity Duration",
+     "تێکڕای کاتی کێشدارکراوی تێچووە نەختینەییەکانی پشک و پێوەری هەستیاری نرخ بەرامبەر ڕێژەی داکۆتیکردن."
+    ],
+    [
+     "Breakeven Inflation",
+     "جیاوازی سوودی ناوی و ڕاستەقینەی هاوماوە؛ نزیککراوەیەک لە پێشبینییەکانی هەڵاوسانی بازاڕ."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1593,5 +1765,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:04+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:09+00:00"
+  }
  }
 }

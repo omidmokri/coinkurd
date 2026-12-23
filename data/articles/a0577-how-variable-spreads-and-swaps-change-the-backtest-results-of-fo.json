@@ -463,6 +463,174 @@
      "فرصت نهایی نقدینگی‌دهنده برای پذیرش یا رد درخواست معامله با قیمت اعلام‌شده."
     ]
    ]
+  },
+  "en": {
+   "title": "The effect of variable spread and swap on the backtest results of Forex strategies",
+   "dek": "An educational guide on quantifying the gap between backtesting with a fixed spread and no swap versus a more realistic outcome using hourly variable spreads, overnight swaps based on interest rate differentials, and the risk of 'Last Look' execution, with step-by-step calculations based on this week's interest rates.",
+   "sections": [
+    {
+     "h": "Context: Fresh rates and the shallow market of the holiday season",
+     "t": [
+      "In the last two weeks, the overnight holding cost of major currency pairs changed: the Federal Reserve raised the target range to 4 to 4-1/4 percent, the European Central Bank increased the deposit rate from 2.50 to 2.75 percent, and the Bank of Japan raised the policy rate from 1.25 to 1.50 percent, effective December 21.",
+      "Simultaneously, the market has entered the low-volume weeks of the year-end; as buyers and sellers diminish, the bid-ask spread widens and market orders are filled further away from the observed price.",
+      "EUR/USD closed at 1.069, USD/JPY at 161.684, and GBP/USD at 1.2786 in the site's latest recording. A backtest that does not account for these rate changes and execution costs provides a view of the past that is not repeatable today."
+     ]
+    },
+    {
+     "h": "Concept: Two costs that most backtests assume to be zero or fixed",
+     "t": [
+      "Variable Spread: The bid-ask gap is not constant throughout the day. In the published IG table, the average EUR/USD spread between 00:00 and 21:00 GMT was 0.85 pips, but 1.04 pips for the entire week, with a minimum of 0.6 pips; the broker itself explains that prices widen during low-liquidity hours and during major data releases.",
+      "Swap or Rollover: At the end of each day, open positions are carried over to the next day, and interest is calculated based on the interest rate differential of the two currencies; for weekends and holidays, the rollover is multiplied by the number of days.",
+      "The third layer is 'Last Look': The liquidity provider has the opportunity to accept or reject the trade request at the quoted price. According to the Foreign Exchange Working Group (FXWG), the client is exposed to market risk during this window and, in case of rejection, may trade at a worse price; a cost that is not visible in any candle-based backtest."
+     ]
+    },
+    {
+     "h": "Research evidence: Execution cost is part of the return, not a technical detail",
+     "t": [
+      "Mancini, Ranaldo, and Vrampmeyer, in the first systematic study of FX market liquidity, demonstrated the significant difference in liquidity between currency pairs, the substantial costs of illiquidity, and the strong co-movement of liquidity across currencies; the liquidity risk factor had a severe impact on carry trade returns between 2007 and 2009.",
+      "Menkhoff et al. showed that currency momentum generates excess return dispersion of up to 10 percent per year, but part of it is explained by transaction costs, and arbitrage constraints make it difficult to exploit.",
+      "Harvey and Liu showed that a fixed 50 percent haircut on the backtest Sharpe ratio is incorrect and that the appropriate haircut is non-linear; in one of their examples, the adjusted Sharpe is 0.438 and the corresponding haircut is 52.0 percent. Bailey et al. also remind us that by testing more than one configuration, overfitting is always present. Optimistic execution costs exacerbate this problem because they make high-frequency configurations appear attractive without justification."
+     ]
+    },
+    {
+     "h": "Analytical framework: Three essential corrections in the backtest engine",
+     "t": [
+      "Spread by hour: Instead of a fixed number, use the spread of the same hour and same day of the week for each trade, and penalize rollover hours, data releases, and holidays separately.",
+      "Swap by date: Calculate each night's swap from the interest rate differential of that period, multiply for weekend nights, and update the series after every central bank rate change.",
+      "Slippage and rejection: Assume additional costs for market orders and orders rejected by 'Last Look', and test the sensitivity of the result to these.",
+      "“Financial markets are the laboratory of the future, because there every theory about tomorrow has to pay its cost today.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Example using today's data: A hypothetical EUR/USD strategy with and without real costs",
+     "t": [
+      "Step 1, spread cost per trade: For one lot worth $10 per pip, the minimum spread of 0.6 pips equals $6 and the weekly average of 1.04 pips equals $10.4. With 100 hypothetical trades per year, the cost increases from $600 to $1040.",
+      "Step 2, sensitivity to the hour: In GBP/USD, the weekly average of 1.83 pips versus 1.40 pips during core hours is 30.71 percent more expensive; a strategy that enters more often during low-liquidity hours must be tested with the higher number.",
+      "Step 3, swap for a EUR/USD long position: The midpoint of the Fed range is 4.125 percent and the European deposit rate is 2.75 percent; a 1.375 percentage point differential to the detriment of the Euro buyer. For 100,000 Euros at a rate of 1.069 (value $106,900), the cost per night is about $4.027 and for a weekend night $12.081 (before broker commission).",
+      "Step 4, effect on the result: If a cost-free backtest shows $8000 in hypothetical profit and each trade remains open for an average of 7 nights (700 nights per year), the swap becomes $2818.9. The simple result with minimum spread and no swap is $7400, but the more realistic result is $4141.1; that is, 44.04 percent smaller.",
+      "Step 5, variable swap in USD/JPY: The interest rate differential between the US and Japan before the Bank of Japan decision was 2.875 percentage points and is now 2.625; the overnight income of buying $100,000 is about $7.19, which is 8.70 percent less than before. A backtest that keeps the previous year's swap fixed does not see this change."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "IG spread figures are the average of the 12 weeks ending in May 2020 and vary for every broker and every period; calibrate the backtest engine with the recorded spread of your own account and broker.",
+      "Currency liquidity moves together and decreases simultaneously during periods of stress; therefore, the worst spreads occur exactly on the days when the strategy has the greatest need to exit.",
+      "If your trade requests are frequently rejected due to price checks, you must examine the market impact of your own trades; and every time you test a new configuration with optimistic costs, you increase the probability of overfitting. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have entered the spread into the backtest by hour and day of the week, not as a fixed number.",
+    "I have calculated each night's swap from the interest rate differential of that period.",
+    "I have calculated weekend and holiday nights as multiples.",
+    "I have tested the sensitivity of the result to slippage and order rejection.",
+    "I have recorded the number of configurations tested."
+   ],
+   "mistakes": [
+    "Using the advertised minimum spread instead of the actual average.",
+    "Assuming zero swap for strategies that remain open for several days.",
+    "Keeping the swap fixed after central bank rate changes.",
+    "Estimating the return of a high-frequency strategy without deducting transaction costs."
+   ],
+   "terms": [
+    [
+     "Variable Spread",
+     "The bid-ask gap that changes with the time of day, liquidity, and news."
+    ],
+    [
+     "Rollover / Swap",
+     "The interest for carrying an open position to the next day, calculated from the interest rate differential of the two currencies."
+    ],
+    [
+     "Last Look",
+     "The liquidity provider's final opportunity to accept or reject a trade request at the quoted price."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کاریگەریی سپریدی گۆڕاو و سواپ لەسەر ئەنجامی بک‌تێستی ستراتیژییەکانی فارێکس",
+   "dek": "فێرکاریی پێوانەکردنی جیاوازیی نێوان بک‌تێست بە سپریدی جێگیر و بێ سواپ لەگەڵ ئەنجامی واقیعی‌تر بە سپریدی گۆڕاو بەپێی کاتژمێر، سواپی شەوانە بەپێی جیاوازیی ڕێژەی سوود و مەترسیی جێبەجێکردنی «سەیری کۆتایی»، بە ئەژمارکردنی هەنگاو بە هەنگاو لەسەر ڕێژەکانی سوودی ئەم هەفتەیە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ڕێژە تازەکان و بازاڕی کەم‌قووڵی پشووەکان",
+     "t": [
+      "لە دوو هەفتەی ڕابردوودا تێچووی ڕاگرتنی شەوانەی جووت‌دراوە سەرەکییەکان گۆڕا: فیدراڵ ڕیزێڤ مەودای ئامانجی گەیاندە ٤ تا ٤-١/٤ لەسەد، بانکی ناوەندیی ئەورووپا ڕێژەی سپاردەی لە ٢.٥٠ بۆ ٢.٧٥ لەسەد بەرز کردەوە و بانکی ژاپۆن ڕێژەی سیاسەتی لە ١.٢٥ بۆ ١.٥٠ لەسەد زیاد کرد کە لە ٢١ی دیسەمبەرەوە جێبەجێ دەکرێت.",
+      "هاوکات، بازاڕ چووەتە ناو هەفتە کەم‌قەبارەکانی کۆتایی ساڵ؛ بە کەمبوونەوەی کڕیار و فرۆشیاران، مەودای نرخی کڕین و فرۆشتن دەکرێتەوە و فەرمانەکانی بازاڕ دوورتر لەو نرخەی بینراوە، پڕ دەبنەوە.",
+      "یۆرۆ/دۆلار لە دوایین تۆماری سایتەکەدا لەسەر ١.٠٦٩، دۆلار/یەن لەسەر ١٦١.٦٨٤ و پاوەند/دۆلار لەسەر ١.٢٧٨٦ داخران. بک‌تێستێک کە ئەم گۆڕانکارییانەی نرخ و تێچووی جێبەجێکردنە نەبینێت، وێنەیەک لە ڕابردوو دەدات کە ئەمڕۆ دووبارە ناکرێتەوە."
+     ]
+    },
+    {
+     "h": "چەمک: دوو تێچووەکە کە زۆربەی بک‌تێستەکان بە سفر یان جێگیر دایان دەنێن",
+     "t": [
+      "سپریدی گۆڕاو (Variable Spread): مەودای کڕین و فرۆشتن لە درێژایی ڕۆژدا جێگیر نییە. لە خشتەی بڵاوکراوەی IG، تێکڕای سپریدی یۆرۆ/دۆلار لە کاتژمێرەکانی ٠٠:٠٠ تا ٢١:٠٠ بە کاتی گرینویچ ٠.٨٥ پیپ، بەڵام لە کۆی هەفتەکەدا ١.٠٤ پیپ بووە و کەمترین ئاستی ٠.٦ پیپە؛ خودی برۆکەرەکە ڕوونی دەکاتەوە نرخەکان لە کاتژمێرەکانی کەم‌نەقدینەیی و کاتی بڵاوبوونەوەی داتای گرنگدا کراوەتر دەبن.",
+      "سواپ یان ڕۆڵ‌ئۆڤەر (Rollover): لە کۆتایی هەر ڕۆژێکدا، پۆزیسیۆنە کراوەکان دەگوازرێنەوە بۆ ڕۆژی دواتر و سوودەکەی بەپێی جیاوازیی ڕێژەی سوودی دوو دراوەکە ئەژمار دەکرێت؛ بۆ کۆتایی هەفتە و پشووەکان، ڕۆڵ‌ئۆڤەرەکە لە ژمارەی ڕۆژەکاندا لێک دەدرێت.",
+      "توێژی سێیەم «سەیری کۆتایی» (Last Look)ە: دابینکەری نەقدینەیی دەرفەتی هەیە داواکاریی مامەڵەکە بەو نرخەی ڕاگەیەندراوە قبووڵ بکات یان ڕەتی بکاتەوە. بە وتەی کۆمیتەی جیهانیی دراو، کڕیار لەم پەنجەرەیەدا لە بەرامبەر مەترسیی بازاڕدایە و لە ئەگەری ڕەتکردنەوەدا، ڕەنگە بە نرخێکی خراپتر مامەڵە بکات؛ تێچوویەک کە لە هیچ بک‌تێستێکی بنەما لەسەر کەندڵدا نابینرێت."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: تێچووی جێبەجێکردن بەشێکە لە قازانج، نەک وردەکاریی تەکنیکی",
+     "t": [
+      "مانچینی، ڕانالدو و ڤۆرامپێڵمایر لە یەکەم توێژینەوەی سیستەماتیکی نەقدینەیی بازاڕی دراودا، جیاوازیی بەرچاوی نەقدینەیی لەنێوان جووت‌دراوەکان، تێچووە بەرچاوەکانی نەبوونی نەقدینەیی و هاوکاریی بەهێزی نەقدینەیی لەنێوان دراوەکان نیشان دا؛ هۆکاری مەترسیی نەقدینەیی لە مەودای ٢٠٠٧ تا ٢٠٠٩ کاریگەرییەکی توندی لەسەر قازانجی مامەڵەکانی هەڵگرتن (Carry Trade) هەبوو.",
+      "مێنکهۆف و هاوکارانی نیشانیان دا کە مۆمێنتەمی دراوی، بڵاوبوونەوەی قازانجی زیادە تا ١٠ لەسەد لە ساڵێکدا دروست دەکات، بەڵام بەشێکی بە تێچووی مامەڵە ڕوون دەکرێتەوە و سنووردارکردنەکانی ئاربیترێژ، سوودوەرگرتن لێی دژوار دەکات.",
+      "هارڤی و لیو نیشانیان دا کە بڕینی جێگیری ٥٠ لەسەد لە ڕێژەی شارپی بک‌تێست هەڵەیە و بڕینی گونجاو ناخەتییە؛ لە نموونەیەکدا، شارپی ڕێکخراو ٠.٤٣٨ و بڕینی هاوتای ٥٢.٠ لەسەد بوو. بەیلی و هاوکارانیش بیر دەخەنەوە کە بە تاقیکردنەوەی زیاتر لە یەک پێکهاتە، زیادە-گونجاندن (Overfitting) هەمیشە بوونی هەیە. تێچووی جێبەجێکردنی گەشبینانە ئەم کێشەیە توندتر دەکات، چونکە پێکهاتە زۆر مامەڵەییەکان بەبێ هۆکار سەرنجڕاکێش نیشان دەدات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ چاکسازیی پێویست لە مۆتۆری بک‌تێستدا",
+     "t": [
+      "سپرید بەپێی کاتژمێر: لە جیاتی ژمارەی جێگیر، بۆ هەر مامەڵەیەک سپریدی هەمان کاتژمێر و هەمان ڕۆژی هەفتە بەکار بهێنە و کاتژمێرەکانی ڕۆڵ‌ئۆڤەر، بڵاوبوونەوەی داتا و پشووەکان بە جیا سزا بدە.",
+      "سواپ بەپێی بەروار: سواپی هەر شەوێک لە جیاوازیی ڕێژەی سوودی هەمان ماوە ئەژمار بکە، شەوانی کۆتایی هەفتە چەند بەرامبەر بکە و دوای هەر گۆڕانکارییەکی ڕێژەی بانکی ناوەندی، زنجیرەکە نوێ بکەرەوە.",
+      "خلیسکان و ڕەتکردنەوەی فەرمان: بۆ فەرمانەکانی بازاڕ و ئەو فەرمانانەی بە «سەیری کۆتایی» ڕەت دەکرێنەوە، تێچووی زیادە دابنێ و هەستیاریی ئەنجامەکە بەرامبەر بەوە بپێوە.",
+      "«بازاڕی دارایی تاقیگەی داهاتووە، چونکە تێیدا هەر تیۆرێک دەربارەی سبەینێ دەبێت هەر ئەمڕۆ تێچووەکەی بدات.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ستراتیژییەکی گریمانەیی یۆرۆ/دۆلار بە تێچووە واقیعییەکان و بەبێ ئەوان",
+     "t": [
+      "هەنگاوی ١، تێچووی سپریدی هەر مامەڵە: بۆ یەک لۆت بە بەهای ١٠ دۆلار بەرامبەر بە هەر پیپ، کەمترین سپرید ٠.٦ پیپ بەرامبەر بە ٦ دۆلار و تێکڕای هەفتانە ١.٠٤ پیپ بەرامبەر بە ١٠.٤ دۆلارە. بە ١٠٠ مامەڵەی گریمانەیی لە ساڵێکدا، تێچووەکە لە ٦٠٠ بۆ ١٠٤٠ دۆلار بەرز دەبێتەوە.",
+      "هەنگاوی ٢، هەستیاری بە کاتژمێر: لە پاوەند/دۆلار، تێکڕای هەفتانە ١.٨٣ پیپ بەرامبەر بە ١.٤٠ پیپی کاتژمێرە سەرەکییەکان، ٣٠.٧١ لەسەد گرانترە؛ ستراتیژییەک کە زیاتر لە کاتژمێرەکانی کەم‌نەقدینەییدا دەچێتە ناو مامەڵە، دەبێت بە ژمارەی بەرزتر تاقی بکرێتەوە.",
+      "هەنگاوی ٣، سواپی پۆزیسیۆنی کڕینی یۆرۆ/دۆلار: ناوەندی مەودای فیدراڵ ڕیزێڤ ٤.١٢٥ لەسەد و ڕێژەی سپاردەی ئەورووپا ٢.٧٥ لەسەد بوو؛ جیاوازیی ١.٣٧٥ یەکەی لەسەد بە زیانی کڕیاری یۆرۆیە. بۆ ١٠٠,٠٠٠ یۆرۆ بە نرخی ١.٠٦٩ (بەهای ١٠٦,٩٠٠ دۆلار)، تێچووی هەر شەوێک نزیکەی ٤.٠٢٧ دۆلار و بۆ شەوی کۆتایی هەفتە ١٢.٠٨١ دۆلارە (پێش کرێی برۆکەر).",
+      "هەنگاوی ٤، کاریگەری لەسەر ئەنجام: ئەگەر بک‌تێستی بێ تێچوو ٨,٠٠٠ دۆلار قازانجی گریمانەیی نیشان بدات و هەر مامەڵەیەک بە تێکڕا ٧ شەو کراوە بمێنێتەوە (٧٠٠ شەو لە ساڵێکدا)، سواپەکە دەبێتە ٢,٨١٨.٩ دۆلار. ئەنجامی سادە بە کەمترین سپرید و بێ سواپ ٧,٤٠٠ دۆلارە، بەڵام ئەنجامی واقیعی‌تر ٤,١٤١.١ دۆلارە؛ واتە ٤٤.٠٤ لەسەد بچووکتر.",
+      "هەنگاوی ٥، سواپی گۆڕاو لە دۆلار/یەن: جیاوازیی ڕێژەی ئەمریکا و ژاپۆن پێش بڕیاری بانکی ژاپۆن ٢.٨٧٥ یەکەی لەسەد بوو و ئێستا ٢.٦٢٥ە؛ داهاتی شەوانەی کڕینی ١٠٠,٠٠٠ دۆلار نزیکەی ٧.١٩ دۆلارە و ٨.٧٠ لەسەد کەمترە لە پێشوو. بک‌تێستێک کە سواپی ساڵی ڕابردوو بە جێگیری بهێڵێتەوە، ئەم گۆڕانکارییە نابینێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "ژمارەکانی سپریدی IG تێکڕای ١٢ هەفتەی کۆتایی هاتوو بە مایۆی ٢٠٢٠ە و بۆ هەر برۆکەر و هەر ماوەیەک جیاوازە؛ مۆتۆری بک‌تێستەکە بە سپریدی تۆمارکراوی هەژمار و برۆکەرەکەی خۆت کالیبرە بکە.",
+      "نەقدینەیی دراوەکان پێکەوە دەجووڵێن و لە ماوەکانی گرژییدا هاوکات کەم دەبنەوە؛ کەواتە خراپترین سپریدەکان ڕێک لەو ڕۆژانەدا دێن کە ستراتیژییەکە زۆرترین پێویستی بە دەرچوون هەیە.",
+      "ئەگەر داواکارییەکانی مامەڵەکەت بەردەوام بە هۆی پشکنینی نرخ ڕەت دەکرێنەوە، دەبێت کاریگەریی بازاڕیی مامەڵەکانی خۆت لێک بدەیتەوە؛ و هەر جارێک پێکهاتەیەکی تازە بە تێچووی گەشبینانە تاقی دەکەیتەوە، ئەگەری زیادە-گونجاندن بەرز دەکەیتەوە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "سپرید بەپێی کاتژمێر و ڕۆژی هەفتە، نەک ژمارەی جێگیر، چوومەتە ناو بک‌تێستەوە.",
+    "سواپی هەر شەوێک لە جیاوازیی ڕێژەی سوودی هەمان ماوە ئەژمار کردووە.",
+    "شەوانی کۆتایی هەفتە و پشووەکانم بە چەند بەرامبەر ئەژمار کردووە.",
+    "هەستیاریی ئەنجامەکەم بەرامبەر بە خلیسکان و ڕەتکردنەوەی فەرمان پێوانە کردووە.",
+    "ژمارەی پێکهاتە تاقیکراوەکانم تۆمار کردووە."
+   ],
+   "mistakes": [
+    "بەکارهێنانی کەمترین سپریدی ڕاگەیەندراو لە جیاتی تێکڕای واقیعی.",
+    "سفر داناینی سواپ بۆ ئەو ستراتیژییانەی چەند ڕۆژ کراوە دەمێننەوە.",
+    "جێگیر هێشتنەوەی سواپ دوای گۆڕانی ڕێژەی بانکی ناوەندییەکان.",
+    "خەمڵاندنی قازانجی ستراتیژیی زۆر مامەڵەیی بەبێ بڕینی تێچووی مامەڵە."
+   ],
+   "terms": [
+    [
+     "Variable Spread",
+     "مەودای نرخی کڕین و فرۆشتن کە بە کاتژمێری ڕۆژ، نەقدینەیی و هەواڵەکان دەگۆڕێت."
+    ],
+    [
+     "Rollover / Swap",
+     "سوودی گواستنەوەی پۆزیسیۆنی کراوە بۆ ڕۆژی دواتر کە لە جیاوازیی ڕێژەی سوودی دوو دراوەکە ئەژمار دەکرێت."
+    ],
+    [
+     "Last Look",
+     "دەرفەتی کۆتایی دابینکەری نەقدینەیی بۆ قبووڵکردن یان ڕەتکردنەوەی داواکاریی مامەڵە بە نرخی ڕاگەیەندراو."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2221,5 +2389,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:56+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:04+00:00"
+  }
  }
 }

@@ -406,6 +406,172 @@
      "هم‌حرکتی نقدینگی میان ارزها و بازارهای دیگر، به‌ویژه در تنش."
     ]
    ]
+  },
+  "en": {
+   "title": "Analyzing liquidity behavior and market depth during low-volume hours",
+   "dek": "Learn how, during low-volume hours and days in the FX market, a reduction in the number of market makers alters spreads, depth, and price slippage, and how to quantify this change before entering a trade.",
+   "sections": [
+    {
+     "h": "Context: Christmas week and the shortened trading calendar",
+     "t": [
+      "The current week is one of the shallowest of the year. The NYSE and Nasdaq close at 1:00 PM ET on December 24, three hours earlier than usual; December 25 is a holiday, and normal trading resumes on Monday, December 28. The data calendar reflects this: there were no economic reports on December 21, and the third estimate of Q3 GDP is released on December 23.",
+      "According to CME reports, FX market liquidity drops sharply in December, especially after December 15, and can produce moves of several dozen pips without significant macro catalysts. In the site's data, EUR/USD changed -2.28% over one month to reach 1.069, while the Dollar Index rose 2.18% and USD/JPY stood at 161.684."
+     ]
+    },
+    {
+     "h": "Concept: Liquidity has three dimensions, not one number",
+     "t": [
+      "Liquidity in the FX market must be viewed in three dimensions: immediate transaction cost (bid-ask spread), depth (the volume absorbed without significant price movement), and resilience (the speed of price recovery after a large order). During low-volume hours, all three dimensions deteriorate simultaneously, but at different rates.",
+      "The primary mechanism is competition among market makers. When London and New York traders exit the market, the number of active price providers decreases, competitive pressure on the spread diminishes, and each order consumes a larger share of the available depth. As stated in the holiday trading guide, with fewer buyers and sellers, the bid-ask spread widens and market orders are filled further from the price you observed.",
+      "“A trader's skill doesn't show on wild days; it shows in the weeks when nothing happens and they do nothing hasty either.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Number of market makers, activity, and liquidity risk",
+     "t": [
+      "Huang and Masulis, in their study of the spot FX market throughout the day, showed that spreads decrease as competition—the number of active market makers—increases, even after controlling for volatility; they estimate that the addition of one competing market maker reduces the quoted spread by an average of 1.7%.",
+      "Ito and Hashimoto, using data from the Electronic Broking Services (EBS) system, confirmed the U-shaped pattern of intraday activity and found a negative relationship between the number of trades and spread width during business hours; meaning, low-volume hours are wide-spread hours.",
+      "Mancini, Ranaldo, and Wrampelmeyer demonstrated strong liquidity co-movement among currencies and with stock and bond markets, finding that the liquidity risk factor had a severe impact on carry trade returns from 2007 to 2009. Karnaukh, Ranaldo, and Söderlind also showed that FX liquidity decreases with funding constraints and global risk, and that liquidity co-movement among currencies increases during stress conditions."
+     ]
+    },
+    {
+     "h": "Analytical framework: The liquidity map before entry",
+     "t": [
+      "Assess the time: Is the London or New York session open? Any session that is closed means fewer market makers and wider spreads.",
+      "Read the calendar: Holidays and shortened sessions, such as the early close on December 24, shorten the liquidity window.",
+      "Calculate the effective cost: Adjust the normal spread by the competition reduction factor and add the potential slippage of the stop order to it.",
+      "Reduce size: As recommended by the same guide, with wider spreads and higher volatility, a fixed number of units carries more risk.",
+      "Consider a level breakout in a shallow market unconfirmed until the volume of the main session returns; the catalyst-free drops of December are this type of movement."
+     ]
+    },
+    {
+     "h": "Example on today's data: The cost of one lot of EUR/USD during a quiet hour",
+     "t": [
+      "Step 1, competition reduction: Assume that during peak hours 20 market makers provide quotes, and during a quiet hour 5 market makers do (hypothetical numbers). Using a linear approximation of the 1.7% estimate by Huang and Masulis, the exit of 15 market makers widens the spread by approximately 25.5%.",
+      "Step 2, quiet spread: If the normal EUR/USD spread is 0.8 pips (hypothetical), it reaches 1.004 pips during a quiet hour. For a standard lot with a pip value of $10 (hypothetical, for a pair where the dollar is the quote currency), the spread cost increases from $8 to $10.04.",
+      "Step 3, slippage: If a stop order in a low-liquidity market incurs 5 pips of slippage (hypothetical), $50 is added to the cost; the total quiet-hour cost is $60.04, which is 7.5 times the normal spread cost.",
+      "Step 4, movement scale: The nominal value of a 100,000 EUR lot at a rate of 1.069 is $106,900, and the one-month change of -2.28% on it is $2,437.32; the quiet-hour cost consumes 2.46% of this monthly move."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The main danger of low-volume hours is the \"gap,\" not just the spread. A stop order in a market that has lost depth is filled at the first available price and may be several pips away from the set level; this is why the holiday guide emphasizes reducing size.",
+      "FX liquidity is co-moving: When global risk rises, holiday shallowness and funding stress compound, and all currency pairs become thin simultaneously.",
+      "The 1.7% figure is a historical average for a market and a period; its linear approximation for large changes in the number of market makers only indicates the order of magnitude. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "You have checked the open market sessions and the closing time.",
+    "You have compared the platform's actual spread during that hour with peak hours.",
+    "You have included the potential slippage of the stop order in your risk calculation.",
+    "You have reduced the position size for the low-liquidity market.",
+    "You have read the week's economic data calendar."
+   ],
+   "mistakes": [
+    "Trusting a level breakout during a quiet hour without confirming volume.",
+    "Using the same size and stop distance as peak hours during holidays.",
+    "Assuming a constant spread in backtesting or risk planning.",
+    "Ignoring the co-movement of FX liquidity with stocks and bonds."
+   ],
+   "terms": [
+    [
+     "Market depth",
+     "The volume ready for trade at each price level that is absorbed without significant price movement."
+    ],
+    [
+     "Dealer competition",
+     "The number of active price providers, which empirically has an inverse relationship with spread width."
+    ],
+    [
+     "Liquidity commonality",
+     "Liquidity co-movement between currencies and other markets, especially during stress."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکردنەوەی ڕەفتاری نەختینەیی و قووڵایی بازاڕ لە کاتژمێرەکانی کەم‌مامەڵەدا",
+   "dek": "فێربن کە لە کاتژمێر و ڕۆژە کەم‌مامەڵەکانی بازاڕی دراودا، کەمبوونەوەی ژمارەی بازاڕسازەکان چۆن سپرید، قووڵایی و خلیسکانی نرخ دەگۆڕێت، و چۆن ئەم گۆڕانکارییە پێش چوونە ناو مامەڵەدا بە ژمارە دەستنیشان بکەن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: هەفتەی کریسمس و ڕۆژژمێری مامەڵەی کورت",
+     "t": [
+      "هەفتەی ئێستا یەکێکە لە کەم‌قووڵترین هەفتەکانی ساڵ. بۆرسەی نیویۆرک و ناسداک لە ٢٤ی دیسەمبەر کاتژمێر ١ی پاشنیوەڕۆ بە کاتی ڕۆژهەڵاتی ئەمریکا، سێ کاتژمێر زووتر لە کاتی ئاسایی دادەخرێن؛ ٢٥ی دیسەمبەر پشووە و مامەڵەی ئاسایی لە دووشەممە ٢٨ی دیسەمبەرەوە دەست پێدەکاتەوە. ڕۆژژمێری داتاکانیش هەمان شت نیشان دەدەن: ٢١ی دیسەمبەر هیچ ڕاپۆرتێکی ئابووری نەبوو و ٢٣ی دیسەمبەر سێیەم خەمڵاندنی بەرهەمی ناوخۆیی گشتی وەرزی سێیەم بڵاودەکرێتەوە.",
+      "بەپێی ڕاپۆرتی CME، نەختینەیی بازاڕی دراو لە دیسەمبەردا، بەتایبەت پاش ١٥ی دیسەمبەر، بە توندی کەمدەبێتەوە و دەتوانێت بەبێ هاندەری گرنگی ماکرۆ، دابەزینی چەندین پیپی دروست بکات. لە داتای سایتەکەدا، EUR/USD لە یەک مانگدا -٢.٢٨٪ گۆڕا و گەیشتە ١.٠٦٩، لە کاتێکدا پێوەرەی دۆلار ٢.١٨٪ بەرز بووەوە و USD/JPY لە ١٦١.٦٨٤ وەستا."
+     ]
+    },
+    {
+     "h": "چەمک: نەختینەیی سێ ڕەهەندی هەیە، نەک تەنها یەک ژمارە",
+     "t": [
+      "نەختینەیی لە بازاڕی دراودا دەبێت لە سێ ڕەهەنددا ببینرێت: تێچووی دەستبەجێی مامەڵە (سپریدی کڕین و فرۆشتن)، قووڵایی (ئەو قەبارەیەی کە بەبێ جووڵەی هەستپێکراوی نرخ هەڵدەمژرێت) و نەرمیی (خێرایی گەڕانەوەی نرخ پاش فەرمانێکی گەورە). لە کاتژمێرە کەم‌مامەڵەکاندا هەرسێ ڕەهەندەکە بەیەکەوە خراپتر دەبن، بەڵام بە خێرایی جیاواز.",
+      "سازوکاری سەرەکی کێبڕکێی نێوان بازاڕسازەکانە. کاتێک مامەڵەکارانی لەندەن و نیویۆرک لە بازاڕ دەردەچن، ژمارەی نرخ‌دەرە چالاکەکان کەم دەبێتەوە، فشاری کێبڕکێ لەسەر سپرید کەمدەبێتەوە و هەر فەرمانێک پشکێکی گەورەتر لە قووڵایی بەردەست بەکاردەهێنێت. بە وتەی ڕێنمایی مامەڵەی پشووەکان، لەگەڵ کەمبوونی کڕیار و فرۆشیاران، مەودای نرخی کڕین و فرۆشتن دەکرێتەوە و فەرمانی بازاڕ دوورتر لەو نرخەی بینیوتە جێبەجێ دەبێت.",
+      "«لێهاتووییی تریدەر لە ڕۆژە پڕ هەڵبەزودابەزەکاندا نابینرێت؛ لەو هەفتانەدا دەبینرێت کە هیچ ڕوو نادات و ئەویش هیچ کارێکی پەلەپەل ناکات.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: ژمارەی بازاڕساز، چالاکی و مەترسی نەختینەیی",
+     "t": [
+      "Huang و Masulis لە لێکۆڵینەوەی بازاڕی نەقدی دراو لە درێژایی شەو و ڕۆژدا نیشانیاندا سپرید لەگەڵ زیادبوونی کێبڕکێ، واتە ژمارەی بازاڕسازە چالاکەکان، کەمدەبێتەوە، تەنانەت پاش کۆنتڕۆڵکردنی ناجێگیری؛ خەمڵاندنی ئەوان ئەوەیە کە زیادبوونی یەک بازاڕسازی کێبڕکێکار، سپریدی دیاریکراو بە تێکڕا ١.٧٪ کەمدەکاتەوە.",
+      "Ito و Hashimoto بە داتاکانی سیستەمی کارگێڕیی ئەلیکترۆنی، ئەڵگۆی U-شێوەی چالاکی ڕۆژانەیان پشتڕاست کردەوە و پەیوەندییەکی نەرێنییان لە نێوان ژمارەی مامەڵەکان و پانی سپرید لە کاتژمێرەکانی کارکردندا دۆزییەوە؛ واتە کاتژمێری کەم‌مامەڵە، کاتژمێری سپریدی پانە.",
+      "Mancini، Ranaldo و Wrampelmeyer هاوڕەوتی بەهێزی نەختینەیی لە نێوان دراوەکان و لەگەڵ بازاڕی پشک و قەرزەکان نیشاندا و بۆیان دەرکەوت هۆکاری مەترسی نەختینەیی لە ٢٠٠٧ تا ٢٠٠٩ کاریگەرییەکی توندی لەسەر قازانجی کێری-ترەید هەبوو. Karnaukh، Ranaldo و Söderlind هەروەها نیشانیاندا نەختینەیی دراو لەگەڵ سنوورداری دابینکردنی دارایی و مەترسی جیهانی کەمدەبێتەوە و لە بارودۆخی گرژیدا هاوڕەوتی نەختینەیی دراوەکان زیاتر دەبێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: نەخشەی نەختینەیی پێش چوونە ژوورەوە",
+     "t": [
+      "کاتژمێرەکە بپێون: ئایا دانیشتنی لەندەن یان نیویۆرک کراوەیە؟ هەر دانیشتنێک داخراو بێت واتە بازاڕسازی کەمتر و سپریدی پانتر.",
+      "ڕۆژژمێرەکە بخوێننەوە: پشووەکان و دانیشتنە کورتەکان، وەک داخستنی زووەوەختی ٢٤ی دیسەمبەر، پەنجەرەی نەختینەیی کورت دەکەنەوە.",
+      "تێچووی کاریگەر حیساب بکەن: سپریدی ئاسایی بە کۆفیسیێنتی کەمبوونی کێبڕکێ ڕێک بخەن و خلیسکانی ئەگەری فەرمانی وەستان (stop order) بۆ زیاد بکەن.",
+      "قەبارەکە بچووک بکەنەوە: بە پێشنیاری هەمان ڕێنمایی، لەگەڵ سپریدی پانتر و ناجێگیری زیاتر، ژمارەی یەکەی جێگیر مەترسی زیاتر هەڵدەگرێت.",
+      "شکانی ئاست لە بازاڕی کەم‌قووڵدا بە پشتڕاستنەکراو بزانن تا کاتێک قەبارەی دانیشتنی سەرەکی دەگەڕێتەوە؛ دابەزینە بێ‌هاندەرەکانی دیسەمبەر هەمان جۆری جووڵەن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: تێچووی یەک لات EUR/USD لە کاتژمێری چۆڵدا",
+     "t": [
+      "هەنگاوی ١، کەمبوونی کێبڕکێ: گریمانە بکەن لە کاتژمێرەکانی لوتکەدا ٢٠ بازاڕساز و لە کاتژمێری چۆڵدا ٥ بازاڕساز نرخ دادەنێن (ژمارەی گریمانەیی). بە نزیککردنەوەی هێڵکاری لە خەمڵاندنی ١.٧٪ی Huang و Masulis، دەرچوونی ١٥ بازاڕساز سپرید نزیکەی ٢٥.٥٪ پانتر دەکات.",
+      "هەنگاوی ٢، سپریدی چۆڵ: ئەگەر سپریدی ئاسایی EUR/USD ٠.٨ پیپ بێت (گریمانەیی)، لە کاتژمێری چۆڵدا دەگاتە ١.٠٠٤ پیپ. بۆ یەک لاتی ستاندارد بە بەهای پیپی ١٠ دۆلار (گریمانەیی، بۆ جووت‌دراوێک کە دۆلار دراوی نرخە) تێچووی سپرید لە ٨ دۆلارەوە دەگاتە ١٠.٠٤ دۆلار.",
+      "هەنگاوی ٣، خلیسکان: ئەگەر فەرمانی وەستان لە بازاڕی کەم‌قووڵدا ٥ پیپ خلیسکانی (گریمانەیی) هەبێت، ٥٠ دۆلار بۆ تێچووەکە زیاد دەبێت؛ تێچووی کۆی چۆڵ ٦٠.٠٤ دۆلار، واتە ٧.٥ هێندەی تێچووی سپریدی ئاسایی.",
+      "هەنگاوی ٤، پێوانەی جووڵە: بەهای ئەسمیی یەک لاتی ١٠٠٠٠٠ یۆرۆیی بە نرخی ١.٠٦٩ یەکسانە بە ١٠٦٩٠٠ دۆلار و گۆڕانی مانگانەی -٢.٢٨٪ لەسەری ٢٤٣٧.٣٢ دۆلارە؛ تێچووی چۆڵ ٢.٤٦٪ی ئەم جووڵە مانگانەیە دەخوات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "مەترسی سەرەکی کاتژمێری کەم‌مامەڵە \"کەلێن\"ە، نەک تەنها سپرید. فەرمانی وەستان لە بازاڕێکدا کە قووڵاییەکەی نەماوە، لە یەکەم نرخی بەردەستدا جێبەجێ دەبێت و لەوانەیە چەند پیپێک دوورتر لە ئاستی دیاریکراو بێت؛ هەر بۆیە ڕێنمایی پشووەکان جەخت لەسەر بچووککردنەوەی قەبارە دەکات.",
+      "نەختینەیی دراوەکان هاوڕەوتە: کاتێک مەترسی جیهانی بەرز دەبێتەوە، کەم‌قووڵیی پشووەکان و گرژی دابینکردنی دارایی بەیەکەوە کۆ دەبنەوە و هەموو جووت‌دراوەکان بەیەکەوە تەنک دەبنەوە.",
+      "ژمارەی ١.٧٪ تێکڕای مێژوویی بازاڕێک و ماوەیەکە؛ نزیککردنەوەی هێڵکاری بۆ گۆڕانکارییە گەورەکانی ژمارەی بازاڕساز تەنها پلەی گەورەیی نیشان دەدات. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "دانیشتنە کراوەکانی بازاڕ و کاتژمێری داخستنتان پشکنیوە.",
+    "سپریدی ڕاستەقینەی پلاتفۆرمەکەتان لە هەمان کاتژمێردا لەگەڵ کاتژمێری لوتکە بەراورد کردووە.",
+    "خلیسکانی ئەگەری فەرمانی وەستانتان لە حیسابکردنی مەترسیدا جێگیر کردووە.",
+    "قەبارەی پۆزیشنەکەتان بۆ بازاڕی کەم‌قووڵ بچووک کردووەتەوە.",
+    "ڕۆژژمێری داتاکانی ئابووری هەفتەتان خوێندووەتەوە."
+   ],
+   "mistakes": [
+    "متمانەکردن بە شکانی ئاست لە کاتژمێری چۆڵدا بەبێ قەبارەی پشتڕاستکەرەوە.",
+    "بەکارهێنانی هەمان قەبارە و مەودای وەستانی کاتژمێرەکانی لوتکە لە پشووەکاندا.",
+    "گریمانەی جێگیربوونی سپرید لە بەک‌تێست یان پلاندانانی مەترسیدا.",
+    "پشتگوێخستنی هاوڕەوتی نەختینەیی دراوەکان لەگەڵ پشک و قەرزەکان."
+   ],
+   "terms": [
+    [
+     "Market depth",
+     "ئەو قەبارەیەی کە لە هەر ئاستێکی نرخدا ئامادەی مامەڵەیە و بەبێ جووڵەی هەستپێکراوی نرخ هەڵدەمژرێت."
+    ],
+    [
+     "Dealer competition",
+     "ژمارەی نرخ‌دەرە چالاکەکان کە بە شێوەی ئەزموونی لەگەڵ پانی سپرید پەیوەندی پێچەوانەی هەیە."
+    ],
+    [
+     "Liquidity commonality",
+     "هاوڕەوتی نەختینەیی لە نێوان دراوەکان و بازاڕەکانی تر، بەتایبەت لە کاتی گرژیدا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2116,5 +2282,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:16:12+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:16:16+00:00"
+  }
  }
 }

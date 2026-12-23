@@ -366,6 +366,172 @@
      "شیب ساختار زمانی اسپرد اعتباری؛ تفاوت اسپرد سررسیدهای بلند و کوتاه یک شرکت."
     ]
    ]
+  },
+  "en": {
+   "title": "Trading strategies based on credit market signals for equities",
+   "dek": "Learn how to convert high-yield bond spreads, credit rating differentials, and credit default swaps into quantitative filters for equity risk management, what research evidence says about the lead-lag relationship between credit and equity markets, and what these signals indicate on today's data.",
+   "sections": [
+    {
+     "h": "Context: Equities rise, high-yield credit widens",
+     "t": [
+      "The S&P 500 closed at 7349.16 at the last site update, growing 5.22% in one week; the VIX reached 17.0, and the 10-year US Treasury yield is at 5.02%.",
+      "However, the credit market presents a different picture. According to Reuters, the excess yield of CCC bonds over BB bonds reached 1150 bp, the widest level in three years; the total high-yield bond spread has widened by 71 bp since late October to 385, and the investment-grade bond spread has increased by 15 bp to 101.",
+      "At the corporate level, Oracle's five-year credit default swap spread doubled from 200 to 400 bp in three months, and the twelve-month default rate for US private credit loans was 5.8% in November. This divergence between equity optimism and credit caution is the main subject of this article."
+     ]
+    },
+    {
+     "h": "Concept: The credit market as a sensor for default risk and risk-taking capacity",
+     "t": [
+      "Shareholders and bondholders both have claims on a company, but the bondholder is only sensitive to the downside. For this reason, the credit market reacts specifically to bad news; Acharya and Johnson showed that information disclosure in the CDS market is asymmetric and only includes bad news.",
+      "Gilchrist and Zakrajšek decomposed the credit spread into two components: the component containing the company's expected default information and the residual component called the Excess Bond Premium, whose increase indicates a decrease in the financial sector's risk-taking capacity. An equity strategy can use both components: the firm-specific component for stock selection and the macro component for adjusting total position size.",
+      "“The credit spread is the pulse of lenders' fear; when it suddenly widens, money no longer trusts just any signature.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Who leads, equity or credit?",
+     "t": [
+      "Norden and Weber, using data from 2000 to 2002, found that over monthly, weekly, and daily horizons, equity returns lead changes in CDS and bond spreads; the CDS market is more sensitive to equities than bonds, and the intensity of co-movement increases as credit quality decreases. Therefore, the daily credit signal is a weak tool for short-term equity prediction.",
+      "However, the shape and level of the credit curve contain medium-term information: the slope of the credit spread term structure has a negative relationship with future equity returns, and this predictability is less observed in stocks with institutional ownership, analyst coverage, and high liquidity.",
+      "Campbell, Hilscher, and Szilagyi showed that since 1981, stocks of financially distressed companies have had low abnormal returns; meaning higher default risk has not been compensated by higher returns. Collin-Dufresne et al. also showed that monthly changes in spreads are mainly explained by local supply and demand shocks and an unobservable common factor, not just theoretical credit risk variables."
+     ]
+    },
+    {
+     "h": "Analytical framework: Three signals, three applications",
+     "t": [
+      "Macro regime filter: Compare the change in high-yield bond spreads over the last few weeks with a threshold; crossing the threshold is a reason to review leverage and tighten entry criteria, not an order to exit.",
+      "Quality filter: Monitor the difference between CCC and BB spreads as a stress thermometer in the weak layer of the market, and during periods of widening, underweight stocks with high leverage and weak interest coverage.",
+      "Single-stock divergence: When a company's CDS widens sharply but the stock has not yet fully reacted, take the negative information load seriously; especially for companies with extensive lending relationships with banks.",
+      "Test all three signals over holding periods of weeks to months, as the evidence for daily lead-lag is more in favor of equities."
+     ]
+    },
+    {
+     "h": "Example on today's data: Measuring credit and equity divergence",
+     "t": [
+      "Step 1, intensity of spread widening: The high-yield bond spread was about 314 bp before the recent 71 bp increase; its relative growth is 22.6%. The investment-grade spread has reached 101 from 86, meaning 17.4% growth.",
+      "Step 2, hypothetical regime filter: If the rule is that a widening of more than 50 bp in the high-yield spread over about eight weeks means a caution regime (hypothetical), the 71 bp increase is 21 bp above the threshold; simultaneously, the S&P 500 has grown 5.22% in one week, and this is the divergence the filter is designed for.",
+      "Step 3, converting Oracle's CDS to default probability: With the approximate rule of spread divided by one minus the recovery rate and a hypothetical recovery of 40%, a 4% spread is equivalent to an annual default probability of about 6.67%.",
+      "Step 4, five-year cumulative probability: The annual survival probability is 0.9333; its five-fold product is 0.7081, and the five-year default probability becomes about 29.2%, which is consistent with the CDS market's estimate of about 30%. Oracle's stock fell 7.8% to 9.4% in those same days; meaning both markets priced in the bad news."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The credit signal on a daily horizon usually lags behind equities; using it for short-term entry and exit timing is not consistent with research evidence.",
+      "Spread changes also reflect the bond market's own supply and demand shocks; every spread widening does not necessarily mean an increase in default risk. The rule for converting spreads to default probability also does not separate risk and liquidity premiums and overestimates the actual probability.",
+      "Do not over-optimize filter thresholds with historical data and include transaction costs of rebalancing in the test. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you recorded the change in high-yield and investment-grade spreads over a fixed horizon?",
+    "Do you monitor the difference between CCC and BB spreads separately from the total spread?",
+    "For selected stocks, have you viewed the company's CDS or bond spread alongside the stock price?",
+    "Is the strategy's holding horizon consistent with the lead-lag evidence of the markets?",
+    "Have you tested the filter thresholds on out-of-sample data?"
+   ],
+   "mistakes": [
+    "Directly converting every spread widening into an equity exit order.",
+    "Reading the CDS implied default probability as the actual probability, without considering the risk premium.",
+    "Assuming that financially distressed stocks compensate with higher returns.",
+    "Ignoring the difference in behavior of the CCC layer from the total high-yield market."
+   ],
+   "terms": [
+    [
+     "Excess Bond Premium",
+     "Excess Bond Premium; the part of the credit spread that is not explained by expected default risk and indicates the financial sector's risk-taking capacity."
+    ],
+    [
+     "Credit Default Swap (CDS)",
+     "Credit Default Swap; a contract where the buyer, by paying an annual premium, insures themselves against the default of a company."
+    ],
+    [
+     "Credit Term Structure Slope",
+     "Credit spread term structure slope; the difference between the long and short maturity spreads of a company."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی مامەڵەکردن لەسەر بنەمای ئاماژەکانی بازاڕی قەرز بۆ پشکەکان",
+   "dek": "فێربن چۆن جیاوازیی قازانجی قەرزە پڕمەترسییەکان، جیاوازیی پلەبەندیی متمانەی دارایی و سووپی نەهاتنی قەرز (CDS) بکەن بە پاڵێوی چەندایەتی بۆ بەڕێوەبردنی مەترسیی پشکەکان، بەڵگە توێژینەوەییەکان سەبارەت بە پێشەنگی و پاشەنگی بازاڕی قەرز و پشک چی دەڵێن و ئەم ئاماژانە لەسەر داتای ئەمڕۆ چی نیشان دەدەن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: پشکەکان بەرز دەبنەوە، قەرزی پڕمەترسی دەکرێتەوە",
+     "t": [
+      "پێنوێنی S&P 500 لە دوایین تۆماری سایتەکەدا لەسەر 7349.16 داخرا و لە یەک هەفتەدا 5.22 لەسەدا گەشەی کرد؛ VIX گەیشتە 17.0 و قازانجی قەرزە 10 ساڵییەکانی ئەمریکا لەسەر 5.02 لەسەدایە.",
+      "بەڵام بازاڕی قەرز وێنەیەکی تری هەیە. بەپێی ڕاپۆرتی ڕۆیتەرز، جیاوازیی قازانجی قەرزەکانی CCC بەراورد بە قەرزەکانی BB گەیشتە 1150 خاڵی بنەڕەتی کە کراوەترین ئاستە لە سێ ساڵی ڕابردوودا؛ جیاوازیی کۆی قەرزە پڕقازانجەکان لە کۆتاییەکانی ئۆکتۆبەرەوە 71 خاڵی بنەڕەتی کراوەتەوە و گەیشتووەتە 385 و جیاوازیی قەرزەکانی پلەی وەبەرهێنان بە 15 خاڵی بنەڕەتی بەرزبوونەوە گەیشتووەتە 101.",
+      "لە ئاستی کۆمپانیاکاندا، جیاوازیی سووپی نەهاتنی قەرزی پێنج ساڵەی ئۆراکل لە سێ مانگدا لە 200 بۆ 400 خاڵی بنەڕەتی دوو هێندە بوو و ڕێژەی نەهاتنی قەرزی دوازدە مانگەی قەرزە تایبەتەکانی ئەمریکا لە نۆڤەمبەردا 5.8 لەسەدا بوو. ئەم جیاوازییە لە نێوان گەشبینیی پشکەکان و وریایی لە قەرزدا، بابەتی سەرەکیی ئەم وتارەیە."
+     ]
+    },
+    {
+     "h": "چەمک: بازاڕی قەرز وەک هەستەوەرێکی مەترسیی نەهاتنی قەرز و توانای مەترسیهەڵگرتن",
+     "t": [
+      "خاوەن پشک و خاوەن قەرز لەسەر کۆمپانیایەک داوایان هەیە، بەڵام خاوەن قەرز تەنها لە لایەنی زیانەکاندا هەستیارە. هەر بۆیە بازاڕی قەرز کاردانەوەی تایبەتی بۆ هەواڵە خراپەکان هەیە؛ ئاچاریا و جانسن نیشانیاندا کە دەرکەوتنی زانیاری لە بازاڕی CDS نایەکسانە و تەنها هەواڵە خراپەکان دەگرێتەوە.",
+      "گیلکریست و زاکارایشک جیاوازیی قەرزیان بۆ دوو بەش دابەش کرد: بەشێک کە زانیاریی نەهاتنی قەرزی چاوەڕوانکراوی کۆمپانیاکەی تێدایە و بەشەکەی تر بە ناوی جیاوازیی زیادەی قەرز (Excess Bond Premium) کە بەرزبوونەوەی نیشاندەری کەمبوونەوەی توانای مەترسیهەڵگرتنی کەرتی داراییە. ستراتیژییەکی پشک دەتوانێت لە هەردوو بەشەکە کەڵک وەربگرێت: بەشی تایبەت بە کۆمپانیا بۆ هەڵبژاردنی پشک، و بەشی گشتی بۆ ڕێکخستنی قەبارەی گشتیی پۆزیسیۆنەکە.",
+      "«سپرێدی قەرز لێدانی دڵی ترسی قەرزدەرانە؛ کاتێک لەناکاو فراوان دەبێت، واتە پارە ئیتر متمانە بە هەموو واژۆیەک ناکات.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: کێ پێشەنگە، پشک یان قەرز؟",
+     "t": [
+      "نۆردن و وێبەر بە داتاکانی 2000 تا 2002 بۆیان دەرکەوت لە ئاسۆکانی مانگانە، هەفتانە و ڕۆژانەدا، قازانجی پشکەکان لە گۆڕانکارییەکانی جیاوازیی CDS و قەرزەکان پێشەنگترە؛ بازاڕی CDS بە پشکەکان هەستیارترە وەک لە قەرزەکان و چڕیی هاوڕەوتی لەگەڵ نزمبوونەوەی کوالێتیی قەرزدا زیاد دەکات. کەواتە ئاماژەی قەرزی ڕۆژانە بۆ پێشبینیکردنی کورتخایەنی پشکەکان ئامرازێکی لاوازە.",
+      "لەگەڵ ئەوەشدا، شێوە و ئاستی چەماوەی قەرز زانیاریی مامناوەندی هەیە: لاریی پێکهاتەی کاتیی جیاوازیی قەرز لەگەڵ قازانجی داهاتووی پشکەکان پەیوەندییەکی نەرێنی هەیە و ئەم پێشبینیکردنە لە پشکەکان بە خاوەندارێتیی دامەزراوەیی، داپۆشینی شیکار و شلێتیی بەرزدا کەمتر دەبینرێت.",
+      "کەمپبێڵ، هیڵشەر و سیلاگی نیشانیاندا لە 1981ەوە پشکەکانی کۆمپانیا تووشبوو بە تەنگژەی دارایی قازانجی نائاسایی نزمیان هەبووە؛ واتە مەترسیی نەهاتنی قەرزی بەرز بە قازانجی بەرز قەرەبوو نەکراوەتەوە. کالین-دوفێرسن و هاوکارانیش نیشانیاندا گۆڕانکارییە مانگانەکانی جیاوازیی قەرز بە پلەی یەکەم لە شۆکەکانی خستنەڕوو و داخوازیی ناوخۆیی و هۆکارێکی هاوبەشی ڕوونکردنەوەنەکراوە دێت، نەک تەنها گۆڕاوە تیۆرییەکانی مەترسیی قەرز."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ ئاماژە، سێ بەکارهێنان",
+     "t": [
+      "پاڵێوی ڕژێمی گشتی: گۆڕانکاریی جیاوازیی قەرزە پڕقازانجەکان لە چەند هەفتەی ڕابردوودا لەگەڵ ئاستێکی دیاریکراو بەراورد بکەن؛ تێپەڕین لەو ئاستە هۆکارێکە بۆ پێداچوونەوە بە قەرز و توندوتۆڵکردنی پێوەرەکانی چوونەژوورەوە، نەک فەرمانێک بۆ چوونەدەرەوە.",
+      "پاڵێوی کوالێتی: جیاوازیی قەرزی CCC و BB وەک گەرمپێوی پەستان لە چینە لاوازەکەی بازاڕدا چاودێری بکەن و لە ماوەکانی کرانەوەیدا، پشکەکان بە قەرزی بەرز و داپۆشینی سوودی لاواز کەمکێش بکەن.",
+      "جیاوازیی تاک پشک: کاتێک CDSی کۆمپانیایەک بە توندی دەکرێتەوە بەڵام پشکەکە هێشتا کاردانەوەی تەواوی نەبووە، ئەگەری باری زانیاریی نەرێنی بە جدی وەربگرن؛ بەتایبەت بۆ کۆمپانیاکان بە پەیوەندیی قەرزدانی بەرفراوان لەگەڵ بانکەکان.",
+      "هەرسێ ئاماژەکە لەسەر ماوەی هێشتنەوەی هەفتانە تا مانگانە تاقیکردنەوە بکەن، چونکە بەڵگەکانی پێشەنگیی ڕۆژانە زیاتر لە بەرژەوەندیی پشکەکانە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پێوانەی جیاوازیی قەرز و پشک",
+     "t": [
+      "هەنگاوی 1، چڕیی کرانەوەی جیاوازییەکان: جیاوازیی قەرزە پڕقازانجەکان پێش 71 خاڵ بەرزبوونەوەی ئەم دواییە نزیکەی 314 خاڵی بنەڕەتی بووە؛ گەشەی ڕێژەیییەکەی 22.6 لەسەدایە. جیاوازیی پلەی وەبەرهێنان لە 86 بۆ 101 گەیشتووە، واتە گەشەی 17.4 لەسەدا.",
+      "هەنگاوی 2، پاڵێوی ڕژێمی گریمانەیی: ئەگەر بنەماکە ئەوە بێت کە کرانەوەی زیاتر لە 50 خاڵی بنەڕەتی لە جیاوازیی پڕقازانجدا لە ماوەی نزیکەی هەشت هەفتەدا واتە ڕژێمی وریایی (گریمانەیی)، بەرزبوونەوەی 71 خاڵییەکە 21 خاڵ لە ئاستی دیاریکراو بەرزترە؛ هاوکات S&P 500 لە یەک هەفتەدا 5.22 لەسەدا گەشەی کردووە و ئەمە هەمان جیاوازییە کە پاڵێوەکەی بۆ دیزاین کراوە.",
+      "هەنگاوی 3، گۆڕینی CDSی ئۆراکل بۆ ئەگەری نەهاتنی قەرز: بە بنەمای نزیکەیی جیاوازیی دابەشکردن بەسەر یەک کەمکردنەوەی ڕێژەی گەڕانەوە و گەڕانەوەی گریمانەیی 40 لەسەدا، جیاوازیی 4 لەسەدا هاوتای ئەگەری نەهاتنی قەرزی ساڵانەی نزیکەی 6.67 لەسەدایە.",
+      "هەنگاوی 4، ئەگەری کۆکراوەی پێنج ساڵە: ئەگەری مانەوەی ساڵانە 0.9333یە؛ ئەنجامی لێکدانی پێنج جارەی 0.7081 و ئەگەری نەهاتنی قەرزی پێنج ساڵە نزیکەی 29.2 لەسەدا دەبێت کە لەگەڵ خەمڵاندنی نزیکەی 30 لەسەدای بازاڕی CDS هاوتایە. پشکی ئۆراکل لە هەمان ڕۆژەکاندا 7.8 تا 9.4 لەسەدا دابەزی؛ واتە هەردوو بازاڕەکە هەواڵە خراپەکەیان نرخاند."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بن",
+     "t": [
+      "ئاماژەی قەرز لە ئاسۆی ڕۆژانەدا بەزۆری لە پشکەکان دواکەوتووە؛ بەکارهێنانی بۆ کات دیاریکردنی کورتخایەنی چوونەژوورەوە و چوونەدەرەوە لەگەڵ بەڵگە توێژینەوەییەکان ناگونجێت.",
+      "گۆڕانکارییەکانی جیاوازیی قەرز بەشێک لە شۆکەکانی خستنەڕوو و داخوازیی خودی بازاڕی قەرزیش نیشان دەدات؛ هەر کرانەوەیەکی جیاوازیی قەرز بە مانای بەرزبوونەوەی مەترسیی نەهاتنی قەرز نییە. بنەمای گۆڕینی جیاوازیی قەرز بۆ ئەگەری نەهاتنی قەرزیش قازانجی مەترسی و شلێتی لە یەکتر جیا ناکاتەوە و ئەگەری ڕاستەقینە زیاتر لە ڕادەی پێویست نیشان دەدات.",
+      "ئاستەکانی پاڵێوەکە بە داتاکانی ڕابردوو بە شێوەیەکی توند بەهێز مەکەن و تێچووی مامەڵەکانی گۆڕینی کێشەکان لە تاقیکردنەوەکەدا لەبەرچاو بگرن. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "گۆڕانکاریی جیاوازیی پڕقازانج و پلەی وەبەرهێنانتان لە ئاسۆیەکی جێگیردا تۆمار کردووە؟",
+    "جیاوازیی قەرزی CCC و BB بە جیا لە جیاوازیی کۆی قەرزەکان چاودێری دەکەن؟",
+    "بۆ پشکە هەڵبژێردراوەکان، CDS یان جیاوازیی قەرزی کۆمپانیاکەتان لە تەنیشت نرخی پشکەکە بینیوە؟",
+    "ئاسۆی هێشتنەوەی ستراتیژییەکە لەگەڵ بەڵگەکانی پێشەنگی و پاشەنگی بازاڕەکان دەگونجێت؟",
+    "ئاستەکانی پاڵێوەکەتان لەسەر داتای دەرەوەی نموونە تاقی کردووەتەوە؟"
+   ],
+   "mistakes": [
+    "گۆڕینی ڕاستەوخۆی هەر کرانەوەیەکی جیاوازیی قەرز بۆ فەرمانی چوونەدەرەوە لە پشکەکان.",
+    "خوێندنەوەی ئەگەری نەهاتنی قەرزی ناڕاستەوخۆی CDS وەک ئەگەری ڕاستەقینە، بەبێ لەبەرچاوگرتنی قازانجی مەترسی.",
+    "گریمانەی ئەوەی پشکە پڕمەترسییە داراییەکان قازانجی زیاتر قەرەبوو دەکەنەوە.",
+    "پشتگوێخستنی جیاوازیی ڕەفتاری چینی CCC لەگەڵ کۆی بازاڕی پڕقازانج."
+   ],
+   "terms": [
+    [
+     "Excess Bond Premium",
+     "جیاوازیی زیادەی قەرز؛ بەشێک لە جیاوازیی قەرز کە بە مەترسیی نەهاتنی قەرزی چاوەڕوانکراو ڕوون ناکرێتەوە و نیشاندەری توانای مەترسیهەڵگرتنی کەرتی داراییە."
+    ],
+    [
+     "Credit Default Swap (CDS)",
+     "سووپی نەهاتنی قەرز؛ گرێبەستێک کە کڕیار بە پێدانی بیمەی ساڵانە، خۆی لە بەرامبەر نەهاتنی قەرزی کۆمپانیایەک بیمە دەکات."
+    ],
+    [
+     "Credit Term Structure Slope",
+     "لاریی پێکهاتەی کاتیی جیاوازیی قەرز؛ جیاوازیی جیاوازیی قەرزی ماوە درێژ و کورتەکانی کۆمپانیایەک."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2100,5 +2266,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:07+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:12+00:00"
+  }
  }
 }

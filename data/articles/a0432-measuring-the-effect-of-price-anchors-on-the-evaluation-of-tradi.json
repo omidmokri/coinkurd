@@ -496,6 +496,94 @@
      "کۆبوونەوەی داواکارییەکانی کێشانەوەی قازانج و سنووری زیان لەسەر ژمارە تەواوەکان یاخود نزیک بە ئەوان."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring the impact of price anchoring on the evaluation of trading opportunities",
+   "dek": "A tutorial on quantifying the anchoring bias: Understand how last year's price, round numbers, and consensus forecasts shift your judgment regarding whether an asset is \"cheap\" or \"expensive,\" and measure the distance from the anchor to reality using Bitcoin data and the December 2026 employment and inflation reports.",
+   "sections": [
+    {
+     "h": "Context: Bitcoin appearing \"cheap\" and the fear that persisted for two weeks",
+     "t": [
+      "Bitcoin closed at 48033.77 USD on December 22; an 8.41% weekly gain, but a 21.6% monthly decline and a 45.8% annual decline. On December 14, the price was approximately 46,824 USD, sitting more than 28% below the level of one month prior.",
+      "The Fear and Greed Index remained below 10 every day from December 4 to 17; the longest single-digit streak, which had previously been recorded for eight days from June 14 to 21, 2022. In such an environment, comparing to past prices is tempting: \"half the price of last year\" easily translates into an \"opportunity.\" This mental translation is the subject of this article.",
+      "Gold is in a similar situation: its futures price was 3607.3 USD on December 22, which is 17.78% lower than one year ago."
+     ]
+    },
+    {
+     "h": "Concept: Anchoring, insufficient adjustment, and three common market anchors",
+     "t": [
+      "Tversky and Kahneman introduced three mental shortcuts in judgment under uncertainty, one of which is \"adjustment from an anchor\"; these are shortcuts that are usually efficient but lead to systematic and predictable errors. In anchoring, the mind starts from a reference number and does not move far enough away from it.",
+      "In the market, three anchors are common: historical price (52-week high or last year's price), personal purchase price (the basis for mental profit and loss), and round numbers. A fourth anchor is seen in macro data: the consensus forecast, which itself anchors to the previous month's figure. The Price Anchoring Effect means our evaluation of the expected return of an opportunity becomes dependent on the price's distance from these references, rather than on new information."
+     ]
+    },
+    {
+     "h": "Research evidence: From 52-week highs to consensus forecasts",
+     "t": [
+      "George and Hwang demonstrated that the distance of the current price from the 52-week high explains a large portion of the returns of momentum strategies, and its predictive power is greater than past returns; returns predicted by this metric do not reverse in the long term. Behavioral interpretation: Investors near the high are slow to incorporate good news.",
+      "Li and Yu found at the market level that the proximity of the Dow index to its 52-week high positively predicts future market returns, while proximity to its all-time high predicts them negatively, and this result holds true in G7 countries as well. Thus, two different anchors have two opposing effects.",
+      "Campbell and Sharpe showed that expert consensus forecasts for monthly data are systematically biased toward the figures of previous months, and bond returns react only to the unpredictable component of the error. Osler also showed that take-profit orders in the currency market cluster heavily on round numbers, and stop-loss orders cluster just after them.",
+      "Odean, by examining the records of 10,000 accounts, showed that investors hold onto losses too long and sell winners too early; the purchase price becomes an anchor for the decision to sell."
+     ]
+    },
+    {
+     "h": "Analytical framework: Measuring the distance of the anchor from independent evaluation",
+     "t": [
+      "Write the anchor explicitly: Before evaluating, record any reference number your mind refers to (last year's price, round number, purchase price).",
+      "Calculate the return required to reach the anchor: The percentage decline and the growth required to compensate for it are not symmetrical; an anchor measured by percentage decline makes the actual distance appear smaller.",
+      "Construct the Nearness Ratio: Current price divided by the anchor; this is the same variable that George and Hwang used for the 52-week high.",
+      "Measure the surprise relative to the range, not the consensus: If the data falls outside the entire range of forecasts, the consensus anchor provided little information."
+     ]
+    },
+    {
+     "h": "Example using today's data: Bitcoin and two macro reports",
+     "t": [
+      "Step 1, reconstructing the one-year anchor: With a 45.8% decline, the price one year ago was approximately 88623.19 USD. The nearness ratio to this anchor is 0.542.",
+      "Step 2, asymmetry: To return to that same anchor, an 84.50% growth is required, not 45.8%. A mind that targets \"just returning to last year's price\" has, in fact, assumed a return nearly double the decline.",
+      "Step 3, one-month anchor: With a 21.6% decline, the price one month ago was approximately 61267.56 USD, and returning to it requires 27.55% growth.",
+      "Step 4, round number: The hypothetical level of 50,000 USD is only 4.09% above the current price. According to Osler's findings, such levels are where orders cluster; therefore, the price reaction there is more mechanical than fundamental.",
+      "Step 5, consensus anchor: In the November employment report, the consensus was about 90,000 jobs and the range of forecasts was from 50,000 to 210,000; the actual figure was negative 6,000. The surprise relative to the consensus is 96,000 jobs and relative to the lowest forecast is 56,000 jobs; meaning the entire 160,000-job range of the experts was higher than reality. In inflation, the annual figure of 3.7% was only 0.1 units away from the 3.8% forecast."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The nearness ratio has been tested in George and Hwang's research for stocks and the 52-week high; using last year's price for Bitcoin in this article is only a demonstration of the anchoring mechanism and does not generalize the empirical result of that research to the cryptocurrency market.",
+      "The anchor is not always an error; round numbers contain mechanical information due to the actual clustering of orders. The error is when the anchor replaces independent evaluation.",
+      "In periods of extreme fear, comparing to past prices creates a feeling of \"cheapness,\" but further decline is also possible; no anchor is a price floor. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Before evaluating any opportunity, explicitly note your mental anchors.",
+    "Calculate the growth required to return to the anchor, not just the decline from it.",
+    "Write down the nearness ratio of the price to the anchor and compare it with independent logic.",
+    "Measure macro data relative to the entire range of forecasts, not just the consensus.",
+    "Mark nearby round numbers as the likely location for order clustering."
+   ],
+   "mistakes": [
+    "Considering an asset \"cheap\" just because it is lower than last year's price.",
+    "Equating the percentage of decline with the percentage of growth required to compensate for it.",
+    "Holding a losing position in the hope of returning to the purchase price.",
+    "Complete reliance on the consensus forecast, while it itself has anchored to the previous month's figure."
+   ],
+   "terms": [
+    [
+     "Anchoring and Adjustment",
+     "Starting a judgment from a reference number and adjusting insufficiently from it."
+    ],
+    [
+     "Nearness Ratio",
+     "The ratio of the current price to a reference price, such as the 52-week high."
+    ],
+    [
+     "Disposition Effect",
+     "The tendency to sell winners early and hold losers for a long time."
+    ],
+    [
+     "Round-Number Clustering",
+     "The clustering of take-profit and stop-loss orders on or near round numbers."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1725,6 +1813,11 @@
    "by": "gemini",
    "from": "fa",
    "at": "2026-12-23T20:45:31+00:00"
+  },
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:02:38+00:00"
   }
  }
 }

@@ -412,6 +412,178 @@
      "مارپیچ نقدشوندگی؛ تقویت متقابل کاهش نقدشوندگی بازار و تنگنای تأمین مالی که فروش اجباری می‌سازد."
     ]
    ]
+  },
+  "en": {
+   "title": "Modeling liquidity risk in the execution of large institutional trades",
+   "dek": "A tutorial on quantifying liquidity risk in the execution of large trades: from Liquidity-Adjusted Value at Risk (L-VaR) to the Almgren-Chriss optimal execution model, with step-by-step calculations for a hypothetical portfolio and today's volatility index data.",
+   "sections": [
+    {
+     "h": "Context: Price recovery, but depth that has yet to return",
+     "t": [
+      "The S&P 500 closed at 7349.16 in the latest site update, rising 5.22% over the week; the Nasdaq 100 also saw a 7.5% weekly gain, and the VIX volatility index reached 17.0 with a weekly change of −30.92%.",
+      "However, price tranquility is not synonymous with liquidity abundance. A Goldman Sachs note in November estimated the top-of-book depth for E-mini futures at $1.5 million, compared to a long-term average of $13 to $18 million and a stress threshold of $7 million; under those conditions, average orders moved prices by 0.4% to 0.6%.",
+      "On the funding side, margin debt fell by $87.6 billion in November to $1.36 trillion, the largest monthly dollar decline in FINRA records. Forced deleveraging is precisely where liquidity risk and price risk become intertwined."
+     ]
+    },
+    {
+     "h": "Concept: Exogenous and endogenous liquidity risk",
+     "t": [
+      "Traditional market risk models measure the distribution of portfolio value changes using the mid-price; as if any amount could be sold cost-free at that same price. Bangia et al. showed that spread uncertainty is a significant component of total risk and can be easily added to VaR models.",
+      "This is the 'exogenous' component: the cost the market imposes on every seller. The 'endogenous' component stems from the size of the order itself; Almgren and Chriss defined order execution as a problem of minimizing a combination of volatility risk and the cost of temporary and permanent price impact, leading to Liquidity-Adjusted VaR (L-VaR).",
+      "In this framework, the permanent impact is the lasting effect of the trade on the equilibrium price, and the temporary impact is the immediate liquidity cost that does not persist. With zero risk aversion, the execution schedule is linear (TWAP), and with infinite risk aversion, the entire position is liquidated immediately.",
+      "“Volatility is the visible risk, while real risk is sometimes invisible; an asset whose price doesn't move because no one trades it is not calm, only silent.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: The magnitude of price impact and the price of liquidity risk",
+     "t": [
+      "Bangia et al. estimated that ignoring the liquidity effect can underestimate market risk in emerging markets by as much as 25-30%.",
+      "Almgren et al., using 29,509 orders from the Citigroup trading desk (from a raw sample of 682,562 orders), showed that the square-root model (1/2 power) is rejected at the 95% confidence level; the fitted power for temporary cost was 0.600, and they chose a 3/5 power. This means the cost grows slower than the order size but faster than its square root.",
+      "Amihud showed that expected illiquidity increases excess returns and that unexpected illiquidity is negatively related to contemporaneous returns. Acharya and Pedersen also showed that required returns depend on the covariance of an asset's liquidity with market liquidity; meaning liquidity risk is priced.",
+      "Brunnermeier and Pedersen showed that market liquidity and funding liquidity reinforce each other and that an increase in margin requirements can be destabilizing; the same mechanism seen in the rapid decline of margin debt."
+     ]
+    },
+    {
+     "h": "Analytical framework: Three layers of modeling before executing a large order",
+     "t": [
+      "First layer, exogenous L-VaR: To the mid-price VaR, add half the expected spread plus a multiple of the spread's standard deviation to account for exit costs on a bad day.",
+      "Second layer, endogenous price impact: Measure the ratio of the order to daily volume and top-of-book depth, and estimate the temporary cost using a power model.",
+      "Third layer, execution schedule: Using the Almgren-Chriss efficient frontier, balance between fast selling (high impact cost) and slow selling (high volatility risk).",
+      "Finally, add a funding stress scenario: If leveraged players are forced to sell at the same time as you, both the spread and price impact will spike."
+     ]
+    },
+    {
+     "h": "Example using today's data: L-VaR of a hypothetical $500 million portfolio",
+     "t": [
+      "Step 1, daily volatility: The VIX is 17.0. Dividing by the square root of 252 trading days (approximately 15.87), the implied daily volatility is approximately 1.0712%.",
+      "Step 2, mid-price VaR: For a $500 million hypothetical portfolio and a coefficient of 2.33 (99% one-sided level), the one-day VaR is approximately $12.479 million.",
+      "Step 3, liquidity cost under normal conditions: With an average spread of 0.05%, a spread standard deviation of 0.03%, and a coefficient of 3 (all hypothetical), the cost is half the portfolio value multiplied by 0.14%, or $0.35 million; L-VaR reaches $12.829 million, and the liquidity component is 2.73%.",
+      "Step 4, the same portfolio under stress: If the average spread reaches 0.2% and its standard deviation reaches 0.1% (hypothetical), the liquidity cost becomes $1.25 million and L-VaR equals $13.729 million; the liquidity component reaches 9.10%, without any change in price volatility.",
+      "Step 5, endogenous scale: The $1.5 million top-of-book depth for E-mini is about 11.5% of the $13 million long-term average floor; a $500 million order is about 333 times this depth. Therefore, a single-block execution is practically impossible, and a multi-day or multi-stage schedule is necessary."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "Assuming a normal distribution and a constant quantile underestimates fat tails during stress days; supplement L-VaR with historical stress testing.",
+      "During low-volume year-end days, spreads widen and slippage increases; the same position size carries more risk, and estimates from normal days become optimistic.",
+      "The price impact coefficients in research papers come from large US stocks and specific periods; for less liquid assets, they must be re-estimated using your own execution data. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you adjusted the portfolio VaR with the expected spread cost and its deviation?",
+    "Have you measured the ratio of order size to top-of-book depth and daily volume?",
+    "Have you balanced the execution schedule between speed and volatility risk?",
+    "Have you tested the funding stress scenario and simultaneous selling by leveraged players?",
+    "Have you compared the model coefficients with your own actual execution data?"
+   ],
+   "mistakes": [
+    "Measuring risk using the mid-price and assuming that any volume can be liquidated at that same price.",
+    "Assuming the price impact cost is linear relative to order size.",
+    "Equating low VIX with a deep market; a calm price can sit on a shallow order book.",
+    "Ignoring the link between market liquidity and funding liquidity during forced selling days."
+   ],
+   "terms": [
+    [
+     "Liquidity-adjusted VaR (L-VaR)",
+     "Value at Risk that adds the spread cost and price impact of exiting a position to the mid-price risk."
+    ],
+    [
+     "Temporary vs Permanent Impact",
+     "Temporary impact is the immediate liquidity cost that reverts; permanent impact is the lasting shift in the equilibrium price."
+    ],
+    [
+     "Liquidity Spiral",
+     "Liquidity spiral; the mutual reinforcement of declining market liquidity and funding constraints that creates forced selling."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلکردنی مەترسیی نەختینەیی لە جێبەجێکردنی مامەڵە گەورە دامەزراوەییەکاندا",
+   "dek": "فێرکاریی پێوانەکردنی مەترسیی نەختینەیی لە جێبەجێکردنی مامەڵە گەورەکاندا: لە بەهای بەرکەوتوو بە مەترسیی ڕێکخراو بە نەختینەیی (L-VaR) تا مۆدێلی جێبەجێکردنی باشی ئالمگرن-کریس، بە ئەژمارکردنی هەنگاو بە هەنگاو بۆ پۆرتفۆلیۆیەکی گریمانەیی و داتای ئەمڕۆی پێوەرەکانی گۆڕانکاری.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: گەڕانەوەی نرخەکان، بەڵام قووڵاییەک کە هێشتا نەگەڕاوەتەوە",
+     "t": [
+      "پێوەری S&P 500 لە دوایین تۆماری سایتەکەدا لەسەر 7349.16 داخرا و لە یەک هەفتەدا 5.22 لەسەد بەرز بووەوە؛ ناسداک 100یش 7.5 لەسەد گەشەی هەفتانەی هەبوو و پێوەری گۆڕانکاری VIX بە گۆڕانکاریی هەفتانەی −30.92 لەسەد گەیشتە 17.0.",
+      "بەڵام ئارامیی نرخ لەگەڵ زۆریی نەختینەییدا یەک شت نییە. تێبینیی گۆڵدمان ساکس لە مانگی نۆڤەمبەردا قووڵایی بەرزی دەفتەری گرێبەستەکانی داهاتووی E-mini بە 1.5 ملیۆن دۆلار مەزەندە کرد، بەرامبەر بە تێکڕای درێژخایەنی 13 تا 18 ملیۆن دۆلار و سنووری گوشاری 7 ملیۆن دۆلار؛ لەو دۆخەدا داواکارییە مامناوەندەکان نرخەکەیان 0.4 تا 0.6 لەسەد دەجوڵاند.",
+      "لە لایەنی دابینکردنی دارایییشدا قەرزی هەژمارە کرێدیتییەکان لە نۆڤەمبەردا 87.6 ملیار دۆلار کەم بووەوە و گەیشتە 1.36 تریلیۆن دۆلار کە گەورەترین دابەزینی مانگانەی دۆلارییە لە تۆمارەکانی FINRAدا. فرۆشتنی ناچاریی ئەوانەی بە قەرز مامەڵە دەکەن (leverage) ڕێک ئەو شوێنەیە کە مەترسیی نەختینەیی و مەترسیی نرخ بەیەکەوە دەبەسترێنەوە."
+     ]
+    },
+    {
+     "h": "چەمک: مەترسیی نەختینەیی دەرەکی و ناوەکی",
+     "t": [
+      "مۆدێلە نەریتییەکانی مەترسیی بازاڕ، دابەشبوونی گۆڕانی بەهای پۆرتفۆلیۆ بە نرخی ناوەندی دەپێون؛ وەک ئەوەی هەر بڕێک بکرێت بەبێ تێچوو بە هەمان نرخ بفرۆشرێت. بانگیا و هاوکارانی نیشانیان دا کە نادڵنیایی سپرید (spread) بەشێکی گرنگی مەترسیی گشتییە و دەکرێت بە ئاسانی بۆ مۆدێلەکانی VaR زیاد بکرێت.",
+      "ئەمە بەشی «دەرەکی»یە: تێچوویەک کە بازاڕ بەسەر هەر فرۆشیارێکدا دەیسەپێنێت. بەشی «ناوەکی» لە قەبارەی خودی داواکارییەکەوە دێت؛ ئالمگرن و کریس جێبەجێکردنی داواکارییان وەک کێشەی کەمکردنەوەی تێکەڵەیەک لە مەترسیی گۆڕانکاری و تێچووی کاریگەریی کاتی و هەمیشەیی لەسەر نرخ پێناسە کرد و لەوێوە گەیشتنە VaRی ڕێکخراو بە نەختینەیی (L-VaR).",
+      "لەو چوارچێوەیەدا، کاریگەریی هەمیشەیی بریتییە لە کاریگەریی مانەوەی مامەڵەکە لەسەر نرخی هاوسەنگ و کاریگەریی کاتی بریتییە لە تێچووی دەستبەجێی نەختینەیی کە بەردەوام نابێت. بە مەترسی-نەویستیی سفر، بەرنامەی فرۆشتن بە کاتی هێڵی (TWAP) دەبێت و بە مەترسی-نەویستیی بێسنوور، تەواوی پۆزیشنەکە دەستبەجێ نەختینە دەکرێت.",
+      "«هەڵبەزودابەز ڕیسکی بینراوە و ڕیسکی ڕاستەقینە هەندێک جار نەبینراو؛ دارایییەک کە نرخەکەی ناجووڵێت چونکە کەس مامەڵەی پێوە ناکات، ئارام نییە، تەنها بێدەنگە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: قەبارەی کاریگەریی نرخ و نرخی مەترسیی نەختینەیی",
+     "t": [
+      "بانگیا و هاوکارانی مەزەندەیان کرد کە پشتگوێخستنی کاریگەریی نەختینەیی دەکرێت مەترسیی بازاڕ لە بازاڕە تازەپێگەیشتووەکاندا تا 25-30 لەسەد کەمتر لە ڕاستی نیشان بدات.",
+      "ئالمگرن و هاوکارانی بە 29509 داواکاریی مێزی مامەڵەی سیتی‌گروپ (لە نموونەی خاوی 682562 داواکاری) نیشانیان دا کە مۆدێلی ڕەگی دووجا (توانای 1/2) لە ئاستی متمانەی 95 لەسەددا ڕەت دەکرێتەوە؛ توانای ڕێکخراوی تێچووی کاتی 0.600 بوو و ئەوان توانای 3/5یان هەڵبژارد. واتە تێچوو هێواشتر لە قەبارەی داواکاری، بەڵام خێراتر لە ڕەگی دووجاکەی گەشە دەکات.",
+      "ئامیهود نیشانی دا کە نەبوونی نەختینەیی چاوەڕوانکراو، قازانجی زیادە بەرز دەکاتەوە و نەبوونی نەختینەیی پێشبینینەکراو پەیوەندییەکی نەرێنی لەگەڵ قازانجی هاوکاتدا هەیە. ئاچاریا و پدرسنیش نیشانیان دا کە قازانجی پێویست بە کۆڤاریانسی نەختینەیی سەرمایە لەگەڵ نەختینەیی بازاڕدا پەیوەستە؛ واتە مەترسیی نەختینەیی نرخەکەی هەیە.",
+      "برونرمایر و پدرسن نیشانیان دا کە نەختینەیی بازاڕ و نەختینەیی دابینکردنی دارایی یەکتر بەهێز دەکەن و بەرزبوونەوەی بارمتە (margin) دەکرێت ناجێگیرکەر بێت؛ هەمان ئەو میکانیزمەی کە لە دابەزینی خێرای قەرزی هەژمارە کرێدیتییەکاندا دەبینرێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ چینی مۆدێلکردن پێش جێبەجێکردنی داواکاریی گەورە",
+     "t": [
+      "چینی یەکەم، L-VaRی دەرەکی: بۆ VaRی نرخی ناوەندی، نیوەی سپریدی چاوەڕوانکراو لەگەڵ چەند هێندەی لادانی پێوانەیی سپرید زیاد بکە تا تێچووی دەرچوون لە ڕۆژی خراپیشدا ببینرێت.",
+      "چینی دووەم، کاریگەریی نرخی ناوەکی: ڕێژەی داواکاری بە قەبارەی ڕۆژانە و قووڵایی بەرزی دەفتەرەکە بپێوە و بە مۆدێلێکی توانی، تێچووی کاتی مەزەندە بکە.",
+      "چینی سێیەم، بەرنامەی جێبەجێکردن: بە سنووری کارای ئالمگرن-کریس، لە نێوان فرۆشتنی خێرا (تێچووی کاریگەریی بەرز) و فرۆشتنی هێواش (مەترسیی گۆڕانکاریی بەرز) هاوسەنگی دروست بکە.",
+      "لە کۆتاییدا، سیناریۆی گوشاری دابینکردنی دارایی زیاد بکە: ئەگەر هاوکات لەگەڵ تۆدا ئەوانەی بە قەرز مامەڵە دەکەن ناچار بە فرۆشتن بن، سپرید و کاریگەریی نرخ هەردووکیان باز دەدەن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: L-VaRی پۆرتفۆلیۆیەکی گریمانەیی 500 ملیۆن دۆلاری",
+     "t": [
+      "هەنگاوی 1، گۆڕانکاریی ڕۆژانە: VIX بەرامبەر 17.0ە. بە دابەشکردن بەسەر ڕەگی 252 ڕۆژی مامەڵە (نزیکەی 15.87)، گۆڕانکاریی ڕۆژانەی تێگەیشتوو نزیکەی 1.0712 لەسەد بەدەست دێت.",
+      "هەنگاوی 2، VaRی نرخی ناوەندی: بۆ پۆرتفۆلیۆی گریمانەیی 500 ملیۆن دۆلاری و کۆئێفیسیێنتی 2.33 (ئاستی 99 لەسەد یەک-لایەنە)، VaRی یەک ڕۆژە نزیکەی 12.479 ملیۆن دۆلارە.",
+      "هەنگاوی 3، تێچووی نەختینەیی لە دۆخی ئاساییدا: بە تێکڕای سپریدی 0.05 لەسەد، لادانی پێوانەیی سپریدی 0.03 لەسەد و کۆئێفیسیێنتی 3 (هەموو گریمانەیی)، تێچوو بەرامبەر نیوەی بەهای پۆرتفۆلیۆ لێکدانی 0.14 لەسەد واتە 0.35 ملیۆن دۆلارە؛ L-VaR دەگاتە 12.829 ملیۆن دۆلار و پشکی نەختینەیی 2.73 لەسەد دەبێت.",
+      "هەنگاوی 4، هەمان پۆرتفۆلیۆ لە گوشاردا: ئەگەر تێکڕای سپرید بگاتە 0.2 و لادانی پێوانەییەکەی بگاتە 0.1 لەسەد (گریمانەیی)، تێچووی نەختینەیی 1.25 ملیۆن دۆلار و L-VaR بەرامبەر 13.729 ملیۆن دۆلار دەبێت؛ پشکی نەختینەیی دەگاتە 9.10 لەسەد، بەبێ ئەوەی گۆڕانکاریی نرخ گۆڕابێت.",
+      "هەنگاوی 5، پێوانەی ناوەکی: قووڵایی 1.5 ملیۆن دۆلاریی بەرزی دەفتەری E-mini نزیکەی 11.5 لەسەدی کەفی تێکڕای درێژخایەنی 13 ملیۆن دۆلارە؛ داواکاریی 500 ملیۆن دۆلاری نزیکەی 333 هێندەی ئەم قووڵاییەیە. کەواتە جێبەجێکردنی بەیەکجارەکی بە کردەوە مەحاڵە و بەرنامەی چەند ڕۆژە یان چەند قۆناغی پێویستە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "گریمانەی دابەشبوونی ئاسایی و کوانتایلی جێگیری لە ڕۆژانی گوشاردا، کلکە پانەکان (fat tails) بە کەم دەخەمڵێنێت؛ L-VaR بە تاقیکردنەوەی گوشاری مێژوویی تەواو بکە.",
+      "لە ڕۆژانی قەبارە کەمی کۆتایی ساڵدا، سپریدەکان دەکرێنەوە و خلیسکان زیاتر دەبێت؛ هەمان قەبارەی پۆزیشن مەترسیی زیاتر هەڵدەگرێت و مەزەندەکانی ڕۆژانی ئاسایی گەشبینانە دەبن.",
+      "کۆئێفیسیێنتەکانی کاریگەریی نرخی توێژینەوەکان لە پشکە گەورەکانی ئەمریکا و ماوەیەکی تایبەتەوە هاتوون و بۆ سەرمایەی کەم-قووڵتر دەبێت بە داتای جێبەجێکردنی خۆتان دووبارە مەزەندە بکرێنەوە. ئەم بابەتە فێرکارییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "VaRی پۆرتفۆلیۆتان بە تێچووی سپریدی چاوەڕوانکراو و لادانەکەی ڕێکخستووە؟",
+    "ڕێژەی قەبارەی داواکاری بە قووڵایی بەرزی دەفتەر و قەبارەی ڕۆژانەتان پێواوە؟",
+    "بەرنامەی جێبەجێکردنتان لە نێوان خێرایی و مەترسیی گۆڕانکاریدا هاوسەنگ کردووە؟",
+    "سیناریۆی گوشاری دابینکردنی دارایی و فرۆشتنی هاوکاتی ئەوانەی بە قەرز مامەڵە دەکەن تاقیتان کردووەتەوە؟",
+    "کۆئێفیسیێنتەکانی مۆدێلەکەتان بە داتای جێبەجێکردنی ڕاستەقینەی خۆتان بەراورد کردووە؟"
+   ],
+   "mistakes": [
+    "پێوانەکردنی مەترسی بە نرخی ناوەندی و گریمانەی ئەوەی کە هەر قەبارەیەک بە هەمان نرخ نەختینە دەبێت.",
+    "هێڵی گریمانەکردنی تێچووی کاریگەریی نرخ بەپێی قەبارەی داواکاری.",
+    "یەکگرتنی VIXی نزم لەگەڵ بازاڕی قووڵ؛ نرخی ئارام دەکرێت لەسەر دەفتەری داواکاریی کەم-قووڵ دابنیشێت.",
+    "پشتگوێخستنی پەیوەندیی نەختینەیی بازاڕ و دابینکردنی دارایی لە ڕۆژانی فرۆشتنی ناچاریدا."
+   ],
+   "terms": [
+    [
+     "Liquidity-adjusted VaR (L-VaR)",
+     "بەهای بەرکەوتوو بە مەترسی کە تێچووی سپرید و کاریگەریی نرخی دەرچوون لە پۆزیشن زیاد دەکات بۆ مەترسیی نرخی ناوەندی."
+    ],
+    [
+     "Temporary vs Permanent Impact",
+     "کاریگەریی کاتی بریتییە لە تێچووی دەستبەجێی نەختینەیی کە دەگەڕێتەوە؛ کاریگەریی هەمیشەیی بریتییە لە جووڵەی مانەوەی نرخی هاوسەنگ."
+    ],
+    [
+     "Liquidity Spiral",
+     "خولگەی نەختینەیی؛ بەهێزکردنی یەکترانەی کەمبوونەوەی نەختینەیی بازاڕ و تەنگژەی دابینکردنی دارایی کە فرۆشتنی ناچاری دروست دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2162,5 +2334,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:11+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:18+00:00"
+  }
  }
 }

@@ -369,6 +369,176 @@
      "بخش غیرمنتظرهٔ تصمیم نرخ نسبت به انتظار پیشین بازار."
     ]
    ]
+  },
+  "en": {
+   "title": "Analysis of S&P 500 Behavior in Different Monetary Policy Regimes",
+   "dek": "Understand that S&P 500 behavior depends on the direction of monetary policy, the distance of the rate from the neutral level, the unexpected component of the decision, and the bull or bear market regime, by step-by-step positioning of the index in the regime matrix after the December 2026 meeting.",
+   "sections": [
+    {
+     "h": "Context: S&P 500 at the Start of a New Tightening Cycle",
+     "t": [
+      "On December 9, 2026, the Federal Reserve raised the federal funds rate by 1/4 percentage point to a range of 4 to 4-1/4 percent. The median projection of members for the rate at the end of 2027 is 4.6 percent and the long-term rate is 3.4 percent; meaning the committee still expects further increases.",
+      "The market reaction on the day of the decision was almost zero: the S&P 500 closed with a 0.01 percent gain at 7,257.45 points. One of the regional Federal Reserve presidents (Harker) also wrote on December 17 that he expects the committee to raise rates several more times in 2027, preferably in small and gradual steps.",
+      "However, the index stood at 7349.16 points on December 21, with a one-month return of 2.42 percent and a one-year return of 8.48 percent, while the 10-year yield is at 5.02 percent and the VIX is at 17.0 points. The main question is in which monetary policy \"regime\" the index is trading and what the historical behavior of that regime is."
+     ]
+    },
+    {
+     "h": "Concept: Monetary Regime Defined by Direction, Distance from Neutral Rate, and Surprise",
+     "t": [
+      "The monetary policy regime can be defined by three variables: the direction of the latest rate changes (expansionary, contractionary, or pause), the distance of the current rate from the estimated neutral rate, and the unexpected component of the decision relative to market expectations. Two regimes with the same direction can have a completely different effect if one is anticipated and the other is surprising.",
+      "The second layer is the market's own regime. Markov-switching models characterize the market between bull and bear states with specific transition probabilities; monetary policy can change both the returns within each regime and the probability of shifting between them.",
+      "“A central bank can make money cheap, but it cannot make anyone borrow for a future they fear; in a deep recession, cheap money is no substitute for hope.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Asymmetric and Timed Effects",
+     "t": [
+      "Bernanke and Kuttner (2005) in the Journal of Finance estimated that a hypothetical unexpected 25 basis point cut in the target rate is associated with an approximately 1 percent increase in broad stock indices, and the largest part of the reaction comes from the change in the expected risk premium, not from the change in future earnings.",
+      "Chen (2007) in the Journal of Money, Credit and Banking, using a Markov-switching model on monthly U.S. stock market returns, showed that the effect of monetary policy is larger in bear markets and that contractionary policy increases the probability of entering a bear regime.",
+      "On a shorter time scale, Lucca and Moench (2015) documented large excess returns in anticipation of scheduled FOMC meetings that are not seen in Treasury bonds, and Cieslak, Morse, and Vissing-Jorgensen (2019) showed that the equity premium was earned mainly in the even weeks of the FOMC cycle, i.e., weeks 0, 2, 4, and 6 after the meeting.",
+      "Bekaert, Hoerova, and Lo Duca (2013) in the Journal of Monetary Economics showed that expansionary monetary policy reduces both risk aversion and uncertainty extracted from the VIX, and the effect on risk aversion is stronger; meaning the monetary regime channel largely passes through the price of risk."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Two-Dimensional Regime Matrix",
+     "t": [
+      "First axis, policy stance: Subtract the midpoint of the rate range from the estimated long-term rate; a positive number means a contractionary stance and a negative number means expansionary. The path of the median projections indicates the future direction of the regime.",
+      "Second axis, market regime: Identify the bull or bear status of the index with a fixed rule (e.g., a switching model or long-term trend). The combination of \"contraction in a bear market\" is the most sensitive cell of the matrix.",
+      "Isolate the unexpected component: The index's reaction to a decision that the market has already priced in is usually small; apply historical sensitivity only to the surprising part.",
+      "Monitor the risk index: The change in VIX during the regime is an indicator of the risk-aversion channel, which evidence suggests is the most important transmission path."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: S&P 500 Position in the Regime Matrix",
+     "t": [
+      "Step 1, policy stance: The midpoint of the 4 to 4-1/4 percent range is 4.125 percent. With a long-term rate of 3.4 percent, the distance is 0.725 percentage points and the stance is contractionary. The 4.6 percent median for 2027 is 0.475 percentage points higher than the current midpoint, equivalent to about 1.9 increases of 25 basis points.",
+      "Step 2, sensitivity to surprise: If we assume the Bernanke and Kuttner rule is symmetric, an unexpected 25 basis point increase is associated with about a 1 percent drop; at the 7349.16 level, this means about 73.49 points. The 0.01 percent reaction on the day of the decision shows that the unexpected component of the December increase was near zero.",
+      "Step 3, post-decision behavior: From 7,257.45 on the day of the meeting to 7349.16 on December 21, the index has grown 1.26 percent; meaning in the short term, the bull market has absorbed the contractionary regime without surprise.",
+      "Step 4, risk channel: The VIX is 21.43 percent higher over one year, but has changed -52.63 percent in one month. The level from a year ago can be estimated at about 14.00 points; the annual increase is in line with the tightening period, but the monthly drop shows that after the meeting's clarification, short-term uncertainty has subsided.",
+      "Matrix Summary: Contractionary stance with an increasing direction alongside a bull market. Based on Chen's evidence, the main risk of this cell is the probability of transitioning to a bear regime if tightening continues, not the reaction on the day of the decision."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Sensitivity estimates are derived from historical periods with different market structures; assuming the effect of rate increases and decreases is symmetric is a simplification, and the actual coefficient could be larger in a bear regime.",
+      "The estimated long-term rate is itself a variable; the committee raised it from 3.2 to 3.4 percent in this very meeting, so the distance of the policy stance changes with a revision.",
+      "Calendar patterns like the FOMC cycle may weaken after public disclosure and should not become a mechanical rule. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have calculated the midpoint of the rate range and its distance from the long-term rate.",
+    "I have compared the path of the committee's median projections with the current rate.",
+    "I have separated the unexpected component of the decision from the anticipated part.",
+    "I have determined the bull or bear market regime with a fixed rule.",
+    "I monitor the change in VIX as an indicator of the risk-aversion channel."
+   ],
+   "mistakes": [
+    "Attributing the entire movement of the index to the rate decision without separating the surprise component.",
+    "Equating the effect of contraction in a bull market and a bear market.",
+    "Assuming the neutral rate is constant in calculating the policy stance.",
+    "Converting calendar patterns of meetings into a mechanical trading rule."
+   ],
+   "terms": [
+    [
+     "Monetary Policy Regime",
+     "A stable state of monetary policy defined by the direction of rate changes, distance from the neutral rate, and the degree of predictability of decisions."
+    ],
+    [
+     "Markov-switching Model",
+     "A model that describes returns in several hidden regimes with specific transition probabilities."
+    ],
+    [
+     "Monetary Policy Surprise",
+     "The unexpected component of a rate decision relative to the market's prior expectation."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکردنەوەی ڕەفتاری پێنوێنی S&P 500 لە ڕژێمە جیاوازەکانی سیاسەتی نەختینەییدا",
+   "dek": "تێبگە کە ڕەفتاری S&P 500 بەندە بە ئاڕاستەی سیاسەتی نەختینەیی، مەودای ڕێژەی سوود لە ئاستی بێلایەن، بەشی چاوەڕواننەکراوی بڕیارەکە و ڕژێمی بەرزبوونەوە یان دابەزینی بازاڕ، بە دانانی پێنوێنەکە بە شێوەی هەنگاو بە هەنگاو لە ماتریکسی ڕژێمدا دوای کۆبوونەوەی کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: S&P 500 لە سەرەتای قۆناغێکی نوێی توندکردنەوە",
+     "t": [
+      "فیدراڵ ڕیزێڤ لە 9ی کانوونی یەکەمی 2026 ڕێژەی سوودی فیدراڵی بە 1/4ی یەکەی سەدی بەرزکردەوە و گەیاندیە مەودای 4 بۆ 4-1/4 لەسەد. ناوەندی پێشبینی ئەندامان بۆ ڕێژەی سوود لە کۆتایی 2027 بەرامبەرە بە 4.6 لەسەد و ڕێژەی درێژخایەن 3.4 لەسەد؛ واتە لیژنەکە هێشتا چاوەڕوانی بەرزکردنەوەی زیاتر دەکات.",
+      "کاردانەوەی بازاڕ لە ڕۆژی بڕیارەکەدا نزیکەی سفر بوو: S&P 500 بە گەشەی 0.01 لەسەد لە ئاستی 7,257.45 خاڵ داخرا. یەکێک لە سەرۆکەکانی فیدراڵ ڕیزێڤی ناوچەیی (هامێکس)یش لە 17ی کانوونی یەکەمدا نووسی کە چاوەڕوان دەکات لیژنەکە لە 2027 چەند جارێکی دیکە ڕێژەی سوود بەرز بکاتەوە، بە باشتر زانینی هەنگاوی بچووک و پلەبەپلە.",
+      "لەگەڵ ئەوەشدا پێنوێنەکە لە 21ی کانوونی یەکەمدا لەسەر 7349.16 خاڵ وەستا، بە قازانجی مانگانەی 2.42 و ساڵانەی 8.48 لەسەد، لە کاتێکدا قازانجی 10 ساڵە لەسەر 5.02 لەسەد و VIX لەسەر 17.0 خاڵ جێگیرە. پرسیاری سەرەکی ئەوەیە کە پێنوێنەکە لە کام «ڕژێم»ی سیاسەتی نەختینەییدا مامەڵەی پێوە دەکرێت و ڕەفتاری مێژوویی ئەو ڕژێمە چۆنە."
+     ]
+    },
+    {
+     "h": "چەمک: ڕژێمی نەختینەیی بە ئاڕاستە، مەودا لە ڕێژەی بێلایەن و سەرسوڕمان پێناسە دەکرێت",
+     "t": [
+      "ڕژێمی سیاسەتی نەختینەیی دەکرێت بە سێ گۆڕەک پێناسە بکرێت: ئاڕاستەی دوایین گۆڕانکارییەکانی ڕێژەی سوود (فراوانکردن، توندکردنەوە یان وەستان)، مەودای ڕێژەی سوودی ئێستا لە ڕێژەی سوودی بێلایەنی مەزەندەکراو، و بەشی چاوەڕواننەکراوی بڕیارەکە بەراورد بە چاوەڕوانی بازاڕ. دوو ڕژێم بە ئاڕاستەی یەکسان دەکرێت کاریگەری تەواو جیاوازیان هەبێت، ئەگەر یەکێکیان پێشبینیکراو و ئەوی دیکەیان سەرسوڕهێنەر بێت.",
+      "توێژی دووەم، ڕژێمی خودی بازاڕە. مۆدێلەکانی گۆڕانی ڕژێمی مارکۆڤ (Markov-switching) بازاڕ لە نێوان دۆخی بەرزبوونەوە و دابەزیندا بە ئەگەری گواستنەوەی دیاریکراو مۆدێل دەکەن؛ سیاسەتی نەختینەیی دەتوانێت هەم قازانجی ناو هەر ڕژێمێک و هەم ئەگەری گواستنەوە لە نێوانیاندا بگۆڕێت.",
+      "«بانکی ناوەندی دەتوانێت پارە هەرزان بکات، بەڵام ناتوانێت کەس ناچار بکات بۆ سبەیەک قەرز بکات کە لێی دەترسێت؛ لە داکشانی قووڵی ئابووریدا، هەرزانیی پارە جێی هیوا ناگرێتەوە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: کاریگەری نایەکسان و کات دیاریکراو",
+     "t": [
+      "بێرنانکی و کاتنەر (2005) لە Journal of Finance مەزەندەیان کرد کە کەمکردنەوەیەکی چاوەڕواننەکراوی گریمانەیی 25 خاڵی بنەڕەتی لە ڕێژەی ئامانجدا لەگەڵ نزیکەی 1 لەسەد بەرزبوونەوەی پێنوێنە بەرفراوانەکانی پشکەکاندا دەبێت و زۆربەی بەشی کاردانەوەکە لە گۆڕانی قەرەبووی مەترسی چاوەڕوانکراوەوە دێت، نەک لە گۆڕانی قازانجەکانی داهاتوو.",
+      "چێن (2007) لە Journal of Money, Credit and Banking بە مۆدێلی گۆڕانی ڕژێمی مارکۆڤ لەسەر قازانجی مانگانەی بازاڕی پشکی ئەمریکا نیشانی دا کە کاریگەری سیاسەتی نەختینەیی لە بازاڕە دابەزیوەکاندا گەورەترە و سیاسەتی توندکردنەوە ئەگەری چوونە ناو ڕژێمی دابەزین زیاد دەکات.",
+      "لە پێوانەی کاتی کورتتردا، لوکا و مۆنش (2015) قازانجی زیادەی گەورەیان لە چاوەڕوانی کۆبوونەوە پلاندانراوەکانی FOMC بەڵگەدار کرد کە لە قەواڵە خەزێنەییەکاندا نابینرێت، و سیسلاک، مۆرس و ویسینگ-یۆرگێنسن (2019) نیشانیان دا کە قەرەبووی پشکەکان بەشێوەیەکی سەرەکی لە هەفتە جووتەکانی سووڕی FOMC، واتە هەفتەکانی 0، 2، 4 و 6 دوای کۆبوونەوەکە، بەدەستهاتووە.",
+      "بەکارت، هوێرووا و لو دوکا (2013) لە Journal of Monetary Economics نیشانیان دا کە سیاسەتی نەختینەیی فراوانکەر هەم مەترسی-لێدزینەوە و هەم نادڵنیایی وەرگیراو لە VIX کەم دەکاتەوە و کاریگەری لەسەر مەترسی-لێدزینەوە بەهێزترە؛ واتە کەناڵی ڕژێمی نەختینەیی تا ڕادەیەکی زۆر بە ڕێگەی نرخی مەترسیدا تێپەڕ دەبێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: ماتریکسی دوو ڕەهەندی ڕژێم",
+     "t": [
+      "تەوەری یەکەم، هەڵوێستی سیاسەت: خاڵی ناوەندی مەودای ڕێژەی سوود لە ڕێژەی درێژخایەنی مەزەندەکراو کەم بکەنەوە؛ ژمارەی ئەرێنی واتە هەڵوێستی توندکردنەوە و ژمارەی نەرێنی واتە فراوانکردن. ڕێڕەوی ناوەندی پێشبینییەکان ئاڕاستەی داهاتووی ڕژێم نیشان دەدات.",
+      "تەوەری دووەم، ڕژێمی بازاڕ: دۆخی بەرزبوونەوە یان دابەزینی پێنوێنەکە بە یاسایەکی جێگیر دیاری بکەن (بۆ نموونە مۆدێلی گۆڕانی ڕژێم یان ڕەوتی درێژخایەن). تێکەڵەی «توندکردنەوە لە بازاڕی دابەزیندا» هەستیارترین خانەی ماتریکسەکەیە.",
+      "بەشی چاوەڕواننەکراو جیا بکەنەوە: کاردانەوەی پێنوێنەکە بەرامبەر بە بڕیارێک کە بازاڕ پێشتر نرخەکەی دیاری کردووە، بەزۆری بچووکە؛ هەستیاری مێژوویی تەنها لەسەر بەشی سەرسوڕهێنەر جێبەجێ بکەن.",
+      "پێنوێنی مەترسی چاودێری بکەن: گۆڕانی VIX لە درێژایی ڕژێمدا، نیشاندەری کەناڵی مەترسی-لێدزینەوەیە کە بەڵگەکان بە گرنگترین ڕێگەی گواستنەوەی دەزانن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پێگەی S&P 500 لە ماتریکسی ڕژێمدا",
+     "t": [
+      "هەنگاوی 1، هەڵوێستی سیاسەت: خاڵی ناوەندی مەودای 4 بۆ 4-1/4 لەسەد بەرامبەرە بە 4.125 لەسەد. لەگەڵ ڕێژەی درێژخایەنی 3.4 لەسەد، مەوداکە 0.725 یەکەی سەدییە و هەڵوێستەکە توندکردنەوەیە. ناوەندی 4.6 لەسەدی 2027 بەراورد بە خاڵی ناوەندی ئێستا 0.475 یەکەی سەدی بەرزترە، بەرامبەرە بە نزیکەی 1.9 بەرزکردنەوەی 25 خاڵی بنەڕەتی.",
+      "هەنگاوی 2، هەستیاری بەرامبەر بە سەرسوڕمان: ئەگەر یاسای بێرنانکی و کاتنەر بە یەکسان دابنێین، بەرزکردنەوەیەکی چاوەڕواننەکراوی 25 خاڵی بنەڕەتی لەگەڵ نزیکەی 1 لەسەد دابەزیندا دەبێت؛ لەسەر ئاستی 7349.16 خاڵ واتە نزیکەی 73.49 خاڵ. کاردانەوەی 0.01 لەسەدی ڕۆژی بڕیارەکە نیشان دەدات کە بەشی چاوەڕواننەکراوی بەرزکردنەوەی کانوونی یەکەم نزیک بە سفر بووە.",
+      "هەنگاوی 3، ڕەفتار دوای بڕیارەکە: لە 7,257.45 لە ڕۆژی کۆبوونەوەکە تا 7349.16 لە 21ی کانوونی یەکەم، پێنوێنەکە 1.26 لەسەد گەشەی کردووە؛ واتە لە کورتخایەندا، بازاڕی بەرزبوونەوە ڕژێمی توندکردنەوەی بەبێ سەرسوڕمان هەرس کردووە.",
+      "هەنگاوی 4، کەناڵی مەترسی: VIX لە یەک ساڵدا 21.43 لەسەد بەرزترە، بەڵام لە مانگێکدا -52.63 لەسەد گۆڕاوە. ئاستی ساڵێک لەمەوبەر دەکرێت بە نزیکەی 14.00 خاڵ مەزەندە بکرێت؛ بەرزبوونەوەی ساڵانە لەگەڵ قۆناغی توندکردنەوەدا هاوئاڕاستەیە، بەڵام دابەزینی مانگانە نیشان دەدات کە دوای ڕەوینەوەی ناڕوونی کۆبوونەوەکە، نادڵنیایی کورتخایەن کەم بووەتەوە.",
+      "کۆتاییهێنان بە ماتریکس: هەڵوێستی توندکردنەوە لەگەڵ ئاڕاستەی بەرزکەرەوە لە تەنیشت بازاڕی بەرزبوونەوە. لەسەر بنەمای بەڵگەکانی چێن، مەترسی سەرەکی ئەم خانەیە، ئەگەری گواستنەوە بۆ ڕژێمی دابەزینە لە ئەگەری بەردەوامی توندکردنەوەدا، نەک کاردانەوەی ڕۆژی بڕیارەکە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "مەزەندەکانی هەستیاری لە قۆناغە مێژووییەکان بە پێکهاتەی جیاوازی بازاڕەوە بەدەستهاتوون؛ بە یەکسان دانانی کاریگەری بەرزکردنەوە و کەمکردنەوەی ڕێژەی سوود ئاسانکارییەکی زیادەیە و کۆنیشانی ڕاستەقینە دەکرێت لە ڕژێمی دابەزیندا گەورەتر بێت.",
+      "ڕێژەی درێژخایەنی مەزەندەکراو خۆی گۆڕاوە؛ لیژنەکە لە هەمان کۆبوونەوەدا لە 3.2 بۆ 3.4 لەسەد بەرزیکردەوە، کەواتە مەودای هەڵوێستی سیاسەت بە پێداچوونەوەیەک دەگۆڕێت.",
+      "نەخشە خشتەییەکان وەک سووڕی FOMC دوای بڵاوکردنەوەی گشتی ڕەنگە لاواز ببن و نابێت ببنە یاسایەکی میکانیکی. ئەم بابەتە فێرکارییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "خاڵی ناوەندی مەودای ڕێژەی سوود و مەوداکەی لە ڕێژەی درێژخایەنم ژماردووە.",
+    "ڕێڕەوی ناوەندی پێشبینییەکانی لیژنەم لەگەڵ ڕێژەی سوودی ئێستا بەراورد کردووە.",
+    "بەشی چاوەڕواننەکراوی بڕیارەکەم لە بەشی پێشبینیکراو جیا کردووەتەوە.",
+    "ڕژێمی بەرزبوونەوە یان دابەزینی بازاڕم بە یاسایەکی جێگیر دیاری کردووە.",
+    "گۆڕانی VIX وەک نیشاندەری کەناڵی مەترسی-لێدزینەوە چاودێری دەکەم."
+   ],
+   "mistakes": [
+    "پاڵپێوەنانی تەواوی جووڵەی پێنوێنەکە بۆ بڕیاری ڕێژەی سوود، بەبێ جیاکردنەوەی بەشی سەرسوڕمان.",
+    "بە یەکسان دانانی کاریگەری توندکردنەوە لە بازاڕی بەرزبوونەوە و دابەزیندا.",
+    "جێگیر دانانی ڕێژەی بێلایەن لە ژماردنی هەڵوێستی سیاسەتدا.",
+    "گۆڕینی نەخشە خشتەییەکانی کۆبوونەوەکان بۆ یاسایەکی مامەڵەی میکانیکی."
+   ],
+   "terms": [
+    [
+     "Monetary Policy Regime",
+     "دۆخی جێگیری سیاسەتی نەختینەیی کە بە ئاڕاستەی گۆڕانی ڕێژەی سوود، مەودا لە ڕێژەی بێلایەن و ئاستی پێشبینیکراوبوونی بڕیارەکان پێناسە دەکرێت."
+    ],
+    [
+     "Markov-switching Model",
+     "مۆدێلێک کە قازانج لە چەند ڕژێمێکی شاراوەدا بە ئەگەرەکانی گواستنەوەی دیاریکراو وەسف دەکات."
+    ],
+    [
+     "Monetary Policy Surprise",
+     "بەشی چاوەڕواننەکراوی بڕیاری ڕێژەی سوود بەراورد بە چاوەڕوانی پێشووی بازاڕ."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2103,5 +2273,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:17:44+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:17:49+00:00"
+  }
  }
 }

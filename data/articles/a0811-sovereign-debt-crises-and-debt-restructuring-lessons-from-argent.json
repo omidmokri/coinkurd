@@ -442,6 +442,86 @@
      "جیاوازیی سوودی قەرزەکانی دەوڵەتێک لەگەڵ قەرزە بێ مەترسییە هاوتەریبەکان کە قەرەبووی نکۆڵیکردن و قەرەبووی مەترسی لەخۆ دەگرێت."
     ]
    ]
+  },
+  "en": {
+   "title": "Sovereign Debt Crises and Debt Restructuring: Lessons from Argentina, Sri Lanka, and Ghana",
+   "dek": "Learn how sovereign debt restructuring determines bondholder losses, why \"nominal haircut\" is not equivalent to economic loss, and why the market, contrary to popular belief, does not forget a default; by reviewing three cases and performing step-by-step calculations on December 2026 data.",
+   "sections": [
+    {
+     "h": "Context: Three Countries, Three Stages of a Cycle",
+     "t": [
+      "On December 15, the IMF released approximately $900 million upon completing the review of Argentina's $20 billion program, bringing total disbursements to about $16.7 billion; meanwhile, Argentina faces approximately $25 billion in debt obligations in 2027.",
+      "Sri Lanka, which defaulted in April 2022, received approximately $340 million on December 3 following the approval of the seventh review, bringing total program resources to about $2.7 billion. Ghana, which suspended external debt payments in December 2022, must pay $590 million in Eurobonds on January 2, 2027, and another $580 million on July 2, and has signed agreements with 16 out of 24 bilateral creditors.",
+      "The global backdrop is also restrictive: according to site data, the U.S. 10-year Treasury yield was 5.02% on December 21, and the Dollar Index was 106.16 with a one-year growth of 7.85%; a combination that keeps the dollar-denominated financing costs for emerging economies high."
+     ]
+    },
+    {
+     "h": "Concept: Default, Restructuring, and Bond \"Haircuts\"",
+     "t": [
+      "A sovereign default occurs when a government stops paying the principal or interest on its external debt. Because a government's assets cannot be seized like those of a corporation, resolving a crisis involves debt restructuring: exchanging old bonds for new ones with lower principal, longer maturities, or lower coupons.",
+      "Investor loss or haircut has two definitions: nominal haircut, which is the percentage reduction in principal, and present value haircut, which also measures the impact of maturity extensions and coupon reductions. In recent cases, the design of new bonds, such as GDP-linked bonds, has tied the final haircut to the future performance of the economy."
+     ]
+    },
+    {
+     "h": "Research Evidence: The Market Does Not Forget",
+     "t": [
+      "Cruces and Trebesch in the American Economic Journal: Macroeconomics (2013) built the first comprehensive database of investor losses in all restructurings with banks and external bondholders from 1970 to 2010, covering 180 cases in 68 countries, and showed that restructuring with larger haircuts is associated with higher spreads and a longer period of exclusion from capital markets; contrary to the belief that the market \"forgives and forgets.\"",
+      "Longstaff, Pan, Pedersen, and Singleton showed that most sovereign credit risk depends on global factors: a principal component explains 64% of spread changes, and on average, about one-third of the spread is a risk premium rather than the probability of default.",
+      "Cantor and Packer found that the six main factors for a country's credit rating are per capita income, growth, inflation, external debt, level of development, and default history, and showed that ratings, especially below investment grade, affect bond yields independently of public information. \"Default history\" in this list is the market's memory."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Metrics for Reading a Debt Case",
+     "t": [
+      "Maturity Wall: Compare next year's obligations with available resources (reserves, IMF disbursements, swap lines).",
+      "Restructuring Quality: Read nominal haircut, maturity extension, and growth-linked conditions separately; a larger haircut means a higher cost of return.",
+      "Global Factor: Before attributing spread changes to domestic news, examine U.S. Treasury yields and the Dollar Index.",
+      "Spread Decomposition: Part of the spread is a risk premium; to estimate the implied probability of default, divide only the expected portion by the loss rate."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Haircut, Maturity Wall, and Implied Probability of Default",
+     "t": [
+      "Step 1, Ghana: A 37% haircut on approximately $13 billion in bonds means a nominal reduction of about $4.81 billion and a remaining $8.19 billion. Ghana's 2027 Eurobond obligation is 590 plus 580, totaling 1170 million dollars.",
+      "Step 2, Sri Lanka: A 28% nominal haircut on $12.5 billion equals $3.5 billion; if growth-linked conditions increase it to about 40%, the reduction reaches $5 billion and the difference reaches $1.5 billion.",
+      "Step 3, Argentina: Of the $20 billion program, $3.3 billion remains undisbursed, while the 2027 obligation is about $25 billion, which is about 1.50 times the total IMF disbursements to date.",
+      "Step 4, Implied Probability of Default with a Hypothetical Spread: Assume a country's bond spread is 600 basis points. By setting aside about one-third as a risk premium, 400 basis points remain as the expected portion; with a loss rate equal to Ghana's 37% haircut, the implied annual probability of default is about 10.81%. The total yield of these hypothetical bonds becomes 5.02 plus 6, which is 11.02%."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Nominal haircuts usually underestimate the actual loss because maturity extensions and coupon reductions decrease the present value more significantly. On the other hand, decomposing the spread into risk premium and probability of default is model-dependent, and the one-third ratio is a historical average, not a fixed number for every country.",
+      "Early repayment or IMF review approval does not mean the end of risk; future obligations, dollar conditions, and the long-term consequences of haircuts remain decisive. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Compare next year's maturity obligations with available resources.",
+    "Calculate nominal haircut and present value haircut separately.",
+    "Read the growth-linked conditions in new bonds.",
+    "Separate the impact of U.S. Treasury yields and the Dollar Index from domestic news.",
+    "Follow the status of agreements with bilateral creditors."
+   ],
+   "mistakes": [
+    "Equating the spread with the probability of default without deducting the risk premium.",
+    "Assuming that after restructuring, the cost of borrowing immediately returns to normal.",
+    "Ignoring the global factor in the movement of emerging market spreads."
+   ],
+   "terms": [
+    [
+     "Haircut",
+     "The percentage loss of bondholders in a restructuring, in the form of principal reduction (nominal) or present value reduction."
+    ],
+    [
+     "Sovereign Default",
+     "Suspending the payment of principal or interest on government debt to creditors."
+    ],
+    [
+     "Sovereign Spread",
+     "The difference between a government bond's yield and a comparable risk-free bond, which includes default compensation and risk premium."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1637,6 +1717,11 @@
    "by": "gemini",
    "from": "fa",
    "at": "2026-12-23T20:58:03+00:00"
+  },
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:03:27+00:00"
   }
  }
 }

@@ -400,6 +400,180 @@
      "توهم تورمی؛ خطای سرمایه‌گذاران در جداکردن رشد اسمی و واقعی سود که به قیمت‌گذاری نادرست می‌انجامد."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring the impact of inflation news on consumer and retail stocks",
+   "dek": "Learn how to extract the \"inflation surprise\" from the CPI report, decompose it into the three channels of discount rate, real household income, and retailer profit margin, and assess its impact on consumer stocks with a clear event study and step-by-step calculation using November 2026 data.",
+   "sections": [
+    {
+     "h": "Context: Negative monthly CPI, core inflation higher than expected",
+     "t": [
+      "The U.S. Bureau of Labor Statistics (BLS) report on December 10 showed that the headline Consumer Price Index fell 0.1% in November, but the annual rate remains at 3.7%. Core inflation (excluding food and energy) was 0.2% monthly and 2.9% annually; the annual core figure was released higher than the market's 2.8% expectation.",
+      "The report's details are more important for the consumer sector than the headline number: annual core goods inflation was only 0.69% and core services inflation was 3.58%. One day before the release, the Federal Reserve raised the target rate range by 0.25 percentage points to 4.00%–4.25%.",
+      "In the week ending December 18, the consumer discretionary fund XLY lagged SPY by about 1.51 percentage points, and Nike fell 2.7% in pre-market trading after an 11% drop in quarterly revenue to 11.02 billion USD; in contrast, the S&P 500 rose 5.22% in the week ending December 21."
+     ]
+    },
+    {
+     "h": "Concept: Inflation surprise and the three transmission channels to consumer stocks",
+     "t": [
+      "The market does not react to the released number, it reacts to the \"surprise\": the difference between the actual figure and the consensus expectation. Pearce & Roley based their work on exactly this and used the announced inflation data to measure the impact of unanticipated inflation.",
+      "Discount rate channel: A positive surprise reinforces expectations of higher interest rates and reduces the present value of distant cash flows; consumer growth stocks with longer duration are more sensitive.",
+      "Real income channel: When prices rise faster than wages, household discretionary budgets shrink, and sales of non-essential goods suffer sooner than essential goods.",
+      "Profit margin channel: A retailer sells goods at goods inflation but pays wages, rent, and freight at services inflation; the gap between these two tests pricing power.",
+      "“A consumer economy stands on a single pillar: people's confidence in next month's paycheck. When that pillar shakes, no interest rate can keep spending on its feet.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Firm characteristics, inflation illusion, and consumer sentiment",
+     "t": [
+      "Pearce & Roley showed that the impact of unanticipated inflation on stock returns depends mainly on variable firm characteristics, and the debt-to-equity ratio plays a special role in the intensity of the reaction; thus, two retailers with similar sales can react differently to the same inflation news.",
+      "Campbell & Vuolteenaho, in testing the \"inflation illusion\" hypothesis, reported that investors misestimate real earnings growth by extrapolating past nominal growth, and the level of inflation explains nearly 80% of the time-series variation in market mispricing.",
+      "Newell, Harvey, et al. showed that unexpected inflation is bad news for traditional assets like stocks and bonds. Lemmon & Portniaguina also found that sentiment measured by consumer confidence predicts the returns of small-cap stocks and stocks with low institutional ownership; meaning the sentiment channel is stronger in the smaller-cap layer of the consumer sector."
+     ]
+    },
+    {
+     "h": "Analytical framework: CPI event study for the consumer sector",
+     "t": [
+      "Step 1: Construct the surprise with the full decimal figure, not the rounded figure; and calculate it separately for the headline, core, and goods and services components.",
+      "Step 2: Define abnormal return as the consumer basket return minus the headline index return in a short window around the release to eliminate the general market effect.",
+      "Step 3: Control for the change in 10-year bond yields in the same window to separate the share of the discount rate channel from fundamental channels.",
+      "Step 4: Compare each company's sensitivity with its characteristics (leverage, share of goods in sales, gross margin); the same factors that Pearce & Roley found to be decisive.",
+      "Track the gap between services and goods inflation as an indicator of cost pressure on retailer margins; this gap is often more telling than the headline number."
+     ]
+    },
+    {
+     "h": "Example using today's data: From the November surprise to a retailer's margin",
+     "t": [
+      "Step 1, size of surprise: Annual core inflation of 2.9% versus the 2.8% expectation means a 0.1 percentage point surprise. The monthly decimal core figure was 0.245%; against the 0.2% expectation, the monthly surprise is 0.045 percentage points.",
+      "Step 2, cost and price gap: Core services inflation is 3.58% and core goods inflation is 0.69%; the 2.89 percentage point gap shows that the retailer's service costs are rising faster than the selling price of goods.",
+      "Step 3, hypothetical retailer: Sales of 1000 units (hypothetical) and a gross margin of 40.8% (same as Nike's margin) means cost of goods sold is 592 and gross profit is 408. With operating expenses of 300 units (hypothetical), operating profit is 108 and the operating margin is 10.8%.",
+      "Step 4, one year at these rates: If the selling price and cost of goods grow by 0.69% and operating expenses grow by 3.58%, sales become 1006.9, cost of goods sold 596.08, and operating expenses 310.74; operating profit reaches 100.08, meaning a 7.33% decrease, and the operating margin falls to 9.94%.",
+      "Step 5, rate channel: The 10-year bond yield is 5.02% and the one-year household inflation expectation in the Michigan survey is 3.5%; the 1.52 percentage point difference is a rough approximation of the real rate at which consumer growth stocks like Amazon are discounted. Despite this, Amazon has had an 18.9% return in one year."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "Coinciding events: The Federal Reserve rate hike was one day before the CPI; if you open the event window too wide, the effect of the two news items blends together and the estimated sensitivity becomes invalid.",
+      "Data quality: The goods and services component report for November does not have the previous month's annual figure because the government shutdown in October 2025 disrupted collection; read the year-over-year comparison of these months with caution.",
+      "The example in steps 3 and 4 is hypothetical and assumes the retailer makes no price or cost adjustments; in practice, inventory management, product mix, and discounts change the result. Past sensitivity is also no guarantee of future reaction. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have calculated the surprise with the full decimal figure and separately for the headline, core, goods, and services.",
+    "I have measured the abnormal return relative to the headline index and in a short window.",
+    "I have controlled for the change in 10-year bond yields to isolate the discount rate channel.",
+    "I have included each company's leverage and gross margin in interpreting sensitivity.",
+    "I have excluded concurrent events like the Federal Reserve meeting from the sample."
+   ],
+   "mistakes": [
+    "Reacting to the negative headline number, ignoring core inflation higher than expected.",
+    "Treating all consumer stocks as the same, while debt structure changes the reaction.",
+    "Attributing a stock's decline to inflation news when the company's own earnings report was released simultaneously.",
+    "Generalizing the result of a single event into a trading rule without a sufficient sample."
+   ],
+   "terms": [
+    [
+     "Inflation Surprise",
+     "Inflation surprise; the difference between the released inflation figure and the market's consensus expectation before the release."
+    ],
+    [
+     "Pricing Power",
+     "Pricing power; a company's ability to pass cost increases to the customer without losing sales volume."
+    ],
+    [
+     "Inflation Illusion",
+     "Inflation illusion; investors' error in separating nominal and real earnings growth, which leads to mispricing."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی کاریگەریی هەواڵە هەڵاوسانییەکان لەسەر پشکەکانی بەکاربەر و فرۆشتنی تاکەکەسی",
+   "dek": "فێربە چۆن «سەرسوڕمانی هەڵاوسان» لە ڕاپۆرتی CPI دەربهێنیت، دابەشی بکەیت بۆ سێ کەناڵی ڕێژەی داشکاندن، داهاتی ڕاستەقینەی خێزان و قەراغی قازانجی فرۆشیاری تاکەکەسی، و کاریگەرییەکەی لەسەر پشکەکانی بەکاربەر بە لێکۆڵینەوەیەکی ڕوونی ڕووداو و ژماردنی هەنگاو بە هەنگاو لەسەر داتای تشرینی دووەمی 2026 هەڵبسەنگێنیت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: CPIی مانگانەی نەرێنی، هەڵاوسانی بنەڕەتی لەوەی چاوەڕوان دەکرا بەرزترە",
+     "t": [
+      "ڕاپۆرتی ئیدارەی ئاماری کاری ئەمریکا (BLS) لە 10ی کانوونی یەکەم نیشانی دا کە کۆی ئیندێکسی نرخی بەکاربەر لە تشرینی دووەمدا 0.1 لەسەد دابەزیوە، بەڵام ڕێژەی ساڵانە هێشتا 3.7 لەسەدە. هەڵاوسانی بنەڕەتی (بەبێ خۆراک و وزە) مانگانە 0.2 لەسەد و ساڵانە 2.9 لەسەد بوو؛ ژمارەی ساڵانەی بنەڕەتی لەوەی بازاڕ چاوەڕوانی دەکرد کە 2.8 لەسەد بوو، بەرزتر بڵاوکرایەوە.",
+      "وردەکارییەکانی ڕاپۆرتەکە بۆ بەشی بەکاربەر لە ژمارەی کۆی گشتی گرنگترە: هەڵاوسانی ساڵانەی کاڵای بنەڕەتی تەنیا 0.69 لەسەد و هەڵاوسانی خزمەتگوزارییە بنەڕەتییەکان 3.58 لەسەد بوو. ڕۆژێک پێش بڵاوکردنەوەکە، فیدراڵ ڕیزێڤ مەودای ڕێژەی ئامانجی 0.25 یەکەی سەدی بەرز کردەوە و گەیاندیە 4.00 بۆ 4.25 لەسەد.",
+      "لە هەفتەی کۆتاییهاتوو بە 18ی کانوونی یەکەم، سندوقی بەکاربەری هەڵبژاردەیی XLY نزیکەی 1.51 یەکەی سەدی لە SPY دواکەوت و نایکی دوای دابەزینی 11 لەسەدی داهاتی وەرزی بۆ 11.02 ملیار دۆلار، لە مامەڵەکانی پێش بازاڕدا 2.7 لەسەد دابەزی؛ لە بەرامبەردا، S&P 500 لە هەفتەی کۆتاییهاتوو بە 21ی کانوونی یەکەم 5.22 لەسەد بەرز بووەوە."
+     ]
+    },
+    {
+     "h": "چەمک: سەرسوڕمانی هەڵاوسان و سێ کەناڵی گواستنەوە بۆ پشکەکانی بەکاربەر",
+     "t": [
+      "بازاڕ کاردانەوە بۆ ژمارەی بڵاوکراوە نیشان نادات، بەڵکو کاردانەوە بۆ «سەرسوڕمان» نیشان دەدات: جیاوازی نێوان ژمارەی ڕاستەقینە و چاوەڕوانی کۆدەنگی. پیرس و ڕۆلی (Pearce & Roley) بە وردی ئەمەیان کردە بنەما و بۆ پێوانەکردنی کاریگەریی هەڵاوسانی پێشبینینەکراو لە داتای هەڵاوسانی ڕاگەیەندراو کەڵکیان وەرگرت.",
+      "کەناڵی ڕێژەی داشکاندن: سەرسوڕمانی ئەرێنی چاوەڕوانیی ڕێژەی سووی بەرزتر بەهێز دەکات و بەهای ئێستای تێچووی نەختینەی دوورەدەست کەمدەکاتەوە؛ پشکە گەشەسەندووەکانی بەکاربەر بە ماوەی (duration) درێژترەوە هەستیارترن.",
+      "کەناڵی داهاتی ڕاستەقینە: کاتێک نرخەکان خێراتر لە مووچە گەشە دەکەن، بوودجەی هەڵبژاردەیی خێزان بچووک دەبێتەوە و فرۆشتنی کاڵای ناپێویست زووتر لە کاڵای بنەڕەتی زیانی پێ دەگات.",
+      "کەناڵی قەراغی قازانج: فرۆشیاری تاکەکەسی کاڵا بە هەڵاوسانی کاڵایی دەفرۆشێت بەڵام مووچە، کرێ و گواستنەوە بە هەڵاوسانی خزمەتگوزاری دەدات؛ جیاوازی ئەم دووانە، هێزی نرخداینان (pricing power) تاقی دەکاتەوە.",
+      "«ئابووریی بەکاربردن لەسەر یەک پایە وەستاوە: دڵنیایی خەڵک بە مووچەی مانگی داهاتوو. کە ئەم پایەیە بلەرزێت، هیچ ڕێژەیەکی سوود ناتوانێت کڕین بە پێوە ڕابگرێت.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: تایبەتمەندی کۆمپانیا، خەیاڵی هەڵاوسانی و هەستەکانی بەکاربەر",
+     "t": [
+      "پیرس و ڕۆلی نیشانیان دا کە کاریگەریی هەڵاوسانی پێشبینینەکراو لەسەر قازانجی پشکەکان بە پلەی یەکەم بەستراوەتەوە بە تایبەتمەندییە گۆڕاوەکانی کۆمپانیا و ڕێژەی قەرز بە سەرمایەی خاوەن پشک ڕۆڵێکی تایبەتی لە توندی کاردانەوەکەدا هەیە؛ کەواتە دوو فرۆشیاری تاکەکەسی بە فرۆشتنی هاوشێوە دەتوانن کاردانەوەی جیاوازیان بۆ هەواڵێکی هەڵاوسانی هەبێت.",
+      "کامپبێڵ و ڤۆڵتێناهۆ (Campbell & Vuolteenaho) لە تاقیکردنەوەی گریمانەی «خەیاڵی هەڵاوسانی» ڕایانگەیاند وەبەرهێنەران گەشەی ڕاستەقینەی قازانج بە هەڵە لەگەڵ دەرئەنجامگیری گەشەی ناوی ڕابردوو تێکەڵ دەکەن و ئاستی هەڵاوسان نزیکەی 80 لەسەدی گۆڕانکارییە کاتییەکانی نرخداینانی هەڵەی بازاڕ ڕوون دەکاتەوە.",
+      "نێڤیل، هارڤی و هاوکارانی نیشانیان دا هەڵاوسانی چاوەڕواننەکراو بۆ داراییە نەریتییەکان وەک پشک و قەواڵە هەواڵێکی خراپە. لێمۆن و پۆرتنیاگینا (Lemmon & Portniaguina) هەروەها بۆیان دەرکەوت هەستە پێوراوەکان بە متمانەی بەکاربەر قازانجی پشکە بچووکەکان و پشکەکان بە خاوەندارێتی دامەزراوەیی کەم پێشبینی دەکەن؛ واتە کەناڵی هەستەکان لە چینی بچووکتر لە بەشی بەکاربەر بەهێزترە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: لێکۆڵینەوەی ڕووداوی CPI بۆ بەشی بەکاربەر",
+     "t": [
+      "هەنگاوی یەکەم، سەرسوڕمانەکە بە ژمارەی تەواوی دەیی دروست بکە، نەک ژمارەی خڕکراوە؛ و بۆ سەردێڕ، بنەڕەت و پێکهاتەکانی کاڵا و خزمەتگوزاری بە جیا حسابی بکە.",
+      "هەنگاوی دووەم، قازانجی نائاسایی بە قازانجی سەبەتەی بەکاربەر کەمکردنی قازانجی ئیندێکسی کۆی گشتی لە پەنجەرەیەکی کورت لە دەوروبەری بڵاوکردنەوەکە پێناسە بکە تا کاریگەریی گشتی بازاڕ بسڕێتەوە.",
+      "هەنگاوی سێیەم، گۆڕانی قازانجی قەواڵەی دە ساڵە لە هەمان پەنجەرەدا کۆنتڕۆڵ بکە تا پشکی کەناڵی ڕێژەی داشکاندن لە کەناڵە بنەڕەتییەکان جیا بکرێتەوە.",
+      "هەنگاوی چوارەم، هەستیاری هەر کۆمپانیایەک بە تایبەتمەندییەکانی (قەرز، پشکی کاڵا لە فرۆشتن، قەراغی قازانجی گشتی) بەراورد بکە؛ هەمان شتێک کە پیرس و ڕۆلی بە دیاریکەر دۆزییانەوە.",
+      "جیاوازی هەڵاوسانی خزمەتگوزاری و کاڵا وەک ئیندێکسی فشاری تێچوون لەسەر قەراغی فرۆشیارانی تاکەکەسی بەدواداچوون بکە؛ ئەم جیاوازییە زۆرجار لە ژمارەی سەردێڕ ڕوونترە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لە سەرسوڕمانی تشرینی دووەم تا قەراغی قازانجی فرۆشیارێکی تاکەکەسی",
+     "t": [
+      "هەنگاوی 1، قەبارەی سەرسوڕمان: هەڵاوسانی ساڵانەی بنەڕەتی 2.9 لەسەد لە بەرامبەر چاوەڕوانی 2.8 لەسەد واتە سەرسوڕمانی 0.1 یەکەی سەدی. ژمارەی مانگانەی دەیی بنەڕەتی 0.245 لەسەد بوو؛ لە بەرامبەر چاوەڕوانی 0.2 لەسەد، سەرسوڕمانی مانگانە 0.045 یەکەی سەدییە.",
+      "هەنگاوی 2، جیاوازی تێچوون و نرخ: هەڵاوسانی خزمەتگوزاری بنەڕەتی 3.58 لەسەد و کاڵاکانی بنەڕەتی 0.69 لەسەد بوو؛ جیاوازی 2.89 یەکەی سەدی نیشان دەدات تێچووی خزمەتگوزاریی فرۆشیار خێراتر لە نرخی فرۆشتنی کاڵا بەرز دەبێتەوە.",
+      "هەنگاوی 3، فرۆشیاری گریمانەیی: فرۆشتنی 1000 یەکە (گریمانەیی) و قەراغی قازانجی گشتی 40.8 لەسەد (هاوتای قەراغی قازانجی نایکی) واتە تێچووی تەواوبوو 592 و قازانجی گشتی 408. بە تێچووی کارگێڕی 300 یەکە (گریمانەیی)، قازانجی کارگێڕی 108 و قەراغی کارگێڕی 10.8 لەسەد دەبێت.",
+      "هەنگاوی 4، ساڵێک بە هەمان ڕێژەکان: ئەگەر نرخی فرۆشتن و تێچووی کاڵا بە 0.69 لەسەد و تێچووی کارگێڕی بە 3.58 لەسەد گەشە بکەن، فرۆشتن دەبێتە 1006.9، تێچووی تەواوبوو 596.08 و تێچووی کارگێڕی 310.74 دەبێت؛ قازانجی کارگێڕی دەگاتە 100.08، واتە 7.33 لەسەد دابەزین، و قەراغی کارگێڕی بۆ 9.94 لەسەد دادەبەزێت.",
+      "هەنگاوی 5، کەناڵی ڕێژە: قازانجی قەواڵەی دە ساڵە 5.02 لەسەد و چاوەڕوانی هەڵاوسانی یەک ساڵەی خێزان لە ڕاپرسی میشیگان 3.5 لەسەد بوو؛ جیاوازی 1.52 یەکەی سەدی نزیکەی خاوی ڕێژەی ڕاستەقینەیە کە پشکە گەشەسەندووەکانی بەکاربەر وەک ئەمازۆن پێی داشکاندنیان بۆ دەکرێت. ئەمازۆن سەرەڕای ئەمە، لە ساڵێکدا 18.9 لەسەد قازانجی هەبووە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "هاوکاتی ڕووداوەکان: بەرزکردنەوەی ڕێژەی فیدراڵ ڕیزێڤ ڕۆژێک پێش CPI بوو؛ ئەگەر پەنجەرەی ڕووداوەکە زۆر بکەیتەوە، کاریگەریی دوو هەواڵەکە تێکەڵ دەبێت و هەستیاری پێشبینیکراو بێ متمانە دەبێت.",
+      "کوالیتی داتا: ڕاپۆرتی پێکهاتەکانی کاڵا و خزمەتگوزاری بۆ تشرینی دووەم ژمارەی ساڵانەی مانگی پێشووی نییە، چونکە پشووی حکومەت لە تشرینی یەکەم 2025 کۆکردنەوەکەی تێکدا؛ بەراوردی ساڵ بە ساڵی ئەم مانگانە بە وریاییەوە بخوێنەرەوە.",
+      "نموونەی هەنگاوی 3 و 4 گریمانەییە و گریمانە دەکات فرۆشیار هیچ دەستکارییەکی نرخ یان تێچوون ناکات؛ لە پراکتیکدا بەڕێوەبردنی کۆگا، تێکەڵەی بەرهەم و داشکاندنەکان ئەنجامەکە دەگۆڕن. هەستیاری ڕابردوویش گەرەنتییەک بۆ کاردانەوەی داهاتوو نییە. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "سەرسوڕمانەکەم بە ژمارەی تەواوی دەیی و بە جیا بۆ سەردێڕ، بنەڕەت، کاڵا و خزمەتگوزاری ژماردووە.",
+    "قازانجی نائاساییم بەراورد بە ئیندێکسی کۆی گشتی و لە پەنجەرەیەکی کورتدا پێوانە کردووە.",
+    "گۆڕانی قازانجی قەواڵەی دە ساڵەم بۆ جیاکردنەوەی کەناڵی ڕێژەی داشکاندن کۆنتڕۆڵ کردووە.",
+    "قەرز و قەراغی قازانجی گشتی هەر کۆمپانیایەکم لە لێکدانەوەی هەستیاریدا لەبەرچاو گرتووە.",
+    "ڕووداوە هاوکاتەکان وەک کۆبوونەوەی فیدراڵ ڕیزێڤم لە نموونەکە جیا کردووەتەوە."
+   ],
+   "mistakes": [
+    "کاردانەوە بۆ ژمارەی سەردێڕی نەرێنی، بەبێ ئاگاداری لە هەڵاوسانی بنەڕەتی کە لەوەی چاوەڕوان دەکرا بەرزترە.",
+    "بە یەک چاو سەیرکردنی هەموو پشکەکانی بەکاربەر، لە کاتێکدا پێکهاتەی قەرز کاردانەوەکە دەگۆڕێت.",
+    "پاڵدانی دابەزینی پشکێک بۆ هەواڵی هەڵاوسانی، کاتێک ڕاپۆرتی قازانجی خودی کۆمپانیاکە هاوکات بڵاوکراوەتەوە.",
+    "گشتاندنی ئەنجامی ڕووداوێکی تاکەکەسی بۆ بنەمای مامەڵەکردن بەبێ نموونەی پێویست."
+   ],
+   "terms": [
+    [
+     "Inflation Surprise",
+     "سەرسوڕمانی هەڵاوسان؛ جیاوازی ژمارەی بڵاوکراوەی هەڵاوسان لەگەڵ چاوەڕوانی کۆدەنگی بازاڕ پێش بڵاوکردنەوە."
+    ],
+    [
+     "Pricing Power",
+     "هێزی نرخداینان؛ توانای کۆمپانیا بۆ گواستنەوەی بەرزبوونەوەی تێچوون بۆ کڕیار بەبێ لەدەستدانی قەبارەی فرۆشتن."
+    ],
+    [
+     "Inflation Illusion",
+     "خەیاڵی هەڵاوسانی؛ هەڵەی وەبەرهێنەران لە جیاکردنەوەی گەشەی ناوی و ڕاستەقینەی قازانج کە دەبێتە هۆی نرخداینانی هەڵە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2159,5 +2333,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:17:48+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:17:54+00:00"
+  }
  }
 }

@@ -363,6 +363,168 @@
      "اختلاف بازده اوراق بلندمدت و کوتاه‌مدت، مانند 10 ساله منهای 2 ساله."
     ]
    ]
+  },
+  "en": {
+   "title": "Analyzing Financial Stock Behavior in Yield Curve and Credit Cycles",
+   "dek": "Learn how to analyze financial stock behavior on a two-dimensional map of the yield curve slope and credit spread, and use deposit betas and December 2026 data to isolate the rate channel and credit channel in bank stock declines.",
+   "sections": [
+    {
+     "h": "Context: The worst bank stock decline in decades and a flat yield curve",
+     "t": [
+      "The KBE bank fund fell for 12 consecutive sessions through mid-December, losing 13 percent; an unprecedented record for this fund. Its distance from the 52-week high reached 21.8 percent, and for the KRE regional bank fund, it reached 22.6 percent, while the S&P 500 was only 11.0 percent off its high. Simultaneously, the 10-year yield was 4.90 percent and only 0.18 percentage points above the 2-year yield; Reuters described this as the flattest curve in two years and estimated S&P 500 financial earnings growth in 2027 at 7.5 percent versus 17.7 percent in 2026.",
+      "Signs of stress are also visible in the credit market: the US high-yield bond spread widened by 71 basis points since late October to 385, the investment-grade spread rose 15 basis points to 101, and the gap between CCC and BB bonds reached 1150 basis points, the highest in three years. The 10-year yield in the site data for December 21 is recorded at 5.02 percent, and the S&P 500 rose 5.22 percent in the week ending on the same day; whether this recovery has reached bank stocks must be measured with post-mid-December data."
+     ]
+    },
+    {
+     "h": "Concept: The two-dimensional map of the yield curve cycle and credit cycle",
+     "t": [
+      "Financial stocks are simultaneously exposed to two cycles. The yield curve cycle (curve slope) determines the maturity transformation margin: banks take short-term deposits and provide long-term loans. The credit cycle (credit spread) measures the cost of loan losses and the risk-taking capacity of intermediaries. Combining these two creates a four-quadrant map: steepening accompanied by spread tightening is the most favorable quadrant, and flattening accompanied by spread widening is the least favorable.",
+      "This week's data places financial stocks in the second quadrant, i.e., a flat curve and widening spreads. An analyst who follows only one of the two axes misses half the picture.",
+      "“The biggest forecasting mistake is extending a curve in a straight line; the market's future is less a continuation of today than an answer to today's excesses.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: From maturity mismatch to Excess Bond Premium",
+     "t": [
+      "Flannery and James showed in the Journal of Finance that the returns of bank and savings institution stocks are correlated with interest rate changes, and this co-movement is positively related to the magnitude of the maturity gap between nominal assets and liabilities. English, Van den Heuvel, and Zakrajšek also found that bank stock prices fall significantly after an unexpected increase in the level or slope of the yield curve, and this reaction is greater in banks reliant on core deposits.",
+      "Drechsler, Savov, and Schnabl, using data from January 1984 to December 2017, show that the interest expense beta is on average 0.345 and the interest income beta is 0.351; the net interest margin of the entire banking system has always remained in the narrow range of 2.2 to 3.8 percent, and a 100-basis-point rate shock reduces the net value of banks by only 4.2 percent. This means that deposits largely hedge rate risk.",
+      "On the credit axis, Gilchrist and Zakrajšek decomposed the credit spread into the expected default risk component and the \"Excess Bond Premium,\" showing that an increase in the excess premium reflects a decrease in the risk-taking capacity of the financial sector, which leads to a contraction in credit supply and economic weakening."
+     ]
+    },
+    {
+     "h": "Analytical framework: Separating the rate channel from the credit channel",
+     "t": [
+      "Step one, measure the rate channel with deposit betas: the difference between income and interest expense betas shows the sensitivity of the interest margin to rate changes. Step two, attribute the decline in stock prices that the rate channel does not explain to the credit channel and earnings expectations. Step three, track the relative change in high-yield and investment-grade spreads alongside analyst earnings revisions. If the stock decline is much larger than the rate channel estimate, the market is pricing in the credit cycle, not just the yield curve.",
+      "A supplementary metric is the financial sector earnings yield versus the 10-year Treasury yield. The P/E of the financial sector in the S&P Dow Jones Indices dashboard was 16.7 at the end of November; the small gap between earnings yield and risk-free yield reduces the valuation margin of safety against the credit cycle."
+     ]
+    },
+    {
+     "h": "Example using today's data: Decomposing the bank stock decline",
+     "t": [
+      "Step 1, curve slope: With a 10-year yield of 4.90 percent and a gap of 0.18, the 2-year yield was approximately 4.72 percent.",
+      "Step 2, interest margin sensitivity: The difference between income and expense betas is 0.006; meaning for every 100-basis-point rate change, the net interest margin shifts on average by only about 0.6 basis points.",
+      "Step 3, comparison with the rate channel: If every 100-basis-point rate shock reduces net value by 4.2 percent, the 21.8 percent decline of KBE from its high is equivalent to a shock of about 5.19 times a 100-basis-point shock; a figure much larger than the actual change in rates, which shows that the bulk of the decline came from the credit channel and earnings expectations.",
+      "Step 4, credit channel: The high-yield spread before widening was 314 basis points, and the 71-point increase means a 22.61 percent relative growth; for investment grade, from 86 to 101, it means 17.44 percent. The reduction in financial earnings growth expectations from 17.7 to 7.5 percent is also a 10.2 percentage point drop.",
+      "Step 5, valuation: The financial sector earnings yield with a P/E of 16.7 is about 5.99 percent, which is only 0.97 percentage points higher than the 10-year yield of 5.02 percent. The relative performance of KRE has also been 11.6 percentage points worse than the S&P 500."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Deposit betas are historical averages and can rise rapidly during periods of intense competition for deposits, such as deposit outflows to money market funds; in that case, the natural hedge of the interest margin weakens. Also, the step 3 decomposition is approximate and ignores differences in periods, leverage, and the asset composition of banks.",
+      "The high-yield credit spread mostly measures non-financial companies and does not show all bank loan losses; furthermore, the financial sector includes insurance, brokerage, and asset management, which have different sensitivities to the curve slope. The result of one sub-industry should not be generalized to the entire sector.",
+      "This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record the 2-to-10-year curve slope every week.",
+    "Track high-yield and investment-grade spreads together.",
+    "Extract the bank's deposit beta and interest income beta from the financial report.",
+    "Decompose the price decline into the rate channel and the credit channel.",
+    "Compare analyst earnings growth revisions with the stock price."
+   ],
+   "mistakes": [
+    "Attributing every bank stock decline to the yield curve slope.",
+    "Assuming the deposit beta remains constant in all periods.",
+    "Treating banks, insurance, and brokerage as identical in sensitivity analysis.",
+    "Ignoring the excess bond premium in evaluating the credit cycle."
+   ],
+   "terms": [
+    [
+     "Deposit Beta",
+     "The ratio of the change in deposit interest rates to the change in market interest rates."
+    ],
+    [
+     "Excess Bond Premium",
+     "The portion of the credit spread that expected default risk does not explain and reflects the risk-taking capacity of the financial sector."
+    ],
+    [
+     "Yield Curve Slope",
+     "The difference in yield between long-term and short-term bonds, such as the 10-year minus the 2-year."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکاریی ڕەفتاری پشکە دارایییەکان لە سووڕەکانی چەماوەی قازانج و قەرزدا",
+   "dek": "فێربن چۆن ڕەفتاری پشکە دارایییەکان لەسەر نەخشەی دوو ڕەهەندیی لاریی چەماوەی قازانج و سپریدی قەرز شیکار بکەن و بە بەکارهێنانی بێتاکانی سپاردە و داتاکانی کانوونی یەکەمی ٢٠٢٦، کەناڵی نرخ و کەناڵی قەرز لە دابەزینی پشکە بانکییەکاندا جیا بکەنەوە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: خراپترین دابەزینی پشکە بانکییەکان لە دەیەکانی ڕابردوودا و چەماوەی قازانجی تەخت",
+     "t": [
+      "سندووقی بانکی KBE تا سێشەممەی نیوەی کانوونی یەکەم ١٢ دانیشتنی لەسەریەک دابەزی و ١٣ لەسەدی لەدەست دا؛ تۆمارێکی بێوێنەیە بۆ ئەم سندووقە. دوورییەکەی لە لوتکەی ٥٢ هەفتەییدا گەیشتە ٢١.٨ لەسەد و بۆ سندووقی بانکە هەرێمییەکان KRE گەیشتە ٢٢.٦ لەسەد، لە کاتێکدا S&P 500 تەنها ١١.٠ لەسەد لە لوتکەوە دوور بوو. هاوکات قازانجی ١٠ ساڵە ٤.٩٠ لەسەد و تەنها ٠.١٨ یەکەی سەدی لە قازانجی ٢ ساڵە بەرزتر بوو؛ ڕۆیتەرز ئەمەی بە تەختترین چەماوە لە دوو ساڵی ڕابردوودا وەسف کرد و گەشەی قازانجی کۆمپانیا دارایییەکانی S&P 500 لە ٢٠٢٧ی بە ٧.٥ لەسەد بەرامبەر بە ١٧.٧ لەسەد لە ٢٠٢٦دا خەمڵاند.",
+      "لە بازاڕی قەرزیشدا نیشانەکانی گوشار دەردەکەون: سپریدی قەرزە پڕقازانجەکانی ئەمریکا لە کۆتاییەکانی تشرینی یەکەمەوە ٧١ خاڵی بنەڕەتی فراوان بوو و گەیشتە ٣٨٥، سپریدی پلەی وەبەرهێنان ١٥ خاڵی بنەڕەتی بەرز بووەوە و گەیشتە ١٠١ و جیاوازیی قەرزەکانی CCC لە BB گەیشتە ١١٥٠ خاڵی بنەڕەتی، کە زۆرترینە لە سێ ساڵدا. قازانجی ١٠ ساڵە لە داتای ماڵپەڕەکەدا بۆ ٢١ی کانوونی یەکەم ٥.٠٢ لەسەد تۆمار کراوە و S&P 500 لە هەفتەی کۆتاییهاتوو بە هەمان ڕۆژ ٥.٢٢ لەسەد بەرز بووەتەوە؛ ئەوەی کە ئایا ئەم باشبوونە پشکە بانکییەکانیشی گرتووەتەوە یان نا، دەبێت بە داتای دوای نیوەی کانوونی یەکەم بپێورێت."
+     ]
+    },
+    {
+     "h": "چەمک: نەخشەی دوو ڕەهەندیی سووڕی چەماوەی قازانج و سووڕی قەرز",
+     "t": [
+      "پشکە دارایییەکان هاوکات لە ژێر کاریگەریی دوو سووڕدان. سووڕی چەماوەی قازانج (لاریی چەماوە) پەراوێزی گۆڕینی ماوەی پێگەیشتن دیاری دەکات: بانک سپاردەی کورتخایەن وەردەگرێت و قەرزی درێژخایەن دەدات. سووڕی قەرز (سپریدی قەرز) تێچووی زیانی قەرز و توانای مەترسیهەڵگرتنی نێوەندگیەرەکان دەپێوێت. تێکەڵکردنی ئەم دووانە نەخشەیەکی چوار خانەیی دروست دەکات: لاریبوون لەگەڵ تەسکبوونەوەی سپرید خوازراوترین خانەیە، و تەختبوون لەگەڵ فراوانبوونی سپرید نەخوازراوترینە.",
+      "داتاکانی ئەم هەفتەیە پشکە دارایییەکان دەخاتە خانەی دووەم، واتە چەماوەی تەخت و سپریدی لە حاڵی فراوانبووندا. ئەو شیکارکارەی تەنها یەکێک لە دوو تەوەرەکە بەدواداچوون بکات، نیوەی وێنەکە لەدەست دەدات.",
+      "«گەورەترین هەڵەی پێشبینی، درێژکردنەوەی هێڵی ڕاستی چەماوەیەکە؛ داهاتووی بازاڕ زیاتر لەوەی درێژەی ئەمڕۆ بێت، وەڵامێکە بۆ زێدەڕۆییەکانی ئەمڕۆ.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەیییەکان: لە نەگونجانی ماوەی پێگەیشتنەوە تا قازانجی زیادەی قەرزەکان",
+     "t": [
+      "Flannery و James لە Journal of Finance نیشانیان دا کە قازانجی پشکی بانکەکان و دامەزراوەکانی پاشەکەوت لەگەڵ گۆڕانی ڕێژەی سووددا هاوڕێژەیە و ئەم هاوڕێژەییە پەیوەندییەکی ئەرێنیی لەگەڵ قەبارەی جیاوازیی ماوەی پێگەیشتنی دارایییەکان و قەرزە ئەسمییەکاندا هەیە. English، Van den Heuvel و Zakrajšek هەروەها بۆیان دەرکەوت کە نرخی پشکی بانکەکان دوای بەرزبوونەوەی چاوەڕواننەکراوی ئاست یان لاریی چەماوەی قازانج بە شێوەیەکی بەرچاو دادەبەزێت و ئەم کاردانەوەیە لەو بانکانەدا گەورەترە کە پشت بە سپاردە بنەڕەتییەکان دەبەستن.",
+      "Drechsler، Savov و Schnabl بە داتای کانوونی دووەمی ١٩٨٤ تا کانوونی یەکەمی ٢٠١٧ نیشانی دەدەن کە بێتای تێچووی سوود بە تێکڕا ٠.٣٤٥ و بێتای داهاتی سوود ٠.٣٥١ە؛ پەراوێزی پوختی سوودی تەواوی سیستەمی بانکی هەمیشە لە بازنەی تەنگی ٢.٢ تا ٣.٨ لەسەددا ماوەتەوە و شۆکی ١٠٠ خاڵی بنەڕەتیی نرخ تەنها ٤.٢ لەسەد لە بەهای پوختی بانکەکان کەمدەکاتەوە. واتە سپاردەکان مەترسیی نرخ تا ڕادەیەکی زۆر دادەپۆشن.",
+      "لە تەوەرەی قەرزدا، Gilchrist و Zakrajšek سپریدی قەرزیان بۆ بەشی مەترسیی نەدانی قەرز (نکول)ی چاوەڕوانکراو و «قازانجی زیادەی قەرز» (Excess Bond Premium) دابەش کرد و نیشانیان دا کە بەرزبوونەوەی قازانجی زیادە ڕەنگدانەوەی کەمبوونەوەی توانای مەترسیهەڵگرتنی کەرتی دارایییە کە دەبێتە هۆی گرژبوونی دابینکردنی قەرز و لاوازبوونی ئابووری."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: جیاکردنەوەی کەناڵی نرخ لە کەناڵی قەرز",
+     "t": [
+      "هەنگاوی یەکەم، کەناڵی نرخ بە بێتاکانی سپاردە بپێون: جیاوازیی بێتای داهات و تێچووی سوود هەستیاریی پەراوێزی سوود بەرامبەر بە گۆڕانی نرخ نیشان دەدات. هەنگاوی دووەم، ئەو دابەزینەی نرخی پشک کە کەناڵی نرخ ڕوونی ناکاتەوە، بۆ کەناڵی قەرز و چاوەڕوانییەکانی قازانج بگەڕێننەوە. هەنگاوی سێیەم، گۆڕانی ڕێژەیی سپریدی پڕقازانج و پلەی وەبەرهێنان لە تەنیشت پێداچوونەوەی قازانجی شیکارکاران بەدواداچوون بکەن. ئەگەر دابەزینی پشک زۆر گەورەتر لە خەمڵاندنی کەناڵی نرخ بێت، بازاڕ لە حاڵی نرخاندنی سووڕی قەرزدایە نەک تەنها چەماوەی قازانج.",
+      "پێوەرێکی تەواوکەر، قازانجی پشکی کەرتی دارایی بەرامبەر بە قازانجی ١٠ ساڵەی خەزێنەیە. P/Eی کەرتی دارایی لە داشبۆردی S&P Dow Jones Indices لە کۆتایی تشرینی دووەم ١٦.٧ بوو؛ دووریی کەمی قازانجی پشک لە قازانجی بێ مەترسی، پەراوێزی دڵنیاییی نرخاندن بەرامبەر بە سووڕی قەرز کەمدەکاتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: شیکردنەوەی دابەزینی پشکە بانکییەکان",
+     "t": [
+      "هەنگاوی ١، لاریی چەماوە: بە قازانجی ١٠ ساڵەی ٤.٩٠ لەسەد و دووریی ٠.١٨، قازانجی ٢ ساڵە نزیکەی ٤.٧٢ لەسەد بووە.",
+      "هەنگاوی ٢، هەستیاریی پەراوێزی سوود: جیاوازیی بێتای داهات و تێچوو ٠.٠٠٦ە؛ واتە بەرامبەر بە هەر ١٠٠ خاڵی بنەڕەتی گۆڕانی نرخ، پەراوێزی پوختی سوود بە تێکڕا تەنها نزیکەی ٠.٦ خاڵی بنەڕەتی دەجووڵێت.",
+      "هەنگاوی ٣، بەراورد لەگەڵ کەناڵی نرخ: ئەگەر هەر ١٠٠ خاڵی بنەڕەتی شۆکی نرخ ٤.٢ لەسەد بەهای پوخت کەم بکاتەوە، دابەزینی ٢١.٨ لەسەدی KBE لە لوتکەوە هاوتای شۆکێکە نزیکەی ٥.١٩ هێندەی شۆکێکی ١٠٠ خاڵی بنەڕەتی؛ ژمارەیەک زۆر گەورەتر لە گۆڕانی ڕاستەقینەی نرخەکان، کە نیشان دەدات بەشی زۆری دابەزینەکە لە کەناڵی قەرز و چاوەڕوانییەکانی قازانجەوە هاتووە.",
+      "هەنگاوی ٤، کەناڵی قەرز: سپریدی پڕقازانج پێش فراوانبوون ٣١٤ خاڵی بنەڕەتی بووە و بەرزبوونەوەی ٧١ خاڵی واتە ٢٢.٦١ لەسەد گەشەی ڕێژەیی؛ بۆ پلەی وەبەرهێنان لە ٨٦ بۆ ١٠١، واتە ١٧.٤٤ لەسەد. کەمبوونەوەی چاوەڕوانیی گەشەی قازانجی دارایی لە ١٧.٧ بۆ ٧.٥ لەسەدیش ١٠.٢ یەکەی سەدی دابەزینە.",
+      "هەنگاوی ٥، نرخاندن: قازانجی پشکی کەرتی دارایی بە P/Eی ١٦.٧ نزیکەی ٥.٩٩ لەسەد دەبێت کە تەنها ٠.٩٧ یەکەی سەدی بەرزترە لە قازانجی ١٠ ساڵەی ٥.٠٢ لەسەدی. ئەنجامی ڕێژەیی KREش ١١.٦ یەکەی سەدی خراپتر بووە لە S&P 500."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "بێتاکانی سپاردە تێکڕای مێژوویین و لە سەردەمەکانی کێبڕکێی توند لەسەر سپاردە، وەک دەرچوونی سپاردە بۆ سندووقەکانی بازاڕی پارە، دەتوانن بە خێرایی بەرز ببنەوە؛ لەو حاڵەتەدا داپۆشینی سروشتیی پەراوێزی سوود لاواز دەبێت. هەروەها شیکردنەوەی هەنگاوی ٣ نزیکەییە و جیاوازیی سەردەمەکان، قەرز و تێکەڵەی داراییی بانکەکان لەبەرچاو ناگرێت.",
+      "سپریدی قەرزی پڕقازانج زیاتر کۆمپانیا نادارایییەکان دەپێوێت و هەموو زیانی قەرزی بانکی نیشان نادات؛ لەگەڵ ئەوەشدا کەرتی دارایی بیمە، کارگێڕی و بەڕێوەبردنی دارایی دەگرێتەوە کە هەستیاریی جیاوازیان بەرامبەر بە لاریی چەماوە هەیە. ئەنجامی ژێرکەرتێک نابێت بە هەموو کەرتەکەدا بڵاو بکرێتەوە.",
+      "ئەم بابەتە پەروەردەیییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "لاریی ٢ بۆ ١٠ ساڵەی چەماوەکە هەموو هەفتەیەک تۆمار بکەن.",
+    "سپریدی پڕقازانج و پلەی وەبەرهێنان لە تەنیشت یەکتر بەدواداچوون بکەن.",
+    "بێتای سپاردە و بێتای داهاتی سوودی بانک لە ڕاپۆرتی دارایی دەربهێنن.",
+    "دابەزینی نرخ بۆ کەناڵی نرخ و کەناڵی قەرز جیا بکەنەوە.",
+    "پێداچوونەوەی گەشەی قازانجی شیکارکاران لەگەڵ نرخی پشک بەراورد بکەن."
+   ],
+   "mistakes": [
+    "بەڵگەنامەی هەر دابەزینێکی پشکی بانکی بۆ لاریی چەماوەی قازانج.",
+    "گریمانەی نەگۆڕمانی بێتای سپاردە لە هەموو سەردەمەکاندا.",
+    "یەکخستنی بانک، بیمە و کارگێڕی لە شیکاریی هەستیاریدا.",
+    "لەبەرچاونەگرتنی قازانجی زیادەی قەرزەکان لە هەڵسەنگاندنی سووڕی قەرزدا."
+   ],
+   "terms": [
+    [
+     "Deposit Beta",
+     "ڕێژەی گۆڕانی نرخی سوودی سپاردە بۆ گۆڕانی نرخی سوودی بازاڕ."
+    ],
+    [
+     "Excess Bond Premium",
+     "بەشێک لە سپریدی قەرز کە مەترسیی نەدانی قەرزی چاوەڕوانکراو ڕوونی ناکاتەوە و توانای مەترسیهەڵگرتنی کەرتی دارایی ڕەنگ دەداتەوە."
+    ],
+    [
+     "Yield Curve Slope",
+     "جیاوازیی قازانجی قەرزە درێژخایەن و کورتخایەنەکان، وەک ١٠ ساڵە کەمکردنەوەی ٢ ساڵە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1554,5 +1716,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:17:26+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:17:32+00:00"
+  }
  }
 }

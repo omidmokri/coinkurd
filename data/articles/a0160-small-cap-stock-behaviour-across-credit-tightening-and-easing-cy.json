@@ -431,6 +431,180 @@
      "انتقال سیاست پولی از راه وام‌های موجود با نرخ شناور که مستقیماً بر نقدینگی و ترازنامهٔ بنگاه اثر می‌گذارد."
     ]
    ]
+  },
+  "en": {
+   "title": "Analyzing the behavior of small-cap stocks in credit contraction and expansion cycles",
+   "dek": "Understand why small-cap stocks react more sensitively than large-cap stocks during the contraction phase of the credit cycle, and how to quantify the current state of this cycle using high-yield bond spreads, the Federal Reserve's Senior Loan Officer Opinion Survey (SLOOS), and the Russell 2000 to S&P 500 ratio.",
+   "sections": [
+    {
+     "h": "Context: The December rate hike and small-cap underperformance",
+     "t": [
+      "During the week of December 7–11, 2026, the S&P 500 closed at 7066.17, down 3.16%, while the Russell 2000, the benchmark index for U.S. small-cap stocks, underperformed by 1.41 percentage points. In the same week, the Federal Reserve unanimously raised the policy rate by 25 basis points to a range of 4.00% to 4.25%.",
+      "The credit market shows the same trend. According to Reuters, the U.S. high-yield bond spread has widened by 71 basis points since late October to 385, while the investment-grade bond spread has increased by only 15 basis points to 101. The spread differential between CCC and BB bonds has also reached 1150 basis points, the highest level in three years of data.",
+      "In the Federal Reserve's October 2026 Senior Loan Officer Opinion Survey (SLOOS), standards for commercial and industrial loans for large and middle-market firms remained largely unchanged, but tightened for small firms. Capital flows are also asymmetric: in 2026, small-cap funds saw only $20.8 billion in inflows, about 30% less than the five-year average, and for every $1 of inflow into small-cap stocks, $41 went into large-cap stocks."
+     ]
+    },
+    {
+     "h": "Concept: The credit cycle and firm-size asymmetry",
+     "t": [
+      "The credit cycle is the alternation of periods of tightening and easing in loan supply. In the contraction phase, rates rise, banks tighten standards, and the credit risk premium widens; the opposite occurs in the expansion phase. Incomplete capital market theories predict that small firms with limited collateral suffer more in tighter credit conditions than large firms with sufficient collateral.",
+      "Three channels create this asymmetry. The balance sheet channel: the value of collateral and the cash flow of small firms erode faster with rate hikes. The floating-rate channel: most bank loans have floating rates and are mechanically tied to the policy rate, so monetary tightening reduces firm liquidity through existing loans, not just new ones. The risk premium channel: an increase in the Excess Bond Premium signals a reduction in the financial sector's risk-taking capacity and raises the cost of capital for weaker borrowers more than for others.",
+      "“High interest rates are a ruthless filter; the first to be caught in it are businesses that breathed only on cheap credit.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: From manufacturing firms to stock returns",
+     "t": [
+      "Gertler and Gilchrist, using data on U.S. manufacturing firms, showed that following monetary tightening, small firms account for a disproportionately significant share of the decline in production and play a prominent role in the slowdown of inventory demand; these firms rapidly reduce their inventories after a short period.",
+      "Perez-Quiros and Timmermann, using a flexible regime-switching econometric model, showed that small firms have the greatest risk asymmetry between recessions and expansions, and this asymmetry translates into greater sensitivity of their expected stock returns to credit market condition variables.",
+      "Ippolito, Ozdagli, and Perez-Orive showed that monetary policy directly affects a firm's liquidity and balance sheet through existing floating-rate loans, and firms more dependent on these loans show greater sensitivity in stock prices, cash holdings, inventory, and fixed investment. This effect disappears at near-zero interest rates, and the floating-rate channel is at least as important as the new lending channel.",
+      "Gilchrist and Zakrajšek decomposed the credit spread into an expected default risk component and a residual component, i.e., the excess bond premium; an increase in the latter reflects a decrease in the financial sector's risk-taking capacity. Conversely, Shumway and Warther warned that part of the \"size effect\" is a product of data error: they proposed a correction of -55% for the missing returns of companies delisted from Nasdaq, and after this correction, no evidence of the size effect remained in Nasdaq."
+     ]
+    },
+    {
+     "h": "Analytical framework: Four thermometers for the cycle phase",
+     "t": [
+      "Bond market thermometer: Record the high-yield spread, the CCC-BB differential, and the ratio of the high-yield spread to the investment-grade spread every week; a simultaneous widening of all three is a sign of the contraction phase.",
+      "Banking thermometer: Read the direction of loan standards for small firms in the SLOOS separately from large firms; the divergence between the two is the same asymmetry predicted by the literature.",
+      "Relative strength: Measure the Russell 2000 to S&P 500 ratio and their return differential over one-week, one-month, and one-year horizons to determine whether small-cap weakness is transitory or structural.",
+      "Balance sheet test: For each small firm, calculate the share of floating-rate debt and the interest coverage ratio (operating profit divided by interest expense) under a scenario of rate hikes and debt refinancing.",
+      "Identify the expansion phase with the inverse of these signs: narrowing spreads, softening loan standards for small firms, and improved relative strength; none is sufficient alone, and their alignment is what matters."
+     ]
+    },
+    {
+     "h": "Example based on today's data: Russell 2000, spreads, and a hypothetical balance sheet",
+     "t": [
+      "Step 1, relative strength: The Russell 2000 closed at 2695.66 and the S&P 500 at 7349.16 on December 21, 2026; the ratio of the two is 0.3668. The one-year return differential is 7.49 minus 8.48, i.e., -0.99 percentage points; the one-month differential is -0.89, and the one-week differential is -2.35 percentage points; meaning small-cap stocks also lagged in the recent week's rebound.",
+      "Step 2, Federal Reserve decision week: The S&P 500 changed by -3.16% in the week of December 7–11, and the Russell 2000 was 1.41 percentage points worse; thus, the Russell's weekly return was approximately -4.57%.",
+      "Step 3, credit thermometer: The high-yield spread before widening was 385 minus 71, i.e., 314 basis points, and the investment-grade spread was 101 minus 15, i.e., 86 basis points. The ratio of the two has risen from 3.65 to 3.81, meaning the credit risk of weaker borrowers has become more expensive faster than the overall market. With a 10-year yield of 5.02% and a spread of 3.85%, the approximate yield of high-yield bonds is about 8.87%.",
+      "Step 4, balance sheet of a hypothetical small firm with $6 million in operating profit and $40 million in debt: With a 2% financing cost, interest expense is $0.8 million and interest coverage is 7.5x. If this same debt is renewed at a rate near 10%, which Reuters mentions for refinancing weaker borrowers, interest expense becomes $4 million and interest coverage becomes 1.5x.",
+      "Step 5, floating-rate channel: If this same hypothetical debt has a floating rate, a 25-basis-point increase in the policy rate adds $0.1 million to the annual interest expense, which equals 1.67% of operating profit; this cost enters the income statement immediately without the need for new loans.",
+      "Summary of the example: Despite the recent rebound in indices, spreads, small-firm loan standards, and fund flows are still in the direction of contraction. This combination is associated in the literature with the greater sensitivity of small-cap stocks to credit conditions; however, this is a description of the situation, not a prediction of price paths."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Do not assume the size effect is a permanent phenomenon: part of the historical outperformance of small-cap stocks is a product of delisting bias, and a backtest that does not correct for this bias is optimistic.",
+      "The credit spread is not the whole story: theoretical variables have limited explanatory power for spread changes, and its monthly changes mainly come from local supply and demand shocks; so do not equate one week of widening with a change in the cycle phase.",
+      "Index averages hide heterogeneity: the Russell 2000 includes both highly leveraged loss-making companies and low-debt profitable companies, and the sensitivity of these two groups to rates is not the same. The numbers in the example are hypothetical and are for demonstrating the mechanism. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have tracked the high-yield spread, the CCC-BB differential, and the investment-grade spread simultaneously.",
+    "I have read the loan standards for small firms in the SLOOS separately from large firms.",
+    "I have measured the relative strength of small-cap stocks across three time horizons, not just one.",
+    "I have calculated the firm's share of floating-rate debt and interest coverage in a rate-hike scenario.",
+    "I have reviewed backtest data for delisting bias."
+   ],
+   "mistakes": [
+    "Equating every short-term small-cap rebound with the start of a credit expansion phase.",
+    "Ignoring the floating-rate channel and focusing solely on new loans.",
+    "Relying on a single index, e.g., only the high-yield spread, to determine the cycle phase.",
+    "Using backtests without data bias correction to prove small-cap outperformance."
+   ],
+   "terms": [
+    [
+     "Credit Cycle",
+     "The alternation of periods of tightening and easing in loan supply, measured by rates, loan standards, and credit risk premiums."
+    ],
+    [
+     "Excess Bond Premium",
+     "The residual component of the credit spread after deducting expected default risk; an indicator of the financial sector's risk-taking capacity."
+    ],
+    [
+     "Floating-Rate Channel",
+     "The transmission of monetary policy through existing floating-rate loans that directly affects a firm's liquidity and balance sheet."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکردنەوەی ڕەفتاری پشکە بچووکەکان لە سووڕەکانی گرژبوون و فراوانبوونی قەرزدا",
+   "dek": "تێبگە لەوەی بۆچی پشکە بچووکەکان لە قۆناغی گرژبوونی سووڕی قەرزدا هەستیارتر لە پشکە گەورەکان کاردانەوەیان دەبێت و چۆن بە بەکارهێنانی جیاوازی سوودی قەرزە پڕقازانجەکان (High Yield)، ڕاپرسیی بانکی فیدراڵی بۆ پێدانی قەرز و ڕێژەی Russell 2000 بۆ S&P 500، دۆخی ئەمڕۆی ئەم سووڕە بپێویت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بەرزکردنەوەی سوودی دیسەمبەر و دواکەوتنی پشکە بچووکەکان",
+     "t": [
+      "لە هەفتەی ٧ بۆ ١١ی دیسەمبەری ٢٠٢٦، پێنوێنی S&P 500 بە دابەزینی ٣.١٦٪ لە ٧٠٦٦.١٧ داخرا و Russell 2000، کە پێنوێنی سەرەکی پشکە بچووکەکانی ئەمریکایە، ١.٤١ خاڵی سەدی لاوازتر لەو دەرکەوت. لە هەمان هەفتەدا بانکی فیدراڵی بە کۆی دەنگ ڕێژەی سیاسەتی دراویی ٢٥ خاڵی بنەڕەتی بەرز کردەوە و گەیاندیە بازنەی ٤.٠٠ بۆ ٤.٢٥٪.",
+      "بازاڕی قەرزیش هەمان ئاراستە نیشان دەدات. بەپێی ڕاپۆرتی ڕۆیتەرز، جیاوازی سوودی قەرزە پڕقازانجەکان (High Yield) لە ئەمریکا لە کۆتاییەکانی ئۆکتۆبەرەوە ٧١ خاڵی بنەڕەتی فراوان بووە و گەیشتووەتە ٣٨٥، لە کاتێکدا جیاوازی سوودی قەرزە پلە وەبەرهێنانییەکان (Investment Grade) تەنها ١٥ خاڵی بنەڕەتی زیادی کردووە و گەیشتووەتە ١٠١. مەودای نێوان جیاوازی سوودی CCC و BB بۆ ١١٥٠ خاڵی بنەڕەتی بەرز بووەتەوە، کە بەرزترین ئاستە لە سێ ساڵی ڕابردوودا.",
+      "لە ڕاپرسیی ئۆکتۆبەری ٢٠٢٦ی بانکی فیدراڵی لە بەڕێوەبەرانی قەرزی بانکەکان (SLOOS)، ستانداردی قەرزی بازرگانی و پیشەسازی بۆ کۆمپانیا گەورە و مامناوەندەکان بە نزیکەیی نەگۆڕ مایەوە، بەڵام بۆ کۆمپانیا بچووکەکان توندتر بوو. هاتنی سەرمایەش نایەکسانە: لە ٢٠٢٦ سندووقەکانی پشکە بچووکەکان تەنها ٢٠.٨ ملیار دۆلار هاتنی سەرمایەیان هەبوو، کە نزیکەی ٣٠٪ کەمترە لە تێکڕای پێنج ساڵە، و بەرامبەر بە هەر ١ دۆلار کە چووەتە پشکە بچووکەکان، ٤١ دۆلار چووەتە پشکە گەورەکان."
+     ]
+    },
+    {
+     "h": "چەمک: سووڕی قەرز و نایەکسانی قەبارەی کۆمپانیا",
+     "t": [
+      "سووڕی قەرز (Credit Cycle) بریتییە لە گۆڕانی خولیی قۆناغەکانی توندکردن و ئاسانکردنی پێدانی قەرز. لە قۆناغی گرژبووندا ڕێژەی سوود بەرز دەبێتەوە، بانکەکان ستانداردەکان توند دەکەن و قازانجی مەترسیی قەرز فراوان دەبێت؛ لە قۆناغی فراوانبووندا پێچەوانەکەی ڕوودەدات. تیۆرییەکانی بازاڕی سەرمایەی ناتەواو پێشبینی دەکەن کە کۆمپانیا بچووکەکان بەهۆی کەمیی بارمتە (Collateral) لە دۆخی توندی قەرزدا زیاتر زیانمەند دەبن بەراورد بە کۆمپانیا گەورەکان کە بارمتەی پێویستیان هەیە.",
+      "سێ کەناڵ ئەم نایەکسانییە دروست دەکەن. کەناڵی هاوسەنگی (Balance Sheet Channel): بەهای بارمتە و تەوژمی پارەی کۆمپانیا بچووکەکان بە بەرزبوونەوەی ڕێژەی سوود زووتر دادەبەزێت. کەناڵی ڕێژەی گۆڕاو (Floating-Rate Channel): زۆربەی قەرزە بانکییەکان ڕێژەی گۆڕاویان هەیە و بە شێوەیەکی میکانیکی بە ڕێژەی سیاسەتی دراوییەوە بەستراونەتەوە، بۆیە گرژبوونی دراویی لە ڕێگەی قەرزە هەبووەکانەوە، نەک تەنها قەرزە نوێیەکان، نەختینەی کۆمپانیا کەمدەکاتەوە. کەناڵی قازانجی مەترسی (Risk Premium Channel): بەرزبوونەوەی قازانجی زیادەی قەرزەکان (Excess Bond Premium) نیشانەی کەمبوونەوەی توانای مەترسیهەڵگرتنی کەرتی داراییە و تێچووی سەرمایەی قەرزوەرگرە لاوازەکان زیاتر لەوانی تر بەرز دەکاتەوە.",
+      "«ڕێژەی سوودی بەرز پاڵاوتەیەکی بێبەزەییە؛ ئەو بزنسانەی تەنها بە قەرزی هەرزان هەناسەیان دەدا، یەکەم ئەوانەن کە پێیدا تێناپەڕن.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: لە کۆمپانیا پیشەسازییەکانەوە تا قازانجی پشکەکان",
+     "t": [
+      "گێرتلەر و گیلکریست بە بەکارهێنانی داتای کۆمپانیا پیشەسازییەکانی ئەمریکا نیشانیاندا کە دوای گرژبوونی دراویی، کۆمپانیا بچووکەکان بە ڕێژەیەکی نایەکسان و بەرچاو پشکیان لە دابەزینی بەرهەمهێناندا هەیە و ڕۆڵێکی گرنگیان لە خاوبوونەوەی داواکاری بۆ کۆگاکان هەیە؛ ئەم کۆمپانیایانە دوای ماوەیەکی کورت بە خێرایی کۆگاکانیان کەمدەکەنەوە.",
+      "پێریز-کیرۆس و تیمەرمان بە مۆدێلی ئابووریپێوانی نەرمی گۆڕانی ڕژێم نیشانیاندا کە کۆمپانیا بچووکەکان زۆرترین نایەکسانی مەترسییان لە نێوان پاشەکشە و گەشەسەندن هەیە و هەر ئەم نایەکسانییە دەبێتە هۆی هەستیاری زیاتری قازانجی چاوەڕوانکراوی پشکەکانیان بەرامبەر بە گۆڕاوەکانی دۆخی بازاڕی قەرز.",
+      "ئیپۆلیتۆ، ئۆزداگلی و پێریز-ئۆریڤ نیشانیاندا کە سیاسەتی دراویی لە ڕێگەی قەرزە هەبووەکان بە ڕێژەی گۆڕاوەوە ڕاستەوخۆ کاریگەری لەسەر نەختینە و هاوسەنگی کۆمپانیا دادەنێت و ئەو کۆمپانیایانەی زیاتر پشت بەم قەرزانە دەبەستن، هەستیاری زیاتر لە نرخی پشک، پاراستنی نەختینە، کۆگا و وەبەرهێنانی جێگیر نیشان دەدەن. ئەم کاریگەرییە لە ڕێژەی سوودی نزیک بە سفردا ون دەبێت و کەناڵی ڕێژەی گۆڕاو لانیکەم بە ئەندازەی کەناڵی قەرزدانی نوێ گرنگە.",
+      "گیلکریست و زاکراجێش جیاوازی سوودی قەرزیان بۆ بەشی مەترسیی نەدانی قەرز (Default) و بەشی ماوە، واتە قازانجی زیادەی قەرز، لێک هەڵوەشاندەوە؛ بەرزبوونەوەی بەشی دووەم ڕەنگدانەوەی کەمبوونەوەی توانای مەترسیهەڵگرتنی کەرتی داراییە. لە بەرامبەردا، شوموەی و وارثەر هۆشدارییان دا کە بەشێک لە \"کاریگەری قەبارە\" (Size Effect) بەرهەمی هەڵەی داتایە: ئەوان بۆ قازانجە ونبووەکانی کۆمپانیا سڕاوەکان لە پێنوێنی ناسداک، چاکسازییەکی یەکسان بە -٥٥٪ پێشنیار دەکەن و دوای ئەم چاکسازییە هیچ بەڵگەیەک لەسەر کاریگەری قەبارە لە ناسداکدا نامێنێتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار گەرمپێو بۆ قۆناغی سووڕەکە",
+     "t": [
+      "گەرمپێوی بازاڕی قەرز: جیاوازی سوودی قەرزە پڕقازانجەکان، مەودای نێوان CCC و BB و ڕێژەی جیاوازی سوودی قەرزە پڕقازانجەکان بۆ جیاوازی سوودی قەرزە پلە وەبەرهێنانییەکان هەموو هەفتەیەک تۆمار بکە؛ فراوانبوونی هەرسێکیان بە یەکەوە، نیشانەی قۆناغی گرژبوونە.",
+      "گەرمپێوی بانکی: ئاراستەی ستانداردی قەرز بۆ کۆمپانیا بچووکەکان لە SLOOS بە جیا لە کۆمپانیا گەورەکان بخوێنەرەوە؛ جیاوازی ئەم دووانە هەمان ئەو نایەکسانییەیە کە ئەدەبیاتی ئابووری پێشبینی دەکات.",
+      "هێزی ڕێژەیی: ڕێژەی Russell 2000 بۆ S&P 500 و جیاوازی قازانجیان لە ئاسۆی یەک هەفتە، یەک مانگ و یەک ساڵدا بپێوە تا دەربکەوێت لاوازی پشکە بچووکەکان کاتییە یان پێکهاتەیی.",
+      "تاقیکردنەوەی هاوسەنگی: بۆ هەر کۆمپانیایەکی بچووک، پشکی قەرز بە ڕێژەی گۆڕاو و داپۆشینی سوود (قازانجی کارگێڕی دابەش بە تێچووی سوود) لە سیناریۆی بەرزبوونەوەی ڕێژەی سوود و دابینکردنەوەی قەرزدا حیساب بکە.",
+      "قۆناغی فراوانبوون بە پێچەوانەی ئەم نیشانانە بناسەرەوە: تەسکبوونەوەی جیاوازی سوودەکان، نەرمبوونی ستانداردی قەرزی کۆمپانیا بچووکەکان و باشبوونی هێزی ڕێژەیی؛ هیچ کامیان بە تەنها بەس نین و هاوئاراستەییان گرنگە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: Russell 2000، جیاوازی سوودەکان و هاوسەنگییەکی خەیاڵی",
+     "t": [
+      "هەنگاوی ١، هێزی ڕێژەیی: Russell 2000 لە ڕۆژی ٢١ی دیسەمبەری ٢٠٢٦ لە ٢٦٩٥.٦٦ و S&P 500 لە ٧٣٤٩.١٦ داخرا؛ ڕێژەی ئەم دووانە ٠.٣٦٦٨ە. جیاوازی قازانجی یەک ساڵە ٧.٤٩ کەمکردنەوەی ٨.٤٨ واتە -٠.٩٩ خاڵی سەدی، جیاوازی یەک مانگە -٠.٨٩ و جیاوازی یەک هەفتەیی -٢.٣٥ خاڵی سەدییە؛ واتە پشکە بچووکەکان لە گەڕانەوەی هەفتەی ڕابردووشدا دواکەوتن.",
+      "هەنگاوی ٢، هەفتەی بڕیاری بانکی فیدراڵی: S&P 500 لە هەفتەی ٧ بۆ ١١ی دیسەمبەر -٣.١٦٪ گۆڕا و Russell 2000 ١.٤١ خاڵی سەدی خراپتر بوو؛ کەواتە قازانجی هەفتانەی Russell نزیکەی -٤.٥٧٪ بووە.",
+      "هەنگاوی ٣، گەرمپێوی قەرز: جیاوازی سوودی قەرزە پڕقازانجەکان پێش فراوانبوون ٣٨٥ کەمکردنەوەی ٧١ واتە ٣١٤ خاڵی بنەڕەتی و جیاوازی سوودی قەرزە پلە وەبەرهێنانییەکان ١٠١ کەمکردنەوەی ١٥ واتە ٨٦ خاڵی بنەڕەتی بووە. ڕێژەی ئەم دووانە لە ٣.٦٥ گەیشتووەتە ٣.٨١، واتە مەترسیی قەرزی قەرزوەرگرە لاوازەکان خێراتر لە کۆی بازاڕ گران بووە. بە قازانجی ١٠ ساڵەی ٥.٠٢٪ و جیاوازی سوودی ٣.٨٥٪، قازانجی نزیکەیی قەرزە پڕقازانجەکان نزیکەی ٨.٨٧٪ە.",
+      "هەنگاوی ٤، هاوسەنگی کۆمپانیایەکی بچووکی خەیاڵی بە قازانجی کارگێڕی ٦ ملیۆن دۆلار و قەرزی ٤٠ ملیۆن دۆلار: بە تێچووی دابینکردنی دارایی ٢٪، تێچووی سوود ٠.٨ ملیۆن دۆلار و داپۆشینی سوود ٧.٥ هێندەیە. ئەگەر هەمان قەرز بە ڕێژەیەکی نزیک بە ١٠٪، کە ڕۆیتەرز بۆ دابینکردنەوەی قەرزوەرگرە لاوازەکان ئاماژەی پێکردووە، نوێ بکرێتەوە، تێچووی سوود دەبێتە ٤ ملیۆن دۆلار و داپۆشینی سوود دەبێتە ١.٥ هێندە.",
+      "هەنگاوی ٥، کەناڵی ڕێژەی گۆڕاو: ئەگەر هەمان قەرزی خەیاڵی ڕێژەی گۆڕاوی هەبێت، بەرزبوونەوەی ٢٥ خاڵی بنەڕەتی ڕێژەی سیاسەتی دراویی ٠.١ ملیۆن دۆلار بۆ تێچووی ساڵانەی سوود زیاد دەکات کە یەکسانە بە ١.٦٧٪ی قازانجی کارگێڕی؛ ئەم تێچووە دەستبەجێ و بەبێ پێویستی بە قەرزی نوێ دەچێتە ناو خشتەی قازانج و زیانەوە.",
+      "کۆتاییهێنان بە نموونەکە: سەرەڕای گەڕانەوەی ئەم دواییەی پێنوێنەکان، جیاوازی سوودەکان، ستانداردی قەرزی کۆمپانیا بچووکەکان و تەوژمی سندووقەکان هێشتا بەرەو گرژبوونن. ئەم تێکەڵەیە لە ئەدەبیاتی ئابووریدا لەگەڵ هەستیاری زیاتری پشکە بچووکەکان بەرامبەر بە دۆخی قەرز دێت؛ بەڵام ئەمە وەسفی دۆخەکەیە، نەک پێشبینی ڕێڕەوی نرخ."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "کاریگەری قەبارە بە دیاردەیەکی جێگیر مەزانە: بەشێک لە پێشکەوتنی مێژوویی پشکە بچووکەکان بەرهەمی لایەنگریی سڕینەوە لە پێنوێنەکان بووە و ئەو تاقیکردنەوەیەی (Backtest) ئەم لایەنگرییە چاک ناکات، گەشبینانەیە.",
+      "جیاوازی سوودی قەرز هەموو چیرۆکەکە نییە: گۆڕاوە تیۆرییەکان توانای ڕوونکردنەوەی سنوورداریان بۆ گۆڕانکارییەکانی جیاوازی سوود هەیە و گۆڕانکارییە مانگانەکانی بە پلەی یەکەم لە شۆکە ناوخۆییەکانی خستنەڕوو و داواکارییەوە دێت؛ بۆیە یەک هەفتە فراوانبوون بە گۆڕانی قۆناغی سووڕەکە مەزانە.",
+      "تێکڕای پێنوێن، نایەکسانی دەشارێتەوە: Russell 2000 هەم کۆمپانیا قەرزدارە زیانمەندەکان و هەم کۆمپانیا کەمقەرزە قازانجدارەکان لەخۆ دەگرێت و هەستیاری ئەم دوو گروپە بەرامبەر بە ڕێژەی سوود یەکسان نییە. ژمارەکانی نموونەکە خەیاڵین و بۆ نیشاندانی میکانیزمەکەن. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "جیاوازی سوودی قەرزە پڕقازانجەکان، مەودای نێوان CCC و BB و جیاوازی سوودی قەرزە پلە وەبەرهێنانییەکانم بە هاوکات بەدواداچوون بۆ کردووە.",
+    "استانداردی قەرزی کۆمپانیا بچووکەکانم لە SLOOS بە جیا لە کۆمپانیا گەورەکان خوێندووەتەوە.",
+    "هێزی ڕێژەیی پشکە بچووکەکانم لە سێ ئاسۆی کاتیدا پێوانە کردووە، نەک تەنها یەک ئاسۆ.",
+    "پشکی قەرز بە ڕێژەی گۆڕاو و داپۆشینی سوودی کۆمپانیام لە سیناریۆی بەرزبوونەوەی ڕێژەی سووددا حیساب کردووە.",
+    "داتاکانی تاقیکردنەوەی پێشوو (Backtest)م لە ڕووی لایەنگریی سڕینەوە لە پێنوێنەکانەوە پشکنیوە."
+   ],
+   "mistakes": [
+    "یەکخستنی هەر گەڕانەوەیەکی کورتی پشکە بچووکەکان لەگەڵ دەستپێکی قۆناغی فراوانبوونی قەرز.",
+    "پشتگوێخستنی کەناڵی ڕێژەی گۆڕاو و تەرکیزکردن تەنها لەسەر قەرزە نوێیەکان.",
+    "پشت بەستن بە پێنوێنێکی تاک، بۆ نموونە تەنها جیاوازی سوودی قەرزە پڕقازانجەکان، بۆ دیاریکردنی قۆناغی سووڕەکە.",
+    "بەکارهێنانی تاقیکردنەوەی پێشوو (Backtest) بەبێ چاککردنی لایەنگریی داتا بۆ سەلماندنی پێشکەوتنی پشکە بچووکەکان."
+   ],
+   "terms": [
+    [
+     "Credit Cycle",
+     "خولی قۆناغەکانی توندکردن و ئاسانکردنی پێدانی قەرز کە بە ڕێژەی سوود، ستانداردی قەرز و قازانجی مەترسیی قەرز دەپێورێت."
+    ],
+    [
+     "Excess Bond Premium",
+     "بەشی ماوەی جیاوازی سوودی قەرز دوای کەمکردنەوەی مەترسیی چاوەڕوانکراوی نەدانی قەرز؛ نیشاندەری توانای مەترسیهەڵگرتنی کەرتی دارایی."
+    ],
+    [
+     "Floating-Rate Channel",
+     "گواستنەوەی سیاسەتی دراویی لە ڕێگەی قەرزە هەبووەکان بە ڕێژەی گۆڕاوەوە کە ڕاستەوخۆ کاریگەری لەسەر نەختینە و هاوسەنگی کۆمپانیا دادەنێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2195,5 +2369,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:13:58+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:05+00:00"
+  }
  }
 }

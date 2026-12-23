@@ -430,6 +430,184 @@
      "جمع روزانهٔ نوسانگر مک‌کللان؛ موجودی انباشتهٔ پهنای بازار که علامت آن رژیم کلی را نشان می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Trading Strategies Based on Price and Cash Flow Divergence",
+   "dek": "A theoretical and practical guide to measuring divergence between price and Money Flow: from the precise definition of up-tick and down-tick dollar flow to research evidence, market breadth, and a step-by-step calculation on the recent S&P 500 rally.",
+   "sections": [
+    {
+     "h": "Context: Sharp index rally against still-negative market breadth",
+     "t": [
+      "The S&P 500 closed at 7349.16 on 2026-12-21, rising 5.22% in one week and 2.42% in one month. Simultaneously, the Nasdaq 100 grew by 7.5% in the same week, while the Russell 2000, representing small-cap stocks, rose only 2.87%. The gap between market-cap-weighted indices and small-cap stocks is the first sign that the price movement is not being carried by the entire market.",
+      "The NYSE breadth data for 12/22/2026 confirms this same picture: the McClellan Oscillator is at positive 96, but its Summation Index is still at -341; the number of advancing stocks was 1385 and declining was 1278. This means short-term breadth momentum has turned positive, but the cumulative breadth flow balance has not yet been recovered.",
+      "In the capital flow layer, the picture is also dual. In 2026, about 2 trillion USD entered US ETFs, but the share of small-cap funds was only 20.8 billion USD, and for every 1 USD inflow into small-cap stocks, 41 USD went to large-cap stocks. Meanwhile, margin debt decreased by 87.6 billion USD in November to reach 1.36 trillion USD, and the S&P 500, despite the recent rally, is still 6.62% below its record high. These are examples of what we call \"price and flow divergence\" in this article."
+     ]
+    },
+    {
+     "h": "Concept: Money Flow, cumulative versions, and the definition of divergence",
+     "t": [
+      "In research literature, Money Flow is defined as the difference between the dollar volume of trades executed on an up-tick and the dollar volume of trades on a down-tick. Common versions in technical analysis such as On-Balance Volume (OBV), the Accumulation/Distribution (A/D) line, and the Money Flow Index (MFI) are all approximations of this same idea using daily data: they mark and accumulate volume or trade value based on the direction of price movement.",
+      "Bearish divergence occurs when the price makes a higher high but the cumulative Money Flow series records a lower high; bullish divergence is the opposite. The economic interpretation is simple: price growth is supported by fewer dollars or fewer stocks are participating in it. At the total market level, the equivalent of this metric is market breadth: the McClellan Oscillator is the difference between the 19-day and 39-day exponential moving averages of the difference between advancing and declining stocks, and the Summation Index is derived from the daily sum of this oscillator.",
+      "Divergence is a \"state,\" not a \"trigger.\" This metric says the quality of the trend has weakened, but it does not determine the time of reversal; the entry trigger must come from the price itself, for example, breaking the previous cycle low."
+     ]
+    },
+    {
+     "h": "Research evidence: Money Flow, volume, and order imbalance",
+     "t": [
+      "Bennett and Sias (2001) in the Financial Analysts Journal showed that past Money Flow, even after controlling for past returns, contains useful information for predicting future returns. In their portfolio test, the \"winner\" portfolio of Money Flow outperformed the \"loser\" portfolio in 74 out of 96 test-and-hold period combinations; that is, in 77.08% of cases.",
+      "Lee and Swaminathan (2000) in the Journal of Finance found that stocks with high past turnover have characteristics of glamour stocks, earn lower future returns, and show more negative earnings surprises in the following eight quarters. More importantly for our discussion, high-volume winners reverse faster and the momentum effect reverses over a five-year horizon; thus, high volume alongside price growth is not necessarily a sign of trend health.",
+      "Chordia, Roll, and Subrahmanyam (2002), using daily order imbalance data on the NYSE, showed that imbalance increases after market declines, meaning investors generally act contrarian, and market returns reverse after days with severe negative imbalance and large declines. This finding explains why bullish divergence is more meaningful at high-pressure lows than divergence in the middle of a trend.",
+      "Methodological warning: Sullivan, Timmermann, and White, using the Reality Check bootstrap method, backtested a universe of 26 trading rules on 100 years of daily Dow Jones data to measure data-snooping bias. Any divergence rule selected from dozens of parameter combinations must be tested with the same rigor."
+     ]
+    },
+    {
+     "h": "Analytical framework: Three layers of confirmation for a divergence signal",
+     "t": [
+      "Price layer: Define cycle highs and lows with an objective rule, for example, a point that is higher or lower than its preceding and following candles, so that divergence detection does not become subjective.",
+      "Stock flow layer: Normalize Money Flow like Bennett and Sias; that is, divide the net dollar flow by the total dollar volume of the same period so that high-volume and low-volume stocks become comparable.",
+      "Market layer: Use the sign and slope of the McClellan Summation Index as a regime filter; a stock's bearish divergence carries more weight when the Summation Index is negative.",
+      "Leverage layer: A decrease in margin debt, like the 87.6 billion USD drop in November, means part of the leveraged demand has left the market and price growth must be supported by non-leveraged money; record this variable alongside Money Flow.",
+      "Execution rule: The signal should only be activated when both divergence and price confirmation exist; exit should be determined by time or a pre-set invalidation level; and every parameter must be tested on out-of-sample data to control for data-snooping effects."
+     ]
+    },
+    {
+     "h": "Example on today's data: Market breadth, index gap, and a hypothetical stock",
+     "t": [
+      "Step 1, breadth: The McClellan Summation Index has reached -341 from -438, meaning a 97-unit improvement which is approximately equal to the daily oscillator, 96; because the Summation Index is the daily sum of the oscillator. The net advancing stocks today are 107 and the advance-to-decline ratio is 1.084; momentum is positive but the negative balance has not yet been cleared.",
+      "Step 2, index gap: The difference in weekly returns between the S&P 500 and the Russell 2000 is 2.35 percentage points and the difference between the Nasdaq 100 and the Russell 2000 is 4.63 percentage points. The rally has been concentrated most on large-cap stocks.",
+      "Step 3, fund flow and leverage: With a ratio of 41 to 1, the approximate inflow into large-cap stock funds is equivalent to 852.8 billion USD. The 119.3 billion USD drop in margin debt from the 1.50 trillion USD peak is 7.95%, which is consistent with the \"about 8 percent\" source phrase.",
+      "Step 4, hypothetical stock: Suppose in the first wave of the rally, the dollar volume of up-ticks is 60 million USD and down-ticks is 45 million USD (hypothetical). Net flow is 15 million USD and normalized flow is 14.29%. In the second wave, the price makes a new high, but up-tick volume is 40 and down-tick volume is 50 million USD (hypothetical); net flow becomes negative 10 million USD and normalized flow becomes negative 11.11%.",
+      "Step 5, interpretation: The shift in normalized flow from positive 14.29 to negative 11.11 percent, i.e., 25.4 percentage points, while the price has made a higher high, is a classic bearish divergence. With the market's negative Summation Index, this divergence is considered a \"warning state\" within the three-layer framework; but until the price breaks the previous wave low, no trigger has been activated."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Divergence can continue for months. Weighted indices rise with a few large stocks and negative breadth does not always lead to a price decline; the S&P 500, even with weak breadth, has managed to bring its distance to the record to 6.62%. Short selling based solely on divergence, without a stop-loss, is the most costly error of this method.",
+      "Data quality is decisive: The classification of up-tick and down-tick in daily data is approximate and ETF flow is a combination of unit creation and redemption, not necessarily a \"smart money\" decision. Also, Bennett and Sias showed that the predictive power of Money Flow depends on the measurement method and horizon.",
+      "Overfitting risk: Every time you change the measurement period length, normalization type, or high definition, you have added a new rule to the test universe; do not report the result of the best combination without correcting for data-snooping.",
+      "“A divergence between price and indicator is like the tremor in the voice of someone still repeating the same sentence who no longer believes it.” — Omid Dabbaghchi Mokri",
+      "Determine position size based on the distance to the invalidation level, not based on the intensity of the divergence, and always accompany the signal with price confirmation. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Write the definition of cycle highs and lows objectively and fixedly before testing.",
+    "Normalize Money Flow by total dollar volume so that stocks become comparable.",
+    "Record the sign of the McClellan Summation Index as a market regime filter.",
+    "Note the change in margin debt and fund flow alongside the signal.",
+    "Take the entry trigger only from the break of a price level, not from the divergence itself.",
+    "Backtest the result on out-of-sample data and with transaction costs."
+   ],
+   "mistakes": [
+    "Trading in the opposite direction of the trend solely due to seeing a divergence, without price confirmation.",
+    "Equating high volume with trend health; high-volume winners reverse faster.",
+    "Comparing raw dollar flow of large-cap and small-cap stocks without normalization.",
+    "Selecting the best parameter from dozens of tests and reporting it as the definitive result."
+   ],
+   "terms": [
+    [
+     "Money Flow",
+     "The difference in dollar volume of trades on up-ticks and down-ticks; the basis of metrics such as OBV and MFI."
+    ],
+    [
+     "Bearish Divergence",
+     "A state where the price makes a higher high but the flow or breadth metric records a lower high."
+    ],
+    [
+     "McClellan Summation Index",
+     "The daily sum of the McClellan Oscillator; the cumulative market breadth balance whose sign indicates the overall regime."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی مامەڵەکردن لەسەر بنەمای جیاوازیی نرخ و تەوژمی پارە",
+   "dek": "ڕێبەرێکی تیۆری و پراکتیکی بۆ پێوانی جیاوازیی نێوان نرخ و تەوژمی پارە (Money Flow): لە پێناسەی وردی تەوژمی دۆلاریی بەرزبوونەوە و دابەزینەوە تا بەڵگە توێژینەوەییەکان، پانیی بازاڕ و ژماردنێکی هەنگاو بە هەنگاو لەسەر ڕالیی هەفتەی ڕابردووی S&P 500.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ڕالیی خێرای پێوەرەکان بەرامبەر بە پانیی هێشتا نەرێنیی بازاڕ",
+     "t": [
+      "پێوەری S&P 500 لە ڕێکەوتی 2026-12-21 لە 7349.16 یەکە داخرا و لە ماوەی یەک هەفتەدا 5.22٪ و لە ماوەی یەک مانگدا 2.42٪ بەرزبووەوە. هاوکات ناسداک 100 لە هەمان هەفتەدا 7.5٪ گەشەی کرد، بەڵام ڕاسڵ 2000 کە نوێنەرایەتیی پشکە بچووکەکان دەکات تەنها 2.87٪ بەرزبووەوە. کەلێنی نێوان پێوەرە کێش‌قورسە گەورەکان و پشکە بچووکەکان یەکەم نیشانەیە کە جووڵەی نرخ لەلایەن هەموو بازاڕەکەوە هەڵناگیرێت.",
+      "داتای پانیی بۆرسەی نیویۆرک بۆ 12/22/2026 هەمان وێنە پشتڕاست دەکاتەوە: ئۆسێلەتەری مەک‌کللان (McClellan Oscillator) پۆزەتیڤ 96ـە، بەڵام پێوەری کۆکراوەی (Summation Index) هێشتا لە -341 دایە؛ ژمارەی پشکە بەرزبووەکان 1385 و دابەزیوەکان 1278 بووە. واتە خێرایی کورتخایەنی پانیی پۆزەتیڤ بووە، بەڵام پاشەکەوتی تەوژمی پانیی هێشتا قەرەبوو نەکراوەتەوە.",
+      "لە چینی تەوژمی سەرمایەشدا وێنەکە دوولایەنەیە. لە ساڵی 2026 نزیکەی 2 تریلیۆن دۆلار هاتە ناو سندوقە مامەڵەپێکراوەکانی ئەمریکا، بەڵام پشکی سندوقی پشکە بچووکەکان تەنها 20.8 ملیار دۆلار بوو و بەرامبەر بە هەر 1 دۆلار کە چووە ناو پشکە بچووکەکان، 41 دۆلار چووە ناو پشکە گەورەکان. لە هەمان کاتدا قەرزی مارجین لە نۆڤەمبەردا 87.6 ملیار دۆلار کەمی کرد و گەیشتە 1.36 تریلیۆن دۆلار، و S&P 500 سەرەڕای ڕالیی ئەم دواییە هێشتا 6.62٪ لە خوار تۆمارەکەی خۆیەوەیە. ئەمانە نموونەی هەمان ئەو شتەن کە لەم وتارەدا پێی دەڵێین «جیاوازیی نرخ و تەوژم»."
+     ]
+    },
+    {
+     "h": "چەمک: تەوژمی پارە، وەشانی کۆکراوە و پێناسەی جیاوازی",
+     "t": [
+      "لە ئەدەبیاتی توێژینەوەدا، تەوژمی پارە (Money Flow) بە جیاوازیی قەبارەی دۆلاریی مامەڵە ئەنجامدراوەکان لە تیکی بەرزبوونەوە و قەبارەی دۆلاریی مامەڵەکان لە تیکی دابەزین پێناسە دەکرێت. وەشانی باو لە شیکاریی تەکنیکیدا وەک قەبارەی هاوسەنگ (OBV)، هێڵی کۆکردنەوە و دابەشکردن (A/D) و پێوەری تەوژمی پارە (MFI) هەموویان نزیککراوەی هەمان بیرۆکەن بە داتای ڕۆژانە: قەبارە یان بەهای مامەڵە بەپێی ئاراستەی جووڵەی نرخ نیشانەدار و کۆ دەکەنەوە.",
+      "جیاوازیی دابەزیو کاتێکە کە نرخ لوتکەی بەرزتر دروست دەکات بەڵام زنجیرەی کۆکراوەی تەوژمی پارە لوتکەی نزمتر تۆمار دەکات؛ جیاوازیی بەرزبووەوە پێچەوانەکەیەتی. لێکدانەوەی ئابوورییەکەی سادەیە: گەشەی نرخ بە دۆلاری کەمتر پشتگیری کراوە یان ژمارەیەکی کەمتری پشکەکان بەشدارن تێیدا. لە ئاستی گشتیی بازاڕدا، هاوتای ئەم پێوەرە پانیی بازاڕە: ئۆسێلەتەری مەک‌کللان جیاوازیی تێکڕای جووڵاوی نموویی 19 ڕۆژە و 39 ڕۆژەی جیاوازیی پشکە بەرزبووەکان و دابەزیوەکانە و پێوەری کۆکراوە لە کۆکردنەوەی ڕۆژانەی هەمان ئۆسێلەتەر بەدەست دێت.",
+      "جیاوازی «دۆخ»ـە، نەک «تەقەمەنی». ئەم پێوەرە دەڵێت کوالێتیی ڕەوتەکە لاواز بووە، بەڵام کاتی گەڕانەوە دیاری ناکات؛ تەقەمەنیی چوونەژوورەوە دەبێت لە خودی نرخەوە بێت، بۆ نموونە شکاندنی بنکەی سووڕی پێشوو."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: تەوژمی پارە، قەبارە و ناهاوسەنگیی فەرمانەکان",
+     "t": [
+      "بێنێت و سیاس (Bennett and Sias, 2001) لە Financial Analysts Journal نیشانیاندا کە تەوژمی پارەی ڕابردوو، تەنانەت دوای کۆنترۆڵکردنی قازانجی ڕابردوو، زانیاریی بەسوودی بۆ پێشبینیکردنی قازانجی داهاتوو هەیە. لە تاقیکردنەوەی پۆرتفۆلیۆکەیاندا، سەبەتەی «براوەکانی» تەوژمی پارە لە 74 حاڵەت لە 96 تێکەڵەی ماوەی پێوان و ڕاگرتن لە سەبەتەی «دۆڕاوەکان» باشتر کاری کرد؛ واتە لە 77.08٪ـی حاڵەتەکاندا.",
+      "لی و سوامیناتان (Lee and Swaminathan, 2000) لە Journal of Finance بۆیان دەرکەوت کە پشکەکان بە سووڕی مامەڵەی بەرزی ڕابردوو تایبەتمەندیی پشکە پڕشنگدار (glamour)ـیان هەیە، قازانجی داهاتووی کەمتریان دەست دەکەوێت و لە هەشت وەرزی داهاتوودا تووشی سەرسوڕمانیی قازانجی نەرێنیی زیاتر دەبن. گرنگتر بۆ گفتوگۆکەمان، براوە پڕقەبارەکان خێراتر دەگەڕێنەوە و کاریگەریی مۆمێنتۆم لە ئاسۆی پێنج ساڵەدا پێچەوانە دەبێتەوە؛ کەواتە قەبارەی بەرز لەگەڵ گەشەی نرخ بە مەرج نییە نیشانەی تەندروستیی ڕەوتەکە بێت.",
+      "چۆردیا، ڕۆڵ و سوبرامانیام (Chordia, Roll and Subrahmanyam, 2002) بە داتای ناهاوسەنگیی ڕۆژانەی فەرمانەکان لە بۆرسەی نیویۆرک نیشانیاندا کە ناهاوسەنگی دوای دابەزینی بازاڕ زیاد دەکات، واتە وەبەرهێنەران بە گشتی پێچەوانەی ڕەوتەکە کار دەکەن، و قازانجی بازاڕ دوای ڕۆژانی پڕ لە ناهاوسەنگیی توند و دابەزینی گەورە دەگەڕێتەوە. ئەم دۆزینەوەیە ڕوونی دەکاتەوە بۆچی جیاوازیی بەرزبووەوە لە بنکە پڕفشارەکاندا مانادارترە لە جیاوازی لە ناوەڕاستی ڕەوتەکەدا.",
+      "هۆشداریی ڕێوشوێنناسی: سالیڤان، تیمەرمان و وایت بە ڕێگەی بۆتستراپی Reality Check، جیهانی 26 یاسای مامەڵەکردنیان لەسەر 100 ساڵ داتای ڕۆژانەی داوجۆنز تاقیکردەوە تا لادانی داتاکۆکردنەوە (Data-Snooping) بپێون. هەر یاسایەکی جیاوازی کە لە نێوان دەیان تێکەڵەی پارامەتر هەڵبژێردرێت، دەبێت بە هەمان توندی تاقیبکرێتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ چینی پشتڕاستکردنەوە بۆ ئاماژەی جیاوازی",
+     "t": [
+      "چینی نرخ: لوتکە و بنکەی سووڕەکە بە یاسایەکی بابەتی دیاری بکەن، بۆ نموونە ئەو خاڵەی کە لە چەند مۆمێکی پێش و پاش خۆی بەرزتر یان نزمترە، تا ناسینەوەی جیاوازییەکە بە سلیقەیی نەبێت.",
+      "چینی تەوژمی پشک: تەوژمی پارە وەک بێنێت و سیاس ئاسایی بکەنەوە؛ واتە تەوژمی پوختی دۆلاریی دابەش بە کۆی قەبارەی دۆلاریی هەمان ماوە بکەن تا پشکە پڕقەبارە و کەمقەبارەکان بەراورد بکرێن.",
+      "چینی بازاڕ: نیشانە و لێژیی پێوەری کۆکراوەی مەک‌کللان وەک فلتەری ڕژێم بەکاربهێنن؛ جیاوازیی دابەزیوی پشکێک کاتێک پێوەری کۆکراوە نەرێنییە کێشی زیاتری هەیە.",
+      "چینی قەرز: کەمبوونەوەی قەرزی مارجین، وەک دابەزینی 87.6 ملیار دۆلاریی نۆڤەمبەر، واتە بەشێک لە داواکاریی قەرزی لە بازاڕ دەرچووە و گەشەی نرخ دەبێت بە پارەی نا-قەرزی دابین بکرێت؛ ئەم گۆڕاوە لەگەڵ تەوژمی پارە تۆمار بکەن.",
+      "یاسای جێبەجێکردن: ئاماژەکە تەنها کاتێک چالاک بێت کە جیاوازی و پشتڕاستکردنەوەی نرخی هەردووکیان هەبن؛ دەرچوون کاتی یان بە ئاستی هەڵوەشاندنەوەی پێشوەختە دیاری بکرێت؛ و هەر پارامەترێک لەسەر داتای دەرەوەی نموونە تاقیبکرێتەوە تا کاریگەریی داتاکۆکردنەوە کۆنترۆڵ بکرێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پانیی بازاڕ، کەلێنی پێوەرەکان و پشکێکی خەیاڵی",
+     "t": [
+      "هەنگاوی 1، پانیی: پێوەری کۆکراوەی مەک‌کللان لە -438 گەیشتووەتە -341، واتە 97 یەکە باشتربوون کە نزیکەی یەکسانە بە ئۆسێلەتەری ڕۆژ، 96؛ چونکە پێوەری کۆکراوە کۆی ڕۆژانەی ئۆسێلەتەرەکەیە. پوختی پشکە بەرزبووەکانی ئەمڕۆ 107 پشک و ڕێژەی بەرزبووەوە بۆ دابەزیو 1.084ـە؛ خێرایی پۆزەتیڤە بەڵام پاشەکەوتی نەرێنی هێشتا پاک نەبووەتەوە.",
+      "هەنگاوی 2، کەلێنی پێوەرەکان: جیاوازیی قازانجی هەفتانەی S&P 500 و ڕاسڵ 2000 یەکسانە بە 2.35 یەکەی سەدی و جیاوازیی ناسداک 100 و ڕاسڵ 2000 یەکسانە بە 4.63 یەکەی سەدی. ڕالییەکە زیاتر لە هەموو شتێک لەسەر پشکە گەورەکان چڕ بووەتەوە.",
+      "هەنگاوی 3، تەوژمی سندوقەکان و قەرز: بە ڕێژەی 41 بۆ 1، هاتنی نزیکەیی بۆ سندوقی پشکە گەورەکان یەکسانە بە 852.8 ملیار دۆلار. دابەزینی 119.3 ملیار دۆلاریی قەرزی مارجین لە لوتکەی 1.50 تریلیۆن دۆلار واتە 7.95٪، کە لەگەڵ دەستەواژەی «نزیکەی 8٪»ـی سەرچاوەکە گونجاوە.",
+      "هەنگاوی 4، پشکە خەیاڵییەکە: گریمانە بکەن لە شەپۆلی یەکەمی بەرزبوونەوەدا، قەبارەی دۆلاریی تیکەکانی بەرزبوونەوە 60 ملیار دۆلار و دابەزین 45 ملیار دۆلارە (گریمانەیی). تەوژمی پوخت 15 ملیار دۆلار و تەوژمی ئاساییکراوە 14.29٪ـە. لە شەپۆلی دووەمدا نرخ لوتکەی نوێ دروست دەکات، بەڵام قەبارەی بەرزبوونەوە 40 و دابەزین 50 ملیار دۆلارە (گریمانەیی)؛ تەوژمی پوخت نەرێنی 10 ملیار دۆلار و تەوژمی ئاساییکراوە نەرێنی 11.11٪ دەبێت.",
+      "هەنگاوی 5، لێکدانەوە: گواستنەوەی تەوژمی ئاساییکراوە لە پۆزەتیڤ 14.29 بۆ نەرێنی 11.11٪، واتە 25.4 یەکەی سەدی، لە کاتێکدا نرخ لوتکەی بەرزتری دروست کردووە، جیاوازییەکی دابەزیوی کلاسیکە. لەگەڵ پێوەری کۆکراوەی نەرێنیی بازاڕ، ئەم جیاوازییە لە چوارچێوەی سێ چینی «دۆخی هۆشداری» هەژمار دەکرێت؛ بەڵام تا کاتێک نرخ بنکەی شەپۆلی پێشووی نەشکاندووە، هیچ تەقەمەنییەک چالاک نەبووە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بین",
+     "t": [
+      "جیاوازی دەکرێت مانگان بەردەوام بێت. پێوەرە کێش‌قورسەکان بە چەند پشکێکی گەورە بەرز دەبنەوە و پانیی نەرێنی هەمیشە بە دابەزینی نرخ کۆتایی نایەت؛ S&P 500 تەنانەت بە پانیی لاوازیش توانیویەتی مەودای خۆی تا تۆمارەکە بگەیەنێتە 6.62٪. فرۆشتنی قەرز (Short selling) تەنها لەسەر بنەمای جیاوازی، بەبێ ڕاگرتنی زیان، تێچوودارترین هەڵەی ئەم ڕێگەیەیە.",
+      "کوالێتیی داتا یەکلاکەرەوەیە: پۆلێنکردنی تیکی بەرزبوونەوە و دابەزین لە داتای ڕۆژانەدا نزیککراوەیە و تەوژمی سندوقە مامەڵەپێکراوەکان تێکەڵەیەک لە دەرکردن و هەڵوەشاندنەوەی یەکەکانە، نەک بە مەرجێک بڕیاری «پارەی زیرەک» بێت. هەروەها بێنێت و سیاس نیشانیاندا هێزی پێشبینیکردنی تەوژمی پارە بە شێوازی پێوان و ئاسۆکەیەوە بەندە.",
+      "مەترسیی زیاد-گونجاندن (Overfitting): هەر جارێک درێژیی ماوەی پێوان، جۆری ئاساییکردنەوە یان پێناسەی لوتکە دەگۆڕیت، یاسایەکی نوێت بۆ جیهانی تاقیکردنەوە زیاد کردووە؛ ئەنجامی باشترین تێکەڵە بەبێ چاککردنی داتاکۆکردنەوە ڕاپۆرت مەکە.",
+      "«جیاوازیی نێوان نرخ و ئیندیکەیتەر وەک لەرزینی دەنگی کەسێک وایە کە هێشتا هەمان ڕستە دووبارە دەکاتەوە، بەڵام چیتر باوەڕی پێی نییە.» — ئومێد دەباغچی مکری",
+      "قەبارەی پۆزیسیۆنەکە بەپێی مەودای ئاستی هەڵوەشاندنەوە دیاری بکەن، نەک بەپێی توندیی جیاوازییەکە، و ئاماژەکە هەمیشە لەگەڵ پشتڕاستکردنەوەی نرخدا تێکەڵ بکەن. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پێناسەی لوتکە و بنکەی سووڕەکە پێش تاقیکردنەوە، بە بابەتی و جێگیر بنووسن.",
+    "تەوژمی پارە لەسەر کۆی قەبارەی دۆلاری ئاسایی بکەن تا پشکەکان بەراورد بکرێن.",
+    "نیشانەی پێوەری کۆکراوەی مەک‌کللان وەک فلتەری ڕژێمی بازاڕ تۆمار بکەن.",
+    "گۆڕانی قەرزی مارجین و تەوژمی سندوقەکان لە تەنیشت ئاماژەکە تێبینی بکەن.",
+    "تەقەمەنیی چوونەژوورەوە تەنها لە شکاندنی ئاستی نرخی وەربگرن، نەک لە خودی جیاوازییەکە.",
+    "ئەنجامەکە لەسەر داتای دەرەوەی نموونە و بە تێچووی مامەڵە تاقیبکەنەوە."
+   ],
+   "mistakes": [
+    "مامەڵەکردن لە ئاراستەی پێچەوانەی ڕەوتەکە تەنها بە هۆی بینینی جیاوازییەک، بەبێ پشتڕاستکردنەوەی نرخ.",
+    "تێکەڵکردنی قەبارەی بەرز لەگەڵ تەندروستیی ڕەوت؛ براوە پڕقەبارەکان خێراتر دەگەڕێنەوە.",
+    "بەراوردکردنی تەوژمی خاوی دۆلاریی پشکە گەورە و بچووکەکان بەبێ ئاساییکردنەوە.",
+    "هەڵبژاردنی باشترین پارامەتر لە نێوان دەیان تاقیکردنەوە و ڕاپۆرتکردنی وەک ئەنجامی کۆتایی."
+   ],
+   "terms": [
+    [
+     "Money Flow",
+     "جیاوازیی قەبارەی دۆلاریی مامەڵەکان لە تیکی بەرزبوونەوە و تیکی دابەزین؛ بنەمای پێوەرەکانی وەک OBV و MFI."
+    ],
+    [
+     "Bearish Divergence",
+     "دۆخێک کە نرخ لوتکەی بەرزتر دروست دەکات بەڵام پێوەری تەوژم یان پانی لوتکەی نزمتر تۆمار دەکات."
+    ],
+    [
+     "McClellan Summation Index",
+     "کۆی ڕۆژانەی ئۆسێلەتەری مەک‌کللان؛ پاشەکەوتی کۆکراوەی پانیی بازاڕ کە نیشانەکەی ڕژێمی گشتی نیشان دەدات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2162,5 +2340,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:34+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:41+00:00"
+  }
  }
 }

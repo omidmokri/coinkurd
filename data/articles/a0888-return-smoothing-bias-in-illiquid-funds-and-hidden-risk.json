@@ -410,6 +410,170 @@
      "ارزش خالص دارایی هر واحد صندوق که بازخرید بر پایهٔ آن انجام می‌شود."
     ]
    ]
+  },
+  "en": {
+   "title": "Return smoothing bias in illiquid funds and hidden risk",
+   "dek": "Educational guide to quantifying return smoothing: Learn why reported returns of illiquid funds understate true volatility and beta, how to reconstruct true volatility using a weighted average model of past returns, and the implications of this bias for redemptions at Net Asset Value.",
+   "sections": [
+    {
+     "h": "Context: Redemption queues in private credit funds",
+     "t": [
+      "The Cliffwater private credit fund, with approximately $30 billion in net assets at the end of September, redeemed only 5% of shares in the fourth quarter of 2026, while exit requests were around 15%; meaning applicants received about one-third of what they requested. These redemptions are executed at Net Asset Value (NAV), and the private credit industry is approximately $1.8 trillion in size.",
+      "During the same period, the public market showed extreme daily volatility: the VIX index fell 52.63% in one month and 30.92% in one week, closing at 17, and the S&P 500 rose 5.22% in one week. Previously, margin debt had decreased by $87.6 billion in November. The main question is why the monthly or quarterly reporting of illiquid funds shows almost no such volatility."
+     ]
+    },
+    {
+     "h": "Concept: Observed return, the weighted average of true returns",
+     "t": [
+      "Return smoothing means the reported return is a weighted combination of the current period's true return and previous periods. In the Getmansky, Lo, and Makarov model, the observed return is equal to θ0 multiplied by the true return of the current period, plus θ1 multiplied by the return of the previous period, and so on up to k periods; meaning a weighted average of true returns in the last k+1 periods. The sum of weights is one, so the average return does not change, but volatility decreases.",
+      "The origin of this phenomenon can be real or discretionary: when fresh prices are not available, the manager has \"flexibility\" in month-end pricing. The result is that volatility is understated and risk-adjusted return metrics like the Sharpe ratio are overstated.",
+      "“Risk is what is left over after you think you have considered everything.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: From autocorrelation to pricing controls",
+     "t": [
+      "Getmansky, Lo, and Makarov (2004) in the Journal of Financial Economics showed that the returns of hedge funds and other alternative investments often have high autocorrelation, and the most likely explanation is exposure to illiquidity. Their sample was 908 funds from the TASS database.",
+      "Asness, Krail, and Liew (2001), by examining monthly returns from 1994 to 2000, found that funds appear to price their securities with a lag, and simple estimates of beta and monthly correlation severely understate the true exposure to the stock market; therefore, part of the cumulative return may come from market exposure rather than alpha.",
+      "Cassard and Grakos (2011) in the Review of Financial Studies showed that investment style and portfolio characteristics explain 14.0% to 24.3% of the variation in smoothing measures, and pricing controls explain only another 4.1% to 8.8%; their conclusion is that asset illiquidity is the primary factor. In individual stocks, Avramov, Chordia, and Goyal also found a strong relationship between short-term reversals and illiquidity."
+     ]
+    },
+    {
+     "h": "Analytical framework: Three tests for hidden risk",
+     "t": [
+      "Calculate the first-order autocorrelation of reported returns; a high value is a sign of smoothing or lagged pricing.",
+      "Estimate and sum the beta with contemporaneous and several lagged periods of the market; contemporaneous beta alone understates exposure.",
+      "Reconstruct volatility and the Sharpe ratio after adjusting for smoothing and ask for the source of pricing: market price, model, or manager valuation.",
+      "View redemption terms alongside NAV: when exits are executed at NAV with a cap, stale NAV can shift wealth between exiting and remaining investors."
+     ]
+    },
+    {
+     "h": "Example using today's data: Reconstructing volatility, Sharpe, and beta",
+     "t": [
+      "Step 1, hypothetical weights: Assume θ0, θ1, and θ2 are 0.4, 0.4, and 0.2 respectively (summing to 1). The sum of squared weights is 0.36, and since 0.6 multiplied by 0.6 equals 0.36, the observed volatility is 0.6 times the true volatility.",
+      "Step 2, induced autocorrelation: The first-order autocorrelation is equal to (θ0θ1 + θ1θ2) divided by the sum of squares, which is 0.24 divided by 0.36, resulting in approximately 0.67; even if the true return has no autocorrelation at all.",
+      "Step 3, volatility and Sharpe: If the hypothetical reported annual volatility of a fund is 6% and the hypothetical excess return is 4%, the true volatility is 10%. The reported Sharpe ratio is 0.67 and the true Sharpe is 0.4.",
+      "Step 4, beta and today's market: A fund with a hypothetical true beta of 1, whose valuation is smoothed with these same weights, reports only 2.09% of the S&P 500's 5.22% weekly growth in the current period, and the contemporaneous beta is seen as 0.4; the rest appears in subsequent periods.",
+      "Step 5, wealth transfer in redemptions: If the hypothetical reported NAV is 100 and the hypothetical true value is 95, and 5% of units are redeemed at NAV, exiting investors receive 25 currency units more than their true share, and the value of each remaining unit drops from 95 to approximately 94.74."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The constant weight model is a simplification; weights vary significantly across investment styles, and smoothing can change during periods of stress. High autocorrelation does not always mean manipulation and may simply reflect the illiquidity of the assets.",
+      "Comparing the reported volatility of an illiquid fund with the daily volatility of a stock index is not an apples-to-apples comparison and can systematically overweight these assets in a portfolio. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the first-order autocorrelation of reported returns.",
+    "Estimate and sum the contemporaneous beta and lagged beta separately.",
+    "Reconstruct volatility and the Sharpe ratio after adjusting for smoothing.",
+    "Ask for the pricing source of each asset and the extent of the manager's discretion.",
+    "Assess the redemption cap and period alongside the quality of the NAV."
+   ],
+   "mistakes": [
+    "Equating low reported volatility with low risk.",
+    "Relying on contemporaneous monthly beta to measure market exposure.",
+    "Comparing the Sharpe ratio of an illiquid fund with a liquid asset without adjustment.",
+    "Ignoring wealth transfer when redeeming at stale NAV."
+   ],
+   "terms": [
+    [
+     "Return Smoothing",
+     "Reporting returns as a weighted average of true returns over several periods, which understates volatility."
+    ],
+    [
+     "Serial Correlation",
+     "The correlation of a period's return with previous periods; a common sign of smoothing or lagged pricing."
+    ],
+    [
+     "Net Asset Value (NAV)",
+     "The Net Asset Value per unit of a fund, upon which redemptions are based."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "سوگیریی نەرمکردنەوەی گەڕانەوە لە سندوقە کەم-نەختینەکان و مەترسیی شاراوە",
+   "dek": "فێرکاریی پێوانەکردنی نەرمکردنەوەی گەڕانەوە: فێربن بۆچی گەڕانەوەی ڕاگەیەندراوی سندوقە کەم-نەختینەکان، گۆڕانکاری و بێتای ڕاستەقینە کەمتر نیشان دەدات، چۆن بە مۆدێلی تێکڕای کێشدارکراوی گەڕانەوەکانی ڕابردوو دەکرێت گۆڕانکاریی ڕاستەقینە دووبارە بنیات بنرێتەوە و ئەم سوگیرییە لە کاتی کڕینەوەی پشکەکان بە خاوەنی دارایی (NAV) چ لێکەوتەیەکی دەبێت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ڕیزی کڕینەوە لە سندوقەکانی قەرزی تایبەت",
+     "t": [
+      "سندوقی قەرزی تایبەتی کلیف‌واتەر بە نزیکەی 30 ملیار دۆلار خاوەنی دارایی لە کۆتایی سێپتەمبەردا، لە چارەکی چوارەمی 2026 تەنها 5 لەسەدی پشکەکانی کڕییەوە، لە کاتێکدا داواکارییەکانی کشانەوە نزیکەی 15 لەسەد بوو؛ واتە داواکاران نزیکەی یەک-سێیەمی ئەوەی داوایان کردبوو وەرگرت. ئەم کڕینەوانە بە خاوەنی دارایی (NAV) ئەنجام دەدرێت و پیشەسازیی قەرزی تایبەت نزیکەی 1.8 تریلیۆن دۆلار قەبارەی هەیە.",
+      "لە هەمان ماوەدا بازاڕی گشتی گۆڕانکارییەکی توندی بە شێوەی ڕۆژانە نیشان دا: پێنوێنی VIX لە یەک مانگدا 52.63 لەسەد و لە یەک هەفتەدا 30.92 لەسەد دابەزی و لەسەر 17 داخرا، و S&P 500 لە یەک هەفتەدا 5.22 لەسەد بەرز بووەوە. پێشتر، قەرزی هەژمارە اعتبارییەکان (Margin Debt) لە نۆڤەمبەردا 87.6 ملیار دۆلار کەمی کردبوو. پرسیاری سەرەکی ئەوەیە بۆچی ڕاپۆرتی مانگانە یان چارەکیی سندوقە کەم-نەختینەکان ئەم جۆرە گۆڕانکارییە بە نزیکەیی نیشان نادات."
+     ]
+    },
+    {
+     "h": "چەمک: گەڕانەوەی بینراو، تێکڕای کێشدارکراوی گەڕانەوە ڕاستەقینەکان",
+     "t": [
+      "نەرمکردنەوەی گەڕانەوە (Return Smoothing) واتە گەڕانەوەی ڕاگەیەندراو تێکەڵەیەکی کێشدارکراوە لە گەڕانەوەی ڕاستەقینەی ماوەی ئێستا و ماوەکانی پێشوو. لە مۆدێلی گتمانسکی، لو و ماکارۆف گەڕانەوەی بینراو یەکسانە بە θ0 لێکدانی گەڕانەوەی ڕاستەقینەی هەمان ماوە لەگەڵ θ1 لێکدانی گەڕانەوەی ماوەی پێشوو و بە هەمان شێوە تا k ماوە؛ واتە تێکڕای کێشدارکراوی گەڕانەوە ڕاستەقینەکان لە k+1 ماوەی ڕابردوودا. کۆی کێشەکان یەکە، بۆیە گەڕانەوەی تێکڕا ناگۆڕێت، بەڵام گۆڕانکاری کەم دەبێتەوە.",
+      "سەرچاوەی ئەم دیاردەیە دەکرێت ڕاستەقینە یان ئارەزوومەندانە بێت: کاتێک نرخی نوێ لەبەردەست نییە، بەڕێوەبەر لە دیاریکردنی نرخ لە کۆتایی مانگدا «نەرمیی» هەیە. ئەنجامەکە ئەوەیە کە گۆڕانکاری کەمتر لە ڕاستی و پێنوێنەکانی گەڕانەوەی ڕێکخراو لەگەڵ مەترسی وەک ڕێژەی شارپ زیاتر لە ڕاستی نیشان دەدرێن.",
+      "«ڕیسک ئەو شتەیە کە دەمێنێتەوە، کاتێک وا دەزانیت هەموو شتێکت لەبەرچاو گرتووە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: لە خۆپەیوەندییەوە تا کۆنتڕۆڵەکانی دیاریکردنی نرخ",
+     "t": [
+      "گتمانسکی، لو و ماکارۆف (2004) لە Journal of Financial Economics نیشانیان دا گەڕانەوەی سندوقەکانی پاراستنی مەترسی و دیکەی وەبەرهێنانە جێگرەوەکان زۆرجار خۆپەیوەندییەکی بەرزیان هەیە و ئەگەرترین ڕوونکردنەوە، لە بەرامبەر نەبوونی نەختینەییدایە. نموونەکەیان 908 سندوق بوو لە بنکەدراوەی TASS.",
+      "ئەسێنس، کرایل و لیو (2001) بە لێکۆڵینەوەی گەڕانەوەی مانگانەی 1994 تا 2000 بۆیان دەرکەوت سندوقەکان وادەردەکەوێت بەڵگەنامەکانیان بە دواکەوتنەوە نرخ بۆ دادەنێن و مەزەندەی سادەی بێتا و پەیوەندیی مانگانە، لە بەرامبەر بوونی ڕاستەقینە لە بەرامبەر بازاڕی پشکەکان بە توندی کەمتر نیشان دەدات؛ بۆیە بەشێک لە گەڕانەوەی کۆکراوە ڕەنگە لە بەرامبەر بوون لە بەرامبەر بازاڕ بێت نەک لە ئەلفا.",
+      "کەسار و گراکۆس (2011) لە Review of Financial Studies نیشانیان دا شێوازی وەبەرهێنان و تایبەتمەندییەکانی سەبەتەی 14.0 تا 24.3 لەسەدی گۆڕانکارییەکانی پێوەرەکانی نەرمکردنەوە ڕووندەکاتەوە و کۆنتڕۆڵەکانی دیاریکردنی نرخ تەنها 4.1 تا 8.8 لەسەدی دیکە؛ ئەنجامەکەیان ئەوەیە کە نەبوونی نەختینەیی دارایی هۆکاری سەرەکییە. لە پشکە تاکەکاندا ئاورامۆف، چۆردیا و گۆیال پەیوەندییەکی بەهێزیان لە نێوان گەڕانەوە کورتخایەنەکان و نەبوونی نەختینەییدا دۆزییەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ تاقیکردنەوە بۆ مەترسیی شاراوە",
+     "t": [
+      "خۆپەیوەندیی پلەی یەکەمی گەڕانەوەی ڕاگەیەندراو حیساب بکەن؛ بڕی بەرز نیشانەی نەرمکردنەوە یان دیاریکردنی نرخ بە دواکەوتنە.",
+      "بێتا لەگەڵ گەڕانەوەی هاوکات و چەند ماوەی پێشووی بازاڕ مەزەندە و کۆ بکەنەوە؛ بێتای هاوکات بە تەنها لە بەرامبەر بوون کەمتر نیشان دەدات.",
+      "گۆڕانکاری و ڕێژەی شارپ دوای ڕێکخستنی نەرمکردنەوە دووبارە بنیات بنێنەوە و سەرچاوەی دیاریکردنی نرخ بپرسن: نرخی بازاڕ، مۆدێل یان هەڵسەنگاندنی بەڕێوەبەر.",
+      "مەرجەکانی کڕینەوە لە تەنیشت NAV ببینن: کاتێک کشانەوە بۆ NAV و بە سنوور ئەنجام دەدرێت، NAVی کۆن دەتوانێت سامان لە نێوان دەرچووان و ماواندا بگوازێتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: دووبارە بنیاتنانەوەی گۆڕانکاری، شارپ و بێتا",
+     "t": [
+      "هەنگاوی 1، کێشە گریمانەییەکان: گریمانە بکەن θ0، θ1 و θ2 بە ڕیز 0.4، 0.4 و 0.2 بن (کۆی 1). کۆی چوارگۆشەی کێشەکان 0.36ە و چونکە 0.6 لێکدانی 0.6 یەکسانە بە 0.36، گۆڕانکاریی بینراو 0.6 هێندەی گۆڕانکاریی ڕاستەقینەیە.",
+      "هەنگاوی 2، خۆپەیوەندیی دروستکراو: خۆپەیوەندیی پلەی یەکەم یەکسانە بە (θ0θ1 + θ1θ2) دابەشکردنی کۆی چوارگۆشەکان، واتە 0.24 دابەشکردنی 0.36 کە نزیکەی 0.67 دەبێت؛ تەنانەت ئەگەر گەڕانەوەی ڕاستەقینە هیچ خۆپەیوەندییەکی نەبێت.",
+      "هەنگاوی 3، گۆڕانکاری و شارپ: ئەگەر گۆڕانکاریی ساڵانەی ڕاگەیەندراوی سندوقی گریمانەیی 6 لەسەد و گەڕانەوەی زیادەی گریمانەیی 4 لەسەد بێت، گۆڕانکاریی ڕاستەقینە 10 لەسەدە. ڕێژەی شارپی ڕاگەیەندراو 0.67 و شارپی ڕاستەقینە 0.4ە.",
+      "هەنگاوی 4، بێتا و بازاڕی ئەمڕۆ: سندوقێک بە بێتای ڕاستەقینەی گریمانەیی 1 کە نرخاندنەکەی بە هەمان کێشەکان نەرم کراوە، لە گەشەی 5.22 لەسەدی هەفتانەی S&P 500 لە ماوەی ئێستادا تەنها 2.09 لەسەد ڕادەگەیەنێت و بێتای هاوکات 0.4 دەبینرێت؛ ئەوانی دیکە لە ماوەکانی دواتردا دەردەکەون.",
+      "هەنگاوی 5، گواستنەوەی سامان لە کڕینەوەدا: ئەگەر NAVی ڕاگەیەندراوی گریمانەیی 100 و بەهای ڕاستەقینەی گریمانەیی 95 بێت و 5 لەسەدی یەکەکان بە NAV کڕینەوە بکرێن، دەرچووان 25 یەکەی دراو زیاتر لە پشکی ڕاستەقینە وەردەگرن و بەهای هەر یەکەی ماوە لە 95ەوە دەگاتە نزیکەی 94.74."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵانەی کە دەبێت لێیان بەدوور بن",
+     "t": [
+      "مۆدێلی کێشە جێگیرەکان ئاسانکارییە؛ کێشەکان لە نێوان شێوازەکانی وەبەرهێناندا زۆر جیاوازن و نەرمکردنەوە دەکرێت لە ماوەکانی گوشاردا بگۆڕێت. خۆپەیوەندیی بەرز هەمیشە بە واتای دەستکاری نییە و ڕەنگە تەنها ڕەنگدانەوەی نەبوونی نەختینەیی داراییەکان بێت.",
+      "بەراوردکردنی گۆڕانکاریی ڕاگەیەندراوی سندوقێکی کەم-نەختینە لەگەڵ گۆڕانکاریی ڕۆژانەی پێنوێنی پشکەکان بەراوردکردنی هاوجۆر نییە و دەکرێت کێشی ئەم داراییانە لە سەبەتەکەدا بە شێوەیەکی سیستەماتیک زیاتر لە ئەندازە بکات. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "خۆپەیوەندیی پلەی یەکەمی گەڕانەوەی ڕاگەیەندراو حیساب بکەن.",
+    "بێتای هاوکات و بێتای دواکەوتوو بە جیا مەزەندە و کۆ بکەنەوە.",
+    "گۆڕانکاری و ڕێژەی شارپ دوای ڕێکخستنی نەرمکردنەوە دووبارە بنیات بنێنەوە.",
+    "سەرچاوەی دیاریکردنی نرخی هەر داراییەک و ڕادەی دەسەڵاتی بەڕێوەبەر بپرسن.",
+    "سنوور و ماوەی کڕینەوە لەگەڵ کوالێتی NAV بە تەنیشت یەکەوە هەڵسەنگێنن."
+   ],
+   "mistakes": [
+    "بە یەک زانینی گۆڕانکاریی نزمی ڕاگەیەندراو لەگەڵ مەترسیی نزم.",
+    "پشت بەستن بە بێتای مانگانەی هاوکات بۆ پێوانەکردنی لە بەرامبەر بوون لە بەرامبەر بازاڕ.",
+    "بەراوردکردنی ڕێژەی شارپی سندوقی کەم-نەختینە لەگەڵ دارایی نەختینە بەبێ ڕێکخستن.",
+    "پشتگوێخستنی گواستنەوەی سامان لە کاتی کڕینەوە بۆ NAVی کۆن."
+   ],
+   "terms": [
+    [
+     "Return Smoothing",
+     "ڕاگەیاندنی گەڕانەوە بە شێوەی تێکڕای کێشدارکراوی گەڕانەوە ڕاستەقینەکانی چەند ماوە کە گۆڕانکاری کەمتر نیشان دەدات."
+    ],
+    [
+     "Serial Correlation",
+     "پەیوەندیی گەڕانەوەی ماوەیەک لەگەڵ ماوەکانی پێشوو؛ نیشانەی باوی نەرمکردنەوە یان دیاریکردنی نرخ بە دواکەوتن."
+    ],
+    [
+     "Net Asset Value (NAV)",
+     "بەهای خاوەنی دارایی هەر یەکەی سندوق کە کڕینەوە لەسەر بنەمای ئەو ئەنجام دەدرێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1573,5 +1737,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:02+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:07+00:00"
+  }
  }
 }

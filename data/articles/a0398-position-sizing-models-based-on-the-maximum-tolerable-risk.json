@@ -492,6 +492,180 @@
      "قاعده‌ای که موقعیت پرریسک را متناسب با فاصلهٔ ثروت از کف مجاز تنظیم می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Position Sizing Models Based on Maximum Tolerable Risk",
+   "dek": "A top-down guide to position sizing: learn how to derive trade risk from maximum tolerable drawdown, and subsequently determine position size for Bitcoin and gold. Understand why the Grossman and Zhou drawdown control model and fractional Kelly fit within this framework.",
+   "sections": [
+    {
+     "h": "Context: Bitcoin's Longest Bear Market and Two-Day Shocks",
+     "t": [
+      "Following its peak of approximately 126,200 USD on October 6, 2025, Bitcoin entered the longest bear market in its history; this decline has lasted about 425 days, with an estimated depth of approximately 62% to 68%. In just two days, December 3 and 4, 2026, the price fell 22.8%, and the market recorded nine consecutive weeks of losses.",
+      "The cost of leverage became evident during this period: liquidations of long positions in Bitcoin futures reached 9.97 billion USD in the fourth quarter of 2026. Bitcoin closed at 48,033.77 USD on December 22, with a one-month change of -21.6% and a one-year change of -45.8%; gold also changed by -3.5% in one week, settling at 3,607.3 USD.",
+      "In such an environment, the core question of capital management is not 'how much profit can be made,' but rather 'how deep a drawdown can the account withstand, and how should the size of each position be derived from this limit.'"
+     ]
+    },
+    {
+     "h": "Concept: From Maximum Tolerable Drawdown to Trade Risk",
+     "t": [
+      "Drawdown is the distance of the account value from its previous peak, and Maximum Drawdown is the largest of these distances throughout the account's history. In the 'maximum tolerable risk' approach, the order of decision-making is the reverse of the common approach: first, the drawdown ceiling that the trader can tolerate financially and psychologically is determined, then the worst expected losing streak is assumed, and the risk per trade is chosen so that the streak does not exceed the ceiling.",
+      "The third layer is converting trade risk into volume: position size equals the risk amount divided by the stop-loss distance (in percentage). Therefore, the more volatile the asset and the further the stop-loss, the smaller the volume. The Kelly Criterion determines the ceiling for long-term growth but is indifferent to short-term risk; for this reason, a fraction of it, such as Half-Kelly, is used in practice.",
+      "“The right position size is the one that, if you are wrong, still lets you look at the chart tomorrow morning without fear.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Drawdown Control, Fractional Kelly, and Volatility Targeting",
+     "t": [
+      "Grossman and Zhou analyzed the optimal investment policy for someone who never wants to lose more than a fixed percentage of their peak wealth. Their answer is simple and powerful: investment in a risky asset must be proportional to the 'surplus,' i.e., the distance of current wealth from the allowed floor; as the floor is approached, the volume automatically shrinks.",
+      "MacLean, Thorp, and Ziemba demonstrated that the greatest weakness of the Kelly Criterion is that its suggested bets can be very large and extremely risky in the short term; with fractional Kelly, growth is traded for security, and betting more than Kelly is never profitable, as it both increases risk and reduces long-term growth. Due to the extreme sensitivity of calculations to estimation errors in the mean, the bet size must be reduced.",
+      "Busseti, Ryu, and Boyd reformulated the Kelly problem with a constraint on the probability of wealth reaching an undesirable level, creating a bound for this probability that turns the problem into a convex optimization and guarantees compliance with the drawdown constraint. Harvey et al. also showed that Volatility Targeting continuously reduces the probability of extreme returns and increases the Sharpe ratio in risky assets from 0.40 to 0.48–0.51.",
+      "Magdon-Ismail et al. calculated the extreme behavior of the maximum drawdown of Brownian motion: it grows with positive logarithmic drift, proportional to the square root of time with zero drift, and linearly with negative drift. The practical message is that even a strategy with a real edge will experience deeper drawdowns over time, and the drawdown ceiling must be measured against the time horizon."
+     ]
+    },
+    {
+     "h": "Analytical Framework: The Four-Link Sizing Chain",
+     "t": [
+      "First link, drawdown ceiling: Write down the maximum drawdown you can tolerate without changing behavior or forced selling, as a percentage of the account peak.",
+      "Second link, losing streak: Assume the worst consecutive losing streak based on a backtest or at least 10 trades, and set the risk per trade so that the compound effect of that streak remains below the ceiling.",
+      "Third link, volume: Volume equals the risk amount divided by the percentage distance of the stop-loss; take the stop-loss distance from the actual volatility of the asset, not an arbitrary number.",
+      "Fourth link, drawdown feedback: Like the Grossman and Zhou rule, increase or decrease the risk size based on the account's distance from the allowed floor so that volume automatically decreases near the floor.",
+      "Ceiling control: Compare the resulting risk with a fraction of the Kelly Criterion; if it is higher, your drawdown ceiling or edge estimate is unrealistic."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: A Hypothetical 10,000 USD Account in Bitcoin and Gold",
+     "t": [
+      "Step 1, losing streak: The hypothetical account is 10,000 USD and the tolerable drawdown ceiling is 20%. With a 2% risk per trade, the survival factor of each loss is 0.98, and after 10 consecutive losses, 0.8171 of the account remains, meaning a drawdown of 18.29%, which is below the ceiling. With 2.5% risk, 0.7763 remains, and the 22.37% drawdown exceeds the ceiling.",
+      "Step 2, Bitcoin volume: The 2% risk amount of 10,000 is 200 USD. With a hypothetical 8% stop-loss, the position size is 2,500 USD, which at a price of 48,033.77 USD equals 0.0520 Bitcoin.",
+      "Step 3, price gap: The stop-loss is not guaranteed. If a shock like the 22.8% decline of December 3 and 4 occurs without the stop-loss executing, the loss on this position becomes 570 USD, i.e., 5.7% of the account; nearly three times the planned risk.",
+      "Step 4, gold volume: With the same 200 USD risk and a hypothetical 3% stop-loss, the position size is 6,666.67 USD, which at a price of 3,607.3 USD equals 1.85 ounces. A less volatile asset allows for a larger dollar volume with the same allowed risk.",
+      "Step 5, Grossman and Zhou floor rule: The allowed floor is 80% of the peak, i.e., 8,000 USD, and the surplus is 2,000 USD. With a hypothetical multiplier of 3, the total risky position ceiling is 6,000 USD. If the account reaches 9,000 USD, the surplus becomes 1,000 and the position ceiling becomes 3,000 USD; meaning a 10% account drawdown leads to a 50% reduction in risk.",
+      "Step 6, comparison with Kelly: For a hypothetical strategy with a 0.55 win probability and a 1:1 profit-to-loss ratio, the Kelly fraction is 0.55 minus 0.45, i.e., 10%, and the Half-Kelly is 5%. The 2% risk resulting from the drawdown ceiling is only one-fifth of the full Kelly; this gap is the margin of safety against errors in estimating win probability."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Assuming a short losing streak: The actual losing streak is usually longer than what is seen in a backtest, and the maximum drawdown grows with the time horizon; set the drawdown ceiling with a margin of safety.",
+      "Stop-loss as a loss ceiling: In price gaps and shallow markets, the loss can be several times the planned risk amount; leverage turns this gap into liquidation.",
+      "Optimistic edge estimation: Kelly and any model dependent on the mean return are highly sensitive to estimation errors; conservative estimation and a small fraction slightly reduce growth but drastically decrease the probability of a devastating drawdown. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have written down the tolerable drawdown ceiling as a percentage of the account peak before every trade.",
+    "I have tested the risk of each trade against the worst hypothetical losing streak.",
+    "I have calculated the volume from the risk amount and the stop-loss distance, not from a feeling of confidence.",
+    "I have a rule for automatically reducing risk when approaching the allowed floor.",
+    "I have calculated the price gap scenario without stop-loss execution."
+   ],
+   "mistakes": [
+    "Determining volume based on a fixed dollar amount without regard to asset volatility.",
+    "Increasing risk after a loss to quickly recover the drawdown.",
+    "Using full Kelly with an optimistic estimate of win probability.",
+    "Treating the dollar volume of positions in Bitcoin and gold as identical."
+   ],
+   "terms": [
+    [
+     "Maximum Drawdown",
+     "The largest distance of the account value from its previous peak throughout its history."
+    ],
+    [
+     "Fractional Kelly",
+     "Applying a fraction of the Kelly Criterion to trade a portion of long-term growth for greater short-term security."
+    ],
+    [
+     "Drawdown Control",
+     "A rule that adjusts the risky position proportional to the distance of wealth from the allowed floor."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلەکانی Position Sizing بەپێی زۆرترین مەترسیی گونجاو",
+   "dek": "فێرکاریی پێوانەکردنی قەبارەی پۆزیسیۆن لە سەرەوە بۆ خوارەوە: فێربن چۆن لە زۆرترین دابەزینی قبوڵکراوی سەرمایە (Drawdown) دەگەن بە مەترسیی هەر مامەڵەیەک، و لەوێشەوە بۆ قەبارەی پۆزیسیۆن لە بیتکۆین و زێڕدا، و بۆچی مۆدێلی کۆنترۆڵی دابەزینی Grossman و Zhou و کلیی کەرتکراو (Fractional Kelly) لەم چوارچێوەیەدا جێگەیان دەبێتەوە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: درێژترین بازاڕی دابەزینی بیتکۆین و شۆکەکانی دوو ڕۆژە",
+     "t": [
+      "بیتکۆین دوای ئەوەی لە ٦ی ئۆکتۆبەری ٢٠٢٥ گەیشتە لووتکەی نزیکەی ١٢٦,٢٠٠ دۆلار، چووە ناو درێژترین بازاڕی دابەزینی مێژووی خۆیەوە؛ ئەم دابەزینە نزیکەی ٤٢٥ ڕۆژی خایاندووە و قووڵاییەکەی بە نزیکەی ٦٢ بۆ ٦٨ لەسەد مەزەندە دەکرێت. تەنیا لە دوو ڕۆژی ٣ و ٤ی دیسەمبەری ٢٠٢٦دا نرخ ٢٢.٨ لەسەد دابەزی و بازاڕ نۆ هەفتەی لەسەریەک زیانی تۆمار کرد.",
+      "تێچووی لێڤەرێج (Leverage) لەم ماوەیەدا دەرکەوت: لیکویدیبوونی پۆزیسیۆنەکانی کڕین لە مامەڵەکانی داهاتووی (Futures) بیتکۆین لە چارەکی چوارەمی ٢٠٢٦دا گەیشتە ٩.٩٧ ملیار دۆلار. بیتکۆین لە ٢٢ی دیسەمبەر لە ٤٨٠٣٣.٧٧ دۆلار داخرا، بە گۆڕانکاریی مانگانەی -٢١.٦ لەسەد و ساڵانەی -٤٥.٨ لەسەد؛ زێڕیش لە یەک هەفتەدا -٣.٥ لەسەد گۆڕانکاری بەخۆیەوە بینی و لە ٣٦٠٧.٣ دۆلار وەستا.",
+      "لە ژینگەیەکی وادا، پرسیاری سەرەکیی بەڕێوەبردنی سەرمایە ئەوە نییە کە «چەند دەکرێت قازانج بکرێت»، بەڵکو ئەوەیە کە «حیسابەکە تا چ قووڵاییەک لە دابەزین دەتوانێت بەرگە بگرێت و قەبارەی هەر پۆزیسیۆنێک چۆن دەبێت لەم سنوورەوە دەربهێنرێت»."
+     ]
+    },
+    {
+     "h": "چەمک: لە زۆرترین دابەزینی قبوڵکراو بۆ مەترسیی هەر مامەڵەیەک",
+     "t": [
+      "دابەزینی سەرمایە (Drawdown) بریتییە لە مەودای نێوان بەهای حیسابەکە لەگەڵ بەرزترین ئاستی پێشووی، و زۆرترین دابەزین (Maximum Drawdown) گەورەترین ئەو مەودایانەیە لە مێژووی حیسابەکەدا. لە ڕێبازی «زۆرترین مەترسیی گونجاو»دا، ڕیزبەندیی بڕیاردان پێچەوانەی ڕێبازی باوە: سەرەتا ئەو ئاستەی دابەزین کە مامەڵەکار لە ڕووی دارایی و دەروونییەوە بەرگەی دەگرێت دیاری دەکرێت، پاشان خراپترین زنجیرەی دۆڕاندنی چاوەڕوانکراو گریمانە دەکرێت و مەترسیی هەر مامەڵەیەک بە جۆرێک هەڵدەبژێردرێت کە ئەو زنجیرەیە لەو سنوورە تێنەپەڕێت.",
+      "چینەی سێیەم، گۆڕینی مەترسیی هەر مامەڵەیەک بۆ قەبارە: قەبارەی پۆزیسیۆن یەکسانە بە بڕی مەترسی دابەشکردنی بە مەودای ستۆپ لۆس (بە لەسەد). کەواتە هەرچەندە داراییەکە ناجێگیرتر بێت و ستۆپ لۆسەکە دوورتر بێت، قەبارەکە بچووکتر دەبێتەوە. پێوەری کلی (Kelly Criterion) لووتکەی گەشەی درێژخایەن دیاری دەکات، بەڵام بێباکە بەرامبەر بە مەترسیی کورتخایەن؛ هەر بۆیە لە پراکتیکدا کەرتێک لەو پێوەرە، بۆ نموونە نیوەی کلی (Half-Kelly)، بەکاردێت.",
+      "«قەبارەی دروستی پۆزیشن ئەوەیە کە ئەگەر هەڵە بکەیت، بەیانیی سبەی هێشتا بتوانیت بێ ترس سەیری چارتەکە بکەیت.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: کۆنترۆڵی دابەزین، کلیی کەرتکراو و ئامانجگرتنی ناجێگیری",
+     "t": [
+      "Grossman و Zhou سیاسەتی گونجاوی وەبەرهێنانیان بۆ کەسێک شیکردەوە کە نایەوێت لە هیچ ساتێکدا زیاتر لە ڕێژەیەکی جێگیری بەرزترین بەهای سەرمایەکەی لەدەست بدات. وەڵامەکەیان سادە و بەهێزە: وەبەرهێنان لە داراییە پڕمەترسییەکاندا دەبێت گونجاو بێت لەگەڵ «زیادە»، واتە مەودای نێوان سەرمایەی ئێستا و کەمیی ڕێگەپێدراو؛ بە نزیکبوونەوە لە کەمییەکە، قەبارەکە بە خۆکاری بچووک دەبێتەوە.",
+      "MacLean، Thorp و Ziemba نیشانیان دا کە گەورەترین لاوازیی پێوەری کلی ئەوەیە کە ئەو پێشنیارانەی دەیخاتە ڕوو دەکرێت زۆر گەورە بن و لە کورتخایەندا زۆر پڕمەترسی بن؛ بە کلیی کەرتکراو، گەشە بە ئاسایش دەگۆڕدرێتەوە و دانانی بڕی زیاتر لە کلی هەرگیز بە قازانج نییە، چونکە هەم مەترسی بەرز دەبێتەوە و هەم گەشەی درێژخایەن دادەبەزێت. بەهۆی هەستیاریی زۆری حیسابات بە هەڵەی مەزەندەکردنی تێکڕا، قەبارەی دانانەکە دەبێت کەم بکرێتەوە.",
+      "Busseti، Ryu و Boyd کێشەی کلییان بە مەرجێک لەسەر ئەگەری گەیشتنی دابەزینی سەرمایە بە ئاستێکی نەخوازراو نووسییەوە و سنوورێکیان بۆ ئەو ئەگەرە دروست کرد کە کێشەکە دەگۆڕێت بۆ ئۆپتیمایزکردنی کۆنڤێکس (Convex Optimization) و پابەندبوون بە مەرجی دابەزین مسۆگەر دەکات. Harvey و هاوکارانیشی نیشانیان دا کە ئامانجگرتنی ناجێگیری (Volatility Targeting) ئەگەری گەڕانەوەی توند بەردەوام کەم دەکاتەوە و لە داراییە پڕمەترسییەکاندا ڕێژەی شارپ (Sharpe Ratio) لە ٠.٤٠ بۆ ٠.٤٨ تا ٠.٥١ بەرز دەکاتەوە.",
+      "Magdon-Ismail و هاوکارانی ڕەفتاری توندی زۆرترین دابەزینی جووڵەی براونییان حیساب کرد: بە ڕانشی ئەرێنیی لۆگاریتمی، بە ڕانشی سفر بەپێی ڕەگی دووجای کات و بە ڕانشی نەرێنی بە شێوەی هێڵی گەشە دەکات. پەیامی پراکتیکی ئەوەیە کە تەنانەت ستراتیژییەک بە خاوەن باشییەکی ڕاستەقینەشەوە بە تێپەڕبوونی کات دابەزینی قووڵتر ئەزموون دەکات و زۆرترین دابەزین دەبێت بە ئاسۆی کاتی پێوانە بکرێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: زنجیرەی چوار ئەڵقەیی قەبارەدانان",
+     "t": [
+      "ئەڵقەی یەکەم، سنووری دابەزین: زۆرترین دابەزین کە بەبێ گۆڕانی ڕەفتار و بەبێ فرۆشتنی ناچاری بەرگەی دەگریت، بە لەسەد لە لووتکەی حیسابەکە بنووسە.",
+      "ئەڵقەی دووەم، زنجیرەی دۆڕاندن: خراپترین زنجیرەی دۆڕاندنی لەسەریەک، بەپێی بەک تێست (Backtest) یان بەلایەنی کەمەوە ١٠ مامەڵە، گریمانە بکە و مەترسیی هەر مامەڵەیەک بە جۆرێک دابنێ کە کاریگەریی کۆکراوەی ئەو زنجیرەیە لە خوار سنوورەکەوە بمێنێتەوە.",
+      "ئەڵقەی سێیەم، قەبارە: قەبارە یەکسانە بە بڕی مەترسی دابەشکردنی بە مەودای لەسەدیی ستۆپ لۆس؛ مەودای ستۆپ لۆس لە ناجێگیریی ڕاستەقینەی داراییەکە وەربگرە، نەک لە ژمارەیەکی خوازراو.",
+      "ئەڵقەی چوارەم، کاردانەوەی دابەزین: وەک یاسای Grossman و Zhou، قەبارەی مەترسی بە مەودای حیسابەکە لە کەمیی ڕێگەپێدراو بچووک و گەورە بکە تا بە نزیکبوونەوە لە کەمییەکە، قەبارەکە بە خۆکاری کەم ببێتەوە.",
+      "کۆنترۆڵی سنوور: مەترسیی بەدەستهاتوو لەگەڵ کەرتێک لە پێوەری کلی بەراورد بکە؛ ئەگەر زیاتر بوو، سنووری دابەزین یان مەزەندەکردنی باشییەکەت ناواقعییە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: حیسابێکی گریمانەیی ١٠٠٠٠ دۆلاری لە بیتکۆین و زێڕدا",
+     "t": [
+      "هەنگاوی ١، زنجیرەی دۆڕاندن: حیسابێکی گریمانەیی ١٠٠٠٠ دۆلار و سنووری دابەزینی قبوڵکراو ٢٠ لەسەد. بە مەترسیی ٢ لەسەد لە هەر مامەڵەیەکدا، کۆفیسیێنتی مانەوەی هەر دۆڕاندنێک ٠.٩٨ە و دوای ١٠ دۆڕاندنی لەسەریەک ٠.٨١٧١ لە حیسابەکە دەمێنێتەوە، واتە دابەزینی ١٨.٢٩ لەسەد کە لە خوار سنوورەکەوەیە. بە مەترسیی ٢.٥ لەسەد، ٠.٧٧٦٣ دەمێنێتەوە و دابەزینی ٢٢.٣٧ لەسەد لە سنوورەکە تێدەپەڕێت.",
+      "هەنگاوی ٢، قەبارەی بیتکۆین: بڕی مەترسی ٢ لەسەد لە ١٠٠٠٠ واتە ٢٠٠ دۆلارە. بە ستۆپ لۆسی گریمانەیی ٨ لەسەد، قەبارەی پۆزیسیۆن ٢٥٠٠ دۆلارە کە بە نرخی ٤٨٠٣٣.٧٧ دۆلار یەکسانە بە ٠.٠٥٢٠ بیتکۆین.",
+      "هەنگاوی ٣، کەلێنی نرخ: ستۆپ لۆس مسۆگەر نییە. ئەگەر شۆکێک وەک دابەزینی ٢٢.٨ لەسەدیی ٣ و ٤ی دیسەمبەر بەبێ جێبەجێبوونی ستۆپ لۆس ڕوو بدات، زیانی هەمان پۆزیسیۆن ٥٧٠ دۆلار، واتە ٥.٧ لەسەدی حیسابەکە دەبێت؛ نزیکەی سێ هێندەی مەترسیی پلاندانراو.",
+      "هەنگاوی ٤، قەبارەی زێڕ: بە هەمان ٢٠٠ دۆلار مەترسی و ستۆپ لۆسی گریمانەیی ٣ لەسەد، قەبارەی پۆزیسیۆن ٦٦٦٦.٦٧ دۆلارە کە بە نرخی ٣٦٠٧.٣ دۆلار یەکسانە بە ١.٨٥ ئۆنس. داراییە کەمتر ناجێگیرەکە، قەبارەی دۆلاریی گەورەتر بە هەمان مەترسیی ڕێگەپێدراو دەبەخشێت.",
+      "هەنگاوی ٥، یاسای کەمیی Grossman و Zhou: کەمیی ڕێگەپێدراو ٨٠ لەسەدی لووتکە، واتە ٨٠٠٠ دۆلارە و زیادەکە ٢٠٠٠ دۆلارە. بە کۆفیسیێنتی گریمانەیی ٣، زۆرترین کۆی پۆزیسیۆنی پڕمەترسی ٦٠٠٠ دۆلارە. ئەگەر حیسابەکە بگاتە ٩٠٠٠ دۆلار، زیادەکە ١٠٠٠ و زۆرترین پۆزیسیۆن ٣٠٠٠ دۆلار دەبێت؛ واتە ١٠ لەسەد دابەزینی حیساب، ٥٠ لەسەد کەمبوونەوەی مەترسی بەدوای خۆیدا دەهێنێت.",
+      "هەنگاوی ٦، بەراورد لەگەڵ کلی: بۆ ستراتیژییەکی گریمانەیی بە ئەگەری بردنەوەی ٠.٥٥ و ڕێژەی قازانج بە زیان ١، کەرتە کلییەکە یەکسانە بە ٠.٥٥ کەمکردنەوەی ٠.٤٥ واتە ١٠ لەسەد و نیوەی کلی ٥ لەسەد. مەترسیی ٢ لەسەدیی بەدەستهاتوو لە سنووری دابەزین، تەنیا یەک لەسەر پێنجی کلیی تەواوە؛ ئەم مەودایە هەمان حاشییەی ئاسایشە بەرامبەر بە هەڵەی مەزەندەکردنی ئەگەری بردنەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "گریمانەی زنجیرەی دۆڕاندنی کورت: زنجیرەی دۆڕاندنی ڕاستەقینە بەزۆری لەوەی لە بەک تێستدا دەبینرێت درێژترە و زۆرترین دابەزین بە ئاسۆی کاتی گەورە دەبێت؛ سنووری دابەزین بە حاشییەی دڵنیاییەوە دیاری بکە.",
+      "ستۆپ لۆس وەک سنووری زیان: لە کەلێنەکانی نرخ و بازاڕە کەمقووڵەکاندا، زیان دەکرێت چەند هێندەی بڕی مەترسیی پلاندانراو بێت؛ لێڤەرێج ئەم کەلێنە دەکات بە لیکویدیبوون.",
+      "مەزەندەکردنی گەشبینانەی باشیی: کلی و هەر مۆدێلێکی پەیوەست بە تێکڕای گەڕانەوە، زۆر هەستیارن بە هەڵەی مەزەندەکردن؛ مەزەندەی پارێزکارانە و کەرتێکی بچووک، گەشە کەمێک کەم دەکەنەوە بەڵام ئەگەری دابەزینی وێرانکەر بە توندی کەم دەکەنەوە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "سنووری دابەزینی قبوڵکراوم پێش هەر مامەڵەیەک بە لەسەد لە لووتکەی حیسابەکە نووسیوە.",
+    "مەترسیی هەر مامەڵەیەکم بە خراپترین زنجیرەی دۆڕاندنی گریمانەیی تاقی کردووەتەوە.",
+    "قەبارەکەم لە بڕی مەترسی و مەودای ستۆپ لۆس حیساب کردووە، نەک لە هەستی دڵنیاییەوە.",
+    "یاسایەکم بۆ کەمکردنەوەی خۆکاریی مەترسی لە کاتی نزیکبوونەوە لە کەمیی ڕێگەپێدراو هەیە.",
+    "سیناریۆی کەلێنی نرخ بەبێ جێبەجێبوونی ستۆپ لۆسم حیساب کردووە."
+   ],
+   "mistakes": [
+    "دیاریکردنی قەبارە بەپێی بڕی جێگیری دۆلاری بەبێ ڕەچاوکردنی ناجێگیریی داراییەکە.",
+    "زیادکردنی مەترسی دوای زیان بۆ قەرەبووکردنەوەی خێرای دابەزین.",
+    "بەکارهێنانی کلیی تەواو بە مەزەندەیەکی گەشبینانە لە ئەگەری بردنەوە.",
+    "یەکخستنی قەبارەی دۆلاریی پۆزیسیۆن لە بیتکۆین و زێڕدا."
+   ],
+   "terms": [
+    [
+     "Maximum Drawdown",
+     "گەورەترین مەودای بەهای حیساب لەگەڵ بەرزترین ئاستی پێشووی لە مێژوودا."
+    ],
+    [
+     "Fractional Kelly",
+     "بەکارهێنانی کەرتێک لە پێوەری کلی بۆ گۆڕینەوەی بەشێک لە گەشەی درێژخایەن بە ئاسایشی زیاتر لە کورتخایەندا."
+    ],
+    [
+     "Drawdown Control",
+     "یاسایەک کە پۆزیسیۆنی پڕمەترسی بەپێی مەودای سەرمایە لە کەمیی ڕێگەپێدراو ڕێک دەخات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1699,5 +1873,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:13:42+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:13:50+00:00"
+  }
  }
 }

@@ -471,6 +471,92 @@
      "شێوازی ناسەقامگیریی شاراوەی بەرزتر لە نرخەکانی بەجێهێشتن دوور لە پارە، نیشانەی قەراغی ئەستوورتر لە تووزیعی ئاسایی."
     ]
    ]
+  },
+  "en": {
+   "title": "Converting Implied Volatility to Expected Daily Price Range: The Square-Root-of-Time Rule with a EUR/USD Example",
+   "dek": "An educational guide on quantifying the daily and weekly price ranges of EUR/USD from annualized option-market implied volatility using the square-root-of-time rule; learn what this figure says, what it does not say, and where its assumptions break down.",
+   "sections": [
+    {
+     "h": "Context: EUR at Annual Lows and 1-Month Implied Volatility Near 6 Percent",
+     "t": [
+      "The EUR/USD reference rate closed at 1.069 on December 22, 2026, marking a -2.28 percent change over one month and a -9.14 percent change over one year. Over the same period, the US Dollar Index (DXY) closed at 106.16 on December 21, rising 2.18 percent over one month and 7.85 percent over one year.",
+      "In the futures market, the Euro FX contract dropped to 1.0750 following US inflation data on December 10 and settled at 1.0755, the lowest level since March 2025; CME reported that implied volatility (CVOL index) rose concurrently with the euro's retreat. One week later, the European Central Bank raised its deposit rate by 25 basis points to 2.75 percent, yet EUR/USD surged from approximately 1.0709 to 1.0723 within hours, dropped to 1.0684, and recovered near 1.0706.",
+      "Saxo's quote board on December 22 at 0700 GMT shows at-the-money (ATM) option implied volatility for the currency pair at 5.25 for a one-week tenor, 6.05 for one month, 6.35 for three months, and 6.58 percent annualized for one year; the 1-month 25-delta risk reversal stands at -0.87. The question addressed in this article is simple: what do these annualized figures indicate regarding a one-day or one-week price range?"
+     ]
+    },
+    {
+     "h": "Concept: Annualized Implied Volatility and Scaling with the Square Root of Time",
+     "t": [
+      "Implied volatility is the metric which, when inputted into a pricing model, reproduces the market price of an option. For currencies, the benchmark model is the Garman–Kohlhagen version of Black–Scholes, which accounts for the presence of both domestic and foreign interest rates. This figure is expressed as the annualized standard deviation of logarithmic returns.",
+      "If daily returns are independent and identically distributed, variance accumulates linearly with time, and standard deviation grows with the square root of time. Assuming a convention of 252 trading days per year, daily volatility equals annual volatility divided by the square root of 252. This is the Square-Root-of-Time Rule.",
+      "The resulting range establishes a probabilistic band rather than a price target. In a normal distribution, approximately two-thirds of days fall within a one-standard-deviation band, while roughly one-third exceed it."
+     ]
+    },
+    {
+     "h": "Empirical Evidence: A Reliable Predictor, Fragile Assumptions",
+     "t": [
+      "Jorion (1995) in the Journal of Finance begins by stating that volatility measures extracted from option prices are widely regarded as the best available forecasts of future volatility, and tests this exact assumption on currency options. Consequently, implied volatility serves as the standard starting point for estimating expected ranges.",
+      "However, the square-root-of-time rule relies on the random walk hypothesis. Lo and MacKinlay (1988), by comparing variance estimators across various frequencies, strongly rejected the random walk hypothesis for weekly equity returns over the entire 1962 to 1985 period and across all sub-periods. If returns exhibit autocorrelation, the variance of a longer horizon is no longer a simple multiple of daily variance.",
+      "Bates (1996), using Deutsche Mark option data from 1984 to 1991, demonstrated that a stochastic volatility model alone fails to account for the volatility smile and excess implied kurtosis, necessitating the inclusion of jumps; meaning the tails of the exchange rate distribution are fatter than a normal distribution, and the one-standard-deviation band underestimates tail risk."
+     ]
+    },
+    {
+     "h": "Analytical Framework: From Annual Figure to Daily Band in Four Steps",
+     "t": [
+      "Step One: Select a tenor that aligns with your horizon. For a horizon ranging from one day to one week, one-week implied volatility is more sensitive to near-term events, whereas one-month volatility is more stable.",
+      "Step Two: Divide the annualized volatility by the square root of 252 to obtain the daily standard deviation in percentage terms; for n days, multiply it by the square root of n.",
+      "Step Three: Multiply the percentage by the spot rate and convert it into pips to construct upper and lower bands around the current price.",
+      "Step Four: Compare the band with the recent realized range and read the skew from the risk reversal; a negative risk reversal indicates that euro puts are trading at a higher cost than equivalent-delta calls."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: EUR/USD Daily and Weekly Bands from the December 22 Board",
+     "t": [
+      "Step 1, daily volatility from the one-month tenor: an implied volatility of 6.05 percent divided by 15.875 equals 0.3811 percent per day. With a spot rate of 1.0679 on the same board, this percentage corresponds to 0.00407 rate units or approximately 40.7 pips.",
+      "Step 2, the one-standard-deviation band: the upper bound is 1.07197 and the lower bound is 1.06383. Using a one-week tenor (5.25 percent), the daily volatility is 0.3307 percent and the range is approximately 35.3 pips; the divergence between these two figures demonstrates that the selection of the tenor is itself an assumption.",
+      "Step 3, a five-day horizon: the square root of 5 is approximately 2.236; thus, the multi-day standard deviation derived from the one-week volatility equals 0.7394 percent or roughly 79 pips.",
+      "Step 4, comparison against an actual day: on the day of the European Central Bank's decision, the distance from the high of 1.0723 to the low of 1.0684 was approximately 39 pips, representing 0.958 of the 40.7 pip implied range. Even on the event day, price action remained within the one-standard-deviation band; however, BNY reports that over the past six weeks, certain high-yielding currencies have moved beyond what the options market had priced."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "The square-root-of-time band fails to account for fat tails. Bates' findings regarding exchange rate jumps imply that out-of-band occurrences are more frequent and larger than predicted by a normal distribution; do not calibrate stop-loss levels or leverage based solely on a single standard deviation.",
+      "A risk reversal of -0.87 on the one-month tenor indicates that the market is paying a higher premium to insure against downward movement in the euro; consequently, a symmetrical band underrepresents downside risk relative to market sentiment. Furthermore, implied volatility is dynamic, as reported by CME on December 10 when it rose concurrently with the euro's decline. This is educational content and does not constitute financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Align the maturity of the implied volatility with your analytical horizon (one week for several days, one month for several weeks).",
+    "Divide the annualized volatility by the square root of the number of trading days and maintain a consistent day-count convention.",
+    "Convert the band into pips and price terms to ensure comparability with stop-losses and position sizing.",
+    "Examine the risk reversal for skew and review the event calendar for potential price jumps.",
+    "Compare the implied band with the realized range on a weekly basis and log any persistent deviations."
+   ],
+   "mistakes": [
+    "Multiplying daily volatility by the number of days instead of the square root of the number of days, which severely exaggerates the multi-day range.",
+    "Treating the one-standard-deviation band as definitive price ceilings and floors.",
+    "Utilizing one-year volatility to estimate price movement on a data release day or central bank meeting.",
+    "Disregarding return autocorrelation, which violates the random walk assumption underlying the square-root-of-time rule."
+   ],
+   "terms": [
+    [
+     "Implied Volatility (نوسان ضمنی)",
+     "The annualized standard deviation that reproduces the market price of an option within a pricing model."
+    ],
+    [
+     "Square-Root-of-Time Rule (قاعدهٔ ریشهٔ زمان)",
+     "Scaling the standard deviation by the square root of the horizon length, assuming independent and identically distributed returns."
+    ],
+    [
+     "25-Delta Risk Reversal (ریسک ریورسال)",
+     "The difference in implied volatility between 25-delta call and put options; a metric for skew and the directional demand for hedging."
+    ],
+    [
+     "Volatility Smile (لبخند نوسان)",
+     "The pattern of higher implied volatility at out-of-the-money strike prices, signaling fatter tails than a normal distribution."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1677,6 +1763,11 @@
    "by": "gemini",
    "from": "fa",
    "at": "2026-12-23T20:42:44+00:00"
+  },
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:02:25+00:00"
   }
  }
 }

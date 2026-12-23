@@ -422,6 +422,96 @@
      "تغییر انتظارات عرضهٔ نفت که فوراً قیمت را جابه‌جا می‌کند پیش از آنکه تولید واقعی تغییر کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring the Impact of Geopolitical News on Energy and Commodity Stocks",
+   "dek": "An educational guide on quantifying the impact of geopolitical news on energy and commodity stocks: learn why oil stocks lag behind spikes in spot oil prices, how to isolate abnormal returns using event studies and two-factor models, and calculate it using data from the tanker attacks in December 2026.",
+   "sections": [
+    {
+     "h": "Context: Tankers were targeted, but energy stocks lagged",
+     "t": [
+      "Brent closed at $90.02 on the week ending December 18, 2026, up 6.2%, after Iran targeted at least eight tankers within a 24-hour period; the same index had touched a four-month low of $82.61 on December 15. On December 22, Brent stood at $93.9 with a daily gain of 3.63%, bringing its weekly change to 12.9%.",
+      "The path prior to that was also volatile: on December 11, Brent fell 6% to its lowest close since August at $84.77, and on the same day, the January WTI contract on NYMEX settled down $4.71 at $77.20; a report that S&P Global called a \"geopolitical sell-off.\"",
+      "Energy stocks, however, took a different path. The XLE fund, which includes Exxon, Chevron, and 19 other energy companies, fell from $70 on October 30 to $57, dropping 9% in the week ending Wednesday; more than double the S&P 500. In the weekly sector rankings, materials (XLB) stood in seventh place."
+     ]
+    },
+    {
+     "h": "Concept: Geopolitical news, supply shocks, and expected cash flow",
+     "t": [
+      "Caldara and Iacoviello constructed a news-based index of adverse geopolitical events and their associated risks, showing that higher geopolitical risk is a precursor to lower investment and employment, and is associated with a higher probability of disaster and larger downside risks. Thus, geopolitical news has two simultaneous effects: it raises commodity prices and darkens growth prospects.",
+      "Kilian showed that real oil price shocks can stem from supply shocks, global demand shocks for all industrial commodities, or oil-market-specific demand shocks, each having a different effect; the changing composition of these shocks explains why regressions of macro variables on oil prices are unstable. A military attack on a tanker is a clear example of an expected supply shock.",
+      "The stock of an energy company is the present value of future years' cash flows, not today's spot price. If the market believes the geopolitical risk premium is temporary, a spike in the spot price changes only a small fraction of the value. For commodity stocks, for whom oil is a production cost and whose demand depends on global growth, the same news can have a negative signal.",
+      "“The market doesn't buy the headline; it buys its consequences for oil, exchange rates and capital flows. Geopolitical news matters when it travels from the map to the balance sheet.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: The origin of the shock determines the sign of the stock reaction",
+     "t": [
+      "Kilian and Park showed that the reaction of real US stock returns to oil shocks depends on whether the price change came from a demand or supply shock; oil market supply and demand shocks together explain 22% of the long-term variations in real US stock returns. Therefore, a simple regression of stock returns on oil prices, without identifying the origin of the shock, yields a misleading coefficient.",
+      "Känzig identified an \"oil supply news shock\" using high-frequency data around OPEC announcements: negative news immediately raises oil prices, gradually reduces production and increases inventories, lowers US economic activity, and increases prices and inflation expectations. This is precisely the channel that puts pressure on commodity stocks and energy-consuming industries.",
+      "The standard measurement methodology is the Event Study. MacKinlay explains that its purpose is to measure the impact of an economic event on firm value, and assuming market rationality, this effect is immediately reflected in security prices; thus, it can be measured by examining prices around the event."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Event study with a two-factor model",
+     "t": [
+      "Event definition: Record the day of the geopolitical news release (e.g., tanker attack or peace signal) precisely and keep the event window short, as the effect, according to MacKinlay, should appear immediately in the price.",
+      "Normal return model: In the estimation window prior to the event, regress the returns of energy or commodity stocks simultaneously on S&P 500 returns and oil returns to isolate the market beta and oil beta.",
+      "Abnormal return: The actual return on the event day minus the model's predicted return; then divide it by the standard deviation of the residuals to obtain the t-statistic.",
+      "Disaggregating the shock origin: Analyze supply-driven events (attacks, sanctions) separately from demand-driven events, because according to Kilian and Park, the sign of the stock reaction differs depending on the origin of the shock."
+     ]
+    },
+    {
+     "h": "Example using today's data: Oil stocks versus a barrel of oil",
+     "t": [
+      "Step 1, size of the oil shock: The rise of Brent from the $82.61 low to $90.02 is 8.97%, and up to $93.9 on December 22 is 13.67%.",
+      "Step 2, energy stock decline: The fall of XLE from $70 to $57 equals 18.57%; meaning a $1 million investment on October 30 has reached about $815,000.",
+      "Step 3, stocks per barrel: Each XLE share is priced equivalent to 0.74 barrels of oil, indicating an implied oil price of about $77.03. If the XLE price remains constant and we use Brent as the base, this ratio reaches 0.61 barrels; meaning the stock market has assumed a large part of the recent spike is temporary.",
+      "Step 4, producer expectations: In the Dallas Fed energy survey, respondents predicted WTI at the end of 2027 to be $79, while the spot average during the survey period was $85; meaning an expected decline of 7.06%. Stocks priced on multi-year cash flows naturally decouple from the spot price.",
+      "Step 5, abnormal return on the hypothetical event day: Assume an energy stock's market beta is 0.8 and its oil beta is 0.3 (hypothetical). With a one-day return of 0.66% for the S&P 500 and 3.63% for Brent, the normal return is 1.62%. If the actual return that day is 1.0% (hypothetical), the abnormal return is -0.62%, and with a residual standard deviation of 1.5% (hypothetical), the t-statistic equals -0.41; meaning it is not statistically significant.",
+      "Step 6, commodity stocks: Copper closed on December 22 at $5.3885 per pound with a weekly change of 2.77%, and three-month London copper also had only a 0.3% weekly gain. Against the 12.9% weekly gain of Brent, the ratio of copper growth to oil growth is about 0.21; a sign that the recent shock was supply-driven, not demand-driven."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "Geopolitical news is two-sided: In April 2026, Brent fell 13.29% in a single session because signs of peace came from Washington or Tehran. A model that only counts escalation events misses the tail risk in the opposite direction.",
+      "Model coefficients are unstable across different regimes; this is why the regression of economic variables on oil prices, according to Kilian, shifts with the changing composition of shocks. Estimate oil beta in a rolling window and separately for supply and demand shocks.",
+      "Overlapping events, such as a central bank decision and war news in the same week, contaminate the abnormal return; keep the window short and exclude simultaneous events. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record the exact time of each geopolitical news release and define the event window as short.",
+    "Estimate the market beta and oil beta simultaneously and in the pre-event window.",
+    "Analyze supply-driven and demand-driven events separately.",
+    "Monitor the ratio of stock price to barrel price to gauge the distance of stocks from the spot price.",
+    "Assess the statistical significance of the abnormal return before drawing any conclusions."
+   ],
+   "mistakes": [
+    "Expecting energy stocks to spike by the same magnitude as the spot price of oil.",
+    "Equating the effect of news on energy stocks and commodity stocks.",
+    "Ignoring peace and de-escalation news that can cause prices to fall in a single day.",
+    "Drawing conclusions from a single event without a significance test."
+   ],
+   "terms": [
+    [
+     "Event Study",
+     "A method to measure the impact of an event on firm value by comparing actual returns with normal returns around the event."
+    ],
+    [
+     "Abnormal Return",
+     "Actual return minus the return predicted by the normal return model."
+    ],
+    [
+     "Geopolitical Risk Index",
+     "A news-based index of adverse geopolitical events and their associated risks."
+    ],
+    [
+     "Oil Supply News Shock",
+     "A change in oil supply expectations that immediately moves prices before actual production changes."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2188,5 +2278,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:11:00+00:00"
+  }
  }
 }

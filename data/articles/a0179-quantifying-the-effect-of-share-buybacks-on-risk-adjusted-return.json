@@ -351,6 +351,178 @@
      "بازخرید پس از کسر سهام تازه‌منتشرشده؛ معیار واقعی کاهش تعداد سهام."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the impact of share repurchases on risk-adjusted returns",
+   "dek": "An educational guide on quantifying the share of repurchases in shareholder returns, from the mechanical impact on EPS to the adjusted Sharpe ratio, using 2026 repurchase data and the Micron case study.",
+   "sections": [
+    {
+     "h": "Context: The record of share repurchases in the year AI capital expenditure surged",
+     "t": [
+      "Share repurchases executed by S&P 500 companies in the first three quarters of 2026 reached $825.4 billion, a record for this period and 15% higher than the previous peak in 2025. U.S. companies have announced repurchase programs worth $1.59 trillion through November 30, which is 22% more than the previous year.",
+      "The information technology sector alone executed $255.2 billion in repurchases, but in the third quarter, for the first time since 2021, capital expenditure exceeded the sum of cash dividends and repurchases. A recent example is Micron, which repurchased 25 million of its shares between December 9 and 17 for $19.12 billion; a figure 2.4 times its total previous repurchases up to December 3.",
+      "In this environment, the S&P 500 index closed at 7349.16 on December 21, with a one-year return of 8.48%, while the nominal yield on the 10-year Treasury note is 5.02%. The central question is: what is the contribution of share repurchases to shareholder returns after adjusting for risk?"
+     ]
+    },
+    {
+     "h": "Concept: Three channels of repurchase impact on return and risk",
+     "t": [
+      "Open Market Repurchases affect returns through three channels: (1) the mechanical channel, as reducing the share count increases earnings per share (EPS); (2) the signaling channel, because management signals that it considers the stock undervalued by repurchasing; (3) the capital structure channel, as cash payments change financial leverage and consequently the risk of the stock.",
+      "Risk-adjusted return is typically measured by the Sharpe Ratio: excess return over the risk-free rate divided by the standard deviation of returns. Therefore, a repurchase that increases returns but increases volatility even more does not necessarily improve risk-adjusted performance.",
+      "A key point is the difference between gross and net repurchases. If a company simultaneously issues new shares for employee stock options, part of the repurchase only offsets dilution, and the mechanical impact on EPS is smaller than the announced figure."
+     ]
+    },
+    {
+     "h": "Research evidence: Long-term abnormal returns and their origin",
+     "t": [
+      "Ikenberry, Lakonishok, and Vermaelen (1995) in the Journal of Financial Economics examined repurchase programs from 1980 to 1990 and found an average four-year buy-and-hold abnormal return of 12.1% after the announcement; this figure reached 45.3% for value stocks. Their conclusion was that the market errs in its initial reaction, at least regarding value stocks.",
+      "Peyer and Vermaelen (2009) in the Review of Financial Studies showed that the repurchase anomaly is persistent and that repurchases are a response to the market's overreaction to bad news; this reaction was accompanied by a significant decline in analyst recommendations and overly pessimistic long-term earnings forecasts.",
+      "Kahle (2002) showed that companies announce repurchases when managers hold many stock options, and the amount of the repurchase is positively related to the total exercisable employee options; the market also reacts less positively to the repurchases of companies with many non-managerial employee options. Lo (2002) also warned that the annual Sharpe ratio can be overestimated by up to 65% due to the serial correlation of monthly returns."
+     ]
+    },
+    {
+     "h": "Analytical framework: From abnormal return to adjusted Sharpe",
+     "t": [
+      "Step 1, calculate net repurchases: the actual reduction in share count after deducting compensatory share issuances. Step 2, separate the mechanical impact on EPS from the signaling channel. Step 3, assess returns alongside volatility and maximum drawdown, and calculate the Sharpe ratio using the daily risk-free rate. Step 4, adjust the Sharpe ratio for serial correlation and estimation error.",
+      "Market forecasts also consider the share of repurchases limited: one investment bank attributed only 0.5 percentage points of 2027 EPS growth to net repurchases. Also, as of December 1, 93% of the S&P 500 weight was outside the blackout period prior to earnings reports, which allows for the execution of repurchases."
+     ]
+    },
+    {
+     "h": "Example using today's data: Micron's repurchase impact and the Sharpe ratio of a hypothetical portfolio",
+     "t": [
+      "Step 1, mechanical impact: 25 million repurchased shares are about 2.2% of Micron's 1.135 billion shares. With constant net income, EPS increases by a ratio of 100 divided by 97.8, which is an increase of about 2.25%.",
+      "Step 2, net impact assuming dilution: If a hypothetical company simultaneously issues 1% new shares for employee options, the net reduction in shares is 1.2% and the EPS increase is about 1.21%; that is, almost half of the announced impact.",
+      "Step 3, Sharpe ratio of a hypothetical portfolio of repurchasers: Assume an annual return of 11% and a standard deviation of 18%. With the 5.02% yield of 10-year bonds as the reference rate, the Sharpe ratio is 0.33. For the S&P 500 with a one-year return of 8.48% and a hypothetical volatility of 16%, the Sharpe ratio is 0.22.",
+      "Step 4, pessimistic adjustment: If the portfolio's Sharpe ratio is overestimated by the upper bound reported by Lo, i.e., 65%, the real Sharpe ratio would be 0.33 divided by 1.65, which is 0.2, lower than the index's Sharpe ratio. Thus, the apparent superiority of repurchases may disappear under a risk test.",
+      "Step 5, total market scale: The quarterly average of repurchases executed in the first three quarters of 2026 was $275.13 billion."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "A repurchase announcement is not a commitment to execute; the $1.59 trillion announced figure is not the same as the $825.4 billion executed in the three quarters, and analysis must rely on executed and net repurchases.",
+      "Repurchases are executed with cash that could have been spent on investment. In a year when capital expenditure exceeded cash returns to shareholders for the first time since 2021, the competition between these two uses of cash directly affects the company's future risk.",
+      "Historical evidence from the 1980-1990 period does not necessarily repeat in today's market, and known post-announcement anomalies may weaken. Test every Sharpe estimate with multiple time windows and with serial correlation adjustment. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Separate executed repurchases from announced repurchases.",
+    "Calculate the net reduction in share count after deducting compensatory share issuances.",
+    "Measure the Sharpe ratio with the daily risk-free rate and actual volatility.",
+    "Adjust the Sharpe ratio for the serial correlation of returns.",
+    "Examine the competition between repurchases and capital expenditure on the balance sheet."
+   ],
+   "mistakes": [
+    "Equating the announcement of a repurchase program with its execution.",
+    "Ignoring dilution resulting from employee options.",
+    "Comparing raw returns without adjusting for risk and leverage.",
+    "Generalizing historical abnormal returns to all stocks, while the effect has been stronger in value stocks."
+   ],
+   "terms": [
+    [
+     "Open Market Repurchase",
+     "The company's purchase of its own shares from the secondary market during an authorized program."
+    ],
+    [
+     "Buy-and-Hold Abnormal Return",
+     "The buy-and-hold return of a stock minus the benchmark return for the same period."
+    ],
+    [
+     "Sharpe Ratio",
+     "Excess return over the risk-free rate divided by the standard deviation of returns."
+    ],
+    [
+     "Net Buyback",
+     "Repurchases after deducting newly issued shares; the real metric for share count reduction."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمکردنەوەی کاریگەریی کڕینەوەی پشکەکان لەسەر قازانجی ڕێکخراو بەپێی مەترسی",
+   "dek": "فێرکاریی کەمکردنەوەی پشکی کڕینەوەی پشکەکان لە قازانجی خاوەن پشک، لە کاریگەریی میکانیکییەوە لەسەر EPS تا ڕێژەی شارپی چاککراو، بە بەکارهێنانی داتاکانی تۆماری کڕینەوەی ساڵی 2026 و نموونەی Micron.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: تۆماری کڕینەوەی پشکەکان لەو ساڵەی کە تێچووی سەرمایەی زیرەکیی دەستکرد تێپەڕی",
+     "t": [
+      "کڕینەوەی پشکەکان لە کۆمپانیاکانی S&P 500 لە سێ چارەکی یەکەمی 2026 گەیشتە 825.4 ملیار دۆلار، کە تۆمارێکی ئەم ماوەیەیە و 15 لەسەد لە لووتکەی پێشووی ساڵی 2025 بەرزترە. کۆمپانیا ئەمریکییەکان تا 30ی نۆڤەمبەر بەرنامەی کڕینەوەیان بە بەهای 1.59 تریلیۆن دۆلار ڕاگەیاندووە، کە 22 لەسەد زیاترە لە ساڵی پێشوو.",
+      "کەرتی تەکنەلۆژیای زانیاری بە تەنیا 255.2 ملیار دۆلار کڕینەوەی ئەنجام داوە، بەڵام لە چارەکی سێیەمدا بۆ یەکەم جار لە 2021، تێچووی سەرمایە لە کۆی قازانجی نەختینەیی و کڕینەوە زیاتر بوو. نموونەی نوێ، Micronـە کە لە نێوان 9 تا 17ی دیسەمبەر 25 ملیۆن پشکی خۆی بە بەهای 19.12 ملیار دۆلار کڕییەوە؛ ژمارەیەک کە 2.4 هێندەی کۆی کڕینەوەی پێشوویەتی تا 3ی دیسەمبەر.",
+      "لە هەمان دۆخدا پێنوێنی S&P 500 لە 21ی دیسەمبەر لەسەر 7349.16 داخرا و قازانجی ساڵانەکەی 8.48 لەسەد بووە، لە کاتێکدا قازانجی ناوی (Nominal)ی قەواڵەی 10 ساڵە 5.02 لەسەد بووە. پرسیاری سەرەکی ئەوەیە: کڕینەوەی پشکەکان دوای ڕێکخستن بۆ مەترسی، چ پشکێکی لە قازانجی خاوەن پشکدا هەیە؟"
+     ]
+    },
+    {
+     "h": "چەمک: سێ کەناڵی کاریگەریی کڕینەوە لەسەر قازانج و مەترسی",
+     "t": [
+      "کڕینەوەی پشکەکان لە بازاڕی کراوە (Open Market Repurchase) لە سێ کەناڵەوە کاریگەری لەسەر قازانج دادەنێت: (1) کەناڵی میکانیکی، چونکە کەمکردنەوەی ژمارەی پشکەکان قازانجی هەر پشکێک (EPS) بەرز دەکاتەوە؛ (2) کەناڵی نیشاندەر، چونکە بەڕێوەبەرایەتی بە کڕینەوە پەیام دەدات کە پشکەکە بە کەمتر لە بەهای ڕاستەقینەی خۆی دەبینێت؛ (3) کەناڵی پێکهاتەی سەرمایە، چونکە پێدانی نەختینە، قەرز و لە ئەنجامدا مەترسیی پشکەکە دەگۆڕێت.",
+      "قازانجی ڕێکخراو بەپێی مەترسی بەزۆری بە ڕێژەی شارپ (Sharpe Ratio) دەپێورێت: قازانجی زیادە لەسەر ڕێژەی بێ مەترسی دابەش بە لادانی پێوانەیی قازانج. کەواتە کڕینەوەیەک کە قازانج بەرز بکاتەوە بەڵام گۆڕانکاری (Volatility) زیاتر بەرز بکاتەوە، بە مەرج نییە ئەنجامی ڕێکخراو بەپێی مەترسی باشتر بکات.",
+      "خاڵی گرنگ، جیاوازیی کڕینەوەی گشتی و پوختەیە. ئەگەر کۆمپانیا هاوکات پشکی نوێ بۆ بژاردەی کارمەندان بڵاو بکاتەوە، بەشێک لە کڕینەوەکە تەنیا قەرەبووی تەنکبوونەوە (Dilution) دەکاتەوە و کاریگەریی میکانیکی لەسەر EPS لەو ژمارەیەی ڕاگەیەندراوە بچووکترە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: قازانجی نائاسایی درێژخایەن و سەرچاوەکەی",
+     "t": [
+      "ئایکێنبێری، لاکۆنیشۆک و ڤێرمالێن (1995) لە Journal of Financial Economics بەرنامەکانی کڕینەوەی ماوەی 1980 تا 1990یان لێکۆڵینەوە و تێکڕای قازانجی نائاسایی کڕین و هەڵگرتنی چوار ساڵەیان دوای ڕاگەیاندن بە 12.1 لەسەد دۆزییەوە؛ ئەم ژمارەیە بۆ پشکە بەهایییەکان گەیشتە 45.3 لەسەد. دەرەنجامی ئەوان ئەوە بوو کە بازاڕ لانیکەم لە پشکە بەهایییەکاندا لە کاردانەوەی سەرەتاییدا هەڵە دەکات.",
+      "پیر و ڤێرمالێن (2009) لە Review of Financial Studies نیشانیان دا کە نائاساییبوونی کڕینەوە بەردەوامە و کڕینەوەکان وەڵامێکە بۆ کاردانەوەی زیاتر لە پێویستی بازاڕ بەرامبەر بە هەواڵی خراپ؛ ئەم کاردانەوەیە لەگەڵ کەمبوونەوەی بەرچاوی ڕاسپاردەی شیکاران و پێشبینییە زۆر ڕەشبینانەکانی قازانجی درێژخایەن هاوڕێ بووە.",
+      "کاهلە (2002) نیشانی دا کۆمپانیاکان کاتێک کڕینەوە ڕادەگەیەنن کە بەڕێوەبەران بژاردەی مامەڵەی زۆریان لە دەستدایە و بڕی کڕینەوە لەگەڵ کۆی بژاردە جێبەجێکراوەکانی کارمەندان پەیوەندیی ئەرێنیی هەیە؛ بازاڕیش بەرامبەر بە کڕینەوەی ئەو کۆمپانیایانەی بژاردەی کارمەندی نائیداریی زۆریان هەیە، کاردانەوەی ئەرێنیی کەمتری هەیە. لۆ (2002)یش هۆشداری دا کە شارپی ساڵانە بەهۆی پەیوەندیی زنجیرەیی قازانجی مانگانە دەکرێت تا 65 لەسەد بە هەڵە بەرزتر مەزەندە بکرێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: لە قازانجی نائاساییەوە تا شارپی چاککراو",
+     "t": [
+      "هەنگاوی یەکەم، کڕینەوەی پوختە حیساب بکەن: کەمبوونەوەی ڕاستەقینەی ژمارەی پشکەکان دوای لێدەرکردنی بڵاوکردنەوەی پشکی قەرەبووکردنەوە. هەنگاوی دووەم، کاریگەریی میکانیکی لەسەر EPS لە کەناڵی نیشاندەر جیا بکەنەوە. هەنگاوی سێیەم، قازانج لە تەنیشت گۆڕانکاری و زۆرترین دابەزین (Maximum Drawdown) بپێون و شارپ بە ڕێژەی بێ مەترسیی ڕۆژ حیساب بکەن. هەنگاوی چوارەم، شارپ بۆ پەیوەندیی زنجیرەیی و هەڵەی مەزەندەکردن چاک بکەن.",
+      "پێشبینییەکانی بازاڕیش پشکی کڕینەوە سنووردار دەبینن: بانکێکی وەبەرهێنان تەنیا 0.5 یەکەی سەدی لە گەشەی EPSی ساڵی 2027ی بۆ کڕینەوەی پوختە گەڕاندووەتەوە. هەروەها تا 1ی دیسەمبەر، 93 لەسەدی کێشی S&P 500 لە دەرەوەی ماوەی قەدەغەی مامەڵەکردن پێش ڕاپۆرتی قازانج بوو، کە جێبەجێکردنی کڕینەوەکان ئازاد دەکات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: کاریگەریی کڕینەوەی Micron و شارپی سەبەتەیەکی گریمانەیی",
+     "t": [
+      "هەنگاوی 1، کاریگەریی میکانیکی: 25 ملیۆن پشکی کڕدراوە نزیکەی 2.2 لەسەدی 1.135 ملیار پشکەکەی Micronـە. بە قازانجی پوختەی جێگیر، EPS بە ڕێژەی 100 دابەش بە 97.8 بەرز دەبێتەوە، واتە بەرزبوونەوەی نزیکەی 2.25 لەسەد.",
+      "هەنگاوی 2، کاریگەریی پوختە بە گریمانەی تەنکبوونەوە: ئەگەر کۆمپانیایەکی گریمانەیی هاوکات 1 لەسەد پشکی نوێ بۆ بژاردەی کارمەندان بڵاو بکاتەوە، کەمبوونەوەی پوختەی پشکەکان 1.2 لەسەد و بەرزبوونەوەی EPS نزیکەی 1.21 لەسەد دەبێت؛ واتە نزیکەی نیوەی کاریگەریی ڕاگەیەندراو.",
+      "هەنگاوی 3، شارپی سەبەتەی گریمانەیی کڕینەوەکاران: گریمانە بکەن قازانجی ساڵانە 11 لەسەد و لادانی پێوانەیی 18 لەسەد بێت. بە قازانجی 5.02 لەسەدی قەواڵەی 10 ساڵە وەک ڕێژەی بنەما، شارپ یەکسانە بە 0.33. بۆ S&P 500 بە قازانجی ساڵانەی 8.48 لەسەد و گۆڕانکاریی گریمانەیی 16 لەسەد، شارپی 0.22 بەدەست دێت.",
+      "هەنگاوی 4، چاککردنی ڕەشبینانە: ئەگەر شارپی سەبەتەکە بە ئەندازەی سنووری سەرەوەی ڕاپۆرتکراو لەلایەن لۆ، واتە 65 لەسەد، بە هەڵە بەرزتر مەزەندە کرابێت، شارپی ڕاستەقینە یەکسان دەبێت بە 0.33 دابەش بە 1.65 واتە 0.2 کە لە شارپی پێنوێنەکە کەمترە. کەواتە باڵادەستیی ڕواڵەتیی کڕینەوە لە تاقیکردنەوەی مەترسیدا لەوانەیە لەناو بچێت.",
+      "هەنگاوی 5، پێوانەی کۆی بازاڕ: تێکڕای چارەکیی کڕینەوەی ئەنجامدراو لە سێ چارەکی یەکەمی 2026 یەکسان بووە بە 275.13 ملیار دۆلار."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بین",
+     "t": [
+      "ڕاگەیاندنی کڕینەوە بەڵێن نییە بۆ جێبەجێکردن؛ ژمارەی 1.59 تریلیۆن دۆلاری ڕاگەیەندراو لەگەڵ 825.4 ملیار دۆلاری ئەنجامدراو لە سێ چارەکدا یەک نییە و شیکاری دەبێت پشت بە کڕینەوەی ئەنجامدراو و پوختە ببەستێت.",
+      "کڕینەوە بە پارەی نەختینەیەک ئەنجام دەدرێت کە دەکرا خەرجی وەبەرهێنان بکرێت. لەو ساڵەی کە تێچووی سەرمایە بۆ یەکەم جار لە 2021 لە گەڕانەوەی نەختینەیی بۆ خاوەن پشک تێپەڕی، کێبڕکێی ئەم دوو بەکارهێنانەی نەختینە ڕاستەوخۆ کاریگەری لەسەر مەترسیی داهاتووی کۆمپانیاکە هەیە.",
+      "بەڵگە مێژووییەکانی ماوەی 1980 تا 1990 بە مەرج نییە لە بازاڕی ئەمڕۆدا دووبارە ببنەوە و نائاساییبوونە ناسراوەکان دوای بڵاوکردنەوە لەوانەیە لاواز ببن. هەر مەزەندەیەکی شارپ بە چەند پەنجەرەیەکی کاتی و بە چاککردنی پەیوەندیی زنجیرەیی تاقی بکەنەوە. ئەم بابەتە فێرکارییە، ڕاسپاردەی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "کڕینەوەی ئەنجامدراو لە کڕینەوەی ڕاگەیەندراو جیا بکەنەوە.",
+    "کەمبوونەوەی پوختەی ژمارەی پشکەکان دوای لێدەرکردنی بڵاوکردنەوەی پشکی قەرەبووکردنەوە حیساب بکەن.",
+    "شارپ بە ڕێژەی بێ مەترسیی ڕۆژ و گۆڕانکاریی ڕاستەقینە بپێون.",
+    "شارپ بۆ پەیوەندیی زنجیرەیی قازانجەکان چاک بکەن.",
+    "کێبڕکێی کڕینەوە لەگەڵ تێچووی سەرمایە لە هاوسەنگیی دارایی (Balance Sheet)دا بپشکنن."
+   ],
+   "mistakes": [
+    "بە یەکسان دانانی ڕاگەیاندنی بەرنامەی کڕینەوە لەگەڵ جێبەجێکردنی.",
+    "گوێنەدان بە تەنکبوونەوەی بەرهەمی بژاردەی کارمەندان.",
+    "بەراوردکردنی قازانجی خاو (Raw) بەبێ ڕێکخستن بۆ مەترسی و قەرز.",
+    "گشتاندنی قازانجی نائاسایی مێژوویی بۆ هەموو پشکەکان، لە کاتێکدا کاریگەرییەکە لە پشکە بەهایییەکاندا بەهێزتر بووە."
+   ],
+   "terms": [
+    [
+     "Open Market Repurchase",
+     "کڕینی پشکی کۆمپانیا لەلایەن خودی کۆمپانیاکەوە لە بازاڕی لاوەکی لە ماوەی بەرنامەیەکی ڕێگەپێدراودا."
+    ],
+    [
+     "Buy-and-Hold Abnormal Return",
+     "قازانجی کڕین و هەڵگرتنی پشکێک کەمکردنەوەی قازانجی پێنوێنی هاوکات."
+    ],
+    [
+     "Sharpe Ratio",
+     "قازانجی زیادە لەسەر ڕێژەی بێ مەترسی دابەش بە لادانی پێوانەیی قازانج."
+    ],
+    [
+     "Net Buyback",
+     "کڕینەوە دوای لێدەرکردنی پشکە تازە بڵاوکراوەکان؛ پێوانەی ڕاستەقینەی کەمبوونەوەی ژمارەی پشکەکان."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1528,5 +1700,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:17:04+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:17:10+00:00"
+  }
  }
 }

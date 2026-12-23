@@ -371,6 +371,168 @@
      "ابزار بورس شیکاگو که از قیمت آتی وجوه فدرال احتمال تغییر نرخ در هر جلسه را محاسبه می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Trading strategies based on rate prediction market signals",
+   "dek": "A theoretical and practical guide to reading interest rate prediction markets: Understand how the prices of Kalshi contracts and federal funds futures are converted into probabilities, expected rate changes, and \"surprises,\" and why only the surprise component, not the anticipated decision, moves bond prices.",
+   "sections": [
+    {
+     "h": "Context: A rate hike that was already priced in",
+     "t": [
+      "Prior to the December 9, 2026 meeting, Kalshi and Polymarket traders considered a 25-basis-point hike almost certain: the \"25 basis point hike\" option on Kalshi was at 97 percent, and the \"Yes\" share was trading at 98 cents; the CME FedWatch tool also indicated a probability of about 96.3 percent. The Federal Reserve made the same decision, raising the target range to 4.00 to 4.25 percent and signaling further hikes for 2027.",
+      "Before the release of the November employment data, federal funds futures had priced in 27 basis points of tightening in December and 84 basis points over the next year. For the January 27 meeting, Kalshi showed on December 15 a 78 percent probability of a 25-basis-point hike, a 21 percent probability of holding rates, and a 1 percent probability of a hike greater than 25 basis points. The 10-year yield in the site data on December 21 is 5.02 percent, and the dollar index is at 106.16 points."
+     ]
+    },
+    {
+     "h": "Concept: Contract price as probability and the surprise component",
+     "t": [
+      "In a prediction market, a binary contract pays $1 if the event occurs and zero otherwise; therefore, the contract price, ignoring costs and risk premiums, is the implied market probability. In federal funds futures, the expected rate is derived from 100 minus the contract price, and FedWatch divides the expected rate change by 0.25 to obtain the equivalent number of 25-basis-point hikes or cuts and their probabilities.",
+      "The primary signal for an analyst is not the probability itself, but the distance of the actual decision from it: an anticipated decision contains no new information and only the surprise component moves the market. As Omid Dabbaghchi Mokri puts it, “The market doesn't trade today's interest rate; it trades the path of tomorrow's rates. That is why a rate hike can make a calm day and one vague sentence a stormy one.”"
+     ]
+    },
+    {
+     "h": "Research evidence: Accuracy of prediction markets and the surprise effect",
+     "t": [
+      "Kuttner, using federal funds futures data, divided the target rate change into two components: anticipated and surprise, showing that the bond rate reaction to the anticipated component is effectively zero, but the reaction to the surprise component is large and highly significant. Hanson and Stein also showed that a 100-basis-point increase in the 2-year nominal yield on the day of an FOMC announcement is associated with a 42-basis-point increase in the 10-year forward real rate.",
+      "Wolfers and Zitzewitz concluded in the Journal of Economic Perspectives that market forecasts are generally quite accurate and outperform most relatively complex benchmark models. Federal Reserve researchers also introduced prediction markets in \"Kalshi and the Rise of Macro Markets\" as a fresh, market-based approach for real-time measurement of macro expectations."
+     ]
+    },
+    {
+     "h": "Analytical framework: Four analytical patterns based on the probability signal",
+     "t": [
+      "Surprise pattern: Convert probabilities to expected rate changes before the meeting, and after the meeting, incorporate only the difference between the actual decision and the expectation as an impulse in bond and dollar analysis.",
+      "Platform divergence pattern: Compare the Kalshi probability with the FedWatch probability for the same meeting and the same time; a persistent difference is a sign of a difference in participants, costs, or risk premiums, not necessarily an opportunity.",
+      "Data reaction pattern: Record the change in probability after each macro release (employment, inflation) to determine the market's sensitivity to each data point.",
+      "Event risk management pattern: When the probabilities of two main options are close, the dispersion of outcomes is maximized; in this case, reduce the size of rate-sensitive positions before the meeting."
+     ]
+    },
+    {
+     "h": "Example using today's data: From contract price to real rate impulse",
+     "t": [
+      "Step 1, December surprise: Futures had priced in 27 basis points, equivalent to 1.08 hikes of 25 basis points. The actual decision was 4.25 minus 4.00, which is 0.25 percentage points or 25 basis points; thus, the surprise is only -2 basis points, and according to Kuttner's findings, no large reaction in bonds was expected.",
+      "Step 2, January expected change: With probabilities of 78, 21, and 1 percent and assuming a 50-basis-point magnitude for the \"greater than 25\" option, the expected change is 20 basis points. The sum of the three probabilities is 100, so no normalization is needed.",
+      "Step 3, Bid-ask spread: For the hike option, the Yes price is 78 cents and the No price is 23 cents; the sum of 101 cents means a 1-cent market margin. The mid-probability is 77.5 percent. For the rate-hold option with 21 cents for Yes and 80 cents for No, the mid-probability becomes 20.5 percent.",
+      "Step 4, Surprise scenario: If rates are held in January, the surprise relative to the 20-basis-point expectation is -20 basis points. Assuming the 2-year yield moves by the same amount, the Hanson and Stein coefficient indicates a change of about -8.4 basis points in the 10-year forward real rate.",
+      "Step 5, Expected value without new information: If your estimate is the same 78 percent as the market, buying any Yes contract at 78 cents has an expected value of 0.78 times 22 cents profit minus 0.22 times 78 cents loss, which is zero; therefore, before transaction costs, there is no advantage without independent information."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Asynchronous comparison risk: The 69 percent FedWatch probability for two hikes by January 27 was recorded on December 7, and the 78 percent Kalshi probability on December 15; the 9 percentage point difference between these two is more a result of the difference in time and contract definition than a real divergence.",
+      "Liquidity and definition risk: Thinly traded contracts are moved by a few trades, and differences in settlement text (e.g., \"above 4.00 percent\" versus \"25 basis point hike\") make probabilities incomparable.",
+      "Legal and behavioral risk: Access to these markets is not permitted in all countries; prices are not true probabilities and contain risk premiums and costs. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have compared the probabilities for the same meeting, the same time, and the same settlement definition.",
+    "I have converted the probabilities into the expected rate change in basis points.",
+    "After the meeting, I have incorporated only the surprise component into the analysis.",
+    "I have subtracted the bid-ask spread and market margin from the probability.",
+    "I have checked the rules for accessing prediction markets in my own country."
+   ],
+   "mistakes": [
+    "Reacting to a decision that was already fully priced in.",
+    "Equating the contract price with the true probability without considering the margin and costs.",
+    "Comparing the probability of two platforms on two different dates and calling it an \"opportunity.\"",
+    "Ignoring the low liquidity of long-dated contracts."
+   ],
+   "terms": [
+    [
+     "Prediction Market",
+     "Prediction market; a market where the prices of binary contracts indicate the implied probability of events."
+    ],
+    [
+     "Monetary Policy Surprise",
+     "Monetary policy surprise; the difference between the central bank's actual decision and the expectation priced into the market."
+    ],
+    [
+     "CME FedWatch",
+     "A CME tool that calculates the probability of a rate change at each meeting from federal funds futures prices."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی مامەڵەکردن لەسەر بنەمای ئاماژەکانی بازاڕی پێشبینیکردنی ڕێژەی سوود",
+   "dek": "ڕێبەرێکی تیۆری و پراکتیکی بۆ خوێندنەوەی بازاڕەکانی پێشبینیکردنی ڕێژەی سوود: تێبگە لەوەی کە چۆن نرخی گرێبەستەکانی Kalshi و گرێبەستەکانی داهاتووی فیدراڵی (Fed Funds Futures) دەگۆڕێن بۆ ئەگەر، گۆڕانی چاوەڕوانکراوی ڕێژەی سوود و «سەرسوڕمان»، و بۆچی تەنها بەشە سەرسوڕهێنەرەکە، نەک بڕیارە پێشبینیکراوەکە، نرخی سەندەکان دەجوڵێنێت.",
+   "sections": [
+    {
+     "h": "چوارچێوەی بابەت: بەرزکردنەوەی ڕێژەی سوود کە پێشوەختە نرخەکەی دیاریکرابوو",
+     "t": [
+      "پێش کۆبوونەوەی ٩ی دیسەمبەری ٢٠٢٦، مامەڵەکارانی Kalshi و Polymarket بەرزکردنەوەی ٢٥ خاڵی بنەڕەتییان بە نزیکەیی دڵنیا دەزانی: بژاردەی «بەرزکردنەوەی ٢٥ خاڵی بنەڕەتی» لە Kalshi لەسەر ٩٧٪ بوو و پشکی «بەڵێ» بە ٩٨ سەنت مامەڵەی پێوە دەکرا؛ ئامرازی FedWatch-ی بۆرسەی شیکاگۆش ئەگەری ئەوەی بە نزیکەی ٩٦.٣٪ نیشان دەدا. بانکی ناوەندی ئەمریکا (فیدراڵ ڕیزێڤ) هەمان بڕیاری دا، مەودای ئامانجەکەی بۆ ٤.٠٠ بۆ ٤.٢٥٪ بەرزکردەوە و ئاماژەی بە بەرزکردنەوەی زیاتر بۆ ساڵی ٢٠٢٧ دا.",
+      "پێش بڵاوکردنەوەی داتای کار لە مانگی نۆڤەمبەر، گرێبەستەکانی داهاتووی فیدراڵی ٢٧ خاڵی بنەڕەتی توندکردنەوەی سیاسەتیان بۆ دیسەمبەر و ٨٤ خاڵی بنەڕەتییان بۆ ساڵی داهاتوو نرخاندبوو. بۆ کۆبوونەوەی ٢٧ی ژانویە، Kalshi لە ١٥ی دیسەمبەر ئەگەری بەرزکردنەوەی ٢٥ خاڵی بنەڕەتی بە ٧٨٪، هێشتنەوەی ڕێژەی سوود بە ٢١٪ و بەرزکردنەوەی زیاتر لە ٢٥ خاڵی بنەڕەتی بە ١٪ نیشان دەدا. قازانجی ١٠ ساڵە لە داتای ماڵپەڕەکەدا لە ٢١ی دیسەمبەر ٥.٠٢٪ و پێوەرەی دۆلار ١٠٦.١٦ خاڵە."
+     ]
+    },
+    {
+     "h": "چەمک: نرخی گرێبەست وەک ئەگەر و بەشە سەرسوڕهێنەرەکە",
+     "t": [
+      "لە بازاڕی پێشبینیکردندا (Prediction Market)، گرێبەستی دووانەیی (Binary Contract) لە کاتی ڕوودانی ڕووداوەکەدا ١ دۆلار و ئەگەر ڕوونەدات سفر دەدات؛ بۆیە نرخی گرێبەستەکە، بە پشتگوێخستنی تێچووەکان و قازانجی مەترسی، ئەگەری شاراوەی بازاڕە. لە گرێبەستەکانی داهاتووی فیدراڵیدا، ڕێژەی چاوەڕوانکراو لە ١٠٠ کەمکردنەوەی نرخی گرێبەستەکە بەدەست دێت و FedWatch گۆڕانی چاوەڕوانکراوی ڕێژە دابەش بە ٠.٢٥ دەکات بۆ ئەوەی ژمارەی هاوتای بەرزکردنەوە یان دابەزینەکانی ٢٥ خاڵی بنەڕەتی و ئەگەری ئەوان بەدەست بێت.",
+      "ئاماژەی سەرەکی بۆ شیکارکار خودی ئەگەرەکە نییە، بەڵکو مەودای بڕیاری ڕاستەقینەیە لەو ئەگەرە: بڕیاری پێشبینیکراو زانیاری نوێی تێدا نییە و تەنها بەشە سەرسوڕهێنەرەکە (Surprise) بازاڕ دەجوڵێنێت. بە وتەی ئومێد دەباغچی مکری، «بازاڕ مامەڵە بە ڕێژەی سوودی ئەمڕۆ ناکات، مامەڵە بە ڕێڕەوی ڕێژەکانی سبەی دەکات؛ بۆیە هەندێک جار هەواڵی بەرزکردنەوەی ڕێژە ڕۆژێکی ئارام دروست دەکات و ڕستەیەکی تەمومژاوی ڕۆژێکی تۆفاناوی.»"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: وردیی بازاڕەکانی پێشبینیکردن و کاریگەری سەرسوڕمان",
+     "t": [
+      "Kuttner بە بەکارهێنانی داتای گرێبەستەکانی داهاتووی فیدراڵی، گۆڕانی ڕێژەی ئامانجی بۆ دوو بەشی پێشبینیکراو و سەرسوڕهێنەر دابەش کرد و نیشانی دا کە کاردانەوەی ڕێژەی سەندەکان بەرامبەر بە بەشە پێشبینیکراوەکە بە کردەیی سفرە، بەڵام کاردانەوەی بەرامبەر بە بەشە سەرسوڕهێنەرەکە گەورە و بەتەواوی مانادارە. Hanson و Stein-یش نیشانیان دا کە بەرزکردنەوەی ١٠٠ خاڵی بنەڕەتی لە قازانجی ناوی ٢ ساڵە لە ڕۆژی ڕاگەیاندنی FOMC، هاوتەریبە لەگەڵ بەرزکردنەوەی ٤٢ خاڵی بنەڕەتی لە ڕێژەی ڕاستەقینەی پێشووی ١٠ ساڵە.",
+      "Wolfers و Zitzewitz لە Journal of Economic Perspectives-دا کۆیان کردەوە کە پێشبینییەکانی بازاڕ بە گشتی تا ڕادەیەک وردن و لە زۆربەی پێوەرە بەراوردکارییە ئاڵۆزەکان باشتر کار دەکەن. توێژەرانی فیدراڵ ڕیزێڤیش لە «Kalshi و سەرهەڵدانی بازاڕە مەزنەکان» بازاڕەکانی پێشبینیکردنیان وەک ڕێگەیەکی نوێ و بنەما لەسەر بازاڕ بۆ پێوانی ساتەوەختی چاوەڕوانییە مەزنەکان ناساندووە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار مۆدێلی شیکاری لەسەر بنەمای ئاماژەی ئەگەر",
+     "t": [
+      "مۆدێلی سەرسوڕمان: پێش کۆبوونەوە ئەگەرەکان بگۆڕە بۆ گۆڕانی چاوەڕوانکراوی ڕێژە و دوای کۆبوونەوە تەنها جیاوازی بڕیاری ڕاستەقینە لەگەڵ ئەوەدا وەک پاڵنەرێک بخەرە ناو شیکاری سەند و دۆلارەوە.",
+      "مۆدێلی جیاوازی سەکۆکان: ئەگەری Kalshi لەگەڵ ئەگەری FedWatch بۆ هەمان کۆبوونەوە و هەمان کات بەراورد بکە؛ جیاوازی بەردەوام نیشانەی جیاوازی بەشداربووان، تێچوو یان قازانجی مەترسییە، نەک بە مەرجێک دەرفەت بێت.",
+      "مۆدێلی کاردانەوە بەرامبەر بە داتا: گۆڕانی ئەگەر دوای هەر بڵاوکردنەوەیەکی مەزن (کار، هەڵاوسان) تۆمار بکە بۆ ئەوەی هەستیاری بازاڕ بەرامبەر بە هەر داتایەک دیار بێت.",
+      "مۆدێلی بەڕێوەبردنی مەترسی ڕووداو: کاتێک ئەگەری دوو بژاردەی سەرەکی لە یەکتر نزیکن، بڵاوبوونەوەی دەرەنجامەکان زۆرترینە؛ لەم حاڵەتەدا قەبارەی پێگە هەستیارەکان بەرامبەر ڕێژەی سوود پێش کۆبوونەوە بچووک بکەرەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لە نرخی گرێبەستەوە بۆ پاڵنەری ڕێژەی ڕاستەقینە",
+     "t": [
+      "هەنگاوی ١، سەرسوڕمانی دیسەمبەر: گرێبەستەکانی داهاتوو ٢٧ خاڵی بنەڕەتییان نرخاندبوو، هاوتای ١.٠٨ بەرزکردنەوەی ٢٥ خاڵی بنەڕەتی. بڕیاری ڕاستەقینە ٤.٢٥ کەمکردنەوەی ٤.٠٠، واتە ٠.٢٥ خاڵی سەدی یان ٢٥ خاڵی بنەڕەتی بوو؛ کەواتە سەرسوڕمانەکە تەنها -٢ خاڵی بنەڕەتییە و بەپێی دۆزینەوەکەی Kuttner چاوەڕوانی کاردانەوەیەکی گەورە لە سەندەکاندا نەدەکرا.",
+      "هەنگاوی ٢، گۆڕانی چاوەڕوانکراوی ژانویە: بە ئەگەرەکانی ٧٨، ٢١ و ١٪ و گریمانەی قەبارەی ٥٠ خاڵی بنەڕەتی بۆ بژاردەی «زیاتر لە ٢٥»، گۆڕانی چاوەڕوانکراو ٢٠ خاڵی بنەڕەتییە. کۆی سێ ئەگەرەکە ١٠٠یە، بۆیە پێویست بە ئاساییکردنەوە ناکات.",
+      "هەنگاوی ٣، جیاوازی کڕین و فرۆشتن: بۆ بژاردەی بەرزکردنەوە، نرخی بەڵێ ٧٨ سەنت و نرخی نەخێر ٢٣ سەنتە؛ کۆی ١٠١ سەنت واتە ١ سەنت حاشییەی بازاڕ. ئەگەری ناوەندی یەکسانە بە ٧٧.٥٪. بۆ بژاردەی هێشتنەوەی ڕێژە بە بەڵێ ٢١ و نەخێر ٨٠ سەنت، ئەگەری ناوەندی دەبێتە ٢٠.٥٪.",
+      "هەنگاوی ٤، سیناریۆی سەرسوڕمان: ئەگەر لە ژانویە ڕێژەی سوود بمێنێتەوە، سەرسوڕمان بەرامبەر بە چاوەڕوانی ٢٠ خاڵی بنەڕەتی یەکسانە بە -٢٠ خاڵی بنەڕەتی. بە گریمانەی ئەوەی قازانجی ٢ ساڵە بە هەمان ئەندازە بجوڵێت، کۆئێفیسیێنتی Hanson و Stein گۆڕانێکی نزیکەی -٨.٤ خاڵی بنەڕەتی لە ڕێژەی ڕاستەقینەی پێشووی ١٠ ساڵە نیشان دەدات.",
+      "هەنگاوی ٥، بەهای چاوەڕوانکراو بەبێ زانیاری نوێ: ئەگەر مەزەندەی تۆ هەمان ٧٨٪ی بازاڕ بێت، کڕینی هەر گرێبەستێکی بەڵێ بە ٧٨ سەنت بەهای چاوەڕوانکراوی ٠.٧٨ لێکدانی ٢٢ سەنت قازانج کەمکردنەوەی ٠.٢٢ لێکدانی ٧٨ سەنت زیانی هەیە کە سفرە؛ کەواتە پێش تێچووی مامەڵە، بەبێ زانیاری سەربەخۆ هیچ دەرفەتێک نییە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان دوور بکەویتەوە",
+     "t": [
+      "مەترسی بەراوردی ناهاوکات: ئەگەری ٦٩٪ی FedWatch بۆ دوو بەرزکردنەوە تا ٢٧ی ژانویە لە ٧ی دیسەمبەر تۆمار کراوە و ٧٨٪ی Kalshi لە ١٥ی دیسەمبەر؛ جیاوازی ٩ خاڵی سەدی لە نێوان ئەم دووانە زیاتر بەرهەمی جیاوازی کات و پێناسەی گرێبەستە نەک جیاوازی ڕاستەقینە.",
+      "مەترسی شلێتی و پێناسە: گرێبەستە قووڵەکان بە چەند مامەڵەیەک دەجوڵێن، و جیاوازی دەقی یەکلاکردنەوە (بۆ نموونە «سەرووی ٤.٠٠٪» بەرامبەر «بەرزکردنەوەی ٢٥ خاڵی بنەڕەتی») ئەگەرەکان ناکاتە شتێکی بەراوردکراو.",
+      "مەترسی یاسایی و ڕەفتاری: دەستگەیشتن بەم بازاڕانە لە هەموو وڵاتێکدا ڕێگەپێدراو نییە؛ نرخەکان ئەگەری ڕاستەقینە نین و قازانجی مەترسی و تێچوویان تێدایە. ئەم بابەتە فێرکارییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئەگەرەکانم بۆ هەمان کۆبوونەوە، هەمان کات و هەمان پێناسەی یەکلاکردنەوە بەراورد کردووە.",
+    "ئەگەرەکانم گۆڕیوە بۆ گۆڕانی چاوەڕوانکراوی ڕێژەی سوود بەپێی خاڵی بنەڕەتی.",
+    "دوای کۆبوونەوە تەنها بەشە سەرسوڕهێنەرەکەم خستووەتە ناو شیکارییەکەوە.",
+    "جیاوازی کڕین و فرۆشتن و حاشییەی بازاڕم لە ئەگەرەکە کەم کردووەتەوە.",
+    "یاساکانی دەستگەیشتن بە بازاڕی پێشبینیکردن لە وڵاتەکەی خۆمدا پشکنیوم."
+   ],
+   "mistakes": [
+    "کاردانەوە نیشاندان بەرامبەر بە بڕیارێک کە پێشوەختە بەتەواوی نرخەکەی دیاریکرابوو.",
+    "بە یەک زانینی نرخی گرێبەست لەگەڵ ئەگەری ڕاستەقینە بەبێ لەبەرچاوگرتنی حاشییە و تێچوو.",
+    "بەراوردکردنی ئەگەری دوو سەکۆ لە دوو ڕێکەوتی جیاواز و ناونانی بە «دەرفەت».",
+    "پشتگوێخستنی شلێتی کەمی گرێبەستە دوورەکان."
+   ],
+   "terms": [
+    [
+     "Prediction Market",
+     "بازاڕی پێشبینیکردن؛ بازاڕێک کە نرخی گرێبەستە دووانەییەکانی ئەگەری شاراوەی ڕووداوەکان نیشان دەدات."
+    ],
+    [
+     "Monetary Policy Surprise",
+     "سەرسوڕمانی سیاسەتی دراو؛ جیاوازی بڕیاری ڕاستەقینەی بانکی ناوەندی لەگەڵ چاوەڕوانی نرخێنراو لە بازاڕدا."
+    ],
+    [
+     "CME FedWatch",
+     "ئامرازێکی بۆرسەی شیکاگۆ کە لە نرخی داهاتووی فیدراڵی ئەگەری گۆڕانی ڕێژەی سوود لە هەر کۆبوونەوەیەکدا حیساب دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1576,5 +1738,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:27+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:31+00:00"
+  }
  }
 }

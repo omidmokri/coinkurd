@@ -454,6 +454,91 @@
      "ئاماژەی لانی کە دوای ماوەیەکی کورت دەگەڕێتەوە و تێچووی چوونەژوورەوە و دەرچوونی دووبارە دروست دەکات."
     ]
    ]
+  },
+  "en": {
+   "title": "Filtering Death Crosses in Indices: Volatility Regimes and Momentum Crash Risk",
+   "dek": "Understand why a death cross is often issued at the peak of fear and right before a market reversal, and learn how to filter this signal with the volatility regime and quantify exposure size using Nasdaq 100 and VIX data from December 2026.",
+   "sections": [
+    {
+     "h": "Context: Nasdaq 100 on the Verge of a Death Cross and a Sharp Reversal One Week Later",
+     "t": [
+      "The Nasdaq 100 closed down 1.37% at 25951.63 on December 14, with its short-term moving average sitting only about 6 units above the 200-day moving average; the gap between the two moving averages was about 623 units on December 3 and about 451 units on December 7. Thus, the index stood on the brink of a \"Death Cross\"; a pattern where the 50-day simple moving average crosses below the 200-day moving average.",
+      "One week later, the picture completely changed. Site data shows that the Nasdaq 100 closed up 7.5% weekly at 27897.92 and the S&P 500 closed up 5.22% weekly at 7349.16 on December 21, while the VIX volatility index dropped -30.92% weekly to 17.0. This is the exact pattern described by momentum crash literature: a negative trend signal at the peak of fear and a sharp market reversal immediately following it."
+     ]
+    },
+    {
+     "h": "Concept: Trend Rule Lag and Conditioning It on the Volatility Regime",
+     "t": [
+      "A death cross is the simplest moving average-based trend rule, and its logic is identical to time-series momentum: in a downtrend, reduce market exposure. The weakness of this rule is its inherent lag; the 200-day moving average carries the memory of nearly one trading year, so the signal is typically issued after a large portion of the decline has already occurred, meaning when volatility is high and the market is sensitive to a reversal. For this reason, such signals sometimes fail to persist.",
+      "A volatility regime is the relatively stable state of the market's volatility level, identified by metrics such as the VIX or realized volatility. The idea of the filter is to condition the trend signal on the volatility regime: a cross that occurs in low volatility and an orderly trend is not equivalent to one that appears at the peak of fear and after a rapid decline, because the latter is much more vulnerable to a sudden reversal, or a momentum crash."
+     ]
+    },
+    {
+     "h": "Research Evidence: From Moving Average Rules to Momentum Risk Management",
+     "t": [
+      "Brock, Lakonishok, and LeBaron (1992) tested two simple and common rules, namely moving averages and trading range breakouts, on the Dow Jones index from 1897 to 1986 using a bootstrap method. Returns following buy signals were consistently higher and less volatile than returns following sell signals, and returns following sell signals were negative; therefore, the trend rule contains informational content, but volatility asymmetry is also observed alongside it.",
+      "Daniel and Moskowitz (2016) showed that momentum strategies, despite positive average returns across various asset classes, sometimes experience persistent strings of negative returns. These crashes are somewhat predictable: in \"panic states\", they occur after market declines and during high volatility, coinciding with market reversals. A dynamic strategy adjusted based on the mean and variance forecasting of momentum approximately doubles the alpha and Sharpe ratio of the static version.",
+      "Barroso and Santa-Clara (2015) found that momentum risk is highly variable over time and predictable, and managing it almost eliminates crashes and nearly doubles the Sharpe ratio. Moreira and Muir (2017) generalized this same logic to other factors: portfolios that take less risk during high volatility generate large alphas because volatility changes are not offset by proportional changes in expected returns."
+     ]
+    },
+    {
+     "h": "Analytical Framework: The Four-Step Death Cross Filter",
+     "t": [
+      "Raw signal: Treat the 50-day moving average crossing below the 200-day average strictly as a trend warning, not a final decision; this pattern does not always persist.",
+      "Regime classification: If the signal appears after a sharp multi-week decline and in high volatility, classify it in a \"panic state\"; the exact conditions where Daniel and Moskowitz found the probability of a momentum crash to be higher.",
+      "Scaling instead of complete cutoff: Determine the trend position weight by the ratio of target volatility to current volatility so that it becomes small at the peak of volatility and larger during calm periods; this is the mechanism of volatility-managed portfolios.",
+      "Rapid reversal monitoring: Separately log signals that reverse within a short distance between the two moving averages over a few days (whipsaws) and evaluate their error statistics."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: Nasdaq 100 in December 2026",
+     "t": [
+      "Step 1, gap closing speed: The gap between the two moving averages decreased from 623 units on December 3 to 451 units on December 7, meaning 172 units in 4 calendar days or 43 units per day; by December 14, another 445 units were shed, reaching 6 units. The accelerating convergence of the two moving averages following a sharp decline indicates that the signal is issued in the late phase of the trend.",
+      "Step 2, historical track record: One year after the four recent death crosses, the Nasdaq 100 grew by 17.5, 54.0, and 40.1 percent three times, and suffered a 13.7 percent loss once (2022); the simple average is 24.475 percent. However, the intermediate path is also important: following the 2022 signal, the index dropped another 25.0 percent, and following the 2018 signal, about 16.5 percent. The signal alone did not determine the one-year-ahead direction.",
+      "Step 3, volatility regime: The VIX on December 21 was 17.0 and its one-month change was -52.63 percent; thus, the level one month ago was approximately 35.89. With a hypothetical target volatility of 12 percent and the simple rule of \"target volatility divided by VIX\", the trend position weight at that time would have been 0.33 and today would be 0.71.",
+      "Step 4, impact on a hypothetical $100,000 portfolio: With a weight of 0.33, the Nasdaq's 7.5% weekly gain would have generated $2,475 in profit, whereas a complete cutoff based on the death cross would have yielded zero profit. In the opposite scenario, if a 25.0% decline similar to 2022 were to repeat, the loss with a 0.33 weight would be $8,250 compared to $25,000 with full weight. The volatility filter reduces exposure size instead of completely eliminating it."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Small sample fallacy: Four recent Nasdaq death crosses are not enough for statistical conclusion; Brock et al. used nearly a century of data and a bootstrap method to validate moving average rules.",
+      "The volatility filter does not eliminate tail risk: If the market continues to decline after the volatility peak, weight reduction only makes the loss smaller. Also, the VIX is the implied volatility of the S&P 500, and for more volatile indices like the Nasdaq 100, the index's own realized volatility should also be measured.",
+      "Do not optimize thresholds and target volatility with past data in a way that makes it look perfect on that same data (overfitting); pre-determine parameters and test them on an out-of-sample period. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Before any interpretation, record the distance and convergence speed of the two moving averages.",
+    "Assess the level and recent change of volatility alongside the trend signal.",
+    "Flag a signal issued after a sharp decline and high volatility as a \"panic state\".",
+    "Adjust the position weight using the ratio of target volatility to current volatility.",
+    "Pre-determine parameters and test them on out-of-sample data."
+   ],
+   "mistakes": [
+    "Treating a death cross as a definitive prediction of market direction.",
+    "Exiting completely at the peak of volatility and missing out on a sharp market reversal.",
+    "Drawing conclusions from a few limited historical events.",
+    "Using the VIX for an index whose volatility differs meaningfully from the S&P 500."
+   ],
+   "terms": [
+    [
+     "Death Cross",
+     "The 50-day simple moving average crossing below the 200-day moving average."
+    ],
+    [
+     "Momentum Crash",
+     "A sudden string of negative returns in a momentum strategy that occurs during panic states and concurrently with market reversals."
+    ],
+    [
+     "Volatility-Managed Portfolio",
+     "A portfolio that reduces its exposure during high volatility and increases it during low volatility."
+    ],
+    [
+     "Whipsaw",
+     "A trend signal that reverses after a short period, creating repetitive entry and exit costs."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2149,6 +2234,11 @@
    "by": "gemini",
    "from": "fa",
    "at": "2026-12-23T19:21:22+00:00"
+  },
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:01:26+00:00"
   }
  }
 }

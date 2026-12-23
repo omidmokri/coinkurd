@@ -401,6 +401,180 @@
      "اختلاف نوسان ضمنی اختیار خرید و فروش 25 دلتا؛ علامت آن نشان می‌دهد بازار برای کدام جهت پوشش بیشتری می‌خرد."
     ]
    ]
+  },
+  "en": {
+   "title": "AUD/JPY as a Gauge of Global Risk Appetite: Correlation with Equity Indices",
+   "dek": "Understand why the AUD/JPY cross is considered a thermometer for global risk appetite, the mechanism of carry, crash risk, and safe-haven status from which this relationship stems, and calculate the carry margin and the cost of an intervention shock step-by-step using the latest RBA and Bank of Japan rates.",
+   "sections": [
+    {
+     "h": "Context: Weak Australian Dollar, Weaker Yen, and Bank of Japan Rate Hikes",
+     "t": [
+      "The Australian Dollar hit a 17-month low of 0.6400 against the US Dollar on December 16, coinciding with a 21-month high for the Dollar Index at 106.25. On the same day, the Japanese Yen reached below 162 against the Dollar, near the level that triggered coordinated intervention of over 15 trillion Yen by Japan and the US in July.",
+      "The Reserve Bank of Australia (RBA) held the cash rate steady at 4.85% on December 8, stating that inflation would remain above 3% for most of 2027. The Bank of Japan raised the rate from 1.25% to 1.50% on December 18, with a 7-to-2 vote. Thus, the two sides of the AUD/JPY pair remain a high-yield currency and a funding currency.",
+      "In the data, USD/JPY closed at 161.684 on 2026-12-22; the Nikkei 225 rose 4.7% in one week and the S&P/ASX 200 only 0.11%, while the S&P 500 rose 5.22% in the same week. The question this article poses is what AUD/JPY measures in this context."
+     ]
+    },
+    {
+     "h": "Concept: AUD/JPY, Carry, and Risk Appetite",
+     "t": [
+      "AUD/JPY is a cross rate derived from the product of AUD/USD and USD/JPY. A carry trader borrows the Yen at a low rate and holds an Australian Dollar asset at a higher rate; as long as the exchange rate is stable, the interest rate differential is their profit.",
+      "The reason this pair is considered a gauge of risk appetite is the combination of two features: the Australian Dollar is a commodity-linked currency sensitive to global growth, and the Yen is a safe-haven currency that strengthens on days of fear. Consequently, on days of risk-off, both sides of the pair work against it simultaneously, and AUD/JPY usually moves in the same direction as equity indices.",
+      "This correlation is not inherent; it is the result of capital positioning. When carry positions become heavy, the correlation with equities strengthens and the distribution of returns becomes more skewed; when the rate differential narrows, the incentive for carry and consequently this link weakens."
+     ]
+    },
+    {
+     "h": "Research Evidence: Carry Crash Risk, Global FX Volatility, and the Yen as a Safe Haven",
+     "t": [
+      "Brunnermeier, Nagel and Pedersen (2008) showed that exchange rate movements between high-interest and low-interest currencies have negative skewness, and this skewness stems from the sudden unwinding of carry trades during periods of reduced risk appetite and funding liquidity; they also documented excess co-movement among currencies with similar interest rates.",
+      "Menkhoff et al. (2012) found that the returns of high-interest currencies have a negative relationship with shocks in global FX volatility; this volatility factor explains more than 90% of the cross-sectional excess returns of five carry portfolios, and carry performs particularly poorly during periods of market turmoil.",
+      "Ranaldo and Söderlind (2010) showed that the Swiss Franc and the Japanese Yen strengthen against the Dollar when US stock prices fall and bond prices and FX volatility rise. This side of the Yen is the very link that connects AUD/JPY to equity indices.",
+      "The options market also prices this asymmetry: on December 22, the 25-delta one-week USD/JPY risk reversal was -1.32 and the one-month was -1.59; meaning Yen call options are traded more expensively than its put options."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Using AUD/JPY as a Gauge, Not a Forecast",
+     "t": [
+      "Monitor the policy rate differential of the two central banks as the 'fuel' for carry; any reduction in it shrinks the trade's margin of safety.",
+      "Measure the rolling correlation of daily AUD/JPY returns with a global equity index using two short and long windows; a sudden increase in short-term correlation is usually associated with a risk-off phase and the unwinding of positions.",
+      "View the USD/JPY risk reversal alongside the spot rate; its becoming more negative means demand for hedging against a sudden strengthening of the Yen has increased.",
+      "Model event risk separately: Japanese FX intervention is a one-sided shock toward the Yen that is not seen in calm correlation data; past interventions have moved USD/JPY by 4 to 5 Yen in a few hours."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: Cross Rate, Carry Margin, and the Cost of a Shock",
+     "t": [
+      "Step 1, Cross Rate: With AUD/USD at 0.6400 and USD/JPY slightly below 162 on December 16, AUD/JPY was at most about 103.68 Yen.",
+      "Step 2, Rate Differential: After the Bank of Japan's decision, the policy rate differential is 3.35 percentage points, compared to 3.6 points before; the carry fuel has shrunk by 6.94%.",
+      "Step 3, Monthly Margin: The 3.35% annual differential is about 0.279% per month, meaning 0.289 Yen per Australian Dollar at the 103.68 rate. If AUD/JPY falls by more than this amount in a month, that month's carry is loss-making (without considering transaction costs and the difference between market rates and policy rates).",
+      "Step 4, Intervention Shock: If intervention lowers USD/JPY by 4 Yen and AUD/USD remains constant, AUD/JPY falls by about 2.56 Yen, which is 2.47%; this loss is equal to 8.86 months of carry margin.",
+      "Step 5, Link to Equities: If the hypothetical beta of weekly AUD/JPY returns to the S&P 500 is estimated at 0.4, a week like December 7-11 with a 3.16% drop in the S&P 500 predicts a drop of about 1.26% in AUD/JPY; equivalent to about 4.5 months of carry margin."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "The correlation of AUD/JPY with equities is weak in calm periods and strong in times of stress; using average correlation to measure risk underestimates the loss on a crisis day.",
+      "The cross rate is constructed from two rates with different closing times; combining data from different days or different sources creates an error of a few tenths of a percent, which is equal in size to the monthly carry margin.",
+      "The risk of intervention and unexpected Bank of Japan decisions is one-sided and skews the distribution of returns; a close stop-loss on an intervention day may be executed with significant slippage.",
+      "“A carry trade quietly harvests a rate differential for a year, until the week the exchange rate takes back years of profit in a few days.” — Omid Dabbaghchi Mokri",
+      "Read AUD/JPY as a gauge of risk sentiment alongside equity indices and volatility, not as an independent predictor of market direction. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Update the RBA and Bank of Japan policy rate differential after every meeting.",
+    "Construct the cross rate from two simultaneous rates and a single source.",
+    "Monitor the rolling correlation of AUD/JPY with an equity index in two windows.",
+    "View the USD/JPY risk reversal as a gauge of Yen hedging demand.",
+    "Express the loss of an intervention scenario in terms of months of carry margin."
+   ],
+   "mistakes": [
+    "Interpreting AUD/JPY as a definitive predictor of the stock market.",
+    "Ignoring the negative skewness of carry returns and the risk of sudden position unwinding.",
+    "Calculating carry margin using the policy rate without swap and transaction costs.",
+    "Assuming correlation remains constant between calm and turbulent periods."
+   ],
+   "terms": [
+    [
+     "Carry Trade",
+     "Borrowing a low-interest currency and holding a high-interest currency to earn the interest rate differential, while accepting exchange rate risk."
+    ],
+    [
+     "Safe-Haven Currency",
+     "A currency that strengthens during periods of stock market declines and rising volatility, such as the Yen and the Franc."
+    ],
+    [
+     "25-Delta Risk Reversal",
+     "The difference in implied volatility of 25-delta call and put options; its sign indicates which direction the market is buying more protection for."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "AUD/JPY وەک پێوەرێکی ئارەزووی مەترسیی جیهانی: پەیوەندی لەگەڵ پێوەرەکانی پشک",
+   "dek": "تێبگە کە بۆچی جووتە دراوی AUD/JPY بە گەرمپێوی ئارەزووی مەترسیی جیهانی دەناسرێت، ئەم پەیوەندییە لە چ میکانیزمێکی کێری (Carry)، مەترسیی دابەزین و پەناگەی ئارامەوە سەرچاوە دەگرێت، و بە بەکارهێنانی ڕێژەی سوودی نوێی RBA و بانکی ژاپۆن، حاشییەی کێری و تێچووی شۆکی دەستێوەردان بە هەنگاو بە هەنگاو هەژمار بکە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دۆلاری ئوسترالیای لاواز، یەنی لاوازتر و بەرزکردنەوەی ڕێژەی سوودی بانکی ژاپۆن",
+     "t": [
+      "دۆلاری ئوسترالیا لە ١٦ی کانوونی یەکەم گەیشتە نزمترین ئاستی ١٧ مانگی ڕابردووی خۆی لە ٠.٦٤٠٠ بەرامبەر دۆلاری ئەمریکی، هاوکات لەگەڵ بەرزترین ئاستی ٢١ مانگی پێوەری دۆلار لە ١٠٦.٢٥. لە هەمان ڕۆژدا یەنی ژاپۆنی بۆ خوار ١٦٢ بەرامبەر دۆلار دابەزی، نزیک لەو ئاستەی کە لە مانگی تەممووزدا بووە هۆی دەستێوەردانی هاوئاهەنگی زیاتر لە ١٥ تریلیۆن یەنی ژاپۆن و ئەمریکا.",
+      "بانکی ناوەندیی ئوسترالیا (RBA) لە ٨ی کانوونی یەکەم ڕێژەی سوودی نەقدی لە ٤.٨٥٪ جێگیر ڕاگرت و ڕایگەیاند کە هەڵاوسان لە زۆربەی ساڵی ٢٠٢٧ لە سەرووی ٣٪ دەمێنێتەوە. بانکی ژاپۆن لە ١٨ی کانوونی یەکەم ڕێژەی سوودی لە ١.٢٥ بۆ ١.٥٠٪ بەرزکردەوە، بە دەنگی ٧ بەرامبەر ٢. کەواتە هەردوو لای جووتە دراوی AUD/JPY هێشتا دراوێکی خاوەن قازانجی بەرز و دراوێکی دابینکردنی داراییە.",
+      "لە داتای ماڵپەڕەکەدا، USD/JPY لە ٢٠٢٦-١٢-٢٢ لە ١٦١.٦٨٤ داخرا؛ نیکی ٢٢٥ لە یەک هەفتەدا ٤.٧٪ و S&P/ASX 200 تەنیا ٠.١١٪ گەشەیان کردووە، لە کاتێکدا S&P 500 لە هەمان هەفتەدا ٥.٢٢٪ بەرز بووەتەوە. پرسیاری ئەم وتارە ئەوەیە کە AUD/JPY لەم نێوانەدا چی دەپێوێت."
+     ]
+    },
+    {
+     "h": "چەمک: AUD/JPY، کێری و ئارەزووی مەترسی",
+     "t": [
+      "AUD/JPY نرخێکی تێپەڕە (Cross rate) و لە ئەنجامی لێکدانی AUD/USD لە USD/JPY بەدەست دێت. مامەڵەکاری کێری (Carry Trade) یەن بە ڕێژەی سوودی کەم قەرز دەکات و لە دارایی دۆلاری ئوسترالیا بە ڕێژەی سوودی بەرزتر هەڵی دەگرێت؛ تا کاتێک نرخی دراو ئارام بێت، جیاوازیی ڕێژەی سوود قازانجی ئەوە.",
+      "هۆکاری ئەوەی ئەم جووتە دراوە بە پێوەری ئارەزووی مەترسی دەناسرێت، تێکەڵەی دوو تایبەتمەندییە: دۆلاری ئوسترالیا دراوێکی کاڵامەحوەری و هەستیار بە گەشەی جیهانییە، و یەن دراوێکی پەناگەی ئارامە کە لە ڕۆژانی ترسدا بەهێز دەبێت. لە ئەنجامدا لە ڕۆژانی مەترسی-هەڵاتندا هەردوو لای جووتەکە هاوکات دژی ئەوە کار دەکەن و AUD/JPY بەزۆری هاوتەریب لەگەڵ پێوەرەکانی پشک دەجوڵێت.",
+      "ئەم پەیوەندییە زاتی نییە؛ بەرهەمی جێگیرکردنی سەرمایەیە. کاتێک پێگەکانی کێری قورس دەبن، پەیوەندی لەگەڵ پشکەکان بەهێزتر و دابەشبوونی قازانج چەماوەتر دەبێت؛ کاتێک جیاوازیی ڕێژەی سوود کەم دەبێتەوە، ئارەزووی کێری و لە ئەنجامدا ئەم پەیوەندییە لاواز دەبێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: مەترسیی دابەزینی کێری، نوسانی جیهانیی دراو و یەن وەک پەناگە",
+     "t": [
+      "برونەرمایەر، ناگڵ و پێدەرسن (Brunnermeier, Nagel and Pedersen, 2008) نیشانیان دا جوڵەی نرخی دراو لە نێوان دراوە خاوەن سوودە بەرزەکان و کەمەکاندا چەماوەیی نەرێنی هەیە و ئەم چەماوەییە بەهۆی داخستنی لەناکاوی مامەڵەکانی کێری لە قۆناغەکانی کەمبوونەوەی ئارەزووی مەترسی و نەختینەیی دابینکردنی داراییە؛ ئەوان هاوجوڵیی زیادەی نێوان دراوەکانی خاوەن ڕێژەی سوودی هاوشێوەشیان بەڵگەدار کرد.",
+      "مێنکهۆف، سارنۆ، ئەشمڵینگ و شریمپف (Menkhoff et al., 2012) بۆیان دەرکەوت قازانجی دراوە خاوەن سوودە بەرزەکان لەگەڵ شۆکەکانی نوسانی جیهانیی دراو پەیوەندیی نەرێنی هەیە؛ ئەم فاکتەری نوسانە زیاتر لە ٩٠٪ی قازانجی زیادەی مەقەتەعی پێنج پۆرتفۆلیۆی کێری ڕوون دەکاتەوە و کێری لە قۆناغەکانی ئاڵۆزیی بازاڕدا بەتایبەت خراپ کار دەکات.",
+      "ڕانالدۆ و زۆدەرلیند (Ranaldo and Söderlind, 2010) نیشانیان دا فرانک سویسری و یەنی ژاپۆنی کاتێک نرخی پشکەکانی ئەمریکا دادەبەزێت و نرخی وەرەقەکان و نوسانی دراو بەرز دەبێتەوە، بەرامبەر دۆلار بەهێز دەبن. ئەم لایەنەی یەن هەمان ئەو پەیوەندییەیە کە AUD/JPY بە پێوەرەکانی پشکەوە دەبەستێتەوە.",
+      "بازاڕی بژاردەی مامەڵەش (Option market) هەمان نایەکسانی نرخ دادەنێت: لە ٢٢ی کانوونی یەکەم، مەترسی-ڕیڤێرسەڵی ٢٥ دێلتای یەک هەفتەیی USD/JPY بەرامبەر -١.٣٢ و یەک مانگەی -١.٥٩ بووە؛ واتە بژاردەکانی کڕینی یەن گرانتر لە بژاردەکانی فرۆشتنی مامەڵەیان پێ دەکرێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: بەکارهێنانی AUD/JPY وەک پێوەر، نەک پێشبینی",
+     "t": [
+      "جیاوازیی ڕێژەی سیاسەتی دوو بانکی ناوەندی وەک «سوتەمەنی» کێری چاودێری بکە؛ هەر کەمبوونەوەیەکی حاشییەی سەلامەتیی مامەڵەکە بچووک دەکاتەوە.",
+      "پەیوەندیی خولاوەی قازانجی ڕۆژانەی AUD/JPY لەگەڵ پێوەرێکی پشکی جیهانی بە دوو پەنجەرەی کورت و درێژ بپێوە؛ بەرزبوونەوەی لەناکاوی پەیوەندیی کورتخایەن بەزۆری لەگەڵ قۆناغی مەترسی-هەڵاتن و داخستنی پێگەکاندا دەبێت.",
+      "مەترسی-ڕیڤێرسەڵی USD/JPY لە تەنیشت نرخی سپات ببینە؛ نەرێنیتربوونی واتە داواکاری بۆ دڵنیایی (Hedging) بۆ بەهێزبوونی لەناکاوی یەن زیادی کردووە.",
+      "مەترسیی ڕووداو بە جیا مۆدێل بکە: دەستێوەردانی دراوی ژاپۆن شۆکێکی یەک لایەنەیە بۆ لای یەن کە لە داتای پەیوەندیی ئارامدا نابینرێت؛ دەستێوەردانەکانی پێشوو USD/JPY-یان لە چەند کاتژمێرێکدا ٤ تا ٥ یەن جوڵاندووە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: نرخی تێپەڕ، حاشییەی کێری و تێچووی شۆکێک",
+     "t": [
+      "هەنگاوی ١، نرخی تێپەڕ: بە AUD/USD بەرامبەر ٠.٦٤٠٠ و USD/JPY کەمێک خوار ١٦٢ لە ١٦ی کانوونی یەکەم، AUD/JPY بەرزترین ئاستی نزیکەی ١٠٣.٦٨ یەن بووە.",
+      "هەنگاوی ٢، جیاوازیی ڕێژە: دوای بڕیاری بانکی ژاپۆن، جیاوازیی ڕێژەی سیاسەتی ٣.٣٥ یەکەی سەدییە، بەرامبەر ٣.٦ یەکە پێش ئەوە؛ سوتەمەنیی کێری ٦.٩٤٪ بچووک بووەتەوە.",
+      "هەنگاوی ٣، حاشییەی مانگانە: جیاوازیی ٣.٣٥٪ی ساڵانە نزیکەی ٠.٢٧٩٪ لە مانگێکدایە، واتە ٠.٢٨٩ یەن بەرامبەر هەر دۆلارێکی ئوسترالی لە نرخی ١٠٣.٦٨. ئەگەر AUD/JPY لە مانگێکدا زیاتر لەم بڕە دابەزێت، کێریی ئەو مانگە زیانبارە (بەبێ لەبەرچاوگرتنی تێچووی مامەڵە و جیاوازیی نرخی بازاڕ لەگەڵ نرخی سیاسەتی).",
+      "هەنگاوی ٤، شۆکی دەستێوەردان: ئەگەر دەستێوەردان USD/JPY ٤ یەن دابەزێنێت و AUD/USD جێگیر بمێنێت، AUD/JPY نزیکەی ٢.٥٦ یەن دادەبەزێت، واتە ٢.٤٧٪؛ ئەم زیانە بەرامبەر حاشییەی کێری ٨.٨٦ مانگە.",
+      "هەنگاوی ٥، پەیوەندی لەگەڵ پشک: ئەگەر بێتای گریمانەیی قازانجی هەفتانەی AUD/JPY بۆ S&P 500 بەرامبەر ٠.٤ خەمڵێنرابێت، هەفتەیەک وەک ٧ تا ١١ی کانوونی یەکەم بە دابەزینی ٣.١٦٪ی S&P 500، دابەزینێکی نزیکەی ١.٢٦٪ لە AUD/JPY پێشبینی دەکات؛ بەرامبەر نزیکەی ٤.٥ مانگ حاشییەی کێری."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "پەیوەندیی AUD/JPY لەگەڵ پشکەکان لە قۆناغە ئارامەکاندا لاواز و لە قۆناغە پڕکێشەکاندا بەهێزە؛ بەکارهێنانی پەیوەندیی مامناوەند بۆ پێوانی مەترسی، زیانی ڕۆژی قەیران کەمتر لەوەی هەیە دەخەمڵێنێت.",
+      "نرخی تێپەڕ لە دوو نرخ بە کاتی داخستنی جیاواز دروست دەبێت؛ تێکەڵکردنی داتای ڕۆژانی جیاواز یان سەرچاوەی جیاواز هەڵەی چەند دەیەیەک لە سەدی دروست دەکات کە لەگەڵ حاشییەی مانگانەی کێریدا یەکسانە.",
+      "مەترسیی دەستێوەردان و بڕیارە چاوەڕواننەکراوەکانی بانکی ژاپۆن یەک لایەنەیە و دابەشبوونی قازانج چەماوە دەکات؛ سنووری زیانی نزیک لە ڕۆژی دەستێوەرداندا لەوانەیە بە خلیسکانی زۆر جێبەجێ بکرێت.",
+      "«مامەڵەی کاری ساڵێکی ئارام لە جیاوازیی ڕێژەی سوود قازانج دەچنێتەوە، تا ئەو هەفتەیەی نرخی ئاڵوگۆڕ لە چەند ڕۆژێکدا قازانجی چەند ساڵ دەسەنێتەوە.» — ئومێد دەباغچی مکری",
+      "AUD/JPY وەک پێوەری دۆخی مەترسی لە تەنیشت پێوەرەکانی پشک و نوسان بخوێنەرەوە، نەک وەک پێشبینیکەرێکی سەربەخۆی ئاراستەی بازاڕ. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "جیاوازیی ڕێژەی سیاسەتی RBA و بانکی ژاپۆن دوای هەر دانیشتنێک نوێ بکەرەوە.",
+    "نرخی تێپەڕ لە دوو نرخی هاوکات و یەک سەرچاوە دروست بکە.",
+    "پەیوەندیی خولاوەی AUD/JPY لەگەڵ پێوەری پشک لە دوو پەنجەرەدا چاودێری بکە.",
+    "مەترسی-ڕیڤێرسەڵی USD/JPY وەک پێوەری داواکاریی دڵنیایی یەن ببینە.",
+    "زیانی سیناریۆی دەستێوەردان بەپێی مانگەکانی حاشییەی کێری دەرببڕە."
+   ],
+   "mistakes": [
+    "لێکدانەوەی AUD/JPY وەک پێشبینیکەری یەکلاکەرەوەی بازاڕی پشک.",
+    "پشتگوێخستنی چەماوەیی نەرێنیی قازانجی کێری و مەترسیی داخستنی لەناکاوی پێگەکان.",
+    "هەژمارکردنی حاشییەی کێری بە نرخی سیاسەتی بەبێ تێچووی سواپ و مامەڵە.",
+    "گریمانەی جێگیربوونی پەیوەندی لە نێوان قۆناغە ئارام و ئاڵۆزەکاندا."
+   ],
+   "terms": [
+    [
+     "Carry Trade",
+     "قەرزکردنی دراوی خاوەن سوودی کەم و هەڵگرتنی دراوی خاوەن سوودی بەرز بۆ بەدەستهێنانی جیاوازیی ڕێژەی سوود، بە قبوڵکردنی مەترسیی نرخی دراو."
+    ],
+    [
+     "Safe-Haven Currency",
+     "دراوێک کە لە قۆناغەکانی دابەزینی پشک و بەرزبوونەوەی نوساندا بەهێز دەبێت، وەک یەن و فرانک."
+    ],
+    [
+     "25-Delta Risk Reversal",
+     "جیاوازیی نوسانی زیمنیی بژاردەی کڕین و فرۆشتنی ٢٥ دێلتا؛ نیشانەکەی دەریدەخات بازاڕ بۆ کام ئاراستە دڵنیایی زیاتر دەکڕێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2159,5 +2333,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:36+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:42+00:00"
+  }
  }
 }

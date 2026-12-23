@@ -397,6 +397,172 @@
      "تفاوت نظام‌مند نوسان ضمنی و نوسان تحقق‌یافته که خریداران اختیار می‌پردازند و فروشندگان دریافت می‌کنند."
     ]
    ]
+  },
+  "en": {
+   "title": "Risk Management of Short Option Positions: Unlimited Risk and Portfolio Margin",
+   "dek": "An educational guide on quantifying the risk of selling (writing) options: Understand why an option seller trades small, consistent income for rare, large losses, the differences between traditional margin and portfolio margin, and calculate both step-by-step using today's S&P 500 and VIX data.",
+   "sections": [
+    {
+     "h": "Context: Implied Volatility Crush After the Major December Expiration",
+     "t": [
+      "The VIX index closed at 17.0 on December 21; its weekly change was -30.92% and its monthly change was -52.63%, while the S&P 500 stands at 7349.16 with a weekly gain of 5.22%. Such a drop in implied volatility creates the conditions that make selling options attractive, as the seller benefits from both the passage of time and the decline in volatility.",
+      "Cboe reported in the week of December 14 that the S&P 500 had fallen more than 3% in the preceding week, but the 1-month SPX skew returned from the 90th percentile to the 57th percentile; meaning investors liquidated their hedges. Prior to the December 18 expiration, options with a notional value of approximately 7.6 trillion USD on stocks, indices, and ETFs were expiring, the market gamma estimate had reached nearly -8 billion USD per 1% move in the index, and the depth of the best E-mini futures contract orders had decreased to 6.3 million USD, about 53% lower than the one-year average.",
+      "The proliferation of 0DTE (zero-days-to-expiration) options has also brought this discussion to retail accounts; according to Cboe, more than 95% of retail trading in these options consists of buying options or spreads with defined maximum loss, and only 4% is naked option selling."
+     ]
+    },
+    {
+     "h": "Concept: The Asymmetric Payoff of the Option Seller",
+     "t": [
+      "The option writer assumes an obligation in exchange for receiving a premium. In a naked call, the loss is uncapped as the underlying asset price rises; this is the \"unlimited risk.\" In a short put, the maximum loss is limited to the strike price minus the premium, but for an index at today's level, this ceiling is effectively so large that it behaves like unlimited risk. In both cases, the profit is limited to the premium received.",
+      "There are two margin methods for these positions. The strategy-based (Reg T) method for selling options on a broad index requires 100% of the premium plus 15% of the index value minus the out-of-the-money amount, with a minimum of the premium plus 10% of the strike price for puts. Portfolio Margin, by contrast, is based on simulating market moves up and down and OCC theoretical values, determining the largest loss across scenarios as the margin requirement.",
+      "“Risk you are not paid for is not courage but carelessness; accept only the danger the market is willing to pay you for.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: The Volatility Risk Premium and Expensive Puts",
+     "t": [
+      "Coval and Shumway showed in the Journal of Finance that at-the-money straddle positions with zero beta lose an average of about 3% per week; meaning volatility buyers systematically pay a premium, and sellers receive it.",
+      "Bondarenko examined the \"expensive put puzzle\" in the Quarterly Journal of Finance: historical prices of S&P 500 puts have been excessively high and are inconsistent with standard asset pricing models. AQR research from the buyer's perspective also shows that due to path dependency and the volatility risk premium, puts have not been effective tools for reducing drawdown.",
+      "An important takeaway for risk management is that the positive average return of selling options is a reward for accepting crash risk, not risk-free income. The same premium collected during calm periods can be clawed back all at once during a sharp move."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three Layers of Control for the Option Seller",
+     "t": [
+      "Scenario Layer: Calculate the loss in extreme moves, at least in the +/- 15% range common in portfolio margin, divided into 10 equal points.",
+      "Margin Layer: Understand the difference between the strategy-based method and portfolio margin; portfolio margin usually requires less margin and therefore provides more leverage, which is a risk in itself.",
+      "Monitoring Layer: FINRA requires brokers to assess the credit risk of portfolio margin accounts both intraday and at the end of the day, and to evaluate concentration at both the account and aggregate levels; the trader must maintain the same discipline.",
+      "Converting a naked position into a spread (buying an out-of-the-money option) defines the maximum loss and reduces dependency on margin behavior during a crisis."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Selling an SPX Put with a 7000 Strike Price",
+     "t": [
+      "Step 1: Assume an SPX put with a hypothetical strike price of 7000 and a hypothetical premium of 60 points, with a contract multiplier of 100, is sold. The premium received is 6000 USD and the out-of-the-money amount with the index at 7349.16 is 34916 USD.",
+      "Step 2, Strategy-based method: 15% of the index value is 110237.4 USD; the margin requirement becomes 81321.4 USD, which is higher than the 76000 USD minimum. This figure is 13.55 times the premium received.",
+      "Step 3, Portfolio margin scenario with simplification of intrinsic value at expiration: In a 15% drop of the index to 6246.79, the intrinsic value of the option is 753.21 points and the net loss is 69321 USD; meaning the margin requirement based on the worst-case scenario is lower than the traditional method, and the same account can take on more leverage.",
+      "Step 4, Daily move size: Using the rule of thumb of dividing the VIX by 16, the implied daily move is about 1.06% or 78.08 index points. If the hypothetical account is 200000 USD, the traditional margin ties up 40.66% of the account and the notional value of the obligation is 3.5 times the account; a 15% move wipes out 34.66% of the account, versus the 3% profit the premium brings to the account."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Portfolio margin does not reduce risk, it only measures it more accurately; but lower margin means more leverage. If the market moves beyond the scenario range or implied volatility spikes, the theoretical value of the option before expiration may significantly exceed the intrinsic value, and a margin call may arrive at the worst possible moment. A minimum of 0.375 USD per option, i.e., 37.50 USD per standard contract, does not change this reality.",
+      "Naked call selling carries unlimited risk. On days when futures market depth is low and market gamma is negative, extreme moves occur faster and larger.",
+      "Operational controls include limiting the notional value of the obligation relative to the account, preferring spreads over naked selling, and testing the combined price and volatility scenario before entering. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the loss of a 15% move scenario and an implied volatility spike before selling an option.",
+    "Compare the notional value of the obligation with the total account, not just the margin requirement.",
+    "Know the account type (strategy-based or portfolio margin) and the broker's call rule.",
+    "Include the calendar of major expirations and macro events in your selling schedule.",
+    "For every naked sale, write down the reason for not buying a protective option and converting it into a spread."
+   ],
+   "mistakes": [
+    "Equating a high probability of profit with low risk.",
+    "Interpreting the lower margin requirement of portfolio margin as lower risk.",
+    "Selling options after an implied volatility crush with the assumption that volatility will remain low.",
+    "Ignoring gap risk during holidays and outside of trading hours."
+   ],
+   "terms": [
+    [
+     "Naked Option",
+     "Selling options without owning the underlying asset or a protective position; in a call option, the theoretical loss has no ceiling."
+    ],
+    [
+     "Portfolio Margin",
+     "Margin requirement based on the largest loss in a set of price movement scenarios across the entire portfolio, instead of a fixed percentage for each position."
+    ],
+    [
+     "Volatility Risk Premium",
+     "The systematic difference between implied volatility and realized volatility that option buyers pay and sellers receive."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "بەڕێوەبردنی مەترسیی پۆزیشنەکانی فرۆشتنی ئۆپشن: مەترسیی بێسنوور و مارجینی پۆرتفۆلیۆ",
+   "dek": "فێرکاریی پێوانەکردنی مەترسیی فرۆشتن (نووسین)ی ئۆپشن: تێبگە کە بۆچی فرۆشیاری ئۆپشن داهاتی بچووک و بەردەوام بە زیانی گەورە و دەگمەن دەگۆڕێتەوە، جیاوازیی نێوان بارمتەی نەریتی و مارجینی پۆرتفۆلیۆ چییە و بە داتای ئەمڕۆی S&P 500 و VIX هەردووکیان بە هەنگاو هەژمار بکە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دابەزینی ڤۆڵاتیلیتیی گریمانەکراو (Implied Volatility) دوای بەرواری کۆتاییهاتنی گەورەی دیسەمبەر",
+     "t": [
+      "شاخصی VIX لە ڕۆژی 21ی دیسەمبەر لە 17.0 داخرا؛ گۆڕانکاریی هەفتانەی ئەم شاخصە -30.92٪ و گۆڕانکاریی مانگانەکەی -52.63٪ بووە، لە کاتێکدا S&P 500 لە 7349.16 و بە گەشەی هەفتانەی 5.22٪ وەستاوە. ئەم جۆرە دابەزینە لە ڤۆڵاتیلیتیی گریمانەکراودا هەمان ئەو دۆخەیە کە فرۆشتنی ئۆپشن سەرنجڕاکێش دەکات، چونکە فرۆشیار هەم لە تێپەڕبوونی کات و هەم لە دابەزینی ڤۆڵاتیلیتی سوودمەند دەبێت.",
+      "Cboe لە ڕاپۆرتی هەفتەی 14ی دیسەمبەردا نووسیویەتی S&P 500 لە هەفتەی پێش ئەوەدا زیاتر لە 3٪ دابەزیبوو، بەڵام چەمانەوەی (Skew) یەک مانگەی SPX لە سەدەی 90 بۆ سەدەی 57 گەڕایەوە؛ واتە وەبەرهێنەران پارێزگارییەکانی خۆیان (Hedges) نقد کردووە. پێش بەرواری کۆتاییهاتنی 18ی دیسەمبەریش، ئۆپشنەکان بە بەهای ئەسمیی نزیکەی 7.6 تریلیۆن دۆلار لەسەر پشک، شاخص و سندوقەکان لە کۆتاییهاتندا بوون، مەزەندەی گامای بازاڕ گەیشتبووە نزیکەی -8 ملیار دۆلار بۆ هەر یەک لەسەد جووڵەی شاخص و قووڵایی باشترین داواکارییەکانی گرێبەستی داهاتووی E-mini بۆ 6.3 ملیۆن دۆلار، نزیکەی 53٪ کەمتر لە تێکڕای ساڵانە، دابەزیبوو.",
+      "پەرەسەندنی ئۆپشنەکانی سفر ڕۆژە (0DTE) ئەم باسەی بۆ هەژمارە تاکەکەسییەکانیش ڕاکێشاوە؛ بە وتەی Cboe، زیاتر لە 95٪ی مامەڵە تاکەکەسییەکان لەم ئۆپشنانەدا کڕینی ئۆپشن یان سپرێد بە زیانی ئەوپەڕی دیاریکراو بووە و تەنها 4٪ فرۆشتنی ڕووتی ئۆپشن بووە."
+     ]
+    },
+    {
+     "h": "چەمک: نایەکسانیی قەرەبووی فرۆشیاری ئۆپشن",
+     "t": [
+      "فرۆشیاری ئۆپشن (Option Writer) لە بەرامبەر وەرگرتنی پرێمیۆم، پابەندبوون قبوڵ دەکات. لە فرۆشتنی ڕووتی ئۆپشنی کڕین (Naked Call) زیان بە بەرزبوونەوەی نرخی دارایی بنەڕەتی سنووری نییە؛ ئەمە هەمان «مەترسیی بێسنوور»ە. لە فرۆشتنی ئۆپشنی فرۆشتن (Short Put) زیانی ئەوپەڕی بە نرخی جێبەجێکردن کەمکردنەوەی پرێمیۆم سنووردارە، بەڵام بۆ شاخصێک لە ئاستی ئەمڕۆدا ئەم سنوورە بە کردەوە ئەوەندە گەورەیە کە ڕەفتارێکی هاوشێوەی مەترسیی بێسنووری هەیە. لە هەردوو حاڵەتەکەدا، قازانج سنووردارە بە پرێمیۆمی وەرگیراو.",
+      "دوو ڕێگەی بارمتە (Margin) بۆ ئەم پۆزیشنانە هەیە. ڕێگەی پشت بەستوو بە ستراتیژی (Strategy-based یان Reg T) بۆ فرۆشتنی ئۆپشن لەسەر شاخصی بەرفراوان، 100٪ی پرێمیۆم لەگەڵ 15٪ی بەهای شاخص کەمکردنەوەی بڕی دەرەوەی پارە (Out of the money) داوا دەکات، بە کەمترین پرێمیۆم لەگەڵ 10٪ی نرخی جێبەجێکردن بۆ ئۆپشنی فرۆشتن. مارجینی پۆرتفۆلیۆ (Portfolio Margin) لە بەرامبەردا، لەسەر بنەمای شیکاریی جووڵەکانی سەرەوە و خوارەوەی بازاڕ و بەها تیۆرییەکانی OCC، گەورەترین زیانی سیناریۆکان وەک بارمتە دیاری دەکات.",
+      "«ڕیسکێک کە پاداشتی بۆ وەرناگریت ئازایەتی نییە، بێوردییە؛ ئەو مەترسییە قبووڵ بکە کە بازاڕ ئامادە بێت نرخەکەی بدات.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: قازانجی مەترسیی ڤۆڵاتیلیتی و گرانبوونی ئۆپشنەکانی فرۆشتن",
+     "t": [
+      "Coval و Shumway لە Journal of Finance نیشانیاندا کە پۆزیشنەکانی ستڕادڵ (Straddle) لە ناو پارە (In the money) بە بێتای سفر بە تێکڕا نزیکەی 3٪ لە هەفتەیەکدا زیان دەکەن؛ واتە کڕیارانی ڤۆڵاتیلیتی بە شێوەیەکی سیستەماتیک قازانج دەدەن و فرۆشیاران وەری دەگرن.",
+      "Bondarenko لە Quarterly Journal of Finance «مەتەڵی ئۆپشنە فرۆشتنە گرانەکان»ی لێکۆڵینەوە کرد: نرخە مێژووییەکانی ئۆپشنەکانی فرۆشتنی S&P 500 زۆر بەرز بوون و لەگەڵ مۆدێلە باوەکانی نرخاندنی دارایی ناگونجێن. توێژینەوەی AQR-یش لە لایەنی کڕیارەوە نیشانی دەدات کە بەهۆی وابەستەیی بە ڕێڕەو و قازانجی مەترسیی ڤۆڵاتیلیتی، ئۆپشنەکانی فرۆشتن ئامرازێکی کاریگەر نەبوون بۆ کەمکردنەوەی دابەزینی سەرمایە.",
+      "ئەنجامی گرنگ بۆ بەڕێوەبردنی مەترسی ئەوەیە کە قازانجی ئەرێنیی تێکڕای فرۆشتنی ئۆپشن، پاداشتی قبوڵکردنی مەترسیی دابەزینە، نەک داهاتی بێ مەترسی. هەمان قازانج کە لە ماوە ئارامەکاندا کۆ دەبێتەوە، لە جووڵەیەکی تونددا دەکرێت بەیەکجار وەربگیرێتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ چینی کۆنترۆڵ بۆ فرۆشیاری ئۆپشن",
+     "t": [
+      "چینی سیناریۆ: زیان لە جووڵە توندەکاندا، لانیکەم لە مەودای ئەرێنی و نەرێنیی 15٪ کە لە مارجینی پۆرتفۆلیۆدا باوە و بە 10 خاڵی یەکسان دابەش دەکرێت، هەژمار بکە.",
+      "چینی بارمتە: جیاوازیی ڕێگەی پشت بەستوو بە ستراتیژی و مارجینی پۆرتفۆلیۆ بزانە؛ مارجینی پۆرتفۆلیۆ بەزۆری بارمتەی کەمتر داوا دەکات و بەمەش ئەستۆپێی (Leverage) زیاتر دەدات، کە خۆی مەترسییە.",
+      "چینی چاودێری: FINRA لە بریکارەکان داوا دەکات مەترسیی قەرزاریی هەژمارەکانی مارجینی پۆرتفۆلیۆ هەم لە ناو ڕۆژ و هەم لە کۆتایی ڕۆژ و چڕبوونەوە لە ئاستی هەژمار و بە کۆی گشتی هەڵبسەنگێنن؛ مامەڵەکاریش دەبێت هەمان ڕێسا بۆ خۆی جێبەجێ بکات.",
+      "گۆڕینی فرۆشتنی ڕووت بۆ سپرێد (کڕینی ئۆپشنێک دوورتر لە پارە) زیانی ئەوپەڕی دیاری دەکات و وابەستەیی بە ڕەفتاری بارمتە لە قەیراندا کەم دەکاتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: فرۆشتنی ئۆپشنی فرۆشتنی SPX بە نرخی جێبەجێکردنی 7000",
+     "t": [
+      "هەنگاوی 1: گریمانە بکە ئۆپشنێکی فرۆشتنی SPX بە نرخی جێبەجێکردنی گریمانەیی 7000 و پرێمیۆمی گریمانەیی 60 یەکە، بە لێکدەری گرێبەستی 100، بفرۆشرێت. پرێمیۆمی وەرگیراو 6000 دۆلار و بڕی دەرەوەی پارە لەگەڵ شاخصی 7349.16 یەکسانە بە 34916 دۆلار.",
+      "هەنگاوی 2، ڕێگەی پشت بەستوو بە ستراتیژی: 15٪ی بەهای شاخص 110237.4 دۆلارە؛ بارمتە یەکسان دەبێت بە 81321.4 دۆلار کە لە کەمترین 76000 دۆلاری زیاترە. ئەم ژمارەیە 13.55 هێندەی پرێمیۆمی وەرگیراوە.",
+      "هەنگاوی 3، سیناریۆی مارجینی پۆرتفۆلیۆ بە ئاسانکاریی بەهای ناوەکی لە کۆتاییهاتندا: لە دابەزینی 15٪ی شاخص بۆ 6246.79، بەهای ناوەکیی ئۆپشن 753.21 یەکە و زیانی پوخت 69321 دۆلارە؛ واتە بارمتەی پشت بەستوو بە خراپترین سیناریۆ کەمترە لە ڕێگەی نەریتی و هەمان هەژمار دەتوانێت ئەستۆپێی زیاتر وەربگرێت.",
+      "هەنگاوی 4، قەبارەی جووڵەی ڕۆژانە: بە ڕێسای گشتیی دابەشکردنی VIX بە 16، جووڵەی ڕۆژانەی گریمانەکراو نزیکەی 1.06٪ یان 78.08 یەکەی شاخصە. ئەگەر هەژماری گریمانەیی 200000 دۆلار بێت، بارمتەی نەریتی 40.66٪ی هەژمارەکە دەگرێتەوە و بەهای ئەسمیی پابەندبوون 3.5 هێندەی هەژمارەکەیە؛ جووڵەیەکی 15٪، 34.66٪ی هەژمارەکە لەناو دەبات، بەرامبەر بە 3٪ قازانجی کە پرێمیۆم بۆ هەژمارەکە دەیهێنێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "مارجینی پۆرتفۆلیۆ مەترسی کەم ناکاتەوە، تەنها بە وردییەکی زیاتر دەیپێوێت؛ بەڵام بارمتەی کەمتر بە واتای ئەستۆپێی زیاترە. ئەگەر بازاڕ لە مەودای سیناریۆکە زیاتر بجووڵێت یان ڤۆڵاتیلیتیی گریمانەکراو باز بدات، بەها تیۆرییەکەی ئۆپشن پێش کۆتاییهاتن ڕەنگە لە بەهای ناوەکی زۆر زیاتر بێت و بانگهێشتی بارمتە (Margin Call) لە خراپترین ساتدا بگات. لانیکەم 0.375 دۆلار بۆ هەر ئۆپشن، واتە 37.50 دۆلار بۆ هەر گرێبەستێکی ستاندارد، ئەم ڕاستییە ناگۆڕێت.",
+      "فرۆشتنی ڕووتی ئۆپشنی کڕین مەترسیی بێسنووری هەیە. لەو ڕۆژانەی قووڵایی بازاڕی داهاتوو کەم و مەزەندەی گامای بازاڕ نەرێنییە، جووڵە توندەکان خێراتر و گەورەتر ڕوو دەدەن.",
+      "کۆنترۆڵە کردەییەکان بریتین لە سنووردارکردنی بەهای ئەسمیی پابەندبوون بەرامبەر بە هەژمار، پێشخستنی سپرێد بەسەر فرۆشتنی ڕووت، و تاقیکردنەوەی سیناریۆی تێکەڵەی نرخ و ڤۆڵاتیلیتی پێش چوونە ناوەوە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "زیانی سیناریۆی جووڵەی 15٪ و بازدانی ڤۆڵاتیلیتیی گریمانەکراو پێش فرۆشتنی ئۆپشن هەژمار بکە.",
+    "بەهای ئەسمیی پابەندبوون لەگەڵ کۆی هەژمار بەراورد بکە، نەک تەنها لەگەڵ بارمتە.",
+    "جۆری هەژمار (پشت بەستوو بە ستراتیژی یان مارجینی پۆرتفۆلیۆ) و ڕێسای بانگهێشتی بریکار بزانە.",
+    "خشتەی بەروارە کۆتاییهاتنە گەورەکان و ڕووداوە گەورەکان لە بەرنامەی فرۆشتندا تۆمار بکە.",
+    "بۆ هەر فرۆشتنێکی ڕووت، هۆکاری نەکڕینی ئۆپشنی پارێزگار و نەگۆڕینی بۆ سپرێد بنووسە."
+   ],
+   "mistakes": [
+    "بە یەکسان زانینی ئەگەری بەرزی قازانج لەگەڵ مەترسیی کەم.",
+    "لێکدانەوەی بارمتەی کەمتری مارجینی پۆرتفۆلیۆ وەک مەترسیی کەمتر.",
+    "فرۆشتنی ئۆپشن دوای دابەزینی ڤۆڵاتیلیتیی گریمانەکراو بەو گریمانەیەی کە ڤۆڵاتیلیتی نزم دەمێنێتەوە.",
+    "پشتگوێخستنی مەترسیی کەلێنی نرخی (Gap) لە پشووەکان و دەرەوەی کاتەکانی مامەڵە."
+   ],
+   "terms": [
+    [
+     "Naked Option",
+     "فرۆشتنی ئۆپشن بەبێ خاوەندارێتیی دارایی بنەڕەتی یان پۆزیشنی پارێزگار؛ لە ئۆپشنی کڕیندا، زیانی تیۆری سنووری نییە."
+    ],
+    [
+     "Portfolio Margin",
+     "بارمتەی پشت بەستوو بە گەورەترین زیان لە کۆمەڵێک سیناریۆی جووڵەی نرخ لەسەر کۆی پۆرتفۆلیۆ، لە جیاتی ڕێژەی جێگیر بۆ هەر پۆزیشنێک."
+    ],
+    [
+     "Volatility Risk Premium",
+     "جیاوازیی سیستەماتیکی ڤۆڵاتیلیتیی گریمانەکراو و ڤۆڵاتیلیتیی بەدیهاتوو کە کڕیارانی ئۆپشن دەیدەن و فرۆشیاران وەری دەگرن."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1607,5 +1773,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:02+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:07+00:00"
+  }
  }
 }

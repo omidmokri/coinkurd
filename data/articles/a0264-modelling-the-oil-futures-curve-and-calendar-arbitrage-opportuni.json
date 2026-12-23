@@ -370,6 +370,174 @@
      "حالتی که اسپرد ماه دور دقیقاً برابر هزینه‌ی تأمین مالی و انبارداری است؛ سقف آربیتراژی کانتانگو."
     ]
    ]
+  },
+  "en": {
+   "title": "Modeling the Curve Structure and Calendar Arbitrage Opportunities in Oil",
+   "dek": "A theoretical and practical guide to reading oil month-to-month spreads: the true arbitrage boundary in contango, the implied convenience yield in backwardation, and the difference between \"arbitrage\" and risky relative value trading.",
+   "sections": [
+    {
+     "h": "Context: Attacks on oil tankers and the curve that is higher at the front",
+     "t": [
+      "Brent closed at $93.9 on December 22; a 3.63% daily gain, 12.9% weekly gain, and 55.28% annual gain. In the week ending December 18, Brent rose 6.2% to $90.02 following Iran's confrontation with at least eight tankers, while it had hit a four-month low of $82.61 on December 15.",
+      "On December 21, the WTI January contract was at $81.58 and the February contract was at $81.09; meaning the near month was trading more expensive than the next month. Earlier, at the Brent January expiry on November 30, the January contract was $94.94 and February was $90.46, with the two-month gap reaching $4.48. The FRED daily series for cash WTI also recorded $77.73 on December 15 with a monthly change of -15.47%; the slope of the curve in this market is not aligned with the price level.",
+      "This negative slope has a physical basis: the International Energy Agency reported a 38 million barrel decline in global observed stocks in November and an effective spare capacity of 0.55 million barrels per day for OPEC+, and U.S. crude oil stocks fell by 2.1 million barrels to 422.5 million barrels in the week ending December 11."
+     ]
+    },
+    {
+     "h": "Concept: The relationship between cost of carry and the two asymmetric boundaries of the curve",
+     "t": [
+      "In storage theory, the further-month futures price equals the near-month price plus the cost of financing and storage, minus the convenience yield. The convenience yield is the value that holding the physical barrel provides to a refiner or trader during a shortage.",
+      "This relationship creates two asymmetric boundaries. In contango, if the spread exceeds the full carry cost, one can buy the near month, store the oil, and sell the far month; this is true arbitrage. But in backwardation, the reverse of this trade requires holding physical inventory and, for most participants, it is not arbitrage but a bet on the mean reversion of the spread.",
+      "“In a world where something new goes digital every day, physical commodities are a reminder that you still can't download wheat or copy steel.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Basis, predictability, and slope-dependent volatility",
+     "t": [
+      "Fama and French (1987) showed that the basis reacts to interest rates and the seasonality of the convenience yield, finding predictive power for 10 out of 21 commodities and time-varying risk premiums for five.",
+      "Girma and Paulson (1999) found that crude oil, gasoline, and heating oil futures prices are cointegrated and the spreads between them are stationary; \"risky arbitrage\" opportunities in these spreads were profitable and significant in the past, but they warned that one cannot be certain these opportunities still exist.",
+      "Alquist and Kilian (2010) showed that the oil futures price is no more accurate than a no-change forecast and that the negative of the futures spread can be seen as a sign of precautionary demand; meaning deep backwardation signals fear of shortage more than the future price.",
+      "Koijen, Jurek, and Yaron (2009) found a V-shaped relationship between the volatility of futures prices and the slope of the curve: volatility is higher in both steep contango and steep backwardation, and pure storage models do not explain this pattern."
+     ]
+    },
+    {
+     "h": "Analytical framework: Five steps to evaluate a calendar spread",
+     "t": [
+      "Step one, calculate the spread of two consecutive months and express it as an annualized percentage of the far-month price so that different curves can be compared.",
+      "Step two, construct the full carry boundary with the short-term rate and the actual cost of storage; the Federal Reserve target rate reached the 4 to 4-1/4 percent range on December 9, and this is the basis for the financing cost.",
+      "Step three, extract the implied convenience yield from the price difference. Step four, convert the current spread to a z-score using its historical mean and standard deviation. Step five, size the position smaller by considering the V-shaped volatility pattern, because in a steep slope, spread volatility is also higher."
+     ]
+    },
+    {
+     "h": "Example on today's data: WTI and Brent January-February spreads",
+     "t": [
+      "The WTI spread on December 21 is $0.49, which is equivalent to an annualized backwardation of 7.25%. The Brent spread at the November 30 expiry was $4.48, or 59.43% annualized; a difference that shows the pressure of physical shortage in the Brent basin.",
+      "The midpoint of the Federal Reserve rate range is 4.125%; the monthly financing cost for a January barrel is $0.28. With a hypothetical storage cost of $0.50 per month, the full carry boundary is $0.78; therefore, the February price would only create a cash-futures arbitrage opportunity if it exceeded $82.36. The actual price of $81.09 is much lower.",
+      "The monthly implied convenience yield is $1.27 per barrel, which is equivalent to 18.68% annualized; the market values holding oil in January instead of February by this amount.",
+      "If the 60-day mean of this spread is $0.20 and its standard deviation is $0.25 (hypothetical), the z-score is 1.16; the spread is above the mean, but not in an extreme range.",
+      "For 10 hypothetical spreads with a 1000-barrel contract, every $1 change in the spread is equivalent to $10,000 in profit or loss. A full return to the hypothetical mean is worth $2,900, but another attack on oil tankers could move the spread several dollars in the opposite direction, just as the Brent spread reached $4.48."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "A spread reversion trade in backwardation is not arbitrage; if the physical shortage continues, the spread can remain open for months, and the V-shaped pattern means volatility is higher in these very conditions.",
+      "Near expiry, liquidity shifts to the next month and the near-month spread may jump; the movement of Brent at the November 30 expiry was an example of this risk. Historical opportunities may also have disappeared due to competition from market participants.",
+      "This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have converted the spread to an annualized percentage so it is comparable with other curves.",
+    "I have constructed the full carry boundary with the current short-term rate and actual storage cost.",
+    "I have identified whether the trade is true arbitrage or a relative value bet.",
+    "I have calculated the z-score with an appropriate window and excluding expiry data.",
+    "I have measured the loss of the supply shock scenario before entering."
+   ],
+   "mistakes": [
+    "Calling a spread reversion trade in backwardation \"arbitrage.\"",
+    "Reading the futures price as a forecast of the future spot price.",
+    "Comparing the dollar spread of Brent and WTI without converting to a percentage.",
+    "Ignoring the liquidity shift on expiry days."
+   ],
+   "terms": [
+    [
+     "Calendar Spread",
+     "The price difference between two futures contracts of the same commodity with different maturities."
+    ],
+    [
+     "Convenience Yield",
+     "The implied value of holding the physical commodity that is reflected in futures prices."
+    ],
+    [
+     "Full Carry",
+     "The state where the far-month spread is exactly equal to the cost of financing and storage; the contango arbitrage ceiling."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلکردنی پێکهاتەی چەماوە و دەرفەتەکانی ئاربیتراژی خشتەیی لە نەوتدا",
+   "dek": "ڕێبەرێکی تیۆری و پراکتیکی بۆ خوێندنەوەی سپریدی مانگ-بۆ-مانگی نەوت: سنووری ئاربیتراژی ڕاستەقینە لە کانتانگۆدا، قازانجی بەهای بەکارهێنان (Convenience Yield) لە بەکوارداشن، و جیاوازیی «ئاربیتراژ» لەگەڵ مامەڵەی بەهای ڕێژەیی پڕمەترسی.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: هێرش بۆ سەر تانکەرەکانی نەوت و ئەو چەماوەیەی کە لە پێشەوەی بەرزترە",
+     "t": [
+      "برێنت لە ٢٢ی کانوونی یەکەم لەسەر ٩٣.٩ دۆلار داخرا؛ ٣.٦٣٪ گەشەی ڕۆژانە، ١٢.٩٪ گەشەی هەفتانە و ٥٥.٢٨٪ گەشەی ساڵانە. لە هەفتەی کۆتاییهاتوو بە ١٨ی کانوونی یەکەم، برێنت دوای دەستوەردانی ئێران لە لانیکەم هەشت تانکەری نەوت ٦.٢٪ بەرزبووەوە و گەیشتە ٩٠.٠٢ دۆلار، لە کاتێکدا لە ١٥ی کانوونی یەکەمدا نزمترین ئاستی چوار مانگی بە ٨٢.٦١ دۆلار تۆمار کردبوو.",
+      "لە ٢١ی کانوونی یەکەم، گرێبەستی کانوونی دووەمی WTI لەسەر ٨١.٥٨ دۆلار و گرێبەستی شوبات لەسەر ٨١.٠٩ دۆلار بوو؛ واتە مانگی نزیک گرانتر لە مانگی دواتر مامەڵەی پێوە دەکرا. پێشتر لە وادەی کۆتایی کانوونی دووەمی برێنت لە ٣٠ی تشرینی دووەم، گرێبەستی کانوونی دووەم ٩٤.٩٤ دۆلار و شوبات ٩٠.٤٦ دۆلار بوو و مەودای نێوان دوو مانگەکە گەیشتبووە ٤.٤٨ دۆلار. زنجیرەی ڕۆژانەی FRED بۆ WTIی نەختینەیش لە ١٥ی کانوونی یەکەم ٧٧.٧٣ دۆلار و گۆڕانی مانگانەی -١٥.٤٧٪ی تۆمار کردووە؛ لاریی چەماوەکە لەم بازاڕەدا لەگەڵ ئاستی نرخدا هاوتەریب نییە.",
+      "ئەم لارییە نەرێنییە پاڵپشتییەکی فیزیکی هەیە: ئاژانسی نێودەوڵەتی وزە کەمبوونەوەی ٣٨ ملیۆن بەرمیل لە کۆگاکانی جیهانی لە تشرینی دووەم و توانای زیادەی کاریگەری ٠.٥٥ ملیۆن بەرمیل لە ڕۆژێکدا بۆ ئۆپێک پڵەس ڕاگەیاند و کۆگاکانی نەوتی خاوی ئەمریکا لە هەفتەی کۆتاییهاتوو بە ١١ی کانوونی یەکەم ٢.١ ملیۆن بەرمیل کەم بووەوە و گەیشتە ٤٢٢.٥ ملیۆن بەرمیل."
+     ]
+    },
+    {
+     "h": "چەمک: پەیوەندی تێچووی هەڵگرتن و دوو سنووری نایەکسانی چەماوە",
+     "t": [
+      "لە تیۆری کۆگاکردندا، نرخی داهاتووی مانگی دوورتر یەکسانە بە نرخی مانگی نزیکتر بە زیادکردنی تێچووی دابینکردنی دارایی و کۆگاکردن، بە کەمکردنی قازانجی بەهای بەکارهێنان (Convenience Yield). قازانجی بەهای بەکارهێنان ئەو بەهایەیە کە لەبەردەستبوونی بەرمیلێکی فیزیکی لە کاتی کەمییدا بۆ پاڵاوگە یان بازرگان دروستی دەکات.",
+      "ئەم پەیوەندییە دوو سنووری نایەکسان دروست دەکات. لە کانتانگۆدا، ئەگەر سپریدەکە لە تێچووی تەواوی گواستنەوە (Full Carry) زیاتر بوو، دەکرێت مانگی نزیک بکڕدرێت، نەوتەکە کۆگا بکرێت و مانگی دوور بفرۆشرێت؛ ئەمە ئاربیتراژی ڕاستەقینەیە. بەڵام لە بەکوارداشن، پێچەوانەی ئەم مامەڵەیە پێویستی بە بوونی کۆگای فیزیکی هەیە و بۆ زۆربەی چالاکوانان ئاربیتراژ نییە، بەڵکو بەستنی بەڵێنە لەسەر گەڕانەوەی سپریدەکە.",
+      "«لە جیهانێکدا کە هەموو ڕۆژێک شتێکی نوێ دیجیتاڵ دەبێت، کاڵا فیزیکییەکان بیرمان دەخەنەوە کە هێشتا گەنم داونلۆد ناکرێت و پۆڵا کۆپی ناکرێت.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: بنەما، پێشبینی‌کراوی و ناجێگیریی پەیوەست بە لاری",
+     "t": [
+      "فاما و فرنچ (١٩٨٧) نیشانیاندا کە بنەما (Basis) کاردانەوەی بۆ ڕێژەی سوود و وەرزیبوونی قازانجی بەهای بەکارهێنان هەیە و بۆ ١٠ کاڵا لە ٢١ کاڵا هێزی پێشبینیکردن و بۆ پێنج کاڵا قازانجی مەترسیی گۆڕاو لە کاتدا دۆزییەوە.",
+      "گیرما و پالسۆن (١٩٩٩) بۆیان دەرکەوت کە نرخەکانی داهاتووی نەوتی خاو، بەنزین و نەوتی گەرمکەرەوە هاو-تەبایەکن و سپریدەکانی نێوانیان جێگیرن؛ دەرفەتەکانی «ئاربیتراژی پڕمەترسی» لەم سپریدانەدا لە ڕابردوودا قازانج‌بەخش و مانادار بوون، بەڵام خۆیان هۆشدارییان دا کە ناتوانرێت دڵنیا بین ئەم دەرفەتانە هێشتا بوونیان هەیە.",
+      "ئەلسکویست و کیلیان (٢٠١٠) نیشانیاندا نرخی داهاتووی نەوت لە پێشبینی بێ گۆڕان وردتر نییە و نەرێنیی سپریدی داهاتوو دەکرێت وەک نیشانەی داواکاریی خۆپارێزی دابنرێت؛ واتە بەکوارداشنی قووڵ زیاتر لە ترس لە کەمی هەواڵ دەدات وەک لە نرخی داهاتوو.",
+      "کۆگان، لیودان و یارۆن (٢٠٠٩) پەیوەندییەکی V-شێوەیان لە نێوان ناجێگیریی نرخەکانی داهاتوو و لاریی چەماوەکە دۆزییەوە: هەم لە کانتانگۆی توند و هەم لە بەکوارداشنی تونددا ناجێگیری بەرزترە و مۆدێلە تەنها کۆگاکارییەکان ئەم ئەڵگۆیە ڕوون ناکەنەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێنج هەنگاو بۆ هەڵسەنگاندنی سپریدێکی خشتەیی",
+     "t": [
+      "هەنگاوی یەکەم، سپریدی دوو مانگی بەدوای یەک حیساب بکە و بە ڕێژەی سەدی ساڵانەی نرخی مانگی دوور دەریببڕە تا چەماوە جیاوازەکان بەراورد بکرێن.",
+      "هەنگاوی دووەم، سنووری گواستنەوەی تەواو بە ڕێژەی کورتخایەن و تێچووی ڕاستەقینەی کۆگا دروست بکە؛ ڕێژەی ئامانجی فیدراڵ ڕیزێڤ لە ٩ی کانوونی یەکەم گەیشتە بازنەی ٤ تا ٤-١/٤٪ و بنەمای تێچووی دابینکردنی دارایی هەر ئەوەیە.",
+      "هەنگاوی سێیەم، قازانجی بەهای بەکارهێنانی تێگەیشتوو لە جیاوازی نرخەکان دەربهێنە. هەنگاوی چوارەم، سپریدی ئێستا لەگەڵ ناوەند و لادانی پێوانەیی مێژوویی خۆی بکە بە نمرەی z. هەنگاوی پێنجەم، قەبارەی پۆزیسیۆنەکە بە لەبەرچاوگرتنی ئەڵگۆی V-شێوەی ناجێگیری کەمتر وەربگرە، چونکە لە لاریی تونددا ناجێگیریی سپریدیش زیاترە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: سپریدی کانوونی دووەم-شوباتی WTI و برێنت",
+     "t": [
+      "سپریدی WTI لە ٢١ی کانوونی یەکەم ٠.٤٩ دۆلارە کە هاوتای بەکوارداشنی ساڵانەی ٧.٢٥٪یە. سپریدی برێنت لە وادەی کۆتایی ٣٠ی تشرینی دووەم ٤.٤٨ دۆلار، واتە ٥٩.٤٣٪ی ساڵانە بوو؛ جیاوازییەک کە فشاری کەمیی فیزیکی لە حەوزی برێنتدا نیشان دەدات.",
+      "ناوەندی بازنەی ڕێژەی فیدراڵ ڕیزێڤ ٤.١٢٥٪یە؛ تێچووی مانگانەی دابینکردنی دارایی بەرمیلێک کانوونی دووەم ٠.٢٨ دۆلار دەبێت. بە تێچووی کۆگای گریمانەیی ٠.٥٠ دۆلار لە مانگێکدا، سنووری گواستنەوەی تەواو ٠.٧٨ دۆلارە؛ کەواتە نرخی شوبات تەنها لە حاڵەتی تێپەڕین لە ٨٢.٣٦ دۆلار دەرفەتی ئاربیتراژی نەختینە-داهاتووی دروست دەکرد. نرخی ڕاستەقینەی ٨١.٠٩ دۆلار زۆر نزمترە.",
+      "قازانجی بەهای بەکارهێنانی تێگەیشتووی مانگانە ١.٢٧ دۆلارە بۆ هەر بەرمیلێک کە هاوتای ١٨.٦٨٪ی ساڵانەیە؛ بازاڕ بۆ لەبەردەستبوونی نەوت لە کانوونی دووەم لە جیاتی شوبات ئەم بڕە بەها بەرز دەنرخێنێت.",
+      "ئەگەر ناوەندی ٦٠ ڕۆژەی ئەم سپریدە ٠.٢٠ دۆلار و لادانی پێوانەییەکەی ٠.٢٥ دۆلار بێت (گریمانەیی)، نمرەی z یەکسانە بە ١.١٦؛ سپریدەکە لە ناوەند بەرزترە، بەڵام لە سنووری توندڕەودا نییە.",
+      "بۆ ١٠ سپریدی گریمانەیی بە گرێبەستی ١٠٠٠ بەرمیلی، هەر ١ دۆلار گۆڕانی سپرید هاوتای ١٠٠٠٠ دۆلار قازانج یان زیانە. گەڕانەوەی تەواو بۆ ناوەندی گریمانەیی ٢٩٠٠ دۆلار بەهای هەیە، بەڵام هێرشێکی دیکە بۆ سەر تانکەرەکان دەکرێت سپریدەکە چەند دۆلارێک بە پێچەوانەوە ببات، هەروەک چۆن سپریدی برێنت گەیشتە ٤.٤٨ دۆلار."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "مامەڵەی گەڕانەوەی سپرید لە بەکوارداشندا ئاربیتراژ نییە؛ ئەگەر کەمیی فیزیکی بەردەوام بێت، سپریدەکە دەکرێت مانگان بە کراوەیی بمێنێتەوە و ئەڵگۆی V-شێوە واتە ناجێگیری لەم بارودۆخەدا زیاترە.",
+      "نزیک وادەی کۆتایی، نەختینەیی بۆ مانگی داهاتوو دەگوازرێتەوە و سپریدی مانگی نزیک دەکرێت باز بدات؛ جوڵەی برێنت لە وادەی کۆتایی ٣٠ی تشرینی دووەم نموونەی هەمان مەترسی بوو. دەرفەتە مێژووییەکانیش دەکرێت بەهۆی کێبڕکێی چالاکوانانەوە لەناو چووبن.",
+      "ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "سپریدەکەم بۆ ڕێژەی سەدی ساڵانە گۆڕیوە تا لەگەڵ چەماوەکانی دیکە بەراورد بکرێت.",
+    "سنووری گواستنەوەی تەواوم بە ڕێژەی کورتخایەنی ڕۆژ و تێچووی ڕاستەقینەی کۆگا دروست کردووە.",
+    "دەستنیشانم کردووە کە مامەڵەکە ئاربیتراژی ڕاستەقینەیە یان بەستنی بەهای ڕێژەیی.",
+    "نمرەی z-م بە پەنجەرەیەکی گونجاو و بەبێ داتاکانی وادەی کۆتایی حیساب کردووە.",
+    "زیانی سیناریۆی شۆکی دابینکردنم پێش چوونەژوورەوە پێوانە کردووە."
+   ],
+   "mistakes": [
+    "ئاربیتراژ ناونانی مامەڵەی گەڕانەوەی سپرید لە بەکوارداشندا.",
+    "خوێندنەوەی نرخی داهاتوو وەک پێشبینیی نرخی نەختینەی داهاتوو.",
+    "بەراوردکردنی سپریدی دۆلاریی برێنت و WTI بەبێ گۆڕین بۆ ڕێژەی سەدی.",
+    "پشتگوێخستنی گواستنەوەی نەختینەیی لە ڕۆژانی وادەی کۆتاییدا."
+   ],
+   "terms": [
+    [
+     "Calendar Spread",
+     "جیاوازیی نرخی دوو گرێبەستی داهاتووی کاڵایەک بە وادەی کۆتایی جیاواز."
+    ],
+    [
+     "Convenience Yield",
+     "بەهای تێگەیشتووی لەبەردەستبوونی کاڵای فیزیکی کە لە نرخەکانی داهاتوودا ڕەنگ دەداتەوە."
+    ],
+    [
+     "Full Carry",
+     "حاڵەتێک کە سپریدی مانگی دوور بە وردی یەکسانە بە تێچووی دابینکردنی دارایی و کۆگاکردن؛ سەقفی ئاربیتراژی کانتانگۆ."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1589,5 +1757,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:06+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:12+00:00"
+  }
  }
 }

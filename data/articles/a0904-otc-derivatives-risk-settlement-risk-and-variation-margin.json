@@ -413,6 +413,190 @@
      "مجموع قدر مطلق ارزش‌های بازار مثبت و منفی قراردادهای OTC؛ سنجه‌ای نزدیک‌تر به مواجههٔ اقتصادی از ارزش اسمی."
     ]
    ]
+  },
+  "en": {
+   "title": "Risk of Over-the-Counter Derivatives: Settlement Risk and Variation Margin",
+   "dek": "Understand that behind an Over-the-Counter (OTC) derivative contract lie three distinct risks: counterparty replacement risk, settlement risk on the payment date, and liquidity risk arising from variation margin; and calculate the magnitude of each step-by-step using the widening Oracle CDS spread and fresh BIS data.",
+   "sections": [
+    {
+     "h": "Context: Doubling of the Oracle CDS spread and year-end pressure in the repo market",
+     "t": [
+      "The five-year Oracle Credit Default Swap (CDS) spread reached 400 basis points from 200 in three months; on December 4, 2026, it hit a record 384.87 with a 21.27 basis point increase and crossed 400 a few days later. A 400 basis point spread implies an annual premium of approximately 4 percent of the insured amount. Every such jump for the seller of credit protection means a variation margin call on the same day.",
+      "Simultaneously, the funding market has entered year-end pressure: year-end repo was priced at approximately 4.34 percent, 9 basis points above the Federal Reserve's 4.0 to 4.25 percent target range, and banks borrowed nearly 99 billion USD from the Standing Repo Facility (SRF) in three sessions. In the site data, the US 10-year yield is 5.02 percent, VIX is at 17.0, and EUR/USD is at 1.069.",
+      "The OTC market is vast: the notional value of outstanding contracts reached 846 trillion USD in June 2025, and the gross market value reached 21.8 trillion USD. In the foreign exchange market, in April 2025, more than 1.4 trillion USD per day was settled on a gross bilateral basis, meaning 10 percent of total daily settlement."
+     ]
+    },
+    {
+     "h": "Concept: Three risks behind an OTC contract",
+     "t": [
+      "Pre-settlement risk or replacement risk: If the counterparty defaults, the similar contract must be replaced at the current market price; the magnitude of this risk is the positive market value of the contract, not its principal. The ratio of gross market value to notional value shows that this risk is only a small fraction of the principal.",
+      "Settlement risk: According to the BIS definition, the risk that one of the two parties to a foreign exchange transaction does not deliver the currency it owes. In this case, the entire principal of one leg is at risk, not just the profit and loss. Payment versus Payment (PvP) eliminates this risk, as both legs are settled simultaneously.",
+      "Variation Margin: The daily exchange of collateral equal to the change in the market value of the contract. Variation margin zeros out accumulated credit risk but converts it into liquidity risk: the party incurring the loss must provide cash or eligible collateral that same day. Mello and Parsons emphasize that posting margin is a claim on scarce capital, but the real source of cost is hedging credit risk, not the margin itself.",
+      "Variation margin does not eliminate profit and loss; it only brings forward the time of payment. The right question is: on the worst day, how much cash must be ready within a few hours?"
+     ]
+    },
+    {
+     "h": "Research evidence: Central clearing, liquidity spirals, and the LDI experience",
+     "t": [
+      "Duffie and Zhu (2011) showed that central clearing of a specific class of derivatives does not always reduce counterparty risk; because it reduces the efficiency of bilateral netting between classes and may increase the average exposure to default. Clearing different classes in separate clearinghouses always increases exposure.",
+      "Brunnermeier and Pedersen (2009) showed that margins can be destabilizing and that market liquidity and funding liquidity reinforce each other; meaning a margin call on a volatile day leads to forced selling, and forced selling increases volatility and margins.",
+      "The Liability-Driven Investment (LDI) crisis in the UK was a practical example of this mechanism. The 30-year Gilt yield rose 160 basis points in a few days; funds that had leveraged with repo faced additional collateral calls, and the Bank of England was forced to buy long-term Gilts. The Bank's estimate was that without intervention, at least 50 billion GBP of additional selling would have been necessary in a short period.",
+      "In the foreign exchange market, 90 percent of daily settlement in April 2025 was conducted using methods that eliminate or minimize settlement risk, but the remaining 1.4 trillion USD is exposed to risk every day."
+     ]
+    },
+    {
+     "h": "Analytical framework: Risk map of an OTC desk",
+     "t": [
+      "Calculate current exposure by counterparty and after netting contracts subject to a master agreement; netting is exactly what is lost by separating settlement.",
+      "For each contract, multiply the value sensitivity to the main risk factor (DV01 for rates, risky duration for CDS) by a pessimistic shock to obtain the variation margin call on a stress day.",
+      "Divide foreign exchange settlement flows into three groups: PvP, pre-settlement netting, and gross bilateral, and set a separate exposure ceiling for the settlement day for the third group.",
+      "Assess the cost of funding margin cash with the year-end and quarter-end repo rate, not the annual average; the 9 basis point pressure this week is an example of this."
+     ]
+    },
+    {
+     "h": "Example on today's data: CDS margin, Euro settlement risk, and LDI call",
+     "t": [
+      "Step 1, replacement risk in the total market: The ratio of gross market value to OTC notional value is 2.58 percent; meaning economic exposure, before netting and collateral, is about one-fortieth of the notional principal.",
+      "Step 2, CDS margin: A credit protection seller on a hypothetical 10,000,000 USD principal with a hypothetical risky duration of 4.5, with the spread widening from 200 to 400 basis points, i.e., 2 percentage points, has about 900,000 USD in market value loss that must be paid as variation margin. The 21.27 basis point increase on December 4 alone would create a call of about 95,715 USD.",
+      "Step 3, foreign exchange settlement risk: A bank selling a hypothetical 10,000,000 EUR at a rate of 1.069, if it pays the Euro before receiving the Dollar, is exposed to 10,690,000 USD in the interval between the two payments. In contrast, the replacement risk of the same contract with a one-week -0.4 percent change in EUR/USD is about 42,760 USD; settlement risk is 250 times replacement risk.",
+      "Step 4, LDI call: A fund with a hypothetical DV01 of 1 million GBP per basis point, in a 160 basis point jump in 30-year Gilt yields, must provide about 160 million GBP in additional collateral; while the Bank of England set a daily purchase limit of 5 billion GBP, meaning this one fund's call was 3.2 percent of that limit.",
+      "Step 5, funding cash at year-end: The difference between the 4.34 percent year-end repo rate and the 4.25 percent range ceiling is 0.09 percentage points; the same 9 basis points reported by the source, showing that the cash needed for margin becomes more expensive precisely on the busiest days."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Equating credit risk and liquidity risk: A fully collateralized contract can still lead to forced position closure due to the inability to pay margin on time.",
+      "Assuming central clearing eliminates all risks: Separating classes between different clearinghouses can increase exposure and shifts risk concentration to the clearinghouse itself.",
+      "Ignoring settlement risk in non-PvP foreign exchange transactions, especially in currencies not accepted in PvP systems or paid in different time zones.",
+      "“Trust in a financial system is contagious, and distrust more contagious still; the first is built over years of stability, the second spreads with a single rumor.” — Omid Dabbaghchi Mokri",
+      "Write down the worst-day margin call scenario and its corresponding cash reserve for every OTC desk in advance. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate exposure by counterparty and after netting.",
+    "Estimate the variation margin call for a pessimistic shock of each risk factor.",
+    "Set separate ceilings for non-PvP foreign exchange settlement flows.",
+    "Assess cash reserves and eligible collateral for quarter-end and year-end days.",
+    "Calculate the cost of funding margin with the repo rate of stress days."
+   ],
+   "mistakes": [
+    "Measuring OTC risk with notional value instead of market value and post-netting exposure.",
+    "Assuming full collateralization means no risk.",
+    "Ignoring the time interval between two payment legs in foreign exchange settlement.",
+    "Relying on normal-day liquidity to pay margin on a crisis day."
+   ],
+   "terms": [
+    [
+     "Variation Margin",
+     "Collateral that is exchanged daily between two parties according to the change in the market value of the contract."
+    ],
+    [
+     "Settlement (Herstatt) Risk",
+     "The risk that one party pays the sold currency but does not receive the purchased currency; the entire principal is at risk."
+    ],
+    [
+     "Payment versus Payment (PvP)",
+     "A mechanism that settles both legs of a foreign exchange transaction simultaneously and eliminates settlement risk."
+    ],
+    [
+     "Gross Market Value",
+     "The sum of the absolute values of positive and negative market values of OTC contracts; a measure closer to economic exposure than notional value."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مەترسیی ئامرازە دارایییە دەرەکییەکانی بازاڕ (OTC): مەترسیی یەکلاکردنەوە و مارجینی گۆڕاو",
+   "dek": "تێبگە لەوەی کە لە ئامرازە دارایییە دەرەکییەکانی بازاڕ (OTC) سێ مەترسیی جیاواز لە پشت هەر گرێبەستێکەوە شاردراونەتەوە: مەترسیی جێگرەوەی لایەنی بەرامبەر، مەترسیی یەکلاکردنەوە لە ڕۆژی پارەدان و مەترسیی نەختینەیی کە لە مارجینی گۆڕاوەوە سەرچاوە دەگرێت؛ و بە فراوانبوونی جیاوازیی (Spread) CDS-ی ئۆراکل و داتای نوێی BIS، قەبارەی هەر یەکێکیان هەنگاو بە هەنگاو حیساب بکە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دوو هێندەبوونی جیاوازیی CDS-ی ئۆراکل و فشاری کۆتایی ساڵ لە بازاڕی ڕیپۆدا",
+     "t": [
+      "جیاوازیی سواپی نەهاتنی قەرز (CDS) پێنج ساڵەی ئۆراکل لە ماوەی سێ مانگدا لە 200 بۆ 400 خاڵی بنەڕەتی (bp) بەرزبووەوە؛ ڕۆژی 4ی دیسەمبەری 2026 بە زیادبوونی 21.27 خاڵی بنەڕەتی گەیشتە ڕیکۆردی 384.87 و چەند ڕۆژێک دواتر لە 400 تێپەڕی. جیاوازیی 400 خاڵی بنەڕەتی واتە باجی ساڵانەی نزیکەی 4 لەسەدی بڕی بیمەکراو. هەر بازدانێکی لەم شێوەیە بۆ فرۆشیاری پشتیوانیی قەرز واتە بانگهێشتی مارجینی گۆڕاو لە هەمان ڕۆژدا.",
+      "هاوکات بازاڕی دابینکردنی دارایی کەوتووەتە ژێر فشاری کۆتایی ساڵ: ڕیپۆی تێپەڕبوونی ساڵ بە نزیکەی 4.34 لەسەد نرخێنرا، 9 خاڵی بنەڕەتی بەرزتر لە مەودای ئامانجی 4.0 بۆ 4.25 لەسەدی فیدراڵ ڕیزێڤ، و بانکەکان لە سێ دانیشتندا نزیکەی 99 ملیار دۆلار لە ئاسانکارییەکانی ڕیپۆی هەمیشەیی (SRP) قەرزیان کرد. لە داتای سایتەکەدا، سوودی 10 ساڵەی ئەمریکا 5.02 لەسەد، VIX لە 17.0 و EUR/USD لە 1.069 دایە.",
+      "بازاڕی OTC زۆر گەورەیە: بەهای ناوی گرێبەستە کراوەکان لە ژوئەنی 2025 گەیشتە 846 تریلیۆن دۆلار و بەهای بازاڕی گشتی گەیشتە 21.8 تریلیۆن دۆلار. لە بازاڕی دراودا، لە ئاپریلی 2025 زیاتر لە 1.4 تریلیۆن دۆلار لە ڕۆژێکدا بە شێوەی گشتیی دوولایەنە یەکلاکرایەوە، واتە 10 لەسەدی کۆی یەکلاکردنەوەی ڕۆژانە."
+     ]
+    },
+    {
+     "h": "چەمک: سێ مەترسی لە پشت هەر گرێبەستێکی OTC",
+     "t": [
+      "مەترسیی پێش یەکلاکردنەوە یان مەترسیی جێگرەوە: ئەگەر لایەنی بەرامبەر پابەند نەبێت، دەبێت گرێبەستێکی هاوشێوە بە نرخی ڕۆژ جێگیر بکرێت؛ قەبارەی ئەم مەترسییە بەهای بازاڕی ئەرێنیی گرێبەستەکەیە، نەک بنەماکەی. ڕێژەی بەهای بازاڕی گشتی بۆ بەهای ناوی نیشان دەدات کە ئەم مەترسییە تەنها بەشێکی بچووکە لە بنەماکە.",
+      "مەترسیی یەکلاکردنەوە: بەپێی پێناسەی BIS، مەترسیی ئەوەی کە یەکێک لە دوو لایەنی مامەڵەی دراوی، ئەو دراوەی قەرزدارە ڕادەستی نەکات. لەم حاڵەتەدا کۆی بنەمای یەک لا لە مەترسیدایە، نەک تەنها قازانج و زیان. پارەدان بەرامبەر پارەدان (PvP) ئەم مەترسییە لادەبات، چونکە هەردوو لا هاوکات یەکلا دەکرێنەوە.",
+      "مارجینی گۆڕاو (Variation Margin): ئاڵوگۆڕی ڕۆژانەی بارمتە بە ئەندازەی گۆڕانی بەهای بازاڕی گرێبەستەکە. مارجینی گۆڕاو مەترسیی قەرزیی کەڵەکەبوو سفر دەکاتەوە، بەڵام دەیگۆڕێت بۆ مەترسیی نەختینەیی: ئەو لایەنەی زیان دەکات دەبێت هەر لەو ڕۆژەدا نەختینە یان بارمتەی شیاو بهێنێت. مێلۆ و پارسۆنز جەخت دەکەنەوە کە دانانی مارجین داواکارییەکە لەسەر سەرمایەی کەم، بەڵام سەرچاوەی ڕاستەقینەی تێچووی هێج (Hedge) مەترسیی قەرزییە، نەک خودی مارجینەکە.",
+      "مارجینی گۆڕاو قازانج و زیان لەناو نابات؛ تەنها کاتی پارەدانەکەی دەخاتە پێشەوە. پرسیاری ڕاست ئەمەیە: لە خراپترین ڕۆژدا، چەند نەختینە دەبێت لە ماوەی چەند کاتژمێرێکدا ئامادە بێت؟"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: یەکلاکردنەوەی ناوەندی، خولگەی نەختینەیی و ئەزموونی LDI",
+     "t": [
+      "دافی و ژو (Duffie and Zhu, 2011) نیشانیان دا کە یەکلاکردنەوەی ناوەندیی دەستەیەک لە ئامرازە دارایییەکان هەمیشە مەترسیی لایەنی بەرامبەر کەم ناکاتەوە؛ چونکە کارایی پاککردنەوەی دوولایەنە لەنێوان دەستەکاندا کەم دەکاتەوە و ڕەنگە تێکڕای ڕووبەڕووبوونەوەی پابەندنەبوون زیاد بکات. یەکلاکردنەوەی دەستە جیاوازەکان لە ژوورە پایاپایە جیاکاندا هەمیشە ڕووبەڕووبوونەوە زیاد دەکات.",
+      "برۆنەرمایەر و پەدێرسن (Brunnermeier and Pedersen, 2009) نیشانیان دا کە مارجینەکان دەتوانن ناجێگیر بن و نەختینەیی بازاڕ و نەختینەیی دابینکردنی دارایی یەکتر بەهێز دەکەن؛ واتە بانگهێشتی مارجین لە ڕۆژی ناجێگیریدا، فرۆشتنی ناچاری دەهێنێت و فرۆشتنی ناچاری ناجێگیری و مارجین زیاتر دەکات.",
+      "قەیرانی وەبەرهێنانی بنەما لەسەر پابەندبوون (LDI) لە بەریتانیا نموونەی کردەیی هەمان میکانیزم بوو. سوودی گیلتی 30 ساڵە لە چەند ڕۆژێکدا 160 خاڵی بنەڕەتی بەرزبووەوە؛ ئەو سندوقانەی بە ڕیپۆ قەرزیان کردبوو ڕووبەڕووی بانگهێشتی بارمتەی زیادە بوونەوە و بانکی ئینگلتەرا ناچار بوو گیلتە درێژخایەنەکان بکڕێت. مەزەندەی بانکەکە ئەوە بوو کە بەبێ دەستێوەردان لانیکەم 50 ملیار پاوەند فرۆشتنی زیادە لە ماوەیەکی کورتدا پێویست دەبوو.",
+      "لە بازاڕی دراودا، 90 لەسەدی یەکلاکردنەوەی ڕۆژانە لە ئاپریلی 2025 بەو ڕێگایانە ئەنجامدرا کە مەترسیی یەکلاکردنەوە لادەبەن یان کەمی دەکەنەوە، بەڵام هەمان 1.4 تریلیۆن دۆلاری ماوە هەر ڕۆژە لە مەترسیدایە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: نەخشەی مەترسیی نووسینگەی OTC",
+     "t": [
+      "ڕووبەڕووبوونەوەی ئێستا بە جیاکردنەوەی لایەنی بەرامبەر و دوای پاککردنەوەی گرێبەستەکانی ژێر ڕێککەوتننامەیەکی سەرەکی حیساب بکە؛ پاککردنەوە هەمان ئەو شتەیە کە بە جیاکردنەوەی یەکلاکردنەوە لەناو دەچێت.",
+      "بۆ هەر گرێبەستێک، هەستیاریی بەها بۆ هۆکاری مەترسیی سەرەکی (DV01 بۆ نرخ، ماوەی مەترسی بۆ CDS) لێکدانی شۆکێکی ڕەشبینانە بکە تا بانگهێشتی مارجینی گۆڕاوی ڕۆژی فشار بەدەست بێت.",
+      "ڕەوتەکانی یەکلاکردنەوەی دراوی بۆ سێ گروپی PvP، پاککردنەوەی پێش یەکلاکردنەوە و گشتیی دوولایەنە دابەش بکە و سەقفی ڕووبەڕووبوونەوەی ڕۆژی یەکلاکردنەوە بۆ گروپی سێیەم بە جیا دابنێ.",
+      "تێچووی دابینکردنی نەختینەی مارجین بە نرخی ڕیپۆی کۆتایی ساڵ و کۆتایی وەرزی هەڵبسەنگێنە، نەک بە تێکڕای ساڵ؛ فشاری 9 خاڵی بنەڕەتیی ئەم هەفتەیە نموونەی ئەوەیە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: مارجینی CDS، مەترسیی یەکلاکردنەوەی یۆرۆ و بانگهێشتی LDI",
+     "t": [
+      "هەنگاوی 1، مەترسیی جێگرەوە لە کۆی بازاڕدا: ڕێژەی بەهای بازاڕی گشتی بۆ بەهای ناوی OTC یەکسانە بە 2.58 لەسەد؛ واتە ڕووبەڕووبوونەوەی ئابووری، پێش پاککردنەوە و بارمتە، نزیکەی یەک لەسەر چلەی بنەمای ناوییە.",
+      "هەنگاوی 2، مارجینی CDS: فرۆشیاری پشتیوانیی قەرز لەسەر بنەمای گریمانەیی 10000000 دۆلار بە ماوەی مەترسیی گریمانەیی 4.5، بە فراوانبوونی جیاوازی لە 200 بۆ 400 خاڵی بنەڕەتی، واتە 2 خاڵی سەدی، نزیکەی 900000 دۆلار زیانی بەهای بازاڕی هەیە کە دەبێت بە شێوەی مارجینی گۆڕاو بیدات. تەنها زیادبوونی 21.27 خاڵی بنەڕەتیی ڕۆژی 4ی دیسەمبەر بانگهێشتێکی نزیکەی 95715 دۆلاری دروست دەکرد.",
+      "هەنگاوی 3، مەترسیی یەکلاکردنەوەی دراوی: بانکێک کە 10000000 یۆرۆی گریمانەیی بە نرخی 1.069 دەفرۆشێت، ئەگەر یۆرۆکە پێش وەرگرتنی دۆلار بدات، لە نێوان دوو پارەدانەکەدا 10690000 دۆلار لە مەترسیدایە. لە بەرامبەردا، مەترسیی جێگرەوەی هەمان گرێبەست بە گۆڕانی هەفتەییەکی -0.4 لەسەدی EUR/USD نزیکەی 42760 دۆلارە؛ مەترسیی یەکلاکردنەوە 250 هێندەی مەترسیی جێگرەوەیە.",
+      "هەنگاوی 4، بانگهێشتی LDI: سندوقێک بە DV01ی گریمانەیی 1 ملیۆن پاوەند بەرامبەر هەر خاڵێکی بنەڕەتی، لە بازدانی 160 خاڵی بنەڕەتیی سوودی گیلتی 30 ساڵە دەبێت نزیکەی 160 ملیۆن پاوەند بارمتەی زیادە بهێنێت؛ لە کاتێکدا بانکی ئینگلتەرا سەقفی ڕۆژانەی کڕینی 5 ملیار پاوەندی دانا، واتە بانگهێشتی ئەم سندوقە 3.2 لەسەدی ئەو سەقفە بوو.",
+      "هەنگاوی 5، دابینکردنی نەختینە لە کۆتایی ساڵدا: جیاوازیی نرخی ڕیپۆی کۆتایی ساڵ 4.34 لەسەد لەگەڵ سەقفی مەودای 4.25 لەسەد یەکسانە بە 0.09 خاڵی سەدی؛ هەمان 9 خاڵی بنەڕەتی کە سەرچاوەکە ڕاپۆرتی کردووە و نیشانی دەدات نەختینەی پێویست بۆ مارجین هەر لە قەرەباڵغترین ڕۆژەکاندا گرانتر دەبێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "تێکەڵکردنی مەترسیی قەرزی و مەترسیی نەختینەیی: گرێبەستی بەتەواوی بارمتەکراو هێشتا دەتوانێت بەهۆی نەتوانین لە پارەدانی کاتی مارجین، پۆزیسیۆنەکە بەرەو داخستنی ناچاری ببات.",
+      "گریمانەی ئەوەی کە یەکلاکردنەوەی ناوەندی هەموو مەترسییەکان لادەبات: جیاکردنەوەی دەستەکان لەنێوان ژوورە پایاپایە جیاوازەکاندا دەتوانێت ڕووبەڕووبوونەوە زیاتر بکات و چڕبوونەوەی مەترسی دەگوازێتەوە بۆ خودی ژوورە پایاپایەکە.",
+      "پشتگوێخستنی مەترسیی یەکلاکردنەوە لە مامەڵە دراوییەکانی دەرەوەی PvP، بەتایبەت لەو دراوانەی لە سیستەمەکانی PvP پەسەند نین یان لە ناوچە کاتییە جیاوازەکاندا پارە دەدرێن.",
+      "«متمانە لە سیستەمی داراییدا تەشەنە دەکات و بێمتمانەیی خێراتر؛ یەکەمیان بە ساڵانێک سەقامگیری بنیات دەنرێت و دووەمیان بە یەک دەنگۆ بڵاو دەبێتەوە.» — ئومێد دەباغچی مکری",
+      "بۆ هەر نووسینگەیەکی OTC سیناریۆی بانگهێشتی مارجینی ڕۆژی خراپتر و پاشەکەوتی نەختینەی هاوتای ئەو لە پێشەوە بنووسە. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕووبەڕووبوونەوە بە جیاکردنەوەی لایەنی بەرامبەر و دوای پاککردنەوە حیساب بکە.",
+    "بانگهێشتی مارجینی گۆڕاو بۆ شۆکی ڕەشبینانەی هەر هۆکارێکی مەترسی مەزەندە بکە.",
+    "ڕەوتەکانی یەکلاکردنەوەی دراوی دەرەوەی PvP بە جیا سەقف‌بەندی بکە.",
+    "پاشەکەوتی نەختینە و بارمتەی شیاو بۆ ڕۆژانی کۆتایی وەرز و ساڵ هەڵبسەنگێنە.",
+    "تێچووی دابینکردنی دارایی مارجین بە نرخی ڕیپۆی ڕۆژانی فشار حیساب بکە."
+   ],
+   "mistakes": [
+    "پێوانەکردنی مەترسیی OTC بە بەهای ناوی لەجیاتی بەهای بازاڕ و ڕووبەڕووبوونەوە دوای پاککردنەوە.",
+    "گریمانەی ئەوەی کە بارمتەکردنی تەواو واتە نەبوونی مەترسی.",
+    "پشتگوێخستنی مەودای کاتی لەنێوان دوو لای پارەدان لە یەکلاکردنەوەی دراویدا.",
+    "پشت بەستن بە نەختینەیی ڕۆژانی ئاسایی بۆ پارەدانی مارجین لە ڕۆژی قەیراندا."
+   ],
+   "terms": [
+    [
+     "Variation Margin",
+     "بارمتەیەک کە ڕۆژانە بە ئەندازەی گۆڕانی بەهای بازاڕی گرێبەستەکە لەنێوان دوو لایەنەکەدا ئاڵوگۆڕ دەکرێت."
+    ],
+    [
+     "Settlement (Herstatt) Risk",
+     "مەترسیی ئەوەی کە لایەنێک دراوی فرۆشراو بدات بەڵام دراوی کڕدراو وەرنەگرێت؛ کۆی بنەما لە مەترسیدایە."
+    ],
+    [
+     "Payment versus Payment (PvP)",
+     "میکانیزمێک کە دوو لای مامەڵەی دراوی هاوکات یەکلا دەکاتەوە و مەترسیی یەکلاکردنەوە لادەبات."
+    ],
+    [
+     "Gross Market Value",
+     "کۆی بەهای ڕەهای بەها بازاڕییە ئەرێنی و نەرێنییەکانی گرێبەستەکانی OTC؛ پێوەرێک نزیکتر بۆ ڕووبەڕووبوونەوەی ئابووری لە بەهای ناوی."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2145,5 +2329,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:40+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:45+00:00"
+  }
  }
 }

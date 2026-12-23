@@ -476,6 +476,91 @@
      "جووڵانی نرخ بەهۆی خودی فەرمانەوە؛ بە ڕێژەی بەشداریکردن لە قەبارەی بازاڕدا زیاد دەکات."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the impact of order flow toxicity on trade execution",
+   "dek": "A tutorial on quantifying order execution costs when order flow is 'toxic'; learn how to calculate the threshold for choosing between limit and market orders using the volume imbalance metric, and where this threshold fails.",
+   "sections": [
+    {
+     "h": "Context: Thin order books, intraday jumps, and holiday markets",
+     "t": [
+      "Bitcoin closed at $48,033.77 on December 22, 2026, with a 6.63% single-day jump, while its one-month change remains -21.6%. The VIX volatility index closed at 17 on December 21 (weekly change -30.92%); the same index was around 26 on December 10 and near 36 on November 20.",
+      "A Goldman Sachs note on November 20 estimated the top-of-book liquidity for E-mini S&P 500 futures at $1.5 million; the long-term average for this metric is between $13 million and $18 million, with a stress threshold set at $7 million. This means market depth was approximately 0.115 times the bottom of the normal range, and average orders moved the price by 0.4% to 0.6%. The S&P 500 closed at 7,349.16 on December 21, rising 5.22% in a week, but a price recovery does not necessarily mean a recovery in depth; during holiday weeks, spreads also widen and slippage increases."
+     ]
+    },
+    {
+     "h": "Concept: Toxic flow, adverse selection, and the hidden cost of limit orders",
+     "t": [
+      "According to the definition by Easley, López de Prado, and O'Hara, order flow is toxic when it subjects market makers to adverse selection; meaning the counterparty to the trade possesses information that moves the price against the liquidity provider after the trade.",
+      "For someone executing an order, this concept translates directly into cost. A limit order captures half the spread, but if it is filled mostly when the flow is one-sided, the price moves against it immediately after the fill. A market order pays half the spread but is immune to this adverse selection.",
+      "The VPIN metric was created for this purpose: trade volume is divided into equal-volume buckets, and the average absolute buy-sell imbalance in these buckets is an approximation of the informed flow share. Since this metric is updated in 'volume time', it is compatible with high-speed markets."
+     ]
+    },
+    {
+     "h": "Research evidence: Information in order flow and the limits of toxicity metrics",
+     "t": [
+      "Evans & Lyons (2002) showed that order flow determines price because it carries information: their model for daily Mark-Dollar changes had an R-squared of over 60%, and $1 billion of net dollar buying raised the dollar price by 0.5%.",
+      "Nagel (2012) found liquidity provision returns to be well-predictable by the VIX: expected returns and the Sharpe ratio of liquidity provision jump during periods of turmoil because providers pull back. For an executor, this means the cost of taking liquidity rises on high-stress days.",
+      "Andersen & Bondarenko (2014) warned that VPIN is a poor predictor of short-term volatility; its peak came after the 2010 flash crash, not before it, and it has a mechanical relationship with trade intensity. Almgren et al.'s research on 29,509 orders also rejected the square-root model of price impact at a 95% confidence level and estimated a power of 0.600 for temporary cost; meaning the cost grows faster than the square root with the participation rate."
+     ]
+    },
+    {
+     "h": "Analytical framework: The selection rule between limit and market orders",
+     "t": [
+      "Write down the expected profit of each limit fill: half-spread minus (probability of toxicity × adverse movement after fill). VPIN or volume imbalance is an approximation of that probability.",
+      "Calculate the break-even threshold: the ratio of toxic flow at which the profit of a limit order becomes zero; and the switching threshold, where the cost of a limit order exceeds paying the half-spread with a market order.",
+      "Measure adverse movement from your own data: record the mid-price one minute and five minutes after each fill (Markout) and separate the average for quiet and high-stress days.",
+      "During low-volume hours and holidays, reduce order size and execute it in smaller slices; because price impact grows with a power close to 0.6 of the participation rate, two small slices are usually cheaper than one large order."
+     ]
+    },
+    {
+     "h": "Example using today's data: Toxicity threshold for executing one Bitcoin",
+     "t": [
+      "Step 1, volume imbalance: Consider five hypothetical 100-Bitcoin buckets with buys of 70, 65, 80, 55, and 75 (and complementary sells). The sum of absolute imbalance is 190 Bitcoins, and VPIN equals 0.38.",
+      "Step 2, limit order economics: If the half-spread is 2 bp and the adverse movement after a toxic fill is 10 bp (both hypothetical), the expected profit per fill is -1.8 bp. The break-even threshold is 0.2; meaning at a VPIN of 0.38, the limit order loses money on average.",
+      "Step 3, switching threshold: A market order costs 2 bp. A limit order becomes more expensive when 2 minus (p × 10) is less than -2, meaning p is higher than 0.4. At 0.38, the difference between the two methods is only 0.2 bp, and the risk of the limit order not being filled can eliminate this advantage.",
+      "Step 4, in dollars: At a closing price of $48,033.77, the 1.8 bp loss for each filled Bitcoin is about $8.65; for ten Bitcoins on a day like December 22, when the price jumped 6.63% and the flow was one-sided, it is about $86.5 in hidden costs before commissions."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "Do not consider VPIN a definitive predictor of volatility. The critique by Andersen & Bondarenko shows this metric may merely reflect trade intensity; before relying on it, test its performance on your own fill data.",
+      "The parameters in the example are hypothetical and change in the real market with spreads, commissions, and depth. When order book depth reaches one-tenth of the normal level, both model inputs shift, and the threshold must be re-estimated. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "For each fill, record the mid-price one and five minutes later (Markout).",
+    "Calculate volume imbalance in equal-volume buckets, not time intervals.",
+    "Update the break-even and switching thresholds for limit and market orders with your own parameters.",
+    "On high-VIX days and low-volume hours, reduce the participation rate and slice the order.",
+    "Include the cost of not filling a limit order in your comparison."
+   ],
+   "mistakes": [
+    "Viewing the half-spread as the certain profit of a limit order and ignoring the adverse movement after the fill.",
+    "Executing a large order at once in a thin holiday order book.",
+    "Relying on a fixed VPIN threshold without testing on your own execution data.",
+    "Assuming a square-root model for price impact, while evidence shows a larger power."
+   ],
+   "terms": [
+    [
+     "Order Flow Toxicity (مسمومیت جریان سفارش)",
+     "A state where order flow subjects liquidity providers to adverse selection."
+    ],
+    [
+     "VPIN",
+     "The probability of informed trading concurrent with volume; the average buy-sell imbalance in equal-volume buckets."
+    ],
+    [
+     "Markout (سنجش پس از پر شدن)",
+     "The change in mid-price at a specified interval after a fill, as a measure of adverse selection."
+    ],
+    [
+     "Market Impact (اثر قیمتی)",
+     "Price displacement caused by the order itself; increases with the participation rate in market volume."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2192,6 +2277,11 @@
    "by": "gemini",
    "from": "fa",
    "at": "2026-12-23T20:42:21+00:00"
+  },
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:02:22+00:00"
   }
  }
 }

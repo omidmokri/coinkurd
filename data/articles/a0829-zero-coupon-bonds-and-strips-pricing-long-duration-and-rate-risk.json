@@ -400,6 +400,178 @@
      "حساسیت قیمت به تغییر نرخ مرجع در یک سررسید مشخص منحنی."
     ]
    ]
+  },
+  "en": {
+   "title": "Zero-Coupon Bonds and STRIPS: Pricing, Long Duration, and Rate Risk",
+   "dek": "A theoretical and practical guide to pricing zero-coupon bonds and U.S. Treasury STRIPS: Learn why the duration of a zero-coupon bond equals its maturity, how to calculate its price sensitivity using duration and convexity based on today's 10-year bond yield, and what risks these instruments carry.",
+   "sections": [
+    {
+     "h": "Context: 5% Yields and Long-Term Auctions",
+     "t": [
+      "The U.S. 10-year Treasury yield closed at 5.02% in the site data on December 21, 2026. On December 18, this yield was 4.98% and the 2-year yield was 4.81%; meaning the curve remains positive in this segment. In the auctions for the week ending December 13, 10-year notes were sold at a yield of 4.977% and 30-year bonds at 5.30%.",
+      "The estimated Term Premium for 10-year zero-coupon bonds was 0.9048% on December 4, and the Dollar Index, at 106.16 points, has risen 7.85% over one year. At such rate levels, investors looking to \"lock in\" a specific return for a long horizon turn to zero-coupon bonds; however, this same instrument has the highest sensitivity to rate changes."
+     ]
+    },
+    {
+     "h": "Concept: One Cash Flow, One Discount",
+     "t": [
+      "A Zero-Coupon Bond has only one payment at maturity and is sold at a discount to its face value. Its price is the face value discounted by the yield to maturity. STRIPS are zero-coupon bonds created by separating each coupon and the principal of a Treasury bond, with each component traded separately; this process is reversible, and the components can be reassembled into the original bond (Reconstitution).",
+      "Duration is an attempt to quantify the qualitative statement that bonds with longer maturities typically have greater price changes. Since a zero-coupon bond has no intermediate cash flows, its Macaulay duration is exactly equal to its maturity, and its modified duration is equal to the maturity divided by one plus the yield. In coupon-bearing bonds, the coupons shorten the time-weighted average of the flows.",
+      "“Money becomes wealth when enough time stays beside it; whoever keeps switching assets never gives time the chance to do its work.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Why STRIPS are Created",
+     "t": [
+      "Greenblatt and Longstaff (2000) in the Journal of Finance described the Treasury STRIPS program as highly successful and showed that investors use the ability to create STRIPS primarily to \"complete\" the market and take advantage of tax and accounting asymmetries. Liquidity-related factors explain part of the price difference between Treasury bonds and STRIPS, and they found little evidence of speculative or arbitrage use of stripping and reconstitution.",
+      "Other research on the relative effect of duration and convexity shows that convexity is usually small compared to duration, but its relative importance increases as rates fall and decreases as rates rise, and in some bonds, it can be large relative to duration; long-term zero-coupon bonds belong to this group.",
+      "For portfolios consisting of multiple STRIPS, Key Rate Duration measures sensitivity to changes in the benchmark rate at a specific maturity; a suitable tool for STRIPS, each of which is sensitive to only one point on the curve."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Steps to Risk Assessment",
+     "t": [
+      "Derive the price from the yield to maturity and the compounding convention (annual or semi-annual); do not ignore the difference in the compounding convention.",
+      "Calculate the modified duration and compare it with the effective duration of a medium-term bond fund; for example, the effective duration of the IEF fund was 6.89 years on December 21.",
+      "For large shocks, add the convexity term and compare the result with full re-pricing.",
+      "Read the price difference between a STRIP and a coupon-bearing bond of the same maturity as a sign of a liquidity premium, not necessarily an arbitrage opportunity."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: 10-Year Zero-Coupon Bond with a 5.02% Yield",
+     "t": [
+      "Step 1, Price: Assuming a simplified annual compounding, the price per $100 face value is 100 divided by 1.0502 to the power of 10, which is approximately $61.27.",
+      "Step 2, Modified Duration: 10 divided by 1.0502 equals 9.52 years; about 2.63 years more than the 6.89-year effective duration of the IEF fund.",
+      "Step 3, Hypothetical 50 bp Shock: The duration approximation shows a 4.76% decline. The convexity of a zero-coupon bond is 10 multiplied by 11 divided by the square of 1.0502, which is about 99.74, and the convexity term adds about 0.12% to the result; thus, the approximate change is -4.64%.",
+      "Step 4, Full Re-pricing: With a yield of 5.52%, the price is about $58.43 and the price change is -4.64%; meaning duration combined with convexity provided an accurate approximation.",
+      "Step 5, 30-Year Horizon: For a 30-year STRIP with a 5.30% auction yield, the modified duration is about 28.49 years, and the same hypothetical 50 bp shock, without convexity, creates a decline of about 14.25%."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Locking in a yield is only valid if held until maturity; before that, the market value of long-term zero-coupon bonds fluctuates several times more than coupon-bearing bonds with every rate change. The calculations above are simplified with annual compounding, while the U.S. market typically uses semi-annual compounding.",
+      "The liquidity of STRIPS is not equal to that of the original bonds, and their price difference is part of this risk; tax and accounting considerations also vary across different countries. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Specify the compounding convention and yield basis before calculating the price.",
+    "Compare the modified duration with your holding horizon.",
+    "Include the convexity term for large shocks and verify with full re-pricing.",
+    "Examine the price difference between the STRIP and the original bond of the same maturity.",
+    "Assess the tax and accounting implications of the accrued income of zero-coupon bonds."
+   ],
+   "mistakes": [
+    "Equating \"credit risk-free\" with \"price risk-free\".",
+    "Using the duration of coupon-bearing bonds for a STRIP of the same maturity.",
+    "Ignoring convexity in large rate shocks.",
+    "Interpreting every price difference between a STRIP and the original bond as risk-free arbitrage."
+   ],
+   "terms": [
+    [
+     "STRIPS",
+     "Zero-coupon components created by separating the coupons and principal of Treasury bonds and traded separately."
+    ],
+    [
+     "Modified Duration",
+     "The approximate percentage of price change for a one percentage point change in yield; for zero-coupon bonds, it equals maturity divided by one plus the yield."
+    ],
+    [
+     "Convexity",
+     "The curvature of the price-yield relationship that corrects the duration approximation error in large shocks."
+    ],
+    [
+     "Key Rate Duration",
+     "Price sensitivity to changes in the benchmark rate at a specific maturity on the curve."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "قەرزە بە کۆپۆنی سفر و ستریپەکان: نرخاندن، ماوەی درێژ و مەترسیی ڕێژەی سوود",
+   "dek": "ڕێبەرێکی تیۆری و کردەیی بۆ نرخاندنی قەرزە بێ کۆپۆنەکان و ستریپەکانی خەزێنەی ئەمریکا: فێربە بۆچی ماوەی (دیرێشن)ی قەرزێکی کۆپۆن سفر یەکسانە بە ماوەی پێگەیشتنەکەی، چۆن هەستیاریی نرخەکەی بە بەکارهێنانی ماوە و چەماوەیی (Convexity) لەسەر بنەمای بازگێڕانی ئەمڕۆی قەرزەکانی 10 ساڵە هەژمار بکەیت و ئەم ئامرازە چ مەترسییەکی هەیە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بازگێڕانی 5 لەسەد و زیادکردنە درێژخایەنەکان",
+     "t": [
+      "بازگێڕانی قەرزەکانی 10 ساڵەی خەزێنەی ئەمریکا لە داتای ماڵپەڕەکەدا لە 21ی کانوونی یەکەمی 2026 لەسەر 5.02 لەسەد داخرا. لە 18ی کانوونی یەکەمدا ئەم بازگێڕانە 4.98 لەسەد و بازگێڕانی قەرزەکانی 2 ساڵە 4.81 لەسەد بوو؛ واتە چەماوەکە لەم بەشەدا هێشتا ئەرێنییە. لە زیادکردنەکانی هەفتەی کۆتاییهاتوو بە 13ی کانوونی یەکەم، قەرزەکانی 10 ساڵە بە بازگێڕانی 4.977 لەسەد و قەرزەکانی 30 ساڵە بە بازگێڕانی 5.30 لەسەد فرۆشران.",
+      "سودی کاتی (Term Premium)ی مەزەندەکراو بۆ قەرزەکانی 10 ساڵەی کۆپۆن سفر لە 4ی کانوونی یەکەم 0.9048 لەسەد بوو و پێوەرەی دۆلار بە 106.16 یەکە لە ماوەی یەک ساڵدا 7.85 لەسەد بەرز بووەتەوە. لەم ئاستەی ڕێژەی سووددا، ئەو وەبەرهێنەرانەی دەیانەوێت بازگێڕانێکی دیاریکراو بۆ ئاسۆیەکی درێژ «قوفڵ» بکەن، سەرنج دەخەنە سەر قەرزە بێ کۆپۆنەکان؛ بەڵام هەر ئەم ئامرازە زۆرترین هەستیاریی بۆ گۆڕانی ڕێژەی سوود هەیە."
+     ]
+    },
+    {
+     "h": "چەمک: یەک ڕۆیشتنی پارە، یەک داشکاندن",
+     "t": [
+      "قەرزەکانی کۆپۆن سفر (Zero-Coupon Bond) تەنها یەک پارەدانیان لە کاتی پێگەیشتندا هەیە و بە داشکاندن لە بەهای ڕووکەش دەفرۆشرێن. نرخەکەی بریتییە لە بەهای ڕووکەش کە داشکێنراوە بە بازگێڕانی تا کاتی پێگەیشتن. ستریپەکان (STRIPS) ئەو قەرزە کۆپۆن سفرانەن کە بە جیاکردنەوەی هەر کۆپۆنێک و بنەماکەی لە قەرزێکی خەزێنە دروست دەبن و هەر بەشێکیان بە جیا مامەڵەیان پێوە دەکرێت؛ ئەم پرۆسەیە دەکرێت پێچەوانە بکرێتەوە و بەشەکان دەکرێت دووبارە بۆ قەرزە ڕەسەنەکە بگەڕێندرێنەوە (Reconstitution).",
+      "ماوە (Duration) هەوڵێکە بۆ ژمارەییکردنی ئەم ڕستە کوالێتییە کە قەرزەکان بە ماوەی پێگەیشتنی درێژتر، بەزۆری گۆڕانی نرخی زیاتریان هەیە. چونکە قەرزەکانی کۆپۆن سفر هیچ ڕۆیشتنێکی پارەی ناوەندییان نییە، ماوەی ماکۆلییەکەیان بە وردی یەکسانە بە ماوەی پێگەیشتن و ماوەی ڕێکخراو یەکسانە بە ماوەی پێگەیشتن دابەش بە یەک کۆی بازگێڕان. لە قەرزە کۆپۆن‌دارەکاندا، کۆپۆنەکان تێکڕای کاتی ڕۆیشتنەکان کورتتر دەکەنەوە.",
+      "«پارە کاتێک دەبێتە سامان کە کاتی پێویست لە تەنیشتیدا بمێنێتەوە؛ ئەوەی بەردەوام دارایی دەگۆڕێت، دەرفەت نادات بە کات کارەکەی خۆی بکات.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: بۆچی ستریپەکان دروست دەکرێن",
+     "t": [
+      "گرینبلات و لانگستاف (2000) لە Journal of Finance بەرنامەی STRIPSی خەزێنەیان بە زۆر سەرکەوتوو وەسف کرد و نیشانیان دا وەبەرهێنەران توانای دروستکردنی ستریپ بە پلەی یەکەم بۆ «تەواوکردن»ی بازاڕ و سوودوەرگرتن لە نایەکسانییە باجی و ژمێریارییەکان بەکاردەهێنن. هۆکارە پەیوەندیدارەکان بە شلێتیی بازاڕ بەشێک لە جیاوازی نرخی قەرزەکانی خەزێنە و ستریپەکان ڕووندەکەنەوە و بەڵگەی کەمیان لەسەر بەکارهێنانی سپێکولاتیڤ یان ئاربیترژی لە جیاکردنەوە و دووبارە دروستکردنەوە دۆزییەوە.",
+      "توێژینەوەیەکی دیکە لەسەر کاریگەریی ڕێژەیی ماوە و چەماوەیی نیشانی دەدات چەماوەیی بەراورد بە ماوە بەزۆری بچووکە، بەڵام گرنگیی ڕێژەییەکەی بە دابەزینی ڕێژەی سوود زیاد دەکات و بە بەرزبوونەوەی ڕێژەی سوود کەم دەبێتەوە و لە هەندێک قەرزدا دەکرێت بەراورد بە ماوە گەورە بێت؛ قەرزە کۆپۆن سفرە درێژخایەنەکان لەم گروپەن.",
+      "بۆ سەبەتەکانی پێکهاتوو لە چەند ستریپێک، ماوەی کلیل (Key Rate Duration) هەستیاری بۆ گۆڕانی ڕێژەی سوودی بنەڕەتی لە ماوەیەکی پێگەیشتنی دیاریکراودا دەپێوێت؛ ئامرازێکی گونجاوە بۆ ستریپەکان کە هەر کامیان تەنها بە یەک خاڵی چەماوەکە هەستیارن."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار هەنگاوی پێوانی مەترسی",
+     "t": [
+      "نرخەکە لە بازگێڕانی تا کاتی پێگەیشتن و گرێبەستی تێکەڵکردن (ساڵانە یان نیو ساڵانە) بەدەست بهێنە؛ جیاوازیی گرێبەستی تێکەڵکردن پشتگوێ مەخە.",
+      "ماوەی ڕێکخراو هەژمار بکە و بە ماوەی کاریگەریی سندوقێکی قەرزی مامناوەند بەراورد بکە؛ بۆ نموونە ماوەی کاریگەریی سندوقی IEF لە 21ی کانوونی یەکەم 6.89 ساڵ بوو.",
+      "بۆ شۆکە گەورەکان، بڕگەی چەماوەیی زیاد بکە و ئەنجامەکە بە نرخاندنەوەی تەواو بەراورد بکە.",
+      "جیاوازی نرخی ستریپ لەگەڵ قەرزە کۆپۆن‌دارەکان بە هەمان ماوەی پێگەیشتن وەک نیشانەیەک لە سودی شلێتی بخوێنەرەوە، نەک بە مەرجێک دەرفەتی ئاربیترژ بێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: قەرزی کۆپۆن سەری 10 ساڵە بە بازگێڕانی 5.02 لەسەد",
+     "t": [
+      "هەنگاوی 1، نرخ: بە گریمانەی سادەکراوی تێکەڵکردنی ساڵانە، نرخی هەر 100 دۆلار بەهای ڕووکەش یەکسانە بە 100 دابەش بە 1.0502 بە توانای 10 کە نزیکەی 61.27 دۆلار دەبێت.",
+      "هەنگاوی 2، ماوەی ڕێکخراو: 10 دابەش بە 1.0502 یەکسانە بە 9.52 ساڵ؛ نزیکەی 2.63 ساڵ زیاتر لە ماوەی کاریگەریی 6.89 ساڵەی سندوقی IEF.",
+      "هەنگاوی 3، شۆکی گریمانەیی 50 خاڵی بنەڕەتی: نزیککردنەوەی ماوە، دابەزینی 4.76 لەسەدی نیشان دەدات. چەماوەیی قەرزەکانی کۆپۆن سفر یەکسانە بە 10 لێکدانی 11 دابەش بە چوارگۆشەی 1.0502 واتە نزیکەی 99.74 و بڕگەی چەماوەیی نزیکەی 0.12 لەسەد بۆ ئەنجامەکە زیاد دەکات؛ کەواتە گۆڕانی نزیکەیی نێگەتیڤ 4.64 لەسەد دەبێت.",
+      "هەنگاوی 4، نرخاندنەوەی تەواو: بە بازگێڕانی 5.52 لەسەد، نرخ نزیکەی 58.43 دۆلار و گۆڕانی نرخ نێگەتیڤ 4.64 لەسەد دەبێت؛ واتە ماوە لەگەڵ چەماوەیی نزیککردنەوەیەکی وردی داوە.",
+      "هەنگاوی 5، ئاسۆی 30 ساڵە: بۆ ستریپی 30 ساڵە بە بازگێڕانی زیادکردنی 5.30 لەسەد، ماوەی ڕێکخراو نزیکەی 28.49 ساڵە و هەمان شۆکی گریمانەیی 50 خاڵی بنەڕەتی، بەبێ چەماوەیی، دابەزینێکی نزیکەی 14.25 لەسەدی دروست دەکات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "قوفڵبوونی بازگێڕان تەنها لە حاڵەتی هێشتنەوە تا کاتی پێگەیشتن بەرقەرارە؛ پێش ئەوە، بەهای بازاڕی قەرزەکانی کۆپۆن سەری درێژخایەن بە هەر گۆڕانێکی ڕێژەی سوود چەند هێندەی قەرزە کۆپۆن‌دارەکان نوسان دەکات. هەژمارەکانی سەرەوە بە تێکەڵکردنی ساڵانە سادە کراون، لە کاتێکدا بازاڕی ئەمریکا بەزۆری گرێبەستی نیو ساڵانە بەکاردەهێنێت.",
+      "شلێتیی ستریپەکان لەگەڵ قەرزە ڕەسەنەکان یەکسان نییە و جیاوازی نرخیان بەشێکە لە هەمان مەترسی؛ ڕەچاوکردنە باجی و ژمێریارییەکانیش لە وڵاتانی جیاوازدا جیاوازن. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "گرێبەستی تێکەڵکردن و بنەمای بازگێڕان پێش هەژمارکردنی نرخ دیاری بکە.",
+    "ماوەی ڕێکخراو لەگەڵ ئاسۆی هێشتنەوەی خۆت بەراورد بکە.",
+    "بۆ شۆکە گەورەکان بڕگەی چەماوەیی لەبەرچاو بگرە و بە نرخاندنەوەی تەواو کۆنترۆڵی بکە.",
+    "جیاوازی نرخی ستریپ و قەرزە ڕەسەنەکان بە هەمان ماوەی پێگەیشتن بپشکنە.",
+    "دەرەنجامی باجی و ژمێریاریی داهاتی قەرزە بێ کۆپۆنەکان هەڵبسەنگێنە."
+   ],
+   "mistakes": [
+    "بە یەک زانینی «بێ مەترسیی قەرز» لەگەڵ «بێ مەترسیی نرخ».",
+    "بەکارهێنانی ماوەی قەرزە کۆپۆن‌دارەکان بۆ ستریپی هەمان ماوەی پێگەیشتن.",
+    "پشتگوێخستنی چەماوەیی لە شۆکە گەورەکانی ڕێژەی سوود.",
+    "لێکدانەوەی هەر جیاوازی نرخێک لە نێوان ستریپ و قەرزە ڕەسەنەکان بە ئاربیترژی بێ مەترسی."
+   ],
+   "terms": [
+    [
+     "STRIPS",
+     "بەشەکانی کۆپۆن سفر کە لە جیاکردنەوەی کۆپۆنەکان و بنەمای قەرزەکانی خەزێنە دروست دەبن و بە جیا مامەڵەیان پێوە دەکرێت."
+    ],
+    [
+     "Modified Duration",
+     "ڕێژەی نزیکەیی گۆڕانی نرخ بەرامبەر بە یەک یەکە لەسەد گۆڕانی بازگێڕان؛ بۆ قەرزەکانی کۆپۆن سفر یەکسانە بە ماوەی پێگەیشتن دابەش بە یەک کۆی بازگێڕان."
+    ],
+    [
+     "Convexity",
+     "چەماوەیی پەیوەندی نرخ و بازگێڕان کە هەڵەی نزیککردنەوەی ماوە لە شۆکە گەورەکاندا ڕاست دەکاتەوە."
+    ],
+    [
+     "Key Rate Duration",
+     "هەستیاریی نرخ بۆ گۆڕانی ڕێژەی سوودی بنەڕەتی لە ماوەیەکی پێگەیشتنی دیاریکراوی چەماوەکەدا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1587,5 +1759,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:03+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:06+00:00"
+  }
  }
 }

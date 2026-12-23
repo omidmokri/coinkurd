@@ -470,6 +470,93 @@
      "ڕێگەی پێوانی قازانجی درێژخایەن بە پۆرتفۆلیۆی مانگانە و مۆدێلە عامڵییەکان کە هەڵەی ئاماری ڕێگەکانی ڕووداوەکان کەم دەکاتەوە."
     ]
    ]
+  },
+  "en": {
+   "title": "Stock Split: Does a Change in Nominal Price Generate Abnormal Returns?",
+   "dek": "Understand that a stock split does not change the company's value from an accounting perspective, yet explore why research reports abnormal returns around its announcement, why long-term evidence remains a subject of debate, and how its hidden cost is calculated in the bid-ask spread.",
+   "sections": [
+    {
+     "h": "Context: 2026, Highest Number of Stock Splits Since 2021",
+     "t": [
+      "Based on the December 14, 2026 report, forward splits have reached 78 cases so far this year, the highest figure since 2021 with 87 cases; in contrast, reverse splits have decreased from 347 cases in 2025 to 260. Booking Holdings' 25-for-1 split earlier this year brought a share price of over $4,200 down to approximately $156.",
+      "In this same buoyant environment, the S&P 500 is trading at 7349.16 points with a one-year growth of 8.48%, and Apple stock has risen 25.65% in one year to $342.01; this represents exactly the conditions typically seen before a stock split announcement: a high nominal price following a period of growth."
+     ]
+    },
+    {
+     "h": "Concept: Change in the Unit of Count, Not a Change in Value",
+     "t": [
+      "In an n-for-1 split, each share is converted into n shares and the price is approximately divided by n; the company's market capitalization and each shareholder's share of future cash flows remain unchanged. Therefore, in an efficient market, a stock split in itself should not generate abnormal returns.",
+      "Two main explanations for the market reaction are proposed. First, the \"trading range\": Lakonishok and Lev showed that the primary goal of a split is to return the price to a \"normal range,\" and surveys report that the desired range for managers is $20 to $35. Second, \"signaling\": managers who are optimistic about future performance choose to split.",
+      "“Fill the gap between price and value with excitement, and sooner or later it gets filled with pain.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Pre-split Returns, Announcement Reaction, and Long-term Debate",
+     "t": [
+      "The classic study by Fama, Fisher, Jensen, and Roll, as recounted in the review by Yıldızhan, found an excess return of 34.07% in the 29 months prior to the split but observed no abnormal returns after the execution date; meaning the split is more a consequence of past growth than the cause of future growth.",
+      "Ikenberry, Rankine, and Stice, studying 1,275 two-for-one splits, reported an announcement return of 3.38%, followed by an excess return of 7.93% in the first year and 12.15% over three years, attributing it to the market's incomplete reaction to management's signal. However, Byun and Rozeff, with 12,747 splits from 1927 to 1996, found that for splits of 25% and greater, post-split performance does not differ significantly from zero, and using the calendar-time method, abnormal returns are negligible.",
+      "Liquidity costs must also be considered: in one sample, the relative bid-ask spread went from 4.73% to 6.54% after the split, and in another from 1.65% to 2.15%; meaning a lower nominal price does not necessarily make trading cheaper."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Decomposing the Three Components of the Split Effect",
+     "t": [
+      "Mechanical component: Adjust the price and number of shares and ensure the position value remains constant; unadjusted price data will cause false gaps in the chart.",
+      "Informational component: Measure the return around the announcement day using a market model or benchmark index; this is where empirical evidence is strongest.",
+      "Long-term component: Compare post-split returns with size-matched and book-to-market ratio-matched portfolios, and be sensitive to the calendar-time method.",
+      "Cost component: Include the pre- and post-split bid-ask spread in the transaction cost."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: A Hypothetical Two-for-One Split of Apple Stock",
+     "t": [
+      "Step 1, Mechanical effect: If Apple splits its stock two-for-one at a price of $342.01 (hypothetical scenario), the theoretical price becomes $171.01. A hypothetical portfolio of 100 shares is worth $34,201, and after the split, it will be 200 shares with the same value of $34,201.",
+      "Step 2, If the announcement reaction equals the historical average of 3.38%, each share gains $11.56 and the hypothetical portfolio gains $1,155.99 in abnormal returns; this figure is a historical average and not a forecast.",
+      "Step 3, Liquidity cost: With a relative spread of 1.65%, the half-spread cost to enter this same portfolio is $282.16, and at 2.15% it reaches $367.66; an $85.5 increase, meaning the spread has become 30.30% more expensive.",
+      "Step 4, Pre-split return: 34.07% over 29 months is simply about 1.17% per month; Apple's one-year growth of 25.65% also shows why stock splits usually follow a rally and why one should not extrapolate past returns to the future.",
+      "Step 5, The ratio of reverse splits to forward splits in 2026 is 3.33; meaning the number of companies that have performed reverse splits to increase the nominal price is more than three times the number of forward splits."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "The 7.93% first-year return was obtained in one sample and was negligible in the larger sample of 12,747 splits using the calendar-time method; relying on it as a trading rule is dangerous.",
+      "Stock splits are often announced after strong growth, so the excitement surrounding them may drive the price away from fundamental value. Also, the bid-ask spread can widen after a split and consume part of the theoretical profit. In technical analysis, be sure to use adjusted data.",
+      "A reverse split is a different phenomenon and often occurs in companies with low nominal prices; do not analyze these two with the same framework. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record the announcement date, record date, and execution date of the split separately.",
+    "Measure the announcement return relative to a benchmark index, not in raw terms.",
+    "Examine the price growth in the months prior to the split to separate the past effect from the future.",
+    "Compare the bid-ask spread before and after the split.",
+    "In charts and backtests, use only data adjusted for the split."
+   ],
+   "mistakes": [
+    "The misconception that a stock has become \"cheaper\" after a split.",
+    "Extrapolating the abnormal return of a historical sample to all splits.",
+    "Ignoring transaction costs and the price spread after the split.",
+    "Equating a forward split with a reverse split."
+   ],
+   "terms": [
+    [
+     "Stock Split",
+     "Increasing the number of shares and decreasing the price per share proportionally without changing the company's market value."
+    ],
+    [
+     "Reverse Split",
+     "Consolidating several shares into one share to increase the nominal price."
+    ],
+    [
+     "Signaling Hypothesis",
+     "The assumption that managers signal their optimism about future performance to the market by splitting the stock."
+    ],
+    [
+     "Calendar-Time Method",
+     "The method of measuring long-term returns with monthly portfolios and factor models that reduces the statistical error of event-study methods."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1639,6 +1726,11 @@
    "by": "gemini",
    "from": "fa",
    "at": "2026-12-23T20:56:08+00:00"
+  },
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:03:19+00:00"
   }
  }
 }

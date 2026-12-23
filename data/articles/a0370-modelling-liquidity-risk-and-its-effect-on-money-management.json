@@ -406,6 +406,182 @@
      "مدل قیمت‌گذاری دارایی سرمایه‌ای تعدیل‌شده با نقدینگی که بازده موردانتظار را به سطح و ریسک نقدینگی پیوند می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Liquidity Risk Modeling and Its Impact on Capital Management",
+   "dek": "A tutorial on quantifying liquidity risk: learn how to incorporate exit costs and liquidity co-movement with crises into Value at Risk (VaR) and adjust position sizing using today's market data.",
+   "sections": [
+    {
+     "h": "Context: Thin Order Books Ahead of the Holidays",
+     "t": [
+      "Liquidity risk is typically identified only when it is too late to manage it. A Goldman Sachs note on November 20, 2026, estimated the top-of-book depth in E-mini S&P 500 futures at only $1.5 million, while the long-term average for this metric is between $13 million and $18 million, with the stress threshold set at $7 million. During the same period, relatively small orders were moving the contract price by 0.4% to 0.6%.",
+      "Simultaneously, margin debt decreased by $88 billion (6.1%) in November to $1.36 trillion; it had peaked at $1.50 trillion in June. Forced liquidation driven by leverage is the very mechanism that consumes market liquidity in the short term.",
+      "The market environment is currently calmer: the S&P 500 closed at 7349.16 on December 21, and the VIX reached 17.0 with a one-month change of -52.63%. However, the holiday season, as described in a Trade Ideas report, is associated with lower volume, wider spreads, and higher slippage; meaning price tranquility is not synonymous with sufficient market depth."
+     ]
+    },
+    {
+     "h": "Concept: The Two Faces of Liquidity Risk and Their Link",
+     "t": [
+      "Liquidity risk has two components. Market Liquidity refers to the ease of trading an asset without moving its price; Funding Liquidity refers to a trader's ability to secure funds and collateral. Brunnermeier and Pedersen demonstrated that these two reinforce each other: rising margins trigger forced selling, selling reduces market depth, and liquidity can suddenly dry up; a phenomenon known as a Liquidity Spiral.",
+      "In the Liquidity-Adjusted Capital Asset Pricing Model (LCAPM) presented by Acharya and Pedersen, the expected return of an asset depends not only on its expected liquidity but also on the covariance of its returns and liquidity with the returns and liquidity of the overall market. Therefore, proper modeling must consider not only the level of transaction costs but also their co-movement with crises.",
+      "“In a fast market, cash looks boring, but it is the one asset that buys you choice on the day of panic.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: The Illiquidity Premium and Liquidity Evaporation",
+     "t": [
+      "Amihud, in the Journal of Financial Markets (2002), proposed a simple metric: the daily average of the ratio of absolute return to dollar trading volume. His finding was that expected illiquidity increases future excess returns; meaning a portion of stock returns is an illiquidity premium. Simultaneously, an unexpected shock to illiquidity is associated with negative contemporaneous returns, and its effect is stronger on small-cap stocks.",
+      "Nagel, in the Review of Financial Studies (2012), used the returns of short-term reversal strategies as a proxy for the reward for providing liquidity and showed that this reward is well-predicted by the VIX and spikes during periods of turmoil. Conclusion: in a crisis, liquidity providers who themselves face financial constraints pull back, and liquidity evaporates.",
+      "Adrian and Shin also showed that market-valued leverage in intermediary institutions is highly procyclical, and total liquidity can be viewed as the rate of change in the balance sheets of these institutions. The common message of these three studies for capital management is clear: liquidity becomes scarce exactly when you need it most."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Liquidity-Adjusted Value at Risk",
+     "t": [
+      "A practical framework is to add the exit cost to Value at Risk (VaR). Market risk is estimated from implied or historical volatility, and liquidity cost is estimated from the price impact of an order or half the spread. The sum represents the loss experienced during an actual exit, rather than at the price shown on the chart.",
+      "Calculate the Amihud metric for portfolio assets periodically and reduce position sizes as it increases; smaller assets have higher sensitivity.",
+      "Read the VIX as a liquidity state variable: as it rises, both market risk and the cost of providing liquidity increase, so the risk budget must be tightened from both sides simultaneously.",
+      "During off-hours and holidays, incorporate wider spreads and higher slippage into cost estimates and reduce order sizes."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Position Sizing With and Without Liquidity",
+     "t": [
+      "Step 1, Market Depth: The $1.5 million depth at the top of the E-mini order book was only about 11.5% of the $13 million long-term average floor; meaning the order book had become about 8.67 times thinner than normal.",
+      "Step 2, Market Risk: We divide the VIX of 17.0 by the square root of 252 trading days (about 15.87) to obtain an implied daily volatility of about 1.07%. With a hypothetical multiplier of 1.65 for a 95% one-sided confidence level, the daily VaR is about 1.77%, which on a hypothetical $100,000 portfolio amounts to about $1,770.",
+      "Step 3, Liquidity Cost: If we take the price impact of an exit to be the 0.6% ceiling reported for medium-sized orders, the exit cost is $600. The liquidity-adjusted VaR becomes $2,370, and the liquidity component of total risk is about 25.3%.",
+      "Step 4, Stress Scenario: With the level near 36 that the VIX recorded on November 20, the daily volatility is about 2.27% and the VaR is about 3.75% ($3,750); with the same exit cost, the adjusted VaR is $4,350, which is about 1.84 times the current state.",
+      "Step 5, Position Sizing: With a hypothetical daily risk budget of $2,000, the maximum position size today is about $84,388, and in the stress scenario, it is about $45,977. This difference demonstrates the direct impact of liquidity modeling on capital management."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Assuming a constant exit cost is the most dangerous simplification. According to the Brunnermeier and Pedersen model, in a stress scenario, both margins rise and market depth decreases; therefore, the actual cost in a stress scenario is likely higher than the example figure. The 6.1% decrease in margin debt in one month shows how quickly this chain reaction is triggered.",
+      "The example's confidence interval relies on the assumption of a normal distribution and underestimates fat tails; VaR is not the upper bound of losses. The example numbers are hypothetical and educational, and for each asset, they must be re-evaluated using its own depth and spread data. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Assess the order book depth and asset spread before determining position size.",
+    "Estimate the exit cost separately and add it to the VaR.",
+    "Update the Amihud metric periodically and track its trend.",
+    "As the VIX rises, tighten the risk budget from both the volatility side and the liquidity side.",
+    "Run the stress scenario using actual historical VIX levels, not today's level.",
+    "During holidays and off-hours, take smaller order sizes."
+   ],
+   "mistakes": [
+    "Equating price tranquility with a deep market; price calm may be accompanied by a very thin order book.",
+    "Assuming a constant exit cost in all market conditions.",
+    "Ignoring the impact of others' margin and leverage on the liquidity of the market in which you are trading.",
+    "Relying on normal VaR without fat-tail scenario testing."
+   ],
+   "terms": [
+    [
+     "Funding Liquidity",
+     "The ability of a trader or financial institution to secure the funds and collateral necessary to maintain a position."
+    ],
+    [
+     "Liquidity Spiral",
+     "A cycle in which rising margins and forced selling reduce market depth, and reduced depth triggers further forced selling."
+    ],
+    [
+     "Amihud Illiquidity",
+     "The daily average of the ratio of absolute return to dollar trading volume; a simple metric of the price impact of a trade."
+    ],
+    [
+     "LCAPM",
+     "Liquidity-Adjusted Capital Asset Pricing Model that links expected return to the level and risk of liquidity."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلکردنی مەترسیی نەختینەیی و کاریگەرییەکەی لەسەر بەڕێوەبردنی سەرمایە",
+   "dek": "فێرکاریی پێوانەکردنی مەترسیی نەختینەیی: فێربن چۆن تێچووی دەرچوون و هاوڕێژیی نەختینەیی لەگەڵ قەیران بۆ بەهای بەرکەوتوو بە مەترسی (VaR) زیاد بکەن و قەبارەی پۆزیسیۆن بە داتای ئەمڕۆی بازاڕ ڕێک بخەن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دەفتەری فەرمانی تەنک لە ئاستانەی پشووەکاندا",
+     "t": [
+      "مەترسیی نەختینەیی بەزۆری کاتێک دەبینرێت کە چیتر بۆ بەڕێوەبردنی درەنگە. تێبینیی Goldman Sachs لە ٢٠ی نۆڤەمبەری ٢٠٢٦ قووڵایی باشترین ئاستی دەفتەری فەرمان (Top-of-Book) لە گرێبەستەکانی داهاتووی E-miniی پێنوێنی S&P 500 تەنها ١.٥ ملیۆن دۆلار مەزەندە کرد، لە کاتێکدا تێکڕای درێژخایەنی ئەم پێوەرە لە نێوان ١٣ بۆ ١٨ ملیۆن دۆلارە و سنووری گوشارەکە بە ٧ ملیۆن دۆلار دادەنێت. لە هەمان ماوەدا، فەرمانە نەک زۆر گەورەکان نرخی گرێبەستەکەیان ٠.٤ بۆ ٠.٦ لەسەد دەجوڵاند.",
+      "هاوکات، قەرزی هەژمارەکانی مارجین لە نۆڤەمبەردا ٨٨ ملیار دۆلار (٦.١ لەسەد) کەمی کرد و گەیشتە ١.٣٦ تریلیۆن دۆلار؛ لوتکەکەی لە ژوونی ڕابردوودا ١.٥٠ تریلیۆن دۆلار بوو. فرۆشتنی ناچاریی بەهۆی قەرز (Leverage)، هەمان ئەو میکانیزمەیە کە نەختینەیی بازاڕ لە کورتخایەندا دەخوات.",
+      "ئێستا کەشی بازاڕ ئارامترە: S&P 500 لە ٢١ی دیسەمبەر لەسەر ٧٣٤٩.١٦ داخرا و VIX بە گۆڕانی یەک مانگەی -٥٢.٦٣ لەسەد گەیشتە ١٧.٠. بەڵام وەرزی پشووەکان، بە دەربڕینی ڕاپۆرتی Trade Ideas، لەگەڵ قەبارەی کەمتر، سپڕێدی پانتر و خلیسکانی نرخ (Slippage) زیاتر دێت؛ واتە ئارامیی نرخ لەگەڵ قووڵایی پێویستی بازاڕ یەک نییە."
+     ]
+    },
+    {
+     "h": "چەمک: دوو ڕووی مەترسیی نەختینەیی و پەیوەندیی نێوانیان",
+     "t": [
+      "مەترسیی نەختینەیی دوو بەشی هەیە. نەختینەییی بازاڕ (Market Liquidity) واتە ئاسانیی مامەڵەکردنی داراییەک بەبێ جوڵاندنی نرخ؛ نەختینەییی دابینکردنی دارایی (Funding Liquidity) واتە توانای مامەڵەکار بۆ دابینکردنی پارە و بارمتە. Brunnermeier و Pedersen نیشانیان دا ئەم دووانە یەکتر بەهێز دەکەن: بەرزبوونەوەی مارجین دەبێتە هۆی فرۆشتنی ناچاری، فرۆشتن قووڵایی بازاڕ کەم دەکاتەوە و نەختینەیی دەکرێت لەناکاو وشک ببێتەوە؛ دیاردەیەک کە پێی دەوترێت مارپێچی نەختینەیی (Liquidity Spiral).",
+      "لە مۆدێلی نرخاندنی دارایی لەگەڵ مەترسیی نەختینەیی (LCAPM) کە Acharya و Pedersen پێشکەشیان کرد، گەڕانەوەی چاوەڕوانکراوی داراییەک هەم بە نەختینەییی چاوەڕوانکراوی ئەو دەبەسترێتەوە و هەم بە کۆڤاریانسی گەڕانەوە و نەختینەیییەکەی لەگەڵ گەڕانەوە و نەختینەییی گشتیی بازاڕ. کەواتە مۆدێلکردنی دروست، جگە لە ئاستی تێچووی مامەڵە، دەبێت هاوڕێژییەکەی لەگەڵ قەیرانیش لەبەرچاو بگرێت.",
+      "«پارەی نەقد لە بازاڕی خێرادا بێتام دەردەکەوێت، بەڵام تاکە دارایییەکە کە لە ڕۆژی تۆقیندا مافی هەڵبژاردن دەکڕێت.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: قازانجی نەبوونی نەختینەیی و هەڵمبوونی نەختینەیی",
+     "t": [
+      "Amihud لە Journal of Financial Markets (٢٠٠٢) پێوەرێکی سادەی پێشکەش کرد: تێکڕای ڕێژەی ڕۆژانەی بەهای ڕەهای گەڕانەوە بۆ قەبارەی دۆلاریی مامەڵەکان. دۆزینەوەکەی ئەوە بوو کە نەبوونی نەختینەییی چاوەڕوانکراو، گەڕانەوەی زیادەی داهاتوو زیاد دەکات؛ واتە بەشێک لە گەڕانەوەی پشکەکان، قازانجی نەبوونی نەختینەیییە. هاوکات، شۆکی چاوەڕواننەکراوی نەبوونی نەختینەیی لەگەڵ گەڕانەوەی هاوکاتی نەرێنی دێت و کاریگەرییەکەی لەسەر پشکە بچووکەکان بەهێزترە.",
+      "Nagel لە Review of Financial Studies (٢٠١٢) گەڕانەوەی ستراتیژییەکانی گەڕانەوەی کورتخایەنی وەک نوێنەری پاداشتی دابینکردنی نەختینەیی وەرگرت و نیشانی دا ئەم پاداشتە بە VIX بە باشی پێشبینیکراوە و لە کاتی ئاڵۆزییەکاندا باز دەدات. ئەنجام: لە قەیراندا، دابینکەرانی نەختینەیی کە خۆیان ڕووبەڕووی سنوورداریی دارایی دەبنەوە، پاشەکشە دەکەن و نەختینەیی هەڵدەبێت.",
+      "Adrian و Shin هەروەها نیشانیان دا قەرزی نرخێنراو بە نرخی بازاڕ لە دامەزراوە نێوەندگیرییەکاندا زۆر هاوتەریب لەگەڵ سووڕەکە (Procyclical)یە و نەختینەییی گشتی دەکرێت بە ڕێژەی گۆڕانی باڵانسی ئەم دامەزراوانە دابنرێت. پەیامی هاوبەشی ئەم سێ توێژینەوەیە بۆ بەڕێوەبردنی سەرمایە ڕوونە: نەختینەیی هەر کاتێک کەم دەبێتەوە کە زۆرترین پێویستیت پێی دەبێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: بەهای بەرکەوتوو بە مەترسیی ڕێکخراو بە نەختینەیی",
+     "t": [
+      "چوارچێوەیەکی کردەیی، زیادکردنی تێچووی دەرچوونە بۆ بەهای بەرکەوتوو بە مەترسی (VaR). مەترسیی بازاڕ لە نوسانی چاوەڕوانکراو یان مێژووییەوە مەزەندە دەکرێت و تێچووی نەختینەیی لە کاریگەریی نرخی فەرمان یان نیوەی سپڕێدەوە. ئەنجامی کۆکردنەوەکە، ئەو زیانەیە کە لە دەرچوونی ڕاستەقینەدا، نەک لە نرخی سەر نەخشەکەدا، ئەزموون دەکرێت.",
+      "پێوەری Amihud بۆ داراییەکانی سەبەتەکە بە شێوەی خولی پێوانە بکەن و قەبارەی پۆزیسیۆن بە زیادبوونی ئەو بچووک بکەنەوە؛ داراییە بچووکترەکان هەستیاریی زیاتریان هەیە.",
+      "VIX وەک گۆڕاوی دۆخی (State Variable) نەختینەیی بخوێننەوە: بە بەرزبوونەوەی، هەم مەترسیی بازاڕ و هەم تێچووی دابینکردنی نەختینەیی زیاد دەبێت، کەواتە بودجەی مەترسی دەبێت هاوکات لە دوو لاوە تەنگ بکرێتەوە.",
+      "لە کاتژمێرەکانی دەرەوەی دانیشتنی فەرمی و ڕۆژانی پشوودا، سپڕێدی پانتر و خلیسکان زیاتر لە مەزەندەی تێچوودا لەبەرچاو بگرن و قەبارەی فەرمان بچووکتر وەربگرن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: قەبارەی پۆزیسیۆن بە نەختینەیی و بەبێ نەختینەیی",
+     "t": [
+      "هەنگاوی ١، قووڵایی بازاڕ: قووڵایی ١.٥ ملیۆن دۆلاریی باشترین ئاستی دەفتەری فەرمانی E-mini تەنها نزیکەی ١١.٥ لەسەدی کەفی تێکڕای درێژخایەنی ١٣ ملیۆن دۆلاری بوو؛ واتە دەفتەری فەرمان نزیکەی ٨.٦٧ هێندە تەنکتر لە دۆخی ئاسایی بووبووەوە.",
+      "هەنگاوی ٢، مەترسیی بازاڕ: VIX یەکسان بە ١٧.٠ دابەشی ڕەگی دووجای ٢٥٢ ڕۆژی مامەڵەکردن (نزیکەی ١٥.٨٧) دەکەین تا نوسانی ڕۆژانەی چاوەڕوانکراو نزیکەی ١.٠٧ لەسەد بەدەست بێت. بە کۆفیسیێنتی گریمانەیی ١.٦٥ بۆ دڵنیایی یەک لایەنەی ٩٥ لەسەد، VaRی ڕۆژانە نزیکەی ١.٧٧ لەسەد دەبێت و لەسەر سەبەتەی گریمانەیی ١٠٠٠٠٠ دۆلاری نزیکەی ١٧٧٠ دۆلار دەبێت.",
+      "هەنگاوی ٣، تێچووی نەختینەیی: ئەگەر کاریگەریی نرخی دەرچوون یەکسان بە لوتکەی ٠.٦ لەسەدی ڕاگەیەندراو بۆ فەرمانە مامناوەندەکان وەربگرین، تێچووی دەرچوون ٦٠٠ دۆلارە. VaRی ڕێکخراو بە نەختینەیی ٢٣٧٠ دۆلار دەبێت و پشکی نەختینەیی لە کۆی مەترسی نزیکەی ٢٥.٣ لەسەد دەبێت.",
+      "هەنگاوی ٤، سیناریۆی گوشار: بە ئاستی نزیک بە ٣٦ کە VIX لە ٢٠ی نۆڤەمبەر تۆماری کرد، نوسانی ڕۆژانە نزیکەی ٢.٢٧ لەسەد و VaR نزیکەی ٣.٧٥ لەسەد (٣٧٥٠ دۆلار) دەبێت؛ بە هەمان تێچووی دەرچوون، VaRی ڕێکخراو ٤٣٥٠ دۆلارە، واتە نزیکەی ١.٨٤ هێندەی دۆخی ئەمڕۆ.",
+      "هەنگاوی ٥، قەبارەی پۆزیسیۆن: بە بودجەی مەترسیی ڕۆژانەی گریمانەیی ٢٠٠٠ دۆلار، لوتکەی قەبارەی پۆزیسیۆنی ئەمڕۆ نزیکەی ٨٤٣٨٨ دۆلار و لە سیناریۆی گوشاردا نزیکەی ٤٥٩٧٧ دۆلارە. ئەم جیاوازییە، کاریگەریی ڕاستەوخۆی مۆدێلکردنی نەختینەیی لەسەر بەڕێوەبردنی سەرمایە نیشان دەدات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "گریمانەی جێگیربوونی تێچووی دەرچوون مەترسیدارترین سادەکردنەوەیە. بەپێی مۆدێلی Brunnermeier و Pedersen، لە گوشاردا هەم مارجین بەرز دەبێتەوە و هەم قووڵایی بازاڕ کەم دەبێتەوە؛ کەواتە تێچووی ڕاستەقینە لە سیناریۆی گوشاردا ئەگەری زۆرە لە ژمارەی نموونەکە زیاتر بێت. کەمبوونەوەی ٦.١ لەسەدی قەرزی مارجین لە یەک مانگدا نیشان دەدات ئەم زنجیرەیە چەند خێرا چالاک دەبێت.",
+      "کۆفیسیێنتی دڵنیایی نموونەکە لەسەر گریمانەی دابەشبوونی ئاسایی وەستاوە و کلکە پانەکان بە کەم دەخەمڵێنێت؛ VaR لوتکەی زیان نییە. ژمارەکانی نموونەکە گریمانەیی و فێرکارین و بۆ هەر داراییەک دەبێت بە داتای قووڵایی و سپڕێدی خۆی دووبارە بپێورێن. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "قووڵایی دەفتەری فەرمان و سپڕێدی دارایی پێش دیاریکردنی قەبارەی پۆزیسیۆن بپێون.",
+    "تێچووی دەرچوون بە جیا مەزەندە بکەن و بۆ VaR زیاد بکەن.",
+    "پێوەری Amihud بە خولی نوێ بکەنەوە و ڕەوتەکەی بەدواداچوون بکەن.",
+    "بە بەرزبوونەوەی VIX، بودجەی مەترسی هەم لە لای نوسان و هەم لە لای نەختینەییەوە تەنگ بکەنەوە.",
+    "سیناریۆی گوشار بە ئاستە مێژووییە ڕاستەقینەکانی VIX، نەک ئاستی ئەمڕۆ، جێبەجێ بکەن.",
+    "لە ڕۆژانی پشوودا و دەرەوەی دانیشتنی فەرمی، قەبارەی فەرمان بچووکتر وەربگرن."
+   ],
+   "mistakes": [
+    "یەکخستنی نرخی ئارام لەگەڵ بازاڕی قووڵ؛ ئارامیی نرخ لەوانەیە لەگەڵ دەفتەری فەرمانی زۆر تەنکدا بێت.",
+    "جێگیر گریمانەکردنی تێچووی دەرچوون لە هەموو بارودۆخەکانی بازاڕدا.",
+    "پشتگوێخستنی کاریگەریی مارجین و قەرزی کەسانی تر لەسەر نەختینەییی ئەو بازاڕەی تێیدا مامەڵە دەکەن.",
+    "پشت بەستن بە VaRی ئاسایی بەبێ تاقیکردنەوەی سیناریۆی کلک پان."
+   ],
+   "terms": [
+    [
+     "Funding Liquidity",
+     "توانای مامەڵەکار یان دامەزراوەی دارایی بۆ دابینکردنی پارە و بارمتەی پێویست بۆ هێشتنەوەی پۆزیسیۆن."
+    ],
+    [
+     "Liquidity Spiral",
+     "سووڕێک کە تێیدا بەرزبوونەوەی مارجین و فرۆشتنی ناچاری قووڵایی بازاڕ کەم دەکاتەوە و کەمبوونەوەی قووڵایی دووبارە فرۆشتنی ناچاری دەهێنێت."
+    ],
+    [
+     "Amihud Illiquidity",
+     "تێکڕای ڕێژەی ڕۆژانەی بەهای ڕەهای گەڕانەوە بۆ قەبارەی دۆلاریی مامەڵەکان؛ پێوەرێکی سادەی کاریگەریی نرخی مامەڵە."
+    ],
+    [
+     "LCAPM",
+     "مۆدێلی نرخاندنی دارایی سەرمایەیی ڕێکخراو بە نەختینەیی کە گەڕانەوەی چاوەڕوانکراو بە ئاست و مەترسیی نەختینەیی دەبەستێتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1613,5 +1789,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:03:58+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:04:04+00:00"
+  }
  }
 }

@@ -408,6 +408,172 @@
      "تمایل به فروش زودهنگام پوزیشن‌های سودده و نگه داشتن پوزیشن‌های زیان‌ده."
     ]
    ]
+  },
+  "en": {
+   "title": "The 1:30 ESMA leverage limit and the percentage of loss-making accounts: What broker disclosure data reveals",
+   "dek": "Understand what the European Securities and Markets Authority (ESMA) 1:30 leverage cap changed and what it did not: Quantify the relationship between leverage, distance to margin call, and the percentage of loss-making accounts using December 2026 broker risk warnings, current EUR/USD data, and empirical research on leverage limits.",
+   "sections": [
+    {
+     "h": "Context: December 2026 risk warnings and the exit of brokers from the retail market",
+     "t": [
+      "The December 2026 risk warnings of major CFD brokers show these figures: IG reported 74% of retail investor accounts as loss-making on its Irish website and 70% on its UK website, CMC Markets reported 69% in the UK, and Plus500 reported 76% on its international website.",
+      "The industry structure is also changing: According to Finance Magnates, eight UK CFD brokers requested to surrender their FCA licenses in 2026, only four of which were related to the cessation of retail operations; the FCA has stated the number of firms authorized to sell CFDs to retail clients is 74, noting that 21 CFD firms have closed since 2025.",
+      "In the currency market, EUR/USD stood at 1.069 on December 22 with a one-month change of -2.28%, and GBP/USD at 1.2786 with a one-month change of -2.2%; USD/JPY was at 161.684. These movements determine the distance between floating losses and margin calls for a leveraged account."
+     ]
+    },
+    {
+     "h": "Concept: Leverage cap, position closing rule, and loss percentage disclosure",
+     "t": [
+      "In 2018, ESMA set initial leverage caps for retail investor CFDs: 30:1 for major currency pairs, 20:1 for non-major currency pairs, gold, and major indices, 10:1 for commodities other than gold and non-major indices, 5:1 for individual equities, and 2:1 for cryptocurrencies. Along with this cap, automatic position closing at 50% of the minimum required margin and a guaranteed limit on retail client losses also became mandatory.",
+      "The logic behind this package is clear: In the same document, ESMA stated that typically 74% to 89% of retail accounts lose money on these products. The percentage we see today in each broker's warning is an indicator of that same phenomenon; however, the calculation period and the definition of a \"loss-making account\" are determined by the broker itself and are not mentioned in the short warning.",
+      "“Leverage doesn't enlarge your knowledge, it only multiplies the consequences of your ignorance; don't multiply what you don't know with borrowed money.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: What is the effect of leverage limits?",
+     "t": [
+      "Heimer and Simsek examined the 2010 US regulations that limited retail currency market leverage. According to their results, this limit reduced trading volume by 23%, decreased losses for highly leveraged traders by 40%, and lowered brokers' operating capital by 25%; this policy improved social welfare without reducing market liquidity.",
+      "Heimer and Imas demonstrated the behavioral mechanism: By increasing the opportunity cost of delaying the realization of losses, leverage limits improve trade timing and reduce the Disposition Effect—the tendency to hold onto losses and sell winners early. In other words, an external constraint curbs part of the behavioral error.",
+      "Broader evidence regarding retail traders is consistent. Barber et al. showed in Taiwan that the aggregate portfolio of individuals incurs a 3.8 percentage point performance penalty annually, and almost all losses are attributable to aggressive orders. Chague, De-Losso, and Giovannetti found in the Brazilian futures market that of those who continued day trading for at least 300 days, 97% lost money, and only 0.4% earned more than a bank teller's salary."
+     ]
+    },
+    {
+     "h": "Analytical framework: How to correctly read a risk warning",
+     "t": [
+      "Identify the regulatory body: A brand may publish different figures in two regulatory jurisdictions, such as 74% in Ireland and 70% in the UK for IG; each entity's figure relates to its own clients.",
+      "Link the percentage to the leverage cap: 30:1 leverage means a margin requirement of 3.33% of the notional value; calculate the distance to margin call from this figure, not from the total account balance.",
+      "Separate causality from coincidence: A lower percentage today compared to the 2018 range could be the effect of the leverage cap, the exit of high-risk clients, a change in product mix, or a difference in calculation methodology.",
+      "Assess the effect at the trader level: Research has measured the effect of the limit on the losses of highly leveraged traders, not on total accounts; the broker's average hides this heterogeneity."
+     ]
+    },
+    {
+     "h": "Example using current data: A hypothetical 100,000 EUR position in EUR/USD",
+     "t": [
+      "Step 1, notional value and margin: A hypothetical 100,000 EUR position at a rate of 1.069 equals 106,900 USD. With a 30:1 cap, the required margin is 3,563.33 USD; with a hypothetical 500:1 leverage offered in some jurisdictions outside ESMA, this figure would be only 213.8 USD.",
+      "Step 2, effect of one-month movement: A -2.28% change in EUR/USD in one month creates 2,437.32 USD in profit or loss on this position; this amount is 68.40% of the margin at 30:1 leverage, but at 500:1 leverage, it is 11.40 times the margin and would wipe out a minimum account several times before the end of the month.",
+      "Step 3, distance to margin call: If the account has a balance equal only to the margin, i.e., 3,563.33 USD, the ESMA 50% rule closes the position when the balance reaches 1,781.67 USD; that is, an adverse movement equivalent to 1,781.67 USD or 1.67% of the notional value. This movement is less than the recent one-month change in EUR/USD.",
+      "Step 4, comparing disclosures: The simple average of the four published figures (74%, 70%, 69%, and 76%) is 72.25%; the median of the 74% to 89% range reported by ESMA in 2018 was 81.5%. The difference is 9.25 percentage points, but as stated in the framework, this difference alone does not prove the causal effect of the leverage cap.",
+      "Step 5, scale of research effect: If a highly leveraged trader lost 1,000 USD (hypothetical) annually before the limit, the 40% reduction estimated by Heimer and Simsek would bring their loss to 600 USD; meaning the loss is reduced but not eliminated."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "A leverage cap is not a risk cap: A trader can effectively multiply the effective leverage by opening multiple positions in the same direction in correlated currency pairs, such as EUR/USD and GBP/USD.",
+      "Circumventing protections: Moving an account to jurisdictions outside ESMA for higher leverage comes with the loss of the 50% automatic closing rule and the guaranteed loss limit.",
+      "Statistical reading error: The percentage of loss-making accounts is not the probability of your loss; it is an average of all clients' behavior, and client composition and calculation methods affect it. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I know the regulatory body of my account and the leverage cap related to that asset.",
+    "I have calculated the percentage distance to margin call for each position.",
+    "I have factored the directional alignment of positions in correlated currency pairs into the effective leverage.",
+    "I have read the broker's percentage of loss-making accounts as a collective warning, not a personal prediction."
+   ],
+   "mistakes": [
+    "Confusing low margin with low risk.",
+    "Attributing every change in the percentage of loss-making accounts to the leverage cap without considering changes in client composition.",
+    "Comparing figures from different brokers without regard to the regulatory body and their definitions.",
+    "Moving an account to a jurisdiction with higher leverage to recover losses."
+   ],
+   "terms": [
+    [
+     "Leverage Cap",
+     "The maximum ratio of the notional value of a position to the margin that the regulator allows for a retail client; for major currency pairs in ESMA, it is 30:1."
+    ],
+    [
+     "Margin Close-out Rule",
+     "The rule for automatically closing positions when the account balance reaches 50% of the minimum required margin."
+    ],
+    [
+     "Disposition Effect",
+     "The tendency to sell winning positions early and hold onto losing positions."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "سنووری لێڤەرێجی 1:30ی ESMA و ڕێژەی هەژمارە زیانبارەکان: ئەوەی داتاکانی ئاشکراکردنی برۆکەرەکان نیشانی دەدەن",
+   "dek": "تێبگە کە سنووری لێڤەرێجی 1:30ی دەسەڵاتی ئەوروپی بۆ ئاسایش و بازاڕەکان (ESMA) چی گۆڕی و چی نەگۆڕی: لەگەڵ ئاگادارکردنەوەکانی مەترسی برۆکەرەکان لە کانوونی یەکەمی 2026، داتای ئەمڕۆی EUR/USD و توێژینەوە ئەزموونییەکان لەسەر سنووری لێڤەرێج، پەیوەندی نێوان لێڤەرێج، مەودای تا داخستنی زۆرەملێ و ڕێژەی هەژمارە زیانبارەکان بە ژمارە دەرببڕە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ئاگادارکردنەوەکانی مەترسی کانوونی یەکەمی 2026 و کشانەوەی برۆکەرەکان لە بازاڕی تاکەکەسی",
+     "t": [
+      "ئاگادارکردنەوەی مەترسی برۆکەرە گەورەکانی CFD لە کانوونی یەکەمی 2026 ئەم ژمارانە نیشان دەدات: IG لە وێبسایتی ئیرلەندا 74% و لە وێبسایتی بەریتانیا 70%، CMC Markets لە بەریتانیا 69% و Plus500 لە وێبسایتی نێودەوڵەتی 76%ی هەژماری وەبەرهێنەرانی تاکەکەسی بە زیانبار ڕاگەیاندووە.",
+      "پێکهاتەی پیشەسازییەکەش لە گۆڕاندایە: بەپێی ڕاپۆرتی Finance Magnates، هەشت برۆکەری CFDی بەریتانی لە 2026 داوای وازهێنانی مۆڵەتی FCAیان کردووە کە تەنها چوار دانەیان پەیوەستە بە کۆتاییهێنانی چالاکی تاکەکەسی؛ FCA ژمارەی ئەو کۆمپانیایانەی کە مۆڵەتی فرۆشتنی CFDیان بە کڕیاری تاکەکەسی هەیە بە 74 کۆمپانیا ڕاگەیاندووە و وتوویەتی 21 کۆمپانیای CFD لە 2025 داخراون.",
+      "لە بازاڕی دراودا، EUR/USD ڕۆژی 22ی کانوونی یەکەم لە 1.069 بە گۆڕانکاری مانگانەی -2.28% و GBP/USD لە 1.2786 بە گۆڕانکاری مانگانەی -2.2% وەستا؛ USD/JPY لە 161.684 بوو. ئەم جوڵانە بۆ هەژماری لێڤەرێجکراو، مەودای نێوان زیانی هەڵواسراو و داخستنی زۆرەملێ دیاری دەکەن."
+     ]
+    },
+    {
+     "h": "چەمک: سنووری لێڤەرێج، یاسای داخستنی پۆزیشن و ئاشکراکردنی ڕێژەی زیان",
+     "t": [
+      "ESMA لە 2018 بۆ CFDی وەبەرهێنەرانی تاکەکەسی سنووری سەرەتایی لێڤەرێجی دیاری کرد: 30:1 بۆ جووت دراوە سەرەکییەکان، 20:1 بۆ جووت دراوە لاوەکییەکان، زێڕ و پێوەرە سەرەکییەکان، 10:1 بۆ کاڵاکان جگە لە زێڕ و پێوەرە لاوەکییەکان، 5:1 بۆ پشکە تاکەکان و 2:1 بۆ دراوە دیجیتاڵییەکان. لەگەڵ ئەم سنوورە، داخستنی خۆکاری پۆزیشن لە 50%ی کەمترین پارەی زەمانەتی پێویست و زامنکردنی گشتی سنووری زیانی کڕیاری تاکەکەسی ناچاری بوو.",
+      "لۆژیکی ئەم پاکێجە ڕوونە: ESMA لە هەمان بەڵگەنامەدا ڕایگەیاند کە بە شێوەیەکی گشتی 74 تا 89%ی هەژمارە تاکەکەسییەکان لەسەر ئەم بەرهەمانە زیان دەکەن. ئەو ڕێژەیەی ئەمڕۆ لە ئاگادارکردنەوەی هەر برۆکەرێک دەیبینین، نیشاندەری ئاشکراکردنی هەمان دیاردەیە؛ بەڵام ماوەی ژماردن و پێناسەی «هەژماری زیانبار» برۆکەرەکە خۆی دیاری دەکات و لە ئاگادارکردنەوە کورتەکەدا ئاماژەی پێ ناکرێت.",
+      "«لێڤەرێج زانینت گەورە ناکات، تەنها ئەنجامی نەزانینت چەند هێندە دەکات؛ ئەوەی نایزانیت، بە قەرز لێک مەدە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: سنووری لێڤەرێج چی کاریگەرییەکی هەیە؟",
+     "t": [
+      "Heimer و Simsek ڕێساکانی 2010ی ئەمریکایان لێکۆڵینەوە کرد کە لێڤەرێجی بازاڕی تاکەکەسی دراوی سنووردار کرد. بەپێی ئەنجامەکانیان، ئەم سنووردارکردنە قەبارەی مامەڵەکانی 23% کەمکردەوە، زیانی مامەڵەکارانی لێڤەرێج بەرز 40% کەمی کرد و سەرمایەی کارپێکردنی کارگوزارەکانی 25% دابەزاند؛ ئەم سیاسەتە خۆشگوزەرانی کۆمەڵایەتی بەبێ کەمکردنەوەی نەقدینەی بازاڕ باشتر کرد.",
+      "Heimer و Imas میکانیزمی ڕەفتارییان نیشان دا: سنووری لێڤەرێج بە بەرزکردنەوەی تێچووی هەلی دواخستنی بەدیهێنانی زیان، کاتبەندی مامەڵەکردن باشتر دەکات و کاریگەری ئارەزوومەندانە (Disposition Effect)، واتە هێشتنەوەی زیان و فرۆشتنی زووی قازانج، کەمتر دەکات. بە واتایەکی تر، سنووری دەرەکی بەشێک لە هەڵەی ڕەفتاری کۆنتڕۆڵ دەکات.",
+      "بەڵگە گشتییەکان لەسەر مامەڵەکارانی تاکەکەسی هەمان ئاڕاستەیان هەیە. Barber و هاوکارانی لە تایوان نیشانیان دا سەبەتەی گشتی تاکەکان ساڵانە 3.8 یەکەی سەدی سزای ئەنجام دەچێژن و نزیکەی هەموو زیانەکە دەگەڕێتەوە بۆ فەرمانە هێرشبەرەکان. Chague، De-Losso و Giovannetti لە بازاڕی داهاتووی بەرازیل بۆیان دەرکەوت لەو کەسانەی لانیکەم 300 ڕۆژ مامەڵەی ڕۆژانەیان بەردەوام کرد، 97% زیانیان کرد و تەنها 0.4% زیاتر لە مووچەی کارمەندێکی بانک داهاتیان هەبوو."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: خوێندنەوەی دروستی ئاگادارکردنەوەی مەترسی",
+     "t": [
+      "دەزگای چاودێر بناسە: براندێک ڕەنگە لە دوو ناوچەی چاودێریدا ژمارەی جیاواز بڵاوبکاتەوە، وەک 74% لە ئیرلەندا و 70% لە بەریتانیا بۆ IG؛ ژمارەی هەر دەزگایەک پەیوەستە بە کڕیارانی هەمان دەزگا.",
+      "ڕێژەکە بە سنووری لێڤەرێجەوە ببەستەرەوە: لێڤەرێجی 30:1 واتە پارەی زەمانەتی 3.33%ی بەهای ئەسمی؛ مەودای تا داخستنی زۆرەملێ لە هەمان ژمارەوە حیساب بکە، نەک لە کۆی باڵانسی هەژمارەکە.",
+      "هۆکاری لە هاوکاتی جیا بکەرەوە: نزمتربوونی ڕێژەی ئەمڕۆ بەراورد بە ماوەی 2018 دەکرێت هەم کاریگەری سنووری لێڤەرێج بێت و هەم کاریگەری کشانەوەی کڕیارە مەترسیدارەکان، گۆڕانی پێکهاتەی بەرهەمەکان یان جیاوازی شێوازی حیسابکردن.",
+      "کاریگەرییەکە لە ئاستی مامەڵەکاردا بپێوە: توێژینەوەکان کاریگەری سنووردارکردنیان لەسەر زیانی مامەڵەکارانی لێڤەرێج بەرز پێواوە، نەک لەسەر کۆی هەژمارەکان؛ تێکڕای برۆکەر ئەم نایەکسانییە دەشارێتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پۆزیشنی گریمانەیی 100000 یۆرۆیی لە EUR/USD",
+     "t": [
+      "هەنگاوی 1، بەهای ئەسمی و پارەی زەمانەتی: پۆزیشنی گریمانەیی 100000 یۆرۆ بە نرخی 1.069 یەکسانە بە 106900 دۆلار. بە سنووری 30:1 پارەی زەمانەتی پێویست 3563.33 دۆلارە؛ بە لێڤەرێجی گریمانەیی 500:1 کە لە هەندێک ناوچەی دەرەوەی ESMA پێشکەش دەکرێت، ئەم ژمارەیە تەنها 213.8 دۆلار بوو.",
+      "هەنگاوی 2، کاریگەری جوڵەی مانگانە: گۆڕانکاری -2.28%ی EUR/USD لە مانگێکدا لەسەر ئەم پۆزیشنە 2437.32 دۆلار قازانج یان زیان دروست دەکات؛ ئەم بڕە 68.40%ی پارەی زەمانەتییە لە لێڤەرێجی 30:1، بەڵام لە لێڤەرێجی 500:1 یەکسانە بە 11.40 هێندەی پارەی زەمانەتی و هەژماری کەمترین پێش کۆتایی مانگ چەند جارێک پاک دەکاتەوە.",
+      "هەنگاوی 3، مەودای تا داخستنی زۆرەملێ: ئەگەر هەژمار تەنها هاوتای پارەی زەمانەتی، واتە 3563.33 دۆلار، باڵانسی هەبێت، یاسای 50%ی ESMA پۆزیشنەکە کاتێک دادەخات کە باڵانس بگاتە 1781.67 دۆلار؛ واتە جوڵەیەکی نالەبار هاوتای 1781.67 دۆلار یان 1.67%ی بەهای ئەسمی. ئەم جوڵەیە کەمترە لە گۆڕانکاری مانگانەی ئەم دواییەی EUR/USD.",
+      "هەنگاوی 4، بەراوردکردنی ئاشکراکردنەکان: تێکڕای سادەی چوار ژمارە بڵاوکراوەکە (74، 70، 69 و 76%) یەکسانە بە 72.25%؛ ناوەندی ماوەی 74 تا 89%ی کە ESMA لە 2018 ڕاپۆرتی کرد، 81.5% بوو. جیاوازییەکە 9.25 یەکەی سەدییە، بەڵام وەک لە چوارچێوەکەدا وترا، ئەم جیاوازییە بە تەنها کاریگەری هۆکاری سنووری لێڤەرێج نەسەلمێنێت.",
+      "هەنگاوی 5، پێوەری کاریگەری توێژینەوەیی: ئەگەر مامەڵەکارێکی لێڤەرێج بەرز پێش سنووردارکردن ساڵانە 1000 دۆلار (گریمانەیی) زیانی دەکرد، کەمکردنەوەی 40%ی مەزەندەکراو لەلایەن Heimer و Simsek زیانەکەی بۆ 600 دۆلار دەبرد؛ واتە زیانەکە کەمتر دەبێت بەڵام سفر نابێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "سنووری لێڤەرێج، سنووری مەترسی نییە: مامەڵەکار دەتوانێت بە کردنەوەی چەند پۆزیشنێکی هاوئاڕاستە لە جووت دراوە هاوپەیوەندەکاندا، وەک EUR/USD و GBP/USD، بە کردەیی لێڤەرێجی کاریگەر چەند هێندە بکات.",
+      "تێپەڕاندنی پاڵپشتییەکان: گواستنەوەی هەژمار بۆ ناوچەکانی دەرەوەی ESMA بۆ لێڤەرێجی بەرزتر، لەگەڵ لەدەستدانی داخستنی خۆکاری 50% و زامنکردنی سنووری زیانە.",
+      "هەڵەی خوێندنەوەی ئامار: ڕێژەی هەژمارە زیانبارەکان مەترسی زیانی تۆ نییە؛ تێکڕایەکە لە ڕەفتاری هەموو کڕیاران و پێکهاتەی کڕیاران و شێوازی حیسابکردن کاریگەری لەسەری هەیە. ئەم بابەتە پەروەردەیییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "دەزگای چاودێری هەژمارەکەم و سنووری لێڤەرێجی پەیوەست بە هەمان دارایی دەزانم.",
+    "مەودای ڕێژەیی تا داخستنی زۆرەملێم بۆ هەر پۆزیشنێک حیساب کردووە.",
+    "هاوئاڕاستەیی پۆزیشنەکان لە جووت دراوە هاوپەیوەندەکاندا لە لێڤەرێجی کاریگەردا لەبەرچاو گرتووە.",
+    "ڕێژەی هەژمارە زیانبارەکانی برۆکەرەکەم وەک ئاگادارکردنەوەی گشتی خوێندووەتەوە، نەک پێشبینی کەسی."
+   ],
+   "mistakes": [
+    "یەکخستنی پارەی زەمانەتی کەم لەگەڵ مەترسی کەم.",
+    "پاڵپشتیکردنی هەر گۆڕانکارییەکی ڕێژەی زیانبارەکان بۆ سنووری لێڤەرێج بەبێ لەبەرچاوگرتنی گۆڕانی پێکهاتەی کڕیاران.",
+    "بەراوردکردنی ژمارەی برۆکەرە جیاوازەکان بەبێ سەرنجدان بە دەزگای چاودێر و پێناسەکەیان.",
+    "گواستنەوەی هەژمار بۆ ناوچەیەک بە لێڤەرێجی بەرزتر بۆ قەرەبووکردنەوەی زیان."
+   ],
+   "terms": [
+    [
+     "Leverage Cap",
+     "زۆرترین ڕێژەی بەهای ئەسمی پۆزیشن بە پارەی زەمانەتی کە چاودێر بۆ کڕیاری تاکەکەسی ڕێگەی پێ دەدات؛ بۆ جووت دراوە سەرەکییەکان لە ESMA یەکسانە بە 30:1."
+    ],
+    [
+     "Margin Close-out Rule",
+     "یاسای داخستنی خۆکاری پۆزیشنەکان کاتێک باڵانسی هەژمار دەگاتە 50%ی کەمترین پارەی زەمانەتی پێویست."
+    ],
+    [
+     "Disposition Effect",
+     "ئارەزووی فرۆشتنی زووی پۆزیشنە قازانجدارەکان و هێشتنەوەی پۆزیشنە زیانبارەکان."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2154,5 +2320,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:13:48+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:13:57+00:00"
+  }
  }
 }

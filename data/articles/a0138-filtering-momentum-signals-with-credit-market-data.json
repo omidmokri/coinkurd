@@ -384,6 +384,174 @@
      "شاخص شرایط مالی ملی بانک فدرال رزرو شیکاگو؛ مقادیر مثبت یعنی شرایط سخت‌تر از میانگین."
     ]
    ]
+  },
+  "en": {
+   "title": "Strategies for filtering momentum signals with credit data",
+   "dek": "A theoretical and practical guide on how to turn high-yield bond spreads, financial conditions indices, and individual corporate credit into a filter for stock momentum signals to reduce the risk of momentum crashes; with step-by-step calculations using this month's data.",
+   "sections": [
+    {
+     "h": "Context: Bullish stocks, widening credit",
+     "t": [
+      "According to site data, the S&P 500 closed at 7349.16 on December 21; the one-week return was 5.22% and the one-year return was 8.48%. The Russell 2000 also stood at 2695.66 with a one-year return of 7.49%. From a price perspective, momentum signals for most stocks are positive.",
+      "However, the credit market paints a different picture: the U.S. high-yield bond spread has widened by 71 bp since late October to reach 385, and the investment-grade bond spread has risen by 15 bp to reach 101. The CCC bond premium relative to BB reached 1150 bp, which is the highest level in three years of data.",
+      "At the firm level, Oracle's five-year CDS doubled from 200 to 400 bp in three months, and its stock fell between 7.8% and 9.4% around December 4. This divergence between stock price and credit price is exactly where a credit filter becomes meaningful."
+     ]
+    },
+    {
+     "h": "Concept: Why credit data adds information to momentum signals",
+     "t": [
+      "Momentum means buying past winners and selling past losers. Daniel and Moskowitz (2016) showed that despite positive average returns, these strategies sometimes have rare and persistent strings of negative returns; these crashes are somewhat predictable and occur in \"panic states,\" following market declines and during high volatility.",
+      "The credit market directly prices risk-bearing capacity. Gilchrist and Zakrajšek (2012) decomposed the credit spread into an expected default component and an \"Excess Bond Premium,\" and considered the rise in this premium as a reflection of a decline in the financial sector's risk-taking capacity; the same conditions that usually precede panic states."
+     ]
+    },
+    {
+     "h": "Research evidence: Market state, credit rating, and spread structure",
+     "t": [
+      "Cooper, Gutierrez, and Hameed (2004) showed that momentum profit is dependent on the market state: from 1929 to 1995, the average monthly profit following a positive market return was 0.93% and following a negative return was -0.37%.",
+      "Avramov et al. (2007) in the Journal of Finance established a persistent link between momentum and credit rating; meaning that momentum profit is not the same at all levels of credit quality, and a company's credit rating is a variable that must be viewed alongside the price signal.",
+      "Han et al. (2017) showed that the slope of a firm's credit spread term structure negatively predicts future stock returns, and a flatter structure is associated with a future decrease in default risk and an increase in profitability; this predictability is less observed in stocks with high institutional ownership, analyst coverage, and liquidity.",
+      "Daniel and Moskowitz reported that a dynamic momentum strategy weighted based on the forecast of momentum mean and variance approximately doubles the alpha and Sharpe ratio of a static strategy."
+     ]
+    },
+    {
+     "h": "Analytical framework: A three-layer credit filter for momentum",
+     "t": [
+      "Macro filter, financial conditions: The Chicago National Financial Conditions Index (NFCI) is a weighted average of 105 metrics; positive values have been associated with tighter-than-average conditions and negative values with easier conditions. The latest value on December 11 was -0.433.",
+      "Credit trend filter: Change in high-yield spread over one to three months; rapid widening, even from a low level, is a warning of declining risk-taking capacity.",
+      "Cross-sectional filter: Stocks of companies whose CDS or bond spreads have jumped or whose spread term structure has become steep should be removed from or underweighted in the winners' portfolio.",
+      "Market state: After periods of negative market returns, reduce the total size of the momentum position.",
+      "Filters adjust the position size, not its direction; the goal is to reduce crash risk, not to predict the market."
+     ]
+    },
+    {
+     "h": "Example using today's data: Filter score and position size",
+     "t": [
+      "Step 1, credit trend: The high-yield spread before widening was 385 minus 71, which equals 314 bp; the relative growth is 71 divided by 314, multiplied by 100, which equals 22.61%. For investment grade, 101 minus 15 equals 86, and the relative growth is 17.44%. The gap between high-yield and investment grade is 284 bp.",
+      "Step 2, market state: The S&P 500 one-year return is positive (8.48%), so according to Cooper et al., we are in a bull state; the difference in monthly profit between the two states is 0.93 minus -0.37, which is 1.30 percentage points per month.",
+      "Step 3, filter score with hypothetical rule: Each favorable filter is +1 and unfavorable is -1. Bullish market state +1, NFCI negative (-0.433) +1, and high-yield spread widening of more than the hypothetical 20% is -1; the total score is 1 out of 3. If the position size is proportional to the score, from a hypothetical base position of $100,000, $100,000 multiplied by 1 divided by 3, which is $33,333.33, remains.",
+      "Step 4, cross-sectional filter: Oracle's CDS at 400 bp means an insurance premium of about 4% of the insured amount per year; for a hypothetical nominal of $10,000,000, $400,000 per year. The CDS market indicates a five-year default probability of about 30%; such a share, even with positive price momentum, is a candidate for being underweighted in the cross-sectional filter."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Momentum crashes usually occur simultaneously with sharp market reversals; a filter that reacts late may reduce the position right at the beginning of the reversal and impose both the loss of the decline and the cost of missing the recovery.",
+      "Every additional filter increases the risk of overfitting. The widening thresholds in this example are hypothetical and must be tested out-of-sample. Also, the effect of spread structure is weaker in liquid and highly covered stocks.",
+      "Credit data is published with a lag or at weekly intervals, and single-name CDS are not available for all companies. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the change in high-yield and investment-grade spreads over a one- to three-month interval.",
+    "Check the sign and trend of the NFCI index.",
+    "Determine the market state before setting the momentum position size.",
+    "Separately flag winner stocks with a jump in CDS or spreads.",
+    "Test filter thresholds out-of-sample."
+   ],
+   "mistakes": [
+    "Ignoring the divergence between stock price and credit price.",
+    "Using a credit filter to determine direction instead of position size.",
+    "Assuming momentum profit is the same across companies with different credit quality.",
+    "Over-optimizing thresholds on historical data."
+   ],
+   "terms": [
+    [
+     "Momentum Crash",
+     "A rare and persistent string of negative returns for a momentum strategy that usually occurs after a market decline and simultaneously with its recovery."
+    ],
+    [
+     "Excess Bond Premium",
+     "The portion of the credit spread that is not explained by expected default risk and reflects the financial sector's risk-taking capacity."
+    ],
+    [
+     "NFCI",
+     "Federal Reserve Bank of Chicago National Financial Conditions Index; positive values mean tighter-than-average conditions."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی پاڵاوتنی ئاماژەکانی مۆمێنتەم بە بەکارهێنانی داتای قەرز",
+   "dek": "ڕێبەرێکی تیۆری و پراکتیکی بۆ ئەوەی چۆن سپریدی قەرزە پڕقازانجەکان، پێوەرەکانی دۆخی دارایی و متمانەی کۆمپانیاکان بکەین بە پاڵێوەرێک بۆ ئاماژەکانی مۆمێنتەمی پشکەکان تا مەترسیی داڕمانی مۆمێنتەم (momentum crash) کەمتر ببێتەوە؛ بە ئەنجامدانی ژمێریاریی هەنگاو بە هەنگاو لەسەر داتاکانی ئەم مانگە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: پشکە بەرزبووەکان، قەرزە فراوانبووەکان",
+     "t": [
+      "بەپێی داتای ماڵپەڕەکە، S&P 500 لە ٢١ی کانوونی یەکەم لەسەر ٧٣٤٩.١٦ یەکە داخرا؛ قازانجی هەفتانەی ٥.٢٢٪ و ساڵانەی ٨.٤٨٪ بوو. Russell 2000یش لەسەر ٢٦٩٥.٦٦ بە قازانجی ساڵانەی ٧.٤٩٪ وەستا. لە ڕوانگەی نرخەوە، ئاماژەکانی مۆمێنتەمی زۆربەی پشکەکان ئەرێنیین.",
+      "بەڵام بازاڕی قەرز وێنەیەکی دیکەی هەیە: سپریدی قەرزە پڕقازانجەکانی ئەمریکا لە کۆتاییەکانی تشرینی یەکەمەوە ٧١ خاڵی بنەڕەتی فراوان بووە و گەیشتووەتە ٣٨٥ و سپریدی قەرزە پلە وەبەرهێنانییەکان ١٥ خاڵی بنەڕەتی بەرز بووەتەوە و گەیشتووەتە ١٠١. پاداشتی قەرزەکانی CCC بەراورد بە BB گەیشتە ١١٥٠ خاڵی بنەڕەتی کە بەرزترین ئاستە لە سێ ساڵی ڕابردوودا.",
+      "لە ئاستی کۆمپانیاشدا، CDSی پێنج ساڵەی ئۆراکڵ لە سێ مانگدا لە ٢٠٠ بۆ ٤٠٠ خاڵی بنەڕەتی دوو هێندە بوو و پشکەکانی لە دەوروبەری ٤ی کانوونی یەکەم لە نێوان ٧.٨ بۆ ٩.٤٪ دابەزی. ئەم جیاوازییەی نێوان نرخی پشک و نرخی قەرز، بە وردی ئەو شوێنەیە کە پاڵێوەری قەرز تێیدا مانای پەیدا دەکات."
+     ]
+    },
+    {
+     "h": "چەمک: بۆچی داتاکانی قەرز زانیاریی زیاتر بۆ ئاماژەی مۆمێنتەم زیاد دەکەن",
+     "t": [
+      "مۆمێنتەم (Momentum) واتە کڕینی براوەکان و فرۆشتنی دۆڕاوەکانی ڕابردوو. Daniel و Moskowitz (٢٠١٦) نیشانیان دا کە ئەم ستراتیژییانە سەرەڕای قازانجی مامناوەندی ئەرێنی، هەندێک جار زنجیرەی دەگمەن و بەردەوامی قازانجی نەرێنییان هەیە؛ ئەم داڕمانانە تا ڕادەیەک پێشبینیکراون و لە «دۆخەکانی تۆقین»دا، دوای دابەزینی بازاڕ و لە کاتی ناجێگیریی بەرزدا ڕوودەدەن.",
+      "بازاڕی قەرز بە شێوەیەکی ڕاستەوخۆ توانای بەرگەگرتنی مەترسی نرخاندن دەکات. Gilchrist و Zakrajšek (٢٠١٢) سپریدی قەرزیان بۆ بەشی چاوەڕوانیی نەدانی قەرز و «پاداشتی زیادەی قەرز» (Excess Bond Premium) دابەش کرد و بەرزبوونەوەی ئەم پاداشتەیان بە نیشانەی کەمبوونەوەی توانای مەترسی وەرگرتنی کەرتی دارایی دانا؛ هەمان ئەو دۆخانەی کە بەزۆری پێشەکیی دۆخەکانی تۆقینن."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: دۆخی بازاڕ، پلەی متمانە و پێکهاتەی سپرید",
+     "t": [
+      "Cooper، Gutierrez و Hameed (٢٠٠٤) نیشانیان دا کە قازانجی مۆمێنتەم بەستراوەتەوە بە دۆخی بازاڕەوە: لە ١٩٢٩ تا ١٩٩٥ مامناوەندی قازانجی مانگانە دوای قازانجی ئەرێنیی بازاڕ ٠.٩٣٪ و دوای قازانجی نەرێنی -٠.٣٧٪ بووە.",
+      "Avramov و هاوکارانی (٢٠٠٧) لە Journal of Finance پەیوەندییەکی بەردەوامیان لە نێوان مۆمێنتەم و پلەی متمانەدا دروست کرد؛ واتە قازانجی مۆمێنتەم لە هەموو ئاستەکانی کوالێتیی قەرزدا یەکسان نییە و پلەی متمانەی کۆمپانیا ئەو گۆڕاوەیە کە دەبێت لە تەنیشت ئاماژەی نرخەوە ببینرێت.",
+      "Han و هاوکارانی (٢٠١٧) نیشانیان دا کە لاریی پێکهاتەی کاتیی سپریدی قەرزی کۆمپانیا، قازانجی داهاتووی پشکەکان بە شێوەیەکی نەرێنی پێشبینی دەکات و پێکهاتەی کەم‌لاری لەگەڵ کەمبوونەوەی داهاتووی مەترسیی نەدانی قەرز و بەرزبوونەوەی قازانجدا هاوتەریبە؛ ئەم پێشبینیکردنە لە پشکەکانی خاوەندارێتیی دامەزراوەیی، داپۆشانی شیکارکار و شلێتیی بەرزدا کەمتر دەبینرێت.",
+      "Daniel و Moskowitz ڕایانگەیاند کە ستراتیژییەکی مۆمێنتەمی پویا کە لەسەر بنەمای پێشبینیی مامناوەند و گۆڕاوەیی مۆمێنتەم کێش دەکرێت، ئالفا و ڕێژەی شارپی ستراتیژییە جێگیرەکە نزیکەی دوو هێندە دەکات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پاڵێوەری سێ‌چینەیی قەرز بۆ مۆمێنتەم",
+     "t": [
+      "پاڵێوەری گەورە، دۆخی دارایی: پێوەری دۆخی دارایی شیکاگۆ (NFCI) مامناوەندی کێشراوی ١٠٥ پێوەرە؛ بڕە ئەرێنییەکان لەگەڵ دۆخی سەختتر لە مامناوەند و بڕە نەرێنییەکان لەگەڵ دۆخی ئاسانتردا هاوتەریب بوون. دوایین بڕ لە ١١ی کانوونی یەکەم -٠.٤٣٣ بوو.",
+      "پاڵێوەری ڕەوتی قەرز: گۆڕانی سپریدی پڕقازانج لە یەک تا سێ مانگدا؛ فراوانبوونی خێرا تەنانەت لە ئاستی نزمیشەوە، ئاگاداریی کەمبوونەوەی توانای مەترسی وەرگرتنە.",
+      "پاڵێوەری بڕگەیی: پشکەکانی ئەو کۆمپانیایانەی کە CDS یان سپریدی قەرزەکانیان بازێکی داوە یان پێکهاتەی کاتیی سپریدەکەیان لاریی پەیدا کردووە، لە سەبەتەی براوەکان دەربهێنرێن یان کێشیان کەم بکرێتەوە.",
+      "دۆخی بازاڕ: دوای ماوەکانی قازانجی نەرێنیی بازاڕ، قەبارەی گشتیی پێگەی مۆمێنتەم کەم بکرێتەوە.",
+      "پاڵێوەرەکان قەبارەی پێگە ڕێک دەخەن، نەک ئاراستەکەی؛ ئامانج کەمکردنەوەی مەترسیی داڕمانە، نەک پێشبینیکردنی بازاڕ."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: خاڵی پاڵێوەر و قەبارەی پێگە",
+     "t": [
+      "هەنگاوی ١، ڕەوتی قەرز: سپریدی پڕقازانج پێش فراوانبوون ٣٨٥ کەمکردنەوەی ٧١ یەکسانە بە ٣١٤ خاڵی بنەڕەتی؛ گەشەی ڕێژەیی ٧١ دابەشکردنی ٣١٤، لێکدانی ١٠٠، یەکسانە بە ٢٢.٦١٪. بۆ پلەی وەبەرهێنان، ١٠١ کەمکردنەوەی ١٥ یەکسانە بە ٨٦ و گەشەی ڕێژەیی ١٧.٤٤٪یە. مەودای پڕقازانج لەگەڵ پلەی وەبەرهێنان ٢٨٤ خاڵی بنەڕەتییە.",
+      "هەنگاوی ٢، دۆخی بازاڕ: قازانجی ساڵانەی S&P 500 ئەرێنییە (٨.٤٨٪)، کەواتە بەپێی Cooper و هاوکارانی لە دۆخی بەرزبووندەین؛ جیاوازیی قازانجی مانگانەی دوو دۆخەکە ٠.٩٣ کەمکردنەوەی -٠.٣٧، واتە ١.٣٠ خاڵی سەدی لە مانگێکدا.",
+      "هەنگاوی ٣، خاڵی پاڵێوەر بە یاسای گریمانەیی: هەر پاڵێوەرێکی خوازراو +١ و نەخوازراو -١. دۆخی بازاڕی بەرزبوو +١، NFCIی نەرێنی (-٠.٤٣٣) +١، و فراوانبوونی سپریدی پڕقازانج زیاتر لە ٢٠٪ی گریمانەیی -١؛ کۆی خاڵ ١ لە ٣. ئەگەر قەبارەی پێگە گونجاو بێت لەگەڵ خاڵەکان، لە پێگەی بنەڕەتیی گریمانەیی ١٠٠٠٠٠ دۆلار، ١٠٠٠٠٠ لێکدانی ١ دابەشکردنی ٣، واتە ٣٣٣٣٣.٣٣ دۆلار دەمێنێتەوە.",
+      "هەنگاوی ٤، پاڵێوەری بڕگەیی: CDSی ئۆراکڵ بە ٤٠٠ خاڵی بنەڕەتی واتە پاداشتی بیمە نزیکەی ٤٪ی بڕی بیمەکراو لە ساڵێکدا؛ بۆ بڕێکی گریمانەیی ١٠٠٠٠٠٠٠ دۆلار، ٤٠٠٠٠٠ دۆلار لە ساڵێکدا. بازاڕی CDS ئەگەری نەدانی قەرزی پێنج ساڵە بە نزیکەی ٣٠٪ نیشان دەدات؛ ئەم جۆرە پشکە تەنانەت بە مۆمێنتەمی نرخی ئەرێنیشەوە، کاندیدی کەمکردنەوەی کێشە لە پاڵێوەری بڕگەیدا."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "داڕمانەکانی مۆمێنتەم بەزۆری هاوکات لەگەڵ گەڕانەوەی توندی بازاڕ ڕوودەدەن؛ پاڵێوەرێک کە درەنگ کاردانەوەی هەبێت ڕەنگە پێگەکە هەر لە سەرەتای گەڕانەوەکەدا کەم بکاتەوە و هەم زیانی دابەزین و هەم تێچووی دواکەوتن لە گەڕانەوەکە بسەپێنێت.",
+      "هەر پاڵێوەرێکی زیادە، مەترسیی زێدە‌گونجاندن (overfitting) بەرز دەکاتەوە. ئاستی فراوانبوون لەم نموونە گریمانەیییەدا هەیە و دەبێت لە دەرەوەی نموونەی تاقیکردنەوەدا تاقی بکرێنەوە. هەروەها کاریگەریی پێکهاتەی سپرید لە پشکە شلەکان و پڕداپۆشراوەکاندا لاوازترە.",
+      "داتاکانی قەرز بە دواکەوتن یان لە ماوەی هەفتانەدا بڵاودەکرێنەوە و CDSی تاک‌ناو بۆ هەموو کۆمپانیایەک لەبەردەست نییە. ئەم بابەتە پەروەردەیییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "گۆڕانی سپریدی پڕقازانج و پلەی وەبەرهێنان لە ماوەی یەک تا سێ مانگدا هەژمار بکە.",
+    "نیشانە و ڕەوتی پێوەری NFCI بپشکنە.",
+    "دۆخی بازاڕ پێش دیاریکردنی قەبارەی پێگەی مۆمێنتەم دیاری بکە.",
+    "پشکە براوەکان بە بازدانی CDS یان سپرید بە جیا نیشانە بکە.",
+    "ئاستەکانی پاڵێوەر لە دەرەوەی نموونە تاقی بکەرەوە."
+   ],
+   "mistakes": [
+    "پشتگوێخستنی جیاوازیی نرخی پشک و نرخی قەرز.",
+    "بەکارهێنانی پاڵێوەری قەرز بۆ دیاریکردنی ئاراستە لە جیاتی قەبارەی پێگە.",
+    "بە یەکسان دانانی قازانجی مۆمێنتەم لە کۆمپانیاکانی خاوەن کوالێتیی قەرزی جیاواز.",
+    "باشترکردنی زیاد لە پێویستی ئاستەکان لەسەر داتای ڕابردوو."
+   ],
+   "terms": [
+    [
+     "Momentum Crash",
+     "زنجیرەی دەگمەن و بەردەوامی قازانجی نەرێنیی ستراتیژیی مۆمێنتەم کە بەزۆری دوای دابەزینی بازاڕ و هاوکات لەگەڵ گەڕانەوەیدا ڕوودەدات."
+    ],
+    [
+     "Excess Bond Premium",
+     "بەشێک لە سپریدی قەرز کە بە مەترسیی نەدانی قەرزی چاوەڕوانکراو ڕوون ناکرێتەوە و توانای مەترسی وەرگرتنی کەرتی دارایی نیشان دەدات."
+    ],
+    [
+     "NFCI",
+     "پێوەری دۆخی دارایی نیشتمانیی بانکی فیدراڵی ڕیزێرڤی شیکاگۆ؛ بڕە ئەرێنییەکان واتە دۆخی سەختتر لە مامناوەند."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1583,5 +1751,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:06:47+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:06:56+00:00"
+  }
  }
 }

@@ -397,6 +397,178 @@
      "دوره‌های نادر اما پیاپی بازده منفی شدید مومنتوم که در وضعیت هراس و بازگشت بازار رخ می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Strategies for filtering momentum signals with fundamental data",
+   "dek": "A theoretical and practical guide to combining price momentum with fundamental filters (earnings surprise, gross profitability, and quality) and a market regime filter, with step-by-step calculation of 12-minus-1 month momentum based on today's data.",
+   "sections": [
+    {
+     "h": "Context: Market leadership rotation and the gap between price and fundamentals",
+     "t": [
+      "According to the December 17 AAII report, the Russell 1000 Value index is more than 28 percentage points ahead of the Russell 1000 Growth, and its price-to-earnings ratio at the end of November was 17.0; only 5.0 percent lower than the 17.9 ratio for the growth index.",
+      "Meanwhile, FactSet estimates S&P 500 earnings growth in 2027 to be 16.4 percent; however, for the seven large companies known as the \"Magnificent Seven,\" it is 14.0 percent, and for the other 493 companies, it is 17.3 percent. This means that the expectation for fundamental growth is no longer concentrated on the same stocks that were price momentum leaders for years.",
+      "Site data also shows this divergence in prices: as of December 21, the one-year change for Apple was 25.65 percent, Microsoft -5.21 percent, and Nvidia -18.78 percent, while the S&P 500 grew 8.48 percent over the same period."
+     ]
+    },
+    {
+     "h": "Concept: Price momentum and why it needs a filter",
+     "t": [
+      "Cross-Sectional Momentum means hypothetically buying past winners and selling past losers; Jegadeesh and Titman showed that this strategy has significant positive returns in 3 to 12-month holding horizons, but part of the first-year abnormal return dissipates in the following two years.",
+      "The fundamental filter has two goals: separating momentum backed by earnings news from momentum driven solely by price flow, and reducing crash risk. Chen, Jegadeesh, and Lakonishok showed that past returns and past earnings surprises each predict significant drift in future returns after controlling for the other.",
+      "Three families of filters are common: earnings momentum (earnings surprise and estimate revisions), profitability (gross profit to assets), and quality (profitability, growth, and safety). A fourth filter is not fundamental but is complementary: market regime and volatility.",
+      "“Frequent small wins and a rare big loss look like a winning strategy, until the day expected value sends its bill.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Fundamentals, market regime, and momentum crashes",
+     "t": [
+      "Chordia and Shivakumar found that price momentum is explained by the systematic component of earnings momentum, and the returns of a zero-investment portfolio based on earnings have a significant relationship with future economic activity.",
+      "Novy-Marx showed that profitability, measured by gross profit to assets, has nearly as much explanatory power for returns as the book-to-market ratio, and that profitable companies have higher returns. In the research by Asness, Frazzini, and Pedersen, the Quality Minus Junk (QMJ) factor in the U.S. sample had monthly abnormal returns of 39, 51, and 60 basis points in CAPM, three-factor, and four-factor models, respectively.",
+      "Cooper, Gutierrez, and Hameed, using data from 1929 to 1995, showed that the average monthly return of momentum after positive market returns was 0.93 percent, and after negative market returns, it was -0.37 percent.",
+      "Daniel and Moskowitz showed that momentum crashes are somewhat predictable: they occur in panic states, after market declines, and during high volatility, and are concurrent with market reversals; a dynamic strategy based on predicting the mean and variance of momentum nearly doubled the alpha and Sharpe ratio."
+     ]
+    },
+    {
+     "h": "Analytical framework: The three-stage funnel",
+     "t": [
+      "Stage 1, Momentum ranking: Calculate the return of the past twelve months excluding the last month (12-1); excluding the last month is to avoid the short-term reversal effect.",
+      "Stage 2, Fundamental filter: Among winners, keep only stocks with positive earnings surprise or gross profitability above the median; among losers, isolate stocks with negative surprise and low quality.",
+      "Stage 3, Regime filter: When past market returns are negative and volatility is high, reduce the total weight of the strategy; this is the dynamic risk management that reduced the crash effect in the evidence of Daniel and Moskowitz.",
+      "Build the combination with a composite score, not with a binary filter; hard filters drastically reduce the number of stocks and increase concentration risk."
+     ]
+    },
+    {
+     "h": "Example on today's data: 12-1 momentum and composite score",
+     "t": [
+      "Step 1, 12-1 momentum with the formula (1 + one-year return) divided by (1 + one-month return) minus 1: for Apple 28.29 percent, for Microsoft 2.95 percent, and for Nvidia -16.17 percent. This is an approximation, as the one-year and one-month data intervals are not exactly overlapping with the academic definition.",
+      "Step 2, Market regime filter: The one-year return of the S&P 500 is positive at 8.48 percent; in a post-bull market regime, the average monthly return of 0.93 percent is 11.16 percent on a simple annualized scale, while a bear regime of -0.37 percent monthly means negative 4.44 percent annually.",
+      "Step 3, Composite score for two hypothetical stocks: Stock A has a momentum percentile of 90 and a profitability percentile of 30; Stock B has a momentum percentile of 75 and a profitability percentile of 85. With equal weighting, the score for A is 60 and for B is 80; meaning the fundamental filter lowers a price winner that is weak in terms of profitability.",
+      "Step 4, Earnings growth gap: The difference between the 17.3 percent estimated growth of the 493 companies and the 14.0 percent of the seven large companies is 3.3 percentage points; the earnings momentum filter incorporates this gap into the ranking at the individual stock level."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Momentum crashes usually occur during sharp market reversals after a decline; the fundamental filter does not eliminate this risk, and volatility management is also necessary.",
+      "Fundamental data is released with a lag; using earnings figures before the actual release date creates look-ahead bias.",
+      "Part of the momentum return reverses in the following two years; holding winners for a long time with the argument that \"the fundamentals are good\" distorts the strategy's horizon.",
+      "This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have calculated momentum using the 12-1 definition, excluding the last month.",
+    "I have entered fundamental data only after the actual release date.",
+    "I have at least one earnings filter and one profitability or quality filter.",
+    "I reduce the strategy weight in a post-bear market and high-volatility regime.",
+    "I have compared the results with and without the filter, after transaction costs."
+   ],
+   "mistakes": [
+    "Using binary filters that make the portfolio overly concentrated.",
+    "Ignoring the market regime while momentum returns have been negative after a bear market.",
+    "Equating cheapness with quality; the quality factor relies on profitability, growth, and safety, not on low price.",
+    "Generalizing the result of three well-known stocks to the entire market."
+   ],
+   "terms": [
+    [
+     "Momentum (12-1)",
+     "Cumulative return of the past twelve months excluding the last month; the common benchmark for cross-sectional momentum ranking."
+    ],
+    [
+     "Gross Profitability",
+     "Gross profit divided by total assets; a profitability metric with explanatory power close to book-to-market."
+    ],
+    [
+     "Momentum Crash",
+     "Rare but consecutive periods of severe negative momentum returns that occur during panic states and market reversals."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی پاڵاوتنی ئاماژەکانی مۆمێنتەم بە بەکارهێنانی داتای بنەڕەتی",
+   "dek": "ڕێنمایی تیۆری و پراکتیکی بۆ تێکەڵکردنی مۆمێنتەمی نرخ لەگەڵ پاڵێوەرە بنەڕەتییەکان (سەرسوڕمانی قازانج، قازانجی گشتی و کوالێتی) و پاڵێوەری دۆخی بازاڕ، بە ئەژمارکردنی قۆناغ بە قۆناغی مۆمێنتەمی دوازدە مانگە بەدەر لە مانگی کۆتایی لەسەر داتای ئەمڕۆ.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: گۆڕانی سەرکردایەتی بازاڕ و مەودای نێوان نرخ و بنەماکان",
+     "t": [
+      "بەپێی ڕاپۆرتی ١٧ی دیسەمبەری AAII، پێوەرەی ڕاسڵ ١٠٠٠ی بەهای زیاتر لە ٢٨ یەکەی سەدی لە پێش ڕاسڵ ١٠٠٠ی گەشەسەندندایە و ڕێژەی نرخ بۆ قازانجی ئەو لە کۆتایی نۆڤەمبەر ١٧.٠ بووە؛ تەنها ٥.٠ لەسەد کەمتر لە ڕێژەی ١٧.٩ بۆ پێوەرەی گەشەسەندن.",
+      "لە هەمان کاتدا فکت‌سێت مەزەندە دەکات گەشەی قازانجی S&P 500 لە ٢٠٢٧ یەکسان بێت بە ١٦.٤ لەسەد؛ بەڵام بۆ حەوت کۆمپانیا گەورەکە ناسراو بە «حەوتە سەرسوڕهێنەرەکە» ١٤.٠ لەسەد و بۆ ٤٩٣ کۆمپانیاکەی تر ١٧.٣ لەسەد. واتە چاوەڕوانی گەشەی بنەڕەتی چیتر لەسەر هەمان ئەو پشکانە چڕ نەبووەتەوە کە ساڵانێک پێشەنگی مۆمێنتەمی نرخ بوون.",
+      "داتای سایت ئەم جیاوازییە لە نرخەکانیشدا نیشان دەدات: تا ٢١ی دیسەمبەر، گۆڕانی ساڵانەی ئەپڵ ٢٥.٦٥ لەسەد، مایکرۆسۆفت -٥.٢١ لەسەد و ئێنڤیدیا -١٨.٧٨ لەسەد بووە، لە کاتێکدا S&P 500 لە هەمان ماوەدا ٨.٤٨ لەسەد گەشەی کردووە."
+     ]
+    },
+    {
+     "h": "چەمک: مۆمێنتەمی نرخ و بۆچی پێویستی بە پاڵێوەرە",
+     "t": [
+      "مۆمێنتەمی بڕگەیی (Cross-Sectional Momentum) واتە کڕینی گریمانەیی براوەکان و فرۆشتنی دۆڕاوەکانی ڕابردوو؛ جەگدیش و تیتمان نیشانیان دا ئەم ستراتیژییە لە ئاسۆی ڕاگرتنی ٣ بۆ ١٢ مانگەدا قازانجی ئەرێنیی بەرچاوی هەیە، بەڵام بەشێک لە قازانجی نائاسایی ساڵی یەکەم لە دوو ساڵی دواتردا لەناو دەچێت.",
+      "پاڵێوەری بنەڕەتی دوو ئامانجی هەیە: جیاکردنەوەی ئەو مۆمێنتەمەی کە پشتیوانی هەواڵی قازانجی هەیە لەو مۆمێنتەمەی تەنها لە ڕەوتی نرخەوە دێت، و کەمکردنەوەی مەترسی داکشان. چێن، جەگدیش و لاکۆنیشۆک نیشانیان دا قازانجی ڕابردوو و سەرسوڕمانی قازانجی ڕابردوو هەر کامیان دوای کۆنترۆڵکردنی ئەوی تر، ڕەوتێکی گەورە لە قازانجی داهاتوودا پێشبینی دەکەن.",
+      "سێ خێزانی پاڵێوەر باون: مۆمێنتەمی قازانج (سەرسوڕمانی قازانج و پێداچوونەوەی مەزەندەکان)، قازانجکاری (قازانجی گشتی بۆ سەر دارایی) و کوالێتی (قازانجکاری، گەشە و سەلامەتی). پاڵێوەری چوارەم بنەڕەتی نییە بەڵام تەواوکەرە: دۆخی بازاڕ و گۆڕانکاری.",
+      "«بردنەوە بچووکە زۆر دووبارەکان و دۆڕانە گەورە دەگمەنەکە، ڕواڵەتی ستراتیژییەکی سەرکەوتوویان هەیە؛ تا ئەو ڕۆژەی چاوەڕوانیی بیرکاری پسوولەکەی دەنێرێت.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: بنەما، دۆخی بازاڕ و داکشانی مۆمێنتەم",
+     "t": [
+      "چۆردیا و شیواکومار بۆیان دەرکەوت مۆمێنتەمی نرخ، بەشە سیستەماتیکەکەی مۆمێنتەمی قازانج ڕوونی دەکاتەوە و قازانجی سەبەتەی سفر-سەرمایەی پشت بەستوو بە قازانج، پەیوەندییەکی ماناداری لەگەڵ چالاکیی ئابووری داهاتوودا هەیە.",
+      "نۆڤی-مارکس نیشانی دا قازانجکاری، بە پێوەری قازانجی گشتی بۆ سەر دارایی، نزیکەی هاوتای ڕێژەی بەهای دەفتەری بۆ بازاڕ هێزی ڕوونکردنەوەی قازانجی هەیە و کۆمپانیا قازانجکارەکان قازانجی بەرزیان هەیە. لە توێژینەوەی ئەسێنس، فراتزینی و پادرسن، هۆکاری کوالێتی کەمکردنەوەی پاشماوە (QMJ) لە نموونەی ئەمریکادا قازانجی نائاسایی مانگانەی ٣٩، ٥١ و ٦٠ خاڵی بنەڕەتی لە مۆدێلەکانی CAPM، سێ-هۆکاری و چوار-هۆکاریدا هەبوو.",
+      "کوپەر، گوتیرێز و حەمید بە داتای ١٩٢٩ تا ١٩٩٥ نیشانیان دا تێکڕای قازانجی مانگانەی مۆمێنتەم دوای قازانجی ئەرێنی بازاڕ ٠.٩٣ لەسەد و دوای قازانجی نەرێنی بازاڕ -٠.٣٧ لەسەد بووە.",
+      "دانیێل و مۆسکۆویتز نیشانیان دا داکشانی مۆمێنتەم تا ڕادەیەک پێشبینیکراوە: لە دۆخی ترسدا، دوای داکشانی بازاڕ و لە گۆڕانکاری بەرزدا ڕوودەدەن و هاوکاتن لەگەڵ گەڕانەوەی بازاڕ؛ ستراتیژیی پویای پشت بەستوو بە پێشبینی تێکڕا و گۆڕانکاری مۆمێنتەم، ئەلفا و ڕێژەی شارپی نزیکەی دوو هێندە کرد."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: قووچەکی سێ قۆناغی",
+     "t": [
+      "قۆناغی ١، ڕیزبەندی مۆمێنتەم: قازانجی دوازدە مانگی ڕابردوو بەدەر لە مانگی کۆتایی (١٢-١) ئەژمار بکەن؛ لابردنی مانگی کۆتایی بۆ خۆبەدوورگرتنە لە کاریگەری گەڕانەوەی کورتخایەن.",
+      "قۆناغی ٢، پاڵێوەری بنەڕەتی: لە نێوان براوەکاندا تەنها ئەو پشکانە بهێڵنەوە کە سەرسوڕمانی قازانجی ئەرێنی یان قازانجکاری گشتییان لە تێکڕا بەرزترە؛ لە نێوان دۆڕاوەکاندا، پشکەکانی خاوەن سەرسوڕمانی نەرێنی و کوالێتی نزم جیا بکەنەوە.",
+      "قۆناغی ٣، پاڵێوەری ڕێژیم: کاتێک قازانجی ڕابردووی بازاڕ نەرێنی و گۆڕانکاری بەرزە، کێشی گشتی ستراتیژییەکە کەم بکەنەوە؛ ئەمە هەمان بەڕێوەبردنی پویای مەترسییە کە لە بەڵگەکانی دانیێل و مۆسکۆویتزدا کاریگەری داکشانی کەم کردەوە.",
+      "تێکەڵەکە بە خاڵی تێکەڵ دروست بکەن، نەک بە پاڵێوەری سفر و یەک؛ پاڵێوەرە توندەکان ژمارەی پشکەکان بە توندی کەم دەکەنەوە و مەترسی چڕبوونەوە زیاد دەکەن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: مۆمێنتەمی ١٢-١ و خاڵی تێکەڵ",
+     "t": [
+      "گامی ١، مۆمێنتەمی ١٢-١ بە هاوکێشەی (١ + قازانجی ساڵانە) دابەشکردنی (١ + قازانجی مانگانە) کەمکردنەوەی ١: بۆ ئەپڵ ٢٨.٢٩ لەسەد، بۆ مایکرۆسۆفت ٢.٩٥ لەسەد و بۆ ئێنڤیدیا -١٦.١٧ لەسەد. ئەمە نزیککردنەوەیەکە، چونکە مەودای ساڵانە و مانگانەی داتا بە وردی هاوتەریب نییە لەگەڵ پێناسەی ئەکادیمیدا.",
+      "گامی ٢، پاڵێوەری دۆخی بازاڕ: قازانجی ساڵانەی S&P 500 ئەرێنی و یەکسانە بە ٨.٤٨ لەسەد؛ لە ڕێژیمی دوای بازاڕی بەرزدا، تێکڕای قازانجی مانگانەی ٠.٩٣ لەسەد بە پێوانەی ساڵانەی سادە یەکسانە بە ١١.١٦ لەسەد، لە کاتێکدا ڕێژیمی داکشاو -٠.٣٧ لەسەد مانگانە واتە نەرێنی ٤.٤٤ لەسەد ساڵانە بووە.",
+      "گامی ٣، خاڵی تێکەڵ بۆ دوو پشکی گریمانەیی: پشکی الف سەدەی مۆمێنتەمی ٩٠ و سەدەی قازانجکاری ٣٠ی هەیە؛ پشکی ب سەدەی مۆمێنتەمی ٧٥ و سەدەی قازانجکاری ٨٥ی هەیە. بە کێشی یەکسان، خاڵی الف ٦٠ و خاڵی ب ٨٠یە؛ واتە پاڵێوەری بنەڕەتی براوەی نرخی لاواز لە ڕووی قازانجکارییەوە دادەبەزێنێت.",
+      "گامی ٤، کەلێنی گەشەی قازانج: جیاوازی گەشەی مەزەندەکراوی ١٧.٣ لەسەدی ٤٩٣ کۆمپانیاکە لەگەڵ ١٤.٠ لەسەدی حەوت کۆمپانیا گەورەکە یەکسانە بە ٣.٣ یەکەی سەدی؛ پاڵێوەری مۆمێنتەمی قازانج ئەم کەلێنە لە ئاستی هەر پشکێکدا دەخاتە ناو ڕیزبەندییەکەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بن",
+     "t": [
+      "داکشانی مۆمێنتەم بەزۆری لە گەڕانەوەی توندی بازاڕ دوای داکشان ڕوودەدات؛ پاڵێوەری بنەڕەتی ئەم مەترسییە لانابات و بەڕێوەبردنی گۆڕانکاریش پێویستە.",
+      "داتای بنەڕەتی بە دواکەوتنەوە بڵاودەبێتەوە؛ بەکارهێنانی ژمارەی قازانج پێش ڕێکەوتی بڵاوکردنەوەی ڕاستەقینە، لایەنگری ڕوانین بۆ داهاتوو (Look-ahead Bias) دروست دەکات.",
+      "بەشێک لە قازانجی مۆمێنتەم لە دوو ساڵی دواتردا دەگەڕێتەوە؛ ڕاگرتنی درێژخایەنی براوەکان بەو پاساوەی کە «بنەما باشە» ئاسۆی ستراتیژییەکە تێک دەدات.",
+      "ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "مۆمێنتەمم بە پێناسەی ١٢-١ و بەبێ مانگی کۆتایی ئەژمار کردووە.",
+    "داتای بنەڕەتیم تەنها دوای ڕێکەوتی بڵاوکردنەوەی ڕاستەقینە داخڵ کردووە.",
+    "بە لایەنی کەمەوە پاڵێوەرێکی قازانج و پاڵێوەرێکی قازانجکاری یان کوالێتیم هەیە.",
+    "کێشی ستراتیژییەکە لە ڕێژیمی دوای بازاڕی داکشاو و گۆڕانکاری بەرزدا کەم دەکەمەوە.",
+    "ئەنجامەکانم بە پاڵێوەر و بەبێ پاڵێوەر، دوای تێچووی مامەڵە، بەراورد کردووە."
+   ],
+   "mistakes": [
+    "بەکارهێنانی پاڵێوەری سفر و یەک کە سەبەتەکە زیاتر لە پێویست چڕ دەکاتەوە.",
+    "گوێ نەدان بە دۆخی بازاڕ لە کاتێکدا قازانجی مۆمێنتەم دوای بازاڕی داکشاو نەرێنی بووە.",
+    "یەکزانینی هەرزانی لەگەڵ کوالێتی؛ هۆکاری کوالێتی پشت بە قازانجکاری، گەشە و سەلامەتی دەبەستێت، نەک بە نرخی نزم.",
+    "گشتاندنی ئەنجامی سێ پشکی ناسراو بۆ تەواوی بازاڕ."
+   ],
+   "terms": [
+    [
+     "Momentum (12-1)",
+     "قازانجی کۆکراوەی دوازدە مانگی ڕابردوو بەبێ مانگی کۆتایی؛ پێوەری باوی ڕیزبەندی مۆمێنتەمی بڕگەیی."
+    ],
+    [
+     "Gross Profitability",
+     "قازانجی گشتی دابەشکردنی کۆی دارایی؛ پێوەری قازانجکاری بە هێزی ڕوونکردنەوەی نزیک لە بەهای دەفتەری بۆ بازاڕ."
+    ],
+    [
+     "Momentum Crash",
+     "ماوە دەگمەنەکان بەڵام بەدوای یەکەکان لە قازانجی نەرێنی توندی مۆمێنتەم کە لە دۆخی ترس و گەڕانەوەی بازاڕدا ڕوودەدات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2149,5 +2321,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:18:12+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:18:18+00:00"
+  }
  }
 }

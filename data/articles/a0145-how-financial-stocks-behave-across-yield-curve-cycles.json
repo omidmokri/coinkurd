@@ -400,6 +400,176 @@
      "سپرده‌های پایدار و کم‌هزینهٔ بانک که حساسیت ارزش بانک به غافلگیری نرخ را تغییر می‌دهند."
     ]
    ]
+  },
+  "en": {
+   "title": "Analyzing Financial Stock Behavior in Yield Curve Cycles",
+   "dek": "Understand why bank stocks are sensitive to the slope and level of the yield curve, how to identify the four 'flattening and steepening' regimes from weekly data, and what the recent decline in U.S. bank stocks means within this framework.",
+   "sections": [
+    {
+     "h": "Context: Federal Reserve Rate Hikes, the Flattest Curve in Two Years, and the Bank Bear Market",
+     "t": [
+      "The Federal Reserve raised the policy rate by a quarter of a percentage point at its December meeting, bringing it to a range of 4.00% to 4.25%. In that same week, the 10-year yield fell by 13 bp to 4.88%, and the 2-year yield decreased by 5 bp to 4.74%.",
+      "By December 18, the 10-year yield was 4.98% and the 2-year was 4.81%, and according to a Reuters report, the 2-year to 10-year spread was at its flattest level in two years. Another report described this spread in mid-December as approximately 10 bp, one step away from the first inversion since 2024, while the 3-month to 10-year spread was still positive at 45 bp. Site data also recorded the FRED 10-year yield at 5.02% on December 21.",
+      "The reaction of financial stocks was severe: the KBE (S&P Bank ETF) closed negative for a record twelve consecutive sessions, falling 13% during this period; the worst twelve days since April 2025. According to the table in the same report, the KBE was about 21.8% and the KRE (Regional Banks) 22.6% below their 52-week highs; meaning they had entered bear market territory (a decline of at least 20%).",
+      "Simultaneously, the expected earnings growth for S&P 500 financial companies for 2027 is estimated at about 7.5%, which is slower compared to 17.7% in 2026. This comes as the S&P 500 index grew by 5.22% in the week ending December 21."
+     ]
+    },
+    {
+     "h": "Concept: Maturity Transformation, Level, and Slope of the Curve",
+     "t": [
+      "The banking business is based on 'Maturity Transformation': it collects short-term deposits and liabilities and holds long-term loans and securities. Therefore, the slope of the yield curve, i.e., the distance between long-term and short-term rates, is a crude approximation of the Net Interest Margin in new lending.",
+      "However, bank stock prices are not solely dependent on future margins. An increase in the level of rates reduces the value of fixed-rate assets and increases the cost of deposits with a lag. Therefore, two effects must be separated: the 'Level' effect, which operates mainly through the valuation channel, and the 'Slope' effect, which operates through the operational profitability channel.",
+      "To analyze the cycle, we divide the weekly movement of the curve into four regimes: Bear Flattening (short rate rises more), Bull Flattening (long rate falls more), Bear Steepening, and Bull Steepening. Bear and Bull in this terminology refer to bond prices, not stocks."
+     ]
+    },
+    {
+     "h": "Research Evidence: Rate Sensitivity Depends on Maturity Gap and Deposit Structure",
+     "t": [
+      "A classic study in the Journal of Finance (1984) on a sample of commercial banks and savings and loan institutions showed that the stock returns of these institutions are correlated with interest rate changes, and the intensity of this co-movement has a positive relationship with the size of the maturity mismatch between nominal assets and liabilities. Thus, the larger the maturity gap, the more the bank's stock behaves like a position on bonds.",
+      "English, Van den Heuvel, and Zakrajšek, by identifying high-frequency data around Federal Reserve announcements, showed that bank stock prices decrease significantly after an unexpected increase in the level or slope of the yield curve, and this reaction is larger for banks that rely more on Core Deposits. This result is not consistent with the common intuition that 'steepening is always good for banks' in the short term.",
+      "Ang, Piazzesi, and Wei also showed that, contrary to previous studies, the short-term rate has greater predictive power for economic growth than any maturity spread. Recent experience also warns: the 2-year to 10-year curve remained inverted for two years from 2022 to 2024, and no recession followed."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Curve Regime Map and Financial Stock Sensitivity",
+     "t": [
+      "Step 1, determine the regime: Measure the change in the 10-year minus 2-year spread over a fixed interval (e.g., weekly) and place the sign of the level change next to it.",
+      "Step 2, identify the dominant channel: If the movement is accompanied by a monetary policy surprise, the valuation and deposit channel (evidence from English et al.) is stronger; if the movement is gradual, the profit margin channel is more important.",
+      "Step 3, select the spread relevant to the funding model: A bank funded with short-term deposits is more sensitive to the 3-month to 10-year spread than the 2-year to 10-year.",
+      "Step 4, read the market expectation for the short rate: Futures contracts have priced in an average rate of 4.64% by June 2027 against the current 4.14%; this is the pressure that may keep the short end of the curve elevated."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: Curve Regime and Sensitivity of a Hypothetical Balance Sheet",
+     "t": [
+      "Step 1, curve spread: In the week ending December 11, the spread was 0.14 percentage points, on December 16 it was 0.18, and on December 18 it was 0.17 percentage points, i.e., 17 bp.",
+      "Step 2, Federal Reserve week regime: The 10-year rate fell by 13 bp and the 2-year by 5 bp; thus the spread narrowed by 8 bp and both rates decreased. This is the definition of Bull Flattening.",
+      "Step 3, hypothetical balance sheet: For a hypothetical 1000 million USD maturity transformation desk, the annual margin with a 17 bp spread is 1.7 million USD; if funding is 3-month and the 45 bp spread is the benchmark, it is 4.5 million USD. Choosing the right spread changes the profit estimate by more than double.",
+      "Step 4, hypothetical scenario: If the short rate rises by 0.50 percentage points in accordance with futures contracts and the long rate remains constant, the 17 bp spread reaches negative 33 bp; this inversion is a sensitivity exercise, not a forecast.",
+      "Step 5, relative performance: The KBE has diverged from its 52-week high by about 10.8 percentage points more than the S&P 500, and the slowdown in expected earnings growth for financial companies is 10.2 percentage points. The simple average of the KBE's daily decline over the twelve sessions has also been about 1.08%."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "“Crises begin less from a shortage of money than from a shortage of time; when debt is short-term and assets long-term, any small storm can become a rollover crisis.” — Omid Dabbaghchi Mokri",
+      "The curve spread is a macro index, and each bank's balance sheet (maturity gap, share of core deposits, rate hedging) changes its effect; generalizing a regime to all financial stocks is a common error. The sensitivity of banks reliant on core deposits to rate surprises has been reported as higher.",
+      "Curve inversion is not a definitive signal of recession, and the 2022 to 2024 period is a counterexample; any trading rule based on a fixed spread threshold has overfitting risk. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record the level change and the slope change of the curve separately.",
+    "Determine the weekly regime (flat/steep, bull/bear) using 2-year and 10-year data.",
+    "Select the spread proportional to the bank's funding model (3-month or 2-year).",
+    "Separate monetary policy surprises from gradual curve movement.",
+    "Incorporate futures contract expectations for the short-term rate into scenarios."
+   ],
+   "mistakes": [
+    "Assuming that curve steepening is always positive for bank stocks.",
+    "Using the 2-year to 10-year spread for a bank funded with short-term deposits.",
+    "Interpreting curve inversion as a definitive recession.",
+    "Ignoring the balance sheet maturity gap when estimating stock sensitivity."
+   ],
+   "terms": [
+    [
+     "Maturity Transformation",
+     "Short-term funding to hold long-term assets; the primary source of bank stock sensitivity to interest rates."
+    ],
+    [
+     "Bull Flattening",
+     "The narrowing of the long and short rate spread while rates are falling and the long rate falls more."
+    ],
+    [
+     "Core Deposits",
+     "The bank's stable, low-cost deposits that change the sensitivity of the bank's value to rate surprises."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکاری ڕەفتاری پشکی دارایی لە سووڕەکانی چەماوەی سووددا",
+   "dek": "تێبگە کە بۆچی پشکی بانکەکان هەستیارە بە لێژی و ئاستی چەماوەی سوود، چۆن چوار دۆخی «تەختبوون و لێژبوون» لە داتای هەفتانەدا دەستنیشان بکەین، و دابەزینی ئەم دواییەی پشکی بانکی ئەمریکا لەم چوارچێوەیەدا چی دەگەیەنێت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بەرزکردنەوەی سوودی فیدراڵ ڕیزێڤ، تەختترین چەماوەی دوو ساڵی ڕابردوو و بازاڕی دابەزیوی بانکەکان",
+     "t": [
+      "فیدراڵ ڕیزێڤ لە کۆبوونەوەی دیسەمبەردا ڕێژەی سوودی سیاسەتی بە چارەکێکی یەکەی سەدی بەرزکردەوە و گەیاندیە مەودای 4.00 بۆ 4.25 لەسەد. لە هەمان هەفتەدا سوودی دەی ساڵە 13 خاڵی بنەڕەتی دابەزی و گەیشتە 4.88 لەسەد و سوودی دوو ساڵە 5 خاڵی بنەڕەتی کەم بووەوە و گەیشتە 4.74 لەسەد.",
+      "تا 18ی دیسەمبەر سوودی دەی ساڵە 4.98 و دوو ساڵە 4.81 لەسەد بوو و بەپێی ڕاپۆرتی ڕۆیتەرز، جیاوازیی دوو ساڵە تا دەی ساڵە تەختترین دۆخی دوو ساڵی ڕابردووی هەبوو. ڕاپۆرتێکی دیکە ئەم جیاوازییەی لە ناوەڕاستی دیسەمبەردا بە نزیکەی 10 خاڵی بنەڕەتی و هەنگاوێک بەرەو یەکەم پێچەوانەبوونەوە لە 2024 وەسف کرد، لە کاتێکدا جیاوازیی سێ مانگە تا دەی ساڵە هێشتا 45 خاڵی بنەڕەتی ئەرێنی بوو. داتای سایتەکەش سوودی دەی ساڵەی FRED-ی لە 21ی دیسەمبەردا 5.02 لەسەد تۆمار کردووە.",
+      "کاردانەوەی پشکی دارایی توند بوو: سندوقی KBE (پشکی بانکی S&P) بۆ ڕیکۆردی دوازدە دانیشتنی بەدوای یەک نەرێنی داخرا و لەم ماوەیەدا 13 لەسەد دابەزی؛ خراپترین دوازدە ڕۆژ لە نیسانی 2025. بەپێی خشتەی هەمان ڕاپۆرت، KBE نزیکەی 21.8 و KRE (بانکە هەرێمییەکان) 22.6 لەسەد لە خوارەوەی لووتکەی 52 هەفتەیی بوون؛ واتە چوونەتە ناو قەڵەمڕەوی بازاڕی دابەزیو (دابەزینی لانیکەم 20 لەسەد).",
+      "هاوکات، گەشەی قازانجی چاوەڕوانکراوی کۆمپانیا داراییەکانی S&P 500 بۆ 2027 نزیکەی 7.5 لەسەد مەزەندە کراوە کە بەرامبەر بە 17.7 لەسەد لە 2026 خاوترە. ئەمە لە کاتێکدایە کە پێنوێنی S&P 500 لە هەفتەی کۆتاییهاتوو بە 21ی دیسەمبەر 5.22 لەسەد گەشەی کرد."
+     ]
+    },
+    {
+     "h": "چەمک: گۆڕینی ماوەی پێگەیشتن، ئاست و لێژی چەماوە",
+     "t": [
+      "کاروباری بانک لەسەر «گۆڕینی ماوەی پێگەیشتن» (Maturity Transformation) دامەزراوە: سپاردە و قەرزی کورتخایەن کۆدەکاتەوە و قەرز و بەڵگەنامەی درێژخایەن ڕادەگرێت. کەواتە لێژی چەماوەی سوود، واتە جیاوازیی سوودی درێژخایەن و کورتخایەن، مەزەندەیەکی خاوی حاشییەی پوختی سوود (Net Interest Margin) لە قەرزدانەوەی نوێدایە.",
+      "بەڵام نرخی پشکی بانک تەنیا شوێنکەوتووی حاشییەی داهاتوو نییە. بەرزبوونەوەی ئاستی سوودەکان بەهای داراییەکانی خاوەن سوودی جێگیر کەم دەکاتەوە و تێچووی سپاردە بە دواکەوتنەوە بەرز دەکاتەوە. کەواتە دەبێت دوو کاریگەری جیا بکەینەوە: کاریگەری «ئاست» (Level) کە بە پلەی یەکەم لە ڕێگەی کەناڵی نرخاندنەوە کار دەکات و کاریگەری «لێژی» (Slope) کە لە ڕێگەی کەناڵی قازانجی کارکردنەوەیە.",
+      "بۆ شیکاری سووڕ، جوڵەی هەفتانەی چەماوەکە دابەش دەکەین بۆ چوار دۆخ: تەختبوونی دابەزیو (Bear Flattening، سوودی کورت زیاتر بەرز دەبێتەوە)، تەختبوونی بەرزبووەوە (Bull Flattening، سوودی درێژ زیاتر دادەبەزێت)، لێژبوونی دابەزیو و لێژبوونی بەرزبووەوە. دابەزیو و بەرزبووەوە لەم زاراوەیەدا ئاماژەیە بۆ نرخی بەڵگەنامەکان، نەک پشکەکان."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: هەستیاری بە سوود شوێنکەوتووی کەلێنی ماوەی پێگەیشتن و پێکهاتەی سپاردەیە",
+     "t": [
+      "توێژینەوەیەکی کلاسیک لە Journal of Finance (1984) لەسەر نموونەیەک لە بانکە بازرگانییەکان و دامەزراوەکانی پاشەکەوت و قەرز نیشانی دا قازانجی پشکی ئەم دامەزراوانە لەگەڵ گۆڕانکارییەکانی سوودی بانکی هاوڕێژەیە و توندی ئەم هاوجوڵییە لەگەڵ قەبارەی جیاوازیی ماوەی پێگەیشتن لە نێوان داراییەکان و قەرزە ئەسمییەکان پەیوەندیی ئەرێنی هەیە. کەواتە هەرچەند کەلێنی ماوەی پێگەیشتن گەورەتر بێت، پشکی بانک زیاتر وەک پێگەیەک لەسەر بەڵگەنامەکان ڕەفتار دەکات.",
+      "ئینگلیش، ڤان دێن هووڤڵ و زاکارایشک بە دەستنیشانکردنی جوڵەی دووبارە لە دەوروبەری ڕاگەیەندراوەکانی فیدراڵ ڕیزێڤ نیشانیان دا نرخی پشکی بانکەکان دوای بەرزبوونەوەی چاوەڕواننەکراوی ئاست یان لێژی چەماوەی سوود بە شێوەیەکی بەرچاو دادەبەزێت و ئەم کاردانەوەیە بۆ ئەو بانکانەی زیاتر پشت بە سپاردەی بنەڕەتی (Core Deposits) دەبەستن، گەورەترە. ئەم ئەنجامە لەگەڵ تێگەیشتنی باوی «لێژبوون هەمیشە بە قازانجی بانکە» لە کورتخایەندا گونجاو نییە.",
+      "ئانگ، پیاتزی و ڤی-ش نیشانیان دا بە پێچەوانەی توێژینەوەکانی پێشوو، سوودی کورتخایەن هێزی پێشبینیکردنی زیاتری بۆ گەشەی ئابووری هەیە لە هەر جیاوازییەکی ماوەی پێگەیشتن. ئەزموونی ئەم دواییەش هۆشداری دەدات: چەماوەی دوو ساڵە تا دەی ساڵە لە 2022 تا 2024 دوو ساڵ پێچەوانە مایەوە و هیچ پاشەکشەیەکی ئابووری لێ نەکەوتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: نەخشەی دۆخی چەماوە و هەستیاری پشکی دارایی",
+     "t": [
+      "هەنگاوی یەکەم، دۆخەکە دیاری بکە: گۆڕانی جیاوازیی دەی ساڵە کەمکردنەوەی دوو ساڵە لە ماوەیەکی جێگیردا (بۆ نموونە هەفتانە) بپێوە و نیشانەی گۆڕانی ئاستەکە لە تەنیشتی دابنێ.",
+      "هەنگاوی دووەم، کەناڵی زاڵ دەستنیشان بکە: ئەگەر جوڵەکە لەگەڵ سەرسوڕمانی سیاسەتی دراودا بێت، کەناڵی نرخاندن و سپاردە (بەڵگەی ئینگلیش و هاوکاران) بەهێزترە؛ ئەگەر جوڵەکە هێواشە، کەناڵی حاشییەی قازانج گرنگی زیاتری هەیە.",
+      "هەنگاوی سێیەم، جیاوازیی پەیوەندیدار بە مۆدێلی دابینکردنی دارایی هەڵبژێرە: بانکێک کە بە سپاردەی کورتخایەن دابینکردنی دارایی دەکرێت، هەستیارترە بە جیاوازیی سێ مانگە تا دەی ساڵە وەک لە دوو ساڵە تا دەی ساڵە.",
+      "هەنگاوی چوارەم، چاوەڕوانی بازاڕ بۆ سوودی کورت بخوێنەرەوە: گرێبەستەکانی داهاتوو تێکڕای سوودی 4.64 لەسەدیان تا ژوئەنی 2027 بەرامبەر بە 4.14 لەسەدی ئێستا نرخاندووە؛ ئەمە هەمان ئەو گوشارەیە کە ڕەنگە سەری کورتی چەماوەکە بەرز ڕابگرێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: دۆخی چەماوە و هەستیاری ترازنامەیەکی گریمانەیی",
+     "t": [
+      "هەنگاوی 1، جیاوازیی چەماوە: لە هەفتەی کۆتاییهاتوو بە 11ی دیسەمبەر جیاوازییەکە 0.14 یەکەی سەدی، لە 16ی دیسەمبەر 0.18 و لە 18ی دیسەمبەر 0.17 یەکەی سەدی واتە 17 خاڵی بنەڕەتی بوو.",
+      "هەنگاوی 2، دۆخی هەفتەی فیدراڵ ڕیزێڤ: سوودی دەی ساڵە 13 و دوو ساڵە 5 خاڵی بنەڕەتی دابەزی؛ کەواتە جیاوازییەکە 8 خاڵی بنەڕەتی بچووکتر بووەوە و هەردوو سوودەکە دابەزی. ئەمە پێناسەی تەختبوونی بەرزبووەوە (Bull Flattening)ـە.",
+      "هەنگاوی 3، ترازنامەی گریمانەیی: بۆ دەفتەری گۆڕینی ماوەی پێگەیشتنی گریمانەیی 1000 ملیۆن دۆلاری، حاشییەی ساڵانە بە جیاوازیی 17 خاڵی بنەڕەتی یەکسانە بە 1.7 ملیۆن دۆلار؛ ئەگەر دابینکردنی دارایی سێ مانگە بێت و جیاوازیی 45 خاڵی بنەڕەتی پێوەر بێت، 4.5 ملیۆن دۆلار. هەڵبژاردنی جیاوازیی دروست، مەزەندەی قازانج زیاتر لە دوو هێندەی گۆڕانکارییەکە دەگۆڕێت.",
+      "هەنگاوی 4، سیناریۆی گریمانەیی: ئەگەر سوودی کورت بەپێی گرێبەستەکانی داهاتوو 0.50 یەکەی سەدی بەرز ببێتەوە و سوودی درێژ جێگیر بمێنێتەوە، جیاوازیی 17 خاڵی بنەڕەتی دەگاتە نەرێنی 33 خاڵی بنەڕەتی؛ ئەم پێچەوانەبوونەوەیە مەشقی هەستیارییە، نەک پێشبینی.",
+      "هەنگاوی 5، ئەنجامی ڕێژەیی: KBE نزیکەی 10.8 یەکەی سەدی زیاتر لە S&P 500 لە لووتکەی 52 هەفتەیی دوور کەوتووەتەوە و خاوبوونەوەی گەشەی قازانجی چاوەڕوانکراوی کۆمپانیا داراییەکان 10.2 یەکەی سەدییە. تێکڕای سادەی دابەزینی ڕۆژانەی KBE لە دوازدە دانیشتنەکەشدا نزیکەی 1.08 لەسەد بووە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "«قەیرانەکان کەمتر لە کەمیی پارەوە دەست پێدەکەن و زیاتر لە کەمیی کاتەوە؛ کاتێک قەرز کورتخایەن و دارایی درێژخایەن بێت، هەر تۆفانێکی بچووک دەتوانێت ببێتە قەیرانی نوێکردنەوەی قەرز.» — ئومێد دەباغچی مکری",
+      "جیاوازیی چەماوە پێنوێنێکی گشتییە و ترازنامەی هەر بانکێک (کەلێنی ماوەی پێگەیشتن، پشکی سپاردەی بنەڕەتی، داپۆشینی مەترسی سوود) کاریگەرییەکەی دەگۆڕێت؛ گشتاندنی دۆخێک بۆ هەموو پشکە داراییەکان هەڵەیەکی باوە. هەستیاری بانکە پشت بەستووەکان بە سپاردەی بنەڕەتی بۆ سەرسوڕمانی سوود زیاتر ڕاپۆرت کراوە.",
+      "پێچەوانەبوونی چەماوە ئاماژەی یەکلاکەرەوەی پاشەکشەی ئابووری نییە و ماوەی 2022 تا 2024 نموونەی پێچەوانەی ئەوەیە؛ هەر یاسایەکی مامەڵەکردن کە لەسەر ئاستێکی جێگیری جیاوازی دامەزرابێت، مەترسی زێدە-گونجانی (overfitting) هەیە. ئەم بابەتە فێرکارییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "گۆڕانی ئاست و گۆڕانی لێژی چەماوە بە جیا تۆمار بکە.",
+    "دۆخی هەفتانە (تەخت/لێژ، بەرزبووەوە/دابەزیو) بە داتای دوو ساڵە و دەی ساڵە دیاری بکە.",
+    "جیاوازیی گونجاو لەگەڵ مۆدێلی دابینکردنی دارایی بانک (سێ مانگە یان دوو ساڵە) هەڵبژێرە.",
+    "سەرسوڕمانی سیاسەتی دراو لە جوڵەی هێواشی چەماوە جیا بکەرەوە.",
+    "چاوەڕوانی گرێبەستەکانی داهاتوو بۆ سوودی کورتخایەن لە سیناریۆکاندا دابنێ."
+   ],
+   "mistakes": [
+    "گریمانەی ئەوەی کە لێژبوونی چەماوە هەمیشە بۆ پشکی بانک ئەرێنییە.",
+    "بەکارهێنانی جیاوازیی دوو ساڵە تا دەی ساڵە بۆ بانکێک کە بە سپاردەی کورت دابینکردنی دارایی دەکرێت.",
+    "لێکدانەوەی پێچەوانەبوونی چەماوە وەک پاشەکشەی ئابووری یەکلاکەرەوە.",
+    "پشتگوێخستنی کەلێنی ماوەی پێگەیشتنی ترازنامە لە مەزەندەکردنی هەستیاری پشک."
+   ],
+   "terms": [
+    [
+     "Maturity Transformation",
+     "دابینکردنی دارایی کورتخایەن بۆ ڕاگرتنی دارایی درێژخایەن؛ سەرچاوەی سەرەکی هەستیاری پشکی بانک بە سوودی بانکی."
+    ],
+    [
+     "Bull Flattening",
+     "کەمبوونەوەی جیاوازیی سوودی درێژ و کورت لە کاتێکدا سوودەکان دادەبەزن و سوودی درێژ زیاتر دادەبەزێت."
+    ],
+    [
+     "Core Deposits",
+     "سپاردە جێگیر و کەم تێچووەکانی بانک کە هەستیاری بەهای بانک بە سەرسوڕمانی سوود دەگۆڕن."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1586,5 +1756,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:13+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:18+00:00"
+  }
  }
 }

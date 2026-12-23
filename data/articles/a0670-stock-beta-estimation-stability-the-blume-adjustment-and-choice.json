@@ -448,6 +448,176 @@
      "تغییر واقعی پارامترهای یک فرایند در طول زمان، که برآورد با دادهٔ گذشته را کم‌اعتبار می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Stock Beta: Estimation Stability, Blume Adjustment, and Data Period Selection",
+   "dek": "A theoretical and practical guide to stock beta estimation: why raw beta reverts toward one from one period to the next, how the Blume adjustment and the Vasicek Bayesian estimator mitigate this error, and how the length and frequency of estimation data affect the accuracy and stability of the final figure; using NVIDIA, Apple, and S&P 500 data from December 2026.",
+   "sections": [
+    {
+     "h": "Context: An index where three stocks account for 21% of its value",
+     "t": [
+      "In October 2026, three companies—NVIDIA, Apple, and Microsoft—collectively accounted for 21% of the S&P 500, nearly double the previous three-stock record of 13% in the 1980s; weights in the SPY ETF were 8.63% for NVIDIA, 7.25% for Apple, and 5.82% for Microsoft. When a stock has such a high weight in an index, a portion of the \"market\" is the stock itself, and its estimated beta relative to the index is potentially influenced by this overlap.",
+      "Recent market behavior also demonstrates the instability of sensitivities: the KBE banking ETF fell 13% over 12 consecutive sessions and was 21.8% below its 52-week high by mid-December, while the S&P 500 was only 11.0% off its high. Micron's stock also rose 7.6% on its earnings report day and fell 4.3% after hours.",
+      "On December 21, the S&P 500 closed at 7349.16, NVIDIA at $141.44, and Apple at $342.01. These same data points in the example section show how much the choice of data period can shift the beta figure."
+     ]
+    },
+    {
+     "h": "Concept: Beta is a statistical estimate, not a fixed company characteristic",
+     "t": [
+      "Beta is the slope of the regression of stock returns on market returns: the ratio of the covariance of stock and market returns to the variance of the market. The resulting figure is an estimate with sampling error, and its standard error increases as the sample size shrinks or the firm-specific volatility increases.",
+      "Blume (1975) and Vasicek (1973) refined the \"statistical artifact\" argument with the concept of a Bayesian prior distribution: company betas are distributed around one and generally fall between zero and two; thus, very large or very small estimates likely derive part of their magnitude from measurement error. Using this prior information in a Bayesian estimator should eliminate the measurement error bias.",
+      "The common adjustment in data services, known as the Blume adjustment or Bloomberg adjustment, sets the adjusted beta equal to 0.67 times the regression beta plus 0.33 times one; meaning two-thirds weight is given to the data and one-third to the market mean."
+     ]
+    },
+    {
+     "h": "Research evidence: Reversion to one, partly real and partly statistical",
+     "t": [
+      "Blume (1975) showed that in successive subsamples, beta estimates tend toward one, and the primary reason is the real non-stationarity of betas, not merely \"order bias\"; measurement error explains less than half of the observed convergence. Thus, part of the reversion to one is a real change in firm risk.",
+      "Klemkosky and Martin (1989) refined the common finding: extreme betas do move toward the mean, but betas near the mean in one period move away from the mean in the next, and the total distribution of betas is approximately stationary over time. This means a uniform adjustment for all stocks is a crude approximation.",
+      "Patton and Verardo (2012) showed that stock beta increases on earnings announcement days and reverts to the mean level two to five days later, with the increase being larger for announcements with greater surprises. Frazzini and Pedersen (2014) also showed that when funding liquidity risk increases, betas compress toward one. Both findings suggest that beta is dependent on events and market regimes."
+     ]
+    },
+    {
+     "h": "Analytical framework: Data period and frequency selection",
+     "t": [
+      "Window length: A long window reduces sampling error, but if the true beta has changed, it makes the estimate dependent on a past that is no longer representative; the same non-stationarity reported by Blume.",
+      "Frequency: Daily data provides more observations but is sensitive to low-volume trading and differences in closing times; weekly or monthly data has less noise but creates a smaller sample.",
+      "Events: Mark earnings announcement days separately; the beta on these days is higher, and their inclusion or exclusion should be deliberate.",
+      "Adjustment: Report the raw beta alongside the adjusted beta and the confidence interval, not in isolation."
+     ]
+    },
+    {
+     "h": "Example using today's data: Simple ratios, Blume adjustment, and Vasicek",
+     "t": [
+      "Step 1, the ratio of NVIDIA returns to S&P 500 returns over four horizons, as a \"single-observation beta\": one day 0.16 over 0.66 equals 0.24; one week 14.42 over 5.22 equals 2.76; one month -3.11 over 2.42 equals -1.29; one year -18.78 over 8.48 equals -2.21. Four numbers with four different signs and magnitudes show that one observation provides no estimate and the choice of horizon determines the result.",
+      "Step 2, the same process for Apple: one week 2.81 over 5.22 equals 0.54 and one year 25.65 over 8.48 equals 3.02. A true regression must be performed on tens or hundreds of observations of the same frequency.",
+      "Step 3, sampling error: With a hypothetical ratio of 1.5 between firm-specific volatility and market volatility, the standard error of beta with 36 monthly observations (square root of 36 equals 6) is about 0.25, and with 144 observations (square root of 144 equals 12) it is about 0.125. The approximate two-standard-error interval for 36 months from a hypothetical beta of 1.8 is from 1.3 to 2.3.",
+      "Step 4, Blume adjustment on a hypothetical raw beta of 1.8: the result is 1.536. For a hypothetical raw beta of 0.5, the result is 0.665; both have been pulled toward one.",
+      "Step 5, Vasicek Bayesian estimator: With a hypothetical prior mean of 1 and standard deviation of 0.5 (variance 0.25) and a standard error of 0.25 (variance 0.0625), the data weight is 0.8 and the posterior beta is 1.64; with 144 observations and an error of 0.125, the data weight reaches 0.94 and the beta reaches 1.75. Unlike the fixed 0.67 coefficient, the Vasicek weight changes with the precision of the estimate."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "“A precise number lends false credibility to a vague forecast; a price target with two decimal places speaks more of showmanship than of confidence.” — Omid Dabbaghchi Mokri. A beta of 1.536 with three decimal places, when its confidence interval is from 1.3 to 2.3, carries this exact risk.",
+      "The Blume adjustment has a fixed coefficient that is the same for all stocks, while Klemkosky and Martin's evidence shows that betas near the mean may move away. In a concentrated index where three stocks make up 21% of it, the beta of these stocks relative to the index measures a part of themselves.",
+      "Beta only shows linear systematic risk and changes during liquidity stress regimes; no number in this article is a return forecast. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Has beta been estimated by regressing on a sufficient number of observations of the same frequency?",
+    "Have the standard error and confidence interval of the beta been reported?",
+    "Have earnings announcement days been marked?",
+    "Have the raw and adjusted betas been presented together?",
+    "Has the effect of the stock's own weight in the reference index been examined?",
+    "Has the stability of beta been tested in successive sub-windows?"
+   ],
+   "mistakes": [
+    "Dividing the return of one period by the market return and calling it beta.",
+    "Using a very long window without testing for structural change.",
+    "Applying a 0.67 and 0.33 adjustment without regard for the estimation precision of each stock.",
+    "Ignoring the temporary increase in beta on earnings announcement days."
+   ],
+   "terms": [
+    [
+     "Blume Adjustment",
+     "Adjusting the raw beta toward one with a fixed weight; in the common version, two-thirds regression beta and one-third the number one."
+    ],
+    [
+     "Vasicek Beta",
+     "A Bayesian estimator that weights the raw beta and the cross-sectional mean in proportion to the precision of each."
+    ],
+    [
+     "Non-stationarity",
+     "The real change in the parameters of a process over time, which invalidates estimation using past data."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "بەتای پشک: جێگیریی خەمڵاندن، ڕێکخستنی بلوم و هەڵبژاردنی ماوەی داتا",
+   "dek": "ڕێبەرێکی تیۆری و کردەیی بۆ خەمڵاندنی بەتای پشک: بۆچی بەتای خاو لە ماوەیەکەوە بۆ ماوەیەکی تر بەرەو یەک دەگەڕێتەوە، ڕێکخستنی بلوم و خەمڵێنەری بەیزی واسیچک چۆن ئەم هەڵەیە کەم دەکەنەوە، و درێژی و فرێکوێنسی داتای خەمڵاندن چ کاریگەرییەکی لەسەر وردی و جێگیریی ژمارەی کۆتایی هەیە؛ بە بەکارهێنانی داتاکانی ئێنڤیدیا، ئەپڵ و S&P 500 لە کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ئەو پێوەرەی کە سێ پشک 21 لەسەدی پێکدەهێنن",
+     "t": [
+      "لە تشرینی یەکەمی 2026دا، سێ کۆمپانیای ئێنڤیدیا، ئەپڵ و مایکرۆسۆفت پێکەوە 21 لەسەدی پێوەری S&P 500-یان پێکدەهێنا، کە نزیکەی دوو هێندەی پێوانەی پێشووی سێ پشکەکە بوو کە 13 لەسەد بوو لە دەیەی 1980؛ کێشەکان لە سندوقی SPY بۆ ئێنڤیدیا 8.63، ئەپڵ 7.25 و مایکرۆسۆفت 5.82 لەسەد بوو. کاتێک پشکێک تا ئەم ڕادەیە لە پێوەرەکەدا کێشی هەیە، بەشێک لە «بازاڕ» خۆی ئەو پشکەیە و ئەو بەتایەی بۆی خەمڵێنراوە بەرامبەر بە پێوەرەکە بە شێوەیەکی سروشتی دەکەوێتە ژێر کاریگەریی ئەم هاوبەشییەوە.",
+      "ڕەفتاری ئەم دواییەی بازاڕیش نائەستەمیی هەستیارییەکان نیشان دەدات: سندوقی بانکی KBE لە 12 دانیشتنی بەدوای یەکدا 13 لەسەد دابەزی و تا ناوەڕاستی کانوونی یەکەم 21.8 لەسەد لە خوار لوتکەی 52 هەفتەیی بوو، لە کاتێکدا S&P 500 تەنها 11.0 لەسەد لە لوتکەکەی دوور بوو. پشکی مایکرۆنیش لە ڕۆژی ڕاگەیاندنی قازانج 7.6 لەسەد بەرز بووەوە و دوای بازاڕ 4.3 لەسەد دابەزی.",
+      "لە 21ی کانوونی یەکەم S&P 500 لەسەر 7349.16، ئێنڤیدیا لەسەر 141.44 دۆلار و ئەپڵ لەسەر 342.01 دۆلار داخران. هەر ئەم داتایانە لە بەشی نموونەدا نیشان دەدەن کە هەڵبژاردنی ماوەی داتا تا چەند دەتوانێت ژمارەی بەتا بگۆڕێت."
+     ]
+    },
+    {
+     "h": "چەمک: بەتا خەمڵاندنێکی ئامارییە، نەک تایبەتمەندییەکی جێگیری کۆمپانیا",
+     "t": [
+      "بەتا لاریی ڕێگرێسیۆنی گەڕانەوەی پشکە لەسەر گەڕانەوەی بازاڕ: ڕێژەی کۆڤاریانسی گەڕانەوەی پشک و بازاڕ بۆ ڤاریانسی بازاڕ. ژمارەی بەدەستهاتوو خەمڵاندنێکە بە هەڵەی نموونەوەرگرتن و هەڵەی ستانداردەکەی بە بچووکبوونەوەی نموونە یان گەورەبوونی نائارامیی تایبەتی کۆمپانیا گەورەتر دەبێت.",
+      "بلوم (1975) و واسیچک (1973) پاساوی «دەستکردی ئاماری»-یان بە چەمکی دابەشبوونی پێشینەی بەیزی ڕوون کردەوە: بەتاکانی کۆمپانیاکان بە دەوری ژمارە یەکدا دابەش بوون و بەگشتی لە نێوان سفر و دوودان؛ کەواتە خەمڵاندنە زۆر گەورەکان یان زۆر بچووکەکان ئەگەری هەیە بەشێک لە گەورەیییەکەیان لە هەڵەی پێوانەکردنەوە وەرگرتبێت. بەکارهێنانی ئەم زانیارییە پێشینانە لە خەمڵێنەرێکی بەیزی دەبێت لادانی هەڵەی پێوانەکردن بسڕێتەوە.",
+      "ڕێکخستنی باو لە خزمەتگوزارییەکانی داتادا، کە بە ڕێکخستنی بلوم یان ڕێکخستنی بلومبێرگ ناسراوە، بەتای ڕێکخراو یەکسان دەکات بە 0.67 هێندەی بەتای ڕێگرێسیۆنی بە زیادکردنی 0.33 هێندەی ژمارە یەک؛ واتە دوو لەسەر سێی کێش بۆ داتا و یەک لەسەر سێ بۆ تێکڕای بازاڕ."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: گەڕانەوە بۆ یەک، بەشێکی ڕاستەقینەیە و بەشێکی ئاماری",
+     "t": [
+      "بلوم (1975) نیشانی دا لە ژێرنموونە بەدوای یەکەکاندا خەمڵاندنی بەتا بەرەو یەک دەچێت و هۆکاری سەرەکیی ئەوە نائەستەمیی ڕاستەقینەی بەتاکانە، نەک تەنها «لادانی ڕیزبەندی»؛ هەڵەی پێوانەکردن کەمتر لە نیوەی ئەو یەکگرتنەی بینراوە ڕوون دەکاتەوە. کەواتە بەشێک لە گەڕانەوە بۆ یەک گۆڕانی ڕاستەقینەی مەترسیی کۆمپانیاکانە.",
+      "کێڵب و ڕۆدریگز (1989) دۆزینەوە باوەکەیان وردتر کردەوە: بەتاکانی سنووری بەڕاستی بەرەو تێکڕا دەجوڵێن، بەڵام بەتاکانی نزیک تێکڕا لە ماوەیەکدا لە ماوەی دواتردا لە تێکڕا دوور دەکەونەوە و دابەشبوونی گشتیی بەتاکان بە درێژایی کات نزیکەی جێگیرە. ئەمە واتە ڕێکخستنی یەکسان بۆ هەموو پشکەکان، خەمڵاندنێکی خاوە.",
+      "پاتۆن و ڤێراردۆ (2012) نیشانیان دا بەتای پشک لە ڕۆژی ڕاگەیاندنی قازانج بەرز دەبێتەوە و دوو بۆ پێنج ڕۆژ دواتر بۆ ئاستی تێکڕا دەگەڕێتەوە و بەرزبوونەوەکە لە ڕاگەیاندنەکان بە شۆکی گەورەتردا زیاترە. فرازینی و پێدەرسن (2014)یش نیشانیان دا کاتێک مەترسیی نەختینەیی دابینکردنی دارایی بەرز دەبێتەوە، بەتاکان بەرەو یەک دەپەستێورێن. هەردوو دۆزینەوەکە دەڵێن بەتا بە ڕووداو و ڕژێمی بازاڕەوە بەندە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: هەڵبژاردنی ماوە و فرێکوێنسی داتا",
+     "t": [
+      "درێژیی پەنجەرە: پەنجەرەی درێژ هەڵەی نموونەوەرگرتن کەم دەکاتەوە بەڵام ئەگەر بەتای ڕاستەقینە گۆڕابێت، خەمڵاندنەکە بە ڕابردوویەکەوە دەبەستێتەوە کە ئیتر نوێنەر نییە؛ هەمان نائەستەمی کە بلوم ڕاپۆرتی کرد.",
+      "فرێکوێنسی: داتای ڕۆژانە بینینی زیاتر دەدات بەڵام بە مامەڵە کەم قەبارەکان و جیاوازیی کاتی داخستن هەستیارە؛ داتای هەفتانە یان مانگانە ژاوەژاوی کەمتری هەیە بەڵام نموونەیەکی بچووکتر دروست دەکات.",
+      "ڕووداوەکان: ڕۆژەکانی ڕاگەیاندنی قازانج بە جیا نیشانە بکەن؛ بەتای ئەم ڕۆژانە بەرزترە و سڕینەوە یان هێشتنەوەیان دەبێت بە ئاگاییەوە بێت.",
+      "ڕێکخستن: بەتای خاو لەگەڵ بەتای ڕێکخراو و مەودای متمانە ڕاپۆرت بکەن، نەک بە تەنها."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ڕێژە سادەکان، ڕێکخستنی بلوم و واسیچک",
+     "t": [
+      "هەنگاوی 1، ڕێژەی گەڕانەوەی ئێنڤیدیا بۆ S&P 500 لە چوار ئاسۆدا، وەک «بەتای تاک-بینین»: یەک ڕۆژ 0.16 بەسەر 0.66 یەکسانە بە 0.24؛ یەک هەفتە 14.42 بەسەر 5.22 یەکسانە بە 2.76؛ یەک مانگ 3.11- بەسەر 2.42 یەکسانە بە 1.29-؛ یەک ساڵ 18.78- بەسەر 8.48 یەکسانە بە 2.21-. چوار ژمارە بە چوار نیشانە و قەبارەی جیاواز نیشان دەدات یەک بینین هیچ خەمڵاندنێک دروست ناکات و هەڵبژاردنی ئاسۆ، ئەنجامەکە دروست دەکات.",
+      "هەنگاوی 2، هەمان کار بۆ ئەپڵ: یەک هەفتە 2.81 بەسەر 5.22 یەکسانە بە 0.54 و یەک ساڵ 25.65 بەسەر 8.48 یەکسانە بە 3.02. ڕێگرێسیۆنی ڕاستەقینە دەبێت لەسەر دەیان یان سەدان بینینی هاوفرێکوێنسی ئەنجام بدرێت.",
+      "هەنگاوی 3، هەڵەی نموونەوەرگرتن: بە ڕێژەی گریمانەیی 1.5 لە نێوان نائارامیی تایبەتی پشک و نائارامیی بازاڕ، هەڵەی ستانداردی بەتا بە 36 بینینی مانگانە (ڕەگی 36 یەکسانە بە 6) نزیکەی 0.25 و بە 144 بینین (ڕەگی 144 یەکسانە بە 12) نزیکەی 0.125ە. مەودای نزیکەی دوو هەڵەی ستاندارد بۆ 36 مانگ لە بەتای 1.8ی گریمانەیی، لە 1.3 بۆ 2.3یە.",
+      "هەنگاوی 4، ڕێکخستنی بلوم لەسەر بەتای خاوی گریمانەیی 1.8: ئەنجام 1.536ە. بۆ بەتای خاوی گریمانەیی 0.5 ئەنجام 0.665 دەبێت؛ هەردووکیان بەرەو یەک کێشراون.",
+      "هەنگاوی 5، خەمڵێنەری بەیزی واسیچک: بە پێشینەی گریمانەیی تێکڕای 1 و لادانی ستانداردی 0.5 (ڤاریانسی 0.25) و هەڵەی ستانداردی 0.25 (ڤاریانسی 0.0625)، کێشی داتا 0.8 و بەتای پاشین 1.64ە؛ بە 144 بینین و هەڵەی 0.125 کێشی داتا بۆ 0.94 و بەتا بۆ 1.75 دەگات. بە پێچەوانەی کۆێفیسیێنتی جێگیری 0.67، کێشی واسیچک بە وردیی خەمڵاندن دەگۆڕێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "«ژمارەی ورد متمانەی درۆینە دەداتە پێشبینیی تەمومژاوی؛ ئامانجێکی نرخ بە دوو ژمارە دوای خاڵی دەیی، زیاتر لە دڵنیایی، هەواڵی نمایش دەدات.» — ئومێد دەباغچی مکری. بەتای 1.536 بە سێ ژمارەی پاش فاریزە، کاتێک مەودای متمانەکەی لە 1.3 بۆ 2.3یە، هەمان مەترسیی هەیە.",
+      "ڕێکخستنی بلوم کۆێفیسیێنتێکی جێگیری هەیە کە بۆ هەموو پشکەکان یەکسانە، لە کاتێکدا بەڵگەکانی کێڵب و ڕۆدریگز نیشان دەدات بەتاکانی نزیک تێکڕا لەوانەیە دوور بکەونەوە. لە پێوەرێکی چڕکراوەدا کە سێ پشک 21 لەسەدی پێکدەهێنن، بەتای ئەم پشکانە بەرامبەر بە پێوەرەکە بەشێک لە خۆیان دەپێوێت.",
+      "بەتا تەنها مەترسیی سیستەماتیکی هێڵی نیشان دەدات و لە ڕژێمی گوشاری نەختینەییدا دەگۆڕێت؛ هیچ ژمارەیەکی ئەم وتارە پێشبینیی گەڕانەوە نییە. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئایا بەتا بە ڕێگرێسیۆن لەسەر ژمارەی پێویستی بینینی هاوفرێکوێنسی خەمڵێنراوە؟",
+    "ئایا هەڵەی ستاندارد و مەودای متمانەی بەتا ڕاپۆرت کراوە؟",
+    "ئایا ڕۆژەکانی ڕاگەیاندنی قازانج نیشانە کراون؟",
+    "ئایا بەتای خاو و ڕێکخراو پێکەوە هاتوون؟",
+    "ئایا کاریگەریی کێشی خودی پشکەکە لە پێوەری سەرچاوەدا لێکۆڵینەوەی بۆ کراوە؟",
+    "ئایا جێگیریی بەتا لە ژێرپەنجەرە بەدوای یەکەکاندا تاقیکراوەتەوە؟"
+   ],
+   "mistakes": [
+    "دابەشکردنی گەڕانەوەی ماوەیەک بەسەر گەڕانەوەی بازاڕ و ناونانی بە بەتا.",
+    "بەکارهێنانی پەنجەرەی زۆر درێژ بەبێ تاقیکردنەوەی گۆڕانی پێکهاتەیی.",
+    "جێبەجێکردنی ڕێکخستنی 0.67 و 0.33 بەبێ سەرنجدان بە وردیی خەمڵاندنی هەر پشکێک.",
+    "پشتگوێخستنی بەرزبوونەوەی کاتیی بەتا لە ڕۆژەکانی ڕاگەیاندنی قازانج."
+   ],
+   "terms": [
+    [
+     "Blume Adjustment",
+     "ڕێکخستنی بەتای خاو بەرەو یەک بە کێشی جێگیر؛ لە وەشانی باودا، دوو لەسەر سێی بەتای ڕێگرێسیۆنی و یەک لەسەر سێی ژمارە یەک."
+    ],
+    [
+     "Vasicek Beta",
+     "خەمڵێنەری بەیزی کە بەتای خاو و تێکڕای مەقتاعی بە ڕێژەی وردیی هەر کامیان کێش دەکات."
+    ],
+    [
+     "Non-stationarity",
+     "گۆڕانی ڕاستەقینەی پارامەترەکانی پرۆسەیەک بە درێژایی کات، کە خەمڵاندن بە داتای ڕابردوو کەم-بایەخ دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2164,5 +2334,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:31+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:37+00:00"
+  }
  }
 }

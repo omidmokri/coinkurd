@@ -342,6 +342,162 @@
      "سهمی از نوسان یک بازار که از شوک‌های بازار دیگر سرچشمه می‌گیرد."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring volatility spillover from the Treasury market to growth stocks",
+   "dek": "An educational guide to quantifying the duration channel: Learn how Treasury yield volatility is transmitted to growth stock prices via equity duration, and how to isolate the rate-driven and non-rate components of Nasdaq 100 returns using data from the week of December 18, 2026.",
+   "sections": [
+    {
+     "h": "Context: 10-year yield near 5% and the Nasdaq rally",
+     "t": [
+      "In the week ending December 18, 2026, the US 10-year Treasury yield rose by 6 basis points, jumping 10 basis points on Friday alone to close at 4.98%; the 2-year yield stood at 4.81%. Nevertheless, during the same week, the Nasdaq 100 rose by approximately 5.8% and the Dow Jones by about 1.2%.",
+      "The VIX closed at 17.39 on Friday, December 19, a decline of 14.67%, and according to site data, reached 17.0 on December 21; its one-month decline is 52.63%. Simultaneously, the 10-year yield was recorded at 5.02% on the same day, and the Nasdaq 100 closed at 27897.92 points. The question this article addresses is through what path and with what intensity bond market volatility is transmitted to growth stocks, and why this transmission appeared weak during this week."
+     ]
+    },
+    {
+     "h": "Concept: Growth stocks as long-duration assets",
+     "t": [
+      "Growth stocks derive a large portion of their value from distant cash flows, thus their 'Equity Duration' is long. The same logic as bonds applies here: the relative price change is approximately equal to the negative duration multiplied by the change in the discount rate. The longer the duration, the greater the price sensitivity to rate shocks, and consequently, the greater the volatility transmitted from the bond market.",
+      "Volatility Spillover refers to the portion of a market's volatility that originates from shocks in another market. To measure bond market volatility, the MOVE index is typically used, which gauges the implied volatility of yields from one-month options on 2, 5, 10, and 30-year bonds, and is sometimes called the 'VIX for bonds.' The duration channel explains why a jump in the MOVE should be most visible in long-duration stocks."
+     ]
+    },
+    {
+     "h": "Research evidence: Duration, volatility, and the unstable bond-stock link",
+     "t": [
+      "Dechow, Sloan, and Soliman demonstrated that stock price volatility and its beta are both positively correlated with implied equity duration, and the book-to-market ratio is only a crude measure of this duration. Weber also showed that stocks with high cash-flow duration have, on average, 1.10% lower monthly returns than short-duration stocks; factor models explain only 50% of this gap, and the gap is three times larger following periods of high investor sentiment.",
+      "Connolly, Stivers, and Sun showed that the future correlation between stock and bond returns decreases as stock market uncertainty increases, and on days when implied volatility rises, bond returns are higher relative to stocks. Diebold and Yilmaz also found in 19 stock markets that volatility spillover has no trend but exhibits clear jumps; meaning volatility transmission is a periodic phenomenon, not a permanent one."
+     ]
+    },
+    {
+     "h": "Analytical framework: Separating the rate channel from the earnings channel",
+     "t": [
+      "Assign a hypothetical duration to each index or stock and set the rate component of the return equal to the negative duration multiplied by the change in the 10-year yield; the remainder of the return is the non-rate component, i.e., earnings news and sentiment.",
+      "Multiply the daily volatility of bond yields by the duration to obtain the price volatility resulting from the rate channel and compare it with the implied volatility of the stock market.",
+      "Measure the relationship in two separate regimes: when the MOVE is high and stock implied volatility is low, the rate channel dominates; when both rise, the evidence from Connolly et al. shows that the stock-bond correlation changes and simple separation is insufficient."
+     ]
+    },
+    {
+     "h": "Example using current data: The week of December 18 and rate channel volatility",
+     "t": [
+      "Step 1, rate component: With a hypothetical duration of 30 years for the Nasdaq 100 and 15 years for the Dow Jones, the 0.06 percentage point increase in the 10-year yield exerts a negative rate effect of 1.8% on the Nasdaq and 0.9% on the Dow Jones.",
+      "Step 2, non-rate component: The 5.8% return of the Nasdaq after neutralizing the rate effect, i.e., 5.8 plus 1.8, indicates a non-rate component of 7.6%; this figure for the Dow Jones is 1.2 plus 0.9, i.e., 2.1%. The raw gap between the two indices was 4.6 percentage points. This week, earnings news and artificial intelligence outweighed the rate channel.",
+      "Step 3, rate channel volatility: If the hypothetical daily standard deviation of the 10-year yield is 7 basis points, the daily volatility of the Nasdaq from the rate channel with a duration of 30 is about 2.1%; multiplying by 15.87 (the approximate square root of 252 trading days), the implied annual volatility of this channel becomes about 33.33%, which is nearly double the VIX at 17.0. This comparison shows why long-duration stocks are more vulnerable during periods of bond volatility spikes.",
+      "Step 4, magnitude of the MOVE jump: The growth of the MOVE from about 55 in late 2025 to 115 in early 2026 is equal to 109.09%; if yield volatility rises in the same proportion, the rate channel volatility in the example above more than doubles."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Equity duration is not observable, and the durations used in this example are hypothetical; duration estimation is highly sensitive to growth and discount rate assumptions. Weber showed that factor models explain only 50% of the return gap of long-duration stocks, so a portion of these stocks' behavior lies outside the rate channel.",
+      "The correlation between MOVE and VIX is imperfect, and this index should be one of several inputs, not an independent signal; volatility spillover is also jumpy and periodic, and one-week estimates cannot be generalized to the entire year. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record the weekly change in the 10-year yield and multiply it by the hypothetical duration of each index.",
+    "Decompose the return of each index into rate and non-rate components.",
+    "Convert the daily volatility of bond yields into the price volatility of long-duration stocks.",
+    "Track the MOVE and VIX together and identify the volatility regime.",
+    "Repeat the analysis for several duration assumptions to clarify the sensitivity of the result."
+   ],
+   "mistakes": [
+    "Assuming that a rise in yields always leads to a decline in growth stocks.",
+    "Treating the duration of all stocks in an index as identical.",
+    "Using the MOVE as an independent trading signal.",
+    "Generalizing a one-week relationship to all volatility regimes."
+   ],
+   "terms": [
+    [
+     "Equity Duration",
+     "The time-weighted average of a stock's cash flows; a measure of a stock price's sensitivity to changes in the discount rate."
+    ],
+    [
+     "MOVE Index",
+     "An index of US Treasury yield implied volatility based on one-month options on various maturities."
+    ],
+    [
+     "Volatility Spillover",
+     "The share of a market's volatility that originates from shocks in another market."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەی گواستنەوەی هەڵکشان لە بازاڕی قەواڵەی خەزێنەوە بۆ پشکەکانی گەشەسەندن",
+   "dek": "فێرکاریی پێوانەکردنی کەناڵی ماوە: فێربن چۆن هەڵکشانی سوودی قەواڵەی خەزێنە لە ڕێگەی ماوەی درێژی پشکەکانی گەشەسەندنەوە دەگوازرێتەوە بۆ سەر نرخەکانیان و چۆن بە بەکارهێنانی داتاکانی هەفتەی ١٨ی کانوونی یەکەمی ٢٠٢٦، بەشی سوودی و نا-سوودیی قازانجی ناسداک ١٠٠ لە یەکتر جیا بکەنەوە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: سوودی ١٠ ساڵە نزیکەی ٥٪ و ڕالی ناسداک",
+     "t": [
+      "لەو هەفتەیەی کە لە ١٨ی کانوونی یەکەمی ٢٠٢٦ کۆتایی هات، سوودی قەواڵەی خەزێنەی ١٠ ساڵەی ئەمریکا شەش خاڵی بنەڕەتی بەرز بووەوە و تەنیا لە ڕۆژی هەینیدا ١٠ خاڵی بنەڕەتی بازیدا و لە ٤.٩٨٪ داخرا؛ سوودی ٢ ساڵە لە ٤.٨١٪ وەستا. لەگەڵ ئەوەشدا لە هەمان هەفتەدا ناسداک ١٠٠ نزیکەی ٥.٨٪ و داوجۆنز نزیکەی ١.٢٪ گەشەیان کرد.",
+      "VIX لە ڕۆژی هەینی ١٩ی کانوونی یەکەم بە دابەزینی ١٤.٦٧٪ لە ١٧.٣٩ داخرا و بەپێی داتاکانی ماڵپەڕەکە لە ڕۆژی ٢١ی کانوونی یەکەم گەیشتە ١٧.٠؛ دابەزینی مانگانەکەی ٥٢.٦٣٪یە. هاوکات سوودی ١٠ ساڵە لە هەمان ڕۆژدا لە ٥.٠٢٪ تۆمار کرا و ناسداک ١٠٠ لە ٢٧٨٩٧.٩٢ خاڵ داخرا. پرسیاری ئەم وتارە ئەوەیە کە هەڵکشانی بازاڕی قەواڵە لە چ ڕێگەیەکەوە و بە چ توندییەک دەگوازرێتەوە بۆ پشکەکانی گەشەسەندن و بۆچی لەم هەفتەیەدا ئەم گواستنەوەیە لاواز دەرکەوت. ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "چەمک: پشکەکانی گەشەسەندن وەک سەرمایەی درێژخایەن",
+     "t": [
+      "پشکەکانی گەشەسەندن (Growth Stocks) بەشێکی گەورەی بەهاکەیان لە تەوژمی پارەی دوورمەودا وەردەگرن، بۆیە «ماوەی پشک» (Equity Duration)یان درێژە. هەمان لۆژیکی قەواڵەی قەرز لێرەشدا کارایە: گۆڕانی ڕێژەیی نرخ بە نزیکەیی یەکسانە بە نێگەتیڤی ماوە لێکدانی گۆڕانی ڕێژەی داشکاندن. هەرچەند ماوە درێژتر بێت، هەستیاریی نرخ بەرامبەر بە لەرزینی ڕێژە زیاترە و لە ئەنجامدا ئەو هەڵکشانەی دەگوازرێتەوە لە بازاڕی قەواڵەوە گەورەتر دەبێت.",
+      "گواستنەوەی هەڵکشان (Volatility Spillover) واتە بەشێک لە هەڵکشانی بازاڕێک کە لە شۆکەکانی بازاڕێکی ترەوە دێت. بۆ پێوانی هەڵکشانی بازاڕی قەواڵە بەزۆری شاخصی MOVE بەکاردێت کە هەڵکشانی چاوەڕوانکراوی سوود لە ڕێگەی بژاردەکانی مانگانەی قەواڵەی ٢، ٥، ١٠ و ٣٠ ساڵە دەپێوێت و هەندێک جار بە «VIXی قەواڵە» ناودەبرێت. کەناڵی ماوە ڕوونی دەکاتەوە بۆچی بازدانی MOVE دەبێت زیاتر لە هەموو شتێک لە پشکە خاوەن ماوە درێژەکاندا ببینرێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: ماوە، هەڵکشان و پەیوەندیی ناجێگیری پشک و قەواڵە",
+     "t": [
+      "Dechow، Sloan و Soliman نیشانیان دا کە هەڵکشانی نرخی پشک و بێتاکەی هەردووکیان پەیوەندیی ئەرێنییان لەگەڵ ماوەی چاوەڕوانکراوی پشک هەیە و ڕێژەی بەهای دەفتەری بە بازاڕ تەنیا پێوەرێکی سەرەتاییە بۆ ئەم ماوەیە. Weberیش نیشانی دا پشکەکانی خاوەن ماوەی تەوژمی پارەی بەرز بە تێکڕا ١.١٠٪ لە مانگێکدا قازانجی کەمتریان لە پشکە کورت-ماوەکان هەیە، مۆدێلە عامڵییەکان تەنیا ٥٠٪ی ئەم جیاوازییە ڕوون دەکەنەوە و جیاوازییەکە دوای قۆناغەکانی هەستی بەرزی وەبەرهێنەران سێ هێندە گەورەترە.",
+      "Connolly، Stivers و Sun نیشانیان دا پەیوەندیی داهاتووی قازانجی پشک و قەواڵە لەگەڵ بەرزبوونەوەی نادڵنیایی بازاڕی پشک کەمدەبێتەوە و لەو ڕۆژانەی کە هەڵکشانی چاوەڕوانکراو بەرز دەبێتەوە، قازانجی قەواڵە بەراورد بە پشک بەرزترە. Diebold و Yilmazیش لە ١٩ بازاڕی پشکدا بۆیان دەرکەوت گواستنەوەی هەڵکشان ڕەوتێکی نییە بەڵام بازدانی ئاشکرای هەیە؛ واتە گواستنەوەی هەڵکشان دیاردەیەکی خولییە، نەک هەمیشەیی."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: جیاکردنەوەی کەناڵی ڕێژە لە کەناڵی قازانج",
+     "t": [
+      "بۆ هەر شاخص یان پشکێک ماوەیەکی گریمانەیی دیاری بکەن و بەشی سوودی قازانج یەکسان بکەن بە نێگەتیڤی ماوە لێکدانی گۆڕانی سوودی ١٠ ساڵە؛ پاشماوەی قازانج، بەشی نا-سوودی واتە هەواڵەکانی قازانج و هەستەکانە.",
+      "هەڵکشانی ڕۆژانەی سوودی قەواڵە لە ماوەکە بدەن تا هەڵکشانی نرخی بەرهەمی کەناڵی ڕێژە بەدەست بێت و بەراوردی بکەن لەگەڵ هەڵکشانی چاوەڕوانکراوی بازاڕی پشک.",
+      "پەیوەندییەکە لە دوو ڕژێمی جیاوازدا بپێون: کاتێک MOVE بەرز و هەڵکشانی چاوەڕوانکراوی پشک نزمە، کەناڵی ڕێژە زاڵە؛ کاتێک هەردووکیان بەرز دەبنەوە، بەڵگەکانی Connolly و هاوکارانی نیشانی دەدات پەیوەندیی پشک و قەواڵە دەگۆڕێت و جیاکردنەوەی سادە بەس نییە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: هەفتەی ١٨ی کانوونی یەکەم و هەڵکشانی کەناڵی ڕێژە",
+     "t": [
+      "هەنگاوی ١، بەشی سوودی: بە ماوەی گریمانەیی ٣٠ ساڵ بۆ ناسداک ١٠٠ و ١٥ ساڵ بۆ داوجۆنز، بەرزبوونەوەی ٠.٠٦ خاڵی سەدیی سوودی ١٠ ساڵە کاریگەریی ڕێژەیی نێگەتیڤی ١.٨٪ لەسەر ناسداک و نێگەتیڤی ٠.٩٪ لەسەر داوجۆنز دادەنێت.",
+      "هەنگاوی ٢، بەشی نا-سوودی: قازانجی ٥.٨٪ی ناسداک دوای خەساندنی کاریگەریی ڕێژە، واتە ٥.٨ کۆی ١.٨، بەشی نا-سوودی ٧.٦٪ نیشان دەدات؛ ئەم ژمارەیە بۆ داوجۆنز ١.٢ کۆی ٠.٩، واتە ٢.١٪یە. مەودای خاوی دوو شاخصەکە ٤.٦ خاڵی سەدی بووە. لەم هەفتەیەدا هەواڵەکانی قازانج و زیرەکیی دەستکرد بەسەر کەناڵی ڕێژەدا زاڵ بوون.",
+      "هەنگاوی ٣، هەڵکشانی کەناڵی ڕێژە: ئەگەر لادانی پێوانەیی ڕۆژانەی گریمانەیی سوودی ١٠ ساڵە ٧ خاڵی بنەڕەتی بێت، هەڵکشانی ڕۆژانەی ناسداک لە کەناڵی ڕێژە بە ماوەی ٣٠ نزیکەی ٢.١٪یە؛ بە لێکدان لە ١٥.٨٧ (ڕەگی نزیکەی ٢٥٢ ڕۆژی مامەڵەکردن) هەڵکشانی ساڵانەی چاوەڕوانکراوی ئەم کەناڵە نزیکەی ٣٣.٣٣٪ دەبێت کە نزیکەی دوو هێندەی VIX بە بڕی ١٧.٠یە. ئەم بەراوردکارییە نیشان دەدات بۆچی لە قۆناغەکانی بازدانی هەڵکشانی قەواڵەدا، پشکە خاوەن ماوە درێژەکان زیاتر بەرکەوتەن.",
+      "هەنگاوی ٤، قەبارەی بازدانی MOVE: گەشەی MOVE لە نزیکەی ٥٥ لە کۆتاییەکانی ٢٠٢٥ بۆ ١١٥ لە سەرەتای ٢٠٢٦ یەکسانە بە ١٠٩.٠٩٪؛ ئەگەر هەڵکشانی سوود بە هەمان ڕێژە بەرز ببێتەوە، هەڵکشانی کەناڵی ڕێژە لە نموونەکەی سەرەوەدا زیاتر لە دوو هێندە دەبێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "ماوەی پشکەکان بینراو نییە و ئەو ماوانەی لەم نموونەیەدا بەکارهاتوون گریمانەیین؛ خەمڵاندنی ماوە زۆر هەستیارە بەرامبەر بە گریمانەکانی گەشە و ڕێژەی داشکاندن. Weber نیشانی دا مۆدێلە عامڵییەکان تەنیا ٥٠٪ی جیاوازیی قازانجی پشکە خاوەن ماوە درێژەکان ڕوون دەکەنەوە، بۆیە بەشێک لە ڕەفتاری ئەم پشکانە لە دەرەوەی کەناڵی ڕێژەدایە.",
+      "پەیوەندیی MOVE و VIX تەواو نییە و ئەم شاخصە دەبێت یەکێک بێت لە چەند دەروازەیەک، نەک ئاماژەیەکی سەربەخۆ؛ گواستنەوەی هەڵکشان بازدانی و خولییە و خەمڵاندنەکانی یەک هەفتە ناکرێت بۆ هەموو ساڵەکە گشتگیر بکرێت. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "گۆڕانی هەفتانەی سوودی ١٠ ساڵە تۆمار بکەن و لە ماوەی گریمانەیی هەر شاخصێک بیدەن.",
+    "قازانجی هەر شاخصێک بۆ بەشی سوودی و نا-سوودی جیا بکەنەوە.",
+    "هەڵکشانی ڕۆژانەی سوودی قەواڵە بگۆڕن بۆ هەڵکشانی نرخی پشکە خاوەن ماوە درێژەکان.",
+    "MOVE و VIX پێکەوە بەدواداچوون بکەن و ڕژێمی هەڵکشان دیاری بکەن.",
+    "شیکارییەکە بۆ چەند گریمانەیەکی ماوە دووبارە بکەنەوە تا هەستیاریی ئەنجامەکە ڕوون ببێتەوە."
+   ],
+   "mistakes": [
+    "گریمانەی ئەوەی کە بەرزبوونەوەی سوود هەمیشە دەبێتە هۆی دابەزینی پشکەکانی گەشەسەندن.",
+    "یەکگرتوو دانانی ماوەی هەموو پشکەکانی شاخصێک.",
+    "بەکارهێنانی MOVE وەک ئاماژەیەکی سەربەخۆی مامەڵەکردن.",
+    "گشتگیرکردنی پەیوەندیی یەک هەفتە بۆ هەموو ڕژێمەکانی هەڵکشان."
+   ],
+   "terms": [
+    [
+     "Equity Duration",
+     "تێکڕای کێشراوی کاتیی تەوژمی پارەی پشکەکان؛ پێوەری هەستیاریی نرخی پشک بەرامبەر بە گۆڕانی ڕێژەی داشکاندن."
+    ],
+    [
+     "MOVE Index",
+     "شاخصی هەڵکشانی چاوەڕوانکراوی سوودی قەواڵەی خەزێنەی ئەمریکا لەسەر بنەمای بژاردەکانی مانگانە لەسەر ماوە جیاوازەکان."
+    ],
+    [
+     "Volatility Spillover",
+     "بەشێک لە هەڵکشانی بازاڕێک کە لە شۆکەکانی بازاڕێکی ترەوە سەرچاوە دەگرێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2060,5 +2216,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:16:37+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:16:42+00:00"
+  }
  }
 }

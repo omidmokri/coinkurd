@@ -383,6 +383,89 @@
      "تنظیم اندازهٔ مواجهه به نسبت معکوس واریانس جاری برای ثابت‌نگه‌داشتن ریسک."
     ]
    ]
+  },
+  "en": {
+   "title": "Strategies for filtering death and golden crosses with volatility regimes",
+   "dek": "A theoretical and practical guide to evaluating 50-day and 200-day moving average crossover signals using a \"volatility regime\": why the outcome of a crossover differs so significantly between high and low volatility, and how to adjust exposure size using inverse variance scaling rather than simple binary on/off switching.",
+   "sections": [
+    {
+     "h": "Context: The death cross the Nasdaq 100 approached and the subsequent 7.5% jump",
+     "t": [
+      "The Nasdaq 100 closed at 25,951.63 on December 14, 2026, only about 6 units above its 200-day moving average. The gap between the 50-day and 200-day moving averages had narrowed from approximately 623 units on December 3 to about 451 units on December 7—a reduction of 172 units—and the media was reporting on an imminent death cross.",
+      "However, the index closed at 27,897.92 on 2026-12-21; 7.50% higher than on December 14, consistent with the 7.5% one-week growth recorded. Simultaneously, the VIX reached 17.0 with a one-week change of -30.92% and a one-month change of -52.63%; meaning the VIX level was approximately 35.89 a month ago and about 24.61 a week ago.",
+      "The S&P 500 was also at 7349.16 units on the same day, with a weekly growth of 5.22%. This rapid rotation from high volatility to low volatility is exactly the scenario for which a volatility regime filter is designed."
+     ]
+    },
+    {
+     "h": "Concept: Moving average crossovers, and why volatility changes the meaning of a signal",
+     "t": [
+      "A Golden Cross is the 50-day simple moving average crossing above the 200-day moving average, and a Death Cross is the inverse. ChartSchool reminds us that these events do not always persist, and the bearish message of a death cross may or may not materialize.",
+      "A volatility regime means categorizing the market into low and high volatility periods, using a metric such as the VIX or the index's realized volatility. The logic of the filter is that in high volatility, moving averages react with a lag to prices that are moving very quickly; therefore, a crossover may occur right near a bottom or after most of the move has already happened.",
+      "There are two types of filters: a binary filter (ignore the signal in a high-volatility regime) and a continuous filter (reduce exposure size using inverse variance). The latter is more consistent with research evidence and reduces sudden jumps in weight."
+     ]
+    },
+    {
+     "h": "Research evidence: Moving average rules, trends, and volatility management",
+     "t": [
+      "Brock, Lakonishok, and LeBaron (1992) in the Journal of Finance tested moving average rules on the Dow Jones index from 1897 to 1986 using a bootstrap method and found strong support for them: returns after buy signals were higher and less volatile than returns after sell signals, and returns after sell signals were negative.",
+      "Moreira and Muir (2017) showed that portfolios that take less risk in high volatility generate significant alpha and noticeably increase the Sharpe ratio of factors, because the change in factor volatility is not compensated by a proportional change in expected returns.",
+      "Moskowitz, Ooi, and Pedersen (2012) found \"time series momentum\" in all 58 liquid instruments, with return persistence in the 1- to 12-month horizon that partially reverses in longer horizons; Hurst, Ooi, and Pedersen (2017) reported the consistent profitability of trend following over 137 years, but noted that when correlations between assets are high, there are fewer truly distinct trends to exploit."
+     ]
+    },
+    {
+     "h": "Analytical framework: Crossover signal × volatility weight",
+     "t": [
+      "Step 1: Determine the direction from the crossover: positive direction after a golden cross and neutral or negative direction after a death cross, according to a pre-defined rule.",
+      "Step 2: Define the regime: A fixed threshold for the VIX or realized volatility, determined before testing to avoid data mining.",
+      "Step 3: Determine exposure size using a scaled weight: The weight is the square of the ratio of target volatility to current volatility, capped at 1.",
+      "Step 4: Separate the historical result of each signal by regime; the total average of results hides the large dispersion between regimes."
+     ]
+    },
+    {
+     "h": "Example using today's data: Four Nasdaq death crosses and volatility weight",
+     "t": [
+      "Step 1, dispersion of results: After the death crosses of 2018, 2020, 2022, and 2025, the index one year later was 17.5% higher, 54.0% higher, 13.7% lower, and 40.1% higher, respectively. The average is 24.48%, but the gap between the best and worst result is 67.7 percentage points; the average alone is not a reliable guide. In 2018, the index fell another 16.5% after the crossover until December 24.",
+      "Step 2, regime: With a hypothetical threshold of 25 for the VIX, the level of about 35.89 a month ago is a high-volatility regime and the level of 17.0 today is a low-volatility regime.",
+      "Step 3, weight: With a hypothetical target volatility of 15, today's weight (15×15)/(17×17) is 0.7785, and a month ago it was 0.1747. For a hypothetical capital of $100,000, today's exposure would be $77,850 and a month ago it would have been $17,470.",
+      "Step 4, interpretation: If the death cross signal were recorded on high-volatility days, the continuous filter would limit the size of any decision based on it to about 0.22 times today's level; the 7.50% jump thereafter shows that such a limitation reduces the cost of signals near bottoms."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The sample of four crossovers is too small for statistical conclusion, and thresholds and target volatility will show results that are too good to be true if chosen after seeing the data. The VIX is the implied volatility of the S&P 500 index and is only an approximation for the Nasdaq 100.",
+      "“One simple rule followed every time is worth more than ten clever rules followed now and then.” — Omid Dabbaghchi Mokri",
+      "Reducing weight in high volatility can miss some of the sharp rebounds after bottoms, and transaction costs increase with frequent adjustments. This framework is a method of measurement and not a prediction of index direction. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "You have fixed the length of the averages and their type (simple or exponential) before testing.",
+    "You have determined the regime threshold and target volatility before seeing the results.",
+    "You have reported the historical results of each signal separately according to the volatility regime.",
+    "You have capped the scaled weight to prevent unintended leverage in very low volatility.",
+    "You have included the transaction cost resulting from weight adjustments in the test."
+   ],
+   "mistakes": [
+    "Relying on the average result of several historical crossovers without observing their dispersion.",
+    "Announcing a crossover before it occurs; the gap between averages may widen again before the crossover.",
+    "A binary filter with a threshold chosen after seeing the data.",
+    "Unrestricted use of the VIX for an index or stock that has its own implied volatility."
+   ],
+   "terms": [
+    [
+     "Golden Cross / Death Cross (تقاطع طلایی و مرگ)",
+     "The 50-day moving average crossing above or below the 200-day moving average."
+    ],
+    [
+     "Volatility Regime (رژیم نوسان)",
+     "Categorizing market periods based on volatility levels to measure the differing behavior of signals."
+    ],
+    [
+     "Volatility Scaling (مقیاس‌دهی نوسان)",
+     "Adjusting exposure size in proportion to the inverse of current variance to keep risk constant."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2072,5 +2155,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:17:18+00:00"
+  }
  }
 }

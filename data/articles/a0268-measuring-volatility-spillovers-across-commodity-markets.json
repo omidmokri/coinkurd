@@ -480,6 +480,186 @@
      "افزایش حضور سرمایه‌گذاران مالی و شاخصی در بازار کالا که هم‌حرکتی کالاها را بالا برده است."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring volatility spillover between different commodity markets",
+   "dek": "Learn how the Diebold-Yilmaz spillover index can be used to measure volatility spillover among oil, precious metals, copper, and natural gas, identify shock transmitters and receivers, and assess the results against this week's market movements.",
+   "sections": [
+    {
+     "h": "Context: A week of rising oil and falling precious metals",
+     "t": [
+      "Brent rose 6.2% in the week ending December 18 following attacks on oil tankers, closing at $90.02, after hitting a four-month low of $82.61 on December 15. According to the site's data, Brent closed at $93.9 on December 22, recording a 12.9% gain in one week. Just days earlier, on December 11, Brent had fallen 6% to reach $84.77.",
+      "Simultaneously, precious metals followed a different path: on December 10, gold fell 3.9% and silver 8.0%, and over the past week, gold and silver declined by 3.5% and 4.57%, respectively. The January natural gas contract also fell 7.44% in a single day on December 17, with gas declining 7.09% over the week, while copper rose 2.77%. The question is whether these fluctuations are independent or spill over from one market to another, and how this spillover can be measured."
+     ]
+    },
+    {
+     "h": "Concept: The Diebold-Yilmaz spillover index",
+     "t": [
+      "Diebold and Yilmaz proposed a simple measure for the interdependence of asset returns or volatility. First, a Vector Autoregression (VAR) model is estimated for the volatility series, then the Forecast Error Variance Decomposition (FEVD) shows what share of the volatility forecast error of each market is caused by shocks in other markets.",
+      "In the 2012 version, the generalized variance decomposition is not sensitive to the ordering of variables and provides three measures: the total spillover index, which is the sum of off-diagonal shares divided by the number of markets; the directional spillover \"to others\" and \"from others\" for each market; and the net spillover, which is the difference between the two. A market with positive net spillover is a shock \"transmitter,\" and one with negative net spillover is a \"receiver.\"",
+      "For the volatility series itself, daily range-based volatility or GARCH models are typically used; the choice of the rolling window also determines how quickly the index reacts to events."
+     ]
+    },
+    {
+     "h": "Research evidence: Spillover jumps, financialization of commodities, and the role of oil",
+     "t": [
+      "Diebold and Yilmaz showed in 19 global stock markets that return spillover has a smooth, upward trend, but volatility spillover has no trend and appears as distinct jumps. In their 2012 study on stock, bond, currency, and commodity markets from January 1999 to January 2010, spillover between markets was limited until the onset of the 2007 crisis and increased sharply after the collapse of Lehman Brothers in September 2008.",
+      "Tang and Xiong showed that concurrently with the growth of index investment in the commodity market since the early 2000s, the futures prices of non-energy commodities in the US have increasingly co-moved with oil; according to the NBER, capital inflows into commodity indices reached $200 billion from early 2000 to June 30, 2008. Silvennoinen and Thorp also found that correlations were near zero in the 1990s, became more integrated from the early 2000s, peaked during the crisis, and that VIX increases raise the correlation of commodities with stocks for about half of the pairs.",
+      "At the sectoral level, research in Energy Economics using 2009–2020 data showed that gold and tin are net shock transmitters, while copper and zinc are net receivers, and net spillover increases significantly during global crises. A study in the Energy Journal on 17 price series for electricity, gas, coal, oil, and carbon concluded that natural gas might replace oil as the energy benchmark price. Haigh and Holt also showed that time-varying hedge ratios that incorporate volatility spillover significantly reduce the uncertainty of refining spread hedging."
+     ]
+    },
+    {
+     "h": "Analytical framework: Six steps to build a commodity spillover index",
+     "t": [
+      "Step 1: Select the portfolio, for example, Brent, natural gas, gold, silver, and copper, and construct a daily volatility series for each.",
+      "Step 2: Estimate the VAR on a rolling window and keep the FEVD forecast horizon constant.",
+      "Step 3: Calculate the total index, spillover to others, from others, and net spillover, and plot them over time.",
+      "Step 4: Match index jumps with events, such as central bank decisions or supply disruptions.",
+      "Step 5: Monitor the VIX and the correlation of commodities with stocks simultaneously, as the financialization of commodities has widened the contagion channel.",
+      "Step 6: For risk hedging, update the hedge ratio with time-varying models, not with a fixed historical ratio."
+     ]
+    },
+    {
+     "h": "Example using today's data: From actual movements to a hypothetical FEVD table",
+     "t": [
+      "Step 1, Volatility intensification in metals: On December 10, the decline in silver was 2.05 times the decline in gold. The gold-to-silver ratio using the site's December 22 prices, $3607.3 and $40.977, is 88.03; on December 18, this ratio was 85.85, meaning a 2.18-unit increase in a few days, which shows that shocks are reflected more heavily in silver.",
+      "Step 2, Brent range: From the $82.61 low on December 15 to the $90.02 close on December 18, an 8.97% growth was recorded, and up to $93.9 on December 22, a 13.67% growth; a volatility that constitutes the largest weight of forecast error in the commodity portfolio.",
+      "Step 3, Hypothetical table: Assume the three-variable FEVD of Brent, gold, and copper is as follows: Brent's own shock share is 80%, from gold 5%, and from copper 15%; gold from Brent 20%, own 70%, and from copper 10%; copper from Brent 30%, from gold 10%, and own 60%. The sum of off-diagonal shares is 90, and the total spillover index becomes 30%.",
+      "Step 4, Directional spillover: Brent's spillover to others is 20 + 30 = 50 and from others is 5 + 15 = 20, so its net is +30 and it is the main transmitter. Gold gives 5 + 10 = 15 and receives 20 + 10 = 30, net -15. Copper gives 15 + 10 = 25 and receives 30 + 10 = 40, net -15. This pattern is consistent with evidence that considers copper a net receiver.",
+      "Step 5, Crisis scenario: If during a period of stress, the own-shock share of each market hypothetically decreases by 10 units and is added to the cross-shares, the off-diagonal sum reaches 120 and the total index reaches 40%; the same jump that Diebold and Yilmaz observed during crises."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The spillover index is sensitive to window length, forecast horizon, and the definition of volatility; changing any of these can swap the transmitter and receiver.",
+      "Statistical spillover does not mean economic causality; a common shock, such as an interest rate decision, can move several markets simultaneously and appear as spillover in the FEVD.",
+      "In futures contracts, the gap between physical and futures prices and the rolling of contracts can create artificial volatility; in October, physical Brent traded more than $30 higher than the futures.",
+      "The tools in this article are for measuring risk structure and do not predict the price direction of any commodity. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have constructed the volatility series for each commodity using a uniform method.",
+    "I have used generalized variance decomposition so that the result is not dependent on the order of variables.",
+    "I have plotted the total index and net spillover on a rolling window.",
+    "I have matched index jumps with the event calendar.",
+    "I have tested the sensitivity of the results to window length and forecast horizon."
+   ],
+   "mistakes": [
+    "Causal interpretation of statistical spillover.",
+    "Using simple correlation instead of a directional measure.",
+    "Ignoring the effect of rolling futures contracts on the volatility series.",
+    "Fixed hedge ratio during a period when spillover has jumped."
+   ],
+   "terms": [
+    [
+     "Spillover Index",
+     "The share of market volatility forecast error that arises from shocks in other markets."
+    ],
+    [
+     "FEVD",
+     "Forecast Error Variance Decomposition; breaking down the forecast error of each variable into the share of shocks of each variable in the VAR."
+    ],
+    [
+     "Net Directional Spillover",
+     "The difference between the spillover a market gives to others and receives from others."
+    ],
+    [
+     "Financialization",
+     "Increased presence of financial and index investors in the commodity market, which has increased commodity co-movement."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی بڵاوبوونەوەی گۆڕانکارییەکانی نرخ لە نێوان بازاڕە جیاوازەکانی کاڵادا",
+   "dek": "فێربە چۆن بە بەکارهێنانی پێوەرەی بڵاوبوونەوەی دیبۆڵد-ییلماز (Diebold-Yilmaz spillover index) دەتوانیت بڵاوبوونەوەی گۆڕانکارییەکانی نرخ لە نێوان نەوت، کانزا گرانبەهاکان، مس و گازی سروشتیدا بپێویت، سەرچاوە و وەرگری شۆکەکان دیاری بکەیت و ئەنجامەکان بە جووڵەکانی ئەم هەفتەیە بەراورد بکەیت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەتەکە: ئەو هەفتەیەی نەوت بەرزبووەوە و کانزا گرانبەهاکان دابەزین",
+     "t": [
+      "نەوتی برێنت لە هەفتەی کۆتاییهاتوو بە ١٨ی کانوونی یەکەم، دوای هێرشەکان بۆ سەر کەشتییە نەوتهەڵگرەکان ٦.٢٪ بەرزبووەوە و لە ٩٠.٠٢ دۆلار داخرا؛ ئەمە لە کاتێکدایە کە لە ١٥ی کانوونی یەکەمدا گەیشتبووە نزمترین ئاستی چوار مانگی ڕابردووی خۆی کە ٨٢.٦١ دۆلار بوو. بەپێی داتاکانی ماڵپەڕەکە، برێنت لە ٢٢ی کانوونی یەکەمدا لە ٩٣.٩ دۆلار داخرا و لە ماوەی یەک هەفتەدا ١٢.٩٪ گەشەی کرد. تەنها چەند ڕۆژێک پێشتر، لە ١١ی کانوونی یەکەمدا، برێنت ٦٪ دابەزیبوو و گەیشتبووە ٨٤.٧٧ دۆلار.",
+      "لە هەمان کاتدا، کانزا گرانبەهاکان ڕێگەیەکی دیکەیان گرتەبەر: لە ١٠ی کانوونی یەکەمدا زێڕ ٣.٩٪ و زیو ٨.٠٪ دابەزین و لە هەفتەی ڕابردوودا زێڕ ٣.٥٪ و زیو ٤.٥٧٪ دابەزیون. گرێبەستی کانوونی دووەمی گازی سروشتیش لە ١٧ی کانوونی یەکەمدا لە یەک ڕۆژدا ٧.٤٤٪ دابەزی و گاز لە یەک هەفتەدا ٧.٠٩٪ دابەزینی بەخۆیەوە بینی، لە کاتێکدا مس ٢.٧٧٪ بەرزبووەوە. پرسیارەکە ئەوەیە کە ئایا ئەم گۆڕانکارییانە سەربەخۆن یان لە بازاڕێکەوە بۆ بازاڕێکی دیکە بڵاودەبنەوە، و چۆن دەکرێت ئەم بڵاوبوونەوەیە بپێورێت."
+     ]
+    },
+    {
+     "h": "چەمکەکە: پێوەرەی بڵاوبوونەوەی دیبۆڵد-ییلماز",
+     "t": [
+      "دیبۆڵد و ییلماز پێوەرێکی سادەیان بۆ پەیوەندیی متقابلی گەڕانەوە یان گۆڕانکارییەکانی نرخی داراییەکان پێشنیار کرد. سەرەتا بۆ زنجیرە گۆڕانکارییەکان مۆدێلێکی خۆڕێکخەری ڤێکتۆری (VAR) مەزەندە دەکرێت، پاشان شیکاریی گۆڕانی هەڵەی پێشبینیکردن (FEVD) نیشان دەدات چ بەشێکی هەڵەی پێشبینیکردنی گۆڕانکاریی نرخی هەر بازاڕێک دەگەڕێتەوە بۆ شۆکەکانی بازاڕەکانی دیکە.",
+      "لە وەشانی ٢٠١٢دا، شیکاریی گۆڕانی گشتگیر هەستیار نییە بە ڕیزبەندی گۆڕاوەکان و سێ پێوەر دەدات: پێوەرەی گشتیی بڵاوبوونەوە، واتە کۆی بەشەکانی دەرەوەی تیرەی سەرەکی دابەش بە ژمارەی بازاڕەکان؛ بڵاوبوونەوەی ئاڕاستەکراو «بۆ ئەوانی دیکە» و «لە ئەوانی دیکەوە» بۆ هەر بازاڕێک؛ و بڵاوبوونەوەی پوخت کە جیاوازیی ئەم دووانەیە. بازاڕێک کە بڵاوبوونەوەی پوختی ئەرێنی هەبێت «نێرەر» و بە بڵاوبوونەوەی پوختی نەرێنی «وەرگر»ی شۆکە.",
+      "بۆ خودی زنجیرەی گۆڕانکارییەکان بەزۆری لە گۆڕانکاریی مەودای ڕۆژانە یان مۆدێلەکانی GARCH کەڵک وەردەگیرێت؛ هەڵبژاردنی پەنجەرەی خلیسکاویش (rolling window) دیاری دەکات پێوەرەکە چەند بە خێرایی کاردانەوەی بۆ ڕووداوەکان دەبێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: بازدانی بڵاوبوونەوەکان، داراییبوونی کاڵاکان و ڕۆڵی نەوت",
+     "t": [
+      "دیبۆڵد و ییلماز لە ١٩ بازاڕی پشکی جیهانیدا نیشانیاندا بڵاوبوونەوەی گەڕانەوە ڕەوتێکی هێمن و بەرزبووەوەی هەیە بەڵام بڵاوبوونەوەی گۆڕانکاریی نرخ ڕەوتی نییە و بە شێوەی بازدانی ئاشکرا دەردەکەوێت. لە توێژینەوەی ٢٠١٢دا لەسەر بازاڕەکانی پشک، قەرز، دراو و کاڵا لە کانوونی دووەمی ١٩٩٩ تا کانوونی دووەمی ٢٠١٠، بڵاوبوونەوەی نێوان بازاڕەکان تا دەستپێکی قەیرانی ٢٠٠٧ سنووردار بوو و دوای داڕمانی لیمان برادەرز لە ئەیلوولی ٢٠٠٨ بە توندی زیادی کرد.",
+      "تانگ و شیۆنگ نیشانیاندا هاوکات لەگەڵ گەشەی وەبەرهێنانی پێوەرەیی لە بازاڕی کاڵادا لە سەرەتای دەیەی ٢٠٠٠، نرخی داهاتووی کاڵاکانی غەیری وزە لە ئەمریکا بە شێوەیەکی بەرچاو لەگەڵ نەوتدا هاوجووڵ بووە؛ بەپێی ڕاپۆرتی NBER، هاتنی سەرمایە بۆ پێوەرەکانی کاڵایی لە سەرەتای ٢٠٠٠ تا ٣٠ی حوزەیرانی ٢٠٠٨ گەیشتە ٢٠٠ ملیار دۆلار. سیلۆنوینن و تورپیش بۆیان دەرکەوت پەیوەندییەکان لە دەیەی ١٩٩٠ نزیک بە سفر بوون، لە سەرەتای دەیەی ٢٠٠٠ یەکگرتووتر بوون، لە قەیراندا گەیشتنە لوتکە و بەرزبوونەوەی VIX پەیوەندیی کاڵا لەگەڵ پشکەکانی بۆ نزیکەی نیوەی جووتەکان بەرز کردەوە.",
+      "لە ئاستی کەرتەکاندا، توێژینەوەیەک لە Energy Economics بە داتاکانی ٢٠٠٩ تا ٢٠٢٠ نیشانیدا زێڕ و قەڵایین نێرەری پوختی شۆکن، لە کاتێکدا مس و زینک وەرگری پوختن و بڵاوبوونەوەی پوخت لە قەیرانی جیهانیدا بە شێوەیەکی بەرچاو زیاد دەکات. توێژینەوەیەک لە Energy Journal لەسەر ١٧ زنجیرەی نرخی کارەبا، گاز، خەڵووز، نەوت و کاربۆن گەیشتە ئەو ئەنجامەی گازی سروشتی ڕەنگە جێگەی نەوت وەک نرخی بنەمایی وزە بگرێتەوە. هایگ و هۆڵتیش نیشانیاندا ڕێژەکانی داپۆشینی گۆڕاو لە کاتدا کە بڵاوبوونەوەی گۆڕانکاریی نرخ لەبەرچاو دەگرن، نادڵنیایی داپۆشینی سپری پاڵاوتن بە شێوەیەکی مانادار کەمدەکەنەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: شەش هەنگاو بۆ دروستکردنی پێوەرەی بڵاوبوونەوەی کاڵایی",
+     "t": [
+      "هەنگاوی یەکەم: سەبەتەکە هەڵبژێرە، بۆ نموونە برێنت، گازی سروشتی، زێڕ، زیو و مس، و بۆ هەر کامیان زنجیرەی گۆڕانکاریی ڕۆژانە دروست بکە.",
+      "هەنگاوی دووەم: VAR لەسەر پەنجەرەی خلیسکاو مەزەندە بکە و ئاسۆی پێشبینیکردنی FEVD جێگیر ڕابگرە.",
+      "هەنگاوی سێیەم: پێوەرەی گشتی، بڵاوبوونەوە بۆ ئەوانی دیکە، لە ئەوانی دیکەوە و پوخت حیساب بکە و بە درێژایی کات نەخشەکێشی بکە.",
+      "هەنگاوی چوارەم: بازدانەکانی پێوەرەکە لەگەڵ ڕووداوەکان، وەک بڕیارەکانی بانکی ناوەندی یان تێکچوونی دابینکردن، بگونجێنە.",
+      "هەنگاوی پێنجەم: هاوکات VIX و پەیوەندیی کاڵا لەگەڵ پشکەکان چاودێری بکە، چونکە داراییبوونی کاڵاکان کەناڵی بڵاوبوونەوەی فراوانتر کردووە.",
+      "هەنگاوی شەشەم: بۆ داپۆشینی مەترسی، ڕێژەی داپۆشین بە مۆدێلە گۆڕاوەکان لە کاتدا نوێ بکەرەوە، نەک بە ڕێژەی جێگیری مێژوویی."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لە جووڵە ڕاستەقینەکانەوە تا خشتەیەکی خەیاڵیی FEVD",
+     "t": [
+      "هەنگاوی ١، بەهێزبوونی گۆڕانکاری لە کانزا گرانبەهاکان: لە ١٠ی کانوونی یەکەمدا دابەزینی زیو ٢.٠٥ هێندەی دابەزینی زێڕ بوو. ڕێژەی زێڕ بۆ زیو بە نرخەکانی ٢٢ی کانوونی یەکەمی ماڵپەڕەکە، ٣٦٠٧.٣ دۆلار و ٤٠.٩٧٧ دۆلار، یەکسانە بە ٨٨.٠٣؛ ١٨ی کانوونی یەکەم ئەم ڕێژەیە ٨٥.٨٥ بوو، واتە ٢.١٨ یەکە بەرزبوونەوە لە چەند ڕۆژدا کە نیشان دەدات شۆکەکان لە زیودا گەورەتر ڕەنگ دەدەنەوە.",
+      "هەنگاوی ٢، مەودای برێنت: لە نزمترین ئاستی ٨٢.٦١ دۆلاری ١٥ی کانوونی یەکەم تا داخستنی ٩٠.٠٢ دۆلاری ١٨ی کانوونی یەکەم گەشەی ٨.٩٧٪ و تا ٩٣.٩ دۆلار لە ٢٢ی کانوونی یەکەم گەشەی ١٣.٦٧٪ تۆمار کرا؛ گۆڕانکارییەک کە لە سەبەتەی کاڵاییدا زۆرترین کێشی هەڵەی پێشبینیکردن پێکدەهێنێت.",
+      "هەنگاوی ٣، خشتەی خەیاڵی: گریمان FEVDی سێ گۆڕاوی برێنت، زێڕ و مس بەم شێوەیە بێت: بەشی شۆکی خۆیی برێنت ٨٠، لە زێڕەوە ٥ و لە مسەوە ١٥٪؛ زێڕ لە برێنتەوە ٢٠، خۆیی ٧٠ و لە مسەوە ١٠؛ مس لە برێنتەوە ٣٠، لە زێڕەوە ١٠ و خۆیی ٦٠. کۆی بەشەکانی دەرەوەی تیرەی سەرەکی ٩٠یە و پێوەرەی گشتیی بڵاوبوونەوە دەبێتە ٣٠٪.",
+      "هەنگاوی ٤، بڵاوبوونەوەی ئاڕاستەکراو: بڵاوبوونەوەی برێنت بۆ ئەوانی دیکە ٢٠ + ٣٠ = ٥٠ و لە ئەوانی دیکەوە ٥ + ١٥ = ٢٠ە، کەواتە پوختەکەی +٣٠ و نێرەری سەرەکییە. زێڕ ٥ + ١٠ = ١٥ دەدات و ٢٠ + ١٠ = ٣٠ وەردەگرێت، پوختەکەی -١٥. مس ١٥ + ١٠ = ٢٥ دەدات و ٣٠ + ١٠ = ٤٠ وەردەگرێت، پوختەکەی -١٥. ئەم نەخشەیە لەگەڵ ئەو بەڵگانەی مس وەک وەرگری پوخت دەناسێنێت، گونجاوە.",
+      "هەنگاوی ٥، سیناریۆی قەیران: ئەگەر لە ماوەی فشاردا، بەشی شۆکی خۆیی هەر بازاڕێک بە گریمانە ١٠ یەکە کەم ببێتەوە و بۆ بەشە متقابلەکان زیاد بکرێت، کۆی دەرەوەی تیرەی سەرەکی دەگاتە ١٢٠ و پێوەرەی گشتی دەگاتە ٤٠٪؛ هەمان ئەو بازدانەی دیبۆڵد و ییلماز لە قەیرانەکاندا بینییان."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "پێوەرەی بڵاوبوونەوە هەستیارە بە درێژیی پەنجەرە، ئاسۆی پێشبینیکردن و پێناسەی گۆڕانکاریی نرخ؛ گۆڕانی هەر کامیان دەتوانێت نێرەر و وەرگر بگۆڕێت.",
+      "بڵاوبوونەوەی ئاماری بە واتای هۆکاری ئابووری نییە؛ شۆکی هاوبەش، وەک بڕیاری ڕێژەی سوود، دەتوانێت هاوکات چەند بازاڕێک بجووڵێنێت و لە FEVDدا بە شێوەی بڵاوبوونەوە دەربکەوێت.",
+      "لە گرێبەستەکانی داهاتوودا، کەلێنی نێوان نرخی فیزیکی و داهاتوو و خولاندنەوەی گرێبەستەکان دەتوانێت گۆڕانکاریی دەستکرد دروست بکات؛ لە تشرینی یەکەمدا برێنتی فیزیکی زیاتر لە ٣٠ دۆلار بەرزتر لە داهاتوو مامەڵەی پێوە کرا.",
+      "ئامرازەکانی ئەم وتارە بۆ پێوانەکردنی پێکهاتەی مەترسین و ئاڕاستەی نرخی هیچ کاڵایەک پێشبینی ناکەن. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "زنجیرەی گۆڕانکاریی نرخی هەر کاڵایەکم بە یەک شێوازی یەکسان دروست کردووە.",
+    "لە شیکاریی گۆڕانی گشتگیر کەڵکم وەرگرتووە تا ئەنجامەکە بە ڕیزبەندی گۆڕاوەکان نەبەسترێتەوە.",
+    "پێوەرەی گشتی و بڵاوبوونەوەی پوختم لەسەر پەنجەرەی خلیسکاو نەخشەکێشی کردووە.",
+    "بازدانەکانی پێوەرەکەم لەگەڵ ڕۆژژمێری ڕووداوەکان گونجاندووە.",
+    "هەستیاریی ئەنجامەکان بە درێژیی پەنجەرە و ئاسۆی پێشبینیکردنم تاقیکردووەتەوە."
+   ],
+   "mistakes": [
+    "لێکدانەوەی هۆکاری لە بڵاوبوونەوەی ئاماری.",
+    "بەکارهێنانی پەیوەندیی سادە لە جیاتی پێوەرەی ئاڕاستەکراو.",
+    "پشتگوێخستنی کاریگەریی خولاندنەوەی گرێبەستەکانی داهاتوو لەسەر زنجیرەی گۆڕانکاریی نرخ.",
+    "ڕێژەی داپۆشینی جێگیر لەو ماوەیەی بڵاوبوونەوە بازدانی کردووە."
+   ],
+   "terms": [
+    [
+     "Spillover Index",
+     "بەشی هەڵەی پێشبینیکردنی گۆڕانکاریی نرخی بازاڕەکان کە لە شۆکەکانی بازاڕەکانی دیکەوە سەرچاوە دەگرێت."
+    ],
+    [
+     "FEVD",
+     "شیکاریی گۆڕانی هەڵەی پێشبینیکردن؛ جیاکردنەوەی هەڵەی پێشبینیکردنی هەر گۆڕاوێک بۆ بەشی شۆکەکانی هەر گۆڕاوێک لە VARدا."
+    ],
+    [
+     "Net Directional Spillover",
+     "جیاوازیی بڵاوبوونەوەیەک کە بازاڕێک بە ئەوانی دیکەی دەدات و لە ئەوانی دیکەوە وەریدەگرێت."
+    ],
+    [
+     "Financialization",
+     "زیادبوونی ئامادەیی وەبەرهێنەرانی دارایی و پێوەرەیی لە بازاڕی کاڵادا کە هاوجووڵیی کاڵاکانی بەرز کردووەتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2302,5 +2482,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:13:02+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:13:10+00:00"
+  }
  }
 }

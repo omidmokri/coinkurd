@@ -438,6 +438,182 @@
      "نسبت نوسان کوتاه‌مدت به نوسان بلندمدت برای تشخیص رژیم فشرده یا منبسط."
     ]
    ]
+  },
+  "en": {
+   "title": "Strategies for filtering false breakouts using volatility regimes",
+   "dek": "Learn how to construct a realized volatility regime from daily high-low data using the Parkinson range estimator, and how to tie the breakout confirmation threshold to long-term volatility, holiday liquidity, and intervention risk rather than short-term compressed volatility; with a USD/JPY example near 162.",
+   "sections": [
+    {
+     "h": "Context: Yen near the intervention zone and the shallow holiday market",
+     "t": [
+      "The USD/JPY reference rate was recorded at 161.684 on December 22; the one-week change is -0.22% and the one-month change is 1.64%. Al Jazeera reported on December 16 that the Yen had reached below 162 against the dollar, near the floor that led to intervention in July after crossing 163. Compression is not unique to the Yen: the one-week change for GBP/USD is -0.3% versus -2.2% in one month, and the dollar index has moved only 0.23% in one week, while its one-month growth has been 2.18%.",
+      "On December 18, the Bank of Japan raised the policy rate by 25 basis points to 1.50%, but USD/JPY returned to around 161.40 after touching about 160.916. MUFG wrote on December 21 that the one-month implied volatility of this currency pair is near the bottom of its historical range and the bank's intervention vulnerability index is about 70 out of 100; on the eve of the April and July 2026 interventions, this index was about 75 and 97.",
+      "At the same time, the holiday season has arrived: the US stock market closes at 1 PM on Christmas Eve, and the December 18 Trade Ideas note mentions wider spreads and greater price slippage in a low-volume market. The combination of compressed volatility, a nearby round level, and low liquidity is the exact environment where false breakouts are frequently seen."
+     ]
+    },
+    {
+     "h": "Concept: Realized volatility regime and compression ratio",
+     "t": [
+      "A false breakout is a crossing of a level that does not gain acceptance, and the price returns inside the range. The volatility regime filter states that the size of a \"meaningful crossing\" is not constant and must be measured relative to current volatility.",
+      "Realized volatility can be estimated from the high-low range instead of closing returns. In the Parkinson estimator, variance equals the square of the logarithmic range divided by 4 ln 2, and its efficiency is reported to be 4.9 times that of a simple estimator; meaning it provides a more accurate estimate with less data.",
+      "The compression ratio is short-term volatility divided by long-term volatility. A low ratio means a compressed regime; in this regime, a threshold built with short-term volatility becomes too small and calls every ordinary fluctuation a \"breakout.\""
+     ]
+    },
+    {
+     "h": "Research evidence: Volatility clustering, stop-loss cascades, and the risk of data mining",
+     "t": [
+      "Engle, Ito, and Lin (1990) showed in Econometrica that evidence is generally against the \"heat wave\" hypothesis, which attributes volatility only to the history of that same market; currency volatility spills over from one market to another throughout the day. Practical takeaway: The volatility regime is persistent but shifts with the trading session and news.",
+      "Osler (2005) found that exchange rate trends are unusually fast when they reach stop-loss order cluster levels, and the reaction to a stop-loss is larger and more persistent than the reaction to a take-profit; however, most results are significant on an hourly horizon, not daily. This means a large portion of intraday crossings is an order cascade, not a trend change.",
+      "Brock, Lakonishok, and LeBaron (1992) tested the trading range breakout rule on the Dow Jones index from 1897 to 1986 and found the results to be in favor of technical rules; however, Sullivan, Timmermann, and White (1999), using the Reality Check test and expanding 26 rules over 100 years of data, showed that data mining bias must be fully adjusted.",
+      "Moreira and Muir (2017) showed that portfolios that take less risk in high volatility have a large alpha and a higher Sharpe ratio, because the change in volatility is not compensated by a proportional change in returns; this is support for adjusting the breakout position size with the volatility regime as well."
+     ]
+    },
+    {
+     "h": "Analytical framework: Three-layer filter for breakouts",
+     "t": [
+      "Regime layer: Estimate Parkinson short-term volatility and long-term volatility and record the compression ratio.",
+      "Threshold layer: Build the confirmation distance with long-term volatility, not short-term; and defer confirmation to the daily close, because the stop-loss cascade effect is mostly hourly.",
+      "Liquidity and event layer: Increase the threshold coefficient on low-volume holiday days and evaluate the risk of a sudden reversal separately in the official intervention zone.",
+      "Size layer: Determine the stop-loss distance with long-term volatility so that the dollar risk remains constant as the regime changes.",
+      "“A true breakout isn't announced by price crossing a level but by the market accepting it; crossing is a moment, staying on the other side of the line is the truth.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Example on today's data: The 162 level in USD/JPY",
+     "t": [
+      "Step 1, Bank of Japan decision day range: From the 160.916 low to 161.40, the range is 0.484 Yen, which is 0.2999% of the price (the lower bound of the range, as the actual daily high could have been higher).",
+      "Step 2, Parkinson volatility: The square root of 4 ln 2 is approximately 1.6651; the estimated daily volatility becomes 0.1801%, which is consistent with the MUFG report of implied volatility near the historical low.",
+      "Step 3, Compression ratio: With a hypothetical long-term daily volatility of 0.55%, the compression ratio is 0.33; the regime is clearly compressed.",
+      "Step 4, Confirmation threshold: With a hypothetical coefficient of 0.5, the threshold based on long-term volatility is 0.4455 Yen, and the confirmation close must be above 162.4455. If we build this same threshold with compressed volatility, it becomes only 0.1459 Yen; the long-term filter is 3.05 times stricter.",
+      "Step 5, Holiday adjustment: With a hypothetical coefficient of 1.5 for low-volume days, the threshold reaches 0.6683 Yen. The distance from the current rate of 161.684 to the 162 level is only 0.316 Yen or 0.195%; meaning reaching the level is easy, and confirming acceptance is hard.",
+      "Step 6, Position size: With a hypothetical account of $10,000 and 1% risk, the allowed risk is $100. The stop-loss is 1.5 times the long-term volatility, which is 1.3365 Yen, and the nominal value of the position at the 162 level becomes $12,121.2."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "In the intervention zone, even a breakout that has passed all filters can be reversed by an official action; in July, the coordinated intervention was over 15 trillion Yen.",
+      "Volatility compression does not tell the next direction; it only says that a threshold built from short-term volatility is not reliable.",
+      "Optimizing threshold coefficients on the same historical data, without out-of-sample testing, is the same data mining bias.",
+      "This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have estimated short-term and long-term volatility separately.",
+    "I have built the confirmation threshold based on long-term volatility.",
+    "I have deferred confirmation to the daily close, not to an intraday crossing.",
+    "I have checked the holiday calendar and central bank meetings.",
+    "I have calculated the dollar risk of each trade before entering."
+   ],
+   "mistakes": [
+    "Building a threshold with compressed regime volatility and confirming every small crossing.",
+    "Ignoring the spread and slippage of the low-volume holiday market.",
+    "Keeping the position size constant when the volatility regime shifts.",
+    "Trusting a backtest whose coefficients have been optimized on the same data."
+   ],
+   "terms": [
+    [
+     "False Breakout",
+     "A price crossing of a level that does not gain acceptance and returns inside the range."
+    ],
+    [
+     "Parkinson Estimator",
+     "A volatility estimator based on the high-low range whose efficiency is several times that of a simple estimator."
+    ],
+    [
+     "Volatility Compression Ratio",
+     "The ratio of short-term volatility to long-term volatility to identify a compressed or expanded regime."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی پاڵاوتنی شکستی ساختە بە بەکارهێنانی ڕژێمی گۆڕانکاری",
+   "dek": "فێربن چۆن بە خەمڵێنەری مەودای پارکینسۆن، ڕژێمی گۆڕانکاریی بەدیهاتوو لە داتای بەرزترین و نزمترین نرخی ڕۆژانە دروست بکەن و ئاستەنگی پشتڕاستکردنەوەی شکست، لەبری گۆڕانکاریی کورتخایەنی پەستێوراو، بە گۆڕانکاریی درێژخایەن، نەختینەیی پشووەکان و مەترسیی دەستێوەردان ببەستنەوە؛ بە نموونەی USD/JPY لە نزیک 162.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: یەن لە نزیک ناوچەی دەستێوەردان و بازاڕی لاوازی پشووەکان",
+     "t": [
+      "نرخی ڕێژەیی USD/JPY لە 22ی کانوونی یەکەم لەسەر 161.684 تۆمار کرا؛ گۆڕانکاریی هەفتانە -0.22٪ و گۆڕانکاریی مانگانە 1.64٪ە. ئەلجەزیرە لە 16ی کانوونی یەکەم ڕایگەیاند یەن بۆ خوار 162 بەرامبەر دۆلار دابەزیوە، نزیک ئەو ئاستەی کە لە تەممووزدا بە تێپەڕین لە 163 بووە هۆی دەستێوەردان. پەستان تەنیا تایبەت بە یەن نییە: گۆڕانکاریی هەفتانەی GBP/USD -0.3٪ە بەرامبەر -2.2٪ لە مانگێکدا و پێوەرەی دۆلار لە هەفتەیەکدا تەنیا 0.23٪ جووڵاوە، لە کاتێکدا گەشەی مانگانەکەی 2.18٪ بووە.",
+      "لە 18ی کانوونی یەکەم بانکی ژاپۆن ڕێژەی سیاسەتی 25 خاڵی بنەڕەتی بۆ 1.50٪ بەرز کردەوە، بەڵام USD/JPY دوای دەستلێدانی نزیکەی 160.916 دیسان بۆ نزیکەی 161.40 گەڕایەوە. MUFG لە 21ی کانوونی یەکەم نووسی گۆڕانکاریی چاوەڕوانکراوی مانگانەی ئەم جووتە دراوە نزیکە لە نزمترین ئاستی مێژوویی خۆی و پێوەرەی مەترسیی دەستێوەردانی ئەم بانکە نزیکەی 70 لە 100ە؛ لە ئاستانەی دەستێوەردانەکانی نیسان و تەممووزی 2026 ئەم پێوەرە نزیکەی 75 و 97 بوو.",
+      "هاوکات وەرزی پشووەکان گەیشتووە: بازاڕی پشکی ئەمریکا لە شەوی کریسمس کاتژمێر 1ی پاشنیوەڕۆ دادەخرێت و تێبینیی 18ی کانوونی یەکەمی Trade Ideas باس لە سپرێدی پانتر و خلیسکانی نرخی زیاتر لە بازاڕی قەبارە کەمدا دەکات. تێکەڵەی گۆڕانکاریی پەستێوراو، ئاستی بازنەیی نزیک و نەختینەیی کەم، هەمان ئەو ژینگەیەیە کە شکستی ساختەی تێدا زۆر دەبینرێت."
+     ]
+    },
+    {
+     "h": "چەمک: ڕژێمی گۆڕانکاریی بەدیهاتوو و ڕێژەی پەستان",
+     "t": [
+      "شکستی ساختە (False Breakout) تێپەڕینێکە لە ئاستێک کە پەسەند ناکرێت و نرخ بۆ ناو مەوداکە دەگەڕێتەوە. پاڵاوتنی ڕژێمی گۆڕانکاری دەڵێت قەبارەی «تێپەڕینی واتادار» جێگیر نییە و دەبێت بەراورد بە گۆڕانکاریی ئێستا پێوانە بکرێت.",
+      "گۆڕانکاریی بەدیهاتوو دەکرێت لەبری قازانجی داخستن، لە مەودای بەرزترین و نزمترین نرخەوە بخەمڵێنرێت. لە خەمڵێنەری پارکینسۆندا، گۆڕاوێتی یەکسانە بە چوارگۆشەی مەودای لۆگاریتمی دابەش بە 4 ln 2 و کاراییەکەی 4.9 هێندەی خەمڵێنەری سادە ڕاگەیەندراوە؛ واتە بە داتای کەمتر، خەمڵاندنێکی وردتر دەدات.",
+      "ڕێژەی پەستان، گۆڕانکاریی کورتخایەن دابەش بە گۆڕانکاریی درێژخایەنە. ڕێژەی نزم واتە ڕژێمی پەستێوراو؛ لەم ڕژێمەدا، ئاستەنگێک کە بە گۆڕانکاریی کورتخایەن دروست بکرێت زۆر بچووک دەبێتەوە و هەر گۆڕانکارییەکی ئاسایی بە «شکست» ناودەبات."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: کۆبوونەوەی گۆڕانکاری، زنجیرەی زیان و مەترسیی داتا-کاوی",
+     "t": [
+      "ئەنگڵ، ئیتۆ و لین (1990) لە Econometrica نیشانیاندا بەڵگەکان بەگشتی دژی گریمانەی «شەپۆلی گەرما»یە کە گۆڕانکاری تەنیا بۆ مێژووی هەمان بازاڕ دەگەڕێنێتەوە؛ گۆڕانکاریی دراو لە بازاڕێکەوە بۆ بازاڕێکی تر لە درێژایی ڕۆژدا دەڕژێت. پەیامی کردەیی: ڕژێمی گۆڕانکاری جێگیرە بەڵام بە دانیشتنی مامەڵە و هەواڵ دەجووڵێت.",
+      "ئۆسلەر (2005) بۆی دەرکەوت ڕەوتەکانی نرخی دراو کاتێک دەگەنە ئاستەکانی کۆبوونەوەی فەرمانی زیان، بە شێوەیەکی نائاسایی خێران و کاردانەوە بۆ زیان گەورەتر و بەردەوامترە لە کاردانەوە بۆ قازانج؛ بەڵام زۆربەی ئەنجامەکان لە ئاسۆی کاتژمێریدا واتادارن، نەک ڕۆژانە. ئەمە واتە بەشێکی گەورەی تێپەڕینە ڕۆژانەییەکان، زنجیرەی فەرمانە نەک گۆڕانی ڕەوت.",
+      "بڕۆک، لاکۆنیشۆک و لەبارۆن (1992) بنەمای شکستی مەودای مامەڵەیان لەسەر پێوەرەی داوجۆنز لە 1897 تا 1986 تاقی کردەوە و ئەنجامەکانیان بە قازانجی بنەما تەکنیکییەکان دۆزییەوە؛ بەڵام سۆلیڤان، تیمەرمان و وایت (1999) بە تاقیکردنەوەی Reality Check و فراوانکردنی 26 بنەما لەسەر 100 ساڵ داتا نیشانیاندا کە دەبێت لایەنگریی داتا-کاوی بەتەواوی ڕێک بخرێت.",
+      "مۆرێرا و مۆئەر (2017) نیشانیاندا ئەو سەبەتانەی لە گۆڕانکاریی بەرزدا مەترسیی کەمتر وەردەگرن، ئەلفای گەورە و ڕێژەی شارپی بەرزیان هەیە، چونکە گۆڕانی گۆڕانکاری بە گۆڕانی گونجاوی قازانج قەرەبوو ناکرێتەوە؛ پشتگیرییەکە بۆ ئەوەی قەبارەی پێگەی شکستیش بە ڕژێمی گۆڕانکاری ڕێک بخرێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پاڵاوتنی سێ چین بۆ شکست",
+     "t": [
+      "چینی ڕژێم: گۆڕانکاریی کورتخایەنی پارکینسۆن و گۆڕانکاریی درێژخایەن بخەمڵێنن و ڕێژەی پەستان تۆمار بکەن.",
+      "چینی ئاستەنگ: مەودای پشتڕاستکردنەوە بە گۆڕانکاریی درێژخایەن دروست بکەن، نەک کورتخایەن؛ و پشتڕاستکردنەوە بۆ داخستنی ڕۆژانە دوابخەن، چونکە کاریگەریی زنجیرەی زیان زیاتر کاتژمێرییە.",
+      "چینی نەختینەیی و ڕووداو: لە ڕۆژانی قەبارە کەمی پشووەکاندا، کۆئێفیسیێنتی ئاستەنگ گەورەتر بکەن و لە ناوچەی دەستێوەردانی فەرمیدا، مەترسیی گەڕانەوەی لەناکاو بە جیا هەڵسەنگێنن.",
+      "چینی قەبارە: مەودای زیان بە گۆڕانکاریی درێژخایەن دیاری بکەن تا بە گۆڕانی ڕژێم، مەترسیی دۆلاری جێگیر بمێنێتەوە.",
+      "«شکانی ڕاستەقینەی ئاستێک تێپەڕینی نرخ ڕای ناگەیەنێت، قبووڵکردنی بازاڕ ڕای دەگەیەنێت؛ تێپەڕین ساتێکە، مانەوە لەو دیوی هێڵەکە ڕاستییە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ئاستی 162 لە USD/JPY",
+     "t": [
+      "هەنگاوی 1، مەودای ڕۆژی بڕیاری بانکی ژاپۆن: لە نزمترین ئاستی 160.916 تا 161.40 مەوداکە 0.484 یەنە کە 0.2999٪ی نرخە (نزمترین ئاستی مەودا، چونکە بەرزترین ئاستی ڕاستەقینەی ڕۆژ دەکرێت بەرزتر بووبێت).",
+      "هەنگاوی 2، گۆڕانکاریی پارکینسۆن: ڕەگی 4 ln 2 نزیکەی 1.6651ە؛ گۆڕانکاریی ڕۆژانەی خەمڵێنراو 0.1801٪ دەبێت کە لەگەڵ ڕاپۆرتی MUFG لە گۆڕانکاریی چاوەڕوانکراوی نزیک لە نزمترین ئاستی مێژوویی هاوتایە.",
+      "هەنگاوی 3، ڕێژەی پەستان: بە گۆڕانکاریی ڕۆژانەی درێژخایەنی گریمانەیی 0.55٪، ڕێژەی پەستان 0.33ە؛ ڕژێم بە ڕوونی پەستێوراوە.",
+      "هەنگاوی 4، ئاستەنگی پشتڕاستکردنەوە: بە کۆئێفیسیێنتی گریمانەیی 0.5، ئاستەنگی پشت بەستوو بە گۆڕانکاریی درێژخایەن 0.4455 یەنە و داخستنی پشتڕاستکردنەوە دەبێت لە سەرووی 162.4455 بێت. ئەگەر هەمان ئاستەنگ بە گۆڕانکاریی پەستێوراو دروست بکەین تەنیا 0.1459 یەن دەبێت؛ پاڵاوتنی درێژخایەن 3.05 هێندە توندترە.",
+      "هەنگاوی 5، ڕێکخستنی پشووەکان: بە کۆئێفیسیێنتی گریمانەیی 1.5 بۆ ڕۆژانی قەبارە کەم، ئاستەنگ بۆ 0.6683 یەن دەگات. مەودای نرخی ئێستای 161.684 تا ئاستی 162 تەنیا 0.316 یەن یان 0.195٪ە؛ واتە گەیشتن بە ئاستەکە ئاسانە و پشتڕاستکردنەوەی پەسەندکردن، سەخت.",
+      "هەنگاوی 6، قەبارەی پێگە: بە هەژماری گریمانەیی 10000 دۆلار و مەترسیی 1٪، مەترسیی ڕێگەپێدراو 100 دۆلارە. زیان 1.5 هێندەی گۆڕانکاریی درێژخایەن واتە 1.3365 یەنە و بەهای ناوی پێگە لە ئاستی 162 یەکسانە بە 12121.2 دۆلار."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "لە ناوچەی دەستێوەرداندا، تەنانەت شکستێک کە بە هەموو پاڵاوتنەکاندا تێپەڕیوە دەکرێت بە کردەیەکی فەرمی بگەڕێتەوە؛ لە تەممووزدا دەستێوەردانی هاوئاهەنگ زیاتر لە 15 تریلیۆن یەن بوو.",
+      "پەستانی گۆڕانکاری، ئاراستەی داهاتوو ناڵێت؛ تەنیا دەڵێت ئاستەنگی دروستکراو لە گۆڕانکاریی کورتخایەن جێگەی متمانە نییە.",
+      "باشترکردنی کۆئێفیسیێنتەکانی ئاستەنگ لەسەر هەمان داتای ڕابردوو، بەبێ تاقیکردنەوەی دەرەوەی نموونە، هەمان لایەنگریی داتا-کاوییە.",
+      "ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "گۆڕانکاریی کورتخایەن و درێژخایەنم بە جیا خەمڵاندووە.",
+    "ئاستەنگی پشتڕاستکردنەوەم لەسەر بنەمای گۆڕانکاریی درێژخایەن دروست کردووە.",
+    "پشتڕاستکردنەوەم بۆ داخستنی ڕۆژانە دواخستووە، نەک بۆ تێپەڕینی ڕۆژانە.",
+    "ڕۆژژمێری پشووەکان و دانیشتنەکانی بانکی ناوەندیم پشکنیوە.",
+    "مەترسیی دۆلاری هەر مامەڵەیەکم پێش چوونەژوورەوە هەژمار کردووە."
+   ],
+   "mistakes": [
+    "دروستکردنی ئاستەنگ بە گۆڕانکاریی ڕژێمی پەستێوراو و پشتڕاستکردنەوەی هەر تێپەڕینێکی بچووک.",
+    "پشتگوێخستنی سپرێد و خلیسکانی بازاڕی قەبارە کەمی پشووەکان.",
+    "جێگیرنەکردنی قەبارەی پێگە کاتی گۆڕانی ڕژێمی گۆڕانکاری.",
+    "متمانەکردن بە بک-تێستێک کە کۆئێفیسیێنتەکانی لەسەر هەمان داتا باشتر کراوە."
+   ],
+   "terms": [
+    [
+     "False Breakout",
+     "تێپەڕینی نرخ لە ئاستێک کە پەسەند ناکرێت و بۆ ناو مەوداکە دەگەڕێتەوە."
+    ],
+    [
+     "Parkinson Estimator",
+     "خەمڵێنەری گۆڕانکاری لەسەر بنەمای مەودای بەرزترین و نزمترین نرخ کە کاراییەکەی چەند هێندەی خەمڵێنەری سادەیە."
+    ],
+    [
+     "Volatility Compression Ratio",
+     "ڕێژەی گۆڕانکاریی کورتخایەن بۆ گۆڕانکاریی درێژخایەن بۆ ناسینەوەی ڕژێمی پەستێوراو یان فراوان."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2203,5 +2379,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:16:26+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:16:31+00:00"
+  }
  }
 }

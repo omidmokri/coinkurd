@@ -415,6 +415,180 @@
      "بازاری که قیمت قراردادهای دودویی آن تقریبی از احتمال ضمنی پیامدهاست."
     ]
    ]
+  },
+  "en": {
+   "title": "Trading strategies based on implied surprises in interest rate prediction markets",
+   "dek": "Learn how to construct surprise scenarios for the next meeting before they occur using prediction market probabilities, measure their asymmetry, and design a quantitative reaction rule for the dollar and yields prior to the decision announcement, in an educational manner.",
+   "sections": [
+    {
+     "h": "Context: The January 2027 meeting on which markets are not yet in agreement",
+     "t": [
+      "On December 9, 2026, the Federal Reserve raised the target range for the federal funds rate by a quarter percentage point to 4% to 4.25%; the committee vote was 12 to 0. Cboe wrote that same day that the decision itself was not a surprise, but the dot plot showed two more quarter-percentage-point hikes for the following year, and 8 out of 18 policymakers even considered a third hike likely.",
+      "From this moment, the focus of the prediction market shifted to the January meeting. On Kalshi, the probability of a 25 basis point (bp) hike in January rose from 56% on December 8 to 70%, and the probability of rates remaining unchanged fell from 43% to 30%. Three days later, the probability of no change on Kalshi reached 24%, while 77% was recorded for the same question on Polymarket. This large gap between the two markets is the starting point for this article's discussion.",
+      "In the currency market, the picture is also not uniform: the US Dollar Index (DXY) closed at 106.16 on December 21, up 2.18% in one month; EUR/USD was at 1.069 on December 22, and the 10-year US Treasury yield was recorded at 5.02%."
+     ]
+    },
+    {
+     "h": "Concept: Implied surprise before the event, not after",
+     "t": [
+      "A monetary policy surprise is usually calculated after the decision is announced as \"actual change minus expected change.\" However, an institutional trader needs an \"implied scenario surprise\" before the meeting: if the central bank chooses any of the options, how much of a market surprise will it be? The expected change is constructed from the product of the probability of each outcome and the magnitude of its rate change; the same logic that the CME Group's FedWatch tool uses by converting federal funds futures prices into the probability of a 25bp hike or cut.",
+      "The key point is asymmetry: when the market considers an outcome highly likely, its occurrence creates a small surprise, and the occurrence of the opposite outcome creates a large surprise. Strategies based on implied surprise are built precisely on this asymmetry: the risk magnitude of each scenario, not its probability, determines the design of the hedge or position.",
+      "“Our minds round off probabilities: ninety percent feels certain and ten percent impossible; most of the market's surprises are born in that rounding.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: The market only reacts to the unanticipated component",
+     "t": [
+      "Kuttner, by separating the target rate change into anticipated and unanticipated components using federal funds futures, showed that the reaction of bond yields to the anticipated component is effectively zero, while the reaction to the unanticipated component is large and highly significant. For stocks, Bernanke and Kuttner estimated that a hypothetical unexpected 25 basis point cut is associated with an approximately 1% increase in broad stock indices.",
+      "Gürkaynak, Sack, and Swanson showed that one factor is not enough: the \"current target rate\" factor and the \"future policy path\" factor are both necessary, and statements have a much larger effect on long-term Treasury yields. In the currency market, more frequent research on the reaction of exchange rates to FOMC actions and statements concluded that the surprising component of the statement accounts for the largest share of explainable changes.",
+      "Regarding the quality of the tool itself, Wolfers and Zitzewitz reported that prediction market forecasts are usually relatively accurate and perform better than most relatively complex benchmarks. Federal Reserve researchers have also examined Kalshi as a market-based method for real-time measurement of macro expectations and compared it with survey-based forecasts."
+     ]
+    },
+    {
+     "h": "Analytical framework: Five steps to building an implied-surprise-based rule",
+     "t": [
+      "Collect and normalize probabilities from multiple sources; the sum of outcome prices may not equal 100 due to spreads and fees.",
+      "Consider the gap between sources as a quality signal itself: when two markets show figures like 24% and 77% for the same question, examine the pricing method (average of best bid and ask versus last traded price) and liquidity before any calculation.",
+      "Calculate the surprise for each scenario separately and record the ratio of the largest to the smallest as an asymmetry index.",
+      "Separate the rate factor and the path factor; the change in the probability of subsequent meetings on the same day is equivalent to the path surprise.",
+      "Estimate asset sensitivity to surprise by regressing on short time windows around announcements, not by assumption; and record the position sizing rule before the meeting based on the worst-case scenario loss."
+     ]
+    },
+    {
+     "h": "Example using today's data: January meeting surprise scenarios",
+     "t": [
+      "Step 1, normalization of December 9 prices: The sum of the three Kalshi outcomes is 103; therefore, the normalized probability of a 25bp hike is 67.96%, no change is 29.13%, and a hike greater than 25bp is 2.91%.",
+      "Step 2, expected change: With a hypothetical magnitude of 50bp for the \"greater than 25bp\" outcome, the expected change for the January meeting is 18.45 basis points.",
+      "Step 3, path surprise on the day of the December meeting: Before the meeting, with a 56% hike and 43% no-change probability, the normalized probability of a hike was 56.57% and the expected change was 14.14bp. Thus, the statement and the dot plot created about 4.31 basis points of path surprise for January, while the December rate surprise was near zero (prior probability 98%).",
+      "Step 4, scenarios: If the rate rises by 25bp in January, the surprise is +6.55 basis points; if the rate remains unchanged, the surprise is -18.45 basis points. The asymmetry ratio is 2.82, meaning the less likely scenario is almost three times as heavy.",
+      "Step 5, translation to price assuming the linearity of the Bernanke and Kuttner estimate (1% per 25bp): A -18.45 basis point surprise is equivalent to about a 0.74% reaction in the stock index, which on the S&P 500 with a close of 7349.16 would be about 54.4 points. This number only shows the order of magnitude, not a prediction.",
+      "Step 6, sign test: On December 9 itself, despite the rate hike and hawkish tone, the dollar initially jumped but closed down about 0.14%, and the 10-year yield fell 5.5 basis points. This means even the direction of the currency's reaction to the path surprise is not guaranteed, and the rule must account for this possibility."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Source error: When Kalshi shows a 24% probability of no change and Polymarket shows 77%, any implied surprise that relies on only one may merely reflect the liquidity or pricing method of that market.",
+      "Model error: The Bernanke and Kuttner coefficient was estimated from a different period and for stocks, and its linear transfer to the current regime or to the currency market is not valid; the reaction of currency pairs also depends on the central bank policy of the counterparty. Also, Kuttner showed that a surprising action has little effect on the expectation of subsequent near-term actions, so do not extrapolate the surprise of one meeting to subsequent meetings.",
+      "Execution risk: In the minutes of the announcement, the currency and bond spreads widen, and the price may have two-way volatility before reaching the equilibrium level; the same back-and-forth that the dollar experienced on December 9. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Did you collect and normalize probabilities from at least two prediction markets and FedWatch?",
+    "Did you check the pricing method of each market (average of bids or last trade)?",
+    "Did you record the surprise of each scenario and the asymmetry ratio before the meeting?",
+    "Did you separate the rate factor from the path factor?",
+    "Did you estimate asset sensitivity from your own event data, not from an old coefficient?",
+    "Did you determine position size based on the loss of the heavier scenario?"
+   ],
+   "mistakes": [
+    "Equating high probability with zero surprise; the low-probability outcome creates a large surprise.",
+    "Relying on a single prediction market with low liquidity.",
+    "Assuming that a rate hike always strengthens the dollar; December 9 showed the opposite.",
+    "Ignoring the statement and the dot plot and focusing only on the rate decision."
+   ],
+   "terms": [
+    [
+     "Implied Surprise",
+     "The difference between the rate change in a scenario and the expected change constructed from market probabilities."
+    ],
+    [
+     "Path Factor",
+     "The part of the policy surprise that relates to the future path of rates and comes mostly from statements."
+    ],
+    [
+     "Prediction Market",
+     "A market where the price of its binary contracts is an approximation of the implied probability of outcomes."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژیی بازرگانیی پشتەستوو بە سوپرایزە تێبینییکراوەکان لە بازاڕەکانی پێشبینیکردنی ڕێژەی سوود",
+   "dek": "فێربن چۆن لە ئەگەرەکانی بازاڕی پێشبینیکردن، سیناریۆکانی غافڵگیرکردنی کۆبوونەوەی داهاتوو پێش ڕوودانیان دروست بکەن، نایەکسانییەکەیان بپێون و بنەمای کاردانەوەی دۆلار و قازانج پێش ڕاگەیاندنی بڕیارەکە، بە شێوەیەکی پەروەردەیی و چەندێتی دیزاین بکەن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: کۆبوونەوەی کانوونی دووەمی 2027 کە بازاڕەکان هێشتا لەسەری هاوڕا نین",
+     "t": [
+      "فیدراڵ ڕیزێڤ لە 9ی کانوونی یەکەمی 2026 مەودای ئامانجی ڕێژەی فیدراڵ فەندزی بە چارەکێکی یەکەی سەدی بەرزکردەوە و گەیاندیە 4 بۆ 4.25 لەسەد؛ دەنگی کۆمیتەکە 12 بە 0 بوو. Cboe هەر ئەو ڕۆژە نووسی کە لە خودی بڕیارەکەدا غافڵگیرکردنێک نەبوو، بەڵام خاڵەکان دوو بەرزکردنەوەی تری چارەکێکی سەدییان بۆ ساڵی داهاتوو نیشان دەدا و 8 کەس لە 18 سیاسەتدانەر تەنانەت بەرزکردنەوەی سێیەمیان بە ئەگەر دەزانی.",
+      "لەو ساتەوە، چەقی سەرنجی بازاڕی پێشبینیکردن گواسترایەوە بۆ کۆبوونەوەی کانوونی دووەم. لە Kalshi ئەگەری بەرزکردنەوەی 25 خاڵی بنەڕەتی (bp) لە کانوونی دووەم لە 56 لەسەد لە 8ی کانوونی یەکەم گەیشتە 70 لەسەد و ئەگەری جێگیرمانی ڕێژەکە لە 43 بۆ 30 لەسەد دابەزی. سێ ڕۆژ دواتر، ئەگەری جێگیرمان لە Kalshi گەیشتە 24 لەسەد، لە کاتێکدا لە Polymarket بۆ هەمان پرسیار 77 لەسەد تۆمار کرابوو. ئەم کەلێنە گەورەیەی نێوان دوو بازاڕەکە، خاڵی دەستپێکی گفتوگۆی ئەم وتارەیە.",
+      "لە بازاڕی دراویشدا وێنەکە یەکدەست نییە: پێنوێنی دۆلار (DXY) لە 21ی کانوونی یەکەم لەسەر 106.16 داخرا و لە مانگێکدا 2.18 لەسەد بەرز بووەتەوە؛ EUR/USD لە 22ی کانوونی یەکەم لەسەر 1.069 بوو و قازانجی 10 ساڵەی خەزێنەی ئەمریکا 5.02 لەسەد تۆمار کرا."
+     ]
+    },
+    {
+     "h": "چەمک: سوپرایزی تێبینییکراو پێش ڕووداو، نەک دوای ئەو",
+     "t": [
+      "سوپرایزی سیاسەتی (Monetary Policy Surprise) بەزۆری دوای ڕاگەیاندنی بڕیار و بە شێوەی «گۆڕانی ڕاستەقینە کەمکردنەوەی گۆڕانی چاوەڕوانکراو» هەژمار دەکرێت. بەڵام بازرگانی دامەزراوەیی پێش کۆبوونەوە پێویستی بە «سوپرایزی تێبینییکراوی سیناریۆیی» هەیە: ئەگەر بانکی ناوەندی هەر یەک لە بژاردەکان هەڵبژێرێت، غافڵگیربوونی بازاڕ چەند دەبێت؟ گۆڕانی چاوەڕوانکراو لە ئەنجامی لێکدانی ئەگەری هەر دەرەنجامێک لە قەبارەی گۆڕانی ڕێژەکەی دروست دەبێت؛ هەمان ئەو لۆژیکەی ئامرازی FedWatchی بۆرسەی CME بە گۆڕینی نرخی داهاتووی فیدراڵ فەندز بۆ ئەگەری بەرزکردنەوە یان دابەزاندنی 25bp بەکاری دەهێنێت.",
+      "خاڵی سەرەکی نایەکسانییە: کاتێک بازاڕ دەرەنجامێک بە زۆر ئەگەر دەزانێت، ڕوودانی سوپرایزێکی بچووک دروست دەکات و ڕوودانی دەرەنجامی پێچەوانە، سوپرایزێکی گەورە. ستراتیژییەکانی پشتەستوو بە سوپرایزی تێبینییکراو ڕێک لەسەر هەمان نایەکسانی دادەمەزرێن: قەبارەی مەترسی هەر سیناریۆیەک، نەک ئەگەرەکەی، دیاریکەری دیزاینی پۆشین یان پێگەیە.",
+      "«مێشکمان ئەگەرەکان خڕ دەکاتەوە: نەوەد لە سەد بە دڵنیا دەبینێت و دە لە سەد بە مەحاڵ؛ زۆربەی سەرسوڕمانەکانی بازاڕ لەم خڕکردنەوەیەدا لەدایک دەبن.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: بازاڕ تەنها کاردانەوەی بۆ بەشە پێشبینینەکراوەکە هەیە",
+     "t": [
+      "Kuttner بە جیاکردنەوەی گۆڕانی ڕێژەی ئامانج بۆ دوو بەشی پێشبینیکراو و پێشبینینەکراو لە ڕێگەی داهاتووی فیدراڵ فەندز نیشانی دا کە کاردانەوەی قازانجی قەواڵەکان بۆ بەشی پێشبینیکراو بە کردەیی سفرە و بۆ بەشی پێشبینینەکراو گەورە و زۆر مانادارە. Bernanke و Kuttner بۆ پشکەکان خەمڵاندیان کە دابەزینی چاوەڕواننەکراوی گریمانەیی 25 خاڵی بنەڕەتی لەگەڵ نزیکەی 1 لەسەد بەرزبوونی پێنوێنە بەرفراوانەکانی پشکەکان هاوڕێیە.",
+      "Gürkaynak، Sack و Swanson نیشانیان دا کە یەک هۆکار بەس نییە: هۆکاری «ڕێژەی ئامانجی ئێستا» و هۆکاری «ڕێڕەوی داهاتووی سیاسەت» هەردووکیان پێویستن و بەیاننامەکان کاریگەرییەکی زۆر گەورەتریان لەسەر قازانجی درێژخایەنی خەزێنە هەیە. لە بازاڕی دراویشدا توێژینەوەی فرەپێوانە دەربارەی کاردانەوەی ڕێژەی دراو بۆ کردار و بەیاننامەکانی FOMC گەیشتە ئەو ئەنجامەی کە بەشی غافڵگیرکەری بەیاننامەکە زۆرترین پشکی لە گۆڕانکارییە شیکارکراوەکان هەیە.",
+      "دەربارەی کوالێتی خودی ئامرازەکە، Wolfers و Zitzewitz ڕاپۆرتیان دا کە پێشبینییەکانی بازاڕەکانی پێشبینیکردن بەزۆری بە ڕێژەیەک وردن و لە زۆربەی پێوەرە ئاڵۆزەکان باشتر کار دەکەن. توێژەرانی فیدراڵ ڕیزێڤیش Kalshiیان وەک ڕێگەیەکی بازاڕتەوەر بۆ پێوانی سات بە ساتی چاوەڕوانییە گەورەکان لێکۆڵینەوە کردووە و لەگەڵ پێشبینییە ڕاپرسییەکان بەراوردیان کردووە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێنج هەنگاوی دروستکردنی بنەمای پشتەستوو بە سوپرایزی تێبینییکراو",
+     "t": [
+      "ئەگەرەکان لە چەند سەرچاوەیەک کۆ بکەنەوە و ئاسایی بکەنەوە؛ کۆی نرخی دەرەنجامەکان بەهۆی سپێرد و کرێی خزمەتگوزاری لەوانەیە لەگەڵ 100 یەکسان نەبێت.",
+      "کەلێنی نێوان سەرچاوەکان خۆی وەک ئاماژەیەکی کوالێتی ببینن: کاتێک دوو بازاڕ بۆ پرسیارێک ژمارەی وەک 24 و 77 لەسەد نیشان دەدەن، ڕێگەی نرخاندن (تێکڕای باشترین پێشنیاری کڕین و فرۆشتن بەرامبەر بە دوایین نرخی مامەڵە) و نەقدینەیی پێش هەر هەژمارکردنێک بپشکنن.",
+      "بۆ هەر سیناریۆیەک سوپرایزەکە بە جیا هەژمار بکەن و ڕێژەی گەورەترین بۆ بچووکترین وەک پێنوێنی نایەکسانی تۆمار بکەن.",
+      "هۆکاری ڕێژە و هۆکاری ڕێڕەو لە یەکتر جیا بکەنەوە؛ گۆڕانی ئەگەری کۆبوونەوەکانی داهاتوو لە هەمان ڕۆژدا، هاوتای سوپرایزی ڕێڕەوە.",
+      "هەستیاریی دارایی بە سوپرایز بە ڕێگرێسیۆن لەسەر پەنجەرە کاتییە کورتەکانی دەوروبەری ڕاگەیاندنەکان بخەمڵێنن، نەک بە گریمانە؛ و بنەمای قەبارەی پێگە پێش کۆبوونەوە لەسەر بنەمای زیانی سیناریۆی خراپتر تۆمار بکەن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: سیناریۆکانی غافڵگیرکردنی کۆبوونەوەی کانوونی دووەم",
+     "t": [
+      "هەنگاوی 1، ئاساییکردنەوەی نرخەکانی 9ی کانوونی یەکەم: کۆی سێ دەرەنجامەکەی Kalshi یەکسانە بە 103؛ کەواتە ئەگەری ئاساییکراوی بەرزکردنەوەی 25bp یەکسانە بە 67.96 لەسەد، جێگیرمانی 29.13 لەسەد و بەرزکردنەوەی زیاتر لە 25bp یەکسانە بە 2.91 لەسەد.",
+      "هەنگاوی 2، گۆڕانی چاوەڕوانکراو: بە قەبارەی گریمانەیی 50bp بۆ دەرەنجامی «زیاتر لە 25bp»، گۆڕانی چاوەڕوانکراوی کۆبوونەوەی کانوونی دووەم 18.45 خاڵی بنەڕەتییە.",
+      "هەنگاوی 3، سوپرایزی ڕێڕەو لە ڕۆژی کۆبوونەوەی کانوونی یەکەم: پێش کۆبوونەوە، بە 56 لەسەد بەرزکردنەوە و 43 لەسەد جێگیرمان، ئەگەری ئاساییکراوی بەرزکردنەوە 56.57 لەسەد و گۆڕانی چاوەڕوانکراو 14.14bp بوو. کەواتە بەیاننامەکە و خاڵەکان نزیکەی 4.31 خاڵی بنەڕەتی سوپرایزی ڕێڕەویان بۆ کانوونی دووەم دروست کرد، لە کاتێکدا سوپرایزی ڕێژەی کانوونی یەکەم نزیک بە سفر بوو (ئەگەری پێشوو 98 لەسەد).",
+      "هەنگاوی 4، سیناریۆکان: ئەگەر لە کانوونی دووەم ڕێژەکە 25bp بەرز ببێتەوە، سوپرایزەکە 6.55+ خاڵی بنەڕەتییە؛ ئەگەر ڕێژەکە جێگیر بمێنێت، سوپرایزەکە 18.45- خاڵی بنەڕەتییە. ڕێژەی نایەکسانی 2.82یە، واتە سیناریۆی کەم ئەگەرتر نزیکەی سێ هێندە قورسترە.",
+      "هەنگاوی 5، وەرگێڕان بۆ نرخ بە گریمانەی هێڵییبوونی خەمڵاندنی Bernanke و Kuttner (1 لەسەد بەرامبەر بە 25bp): سوپرایزی 18.45- خاڵی بنەڕەتی هاوتای نزیکەی 0.74 لەسەد کاردانەوەی پێنوێنی پشکەکانە کە لەسەر S&P 500 بە داخستنی 7349.16 نزیکەی 54.4 یەکە دەبێت. ئەم ژمارەیە تەنها پلەی گەورەیی نیشان دەدات، نەک پێشبینی.",
+      "هەنگاوی 6، تاقیکردنەوەی نیشانە: لە خودی 9ی کانوونی یەکەم، سەرەڕای بەرزکردنەوەی ڕێژە و تۆنی توند، دۆلار سەرەتا بازێکی دا بەڵام بە نزیکەی 0.14 لەسەد دابەزین داخرا و قازانجی 10 ساڵە 5.5 خاڵی بنەڕەتی دابەزی. واتە تەنانەت ئاڕاستەی کاردانەوەی دراو بۆ سوپرایزی ڕێڕەو مسۆگەر نییە و بنەماکە دەبێت ئەم ئەگەرە لەبەرچاو بگرێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "هەڵەی سەرچاوە: کاتێک Kalshi ئەگەری جێگیرمانی 24 لەسەد و Polymarket 77 لەسەد نیشان دەدات، هەر سوپرایزێکی تێبینییکراو کە تەنها پشت بە یەکێکیان ببەستێت، لەوانەیە تەنها ڕەنگدانەوەی نەقدینەیی یان ڕێگەی نرخاندنی هەمان بازاڕ بێت.",
+      "هەڵەی مۆدێل: کۆئەفیسیێنتی Bernanke و Kuttner لە سەردەمێکی تر و بۆ پشکەکان خەمڵێنراوە و گواستنەوەی هێڵییەکەی بۆ ڕژێمی ئێستا یان بۆ بازاڕی دراو دروست نییە؛ کاردانەوەی جووتە دراوەکان بۆ سیاسەتی بانکی ناوەندی لایەنی بەرامبەریش پەیوەستە. هەروەها Kuttner نیشانی دا کە کرداری غافڵگیرکەر کاریگەرییەکی کەمی لەسەر چاوەڕوانی کردارەکانی نزیکی داهاتوو هەیە، کەواتە سوپرایزی کۆبوونەوەیەک بۆ کۆبوونەوەکانی دواتر گشتگیر مەکەن.",
+      "مەترسی جێبەجێکردن: لە خولەکەکانی ڕاگەیاندندا، سپێردی دراو و قەواڵەکان دەکرێتەوە و نرخ لەوانەیە پێش گەیشتن بە ئاستی هاوسەنگی نوسانی دوولایەنەی هەبێت؛ هەمان ئەو هاتووچۆیەی دۆلار لە 9ی کانوونی یەکەم ئەزموونی کرد. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئەگەرەکانتان لە کەمترین دوو بازاڕی پێشبینیکردن و FedWatch کۆ و ئاسایی کردەوە؟",
+    "ڕێگەی نرخاندنی هەر بازاڕێک (تێکڕای پێشنیارەکان یان دوایین مامەڵە)تان پشکنی؟",
+    "سوپرایزی هەر سیناریۆیەک و ڕێژەی نایەکسانیتان پێش کۆبوونەوە تۆمار کرد؟",
+    "هۆکاری ڕێژەتان لە هۆکاری ڕێڕەو جیا کردەوە؟",
+    "هەستیاریی داراییەکەتان لە داتا ڕووداوییەکانی خۆتانەوە خەمڵاند، نەک لە کۆئەفیسیێنتێکی کۆن؟",
+    "قەبارەی پێگەتان لەسەر بنەمای زیانی سیناریۆ قورسترەکە دیاری کرد؟"
+   ],
+   "mistakes": [
+    "یەکگرتنی ئەگەری بەرز لەگەڵ سوپرایزی سفر؛ دەرەنجامی کەم ئەگەر سوپرایزی گەورە دروست دەکات.",
+    "پشت بەستن بە بازاڕێکی پێشبینیکردنی تاک بە نەقدینەیی کەم.",
+    "گریمانەی ئەوەی کە بەرزکردنەوەی ڕێژە هەمیشە دۆلار بەهێز دەکات؛ ڕۆژی 9ی کانوونی یەکەم پێچەوانەکەی نیشان دا.",
+    "پشتگوێخستنی بەیاننامە و خاڵەکان و تەنها سەرنجدان بە بڕیاری ڕێژە."
+   ],
+   "terms": [
+    [
+     "Implied Surprise",
+     "جیاوازی گۆڕانی ڕێژە لە سیناریۆیەکدا لەگەڵ گۆڕانی چاوەڕوانکراو کە لە ئەگەرەکانی بازاڕ دروست دەبێت."
+    ],
+    [
+     "Path Factor",
+     "بەشێک لە غافڵگیربوونی سیاسەتی کە پەیوەستە بە ڕێڕەوی داهاتووی ڕێژە و زیاتر لە بەیاننامەکانەوە دێت."
+    ],
+    [
+     "Prediction Market",
+     "بازاڕێک کە نرخی گرێبەستە دووانەییەکانی نزیکەی ئەگەری تێبینییکراوی دەرەنجامەکانە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2195,5 +2369,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:30+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:35+00:00"
+  }
  }
 }

@@ -416,6 +416,98 @@
      "باند عدم معامله؛ محدوده‌ای که در آن اختلاف موقعیت فعلی با موقعیت هدف تحمل می‌شود تا هزینهٔ معاملات کاهش یابد."
     ]
    ]
+  },
+  "en": {
+   "title": "Dynamic hedging strategies based on changes in commodity implied volatility",
+   "dek": "Learn how to systematically adjust the hedge ratio of an oil position as implied volatility changes, and why static hedging underestimates actual risk during weeks like this one, where the oil volatility index is around 40.",
+   "sections": [
+    {
+     "h": "Context: Oil volatility index at the 40 level and the weekly jump in Brent",
+     "t": [
+      "The Cboe Crude Oil Volatility Index (ticker: OVX), derived from option prices, closed at 40.30 on December 17, 2026; the index was 38.91 a day earlier and 40.45 on December 15. This means the options market is pricing in an annualized volatility of approximately 40 percent for the coming month.",
+      "Simultaneously, according to data recorded on the site, Brent crude reached 93.9 USD on December 22, with a 3.63 percent gain in one day and 12.9 percent in one week; while WTI crude closed at 77.73 USD on December 15, having fallen 15.47 percent in one month.",
+      "The fundamental background for this turbulence is seen in the IEA's December report: Persian Gulf oil exports fell by nearly 1 million barrels per day to 17.8 million barrels, and OPEC+ effective spare capacity was estimated at only 0.55 million barrels per day. When spare capacity is this low, any supply news can cause volatility to spike."
+     ]
+    },
+    {
+     "h": "Concept: Linking the hedge ratio to implied volatility",
+     "t": [
+      "A static hedge covers a fixed proportion of a physical position with futures contracts and remains untouched until maturity. A dynamic hedge readjusts the hedge ratio as risk conditions change. The core question is: what should be the guiding variable for readjustment?",
+      "Implied volatility has two advantages: it is forward-looking and updates daily. Research by Jiang and Tian has shown that model-free implied volatility contains all the information of Black-Scholes implied volatility and is a more efficient predictor of future realized volatility.",
+      "The 'volatility targeting' rule is the simplest form of this idea: the unhedged portion of a position is adjusted so that its residual volatility remains equal to a fixed risk budget. If implied volatility doubles, the unhedged portion is halved, and the hedge ratio increases.",
+      "In this framework, the hedge ratio equals one minus the ratio of 'target volatility' to 'current implied volatility'. This relationship assumes the futures contract moves almost in tandem with the physical asset; if the correlation is not perfect, basis risk must be assessed separately."
+     ]
+    },
+    {
+     "h": "Research evidence: Volatility timing and variable hedge ratios",
+     "t": [
+      "Moreira and Muir (2017) showed that portfolios that take less risk during periods of high volatility have larger alphas and higher Sharpe ratios; the reason is that volatility changes are not compensated by a proportional change in expected returns. This is the same logic that justifies reducing the unhedged portion during high volatility.",
+      "Kroner and Sultan (1993), using a bivariate error correction model and a GARCH structure, showed that a time-varying hedge ratio provides greater risk reduction compared to conventional models, and this risk reduction compensates for transaction costs for most investors.",
+      "In energy commodities, Alizadeh et al. (2008), using a Markov-switching approach, showed that the spot-futures relationship depends on the market regime and that state-dependent hedge ratios create significant reductions in portfolio risk.",
+      "This evidence uses estimated or modeled volatility, not necessarily OVX. Using implied volatility as an input is a practical choice that must be tested on the data of that specific market."
+     ]
+    },
+    {
+     "h": "Analytical framework: Four steps for systematic readjustment",
+     "t": [
+      "Step one, determining the risk budget: The annualized volatility that the unhedged portion should not exceed is determined before entry and independently of price views.",
+      "Step two, converting implied volatility to price movement: Annualized volatility is divided by the square root of the number of trading days to obtain the daily standard deviation; this figure represents the normal daily movement range.",
+      "Step three, calculating the hedge ratio and number of contracts: The hedge ratio is multiplied by the position size and divided by the contract size. The WTI futures contract on NYMEX is for 1,000 barrels.",
+      "Step four, no-trade band: Readjustment is performed only when the difference between the target number of contracts and the current position exceeds a predetermined threshold; this prevents the erosion of hedging profits below transaction costs.",
+      "Mello and Parsons remind us that the true cost of hedging is not the margin itself, but credit risk and capital scarcity; therefore, dynamic hedging must be accompanied by a liquidity plan for margin calls."
+     ]
+    },
+    {
+     "h": "Example using today's data: Hedge ratio with OVX at 40.30",
+     "t": [
+      "Assume an industrial consumer has 100,000 barrels of oil exposed to price risk (hypothetical) and has set the target volatility of the unhedged portion at 20 percent annualized (hypothetical). First, we annualize the implied volatility: 40.30 divided by 15.87 (the square root of 252 trading days) equals 2.54 percent per day. With WTI at 77.73 USD, the normal one-day movement is 1.97 USD per barrel.",
+      "Unhedged portion: 20 divided by 40.30 equals 0.496; therefore, the hedge ratio becomes 0.504. The hedge volume is 100,000 multiplied by 0.504, which is 50,400 barrels, equivalent to 50.4 contracts with 1,000-barrel contracts.",
+      "Now repeat the same calculation with the previous day's OVX, which was 38.91: the unhedged portion is 0.514 and the hedge ratio is 0.486, resulting in 48,600 barrels or 48.6 contracts. A 1.39-unit shift in the index creates a difference of only 1.8 contracts; if the no-trade band is 2 contracts (hypothetical), this change does not require readjustment.",
+      "Reality check: The weekly implied standard deviation is 40.30 divided by 7.21 (the square root of 52 weeks), which is 5.59 percent. The 12.9 percent growth in Brent in one week is equivalent to 2.31 times this standard deviation; meaning the realized movement was much larger than what option prices indicated."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "“Factor each asset's volatility into its position size; the same amount in a calm asset and in a stormy one are two completely different risks.” — Omid Dabbaghchi Mokri",
+      "Basis risk: OVX is derived from options related to WTI, while Brent was trading significantly higher during these same days. Hedging a Brent position with a WTI contract leaves the risk of the spread between the two indices.",
+      "Model risk: Implied volatility includes a volatility risk premium and is not always equal to future volatility; the recent week's example showed that actual movement can be several times the implied standard deviation. The risk budget must also have a margin for the distribution tails.",
+      "Liquidity risk: Increasing the hedge ratio at the peak of volatility requires more margin; without cash reserves, a correct hedge might be closed at the worst possible moment. This is educational material, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "The unhedged portion's volatility budget is written down numerically before entry.",
+    "Implied volatility is recorded at a fixed hour every day and converted to daily volatility.",
+    "Contract size and its unit (barrels) are checked before calculating the number of contracts.",
+    "A no-trade band is defined, and readjustment is performed only outside of it.",
+    "The difference between the hedge index and the physical commodity (basis) is monitored separately.",
+    "Cash reserves for margin calls are set aside in a high-volatility scenario."
+   ],
+   "mistakes": [
+    "Readjusting with every small change in the volatility index and eroding hedging profits below transaction costs.",
+    "Equating implied volatility with future volatility and ignoring tail distribution movements.",
+    "Hedging a Brent position with a WTI contract without assessing basis risk.",
+    "Incorrectly converting annualized volatility to daily by dividing by the number of days instead of its square root."
+   ],
+   "terms": [
+    [
+     "Implied Volatility",
+     "Implied volatility; the annualized volatility derived from option prices that indicates the market's expectation of future volatility."
+    ],
+    [
+     "Volatility Targeting",
+     "Volatility targeting; adjusting the position size or unhedged portion proportional to the inverse of volatility to keep risk constant."
+    ],
+    [
+     "Hedge Ratio",
+     "Hedge ratio; the portion of a physical position that is hedged with futures contracts."
+    ],
+    [
+     "No-Trade Band",
+     "No-trade band; a range within which the difference between the current position and the target position is tolerated to reduce transaction costs."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1609,5 +1701,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:11:38+00:00"
+  }
  }
 }

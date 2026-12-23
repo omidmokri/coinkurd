@@ -393,6 +393,178 @@
      "تقاضای اضافه برای نفت به دلیل نگرانی از کمبود عرضه در آینده که قیمت نقدی را فوراً بالا می‌برد."
     ]
    ]
+  },
+  "en": {
+   "title": "Oil price forecasting models based on futures curve changes and inventories",
+   "dek": "Learn what information each of the three families of oil forecasting models—namely the no-change forecast, futures price, and spread and inventory models—contains, and why research evidence is cautious regarding the predictive power of the futures curve.",
+   "sections": [
+    {
+     "h": "Context: Attacks on oil tankers, Brent rebound, and inventory declines",
+     "t": [
+      "After hitting a four-month low of $82.61 on December 15, Brent rose 6.2% in the week ending December 18 to close at $90.02; during this period, Iran targeted at least eight oil tankers within a 24-hour window. Site data shows the Brent price at $93.9 on December 22; a 12.9% weekly growth and 55.28% annual growth.",
+      "The West Texas Intermediate (WTI) futures curve had a mild downward slope on December 21: the January contract was $81.58 and the February contract was $81.09. On the inventory side, U.S. commercial crude oil stocks fell by 2.1 million barrels in the week ending December 11 to reach 422.5 million barrels, while a Reuters poll expected an increase of 0.86 million barrels. The WTI spot price in the site data was recorded at $77.73 on December 15.",
+      "The International Energy Agency has also reported that global observed stocks fell by 38 million barrels in November and OPEC+ effective spare capacity is only 0.55 million barrels per day. The question is: which of these data points, and with which model, provides real information about the next price path?"
+     ]
+    },
+    {
+     "h": "Concept: The three model families and the information each provides",
+     "t": [
+      "No-change forecast: The best estimate of the future price is today's price. This is the baseline benchmark that any other model must outperform.",
+      "Futures-based forecast: The price of a future maturity contract is read as the market's expectation of the spot price at that date. However, the futures price can also contain a risk premium and is not necessarily an unbiased forecast.",
+      "Spread and inventory models: Based on the Theory of Storage, the difference between the futures and spot price (basis) is explained by the interest rate, storage costs, and convenience yield, where the convenience yield is a decreasing and non-linear function of inventory.",
+      "The fourth layer is the structural decomposition of shocks. Kilian showed that real oil price shocks can stem from supply, aggregate demand for industrial commodities, or oil-market-specific demand, each having a different effect; this is why simple regressions between oil and macro variables are unstable."
+     ]
+    },
+    {
+     "h": "Research evidence: The futures curve is not a good predictor, but it is informative",
+     "t": [
+      "Alquist and Kilian found that oil futures prices are generally no more accurate than the no-change forecast in terms of mean squared prediction error; the reason is the volatility of the futures price around the spot price, which is reflected in the futures spread. Their more important finding is that the negative of the futures spread can be considered an indicator of fluctuations caused by precautionary demand: increased uncertainty about supply shortages raises precautionary demand and immediately increases the spot price.",
+      "Fama and French, in a study of 21 commodities, found evidence of predictive power for 10 commodities and a time-varying expected premium for five. Gorton, Hayashi, and Rouwenhorst, using data from 31 futures contracts and physical inventories from 1971 to 2010, showed that the commodity futures risk premium changes with the level of inventory and is not predicted by the positions of futures market participants.",
+      "Kaldara, Cavallo, and Iacoviello have estimated the oil supply elasticity at about 0.10 and demand elasticity at about negative 0.14. Small elasticities mean that small shifts in supply or inventory can translate into large price shocks."
+     ]
+    },
+    {
+     "h": "Analytical framework: Combining the curve and inventory in a dashboard",
+     "t": [
+      "Step 1: Set the no-change forecast as the baseline benchmark and evaluate each model against it using out-of-sample error.",
+      "Step 2: Express the first and second-month spread as a percentage of the spot price and track its negative as an indicator of precautionary demand, not as a price target.",
+      "Step 3: Evaluate inventory relative to the five-year average and relative to market expectations; new information lies in the surprise, not the level.",
+      "Step 4: Before interpreting, identify the origin of the shock: supply (such as attacks on tankers), macro demand, or precautionary demand.",
+      "The spread and inventory should be aligned: inventory below average is usually accompanied by backwardation. A mismatch between the two is a sign that another factor, such as geopolitical risk or a risk premium, is active in the price."
+     ]
+    },
+    {
+     "h": "Example on today's data: WTI spread, inventory surprise, and price sensitivity",
+     "t": [
+      "Step 1, spread: February contract minus January equals negative $0.49, which is negative 0.6% of the first-month price. The negative of the spread is positive 0.6%; in the Alquist and Kilian framework, this figure implies the presence of precautionary demand. The futures-based forecast for one month ahead is $81.09 and the no-change forecast is $81.58.",
+      "Step 2, comparison with Brent: On November 30, the Brent January contract was $94.94 and February was $90.46; a spread of $4.48 or about 4.72%. Brent backwardation on that date was much deeper than today's WTI spread.",
+      "Step 3, inventory: The level of 422.5 million barrels is 1% below the five-year average; thus, the approximate average is 426.77 million barrels and the gap is 4.27 million barrels. The weekly surprise relative to expectation was 2.96 million barrels.",
+      "Step 4, global consistency: The 38 million barrel decline in the 30 days of November is equivalent to about 1.27 million barrels per day, which is consistent with the IEA's reported figure of negative 1.3. With elasticities of 0.10 and 0.14, a one-percent supply shortage requires approximately a 4.17% price increase for the market to clear.",
+      "Step 5, error scale: Brent moved about 13.67% from the $82.61 low to $93.9; more than twenty times today's WTI monthly spread. This same comparison shows why the futures curve is a poor point predictor during supply shocks."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The futures spread contains both expectation and a risk premium; interpreting it as the expected future price is the same error that Alquist and Kilian's evidence demonstrates. Use the curve to gauge the state of inventory and precautionary demand, not for price targeting.",
+      "U.S. inventory data is only part of the global picture, and gasoline and products had a different direction: gasoline inventory rose 3.1 and is about 2% above the five-year average. Do not base a model on a single weekly report.",
+      "In periods of geopolitical shock, the return distribution has fat tails and any linear model will have a large error; adjust position sizing and pessimistic scenarios with this assumption. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you recorded the no-change forecast as the baseline benchmark?",
+    "Have you converted the first and second-month spread to a percentage of the spot price?",
+    "Have you evaluated inventory relative to both the five-year average and market expectations?",
+    "Have you identified the origin of the shock (supply, macro demand, precautionary demand)?",
+    "Have you reported the model's out-of-sample error with separate shock periods?"
+   ],
+   "mistakes": [
+    "Reading the futures contract price as a definitive forecast of the future price.",
+    "Reacting to the inventory level instead of the surprise relative to expectation.",
+    "Equating all price increases without distinguishing the origin of the shock.",
+    "Evaluating the model only with in-sample data."
+   ],
+   "terms": [
+    [
+     "Backwardation",
+     "A situation where the nearer contract is more expensive than the further contract, usually accompanied by low inventory."
+    ],
+    [
+     "Convenience Yield",
+     "The benefit of holding physical goods in storage, which is greater the lower the inventory."
+    ],
+    [
+     "Precautionary demand",
+     "Additional demand for oil due to concerns about future supply shortages, which immediately raises the spot price."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلەکانی پێشبینیکردنی جووڵەی نەوت لەسەر بنەمای گۆڕانکارییەکانی چەماوەی داهاتوو و کۆگاکراوەکان",
+   "dek": "فێربن کە سێ خێزانی مۆدێلی پێشبینیکردنی نەوت، واتە پێشبینیکردنی بێ گۆڕانکاری، نرخی داهاتوو، و مۆدێلەکانی سپرێد و کۆگاکراوەکان، هەر کامیان چ زانیارییەکیان تێدایە و بۆچی بەڵگە توێژینەوەییەکان سەبارەت بە توانای پێشبینیکردنی چەماوەی داهاتوو بە وریاییەوە دەڕوانن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: هێرشەکان بۆ سەر تانکەرەکانی نەوت، بەرزبوونەوەی نرخی برێنت و دابەزینی یەدەگەکان",
+     "t": [
+      "برێنت دوای ئەوەی لە ١٥ی کانوونی یەکەمدا نزمترین ئاستی چوار مانگەی بە ٨٢.٦١ دۆلار تۆمار کرد، لە هەفتەی کۆتاییهاتوو بە ١٨ی کانوونی یەکەمدا ٦.٢٪ بەرز بووەوە و بە ٩٠.٠٢ دۆلار داخرا؛ لەم ماوەیەدا ئێران لانیکەم هەشت تانکەری نەوتی لە ماوەی ٢٤ کاتژمێردا کردە ئامانج. داتاکانی ماڵپەڕەکە نرخی برێنت لە ٢٢ی کانوونی یەکەمدا بە ٩٣.٩ دۆلار نیشان دەدەن؛ ١٢.٩٪ گەشەی هەفتانە و ٥٥.٢٨٪ گەشەی ساڵانە.",
+      "چەماوەی داهاتووی وێست تەکساس ئینتەرمیدیەیت (WTI) لە ٢١ی کانوونی یەکەمدا لێژاییەکی نەرمی بەرەو خوارەوەی هەبوو: گرێبەستی کانوونی دووەم ٨١.٥٨ دۆلار و گرێبەستی شوبات ٨١.٠٩ دۆلار. لە لایەنی کۆگاکراوەکانەوە، یەدەگە بازرگانییەکانی نەوتی خاوی ئەمریکا لە هەفتەی کۆتاییهاتوو بە ١١ی کانوونی یەکەمدا ٢.١ ملیۆن بەرمیل کەمی کرد و گەیشتە ٤٢٢.٥ ملیۆن بەرمیل، لە کاتێکدا ڕاپرسییەکەی ڕۆیتەرز چاوەڕوانی زیادبوونی ٠.٨٦ ملیۆن بەرمیلی دەکرد. نرخی نەقدی WTI لە داتاکانی ماڵپەڕەکەدا لە ١٥ی کانوونی یەکەمدا ٧٧.٧٣ دۆلار تۆمار کراوە.",
+      "ئاژانسی نێودەوڵەتی وزەش ڕاپۆرتی داوە کە یەدەگە بینراوەکانی جیهان لە تشرینی دووەمدا ٣٨ ملیۆن بەرمیل کەمی کردووە و توانای زیادەی کاریگەری ئۆپێک پڵەس تەنها ٠.٥٥ ملیۆن بەرمیلە لە ڕۆژێکدا. پرسیارەکە ئەوەیە: کامیان لەم داتایانە، و بە چ مۆدێلێک، زانیاری ڕاستەقینەیان لەسەر ڕێڕەوی داهاتووی نرخ هەیە؟"
+     ]
+    },
+    {
+     "h": "چەمک: سێ خێزانی مۆدێل و زانیاری هەر کامیان",
+     "t": [
+      "پێشبینیکردنی بێ گۆڕانکاری (No-change): باشترین مەزەندەی نرخی داهاتوو، نرخی ئەمڕۆیە. ئەمە پێوەرێکی بنەڕەتییە کە دەبێت هەر مۆدێلێکی تر لەوە باشتر کار بکات.",
+      "پێشبینیکردنی پشت بەستوو بە نرخی داهاتوو: نرخی گرێبەستی کاتی داهاتوو وەک چاوەڕوانی بازاڕ لە نرخی نەقد لەو بەروارەدا دەخوێنرێتەوە. بەڵام نرخی داهاتوو دەکرێت قازانجی مەترسیشی تێدا بێت و بە مەرج نییە پێشبینیکردنێکی بێلایەن بێت.",
+      "مۆدێلەکانی سپرێد و کۆگاکراوەکان: لەسەر بنەمای تیۆری کۆگاکردن (Theory of Storage)، جیاوازی نرخی داهاتوو و نەقد (Basis) بە ڕێژەی سوود، تێچووی کۆگاکردن و قازانجی سوودمەندی (Convenience Yield) ڕوون دەکرێتەوە و قازانجی سوودمەندی کارکردێکی کەمکەرەوە و ناهێڵییە لە کۆگاکراوەکان.",
+      "توێی چوارەم، جیاکردنەوەی پێکهاتەیی شۆکەکانە. کیلیان نیشانی دا شۆکەکانی نرخی ڕاستەقینەی نەوت دەکرێت لە دابینکردن، داواکاری گشتی کاڵا پیشەسازییەکان یان داواکاری تایبەتی بازاڕی نەوتەوە بێن و هەر کامیان کاریگەری جیاوازیان هەیە؛ هەر بۆیە ڕێگرێسیۆنە سادەکانی نێوان نەوت و گۆڕاوە مەزنەکان ناجێگیرن."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: چەماوەی داهاتوو پێشبینیکەرێکی باش نییە، بەڵام زانیاری هەیە",
+     "t": [
+      "ئالکۆییست و کیلیان بۆیان دەرکەوت نرخەکانی داهاتووی نەوت لە ڕووی تێکڕای چوارگۆشەی هەڵەی پێشبینیکردنەوە بەزۆری لە پێشبینیکردنی بێ گۆڕانکاری وردتر نین؛ هۆکارەکەی، نوسانی نرخی داهاتوو دەوروبەری نرخی نەقدە کە لە سپرێدی داهاتوودا ڕەنگ دەداتەوە. دۆزینەوە گرنگترەکەیان ئەوەیە کە نێگەتیڤی سپرێدی داهاتوو دەکرێت وەک نیشاندەری نوسانەکانی سەرچاوەگرتوو لە داواکاری وریاییانە دابنرێت: زیادبوونی نائومێدی سەبارەت بە کەمی دابینکردن، داواکاری وریاییانە بەرز دەکاتەوە و نرخی نەقد دەستبەجێ بەرز دەکاتەوە.",
+      "فاما و فرێنچ لە لێکۆڵینەوەی ٢١ کاڵادا بەڵگەی توانای پێشبینیکردنیان بۆ ١٠ کاڵا و قازانجی چاوەڕوانکراوی گۆڕاو لە کاتدا بۆ پێنج کاڵا دۆزییەوە. گۆرتۆن، هایاشی و ڕۆڤێنھۆرست بە داتای ٣١ گرێبەستی داهاتوو و کۆگاکراوەی فیزیکی لە ١٩٧١ تا ٢٠١٠ نیشانیان دا قازانجی مەترسی داهاتووی کاڵاکان بە ئاستی کۆگاکراوەکان دەگۆڕێت و پێگەی بەشداربووانی بازاڕی داهاتوو پێشبینی ناکات.",
+      "کالدارا، کاڤالۆ و ئایاکۆڤیلۆ کشانی دابینکردنی نەوتیان بە نزیکەی ٠.١٠ و کشانی داواکارییان بە نزیکەی نێگەتیڤ ٠.١٤ مەزەندە کردووە. کشانە بچووکەکان واتە جووڵە بچووکەکان لە دابینکردن یان کۆگاکراوەکان دەکرێت بگۆڕێت بۆ تەکانە گەورەکانی نرخ."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: تێکەڵکردنی چەماوە و کۆگاکراوەکان لە داشبۆردێکدا",
+     "t": [
+      "هەنگاوی یەکەم: پێشبینیکردنی بێ گۆڕانکاری وەک پێوەری بنەڕەتی دابنێن و هەر مۆدێلێک بە هەڵەی دەرەوەی نموونە بەرامبەر بەو هەڵسەنگێنن.",
+      "هەنگاوی دووەم: سپرێدی مانگی یەکەم و دووەم بە ڕێژەی نرخی نەقد دەرببڕن و نێگەتیڤەکەی وەک نیشاندەری داواکاری وریاییانە بەدواداچوون بۆ بکەن، نەک وەک ئامانجی نرخی.",
+      "هەنگاوی سێیەم: کۆگاکراوەکان بەراورد بە تێکڕای پێنج ساڵە و بەراورد بە چاوەڕوانی بازاڕ هەڵسەنگێنن؛ زانیاری نوێ لە سەرسوڕماندایە، نەک لە ئاستدا.",
+      "هەنگاوی چوارەم: پێش شیکردنەوە، سەرچاوەی شۆکەکە دیاری بکەن: دابینکردن (وەک هێرش بۆ سەر تانکەرەکان)، داواکاری مەزن، یان داواکاری وریاییانە.",
+      "سپرێد و کۆگاکراوەکان دەبێت هاوئاراستە بن: کۆگاکراوەی ژێر تێکڕا بەزۆری لەگەڵ بەکوارداسیۆندا دێت. ناهاوئاهەنگی ئەم دووانە نیشانەی ئەوەیە کە هۆکارێکی تر، وەک مەترسی جیۆپۆلیتیک یان قازانجی مەترسی، لە نرخدا چالاکە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: سپرێدی WTI، سەرسوڕمانی یەدەگەکان و هەستیاری نرخ",
+     "t": [
+      "هەنگاوی ١، سپرێد: گرێبەستی شوبات کەمکردنی کانوونی دووەم یەکسانە بە نێگەتیڤ ٠.٤٩ دۆلار، واتە نێگەتیڤ ٠.٦٪ نرخی مانگی یەکەم. نێگەتیڤی سپرێد پۆزەتیڤ ٠.٦٪یە؛ لە چوارچێوەی ئالکۆییست و کیلیاندا ئەم ژمارەیە ئاماژە بە بوونی داواکاری وریاییانە دەکات. پێشبینیکردنی پشت بەستوو بە نرخی داهاتوو بۆ مانگێکی تر ٨١.٠٩ دۆلار و پێشبینیکردنی بێ گۆڕانکاری ٨١.٥٨ دۆلارە.",
+      "هەنگاوی ٢، بەراورد لەگەڵ برێنت: لە ٣٠ی تشرینی دووەمدا گرێبەستی کانوونی دووەمی برێنت ٩٤.٩٤ و شوبات ٩٠.٤٦ دۆلار بوو؛ سپرێد ٤.٤٨ دۆلار یان نزیکەی ٤.٧٢٪. بەکوارداسیۆنی برێنت لەو بەروارەدا زۆر قووڵتر بوو لە سپرێدی ئەمڕۆی WTI.",
+      "هەنگاوی ٣، کۆگاکراوەکان: ئاستی ٤٢٢.٥ ملیۆن بەرمیل ١٪ ژێر تێکڕای پێنج ساڵەیە؛ کەواتە تێکڕای نزیکەی ٤٢٦.٧٧ ملیۆن بەرمیل و کەلێنی ٤.٢٧ ملیۆن بەرمیلە. سەرسوڕمانی هەفتە بەراورد بە چاوەڕوانی ٢.٩٦ ملیۆن بەرمیل بوو.",
+      "هەنگاوی ٤، سازگاری جیهانی: دابەزینی ٣٨ ملیۆن بەرمیل لە ٣٠ ڕۆژی تشرینی دووەمدا هاوتای نزیکەی ١.٢٧ ملیۆن بەرمیلە لە ڕۆژێکدا کە لەگەڵ ژمارەی نێگەتیڤ ١.٣ی ڕاپۆرتی ئاژانسدا سازگارە. بە کشانەکانی ٠.١٠ و ٠.١٤، کەمی یەک لەسەدی دابینکردن بە شێوەیەکی نزیکەیی ٤.١٧٪ بەرزبوونەوەی نرخی پێویستە تا بازاڕ پاکتاو بکرێت.",
+      "هەنگاوی ٥، پێوانەی هەڵە: برێنت لە نزمترین ئاستی ٨٢.٦١ تا ٩٣.٩ دۆلار نزیکەی ١٣.٦٧٪ جووڵا؛ زیاتر لە بیست هێندەی سپرێدی مانگانەی ئەمڕۆی WTI. هەمان بەراورد نیشان دەدات بۆچی چەماوەی داهاتوو لە شۆکەکانی دابینکردندا پێشبینیکەرێکی خاڵی لاوازە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بن",
+     "t": [
+      "سپرێدی داهاتوو هەم چاوەڕوانی و هەم قازانجی مەترسی لە خۆیدا هەیە؛ شیکردنەوەی وەک نرخی داهاتووی چاوەڕوانکراو، هەمان ئەو هەڵەیەیە کە بەڵگەکانی ئالکۆییست و کیلیان نیشانی دەدەن. چەماوەکە بۆ هەڵسەنگاندنی دۆخی کۆگاکراوەکان و داواکاری وریاییانە بەکار بهێنن، نەک بۆ ئامانجگرتنی نرخ.",
+      "داتای کۆگاکراوەکانی ئەمریکا تەنها بەشێکە لە وێنە جیهانییەکە و بەنزین و بەرهەمەکان ئاراستەی جیاوازیان هەبوو: کۆگاکراوەی بەنزین ٣.١ بەرز بووەوە و نزیکەی ٢٪ سەرووی تێکڕای پێنج ساڵەیە. ڕاپۆرتێکی هەفتانە مەکەنە بنەمای مۆدێلەکە.",
+      "لە ماوەکانی شۆکی جیۆپۆلیتیکدا، دابەشبوونی قازانج کلکی پانە و هەر مۆدێلێکی هێڵی هەڵەیەکی گەورەی دەبێت؛ قەبارەی پێگە و سیناریۆ نەرێنییەکان بە هەمان گریمانە ڕێک بخەن. ئەم بابەتە پەروەردەیییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پێشبینیکردنی بێ گۆڕانکاری وەک پێوەری بنەڕەتی تۆمار کردووە؟",
+    "سپرێدی مانگی یەکەم و دووەمت کردووە بە ڕێژەی نرخی نەقد؟",
+    "کۆگاکراوەکانت هەم بەراورد بە تێکڕای پێنج ساڵە و هەم بەراورد بە چاوەڕوانی بازاڕ هەڵسەنگاندووە؟",
+    "سەرچاوەی شۆک (دابینکردن، داواکاری مەزن، داواکاری وریاییانە)ت دیاری کردووە؟",
+    "هەڵەی دەرەوەی نموونەی مۆدێلەکەت بە ماوەکانی شۆکی جیاوازەوە ڕاپۆرت کردووە؟"
+   ],
+   "mistakes": [
+    "خوێندنەوەی نرخی گرێبەستی داهاتوو وەک پێشبینیکردنی یەکلاکەرەوەی نرخی داهاتوو.",
+    "کاردانەوە بەرامبەر بە ئاستی کۆگاکراوەکان لە جیاتی سەرسوڕمان بەرامبەر بە چاوەڕوانی.",
+    "یەک زانینی هەموو بەرزبوونەوەکانی نرخ بەبێ جیاکردنەوەی سەرچاوەی شۆک.",
+    "هەڵسەنگاندنی مۆدێل تەنها بە داتاکانی ناو نموونە."
+   ],
+   "terms": [
+    [
+     "Backwardation",
+     "دۆخێک کە گرێبەستی نزیکتر گرانترە لە گرێبەستی دوورتر و بەزۆری لەگەڵ کۆگاکراوەی کەمدا دێت."
+    ],
+    [
+     "Convenience Yield",
+     "سوودمەندی هەڵگرتنی کاڵای فیزیکی لە کۆگادا کە هەرچەند کۆگاکراوە کەمتر بێت گەورەترە."
+    ],
+    [
+     "Precautionary demand",
+     "داواکاری زیادە بۆ نەوت بەهۆی نیگەرانی لە کەمی دابینکردن لە داهاتوودا کە نرخی نەقد دەستبەجێ بەرز دەکاتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1628,5 +1800,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:07:37+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:07:44+00:00"
+  }
  }
 }

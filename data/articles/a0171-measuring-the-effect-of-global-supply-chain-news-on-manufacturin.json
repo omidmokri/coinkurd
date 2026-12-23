@@ -395,6 +395,186 @@
      "پیوندهای اقتصادی؛ روابط مشتری و تأمین‌کننده میان شرکت‌ها که مسیر انتقال تأخیری اخبار در قیمت سهام است."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring the Impact of Global Supply Chain News on Manufacturing Stocks",
+   "dek": "A guide to quantifying the impact of supply chain news—from rare earth export restrictions to cobalt export halts—on manufacturing company stocks using three tools: event abnormal returns, cost shock transmission to profit margins, and tracking news diffusion lag in the supply network.",
+   "sections": [
+    {
+     "h": "Context: Rare Earth Elements, Cobalt, and Precautionary Stockpiling",
+     "t": [
+      "According to a report citing Reuters on December 23, 2026, Beijing is considering new export restrictions on rare earth elements in response to U.S. semiconductor legislation. China currently requires export licenses for 7 out of 17 rare earth elements; its share of global production of refined rare earths used in magnets was 91%, and its share of high-power permanent magnet production in 2024 was 94%. The suspension of some controls is also set to expire on January 10.",
+      "Simultaneously, the Democratic Republic of the Congo completely halted cobalt exports starting November 30, and the price of cobalt metal rose from a low of $33,510 per ton on October 30 to $49,585; a move of approximately 48%.",
+      "Companies are responding with stockpiling: The GEP Supply Chain Volatility Index, based on a monthly survey of 27,000 businesses, shows that North American manufacturers accelerated stockpiling in November for the second consecutive month, while the regional index fell from 1.03 to 0.94. The Dow Jones closed at 49,799.83 on December 21, and copper closed at $5.3885 per pound on December 22."
+     ]
+    },
+    {
+     "h": "Concept: Three Channels of Supply Chain News Transmission to Stock Prices",
+     "t": [
+      "Supply chain news reaches manufacturing stock values through three channels. The Quantity Channel: Shortages limit production and revenue is lost. The Price Channel: Scarce inputs become expensive, and if the company lacks pricing power, profit margins are compressed. The Network Channel: The shock propagates from one supplier to other customers and suppliers, appearing with a lag in the prices of related companies.",
+      "The intensity of the impact depends on the \"input characteristic,\" not its share of the cost of goods sold. China's export restrictions cover even goods where these materials constitute only 0.1% of their value; meaning an input that is negligible in financial statements can halt an entire production line.",
+      "Measurement means converting these three channels into numbers: abnormal stock returns on the news day for the first channel, sensitivity of profit margins to input prices for the second channel, and lagged returns of related companies for the third channel."
+     ]
+    },
+    {
+     "h": "Research Evidence: Shock Contagion, Market Lag, and Upstream Amplification",
+     "t": [
+      "Barrot and Sauvagnat (2016) in the Quarterly Journal of Economics, using natural disasters as supplier-specific shocks, showed that when a supplier produces a specialized input, the production losses of customers translate into significant market value losses and propagate to other suppliers of the same customer; the input characteristic is a key determinant of shock diffusion.",
+      "Cohen and Frazzini (2008) in the Journal of Finance showed that due to limited investor attention, stock prices do not immediately incorporate news regarding a company's major customers, and a strategy exploiting this lag has yielded a monthly alpha of over 150 bp.",
+      "Lee, Padmanabhan, and Wang (1997) in Management Science explained the \"Bullwhip Effect\": the variance of orders can be greater than the variance of sales, and this distortion increases as we move upstream in the chain; partly due to the \"rationing game\" during shortages.",
+      "The common message: The impact of supply chain news is neither instantaneous nor uniform; it is greater in companies dependent on specialized inputs, is amplified upstream, and reaches prices with a lag in related companies."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Exposure Mapping and Event Study",
+     "t": [
+      "Exposure Mapping: For each manufacturing company, list critical inputs, their share of the cost of goods sold, geographic supply concentration, and the existence of substitutes. A specialized input with concentrated supply receives the highest weight.",
+      "Event Study: Define abnormal return as the actual stock return minus the stock's beta multiplied by the market return, and aggregate it for the news day and several days thereafter.",
+      "Margin Sensitivity: Calculate the impact of an input price jump on gross profit margin assuming no price pass-through to customers to determine the ceiling of short-term damage.",
+      "Lag Window: Track the returns of customers and suppliers of the affected company in the following weeks; Cohen and Frazzini's evidence suggests part of the impact arrives late.",
+      "Macro Confirmation: Place survey data such as ISM and the GEP index alongside the results to determine whether the shock is local or systemic."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: The Cobalt Shock and Rare Earth News",
+     "t": [
+      "Step 1, Price Shock Magnitude: The growth in cobalt price from $33,510 to $49,585 is (49,585 ÷ 33,510 − 1) × 100 = 47.97%, which is consistent with the report's figure of approximately 48%.",
+      "Step 2, Margin Transmission for a Hypothetical Company: Revenue of 100 units, gross profit margin of 30%, and cost of goods sold of 70 units, of which 5% is cobalt (all hypothetical). The cobalt share is 70 × 5 ÷ 100 = 3.5 units, and with the shock from Step 1, the cost rises by 3.5 × 47.97 ÷ 100 = 1.68 units. The gross margin without price pass-through reaches 30 − 1.68 = 28.32%; meaning gross profit decreases by 1.68 ÷ 30 × 100 = 5.6%.",
+      "Step 3, Abnormal Return: Assume a magnet manufacturer's stock drops 3% on the day the rare earth news is released and its beta is 1.2 (hypothetical). If the market return is 0.66%, similar to the one-day change in the S&P 500 on December 21, the expected return is 1.2 × 0.66 = 0.79%, and the abnormal return is −3 − 0.79 = −3.79%; a figure that isolates the news's share from the general market movement.",
+      "Step 4, Macro Confirmation: In the November ISM, the New Orders Index rose from 55.5 to 56.9, an increase of 56.9 − 55.5 = 1.4 units, while the Prices Paid Index eased from 75.2 to 70.2, i.e., 70.2 − 75.2 = −5 units. The North American GEP index also fell by 0.94 − 1.03 = −0.09 units; therefore, prior to the December news, general supply chain pressure was decreasing and shocks were mostly input-specific.",
+      "Interpretation: When the supply concentration of an input like high-power permanent magnets reaches 94%, the exposure map is more important than the company's size; a company with a small share of this input in its cost of goods sold may experience the largest negative abnormal return."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "News \"under consideration\" is not the same as definitive action; an event study on uncertain news must be repeated with the subsequent event (implementation or cancellation) to isolate the true impact.",
+      "Part of the impact arrives with a lag and through related companies; relying on a one-day window underestimates the total impact.",
+      "Precautionary stockpiling can make short-term demand appear greater than final demand and lead to a drop in orders after the shortage is resolved; this is the bullwhip effect. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have listed the company's critical inputs and their geographic supply concentration.",
+    "I have calculated the abnormal return by deducting the market share and stock beta.",
+    "I have measured the impact of the input price jump on the gross profit margin without price pass-through.",
+    "I have tracked the returns of related customers and suppliers in the weeks following the news.",
+    "I have examined macro supply chain data to distinguish between specific and systemic shocks."
+   ],
+   "mistakes": [
+    "Measuring the importance of an input solely by its share of the cost of goods sold.",
+    "Attributing the entire stock movement on the news day to the news, without deducting market return.",
+    "Interpreting the increase in orders resulting from stockpiling as sustainable demand growth.",
+    "Ignoring the contagion of the shock to companies not directly dependent on the news source."
+   ],
+   "terms": [
+    [
+     "Abnormal Return",
+     "Abnormal return; actual stock return minus its expected return based on market return and beta."
+    ],
+    [
+     "Input Specificity",
+     "Input characteristic; the degree of difficulty in replacing an input with another supplier, which determines the intensity of shock contagion."
+    ],
+    [
+     "Bullwhip Effect",
+     "Bullwhip effect; the increase in order volatility relative to sales volatility as we move upstream in the supply chain."
+    ],
+    [
+     "Economic Links",
+     "Economic linkages; customer-supplier relationships between companies that serve as the path for the lagged transmission of news into stock prices."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی کاریگەریی هەواڵەکانی زنجیرەی دابینکردنی جیهانی لەسەر پشکەکانی بەرهەمهێنان",
+   "dek": "فێربوونی چۆنیەتیی پێوانەکردنی کاریگەریی هەواڵەکانی زنجیرەی دابینکردن، لە سنووردارکردنی هەناردەی توخمە دەگمەنەکانی زەوی تا ڕاگرتنی هەناردەی کۆباڵت، لەسەر پشکەکانی کۆمپانیا بەرهەمهێنەرەکان بە سێ ئامراز: گەڕانەوەی نائاسایی ڕووداو، گواستنەوەی شۆکی تێچوو بۆ قەراغی قازانج و بەدواداچوونی دواکەوتنی بڵاوبوونەوەی هەواڵ لە تۆڕی دابینکردندا.",
+   "sections": [
+    {
+     "h": "بنەمای بابەتەکە: توخمە دەگمەنەکانی زەوی، کۆباڵت و کۆگاکردنی خۆپارێزی",
+     "t": [
+      "بەپێی ڕاپۆرتێک کە لە ٢٣ی کانوونی یەکەمی ٢٠٢٦ بە گێڕانەوە لە ڕۆیتەرز بڵاوکرایەوە، پەکین لە کاردانەوە بەرامبەر بە یاسادانانی نیمچەگەیەنەرەکانی ئەمریکا، خەریکی تاوتوێکردنی سنووردارکردنی نوێی هەناردەی توخمە دەگمەنەکانی زەوییە. چین ئێستا بۆ ٧ توخم لە ١٧ توخمە دەگمەنەکەی زەوی مۆڵەتی هەناردەی بە زۆر کردووە، پشکی ئەو لە بەرهەمهێنانی جیهانیی توخمە دەگمەنە پاڵێوراوەکانی بەکارهاتوو لە موگناتیسەکاندا ٩١٪ و لە بەرهەمهێنانی موگناتیسە هەمیشەییە بەهێزەکاندا لە ٢٠٢٤دا بەرامبەر بە ٩٤٪ بووە. هەڵپەساردنی بەشێک لە کۆنتڕۆڵەکانیش لە ١٠ی کانوونی دووەمدا کۆتایی دێت.",
+      "هاوکات، کۆماری دیموکراتیی کۆنگۆ لە ٣٠ی تشرینی دووەمەوە هەناردەی کۆباڵتی بە تەواوی ڕاگرت و نرخی کانزای کۆباڵت لە نزمترین ئاستی ٣٣٥١٠ دۆلار بۆ هەر تەنێک لە ٣٠ی تشرینی یەکەمدا گەیشتە ٤٩٥٨٥ دۆلار؛ جوڵەیەک بە نزیکەی ٤٨٪.",
+      "کاردانەوەی کۆمپانیاکان کۆگاکردنە: پێوەرەی ناجێگیریی زنجیرەی دابینکردنی GEP کە لەسەر بنەمای ڕاپرسیی مانگانەی ٢٧٠٠٠ بزنس دروست دەکرێت، نیشان دەدات بەرهەمهێنەرانی ئەمریکای باکوور لە تشرینی دووەمدا بۆ دووەم مانگی لەسەریەک خێراییان بە کۆگاکردن داوە، لە کاتێکدا پێوەرەی ناوچەکە لە ١.٠٣ بۆ ٠.٩٤ دابەزیوە. داو جۆنز لە ٢١ی کانوونی یەکەمدا لەسەر ٤٩٧٩٩.٨٣ و مس لە ٢٢ی کانوونی یەکەمدا لەسەر ٥.٣٨٨٥ دۆلار بۆ هەر پاوەندێک داخرا."
+     ]
+    },
+    {
+     "h": "چەمک: سێ کەناڵی گواستنەوەی هەواڵی زنجیرەی دابینکردن بۆ نرخی پشک",
+     "t": [
+      "هەواڵی زنجیرەی دابینکردن لە سێ کەناڵەوە دەگاتە بەهای پشکەکانی بەرهەمهێنان. کەناڵی بڕی: کەمیی کەرەستە بەرهەمهێنان سنووردار دەکات و داهات لەدەست دەچێت. کەناڵی نرخی: کەرەستەی دەگمەن گران دەبێت و ئەگەر کۆمپانیا دەسەڵاتی گواستنەوەی نرخی نەبێت، قەراغی قازانج گوشاری بۆ دێت. کەناڵی تۆڕی: شۆکەکە لە دابینکەرێکەوە بۆ کڕیاران و دابینکەرانی دیکە دەگوازرێتەوە و بە دواکەوتنەوە لە نرخی کۆمپانیا پەیوەندیدارەکاندا دەردەکەوێت.",
+      "چڕیی کاریگەرییەکە بە «تایبەتمەندیی کەرەستەکە»وە بەندە، نەک پشکی ئەو لە تێچووی کۆتاییدا. سنووردارکردنەکانی هەناردەی چین تەنانەت ئەو کاڵایانەش دەگرێتەوە کە ئەو ماددانە تەنها ٠.١٪ی بەهای ئەوان پێکدەهێنن؛ واتە کەرەستەیەک کە لە ڕاپۆرتە داراییەکاندا کەمە، دەتوانێت تەواوی هێڵی بەرهەمهێنان ڕابگرێت.",
+      "پێوانەکردن واتە گۆڕینی ئەم سێ کەناڵە بۆ ژمارە: گەڕانەوەی نائاسایی پشک لە ڕۆژی هەواڵەکە بۆ کەناڵی یەکەم، هەستیاریی قەراغی قازانج بەرامبەر بە نرخی کەرەستە بۆ کەناڵی دووەم، و گەڕانەوەی بە دواکەوتنی کۆمپانیا پەیوەندیدارەکان بۆ کەناڵی سێیەم."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: گواستنەوەی شۆک، دواکەوتنی بازاڕ و بەهێزبوون لە سەرەوەی زنجیرەکە",
+     "t": [
+      "بارۆ و سوواگنا (٢٠١٦) لە Quarterly Journal of Economics بە بەکارهێنانی کارەساتە سروشتییەکان وەک شۆکی تایبەتی دابینکەر نیشانیان دا کاتێک دابینکەر کەرەستەی تایبەتی بەرهەمهێنان دروست دەکات، زیانی بەرهەمهێنانی کڕیاران دەبێتە زیانی بەرچاوی بەهای بازاڕ و بۆ دابینکەرانی دیکەی هەمان کڕیاریش دەگوازرێتەوە؛ تایبەتمەندیی کەرەستەکە دیاریکەرێکی گرنگی بڵاوبوونەوەی شۆکە.",
+      "کۆهێن و فراتزینی (٢٠٠٨) لە Journal of Finance نیشانیان دا بەهۆی سنوورداربوونی سەرنجی وەبەرهێنەران، نرخی پشکەکان هەواڵە پەیوەندیدارەکان بە کڕیارە سەرەکییەکانی کۆمپانیا دەستبەجێ هەڵنامژێت و ئەو ستراتیژییەی لەم دواکەوتنە سوود وەردەگرێت، ئەلفای مانگانەی زیاتر لە ١٥٠ خاڵی بنچینەیی هەبووە.",
+      "لی، پادمانابهان و وانگ (١٩٩٧) لە Management Science «کاریگەریی قامچی» (Bullwhip Effect)-یان ڕوونکردەوە: گۆڕانکاریی فەرمانەکان دەتوانێت لە گۆڕانکاریی فرۆشتن گەورەتر بێت و ئەم تێکچوونە هەرچەندە بەرەو سەرەوەی زنجیرەکە دەچین زیاتر دەبێت؛ لەوانە بەهۆی «یاریی پشککردن» لە کاتی کەمییدا.",
+      "پەیامی هاوبەش: کاریگەریی هەواڵی زنجیرەی دابینکردن نە یەکجارە و نە یەکسان؛ لە کۆمپانیاکانی بەند بە کەرەستەی تایبەت گەورەترە، لە سەرەوەی زنجیرەکە بەهێز دەبێت و لە کۆمپانیا پەیوەندیدارەکاندا بە دواکەوتنەوە دەگاتە نرخ."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: نەخشەی ڕووبەڕووبوونەوە و لێکۆڵینەوەی ڕووداو",
+     "t": [
+      "نەخشەی ڕووبەڕووبوونەوە: بۆ هەر کۆمپانیایەکی بەرهەمهێنەر، کەرەستە گرنگەکان، پشکی ئەوان لە تێچووی کۆتایی، چڕبوونەوەی جوگرافیی دابینکردن و بوونی جێگرەوە لیست بکەن. کەرەستەی تایبەت بە دابینکردنی چڕ، بەرزترین کێش وەردەگرێت.",
+      "لێکۆڵینەوەی ڕووداو: گەڕانەوەی نائاسایی بە گەڕانەوەی ڕاستەقینەی پشک کەمکردنەوەی بێتا-ی پشک لێکدانی گەڕانەوەی بازاڕ پێناسە بکەن و بۆ ڕۆژی هەواڵەکە و چەند ڕۆژێک دوای ئەوە کۆی بکەنەوە.",
+      "هەستیاریی قەراغ: کاریگەریی بازدانی نرخی کەرەستە لەسەر قەراغی قازانجی گشتی بە گریمانەی نەگواستنەوەی نرخ بۆ کڕیار حیساب بکەن تا سەقفی زیانی کورتخایەن دیاری بکرێت.",
+      "پەنجەرەی دواکەوتن: گەڕانەوەی کڕیاران و دابینکەرانی کۆمپانیا زیانلێکەوتووەکە لە هەفتەکانی دواتردا بەدواداچوون بکەن؛ بەڵگەی کۆهێن و فراتزینی دەڵێت بەشێک لە کاریگەرییەکە درەنگ دەگات.",
+      "پشتڕاستکردنەوەی گشتی: داتاکانی ڕاپرسی وەک ISM و پێوەرەی GEP بۆ دەستنیشانکردنی ئەوەی شۆکەکە ناوخۆییە یان گشتگیر، لە تەنیشت ئەنجامەکان دابنێن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: شۆکی کۆباڵت و هەواڵی توخمە دەگمەنەکانی زەوی",
+     "t": [
+      "هەنگاوی ١، قەبارەی شۆکی نرخی: گەشەی نرخی کۆباڵت لە ٣٣٥١٠ بۆ ٤٩٥٨٥ دۆلار بەرامبەر بە (٤٩٥٨٥ ÷ ٣٣٥١٠ − ١) × ١٠٠ = ٤٧.٩٧٪ە کە لەگەڵ ژمارەی نزیکەی ٤٨٪ی ڕاپۆرتەکەدا دەگونجێت.",
+      "هەنگاوی ٢، گواستنەوە بۆ قەراغ بۆ کۆمپانیایەکی گریمانەیی: داهات ١٠٠ یەکە، قەراغی قازانجی گشتی ٣٠٪ و تێچووی کۆتایی ٧٠ یەکە کە ٥٪ی کۆباڵتە (هەمووی گریمانەیی). پشکی کۆباڵت ٧٠ × ٥ ÷ ١٠٠ = ٣.٥ یەکەیە و بە شۆکی هەنگاوی ١، تێچوو ٣.٥ × ٤٧.٩٧ ÷ ١٠٠ = ١.٦٨ یەکە بەرز دەبێتەوە. قەراغی گشتی بەبێ گواستنەوەی نرخ دەگاتە ٣٠ − ١.٦٨ = ٢٨.٣٢٪؛ واتە قازانجی گشتی ١.٦٨ ÷ ٣٠ × ١٠٠ = ٥.٦٪ کەمدەبێتەوە.",
+      "هەنگاوی ٣، گەڕانەوەی نائاسایی: گریمانە بکەن پشکی بەرهەمهێنەرێکی موگناتیس لە ڕۆژی بڵاوبوونەوەی هەواڵی توخمە دەگمەنەکان ٣٪ دابەزێت و بێتاکەی ١.٢ بێت (گریمانەیی). ئەگەر گەڕانەوەی بازاڕ وەک گۆڕانی یەک ڕۆژی S&P 500 لە ٢١ی کانوونی یەکەمدا ٠.٦٦٪ بێت، گەڕانەوەی چاوەڕوانکراو ١.٢ × ٠.٦٦ = ٠.٧٩٪ و گەڕانەوەی نائاسایی −٣ − ٠.٧٩ = −٣.٧٩٪ە؛ ژمارەیەک کە پشکی هەواڵەکە لە جوڵەی گشتیی بازاڕ جیا دەکاتەوە.",
+      "هەنگاوی ٤، پشتڕاستکردنەوەی گشتی: لە ISMی تشرینی دووەمدا، پێوەرەی فەرمانە نوێیەکان لە ٥٥.٥ بۆ ٥٦.٩ گەیشت، واتە ٥٦.٩ − ٥٥.٥ = ١.٤ یەکە زیادبوون، لە کاتێکدا پێوەرەی نرخە دراوەکان لە ٧٥.٢ بۆ ٧٠.٢، واتە ٧٠.٢ − ٧٥.٢ = −٥ یەکە، هێمنتر بووەوە. پێوەرەی GEPی ئەمریکای باکووریش ٠.٩٤ − ١.٠٣ = −٠.٠٩ یەکە دابەزی؛ کەواتە تا پێش هەواڵەکانی کانوونی یەکەم، گوشاری گشتیی زنجیرەکە لە کەمبوونەوەدا بووە و شۆکەکان زیاتر تایبەت بوون بە کەرەستە.",
+      "لێکدانەوە: کاتێک چڕبوونەوەی دابینکردنی کەرەستەیەک وەک موگناتیسی هەمیشەییی بەهێز دەگاتە ٩٤٪، نەخشەی ڕووبەڕووبوونەوە لە قەبارەی کۆمپانیاکە گرنگترە؛ کۆمپانیایەک بە پشکی بچووکی ئەم کەرەستەیە لە تێچووی کۆتاییدا ڕەنگە گەورەترین گەڕانەوەی نائاسایی نەرێنی ئەزموون بکات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بین",
+     "t": [
+      "هەواڵی «لە حاڵی تاوتوێکردن» لەگەڵ کردەی یەکلاکەرەوەدا یەک نییە؛ لێکۆڵینەوەی ڕووداو لەسەر هەواڵە دڵنیانەبووەکان دەبێت لەگەڵ ڕووداوی داهاتوو (جێبەجێکردن یان هەڵوەشاندنەوە) دووبارە بکرێتەوە تا کاریگەریی ڕاستەقینە جیا بکرێتەوە.",
+      "بەشێک لە کاریگەرییەکە بە دواکەوتن و لە ڕێگەی کۆمپانیا پەیوەندیدارەکانەوە دەگات؛ تەنها پشت بەستن بە پەنجەرەی یەک ڕۆژە، کاریگەریی گشتی کەمتر لە واقیع نیشان دەدات.",
+      "کۆگاکردنی خۆپارێزی دەتوانێت داواکاریی کورتخایەن زیاتر لە داواکاریی کۆتایی نیشان بدات و دوای چارەسەری کەمییەکە بگاتە دابەزینی فەرمانەکان؛ ئەمە هەمان کاریگەریی قامچییە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "کەرەستە گرنگەکانی کۆمپانیا و چڕبوونەوەی جوگرافیی دابینکردنی ئەوانم لیست کردووە.",
+    "گەڕانەوەی نائاساییم بە کەمکردنەوەی پشکی بازاڕ و بێتا-ی پشک حیساب کردووە.",
+    "کاریگەریی بازدانی نرخی کەرەستەم لەسەر قەراغی قازانجی گشتی بەبێ گواستنەوەی نرخ پێوانە کردووە.",
+    "گەڕانەوەی کڕیاران و دابینکەرانی پەیوەندیدار لە هەفتەکانی دوای هەواڵەکەدا بەدواداچوونم بۆ کردووە.",
+    "داتاکانی گشتیی زنجیرەی دابینکردنم بۆ دەستنیشانکردنی شۆکی تایبەت لە شۆکی گشتگیردا لێکۆڵینەوە لێ کردووە."
+   ],
+   "mistakes": [
+    "پێوانەکردنی گرنگیی کەرەستە تەنها بە پشکی ئەو لە تێچووی کۆتاییدا.",
+    "پاڵپێوەنانی تەواوی جوڵەی پشک لە ڕۆژی هەواڵەکە بۆ هەواڵەکە، بەبێ کەمکردنەوەی گەڕانەوەی بازاڕ.",
+    "لێکدانەوەی زیادبوونی فەرمانەکان بەهۆی کۆگاکردن وەک گەشەی بەردەوامی داواکاری.",
+    "پشتگوێخستنی گواستنەوەی شۆک بۆ ئەو کۆمپانیایانەی ڕاستەوخۆ بە سەرچاوەی هەواڵەکەدا بەند نین."
+   ],
+   "terms": [
+    [
+     "Abnormal Return",
+     "گەڕانەوەی نائاسایی؛ گەڕانەوەی ڕاستەقینەی پشک کەمکردنەوەی گەڕانەوەی چاوەڕوانکراوی ئەو لەسەر بنەمای گەڕانەوەی بازاڕ و بێتا."
+    ],
+    [
+     "Input Specificity",
+     "تایبەتمەندیی کەرەستە؛ ڕادەی سەختیی جێگرتنەوەی کەرەستەیەک لەگەڵ دابینکەرێکی دیکە، کە چڕیی گواستنەوەی شۆک دیاری دەکات."
+    ],
+    [
+     "Bullwhip Effect",
+     "کاریگەریی قامچی؛ گەورەتربوونی ناجێگیریی فەرمانەکان بەرامبەر بە ناجێگیریی فرۆشتن هەرچەندە بەرەو سەرەوەی زنجیرەی دابینکردن دەچین."
+    ],
+    [
+     "Economic Links",
+     "پەیوەندییە ئابوورییەکان؛ پەیوەندییەکانی کڕیار و دابینکەر لەنێوان کۆمپانیاکاندا کە ڕێگەی گواستنەوەی دواکەوتووی هەواڵەکانە لە نرخی پشکەکاندا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2097,5 +2277,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:58+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:16:03+00:00"
+  }
  }
 }

@@ -457,6 +457,174 @@
      "هم‌حرکتی عادی بازارها که پس از اصلاح ناهمسانی واریانس باقی می‌ماند و نشانهٔ سرایت نیست."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying Volatility Spillover Between Currency Markets and Risky Assets",
+   "dek": "An educational guide to quantifying bidirectional volatility spillover between currencies and risky assets: the Diebold-Yilmaz spillover index, net transmitter and receiver decomposition, and the Forbes-Rigobon correction for correlations that appear falsely high during turbulent periods.",
+   "sections": [
+    {
+     "h": "Context: From the fear of December to the calm of Christmas week",
+     "t": [
+      "The VIX index closed at approximately 26 on December 10, remaining in the 25 to 30 range, which is historically a sign of high fear; its recent peak was near 36 on November 20, and the twelve-month average is around 18.5. Simultaneously, the dollar strengthened due to risk aversion: EUR/USD fell below 1.0800, declining in 14 of the last 13 weeks.",
+      "The dollar index closed at 105.51 with a 0.58% increase in the preceding week and rose above 106.6 in the week ending December 17; it was on track for its eighth consecutive week of growth. Now the picture has reversed: the S&P 500 closed at 7349.16 on December 21 with a weekly gain of 5.22%, and the VIX reached 17.0 with a weekly decline of -30.92%, while the dollar index and USD/JPY remained nearly unchanged at 106.16 and 161.684, respectively.",
+      "This asynchrony raises the central question: from which market to which market does volatility spill over, and what share of each market's volatility originates from external sources?"
+     ]
+    },
+    {
+     "h": "Concept: Forecast Error Variance Decomposition and the direction of spillover",
+     "t": [
+      "Diebold and Yilmaz define spillover using Forecast Error Variance Decomposition (FEVD) in a VAR model: each row of the table shows what percentage of the forecast error variance of a market comes from its own shocks and what percentage comes from shocks in other markets. The sum of the non-diagonal shares divided by the total is the \"total spillover index.\"",
+      "The 2012 version of this method directs the spillover: \"to others\" (the sum of a market's column) minus \"from others\" (the sum of its row) gives the net spillover; positive means a net transmitter, and negative means a net receiver.",
+      "Spillover is not the same as \"high correlation.\" Forbes and Rigobon demonstrated that heteroskedasticity biases correlation-based spillover tests: when the volatility of the source market rises, the measured correlation automatically increases; after correction, a large portion of the \"spillover\" turns into normal \"interdependence.\""
+     ]
+    },
+    {
+     "h": "Research evidence: Spillover is explosive during crises",
+     "t": [
+      "Diebold and Yilmaz (2009) observed that return spillover in global stock markets has a mild, upward trend, but volatility spillover has no trend and appears as distinct jumps. In their 2012 study on US stocks, bonds, currencies, and commodities from January 1999 to January 2010, spillover between markets was limited before the 2007 crisis, and after the Lehman collapse in September 2008, significant spillover occurred from the stock market to the rest.",
+      "Menkhoff, Sarno, Schmeling, and Schrimpf (2012) showed that high-yield currencies have a negative relationship with global currency volatility shocks, and this risk explains more than 90 percent of the cross-sectional returns of five carry trade portfolios; carry trade performs particularly poorly during periods of turmoil.",
+      "Ranaldo and Söderlind (2010) found that the Swiss franc and Japanese yen strengthen against the dollar when US stocks fall and currency volatility rises. Brunnermeier, Nagel, and Pedersen also attributed the negative skewness of carry trade to sudden position unwinding during times of reduced risk appetite and funding liquidity; this is the channel of spillover from risky assets to currencies."
+     ]
+    },
+    {
+     "h": "Analytical framework: Five steps to measure bidirectional spillover",
+     "t": [
+      "Construct the volatility series for each market: implied volatility (VIX for stocks, ATM volatility for currency pairs) or daily realized volatility.",
+      "Estimate the VAR model on a rolling window and extract the FEVD table for a multi-day horizon.",
+      "Calculate the total spillover index and the net spillover of each market and plot them over time; jumps are more important than the level.",
+      "Correct the correlations of the turbulent period using the Forbes-Rigobon formula: ρ* = ρ / √(1 + δ(1 − ρ²)) where δ is the relative increase in the source market's variance.",
+      "Align the result with economic channels: safe-haven currencies, carry trade, and dollar liquidity."
+     ]
+    },
+    {
+     "h": "Example using today's data: Spillover table and correlation correction",
+     "t": [
+      "Step 1, variance jump: The VIX has reached 17.0 on December 21 from approximately 36 at the November 20 peak. The ratio of levels is 2.118 and the ratio of implied variances is 4.484; meaning δ equals 3.484.",
+      "Step 2, correlation correction: Assume that during the turbulent period, the daily correlation of the S&P 500 and USD/JPY was measured at 0.5 (hypothetical). The expression under the radical is 3.613 and its square root is 1.9008; the corrected correlation becomes 0.263; nearly half of the raw figure.",
+      "Step 3, total spillover index: Consider a hypothetical three-market FEVD table: the S&P 500 row includes 70 percent own share, 20 from USD/JPY, and 10 from the dollar index; the USD/JPY row includes 25 from the S&P 500, 60 own share, and 15 from the dollar; the dollar row includes 15 from the S&P 500, 10 from USD/JPY, and 75 own share. The sum of non-diagonal shares is 95 and the total spillover index is 31.7 percent.",
+      "Step 4, direction of spillover: S&P 500 gives 40 to others and receives 30 from them; net spillover +10 (transmitter). USD/JPY gives 30 to others and receives 40; net -10 (receiver). The dollar index gives 25 and receives 25; net zero. This is the same Ranaldo-Söderlind pattern where the yen reacts to stock declines."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "FEVD results are sensitive to the order of variables, window length, and forecast horizon; the 2012 Diebold-Yilmaz version was designed to eliminate dependence on variable ordering, but the choice of window remains decisive.",
+      "Do not call the rise in correlation during days of fear \"spillover\" without correcting for heteroskedasticity; in our example, the correlation reached 0.263 after correction, nearly half of the raw figure.",
+      "Volatility spillover has no trend and is jumpy; today's calm with VIX near 17.0 is no guarantee for tomorrow, and carry trade suffers precisely in these jumps.",
+      "FEVD shares and raw correlations in the hypothetical example are for illustration and only show the calculation mechanism. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Is the volatility series for each market constructed with the same definition (implied or realized)?",
+    "Have both the total spillover index and the net spillover of each market been calculated?",
+    "Has the turbulent period correlation been corrected for heteroskedasticity?",
+    "Has the result been aligned with the safe-haven currency and carry trade channels?"
+   ],
+   "mistakes": [
+    "Equating high crisis-period correlation with actual spillover.",
+    "Using a long fixed window that smooths out spillover jumps.",
+    "Assuming one-way spillover from stocks to currencies, without measuring the opposite direction.",
+    "Ignoring the risk of sudden carry trade unwinding during periods of reduced liquidity."
+   ],
+   "terms": [
+    [
+     "Spillover Index",
+     "The forecast error variance share that comes from shocks in other markets, as a percentage of the total."
+    ],
+    [
+     "Net Spillover",
+     "The difference between spillover \"to others\" and \"from others\" for a market; its sign indicates whether it is a transmitter or a receiver."
+    ],
+    [
+     "Interdependence",
+     "The normal co-movement of markets that remains after correcting for heteroskedasticity and is not a sign of spillover."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمیکردنی بڵاوبوونەوەی گۆڕانکاریی نرخ لە نێوان بازاڕەکانی دراو و دارایییە مەترسیدارەکان",
+   "dek": "فێرکاریی کەمیکردنی بڵاوبوونەوەی دوولایەنەی گۆڕانکاریی نرخ لە نێوان دراوەکان و دارایییە مەترسیدارەکان: پێوەرەی بڵاوبوونەوەی دیبولد-ییلماز، جیاکردنەوەی نێردەر و وەرگری پوخت، و چاکسازیی فۆربس-ریگۆبۆن بۆ ئەو پەیوەندییانەی کە لە ماوەی پشێویدا بە هەڵە بەرز دەردەکەون.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: لە ترس و دڵەڕاوکێی مانگی ئازارەوە تا ئارامیی هەفتەی کریسمس",
+     "t": [
+      "پێوەرەی VIX لە ١٠ی کانوونی یەکەم لە نزیکەی ٢٦ داخرا و لە بازنەی ٢٥ بۆ ٣٠ مایەوە کە لە ڕووی مێژووییەوە نیشانەی ترسێکی بەرزە؛ بەرزترین ئاستی ئەم دواییەی نزیکەی ٣٦ بوو لە ٢٠ی تشرینی دووەم و تێکڕای دوازدە مانگەکە نزیکەی ١٨.٥ە. هاوکات دۆلار بەهۆی هەڵاتن لە مەترسی بەهێز بوو: EUR/USD بۆ خوار ١.٠٨٠٠ دابەزی و لە ١٤ هەفتەی ڕابردوودا لە ١٣ هەفتەیاندا دابەزینی بەخۆیەوە بینی.",
+      "پێوەرەی دۆلار بە بەرزبوونەوەی ٠.٥٨٪ لە هەفتەی پێشوو لەسەر ١٠٥.٥١ داخرا و لە هەفتەی کۆتایی ١٧ی کانوونی یەکەم لە ١٠٦.٦ تێپەڕی؛ لە ڕێڕەوی هەشتەمین هەفتەی بەردەوامی گەشەکردندایە. ئێستا دیمەنەکە گۆڕاوە: S&P 500 لە ٢١ی کانوونی یەکەم لەسەر ٧٣٤٩.١٦ بە گەشەی هەفتانەی ٥.٢٢٪ داخرا و VIX بە دابەزینی هەفتانەی -٣٠.٩٢٪ گەیشتە ١٧.٠، لە کاتێکدا پێوەرەی دۆلار لەسەر ١٠٦.١٦ و USD/JPY لەسەر ١٦١.٦٨٤ بە نزیکەیی بێ گۆڕان مانەوە.",
+      "ئەم ناهەماهەنگییە پرسیاری سەرەکی دروست دەکات: گۆڕانکاریی نرخ لە کام بازاڕەوە بۆ کام بازاڕ بڵاو دەبێتەوە و چ بەشێکی گۆڕانکاریی هەر بازاڕێک لە دەرەوە دێت؟"
+     ]
+    },
+    {
+     "h": "چەمک: پشکی گۆڕانکاریی هەڵەی پێشبینی و ئاڕاستەی بڵاوبوونەوە",
+     "t": [
+      "دیبولد و ییلماز بڵاوبوونەوە بە شیکردنەوەی گۆڕانکاریی هەڵەی پێشبینی (FEVD) لە مۆدێلێکی VAR پێناسە دەکەن: هەر ڕیزێکی خشتەکە نیشان دەدات چ ڕێژەیەک لە گۆڕانکاریی هەڵەی پێشبینیی بازاڕێک لە شۆکەکانی خۆی و چ ڕێژەیەک لە شۆکەکانی بازاڕەکانی ترەوە دێت. کۆی پشکە نادایەگۆشەییەکان دابەش بە کۆی گشتی، «پێوەرەی بڵاوبوونەوەی گشتی»یە.",
+      "وەشانی ٢٠١٢ی ئەم ڕێگەیە بڵاوبوونەوە ئاڕاستەدار دەکات: «بۆ ئەوانی تر» (کۆی ستوونی بازاڕێک) کەمکردنی «لەوانی تر» (کۆی ڕیزی ئەو بازاڕە) بڵاوبوونەوەی پوخت دەدات؛ ئەرێنی واتە نێردەری پوخت و نەرێنی واتە وەرگری پوخت.",
+      "بڵاوبوونەوە لەگەڵ «پەیوەندیی بەرز» یەک نییە. فۆربس و ریگۆبۆن نیشانیان دا کە نایەکسانیی گۆڕانکاریی نرخ، تاقیکردنەوەکانی بڵاوبوونەوەی پشت بەستوو بە لێکدانی پەیوەندی بەلاڕێدا دەبات: کاتێک گۆڕانکاریی بازاڕی سەرچاوە بەرز دەبێتەوە، پەیوەندیی پێوراو بە خۆکاری بەرز دەبێتەوە؛ دوای چاکسازی، بەشێکی زۆری «بڵاوبوونەوە» دەبێتە «پەیوەندیی متقابل»ی ئاسایی."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: بڵاوبوونەوە لە قەیرانەکاندا تەقینەوەییە",
+     "t": [
+      "دیبولد و ییلماز (٢٠٠٩) لەسەر بازاڕەکانی پشکی جیهانی بینییان بڵاوبوونەوەی قازانج ڕەوتێکی نەرم و بەرزبووەوەی هەیە، بەڵام بڵاوبوونەوەی گۆڕانکاریی نرخ ڕەوتی نییە و بە شێوەی بازدانی ئاشکرا دەردەکەوێت. لە توێژینەوەی ٢٠١٢ لەسەر پشک، قەرز، دراو و کاڵاکانی ئەمریکا لە کانوونی دووەمی ١٩٩٩ تا کانوونی دووەمی ٢٠١٠، بڵاوبوونەوە لە نێوان بازاڕەکان تا پێش قەیرانی ٢٠٠٧ سنووردار بوو و دوای داڕمانی لێمان لە ئەیلوولی ٢٠٠٨ بڵاوبوونەوەیەکی گرنگ لە بازاڕی پشکەوە بۆ ئەوانی تر ڕوویدا.",
+      "مەنکهۆف، سارنۆ، ئەشمڵینگ و شریمپف (٢٠١٢) نیشانیان دا دراوە خاوەن سوودە بەرزەکان لەگەڵ شۆکەکانی گۆڕانکاریی نرخی دراوی جیهانی پەیوەندیی نەرێنییان هەیە و ئەم مەترسییە زیاتر لە ٩٠٪ی قازانجی مەقەتەعیی پێنج سەبەتەی کری-ترەید ڕوون دەکاتەوە؛ کری-ترەید لە ماوەی پشێویدا بەتایبەت لاواز کار دەکات.",
+      "ڕانالدۆ و زودەرلیند (٢٠١٠) بۆیان دەرکەوت فرانک سویسری و یەنی ژاپۆنی کاتێک پشکی ئەمریکا دادەبەزێت و گۆڕانکاریی نرخی دراو بەرز دەبێتەوە، بەرامبەر دۆلار بەهێز دەبن. برۆنەرمایر، ناگڵ و پەدێرسێنیش چەمانەوەی نەرێنیی کری-ترەید-یان بە کردنەوەی لەناکاوی پۆستەکان لە کاتی کەمبوونەوەی ئارەزووی مەترسی و نەختینەی دابینکردنی دارایی گەڕاندەوە؛ ئەمە هەمان کەناڵی بڵاوبوونەوەیە لە دارایییە مەترسیدارەکانەوە بۆ دراو."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێنج هەنگاو بۆ پێوانی بڵاوبوونەوەی دوولایەنە",
+     "t": [
+      "زنجیرەی گۆڕانکاریی نرخی هەر بازاڕێک دروست بکە: گۆڕانکاریی نرخ (VIX بۆ پشک، گۆڕانکاریی ATM بۆ جووت دراوەکان) یان گۆڕانکاریی نرخی بەدیهاتووی ڕۆژانە.",
+      "مۆدێلی VAR لەسەر پەنجەرەی خولاوە مەزەندە بکە و خشتەی FEVD بۆ ئاسۆی چەند ڕۆژە دەربهێنە.",
+      "پێوەرەی بڵاوبوونەوەی گشتی و بڵاوبوونەوەی پوختی هەر بازاڕێک حیساب بکە و بە درێژایی کات وێنەی بکێشە؛ بازدانەکان گرنگترن لە ئاستەکە.",
+      "پەیوەندییەکانی ماوەی پشێوی بە هاوکێشەی فۆربس-ریگۆبۆن چاک بکە: ρ* = ρ / √(1 + δ(1 − ρ²)) کە δ بەرزبوونەوەی ڕێژەیی گۆڕانکاریی نرخی بازاڕی سەرچاوەیە.",
+      "ئەنجامەکە لەگەڵ کەناڵە ئابوورییەکان بگونجێنە: دراوە ئارامەکان، کری-ترەید و نەختینەی دۆلاری."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: خشتەی بڵاوبوونەوە و چاکسازیی پەیوەندی",
+     "t": [
+      "هەنگاوی ١، بازدانی گۆڕانکاریی نرخ: VIX لە نزیکەی ٣٦ لە لووتکەی ٢٠ی تشرینی دووەم بۆ ١٧.٠ لە ٢١ی کانوونی یەکەم گەیشتووە. ڕێژەی ئاستەکان ٢.١١٨ و ڕێژەی گۆڕانکاریی نرخی پێشبینیکراو ٤.٤٨٤ە؛ واتە δ یەکسانە بە ٣.٤٨٤.",
+      "هەنگاوی ٢، چاکسازیی پەیوەندی: گریمانە بکە لە ماوەی پشێویدا پەیوەندیی ڕۆژانەی S&P 500 و USD/JPY یەکسان بووبێت بە ٠.٥ (گریمانەیی). دەستەواژەی ژێر ڕەگەکە ٣.٦١٣ و ڕەگەکەی ١.٩٠٠٨ە؛ پەیوەندیی چاککراو دەبێتە ٠.٢٦٣؛ بە نزیکەیی نیوەی ژمارە خاوەکە.",
+      "هەنگاوی ٣، پێوەرەی بڵاوبوونەوەی گشتی: خشتەی FEVDی گریمانەیی سێ بازاڕییەکە لەبەرچاو بگرە: ڕیزی S&P 500 بریتییە لە ٧٠٪ پشکی خۆی، ٢٠ لە USD/JPY و ١٠ لە پێوەرەی دۆلار؛ ڕیزی USD/JPY بریتییە لە ٢٥ لە S&P 500، ٦٠ پشکی خۆی و ١٥ لە دۆلار؛ ڕیزی دۆلار بریتییە لە ١٥ لە S&P 500، ١٠ لە USD/JPY و ٧٥ پشکی خۆی. کۆی پشکە نادایەگۆشەییەکان ٩٥ و پێوەرەی بڵاوبوونەوەی گشتی ٣١.٧٪ە.",
+      "هەنگاوی ٤، ئاڕاستەی بڵاوبوونەوە: S&P 500 بەوانی تر ٤٠ دەدات و لەوانی تر ٣٠ وەردەگرێت؛ بڵاوبوونەوەی پوخت +١٠ (نێردەر). USD/JPY بەوانی تر ٣٠ دەدات و ٤٠ وەردەگرێت؛ پوخت -١٠ (وەرگر). پێوەرەی دۆلار ٢٥ دەدات و ٢٥ وەردەگرێت؛ پوخت سفر. ئەمە هەمان نەخشی ڕانالدۆ-زودەرلیندە کە تێیدا یەن کاردانەوە بۆ دابەزینی پشک نیشان دەدات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "ئەنجامەکانی FEVD بە ڕیزبەندیی گۆڕاوەکان، درێژیی پەنجەرە و ئاسۆی پێشبینی هەستیارە؛ وەشانی ٢٠١٢ی دیبولد-ییلماز بۆ لابردنی پشت بەستن بە ڕیزبەندیی گۆڕاوەکان دیزاین کراوە، بەڵام هەڵبژاردنی پەنجەرە هێشتا یەکلاکەرەوەیە.",
+      "بەرزبوونەوەی پەیوەندی لە ڕۆژانی ترسدا بەبێ چاکسازیی نایەکسانیی گۆڕانکاریی نرخ بە «بڵاوبوونەوە» ناوی مەبە؛ لە نموونەکەماندا پەیوەندی دوای چاکسازی گەیشتە ٠.٢٦٣، بە نزیکەیی نیوەی ژمارە خاوەکە.",
+      "بڵاوبوونەوەی گۆڕانکاریی نرخ ڕەوتی نییە و بازدانییە؛ ئارامیی ئەمڕۆ بە VIX نزیک ١٧.٠ گەرەنتییەک نییە بۆ سبەی، و کری-ترەید بە وردی لە هەمان ئەم بازدانانەدا زیانی پێ دەگات.",
+      "پشکەکانی FEVD و پەیوەندیی خاو لە نموونە گریمانەییەکاندا هەن و تەنها میکانیزمی حیسابکردن نیشان دەدەن. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئایا زنجیرەی گۆڕانکاریی نرخی هەر بازاڕێک بە پێناسەیەکی یەکسان (پێشبینیکراو یان بەدیهاتوو) دروست کراوە؟",
+    "ئایا هەم پێوەرەی بڵاوبوونەوەی گشتی و هەم بڵاوبوونەوەی پوختی هەر بازاڕێک حیساب کراوە؟",
+    "ئایا پەیوەندیی ماوەی پشێوی بۆ نایەکسانیی گۆڕانکاریی نرخ چاک کراوە؟",
+    "ئایا ئەنجامەکە لەگەڵ کەناڵی دراوە ئارامەکان و کری-ترەید گونجێنراوە؟"
+   ],
+   "mistakes": [
+    "یەکسان دانانی پەیوەندیی بەرز لە ماوەی قەیراندا لەگەڵ بڵاوبوونەوەی ڕاستەقینە.",
+    "بەکارهێنانی پەنجەرەیەکی جێگیری درێژ کە بازدانەکانی بڵاوبوونەوە ساف دەکات.",
+    "گریمانەی یەک ئاڕاستەبوونی بڵاوبوونەوە لە پشکەوە بۆ دراو، بەبێ پێوانی ئاڕاستەی پێچەوانە.",
+    "پشتگوێخستنی مەترسیی کردنەوەی لەناکاوی کری-ترەید لە ماوەکانی کەمبوونەوەی نەختینەدا."
+   ],
+   "terms": [
+    [
+     "Spillover Index",
+     "پشکی گۆڕانکاریی هەڵەی پێشبینی کە لە شۆکەکانی بازاڕەکانی ترەوە دێت، بە ڕێژەی کۆی گشتی."
+    ],
+    [
+     "Net Spillover",
+     "جیاوازیی بڵاوبوونەوەی «بۆ ئەوانی تر» و «لەوانی تر» بۆ بازاڕێک؛ نیشانەکەی نێردەر یان وەرگربوونی نیشان دەدات."
+    ],
+    [
+     "Interdependence",
+     "پێکەوەجووڵانی ئاسایی بازاڕەکان کە دوای چاکسازیی نایەکسانیی گۆڕانکاریی نرخ دەمێنێتەوە و نیشانەی بڵاوبوونەوە نییە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2221,5 +2389,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:16:44+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:16:49+00:00"
+  }
  }
 }

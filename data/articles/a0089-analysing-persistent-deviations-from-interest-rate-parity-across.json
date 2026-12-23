@@ -421,6 +421,97 @@
      "احتمال زیان ناگهانی و بزرگ ناشی از بازگشایی هم‌زمان موقعیت‌ها که توزیع بازده را چوله به چپ می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Analysis of persistent deviations from interest rate parity in different policy regimes",
+   "dek": "Learn why high-yield currencies often do not depreciate contrary to the Uncovered Interest Parity (UIP) prediction, how this deviation behaves differently in tightening, zero-rate, and currency intervention regimes, and how to calculate the break-even threshold of a carry trade using today's JPY, EUR, and CHF data.",
+   "sections": [
+    {
+     "h": "Context: Four central banks, four policy regimes in one week",
+     "t": [
+      "The Federal Reserve raised the rate to the 4.00% to 4.25% range on December 9. The European Central Bank raised the deposit rate from 2.50% to 2.75% on December 17, and the Bank of Japan raised the policy rate from 1.25% to 1.50% on December 18, while the Swiss National Bank kept the rate at 0%.",
+      "The market continues to price in further US tightening: according to a December 21 MUFG report, the probability of a 25 basis point hike on January 27 is priced at approximately 80%. Meanwhile, according to data recorded on the site, USD/JPY was 161.684 and EUR/USD was 1.069 on December 22, and the Dollar Index closed at 106.16 on December 21.",
+      "LSEG analysis regarding Japan's intervention reminds us that a policy rate gap of approximately 250 to 275 basis points continues to support demand for dollar assets; meaning the rate gap, not currency policy, has been the dominant force.",
+      "“Everyone sees the likely scenario; the value of foresight lies in seeing the unlikely one that, if it happens, changes everything.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Concept: Uncovered Parity and the Forward Premium Puzzle",
+     "t": [
+      "Uncovered Interest Parity (UIP) states that if investors are risk-neutral, the currency of a country with a higher interest rate should depreciate by the amount of that rate gap so that the returns on two deposits are equal. In this case, the forward rate is an unbiased predictor of the future spot rate.",
+      "Fama (1984) showed that most changes in forward currency rates are changes in the risk premium, not changes in the expected future spot rate, and the two components of the premium and the expected spot rate are negatively correlated. Its famous result is the \"Forward Premium Puzzle\": high-yield currencies depreciate on average less than the UIP prediction and even appreciate.",
+      "Engel (2016) combined two puzzles: high-interest countries have higher expected returns on short-term deposits, and at the same time, the currencies of countries with high real rates are stronger than what the expected path of the real rate gap under UIP would explain. These two have seemingly contradictory results regarding the currency risk premium."
+     ]
+    },
+    {
+     "h": "Research evidence: The deviation is persistent, but depends on the volatility regime",
+     "t": [
+      "Clarida, Davis, and Pedersen (2009), using 18 years of daily data from 5 carry baskets, showed that the negative coefficient of the Fama regression is a product of the volatility regime: when volatility is in the top quartile, the coefficient becomes positive and greater than 1. This means that in a calm regime, the deviation from UIP favors the high-yield currency, and in a volatile regime, it reverses with greater intensity.",
+      "Brunnermeier, Nagel, and Pedersen (2008) showed that carry traders are exposed to crash risk: currency rate movement between high-interest and low-interest currencies has negative skewness, caused by sudden position unwinding during periods of reduced risk appetite and funding liquidity.",
+      "Menkhoff, Sarno, Schmeling, and Schrimpf (2012) found that the global currency volatility factor explains more than 90% of the cross-sectional return difference of five carry baskets, and these trades perform particularly poorly during periods of market turbulence.",
+      "Jurek (2014), using crash-hedged portfolios in G10 currencies from 1990 to 2012, estimated that the crash risk premium explains at most one-third of the excess carry return; thus, the larger part of the deviation from UIP is not eliminated even with tail risk hedging."
+     ]
+    },
+    {
+     "h": "Analytical framework: Identifying the policy regime before interpreting the rate gap",
+     "t": [
+      "Coordinated tightening regime: When several central banks raise rates simultaneously, the relative gap is important, not the absolute level; track the change in the gap.",
+      "Zero-rate regime: The currency of a central bank with a zero rate becomes a funding currency and may appreciate rapidly during risk-off shocks.",
+      "Intervention regime: When the government announces readiness to intervene, the return distribution becomes negatively skewed; measure the expected return of the rate gap against tail losses.",
+      "Volatility regime: Place implied and realized volatility alongside the rate gap; evidence from Clarida et al. shows that the sign of the deviation from UIP changes with the volatility regime.",
+      "For an approximate calculation, take the policy rate as a substitute for the one-year money market rate, but be aware that the actual market rate also includes the expectation of future rate changes."
+     ]
+    },
+    {
+     "h": "Example using today's data: Break-even carry threshold in JPY, EUR, and CHF",
+     "t": [
+      "Step 1 (Rate gap): The midpoint of the Fed range is 4.125%. The gap with Japan is 2.625, with the Eurozone is 1.375, and with Switzerland is 4.125 percentage points.",
+      "Step 2 (USD/JPY under UIP): Approximating policy rates, the one-year rate consistent with UIP is 161.684 multiplied by 1.015 divided by 1.04125, which is 157.61. The USD carry trade against JPY is profitable as long as USD/JPY does not fall by more than 2.52% over one year; UIP expects exactly this fall, and Fama's evidence says it happens less on average.",
+      "Step 3 (EUR/USD): The rate consistent with UIP is 1.069 multiplied by 1.04125 divided by 1.0275, which is 1.0833; meaning UIP expects EUR appreciation. However, the one-year change in EUR/USD has been -9.14%; a move 6.65 times today's rate gap. Currency volatility makes the rate gap appear small.",
+      "Step 4 (Zero-rate funding currency): After the Swiss rate hold, USD/CHF went from 0.8529 to 0.8586; 0.668% in a few hours, equivalent to 16.19% of the annual 4.125-point gap. A policy news item can shift a large portion of the annual carry return.",
+      "Step 5 (Tail risk in intervention regime): In July 2026 after Japan's intervention, USD/JPY fell from above 163 toward 155; i.e., 4.91%, equivalent to 1.87 years of today's 2.625-point rate gap. This is the same negative skewness described by Brunnermeier et al."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Regime change risk: Deviation from UIP is a historical average and its sign changes in a high-volatility regime; past carry profitability is not a guarantee of the future.",
+      "Approximation risk: The policy rate is not equal to the one-year market rate or the actual forward rate; the numbers in steps 2 and 3 are educational, and transaction and funding costs are not included in them.",
+      "Tail risk: The loss of one day of intervention or position unwinding can wipe out several years of returns; base the position size on the tail scenario, not the expected return. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record the rate gap with the midpoint of the policy range and the execution date of each decision.",
+    "Calculate the UIP break-even threshold for the desired horizon.",
+    "Identify the volatility regime (implied and realized) before interpreting the rate gap.",
+    "Monitor signs of an intervention regime, such as official warnings, separately.",
+    "Express the loss of the tail scenario in terms of \"number of years of carry return.\""
+   ],
+   "mistakes": [
+    "Mistaking the rate gap for a guaranteed return.",
+    "Ignoring a currency whose central bank has remained at a zero rate as a source of sudden shocks.",
+    "Generalizing the negative coefficient of the Fama regression to all volatility regimes.",
+    "Comparing expected return with daily volatility, without considering negative skewness."
+   ],
+   "terms": [
+    [
+     "Uncovered Interest Parity",
+     "The condition stating that the interest rate difference must be compensated by the expected change in the currency rate."
+    ],
+    [
+     "Forward Premium Puzzle",
+     "The empirical finding that high-interest currencies depreciate on average less than the UIP prediction."
+    ],
+    [
+     "Carry Trade",
+     "Borrowing in a low-interest currency and investing in a high-interest currency to earn the rate gap."
+    ],
+    [
+     "Crash Risk",
+     "The probability of a sudden and large loss resulting from simultaneous position unwinding that skews the return distribution to the left."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2187,5 +2278,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:16:53+00:00"
+  }
  }
 }

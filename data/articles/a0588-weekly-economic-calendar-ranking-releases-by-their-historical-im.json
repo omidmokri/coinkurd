@@ -435,6 +435,176 @@
      "اصلاح عدد منتشرشدهٔ قبلی در انتشارهای بعدی، مانند تخمین دوم و سوم GDP."
     ]
    ]
+  },
+  "en": {
+   "title": "Weekly Economic Calendar: Ranking Data Based on Historical Impact on EUR/USD",
+   "dek": "A theoretical and practical guide to constructing a quantitative ranking for the weekly economic calendar: Measure the impact of each data point on EUR/USD in terms of 'pips per one standard deviation of surprise', compare it with implied daily volatility, and adjust for uncertainty and holiday liquidity.",
+   "sections": [
+    {
+     "h": "Context: A short Christmas week with compressed data",
+     "t": [
+      "EUR/USD closed at 1.069 on December 22, and the Dollar Index was at 106.16 on December 21; the one-month change for the Euro has been -2.28% and for the Dollar 2.18%.",
+      "This week's calendar is compressed and short: Monday, December 21 has no reports, Tuesday features the Conference Board Consumer Confidence index, and Wednesday, December 23 brings the third estimate of Q3 GDP and durable goods orders. Thursday, December 24, sees the release of jobless claims before the short Christmas Eve session, and the US stock market is closed on Friday.",
+      "The November PCE data is also released on Wednesday at 8:30 AM EST; estimates place core monthly growth at around 0.25% versus 0.29% in October, and headline PCE inflation at 3.7%. The median forecast of 11 economists for GDP is 4.3%, and this figure is released in the same minute."
+     ]
+    },
+    {
+     "h": "Concept: Standardized surprise and historical sensitivity",
+     "t": [
+      "The market does not react to the number itself, but to its difference from expectations. The standardized surprise z is equal to 'actual value minus consensus, divided by the historical standard deviation of surprises'. The coefficient β is derived from the regression of multi-minute EUR/USD returns on z, and its unit is 'pips per one standard deviation'.",
+      "Andersen, Bollerslev, Diebold, and Vega (2003), using real-time currency quotes and forecast data, showed that data release surprises create 'conditional mean jumps' and that bad news has a larger impact than good news; therefore, the ranking must also consider the direction of the surprise.",
+      "The definition of 'surprise' depends on the data component: in the November CPI, the monthly core was exactly as expected at 0.2%, but the annual core came in at 2.9% versus the 2.8% expectation, and the Euro fell to 1.0750 in the futures market, marking its lowest level since March 2025."
+     ]
+    },
+    {
+     "h": "Research evidence: What makes the impact large or small",
+     "t": [
+      "Ehrmann and Fratzscher (ECB, 2004) showed that US, German, and Eurozone economic news drive the Euro-Dollar rate, but the greater importance of US news is partly due to their earlier release time. The exchange rate reacts more strongly during periods of high uncertainty and during negative or large shocks, although their model does not explain the magnitude of exchange rate changes well.",
+      "Faust, Rogers, Wang, and Wright (2007) found that stronger-than-expected releases strengthen the dollar instantly, but simultaneously imply a reduction in the dollar's relative risk premium and an expectation of future weakening; meaning the instantaneous effect and the multi-day effect may not be in the same direction.",
+      "Gilbert (2011) showed that the market cares about the final revised value of data such as non-farm payrolls and GDP, and the link between returns and revisions differs in booms and recessions; therefore, the third estimate of GDP, which is itself a revision, carries a different weight than the first estimate."
+     ]
+    },
+    {
+     "h": "Analytical framework: The ranking table in four columns",
+     "t": [
+      "Column 1, historical β: For each data point, estimate β over the last few years using a short window around the release, and keep only windows without simultaneous news.",
+      "Column 2, regime coefficient: The ratio of current implied volatility to long-term volatility; according to Ehrmann and Fratzscher, the reaction is larger during high uncertainty.",
+      "Column 3, benchmark: Divide the adjusted β by the daily implied standard deviation to determine what fraction of a 'normal day's move' each data point constitutes.",
+      "Column 4, liquidity: In the low-volume holiday market, spreads are wider and slippage is higher; the price impact of a surprise may be larger and noisier."
+     ]
+    },
+    {
+     "h": "Example on today's data: From the reaction to the ECB meeting to this week's ranking",
+     "t": [
+      "Step 1, volatility benchmark: Assuming 256 trading days (hypothetical), one-month volatility of 6.05% is equivalent to 0.378% per day; at a price of 1.069, this is about 40.4 pips. With one-week volatility of 5.25%, which reflects the low-activity holiday environment, this figure becomes 35.1 pips.",
+      "Step 2, actual anchor: On the day of the ECB rate hike, EUR/USD jumped from about 1.0709 to 1.0723 (14 pips), then slipped to 1.0684 and returned near 1.0706. The total range of 39 pips was approximately equal to one daily standard deviation, but the net change was only -3 pips; a fully anticipated decision creates range, not direction.",
+      "Step 3, regime coefficient: One-month volatility of 6.05 versus one-year volatility of 6.58 gives a ratio of 0.919; meaning the current environment is slightly calmer than the long-term horizon average.",
+      "Step 4, standardizing a surprise: Last week's jobless claims were 181,000 versus the 195,000 expectation; a surprise of 14,000. If the historical standard deviation of surprises is 10,000 (hypothetical), z is 1.4.",
+      "Step 5, ranking with hypothetical βs: Core PCE 18, durable goods 8, jobless claims 7, third GDP estimate 6, and consumer confidence 5 pips per one standard deviation (all hypothetical). After multiplying by 0.919, the order is: PCE with 16.5 pips (0.47 of a one-week daily standard deviation), durable goods 7.4, claims 6.4, GDP with 5.5, and consumer confidence 4.6 pips. The simultaneous release of PCE and GDP in one minute makes it difficult to isolate the impact."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "Historical β is not constant; in inflationary regimes, price data carries more weight and past rankings become obsolete. Ehrmann and Fratzscher also remind us that the news model does not explain the magnitude of exchange rate changes well.",
+      "“You cannot see probability in a single event, only feel it through repetition; whoever judges probability from one outcome has judged the sea from one drop.” — Omid Dabbaghchi Mokri",
+      "In the holiday week, spreads are wider and slippage is higher; the movement after data may be due to market shallowness, not news content.",
+      "The β coefficients, surprise standard deviation, and calendar assumption are hypothetical and only demonstrate the ranking method. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Do you have the market consensus and historical standard deviation of surprises for each data point?",
+    "Has the adjusted β been compared with the implied daily standard deviation?",
+    "Have simultaneous data points (such as PCE and GDP) been examined separately?",
+    "Have low-volume hours and holidays been factored into execution risk?",
+    "Has the determining component of the surprise (monthly or annual, core or headline) been identified?"
+   ],
+   "mistakes": [
+    "Ranking based on the calendar's 'high importance' label instead of quantitatively measuring historical impact.",
+    "Equating a high number with good news for the dollar, without regard for consensus.",
+    "Treating the third estimate of GDP as identical to its first estimate.",
+    "Ignoring that the reaction to bad news is larger than to good news."
+   ],
+   "terms": [
+    [
+     "Standardized Surprise",
+     "The difference between the released value and the consensus, divided by the historical standard deviation of surprises."
+    ],
+    [
+     "Event Window",
+     "The short time window around a data release in which the price reaction is measured."
+    ],
+    [
+     "Data Revision",
+     "The correction of a previously released figure in subsequent releases, such as the second and third estimates of GDP."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "خشتەی ئابووریی هەفتانە: ڕیزبەندکردنی داتاکان لەسەر بنەمای کاریگەریی مێژوویی لەسەر EUR/USD",
+   "dek": "ڕێنمایی تیۆری و کردەیی بۆ دروستکردنی ڕیزبەندێکی چەندێتی بۆ خشتەی ئابووریی هەفتانە: کاریگەریی هەر داتایەک لەسەر EUR/USD بە «پیپ بۆ هەر لادانێکی پێوانەیی لە سەرسوڕمان» بپێون، بەراوردی بکەن لەگەڵ نوسانی ڕۆژانەی چاوەڕوانکراو و بۆ نادڵنیایی و شلەیی پشووەکان ڕێکی بخەن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: هەفتەی کورتی کریسمس لەگەڵ داتای چڕ",
+     "t": [
+      "EUR/USD لە ٢٢ی کانوونی یەکەم لەسەر ١.٠٦٩ داخرا و پێنوێنی دۆلار لە ٢١ی کانوونی یەکەم لەسەر ١٠٦.١٦ بوو؛ گۆڕانکاریی یەک مانگەی یۆرۆ -٢.٢٨٪ و دۆلار ٢.١٨٪ بووە.",
+      "خشتەی ئەم هەفتەیە چڕ و کورتە: دووشەممە ٢١ی کانوونی یەکەم هیچ ڕاپۆرتێکی نییە، سێشەممە پێنوێنی متمانەی بەکاربەری کۆنفرانس بۆرد بڵاو دەبێتەوە و چوارشەممە ٢٣ی کانوونی یەکەم سێیەم خەمڵاندنی بەرهەمی ناوخۆیی گشتی (GDP)ی وەرزی سێیەم و داواکاریی کاڵا بەردەوامەکان دێت. پێنجشەممە ٢٤ی کانوونی یەکەم داواکارییەکانی بێکاری پێش کۆبوونەوەی کورتی شەوی کریسمس بڵاو دەبێتەوە و بازاڕی پشکی ئەمریکا ڕۆژی هەینی پشووە.",
+      "داتای PCEی مانگی تشرینی دووەمیش چوارشەممە کاتژمێر ٨:٣٠ بە کاتی ڕۆژهەڵاتی ئەمریکا بڵاو دەبێتەوە؛ خەمڵاندنەکان گەشەی مانگانەی ناوەکی بە نزیکەی ٠.٢٥٪ بەرامبەر ٠.٢٩٪ی تشرینی یەکەم و هەڵاوسانی گشتیی PCE بە ٣.٧٪ دەخەمڵێنن. ناوەندی پێشبینیی ١١ ئابووریناس بۆ GDP یەکسانە بە ٤.٣٪ و ئەم ژمارەیە لە هەمان خولەکدا بڵاو دەبێتەوە."
+     ]
+    },
+    {
+     "h": "چەمک: سەرسوڕمانی ستانداردکراو و هەستیاریی مێژوویی",
+     "t": [
+      "بازاڕ کاردانەوەی بۆ خودی ژمارەکە نییە، بەڵکو بۆ جیاوازییەکەی لەگەڵ چاوەڕوانیدا. سەرسوڕمانی ستانداردکراوی z یەکسانە بە «بڕی ڕاستەقینە کەمکردنەوەی کۆدەنگی، دابەشکردنی بەسەر لادانی پێوانەییی مێژوویی سەرسوڕمانەکان». ڕێژەی β لە ڕێگرێسیۆنی گەڕانەوەی چەند خولەکیی EUR/USD لەسەر z بەدەست دێت و یەکەکەی «پیپ بۆ هەر لادانێکی پێوانەیی»یە.",
+      "ئەندەرسن، بۆلەرسیلڤ، دیبۆڵد و ڤێگا (٢٠٠٣) بە نرخە ساتەوەختییەکانی دراو و داتاکانی پێشبینی نیشانیان دا سەرسوڕمانەکانی ڕاگەیاندنی داتا «بازدانی تێکڕای مەرجدار» دروست دەکەن و هەواڵی خراپ کاریگەرییەکی گەورەتری لە هەواڵی باش هەیە؛ کەواتە ڕیزبەندییەکە دەبێت ئاڕاستەی سەرسوڕمانەکەش لەبەرچاو بگرێت.",
+      "پێناسەی «سەرسوڕمان» بە بەشی داتاکە دەبەسترێتەوە: لە CPIی تشرینی دووەمدا، ناوەکیی مانگانە بە ٠.٢٪ بەتەواوی لەگەڵ چاوەڕوانیدا بوو، بەڵام ناوەکیی ساڵانە ٢.٩٪ بەرامبەر چاوەڕوانیی ٢.٨٪ هات و یۆرۆ لە بازاڕی ئایندەدا تا ١.٠٧٥٠ دابەزی و نزمترین ئاستی لە ئازاری ٢٠٢٥ تۆمار کرد."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: چی کاریگەرییەکە گەورە یان بچووک دەکات",
+     "t": [
+      "ئەهرەمەن و فراتزچەر (ECB، ٢٠٠٤) نیشانیان دا هەواڵە ئابوورییەکانی ئەمریکا، ئەڵمانیا و ناوچەی یۆرۆ بزوێنەری نرخی یۆرۆ-دۆلارن، بەڵام گرنگیی زیاتری هەواڵەکانی ئەمریکا تا ڕادەیەک بۆ کاتی بڵاوکردنەوەی زووتریان دەگەڕێتەوە. نرخی دراو لە خولەکانی نادڵنیایی بەرز و کاتی شۆکە نەرێنی یان گەورەکان کاردانەوەی بەهێزتر نیشان دەدات، هەرچەندە مۆدێلەکەیان قەبارەی گۆڕانکارییەکانی نرخی دراو بە باشی ڕوون ناکاتەوە.",
+      "فاوست، ڕاجەرز، وانگ و ڕایت (٢٠٠٧) بۆیان دەرکەوت بڵاوکردنەوەی بەهێزتر لە چاوەڕوانی، دۆلار لە هەمان ساتدا بەهێز دەکات، بەڵام هاوکات بە مانای کەمبوونەوەی قەرەبووی مەترسیی ڕێژەییی دۆلار و چاوەڕوانیی لاوازبوونی داهاتوویەتی؛ واتە کاریگەریی ساتەوەختی و کاریگەریی چەند ڕۆژە دەکرێت هاوئاڕاستە نەبن.",
+      "گیلبێرت (٢٠١١) نیشانی دا بازاڕ گرنگی بە بڕی کۆتاییی پێداچوونەوەکراوی داتاگەلێک وەک کارامەییی نەکشتوکاڵی و GDP دەدات و پەیوەندیی گەڕانەوە لەگەڵ پێداچوونەوەکان لە گەشە و پاشەکشەدا جیاوازە؛ بۆیە سێیەم خەمڵاندنی GDP، کە خۆی پێداچوونەوەیەکە، کێشێکی جیاواز لە یەکەم خەمڵاندنی هەیە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: خشتەی ڕیزبەندی لە چوار ستووندا",
+     "t": [
+      "ستوونی یەکەم، βی مێژوویی: بۆ هەر داتایەک بە پەنجەرەی کورت لە دەوری بڵاوکردنەوە، β لە چەند ساڵی ڕابردوودا بخەمڵێنن و تەنها پەنجەرەکانی بێ هەواڵی هاوکات بهێڵنەوە.",
+      "ستوونی دووەم، ڕێژەی ڕژێم: ڕێژەی نوسانی چاوەڕوانکراوی ئێستا بۆ نوسانی درێژخایەن؛ بەپێی ئەهرەمەن و فراتزچەر کاردانەوە لە نادڵنیایی بەرزدا گەورەترە.",
+      "ستوونی سێیەم، پێوەری بەراورد: βی ڕێکخراو بەسەر لادانی پێوانەییی ڕۆژانەی چاوەڕوانکراودا دابەش بکەن تا دەربکەوێت هەر داتایەک چ بەشێک لە «جوڵەی ئاساییی ڕۆژێک» دروست دەکات.",
+      "ستوونی چوارەم، شلەیی: لە بازاڕی کەمقەبارەی پشووەکاندا سپریدی کراوەتر و خلیسکانی زیاترە؛ کاریگەریی نرخیی سەرسوڕمانێک دەکرێت گەورەتر و پڕژاوتر بێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لە کاردانەوە بۆ دانیشتنی ECB تا ڕیزبەندیی ئەم هەفتەیە",
+     "t": [
+      "هەنگاوی ١، پێوەری نوسان: بە گریمانەی ٢٥٦ ڕۆژی مامەڵەکردن (گریمانەیی)، نوسانی یەک مانگەی ٦.٠٥٪ بەرامبەر ٠.٣٧٨٪ لە ڕۆژێکدا؛ لەسەر نرخی ١.٠٦٩ واتە نزیکەی ٤٠.٤ پیپ. بە نوسانی یەک هەفتەی ٥.٢٥٪، کە بۆشاییی کەمجوڵەی پشووەکان دەردەخات، ئەم ژمارەیە دەبێتە ٣٥.١ پیپ.",
+      "هەنگاوی ٢، لەنگەری ڕاستەقینە: لە ڕۆژی بەرزکردنەوەی ڕێژەی ECB، EUR/USD لە نزیکەی ١.٠٧٠٩ بۆ ١.٠٧٢٣ بازیدا (١٤ پیپ)، پاشان تا ١.٠٦٨٤ خلیسکا و نزیک ١.٠٧٠٦ گەڕایەوە. مەودای گشتیی ٣٩ پیپ نزیکەی یەکسان بوو بە یەک لادانی پێوانەییی ڕۆژانە، بەڵام گۆڕانکاریی پوخت تەنها ٣ پیپ نەرێنی بوو؛ بڕیاری بەتەواوی پێشبینیکراو مەودا دروست دەکات، نەک ئاڕاستە.",
+      "هەنگاوی ٣، ڕێژەی ڕژێم: نوسانی یەک مانگە ٦.٠٥ بەرامبەر نوسانی یەک ساڵە ٦.٥٨ ڕێژەی ٠.٩١٩ دەدات؛ واتە بۆشاییی ئێستا کەمێک ئارامترە لە تێکڕای ئاسۆی درێژ.",
+      "هەنگاوی ٤، ستانداردکردنی سەرسوڕمانێک: داواکارییەکانی بێکاریی هەفتەی ڕابردوو ١٨١٠٠٠ بەرامبەر چاوەڕوانیی ١٩٥٠٠٠ بوو؛ سەرسوڕمانی ١٤٠٠٠ کەس. ئەگەر لادانی پێوانەییی مێژوویی سەرسوڕمان ١٠٠٠٠ کەس بێت (گریمانەیی)، z یەکسانە بە ١.٤.",
+      "هەنگاوی ٥، ڕیزبەندکردن بە βی گریمانەیی: ناوەکیی PCE ١٨، داواکاریی کاڵا بەردەوامەکان ٨، داواکارییەکانی بێکاری ٧، سێیەم خەمڵاندنی GDP ٦ و متمانەی بەکاربەر ٥ پیپ بۆ هەر لادانێکی پێوانەیی (هەموو گریمانەیی). دوای لێکدان لە ٠.٩١٩ ڕیزبەندییەکە بەم شێوەیەیە: PCE بە ١٦.٥ پیپ (٠.٤٧ لادانی پێوانەییی ڕۆژانەی یەک هەفتەیی)، کاڵا بەردەوامەکان ٧.٤، داواکارییەکان ٦.٤، GDP بە ٥.٥ و متمانەی بەکاربەر ٤.٦ پیپ. بڵاوکردنەوەی هاوکاتی PCE و GDP لە یەک خولەکدا، جیاکردنەوەی کاریگەرییەکە دژوار دەکات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "βی مێژوویی جێگیر نییە؛ لە ڕژێمە هەڵاوسانییەکاندا، داتای نرخی کێشی زیاتر وەردەگرێت و ڕیزبەندیی ڕابردوو بەسەرچوو دەبێت. ئەهرەمەن و فراتزچەریش بیر دەخەنەوە کە مۆدێلی هەواڵی، قەبارەی گۆڕانکارییەکانی نرخی دراو بە باشی ڕوون ناکاتەوە.",
+      "«ئەگەر لە یەک ڕووداودا نابینرێت، تەنها لە دووبارەبوونەوەدا هەستی پێدەکرێت؛ ئەوەی لە یەک ئەنجامەوە حوکم لەسەر ئەگەر بدات، لە یەک دڵۆپەوە دادوەریی دەریای کردووە.» — ئومێد دەباغچی مکری",
+      "لە هەفتەی پشووەکاندا، سپرید کراوەتر و خلیسکان زیاترە؛ جوڵەی دوای داتا دەکرێت بەهۆی کەمقووڵیی بازاڕەوە بێت، نەک ناوەڕۆکی هەواڵەکە.",
+      "ڕێژەکانی β، لادانی پێوانەییی سەرسوڕمان و گریمانەی خشتەیی لە نموونە گریمانەیییەکەدان و تەنها شێوازی ڕیزبەندی نیشان دەدەن. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئایا بۆ هەر داتایەک کۆدەنگیی بازاڕ و لادانی پێوانەییی مێژوویی سەرسوڕمانت هەیە؟",
+    "ئایا βی ڕێکخراو لەگەڵ لادانی پێوانەییی ڕۆژانەی چاوەڕوانکراودا بەراورد کراوە؟",
+    "ئایا داتا هاوکاتەکان (وەک PCE و GDP) بەجیا تاوتوێ کراون؟",
+    "ئایا کاتژمێرە کەمقەبارەکان و پشووەکان لە مەترسیی جێبەجێکردندا لەبەرچاو گیراون؟",
+    "ئایا بەشی دیاریکەری سەرسوڕمان (مانگانە یان ساڵانە، ناوەکی یان گشتی) دیاری کراوە؟"
+   ],
+   "mistakes": [
+    "ڕیزبەندکردن لەسەر بنەمای تاگی «گرنگ»ی خشتەکە لەبری پێوانەکردنی چەندێتیی کاریگەریی مێژوویی.",
+    "بەرامبەر دانانی ژمارەی بەرز بە هەواڵی باش بۆ دۆلار، بەبێ لەبەرچاوگرتنی کۆدەنگی.",
+    "یەکخستنی سێیەم خەمڵاندنی GDP لەگەڵ یەکەم خەمڵاندنی.",
+    "پشتگوێخستنی ئەوەی کە کاردانەوە بۆ هەواڵی خراپ گەورەترە لە هەواڵی باش."
+   ],
+   "terms": [
+    [
+     "Standardized Surprise",
+     "جیاوازیی بڕی بڵاوکراوە لەگەڵ کۆدەنگی، دابەشکردنی بەسەر لادانی پێوانەییی مێژوویی سەرسوڕمانەکان."
+    ],
+    [
+     "Event Window",
+     "پەنجەرەی کاتیی کورت لە دەوری بڵاوکردنەوەی داتا کە کاردانەوەی نرخ تێیدا دەپێورێت."
+    ],
+    [
+     "Data Revision",
+     "چاککردنی ژمارەی بڵاوکراوەی پێشوو لە بڵاوکردنەوەکانی دواتردا، وەک دووەم و سێیەم خەمڵاندنی GDP."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1695,5 +1865,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:16:41+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:16:47+00:00"
+  }
  }
 }

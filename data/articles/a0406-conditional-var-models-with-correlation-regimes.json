@@ -475,6 +475,186 @@
      "معیار ریسکی با ویژگی‌هایی چون زیرجمع‌پذیری، که تنوع‌بخشی را جریمه نمی‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Conditional VaR models considering correlation regimes",
+   "dek": "An educational guide on quantifying Conditional Value at Risk (CVaR) for a portfolio whose asset correlations shift between calm and stress regimes; using December 2026 data where the VIX index halved in one month and the correlation between stock and bond returns changed sign.",
+   "sections": [
+    {
+     "h": "Context: The halving of the VIX and the sign change in stock-bond correlation",
+     "t": [
+      "The VIX index closed at 17.0 on December 21, 2026, with a one-month change of -52.63%; the recent peak of this index was near 36 on November 20, and it closed around 26 on December 10 with a 26.5% jump, placing it at the 93.8th percentile of the past year and well above the twelve-month average of approximately 18.5. Daily data from the Federal Reserve Bank of St. Louis also recorded a trajectory from 25.40 on December 15 to 17.00 on December 21.",
+      "More important than the volatility level was the change in correlation structure: the daily correlation score of stocks with Treasury bond returns over three months reached +0.27 on December 4, up from -0.30 on September 4; this score has risen to 0.5 or higher 12 times in three months since 1995. Simultaneously, the U.S. 10-year yield was 5.02% on December 21, and the S&P 500 closed at 7349.16 points.",
+      "Stress days demonstrated asset co-movement: on December 10, spot gold fell 3.9%, silver 8.0%, and the gold miners ETF GDX fell 6.9%. A risk model that assumes correlation is a constant value fails precisely on these days."
+     ]
+    },
+    {
+     "h": "Concept: CVaR and its dependence on the correlation matrix",
+     "t": [
+      "Value at Risk (VaR) at a 95% confidence level is the loss threshold that we exceed in only 5% of cases; however, it says nothing about the magnitude of the loss in that same 5% worst-case scenario. Conditional Value at Risk (CVaR), or Expected Shortfall, is the average loss in this tail. Rockafellar and Uryasev showed that CVaR minimization can be performed simultaneously with VaR calculation, often using linear programming.",
+      "Acerbi and Tasche showed that various definitions of Expected Shortfall yield the same result for continuous distributions, but in discrete distributions, such as historical simulation, the details of the definition must be observed so that the property of coherence is not lost; VaR is generally not a coherent risk measure.",
+      "In a multi-asset portfolio, parametric CVaR is proportional to the portfolio standard deviation, and the portfolio standard deviation is directly dependent on correlations. A \"correlation regime\" refers to a market state in which both volatilities and correlations have different values; a regime-switching model estimates a separate matrix for each regime instead of a single constant matrix."
+     ]
+    },
+    {
+     "h": "Research evidence: Correlation rises in a bear market",
+     "t": [
+      "Longin and Solnik (2001), using extreme value theory, showed that the multivariate normal assumption is rejected in the negative tail of international stock markets but not in the positive tail; and correlation is associated not with volatility itself, but with the market trend: it increases in bear markets and not in bull markets.",
+      "Ang and Bekaert (2002) modeled an international portfolio with a Markov regime-switching process in which correlations and volatilities rise during bad periods. Their conclusion was that international diversification remains valuable despite regimes, the cost of ignoring the regime is small for an all-equity portfolio, but this cost increases when a conditionally risk-free asset is in the portfolio.",
+      "Engle (2002) proposed a low-parameter way to estimate time-varying correlation using the Dynamic Conditional Correlation (DCC) model, which has the flexibility of univariate GARCH and is estimated using simple two-step methods. This model is a continuous alternative to discrete regimes, and in practice, both approaches are tested together."
+     ]
+    },
+    {
+     "h": "Analytical framework: Regime-based CVaR in four layers",
+     "t": [
+      "First layer: Regime identification using observable variables such as the VIX level, the sign of rolling stock-bond return correlation, and market trend; or using a Markov regime-switching model.",
+      "Second layer: Estimating volatility and correlation separately for each regime; given the findings of Longin and Solnik, the bear regime must have its own correlation, not the average of the entire period.",
+      "Third layer: Calculating conditional CVaR for each regime and reporting both the current regime's CVaR and the stress regime's CVaR; the second figure determines the risk budget ceiling.",
+      "Fourth layer: Decomposing the CVaR change into the volatility component and the correlation component to clarify the source of the risk increase.",
+      "“Writing a pessimistic scenario isn't pessimism; it is insurance for the mind. Whoever has imagined the worst in advance doesn't spend the day it happens in denial.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Example using today's data: 60/40 portfolio CVaR in two regimes",
+     "t": [
+      "Step 1, stock volatility in two regimes: Today's VIX is 17.0, and with a one-month change of -52.63%, the level one month ago was 35.89. We take these two as the annualized implied stock volatility in the calm regime (0.17) and the stress regime (0.3589). A hypothetical $100,000 portfolio with a 0.6 stock weight and 0.4 bond weight, and a hypothetical volatility of 0.07 for bonds.",
+      "Step 2, correlation: If we approximate correlation using the stock-yield score, since bond prices move inversely to yields, the correlation of stocks with bond prices today is about -0.27 (calm regime) and in September was about +0.30 (inflationary stress regime). The normal CVaR coefficient at the 95% level is equal to the normal density at 1.645, which is 0.10314, divided by 0.05: 2.063.",
+      "Step 3, calm regime: The portfolio variance is 0.009646; its square root, using a Newton step from an initial hypothetical guess of 0.1, becomes 0.0982, and the annualized CVaR is $20,259.",
+      "Step 4, stress regime: With a volatility of 0.3589 and a correlation of +0.30, the variance is 0.050773, the standard deviation is 0.2254 (initial hypothetical guess of 0.22), and the CVaR is $46,500; 2.30 times the calm regime.",
+      "Step 5, decomposition: If we combine stress volatility with calm correlation (-0.27), the variance becomes 0.043899, the standard deviation 0.2095, and the CVaR $43,220. Thus, of the total $26,241 increase, $3,280, or 12.5%, comes solely from the change in correlation sign, and the rest from the volatility jump."
+     ]
+    },
+    {
+     "h": "Risk implementation and mistakes to avoid",
+     "t": [
+      "The normal assumption is rejected in the negative tail; therefore, the parametric CVaR of this example is the risk floor, not its ceiling. Combining two normal regimes creates a distribution with fatter tails, and calculating CVaR with averaged variance underestimates it.",
+      "We detect the regime late: the correlation score in our example was seen in the data several weeks after the new pattern began. Implied VIX is forward-looking, but historical correlation is lagging; combining these two in a model must be done with caution and backtesting of the actual tail.",
+      "The example figures are constructed with hypothetical weights and volatility and are not a forecast of the actual return or loss of any portfolio. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Do you report CVaR separately for the current regime and the stress regime?",
+    "Has the bear regime correlation been estimated separately from the total period average?",
+    "Has the CVaR change been decomposed into the volatility share and the correlation share?",
+    "Do you use the coherent definition of Expected Shortfall for discrete data?",
+    "Has the normal assumption been evaluated with a tail backtest?",
+    "Has the regime identification rule been determined before seeing the result?"
+   ],
+   "mistakes": [
+    "Using a constant correlation matrix for all market conditions.",
+    "Equating VaR and CVaR and ignoring the magnitude of loss in the tail.",
+    "Calibrating the model only with the recent calm period when the VIX has halved in one month.",
+    "Assuming bonds are always a hedge for stocks, while the correlation sign changes in inflationary years."
+   ],
+   "terms": [
+    [
+     "Conditional VaR / Expected Shortfall",
+     "The average loss in the worst part of the distribution, beyond the VaR threshold."
+    ],
+    [
+     "Regime Switching",
+     "A model in which return distribution parameters, such as volatility and correlation, change depending on the hidden state of the market."
+    ],
+    [
+     "DCC",
+     "Engle's Dynamic Conditional Correlation model, which updates correlation in each period based on standardized volatilities."
+    ],
+    [
+     "Coherent Risk Measure",
+     "A risk measure with properties such as subadditivity, which does not penalize diversification."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلەکانی Conditional VaR بە لەبەرچاوگرتنی ڕژێمەکانی هاوکۆڕی",
+   "dek": "فێرکاریی پێوانەکردنی بەهای لەبەردەم مەترسیی مەرجدار (CVaR) بۆ سەبەتەیەک کە هاوکۆڕیی داراییەکانی لە ڕژێمی ئارام و ڕژێمی گوشاردا دەگۆڕێت؛ بە داتاکانی کانوونی یەکەمی 2026 کە تێیدا پێنوێنی VIX لە یەک مانگدا زیاتر لە نیوە کەم بووەوە و نیشانەی هاوکۆڕیی پشک و قازانجی قەرزەکان گۆڕا.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: نیوەبوونی VIX و گۆڕانی نیشانەی هاوکۆڕیی پشک و قەرزەکان",
+     "t": [
+      "پێنوێنی VIX لە 21ی کانوونی یەکەمی 2026 لەسەر 17.0 داخرا و گۆڕانی یەک مانگەی بریتی بوو لە ‎-52.63 لەسەد؛ بەرزترین ئاستی ئەم پێنوێنە لە 20ی تشرینی دووەم نزیکەی 36 بوو و لە 10ی کانوونی یەکەم بە بازێکی 26.5 لەسەدی نزیکەی 26 داخرا، واتە لە سەدەی 93.8ی ساڵی ڕابردوو و زۆر بەرزتر لە تێکڕای دوازدە مانگەی نزیکەی 18.5. داتاکانی ڕۆژانەی فیدراڵ ڕیزێرڤی سەنت لویسیش ڕێڕەوی 25.40 لە 15ی کانوونی یەکەم تا 17.00 لە 21ی کانوونی یەکەمی تۆمار کردووە.",
+      "گرنگتر لە ئاستی هەڵچوون، گۆڕانی پێکهاتەی هاوکۆڕی بوو: خاڵی هاوکۆڕیی ڕۆژانەی پشک لەگەڵ قازانجی قەرزی خەزێنە لە سێ مانگدا لە 0.30- لە 4ی ئەیلوول گەیشتە 0.27+ لە 4ی کانوونی یەکەم؛ ئەم خاڵە لە 1995ەوە تا ئێستا 12 جار لە سێ مانگدا 0.5 یان زیاتر بەرز بووەتەوە. هاوکات قازانجی دە ساڵەی ئەمریکا لە 21ی کانوونی یەکەم 5.02 لەسەد بوو و S&P 500 لەسەر 7349.16 یەکە داخرا.",
+      "ڕۆژانی گوشار هاوڕێگایی داراییەکانیان نیشان دا: لە 10ی کانوونی یەکەم زێڕی نەخت 3.9 لەسەد، زیو 8.0 لەسەد و سندووقی پشکی کانزاکارانی زێڕ GDX بە بڕی 6.9 لەسەد دابەزی. مۆدێلی مەترسییەک کە هاوکۆڕی بە ژمارەیەکی جێگیر دابنێت، بە وردی لە هەمان ئەو ڕۆژانەدا هەڵە دەکات."
+     ]
+    },
+    {
+     "h": "چەمک: CVaR و پەیوەندییەکەی بە ماتریسی هاوکۆڕی",
+     "t": [
+      "بەهای لەبەردەم مەترسی (VaR) لە ئاستی دڵنیایی 95 لەسەد ئەو سنوورەی زیانە کە تەنیا لە 5 لەسەدی حاڵەتەکاندا لەوە تێپەڕ دەبین؛ بەڵام سەبارەت بە قەبارەی زیان لە هەمان 5 لەسەدی خراپترین حاڵەتدا هیچ ناڵێت. بەهای لەبەردەم مەترسیی مەرجدار (Conditional VaR) یان دابەزینی چاوەڕوانکراو (Expected Shortfall) تێکڕای زیانە لە هەمان زنجیرەدا. ڕاکفێلەر و ئۆریاسێف نیشانیان دا کەمکردنەوەی CVaR دەکرێت هاوکات لەگەڵ ژماردنی VaR و زۆرجار بە پلاندانانی هێڵی ئەنجام بدرێت.",
+      "ئەچەربی و تاشە نیشانیان دا پێناسە جیاوازەکانی دابەزینی چاوەڕوانکراو بۆ دابەشکارییە بەردەوامەکان ئەنجامی یەکسان دەدەن، بەڵام لە دابەشکارییە پچڕپچڕەکاندا، وەک شیکاریی مێژوویی، دەبێت وردەکاریی پێناسەکە ڕەچاو بکرێت تا تایبەتمەندیی یەکگرتوویی (Coherence) لەدەست نەچێت؛ VaR لە حاڵەتی گشتیدا پێوەری مەترسیی یەکگرتوو نییە.",
+      "لە سەبەتەی فرەداراییدا، CVaRی پارامێتری لەگەڵ لادانی پێوانەیی سەبەتە گونجاوە و لادانی پێوانەیی سەبەتە ڕاستەوخۆ بەستراوەتەوە بە هاوکۆڕییەکان. «ڕژێمی هاوکۆڕی» واتە دۆخێکی بازاڕ کە تێیدا هەڵچوونەکان و هاوکۆڕییەکان هەردووکیان بڕی جیاوازیان هەیە؛ مۆدێلی ڕژێمی لە جیاتی یەک ماتریسی جێگیر، بۆ هەر ڕژێمێک ماتریسی جیاواز مەزەندە دەکات."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: هاوکۆڕی لە بازاڕی دابەزیندا بەرز دەبێتەوە",
+     "t": [
+      "لۆنژێن و سۆلینک (2001) بە تیۆریی بڕە سنوورییەکان نیشانیان دا گریمانەی ئاسایی فرەگۆڕەکی لە زنجیرەی نەرێنیی بازاڕەکانی پشکی نێودەوڵەتی ڕەت دەکرێتەوە بەڵام لە زنجیرەی ئەرێنیدا نە؛ و هاوکۆڕی نەک بە خودی هەڵچوون، بەڵکو بە ڕەوتی بازاڕەوە پەیوەندیدارە: لە بازاڕە دابەزینەکاندا بەرز دەبێتەوە و لە بازاڕە بەرزبوونەوەکاندا نە.",
+      "ئەنگ و بێکێرت (2002) سەبەتەی نێودەوڵەتییان بە پرۆسەی گۆڕانی ڕژێمی مارکۆڤ مۆدێل کرد کە تێیدا هاوکۆڕییەکان و هەڵچوونەکان لە خولە خراپەکاندا بەرز دەبنەوە. ئەنجامەکەیان ئەوە بوو کە جۆراوجۆرکردنی نێودەوڵەتی بە بوونی ڕژێمەکانەوە هێشتا بەنرخە، تێچووی پشتگوێخستنی ڕژێم بۆ سەبەتەی تەنیا-پشک کەمە، بەڵام کاتێک دارایی بە مەرج بێ مەترسی لە سەبەتەکەدا بێت ئەم تێچووە بەرز دەبێتەوە.",
+      "ئەنگڵ (2002) بە مۆدێلی هاوکۆڕیی مەرجداری پویا (DCC) ڕێگەیەکی کەم-پارامێتری بۆ مەزەندەکردنی هاوکۆڕیی گۆڕاو لە کاتدا پێشنیار کرد کە نەرمی و نیانیی GARCHی تاک-گۆڕەکی هەیە و بە ڕێگەی دوو قۆناغی سادە مەزەندە دەکرێت. ئەم مۆدێلە جێگرەوەی بەردەوامی ڕژێمە پچڕپچڕەکانە و لە کرداردا هەردوو ڕێبازەکە پێکەوە تاقی دەکرێنەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: CVaRی ڕژێمی لە چوار چیندا",
+     "t": [
+      "چینی یەکەم، ناسینەوەی ڕژێم بە گۆڕەکی بینراو وەک ئاستی VIX، نیشانەی هاوکۆڕیی خولاوەی پشک و قازانجی قەرزەکان، و ڕەوتی بازاڕ؛ یان بە مۆدێلی گۆڕانی ڕژێمی مارکۆڤ.",
+      "چینی دووەم، مەزەندەکردنی هەڵچوون و هاوکۆڕی بە جیا بۆ هەر ڕژێمێک؛ بە لەبەرچاوگرتنی دۆزینەوەی لۆنژێن و سۆلینک، ڕژێمی دابەزین دەبێت هاوکۆڕیی خۆی هەبێت، نەک تێکڕای کۆی خولەکە.",
+      "چینی سێیەم، ژماردنی CVaRی مەرجدار بۆ هەر ڕژێمێک و ڕاپۆرتکردنی هاوکاتی CVaRی ڕژێمی ئێستا و CVaRی ڕژێمی گوشار؛ ژمارەی دووەم سەقفی بودجەی مەترسی دیاری دەکات.",
+      "چینی چوارەم، شیکردنەوەی گۆڕانی CVaR بۆ پشکی هەڵچوون و پشکی هاوکۆڕی، تا ڕوون ببێتەوە بەرزبوونی مەترسی لە کوێوە هاتووە.",
+      "«نووسینی سیناریۆی ڕەشبینانە ڕەشبینی نییە، بیمەی زەینە؛ ئەوەی خراپترین دۆخی پێشوەختە وێنا کردووە، لە ڕۆژی ڕوودانیدا کات بە نکۆڵیکردن بەسەر نابات.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: CVaRی سەبەتەی 60/40 لە دوو ڕژێمدا",
+     "t": [
+      "هەنگاوی 1، هەڵچوونی پشک لە دوو ڕژێمدا: VIXی ئەمڕۆ 17.0ە و بە گۆڕانی یەک مانگەی ‎-52.63 لەسەد، ئاستی یەک مانگ پێشتر 35.89 بووە. ئەم دووانە هەڵچوونی ساڵانەی تێگەیشتراوی پشک لە ڕژێمی ئارام (0.17) و ڕژێمی گوشار (0.3589) وەردەگرین. سەبەتەی گریمانەیی 100000 دۆلاری بە کێشی 0.6 پشک و 0.4 قەرز و هەڵچوونی گریمانەیی 0.07 بۆ قەرزەکانە.",
+      "هەنگاوی 2، هاوکۆڕی: ئەگەر خاڵی پشک-قازانج بە نزیکەی هاوکۆڕی وەربگرین، چونکە نرخی قەرز پێچەوانەی قازانج دەجووڵێت، هاوکۆڕیی پشک لەگەڵ نرخی قەرزی ئەمڕۆ نزیکەی 0.27- (ڕژێمی ئارام) و لە ئەیلوول نزیکەی 0.30+ (ڕژێمی گوشاری هەڵاوسان)ە. کۆنیشانی CVaRی ئاسایی لە ئاستی 95 لەسەد یەکسانە بە چڕیی ئاسایی لە 1.645، واتە 0.10314، دابەش کراو بە 0.05: 2.063.",
+      "هەنگاوی 3، ڕژێمی ئارام: گۆڕاوەی سەبەتە 0.009646ە؛ ڕەگەکەی بە یەک هەنگاوی نیوتن لە خەمڵاندنی سەرەتایی گریمانەیی 0.1 یەکسانە بە 0.0982 و CVaRی ساڵانە 20259 دۆلارە.",
+      "هەنگاوی 4، ڕژێمی گوشار: بە هەڵچوونی 0.3589 و هاوکۆڕیی 0.30+ گۆڕاوە 0.050773، لادانی پێوانەیی 0.2254 (خەمڵاندنی سەرەتایی گریمانەیی 0.22) و CVaR یەکسانە بە 46500 دۆلار؛ 2.30 هێندەی ڕژێمی ئارام.",
+      "هەنگاوی 5، شیکردنەوە: ئەگەر هەڵچوونی گوشار لەگەڵ هاوکۆڕیی ئارام (0.27-) تێکەڵ بکەین، گۆڕاوە 0.043899، لادانی پێوانەیی 0.2095 و CVaR یەکسانە بە 43220 دۆلار. پاش بەرزبوونی کۆی 26241 دۆلاری، 3280 دۆلار واتە 12.5 لەسەد تەنیا لە گۆڕانی نیشانەی هاوکۆڕییەوە دێت و ئەوانی تر لە بازی هەڵچوونەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بین",
+     "t": [
+      "گریمانەی ئاسایی لە زنجیرەی نەرێنیدا ڕەت کراوەتەوە؛ کەواتە CVaRی پارامێتریی ئەم نموونەیە بنمیچی مەترسییە، نەک سەقفی. تێکەڵکردنی دوو ڕژێمی ئاسایی خۆی دابەشکارییەک بە زنجیرەی پانتر دروست دەکات و ژماردنی CVaR بە گۆڕاوەی تێکڕاکراو ئەوە کەم-مەزەندە دەکات.",
+      "ڕژێمەکە درەنگ دەناسینەوە: خاڵی هاوکۆڕی لە نموونەکەماندا چەند هەفتە پاش دەستپێکی نەخشی نوێ لە داتاکەدا بینرا. VIX تێگەیشتراو و داهاتوو-بینە بەڵام هاوکۆڕیی مێژوویی دواکەوتووە؛ تێکەڵکردنی ئەم دووانە لە مۆدێلێکدا دەبێت بە وریایی و تاقیکردنەوەی پاشگەڕ (Backtesting)ی زنجیرەی ڕاستەقینە ئەنجام بدرێت.",
+      "ژمارەکانی نموونەکە بە کێش و هەڵچوونی گریمانەیی دروست کراون و پێشبینیی قازانج یان زیانی ڕاستەقینەی هیچ سەبەتەیەک نین. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئایا CVaR بۆ ڕژێمی ئێستا و ڕژێمی گوشار بە جیا ڕاپۆرت دەکەن؟",
+    "ئایا هاوکۆڕیی ڕژێمی دابەزین بە جیا لە تێکڕای کۆی خولەکە مەزەندە کراوە؟",
+    "ئایا گۆڕانی CVaR بۆ پشکی هەڵچوون و پشکی هاوکۆڕی شیکراوەتەوە؟",
+    "ئایا بۆ داتاکانی پچڕپچڕ لە پێناسەی یەکگرتووی دابەزینی چاوەڕوانکراو کەڵک وەردەگرن؟",
+    "ئایا گریمانەی ئاسایی بە تاقیکردنەوەی پاشگەڕی زنجیرە پێوانە کراوە؟",
+    "ئایا بنەمای ناسینەوەی ڕژێم پێش بینینی ئەنجامەکە دیاری کراوە؟"
+   ],
+   "mistakes": [
+    "کەڵک وەرگرتن لە یەک ماتریسی هاوکۆڕیی جێگیر بۆ هەموو دۆخەکانی بازاڕ.",
+    "یەک زانینی VaR و CVaR و پشتگوێخستنی قەبارەی زیان لە زنجیرەدا.",
+    "کالیبرەکردنی مۆدێل تەنیا بە خولی ئارامی ئەم دواییە، کاتێک VIX لە یەک مانگدا نیوە بووەتەوە.",
+    "گریمانەی ئەوەی قەرز هەمیشە داپۆشەری مەترسیی پشکە، لە کاتێکدا نیشانەی هاوکۆڕی لە ساڵانی هەڵاوساندا دەگۆڕێت."
+   ],
+   "terms": [
+    [
+     "Conditional VaR / Expected Shortfall",
+     "تێکڕای زیان لە خراپترین بەشی دابەشکاری، تێپەڕ لە سنووری VaR."
+    ],
+    [
+     "Regime Switching",
+     "مۆدێلێک کە تێیدا پارامێترەکانی دابەشکاریی قازانج، وەک هەڵچوون و هاوکۆڕی، بەپێی دۆخی شاراوەی بازاڕ دەگۆڕێن."
+    ],
+    [
+     "DCC",
+     "مۆدێلی هاوکۆڕیی مەرجداری پویای ئەنگڵ کە هاوکۆڕی لە هەر خولێکدا لەسەر هەڵچوونە ستانداردکراوەکان نوێ دەکاتەوە."
+    ],
+    [
+     "Coherent Risk Measure",
+     "پێوەری مەترسی بە تایبەتمەندیگەلێک وەک ژێر-کۆکردنەوە، کە جۆراوجۆرکردن سزا نادات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2208,5 +2388,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:28+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:35+00:00"
+  }
  }
 }

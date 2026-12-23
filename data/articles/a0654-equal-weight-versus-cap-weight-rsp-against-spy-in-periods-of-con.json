@@ -380,6 +380,182 @@
      "خطای برآورد بازده و کوواریانس که خروجی بهینه‌سازی سبد را مخدوش می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Equal-Weight vs. Market-Cap Weighted Indices: RSP versus SPY in Periods of Concentration",
+   "dek": "Understand the distinct risks created by equal-weighting and market-cap weighting in the S&P 500 index, why the concentration of the ten largest companies highlights this difference, and calculate the concentration share and the effect of combining the two funds step-by-step using 2026 figures.",
+   "sections": [
+    {
+     "h": "Context: The Year the Average Stock Outperformed the Index",
+     "t": [
+      "According to Trefis, from the end of 2025 to the close on December 18, 2026, the standard S&P 500 fund, SPY, returned 7.9% including dividends, and the average stock in the index outperformed it by 5.8 percentage points; excluding dividends, this gap is 5.2 points. Nvidia, which began the year with a 7.9% weight as the largest company in the index, fell 24.0% and single-handedly reduced the index return by 1.9 points.",
+      "The share of the ten largest companies in the S&P 500 market value was approximately 41.0% on New Year's Eve and reached 38.1% on December 18. Yahoo Finance had previously noted that this level is 14 percentage points higher than the peak of the dot-com bubble.",
+      "According to the site's data, the S&P 500 closed at 7349.16 on December 21 with a one-year return of 8.48%; the Nasdaq 100 changed by 11.51% over the year, and the Russell 2000, which is the small-cap index, changed by 7.49%."
+     ]
+    },
+    {
+     "h": "Concept: Two Weighting Rules, Two Types of Risk",
+     "t": [
+      "In a market-cap weighted index, each company's weight is proportional to its market value; therefore, recent winners automatically receive higher weights, and concentration increases with market trends. In an equal-weight index, each member has a weight close to 1/500, and through periodic rebalancing, shares are sold from winners and added to losers.",
+      "The result is that equal-weighting effectively tilts toward smaller and value-oriented companies and reduces the specific risk of a few giants, but it accepts the risk of the size factor and higher turnover costs. Thus, comparing RSP and SPY is essentially comparing concentration risk with factor risk.",
+      "“Diversification has a price: you never get the best return. But in exchange you are never the victim of the worst, and that is a good trade.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: The 1/N Rule versus Optimization",
+     "t": [
+      "DeMiguel, Garlappi, and Uppal in the Review of Financial Studies (2009) showed that none of the mean-variance optimization models they tested consistently outperformed the simple 1/N rule in terms of Sharpe ratio, certainty-equivalent return, and turnover; the primary cause is estimation error in the inputs.",
+      "Michaud had previously warned that unconstrained mean-variance optimization maximizes the effect of input errors and may perform worse than a simple equal-weight scheme. In contrast, Kritzman, Page, and Turkington, using 13 datasets and over 50,000 optimal portfolios, showed that the problem lies in relying on short-term samples to estimate returns, not in the optimization itself.",
+      "The sum of this evidence is that equal-weighting benefits from the simplicity and resistance to return estimation error, but it does not have permanent superiority; in the 22 full years since 2004, equal-weighting was the winner in only 10 years, and one million dollars in it grew to 7.99 million, compared to 9.21 million in the index."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Metrics for Comparing RSP and SPY",
+     "t": [
+      "Share of the ten largest companies: The percentage of the portfolio dependent on ten names; currently 38.1% in SPY and about 2% in equal-weight.",
+      "Source of return: Decompose the index return into the share of large caps and the rest to see where the gap between the two funds originated.",
+      "Expected earnings growth: FactSet has estimated 2027 earnings growth at 14.0% for the seven largest companies and 17.3% for the other 493 companies.",
+      "Behavior in crises: Equal-weight fell about 40.1% in 2008 and the index 36.8%; the size factor risk becomes prominent during downturns."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Concentration, Return Decomposition, and Combined Portfolio",
+     "t": [
+      "Step 1, Approximate return of the average stock in 2026: The SPY return of 7.9 plus the 5.8-point gap equals 13.7%. The share of the ten largest companies also decreased by 2.9 percentage points during the year.",
+      "Step 2, Index return decomposition: The ten largest companies generated only 0.3 points and the other 492 companies 8.3 points of the index growth; the total is 8.6 points, and the large caps accounted for 3.49% of total growth, while they held about 41.0% of the weight.",
+      "Step 3, Relative weight: The equal weight in the S&P 500 is 0.2%; Nvidia's starting weight, 7.9%, was 39.5 times this amount.",
+      "Step 4, Hypothetical combined portfolio: In a mix of 70% SPY and 30% equal-weight, the share of the ten largest companies becomes 27.27%. For a hypothetical one-million-dollar portfolio, only $20,000 is dependent on these ten companies in the equal-weight portion, compared to $381,000 in SPY.",
+      "Step 5, Long-term cost: At the end of 22 years, the index was $1.22 million ahead, and the ratio of equal-weight wealth to the index is 0.8675; whereas until 2022, equal-weight was $0.64 million ahead with 5.60 versus 4.96 million."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "One year of superiority is not a reason for continuity: In 22 years, equal-weight outperformed by 3 points or more only five times, and in the following year, it remained ahead three times and fell behind twice.",
+      "Equal-weight reduces concentration on a few companies but introduces new risks: a tilt toward smaller companies, higher turnover in rebalancing, and greater sensitivity during general market declines. The comparison of the two funds must be done using total return, i.e., including dividends.",
+      "Choosing between the two weighting methods depends on the horizon, drawdown tolerance, and the structure of the rest of the portfolio, and neither is superior in all periods. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the share of the ten largest companies in any index fund you hold.",
+    "Compare the returns of the two funds including dividends.",
+    "Assess the equal-weight tilt toward small companies using a small-cap index.",
+    "Observe the behavior of the two methods side-by-side during a historical drawdown period.",
+    "Calculate the effect of combining the two methods on the concentration share before making a decision."
+   ],
+   "mistakes": [
+    "Generalizing one year of equal-weight superiority to subsequent years.",
+    "Equating nominal diversity of 500 members with the actual diversity of weights.",
+    "Ignoring the size factor risk in the equal-weight index.",
+    "Comparing price return instead of total return."
+   ],
+   "terms": [
+    [
+     "Cap-Weighted Index",
+     "An index that determines the weight of each member proportional to its market value."
+    ],
+    [
+     "Equal-Weight Index",
+     "An index that gives equal weight to all members and is periodically rebalanced."
+    ],
+    [
+     "Concentration Risk",
+     "The risk of a large portion of the portfolio being dependent on a small number of companies."
+    ],
+    [
+     "Estimation Error",
+     "Return and covariance estimation error that distorts the output of portfolio optimization."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێنوێنی کێشی یەکسان بەرامبەر بە کێشی بەپێی بەهای بازاڕ: RSP بەرامبەر بە SPY لە ماوەکانی چڕبوونەوەدا",
+   "dek": "تێبگە لەوەی کە کێشکردنی یەکسان و کێشکردنی بەپێی بەهای بازاڕ لە پێنوێنی S&P 500 چ مەترسییەکی جیاواز دروست دەکەن، بۆچی چڕبوونەوەی دە کۆمپانیای گەورە ئەم جیاوازییە بەرچاو دەکات، و بە ژمارەکانی ساڵی 2026 پشکی چڕبوونەوە و کاریگەریی تێکەڵکردنی دوو سندوقەکە هەنگاو بە هەنگاو حیساب بکە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ساڵێک کە پشکی مامناوەند لە پێنوێنەکە پێشکەوت",
+     "t": [
+      "بەپێی ڕاپۆرتی Trefis، لە کۆتایی 2025 تا داخستنی 18ی کانوونی یەکەمی 2026، سندوقی باوی S&P 500 واتە SPY بە هەژمارکردنی قازانجی نەختینەیی 7.9٪ قازانجی هەبوو و پشکی مامناوەندی پێنوێنەکە 5.8 یەکەی سەدی لەو پێشکەوت؛ بەبێ قازانجی نەختینەیی ئەم مەودایە 5.2 یەکەیە. کۆمپانیای ئێنڤیدیا (Nvidia) کە ساڵەکەی بە کێشی 7.9٪ وەک گەورەترین کۆمپانیای پێنوێنەکە دەست پێکرد، 24.0٪ دابەزی و بە تەنیا 1.9 یەکە لە قازانجی پێنوێنەکەی کەم کردەوە.",
+      "پشکی دە کۆمپانیای گەورە لە بەهای S&P 500 لە شەوی سەری ساڵدا نزیکەی 41.0٪ بوو و لە 18ی کانوونی یەکەمدا گەیشتە 38.1٪. یاهوو فاینانس پێشتر نووسیبووی ئەم ئاستە 14 یەکەی سەدی لە لووتکەی بڵقەکەی دۆت-کۆم بەرزترە.",
+      "بەپێی داتاکانی ماڵپەڕەکە، S&P 500 لە 21ی کانوونی یەکەمدا لەسەر 7349.16 داخرا بە قازانجی ساڵانەی 8.48٪؛ ناسداک 100 لە ساڵێکدا 11.51٪ و ڕاسڵ 2000 کە پێنوێنی کۆمپانیا بچووکەکانە 7.49٪ گۆڕانکارییان بەسەردا هاتووە."
+     ]
+    },
+    {
+     "h": "چەمک: دوو بنەمای کێشکردن، دوو جۆر مەترسی",
+     "t": [
+      "لە پێنوێنی کێشی بەپێی بەهای بازاڕ (Cap-Weighted)، کێشی هەر کۆمپانیایەک لەگەڵ بەهای بازاڕەکەیدا گونجاوە؛ بۆیە براوەکانی ئەم دواییە بە خۆکار کێشی زیاتر وەردەگرن و چڕبوونەوە لەگەڵ ڕەوتی بازاڕدا بەرز دەبێتەوە. لە پێنوێنی کێشی یەکسان (Equal-Weight) هەر ئەندامێک کێشێکی نزیک بە یەک لەسەر پێنج سەدی هەیە و بە ڕێکخستنەوەی خولی، لە براوەکان دەفرۆشرێت و بۆ دۆڕاوەکان زیاد دەکرێت.",
+      "ئەنجامەکە ئەوەیە کە کێشی یەکسان لە کردەدا بەرەو کۆمپانیا بچووکترەکان و بەهایەکان دەچەمێتەوە و مەترسیی تایبەتی چەند زەبەلاحێک کەم دەکاتەوە، بەڵام مەترسیی هۆکاری قەبارە و تێچووی سووڕانەوەی زیاتر قبوڵ دەکات. کەواتە بەراوردکردنی RSP و SPY لە بنەڕەتدا بەراوردکردنی مەترسیی چڕبوونەوە لەگەڵ مەترسیی هۆکارەکانە.",
+      "«فرەچەشنکردن نرخێکی هەیە: هەرگیز باشترین قازانج وەرناگریت. بەڵام لە بەرامبەردا هەرگیز قوربانیی خراپترینیش نابیت؛ و ئەمە سەودایەکی باشە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: بنەمای 1/N بەرامبەر بە باشترکردن",
+     "t": [
+      "دی میگێل، گارلاپی و ئوپال لە گۆڤاری Review of Financial Studies (2009) نیشانیاندا هیچ کام لە مۆدێلەکانی باشترکردنی مامناوەند-گۆڕانکاری (Mean-Variance) کە تاقییان کردەوە بە شێوەیەکی بەردەوام لە بنەمای سادەی 1/N لە ڕووی ڕێژەی شارپ، قازانجی هاوتای دڵنیایی و سووڕانەوە باشتر نەبوون؛ هۆکاری سەرەکی، هەڵەی خەمڵاندنی داتاکانی دەرەنجامە.",
+      "میچۆ پێشتر هۆشداری دابوو کە باشترکردنی بێ سنووری مامناوەند-گۆڕانکاری کاریگەریی هەڵەی داتاکانی دەرەنجام بەرز دەکاتەوە و ڕەنگە لە پلانی سادەی کێشی یەکسان خراپتر کار بکات. لە بەرامبەردا، کریتزمان، پەیج و تورکینگتۆن بە 13 کۆمەڵە داتا و زیاتر لە 50000 سەبەتەی باشترکراو نیشانیاندا کێشەکە لە پشت بەستن بە نموونە کورتخایەنەکان بۆ خەمڵاندنی قازانجە، نەک لە خودی باشترکردنەکە.",
+      "کۆی ئەم بەڵگانە ئەوەیە کە کێشی یەکسان لە سوودی سادەیی و خۆڕاگری بەرامبەر بە هەڵەی خەمڵاندنی قازانج کەڵک وەردەگرێت، بەڵام پێشکەوتنی هەمیشەیی نییە؛ لە 22 ساڵی تەواودا لە 2004، کێشی یەکسان تەنیا 10 ساڵ براوە بوو و یەک ملیۆن دۆلار لەوێدا گەیشتە 7.99 ملیۆن، بەرامبەر بە 9.21 ملیۆن لە پێنوێنەکەدا."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار پێوەر بۆ بەراوردکردنی RSP و SPY",
+     "t": [
+      "پشکی دە کۆمپانیای گەورە: ڕێژەی سەدی سەبەتەکە کە بەستراوەتەوە بە دە ناو؛ لە SPY ئێستا 38.1٪ و لە کێشی یەکساندا نزیکەی 2٪.",
+      "سەرچاوەی قازانج: قازانجی پێنوێنەکە بۆ پشکی گەورەکان و ئەوانی تر دابەش بکە تا ببینیت مەودای نێوان دوو سندوقەکە لە کوێوە هاتووە.",
+      "گەشەی قازانجی چاوەڕوانکراو: فاکت سێت (FactSet) گەشەی قازانجی 2027ی بۆ حەوت کۆمپانیای گەورە 14.0٪ و بۆ 493 کۆمپانیای تر 17.3٪ خەمڵاندووە.",
+      "ڕەفتار لە قەیراندا: کێشی یەکسان لە 2008 نزیکەی 40.1٪ دابەزی و پێنوێنەکە 36.8٪؛ مەترسیی هۆکاری قەبارە لە دابەزینەکاندا بەرچاو دەبێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: چڕبوونەوە، دابەشکردنی قازانج و سەبەتەی تێکەڵ",
+     "t": [
+      "هەنگاوی 1، قازانجی خەمڵێنراوی پشکی مامناوەند لە 2026: قازانجی SPY واتە 7.9 لەگەڵ مەودای 5.8 یەکەیی یەکسانە بە 13.7٪. پشکی دە کۆمپانیای گەورەش لە درێژایی ساڵدا 2.9 یەکەی سەدی کەم بووەتەوە.",
+      "هەنگاوی 2، دابەشکردنی قازانجی پێنوێنەکە: دە کۆمپانیای گەورە تەنیا 0.3 یەکە و 492 کۆمپانیای تر 8.3 یەکە لە گەشەی پێنوێنەکەیان دروست کرد؛ کۆی گشتی 8.6 یەکەیە و پشکی گەورەکان 3.49٪ی کۆی گەشەکە بووە، لە کاتێکدا نزیکەی 41.0٪ی کێشیان هەبووە.",
+      "هەنگاوی 3، کێشی ڕێژەیی: کێشی یەکسان لە S&P 500 یەکسانە بە 0.2٪؛ کێشی سەرەتایی ئێنڤیدیا، 7.9٪، 39.5 هێندەی ئەم بڕە بوو.",
+      "هەنگاوی 4، سەبەتەی تێکەڵی خەیاڵی: لە تێکەڵەی 70٪ SPY و 30٪ کێشی یەکسان، پشکی دە کۆمپانیای گەورە یەکسان دەبێت بە 27.27٪. بۆ سەبەتەیەکی خەیاڵی بە یەک ملیۆن دۆلار، لە کێشی یەکسانی پوختدا تەنیا 20000 دۆلار بەم دە کۆمپانیایە بەستراوەتەوە، بەرامبەر بە 381000 دۆلار لە SPY.",
+      "هەنگاوی 5، تێچووی درێژخایەن: کۆتایی 22 ساڵ، پێنوێنەکە 1.22 ملیۆن دۆلار پێشتر بوو و ڕێژەی سەروەتی کێشی یەکسان بۆ پێنوێنەکە 0.8675ە؛ لە کاتێکدا تا 2022 کێشی یەکسان بە 5.60 بەرامبەر بە 4.96 ملیۆن، 0.64 ملیۆن پێشتر بوو."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "پێشکەوتنی یەک ساڵ بەڵگەی بەردەوامی نییە: لە 22 ساڵدا، کێشی یەکسان تەنیا پێنج جار بە 3 یەکە یان زیاتر پێشکەوت و لە ساڵی دواتردا سێ جار پێشەنگ مایەوە و دوو جار دواکەوت.",
+      "کێشی یەکسان چڕبوونەوە لەسەر چەند کۆمپانیایەک کەم دەکاتەوە بەڵام مەترسییەکی نوێ دەهێنێت: ئارەزوو بۆ کۆمپانیا بچووکترەکان، سووڕانەوەی زیاتر لە ڕێکخستنەوەدا و هەستیاریی زیاتر لە دابەزینە گشتییەکاندا. بەراوردکردنی دوو سندوقەکە دەبێت بە قازانجی گشتی، واتە بە هەژمارکردنی قازانجی نەختینەیی، ئەنجام بدرێت.",
+      "هەڵبژاردنی نێوان دوو شێوازی کێشکردن بەستراوەتەوە بە ئاسۆ، بەرگەی دابەزین و پێکهاتەی باقی سەبەتەکە و هیچ کامیان لە هەموو ماوەکاندا باشتر نییە. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پشکی دە کۆمپانیای گەورە لە هەر سندوقێکی پێنوێنیدا کە هەتە حیسابی بکە.",
+    "قازانجی دوو سندوقەکە بە هەژمارکردنی قازانجی نەختینەیی بەراورد بکە.",
+    "ئارەزووی کێشی یەکسان بۆ کۆمپانیا بچووکەکان لەگەڵ پێنوێنی کۆمپانیا بچووکەکاندا بپێوە.",
+    "ڕەفتاری دوو شێوازەکە لە ماوەیەکی دابەزینی مێژووییدا پێکەوە ببینە.",
+    "کاریگەریی تێکەڵکردنی دوو شێوازەکە لەسەر پشکی چڕبوونەوە پێش بڕیاردان حیساب بکە."
+   ],
+   "mistakes": [
+    "گشتاندنی پێشکەوتنی یەک ساڵی کێشی یەکسان بۆ ساڵانی دواتر.",
+    "یەکخستنی جۆراوجۆریی ناوی 500 ئەندام لەگەڵ جۆراوجۆریی ڕاستەقینەی کێشەکان.",
+    "پشتگوێخستنی مەترسیی هۆکاری قەبارە لە پێنوێنی کێشی یەکساندا.",
+    "بەراوردکردنی قازانجی نرخی لە جیاتی قازانجی گشتی."
+   ],
+   "terms": [
+    [
+     "Cap-Weighted Index",
+     "پێنوێنێک کە کێشی هەر ئەندامێک بەپێی بەهای بازاڕەکەی دیاری دەکات."
+    ],
+    [
+     "Equal-Weight Index",
+     "پێنوێنێک کە بە هەموو ئەندامەکان کێشی یەکسان دەدات و بە شێوەی خولی ڕێک دەخرێتەوە."
+    ],
+    [
+     "Concentration Risk",
+     "مەترسیی بەستراوەیی بەشێکی گەورەی سەبەتەکە بە ژمارەیەکی کەم لە کۆمپانیاکان."
+    ],
+    [
+     "Estimation Error",
+     "هەڵەی خەمڵاندنی قازانج و هاوگۆڕانکاری کە دەرەنجامی باشترکردنی سەبەتەکە تێک دەدات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2067,5 +2243,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:11:28+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:11:33+00:00"
+  }
  }
 }

@@ -360,6 +360,174 @@
      "خطای برآورد همبستگی در دوره‌های پرنوسان که افزایش همبستگی را بزرگ‌تر از واقع نشان می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Position Management Under Conditions of Increasing Safe-Haven Currency Correlation",
+   "dek": "Learn how to resize positions using the \"Effective Number of Bets\" and cluster risk budgets when the Yen, Swiss Franc, and Gold react simultaneously to a common factor.",
+   "sections": [
+    {
+     "h": "Context: Strong Dollar, Yen near 161, and Gold under pressure",
+     "t": [
+      "December 2026 has been a rough month for traders holding the Yen, Swiss Franc, and Gold as \"safe-haven\" assets in their portfolios. The USD/JPY pair has remained in the 161 range, with Japanese officials issuing repeated warnings, while the Bank of Japan had raised its policy rate twice this year to 1.25%. The BoJ then hiked the rate by another 25 basis points to 1.5%, yet the pair rebounded from the 161.00 floor to approximately 161.30.",
+      "Site data presents the same picture: the daily close for USD/JPY on 2026-12-22 was 161.684, with a one-month change of +1.64%. On the same day, Gold closed at $3,607.3, with a weekly change of −3.5% and a one-year change of −17.78%; the market report also recorded spot Gold at $3,625.57 and the U.S. 10-year Treasury yield above 5%, estimating an 85% probability of a 25-basis-point rate hike in January. The Dollar Index also closed at 106.16 units, with a one-year growth of 7.85%.",
+      "In Switzerland, the National Bank kept the rate at 0%, and USD/CHF moved from 0.8529 before the announcement to approximately 0.8586; meaning the Franc weakened by about 0.67% in a few hours. The question of this article is: when three safe-haven assets react simultaneously to a common factor (the Dollar and real yields), how should position sizes be resized?"
+     ]
+    },
+    {
+     "h": "Concept: Safe-Haven Correlation and the Effective Number of Bets",
+     "t": [
+      "Ranaldo and Söderlind demonstrated that the Swiss Franc and Japanese Yen appreciate when U.S. stocks fall, U.S. bond prices rise, and currency volatility against the Dollar increases. Baur and Lucey also distinguished between a \"hedge,\" an asset that is on average uncorrelated with stocks, and a \"safe haven,\" an asset that maintains its value during extreme market conditions. Both definitions relate to an asset's behavior relative to stocks, not the relationship between safe-haven assets themselves.",
+      "For position management, the key concept is the \"Effective Number of Bets\": if we have N positions with equal risk and an average correlation of ρ, the equivalent number of independent bets is N divided by (1 + (N − 1)ρ). When ρ approaches one, the three positions in Yen, Franc, and Gold effectively become a single bet on \"risk-off,\" and the portfolio variance increases proportionally to that denominator.",
+      "“Real diversification means assets that live for different reasons; ten tokens that rise and fall on the same news are one bet with ten names.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Correlation rises in crises, but it is not always real",
+     "t": [
+      "Longin and Solnik showed with extreme value theory that market correlation does not depend on volatility itself, but on the direction of the trend: correlation increases in bear markets and not in bull markets. For safe-haven assets, this means that precisely on the days when the portfolio needs a haven, safe positions become more aligned than ever.",
+      "Forbes and Rigobon warned that heteroskedasticity biases correlation-based tests; after adjusting for it, the increase in unconditional correlation during crises almost disappeared, which they termed \"interdependence.\" Practical conclusion: a jump in correlation during a volatile window should be compared and adjusted with lower volatility before making a decision.",
+      "Evidence for Gold is also not uniform. Baur and McDermott found with data from 1979 to 2009 that Gold is a hedge and safe haven for major European and U.S. markets, but not for Japan and major emerging economies. Baur and Lucey also showed that Gold's safe-haven property is short-lived. Reboredo reported symmetric tail dependence between Gold and the Dollar exchange rate using a copula; meaning that in extreme Dollar movements, Gold and currencies against the Dollar tend to move simultaneously."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Cluster Risk Budget for Yen, Franc, and Gold",
+     "t": [
+      "Step 1: Measure the daily return correlation of the three positions in both short and long windows and record their difference as a sign of regime change; the short window alone is not sufficient.",
+      "Step 2: Calculate the Effective Number of Bets using the formula from the concept section and consider the three positions as a \"cluster\" with a common risk ceiling, rather than three independent budgets.",
+      "Step 3: If the cluster variance has increased relative to the baseline, reduce the size of each position by a factor k such that k squared multiplied by the variance ratio equals one.",
+      "Step 4: Assess position crowding using the Commitments of Traders report. In the week ending December 14, the net position of speculators in Yen was +14.8 thousand contracts and in the Franc was −23.7 thousand contracts, while leveraged funds held −20.9 thousand contracts in Yen; the divergence between these two groups means the direction of flow in the event of a shock cannot be assumed."
+     ]
+    },
+    {
+     "h": "Example using today's data: Three safe positions with correlations of 0.2 and 0.8",
+     "t": [
+      "Step 1, Risk Budget: A hypothetical $10,000 account with a hypothetical 0.5% risk for each position; each position has $50 of risk, and we have three positions (long Yen, long Franc, and long Gold against the Dollar).",
+      "Step 2, Effective Number of Bets: With a hypothetical correlation of 0.2 in the calm period, the effective number is 2.14; if the correlation reaches 0.8 in the risk-off phase, this number drops to 1.15. This means the three positions have effectively become one bet.",
+      "Step 3, Variance Ratio: The cluster variance with equal weight is proportional to (1 + 2ρ); the ratio of the high-correlation state to the calm state is 1.857.",
+      "Step 4, Scaling Factor: We test the factor k = 0.734; k × k × 1.857 equals 1.00, so the cluster variance returns to the previous level. The risk of each position decreases from $50 to $36.7.",
+      "Step 5, Review with this week's data: The weekly change in Gold was −3.5%, while the weekly change in USD/JPY was −0.22%, meaning the Yen strengthened slightly. This divergence shows that the short-term correlation between Gold and the Yen was negative this week; therefore, an increase in correlation must be measured with data, not assumed."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Intervention Risk: Japan intervened in 2024 when the pair crossed 160, and now the rate is near 161. Intervention can create a price gap that executes stop-losses with slippage; the true risk of the Yen position must be measured against this potential gap.",
+      "Estimated correlation is itself a highly erroneous variable. Because heteroskedasticity overestimates the correlation coefficient in volatile periods, full scaling based on a short-term jump can unnecessarily de-risk the portfolio. Averaging across multiple windows and changing size gradually is more logical.",
+      "Ultimately, a safe-haven asset does not behave the same in every regime: Gold's safe-haven feature is short-lived, and in December, the Dollar, not the Yen or Gold, played the role of a haven. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have calculated the correlation of the three safe positions in both short and long windows.",
+    "I have calculated the Effective Number of Bets before adding a new safe position.",
+    "A common risk ceiling has been defined for the safe-haven asset cluster.",
+    "The risk of central bank intervention and price gaps has been factored into the Yen position size.",
+    "I have reviewed the Commitments of Traders report to gauge position crowding."
+   ],
+   "mistakes": [
+    "Counting the Yen, Franc, and Gold as three independent risks during risk-off days.",
+    "Making decisions based on the correlation of a single short, volatile window without adjustment.",
+    "Assuming that every safe-haven asset remains safe against a strong Dollar.",
+    "Sudden and complete position scaling instead of gradual adjustment."
+   ],
+   "terms": [
+    [
+     "Safe Haven",
+     "An asset that maintains or increases its value during extreme market conditions; distinct from a hedge that only has negative or zero correlation on average."
+    ],
+    [
+     "Effective Number of Bets",
+     "The equivalent number of independent bets in a portfolio with positive average correlation; it decreases as correlation increases."
+    ],
+    [
+     "Heteroskedasticity Bias",
+     "The error in correlation estimation during volatile periods, which makes the increase in correlation appear larger than it is."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "بەڕێوەبردنی پۆزیشن لە بارودۆخی بەرزبوونەوەی پەیوەندیی نێوان دراوە پەناگەکان (Safe-Haven)",
+   "dek": "فێربن کاتێک یەن، فرەنکی سویسری و زێڕ هاوکات کاردانەوەیان بۆ هۆکارێکی هاوبەش دەبێت، چۆن قەبارەی پۆزیشن بە «ژمارەی کاریگەری مەرجەکان» و بودجەی مەترسیی کۆمەڵەیی ڕێکبخەنەوە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دۆلاری بەهێز، یەن لە نزیک 161 و زێڕ لەژێر گوشاردا",
+     "t": [
+      "کانوونی یەکەمی 2026 بۆ ئەو بازرگانەی کە هاوکات یەن، فرەنکی سویسری و زێڕی وەک «سەروەت و سامانی پەناگە» لە سەبەتەکەیدا هەیە، مانگێکی پڕ لە هەوراز و نشێو بووە. جووتدراوی USD/JPY لە مەودای 161 ماوەتەوە و بەرپرسانی ژاپۆنی چەندین جار هۆشدارییان داوە، لە کاتێکدا بانکی ناوەندیی ژاپۆن ئەمساڵ ڕێژەی سوودی سیاسەتی دوو جار تا 1.25 لەسەد بەرز کردبووەوە. پاشان بانکی ژاپۆن ڕێژەکەی 25 خاڵی بنچینەیی دیکە بۆ 1.5 لەسەد بەرز کردەوە، بەڵام جووتدراوەکە لە بنبەستی 161.00 بۆ نزیکەی 161.30 گەڕایەوە.",
+      "داتاکانی ماڵپەڕەکەش هەمان وێنە دەخەنە ڕوو: داخستنی ڕۆژانەی USD/JPY لە 2026-12-22 بەرامبەر 161.684 بووە و گۆڕانکاریی مانگانە +1.64 لەسەدە. زێڕ لە هەمان ڕۆژدا لە 3607.3 دۆلار داخرا، بە گۆڕانکاریی هەفتانەی −3.5 لەسەد و گۆڕانکاریی ساڵانەی −17.78 لەسەد؛ ڕاپۆرتی بازاڕیش زێڕی نەغدەی 3,625.57 دۆلار و قازانجی قەواڵە داراییەکانی دە ساڵەی ئەمریکای سەرووی 5 لەسەد تۆمار کردووە و ئەگەری بەرزکردنەوەی 25 خاڵی بنچینەیی ڕێژەی سوود لە کانوونی دووەمدا 85 لەسەد مەزەندە کراوە. پێنوێنی دۆلاریش لە 106.16 خاڵ بە گەشەی ساڵانەی 7.85 لەسەد داخرا.",
+      "لە سویسرا، بانکی نیشتمانی ڕێژەی سوودی لە 0 لەسەد هێشتەوە و USD/CHF لە 0.8529 پێش ڕاگەیاندنەکە بۆ نزیکەی 0.8586 بەرز بووەوە؛ واتە فرەنک لە چەند کاتژمێرێکدا نزیکەی 0.67 لەسەد لاواز بوو. پرسیاری ئەم وتارە هەر ئەمەیە: کاتێک سێ سەروەت و سامانی پەناگە هاوکات کاردانەوەیان بۆ هۆکارێکی هاوبەش (دۆلار و قازانجی ڕاستەقینە) دەبێت، چۆن دەبێت قەبارەی پۆزیشنەکان ڕێکبخرێتەوە؟"
+     ]
+    },
+    {
+     "h": "چەمک: پەیوەندیی نێوان سەروەت و سامانە پەناگەکان و ژمارەی کاریگەری مەرجەکان",
+     "t": [
+      "رانالدو و زودرلیند نیشانیان دا کە فرەنکی سویسری و یەنی ژاپۆنی لە کاتی دابەزینی پشکەکانی ئەمریکا، بەرزبوونەوەی نرخی قەواڵە داراییەکانی ئەمریکا و بەرزبوونەوەی ناجێگیریی دراو بەرامبەر دۆلار، بەهێز دەبن. باور و لوسییش لە نێوان «پوشش‌دەر» (Hedge)، واتە ئەو سەروەت و سامانەی کە بە تێکڕا پەیوەندیی لەگەڵ پشکەکاندا نییە، و «پەناگەی ئارام» (Safe Haven)، واتە ئەو سەروەت و سامانەی کە لە بارودۆخی سنووریی بازاڕدا بەهای خۆی دەپارێزێت، جیاوازییان دانا. هەردوو پێناسەکە پەیوەندییان بە ڕەفتاری سەروەت و سامان بەرامبەر پشکەکانەوە هەیە، نەک پەیوەندیی سەروەت و سامانە پەناگەکان بە یەکترەوە.",
+      "بۆ بەڕێوەبردنی پۆزیشن، چەمکی سەرەکی «ژمارەی کاریگەری مەرجەکان»ە: ئەگەر N پۆزیشن بە مەترسیی یەکسان و پەیوەندیی تێکڕای ρ هەبێت، ژمارەی مەرجە سەربەخۆ هاوتایەکان یەکسانە بە N دابەش بە (1 + (N − 1)ρ). کاتێک ρ بەرەو یەک دەچێت، سێ پۆزیشنی یەن، فرەنک و زێڕ بە کردەوە دەبن بە مەرجێکی یەکگرتوو لەسەر «هەڵاتن لە مەترسی» و گۆڕانکاریی سەبەتەکە بە ڕێژەی هەمان مخرج بەرز دەبێتەوە.",
+      "«فرەچەشنیی ڕاستەقینە واتە دارایییەک کە بە هۆی جیاوازەوە زیندوون؛ دە تۆکن کە بە یەک هەواڵ بەرز و نزم دەبن، یەک گرەون بە دە ناو.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: پەیوەندی لە کاتی قەیراندا بەرز دەبێتەوە، بەڵام هەمیشە ڕاستەقینە نییە",
+     "t": [
+      "لونگن و سولنیک بە تیۆریی بەها سنوورییەکان نیشانیان دا کە پەیوەندیی بازاڕەکان بە خودی ناجێگیرییەوە پەیوەست نییە، بەڵکو بە ئاراستەی ڕەوتەکەوە پەیوەستە: پەیوەندی لە بازاڕە دابەزیوەکاندا بەرز دەبێتەوە و لە بازاڕە بەرزبووەکاندا نا. بۆ سەروەت و سامانە پەناگەکان ئەمە واتە بە وردی لەو ڕۆژانەی کە سەبەتەکە پێویستی بە پەناگە هەیە، پۆزیشنە پەناگەکان زیاتر لە هەر کاتێک هاوئاراستە دەبن.",
+      "فۆربس و ریگوبون هۆشدارییان دا کە نایەکسانیی گۆڕانکاری (Heteroskedasticity) تاقیکردنەوەکانی پشت بەستوو بە کۆئێفیسیێنتی پەیوەندی بەلاڕێدا دەبات؛ پاش ڕێکخستنی، بەرزبوونەوەی پەیوەندیی بێ مەرج لە قەیرانەکاندا نزیکەی نەما و ناویان نا «پەیوەستبوونی یەکتر». ئەنجامی کردەیی: بازدانی پەیوەندی لە پەنجەرەیەکی پڕ ناجێگیریدا دەبێت پێش بڕیاردان، لەگەڵ ناجێگیریی نزمتر بەراورد و ڕێکبخرێت.",
+      "بەڵگەکانی زێڕیش یەکدەست نین. باور و مک‌درموت بە داتاکانی 1979 تا 2009 بۆیان دەرکەوت زێڕ بۆ بازاڕە گەورەکانی ئەوروپا و ئەمریکا پوشش‌دەر و پەناگەی ئارامە، بەڵام بۆ ژاپۆن و ئابوورییە تازەپێگەیشتووە گەورەکان بەو شێوەیە نییە. باور و لوسییش نیشانیان دا تایبەتمەندیی پەناگەی ئارامی زێڕ کورتخایەنە. ڕێبۆردۆ بە کاپۆلا پەیوەستبوونی دوایی یەکسانی لە نێوان زێڕ و ڕێژەی دراوی دۆلار ڕاگەیاند؛ واتە لە جووڵە سنوورییەکانی دۆلاردا، زێڕ و دراوەکانی بەرامبەر دۆلار ئارەزووی جووڵەی هاوکاتیان هەیە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: بودجەی مەترسیی کۆمەڵەیی بۆ یەن، فرەنک و زێڕ",
+     "t": [
+      "هەنگاوی یەکەم: پەیوەندیی قازانجی ڕۆژانەی سێ پۆزیشنەکە لە دوو پەنجەرەی کورت و درێژدا بپێون و جیاوازییەکەیان وەک نیشانەی گۆڕانی ڕژێم تۆمار بکەن؛ پەنجەرەی کورت بە تەنیا بەس نییە.",
+      "هەنگاوی دووەم: ژمارەی کاریگەری مەرجەکان بە هاوکێشەی بەشی چەمکەکان حیساب بکەن و سێ پۆزیشنەکە وەک «کۆمەڵەیەک» بە سەقفی مەترسیی هاوبەش لەبەرچاو بگرن، نەک سێ بودجەی سەربەخۆ.",
+      "هەنگاوی سێیەم: ئەگەر گۆڕانکاریی کۆمەڵەکە بەراورد بە دۆخی بنەڕەتی گەورەتر بووە، قەبارەی هەر پۆزیشنێک بە کۆئێفیسیێنتی k بچووک بکەنەوە بە جۆرێک کە k بە توانای دوو لێکدانی ڕێژەی گۆڕانکاری یەکسان بە یەک بێت.",
+      "هەنگاوی چوارەم: قەرەباڵغیی پۆزیشنەکان بە ڕاپۆرتی پابەندبوونەکانی بازرگانان بپێون. لە هەفتەی کۆتاییهاتوو بە 14ی کانوونی یەکەم، پێگەی پوختی سپێکولاتۆرەکان لە یەن +14.8 هەزار گرێبەست و لە فرەنک −23.7 هەزار گرێبەست بوو، لە کاتێکدا سندوقە ئەهرمیەکان لە یەن −20.9 هەزار گرێبەستیان هەبوو؛ جیاوازیی ئەم دوو گروپە واتە ئاراستەی ڕۆیشتن لە کاتی شۆکدا پێشبینیکراو نییە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: سێ پۆزیشنی پەناگە بە پەیوەندیی 0.2 و 0.8",
+     "t": [
+      "هەنگاوی 1، بودجەی مەترسی: حیسابی گریمانەیی 10000 دۆلاری بە مەترسیی گریمانەیی 0.5 لەسەد بۆ هەر پۆزیشنێک؛ هەر پۆزیشن 50 دۆلار مەترسیی هەیە و سێ پۆزیشن (کڕینی یەن، کڕینی فرەنک و کڕینی زێڕ بەرامبەر دۆلار)مان هەیە.",
+      "هەنگاوی 2، ژمارەی کاریگەری مەرجەکان: بە پەیوەندیی گریمانەیی 0.2 لە خولی ئارامدا، ژمارەی کاریگەر یەکسانە بە 2.14؛ ئەگەر پەیوەندی لە قۆناغی هەڵاتن لە مەترسیدا بگاتە 0.8، ئەم ژمارەیە بۆ 1.15 دادەبەزێت. واتە سێ پۆزیشنەکە بە نزیکەیی بوون بە یەک مەرج.",
+      "هەنگاوی 3، ڕێژەی گۆڕانکاری: گۆڕانکاریی کۆمەڵەکە بە کێشی یەکسان گونجاوە لەگەڵ (1 + 2ρ)؛ ڕێژەی دۆخی پڕ پەیوەندی بە دۆخی ئارام یەکسانە بە 1.857.",
+      "هەنگاوی 4، کۆئێفیسیێنتی بچووککردنەوە: کۆئێفیسیێنتی k = 0.734 تاقی دەکەینەوە؛ k × k × 1.857 یەکسانە بە 1.00، کەواتە گۆڕانکاریی کۆمەڵەکە بۆ ئاستی پێشوو دەگەڕێتەوە. مەترسیی هەر پۆزیشنێک لە 50 بۆ 36.7 دۆلار کەمدەبێتەوە.",
+      "هەنگاوی 5، لێکۆڵینەوە بە داتای ئەم هەفتەیە: گۆڕانکاریی هەفتانەی زێڕ −3.5 لەسەد بوو، لە کاتێکدا گۆڕانکاریی هەفتانەی USD/JPY یەکسان بوو بە −0.22 لەسەد، واتە یەن کەمێک بەهێز بوو. ئەم جیاوازییە نیشان دەدات کە پەیوەندیی کورتخایەنی نێوان زێڕ و یەن لەم هەفتەیەدا نەرێنی بووە؛ کەواتە بەرزبوونەوەی پەیوەندی دەبێت بە داتا بپێورێت، نەک گریمانە بکرێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بین",
+     "t": [
+      "مەترسیی دەستێوەردان: ژاپۆن لە 2024 کاتێک جووتدراوەکە لە 160 تێپەڕی دەستێوەردانی کرد و ئێستا ڕێژەکە نزیکەی 161ە. دەستێوەردان دەتوانێت کەلێنی نرخ دروست بکات کە سنووری زیان بە خلیسکان جێبەجێ بکات؛ مەترسیی ڕاستەقینەی پۆزیشنی یەن دەبێت بەم کەلێنە گریمانەییە بپێورێت.",
+      "پەیوەندیی مەزەندەکراو خۆی گۆڕاوێکی پڕ هەڵەیە. چونکە نایەکسانیی گۆڕانکاری کۆئێفیسیێنتی پەیوەندی لە خولە پڕ ناجێگیرییەکاندا بەرز مەزەندە دەکات، بچووککردنەوەی تەواو لەسەر بنەمای بازدانێکی کورتخایەن دەتوانێت سەبەتەکە بە بێ هۆ کەم مەترسی بکات. تێکڕاگرتن لە چەند پەنجەرەیەک و گۆڕانی وردەوردەی قەبارە لۆژیکیترە.",
+      "لە کۆتاییدا، سەروەت و سامانی پەناگە لە هەر ڕژێمێکدا بە یەک شێوە ڕەفتار ناکات: تایبەتمەندیی پەناگەی ئارامی زێڕ کورتخایەنە و لە کانوونی یەکەمدا دۆلار، نەک یەن یان زێڕ، ڕۆڵی پەناگەی گێڕاوە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پەیوەندیی سێ پۆزیشنی پەناگەم لە دوو پەنجەرەی کورت و درێژدا حیساب کردووە.",
+    "ژمارەی کاریگەری مەرجەکانم پێش زیادکردنی پۆزیشنی نوێی پەناگە حیساب کردووە.",
+    "بۆ کۆمەڵەی سەروەت و سامانە پەناگەکان سەقفی مەترسیی هاوبەش دیاری کراوە.",
+    "مەترسیی دەستێوەردانی بانکی ناوەندی و کەلێنی نرخ لە قەبارەی پۆزیشنی یەن لەبەرچاو گیراوە.",
+    "ڕاپۆرتی پابەندبوونەکانی بازرگانانم بۆ پێوانی قەرەباڵغیی پۆزیشنەکان لێکداوەتەوە."
+   ],
+   "mistakes": [
+    "ژماردنی یەن، فرەنک و زێڕ وەک سێ مەترسیی سەربەخۆ لە ڕۆژانی هەڵاتن لە مەترسیدا.",
+    "بڕیاردان لەسەر بنەمای پەیوەندیی پەنجەرەیەکی کورتخایەنی پڕ ناجێگیری بەبێ ڕێکخستن.",
+    "گریمانەی ئەوەی کە هەر سەروەت و سامانێکی پەناگە بەرامبەر دۆلاری بەهێزیش هەر پەناگە دەمێنێتەوە.",
+    "بچووککردنەوەی لەناکاو و تەواوی پۆزیشنەکان لە جیاتی ڕێکخستنی وردەوردە."
+   ],
+   "terms": [
+    [
+     "Safe Haven",
+     "سەروەت و سامانێک کە لە بارودۆخی سنووریی بازاڕدا بەهای خۆی دەپارێزێت یان بەرز دەکاتەوە؛ جیاواز لە پوشش‌دەر کە تەنیا بە تێکڕا پەیوەندیی نەرێنی یان سفری هەیە."
+    ],
+    [
+     "Effective Number of Bets",
+     "ژمارەی مەرجە سەربەخۆ هاوتایەکان لە سەبەتەیەکدا بە پەیوەندیی تێکڕای ئەرێنی؛ بە بەرزبوونەوەی پەیوەندی کەمدەبێتەوە."
+    ],
+    [
+     "Heteroskedasticity Bias",
+     "هەڵەی مەزەندەکردنی پەیوەندی لە خولە پڕ ناجێگیرییەکاندا کە بەرزبوونەوەی پەیوەندی لە ڕاستییەکەی گەورەتر نیشان دەدات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2112,5 +2280,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:04:58+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:05:09+00:00"
+  }
  }
 }

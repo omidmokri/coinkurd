@@ -376,6 +376,176 @@
      "سهمی از ریسک ارزی سبد که با قرارداد آتی یا سلف خنثی می‌شود؛ مقدار بهینهٔ آن به علامت همبستگی ارز و دارایی بستگی دارد."
     ]
    ]
+  },
+  "en": {
+   "title": "The Inverse Correlation Between the Dollar and US Stock Prices: Sign Reversal After 2008 and Implications for Hedging",
+   "dek": "Understand why the relationship between the dollar and US stocks shifted from 'disconnect' to a safe-haven role after the Global Financial Crisis, and how the correlation sign fundamentally changes a non-dollar investor's currency hedging decision; with a step-by-step calculation using December 2026 data.",
+   "sections": [
+    {
+     "h": "Context: Dollar and US Stocks Rising Simultaneously",
+     "t": [
+      "The US Dollar Index headed toward its eighth consecutive weekly gain in the third week of December, trading above 106.6; it had closed at 105.51 the previous week, up 0.58%. Data recorded on the site shows a close of 106.16 for December 21, which is 7.85% higher than a year ago.",
+      "In the same period, the US stock market did not lag behind: the S&P 500 closed at 7349.16 on December 21, 5.22% higher than the previous week and 8.48% higher than a year ago. In the week ending December 18, this index grew by about 3.3% and the Nasdaq 100 by about 5.8%, while the 10-year Treasury yield reached 4.98%.",
+      "In other words, the dollar and US stocks have moved in the same direction over one-month (2.18% vs 2.42%) and one-year horizons. This picture does not align with the common post-2008 pattern, i.e., 'dollar strengthening during stock market declines,' and raises the main question of this article: Is the dollar's hedging role constant, or does it depend on the market regime?"
+     ]
+    },
+    {
+     "h": "Concept: From Exchange Rate Disconnect to the Safe-Haven Dollar",
+     "t": [
+      "The relationship between the dollar and stocks is usually measured by the correlation coefficient of weekly or monthly returns of the dollar index and a stock index. A negative sign means the dollar strengthens when stocks fall, acting as an internal hedge for a non-dollar investor. A positive sign means the currency and stocks move in the same direction, and currency risk is compounded onto stock risk rather than neutralized.",
+      "The mechanism for the negative sign after the financial crisis is the 'risk appetite' channel: when global investors become risk-averse, demand for safe dollar assets rises, the dollar strengthens, and stocks fall simultaneously. Before that, economic literature spoke of 'Exchange Rate Disconnect,' meaning the difficulty of finding a variable that co-moves with the exchange rate.",
+      "However, being a safe haven is relative and depends on the counter-currency. The Japanese yen and Swiss franc strengthen against the dollar itself during periods of US stock market declines and spikes in currency volatility; thus, the dollar plays two different roles for euro-based and yen-based investors.",
+      "“Reserve-currency status is built on trust, and lost so slowly that no generation believes it, until the generation that watches it happen.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: A Sign That Changes with the Regime",
+     "t": [
+      "Lilley, Maggiori, Neiman, and Schreger in their paper 'Exchange Rate Reconnected' (Review of Economics and Statistics, 2022) showed that common measures of global risk appetite, which did not co-move with exchange rates before 2007, have since found significant explanatory power for currencies. According to them, the change in foreign bond purchases by Americans explained up to half of the seasonal volatility of the dollar from 2007 to 2012, and the dollar's role as a safe-haven currency surged after the crisis.",
+      "Campbell, Serfaty-de Medeiros, and Viceira (Journal of Finance, 2010) showed that from 1975 to 2005, the US dollar (especially against the Canadian dollar), the euro, and the Swiss franc moved against the global stock market; therefore, these currencies are attractive to the risk-minimizing equity investor, despite low average returns. For a bond portfolio, however, the risk-minimization strategy is almost full currency hedging.",
+      "Ranaldo and Söderlind (Review of Finance, 2010) found that the franc and yen strengthen against the dollar during US stock market declines, rising US bond prices, and spikes in currency volatility. Campbell, Sunderam, and Viceira also showed in the bond market that the covariance of nominal bonds and stocks was unusually high in the early 1980s and negative in the 2000s; meaning that the sign reversal of hedging relationships is a general phenomenon, not unique to the dollar.",
+      "Summary of Evidence: The dollar's hedging function is not an inherent feature; it is a product of the regime: the dominant source of shocks, capital flows into dollar assets, and the status of the reserve currency. An estimate that relies only on the data of one regime may give the wrong signal in the next."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Currency Hedging Decision Based on Correlation Sign",
+     "t": [
+      "Step one, measuring the sign: Calculate the one-year rolling correlation between weekly US stock returns and dollar returns against your base currency, and assess the stability of its sign across sub-periods, not just the average value.",
+      "Step two, variance decomposition: The variance of the portfolio return in the base currency equals the variance of stocks, plus the variance of the currency, plus twice the product of the correlation and the two standard deviations. The third term is the only component that has a sign and determines the hedging decision.",
+      "Step three, decision rule: If the correlation is negative and stable, holding a portion of dollar risk reduces total risk; if it becomes positive, currency hedging eliminates a larger portion of the risk. This is the logic of the minimum-variance strategy in global currency hedging research.",
+      "Step four, analyze the counter-currency separately: For an investor whose base currency is the yen or franc, the dollar is not necessarily a safe haven during stock market declines, and the result of step three is reversed."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Euro-based Investor and US Stocks",
+     "t": [
+      "Step 1, currency return: The EUR/USD rate on December 22 is 1.069, and its one-year change is -9.14%. Thus, the dollar has strengthened against the euro by about 10.06%, and the one-year conversion factor is 1.1006.",
+      "Step 2, stock return in euros: With an 8.48% one-year growth of the S&P 500, the unhedged return for a euro-based investor is about 19.39%; in the full-hedge case (excluding hedging costs and interest rate differentials), it is 8.48%. The currency's contribution to the return this year has been 10.91 percentage points.",
+      "Step 3, effect of the sign on risk: Assume the annual standard deviation of stocks is 16% and the currency is 8% (hypothetical). With a full hedge, the variance is 256. Without a hedge and with a negative correlation of 0.3 (safe-haven regime), the variance becomes 243.2; i.e., 0.95 times the hedged state. With a positive correlation of 0.3, the variance reaches 396.8, or 1.55 times the hedged state.",
+      "Step 4, interpretation: The three horizons of the site's data (weekly, monthly, and annual) show the dollar and stocks moving in the same direction. Three observations do not constitute a correlation estimate, but it is a warning that the assumption that 'the dollar saves you during stock market declines' must be tested with fresh rolling correlation; in a co-moving regime, the same currency that boosted returns this year could amplify losses in the next decline."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Do not extrapolate the correlation estimate from 2007 onwards into the future; evidence shows this relationship did not exist before 2007 and could weaken again.",
+      "Do not assume the dollar is a safe haven against all currencies; against the yen and franc, during periods of stress, the direction is usually the opposite.",
+      "In the example above, hedging costs, interest rate differentials, and changes in volatility during a crisis were not included, and correlation in a crisis is usually larger than the average value. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have specified the portfolio's base currency and the currency against the dollar.",
+    "I have examined the rolling correlation in several sub-periods, not just a single average number.",
+    "I have compared the portfolio variance in both hedged and unhedged states.",
+    "I have estimated hedging costs and interest rate differentials separately.",
+    "I have tested the scenario of a correlation sign reversal."
+   ],
+   "mistakes": [
+    "Equating 'the dollar is a safe haven' with a permanent rule; this relationship formed after the financial crisis.",
+    "Judging correlation based on two or three co-moving observations.",
+    "Using a single hedge ratio for a stock portfolio and a bond portfolio, while the minimum-variance strategy for these two is different.",
+    "Ignoring that this year's currency gain in a co-moving regime also amplifies the loss in a bad year."
+   ],
+   "terms": [
+    [
+     "Exchange Rate Disconnect",
+     "The difficulty of finding economic variables that co-move with the exchange rate; a relationship that weakened after 2007 with risk appetite measures."
+    ],
+    [
+     "Safe-Haven Currency",
+     "A currency that strengthens against other currencies during stock market declines and spikes in volatility; such as the yen and franc."
+    ],
+    [
+     "Hedge Ratio",
+     "The portion of a portfolio's currency risk that is neutralized with futures or forward contracts; its optimal amount depends on the sign of the correlation between the currency and the asset."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پەیوەندیی پێچەوانەی دۆلار و نرخی پشکی ئەمریکا: گۆڕانی نیشانە دوای ساڵی 2008 و دەرەنجامەکانی بۆ هەڵگرتنی مەترسی",
+   "dek": "تێبگە کە بۆچی پەیوەندیی نێوان دۆلار و پشکەکانی ئەمریکا دوای قەیرانی دارایی جیهانی لە «بێ پەیوەندییەوە» بۆ ڕۆڵی پەناگەی ئارام گۆڕا، و چۆن نیشانەی پەیوەندیی ئەم دووانە، بڕیاری هەڵگرتنی دراوی وەبەرهێنەرێکی نادۆلاری لە بنەڕەتەوە دەگۆڕێت؛ بە ئەنجامدانی ژمێریاری هەنگاو بە هەنگاو لەسەر داتاکانی کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دۆلار و پشکەکانی ئەمریکا هاوکات لە بەرزبوونەوەدان",
+     "t": [
+      "پێوەرەی دۆلار لە هەفتەی سێیەمی کانوونی یەکەم بەرەو هەشتەمین هەفتەی بەرزبوونەوەی بەدوای یەکدا چوو و لە سەرووی 106.6 یەکە مامەڵەی پێوەکرا؛ هەفتەی پێشتر بە 0.58٪ بەرزبوونەوە لە 105.51 داخرا بوو. داتای تۆمارکراو لە ماڵپەڕەکەدا، داخستنی 106.16 یەکە بۆ 21ی کانوونی یەکەم نیشان دەدات کە 7.85٪ بەرزترە لە ساڵێک لەمەوبەر.",
+      "لە هەمان ماوەدا بازاڕی پشکی ئەمریکاش دوا نەکەوت: S&P 500 لە 21ی کانوونی یەکەم لەسەر 7349.16 یەکە داخرا، 5.22٪ بەرزتر لە هەفتەی پێشوو و 8.48٪ بەرزتر لە ساڵێک لەمەوبەر. لە هەفتەی کۆتاییهاتوو بە 18ی کانوونی یەکەم، ئەم پێوەرە نزیکەی 3.3٪ و ناسداک 100 نزیکەی 5.8٪ گەشەیان کرد، لە کاتێکدا سوودی قەواڵە داراییەکانی 10 ساڵە گەیشتە 4.98٪.",
+      "بە دەربڕینێکی تر، دۆلار و پشکەکانی ئەمریکا لە ئاسۆی یەک مانگ (2.18٪ بەرامبەر 2.42٪) و یەک ساڵدا بە ئاراستەیەکی هاوشێوە بەرز بوونەتەوە. ئەم وێنەیە لەگەڵ نەخشی باوی دوای 2008، واتە «بەهێزبوونی دۆلار لە کاتی دابەزینی پشکەکان»، ناگونجێت و پرسیاری سەرەکی ئەم بابەتە دەورووژێنێت: ئایا ڕۆڵی پارێزگاریی دۆلار جێگیرە یان بە ڕژێمی بازاڕەوە بەندە؟"
+     ]
+    },
+    {
+     "h": "چەمک: لە بێ پەیوەندیی نرخی دراوەوە تا دۆلاری پەناگە",
+     "t": [
+      "پەیوەندیی دۆلار و پشکەکان بەزۆری بە کۆئێفیسیێنتی پەیوەندیی قازانجی هەفتانە یان مانگانەی پێوەری دۆلار و پێوەرێکی پشک دەپێورێت. نیشانەی نەرێنی واتە دۆلار لە کاتی دابەزینی پشکەکان بەهێز دەبێت و بۆ وەبەرهێنەری نادۆلاری وەک بیمەیەکی ناوەکی کار دەکات. نیشانەی ئەرێنی واتە دراو و پشکەکان بە یەک ئاراستە دەجووڵێن و مەترسیی دراو لە جیاتی خەساندن، لەسەر مەترسیی پشکەکان کەڵەکە دەبێت.",
+      "میکانیزمی نیشانەی نەرێنی دوای قەیرانی دارایی، کەناڵی «ئارەزووی مەترسی»یە: کاتێک وەبەرهێنەرانی جیهانی لە مەترسی دەترسن، داواکاری بۆ سەروەت و سامانی ئارامی دۆلاری بەرز دەبێتەوە، دۆلار بەهێز دەبێت و هاوکات پشکەکان دادەبەزن. پێش ئەوە، ئەدەبیاتی ئابووری باسی «بێ پەیوەندیی نرخی دراو» (Exchange Rate Disconnect)ی دەکرد، واتە سەختیی دۆزینەوەی گۆڕاوێک کە لەگەڵ نرخی دراو هاوجووڵ بێت.",
+      "پەناگەبوون بەڵام ڕێژەییە و بە دراوی بەرامبەر بەندە. یەنی ژاپۆنی و فرەنکی سویسری لە ماوەکانی دابەزینی پشکەکانی ئەمریکا و بازدانی گۆڕانی دراو، بەرامبەر خودی دۆلار بەهێز دەبن؛ کەواتە دۆلار بۆ وەبەرهێنەری یۆرۆیی و یەنی دوو ڕۆڵی جیاواز دەگێڕێت.",
+      "«پێگەی دراوی یەدەگ بە متمانە بنیات دەنرێت، و لەدەستدانی ئەوەندە هێواشە کە هیچ نەوەیەک باوەڕی پێ ناکات، تا ئەو نەوەیەی بە چاوی خۆی دەیبینێت.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: نیشانەیەک کە لەگەڵ ڕژێم دەگۆڕێت",
+     "t": [
+      "لیلی، ماجوری، نیمن و شرگەر لە وتاری «بەستنەوەی دووبارەی نرخی دراو» (Review of Economics and Statistics، 2022) نیشانیان دا پێوەرە باوەکانی ئارەزووی مەترسیی جیهانی کە پێش 2007 لەگەڵ نرخی دراو هاوجووڵ نەبوون، لەو کاتەوە بەدواوە هێزی ڕوونکردنەوەی ماناداریان بۆ دراوەکان دۆزییەوە. بە ڕاپۆرتی ئەوان، گۆڕانی کڕینی قەواڵە بیانییەکان لەلایەن ئەمریکییەکانەوە تا نیوەی گۆڕانی وەرزیی دۆلار لە 2007 تا 2012ی ڕوون دەکردەوە و ڕۆڵی دۆلار وەک دراوی پەناگە دوای قەیران بازدانی دا.",
+      "کەمبڵ، سرفتی‌دەمیدیرۆس و ویسرا (Journal of Finance، 2010) نیشانیان دا لە 1975 تا 2005 دۆلاری ئەمریکا (بە تایبەت بەرامبەر دۆلاری کەنەدا)، یۆرۆ و فرەنکی سویسری پێچەوانەی ئاراستەی بازاڕی پشکی جیهانی جووڵاون؛ کەواتە ئەم دراوانە بۆ وەبەرهێنەری پشکی کەمکەرەوەی مەترسی، سەرەڕای قازانجی مامناوەندی نزم، سەرنجڕاکێشن. بۆ سەبەتەی قەواڵەکان بەڵام ستراتیژیی کەمکردنەوەی مەترسی نزیکەی پارێزگاریی تەواوی دراوییە.",
+      "ڕانالدۆ و سۆدەرلیند (Review of Finance، 2010) بۆیان دەرکەوت فرەنک و یەن لە کاتی دابەزینی پشکی ئەمریکا، بەرزبوونەوەی نرخی قەواڵەکانی ئەمریکا و بازدانی گۆڕانی دراو، بەرامبەر دۆلار بەهێز دەبن. کەمبڵ، سۆندرام و ویسراش لە بازاڕی قەواڵەکاندا نیشانیان دا کۆڤاریانسی قەواڵە ئەسمییەکان و پشکەکان لە سەرەتای دەیەی 1980 بە شێوەیەکی نائاسایی بەرز و لە دەیەی 2000 نەرێنی بووە؛ واتە گۆڕانی نیشانەی پەیوەندییە پارێزگارییەکان دیاردەیەکی گشتییە، نەک تایبەت بە دۆلار.",
+      "کۆتاییهێنان بە بەڵگەکان: کارکردی پارێزگاریی دۆلار تایبەتمەندییەکی زاتیی ئەو نییە؛ بەرهەمی ڕژێمە: سەرچاوەی زاڵی شۆکەکان، ڕۆیشتنی سەرمایە بۆ سەرەت و سامانی دۆلاری و پێگەی دراوی یەدەگ. ئەو هەڵسەنگاندنەی تەنها پشت بە داتاکانی یەک ڕژێم دەبەستێت، لە ڕژێمی داهاتوودا لەوانەیە نیشانەی هەڵە بدات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: بڕیاری پارێزگاریی دراو لەسەر بنەمای نیشانەی پەیوەندی",
+     "t": [
+      "هەنگاوی یەکەم، پێوانی نیشانە: پەیوەندیی خولاوەی یەک ساڵە لەنێوان قازانجی هەفتانەی پشکی ئەمریکا و قازانجی دۆلار بەرامبەر دراوی بنەمای خۆتان حیساب بکەن و جێگیریی نیشانەکەی لە ژێرماوەکاندا بپێون، نەک تەنها بڕی مامناوەند.",
+      "هەنگاوی دووەم، شیکردنەوەی ڤاریانس: ڤاریانسی قازانجی سەبەتە بە دراوی بنەما یەکسانە بە ڤاریانسی پشک، لەگەڵ ڤاریانسی دراو، لەگەڵ دوو هێندەی ئەنجامی لێکدانی پەیوەندی لە دوو لادانی پێوانەیی. بڕگەی سێیەم تەنها بەشێکە کە نیشانەی هەیە و بڕیاری پارێزگاری دیاری دەکات.",
+      "هەنگاوی سێیەم، یاسای بڕیار: ئەگەر پەیوەندی نەرێنی و جێگیرە، هێشتنەوەی بەشێک لە مەترسیی دۆلاری، مەترسیی گشتی کەم دەکاتەوە؛ ئەگەر ئەرێنی بوو، پارێزگاریی دراو بەشێکی زیاتری مەترسییەکە لادەبات. ئەمە هەمان لۆژیکی ستراتیژیی کەمکردنەوەی مەترسییە لە توێژینەوەکانی پارێزگاریی دراوی جیهانیدا.",
+      "هەنگاوی چوارەم، دراوی بەرامبەر بە جیا تاوتوێ بکەن: بۆ وەبەرهێنەرێک کە دراوی بنەماکەی یەن یان فرەنکە، دۆلار لە دابەزینی پشکەکاندا بە مەرج نییە پەناگە بێت و دەرەنجامی هەنگاوی سێیەم پێچەوانە دەبێتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: وەبەرهێنەری یۆرۆیی و پشکەکانی ئەمریکا",
+     "t": [
+      "هەنگاوی 1، قازانجی دراو: نرخی EUR/USD لە 22ی کانوونی یەکەم لەسەر 1.069ە و گۆڕانی یەک ساڵەی −9.14٪ە. کەواتە دۆلار بەرامبەر یۆرۆ نزیکەی 10.06٪ بەهێز بووە و کۆئێفیسیێنتی گۆڕینەوەی یەک ساڵە یەکسانە بە 1.1006.",
+      "هەنگاوی 2، قازانجی پشک بە یۆرۆ: بە گەشەی یەک ساڵەی 8.48٪ی S&P 500، قازانجی بێ پارێزگاری بۆ وەبەرهێنەری یۆرۆیی نزیکەی 19.39٪ە؛ لە دۆخی پارێزگاریی تەواو (بەبێ حیسابکردنی تێچووی پارێزگاری و جیاوازیی نرخی سوود) هەمان 8.48٪ە. پشکی دراو لە قازانج لەم ساڵەدا 10.91 یەکەی سەدی بووە.",
+      "هەنگاوی 3، کاریگەریی نیشانە لەسەر مەترسی: لادانی پێوانەیی ساڵانەی پشک بە 16٪ و دراو بە 8٪ دابنێن (خەیاڵی). بە پارێزگاریی تەواو، ڤاریانس یەکسانە بە 256. بەبێ پارێزگاری و بە پەیوەندیی نەرێنی 0.3 (ڕژێمی پەناگە)، ڤاریانس دەبێتە 243.2؛ واتە 0.95 هێندەی دۆخی پارێزگاریکراو. بە پەیوەندیی ئەرێنی 0.3، ڤاریانس دەگاتە 396.8 و 1.55 هێندەی دۆخی پارێزگاریکراو.",
+      "هەنگاوی 4، لێکدانەوە: سێ ئاسۆی داتاکانی ماڵپەڕ (هەفتانە، مانگانە و ساڵانە) دۆلار و پشکەکان بە هاوئاراستە نیشان دەدەن. سێ بینین هەڵسەنگاندنی پەیوەندی نییە، بەڵام هۆشدارییەکە کە گریمانەی «دۆلار لە دابەزینی پشکەکاندا ڕزگار دەکات» دەبێت بە پەیوەندیی خولاوەی نوێ تاقی بکرێتەوە؛ لە ڕژێمی هاوئاراستەدا، هەمان دراو کە ئەمساڵ قازانجی بەرز کردەوە، لە دابەزینی داهاتوودا دەتوانێت زیانەکە گەورەتر بکات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "هەڵسەنگاندنی پەیوەندی لەسەر ماوەی 2007 بەدواوە بۆ داهاتوو مەخەنە پاڵ؛ بەڵگەکان نیشانی دەدەن هەمان پەیوەندی پێش 2007 بوونی نەبوو و دەکرێت دووبارە لاواز ببێتەوە.",
+      "دۆلار بەرامبەر هەموو دراوەکان وەک پەناگە مەزانن؛ بەرامبەر یەن و فرەنک، لە ماوەکانی فشاردا، بەزۆری ئاراستەکە پێچەوانەیە.",
+      "لە نموونەی سەرەوەدا تێچووی پارێزگاری، جیاوازیی نرخی سوود و گۆڕانی گۆڕانەکان لە قەیراندا لەبەرچاو نەگیراوە و پەیوەندی لە قەیراندا بەزۆری لە بڕی مامناوەند گەورەترە. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "دراوی بنەمای سەبەتە و دراوی بەرامبەر دۆلارم دیاری کردووە.",
+    "پەیوەندیی خولاوەم لە چەند ژێرماوەدا و نەک تەنها یەک ژمارەی مامناوەند تاوتوێ کردووە.",
+    "ڤاریانسی سەبەتەم لە دوو دۆخی پارێزگاریکراو و بێ پارێزگاری بەراورد کردووە.",
+    "تێچووی پارێزگاری و جیاوازیی نرخی سوودم بە جیا هەڵسەنگاندووە.",
+    "سیناریۆی گۆڕانی نیشانەی پەیوەندیم تاقی کردووەتەوە."
+   ],
+   "mistakes": [
+    "یەکخستنی «دۆلار پەناگەیە» لەگەڵ یاسایەکی هەمیشەیی؛ ئەم پەیوەندییە دوای قەیرانی دارایی دروست بوو.",
+    "دادوەری لەسەر پەیوەندی لەسەر بنەمای دوو یان سێ بینینی هاوئاراستە.",
+    "بەکارهێنانی ڕێژەیەکی پارێزگاری بۆ سەبەتەی پشک و سەبەتەی قەواڵەکان، لە کاتێکدا ستراتیژیی کەمکردنەوەی مەترسی بۆ ئەم دووانە جیاوازە.",
+    "گوێنەدان بەوەی کە قازانجی دراویی ئەمساڵ لە ڕژێمی هاوئاراستەدا، زیانی ساڵی خراپ گەورەتر دەکات."
+   ],
+   "terms": [
+    [
+     "Exchange Rate Disconnect",
+     "سەختیی دۆزینەوەی گۆڕاوە ئابوورییەکان کە لەگەڵ نرخی دراو هاوجووڵ بن؛ پەیوەندییەک کە دوای 2007 بە پێوەرەکانی ئارەزووی مەترسی لاواز بوو."
+    ],
+    [
+     "Safe-Haven Currency",
+     "دراوێک کە لە کاتی دابەزینی بازاڕی پشک و بازدانی گۆڕان، بەرامبەر دراوەکانی تر بەهێز دەبێت؛ وەک یەن و فرەنک."
+    ],
+    [
+     "Hedge Ratio",
+     "بەشێک لە مەترسیی دراویی سەبەتە کە بە گرێبەستی داهاتوو یان سەڵەف خەسێنراوە؛ بڕی گونجاوی ئەو بە نیشانەی پەیوەندیی دراو و سەروەت و سامان بەندە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2066,5 +2236,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:16:01+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:16:06+00:00"
+  }
  }
 }

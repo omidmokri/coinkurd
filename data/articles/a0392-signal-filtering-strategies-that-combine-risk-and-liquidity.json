@@ -407,6 +407,184 @@
      "چرخه‌ای که در آن افت نقدینگی بازار و تأمین مالی یکدیگر را تشدید می‌کنند و مارجین‌ها بی‌ثبات‌کننده می‌شوند."
     ]
    ]
+  },
+  "en": {
+   "title": "Signal filtering strategies by combining risk and liquidity",
+   "dek": "A theoretical and practical guide to building a dual filter for trading signals: a risk gate that adjusts position size with the volatility regime, and a liquidity gate that passes a signal only when the expected edge is greater than the execution cost; based on VIX data and S&P futures market depth.",
+   "sections": [
+    {
+     "h": "Context: Sharp VIX decline in a shallow, holiday-affected market",
+     "t": [
+      "According to site data, the VIX volatility index closed at 17.0 on December 21 with a weekly change of -30.92% and a monthly change of -52.63%, and the S&P 500 was at 7349.16 points on the same day with a weekly growth of 5.22%. According to an American financial news website, the VIX had closed around 26 on December 10, its recent peak was near 36 on November 20, and its twelve-month average is about 18.5.",
+      "However, calming volatility does not mean the market is deepening. A November 20 Goldman Sachs note, reported by Crypto Briefing, stated the depth of the best level of the order book in E-mini S&P futures was $1.5 million, while the long-term average is between $13 and $18 million, and below $7 million is considered a stress state; average orders moved the price by 0.4% to 0.6%.",
+      "During Christmas week, as Trade Ideas reminds us, lower volume leads to wider spreads and greater slippage for market orders. In crypto, Bitcoin changed 6.63% in one day on December 22, while its monthly change was -21.6%. This combination, i.e., decreasing volatility and fragile liquidity, is exactly where a single-dimensional filter fails."
+     ]
+    },
+    {
+     "h": "Concept: The dual risk and liquidity filter",
+     "t": [
+      "A signal filter is a rule that decides whether to execute a signal and at what size before execution. The dual filter has two independent gates. The risk gate scales the size by the ratio of target volatility to current volatility (Volatility Targeting), because expected returns do not usually rise in proportion to volatility. The liquidity gate passes the signal only when the expected edge, after deducting the estimated execution cost, is greater than a certain threshold.",
+      "Execution cost has two components: half-spread and market impact. The Amihud illiquidity measure, i.e., the average ratio of absolute daily return to dollar trading volume, is a simple approximation of the price impact of every dollar traded. The two gates interact: in stress, high volatility and low liquidity occur simultaneously and exacerbate each other."
+     ]
+    },
+    {
+     "h": "Research evidence: Volatility management, transaction cost, and liquidity evaporation",
+     "t": [
+      "Moreira and Muir (2017, Journal of Finance) showed that portfolios that take less risk in high volatility produce large alpha and a higher Sharpe ratio, because the change in factor volatility is not compensated by a proportional change in expected returns. Barroso and Santa-Clara (2015) found that momentum risk is time-varying and predictable, and managing it almost eliminates crashes and nearly doubles the Sharpe ratio.",
+      "Chordia et al. (2009, Financial Analysts Journal) showed that post-earnings announcement drift occurs mainly in illiquid stocks: the monthly return of a long-short strategy is 0.04% in the most liquid and 2.43% in the least liquid stocks, but transaction costs consume 70% to 100% of the paper profit. A signal that appears profitable without a liquidity filter may not be profitable in execution.",
+      "Amihud (2002) showed that expected illiquidity increases excess return and unexpected illiquidity has a negative relationship with contemporaneous return. Nagel (2012) found that liquidity provision returns are predictable with VIX and jump during turmoil, and Brunnermeier and Pedersen (2009) explained that market liquidity and funding liquidity reinforce each other and margins are destabilizing."
+     ]
+    },
+    {
+     "h": "Analytical framework: The filter algorithm in four steps",
+     "t": [
+      "Define target volatility and current volatility; for US stocks, one can set the VIX against its twelve-month average and take the size coefficient as the ratio of these two, with defined caps and floors.",
+      "Construct the estimated execution cost from order book depth, spread, and the Amihud measure, and apply a stress coefficient for low-volume hours and holidays.",
+      "Pass rule: The signal should be executed only when the expected edge is at least twice the estimated cost; the factor of two is hypothetical and should be calibrated with your own data.",
+      "The final size is equal to the base size multiplied by the risk coefficient multiplied by the result of the liquidity gate (zero or one); evaluate performance out-of-sample and net of costs."
+     ]
+    },
+    {
+     "h": "Example on today's data: One signal, two regimes",
+     "t": [
+      "Data consistency: VIX has reached 17.0 with a monthly change of -52.63%, meaning it was about 35.89 a month ago, which is consistent with the peak near 36 on November 20.",
+      "Risk gate: With target volatility equal to the twelve-month average of 18.5, today's size coefficient is 1.09; the same signal on December 10 with VIX around 26 would have received a coefficient of 0.71.",
+      "Liquidity gate in the futures market: The $1.5 million depth is only 11.5% of the $13 million long-term average floor and is below the $7 million stress threshold. The reported median price impact is 0.5%. If the expected edge of a signal is assumed to be 0.8%, the cost consumes 62.5% of the edge, leaving a net of 0.3%.",
+      "Pass rule: The threshold of twice the cost means a required edge of 1.0%; the 0.8% edge is lower, and the signal is rejected, even though the risk gate alone suggested a larger size. This is the same trap that the evidence from Chordia et al. regarding the consumption of 70% to 100% of paper profit showed.",
+      "Amihud measure in a hypothetical asset: 1.2% absolute return with $50 million volume gives 0.024% per million dollars; if holiday volume reaches $25 million, it becomes 0.048%, and the approximate impact of a $2 million order would be 0.096%. This linear estimate is just a rule of thumb."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Do not equate low VIX with sufficient liquidity; this article's example showed that the risk coefficient can increase while market depth is at a stress level. The two gates must be evaluated independently of each other.",
+      "Price impact is non-linear, and in a liquidity spiral, i.e., when margins rise and forced selling reduces depth, the linear Amihud estimate underestimates reality.",
+      "“Analysis paralysis is fear in a respectable suit; every new indicator you add may just be another excuse not to decide.” — Omid Dabbaghchi Mokri; a good filter is a few transparent and tested rules, not an accumulation of conditions that reject every signal.",
+      "The hypothetical numbers in the example only show the mechanism, and thresholds must be calibrated with the actual data and costs of each trader. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have defined the target volatility and the source of current volatility.",
+    "I have set a cap and floor for the size coefficient.",
+    "I have estimated the execution cost including spread and price impact.",
+    "I have a cost stress coefficient for low-volume hours and holidays.",
+    "I measure the ratio of expected edge to cost before every execution.",
+    "I have tested the filter performance out-of-sample and net of costs."
+   ],
+   "mistakes": [
+    "Evaluating a signal with paper returns and without deducting execution costs.",
+    "Increasing size simply because volatility has decreased, without checking market depth.",
+    "Using the liquidity measure of normal days for a holiday week.",
+    "Adding conditions to the filter sequentially until the test result is merely overfitting."
+   ],
+   "terms": [
+    [
+     "Volatility Targeting",
+     "Adjusting position size with the ratio of target volatility to current volatility so that the risk of each trade remains equal across different regimes."
+    ],
+    [
+     "Amihud Illiquidity",
+     "The average ratio of absolute daily return to dollar trading volume; an approximation of the price impact of every dollar traded."
+    ],
+    [
+     "Market Impact",
+     "The price movement that the order itself creates and which becomes larger as order book depth decreases."
+    ],
+    [
+     "Liquidity Spiral",
+     "A cycle in which declines in market liquidity and funding liquidity reinforce each other and margins become destabilizing."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی پاڵاوتنی سیگناڵەکان بە تێکەڵکردنی مەترسی و نەقدینەیی",
+   "dek": "ڕێبەرێکی تیۆری و کردەیی بۆ دروستکردنی پاڵێوەرێکی دووانە بۆ سیگناڵەکانی مامەڵەکردن: دەروازەی مەترسی کە قەبارەی پۆزیشن لەگەڵ ڕژێمی گۆڕانکاری (Volatility) ڕێکدەخات و دەروازەی نەقدینەیی کە سیگناڵەکە تەنها کاتێک تێدەپەڕێنێت کە قازانجی چاوەڕوانکراو لە تێچووی جێبەجێکردن گەورەتر بێت؛ لەسەر داتای VIX و قووڵایی بازاڕی داهاتووی S&P.",
+   "sections": [
+    {
+     "h": "بستێنی بابەت: دابەزینی خێرای VIX لە بازاڕێکی کەم‌قووڵ و پشوودا",
+     "t": [
+      "بەپێی داتای ماڵپەڕەکە، پێنوێنی گۆڕانکاری VIX لە ٢١ی دیسەمبەر لەسەر ١٧.٠ داخرا بە گۆڕانکاری هەفتانەی -٣٠.٩٢٪ و مانگانەی -٥٢.٦٣٪، و S&P 500 لە هەمان ڕۆژدا ٧٣٤٩.١٦ یەکە بوو بە گەشەی هەفتانەی ٥.٢٢٪. بەپێی ڕاپۆرتی ماڵپەڕێکی هەواڵی دارایی ئەمریکی، VIX لە ١٠ی دیسەمبەر نزیکەی ٢٦ داخرا بوو، لوتکەی ئەم دواییەی نزیکەی ٣٦ بوو لە ٢٠ی نۆڤەمبەر و تێکڕای دوازدە مانگەی نزیکەی ١٨.٥ە.",
+      "بەڵام هێوربوونەوەی گۆڕانکاری بە واتای قووڵبوونەوەی بازاڕ نییە. تێبینییەکەی ٢٠ی نۆڤەمبەری Goldman Sachs کە Crypto Briefing بڵاویکردەوە، قووڵایی باشترین ئاستی دەفتەری فەرمانەکانی لە بازاڕی داهاتووی E-mini S&P بە ١.٥ ملیۆن دۆلار ڕاگەیاند لە کاتێکدا تێکڕای درێژخایەن لە نێوان ١٣ بۆ ١٨ ملیۆن دۆلارە و خوار ٧ ملیۆن دۆلار دۆخی گرژی دادەنرێت؛ فەرمانە مامناوەندەکان نرخەکەیان ٠.٤ بۆ ٠.٦٪ دەجوڵاند.",
+      "لە هەفتەی کریسمسیشدا بە بیرهێنانەوەی Trade Ideas، قەبارەی کەمتر دەبێتە هۆی سپرێدی فراوانتر و خلیسکانی زیاتری فەرمانەکانی بازاڕ. لە کریپتۆشدا بیتکۆین لە ٢٢ی دیسەمبەر ٦.٦٣٪ لە یەک ڕۆژدا گۆڕا لە کاتێکدا گۆڕانکاری مانگانەکەی -٢١.٦٪ بوو. ئەم تێکەڵەیە، واتە گۆڕانکاری لە کەمبوونەوە و نەقدینەیی شکاوی، بە وردی ئەو شوێنەیە کە پاڵێوەری تاک‌ڕەهەندی هەڵەی تێدا دەکات."
+     ]
+    },
+    {
+     "h": "چەمک: پاڵێوەری دووانەی مەترسی و نەقدینەیی",
+     "t": [
+      "پاڵێوەری سیگناڵ (Signal Filter) یاسایەکە کە پێش جێبەجێکردنی سیگناڵێک بڕیار دەدات ئایا جێبەجێ بکرێت و بە چ قەبارەیەک. پاڵێوەری دووانە دوو دەروازەی سەربەخۆی هەیە. دەروازەی مەترسی قەبارەکە بە ڕێژەی گۆڕانکاری ئامانج بۆ گۆڕانکاری ئێستا پێوانە دەکات (Volatility Targeting)، چونکە قازانجی چاوەڕوانکراو بەزۆری بە ڕێژەی گۆڕانکاری بەرز نابێتەوە. دەروازەی نەقدینەیی سیگناڵەکە تەنها کاتێک تێدەپەڕێنێت کە قازانجی چاوەڕوانکراو دوای لێدەرکردنی تێچووی جێبەجێکردنی مەزەندەکراو، لە ئاستێکی دیاریکراو گەورەتر بێت.",
+      "تێچووی جێبەجێکردن دوو بەشی هەیە: نیوە-سپرێد و کاریگەری سەر نرخ (Market Impact). پێوەری نەبوونی نەقدینەیی Amihud، واتە تێکڕای ڕێژەی بەهای ڕەهای گۆڕانکاری ڕۆژانە بۆ قەبارەی دۆلاری مامەڵە، مەزەندەیەکی سادەی کاریگەری سەر نرخی هەر دۆلارێک مامەڵەیە. دوو دەروازەکە پێکەوە کارلێک دەکەن: لە کاتی گرژیدا، گۆڕانکاری بەرز و نەقدینەیی کەم پێکەوە ڕوودەدەن و یەکتر توندتر دەکەن."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: بەڕێوەبردنی گۆڕانکاری، تێچووی مامەڵە و هەڵمبوونی نەقدینەیی",
+     "t": [
+      "Moreira و Muir (٢٠١٧، Journal of Finance) نیشانیاندا ئەو پۆرتفۆلیۆیانەی کە لە گۆڕانکاری بەرزدا مەترسی کەمتر هەڵدەگرن، ئەلفای گەورە و ڕێژەی شارپی بەرزتر بەرهەم دەهێنن، چونکە گۆڕانی گۆڕانکاری فاکتەرەکان بە گۆڕانی گونجاوی قازانجی چاوەڕوانکراو قەرەبوو ناکرێتەوە. Barroso و Santa-Clara (٢٠١٥) بۆیان دەرکەوت مەترسی مۆمێنتەم بە درێژایی کات گۆڕاو و پێشبینیکراوە و بەڕێوەبردنی، داڕمانەکان نزیکەی لەناو دەبات و ڕێژەی شارپ نزیکەی دوو هێندە دەکات.",
+      "Chordia و هاوکاران (٢٠٠٩، Financial Analysts Journal) نیشانیاندا ڕانشی دوای ڕاگەیاندنی قازانج بەزۆری لە پشکە کەم‌نەقدینەکاندا ڕوودەدات: قازانجی مانگانەی ستراتیژی درێژ-کورت ٠.٠٤٪ لە نەقدینەترین و ٢.٤٣٪ لە کەم‌نەقدینەترین پشکەکانە، بەڵام تێچووی مامەڵەکان ٧٠ بۆ ١٠٠٪ی قازانجی کاغەزی دەخوات. سیگناڵێک کە بەبێ پاڵێوەری نەقدینەیی قازانج‌بەخش دەردەکەوێت، ڕەنگە لە جێبەجێکردندا قازانجی نەبێت.",
+      "Amihud (٢٠٠٢) نیشانی دا نەبوونی نەقدینەیی چاوەڕوانکراو قازانجی زیادە بەرز دەکاتەوە و نەبوونی نەقدینەیی پێشبینینەکراو پەیوەندی نەرێنی لەگەڵ قازانجی هاوکات هەیە. Nagel (٢٠١٢) بۆی دەرکەوت قازانجی دابینکردنی نەقدینەیی بە VIX پێشبینیکراوە و لە ئاڵۆزیدا باز دەدات، و Brunnermeier و Pedersen (٢٠٠٩) ڕوونیان کردەوە نەقدینەیی بازاڕ و نەقدینەیی دابینکردنی دارایی یەکتر بەهێز دەکەن و مارجینەکان بێ‌سەقامگیرکەرن."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: ئەلگۆریتمی پاڵێوەر لە چوار هەنگاودا",
+     "t": [
+      "گۆڕانکاری ئامانج و گۆڕانکاری ئێستا پێناسە بکەن؛ بۆ پشکەکانی ئەمریکا دەکرێت VIX لە بەرامبەر تێکڕای دوازدە مانگەی دابنرێت و کۆئێفیسیێنتی قەبارەکە بە ڕێژەی ئەم دووانە وەربگیرێت، بە سەقف و بنەماڵەی دیاریکراو.",
+      "تێچووی جێبەجێکردنی مەزەندەکراو لە قووڵایی دەفتەری فەرمانەکان، سپرێد و پێوەری Amihud دروست بکەن و بۆ کاتژمێرە کەم‌قەبارەکان و پشووەکان کۆئێفیسیێنتی گرژی دابنێن.",
+      "یاسای تێپەڕین: سیگناڵ تەنها کاتێک جێبەجێ بکرێت کە قازانجی چاوەڕوانکراو لانیکەم دوو هێندەی تێچووی مەزەندەکراو بێت؛ کۆئێفیسیێنتی دوو گریمانەییە و دەبێت بە داتای خۆتان کالیبرە بکرێت.",
+      "قەبارەی کۆتایی یەکسانە بە قەبارەی بنەڕەتی لێکدانی کۆئێفیسیێنتی مەترسی لێکدانی ئەنجامی دەروازەی نەقدینەیی (سفر یان یەک)؛ کاراییەکە لە دەرەوەی نموونە و دوای تێچوو هەڵبسەنگێنن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: سیگناڵێک، دوو ڕژێم",
+     "t": [
+      "گونجانی داتا: VIX بە گۆڕانکاری مانگانەی -٥٢.٦٣٪ گەیشتووەتە ١٧.٠، واتە مانگێک پێشتر نزیکەی ٣٥.٨٩ بووە کە لەگەڵ لوتکەی نزیکەی ٣٦ لە ٢٠ی نۆڤەمبەر گونجاوە.",
+      "دەروازەی مەترسی: بە گۆڕانکاری ئامانج یەکسان بە تێکڕای دوازدە مانگەی ١٨.٥، کۆئێفیسیێنتی قەبارەی ئەمڕۆ ١.٠٩یە؛ هەمان سیگناڵ لە ١٠ی دیسەمبەر بە VIX نزیکەی ٢٦ کۆئێفیسیێنتی ٠.٧١ی وەردەگرت.",
+      "دەروازەی نەقدینەیی لە بازاڕی داهاتوودا: قووڵایی ١.٥ ملیۆن دۆلاری تەنها ١١.٥٪ی بنەمای تێکڕای درێژخایەنی ١٣ ملیۆن دۆلارە و لە خوار ئاستی گرژی ٧ ملیۆن دۆلارە. ناوەندی کاریگەری سەر نرخی ڕاگەیەندراو ٠.٥٪ە. ئەگەر قازانجی چاوەڕوانکراوی سیگناڵێک بە گریمانە ٠.٨٪ بێت، تێچوو ٦٢.٥٪ی قازانجەکە دەخوات و بەشی خاوێن ٠.٣٪ دەمێنێتەوە.",
+      "یاسای تێپەڕین: ئاستی دوو هێندەی تێچوو واتە قازانجی پێویست ١.٠٪؛ قازانجی ٠.٨٪ کەمترە و سیگناڵەکە ڕەتدەکرێتەوە، لەگەڵ ئەوەی دەروازەی مەترسی بە تەنها قەبارەیەکی گەورەتری پێشنیار دەکرد. ئەمە هەمان ئەو داوەیە کە بەڵگەی Chordia و هاوکاران دەربارەی خواردنی ٧٠ بۆ ١٠٠٪ی قازانجی کاغەزی نیشانیاندا.",
+      "پێوەری Amihud لە داراییەکی گریمانەییدا: قازانجی ڕەهای ١.٢٪ بە قەبارەی ٥٠ ملیۆن دۆلار ژمارەی ٠.٠٢٤٪ بەرامبەر هەر ملیۆن دۆلارێک دەدات؛ ئەگەر قەبارەی پشووەکان بگاتە ٢٥ ملیۆن، دەبێتە ٠.٠٤٨ و کاریگەری مەزەندەکراوی فەرمانێکی ٢ ملیۆن دۆلاری ٠.٠٩٦٪ دەبێت. ئەم مەزەندە هێڵییە تەنها یاسایەکی گشتییە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "VIXی نزم بە نەقدینەیی پێویست هەڵە مەزانە؛ نموونەی ئەم وتارە نیشانی دا کۆئێفیسیێنتی مەترسی دەکرێت گەورەتر بێت لە کاتێکدا قووڵایی بازاڕ لە ئاستی گرژیدایە. دوو دەروازەکە دەبێت بە سەربەخۆ لە یەکتر هەڵبسەنگێنرێن.",
+      "کاریگەری سەر نرخ ناهێڵییە و لە خولگەی نەقدینەییدا، واتە کاتێک مارجینەکان بەرز دەبنەوە و فرۆشتنی ناچاری قووڵایی کەم دەکاتەوە، مەزەندەی هێڵیی Amihud کەمتر لە ڕاستی نیشان دەدات.",
+      "«ئیفلیجیی شیکاری شێوە ڕێزدارەکەی ترسە؛ هەر ئیندیکەیتەرێکی تازە کە زیادی دەکەیت، لەوانەیە تەنها بیانوویەکی تازە بێت بۆ بڕیارنەدان.» — ئومێد دەباغچی مکری؛ پاڵێوەری باش چەند یاسایەکی ڕوون و تاقیکراوەیە، نەک کۆکردنەوەی مەرجگەلێک کە هەر سیگناڵێک ڕەت بکاتەوە.",
+      "ژمارە گریمانەییەکانی نموونەکە تەنها سازوکارەکە نیشان دەدەن و ئاستەکان دەبێت بە داتا و تێچووی ڕاستەقینەی هەر مامەڵەکارێک کالیبرە بکرێن. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "گۆڕانکاری ئامانج و سەرچاوەی گۆڕانکاری ئێستام پێناسە کردووە.",
+    "بۆ کۆئێفیسیێنتی قەبارە سەقف و بنەمام داناوە.",
+    "تێچووی جێبەجێکردن بە لەخۆگرتنی سپرێد و کاریگەری سەر نرخ مەزەندە کردووە.",
+    "بۆ کاتژمێرە کەم‌قەبارەکان و پشووەکان کۆئێفیسیێنتی گرژی تێچووم هەیە.",
+    "ڕێژەی قازانجی چاوەڕوانکراو بۆ تێچوو پێش هەر جێبەجێکردنێک دەپێوم.",
+    "کارایی پاڵێوەرەکە لە دەرەوەی نموونە و دوای تێچوو تاقیکردووەتەوە."
+   ],
+   "mistakes": [
+    "هەڵسەنگاندنی سیگناڵ بە قازانجی کاغەزی و بەبێ لێدەرکردنی تێچووی جێبەجێکردن.",
+    "زیادکردنی قەبارە تەنها لەبەر ئەوەی گۆڕانکاری کەم بووەتەوە، بەبێ پشکنینی قووڵایی بازاڕ.",
+    "بەکارهێنانی پێوەری نەقدینەیی ڕۆژە ئاساییەکان بۆ هەفتەی پشوو.",
+    "زیادکردنی بەدوای یەکی مەرج بۆ پاڵێوەر تا ئەو جێگەیەی ئەنجامی تاقیکردنەوەکە تەنها زیاد-گونجان (Overfitting) بێت."
+   ],
+   "terms": [
+    [
+     "Volatility Targeting",
+     "ڕێکخستنی قەبارەی پۆزیشن بە ڕێژەی گۆڕانکاری ئامانج بۆ گۆڕانکاری ئێستا تا مەترسی هەر مامەڵەیەک لە ڕژێمە جیاوازەکاندا بە یەکسانی بمێنێتەوە."
+    ],
+    [
+     "Amihud Illiquidity",
+     "تێکڕای ڕێژەی بەهای ڕەهای گۆڕانکاری ڕۆژانە بۆ قەبارەی دۆلاری مامەڵە؛ مەزەندەیەک لە کاریگەری سەر نرخی هەر دۆلارێک مامەڵە."
+    ],
+    [
+     "Market Impact",
+     "جوڵەی نرخ کە خودی فەرمانەکە دروستی دەکات و بە کەمبوونەوەی قووڵایی دەفتەری فەرمانەکان گەورەتر دەبێت."
+    ],
+    [
+     "Liquidity Spiral",
+     "خولگەیەک کە تێیدا دابەزینی نەقدینەیی بازاڕ و دابینکردنی دارایی یەکتر توندتر دەکەن و مارجینەکان بێ‌سەقامگیر دەبن."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2131,5 +2309,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:11:54+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:11:59+00:00"
+  }
  }
 }

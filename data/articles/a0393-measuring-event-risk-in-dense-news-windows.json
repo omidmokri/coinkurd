@@ -373,6 +373,170 @@
      "جمله‌ای که در جمع واریانس شوک‌های همبسته اضافه می‌شود و برابر دو برابر حاصل‌ضرب همبستگی و انحراف معیارهاست."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring event risk in dense news time windows",
+   "dek": "A tutorial on quantifying risk for days when multiple macro data points are released in a single minute: from VIX implied volatility to variance budgeting with correlated shocks and position sizing adjustments in a thin holiday market.",
+   "sections": [
+    {
+     "h": "Context: Christmas week with four trading days and a compressed Wednesday",
+     "t": [
+      "This week's calendar is a perfect example of a dense window: Monday, December 21, had no reports; Tuesday saw the release of the Consumer Confidence Index; Wednesday, December 23, brought the third estimate of Q3 GDP and durable goods orders on the same day; Thursday features weekly jobless claims ahead of a short session closing at 1:00 PM; and Friday the market is closed.",
+      "The third estimate of GDP is released at 8:30 AM ET, and the November PCE inflation report arrives in the same minute. The second estimate had revised growth up from 3.4% to 4.3%, and the median forecast of 11 economists is also 4.3%. For PCE, forecasts show core monthly growth around 0.25% and headline annual inflation at 3.7%, down from 3.8%.",
+      "This window arrives as the Consumer Confidence Index fell 10.2 points in December to 92.2, the S&P 500 closed at 7349.16, the 10-year yield closed at 5.02%, and the VIX reached 17.0 with a weekly change of -30.92%; meaning the market has made volatility insurance cheaper just before the news window."
+     ]
+    },
+    {
+     "h": "Concept: Event risk as additive variance and the role of shock correlation",
+     "t": [
+      "The return on a news day can be considered the sum of a normal distribution component and one or more jumps caused by surprises. Event risk is the additive variance that each release adds to the daily variance.",
+      "In a dense window, the key point is additivity: if surprises are independent, variances add up, but if they are correlated (e.g., strong growth and high inflation both implying higher rates), a covariance term is also added. When two data points are released in the same minute, the market cannot separate the reaction to each and sees only a composite jump.",
+      "“Prepare for the likely scenario and survive the unlikely one; planning for the first builds profit, planning for the second builds a future.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: The news day premium, conditional jumps, and the implied volatility cycle",
+     "t": [
+      "Savor and Wilson (2013) showed that the average excess stock return on macro data announcement days from 1958 to 2009 was 11.4 basis points versus 1.1 basis points on other days, with more than 60% of the annual risk premium earned on these days and a Sharpe ratio 10 times higher.",
+      "Andersen, Bollerslev, Diebold, and Vega (2003) found that news surprises create conditional jumps in the mean and that the reaction is asymmetric: bad news has a larger impact than good news.",
+      "Ederington and Lee (1996) showed that implied volatility incorporates the expected impact of news before the release and decreases after the release as uncertainty is resolved; they also reported a tendency for implied volatility to fall on Fridays and rise on Mondays.",
+      "Gürkaynak, Sack, and Swanson (2005) showed that even long-term forward rates react significantly to the unexpected component of many macro data points; thus, event risk is not limited to stocks and spills over into bonds."
+     ]
+    },
+    {
+     "h": "Analytical framework: Variance budgeting for a news cluster",
+     "t": [
+      "Step 1: Obtain the base daily volatility from the annual implied volatility by dividing by the square root of the number of trading days. Step 2: Estimate a jump standard deviation for each release based on historical reactions; for example, a retail sales report typically moves the 2-year and 10-year yields by about 3 basis points each.",
+      "Step 3: Determine the correlation of surprises and construct the composite variance with the covariance term. Step 4: Reduce position size so that the loss of one standard deviation on a news day remains equal to that of a normal day. Step 5: Add a liquidity coefficient: in a thin holiday market, the bid-ask spread is wider and market order slippage is higher."
+     ]
+    },
+    {
+     "h": "Example using today's data: S&P 500 on Wednesday, December 23",
+     "t": [
+      "With a VIX of 17.0 and the square root of 252 trading days (15.87), the daily implied volatility is about 1.07% and the base daily variance is 1.1449.",
+      "Assume the jump standard deviation for GDP is 0.4%, PCE is 0.6%, and durable goods is 0.3% (hypothetical). Assuming independence, the event variance is 0.61. If the correlation of GDP and PCE surprises is 0.5 (hypothetical), 0.24 is added to it, and the event variance reaches 0.85.",
+      "The total daily variance is 1.9949, which is 1.742 times that of a normal day; assuming independence, this ratio would have been 1.533. Ignoring correlation underestimates the risk of the news day.",
+      "For a hypothetical $10,000 account with a one-standard-deviation loss limit of $100, the position size on a normal day is $9345.79. The square root of 1.742 is about 1.32; thus, the news day volatility is about 1.4124% and the risk-equivalent position becomes $7080.15, which is about 24.24% smaller."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "A low VIX before a news window does not necessarily mean low risk; implied volatility may underprice the impact of news, and the reaction to bad news may be larger than to good news.",
+      "The short session on Thursday and the Friday holiday mean that if the Wednesday reaction continues, there is little opportunity to adjust, and a price gap after the holiday is more likely. Market orders in these hours are filled further from the observed price.",
+      "This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have listed all window releases with their exact time.",
+    "I have treated same-minute releases as a single composite jump.",
+    "I have included the correlation of surprises in the variance budget.",
+    "I have adjusted the position size to maintain a constant one-standard-deviation loss.",
+    "I have examined the impact of the short session and the holiday following the window."
+   ],
+   "mistakes": [
+    "Simple summation of each news risk without regard to their correlation.",
+    "Relying on low implied volatility as a sign of safety.",
+    "Using market orders during low-liquidity holiday hours.",
+    "Interpreting separately two data points released in the same minute."
+   ],
+   "terms": [
+    [
+     "Event Risk",
+     "The additive variance of returns resulting from the release of a news item or scheduled data."
+    ],
+    [
+     "Implied Volatility",
+     "Volatility extracted from option prices that reflects the market's expectation of future volatility."
+    ],
+    [
+     "Covariance Term",
+     "The term added in the sum of variances of correlated shocks, equal to twice the product of the correlation and the standard deviations."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی مەترسیی ڕووداو لە پەنجەرە کاتییە چڕەکانی هەواڵدا",
+   "dek": "فێرکاریی پێوانەکردنی مەترسیی ئەو ڕۆژەی چەند داتایەکی گەورە لە یەک خولەکدا بڵاودەبنەوە: لە گۆڕانکاریی ناڕاستەوخۆی VIX-ەوە تا بودجەی گۆڕانکاری (Variance) لەگەڵ شۆکە هاوکاتەکان و ڕێکخستنی قەبارەی پۆزیسیۆن لە بازاڕی تەنکی پشووەکاندا.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: هەفتەی کریسمس لەگەڵ چوار ڕۆژی مامەڵەکردن و چوارشەممەیەکی چڕ",
+     "t": [
+      "خشتەی ئەم هەفتەیە نموونەیەکی تەواوی پەنجەرەیەکی چڕە: دووشەممە ٢١ی کانوونی یەکەم هیچ ڕاپۆرتێکی نەبوو، سێشەممە ئیندێکسی متمانەی بەکاربەر بڵاوکرایەوە، چوارشەممە ٢٣ی کانوونی یەکەم سێیەم خەمڵاندنی بەرهەمی ناوخۆیی (GDP) بۆ وەرزی سێیەم و داواکاریی کاڵا بەردەوامەکان لە یەک ڕۆژدا هاتن، پێنجشەممە ئاماری هەفتانەی بیمەی بێکاری پێش دانیشتنە کورتەکەی کاتژمێر ١ی پاشنیوەڕۆ کە دادەخرێت و هەینی بازاڕ پشووە.",
+      "سێیەم خەمڵاندنی بەرهەمی ناوخۆیی کاتژمێر ٨:٣٠ی بەیانی بە کاتی ڕۆژهەڵاتی ئەمریکا بڵاودەبێتەوە و ڕاپۆرتی هەڵاوسانی PCEی تشرینی دووەمیش لە هەمان خولەکدا دێت. خەمڵاندنی دووەم گەشەی لە ٣.٤ بۆ ٤.٣ لەسەد بەرز کردبووەوە و ناوەندی پێشبینیی ١١ ئابووریناسیش ٤.٣ لەسەد بوو. بۆ PCE، پێشبینییەکان گەشەی مانگانەی بنەڕەتی بە نزیکەی ٠.٢٥ لەسەد و هەڵاوسانی ساڵانەی گشتی بە ٣.٧ لەسەد، نزمتر لە ٣.٨ لەسەد، نیشان دەدەن.",
+      "ئەم پەنجەرەیە لە کاتێکدا دێت کە ئیندێکسی متمانەی بەکاربەر لە کانوونی یەکەم ١٠.٢ یەکە دابەزی و گەیشتە ٩٢.٢، S&P 500 لەسەر ٧٣٤٩.١٦ و سوودی ١٠ ساڵە لەسەر ٥.٠٢ لەسەد داخران و VIX بە گۆڕانکاریی هەفتانەی -٣٠.٩٢ لەسەد گەیشتە ١٧.٠؛ واتە بازاڕ ڕێک پێش پەنجەرەی هەواڵ، بیمەی گۆڕانکاریی هەرزان کردووە."
+     ]
+    },
+    {
+     "h": "چەمک: مەترسیی ڕووداو وەک گۆڕانکاریی زیادە و ڕۆڵی هاوکاتبوونی شۆکەکان",
+     "t": [
+      "سوودی ڕۆژی هەواڵ دەکرێت بە کۆی بەشێکی بڵاوبوونەوەی ئاسایی و یەک یان چەند بازدانێک کە بەهۆی سەرسوڕمانەوە دروست بووە دابنرێت. مەترسیی ڕووداو هەمان ئەو گۆڕانکارییە زیادەیەیە کە هەر بڵاوکردنەوەیەک بۆ گۆڕانکاریی ڕۆژانە زیاد دەکات.",
+      "لە پەنجەرەی چڕدا، خاڵی سەرەکی کۆبوونەوەیە: ئەگەر سەرسوڕمانەکان سەربەخۆ بن گۆڕانکارییەکان کۆ دەبنەوە، بەڵام ئەگەر هاوکات بن (بۆ نموونە گەشەی بەهێز و هەڵاوسانی بەرز هەردووکیان بە واتای سوودی بەرزتر بن)، بڕگەی هاوکۆواری (Covariance)یش زیاد دەبێت. کاتێک دوو داتا لە یەک خولەکدا بڵاودەبنەوە، بازاڕ ناتوانێت کاردانەوە بۆ هەر کامیان بە جیا بکات و تەنها یەک بازدانی تێکەڵ دەبینێت.",
+      "«بۆ ئەو سیناریۆیەی ئەگەری زۆرە ئامادە بە و لەو سیناریۆیەشدا کە ئەگەری کەمە زیندوو بمێنە؛ پلاندانان بۆ یەکەمیان قازانج دروست دەکات و بۆ دووەمیان، داهاتوو.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: قازانجی ڕۆژی هەواڵ، بازدانە مەرجدارەکان و سووڕی گۆڕانکاریی ناڕاستەوخۆ",
+     "t": [
+      "ساوەر و ویڵسن (٢٠١٣) نیشانیان دا تێکڕای سوودی زیادەی پشکەکان لە ڕۆژانی ڕاگەیاندنی داتا گەورەکان لە ١٩٥٨ تا ٢٠٠٩ بەرامبەر ١١.٤ خاڵی بنەڕەتی بووە لە بەرامبەر ١.١ خاڵی بنەڕەتی لە ڕۆژانی تردا، زیاتر لە ٦٠ لەسەدی قازانجی مەترسیی ساڵانە لەم ڕۆژانەدا بەدەستهاتووە و ڕێژەی شارپ ١٠ هێندەیە.",
+      "ئەندەرسن، بۆڵەرسێف، دیبۆڵد و ڤێگا (٢٠٠٣) بۆیان دەرکەوت سەرسوڕمانەکانی هەواڵ بازدانی مەرجدار لە تێکڕادا دروست دەکەن و کاردانەوەکە نایەکسانە: هەواڵی خراپ کاریگەریی گەورەتری لە هەواڵی باش هەیە.",
+      "ئێدرینگتۆن و لی (١٩٩٦) نیشانیان دا گۆڕانکاریی ناڕاستەوخۆ پێش بڵاوکردنەوە، کاریگەریی چاوەڕوانکراوی هەواڵ لە خۆ دەگرێت و پاش بڵاوکردنەوە، بە نەهێشتنی ناڕوونی، کەمدەبێتەوە؛ ئەوان ئاراستەی گۆڕانکاریی ناڕاستەوخۆ بۆ دابەزین لە هەینییەکان و بەرزبوونەوە لە دووشەممەکاندا ڕاپۆرت کرد.",
+      "گۆرکایناک، ساک و سوانسۆن (٢٠٠٥) نیشانیان دا تەنانەت سوودە پێشینە درێژخایەنەکانیش بە بەشە چاوەڕواننەکراوەکانی زۆرێک لە داتا گەورەکان کاردانەوەی ماناداریان هەیە؛ کەواتە مەترسیی ڕووداو تەنها تایبەت بە پشکەکان نییە و بۆ قەواڵەکانیش دەگوازرێتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: بودجەی گۆڕانکاری بۆ کۆمەڵە هەواڵێک",
+     "t": [
+      "هەنگاوی یەکەم، گۆڕانکاریی ڕۆژانەی بنەڕەتی لە گۆڕانکاریی ناڕاستەوخۆی ساڵانە بە دابەشکردن بەسەر ڕەگی دووجای ژمارەی ڕۆژانی مامەڵەکردن بەدەست بهێنن. هەنگاوی دووەم، بۆ هەر بڵاوکردنەوەیەک لادانی پێوانەیی بازدانێک لەسەر بنەمای کاردانەوە مێژووییەکان بخەمڵێنن؛ بۆ نموونە، ڕاپۆرتێکی فرۆشی تاکەکەسی بەزۆری سوودی ٢ ساڵە و ١٠ ساڵە هەر کامیان نزیکەی ٣ خاڵی بنەڕەتی دەجوڵێنێت.",
+      "هەنگاوی سێیەم، هاوکاتبوونی سەرسوڕمانەکان دیاری بکەن و گۆڕانکاریی تێکەڵ بە بڕگەی هاوکۆواری دروست بکەن. هەنگاوی چوارەم، قەبارەی پۆزیسیۆن بە جۆرێک بچووک بکەنەوە کە زیانی یەک لادانی پێوانەیی لە ڕۆژی هەواڵدا لەگەڵ ڕۆژی ئاسایی یەکسان بمێنێتەوە. هەنگاوی پێنجەم، کۆفیێنتی نەختینەیی زیاد بکەن: لە بازاڕی تەنکی پشووەکاندا، جیاوازیی کڕین و فرۆشتن (Spread) کراوەتر و خلیسکانی داواکاریی بازاڕ زیاترە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: S&P 500 لە چوارشەممەی ٢٣ی کانوونی یەکەم",
+     "t": [
+      "بە VIX یەکسان بە ١٧.٠ و ڕەگی دووجای ٢٥٢ ڕۆژی مامەڵەکردن (١٥.٨٧)، گۆڕانکاریی ڕۆژانەی ناڕاستەوخۆ نزیکەی ١.٠٧ لەسەد و گۆڕانکاریی ڕۆژانەی بنەڕەتی ١.١٤٤٩یە.",
+      "وا دابنێ لادانی پێوانەیی بازدانی GDP یەکسان بە ٠.٤، PCE یەکسان بە ٠.٦ و کاڵا بەردەوامەکان ٠.٣ لەسەد بێت (خەمڵێنراو). بە دانانی سەربەخۆیی، گۆڕانکاریی ڕووداو ٠.٦١ە. ئەگەر هاوکاتبوونی سەرسوڕمانی GDP و PCE یەکسان بە ٠.٥ بێت (خەمڵێنراو)، ٠.٢٤ بۆی زیاد دەبێت و گۆڕانکاریی ڕووداو دەگاتە ٠.٨٥.",
+      "گۆڕانکاریی کۆی ڕۆژ ١.٩٩٤٩یە، واتە ١.٧٤٢ هێندەی ڕۆژی ئاسایی؛ بە دانانی سەربەخۆیی ئەم ڕێژەیە ١.٥٣٣ بوو. پشتگوێخستنی هاوکاتبوون، مەترسیی ڕۆژی هەواڵ کەمتر لە ڕاستی نیشان دەدات.",
+      "بۆ هەژماری خەمڵێنراوی ١٠٠٠٠ دۆلاری بە سەقفی زیانی یەک لادانی پێوانەیی ١٠٠ دۆلار، قەبارەی پۆزیسیۆن لە ڕۆژی ئاساییدا ٩٣٤٥.٧٩ دۆلارە. ڕەگی دووجای ١.٧٤٢ نزیکەی ١.٣٢یە؛ کەواتە گۆڕانکاریی ڕۆژی هەواڵ نزیکەی ١.٤١٢٤ لەسەد و پۆزیسیۆنی هاومەترسی ٧٠٨٠.١٥ دۆلار دەبێت، واتە نزیکەی ٢٤.٢٤ لەسەد بچووکتر."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "VIXی نزم پێش پەنجەرەی هەواڵ بە واتای مەترسیی کەم نییە؛ گۆڕانکاریی ناڕاستەوخۆ لەوانەیە کاریگەریی هەواڵەکان کەمتر لە ڕاستی نرخاندبێت و کاردانەوە بۆ هەواڵی خراپ گەورەتر لە هەواڵی باش بێت.",
+      "دانیشتنە کورتەکەی پێنجشەممە و پشووی هەینی واتە ئەگەر کاردانەوەی چوارشەممە بەردەوام بێت، دەرفەتی ڕێکخستن کەمە و کەلێنی نرخی پاش پشوو ئەگەرێکی زیاتری هەیە. داواکاریی بازاڕ لەم کاتانەدا دوورتر لە نرخی بینراو جێبەجێ دەبێت.",
+      "ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "هەموو بڵاوکراوەکانی پەنجەرەکەم بە کاتژمێری ورد لیست کردووە.",
+    "بڵاوکراوە هاوخولەکەکانم وەک یەک بازدانی تێکەڵ لەبەرچاو گرتووە.",
+    "هاوکاتبوونی سەرسوڕمانەکانم لە بودجەی گۆڕانکاریدا جێگیر کردووە.",
+    "قەبارەی پۆزیسیۆنم بۆ پاراستنی زیانی یەک لادانی پێوانەیی جێگیر ڕێکخستووە.",
+    "کاریگەریی دانیشتنە کورتەکە و پشووی پاش پەنجەرەکەم لێکۆڵینەوە لێ کردووە."
+   ],
+   "mistakes": [
+    "کۆکردنەوەی سادەی مەترسیی هەر هەواڵێک بەبێ سەرنجدان بە هاوکاتبوونیان.",
+    "پشت بەستن بە گۆڕانکاریی ناڕاستەوخۆی نزم وەک نیشانەی ئاسایش.",
+    "بەکارهێنانی داواکاریی بازاڕ لە کاتژمێرەکانی نەختینەیی کەمی پشووەکاندا.",
+    "لێکدانەوەی جیاواز بۆ دوو داتایەک کە لە یەک خولەکدا بڵاوکراونەتەوە."
+   ],
+   "terms": [
+    [
+     "Event Risk",
+     "گۆڕانکاریی زیادەی سوود بەهۆی بڵاوکردنەوەی هەواڵێک یان داتایەکی کات دیاریکراو."
+    ],
+    [
+     "Implied Volatility",
+     "گۆڕانکارییەک کە لە نرخی بژاردەی مامەڵە (Option) دەردەهێنرێت و چاوەڕوانیی بازاڕ لە گۆڕانکاریی داهاتوو نیشان دەدات."
+    ],
+    [
+     "Covariance Term",
+     "بڕگەیەک کە لە کۆی گۆڕانکاریی شۆکە هاوکاتەکان زیاد دەبێت و یەکسانە بە دوو هێندەی ئەنجامی لێکدانی هاوکاتبوون و لادانە پێوانەییەکان."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2119,5 +2283,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:07+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:14+00:00"
+  }
  }
 }

@@ -345,6 +345,89 @@
      "فاصلهٔ بازده صندوق با بازده شاخص یا قیمتی که قرار است دنبال کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Commodity and Futures ETFs: USO Tracking Error and Structural Changes Post-2020",
+   "dek": "Understand why a fund like USO does not hold physical oil and its returns can diverge significantly from the spot price of oil, what role the futures market structure (contango and backwardation) and rolling contracts play in this divergence, and what changed in the fund's structure after the 2020 crisis.",
+   "sections": [
+    {
+     "h": "Context: USO's 95% return versus oil's 45% growth",
+     "t": [
+      "A report in early December 2026 showed that the USO fund had a 95% return over one year, while spot WTI oil rose 45%, from $60 to $87; and over five years, USO returned 187% against a 25% average monthly growth for WTI. The primary factor was backwardation in the futures curve. The fund's largest position was the January 2027 contract with 37% of net assets and the February contract with 9%.",
+      "The market has been volatile in recent weeks: the January WTI contract fell $4.71 on December 11, settling at $77.20; FRED data recorded the spot price of WTI on December 15 at $77.73 with a one-month change of -15.47%. Brent closed at $93.9 on December 22, with a weekly change of 12.9%."
+     ]
+    },
+    {
+     "h": "Concept: Futures fund, rolling contracts, and the origin of tracking error",
+     "t": [
+      "USO holds futures contracts, not barrels of oil. Its benchmark contract is the nearest-to-maturity contract and, according to the prospectus, is rolled into the next contract over a five-day period starting from the first business day of each month. The prospectus states that the daily change in the net asset value per share may not correlate with the percentage change of the benchmark contract.",
+      "A futures fund's return has three components: spot price change, \"roll yield\" derived from the slope of the futures curve, and the return on cash collateral minus expenses. In contango, the further-dated contract is more expensive, and the fund buys fewer contracts with each roll; in backwardation, the opposite occurs. The prospectus warns that prolonged contango can have a significant negative impact on net asset value and total return.",
+      "Tracking error here is not a management error; it is a direct result of the instrument's structure."
+     ]
+    },
+    {
+     "h": "Research evidence: Futures curve, hedging pressure, and roll trades",
+     "t": [
+      "Erb and Harvey (2006, Financial Analysts Journal) showed that the average excess return of individual commodity futures contracts has historically been near zero, and the term structure of the curve and momentum were sources of above-average returns; with the caveat that past performance should not be extrapolated.",
+      "Bessembinder (1992, Review of Financial Studies) demonstrated that futures returns vary with the net position of hedgers and that \"hedging pressure\" determines the futures premium; meaning the slope of the curve, and consequently the roll yield, is a function of hedging supply and demand and is not constant.",
+      "Bessembinder, Carrion, Tuttle, and Venkataraman (2016, Journal of Financial Economics) examined large and predictable roll trades of a major ETF and found lower spreads, greater order book depth, and better price recovery on roll days, finding no evidence of systematic use of predatory strategies."
+     ]
+    },
+    {
+     "h": "Analytical framework: Structural changes post-2020 and implications for tracking",
+     "t": [
+      "In the spring of 2020, USO's clearing broker notified the fund that it could no longer hold positions in the benchmark contract, and the fund invested in other permitted contracts with longer maturities; the fund also executed a one-for-eight reverse stock split on April 28, 2020. The result is a multi-month structure: it now holds 16 positions, and only a portion of the assets are in the near-month contract.",
+      "The multi-month structure reduces sensitivity to the near-month contract; in backwardation, a portion of the roll yield is lost, and in contango, a portion of the loss is mitigated.",
+      "Before comparing USO to the spot price, calculate the curve slope between the near and next contracts.",
+      "Separate the annual cost: USO charges 0.6% annually on $1.86 billion in assets.",
+      "For multi-month horizons, do not compare the futures fund's return with the spot return; compare it with the theoretical roll yield of the same curve."
+     ]
+    },
+    {
+     "h": "Example using today's data: Roll yield in backwardation and contango",
+     "t": [
+      "Step 1 (Early December curve slope): The January near contract was $87 and February was near $86. Rolling from January to February creates an approximate monthly yield of 1.15%; if this slope remained constant, its annualized simple rate would be about 13.80%.",
+      "Step 2 (One-year tracking gap): USO's 95% return minus WTI spot's 45% growth is a 50 percentage point gap; the 45% figure is also consistent with the move from $60 to $87.",
+      "Step 3 (Hypothetical contango scenario): If the near contract is $70 and the next contract is $72 (hypothetical), with $100 of hypothetical capital, 1.4286 contracts are held before the roll and 1.3889 contracts after; the monthly roll loss is about 2.78% and its annualized simple rate is about 33.36%, even if the spot price remains constant.",
+      "Step 4 (Cost and recent change): The 0.6% fee on $1.86 billion is about $11.16 million per year. From the $87 near price in early December to the $77.20 settlement on December 11, the January contract fell about 11.26%; a reminder that backwardation does not guarantee price gains."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Roll yield is variable, and the curve slope can flip from backwardation to contango in a few weeks. The annualized simple calculations in steps 1 and 3 ignore compounding and slope changes. Exchange position limits and the clearing broker's decision, as seen in 2020, can also suddenly change the fund's structure.",
+      "Brent and WTI prices are recorded on different dates and should not be directly subtracted from each other. Also, USO's past performance, whether the 95% one-year or 187% five-year, is a product of the specific curve conditions during that period.",
+      "This material is not an evaluation of the fund or a recommendation to buy or sell it. This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have calculated the curve slope between the near and next contracts.",
+    "I have reviewed the fund's position composition across different maturities from its report.",
+    "I know the roll timing from the prospectus.",
+    "I have separated the annual cost and cash collateral return.",
+    "I have compared the fund's return with the theoretical roll yield, not the spot price."
+   ],
+   "mistakes": [
+    "Assuming that an oil ETF provides the return of the oil spot price.",
+    "Extrapolating the return of a backwardation period into the future.",
+    "Ignoring the fund's structural change post-2020 when comparing historical data.",
+    "Comparing Brent and WTI prices from different dates."
+   ],
+   "terms": [
+    [
+     "Roll Yield",
+     "The return obtained from replacing the expiring contract with the next contract and the price difference between the two."
+    ],
+    [
+     "Contango / Backwardation",
+     "A situation where the further-dated contract is progressively more expensive or cheaper than the near-month contract."
+    ],
+    [
+     "Tracking Error",
+     "The gap between the fund's return and the return of the index or price it is intended to track."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1502,5 +1585,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:07:26+00:00"
+  }
  }
 }

@@ -421,6 +421,172 @@
      "نسبت برداشت سالانه به ارزش سبد؛ پایداری آن معیار اصلی سنجش ریسک توالی است."
     ]
    ]
+  },
+  "en": {
+   "title": "Sequence-of-Returns Risk: The Impact of the Order of Losses on a Withdrawal Account",
+   "dek": "Learn why, in an account subject to regular withdrawals, two paths with identical returns but different sequences result in different final wealth, and how to quantify this risk by calculating step-by-step using the one-year return of the S&P 500.",
+   "sections": [
+    {
+     "h": "Context: A good year for the index, but volatility that has just subsided",
+     "t": [
+      "According to site data, the S&P 500 closed at 7349.16 on December 21; its one-year return was 8.48% and its one-week return was 5.22%. The VIX volatility index was 17.0 on the same day, but its one-month change is -52.63%; meaning that a month ago, the market was in a state of much greater fear.",
+      "For someone who only invests, the average return is what matters. But for an account from which regular withdrawals are made (a retirement account, an endowment fund, or a trader living off account withdrawals), the timing of losses is critical. Months like the last one, if they occur at the beginning of the withdrawal period, leave a lasting impact."
+     ]
+    },
+    {
+     "h": "Concept: Why the sequence of returns matters",
+     "t": [
+      "Sequence-of-Returns Risk is the danger that a bad return occurs at a particularly inopportune time. Without cash flow, the sequence of returns has no effect: a $1,000,000 portfolio that experiences a -50% return and a +100% return will reach the same balance regardless of the order.",
+      "However, when withdrawals are introduced, an early loss shrinks the capital at the lowest point, and the subsequent recovery is applied to a smaller base. In the Kitces example, a $500,000 withdrawal after a bad year completely depletes the portfolio to zero. This is why this risk is called sequence risk in retirement spending, and it is noted that even if short-term volatility leads to desired returns in the long run, it is not enough.",
+      "Sequence risk is a close relative of drawdown: drawdown is the decline from the historical peak of a variable, and maximum drawdown is its peak-to-trough decline over history. In a withdrawal account, the depth and timing of the decline together determine whether the account reaches the point of no return."
+     ]
+    },
+    {
+     "h": "Research Evidence: A real risk, but rarer than commonly thought",
+     "t": [
+      "Estrada (2020) shows with historical data that the sequence of returns can shift final wealth from over 4.1 times the initial portfolio to over 6.7 times, while the reverse sequence of the same returns depletes the portfolio. However, out of 91 periods examined, only four failed with a 4% withdrawal rate, meaning a failure rate of 4.4%, and he considers these periods victims of highly improbable sequences.",
+      "Clare et al. (2020) in the Journal of Retirement define sequence risk as the danger of a bad return occurring at an inopportune time and show that simple portfolios of stocks and bonds can have a very low probability of failure; meaning asset allocation and drawdown management rules are the primary tools for controlling this risk.",
+      "In quantitative literature, Grossman and Zhou (1993) derived an optimal investment policy that never loses more than a fixed percentage of the maximum wealth; in this policy, the weight of the risky asset is proportional to the \"surplus\" of current wealth over the allowed floor. Magdon-Ismail and Atiya have also linked maximum drawdown to average return and the Sharpe ratio.",
+      "Kitces reports that the correlation of the sustainable withdrawal rate with the actual returns of the first years peaks at 0.810 after 9 years; meaning the first decade of withdrawals is the sensitive window for this risk."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Monitoring a withdrawal account",
+     "t": [
+      "Measure the withdrawal rate relative to the current balance rather than absolute figures and set a review threshold; Estrada suggests that the sustainability of the withdrawal strategy should be periodically reviewed and adjusted if necessary.",
+      "Take the sensitive window seriously: Because the greatest impact is in the first years, reducing portfolio risk or keeping cash reserves at the beginning of the withdrawal period is more meaningful than reducing risk in the final years.",
+      "Apply the Grossman and Zhou style drawdown control rule: Link the weight of the risky asset to the distance of current wealth from the allowed floor so that risk is automatically reduced as the floor is approached.",
+      "Monitor implied volatility: A VIX jump like last month means the probability of bad sequences at the beginning of the period is higher, although the VIX itself is not a predictor of market direction."
+     ]
+    },
+    {
+     "h": "Example using today's data: Two sequences, one set of returns",
+     "t": [
+      "Step 1, Assumptions: A hypothetical $1,000,000 portfolio, a hypothetical fixed annual withdrawal of $40,000 at the beginning of each year, and two years of returns: one equal to the S&P 500 one-year return of 8.48%, and the other a hypothetical 20% loss. Without withdrawals, both sequences reach $1,000,000 multiplied by 0.8 multiplied by 1.0848, which is $867,840.",
+      "Step 2, Bad sequence (loss first): After the withdrawal, $960,000 remains, which becomes $768,000 after a 20% loss; after the second withdrawal, $728,000 remains, and with an 8.48% return, it reaches $789,734.4.",
+      "Step 3, Good sequence (gain first): $960,000 becomes $1,041,408 with an 8.48% return; after the second withdrawal, $1,001,408 remains, and with a 20% loss, $801,126.4 remains. The difference between the two paths is $11,392, which is about 1.42% of the final wealth of the good path, solely due to the sequence.",
+      "Step 4, Required recovery: A 20% loss requires a return of 20 divided by 80, multiplied by 100, which is 25% to return to the peak; and in the Kitces example, with a -50% return and a $500,000 withdrawal, $1,000,000 is first halved to $500,000 and then goes to zero."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "In two years, the effect seems small, but in the first ten years, it accumulates with consecutive withdrawals; research shows this same window has the highest correlation with withdrawal sustainability.",
+      "The opposite error is also common: excessive obsession. Estrada considers his final message to be that retirees should be aware of sequence risk but not become obsessed; excessively reducing risk can eliminate the return necessary for withdrawal sustainability.",
+      "Historical simulations are not a guarantee of the future, and results are sensitive to data, period, and costs. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the withdrawal rate relative to the current balance, not the initial balance.",
+    "Consider the first years of the withdrawal window as the riskiest period.",
+    "Set a drawdown threshold for reviewing withdrawals.",
+    "Evaluate the mix of stocks and bonds to reduce the probability of failure.",
+    "Monitor market implied volatility at the beginning of the withdrawal period."
+   ],
+   "mistakes": [
+    "Judging withdrawal sustainability solely based on average return.",
+    "Ignoring the return required for recovery after a deep loss.",
+    "Excessively reducing risk for fear of a bad sequence and missing out on necessary growth.",
+    "Fixed withdrawals without review after loss-making years."
+   ],
+   "terms": [
+    [
+     "Sequence-of-Returns Risk",
+     "The danger of a bad return occurring at an inopportune time, especially at the beginning of the withdrawal period."
+    ],
+    [
+     "Maximum Drawdown",
+     "The maximum peak-to-trough decline over the history of a portfolio or asset."
+    ],
+    [
+     "Withdrawal Rate",
+     "The ratio of annual withdrawal to portfolio value; its sustainability is the primary metric for assessing sequence risk."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ریسکی توالی بازدە: کاریگەریی ڕیزبەندی زیانەکان لەسەر هەژماری لە حالەتی ڕاکێشاندا",
+   "dek": "فێرببن بۆچی لە هەژمارێکدا کە ڕاکێشانی ڕێکوپێکی تێدا دەکرێت، دوو ڕێچکە بە بازدەی یەکسانەوە بەڵام بە ڕیزبەندی جیاوازەوە دەگەنە سەروەتێکی کۆتایی جیاواز، و چۆن ئەم ریسکە بە هەژمارکردنی هەنگاو بە هەنگاو لەسەر بازدەی یەک ساڵەی S&P 500 بە شێوەیەکی کمّی بسەنگێنن.",
+   "sections": [
+    {
+     "h": "بۆچونی بابەت: ساڵێکی باش بۆ شاخۆش, بەڵام دۆخێکی ناسەقامگیر کە تازە هێور بووەوە",
+     "t": [
+      "بەپێی داتای ماڵپەڕەکە، S&P 500 لە 21ی کانوونی یەکەم لەسەر 7349.16 یەکە داخرا؛ بازدەی یەک ساڵەی 8.48 کۆنت و بازدەی یەک هەفتەی 5.22 کۆنت بووە. شاخۆشی ناسەقامگیری VIX لە هەمان ڕۆژدا 17.0 بوو، بەڵام گۆڕانی یەک مانگەی -52.63 کۆنتە؛ واتە یەک مانگ لەمەوبەر بازاڕ لە دۆخێکی ترسدا زۆر زیاتر بوو.",
+      "بۆ کەسێک کە تەنها وەبەرهێنان دەکات، تێکڕای بازدە گرنگە. بەڵام بۆ هەژمارێک کە ڕاکێشانی ڕێکوپێکی تێدا دەکرێت (هەژماری خانەنشینی، سندوقی وەقف، یان مامەڵەکارێک کە تێچووی ژیان لە هەژمارەکە ڕادەکێشێت)، کاتی ڕوودانی زیان گرنگە. ئەو مانگانەی وەکو مانگی ڕابردوو، ئەگەر لە سەرەتای ماوەی ڕاکێشاندا ڕووبدەن، کاریگەرییەکی بەردەوام بەجێدەهێڵن."
+     ]
+    },
+    {
+     "h": "تێگەیشتن: بۆچی ڕیزبەندی بازدەکان گرنگ دەبێت",
+     "t": [
+      "ریسکی توالی بازدە (Sequence-of-Returns Risk) مەترسی ئەوەیە کە بازدەی خراپ لە کاتێکی زۆر نەگونجاودا ڕووبدات. بەبێ نەقدی، ڕیزبەندی بازدەکان هیچ کاریگەرییەکی نییە: سەبەتەیەکی 1000000 دۆلاری کە یەک جار -50 کۆنت و یەک جار +100 کۆنت بازدە وەربگرێت، بە هەر ڕیزبەندییەک بگاتە هەمان باڵانس.",
+      "بەڵام کاتێک ڕاکێشان دێتە ناوەوە، زیانی زووەوە سەرمایە لە نزمترین خاڵدا بچووک دەکاتەوە و چاکبوونەوەی دواتر لەسەر بناغەیەکی بچووکتر جێبەجێ دەبێت. لە نموونەی Kitces دا، ڕاکێشانی 500000 دۆلاری دوای ساڵی خراپ، سەبەتەکە بە تەواوی دەگەیەنێتە سفر. بەم هۆکارە ئەم ریسکەیان ناو ناوی ریسکی توالی لە خەرجکردنی سەردەمی خانەنشینیدا و گوتویانە تەنانەت ئەگەر ناسەقامگیری کورتخایەن لە درێژخایەندا بگاتە بازدەی دڵخواز، ئەوە بەشدار نییە.",
+      "ریسکی توالی خزمی نزیکی دابەزین لە لوتکە (Drawdown)یە: دابەزین لە لوتکە، کەمبوونەوەیە لە بەرزترین بڕی مێژوویی گۆڕاو و زۆرترین دابەزین، ئەوەی زۆرترینە لە درێژایی مێژوودا. لە هەژماری لە حالەتی ڕاکێشاندا، قووڵی و کاتی دابەزین پێکهاتەیان هەیە لەسەر ئەوەی کە ئایا هەژمارەکە دەگاتە خاڵی بێگەڕانەوە یان نە."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: ریسکێکی ڕاستەقینە، بەڵام دەگمەنتر لە بیرکردنەوەی باو",
+     "t": [
+      "Estrada (2020) بە داتا مێژووییەکان پیشان دەدات ڕیزبەندی بازدەکان دەتوانێت سەروەتی کۆتایی لە زیاتر لە 4.1 هێندەی سەبەتەی سەرەتایی تا زیاتر لە 6.7 هێندە بگوازێتەوە، لە کاتێکدا ڕیزبەندی پێچەوانەی هەمان بازدەکان سەبەتەکە بەتاڵ دەکات. لەگەڵ ئەوەشدا لە 91 ماوەی پشکنراودا، تەنها چوار ماوە بە ڕێژەی ڕاکێشانی 4 کۆنت شکستیان هێنا، واتە ڕێژەی شکستی 4.4 کۆنت، و ئەو ئەم ماوانە بە قوربانی توالییەکانی زۆر نەشیاو دەزانێت.",
+      "Clare و هاوکاران (2020) لە Journal of Retirement ریسکی توالی بە مەترسی ڕوودانی بازدەی خراپ لە کاتێکی نەگونجاودا پێناسە دەکەن و پیشان دەدەن سەبەتە ئاساییەکانی پشک و قەرزنامە دەتوانن ئەگەری شکستی زۆر نزمیان هەبێت؛ واتە تێکەڵەی دارایی و ڕێسای بەڕێوەبردنی دابەزین، ئامرازی سەرەکی کۆنتڕۆڵکردنی ئەم ریسکەیە.",
+      "لە ئەدەبیاتی کمّیدا، Grossman و Zhou (1993) سیاسەتێکی گونجاویان بۆ وەبەرهێنان دەرکرد کە هەرگیز زیاتر لە ڕێژەیەکی جێگیر لە زۆرترین سەروەت لەدەست نەدات؛ لەم سیاسەتەدا، کێشی دارایی پرمترس بەپێی \"زیادەی\" سەروەتی ئێستا لەسەر بنی ڕێگەپێدراو گونجاوە. Magdon-Ismail و Atiya ش زۆرترین دابەزینیان بە تێکڕای بازدە و ڕێژەی شارپ بەستووەتەوە.",
+      "Kitces ڕاگەیاندووە هاوکێشەی ڕێژەی ڕاکێشانی بەردەوام لەگەڵ بازدەی ڕاستەقینەی ساڵەکانی یەکەم، دوای 9 ساڵ دەگاتە لووتکەی 0.810؛ واتە دەیەی یەکەمی ڕاکێشان، پەنجەرەی هەستیاری ئەم ریسکەیە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چاودێریکردنی هەژماری لە حالەتی ڕاکێشان",
+     "t": [
+      "ڕێژەی ڕاکێشان بەجێگەی ژمارە ڕەهایەکان، بەراورد بە باڵانسی ئێستا هەڵسەنگێنن و ئاستانەیەکی پێداچوونەوە دیاری بکەن؛ Estrada پێشنیار دەکات بەردەوامی ستراتیژی ڕاکێشان بە شێوەی خولی پشکنی بکرێت و لە کاتی پێویستدا چاکبکرێتەوە.",
+      "پەنجەرەی هەستیار بە جددی بگرن: چونکە زۆرترین کاریگەری لە ساڵەکانی یەکەمدایە، کەمکردنەوەی ریسکی سەبەتە یاخود پاشەکەوتی نەقدی لە سەرەتای ماوەی ڕاکێشاندا مانادارترە لە کەمکردنەوەی ریسک لە ساڵەکانی کۆتاییدا.",
+      "ڕێسای کۆنتڕۆڵی دابەزین بە شێوازی Grossman و Zhou بەکاربهێنن: کێشی دارایی پرمترس بە مەودای سەروەتی ئێستا تا بنی ڕێگەپێدراو گرێ بدەن بۆ ئەوەی بە نزیکبوونەوە لە بن، ریسک خۆکار کەمببێتەوە.",
+      "ناسەقامگیری شاراوە چاودێری بکەن: بازدانی VIX وەکو مانگی ڕابردوو واتە ئەگەری توالی خراپ لە سەرەتای ماوەدا بەرزترە، هەرچەندە خودی VIX پێشبینی ئاراستەی بازاڕ نییە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: دوو ڕیزبەندی، یەک کۆمەڵە بازدە",
+     "t": [
+      "هەنگاو 1، گریمانەکان: سەبەتەی گریمانەیی 1000000 دۆلار، ڕاکێشانی ساڵانەی جێگیر گریمانەیی 40000 دۆلار لە سەرەتای هەموو ساڵێکدا، و دوو ساڵ بازدە: یەکێکیان یەکسانە بە بازدەی یەک ساڵەی S&P 500 واتە 8.48 کۆنت، و ئەوی تریان دابەزینی گریمانەیی 20 کۆنت. بێ ڕاکێشان، هەردوو ڕیزبەندی دەگەنە 1000000 لێکتردراوی 0.8 لێکتردراوی 1.0848، واتە 867840 دۆلار.",
+      "هەنگاو 2، ڕیزبەندی خراپ (یەکەم زیان): دوای ڕاکێشان 960000 دۆلار دەمێنێتەوە کە بە دابەزینی 20 کۆنتی دەبێتە 768000 دۆلار؛ دوای ڕاکێشانی دووەم 728000 دۆلار دەمێنێتەوە و بە بازدەی 8.48 کۆنت دەگاتە 789734.4 دۆلار.",
+      "هەنگاو 3، ڕیزبەندی باش (یەکەم سوود): 960000 دۆلار بە بازدەی 8.48 کۆنت دەبێتە 1041408 دۆلار؛ دوای ڕاکێشانی دووەم 1001408 دۆلار و بە دابەزینی 20 کۆنتی 801126.4 دۆلار دەمێنێتەوە. جیاوازی دوو ڕێچکە 11392 دۆلارە، واتە نزیکەی 1.42 کۆنتی سەروەتی کۆتایی ڕێچکەی باش، تەنها بەهۆی ڕیزبەندییەوە.",
+      "هەنگاو 4، چاکبوونەوەی پێویست: دابەزینی 20 کۆنتی بۆ گەڕانەوە بۆ لووتکە پێویستی بە بازدەی 20 دابەشکردن لەسەر 80، لێکتردراو لەسەر 100، واتە 25 کۆنت هەیە؛ و لە نموونەی Kitces دا، بە بازدەی -50 کۆنت و ڕاکێشانی 500000 دۆلار، 1000000 دۆلار سەرەتا نیوە دەبێت و دەگاتە 500000 دۆلار و پاشان بۆ سفر."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی ریسک و هەڵەکان کە دەبێت خۆیان لێ بەدوور بگرین",
+     "t": [
+      "لە دوو ساڵدا کاریگەرییەکە بچووک دەردەکەوێت، بەڵام لە دەیەی یەکەمدا بە ڕاکێشانە بەدوایەکداهاتووەکان کەڵەکە دەبێت؛ توێژینەوەکان پیشان دەدەن هەر ئەم پەنجەرەیە زۆرترین هاوکێشەی لەگەڵ بەردەوامی ڕاکێشاندا هەیە.",
+      "هەڵەی بەرانبەریش باوە: سەرسووڕمانی زۆر لە ڕادبەدەر. Estrada پەیامی کۆتایی خۆی بەوە دەزانێت کە خانەنشینکراوان دەبێت لە ریسکی توالی ئاگادار بن بەڵام تووشی سەرسووڕمانی نەبن؛ کەمکردنەوەی توندڕەوانەی ریسک دەتوانێت بازدەی پێویست بۆ بەردەوامی ڕاکێشان لەناو ببات.",
+      "شێواندنە مێژووییەکان زامنکردنی داهاتوو نیین و ئەنجامەکان هەستیارن بە داتا، ماوە و تێچوونەکان. ئەم بابەتە پەروەردەییە، ئامۆژگاری مالی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێژەی ڕاکێشان بەراورد بە باڵانسی ئێستا، نەک باڵانسی سەرەتایی، هەژمار بکەن.",
+    "پەنجەرەی ساڵەکانی یەکەمی ڕاکێشان بە پرمترسترین ماوە دابنێن.",
+    "ئاستانەی دابەزین لە لووتکە بۆ پێداچوونەوەی ڕاکێشان دیاری بکەن.",
+    "تێکەڵەی پشک و قەرزنامە بۆ کەمکردنەوەی ئەگەری شکست بسەنگێنن.",
+    "ناسەقامگیری شاراوەی بازاڕ لە سەرەتای ماوەی ڕاکێشاندا چاودێری بکەن."
+   ],
+   "mistakes": [
+    "دادوەریکردن لەسەر بەردەوامی ڕاکێشان تەنها لەسەر تێکڕای بازدە.",
+    "گوێنەدان بە بازدەی پێویست بۆ چاکبوونەوە دوای دابەزینی قووڵ.",
+    "کەمکردنەوەی توندڕەوانەی ریسک لە ترسی توالی خراپ و لەدەستدانی گەشەی پێویست.",
+    "ڕاکێشانی جێگیر بێ پێداچوونەوە دوای ساڵە زیانبەخشەکان."
+   ],
+   "terms": [
+    [
+     "Sequence-of-Returns Risk",
+     "مەترسی ڕوودانی بازدەی خراپ لە کاتێکی نەگونجاودا، بەتایبەت لە سەرەتای ماوەی ڕاکێشاندا."
+    ],
+    [
+     "Maximum Drawdown",
+     "زۆرترین دابەزین لە لووتکە لە درێژایی مێژووی سەبەتە یان داراییەک."
+    ],
+    [
+     "Withdrawal Rate",
+     "ڕێژەی ڕاکێشانی ساڵانە بۆ بەهای سەبەتە؛ بەردەوامییەکەی پێوەری سەرەکی هەڵسەنگاندنی ریسکی توالییە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1578,5 +1744,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:06:43+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:07:07+00:00"
+  }
  }
 }

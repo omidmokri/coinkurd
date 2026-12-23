@@ -386,6 +386,176 @@
      "میانگین نسبت قدرمطلق بازده روزانه به حجم دلاری معاملات؛ معیار اثر قیمتی معامله."
     ]
    ]
+  },
+  "en": {
+   "title": "Liquidity Risk Modeling in Long-Dated Futures Contracts",
+   "dek": "An educational guide on quantifying the two-layer liquidity risk in long-dated futures contracts—specifically, transaction costs in shallow markets and sudden variation margin requirements—using oil data from the week Brent jumped 12.9%.",
+   "sections": [
+    {
+     "h": "Context: The Brent jump and the spread between near and far contracts",
+     "t": [
+      "Brent closed at 93.9 USD on December 22, with a 3.63% one-day gain and a 12.9% weekly gain. According to FRED data, WTI oil was 77.73 USD on December 15 and 15.47% lower over the month. Such volatility is exactly the condition under which the liquidity of long-dated contracts is tested.",
+      "On December 21, the WTI January contract was at 81.58 USD, and the February contract, which is \"more actively traded,\" was at 81.09 USD. Previously, at the end of November, January Brent was 94.94 USD and the more active February contract was 90.46 USD, meaning a 4.48 USD spread between two consecutive months.",
+      "The magnitude of daily movements also serves as a warning: Brent fell 13.29% in a single session on April 8, and on December 11, it reached 84.77 USD, its lowest close since August, with a 6% drop. In early October, physical Brent traded more than 30 USD higher than futures.",
+      "The structure of funds also shows liquidity concentration in near months: the largest USO position was the January 2027 WTI contract with 37% of net assets, and the February contract with 9%."
+     ]
+    },
+    {
+     "h": "Concept: Market Liquidity and Funding Liquidity",
+     "t": [
+      "Liquidity risk in long-dated futures has two faces. First, \"Market Liquidity\": the cost of entry and exit, order book depth, and the price impact of each trade. Second, \"Funding Liquidity\": the ability to pay variation margin when the price moves against the position. Brunnermeier and Pedersen showed that these two reinforce each other and that margin requirements are destabilizing under certain conditions.",
+      "To measure market liquidity, the Amihud measure is simple and practical: the average ratio of the absolute daily return to the dollar volume of trades. The larger this ratio, the greater the price impact of each dollar traded. Amihud showed that expected illiquidity is positively related to excess returns, meaning a portion of the expected return is an \"illiquidity premium.\"",
+      "In the futures curve, this metric usually worsens with distance from the near month. Douran and Roon, in their review of the Metallgesellschaft case, write that longer-term instruments are \"completely illiquid\" and considered only the first 24 months as the range of easily tradable contracts."
+     ]
+    },
+    {
+     "h": "Research Evidence: Near-month hedging, liquidity premium, and margin costs",
+     "t": [
+      "Douran and Roon tested long-term oil futures and options hedging with short-term instruments and found that long-term tracking error is on average near zero; however, they emphasize that the liquidity of long-term contracts fluctuates due to various economic forces. Thus, the \"Stack and Roll\" strategy reduces price risk but transfers liquidity risk to the near month.",
+      "Kang, Rouwenhorst, and Tang showed that short-term position changes mainly come from the liquidity demand of non-commercial traders, and long-term changes come from the hedging demand of commercial traders, and these two components affect expected futures returns with opposite signs. Therefore, the liquidity provider in commodity futures is rewarded, and the demander pays the cost.",
+      "Mello and Parsons remind us that paying variation margin is a claim on scarce capital and thus hedging has a cost; however, the real source of this cost is credit risk, not the margin itself. From a risk management perspective, it is this claim on capital that can force a correct hedge into a forced liquidation during volatile days."
+     ]
+    },
+    {
+     "h": "Analytical Framework: The Two-Component Liquidity Cost Model",
+     "t": [
+      "First component, transaction cost: For each maturity, multiply the bid-ask spread by the position size and repeat for each roll. For contracts beyond the liquid range, assume this spread with a larger safety factor.",
+      "Second component, funding stress: Apply the worst historical one-day move to the notional value of the position to obtain the necessary variation margin on the worst day; then compare it with available cash reserves.",
+      "Third component, basis risk between the near and far month: If hedging is done with the near contract, the change in the spread between months (e.g., 4.48 USD between January and February Brent) directly changes the profit or loss of the hedge.",
+      "The model output is a simple table: transaction cost, worst-day margin, and sensitivity to the spread between months; all three must be estimated before entering a long-dated contract."
+     ]
+    },
+    {
+     "h": "Example using today's data: Hypothetical hedge of one million barrels",
+     "t": [
+      "Step 1, spread between months: In WTI, the January-February spread was 0.49 USD. In Brent at the end of November, the 4.48 USD spread was equivalent to 4.95% of the February contract price; meaning the slope of the beginning of the curve was very different in the two markets and at two different times.",
+      "Step 2, notional value: A hypothetical position of one million barrels at a Brent price of 93.9 USD has a value of 93,900,000 USD.",
+      "Step 3, funding stress: If a move equal to the 13.29% drop of April 8 (or an equal jump in the opposite direction of the position) occurs, the one-day variation margin would be 12,479,310 USD.",
+      "Step 4, transaction cost: With a hypothetical spread of 0.01 USD in the near month and 0.10 USD in the 24-month contract, the cost of one entry is 10,000 USD and 100,000 USD, respectively. If the near-month hedge is rolled every month for two years, each roll (closing and opening) costs 20,000 USD, totaling 480,000 USD for 24 rolls.",
+      "Step 5, result: In this hypothetical example, the transaction cost in both strategies is small compared to the worst-day margin; therefore, the dominant risk in long-dated futures is funding risk, not the spread. The ratio of the worst-day margin to the two-year roll cost is about 26 times."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "“A liquidity crisis is a reminder that value on paper and value you can sell are not the same thing; an asset with no buyer on a hard day is, on that day, just a number.” — Omid Dabbaghchi Mokri",
+      "Valuing a long-dated contract based on the last settlement price in a shallow market may differ significantly from the executable price; and the difference between physical Brent and futures (over 30 USD in October) shows that the reference price can also detach from delivery reality.",
+      "The coincidence of declining market liquidity and increasing margin requirements is the same self-reinforcing cycle described by Brunnermeier and Pedersen; build cash reserves for the worst historical day, not the average day. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the spread between consecutive months before choosing the hedge maturity.",
+    "Set the range of liquid contracts (e.g., the first 24 months) as the model boundary.",
+    "Apply the worst historical daily margin to the notional value of the position.",
+    "Sum the costs of all rolls, not just the initial entry.",
+    "Determine cash reserves based on the stress scenario, not average volatility."
+   ],
+   "mistakes": [
+    "Valuing a long-dated contract with a non-traded settlement price.",
+    "Ignoring basis risk between the near and far month in a stack-and-roll strategy.",
+    "Focusing on the spread and neglecting the sudden need for margin.",
+    "Assuming liquidity is constant during periods of stress."
+   ],
+   "terms": [
+    [
+     "Funding Liquidity",
+     "Ability to provide cash to pay margin and maintain the position during volatile days."
+    ],
+    [
+     "Stack and Roll",
+     "Hedging a long-term commitment by stacking near-month contracts and rolling them repeatedly."
+    ],
+    [
+     "Amihud Illiquidity",
+     "The average ratio of the absolute daily return to the dollar volume of trades; a measure of trade price impact."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلکردنی مەترسیی نەختینەیی لە گرێبەستەکانی داهاتووی ماوەدرێژ",
+   "dek": "فێرکاریی پێوانەکردنی دوو چینی مەترسیی نەختینەیی لە گرێبەستەکانی داهاتووی دوورمەودا، واتە تێچووی مامەڵە لە بازاڕی کەم‌قووڵ و پێویستیی لەناکاو بە پارەی بارمتە، بە بەکارهێنانی داتاکانی نەوت لەو هەفتەیەی برێنت ١٢.٩٪ بەرزبوونەوەی بەخۆیەوە بینی.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بازدانی برێنت و مەودای نێوان گرێبەستی نزیک و دوور",
+     "t": [
+      "برێنت لە ٢٢ی کانوونی یەکەم لەسەر ٩٣.٩ دۆلار داخرا؛ بە گەشەی ڕۆژانەی ٣.٦٣ و گەشەی هەفتانەی ١٢.٩٪. نەوتی WTI بەپێی داتای FRED لە ١٥ی کانوونی یەکەم ٧٧.٧٣ دۆلار بوو و لە ماوەی یەک مانگدا ١٥.٤٧٪ نزمتر بوو. ئەم جۆرە گۆڕانکارییە هەمان ئەو دۆخەیە کە نەختینەیی گرێبەستە دوورمەوداکانی تێدا تاقی دەکرێتەوە.",
+      "لە ٢١ی کانوونی یەکەم گرێبەستی کانوونی دووەمی WTI لەسەر ٨١.٥٨ دۆلار و گرێبەستی شوبات کە «بە چالاکتر مامەڵەی پێوە دەکرێت» لەسەر ٨١.٠٩ دۆلار بوو. پێشتر، لە کۆتایی تشرینی دووەم، برێنتی کانوونی دووەم ٩٤.٩٤ دۆلار و گرێبەستی چالاکتری شوبات ٩٠.٤٦ دۆلار بوو؛ واتە ٤.٤٨ دۆلار مەودا لە نێوان دوو مانگی بەدوای یەکدا.",
+      "گەورەیی جووڵە ڕۆژانەکانیش هۆشداری دەدات: برێنت لە ٨ی نیسان لە یەک دانیشتندا ١٣.٢٩٪ دابەزی و لە ١١ی کانوونی یەکەم بە دابەزینی ٦٪ گەیشتە ٨٤.٧٧ دۆلار، کە نزمترین ئاستی داخستن بوو لە ئابەوە. لە سەرەتای تشرینی یەکەم برێنتی فیزیکی زیاتر لە ٣٠ دۆلار بەرزتر لە گرێبەستی داهاتوو مامەڵەی پێوە کرا.",
+      "پێکهاتەی سندوقەکانیش چڕبوونەوەی نەختینەیی لە مانگە نزیکەکاندا نیشان دەدات: گەورەترین پۆزیشنی USO گرێبەستی WTI کانوونی دووەمی ٢٠٢٧ بوو بە ٣٧٪ی کۆی داراییەکان و گرێبەستی شوبات ٩٪."
+     ]
+    },
+    {
+     "h": "چەمک: نەختینەیی بازاڕ و نەختینەیی دابینکردنی دارایی",
+     "t": [
+      "مەترسیی نەختینەیی لە گرێبەستی داهاتووی دوورمەودادا دوو ڕووی هەیە. یەکەم «نەختینەیی بازاڕ» (Market Liquidity): تێچووی چوونەژوورەوە و دەرچوون، قووڵایی دەفتەری فەرمانەکان و کاریگەریی نرخی هەر مامەڵەیەک. دووەم «نەختینەیی دابینکردنی دارایی» (Funding Liquidity): توانای پێدانی پارەی بارمتەی گۆڕانکارییەکان (Variation Margin) کاتێک نرخ پێچەوانەی پۆزیشنی مامەڵەکە دەجووڵێت. برۆنەرمایەر و پدرسن نیشانیان دا کە ئەم دووانە یەکتر بەهێز دەکەن و پارەی بارمتە لە دۆخێکدا دەبێتە هۆی ناسەقامگیری.",
+      "بۆ پێوانەکردنی نەختینەیی بازاڕ، پێوەری ئامیهود سادە و بەکارهێنەرە: تێکڕای ڕێژەی ڕەهای گەڕانەوەی ڕۆژانە بەسەر قەبارەی دۆلاریی مامەڵەکاندا. هەرچەند ئەم ڕێژەیە گەورەتر بێت، کاریگەریی نرخی هەر دۆلارێک مامەڵە زیاترە. ئامیهود نیشانی دا کە نەبوونی نەختینەیی چاوەڕوانکراو پەیوەندییەکی ئەرێنی لەگەڵ گەڕانەوەی زیادەدا هەیە، واتە بەشێک لە گەڕانەوەی چاوەڕوانکراو «قەرەبووی نەبوونی نەختینەیی»یە.",
+      "لە چەماوەی داهاتوودا، ئەم پێوەرە بەزۆری بە دوورکەوتنەوە لە مانگی نزیک خراپتر دەبێت. دوران و ڕۆن لە پێداچوونەوەی دۆسیەی مێتاڵگێزێڵشافت دەنووسن ئامرازە درێژخایەنەکان «بە تەواوی بێ‌نەختینە»ن و تەنها ٢٤ مانگی یەکەمیان بە ماوەی گرێبەستە ئاسان مامەڵەپێکراوەکان دانا."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: پاراستن بە مانگی نزیک، قەرەبووی نەختینەیی و تێچووی پارەی بارمتە",
+     "t": [
+      "دوران و ڕۆن پاراستنی داهاتوو و بژاردەی مامەڵە درێژخایەنەکانی نەوتیان بە ئامرازە کورتخایەنەکان تاقی کردەوە و بۆیان دەرکەوت هەڵەی ڕێچکەگرتنی درێژخایەن بە تێکڕا نزیک بە سفرە؛ بەڵام جەخت دەکەنەوە کە نەختینەیی گرێبەستە درێژخایەنەکان بەهۆی هێزە ئابوورییە جۆراوجۆرەکانەوە دەگۆڕێت. کەواتە ستراتیژیی «کەڵەکە و نوێکردنەوە» (Stack and Roll) مەترسیی نرخ کەم دەکاتەوە، بەڵام مەترسیی نەختینەیی دەگوازێتەوە بۆ مانگی نزیک.",
+      "کانگ، ڕۆونهۆرست و تانگ نیشانیان دا کە گۆڕانکارییە کورتخایەنەکانی پۆزیشنەکان بەزۆری لە داواکاریی نەختینەیی مامەڵەکارانی ناتجاری و گۆڕانکارییە درێژخایەنەکان لە داواکاریی پاراستنی مەترسیی مامەڵەکارانی بازرگانییەوە دێت و ئەم دوو بەشە بە نیشانەی پێچەوانەوە کاریگەری لەسەر گەڕانەوەی چاوەڕوانکراوی داهاتوو دادەنێن. کەواتە دابینکەری نەختینەیی لە داهاتووی کاڵادا پاداشت وەردەگرێت و داواکاری نەختینەیی تێچووەکەی دەدات.",
+      "مێلۆ و پارسۆنز بیر دەخەنەوە کە پێدانی پارەی بارمتە داواکارییەکە لەسەر سەرمایەی کەم و هەر بۆیە پاراستنی مەترسی تێچووی هەیە؛ بەڵام سەرچاوەی ڕاستەقینەی ئەم تێچووە مەترسیی قەرزە، نەک خودی پارەی بارمتە. لە ڕوانگەی بەڕێوەبردنی مەترسییەوە، هەر ئەم داواکارییە لەسەر سەرمایەیە کە لە ڕۆژە پڕگۆڕانکارییەکاندا دەتوانێت پاراستنێکی دروست بەرەو داخستنی ناچاری ببات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: مۆدێلی دووبەشیی تێچووی نەختینەیی",
+     "t": [
+      "بەشی یەکەم، تێچووی مامەڵە: بۆ هەر وادەیەک، نیوەی مەودای کڕین و فرۆشتن لە قەبارەی پۆزیشنەکە بدەن و بۆ هەر نوێکردنەوەیەک دووبارەی بکەنەوە. لە گرێبەستەکانی دەرەوەی ماوەی نەختینەیی، ئەم نیوە مەودایە بە کۆفیسیێنتی سەلامەتیی گەورەتر دابنێن.",
+      "بەشی دووەم، گوشاری دابینکردنی دارایی: خراپترین جووڵەی ڕۆژانەی مێژوویی بخەنە سەر بەهای ئەسمیی پۆزیشنەکە تا پارەی بارمتەی گۆڕانکاریی پێویست لە خراپترین ڕۆژدا بەدەست بێت؛ پاشان بەراوردی بکەن لەگەڵ کۆگای نەختینەی بەردەست.",
+      "بەشی سێیەم، مەترسیی بنەما (Basis) لە نێوان مانگی نزیک و دوور: ئەگەر پاراستن بە گرێبەستی نزیک ئەنجام بدرێت، گۆڕانی مەودای مانگەکان (بۆ نموونە ٤.٤٨ دۆلار لە نێوان کانوونی دووەم و شوباتی برێنت) ڕاستەوخۆ قازانج یان زیانی پاراستنەکە دەگۆڕێت.",
+      "دەرەنجامی مۆدێلەکە خشتەیەکی سادەیە: تێچووی مامەڵە، پارەی بارمتەی خراپترین ڕۆژ و هەستیاری بە مەودای مانگەکان؛ هەرسێکیان دەبێت پێش چوونەژوورەوە بۆ گرێبەستی دوورمەودا مەزەندە بکرێن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پاراستنی گریمانەیی یەک ملیۆن بەرمیل",
+     "t": [
+      "هەنگاوی ١، مەودای مانگەکان: لە WTI مەودای کانوونی دووەم و شوبات ٠.٤٩ دۆلار بوو. لە برێنتی کۆتایی تشرینی دووەم مەودای ٤.٤٨ دۆلاری بەرامبەر بوو بە ٤.٩٥٪ی نرخی گرێبەستی شوبات؛ واتە لێژیی سەرەتای چەماوەکە لە دوو بازاڕ و دوو کاتدا زۆر جیاواز بوو.",
+      "هەنگاوی ٢، بەهای ئەسمی: پۆزیشنی گریمانەیی یەک ملیۆن بەرمیل بە نرخی برێنتی ٩٣.٩ دۆلار بەهایەکی یەکسان بە ٩٣٩٠٠٠٠٠ دۆلاری هەیە.",
+      "هەنگاوی ٣، گوشاری دابینکردنی دارایی: ئەگەر جووڵەیەک بە قەبارەی دابەزینی ١٣.٢٩٪ی ٨ی نیسان (یان بازدانێک بە هەمان قەبارە لە پێچەوانەی پۆزیشنەکە) ڕووبدات، پارەی بارمتەی گۆڕانکاریی ڕۆژانە ١٢٤٧٩٣١٠ دۆلار دەبێت.",
+      "هەنگاوی ٤، تێچووی مامەڵە: بە نیوە مەودای گریمانەیی ٠.٠١ دۆلار لە مانگی نزیک و ٠.١٠ دۆلار لە گرێبەستی ٢٤ مانگە، تێچووی یەک جار چوونەژوورەوە بە ڕیز ١٠٠٠٠ و ١٠٠٠٠٠ دۆلارە. ئەگەر پاراستنی مانگی نزیک بۆ دوو ساڵ هەر مانگێک نوێ بکرێتەوە، هەر نوێکردنەوەیەک (داخستن و کردنەوە) ٢٠٠٠٠ دۆلار و کۆی ٢٤ نوێکردنەوە ٤٨٠٠٠٠ دۆلار دەبێت.",
+      "هەنگاوی ٥، ئەنجام: لەم نموونە گریمانەییەدا، تێچووی مامەڵە لە هەردوو ستراتیژییەکەدا بەرامبەر بە پارەی بارمتەی خراپترین ڕۆژ بچووکە؛ کەواتە مەترسیی زاڵ لە داهاتووی دوورمەودادا، مەترسیی دابینکردنی داراییە نەک سپرێد. ڕێژەی پارەی بارمتەی خراپترین ڕۆژ بۆ تێچووی نوێکردنەوەی دووساڵە نزیکەی ٢٦ هێندەیە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "«قەیرانی شلەیی بیرت دەخاتەوە کە بەهای سەر کاغەز و بەهای فرۆشراو یەک نین؛ سامانێک لە ڕۆژی تەنگانەدا کڕیاری نەبێت، لەو ڕۆژەدا تەنها ژمارەیەکە.» — ئومێد دەباغچی مکری",
+      "نرخاندنی گرێبەستی دوورمەودا لەسەر بنەمای دوایین نرخی یەکلاکردنەوە، لە بازاڕی کەم‌قووڵدا لەوانەیە لەگەڵ نرخی جێبەجێکراو مەودایەکی زۆری هەبێت؛ و جیاوازیی برێنتی فیزیکی و داهاتوو (زیاتر لە ٣٠ دۆلار لە تشرینی یەکەم) نیشان دەدات کە نرخی بنەمایی دەتوانێت لە واقیعی ڕادەستکردن جیاببێتەوە.",
+      "هاوکاتبوونی دابەزینی نەختینەیی بازاڕ و بەرزبوونەوەی پارەی بارمتە، هەمان سووڕی خۆبەهێزکەرە کە برۆنەرمایەر و پدرسن باسیان کردووە؛ کۆگای نەختینە بۆ خراپترین ڕۆژی مێژوویی دروست بکەن نەک ڕۆژی مامناوەند. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "مەودای مانگە بەدوای یەکەکان پێش هەڵبژاردنی وادەی پاراستن حیساب بکەن.",
+    "ماوەی گرێبەستە نەختینەییەکان (بۆ نموونە ٢٤ مانگی یەکەم) بکەنە سنووری مۆدێلەکە.",
+    "پارەی بارمتەی خراپترین ڕۆژی مێژوویی بخەنە سەر بەهای ئەسمیی پۆزیشنەکە.",
+    "تێچووی هەموو نوێکردنەوەکان کۆ بکەنەوە، نەک تەنها چوونەژوورەوەی سەرەتایی.",
+    "کۆگای نەختینە بە سیناریۆی گوشار دیاری بکەن، نەک تێکڕای گۆڕانکاری."
+   ],
+   "mistakes": [
+    "نرخاندنی گرێبەستی دوورمەودا بە نرخی یەکلاکردنەوەی بێ‌مامەڵە.",
+    "پشتگوێخستنی مەترسیی بنەما لە نێوان مانگی نزیک و دوور لە ستراتیژیی کەڵەکە و نوێکردنەوە.",
+    "چڕبوونەوە لەسەر سپرێد و غەفڵەت لە پێویستیی لەناکاو بە پارەی بارمتە.",
+    "گریمانەی جێگیریی نەختینەیی لە ماوەکانی گوشاردا."
+   ],
+   "terms": [
+    [
+     "Funding Liquidity",
+     "توانای دابینکردنی پارەی نەختینە بۆ پێدانی پارەی بارمتە و هێشتنەوەی پۆزیشنەکە لە ڕۆژە پڕگۆڕانکارییەکاندا."
+    ],
+    [
+     "Stack and Roll",
+     "پاراستنی پابەندیی درێژخایەن بە کەڵەکەکردنی گرێبەستە نزیکەکان و نوێکردنەوەی بەردەوامیان."
+    ],
+    [
+     "Amihud Illiquidity",
+     "تێکڕای ڕێژەی ڕەهای گەڕانەوەی ڕۆژانە بەسەر قەبارەی دۆلاریی مامەڵەکاندا؛ پێوەری کاریگەریی نرخی مامەڵە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1587,5 +1757,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:13+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:19+00:00"
+  }
  }
 }

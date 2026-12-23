@@ -388,6 +388,182 @@
      "توجه محدود سرمایه‌گذاران که واکنش فوری به خبر را کم و واکنش تأخیری را زیاد می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Quarterly Earnings Reports and Drift in Analyst-Uncovered Companies",
+   "dek": "Understand why Post-Earnings-Announcement Drift (PEAD) takes a different form in companies without analyst coverage, how to measure earnings surprises using a time-series model without consensus forecasts, and why transaction costs in illiquid stocks consume a large portion of the paper profits from this anomaly.",
+   "sections": [
+    {
+     "h": "Context: Micron and Nike; Reactions that did not align with the surprise",
+     "t": [
+      "On December 17, 2026, Micron reported quarterly revenue of 63.61 billion USD against an expectation of 62.16 billion USD and adjusted earnings per share (EPS) of 39.93 USD against 38.44 USD. Despite this positive surprise, the stock, which had closed just under 860 USD in the regular session, fell about 8% to near 790 USD after-hours.",
+      "A day later, Nike, with revenue of 11.02 billion USD—about 100 million USD below consensus—and EPS of 0.37 USD, 0.01 USD below expectations, fell 2.7% in pre-market trading; meanwhile, the options market had priced in an 8.29% move. Both companies have dozens of analysts, and their news is priced in minutes.",
+      "But a large part of the market is not like this. According to the site's data, the Russell 2000 closed at 2695.66 on December 21 with a one-year return of 7.49% against 8.48% for the S&P 500. Among small-cap companies, many have no analysts, and the question is how quickly the market absorbs their earnings news."
+     ]
+    },
+    {
+     "h": "Concept: Post-Earnings-Announcement Drift and the absence of a consensus benchmark",
+     "t": [
+      "Post-Earnings-Announcement Drift (PEAD) is the tendency of a stock's cumulative abnormal return to continue moving in the direction of the earnings surprise for several weeks after the announcement. There are two competing interpretations: delayed price reaction to information or a risk premium that models have not correctly adjusted for.",
+      "In a company without analyst coverage, there is no consensus forecast, and the surprise must be measured using a time-series model; the most common is Standardized Unexpected Earnings (SUE): the current quarter's earnings minus the earnings of the same quarter last year, divided by the standard deviation of these past seasonal changes. The absence of an analyst means both the surprise metric is noisier and the information transmission channel to investors is slower."
+     ]
+    },
+    {
+     "h": "Empirical Research: Limited attention, analyst coverage, and transaction costs",
+     "t": [
+      "Hong, Lim, and Stein showed that while holding firm size constant, momentum strategies work particularly well in stocks with low analyst coverage, and this effect is much stronger for stocks that were losers in the past; meaning bad news spreads more slowly in low-coverage companies.",
+      "Livnat and Mendenhall (2006) found that the drift is significantly larger when the surprise is measured using I/B/E/S analyst forecasts than when using the Compustat time-series model; therefore, for a company without an analyst, the inevitable time-series metric loses part of the signal.",
+      "DellaVigna and Pollet showed that for Friday announcements, the delayed reaction is 60% of the total reaction versus 40% on other days, and abnormal volume is 10% lower. Hirshleifer, Lim, and Teoh also showed that when more companies announce earnings on the same day, the immediate reaction is weaker and the drift is stronger. A company without an analyst is effectively always in a state of low attention.",
+      "However, Chordia et al. (2009) showed that the drift occurs mainly in very illiquid stocks: the monthly return of a high-surprise buy and low-surprise sell strategy was 0.04% in the most liquid stocks and 2.43% in the least liquid stocks, and transaction costs absorbed 70% to 100% of the paper profits."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Measuring drift in a world without consensus",
+     "t": [
+      "Construct the surprise using seasonal SUE and a window of at least several years of changes, and supplement it with revenue growth and profit margins to reduce the noise of a non-recurring item.",
+      "Bivariate the sample based on the number of analysts (zero, one to two, three or more) and size to separate the coverage effect from the size effect; this is the same design as Hong, Lim, and Stein.",
+      "Record the day and the congestion of announcements as a control variable: Friday announcements and days full of reports have more drift.",
+      "Report the abnormal return net of estimated spread costs and price impact; in illiquid stocks without coverage, this step determines the result."
+     ]
+    },
+    {
+     "h": "Example using today's data: Micron's surprise and the SUE of a hypothetical small company",
+     "t": [
+      "Step 1, Micron's surprise with consensus: The EPS difference of 1.49 USD is equivalent to 3.88% of expectations, and the revenue surprise is 2.33%.",
+      "Step 2, reaction: The drop from about 860 to 790 USD is equal to 8.14%; a negative reaction to a positive surprise. For Nike, the 2.7% pre-market drop was only about 0.33 times the 8.29% implied move. This shows that for highly covered companies, the market mainly reacts to guidance and expectations beyond consensus.",
+      "Step 3, SUE of a company without an analyst (hypothetical): EPS of 0.42 USD against 0.30 USD in the same quarter last year, with a standard deviation of 0.05 USD for past seasonal changes; the SUE is 2.4, which usually places it in the top decile of surprises.",
+      "Step 4, delayed reaction share: If the total reaction to this news is 5% (hypothetical), with the ratios of DellaVigna and Pollet, the delayed portion is 3% on a Friday announcement and 2% on other days.",
+      "Step 5, cost test: The 2.43% monthly return in the least liquid stocks reaches 0.73% with a 70% cost absorption and zero with 100% absorption."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The time-series metric becomes extremely noisy in small companies with non-recurring items, changes in accounting methods, or variable seasonality; a high SUE may only be the result of a one-time item.",
+      "Paper drift in very illiquid stocks may not be practically achievable after accounting for spreads, price impact, and short-selling constraints.",
+      "The sample without analysts has survivorship and entry bias; companies that later receive coverage are different from the rest. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record the number of analysts for each company at the date of the announcement, not today.",
+    "Measure the surprise with time-series SUE and confirm it with revenue.",
+    "Control for the day of the week and the number of simultaneous announcements.",
+    "Report returns net of transaction costs.",
+    "Separate the size effect from the coverage effect."
+   ],
+   "mistakes": [
+    "Directly comparing drift with the consensus metric and the unadjusted time-series metric.",
+    "Generalizing the reaction of large, highly covered companies to small, analyst-uncovered companies.",
+    "Ignoring transaction costs in illiquid stocks.",
+    "Reading a high SUE without checking for one-time items."
+   ],
+   "terms": [
+    [
+     "PEAD",
+     "The drift of a stock's abnormal return in the direction of the earnings surprise over several weeks following the announcement."
+    ],
+    [
+     "SUE",
+     "Standardized Unexpected Earnings; the change in earnings relative to the same quarter last year divided by the standard deviation of these changes."
+    ],
+    [
+     "Analyst Coverage",
+     "The number of analysts who publish earnings forecasts for a company."
+    ],
+    [
+     "Investor Inattention",
+     "Limited investor attention that reduces the immediate reaction to news and increases the delayed reaction."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ڕاپۆرتەکانی قازانجی وەرزی و لێشاوی کاردانەوە لە کۆمپانیاکانی بێ پۆششی شیکارکار",
+   "dek": "تێبگە کە بۆچی لێشاوی نرخ دوای ڕاگەیاندنی قازانج (PEAD) لەو کۆمپانیایانەی کە شیکارکار پۆششیان ناکات شێوازێکی جیاوازی هەیە، چۆن بەبێ پێشبینی کۆدەنگی، سەرسوڕمانی قازانج بە مۆدێلی زنجیرەی کاتی بپێویت و بۆچی تێچووی مامەڵە لە پشکە کەم-نەقدەکاندا بەشێکی گەورەی قازانجی کاغەزی ئەم نائاساییبوونە دەخوات.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: Micron و Nike؛ ئەو کاردانەوانەی لەگەڵ سەرسوڕماندا هاوتەریب نەبوون",
+     "t": [
+      "کۆمپانیای Micron لە ١٧ی کانوونی یەکەمی ٢٠٢٦ داهاتی وەرزیی ٦٣.٦١ ملیار دۆلار بەرامبەر بە چاوەڕوانی ٦٢.١٦ ملیار دۆلار و قازانجی هەر پشکێکی ڕێکخراوی ٣٩.٩٣ دۆلار بەرامبەر بە ٣٨.٤٤ دۆلار ڕاگەیاند. سەرەڕای ئەم سەرسوڕمانە ئەرێنییە، پشکەکە کە لە دانیشتنی ئاساییدا کەمێک کەمتر لە ٨٦٠ دۆلار داخرا بوو، دوای بازاڕ نزیکەی ٨٪ تا نزیکەی ٧٩٠ دۆلار دابەزی.",
+      "ڕۆژێک دواتر Nike بە داهاتی ١١.٠٢ ملیار دۆلار، نزیکەی ١٠٠ ملیۆن دۆلار کەمتر لە کۆدەنگی، و قازانجی هەر پشکێک ٠.٣٧ دۆلار، ٠.٠١ دۆلار کەمتر لە چاوەڕوانی، لە پێش-بازاڕدا ٢.٧٪ دابەزی؛ لە کاتێکدا بازاڕی بژاردەی مامەڵە جووڵەیەکی ٨.٢٩٪ی نرخاندبوو. ئەم دوو کۆمپانیایە هەر کامیان دەیان شیکارکاریان هەیە و هەواڵەکەیان لە چەند خولەکێکدا نرخاندنی بۆ دەکرێت.",
+      "بەڵام بەشێکی گەورەی بازاڕ بەو شێوەیە نییە. بەپێی داتای ماڵپەڕەکە، Russell 2000 لە ٢١ی کانوونی یەکەم لەسەر ٢٦٩٥.٦٦ داخرا بە گەڕانەوەی ساڵانەی ٧.٤٩٪ بەرامبەر بە ٨.٤٨٪ی S&P 500. لە نێوان کۆمپانیا بچووکەکاندا، زۆربەیان هیچ شیکارکارێکیان نییە و پرسیارەکە ئەوەیە بازاڕ بە چ خێراییەک هەواڵی قازانجی ئەوان هەڵدەمژێت."
+     ]
+    },
+    {
+     "h": "چەمک: لێشاوی دوای ڕاگەیاندنی قازانج و نەبوونی پێوەری کۆدەنگی",
+     "t": [
+      "لێشاوی نرخ دوای ڕاگەیاندنی قازانج (Post-Earnings-Announcement Drift) بریتییە لە ئارەزووی گەڕانەوەی نائاسایی کۆکراوەی پشک بۆ بەردەوامبوونی جووڵە لە ئاڕاستەی سەرسوڕمانی قازانج، تا چەند هەفتەیەک دوای ڕاگەیاندنەکە. دوو لێکدانەوەی ڕکابەر هەیە: کاردانەوەی دواکەوتووی نرخ بەرامبەر بە زانیارییەکان یان تەنها مەترسییەک کە مۆدێلەکان بە دروستی ڕێکیان نەکردووە.",
+      "لە کۆمپانیای بێ پۆششی شیکارکاردا، پێشبینی کۆدەنگی بوونی نییە و سەرسوڕمان دەبێت بە مۆدێلی زنجیرەی کاتی بپێورێت؛ باوترینیان، سەرسوڕمانی ستانداردکراوی قازانج (SUE)یە: قازانجی وەرز کەمکردنی قازانجی هەمان وەرزی ساڵی پێشوو، دابەشکردن بەسەر لادانی پێوانەیی ئەم گۆڕانکارییە وەرزییانە لە ڕابردوودا. نەبوونی شیکارکار واتە هەم پێوەری سەرسوڕمانەکە پڕ لە نویزە و هەم کەناڵی گواستنەوەی زانیاری بۆ وەبەرهێنەران خاوترە."
+     ]
+    },
+    {
+     "h": "توێژینەوە ئەزموونییەکان: سەرنجی سنووردار، پۆششی شیکارکار و تێچووی مامەڵە",
+     "t": [
+      "Hong، Lim و Stein نیشانیان دا بە جێگیر هێشتنی قەبارەی کۆمپانیا، ستراتیژییەکانی مۆمێنتۆم لەو پشکانەی پۆششی شیکارکاری کەمیان هەیە بەتایبەتی باش کار دەکەن و ئەم کاریگەرییە بۆ ئەو پشکانەی لە ڕابردوودا دۆڕاو بوون زۆر بەهێزترە؛ واتە هەواڵی خراپ لە کۆمپانیا کەم-پۆشراوەکاندا خاوتر بڵاو دەبێتەوە.",
+      "Livnat و Mendenhall (2006) بۆیان دەرکەوت لێشاو کاتێک سەرسوڕمان بە پێشبینی شیکارکارانی I/B/E/S دەپێورێت بە شێوەیەکی بەرچاو گەورەترە لەو کاتەی لە مۆدێلی زنجیرەی کاتی Compustat بەکاردێت؛ کەواتە بۆ کۆمپانیای بێ شیکارکار، پێوەری ناچاریی زنجیرەی کاتی، بەشێک لە سیگناڵەکە لەدەست دەدات.",
+      "DellaVigna و Pollet نیشانیان دا لە ڕاگەیاندنەکانی ڕۆژی هەینیدا، پشک کاردانەوەی دواکەوتووی لە کۆی کاردانەوەکە ٦٠٪ە بەرامبەر بە ٤٠٪ لە ڕۆژەکانی تردا، و قەبارەی نائاسایی ١٠٪ کەمترە. Hirshleifer، Lim و Teoh هەروەها نیشانیان دا کاتێک کۆمپانیای زیاتر لە ڕۆژێکدا قازانج ڕادەگەیەنن، کاردانەوەی دەستبەجێ لاوازتر و لێشاو بەهێزترە. کۆمپانیای بێ شیکارکار لە کرداردا هەمیشە لە دۆخی سەرنجی کەمدا دەبێت.",
+      "بەڵام Chordia و هاوکارانی (2009) نیشانیان دا لێشاو بە پلەی یەکەم لە پشکە زۆر کەم-نەقدەکاندا ڕوودەدات: گەڕانەوەی مانگانەی ستراتیژی کڕینی سەرسوڕمانی بەرز و فرۆشتنی سەرسوڕمانی نزم ٠.٠٤٪ بوو لە نەقدترین و ٢.٤٣٪ لە کەم-نەقدترین پشکەکاندا، و تێچووی مامەڵە ٧٠ تا ١٠٠٪ی قازانجی کاغەزی دەمژی."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێوانی لێشاو لە جیهانی بێ کۆدەنگیدا",
+     "t": [
+      "سەرسوڕمان بە SUEی وەرزی و پەنجەرەی لانیکەم چەند ساڵ گۆڕانکاری دروست بکە و بە گەشەی داهات و حاشییەی قازانج تەواوی بکە تا نویزی یەک خاڵی نا-دووبارەبووەوە کەم ببێتەوە.",
+      "نموونەکە لەسەر بنەمای ژمارەی شیکارکار (سفر، یەک تا دوو، سێ بۆ سەرەوە) و قەبارە دوو ڕەهەندی بکە تا کاریگەری پۆشش لە کاریگەری قەبارە جیا ببێتەوە؛ ئەمە هەمان دیزاینی Hong، Lim و Steinە.",
+      "ڕۆژ و قەرەباڵغیی ڕاگەیاندن وەک گۆڕاوی کۆنتڕۆڵ تۆمار بکە: ڕاگەیاندنی هەینی و ڕۆژە پڕ لە ڕاپۆرتەکان، لێشاوی زیاتریان هەیە.",
+      "گەڕانەوەی نائاسایی بە خاوێنی لە تێچووی مەزەندەکراوی سپرێد و کاریگەری نرخی ڕاپۆرت بکە؛ لە پشکە کەم-نەقدەکانی بێ پۆششدا، ئەم هەنگاوە ئەنجامەکە دیاری دەکات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: سەرسوڕمانی Micron و SUEی کۆمپانیایەکی بچووکی خەیاڵی",
+     "t": [
+      "هەنگاوی ١، سەرسوڕمانی Micron بە کۆدەنگی: جیاوازی قازانجی هەر پشک ١.٤٩ دۆلار بەرامبەر بە ٣.٨٨٪ی چاوەڕوانی و سەرسوڕمانی داهات ٢.٣٣٪ە.",
+      "هەنگاوی ٢، کاردانەوە: دابەزین لە نزیکەی ٨٦٠ بۆ ٧٩٠ دۆلار یەکسانە بە ٨.١٤٪؛ کاردانەوەیەکی نەرێنی بۆ سەرسوڕمانێکی ئەرێنی. بۆ Nike، دابەزینی ٢.٧٪ی پێش-بازاڕ تەنها نزیکەی ٠.٣٣ هێندەی جووڵەی چاوەڕوانکراوی ٨.٢٩٪ بوو. ئەمە نیشان دەدات بۆ کۆمپانیا پڕ-پۆشراوەکان، بازاڕ بە پلەی یەکەم بە ڕێنمایی و چاوەڕوانییەکان زیاتر لە کۆدەنگی کاردانەوەی دەبێت.",
+      "هەنگاوی ٣، SUEی کۆمپانیای بێ شیکارکار (خەیاڵی): قازانجی هەر پشک ٠.٤٢ دۆلار بەرامبەر بە ٠.٣٠ دۆلاری هەمان وەرزی ساڵی پێشوو، بە لادانی پێوانەیی ٠.٠٥ دۆلار بۆ گۆڕانکارییە وەرزییەکانی ڕابردوو؛ SUE یەکسانە بە ٢.٤ کە بەزۆری لە دەیەی سەرەوەی سەرسوڕماندا جێگیر دەبێت.",
+      "هەنگاوی ٤، پشکی کاردانەوەی دواکەوتوو: ئەگەر کاردانەوەی کۆی ئەم هەواڵە ٥٪ بێت (خەیاڵی)، بە ڕێژەکانی DellaVigna و Pollet بەشی دواکەوتوو لە ڕاگەیاندنی هەینیدا ٣٪ و لە ڕۆژەکانی تردا ٢٪ە.",
+      "هەنگاوی ٥، تاقیکردنەوەی تێچوو: گەڕانەوەی مانگانەی ٢.٤٣٪ لە کەم-نەقدترین پشکەکاندا، بە مژینی ٧٠٪ی تێچوو دەبێتە ٠.٧٣٪ و بە مژینی ١٠٠٪ی دەبێتە سفر."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان دوور بکەویتەوە",
+     "t": [
+      "پێوەری زنجیرەی کاتی لە کۆمپانیا بچووکەکاندا بە خاڵە نا-دووبارەبووەوەکان، گۆڕینی شێوازی ژمێریاری یان وەرزیبوونی گۆڕاو بە توندی پڕ لە نویز دەبێت؛ SUEی بەرز لەوانەیە تەنها بەرهەمی خاڵێکی یەکجارەکی بێت.",
+      "لێشاوی کاغەزی لە پشکە زۆر کەم-نەقدەکاندا لەوانەیە دوای سپرێد، کاریگەری نرخ و سنووردارکردنی فرۆشتنی قەرزکراو بە کردەوە بەدەستهێنراو نەبێت.",
+      "نموونەی بێ شیکارکار سووگیری مانەوە و چوونەژوورەوەی هەیە؛ ئەو کۆمپانیایانەی دواتر پۆشش وەردەگرن لەگەڵ ئەوانی تر جیاوازن. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ژمارەی شیکارکاری هەر کۆمپانیایەک لە مێژووی ڕاگەیاندن، نەک ئەمڕۆ، تۆمار بکە.",
+    "سەرسوڕمان بە SUEی زنجیرەی کاتی بپێوە و بە داهات پشتڕاستی بکەرەوە.",
+    "ڕۆژی هەفتە و ژمارەی ڕاگەیاندنە هاوکاتەکان کۆنتڕۆڵ بکە.",
+    "گەڕانەوە بە خاوێنی لە تێچووی مامەڵە ڕاپۆرت بکە.",
+    "کاریگەری قەبارە لە کاریگەری پۆشش جیا بکەرەوە."
+   ],
+   "mistakes": [
+    "بەراوردکردنی ڕاستەوخۆی لێشاو بە پێوەری کۆدەنگی و پێوەری زنجیرەی کاتی بەبێ ڕێکخستن.",
+    "گشتاندنی کاردانەوەی کۆمپانیا گەورە و پڕ-پۆشراوەکان بۆ کۆمپانیا بچووکە بێ شیکارکارەکان.",
+    "پشتگوێخستنی تێچووی مامەڵە لە پشکە کەم-نەقدەکاندا.",
+    "خوێندنەوەی SUEیەکی بەرز بەبێ پشکنینی خاڵە یەکجارەکییەکان."
+   ],
+   "terms": [
+    [
+     "PEAD",
+     "لێشاوی گەڕانەوەی نائاسایی پشک لە ئاڕاستەی سەرسوڕمانی قازانج لە ماوەی چەند هەفتەیەک دوای ڕاگەیاندن."
+    ],
+    [
+     "SUE",
+     "سەرسوڕمانی ستانداردکراوی قازانج؛ گۆڕانی قازانج بەراورد بە هەمان وەرزی ساڵی پێشوو دابەشکردن بەسەر لادانی پێوانەیی ئەم گۆڕانکارییانە."
+    ],
+    [
+     "Analyst Coverage",
+     "ژمارەی ئەو شیکارکارانەی بۆ کۆمپانیایەک پێشبینی قازانج بڵاو دەکەنەوە."
+    ],
+    [
+     "Investor Inattention",
+     "سەرنجی سنوورداری وەبەرهێنەران کە کاردانەوەی دەستبەجێ بۆ هەواڵ کەم و کاردانەوەی دواکەوتوو زیاد دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1611,5 +1787,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:49+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:55+00:00"
+  }
  }
 }

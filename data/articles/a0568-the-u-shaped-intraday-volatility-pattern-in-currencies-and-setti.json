@@ -389,6 +389,176 @@
      "هم‌پوشانی جلسه‌ها؛ ساعت‌هایی که دو مرکز مالی هم‌زمان فعال‌اند، مانند لندن و نیویورک."
     ]
    ]
+  },
+  "en": {
+   "title": "The U-shaped intraday volatility pattern of currencies and setting stop-losses based on the time of day",
+   "dek": "Understand that the volatility of currency pairs is not uniform throughout the day and why a fixed stop-loss in pips is excessively wide during quiet hours and too tight during volatile hours; by calculating the stop-loss and position size step-by-step in proportion to the time of day.",
+   "sections": [
+    {
+     "h": "Context: Strong dollar and the thin year-end market",
+     "t": [
+      "According to site data, EUR/USD closed at 1.069 on December 22; a monthly change of -2.28% and an annual change of -9.14%. GBP/USD is at 1.2786 with an annual change of -5.18%, and USD/JPY is at 161.684 with an annual growth of 3.41%.",
+      "A December 17 report by Scotiabank states that the US Dollar Index (DXY) is significantly higher than the fair value estimated from interest rate differentials. Simultaneously, the market has reached the holiday weeks; a period where, according to Trade Ideas, spreads widen and market order slippage increases.",
+      "In such conditions, the question \"How many pips should the stop-loss be?\" has no correct answer without the question \"At what time?\""
+     ]
+    },
+    {
+     "h": "Concept: Intraday seasonality and the U-curve",
+     "t": [
+      "Intraday seasonality refers to the recurring pattern of volatility, volume, and spread based on the time of day. In the stock market, this pattern is typically U-shaped: high volatility at the start of the session, a decline in the middle of the day, and an increase again near the end. Andersen and Bollerslev consider this pattern \"well-known\" for the stock market and showed that the same pattern in the currency market distorts the autocorrelation of absolute returns throughout each day into a U-shape.",
+      "The currency market is 24-hour, so instead of one U, we face several consecutive Us: each financial center (Tokyo, London, New York) has its own activity curve, and their overlap creates volatility peaks. The practical result is simple: a fixed stop-loss is equivalent to several times the normal volatility during quiet hours and less than the normal volatility during volatile hours."
+     ]
+    },
+    {
+     "h": "Research evidence: From heat waves to EBS data",
+     "t": [
+      "Engle, Ito, and Lin (1990, Econometrica) tested two hypotheses: the \"heat wave,\" where the volatility of each market depends only on its own past, and the \"meteor shower,\" where volatility spills over from one market to the next throughout the day. Evidence was generally against the heat wave hypothesis; meaning, London's hourly volatility carries part of the news from Tokyo's hours.",
+      "Ito and Hashimoto, using data from the Electronic Broking Services (EBS) system, confirmed the U-shaped pattern of activity (number of trades and price change) and return volatility for Tokyo and London participants, but not for New York. They found a high positive correlation between volatility and activity, and a negative correlation between volatility and spread width.",
+      "More recent data shows the same picture. Quant (h)Edge analysis reports that the average movement of EUR/USD in the US session is about 0.19% and in the first hour of London, the least volatile interval, it is 0.08%. OANDA data for 2024 also shows that the London and New York overlap accounts for 37% of daily volume in 19% of the day's time."
+     ]
+    },
+    {
+     "h": "Analytical framework: Volatility-based stop-loss by hour",
+     "t": [
+      "For each currency pair, construct the average movement of each session or each hour from historical data and convert it to pips: Price × Percentage movement.",
+      "Stop-loss = Constant coefficient × Expected movement of that hour. The coefficient, not the pip distance, must remain constant.",
+      "Derive position size from a fixed risk amount: Volume = Risk amount ÷ (Stop-loss distance × Value per pip). This way, the dollar risk remains equal in all hours.",
+      "During low-volume hours, add the spread separately to the stop-loss distance; according to Ito and Hashimoto's findings, the spread is wider during low-activity hours.",
+      "“Position size is the last place where wisdom can arrive before emotion; after entry, most decisions are made by fear and hope.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Example using today's data: EUR/USD in two different hours",
+     "t": [
+      "Step 1, expected movement of the US session: With a price of 1.069 and an average of 0.19%, the movement is 20.3 pips.",
+      "Step 2, first hour of London: With an average of 0.08%, the movement is 8.6 pips; the ratio of the two sessions is 2.4 times.",
+      "Step 3, stop-loss with a hypothetical coefficient of 1.5: 30.5 pips in the US session and 12.9 pips in the first hour of London.",
+      "Step 4, position size: A hypothetical $10,000 account with 1% risk, meaning $100 per trade. With a value of $10 per pip for one standard lot, the volume is 0.33 lots in the US session and 0.78 lots in the first hour of London.",
+      "Step 5, fixed stop-loss error: If a trader always sets a 20-pip stop-loss, in the first hour of London this distance is 2.3 times the normal movement and in the US session only 0.99 times it; one is unnecessarily wide and the other is exposed to exit on normal volatility.",
+      "Step 6, volume concentration: A 37% share of volume in 19% of time means the volume density of the London and New York overlap is 1.95 times the daily average."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Session averages are derived from past periods, and news days such as interest rate decisions or employment data completely disrupt the pattern; around news announcements, even a volatility-based stop-loss may not be sufficient.",
+      "During holiday weeks, volume is low and spreads are wide, and stop-loss order slippage can exceed the calculated distance; assess the real risk by accounting for slippage.",
+      "Daylight saving time shifts session times; keep the hourly schedule updated based on the local time of financial centers. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Has the expected movement of each hour or session been calculated for the target currency pair?",
+    "Is the stop-loss coefficient constant and does the pip distance change with the hour?",
+    "Is the trade volume derived from a fixed risk amount?",
+    "Has the spread for low-volume hours been accounted for separately?",
+    "Has the economic news calendar been checked before entering?"
+   ],
+   "mistakes": [
+    "Using a fixed pip stop-loss for all hours of the day.",
+    "Keeping trade volume constant when the stop-loss distance changes.",
+    "Assuming the New York U-pattern is the same as Tokyo and London, while Ito and Hashimoto did not confirm it for New York.",
+    "Ignoring volatility spillover from one session to the next."
+   ],
+   "terms": [
+    [
+     "Intraday Seasonality",
+     "Intraday seasonality; the recurring pattern of volatility, volume, and spread based on the time of day."
+    ],
+    [
+     "Meteor Shower Effect",
+     "Meteor shower effect; volatility spillover from one market to the next throughout the day."
+    ],
+    [
+     "Session Overlap",
+     "Session overlap; hours when two financial centers are active simultaneously, such as London and New York."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شێوازی U-شێوەی گۆڕانکارییەکانی نێو ڕۆژ بۆ دراوەکان و دیاریکردنی ستۆپ لۆس بەپێی کاتژمێری ڕۆژ",
+   "dek": "تێبگە لەوەی کە گۆڕانکاریی جووت دراوەکان لە درێژایی شەو و ڕۆژدا یەکسان نییە و بۆچی ستۆپ لۆسی جێگیر بە پیپ، لە کاتژمێرە هێمنەکاندا زۆر فراوان و لە کاتژمێرە پڕ گۆڕانکارییەکاندا زۆر تەنگە؛ بە هەژمارکردنی هەنگاو بە هەنگاوی ستۆپ لۆس و قەبارەی پۆزیشن بەپێی کاتژمێری ڕۆژ.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دۆلاری بەهێز و بازاڕی کەم‌قووڵایی کۆتایی ساڵ",
+     "t": [
+      "بەپێی داتای ماڵپەڕەکە، یۆرۆ/دۆلار لە ٢٢ی کانوونی یەکەم لەسەر ١.٠٦٩ داخرا؛ گۆڕانکاری مانگانەی -٢.٢٨ و ساڵانەی -٩.١٤ لەسەد. پاوەند/دۆلار لەسەر ١.٢٧٨٦ بە گۆڕانکاری ساڵانەی -٥.١٨ لەسەد و دۆلار/ین لەسەر ١٦١.٦٨٤ بە گەشەی ساڵانەی ٣.٤١ لەسەد جێگیر بووە.",
+      "ڕاپۆرتی ١٧ی کانوونی یەکەمی Scotiabank دەڵێت پێنوێنی دۆلار (DXY) بە ڕادەیەکی زۆر لەو بەها دادپەروەرانەیەی کە لە جیاوازی ڕێژەی سوود مەزەندە دەکرێت، بەرزترە. هاوکات، بازاڕ گەیشتووەتە هەفتەکانی پشوودان؛ ئەو ماوەیەی کە بە نووسینی Trade Ideas، سپرید فراوانتر و خلیسکانی فەرمانەکانی بازاڕ زیاتر دەبێت.",
+      "لە دۆخێکی وادا، ئەم پرسیارەی کە «ستۆپ لۆس چەند پیپ بێت؟» بێ پرسیاری «لە چ کاتژمێرێکدا؟» وەڵامی دروستی نییە."
+     ]
+    },
+    {
+     "h": "چەمک: وەرزیبوونی نێو ڕۆژ و چەماوەی U",
+     "t": [
+      "وەرزیبوونی نێو ڕۆژ (Intraday Seasonality) واتە شێوازی دووبارەبووەوەی گۆڕانکاری، قەبارە و سپرید بەپێی کاتژمێری ڕۆژ. لە بازاڕی پشکدا، ئەم شێوازە بەزۆری U-شێوەیە: گۆڕانکاری بەرز لە سەرەتای دانیشتنەکە، دابەزین لە ناوەڕاستی ڕۆژ و بەرزبوونەوەی دووبارە نزیک کۆتایی. Andersen و Bollerslev ئەم شێوازە بۆ بازاڕی پشک «ناسراو» دەزانن و نیشانیان دا کە هەمان شێواز لە بازاڕی دراودا، خۆبەستراوەیی قازانجە ڕەهاکان لە درێژایی هەر ڕۆژێکدا بە شێوەی U-ی شێواو دروست دەکات.",
+      "بازاڕی دراو شەو و ڕۆژییە، بۆیە لە جیاتی یەک U ڕووبەڕووی چەند U-ی بەدوای یەکدا دەبینەوە: هەر ناوەندێکی دارایی (تۆکیۆ، لەندەن، نیویۆرک) چەماوەی چالاکیی خۆی هەیە و لێککەوتنیان لووتکەکانی گۆڕانکاری دروست دەکات. ئەنجامی کردەیی سادەیە: ستۆپ لۆسێکی جێگیر، لە کاتژمێری هێمندا هاوتای چەند هێندەی گۆڕانکاری ئاسایی و لە کاتژمێری پڕ گۆڕانکاریدا کەمتر لە گۆڕانکاری ئاساییە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: لە شەپۆلەکانی گەرما تا داتاکانی EBS",
+     "t": [
+      "Engle، Ito و Lin (١٩٩٠، Econometrica) دوو گریمانەیان تاقی کردەوە: «شەپۆلی گەرما»، کە تێیدا گۆڕانکاری هەر بازاڕێک تەنها بە ڕابردووی خۆی بەستراوەتەوە، و «بارینی ئەستێرەی گەش»، کە تێیدا گۆڕانکاری لە درێژایی ڕۆژدا لە بازاڕێکەوە بۆ بازاڕی داهاتوو دەڕژێت. بەڵگەکان بەگشتی دژی گریمانەی شەپۆلی گەرما بوون؛ واتە گۆڕانکاری کاتژمێری لەندەن بەشێک لە هەواڵەکانی کاتژمێری تۆکیۆ هەڵدەگرێت.",
+      "Ito و Hashimoto بە داتاکانی سیستەمی کارگێڕیی ئەلیکترۆنی EBS شێوازی U-شێوەی چالاکی (ژمارەی مامەڵەکان و گۆڕانی نرخ) و گۆڕانکاری قازانجیان بۆ چالاکوانانی تۆکیۆ و لەندەن پشتڕاست کردەوە، بەڵام نەک بۆ نیویۆرک. ئەوان پەیوەندی ئەرێنی بەرز لە نێوان گۆڕانکاری و چالاکی، و پەیوەندی نەرێنی لە نێوان گۆڕانکاری و پانی سپریدیان دۆزییەوە.",
+      "داتای نوێتر هەمان وێنە نیشان دەدات. شیکاری Quant (h)Edge ڕاپۆرت دەکات کە تێکڕای جووڵەی یۆرۆ/دۆلار لە دانیشتنی ئەمریکادا نزیکەی ٠.١٩ لەسەد و لە کاتژمێری یەکەمی لەندەن، کەم‌گۆڕانکاریترین ماوە، ٠.٠٨ لەسەد. داتاکانی OANDA بۆ ٢٠٢٤یش نیشان دەدات لێککەوتنی لەندەن و نیویۆرک ٣٧ لەسەدی قەبارەی ڕۆژانە لە ١٩ لەسەدی کاتی ڕۆژدا جێگیر دەکات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: ستۆپ لۆسی گۆڕانکاری‌تەوەر بەپێی کاتژمێر",
+     "t": [
+      "بۆ هەر جووت دراوێک، تێکڕای جووڵەی هەر دانیشتنێک یان هەر کاتژمێرێک لە داتای مێژوویی دروست بکە و بیکە بە پیپ: نرخ × لەسەدی جووڵە.",
+      "ستۆپ لۆس = کۆفیسیێنتی جێگیر × جووڵەی چاوەڕوانکراوی هەمان کاتژمێر. کۆفیسیێنت، نەک مەودای پیپی، دەبێت جێگیر بمێنێتەوە.",
+      "قەبارەی پۆزیشن لە بڕی مەترسی جێگیر بەدەست بهێنە: قەبارە = بڕی مەترسی ÷ (مەودای ستۆپ لۆس × بەهای هەر پیپ). بەم شێوەیە مەترسی دۆلاری لە هەموو کاتژمێرەکاندا یەکسان دەمێنێتەوە.",
+      "لە کاتژمێرە کەم‌قەبارەکاندا، سپرید بە جیا بۆ مەودای ستۆپ لۆس زیاد بکە؛ بەپێی دۆزینەوەی Ito و Hashimoto، سپرید لە کاتژمێرە کەم‌چالاکییەکاندا فراوانترە.",
+      "«قەبارەی پۆزیشن دوایین شوێنە کە ژیری دەتوانێت پێش هەڵچوون بگاتێ؛ دوای چوونەژوورەوە، زۆربەی بڕیارەکان ترس و هیوا دەیدەن.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: یۆرۆ/دۆلار لە دوو کاتژمێری جیاوازدا",
+     "t": [
+      "هەنگاوی ١، جووڵەی چاوەڕوانکراوی دانیشتنی ئەمریکا: بە نرخی ١.٠٦٩ و تێکڕای ٠.١٩ لەسەد، جووڵە یەکسانە بە ٢٠.٣ پیپ.",
+      "هەنگاوی ٢، کاتژمێری یەکەمی لەندەن: بە تێکڕای ٠.٠٨ لەسەد، جووڵە ٨.٦ پیپە؛ ڕێژەی دوو دانیشتنەکە ٢.٤ هێندەیە.",
+      "هەنگاوی ٣، ستۆپ لۆس بە کۆفیسیێنتی گریمانەیی ١.٥: لە دانیشتنی ئەمریکادا ٣٠.٥ پیپ و لە کاتژمێری یەکەمی لەندەندا ١٢.٩ پیپ.",
+      "هەنگاوی ٤، قەبارەی پۆزیشن: هەژماری گریمانەیی ١٠,٠٠٠ دۆلاری بە مەترسی ١ لەسەد، واتە ١٠٠ دۆلار لە هەر مامەڵەیەکدا. بە بەهای ١٠ دۆلار بۆ هەر پیپ یەک لۆتی ستاندارد، قەبارە لە دانیشتنی ئەمریکادا ٠.٣٣ لۆت و لە کاتژمێری یەکەمی لەندەندا ٠.٧٨ لۆتە.",
+      "هەنگاوی ٥، هەڵەی ستۆپ لۆسی جێگیر: ئەگەر مامەڵەکارێک هەمیشە ٢٠ پیپ ستۆپ لۆس دابنێت، لە کاتژمێری یەکەمی لەندەندا ئەم مەودایە ٢.٣ هێندەی جووڵەی ئاسایی و لە دانیشتنی ئەمریکادا تەنها ٠.٩٩ هێندەی ئەوەیە؛ یەکێکیان بێ هۆکار فراوان و ئەوی تریان لە مەترسی دەرچوون بە گۆڕانکاری ئاسایی.",
+      "هەنگاوی ٦، چڕکردنەوەی قەبارە: پشکی ٣٧ لەسەدی قەبارە لە ١٩ لەسەدی کاتدا واتە چڕیی قەبارەی لێککەوتنی لەندەن و نیویۆرک ١.٩٥ هێندەی تێکڕای ڕۆژە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "تێکڕاکانی دانیشتنەکان لە ماوەکانی ڕابردووەوە بەدەست هاتوون و ڕۆژانی هەواڵی وەک بڕیاری ڕێژەی سوود یان داتای کار، شێوازەکە بەتەواوی تێک دەدەن؛ لە دەوروبەری ڕاگەیاندنی هەواڵ، ستۆپ لۆسی گۆڕانکاری‌تەوەر ڕەنگە بەس نەبێت.",
+      "لە هەفتەکانی پشووداندا، قەبارە کەم و سپرید فراوانە و خلیسکانی فەرمانی ستۆپ لۆس دەکرێت لە مەودای هەژمارکراو زیاتر بێت؛ مەترسی ڕاستەقینە بە لەبەرچاوگرتنی خلیسکان هەڵبسەنگێنە.",
+      "گۆڕانی کاتژمێری هاوینە، کاتی دانیشتنەکان دەگۆڕێت؛ خشتەی کاتژمێری بەپێی کاتی خۆجێیی ناوەندە داراییەکان نوێ بهێڵەرەوە. ئەم بابەتە پەروەردەیییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئایا جووڵەی چاوەڕوانکراوی هەر کاتژمێر یان دانیشتنێک بۆ جووت دراوی مەبەست هەژمار کراوە؟",
+    "ئایا کۆفیسیێنتی ستۆپ لۆس جێگیرە و مەودای پیپی بەپێی کاتژمێر دەگۆڕێت؟",
+    "ئایا قەبارەی مامەڵە لە بڕی مەترسی جێگیر بەدەست هاتووە؟",
+    "ئایا سپریدی کاتژمێرە کەم‌قەبارەکان بە جیا لەبەرچاو گیراوە؟",
+    "ئایا ڕۆژژمێری هەواڵە ئابوورییەکان پێش چوونەژوورەوە پشکنراوە؟"
+   ],
+   "mistakes": [
+    "بەکارهێنانی ستۆپ لۆسێکی پیپی جێگیر بۆ هەموو کاتژمێرەکانی شەو و ڕۆژ.",
+    "جێگیر هێشتنەوەی قەبارەی مامەڵە کاتێک مەودای ستۆپ لۆس دەگۆڕێت.",
+    "گریمانەی ئەوەی کە شێوازی U-ی نیویۆرک وەک تۆکیۆ و لەندەنە، لە کاتێکدا Ito و Hashimoto ئەوەیان بۆ نیویۆرک پشتڕاست نەکردەوە.",
+    "پشتگوێخستنی ڕژانی گۆڕانکاری لە دانیشتنێکەوە بۆ دانیشتنی داهاتوو."
+   ],
+   "terms": [
+    [
+     "Intraday Seasonality",
+     "وەرزیبوونی نێو ڕۆژ؛ شێوازی دووبارەبووەوەی گۆڕانکاری، قەبارە و سپرید بەپێی کاتژمێری ڕۆژ."
+    ],
+    [
+     "Meteor Shower Effect",
+     "کاریگەری بارینی ئەستێرەی گەش؛ ڕژانی گۆڕانکاری لە بازاڕێکەوە بۆ بازاڕی داهاتوو لە درێژایی ڕۆژدا."
+    ],
+    [
+     "Session Overlap",
+     "لێککەوتنی دانیشتنەکان؛ ئەو کاتژمێرانەی کە دوو ناوەندی دارایی هاوکات چالاکن، وەک لەندەن و نیویۆرک."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2092,5 +2262,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:22+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:26+00:00"
+  }
  }
 }

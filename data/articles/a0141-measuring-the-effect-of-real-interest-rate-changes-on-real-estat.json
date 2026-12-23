@@ -366,6 +366,182 @@
      "صندوق سرمایه‌گذاری املاک و مستغلات که سهامش در بورس معامله می‌شود."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring the impact of real interest rate changes on real estate stocks",
+   "dek": "Learn how real interest rate changes are transmitted to the stock prices of Real Estate Investment Trusts (REITs) via cap rates and financial leverage, and how to measure this effect step-by-step using current yields on U.S. inflation-indexed bonds.",
+   "sections": [
+    {
+     "h": "Context: 2.84% real yield and the year when high rates became the new normal",
+     "t": [
+      "The real yield on 10-year U.S. Treasury Inflation-Protected Securities (TIPS) reached 2.84% on December 18, 2026, compared to 1.93% on December 31, 2025; an increase of 0.91 percentage points in less than a year. The 5-year real yield was recorded at 2.69% and the 30-year at 3.22%.",
+      "With a nominal yield of 4.98% on the same day, the 10-year breakeven inflation is 2.14 percentage points. TIPSwatch also reported that the 10-year real yield had risen by 28 basis points since November 1. The site's data for December 21 shows the 10-year nominal yield at 5.02%.",
+      "The Nareit 2027 Outlook report states that 2026 confirmed that \"higher rates are the new normal\"; the 10-year yield rose 85 basis points in the third quarter alone, exceeding 5.25%. Nevertheless, the FTSE Nareit All Equity REITs index returned over 14%, while the one-year return of the S&P 500 as of December 21 was 8.48%; and the implied cap rate of REITs is still 140 basis points higher than private real estate appraisal rates. This apparent contradiction is the subject of this tutorial."
+     ]
+    },
+    {
+     "h": "Concept: Cap rate, real rate, and two transmission channels",
+     "t": [
+      "The capitalization rate (Cap Rate) is the ratio of a property's annual Net Operating Income (NOI) to its value. In the Gordon growth model, value equals NOI divided by (r − g); therefore, the cap rate is r − g. Since rents are partially adjusted for inflation in the long run, it is better to define r and g in real terms: r is the risk-free real yield plus the real estate risk premium, and g is the real growth of NOI. Wikipedia notes that the output of this model is highly sensitive to the chosen growth rate.",
+      "The first channel is the discount channel: an increase in the real yield, if not offset by a decrease in the risk premium or an increase in growth, raises the cap rate and lowers asset value. The second channel is the leverage channel: REITs finance a portion of their properties with debt, so every percentage point drop in asset value translates into a larger percentage drop in stock value, and the cost of refinancing also increases.",
+      "“Near-zero interest rates put every distant dream on sale; when rates return, those very dreams are the first to be repriced.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Monetary surprise, market regime, and term structure",
+     "t": [
+      "Chang (Economic Modelling, 2011) showed that the unexpected component of monetary policy plays a much more significant role than the expected component in REIT returns, and that unexpected contractionary policy has a significant negative effect; this effect is stronger in a bear market than in a bull market.",
+      "Chang, Chen, and Leung (Journal of Real Estate Finance and Economics, 2011) found that the REIT return response to the federal funds rate or the yield curve slope is initially much larger but less persistent, and the term structure of rates acts as a reinforcing factor for REITs, whereas it plays almost no role for general stock returns.",
+      "Anderson, Boney, and Girgis (Journal of Real Estate Research, 2012), using a Markov-switching model, showed that in high-volatility regimes, the effect of a monetary shock on REITs is about twice its effect on the S&P 500 index.",
+      "On the real rate side, Hanson and Stein (2015) reported that a 100-basis-point increase in the 2-year nominal yield on an FOMC announcement day is associated with a 42-basis-point increase in the 10-year forward real rate. Ang, Bekaert, and Wei (Journal of Finance, 2008) also showed that the U.S. unconditional real rate curve is relatively flat and around 1.3%; thus, today's 2.84% level is historically high."
+     ]
+    },
+    {
+     "h": "Analytical framework: Cap rate decomposition and sensitivity testing",
+     "t": [
+      "Break the cap rate into three components: the real yield of the matching-maturity TIPS, the real estate risk premium, and the real growth of NOI. Only the first component is directly observable.",
+      "Separate the change in real yield from the change in breakeven inflation; an increase in nominal yield stemming from expected inflation has a smaller effect on properties with adjustable rents.",
+      "Measure the transmission of a monetary surprise using the Hanson and Stein coefficient: if 42 basis points of every 100-basis-point 2-year shock reaches the long-term real rate and is fully transmitted to the 5.34% cap rate, the theoretical asset value decreases by 7.29%.",
+      "Identify the market regime: according to the evidence from Anderson et al. and Chang, assume higher sensitivity during high-volatility or recessionary periods.",
+      "Calculate the leverage effect separately and then compare the result with the index's real return to reveal the share of the risk premium and growth."
+     ]
+    },
+    {
+     "h": "Example using today's data: 0.91-point increase in the real rate and the value of a hypothetical REIT",
+     "t": [
+      "Step 1: With a hypothetical risk premium of 3% and a hypothetical real NOI growth of 0.5%, today's theoretical cap rate is 5.34%. Step 2: With the same assumptions and the real yield at the beginning of the year, this rate was 4.43%.",
+      "Step 3: If NOI remains constant and the 0.91-point increase in the real rate is fully transmitted, the change in asset value equals 4.43 divided by 5.34 minus one, which is a 17.04% decrease. Step 4: For a hypothetical REIT with a 40% debt ratio, the drop in stock value is approximately 28.40%.",
+      "Step 5, reality check: The REIT index returned over 14% in 2026. If NOI is assumed constant, this return means the implied cap rate has reached about 3.89% and the implied risk premium has dropped to 1.55%; that is a 1.45 percentage point compression of the risk premium.",
+      "Interpretation: The constant NOI assumption is a simplification, and real rent growth explains part of this gap; however, the key takeaway is that an increase in the real rate only translates into a price drop if the risk premium or growth does not offset it. The 140-basis-point gap between the REIT implied rate and private appraisal also shows that the stock market adjusts faster than private appraisals."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The Gordon model is highly sensitive to growth and risk premium; a small change in any assumption shifts the sensitivity figure significantly. Research results are also historical averages and are not necessarily repeated in the current high-rate regime.",
+      "REIT sub-industries (data centers, office, residential) have different debt maturities, lease durations, and growth profiles, and a single coefficient for all is misleading. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have recorded the real yield of matching-maturity TIPS and breakeven inflation separately.",
+    "I have decomposed the cap rate into real rate, risk premium, and growth.",
+    "I have calculated the effect of leverage and debt maturity separately from the discount effect.",
+    "I have determined the market regime (calm or high-volatility) before selecting the sensitivity coefficient.",
+    "I have compared the model result with the real return of the REIT index."
+   ],
+   "mistakes": [
+    "Equating the change in nominal yield with the change in real rate.",
+    "Ignoring the compression or expansion of the risk premium.",
+    "Assuming full and immediate transmission of a shock, while evidence shows a large but short-lived initial reaction.",
+    "Using a single sensitivity for all real estate sub-industries."
+   ],
+   "terms": [
+    [
+     "Cap Rate",
+     "Cap rate; the ratio of annual Net Operating Income to property value."
+    ],
+    [
+     "Real Yield",
+     "Real yield; the yield on inflation-indexed bonds measured after inflation."
+    ],
+    [
+     "Breakeven Inflation",
+     "Breakeven inflation; the difference between nominal and real yields of the same maturity."
+    ],
+    [
+     "REIT",
+     "A real estate investment trust whose shares are traded on the stock exchange."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی کاریگەریی گۆڕانکارییەکانی ڕێژەی سوودی ڕاستەقینە لەسەر پشکەکانی خانووبەرە",
+   "dek": "فێربە کە چۆن گۆڕانی ڕێژەی سوودی ڕاستەقینە لە ڕێگەی ڕێژەی سەرمایەگوزاری (Cap Rate) و قەرزی داراییەوە دەگوازرێتەوە بۆ نرخی پشکەکانی سندووقەکانی وەبەرهێنانی خانووبەرە (REIT) و چۆن ئەم کاریگەرییە بە هەنگاو بە هەنگاو لەگەڵ قازانجی ئەمڕۆی قەواڵە داراییە بەستراوەکان بە هەڵاوسانی ئەمریکا بپێویت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: قازانجی ڕاستەقینەی 2.84٪ و ئەو ساڵەی کە ڕێژە بەرزەکان بوون بە شتێکی ئاسایی",
+     "t": [
+      "قازانجی ڕاستەقینەی قەواڵە داراییە بەستراوەکان بە هەڵاوسانی 10 ساڵەی خەزێنەی ئەمریکا (TIPS) لە 18ی کانوونی یەکەمی 2026 گەیشتە 2.84٪، لە کاتێکدا هەمان ڕێژە لە 31ی کانوونی یەکەمی 2025 بەرامبەر بوو بە 1.93٪؛ واتە لە کەمتر لە ساڵێکدا 0.91 یەکەی سەدی بەرزبووەتەوە. قازانجی ڕاستەقینەی 5 ساڵە 2.69٪ و 30 ساڵە 3.22٪ تۆمار کراوە.",
+      "بە قازانجی ناوی 4.98٪ لە هەمان ڕۆژدا، هەڵاوسانی سەربەسەر (Breakeven Inflation)ی دە ساڵە 2.14 یەکەی سەدییە. TIPSwatchیش ڕایگەیاند کە قازانجی ڕاستەقینەی 10 ساڵە لە یەکی تشرینی دووەمەوە 28 خاڵی بنەڕەتی بەرزبووبووەوە. داتای ماڵپەڕەکە بۆ 21ی کانوونی یەکەم قازانجی ناوی 10 ساڵە بە 5.02٪ نیشان دەدات.",
+      "ڕاپۆرتی پێشبینیی 2027ی کۆمەڵەی Nareit دەڵێت ساڵی 2026 سەلماندی کە «ڕێژە بەرزەکان دۆخی ئاسایی نوێن»؛ قازانجی 10 ساڵە تەنها لە وەرزی سێیەمدا 85 خاڵی بنەڕەتی بەرزبووەوە و لە 5.25٪یش تێپەڕی. لەگەڵ ئەوەشدا پێنوێنی FTSE Nareit All Equity REITs زیاتر لە 14٪ قازانجی هەبووە، لە کاتێکدا قازانجی یەک ساڵەی S&P 500 تا 21ی کانوونی یەکەم 8.48٪ بووە؛ و ڕێژەی سەرمایەگوزاریی ناڕاستەوخۆی REITەکان هێشتا 140 خاڵی بنەڕەتی بەرزترە لە ڕێژەی هەڵسەنگاندنی خانووبەرەی تایبەت. ئەم دژبێژییە ڕواڵەتییە، بابەتی ئەم فێرکارییەیە."
+     ]
+    },
+    {
+     "h": "چەمک: ڕێژەی سەرمایەگوزاری، ڕێژەی ڕاستەقینە و دوو کەناڵی گواستنەوە",
+     "t": [
+      "ڕێژەی سەرمایەگوزاری (Cap Rate) بریتییە لە ڕێژەی داهاتی پوختی کارپێکردنی ساڵانەی موڵک (NOI) بەسەر بەهاکەی. لە مۆدێلی گەشەی گۆردۆندا، بەها یەکسانە بە NOI دابەشکراو بەسەر (r − g)؛ کەواتە ڕێژەی سەرمایەگوزاری هەمان r − g یە. چونکە کرێکان لە درێژخایەندا تا ڕادەیەک لەگەڵ هەڵاوساندا دەگونجێنرێن، باشترە r و g بە ڕاستەقینە پێناسە بکەین: r یەکسانە بە قازانجی ڕاستەقینەی بێ مەترسی لەگەڵ قازانجی مەترسیی خانووبەرە و g گەشەی ڕاستەقینەی NOIیە. ویکیپیدیا بیر دەخاتەوە کە دەرەنجامی ئەم مۆدێلە زۆر هەستیارە بەو ڕێژەی گەشەیەی هەڵدەبژێردرێت.",
+      "کەناڵی یەکەم، کەناڵی داشکاندنە: بەرزبوونەوەی قازانجی ڕاستەقینە ئەگەر بە کەمبوونەوەی قازانجی مەترسی یان بەرزبوونەوەی گەشە قەرەبوو نەکرێتەوە، ڕێژەی سەرمایەگوزاری بەرز دەکاتەوە و بەهای داراییەکە دادەبەزێنێت. کەناڵی دووەم، کەناڵی قەرزە: REITەکان بەشێک لە خانووبەرەکان بە قەرز دابین دەکەن، بۆیە هەر سەدییەک دابەزینی بەهای داراییەکە دەبێتە هۆی دابەزینێکی گەورەتر لە بەهای پشکەکان و تێچووی دابینکردنی دارایی دووبارەش بەرز دەبێتەوە.",
+      "«ڕێژەی سوودی نزیک لە سفر داشکاندن دەداتە هەر خەونێکی دوور؛ کاتێک ڕێژەکان دەگەڕێنەوە، سەرەتا هەر ئەو خەونانەن کە لە نوێوە نرخیان بۆ دادەنرێتەوە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: سەرسوڕمانی دراویی، ڕژێمی بازاڕ و پێکهاتەی کاتی",
+     "t": [
+      "چانگ (Economic Modelling، 2011) نیشانی دا کە بەشە چاوەڕواننەکراوەکەی سیاسەتی دراویی ڕۆڵێکی زۆر گرنگتر لە بەشە چاوەڕوانکراوەکەی لە قازانجی REITەکاندا هەیە و سیاسەتی توندوتۆڵی چاوەڕواننەکراو کاریگەریی نەرێنیی بەرچاوی هەیە؛ ئەم کاریگەرییە لە بازاڕی پاشەکشەدا بەهێزترە لە بازاڕی گەشەدا.",
+      "چانگ، چێن و لیۆنگ (Journal of Real Estate Finance and Economics، 2011) بۆیان دەرکەوت کە وەڵامی قازانجی REIT بۆ ڕێژەی فەندی فیدراڵی یان لێژیی چەماوەی قازانج لە سەرەتادا زۆر گەورەترە بەڵام کەمخایەنترە و پێکهاتەی کاتیی ڕێژەکان بۆ REIT ڕۆڵی بەهێزکەری هەیە، لە کاتێکدا بۆ قازانجی پشکە گشتییەکان نزیکەی هیچ ڕۆڵێکی نییە.",
+      "ئەندەرسۆن، بۆنی و گیرگیس (Journal of Real Estate Research، 2012) بە مۆدێلی گۆڕانی ڕژێمی مارکۆڤ نیشانیان دا کە لە ڕژێمە پڕنوسانەکاندا، کاریگەریی شۆکی دراویی لەسەر REITەکان نزیکەی دوو هێندەی کاریگەرییەکەیەتی لەسەر پێنوێنی S&P 500.",
+      "لە لای ڕێژەی ڕاستەقینەدا، هێنسۆن و ستەین (2015) ڕایانگەیاند کە بەرزبوونەوەی 100 خاڵی بنەڕەتیی قازانجی ناوی دوو ساڵە لە ڕۆژی ڕاگەیاندنی FOMC لەگەڵ بەرزبوونەوەی 42 خاڵی بنەڕەتیی ڕێژەی ڕاستەقینەی پێشووی دە ساڵەدا هاوکاتە. ئینگ، بەکەرت و وەی (Journal of Finance، 2008)یش نیشانیان دا چەماوەی ڕێژەی ڕاستەقینەی بێ مەرجی ئەمریکا نزیکەی تەختە و دەوروبەری 1.3٪ە؛ کەواتە ئاستی 2.84٪ی ئەمڕۆ بە شێوەیەکی مێژوویی بەرزە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: شیکردنەوەی ڕێژەی سەرمایەگوزاری و تاقیکردنەوەی هەستیاری",
+     "t": [
+      "ڕێژەی سەرمایەگوزاری بۆ سێ بەش دابەش بکە: قازانجی ڕاستەقینەی TIPSی هاو-ماوە، قازانجی مەترسیی خانووبەرە و گەشەی ڕاستەقینەی NOI. تەنها بەشی یەکەم ڕاستەوخۆ دەبینرێت.",
+      "گۆڕانی قازانجی ڕاستەقینە لە گۆڕانی هەڵاوسانی سەربەسەر جیا بکەرەوە؛ بەرزبوونەوەی قازانجی ناوی کە لە هەڵاوسانی چاوەڕوانکراوەوە بێت، بۆ خانووبەرەیەک کە کرێکەی دەگونجێنرێت کاریگەرییەکی بچووکتر دەبێت.",
+      "گواستنەوەی سەرسوڕمانێکی دراویی بە هاوکۆلکەی هێنسۆن و ستەین بپێوە: ئەگەر 42 خاڵی بنەڕەتی لە هەر 100 خاڵی بنەڕەتی شۆکی دوو ساڵە بگاتە ڕێژەی ڕاستەقینەی دوور و بە تەواوی بۆ ڕێژەی سەرمایەگوزاریی 5.34٪ بگوازرێتەوە، بەهای تیۆریی داراییەکە 7.29٪ دادەبەزێت.",
+      "ڕژێمی بازاڕ دیاری بکە: بەپێی بەڵگەکانی ئەندەرسۆن و هاوکارانی و چانگ، لە ماوە پڕنوسانەکان یان پاشەکشەکاندا هەستیارییەکە گەورەتر دابنێ.",
+      "کاریگەریی قەرز بە جیا حیساب بکە و پاشان دەرەنجامەکە لەگەڵ قازانجی ڕاستەقینەی پێنوێنەکە بەراورد بکە تا پشکی قازانجی مەترسی و گەشە ئاشکرا بێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: بەرزبوونەوەی 0.91 یەکەیی ڕێژەی ڕاستەقینە و بەهای REITێکی گریمانەیی",
+     "t": [
+      "هەنگاوی 1: بە قازانجی مەترسیی گریمانەیی 3٪ و گەشەی ڕاستەقینەی گریمانەیی NOI یەکسان بە 0.5٪، ڕێژەی سەرمایەگوزاریی تیۆریی ئەمڕۆ یەکسانە بە 5.34٪. هەنگاوی 2: بە هەمان گریمانەکان و قازانجی ڕاستەقینەی سەرەتای ساڵ، ئەم ڕێژەیە 4.43٪ بووە.",
+      "هەنگاوی 3: ئەگەر NOI جێگیر بمێنێتەوە و بەرزبوونەوەی 0.91 یەکەیی ڕێژەی ڕاستەقینە بە تەواوی بگوازرێتەوە، گۆڕانی بەهای داراییەکە یەکسانە بە 4.43 دابەشکراو بەسەر 5.34 کەمکردنەوەی یەک، واتە 17.04٪ دابەزین. هەنگاوی 4: بۆ REITی گریمانەیی بە پشکی قەرزی 40٪، دابەزینی بەهای پشکەکان نزیکەی 28.40٪ دەبێت.",
+      "هەنگاوی 5، تاقیکردنەوەی ڕاستی: پێنوێنی REIT لە 2026 زیاتر لە 14٪ قازانجی هەبووە. ئەگەر NOI جێگیر دابنرێت، ئەم قازانجە واتە ڕێژەی سەرمایەگوزاریی ناڕاستەوخۆ گەیشتووەتە نزیکەی 3.89٪ و قازانجی مەترسیی ناڕاستەوخۆ بۆ 1.55٪ دابەزیوە؛ واتە 1.45 یەکەی سەدی کەمکردنەوەی قازانجی مەترسی.",
+      "لێکدانەوە: گریمانەی NOIی جێگیر ئاسانکارییە و گەشەی ڕاستەقینەی کرێ بەشێک لەم کەلێنە ڕوون دەکاتەوە؛ بەڵام دەرەنجامی سەرەکی ئەوەیە کە بەرزبوونەوەی ڕێژەی ڕاستەقینە تەنها کاتێک دەبێتە دابەزینی نرخ کە قازانجی مەترسی یان گەشە قەرەبووی نەکاتەوە. کەلێنی 140 خاڵی بنەڕەتیی نێوان ڕێژەی ناڕاستەوخۆی REIT و هەڵسەنگاندنی تایبەت نیشانی دەدات بازاڕی بۆرسە خێراتر لە هەڵسەنگاندنە تایبەتەکان خۆی دەگونجێنێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور بکەویتەوە",
+     "t": [
+      "مۆدێلی گۆردۆن زۆر هەستیارە بە گەشە و قازانجی مەترسی؛ گۆڕانێکی بچووک لە هەر گریمانەیەکدا، ژمارەی هەستیارییەکە بە توندی دەگۆڕێت. دەرەنجامی توێژینەوەکانیش تێکڕای مێژوویین و لە ڕژێمی ڕێژە بەرزەکانی ئێستادا بە زۆرەملێ دووبارە نابنەوە.",
+      "ژێر-پیشەسازییەکانی REIT (ناوەندەکانی داتا، ئیداری، نیشتەجێبوون) کاتی تەواوبوونی قەرز، ماوەی کرێ و گەشەی جیاوازیان هەیە و هاوکۆلکەیەکی یەکگرتوو بۆ هەموویان هەڵخەڵەتێنەرە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "قازانجی ڕاستەقینەی TIPSی هاو-ماوە و هەڵاوسانی سەربەسەرم بە جیا تۆمار کردووە.",
+    "ڕێژەی سەرمایەگوزاریم بۆ ڕێژەی ڕاستەقینە، قازانجی مەترسی و گەشە شیکردووەتەوە.",
+    "کاریگەریی قەرز و کاتی تەواوبوونی قەرزیم بە جیا لە کاریگەریی داشکاندن حیساب کردووە.",
+    "ڕژێمی بازاڕ (ئارام یان پڕنوسان)م پێش هەڵبژاردنی هاوکۆلکەی هەستیاری دیاری کردووە.",
+    "دەرەنجامی مۆدێلەکەم لەگەڵ قازانجی ڕاستەقینەی پێنوێنی REIT بەراورد کردووە."
+   ],
+   "mistakes": [
+    "یەکخستنی گۆڕانی قازانجی ناوی لەگەڵ گۆڕانی ڕێژەی ڕاستەقینە.",
+    "گوێنەدان بە کەمبوونەوە یان زیادبوونی قازانجی مەترسی.",
+    "گریمانەی گواستنەوەی تەواو و دەستبەجێی شۆک، لە کاتێکدا بەڵگەکان وەڵامی سەرەتایی گەورە بەڵام کەمخایەن نیشان دەدەن.",
+    "بەکارهێنانی هەستیارییەک بۆ هەموو ژێر-پیشەسازییەکانی خانووبەرە."
+   ],
+   "terms": [
+    [
+     "Cap Rate",
+     "ڕێژەی سەرمایەگوزاری؛ ڕێژەی داهاتی پوختی کارپێکردنی ساڵانە بەسەر بەهای موڵک."
+    ],
+    [
+     "Real Yield",
+     "قازانجی ڕاستەقینە؛ قازانجی قەواڵە داراییە بەستراوەکان بە هەڵاوسان کە دوای هەڵاوسان دەپێورێت."
+    ],
+    [
+     "Breakeven Inflation",
+     "هەڵاوسانی سەربەسەر؛ جیاوازیی قازانجی ناوی و ڕاستەقینەی هاو-ماوە."
+    ],
+    [
+     "REIT",
+     "سندووقی وەبەرهێنانی خانووبەرە کە پشکەکانی لە بۆرسەدا مامەڵەیان پێوە دەکرێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1570,5 +1746,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:07:55+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:08:01+00:00"
+  }
  }
 }

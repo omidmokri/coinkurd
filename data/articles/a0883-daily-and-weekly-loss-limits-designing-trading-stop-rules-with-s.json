@@ -463,6 +463,196 @@
      "ترکیب زیان‌گریزی با ارزیابی مکرر نتایج که ریسک‌گریزی را افزایش می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Daily and Weekly Loss Limits: Designing Stop-Trading Rules with Statistical Evidence",
+   "dek": "A theoretical and practical guide to designing daily and weekly loss limits: why a stop rule should be defined based on asset volatility and per-trade risk, what behavioral research says about trader behavior after morning losses, and how to quantify these limits using today's S&P 500, VIX, and Bitcoin data.",
+   "sections": [
+    {
+     "h": "Context: A week of two-way volatility in stocks and cryptocurrencies",
+     "t": [
+      "In the latest recorded data, the S&P 500 index closed at 7349.16, up 5.22% in one week; simultaneously, the VIX fear index reached 17, with a one-week change of −30.92%. Such sharp moves in both directions are exactly the conditions under which pre-determined loss limits are tested.",
+      "In the cryptocurrency market, the picture is more extreme: Bitcoin is up 6.63% in one day, yet its one-month return is −21.6%. According to a ForkLog report, the liquidation of Bitcoin long futures positions in the fourth quarter reached 9.97 billion USD, and the Fear and Greed Index, as reported by Crypto Briefing, stands at 8, having remained below 10 for 14 consecutive days.",
+      "These numbers share a common message: in an environment where a typical day can move several times the average, the absence of a stop rule at the account level (not just at the individual trade level) accounts for a large portion of capital drawdown."
+     ]
+    },
+    {
+     "h": "Concept: A stop rule on the P&L path, not on the asset price",
+     "t": [
+      "A Daily Loss Limit is a ceiling for the total realized and floating account loss in a single day, upon reaching which the trader does not open new trades until the next day. The Weekly Loss Limit applies the same logic to a five-day window. The main difference from an individual trade Stop-Loss is that this rule is defined on the trader's own equity curve, not on the price of a symbol.",
+      "From a statistical perspective, these limits are a short-term version of drawdown control; drawdown is the distance of the account value from its last historical peak, and maximum drawdown is the largest value of this distance over the entire period. Daily and weekly limits truncate the left tail of the drawdown distribution in short horizons and prevent a bad day from turning into a bad month.",
+      "For a limit to be meaningful, it must be measured against two scales: per-trade risk (R, the amount lost if the stop-loss is triggered) and the daily standard deviation of position P&L. A limit defined as a fixed percentage of the account that ignores asset volatility will never be triggered in a calm market and will be triggered by the first normal move in a volatile market."
+     ]
+    },
+    {
+     "h": "Research Evidence: Post-loss behavior, profit, and the statistical value of the stop rule",
+     "t": [
+      "Coval and Shumway (2005), using data from professional Chicago Board of Trade traders, showed that these traders are highly loss-averse and systematically take higher-than-average risks in the afternoon to recover morning losses; losing traders buy at higher prices and sell at lower prices, and the prices they set revert faster. This is the most direct evidence for an intraday loss limit.",
+      "Thaler and Johnson (1990) documented two effects in real-money experiments: the \"House Money Effect,\" meaning higher risk-taking after a previous gain, and the \"Break-even Effect,\" meaning the special attractiveness of options that offer a chance to recover after a loss. Liu et al. (2010), in the Taiwan index options market, showed that traders take higher-than-average risks in the afternoon after morning gains. Therefore, a stop rule must account for both sides of the curve.",
+      "Kaminski and Lo (2014) provided an analytical framework for measuring the value of a stop rule: if returns are a random walk, a stop rule always reduces expected returns; however, in more realistic processes like momentum or regime switching, the \"stop premium\" can be positive. In their test on S&P futures from 1993 to 2011, the stop rule increased returns by up to 1.5%, reduced volatility by 5%, and improved the Sharpe ratio by up to 20%.",
+      "Gneezy and Potters (1997) showed that the more frequently returns are evaluated, the more risk-averse individuals become (myopic loss aversion). Practical result: a very tight daily limit leads the trader to constant evaluation and excessive conservatism; for this reason, a weekly limit is a necessary complement to the daily limit."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Five steps to designing daily and weekly limits",
+     "t": [
+      "Step 1, defining the risk unit: Take per-trade risk (R) as a fixed percentage of the account and define the daily limit as an integer multiple of R so that the number of allowed losing trades per day is clear.",
+      "Step 2, measuring against volatility: Obtain the daily standard deviation of each market from the annual implied volatility by dividing by the square root of the number of trading days in a year, and express the daily limit in terms of the number of standard deviations of the open position.",
+      "Step 3, time scale: Since volatility grows with the square root of time, the volatility-equivalent weekly limit is approximately the daily limit multiplied by the square root of 5, not five times it. A weekly limit larger than this amount is practically ineffective.",
+      "Step 4, testing with a trade log: Compare the average result of trades taken after crossing the hypothetical limit with the average of all trades. According to the logic of Kaminski and Lo, the rule only has statistical value if your results systematically worsen after a loss; Coval and Shumway's evidence shows this situation is common among real traders.",
+      "Step 5, symmetric rule: Given the house money effect, also set a ceiling for increasing position size on profitable days so that morning gains do not turn into higher afternoon risk-taking."
+     ]
+    },
+    {
+     "h": "Example using today's data: Daily and weekly limits for a hypothetical account",
+     "t": [
+      "Step 1: A VIX of 17 means an annual implied volatility of about 17% for the S&P 500. Dividing by the square root of 252 trading days (15.87), the daily standard deviation is about 1.07%, and multiplying by the square root of 5 (2.236), the weekly standard deviation is about 2.39%.",
+      "Step 2: A hypothetical 10,000 USD account with a hypothetical 0.5% risk per trade has an R of 50 USD. A hypothetical 2% daily limit means 200 USD, equivalent to 4 full losing trades. The volatility-equivalent weekly limit is 447.2 USD, and a hypothetical 5% limit means 500 USD, equal to 2.5 full days of losses.",
+      "Step 3: If the entire account is hypothetically in an S&P 500 equal-weighted position, one daily standard deviation provides 107 USD and one weekly standard deviation provides 239 USD of volatility. Thus, the daily limit is at 1.87 standard deviations and the weekly limit is at 2.09 standard deviations; a limit that is not triggered by normal volatility but catches abnormal days.",
+      "Step 4: The recent one-week change in the S&P 500 was 5.22%, which is 2.18 times the estimated weekly standard deviation; meaning this very week was an example of the movement for which the weekly limit is designed.",
+      "Step 5: If this same account had 10,000 USD in Bitcoin, a 6.63% one-day move is 663 USD, which is 3.32 times the daily limit. For such a move to be only the size of the daily limit, the position value would need to be about 3,016.59 USD. A fixed limit without size adjustment in a volatile market is effectively not a limit.",
+      "Step 6: With a hypothetical 50% win rate and independent trades, the probability of four consecutive losses is 6.25%; meaning reaching the daily limit in this design is a rare but perfectly normal event and should not be considered a sign of a broken method."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Price gaps: The daily limit is a decision ceiling, not a monetary guarantee. In a market where chain liquidations reach 9.97 billion USD in a quarter, the price can jump over the stop-loss and the actual loss can exceed the limit.",
+      "“After a big drawdown, the urge to make it back fast is more dangerous than the drawdown itself; the first loss came from the market, the second from haste.” — Omid Dabbaghchi Mokri",
+      "Moving the limit in the middle of the day is exactly the behavior that Thaler and Johnson called the \"Break-even Effect\"; the rule must be written before the market opens and must not change during the day.",
+      "A very tight limit, according to the findings of Gneezy and Potters, leads to frequent evaluation and extreme conservatism and may keep the trader away from positive-expectation trades.",
+      "The stop rule in a random walk return reduces expected return; therefore, without testing a trade log, one cannot claim your limit is \"profitable.\" Its value is mainly in controlling the loss tail and post-loss behavior. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Determine the per-trade risk (R) and the daily limit in writing before the market opens.",
+    "Measure the daily limit based on the daily standard deviation of positions, not just a fixed percentage of the account.",
+    "Coordinate the weekly limit with the daily limit using the square root of time rule.",
+    "Reduce position size in volatile markets so that a normal move does not exceed the daily limit.",
+    "Record the results of trades after reaching the hypothetical limit separately and compare them with the overall average.",
+    "Set a ceiling for increasing position size for profitable days as well."
+   ],
+   "mistakes": [
+    "Increasing position size in the afternoon to recover morning losses.",
+    "Moving the daily limit after it has been triggered.",
+    "Setting a weekly limit equal to five times the daily limit, which is practically never triggered.",
+    "Using the same dollar limit for stocks and cryptocurrencies with completely different volatility.",
+    "Taking higher risks after a morning gain based on the \"House Money\" effect."
+   ],
+   "terms": [
+    [
+     "Daily Loss Limit",
+     "The ceiling for the total daily account loss, upon reaching which new trading is stopped until the next day."
+    ],
+    [
+     "Break-even Effect",
+     "The tendency to accept higher risk after a loss, in the hope of returning to the break-even point."
+    ],
+    [
+     "Stopping Premium",
+     "The difference in the strategy's expected return with and without a stop rule; it is negative in a random walk and can be positive in momentum processes."
+    ],
+    [
+     "Myopic Loss Aversion",
+     "Combining loss aversion with frequent evaluation of results, which increases risk aversion."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "سنووری زیانی ڕۆژانە و هەفتانە: داڕشتنی ڕێساکانی ڕاگرتنی مامەڵە بە بەڵگەی ئاماری",
+   "dek": "ڕێبەرێکی تیۆری و کردەیی بۆ داڕشتنی سنووری زیانی ڕۆژانە و هەفتانە: بۆچی پێویستە ڕێسای ڕاگرتن بەپێی گۆڕانکارییەکانی دارایی و مەترسی هەر مامەڵەیەک دیاری بکرێت، توێژینەوە ڕەفتارییەکان سەبارەت بە ڕەفتاری مامەڵەکار دوای زیانی بەیانیان چی دەڵێن و چۆن بە داتای ئەمڕۆی S&P 500، VIX و بیتکۆین ئەم سنوورانە بە ژمارە بکەین.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: هەفتەیەک بە گۆڕانکاری دوولایەنە لە پشک و دراوی دیجیتاڵیدا",
+     "t": [
+      "لە دوایین داتای تۆمارکراودا، پێنوێنی S&P 500 لە 7349.16 خاڵ داخراوە و لە ماوەی یەک هەفتەدا 5.22٪ بەرز بووەتەوە؛ هاوکات پێنوێنی ترس VIX گەیشتووەتە 17 و گۆڕانکارییەکەی لە یەک هەفتەدا −30.92٪ بووە. ئەم جووڵە خێرا و توندانە لە هەردوو ئاراستەدا، هەمان ئەو دۆخەیە کە سنوورە دیاریکراوەکانی زیان تێیدا تاقی دەکرێنەوە.",
+      "لە بازاڕی دراوی دیجیتاڵیدا دیمەنەکە توندترە: بیتکۆین لە یەک ڕۆژدا 6.63٪ بەرز بووەتەوە بەڵام قازانجی مانگانەکەی −21.6٪ە. بەپێی ڕاپۆرتی ForkLog، لیکوێدبوونی پۆزیسیۆنەکانی کڕینی داهاتووی بیتکۆین لە چارەکی چوارەمدا گەیشتووەتە 9.97 ملیار دۆلار و پێنوێنی ترس و تەمەع، بەپێی ڕاپۆرتی Crypto Briefing، لەسەر 8 وەستاوە و 14 ڕۆژی بەدوای یەک لە خوار 10 ماوەتەوە.",
+      "ئەم ژمارانە پەیامێکی هاوبەشیان هەیە: لە ژینگەیەکدا کە ڕۆژێکی ئاسایی دەتوانێت چەند هێندەی تێکڕا بجووڵێت، نەبوونی ڕێسای ڕاگرتن لە ئاستی هەژمار (نەک تەنها لە ئاستی هەر مامەڵەیەک) بەشێکی گەورەی دابەزینی سەرمایە پێکدەهێنێت."
+     ]
+    },
+    {
+     "h": "چەمک: ڕێسای ڕاگرتن لەسەر ڕێڕەوی قازانج و زیان، نەک لەسەر نرخی دارایی",
+     "t": [
+      "سنووری زیانی ڕۆژانە (Daily Loss Limit) سەقفێکە بۆ کۆی زیانی بەدیهاتوو و هەڵواسراوی هەژمار لە یەک ڕۆژدا کە بە گەیشتن پێی، مامەڵەکار تا ڕۆژی دواتر مامەڵەی نوێ ناکاتەوە. سنووری زیانی هەفتانە هەمان لۆژیک لەسەر پەنجەرەیەکی پێنج ڕۆژە جێبەجێ دەکات. جیاوازی سەرەکی لەگەڵ سنووری زیانی هەر مامەڵەیەک (Stop-Loss) ئەوەیە کە ئەم ڕێسایە لەسەر چەماوەی سەرمایەی خودی مامەڵەکار دیاری دەکرێت، نەک لەسەر نرخی سیمبۆلێک.",
+      "لە ڕوانگەی ئامارییەوە، ئەم سنوورانە وەشانی کورتخایەنی کۆنترۆڵکردنی دابەزینی سەرمایەن (Drawdown)؛ دابەزینی سەرمایە مەودای بەهای هەژمارە لە دوایین سەقفی مێژوویی خۆی و زۆرترین دابەزین، گەورەترین بڕی هەمان مەودایە لە تەواوی ماوەکەدا. سنووری ڕۆژانە و هەفتانە، کلکی چەپی دابەشبوونی دابەزین لە ئاسۆ کورتەکاندا دەبڕێت و ڕێگری دەکات لەوەی ڕۆژێکی خراپ ببێتە مانگێکی خراپ.",
+      "بۆ ئەوەی سنوورەکە واتادار بێت، دەبێت بە دوو پێوەر هەڵبسەنگێنرێت: مەترسی هەر مامەڵەیەک (R، ئەو بڕە پارەیەی لە کاتی چالاکبوونی سنووری زیان لەدەست دەچێت) و لادانی پێوانەیی ڕۆژانەی قازانج و زیانی پۆزیسیۆنەکان. سنوورێک کە بەپێی ڕێژەی جێگیری هەژمار دیاری بکرێت بەڵام بێ ئاگابێت لە گۆڕانکاری دارایی، لە بازاڕی هێمندا هەرگیز چالاک نابێت و لە بازاڕی پڕ گۆڕانکاریدا بە یەکەم جووڵەی ئاسایی چالاک دەبێت."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: ڕەفتار دوای زیان، قازانج و بەهای ئاماری ڕێسای ڕاگرتن",
+     "t": [
+      "Coval و Shumway (2005) بە داتای مامەڵەکارە پیشەییەکانی بۆرسەی شیکاگۆ نیشانیان دا ئەم مامەڵەکارانە بە توندی لە زیان ڕادەکەن و بە شێوەیەکی ڕێکخراو بۆ قەرەبووکردنەوەی زیانی بەیانیان، لە پاشنیوەڕۆدا مەترسییەکی بەرزتر لە تێکڕا وەردەگرن؛ مامەڵەکارە زیانبارەکان بە نرخێکی بەرزتر دەکڕن و بە نرخێکی نزمتر دەفرۆشن و ئەو نرخەی ئەوان دیاری دەکەن خێراتر دەگەڕێتەوە. ئەمە ڕاستەوخۆترین بەڵگەیە بۆ سنووری زیانی ناو ڕۆژ.",
+      "Thaler و Johnson (1990) دوو کاریگەرییان لە تاقیکردنەوەکان بە پارەی ڕاستەقینە تۆمار کرد: «کاریگەری پارەی یاری» (House Money Effect)، واتە مەترسی وەرگرتنی زیاتر دوای قازانجی پێشوو، و «کاریگەری گەیشتن بە خاڵی سەرەتا» (Break-even Effect)، واتە سەرنجڕاکێشی تایبەتی ئەو بژاردانەی کە دوای زیان دەرفەتی قەرەبووکردنەوە دەدەن. Liu و هاوکارانی (2010) لە بازاڕی بژاردەی مامەڵەی پێنوێنی تایوان نیشانیان دا مامەڵەکاران دوای قازانجی بەیانیان، لە پاشنیوەڕۆدا مەترسییەکی بەرزتر لە تێکڕا وەردەگرن. کەواتە ڕێسای ڕاگرتن دەبێت هەردوو لای چەماوەکە ببینێت.",
+      "Kaminski و Lo (2014) چوارچێوەیەکی شیکارییان بۆ پێوانی بەهای ڕێسای ڕاگرتن پێشکەش کرد: ئەگەر قازانجەکان هەنگاوی هەڕەمەکی بن، ڕێسای ڕاگرتن هەمیشە قازانجی چاوەڕوانکراو کەمدەکاتەوە؛ بەڵام لە پرۆسە ڕاستەقینەترەکاندا وەک مۆمێنتۆم یان گۆڕانی ڕژێم، «سوودی ڕاگرتن» دەتوانێت ئەرێنی بێت. لە تاقیکردنەوەکەیاندا لەسەر گرێبەستی داهاتووی S&P لە 1993 تا 2011، ڕێسای ڕاگرتن قازانجی تا 1.5٪ زیاد کرد و گۆڕانکاری 5٪ کەم کردەوە و ڕێژەی شارپی تا 20٪ باشتر کرد.",
+      "Gneezy و Potters (1997) نیشانیان دا هەرچەند قازانجەکان زیاتر هەڵبسەنگێنرێن، تاکەکان زیاتر لە مەترسی ڕادەکەن (زیان ڕاکردنی کورتخایەن). ئەنجامی کردەیی: سنووری ڕۆژانەی زۆر تەنگ، مامەڵەکار بەرەو هەڵسەنگاندنی بەردەوام و پارێزکاری زیاتر لە پێویست دەبات؛ هەر بۆیە سنووری هەفتانە تەواوکەری پێویستی سنووری ڕۆژانەیە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێنج هەنگاوی داڕشتنی سنووری ڕۆژانە و هەفتانە",
+     "t": [
+      "هەنگاوی یەکەم، دیاریکردنی یەکەی مەترسی: مەترسی هەر مامەڵەیەک (R) بە ڕێژەیەکی جێگیری هەژمار وەربگرە و سنووری ڕۆژانە بە لێکدراوێکی دروستی R دیاری بکە تا ژمارەی مامەڵە زیانبارە ڕێگەپێدراوەکان لە ڕۆژێکدا ڕوون بێت.",
+      "هەنگاوی دووەم، هەڵسەنگاندن بە گۆڕانکاری: لادانی پێوانەیی ڕۆژانەی هەر بازاڕێک لە گۆڕانکاری تێگەیشتراوی ساڵانە بە دابەشکردن بەسەر ڕەگی دووجای ژمارەی ڕۆژە مامەڵەییەکانی ساڵ بەدەست بهێنە و سنووری ڕۆژانە بەپێی ژمارەی لادانی پێوانەیی پۆزیسیۆنی کراوە دەرببڕە.",
+      "هەنگاوی سێیەم، پێوەری کاتی: چونکە گۆڕانکاری بە ڕەگی دووجای کات گەشە دەکات، سنووری هەفتانەی هاوتا لە ڕووی گۆڕانکارییەوە بە نزیکەیی سنووری ڕۆژانە لێکدراوی ڕەگی دووجای 5ـە، نەک پێنج هێندەی ئەو. سنووری هەفتانەی گەورەتر لەم بڕە بە کردەیی بێ کاریگەرە.",
+      "هەنگاوی چوارەم، تاقیکردنەوە بە دەفتەری مامەڵەکان: تێکڕای ئەنجامی ئەو مامەڵانەی کە دوای تێپەڕین لە سنووری گریمانەیی ئەنجامت داون لەگەڵ تێکڕای گشتی مامەڵەکان بەراورد بکە. بەپێی لۆژیکی Kaminski و Lo، ڕێساکە تەنها کاتێک بەهای ئاماری هەیە کە ئەنجامەکانت دوای زیان بە شێوەیەکی سیستەماتیک خراپتر ببن؛ بەڵگەکانی Coval و Shumway نیشانی دەدەن ئەم دۆخە لە مامەڵەکارە ڕاستەقینەکاندا باوە.",
+      "هەنگاوی پێنجەم، ڕێسای هاوسەنگ: بە لەبەرچاوگرتنی کاریگەری پارەی یاری، بۆ ڕۆژە قازانجدارەکانیش سەقفێک بۆ زیادکردنی قەبارەی پۆزیسیۆن دابنێ تا قازانجی بەیانیان نەبێتە هۆی مەترسی وەرگرتنی زیاتر لە پاشنیوەڕۆدا."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: سنووری ڕۆژانە و هەفتانە بۆ هەژمارێکی گریمانەیی",
+     "t": [
+      "هەنگاوی 1: VIX یەکسانە بە 17 واتە گۆڕانکاری تێگەیشتراوی ساڵانەی نزیکەی 17٪ بۆ S&P 500. بە دابەشکردن بەسەر ڕەگی دووجای 252 ڕۆژی مامەڵە (15.87)، لادانی پێوانەیی ڕۆژانە نزیکەی 1.07٪ و بە لێکدان لە ڕەگی دووجای 5 (2.236)، لادانی پێوانەیی هەفتانە نزیکەی 2.39٪ە.",
+      "هەنگاوی 2: هەژماری گریمانەیی 10000 دۆلاری بە مەترسی گریمانەیی 0.5٪ لە هەر مامەڵەیەکدا، R یەکسانە بە 50 دۆلار. سنووری ڕۆژانەی گریمانەیی 2٪ واتە 200 دۆلار، هاوتای 4 مامەڵەی زیانباری تەواو. سنووری هەفتانەی هاوتا لە ڕووی گۆڕانکارییەوە 447.2 دۆلارە و سنووری گریمانەیی 5٪ واتە 500 دۆلار، یەکسانە بە 2.5 ڕۆژی تەواوی زیان.",
+      "هەنگاوی 3: ئەگەر کۆی هەژمار بە شێوەی گریمانەیی لە پۆزیسیۆنێکی هاوکێشی S&P 500 بێت، یەک لادانی پێوانەیی ڕۆژانە 107 دۆلار و یەک لادانی پێوانەیی هەفتانە 239 دۆلار گۆڕانکاری دەدات. کەواتە سنووری ڕۆژانە لە 1.87 لادانی پێوانەیی و سنووری هەفتانە لە 2.09 لادانی پێوانەییدا جێگیرە؛ سنوورێک کە بە گۆڕانکاری ئاسایی چالاک نابێت بەڵام ڕۆژە نائاساییەکان دەگرێت.",
+      "هەنگاوی 4: گۆڕانکاری یەک هەفتەی ڕابردووی S&P 500 یەکسانە بە 5.22٪ کە 2.18 هێندەی لادانی پێوانەیی هەفتانەی مەزەندەکراوە؛ واتە هەر ئەم هەفتەیە نموونەیەک بوو لەو جووڵەیەی کە سنووری هەفتانە بۆی داڕێژراوە.",
+      "هەنگاوی 5: هەر ئەم هەژمارە ئەگەر 10000 دۆلار بیتکۆینی هەبێت، جووڵەی یەک ڕۆژەی 6.63٪ یەکسانە بە 663 دۆلار، واتە 3.32 هێندەی سنووری ڕۆژانە. بۆ ئەوەی ئەم جووڵەیە تەنها بە ئەندازەی سنووری ڕۆژانە بێت، بەهای پۆزیسیۆنەکە دەبێت نزیکەی 3016.59 دۆلار بێت. سنووری جێگیر بەبێ دەستکاریکردنی قەبارە لە بازاڕی پڕ گۆڕانکاریدا بە کردەیی سنوور نییە.",
+      "هەنگاوی 6: بە ڕێژەی بردنەوەی گریمانەیی 50٪ و سەربەخۆیی مامەڵەکان، ئەگەری چوار زیانی بەدوای یەک 6.25٪ە؛ واتە گەیشتن بە سنووری ڕۆژانە لەم داڕشتنەدا ڕووداوێکی کەمە بەڵام تەواو ئاساییە و نابێت وەک نیشانەی خراپی ڕێگاکە لێکبدرێتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "کەلێنی نرخ: سنووری ڕۆژانە سەقفی بڕیارە، نەک زامنکردنی بڕە پارە. لە بازاڕێکدا کە لیکوێدبوونی زنجیرەیی لە چارەکێکدا دەگاتە 9.97 ملیار دۆلار، نرخ دەتوانێت بەسەر سنووری زیاندا باز بدات و زیانی ڕاستەقینە لە سنوورەکە تێپەڕێت.",
+      "«دوای دابەزینێکی گەورە، وەسوەسەی قەرەبووکردنەوەی خێرا لە خودی دابەزینەکە مەترسیدارترە؛ زیانی یەکەم لە بازاڕەوە هات، زیانی دووەم لە پەلەوە.» — ئومێد دەباغچی مکری",
+      "گۆڕینی سنوور لە ناوەڕاستی ڕۆژدا بە وردی هەمان ئەو ڕەفتارەیە کە Thaler و Johnson ناویان نا «کاریگەری گەیشتن بە خاڵی سەرەتا»؛ ڕێساکە دەبێت پێش کردنەوەی بازاڕ بنووسرێت و لە درێژایی ڕۆژدا نەگۆڕێت.",
+      "سنووری زۆر تەنگ، بە لەبەرچاوگرتنی دۆزینەوەکەی Gneezy و Potters، دەبێتە هۆی هەڵسەنگاندنی بەردەوام و پارێزکاری توند و ڕەنگە مامەڵەکار لە مامەڵەکان بە چاوەڕوانی ئەرێنی دوور بخاتەوە.",
+      "ڕێسای ڕاگرتن لە قازانجی هەنگاوی هەڕەمەکی، قازانجی چاوەڕوانکراو کەمدەکاتەوە؛ کەواتە بەبێ تاقیکردنەوەی دەفتەری مامەڵەکان، ناتوانرێت بانگەشەی ئەوە بکرێت سنوورەکەت «قازانجدارە». بەهاکەی زیاتر لە کۆنترۆڵکردنی کلکی زیان و ڕەفتاری دوای زیاندایە. ئەم بابەتە فێرکارییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "مەترسی هەر مامەڵەیەک (R) و سنووری ڕۆژانە پێش کردنەوەی بازاڕ بە شێوەی نووسراو دیاری بکە.",
+    "سنووری ڕۆژانە بەپێی لادانی پێوانەیی ڕۆژانەی پۆزیسیۆنەکان هەڵبسەنگێنە، نەک تەنها ڕێژەی جێگیری هەژمار.",
+    "سنووری هەفتانە بە ڕێسای ڕەگی دووجای کات لەگەڵ سنووری ڕۆژانە هاوئاهەنگ بکە.",
+    "لە بازاڕە پڕ گۆڕانکارییەکاندا قەبارەی پۆزیسیۆن بچووک بکەرەوە تا جووڵەیەکی ئاسایی لە سنووری ڕۆژانە تێپەڕ نەبێت.",
+    "ئەنجامی مامەڵەکان دوای گەیشتن بە سنووری گریمانەیی بە جیا تۆمار بکە و لەگەڵ تێکڕای گشتی بەراورد بکە.",
+    "بۆ ڕۆژە قازانجدارەکانیش سەقفێک بۆ زیادکردنی قەبارەی پۆزیسیۆن دیاری بکە."
+   ],
+   "mistakes": [
+    "زیادکردنی قەبارەی پۆزیسیۆن لە پاشنیوەڕۆدا بۆ قەرەبووکردنەوەی زیانی بەیانیان.",
+    "گۆڕینی سنووری ڕۆژانە دوای چالاکبوونی.",
+    "دیاریکردنی سنووری هەفتانە یەکسان بە پێنج هێندەی سنووری ڕۆژانە کە بە کردەیی هەرگیز چالاک نابێت.",
+    "بەکارهێنانی یەکسانی سنوورێکی دۆلاری بۆ پشک و دراوی دیجیتاڵی بە گۆڕانکاری تەواو جیاواز.",
+    "مەترسی وەرگرتنی زیاتر دوای قازانجی بەیانیان بە متمانەی «پارەی یاری»."
+   ],
+   "terms": [
+    [
+     "Daily Loss Limit",
+     "سەقفی کۆی زیانی یەک ڕۆژی هەژمار کە بە گەیشتن پێی مامەڵەی نوێ تا ڕۆژی دواتر ڕادەگیرێت."
+    ],
+    [
+     "Break-even Effect",
+     "ئارەزووی وەرگرتنی مەترسی زیاتر دوای زیان، بە هیوای گەڕانەوە بۆ خاڵی سەرەتا."
+    ],
+    [
+     "Stopping Premium",
+     "جیاوازی قازانجی چاوەڕوانکراوی ستراتیژی بە ڕێسای ڕاگرتن و بەبێ ئەو؛ لە هەنگاوی هەڕەمەکیدا نەرێنییە و لە پرۆسە مۆمێنتۆمییەکاندا دەتوانێت ئەرێنی بێت."
+    ],
+    [
+     "Myopic Loss Aversion",
+     "تێکەڵکردنی زیان ڕاکردن لەگەڵ هەڵسەنگاندنی بەردەوامی ئەنجامەکان کە مەترسی ڕاکردن زیاد دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2182,5 +2372,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:08:29+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:08:37+00:00"
+  }
  }
 }

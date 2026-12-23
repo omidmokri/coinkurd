@@ -418,6 +418,176 @@
      "خرید هم‌زمان اختیار خرید و فروش با قیمت اعمال و سررسید یکسان."
     ]
    ]
+  },
+  "en": {
+   "title": "Biotech Stocks and FDA Binary Events: Option Pricing Before Results Announcements",
+   "dek": "A guide to quantifying FDA binary event risk in biotech stocks: extracting the implied probability of approval, isolating event-day variance from the implied volatility term structure, and reading the message from options before the announcement.",
+   "sections": [
+    {
+     "h": "Context: A dense week of FDA decisions at the end of 2026",
+     "t": [
+      "The final week of December has clustered several FDA target decision dates (PDUFA): the decision on Mineralys's blood pressure drug Lorundrostat, the decision on Gilead's cell therapy Anito-cel on Wednesday, and the target date for Viatris's MR-107A-02 at the end of the same week. Anito-cel was the centerpiece of the $7.8 billion Arcellx acquisition, and in Phase 2, 96% of 117 patients responded to a single infusion.",
+      "An example of the other side of the coin was also seen this week: the FDA rejected the approval of Praxis's drug Relutrigine ahead of schedule due to concerns regarding the design and analysis of the Embold trial. At the market level, biotech stocks lagged behind last week's rally, while the QQQ rose 5.8% and the Nasdaq 100 index, according to site data, climbed 7.5% in one week and closed at 27897.92.",
+      "Simultaneously, the VIX index closed at 17.0 on December 21, with a one-week change of −30.92%. This means overall market fear has subsided, but for a small biotech stock, the dominant risk is not market risk but binary event risk, which is revealed in just one day."
+     ]
+    },
+    {
+     "h": "Concept: Binary event, event-day variance, and implied probability",
+     "t": [
+      "A binary event is an occurrence with two primary outcomes, approval or rejection, after which the stock price jumps to one of two widely separated levels. Unlike daily volatility, which is continuous, this risk is concentrated at a single point in time and makes the return distribution bimodal.",
+      "In the options market, this risk appears as higher implied volatility in expirations that expire after the event date. By comparing two expirations, one short and including the event and another longer, one can isolate the event-day variance from the base daily variance; the same method Dubinsky et al. used for earnings announcements.",
+      "If the stock price can be estimated in both approval and rejection scenarios, the current price is the weighted average of the two, from which the implied probability of approval can be extracted: probability equals (current price minus price in rejection state) divided by (price in approval state minus price in rejection state)."
+     ]
+    },
+    {
+     "h": "Research evidence: What options know before results announcements",
+     "t": [
+      "Bowman and Patel (2022) in the Journal of Business Finance & Accounting, in the first study of a 21-year period, showed that the implied volatility spread and options trading volume rise unusually before FDA announcements and can predict the return on the announcement day; this effect is stronger in companies with greater information asymmetry and weaker corporate governance.",
+      "Dubinsky, Johannes, Keck, and Ziegler (2019) showed that the predicted price uncertainty on the earnings announcement day is quantitatively large, changes over time, and contains information about future volatility. Ederington and Lee (1996) also showed that implied volatility before the release of important information incorporates its effect and usually decreases after the release as uncertainty is resolved.",
+      "Gao, Xing, and Zhang (2018) found that at-the-money straddles bought 3 days before earnings announcements have a significant return of 3.34%, meaning large investors underestimate uncertainty. In contrast, Golec and Vernon (2009), in a review of 24 out of 31 FDA advisory committee meetings in 2006, found the effect of these meetings on stock prices to be weak or statistically insignificant."
+     ]
+    },
+    {
+     "h": "Analytical framework: From volatility term structure to implied probability of approval",
+     "t": [
+      "Step 1, identify the PDUFA target date and side dates such as advisory committee meetings. Step 2, record the implied volatility of the pre-event expiration, the expiration including the event, and the subsequent expiration. Step 3, isolate the event-day variance by subtracting the base variance. Step 4, compare the implied move with approval and rejection price scenarios and derive the implied probability.",
+      "Step 5, monitor the volume and implied volatility spread of options before the announcement, as evidence shows these metrics can carry information; however, in companies with weak governance, this same phenomenon may be a sign of unfair informed trading, not general market knowledge."
+     ]
+    },
+    {
+     "h": "Example using today's data: A hypothetical biotech stock one week before PDUFA",
+     "t": [
+      "Assume a hypothetical stock is priced at $40; it reaches $60 in case of approval and $16 in case of rejection. The implied probability of approval is 24 divided by 44, which is 0.5455 or 54.55%.",
+      "Expected absolute move: Probability of approval multiplied by $20 gain plus probability of rejection multiplied by $24 loss is about $21.82, which is 54.55% of the stock price. The intrinsic value of an at-the-money $40 straddle after the event is also approximately this $21.82.",
+      "Isolating event variance: If the hypothetical implied volatility of the 10-day expiration including the event is 150% and the 40-day expiration is 90%, the total variance of the former is 0.0893 and the latter is 0.1286. The annualized base variance is 0.33 and the event-day variance is 0.0762; meaning about 85.3% of the short-term expiration variance comes from the event day itself.",
+      "Comparison with the market: If the straddle of this same hypothetical stock trades at $18, the market has priced in a move equivalent to 45%, less than the 54.55% our scenarios indicate. This gap is either an error in our price scenarios or an underpricing of uncertainty; the same phenomenon seen in straddles before earnings announcements."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "After the announcement, implied volatility usually collapses; an option buyer may guess the direction correctly and still lose money because the move was less than the priced-in move. An option seller also faces the potential for a very large loss in the event of a jump.",
+      "“A seventy percent probability means you are wrong in three out of every ten possible worlds, and no one tells you which world you woke up in today.” — Omid Dabbaghchi Mokri",
+      "The FDA target date is not definitive; the decision can come earlier, as happened in the case of Praxis, or be delayed by a request for more data. Approval and rejection prices are also estimates, not data. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record the PDUFA target date and the probability of an early announcement.",
+    "Compare the implied volatility of expirations before and after the event.",
+    "Isolate the event-day variance from the base variance.",
+    "Write out the approval and rejection price scenarios explicitly and calculate the implied probability.",
+    "Incorporate the collapse of implied volatility after the announcement into the profit and loss calculation."
+   ],
+   "mistakes": [
+    "Equating being correct on direction with the profitability of an option position.",
+    "Using annualized volatility without isolating event-day variance.",
+    "Ignoring the possibility of an earlier decision or a delay in the FDA date.",
+    "Assuming every advisory committee meeting moves the price."
+   ],
+   "terms": [
+    [
+     "PDUFA Date",
+     "The target date set by the FDA for announcing a decision on a drug approval application."
+    ],
+    [
+     "Binary Event",
+     "An event with two primary outcomes that moves the price to one of two widely separated levels."
+    ],
+    [
+     "Implied Volatility Crush",
+     "The sharp drop in implied volatility after the resolution of event uncertainty."
+    ],
+    [
+     "Straddle",
+     "Simultaneously buying a call and a put option with the same strike price and expiration."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پشکی بیۆتەکنۆلۆژی و ڕووداوە دووانەییەکانی FDA: دیاریکردنی نرخی بژاردەکان پێش ڕاگەیاندنی ئەنجامەکان",
+   "dek": "فێرکاریی پێوانەکردنی مەترسیی ڕووداوی دووانەیی FDA لە پشکی بیۆتەکنۆلۆژیدا: دەرهێنانی ئەگەری شاراوەی پەسەندکردن، جیاکردنەوەی گۆڕانکاریی ڕۆژی ڕووداو لە پێکهاتەی کاتیی گۆڕانکاریی شاراوە و خوێندنەوەی پەیامی بژاردەکان پێش ڕاگەیاندن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: هەفتەی پڕ لە بڕیارەکانی FDA لە کۆتایی ٢٠٢٦",
+     "t": [
+      "هەفتەی کۆتایی دیسەمبەر چەند ڕێکەوتێکی ئامانجی بڕیاری FDA (PDUFA)-ی لە تەنیشت یەک داناوە: بڕیار لەسەر دەرمانی پەستانی خوێنی Lorundrostat لە کۆمپانیای Mineralys، بڕیار لەسەر چارەسەری خانەیی Anito-cel-ی گیلیاد لە ڕۆژی چوارشەممە و ڕێکەوتی ئامانجی کۆتایی هەمان هەفتە بۆ MR-107A-02 لە Viatris. Anito-cel تەوەری کڕینی ٧.٨ ملیار دۆلاریی Arcellx بووە و لە قۆناغی دووەمدا ٩٦٪ لە ١١٧ نەخۆش وەڵامیان بۆ یەک دەرزی هەبووە.",
+      "نموونەی دیوی تری دراوەکەش هەر ئەم هەفتەیە بینرا: FDA پێشوەختە، پەسەندکردنی دەرمانی Relutrigine-ی Praxis-ی بەهۆی نیگەرانی لە دیزاین و شیکاریی تاقیکردنەوەی Embold ڕەت کردەوە. لە ئاستی بازاڕدا، پشکی بیۆتەکنۆلۆژی لە ڕالیی هەفتەی ڕابردوو دواکەوت، لە کاتێکدا QQQ ٥.٨٪ و پێنوێنی نزدک ١٠٠ بەپێی داتاکانی ماڵپەڕەکە لە یەک هەفتەدا ٧.٥٪ بەرز بووەوە و لەسەر ٢٧٨٩٧.٩٢ داخرا.",
+      "هاوکات پێنوێنی VIX لە ٢١ی دیسەمبەر لەسەر ١٧.٠ داخرا و گۆڕانکاریی هەفتانەکەی −٣٠.٩٢٪ بوو. واتە ترسی گشتیی بازاڕ کەم بووەتەوە، بەڵام بۆ پشکێکی بیۆتەکی بچووک، مەترسیی زاڵ نەک مەترسیی بازاڕ، بەڵکو مەترسیی ڕووداوی دووانەیییە کە تەنیا لە یەک ڕۆژدا ئاشکرا دەبێت."
+     ]
+    },
+    {
+     "h": "چەمک: ڕووداوی دووانەیی، گۆڕانکاریی ڕۆژی ڕووداو و ئەگەری شاراوە",
+     "t": [
+      "ڕووداوی دووانەیی (Binary Event) ڕووداوێکە کە دوو ئەنجامی سەرەکیی هەیە، پەسەندکردن یان ڕەتکردنەوە، و نرخی پشک دوای ئەوە بۆ یەکێک لە دوو ئاستی زۆر دوور لە یەک باز دەدات. بە پێچەوانەی گۆڕانکاریی ڕۆژانە کە بەردەوامە، ئەم مەترسییە لە خاڵێکی کاتیدا چڕ بووەتەوە و دابەشبوونی قازانج دوو لووتکەیی دەکات.",
+      "لە بازاڕی بژاردەی مامەڵەدا، ئەم مەترسییە بە شێوەی گۆڕانکاریی شاراوە (Implied Volatility) بەرزتر لەو وادانەدا دەردەکەوێت کە دوای ڕێکەوتی ڕووداوەکە کۆتاییان دێت. بە بەراوردکردنی دوو وادە، یەکێکیان کورت و ڕووداوەکە لەخۆ دەگرێت و ئەوی تریان درێژتر، دەکرێت گۆڕانکاریی ڕۆژی ڕووداو لە گۆڕانکاریی بنەڕەتیی ڕۆژانە جیا بکرێتەوە؛ هەمان ئەو کارەی دوبینسکی و هاوکارانی بۆ ڕاگەیاندنی قازانج ئەنجامیان دا.",
+      "ئەگەر نرخی پشک لە دوو دۆخی پەسەندکردن و ڕەتکردنەوەدا گریمانەیی بێت، نرخی ئێستا تێکڕای کێشراوی ئەم دووانەیە و لەوەوە دەکرێت ئەگەری شاراوەی پەسەندکردن دەربهێنرێت: ئەگەر یەکسانە بە (نرخی ئێستا کەمکردنی نرخ لە دۆخی ڕەتکردنەوە) دابەشی (نرخی لە دۆخی پەسەندکردن کەمکردنی نرخ لە دۆخی ڕەتکردنەوە)."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: بژاردەکان پێش ڕاگەیاندنی ئەنجامەکان چی دەزانن",
+     "t": [
+      "بومان و پاتل (٢٠٢٢) لە Journal of Business Finance & Accounting، لە یەکەم لێکۆڵینەوەی ماوەی ٢١ ساڵەدا، نیشانیان دا کە جیاوازیی گۆڕانکاریی شاراوە و قەبارەی مامەڵەی بژاردەکان پێش ڕاگەیاندنەکانی FDA بە شێوەیەکی نائاسایی بەرز دەبێتەوە و دەتوانێت قازانجی ڕۆژی ڕاگەیاندن پێشبینی بکات؛ ئەم کاریگەرییە لە کۆمپانیاکانی خاوەن نایەکسانیی زانیاریی زیاتر و بەڕێوەبردنی کۆمپانیایی لاوازتردا بەهێزترە.",
+      "دوبینسکی، یۆهانس، کەک و زیگەر (٢٠١٩) نیشانیان دا کە نادڵنیایی پێشبینیکراوی نرخ لە ڕۆژی ڕاگەیاندنی قازانج لە ڕووی چەندێتییەوە گەورەیە، لە درێژەی کاتدا دەگۆڕێت و زانیاریی لەسەر گۆڕانکاریی داهاتوو هەیە. ئادێرینگتۆن و لی (١٩٩٦)یش نیشانیان دا کە گۆڕانکاریی شاراوە پێش بڵاوبوونەوەی زانیاریی گرنگ، کاریگەرییەکەی لە خۆیدا جێگیر دەکات و دوای بڵاوبوونەوە، بە نەهێشتنی نادڵنیایی، بەزۆری کەم دەبێتەوە.",
+      "گاو، شینگ و ژانگ (٢٠١٨) بۆیان دەرکەوت کە سترادڵەکانی ئاستی پارە کە ٣ ڕۆژ پێش ڕاگەیاندنی قازانج دەکرێن، قازانجی ماناداری ٣.٣٤٪-یان هەیە، واتە وەبەرهێنەرە گەورەکان نادڵنیایی بە کەم دەخەمڵێنن. لە بەرامبەردا، گولک و ڤێرنۆن (٢٠٠٩) لە لێکۆڵینەوەی ٢٤ دانیشتن لە ٣١ دانیشتنی کۆمیتەی ڕاوێژکاریی FDA لە ٢٠٠٦، کاریگەریی ئەم دانیشتنانەیان لەسەر نرخی پشک لاواز یان لە ڕووی ئامارییەوە بێمانا دۆزییەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: لە پێکهاتەی کاتیی گۆڕانکارییەوە بۆ ئەگەری شاراوەی پەسەندکردن",
+     "t": [
+      "هەنگاوی یەکەم، ڕێکەوتی ئامانجی PDUFA و ڕێکەوتە لاوەکییەکان وەک دانیشتنی کۆمیتەی ڕاوێژکاری دیاری بکەن. هەنگاوی دووەم، گۆڕانکاریی شاراوەی وادەی پێش ڕووداو، وادەی لەخۆگری ڕووداو و وادەی دواتر تۆمار بکەن. هەنگاوی سێیەم، گۆڕانکاریی ڕۆژی ڕووداو بە لێدەرکردنی گۆڕانکاریی بنەڕەتی جیا بکەنەوە. هەنگاوی چوارەم، جووڵەی شاراوە لەگەڵ سیناریۆکانی نرخی پەسەندکردن و ڕەتکردنەوە بەراورد بکەن و ئەگەری شاراوە بەدەست بهێنن.",
+      "هەنگاوی پێنجەم، قەبارە و جیاوازیی گۆڕانکاریی شاراوەی بژاردەکان پێش ڕاگەیاندن چاودێری بکەن، چونکە بەڵگەکان نیشانی دەدەن ئەم پێوەرانە دەتوانن هەڵگری زانیاری بن؛ بەڵام لە کۆمپانیاکانی خاوەن بەڕێوەبردنی لاواز، هەمان دیاردە ڕەنگە نیشانەی مامەڵەی ئاگادارانەی نادادپەروەرانە بێت، نەک زانیاریی گشتیی بازاڕ."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پشکێکی گریمانەیی بیۆتەک یەک هەفتە پێش PDUFA",
+     "t": [
+      "گریمانە بکەن پشکێکی گریمانەیی ٤٠ دۆلار نرخەکەیەتی؛ لە حاڵەتی پەسەندکردندا بۆ ٦٠ دۆلار و لە حاڵەتی ڕەتکردنەوەدا بۆ ١٦ دۆلار بگات. ئەگەری شاراوەی پەسەندکردن یەکسانە بە ٢٤ دابەشی ٤٤ واتە ٠.٥٤٥٥ یان ٥٤.٥٥٪.",
+      "جووڵەی ڕەهای چاوەڕوانکراو: ئەگەری پەسەندکردن لێکدانی ٢٠ دۆلار قازانج لەگەڵ ئەگەری ڕەتکردنەوە لێکدانی ٢٤ دۆلار زیان، نزیکەی ٢١.٨٢ دۆلارە، واتە ٥٤.٥٥٪-ی نرخی پشک. بەهای ڕاستەقینەی سترادڵێک لە ئاستی پارەی ٤٠ دۆلاریدا دوای ڕووداوەکەش نزیکەی هەمان ٢١.٨٢ دۆلارە.",
+      "جیاکردنەوەی گۆڕانکاریی ڕووداو: ئەگەر گۆڕانکاریی شاراوەی گریمانەیی وادەی ١٠ ڕۆژەی لەخۆگری ڕووداو ١٥٠٪ و وادەی ٤٠ ڕۆژە ٩٠٪ بێت، گۆڕانکاریی کۆی یەکەم ٠.٠٨٩٣ و دووەم ٠.١٢٨٦-ە. گۆڕانکاریی بنەڕەتیی ساڵانە ٠.٣٣ و گۆڕانکاریی ڕۆژی ڕووداو ٠.٠٧٦٢ بەدەست دێت؛ واتە نزیکەی ٨٥.٣٪-ی گۆڕانکاریی وادەی کورت لە خودی ڕۆژی ڕووداوەکەوە دێت.",
+      "بەراورد لەگەڵ بازاڕ: ئەگەر سترادڵی هەمان پشکی گریمانەیی بە ١٨ دۆلار مامەڵە بکرێت، بازاڕ جووڵەیەکی یەکسان بە ٤٥٪-ی دیاری کردووە، کەمتر لەو ٥٤.٥٥٪-ەی کە سیناریۆکانی ئێمە نیشانی دەدەن. ئەم کەلێنە یان هەڵەی سیناریۆکانی نرخی ئێمەیە یان دیاریکردنی نرخ کەمتر لە ڕاستیی نادڵنیایی؛ هەمان ئەو دیاردەیەی لە سترادڵەکانی پێش ڕاگەیاندنی قازانجدا بینراوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "دوای ڕاگەیاندن، گۆڕانکاریی شاراوە بەزۆری دادەڕمێت؛ کڕیاری بژاردە ڕەنگە ئاراستەکە بە دروستی پێشبینی بکات و هەر زیان بکات، چونکە جووڵەکە کەمتر بووە لەو جووڵەیەی نرخەکەی بۆ دیاری کراوە. فرۆشیاری بژاردەش لە حاڵەتی بازداندا ڕووبەڕووی زیانی ئەگەریی زۆر گەورە دەبێتەوە.",
+      "«ئەگەری حەفتا لە سەد واتە لە سێ جیهان لە هەر دە جیهانی مومکین هەڵە دەکەیت؛ و هیچ کەس پێت ناڵێت ئەمڕۆ لە کام جیهاندا بەئاگا هاتوویت.» — ئومێد دەباغچی مکری",
+      "ڕێکەوتی ئامانجی FDA یەکلایی نییە؛ بڕیارەکە ڕەنگە زووتر بێت، وەک ئەوەی لە حاڵەتی Praxis ڕوویدا، یان بە داواکاریی داتای زیاتر دوابخرێت. نرخەکانی پەسەندکردن و ڕەتکردنەوەش خەمڵاندنن، نەک داتا. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێکەوتی ئامانجی PDUFA و ئەگەری ڕاگەیاندنی پێشوەختە تۆمار بکەن.",
+    "گۆڕانکاریی شاراوەی وادەکانی پێش و دوای ڕووداو بەراورد بکەن.",
+    "گۆڕانکاریی ڕۆژی ڕووداو لە گۆڕانکاریی بنەڕەتی جیا بکەنەوە.",
+    "سیناریۆکانی نرخی پەسەندکردن و ڕەتکردنەوە بە ڕاشکاوی بنووسن و ئەگەری شاراوە هەژمار بکەن.",
+    "داڕمانی گۆڕانکاریی شاراوە دوای ڕاگەیاندن لە هەژمارکردنی قازانج و زیاندا لەبەرچاو بگرن."
+   ],
+   "mistakes": [
+    "یەکخستنی دروستیی ئاراستە لەگەڵ قازانجکردنی پێگەی بژاردە.",
+    "بەکارهێنانی گۆڕانکاریی ساڵانە بەبێ جیاکردنەوەی گۆڕانکاریی ڕۆژی ڕووداو.",
+    "پشتگوێخستنی ئەگەری بڕیاری زووتر یان دواخستنی ڕێکەوتی FDA.",
+    "گریمانەی ئەوەی کە هەر دانیشتنێکی کۆمیتەی ڕاوێژکاری نرخ دەجووڵێنێت."
+   ],
+   "terms": [
+    [
+     "PDUFA Date",
+     "ڕێکەوتی ئامانجێک کە FDA بۆ ڕاگەیاندنی بڕیار لەسەر داواکاریی پەسەندکردنی دەرمان دیاریی دەکات."
+    ],
+    [
+     "Binary Event",
+     "ڕووداوێک بە دوو ئەنجامی سەرەکییەوە کە نرخ بۆ یەکێک لە دوو ئاستی دوور لە یەک دەبات."
+    ],
+    [
+     "Implied Volatility Crush",
+     "داڕمانی توندی گۆڕانکاریی شاراوە دوای نەهێشتنی نادڵنیایی ڕووداو."
+    ],
+    [
+     "Straddle",
+     "کڕینی هاوکاتی بژاردەی کڕین و فرۆشتن بە نرخی جێبەجێکردن و وادەی یەکسان."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1583,5 +1753,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:17:07+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:17:13+00:00"
+  }
  }
 }

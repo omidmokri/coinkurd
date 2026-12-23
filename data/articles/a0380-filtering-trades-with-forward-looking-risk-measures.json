@@ -473,6 +473,176 @@
      "شیب ساختار زمانی VIX؛ تفاوت نوسان ضمنی سررسیدهای بلندتر و کوتاه‌تر که قیمت ریسک واریانس را نشان می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Trading filtering strategies with forward-looking risk metrics",
+   "dek": "A theoretical and practical guide to building a \"risk gate\" for trades using forward-looking metrics such as VIX, variance risk premium, volatility term structure slope, and skew; with step-by-step calculation of expected move, stop-loss distance, and position sizing based on today's data.",
+   "sections": [
+    {
+     "h": "Context: VIX drop from 25.40 to 17 in one week",
+     "t": [
+      "The VIX volatility index closed at 17 on December 21; it was 25.40 on December 15, 23.77 on December 16, and 20.38 on December 17. The same index had closed at approximately 26 on December 10 following a 5.5-point jump, placing it at the 93.8th percentile of the past year, while the twelve-month average is approximately 18.5.",
+      "Simultaneously, the S&P 500 closed at 7349.16 on December 21, gaining 5.22% in one week. Cboe reported that the one-month SPX skew flattened from the 90th percentile to the 57th percentile, as investors used the market dip as an opportunity to liquidate their hedges.",
+      "In the cryptocurrency market, the 7-day ATM implied volatility of Bitcoin was 61.12% on December 23, the Block Scholes 30-day volatility index was approximately 74.84, and a negative 7-day 25-delta skew was recorded; Bitcoin closed at $48033.77 on December 22, rising 8.41% in one week. The question this article addresses is: how can these forward-looking numbers be converted into a systematic filter for accepting or rejecting a trade?"
+     ]
+    },
+    {
+     "h": "Concept: Forward-looking vs. backward-looking metrics",
+     "t": [
+      "Backward-looking metrics, such as the standard deviation of past returns or the Average True Range (ATR), are derived from data that has already occurred. A forward-looking metric is extracted from option prices and reflects the market's expectation for the future; for example, the VIX measures the 30-day expected volatility of the S&P 500.",
+      "Four common forward-looking metrics for trade filtering: implied volatility level and its percentile; variance risk premium (VRP), which is the difference between implied and realized variance; the slope of the volatility term structure; and skew, which indicates the relative cost of downside insurance.",
+      "A trade filter means that before entry, a trade must pass through a \"gate\" that answers two questions: Is the stop-loss reasonable relative to the market's expected move? And does the risk environment permit the position size? This filter does not determine the direction of the trade; it only regulates its risk."
+     ]
+    },
+    {
+     "h": "Research evidence: Information content of implied volatility and risk timing",
+     "t": [
+      "Jiang and Tian demonstrated that model-free implied volatility in SPX options contains all the information of Black-Scholes implied volatility and is a more efficient predictor of future realized volatility; this is the basis for using the VIX to determine stop-loss distance.",
+      "Moreira and Muir showed that portfolios that take less risk during high-volatility periods have higher alpha and Sharpe ratios because volatility changes are not compensated by proportional changes in expected returns. Bollerslev, Tauchen, and Zhou showed that the variance risk premium explains a non-trivial portion of stock return variations after 1990, and its power is greater at the quarterly horizon.",
+      "Johnson showed that the shape of the VIX term structure contains information about the price of variance risk, rather than expected VIX changes, and its second component, the SLOPE, predicts excess returns of variance swaps and straddles. Kaminski and Lo showed that under the random walk assumption, a stop-loss always reduces expected returns, but in momentum or regime-switching processes, it can stop losses. Osler also showed that stop-loss order clusters exacerbate trends and sometimes create price cascades; therefore, stop-losses near obvious levels carry slippage risk."
+     ]
+    },
+    {
+     "h": "Analytical framework: The four-stage risk gate",
+     "t": [
+      "Regime stage: Measure the ratio of VIX to the twelve-month average; above one indicates a high-volatility environment requiring position downsizing, in accordance with the logic of Moreira and Muir.",
+      "Expected move stage: Extract the one-day and one-month move from implied volatility and do not set the stop-loss at less than a multiple of the daily move to avoid triggering by normal market noise.",
+      "Target stage: Reject a trade whose target exceeds the one-month expected move, or whose reward-to-risk ratio is below the set threshold.",
+      "Structure stage: Record the variance risk premium, term structure slope, and skew percentile; an inverted structure or a sudden jump in skew is a warning of increased tail risk.",
+      "“Capital without education is courage that does not yet know what it should fear.” — Omid Dabbaghchi Mokri; a forward-looking filter is exactly this: knowing what the market is afraid of today."
+     ]
+    },
+    {
+     "h": "Example using today's data: Risk gate for a hypothetical trade on the S&P 500",
+     "t": [
+      "Step 1, Regime: The ratio of today's VIX to the twelve-month average is 0.919, whereas it was 1.405 on December 10. The drop in VIX from 25.40 to 17 is equal to 8.4 points or 33.07%.",
+      "Step 2, Expected move: With the square root of 252 trading days, the one-standard-deviation daily move is 1.071% or approximately 78.71 index points. With the square root of 12 months, the 30-day move is 4.908% or 360.70 points.",
+      "Step 3, Stop-loss and size: For a hypothetical $10,000 account with 1% risk, i.e., $100, and a stop-loss of 1.5 times the daily move, i.e., 118.07 points, the position size is 0.847 index units (e.g., a Contract for Difference with each unit valued at one dollar).",
+      "Step 4, Comparison with a high-volatility day: If the same trade were evaluated with a VIX of 26 on December 10, the daily move would be 1.638%, the stop-loss 180.57 points, and the position size 0.554 units; meaning approximately 34.6% smaller, with the same $100 risk.",
+      "Step 5, Target filter and variance premium: The target with a reward-to-risk ratio of 2 is 236.14 points and 0.655 times the 30-day move, so it passes the target filter. If recent realized volatility is 12% (hypothetical), the variance risk premium of 289 minus 144, i.e., 145 variance points, is positive and indicates a normal environment."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Implied volatility is not a perfect forecast and carries its own risk premium; the actual move may be larger than one standard deviation, especially on days like December 10 when the VIX jumped 26.5% in one day.",
+      "A stop-loss near obvious levels may be executed with slippage during order cascades; and in a market close to a random walk, a stop-loss reduces expected returns.",
+      "The VIX is only for the S&P 500, and for a single stock or cryptocurrency, the implied volatility of that specific asset must be used. Realized volatility, account size, and coefficients are hypothetical in the example. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "You have recorded the ratio of VIX to the twelve-month average before entry.",
+    "You have calculated the expected daily and 30-day move from implied volatility.",
+    "The stop-loss distance is at least a multiple of the daily move.",
+    "The position size is obtained by dividing the dollar risk by the stop-loss distance.",
+    "You have checked the variance risk premium, term structure slope, and skew percentile."
+   ],
+   "mistakes": [
+    "Keeping the stop-loss distance constant across all volatility regimes.",
+    "Using the VIX for an asset other than the S&P 500.",
+    "Placing a stop-loss on obvious and crowded levels.",
+    "Interpreting the risk filter as a trade direction signal."
+   ],
+   "terms": [
+    [
+     "Forward-Looking Risk Measure",
+     "Forward-looking risk metric; a measure extracted from option prices that reflects the market's expectation for future risk."
+    ],
+    [
+     "Variance Risk Premium",
+     "Variance risk premium; the difference between implied variance and realized variance."
+    ],
+    [
+     "VIX Term Structure Slope",
+     "VIX term structure slope; the difference between implied volatility of longer and shorter maturities, which indicates the price of variance risk."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی پاڵاوتنی مامەڵەکان بە پێوەرە پێشبینیکەرەکانی مەترسی",
+   "dek": "ڕێبەرێکی تیۆری و پراکتیکی بۆ دروستکردنی «دەروازەی مەترسی» بۆ مامەڵەکان بە بەکارهێنانی پێوەرە پێشبینیکەرەکان وەک VIX، پاداشتی مەترسیی گۆڕانکاری (Variance Risk Premium)، لاریی پێکهاتەی کاتیی گۆڕانکاری و چەمانەوە (Skewness)؛ لەگەڵ ئەژمارکردنی هەنگاو بە هەنگاوی جووڵەی چاوەڕوانکراو، مەودای ستۆپ لۆس و قەبارەی پۆزیسیۆن لەسەر داتای ئەمڕۆ.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دابەزینی VIX لە 25.40 بۆ 17 لە ماوەی یەک هەفتەدا",
+     "t": [
+      "پێنوێنی گۆڕانکاری VIX لە 21ی کانوونی یەکەم لەسەر 17 داخرا؛ لە 15ی کانوونی یەکەم 25.40، لە 16ی کانوونی یەکەم 23.77 و لە 17ی کانوونی یەکەم 20.38 بوو. هەمان پێنوێن لە 10ی کانوونی یەکەم بە بازێکی 5.5 یەکەیی لە دەوروبەری 26 داخرا بوو کە دەکەوتە سەدەی 93.8ی ساڵی ڕابردوو، لە کاتێکدا تێکڕای دوازدە مانگە نزیکەی 18.5ە.",
+      "هاوکات S&P 500 لە 21ی کانوونی یەکەم لەسەر 7349.16 داخرا و لە ماوەی یەک هەفتەدا 5.22٪ گەشەی کرد. Cboe ڕایگەیاند چەمانەوەی یەک مانگەی SPX لە سەدەی 90 بۆ سەدەی 57 تەخت بووە و وەبەرهێنەران لە دەرفەتی دابەزینی بازاڕ بۆ نقدکردنی پۆششی مەترسییەکانیان کەڵکیان وەرگرتووە.",
+      "لە بازاڕی دراوە دیجیتاڵییەکاندا، گۆڕانکاریی ناڕاستەوخۆی (Implied Volatility) حەوت ڕۆژەی بیتکۆین لە 23ی کانوونی یەکەم 61.12٪ و پێنوێنی گۆڕانکاریی سی ڕۆژەی Block Scholes نزیکەی 74.84 بووە و چەمانەوەی 25 دێڵتای حەوت ڕۆژە بە نەرێنی تۆمار کراوە؛ بیتکۆین لە 22ی کانوونی یەکەم لەسەر 48033.77 دۆلار داخرا و لە ماوەی یەک هەفتەدا 8.41٪ بەرز بووەوە. پرسیاری ئەم وتارە ئەوەیە: چۆن ئەم ژمارە پێشبینیکەرانە بکەین بە پاڵێوەرێکی ڕێکخراو بۆ پەسەندکردن یان ڕەتکردنەوەی مامەڵە؟"
+     ]
+    },
+    {
+     "h": "چەمک: پێوەری پێشبینیکەر بەرامبەر بە پێوەری ڕابردووبین",
+     "t": [
+      "پێوەرە ڕابردووبینەکان وەک لادانی پێوانەیی گەڕانەوەکانی ڕابردوو یان تێکڕای مەودای ڕاستەقینە، لە داتایەکەوە دێن کە ڕوویداوە. پێوەری پێشبینیکەر (Forward-Looking) لە نرخی ئۆپشنەکان دەردەهێنرێت و چاوەڕوانیی بازاڕ بۆ داهاتوو نیشان دەدات؛ بۆ نموونە VIX گۆڕانکاریی چاوەڕوانکراوی سی ڕۆژەی S&P 500 دەپێوێت.",
+      "چوار پێوەری پێشبینیکەری باو بۆ پاڵاوتنی مامەڵە: ئاستی گۆڕانکاریی ناڕاستەوخۆ و سەدەکەی ئەو؛ پاداشتی مەترسیی گۆڕانکاری (Variance Risk Premium)، واتە جیاوازیی گۆڕانکاریی ناڕاستەوخۆ و ڕاستەقینە؛ لاریی پێکهاتەی کاتیی گۆڕانکاری؛ و چەمانەوە کە تێچووی ڕێژەیی بیمەی دابەزین نیشان دەدات.",
+      "پاڵاوتنی مامەڵە واتە پێش چوونەژوورەوە، مامەڵە دەبێت بە «دەروازەیەکدا» تێپەڕێت کە وەڵامی دوو پرسیار بداتەوە: ئایا ستۆپ لۆس بەراورد بە جووڵەی چاوەڕوانکراوی بازاڕ گونجاوە؟ و ئایا ژینگەی مەترسی، قەبارەی پۆزیسیۆن ڕێگەپێدراو دەکات؟ ئەم پاڵێوەرە ئاڕاستەی مامەڵە دیاری ناکات؛ تەنها مەترسییەکەی ڕێکدەخات."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: ناوەڕۆکی زانیاریی گۆڕانکاریی ناڕاستەوخۆ و کاتکردنی مەترسی",
+     "t": [
+      "جیانگ و تیان نیشانیاندا گۆڕانکاریی ناڕاستەوخۆی بێ مۆدێل لە ئۆپشنەکانی SPX هەموو زانیارییەکانی گۆڕانکاریی ناڕاستەوخۆی بلاک-شۆڵز لە خۆ دەگرێت و پێشبینییەکی کاراترە بۆ گۆڕانکاریی ڕاستەقینەی داهاتوو؛ ئەمە بنەمای بەکارهێنانی VIXە بۆ دیاریکردنی مەودای ستۆپ لۆس.",
+      "مۆریرا و مۆیر نیشانیاندا ئەو پۆرتفۆلیۆیانەی لە کاتی گۆڕانکاریی بەرزدا مەترسیی کەمتر هەڵدەگرن، ئەلفای گەورە و ڕێژەی شارپی بەرزتریان هەیە، چونکە گۆڕانی گۆڕانکاری بە گۆڕانی گونجاوی گەڕانەوەی چاوەڕوانکراو قەرەبوو ناکرێتەوە. بۆلێرسێف، تاچێن و ژۆ نیشانیاندا پاداشتی مەترسیی گۆڕانکاری بەشێکی بەرچاو لە گۆڕانکارییەکانی گەڕانەوەی پشکەکان دوای 1990 ڕوون دەکاتەوە و هێزەکەی لە ئاسۆی وەرزییدا زیاترە.",
+      "جۆنسن نیشانی دا شێوەی پێکهاتەی کاتیی VIX زانیاریی لەبارەی نرخی مەترسیی گۆڕانکاری هەیە، نەک گۆڕانکارییە چاوەڕوانکراوەکانی VIX، و پێکهاتەی دووەمی واتە لاری (SLOPE) گەڕانەوەی زیادەی سواپی گۆڕانکاری و ستڕادڵەکان پێشبینی دەکات. کامینسکی و لۆ نیشانیاندا لە گریمانەی هەنگاوی هەڕەمەکیدا، ستۆپ لۆس هەمیشە گەڕانەوەی چاوەڕوانکراو کەمدەکاتەوە، بەڵام لە پرۆسەکانی مۆمێنتۆم یان گۆڕانی ڕژێمدا دەتوانێت زیان ڕابگرێت. ئۆسلەریش نیشانی دا کۆمەڵە فەرمانی ستۆپ لۆس ڕەوتەکان توندتر دەکات و هەندێک جار داڕمانی نرخ دروست دەکات؛ کەواتە ستۆپ لۆسی نزیک لە ئاستە دیارەکان، مەترسیی لغاوکردنی هەیە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: دەروازەی چوار هەنگاوی مەترسی",
+     "t": [
+      "هەنگاوی ڕژێم: ڕێژەی VIX بۆ تێکڕای دوازدە مانگە بپێوە؛ سەرووی یەک واتە ژینگەی پڕ گۆڕانکاری و پێویستی بە بچووککردنەوەی پۆزیسیۆن، بەپێی لۆژیکی مۆریرا و مۆیر.",
+      "هەنگاوی جووڵەی چاوەڕوانکراو: جووڵەی یەک ڕۆژە و یەک مانگە لە گۆڕانکاریی ناڕاستەوخۆ دەربهێنە و ستۆپ لۆس لە هاوکۆڵکەیەک لە جووڵەی ڕۆژانە کەمتر مەدانێ تا بە ژاوەژاوی ئاسایی بازاڕ چالاک نەبێت.",
+      "هەنگاوی ئامانج: ئەو مامەڵەیەی ئامانجەکەی لە جووڵەی چاوەڕوانکراوی یەک مانگە زیاترە، یان ڕێژەی پاداشت بە مەترسییەکەی لە ئاستی دیاریکراو کەمترە، ڕەتی بکەرەوە.",
+      "هەنگاوی پێکهاتە: پاداشتی مەترسیی گۆڕانکاری، لاریی پێکهاتەی کاتی و سەدەی چەمانەوە تۆمار بکە؛ پێکهاتەی پێچەوانە یان بازی لەناکاوی چەمانەوە هۆشداریی بەرزبوونەوەی مەترسیی کۆتاییە (Tail Risk).",
+      "«سەرمایەی بێ فێربوون ئازایەتییەکە کە هێشتا نازانێت دەبێت لە چی بترسێت.» — ئومێد دەباغچی مکری؛ پاڵێوەری پێشبینیکەر هەر ئەمەیە: زانینی ئەوەی بازاڕی ئەمڕۆ لە چی دەترسێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: دەروازەی مەترسی بۆ مامەڵەیەکی گریمانەیی لەسەر S&P 500",
+     "t": [
+      "هەنگاوی 1، ڕژێم: ڕێژەی VIXی ئەمڕۆ بۆ تێکڕای دوازدە مانگە 0.919ە، لە کاتێکدا لە 10ی کانوونی یەکەم 1.405 بوو. دابەزینی VIX لە 25.40 بۆ 17 یەکسانە بە 8.4 یەکە یان 33.07٪.",
+      "هەنگاوی 2، جووڵەی چاوەڕوانکراو: بە ڕەگی دووجای 252 ڕۆژی مامەڵە، جووڵەی یەک لادانی پێوانەیی ڕۆژانە 1.071٪ یان نزیکەی 78.71 یەکەی پێنوێنە. بە ڕەگی دووجای 12 مانگ، جووڵەی سی ڕۆژە 4.908٪ یان 360.70 یەکەیە.",
+      "هەنگاوی 3، ستۆپ لۆس و قەبارە: بۆ هەژماری گریمانەیی 10000 دۆلاری بە مەترسیی 1٪، واتە 100 دۆلار، و ستۆپ لۆسی 1.5 هێندەی جووڵەی ڕۆژانە واتە 118.07 یەکە، قەبارەی پۆزیسیۆن 0.847 یەکەی پێنوێنە (بۆ نموونە گرێبەستی جیاوازی بە بەهای هەر یەکەیەک یەک دۆلار).",
+      "هەنگاوی 4، بەراورد لەگەڵ ڕۆژی پڕ گۆڕانکاری: ئەگەر هەمان مامەڵە بە VIXی یەکسان بە 26 لە 10ی کانوونی یەکەم لێکۆڵینەوەی بۆ بکرایە، جووڵەی ڕۆژانە 1.638٪، ستۆپ لۆس 180.57 یەکە و قەبارەی پۆزیسیۆن 0.554 یەکە دەبوو؛ واتە نزیکەی 34.6٪ بچووکتر، بە هەمان 100 دۆلار مەترسی.",
+      "هەنگاوی 5، پاڵێوەری ئامانج و پاداشتی گۆڕانکاری: ئامانج بە ڕێژەی پاداشت بە مەترسیی 2، یەکسانە بە 236.14 یەکە و 0.655 هێندەی جووڵەی سی ڕۆژە، کەواتە لە پاڵێوەری ئامانج تێدەپەڕێت. ئەگەر گۆڕانکاریی ڕاستەقینەی ئەم دواییە 12٪ بێت (گریمانەیی)، پاداشتی مەترسیی گۆڕانکاری 289 کەمکردنەوەی 144، واتە 145 یەکە گۆڕانکاری، ئەرێنییە و ژینگەی ئاسایی نیشان دەدات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "گۆڕانکاریی ناڕاستەوخۆ پێشبینییەکی تەواو نییە و خۆی پاداشتی مەترسیی هەیە؛ جووڵەی ڕاستەقینە لەوانەیە لە یەک لادانی پێوانەیی گەورەتر بێت، بەتایبەت لەو ڕۆژانەی وەک 10ی کانوونی یەکەم کە VIX لە یەک ڕۆژدا 26.5٪ بازی کرد.",
+      "ستۆپ لۆسی نزیک ئاستە دیارەکان لەوانەیە لە داڕمانی فەرمانەکاندا بە لغاوکردنەوە جێبەجێ ببێت؛ و لە بازاڕێکی نزیک بە هەنگاوی هەڕەمەکیدا، ستۆپ لۆس گەڕانەوەی چاوەڕوانکراو کەمدەکاتەوە.",
+      "VIX تەنها بۆ S&P 500ە و بۆ پشکی تاک یان دراوی دیجیتاڵی دەبێت لە گۆڕانکاریی ناڕاستەوخۆی هەمان دارایی کەڵک وەربگیرێت. گۆڕانکاریی ڕاستەقینە، قەبارەی هەژمار و هاوکۆڵکەکان لە نموونەکەدا گریمانەیین. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێژەی VIX بۆ تێکڕای دوازدە مانگە پێش چوونەژوورەوە تۆمار کراوە.",
+    "جووڵەی ڕۆژانە و سی ڕۆژەی چاوەڕوانکراو لە گۆڕانکاریی ناڕاستەوخۆ ئەژمار کراوە.",
+    "مەودای ستۆپ لۆس بەلایەنی کەمەوە هاوکۆڵکەیەک لە جووڵەی ڕۆژانەیە.",
+    "قەبارەی پۆزیسیۆن لە دابەشکردنی مەترسیی دۆلاری بەسەر مەودای ستۆپ لۆسدا بەدەستهاتووە.",
+    "پاداشتی مەترسیی گۆڕانکاری، لاریی پێکهاتەی کاتی و سەدەی چەمانەوە لێکۆڵینەوەی بۆ کراوە."
+   ],
+   "mistakes": [
+    "جێگیر ڕاگرتنی مەودای ستۆپ لۆس لە هەموو ڕژێمەکانی گۆڕانکاریدا.",
+    "بەکارهێنانی VIX بۆ داراییەک جگە لە S&P 500.",
+    "دانانی ستۆپ لۆس لەسەر ئاستە دیار و قەرەباڵغەکان.",
+    "لێکدانەوەی پاڵێوەری مەترسی وەک ئاماژەی ئاڕاستەی مامەڵە."
+   ],
+   "terms": [
+    [
+     "Forward-Looking Risk Measure",
+     "پێوەری پێشبینیکەری مەترسی؛ پێوانەیەک کە لە نرخی ئۆپشنەکان دەردەهێنرێت و چاوەڕوانیی بازاڕ بۆ مەترسیی داهاتوو نیشان دەدات."
+    ],
+    [
+     "Variance Risk Premium",
+     "پاداشتی مەترسیی گۆڕانکاری؛ جیاوازیی گۆڕانکاریی ناڕاستەوخۆ و گۆڕانکاریی ڕاستەقینە."
+    ],
+    [
+     "VIX Term Structure Slope",
+     "لاریی پێکهاتەی کاتیی VIX؛ جیاوازیی گۆڕانکاریی ناڕاستەوخۆی ماوە درێژ و کورتخایەن کە نرخی مەترسیی گۆڕانکاری نیشان دەدات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2237,5 +2407,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:08:19+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:08:23+00:00"
+  }
  }
 }

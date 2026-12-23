@@ -407,6 +407,174 @@
      "تفاوت قیمت آتی‌های VIX در سررسیدهای مختلف؛ نشانگر قیمت ریسک واریانس."
     ]
    ]
+  },
+  "en": {
+   "title": "Dynamic Hedging Strategies Based on Volatility Regime Signals",
+   "dek": "A theoretical and practical guide to constructing a dynamic hedge that adjusts the hedge ratio using volatility regime signals (VIX level relative to the mean, term structure slope, and volatility targeting), along with a step-by-step calculation on the VIX pullback from 26 to 17 in December 2026.",
+   "sections": [
+    {
+     "h": "Context: From December Fear to Pre-Holiday Calm",
+     "t": [
+      "The VIX closed at approximately 26 on December 10, 2026, 26.5% higher than the previous session and at the 93.8th percentile of the past year, with a 12-month average of about 18.5; the recent peak was near 36 on November 20. Based on FRED data, the VIX fell from 25.40 on December 15 to 17.00 on December 21, and the site's data recorded its weekly change at −30.92%.",
+      "Cboe reported that in the week leading up to December 14, with the S&P 500 falling more than 3%, the one-month skew of S&P 500 options flattened from the 90th percentile to the 57th percentile; meaning investors saw the dip as an opportunity to liquidate existing hedges. The S&P 500 closed at 7349.16 on December 21 with a weekly gain of 5.22%.",
+      "This rapid back-and-forth highlights the central risk management question: should the hedge ratio be fixed or change with the volatility regime, and if it changes, with which signal?"
+     ]
+    },
+    {
+     "h": "Concept: Regime-Dependent Hedge Ratio",
+     "t": [
+      "Dynamic Hedging means the hedge ratio is adjusted over time based on new information. In the volatility regime-based version, the market is assumed to be in one of several states (calm, alert, crisis) at any given moment, and a separate hedge ratio is defined for each state. Markov Regime Switching (MRS) models extract these states from data.",
+      "Three common signals are: the VIX level relative to the long-term mean, the slope of the VIX term structure which evidence suggests reflects the price of variance risk more than the expected change in VIX, and recent realized volatility used in the Volatility Targeting method; in this method, the weight of the risky asset is proportional to the inverse of the conditional volatility estimate.",
+      "“Low volatility is not always a sign of safety; sometimes it just means no one has priced the danger yet.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Volatility Timing Has Economic Value",
+     "t": [
+      "Fleming, Kirby, and Ostdiek showed that volatility timing strategies outperform static unconditional efficient portfolios with the same target return and volatility, and this result is robust against estimation risk and transaction costs. Moreira and Muir found that portfolios that take less risk during high volatility have large alpha and a higher Sharpe ratio, because the change in volatility is not compensated by a proportional change in expected returns.",
+      "Harvey et al., with a 10% annual volatility target, found that the Sharpe ratio of risky assets improves from 0.40 to between 0.48 and 0.51 by scaling volatility, and the probability of extreme negative returns decreases. In the stock index futures market, MRS model hedge ratios reduced portfolio risk in the FTSE 100 market more than other models.",
+      "Regarding the hedging instrument, the 2008 crisis case study showed that adding 10% VIX futures to a stock portfolio improved the period return from −20% to −4% and the maximum drawdown from −32% to −14%."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Designing a Three-Regime Hedging Rule",
+     "t": [
+      "Define the regime signal: the ratio of VIX to the 12-month mean; below 1 is \"calm\", between 1 and the 25–30 zone is \"alert\", and above is \"crisis\".",
+      "Extract the hedge ratio for each regime from the volatility target: the unhedged share equals the volatility target divided by the implied volatility.",
+      "Read the VIX term structure slope as a validator; slope inversion usually coincides with a stress regime.",
+      "To reduce transaction costs, set an indifference band: the hedge ratio should only change when the regime has shifted and remained stable for a few days.",
+      "Examine VIX futures positioning in the CFTC report to gauge hedge crowding or volatility selling."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: Hedge Ratio on December 10 and December 21",
+     "t": [
+      "Step 1, regime signal: The VIX to 12-month mean ratio was 1.41 on December 10 (alert regime and in the 25–30 zone) and is 0.92 on December 21 (calm regime).",
+      "Step 2, unhedged share with a 10% volatility target: With VIX at 26, the risky share is 0.38 and the hedge ratio is 0.62; with VIX at 17.00, the risky share is 0.59 and the hedge ratio is 0.41.",
+      "Step 3, dollar size of the hedge: For a hypothetical $100,000 stock portfolio, the hedge amount is $62,000 on December 10 and $41,000 on December 21; meaning the rule would have released $21,000 of the hedge in this interval, the same behavior Cboe reported in liquidating hedges.",
+      "Step 4, crowding in the VIX futures market: In the December 14 report, the non-commercial group had 75,514 long contracts and 98,762 short contracts; a net short position of 23,248 contracts, i.e., 7.2% of the total open interest of 322,858 contracts. Net short volatility in a calm regime increases the risk of a sudden spike for the late hedger.",
+      "Step 5, insurance value of the instrument: In the 2008 study, the return improvement with 10% VIX futures was 16 percentage points and the reduction in maximum drawdown was 18 percentage points, i.e., 56.25% of the initial drawdown."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Regime signals react with a lag: The VIX reached 17.00 from 25.40 within a few days, and a rule relying only on the daily level might release the hedge just before the next spike. An indifference band and validation with the term structure reduce this risk but do not eliminate it.",
+      "The cost of maintaining a hedge with VIX futures is not low: VIX futures indices roll the position daily from the first-month contract to the second-month contract, and in an upward-sloping term structure, this rolling has a cost. The results of the 2008 study relate to a specific crisis and are not mechanically generalizable. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Did you write down the regime signal and its thresholds before the volatile market?",
+    "Did you extract the hedge ratio for each regime from the specified volatility target?",
+    "Did you define an indifference band to reduce turnover and transaction costs?",
+    "Did you include the cost of rolling the hedging instrument in the calculation?",
+    "Did you check the crowding of positions in the VIX futures market?"
+   ],
+   "mistakes": [
+    "Keeping the hedge ratio constant across all regimes.",
+    "Fully releasing the hedge as soon as the VIX drops, without confirming regime stability.",
+    "Interpreting the VIX term structure slope as a direct forecast of the future VIX level.",
+    "Generalizing the results of a specific crisis to all periods."
+   ],
+   "terms": [
+    [
+     "Volatility Targeting",
+     "Adjusting the weight of the risky asset inversely with the conditional volatility estimate so that the portfolio volatility remains near the target."
+    ],
+    [
+     "Markov Regime Switching",
+     "A model that assumes the market is in several hidden states with different parameters and estimates the probability of transition between them."
+    ],
+    [
+     "VIX Term Structure Slope",
+     "The price difference of VIX futures at different maturities; an indicator of the price of variance risk."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی هێجینگ (پۆشینی مەترسی) دینامیکی لەسەر بنەمای ئاماژەکانی دۆخی گۆڕانکاری",
+   "dek": "ڕێبەرێکی تیۆری و پراکتیکی بۆ دروستکردنی پۆشینی مەترسیی دینامیکی کە ڕێژەی پۆشینەکە لەگەڵ ئاماژەی دۆخی گۆڕانکاری (ئاستی VIX بەراورد بە تێکڕا، لاریی پێکهاتەی کات و ئامانجگرتنی گۆڕانکاری) ڕێکدەخات، لەگەڵ ئەنجامدانی هەنگاو بە هەنگاوی ژمێریاری بۆ گەڕانەوەی VIX لە 26 بۆ 17 لە کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: لە ترسەکەی کانوونی یەکەمەوە بۆ ئارامیی پێش پشووەکان",
+     "t": [
+      "VIX لە 10ی کانوونی یەکەمی 2026 لە نزیکەی 26 داخرا، 26.5 لەسەد بەرزتر لە دانیشتنی پێشوو و لە سەدەی 93.8ی ساڵی ڕابردوو، لەگەڵ تێکڕای 12 مانگەی نزیکەی 18.5؛ بەرزترین ئاستی ئەم دواییە نزیکەی 36 بوو لە 20ی تشرینی دووەم. لەسەر بنەمای داتای FRED، VIX لە 25.40 لە 15ی کانوونی یەکەم گەیشتە 17.00 لە 21ی کانوونی یەکەم و داتای ماڵپەڕەکە گۆڕانکاریی هەفتانەکەی بە −30.92 لەسەد تۆمار کردووە.",
+      "Cboe ڕایگەیاند کە لە هەفتەی پێش 14ی کانوونی یەکەم، لەگەڵ دابەزینی زیاتر لە 3 لەسەدی S&P 500، چەماوەیی (skewness) یەک مانگەی بژاردەکانی S&P 500 لە سەدەی 90 بۆ سەدەی 57 خاو بووەوە؛ واتە وەبەرهێنەران دابەزینەکەیان وەک دەرفەتێک بۆ نەختینەکردنی پۆشینە هەبووەکان بینی. S&P 500 لە 21ی کانوونی یەکەم لەسەر 7349.16 و بە گەشەی هەفتانەی 5.22 لەسەد داخرا.",
+      "ئەم هاتووچۆ خێرایە، پرسیاری سەرەکیی بەڕێوەبردنی مەترسی دەردەخات: ئایا ڕێژەی پۆشینی مەترسی دەبێت جێگیر بێت یان لەگەڵ دۆخی گۆڕانکاری بگۆڕێت، و ئەگەر دەگۆڕێت، بە کام ئاماژە؟"
+     ]
+    },
+    {
+     "h": "چەمک: ڕێژەی پۆشین بەپێی دۆخ",
+     "t": [
+      "پۆشینی مەترسیی دینامیکی (Dynamic Hedging) واتە ڕێژەی پۆشینەکە بە تێپەڕبوونی کات، لەسەر بنەمای زانیاریی نوێ، ڕێکبخرێت. لە وەشانی پشت بەستوو بە دۆخی گۆڕانکاری، بازاڕ لە هەر ساتێکدا لە یەکێک لە چەند دۆخێک (ئارام، هۆشداری، قەیران) دادەنرێت و بۆ هەر دۆخێک ڕێژەی پۆشینی جیاواز دیاری دەکرێت. مۆدێلەکانی گۆڕانی دۆخی مارکۆڤ (MRS) ئەم دۆخانە لە داتاکان دەردەهێنن.",
+      "سێ ئاماژەی باو بریتین لە: ئاستی VIX بەراورد بە تێکڕای درێژخایەن، لاریی پێکهاتەی کاتی VIX کە بەپێی بەڵگەکان زیاتر نرخی مەترسیی گۆڕانکاری (variance risk) نیشان دەدات نەک گۆڕانی چاوەڕوانکراوی VIX، و گۆڕانکاریی بەدیهاتوو کە لە ڕێگەی ئامانجگرتنی گۆڕانکاری (Volatility Targeting) بەکاردێت؛ لەم ڕێگەیەدا کێشی دارایی مەترسیدار لەگەڵ پێچەوانەی خەمڵاندنی گۆڕانکاریی مەرجدار گونجاوە.",
+      "«هەڵبەزودابەزی کەم هەمیشە نیشانەی ئاسایش نییە؛ هەندێک جار تەنها واتە هێشتا کەس نرخی بۆ مەترسییەکە دانەناوە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: کات دیاریکردنی گۆڕانکاری بەهای ئابووری هەیە",
+     "t": [
+      "Fleming، Kirby و Ostdiek نیشانیان دا ستراتیژییەکانی کات دیاریکردنی گۆڕانکاری لە سەبەتە جێگیرە کاراکانی بێ مەرج بە هەمان قازانج و گۆڕانکاریی ئامانج باشتر کار دەکەن و ئەم ئەنجامە بەرامبەر بە مەترسیی خەمڵاندن و تێچووی مامەڵەکان جێگیرە. Moreira و Muir بۆیان دەرکەوت ئەو سەبەتانەی لە گۆڕانکاریی بەرزدا مەترسیی کەمتر وەردەگرن، ئەلفای گەورە و ڕێژەی شارپی بەرزتریان هەیە، چونکە گۆڕانی گۆڕانکاری بە گۆڕانی گونجاوی قازانجی چاوەڕوانکراو قەرەبوو ناکرێتەوە.",
+      "Harvey و هاوکارانی بە ئامانجی گۆڕانکاریی ساڵانەی 10 لەسەد بۆیان دەرکەوت ڕێژەی شارپی داراییە مەترسیدارەکان بە پێوانەکردنی گۆڕانکاری لە 0.40 بۆ نێوان 0.48 و 0.51 باشتر دەبێت و ئەگەری قازانجە سنوورییە نەرێنییەکان کەم دەبێتەوە. لە بازاڕی داهاتووی پشکی پشکەکان، ڕێژەکانی پۆشینی مۆدێلی MRS لە بازاڕی FTSE 100 مەترسیی سەبەتەکەی لە مۆدێلەکانی تر زیاتر کەم کردەوە.",
+      "سەبارەت بە ئامێری پۆشین، لێکۆڵینەوەی کەیسی قەیرانی 2008 نیشانی دا زیادکردنی 10 لەسەد داهاتووی VIX بۆ سەبەتەی پشکەکان، قازانجی ماوەکە لە −20 بۆ −4 لەسەد و زۆرترین دابەزین لە −32 بۆ −14 لەسەد باشتر کرد."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: دیزاینی یاسای پۆشینی سێ دۆخی",
+     "t": [
+      "ئاماژەی دۆخەکە دیاری بکە: ڕێژەی VIX بۆ تێکڕای 12 مانگە؛ ژێر 1 «ئارام»، نێوان 1 و ناوچەی 25 بۆ 30 «هۆشداری» و سەرووی ئەوە «قەیران».",
+      "ڕێژەی پۆشینی هەر دۆخێک لە ئامانجی گۆڕانکاری دەربهێنە: پشکی بێ پۆشین یەکسانە بە ئامانجی گۆڕانکاری دابەشکراو بەسەر گۆڕانکاریی تێگەیشتوو.",
+      "لاریی پێکهاتەی کاتی VIX وەک پشتڕاستکەرەوە بخوێنەرەوە؛ پێچەوانەبوونەوەی لاری بەزۆری هاوکاتە لەگەڵ دۆخی گرژی.",
+      "بۆ کەمکردنەوەی تێچووی مامەڵەکان، باندی بێلایەنی دابنێ: ڕێژەی پۆشین تەنها کاتێک بگۆڕێت کە دۆخەکە گۆڕاوە و چەند ڕۆژێک جێگیر بووە.",
+      "پێگەی بازاڕی داهاتووی VIX لە ڕاپۆرتی CFTC بۆ پێوانی قەرەباڵغیی پۆشین یان فرۆشتنی گۆڕانکاری بپشکنە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ڕێژەی پۆشین لە 10ی کانوونی یەکەم و 21ی کانوونی یەکەم",
+     "t": [
+      "هەنگاوی 1، ئاماژەی دۆخ: ڕێژەی VIX بۆ تێکڕای 12 مانگە لە 10ی کانوونی یەکەم 1.41 بوو (دۆخی هۆشداری و لە ناوچەی 25 بۆ 30) و لە 21ی کانوونی یەکەم 0.92یە (دۆخی ئارام).",
+      "هەنگاوی 2، پشکی بێ پۆشین بە ئامانجی گۆڕانکاریی 10 لەسەد: بە VIX یەکسان بە 26 پشکی مەترسیدار 0.38 و ڕێژەی پۆشین 0.62یە؛ بە VIX یەکسان بە 17.00 پشکی مەترسیدار 0.59 و ڕێژەی پۆشین 0.41یە.",
+      "هەنگاوی 3، قەبارەی دۆلاریی پۆشین: بۆ سەبەتەی پشکێکی خەیاڵیی 100000 دۆلاری، بڕی پۆشین لە 10ی کانوونی یەکەم 62000 دۆلار و لە 21ی کانوونی یەکەم 41000 دۆلارە؛ واتە یاساکە لەم ماوەیەدا 21000 دۆلار لە پۆشینەکەی ئازاد دەکرد، هەمان ئەو ڕەفتارەی Cboe لە نەختینەکردنی پۆشینەکان ڕایگەیاند.",
+      "هەنگاوی 4، قەرەباڵغی لە بازاڕی داهاتووی VIX: لە ڕاپۆرتی 14ی کانوونی یەکەم، گرووپی ناتاجیری 75514 گرێبەستی کڕین و 98762 گرێبەستی فرۆشتنی هەبوو؛ پێگەی پوختی فرۆشتن 23248 گرێبەست، واتە 7.2 لەسەدی کۆی پابەندییە کراوەکانی 322858 گرێبەستی. فرۆشتنی پوختی گۆڕانکاری لە دۆخی ئارامدا، مەترسیی بازدانی لەناکاو بۆ پۆشینکەری دواکەوتوو بەرز دەکاتەوە.",
+      "هەنگاوی 5، بەهای بیمەیی ئامێر: لە لێکۆڵینەوەی 2008، باشتربوونی قازانج بە 10 لەسەد داهاتووی VIX یەکسان بوو بە 16 یەکەی لەسەد و کەمکردنەوەی زۆرترین دابەزین 18 یەکەی لەسەد، واتە 56.25 لەسەدی دابەزینی سەرەتایی بوو."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "ئاماژەکانی دۆخ بە دواکەوتنەوە کاردانەوەیان دەبێت: VIX لە ماوەی چەند ڕۆژێکدا لە 25.40 گەیشتە 17.00 و یاسایەک کە تەنها پشت بە ئاستی ڕۆژانە ببەستێت، ڕەنگە پۆشینەکە ڕێک پێش بازدانی داهاتوو ئازاد بکات. باندی بێلایەنی و پشتڕاستکردنەوە بە پێکهاتەی کات ئەم مەترسییە کەم دەکاتەوە بەڵام نایسڕێتەوە.",
+      "تێچووی ڕاگرتنی پۆشین بە داهاتووی VIX کەم نییە: پێنوێنەکانی داهاتووی VIX ڕۆژانە پێگەکە لە گرێبەستی مانگی یەکەم بۆ مانگی دووەم دەگوازنەوە و لە پێکهاتەی کاتی بەرزبووەوەدا ئەم گواستنەوەیە تێچووی هەیە. ئەنجامەکانی لێکۆڵینەوەی 2008 پەیوەستە بە قەیرانێکی تایبەت و بە شێوەیەکی میکانیکی گشتگیر ناکرێت. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئایا ئاماژەی دۆخ و سنوورەکانی پێش بازاڕی پڕگرژی نووسیتەوە؟",
+    "ئایا ڕێژەی پۆشینی هەر دۆخێک لە ئامانجی گۆڕانکاریی دیاریکراو دەرهێنا؟",
+    "ئایا باندی بێلایەنی بۆ کەمکردنەوەی گواستنەوە و تێچووی مامەڵەکان دیاری کرد؟",
+    "ئایا تێچووی گواستنەوەی ئامێری پۆشینت لە ژمێریارییەکەدا هێنا؟",
+    "ئایا قەرەباڵغیی پێگەکان لە بازاڕی داهاتووی VIX پشکنیت؟"
+   ],
+   "mistakes": [
+    "جێگیر ڕاگرتنی ڕێژەی پۆشین لە هەموو دۆخەکاندا.",
+    "ئازادکردنی تەواوی پۆشین بە دەستبەجێی دابەزینی VIX، بەبێ پشتڕاستکردنەوەی جێگیریی دۆخەکە.",
+    "لێکدانەوەی لاریی پێکهاتەی کاتی VIX وەک پێشبینیی ڕاستەوخۆی ئاستی داهاتووی VIX.",
+    "گشتگیرکردنی ئەنجامی قەیرانێکی تایبەت بۆ هەموو ماوەکان."
+   ],
+   "terms": [
+    [
+     "Volatility Targeting",
+     "ڕێکخستنی کێشی دارایی مەترسیدار بە شێوەیەکی پێچەوانە لەگەڵ خەمڵاندنی گۆڕانکاریی مەرجدار تا گۆڕانکاریی سەبەتەکە نزیک ئامانج بمێنێتەوە."
+    ],
+    [
+     "Markov Regime Switching",
+     "مۆدێلێک کە بازاڕ لە چەند دۆخی شاراوەدا بە پارامێتری جیاواز دادەنێت و ئەگەری گواستنەوە لە نێوانیاندا دەخەمڵێنێت."
+    ],
+    [
+     "VIX Term Structure Slope",
+     "جیاوازیی نرخی داهاتووەکانی VIX لە کاتی پێگەیشتنی جیاوازدا؛ نیشاندەری نرخی مەترسیی گۆڕانکاری."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1631,5 +1799,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:37+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:42+00:00"
+  }
  }
 }

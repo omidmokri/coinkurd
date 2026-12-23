@@ -420,6 +420,174 @@
      "همبستگی شرطی پویا؛ مدلی که همبستگی را به‌طور پیوسته در زمان تغییر می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Regime-switching models for detecting stock-bond correlation regime shifts",
+   "dek": "A tutorial on quantifying stock-bond correlation regime shifts using Hamilton's two-state Markov model; from transition matrices and expected regime duration to a single Hamilton filter step and its impact on portfolio variance, using today's data.",
+   "sections": [
+    {
+     "h": "Context: The jump in the stock-yield correlation score from -0.30 to +0.27",
+     "t": [
+      "According to Trefis, the S&P 500 correlation score with Treasury yields reached 0.27 on December 4 from -0.30 on September 4, having been 0.20 on November 20. In that same month leading up to December 4, the S&P 500 fell by approximately 5%. This reversal implies that stocks now fall slightly more on days when yields decline; a sign of market concern regarding the economy, not interest rates.",
+      "This score was -0.40 at the end of 2022, when inflation and Federal Reserve rate hikes were both dragging the market down simultaneously; however, from 1998 to 2021, it ended the year above zero in all but three years. Including this instance, the score has risen by 0.5 or more in less than three months 12 times since 1995.",
+      "Following the Federal Reserve's rate hike to 4.00%–4.25%, the 10-year yield fell 13 bp in one week to 4.88%; however, it closed again at 5.02% on December 21. The S&P 500 closed at 7349.16 and the VIX at 17 on that same day."
+     ]
+    },
+    {
+     "h": "Concept: Correlation as a latent state variable",
+     "t": [
+      "The correlation between stock and bond returns is not a constant; it has at least two familiar regimes: the \"hedge\" regime, where bond prices rise when stocks fall (positive stock-yield correlation), and the \"inflationary\" regime, where both fall together (negative stock-yield correlation). The regime-switching model assumes this regime is a latent variable that must be inferred from the data.",
+      "Hamilton modeled the discrete and occasional shifts in the growth rate of a series and provided an algorithm for inferring these unobserved shifts, which allows for parameter estimation via maximum likelihood. In this model, the regime follows a Markov chain with a transition matrix: p11 is the probability of remaining in the first regime and p22 is the probability of remaining in the second. The expected duration of each regime is equal to one divided by one minus the probability of staying.",
+      "The model's primary output is the \"filtered probability\": the probability that the market is in a given regime based on data up to today. This probability involves two steps at each stage: prediction using the transition matrix and updating with the likelihood of the new observation in each regime. Its continuous alternative is Engle's Dynamic Conditional Correlation (DCC) model, which changes correlation continuously rather than discretely."
+     ]
+    },
+    {
+     "h": "Research evidence: Regimes, macro factors, and correlation bias",
+     "t": [
+      "Using this method, Hamilton showed that the periodic shift from positive to negative growth is a recurring feature of the U.S. business cycle and that a typical recession is accompanied by a permanent 3% drop in the level of GNP. Ang and Bekaert, in modeling interest rates, found that regime-switching models have better out-of-sample forecasts than single-regime models and that regimes in the U.S. align well with business cycles.",
+      "Ang and Bekaert (2002) showed in international allocation that correlations rise in volatile bear markets and that the cost of ignoring regimes increases when a conditional risk-free asset is in the portfolio. Baele, Bekaert, and Inghelbrecht, using a dynamic factor model, found that macro fundamentals play a small role in explaining stock-bond correlation and that the factor model fails particularly in fitting covariances; meaning a significant part of the regime shift is \"latent\" and requires a state-space model.",
+      "Connolly, Stivers, and Sun found a negative relationship between stock market uncertainty measures and future stock-bond correlation, showing that on days of rising implied volatility, bond returns outperform stocks. Forbes and Rigobon also warned that heteroskedasticity biases tests based on correlation coefficients; therefore, a jump in correlation during a volatile period does not necessarily mean a structural regime shift."
+     ]
+    },
+    {
+     "h": "Analytical framework: Building and monitoring the two-state model",
+     "t": [
+      "Input series: Construct the daily rolling correlation of S&P 500 returns with 10-year yield changes in a fixed window (e.g., quarterly), or model bivariate returns directly with regime-dependent variance and correlation.",
+      "Estimation: Estimate the parameters of each regime and the transition matrix using maximum likelihood and report the filtered probability daily or monthly.",
+      "Validation: Compare the result with the DCC model and the implied volatility measure; if the correlation jump is only simultaneous with a volatility jump, investigate the probability of bias due to heteroskedasticity.",
+      "Decision rule: Only incorporate the regime shift into portfolio risk calculations when the filtered probability exceeds a predetermined threshold and remains stable for several periods."
+     ]
+    },
+    {
+     "h": "Example using today's data: A Hamilton filter step and the impact on portfolio variance",
+     "t": [
+      "Step 1, jump magnitude: The change in the score from -0.30 to 0.27 is 0.57, which is above the 0.5 threshold seen only 12 times since 1995.",
+      "Step 2, hypothetical transition matrix: Assume the monthly probability of remaining in the hedge regime is 0.95 and in the inflationary regime is 0.90. The expected duration of the hedge regime is 20 months and the inflationary regime is 10 months, and the long-term probability of the hedge regime becomes 0.667.",
+      "Step 3, prediction: If the filtered probability of the hedge regime in the previous month was 0.4 (hypothetical), today's predicted probability is 0.44.",
+      "Step 4, updating: Assume the observation density of the 0.27 correlation in the hedge regime is 2.4 and in the inflationary regime is 0.1 (hypothetical). The new filtered probability becomes 0.95: numerator 1.056 and denominator 1.112.",
+      "Step 5, impact on a portfolio with 0.6 weight in stocks and 0.4 in bonds: With a hypothetical volatility of 16% for stocks and 8% for bonds, the portfolio variance with a -0.3 price correlation is 83.968 and with a 0.4 positive correlation is 126.976; meaning 51.2% higher. The variance weighted by the 0.95 probability is 86.12."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Short duration: According to Trefis, the new pattern lasts only a few weeks, not several years; a regime-switching model with limited observations may signal a regime shift too early or too late.",
+      "Correlation bias in volatile periods and the weakness of macro factors in explaining covariance mean the filtered probability also has model error and should be compared with a continuous model like DCC.",
+      "All probabilities, densities, volatilities, and weights are hypothetical and only demonstrate the calculation mechanism. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "You have clarified the correlation sign: stocks with yields or stocks with bond prices.",
+    "You have reported the transition matrix and the expected duration of each regime.",
+    "You have compared the filtered probability with the DCC model.",
+    "You have examined the impact of heteroskedasticity on correlation.",
+    "You have predetermined a threshold and stability condition for declaring a regime shift."
+   ],
+   "mistakes": [
+    "Confusing stock-yield correlation with stock-bond price correlation, which have opposite signs.",
+    "Concluding a regime shift from a short jump during a volatile period.",
+    "Assuming macro factors alone explain correlation.",
+    "Ignoring regimes in a portfolio that holds a risk-free asset."
+   ],
+   "terms": [
+    [
+     "Markov Regime Switching",
+     "Markov regime-switching; a model that makes series parameters dependent on a latent state that shifts according to a transition matrix."
+    ],
+    [
+     "Filtered Probability",
+     "Filtered probability; the probability of being in each regime given data up to the present moment."
+    ],
+    [
+     "Dynamic Conditional Correlation",
+     "Dynamic Conditional Correlation; a model that changes correlation continuously over time."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلەکانی گۆڕینی ڕژێم بۆ دەستنیشانکردنی گۆڕانی ڕژێمی پەیوەندی نێوان بۆند و پشک",
+   "dek": "فێرکاریی چەندێتیی دەستنیشانکردنی گۆڕانی ڕژێمی پەیوەندی نێوان پشک و بۆند بە بەکارهێنانی مۆدێلی مارکۆڤی دوو دۆخیی هامڵتۆن؛ لە ماتریسی گواستنەوە و تەمەنی چاوەڕوانکراوی ڕژێمەوە تا یەک هەنگاوی فلتەری هامڵتۆن و کاریگەرییەکەی لەسەر ڤاریانسی پۆرتفۆلیۆ، لەسەر داتای ئەمڕۆ.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بازدانی خاڵی پەیوەندی پشک و سوود لە -0.30 بۆ +0.27",
+     "t": [
+      "بەپێی ڕاپۆرتی Trefis، خاڵی پەیوەندی S&P 500 لەگەڵ سوودی بۆندە خەزێنەییەکان لە ماوەی سێ مانگدا لە -0.30 لە 4ی سێپتەمبەر گەیشتە 0.27 لە 4ی دیسەمبەر و لە 20ی نۆڤەمبەریشدا 0.20 بوو. لە هەمان ئەو مانگەی تا 4ی دیسەمبەر، S&P 500 نزیکەی 5 لەسەد دابەزی. واتای ئەم گۆڕانە ئەوەیە کە ئێستا پشکەکان کەمێک زیاتر لەو ڕۆژانەدا دادەبەزن کە سوودەکان دادەبەزن؛ ئەمە نیشانەی نیگەرانی بازاڕە لە ئابووری، نەک لە ڕێژەی سوود.",
+      "ئەم خاڵە لە کۆتایی 2022 یەکسان بوو بە -0.40، کاتێک هەڵاوسان و بەرزکردنەوەی ڕێژەی سوودی فیدراڵ ڕیزێڤ هەردووکیان بازاڕیان بە یەکەوە دادەبەزاند؛ بەڵام لە 1998 تا 2021 جگە لە سێ ساڵ، ساڵەکەی بە سەرووی سفرەوە کۆتایی پێ هێنابوو. بە لەبەرچاوگرتنی ئەم حاڵەتە، خاڵەکە لە 1995ەوە تا ئێستا 12 جار لە کەمتر لە سێ مانگدا 0.5 یان زیاتر بەرز بووەتەوە.",
+      "دوای بەرزکردنەوەی ڕێژەی سوودی فیدراڵ ڕیزێڤ بۆ 4.00 تا 4.25 لەسەد، سوودی دە ساڵە لە یەک هەفتەدا 13 خاڵی بنەڕەتی دابەزی و گەیشتە 4.88 لەسەد؛ بەڵام لە 21ی دیسەمبەر دیسان لەسەر 5.02 لەسەد داخرا. S&P 500 لە هەمان ڕۆژدا لەسەر 7349.16 و VIX لەسەر 17 داخرا."
+     ]
+    },
+    {
+     "h": "چەمک: پەیوەندی وەک گۆڕاوی دۆخی شاراوە",
+     "t": [
+      "پەیوەندی نێوان سوودی پشک و بۆند ژمارەیەکی جێگیر نییە؛ لانیکەم دوو ڕژێمی ناسراوی هەیە: ڕژێمی «پۆشەر» کە تێیدا نرخی بۆند لە کاتی دابەزینی پشک بەرز دەبێتەوە (پەیوەندی پشک و سوود ئەرێنییە)، و ڕژێمی «هەڵاوسانی» کە تێیدا هەردووکیان پێکەوە دادەبەزن (پەیوەندی پشک و سوود نەرێنییە). مۆدێلی گۆڕینی ڕژێم ئەم ڕژێمە وەک گۆڕاوێکی شاراوە سەیر دەکات کە دەبێت لە داتاکانەوە لێک بدرێتەوە.",
+      "هامڵتۆن گۆڕانکارییە پچڕپچڕ و کاتەکییەکانی ڕێژەی گەشەی زنجیرەیەکی مۆدێل کرد و ئەلگۆریتمێکی بۆ لێکدانەوەی ئەم گۆڕانکارییە نەبینراوانە پێشکەش کرد کە مەزەندەکردنی پارامەترەکان بە زۆرترین ئەگەر (Maximum Likelihood) دەگونجێنێت. لەم مۆدێلەدا، ڕژێم لە زنجیرەی مارکۆڤ بە ماتریسی گواستنەوە شوێن دەکەوێت: p11 ئەگەری مانەوە لە ڕژێمی یەکەم و p22 ئەگەری مانەوە لە ڕژێمی دووەمە. تەمەنی چاوەڕوانکراوی هەر ڕژێمێک یەکسانە بە یەک دابەش بە یەک کەمکردنەوەی ئەگەری مانەوە.",
+      "دەرەنجامی سەرەکی مۆدێلەکە «ئەگەری فلتەرکراو»ە: ئەگەری ئەوەی بە داتاکانی تا ئەمڕۆ، بازاڕ لە کام ڕژێمدا بێت. ئەم ئەگەرە لە هەر هەنگاوێکدا دوو قۆناغی هەیە: پێشبینیکردن بە ماتریسی گواستنەوە و نوێکردنەوە بە ئەگەری بینینی داتای نوێ لە هەر ڕژێمێکدا. جێگرەوە بەردەوامەکەی، مۆدێلی پەیوەندی مەرجدار و دینامیکی (DCC)ی ئینگڵە کە پەیوەندییەکە بە شێوەیەکی بەردەوام و نەک پچڕپچڕ دەگۆڕێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: ڕژێمەکان، هۆکارە مەزنەکان و لایەنگریی پەیوەندی",
+     "t": [
+      "هامڵتۆن بەم ڕێگەیە نیشانی دا گۆڕانکاری خولی لە گەشەی ئەرێنی بۆ نەرێنی تایبەتمەندی دووبارەبووەوەی سووڕی بازرگانی ئەمریکایە و پاشەکشەی ئاسایی لەگەڵ دابەزینی هەمیشەیی 3 لەسەدی ئاستی GNP دایە. ئانگ و بێکارت لە مۆدێلکردنی ڕێژەی سووددا بۆیان دەرکەوت مۆدێلەکانی گۆڕینی ڕژێم پێشبینی دەرەوەی نموونەی باشتر لە مۆدێلە تاک ڕژێمییەکان هەیە و ڕژێمەکان لە ئەمریکا بە باشی لەگەڵ سووڕە بازرگانییەکان دەگونجێن.",
+      "ئانگ و بێکارت (2002) لە دابەشکردنی نێودەوڵەتیدا نیشانیان دا پەیوەندییەکان لە بازاڕە دابەزیوە پڕ لە نائارامەکاندا بەرز دەبنەوە و تێچووی پشتگوێخستنی ڕژێمەکان کاتێک دارایی بێ مەترسی مەرجدار لە سەبەتەکەدا هەبێت، زیاد دەکات. بائێلە، بێکارت و ئینگڵبرێشت بە مۆدێلی عاملی دینامیکی بۆیان دەرکەوت بنەما مەزنەکان پشکی کەمیان لە ڕوونکردنەوەی پەیوەندی پشک و بۆند هەیە و مۆدێلی عاملی بەتایبەت لە گونجاندنی کۆڤاریانسەکاندا سەرکەوتوو نییە؛ واتە بەشێکی گرنگی گۆڕانی ڕژێم، «شاراوە»یە و پێویستی بە مۆدێلی دۆخ هەیە.",
+      "کۆنلی، ستێڤەرز و سان پەیوەندییەکی نەرێنییان لە نێوان پێوەرەکانی نادڵنیایی بازاڕی پشک و پەیوەندی داهاتووی پشک و بۆند دۆزییەوە و نیشانیان دا لە ڕۆژانی بەرزبوونەوەی نائارامیی ناڕاستەوخۆدا، سوودی بۆند بەراورد بە پشک بەرزترە. فۆربس و ڕیگۆبۆنیش هۆشدارییان دا کە نایەکسانی ڤاریانس، تاقیکردنەوەکانی بنەما لەسەر کۆئێفیسیێنتی پەیوەندی لایەنگیر دەکات؛ بۆیە بازدانی پەیوەندی لە ماوەیەکی پڕ لە نائارامیدا بە مانا ئەوە نییە کە گۆڕانی ڕژێمی پێکهاتەیی ڕوویداوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: دروستکردن و چاودێریکردنی مۆدێلی دوو دۆخی",
+     "t": [
+      "زنجیرەی هاتوو: پەیوەندی خولاوەی ڕۆژانەی سوودی S&P 500 لەگەڵ گۆڕانی سوودی دە ساڵە لە پەنجەرەیەکی جێگیردا (بۆ نموونە سێ مانگە) دروست بکەن، یان ڕاستەوخۆ سوودە دوو گۆڕاوەکان لەگەڵ ڤاریانس و پەیوەندی بەند بە ڕژێم مۆدێل بکەن.",
+      "مەزەندەکردن: پارامەترەکانی هەر ڕژێمێک و ماتریسی گواستنەوە بە زۆرترین ئەگەر مەزەندە بکەن و ئەگەری فلتەرکراو بە ڕۆژانە یان مانگانە ڕاپۆرت بکەن.",
+      "پەسەندکردن: دەرەنجامەکە لەگەڵ مۆدێلی DCC و لەگەڵ پێوەری نائارامی ناڕاستەوخۆ بەراورد بکەن؛ ئەگەر بازدانی پەیوەندی تەنها هاوکات بوو لەگەڵ بازدانی نائارامی، ئەگەری لایەنگریی بەهۆی نایەکسانی ڤاریانسەوە لێکۆڵینەوە بکەن.",
+      "بنەمای بڕیاردان: تەنها کاتێک ئەگەری فلتەرکراو لە ئاستی پێشوەختە دیاریکراو تێپەڕی و چەند ماوەیەک جێگیر مایەوە، گۆڕانی ڕژێم لە حیسابکردنی مەترسی پۆرتفۆلیۆدا بەکار بهێنن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: یەک هەنگاوی فلتەری هامڵتۆن و کاریگەری لەسەر ڤاریانسی پۆرتفۆلیۆ",
+     "t": [
+      "هەنگاوی 1، قەبارەی بازدان: گۆڕانی خاڵی پەیوەندی لە -0.30 بۆ 0.27 یەکسانە بە 0.57، واتە بەرزتر لە ئاستی 0.5 کە لە 1995ەوە تەنها 12 جار بینراوە.",
+      "هەنگاوی 2، ماتریسی گواستنەوەی گریمانەیی: گریمانە بکەن ئەگەری مانەوەی مانگانە لە ڕژێمی پۆشەر 0.95 و لە ڕژێمی هەڵاوسانی 0.90 بێت. تەمەنی چاوەڕوانکراوی ڕژێمی پۆشەر 20 مانگ و ڕژێمی هەڵاوسانی 10 مانگە و ئەگەری درێژخایەنی ڕژێمی پۆشەر دەبێتە 0.667.",
+      "هەنگاوی 3، پێشبینیکردن: ئەگەر ئەگەری فلتەرکراوی ڕژێمی پۆشەر لە مانگی پێشوودا 0.4 بووبێت (گریمانەیی)، ئەگەری پێشبینیکراوی ئەمڕۆ 0.44ە.",
+      "هەنگاوی 4، نوێکردنەوە: گریمانە بکەن چڕیی بینینی پەیوەندی 0.27 لە ڕژێمی پۆشەر 2.4 و لە ڕژێمی هەڵاوسانی 0.1 بێت (گریمانەیی). ئەگەری فلتەرکراوی نوێ دەبێتە 0.95: ژمێرە 1.056 و مەخرج 1.112.",
+      "هەنگاوی 5، کاریگەری لەسەر پۆرتفۆلیۆ بە کێشی 0.6 پشک و 0.4 بۆند: بە نائارامی گریمانەیی 16 لەسەد بۆ پشک و 8 لەسەد بۆ بۆند، ڤاریانسی پۆرتفۆلیۆ بە پەیوەندی نرخی -0.3 یەکسانە بە 83.968 و بە پەیوەندی ئەرێنی 0.4 یەکسانە بە 126.976؛ واتە 51.2 لەسەد زیاتر. ڤاریانسی کێشدارکراو بە ئەگەری 0.95 یەکسانە بە 86.12."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "مانەوەی کورت: بە نووسینی Trefis نەخشی نوێ تەنها چەند هەفتەیەک تەمەنی هەیە، نەک چەند ساڵ؛ مۆدێلی گۆڕینی ڕژێم بە چەند بینینێکی سنووردارەوە لەوانەیە گۆڕانی ڕژێم زوو یان درەنگ ڕابگەیەنێت.",
+      "لایەنگریی پەیوەندی لە ماوە پڕ لە نائارامەکاندا و لاوازی هۆکارە مەزنەکان لە ڕوونکردنەوەی کۆڤاریانسدا، واتە ئەگەری فلتەرکراویش هەڵەی مۆدێلی هەیە و دەبێت لەگەڵ مۆدێلی بەردەوام وەک DCC بەراورد بکرێت.",
+      "هەموو ئەگەرەکان، چڕییەکان، نائارامییەکان و کێشەکانی نموونەکە گریمانەیین و تەنها میکانیزمی حیسابکردن نیشان دەدەن. ئەم بابەتە فێرکارییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "نیشانەی پەیوەندییەکەت ڕوون کردووەتەوە: پشک لەگەڵ سوود یان پشک لەگەڵ نرخی بۆند.",
+    "ماتریسی گواستنەوە و تەمەنی چاوەڕوانکراوی هەر ڕژێمێکت ڕاپۆرت کردووە.",
+    "ئەگەری فلتەرکراوت لەگەڵ مۆدێلی DCC بەراورد کردووە.",
+    "کاریگەری نایەکسانی ڤاریانس لەسەر پەیوەندیت لێکۆڵینەوە لێ کردووە.",
+    "بۆ ڕاگەیاندنی گۆڕانی ڕژێم، ئاست و مەرجی جێگیریی پێشوەختە دیاری کردووە."
+   ],
+   "mistakes": [
+    "تێکەڵکردنی پەیوەندی پشک لەگەڵ سوود و پەیوەندی پشک لەگەڵ نرخی بۆند کە نیشانەکەیان پێچەوانەیە.",
+    "دەرەنجامگرتنی گۆڕانی ڕژێم لە بازدانێکی کورت لە ماوەیەکی پڕ لە نائارامیدا.",
+    "گریمانەی ئەوەی هۆکارە مەزنەکان بە تەنها پەیوەندی ڕوون دەکەنەوە.",
+    "پشتگوێخستنی ڕژێمەکان لە سەبەتەیەکدا کە دارایی کەم مەترسی هەیە."
+   ],
+   "terms": [
+    [
+     "Markov Regime Switching",
+     "گۆڕینی ڕژێمی مارکۆڤ؛ مۆدێلێک کە پارامەترەکانی زنجیرەکە بە دۆخێکی شاراوە دەبەستێتەوە کە بەپێی ماتریسی گواستنەوە دەگۆڕێت."
+    ],
+    [
+     "Filtered Probability",
+     "ئەگەری فلتەرکراو؛ ئەگەری بوون لە هەر ڕژێمێکدا بە داتاکانی تا ساتەوەختی ئێستا."
+    ],
+    [
+     "Dynamic Conditional Correlation",
+     "پەیوەندی مەرجداری دینامیکی؛ مۆدێلێک کە پەیوەندی بە شێوەیەکی بەردەوام لە کاتدا دەگۆڕێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2158,5 +2326,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:08:17+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:08:22+00:00"
+  }
  }
 }

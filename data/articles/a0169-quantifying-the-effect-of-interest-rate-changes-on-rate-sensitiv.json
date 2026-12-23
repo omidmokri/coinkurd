@@ -447,6 +447,174 @@
      "شیب منحنی بازده؛ تفاوت بازده اوراق بلندمدت و کوتاه‌مدت که حاشیهٔ سود بانک‌ها را شکل می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the impact of interest rate changes on rate-sensitive stocks",
+   "dek": "An educational guide on quantifying stock sensitivity to interest rates using three tools: the surprise component of monetary decisions, equity duration, and the yield curve slope; with an application to the Federal Reserve's rate hike in December 2026 and the decline in bank stocks.",
+   "sections": [
+    {
+     "h": "Context: Anticipated rate hikes and uneven sectoral declines",
+     "t": [
+      "On December 9, 2026, the Federal Reserve unanimously raised the federal funds rate target range to 4.00%–4.25%; a decision described in reports as \"as expected\" but accompanied by hawkish projections. During that same week (December 7–11), the S&P 500 fell 3.16% to close at 7066.17, the technology sector (XLK) dropped 6.60%, and the Russell 2000 (RUT) lagged the S&P 500 by 1.41 percentage points.",
+      "The primary pressure, however, was on banks: the KBE fund closed negative for twelve consecutive sessions, falling 13% during this period. The 10-year yield was 4.90%, only 0.18 percentage points above the 2-year yield, and the slope of the curve between the 2-year and 10-year notes showed the flattest level in two years. The KBE's distance from its 52-week high was 21.8%, while this figure was reported at 11.0% for the S&P 500.",
+      "Data from the site shows the U.S. 10-year yield at 5.02% on December 21; the S&P 500 closed at 7349.16 and the Russell 2000 at 2695.66 that same day. The question this article addresses is how to quantify the contribution of interest rates to these movements."
+     ]
+    },
+    {
+     "h": "Concept: Three channels of rate transmission to stock prices",
+     "t": [
+      "The first channel is the \"surprise\": the market reacts significantly only to the unanticipated portion of a decision. Kuttner, using federal funds futures data, showed that the reaction of bond yields to anticipated changes is nearly zero, while the reaction to unexpected changes is large and significant.",
+      "The second channel is \"equity duration\": stocks with a large portion of their cash flows in the distant future are more sensitive to the discount rate, similar to long-term bonds. In the simple constant growth model, price equals dividends divided by (r minus g), and duration is approximately equal to one divided by (r minus g); the higher the expected growth, the longer the duration.",
+      "The third channel is the \"balance sheet,\" which is important for banks: the sensitivity of bank stocks depends on the maturity mismatch of assets and liabilities and the slope of the yield curve, not just the level of rates."
+     ]
+    },
+    {
+     "h": "Research evidence: Magnitude of reaction in each channel",
+     "t": [
+      "Bernanke and Kuttner estimated that a hypothetical unexpected 25-basis-point cut in the federal funds target rate is associated with approximately a 1% rise in broad stock indices, and most of this reaction stems from changes in expected future excess returns, rather than changes in earnings or real rates.",
+      "Dechow, Sloan, and Soliman showed that price volatility and stock beta are both positively correlated with implied equity duration, and the book-to-market ratio is only a crude measure of this duration.",
+      "In banking, Flannery and James showed that the co-movement of stock returns and rate changes is positively related to the size of the maturity gap between assets and liabilities. English, Van den Heuvel, and Zakrajšek found that bank stock prices decline significantly following an unexpected increase in the level or slope of the yield curve. Conversely, Drechsler, Savov, and Schnabl showed that deposits make up more than 70% of bank liabilities, and a 100-basis-point shock reduces bank net worth by only 4.2% because deposit costs adjust slowly.",
+      "For real estate, research in the Journal of Real Estate Research showed that monetary shocks in high-volatility regimes have about twice the impact on Real Estate Investment Trusts (REITs) as they do on the S&P 500."
+     ]
+    },
+    {
+     "h": "Analytical framework: From monetary decision to rate beta of each stock",
+     "t": [
+      "Isolate the surprise: Subtract the rate change that the market had priced in before the meeting from the announced rate change; multiply only the remainder by the reaction coefficient.",
+      "Estimate duration: For each stock or sector, estimate r and g and construct an approximate duration using one divided by (r minus g); growth and technology stocks have longer durations than value stocks.",
+      "Assess banks separately: Instead of the rate level, use the change in the curve slope (10-year minus 2-year) and the bank's reliance on deposits as the criteria.",
+      "Relative beta: Divide the decline of each sector by the decline of the total index to determine how many times more sensitive it was than the market during that period."
+     ]
+    },
+    {
+     "h": "Example using today's data: Duration, implied surprise, and relative bank beta",
+     "t": [
+      "Step 1, discount rate: With a 10-year yield of 5.02% and a hypothetical equity risk premium of 4%, the discount rate r is 9.02%. For a growth stock with a hypothetical growth of 6%, r minus g is 3.02 and the approximate duration is 33.1 years; for a value stock with a hypothetical growth of 2%, this difference is 7.02 and the duration becomes 14.2 years.",
+      "Step 2, 25-basis-point shock: If the entire 25-basis-point Fed hike is passed through to the discount rate, the growth stock price declines by the ratio of 3.02 to 3.27, i.e., a 7.65% drop; the value stock declines by the ratio of 7.02 to 7.27, only 3.44%. The growth stock is more than twice as sensitive.",
+      "Step 3, implied surprise: Using the Bernanke and Kuttner coefficient (about 1% per 25 basis points), the 3.16% drop in the S&P 500 during the decision week is equivalent to a hawkish surprise of about 79 basis points; whereas the rate hike itself was as expected. Thus, most of the decline must be attributed to hawkish projections and non-monetary factors, not the decision itself.",
+      "Step 4, relative bank beta: The 21.8% distance of the KBE from its 52-week high divided by the 11.0% distance of the S&P 500 equals 1.98. The 2-year yield that day was 4.72%; meaning the curve slope was only 0.18 percentage points, and this flattening, not the rate level, was the primary channel of pressure on banks.",
+      "Step 5, bank loss lower bound: Based on the estimate by Drechsler et al., for a hypothetical $100,000 portfolio of bank stocks whose value moves in line with bank net worth, a 100-basis-point shock creates about $4,200 in losses; the actual 13% drop in KBE means $13,000, which is three times this estimate and indicates that the market has also priced in credit risk and future earnings."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The constant growth model is very sensitive to r minus g; when this difference is small, a small error in g multiplies the calculated duration and decline. The numbers in steps 1 and 2 are hypothetical and used only for relative comparison.",
+      "The Bernanke and Kuttner coefficient is a historical average and overestimates the implied surprise for a week with multiple news items. The expected earnings growth for the financial sector for 2027 has also been reduced to 7.5% from 17.7% in 2026, and part of the banks' decline is due to this. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "You have separated the surprise portion of the decision from the anticipated portion.",
+    "For each stock or sector, you have constructed the approximate duration using explicit assumptions for r and g.",
+    "For banks, you have used the curve slope as the criterion instead of the rate level.",
+    "You have calculated the relative beta by dividing the sector decline by the total index decline.",
+    "You have separated non-rate factors, such as earnings expectations, from the rate effect."
+   ],
+   "mistakes": [
+    "Attributing the entire market decline to a decision that was as expected.",
+    "Assuming identical sensitivity of growth and value stocks to the discount rate.",
+    "Analyzing bank stocks only by the rate level and neglecting the curve slope and deposits.",
+    "Using a historical reaction coefficient without regard to the market's volatility regime."
+   ],
+   "terms": [
+    [
+     "Monetary Policy Surprise",
+     "The unanticipated portion of a policy rate change that the market had not priced in before the meeting."
+    ],
+    [
+     "Equity Duration",
+     "Equity duration; the weighted average time of receiving a stock's cash flows and a measure of its sensitivity to the discount rate."
+    ],
+    [
+     "Yield Curve Slope",
+     "Yield curve slope; the difference between long-term and short-term bond yields that shapes banks' profit margins."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمکردنەوەی کاریگەری گۆڕانکارییەکانی ڕێژەی سوود لەسەر پشکە هەستیارەکان بە ڕێژەی سوود",
+   "dek": "فێرکاریی کەمکردنەوەی هەستیاریی پشکەکان بەرامبەر بە ڕێژەی سوود بە سێ ئامراز: بەشی چاوەڕواننەکراوی بڕیاری دراویی، ماوەی پشک (Duration)، و لێژیی چەماوەی قازانج؛ و بەکارهێنانی لەسەر بەرزکردنەوەی ڕێژەی سوودی فیدراڵ ڕیزێڤ لە کانوونی یەکەمی 2026 و دابەزینی پشکە بانکییەکان.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بەرزکردنەوەی پێشبینیکراوی ڕێژەی سوود و دابەزینی نایەکسانی بەشەکان",
+     "t": [
+      "فیدراڵ ڕیزێڤ لە 9ی کانوونی یەکەمی 2026 بە دەنگێکی یەکگرتوو مەودای ڕێژەی سوودی فیدراڵی گەیاندە 4.00 بۆ 4.25 لەسەد؛ بڕیارێک کە بە پێی ڕاپۆرتەکان «بەپێی پێشبینییەکان» بوو، بەڵام لەگەڵ پێشبینییە توندەکاندا هات. لە هەمان هەفتەدا (7 بۆ 11ی کانوونی یەکەم) پێنوێنی S&P 500 بە دابەزینی 3.16 لەسەد لەسەر 7066.17 داخرا، بەشی تەکنەلۆژیا (XLK) 6.60 لەسەد دابەزی و ڕاسڵ 2000 (RUT) 1.41 یەکەی سەدی لە S&P 500 دواکەوت.",
+      "فشاری سەرەکی لەسەر بانکەکان بوو: سندووقی KBE دوازدە دانیشتنی لەسەریەک بە نەرێنی داخرا و لەم ماوەیەدا 13 لەسەد دابەزی. قازانجی 10 ساڵە 4.90 لەسەد و تەنها 0.18 یەکەی سەدی لە قازانجی دوو ساڵە بەرزتر بوو و لێژیی چەماوەی نێوان دوو ساڵە و 10 ساڵە کەمترین ئاستی دوو ساڵی ڕابردووی نیشان دەدا. مەودای KBE لە لووتکەی 52 هەفتەیی 21.8 لەسەد بوو، لە کاتێکدا ئەم مەودایە بۆ S&P 500 بە 11.0 لەسەد ڕاگەیەندرا.",
+      "داتای سایت قازانجی 10 ساڵەی ئەمریکا لە 21ی کانوونی یەکەم 5.02 لەسەد نیشان دەدات؛ S&P 500 هەمان ڕۆژ لەسەر 7349.16 و ڕاسڵ 2000 لەسەر 2695.66 داخرا. پرسیاری ئەم وتارە ئەوەیە کە پشکی ڕێژەی سوود لەم جووڵانە چۆن دەکرێت بە ژمارە دەرببڕدرێت."
+     ]
+    },
+    {
+     "h": "چەمک: سێ کەناڵی گواستنەوەی ڕێژەی سوود بۆ نرخی پشک",
+     "t": [
+      "کەناڵی یەکەم «سەرسوڕمان»ە: بازاڕ تەنها کاردانەوەی جیددی بۆ ئەو بەشە چاوەڕواننەکراوەی بڕیارەکە نیشان دەدات. Kuttner بە داتای گرێبەستەکانی داهاتووی دراوی فیدراڵی نیشانی دا کاردانەوەی ڕێژەی قەرزەکان بەرامبەر بە گۆڕانکارییە پێشبینیکراوەکان نزیکەی سفرە و بەرامبەر بە گۆڕانکارییە چاوەڕواننەکراوەکان گەورە و واتادارە.",
+      "کەناڵی دووەم «ماوەی پشک» (Equity Duration)ە: ئەو پشکانەی کە بەشێکی گەورەی تێچووی نەختینەیان لە داهاتووی دوورە، وەک قەرزە درێژخایەنەکان، بەرامبەر بە ڕێژەی داشکاندن هەستیارترن. لە مۆدێلی سادەی گەشەی جێگیردا، نرخ یەکسانە بە قازانجی دابەشکراو دابەش کراوە بەسەر (r کەمکردنەوەی g) و ماوەی پشک نزیکەی یەکسانە بە یەک دابەش کراوە بەسەر (r کەمکردنەوەی g)؛ هەرچەند گەشەی چاوەڕوانکراو زیاتر بێت، ماوەی پشک درێژترە.",
+      "کەناڵی سێیەم «هاوسەنگی»یە کە بۆ بانکەکان گرنگە: هەستیاریی پشکی بانک بەرامبەر بە نەگونجانی وادەی داراییەکان و قەرزەکان و بەرامبەر بە لێژیی چەماوەی قازانجە، نەک تەنها بەرامبەر بە ئاستی ڕێژەی سوود."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: قەبارەی کاردانەوە لە هەر کەناڵێکدا",
+     "t": [
+      "Bernanke و Kuttner مەزەندەیان کرد کە کەمبوونەوەی چاوەڕواننەکراوی گریمانەیی 25 خاڵی بنەڕەتی لە ڕێژەی ئامانجی دراوی فیدراڵی لەگەڵ نزیکەی 1 لەسەد گەشەی پێنوێنە بەرفراوانەکانی پشکەکاندا دێت و زۆربەی ئەم کاردانەوەیە لە گۆڕانی چاوەڕوانیی قازانجی زیادەی داهاتوو دێت، نەک لە گۆڕانی قازانج یان ڕێژەی ڕاستەقینە.",
+      "Dechow، Sloan و Soliman نیشانیان دا کە نوسانی نرخ و بێتا (Beta)-ی پشکەکان هەردووکیان لەگەڵ ماوەی پشکی تێگەیشتراو پەیوەندیی ئەرێنییان هەیە و ڕێژەی بەهای دەفتەری بەسەر بازاڕ تەنها پێوەرێکی خاوی ئەم ماوەیەیە.",
+      "لە بانکەکاندا، Flannery و James نیشانیان دا کە هاوجووڵیی قازانجی پشک و گۆڕانی ڕێژەی سوود لەگەڵ قەبارەی کەلێنی وادەی داراییەکان و قەرزەکان پەیوەندیی ئەرێنی هەیە. English، Van den Heuvel و Zakrajšek بۆیان دەرکەوت کە نرخی پشکی بانکەکان دوای بەرزبوونەوەی چاوەڕواننەکراوی ئاست یان لێژیی چەماوەی قازانج بە شێوەیەکی واتادار دادەبەزێت. لە بەرامبەردا، Drechsler، Savov و Schnabl نیشانیان دا کە سپاردەکان زیاتر لە 70 لەسەدی قەرزەکانی بانکەکان پێکدەهێنن و شۆکێکی 100 خاڵی بنەڕەتی تەنها 4.2 لەسەد لە بەهای پوختی بانکەکان کەم دەکاتەوە، چونکە تێچووی سپاردە بە هێواشی دەگونجێت.",
+      "بۆ موڵک و ماڵ، توێژینەوەیەک لە Journal of Real Estate Research نیشانی دا کە شۆکە دراوییەکان لە ڕژێمە پڕنوسانەکاندا نزیکەی دوو هێندەی S&P 500 کاریگەرییان لەسەر سندووقەکانی وەبەرهێنانی موڵک (REIT) هەیە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: لە بڕیاری دراوییەوە تا بێتای ڕێژەی سوودی هەر پشکێک",
+     "t": [
+      "جیاکردنەوەی سەرسوڕمان: گۆڕانی ڕێژەی سوودی ڕاگەیەندراو کەم بکەرەوە لەو گۆڕانەی کە بازاڕ پێش دانیشتنەکە نرخاندبووی؛ تەنها پاشماوەکە لە هاوکۆلکەی کاردانەوە بدە.",
+      "مەزەندەی ماوەی پشک: بۆ هەر پشک یان بەشێک، r و g مەزەندە بکە و بە یەک دابەش کراوە بەسەر (r کەمکردنەوەی g) ماوەی پشکی نزیکەیی دروست بکە؛ پشکە گەشەسەندووەکان و تەکنەلۆژییەکان ماوەی پشکی درێژتریان لە پشکە بەهایەکان هەیە.",
+      "بانکەکان بە جیا هەڵسەنگێنە: لە جیاتی ئاستی ڕێژەی سوود، گۆڕانی لێژیی چەماوە (10 ساڵە کەمکردنەوەی دوو ساڵە) و پشتبەستنی بانک بە سپاردە بکە بە پێوەر.",
+      "بێتای ڕێژەیی: دابەزینی هەر بەشێک دابەش بکە بەسەر دابەزینی پێنوێنی گشتی تا دەربکەوێت هەستیارییەکەی لەم خولەدا چەند هێندەی بازاڕ بووە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ماوەی پشک، سەرسوڕمانی تێگەیشتراو و بێتای ڕێژەیی بانکەکان",
+     "t": [
+      "هەنگاوی 1، ڕێژەی داشکاندن: بە قازانجی 10 ساڵەی 5.02 لەسەد و قەرەبووی مەترسیی پشکی گریمانەیی 4 لەسەد، ڕێژەی داشکاندنی r یەکسانە بە 9.02 لەسەد. بۆ پشکێکی گەشەسەندووی خاوەن گەشەی گریمانەیی 6 لەسەد، r کەمکردنەوەی g یەکسانە بە 3.02 و ماوەی پشکی نزیکەیی 33.1 ساڵە؛ بۆ پشکێکی بەهای خاوەن گەشەی گریمانەیی 2 لەسەد، ئەم جیاوازییە 7.02 و ماوەی پشک 14.2 ساڵ دەبێت.",
+      "هەنگاوی 2، شۆکی 25 خاڵی بنەڕەتی: ئەگەر کۆی بەرزبوونەوەی 25 خاڵی بنەڕەتی فیدراڵ بگوازرێتەوە بۆ ڕێژەی داشکاندن، نرخی پشکی گەشەسەندووی بە ڕێژەی 3.02 بۆ 3.27 دادەبەزێت، واتە 7.65 لەسەد دابەزین؛ پشکی بەهای بە ڕێژەی 7.02 بۆ 7.27 تەنها 3.44 لەسەد دادەبەزێت. پشکی گەشەسەندووی زیاتر لە دوو هێندە هەستیارترە.",
+      "هەنگاوی 3، سەرسوڕمانی تێگەیشتراو: بە هاوکۆلکەی Bernanke و Kuttner (نزیکەی 1 لەسەد بەرامبەر بە هەر 25 خاڵی بنەڕەتی)، دابەزینی 3.16 لەسەدی S&P 500 لە هەفتەی بڕیارەکەدا هاوتایە لەگەڵ سەرسوڕمانێکی توندوتیژانەی نزیکەی 79 خاڵی بنەڕەتی؛ لە کاتێکدا خودی بەرزبوونەوەی ڕێژەی سوود بەپێی پێشبینییەکان بوو. کەواتە زۆربەی دابەزینەکە دەبێت بدرێتە پاڵ پێشبینییە توندەکان و هۆکارە نادراوییەکان، نەک خودی بڕیارەکە.",
+      "هەنگاوی 4، بێتای ڕێژەیی بانکەکان: مەودای 21.8 لەسەدی KBE لە لووتکەی 52 هەفتەیی دابەش کراوە بەسەر مەودای 11.0 لەسەدی S&P 500 یەکسانە بە 1.98. قازانجی دوو ساڵە لەو ڕۆژەدا 4.72 لەسەد بوو؛ واتە لێژیی چەماوەکە تەنها 0.18 یەکەی سەدی بوو، و هەر ئەم کەمبوونەوەی لێژییە، نەک ئاستی ڕێژەی سوود، کەناڵی سەرەکیی فشار بووە لەسەر بانکەکان.",
+      "هەنگاوی 5، سنووری خوارەوەی زیانی بانک: بە مەزەندەی Drechsler و هاوکارانی، بۆ پۆرتفۆلیۆی گریمانەیی 100000 دۆلاری لە پشکە بانکییەکان کە بەهاکەی هاوشانی بەهای پوختی بانکەکان بجووڵێت، شۆکی 100 خاڵی بنەڕەتی نزیکەی 4200 دۆلار زیان دروست دەکات؛ دابەزینی 13 لەسەدی ڕاستەقینەی KBE واتە 13000 دۆلار، کە سێ هێندەی ئەم مەزەندەیەیە و نیشانی دەدات بازاڕ مەترسیی قەرز و قازانجی داهاتووش نرخاندووە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "مۆدێلی گەشەی جێگیر بەرامبەر بە r کەمکردنەوەی g زۆر هەستیارە؛ کاتێک ئەم جیاوازییە بچووکە، هەڵەی بچووک لە g ماوەی پشک و دابەزینی ژمێردراو چەند هێندە دەکات. ژمارەکانی هەنگاوی 1 و 2 گریمانەیین و تەنها بۆ بەراوردی ڕێژەیی بەکاردێن.",
+      "هاوکۆلکەی Bernanke و Kuttner تێکڕای مێژووییە و بۆ هەفتەیەک بە هەواڵی زۆرەوە، سەرسوڕمانی تێگەیشتراو زیاتر لە ڕاستی نیشان دەدات. چاوەڕوانیی گەشەی قازانجی بەشی دارایی بۆ 2027یش بۆ 7.5 لەسەد لە 17.7 لەسەد لە 2026 دابەزیوە و بەشێکی دابەزینی بانکەکان بۆ ئەمە دەگەڕێتەوە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "بەشی سەرسوڕهێنەری بڕیارەکەت لە بەشی پێشبینیکراو جیا کردووەتەوە.",
+    "بۆ هەر پشک یان بەشێک، ماوەی پشکی نزیکەییت بە گریمانەی ڕوونی r و g دروست کردووە.",
+    "بۆ بانکەکان لێژیی چەماوەت لە جیاتی ئاستی ڕێژەی سوود کردووە بە پێوەر.",
+    "بێتای ڕێژەییت لە دابەشکردنی دابەزینی بەشێک بەسەر دابەزینی پێنوێنی گشتی ژماردووە.",
+    "هۆکارە نادراوییەکان وەک چاوەڕوانیی قازانجی لە کاریگەریی ڕێژەی سوود جیا کردووەتەوە."
+   ],
+   "mistakes": [
+    "پاڵدانی کۆی دابەزینی بازاڕ بۆ بڕیارێک کە بەپێی پێشبینییەکان بووە.",
+    "بە یەکسان دانانی هەستیاریی پشکە گەشەسەندووەکان و بەهایەکان بەرامبەر بە ڕێژەی داشکاندن.",
+    "لێکۆڵینەوەی پشکە بانکییەکان تەنها بە ئاستی ڕێژەی سوود و پشتگوێخستنی لێژیی چەماوە و سپاردەکان.",
+    "بەکارهێنانی هاوکۆلکەی مێژوویی کاردانەوە بەبێ سەرنجدان بە ڕژێمی نوسانی بازاڕ."
+   ],
+   "terms": [
+    [
+     "Monetary Policy Surprise",
+     "بەشی چاوەڕواننەکراوی گۆڕانی ڕێژەی سوودی سیاسەتی کە بازاڕ پێش دانیشتنەکە نرخاندبووی."
+    ],
+    [
+     "Equity Duration",
+     "ماوەی پشک؛ تێکڕای کێشراوی کاتی وەرگرتنی تێچووی نەختینەی پشک و پێوەری هەستیارییەکەی بەرامبەر بە ڕێژەی داشکاندن."
+    ],
+    [
+     "Yield Curve Slope",
+     "لێژیی چەماوەی قازانج؛ جیاوازیی قازانجی قەرزە درێژخایەن و کورتخایەنەکان کە حاشییەی قازانجی بانکەکان دروست دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2213,5 +2381,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:37+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:43+00:00"
+  }
  }
 }

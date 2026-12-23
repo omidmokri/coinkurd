@@ -378,6 +378,180 @@
      "سود عملیاتی منهای هزینهٔ کل سرمایهٔ به‌کاررفته؛ سنجهٔ دلاری سود اقتصادی."
     ]
    ]
+  },
+  "en": {
+   "title": "Return on Invested Capital (ROIC) vs. WACC: Does Corporate Growth Create Value?",
+   "dek": "Understand that revenue and investment growth only create value when the return on invested capital exceeds the cost of capital, and perform this test step-by-step using today's 10-year bond yields and the wave of AI capital expenditures.",
+   "sections": [
+    {
+     "h": "Context: The AI Investment Wave and High Interest Rates",
+     "t": [
+      "The U.S. 10-year Treasury yield closed at 5.02% on December 21, 2026, and the S&P 500 has grown by 8.48% over the past year. Damodaran estimated the implied equity risk premium at 4.62% on December 1st. This means the floor for expected investor returns today is higher than in most years of the past decade.",
+      "Meanwhile, companies are investing at an accelerated pace: in the third quarter of 2026, capital expenditures of S&P 500 companies exceeded the sum of dividends and share buybacks for the first time since 2021. Oracle had $30.8 billion in capital expenditures in one quarter (compared to $18.6 billion a year earlier) and its free cash flow was negative $24.4 billion; Micron also repurchased $19.12 billion of its own shares between December 9 and 17.",
+      "The central question for the analyst is: Does this massive growth in assets create value or merely increase the size of the company? The answer lies in comparing two figures: ROIC and WACC."
+     ]
+    },
+    {
+     "h": "Concept: Economic Profit, the Gap Between ROIC and WACC",
+     "t": [
+      "Return on Invested Capital (ROIC) is the ratio of Net Operating Profit After Taxes (NOPAT) to average invested capital and indicates how efficiently a company converts shareholder and lender capital into profit. The Weighted Average Cost of Capital (WACC) is the minimum return demanded by capital providers; the difference between the two is called \"excess return\" or \"economic profit.\"",
+      "Economic Value Added (EVA) translates this same idea into dollars: NOPAT minus the product of the cost of capital and invested capital. Value is created when the company's economic return on capital exceeds the cost of that same capital.",
+      "Key takeaway: Growth in itself is neutral. If the ROIC of new capital is higher than the WACC, growth creates value; if it is equal, no value is added; and if it is lower, every dollar of growth erodes shareholder value."
+     ]
+    },
+    {
+     "h": "Research Evidence: Profitability, Investment, and Mean Reversion",
+     "t": [
+      "Fama and French (2015) added profitability and investment factors to size and value in their five-factor model, showing that the main problem with the model is the low returns of small stocks that invest heavily despite low profitability; exactly the same pattern of growth without value.",
+      "Novy-Marx (2013) showed that profitability, measured by gross profit to assets, has roughly the same explanatory power as the book-to-market ratio, and that profitable companies have significantly higher returns than low-profit companies.",
+      "Titman, Wei, and Xie (2004) found that companies that aggressively increase their investment subsequently have negative abnormal returns, and this effect is stronger in companies with higher cash flow and lower debt, i.e., more discretion for empire-building.",
+      "Fama and French (2000) also showed that profitability reverts to the mean in a competitive environment, and the estimated rate of this reversion is about 38% per year. Therefore, today's high ROIC cannot be extended into the future unchanged."
+     ]
+    },
+    {
+     "h": "Analytical Framework: A Four-Step Growth Value Creation Test",
+     "t": [
+      "Step 1, Estimating WACC: Cost of equity from the risk-free rate plus beta times the market risk premium, and the after-tax cost of debt; then the weighted average using market value weights.",
+      "Step 2, Calculating current ROIC and marginal ROIC: In addition to total return on capital, measure the return on new capital separately; the value of growth depends on marginal ROIC, not the historical average.",
+      "Step 3, Converting the gap into dollars: EVA equals (ROIC − WACC) × invested capital; for new projects, calculate this using new capital.",
+      "Step 4, Mean reversion: Reduce high ROIC by the rate of mean reversion and assume a competitive market as the default. The Tokyo Stock Exchange has also asked companies to disclose cost-of-capital-aware management, and the disclosure rate in the Prime Market has reached 94%."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: WACC with a 5.02% yield and a hypothetical capital-intensive project",
+     "t": [
+      "Step one, cost of equity: With a risk-free rate of 5.02%, a risk premium of 4.62%, and a hypothetical beta of 1.2, the cost of equity becomes 10.56%.",
+      "Step two, cost of debt and WACC: With a pre-tax cost of debt of 6% and a tax rate of 21% (both hypothetical), the after-tax cost of debt is 4.74%. With a hypothetical weight of 80% equity and 20% debt, the WACC becomes 9.40%.",
+      "Step three, value creation of current business: A hypothetical company with $100 billion in invested capital and an ROIC of 12% has a 2.60 percentage point gap with the WACC and generates $2.6 billion in EVA annually.",
+      "Step four, capital-intensive growth: If this same company invests $30.8 billion each quarter—the amount of Oracle's recent capital expenditure—it will deploy $123.2 billion in new capital over four quarters. If the marginal ROIC of this capital is 7% (hypothetical), its annual EVA is −$2.96 billion; meaning growth erodes existing value more than it compensates. The break-even point for marginal ROIC is equal to the 9.40% WACC.",
+      "Step five, mean reversion: If a company's ROIC is 20% and the industry average is 10% (hypothetical), with a reversion rate of 38% per year, the next year's ROIC is estimated at about 16.2%; still higher than the WACC, but with a smaller gap."
+     ]
+    },
+    {
+     "h": "Execution Risk and Mistakes to Avoid",
+     "t": [
+      "WACC is highly sensitive to its inputs; changing the beta or risk premium by a few tenths of a percentage point can reverse the value creation verdict. Always perform a sensitivity analysis.",
+      "Accounting ROIC is distorted by capital expenditures in progress: A project that does not yet generate revenue lowers today's ROIC but may generate high returns in subsequent years. Be explicit about the time horizon.",
+      "Share buybacks do not create value unless the repurchase price is lower than the intrinsic value; do not confuse a large buyback figure with ROIC.",
+      "“In Railway Mania, many investors went broke but the rails remained; bubbles sometimes build tomorrow's infrastructure with today's losers' money.” — Omid Dabbaghchi Mokri",
+      "This article does not value any company and the example figures are hypothetical; the purpose is only to teach the methodology. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have calculated the WACC using updated risk-free rates and risk premiums.",
+    "I have measured the marginal ROIC of new capital separately from historical ROIC.",
+    "I have converted the ROIC and WACC gap into dollar-denominated EVA.",
+    "I have incorporated the effect of profitability mean reversion into the forecast.",
+    "I have performed a sensitivity analysis of WACC to beta and risk premium."
+   ],
+   "mistakes": [
+    "Equating revenue or asset growth with value growth.",
+    "Comparing ROIC to earnings yield instead of WACC.",
+    "Extending today's exceptional ROIC into several future years without mean reversion.",
+    "Ignoring the increase in the cost of capital when interest rates rise."
+   ],
+   "terms": [
+    [
+     "ROIC",
+     "Net Operating Profit After Taxes divided by average invested capital."
+    ],
+    [
+     "WACC",
+     "Weighted average of the cost of equity and debt; the minimum expected return required by capital providers."
+    ],
+    [
+     "Economic Value Added (EVA)",
+     "Operating profit minus the total cost of invested capital; a dollar-denominated measure of economic profit."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ڕێژەی گەڕانەوەی سەرمایە (ROIC) بەرامبەر بە WACC: ئایا گەشەی کۆمپانیا بەها دروست دەکات؟",
+   "dek": "تێبگە لەوەی کە گەشەی داهات و وەبەرهێنان تەنها کاتێک بەها دروست دەکات کە گەڕانەوەی سەرمایەی بەکارهاتوو لە تێچووی سەرمایە زیاتر بێت، و ئەم تاقیکردنەوەیە بە گەڕانەوەی بۆندە دە ساڵییەکانی ئەمڕۆ و شەپۆلی تێچووی سەرمایەی زیرەکی دەستکرد بە هەنگاو ئەنجام بدە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: شەپۆلی وەبەرهێنانی زیرەکی دەستکرد و ڕێژەی سوودی بەرز",
+     "t": [
+      "گەڕانەوەی بۆندەکانی خەزێنەی دە ساڵەی ئەمریکا لە ٢١ی کانوونی یەکەمی ٢٠٢٦ لە ٥.٠٢٪ داخرا و S&P 500 لە ماوەی ساڵێکدا ٨.٤٨٪ گەشەی کردووە. دامۆداران قازانجی ڕیسکی تێگەیشتراوی پشکەکانی لە یەکی کانوونی یەکەم بە ٤.٦٢٪ مەزەندە کردووە. واتە کەفی گەڕانەوەی چاوەڕوانکراوی وەبەرهێنەران لەمڕۆدا لە زۆربەی ساڵەکانی دەیەی ڕابردوو بەرزترە.",
+      "لە هەمان کاتدا کۆمپانیاکان بە خێرایی وەبەرهێنان دەکەن: لە چارەکی سێیەمی ٢٠٢٦ تێچووی سەرمایەی کۆمپانیاکانی S&P 500 بۆ یەکەمجار لە ٢٠٢١ەوە لە کۆی قازانجی نەختینەیی و کڕینەوەی پشکەکان تێپەڕی. ئۆراکڵ لە چارەکێکدا ٣٠.٨ ملیار دۆلار تێچووی سەرمایەی هەبوو (بەرامبەر بە ١٨.٦ ملیار دۆلار لە ساڵێک پێشتر) و تەوژمی نەختینەی ئازادی بوو بە نێگەتیڤ ٢٤.٤ ملیار دۆلار؛ مایکرۆنیش لە نێوان ٩ تا ١٧ی کانوونی یەکەم ١٩.١٢ ملیار دۆلار پشکەکانی خۆی کڕییەوە.",
+      "پرسیاری سەرەکی بۆ شیکارکەر ئەوەیە: ئایا ئەم گەشە زەبەلاحەی داراییەکان بەها دەخوڵقێنێت یان تەنها قەبارەی کۆمپانیاکە گەورە دەکات؟ وەڵامەکە لە بەراوردکردنی دوو ژمارەدایە: ROIC و WACC."
+     ]
+    },
+    {
+     "h": "چەمک: قازانجی ئابووری، مەودای نێوان ROIC و WACC",
+     "t": [
+      "ڕێژەی گەڕانەوەی سەرمایەی بەکارهاتوو (ROIC) بریتییە لە ڕێژەی قازانجی کارپێکردنی پوخت دوای باج (NOPAT) بۆ تێکڕای سەرمایەی بەکارهاتوو و نیشان دەدات کۆمپانیا سەرمایەی پشکداران و قەرزدەران بە چ کاراییەک دەگۆڕێت بۆ قازانج. تێکڕای کێشراوی تێچووی سەرمایە (WACC) کەمترین گەڕانەوەیە کە دابینکەرانی سەرمایە داوای دەکەن؛ جیاوازی ئەم دووانە بە «گەڕانەوەی زیادە» یان «قازانجی ئابووری» ناودەبرێت.",
+      "بەهای زیادەی ئابووری (EVA) هەمان بیرۆکە دەکات بە دۆلار: NOPAT کەمکردنەوەی ئەنجامی لێکدانی تێچووی سەرمایە لە سەرمایەی بەکارهاتوو. بەها کاتێک دروست دەبێت کە گەڕانەوەی سەرمایەی ئابووری کۆمپانیا لە تێچووی هەمان سەرمایە زیاتر بێت.",
+      "ئەنجامی گرنگ: گەشە بە خۆی بێلایەنە. ئەگەر ROICی سەرمایەی تازە لە WACC بەرزتر بێت، گەشە بەها دەخوڵقێنێت؛ ئەگەر یەکسان بێت، هیچ بەهایەک زیاد نابێت؛ و ئەگەر کەمتر بێت، هەر دۆلارێک گەشە بەهای پشکدارانی کەم دەکاتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: قازانجکاری، وەبەرهێنان و گەڕانەوە بۆ تێکڕا",
+     "t": [
+      "فاما و فرێنچ (٢٠١٥) لە مۆدێلی پێنج-عاملیدا، عاملەکانی قازانجکاری و وەبەرهێنانیان بۆ قەبارە و بەها زیاد کرد و نیشانیان دا کە کێشەی سەرەکی مۆدێلەکە، گەڕانەوەی نزمی پشکە بچووکەکانە کە سەرەڕای قازانجکاریی نزم، زۆر وەبەرهێنان دەکەن؛ بە وردی هەمان ئەڵگۆری گەشەی بێ بەها.",
+      "نۆڤی-مارکس (٢٠١٣) نیشانی دا قازانجکاری، بە پێوەری قازانجی پوخت بۆ دارایی، نزیکەی هەمان هێزی ڕوونکردنەوەی ڕێژەی بەهای دەفتەری بۆ بازاڕی هەیە و کۆمپانیا قازانجکارەکان گەڕانەوەی بە شێوەیەکی بەرچاو بەرزتریان لە کۆمپانیا کەم-قازانجەکان هەیە.",
+      "تیتمەن، وەی و شی (٢٠٠٤) بۆیان دەرکەوت ئەو کۆمپانیایانەی وەبەرهێنانی خۆیان بە توندی زیاد دەکەن، دوای ئەوە گەڕانەوەی ڕێکخراوی پێوەری نێگەتیڤیان هەیە و ئەم کاریگەرییە لە کۆمپانیاکانی خاوەن تەوژمی نەختینەی بەرزتر و قەرزی کەمتر، واتە دەسەڵاتی زیاتر بۆ ئیمپراتۆریەت-سازی، بەهێزترە.",
+      "فاما و فرێنچ (٢٠٠٠)یش نیشانیان دا قازانجکاری لە ژینگەی کێبڕکێکاردا بۆ تێکڕا دەگەڕێتەوە و ڕێژەی مەزەندەکراوی ئەم گەڕانەوەیە نزیکەی ٣٨٪ لە ساڵێکدایە. کەواتە ROICی بەرزی ئەمڕۆ ناکرێت بە بێ گۆڕان بۆ داهاتوو درێژ بکرێتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: تاقیکردنەوەی بەها-خوڵقاندنی گەشە لە چوار هەنگاودا",
+     "t": [
+      "هەنگاوی ١، مەزەندەکردنی WACC: تێچووی پشک لە ڕێژەی بێ ڕیسک زیادکردنی بێتا لێکدانی قازانجی ڕیسکی بازاڕ، و تێچووی قەرز دوای باج؛ پاشان تێکڕای کێشراو بە کێشی بەهای بازاڕ.",
+      "هەنگاوی ٢، ژماردنی ROICی ئێستا و ROICی پەراوێزی: جگە لە گەڕانەوەی کۆی سەرمایە، گەڕانەوەی سەرمایەی تازە بە جیا بپێوە؛ بەهای گەشە بە ROICی پەراوێزییەوە بەندە، نەک بە تێکڕای مێژوویی.",
+      "هەنگاوی ٣، گۆڕینی مەودا بۆ دۆلار: EVA یەکسانە بە (ROIC − WACC) × سەرمایەی بەکارهاتوو؛ بۆ پڕۆژە تازەکان هەمان شت بە سەرمایەی نوێوە حیساب بکە.",
+      "هەنگاوی ٤، گەڕانەوە بۆ تێکڕا: ROICی بەرز بە ڕێژەی گەڕانەوە بۆ تێکڕا کەم بکەرەوە و بازاڕی کێبڕکێکار بە گریمانەی بنەڕەتی دابنێ. بۆرسەی تۆکیۆش لە کۆمپانیاکانی ویستووە بەڕێوەبردنی ئاگادار لە تێچووی سەرمایە ئاشکرا بکەن و ڕێژەی ئاشکراکردن لە بازاڕی پرایم گەیشتووەتە ٩٤٪."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: WACC بە گەڕانەوەی ٥.٠٢٪ و پڕۆژەی سەرمایە-بەری گریمانەیی",
+     "t": [
+      "هەنگاوی یەکەم، تێچووی پشک: بە ڕێژەی بێ ڕیسکی ٥.٠٢٪، قازانجی ڕیسکی ٤.٦٢٪ و بێتای گریمانەیی ١.٢، تێچووی پشک دەبێت بە ١٠.٥٦٪.",
+      "هەنگاوی دووەم، تێچووی قەرز و WACC: بە تێچووی قەرزی پێش باجی ٦٪ و ڕێژەی باجی ٢١٪ (هەردووکیان گریمانەیین)، تێچووی قەرز دوای باج ٤.٧٤٪یە. بە کێشی گریمانەیی ٨٠٪ پشک و ٢٠٪ قەرز، WACC یەکسان دەبێت بە ٩.٤٠٪.",
+      "هەنگاوی سێیەم، بەها-خوڵقاندنی کار و کاسبی ئێستا: کۆمپانیایەکی گریمانەیی بە سەرمایەی بەکارهاتووی ١٠٠ ملیار دۆلار و ROICی یەکسان بە ١٢٪، مەودای ٢.٦٠ یەکەی سەدی لەگەڵ WACC هەیە و ساڵانە ٢.٦ ملیار دۆلار EVA دروست دەکات.",
+      "هەنگاوی چوارەم، گەشەی سەرمایە-بەر: ئەگەر هەمان کۆمپانیا هەر چارەکێک بە ئەندازەی تێچووی سەرمایەی ئەم دواییەی ئۆراکڵ، واتە ٣٠.٨ ملیار دۆلار، وەبەرهێنان بکات، لە چوار چارەکدا ١٢٣.٢ ملیار دۆلار سەرمایەی تازە بەکار دەهێنێت. ئەگەر ROICی پەراوێزی ئەم سەرمایەیە ٧٪ (گریمانەیی) بێت، EVAی ساڵانەی نێگەتیڤ ٢.٩٦ ملیار دۆلارە؛ واتە گەشە، بەهای موجود زیاتر لە قەرەبوو دەخوات. خاڵی سەربەسەری ROICی پەراوێزی یەکسانە بە هەمان ٩.٤٠٪.",
+      "هەنگاوی پێنجەم، گەڕانەوە بۆ تێکڕا: ئەگەر ROICی کۆمپانیایەک ٢٠٪ و تێکڕای پیشەسازی ١٠٪ بێت (گریمانەیی)، بە ڕێژەی گەڕانەوەی ٣٨٪ لە ساڵێکدا، ROICی ساڵی داهاتوو نزیکەی ١٦.٢٪ مەزەندە دەکرێت؛ هێشتا لە WACC بەرزترە، بەڵام بە مەودایەکی کەمتر."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی ڕیسک و هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "WACC بەرامبەر بە دەرهاویشتەکانی زۆر هەستیارە؛ گۆڕینی بێتا یان قازانجی ڕیسک بە چەند دەیەیەک یەکەی سەدی دەتوانێت حوکمی بەها-خوڵقاندن پێچەوانە بکاتەوە. هەمیشە شیکاری هەستیاری ئەنجام بدە.",
+      "ROICی ژمێریاری بە وەبەرهێنانەکانی لە ژێر دروستکردندا تێک دەچێت: پڕۆژەیەک کە هێشتا داهاتی نییە، ROICی ئەمڕۆ کەم دەکاتەوە بەڵام لەوانەیە لە ساڵانی داهاتوودا گەڕانەوەی بەرز دروست بکات. ئاسۆی کاتی ڕوون بکەرەوە.",
+      "کڕینەوەی پشک بەها دروست ناکات مەگەر نرخی کڕینەوەکە لە بەهای زاتی کەمتر بێت؛ ژمارەی گەورەی کڕینەوە لەگەڵ ROIC تێکەڵ مەکە.",
+      "«لە شێتیی هێڵی ئاسنیندا زۆر لە وەبەرهێنەران مایەپووچ بوون، بەڵام هێڵەکان مانەوە؛ بڵقەکان هەندێک جار ژێرخانی داهاتوو بە پارەی دۆڕاوانی ئەمڕۆ بنیات دەنێن.» — ئومێد دەباغچی مکری",
+      "ئەم نووسینە هیچ کۆمپانیایەک هەڵناسەنگێنێت و ژمارەکانی نموونە گریمانەیین؛ مەبەست تەنها فێرکردنی ڕێگاکەیە. ئەم بابەتە فێرکارییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "WACCم بە ڕێژەی بێ ڕیسک و قازانجی ڕیسکی نوێکراوەوە حیساب کردووە.",
+    "ROICی پەراوێزی سەرمایەی تازەم بە جیا لە ROICی مێژوویی پێواوە.",
+    "مەودای نێوان ROIC و WACCم گۆڕیوە بۆ EVAی دۆلاری.",
+    "کاریگەری گەڕانەوەی قازانجکاری بۆ تێکڕام لە پێشبینیکردنەکەدا لەبەرچاو گرتووە.",
+    "شیکاری هەستیاری WACC بۆ بێتا و قازانجی ڕیسکم ئەنجام داوە."
+   ],
+   "mistakes": [
+    "یەکخستنی گەشەی داهات یان دارایی لەگەڵ گەشەی بەها.",
+    "بەراوردکردنی ROIC لەگەڵ گەڕانەوەی قازانجی هەر پشکێک لە جیاتی WACC.",
+    "درێژکردنەوەی ROICی نایابی ئەمڕۆ بۆ چەند ساڵی داهاتوو بە بێ گەڕانەوە بۆ تێکڕا.",
+    "فەرامۆشکردنی زیادبوونی تێچووی سەرمایە لە کاتی بەرزبوونەوەی ڕێژەی سوود."
+   ],
+   "terms": [
+    [
+     "ROIC",
+     "قازانجی کارپێکردنی پوخت دوای باج دابەشکردن بەسەر تێکڕای سەرمایەی بەکارهاتوو."
+    ],
+    [
+     "WACC",
+     "تێکڕای کێشراوی تێچووی پشک و قەرز؛ کەمترین گەڕانەوەی چاوەڕوانکراوی دابینکەرانی سەرمایە."
+    ],
+    [
+     "Economic Value Added (EVA)",
+     "قازانجی کارپێکردن کەمکردنەوەی تێچووی کۆی سەرمایەی بەکارهاتوو؛ پێوەری دۆلاری قازانجی ئابووری."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1601,5 +1775,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:09+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:15+00:00"
+  }
  }
 }

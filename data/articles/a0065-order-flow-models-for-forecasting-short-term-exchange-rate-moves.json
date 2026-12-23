@@ -403,6 +403,94 @@
      "سنجش مدل روی داده‌ای که در برآورد ضرایب استفاده نشده؛ تنها آزمون معتبر قدرت پیش‌بینی."
     ]
    ]
+  },
+  "en": {
+   "title": "Forecasting models for short-term exchange rate movements based on order flow data",
+   "dek": "Learn how order flow converts fragmented currency market information into prices, which models explain or forecast daily movements, and why research coefficients cannot be carelessly applied to today's USD/JPY on the verge of intervention.",
+   "sections": [
+    {
+     "h": "Context: USD/JPY near intervention levels and conflicting positions",
+     "t": [
+      "According to site data, the USD/JPY reference rate on December 22 was 161.684, with a monthly growth of 1.64% and an annual growth of 3.41%; EUR/USD stood at 1.069 with a monthly change of -2.28%, and the Dollar Index was at 106.16 on December 21, with an annual growth of 7.85%.",
+      "According to Al Jazeera, the Yen reached below 162 against the Dollar on December 16, near the level it had dropped below 163 in July, when Japan and the US conducted coordinated purchases of over 15 trillion Yen (about 96 billion USD) to counter it. On December 21, MUFG reported its intervention vulnerability index near 70 out of 100, compared to approximately 75 and 97 before the April and July 2026 interventions.",
+      "Positioning data also does not present a uniform picture: according to the CFTC table for the week ending December 14, the net position of speculators in the Yen was +14.8 thousand contracts, but leveraged funds were at -20.9 thousand contracts; in the Euro, both groups were sellers (-75.8 and -76.4 thousand). This is precisely where the order flow question arises: who is buying or selling, and with what information?"
+     ]
+    },
+    {
+     "h": "Concept: Order flow as an information carrier",
+     "t": [
+      "Order flow is the signed volume of trades: trades initiated by buyers minus trades initiated by sellers. In the micro-structure approach to the market, the exchange rate does not move solely due to the announcement of macro data; information fragmented among traders reaches the market maker through orders, and they adjust the price accordingly.",
+      "Three families of models must be distinguished. First, the contemporaneous model, which explains the daily rate change with the same day's order flow; this model is for understanding the pricing mechanism, not for forecasting. Second, the predictive model, which uses past or cumulative order flow to forecast the next day's returns. Third, the conditional order model, which estimates the probability of price acceleration or reversal based on the clustering of stop-loss and take-profit orders.",
+      "“An exchange rate is not just the price of a currency; it is a daily report on how much the world believes in an economy's tomorrow.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: From R2 above 60% to out-of-sample forecasting",
+     "t": [
+      "Evans and Lyons (2002, Journal of Political Economy) showed that order flow is decisive because it carries information; their model for daily log changes in the Mark/Dollar had an R2 above 60%, and every 1 billion USD of net Dollar buying pushed the Dollar price against the Mark up by 0.5%.",
+      "Rime, Sarno, and Sojli (2010, Journal of International Economics), using one year of live Reuters data for three major currencies, showed that order flow is a powerful predictor of daily exchange rate movements in out-of-sample testing; meaning, beyond contemporaneous explanation, it also has predictive value.",
+      "Osler (2003, Journal of Finance), using the first conditional order data, showed that take-profit orders are heavily concentrated on round numbers, and stop-loss orders are concentrated just after round numbers. In the Federal Reserve Bank of New York staff report data, out of 9,667 conditional orders, 43% were in USD/JPY, and on average, about 8.7% of orders were placed at levels ending in 00.",
+      "Two supplementary findings: Retail customer order flow also contains real information, and this group is not purely noise traders; and currency market liquidity has strong co-movement across currencies and with stock and bond markets, so the price impact of each unit of order flow is greater in low-liquidity periods."
+     ]
+    },
+    {
+     "h": "Analytical framework: Building a testable order flow model",
+     "t": [
+      "Specify the data source: interbank trade flow, a broker's customer flow, or weekly proxies like the CFTC report. The CFTC report is positioning, not flow, and is published with a delay; its weekly change is only an approximation of flow.",
+      "Estimate the base model: next-day returns on today's order flow and its multi-day accumulation, controlling for interest rate differentials and data announcement days.",
+      "Add the conditional order layer: measure the distance of the price to the nearest round number; crossing it increases the probability of a chain execution of stop-losses.",
+      "Incorporate the liquidity regime: estimate the price impact coefficient separately for low-liquidity and high-liquidity periods.",
+      "Out-of-sample evaluation with transaction costs: the success criterion is not the in-sample R2; it is the out-of-sample Sharpe ratio after deducting the spread."
+     ]
+    },
+    {
+     "h": "Example on today's data: USD/JPY 161.684 and the Evans–Lyons coefficient",
+     "t": [
+      "If we apply the Evans–Lyons coefficient (0.5% per 1 billion USD) merely for practice on USD/JPY, a hypothetical net buying flow of 2 billion USD would lead to a 1% movement and a rate of 163.30.",
+      "Conversely, to reach from 161.684 to the 163 level, which Al Jazeera calls the July ceiling, a 0.81% change is required, which with the same coefficient is equivalent to about 1.63 billion USD of net flow.",
+      "Now look at the model's limits: the coordinated purchase of about 96 billion USD in July, with the same linear coefficient, should have moved the rate by 48%, which is clearly impossible. The price impact of order flow is not linear or constant and depends on order size, liquidity, and expectations; the coefficient of one market and decade cannot be transferred to another.",
+      "Conditional order layer: The distance from 161.684 to the round number 162 is 0.316 Yen or 0.20%; according to Osler's finding, the clustering of buy stop-loss orders just above such a level is more likely, and crossing it could accelerate the movement.",
+      "Positioning layer: The difference between the net position of speculators and leveraged funds in the Yen is 35.7 thousand contracts, and the CFTC report was published with a 7-day delay (data from December 14, published December 21). According to MUFG, the Yen short position of leveraged funds is now in the 38th percentile, compared to the 87th and 99th percentiles before the two previous interventions; meaning there is less crowding for a sudden reversal."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Intervention risk: Official central bank order flow is of a different nature and can invalidate the entire model signal in a few minutes; the proximity of USD/JPY to 162 is the same region that the MUFG vulnerability index monitors.",
+      "Data risk: Complete currency market order flow is not publicly available; data from one broker or one bank is only a part of the market and may not be representative of the whole.",
+      "Overfitting risk: Do not mistake a high in-sample R2 in the contemporaneous model for predictive power; only out-of-sample testing with transaction costs is valid.",
+      "The numerical examples in this article are hypothetical and for demonstration of the mechanism, and they do not offer any price targets or forecasts. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I know the source of the order flow and its share of the total market.",
+    "I have separated the contemporaneous model and the predictive model.",
+    "I have calculated the distance of the price to the nearest round number.",
+    "I have incorporated the publication delay of positioning data into the model.",
+    "I have estimated the price impact coefficient separately in the low-liquidity regime.",
+    "I have measured the model's performance out-of-sample and after deducting the spread."
+   ],
+   "mistakes": [
+    "Directly transferring the coefficient of an old research paper to another currency pair and period.",
+    "Equating cumulative CFTC positioning with daily order flow.",
+    "Assuming the price impact of very large orders, such as intervention, is linear.",
+    "Ignoring stop-loss clusters on round numbers when setting one's own stop-loss."
+   ],
+   "terms": [
+    [
+     "Order Flow",
+     "The difference between buyer-initiated and seller-initiated trade volume; a measure of net buying or selling pressure that transfers fragmented information into the price."
+    ],
+    [
+     "Conditional Orders",
+     "Stop-loss and take-profit orders that are only executed when the price reaches a certain level and form clusters on round numbers."
+    ],
+    [
+     "Out-of-sample Forecasting",
+     "Testing the model on data that was not used in estimating the coefficients; the only valid test of predictive power."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2128,5 +2216,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:11:50+00:00"
+  }
  }
 }

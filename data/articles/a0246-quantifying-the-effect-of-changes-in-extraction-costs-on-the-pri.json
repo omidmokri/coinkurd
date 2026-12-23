@@ -404,6 +404,182 @@
      "اختیارهای واقعی: حق تعطیلی، تعلیق یا توسعهٔ معدن که حساسیت ارزش شرکت به قیمت را نامتقارن می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the Impact of Extraction Cost Changes on Metal Price Floors",
+   "dek": "Educational Guide to Quantifying Metal Cost Floors: Learn how to estimate the price floors for aluminum, gold, and platinum using the cost curve, input intensity, and All-In Sustaining Cost (AISC), and why research evidence shows that cost changes transmit more strongly to marginal costs than to equilibrium prices.",
+   "sections": [
+    {
+     "h": "Context: Expensive Electricity Halts European Aluminum Smelting",
+     "t": [
+      "According to S&P Global on December 10, 2026, with the average day-ahead electricity price in Romania at approximately 256 EUR per MWh in November, the electricity cost alone amounts to about 3,600 EUR per ton of aluminum, which exceeds the metal's price on the London Metal Exchange (LME); every 10 EUR increase in the price per MWh adds about 140 EUR to the cost per ton, and approximately half of the European Union's primary aluminum production capacity has been halted or shut down.",
+      "The three-month aluminum price on the LME was 2,790 USD per ton on November 30, and the global market is projected to face a surplus of 273,000 tons in 2027. In gold, the global average All-In Sustaining Cost (AISC) reached a record 1,930 USD per ounce in the second quarter of 2026, a 22% year-over-year increase, while COMEX gold closed at 3607.3 USD on December 22, with a one-year change of -17.78%.",
+      "In platinum, the World Platinum Investment Council has projected that mine supply will decrease by 1% to 5.571 million ounces in 2027, with the market moving from a 468,000-ounce surplus in 2026 to a 279,000-ounce deficit; platinum closed at 1304.0 USD on December 22, with a one-year change of -35.23%."
+     ]
+    },
+    {
+     "h": "Concept: Cost Curve, Marginal Producer, and the Soft Floor",
+     "t": [
+      "The cost curve ranks producers from the lowest to the highest cost. In the short term, the price floor is near the cash cost of the marginal producer: below this, continued production generates cash losses, and capacity is shut down. In the medium term, the All-In Sustaining Cost (AISC) is a more appropriate benchmark, as it includes sustaining capital expenditures.",
+      "This floor is 'soft,' not hard. When input costs rise, the entire curve shifts, but the price only reacts when capacity shutdowns alter the supply-demand balance. In aluminum, smelting one ton consumes 13 to 16 MWh of electricity, and electricity accounts for about 40% of production costs; thus, this metal is a natural laboratory for measuring the impact of costs on the price floor."
+     ]
+    },
+    {
+     "h": "Research Evidence: Strong Transmission to Marginal Cost, Weak Transmission to Price",
+     "t": [
+      "Research on China's electrolytic aluminum industry, where electricity accounts for over 40% of total production costs, showed that the common belief regarding the correlation between electricity prices and aluminum prices is not confirmed by the inconsistent changes of the last decade; the transmission effect of electricity prices on marginal costs is relatively strong, while it is much weaker on the equilibrium price.",
+      "In gold, a study of Australian mining companies from 1980 to 2010 found that the gold beta of these companies averages about one but changes over time and is asymmetric: it rises with high prices and falls with price declines, which is consistent with the application of real options for shutdown and expansion.",
+      "Another study on the gold industry found that the equity value of many mining companies is concave, not convex, relative to the gold price, contrary to the cost-minimization assumption. The practical interpretation is that costs inflate during periods of high prices, and the cost floor follows high prices with a lag."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Steps to Estimate the Cost Floor",
+     "t": [
+      "Extract the input intensity: the amount of electricity, fuel, or labor per unit of metal; for aluminum, use the stated cost sensitivity to electricity prices.",
+      "Reconstruct the marginal producer's cost using current input prices and compare it with the metal price in the same currency.",
+      "Express the gap between the price and the sustaining cost as a percentage; if the gap is large, the cost floor is not the price determinant.",
+      "Examine actual capacity shutdowns and the supply balance; according to evidence, the floor only transmits to the price through supply reduction."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Aluminum Cost Floor and Gold's Gap from AISC",
+     "t": [
+      "Step 1, Electricity Intensity: If every 10 EUR increase per MWh adds 140 EUR per ton, electricity consumption is 14 MWh per ton, within the 13 to 16 range.",
+      "Step 2, European Electricity Cost vs. Price: At 256 EUR per MWh, the electricity cost is 3,584 EUR per ton. The 2,790 USD price, at an EUR/USD rate of 1.069, is approximately 2,609.92 EUR; thus, electricity alone costs 974.08 EUR per ton more than the metal price, and the shutdown of half of Europe's capacity is logical.",
+      "Step 3, Floor in the US: With industrial electricity at 80 USD per MWh, the electricity cost is 1,120 USD per ton. If this figure is 40% of the cost, the total cost is 2,800 USD and the non-electricity cost is 1,680 USD; meaning such a smelter is roughly at break-even at a price of 2,790 USD.",
+      "Step 4, Impact of Electricity Cost Reduction: With the 40 USD electricity required by a new smelter, the electricity cost is 560 USD and the total cost is 2,240 USD per ton; meaning every 10 USD change in the electricity price shifts this producer's cost floor by about 140 USD.",
+      "Step 5, Gold: The gap between the 3607.3 price and the 1,930 USD AISC is 1,677.3 USD, and the AISC is equivalent to 53.50% of the price; gold would need to fall 46.50% to reach this floor. The cost a year ago was about 1,581.97 USD; meaning the floor has followed high prices with a lag.",
+      "Step 6, Platinum: The 5.571 million ounce mine supply is only 72.39% of the projected 7.696 million ounce demand; in such a market, cost pressure on South African mines reaches the balance sheet faster through supply reduction."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "The 40% electricity share in Step 3 is a general average and differs for every smelter; long-term electricity contracts, hedging, and subsidies distance the actual cost from the calculated cost.",
+      "The cost floor in a surplus market can be broken for a period because lower-cost producers take market share; the projected 273,000-ton aluminum surplus indicates this very risk.",
+      "AISC is a global average, and the marginal producer's floor is higher than that; converting these numbers into a price target is incorrect. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you extracted the primary input intensity per unit of metal from a reliable source?",
+    "Have you converted the cost and price to the same currency and date?",
+    "Have you distinguished between short-term cash cost and All-In Sustaining Cost?",
+    "Have you examined actual capacity shutdowns, not just losses on paper?",
+    "Have you viewed next year's supply and demand balance alongside the cost floor?"
+   ],
+   "mistakes": [
+    "Considering the cost floor as a definitive support level.",
+    "Comparing the metal price with the average cost instead of the marginal producer's cost.",
+    "Ignoring cost inflation after periods of high prices.",
+    "Assuming that the energy cost effect transmits one-to-one to the price."
+   ],
+   "terms": [
+    [
+     "Cost Curve",
+     "Cost Curve: The ranking of producers from lowest-cost to highest-cost, which shows supply at any given price."
+    ],
+    [
+     "All-In Sustaining Cost (AISC)",
+     "All-In Sustaining Cost: The cash cost of production plus the costs necessary to maintain current production."
+    ],
+    [
+     "Marginal Producer",
+     "Marginal Producer: The highest-cost producer required to meet demand, which determines the short-term floor."
+    ],
+    [
+     "Real Options",
+     "Real Options: The right to shut down, suspend, or expand a mine, which makes the sensitivity of firm value to price asymmetric."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمکردنەوەی کاریگەری گۆڕانکارییەکانی تێچووی دەرهێنان لەسەر بنەمای نرخی کانزاکان",
+   "dek": "فێربوونی کەمکردنەوەی تێچووی بنەڕەتی کانزاکان: فێربن چۆن لە ڕێگەی چەماوەی تێچوو، پشکی وزە و تێچووی تەواوی بەردەوام (AISC) بنەمای نرخی ئەلەمنیۆم، زێڕ و پلاتین خەمڵێنن و بۆچی بەڵگە توێژینەوەییەکان نیشانی دەدەن گۆڕانکاری تێچوو بۆ تێچووی کۆتایی بەهێزتر لە نرخی هاوسەنگ دەگوازرێتەوە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: کارەبای گرانبەها توانەوەی ئەلەمنیۆمی ئەوروپای ڕاگرت",
+     "t": [
+      "بەپێی ڕاپۆرتی S&P Global لە ١٠ی دیسەمبەری ٢٠٢٦، لەگەڵ تێکڕای نرخی کارەبای ڕۆژی دواتری ڕۆمانیا لە نۆڤەمبەردا کە نزیکەی ٢٥٦ یۆرۆ بوو بۆ هەر مێگاوات-کاتژمێرێک، تێچووی کارەبا بە تەنیا دەبێتە نزیکەی ٣,٦٠٠ یۆرۆ بۆ هەر تەنێک ئەلەمنیۆم کە لە نرخی کانزاکە لە بۆرسەی کانزاکانی لەندەن زیاترە؛ هەر ١٠ یۆرۆ بەرزبوونەوەی نرخی هەر مێگاوات-کاتژمێرێک نزیکەی ١٤٠ یۆرۆ بۆ تێچووی هەر تەنێک زیاد دەکات و نزیکەی نیوەی توانای بەرهەمهێنانی ئەلەمنیۆمی سەرەتایی یەکێتی ئەوروپا ڕاگیراوە یان داخراوە.",
+      "نرخی سێ مانگی ئەلەمنیۆم لە بۆرسەی کانزاکانی لەندەن لە ٣٠ی نۆڤەمبەر ٢,٧٩٠ دۆلار بوو بۆ هەر تەنێک و پێشبینی دەکرێت بازاڕی جیهانی لە ٢٠٢٧ ڕووبەڕووی زیادەی ٢٧٣,٠٠٠ تەن ببێتەوە. لە زێڕدا، تێکڕای جیهانی تێچووی تەواوی بەردەوام (AISC) لە سێ مانگی دووەمی ٢٠٢٦ بە گەشەی ٢٢ لەسەد ساڵانە گەیشتە ڕیکۆردی ١,٩٣٠ دۆلار بۆ هەر ئۆنسەیەک، لە کاتێکدا زێڕی COMEX لە ٢٢ی دیسەمبەر لە ٣٦٠٧.٣ دۆلار داخرا و گۆڕانکاری ساڵانەکەی -١٧.٧٨ لەسەد بوو.",
+      "لە پلاتیندا، ئەنجومەنی وەبەرهێنانی جیهانی پلاتین پێشبینی کردووە دابینکردنی کانزایی لە ٢٠٢٧ بە ١ لەسەد کەمبوونەوە بگاتە ٥.٥٧١ ملیۆن ئۆنسە و بازاڕ لە زیادەی ٤٦٨,٠٠٠ ئۆنسەیی لە ٢٠٢٦ بەرەو کورتهێنانی ٢٧٩,٠٠٠ ئۆنسەیی بڕوات؛ پلاتین لە ٢٢ی دیسەمبەر لە ١٣٠٤.٠ دۆلار داخرا و گۆڕانکاری ساڵانەکەی -٣٥.٢٣ لەسەد بوو."
+     ]
+    },
+    {
+     "h": "چەمک: چەماوەی تێچوو، بەرهەمهێنەری کۆتایی و بنەمای نەرم",
+     "t": [
+      "چەماوەی تێچوو (Cost Curve) بەرهەمهێنەران لە هەرزانترینەوە بۆ گرانترین ڕیزبەندی دەکات. لە کورتخایەندا، بنەمای نرخ نزیکە لە تێچووی نەقدی بەرهەمهێنەری کۆتایی: لە خوار ئەوەوە، بەردەوامبوونی بەرهەمهێنان زیانی نەقدی دروست دەکات و تواناکە دادەخرێت. لە مامناوەندخایەندا پێوەرێکی گونجاوتر تێچووی تەواوی بەردەوامە کە وەبەرهێنانی پاراستنیش لەخۆ دەگرێت.",
+      "ئەم بنەمایە «نەرم»ە، نەک ڕەق. کاتێک تێچووی سەرەتایی بەرز دەبێتەوە، تەواوی چەماوەکە دەجوڵێت، بەڵام نرخ تەنیا کاتێک کاردانەوەی دەبێت کە داخستنی تواناکان هاوسەنگی دابینکردن و خواست بگۆڕێت. لە ئەلەمنیۆمدا، توانەوەی هەر تەنێک ١٣ بۆ ١٦ مێگاوات-کاتژمێر کارەبا بەکاردەهێنێت و کارەبا نزیکەی ٤٠ لەسەدی تێچووی بەرهەمهێنانە؛ کەواتە ئەم کانزایە تاقیگەیەکی سروشتییە بۆ پێوانی کاریگەری تێچوو لەسەر بنەمای نرخ."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: گواستنەوەی بەهێز بۆ تێچووی کۆتایی، گواستنەوەی لاواز بۆ نرخ",
+     "t": [
+      "توێژینەوەیەک لەسەر پیشەسازی ئەلەمنیۆمی ئەلیکترۆلیتی چین، کە تێیدا کارەبا زیاتر لە ٤٠ لەسەدی کۆی تێچووی بەرهەمهێنانە، نیشانی دا باوەڕی باو سەبارەت بە پەیوەندی نرخی کارەبا و نرخی ئەلەمنیۆم لەگەڵ گۆڕانکارییە ناتەباکانی دەیەی ڕابردوو پشتڕاست ناکرێتەوە؛ کاریگەری گواستنەوەی نرخی کارەبا بۆ تێچووی کۆتایی بەراورد بە نرخی هاوسەنگ بەهێزتر و بۆ نرخی هاوسەنگ زۆر لاوازترە.",
+      "لە زێڕدا، لێکۆڵینەوەی کۆمپانیا کانزاییەکانی ئوسترالیا لە ١٩٨٠ تا ٢٠١٠ نیشانی دا بێتای زێڕی ئەم کۆمپانیایانە بە تێکڕا نزیکەی یەکە بەڵام بە تێپەڕبوونی کات دەگۆڕێت و نایەکسانە: بە بەرزبوونەوەی نرخ بەرز و بە کەمبوونەوەی دادەبەزێت، کە لەگەڵ بەکارهێنانی بژاردە ڕاستەقینەکان (Real Options) بۆ داخستن و گەشەپێدان گونجاوە.",
+      "توێژینەوەیەکی دیکە لەسەر پیشەسازی زێڕ بۆی دەرکەوت کە بەهای پشکی زۆرێک لە کۆمپانیا کانزاییەکان بەرامبەر بە نرخی زێڕ چەماوەیە، نەک هەڵاوساو؛ پێچەوانەی گریمانەی کەمکردنەوەی تێچوو. لێکدانەوەی کردەیی ئەوەیە کە تێچووەکان لە قۆناغەکانی نرخی بەرزدا هەڵدەئاوسێن و بنەمای تێچوویی بە دواکەوتنەوە بەدوای نرخی بەرزدا دەڕوات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار هەنگاو بۆ خەمڵاندنی بنەمای تێچوویی",
+     "t": [
+      "چڕی بەکارهێنانی سەرچاوەکان دەربهێنە: بڕی کارەبا، سووتەمەنی یان هێزی کار بۆ هەر یەکەیەکی کانزاکە؛ بۆ ئەلەمنیۆم لە هەستیاری ڕاگەیەندراوی تێچوو بۆ نرخی کارەبا کەڵک وەربگرە.",
+      "تێچووی بەرهەمهێنەری کۆتایی بە نرخی ئێستای سەرچاوەکان بازسازی بکە و بە نرخی کانزاکە بە هەمان دراو بەراورد بکە.",
+      "مەودای نرخ تا تێچووی تەواو بە ڕێژە دەرببڕە؛ ئەگەر مەوداکە گەورە بێت، بنەمای تێچوویی دیاریکەری نرخ نییە.",
+      "داخستنی ڕاستەقینەی تواناکان و هاوسەنگی دابینکردن بپشکنە؛ بەپێی بەڵگەکان، بنەما تەنیا لە ڕێگەی کەمکردنەوەی دابینکردنەوە بۆ نرخ دەگوازرێتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: بنەمای تێچوویی ئەلەمنیۆم و مەودای زێڕ لە AISC",
+     "t": [
+      "هەنگاوی ١، چڕی کارەبا: ئەگەر هەر ١٠ یۆرۆ بەرزبوونەوە لە هەر مێگاوات-کاتژمێرێک ١٤٠ یۆرۆ بۆ هەر تەنێک زیاد بکات، بەکارهێنانی کارەبا ١٤ مێگاوات-کاتژمێرە لە هەر تەنێکدا، لە ناوەڕاستی مەودای ١٣ بۆ ١٦.",
+      "هەنگاوی ٢، تێچووی کارەبای ئەوروپا بەرامبەر نرخ: بە ٢٥٦ یۆرۆ لە مێگاوات-کاتژمێرێک، تێچووی کارەبا ٣,٥٨٤ یۆرۆیە لە هەر تەنێکدا. نرخی ٢,٧٩٠ دۆلاری بە ڕێژەی EUR/USD بەرامبەر ١.٠٦٩ نزیکەی ٢,٦٠٩.٩٢ یۆرۆیە؛ کەواتە کارەبا بە تەنیا ٩٧٤.٠٨ یۆرۆ لە هەر تەنێک زیاتر لە نرخی کانزاکە تێچووی هەیە و ڕاگرتنی نیوەی توانای ئەوروپا لۆژیکییە.",
+      "هەنگاوی ٣، بنەما لە ئەمریکا: بە کارەبای پیشەسازی ٨٠ دۆلار لە مێگاوات-کاتژمێرێک، تێچووی کارەبا ١,١٢٠ دۆلارە لە هەر تەنێکدا. ئەگەر ئەم ژمارەیە ٤٠ لەسەدی تێچوو بێت، تێچووی کۆی گشتی ٢,٨٠٠ دۆلار و تێچووی غەیری کارەبا ١,٦٨٠ دۆلار دەبێت؛ واتە توانەوەیەکی لەو شێوەیە بە نرخی ٢,٧٩٠ دۆلار نزیکەی بێ زیان و قازانجە.",
+      "هەنگاوی ٤، کاریگەری کەمکردنەوەی تێچووی کارەبا: بە کارەبای ٤٠ دۆلاری کە پێویستی توانەوەیەکی نوێیە، تێچووی کارەبا ٥٦٠ دۆلار و تێچووی کۆی گشتی ٢,٢٤٠ دۆلار دەبێت لە هەر تەنێکدا؛ واتە هەر ١٠ دۆلار گۆڕانکاری نرخی کارەبا، بنەمای تێچوویی ئەم بەرهەمهێنەرە نزیکەی ١٤٠ دۆلار دەجوڵێنێت.",
+      "هەنگاوی ٥، زێڕ: مەودای نرخی ٣٦٠٧.٣ لە AISC بەرامبەر ١,٩٣٠ دۆلار، ١٦٧٧.٣ دۆلارە و AISC بەرامبەر ٥٣.٥٠ لەسەدی نرخە؛ زێڕ دەبێت ٤٦.٥٠ لەسەد دابەزێت تا بگاتە ئەم بنەمایە. تێچوو ساڵێک پێش ئێستا نزیکەی ١,٥٨١.٩٧ دۆلار بوو؛ واتە بنەما بە دواکەوتنەوە بەدوای نرخی بەرزدا ڕۆیشتووە.",
+      "هەنگاوی ٦، پلاتین: دابینکردنی کانزایی ٥.٥٧١ ملیۆن ئۆنسە تەنیا ٧٢.٣٩ لەسەدی خواستی پێشبینیکراوی ٧.٦٩٦ ملیۆن ئۆنسەییە؛ لە بازاڕێکی وادا، فشاری تێچوو لەسەر کانەکانی باشووری ئەفریقا لە ڕێگەی کەمکردنەوەی دابینکردن خێراتر دەگاتە هاوسەنگی."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "پشکی ٤٠ لەسەدی کارەبا لە هەنگاوی ٣ تێکڕایەکی گشتییە و بۆ هەر توانەوەیەک جیاوازە؛ گرێبەستە درێژخایەنەکانی کارەبا، دڵنیایی مەترسی و هاوکارییەکان تێچووی ڕاستەقینە لە تێچووی خەمڵێنراو دوور دەخەنەوە.",
+      "بنەمای تێچوویی لە بازاڕی زیادەدا دەکرێت بۆ ماوەیەک بشکێنرێت، چونکە بەرهەمهێنەرانی کەم-تێچوو پشکی بازاڕ وەردەگرن؛ زیادەی پێشبینیکراوی ٢٧٣,٠٠٠ تەن ئەلەمنیۆم هەمان مەترسی نیشان دەدات.",
+      "AISC تێکڕای جیهانییە و بنەمای بەرهەمهێنەری کۆتایی لە سەرووی ئەوەوەیە؛ گۆڕینی ئەم ژمارانە بۆ ئامانجی نرخ هەڵەیە. ئەم بابەتە فێرکارییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئایا چڕی بەکارهێنانی سەرچاوەی سەرەکی بۆ هەر یەکەیەکی کانزاکەت لە سەرچاوەیەکی متمانەپێکراوەوە دەرهێناوە؟",
+    "ئایا تێچوو و نرخەکەت بۆ یەک دراو و یەک بەروار گۆڕیوە؟",
+    "ئایا لە نێوان تێچووی نەقدی کورتخایەن و تێچووی تەواوی بەردەوام جیاوازیت کردووە؟",
+    "ئایا داخستنی ڕاستەقینەی تواناکان، نەک تەنیا زیان لەسەر کاغەز، پشکنیوە؟",
+    "ئایا هاوسەنگی دابینکردن و خواستی ساڵی داهاتووت لە تەنیشت بنەمای تێچووییەوە بینیوە؟"
+   ],
+   "mistakes": [
+    "بە بنەمای تێچوویی زانینی ئاستی پاڵپشتی یەکلاکەرەوە.",
+    "بەراوردکردنی نرخی کانزاکە لەگەڵ تێچووی تێکڕا لە جیاتی تێچووی بەرهەمهێنەری کۆتایی.",
+    "پشتگوێخستنی هەڵاوسانی تێچوو دوای قۆناغەکانی نرخی بەرز.",
+    "گریمانەی ئەوەی کە کاریگەری تێچووی وزە یەک-بۆ-یەک بۆ نرخ دەگوازرێتەوە."
+   ],
+   "terms": [
+    [
+     "Cost Curve",
+     "چەماوەی تێچوو: ڕیزبەندی بەرهەمهێنەران لە کەم-تێچووترینەوە بۆ پر-تێچووترین، کە دابینکردن لە هەر نرخێکدا نیشان دەدات."
+    ],
+    [
+     "All-In Sustaining Cost (AISC)",
+     "تێچووی تەواوی بەردەوام: تێچووی نەقدی بەرهەمهێنان زیادکردنی تێچووە پێویستەکان بۆ پاراستنی بەرهەمهێنانی ئێستا."
+    ],
+    [
+     "Marginal Producer",
+     "بەرهەمهێنەری کۆتایی: پر-تێچووترین بەرهەمهێنەر کە بۆ پڕکردنەوەی خواست پێویستە و بنەمای کورتخایەن دیاری دەکات."
+    ],
+    [
+     "Real Options",
+     "بژاردە ڕاستەقینەکان: مافی داخستن، ڕاگرتن یان گەشەپێدانی کان کە هەستیاری بەهای کۆمپانیا بۆ نرخ نایەکسان دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1607,5 +1783,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:06:25+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:06:32+00:00"
+  }
  }
 }

@@ -421,6 +421,178 @@
      "VaR یک مجموعه به شرط اینکه یکی از اجزای آن در تنگنا باشد."
     ]
    ]
+  },
+  "en": {
+   "title": "Conditional Risk Metrics models for dynamic management",
+   "dek": "Learn how to estimate VaR, Expected Shortfall, and CoVaR conditional on today's information and use them to dynamically adjust risk budgets and position sizing, with a step-by-step calculation on the December 2026 VIX.",
+   "sections": [
+    {
+     "h": "Context: Implied volatility from 36 to 17 in one month",
+     "t": [
+      "The VIX volatility index reached a peak near 36 on November 20, 2026, closed around 26 on December 10 with a 26.5% jump, and stood at the 93.8th percentile of the past year; the 12-month average was about 18.5. Site data for December 21 shows a close of 17.0: −30.92% in one week and −52.63% in one month.",
+      "Cboe reported that in the week the S&P 500 fell more than 3%, one-month option skew moved from the 90th to the 57th percentile; meaning investors liquidated existing hedges. The S&P 500 rose 5.22% in the week ending December 21 and closed at 7349.16.",
+      "Simultaneously, Margin Debt decreased by $88 billion or 6.1% in November, reaching $1.36 trillion. This means part of the recent volatility came from forced selling; the exact area where static risk metrics are most prone to error."
+     ]
+    },
+    {
+     "h": "Concept: Risk \"conditional\" on today's information",
+     "t": [
+      "Value at Risk (VaR) is the loss that a portfolio will not exceed over a specified horizon with a given probability, and it has become the standard market risk metric in financial institutions. Being \"conditional\" means this metric is updated with today's information (recent volatility, implied volatility, leverage status), rather than a multi-year average.",
+      "Expected Shortfall (ES) or CVaR goes one step further: the average loss on days that are worse than VaR. For this reason, it is sensitive to the tail of the distribution and is more suitable for portfolio optimization.",
+      "The third layer is systemic conditional risk: CoVaR asks how much the total risk of a collection changes if one component (an institution, an asset, or a position) is in distress.",
+      "“Measure risk by the worst possible day, not the ordinary one; capital is not wiped out on ordinary days.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: From autoregressive quantiles to systemic risk",
+     "t": [
+      "Engle and Manganelli (2004) in the Journal of Business & Economic Statistics introduced the CAViaR model: instead of modeling the entire return distribution, they characterize the evolution of the quantile (VaR) over time with a specific type of autoregressive process. They also proposed the Dynamic Quantile test to assess model adequacy.",
+      "Rockafellar and Uryasev in the Journal of Risk presented a method for portfolio optimization or hedging that minimizes CVaR instead of VaR, while simultaneously calculating VaR; its calculations often translate into linear or non-smooth programming.",
+      "Acerbi and Tasche (2002) showed that most definitions of Expected Shortfall reach the same result in continuous distributions, but in discrete distributions, the property of coherence can be lost; on the other hand, ES can be well-estimated even in cases where common VaR estimators fail.",
+      "Adrian and Brunnermeier (2016) in the American Economic Review defined the CoVaR metric as the change in the financial system's VaR conditional on an institution's distress. A Federal Reserve working paper (1999) also suggested that stress tests should be integrated into the risk model with a specific probability, rather than being executed outside of it."
+     ]
+    },
+    {
+     "h": "Analytical framework: Dynamic risk budget",
+     "t": [
+      "Choose the conditional input: Implied volatility (like VIX for the S&P 500), GARCH volatility, or direct CAViaR quantiles. Backtest each one separately.",
+      "Define the risk ceiling in terms of ES, not VaR; VaR says nothing about the size of the loss in the tail.",
+      "Obtain the position size by dividing the ES budget by the conditional percentage ES; as conditional risk rises, the size automatically shrinks.",
+      "Assess each position's contribution to the portfolio tail risk using CoVaR logic: the portfolio VaR conditional on that position's distress minus the portfolio VaR in normal conditions.",
+      "Include stress testing with explicit probability within this same framework so that extreme scenarios have a specific weight."
+     ]
+    },
+    {
+     "h": "Example on today's data: Conditional VaR and ES with VIX",
+     "t": [
+      "Step 1, daily volatility: With VIX at 17.0 and the square root of 252 trading days approximation at 15.87, the daily implied standard deviation is 1.0712%. With VIX around 26 on December 10, this figure was 1.6383%; 1.53 times higher.",
+      "Step 2, 99% normal VaR and ES: With a standard coefficient of 2.326 for VaR and 2.665 for ES, today's daily VaR is 2.4916% and daily ES is 2.8547%. For a hypothetical $1,000,000 portfolio, VaR becomes $24,916 and ES becomes $28,547. With VIX around 26, VaR would have reached 3.8107% and ES 4.3661%.",
+      "Step 3, dynamic sizing: With a hypothetical daily ES budget of $20,000, the maximum position size today is about $700,599, but under December 10 conditions, it was about $458,075. The same rule, without any directional prediction, automatically lowers leverage on tense days.",
+      "Step 4, comparison with static metric: If the 12-month average of about 18.5 were used instead of today's VIX, the daily standard deviation would be 1.1657%; a figure that both underestimated risk on December 10 and overestimates it today."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "VIX is implied volatility under a risk-neutral measure and is usually not equal to realized volatility; the assumption of normality also underestimates the true tail. For this reason, backtest CAViaR and historical ES alongside it.",
+      "Rapid size reduction on tense days, if it occurs simultaneously in many portfolios, creates forced selling itself; the $88 billion decrease in margin debt in November is an example of this feedback.",
+      "The conditional metric is not a substitute for stress testing; extreme scenarios must be entered into the model with explicit probability. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have specified and backtested the conditional input (implied volatility, GARCH, or CAViaR).",
+    "I have defined the risk ceiling in terms of Expected Shortfall.",
+    "I have calculated the position size from the ES budget and conditional ES.",
+    "I have assessed each position's contribution to the portfolio tail risk.",
+    "I have entered stress scenarios into the model with explicit probability."
+   ],
+   "mistakes": [
+    "Using multi-year average volatility instead of today's conditional volatility.",
+    "Relying solely on VaR and ignoring the size of the loss in the tail.",
+    "Assuming normality of returns on tense days.",
+    "Ignoring the collective effect of leverage reduction on market liquidity."
+   ],
+   "terms": [
+    [
+     "Expected Shortfall (CVaR)",
+     "The average loss in the worst percentage of days, beyond the VaR threshold."
+    ],
+    [
+     "CAViaR",
+     "A model that considers the return quantile (VaR) as an autoregressive process and estimates it with quantile regression."
+    ],
+    [
+     "CoVaR",
+     "The VaR of a collection conditional on one of its components being in distress."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلەکانی Conditional Risk Metrics بۆ بەڕێوەبردنی پویا",
+   "dek": "فێربن چۆن VaR، ڕێژەی دابەزینی چاوەڕوانکراو (Expected Shortfall) و CoVaR بە مەرجی زانیارییەکانی ئەمڕۆ مەزەندە بکەن و بەکاریان بهێنن بۆ ڕێکخستنی پویای بودجەی مەترسی و قەبارەی پۆزیسیۆنەکان، بە ئەنجامدانی حیسابکردن بە هەنگاو بە هەنگاو لەسەر VIXی کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: نائارامیی ناڕاستەوخۆ (Implied Volatility) لە 36 بۆ 17 لە ماوەی یەک مانگدا",
+     "t": [
+      "پێوەری نائارامیی VIX لە 20ی تشرینی دووەمی 2026 گەیشتە لووتکەی نزیکەی 36، لە 10ی کانوونی یەکەمدا بە بازدانێکی 26.5 لەسەدییەوە لە دەوروبەری 26 داخرا و کەوتە نێو سەدکی 93.8ی ساڵی ڕابردوو؛ تێکڕای 12 مانگە نزیکەی 18.5 بوو. داتای سایتەکە بۆ 21ی کانوونی یەکەم داخستنی 17.0 نیشان دەدەن: 30.92- لەسەد لە یەک هەفتەدا و 52.63- لەسەد لە یەک مانگدا.",
+      "Cboe ڕاپۆرتی دا کە لەو هەفتەیەی S&P 500 زیاتر لە 3 لەسەد دابەزی، چەمانەوەی (Skewness) یەک مانگەی بژاردەکانی مامەڵەکردن لە سەدکی 90 گەیشتە سەدکی 57؛ واتە وەبەرهێنەران ئەو پارێزگارییانەی لە مەترسییان هەبوو، نقد کردیان. S&P 500 لە هەفتەی کۆتایی 21ی کانوونی یەکەمدا 5.22 لەسەد گەشەی کرد و لەسەر 7349.16 داخرا.",
+      "هاوکات قەرزی هەژمارەکانی متمانە (Margin Debt) لە تشرینی دووەمدا 88 ملیار دۆلار یان 6.1 لەسەد دابەزی و گەیشتە 1.36 تریلیۆن دۆلار. ئەمە واتە بەشێک لە نائارامیی ئەم دواییە لە فرۆشتنی ناچاری هاتووە؛ هەمان ئەو شوێنەی کە پێوەرە جێگیرەکانی مەترسی زۆرترین هەڵەیان تێدایە."
+     ]
+    },
+    {
+     "h": "چەمک: مەترسی «بە مەرجی» زانیارییەکانی ئەمڕۆ",
+     "t": [
+      "بەهای لەبەر مەترسی (VaR) ئەو زیانەیە کە پۆرتفۆلیۆ لە ئاسۆی دیاریکراودا بە ئەگەرێکی دیاریکراو لەو زیاتر نابێت و بووەتە پێوەری ستانداردی مەترسی بازاڕ لە دامەزراوە داراییەکاندا. «مەرجدار» بوون واتە ئەم پێوەرە لەگەڵ زانیارییەکانی ئەمڕۆ (نائارامیی ئەم دواییە، نائارامیی ناڕاستەوخۆ، دۆخی قەرز) نوێ بکرێتەوە، نەک بە تێکڕای چەند ساڵە.",
+      "دابەزینی چاوەڕوانکراو (Expected Shortfall) یان CVaR هەنگاوێک زیاتر دەڕوات: تێکڕای زیان لەو ڕۆژانەدا کە لە VaR خراپترن. هەر بۆیە هەستیارە بە کۆتایی دابەشبوونەکە و بۆ باشترکردنی پۆرتفۆلیۆ گونجاوترە.",
+      "چینی سێیەم، مەترسی مەرجداری سیستەمیکە: CoVaR دەپرسێت ئەگەر بەشێک (دامەزراوەیەک، سەرمایەیەک یان پۆزیسیۆنێک) لە تەنگژەدا بێت، مەترسی کۆی کۆمەڵەکە چەند دەگۆڕێت.",
+      "«ڕیسک بە خراپترین ڕۆژی مومکین بپێوە، نەک بە ڕۆژێکی ئاسایی؛ سەرمایەکان ڕۆژە ئاساییەکان نایانبەن.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: لە چەندکی خۆگۆڕ (Autoregressive Quantile) تا مەترسی سیستەمیک",
+     "t": [
+      "ئەنگڵ و مانگانلی (2004) لە Journal of Business & Economic Statistics مۆدێلی CAViaRیان ناساند: لەبری مۆدێلکردنی کۆی دابەشبوونی قازانج، گۆڕانی خۆکاری چەندک (VaR) بە تێپەڕبوونی کات بە جۆرێکی تایبەت لە پرۆسەی خۆگۆڕ دیاری دەکەن. ئەوان تاقیکردنەوەی چەندکی پویا (Dynamic Quantile)یان بۆ پێوانەکردنی گونجاویی مۆدێلەکە پێشنیار کرد.",
+      "راکافلار و ئوریاسف لە Journal of Risk ڕێگەیەک بۆ باشترکردن یان پارێزگاری مەترسی پۆرتفۆلیۆ پێشکەش کرد کە لەبری کەمکردنەوەی VaR، CVaR کەم دەکاتەوە و VaRیش هاوکات حیساب دەکات؛ حیسابەکانی زۆرجار دەبنە بەرنامەدانانی هێڵی یان ناهێڵی.",
+      "ئەچربی و تاشە (2002) نیشانیان دا زۆربەی پێناسەکانی دابەزینی چاوەڕوانکراو لە دابەشبوونە بەردەوامەکاندا دەگەنە ئەنجامی یەکسان، بەڵام لە دابەشبوونە پچڕپچڕەکاندا تایبەتمەندیی یەکگرتوویی (Coherence) لەوانەیە لەدەست بچێت؛ لە لایەکی ترەوە ES دەکرێت تەنانەت لەو حاڵەتانەشدا کە مەزەندەکارە باوەکانی VaR شکست دەهێنن، بە باشی مەزەندە بکرێت.",
+      "ئادریەن و برونەرمایەر (2016) لە American Economic Review پێوەری CoVaRیان وەک گۆڕانی VaRی سیستمی دارایی بە مەرجی تەنگژەی دامەزراوەیەک پێناسە کرد. وتارێکی کاری فیدراڵ ڕیزێڤ (1999)یش پێشنیاری کرد تاقیکردنەوەکانی قەیران لەبری ئەوەی لە دەرەوەی مۆدێلی مەترسی ئەنجام بدرێن، بە ئەگەرێکی دیاریکراو لە ناویاندا تێکەڵ بکرێن."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: بودجەی مەترسی پویا",
+     "t": [
+      "داخراوەی مەرجدار هەڵبژێرن: نائارامیی ناڕاستەوخۆ (وەک VIX بۆ S&P 500)، نائارامیی GARCH یان چەندکی ڕاستەوخۆی CAViaR. هەر کامیان بە جیا پاشتاقیکردنەوە (Backtest) بکەن.",
+      "سقفی مەترسی بەپێی ES پێناسە بکەن، نەک VaR؛ VaR هیچ شتێک لەبارەی قەبارەی زیان لە کۆتایی دابەشبوونەکەدا ناڵێت.",
+      "قەبارەی پۆزیسیۆن لە دابەشکردنی بودجەی ES بەسەر ESی سەدیی مەرجداردا بەدەست بهێنن؛ بە بەرزبوونەوەی مەترسی مەرجدار، قەبارەکە بە خۆکاری بچووک دەبێتەوە.",
+      "پشکی هەر پۆزیسیۆنێک لە مەترسی کۆتایی پۆرتفۆلیۆ بە لۆژیکی CoVaR بپێون: VaRی پۆرتفۆلیۆ بە مەرجی تەنگژەی ئەو پۆزیسیۆنە کەمی VaRی پۆرتفۆلیۆ لە دۆخی ئاساییدا.",
+      "تاقیکردنەوەی قەیران بە ئەگەری ئاشکرا لە نێو هەمان چوارچێوەدا دابنێن تا سیناریۆ توندەکان کێشی دیاریکراویان هەبێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: VaR و ESی مەرجدار لەگەڵ VIX",
+     "t": [
+      "هەنگاوی 1، نائارامیی ڕۆژانە: بە VIXی 17.0 و نزیککردنەوەی ڕەگی 252 ڕۆژی مامەڵەکردن بە 15.87، لادانی پێوانەیی ڕۆژانەی ناڕاستەوخۆ 1.0712 لەسەدە. بە VIXی نزیکەی 26 لە 10ی کانوونی یەکەمدا هەمان ژمارە 1.6383 لەسەد بوو؛ 1.53 هێندە.",
+      "هەنگاوی 2، VaR و ESی ئاسایی 99 لەسەد: بە کۆفیسیێنتی ستانداردی 2.326 بۆ VaR و 2.665 بۆ ES، ئەمڕۆ VaRی ڕۆژانە 2.4916 لەسەد و ESی ڕۆژانە 2.8547 لەسەدە. بۆ پۆرتفۆلیۆی خەیاڵی 1000000 دۆلاری، VaR دەبێتە 24916 و ES دەبێتە 28547 دۆلار. بە VIXی نزیکەی 26، VaR دەگەیشتە 3.8107 و ES دەگەیشتە 4.3661 لەسەد.",
+      "هەنگاوی 3، قەبارەی پویا: بە بودجەی ESی ڕۆژانەی خەیاڵی 20000 دۆلار، زۆرترین قەبارەی پۆزیسیۆن بۆ ئەمڕۆ نزیکەی 700599 دۆلارە، بەڵام لە دۆخی 10ی کانوونی یەکەمدا نزیکەی 458075 دۆلار بوو. هەمان یاسا، بەبێ هیچ پێشبینییەکی ئاراستە، لە ڕۆژە پڕکێشەکاندا قەرز (Leverage) بە خۆکاری دادەبەزێنێت.",
+      "هەنگاوی 4، بەراورد لەگەڵ پێوەری جێگیر: ئەگەر لەبری VIXی ئەمڕۆ لە تێکڕای 12 مانگەی نزیکەی 18.5 کەڵک وەربگیرایە، لادانی پێوانەیی ڕۆژانە دەبووە 1.1657 لەسەد؛ ژمارەیەک کە هەم لە 10ی کانوونی یەکەمدا مەترسییەکەی کەم مەزەندە دەکرد و هەم ئەمڕۆ بە زیاد مەزەندەی دەکات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "VIX نائارامیی ناڕاستەوخۆیە لەژێر پێوەری بێلایەنی مەترسی و بەزۆری لەگەڵ نائارامیی بەدیهاتوو یەکسان نییە؛ گریمانەی ئاسایی بوونیش کۆتایی دابەشبوونەکە بە کەم مەزەندە دەکات. هەر بۆیە CAViaR و ESی مێژوویی لە تەنیشتیدا پاشتاقیکردنەوە بکەن.",
+      "دابەزینی خێرای قەبارە لە ڕۆژە پڕکێشەکاندا ئەگەر هاوکات لە زۆربەی پۆرتفۆلیۆکاندا ڕووبدات، خۆی فرۆشتنی ناچاری دروست دەکات؛ دابەزینی 88 ملیار دۆلاری قەرزی متمانە لە تشرینی دووەمدا نموونەیەکی ئەم کاردانەوەیەیە.",
+      "پێوەری مەرجدار جێگرەوەی تاقیکردنەوەی قەیران نییە؛ سیناریۆ توندەکان دەبێت بە ئەگەری ئاشکرا بچنە نێو مۆدێلەکەوە. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "داخراوەی مەرجدار (نائارامیی ناڕاستەوخۆ، GARCH یان CAViaR)م دیاری کردووە و پاشتاقیکردنەوەم بۆ کردووە.",
+    "سقفی مەترسیم بەپێی دابەزینی چاوەڕوانکراو (ES) پێناسە کردووە.",
+    "قەبارەی پۆزیسیۆنم لە بودجەی ES و ESی مەرجدار حیساب کردووە.",
+    "پشکی هەر پۆزیسیۆنم لە مەترسی کۆتایی پۆرتفۆلیۆ پێوانە کردووە.",
+    "سیناریۆکانی قەیرانم بە ئەگەری ئاشکرا خستووەتە نێو مۆدێلەکەوە."
+   ],
+   "mistakes": [
+    "بەکارهێنانی تێکڕای نائارامیی چەند ساڵە لەبری نائارامیی مەرجداری ئەمڕۆ.",
+    "پشت بەستن بە VaR بەتەنیا و بێبایەخی بە قەبارەی زیان لە کۆتایی دابەشبوونەکەدا.",
+    "گریمانەی ئاسایی بوونی قازانج لە ڕۆژە پڕکێشەکاندا.",
+    "پشتگوێخستنی کاریگەریی کۆی دابەزینی قەرز لەسەر شلێتیی (Liquidity) بازاڕ."
+   ],
+   "terms": [
+    [
+     "Expected Shortfall (CVaR)",
+     "تێکڕای زیان لە خراپترین سەدی ڕۆژەکاندا، زیاتر لە ئاستی VaR."
+    ],
+    [
+     "CAViaR",
+     "مۆدێلێک کە خۆی چەندکی قازانج (VaR) وەک پرۆسەیەکی خۆگۆڕ دەبینێت و بە ڕێگرێسیۆنی چەندکی مەزەندەی دەکات."
+    ],
+    [
+     "CoVaR",
+     "VaRی کۆمەڵەیەک بە مەرجی ئەوەی یەکێک لە بەشەکانی لە تەنگژەدا بێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1607,5 +1779,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:00+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:08+00:00"
+  }
  }
 }

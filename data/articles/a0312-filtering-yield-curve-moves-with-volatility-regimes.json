@@ -383,6 +383,174 @@
      "نسبت تغییر مشاهده‌شده به نوسان مورد انتظار رژیم جاری برای جدا کردن سیگنال از نویز."
     ]
    ]
+  },
+  "en": {
+   "title": "Strategies for filtering yield curve movements with volatility regimes",
+   "dek": "A theoretical and practical guide to distinguishing signal from noise in the yield curve; by converting the MOVE index to a basis point threshold and comparing a single movement in a calm versus a turbulent regime.",
+   "sections": [
+    {
+     "h": "Context: 10-year yield around 5% and a nearly flat curve",
+     "t": [
+      "Following the Federal Reserve's 25 basis point rate hike in December, the U.S. yield curve has seen small but noisy movements. In the week ending December 11, the 10-year yield fell 13 basis points to 4.88%, and the 2-year yield dropped 5 basis points to 4.74%. The same report notes that retail sales data typically moves the 2-year and 10-year yields by about 3 basis points each.",
+      "On December 18, the 10-year yield closed at 4.98% and the 2-year at 4.81%. The 10-year yield in the site's data for 2026-12-21 is 5.02%, and the market, according to a Japanese bank report, has priced in an 80% probability of another 25 basis point hike on January 27, seeing the 10-year yield near the 5.00% level.",
+      "Meanwhile, equity volatility has subsided sharply: the VIX index closed at 17.0, with a weekly change of −30.92% and a monthly change of −52.63%. The question this article addresses is which curve movement is signal and which is noise in such a regime shift."
+     ]
+    },
+    {
+     "h": "Concept: Volatility-regime-dependent threshold",
+     "t": [
+      "Filtering curve movements means comparing every change in yield or spread not against a fixed number, but against the 'expected volatility of that specific regime.' The ratio of the change to the expected volatility creates a standard score (z-score). A 13 basis point move in a calm regime can be a significant event, while in a turbulent regime, it may merely be daily noise.",
+      "To measure the bond volatility regime, the MOVE index is the common benchmark; this index, sometimes called the 'bond VIX,' measures the implied volatility of yields from a basket of one-month over-the-counter options on 2, 5, 10, and 30-year bonds, rising from about 55 in late 2025 to 115 in early 2026. The same source emphasizes that the correlation between MOVE and VIX is imperfect and should not be treated as an independent signal.",
+      "“Volatility is the market disagreeing with itself; the murkier the future, the noisier the conversation.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Regimes in interest rates are real",
+     "t": [
+      "Ang and Bekaert, using data from the U.S., Germany, and the U.K., showed that regime-switching models outperform single-regime models out-of-sample, and that adding information on term spreads and international short-term rates improves regime classification; regimes in the U.S. align reasonably well with business cycles.",
+      "Dai, Singleton, and Yang, in an arbitrage-free term structure model with a Markov process, showed that the behavior of expected excess returns differs significantly between low-volatility and high-volatility regimes, and that the famous 'hump' of the curve is primarily a low-volatility regime phenomenon. Practical takeaway: interpret curvature movements with greater caution in a high-volatility regime.",
+      "Blyth, reviewing the findings of Litterman and Scheinkman, recalls that the first factor, i.e., parallel shift, explains on average 89.5% of yield changes, and the third factor can be interpreted as curvature. Therefore, the filter must first isolate the parallel component and then assess slope and curvature. Fleming, Kirby, and Ostdiek also showed that volatility-timing strategies, even accounting for estimation error and transaction costs, outperform static portfolios."
+     ]
+    },
+    {
+     "h": "Analytical framework: A three-step filter for the curve",
+     "t": [
+      "Step one, regime determination: Compare the MOVE level with its own historical range and consider any large weekly jump as a regime marker; for example, in September 2026, this index rose about 29.69% in one week.",
+      "Step two, conversion to basis points: Convert annual implied volatility to daily volatility by dividing by the square root of the number of trading days, and then to a weekly horizon by multiplying by the square root of the number of days.",
+      "Step three, thresholding: Consider only movements whose z-score exceeds a predetermined coefficient as signals, and define separate thresholds for slope and curvature.",
+      "On the day of data release, assess the movement against the typical reaction to that same data; a change equal to the normal reaction to retail sales provides no new information about the regime."
+     ]
+    },
+    {
+     "h": "Example on today's data: One movement, two interpretations",
+     "t": [
+      "Step 1, 2s10s spread: On December 18 it was 17 basis points, and on December 11 it was 14 basis points; the weekly change in slope is only 3 basis points, equal to the typical reaction to retail sales data.",
+      "Step 2, MOVE conversion: Assuming the conventional 252 trading days, the square root is about 15.87 (test: 15.87 × 15.87 = 251.9). If we take MOVE as annual volatility in basis points, at the 55 level, daily volatility is 3.47, and at the 115 level, it is 7.25 basis points.",
+      "Step 3, weekly horizon: The square root of 5 days is about 2.236 (test: 2.236 × 2.236 = 5.00). Weekly volatility in the calm regime is 7.76 and in the turbulent regime is 16.21 basis points.",
+      "Step 4, z-score of the 13 basis point drop in 10-year yield: In the calm regime it is 1.68, and in the turbulent regime it is 0.80. With a hypothetical threshold of 1.5, the signal limit in the calm regime is 11.64 and in the turbulent regime is 24.32 basis points; the same movement is a signal in the former and noise in the latter.",
+      "Step 5, intraday movement: On December 1, the 10-year yield went from 5.007% to 5.031% after data release, i.e., 2.4 basis points, which is even less than the daily volatility of the calm regime."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "MOVE is the implied volatility of a basket of maturities, not spread volatility; slope volatility is usually not equal to level volatility. Using it directly for a spread threshold, without separate estimation, makes the filter overly restrictive.",
+      "Regimes are identified with a lag, and the regime-switching model may not reproduce sample moments well. Use the fixed threshold with caution during regime transitions and verify the result with realized volatility data.",
+      "Also, the value of 1.5 for the threshold and the square-root-of-time conversion are simplifying assumptions; fat tails in the distribution of yield changes mean that large movements occur more often than this formula suggests. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have identified the bond volatility regime before interpreting any curve movement.",
+    "I have separated the parallel component from slope and curvature.",
+    "I have defined the signal threshold in terms of z-score rather than a fixed basis point number.",
+    "I have compared the movement on the data release day with the typical reaction to that same data.",
+    "I have a separate estimate for spread volatility."
+   ],
+   "mistakes": [
+    "Using a single fixed basis point threshold across all regimes.",
+    "Reading every small change in slope as the start of a curve steepening or flattening.",
+    "Equating VIX and MOVE for determining the bond regime.",
+    "Ignoring fat tails and the lag in regime identification."
+   ],
+   "terms": [
+    [
+     "MOVE Index",
+     "The implied volatility index of U.S. Treasury yields based on one-month options on several maturities."
+    ],
+    [
+     "Regime-Switching Model",
+     "A model that changes interest rate parameters among several hidden states with transition probabilities."
+    ],
+    [
+     "z-score Filter",
+     "The ratio of observed change to the expected volatility of the current regime to separate signal from noise."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی پاڵاوتنی جووڵەکانی چەماوە لەگەڵ ڕژێمەکانی گۆڕانکاری (نوسان)",
+   "dek": "ڕێبەرێکی تیۆری و پراکتیکی بۆ ناسینەوەی سیگناڵ لە نۆیز لە چەماوەی قازانجدا؛ بە گۆڕینی پێوەرەی MOVE بۆ ئاستی یەکەی بنەڕەتی (bp) و بەراوردکردنی جووڵەیەکی یەکەیی لە ڕژێمی ئارام و پڕکێشمەکێشدا.",
+   "sections": [
+    {
+     "h": "بستێنی بابەت: قازانجی دە ساڵە دەوروبەری 5 لەسەد و چەماوەیەکی نزیک بە تەخت",
+     "t": [
+      "دوای بەرزکردنەوەی چارەکێکی یەکەی سەدی ڕێژەی فیدراڵ ڕیزێڤ لە کانوونی یەکەمدا، چەماوەی قازانجی ئەمریکا جووڵەی بچووک بەڵام پڕدەنگەدەنگی هەبووە. لە هەفتەی کۆتاییهاتوو بە 11ی کانوونی یەکەم، قازانجی دە ساڵە 13 یەکەی بنەڕەتی دابەزی و گەیشتە 4.88 لەسەد و قازانجی دوو ساڵە 5 یەکەی بنەڕەتی کەم بووەوە و بوو بە 4.74 لەسەد. هەمان ڕاپۆرت بیردەخاتەوە کە داتای فرۆشی تاکەکەسی بەزۆری قازانجی دوو ساڵە و دە ساڵە هەر کامیان نزیکەی 3 یەکەی بنەڕەتی دەجووڵێنێت.",
+      "لە 18ی کانوونی یەکەمدا قازانجی دە ساڵە 4.98 لەسەد و دوو ساڵە 4.81 لەسەد داخرا. قازانجی دە ساڵە لە داتای سایتەکەدا لە 2026-12-21 بەرامبەر 5.02 لەسەد بوو و بازاڕ، بەپێی ڕاپۆرتی بانکێکی ژاپۆنی، 80 لەسەد ئەگەری بەرزکردنەوەی 25 یەکەی بنەڕەتی دیکەی لە 27ی کانوونی دووەمدا نرخاندووە و قازانجی دە ساڵە بە نزیک ئاستی 5.00 لەسەد دەبینێت.",
+      "هاوکات نوسانی پشکەکان بە توندی دابەزیوە: پێوەرەی VIX لە 17.0 یەکە داخرا، بە گۆڕانکاری هەفتانەی 30.92- لەسەد و گۆڕانکاری مانگانەی 52.63- لەسەد. پرسیاری ئەم وتارە ئەوەیە کە لەم جۆرە گۆڕانکارییەی ڕژێمدا، کام جووڵەی چەماوە سیگناڵە و کامەیان نۆیزە."
+     ]
+    },
+    {
+     "h": "چەمک: ئاستی گۆڕاو لەگەڵ ڕژێمی نوسان",
+     "t": [
+      "پاڵاوتنی جووڵەکانی چەماوە واتە هەر گۆڕانکارییەکی قازانج یان سپڕێد نەک بە ژمارەیەکی جێگیر، بەڵکو بە «نوسانی چاوەڕوانکراوی هەمان ڕژێم» بەراورد بکەین. ڕێژەی گۆڕانکاری بۆ نوسانی چاوەڕوانکراو، نمرەیەکی ستاندارد (z) دروست دەکات. جووڵەی 13 یەکەی بنەڕەتی لە ڕژێمی ئارامدا دەکرێت ڕووداوێکی واتادار بێت و لە ڕژێمی پڕکێشمەکێشدا تەنها نۆیزێکی ڕۆژانە بێت.",
+      "بۆ پێوانی ڕژێمی نوسانی قەرزەکان، پێوەرەی MOVE پێوەرێکی باوە؛ ئەم پێوەرە کە هەندێک جار بە «VIXی قەرزەکان» ناودەبرێت، نوسانی چاوەڕوانکراوی قازانج لە سەبەتەیەک لە بژاردەی (Option) مانگانەی دەرەوەی بۆرسە لەسەر قەرزەکانی 2، 5، 10 و 30 ساڵە دەپێوێت و لە نزیکەی 55 لە کۆتایی 2025 بۆ 115 لە سەرەتای 2026 گەیشت. هەمان سەرچاوە جەخت دەکاتەوە کە پەیوەندی نێوان MOVE و VIX ناتەواوە و نابێت وەک سیگناڵی سەربەخۆ سەیر بکرێت.",
+      "«هەڵبەزودابەز، ناکۆکیی بازاڕە لەگەڵ خۆیدا؛ تا داهاتوو تەمومژاویتر بێت، ئەم گفتوگۆیە پڕهەراتر دەبێت.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: ڕژێمەکان لە ڕێژەی سووددا ڕاستین",
+     "t": [
+      "ئەنگ و بێکەرت بە داتاکانی ئەمریکا، ئەڵمانیا و بەریتانیا نیشانیان دا مۆدێلەکانی گۆڕانی ڕژێم (Regime-Switching) لە دەرەوەی نموونە باشتر لە مۆدێلەکانی تاک-ڕژێمی پێشبینی دەکەن و زیادکردنی زانیاری سپڕێدی کاتی و ڕێژەی کورتخایەنی نێودەوڵەتی، پۆلێنکردنی ڕژێمەکان باشتر دەکات؛ ڕژێمەکان لە ئەمریکا لەگەڵ سووڕە بازرگانییەکاندا هاوئاهەنگییەکی گونجاویان هەیە.",
+      "دای، سینگڵتۆن و یانگ لە مۆدێلێکی پێکهاتەی کاتی بێ ئاربیتراژ بە پرۆسەی مارکۆڤ نیشانیان دا ڕەفتاری قازانجی زیادەی چاوەڕوانکراو لە ڕژێمەکانی کەم-نوسان و پڕ-نوساندا جیاوازییەکی بەرچاوی هەیە و «کۆڵەکە»ی بەناوبانگی چەماوەکە بەشێکی زۆری دیاردەی ڕژێمی کەم-نوسانە. پەیامی پراکتیکی: جووڵەکانی چەماوە لە ڕژێمی پڕ-نوساندا بە وریایی زیاترەوە لێک بدەنەوە.",
+      "بڵیس بە پێداچوونەوە بە دۆزراوەکانی لیتەرمان و شاینکمان بیردەخاتەوە کە هۆکاری یەکەم، واتە جووڵەی هاوتەریب، بە تێکڕا 89.5 لەسەدی گۆڕانکارییەکانی قازانج ڕوون دەکاتەوە و هۆکاری سێیەم دەکرێت وەک چەماوە لێک بدرێتەوە. کەواتە پاڵێوەرەکە دەبێت سەرەتا بەشە هاوتەریبەکە جیا بکاتەوە و پاشان لێژی و چەماوەکە بپێوێت. فلێمینگ، کێربی و ئۆستدیکیش نیشانیان دا ستراتیژییەکانی کاتدانانی نوسان، تەنانەت بە لەبەرچاوگرتنی هەڵەی خەمڵاندن و تێچووی مامەڵە، لە سەبەتە جێگیرەکان باشتر کار دەکەن."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پاڵێوەری سێ قۆناغی بۆ چەماوە",
+     "t": [
+      "قۆناغی یەکەم، دیاریکردنی ڕژێم: ئاستی MOVE لەگەڵ مەودای مێژوویی خۆیدا بەراورد بکە و هەر بازدانێکی هەفتانەی گەورە وەک نیشانەی ڕژێم دابنێ؛ بۆ نموونە، لە ئەیلوولی 2026 ئەم پێوەرە لە هەفتەیەکدا نزیکەی 29.69 لەسەد بەرز بووەوە.",
+      "قۆناغی دووەم، گۆڕین بۆ یەکەی بنەڕەتی: نوسانی ساڵانەی چاوەڕوانکراو بە دابەشکردن بەسەر ڕەگی دووجای ژمارەی ڕۆژانی مامەڵەکردن بۆ نوسانی ڕۆژانە و پاشان بە لێکدانی لە ڕەگی دووجای ژمارەی ڕۆژەکان بۆ ئاسۆی هەفتانە بگۆڕە.",
+      "قۆناغی سێیەم، ئاستدانان: تەنها ئەو جووڵانە بە سیگناڵ بزانە کە نمرەی zـەکەیان لە کۆفیسیێنتێکی پێشوەختە دیاریکراو زیاتر بێت و بۆ لێژی و چەماوە ئاستی جیاواز پێناسە بکە.",
+      "لە ڕۆژی بڵاوکردنەوەی داتاکەدا، جووڵەکە بە کاردانەوەی باو بۆ هەمان داتا بپێوە؛ گۆڕانکارییەکی هاوتەریب لەگەڵ کاردانەوەی ئاسایی بۆ فرۆشی تاکەکەسی، زانیاری تازە دەربارەی ڕژێمەکە نادات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: یەک جووڵە، دوو لێکدانەوە",
+     "t": [
+      "هەنگاوی 1، سپڕێدی دوو و دە ساڵە: لە 18ی کانوونی یەکەمدا بەرامبەر 17 یەکەی بنەڕەتی و لە 11ی کانوونی یەکەمدا بەرامبەر 14 یەکەی بنەڕەتی بوو؛ گۆڕانکاری هەفتانەی لێژی تەنها 3 یەکەی بنەڕەتییە، هاوتەریب لەگەڵ کاردانەوەی باو بۆ داتایەکی فرۆشی تاکەکەسی.",
+      "هەنگاوی 2، گۆڕینی MOVE: بە گریمانەی باوی 252 ڕۆژی مامەڵەکردن، ڕەگی دووجاکەی نزیکەی 15.87ـە (تاقیکردنەوە: 15.87 × 15.87 = 251.9). ئەگەر MOVE وەک نوسانی ساڵانە بە یەکەی بنەڕەتی وەربگرین، لە ئاستی 55 نوسانی ڕۆژانە 3.47 و لە ئاستی 115 بەرامبەر 7.25 یەکەی بنەڕەتی دەبێت.",
+      "هەنگاوی 3، ئاسۆی هەفتانە: ڕەگی دووجای 5 ڕۆژ نزیکەی 2.236ـە (تاقیکردنەوە: 2.236 × 2.236 = 5.00). نوسانی هەفتانە لە ڕژێمی ئارامدا 7.76 و لە ڕژێمی پڕکێشمەکێشدا 16.21 یەکەی بنەڕەتییە.",
+      "هەنگاوی 4، نمرەی zـی دابەزینی 13 یەکەی بنەڕەتی قازانجی دە ساڵە: لە ڕژێمی ئارامدا 1.68 و لە ڕژێمی پڕکێشمەکێشدا 0.80. بە ئاستی گریمانەیی 1.5، سنووری سیگناڵ لە ڕژێمی ئارامدا 11.64 و لە ڕژێمی پڕکێشمەکێشدا 24.32 یەکەی بنەڕەتییە؛ هەمان جووڵە لە یەکەمیاندا سیگناڵە و لە دووەمیاندا نۆیزە.",
+      "هەنگاوی 5، جووڵەی ناو ڕۆژ: لە 1ی کانوونی یەکەمدا قازانجی دە ساڵە دوای بڵاوکردنەوەی داتا لە 5.007 بۆ 5.031 لەسەد چوو، واتە 2.4 یەکەی بنەڕەتی، کە تەنانەت لە نوسانی ڕۆژانەی ڕژێمی ئارامیش کەمترە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "MOVE نوسانی چاوەڕوانکراوی سەبەتەیەک لە وادەکانە، نەک نوسانی سپڕێد؛ نوسانی لێژی بەزۆری لەگەڵ نوسانی ئاست یەکسان نییە. بەکارهێنانی ڕاستەوخۆی بۆ ئاستی سپڕێد، بەبێ خەمڵاندنی جیاواز، پاڵێوەرەکە زۆر توند دەکات.",
+      "ڕژێمەکان بە دواکەوتنەوە دەناسرێنەوە و مۆدێلی گۆڕانی ڕژێم ڕەنگە گێژاوەکانی نموونەکە بە باشی دووبارە دروست نەکاتەوە. ئاستی جێگیر لە کاتی گواستنەوەی ڕژێمدا بە وریاییەوە بەکار بهێنە و ئەنجامەکە بە داتای نوسانی بەدیهاتوو کۆنتڕۆڵ بکە.",
+      "هەروەها بڕی 1.5 بۆ ئاست و گۆڕینی ڕەگی دووجای کات گریمانەی ئاسانکارین؛ زنجیرە پانەکانی دابەشبوونی گۆڕانکارییەکانی قازانج واتە جووڵە گەورەکان زیاتر لەوەی ئەم فۆرموولە دەیڵێت ڕوو دەدەن. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕژێمی نوسانی قەرزەکانم پێش لێکدانەوەی هەر جووڵەیەکی چەماوە دیاری کردووە.",
+    "بەشە هاوتەریبەکەم لە لێژی و چەماوە جیا کردووەتەوە.",
+    "ئاستی سیگناڵم بەپێی نمرەی z و نەک ژمارەی جێگیری یەکەی بنەڕەتی پێناسە کردووە.",
+    "جووڵەی ڕۆژی بڵاوکردنەوەی داتام بە کاردانەوەی باو بۆ هەمان داتا بەراورد کردووە.",
+    "بۆ نوسانی سپڕێد خەمڵاندنی جیاوازم هەیە."
+   ],
+   "mistakes": [
+    "بەکارهێنانی ئاستێکی جێگیری یەکەی بنەڕەتی لە هەموو ڕژێمەکاندا.",
+    "خوێندنەوەی هەر گۆڕانکارییەکی بچووکی لێژی وەک دەستپێکی لێژبوون یان تەختبوونی چەماوە.",
+    "یەکگرتوو سەیرکردنی VIX و MOVE بۆ دیاریکردنی ڕژێمی قەرزەکان.",
+    "پشتگوێخستنی زنجیرە پانەکان و دواکەوتن لە ناسینەوەی ڕژێم."
+   ],
+   "terms": [
+    [
+     "MOVE Index",
+     "پێوەرەی نوسانی چاوەڕوانکراوی قازانجی قەرزە خەزێنەییەکانی ئەمریکا لەسەر بنەمای بژاردەی مانگانە لەسەر چەند وادەیەک."
+    ],
+    [
+     "Regime-Switching Model",
+     "مۆدێلێک کە پارامەترەکانی ڕێژەی سوود لە نێوان چەند دۆخێکی شاراوە بە ئەگەری گواستنەوە دەگۆڕێت."
+    ],
+    [
+     "z-score Filter",
+     "ڕێژەی گۆڕانکاری بینراو بۆ نوسانی چاوەڕوانکراوی ڕژێمی ئێستا بۆ جیاکردنەوەی سیگناڵ لە نۆیز."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1594,5 +1762,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:05:06+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:05:15+00:00"
+  }
  }
 }

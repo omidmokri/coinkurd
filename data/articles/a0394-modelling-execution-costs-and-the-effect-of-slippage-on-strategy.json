@@ -427,6 +427,186 @@
      "اسپرد خرید/نگهداری؛ آستانهٔ ورود سخت‌تر از آستانهٔ ماندن برای کاهش گردش."
     ]
    ]
+  },
+  "en": {
+   "title": "Modeling Execution Costs and the Impact of Slippage on Strategy Returns",
+   "dek": "A tutorial on quantifying execution costs: Learn how the bid-ask spread, market impact, and slippage convert a strategy's gross returns into net returns, and why turnover is the primary variable in this equation.",
+   "sections": [
+    {
+     "h": "Context: Holiday markets, wide spreads, and increased slippage",
+     "t": [
+      "According to site data, the S&P 500 index closed at 7349.16 on December 21, rising 5.22% over the week; simultaneously, the VIX volatility index reached 17.0 with a weekly change of -30.92%. Bitcoin also closed at 48033.77 USD on December 22, with a one-day jump of 6.63% and an annual change of -45.8%.",
+      "On such days, what is seen on the chart is not what is recorded in the account. The December 18 Trade Ideas report on low-volume holiday markets reminds us that as buyers and sellers decrease, the bid-ask spread widens and market orders are filled further from the price the trader observed; meaning higher slippage, especially in small-cap stocks.",
+      "The quantitative question of this article is: If a strategy is profitable on paper, what remains after deducting execution costs, and which parameter has the greatest impact?"
+     ]
+    },
+    {
+     "h": "Concept: Implementation shortfall and the three components of cost",
+     "t": [
+      "The benchmark for measuring execution cost is the implementation shortfall, introduced by André Perold in 1988: the difference between the decision price and the final execution price. This gap is decomposed into delay cost, execution cost, and opportunity cost (the portion of the order that was never executed).",
+      "Execution cost itself has two layers. The first layer is the half-spread: every market order pays at least half of the bid-ask spread. The second layer is market impact: a large order relative to trading volume moves the price against itself. Part of this impact is temporary and reverts after execution, while part is permanent and remains in the price. Slippage, in trader parlance, is the sum of these two layers relative to the observed price.",
+      "“A sandwich attack teaches that unguarded transparency is transparent to the hunter too; the slippage you allow is an invitation to whoever stands behind you.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: The 3/5 power, the efficient frontier, and the 50% turnover threshold",
+     "t": [
+      "Almgren and Chriss in the Journal of Risk defined the execution of portfolio orders as an optimization problem between volatility risk and the cost of temporary and permanent impact. The result is an efficient frontier of execution strategies: fast execution increases market impact, while slow execution increases price volatility risk. They also proposed liquidity-adjusted value-at-risk (L-VaR) to measure this trade-off.",
+      "Almgren et al. (2005), using data from 682,562 Citigroup trading desk orders from December 2001 to June 2003 (29,509 orders after filtering), directly estimated market impact. The estimated power of temporary impact was 0.600 with a standard error of 0.038, and the square-root model (1/2 power) was rejected at the 95% confidence level; therefore, they chose the 3/5 power. The temporary impact coefficient η was estimated at 0.142 and the permanent impact coefficient γ at 0.314.",
+      "Novy-Marx and Velikov (2016, Review of Financial Studies) tested a large number of return anomalies after transaction costs. Most anomalies with a monthly one-way turnover of less than 50% generated significant net spreads after costs, but few high-turnover strategies did. The most effective simple strategy was the \"buy/hold spread\": a stricter entry threshold than the exit threshold."
+     ]
+    },
+    {
+     "h": "Analytical framework: The net return equation",
+     "t": [
+      "Annual net return = Gross return − (Number of round trips per year × Cost per round trip). Cost per side of a trade = Half-spread + Temporary market impact.",
+      "Estimate temporary impact using the Almgren et al. form: η × daily volatility × (participation rate in daily volume to the power of 3/5). The participation rate is your order's share of trading volume during the execution interval.",
+      "Run the backtest twice: once with normal costs and once with low-volume market costs; the Trade Ideas report recommends reducing trade size when spreads are wide.",
+      "When designing rules, target turnover directly; Novy-Marx and Velikov's findings show that reducing turnover is more valuable than any marginal improvement in the signal.",
+      "Record the implementation shortfall after every trade to compare the backtest cost assumption with reality."
+     ]
+    },
+    {
+     "h": "Example using today's data: From gross return to net return",
+     "t": [
+      "Step 1, measuring implementation shortfall: In the Hasbrouck textbook example, the decision price is 22.00 and the average execution price is 22.10; the implementation shortfall is 0.10 units or 0.45% of the trade value.",
+      "Step 2, temporary market impact: Assume a trader on Bitcoin, which moved 6.63% yesterday, uses a hypothetical daily volatility of 3% as a base and their order is 3.125% of daily volume (hypothetical). Since 0.03125 is the fifth power of 0.5, its 3/5 power is 0.125. With η at 0.142, the temporary impact is 5.3 basis points (bp).",
+      "Step 3, round-trip cost: With a hypothetical half-spread of 2 basis points, the cost per side is 7.3 and the round-trip cost is 14.6 basis points.",
+      "Step 4, turnover impact: A hypothetical strategy with 50 full round trips per year (approximately weekly) and a hypothetical gross return of 12% incurs 730 basis points, or 7.3%, in annual costs, and its net return falls to 4.7%; about 61% of the gross return is lost in execution.",
+      "Step 5, Novy-Marx and Velikov threshold: A strategy with 50% monthly one-way turnover moves the portfolio 6 times a year and, at the same 14.6 basis points, costs 87.6 basis points; 12% of the weekly strategy's cost.",
+      "Step 6, holiday market: If the half-spread doubles to 4 basis points in 10 out of 50 hypothetical trades, the round-trip cost for those trades is 18.6 basis points and the additional annual cost is 40 basis points."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "The market impact model is estimated from US stock data; do not apply the η and γ coefficients to the crypto market or illiquid stocks without testing. The parameters in the example are hypothetical and only demonstrate the mechanism.",
+      "Execution cost is not constant: It rises on volatile days and in low-volume markets, exactly when strategies trade the most. A backtest that assumes a constant cost underestimates the risk.",
+      "Reducing costs through slower execution is not free; according to the Almgren and Chriss framework, lower costs come at the price of higher volatility risk and the probability of partial order non-execution. This is educational material, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Has the cost per side been separated into half-spread and market impact?",
+    "Has the order's participation rate in daily volume been calculated?",
+    "Has the backtest been repeated with a low-volume market cost scenario?",
+    "Has the strategy's annual turnover and the cost share of gross returns been reported?",
+    "Is the implementation shortfall of actual trades compared with the backtest assumption?"
+   ],
+   "mistakes": [
+    "Backtesting with closing prices and zero costs.",
+    "Assuming constant costs across all liquidity conditions.",
+    "Blindly using the square-root model, while evidence from Almgren et al. rejected it at the 95% confidence level.",
+    "Optimizing signals without regard for turnover and its resulting costs."
+   ],
+   "terms": [
+    [
+     "Implementation Shortfall",
+     "Implementation shortfall; the difference between the decision price and the final execution price, including delay, execution, and opportunity costs."
+    ],
+    [
+     "Market Impact",
+     "Market impact; price movement caused by the order itself, with temporary and permanent components."
+    ],
+    [
+     "Slippage",
+     "Slippage; the difference between the execution price and the price the trader saw when placing the order."
+    ],
+    [
+     "Buy/Hold Spread",
+     "Buy/hold spread; a stricter entry threshold than the exit threshold to reduce turnover."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلکردنی تێچووی جێبەجێکردن و کاریگەریی لغاو (Slippage) لەسەر قازانجی ستراتیژی",
+   "dek": "فێرکاریی پێوانەکردنی تێچووی جێبەجێکردن: فێربن چۆن اسپرد، کاریگەریی بازاڕ (Market Impact) و لغاو (Slippage) قازانجی بروتۆی ستراتیژییەک دەگۆڕن بۆ قازانجی نێت و بۆچی سووڕی مامەڵەکان، گۆڕاوی سەرەکیی ئەم هاوکێشەیەیە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بازاڕی پشووەکان، سپردی پان و لغاوی زیاتر",
+     "t": [
+      "بەپێی داتاکانی ماڵپەڕەکە، پێنوێنی S&P 500 لە ٢١ی کانوونی یەکەم لەسەر ٧٣٤٩.١٦ خاڵ داخرا و لە یەک هەفتەدا ٥.٢٢٪ بەرزبووەوە؛ هاوکات پێنوێنی گۆڕانکاریی VIX بە گۆڕانکاریی هەفتانەی -٣٠.٩٢٪ گەیشتە ١٧.٠. بیتکۆینیش لە ٢٢ی کانوونی یەکەم لەسەر ٤٨٠٣٣.٧٧ دۆلار داخرا؛ بە بازێکی ڕۆژانەی ٦.٦٣٪ و گۆڕانکاریی ساڵانەی -٤٥.٨٪.",
+      "لەو جۆرە ڕۆژانەدا، ئەوەی لەسەر نەخشەکە دەبینرێت لەگەڵ ئەوەی لە هەژماردا تۆمار دەکرێت یەک نییە. ڕاپۆرتی ١٨ی کانوونی یەکەمی Trade Ideas دەربارەی بازاڕە کەم‌قەبارەکانی پشووەکان بیردەخاتەوە کە بە کەمبوونەوەی کڕیار و فرۆشیار، مەودای نرخی کڕین و فرۆشتن (Bid-Ask Spread) پانتر دەبێت و فەرمانەکانی بازاڕ دوورتر لەو نرخەی کە مامەڵەکار بینیویەتی جێبەجێ دەبن؛ واتە لغاوی زیاتر، بەتایبەت لە پشکە بچووکەکاندا.",
+      "پرسیاری ئەم وتارە چەندێتییە: ئەگەر ستراتیژییەک لەسەر کاغەز قازانج‌بەخش بێت، دوای لێدەرکردنی تێچووی جێبەجێکردن چی لێ دەمێنێتەوە و کام پارامەتر زۆرترین کاریگەریی هەیە؟"
+     ]
+    },
+    {
+     "h": "چەمک: کەمیی جێبەجێکردن و سێ بەشی تێچوو",
+     "t": [
+      "پێوەری سەرەکیی پێوانەکردنی تێچووی جێبەجێکردن، کەمیی جێبەجێکردن (Implementation Shortfall)ە کە André Perold لە ١٩٨٨ خستیەڕوو: مەودای نێوان نرخی کاتی بڕیاردان و نرخی کۆتایی جێبەجێکردن. ئەم مەودایە دابەش دەبێت بۆ تێچووی دواکەوتن، تێچووی جێبەجێکردن و تێچووی هەل (ئەو بەشەی فەرمانەکە کە هەرگیز جێبەجێ نەبوو).",
+      "تێچووی جێبەجێکردن خۆی دوو چینە. چینی یەکەم نیوە-سپردە: هەر فەرمانێکی بازاڕ بەلایەنی کەمەوە نیوەی مەودای کڕین و فرۆشتن دەدات. چینی دووەم کاریگەریی بازاڕە: فەرمانی گەورە بەراورد بە قەبارەی مامەڵەکان، نرخ بە زیانی خۆی دەجووڵێنێت. بەشێک لەم کاریگەرییە کاتییە و دوای جێبەجێکردن دەگەڕێتەوە و بەشێکی هەمیشەییە و لە نرخدا دەمێنێتەوە. لغاو، لە زمانی مامەڵەکاراندا، هەمان کۆی ئەم دوو چینەیە بەراورد بە نرخی بینراو.",
+      "«هێرشی ساندویچی فێرمان دەکات کە ڕوونیی بێپارێزەر بۆ ڕاوچیش ڕوونە؛ ئەو لێخزانی نرخەی (Slippage) ڕێگەی پێ دەدەیت، بانگهێشتنامەیەکە بۆ ئەو کەسەی لە پشتتەوە وەستاوە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: توانای ٣/٥، سنووری کارا و ئاستەنگی سووڕی ٥٠٪",
+     "t": [
+      "Almgren و Chriss لە Journal of Risk جێبەجێکردنی فەرمانەکانی سەبەتەیان وەک کێشەی بەهێزکردنی نێوان مەترسیی گۆڕانکاری و تێچووی کاریگەریی کاتی و هەمیشەیی پێناسە کرد. ئەنجامەکەی سنووری کارایی لە ڕێگاکانی جێبەجێکردنە: جێبەجێکردنی خێرا کاریگەریی بازاڕ بەرز دەکاتەوە و جێبەجێکردنی هێواش مەترسیی گۆڕانکاریی نرخ. ئەوان هەروەها بەهای لەبەر مەترسیی ڕێکخراو بە نەختینەیی (L-VaR)یان بۆ پێوانەکردنی ئەم ئاڵوگۆڕە پێشنیار کرد.",
+      "Almgren و هاوکاران (٢٠٠٥) بە داتاکانی ٦٨٢,٥٦٢ فەرمانی مێزەکانی مامەڵەی Citigroup لە کانوونی یەکەمی ٢٠٠١ تا حوزەیرانی ٢٠٠٣ (دوای پاڵاوتن، ٢٩,٥٠٩ فەرمان) کاریگەریی بازاڕیان ڕاستەوخۆ خەمڵاند. توانای خەمڵێنراوی کاریگەریی کاتی ٠.٦٠٠ بە هەڵەی ٠.٠٣٨ بوو و مۆدێلی ڕەگی دووجا (توانای ١/٢) لە ئاستی متمانەی ٩٥٪ ڕەتکرایەوە؛ بۆیە توانای ٣/٥یان هەڵبژارد. کۆئێفیسیێنتی کاریگەریی کاتی η یەکسان بە ٠.١٤٢ و کۆئێفیسیێنتی کاریگەریی هەمیشەیی γ یەکسان بە ٠.٣١٤ خەمڵێنرا.",
+      "Novy-Marx و Velikov (٢٠١٦، Review of Financial Studies) ژمارەیەکی زۆری نائاساییبوونی قازانجیان دوای تێچووی مامەڵە تاقیکردەوە. زۆربەی ئەو نائاساییبوونانەی سووڕی یەک‌لایەنەی مانگانەیان کەمتر لە ٥٠٪ بوو، دوای تێچووش سپردی نێتی ماناداریان بەرهەم هێنا، بەڵام ژمارەیەکی کەم لە ستراتیژییە پڕسووڕەکان بەو شێوەیە بوون. کاریگەرترین ڕێکاری سادە، «سپردی کڕین/هێشتنەوە» بوو: ئاستەنگی چوونەژوورەوە سەختتر لە ئاستەنگی مانەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: هاوکێشەی قازانجی نێت",
+     "t": [
+      "قازانجی نێتی ساڵانە = قازانجی بروتۆ - (ژمارەی هات‌ودەر لە ساڵدا × تێچووی هەر هات‌ودەرێک). تێچووی هەر لایەکی مامەڵە = نیوە-سپرد + کاریگەریی کاتیی بازاڕ.",
+      "کاریگەریی کاتی بە فۆرمی Almgren و هاوکاران بخەمڵێنن: η × گۆڕانکاریی ڕۆژانە × (ڕێژەی بەشداریکردن لە قەبارەی ڕۆژانە بە توانای ٣/٥). ڕێژەی بەشداریکردن واتە پشکی فەرمانی ئێوە لە قەبارەی مامەڵەکان لە ماوەی جێبەجێکردندا.",
+      "بەک‌تێست دووجار جێبەجێ بکەن: جارێک بە تێچووی ئاسایی و جارێک بە تێچووی بازاڕی کەم‌قەبارە؛ ڕاپۆرتی Trade Ideas پێشنیار دەکات لە سپردی پاندا، قەبارەی مامەڵە بچووکتر بکرێتەوە.",
+      "لە دیزاینی یاساکاندا، سووڕ ڕاستەوخۆ بکەنە ئامانج؛ دۆزینەوەی Novy-Marx و Velikov نیشان دەدات کەمکردنەوەی سووڕ لە هەر باشترکردنێکی بچووک لە سیگناڵدا بەنرخترە.",
+      "کەمیی جێبەجێکردن دوای هەر مامەڵەیەک تۆمار بکەن تا گریمانەی تێچووی بەک‌تێست لەگەڵ واقیعدا بەراورد بکرێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لە قازانجی بروتۆوە تا قازانجی نێت",
+     "t": [
+      "هەنگاوی ١، پێوانەکردنی کەمیی جێبەجێکردن: لە نموونەی دەرسنامەی Hasbrouck، نرخی بڕیاردان ٢٢.٠٠ و نرخی مامناوەندی جێبەجێکردن ٢٢.١٠یە؛ کەمیی جێبەجێکردن یەکسان بە ٠.١٠ یەکە یان ٠.٤٥٪ بەهای مامەڵەکەیە.",
+      "هەنگاوی ٢، کاریگەریی کاتیی بازاڕ: گریمانە بکەن مامەڵەکارێک لەسەر بیتکۆین، کە دوێنێ ٦.٦٣٪ جووڵا، گۆڕانکاریی ڕۆژانەی گریمانەیی ٣٪ بکاتە بنەما و فەرمانەکەی ٣.١٢٥٪ قەبارەی ڕۆژانە بێت (گریمانەیی). چونکە ٠.٠٣١٢٥ یەکسان بە توانای پێنجەمی ٠.٥ە، توانای ٣/٥ەکەی یەکسان بە ٠.١٢٥ دەبێت. بە η یەکسان بە ٠.١٤٢، کاریگەریی کاتی یەکسان بە ٥.٣ یەکەی بنەما (bp)ە.",
+      "هەنگاوی ٣، تێچووی هات‌ودەر: بە نیوە-سپردی گریمانەیی ٢ یەکەی بنەما، تێچووی هەر لایەک ٧.٣ و تێچووی هات‌ودەر ١٤.٦ یەکەی بنەما دەبێت.",
+      "هەنگاوی ٤، کاریگەریی سووڕ: ستراتیژیی گریمانەیی بە ٥٠ هات‌ودەری تەواو لە ساڵدا (نزیکەی هەفتانە) و قازانجی بروتۆی گریمانەیی ١٢٪، ساڵانە ٧٣٠ یەکەی بنەما، واتە ٧.٣٪، تێچووی دەبێت و قازانجی نێتەکەی دەگاتە ٤.٧٪؛ نزیکەی ٦١٪ی قازانجی بروتۆ لە جێبەجێکردندا لەدەست دەچێت.",
+      "هەنگاوی ٥، ئاستەنگی Novy-Marx و Velikov: ستراتیژییەک بە سووڕی یەک‌لایەنەی مانگانەی ٥٠٪، لە ساڵدا ٦ جار سەبەتەکە دەجووڵێنێت و بە هەمان ١٤.٦ یەکەی بنەما، ٨٧.٦ یەکەی بنەما تێچووی دەبێت؛ ١٢٪ تێچووی ستراتیژیی هەفتانە.",
+      "هەنگاوی ٦، بازاڕی پشووەکان: ئەگەر نیوە-سپرد لە ١٠ مامەڵەی گریمانەیی لە ٥٠ مامەڵە بۆ ٤ یەکەی بنەما دوو هێندە ببێت، تێچووی هات‌ودەری ئەو مامەڵانە ١٨.٦ یەکەی بنەما و تێچووی زیادەی ساڵانە ٤٠ یەکەی بنەما دەبێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵانەی کە دەبێت لێیان بەدوور بن",
+     "t": [
+      "مۆدێلی کاریگەریی بازاڕ لە داتاکانی پشکی ئەمریکا خەمڵێنراوە؛ کۆئێفیسیێنتەکانی η و γ بەبێ تاقیکردنەوە مەگوازینەوە بۆ بازاڕی دراوی دیجیتاڵی یان پشکی کەم‌نەختینە. پارامەترەکانی نموونەکە گریمانەیین و تەنها سازوکارەکە نیشان دەدەن.",
+      "تێچووی جێبەجێکردن جێگیر نییە: لە ڕۆژە پڕگۆڕانکارییەکان و بازاڕی کەم‌قەبارەدا بەرز دەبێتەوە، بە وردی هەمان ئەو کاتەی کە ستراتیژییەکان زیاتر مامەڵە دەکەن. بەک‌تێستێک کە تێچووی جێگیر گریمانە بکات، مەترسییەکە کەمتر لە واقیع نیشان دەدات.",
+      "کەمکردنەوەی تێچوو بە جێبەجێکردنی هێواشتر بێبەرامبەر نییە؛ بەپێی چوارچێوەی Almgren و Chriss، تێچووی کەمتر بە نرخی مەترسیی گۆڕانکاریی زیاتر و ئەگەری جێبەجێنەبوونی بەشێک لە فەرمانەکە بەدەست دێت. ئەم بابەتە فێرکارییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئایا تێچووی هەر لایەک بۆ نیوە-سپرد و کاریگەریی بازاڕ دابەش کراوە؟",
+    "ئایا ڕێژەی بەشداریکردنی فەرمان لە قەبارەی ڕۆژانە ژمێردراوە؟",
+    "ئایا بەک‌تێست بە سیناریۆی تێچووی بازاڕی کەم‌قەبارەش دووبارە کراوەتەوە؟",
+    "ئایا سووڕی ساڵانەی ستراتیژی و پشکی تێچوو لە قازانجی بروتۆ ڕاپۆرت کراوە؟",
+    "ئایا کەمیی جێبەجێکردنی مامەڵە ڕاستەقینەکان لەگەڵ گریمانەی بەک‌تێست بەراورد دەکرێت؟"
+   ],
+   "mistakes": [
+    "بەک‌تێست بە نرخی کۆتایی و بەبێ هیچ تێچوویەک.",
+    "گریمانەی تێچووی جێگیر لە هەموو بارودۆخەکانی نەختینەییدا.",
+    "بەکارهێنانی کوێرانەی مۆدێلی ڕەگی دووجا، لە کاتێکدا بەڵگەکانی Almgren و هاوکاران لە ئاستی متمانەی ٩٥٪ ڕەتیان کردەوە.",
+    "بەهێزکردنی سیگناڵ بەبێ سەرنجدان بە سووڕ و تێچووی ناشی لێی."
+   ],
+   "terms": [
+    [
+     "Implementation Shortfall",
+     "کەمیی جێبەجێکردن؛ مەودای نرخی بڕیاردان لەگەڵ نرخی کۆتایی جێبەجێکردن، بە تێچووی دواکەوتن، جێبەجێکردن و هەلەوە."
+    ],
+    [
+     "Market Impact",
+     "کاریگەریی بازاڕ؛ جووڵانی نرخ ناشی لە خودی فەرمان، بە بەشی کاتی و هەمیشەییەوە."
+    ],
+    [
+     "Slippage",
+     "لغاو؛ جیاوازیی نرخی جێبەجێکردن لەگەڵ ئەو نرخەی کە مامەڵەکار کاتی تۆمارکردنی فەرمان بینیویەتی."
+    ],
+    [
+     "Buy/Hold Spread",
+     "سپردی کڕین/هێشتنەوە؛ ئاستەنگی چوونەژوورەوە سەختتر لە ئاستەنگی مانەوە بۆ کەمکردنەوەی سووڕ."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2113,5 +2293,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:22+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:28+00:00"
+  }
  }
 }

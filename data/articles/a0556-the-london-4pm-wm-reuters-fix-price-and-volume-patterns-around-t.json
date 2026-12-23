@@ -383,6 +383,184 @@
      "تمایل حرکت یک بازه به برگشت در بازهٔ بعد."
     ]
    ]
+  },
+  "en": {
+   "title": "4 PM London Fix (WM/Reuters): Price and Volume Pattern Around the Benchmark Window",
+   "dek": "Understand why currency prices exhibit unusual volatility and mean reversion around the 4 PM London benchmark rate, where end-of-month hedging flows originate, and how to estimate the order of magnitude of their impact on today's data.",
+   "sections": [
+    {
+     "h": "Context: The final monthly fixes of the year in the thin December market",
+     "t": [
+      "In the site data, the Dollar Index closed at 106.16 with a one-month return of 2.18%, while EUR/USD stood at 1.069 and GBP/USD at 1.2786, with one-month returns of -2.28% and -2.2%, respectively. Simultaneously, the S&P 500 has risen by 2.42% over the month.",
+      "The end of December is unique for the currency market in terms of order flow: FX market liquidity drops sharply in December, especially after December 15, and year-end portfolio rebalancing typically generates more dollar selling than buying; thus, the seasonal year-end decline of the dollar is more related to flows than fundamentals.",
+      "A large portion of these flows is executed within a short time window: the 4 PM London benchmark rate, known as WM/Reuters or WMR, which funds use for valuation and currency hedging."
+     ]
+    },
+    {
+     "h": "Concept: Benchmark rate, calculation window, and \"at the fix\" orders",
+     "t": [
+      "The Fix is a reference rate calculated from trades and prices within a short window around 4 PM London. A portfolio manager who wants their valuation to match a benchmark index places an \"execute at the fix\" order with a bank, and the bank executes this volume in the market during that window.",
+      "When one-sided orders are concentrated within a few minutes, the order flow itself becomes a price driver. Following the fining of multiple banks for trading behavior around the fix, the WMR benchmark calculation methodology was revised in the Financial Stability Board report.",
+      "EUR and GBP rates in the site data are taken from the European Central Bank's reference rate, not the WMR fix; these two reference rates differ in timing and calculation method, and for fix analysis, the data from that specific window must be used."
+     ]
+    },
+    {
+     "h": "Research Evidence: Unusual volatility and negative serial correlation around the fix",
+     "t": [
+      "Evans (2018) examined the price behavior of 21 currencies over a decade around the WMR fix window and showed that price changes in this interval exhibit extraordinary volatility and negative serial correlation; meaning part of the movement before the fix reverses afterward.",
+      "Melvin and Prins (2015), using the 4 PM London fix time as the moment of concentrated hedging trades, showed that stock market growth during the month predicts currency weakening before the end-of-month fix; a mechanism they termed the exchange rate \"hedging channel.\"",
+      "Evans and Lyons (2002) showed that order flow determines the exchange rate because it conveys information: their model for daily DEM/USD changes had an R-squared of over 60%, and every $1 billion of net dollar buying pushed the dollar price up by 0.5%.",
+      "Ito and Hashimoto (2006) confirmed the U-shaped pattern of intraday activity and volatility for Tokyo and London participants and showed a positive relationship between volatility and activity, and a negative relationship between the number of trades and the bid-ask spread; thus, volume concentration at the fix is usually accompanied by a tighter bid-ask spread but higher volatility."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Reading the price and volume pattern around the benchmark window",
+     "t": [
+      "Estimate the likely direction of end-of-month flows from monthly stock returns: growth in foreign stocks in a portfolio creates a need to sell that market's currency to maintain the hedge ratio.",
+      "Compare the movement before the fix with the movement after it; negative serial correlation means part of the movement before the window is temporary.",
+      "In the thin days of December, assume the price impact of each unit of order flow is larger than on normal days.",
+      "Isolate simultaneous events: for example, GBP/USD fell from around 1.2800 to near 1.2714 after the Bank of England decision at noon on December 18, then closed the day about 0.30% higher; such a move is not related to the fix."
+     ]
+    },
+    {
+     "h": "Example on today's data: Estimating end-of-month hedging flow and its price impact",
+     "t": [
+      "Step 1, Portfolio value growth: Assume foreign investors hold $100 billion in US stocks. With a 2.42% one-month growth in the S&P 500, the value of this portfolio has risen by $2.42 billion.",
+      "Step 2, Hedge adjustment: With a hypothetical 50% hedge ratio, these investors must sell about $1.21 billion more to maintain their hedge ratio; a large portion of this selling is executed at the end-of-month fix.",
+      "Step 3, Approximate price impact: If the historical Evans and Lyons coefficient, i.e., 0.5% per $1 billion, is applied approximately, the $1.21 billion selling pressure is about 0.605% on the dollar price. This coefficient comes from 1990s DEM/USD data and only indicates the order of magnitude.",
+      "Step 4, Translation to EUR/USD: A 0.605% decline in the dollar price brings EUR/USD from 1.069 to about 1.0755, which is about 65 pips. Given the negative serial correlation around the fix, part of such a move may reverse after the window.",
+      "Step 5, Comparison with the month's trend: This hypothetical pressure is small against the -2.28% one-month return of the euro, but because it is concentrated in a few minutes, it can create a significant portion of the daily movement within that window; its ratio to the monthly movement is about 26.5%."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The direction of end-of-month flows is not always predictable; actual portfolio holdings, hedge ratios, and order execution times are hidden from the outside, and banks' general estimates also differ from one another.",
+      "In the thin December market, the bid-ask spread and price slippage can be higher than normal, and pre-fix movements are accompanied by extraordinary volatility.",
+      "The price impact coefficient in the example is from another era and is only an approximation for today. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Examine the monthly returns of stock markets before the end-of-month fix.",
+    "Identify the source of the benchmark rate you are using for your analysis.",
+    "Measure the movement before and after the fix window separately.",
+    "Separate simultaneous news events from the fix impact.",
+    "Assume higher execution costs in the thin weeks of the year-end."
+   ],
+   "mistakes": [
+    "Equating the ECB reference rate with the WMR fix.",
+    "Generalizing a price impact coefficient from one period to all market conditions.",
+    "Assuming complete persistence of price movement within the fix window.",
+    "Ignoring the decline in liquidity in the second half of December."
+   ],
+   "terms": [
+    [
+     "WM/Reuters Fix",
+     "The 4 PM London benchmark rate for portfolio valuation and benchmark order execution."
+    ],
+    [
+     "Order Flow",
+     "Net buy orders minus sell orders that convey information and price pressure."
+    ],
+    [
+     "Hedging Channel",
+     "The impact of stock portfolio currency hedge adjustments on the exchange rate."
+    ],
+    [
+     "Negative Serial Correlation",
+     "The tendency of a movement in one interval to reverse in the next interval."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "دیاریکردنی کاتژمێر 4ی لەندەن (WM/Reuters): نەخشی نرخ و قەبارە لە دەوروبەری پەنجەرەی بنچمارک",
+   "dek": "تێبگە لەوەی بۆچی نرخی دراوەکان لە دەوروبەری نرخی بنچینەیی کاتژمێر 4ی لەندەن نوسانی نائاسایی و گەڕانەوەی نرخ نیشان دەدەن، ڕۆیشتنی پاراستنی ریسکی کۆتایی مانگ لە کوێوە دێت و چۆن دەکرێت قەبارەی کاریگەرییەکەی لەسەر داتای ئەمڕۆ مەزەندە بکرێت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: کۆتا نرخە بنچینەییەکانی مانگانەی ساڵ لە بازاڕی لاوازی دیسەمبەردا",
+     "t": [
+      "لە داتای ماڵپەڕەکەدا، پێوەرەی دۆلار لەسەر 106.16 بە قازانجی مانگانەی 2.18٪ داخراوە و یۆرۆ بەرامبەر دۆلار لەسەر 1.069 و پاوەند بەرامبەر دۆلار لەسەر 1.2786، بە ڕیزبەندی بە قازانجی مانگانەی -2.28٪ و -2.2٪ وەستاون. هاوکات S&P 500 لە ماوەی یەک مانگدا 2.42٪ گەشەی کردووە.",
+      "کۆتایی دیسەمبەر بۆ بازاڕی دراو لە ڕووی ڕۆیشتنی فەرمانەکانەوە تایبەتە: نەقدینەی بازاڕی دراو لە دیسەمبەردا، بەتایبەت دوای 15ی دیسەمبەر، بە توندی کەم دەبێتەوە و ڕێکخستنەوەی سەبەتەکان لە کۆتایی ساڵدا بەزۆری فرۆشتنی دۆلار زیاتر لە کڕینی دروست دەکات؛ هەر بۆیە دابەزینی وەرزیی دۆلار لە کۆتایی ساڵدا زیاتر پەیوەندی بە ڕۆیشتنەکانەوە هەیە نەک بنەماکان.",
+      "بەشێکی گەورەی ئەم ڕۆیشتنانە لە پەنجەرەیەکی کاتی کورتدا جێبەجێ دەکرێت: نرخی بنچینەیی کاتژمێر 4ی پاشنیوەڕۆی لەندەن کە بە ناوی WM/Reuters یان WMR ناسراوە و سندوقەکان هەڵسەنگاندن و پاراستنی ریسکی دراوی خۆیانی پێ ئەنجام دەدەن."
+     ]
+    },
+    {
+     "h": "چەمک: نرخی بنچینەیی، پەنجەرەی ژمێرکاری و فەرمانەکانی «لە فیکس»",
+     "t": [
+      "فیکس (Fix) نرخێکی بنچینەییە کە لە مامەڵەکان و نرخەکانی پەنجەرەیەکی کورت لە دەوروبەری کاتژمێر 4ی پاشنیوەڕۆی لەندەن هەژمار دەکرێت. بەڕێوەبەری سەبەتەیەک کە دەیەوێت هەڵسەنگاندنەکەی لەگەڵ پێوەرەی بنچینەیی یەک بێت، فەرمانی «جێبەجێکردن لە فیکس» بە بانک دەدات و بانک ئەم قەبارەیە لە هەمان پەنجەرەدا لە بازاڕدا جێبەجێ دەکات.",
+      "کاتێک فەرمانە یەک ئاڕاستەییەکان لە چەند خولەکێکدا چڕ دەبنەوە، ڕۆیشتنی فەرمان (Order Flow) خۆی دەبێتە هۆکاری نرخ. دوای سزادانی بانکەکان بەهۆی ڕەفتاری مامەڵەکردن لە دەوروبەری فیکس، شێوازی هەژمارکردنی نرخە بنچینەییەکانی WMR لە ڕاپۆرتی دەستەی سەقامگیری دارایی پێداچوونەوەی بۆ کرا.",
+      "نرخەکانی یۆرۆ و پاوەند لە داتای ماڵپەڕەکەدا لە نرخی بنچینەیی بانکی ناوەندی ئەوروپاوە وەرگیراون، نەک لە فیکسی WMR؛ ئەم دوو نرخە بنچینەییە لە کات و شێوازی هەژمارکردندا جیاوازن و بۆ شیکاری فیکس دەبێت داتای هەمان پەنجەرە بەکار بهێنرێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: نوسانی نائاسایی و پەیوەندی زنجیرەیی نەرێنی لە دەوروبەری فیکس",
+     "t": [
+      "ئیڤانز (2018) ڕەفتاری نرخی 21 دراوی لە ماوەی دەیەیەک لە دەوروبەری پەنجەرەی فیکسی WMR لێکۆڵینەوە لێ کرد و نیشانی دا گۆڕانکارییەکانی نرخ لەم ماوەیەدا نوسانێکی نائاسایی و پەیوەندی زنجیرەیی نەرێنییان هەیە؛ واتە بەشێک لە جووڵەی پێش فیکس دوای ئەو دەگەڕێتەوە.",
+      "مێلڤین و پرینز (2015) بە بەکارهێنانی کاتی فیکسی کاتژمێر 4ی لەندەن وەک ساتی چڕبوونەوەی مامەڵە پارێزەکان، نیشانیان دا گەشەی بازاڕی پشک لە درێژایی مانگدا، لاوازبوونی دراو پێش فیکسی کۆتایی مانگ پێشبینی دەکات؛ میکانیزمێک کە ناویان لێنا «کەناڵی پاراستنی ریسک»ی نرخی دراو.",
+      "ئیڤانز و لاینز (2002) نیشانیان دا ڕۆیشتنی فەرمان دیاریکەری نرخی دراوە، چونکە زانیاری دەگوازێتەوە: مۆدێلەکەیان بۆ گۆڕانکارییە ڕۆژانەکانی مارک بەرامبەر دۆلار، کۆفیسیێنتی دیاریکەری سەرووی 60٪ی هەبوو و هەر 1 ملیار دۆلار کڕینی پوختی دۆلار، نرخی دۆلاری 0.5٪ بەرز دەکردەوە.",
+      "ئیتۆ و هاشیمۆتۆ (2006) نەخشی U شێوەی چالاکی و نوسانی ناو ڕۆژ بۆ چالاکوانانی تۆکیۆ و لەندەن پشتڕاست کردەوە و پەیوەندی ئەرێنی نوسان لەگەڵ چالاکی و پەیوەندی نەرێنی ژمارەی مامەڵەکان لەگەڵ مەودای کڕین و فرۆشتنیان نیشان دا؛ کەواتە چڕبوونەوەی قەبارە لە فیکسدا بەزۆری لەگەڵ مەودای کڕین و فرۆشتنی کەمتر بەڵام نوسانی زیاتر هاوڕێیە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: خوێندنەوەی نەخشی نرخ و قەبارە لە دەوروبەری پەنجەرەی بنچینەیی",
+     "t": [
+      "ئاراستەی ئەگەری ڕۆیشتنی کۆتایی مانگ لە قازانجی مانگانەی پشکەکان مەزەندە بکەن: گەشەی پشکە بیانییەکان لە سەبەتەکەدا، پێویستی فرۆشتنی دراوی ئەو بازاڕە بۆ پاراستنی ڕێژەی پاراستنی ریسک دروست دەکات.",
+      "جووڵەی پێش فیکس لەگەڵ جووڵەی دوای ئەو بەراورد بکەن؛ پەیوەندی زنجیرەیی نەرێنی واتە بەشێک لە جووڵەی پێش پەنجەرەکە کاتییە.",
+      "لە ڕۆژە لاوازەکانی دیسەمبەردا، کاریگەری نرخی هەر یەکەیەک لە ڕۆیشتنی فەرمان بە گەورەتر لە ڕۆژە ئاساییەکان دابنێن.",
+      "ڕووداوە هاوکاتەکان جیا بکەنەوە: بۆ نموونە پاوەند بەرامبەر دۆلار دوای بڕیاری بانکی ئینگلتەرا لە نیوەڕۆی 18ی دیسەمبەر لە نزیکەی 1.2800 تا نزیک 1.2714 دابەزی و پاشان ڕۆژەکەی بە نزیکەی 0.30٪ بەرزتر داخست؛ جووڵەیەکی لەم شێوەیە پەیوەندی بە فیکسەوە نییە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: مەزەندەی ڕۆیشتنی پاراستنی ریسکی کۆتایی مانگ و کاریگەری نرخەکەی",
+     "t": [
+      "هەنگاوی 1، گەشەی بەهای سەبەتە: گریمان وەبەرهێنەرانی بیانی 100 ملیار دۆلار پشکی ئەمریکییان هەیە. بە گەشەی مانگانەی 2.42٪ی S&P 500، بەهای ئەم سەبەتەیە 2.42 ملیار دۆلار بەرز بووەتەوە.",
+      "هەنگاوی 2، ڕێکخستنی پاراستنی ریسک: بە ڕێژەی پاراستنی ریسکی گریمانەیی 50٪، ئەم وەبەرهێنەرانە دەبێت نزیکەی 1.21 ملیار دۆلار زیاتر بفرۆشن تا ڕێژەی پاراستنی ریسکی خۆیان بپارێزن؛ بەشێکی زۆری ئەم فرۆشتنە لە فیکسی کۆتایی مانگدا جێبەجێ دەکرێت.",
+      "هەنگاوی 3، کاریگەری نرخی مەزەندەکراو: ئەگەر کۆفیسیێنتی مێژوویی ئیڤانز و لاینز، واتە 0.5٪ بۆ هەر 1 ملیار دۆلار، بە شێوەیەکی مەزەندەکراو بەکار بهێنرێت، فشاری فرۆشتنی 1.21 ملیار دۆلاری نزیکەی 0.605٪ لەسەر نرخی دۆلارە. ئەم کۆفیسیێنتە لە داتای دەیەی 1990ی مارک بەرامبەر دۆلار هاتووە و تەنها ڕیزبەندی قەبارە نیشان دەدات.",
+      "هەنگاوی 4، وەرگێڕان بۆ یۆرۆ بەرامبەر دۆلار: دابەزینی 0.605٪ی نرخی دۆلار، یۆرۆ بەرامبەر دۆلاری 1.069 دەگەیەنێتە نزیکەی 1.0755، واتە نزیکەی 65 پیپ. بە لەبەرچاوگرتنی پەیوەندی زنجیرەیی نەرێنی لە دەوروبەری فیکس، بەشێک لە جووڵەیەکی لەم شێوەیە دوای پەنجەرەکە ڕەنگە بگەڕێتەوە.",
+      "هەنگاوی 5، بەراورد لەگەڵ ڕەوتی مانگ: ئەم فشارە گریمانەییە بەرامبەر بە قازانجی مانگانەی -2.28٪ی یۆرۆ بچووکە، بەڵام چونکە لە چەند خولەکێکدا چڕ دەبێتەوە، دەتوانێت لە هەمان پەنجەرەدا بەشێکی بەرچاوی جووڵەی ڕۆژانە دروست بکات؛ ڕێژەکەی بەرامبەر بە جووڵەی مانگانە نزیکەی 26.5٪ە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی ریسک و هەڵانێک کە دەبێت لێیان بەدوور بن",
+     "t": [
+      "ئاراستەی ڕۆیشتنی کۆتایی مانگ هەمیشە پێشبینی ناکرێت؛ بوونی ڕاستەقینەی سەبەتەکان، ڕێژەکانی پاراستنی ریسک و کاتی جێبەجێکردنی فەرمانەکان بۆ دەرەوە شاراوەیە و مەزەندە گشتییەکانی بانکەکانیش لەگەڵ یەکدا جیاوازییان هەیە.",
+      "لە دیسەمبەری لاوازدا، مەودای کڕین و فرۆشتن و خلیسکانی نرخ دەتوانێت لە ئاسایی زیاتر بێت و جووڵەکانی پێش فیکس بە نوسانی نائاسایی هاوڕێیە.",
+      "کۆفیسیێنتی کاریگەری نرخی نموونەکە لە سەردەمێکی ترە و بۆ ئەمڕۆ تەنها مەزەندەیە. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "قازانجی مانگانەی بازاڕەکانی پشک پێش فیکسی کۆتایی مانگ تاوتوێ بکەن.",
+    "سەرچاوەی نرخی بنچینەیی کە پێی شیکاری دەکەن دیاری بکەن.",
+    "جووڵەی پێش و دوای پەنجەرەی فیکس بە جیا هەڵسەنگێنن.",
+    "ڕووداوە هەواڵییە هاوکاتەکان لە کاریگەری فیکس جیا بکەنەوە.",
+    "لە هەفتە لاوازەکانی کۆتایی ساڵدا تێچووی جێبەجێکردن بە بەرزتر دابنێن."
+   ],
+   "mistakes": [
+    "یەکخستنی نرخی بنچینەیی بانکی ناوەندی ئەوروپا لەگەڵ فیکسی WMR.",
+    "گشتاندنی کۆفیسیێنتی کاریگەری نرخی سەردەمێک بۆ هەموو بارودۆخەکانی بازاڕ.",
+    "گریمانەی سەقامگیری تەواوی جووڵەی نرخ لە پەنجەرەی فیکسدا.",
+    "پشتگوێخستنی کەمبوونەوەی نەقدینە لە نیوەی دووەمی دیسەمبەردا."
+   ],
+   "terms": [
+    [
+     "WM/Reuters Fix",
+     "نرخی بنچینەیی کاتژمێر 4ی پاشنیوەڕۆی لەندەن بۆ هەڵسەنگاندنی سەبەتەکان و جێبەجێکردنی فەرمانە بنچینەییەکان."
+    ],
+    [
+     "Order Flow",
+     "پوختی فەرمانەکانی کڕین کەمکردنەوەی فرۆشتن کە زانیاری و فشاری نرخ دەگوازێتەوە."
+    ],
+    [
+     "Hedging Channel",
+     "کاریگەری ڕێکخستنی پاراستنی ریسکی دراوی سەبەتەکانی پشک لەسەر نرخی دراو."
+    ],
+    [
+     "Negative Serial Correlation",
+     "ئارەزووی جووڵەی ماوەیەک بۆ گەڕانەوە لە ماوەی دواتردا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2101,5 +2279,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:03+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:08+00:00"
+  }
  }
 }

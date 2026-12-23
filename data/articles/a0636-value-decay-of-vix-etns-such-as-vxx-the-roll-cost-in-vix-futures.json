@@ -360,6 +360,172 @@
      "تفاوت میان نوسان ضمنی قیمت‌گذاری‌شده و نوسان تحقق‌یافتهٔ مورد انتظار؛ پاداشی که فروشندهٔ بیمهٔ نوسان دریافت می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Value Erosion of VIX ETNs like VXX: Roll Yield in VIX Futures Contango",
+   "dek": "Quantifying Roll Yield: Learn why a product like VXX, which rolls first-month futures to the second-month daily, loses value in a contango curve even with a constant VIX, and calculate this erosion step-by-step using December 2026 data and a hypothetical curve.",
+   "sections": [
+    {
+     "h": "Context: VIX Return to 17 After November Peak",
+     "t": [
+      "The VIX index closed at approximately 26 on December 10, with a 26.5% jump from the previous session, and its recent peak was near 36 on November 20. However, according to FRED data, the VIX was 25.40 on December 15 and 17.00 on December 21, which is below the 12-month average of approximately 18.5. On the same day, the S&P 500 closed at 7349.16 units, and the weekly VIX change is recorded at -30.92% in the site data.",
+      "The CFTC Commitments of Traders report for December 14 shows that non-commercial traders in VIX futures are net short in volatility with 75,514 long contracts and 98,762 short contracts; total open interest is 322,858 contracts. When the market calms and the futures curve returns to its normal upward slope, the value erosion of long-volatility products becomes the primary issue again."
+     ]
+    },
+    {
+     "h": "Concept: Daily Roll and the Nature of Contango Cost",
+     "t": [
+      "VXX is an Exchange-Traded Note (ETN) that tracks the S&P 500 VIX Short-Term Futures index, not the VIX itself. This index rolls a portion of the position from the first-month contract to the second-month contract daily so that its weighted average maturity always remains one month.",
+      "Contango means the further contract is more expensive than the nearer contract; this is the normal state of the VIX curve during calm periods. Over time, each futures contract converges toward the spot VIX. Thus, the long position holder is constantly buying the more expensive contract and witnessing its decline to a lower level. This difference is the \"roll yield,\" and it is paid even if the VIX does not change at all.",
+      "In other words, the slope of the curve is the price of insurance: the volatility buyer pays a premium to protect against a crash, and the volatility seller receives it. The erosion of VXX reflects this variance risk premium, not a technical flaw."
+     ]
+    },
+    {
+     "h": "Research Evidence: Negative Premium, Slope Meaning, and Insurance Value",
+     "t": [
+      "Eraker and Wu (2017) in the Journal of Financial Economics examined the returns of VIX futures, VIX ETNs, and variance swaps and documented a significant negative return premium for these assets; they showed with an equilibrium model that this negative return is consistent with risk pricing.",
+      "Johnson (2017) showed that the shape of the VIX term structure provides information about the price of variance risk, not expected VIX changes; meaning the expectations hypothesis is rejected. The second component or \"SLOPE\" predicts the excess return of VIX futures at all maturities. Therefore, contango should not be interpreted as a forecast of a VIX increase.",
+      "Robert Whaley, the designer of the VIX, warned in a study for the Journal of Portfolio Management that VIX products are \"almost guaranteed\" to lose money in the long run, and his educational recommendation was to focus on mid-term products rather than short-term ones. Conversely, the CISDM study on the 2008 crisis showed that adding 10% VIX futures to a portfolio reduced the maximum drawdown from -32% to -14%; the insurance value is real, but it comes at a cost."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Measuring Roll Cost Before Holding",
+     "t": [
+      "Step 1: Calculate the distance from spot VIX to the first-month contract and the slope from the first-month to the second-month separately; the latter is what the short-term index pays each month.",
+      "Step 2: Convert the monthly slope to approximate monthly erosion; assuming the curve remains constant, the one-month position slides from the second-month price to the first-month price each month.",
+      "Step 3: Compound the monthly erosion to obtain the annual holding cost and compare it with your protective objective.",
+      "Step 4: Read market positioning from the CFTC report; a large net short position of non-commercial traders at the moment of a shock can lead to forced covering and a curve spike."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: Erosion in a Hypothetical Curve",
+     "t": [
+      "Speculator Position: The net non-commercial position is -23,248 contracts, which is about 7.20% of total open interest.",
+      "Hypothetical Curve: Spot VIX 17.00 (data) and assume the first-month contract is 18.0 and the second-month is 19.5. The first-month premium relative to spot is about 5.88% and the slope from first to second month is about 8.33%.",
+      "Monthly Erosion: If the curve remains constant, a position that buys at 19.5 in a one-month maturity today will reach 18.0 a month later; meaning about -7.69% per month. With a hypothetical cycle of 20 trading days, the index moves about 5% of the weight from the first month to the second month each day.",
+      "Compounding: The monthly factor of 0.9231 reaches about 0.3828 in 12 months; meaning a hypothetical $10,000 capital in a constant curve reaches about $3,828 after one year and a loss of nearly 61.72%, without the VIX having changed.",
+      "This number is the theoretical ceiling in a constant curve; in reality, the curve changes, and in volatility spikes, such as the VIX move to 26 on December 10, the product may yield a large short-term profit. The point is that the basis for comparison is the holding cost during calm days."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "VXX is not a long-term holding instrument; the negative premium documented by Eraker and Wu means the expected return of a long-volatility position is negative, and its value only appears during short periods of shock.",
+      "The short side is also dangerous: a large net short position in VIX futures during a sudden shock can lead to a curve spike and heavy losses; the peak near 36 on November 20 is a reminder of this range.",
+      "Do not consider contango a forecast of a VIX rise and quantify the roll cost before any protective use. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Before holding, calculate the slope of the first-month to second-month VIX futures.",
+    "Convert the monthly slope to monthly and compounded annual erosion.",
+    "Note that the product tracks the futures index, not the spot VIX.",
+    "Read the net position of non-commercial traders in the CFTC report.",
+    "Limit and document the protective holding period in advance."
+   ],
+   "mistakes": [
+    "Expecting that VXX will return to the same previous price when the VIX returns to the same previous level.",
+    "Interpreting contango as a forecast of increased volatility.",
+    "Long-term holding of a short-term VIX product as permanent portfolio insurance.",
+    "Ignoring the risk of a curve spike when selling volatility during calm periods."
+   ],
+   "terms": [
+    [
+     "Contango (کانتانگو)",
+     "A situation in which the price of the further futures contract is higher than the nearer contract; the normal state of the VIX curve during calm periods."
+    ],
+    [
+     "Roll Cost (هزینهٔ رول)",
+     "The loss that arises from the continuous replacement of a cheaper contract with a more expensive one and its convergence to the spot price."
+    ],
+    [
+     "Variance Risk Premium (صرف ریسک واریانس)",
+     "The difference between priced-in implied volatility and expected realized volatility; the reward that the volatility insurance seller receives."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "خواردنەوەی بەهای ETNەکانی VIX وەک VXX: تێچووی ڕۆڵ لە کانتانگۆی گرێبەستەکانی داهاتووی VIX",
+   "dek": "فێرکاریی پێوانەکردنی تێچووی ڕۆڵ: فێربن بۆچی بەرهەمێکی وەک VXX کە هەموو ڕۆژێک گرێبەستی مانگی یەکەم دەگوازێتەوە بۆ مانگی دووەم، لە چەماوەی کانتانگۆدا تەنانەت لەگەڵ جێگیریی VIXیشدا بەها لەدەست دەدات، و ئەم داخورانە بە بەکارهێنانی داتای کانوونی یەکەمی 2026 و چەماوەیەکی گریمانەیی بە شێوەی هەنگاو بە هەنگاو حیساب بکەن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: گەڕانەوەی VIX بۆ ئاستی 17 دوای بەرزبوونەوەی کانوونی دووەم",
+     "t": [
+      "پێنوێنی VIX لە ڕۆژی 10ی کانوونی یەکەم لە دەوروبەری 26 داخرا، بە بازدانێکی 26.5 لەسەدی بەراورد بە دانیشتنی پێشوو، و بەرزترین ئاستی ئەم دواییەی نزیکەی 36 بوو لە 20ی کانوونی دووەمدا. بەڵام بەپێی داتای FRED، VIX لە 15ی کانوونی یەکەم 25.40 و لە 21ی کانوونی یەکەم 17.00 بوو؛ واتە خوار تێکڕای 12 مانگەی نزیکەی 18.5. لە هەمان ڕۆژدا S&P 500 لە 7349.16 خاڵ داخرا و گۆڕانی هەفتانەی VIX لە داتای ماڵپەڕەکەدا -30.92 لەسەد تۆمار کراوە.",
+      "ڕاپۆرتی پابەندبوونەکانی بازرگانانی CFTC بۆ 14ی کانوونی یەکەم نیشانی دەدات بازرگانانی ناتجاری لە گرێبەستەکانی داهاتووی VIX بە 75,514 گرێبەستی کڕین و 98,762 گرێبەستی فرۆشتن، بە کۆی گشتی خاوەنی پۆزیشنی فرۆشتنی پوختەی گۆڕانکارین؛ کۆی پۆزیشنی کراوە 322,858 گرێبەستە. کاتێک بازاڕ هێمن دەبێتەوە و چەماوەی داهاتوو دەگەڕێتەوە بۆ دۆخی ئاسایی بەرزبوونەوە، داخورانی بەهای بەرهەمەکانی کڕینی گۆڕانکاری دەبێتەوە بە بابەتە سەرەکییەکە."
+     ]
+    },
+    {
+     "h": "چەمک: ڕۆڵی ڕۆژانە و سروشتی تێچووی کانتانگۆ",
+     "t": [
+      "VXX بریتییە لە ئامرازێکی قەرز کە لە بۆرسەدا مامەڵەی پێوە دەکرێت (ETN) و شوێن پێنوێنی S&P 500 VIX Short-Term Futures دەکەوێت، نەک خودی VIX. ئەم پێنوێنە هەموو ڕۆژێک بەشێک لە پۆزیشنی گرێبەستی مانگی یەکەم دەگوازێتەوە بۆ مانگی دووەم تا تێکڕای کێشراوی ماوەی مانەوەی هەمیشە یەک مانگ بمێنێتەوە.",
+      "کانتانگۆ (Contango) واتە گرێبەستی دوورتر گرانتر بێت لە گرێبەستی نزیکتر؛ ئەمە دۆخی ئاسایی چەماوەی VIXە لە کاتە هێمنەکاندا. بە تێپەڕبوونی کات، هەر گرێبەستێکی داهاتوو بەرەو VIXی نەختینە (Spot) نزیک دەبێتەوە. کەواتە خاوەنی پۆزیشنی کڕین، بەردەوام گرێبەستە گرانترەکە دەکڕێت و شایەتی دابەزینی دەبێت بۆ ئاستێکی نزمتر. ئەم جیاوازییە، «تێچووی ڕۆڵ»ە و تەنانەت ئەگەر VIX هیچ گۆڕانکارییەکی بەسەردا نەیەت، دەدرێت.",
+      "بە دەربڕینێکی تر، لاریی چەماوەی نرخ، بیمەیە: کڕیاری گۆڕانکاری بۆ پارێزگاری لە دژی دابەزین، پارە دەدات و فرۆشیاری گۆڕانکاری پارەکە وەردەگرێت. داخورانی VXX ڕەنگدانەوەی هەمان قازانجی مەترسیی گۆڕانکارییە (Variance Risk Premium)، نەک کەمکوڕییەکی تەکنیکی."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: قازانجی نەرێنی، واتای لاری و بەهای بیمەیی",
+     "t": [
+      "Eraker و Wu (2017) لە Journal of Financial Economicsدا قازانجی گرێبەستەکانی داهاتووی VIX، ETNەکانی VIX و سوآپەکانی گۆڕانکارییان لێکۆڵینەوە کرد و قازانجی نەرێنیی بەرچاویان بۆ ئەم داراییانە بەڵگەدار کرد؛ ئەوان بە مۆدێلێکی هاوسەنگی نیشانیان دا ئەم قازانجە نەرێنییە لەگەڵ نرخاندنی مەترسیدا گونجاوە.",
+      "Johnson (2017) نیشانی دا شێوەی چەماوەی کاتیی VIX زانیاری لەسەر نرخی مەترسیی گۆڕانکاری دەدات، نەک گۆڕانکارییە چاوەڕوانکراوەکانی VIX؛ واتە گریمانەی چاوەڕوانییەکان ڕەت دەکرێتەوە. پێکهاتەی دووەم یان «لاری» (SLOPE) قازانجی زیادەی گرێبەستەکانی داهاتووی VIX لە هەموو ماوەکاندا پێشبینی دەکات. کەواتە کانتانگۆ نابێت بە پێشبینیی بەرزبوونەوەی VIX بخوێنرێتەوە.",
+      "Robert Whaley، دیزاینەری VIX، لە توێژینەوەیەکدا بۆ Journal of Portfolio Management هۆشداری دا کە بەرهەمەکانی VIX لە درێژخایەندا «بە نزیکەیی دڵنیایە» زیان دەکەن و ئامۆژگاریی فێرکارییەکەی چڕبوونەوە بوو لەسەر بەرهەمەکانی مامناوەند نەک کورتخایەن. لە بەرامبەردا، لێکۆڵینەوەی CISDM لەسەر قەیرانی 2008 نیشانی دا زیادکردنی 10 لەسەدی داهاتووی VIX بۆ سەبەتەی دارایی، زۆرترین دابەزینی سەرمایەی لە -32 بۆ -14 لەسەد کەم کردەوە؛ بەهای بیمەیی ڕاستەقینەیە، بەڵام تێچووی هەیە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێوانەکردنی تێچووی ڕۆڵ پێش هەڵگرتن",
+     "t": [
+      "هەنگاوی 1: مەودای VIXی نەختینە تا گرێبەستی مانگی یەکەم و لاریی مانگی یەکەم بۆ مانگی دووەم بە جیا حیساب بکەن؛ ئەوەی دووەمیان هەمان ئەو شتەیە کە پێنوێنی کورتخایەن هەموو مانگێک دەیدات.",
+      "هەنگاوی 2: لاریی مانگانە بگۆڕن بۆ داخورانی مانگانەی نزیکەیی؛ بە گریمانەی جێگیربوونی چەماوەکە، پۆزیشنی یەک مانگە هەموو مانگێک لە نرخی مانگی دووەمەوە دەخلیسکێت بۆ نرخی مانگی یەکەم.",
+      "هەنگاوی 3: داخورانی مانگانە لێک بدەن (Compound) تا تێچووی ساڵانەی هەڵگرتن دەست دەکەوێت و بەراوردی بکەن لەگەڵ ئامانجی پارێزگاریی خۆتان.",
+      "هەنگاوی 4: پۆزیشنی بازاڕ لە ڕاپۆرتی CFTC بخوێننەوە؛ پۆزیشنی فرۆشتنی پوختەی گەورەی بازرگانانی ناتجاری لە کاتی شۆکدا دەکرێت ببێتە هۆی داپۆشینی ناچاری و بازدانی چەماوەکە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: داخوران لە چەماوەیەکی گریمانەییدا",
+     "t": [
+      "پۆزیشنی سفتەبازان: پوختەی پۆزیشنی ناتجارییەکان -23,248 گرێبەستە کە نزیکەی 7.20 لەسەدی کۆی پۆزیشنی کراوەکانە.",
+      "چەماوەی گریمانەیی: VIXی نەختینە 17.00 (داتا) و گریمانە بکەن گرێبەستی مانگی یەکەم 18.0 و مانگی دووەم 19.5 بێت. قازانجی مانگی یەکەم بەراورد بە نەختینە نزیکەی 5.88 لەسەد و لاریی مانگی یەکەم بۆ دووەم نزیکەی 8.33 لەسەدە.",
+      "داخورانی مانگانە: ئەگەر چەماوەکە جێگیر بمێنێتەوە، پۆزیشنێک کە ئەمڕۆ لە ماوەی یەک مانگەدا بە 19.5 دەکڕێت، دوای مانگێک گەیشتووەتە 18.0؛ واتە نزیکەی -7.69 لەسەد لە مانگێکدا. بە سووڕی گریمانەیی 20 ڕۆژی مامەڵەکردن، پێنوێنەکە هەموو ڕۆژێک نزیکەی 5 لەسەدی کێشەکە لە مانگی یەکەمەوە دەگوازێتەوە بۆ مانگی دووەم.",
+      "لێکدان (Compound): ڕێژەی مانگانەی 0.9231 لە 12 مانگدا دەگاتە نزیکەی 0.3828؛ واتە سەرمایەی گریمانەیی 10000 دۆلاری لە چەماوەیەکی جێگیردا دوای ساڵێک دەگاتە نزیکەی 3828 دۆلار و زیانێکی نزیکەی 61.72 لەسەد، بێ ئەوەی VIX گۆڕابێت.",
+      "ئەم ژمارەیە سەقفی تیۆرییە لە چەماوەیەکی جێگیردا؛ لە ڕاستیدا چەماوەکە دەگۆڕێت و لە بازدانەکانی گۆڕانکاریدا، وەک جووڵەی VIX بۆ 26 لە 10ی کانوونی یەکەم، بەرهەمەکە دەکرێت قازانجی گەورەی کورتخایەن بدات. خاڵەکە ئەوەیە کە بنەمای بەراورد، تێچووی هەڵگرتنە لە ڕۆژە هێمنەکاندا."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "VXX ئامرازێکی هەڵگرتنی درێژخایەن نییە؛ قازانجی نەرێنیی بەڵگەدارکراو لەلایەن Eraker و Wu واتە قازانجی چاوەڕوانکراوی پۆزیشنی کڕینی گۆڕانکاری نەرێنییە و بەهاکەی تەنها لە ماوە کورتەکانی شۆکدا دەردەکەوێت.",
+      "لایەنی فرۆشتنیش مەترسیدارە: پۆزیشنی فرۆشتنی پوختەی گەورە لە گرێبەستەکانی داهاتووی VIX لە شۆکی لەناکاو دەکرێت ببێتە هۆی بازدانی چەماوەکە و زیانی قورس؛ بەرزترین ئاستی نزیکەی 36 لە 20ی کانوونی دووەم بیرهێنەرەوەی ئەم مەودایەیە.",
+      "کانتانگۆ بە پێشبینیی بەرزبوونەوەی VIX مەزانن و تێچووی ڕۆڵ پێش هەر بەکارهێنانێکی پارێزگاری پێوانە بکەن. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پێش هەڵگرتن، لاریی مانگی یەکەم بۆ مانگی دووەمی گرێبەستەکانی داهاتووی VIX حیساب بکەن.",
+    "لاریی مانگانە بگۆڕن بۆ داخورانی مانگانە و ساڵانەی لێکدراو (Compound).",
+    "سەرنج بدەن بەرهەمەکە، شوێن پێنوێنی داهاتوو دەکەوێت، نەک VIXی نەختینە.",
+    "پۆزیشنی پوختەی بازرگانانی ناتجاری لە ڕاپۆرتی CFTC بخوێننەوە.",
+    "ماوەی هەڵگرتنی پارێزگاری لە پێشەوە سنووردار و بەڵگەدار بکەن."
+   ],
+   "mistakes": [
+    "چاوەڕوانی ئەوەی VXX لەگەڵ گەڕانەوەی VIX بۆ هەمان ئاستی پێشوو، بگەڕێتەوە بۆ هەمان نرخی پێشوو.",
+    "لێکدانەوەی کانتانگۆ وەک پێشبینیی بەرزبوونەوەی گۆڕانکاری.",
+    "هەڵگرتنی درێژخایەنی بەرهەمی کورتخایەنی VIX وەک بیمەی هەمیشەیی سەبەتەی دارایی.",
+    "پشتگوێخستنی مەترسیی بازدانی چەماوەکە کاتی فرۆشتنی گۆڕانکاری لە کاتە هێمنەکاندا."
+   ],
+   "terms": [
+    [
+     "Contango (کانتانگو)",
+     "دۆخێک کە تێیدا نرخی گرێبەستی داهاتووی دوورتر بەرزترە لە گرێبەستی نزیکتر؛ دۆخی ئاسایی چەماوەی VIX لە کاتە هێمنەکاندا."
+    ],
+    [
+     "Roll Cost (هزینهٔ رول)",
+     "زیانێک کە لە جێگۆڕکێی بەردەوامی گرێبەستی هەرزانتر بە گرێبەستی گرانتر و نزیکبوونەوەی بۆ نرخی نەختینە دروست دەبێت."
+    ],
+    [
+     "Variance Risk Premium (صرف ریسک واریانس)",
+     "جیاوازیی نێوان گۆڕانکاریی تێگەیشتوو (Implied)ی نرخاندنکراو و گۆڕانکاریی ڕاستەقینەی چاوەڕوانکراو؛ ئەو پاداشتەی فرۆشیاری بیمەی گۆڕانکاری وەریدەگرێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1546,5 +1712,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:05:19+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:05:26+00:00"
+  }
  }
 }

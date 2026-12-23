@@ -394,6 +394,186 @@
      "امتیاز بریر: مجذور فاصلهٔ احتمال پیش‌بینی‌شده از نتیجهٔ واقعی؛ عدد کمتر یعنی پیش‌بینی دقیق‌تر."
     ]
    ]
+  },
+  "en": {
+   "title": "Group Decision-Making in the Trading Room: Groupthink and Ways to Mitigate It",
+   "dek": "Learn why a trading desk where all members share the same opinion knows less in practice than the sum of its members' knowledge; and how to quantify and control groupthink in trading room decisions using error correlation, the number of effective independent opinions, rotating devil's advocacy, and premortem analysis.",
+   "sections": [
+    {
+     "h": "Context: The 12-0 Vote at the Federal Reserve and 5-4 at the Bank of England",
+     "t": [
+      "On December 9, 2026, the Federal Open Market Committee raised the target range for the federal funds rate by one-quarter of a percentage point to 4 to 4.25 percent; the statement was approved by a 12-0 vote. A unanimous vote is not inherently a sign of error, but from the outside, it is impossible to know whether this consensus is the result of converging independent analyses or pressure for conformity.",
+      "Nine days later, on December 18, the market had priced in an 80 percent probability of a rate hike by the Bank of England; however, the Monetary Policy Committee kept the rate steady at 4.00 percent with a 5-4 vote, with four members favoring 4.25 percent. Upon the announcement, GBP/USD fell from approximately 1.2800 to a daily low of 1.2714, then recovered the losses and closed the day about 0.30 percent higher. Here, a committee with clear disagreement surprised the market consensus.",
+      "In the crypto market, the share of retail long positions dropped from 82 percent to 58 percent in five days, and 78 percent of the liquidations from this decline were from long positions, while the historical median for this share is around 30 percent. Bitcoin closed at 48033.77 on December 22, with a one-month change of -21.6 percent; an example of a collective that had bet in one direction."
+     ]
+    },
+    {
+     "h": "Concept: Groupthink, Informational Cascade, and Biased Sampling",
+     "t": [
+      "Groupthink is a psychological phenomenon where the desire for harmony or conformity in a group leads to an irrational or dysfunctional decision; the group reaches a consensus without critical evaluation to reduce conflict. Of the symptoms identified by Janis, three are more familiar in the trading room: self-censorship of ideas contrary to the apparent consensus, the illusion of unanimity that counts silence as agreement, and \"mindguards\" who keep the group away from dissenting information.",
+      "The second mechanism is the Informational Cascade: when an individual finds it optimal to follow others after observing their behavior, discarding their own private information. According to Bikhchandani, Hirshleifer, and Welch, this mechanism explains both the local conformity of behaviors and the fragility of collective behaviors; meaning a consensus built quickly also collapses quickly.",
+      "The third mechanism was termed \"biased sampling\" by Stasser and Titus: groups fail to aggregate members' information because the discussion is dominated by information that everyone already shares and information that confirms existing preferences. At the trading desk, an analyst's proprietary data is heard less than the narrative shared by everyone.",
+      "“A crowd can be wise, but only when each person thinks independently; when everyone imitates everyone, collective wisdom turns into collective frenzy.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Diversity, Independence, and Pricing Accuracy",
+     "t": [
+      "Levine et al., in experiments with artificial markets in Southeast Asia and North America, examined 2,022 trades by 180 traders in 30 markets (16 homogeneous and 14 diverse markets). In diverse markets, prices were 58 percent better aligned with intrinsic value; in homogeneous markets, traders had misplaced trust in others' decisions, overpricing was higher, errors were more correlated, and bubbles burst with greater intensity.",
+      "In the Stasser and Titus experiment, despite the possibility of building an impartial picture of the options, groups voted for the candidate who was initially favored by a relative majority, not the best option; member recall before and after the discussion showed that the discussion perpetuated the distorted picture rather than correcting it.",
+      "On the other hand, the Superforecasters project showed that bringing together the best forecasters into elite teams, instead of reverting to the mean, maintains high accuracy across hundreds of questions, and a \"rich environment\" is one of the four explanations for this performance. The research by Mitchell, Russo, and Pennington, which became the basis for the premortem method, also showed that imagining failure in advance increases the ability to correctly identify the reasons for future outcomes by 30 percent."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Five Mechanisms to Break Desk Unanimity",
+     "t": [
+      "Registering independent opinions before the meeting: Each trader should record their probability of scenarios and proprietary data in writing before the discussion so that the discussion does not revolve only around shared information.",
+      "Rotating Devil's Advocate: In every meeting, at least one person should take on the role of devil's advocate, and this role should rotate to a different person in each meeting.",
+      "Neutrality of the desk manager: The desk manager should not state their opinion when introducing the topic and should ask an external expert to challenge the group's assumptions.",
+      "Premortem: Before entering a position, assume the trade has failed and have each member independently write down the reasons for the failure.",
+      "Measuring error correlation: Compare members' recorded forecasts with the result; the higher the correlation of errors, the lower the number of effective independent opinions compared to the number of people."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: The Cost of Consensus in the Bank of England Decision",
+     "t": [
+      "Step 1, Brier Score of market consensus: An 80 percent probability for a rate hike equals 0.8; since the result was \"staying steady\" (zero), the Brier score is the square of the error, i.e., 0.64. For comparison, an impartial forecaster who gave a 50 percent probability (hypothetical) would get a score of 0.25; the lower the score, the better the forecast.",
+      "Step 2, Share of dissenters in the two committees: At the Bank of England, 4 votes out of 9, i.e., 44.4 percent, were against the final decision; at the Federal Reserve, with a 12-0 vote, this share was zero. The clear disagreement in the first committee was a sign that the 80 percent market consensus had undervalued.",
+      "Step 3, Cost of surprise: The drop in GBP/USD from 1.2800 to 1.2714 equals -0.67 percent; a position taken with leverage based on the consensus would have seen this same loss before the daily recovery of 0.30 percent. The reference rate for GBP/USD on December 22 was recorded at 1.2786, which is close to the level before the announcement.",
+      "Step 4, Number of effective independent opinions: The average size of the Levine experiment markets was 6 traders. If the error correlation of members of a 6-person desk is 0.5 (hypothetical), using the relation n divided by (1 + (n − 1) × ρ), the number of effective independent opinions is only 1.71; with a correlation of 0.1 (hypothetical), this number reaches 4.",
+      "Step 5, Collective one-sidedness in crypto: The share of retail buyers decreased by 24 percentage points in five days, and the share of long positions from liquidations was 2.6 times the historical median; meaning the cost of collective alignment was concentrated in a single event."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "The result of Levine et al. is from laboratory markets; directly generalizing the 58 percent figure to every trading desk is incorrect. What is transferred is the mechanism: lower error correlation, not the superficial composition of members.",
+      "Performative devil's advocacy that everyone knows is not serious only reinforces the illusion of unanimity; the role must be rotating, and the dissenting argument must be recorded in writing.",
+      "Disagreement is not an end in itself; the goal is for proprietary information to be brought to the table before the consensus is formed and for the position size to be proportional to the actual level of uncertainty, not the level of unanimity. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Has each member independently and in writing recorded the probability of scenarios before the meeting?",
+    "Has the role of devil's advocate been assigned to a new person in this meeting?",
+    "Has the desk manager kept their opinion until the end of the discussion?",
+    "Have the potential reasons for the trade's failure been listed before entry?",
+    "Has the error correlation of members' past forecasts been calculated and reviewed?"
+   ],
+   "mistakes": [
+    "Considering members' silence as a sign of agreement.",
+    "Counting the number of people in agreement instead of counting truly independent opinions.",
+    "Turning the discussion only around shared information and not hearing one person's proprietary data.",
+    "Considering the market's priced-in consensus as certainty and ignoring disagreement within committees."
+   ],
+   "terms": [
+    [
+     "Groupthink",
+     "Groupthink: Dysfunctional decision-making resulting from the desire for harmony and consensus without critical evaluation."
+    ],
+    [
+     "Informational Cascade",
+     "Informational Cascade: An individual's optimal following of predecessors' behavior and discarding their own private information."
+    ],
+    [
+     "Biased Information Sampling",
+     "Biased information sampling: The dominance of shared and confirming information over proprietary information in group discussion."
+    ],
+    [
+     "Brier Score",
+     "Brier score: The square of the distance of the predicted probability from the actual result; a lower number means a more accurate forecast."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "بڕیاردانی بەکۆمەڵ لە ژووری مامەڵەدا: بیرکردنەوەی گرووپی و ڕێگاکانی کەمکردنەوەی",
+   "dek": "فێربن بۆچی مێزی مامەڵەیەک کە هەموو ئەندامەکانی هاوڕان، لە پراکتیکدا کەمتر لە کۆی زانیارییەکانی ئەندامەکانی دەزانێت؛ و چۆن بە بەکارهێنانی هاوبەشیی هەڵە، ژمارەی کاریگەری ڕای سەربەخۆ، دژبێژیی خولاو و پێشبینیکردنی شکست (Premortem)، بیرکردنەوەی گرووپی لە بڕیارەکانی ژووری مامەڵەدا بە شێوەی چەندێتی کۆنتڕۆڵ بکەن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دەنگی 12 بە 0 لە فیدراڵ ڕیزێڤ و 5 بە 4 لە بانکی ئینگلاند",
+     "t": [
+      "کۆمیتەی بازاڕی ئازادی فیدراڵ ڕیزێڤ لە 9ی دیسەمبەری 2026 مەودای ئامانجی ڕێژەی سوودی فیدراڵی بە یەک لەسەر چواری یەکەی سەدی بەرزکردەوە و گەیاندیە 4 بۆ 4 و یەک لەسەر چواری سەد؛ بەیاننامەکە بە دەنگی 12 بە 0 پەسەند کرا. دەنگی یەکگرتوو بە تەنیا نیشانەی هەڵە نییە، بەڵام لە دەرەوە ناکرێت بزانرێت کە ئەم هاودەنگییە بەرهەمی یەکگرتنی شیکارییە سەربەخۆکان بووە یان بەرهەمی گوشار بۆ هاوشێوەبوون.",
+      "نۆ ڕۆژ دواتر، لە 18ی دیسەمبەر، بازاڕ بۆ بەرزکردنەوەی ڕێژەی سوودی بانکی ئینگلاند ئەگەری 80 سەدی نرخاندبوو؛ بەڵام کۆمیتەی سیاسەتی دراو بە دەنگی 5 بە 4 ڕێژەکەی لە 4.00 سەد جێگیر هێشتەوە و چوار ئەندام داوای 4.25 سەدیان دەکرد. بە ڕاگەیاندنی بڕیارەکە، GBP/USD لە نزیکەی 1.2800 بۆ نزمترین ئاستی ڕۆژانەی 1.2714 دابەزی و پاشان زیانەکەی قەرەبوو کردەوە و ڕۆژەکەی بە نزیکەی 0.30 سەد بەرزتر داخست. لێرەدا کۆمیتەیەک بە جیاوازی ڕای ئاشکرا، کۆدەنگی بازاڕی تووشی شۆک کرد.",
+      "لە بازاڕی کریپتۆشدا پشکی پۆزیسیۆنەکانی کڕینی مامەڵەکارانی تاک لە پێنج ڕۆژدا لە 82 سەدەوە گەیشتە 58 سەد و 78 سەدی لیکوییدیشنەکانی ئەم دابەزینە لە پۆزیسیۆنەکانی کڕین بوون، لە کاتێکدا ناوەندی مێژوویی ئەم پشکە نزیکەی 30 سەدە. بیتکۆین لە 22ی دیسەمبەر لە 48033.77 داخرا و گۆڕانکاری مانگانەکەی -21.6 سەد بوو؛ نموونەیەک لە کۆمەڵێک کە یەک لایەنە بەستبووی."
+     ]
+    },
+    {
+     "h": "چەمک: بیرکردنەوەی گرووپی، تاڤگەی زانیاری و نموونەوەرگرتنی لایەنگیرانە",
+     "t": [
+      "بیرکردنەوەی گرووپی (Groupthink) دیاردەیەکی دەروونناسییە کە تێیدا ئارەزووی هاوئاهەنگی یان هاوشێوەبوون لە گرووپدا دەبێتە هۆی بڕیارێکی ناعەقڵانی یان بێکاریگەر؛ گرووپ بۆ کەمکردنەوەی ناکۆکی بەبێ هەڵسەنگاندنی ڕەخنەگرانە دەگاتە کۆدەنگی. لەو نیشانانەی کە Janis ئاماژەی پێکرد، سێ نیشانە لە ژووری مامەڵەدا ئاشناترن: خۆسانسۆرکردنی بیرۆکە دژەکانی کۆدەنگی ڕواڵەتی، خەیاڵی یەکگرتوویی کە بێدەنگی بە ڕەزامەندی دەژمێرێت، و «پاسەوانانی زەین» کە گرووپ لە زانیاری دژ دوور دەخەنەوە.",
+      "میکانیزمی دووەم تاڤگەی زانیاری (Informational Cascade)یە: کاتێک تاک دوای بینینی ڕەفتاری پێشینان، شوێنکەوتنی ئەوان بە باشترین دەزانێت و زانیاری تایبەتی خۆی فەرامۆش دەکات. بە وتەی Bikhchandani، Hirshleifer و Welch، هەمان میکانیزم هەم هاوشێوەبوونی ناوچەیی ڕەفتارەکان ڕوون دەکاتەوە و هەم لاوازی ڕەفتارە کۆمەڵایەتییەکان؛ واتە کۆدەنگییەک کە خێرا دروست بووە، خێراش تێک دەشکێت.",
+      "میکانیزمی سێیەمیان Stasser و Titus بە «نموونەوەرگرتنی لایەنگیرانە» ناویان برد: گرووپەکان لە کۆکردنەوەی زانیاری ئەنداماندا سەرکەوتوو نابن، چونکە گفتوگۆ لەژێر دەسەڵاتی ئەو زانیارییانەدایە کە هەمووان لە پێشەوە هاوبەشیان تێدا هەیە و ئەو زانیارییانەی کە ئارەزووەکانی ئێستا پشتڕاست دەکەنەوە. لە مێزی مامەڵەدا، داتای تایبەتی شیکارکارێک کەمتر لە گێڕانەوە هاوبەشەکەی هەمووان دەبیسترێت.",
+      "«جەماوەر هەندێک جار ژیرە، بەڵام تەنها کاتێک هەر کەسە بە سەربەخۆیی بیر بکاتەوە؛ کە هەمووان لاسایی یەکتر بکەنەوە، ژیریی بەکۆمەڵ دەبێتە هەڵچوونی بەکۆمەڵ.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: فرەچەشنی، سەربەخۆیی و وردیی نرخاندن",
+     "t": [
+      "Levine و هاوکارانی لە تاقیکردنەوەی بازاڕە دەستکردەکان لە باشووری ڕۆژهەڵاتی ئاسیا و ئەمریکای باکوور، 2,022 مامەڵەی 180 مامەڵەکاریان لە 30 بازاڕدا (16 بازاڕی هاوشێوە و 14 بازاڕی فرەچەشن) لێکۆڵینەوە کرد. لە بازاڕە فرەچەشنەکاندا، نرخەکان 58 سەد باشتر لەگەڵ بەهای ڕاستەقینە دەگونجان؛ لە بازاڕە هاوشێوەکاندا، مامەڵەکاران متمانەی ناپێویستیان بە بڕیاری ئەوانی تر هەبوو، نرخاندنی زیادە زیاتر بوو، هەڵەکان هاوبەشی زیاتریان هەبوو و بڵقەکان بە توندی زیاتر دەتەقین.",
+      "لە تاقیکردنەوەی Stasser و Titusدا، گرووپەکان سەرەڕای بوونی توانای دروستکردنی وێنەیەکی بێلایەن لە بژاردەکان، دەنگیان بەو کاندیدە دا کە لە سەرەتاوە لەلایەن زۆرینەی ڕێژەییەوە خۆشەویست بوو، نەک باشترین بژاردە؛ بیرخستنەوەی ئەندامان پێش و پاش گفتوگۆ نیشانی دا کە گفتوگۆ وێنە شێواوەکەی بەردەوام کرد، نەک چاکسازی.",
+      "لە لایەکی ترەوە، پڕۆژەی سەرسوپرپیشبینیزان (Superforecasters) نیشانی دا کە کۆکردنەوەی باشترین پێشبینیکەران لە تیمە نخبەکاندا، لە جیاتی گەڕانەوە بۆ ناوەند، وردییەکی بەرز لە سەدان پرسیاردا دەپارێزێت و «ژینگەی دەوڵەمەند» یەکێکە لە چوار ڕوونکردنەوەی ئەم ئەنجامە. توێژینەوەی Mitchell، Russo و Penningtonیش کە بنەمای ڕێبازی پێشبینیکردنی شکست بوو، نیشانی دا خەیاڵکردنی شکست لە پێشەوە، توانای ناسینەوەی ڕاستی هۆکارەکانی دەرەنجامەکانی داهاتوو 30 سەد زیاد دەکات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێنج میکانیزم بۆ شکاندنی هاودەنگی مێز",
+     "t": [
+      "تۆمارکردنی ڕای سەربەخۆ پێش دانیشتن: هەر مامەڵەکارێک ئەگەری سیناریۆکان و داتای تایبەتی خۆی پێش گفتوگۆ بە نووسراو تۆمار بکات تا گفتوگۆ تەنیا لە دەوری زانیارییە هاوبەشەکان نەسوڕێتەوە.",
+      "دژبێژیی خولاو (Devil's Advocate): لە هەر دانیشتنێکدا لانیکەم کەسێک ڕۆڵی دژبێژ وەربگرێت و ئەم ڕۆڵە لە هەر دانیشتنێکدا بگاتە کەسێکی تر.",
+      "بێلایەنیی بەڕێوەبەری مێز: بەڕێوەبەری مێز کاتی خستنەڕووی بابەتەکە ڕای خۆی نەڵێت و لە شارەزای دەرەکی داوا بکات گریمانەکانی گرووپ بخاتە ژێر پرسیارەوە.",
+      "پێشبینیکردنی شکست: پێش چوونە ناو پۆزیسیۆن، گریمانە بکەن کە مامەڵەکە شکستیهێناوە و هەر ئەندامێکی سەربەخۆ هۆکارەکانی شکستەکە بنووسێت.",
+      "پێوانی هاوبەشیی هەڵە: پێشبینییە تۆمارکراوەکانی ئەندامان لەگەڵ دەرەنجامەکە بەراورد بکەن؛ هەرچەند هاوبەشیی هەڵەکان زیاتر بێت، ژمارەی کاریگەری ڕای سەربەخۆ کەمترە لە ژمارەی کەسەکان."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: تێچووی کۆدەنگی لە بڕیاری بانکی ئینگلاند",
+     "t": [
+      "هەنگاوی 1، خاڵی بریەر (Brier Score)ی کۆدەنگی بازاڕ: ئەگەری 80 سەد بۆ بەرزکردنەوەی ڕێژە یەکسانە بە 0.8؛ چونکە دەرەنجامەکە «جێگیر مانەوە» بوو (سفر)، خاڵی بریەر یەکسانە بە دووجای هەڵە، واتە 0.64. بۆ بەراورد، پێشبینیکەرێکی بێلایەن کە ئەگەری 50 سەدی (گریمانەیی) دەدا، خاڵی 0.25ی وەردەگرت؛ هەرچەند خاڵەکە کەمتر بێت، پێشبینییەکە باشترە.",
+      "هەنگاوی 2، پشکی دژبێژان لە دوو کۆمیتەکەدا: لە بانکی ئینگلاند 4 دەنگ لە 9 دەنگ، واتە 44.4 سەد، دژی بڕیاری کۆتایی بوون؛ لە فیدراڵ ڕیزێڤ بە دەنگی 12 بە 0 ئەم پشکە سفر بوو. جیاوازی ئاشکرا لە کۆمیتەی یەکەمدا نیشانەیەک بوو کە کۆدەنگی 80 سەدی بازاڕ کێشەکەی بە کەم دەزانی.",
+      "هەنگاوی 3، تێچووی شۆک: دابەزینی GBP/USD لە 1.2800 بۆ 1.2714 یەکسانە بە 0.67- سەد؛ پۆزیسیۆنێک کە لەسەر بنەمای کۆدەنگی بە قەرز (Leverage) گیرابوو، پێش گەڕانەوەی ڕۆژانەی 0.30 سەدی هەمان زیانی دەبینی. ڕێژەی ڕێفەرانسی GBP/USD لە 22ی دیسەمبەر 1.2786 تۆمار کرا، واتە نزیک بە هەمان ئاستی پێش ڕاگەیاندنەکە.",
+      "هەنگاوی 4، ژمارەی کاریگەری ڕای سەربەخۆ: ناوەندی قەبارەی بازاڕەکانی تاقیکردنەوەی Levine یەکسان بوو بە 6 مامەڵەکار. ئەگەر هاوبەشیی هەڵەی ئەندامانی مێزێکی 6 کەسی 0.5 (گریمانەیی) بێت، بە پەیوەندی n دابەش بە (1 + (n − 1) × ρ) ژمارەی کاریگەری ڕای سەربەخۆ تەنیا 1.71ە؛ بە هاوبەشیی 0.1 (گریمانەیی) ئەم ژمارەیە دەگاتە 4.",
+      "هەنگاوی 5، یەک لایەنەیی کۆمەڵ لە کریپتۆدا: پشکی کڕیارانی تاک لە پێنج ڕۆژدا 24 یەکەی سەدی کەم بوو و پشکی پۆزیسیۆنەکانی کڕین لە لیکوییدیشنەکان 2.6 هێندەی ناوەندی مێژوویی بوو؛ واتە تێچووی هاوڕایی کۆمەڵایەتی لە ڕووداوێکدا چڕ بووەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور بکەونەوە",
+     "t": [
+      "دەرەنجامی Levine و هاوکارانی لە بازاڕە تاقیگەییەکانە؛ گشتاندنی ڕاستەوخۆی ژمارەی 58 سەد بۆ هەر مێزێکی مامەڵە هەڵەیە. ئەوەی دەگوازرێتەوە میکانیزمەکەیە: هاوبەشیی کەمتر لە هەڵە، نەک تێکەڵەی ڕواڵەتی ئەندامان.",
+      "دژبێژیی نمایشی کە هەمووان دەزانن جدی نییە، تەنیا خەیاڵی یەکگرتوویی بەهێز دەکات؛ ڕۆڵەکە دەبێت خولاو بێت و بەڵگەی دژبێژی بە نووسراو تۆمار بکرێت.",
+      "جیاوازی ڕا خۆی ئامانج نییە؛ ئامانج ئەوەیە کە زانیاری تایبەتی پێش دروستبوونی کۆدەنگی بێتە سەر مێز و قەبارەی پۆزیسیۆن لەگەڵ ڕێژەی ڕاستەقینەی نادیاری، نەک لەگەڵ ڕێژەی هاودەنگی، بگونجێت. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئایا هەر ئەندامێک پێش دانیشتن ئەگەری سیناریۆکانی بە سەربەخۆیی و بە نووسراو تۆمار کردووە؟",
+    "ئایا لەم دانیشتنەدا ڕۆڵی دژبێژ بە کەسێکی تازە سپێردراوە؟",
+    "ئایا بەڕێوەبەری مێز ڕای خۆی تا کۆتایی گفتوگۆکە هەڵگرتووە؟",
+    "ئایا پێش چوونە ناو مامەڵە، هۆکارە ئەگەرییەکانی شکستی مامەڵەکە لیست کراون؟",
+    "ئایا هاوبەشیی هەڵەی پێشبینییەکانی پێشووی ئەندامان ژمێردراوە و پێداچوونەوەی بۆ کراوە؟"
+   ],
+   "mistakes": [
+    "بێدەنگی ئەندامان بە نیشانەی ڕەزامەندی زانین.",
+    "ژماردنی ژمارەی کەسانی ڕازی لە جیاتی ژماردنی ڕای بەڕاستی سەربەخۆ.",
+    "گفتوگۆ تەنیا لە دەوری زانیارییە هاوبەشەکان سووڕاندنەوە و نەبیستنی داتای تایبەتی کەسێک.",
+    "کۆدەنگی نرخێنراوی بازاڕ بە دڵنیایی زانین و جیاوازی ڕای ناو کۆمیتەکان فەرامۆشکردن."
+   ],
+   "terms": [
+    [
+     "Groupthink",
+     "بیرکردنەوەی گرووپی: بڕیاردانی بێکاریگەر بەهۆی ئارەزووی هاوئاهەنگی و کۆدەنگی بەبێ هەڵسەنگاندنی ڕەخنەگرانە."
+    ],
+    [
+     "Informational Cascade",
+     "تاڤگەی زانیاری: شوێنکەوتنی بەکەڵکی تاک لە ڕەفتاری پێشینان و فەرامۆشکردنی زانیاری تایبەتی خۆی."
+    ],
+    [
+     "Biased Information Sampling",
+     "نموونەوەرگرتنی لایەنگیرانەی زانیاری: زاڵبوونی زانیارییە هاوبەش و پشتڕاستکەرەوەکان بەسەر زانیارییە تایبەتەکاندا لە گفتوگۆی گرووپیدا."
+    ],
+    [
+     "Brier Score",
+     "خاڵی بریەر: دووجای مەودای ئەگەری پێشبینیکراو لە دەرەنجامی ڕاستەقینە؛ ژمارەی کەمتر واتە پێشبینی وردتر."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1598,5 +1778,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:06:19+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:06:29+00:00"
+  }
  }
 }

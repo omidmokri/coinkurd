@@ -358,6 +358,87 @@
      "تملک شرکت‌های خارجی از سوی خریداران داخلی که به تقاضا برای پول خارجی می‌انجامد."
     ]
    ]
+  },
+  "en": {
+   "title": "Cross-Border Mergers and Acquisitions Flows and Their Impact on Short-Term Currency Movements",
+   "dek": "Understand how a cross-border M&A transaction translates into foreign exchange demand, why its impact on exchange rates depends on timing and hedging methodology, and estimate the magnitude of this impact clearly and quantitatively using today's JPY and USD data.",
+   "sections": [
+    {
+     "h": "Context: Weak Yen and the Retreat of Japanese Buyers",
+     "t": [
+      "Based on JPMorgan data published on December 18, 2026, total cross-border M&A grew by 20% year-to-date through the end of November to reach USD 1.4 trillion, while Japanese outbound acquisitions dropped 52% to USD 67 billion; the bank attributed this to a weak yen and higher interest rates, which have increased the cost of foreign transactions. Asia-Pacific buyers also reported only USD 62 billion in North American deals, down 55%.",
+      "Meanwhile, USD/JPY closed at 161.684 on December 22 with a one-month change of 1.64%, the US Dollar Index stands at 106.16 with a one-year change of 7.85%, and EUR/USD sits at 1.069 with a one-year change of −9.14%. Regarding transaction completion risk, a specialized report this month tracks 11 deals where regulatory approval is the primary barrier to completion, and considers prohibition or abandonment the most likely outcome for one of them (UPM / Sappi)."
+     ]
+    },
+    {
+     "h": "Concept: From Deal Announcement to FX Order",
+     "t": [
+      "When a company in Country A acquires a company in Country B using cash, it must ultimately purchase the currency of Country B. This demand has three characteristics: it is lumpy and executed in a single batch, its exact timing until deal completion is uncertain and can span over a year, and the public announcement of the transaction price in foreign currency effectively introduces an exchange rate to the market.",
+      "To manage this risk, corporations use standard forward contracts or deal-contingent forwards; in the latter, the buyer locks in a rate slightly worse than a standard forward, but the contingent premium is paid only if the transaction is completed. Consequently, a large portion of the currency flow may reach the market months prior to completion via the forward market rather than on the settlement date.",
+      "Key Distinction: M&A flow is event-driven and discrete, whereas institutional investor year-end rebalancing flows are seasonal and predictable; the Chicago Mercantile Exchange notes that following a strong-dollar year, December typically sees net US dollar selling."
+     ]
+    },
+    {
+     "h": "Empirical Research: The Exchange Rate Is Both Cause and Consequence",
+     "t": [
+      "Froot and Stein (1991) demonstrated that when capital markets are subject to information asymmetries, external financing is more expensive than internal financing, and wealth shifts translate into changes in foreign direct investment demand; consequently, the depreciation of a domestic currency, by reducing the relative wealth of domestic players, can lead to the acquisition of domestic assets by foreigners.",
+      "Erel, Liao, and Weisbach (2012), using a sample of 56,978 cross-border mergers between 1990 and 2007, showed that companies from countries whose stock markets have grown and whose currencies have recently strengthened tend to be acquirers, while companies from weaker economies are typically targets. The 52% drop in Japanese outbound acquisitions in a year marked by a weak yen is consistent with this pattern.",
+      "Evans and Lyons (2002) showed that order flow determines the exchange rate because it carries information; their model for daily DM/USD changes had a high R-squared of over 60 percent and estimated that every USD 1 billion of net dollar purchases pushes the dollar-Deutsche Mark price up by 0.5%. This coefficient provides a reasonable baseline for estimating the impact of a large currency order, provided its limitations are recognized."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Questions Regarding Every Large Transaction",
+     "t": [
+      "Form of Consideration: Cash or stock? Stock consideration does not generate immediate foreign exchange demand.",
+      "Funding Source: Does the buyer already hold the foreign currency or must it purchase it in the market? Debt denominated in the target country's currency reduces the need for conversion.",
+      "Timing and Hedging: The probability of completion, time to settlement, and the use of contingent contracts determine the temporal distribution of the flow.",
+      "Relative Size: Compare the deal volume to daily market turnover; the average daily turnover of the over-the-counter foreign exchange market in April 2025 was USD 9.6 trillion."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: A Hypothetical USD 5 Billion Acquisition by a Japanese Buyer",
+     "t": [
+      "Step 1, Cost in Yen: At a rate of 161.684, the hypothetical USD 5 billion transaction is equivalent to JPY 808.42 billion. If the yen depreciates over the month by the magnitude of its recent one-month change, namely 1.64%, the same transaction becomes JPY 13.26 billion more expensive.",
+      "Step 2, Relative Size: USD 5 billion represents only 0.052% of the USD 9.6 trillion daily market turnover; in terms of volume, this order is small on the scale of the overall market.",
+      "Step 3, Upper Bound of Price Impact: If we apply the Evans and Lyons coefficient (0.5% per USD 1 billion) unadjusted to the entire order, an impact of 2.5% and an equivalent rate of 165.73 are obtained. This figure serves as an educational upper bound because that coefficient derives from a different market and period and assumes the entire order is executed at once in the spot market.",
+      "Step 4, Execution Splitting: If the buyer executes the same order in 10 tranches of USD 0.5 billion across separate days, the daily impact of each tranche within the same framework is 0.25%; the vast majority of the total impact can be absorbed within normal daily flows. For this reason, the actual impact of a deal announcement materializes largely through expectations and forward market hedging rather than on the settlement date."
+     ]
+    },
+    {
+     "h": "Execution Risk and Pitfalls to Avoid",
+     "t": [
+      "A announced transaction has not yet been completed; regulatory risk can cancel it and unwind standard hedges at a loss. Constructing a foreign exchange scenario based on a transaction whose approval is in doubt is a costly error.",
+      "Price impact coefficients are estimated from historical data of a specific market, and liquidity, execution hours, and coincidence with macroeconomic news can make the impact significantly smaller or larger; furthermore, exchange rates both affect and are affected by acquisition decisions, so do not assume a unidirectional relationship. This material is educational and does not constitute financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Identify the transaction's form of consideration (cash or stock) and settlement currency.",
+    "Estimate the probability and approximate timing of completion, including regulatory risk.",
+    "Compare the transaction volume with the daily turnover of the foreign exchange market.",
+    "Factor in the probability of using forward contracts or contingent contracts regarding flow timing.",
+    "Separate event-driven flows from seasonal year-end flows."
+   ],
+   "mistakes": [
+    "Assuming that the entire foreign exchange flow reaches the market on the settlement date in a single batch.",
+    "Directly applying historical price impact coefficients to today's market without adjustment.",
+    "Ignoring stock transactions that do not generate foreign exchange demand.",
+    "Overlooking the fact that currency weakness inherently shifts the direction of acquisitions."
+   ],
+   "terms": [
+    [
+     "Deal-contingent Forward",
+     "A foreign exchange forward contract that is executed only if the M&A transaction is completed, with its premium paid solely under that condition."
+    ],
+    [
+     "Order Flow",
+     "The net of buy minus sell orders that moves prices as an information carrier."
+    ],
+    [
+     "Outbound M&A",
+     "The acquisition of foreign companies by domestic buyers, leading to demand for foreign currency."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2070,5 +2151,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:08:20+00:00"
+  }
  }
 }

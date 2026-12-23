@@ -441,6 +441,184 @@
      "مدل آدریان-کرامپ-موئنش برای قیمت‌گذاری ساختار زمانی با رگرسیون‌های خطی که آزمون‌های تصریح آن پنج مؤلفهٔ اصلی بازده‌ها را ترجیح می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Forecasting models for exchange rate movements based on Term Premium changes",
+   "dek": "A tutorial on quantifying the decomposition of long-term bond yields into the expected rate path and term premium, and constructing a two-component model for forecasting currency movements; step-by-step, using today's U.S. 10-year yield data and the Dollar Index.",
+   "sections": [
+    {
+     "h": "Context: 5% yield, 1.32 term premium, and a strong dollar",
+     "t": [
+      "The U.S. 10-year Treasury yield closed at 5.02% on December 21. The Federal Reserve Bank of San Francisco dashboard for the same day decomposes the 5.06% yield into a 3.74% expected average overnight rate and a 1.32 percentage point term premium.",
+      "In this same year, the Dollar Index has risen by 7.85%, USD/JPY by 3.41%, and EUR/USD closed at 1.069. Simultaneously, the European Central Bank raised the deposit rate from 2.50% to 2.75%, and the Bank of Japan raised the base rate by 25 basis points to 1.5%.",
+      "On the day of the Fed's rate hike in December, the dollar closed about 0.14% lower after an initial jump, and the 10-year yield fell by 5.5 basis points. This article addresses the following question: which component of the long-term yield, the rate path or the term premium, contains information for forecasting currencies?"
+     ]
+    },
+    {
+     "h": "Concept: The two components of long-term yields and two channels of impact on currency",
+     "t": [
+      "Long-term bond yields can be decomposed into the average of expected short-term rates over the life of the bond and the term premium; the term premium is the compensation an investor requires for holding long-term bonds instead of rolling over short-term bonds. This component is not directly observable and is estimated using models such as the Kim-Wright three-factor model or the Adrian-Crump-Moench (ACM) five-factor model.",
+      "The first channel is the expectations channel: an increase in the expected U.S. rate path relative to other countries increases the relative return of dollar deposits. The second channel is the risk channel: an increase in the term premium means investors require more compensation for the duration risk of that country's bonds, and this does not necessarily translate into higher demand for that country's currency.",
+      "Therefore, a currency forecasting model based on the term premium, instead of raw yield differentials, inputs the change in each component separately and estimates distinct coefficients for them."
+     ]
+    },
+    {
+     "h": "Research evidence: Currency risk premium and its term structure",
+     "t": [
+      "Fama (1984) showed that most changes in forward rates are due to changes in premiums, and the premium component is negatively correlated with the expected spot rate component. Engel (2016) in the American Economic Review combined two puzzles: countries with high interest rates have higher expected returns on short-term deposits, and the currencies of countries with high real interest rates are stronger than what the expected real rate differential path can explain.",
+      "Lustig, Stathopoulos, and Verdelhan (2019) in the American Economic Review showed that returns on currency carry trades decrease as the maturity of foreign bonds increases, because local currency term premiums, which increase with maturity, offset the currency risk premium. This means that the long-term yield differential, unlike the short-term rate differential, is a weaker carry signal for the currency.",
+      "Kim and Wright (2005) attributed a large portion of the decline in long-term yields after mid-2004 to a drop in the term premium, and Adrian, Crump, and Moench (2013) chose a linear regression model with five principal components of yields. The practical point is that models do not agree on the level of the term premium: three Federal Reserve system models have estimated this concept at approximately 0.6, 0.9, and 1.3 percentage points."
+     ]
+    },
+    {
+     "h": "Analytical framework: Constructing a two-component currency forecasting model",
+     "t": [
+      "Yield decomposition: Obtain daily series of the 'expected rate' and 'term premium' from a consistent source (e.g., the San Francisco dashboard or FRED series) and do not change the source mid-process.",
+      "Separating changes: At each horizon (monthly or quarterly), divide the change in yield into the expectations share and the term premium share.",
+      "Estimating coefficients: Regress the log change of the currency on the two components; the theoretical expectation is that the expectations coefficient is positive and the term premium coefficient is small or even negative.",
+      "Validation: Compare out-of-sample performance with a random walk model and examine the behavior on the central bank's decision day separately.",
+      "“The chart shows the past, and we stare at it to see the future; analysis is the humility between those two gazes.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Example using today's data: Decomposing the one-year change in the 10-year yield",
+     "t": [
+      "Step 1, term premium weight: The sum of 3.74 and 1.32 equals 5.06, and the term premium constitutes 26.1% of the 10-year yield.",
+      "Step 2, one-year change: One year ago, the yield was 4.17%, consisting of a 3.02% expected rate and a 1.15 percentage point term premium. The yield has risen by 0.89 percentage points; 0.72 from expectations (80.9%) and 0.17 from the term premium (19.1%).",
+      "Step 3, hypothetical model: If an estimated model yields an 8% change in the dollar for every percentage point change in expectations and a negative 2% change for every percentage point change in the term premium (hypothetical and educational coefficients), the forecast equals 5.42%: 5.76 from expectations and negative 0.34 from the term premium.",
+      "Step 4, comparison with reality: The Dollar Index rose by 7.85% in one year; the unexplained residual is 2.43 percentage points, which must be attributed to external factors such as the monetary policy of the ECB and the Bank of Japan.",
+      "Step 5, model uncertainty: The Kim-Wright model (series THREEFYTP10 on FRED) showed the 10-year term premium at 0.9048 on December 4, and the San Francisco dashboard showed 1.32 on December 21; the 0.4152 percentage point difference is more than twice the total one-year change in the term premium. The future term premium ten years out is also recorded at 1.5353."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "The variable term premium is an estimate, and the difference between models can be larger than the signal itself; combining series from different models in a regression creates artificial error.",
+      "Dollar behavior on the decision day differs from the following week: Since 2015, in 10 cases of largely priced-in rate hikes, the dollar weakened on the decision day in 8 cases but strengthened in the following week in 8 cases. Explicitly define the forecast horizon.",
+      "The coefficients are hypothetical and do not replace actual estimation. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you decomposed the long-term yield into the expected rate and term premium?",
+    "Are you using a consistent source for estimating the term premium?",
+    "Have you tested the coefficients of the two components separately and out-of-sample?",
+    "Have you included the impact of the counterparty central banks' policy in the model?",
+    "Have you specified the forecast horizon (decision day or the following week)?"
+   ],
+   "mistakes": [
+    "Direct use of the 10-year yield differential as a carry signal, while term premiums partially offset the currency premium.",
+    "Equating estimates from different term premium models.",
+    "Assuming Uncovered Interest Parity holds in currency forecasting.",
+    "Generalizing the decision-day reaction to subsequent days."
+   ],
+   "terms": [
+    [
+     "Term Premium",
+     "Term premium: The excess return of long-term bonds over the average of expected short-term rates over their life."
+    ],
+    [
+     "Uncovered Interest Parity",
+     "Uncovered Interest Parity: A hypothesis according to which the interest rate differential is compensated by the expected change in the exchange rate, which does not hold in the data."
+    ],
+    [
+     "Currency Risk Premium",
+     "Currency risk premium: The expected excess return of holding deposits in a foreign currency after accounting for exchange rate changes."
+    ],
+    [
+     "ACM Model",
+     "Adrian-Crump-Moench model: A model for pricing the term structure with linear regressions whose specification tests prefer the five principal components of yields."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلەکانی پێشبینیکردنی جووڵەی نرخی دراو لەسەر بنەمای گۆڕانکارییەکانی Term Premium",
+   "dek": "فێرکاریی چەندێتییکردنی جیاکردنەوەی قازانجی قەرزە درێژخایەنەکان بۆ ڕێڕەوی نرخی چاوەڕوانکراو و قازانجی کاتی، و دروستکردنی مۆدێلێکی دوو بەشی بۆ پێشبینیکردنی جووڵەی دراو؛ بە بەکارهێنانی داتای ئەمڕۆی قازانجی دە ساڵەی ئەمریکا و پێوەرەی دۆلار، بە شێوەی هەنگاو بە هەنگاو.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: قازانجی 5 لەسەد، قازانجی کاتی 1.32 و دۆلاری بەهێز",
+     "t": [
+      "قازانجی دە ساڵەی خەزێنەی ئەمریکا لە 21ی کانوونی یەکەم لەسەر 5.02 لەسەد داخرا. داشبۆردی فیدراڵ ڕیزەرڤی سانفرانسیسکۆ بۆ هەمان ڕۆژ قازانجی 5.06 لەسەد بۆ 3.74 لەسەد تێکڕای نرخی شەوانەی چاوەڕوانکراو و 1.32 یەکەی لەسەد قازانجی کاتی (Term Premium) لێک هەڵدەوەشێنێتەوە.",
+      "لە هەمان ساڵدا، پێوەرەی دۆلار 7.85 لەسەد و USD/JPY 3.41 لەسەد بەرز بوونەتەوە و EUR/USD لەسەر 1.069 داخراوە. هاوکات بانکی ناوەندی ئەورووپا نرخی سپاردەی لە 2.50 بۆ 2.75 لەسەد و بانکی ژاپۆن نرخی بنەڕەتیی 25 خاڵی بنەڕەتی تا 1.5 لەسەد بەرز کردەوە.",
+      "لە ڕۆژی بەرزکردنەوەی نرخی فیدراڵ لە کانوونی یەکەم، دۆلار دوای بازدانێکی سەرەتایی نزیکەی 0.14 لەسەد نزمتر داخرا و قازانجی دە ساڵە 5.5 خاڵی بنەڕەتی دابەزی. پرسیاری ئەم وتارە هەر ئەمەیە: کام بەشی قازانجی درێژخایەن، واتە ڕێڕەوی نرخ یان قازانجی کاتی، زانیاریی بۆ پێشبینیکردنی دراو تێدایە؟"
+     ]
+    },
+    {
+     "h": "چەمک: دوو بەشی قازانجی درێژخایەن و دوو کەناڵی کاریگەری لەسەر دراو",
+     "t": [
+      "قازانجی قەرزە درێژخایەنەکان دەکرێت بۆ تێکڕای نرخە کورتخایەنە چاوەڕوانکراوەکان لە ماوەی تەمەنی قەرزەکان و قازانجی کاتی لێک هەڵبوەشێنرێتەوە؛ قازانجی کاتی ئەو قەرەبووەیە کە وەبەرهێنەر بۆ هەڵگرتنی قەرزە درێژخایەنەکان لە جیاتی گەڕاندنەوەی قەرزە کورتخایەنەکان دەیەوێت. ئەم بەشە بە ڕاشکاوی نابینرێت و بە مۆدێلەکانی وەک مۆدێلی سێ فاکتەری کیم-ڕایت یان مۆدێلی پێنج فاکتەری ئادریان-کرامپ-موئێنش (ACM) مەزەندە دەکرێت.",
+      "کەناڵی یەکەم، کەناڵی چاوەڕوانییەکانە: بەرزبوونەوەی ڕێڕەوی چاوەڕوانکراوی نرخی ئەمریکا بەراورد بە وڵاتانی دیکە، قازانجی ڕێژەیی سپاردە دۆلارییەکان بەرز دەکاتەوە. کەناڵی دووەم، کەناڵی مەترسییە: بەرزبوونەوەی قازانجی کاتی واتە وەبەرهێنەران بۆ مەترسیی ماوەی قەرزەکانی ئەو وڵاتە قەرەبووی زیاتریان دەوێت و ئەمە بە زۆرەملێ بۆ داواکاریی زیاتر بۆ دراوی ئەو وڵاتە وەرناگێڕدرێت.",
+      "بۆیە مۆدێلی پێشبینیکردنی دراو لەسەر بنەمای قازانجی کاتی، لە جیاتی جیاوازیی خاوی قازانگەکان، گۆڕانکاریی هەر بەشێک بە جیا دەخاتە ناو مۆدێلەکە و کۆئەندام (ضریب)ی جیاواز بۆیان مەزەندە دەکات."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: قازانجی مەترسیی دراو و پێکهاتەی کاتییەکەی",
+     "t": [
+      "فاما (1984) نیشانی دا زۆربەی گۆڕانکارییەکانی نرخە پێشوەختەکان (Forward) بەهۆی گۆڕانکاریی قازانگەکانەوەیە و بەشی قازانج لەگەڵ بەشی نرخی نەقدیی چاوەڕوانکراو پەیوەندیی نەرێنیی هەیە. ئینگڵ (2016) لە American Economic Review دوو مەتەڵی پێکەوە دانا: وڵاتانی خاوەن نرخی سوودی بەرز، قازانجی چاوەڕوانکراوی بەرزیان لەسەر سپاردەی کورتخایەن هەیە و دراوی وڵاتانی خاوەن نرخی سوودی ڕاستەقینەی بەرز، بەهێزترە لەوەی کە ڕێڕەوی چاوەڕوانکراوی جیاوازیی نرخی ڕاستەقینە ڕوونی بکاتەوە.",
+      "لاستیک، ستاتۆپۆلۆس و ڤێردلان (2019) لە American Economic Review نیشانیان دا قازانجی مامەڵەکانی کری دراوی (Carry Trade) بە زیادبوونی وادەی قەرزە بیانییەکان کەمدەبێتەوە، چونکە قازانجە کاتییەکانی دراوی ناوخۆیی کە بە زیادبوونی وادە زیاد دەبن، قازانجی مەترسیی دراو خەنسا دەکەن. واتە جیاوازیی قازانجی درێژخایەن، پێچەوانەی جیاوازیی نرخی کورتخایەن، ئاماژەیەکی لاوازتری کری بۆ دراوە.",
+      "کیم و ڕایت (2005) بەشێکی گەورەی دابەزینی قازانجی درێژخایەنەکانی دوای ناوەڕاستی 2004یان بۆ دابەزینی قازانجی کاتی گەڕاندەوە و ئادریان، کرامپ و موئێنش (2013) مۆدێلی ڕێگرێسۆنی هێڵییان لەگەڵ پێنج پێکهاتەی سەرەکیی قازانگەکان هەڵبژارد. خاڵی کردەیی ئەوەیە کە مۆدێلەکان لەسەر ئاستی قازانجی کاتی هاوڕا نین: سێ مۆدێلی سیستەمی فیدراڵ ڕیزەرڤ هەمان چەمکیان نزیکەی 0.6، 0.9 و 1.3 یەکەی لەسەد مەزەندە کردووە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: دروستکردنی مۆدێلی دوو بەشی پێشبینیکردنی دراو",
+     "t": [
+      "لێک هەڵوەشاندنەوەی قازانج: زنجیرە ڕۆژانەکانی «نرخی چاوەڕوانکراو» و «قازانجی کاتی» لە سەرچاوەیەکی جێگیر (بۆ نموونە داشبۆردی سانفرانسیسکۆ یان زنجیرەکانی FRED) وەربگرن و سەرچاوەکە لە ناوەڕاستی کارەکەدا مەگۆڕن.",
+      "جیاکردنەوەی گۆڕانکارییەکان: لە هەر ئاسۆیەکی کاتیدا (مانگانە یان سێ مانگانە)، گۆڕانکاریی قازانج بۆ پشکی چاوەڕوانییەکان و پشکی قازانجی کاتی دابەش بکەن.",
+      "مەزەندەکردنی کۆئەندامەکان: گۆڕانکاریی لۆگاریتمیی دراو لەسەر دوو بەشەکە ڕێگرێس بکەن؛ چاوەڕوانیی تیۆری ئەوەیە کە کۆئەندامی چاوەڕوانییەکان ئەرێنی و کۆئەندامی قازانجی کاتی بچووک یان تەنانەت نەرێنی بێت.",
+      "پەسەندکردن: کارایی دەرەوەی نموونە لەگەڵ مۆدێلێکی هەنگاوی هەڕەمەکی بەراورد بکەن و ڕەفتاری ڕۆژی بڕیاری بانکی ناوەندی بە جیا لێکۆڵینەوەی بۆ بکەن.",
+      "«چارت ڕابردوو پیشان دەدات و ئێمە سەیری دەکەین تا داهاتوو ببینین؛ شیکاری واتە خاکەڕایی لە نێوان ئەم دوو نیگایەدا.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: جیاکردنەوەی گۆڕانکاریی یەک ساڵەی قازانجی دە ساڵە",
+     "t": [
+      "هەنگاوی 1، کێشی قازانجی کاتی: کۆی 3.74 و 1.32 دەکاتە 5.06 و قازانجی کاتی 26.1 لەسەدی قازانجی دە ساڵە پێک دەهێنێت.",
+      "هەنگاوی 2، گۆڕانکاریی یەک ساڵە: ساڵێک لەمەوبەر قازانج 4.17 لەسەد بوو، کە بریتی بوو لە 3.02 لەسەد نرخی چاوەڕوانکراو و 1.15 یەکەی لەسەد قازانجی کاتی. قازانج 0.89 یەکەی لەسەد بەرز بووەتەوە؛ 0.72 لە چاوەڕوانییەکان (80.9 لەسەد) و 0.17 لە قازانجی کاتی (19.1 لەسەد).",
+      "هەنگاوی 3، مۆدێلی گریمانەیی: ئەگەر مۆدێلێکی مەزەندەکراو بەرامبەر بە هەر یەکەی لەسەد گۆڕانکاریی چاوەڕوانییەکان 8 لەسەد و بەرامبەر بە هەر یەکەی لەسەد گۆڕانکاریی قازانجی کاتی نەرێنی 2 لەسەد گۆڕانکاری لە دۆلار بدات (کۆئەندامی گریمانەیی و فێرکاری)، پێشبینییەکە یەکسانە بە 5.42 لەسەد: 5.76 لە چاوەڕوانییەکان و نەرێنی 0.34 لە قازانجی کاتی.",
+      "هەنگاوی 4، بەراورد لەگەڵ ڕاستی: پێوەرەی دۆلار لە ساڵێکدا 7.85 لەسەد بەرز بووەوە؛ پاشماوەی ڕووننەکراوە 2.43 یەکەی لەسەد بوو کە دەبێت بۆ هۆکارە دەرەکییەکان وەک سیاسەتی بانکی ناوەندیی ئەورووپا و ژاپۆن بگەڕێندرێتەوە.",
+      "هەنگاوی 5، نادڵنیایی مۆدێل: مۆدێلی کیم-ڕایت (زنجیرەی THREEFYTP10 لە FRED) قازانجی کاتیی دە ساڵەی لە 4ی کانوونی یەکەم 0.9048 و داشبۆردی سانفرانسیسکۆ لە 21ی کانوونی یەکەم 1.32 نیشان دەدا؛ جیاوازیی 0.4152 یەکەی لەسەدی زیاتر لە دوو هێندەی کۆی گۆڕانکاریی یەک ساڵەی قازانجی کاتییە. قازانجی کاتیی داهاتووی دە ساڵ دواتریش 1.5353 تۆمار کراوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "قازانجی کاتیی گۆڕاو مەزەندەیەکە و جیاوازیی نێوان مۆدێلەکان دەکرێت لە خۆی ئاماژەکە گەورەتر بێت؛ تێکەڵکردنی زنجیرەی مۆدێلە جیاوازەکان لە ڕێگرێسۆنێکدا هەڵەیەکی دەستکرد دروست دەکات.",
+      "ڕەفتاری دۆلار لە ڕۆژی بڕیار لەگەڵ هەفتەی دواتر جیاوازە: لە 2015ەوە لە 10 حاڵەتی بەرزکردنەوەی نرخ کە بە زۆری نرخەکەی دیاری کرابوو، دۆلار لە 8 حاڵەتدا لە ڕۆژی بڕیار لاواز بوو بەڵام لە 8 حاڵەتدا لە هەفتەی دواتر بەهێز بوو. ئاسۆی پێشبینیکردن بە ڕاشکاوی دیاری بکەن.",
+      "کۆئەندامەکان گریمانەیین و جێگەی مەزەندەی ڕاستەقینە ناگرنەوە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "قازانجی درێژخایەنت بۆ نرخی چاوەڕوانکراو و قازانجی کاتی لێک هەڵوەشاندووەتەوە؟",
+    "لە سەرچاوەیەکی جێگیر بۆ مەزەندەکردنی قازانجی کاتی بەکاردەهێنیت؟",
+    "کۆئەندامی دوو بەشەکە بە جیا و لە دەرەوەی نموونە تاقیت کردووەتەوە؟",
+    "کاریگەریی سیاسەتی بانکە ناوەندییەکانی لایەنی بەرامبەرت لە مۆدێلەکەدا داناوە؟",
+    "ئاسۆی پێشبینیکردن (ڕۆژی بڕیار یان هەفتەی دواتر)ت دیاری کردووە؟"
+   ],
+   "mistakes": [
+    "بەکارهێنانی ڕاستەوخۆی جیاوازیی قازانجی دە ساڵە وەک ئاماژەی کری، لە کاتێکدا قازانجە کاتییەکان بەشێک لە قازانجی دراو خەنسا دەکەن.",
+    "یەک خستنی مەزەندەی مۆدێلە جیاوازەکانی قازانجی کاتی.",
+    "گریمانەی بەرقەراربوونی یەکسانیی نرخی سوودی داپۆشراونەکراو لە پێشبینیکردنی دراودا.",
+    "گشتاندنی کاردانەوەی ڕۆژی بڕیار بۆ ڕۆژانی دواتر."
+   ],
+   "terms": [
+    [
+     "Term Premium",
+     "قازانجی کاتی؛ زیادەی قازانجی قەرزە درێژخایەنەکان لەسەر تێکڕای نرخە کورتخایەنە چاوەڕوانکراوەکان لە ماوەی تەمەنی قەرزەکەدا."
+    ],
+    [
+     "Uncovered Interest Parity",
+     "یەکسانیی نرخی سوودی داپۆشراونەکراو؛ گریمانەیەک کە بەپێی ئەو جیاوازیی نرخ لەگەڵ گۆڕانکاریی چاوەڕوانکراوی دراو قەرەبوو دەکرێتەوە و لە داتاکاندا بەرقەرار نییە."
+    ],
+    [
+     "Currency Risk Premium",
+     "قازانجی مەترسیی دراو؛ قازانجی چاوەڕوانکراوی زیادەی هەڵگرتنی سپاردە بە دراوی بیانی دوای ژماردنی گۆڕانکاریی نرخی دراو."
+    ],
+    [
+     "ACM Model",
+     "مۆدێلی ئادریان-کرامپ-موئێنش بۆ دیاریکردنی نرخی پێکهاتەی کاتی بە ڕێگرێسۆنە هێڵییەکان کە تاقیکردنەوەکانی ڕوونکردنەوەی ئەو پێنج پێکهاتە سەرەکییەی قازانگەکان هەڵدەبژێرێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2245,5 +2423,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:04:21+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:04:29+00:00"
+  }
  }
 }

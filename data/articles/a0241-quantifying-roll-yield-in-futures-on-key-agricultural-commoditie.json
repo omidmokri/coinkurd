@@ -408,6 +408,172 @@
      "منفعت نگه‌داری کالای فیزیکی که با افزایش موجودی به‌صورت غیرخطی کاهش می‌یابد."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying Roll Yield in Key Agricultural Futures Contracts",
+   "dek": "An educational guide on quantifying roll yield in corn, soybean, and wheat futures based on this week's price curve; from definition and the theory of storage to the step-by-step calculation of periodic and annualized roll yield.",
+   "sections": [
+    {
+     "h": "Context: Rising corn inventories and Black Sea pressure on wheat",
+     "t": [
+      "In the December WASDE report, the USDA lowered 2026-27 corn exports from 3.275 to 3.175 billion bushels and raised ending stocks from 1.758 to 1.858 billion bushels. Following this report, March corn fell 9 cents to close at 4.4650 USD per bushel, the lowest close for this contract since June 29.",
+      "In wheat, attacks on vessels and infrastructure in the Black Sea have disrupted exports since July, yet Black Sea wheat prices have fallen 23% since July, and the milling wheat index for ports in this region was assessed at 175 USD per ton on December 11. Combined exports from Russia and Ukraine for the current crop year are estimated to be 15.6 million tons lower.",
+      "Two macro variables also affect agricultural commodities: the Dollar Index at 106.16 on 2026-12-21 with a 7.85% one-year growth, and WTI crude oil at 77.73 USD with a -15.47% one-month change, which impacts grains through biofuel pathways and production costs."
+     ]
+    },
+    {
+     "h": "Concept: Roll yield and the slope of the futures curve",
+     "t": [
+      "An investor holding a futures position closes the near-term contract before maturity and opens the next contract. If the next contract is more expensive (Contango), the roll yield is negative assuming a static curve; if it is cheaper (Backwardation), it is positive. CME cites an oil example where a 5.4% positive roll yield resulted from the backwardation of the curve.",
+      "Practical approximation: Periodic roll yield equals (near-term contract price minus next contract price) divided by the next contract price; to compare across commodities, we annualize it based on the time to maturity.",
+      "The theory of storage explains why the curve slope changes: Fama and French showed that the difference between futures and spot prices (basis) reacts to interest rates and the seasonality of the convenience yield."
+     ]
+    },
+    {
+     "h": "Research evidence: Inventory, term structure, and risk premium",
+     "t": [
+      "Gorton, Hayashi, and Rouwenhorst, using data from 31 commodity futures and physical inventories from 1969 to 2006, showed that the commodity risk premium changes with inventory levels and that the convenience yield decreases non-linearly as inventories rise; the returns of momentum and backwardation strategies partly stem from selecting low-inventory commodities.",
+      "Erb and Harvey showed that individual commodity futures have historically had near-zero excess returns, but strategies based on term structure have been a source of above-average returns; they simultaneously warned against extrapolating past performance.",
+      "Bessembinder showed that futures returns for currencies and agricultural products change with the net position of hedgers, meaning \"hedging pressure\" is a determinant of the futures premium. Fama and French also found predictive power for 10 out of 21 commodities."
+     ]
+    },
+    {
+     "h": "Analytical framework: Decomposing futures returns into three components",
+     "t": [
+      "Decompose the return of a fully collateralized futures position into three components: spot price change, roll yield resulting from the curve slope, and collateral interest. For corn, soybeans, and wheat, take the near-term and next contracts from the active contract table and calculate the roll yield for each pair.",
+      "Then compare the slope with inventory: when ending stocks rise, according to the findings of Gorton et al., it is logical to expect a deeper contango and more negative roll yield. Analyze the \"old crop vs. new crop\" gap in soybeans and corn (July contract vs. November or December) separately, as it seasonalizes the curve.",
+      "“The market does not reward being right; it rewards being right at the right time. And time is the scarcest asset of all.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Example using today's data: Roll yield of corn, soybeans, and wheat",
+     "t": [
+      "Step 1, converting price notation: In the contract table, 450'4 means 450 and 4/8 cents, equal to 450.5 cents per bushel. March corn is 441 cents and May corn is 450.5 cents.",
+      "Step 2, corn: The roll yield from March to May is -2.11% for approximately 2 months; with 6 rolls per year, the annualized approximation is -12.66%. The slope from March to December 2027 (475 cents) is also -7.16%; a contango consistent with rising stocks.",
+      "Step 3, inventory change: Corn ending stocks rose 5.69% and the March price fell from 446.5 cents on December 10 to 441 cents, meaning a -1.23% point change.",
+      "Step 4, soybeans: January is 1271.25 and March is 1269 cents; roll yield is +0.18% (mild backwardation). The old crop vs. new crop gap, July 1278.75 versus November 1219 cents, is 4.90%.",
+      "Step 5, wheat: March is 565.5 and May is 573.5 cents; roll yield is -1.39%. The slope from March to December 2027 (615.25 cents) is -8.09%. Despite Black Sea disruption, the Chicago wheat curve is still in deep contango."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The calculated roll yield assumes a static curve; in practice, the curve shifts and the price of the next contract may rise or fall by the time of the roll. The annualized figure is only a comparison tool, not a return forecast.",
+      "Price data dates are not identical: the wheat table is from 2026-12-10 and the corn and soybean tables are from 2026-12-18 and 2026-12-19; before deciding, read all contracts at the same moment. Do not confuse the seasonal old crop vs. new crop gap with structural contango.",
+      "According to Erb and Harvey's findings, extrapolating past returns of term structure strategies is dangerous, and transaction costs and price slippage in frequent rolls reduce net returns. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Read the near-term and next contract prices simultaneously and from a single source.",
+    "Convert grain price fractional notation (such as 450'4) to decimal cents.",
+    "Annualize the roll yield based on the time to maturity.",
+    "Assess the curve slope alongside WASDE ending stocks.",
+    "Analyze the old crop vs. new crop gap separately from the roll yield."
+   ],
+   "mistakes": [
+    "Equating spot price return with the actual return of a futures position.",
+    "Comparing commodity roll yields without annualizing.",
+    "Ignoring the role of inventory and convenience yield in the curve slope.",
+    "Using prices from different days for a single curve."
+   ],
+   "terms": [
+    [
+     "Roll Yield",
+     "The portion of a futures position return that arises from replacing the near-term contract with the next contract and the slope of the curve."
+    ],
+    [
+     "Contango / Backwardation",
+     "Upward-sloping curve (further contract is more expensive) and downward-sloping curve (further contract is cheaper)."
+    ],
+    [
+     "Convenience Yield",
+     "The benefit of holding the physical commodity, which decreases non-linearly as inventory increases."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمکردنەوەی بازدەی ڕۆڵ لە گرێبەستەکانی داهاتووی بەرهەمە کشتوکاڵییە سەرەکییەکان",
+   "dek": "فێرکاریی کەمکردنەوەی بازدەی ڕۆڵ (Roll Yield) لە گرێبەستەکانی داهاتووی گەنمەشامی، سۆیا و گەنم لەسەر بنەمای چەماوەی نرخی ئەم هەفتەیە؛ لە پێناسە و تیۆری کۆگاکردنەوە تا ژماردنی هەنگاو بە هەنگاوی بازدەی ڕۆڵی خولی و ساڵانەکراو.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بەرزبوونەوەی یەدەگی گەنمەشامی و فشاری دەریای ڕەش لەسەر گەنم",
+     "t": [
+      "وەزارەتی کشتوکاڵی ئەمریکا لە ڕاپۆرتی کانوونی یەکەمی WASDEدا، هەناردەی گەنمەشامیی ساڵی ٢٠٢٦-٢٧ی لە ٣.٢٧٥ ملیار بۆ ٣.١٧٥ ملیار بۆشڵ کەم کردەوە و یەدەگی کۆتایی خولەکەی لە ١.٧٥٨ بۆ ١.٨٥٨ ملیار بۆشڵ بەرز کردەوە. دوای ئەم ڕاپۆرتە، گەنمەشامیی ڕادەستکراوی مانگی ئازار ٩ سەنت دابەزی و لە ٤.٤٦٥٠ دۆلار بۆ هەر بۆشڵێک داخرا، کە نزمترین داخستنی ئەم گرێبەستە بوو لە ٢٩ی حوزەیرانەوە.",
+      "لە گەنمدا، هێرشەکان بۆ سەر کەشتییەکان و ژێرخانەکان لە دەریای ڕەش لە مانگی تەممووزەوە هەناردەکردنیان تێکداوە، بەڵام نرخی گەنمی دەریای ڕەش لە تەممووزەوە ٢٣٪ دابەزیوە و پێوەرەی گەنمی ئاش لە بەندەرەکانی ئەم ناوچەیە لە ١١ی کانوونی یەکەمدا ١٧٥ دۆلار بۆ هەر تەنێک خەمڵێنرا. هەناردەی کۆی ڕووسیا و ئوکراینا لە ساڵی کشتوکاڵیی ئێستادا ١٥.٦ ملیۆن تەن کەمتر مەزەندە دەکرێت.",
+      "دوو گۆڕاوی گەورەش کاریگەرییان لەسەر کاڵا کشتوکاڵییەکان هەیە: پێوەرەی دۆلار لە ٢٠٢٦-١٢-٢١ لە ١٠٦.١٦ و بە گەشەی ساڵانەی ٧.٨٥٪، و نەوتی WTI لە ٧٧.٧٣ دۆلار بە گۆڕانی مانگانەی -١٥.٤٧٪ کە لە ڕێگەی سووتەمەنیی زیستی و تێچووی بەرهەمهێنانەوە کاریگەری لەسەر دانەوێڵەکان دادەنێت."
+     ]
+    },
+    {
+     "h": "چەمک: بازدەی ڕۆڵ و لێژیی چەماوەی داهاتوو",
+     "t": [
+      "سەرمایەگوزارێک کە پێگەی داهاتوو دەپارێزێت، پێش گەیشتن بە وادەی گرێبەستە نزیکەکە دایدەخات و گرێبەستی داهاتوو دەکاتەوە. ئەگەر گرێبەستی داهاتوو گرانتر بێت (کانتانگۆ، Contango) بە جێگیربوونی چەماوەکە، بازدەی ڕۆڵ نەرێنییە و ئەگەر هەرزانتر بێت (بەک‌وۆردەیشن، Backwardation) ئەرێنییە. CME نموونەی نەوتی هێناوەتەوە کە تێیدا ٥.٤٪ بازدەی ڕۆڵی ئەرێنی لە بەک‌وۆردەیشنی چەماوەکەوە سەرچاوەی گرتووە.",
+      "خەمڵاندنی بەکردار: بازدەی ڕۆڵی خولی یەکسانە بە (نرخی گرێبەستی نزیک کەمکردنەوەی نرخی گرێبەستی داهاتوو) دابەشکردن بەسەر نرخی گرێبەستی داهاتوو؛ بۆ بەراوردکردن لەنێوان کاڵاکاندا، بەپێی ماوەی گەیشتن بە وادە، ساڵانەی دەکەین.",
+      "تیۆری کۆگاکردنەوە ڕوونی دەکاتەوە بۆچی لێژیی چەماوەکە دەگۆڕێت: فاما و فرێنچ نیشانیان دا جیاوازیی نرخی داهاتوو و نەخت (بنەما) کاردانەوەی دەبێت بۆ ڕێژەی سوود و وەرزیبوونی بازدەی سوودمەندی (Convenience Yield)."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: کۆگا، پێکهاتەی کاتی و قەرەبووی مەترسی",
+     "t": [
+      "گۆرتۆن، هایاشی و ڕۆوونهۆرست بە داتای ٣١ گرێبەستی داهاتووی کاڵا و کۆگای فیزیکی لە ١٩٦٩ تا ٢٠٠٦ نیشانیان دا قەرەبووی مەترسیی کاڵاکان بە ئاستی کۆگا دەگۆڕێت و بازدەی سوودمەندی بە زیادبوونی کۆگا بەشێوەی ناهێڵی کەم دەبێتەوە؛ بازدەی ستراتیژییەکانی مۆمێنتەم و بەک‌وۆردەیشن تا ڕادەیەک لە هەڵبژاردنی کاڵای کەم‌کۆگاوە دێت.",
+      "ئەرب و هارڤی نیشانیان دا تاک‌تاکی گرێبەستەکانی داهاتووی کاڵا بەشێوەی مێژوویی بازدەی زیادەی نزیک بە سفریان هەبووە، بەڵام ستراتیژییەکانی پشت بەستوو بە پێکهاتەی کاتی سەرچاوەی بازدەی بەرزتر لە مامناوەند بوون؛ و هاوکات هۆشدارییان دا لەبارەی گشتاندنی ئەنجامی ڕابردوو.",
+      "بیسمبایندەر نیشانی دا بازدەی داهاتووی دراوەکان و بەرهەمە کشتوکاڵییەکان بە پێگەی پوختی پارێزەرانی مەترسی دەگۆڕێت، واتە «فشاری پاراستن» لە هۆکارەکانی دیاریکردنی قەرەبووی داهاتووە. فاما و فرێنچیش توانای پێشبینیکردنیان بۆ ١٠ کاڵا لە ٢١ کاڵا دۆزییەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: شیکردنەوەی بازدەی داهاتوو بۆ سێ بەش",
+     "t": [
+      "بازدەی پێگەیەکی داهاتووی تەواو بارمتەکراو بۆ سێ بەش دابەش بکە: گۆڕانی نرخی نەخت، بازدەی ڕۆڵ کە لە لێژیی چەماوەکەوە دێت، و سوودی بارمتە. بۆ گەنمەشامی، سۆیا و گەنم، گرێبەستی نزیک و داهاتوو لە خشتەی گرێبەستە چالاکەکان وەربگرە و بازدەی ڕۆڵی هەر جووتێک بژمێرە.",
+      "دواتر لێژییەکە بە کۆگا بەراورد بکە: کاتێک یەدەگی کۆتایی خول بەرز دەبێتەوە، بەپێی دۆزینەوەکەی گۆرتۆن و هاوکارانی، چاوەڕوانیی کانتانگۆی قووڵتر و بازدەی ڕۆڵی نەرێنیتر لۆژیکییە. کەلێنی «بەرهەمی کۆن و نوێ» لە سۆیا و گەنمەشامیدا (گرێبەستی تەممووز بەرامبەر تشرینی دووەم یان کانوونی یەکەم) بە جیا شیکار بکە، چونکە چەماوەکە وەرزی دەکات.",
+      "«بازاڕ پاداشتی ڕاستبوون نادات؛ پاداشتی ڕاستبوون لە کاتی خۆیدا دەدات. و کات دەگمەنترین دارایییە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: بازدەی ڕۆڵی گەنمەشامی، سۆیا و گەنم",
+     "t": [
+      "هەنگاوی ١، گۆڕینی هێمای نرخ: لە خشتەی گرێبەستەکاندا ٤٥٠'٤ واتە ٤٥٠ و ٤/٨ سەنت، یەکسانە بە ٤٥٠.٥ سەنت بۆ هەر بۆشڵێک. گەنمەشامیی ئازار ٤٤١ سەنت و گەنمەشامیی ئایار ٤٥٠.٥ سەنتە.",
+      "هەنگاوی ٢، گەنمەشامی: بازدەی ڕۆڵ لە ئازارەوە بۆ ئایار یەکسانە بە -٢.١١٪ بۆ نزیکەی ٢ مانگ؛ بە ٦ جار ڕۆڵ لە ساڵێکدا، خەمڵاندنی ساڵانە دەبێتە -١٢.٦٦٪. لێژیی ئازار تا کانوونی یەکەمی ٢٠٢٧ (٤٧٥ سەنت)یش -٧.١٦٪ە؛ کانتانگۆیەک کە لەگەڵ زیادبوونی یەدەگدا گونجاوە.",
+      "هەنگاوی ٣، گۆڕانی یەدەگ: یەدەگی کۆتایی خولی گەنمەشامی ٥.٦٩٪ بەرز بووەوە و نرخی ئازار لە ٤٤٦.٥ سەنت لە ١٠ی کانوونی یەکەمەوە گەیشتە ٤٤١ سەنت، واتە -١.٢٣٪ گۆڕانی خاڵی.",
+      "هەنگاوی ٤، سۆیا: کانوونی دووەم ١٢٧١.٢٥ و ئازار ١٢٦٩ سەنتە؛ بازدەی ڕۆڵ +٠.١٨٪ (بەک‌وۆردەیشنی نەرم). کەلێنی بەرهەمی کۆن و نوێ، تەممووز ١٢٧٨.٧٥ بەرامبەر تشرینی دووەم ١٢١٩ سەنت، یەکسانە بە ٤.٩٠٪.",
+      "هەنگاوی ٥، گەنم: ئازار ٥٦٥.٥ و ئایار ٥٧٣.٥ سەنت؛ بازدەی ڕۆڵ -١.٣٩٪. لێژیی ئازار تا کانوونی یەکەمی ٢٠٢٧ (٦١٥.٢٥ سەنت) یەکسانە بە -٨.٠٩٪. سەرەڕای تێکچوونی دەریای ڕەش، چەماوەی گەنمی شیکاگۆ هێشتا لە کانتانگۆی قووڵدایە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "بازدەی ڕۆڵی ژمێردراو بە گریمانەی چەماوەی جێگیرە؛ لە کردەدا چەماوەکە دەجووڵێت و نرخی گرێبەستی داهاتوو تا کاتی ڕۆڵ ڕەنگە بەرز یان نزم ببێتەوە. ژمارەی ساڵانەکراو تەنها ئامرازی بەراوردکردنە، نەک پێشبینیکردنی بازدە.",
+      "مێژووی داتای نرخەکان یەک نییە: خشتەی گەنم پەیوەستە بە ٢٠٢٦-١٢-١٠ و خشتەی گەنمەشامی و سۆیا پەیوەستە بە ٢٠٢٦-١٢-١٨ و ٢٠٢٦-١٢-١٩؛ پێش بڕیاردان، هەموو گرێبەستەکان لە یەک ساتدا بخوێنەرەوە. کەلێنی وەرزیی بەرهەمی کۆن و نوێ لەگەڵ کانتانگۆی پێکهاتەییدا تێکەڵ مەکە.",
+      "بەپێی دۆزینەوەکەی ئەرب و هارڤی، گشتاندنی بازدەی ڕابردووی ستراتیژییەکانی پێکهاتەی کاتی مەترسیدارە و تێچووی مامەڵە و خلیسکانی نرخ لە ڕۆڵە دووبارەکاندا، بازدەی پوخت کەم دەکاتەوە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "نرخی گرێبەستی نزیک و داهاتوو هاوکات و لە یەک سەرچاوەوە بخوێنەرەوە.",
+    "هێمای کەرتە نرخی دانەوێڵە (وەک ٤٥٠'٤) بۆ سەنت بە دەیەیی بگۆڕە.",
+    "بازدەی ڕۆڵ بەپێی ماوەی گەیشتن بە وادە ساڵانە بکە.",
+    "لێژیی چەماوەکە لە تەنیشت یەدەگی کۆتایی خولی WASDE بپێوە.",
+    "کەلێنی بەرهەمی کۆن و نوێ بە جیا لە بازدەی ڕۆڵ شیکار بکە."
+   ],
+   "mistakes": [
+    "یەکگرتنی بازدەی نرخی نەخت لەگەڵ بازدەی ڕاستەقینەی پێگەی داهاتوو.",
+    "بەراوردکردنی بازدەی ڕۆڵی کاڵاکان بەبێ ساڵانەکردن.",
+    "پشتگوێخستنی ڕۆڵی کۆگا و بازدەی سوودمەندی لە لێژیی چەماوەکەدا.",
+    "بەکارهێنانی نرخی ڕۆژانی جیاواز بۆ یەک چەماوە."
+   ],
+   "terms": [
+    [
+     "Roll Yield",
+     "بەشێک لە بازدەی پێگەی داهاتوو کە لە جێگرتنەوەی گرێبەستی نزیک بە گرێبەستی داهاتوو و لێژیی چەماوەکەوە سەرچاوە دەگرێت."
+    ],
+    [
+     "Contango / Backwardation",
+     "چەماوەی بەرزبووەوە (گرێبەستی دوورتر گرانتر) و چەماوەی نزمبووەوە (گرێبەستی دوورتر هەرزانتر)."
+    ],
+    [
+     "Convenience Yield",
+     "سوودی پاراستنی کاڵای فیزیکی کە بە زیادبوونی کۆگا بەشێوەی ناهێڵی کەم دەبێتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1633,5 +1799,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:03:50+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:03:56+00:00"
+  }
  }
 }

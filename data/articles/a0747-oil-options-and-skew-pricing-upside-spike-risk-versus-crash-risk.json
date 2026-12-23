@@ -400,6 +400,174 @@
      "ظرفیت تولیدی که در مدت کوتاه قابل فعال‌شدن است و نقش ضربه‌گیر شوک عرضه را دارد."
     ]
    ]
+  },
+  "en": {
+   "title": "Oil Options and Skew: Pricing the Risk of a Sudden Spike versus a Crash",
+   "dek": "Learn how volatility skew in oil options indicates the risk share of supply-driven spikes and demand-driven crashes, and how to extract the implied probability of each tail from the prices of out-of-the-money calls and puts.",
+   "sections": [
+    {
+     "h": "Context: Attacks on oil tankers and the 12.9% surge in Brent in one week",
+     "t": [
+      "After touching a four-month low of $82.61 on December 15, Brent closed the week ending December 18 with a 6.2% gain at $90.02 following reports of Iranian attacks on at least eight oil tankers within 24 hours, reaching $93.9 on December 22; a one-week gain of 12.9% and a one-year gain of 55.28%.",
+      "Brent has risen 49% since the beginning of the year, and the January WTI contract was $81.58 on December 21; in FRED data, WTI was recorded at $77.73 on December 15 with a one-month change of -15.47%. This gap shows that the risk to Middle Eastern maritime routes is priced more directly into Brent.",
+      "The International Energy Agency (IEA) estimated OPEC+ effective spare capacity at only 0.55 million barrels per day in its December report, while the flow through the Strait of Hormuz is 11.8 million barrels per day. When the supply buffer is this thin, the risk of a \"sudden spike\" becomes as important as the risk of a \"crash\" in option pricing."
+     ]
+    },
+    {
+     "h": "Concept: Skew, two tails, and risk reversal",
+     "t": [
+      "Volatility Skew means that the implied volatility of out-of-the-money options on either side of the price is not the same. The 25-delta risk reversal is the 25-delta call volatility minus the 25-delta put volatility; a positive value means the market is paying more to hedge against a price spike.",
+      "In oil, there are two tails with two different mechanisms: the lower tail comes from demand stagnation and inventory saturation, and the upper tail from a sudden supply disruption. The commodity storage model explains why prices are skewed and why \"rare but extreme explosions\" sometimes occur: when warehouses are empty, there is no buffer left for a supply shock.",
+      "Bates (1996) showed in German mark options that a model based solely on stochastic volatility cannot explain the extra kurtosis of the volatility smile with reasonable parameters; for this reason, a jump component is necessary for pricing the tails."
+     ]
+    },
+    {
+     "h": "Research evidence: Negative skew as the rule and positive skew as a warning",
+     "t": [
+      "A CME Group study showed that since January 2009, out-of-the-money crude oil puts have been more expensive than calls 92.5% of the time, and oil option skew has had a mild negative correlation with future price returns.",
+      "Kanzig (2021), using high-frequency data from OPEC announcements, showed that negative supply news immediately raises oil prices and increases inflation expectations; meaning the supply shock is priced directly through the expectations channel. Another study in the journal Energy also estimated that OPEC's use of spare capacity has reduced price volatility by perhaps as much as half.",
+      "In October of this year, with the intensification of supply risk in the Middle East, the WTI call skew reached +7.2%, the highest level since September 10; on that day, WTI was trading at about $102.83 and Brent at $117.08. The exact methodology of this index has not been disclosed, so only its direction is reliable."
+     ]
+    },
+    {
+     "h": "Analytical framework: Reading skew in four steps",
+     "t": [
+      "Signal: Read the risk reversal or call skew across several maturities; its crossing from negative to positive is a deviation from the dominant historical pattern.",
+      "Buffer: Place spare capacity and inventories alongside the skew; a thin buffer makes the upper tail heavy.",
+      "Implied probability: Convert the price of out-of-the-money calls and puts into the implied probability of a spike and crash scenario (example below).",
+      "Comparison: Compare the implied probability with your independent estimate of a supply shock or demand recession; skew is the price of insurance, not a forecast."
+     ]
+    },
+    {
+     "h": "Example based on today's data: The price of two tails in Brent at $93.9",
+     "t": [
+      "Step 1, recent movement: From the low of $82.61 to $93.9, Brent has risen 13.67%, and from $90.02 to $93.9, 4.31% in two trading days.",
+      "Step 2, buffer: The spare capacity of 0.55 is only 4.66% of the Strait of Hormuz flow and 0.53% of the global supply of 103.1 million barrels per day.",
+      "Step 3, two hypothetical scenarios: Consider a call with a strike price 20% higher ($112.68) and a put with a strike price 20% lower ($75.12). If a hypothetical 30% spike occurs, the price reaches $122.07 and the call yields $9.39 in profit; in a hypothetical 30% crash, the price reaches $65.73 and the put also yields $9.39.",
+      "Step 4, implied probability: If (hypothetically) the call is priced at $1.2 and the put at $0.7, ignoring discounting and normal volatility, the market assigns an approximate 12.8% probability to a spike and 7.5% to a crash; a 1.71 to 1 ratio in favor of the upper tail, meaning positive skew.",
+      "Step 5, comparison with history: Negative skew occurs 92.5% of the time, meaning positive skew is seen on only about 7.5% of days; the situation recorded this October at +7.2% is a historical exception, not the rule."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Buying an expensive call at the peak of positive skew is paying the highest insurance premium; if the supply shock is short-lived, both implied volatility and skew will collapse.",
+      "Selling out-of-the-money calls in a market with 0.55 million barrels per day of spare capacity is exposure to the same \"rare but extreme explosion\" that the storage model describes; its loss is not limited.",
+      "Skew indices with different methodologies are not directly comparable; check the definition, delta, and maturity before drawing conclusions. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you read the risk reversal signal across several maturities?",
+    "Have you assessed spare capacity and inventories alongside the skew?",
+    "Have you converted the price of out-of-the-money options into implied probability?",
+    "Have you checked the skew index methodology (delta, maturity)?",
+    "Have you included the scenario of volatility collapse after the shock is resolved in your calculation?"
+   ],
+   "mistakes": [
+    "Interpreting positive skew as a definitive forecast of price increases.",
+    "Assuming that the permanent pattern of oil is negative skew and ignoring regime shifts.",
+    "Selling upper-tail options in a market with a thin supply buffer.",
+    "Directly comparing skew indices with different definitions."
+   ],
+   "terms": [
+    [
+     "Volatility Skew",
+     "The difference in implied volatility of options at low and high strike prices, which shows the shape of the implied distribution tails."
+    ],
+    [
+     "Risk Reversal",
+     "25-delta call implied volatility minus 25-delta put implied volatility."
+    ],
+    [
+     "Spare Capacity",
+     "Production capacity that can be activated in a short period and acts as a supply shock buffer."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "بژاردەکانی نەوت و سکێو: نرخاندنی مەترسیی بەرزبوونەوەی لەناکاو بەرامبەر بە دابەزین",
+   "dek": "فێربە کە چۆن سکێوی گۆڕانکاری (Volatility Skew) لە بژاردەکانی نەوتدا پشکی مەترسیی بازدانی دابینکردن و دابەزینی خواست نیشان دەدات و چۆن دەکرێت ئەگەری تێگەیشتنی هەر دوو لایەنی نرخ لە بژاردەی کال و پوتی دەرەوەی پارە (Out-of-the-money) دەربهێنرێت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: هێرش بۆ سەر تانکەرەکانی نەوت و بازدانی ١٢.٩ لەسەدیی برێنت لە یەک هەفتەدا",
+     "t": [
+      "برێنت دوای ئەوەی لە ١٥ی کانوونی یەکەمدا دەستی لە نزمترین ئاستی چوار مانگی خۆی واتە ٨٢.٦١ دۆلار دا، بەهۆی ڕاپۆرتی هێرشی ئێران بۆ سەر لانیکەم هەشت تانکەری نەوت لە ماوەی ٢٤ کاتژمێردا، هەفتەی کۆتاییهاتوو بە ١٨ی کانوونی یەکەمی بە ٦.٢ لەسەد گەشە بە ٩٠.٠٢ دۆلار داخست و لە ٢٢ی کانوونی یەکەمدا گەیشتە ٩٣.٩ دۆلار؛ گەشەی یەک هەفتەیی ١٢.٩ لەسەد و یەک ساڵەی ٥٥.٢٨ لەسەد بوو.",
+      "برێنت لە سەرەتای ساڵەوە ٤٩ لەسەد بەرزبووەتەوە و گرێبەستی کانوونی دووەمی WTI لە ٢١ی کانوونی یەکەمدا ٨١.٥٨ دۆلار بوو؛ لە داتاکانی FRED، WTI لە ١٥ی کانوونی یەکەمدا ٧٧.٧٣ دۆلار بە گۆڕانکاریی مانگانەی -١٥.٤٧ لەسەد تۆمار کراوە. ئەم جیاوازییە نیشان دەدات کە مەترسیی ڕێڕەوە دەریاییەکانی ڕۆژهەڵاتی ناوەڕاست ڕاستەوخۆتر لە نرخی برێنتدا ڕەنگ دەداتەوە.",
+      "ئاژانسی نێودەوڵەتیی وزە لە ڕاپۆرتی کانوونی یەکەمدا توانای زیادەی کاریگەری ئۆپێک پلەسی تەنها ٠.٥٥ ملیۆن بەرمیل لە ڕۆژێکدا خەمڵاندووە، لە کاتێکدا ئەو بڕەی بە گەرووی هورمزدا تێدەپەڕێت ١١.٨ ملیۆن بەرمیلە لە ڕۆژێکدا. کاتێک بەرگریی دابینکردن هێندە لاواز بێت، مەترسیی «بازدانی لەناکاو» بە ئەندازەی مەترسیی «دابەزین» لە نرخی بژاردەکاندا گرنگی پەیدا دەکات."
+     ]
+    },
+    {
+     "h": "چەمک: سکێو، دوو لایەنەکە و ڕیسک ڕیڤێرسەڵ",
+     "t": [
+      "سکێوی گۆڕانکاری (Volatility Skew) واتە گۆڕانکاریی تێگەیشتنی بژاردەکانی دەرەوەی پارە لە هەردوو لای نرخی یەکسان، وەک یەک نییە. ڕیسک ڕیڤێرسەڵی ٢٥ دێڵتا، بریتییە لە گۆڕانکاریی کالی ٢٥ دێڵتا کەمکردنەوەی گۆڕانکاریی پوتی ٢٥ دێڵتا؛ بڕی ئەرێنی واتە بازاڕ بۆ دڵنیایی لە بازدانی نرخ پارەی زیاتر دەدات.",
+      "لە نەوتدا دوو لایەن بە دوو میکانیزمی جیاوازەوە هەن: لایەنی خوارەوە لە پاشەکشەی خواست و پڕبوونی کۆگاکانەوە دێت و لایەنی سەرەوە لە پچڕانی لەناکاوی دابینکردنەوە. مۆدێلی کۆگاکردنی کاڵا ڕوونی دەکاتەوە بۆچی نرخەکان چەماوەن و هەندێک جار «تەقینەوەی دەگمەن بەڵام توند» ڕوودەدات: کاتێک کۆگاکان بەتاڵ ببن، چیتر بەرگرییەک بۆ شۆکی دابینکردن نامێنێتەوە.",
+      "بیتس (١٩٩٦) لە بژاردەکانی مارکی ئەڵمانیدا نیشانی دا کە مۆدێلەکە تەنها بە گۆڕانکاریی هەڕەمەکی ناتوانێت کێشانی زیادەی زەردەخەنەی گۆڕانکاری بە پارامەترە گونجاوەکان ڕوون بکاتەوە؛ هەر بۆیە پێکهاتەی بازدان (Jump) بۆ نرخاندنی لایەنەکان پێویستە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: سکێوی نەرێنی وەک بنەما و سکێوی ئەرێنی وەک ئاگادارکەرەوە",
+     "t": [
+      "لێکۆڵینەوەی گرووپی CME نیشانی دا کە لە کانوونی دووەمی ٢٠٠٩ەوە لە ٩٢.٥ لەسەدی کاتەکاندا پوتی دەرەوەی پارەی نەوتی خاو گرانتر بوون لە کالەکان و سکێوی بژاردەکانی نەوت پەیوەندییەکی نەرێنیی نەرمی لەگەڵ قازانجی داهاتووی نرخدا هەبووە.",
+      "کانزیگ (٢٠٢١) بە داتاکانی فرە-فرێکوێنسی ڕاگەیاندنەکانی ئۆپێک نیشانی دا کە هەواڵی نەرێنیی دابینکردن دەستبەجێ نرخی نەوت بەرز دەکاتەوە و چاوەڕوانییە هەڵاوسانییەکان زیاد دەکات؛ واتە شۆکی دابینکردن ڕاستەوخۆ لە ڕێگەی کەناڵی چاوەڕوانییەکانەوە نرخاندنی بۆ دەکرێت. توێژینەوەیەکی دیکە لە گۆڤاری وزەدا خەمڵاندی کە بەکارهێنانی توانای زیادەی ئۆپێک، گۆڕانکاریی نرخی ڕەنگە تا نیوە کەم کردبێتەوە.",
+      "لە تشرینی یەکەمی ئەمساڵدا، بە توندبوونی مەترسیی دابینکردن لە ڕۆژهەڵاتی ناوەڕاست، سکێوی کالی WTI گەیشتە +٧.٢ لەسەد کە بەرزترین ئاست بوو لە ١٠ی ئەیلوولەوە؛ لەو ڕۆژەدا WTI بە نزیکەی ١٠٢.٨٣ و برێنت بە ١١٧.٠٨ دۆلار مامەڵەیان پێوە دەکرا. ڕێگەی وردی ئەم پێوەرە ڕانەگەیەندراوە، بۆیە تەنها ئاڕاستەکەی جێگەی متمانەیە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: خوێندنەوەی سکێو لە چوار هەنگاودا",
+     "t": [
+      "نیشانە: ڕیسک ڕیڤێرسەڵ یان سکێوی کال لە چەند وادەیەکدا بخوێنەرەوە؛ تێپەڕبوونی لە نەرێنییەوە بۆ ئەرێنی، لادانە لە ئەلگۆریتمی باوی مێژوویی.",
+      "بەرگری: توانای زیادە و کۆگاکان لە تەنیشت سکێو دابنێ؛ بەرگریی لاواز، لایەنی سەرەوە قورس دەکات.",
+      "ئەگەری تێگەیشتن: نرخی کال و پوتی دەرەوەی پارە بگۆڕە بۆ ئەگەری تێگەیشتنی سیناریۆی بازدان و دابەزین (نموونەی خوارەوە).",
+      "بەراورد: ئەگەری تێگەیشتن لەگەڵ خەمڵاندنی سەربەخۆی خۆت بۆ شۆکی دابینکردن یان پاشەکشەی خواست بەراورد بکە؛ سکێو نرخی بیمەیە، نەک پێشبینی."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: نرخی دوو لایەنەکە لە برێنتی ٩٣.٩ دۆلاریدا",
+     "t": [
+      "هەنگاوی ١، جووڵەی ئەم دواییە: لە نزمترین ئاستی ٨٢.٦١ تا ٩٣.٩ دۆلار، برێنت ١٣.٦٧ لەسەد بەرزبووەتەوە و لە ٩٠.٠٢ تا ٩٣.٩، ٤.٣١ لەسەد لە دوو ڕۆژی مامەڵەدا.",
+      "هەنگاوی ٢، بەرگری: توانای زیادەی ٠.٥٥ تەنها ٤.٦٦ لەسەدی ڕێڕەوی گەرووی هورمز و ٠.٥٣ لەسەدی دابینکردنی جیهانیی ١٠٣.١ ملیۆن بەرمیلە لە ڕۆژێکدا.",
+      "هەنگاوی ٣، دوو سیناریۆی گریمانەیی: کال بە نرخی جێبەجێکردنی ٢٠ لەسەد بەرزتر (١١٢.٦٨) و پوت بە نرخی جێبەجێکردنی ٢٠ لەسەد نزمتر (٧٥.١٢) لەبەرچاو بگرە. ئەگەر بازدانی گریمانەیی ٣٠ لەسەد ڕووبدات، نرخ دەگاتە ١٢٢.٠٧ و کال ٩.٣٩ دۆلار قازانج دەدات؛ لە دابەزینی گریمانەیی ٣٠ لەسەددا نرخ دەگاتە ٦٥.٧٣ و پوت-یش ٩.٣٩ دۆلار.",
+      "هەنگاوی ٤، ئەگەری تێگەیشتن: ئەگەر (گریمانە) کال ١.٢ دۆلار و پوت ٠.٧ دۆلار نرخ بن، بە پشتگوێخستنی داشکاندن و گۆڕانکاریی ئاسایی، بازاڕ ئەگەری نزیکەی ١٢.٨ لەسەد بۆ بازدان و ٧.٥ لەسەد بۆ دابەزین دەدات؛ ڕێژەی ١.٧١ بە ١ بە سوودی لایەنی سەرەوە، واتە سکێوی ئەرێنی.",
+      "هەنگاوی ٥، بەراورد لەگەڵ مێژوو: سکێوی نەرێنی لە ٩٢.٥ لەسەدی کاتەکاندا، واتە سکێوی ئەرێنی تەنها لە نزیکەی ٧.٥ لەسەدی ڕۆژەکاندا بینراوە؛ دۆخێک کە لە تشرینی یەکەمی ئەمساڵدا بە +٧.٢ لەسەد تۆمار کرا، بەدەرە لە مێژوو نەک بنەما."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "کڕینی کالی گرانبوو لە لووتکەی سکێوی ئەرێنیدا، پێدانی بەرزترین پارەی بیمەیە؛ ئەگەر شۆکی دابینکردن کورت بێت، هەم گۆڕانکاریی تێگەیشتن و هەم سکێو دادەڕمێن.",
+      "فرۆشتنی کالەکانی دەرەوەی پارە لە بازاڕێکدا بە توانای زیادەی ٠.٥٥ ملیۆن بەرمیل، کەوتنە بەر هەمان «تەقینەوەی دەگمەن بەڵام توند»ە کە مۆدێلی کۆگاکردن وەسفی دەکات؛ زیانەکەی سنووردار نییە.",
+      "پێوەرەکانی سکێو بە ڕێگەی جیاوازەوە بەراوردکردنی ڕاستەوخۆیان ناکرێت؛ پێش دەرەنجامگرتن، پێناسە، دێڵتا و وادەکان بپشکنە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "نیشانەی ڕیسک ڕیڤێرسەڵت لە چەند وادەیەکدا خوێندووەتەوە؟",
+    "توانای زیادە و کۆگاکانت لە تەنیشت سکێو پێوانە کردووە؟",
+    "نرخی بژاردەکانی دەرەوەی پارەت بۆ ئەگەری تێگەیشتن گۆڕیوە؟",
+    "ڕێگەی پێوەری سکێو (دێڵتا، وادە)ت پشکنیوە؟",
+    "سیناریۆی داڕمانی گۆڕانکاری دوای چارەسەری شۆکت لە ژمێرەدا هێناوە؟"
+   ],
+   "mistakes": [
+    "لێکدانەوەی سکێوی ئەرێنی وەک پێشبینیی یەکلاکەرەوەی بەرزبوونی نرخ.",
+    "گریمانەی ئەوەی ئەلگۆریتمی هەمیشەیی نەوت سکێوی نەرێنییە و پشتگوێخستنی گۆڕانی ڕژێم.",
+    "فرۆشتنی بژاردەکانی لایەنی سەرەوە لە بازاڕێکدا بە بەرگریی لاوازی دابینکردن.",
+    "بەراوردکردنی ڕاستەوخۆی پێوەرەکانی سکێو بە پێناسەی جیاواز."
+   ],
+   "terms": [
+    [
+     "Volatility Skew",
+     "جیاوازیی گۆڕانکاریی تێگەیشتنی بژاردەکان لە نرخەکانی جێبەجێکردنی نزم و بەرزدا کە شێوەی لایەنەکانی دابەشبوونی تێگەیشتن نیشان دەدات."
+    ],
+    [
+     "Risk Reversal",
+     "گۆڕانکاریی تێگەیشتنی کالی ٢٥ دێڵتا کەمکردنەوەی گۆڕانکاریی تێگەیشتنی پوتی ٢٥ دێڵتا."
+    ],
+    [
+     "Spare Capacity",
+     "توانای بەرهەمهێنان کە لە ماوەیەکی کورتدا دەکرێت چالاک بکرێت و ڕۆڵی بەرگریی شۆکی دابینکردنی هەیە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1621,5 +1789,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:06:13+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:06:18+00:00"
+  }
  }
 }

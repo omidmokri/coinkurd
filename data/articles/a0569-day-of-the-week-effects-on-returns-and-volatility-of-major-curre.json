@@ -403,6 +403,172 @@
      "تمایل دوره‌های پرنوسان و کم‌نوسان به تداوم؛ دلیل استفاده از مدل‌های GARCH."
     ]
    ]
+  },
+  "en": {
+   "title": "The Day-of-the-Week Effect on Returns and Volatility of Major Currency Pairs",
+   "dek": "Learn what the day-of-the-week effect means in the foreign exchange market, why evidence for its impact on returns has weakened while the daily volatility pattern remains actionable, and how to apply it during the low-liquidity Christmas week using statistical testing and volatility-adjusted position sizing.",
+   "sections": [
+    {
+     "h": "Context: Christmas Week and the Fragmented Trading Calendar",
+     "t": [
+      "U.S. equity markets close at 1:00 PM ET on Christmas Eve, three hours earlier than usual, are closed on Friday, December 25, and resume normal trading on Monday, December 28, following the three-day holiday. The FX market has no official holiday, but a review of CME data shows that liquidity drops sharply in December, especially after December 15, and can trigger multi-pip drops without significant macro catalysts.",
+      "According to the site's data, EUR/USD closed at 1.069, GBP/USD at 1.2786, and USD/JPY at 161.684; EUR/USD fell 0.4% and GBP/USD 0.3% over the week. In such a week, the composition of trading days changes, raising the question of whether the \"day of the week\" alone has an effect on returns and volatility."
+     ]
+    },
+    {
+     "h": "Concept: Calendar Anomaly in Returns and Daily Volatility Pattern",
+     "t": [
+      "The Day-of-the-Week Effect implies that the mean return or return variance differs significantly across different days of the week. Two things must be distinguished: differences in mean returns, which if persistent are inconsistent with market efficiency, and differences in volatility, which often reflect market structure: data release calendars, the operating hours of financial centers, and liquidity.",
+      "The standard model is a regression of daily returns on dummy variables for the days of the week; for volatility, these same variables are included in the variance equation of a GARCH model, as currency volatility is clustered and exhibits leverage effects.",
+      "“The market sends invitations every day; being professional means leaving most of them unopened.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: An Effect That Faded in Returns",
+     "t": [
+      "Kohers, Fatemi, and Torabzadeh (1995) found evidence of higher Wednesday returns prior to October 1, 1981, and showed that the Wednesday return differential disappeared thereafter. McFarland et al. (1982) had reported that dollar exchange rate changes were high on Mondays and Wednesdays and lower on Thursdays and Fridays.",
+      "Santillan-Salgado et al. (2019), in their literature review, note that the day-of-the-week effect disappeared for almost all currencies in the 1990s. However, in the sample of Latin American currencies, \"abnormal\" effects were confirmed in some currencies and on some days, particularly Fridays and Mondays; the Monday effect for the Colombian and Mexican pesos was persistent in all models. Brument et al. (2007) also reported higher volatility for the Turkish Lira on Mondays and Tuesdays compared to Wednesdays.",
+      "Ito and Hashimoto (2006), using Electronic Broking Services (EBS) data, showed that intraday FX market activity and volatility follow a U-shaped pattern, and that volatility is strongly positively correlated with activity and negatively correlated with the bid-ask spread; meaning that on days and at times when liquidity is low, the spread is wider and price behavior is different."
+     ]
+    },
+    {
+     "h": "Analytical Framework: From Testing to Position Sizing",
+     "t": [
+      "Calculate daily returns using a consistent closing time (e.g., 5:00 PM New York time); reference daily data with different fixed times will shift the day pattern.",
+      "Before attributing an effect to the day, control for data release days and central bank decisions; U.S. employment reports are usually released on Fridays and European Central Bank decisions on Thursdays.",
+      "Calculate the t-statistic for each day, and since you are testing five days simultaneously, adjust the significance level (e.g., Bonferroni).",
+      "Even if mean returns do not differ, use the volatility pattern to adjust stop-loss distances and position sizes; this application is more robust than directional forecasting."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: News-Day Ranges and Position Size Adjustment",
+     "t": [
+      "Step 1, Employment Friday: On Friday, December 4, following a 6,000-job decline in employment, EUR/USD moved approximately 0.343% from a low of 1.0790 to a close of 1.0827, and the Dollar Index retreated approximately 0.389% from a high of 105.31 to a close of 104.90.",
+      "Step 2, ECB Thursday: On December 17, EUR/USD fluctuated between 1.0723 and 1.0684; the range was 39 pips or 0.365%, and the pair returned to approximately 1.0706 at the close. Both days were \"high-volatility,\" but due to news, not the name of the day.",
+      "Step 3, Statistical Testing: Assume a mean Monday return of 0.02%, a standard deviation of 0.5%, and 520 observations (ten years) (hypothetical). The t-statistic is 0.91; lower than the usual threshold, and with a Bonferroni adjustment, the significance level for each day becomes 0.01, which makes the threshold more stringent.",
+      "Step 4, Daily Volatility: With a hypothetical annual volatility of 8% and 252 trading days, the daily volatility is 0.504%. If the hypothetical volatility coefficient for Monday is 0.9 and for Friday is 1.2 times the mean, the stop-loss at 1.5 times daily volatility becomes 0.6804% for Monday and 0.9072% for Friday.",
+      "Step 5, Position Sizing: For a hypothetical $10,000 account with 1% risk, i.e., $100, the nominal position value is approximately $14,697 on Monday and $11,023 on Friday; meaning 25% smaller on the more volatile day, with the same dollar risk."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "The volatility coefficients for the days and the statistics are hypothetical; estimate them using your own pair's data and the recent period, as evidence shows that calendar effects fade over time.",
+      "Liquidity is low during Christmas week and year-end; wider spreads and unexplained spikes are more likely, and the normal day pattern may not hold.",
+      "Do not turn the day-of-the-week effect into an entry and exit rule; its reasonable application is risk adjustment, not directional forecasting. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have calculated daily returns using a consistent closing time.",
+    "I have controlled for data release and central bank decision days in the test.",
+    "I have adjusted the significance level for the simultaneous five-day test.",
+    "I have adjusted position sizing based on each day's volatility.",
+    "I have examined holiday and low-liquidity weeks separately."
+   ],
+   "mistakes": [
+    "Attributing news-day volatility to the day of the week.",
+    "Using results from past decades without testing the recent period.",
+    "Reporting one significant day out of five tests without statistical adjustment.",
+    "Treating position size as identical on low-liquidity and high-liquidity days."
+   ],
+   "terms": [
+    [
+     "Day-of-the-Week Effect",
+     "Significant difference in mean or return volatility across different days of the week."
+    ],
+    [
+     "Bonferroni Correction",
+     "Dividing the significance level by the number of simultaneous tests to control for Type I error."
+    ],
+    [
+     "Volatility Clustering",
+     "The tendency of high-volatility and low-volatility periods to persist; the reason for using GARCH models."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کاریگەریی ڕۆژی هەفتە لەسەر گەڕانەوە و گۆڕانکاریی جووتە دراوە سەرەکییەکان",
+   "dek": "فێربن کە کاریگەریی ڕۆژی هەفتە لە بازاڕی دراودا چی دەگەیەنێت، بۆچی بەڵگەکانی بۆ گەڕانەوە لاواز بوون بەڵام نەخشی ڕۆژانەی گۆڕانکاری هێشتا بەکارهێنراوە، و چۆن بە تاقیکردنەوەی ئاماری و ڕێکخستنی قەبارەی پۆزیشن لەسەر بنەمای گۆڕانکاریی هەر ڕۆژێک، لە هەفتەی کەم-نەقدینەیی کریسمسدا بەکاری بهێنن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: هەفتەی کریسمس و ڕۆژژمێری مامەڵەی ناتەواو",
+     "t": [
+      "بازاڕەکانی پشکی ئەمریکا لە شەوی کریسمسدا کاتژمێر ١ی پاشنیوەڕۆ بە کاتی ڕۆژهەڵاتی ئەمریکا، سێ کاتژمێر زووتر لە کاتی ئاسایی دادەخرێن، ڕۆژی هەینی ٢٥ی دیسەمبەر پشوون و مامەڵەی ئاسایی لە دووشەممە ٢٨ی دیسەمبەر پاش پشووی سێ ڕۆژە دەست پێ دەکاتەوە. بازاڕی دراو پشووی فەرمیی نییە، بەڵام پێداچوونەوەی CME نیشان دەدات نەقدینەییەکەی لە دیسەمبەردا، بەتایبەت پاش ١٥ی دیسەمبەر، بە توندی کەم دەبێتەوە و دەتوانێت بەبێ هاندەری گەورەی ماکرۆ، دابەزینی چەندین پیپی دروست بکات.",
+      "بەپێی داتای سایتەکە، یۆرۆ/دۆلار لە ١.٠٦٩، پاوەند/دۆلار لە ١.٢٧٨٦ و دۆلار/ین لە ١٦١.٦٨٤ داخراون؛ یۆرۆ/دۆلار لە یەک هەفتەدا ٠.٤ و پاوەند/دۆلار ٠.٣٪ دابەزینیان هەبووە. لە هەفتەیەکی وادا، تێکەڵەی ڕۆژەکانی مامەڵە دەگۆڕێت و ئەم پرسیارە دێتە ئاراوە کە ئایا «ڕۆژی هەفتە» بە تەنیا کاریگەریی لەسەر گەڕانەوە و گۆڕانکاری هەیە."
+     ]
+    },
+    {
+     "h": "چەمک: ئەنۆمالیی ڕۆژژمێری لە گەڕانەوە و نەخشی ڕۆژانەی گۆڕانکاری",
+     "t": [
+      "کاریگەریی ڕۆژی هەفتە (Day-of-the-Week Effect) واتە تێکڕای گەڕانەوە یان ڤاریانسی گەڕانەوە لە ڕۆژە جیاوازەکانی هەفتەدا بە شێوەیەکی بەرچاو جیاواز بێت. دەبێت دوو شت لە یەکتر جیا بکرێنەوە: جیاوازی لە تێکڕای گەڕانەوە کە ئەگەر جێگیر بێت لەگەڵ کارایی بازاڕدا ناکۆکە، و جیاوازی لە گۆڕانکاریدا کە زۆرجار ڕەنگدانەوەی پێکهاتەی بازاڕە: ڕۆژژمێری بڵاوکردنەوەی داتا، کاتی چالاکیی ناوەندە داراییەکان و نەقدینەیی.",
+      "مۆدێلی ستاندارد، ڕێگرێسنی گەڕانەوەی ڕۆژانەیە لەسەر گۆڕاوە خەیاڵییەکانی ڕۆژەکانی هەفتە؛ بۆ گۆڕانکاری، هەمان گۆڕاوەکان لە هاوکێشەی ڤاریانسی مۆدێلێکی GARCH دادەنرێن، چونکە گۆڕانکاریی دراو بە کۆمەڵە و کاریگەریی لێڤەرێجی هەیە.",
+      "«بازاڕ هەموو ڕۆژێک بانگهێشتنامە دەنێرێت؛ پرۆفیشناڵبوون واتە زۆربەیان نەکەیتەوە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: کاریگەرییەک کە لە گەڕانەوەدا کاڵ بووەوە",
+     "t": [
+      "کۆرەیس، فاتمی و تورانی‌راد (١٩٩٥) بەڵگەیان لەسەر گەڕانەوەی بەرزتری ڕۆژی چوارشەممە پێش ١ی ئۆکتۆبەری ١٩٨١ دۆزییەوە و نیشانیان دا کە پاش ئەوە، جیاوازیی گەڕانەوەی چوارشەممە لەناو چووە. مەکفارلاند و هاوکاران (١٩٨٢) ڕاپۆرتیان کردبوو کە گۆڕانکارییەکانی نرخی دراوی دۆلاری لە دووشەممە و چوارشەممەدا بەرز و لە پێنجشەممە و هەینیدا نزمترە.",
+      "سانتیلان سالگادۆ و هاوکاران (٢٠١٩) لە پێداچوونەوەی ئەدەبیاتی خۆیاندا بیر دەخەنەوە کە کاریگەریی ڕۆژی هەفتە لە دەیەی ١٩٩٠دا بۆ نزیکەی هەموو دراوەکان ون بوو. لەگەڵ ئەوەشدا، لە نموونەی دراوەکانی ئەمریکای لاتیندا کاریگەریی «نامۆ» لە هەندێک دراو و هەندێک ڕۆژدا، بەتایبەت هەینی و دووشەممەکان، پشتڕاست کرایەوە؛ کاریگەریی دووشەممە بۆ پێزۆی کۆڵۆمبیا و مەکسیک لە هەموو مۆدێلەکاندا جێگیر بوو. برۆمێنت و هاوکاران (٢٠٠٧)یش بۆ لیرەی تورکی گۆڕانکاریی بەرزتری دووشەممە و سێشەممە بەراورد بە چوارشەممەیان ڕاپۆرت کرد.",
+      "ئیتۆ و هاشیمۆتۆ (Ito & Hashimoto, 2006) بە داتای سیستەمی برۆکەریی ئەلیکترۆنی نیشانیان دا کە چالاکی و گۆڕانکاریی ناو ڕۆژی بازاڕی دراو نەخشی U شێوەی هەیە و گۆڕانکاری لەگەڵ چالاکیدا پەیوەندیی ئەرێنیی بەهێز و لەگەڵ پانیی سپڕێدی کڕین و فرۆشتندا پەیوەندیی نەرێنیی هەیە؛ واتە ئەو ڕۆژ و کاتەی نەقدینەیی کەمە، هەم سپڕێد کراوەترە و هەم ڕەفتاری نرخ جیاوازە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: لە تاقیکردنەوەوە بۆ قەبارەی پۆزیشن",
+     "t": [
+      "گەڕانەوەی ڕۆژانە بە کاتژمێری داخستنی یەکسان (بۆ نموونە ٥ی پاشنیوەڕۆی نیویۆرک) حیساب بکەن؛ داتای بنەمای ڕۆژانە بە کاتژمێری جێگیری دیکە، نەخشی ڕۆژەکان دەگۆڕێت.",
+      "پێش پاڵپێوەنانی کاریگەری بۆ ڕۆژێک، ڕۆژەکانی بڵاوکردنەوەی داتا و بڕیاری بانکی ناوەندی کۆنتڕۆڵ بکەن؛ ڕاپۆرتی هەلی کار لە ئەمریکا بەزۆری هەینی و بڕیاری بانکی ناوەندی ئەوروپا پێنجشەممە بڵاو دەبێتەوە.",
+      "ئامارەی t بۆ هەر ڕۆژێک حیساب بکەن و چونکە پێنج ڕۆژ بە یەک کات تاقی دەکەنەوە، ئاستی متمانە (معناداری) ڕێک بخەن (بۆ نموونە بۆنفرۆنی).",
+      "تەنانەت ئەگەر تێکڕای گەڕانەوە جیاوازی نەبوو، لە نەخشی گۆڕانکاری بۆ ڕێکخستنی مەودای حد زەرەر و قەبارەی پۆزیشن کەڵک وەربگرن؛ ئەم بەکارهێنانە جێگیرترە لە پێشبینیکردنی ئاراستە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: مەودای ڕۆژە هەواڵییەکان و ڕێکخستنی قەبارەی پۆزیشن",
+     "t": [
+      "هەنگاوی ١، هەینیی هەلی کار: لە هەینیی ٤ی دیسەمبەر، پاش کەمبوونەوەی ٦ هەزار هەلی کار، یۆرۆ/دۆلار لە نزمترین ئاستی ١.٠٧٩٠ تا داخستنی ١.٠٨٢٧ نزیکەی ٠.٣٤٣٪ جووڵەی کرد و شاخصی دۆلار لە بەرزترین ئاستی ١٠٥.٣١ تا داخستنی ١٠٤.٩٠ نزیکەی ٠.٣٨٩٪ پاشەکشەی کرد.",
+      "هەنگاوی ٢، پێنجشەممەی بانکی ناوەندی ئەوروپا: لە ١٧ی دیسەمبەر یۆرۆ/دۆلار لە نێوان ١.٠٧٢٣ و ١.٠٦٨٤ گۆڕانکاریی کرد؛ مەوداکە ٣٩ پیپ یان ٠.٣٦٥٪ بوو و جووتە دراوەکە لە کۆتاییدا نزیکەی بۆ ١.٠٧٠٦ گەڕایەوە. هەردوو ڕۆژەکە «پڕ گۆڕانکاری» بوون، بەڵام بەهۆی هەواڵەوە، نەک بەهۆی ناوی ڕۆژەکەوە.",
+      "هەنگاوی ٣، تاقیکردنەوەی ئاماری: گریمانە بکەن تێکڕای گەڕانەوەی دووشەممە ٠.٠٢٪، لادانی پێوانەیی ٠.٥٪ و ژمارەی بینین ٥٢٠ (دە ساڵ) بێت (گریمانەیی). ئامارەی t یەکسانە بە ٠.٩١؛ نزمتر لە ئاستی ئاسایی، و بە ڕێکخستنی بۆنفرۆنی ئاستی متمانەی هەر ڕۆژێک دەبێتە ٠.٠١ کە ئاستەکە سەختتر دەکات.",
+      "هەنگاوی ٤، گۆڕانکاریی ڕۆژانە: بە گۆڕانکاریی ساڵانەی گریمانەیی ٨٪ و ٢٥٢ ڕۆژی مامەڵە، گۆڕانکاریی ڕۆژانە ٠.٥٠٤٪یە. ئەگەر کۆئێفیسیێنتی گریمانەیی گۆڕانکاریی دووشەممە ٠.٩ و هەینی ١.٢ هێندەی تێکڕا بێت، حد زەرەری ١.٥ هێندەی گۆڕانکاریی ڕۆژانە بۆ دووشەممە دەبێتە ٠.٦٨٠٤ و بۆ هەینی ٠.٩٠٧٢٪.",
+      "هەنگاوی ٥، قەبارەی پۆزیشن: بۆ حیسابی گریمانەیی ١٠٠٠٠ دۆلاری بە مەترسیی ١٪، واتە ١٠٠ دۆلار، بەهای ئەسمیی پۆزیشن لە دووشەممە نزیکەی ١٤٦٩٧ و لە هەینی نزیکەی ١١٠٢٣ دۆلارە؛ واتە ٢٥٪ بچووکتر لە ڕۆژی پڕ گۆڕانکاریتردا، بە مەترسیی دۆلاریی یەکسان."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "کۆئێفیسیێنتەکانی گۆڕانکاریی ڕۆژەکان و ئامارەکان گریمانەیین؛ ئەوانە بە داتای خۆی جووتە دراوەکە و ماوەی ئەم دواییە هەڵسەنگێنن، چونکە بەڵگەکان نیشان دەدەن کاریگەرییە ڕۆژژمێرییەکان بە تێپەڕبوونی کات کاڵ دەبنەوە.",
+      "لە هەفتەی کریسمس و کۆتایی ساڵدا نەقدینەیی کەمە؛ سپڕێد کراوەتر و بازدانی بێ هۆکار ئەگەری زیاترە و نەخشی ڕۆژە ئاساییەکان لەوانەیە ڕاست نەبێت.",
+      "کاریگەریی ڕۆژی هەفتە مەکەن بە بنەمای چوونەژوورەوە و دەرچوون؛ بەکارهێنانی لۆژیکییانەی بریتییە لە ڕێکخستنی مەترسی، نەک پێشبینیکردنی ئاراستە. ئەم بابەتە پەروەردەیییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "گەڕانەوەی ڕۆژانەم بە کاتژمێری داخستنی یەکسان حیساب کردووە.",
+    "ڕۆژەکانی بڵاوکردنەوەی داتا و بڕیاری بانکی ناوەندیم لە تاقیکردنەوەکەدا کۆنتڕۆڵ کردووە.",
+    "ئاستی متمانەم بۆ تاقیکردنەوەی هاوکاتی پێنج ڕۆژ ڕێک خستووە.",
+    "قەبارەی پۆزیشنم لەسەر بنەمای گۆڕانکاریی هەر ڕۆژێک ڕێک خستووە.",
+    "هەفتەکانی پشوو و کەم-نەقدینەییم بە جیا لێک داوەتەوە."
+   ],
+   "mistakes": [
+    "پاڵپێوەنانی گۆڕانکاریی ڕۆژی هەواڵ بۆ ناوی ڕۆژی هەفتە.",
+    "کەڵک وەرگرتن لە ئەنجامی دەیەکانی ڕابردوو بەبێ تاقیکردنەوەی ماوەی ئەم دواییە.",
+    "ڕاپۆرتکردنی ڕۆژێکی متمانەدار لە نێوان پێنج تاقیکردنەوە بەبێ ڕێکخستنی ئاماری.",
+    "بە یەکسان دانانی قەبارەی پۆزیشن لە ڕۆژانی کەم-نەقدینەیی و پڕ-نەقدینەییدا."
+   ],
+   "terms": [
+    [
+     "Day-of-the-Week Effect",
+     "جیاوازیی متمانەداری تێکڕا یان گۆڕانکاریی گەڕانەوە لە ڕۆژە جیاوازەکانی هەفتەدا."
+    ],
+    [
+     "Bonferroni Correction",
+     "دابەشکردنی ئاستی متمانە بەسەر ژمارەی تاقیکردنەوە هاوکاتەکان بۆ کۆنتڕۆڵکردنی هەڵەی جۆری یەکەم."
+    ],
+    [
+     "Volatility Clustering",
+     "ئارەزووی ماوە پڕ گۆڕانکاری و کەم گۆڕانکارییەکان بۆ بەردەوامبوون؛ هۆکاری بەکارهێنانی مۆدێلەکانی GARCH."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2105,5 +2271,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:37+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:43+00:00"
+  }
  }
 }

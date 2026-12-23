@@ -386,6 +386,182 @@
      "انتخاب پارامترهایی که عملکرد شبیه‌سازی‌شدهٔ گذشته را بیشینه می‌کنند ولی خارج از نمونه تکرار نمی‌شوند."
     ]
    ]
+  },
+  "en": {
+   "title": "Purged K-Fold Cross-Validation for Financial Data",
+   "dek": "Learn why standard cross-validation creates information leakage on financial series with overlapping labels, and how to calculate the true training data size, number of test paths, and overfitting risk step-by-step using purging and embargo.",
+   "sections": [
+    {
+     "h": "Context: Regime shifts and models that performed well in the past",
+     "t": [
+      "Bitcoin closed at $48033.77 on December 22, 2026; a one-month change of -21.6% and a one-year change of -45.8%. During the same period, according to Cointribune, $9.97 billion in long positions were liquidated since the beginning of Q4, more than three times the $3.09 billion in Q3. In contrast, the S&P 500 closed at 7349.16 points on December 21 with a one-year return of 8.48%.",
+      "Such divergence is exactly where machine learning models trained on a previous regime fail. The core question is: was our out-of-sample test truly out-of-sample, or did future information silently leak into the training data?"
+     ]
+    },
+    {
+     "h": "Concept: Leakage via overlapping labels, purging, and embargo",
+     "t": [
+      "Cross-validation is based on the assumption that the validation set acts as \"fresh data.\" In financial series, this assumption breaks: if the label for each observation is the return of the next few days, the labels of the observations at the end of the training interval overlap with the period in the test set.",
+      "In Purged K-Fold, two corrections are made. Purging: Any training observation whose label formation time interval overlaps with the test interval is removed. Embargo: A percentage of observations immediately following each test set is also excluded from training to eliminate the effect of feature autocorrelation.",
+      "Its combinatorial version, CPCV, tests all combinations of k groups out of N groups instead of a single test set, creating multiple complete backtest paths; thus, instead of a single performance number, a distribution of performance is obtained."
+     ]
+    },
+    {
+     "h": "Research evidence: Temporal dependence, multiple testing, and overfitting",
+     "t": [
+      "Arlot and Celisse, in their comprehensive review, show that in positively correlated data, cross-validation suffers from overfitting, and the primary solution is to introduce a temporal gap between training and validation observations; the same logic upon which purging is built.",
+      "Bergmeir and Benítez, by comparing model selection methods on synthetic and real series, found that cross-validation provides more robust model selection and suggested that its block version become the standard for time series evaluation. Thus, the issue is not abandoning cross-validation, but adapting it to the temporal structure.",
+      "Bailey, Borwein, López de Prado, and Zhu showed that with only 5 years of data, no more than 45 independent configurations should be tested, and even after 7 configurations, the expected maximum in-sample Sharpe ratio for a two-year backtest is 1. Harvey, Liu, and Zhu also suggested a t-statistic threshold greater than 3.0 for a new factor. Purging catches leakage, but not selection bias."
+     ]
+    },
+    {
+     "h": "Analytical framework: Step-by-step implementation of Purged K-Fold",
+     "t": [
+      "For each observation, record two times: the feature start time and the label end time. Without the label end time, purging is impossible.",
+      "Divide the data into k continuous segments without shuffling, and for each test segment, remove training observations with overlapping labels.",
+      "After each test segment, apply a percentage embargo; in the reference example, a 5% embargo on 1000 observations means 50 observations.",
+      "Compare the result with a Walk-Forward test; a common guide considers the out-of-sample window to be one-third to one-fifth of the in-sample window, with at least four or five out-of-sample windows.",
+      "Record the total number of tested configurations so you can adjust the Sharpe ratio for multiple testing."
+     ]
+    },
+    {
+     "h": "Example on today's data: A one-month label on Bitcoin",
+     "t": [
+      "Step 1, label length: If the label is the next month's return, the label for an observation recorded a month ago closes today. At a price of $48033.77 and a change of -21.6%, the start price of that label was approximately $61267.56. If today is in the test set, that observation and all observations from the past month are tied to the test label and must be removed from training.",
+      "Step 2, segment size: With 1000 (hypothetical) daily observations and five segments, each test segment is 200 observations. A 5% embargo equals 50 observations.",
+      "Step 3, actual training data: With a 20-day label horizon (hypothetical), for a middle test segment, 20 observations before it are purged and 50 observations after it are embargoed. The training data becomes 730 observations instead of 800; meaning 8.75% of the training data is sacrificed to eliminate leakage.",
+      "Step 4, CPCV paths: With six groups and two test groups in each split, the number of splits is 15, and each group is present in the test in five splits; thus, five complete backtest paths are obtained, whose dispersion, not their mean, is the primary indicator of stability.",
+      "Step 5, comparison with Walk-Forward: In the FXStreet guide, the in-sample window is 24 months and the out-of-sample is 6 months; a ratio of 0.25, which falls within the one-fifth to one-third range. This method also reduces leakage, but creates only one test path."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Purging does not eliminate multiple testing bias. If you test hundreds of configurations with Purged K-Fold and report the best one, you have still overfitted; also assess the adjusted Sharpe ratio or the probability of backtest overfitting.",
+      "“A strategy's maximum historical drawdown is not the ceiling of pain; it is only the worst day you have seen so far, and the future can set a new record.” — Omid Dabbaghchi Mokri",
+      "No validation method predicts future regime shifts; the gap between Bitcoin's -45.8% one-year return and the S&P 500's 8.48% is a reminder that past data is not a sample of all states. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I saved the label end time for each observation.",
+    "I created the segments continuously and without shuffling.",
+    "I removed training observations with overlapping labels and applied the post-test embargo.",
+    "I reported the percentage of lost training data.",
+    "I recorded the total number of tested configurations."
+   ],
+   "mistakes": [
+    "Random shuffling of time series observations before dividing into segments.",
+    "Purging without embargo, while features have autocorrelation.",
+    "Reporting the best test segment instead of the performance distribution of all paths.",
+    "Equating the absence of leakage with the absence of overfitting."
+   ],
+   "terms": [
+    [
+     "Purging",
+     "Removing training observations whose label formation interval overlaps with the test interval."
+    ],
+    [
+     "Embargo",
+     "Excluding a percentage of observations immediately following each test segment from the training data."
+    ],
+    [
+     "CPCV",
+     "Combinatorial Purged Cross-Validation that tests all combinations of groups and creates multiple backtest paths."
+    ],
+    [
+     "Backtest Overfitting",
+     "Selecting parameters that maximize past simulated performance but do not repeat out-of-sample."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "هەڵسەنگاندنی پەڕینەوەیی پاڵێوراو (Purged K-Fold) بۆ داتای دارایی",
+   "dek": "فێربن بۆچی هەڵسەنگاندنی پەڕینەوەیی ئاسایی لەسەر زنجیرە داراییەکان بە نیشانەی لێکدراو، دەبێتە هۆی دزەکردنی زانیاری و چۆن بە پاڵاوتن (Purging) و ماوەی قەدەغەکردن (Embargo) قەبارەی ڕاستەقینەی داتای فێربوون، ژمارەی ڕێڕەوەکانی تاقیکردنەوە و مەترسیی زیادە-گونجاندن (Overfitting) بە هەنگاو هەژمار بکەن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: گۆڕانی ڕژێم و ئەو مۆدێلانەی لە ڕابردوودا بە باشی کاریان دەکرد",
+     "t": [
+      "بیتکۆین لە ٢٢ی دیسەمبەری ٢٠٢٦ لەسەر ٤٨٠٣٣.٧٧ دۆلار داخرا؛ گۆڕانی مانگانە -٢١.٦٪ و گۆڕانی ساڵانە -٤٥.٨٪. لە هەمان ماوەدا، بەپێی ڕاپۆرتی Cointribune، لە سەرەتای وەرزی چوارەم ٩.٩٧ ملیار دۆلار پۆزیشنی کڕین لیکوید بوو، کە زیاترە لە سێ هێندەی ٣.٠٩ ملیار دۆلاری وەرزی سێیەم. لە بەرامبەردا، S&P 500 لە ٢١ی دیسەمبەر لەسەر ٧٣٤٩.١٦ یەکە بە قازانجی ساڵانەی ٨.٤٨٪ داخرا.",
+      "ئەم جۆرە جیاوازییە ئەو شوێنەیە کە مۆدێلەکانی فێربوونی ئامێر کە لەسەر ڕژێمی پێشوو فێرکراون، شکست دەهێنن. پرسیاری سەرەکی ئەوەیە: ئایا تاقیکردنەوەی دەرەوەی نموونەی ئێمە بەڕاستی دەرەوەی نموونە بووە، یان زانیاریی داهاتوو بە بێدەنگی دزەی کردووەتە ناو داتای فێربوون؟"
+     ]
+    },
+    {
+     "h": "چەمک: دزەکردن لە ڕێگەی نیشانە لێکدراوەکان، پاڵاوتن و قەدەغەکردن",
+     "t": [
+      "هەڵسەنگاندنی پەڕینەوەیی (Cross-Validation) لەسەر ئەو گریمانەیە وەستاوە کە بەشی هەڵسەنگاندن ڕۆڵی «داتای نوێ» دەبینێت. لە زنجیرە داراییەکاندا ئەم گریمانەیە دەشکێت: ئەگەر نیشانەی هەر نموونەیەک قازانجی چەند ڕۆژی داهاتوو بێت، نیشانەی نموونەکانی کۆتایی ماوەی فێربوون لەگەڵ ئەو ماوەیەی لە بەشی تاقیکردنەوەدایە، لێکدراوە.",
+      "لە Purged K-Fold دوو چاکسازی ئەنجام دەدرێت. پاڵاوتن: هەر چاودێرییەکی فێربوون کە ماوەی کاتی دروستبوونی نیشانەکەی لەگەڵ ماوەی تاقیکردنەوە لێکدراوە، دەسڕدرێتەوە. قەدەغەکردن: ڕێژەیەک لە چاودێرییەکان دەستبەجێ دوای هەر بەشێکی تاقیکردنەوە لە فێربوون دادەبڕێن تا کاریگەریی خۆ-پەیوەندیی تایبەتمەندییەکان لەناو بچێت.",
+      "وەشانی تێکەڵاوی ئەو، CPCV، لە جیاتی یەک بەشی تاقیکردنەوە، هەموو تێکەڵەکانی k گرووپ لە N گرووپ تاقی دەکاتەوە و چەند ڕێڕەوی بک-تێستی تەواو دروست دەکات؛ بۆیە لە جیاتی یەک ژمارەی ئەنجام، دابەشبوونێک لە ئەنجام بەدەست دێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: وابەستەیی کاتی، تاقیکردنەوەی فرەیی و زیادە-گونجاندن",
+     "t": [
+      "Arlot و Celisse لە پێداچوونەوەی گشتگیری خۆیاندا نیشانی دەدەن لە داتاکانی خاوەن پەیوەندیی ئەرێنی، هەڵسەنگاندنی پەڕینەوەیی تووشی زیادە-گونجاندن دەبێت و چارەسەری سەرەکی، دروستکردنی مەودای کاتییە لە نێوان چاودێرییەکانی فێربوون و هەڵسەنگاندن؛ هەمان ئەو لۆژیکەی کە پاڵاوتن لەسەری بنیات نراوە.",
+      "Bergmeir و Benítez بە بەراوردکردنی ڕێگاکانی هەڵبژاردنی مۆدێل لەسەر زنجیرەی دەستکرد و ڕاستەقینە بۆیان دەرکەوت هەڵسەنگاندنی پەڕینەوەیی هەڵبژاردنی مۆدێلی بەهێزتر دەدات و پێشنیاریان کرد شێوەی بلۆکییەکەی ببێتە ستانداردی هەڵسەنگاندنی زنجیرەی کاتی. کەواتە کێشەکە وازهێنان لە هەڵسەنگاندنی پەڕینەوەیی نییە، بەڵکو گونجاندنیەتی لەگەڵ پێکهاتەی کاتی.",
+      "Bailey، Borwein، López de Prado و Zhu نیشانیان دا بە تەنها ٥ ساڵ داتا نابێت زیاتر لە ٤٥ پێکهاتەی سەربەخۆ تاقی بکرێتەوە و تەنانەت دوای ٧ پێکهاتە، چاوەڕوانیی زۆرترین ڕێژەی شارپی ناو-نموونەیی بۆ بک-تێستی دوو ساڵە یەکسانە بە ١. Harvey، Liu و Zhu هەروەها ئاستەنگی ئاماری t گەورەتر لە ٣.٠ بۆ هۆکاری نوێ پێشنیار دەکەن. پاڵاوتن دزەکردن دەگرێت، بەڵام هەڵاوێردنی هەڵبژاردن نا."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: جێبەجێکردنی هەنگاو بە هەنگاوی Purged K-Fold",
+     "t": [
+      "بۆ هەر چاودێرییەک دوو کات تۆمار بکەن: کاتی دەستپێکی تایبەتمەندییەکان و کاتی کۆتایی نیشانە. بەبێ کاتی کۆتایی نیشانە، پاڵاوتن مەحاڵە.",
+      "داتا بەبێ تێکەڵکردن (Shuffle) بۆ k بەشی بەردەوام دابەش بکەن و بۆ هەر بەشێکی تاقیکردنەوە، چاودێرییەکانی فێربوون لەگەڵ نیشانەی لێکدراو بسڕنەوە.",
+      "دوای هەر بەشێکی تاقیکردنەوە، ڕێژەی قەدەغەکردن جێبەجێ بکەن؛ لە نموونەی سەرچاوەدا، قەدەغەکردنی ٥٪ لەسەر ١٠٠٠ چاودێری واتە ٥٠ چاودێری.",
+      "ئەنجامەکە بە تاقیکردنەوەی پێشکەوتوو (Walk-Forward) بەراورد بکەن؛ ڕێنماییەکی باو، پەنجەرەی دەرەوەی-نموونە بە یەک-سێیەم تا یەک-پێنجەمی پەنجەرەی ناو-نموونە و لانیکەم چوار یان پێنج پەنجەرەی دەرەوەی-نموونە دەزانێت.",
+      "ژمارەی کۆی پێکهاتە تاقیکراوەکان تۆمار بکەن تا بتوانن ڕێژەی شارپ بۆ تاقیکردنەوە فرەییەکان ڕێک بخەن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: نیشانەیەکی مانگانە لەسەر بیتکۆین",
+     "t": [
+      "هەنگاوی ١، درێژیی نیشانەیەک: ئەگەر نیشانە، قازانجی مانگێکی داهاتوو بێت، نیشانەی چاودێرییەک کە مانگێک پێش ئێستا تۆمار کراوە ئەمڕۆ دادەخرێت. بە نرخی ٤٨٠٣٣.٧٧ و گۆڕانی -٢١.٦٪، نرخی دەستپێکی ئەو نیشانەیە نزیکەی ٦١٢٦٧.٥٦ دۆلار بووە. ئەگەر ئەمڕۆ لە بەشی تاقیکردنەوەدا بێت، ئەو چاودێرییە و هەموو چاودێرییەکانی مانگی ڕابردوو بە نیشانەی تاقیکردنەوە گرێ دراون و دەبێت لە فێربوون بسڕدرێنەوە.",
+      "هەنگاوی ٢، قەبارەی بەشەکان: بە ١٠٠٠ چاودێریی ڕۆژانە (خەیاڵی) و پێنج بەش، هەر بەشێکی تاقیکردنەوە ٢٠٠ چاودێرییە. قەدەغەکردنی ٥٪ یەکسانە بە ٥٠ چاودێری.",
+      "هەنگاوی ٣، داتای فێربوونی ڕاستەقینە: بە ئاسۆی نیشانەی ٢٠ ڕۆژ (خەیاڵی)، بۆ بەشێکی تاقیکردنەوەی ناوەڕاست ٢٠ چاودێریی پێش ئەو دەپاڵێورێت و ٥٠ چاودێریی دوای ئەو قەدەغە دەکرێت. داتای فێربوون دەبێتە ٧٣٠ چاودێری لە جیاتی ٨٠٠؛ واتە ٨.٧٥٪ی داتای فێربوون قوربانیی سڕینەوەی دزەکردن دەبێت.",
+      "هەنگاوی ٤، ڕێڕەوەکانی CPCV: بە شەش گرووپ و دوو گرووپی تاقیکردنەوە لە هەر دابەشکردنێکدا، ژمارەی دابەشکردنەکان ١٥یە و هەر گرووپێک لە پێنج دابەشکردنی تاقیکردنەوەدا ئامادەیە؛ کەواتە پێنج ڕێڕەوی بک-تێستی تەواو بەدەست دێت کە بڵاوبوونەوەیان، نەک تێکڕاکەیان، پێوەرە سەرەکییەکەی سەقامگیرییە.",
+      "هەنگاوی ٥، بەراورد لەگەڵ Walk-Forward: لە ڕێنمایی FXStreet پەنجەرەی ناو-نموونە ٢٤ مانگ و دەرەوەی-نموونە ٦ مانگە؛ ڕێژەی ٠.٢٥ کە دەکەوێتە مەودای یەک-پێنجەم تا یەک-سێیەم. ئەم ڕێگایەش دزەکردن کەم دەکاتەوە، بەڵام تەنها یەک ڕێڕەوی تاقیکردنەوە دروست دەکات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "پاڵاوتن هەڵاوێردنی تاقیکردنەوە فرەییەکان لەناو نابات. ئەگەر سەدان پێکهاتە بە Purged K-Fold تاقی بکەنەوە و باشترینیان ڕاپۆرت بکەن، هێشتا زیادە-گونجاندنت کردووە؛ ڕێژەی شارپی ڕێکخراو یان ئەگەری زیادە-گونجاندنی بک-تێستیش هەڵبسەنگێنن.",
+      "«گەورەترین دابەزینی مێژوویی ستراتیژییەک سەقفی ئازار نییە؛ تەنها خراپترین ڕۆژێکە کە تا ئەمڕۆ بینیوتە، و داهاتوو دەتوانێت ڕیکۆردێکی تازە تۆمار بکات.» — ئومێد دەباغچی مکری",
+      "هیچ ڕێگایەکی هەڵسەنگاندن، گۆڕانی ڕژێمی داهاتوو پێشبینی ناکات؛ مەودای قازانجی ساڵانەی -٤٥.٨٪ی بیتکۆین و ٨.٤٨٪ی S&P 500 بیرهێنەرەوەی ئەوەیە کە داتاکانی ڕابردوو نموونەیەک نین لە هەموو دۆخەکان. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "بۆ هەر چاودێرییەک کاتی کۆتایی نیشانەم هەڵگرت.",
+    "بەشەکانم بە بەردەوامی و بەبێ تێکەڵکردن دروست کرد.",
+    "چاودێرییەکانی فێربوون بە نیشانەی لێکدراوم سڕییەوە و قەدەغەکردنی دوای تاقیکردنەوەم جێبەجێ کرد.",
+    "ڕێژەی داتای فێربوونی لەدەستچووم ڕاپۆرت کرد.",
+    "ژمارەی کۆی پێکهاتە تاقیکراوەکانم تۆمار کرد."
+   ],
+   "mistakes": [
+    "تێکەڵکردنی هەڕەمەکیی چاودێرییەکانی زنجیرەی کاتی پێش دابەشکردن بۆ بەشەکان.",
+    "پاڵاوتن بەبێ قەدەغەکردن، لە کاتێکدا تایبەتمەندییەکان خۆ-پەیوەندییان هەیە.",
+    "ڕاپۆرتکردنی باشترین بەشی تاقیکردنەوە لە جیاتی دابەشبوونی ئەنجامی هەموو ڕێڕەوەکان.",
+    "بە یەک زانینی نەبوونی دزەکردن لەگەڵ نەبوونی زیادە-گونجاندن."
+   ],
+   "terms": [
+    [
+     "Purging",
+     "سڕینەوەی چاودێرییەکانی فێربوون کە ماوەی دروستبوونی نیشانەکەیان لەگەڵ ماوەی تاقیکردنەوە لێکدراوە."
+    ],
+    [
+     "Embargo",
+     "لادانی ڕێژەیەک لە چاودێرییەکان دەستبەجێ دوای هەر بەشێکی تاقیکردنەوە لە داتای فێربوون."
+    ],
+    [
+     "CPCV",
+     "هەڵسەنگاندنی پەڕینەوەیی پاڵێوراوی تێکەڵاو کە هەموو تێکەڵەکانی گرووپەکان تاقی دەکاتەوە و چەند ڕێڕەوی بک-تێست دروست دەکات."
+    ],
+    [
+     "Backtest Overfitting",
+     "هەڵبژاردنی ئەو پارامێترانەی کە ئەنجامی شیکراوەی ڕابردوو زۆر دەکەن بەڵام لە دەرەوەی نموونە دووبارە نابنەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1594,5 +1770,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:01+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:06+00:00"
+  }
  }
 }

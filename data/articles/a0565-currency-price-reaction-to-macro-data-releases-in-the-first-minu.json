@@ -357,6 +357,176 @@
      "اثر علامت؛ نامتقارنی واکنش بازار که در آن خبر بد اثر بزرگ‌تری از خبر خوب دارد."
     ]
    ]
+  },
+  "en": {
+   "title": "Currency price reaction to macro data releases in the first minute: Evidence from Andersen et al.",
+   "dek": "Understand why the bulk of the exchange rate reaction to macro data occurs in the first minute, how a \"surprise\" is measured, and why the movement in subsequent minutes can be in the opposite direction of the first minute; with the Dollar Index reaction to November 2026 inflation.",
+   "sections": [
+    {
+     "h": "Context: November inflation and two opposing Dollar movements in 45 minutes",
+     "t": [
+      "On December 10, 2026, the US Consumer Price Index for November was released. According to the BabyPips report, monthly inflation was negative 0.1%, lower than the expected 0.1% growth, and annual inflation was recorded at 3.7% against a forecast of 3.8%. The Dollar Index fell from 104.90 to approximately 104.44 immediately after the release, but returned to near 105.29 by about 9:45 AM Eastern Time.",
+      "The investingLive report provides other details: monthly core inflation was 0.2%, matching expectations, but its unrounded figure was 0.245%; and annual core inflation was recorded at 2.9% against an expectation of 2.8%. In the same report, the expected monthly headline inflation is mentioned as equal to the actual figure; meaning two sources have based their analysis on different \"consensus\" figures.",
+      "The daily outcome was clearer: the Euro futures contract on the CME reached a daily low of 1.0750 and closed at 1.0755, which was the lowest level since March 2025. According to the site's data, EUR/USD was 1.069 on December 22 and the Dollar Index was 106.16 on December 21."
+     ]
+    },
+    {
+     "h": "Concept: News surprise, mean jump, and two-stage processing",
+     "t": [
+      "The currency price incorporates the consensus expectation before the release; therefore, what moves the price is not the number itself, but the \"surprise,\" which is the distance of the actual number from the expectation. Andersen, Bollerslev, Diebold, and Vega (2003), using real-time exchange rate data, forecasts, and released figures, showed that surprises create a Conditional Mean Jump.",
+      "Their second finding is the \"Sign Effect\": the market reaction is asymmetric, and bad news has a larger effect than good news. Therefore, two equal-sized surprises with opposite signs do not necessarily create equal-sized price movements.",
+      "Ederington and Lee (1993) had previously shown that the bulk of the price adjustment to a major announcement occurs in the first minute, but volatility remains noticeably higher than normal for about fifteen minutes and stays slightly elevated for several hours."
+     ]
+    },
+    {
+     "h": "Research evidence: From the first minute to subsequent days",
+     "t": [
+      "Faust et al. (2007), using high-frequency data, showed that a data release stronger than expected strengthens the Dollar on the same day, but this reaction is accompanied by a relative decrease in the risk premium of holding foreign currency and an expectation of subsequent Dollar weakening; meaning the initial jump does not necessarily determine the medium-term path.",
+      "Rosa's (2011) research on Federal Reserve actions and statements showed that the surprise component of the statement contains more explainable changes and that exchange rates absorb monetary surprises. This means the text and tone, like the number, are a source of surprise.",
+      "Bollerslev, Li, and Xue (2018), using minute-by-minute volume and price data around public announcements, found the volume-to-volatility elasticity to be systematically less than one and showed that this elasticity decreases with the divergence of beliefs; disagreement about the meaning of the news shapes trading after the first minute.",
+      "Summary of evidence: The first minute responds to the surprise; subsequent minutes and hours respond to the interpretation of the surprise and the report's details. These two stages should not be viewed as a single event."
+     ]
+    },
+    {
+     "h": "Analytical framework: Separating surprise and evaluating reaction",
+     "t": [
+      "Before the release, record the expectation for each component (monthly headline, monthly core, annual core) from a single source; the difference in consensus sources, as seen in the November report, can change the sign of the surprise.",
+      "Standardize the surprise against the dispersion of forecasts or historical surprises of the same data so that inflation and employment surprises become comparable.",
+      "Measure the first-minute reaction separately from the reaction of the following fifteen minutes; according to Ederington and Lee, subsequent movements are largely independent of the first-minute return.",
+      "Incorporate the sign effect: expect a larger reaction for bad news than for good news of the same size."
+     ]
+    },
+    {
+     "h": "Example on today's data: Decomposing the Dollar Index reaction to November CPI",
+     "t": [
+      "Step one, component surprise: The annual core inflation surprise is 2.9 minus 2.8, which is a positive 0.1 percentage point; and the unrounded monthly core figure is 0.245 minus the expectation of 0.2, which is 0.045 percentage points higher than expected. At the same time, headline inflation, according to BabyPips, was 0.2 percentage points lower than expected.",
+      "Step two, initial reaction: The Dollar Index reached 104.44 from 104.90; a change of negative 0.46 units or negative 0.44%. This is the mean jump in the direction of the negative headline inflation surprise.",
+      "Step three, interpretation phase: By about 9:45, the index reached 105.29; meaning 0.85 units higher than the low and 0.37% higher than the pre-release level. After the first minute, the market interpreted the positive core surprise as more important than the negative headline surprise.",
+      "Step four, trend continuation: Euro futures closed at 1.0755 and the EUR/USD reference rate on December 22 was 1.069; meaning a further 0.60% decline in subsequent days. The interpretive reaction, not the first-minute reaction, was consistent with the direction of the following days."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "“The speed of news has outrun the speed of understanding; a market that reacts to a headline in seconds only gets around to reading the article days later.” — Omid Dabbaghchi Mokri",
+      "Execution risk: At the moment of release, liquidity is low and spreads widen, and volatility remains high for about fifteen minutes; a close stop-loss order may be executed with slippage.",
+      "Misinterpretation risk: The November example showed that the first-minute direction reversed in less than an hour. Relying on a headline number, without core details and revisions, provides an incomplete picture of the surprise.",
+      "The findings of Andersen et al. are about the average of reactions over a historical period and do not provide a guarantee for any single release. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "The expectation for each data component from a single consensus source, recorded before the release.",
+    "The surprise of each component calculated separately and its sign identified.",
+    "The first-minute reaction and the following fifteen-minute reaction recorded separately.",
+    "Spread and market depth at the moment of release checked before any order.",
+    "Revisions of previous months' figures also included in the surprise assessment."
+   ],
+   "mistakes": [
+    "Comparing the actual number with the consensus of another source and confusing the sign of the surprise.",
+    "Extrapolating the first-minute direction to the entire day or week.",
+    "Ignoring the sign effect and expecting a symmetric reaction to good and bad news.",
+    "Placing a very tight stop-loss at the moment of release when the spread is wide."
+   ],
+   "terms": [
+    [
+     "Announcement Surprise",
+     "Announcement surprise; the distance of the released figure from the market's expectation before the release."
+    ],
+    [
+     "Conditional Mean Jump",
+     "Conditional mean jump; a sudden change in the price level in response to a news surprise."
+    ],
+    [
+     "Sign Effect",
+     "Sign effect; the asymmetry of the market reaction where bad news has a larger effect than good news."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کاردانەوەی نرخی دراو بەرامبەر بە ڕاگەیاندنی داتا مەزنەکان لە خولەکی یەکەمدا: بەڵگەکانی Andersen و هاوکارانی",
+   "dek": "تێبگە کە بۆچی بەشێکی زۆری کاردانەوەی نرخی دراو بەرامبەر بە داتا مەزنەکان لە خولەکی یەکەمدا ڕوودەدات، «سەرسوڕمان» چۆن دەپێورێت، و بۆچی جووڵەی خولەکەکانی دواتر دەکرێت پێچەوانەی ئاڕاستەی خولەکی یەکەم بێت؛ لەگەڵ کاردانەوەی پێنوێنی دۆلار بەرامبەر بە هەڵاوسانی مانگی نۆڤەمبەری 2026.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: هەڵاوسانی مانگی نۆڤەمبەر و دوو جووڵەی دژ بەیەکی دۆلار لە 45 خولەکدا",
+     "t": [
+      "لە 10ی دیسەمبەری 2026، پێنوێنی نرخی بەکاربەر لە ئەمریکا بۆ مانگی نۆڤەمبەر بڵاوکرایەوە. بەپێی ڕاپۆرتی BabyPips، هەڵاوسانی مانگانە نێگەتیڤ 0.1 لەسەد بوو، کەمتر لە چاوەڕوانی گەشەی 0.1 لەسەدی، و هەڵاوسانی ساڵانە 3.7 لەسەد بەرامبەر بە پێشبینی 3.8 لەسەد تۆمار کرا. پێنوێنی دۆلار دەستبەجێ دوای بڵاوکردنەوەکە لە 104.90 بۆ نزیکەی 104.44 دابەزی، بەڵام تا نزیکەی کاتژمێر 9:45 بە کاتی ڕۆژهەڵاتی ئەمریکا بۆ نزیکەی 105.29 گەڕایەوە.",
+      "ڕاپۆرتی investingLive وردەکاری دیکە دەخاتە ڕوو: هەڵاوسانی بنەڕەتی مانگانە 0.2 لەسەد و یەکسان بە چاوەڕوانی بوو، بەڵام ژمارە خڕنەکراوەکەی 0.245 لەسەد بوو؛ و هەڵاوسانی بنەڕەتی ساڵانە 2.9 لەسەد بەرامبەر بە چاوەڕوانی 2.8 لەسەد تۆمار کرا. لە هەمان ڕاپۆرتدا، چاوەڕوانی هەڵاوسانی مانگانەی گشتی یەکسان بە ژمارەی ڕاستەقینە ئاماژەی پێکراوە؛ واتە دوو سەرچاوە بنەمای «کۆدەنگی» جیاوازیان وەرگرتووە.",
+      "دەرەنجامی ڕۆژانە ڕوونتر بوو: گرێبەستی داهاتووی یۆرۆ لە CME گەیشتە نزمترین ئاستی ڕۆژانە کە 1.0750 بوو و لە 1.0755 داخرا کە نزمترین ئاست بوو لە مارچی 2025. بەپێی داتاکانی ماڵپەڕەکە، EUR/USD لە 22ی دیسەمبەر 1.069 و پێنوێنی دۆلار لە 21ی دیسەمبەر 106.16 بووە."
+     ]
+    },
+    {
+     "h": "چەمک: سەرسوڕمانی هەواڵی، بازدانی تێکڕا و پرۆسێسی دوو قۆناغی",
+     "t": [
+      "نرخی دراو پێش بڵاوکردنەوە، چاوەڕوانی کۆدەنگی لە خۆ دەگرێت؛ کەواتە ئەوەی نرخ دەجووڵێنێت خودی ژمارەکە نییە، بەڵکو «سەرسوڕمان» (Surprise) واتە مەودای نێوان ژمارەی ڕاستەقینە و چاوەڕوانییە. Andersen، Bollerslev، Diebold و Vega (2003) بە بەکارهێنانی داتای سات بە ساتی نرخی دراو، پێشبینییەکان و ژمارە بڵاوکراوەکان نیشانیان دا کە سەرسوڕمانەکان دەبنە هۆی بازدان لە تێکڕای مەرجدار (Conditional Mean Jump).",
+      "دۆزینەوەی دووەمیان «کاریگەری نیشانە» (Sign Effect) یە: کاردانەوەی بازاڕ نایەکسانە و هەواڵی خراپ کاریگەری گەورەتری لە هەواڵی باش هەیە. کەواتە دوو سەرسوڕمانی هاوتەریب بە نیشانەی پێچەوانە، بە مەرج نییە جووڵەی نرخی هاوتەریب دروست بکەن.",
+      "Ederington و Lee (1993) پێشتر نیشانیان دابوو کە بەشێکی زۆری ڕێکخستنی نرخ بەرامبەر بە ڕاگەیاندنێکی گرنگ لە خولەکی یەکەمدا ڕوودەدات، بەڵام گۆڕانکاری بۆ نزیکەی پازدە خولەک بە شێوەیەکی بەرچاو لە ئاستی ئاسایی بەرزتر دەمێنێتەوە و تا چەند کاتژمێرێک بە کەمی بەرز دەمێنێتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: لە خولەکی یەکەمەوە تا ڕۆژانی دواتر",
+     "t": [
+      "Faust و هاوکارانی (2007) بە داتای خێرایی بەرز نیشانیان دا بڵاوکردنەوەی داتایەک بەهێزتر لە چاوەڕوانی، دۆلار لە هەمان ڕۆژدا بەهێز دەکات، بەڵام ئەم کاردانەوەیە لەگەڵ کەمبوونەوەی ڕێژەیی قازانجی مەترسی هەڵگرتنی دراوی بیانی و چاوەڕوانی لاوازبوونی دواتری دۆلار هاوڕێیە؛ واتە بازدانی سەرەتایی بە مەرج نییە ڕێڕەوی مامناوەند دیاری بکات.",
+      "توێژینەوەی Rosa (2011) لەسەر کردەکان و بەیاننامەکانی فیدراڵ ڕیزێڤ نیشانی دا بەشی سەرسوڕمانی بەیاننامەکە زۆربەی گۆڕانکارییە ڕوونکراوەکان لە خۆ دەگرێت و نرخەکانی دراو سەرسوڕمانە دراوییەکان هەڵدەمژن. ئەمە واتە دەق و تۆنیش وەک ژمارە، سەرچاوەی سەرسوڕمانن.",
+      "Bollerslev، Li و Xue (2018) بە بەکارهێنانی داتای خولەکی قەبارە و نرخ لە دەوروبەری ڕاگەیاندنە گشتییەکان، کێشانی قەبارە بۆ گۆڕانکارییان بە شێوەیەکی سیستەماتیک کەمتر لە یەک دۆزییەوە و نیشانیان دا ئەم کێشانە بەهۆی جیاوازی باوەڕەکان کەم دەبێتەوە؛ جیاوازی بۆچوون لەسەر واتای هەواڵ، مامەڵەکانی دوای خولەکی یەکەم دیاری دەکات.",
+      "کۆتاییهێنان بە بەڵگەکان: خولەکی یەکەم وەڵامی سەرسوڕمان دەداتەوە؛ خولەک و کاتژمێرەکانی دواتر وەڵامی لێکدانەوەی سەرسوڕمان و وردەکارییەکانی ڕاپۆرتەکە دەدەنەوە. نابێت ئەم دوو قۆناغە وەک ڕووداوێکی یەکگرتوو ببینرێن."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: جیاکردنەوەی سەرسوڕمان و هەڵسەنگاندنی کاردانەوە",
+     "t": [
+      "پێش بڵاوکردنەوە، چاوەڕوانی هەر بەشێک (گشتی مانگانە، بنەڕەتی مانگانە، بنەڕەتی ساڵانە) لە سەرچاوەیەکی یەکگرتوو تۆمار بکەن؛ جیاوازی سەرچاوەکانی کۆدەنگی، وەک ئەوەی لە ڕاپۆرتی نۆڤەمبەردا بینرا، دەتوانێت نیشانەی سەرسوڕمان بگۆڕێت.",
+      "سەرسوڕمانەکە بەپێی بڵاوبوونەوەی پێشبینییەکان یان سەرسوڕمانە مێژووییەکانی هەمان داتا ستاندارد بکەن تا سەرسوڕمانی هەڵاوسان و کار بەراورد بکرێن.",
+      "کاردانەوەی خولەکی یەکەم بە جیا لە کاردانەوەی پازدە خولەکی دواتر بپێون؛ بەپێی Ederington و Lee، جووڵەکانی دواتر تا ڕادەیەکی زۆر سەربەخۆن لە قازانجی خولەکی یەکەم.",
+      "کاریگەری نیشانە لەبەرچاو بگرن: بۆ هەواڵی خراپ چاوەڕوانی کاردانەوەیەکی گەورەتر لە هەواڵی باشی هاوتەریب بن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: شیکردنەوەی کاردانەوەی پێنوێنی دۆلار بەرامبەر بە CPI نۆڤەمبەر",
+     "t": [
+      "هەنگاوی یەکەم، سەرسوڕمانی بەشەکان: سەرسوڕمانی هەڵاوسانی بنەڕەتی ساڵانە 2.9 کەمکردنەوەی 2.8، واتە 0.1 یەکەی سەدی ئەرێنییە؛ و ژمارەی خڕنەکراوەی بنەڕەتی مانگانە 0.245 کەمکردنەوەی چاوەڕوانی 0.2، واتە 0.045 یەکەی سەدی بەرزتر لە چاوەڕوانییە. هاوکات، هەڵاوسانی گشتی لە ڕوانگەی BabyPips 0.2 یەکەی سەدی کەمتر لە چاوەڕوانی بوو.",
+      "هەنگاوی دووەم، کاردانەوەی سەرەتایی: پێنوێنی دۆلار لە 104.90 گەیشتە 104.44؛ گۆڕانکاری نێگەتیڤ 0.46 یەکە یان نێگەتیڤ 0.44 لەسەد. ئەمە هەمان بازدانی تێکڕایە لە ئاڕاستەی سەرسوڕمانی نێگەتیڤی هەڵاوسانی گشتی.",
+      "هەنگاوی سێیەم، قۆناغی لێکدانەوە: تا نزیکەی 9:45، پێنوێنەکە گەیشتە 105.29؛ واتە 0.85 یەکە بەرزتر لە نزمترین ئاست و 0.37 لەسەد بەرزتر لە ئاستی پێش بڵاوکردنەوە. بازاڕ دوای خولەکی یەکەم، سەرسوڕمانی ئەرێنی بنەڕەتی بە گرنگتر لە سەرسوڕمانی نێگەتیڤی گشتی لێکدایەوە.",
+      "هەنگاوی چوارەم، بەردەوامی ڕەوت: یۆرۆی داهاتوو لە 1.0755 داخرا و نرخی ڕێژەیی EUR/USD لە 22ی دیسەمبەر 1.069 بوو؛ واتە 0.60 لەسەد دابەزینی زیاتر لە ڕۆژانی دواتر. کاردانەوەی لێکدانەوەیی، نەک کاردانەوەی خولەکی یەکەم، لەگەڵ ئاڕاستەی ڕۆژانی دواتر هاوڕێ بوو."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "«خێرایی هەواڵ لە خێرایی تێگەیشتن تێپەڕیوە؛ بازاڕێک کە لە چەند چرکەیەکدا کاردانەوە بەرامبەر سەردێڕ نیشان دەدات، چەند ڕۆژ دواتر ئینجا دەقی هەواڵەکە دەخوێنێتەوە.» — ئومێد دەباغچی مکری",
+      "مەترسی جێبەجێکردن: لە ساتەوەختی بڵاوکردنەوەدا، نەقدینەیی کەم و سپرید فراوان دەبێت و گۆڕانکاری بۆ نزیکەی پازدە خولەک بەرز دەمێنێتەوە؛ فەرمانی سنووری زیان لە نزیکدا ڕەنگە بە خلیسکانی نرخ جێبەجێ بکرێت.",
+      "مەترسی لێکدانەوەی هەڵە: نموونەی نۆڤەمبەر نیشانی دا ئاڕاستەی خولەکی یەکەم لە کەمتر لە کاتژمێرێکدا پێچەوانە بووەوە. پشت بەستن بە ژمارەیەکی سەرەکی، بەبێ وردەکاری بنەڕەتی و پێداچوونەوەکان، وێنەیەکی ناتەواو لە سەرسوڕمان دەدات.",
+      "دۆزینەوەکانی Andersen و هاوکارانی سەبارەت بە تێکڕای کاردانەوەکان لە ماوەیەکی مێژووییدایە و بۆ هەر بڵاوکردنەوەیەکی تاکەکەسی گەرەنتی نادات. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "چاوەڕوانی هەر بەشێکی داتا لە سەرچاوەیەکی کۆدەنگی یەکگرتوو، پێش بڵاوکردنەوە تۆمار کراوە.",
+    "سەرسوڕمانی هەر بەشێک بە جیا ژمێردراوە و نیشانەکەی دیاری کراوە.",
+    "کاردانەوەی خولەکی یەکەم و پازدە خولەکی دواتر بە جیا تۆمار دەکرێت.",
+    "سپرید و قووڵایی بازاڕ لە ساتەوەختی بڵاوکردنەوە پێش هەر فەرمانێک پشکنینی بۆ کراوە.",
+    "پێداچوونەوەی ژمارەکانی مانگەکانی پێشوویش لە هەڵسەنگاندنی سەرسوڕماندا لەبەرچاو گیراوە."
+   ],
+   "mistakes": [
+    "بەراوردکردنی ژمارەی ڕاستەقینە لەگەڵ کۆدەنگی سەرچاوەیەکی دیکە و هەڵە تێگەیشتن لە نیشانەی سەرسوڕمان.",
+    "گشتاندنی ئاڕاستەی خولەکی یەکەم بۆ تەواوی ڕۆژ یان هەفتە.",
+    "پشتگوێخستنی کاریگەری نیشانە و چاوەڕوانی کاردانەوەی هاوتەریب بەرامبەر بە هەواڵی باش و خراپ.",
+    "دانانی سنووری زیان زۆر نزیک لە ساتەوەختی بڵاوکردنەوە، کاتێک سپرید فراوانە."
+   ],
+   "terms": [
+    [
+     "Announcement Surprise",
+     "سەرسوڕمانی ڕاگەیاندن؛ مەودای نێوان ژمارەی بڵاوکراوە و چاوەڕوانی بازاڕ پێش بڵاوکردنەوە."
+    ],
+    [
+     "Conditional Mean Jump",
+     "بازدانی تێکڕای مەرجدار؛ گۆڕانکاری لەناکاو لە ئاستی نرخ وەک وەڵامێک بۆ سەرسوڕمانی هەواڵی."
+    ],
+    [
+     "Sign Effect",
+     "کاریگەری نیشانە؛ نایەکسانی کاردانەوەی بازاڕ کە تێیدا هەواڵی خراپ کاریگەری گەورەتری لە هەواڵی باش هەیە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1550,5 +1720,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:11:41+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:11:46+00:00"
+  }
  }
 }

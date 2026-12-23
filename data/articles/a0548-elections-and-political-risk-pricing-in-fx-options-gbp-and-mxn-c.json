@@ -404,6 +404,176 @@
      "توزیع احتمال نرخ آتی که از قیمت اختیارها با سررسید و قیمت‌های اعمال مختلف بازسازی می‌شود."
     ]
    ]
+  },
+  "en": {
+   "title": "Elections and Political Risk Pricing in Currency Options: A Case Study of GBP and MXN",
+   "dek": "Learn how the currency options market prices election risk and political decisions in implied volatility and risk reversals, and how to extract the jump price of an event from the volatility term structure.",
+   "sections": [
+    {
+     "h": "Context: The Bank of England's Fragile Vote and the Weak Peso",
+     "t": [
+      "Last week, two central banks demonstrated how much the risk of human decision-making affects currency pricing. The Bank of England's Monetary Policy Committee held interest rates at 4 percent with a 5-to-4 vote, while the market had priced in an 80 percent probability of a hike; GBP/USD fell from approximately 1.2800 to 1.2714 at the moment of the announcement and closed the day up by about 0.30 percent.",
+      "In Mexico, the central bank kept the base rate steady at 6.25 percent, and the dollar reached 19.93 pesos on December 17, compared to 16.89 on September 4. Meanwhile, the dollar index is at 106.16, having grown 7.85 percent over one year; the GBP/USD reference rate was 1.2786 on December 22, with a one-year change of -5.18 percent.",
+      "The options market reflects this fragility in the form of implied volatility and risk reversals: on December 23, the one-month GBPUSD implied volatility was 6.21, and the one-month 25-delta risk reversal was -0.82."
+     ]
+    },
+    {
+     "h": "Concept: Political Event as a Timed Jump",
+     "t": [
+      "An election, referendum, or close vote in a monetary committee is an event with a known date and an unknown outcome. An option that expires after this date includes event variance in its price in addition to normal volatility; this is why the implied volatility term structure exhibits a hump in the maturity that encompasses the event.",
+      "The second dimension is the direction of risk. The 25-delta risk reversal is the difference between the implied volatility of 25-delta calls and puts; a positive value means calls are more expensive. If the unfavorable political outcome is a fall in the pound or peso, the puts for these currencies become expensive, and the implied distribution becomes skewed and sometimes bimodal.",
+      "The difference between GBP and MXN lies in market structure: the peso is the most traded emerging market currency and is typically known as a target for carry trades; therefore, a political shock in it is exacerbated by the simultaneous exit of leveraged positions."
+     ]
+    },
+    {
+     "h": "Research Evidence: From Equity Options to the Brexit Referendum",
+     "t": [
+      "Kelly, Pastor, and Veronesi (2016), using national elections and global summits, showed that political uncertainty is priced into equity options and that options whose lifespan encompasses a political event are more expensive.",
+      "Ederington and Lee (1996), in bond, Eurodollar, and Deutsche Mark options, showed that implied volatility absorbs the expected effect of important information before its release and usually decreases after the release as uncertainty is resolved; the same pattern is seen after election results are announced.",
+      "Clark and Amen (2017) constructed an implied distribution from GBPUSD risk reversals: the visual estimate before the referendum was a fall from 1.4390 to the 1.10 to 1.30 range, i.e., 10 to 25 percent; their combined model predicted a fall of about 4.5 percent to 1.37, while the rate went from 1.4877 to 1.3622. Gradovitch (2021) also concluded that the Brexit announcement was partially expected and that pessimism was more pronounced in GBP/USD.",
+      "In Mexico, following the ruling party's unexpected victory in the June 2, 2024, election, the peso fell more than 7.5 percent, one-week implied volatility exceeded 30 percent, and USD/MXN jumped from 17.18 to 17.29 in 13 minutes."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Steps to Reading Political Risk",
+     "t": [
+      "Step 1, Calendar: Match the event date with standard maturities (one week, one month, three months) and see which maturity first encompasses it.",
+      "Step 2, Extracting Event Variance: Subtract the base variance of normal days from the total variance of the maturity including the event; the remainder is the expected one-day jump price. This method follows the same logic as why options encompassing an event are more expensive.",
+      "Step 3, Direction: Read the sign and slope of the risk reversal across different maturities. A more negative value in the maturity including the event means the market is paying more for a fall in the base currency.",
+      "Step 4, Comparison with History: Compare the implied movement with realized movements in similar events; in Brexit, the actual movement was larger than the model estimate, and in Mexico, implied volatility jumped after the result, not before."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Event Jump Price in GBPUSD and Comparison with the Peso",
+     "t": [
+      "Step 1, One-Month Variance: With an implied volatility of 6.21 and assuming 21 trading days, the cumulative variance (in terms of annualized daily percentage squared based on 252 days) is 809.8461, and dividing it by 252 days gives 3.2137.",
+      "Step 2, Hypothetical Event: Assume there is a hypothetical political event within this month and the base volatility of the other 20 days is equal to the one-week volatility of 5.1. The base variance is 520.2, and the remainder attributed to the event day becomes 289.6461; dividing by 252 gives 1.1494, the square root of which is about 1.07 percent: the implied one-day jump price.",
+      "Step 3, Market Direction: The one-month GBPUSD risk reversal is -0.82, and the same maturity in EURGBP is 0.31; both mean that hedging against a fall in the pound is more expensive than hedging against its rise. The slope from -0.8 in one week to -0.99 in one year, meaning 0.19 units more negative, shows this concern is greater over a longer horizon.",
+      "Step 4, Brexit Lesson: The actual fall from 1.4877 to 1.3622 was -8.44 percent, which is 1.88 times the 4.5 percent fall predicted by the model.",
+      "Step 5, Peso Scale: The 30 percent one-week implied volatility of the peso in June 2024 was about 5.88 times the one-week implied volatility of the pound today. With a constant factor of 0.1409 (square root of 5 over 252), the weekly standard deviation was about 4.23 percent, and the peso's fall of more than 7.5 percent is considered about 1.77 standard deviations. The recent trend of the peso is also from 16.89 to 19.93, i.e., an 18.0 percent depreciation."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Implied volatility usually collapses after an event; buying an option right before the result, even with a correct prediction of the direction, can be loss-making due to the decay of time value and the reduction in volatility.",
+      "Implied distribution models may underestimate the size of the movement; in Brexit, the actual movement was almost twice the model's estimate.",
+      "In emerging market currencies, price gaps and the mass exit of carry traders can render stop-losses ineffective; the June 2024 peso experience is a clear example of this. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you matched the political event date with the option maturities?",
+    "Have you separated the event variance from the difference in maturities?",
+    "Have you read the sign and slope of the risk reversal across several maturities?",
+    "Have you measured the implied movement against the realized movement of similar events?",
+    "Have you factored the volatility collapse after the result announcement into your profit and loss calculation?"
+   ],
+   "mistakes": [
+    "Equating the political risk of a developed currency with a high-carry emerging market currency.",
+    "Relying on an implied distribution model without a fatter-tail scenario.",
+    "Ignoring that a shock sometimes begins after the result, not before.",
+    "Interpreting a negative risk reversal as a definitive prediction of a crash."
+   ],
+   "terms": [
+    [
+     "Risk Reversal",
+     "The difference between the implied volatility of 25-delta calls and puts; an indicator of the direction of market fear."
+    ],
+    [
+     "Event Variance",
+     "The portion of implied variance attributed to a specific date that is removed from the price after the event."
+    ],
+    [
+     "Implied Distribution",
+     "The probability distribution of the future rate reconstructed from option prices with different maturities and strike prices."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "هەڵبژاردن و نرخاندنی مەترسیی سیاسی لە بژاردە دراوییەکاندا: لێکۆڵینەوەیەکی کەیسی GBP و MXN",
+   "dek": "فێربە کە چۆن بازاڕی بژاردەی دراو، مەترسیی هەڵبژاردن و بڕیارە سیاسییەکان لە نێو گۆڕانکاریی پێشبینیکراو (Implied Volatility) و ڕیسک-ڕیڤێرسەڵدا دەنرخێنێت و چۆن دەکرێت نرخی بازدانی ڕووداوێک لە پێکهاتەی کاتیی گۆڕانکاری دەربهێنرێت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دەنگدانی لاوازی بانکی ئینگلتەرا و پێزۆی لاواز",
+     "t": [
+      "هەفتەی ڕابردوو دوو بانکی ناوەندی نیشانیان دا کە مەترسیی «بڕیاری مرۆیی» تا چ ڕادەیەک کاریگەری لەسەر نرخی دراو هەیە. کۆمیتەی سیاسەتی دراویی بانکی ئینگلتەرا بە دەنگی ٥ بەرامبەر ٤ ڕێژەی سوودی لە ٤٪ هێشتەوە، لە کاتێکدا بازاڕ ئەگەری ٨٠٪ی بۆ بەرزبوونەوەی نرخەکە دەخەمڵاند؛ GBP/USD لە ساتەوەختی ڕاگەیاندنەکەدا لە نزیکەی ١.٢٨٠٠ بۆ ١.٢٧١٤ دابەزی و ڕۆژەکەی بە نزیکەی ٠.٣٠٪ گەشە داخست.",
+      "لە مەکسیک، بانکی ناوەندی ڕێژەی بنەڕەتیی لە ٦.٢٥٪ جێگیر هێشتەوە و دۆلار لە ١٧ی دیسەمبەر گەیشتە ١٩.٩٣ پێزۆ، بەرامبەر بە ١٦.٨٩ لە ٤ی سێپتەمبەر. هاوکات شاخصی دۆلار لە ١٠٦.١٦ یەکەیە و لە ماوەی ساڵێکدا ٧.٨٥٪ گەشەی کردووە؛ ڕێژەی ڕێنوێنیی GBP/USDیش لە ٢٢ی دیسەمبەر ١.٢٧٨٦ بوو و گۆڕانکاریی ساڵانەکەی -٥.١٨٪یە.",
+      "بازاڕی بژاردەی مامەڵە (Option Market) ئەم لاوازییە لە چوارچێوەی گۆڕانکاریی پێشبینیکراو (Implied Volatility) و ڕیسک-ڕیڤێرسەڵدا نیشان دەدات: لە ٢٣ی دیسەمبەر گۆڕانکاریی پێشبینیکراوی یەک مانگەی GBPUSD بەرامبەر ٦.٢١ و ڕیسک-ڕیڤێرسەڵی ٢٥ دێڵتای یەک مانگە بەرامبەر -٠.٨٢ بووە."
+     ]
+    },
+    {
+     "h": "چەمک: ڕووداوی سیاسی وەک بازدانێکی کاتدار",
+     "t": [
+      "هەڵبژاردن، ڕیفراندۆم یان دەنگدانێکی نزیک لە کۆمیتەیەکی دراویدا، ڕووداوێکە بە مێژوویەکی دیاریکراو و ئەنجامێکی نادیار. بژاردەیەک کە کاتی کۆتاییەکەی دوای ئەو مێژووە بێت، جگە لە گۆڕانکاریی ئاسایی، «گۆڕانکاریی ڕووداو»یشی لە نرخەکەدا هەیە؛ هەر بۆیە پێکهاتەی کاتیی گۆڕانکاریی پێشبینیکراو لەو کاتەی کۆتاییەدا کە ڕووداوەکە دەگرێتەوە، هەڵئاوسانێک دروست دەکات.",
+      "ڕەهەندی دووەم، ئاراستەی مەترسییە. ڕیسک-ڕیڤێرسەڵی ٢٥ دێڵتا جیاوازیی گۆڕانکاریی پێشبینیکراوی کاڵ (Call) و پووت (Put)ی ٢٥ دێڵتایە؛ بڕی ئەرێنی واتە کاڵەکان گرانترن. ئەگەر ئەنجامی سیاسیی نەخوازراو دابەزینی پاوەند یان پێزۆ بێت، پووتەکانی ئەم دراوانە گران دەبن و دابەشبوونی پێشبینیکراو لار و هەندێک جار دوو لوتکەیی دەبێت.",
+      "جیاوازیی GBP و MXN لە پێکهاتەی بازاڕدایە: پێزۆ زۆرترین مامەڵەی لە دراوە تازەپێگەیشتووەکاندا هەیە و بە شێوەیەکی باو وەک ئامانجی مامەڵەی کێری (Carry Trade) دەناسرێت؛ بۆیە شۆکی سیاسی تێیدا بە دەرچوونی هاوکاتی پۆستە قەرزدارییەکان (Leveraged positions) توندتر دەبێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: لە بژاردەی پشکەوە تا ڕیفراندۆمی برێکزیت",
+     "t": [
+      "کێلی، پاستۆر و ڤیرۆنیسی (٢٠١٦) بە بەکارهێنانی هەڵبژاردنی نیشتمانی و دانیشتنە جیهانییەکان نیشانیان دا کە نادڵنیایی سیاسی لە بازاڕی بژاردەی پشکدا نرخاندنی بۆ دەکرێت و ئەو بژاردانەی تەمەنیان ڕووداوی سیاسی دەگرێتەوە، گرانترن.",
+      "ئادێرینگتۆن و لی (١٩٩٦) لە بژاردەی قەرزەکان، یۆرۆدۆلار و مارکی ئەڵمانیدا نیشانیان دا کە گۆڕانکاریی پێشبینیکراو پێش بڵاوبوونەوەی زانیاریی گرنگ، کاریگەرییە چاوەڕوانکراوەکەی هەڵدەمژێت و دوای بڵاوبوونەوە، بە نەهێشتنی نادڵنیایی، بەزۆری کەم دەبێتەوە؛ هەمان ئەو نەخشەیەی کە دوای ڕاگەیاندنی ئەنجامی هەڵبژاردنەکان دەبینرێت.",
+      "کلارک و ئامێن (٢٠١٧) لە ڕیسک-ڕیڤێرسەڵەکانی GBPUSD دابەشبوونی پێشبینیکراویان دروست کرد: خەمڵاندنی چاوەدێری پێش ڕیفراندۆم، دابەزین لە ١.٤٣٩٠ بۆ مەودای ١.١٠ تا ١.٣٠ واتە ١٠ تا ٢٥٪ بوو؛ مۆدێلە تێکەڵەکەیان دابەزینی نزیکەی ٤.٥٪ بۆ ١.٣٧ پێشبینی دەکرد، لە کاتێکدا نرخەکە لە ١.٤٨٧٧ بۆ ١.٣٦٢٢ گەیشت. گرادۆڤیچ (٢٠٢١)یش گەیشتە ئەو ئەنجامەی کە ڕاگەیاندنی برێکزیت تا ڕادەیەک چاوەڕوانکراو بوو و ڕەشبینی لە GBP/USDدا بەرچاوتر بوو.",
+      "لە مەکسیک، دوای سەرکەوتنی چاوەڕواننەکراوی پارتی دەسەڵاتدار لە هەڵبژاردنی ٢ی ژوئەنی ٢٠٢٤، پێزۆ زیاتر لە ٧.٥٪ دابەزی، گۆڕانکاریی پێشبینیکراوی یەک هەفتەیی لە ٣٠٪ تێپەڕی و USD/MXN لە ١٣ خولەکدا لە ١٧.١٨ بۆ ١٧.٢٩ بازیدا."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار هەنگاو بۆ خوێندنەوەی مەترسیی سیاسی",
+     "t": [
+      "هەنگاوی یەکەم، ڕۆژژمێر: مێژووی ڕووداوەکە لەگەڵ کاتی کۆتاییە ستانداردەکان (یەک هەفتە، یەک مانگ، سێ مانگ) بگونجێنە و ببینە کام کاتی کۆتاییە بۆ یەکەم جار دەیگرێتەوە.",
+      "هەنگاوی دووەم، دەرهێنانی گۆڕانکاریی ڕووداو: گۆڕانکاریی کۆی کاتی کۆتایی کە ڕووداوەکە دەگرێتەوە، کەم بکەرەوە لە گۆڕانکاریی «بنەڕەتی» لە ڕۆژە ئاساییەکاندا؛ ئەوەی دەمێنێتەوە، نرخی بازدانی یەک ڕۆژەی چاوەڕوانکراوە. ئەم ڕێگەیە هەمان لۆژیکی گرانتربوونی ئەو بژاردانەیە کە ڕووداوەکە دەگرنەوە.",
+      "هەنگاوی سێیەم، ئاراستە: نیشانە و لاریی ڕیسک-ڕیڤێرسەڵ لە کاتی کۆتاییە جیاوازەکاندا بخوێنەرەوە. نەرێنیتربوونی لە کاتی کۆتایی کە ڕووداوەکە دەگرێتەوە واتە بازاڕ بۆ دابەزینی دراوی بنەڕەتی پارەی زیاتر دەدات.",
+      "هەنگاوی چوارەم، بەراورد لەگەڵ پێشینە: جوڵەی پێشبینیکراو لەگەڵ جوڵە ڕاستەقینەکان لە ڕووداوە هاوشێوەکاندا بەراورد بکە؛ لە برێکزیتدا جوڵەی ڕاستەقینە لە خەمڵاندنی مۆدێلەکە گەورەتر بوو و لە مەکسیکدا گۆڕانکاریی پێشبینیکراو دوای ئەنجامەکە بازیدا، نەک پێش ئەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: نرخی بازدانی ڕووداو لە GBPUSD و بەراورد لەگەڵ پێزۆ",
+     "t": [
+      "هەنگاوی ١، گۆڕانکاریی یەک مانگە: بە گۆڕانکاریی پێشبینیکراوی ٦.٢١ و گریمانەی ٢١ ڕۆژی مامەڵە، گۆڕانکاریی کۆکراوە (بەپێی ڕێژەی چوارگۆشەی ڕۆژانە لەسەر بنەمای ٢٥٢ ڕۆژ) بەرامبەر ٨٠٩.٨٤٦١ە و دابەشکردنی بەسەر ٢٥٢ ڕۆژدا ژمارەی ٣.٢١٣٧ دەدات.",
+      "هەنگاوی ٢، ڕووداوی گریمانەیی: گریمانە بکە لەم مانگەدا ڕووداوێکی سیاسیی گریمانەیی هەیە و گۆڕانکاریی بنەڕەتیی ٢٠ ڕۆژی تر بەرامبەر گۆڕانکاریی یەک هەفتەیی ٥.١ە. گۆڕانکاریی بنەڕەتی ٥٢٠.٢ و ئەوەی دەمێنێتەوە بۆ ڕۆژی ڕووداوەکە دەبێتە ٢٨٩.٦٤٦١؛ دابەشکردنی بەسەر ٢٥٢دا ژمارەی ١.١٤٩٤ دەدات کە ڕەگەکەی نزیکەی ١.٠٧٪یە: نرخی پێشبینیکراوی بازدانی یەک ڕۆژە.",
+      "هەنگاوی ٣، ئاراستەی بازاڕ: ڕیسک-ڕیڤێرسەڵی یەک مانگەی GBPUSD بەرامبەر -٠.٨٢ و هەمان کاتی کۆتایی لە EURGBP بەرامبەر ٠.٣١ە؛ هەردووکیان واتە پارێزگاری لە بەرامبەر دابەزینی پاوەند گرانترە لە پارێزگاری لە بەرامبەر گەشەکردنی. لاری لە -٠.٨ لە یەک هەفتەدا تا -٠.٩٩ لە یەک ساڵدا، واتە ٠.١٩ یەکە نەرێنیتر، نیشان دەدات ئەم نیگەرانییە لە ئاسۆی دوورتردا زیاترە.",
+      "هەنگاوی ٤، وانەی برێکزیت: دابەزینی ڕاستەقینە لە ١.٤٨٧٧ بۆ ١.٣٦٢٢ بەرامبەر -٨.٤٤٪ بوو، واتە ١.٨٨ هێندەی دابەزینی ٤.٥٪ی پێشبینیکراوی مۆدێلەکە.",
+      "هەنگاوی ٥، پێوانەی پێزۆ: گۆڕانکاریی پێشبینیکراوی یەک هەفتەیی ٣٠٪ی پێزۆ لە ژوئەنی ٢٠٢٤ نزیکەی ٥.٨٨ هێندەی گۆڕانکاریی یەک هەفتەیی ئەمڕۆی پاوەندە. بە کۆفیسیێنتی جێگیری ٠.١٤٠٩ (ڕەگی ٥ بە ٢٥٢)، لادانی پێوانەیی هەفتانە نزیکەی ٤.٢٣٪ بوو و دابەزینی زیاتر لە ٧.٥٪ی پێزۆ نزیکەی ١.٧٧ لادانی پێوانەیی دەژمێردرێت. ڕەوتی ئەم دواییەی پێزۆش لە ١٦.٨٩ بۆ ١٩.٩٣، واتە ١٨.٠٪ لاوازبوونە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "گۆڕانکاریی پێشبینیکراو دوای ڕووداوەکە بەزۆری دادەڕمێت؛ کڕینی بژاردە ڕێک پێش ئەنجامەکە، تەنانەت بە پێشبینیکردنی دروستی ئاراستەکەش، دەکرێت بەهۆی دابەزینی بەهای کاتی و کەمبوونەوەی گۆڕانکاری، زیانبەخش بێت.",
+      "مۆدێلەکانی دابەشبوونی پێشبینیکراو لەوانەیە قەبارەی جوڵەکە کەم بخەمڵێنن؛ لە برێکزیتدا جوڵەی ڕاستەقینە نزیکەی دوو هێندەی خەمڵاندنی مۆدێلەکە بوو.",
+      "لە دراوە تازەپێگەیشتووەکاندا، کەلێنی نرخ و دەرچوونی بەکۆمەڵی مامەڵەکارانی کێری دەکرێت سنووری زیان (Stop loss) بێکاریگەر بکات؛ ئەزموونی ژوئەنی ٢٠٢٤ی پێزۆ نموونەیەکی ڕوونی ئەوەیە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "مێژووی ڕووداوی سیاسی لەگەڵ کاتی کۆتایی بژاردەکاندا گونجاندووە؟",
+    "گۆڕانکاریی ڕووداوت لە جیاوازیی کاتی کۆتاییەکان جیا کردووەتەوە؟",
+    "نیشانە و لاریی ڕیسک-ڕیڤێرسەلت لە چەند کاتی کۆتاییدا خوێندووەتەوە؟",
+    "جوڵەی پێشبینیکراوت لەگەڵ جوڵەی ڕاستەقینەی ڕووداوە هاوشێوەکاندا پێوانە کردووە؟",
+    "دابەزینی گۆڕانکاری دوای ڕاگەیاندنی ئەنجامەکەت لە حیسابکردنی قازانج و زیاندا لەبەرچاو گرتووە؟"
+   ],
+   "mistakes": [
+    "یەکخستنی مەترسیی سیاسیی دراوی پێشکەوتوو و دراوی تازەپێگەیشتووی پڕکێری.",
+    "پشت بەستن بە مۆدێلێکی دابەشبوونی پێشبینیکراو بەبێ سیناریۆی لوتکەی قورس.",
+    "گوێنەدان بەوەی شۆک هەندێک جار دوای ئەنجامەکە دەست پێ دەکات، نەک پێش ئەوە.",
+    "لێکدانەوەی ڕیسک-ڕیڤێرسەڵی نەرێنی وەک پێشبینییەکی یەکلاکەرەوەی دابەزین."
+   ],
+   "terms": [
+    [
+     "Risk Reversal",
+     "جیاوازیی گۆڕانکاریی پێشبینیکراوی کاڵ و پووتی ٢٥ دێڵتا؛ نیشاندەری ئاراستەی ترسی بازاڕ."
+    ],
+    [
+     "Event Variance",
+     "بەشێک لە گۆڕانکاریی پێشبینیکراو کە دەدرێتە پاڵ مێژوویەکی دیاریکراو و دوای ڕووداوەکە لە نرخەکە دەردەچێت."
+    ],
+    [
+     "Implied Distribution",
+     "دابەشبوونی ئەگەری نرخی داهاتوو کە لە نرخی بژاردەکان بە کاتی کۆتایی و نرخە جێبەجێکردنی جیاواز دووبارە دروست دەکرێتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1649,5 +1819,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:06:09+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:06:16+00:00"
+  }
  }
 }

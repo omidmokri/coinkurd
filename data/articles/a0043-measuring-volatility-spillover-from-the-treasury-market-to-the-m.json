@@ -423,6 +423,172 @@
      "سنجهٔ نوسان ضمنی بازده اوراق خزانه که «VIX اوراق» نامیده می‌شود."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring Volatility Spillover from the Treasury Market to Major Currency Pairs",
+   "dek": "Learn how to measure the share of U.S. Treasury volatility in USD/JPY and EUR/USD volatility using forecast error variance decomposition (Diebold and Yilmaz framework) and interpret this figure during the Federal Reserve and Bank of Japan rate hike week.",
+   "sections": [
+    {
+     "h": "Context: Yields near 5%, dollar in its eighth week of gains, and yen in the intervention zone",
+     "t": [
+      "The Federal Reserve raised interest rates by 25 bp in its December 2026 meeting to a range of 4.00% to 4.25%; however, after an initial jump, the dollar closed the day about 0.14% lower, and yields fell by about 5.5 bp. The 10-year Treasury yield was 4.98% and the 2-year was 4.81% on December 18, and site data recorded the 10-year yield at 5.02% on 2026-12-21.",
+      "On the other hand, the Bank of Japan raised the policy rate by 25 bp to 1.5%; the yen initially strengthened by 0.5% but gave back most of it, and USD/JPY traded at 161.29. The site's reference rate for USD/JPY on 2026-12-22 is 161.684, while EUR/USD is at 1.069, with its one-month and one-year changes being -2.28% and -9.14% respectively.",
+      "The dollar index rose above 106.6 on its way to an eighth consecutive week of gains, and according to an MUFG report, the market has priced in about an 80% probability of another 25 bp hike on January 27. The question of this article is: what share of major currency pair volatility actually \"spills over\" from the Treasury market?"
+     ]
+    },
+    {
+     "h": "Concept: Volatility spillover as a share of forecast error variance",
+     "t": [
+      "\"Volatility Spillover\" means the portion of a market's future uncertainty that originates from shocks in another market. Diebold and Yilmaz quantified this concept using forecast error variance decomposition in a Vector Autoregression (VAR) model and constructed two separate measures for return spillover and volatility spillover.",
+      "The 2012 version of this method works within a generalized VAR framework where variance decomposition is not sensitive to the ordering of variables; therefore, both total spillover and directional spillover (from market A to B and vice versa) can be measured. The authors applied it to daily volatility spillover among U.S. stock, bond, currency, and commodity markets.",
+      "For Treasuries, the common measure of implied volatility is the MOVE index, known as the \"bond VIX,\" which extracts the implied volatility of yields from one-month options on 2, 5, 10, and 30-year bonds. The input for the spillover model can be this index or the daily realized volatility of the 10-year yield."
+     ]
+    },
+    {
+     "h": "Research evidence: Smooth trend in returns, sudden jumps in volatility",
+     "t": [
+      "In data from 19 global stock markets, Diebold and Yilmaz showed that return spillover has a smooth and increasing trend but no jumps, while volatility spillover has no trend but has clear jumps. The practical message is that the volatility spillover measure should be updated immediately during event periods (central bank meetings, bond auctions).",
+      "Forbes and Rigobon warned that heteroskedasticity biases correlation-based spillover tests; after adjustment, the increase in unconditional correlation was not actually observed during crises, and they termed it \"interdependence.\" Therefore, a rise in the correlation between the dollar and yields on volatile days is not, by itself, evidence of spillover.",
+      "Menkhoff et al. showed that high-yield currencies have a negative relationship with global currency volatility innovations, and this factor explains more than 90% of the cross-sectional return difference of five carry trade portfolios; meaning that when volatility rises suddenly, carry trades perform the worst."
+     ]
+    },
+    {
+     "h": "Analytical framework: Four steps to build a bond-to-currency spillover index",
+     "t": [
+      "Step one: Construct daily volatility series; for bonds, the daily change in the 10-year yield or the MOVE index, and for currencies, the realized volatility of USD/JPY and EUR/USD. Step two: Fit a VAR with a rolling window and calculate the generalized variance decomposition for a 10-day horizon.",
+      "Step three: Take total spillover as the sum of off-diagonal shares divided by the total sum of the table, and directional spillover \"from bonds to others\" as the sum of the bond column minus its own share. Step four: Plot net spillover (transmitted minus received) alongside calendar events such as Federal Reserve and Bank of Japan meetings.",
+      "In interpretation, also look at the level difference of yields: the Japanese 10-year yield rose from about 2.55% on December 15 to near 2.70% on December 18. If Japanese yields rise but the gap with the U.S. remains wide, spillover from U.S. Treasuries to USD/JPY usually remains dominant."
+     ]
+    },
+    {
+     "h": "Example on today's data: From yield gap to hypothetical spillover index",
+     "t": [
+      "Step 1, yield gap: The U.S. 10-year yield in site data is 5.02% and the Japanese 10-year yield is about 2.70%; the gap is 2.32 percentage points, which is the main support for dollar demand against the yen.",
+      "Step 2, Fed day sensitivity: The dollar closed about 0.14% lower while yields fell 5.5 bp; the ratio of these two is approximately 0.0255% dollar movement per basis point. This is a single-day observation and only shows direction and scale.",
+      "Step 3, Bank of Japan day: The yen initially strengthened 0.5% and was only 0.1% stronger at the end; meaning only 20% of the initial reaction was persistent. This pattern shows that the Japanese domestic policy shock had little durability against the yield gap.",
+      "Step 4, hypothetical variance decomposition table (10-day horizon, hypothetical and educational numbers): US10Y variance is 90, 6, and 4% from itself, USD/JPY, and EUR/USD; USD/JPY is 28, 62, and 10% from US10Y, itself, and EUR/USD; EUR/USD is 18, 12, and 70% from US10Y, USD/JPY, and itself. Total spillover is the sum of off-diagonal shares divided by 300: 26%.",
+      "Step 5, directional spillover: Bonds send 46 units to the two currency pairs and receive 10 units from them; net spillover is 36 units. In this hypothetical example, Treasuries are a \"net transmitter\" of volatility, and USD/JPY is the largest recipient."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "Intervention risk: USD/JPY is near a level that previously triggered intervention; Japan and the U.S. have previously conducted coordinated purchases of over 15 trillion yen (about 96 billion dollars). Intervention is an external shock that no spillover model based on past data predicts.",
+      "Correlation bias risk: According to the findings of Forbes and Rigobon, correlation rises automatically on volatile days; before concluding about \"spillover,\" adjust the correlation for heteroskedasticity. Also, the MOVE index has jumped from about 55 to 115 in a short interval; a fixed estimation window is misleading in such a regime.",
+      "Model risk: The VAR result is sensitive to window length, forecast horizon, and the number of lags; always perform a sensitivity test and report the spillover figure as a range. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Align the bond volatility series (MOVE or 10-year yield change) and currencies with a trading calendar.",
+    "Use generalized variance decomposition so that the result is not dependent on the ordering of variables.",
+    "Report net spillover separately from total spillover.",
+    "Mark the days of Federal Reserve and Bank of Japan meetings and assess the persistence of the reaction.",
+    "Follow the U.S.-Japan yield gap alongside the spillover index."
+   ],
+   "mistakes": [
+    "Equating the rise in correlation on volatile days with actual spillover.",
+    "Ignoring the risk of currency intervention in USD/JPY.",
+    "Using a fixed estimation window while volatility spillover behaves jumpily.",
+    "Generalizing a one-day reaction to the stable relationship between yields and currencies."
+   ],
+   "terms": [
+    [
+     "Volatility Spillover",
+     "The share of a market's forecast error variance that is attributed to shocks in another market."
+    ],
+    [
+     "Generalized VAR",
+     "A framework whose variance decomposition is not sensitive to the ordering of variables."
+    ],
+    [
+     "MOVE Index",
+     "A measure of implied Treasury yield volatility that is called the \"bond VIX.\""
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی بڵاوبوونەوەی نوسان لە بازاری قەواڵەی گەنجینە بۆ جووتئارزە سەرەکییەکان",
+   "dek": "فێرببن کە چۆن بە لێکدانی شیکاریی واریانسی هەڵەی پێشبینی (چوارچێوەی دیبولد و ییلماز) پشکی نوسانی قەواڵەی گەنجینەی ئەمەریکا لە نوسانی دۆلار/یەن و یۆرۆ/دۆلار پێوانە بکەن و ئەم ژمارەیە لە هەفتیەی بەرزبوونەوەی سوودی فیدراڵی ڕێزێرڤ و بانکی ژاپۆن لێکبدەنەوە.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: سوودی نزیک لە 5 درصد، دۆلار لە هەشتەمین هەفتەی بەرزبوونەوەدا و یەن لە ناوچەی دەوەردانتدا",
+     "t": [
+      "فیدراڵی ڕێزێرڤ لە کۆبوونەوەی کانوونی یەکەمی 2026 ڕێژەی سوودی 25 خاڵی بنەمایی بەرزکردەوە و گەیاندیە مەودای 4.00 بۆ 4.25 درصد؛ لەگەڵ ئەوەشدا دۆلار دوای سەرەتاکەی، ڕۆژەکەی بە نزیکەی 0.14 درصد نزمتر داخست و سوود بە نزیکەی 5.5 خاڵی بنەمایی دابەزی. سوودی قەواڵەی 10 ساڵە لە 18 کانوونی یەکەم 4.98 درصد و قەواڵەی 2 ساڵە 4.81 درصد بوو و داتاکانی ماڵپەڕەکە سوودی 10 ساڵەی لە 2026-12-21 بەرامبەر 5.02 درصد تۆمار کردووە.",
+      "لە لایەکی ترەوە، بانکی ژاپۆن ڕێژەی سیاسەتی 25 خاڵی بنەمایی گەیاندە 1.5 درصد؛ یەن سەرەتا 0.5 درصد بەهێزتر بوو بەڵام زۆرینەکەی گەڕاندەوە و دۆلار/یەن لە 161.29 مامەڵەی پێوەکرا. ڕێژەی بنەمایی ماڵپەڕەکە بۆ دۆلار/یەن لە 2026-12-22 بەرامبەر 161.684یە، لە کاتێکدا یۆرۆ/دۆلار لە 1.069دایە و گۆڕانی یەک مانگی و یەک ساڵییەکەی بە ڕیز -2.28 و -9.14 درصدە.",
+      "پێوەرەی دۆلار لە ڕێگای هەشتەمین هەفتەی بەردەوامی بەرزبوونەوەدا لە 106.6 تێپەڕی و بازاڕ بەپێی ڕاپۆرتی MUFG نزیکەی 80 درصد ئەگەری بەرزکردنەوەیەکی تری 25 خاڵی بنەمایی لە 27 کانوونی دووەم نرخدانۆی بۆ کردووە. پرسیاری ئەم بابەتە ئەوەیە: چ پشکێک لە نوسانی جووتئارزە سەرەکییەکان بە ڕاستی لە بازاری قەواڵەی گەنجینە «بڵاودەبێتەوە»؟"
+     ]
+    },
+    {
+     "h": "چەمک: بڵاوبوونەوەی نوسان وەک پشکی واریانسی هەڵەی پێشبینی",
+     "t": [
+      "«بڵاوبوونەوەی نوسان» (Volatility Spillover) واتە بەشێک لە نادڵنیایی داهاتووی بازارێک کە لە شۆکەکانی بازارێکی ترەوە دێت. دیبولد و ییلماز ئەم چەمکەیان بە شیکاریی واریانسی هەڵەی پێشبینی لە مۆدێلێکی خۆئاراستەکردنی ڕووتەختی (VAR) ژمارەیی کرد و دوو پێوەری جیاجیایان بۆ بڵاوبوونەوەی سوود و بڵاوبوونەوەی نوسان دروستکرد.",
+      "وەشانی 2012ی هەمان ڕێباز لە چوارچێوەی VARی فراوانکراودا کار دەکات کە تیایدا شیکاریی واریانس هەستیار نییە بە ڕیزبەندی دانانی گۆڕاوەکان؛ بۆیە هەم بڵاوبوونەوەی گشتی و هەم بڵاوبوونەوەی ئاڕاستەدار (لە بازاری الف بۆ ب و بەپێچەوانەوە) شایەتی پێوانەکردنن. نووسەرەکان ئەوەیان لەسەر بڵاوبوونەوەی ڕۆژانەی نوسان لە نێوان بازاری پشک، قەواڵە، ئارز و کاڵای ئەمەریکا بەکاربرد.",
+      "بۆ قەواڵەی گەنجینە، پێوەری باوی نوسانی ناڕاستەوخۆ پێوەرەی MOVEیە کە پێی دەڵێن «VIXی قەواڵە» و نوسانی ناڕاستەوخۆی سوود لە بژاردەکانی یەک مانگی قەواڵەی 2، 5، 10 و 30 ساڵە دەردەهێنێت. چوونەژوورەوەی مۆدێلی بڵاوبوونەوە دەتوانێت هەمان پێوەر بێت یان نوسانی بەدیهاتووی ڕۆژانەی سوودی 10 ساڵە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: ڕێڕەوی ئارام لە سووددا، بازدانی لەناکاوی نوساندا",
+     "t": [
+      "دیبولد و ییلماز لە داتاکانی 19 بازاری پشکی جیهانیدا نیشانیان دا کە بڵاوبوونەوەی سوود ڕێڕەوێکی ئارام و بەرزبووەوەی هەیە بەڵام بازدانی نییە، لە کاتێکدا بڵاوبوونەوەی نوسان ڕێڕەوی نییە بەڵام بازدانی ئاشکرای هەیە. پەیامی کرداری ئەوەیە کە پێوەری بڵاوبوونەوەی نوسان دەبێت لە سەردەمی ڕووداوەکاندا (کۆبوونەوەی بانکی ناوەندی، مەزادی قەواڵە) دەستبەجێ نوێبکرێتەوە.",
+      "فۆربیس و ڕیگۆبۆن هۆشداریدابوون کە نایەکسانی واریانس، تاقیکردنەوەکانی بڵاوبوونەوەی پشتبەستوو بە هاوکێشەی پەیوەندی لایەنگیر دەکات؛ دوای ڕێکخستن، بەرزبوونەوەی پەیوەندی نا مەرجەند لە قەیرانەکاندا بە شێوەیەکی کرداری نەبینرا و ناویان لێنا «پەیوەندی متقابل». بۆیە بەرزبوونەوەی پەیوەندی دۆلار و سوود لە ڕۆژە پرنوسانەکاندا، بە تەنیا هۆکاری بڵاوبوونەوە نییە.",
+      "مەنخووف و هاوکارانی نیشانیان دا کە ئارزە پرسوودەکان لەگەڵ داهێنانی نوسانی جیهانیی ئارز پەیوەندییەکی نەرێنیان هەیە و ئەم هۆکارە زیاتر لە 90 درصدی جیاوازی سوودی مقطعی پێنج سۆپی کری‌ترید ڕادەگەیەنێت؛ واتە کاتێک نوسان لەناکاوبەرزدەبێتەوە، مامەڵەکانی کری خراپترین کارکردی دەبێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار هەنگاوی دروستکردنی پێوەری بڵاوبوونەوەی قەواڵە بۆ ئارز",
+     "t": [
+      "هەنگاوی یەکەم: زنجیرەی نوسانی ڕۆژانە دروستبکەن؛ بۆ قەواڵە، گۆڕانی ڕۆژانەی سوودی 10 ساڵە یان پێوەری MOVE و بۆ ئارزەکان نوسانی بەدیهاتووی دۆلار/یەن و یۆرۆ/دۆلار. هەنگاوی دووەم: VARێک لەگەڵ پەنجەرەی خلیسکاو ڕێکبخەن و شیکاریی واریانسی فراوانکراو بۆ ئۆفقی 10 ڕۆژە بژمێرن.",
+      "هەنگاوی سێیەم: بڵاوبوونەوەی گشتی کۆی پشکە ناتەریبەکان دابەش بکەن بەسەر کۆی گشتی خشتەکەدا و بڵاوبوونەوەی ئاڕاستەداری «لە قەواڵە بۆ ئەوانی تر» بکەنە کۆی ستوونی قەواڵە کەمکردنەوەی پشکی خۆی. هەنگاوی چوارەم: بڵاوبوونەوەی خاوێن (نێردراو کەمکردنەوەی وەرگیراو) لە تەنیشت ڕووداوەکانی ڕۆژژمێر وەک کۆبوونەوەی فیدراڵی ڕێزێرڤ و بانکی ژاپۆن بکێشن.",
+      "لە لێکدانەوەدا، جیاوازی ئاستی سوودەکانیش ببینن: سوودی 10 ساڵەی ژاپۆن لە نزیکەی 2.55 درصد لە 15 کانوونی یەکەم گەیشتە نزیکەی 2.70 درصد لە 18 کانوونی یەکەم. ئەگەر سوودی ژاپۆن بەرزببێتەوە بەڵام جیاوازییەکەی لەگەڵ ئەمەریکا فراوان بمێنێتەوە، بڵاوبوونەوە لە قەواڵەی ئەمەریکاوە بۆ دۆلار/یەن زۆربەی جار زاڵ دەبێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لە جیاوازی سوودەوە تا پێوەری بڵاوبوونەوەی خەیاڵی",
+     "t": [
+      "هەنگاوی 1، جیاوازی سوود: سوودی 10 ساڵەی ئەمەریکا لە داتای ماڵپەڕدا 5.02 درصد و سوودی 10 ساڵەی ژاپۆن نزیکەی 2.70 درصدە؛ جیاوازییەکە دەبێتە 2.32 خاڵی درصد کە پشتیوانی سەرەکی داواکاری دۆلارە بەرامبەر یەن.",
+      "هەنگاوی 2، هەستیاری ڕۆژی فیدراڵی ڕێزێرڤ: دۆلار نزیکەی 0.14 درصد نزمتر داخست لە کاتێکدا سوود 5.5 خاڵی بنەمایی دابەزی؛ ڕێژەی ئەم دووانە نزیکەی 0.0255 درصدی جووڵەی دۆلارە بەرامبەر هەر خاڵێکی بنەمایی. ئەمە بینینێکی یەک ڕۆژییە و تەنها ئاڕاستە و پێوەر نیشان دەدات.",
+      "هەنگاوی 3، ڕۆژی بانکی ژاپۆن: یەن سەرەتا 0.5 درصد بەهێز بوو و لە کۆتاییدا تەنها 0.1 درصد بەهێزتر بوو؛ واتە تەنها 20 درصدی کاردانەوەی سەرەتایی بەردەوام بوو. ئەم نۆرمە نیشان دەدات کە شۆکی سیاسەتی ناوخۆیی ژاپۆن بەرامبەر جیاوازی سوود ماوەیەکی کەمتری هەبووە.",
+      "هەنگاوی 4، خشتەی خەیاڵی شیکاریی واریانس (ئۆفقی 10 ڕۆژە، ژمارەی خەیاڵی و پەروەردەیی): واریانسی US10Y بە ڕیز 90، 6 و 4 درصد لە خۆی، دۆلار/یەن و یۆرۆ/دۆلار؛ دۆلار/یەن 28، 62 و 10 درصد لە US10Y، خۆی و یۆرۆ/دۆلار؛ یۆرۆ/دۆلار 18، 12 و 70 درصد لە US10Y، دۆلار/یەن و خۆی. بڵاوبوونەوەی گشتی بەرامبەرە بە کۆی پشکە ناتەریبەکان دابەش بە 300: 26 درصد.",
+      "هەنگاوی 5، بڵاوبوونەوەی ئاڕاستەدار: قەواڵە بۆ دوو جووتئارز 46 یەکە دەنێرێت و لەوانەوە 10 یەکە وەردەگرێت؛ بڵاوبوونەوەی خاوێن 36 یەکەیە. لەم نموونە خەیاڵییەدا، قەواڵەی گەنجینە «نێردەری خاوێن»ی نوسانە و دۆلار/یەن زۆرترین وەرگرتنی هەیە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵەکان کە دەبێت خۆیان لێ بەدوربگرن",
+     "t": [
+      "مەترسی دەوەردان: دۆلار/یەن نزیک ئەو ئاستەیە کە پێشتر دەوەردانی وروژاند؛ ژاپۆن و ئەمەریکا لە ڕابردوودا زیاتر لە 15 تریلیۆن یەن (نزیکەی 96 ملیار دۆلار) کڕینی هەماهەنگیان ئەنجامدا. دەوەردان شۆکێکی دەرەکییە کە هیچ مۆدێلێکی بڵاوبوونەوەی پشتبەستوو بە داتای ڕابردوو پێشبینی ناکات.",
+      "مەترسی لایەنگری پەیوەندی: بەپێی دۆزینەوەی فۆربیس و ڕیگۆبۆن، لە ڕۆژە پرنوسانەکاندا پەیوەندی بە شێوەیەکی خۆبەخۆ بەرزدەبێتەوە؛ پێش بڕیاردان لەسەر «بڵاوبوونەوە»، پەیوەندییەکە بۆ نایەکسانی واریانس ڕێکبخەن. هەروەها پێوەری MOVE لە نزیکەی 55ەوە بۆ 115 لە مەودایەکی کورتدا بازدی کردووە؛ پەنجەرەی خەمڵاندنی جێگیر لە چنین ڕژێمێکدا گومڕاکەرە.",
+      "مەترسی مۆدێل: ئەنجامی VAR هەستیارە بە درێژی پەنجەرە، ئۆفقی پێشبینی و ژمارەی پچڕانەکان; هەمیشە تاقیکردنەوەی هەستیاری ئەنجامبدەن و ژمارەی بڵاوبوونەوە بە مەودا ڕاپۆرت بکەن. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "زنجیرەی نوسانی قەواڵە (MOVE یان گۆڕانی سوودی 10 ساڵە) و ئارزەکان لەگەڵ ڕۆژژمێری مامەڵەدا هاوتەریب بکەن.",
+    "شیکاریی واریانسی فراوانکراو بەکاربهێنن بۆ ئەوەی ئەنجامەکە هەستیار نەبێت بە ڕیزبەندی گۆڕاوەکان.",
+    "بڵاوبوونەوەی خاوێن جیا لە بڵاوبوونەوەی گشتی ڕاپۆرت بکەن.",
+    "ڕۆژەکانی کۆبوونەوەی فیدراڵی ڕێزێرڤ و بانکی ژاپۆن نیشان بکەن و بەردەوامی کاردانەوەکە بپێون.",
+    "جیاوازی سوودی ئەمەریکا و ژاپۆن لە تەنیشت پێوەری بڵاوبوونەوەوە بەدواداچوون بکەن."
+   ],
+   "mistakes": [
+    "یەکزانینی بەرزبوونەوەی پەیوەندی لە ڕۆژە پرنوسانەکاندا لەگەڵ بڵاوبوونەوەی ڕاستەقینە.",
+    "گوێنەدانی مەترسی دەوەردانی ئارزی لە دۆلار/یەن.",
+    "بەکارهێنانی پەنجەرەی خەمڵاندنی جێگیر لە کاتێکدا بڵاوبوونەوەی نوسان بە شێوازێکی بازدەرانە دەجووڵێت.",
+    "فراوانکردنی کاردانەوەی یەک ڕۆژ بۆ پەیوەندی بەردەوامی سوود و ئارز."
+   ],
+   "terms": [
+    [
+     "Volatility Spillover",
+     "پشکێک لە واریانسی هەڵەی پێشبینی بازارێک کە دەدرێتە پاڵ شۆکەکانی بازارێکی تر."
+    ],
+    [
+     "Generalized VAR",
+     "چوارچێوەیەک کە شیکاریی واریانسی هەستیار نییە بە ڕیزبەندی دانانی گۆڕاوەکان."
+    ],
+    [
+     "MOVE Index",
+     "پێوەری نوسانی ناڕاستەوخۆی سوودی قەواڵەی گەنجینە کە پێی دەوترێت «VIXی قەواڵە»."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2189,5 +2355,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:03:46+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:04:16+00:00"
+  }
  }
 }

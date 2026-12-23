@@ -411,6 +411,178 @@
      "دوره‌ای پیش و پس از نشست که مقام‌های فدرال رزرو دربارهٔ سیاست پولی اظهارنظر عمومی نمی‌کنند."
     ]
    ]
+  },
+  "en": {
+   "title": "The Pre-FOMC Announcement Drift from Lucca and Moench: Stock Returns in the 24 Hours Preceding the Meeting",
+   "dek": "Understand what the \"Pre-FOMC Announcement Drift\" is, what research evidence says about stock returns in the short interval before a Federal Reserve decision, and why testing it on your own data without accounting for volatility and sample size is misleading.",
+   "sections": [
+    {
+     "h": "Context: After the December rate hike, eyes on the January meeting",
+     "t": [
+      "The Federal Open Market Committee (FOMC) raised the target range for the federal funds rate by a quarter of a percentage point to 4 to 4.25 percent on December 9, 2026; a decision made by a 12-0 vote, with a statement emphasizing that inflation remains high.",
+      "According to the MUFG daily report on December 21, the market had priced in about an 80 percent probability of another 25-basis-point hike for the January 27 meeting, and the 10-year Treasury yield was trading near the 5.00 percent level. FRED data recorded the 10-year yield at 5.02 percent on December 21.",
+      "In the stock market, the S&P 500 closed at 7349.16 on December 21, up 5.22 percent for the week; the Nasdaq 100 was at 27897.92 with a weekly gain of 7.5 percent, and the VIX index reached 17.0. The question of this article is whether the hours leading up to the next meeting exhibit specific statistical behavior."
+     ]
+    },
+    {
+     "h": "Concept: Excess returns in anticipation of the decision, not after it",
+     "t": [
+      "The \"Pre-FOMC Announcement Drift\" refers to the finding that U.S. stocks have, on average, earned large excess returns in the interval preceding scheduled FOMC decision announcements; meaning the return forms before the content of the decision is known.",
+      "This phenomenon is different from the \"announcement day effect.\" In the announcement day effect, a risk premium is paid for bearing macroeconomic news; however, in the pre-announcement drift, the return is recorded before the news release, making it a puzzle for asset pricing theory.",
+      "The timing of meetings is known in advance, and the media blackout period according to the Federal Reserve calendar begins on the morning of the second Saturday before the meeting and continues until the end of the day after the meeting; therefore, the market does not receive new comments from officials in the days leading up to the decision."
+     ]
+    },
+    {
+     "h": "Research evidence: Drift in stocks, absence in Treasury bonds",
+     "t": [
+      "Lucca and Moench in the Journal of Finance (2015) documented large and average excess returns for U.S. stocks in anticipation of scheduled FOMC meeting decisions over the past few decades. The key point of their finding is that such an effect was not observed in Treasury bonds and money market futures, and other major U.S. macroeconomic announcements did not generate pre-announcement excess returns in stocks either.",
+      "Savor and Wilson in the Journal of Financial and Quantitative Analysis (2013) showed that the average excess return on announcement days from 1958 to 2009 was 11.4 basis points versus 1.1 basis points for other days; such that more than 60 percent of the annual cumulative stock risk premium was earned on announcement days, and the Sharpe ratio for those days was 10 times higher.",
+      "Cieslak, Morse, and Vissing-Jorgensen in the Journal of Finance (2019) expanded the view from one day to the entire cycle: the stock risk premium is earned entirely in weeks 0, 2, 4, and 6 of the \"FOMC cycle time,\" i.e., the even-numbered weeks after the last meeting. This finding suggests that the pre-meeting drift is part of a broader pattern in Federal Reserve communications.",
+      "“The human mind cannot bear meaninglessness, so it invents a reason for every random candle; half of all market analysis is the mind trying to soothe itself.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Analytical framework: Testing the drift on your own data",
+     "t": [
+      "Define the time window before seeing the data: for example, from the market close two days before the announcement to the moment before the statement release. Changing the window after seeing the result is data mining.",
+      "Compare the window return with the return of normal days, and for a fair comparison, use the excess return relative to the risk-free rate.",
+      "Build a control test: measure the same window for Treasury bonds and for other macroeconomic announcements; according to Lucca and Moench, the effect is expected not to be seen in them.",
+      "Estimate the standard error using daily volatility and the number of meetings in the sample; with about eight meetings per year, even ten years of data is a small sample.",
+      "Read the result alongside the even-numbered week cycle pattern so as not to confuse the effect of one day with the effect of the entire cycle."
+     ]
+    },
+    {
+     "h": "Example on today's data: Magnitude of the effect versus daily noise",
+     "t": [
+      "Step 1, converting the Savor and Wilson finding to index units: With the S&P 500 at 7349.16, an 11.4 basis point return is about 8.38 index points, while 1.1 basis points is only 0.81 points; the ratio of these two is 10.36.",
+      "Step 2, daily volatility from VIX: VIX at 17.0 means an expected annual volatility of 17 percent. With 252 trading days and an approximate square root of 15.87, the daily standard deviation is about 1.07 percent; meaning about 9.4 times larger than the 11.4 basis point effect.",
+      "Step 3, standard error of the mean: If we assume ten years of data with eight meetings per year, we will have 80 observations; with an approximate square root of 8.94, the standard error becomes 0.12 percent.",
+      "Step 4, hypothetical t-statistic: If the mean window return in your sample is 0.114 percent, the t-statistic is 0.95, which is far from the common threshold of 1.96. Thus, even an effect of this size is not statistically distinguishable in a ten-year sample.",
+      "Step 5, required number of observations: To reach a t of 1.96 with the same volatility and mean, the standard error must reach 0.058 percent; meaning the square root of the number of observations is about 18.45 and the number of observations is about 340 meetings, equivalent to about 42.5 years of data."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "A historical finding is not a future rule. The drift was documented in a period when monetary policy conditions, the structure of Federal Reserve communications, and the composition of traders were different from today; any use of it must be accompanied by an out-of-sample test.",
+      "In the current environment where the market has priced in a high probability of a rate hike in January, a surprise in the decision itself can wipe out any small pre-announcement return in a few minutes.",
+      "Subtract transaction costs, spreads, and slippage from the gross return; an effect of a few basis points is easily eliminated by execution costs. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you defined the test time window before seeing the data?",
+    "Have you performed a control test on Treasury bonds and other macro announcements?",
+    "Have you estimated the standard error using daily volatility and the number of meetings?",
+    "Have you subtracted execution costs from the window return?",
+    "Have you taken the meeting date and the media blackout period from the official Federal Reserve calendar?"
+   ],
+   "mistakes": [
+    "Drawing conclusions from a few recent meetings without paying attention to daily noise.",
+    "Equating the announcement day return with the pre-announcement return.",
+    "Shifting the time window until reaching the desired result.",
+    "Ignoring the probability of a surprise in the decision itself."
+   ],
+   "terms": [
+    [
+     "Pre-FOMC Announcement Drift",
+     "The average excess stock return in the interval preceding a scheduled FOMC decision announcement."
+    ],
+    [
+     "FOMC Cycle Time",
+     "Counting weeks from the last FOMC meeting, where even-numbered weeks have been associated with earning a stock risk premium."
+    ],
+    [
+     "Blackout Period",
+     "A period before and after the meeting during which Federal Reserve officials do not make public comments regarding monetary policy."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "لەرینەوەی پێش ڕاگەیاندنی FOMC لە Lucca و Moench: قازانجی پشکەکان لە ٢٤ کاتژمێری پێش کۆبوونەوەکە",
+   "dek": "تێبگە لەوەی «لەرینەوەی پێش ڕاگەیاندنی FOMC» چییە، بەڵگە توێژینەوەییەکان سەبارەت بە قازانجی پشکەکان لە ماوەی کورتخایەنی پێش بڕیارەکەی فیدراڵ ڕیزێڤ چی دەڵێن، و بۆچی تاقیکردنەوەی ئەمە لەسەر داتاکانی خۆت بەبێ لەبەرچاوگرتنی گۆڕانکاری و قەبارەی نموونە، هەڵخەڵەتێنەرە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دوای بەرزکردنەوەی ڕێژەی سوود لە مانگی کانوونی یەکەم، چاوەکان لەسەر کۆبوونەوەی کانوونی دووەمن",
+     "t": [
+      "کۆمیتەی بازاڕی ئازادی فیدراڵ (FOMC) لە ٩ی کانوونی یەکەمی ٢٠٢٦ مەودای ئامانجی ڕێژەی سوودی فیدراڵی بە چارەکێکی یەکەی سەدی بەرزکردەوە بۆ ٤ بۆ ٤ و چارەکێک لە سەد؛ بڕیارێک کە بە دەنگی ١٢ بە ٠ درا و بەیاننامەکەی جەختی لەوە کردەوە کە هەڵاوسان هێشتا بەرزە.",
+      "بەپێی ڕاپۆرتی ڕۆژانەی MUFG لە ٢١ی کانوونی یەکەم، بازاڕ نزیکەی ٨٠٪ ئەگەری بەرزکردنەوەی ٢٥ خاڵی بنەڕەتی تری بۆ کۆبوونەوەی ٢٧ی کانوونی دووەم نرخاندووە و قازانجی ١٠ ساڵەی خەزێنە نزیک ئاستی ٥.٠٠٪ مامەڵەی پێوە دەکرا. داتای FRED قازانجی ١٠ ساڵەی لە ٢١ی کانوونی یەکەمدا ٥.٠٢٪ تۆمار کردووە.",
+      "لە بازاڕی پشکەکاندا، S&P 500 لە ٢١ی کانوونی یەکەم لەسەر ٧٣٤٩.١٦ خاڵ داخرا و لە هەفتەیەکدا ٥.٢٢٪ بەرزبووەوە؛ ناسداک ١٠٠ لەسەر ٢٧٨٩٧.٩٢ خاڵ بە گەشەی هەفتانەی ٧.٥٪ بوو و پێوەرەی VIX گەیشتە ١٧.٠. پرسیاری ئەم وتارە ئەوەیە کە ئایا کاتژمێرەکانی پێش کۆبوونەوەی داهاتوو، ڕەفتارێکی ئاماریی تایبەتیان هەیە."
+     ]
+    },
+    {
+     "h": "چەمک: قازانجی زیادە لە چاوەڕوانی بڕیاردا، نەک دوای ئەو",
+     "t": [
+      "«لەرینەوەی پێش ڕاگەیاندنی FOMC» (Pre-FOMC Announcement Drift) ئاماژەیە بۆ ئەو دۆزینەوەیەی کە پشکەکانی ئەمریکا بە تێکڕا لە ماوەی پێش ڕاگەیاندنی بڕیارە خشتەبۆکراوەکانی FOMC قازانجی زیادەی گەورەیان بەدەستهێناوە؛ واتە قازانجەکە پێش ئەوەی ناوەڕۆکی بڕیارەکە ئاشکرا بێت دروست دەبێت.",
+      "ئەم دیاردەیە لەگەڵ «کاریگەری ڕۆژی ڕاگەیاندن» جیاوازە. لە کاریگەری ڕۆژی ڕاگەیاندندا، پاداشتی مەترسی بۆ بەرگەگرتنی هەواڵە گەورەکان دەدرێت؛ بەڵام لە لەرینەوەی پێش ڕاگەیاندندا، قازانجەکە پێش بڵاوبوونەوەی هەواڵەکە تۆمار دەکرێت و هەر ئەمەش وای لێکردووە ببێتە مەتەڵێک بۆ تیۆری نرخاندنی سەرمایە.",
+      "خشتەی کۆبوونەوەکان لەپێشەوە دیارە و ماوەی بێدەنگی ڕاگەیاندن (Blackout) بەپێی ڕۆژژمێری فیدراڵ ڕیزێڤ لە بەرەبەیانی شەممەی دووەمی پێش کۆبوونەوە دەست پێ دەکات و تا کۆتایی ڕۆژی دوای کۆبوونەوە بەردەوام دەبێت؛ بۆیە بازاڕ لە ڕۆژانی نزیک لە بڕیارەکەدا، لێدوانی نوێ لە بەرپرسان وەرناگرێت."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: لەرینەوە لە پشکەکاندا، نەبوونی لە ئوراقەکانی خەزێنەدا",
+     "t": [
+      "Lucca و Moench لە Journal of Finance (٢٠١٥) قازانجی زیادەی گەورە و تێکڕای پشکەکانی ئەمریکایان لە چاوەڕوانی بڕیارەکانی کۆبوونەوە خشتەبۆکراوەکانی FOMC لە ماوەی چەند دەیەی ڕابردوودا بەڵگەدار کرد. خاڵی سەرەکی دۆزینەوەکەیان ئەوەیە کە کاریگەرییەکی لەو شێوەیە لە ئوراقەکانی خەزێنە و گرێبەستەکانی داهاتووی بازاڕی پارەدا نەبینرا و ڕاگەیاندنە گرنگەکانی تری ئابووری گەورەی ئەمریکاش قازانجی زیادەی پێش ڕاگەیاندنیان لە پشکەکاندا دروست نەکرد.",
+      "Savor و Wilson لە Journal of Financial and Quantitative Analysis (٢٠١٣) نیشانیان دا کە تێکڕای قازانجی زیادەی ڕۆژانی ڕاگەیاندن لە ١٩٥٨ تا ٢٠٠٩ بەرامبەر ١١.٤ خاڵی بنەڕەتی بووە لە بەرامبەر ١.١ خاڵی بنەڕەتی بۆ ڕۆژانی تر؛ بەجۆرێک کە زیاتر لە ٦٠٪ی پاداشتی مەترسی کۆکراوەی ساڵانەی پشکەکان لە ڕۆژانی ڕاگەیاندندا بەدەستهاتووە و ڕێژەی شارپی ئەو ڕۆژانە ١٠ هێندە بووە.",
+      "Cieslak، Morse و Vissing-Jorgensen لە Journal of Finance (٢٠١٩) دیدەکەیان لە یەک ڕۆژەوە بۆ تەواوی سووڕەکە فراوان کرد: پاداشتی مەترسی پشکەکان بەتەواوی لە هەفتەکانی ٠، ٢، ٤ و ٦ی «کاتی سووڕی FOMC»، واتە هەفتە جووتەکانی دوای کۆبوونەوەی کۆتایی، بەدەستهاتووە. ئەم دۆزینەوەیە نیشان دەدات لەرینەوەی پێش کۆبوونەوە بەشێکە لە نەخشەیەکی فراوانتر لە پەیوەندییەکانی فیدراڵ ڕیزێڤ.",
+      "«مێشکی مرۆڤ بەرگەی بێمانایی ناگرێت، بۆیە بۆ هەر کەندڵێکی ڕێکەوتی هۆیەک دروست دەکات؛ نیوەی شیکارییەکانی بازاڕ، هەوڵی مێشکە بۆ هێورکردنەوەی خۆی.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: تاقیکردنەوەی لەرینەوە لەسەر داتاکانی خۆت",
+     "t": [
+      "پەنجەرەی کاتی پێش بینینی داتا دیاری بکە: بۆ نموونە لە داخستنی بازاڕ دوو ڕۆژ پێش ڕاگەیاندن تا ساتەوەختی پێش بڵاوبوونەوەی بەیاننامەکە. گۆڕینی پەنجەرەکە دوای بینینی ئەنجامەکە، هەمان داتاکاوییە.",
+      "قازانجی پەنجەرەکە لەگەڵ قازانجی ڕۆژە ئاساییەکان بەراورد بکە و بۆ بەراوردێکی دادپەروەرانە، لە قازانجی زیادە بەراورد بە ڕێژەی بێ مەترسی کەڵک وەربگرە.",
+      "تاقیکردنەوەی کۆنتڕۆڵ دروست بکە: هەمان پەنجەرە بۆ ئوراقەکانی خەزێنە و بۆ ڕاگەیاندنەکانی تری ئابووری گەورە بپێوە؛ بەپێی Lucca و Moench چاوەڕوان دەکرێت کاریگەرییەکە لەواندا نەبینرێت.",
+      "هەڵەی ستاندارد بە گۆڕانکاری ڕۆژانە و ژمارەی کۆبوونەوەکانی نموونەکە مەزەندە بکە؛ بە نزیکەی هەشت کۆبوونەوە لە ساڵێکدا، تەنانەت دە ساڵ داتا نموونەیەکی بچووکە.",
+      "ئەنجامەکە لە تەنیشت نەخشی هەفتە جووتەکانی سووڕەکە بخوێنەرەوە تا کاریگەری یەک ڕۆژ لەگەڵ کاریگەری تەواوی سووڕەکە تێکەڵ نەکەیت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: قەبارەی کاریگەری بەرامبەر ژاوەژاوی ڕۆژانە",
+     "t": [
+      "هەنگاوی ١، گۆڕینی دۆزینەوەی Savor و Wilson بۆ یەکەی پێوەر: بە S&P 500 لە ٧٣٤٩.١٦، قازانجی ١١.٤ خاڵی بنەڕەتی بەرامبەر نزیکەی ٨.٣٨ یەکەی پێوەرە، لە کاتێکدا ١.١ خاڵی بنەڕەتی تەنها ٠.٨١ یەکە دەبێت؛ ڕێژەی ئەم دووانە ١٠.٣٦یە.",
+      "هەنگاوی ٢، گۆڕانکاری ڕۆژانە لە VIX: VIX لە ١٧.٠ واتە گۆڕانکاری ساڵانەی چاوەڕوانکراو ١٧٪. بە ٢٥٢ ڕۆژی مامەڵەکردن و ڕەگی دووجای نزیکەی ١٥.٨٧، لادانی پێوانەیی ڕۆژانە نزیکەی ١.٠٧٪یە؛ واتە نزیکەی ٩.٤ هێندە گەورەتر لە کاریگەری ١١.٤ خاڵی بنەڕەتی.",
+      "هەنگاوی ٣، هەڵەی ستانداردی تێکڕا: ئەگەر گریمانە بکەین دە ساڵ داتامان بە هەشت کۆبوونەوە لە ساڵێکدا هەبێت، ٨٠ چاودێریم دەبێت؛ بە ڕەگی دووجای نزیکەی ٨.٩٤، هەڵەی ستاندارد دەبێتە ٠.١٢٪.",
+      "هەنگاوی ٤، ئاماری t گریمانەیی: ئەگەر تێکڕای قازانجی پەنجەرەکە لە نموونەکەی تۆدا ٠.١١٤٪ بێت، ئاماری t بەرامبەر ٠.٩٥یە و لە ئاستی باوی ١.٩٦ دوورییەکی زۆری هەیە. کەواتە تەنانەت کاریگەرییەکی بەم قەبارەیە، لە نموونەی دە ساڵەدا لە ڕووی ئامارییەوە جیا ناکرێتەوە.",
+      "هەنگاوی ٥، ژمارەی چاودێری پێویست: بۆ گەیشتن بە t بەرامبەر ١.٩٦ بە هەمان گۆڕانکاری و تێکڕا، هەڵەی ستاندارد دەبێت بگاتە ٠.٠٥٨٪؛ واتە ڕەگی دووجای ژمارەی چاودێری نزیکەی ١٨.٤٥ و ژمارەی چاودێری نزیکەی ٣٤٠ کۆبوونەوە، بەرامبەر نزیکەی ٤٢.٥ ساڵ داتا."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "دۆزینەوەی مێژوویی، یاسای داهاتوو نییە. لەرینەوە لە ماوەیەکدا بەڵگەدار کرا کە بارودۆخی سیاسەتی پارەیی، پێکهاتەی پەیوەندییەکانی فیدراڵ ڕیزێڤ و پێکهاتەی مامەڵەکاران لەگەڵ ئەمڕۆ جیاواز بوو؛ هەر بەکارهێنانێکی دەبێت لەگەڵ تاقیکردنەوەی دەرەوەی نموونە بێت.",
+      "لە بۆشایی ئێستادا کە بازاڕ ئەگەرێکی بەرزی بۆ بەرزکردنەوەی ڕێژەی سوود لە کانوونی دووەم نرخاندووە، سەرسوڕمان لە خودی بڕیارەکەدا دەتوانێت هەر قازانجێکی بچووکی پێش ڕاگەیاندن لە چەند خولەکێکدا بسڕێتەوە.",
+      "تێچووی مامەڵە، سپرێد و خلیسکانی نرخ لە قازانجی گشتی کەم بکەرەوە؛ کاریگەرییەک لە ئاستی چەند خاڵێکی بنەڕەتی بە ئاسانی بە تێچووی جێبەجێکردن لەناو دەچێت. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پەنجەرەی کاتی تاقیکردنەوەت پێش بینینی داتا دیاری کردووە؟",
+    "تاقیکردنەوەی کۆنتڕۆڵت لەسەر ئوراقەکانی خەزێنە و ڕاگەیاندنە گەورەکانی تر ئەنجام داوە؟",
+    "هەڵەی ستانداردت بە گۆڕانکاری ڕۆژانە و ژمارەی کۆبوونەوەکان مەزەندە کردووە؟",
+    "تێچووی جێبەجێکردنت لە قازانجی پەنجەرەکە کەم کردووەتەوە؟",
+    "مێژووی کۆبوونەوە و ماوەی بێدەنگی ڕاگەیاندنت لە ڕۆژژمێری فەرمی فیدراڵ ڕیزێڤ وەرگرتووە؟"
+   ],
+   "mistakes": [
+    "دەرەنجامگرتن لە چەند کۆبوونەوەی ڕابردوو بەبێ لەبەرچاوگرتنی ژاوەژاوی ڕۆژانە.",
+    "یەکخستنی قازانجی ڕۆژی ڕاگەیاندن لەگەڵ قازانجی پێش ڕاگەیاندن.",
+    "گواستنەوەی پەنجەرەی کاتی تا گەیشتن بە ئەنجامی دڵخواز.",
+    "پشتگوێخستنی ئەگەری سەرسوڕمان لە خودی بڕیارەکەدا."
+   ],
+   "terms": [
+    [
+     "Pre-FOMC Announcement Drift",
+     "تێکڕای قازانجی زیادەی پشکەکان لە ماوەی پێش ڕاگەیاندنی بڕیاری خشتەبۆکراوی FOMC."
+    ],
+    [
+     "FOMC Cycle Time",
+     "ژماردنی هەفتەکان لە کۆتا کۆبوونەوەی FOMC کە هەفتە جووتەکانی لەگەڵ بەدەستهێنانی پاداشتی مەترسی پشکەکان هاوڕێ بووە."
+    ],
+    [
+     "Blackout Period",
+     "ماوەیەک پێش و دوای کۆبوونەوە کە بەرپرسانی فیدراڵ ڕیزێڤ سەبارەت بە سیاسەتی پارەیی لێدوانی گشتی نادەن."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2109,5 +2281,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:40+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:45+00:00"
+  }
  }
 }

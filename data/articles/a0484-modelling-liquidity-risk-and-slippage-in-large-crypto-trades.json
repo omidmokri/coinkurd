@@ -570,6 +570,98 @@
      "بەهای لە بەر مەترسی کە تێچووی نەقدینەییش لە خۆ دەگرێت."
     ]
    ]
+  },
+  "en": {
+   "title": "Modeling Liquidity Risk and Slippage in Large Crypto Trades",
+   "dek": "A tutorial on quantifying slippage for large Bitcoin orders using order book traversal, the power-law price impact model, and the Amihud measure, based on December 22, 2026 prices and the Q4 liquidation wave.",
+   "sections": [
+    {
+     "h": "Context: The Liquidation Wave and Shallow Order Books in December 2026",
+     "t": [
+      "Liquidations of long positions in Bitcoin futures in Q4 2026 reached $9.97 billion; Bitcoin fell to approximately $40,800 on Saturday, its lowest level since January 2024, with holders realizing $5 billion in losses in a single day.",
+      "Bitcoin's closing price on December 22 was $48,033.77, with a one-day change of 6.63% and a one-month change of -21.6%; Ethereum also grew by 3.99% on the same day at $1,546.79. Multi-percent moves in a single day mean that the execution cost of a large order is highly dependent on timing.",
+      "Shallowness is not unique to crypto: A Goldman Sachs note on November 20 estimated the top-of-book liquidity for E-mini contracts at $1.5 million, compared to a long-term average of $13 to $18 million, and average orders moved prices by 0.4% to 0.6%."
+     ]
+    },
+    {
+     "h": "Concept: Slippage, Temporary Impact, and Permanent Impact",
+     "t": [
+      "Slippage is the difference between the average execution price of an order and the mid-price at the moment of the decision. The Almgren and Chriss model divides this cost into two components: permanent impact, meaning the \"lasting effect of the trade on the equilibrium price,\" and temporary impact, meaning the \"immediate liquidity cost that does not persist.\"",
+      "1% Market Depth is the sum of buy and sell orders within 1% of the mid-price; when this depth decreases, the same trade size creates a larger price movement.",
+      "Liquidity risk has two faces: the immediate cost of executing the entire order, and the risk of price volatility if execution is spread over time. Choosing between these is a mean-variance problem: without risk aversion, the execution schedule is linear (TWAP), and with infinite risk aversion, it is an immediate sale."
+     ]
+    },
+    {
+     "h": "Research Evidence: The Power-Law Price Impact Function and Liquidity Spiral",
+     "t": [
+      "Almgren and Chriss (2001) defined order execution as the minimization of a combination of volatility risk and the cost of permanent and temporary impact, and derived from it the \"Liquidity-Adjusted VaR\" (L-VaR), which considers the optimal balance between volatility risk and liquidity cost.",
+      "Almgren, Thum, Hauptmann, and Li (2005), using 29,509 orders from Citigroup trading desks, showed that the square-root model (1/2 power) is rejected at the 95% confidence level; the estimated power was 0.600 and the temporary impact coefficient η was estimated at 0.142. The temporary cost in this model is equal to η × σ × (X/VT) to the power of 3/5.",
+      "Amihud (2002) introduced the ratio of absolute daily return to dollar volume as a measure of illiquidity and showed that unexpected illiquidity has a negative relationship with contemporaneous returns. Brunnermeier and Pedersen (2009) showed that market liquidity and funding liquidity reinforce each other and that margin requirements can be destabilizing; a mechanism seen in crypto chain liquidations.",
+      "Capponi, Jia, and Yu, in comparing centralized and decentralized exchanges, showed that fixed gas fees make small trades expensive, but decentralized exchanges have a more competitive cost for larger trades."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three Independent Estimates Before Placing an Order",
+     "t": [
+      "First estimate, order book traversal: Assuming a uniform distribution of depth, an X-dollar order moves the price by X divided by the 1% depth, and the average slippage is approximately half of this movement.",
+      "Second estimate, the Almgren et al. power-law model for scheduled execution: The temporary cost grows with the ratio of the order to the execution period volume to the power of 3/5; the coefficients of this model were estimated from US stocks and must be re-estimated for crypto.",
+      "Third estimate, the Amihud measure for comparing days and assets: Absolute daily return divided by dollar volume shows what price movement accompanied every billion dollars of trading.",
+      "Finally, add the estimated cost as a liquidity component to the VaR and assess the depth reduction scenario separately; on liquidation days, depth decreases exactly when it is needed."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: Selling approximately 1012 Bitcoin in two scenarios",
+     "t": [
+      "Step 1: We assume a daily volume of $20 billion and an order size of 0.00243 times that, which is $48,600,000, equivalent to approximately 1011.79 Bitcoin at a price of $48,033.77.",
+      "Step 2 (Immediate market order): With a hypothetical 1% depth of $30 million on the buy side, the final price movement is 1.62%, the average slippage is 0.81%, and the execution cost is approximately $393,660.",
+      "Step 3 (Depth reduction): If depth drops by about 30%, similar to the reported 2% depth drop from previous highs, the depth reaches $21 million; the movement becomes 2.314%, the average slippage 1.157%, and the cost $562,302, which is $168,642 more.",
+      "Step 4 (45-minute execution with power-law model): The execution duration is 0.03125 days and the X/VT ratio becomes 0.07776, which is the fifth power of 0.6; thus its 3/5 power is 0.216. With a hypothetical daily σ of 4% and η of 0.142, the temporary cost is 0.00122688 or 12.27 basis points, which is approximately $59,626.",
+      "Step 5 (One-day execution): With T equal to one day, X/VT is 0.00243, which is the fifth power of 0.3, and its 3/5 power is 0.027; the temporary cost is 1.53 basis points or approximately $7,453, but the volatility risk of a full day, with today's one-day change of 6.63%, replaces the impact cost.",
+      "Step 6 (Amihud measure): Absolute return of 6.63% divided by the hypothetical volume of $20 billion is approximately 0.33% movement per billion dollars of trading; this figure can be tracked day by day to measure changes in liquidity."
+     ]
+    },
+    {
+     "h": "Execution Risk and Mistakes to Avoid",
+     "t": [
+      "The coefficients 0.142 and the 3/5 power were estimated from US stock orders; using them directly for Bitcoin only shows the order of magnitude and must be calibrated with actual execution data from the same exchange.",
+      "The depth displayed in the order book is not stable under pressure; the liquidity spiral and chain liquidation can reduce depth simultaneously with increased volatility, as seen in the $9.97 billion Q4 wave.",
+      "Spreading the order reduces impact cost but increases price risk; determine this trade-off explicitly with your risk aversion. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record the 1% and 2% depth of several exchanges at the same hour of execution.",
+    "Estimate the cost of an immediate market order by traversing the order book.",
+    "Compare the cost of scheduled execution with the power-law model and calibrated coefficients.",
+    "Assess the depth reduction scenario on liquidation days separately.",
+    "Add the liquidity cost to the position's VaR.",
+    "After execution, compare the actual slippage with the previous estimate and update the model."
+   ],
+   "mistakes": [
+    "Assuming that the displayed depth is also available during pressure.",
+    "Direct use of coefficients estimated for stocks in crypto.",
+    "Ignoring volatility risk in long-term execution.",
+    "Executing a large order during shallow hours or holidays.",
+    "Concentrating the entire order on one exchange without comparing costs."
+   ],
+   "terms": [
+    [
+     "Slippage",
+     "The distance of the average execution price from the mid-price at the moment of decision."
+    ],
+    [
+     "Temporary / Permanent Impact",
+     "The transient component and the permanent component of the trade's impact on price."
+    ],
+    [
+     "1% Market Depth",
+     "The sum of orders available within 1% of the mid-price."
+    ],
+    [
+     "Liquidity-adjusted VaR (L-VaR)",
+     "Value at Risk that also includes the liquidity cost."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1797,6 +1889,11 @@
    "by": "gemini",
    "from": "fa",
    "at": "2026-12-23T20:45:28+00:00"
+  },
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:02:39+00:00"
   }
  }
 }

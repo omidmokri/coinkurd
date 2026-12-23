@@ -411,6 +411,176 @@
      "ماتریس احتمال‌های ماندن در هر رژیم یا رفتن از آن به رژیم دیگر."
     ]
    ]
+  },
+  "en": {
+   "title": "Regime-switching models for detecting correlation regime shifts",
+   "dek": "Understand how a Markov regime-switching model estimates the probability of the market being in a \"calm\" or \"turbulent\" regime based on return data, and why asset correlation should be tied to these regimes rather than a fixed historical number.",
+   "sections": [
+    {
+     "h": "Context: From the autumn correction to the December rebound",
+     "t": [
+      "The S&P 500 index fell 11.6% from its October 6 record to November 20, and was still 9.5% below that record on December 10. During the same period, the VIX reached nearly 36 on November 20 and closed at about 26 on December 10, while its 12-month average was around 18.5.",
+      "The following week reversed the picture: the S&P 500 rose by 235.16 points from 7066.17 to 7301.33, and the 10-year Treasury yield was about 4.98% at the end of the week; one day earlier, this yield had jumped from 4.90% to 4.99%.",
+      "Based on the site's recorded data, on December 21, the S&P 500 stood at 7349.16, the VIX at 17.0, and the U.S. 10-year yield at 5.02%. Such shifts raise the central question: has the market moved from one correlation regime to another, or has it just experienced a few volatile days?"
+     ]
+    },
+    {
+     "h": "Concept: Hidden regime, filtered probability, and transition matrix",
+     "t": [
+      "Hamilton introduced a model in which a time series occasionally and discretely shifts between different states. These states are not observable; algorithms were provided for their inference, which also allow for parameter estimation using the maximum likelihood method. In the original application, the shift from positive to negative growth became an objective criterion for defining a recession, and a typical recession was associated with a permanent 3% decline in production levels.",
+      "In a two-regime Markov model, each regime has its own mean, volatility, and correlation, and the probability of remaining in each regime is recorded in the Transition Matrix. An important output of the model is the \"filtered probability\": the probability that today, given information up to today, we are in the turbulent regime.",
+      "The difference between this approach and Dynamic Conditional Correlation (DCC) is that DCC updates correlation continuously on a daily basis, whereas the regime-switching model assumes the market jumps between a few limited states. The former is more suitable for gradual tracking, and the latter for detecting structural breaks."
+     ]
+    },
+    {
+     "h": "Research evidence: Correlation rises on bad days",
+     "t": [
+      "Ang and Bekaert solved the international asset allocation problem with a regime-switching process in which correlations and volatilities increase during bad times. The result was that international diversification is still valuable despite regime shifts; the cost of ignoring regimes for an all-equity portfolio is small, but it becomes larger when a conditional risk-free asset is available.",
+      "Longin and Solnik, using extreme value theory, showed that the multivariate normal assumption is rejected in the negative tail but not in the positive tail; correlation is related to market trends, not just volatility, and it increases in bear markets but not in bull markets.",
+      "Regimes also matter in hedging: in the FTSE 100 market, Markov regime-switching hedge ratios performed better than other models in reducing portfolio risk."
+     ]
+    },
+    {
+     "h": "Analytical framework: Building a correlation regime monitor",
+     "t": [
+      "Select variables: Daily or weekly returns of two assets (e.g., stocks and bonds, or two equity sectors) and, if necessary, the VIX change as an auxiliary variable.",
+      "Estimate the two-regime model with separate mean, variance, and correlation for each regime, and extract the filtered and smoothed probabilities.",
+      "Read the stability of the regimes from the diagonal of the transition matrix; the expected duration of each regime is equal to one divided by (one minus the probability of staying).",
+      "Take the expected correlation for today as the weighted average of the two regimes' correlations, weighted by the filtered probability, and calculate portfolio risk with it.",
+      "Compare the result with DCC; if both show an increase in correlation simultaneously, the evidence for a regime shift is stronger.",
+      "“When every asset rises together, profit cannot be credited to skill; measure your performance against the market, not against zero.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Example on today's data: From VIX to portfolio risk in two regimes",
+     "t": [
+      "Step 1, fear distance from the normal state: The VIX was about 26 on December 10, which is 1.41 times the 12-month average; on December 21, at 17.0, it reached 1.5 units below that same average.",
+      "Step 2, weekly movement: The 235.16-point rise in the S&P 500 on a base of 7066.17 equals 3.33%; simultaneously, the one-day jump in the 10-year yield from 4.90% to 4.99% means 9 basis points. One week is not enough to declare a regime; the model must weigh this observation alongside dozens of previous observations.",
+      "Step 3, hypothetical transition matrix: The probability of staying in the calm regime is assumed to be 0.95, and in the turbulent regime 0.90. The expected duration of the calm regime is 20 days and the turbulent regime is 10 days, and the long-term share of the turbulent regime becomes 0.333.",
+      "Step 4, expected correlation: With a hypothetical correlation of 0.2 in the calm regime, 0.7 in the turbulent regime, and a hypothetical filtered probability of 0.4 for the turbulent regime, the expected correlation today is 0.40.",
+      "Step 5, effect on hypothetical portfolio risk with equal weight of 0.5 for two assets with 20% annual volatility: The variance of each asset is 400 (percent squared). The portfolio variance becomes 240 in the calm regime and 340 in the turbulent regime; that is, a regime shift, without any change in the volatility of individual assets, increases portfolio variance by 41.67%."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Regimes are hidden and their estimation is delayed: The filtered probability usually crosses the threshold after several observations, and the smoothed probability uses future data, so in backtesting, it should not be swapped with the filtered one. The choice of the number of regimes and the estimation period also changes the result.",
+      "Correlation rises in a bear market and the negative tail does not follow a normal distribution; a model that only looks at regime variance can underestimate the risk of bad days. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "You have selected the number of regimes using information criteria and economic interpretation.",
+    "In backtesting, you have used only the filtered probability.",
+    "You have calculated the expected duration of each regime from the transition matrix.",
+    "You have measured portfolio risk using the regime-weighted correlation, not the historical average correlation.",
+    "You have compared the result with DCC and the VIX level."
+   ],
+   "mistakes": [
+    "Declaring a regime shift based on one volatile week.",
+    "Using smoothed probability in backtesting and creating unrealistic results.",
+    "Assuming constant correlation in calculating portfolio risk.",
+    "Equating the high-volatility regime with a bear market; correlation is tied more to the trend than to volatility."
+   ],
+   "terms": [
+    [
+     "Markov Regime Switching",
+     "A model in which the parameters of a time series shift between several hidden states and the probability of shifting depends on the current state."
+    ],
+    [
+     "Filtered Probability",
+     "The probability of being in a regime given the information available up to that moment."
+    ],
+    [
+     "Transition Matrix",
+     "The matrix of probabilities of staying in each regime or moving from it to another regime."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلەکانی گۆڕینی ڕژێم بۆ دەستنیشانکردنی گۆڕانی ڕژێمی پەیوەندی",
+   "dek": "تێبگە لەوەی کە چۆن مۆدێلی مارکۆڤی گۆڕینی ڕژێم لەسەر بنەمای داتاکانی گەڕانەوە، ئەگەری ئەوەی بازاڕ لە ڕژێمی «ئارام» یان «پڕتەلاطم»دایە خەمڵاندن دەکات و بۆچی پەیوەندی نێوان داراییەکان دەبێت بەم ڕژێمانەوە ببەسترێتەوە، نەک بە ژمارەیەکی جێگیری مێژوویی.",
+   "sections": [
+    {
+     "h": "بستێنی بابەت: لە چاکسازی پاییزەوە تا گەڕانەوەی دیسەمبەر",
+     "t": [
+      "پێنوێنی S&P 500 لە تۆماری ٦ی ئۆکتۆبەر تا ٢٠ی نۆڤەمبەر ١١.٦٪ دابەزی و لە ١٠ی دیسەمبەر هێشتا ٩.٥٪ لە خوار ئەو تۆمارەوە بوو. لە هەمان ماوەدا VIX لە ٢٠ی نۆڤەمبەر گەیشتە نزیکەی ٣٦ و لە ١٠ی دیسەمبەر نزیکەی ٢٦ داخرا، لە کاتێکدا تێکڕای ١٢ مانگەی نزیکەی ١٨.٥ بوو.",
+      "هەفتەی دوای ئەوە وێنەکەی پێچەوانە کردەوە: S&P 500 بە ٢٣٥.١٦ یەکە گەشە لە ٧٠٦٦.١٧ گەیشتە ٧٣٠١.٣٣ و گەڕانەوەی قەواڵەی ١٠ ساڵە لە کۆتایی هەفتە نزیکەی ٤.٩٨٪ بوو؛ ڕۆژێک پێشتر ئەم گەڕانەوەیە لە ٤.٩٠ بۆ ٤.٩٩٪ بازی دابوو.",
+      "بەپێی داتاکانی تۆمارکراوی سایتەکە، لە ٢١ی دیسەمبەر S&P 500 لەسەر ٧٣٤٩.١٦، VIX لەسەر ١٧.٠ و گەڕانەوەی ١٠ ساڵەی ئەمریکا لەسەر ٥.٠٢٪ وەستان. ئەم جۆرە گواستنەوانە پرسیاری سەرەکی دەورووژێنێت: ئایا بازاڕ لە ڕژێمێکی پەیوەندییەوە بۆ ڕژێمێکی تر ڕۆیشتووە یان تەنها چەند ڕۆژێکی پڕ لە نوسانی تێپەڕاندووە؟"
+     ]
+    },
+    {
+     "h": "چەمک: ڕژێمی شاراوە، ئەگەری پاڵێوراو و ماتریسی گواستنەوە",
+     "t": [
+      "هەمیڵتۆن مۆدێلێکی ناساند کە تێیدا زنجیرەیەکی کاتی هەندێک جار و بەشێوەی پچڕپچڕ لە نێوان دۆخە جیاوازەکاندا دەگوازرێتەوە. ئەم دۆخانە نابینرێن؛ ئەلگۆریتمگەلێک بۆ دەرەنجامگرتن لێیان پێشکەش کرا کە خەمڵاندنی پارامەترەکان بە ڕێگەی زۆرترین ڕاستنمایی (Maximum Likelihood)یش دەگونجێنێت. لە بەکارهێنانی سەرەکیدا، گواستنەوە لە گەشەی ئەرێنی بۆ گەشەی نەرێنی بوو بە پێوەرێکی بابەتی بۆ پێناسەکردنی پاشەکشەی ئابووری و پاشەکشەیەکی ئاسایی لەگەڵ دابەزینی بەردەوامی ٣٪ی ئاستی بەرهەمهێناندا بوو.",
+      "لە مۆدێلی مارکۆڤی دوو ڕژێمیدا، هەر ڕژێمێک تێکڕا، نوسان و پەیوەندی تایبەت بە خۆی هەیە و ئەگەری مانەوە لە هەر ڕژێمێک لە ماتریسی گواستنەوە (Transition Matrix) تۆمار دەکرێت. دەرەنجامی گرنگی مۆدێلەکە «ئەگەری پاڵێوراو»ە: ئەگەری ئەوەی ئەمڕۆ، بە زانیارییەکانی تا ئەمڕۆ، لە ڕژێمی پڕتەلاطمدا بین.",
+      "جیاوازی ئەم ڕێبازە لەگەڵ پەیوەندی مەرجدار و دینامیکی (DCC) لەوەدایە کە DCC پەیوەندی بەشێوەی بەردەوام و ڕۆژانە نوێ دەکاتەوە، بەڵام مۆدێلی گۆڕینی ڕژێم گریمانە دەکات بازاڕ لە نێوان چەند دۆخێکی سنوورداردا باز دەدات. یەکەمیان بۆ بەدواداچوونی وردەوردە و دووەمیان بۆ دەستنیشانکردنی شکستی پێکهاتەیی گونجاوترە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: پەیوەندی لە ڕۆژە خراپەکاندا بەرز دەبێتەوە",
+     "t": [
+      "ئەنگ و بێکارەت کێشەی تەرخانکردنی نێودەوڵەتی داراییان بە پرۆسەیەکی گۆڕینی ڕژێم چارەسەر کرد کە تێیدا پەیوەندییەکان و نوسانەکان لە سەردەمی خراپدا زیاد دەکەن. ئەنجامەکە ئەوە بوو کە هەمەجۆرکردنی نێودەوڵەتی لەگەڵ بوونی گۆڕانی ڕژێم هێشتا بەنرخە؛ تێچووی پشتگوێخستنی ڕژێمەکان بۆ سەبەتەی تەنها-پشک بچووکە، بەڵام کاتێک دارایی بێ مەترسی مەرجدار لەبەردەست بێت گەورەتر دەبێت.",
+      "لۆنگن و سۆڵنیک بە تیۆری بەهاکانی پەڕگیر (Extreme Values) نیشانیان دا گریمانەی ئاسایی فرەگۆڕەکی لە زنجیرەی نەرێنیدا ڕەت دەکرێتەوە بەڵام لە زنجیرەی ئەرێنیدا نەخێر؛ پەیوەندی بە ڕەوتی بازاڕەوە پەیوەندیدارە نەک تەنها بە نوسان، و لە بازاڕە دابەزیوەکاندا زیاد دەکات بەڵام لە بازاڕە بەرزبووەکاندا نەخێر.",
+      "لە داپۆشینی مەترسیشدا ڕژێمەکان گرنگن: لە بازاڕی FTSE 100 ڕێژەکانی داپۆشینی مارکۆڤی گۆڕینی ڕژێم لە کەمکردنەوەی مەترسی سەبەتەدا لە مۆدێلەکانی تر باشتر کاریان کرد."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: دروستکردنی چاودێری ڕژێمی پەیوەندی",
+     "t": [
+      "گۆڕاوەکان هەڵبژێرە: گەڕانەوەی ڕۆژانە یان هەفتانەی دوو دارایی (بۆ نموونە پشک و قەواڵە، یان دوو بەشی پشک) و لە ئەگەری پێویستدا گۆڕانی VIX وەک گۆڕاوی یاریدەدەر.",
+      "مۆدێلی دوو ڕژێمی بە تێکڕا، گۆڕانپێو (Variance) و پەیوەندی جیاواز بۆ هەر ڕژێمێک بخەمڵێنە و ئەگەرە پاڵێوراو و نەرمکراوەکان دەربهێنە.",
+      "جێگیری ڕژێمەکان لە تیرەی ماتریسی گواستنەوە بخوێنەرەوە؛ درێژی چاوەڕوانکراوی هەر ڕژێمێک یەکسانە بە یەک دابەش بە (یەک کەم ئەگەری مانەوە).",
+      "پەیوەندی چاوەڕوانکراوی ئەمڕۆ تێکڕای کێشدارکراوی پەیوەندی دوو ڕژێمەکە بە کێشی ئەگەری پاڵێوراو وەربگرە و مەترسی سەبەتەکە بەو پێیە حیساب بکە.",
+      "ئەنجامەکە لەگەڵ DCC بەراورد بکە؛ ئەگەر هەردووکیان پێکەوە بەرزبوونی پەیوەندی نیشان بدەن، بەڵگەی گۆڕانی ڕژێم بەهێزترە.",
+      "«کاتێک هەموو دارایییەکان پێکەوە بەرز دەبنەوە، قازانج ناخرێتە سەر هەژماری لێهاتوویی؛ ئەدای خۆت بە بازاڕ بپێوە، نەک بە سفر.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لە VIXەوە تا مەترسی سەبەتە لە دوو ڕژێمدا",
+     "t": [
+      "هەنگاوی ١، مەودای ترس لە دۆخی ئاسایی: VIX لە ١٠ی دیسەمبەر نزیکەی ٢٦ بوو کە ١.٤١ هێندەی تێکڕای ١٢ مانگەیە؛ لە ٢١ی دیسەمبەر بە ١٧.٠ گەیشتە ١.٥ یەکە لە خوار هەمان تێکڕاوە.",
+      "هەنگاوی ٢، جووڵەی هەفتانە: گەشەی ٢٣٥.١٦ یەکەیی S&P 500 لەسەر بنەمای ٧٠٦٦.١٧ یەکسانە بە ٣.٣٣٪؛ هاوکات بازی ڕۆژانەی گەڕانەوەی ١٠ ساڵە لە ٤.٩٠ بۆ ٤.٩٩٪ واتە ٩ خاڵی بنەڕەتی. یەک هەفتە بۆ ڕاگەیاندنی ڕژێم بەس نییە؛ مۆدێلەکە دەبێت ئەم بینینە لە تەنیشت دەیان بینینی پێشوو کێش بکات.",
+      "هەنگاوی ٣، ماتریسی گواستنەوەی گریمانەیی: ئەگەری مانەوە لە ڕژێمی ئارام ٠.٩٥ و لە ڕژێمی پڕتەلاطم ٠.٩٠ گریمانە کراوە. درێژی چاوەڕوانکراوی ڕژێمی ئارام ٢٠ ڕۆژ و ڕژێمی پڕتەلاطم ١٠ ڕۆژە و پشکی درێژخایەنی ڕژێمی پڕتەلاطم دەبێتە ٠.٣٣٣.",
+      "هەنگاوی ٤، پەیوەندی چاوەڕوانکراو: بە پەیوەندی گریمانەیی ٠.٢ لە ڕژێمی ئارام، ٠.٧ لە ڕژێمی پڕتەلاطم و ئەگەری پاڵێوراوی گریمانەیی ٠.٤ بۆ ڕژێمی پڕتەلاطم، پەیوەندی چاوەڕوانکراوی ئەمڕۆ ٠.٤٠یە.",
+      "هەنگاوی ٥، کاریگەری لەسەر مەترسی سەبەتەی گریمانەیی بە کێشی یەکسانی ٠.٥ لە دوو دارایی بە نوسانی ساڵانەی ٢٠٪: گۆڕانپێوی هەر داراییەک ٤٠٠ (سەدی بە توانای دوو)ە. گۆڕانپێوی سەبەتە لە ڕژێمی ئارام ٢٤٠ و لە ڕژێمی پڕتەلاطم ٣٤٠ دەبێت؛ واتە گواستنەوەی ڕژێم، بەبێ هیچ گۆڕانێک لە نوسانی تاک-تاکی داراییەکان، گۆڕانپێوی سەبەتە ٤١.٦٧٪ بەرز دەکاتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان دوور بکەویتەوە",
+     "t": [
+      "ڕژێمەکان شاراوەن و خەمڵاندنیان بە دواکەوتنەوەیە: ئەگەری پاڵێوراو بەزۆری دوای چەند بینینێک لە ئاستەنگ تێدەپەڕێت و ئەگەری نەرمکراو لە داتاکانی داهاتوو کەڵک وەردەگرێت، کەواتە لە تاقیکردنەوەی ڕابردوودا نابێت جێگەی لەگەڵ پاڵێوراو بگۆڕدرێت. هەڵبژاردنی ژمارەی ڕژێمەکان و ماوەی خەمڵاندنیش ئەنجامەکە دەگۆڕێت.",
+      "پەیوەندی لە بازاڕی دابەزیودا بەرز دەبێتەوە و زنجیرەی نەرێنی لە دابەشبوونی ئاسایی پەیڕەوی ناکات؛ مۆدێلێک کە تەنها گۆڕانپێوی ڕژێم دەبینێت دەتوانێت مەترسی ڕۆژە خراپەکان کەم خەمڵێنێت. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ژمارەی ڕژێمەکانت بە پێوەری زانیاری و لێکدانەوەی ئابووری هەڵبژاردووە.",
+    "لە تاقیکردنەوەی ڕابردوودا تەنها لە ئەگەری پاڵێوراو کەڵکت وەرگرتووە.",
+    "درێژی چاوەڕوانکراوی هەر ڕژێمێکت لە ماتریسی گواستنەوە حیساب کردووە.",
+    "مەترسی سەبەتەت بە پەیوەندی کێشداری ڕژێمەکان، نەک پەیوەندی تێکڕای مێژوویی، پێوانە کردووە.",
+    "ئەنجامەکەت لەگەڵ DCC و ئاستی VIX بەراورد کردووە."
+   ],
+   "mistakes": [
+    "ڕاگەیاندنی گۆڕانی ڕژێم لەسەر بنەمای هەفتەیەکی پڕ لە نوسان.",
+    "بەکارهێنانی ئەگەری نەرمکراو لە تاقیکردنەوەی ڕابردوودا و دروستکردنی ئەنجامی ناڕاستەقینە.",
+    "گریمانەی پەیوەندی جێگیر لە حیسابکردنی مەترسی سەبەتەدا.",
+    "یەکخستنی ڕژێمی پڕنوسان لەگەڵ بازاڕی دابەزیو؛ پەیوەندی زیاتر بە ڕەوتەوە بەستراوەتەوە تا بە نوسان."
+   ],
+   "terms": [
+    [
+     "Markov Regime Switching",
+     "مۆدێلێک کە تێیدا پارامەترەکانی زنجیرەیەکی کاتی لە نێوان چەند دۆخێکی شاراوەدا دەگوازرێنەوە و ئەگەری گواستنەوە بۆ دۆخی ئێستا پەیوەندیدارە."
+    ],
+    [
+     "Filtered Probability",
+     "ئەگەری بوون لە ڕژێمێکدا بە زانیارییەکانی بەردەست تا هەمان سات."
+    ],
+    [
+     "Transition Matrix",
+     "ماتریسی ئەگەرەکانی مانەوە لە هەر ڕژێمێک یان ڕۆیشتن لەوەوە بۆ ڕژێمێکی تر."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2135,5 +2305,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:17:33+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:17:39+00:00"
+  }
  }
 }

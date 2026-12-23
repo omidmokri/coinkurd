@@ -368,6 +368,174 @@
      "تمایل بازده غیرعادی تجمعی به ادامهٔ حرکت در جهت غافلگیری سود پس از اعلام."
     ]
    ]
+  },
+  "en": {
+   "title": "Modeling Event Risk Around Major Quarterly Reports",
+   "dek": "A tutorial on quantifying earnings-day risk: how to extract the 'implied move' from option prices, isolate earnings-day variance from normal volatility, and align position sizing accordingly; using this week's index data and FactSet estimates for Q4.",
+   "sections": [
+    {
+     "h": "Context: Low index volatility ahead of the Q4 earnings season",
+     "t": [
+      "The VIX volatility index closed at 17.0 on 2026-12-21; its one-week change was -30.92% and its one-month change was -52.63%. The S&P 500 was at 7349.16 points on the same day and rose 5.22% over the week. However, the index's calm says nothing about the risk of individual stocks on earnings day.",
+      "On December 18, FactSet reported the estimated net profit margin for the S&P 500 for Q4 2026 at 14.9%; lower than the previous quarter's 15.1%, but higher than last year's 13.3% and the 5-year average of 12.6%. The 12-month forward P/E ratio is 16.9. When expectations are high, the gap between the reported figure and the expectation becomes the largest source of earnings-day risk.",
+      "A clear example of individual stock dispersion is Nvidia: the stock closed at $141.44 on 2026-12-21, rose 14.42% in one week, but had a change of -18.78% over one year. Such jumps in one or several days are exactly what event risk models must isolate."
+     ]
+    },
+    {
+     "h": "Concept: Separating event-day variance from normal variance",
+     "t": [
+      "The core idea is to consider the stock's return in the upcoming period as the sum of two independent components: the variance of normal days, which accumulates with daily volatility, and a 'jump' on the earnings day. Dubinsky, Johannes, Kock, and Seeger performed this same decomposition on option prices using reduced-form models.",
+      "The simple metric is the 'Implied Move': the price of an at-the-money straddle (simultaneous purchase of a call and a put with a strike price near the current price) that expires after the report, divided by the stock price. This figure is the market's approximation of the expected move size, without direction.",
+      "Since variances are additive and standard deviations are not, the comparison must be made on a variance scale: compare the square of the implied move with the variance of a normal day to determine how many normal trading days of risk the earnings day is equivalent to."
+     ]
+    },
+    {
+     "h": "Research evidence: Earnings day, a large and sometimes underestimated risk",
+     "t": [
+      "Dubinsky et al. (2019) in the Review of Financial Studies showed that the predicted price uncertainty for the earnings day is quantitatively large, changes over time, and contains information about future return volatility.",
+      "Research published in the JFQA (2018) on straddles showed that individual stock straddles normally have negative and significant returns, but at-the-money straddles purchased 3 days before the report had an average highly significant return of 3.34%; the authors' interpretation is that investors underestimate the size of earnings-day uncertainty.",
+      "Savor and Wilson showed that firms have higher returns during earnings announcement times and this 'earnings announcement premium' is persistent; announcement-day betas explain 37% of the cross-sectional dispersion of average returns. This means earnings-day risk is part of systematic risk, not just firm-specific noise.",
+      "The reaction is also not always immediate: DellaVigna and Pollet found that the delayed reaction of the total reaction is 60 percent for Friday announcements and 40 percent for other days, and abnormal trading volume is 10 percent lower for Friday announcements. The 'Post-Earnings Announcement Drift' (PEAD) phenomenon is also known from the Ball and Brown study in 1968."
+     ]
+    },
+    {
+     "h": "Analytical framework: Four steps of event risk modeling",
+     "t": [
+      "Step 1: Determine the announcement date and time (pre-market or post-market) and find the option expiration that is the first expiration after the report.",
+      "Step 2: Calculate the implied move from the at-the-money straddle of that expiration and compare it with the actual moves of the same company's past few reports.",
+      "Step 3: Divide the earnings-day variance by the normal-day variance to obtain 'equivalent days'; this number shows how ineffective typical overnight technical stops become, as the price may gap through them.",
+      "Step 4: Determine the position size such that the loss in the one-times and two-times implied move scenarios remains within a pre-determined risk budget; evidence of market underestimation is the reason for including the two-times scenario."
+     ]
+    },
+    {
+     "h": "Example using today's data: A hypothetical stock with a $14 straddle",
+     "t": [
+      "Step 1: Consider a hypothetical stock priced at $200 with a $14 at-the-money straddle (expiring after the report). The implied move is 7 percent and its variance is 49 (in percent squared).",
+      "Step 2: If the normal annual volatility of the same stock is 30% (hypothetical), the variance of a normal trading day is 3.571, and the earnings day is equivalent to 13.72 normal days of risk.",
+      "Step 3, comparison with the index: With a VIX of 17.0, the index's normal-day variance is about 1.147; thus, one earnings day for this hypothetical stock is equivalent to 42.72 days of current index volatility.",
+      "Step 4, position sizing: With a hypothetical account of $100,000 and a 1% risk budget, the loss limit is $1,000. If the loss in one implied move (7 percent) stays within this limit, the maximum position is $14,285.71; with the two-times scenario (14 percent), this limit reaches $7,142.86."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The implied move is not the ceiling of the move; straddle evidence shows that the market has, on average, underpriced earnings-day uncertainty, so scenarios worse than the implied move should be taken seriously.",
+      "“Divide your capital into units of risk, not into big and small hopes; when every trade's pain is set at the same size in advance, the mind judges more freely.” — Omid Dabbaghchi Mokri",
+      "The price gap after the report can exceed the stop-loss, and option liquidity in short expirations is limited. The example above shows the measurement method and says nothing about the direction of any stock's move. This is educational material, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "You have recorded the exact date and time of the earnings announcement and the first option expiration after it.",
+    "You have compared the implied move with the actual move of the same company's previous reports.",
+    "You have performed comparisons on a variance scale, not by adding standard deviations.",
+    "You have controlled the position size for the one-times and two-times implied move scenarios.",
+    "You have included the probability of a delayed reaction, especially for end-of-week announcements, in the plan."
+   ],
+   "mistakes": [
+    "Using the VIX or index volatility to measure the earnings-day risk of a single stock.",
+    "Relying on a normal stop-loss on a night when the price can open with a gap.",
+    "Equating the implied move with the maximum possible move.",
+    "Ignoring post-announcement drift and assuming all reaction finishes on the first day."
+   ],
+   "terms": [
+    [
+     "Implied Move (حرکت ضمنی)",
+     "The price of an at-the-money straddle expiring after the report divided by the stock price; the market's estimate of the move size."
+    ],
+    [
+     "Earnings Announcement Premium (صرف اعلام سود)",
+     "The excess return of stocks during earnings announcement periods, which is explained by the systematic risk of that period."
+    ],
+    [
+     "PEAD (رانش پس از اعلام سود)",
+     "The tendency of cumulative abnormal returns to continue moving in the direction of the earnings surprise after the announcement."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلکردنی مەترسیی ڕووداو لە دەوروبەری ڕاپۆرتە وەرزییە گەورەکان",
+   "dek": "فێرکاریی پێوانەکردنی مەترسیی ڕۆژی ڕاگەیاندنی قازانج: چۆن «جووڵەی تێگەیشتوو» (Implied Move) لە نرخی بژاردەی کڕین و فرۆشتن دەربهێنین، گۆڕانکاریی (Variance) ڕۆژی ڕاپۆرت لە گۆڕانکاریی ئاسایی جیا بکەینەوە و قەبارەی پۆزیسیۆنەکەی لەگەڵدا ڕێک بخەین؛ بە بەکارهێنانی داتای ئەم هەفتەیەی پێوەرەکان و پێشبینییەکانی FactSet بۆ وەرزی چوارەم.",
+   "sections": [
+    {
+     "h": "بەرایی بابەت: نزمبوونی نوسانی پێوەرەکان لە ئاستانەی وەرزی ڕاپۆرتەکانی سێ مانگی چوارەم",
+     "t": [
+      "پێوەری نوسانی VIX لە 2026-12-21 لەسەر 17.0 داخرا؛ گۆڕانکاریی هەفتانەکەی -30.92% و گۆڕانکاریی مانگانەکەی -52.63% بوو. S&P 500 لە هەمان ڕۆژدا 7349.16 یەکە بوو و لە هەفتەکەدا 5.22% گەشەی کرد. بەڵام ئارامیی پێوەرەکە هیچ شتێک لەبارەی مەترسیی پشکە تاکەکان لە ڕۆژی ڕاپۆرتدا ناڵێت.",
+      "FactSet لە 18ی کانوونی یەکەمدا قازانجی پوختی پێشبینیکراوی S&P 500 بۆ وەرزی چوارەمی 2026ی بە 14.9% ڕاگەیاند؛ کەمتر لە 15.1%ی وەرزی پێشوو، بەڵام بەرزتر لە 13.3%ی ساڵی ڕابردوو و تێکڕای 5 ساڵەی 12.6%. ڕێژەی P/Eی داهاتووی 12 مانگە 16.9ە. کاتێک چاوەڕوانییەکان بەرزن، جیاوازیی نێوان ژمارەی ڕاگەیەندراو و چاوەڕوانی، دەبێتە گەورەترین سەرچاوەی مەترسیی ڕۆژی ڕاپۆرت.",
+      "نموونەیەکی ڕوونی بڵاوبوونەوەی پشکە تاکەکان کۆمپانیای Nvidiaیە: پشکەکە لە 2026-12-21 لەسەر 141.44 دۆلار داخرا، لە یەک هەفتەدا 14.42% بەرز بووەوە، بەڵام لە یەک ساڵدا -18.78% گۆڕانکاریی هەبوو. ئەم جۆرە بازدانانە لە یەک ڕۆژ یان چەند ڕۆژێکدا، ئەوەیە کە مۆدێلەکانی مەترسیی ڕووداو دەبێت بە جیا سەیری بکەن."
+     ]
+    },
+    {
+     "h": "چەمک: جیاکردنەوەی گۆڕانکاریی ڕۆژی ڕووداو لە گۆڕانکاریی ئاسایی",
+     "t": [
+      "بیرۆکەی سەرەکی ئەوەیە کە گەڕانەوەی پشک لە ماوەی داهاتوودا بە کۆی دوو بەشی سەربەخۆ دابنێین: گۆڕانکاریی ڕۆژە ئاساییەکان، کە لەگەڵ نوسانی ڕۆژانەدا کۆ دەبێتەوە، و «بازدانێک» لە ڕۆژی ڕاپۆرتدا. دۆبینسکی، یۆهانس، کەک و سیگەر بە مۆدێلەکانی فۆرم-کەمکراوە (Reduced-form models) هەمان جیاکردنەوەیان لەسەر نرخی بژاردەکان ئەنجام دا.",
+      "یەکەی پێوانەکردنی سادە «جووڵەی تێگەیشتوو» (Implied Move)ە: نرخی سترادڵی لە-پارە (کڕینی هاوکاتی بژاردەی کڕین و فرۆشتن بە نرخی جێبەجێکردنی نزیک لە نرخی ئێستا) کە دوای ڕاپۆرتەکە کاتی بەسەر دەچێت، دابەش بە نرخی پشکەکە. ئەم ژمارەیە خەمڵاندنی بازاڕە بۆ قەبارەی جووڵەی چاوەڕوانکراو، بەبێ دیاریکردنی ئاراستە.",
+      "لەبەر ئەوەی گۆڕانکارییەکان کۆدەبنەوە و لادانی پێوانەیی (Standard Deviation) نا، دەبێت بەراوردکارییەکە لە پێوانەی گۆڕانکارییدا ئەنجام بدرێت: چوارگۆشەی جووڵەی تێگەیشتوو لەگەڵ گۆڕانکاریی ڕۆژێکی ئاسایی بەراورد بکەن تا دەربکەوێت ڕۆژی ڕاپۆرت بەرامبەر بە چەند ڕۆژی ئاسایی بازرگانی مەترسیی هەیە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: ڕۆژی ڕاپۆرت، مەترسییەکی گەورە و هەندێک جار کەمخەمڵێنراو",
+     "t": [
+      "دۆبینسکی و هاوکارانی (2019) لە Review of Financial Studies نیشانیان دا کە نادڵنیایی نرخی پێشبینیکراو بۆ ڕۆژی ڕاپۆرت لە ڕووی چەندایەتییەوە گەورەیە، لە تێپەڕبوونی کاتدا دەگۆڕێت و زانیاریی لەبارەی نوسانی داهاتووی گەڕانەوەکانەوە هەیە.",
+      "توێژینەوەی بڵاوکراوە لە JFQA (2018) لەبارەی سترادڵەکان نیشانی دا سترادڵی پشکە تاکەکان لە دۆخی ئاساییدا گەڕانەوەی نەرێنی و واتاداریان هەیە، بەڵام سترادڵەکانی لە-پارە کە لە 3 ڕۆژ پێش ڕاپۆرت کڕدراون بە تێکڕا گەڕانەوەی زۆر واتاداری 3.34%-یان هەبووە؛ لێکدانەوەی نووسەران ئەوەیە کە وەبەرهێنەران قەبارەی نادڵنیایی ڕۆژی ڕاپۆرت لەوەی هەیە کەمتر دەخەمڵێنن.",
+      "ساوەر و ویڵسن نیشانیان دا کۆمپانیاکان لە کاتی ڕاگەیاندنی قازانجدا گەڕانەوەی بەرزتریان هەیە و ئەم «قازانجی ڕاگەیاندن»ە بەردەوامە؛ بێتاکانی ڕۆژی ڕاگەیاندن 37%ی بڵاوبوونەوەی پۆلی تێکڕای گەڕانەوەکان ڕوون دەکەنەوە. واتە مەترسیی ڕۆژی ڕاپۆرت بەشێکە لە مەترسیی سیستەماتیک، نەک تەنها کێشەیەکی تایبەتی کۆمپانیاکە.",
+      "کاردانەوەش هەمیشە دەستبەجێ نییە: دێلاڤیگنا و پۆلێت بۆیان دەرکەوت کە پشک کاردانەوەی دواکەوتووی لە کۆی کاردانەوەکە بۆ ڕاگەیاندنەکانی ڕۆژی هەینی 60% و بۆ ڕۆژەکانی تر 40%ە و قەبارەی نائاسایی مامەڵەکان لە ڕاگەیاندنەکانی هەینیدا 10% کەمترە. دیاردەی «لادانی دوای ڕاگەیاندنی قازانج» (PEAD)یش لە توێژینەوەکەی باڵ و براون لە 1968ەوە ناسراوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار هەنگاوی مۆدێلکردنی مەترسیی ڕووداو",
+     "t": [
+      "هەنگاوی 1: مێژوو و کاتی ڕاگەیاندن (پێش کردنەوەی بازاڕ یان دوای داخستنی) دیاری بکەن و ئەو کاتەی بژاردەکە بەسەر دەچێت بدۆزنەوە کە یەکەم کاتە دوای ڕاپۆرتەکە.",
+      "هەنگاوی 2: جووڵەی تێگەیشتوو لە سترادڵی لە-پارەی هەمان کات بەسەرچوونە حساب بکەن و لەگەڵ جووڵە ڕاستەقینەکانی چەند ڕاپۆرتی پێشووی هەمان کۆمپانیا بەراوردی بکەن.",
+      "هەنگاوی 3: گۆڕانکاریی ڕۆژی ڕاپۆرت دابەش بە گۆڕانکاریی ڕۆژی ئاسایی بکەن تا «ڕۆژە هاوتەکان» بەدەست بێت؛ ئەم ژمارەیە نیشانی دەدات وەستانە تەکنیکییە ئاساییەکان لە یەک شەودا چەند بێکاریگەر دەبن، چونکە نرخ لەوانەیە بە کەلێن (Gap) بەسەریاندا تێپەڕێت.",
+      "هەنگاوی 4: قەبارەی پۆزیسیۆنەکە بە جۆرێک دیاری بکەن کە زیان لە سیناریۆی یەک هێندە و دوو هێندەی جووڵەی تێگەیشتوو، لە بودجەی مەترسیی پێشوەختە دیاریکراودا بمێنێتەوە؛ بەڵگەکانی کەمخەمڵاندنی بازاڕ هۆکاری لەبەرچاوگرتنی سیناریۆی دوو هێندەیە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پشکێکی خەیاڵی بە سترادڵی 14 دۆلاری",
+     "t": [
+      "هەنگاوی 1: پشکێکی خەیاڵی بە نرخی 200 دۆلار و سترادڵی لە-پارەی 14 دۆلاری (کاتی بەسەرچوون دوای ڕاپۆرت) لەبەرچاو بگرن. جووڵەی تێگەیشتوو یەکسانە بە 7% و گۆڕانکارییەکەی 49ە (بەپێی لەسەدا بە توان دوو).",
+      "هەنگاوی 2: ئەگەر نوسانی ساڵانەی ئاسایی هەمان پشک 30% (خەیاڵی) بێت، گۆڕانکاریی ڕۆژێکی ئاسایی بازرگانی 3.571ە و ڕۆژی ڕاپۆرت هاوتای 13.72 ڕۆژی ئاسایی مەترسیی هەیە.",
+      "هەنگاوی 3، بەراورد لەگەڵ پێوەر: بە VIXی یەکسان بە 17.0، گۆڕانکاریی ڕۆژێکی ئاسایی پێوەرەکە نزیکەی 1.147ە؛ کەواتە ڕۆژێکی ڕاپۆرتی ئەم پشکە خەیاڵییە هاوتای 42.72 ڕۆژی نوسانی ئێستای پێوەرەکەیە.",
+      "هەنگاوی 4، قەبارەی پۆزیسیۆن: بە حیسابێکی خەیاڵی 100000 دۆلار و بودجەی مەترسیی 1%، سەقفی زیان 1000 دۆلارە. ئەگەر زیان لە یەک جووڵەی تێگەیشتوو (7%) لەم سەقفەدا بمێنێتەوە، پۆزیسیۆنەکە بەرزترین ئاستی 14285.71 دۆلارە؛ بە سیناریۆی دوو هێندە (14%) ئەم سەقفە دەگاتە 7142.86 دۆلار."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بین",
+     "t": [
+      "جووڵەی تێگەیشتوو سەقفی جووڵە نییە؛ بەڵگەی سترادڵەکان نیشانی دەدات بازاڕ بە تێکڕا نادڵنیایی ڕۆژی ڕاپۆرتی کەمتر لەوەی هەیە نرخاندووە، کەواتە سیناریۆی خراپتر لە جووڵەی تێگەیشتوو دەبێت بە جدی وەربگیرێت.",
+      "«سەرمایەکەت بەسەر یەکەکانی ڕیسکدا دابەش بکە، نەک بەسەر هیوا بچووک و گەورەکاندا؛ کاتێک ئازاری هەر مامەڵەیەک پێشوەختە یەک ئەندازەیە، مێشک ئازادانەتر حوکم دەدات.» — ئومێد دەباغچی مکری",
+      "کەلێنی نرخی دوای ڕاپۆرت دەکرێت لە سنووری زیان (Stop Loss) تێپەڕێت و شلێتیی (Liquidity) بژاردەکان لە کاتە کورتەکانی بەسەرچووندا سنووردارە. نموونەکەی سەرەوە ڕێگەی پێوانەکردن نیشان دەدات و لەبارەی ئاراستەی جووڵەی هیچ پشکێکەوە هیچ ناڵێت. ئەم بابەتە فێرکارییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "مێژوو و کاتی وردی ڕاگەیاندنی قازانج و یەکەم کاتی بەسەرچوونی بژاردە دوای ئەوەتان تۆمار کردووە.",
+    "جووڵەی تێگەیشتووتان لەگەڵ جووڵەی ڕاستەقینەی چەند ڕاپۆرتی پێشووی هەمان کۆمپانیا بەراورد کردووە.",
+    "بەراوردکارییەکانتان لە پێوانەی گۆڕانکارییدا ئەنجام داوە، نەک بە کۆکردنەوەی لادانی پێوانەیی.",
+    "قەبارەی پۆزیسیۆنتان بۆ سیناریۆی یەک هێندە و دوو هێندەی جووڵەی تێگەیشتوو کۆنتڕۆڵ کردووە.",
+    "ئەگەری کاردانەوەی دواکەوتوو، بەتایبەت بۆ ڕاگەیاندنەکانی کۆتایی هەفتە، لە بەرنامەکەدا لەبەرچاو گرتووە."
+   ],
+   "mistakes": [
+    "بەکارهێنانی VIX یان نوسانی پێوەر بۆ پێوانەکردنی مەترسیی ڕۆژی ڕاپۆرتی پشکێک.",
+    "پشت بەستن بە سنووری زیانی ئاسایی لەو شەوەدا کە نرخ دەکرێت بە کەلێن بکرێتەوە.",
+    "بە یەک زانینی جووڵەی تێگەیشتوو لەگەڵ بەرزترین جووڵەی مومکین.",
+    "گوێنەدان بە لادانی دوای ڕاگەیاندن و گریمانەی ئەوەی کە هەموو کاردانەوەکە لە ڕۆژی یەکەمدا کۆتایی دێت."
+   ],
+   "terms": [
+    [
+     "Implied Move (حرکت ضمنی)",
+     "نرخی سترادڵی لە-پارەی کاتی بەسەرچوون دوای ڕاپۆرت دابەش بە نرخی پشک؛ خەمڵاندنی بازاڕ بۆ قەبارەی جووڵە."
+    ],
+    [
+     "Earnings Announcement Premium (صرف اعلام سود)",
+     "گەڕانەوەی زیادەی پشکەکان لە ماوەکانی ڕاگەیاندنی قازانجدا کە بە مەترسیی سیستەماتیکی ئەو ماوەیە ڕوون دەکرێتەوە."
+    ],
+    [
+     "PEAD (رانش پس از اعلام سود)",
+     "ئارەزووی گەڕانەوەی نائاسایی کۆکراوە بۆ بەردەوامبوونی جووڵە لە ئاراستەی سەرسوڕمانی قازانج دوای ڕاگەیاندن."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2056,5 +2224,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:17:16+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:17:22+00:00"
+  }
  }
 }

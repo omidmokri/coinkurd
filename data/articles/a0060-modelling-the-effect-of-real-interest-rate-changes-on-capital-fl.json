@@ -390,6 +390,170 @@
      "چرخهٔ مالی جهانی؛ هم‌حرکتی اهرم، جریان سرمایه و قیمت دارایی‌ها در جهان که سیاست پولی آمریکا آن را شکل می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Modeling the impact of real interest rate changes on capital flows to emerging markets",
+   "dek": "A tutorial on quantifying the 'real interest rate' channel in capital flows: Learn how to isolate the December 2026 surge in U.S. Treasury real yields from expected inflation, link it to capital inflows and outflows from emerging market bonds and equities, and decompose the return of a local bond portfolio into currency, carry, and price components.",
+   "sections": [
+    {
+     "h": "Context: High real yields and capital retreat from emerging markets",
+     "t": [
+      "In its December 9, 2026, implementation note, the Federal Reserve raised the Interest on Reserve Balances (IORB) to 4.15% effective December 10 and set the overnight reverse repurchase agreement rate at 4.0%. Simultaneously, the 10-year Treasury Inflation-Protected Securities (TIPS) real yield reached 2.84% on December 18; this figure was only 1.93% on December 31, 2025. The 10-year nominal yield is recorded at 5.02% in the site data on December 21.",
+      "The consequence of this shift is visible in capital flows. According to Reuters, emerging market bond funds saw $24.2 billion in outflows, and investors had net-injected only $101 billion into the equities and bonds of these markets by the end of November, compared to $281 billion in the same period the previous year; the futures market had also priced in a 50% probability for two consecutive Federal Reserve rate hikes. The dollar index is 7.85% higher than a year ago at 106.16 points, and India's Nifty 50 index has changed by -1.42% in one week."
+     ]
+    },
+    {
+     "h": "Concept: Real rate, push factor, and the risk-taking channel",
+     "t": [
+      "The real interest rate is the return remaining after deducting expected inflation. In the U.S. market, there are two ways to read it: directly from TIPS yields, or indirectly by subtracting the breakeven inflation rate from the nominal yield. In capital flow literature, the U.S. real rate is the most important 'push factor': a factor outside the destination country that determines the global opportunity cost of money, as opposed to 'pull factors' such as domestic growth and rates.",
+      "The transmission mechanism has two layers. The first layer is portfolio allocation: when the risk-free dollar real yield rises, the excess return required to hold risky emerging market assets also rises. The second layer is the balance sheet of financial intermediaries: monetary tightening lowers the leverage ceiling for banks and funds, and they exit less liquid assets first. As Omid Dabbaghchi Mokri puts it, “The real interest rate, interest minus inflation, is the silent referee that decides whether saving is rewarded or punished.”"
+     ]
+    },
+    {
+     "h": "Research evidence: The global financial cycle and the bank leverage channel",
+     "t": [
+      "Miranda-Agrippino and Rey, in the Review of Economic Studies, show that U.S. monetary policy drives the co-movement of international financial variables: following U.S. monetary tightening, global financial intermediaries significantly reduce their leverage, and countries with floating exchange rates are not immune to these spillovers. Bruno and Shin also showed that a contractionary U.S. monetary policy shock reduces cross-border bank capital flows, and this reduction is accompanied by a strengthening dollar.",
+      "Eichengreen and Gupta, in their review of the 2013 'taper tantrum' period, found that this expectation had a large negative impact on exchange rates and emerging financial markets, and countries with larger, more liquid markets and higher capital inflows in previous years bore more pressure on their exchange rates, reserves, and stock prices. Hanson and Stein also showed that a 100-basis-point increase in the 2-year nominal yield on the day of an FOMC decision announcement is associated with a 42-basis-point increase in the 10-year forward real rate; meaning policy surprises are quickly transmitted to the very rate that drives capital flows."
+     ]
+    },
+    {
+     "h": "Analytical framework: A five-step model of flow sensitivity to real rates",
+     "t": [
+      "Step 1, Decomposition: Break down the nominal yield change into two components: the real rate change and the expected inflation change; for capital flows, the real component carries more weight because it represents the true opportunity cost of money.",
+      "Step 2, Translating the surprise: Convert a portion of the short-term rate jump on the meeting day into the long-term real rate using the empirical Hanson and Stein coefficient to determine the intensity of the push shock.",
+      "Step 3, Flows: Compare fund inflow and outflow data with the same period of the previous year, not the previous week; a single week of inflows does not change the outflow trend.",
+      "Step 4, Return decomposition: Break down local bond returns into currency, carry, and price components; during periods of dollar strengthening, the currency component is usually dominant.",
+      "Step 5, Vulnerability ranking: Countries with deeper markets and higher prior inflows are sold off sooner, according to 2013 evidence, because selling in them is easier."
+     ]
+    },
+    {
+     "h": "Example using today's data: From the real rate jump to the local portfolio currency loss",
+     "t": [
+      "Step 1, Real rate change: From 1.93% at the end of 2025 to 2.84% on December 18, the 10-year real yield has risen by 0.91 percentage points, or 91 basis points; 24 basis points of this increase occurred just after October 30 (from 2.60%). The 10-year implied expected inflation on that same day is 4.98 minus 2.84, which is 2.14%; therefore, a large portion of the approximately 5% nominal yield is the real component, not the inflationary one.",
+      "Step 2, Translating a hypothetical surprise: If the 2-year yield were to hypothetically rise by a surprise 25 basis points at the next meeting, the 42-to-100 coefficient would add about 10.5 basis points to the 10-year forward real rate; meaning such a shock alone would repeat about 12% of this year's total 91-basis-point jump.",
+      "Step 3, Capital flows: The ratio of this year's net inflows to the previous year is 101 to 281, which is 0.36; in other words, net inflows have decreased by 64.1%.",
+      "Step 4, Decomposition of local bond returns in November: The currency component of the GBI-EM GD index was -2.1%, the carry component was +0.47%, and the price component was +0.60%. The simple sum is -1.03%, which is close to the reported return of -1.07% (the difference arises from the compounding of effects). For a hypothetical $10,000 portfolio, the currency loss is $210 and the total loss is about $107; meaning carry and price only offset about half of the currency hit.",
+      "Step 5, Approximate real excess return: The return of the emerging market dollar bond index is 7.25%; deducting the 2.14% expected inflation, the approximate dollar real return is 5.11%, and its excess over the TIPS real yield is 2.27 percentage points. This figure is close to the index's 219-basis-point spread and shows that every 91-basis-point increase in the U.S. real rate, without an increase in the spread, consumes about 40% of this margin."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Heterogeneity risk: Index averages hide country differences; in November, the Colombian peso depreciated by about 9.49% against the dollar, and the country's risk premium rose from 787 to over 1,000 basis points, while the total index spread only widened by about 12 basis points.",
+      "Metric risk: TIPS yields carry a liquidity premium, and not all of their change represents real rate expectations; fund data also only covers a portion of total flows. Furthermore, BNY reminds us that the realized volatility of high-yield currencies has been higher than implied volatility, and until Federal Reserve pricing stabilizes, a return to carry trades is unlikely.",
+      "Causality risk: The coincidence of a real rate jump and capital outflows does not mean a stable linear relationship; research coefficients are derived from historical samples and change in other regimes. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have decomposed the nominal yield into the real rate and expected inflation.",
+    "I have compared fund flows with the same period of the previous year, not with a single week.",
+    "I have broken down local bond returns into currency, carry, and price components.",
+    "I have included each country's market depth and prior capital inflows in the vulnerability ranking.",
+    "I have reviewed the Federal Reserve meeting calendar and the probability of surprises before any analysis."
+   ],
+   "mistakes": [
+    "Equating an increase in nominal yield with an increase in the real rate.",
+    "Drawing conclusions from one week of money inflows amidst a multi-month outflow trend.",
+    "Ignoring the currency component and focusing solely on the high interest rate of local bonds.",
+    "Generalizing index averages to all countries without looking at their individual risk premiums."
+   ],
+   "terms": [
+    [
+     "Real Interest Rate",
+     "Real interest rate; the return after deducting expected inflation, which in the U.S. is read from TIPS yields."
+    ],
+    [
+     "Push vs. Pull Factors",
+     "Push factors (global conditions such as U.S. rates) versus pull factors (internal conditions of the destination country) in explaining capital flows."
+    ],
+    [
+     "Global Financial Cycle",
+     "Global financial cycle; the co-movement of leverage, capital flows, and asset prices globally, which U.S. monetary policy shapes."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلکردنی کاریگەریی گۆڕانکارییەکانی ڕێژەی سووی ڕاستەقینە لەسەر ڕۆیشتنی سەرمایە بۆ بازاڕە تازەپێگەیشتووەکان",
+   "dek": "فێرکاریی پێوانەکردنی کەناڵی «ڕێژەی سووی ڕاستەقینە» لە ڕۆیشتنی سەرمایەدا: فێربە چۆن بازدانی بازدەی ڕاستەقینەی قەواڵە خەزێنەییەکانی ئەمریکا لە کانوونی یەکەمی 2026 لە هەڵاوسانی چاوەڕوانکراو جیا بکەیتەوە، بیبەستیتەوە بە هاتن و دەرچوونی پارە لە قەواڵە و پشکەکانی بازاڕە تازەپێگەیشتووەکان و بازدەی سەبەتەیەکی قەواڵە ناوخۆییەکان دابەش بکەیت بۆ پێکهاتەکانی دراو، هەڵگرتن (Carry) و نرخ.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بازدەی ڕاستەقینەی بەرز و کشانەوەی پارە لە بازاڕە تازەپێگەیشتووەکان",
+     "t": [
+      "فیدراڵ ڕیزێڤ لە تێبینیی جێبەجێکاری 9ی کانوونی یەکەمی 2026دا، ڕێژەی سووی یەدەگەکانی (IORB) لە 10ی کانوونی یەکەمەوە بۆ 4.15٪ بەرزکردەوە و ڕێژەی ئۆپەراسیۆنی ڕیپۆی پێچەوانەی شەوانەی بە 4.0٪ دیاریکرد. هاوکات بازدەی ڕاستەقینەی 10 ساڵەی قەواڵە بەستراوەکان بە هەڵاوسان (TIPS) لە 18ی کانوونی یەکەمدا گەیشتە 2.84٪؛ ئەم ژمارەیە لە 31ی کانوونی یەکەمی 2025 تەنها 1.93٪ بوو. بازدەی ناوی 10 ساڵە لە داتای ماڵپەڕەکەدا لە 21ی کانوونی یەکەمدا 5.02٪ تۆمار کراوە.",
+      "دەرەنجامی ئەم گۆڕانکارییە لە ڕۆیشتنی سەرمایەدا دەبینرێت. بەپێی ڕاپۆرتی ڕۆیتەرز، سندوقەکانی قەواڵەی بازاڕە تازەپێگەیشتووەکان 24.2 ملیار دۆلار دەرچوونیان هەبووە و وەبەرهێنەران تا کۆتایی تشرینی دووەم تەنها 101 ملیار دۆلار پارەی پوختیان خستووەتە ناو پشک و قەواڵەی ئەم بازاڕانە، بەرامبەر بە 281 ملیار دۆلار لە هەمان ماوەی ساڵی پێشوو؛ بازاڕی ئایندەیش ئەگەری 50٪ی بۆ دوو بەرزکردنەوەی بەدوای یەکی ڕێژەی فیدراڵ ڕیزێڤ نرخاندبوو. پێوەرەی دۆلار بە 106.16 یەکە، بەراورد بە ساڵێک لەمەوبەر 7.85٪ بەرزترە و پێوەرەی Nifty 50ی هیندستان لە یەک هەفتەدا -1.42٪ گۆڕانکاری بەسەردا هاتووە."
+     ]
+    },
+    {
+     "h": "چەمک: ڕێژەی ڕاستەقینە، هۆکاری پاڵنەر و کەناڵی مەترسی وەرگرتن",
+     "t": [
+      "ڕێژەی سووی ڕاستەقینە (Real Interest Rate) ئەو بازدەیەیە کە دوای لێدەرکردنی هەڵاوسانی چاوەڕوانکراو دەمێنێتەوە. لە بازاڕی ئەمریکادا دوو ڕێگا بۆ خوێندنەوەی هەیە: ڕاستەوخۆ لە بازدەی TIPS، یان ناڕاستەوخۆ بە کەمکردنەوەی ڕێژەی سەربەسەری هەڵاوسان (Breakeven) لە بازدەی ناوی. لە ئەدەبیاتی ڕۆیشتنی سەرمایەدا، ڕێژەی ڕاستەقینەی ئەمریکا گرنگترین «هۆکاری پاڵنەر» (Push Factor)ـە: هۆکارێک لە دەرەوەی وڵاتی مەبەست کە تێچووی هەلی پارەی جیهانی دیاری دەکات، بەرامبەر بە «هۆکارە کێشەرەکان» (Pull Factors) وەک گەشە و ڕێژەی ناوخۆیی.",
+      "میکانیزمی گواستنەوە دوو چینە. چینی یەکەم تەرخانکردنی پۆرتفۆلیۆیە: کاتێک بازدەی ڕاستەقینەی بێ مەترسی دۆلاری بەرز دەبێتەوە، زیادەی بازدەی پێویست بۆ هێشتنەوەی دارایی مەترسیداری تازەپێگەیشتوویش بەرز دەبێتەوە. چینی دووەم هاوسەنگیی دارایی نێوەندگیرە داراییەکانە: گرژبوونی دراویی، سەقفی قەرزکردنی بانکەکان و سندوقەکان دادەبەزێنێت و ئەوان سەرەتا لەو داراییانە دەکشێنەوە کە کەمتر شلۆقن (نەقدین). بە گوتەی ئومێد دەباغچی مکری، «ڕێژەی سوودی ڕاستەقینە، واتە سوود کەم هەڵئاوسان، دادوەرێکی بێدەنگە کە دیاری دەکات پاشەکەوت پاداشت وەردەگرێت یان سزا.»"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: سووڕی دارایی جیهانی و کەناڵی قەرزی بانکی",
+     "t": [
+      "Miranda-Agrippino و Rey لە Review of Economic Studies نیشانی دەدەن کە سیاسەتی دراویی ئەمریکا هاوڕەوتیی گۆڕاوە داراییە نێودەوڵەتییەکان دروست دەکات: دوای گرژبوونی دراویی ئەمریکا، نێوەندگیرە داراییە جیهانییەکان بە شێوەیەکی بەرچاو قەرزەکانیان کەمدەکەنەوە و ئەو وڵاتانەش کە ڕێژەی دراوی مەلەوانییان هەیە لەم لافاوە بەدەر نین. Bruno و Shinیش نیشانیان دا کە تەکانەی گرژکەری سیاسەتی دراویی ئەمریکا ڕۆیشتنی سەرمایەی بانکیی سنووربەزێن کەمدەکاتەوە و ئەم کەمبوونەوەیە هاوکاتە لەگەڵ بەهێزبوونی دۆلار.",
+      "Eichengreen و Gupta لە لێکۆڵینەوەی قۆناغی «وتووێژی کەمکردنەوەی کڕینی قەواڵە» لە 2013دا بۆیان دەرکەوت کە ئەم چاوەڕوانییە کاریگەرییەکی نەرێنیی گەورەی لەسەر ڕێژەی دراو و بازاڕە داراییە تازەپێگەیشتووەکان هەبوو و ئەو وڵاتانەی بازاڕی گەورەتر و شلۆقتر و هاتنی سەرمایەی زیاتریان لە ساڵانی پێشوو هەبوو، فشاری زیاتریان لەسەر ڕێژەی دراو، یەدەگەکان و نرخی پشکەکان بەرگە گرت. Hanson و Steinیش نیشانیان دا کە بەرزبوونەوەی 100 یەکەی بنەڕەتیی بازدەی ناوی 2 ساڵە لە ڕۆژی ڕاگەیاندنی بڕیاری FOMC، هاوکاتە لەگەڵ بەرزبوونەوەی 42 یەکەی بنەڕەتیی ڕێژەی ڕاستەقینەی پێشین (Forward)ی 10 ساڵە؛ واتە سەرسوڕمانی سیاسەتی بە خێرایی دەگوازرێتەوە بۆ هەمان ئەو ڕێژەیەی کە ڕۆیشتنی سەرمایە دەجوڵێنێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: مۆدێلی پێنج قۆناغیی هەستیاریی ڕۆیشتن بەرامبەر بە ڕێژەی ڕاستەقینە",
+     "t": [
+      "قۆناغی یەکەم، جیاکردنەوە: گۆڕانکاریی بازدەی ناوی دابەش بکە بۆ دوو بەشی گۆڕانکاریی ڕێژەی ڕاستەقینە و گۆڕانکاریی هەڵاوسانی چاوەڕوانکراو؛ بۆ ڕۆیشتنی سەرمایە بەشی ڕاستەقینە کێشی زیاتری هەیە، چونکە تێچووی هەلی ڕاستەقینەی پارە نیشان دەدات.",
+      "قۆناغی دووەم، وەرگێڕانی سەرسوڕمان: بەشێک لە بازدانی ڕێژەی کورتخایەن لە ڕۆژی کۆبوونەوەکەدا بە کۆئێفیسیێنتە ئەزموونییەکەی Hanson و Stein بگۆڕە بۆ ڕێژەی ڕاستەقینەی درێژخایەن تا توندیی تەکانەی پاڵنەر دیار بێت.",
+      "قۆناغی سێیەم، ڕۆیشتن: داتای هاتن و دەرچوونی سندوقەکان بەراورد بکە لەگەڵ هەمان ماوەی ساڵی پێشوو، نەک لەگەڵ هەفتەی پێشوو؛ یەک هەفتەی هاتن، ڕەوتی دەرچوون ناگۆڕێت.",
+      "قۆناغی چوارەم، شیکردنەوەی بازدە: بازدەی قەواڵە ناوخۆییەکان دابەش بکە بۆ بەشی دراو، بەشی هەڵگرتن (Carry) و بەشی نرخ؛ لە قۆناغەکانی بەهێزبوونی دۆلاردا بەزۆری بەشی دراو زاڵە.",
+      "قۆناغی پێنجەم، ڕیزبەندکردنی زیانپێگەیشتوویی: ئەو وڵاتانەی بازاڕی قووڵتر و هاتنی پێشووتریان هەیە، بەپێی بەڵگەکانی 2013 زووتر دەفرۆشرێن، چونکە فرۆشتن تێیاندا ئاسانترە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لە بازدانی ڕێژەی ڕاستەقینەوە تا زیانی دراویی سەبەتەی ناوخۆیی",
+     "t": [
+      "قۆناغی 1، گۆڕانکاریی ڕێژەی ڕاستەقینە: لە 1.93٪ لە کۆتایی 2025 تا 2.84٪ لە 18ی کانوونی یەکەم، بازدەی ڕاستەقینەی 10 ساڵە 0.91 یەکەی سەدی، واتە 91 یەکەی بنەڕەتی، بەرز بووەتەوە؛ 24 یەکەی بنەڕەتی لەم بەرزبوونەوەیە تەنها دوای 30ی تشرینی یەکەم (لە 2.60٪) ڕوویداوە. هەڵاوسانی چاوەڕوانکراوی تێگەیشتووی 10 ساڵە لە هەمان ڕۆژدا 4.98 کەمکردنەوەی 2.84، واتە 2.14٪ـە؛ کەواتە بەشێکی گەورەی بازدەی ناوی نزیکەی 5٪، بەشی ڕاستەقینەیە نەک هەڵاوسان.",
+      "قۆناغی 2، وەرگێڕانی سەرسوڕمانێکی گریمانەیی: ئەگەر لە کۆبوونەوەی داهاتوودا بازدەی 2 ساڵە بە شێوەیەکی گریمانەیی 25 یەکەی بنەڕەتی بە سەرسوڕمانەوە بەرز ببێتەوە، کۆئێفیسیێنتی 42 بۆ 100 نزیکەی 10.5 یەکەی بنەڕەتی زیاد دەکات بۆ ڕێژەی ڕاستەقینەی پێشینی 10 ساڵە؛ واتە تەکانەیەکی لەم جۆرە بە تەنها نزیکەی 12٪ی کۆی بازدانی 91 یەکەی بنەڕەتیی ئەمساڵ دووبارە دەکاتەوە.",
+      "قۆناغی 3، ڕۆیشتنی سەرمایە: ڕێژەی هاتنی پوختی ئەمساڵ بۆ ساڵی پێشوو 101 بۆ 281، واتە 0.36ـە؛ بە دەربڕینێکی تر هاتنی پوخت 64.1٪ کەمتر بووەتەوە.",
+      "قۆناغی 4، شیکردنەوەی بازدەی قەواڵە ناوخۆییەکان لە تشرینی دووەمدا: بەشی دراوی پێوەرەی GBI-EM GD نەرێنی 2.1٪، بەشی هەڵگرتن ئەرێنی 0.47 و بەشی نرخ ئەرێنی 0.60٪ بوو. کۆکردنەوەی سادە نەرێنی 1.03٪ دەبێت کە نزیکە لە بازدەی ڕاگەیەندراوی -1.07٪ (جیاوازییەکە بەهۆی تێکەڵبوونی کاریگەرییەکانەوەیە). بۆ سەبەتەیەکی گریمانەیی 10000 دۆلاری، زیانی دراویی 210 دۆلار و زیانی کۆی نزیکەی 107 دۆلارە؛ واتە هەڵگرتن و نرخ تەنها نزیکەی نیوەی لێدانی دراوییان قەرەبوو کردەوە.",
+      "قۆناغی 5، زیادەی بازدەی ڕاستەقینەی خەمڵێنراو: بازدەی پێوەرەی قەواڵەی دۆلاریی تازەپێگەیشتوو 7.25٪ـە؛ بە لێدەرکردنی هەڵاوسانی چاوەڕوانکراوی 2.14٪، بازدەی ڕاستەقینەی دۆلاریی خەمڵێنراو 5.11٪ و زیادەکەی لەسەر بازدەی ڕاستەقینەی TIPS یەکسانە بە 2.27 یەکەی سەدی. ئەم ژمارەیە نزیکە لە سپریدی 219 یەکەی بنەڕەتیی پێوەرەکە و نیشان دەدات هەر 91 یەکەی بنەڕەتی بەرزبوونەوەی ڕێژەی ڕاستەقینەی ئەمریکا، بەبێ بەرزبوونەوەی سپرید، نزیکەی 40٪ی ئەم حاشییەیە دەخوات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "مەترسیی ناهاوشێوەیی: تێکڕای پێوەرەکان جیاوازیی وڵاتەکان دەشارێتەوە؛ لە تشرینی دووەمدا پێزۆی کۆڵۆمبیا نزیکەی 9.49٪ بەرامبەر بە دۆلار لاواز بوو و خەرجیی مەترسیی ئەم وڵاتە لە 787 بۆ زیاتر لە 1,000 یەکەی بنەڕەتی بەرز بووەوە، لە کاتێکدا سپریدی کۆی پێوەرەکە تەنها نزیکەی 12 یەکەی بنەڕەتی کرایەوە.",
+      "مەترسیی پێوەر: بازدەی TIPS خەرجیی شلۆقی (نەقدین)ی هەیە و هەموو گۆڕانکارییەکەی چاوەڕوانیی ڕێژەی ڕاستەقینە نییە؛ داتای سندوقەکانیش تەنها بەشێک لە کۆی ڕۆیشتنەکە دادەپۆشێت. لەگەڵ ئەوەشدا، BNY بیر دەخاتەوە کە نوسانی بەدیهاتووی دراوە بەرزبازدەکان بەرزتر بووە لە نوسانی چاوەڕوانکراو و تا نرخاندنی فیدراڵ ڕیزێڤ جێگیر نەبێت، گەڕانەوە بۆ مامەڵەکانی هەڵگرتن (Carry) ئەگەرێکی کەمە.",
+      "مەترسیی هۆکاری: هاوکاتبوونی بازدانی ڕێژەی ڕاستەقینە و دەرچوونی سەرمایە بە مانای پەیوەندییەکی هێڵیی جێگیر نییە؛ کۆئێفیسیێنتە توێژینەوەییەکان لە نموونە مێژووییەکانەوە هاتوون و لە ڕژێمەکانی تردا دەگۆڕێن. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "بازدەی ناوییم دابەش کردووە بۆ ڕێژەی ڕاستەقینە و هەڵاوسانی چاوەڕوانکراو.",
+    "ڕۆیشتنی سندوقەکانم بەراورد کردووە لەگەڵ هەمان ماوەی ساڵی پێشوو، نەک لەگەڵ یەک هەفتە.",
+    "بازدەی قەواڵە ناوخۆییەکانم دابەش کردووە بۆ پێکهاتەکانی دراو، هەڵگرتن و نرخ.",
+    "قووڵیی بازاڕ و هاتنی پێشووی سەرمایەی هەر وڵاتێکم لە ڕیزبەندکردنی زیانپێگەیشتووییدا هێناوە.",
+    "خشتەی کۆبوونەوەکانی فیدراڵ ڕیزێڤ و ئەگەری سەرسوڕمانم پێش هەر شیکارییەک پشکنیوە."
+   ],
+   "mistakes": [
+    "یەکخستنی بەرزبوونەوەی بازدەی ناوی لەگەڵ بەرزبوونەوەی ڕێژەی ڕاستەقینە.",
+    "دەرەنجامگرتن لە یەک هەفتە هاتنی پارە لە ناو ڕەوتی دەرچوونی چەند مانگەدا.",
+    "پشتگوێخستنی بەشی دراو و تەرکیزکردن تەنها لەسەر ڕێژەی سووی بەرزی قەواڵە ناوخۆییەکان.",
+    "گشتاندنی تێکڕای پێوەر بۆ هەموو وڵاتەکان بەبێ ڕوانین بۆ خەرجیی مەترسیی هەر یەکێکیان."
+   ],
+   "terms": [
+    [
+     "Real Interest Rate",
+     "ڕێژەی سووی ڕاستەقینە؛ بازدەی دوای لێدەرکردنی هەڵاوسانی چاوەڕوانکراو، کە لە ئەمریکادا لە بازدەی TIPS دەخوێنرێتەوە."
+    ],
+    [
+     "Push vs. Pull Factors",
+     "هۆکارە پاڵنەرەکان (بارودۆخی جیهانی وەک ڕێژەی ئەمریکا) بەرامبەر بە هۆکارە کێشەرەکان (بارودۆخی ناوخۆیی وڵاتی مەبەست) لە ڕوونکردنەوەی ڕۆیشتنی سەرمایەدا."
+    ],
+    [
+     "Global Financial Cycle",
+     "سووڕی دارایی جیهانی؛ هاوڕەوتیی قەرز، ڕۆیشتنی سەرمایە و نرخی داراییەکان لە جیهاندا کە سیاسەتی دراویی ئەمریکا شێوەی پێ دەبەخشێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2122,5 +2286,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:22+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:29+00:00"
+  }
  }
 }

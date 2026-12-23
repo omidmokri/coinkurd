@@ -422,6 +422,184 @@
      "تنظیم اندازهٔ ریسک پرتفو به‌گونه‌ای که نوسان مورد انتظار نزدیک یک هدف ثابت بماند."
     ]
    ]
+  },
+  "en": {
+   "title": "Dynamic hedging strategies based on forward-looking signals",
+   "dek": "Understand why implied volatility, the slope of the VIX term structure, and the variance risk premium—unlike realized volatility—contain \"forward-looking\" information and how they can be used to systematically adjust the hedge ratio of an equity portfolio; with a step-by-step calculation on VIX and S&P 500 in December 2026.",
+   "sections": [
+    {
+     "h": "Context: The 52% drop in VIX in one month and shallow futures liquidity",
+     "t": [
+      "The VIX volatility index closed at 17.0 on December 21, 2026; −30.92% in one week and −52.63% in one month, yet still 21.43% higher than a year ago. The S&P 500 was at 7349.16 on the same day, having grown 5.22% in the week.",
+      "Ten days earlier, the picture was the opposite: in the week of December 7–11, the S&P 500 closed at 7066.17 with a 3.16% decline, and the VIX reached 23.25 with a 7.29% increase. The Federal Reserve also raised the rate range to 4.00–4.25%, and the 10-year Treasury yield is 5.02%.",
+      "A Goldman Sachs note reported the depth of the best level of the S&P index futures order book at $1.5 million, compared to a long-term average of $13–18 million and a stress threshold of $7 million; average orders moved the price by 0.4% to 0.6%. A hedge purchased at the moment of stress is executed in this same shallow market."
+     ]
+    },
+    {
+     "h": "Concept: Backward-looking vs. forward-looking signals",
+     "t": [
+      "Most traditional hedging rules react to realized volatility or price declines; that is, they are triggered after stress occurs. A forward-looking signal comes from the prices of contracts that price in the market's expectation for the future: option implied volatility, the slope of the VIX term structure, and the spread between implied and realized volatility.",
+      "“Under ambiguity the right question is not what will happen, but which sign would make me change my mind. Whoever hasn't written that sign down in advance will never see it.” — Omid Dabbaghchi Mokri",
+      "The idea of dynamic forward-looking hedging is simple: the hedge ratio (h) is a pre-written function of these signals, not of a trader's intuition. The goal is to reduce tail risk at a lower cost than permanent hedging, not to predict market direction."
+     ]
+    },
+    {
+     "h": "Research evidence: The information content of implied volatility and the value of volatility timing",
+     "t": [
+      "Jiang and Tian (2005) showed that model-free implied volatility in S&P 500 options contains all the information of Black-Scholes implied volatility and is a more efficient predictor of future realized volatility. Johnson (2017) found that the slope of the VIX term structure conveys information about the price of variance risk and predicts excess returns of variance swaps, VIX futures, and straddles. Bollerslev, Tauchen, and Zhou (2009) also showed that the variance risk premium explains a significant portion of market return variations after 1990, especially at the quarterly horizon.",
+      "Fleming, Kirby, and Ostdiek (2001) showed that volatility timing strategies outperform static equal-risk portfolios, and this result is robust against estimation risk and transaction costs. Moreira and Muir (2017) also found that portfolios that take less risk during high volatility significantly increase their Sharpe ratio, because the change in volatility is not compensated by a proportional change in expected returns.",
+      "Alizadeh and Nomikos (2004) showed that Markov-switching hedge ratios were superior to other models in reducing FTSE 100 portfolio risk. Nagel (2012) showed that liquidity provision returns are predictable with the VIX and jump during stress. In the 2008 crisis case study, adding 2.5% VIX futures improved the period return from −20% to −16%, and adding 10% improved it to −4%, while reducing the maximum drawdown from −32% to −14%."
+     ]
+    },
+    {
+     "h": "Analytical framework: The volatility targeting rule with three filters",
+     "t": [
+      "Base rule: The hedge ratio h equals the maximum of zero and (1 minus target volatility divided by implied volatility). When implied volatility is higher than the target, a portion of the portfolio is hedged with index futures so that the expected risk returns to the target; this is a simplified version of the Moreira and Muir logic.",
+      "Slope filter: If the VIX term structure inverts (the near month is more expensive than the far months), it is a sign of current stress, and the next step of hedging is executed sooner; an upward slope usually reflects the variance risk premium, not an expectation of rising volatility.",
+      "Variance risk premium filter: A large gap between implied and realized volatility means insurance is expensive; in this case, hedging with index futures is cheaper than buying put options.",
+      "Liquidity filter: When the order book depth is below the stress threshold, the change in the hedge ratio is executed in several small steps to reduce the cost of price impact."
+     ]
+    },
+    {
+     "h": "Example using today's data: Hedge ratio with VIX on three dates",
+     "t": [
+      "Step 1, reconstructing past VIX from changes: With VIX at 17.0 and a one-month change of −52.63%, the value one month ago was approximately 35.89; with a one-week change of −30.92%, the value last week was approximately 24.61.",
+      "Step 2, today's hedge ratio: With a hypothetical target volatility of 12%, h equals 29.41%.",
+      "Step 3, comparison with previous dates: With VIX at 23.25 on December 11, h was 48.39%, and with the VIX from a month ago, it was 66.56%. This means the rule held twice the current hedge at the peak of stress and has released most of the hedge as the market calmed.",
+      "Step 4, dollar size: For a hypothetical $1,000,000 portfolio, today's hedge is equivalent to $294,100 in short index futures; with the S&P 500 at 7349.16, this equals approximately 40.02 index units.",
+      "Step 5, one-month expected range: 17% annual volatility divided by the square root of 12 (approximately 3.4641) means about 4.907% per month; at 7349.16 units, one standard deviation is approximately 360.6 units.",
+      "Step 6, staged execution: The $1.5 million depth is only 21.43% of the $7 million stress threshold; therefore, the 19 percentage point change in the hedge ratio from 48.39% to 29.41% is better performed in several steps."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "Forward-looking signals also have errors: VIX is a risk-neutral expectation and contains a risk premium; its low level is not a guarantee of calm, just as in the past year, the VIX is still higher than the previous year despite the monthly drop.",
+      "The cost of frequent adjustment and futures basis risk can erode the rule's advantage; a minimum change threshold (e.g., only when h changes by more than a few percentage points) is necessary. The results of regime-switching models also appear better in-sample than out-of-sample.",
+      "The goal of this framework is risk management, and none of the numbers above are a prediction of index direction. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "The hedge ratio and volatility targeting rule are written down before entering the market.",
+    "VIX, the term structure slope, and the spread between implied and realized volatility are recorded daily.",
+    "A minimum change threshold is set for adjusting the hedge ratio.",
+    "Market depth is checked before large adjustments, and execution is performed in stages.",
+    "The rule's performance is tested out-of-sample and with transaction costs."
+   ],
+   "mistakes": [
+    "Hedging after a VIX spike, which means buying insurance at the most expensive price.",
+    "Equating an upward-sloping VIX with a forecast of rising volatility.",
+    "Removing the entire hedge simply because the VIX has halved in one month.",
+    "Ignoring the cost of price impact in a shallow market."
+   ],
+   "terms": [
+    [
+     "Implied Volatility",
+     "Volatility extracted from option prices that indicates the market's expectation for the future."
+    ],
+    [
+     "Variance Risk Premium",
+     "The spread between implied and realized variance; the price of volatility insurance in the market."
+    ],
+    [
+     "VIX Term Structure",
+     "The VIX price curve for different maturities; its slope contains information about the risk premium."
+    ],
+    [
+     "Volatility Targeting",
+     "Adjusting the portfolio risk size so that the expected volatility remains near a fixed target."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی هێجینگ (پۆشینی مەترسی) دینامیکی لەسەر بنەمای ئاماژە پێشوەختەکان",
+   "dek": "تێبگە کە بۆچی نوسانی ناچاری (Implied Volatility)، لاریی پێکهاتەی کاتی VIX و پاداشتی مەترسیی گۆڕانکاری (Variance Risk Premium)، بە پێچەوانەی نوسانی مێژوویی، زانیاریی «پێشوەختە»یان هەیە و چۆن دەکرێت ڕێژەی پۆشینی مەترسیی پۆرتفۆلیۆیەکی پشکەکان بە شێوەیەکی ڕێسایی لەگەڵیاندا ڕێک بخرێت؛ بە ئەژمارکردنی هەنگاو بە هەنگاو لەسەر VIX و S&P 500 لە کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "بستێنی بابەت: دابەزینی 52 لەسەدیی VIX لە یەک مانگدا و نەقدینەیی کەمقووڵی داهاتووەکان (Futures)",
+     "t": [
+      "پێوەرەی نوسانی VIX لە 21ی کانوونی یەکەمی 2026 لەسەر 17.0 داخرا؛ −30.92 لەسەد لە یەک هەفتەدا و −52.63 لەسەد لە یەک مانگدا، بەڵام هێشتا 21.43 لەسەد بەرزترە لە ساڵێک لەمەوبەر. S&P 500 هەمان ڕۆژ 7349.16 بوو و 5.22 لەسەد لە هەفتەکەدا گەشەی کردبوو.",
+      "دە ڕۆژ پێشتر دیمەنەکە پێچەوانە بوو: لە هەفتەی 7 تا 11ی کانوونی یەکەم، S&P 500 بە دابەزینی 3.16 لەسەد لەسەر 7066.17 داخرا و VIX بە گەشەی 7.29 لەسەد گەیشتە 23.25. فیدراڵ ڕیزێڤیش مەودای ڕێژەی سوودی بۆ 4.00 تا 4.25 لەسەد بەرز کردەوە و قازانجی 10 ساڵەی خەزێنە 5.02 لەسەد بوو.",
+      "تێبینیی گۆڵدمان ساکس قووڵایی باشترین ئاستی دەفتەری داواکاریی داهاتووی پێوەرەی S&Pی بە 1.5 ملیۆن دۆلار ڕاگەیاند، بەرامبەر بە تێکڕای درێژخایەنی 13 تا 18 ملیۆن و ئاستی پەستانی 7 ملیۆن؛ داواکارییە مامناوەندەکان نرخەکەیان 0.4 تا 0.6 لەسەد دەجوڵاند. ئەو پۆشینەی لە کاتی پەستاندا دەکڕدرێت، لە هەمان بازاڕی کەمقووڵدا جێبەجێ دەکرێت."
+     ]
+    },
+    {
+     "h": "چەمک: ئاماژەی پاشوەختە بەرامبەر بە ئاماژەی پێشوەختە",
+     "t": [
+      "زۆربەی ڕێساکانی پۆشینی مەترسیی نەریتی کاردانەوەیان بۆ نوسانی مێژوویی (Realized Volatility) یان دابەزینی نرخ هەیە؛ واتە دوای ڕوودانی پەستان چالاک دەبن. ئاماژەی پێشوەختە (Forward-Looking) لە نرخی ئەو گرێبەستانەوە دێت کە چاوەڕوانیی بازاڕ بۆ داهاتوو نرخاندن دەکەن: نوسانی ناچاریی ئۆپشن، لاریی پێکهاتەی کاتی VIX و مەودای نێوان نوسانی ناچاری و ڕاستەقینە.",
+      "«لە ژێر تەمومژدا، پرسیاری دروست ئەوە نییە چی ڕوو دەدات؛ ئەوەیە کە بە بینینی کام نیشانە بۆچوونم دەگۆڕم. ئەوەی ئەم نیشانەیەی پێشوەختە نەنووسیبێت، هەرگیز نایبینێت.» — ئومێد دەباغچی مکری",
+      "بیرۆکەی پۆشینی دینامیکی پێشوەختە سادەیە: ڕێژەی پۆشین (h) فانکشنێکی پێشوەختە نووسراوە لەم ئاماژانە، نەک لە هەستی مامەڵەکار. ئامانج، کەمکردنەوەی مەترسیی زنجیرەیی بە تێچوویەکی کەمتر لە پۆشینی هەمیشەیی، نەک پێشبینیکردنی ئاڕاستەی بازاڕ."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: ناوەڕۆکی زانیاریی نوسانی ناچاری و بەهای کاتدانانی نوسان",
+     "t": [
+      "جیانگ و تیان (2005) نیشانیان دا نوسانی ناچاریی بێ-مۆدێل لە ئۆپشنەکانی S&P 500 هەموو زانیاریی نوسانی ناچاریی بڵاک-شۆڵز لەخۆ دەگرێت و پێشبینیکەرێکی کاراترە بۆ نوسانی ڕاستەقینەی داهاتوو. جانسۆن (2017) بۆی دەرکەوت لاریی پێکهاتەی کاتی VIX زانیاریی نرخی مەترسیی گۆڕانکاری دەگوازێتەوە و قازانجی زیادەی سووپی گۆڕانکاری، داهاتووی VIX و ستراڵدەکان پێشبینی دەکات. بۆلێرسلۆ، تاوچێن و ژۆو (2009)یش نیشانیان دا پاداشتی مەترسیی گۆڕانکاری بەشێکی بەرچاوی گۆڕانکارییەکانی قازانجی بازاڕ دوای 1990، بەتایبەت لە ئاسۆی وەرزییدا، ڕوون دەکاتەوە.",
+      "فلێمینگ، کێربی و ئۆستدیک (2001) نیشانیان دا ستراتیژییەکانی کاتدانانی نوسان لە پۆرتفۆلیۆیەکی جێگیری هاومەترسی باشتر کار دەکەن و ئەم ئەنجامە بەرامبەر بە مەترسیی خەمڵاندن و تێچووی مامەڵەیی جێگیرە. مۆرێرا و مویر (2017)یش بۆیان دەرکەوت ئەو پۆرتفۆلیۆیانەی لە نوسانی بەرزدا مەترسیی کەمتر وەردەگرن، ڕێژەی شارپ بە شێوەیەکی بەرچاو بەرز دەکەنەوە، چونکە گۆڕانی نوسان بە گۆڕانی گونجاوی قازانجی چاوەڕوانکراو قەرەبوو ناکرێتەوە.",
+      "عەلیزادە و نومیکۆس (2004) نیشانیان دا ڕێژەکانی پۆشینی ڕژێم-گۆڕی مارکۆڤ لە کەمکردنەوەی مەترسیی پۆرتفۆلیۆی FTSE 100 لە مۆدێلەکانی تر باشتر بوون. ناگڵ (2012) نیشانی دا قازانجی دابینکردنی نەقدینەیی بە VIX پێشبینیکراوە و لە پەستاندا باز دەدات. لە لێکۆڵینەوەی کەیسی قەیرانی 2008، زیادکردنی 2.5 لەسەد داهاتووی VIX قازانجی ماوەکەی لە −20 بۆ −16 لەسەد و زیادکردنی 10 لەسەدی بۆ −4 لەسەد گەیاند و زۆرترین دابەزینی لە −32 بۆ −14 لەسەد کەم کردەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: ڕێسای ئامانجگرتنی نوسان بە سێ پاڵێوەر",
+     "t": [
+      "ڕێسای بنەڕەتی: ڕێژەی پۆشینی h یەکسانە بە زۆرترین ئاستی سفر و (1 کەمکردنەوەی نوسانی ئامانج دابەشکردنی بەسەر نوسانی ناچاری). کاتێک نوسانی ناچاری بەرزترە لە ئامانج، بەشێک لە پۆرتفۆلیۆ بە داهاتووی پێوەرە پۆشین دەکرێت تا مەترسیی چاوەڕوانکراو بۆ ئامانجەکە بگەڕێتەوە؛ ئەمە شێوەی سادەکراوی لۆژیکی مۆرێرا و مویرە.",
+      "پاڵێوەری لاری: ئەگەر پێکهاتەی کاتی VIX پێچەوانە بێت (مانگی نزیک گرانتر لە مانگە دوورەکان)، نیشانەی پەستانی ئێستایە و هەنگاوی داهاتووی پۆشین زووتر جێبەجێ دەکرێت؛ لاریی بەرزبووەوە بەزۆری پاداشتی مەترسیی گۆڕانکاری نیشان دەدات، نەک چاوەڕوانیی بەرزبوونی نوسان.",
+      "پاڵێوەری پاداشتی مەترسیی گۆڕانکاری: مەودای زۆری نوسانی ناچاری لە ڕاستەقینە واتە بیمە گرانە؛ لەم حاڵەتەدا پۆشین بە داهاتووی پێوەرە هەرزانترە لە کڕینی ئۆپشنی فرۆشتن (Put Option).",
+      "پاڵێوەری نەقدینەیی: کاتێک قووڵایی دەفتەری داواکاری لە خوار ئاستی پەستانە، گۆڕانی ڕێژەی پۆشین لە چەند هەنگاوی بچووکدا جێبەجێ دەکرێت تا تێچووی کاریگەریی نرخ کەم بێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ڕێژەی پۆشین بە VIX لە سێ ڕێکەوتدا",
+     "t": [
+      "هەنگاوی 1، دووبارە دروستکردنەوەی VIXی ڕابردوو لە گۆڕانکارییەکان: بە VIXی 17.0 و گۆڕانکاریی یەک مانگەی −52.63 لەسەد، بڕی یەک مانگ لەمەوبەر نزیکەی 35.89 بووە؛ بە گۆڕانکاریی یەک هەفتەیی −30.92 لەسەد، بڕی هەفتەی پێشوو نزیکەی 24.61.",
+      "هەنگاوی 2، ڕێژەی پۆشینی ئەمڕۆ: بە نوسانی ئامانجی گریمانەیی 12 لەسەد، h یەکسانە بە 29.41 لەسەد.",
+      "هەنگاوی 3، بەراورد لەگەڵ ڕێکەوتەکانی پێشوو: بە VIXی 23.25 لە 11ی کانوونی یەکەم، h یەکسانە بە 48.39 لەسەد و بە VIXی یەک مانگ لەمەوبەر، 66.56 لەسەد بوو. واتە ڕێساکە لە لووتکەی پەستاندا دوو هێندەی پۆشینی ئەمڕۆی دەپاراست و بە ئارامبوونەوەی بازاڕ، زۆربەی پۆشینەکەی ئازاد کردووە.",
+      "هەنگاوی 4، قەبارەی دۆلاری: بۆ پۆرتفۆلیۆی گریمانەیی 1000000 دۆلاری، پۆشینی ئەمڕۆ بەرامبەرە بە 294100 دۆلار فرۆشتنی داهاتووی پێوەرە؛ بە S&P 500 لەسەر 7349.16، ئەمە بەرامبەرە بە نزیکەی 40.02 یەکەی پێوەرە.",
+      "هەنگاوی 5، مەودای چاوەڕوانکراوی یەک مانگە: نوسانی ساڵانەی 17 لەسەد دابەشکردنی بەسەر ڕەگی 12 (نزیکەی 3.4641) واتە نزیکەی 4.907 لەسەد لە مانگێکدا؛ لەسەر 7349.16 یەکە، یەک لادانی پێوانەیی نزیکەی 360.6 یەکەیە.",
+      "هەنگاوی 6، جێبەجێکردنی پلەبەندی: قووڵایی 1.5 ملیۆن دۆلاری تەنها 21.43 لەسەدی ئاستی پەستانی 7 میلیۆنییە؛ بۆیە گۆڕانی 19 یەکەی لەسەدیی ڕێژەی پۆشین لە 48.39 بۆ 29.41 باشترە لە چەند هەنگاوێکدا ئەنجام بدرێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵانەیەک کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "ئاماژەی پێشوەختەش هەڵەی هەیە: VIX چاوەڕوانیی مەترسی-بێلایەنە و پاداشتی مەترسیی تێدایە؛ نزمبوونی گەرەنتیی ئارامی نییە، هەروەک چۆن لە ساڵی ڕابردوودا VIX سەرەڕای دابەزینی مانگانە هێشتا بەرزترە لە ساڵی پێشوو.",
+      "تێچووی ڕێکخستنی دووبارە و مەترسیی بنەمای داهاتوو دەکرێت سوودی ڕێساکە بخوات؛ ئاستی کەمترین گۆڕان (بۆ نموونە تەنها کاتێک h زیاتر لە چەند یەکەی لەسەد دەگۆڕێت) پێویستە. ئەنجامی مۆدێلە ڕژێم-گۆڕەکانیش لە ناو-نموونەدا باشتر لە دەر-نموونەدا دەردەکەون.",
+      "ئامانجی ئەم چوارچێوەیە بەڕێوەبردنی مەترسییە و هیچ کام لە ژمارەکانی سەرەوە پێشبینیکردنی ئاڕاستەی پێوەرە نییە. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێسای ڕێژەی پۆشین و نوسانی ئامانج پێش چوونە ناو بازاڕەوە نووسراوە.",
+    "VIX، لاریی پێکهاتەی کاتی و مەودای نوسانی ناچاری و ڕاستەقینە هەموو ڕۆژێک تۆمار دەکرێت.",
+    "کەمترین گۆڕانی پێویست بۆ ڕێکخستنی ڕێژەی پۆشین دیاری کراوە.",
+    "قووڵایی بازاڕ پێش ڕێکخستنە گەورەکان پشکنینی بۆ دەکرێت و جێبەجێکردنەکە پلەبەندی دەبێت.",
+    "کارایی ڕێساکە دەر-نموونە و بە تێچووی مامەڵەیی تاقی کراوەتەوە."
+   ],
+   "mistakes": [
+    "پۆشینکردن دوای بازدانی VIX، واتە کڕینی بیمە بە گرانترین نرخ.",
+    "بەرامبەر دانانی لاریی بەرزبووەوەی VIX لەگەڵ پێشبینیکردنی بەرزبوونی نوسان.",
+    "لابردنی تەواوی پۆشین تەنها لەبەر ئەوەی VIX لە یەک مانگدا نیوە بووەتەوە.",
+    "بێئاگایی لە تێچووی کاریگەریی نرخ لە بازاڕی کەمقووڵدا."
+   ],
+   "terms": [
+    [
+     "Implied Volatility",
+     "نوسانێک کە لە نرخی ئۆپشن دەرهێنراوە و چاوەڕوانیی بازاڕ بۆ داهاتوو نیشان دەدات."
+    ],
+    [
+     "Variance Risk Premium",
+     "مەودای گۆڕانکاریی ناچاری و ڕاستەقینە؛ بەهای بیمەی نوسان لە بازاڕدا."
+    ],
+    [
+     "VIX Term Structure",
+     "چەماوەی نرخی VIX بۆ وادە جیاوازەکان؛ لارییەکەی زانیاریی پاداشتی مەترسیی تێدایە."
+    ],
+    [
+     "Volatility Targeting",
+     "ڕێکخستنی قەبارەی مەترسیی پۆرتفۆلیۆ بە جۆرێک کە نوسانی چاوەڕوانکراو نزیک بە ئامانجێکی جێگیر بمێنێتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2190,5 +2368,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:48+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:53+00:00"
+  }
  }
 }

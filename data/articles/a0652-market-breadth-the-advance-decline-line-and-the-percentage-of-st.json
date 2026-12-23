@@ -372,6 +372,172 @@
      "شاخص جمع مک‌کللن؛ سنجهٔ تجمعی پهنا بر پایهٔ تفاضل پیشروی و پسروی."
     ]
    ]
+  },
+  "en": {
+   "title": "Market Breadth: Advance-Decline Line and Percentage of Stocks Above the 200-Day Moving Average",
+   "dek": "Understand why an index at a high may be carried by a small number of stocks, and how to measure true market participation step-by-step using the Advance-Decline Line and the percentage of stocks above the 200-day moving average.",
+   "sections": [
+    {
+     "h": "Context: Index at a high, majority of stocks lagging",
+     "t": [
+      "The latest site record shows the S&P 500 at 7349.16 with a weekly gain of 5.22% and the Nasdaq 100 at 27897.92 with a weekly gain of 7.5%, while the Russell 2000 rose 2.87% in the same week. Market-cap weighted indices are outperforming small-cap stocks.",
+      "Below the index level, the picture is different: in the past week, only 273 members of the S&P 500 rose and 225 fell; on Tuesday, only 77 stocks were positive. The ratio of the equal-weighted index to the market-cap weighted index reached 1.189, the lowest level since November 13, and since the beginning of the quarter, the equal-weighted index has risen 3.4% while the market-cap weighted index has fallen 4.6%.",
+      "Weight concentration explains this gap: three stocks, NVIDIA, Apple, and Microsoft, have reached 21% of the S&P 500, nearly double the previous record of 13% in the 1980s. Capital flows reinforce this: in 2026, for every $1 of inflow into small-cap funds, $41 went into large-cap stocks."
+     ]
+    },
+    {
+     "h": "Concept: Two breadth metrics and what each tells us",
+     "t": [
+      "Market Breadth indicates what portion of stocks are participating in an index's movement. The Advance-Decline Line is the cumulative sum of \"number of advancing stocks minus number of declining stocks\" in each period. This line does not care about the weight of a stock; each stock has one vote.",
+      "The second metric is the percentage of stocks above the 200-day moving average. Instead of today's direction, this number counts the long-term trend status of each stock. If the index is at a high but this percentage remains low, the uptrend is carried by a small number of stocks; this is known as \"Breadth Divergence.\"",
+      "“A moving average is a memory of any length you choose; choosing its period means choosing how much of the market's past you will judge it by.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Moving averages and trends over a century",
+     "t": [
+      "Brock, Lakonishok, and LeBaron tested moving average rules on the Dow Jones index from 1897 to 1986 using the bootstrap method and found that buy signals consistently had higher returns and lower volatility than sell signals, and returns after sell signals were negative. The \"percentage above 200-day moving average\" metric effectively translates this rule into the language of stock counting.",
+      "Moskowitz, Ooi, and Pedersen documented the phenomenon of Time Series Momentum across a wide range of assets, and Hurst, Ooi, and Pedersen showed that trend following has been consistently profitable over the last 137 years.",
+      "This same research provides a direct warning for reading breadth: when correlations are high, there are fewer truly distinct trends to bet on. A market where a few large stocks pull the index is statistically a market with few \"independent trends.\""
+     ]
+    },
+    {
+     "h": "Analytical framework: Reading price, the A/D line, and the percentage above the average simultaneously",
+     "t": [
+      "Confirmation: The index hits a new high and the A/D line also hits a new high; participation is broad.",
+      "Divergence: The index hits a new high but the A/D line is below the previous high and the percentage of stocks above the 200-day moving average remains below half; the trend depends on a few large names.",
+      "Comparing markets: The percentage above the 200-day moving average for the S&P 500 is 53.2, for the NYSE is 32.8, and for the Nasdaq is 27.1; the broader and smaller index has weaker breadth.",
+      "Read the equal-weighted to market-cap weighted ratio alongside these two; a decline in this ratio means the average stock is lagging the index."
+     ]
+    },
+    {
+     "h": "Example using today's data: Step-by-step calculation of last week's breadth",
+     "t": [
+      "Step 1, net weekly advance: 273 minus 225 equals 48; meaning the weekly A/D line rose 48 units. The share of advancing stocks out of total moving stocks was 54.82%.",
+      "Step 2, Friday: 402 positive stocks against 95 negative stocks, meaning a net of 307 and an advance-decline ratio of 4.23. However, the McClellan Summation index fell 243 units in the week, reaching -536 from -293; one strong day did not compensate for the week's accumulation of weakness.",
+      "Step 3, counting above the 200-day moving average in a hypothetical population of 500 stocks: 53.2% means about 266 stocks. The gap of this percentage between the S&P 500 and the Nasdaq is 26.1 percentage points.",
+      "Step 4, equal-weighted and market-cap weighted gap: The ratio reached 1.189 from 1.212, meaning a -1.90% change in one week; and since the beginning of the quarter, the performance difference between the two indices is 8.0 percentage points. Meanwhile, the weekly return difference between the S&P 500 and the Russell 2000 was 2.35 percentage points."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Breadth divergence can last for months; this metric does not provide precise timing and is not a sufficient reason for any decision on its own. The warning of the low percentage of stocks above the 50-day moving average, which reached 25% in Mehr, did not mean an immediate crash.",
+      "The A/D line is sensitive to the composition of the population: illiquid stocks, funds, and preferred shares in the NYSE list distort the picture; for the S&P 500, use data from the members of that same index.",
+      "When correlations are high and independent trends are few, both breadth and trend signals become less informative; do not adjust risk size based on a single metric. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Plot the A/D line next to the index chart and compare new highs together.",
+    "View the percentage of stocks above the 200-day moving average for several indices (large, broad, technology) simultaneously.",
+    "Record the equal-weighted to market-cap weighted index ratio weekly.",
+    "Include the weight concentration of a few large stocks in interpreting index movement.",
+    "Assess a strong breadth day with cumulative indices such as the McClellan Summation."
+   ],
+   "mistakes": [
+    "Interpreting a new high of the market-cap weighted index as total market strength.",
+    "Using breadth divergence as a precise timing tool.",
+    "Comparing the A/D line of different populations (NYSE with S&P 500) without regard to their composition.",
+    "Ignoring rising correlations which reduce the information of breadth signals."
+   ],
+   "terms": [
+    [
+     "Advance-Decline Line",
+     "Advance-Decline Line; the cumulative sum of the difference between the number of advancing and declining stocks in each period."
+    ],
+    [
+     "Breadth Divergence",
+     "Breadth Divergence; a situation where the index hits a new high but participation metrics do not follow."
+    ],
+    [
+     "McClellan Summation Index",
+     "McClellan Summation Index; a cumulative breadth metric based on the difference between advances and declines."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پانی بازاڕ: هێڵی پێشکەوتن-پاشەکشە و ڕێژەی پشکەکانی سەرووی تێکڕای 200 ڕۆژە",
+   "dek": "تێبگە لەوەی بۆچی پێوەرێک کە لە لووتکەدایە ڕەنگە لەسەر شانی ژمارەیەکی کەم لە پشکەکان بێت، و چۆن بە هێڵی پێشکەوتن-پاشەکشە و ڕێژەی پشکەکانی سەرووی تێکڕای 200 ڕۆژە، بەشداریی ڕاستەقینەی بازاڕ هەنگاو بە هەنگاو هەڵبسەنگێنیت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: پێوەر لە لووتکە، زۆرینەی پشکەکان لە دواوە",
+     "t": [
+      "دواین تۆماری سایت، S&P 500 بە 7349.16 بە گەشەی هەفتانەی 5.22 لەسەد و ناسداک 100 بە 27897.92 بە گەشەی هەفتانەی 7.5 لەسەد نیشان دەدات، لە کاتێکدا ڕاسڵ 2000 لە هەمان هەفتەدا 2.87 لەسەد بەرز بووەتەوە. پێوەرە کێش-قورسەکان لە پشکە بچووکەکان پێشکەوتووترن.",
+      "لە ژێر ئاستی پێوەرەکەدا وێنەکە جیاوازە: لە هەفتەی ڕابردوودا تەنیا 273 پشک لە ئەندامانی S&P 500 بەرز بوونەوە و 225 پشک دابەزین؛ ڕۆژی سێشەممە تەنیا 77 پشک ئەرێنی بوون. ڕێژەی پێوەری هاوکێش بۆ پێوەری کێش-قورس گەیشتە 1.189، نزمترین ئاست لە 13ی نۆڤەمبەرەوە، و لە سەرەتای وەرزەوە پێوەری هاوکێش 3.4 لەسەد بەرز بووەتەوە بەڵام پێوەری کێش-قورس 4.6 لەسەد دابەزیوە.",
+      "چڕبوونەوەی کێش ئەم بۆشاییە ڕوون دەکاتەوە: سێ پشکی ئێنڤیدیا، ئەپڵ و مایکرۆسۆفت گەیشتوونەتە 21 لەسەدی S&P 500، نزیکەی دوو هێندەی تۆماری پێشووی 13 لەسەد لە دەیەی 1980. ڕۆیشتنی سەرمایەش هەمان شت پشتڕاست دەکاتەوە: لە 2026 بەرامبەر هەر 1 دۆلار هاتنەژوورەوە بۆ سندوقەکانی پشکە بچووکەکان، 41 دۆلار بۆ پشکە گەورەکان ڕۆیشتووە."
+     ]
+    },
+    {
+     "h": "چەمک: دوو پێوەری پانی و ئەوەی هەر کامیان چی دەڵێت",
+     "t": [
+      "پانی بازاڕ (Market Breadth) نیشان دەدات چ بەشێک لە پشکەکان لە جووڵەی پێوەرەکەدا بەشدارن. هێڵی پێشکەوتن-پاشەکشە (Advance-Decline Line) کۆی گشتیی «ژمارەی پشکە بەرزبووەکان کەمکردنەوەی ژمارەی پشکە دابەزیوەکان» لە هەر خولێکدایە. ئەم هێڵە گرنگی بە کێشی پشک نادات؛ هەر پشکێک یەک دەنگی هەیە.",
+      "پێوەری دووەم، ڕێژەی پشکەکانی سەرووی تێکڕای جووڵاوی 200 ڕۆژەیە. ئەم ژمارەیە لە جیاتی ئاراستەی ئەمڕۆ، دۆخی ڕەوتی درێژخایەنی هەر پشکێک دەژمێرێت. ئەگەر پێوەر لە لووتکەدا بێت بەڵام ئەم ڕێژەیە نزم بمێنێتەوە، ڕەوتی بەرزبوونەوە لەسەر شانی ژمارەیەکی کەم لە پشکەکانە؛ بە دەستەواژە «جیاوازیی پانی» (Breadth Divergence).",
+      "«مووینگ ئەڤرێج یادەوەرییەکە بە درێژییەکی دڵخواز؛ هەڵبژاردنی ماوەکەی واتە هەڵبژاردنی ئەوەی بازاڕ بە چەند لە ڕابردووەکەی دادوەری بکەیت.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: تێکڕای جووڵاو و ڕەوت لە تێپەڕبوونی سەدەیەکدا",
+     "t": [
+      "براک، لاکۆنیشوک و لبارۆن بنەماکانی تێکڕای جووڵاویان لەسەر پێوەری داوجۆنز لە 1897 تا 1986 بە ڕێگەی بۆتستراپ تاقی کردەوە و بۆیان دەرکەوت ئاماژەکانی کڕین بە شێوەیەکی بەردەوام قازانجی زیاتر و نائارامیی کەمتریان لە ئاماژەکانی فرۆشتن هەبووە و قازانج دوای ئاماژەکانی فرۆشتن نەرێنی بووە. پێوەری «ڕێژەی سەرووی تێکڕای 200 ڕۆژە» لە ڕاستیدا هەمان بنەما بۆ زمانی ژماردنی پشکەکان وەردەگێڕێت.",
+      "مۆسکۆڤیتز، ئۆی و پادرسن دیاردەی مۆمێنتۆمی زنجیرەی کاتی (Time Series Momentum)یان لە تۆرێکی بەرفراوانی داراییەکاندا بەڵگەدار کرد، و هێرست، ئۆی و پادرسن نیشانیان دا ڕەوتگرتن لە 137 ساڵی ڕابردوودا بە شێوەیەکی بەردەوام قازانج بەخش بووە.",
+      "هەمان توێژینەوە هۆشدارییەکی ڕاستەوخۆی بۆ خوێندنەوەی پانی هەیە: کاتێک پەیوەندییەکان بەرزن، ڕەوتی بەڕاستی جیاواز بۆ بەستنی گرەو کەمتر هەیە. بازاڕێک کە تێیدا چەند پشکێکی گەورە پێوەرەکە ڕادەکێشن، لە ڕووی ئامارییەوە بازاڕێکە بە «ڕەوتی سەربەخۆ»ی کەم."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: خوێندنەوەی هاوکاتی نرخ، هێڵی A/D و ڕێژەی سەرووی تێکڕا",
+     "t": [
+      "پشتڕاستکردنەوە: پێوەر لووتکەی نوێ تۆمار دەکات و هێڵی A/Dش لووتکەی نوێ تۆمار دەکات؛ بەشداری بەرفراوانە.",
+      "جیاوازی: پێوەر لووتکەی نوێ تۆمار دەکات بەڵام هێڵی A/D لە خوار لووتکەی پێشووەوەیە و ڕێژەی پشکەکانی سەرووی تێکڕای 200 ڕۆژە لە ژێر نیوەدا دەمێنێتەوە؛ ڕەوتەکە بەستراوەتەوە بە چەند ناوێکی گەورە.",
+      "بەراوردکردنی بازاڕەکان: ڕێژەی سەرووی تێکڕای 200 ڕۆژە بۆ S&P 500 بەرامبەر 53.2، بۆ NYSE بەرامبەر 32.8 و بۆ ناسداک 27.1ە؛ پێوەری بەرفراوانتر و بچووکتر، پانییەکی لاوازتری هەیە.",
+      "ڕێژەی هاوکێش بۆ کێش-قورس لە تەنیشت ئەم دووانە بخوێنەرەوە؛ دابەزینی ئەم ڕێژەیە واتە پشکی مامناوەند لە پێوەرەکە دوا دەکەوێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ژماردنی هەنگاو بە هەنگاوی پانیی هەفتەی ڕابردوو",
+     "t": [
+      "هەنگاوی 1، پوختەی پێشکەوتنی هەفتانە: 273 کەمکردنەوەی 225 بەرامبەر 48ە؛ واتە هێڵی A/Dی هەفتانە 48 یەکە بەرز بووەوە. پشکی پشکە بەرزبووەکان لە کۆی پشکە جووڵاوەکان 54.82 لەسەد بووە.",
+      "هەنگاوی 2، ڕۆژی هەینی: 402 پشکی ئەرێنی بەرامبەر 95 پشکی نەرێنی، واتە پوختەی 307 و ڕێژەی پێشکەوتن بۆ پاشەکشە 4.23. لەگەڵ ئەوەشدا پێوەری McClellan Summation لە هەفتەکەدا 243 یەکە دابەزی و لە −293 گەیشتە −536؛ ڕۆژێکی بەهێز، کەڵەکەبوونی لاوازیی هەفتەکەی قەرەبوو نەکردووەتەوە.",
+      "هەنگاوی 3، ژماردنی سەرووی تێکڕای 200 ڕۆژە لە کۆمەڵگەیەکی گریمانەیی 500 پشکیدا: 53.2 لەسەد واتە نزیکەی 266 پشک. بۆشایی ئەم ڕێژەیە لە نێوان S&P 500 و ناسداک 26.1 یەکەی ڕێژەییە.",
+      "هەنگاوی 4، بۆشایی هاوکێش و کێش-قورس: ڕێژەکە لە 1.212 گەیشتە 1.189، واتە گۆڕانێکی -1.90 لەسەدی لە هەفتەیەکدا؛ و لە سەرەتای وەرزەوە جیاوازیی ئەنجامی دوو پێوەرەکە 8.0 یەکەی ڕێژەییە. لە هەمان کاتدا جیاوازیی قازانجی هەفتانەی S&P 500 و ڕاسڵ 2000 بەرامبەر 2.35 یەکەی ڕێژەیی بووە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "جیاوازیی پانی دەکرێت مانگان بەردەوام بێت؛ ئەم پێوەرە کاتدیاریکردنی ورد نادات و بە تەنیا هۆکارێکی تەواو نییە بۆ هیچ بڕیارێک. هۆشداریی ڕێژەی نزمی پشکەکانی سەرووی تێکڕای 50 ڕۆژە، کە لە ڕەزبەردا گەیشتبووە 25 لەسەد، بە واتای داڕمانی دەستبەجێ نەبوو.",
+      "هێڵی A/D بە پێکهاتەی کۆمەڵگە هەستیارە: پشکە کەم-نەختینەکان، سندوقەکان و قەرزە پێشینەکان لە لیستی NYSE وێنەکە تێک دەدەن؛ بۆ S&P 500 لە داتای ئەندامانی هەمان پێوەر کەڵک وەربگرە.",
+      "کاتێک پەیوەندییەکان بەرز و ڕەوتە سەربەخۆکان کەم بن، ئاماژەکانی پانی و ڕەوت هەردووکیان کەم-زانیاریتر دەبن؛ قەبارەی مەترسی لەسەر بنەمای یەک پێوەر ڕێک مەخە. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "هێڵی A/D لە تەنیشت نەخشەی پێوەرەکە بکێشە و لووتکە نوێیەکان بە یەکەوە بەراورد بکە.",
+    "ڕێژەی پشکەکانی سەرووی تێکڕای 200 ڕۆژە بۆ چەند پێوەرێک (گەورە، بەرفراوان، تەکنەلۆژیا) بە هاوکات ببینە.",
+    "ڕێژەی پێوەری هاوکێش بۆ کێش-قورس بە هەفتانە تۆمار بکە.",
+    "چڕبوونەوەی کێشی چەند پشکێکی گەورە لە لێکدانەوەی جووڵەی پێوەرەکەدا لەبەرچاو بگرە.",
+    "ڕۆژێکی پانیی بەهێز بە پێوەرە کەڵەکەبووەکان وەک McClellan Summation هەڵبسەنگێنە."
+   ],
+   "mistakes": [
+    "لێکدانەوەی لووتکەی نوێی پێوەری کێش-قورس وەک هێزی کۆی بازاڕ.",
+    "کەڵک وەرگرتن لە جیاوازیی پانی وەک ئامرازێکی کاتدیاریکردنی ورد.",
+    "بەراوردکردنی هێڵی A/Dی کۆمەڵگە جیاوازەکان (NYSE لەگەڵ S&P 500) بەبێ سەرنجدان بە پێکهاتەکەیان.",
+    "پشتگوێخستنی بەرزبوونەوەی پەیوەندییەکان کە زانیاریی ئاماژەکانی پانی کەم دەکاتەوە."
+   ],
+   "terms": [
+    [
+     "Advance-Decline Line",
+     "هێڵی پێشکەوتن-پاشەکشە؛ کۆی گشتیی جیاوازیی ژمارەی پشکە بەرزبووەکان و دابەزیوەکان لە هەر خولێکدا."
+    ],
+    [
+     "Breadth Divergence",
+     "جیاوازیی پانی؛ دۆخێک کە پێوەر لووتکەی نوێ تۆمار دەکات بەڵام پێوەرەکانی بەشداری هاوکاری ناکەن."
+    ],
+    [
+     "McClellan Summation Index",
+     "پێوەری کۆی مەکلێلان؛ پێوەری کەڵەکەبووی پانی لەسەر بنەمای جیاوازیی پێشکەوتن و پاشەکشە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2073,5 +2239,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:50+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:55+00:00"
+  }
  }
 }

@@ -427,6 +427,180 @@
      "بازده بدون ریسکی که سرمایه‌گذار با تابع مطلوبیت مشخص آن را هم‌ارز پرتفوی پرریسک می‌داند؛ یکی از سه معیار مقایسه در مقالهٔ دمیگل."
     ]
    ]
+  },
+  "en": {
+   "title": "Simple 1/N Diversification versus Optimization: Findings by DeMiguel et al.",
+   "dek": "Understand why in the out-of-sample test by DeMiguel, Garlappi, and Uppal, none of the 14 optimization models consistently outperformed the 1/N equal-weighting, how this finding holds up against the critique by Kritzman et al., and how to quantify the cost of estimation error on today's market data.",
+   "sections": [
+    {
+     "h": "Context: Inputs that halved in one month",
+     "t": [
+      "According to site records, the VIX index closed at 17.0 on December 21, and its one-month change was -52.63%. If we reconstruct the level from a month ago using these two figures, we get approximately 35.89; meaning the implied variance of US stocks has shrunk by about 4.46 times in one month. An optimizer building a covariance matrix from the last few weeks is standing on slippery ground.",
+      "Expected returns are no better. In the week ending December 18, the technology sector (XLK) grew by 7.32% and the consumer discretionary sector (XLY) by only 0.87%, while the S&P 500 (SPY) rose 2.22%. The short window in which such dispersion is recorded produces a \"mean return\" for the optimizer, not knowledge about the future.",
+      "This is the question of this article: When mean and covariance must be estimated from limited data, is mean-variance optimization truly better than a simple, equal division of capital?"
+     ]
+    },
+    {
+     "h": "Concept: Theoretical optimum versus estimated optimum",
+     "t": [
+      "The 1/N (equal-weight) rule gives each of the N assets an equal share and requires no estimate of returns or covariance. In contrast, the Markowitz mean-variance portfolio constructs weights from the vector of mean returns and the inverse of the covariance matrix. If these parameters were known precisely, optimization would be better by definition; the problem is that they are estimated and contain errors.",
+      "Michaud (1989) called this the \"optimization enigma\": the optimizer tends to maximize the impact of input errors, and its unconstrained version may produce a result worse than equal weighting. Best and Grauer (1991) showed that efficient portfolio weights are highly sensitive to changes in means, and a small increase in the mean of just one asset can exclude half of the securities from the portfolio.",
+      "“A flawless backtest reveals its maker's wishes more than it reveals the future.” This sentence by Omid Dabbaghchi Mokri applies precisely to in-sample optimization: weights that are perfect on the past have often merely preserved the noise of that same past."
+     ]
+    },
+    {
+     "h": "Research Evidence: 14 models, seven datasets, and one simple benchmark",
+     "t": [
+      "DeMiguel, Garlappi, and Uppal (2009, Review of Financial Studies) tested 14 models on seven empirical datasets, and none were consistently better than 1/N in terms of Sharpe ratio, certainty-equivalent return, or portfolio turnover. Their conclusion is that out-of-sample, the benefit of optimal diversification is neutralized by estimation error. According to their estimates, the estimation window required for the mean-variance strategy to outperform is about 3000 months for 25 assets and about 6000 months for 50 assets.",
+      "Kritzman, Page, and Turkington (2010, Financial Analysts Journal) responded with 13 datasets including 1,028 series and over 50,000 optimal portfolios, arguing that the superiority of 1/N stems primarily from reliance on short, rolling samples to estimate expected returns; with longer samples or even simple but reasonable assumptions, optimization regains its value.",
+      "Jagannathan and Ma (2003) showed that a non-negative weight constraint reduces the risk of the estimated optimal portfolio, and Lopez de Prado (2016) obtained lower out-of-sample variance than the classical optimizer using the HRP method in a Monte Carlo simulation. The common conclusion of this literature: the problem is not the idea of optimization itself, but the quality of the inputs and the degree of freedom of the optimizer."
+     ]
+    },
+    {
+     "h": "Analytical Framework: When 1/N is a tougher benchmark",
+     "t": [
+      "Measure the parameter-to-data ratio: There are N assets, N means, and N(N+1)/2 covariances. The closer this number is to the number of observations, the more likely the superiority of 1/N.",
+      "Identify the origin of expected returns: If it is only the historical mean of a short window, according to the critique by Kritzman et al., this input is the weakest link, not the algorithm.",
+      "Limit the optimizer's freedom: Non-negative constraints, weight caps, or methods like HRP are a form of implicit shrinkage toward balanced weights.",
+      "Always report the result alongside 1/N and measure the difference in Sharpe ratios against their own estimation error, not the raw number."
+     ]
+    },
+    {
+     "h": "Example on today's data: Three-asset basket and mean error",
+     "t": [
+      "Step 1, equal-weight basket: Consider the S&P 500, Nasdaq 100, and gold with a one-third weight. According to site records, their one-year change is 8.48, 11.51, and -17.78 percent; the 1/N basket return is about 0.74 percent. This same basket has had a return of about 3.41 percent in the last month with changes of 2.42, 5.21, and 2.61 percent.",
+      "Step 2, detectability of means: An optimizer that takes the one-year mean as input prefers Nasdaq over S&P 500 because their gap is 3.03 percentage points. However, with a hypothetical annual volatility of 20 percent and even 25 years of data, the standard error of the annual mean is 20 divided by the square root of 25, which is 4 percentage points, and the 95% confidence interval has a width of about 7.84 percentage points on each side. The 3.03 gap is lost within this noise.",
+      "Step 3, dimensions of the problem: For 25 assets, 25 means and 325 covariances, meaning 350 parameters must be estimated. The 3000-month window that DeMiguel et al. deemed necessary is equal to 250 years, and for 50 assets, 6000 months, which is 500 years.",
+      "Step 4, Sharpe ratio error: Lo (2002) showed that the annual Sharpe ratio of a fund can be overestimated by up to 65 percent. If an optimization reports a hypothetical Sharpe ratio of 1.0 on a backtest, in the worst case, this report is consistent with a true value of about 0.61; a difference not sufficient to discard 1/N."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "1/N is not without risk: Equal weight among assets with very different volatility does not divide risk equally. In the example basket, gold's share in the -17.78 percent one-year loss has determined the bulk of the result.",
+      "The finding by DeMiguel et al. is about optimization with sample inputs, not every optimization; as Kritzman et al. showed, with long-term and reasonable inputs, the result can be reversed.",
+      "After volatility spikes like the -52.63 percent change in VIX in one month, full rebalancing of weights based on a short window introduces estimation error directly into the portfolio. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have compared the number of estimated parameters with the number of observations.",
+    "I have explicitly written the origin of expected returns (short-term historical, long-term, or model).",
+    "I have reported the optimization result alongside the 1/N portfolio and the portfolio with a non-negative constraint.",
+    "I have measured the difference in Sharpe ratios against their estimation error.",
+    "I have tested the sensitivity of weights to a small change in a mean."
+   ],
+   "mistakes": [
+    "Direct use of the mean return of the last year as the expected return.",
+    "Unconstrained optimization and acceptance of extreme and negative weights.",
+    "Drawing conclusions from an in-sample backtest without comparison to a simple benchmark.",
+    "Absolute interpretation of the DeMiguel article as \"optimization is always useless.\""
+   ],
+   "terms": [
+    [
+     "Naive Diversification (1/N)",
+     "Equal division of capital among N assets without estimating returns or covariance; the main benchmark in the DeMiguel et al. test."
+    ],
+    [
+     "Estimation Error",
+     "The distance of the estimated parameter from the true value; the mean-variance optimizer magnifies it."
+    ],
+    [
+     "Out-of-Sample",
+     "Evaluating weights on data that was not used in the estimation."
+    ],
+    [
+     "Certainty-Equivalent Return",
+     "The risk-free return that an investor with a specific utility function considers equivalent to a risky portfolio; one of the three comparison criteria in the DeMiguel article."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "فرەچەشنکردنی سادەی 1/N بەرامبەر بە بەهێزکردن: دۆزینەوەکانی DeMiguel و هاوکارانی",
+   "dek": "تێبگە لەوەی بۆچی لە تاقیکردنەوەی دەرەکیی نموونەیی دمیگل، گارلاپی و ئۆپال، هیچ کام لە 14 مۆدێلی بەهێزکردن بە شێوەیەکی جێگیر لە کێشی یەکسانی 1/N باشتر نەبوون، ئەم دۆزینەوەیە بەرامبەر بە ڕەخنەی کریتزمن و هاوکارانی تا چەند دەمێنێتەوە و چۆن دەکرێت تێچووی هەڵەی خەمڵاندن لەسەر داتای ئەمڕۆی بازاڕ بە ژمارە دەرببڕدرێت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ئەو داتایانەی کە لە یەک مانگدا نیوە بوون",
+     "t": [
+      "بەپێی تۆماری ماڵپەڕەکە، پێوەرەی VIX لە 21ی کانوونی یەکەم لەسەر 17.0 داخرا و گۆڕانی یەک مانگەی -52.63٪ بوو. ئەگەر ئاستی مانگێک لەمەوبەر لەم دوو ژمارەیە دروست بکەینەوە، نزیکەی 35.89 بەدەست دێت؛ واتە گۆڕانکاریی ناڕاستەوخۆی پشکەکانی ئەمریکا لە یەک مانگدا نزیکەی 4.46 هێندە بچووک بووەتەوە. بەهێزکەرێک کە ماتریکسی کۆڤاریانس لە چەند هەفتەی ڕابردوو دروست بکات، لەسەر زەوییەکی خلیسک وەستاوە.",
+      "قازانجی چاوەڕوانکراویش دۆخیان لەوە باشتر نییە. لە هەفتەی کۆتاییهاتوو بە 18ی کانوونی یەکەم، کەرتی تەکنەلۆژیا (XLK) 7.32٪ و کەرتی کاڵای بەکاربەری هەڵبژێردراو (XLY) تەنها 0.87٪ گەشەی کرد، لە کاتێکدا S&P 500 (SPY) 2.22٪ بەرز بووەوە. پەنجەرەی کورت کە تێیدا ئەم جیاوازییە تۆمار کراوە، بۆ بەهێزکەر «تێکڕای قازانج» بەرهەم دەهێنێت، نەک زانیاری دەربارەی داهاتوو.",
+      "پرسیاری ئەم وتارە هەر ئەمەیە: کاتێک تێکڕا و کۆڤاریانس دەبێت لە داتای سنووردارەوە خەمڵێنرێن، ئایا بەهێزکردنی تێکڕا-گۆڕانکاری بەڕاستی لە دابەشکردنی سادە و یەکسانی سەرمایە باشترە؟"
+     ]
+    },
+    {
+     "h": "چەمک: بەهێزیی تیۆری بەرامبەر بە بەهێزیی خەمڵێنراو",
+     "t": [
+      "یاسای 1/N (کێشی یەکسان) بە هەر یەک لە N داراییەکە پشکی یەکسان دەدات و پێویستی بە هیچ خەمڵاندنێکی قازانج یان کۆڤاریانس نییە. لە بەرامبەردا، پۆرتفۆلیۆی تێکڕا-گۆڕانکاریی مارکۆڤیتز کێشەکان لە ڤێکتۆری تێکڕای قازانج و پێچەوانەی ماتریکسی کۆڤاریانس دروست دەکات. ئەگەر ئەم پارامێترانە بە وردی دیار بوونایە، بەهێزکردن بە پێناسە باشتر دەبوو؛ کێشەکە ئەوەیە کە ئەوان خەمڵێنراون و هەڵەیان تێدایە.",
+      "میشۆ (Michaud) لە 1989 ئەم کێشەیەی بە «مەتەڵی بەهێزکردن» ناوبرد: بەهێزکەر ئارەزووی ئەوەی هەیە کاریگەریی هەڵەکانی داتا بەرز بکاتەوە و وەشانی بێ سنووری ئەو ڕەنگە ئەنجامێکی خراپتر لە کێشکردنی یەکسان بدات. بەست و گراوەر (1991) نیشانیان دا کە کێشەکانی پۆرتفۆلیۆی کارا بەرامبەر بە گۆڕانی تێکڕاکان زۆر هەستیارن و زیادبوونێکی کەم لە تێکڕای تەنها یەک دارایی دەتوانێت نیوەی پشکەکان لە پۆرتفۆلیۆکە دەربکات.",
+      "«باکتێستی بێکەموکوڕی زیاتر لەوەی داهاتوو پیشان بدات، ئاواتی دروستکەرەکەی پیشان دەدات.» ئەم ڕستەیە لە ئومێد دەباغچی مکری بە وردی دەربارەی بەهێزکردنی ناو-نموونەیی ڕاستە: ئەو کێشانەی کە لەسەر ڕابردوو بێ کەم و کوڕین، زۆرجار تەنها ژاوەژاوی هەمان ڕابردوویان پاراستووە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: 14 مۆدێل، حەوت کۆمەڵە داتا و یەک پێوەری سادە",
+     "t": [
+      "دمیگل، گارلاپی و ئۆپال (2009، Review of Financial Studies) 14 مۆدێلیان لەسەر حەوت کۆمەڵە داتای ئەزموونی تاقی کردەوە و هیچ کامیان لە ڕووی ڕێژەی شارپ، قازانجی هاوتای دڵنیا یان سووڕی مامەڵەکان بە شێوەیەکی جێگیر لە 1/N باشتر نەبوون. کۆتاییهێنانەکەیان ئەوەیە کە لە دەرەوەی نموونەدا، سوودی فرەچەشنکردنی بەهێز بە هۆی هەڵەی خەمڵاندنەوە پووچەڵ دەبێتەوە. بەپێی خەمڵاندنی ئەوان، پەنجەرەی خەمڵاندنی پێویست بۆ پێشکەوتنی ستراتیژیی تێکڕا-گۆڕانکاریی نموونەیی نزیکەی 3000 مانگە بۆ 25 دارایی و نزیکەی 6000 مانگە بۆ 50 دارایی.",
+      "کریتزمن، پیج و ترکینگتۆن (2010، Financial Analysts Journal) بە 13 کۆمەڵە داتا کە 1,028 زنجیرە و زیاتر لە 50,000 پۆرتفۆلیۆی بەهێزی لەخۆ دەگرت، وەڵامیان دایەوە کە پێشکەوتنی 1/N زیاتر لە پشت بەستن بە نموونەی کورت و خولاوە بۆ خەمڵاندنی قازانجی چاوەڕوانکراو دێت؛ بە نموونەی درێژتر یان تەنانەت گریمانەی سادە بەڵام گونجاو، بەهێزکردن دیسانەوە بەها پەیدا دەکات.",
+      "جاگاناتان و ما (2003) نیشانیان دا کە مەرجی کێشی نەرێنی نەبوو، مەترسیی پۆرتفۆلیۆی بەهێزی خەمڵێنراو کەمدەکاتەوە، و لۆپێز دی پرادۆ (2016) بە ڕێگەی HRP لە شێوەکاریی مۆنت کارلۆ، گۆڕانکاریی دەرەکیی نموونەیی کەمتری لە بەهێزکەری کلاسیک وەرگرت. ئەنجامی هاوبەشی ئەم ئەدەبیاتە: کێشەکە لە خودی بیرۆکەی بەهێزکردن نییە، لە کوالێتیی داتا و ڕادەی ئازادیی بەهێزکەرەکەدایە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: کەی 1/N پێوەرێکی سەختترە",
+     "t": [
+      "ڕێژەی پارامێتر بە داتا بپێوە: N دارایی، N تێکڕا و N(N+1)/2 کۆڤاریانسی هەیە. هەرچەند ئەم ژمارەیە لە ژمارەی بینینەکان نزیکتر بێت، پێشکەوتنی 1/N ئەگەرێکی زیاتری هەیە.",
+      "سەرچاوەی قازانجی چاوەڕوانکراو دیاری بکە: ئەگەر تەنها تێکڕای مێژوویی پەنجەرەی کورتە، بەپێی ڕەخنەی کریتزمن و هاوکارانی، ئەم داتایە لاوازترین ئەڵقەیە، نەک ئەلگۆریتمەکە.",
+      "ئازادیی بەهێزکەر سنووردار بکە: مەرجی نەرێنی نەبوو، سەقفی کێش یان ڕێگەکانی وەک HRP جۆرێکە لە گرژبوونی ناڕاستەوخۆ بەرەو کێشی هاوسەنگ.",
+      "ئەنجامەکە هەمیشە لە تەنیشت 1/N ڕاپۆرت بکە و جیاوازیی ڕێژەی شارپەکان لەگەڵ هەڵەی خەمڵاندنی خۆیان بپێوە، نەک بە ژمارەی خاو."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: سەبەتەی سێ دارایی و هەڵەی تێکڕا",
+     "t": [
+      "هەنگاوی 1، سەبەتەی کێشی یەکسان: S&P 500، نەزداک 100 و زێڕ بە کێشی یەک لەسەر سێ لەبەرچاو بگرە. بەپێی تۆماری ماڵپەڕەکە، گۆڕانی یەک ساڵەیان 8.48، 11.51 و -17.78٪ە؛ قازانجی سەبەتەی 1/N نزیکەی 0.74٪ دەبێت. هەمان سەبەتە لە یەک مانگی ڕابردوودا بە گۆڕانی 2.42، 5.21 و 2.61٪ نزیکەی 3.41٪ قازانجی هەبووە.",
+      "هەنگاوی 2، دیاریکردنی تێکڕاکان: بەهێزکەرێک کە تێکڕای یەک ساڵ وەک داتا وەربگرێت، نەزداک لەسەر S&P 500 هەڵدەبژێرێت، چونکە مەودای نێوانیان 3.03 یەکەی سەدییە. بەڵام بە لەرزینی ساڵانەی گریمانەیی 20٪ و تەنانەت 25 ساڵ داتا، هەڵەی ستانداردی تێکڕای ساڵانە 20 دابەش بە ڕەگی دووجای 25، واتە 4 یەکەی سەدییە و مەودای دڵنیایی 95٪ نزیکەی 7.84 یەکەی سەدی لە هەر لایەکدا پانایی هەیە. مەودای 3.03 لەناو هەمان ژاوەژاودا ون دەبێت.",
+      "هەنگاوی 3، قەبارەی کێشەکە: بۆ 25 دارایی، 25 تێکڕا و 325 کۆڤاریانس، واتە 350 پارامێتر دەبێت خەمڵێنرێن. پەنجەرەی 3000 مانگەی کە دمیگل و هاوکارانی بە پێویستیان زانی، یەکسانە بە 250 ساڵ و بۆ 50 دارایی 6000 مانگ، واتە 500 ساڵ.",
+      "هەنگاوی 4، هەڵەی ڕێژەی شارپ: لۆ (2002) نیشانی دا ڕێژەی شارپی ساڵانەی سندوقێک دەکرێت تا 65٪ زیاتر لە ڕاستی خەمڵێنرێت. ئەگەر بەهێزکردن لەسەر بک-تێست ڕێژەی شارپی گریمانەیی 1.0 ڕاپۆرت بکات، لە خراپترین حاڵەتدا ئەم ڕاپۆرتە لەگەڵ بڕی ڕاستەقینەی نزیکەی 0.61 گونجاوە؛ جیاوازییەک کە بۆ وازهێنان لە 1/N بەس نییە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "1/N بێ مەترسی نییە: کێشی یەکسان لەنێوان داراییەکان بە لەرزینی زۆر جیاواز، مەترسی بە یەکسانی دابەش ناکات. لە سەبەتەی نموونەکەدا، پشکی زێڕ لە زیانی یەک ساڵەی -17.78٪ بەشی سەرەکیی ئەنجامەکەی دیاری کردووە.",
+      "دۆزینەوەی دمیگل و هاوکارانی دەربارەی بەهێزکردن بە داتای نموونەییە، نەک هەر بەهێزکردنێک؛ هەروەک چۆن کریتزمن و هاوکارانی نیشانیان دا، بە داتای درێژخایەن و گونجاو ئەنجامەکە دەکرێت پێچەوانە بێت.",
+      "دوای بازدانی لەرزین وەک گۆڕانی -52.63٪ی VIX لە یەک مانگدا، ڕێکخستنەوەی تەواوی کێشەکان بەپێی پەنجەرەی کورت، هەڵەی خەمڵاندن ڕاستەوخۆ دەخاتە ناو پۆرتفۆلیۆکەوە. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ژمارەی پارامێترە خەمڵێنراوەکانم لەگەڵ ژمارەی بینینەکان بەراورد کردووە.",
+    "سەرچاوەی قازانجی چاوەڕوانکراو (مێژوویی کورت، درێژخایەن یان مۆدێل)م بە ڕوونی نووسیوە.",
+    "ئەنجامی بەهێزکردنم لە تەنیشت پۆرتفۆلیۆی 1/N و پۆرتفۆلیۆی بە مەرجی نەرێنی نەبوو ڕاپۆرت کردووە.",
+    "جیاوازیی ڕێژەی شارپەکانم لەگەڵ هەڵەی خەمڵاندنی ئەوان پێوانە کردووە.",
+    "هەستیاریی کێشەکان بەرامبەر بە گۆڕانی بچووکی تێکڕایەکم تاقی کردووەتەوە."
+   ],
+   "mistakes": [
+    "بەکارهێنانی ڕاستەوخۆی تێکڕای قازانجی یەک ساڵی ڕابردوو وەک قازانجی چاوەڕوانکراو.",
+    "بەهێزکردنی بێ مەرج و قبوڵکردنی کێشی سنووری و نەرێنی.",
+    "دەرەنجامگرتن لە بک-تێستێکی ناو-نموونەیی بەبێ بەراورد لەگەڵ پێوەری سادە.",
+    "تێگەیشتنی ڕەها لە وتارەکەی دمیگل بە شێوەی «بەهێزکردن هەمیشە بێ سوودە»."
+   ],
+   "terms": [
+    [
+     "Naive Diversification (1/N)",
+     "دابەشکردنی یەکسانی سەرمایە لەنێوان N دارایی بەبێ خەمڵاندنی قازانج یان کۆڤاریانس؛ پێوەری سەرەکی لە تاقیکردنەوەی دمیگل و هاوکارانی."
+    ],
+    [
+     "Estimation Error",
+     "مەودای پارامێتری خەمڵێنراو لە بڕی ڕاستەقینە؛ بەهێزکەری تێکڕا-گۆڕانکاری گەورەی دەکات."
+    ],
+    [
+     "Out-of-Sample",
+     "هەڵسەنگاندنی کێشەکان لەسەر داتایەک کە لە خەمڵاندندا بەکار نەهاتووە."
+    ],
+    [
+     "Certainty-Equivalent Return",
+     "قازانجی بێ مەترسی کە وەبەرهێنەر بە فانکشنی سوودمەندیی دیاریکراو بە هاوتای پۆرتفۆلیۆی پڕمەترسی دەزانێت؛ یەکێک لە سێ پێوەری بەراورد لە وتارەکەی دمیگل."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2165,5 +2339,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:05:29+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:05:35+00:00"
+  }
  }
 }

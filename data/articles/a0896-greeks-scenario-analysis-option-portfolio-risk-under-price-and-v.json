@@ -444,6 +444,176 @@
      "فاصلهٔ واریانس ضمنی و واریانس تحقق‌یافته که جبران پذیرش ریسک نوسان است."
     ]
    ]
+  },
+  "en": {
+   "title": "Greeks Scenario Analysis: Option Portfolio Risk in Price and Volatility Movements",
+   "dek": "A tutorial on quantifying the profit or loss of an option portfolio under simultaneous shocks to price and implied volatility; using a Taylor expansion of the Greeks on the S&P 500 and two real-world scenarios derived from the weeks of fear and calm in December 2026.",
+   "sections": [
+    {
+     "h": "Context: Two Weeks, Two Real-World Scenarios for an Option Portfolio",
+     "t": [
+      "During the week of December 7–11, 2026, the S&P 500 closed at 7066.17, down 3.16%, and the VIX rose 7.29% to 23.25; on December 10, the VIX even reached approximately 26. The following week, Cboe reported that the one-month SPX skew had flattened from the 90th percentile to the 57th, as investors liquidated their hedges.",
+      "According to site data, the S&P 500 closed at 7349.16 on December 21, with a weekly gain of 5.22%, and the VIX closed at 17.0, a weekly change of -30.92%. Simultaneously, ahead of the major December 18 expiration, the Gamma of option traders reached approximately -$8 billion per 1% move in the index, and the depth of the E-mini futures order book was about 53% below the one-year average."
+     ]
+    },
+    {
+     "h": "Concept: The Greeks and the Taylor Expansion of Portfolio Value",
+     "t": [
+      "Black and Scholes (1973) derived option value from the principle that, with correct pricing, constructing a portfolio of options and the underlying asset should not yield a risk-free profit. The Greeks are derivatives of this value: Delta with respect to the underlying price, Gamma with respect to the change in Delta, Vega with respect to implied volatility, and Theta with respect to the passage of time.",
+      "Scenario analysis using Taylor expansion approximates the change in portfolio value: Delta times the price change, plus half Gamma times the square of the price change, plus Vega times the volatility change, plus Theta times time. The key point is that price and volatility must be shocked together, as in equities, price drops are typically accompanied by volatility spikes."
+     ]
+    },
+    {
+     "h": "Research Evidence: Volatility Risk Premium and Probabilistic Scenarios",
+     "t": [
+      "Coval and Shumway (2001, Journal of Finance) showed that at-the-money zero-beta straddles lose an average of about 3% per week; meaning the volatility buyer pays an insurance premium, and the volatility seller collects this premium in most weeks, at the cost of large losses during shocks.",
+      "Bollerslev, Tauchen, and Zhou (2009, Review of Financial Studies) demonstrated that the variance risk premium—the spread between implied and realized variance—explains a significant portion of the time-varying volatility of stock market returns after 1990; thus, the distance of the VIX from actual volatility is itself a risk variable.",
+      "Berkowitz (1999, Federal Reserve) criticized that stress tests are usually performed outside of a risk model and without probabilities, offering no guidance on the significance of the results. Breuer et al. (2009, International Journal of Central Banking) defined a good scenario as plausible, severe, and a guide for risk-mitigation action, constructing a plausibility region based on the distribution of risk factors.",
+      "“Whoever is always prepared for the worst sometimes misses the best; probability means weighing futures, not just fearing them.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Analytical Framework: The Price and Volatility Scenario Grid",
+     "t": [
+      "Calculate the portfolio's Greeks at the current point and aggregate them for multi-asset positions.",
+      "Construct the price axis using movements that have actually occurred in the recent past, such as the index's recent weekly drop or gain.",
+      "Define the volatility axis in alignment with market logic: price drops with increases in implied volatility and price gains with decreases.",
+      "For each cell in the grid, report the contribution of Gamma, Vega, and Theta separately to identify the dominant risk.",
+      "Assign an approximate probability weight to each scenario and measure the loss relative to the premium received or capital allocated."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Selling a One-Month S&P 500 Straddle",
+     "t": [
+      "Step 1, Approximate Greeks for an at-the-money call option: With S at 7349.16, volatility at 0.17 derived from VIX, one-month time root at 0.2867, and an approximate coefficient of 0.4, the price is about 143.28 units, Vega is 8.43 units per unit of volatility, Gamma is 0.00112, and daily Theta is about 2.39 units. Delta is assumed to be approximately 0.5 for an at-the-money option.",
+      "Step 2, Sold Straddle (simultaneous sale of at-the-money call and put): The premium received is 286.56 units, total Gamma is -0.00224, total Vega is -16.86, and Theta is +4.78 units per day, with Delta approximately zero.",
+      "Step 3, Fear Week Scenario (repeating December 7–11): The index drops 3.16%, or 232.23 units, and volatility rises from 17.0 to 23.25, or 6.25 units. Gamma loss is 60.40, Vega loss is 105.38, and seven-day Theta income is 33.46 units; net is -132.32 units, equivalent to 46.18% of the premium. With an assumed multiplier of $100 per unit, the loss on one contract is approximately $13,232.",
+      "Step 4, Fear Subsidence Scenario (repeating the week ending December 21): The index rises 5.22%, or 383.63 units, and volatility falls by 6.25 units. Vega profit is 105.38 and Theta is 33.46, but Gamma loss is 164.83 units; net is approximately -25.99 units. This means that even when implied volatility falls, a large price move can cause the volatility seller to lose money.",
+      "Step 5, Delta Change: After the Fear Week scenario, the call option Delta moves from 0.5 to approximately 0.24, so the straddle is no longer neutral and the Delta hedge must be rebalanced; this rebalancing in a low-depth market increases execution costs."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Taylor expansion is not accurate for large moves; Gamma and Vega themselves change with price and time. For severe scenarios, reprice the portfolio using a full model.",
+      "The VIX is the implied volatility of a broad basket of options, not the precise volatility of your specific strike price; the volatility surface skew can make the actual Vega different from the at-the-money approximation.",
+      "A scenario without probability is misleading; a 46.18% loss of premium, if it occurs every few months, will consume all the Theta income from calm weeks.",
+      "This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the total portfolio Delta, Gamma, Vega, and Theta before any major news.",
+    "Construct the price and volatility axes of the scenario grid in alignment with actual market behavior.",
+    "Report the contribution of Gamma and Vega to the loss of each scenario separately.",
+    "Measure the scenario loss relative to the premium and capital, not just as an absolute number.",
+    "On major expiration days, account for market depth and the cost of Delta rebalancing."
+   ],
+   "mistakes": [
+    "Shifting price without shifting implied volatility.",
+    "Relying on positive Theta while ignoring negative Gamma.",
+    "Using a second-order expansion for multi-percent moves without full repricing.",
+    "Presenting a stress scenario without any probability weight."
+   ],
+   "terms": [
+    [
+     "Gamma",
+     "The rate of change of Delta with respect to the underlying asset price; negative Gamma means a large move in either direction is loss-making."
+    ],
+    [
+     "Vega",
+     "The change in option value per unit change in implied volatility."
+    ],
+    [
+     "Variance Risk Premium",
+     "The spread between implied variance and realized variance, which is the compensation for accepting volatility risk."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکاریی سیناریۆی یۆنانییەکان: مەترسیی پۆرتفۆلیۆی بژاردە لە جووڵەی نرخ و گۆڕانکارییدا",
+   "dek": "فێرکاریی پێوانەکردنی ئەوەی کە پۆرتفۆلیۆی بژاردەی مامەڵە لەگەڵ جووڵەی هاوکاتی نرخ و گۆڕانکاریی ناڕاستەوخۆ چەند قازانج یان زیان دەکات؛ بە بەکارهێنانی پەرەسەندنی تایلۆری یۆنانییەکان لەسەر S&P 500 و دوو سیناریۆی ڕاستەقینە کە لە هەفتەکانی ترس و ئارامیی کانوونی یەکەمی 2026 وەرگیراون.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دوو هەفتە، دوو سیناریۆی ڕاستەقینە بۆ پۆرتفۆلیۆی بژاردە",
+     "t": [
+      "لە هەفتەی 7 تا 11ی کانوونی یەکەمی 2026، S&P 500 بە دابەزینی 3.16 لەسەدا لەسەر 7066.17 داخرا و VIX بە گەشەی 7.29 لەسەدا گەیشتە 23.25؛ ڕۆژی 10ی کانوونی یەکەم VIX تەنانەت نزیکەی 26 بوو. هەفتەی دواتر Cboe ڕایگەیاند کە چەماوەیی (skewness) یەک مانگەی SPX لە سەدەی 90 بۆ سەدەی 57 ڕێک بووەتەوە و وەبەرهێنەران پوششەکانی مەترسیی خۆیان نقد کردووە.",
+      "بەپێی داتاکانی ماڵپەڕەکە، S&P 500 لە 21ی کانوونی یەکەم لەسەر 7349.16 بە گەشەی هەفتانەی 5.22 لەسەدا داخرا و VIX لەسەر 17.0 بە گۆڕانکاریی هەفتانەی -30.92 لەسەدا. هاوکات، پێش وادەی گەورەی 18ی کانوونی یەکەم، گاما (Gamma)ی مامەڵەکارانی بژاردە گەیشتە نزیکەی -8 ملیار دۆلار بەرامبەر بە هەر 1 لەسەدا جووڵەی شاخس و قوڵایی دەفتەری فەرمانی گرێبەستی داهاتووی E-mini نزیکەی 53 لەسەدا لە خوار تێکڕای ساڵانە بوو."
+     ]
+    },
+    {
+     "h": "چەمک: یۆنانییەکان و پەرەسەندنی تایلۆری بەهای پۆرتفۆلیۆ",
+     "t": [
+      "Black و Scholes (1973) بەهای بژاردەیان لەو بنەمایەوە بەدەستهێنا کە بە نرخاندنی دروست، دروستکردنی سەبەتەی کڕین و فرۆشتنی بژاردە و دارایی بنەڕەتی نابێت قازانجی یەکلاکەرەوە بدات. یۆنانییەکان (Greeks) مشتەقی هەمان بەهان: دێڵتا بەرامبەر بە نرخی بنەڕەتی، گاما بەرامبەر بە گۆڕانی دێڵتا، ڤێگا بەرامبەر بە گۆڕانکاریی ناڕاستەوخۆ و تێتا بەرامبەر بە تێپەڕبوونی کات.",
+      "شیکاریی سیناریۆ بە پەرەسەندنی تایلۆر، گۆڕانی بەهای پۆرتفۆلیۆ نزیک دەکاتەوە: دێڵتا لێکدانی گۆڕانی نرخ، لەگەڵ نیوەی گاما لێکدانی چوارگۆشەی گۆڕانی نرخ، لەگەڵ ڤێگا لێکدانی گۆڕانی گۆڕانکاریی، لەگەڵ تێتا لێکدانی کات. خاڵی سەرەکی ئەوەیە کە نرخ و گۆڕانکاریی دەبێت پێکەوە بجوڵێنرێن، چونکە لە پشکەکاندا دابەزینی نرخ بەزۆری لەگەڵ بازدانی گۆڕانکارییدا دەبێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: قازانجی گۆڕانکاریی و سیناریۆی ئەگەردار",
+     "t": [
+      "Coval و Shumway (2001، Journal of Finance) نیشانیاندا کە ستڕادڵە بێ-بێتاکان لە پارەدا بە تێکڕا نزیکەی 3 لەسەدا لە هەفتەیەکدا زیان دەکەن؛ واتە کڕیاری گۆڕانکاریی قازانجی بیمە دەدات و فرۆشیاری گۆڕانکاریی لە زۆربەی هەفتەکاندا ئەم قازانجە وەردەگرێت، بە نرخی زیانی گەورە لە شۆکەکاندا.",
+      "Bollerslev، Tauchen و Zhou (2009، Review of Financial Studies) نیشانیاندا کە قازانجی مەترسیی ڤاریانس، واتە مەودای ڤاریانسی ناڕاستەوخۆ و بەدیهاتوو، بەشێکی گرنگی گۆڕانکاریی کاتیی گەڕانەوەی بازاڕی پشکی دوای 1990 ڕووندەکاتەوە؛ کەواتە مەودای VIX لە گۆڕانکاریی ڕاستەقینەی خۆی گۆڕانکاریی مەترسییە.",
+      "Berkowitz (1999، فیدراڵ ڕیزێڤ) ڕەخنەی گرت کە تاقیکردنەوەکانی سترێس بەزۆری لە دەرەوەی مۆدێلی مەترسی و بێ ئەگەر ئەنجام دەدرێن و ڕێنمایی دەربارەی گرنگیی ئەنجامەکان نادەن. Breuer و هاوکاران (2009، International Journal of Central Banking)یش سیناریۆی باشیان بە باوەڕپێکراو، توند و ڕێنمایی کرداری کەمکردنەوەی مەترسی پێناسە کرد و ناوچەی باوەڕپێکراوییان بەپێی دابەشبوونی هۆکارەکانی مەترسی دروست کرد.",
+      "«ئەوەی هەمیشە بۆ خراپترین ئامادەیە، هەندێک جار لە باشترین دوا دەکەوێت؛ ئەگەر واتە کێشدان بە داهاتووەکان، نەک تەنها ترسان لێیان.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاریی: تۆڕی سیناریۆی نرخ و گۆڕانکاریی",
+     "t": [
+      "یۆنانییەکانی پۆرتفۆلیۆ لە خاڵی ئێستادا حیساب بکەن و بۆ پێگە فرە-بنەڕەتییەکان کۆیان بکەنەوە.",
+      "تەوەری نرخ بەو جووڵانە دروست بکەن کە لە ڕابردووی نزیکدا بەڕاستی ڕوویانداوە، بۆ نموونە دابەزین یان گەشەی هەفتانەی ئەم دواییەی شاخس.",
+      "تەوەری گۆڕانکاریی هاوتەریب لەگەڵ لۆژیکی بازاڕ پێناسە بکەن: دابەزینی نرخ لەگەڵ بەرزبوونەوەی گۆڕانکاریی ناڕاستەوخۆ و گەشەی نرخ لەگەڵ دابەزینی ئەو.",
+      "بۆ هەر خانەیەکی تۆڕەکە، پشکی گاما، ڤێگا و تێتا بە جیا ڕاپۆرت بکەن تا دەربکەوێت مەترسیی زاڵ کامەیە.",
+      "بە هەر سیناریۆیەک کێشی ئەگەری نزیک بدەن و زیان بەرامبەر بە حەق-بیمەی وەرگیراو یان سەرمایەی تەرخانکراو بپێون."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: فرۆشتنی ستڕادڵی یەک مانگە لەسەر S&P 500",
+     "t": [
+      "هەنگاوی 1، یۆنانییە نزیکەکانی بژاردەی کڕین لە پارەدا: بە S یەکسان بە 7349.16، گۆڕانکاریی 0.17 وەرگیراو لە VIX، ڕیشەی کاتی یەک مانگە 0.2867 و کۆئێفیسیێنتی نزیکەی 0.4، نرخ نزیکەی 143.28 یەکە، ڤێگا 8.43 یەکە بەرامبەر بە هەر یەکە گۆڕانکاریی، گاما 0.00112 و تێتای ڕۆژانە نزیکەی 2.39 یەکەیە. دێڵتا لە پارەدا نزیکەی 0.5 گریمانە دەکرێت.",
+      "هەنگاوی 2، ستڕادڵی فرۆشراو (فرۆشتنی هاوکاتی بژاردەی کڕین و فرۆشتن لە پارەدا): حەق-بیمەی وەرگیراو 286.56 یەکە، گامای کۆی -0.00224، ڤێگای کۆی -16.86 و تێتای ئەرێنی 4.78 یەکە لە ڕۆژێکدا و دێڵتا بە نزیکەیی سفرە.",
+      "هەنگاوی 3، سیناریۆی هەفتەی ترس (دووبارەکردنەوەی 7 تا 11ی کانوونی یەکەم): شاخس 3.16 لەسەدا واتە 232.23 یەکە دادەبەزێت و گۆڕانکاریی لە 17.0 بۆ 23.25 واتە 6.25 یەکە بەرز دەبێتەوە. زیانی گاما 60.40، زیانی ڤێگا 105.38 و داهاتی تێتای حەوت ڕۆژە 33.46 یەکەیە؛ پوختەی -132.32 یەکە، هاوتای 46.18 لەسەدا لە حەق-بیمە. بە کۆئێفیسیێنتی گریمانەیی 100 دۆلار بۆ هەر یەکە، زیانی یەک گرێبەست نزیکەی 13,232 دۆلارە.",
+      "هەنگاوی 4، سیناریۆی کەمبوونەوەی ترس (دووبارەکردنەوەی هەفتەی کۆتاییهاتوو بە 21ی کانوونی یەکەم): شاخس 5.22 لەسەدا واتە 383.63 یەکە بەرز دەبێتەوە و گۆڕانکاریی 6.25 یەکە دادەبەزێت. قازانجی ڤێگا 105.38 و تێتا 33.46یە، بەڵام زیانی گاما 164.83 یەکەیە؛ پوختەی نزیکەی -25.99 یەکە. واتە تەنانەت کاتێک گۆڕانکاریی ناڕاستەوخۆ دەکەوێت، جووڵەیەکی گەورەی نرخی دەتوانێت فرۆشیاری گۆڕانکاریی زیانلێکەوتوو بکات.",
+      "هەنگاوی 5، گۆڕانی دێڵتا: دوای سیناریۆی هەفتەی ترس، دێڵتای بژاردەی کڕین لە 0.5 بۆ نزیکەی 0.24 دەگات، کەواتە ستڕادڵ ئیتر بێلایەن نییە و پوششی دێڵتا دەبێت دووبارە ڕێکبخرێتەوە؛ هەمان ڕێکخستنەوە لە بازاڕێکدا بە قوڵایی کەم، تێچووی جێبەجێکردن بەرز دەکاتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بن",
+     "t": [
+      "پەرەسەندنی تایلۆر بۆ جووڵە گەورەکان ورد نییە؛ گاما و ڤێگا خۆیان بە نرخ و کات دەگۆڕێن. بۆ سیناریۆ توندەکان، پۆرتفۆلیۆ بە مۆدێلی تەواو دووبارە نرخاندن بکەن.",
+      "VIX گۆڕانکاریی ناڕاستەوخۆی سەبەتەیەکی بەرفراوانی بژاردەکانە، نەک گۆڕانکاریی وردی نرخی مامەڵەکانی ئێوە؛ چەماوەیی ئاستی گۆڕانکاریی دەتوانێت ڤێگای ڕاستەقینە بە نزیککردنەوە لە پارەدا جیاواز بکات.",
+      "سیناریۆی بێ ئەگەر هەڵخەڵەتێنەرە؛ زیانی 46.18 لەسەدا لە حەق-بیمە ئەگەر هەر چەند مانگ جارێک ڕووبدات، هەموو داهاتی تێتای هەفتە ئارامەکان دەخوات.",
+      "ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "دێڵتا، گاما، ڤێگا و تێتای کۆی پۆرتفۆلیۆ پێش هەر هەواڵێکی گەورە حیساب بکەن.",
+    "تەوەری نرخ و گۆڕانکاریی تۆڕی سیناریۆ هاوتەریب لەگەڵ ڕەفتاری ڕاستەقینەی بازاڕ دروست بکەن.",
+    "پشکی گاما و ڤێگا لە زیانی هەر سیناریۆیەک بە جیا ڕاپۆرت بکەن.",
+    "زیانی سیناریۆ بەرامبەر بە حەق-بیمە و سەرمایە بپێون، نەک تەنها بە ژمارەی ڕەها.",
+    "لە ڕۆژانی وادەی گەورەدا، قوڵایی بازاڕ و تێچووی ڕێکخستنەوەی دێڵتا لەبەرچاو بگرن."
+   ],
+   "mistakes": [
+    "جووڵاندنی نرخ بەبێ جووڵاندنی گۆڕانکاریی ناڕاستەوخۆ.",
+    "پشت بەستن بە تێتای ئەرێنی و پشتگوێخستنی گامای نەرێنی.",
+    "بەکارهێنانی پەرەسەندنی پلەی دووەم بۆ جووڵەی چەند لەسەدەیی بەبێ نرخاندنی دووبارەی تەواو.",
+    "پێشکەشکردنی سیناریۆی سترێس بەبێ هیچ کێشێکی ئەگەری."
+   ],
+   "terms": [
+    [
+     "Gamma",
+     "ڕێژەی گۆڕانی دێڵتا بەرامبەر بە نرخی دارایی بنەڕەتی؛ گامای نەرێنی واتە جووڵەی گەورە لە هەر ئاڕاستەیەکدا زیانلێکەوتووە."
+    ],
+    [
+     "Vega",
+     "گۆڕانی بەهای بژاردە بەرامبەر بە یەک یەکە گۆڕانی گۆڕانکاریی ناڕاستەوخۆ."
+    ],
+    [
+     "Variance Risk Premium",
+     "مەودای ڤاریانسی ناڕاستەوخۆ و ڤاریانسی بەدیهاتوو کە قەرەبووی قبوڵکردنی مەترسیی گۆڕانکارییە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1665,5 +1835,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:19+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:25+00:00"
+  }
  }
 }

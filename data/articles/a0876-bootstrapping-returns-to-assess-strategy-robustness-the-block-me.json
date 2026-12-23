@@ -413,6 +413,186 @@
      "همبستگی یک سری با مقادیر گذشتهٔ خودش."
     ]
    ]
+  },
+  "en": {
+   "title": "Return bootstrapping for strategy robustness evaluation: Block method and autocorrelation preservation",
+   "dek": "A tutorial on quantifying the robustness of a trading strategy using block bootstrapping: Understand why simple resampling of returns destroys volatility clustering and autocorrelation, and how block length alters confidence intervals and the probability of failure.",
+   "sections": [
+    {
+     "h": "Context: Volatility regimes that shift within a month",
+     "t": [
+      "Bitcoin closed at $48033.77 on December 22, 2026; with a -21.6% change in one month and an 8.41% growth in one week. The VIX index was 17.0 on December 21, but had a -52.63% change in one month; meaning the volatility regime completely shifted in a few weeks. Meanwhile, the S&P 500 closed at 7349.16 points with an 8.48% annual growth, while Bitcoin had a -45.8% change in one year; two assets with two completely different paths that any multi-asset strategy must withstand.",
+      "Black-Scholes has recorded Bitcoin's seven-day implied volatility at 61.12% and the thirty-day index at 74.84, and ForkLog reports that the liquidation of Bitcoin long positions in the fourth quarter reached $9.97 billion.",
+      "In such a market, a backtest that considers calm and volatile days independently provides an overly optimistic picture of risk. Block bootstrapping is a tool that preserves this temporal dependence in simulation."
+     ]
+    },
+    {
+     "h": "Concept: From simple bootstrap to block and stationary bootstrap",
+     "t": [
+      "Simple bootstrap (i.i.d.) selects returns daily, separately and with replacement. This method is correct for independent data, but in financial markets where returns, and especially squared returns, have autocorrelation, it destroys the order of days and volatility clusters.",
+      "Kunsch (1989) extended the jackknife and bootstrap methods to general stationary sequences; without reducing the data to independent values, by omitting or resampling blocks of l consecutive data points. This is the Moving Block Bootstrap.",
+      "Politis and Romano (1994) introduced the Stationary Bootstrap: blocks have random lengths with a geometric distribution, and the resampled series, conditional on the original data, remains stationary itself. The main parameter in this method is the average block length."
+     ]
+    },
+    {
+     "h": "Research evidence: Data mining, Sharpe ratio, and overfitting",
+     "t": [
+      "Sullivan, Timmermann, and White (1999), using White's \"Reality Check\" bootstrap method, expanded the universe of 26 trading rules of Brock et al. and measured the effect of data mining on 100 years of daily Dow Jones data.",
+      "White (2000) defines data mining as the use of a dataset more than once for inference or model selection and assumes the null hypothesis that the best model found has no predictive superiority over the benchmark model.",
+      "Lo (2002) showed that the annual Sharpe ratio of a hedge fund can be overestimated by up to 65% due to the serial correlation of monthly returns. Bailey et al. (2017) also remind us that the 5% Type I error probability holds only when the test is performed exactly once."
+     ]
+    },
+    {
+     "h": "Analytical framework: Five steps for implementing block bootstrapping on a strategy",
+     "t": [
+      "Prepare the daily return series of the strategy (not the asset price) after costs.",
+      "Measure the autocorrelation of returns and squared returns; if significant, simple bootstrapping is insufficient.",
+      "Choose the average block length and test the sensitivity of the results with several different lengths.",
+      "Simulate thousands of paths and extract the distribution of the Sharpe ratio, maximum drawdown, and the probability of negative returns.",
+      "If you have tested multiple strategies, adjust the result with the Reality Check or similar methods for data mining."
+     ]
+    },
+    {
+     "h": "Example on today's data: Testing a hypothetical strategy with 1000 days of data",
+     "t": [
+      "Step 1, block parameters: With 1000 days of hypothetical data and a hypothetical average block length of 10 days, the probability of each block ending on any given day in the stationary bootstrap is 0.1, and each simulation path is constructed on average from 100 blocks.",
+      "Step 2, block lengths: The probability that a block continues for more than 5 days is 0.59; thus, many blocks keep multi-day volatility clusters intact.",
+      "Step 3, sample Sharpe: A hypothetical average daily return of 0.05% and a hypothetical standard deviation of 1% gives a daily Sharpe of 0.05; with an annualization factor of 15.87 (square root of 252 days), the annual Sharpe is 0.79.",
+      "Step 4, autocorrelation effect: With a hypothetical first-order autocorrelation coefficient of 0.1, the variance of the mean return in the AR(1) model grows by a factor of 1.222; meaning the standard error is about 1.105 times and about 10.5% higher than the simple bootstrap estimate.",
+      "Step 5, Lo adjustment: If the Sharpe of 0.79 has been overestimated by the maximum 65% that Lo reported, the true Sharpe would be 0.48.",
+      "Step 6, result reading: If out of 5000 hypothetical paths, 200 paths have a negative Sharpe, the empirical probability of failure is 4%. This same number usually turns out lower in simple bootstrapping because it breaks up consecutive drawdown periods."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The bootstrap only recombines what is in the data; a regime that has never been in the sample, such as a sudden volatility jump, does not appear in any simulated path.",
+      "“Confidence built only in a bull market has not yet sat its exam.” — Omid Dabbaghchi Mokri",
+      "Choosing the block length in such a way that the desired result is obtained is itself a form of data mining; as long as more than one configuration is tested, overfitting is always present. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Measure the autocorrelation of returns and squared returns before bootstrapping.",
+    "Report results for several block lengths, not just one.",
+    "View the maximum drawdown distribution alongside the Sharpe distribution.",
+    "Record the total number of strategies tested.",
+    "Enter returns after transaction costs and slippage."
+   ],
+   "mistakes": [
+    "Using simple daily bootstrapping for returns with volatility clustering.",
+    "Reporting annual Sharpe without serial correlation adjustment.",
+    "Selecting the best strategy from among dozens of options without data mining adjustment.",
+    "Generalizing the bootstrap result to a regime that did not exist in the sample."
+   ],
+   "terms": [
+    [
+     "Block Bootstrap",
+     "Resampling blocks of consecutive data to preserve temporal dependence."
+    ],
+    [
+     "Stationary Bootstrap",
+     "Block bootstrap with random geometric length that keeps the reconstructed series stationary."
+    ],
+    [
+     "Data Snooping",
+     "Using a dataset multiple times for model selection which makes significance appear higher than it is."
+    ],
+    [
+     "Autocorrelation",
+     "The correlation of a series with its own past values."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "بوتستراپی بازگە بۆ هەڵسەنگاندنی سەقامگیریی ستراتیژی: ڕێگەی بلۆکی و پاراستنی خۆهەماهەنگی",
+   "dek": "فێرکاریی پێوانەکردنی سەقامگیریی ستراتیژییەکی بازرگانی بە بوتستراپی بلۆکی: تێبگە کە بۆچی دووبارە نموونەگرتنەوەی سادەی بازگەکان، خوشەبەندیی نوسان و خۆهەماهەنگی لەناو دەبات و چۆن درێژیی بلۆک، مەودای متمانە و ئەگەری شکست دەگۆڕێت.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: ڕژێمەکانی نوسان کە لە مانگێکدا دەگۆڕێن",
+     "t": [
+      "بیتکۆین لە ٢٢ی دیسەمبەری ٢٠٢٦ لە ٤٨٠٣٣.٧٧ دۆلار داخرا؛ بە گۆڕانکاریی -٢١.٦٪ لە مانگێکدا و گەشەی ٨.٤١٪ لە هەفتەیەکدا. شاخصی VIX لە ٢١ی دیسەمبەر ١٧.٠ بوو، بەڵام لە مانگێکدا گۆڕانکاریی -٥٢.٦٣٪ی هەبوو؛ واتە ڕژێمی نوسان لە چەند هەفتەیەکدا بەتەواوی گۆڕا. لە هەمان کاتدا S&P 500 لە ٧٣٤٩.١٦ یەکە بە گەشەی ٨.٤٨٪ی ساڵانە داخرا، لە کاتێکدا بیتکۆین لە ساڵێکدا گۆڕانکاریی -٤٥.٨٪ی هەبووە؛ دوو دارایی بە دوو ڕێڕەوی تەواو جیاواز کە هەر ستراتیژییەکی فرەدارایی دەبێت بەرگەی هەردووکیان بگرێت.",
+      "بلاک-شۆڵز نوسانی ناڕاستەوخۆی حەوت-ڕۆژەی بیتکۆینی ٦١.١٢٪ و شاخصی سی-ڕۆژەی ٧٤.٨٤ تۆمار کردووە، و فۆرک-ڵاگ ڕاپۆرت دەکات کە لیکوییدیشنی پۆزیسیۆنەکانی کڕینی بیتکۆین لە چارەکی چوارەمدا گەیشتووەتە ٩.٩٧ ملیار دۆلار.",
+      "لە بازاڕێکی وادا، بک-تستێک کە ڕۆژە ئارام و پڕنوسانەکان بە سەربەخۆ لە یەکتر لەبەرچاو بگرێت، وێنەیەکی زۆر گەشبینانە لە مەترسی دەدات. بوتستراپی بلۆکی ئامرازێکە کە ئەم پەیوەندییە کاتییە لە شێمەکردنەوەدا دەپارێزێت."
+     ]
+    },
+    {
+     "h": "چەمک: لە بوتستراپی سادەوە بۆ بوتستراپی بلۆکی و جێگیر",
+     "t": [
+      "بوتستراپی سادە (i.i.d.) هەر ڕۆژ بازگەکان بە جیا و بە دانانەوە هەڵدەبژێرێت. ئەم ڕێگەیە بۆ داتای سەربەخۆ دروستە، بەڵام لە بازاڕە داراییەکاندا کە بازگەکان، و بەتایبەت چوارگۆشەی بازگەکان، خۆهەماهەنگییان هەیە، ڕیزبەندیی ڕۆژەکان و خوشەکانی نوسان لەناو دەبات.",
+      "کونش (١٩٨٩) ڕێگەی جەک-نایف و بوتستراپی بۆ زنجیرە جێگیرە گشتییەکان فراوان کرد؛ بەبێ ئەوەی داتا بۆ بڕی سەربەخۆ کەم بکاتەوە، بە وازهێنان یان دووبارە نموونەگرتنەوەی بلۆکگەلێک لە l داتای بەدوایەکدا. ئەمە هەمان بوتستراپی بلۆکی جووڵاو (Moving Block Bootstrap)ە.",
+      "پۆلیتیس و ڕۆمانۆ (١٩٩٤) بوتستراپی جێگیر (Stationary Bootstrap)یان ناساند: بلۆکەکان درێژیی هەڕەمەکییان بە دابەشبوونی ئەندازەیی هەیە و زنجیرەی دووبارە نموونەگیراو، بە مەرجی داتای سەرەکی، خۆی جێگیر دەمێنێتەوە. پارامەترە سەرەکییەکە لەم ڕێگەیەدا تێکڕای درێژیی بلۆکە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: داتاکاوی، ڕێژەی شارپ و زێدە-گونجاندن",
+     "t": [
+      "سالیڤان، تیمەرمان و وایت (١٩٩٩) بە ڕێگەی بوتستراپیی «تاقیکردنەوەی ڕاستی» (Reality Check)ی وایت، جیهانی ٢٦ بنەمای بازرگانیی بروک و هاوکارانیان فراوان کرد و لەسەر ١٠٠ ساڵ داتای ڕۆژانەی داوجۆنز، کاریگەریی داتاکاوییان پێوانە کرد.",
+      "وایت (٢٠٠٠) داتاکاوی بە بەکارهێنانی زیاتر لە جارێک لە کۆمەڵە داتایەک بۆ دەرەنجامگیری یان هەڵبژاردنی مۆدێل پێناسە دەکات و گریمانەی سفر وادادەنێت کە باشترین مۆدێلی دۆزراوە، پێشکەوتنی پێشبینیکردنی لە مۆدێلی بنەمادا نییە.",
+      "لۆ (٢٠٠٢) نیشانی دا ڕێژەی شارپی ساڵانەی سندوقێکی داپۆشینی مەترسی بەهۆی پەیوەندیی زنجیرەیی بازگە مانگانەکان دەتوانێت تا ٦٥٪ زیاتر لە ڕاستی مەزەندە بکرێت. بیلی و هاوکاران (٢٠١٧)یش بیر دەخەنەوە کە ئەگەری هەڵەی جۆری یەکەم ٥٪ تەنها کاتێک بەرقەرارە کە تاقیکردنەوەکە بە وردی یەک جار ئەنجام بدرێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێنج هەنگاوی جێبەجێکردنی بوتستراپی بلۆکی لەسەر ستراتیژییەک",
+     "t": [
+      "زنجیرەی بازگەی ڕۆژانەی ستراتیژییەکە (نەک نرخی داراییەکە) دوای تێچووەکان ئامادە بکە.",
+      "خۆهەماهەنگیی بازگە و چوارگۆشەی بازگەکان بپێوە؛ ئەگەر مانادارە، بوتستراپی سادە بەس نییە.",
+      "تێکڕای درێژیی بلۆک هەڵبژێرە و هەستیاریی دەرەنجامەکان بە چەند درێژییەکی جیاواز بپێوە.",
+      "هەزاران ڕێڕەو شێمە بکە و دابەشبوونی ڕێژەی شارپ، زۆرترین دابەزینی سەرمایە و ئەگەری بازگەی نەرێنی دەربهێنە.",
+      "ئەگەر چەند ستراتیژییەکت تاقی کردووەتەوە، دەرەنجامەکە بە تاقیکردنەوەی ڕاستی یان ڕێگە هاوشێوەکان بۆ داتاکاوی ڕێک بخە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: تاقیکردنەوەی ستراتیژییەکی گریمانەیی بە ١٠٠٠ ڕۆژ داتا",
+     "t": [
+      "هەنگاوی ١، پارامەترەکانی بلۆک: بە ١٠٠٠ ڕۆژ داتای گریمانەیی و تێکڕای درێژیی بلۆکی گریمانەیی ١٠ ڕۆژ، ئەگەری کۆتاییهاتنی هەر بلۆکێک لە هەر ڕۆژێکدا لە بوتستراپی جێگیردا ٠.١ە و هەر ڕێڕەوێکی شێمەکردن بە تێکڕا لە ١٠٠ بلۆک دروست دەبێت.",
+      "هەنگاوی ٢، درێژیی بلۆکەکان: ئەگەری ئەوەی بلۆکێک زیاتر لە ٥ ڕۆژ بەردەوام بێت یەکسانە بە ٠.٥٩؛ کەواتە زۆربەی بلۆکەکان خوشەکانی چەند-ڕۆژەی نوسان بە دەستلێنەدراوی دەهێڵنەوە.",
+      "هەنگاوی ٣، شارپی نموونە: تێکڕای بازگەی ڕۆژانەی گریمانەیی ٠.٠٥٪ و لادانی پێوانەییی گریمانەیی ١٪، شارپی ڕۆژانەی ٠.٠٥ دەدات؛ بە کۆئێفیسیێنتی ساڵانەکردن ١٥.٨٧ (ڕەگی ٢٥٢ ڕۆژ)، شارپی ساڵانە ٠.٧٩یە.",
+      "هەنگاوی ٤، کاریگەریی خۆهەماهەنگی: بە کۆئێفیسیێنتی خۆهەماهەنگیی پلەی یەکەمی گریمانەیی ٠.١، ڤاریانسی تێکڕای بازگە لە مۆدێلی AR(1) بە کۆئێفیسیێنتی ١.٢٢٢ گەورە دەبێت؛ واتە هەڵەی پێوانەیی نزیکەی ١.١٠٥ هێندە و نزیکەی ١٠.٥٪ زیاتر لە مەزەندەی بوتستراپی سادەیە.",
+      "هەنگاوی ٥، ڕێکخستنی لۆ: ئەگەر شارپی ٠.٧٩ بە ئەندازەی زۆرترین ٦٥٪ کە لۆ ڕاپۆرتی کردووە زێدە-مەزەندە کرابێت، شارپی ڕاستەقینە ٠.٤٨ دەبێت.",
+      "هەنگاوی ٦، خوێندنەوەی دەرەنجام: ئەگەر لە ٥٠٠٠ ڕێڕەوی گریمانەیی، ٢٠٠ ڕێڕەو شارپی نەرێنییان هەبێت، ئەگەری ئەزموونیی شکست ٤٪ە. هەمان ژمارە لە بوتستراپی سادەدا بەزۆری کەمتر دەردەچێت، چونکە ماوەکانی دابەزینی بەدوایەکدا لە یەکتر جیا دەکاتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "بوتستراپ تەنها ئەوەی لە داتاکەدا هەیە دووبارە تێکەڵ دەکاتەوە؛ ڕژێمێک کە هەرگیز لە نموونەکەدا نەبووە، وەک بازدانی لەناکاوی نوسان، لە هیچ ڕێڕەوێکی شێمەکراودا دەرناکەوێت.",
+      "«ئەو متمانەبەخۆبوونەی تەنها لە بازاڕی هەڵکشاودا دروست بووە، هێشتا تاقیکردنەوەکەی نەداوە.» — ئومێد دەباغچی مکری",
+      "هەڵبژاردنی درێژیی بلۆک بە جۆرێک کە دەرەنجامی خوازراو بەدەست بێت، خۆی جۆرێکە لە داتاکاوی؛ تا ئەو کاتەی زیاتر لە پێکهاتەیەک تاقی بکرێتەوە، زێدە-گونجاندن هەمیشە ئامادەیە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "خۆهەماهەنگیی بازگە و چوارگۆشەی بازگەکان پێش بوتستراپ بپێوە.",
+    "دەرەنجامەکان بۆ چەند درێژییەکی بلۆک ڕاپۆرت بکە، نەک تەنها یەکێک.",
+    "دابەشبوونی زۆرترین دابەزینی سەرمایە لە تەنیشت دابەشبوونی شارپ ببینە.",
+    "ژمارەی کۆی ستراتیژییە تاقیکراوەکان تۆمار بکە.",
+    "بازگەکان دوای تێچووی بازرگانی و لغاو (Slippage) داخڵ بکە."
+   ],
+   "mistakes": [
+    "بەکارهێنانی بوتستراپی سادەی ڕۆژانە بۆ بازگە خاوەن خوشەبەندیی نوسان.",
+    "ڕاپۆرتکردنی شارپی ساڵانە بەبێ ڕێکخستنی پەیوەندیی زنجیرەیی.",
+    "هەڵبژاردنی باشترین ستراتیژی لە نێوان دەیان بژاردە بەبێ ڕێکخستنی داتاکاوی.",
+    "گشتاندنی دەرەنجامی بوتستراپ بۆ ڕژێمێک کە لە نموونەکەدا بوونی نەبووە."
+   ],
+   "terms": [
+    [
+     "Block Bootstrap",
+     "دووبارە نموونەگرتنەوەی بلۆکگەلێک لە داتا بەدوایەکداکان بۆ پاراستنی پەیوەندیی کاتی."
+    ],
+    [
+     "Stationary Bootstrap",
+     "بوتستراپی بلۆکی بە درێژیی هەڕەمەکیی ئەندازەیی کە زنجیرەی دووبارە دروستکراو جێگیر دەهێڵێتەوە."
+    ],
+    [
+     "Data Snooping",
+     "بەکارهێنانی چەندبارەی کۆمەڵە داتایەک بۆ هەڵبژاردنی مۆدێل کە ماناداری زیاتر لە ڕاستی نیشان دەدات."
+    ],
+    [
+     "Autocorrelation",
+     "پەیوەندیی زنجیرەیەک لەگەڵ بەهاکانی ڕابردووی خۆی."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2135,5 +2315,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:05:52+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:05:59+00:00"
+  }
  }
 }

@@ -397,6 +397,182 @@
      "تسهیلاتی که به بانک‌های مرکزی اجازه می‌دهد اوراق خزانه را بدون فروش در بازار، به دلار تبدیل کنند."
     ]
    ]
+  },
+  "en": {
+   "title": "Federal Reserve swap lines with central banks and curbing dollar shortages in crises",
+   "dek": "Understand how Federal Reserve currency swap lines work, why they create a ceiling for the cost of dollar funding outside the U.S., and how to distinguish a dollar shortage from a \"strong dollar\" using the Federal Reserve's weekly balance sheet data and deviations from covered interest rate parity.",
+   "sections": [
+    {
+     "h": "Context: A strong dollar, but no dollar shortage",
+     "t": [
+      "The U.S. dollar is on the verge of its eighth consecutive week of growth, and the dollar index rose above 106.6 this week; in the site's data, this index closed at 106.16, and its one-year change is 7.85%. The euro has changed by -9.14% in one year, and the yen closed at 161.684 against the dollar on December 22, close to the level that previously led to intervention.",
+      "However, the usage of central bank swap lines on the Federal Reserve's balance sheet was only $114 million on December 16; $7 million less than the previous week. In the domestic market, year-end pressure is also limited: year-end repo is priced at about 4.34%, 9 basis points above the top of the target range.",
+      "This contrast is the main lesson of this article: a strong dollar is not the same as a dollar shortage. A shortage occurs when non-U.S. banks cannot roll over their dollar liabilities in the market; that is where the swap line comes into play."
+     ]
+    },
+    {
+     "h": "Concept: International lender of last resort via currency swaps",
+     "t": [
+      "In a swap line, the Federal Reserve provides dollars to a foreign central bank at the current market exchange rate and receives local currency; at maturity, the transaction is reversed at the same base exchange rate. The foreign central bank lends the dollars to banks in its jurisdiction and assumes the credit risk of these loans itself.",
+      "Since October 2013, the Federal Reserve's lines with five central banks—Canada, England, Japan, Europe, and Switzerland—have been permanent. In March 2020, their price was reduced by 25 basis points to the dollar OIS rate plus 25 basis points, and 84-day weekly operations were added. In the same year, the Federal Reserve opened temporary lines with nine other central banks and created the FIMA repo facility.",
+      "The pricing logic is simple: if the cost of sourcing dollars from the currency swap market exceeds the swap line rate, banks go to their central bank; thus, the swap line rate effectively creates a ceiling for the covered interest parity (CIP) gap."
+     ]
+    },
+    {
+     "h": "Empirical research: An effective ceiling on the cost of dollars",
+     "t": [
+      "Bahaj and Reis in the Review of Economic Studies showed that swap lines should cap deviations from CIP, reduce the average borrowing cost for banks, and increase capital flows to private assets; their evidence shows that the international lender of last resort is \"highly effective.\"",
+      "Goldberg, Kennedy, and Miu, in their review of the 2008 crisis, concluded that swap lines were effective in reducing dollar funding pressure outside the U.S. and are an important part of the toolkit for dealing with systemic liquidity disruptions. Peak drawdowns were over $580 billion in December 2008 and $470 billion in May 2020.",
+      "Borio and colleagues at the Bank for International Settlements explained that the CIP gap comes from a combination of hedging demand and arbitrage constraints; they estimate that a 1% increase in the Libor-OIS spread, combined with 1% more hedging demand, has been associated with a widening of about 45 basis points in the three-month yen-dollar basis."
+     ]
+    },
+    {
+     "h": "Analytical framework: The four-part dollar shortage dashboard",
+     "t": [
+      "Drawdown volume: Follow the weekly SWPT series in the H.4.1 report; a jump from a few hundred million to several tens of billions of dollars is a clear sign of a shortage.",
+      "Price: Compare the currency swap basis (especially for the euro and yen) with the swap line rate; a basis that approaches the 25 basis point ceiling means the market is on the verge of turning to the central bank.",
+      "U.S. domestic market: Monitor the repo rate relative to the target range and the usage of the standing repo facility.",
+      "Exchange rate: Only consider dollar index growth as a sign of a shortage when it coincides with the three previous indicators."
+     ]
+    },
+    {
+     "h": "Example using today's data: Measuring the distance to crisis and the value of the cost ceiling",
+     "t": [
+      "Step 1, scale of usage: $114 million today is only 0.0243% against the 2020 peak of $470 billion (470,000 million) and about 0.0197% against the 2008 peak of $580 billion. Since November 18, when the figure was 146, usage has decreased by $32 million or 21.92%.",
+      "Step 2, value of the ceiling in a moderate shock (hypothetical): A European bank needs $1 billion for 84 days. If a shock equivalent to the BIS estimate widens the basis by 45 basis points, the swap line with a 25 basis point cost reduces the additional expense by 20 basis points; the savings are about $466,667.",
+      "Step 3, severe shock (hypothetical): With a doubling of that same shock, the basis reaches 90 basis points; the swap line ceiling removes 65 basis points of the cost, and the savings reach about $1,516,667. The effect of the ceiling grows non-linearly with the severity of the crisis.",
+      "Step 4, domestic market: Year-end repo pressure is 9 basis points above the top of the range; 16 basis points less than the 25 basis point margin of the swap line. Along with negligible drawdowns, today's picture is \"expensive dollars,\" not \"scarce dollars.\""
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "Permanent lines only cover five central banks; for emerging economies, a temporary line is a political and uncertain decision and should not be assumed.",
+      "Low drawdowns are sometimes a sign of the \"stigma\" of usage, not a lack of need; banks may avoid turning to the central bank until the last moment. Always view the basis and drawdowns together.",
+      "The numbers in steps 2 and 3 are hypothetical, and the actual basis depends on the currency, maturity, and quarter-end; the year-end usually widens the basis temporarily.",
+      "This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you checked the weekly series of swap line drawdowns?",
+    "Have you compared the currency swap basis with the OIS rate plus the swap line margin?",
+    "Have you observed the repo rate relative to the Federal Reserve's target range?",
+    "Have you separated dollar index growth from dollar shortages?",
+    "Have you included quarter-end and year-end in your interpretation of the basis?"
+   ],
+   "mistakes": [
+    "Equating a strong dollar with a dollar shortage.",
+    "Assuming all countries have access to a swap line.",
+    "Ignoring the stigma of using central bank facilities.",
+    "Generalizing a year-end basis jump to a structural crisis."
+   ],
+   "terms": [
+    [
+     "Central Bank Liquidity Swap",
+     "A currency exchange between two central banks that provides dollars for lending to foreign banks."
+    ],
+    [
+     "Covered Interest Parity (CIP)",
+     "The parity that states the hedged return with a currency forward contract must equal the domestic return."
+    ],
+    [
+     "Cross-Currency Basis",
+     "The gap between the implied cost of dollars in the currency swap market and the dollar money market rate."
+    ],
+    [
+     "FIMA Repo Facility",
+     "A facility that allows central banks to convert Treasury securities into dollars without selling them in the market."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "هێڵەکانی سواپی فیدراڵ ڕیزێرف لەگەڵ بانکە ناوەندییەکان و کۆنتڕۆڵکردنی کەمیی دۆلار لە قەیرانەکاندا",
+   "dek": "تێبگە لەوەی کە هێڵەکانی سواپی دراوی فیدراڵ ڕیزێرف چۆن کار دەکەن، بۆچی بۆ تێچووی دابینکردنی دۆلار لە دەرەوەی ئەمریکا سەقف دروست دەکەن و چۆن بە بەکارهێنانی داتای هەفتانەی هاوسەنگیی فیدراڵ ڕیزێرف و لادان لە یەکسانیی ڕێژەی سوودی هەڵگیراو (CIP)، دەتوانیت نیشانەی کەمیی دۆلار لە «دۆلاری بەهێز» جیابکەیتەوە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دۆلاری بەهێز، بەڵام بێ کەمیی دۆلار",
+     "t": [
+      "دۆلاری ئەمریکی لە ئاستانەی هەشتەمین هەفتەی بەردەوامی گەشەکردندایە و پێوەرەی دۆلار ئەم هەفتەیە لە 106.6 تێپەڕی؛ لە داتای سایتەکەدا ئەم پێوەرە لە 106.16 داخراوە و گۆڕانکاریی ساڵانەکەی 7.85%یە. یۆرۆ لە ساڵێکدا -9.14% گۆڕاوە و یەن لە 22ی دیسەمبەر لە 161.684 بەرامبەر دۆلار داخراوە، نزیک بەو ئاستەی کە پێشتر بووە هۆی دەستێوەردان.",
+      "لەگەڵ ئەوەشدا، بەکارهێنانی هێڵەکانی سواپی بانکە ناوەندییەکان لە هاوسەنگیی فیدراڵ ڕیزێرف لە 16ی دیسەمبەر تەنها 114 ملیۆن دۆلار بووە؛ 7 ملیۆن کەمتر لە هەفتەی پێشوو. لە بازاڕی ناوخۆشدا پەستانی کۆتایی ساڵ سنووردارە: ڕیپۆی تێپەڕینی ساڵ بە نزیکەی 4.34% نرخێنراوە، 9 خاڵی بنەڕەتی بەرزتر لە سەقفی مەودای ئامانج.",
+      "ئەم دژبێژییە وانەی سەرەکیی ئەم وتارەیە: دۆلاری بەهێز لەگەڵ کەمیی دۆلار یەک شت نین. کەمی کاتێک ڕوودەدات کە بانکە نائەمریکییەکان نەتوانن قەرزە دۆلارییەکانیان لە بازاڕدا نوێ بکەنەوە؛ لەوێدا هێڵی سواپ دێتە کار."
+     ]
+    },
+    {
+     "h": "چەمک: قەرزدەری کۆتایی نێودەوڵەتی لە ڕێگەی سواپی دراو",
+     "t": [
+      "لە هێڵی سواپدا، فیدراڵ ڕیزێرف دۆلار بە ڕێژەی دراوی ئێستای بازاڕ دەدات بە بانکێکی ناوەندیی بیانی و دراوی ناوخۆیی وەردەگرێت؛ لە کاتی پێگەیشتندا، مامەڵەکە بە هەمان ڕێژەی دراوی بنەڕەتی دەگەڕێندرێتەوە. بانکی ناوەندیی بیانی دۆلارەکە دەدات بە بانکەکانی ناوچەکەی خۆی و مەترسیی قەرزی ئەم قەرزانە خۆی هەڵدەگرێت.",
+      "لە ئۆکتۆبەری 2013 هێڵەکانی فیدراڵ ڕیزێرف لەگەڵ پێنج بانکی ناوەندی، واتە کەنەدا، بەریتانیا، ژاپۆن، ئەوروپا و سویسرا، هەمیشەیی کراون. لە مارسی 2020 نرخەکەیان 25 خاڵی بنەڕەتی دابەزی و گەیشتە ڕێژەی OISی دۆلار لەگەڵ 25 خاڵی بنەڕەتی و ئۆپەراسیۆنی هەفتانەی 84 ڕۆژەش زیاد کرا. لە هەمان ساڵدا فیدراڵ ڕیزێرف لەگەڵ نۆ بانکی ناوەندیی دیکە هێڵی کاتی کردەوە و دامەزراوەی ڕیپۆی FIMAی دروست کرد.",
+      "لۆژیکی نرخاندن سادەیە: ئەگەر تێچووی دابینکردنی دۆلار لە بازاڕی سواپی دراو لە ڕێژەی هێڵی سواپ بەرزتر بێتەوە، بانکەکان ڕوو لە بانکی ناوەندیی خۆیان دەکەن؛ کەواتە ڕێژەی هێڵی سواپ بە کردەوە سەقفێک بۆ جیاوازیی یەکسانیی ڕێژەی سوودی هەڵگیراو (CIP) دروست دەکات."
+     ]
+    },
+    {
+     "h": "توێژینەوە ئەزموونییەکان: سەقفی کاریگەر لەسەر تێچووی دۆلار",
+     "t": [
+      "بهاج و ڕیس لە گۆڤاری Review of Economic Studies نیشانیاندا کە هێڵەکانی سواپ دەبێت سەقفێک بۆ لادان لە CIP دابنێن، تێچووی مامناوەندی قەرزکردنی بانکەکان کەم بکەنەوە و ڕۆیشتنی سەرمایە بۆ داراییە تایبەتەکان زیاد بکەن؛ بەڵگەکانیان نیشان دەدات کە قەرزدەری کۆتایی نێودەوڵەتی «زۆر کاریگەرە».",
+      "گۆڵدبێرگ، کێنەدی و میۆ لە لێکۆڵینەوەی قەیرانی 2008 گەیشتنە ئەو ئەنجامەی کە هێڵەکانی سواپ لە کەمکردنەوەی پەستانی دابینکردنی دۆلار لە دەرەوەی ئەمریکا کاریگەر بوون و بەشێکی گرنگی سندووقی ئامرازەکانی ڕووبەڕووبوونەوەی تێکچوونەکانی نەختینەیی سیستەمین. لوتکەی ڕاکێشانەکان لە دیسەمبەری 2008 زیاتر لە 580 ملیار دۆلار و لە مەی 2020 یەکسان بە 470 ملیار دۆلار بوو.",
+      "بۆریۆ و هاوکارانی لە بانکی یەکلاییکردنەوەی نێودەوڵەتی (BIS) ڕوونیان کردەوە کە جیاوازیی CIP لە تێکەڵەی داواکاریی هەڵگرتنی مەترسی و سنوورداریی ئاربیتراژەوە دێت؛ بە مەزەندەی ئەوان زیادبوونی 1% لە سپریدی لایبۆر-OIS لەگەڵ 1% داواکاریی هەڵگرتنی مەترسی زیاتر، هاوڕێ بووە لەگەڵ فراوانبوونی نزیکەی 45 خاڵی بنەڕەتیی بیسی سێ مانگەی یەن-دۆلار."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: داشبۆردی چوارینەی کەمیی دۆلار",
+     "t": [
+      "قەبارەی ڕاکێشان: زنجیرەی هەفتانەی SWPT لە ڕاپۆرتی H.4.1 بەدواداچوون بکە؛ بازدان لە چەند سەد ملیۆنەوە بۆ چەند دەیەک ملیار دۆلار نیشانەی ڕوونی کەمییە.",
+      "نرخ: بیسی سواپی دراو (بە تایبەت یۆرۆ و یەن) لەگەڵ ڕێژەی هێڵی سواپ بەراورد بکە؛ بیسێک کە نزیک دەبێتەوە لە سەقفی 25 خاڵی بنەڕەتی، واتە بازاڕ لە ئاستانەی پەنابردنە بۆ بانکی ناوەندییە.",
+      "بازاڕی ناوخۆیی ئەمریکا: ڕێژەی ڕیپۆ بەراورد بە مەودای ئامانج و بەکارهێنانی دامەزراوەی هەمیشەیی ڕیپۆ چاودێری بکە.",
+      "ڕێژەی دراو: گەشەی پێوەرەی دۆلار تەنها کاتێک بە نیشانەی کەمی بزانە کە لەگەڵ سێ پێوەرەکەی پێشوو هاوکات بێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پێوانەکردنی مەودای تا قەیران و بەهای سەقفی تێچوو",
+     "t": [
+      "هەنگاوی 1، پێوانەی بەکارهێنان: 114 ملیۆن دۆلار ئەمڕۆ بەرامبەر لوتکەی 470 ملیار دۆلاریی 2020 (470,000 ملیۆن) تەنها 0.0243%یە و بەرامبەر لوتکەی 580 ملیار دۆلاریی 2008 نزیکەی 0.0197%یە. لە 18ی نۆڤەمبەر کە ژمارەکە 146 بوو، بەکارهێنان 32 ملیۆن دۆلار یان 21.92% کەم بووەتەوە.",
+      "هەنگاوی 2، بەهای سەقف لە شۆکی مامناوەند (خەیاڵی): بانکێکی ئەوروپی 1 ملیار دۆلاری بۆ 84 ڕۆژ پێویستە. ئەگەر شۆکێک هاوتای مەزەندەی BIS بیسەکە 45 خاڵی بنەڕەتی بکاتەوە، هێڵی سواپ بە 25 خاڵی بنەڕەتی تێچووی زیادە 20 خاڵی بنەڕەتی کەم دەکاتەوە؛ پاشەکەوتکردن نزیکەی 466,667 دۆلارە.",
+      "هەنگاوی 3، شۆکی توند (خەیاڵی): بە دوو هێندەبوونی هەمان شۆک، بیسەکە دەگاتە 90 خاڵی بنەڕەتی؛ سەقفی هێڵی سواپ 65 خاڵی بنەڕەتی لە تێچووەکە لادەبات و پاشەکەوتکردن دەگاتە نزیکەی 1,516,667 دۆلار. کاریگەریی سەقفەکە بە توندیی قەیرانەکە بە شێوەی ناخەتی گەورە دەبێت.",
+      "هەنگاوی 4، بازاڕی ناوخۆیی: پەستانی ڕیپۆی کۆتایی ساڵ 9 خاڵی بنەڕەتی بەرزترە لە سەقفی مەودای ئامانج؛ 16 خاڵ کەمتر لە حاشییەی 25 خاڵی بنەڕەتیی هێڵی سواپ. لەگەڵ ڕاکێشانی کەم، وێنەی ئەمڕۆ «دۆلاری گران»ە، نەک «دۆلاری کەم»."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "هێڵە هەمیشەییەکان تەنها پێنج بانکی ناوەندی دەگرنەوە؛ بۆ ئابوورییە تازەپێگەیشتووەکان، هێڵی کاتی بڕیارێکی سیاسی و نادڵنیایە و نابێت بە گریمانە وەربگیرێت.",
+      "ڕاکێشانی کەم هەندێک جار نیشانەی «شەرمەزاریی» بەکارهێنانە، نەک نەبوونی پێویستی؛ بانکەکان ڕەنگە تا دواسات لە پەنابردن بۆ بانکی ناوەندی خۆیان بەدوور بگرن. بیس و ڕاکێشان هەمیشە پێکەوە ببینە.",
+      "ژمارەکانی هەنگاوی 2 و 3 خەیاڵین و بیسی ڕاستەقینە بەندە بە دراو، کاتی پێگەیشتن و کۆتایی وەرز؛ کۆتایی ساڵ بەزۆری بیسەکە بە کاتی دەکاتەوە.",
+      "ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "زنجیرەی هەفتانەی ڕاکێشان لە هێڵەکانی سواپت پشکنیوە؟",
+    "بیسی سواپی دراوت لەگەڵ ڕێژەی OIS لەگەڵ حاشییەی هێڵی سواپ بەراورد کردووە؟",
+    "ڕێژەی ڕیپۆت بەراورد بە مەودای ئامانجی فیدراڵ ڕیزێرف بینیوە؟",
+    "گەشەی پێوەرەی دۆلارت لە کەمیی دۆلار جیابووەتەوە؟",
+    "کۆتایی وەرز و کۆتایی ساڵت لە لێکدانەوەی بیسدا لەبەرچاو گرتووە؟"
+   ],
+   "mistakes": [
+    "بە یەکسان دانانی دۆلاری بەهێز لەگەڵ کەمیی دۆلار.",
+    "گریمانەی ئەوەی کە هەموو وڵاتان دەستیان بە هێڵی سواپ دەگات.",
+    "پشتگوێخستنی شەرمەزاریی بەکارهێنانی دامەزراوەکانی بانکی ناوەندی.",
+    "گشتاندنی بازدانی بیسی کۆتایی ساڵ بۆ قەیرانی پێکهاتەیی."
+   ],
+   "terms": [
+    [
+     "Central Bank Liquidity Swap",
+     "ئاڵوگۆڕی دراوی نێوان دوو بانکی ناوەندی کە دۆلار بۆ قەرزدان بە بانکە بیانییەکان دابین دەکات."
+    ],
+    [
+     "Covered Interest Parity (CIP)",
+     "یەکسانییەک کە دەڵێت قازانجی هەڵگیراو بە گرێبەستی داهاتووی دراو دەبێت لەگەڵ قازانجی ناوخۆیی یەکسان بێت."
+    ],
+    [
+     "Cross-Currency Basis",
+     "جیاوازیی نێوان تێچووی شاراوەی دۆلار لە بازاڕی سواپی دراو و ڕێژەی بازاڕی پارەی دۆلاری."
+    ],
+    [
+     "FIMA Repo Facility",
+     "دامەزراوەیەک کە ڕێگە بە بانکە ناوەندییەکان دەدات کاغەزی خەزێنە بەبێ فرۆشتن لە بازاڕدا، بگۆڕن بۆ دۆلار."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2151,5 +2327,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:07:00+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:07:05+00:00"
+  }
  }
 }

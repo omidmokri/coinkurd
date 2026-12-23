@@ -347,6 +347,176 @@
      "سود خالص به‌علاوهٔ استهلاک املاک و بدون سود یا زیان فروش دارایی؛ معیار رایج توان نقدی REIT."
     ]
    ]
+  },
+  "en": {
+   "title": "Analyzing the Behavior of Real Estate Stocks in Rising Interest Rate Regimes",
+   "dek": "Understand that real estate stocks and REITs are impacted by rising rate periods through several channels, why the unexpected component of monetary policy is more significant than the hike itself, and how to quantify the impact of a Federal Reserve meeting using market-implied probabilities and the cost of debt refinancing.",
+   "sections": [
+    {
+     "h": "Context: The December Hike and the Probability of a January Hike",
+     "t": [
+      "The Federal Reserve raised the target rate to 4.00 to 4.25 percent in December and signaled further hikes for 2027. The Kalshi prediction market had priced in a 98 percent probability of a December hike before the meeting, and currently, it places a 70 percent probability on a 25-basis-point hike in January (up from 56 percent on December 8).",
+      "The 10-year Treasury yield was 5.02 percent on December 21, and the 30-year fixed mortgage rate reached 7.15 percent on December 17, compared to 6.21 percent a year ago. According to Nareit, the 10-year yield rose by about 85 basis points in 2026 and saw ceilings above 5.25 percent, yet the FTSE Nareit All Equity REITs index has grown by more than 14 percent.",
+      "“The generation that grew up with near-zero rates saw no point in saving; the generation that had lived through double-digit rates saw no point in risk. Every generation sees the market through the window of its youth.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Concept: Four Channels of Rate Transmission to Real Estate Stocks",
+     "t": [
+      "Discount Channel: Higher rates increase the discount rate for rental cash flows and lower asset values.",
+      "Debt Channel: Real estate funds are leveraged and must refinance debt maturities at new rates.",
+      "Credit Channel: In addition to the Treasury rate, the corporate bond credit spread also determines the cost of capital.",
+      "Income Competition Channel: When risk-free bonds offer high yields, the dividend yield of real estate becomes relatively less attractive.",
+      "The key point is that the market prices in the anticipated portion of every hike in advance; what moves the price on the day of the decision is the gap between the decision and the expectation."
+     ]
+    },
+    {
+     "h": "Research Evidence: Surprise, High-Volatility Regime, and Fund Characteristics",
+     "t": [
+      "Research published in Economic Modelling (2011) showed that the unexpected component of monetary policy plays a much more significant role than the expected component on REIT returns; an unexpected contractionary policy has a significant adverse effect, and this effect is more severe in a recessionary market than in a boom market.",
+      "A study published in the Journal of Real Estate Research (2012) using a regime-switching model showed that in high-variance regimes, monetary shocks have an effect about twice as large on REITs compared to the S&P 500 index; the same index that closed at 7349.16 points on December 21 and rose 5.22 percent in one week.",
+      "Swanson et al. (2002) found that the daily risk premium of REIT stocks is sensitive to the Treasury maturity spread and the corporate bond credit spread, and that a structural change in the nineties made REITs more sensitive to credit risk. Allen et al. (2000) showed that differences in asset structure, financial leverage, management strategy, and level of expertise change a fund's sensitivity to rate and market risk."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Define the Regime, Isolate the Surprise",
+     "t": [
+      "Define the rate regime by the direction of monetary policy and the level of market volatility; in a high-volatility regime, estimate sensitivity to be about twice as cautious.",
+      "Before each meeting, record the market-priced probability, and after the decision, take the surprise to be the product of the magnitude of the change and the unpredicted probability.",
+      "For each fund, assess debt maturity, the share of floating-rate debt, and sensitivity to credit spreads.",
+      "Nareit notes that REIT prices often fall on the news of a rate hike, but their subsequent performance has been strong, and the implied capitalization rate of REITs is 140 basis points higher than the private real estate appraisal rate; incorporate this gap into your relative valuation analysis."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: The January Surprise and Refinancing Cost",
+     "t": [
+      "Step one, December: With a 98 percent probability, the expected component of a 25-basis-point hike was 24.5 basis points, and the surprise was only 0.5 basis points; this is why the hike itself did not create a large shock.",
+      "Step two, January: With a 70 percent probability, if a hike occurs, the surprise is 7.5 basis points, and if it does not occur, it is -17.5 basis points; meaning for real estate stocks, holding the rate steady is now bigger news than raising it.",
+      "Step three, Refinancing: Consider a hypothetical fund with $400 million in debt with a 4 percent coupon. With a 10-year yield of 5.02 percent and an investment-grade spread of 101 basis points, the new rate is approximately 6.03 percent, and the annual interest expense increases by $8.12 million.",
+      "Step four: If the Funds From Operations (FFO) of this hypothetical fund is $60 million, full refinancing consumes about 13.53 percent of it. For comparison, the 30-year mortgage rate has risen by 0.94 percentage points in one year."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "REITs are not homogeneous; data center, warehouse, office, and residential funds have different sensitivities to rates and the economic cycle, and the sector average can be misleading.",
+      "Prediction market probabilities may change rapidly before the meeting; assess the surprise using the last price before the decision, not a figure from several days prior.",
+      "Historical relationships may break down in new regimes, and no number in this example is a forecast. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Identify the current rate regime and volatility regime.",
+    "Record the priced-in probability of the next meeting and calculate the surprise.",
+    "Examine the debt maturities and refinancing rate of each fund.",
+    "Assess sensitivity to credit spreads alongside sensitivity to Treasury rates.",
+    "Convert the refinancing impact into a percentage of FFO."
+   ],
+   "mistakes": [
+    "Reacting to the rate decision itself without considering how much of it was anticipated.",
+    "Viewing all real estate sub-sectors as identical in the face of rates.",
+    "Ignoring credit spreads and focusing solely on Treasury rates.",
+    "Using sensitivity from low-volatility periods in a high-volatility regime."
+   ],
+   "terms": [
+    [
+     "REIT",
+     "A real estate investment trust that distributes most of its earnings and whose shares are traded on the stock exchange."
+    ],
+    [
+     "Monetary Policy Surprise",
+     "The distance of the actual monetary policy decision from the expectation that the market had priced in before the meeting."
+    ],
+    [
+     "FFO (Funds From Operations)",
+     "Net income plus real estate depreciation and excluding gains or losses from asset sales; a common metric for a REIT's cash capacity."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکردنەوەی ڕەفتاری پشکی موڵک و خانوبەرە لە ڕژێمەکانی بەرزکردنەوەی ڕێژەی سووددا",
+   "dek": "تێبگە کە چۆن پشکەکانی موڵک و سندوقەکانی REIT لە ماوەی بەرزبوونەوەی ڕێژەی سووددا لە چەند کەناڵێکەوە زیانیان پێ دەگات، بۆچی بەشی چاوەڕواننەکراوی سیاسەتی نەختینەیی لە خودی بەرزکردنەوەکە گرنگترە و چۆن بە بەکارهێنانی ئەگەرەکانی بازاڕی پێشبینی و تێچووی دووبارە دابینکردنی قەرز، کاریگەریی کۆبوونەوەیەکی فیدراڵ ڕیزێڤ بە ژمارە دەستنیشان بکەیت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بەرزکردنەوەی مانگی دیسەمبەر و ئەگەری بەرزکردنەوەی مانگی ژانویە",
+     "t": [
+      "فیدراڵ ڕیزێڤ لە مانگی دیسەمبەردا ڕێژەی ئامانجی گەیاندە ٤.٠٠ بۆ ٤.٢٥٪ و ئاماژەی بە بەرزکردنەوەی زیاتر بۆ ساڵی ٢٠٢٧ دا. بازاڕی پێشبینی کالشی پێش کۆبوونەوەکە ئەگەری بەرزکردنەوەی دیسەمبەری بە ٩٨٪ نرخاندبوو و دوای ئەوە، ئەگەری بەرزکردنەوەی ٢٥ خاڵی بنەڕەتی لە ژانویەدا بە ٧٠٪ دەبینێت (لە ٥٦٪ لە ٨ی دیسەمبەردا).",
+      "سوودی ١٠ ساڵەی خەزێنە لە ٢١ی دیسەمبەر ٥.٠٢٪ بوو و ڕێژەی سوودی قەرزی خانووبەرەی جێگیری ٣٠ ساڵە لە ١٧ی دیسەمبەر گەیشتە ٧.١٥٪، بەرامبەر بە ٦.٢١٪ لە ساڵێک پێشتر. بەپێی ڕاپۆرتی ناریت، سوودی ١٠ ساڵە لە ٢٠٢٦ نزیکەی ٨٥ خاڵی بنەڕەتی بەرزبووەوە و ئاستی سەرووی ٥.٢٥٪ی بینی، لەگەڵ ئەوەشدا پێنوێنی FTSE Nareit All Equity REITs زیاتر لە ١٤٪ گەشەی کردووە.",
+      "«ئەو نەوەیەی بە سوودی نزیک لە سفر گەورە بوو، پاشەکەوتی بە بێمانا بینی؛ ئەو نەوەیەی سوودی دوو ژمارەیی تاقی کردبووەوە، مەترسی. هەر نەوەیەک بازاڕ لە پەنجەرەی گەنجێتیی خۆیەوە دەبینێت.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "چەمک: چوار کەناڵی گواستنەوەی ڕێژەی سوود بۆ پشکەکانی موڵک",
+     "t": [
+      "کەناڵی داشکاندن: ڕێژەی سوودی بەرزتر، ڕێژەی داشکاندنی دراوی کرێ بەرز دەکاتەوە و بەهای دارایی دادەبەزێنێت.",
+      "کەناڵی قەرز: سندوقەکانی موڵک خاوەنی قەرزن و دەبێت وادەی قەرزەکانیان بە ڕێژەی نوێ دووبارە دابین بکەنەوە.",
+      "کەناڵی کرێدیت: جگە لە ڕێژەی خەزێنە، سپڕێدی کرێدیتی قەرزە کۆمپانیاکانیش تێچووی سەرمایە دیاری دەکەن.",
+      "کەناڵی ڕکابەری داهات: کاتێک قەرزە بێ مەترسییەکان سوودی بەرز دەدەن، سوودی دابەشکراوی موڵک سەرنجڕاکێشیی ڕێژەیی کەمتری دەبێت.",
+      "خاڵی سەرەکی ئەوەیە کە بازاڕ بەشی پێشبینیکراوی هەر بەرزکردنەوەیەک لە پێشەوە لە نرخدا جێگیر دەکات؛ ئەوەی لە ڕۆژی بڕیاردا نرخ دەجوڵێنێت، مەودای نێوان بڕیارەکە و چاوەڕوانییەکانە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: سەرسوڕمان، ڕژێمی پڕ لە گۆڕانکاری و تایبەتمەندییەکانی سندوق",
+     "t": [
+      "توێژینەوەیەک کە لە Economic Modelling (٢٠١١) بڵاوکراوەتەوە دەریخستووە بەشی چاوەڕواننەکراوی سیاسەتی نەختینەیی ڕۆڵێکی زۆر بەرچاوتر لە بەشی چاوەڕوانکراو لەسەر قازانجی REITەکان دەبینێت، سیاسەتی توندوتۆڵی چاوەڕواننەکراو کاریگەرییەکی نەرێنیی بەرچاوی هەیە و ئەم کاریگەرییە لە بازاڕی پاشەکشەدا توندترە لە بازاڕی گەشە.",
+      "توێژینەوەیەک کە لە Journal of Real Estate Research (٢٠١٢) بە مۆدێلی گۆڕانی ڕژێم بڵاوکراوەتەوە دەریخستووە لە ڕژێمەکانی گۆڕانکاریی بەرزدا، شۆکە نەختینەییەکان کاریگەرییەکی نزیکەی دوو هێندە زیاتریان لەسەر REITەکان هەیە بەراورد بە پێنوێنی S&P 500؛ هەمان ئەو پێنوێنەی کە لە ٢١ی دیسەمبەر لەسەر ٧٣٤٩.١٦ خاڵ داخرا و لە یەک هەفتەدا ٥.٢٢٪ بەرزبووەوە.",
+      "سوانسۆن، تیس و کەیسی (Swanson et al., 2002) بۆیان دەرکەوت کە پاداشتی مەترسی ڕۆژانەی پشکەکانی REIT هەستیارە بە سپڕێدی وادەی خەزێنە و سپڕێدی کرێدیتی قەرزە کۆمپانیاکان و لە دەیەی نەوەدەکاندا گۆڕانکارییەکی پێکهاتەیی REITەکانی بەرامبەر بە مەترسی کرێدیت هەستیارتر کردووە. ئاڵن، مادۆرا و سپرینگەریش (Allen et al., 2000) نیشانیان دا کە جیاوازی لە پێکهاتەی دارایی، قەرز، ستراتیژی بەڕێوەبردن و ئاستی شارەزایی، هەستیاریی سندوق بەرامبەر بە مەترسی ڕێژەی سوود و بازاڕ دەگۆڕێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: ڕژێمەکە پێناسە بکە، سەرسوڕمانەکە جیا بکەرەوە",
+     "t": [
+      "ڕژێمی ڕێژەی سوود بە ئاراستەی سیاسەتی نەختینەیی و ئاستی گۆڕانکاریی بازاڕ پێناسە بکە؛ لە ڕژێمی پڕ لە گۆڕانکاریدا هەستیارییەکە تا نزیکەی دوو هێندە وریایانەتر مەزەندە بکە.",
+      "پێش هەر کۆبوونەوەیەک، ئەگەری نرخاندراوی بازاڕ تۆمار بکە و دوای بڕیارەکە، سەرسوڕمانەکە بە یەکسان بە ئەنجامی لێکدانی قەبارەی گۆڕانکاری لە ئەگەری پێشبینینەکراودا دابنێ.",
+      "بۆ هەر سندوقێک، وادەی قەرز، پشکی قەرز بە ڕێژەی گۆڕاو و هەستیاری بە سپڕێدی کرێدیت هەڵبسەنگێنە.",
+      "ناریت وەبیر دەهێنێتەوە کە نرخی REITەکان زۆرجار بە هەواڵی بەرزکردنەوەی ڕێژەی سوود دادەبەزێت بەڵام ئەنجامی دواتریان بەهێز بووە و ڕێژەی وەبەرهێنانی ناڕاستەوخۆی REITەکان ١٤٠ خاڵی بنەڕەتی بەرزترە لە ڕێژەی هەڵسەنگاندنی موڵکی تایبەت؛ ئەم کەلێنە لە شیکاریی نرخاندنی ڕێژەییدا لەبەرچاو بگرە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: سەرسوڕمانی ژانویە و تێچووی دووبارە دابینکردن",
+     "t": [
+      "هەنگاوی یەکەم، دیسەمبەر: بە ئەگەری ٩٨٪، بەشی چاوەڕوانکراوی بەرزکردنەوەی ٢٥ خاڵی بنەڕەتی یەکسان بوو بە ٢٤.٥ خاڵی بنەڕەتی و سەرسوڕمانەکە تەنها ٠.٥ خاڵی بنەڕەتی بوو؛ هۆکارەکە ئەوەیە کە خودی بەرزکردنەوەکە تەکانێکی گەورەی دروست نەکرد.",
+      "هەنگاوی دووەم، ژانویە: بە ئەگەری ٧٠٪، ئەگەر بەرزکردنەوە ڕوو بدات سەرسوڕمانەکە ٧.٥ خاڵی بنەڕەتییە و ئەگەر ڕوو نەدات ١٧.٥- خاڵی بنەڕەتییە؛ واتە بۆ پشکەکانی موڵک، ڕاگرتنی ڕێژەی سوود ئێستا هەواڵێکی گەورەترە لە بەرزکردنەوەی.",
+      "هەنگاوی سێیەم، دووبارە دابینکردن: سندوقێکی گریمانەیی بە ٤٠٠ ملیۆن دۆلار قەرز بە کوپۆنی ٤٪ لەبەرچاو بگرە. بە سوودی ١٠ ساڵەی ٥.٠٢٪ و سپڕێدی پلەی وەبەرهێنانی ١٠١ خاڵی بنەڕەتی، ڕێژەی نوێ نزیکەی ٦.٠٣٪یە و تێچووی سوودی ساڵانە ٨.١٢ ملیۆن دۆلار زیاتر دەبێت.",
+      "هەنگاوی چوارەم: ئەگەر ڕۆیشتنی پارەی کارپێکردن (FFO)ی ئەم سندوقە گریمانەییە ٦٠ ملیۆن دۆلار بێت، دووبارە دابینکردنی تەواو نزیکەی ١٣.٥٣٪ی ئەوە دەبات. بۆ بەراورد، ڕێژەی قەرزی خانووبەرەی ٣٠ ساڵە لە ساڵێکدا ٠.٩٤ خاڵی سەدی بەرزبووەتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "REITەکان یەکدەست نین؛ سندوقەکانی سەنتەری داتا، کۆگا، ئیداری و نیشتەجێبوون هەستیاریی جیاوازیان بەرامبەر بە ڕێژەی سوود و سووڕی ئابووری هەیە و تێکڕای بەشەکە دەکرێت هەڵخەڵەتێنەر بێت.",
+      "ئەگەرەکانی بازاڕی پێشبینی لەوانەیە پێش کۆبوونەوەکە بە خێرایی بگۆڕێن؛ سەرسوڕمانەکە بە دوایین نرخ پێش بڕیارەکە هەڵبسەنگێنە، نەک بە ژمارەی چەند ڕۆژێک پێشتر.",
+      "پەیوەندییە مێژووییەکان لە ڕژێمە نوێیەکاندا لەوانەیە تێکبشکێن و هیچ ژمارەیەک لەم نموونەیەدا پێشبینی نییە. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕژێمی ڕێژەی سوود و ڕژێمی گۆڕانکاریی ئێستا دیاری بکە.",
+    "ئەگەری نرخاندراوی کۆبوونەوەی داهاتوو تۆمار بکە و سەرسوڕمانەکە حیساب بکە.",
+    "وادەی قەرزەکان و ڕێژەی دووبارە دابینکردنی هەر سندوقێک بپشکنە.",
+    "هەستیاری بە سپڕێدی کرێدیت لە تەنیشت هەستیاری بە ڕێژەی خەزێنە هەڵبسەنگێنە.",
+    "کاریگەریی دووبارە دابینکردن بکە بە ڕێژەیەک لە FFO."
+   ],
+   "mistakes": [
+    "کاردانەوە بەرامبەر بە خودی بڕیاری ڕێژەی سوود بەبێ لەبەرچاوگرتنی ئەوەی چەند لێی پێشبینی کرابوو.",
+    "بە یەک چاو سەیرکردنی هەموو بەشە لاوەکییەکانی موڵک بەرامبەر بە ڕێژەی سوود.",
+    "پشتگوێخستنی سپڕێدی کرێدیت و تەنها سەرنجدانە سەر ڕێژەی خەزێنە.",
+    "بەکارهێنانی هەستیاریی ماوە کەم گۆڕانکارییەکان لە ڕژێمی پڕ گۆڕانکاریدا."
+   ],
+   "terms": [
+    [
+     "REIT",
+     "سندوقی وەبەرهێنانی موڵک کە زۆربەی قازانجەکەی دابەش دەکات و پشکەکانی لە بۆرسەدا مامەڵەیان پێوە دەکرێت."
+    ],
+    [
+     "Monetary Policy Surprise",
+     "مەودای نێوان بڕیاری ڕاستەقینەی سیاسەتی نەختینەیی و ئەو چاوەڕوانییەی کە بازاڕ پێش کۆبوونەوەکە نرخاندبووی."
+    ],
+    [
+     "FFO (Funds From Operations)",
+     "قازانجی پاک زیادکردنی داشکاندنی موڵک و بەبێ قازانج یان زیانی فرۆشتنی دارایی؛ پێوەرێکی باوی توانای نەختینەیی REIT."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1547,5 +1717,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:18:02+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:18:06+00:00"
+  }
  }
 }

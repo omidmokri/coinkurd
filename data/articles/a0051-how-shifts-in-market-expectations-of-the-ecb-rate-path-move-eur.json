@@ -423,6 +423,176 @@
      "رابطه‌ای نظری که تغییر مورد انتظار نرخ ارز را با تفاضل نرخ بهره پیوند می‌دهد و در عمل با صرف ریسک تعدیل می‌شود."
     ]
    ]
+  },
+  "en": {
+   "title": "The impact of changes in market expectations of the ECB interest rate path on EUR/USD",
+   "dek": "Understand why the EUR/USD rate reacts more to changes in the \"expected path\" of rates than to the ECB's decision itself, and how to quantify policy surprises using this week's data.",
+   "sections": [
+    {
+     "h": "Context: The anticipated December 17 hike and the unmoved Euro",
+     "t": [
+      "On December 17, the European Central Bank (ECB) raised the deposit facility rate by 25 basis points from 2.50% to 2.75%, the highest level for this rate since March 2025. The main refinancing operations rate is 2.90% and the marginal lending facility rate is 3.15% as of December 23.",
+      "The EUR/USD reaction, however, was muted: the pair was around 1.0709 before the decision, rose to 1.0723 after the announcement, fell to 1.0684 after Christine Lagarde's press conference, and returned to near 1.0706 by 11:00 AM New York time. The intraday range was 0.0039, or about 39 pips.",
+      "In contrast, the larger trend has occurred elsewhere: the EUR/USD reference rate was recorded at 1.069 on December 22, showing a decline over both one month and one year (2.28% and 9.14% decreases, respectively), while the US Dollar Index (DXY) has risen 2.18% in one month. This article asks: if nothing moved on the day of the decision, what is moving the Euro?"
+     ]
+    },
+    {
+     "h": "Concept: The expected rate path, not the decision itself",
+     "t": [
+      "Under the logic of Uncovered Interest Parity, today's exchange rate is a function of the sum of expected interest rate differentials in future periods. Therefore, a hike that the market has already fully priced in adds no new information to the price; what moves the price is a \"revision\" to the future path. Engel shows that the currency of countries with high real interest rates is stronger than what the expected real rate differential path explains; meaning risk premium also plays a role in this equation.",
+      "To operationalize this idea, we divide each decision into two components: anticipated and surprise. Before the meeting, the derivatives market had priced in a 93% probability for a 0.25 percentage point hike to 2.75%. Thus, the expected hike was 23.25 basis points, and the surprise component was only 1.75 basis points.",
+      "The second channel is forward guidance: the same pricing indicated a 54% probability for a similar-sized hike at the next meeting and about 0.61 percentage points of cumulative tightening through October 2027; equivalent to two quarter-point hikes and a portion of a third.",
+      "The third channel is relativity: the Federal Reserve raised the federal funds rate range to 4%–4.25% on December 9. With a midpoint of 4.125%, the short-term differential with the ECB deposit rate is about 1.375 percentage points in favor of the dollar."
+     ]
+    },
+    {
+     "h": "Research evidence: Surprises have an impact, anticipated moves less so",
+     "t": [
+      "Kearns and Manners, using intraday data from four countries, have shown that an unanticipated 25-basis-point tightening leads to a rapid currency appreciation of about 0.35%; if the market perceives the change as permanent, the effect reaches about 0.4%, and if the decision merely pulls forward an already expected change, the effect is about 0.2%.",
+      "Eichenbaum and Evans have also shown that a monetary policy tightening shock leads to a sustained and significant appreciation of the currency in nominal and real terms and to a persistent deviation from Uncovered Interest Parity; meaning the effect of a surprise does not end in one day.",
+      "Faust et al., in their study of high-frequency exchange rate reactions to macro news, found that stronger-than-expected news strengthens the currency on the same day, but simultaneously implies expected future weakening or a change in the risk premium. This finding warns that the jump on the day of the news should not be simply extrapolated to longer horizons."
+     ]
+    },
+    {
+     "h": "Analytical framework: Four steps to reading changes in expectations",
+     "t": [
+      "Step 1: Read the priced-in probability before each meeting from futures contracts or Overnight Index Swaps (OIS) and calculate the surprise component in basis points.",
+      "Step 2: Assess the change in expected cumulative tightening over a twelve-month horizon for the ECB and the Federal Reserve separately; what moves EUR/USD is the differential between these two revisions, not one of them.",
+      "Step 3: To convert the revision into an approximate size of movement, use the 0.2% to 0.35% range per 25 basis points only as an order of magnitude, not as a forecast.",
+      "Step 4: Examine positioning. In the week ending December 14, the net speculative position in the Euro was negative 75.8 thousand contracts; the absolute value of this number is 75.8 thousand, and a market crowded on one side reacts asymmetrically to revisions in expectations.",
+      "Incoming inflation data are the primary drivers of path revisions: Eurozone inflation for November was 3.7% against an expectation of 3.9%, and core inflation reached 2.4%, but the ECB raised its inflation forecast for next year from 2.5% to 3.1%; meaning a 0.6 percentage point upward revision, which is the reason for remaining open to the next hike."
+     ]
+    },
+    {
+     "h": "Example using today's data: Measuring the December 17 surprise and a hypothetical scenario",
+     "t": [
+      "Step 1, expected effect of the surprise: The surprise component was 1.75 basis points. With a sensitivity of 0.35% per 25 basis points, the estimated effect is 0.0245%, which on a rate of 1.0709 becomes about 0.00026, or less than three pips.",
+      "Step 2, comparison with reality: The rate went from 1.0709 to 1.0706, a change of 0.0003; on the same order of magnitude as the Step 1 estimate. However, the intraday range of 0.0039 was equivalent to about 0.36% of the pre-decision rate; the bulk of this volatility occurred during the press conference and around forward guidance, not at the moment of the rate announcement.",
+      "Step 3, size of the priced-in path: 0.61 percentage points of cumulative tightening means 61 basis points, equivalent to 2.44 quarter-point hikes.",
+      "Step 4, hypothetical scenario: Assume subsequent data forces the market to remove half of this path, i.e., 30.5 basis points, and the dollar side remains constant. With the same sensitivity, the approximate effect is 0.427%, and the rate of 1.069 reaches about 1.0644. This number is not a forecast; it only shows that the path revision has about 17 times the weight of the decision-day surprise."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Research sensitivities are derived from other periods and countries and are not constant; today's inflation regime, year-end liquidity levels, and the composition of investors can make the actual coefficient smaller or larger.",
+      "Do not forget the dollar side: The 2.18% rise in DXY in one month shows that part of the Euro's decline is related to revisions in expectations for the Federal Reserve and demand for the dollar, not the ECB. Single-leg analysis yields misleading results.",
+      "Derivatives market probabilities change every day, and the figures in this example refer to the period before the December 17 meeting; update the data before any use and record the date next to the number. This content is educational, not financial advice. Omid Dabbaghchi Mokri."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you recorded the priced-in probability of each meeting before and after the decision?",
+    "Have you calculated the surprise component in basis points, rather than as \"tightening\" or \"easing\"?",
+    "Have you assessed the twelve-month path revision for the ECB and the Federal Reserve separately?",
+    "Have you placed the date of inflation data and the bank's new staff forecasts next to your analysis?",
+    "Have you examined speculative positioning to gauge asymmetric reaction?"
+   ],
+   "mistakes": [
+    "Reading every rate hike as positive news for the Euro, without considering whether it was already priced in.",
+    "Extrapolating the jump at the moment of the announcement to subsequent days and weeks.",
+    "Ignoring forward guidance in the press conference, which is often more important than the decision itself.",
+    "Using research coefficients as a definitive price forecast."
+   ],
+   "terms": [
+    [
+     "Policy surprise",
+     "The difference between the central bank's actual decision and what the market had priced in before the meeting, in basis points."
+    ],
+    [
+     "Expected rate path",
+     "The policy rate path extracted from the prices of futures contracts and swaps for future meetings."
+    ],
+    [
+     "Uncovered Interest Parity",
+     "A theoretical relationship that links the expected change in the exchange rate to the interest rate differential, adjusted in practice by the risk premium."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کاریگەریی گۆڕانکاریی چاوەڕوانییەکانی بازاڕ لەسەر ڕێڕەوی ڕێژەی سوودی ECB لەسەر EUR/USD",
+   "dek": "تێبگە کە بۆچی ڕێژەی یۆرۆ بەرامبەر دۆلار زیاتر لە بڕیارەکەی بانکی ناوەندی ئەوروپا، کاردانەوەی بۆ «ڕێڕەوی چاوەڕوانکراو»ی ڕێژەی سوود هەیە، و چۆن دەکرێت بە بەکارهێنانی داتاکانی ئەم هەفتەیە، سەرسوڕمانی سیاسەتی نەختینەیی بکەیت بە ژمارە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بەرزبوونەوەی پێشبینیکراوی ١٧ی کانوونی یەکەم و یۆرۆیەک کە نەجوڵا",
+     "t": [
+      "بانکی ناوەندی ئەوروپا (ECB) لە ١٧ی کانوونی یەکەمدا ڕێژەی ئاسانکاریی سپاردنی بە بڕی ٢٥ خاڵی بنەڕەتی لە ٢.٥٠ بۆ ٢.٧٥٪ بەرزکردەوە؛ کە بەرزترین ئاستی ئەم ڕێژەیەیە لە ئازاری ٢٠٢٥ەوە. ڕێژەی ئۆپەراسیۆنە سەرەکییەکانی دابینکردنی دارایی لە ٢٣ی کانوونی یەکەمەوە ٢.٩٠٪ و ڕێژەی ئاسانکاریی قەرزی شەوانە ٣.١٥٪ بوو.",
+      "کاردانەوەی EUR/USD بەڵام بچووک بوو: جووت دراوەکە پێش بڕیارەکە نزیکەی ١.٠٧٠٩ بوو، دوای ڕاگەیاندنەکە بۆ ١.٠٧٢٣ بەرزبووەوە، دوای کۆتاییهاتنی کۆنفرانسە ڕۆژنامەوانییەکەی کریستین لاگارد بۆ ١.٠٦٨٤ دابەزی و تا کاتژمێر ١١ی کاتی نیویۆرک دیسان بۆ نزیکەی ١.٠٧٠٦ گەڕایەوە. مەودای ئەم گۆڕانکارییە لەناو ڕۆژەکەدا ٠.٠٠٣٩ واتە نزیکەی ٣٩ پیپ بوو.",
+      "بە پێچەوانەوە، ڕەوتە گەورەکە لە شوێنێکی تر ڕوویداوە: ڕێژەی بنەڕەتی EUR/USD لە ٢٢ی کانوونی یەکەمدا ١.٠٦٩ تۆمار کراوە کە لە ماوەی یەک مانگ و یەک ساڵدا دابەزینی نیشان داوە (بە ڕیزبەندی ٢.٢٨ و ٩.١٤٪ دابەزین)، لە کاتێکدا پێوەرەی دۆلار (DXY) لە یەک مانگدا ٢.١٨٪ بەرز بووەتەوە. پرسیاری ئەم وتارە هەر ئەمەیە: ئەگەر لە ڕۆژی بڕیارەکەدا هیچ شتێک نەجوڵابێت، چی یۆرۆ دەجوڵێنێت؟"
+     ]
+    },
+    {
+     "h": "چەمک: ڕێڕەوی چاوەڕوانکراوی ڕێژەی سوود، نەک خودی بڕیارەکە",
+     "t": [
+      "لە لۆژیکی یەکسانیی ڕێژەی سوودی داپۆشراونەکراو (Uncovered Interest Parity)، ڕێژەی دراوی ئەمڕۆ شوێنکەوتەی کۆی جیاوازیی ڕێژەی سوودی چاوەڕوانکراو لە خولەکانی داهاتوودایە. کەواتە ئەو بەرزبوونەوەیەی بازاڕ پێشتر بە تەواوی نرخەکەی دیاری کردووە، زانیارییەکی نوێ بۆ نرخەکە زیاد ناکات؛ ئەوەی نرخ دەجوڵێنێت «پێداچوونەوە»یە بە ڕێڕەوی داهاتوودا. ئینگڵ نیشانی دەدات کە دراوی وڵاتانی خاوەن ڕێژەی سوودی ڕاستەقینەی بەرز، بەهێزترە لەوەی کە ڕێڕەوی چاوەڕوانکراوی جیاوازیی ڕێژەی ڕاستەقینە ڕوونی دەکاتەوە؛ واتە قازانجی مەترسیش لەم هاوکێشەیەدا پشکی هەیە.",
+      "بۆ بەکردەییکردنی ئەم بیرۆکەیە، هەر بڕیارێک دابەش دەکەین بۆ دوو بەشی پێشبینیکراو و سەرسوڕهێنەر. پێش کۆبوونەوەکە، بازاڕی مشتەقەکان ئەگەری ٩٣٪ی بۆ بەرزبوونەوەی ٠.٢٥ خاڵی بنەڕەتی بۆ ٢.٧٥٪ دیاری کردبوو. کەواتە بەرزبوونەوە چاوەڕوانکراوەکە ٢٣.٢٥ خاڵی بنەڕەتی و بەشە سەرسوڕهێنەرەکە تەنها ١.٧٥ خاڵی بنەڕەتی بوو.",
+      "کەناڵی دووەم، ڕێنمایی داهاتووە: هەمان نرخدیاریکردن، ئەگەری ٥٤٪ی بۆ بەرزبوونەوەیەکی هاوشێوە لە کۆبوونەوەی داهاتوودا و نزیکەی ٠.٦١ خاڵی بنەڕەتی گرژبوونی کۆکراوە تا تشرینی یەکەمی ٢٠٢٧ نیشان دەدا؛ هاوتای دوو بەرزبوونەوەی چارەکە سەدییەک و بەشێک لە سێیەم.",
+      "کەناڵی سێیەم، ڕێژەیی بوونە: فیدراڵ ڕیزێڤ لە ٩ی کانوونی یەکەمدا مەودای ڕێژەی فیدراڵی بۆ ٤ بۆ ٤.٢٥٪ بەرز کردەوە. بە ناوەندی ٤.١٢٥٪، جیاوازیی کورتخایەن لەگەڵ ڕێژەی سپاردنی ECB نزیکەی ١.٣٧٥ خاڵی بنەڕەتی بە قازانجی دۆلارە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: سەرسوڕمان کاریگەری هەیە، پێشبینیکراو کەمتر",
+     "t": [
+      "کێرنز و مێنەرز بە داتاکانی ناو ڕۆژی چوار وڵات نیشانیان داوە کە گرژبوونێکی پێشبینینەکراوی ٢٥ خاڵی بنەڕەتی دەبێتە هۆی بەهێزبوونی خێرای نزیکەی ٠.٣٥٪ی دراوەکە؛ ئەگەر بازاڕ گۆڕانکارییەکە بە بەردەوام بزانێت کاریگەرییەکە دەگاتە نزیکەی ٠.٤٪ و ئەگەر بڕیارەکە تەنها گۆڕانکارییەکی پێشوەختە چاوەڕوانکراو پێش بخات، کاریگەرییەکە نزیکەی ٠.٢٪ە.",
+      "ئایشێنباوم و ئیڤانزیش نیشانیان داوە کە شۆکی گرژبوونی سیاسەتی نەختینەیی دەبێتە هۆی بەهێزبوونی بەردەوام و ماناداری دراوەکە لە ئاستی ناوەکی و ڕاستەقینەدا و دەبێتە هۆی لادانی بەردەوام لە یەکسانیی ڕێژەی سوودی داپۆشراونەکراو؛ واتە کاریگەریی سەرسوڕمان لە یەک ڕۆژدا کۆتایی نایەت.",
+      "فاوست و هاوکارانی لە کاردانەوەی خێرای ڕێژەی دراو بەرامبەر هەواڵە گەورەکاندا بۆیان دەرکەوتووە کە هەواڵی بەهێزتر لە چاوەڕوانی، دراوەکە لە هەمان ڕۆژدا بەهێز دەکات، بەڵام لە هەمان کاتدا بە واتای لاوازبوونی چاوەڕوانکراو لە داهاتوودا یان گۆڕانکاری لە قازانجی مەترسیدایە. ئەم دۆزینەوەیە هۆشداری دەدات کە بازدانی ڕۆژی هەواڵەکە نابێت بە ئاسانی بۆ ئاسۆ دوورترەکان فراوان بکرێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار هەنگاو بۆ خوێندنەوەی گۆڕانکاریی چاوەڕوانییەکان",
+     "t": [
+      "هەنگاوی یەکەم: ئەگەری نرخدیاریکراو پێش هەر کۆبوونەوەیەک لە گرێبەستەکانی داهاتوو یان سووپی پێوەرەی شەوانە (OIS) بخوێننەوە و بەشە سەرسوڕهێنەرەکە بە خاڵی بنەڕەتی حیساب بکەن.",
+      "هەنگاوی دووەم: گۆڕانکاریی گرژبوونی کۆکراوەی چاوەڕوانکراو لە ئاسۆی دوازدە مانگدا بۆ ECB و فیدراڵ ڕیزێڤ بە جیا هەڵسەنگێنن؛ ئەوەی EUR/USD دەجوڵێنێت جیاوازیی ئەم دوو پێداچوونەوەیەیە، نەک یەکێکیان.",
+      "هەنگاوی سێیەم: بۆ گۆڕینی پێداچوونەوە بۆ قەبارەی نزیکەی جوڵەکە، مەودای ٠.٢ بۆ ٠.٣٥٪ بەرامبەر هەر ٢٥ خاڵی بنەڕەتی تەنها وەک پلەی گەورەیی بەکاربهێنن، نەک پێشبینی.",
+      "هەنگاوی چوارەم: پێگەیاندنەکە تاوتوێ بکەن. لە هەفتەی کۆتایی ١٤ی کانوونی یەکەمدا، پوختەی پێگەی سپێکولاتۆرەکان لە یۆرۆدا نێگەتیڤ ٧٥.٨ هەزار گرێبەست بوو؛ بەهای ڕەهای ئەم ژمارەیە ٧٥.٨ هەزارە و بازاڕی قەرەباڵغ لە یەک لایەن، کاردانەوەی نایەکسان بۆ پێداچوونەوەی چاوەڕوانییەکان نیشان دەدات.",
+      "داتاکانی هەڵاوسانی هاتوو، سەرچاوەی سەرەکیی پێداچوونەوەی ڕێڕەوەکەن: هەڵاوسانی تشرینی دووەمی ناوچەی یۆرۆ ٣.٧٪ بوو بەرامبەر چاوەڕوانیی ٣.٩٪ و هەڵاوسانی بنەڕەتی گەیشتە ٢.٤٪، بەڵام ECB پێشبینیی هەڵاوسانی ساڵی داهاتووی لە ٢.٥ بۆ ٣.١٪ بەرز کردەوە؛ واتە ٠.٦ خاڵی بنەڕەتی پێداچوونەوەی بەرزکەرەوە کە هۆکاری کراوە مانەوەیە لە بەرزبوونەوەی داهاتوودا."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پێوانی سەرسوڕمانی ١٧ی کانوونی یەکەم و سیناریۆیەکی گریمانەیی",
+     "t": [
+      "هەنگاوی ١، کاریگەریی چاوەڕوانکراوی سەرسوڕمان: بەشە سەرسوڕهێنەرەکە ١.٧٥ خاڵی بنەڕەتی بوو. بە هەستیاریی ٠.٣٥٪ بەرامبەر ٢٥ خاڵی بنەڕەتی، کاریگەریی خەمڵێنراو ٠.٠٢٤٥٪ە کە لەسەر ڕێژەی ١.٠٧٠٩ دەبێتە نزیکەی ٠.٠٠٠٢٦ واتە کەمتر لە سێ پیپ.",
+      "هەنگاوی ٢، بەراورد لەگەڵ ڕاستی: ڕێژەکە لە ١.٠٧٠٩ گەیشتە ١.٠٧٠٦، واتە گۆڕانکاریی ٠.٠٠٠٣؛ هاوتای خەمڵاندنی هەنگاوی ١. بەڵام مەودای ناو ڕۆژەکە ٠.٠٠٣٩ هاوتای نزیکەی ٠.٣٦٪ی ڕێژەی پێش بڕیارەکە بوو؛ بەشێکی زۆری ئەم گۆڕانکارییە لە کاتی کۆنفرانسە ڕۆژنامەوانییەکە و دەوروبەری ڕێنمایی داهاتوودا ڕوویدا، نەک لە ساتەوەختی ڕاگەیاندنی ڕێژەکەدا.",
+      "هەنگاوی ٣، قەبارەی ڕێڕەوی نرخدیاریکراو: گرژبوونی کۆکراوەی ٠.٦١ خاڵی بنەڕەتی واتە ٦١ خاڵی بنەڕەتی، هاوتای ٢.٤٤ بەرزبوونەوەی چارەکە سەدییەک.",
+      "هەنگاوی ٤، سیناریۆی گریمانەیی: گریمانە بکەن داتاکانی داهاتوو بازاڕ ناچار بکات نیوەی ئەم ڕێڕەوە بسڕێتەوە، واتە ٣٠.٥ خاڵی بنەڕەتی، و لایەنی دۆلار جێگیر بمێنێتەوە. بە هەمان هەستیاری، کاریگەریی نزیکەیی ٠.٤٢٧٪ە و ڕێژەی ١.٠٦٩ دەگاتە نزیکەی ١.٠٦٤٤. ئەم ژمارەیە پێشبینی نییە؛ تەنها نیشان دەدات پێداچوونەوەی ڕێڕەو نزیکەی ١٧ هێندەی سەرسوڕمانی ڕۆژی بڕیارەکە کێشی هەیە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "هەستیارییە توێژینەوەییەکان لە خول و وڵاتانی ترەوە بەدەست هاتوون و جێگیر نین؛ ڕژێمی هەڵاوسانی ئەمڕۆ، ئاستی نەختینەیی کۆتایی ساڵ و پێکهاتەی وەبەرهێنەران دەتوانێت کۆئێفیسیێنتی ڕاستەقینە بچووکتر یان گەورەتر بکات.",
+      "لایەنی دۆلار لەبیر مەکەن: بەرزبوونەوەی ٢.١٨٪ی DXY لە یەک مانگدا نیشان دەدات بەشێک لە دابەزینی یۆرۆ پەیوەندی بە پێداچوونەوەی چاوەڕوانییەکانی فیدراڵ ڕیزێڤ و خواستی دۆلارەوە هەیە، نەک ECB. شیکاریی تاک دراو، ئەنجامی هەڵە دەدات.",
+      "ئەگەرەکانی بازاڕی مشتەقەکان هەموو ڕۆژێک دەگۆڕێن و ژمارەکانی ئەم نموونەیە پەیوەستن بە پێش کۆبوونەوەی ١٧ی کانوونی یەکەم؛ پێش هەر بەکارهێنانێک، داتاکە نوێ بکەنەوە و بەروارەکەی لە تەنیشت ژمارەکە تۆمار بکەن. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئەگەری نرخدیاریکراوی هەر کۆبوونەوەیەک پێش و پاش بڕیارەکەت تۆمار کردووە؟",
+    "بەشە سەرسوڕهێنەرەکەت بە خاڵی بنەڕەتی حیساب کردووە، نەک بە «گرژکەر» یان «فراوانکەر»؟",
+    "پێداچوونەوەی ڕێڕەوی دوازدە مانگەت بۆ ECB و فیدراڵ ڕیزێڤ بە جیا هەڵسەنگاندووە؟",
+    "بەرواری داتاکانی هەڵاوسان و پێشبینییە نوێکانی کارمەندانی بانکت لە تەنیشت شیکارییەکە داناوە؟",
+    "پێگەیاندنی سپێکولاتۆرەکانت بۆ پێوانی کاردانەوەی نایەکسان تاوتوێ کردووە؟"
+   ],
+   "mistakes": [
+    "خوێندنەوەی هەر بەرزبوونەوەیەکی ڕێژەی سوود وەک هەواڵی ئەرێنی بۆ یۆرۆ، بەبێ سەرنجدان بەوەی کە پێشتر نرخەکەی دیاری کرابوو.",
+    "فراوانکردنی بازدانی ساتەوەختی ڕاگەیاندن بۆ ڕۆژان و هەفتەکانی دواتر.",
+    "پشتگوێخستنی ڕێنمایی داهاتوو لە کۆنفرانسە ڕۆژنامەوانییەکەدا کە زۆرجار لە خودی بڕیارەکە گرنگترە.",
+    "بەکارهێنانی کۆئێفیسیێنتە توێژینەوەییەکان وەک پێشبینیی یەکلاکەرەوەی نرخ."
+   ],
+   "terms": [
+    [
+     "Policy surprise",
+     "جیاوازیی بڕیاری ڕاستەقینەی بانکی ناوەندی لەگەڵ ئەوەی بازاڕ پێش کۆبوونەوەکە نرخەکەی دیاری کردبوو، بەپێی خاڵی بنەڕەتی."
+    ],
+    [
+     "Expected rate path",
+     "ڕێڕەوی ڕێژەی سیاسەتی نەختینەیی کە لە نرخی گرێبەستەکانی داهاتوو و سووپەکان بۆ کۆبوونەوەکانی داهاتوو دەرهێنراوە."
+    ],
+    [
+     "Uncovered Interest Parity",
+     "پەیوەندییەکی تیۆری کە گۆڕانکاریی چاوەڕوانکراوی ڕێژەی دراو بە جیاوازیی ڕێژەی سوودەوە دەبەستێتەوە و لە کرداردا بە قازانجی مەترسی ڕێک دەخرێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1669,5 +1839,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:07:33+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:07:39+00:00"
+  }
  }
 }

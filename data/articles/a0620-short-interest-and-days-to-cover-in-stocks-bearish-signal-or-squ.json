@@ -475,6 +475,89 @@
      "کڕینی ناچاریی فرۆشیارانی قەرز بۆ داخستنی پێگە بەهۆی بەرزبوونەوەی نرخ کە خۆی نرخ زیاتر بەرز دەکاتەوە."
     ]
    ]
+  },
+  "en": {
+   "title": "Short Interest and Days to Cover in Stocks: Bearish Signal or Squeeze Fuel",
+   "dek": "Understand what Short Interest and Days to Cover measure, why a high number can be both a sign of informed pessimism and squeeze fuel, and how to read them using the November 30, 2026, Nasdaq report.",
+   "sections": [
+    {
+     "h": "Context: Rising Short Interest in a Rebounding Market",
+     "t": [
+      "According to the Nasdaq report released on December 9, as of the settlement date of November 30, 2026, short interest across 5,513 Nasdaq symbols reached 23,485,918,138 shares, compared to 22,985,900,512 shares in the previous period. However, the average Days to Cover decreased from 2.28 to 2.22 days.",
+      "At the symbol level, the short interest ratio for AXT reached 27.3% of shares outstanding with 1.6 days to cover, while TXNM Energy had 9.9% with 9.5 days to cover. Simultaneously, margin debt decreased by $119.3 billion over two months, and hedge funds moved away from technology stocks.",
+      "The market, however, has rebounded: the Nasdaq Composite index closed at 25017.28 on December 21 with a weekly return of 7.33%, and the S&P 500 rose 5.22% in the same week. Such a rebound is precisely the condition that makes the question of \"bearish signal or squeeze fuel\" significant."
+     ]
+    },
+    {
+     "h": "Concept: Two Ratios, Two Meanings",
+     "t": [
+      "Short Interest is the number of shares that have been sold short and have not yet been repurchased; it is usually reported as a percentage of shares outstanding or float (Short Ratio). Days to Cover (DTC) divides this position by the average daily volume and indicates how many days it would take for short sellers to close their positions if they were to buy the entire daily volume.",
+      "FINRA publishes each count seven business days after the settlement date; therefore, the data is always delayed. Furthermore, not every short sale is a bearish bet: hedging, merger arbitrage (such as the $123 cash deal for onsemi for Synaptics), and convertible bond hedging also create short positions.",
+      "A squeeze occurs when a price increase forces short sellers to buy to cover their positions, and these purchases drive the price even higher. Shleifer and Vishny (1997) demonstrated that professional arbitrage is conducted with other people's capital and, under extreme conditions, can become inefficient when the price deviates from fundamental value; this is the mechanism of pressure on short sellers."
+     ]
+    },
+    {
+     "h": "Research Evidence: DTC Predicts Better Than a Simple Ratio",
+     "t": [
+      "Hong et al. argued that because transaction costs differ among stocks, DTC—the ratio of short interest divided by daily turnover—is a better theoretical measure of arbitrageurs' views on overvaluation. Their finding: DTC is a better predictor of poor future returns, and a long-short strategy based on it yielded 1.2% monthly returns.",
+      "Boehmer, Huszar, and Jordan (2010) showed that stocks with relatively high short interest subsequently have negative abnormal returns, but this effect can be transitory and economically debatable. In contrast, highly traded stocks with low short interest have significant positive abnormal returns, which are often larger in absolute value than the negative returns of highly shorted stocks.",
+      "Summary of Evidence: A high ratio contains negative information on average, but the average hides the tails of the distribution; the same stocks that perform poorly on average can have sharp spikes under conditions of arbitrage constraints."
+     ]
+    },
+    {
+     "h": "Analytical Framework: The Two-Dimensional Matrix of Ratio and DTC",
+     "t": [
+      "High Ratio and High DTC: Concentrated pessimism and high exit costs; maximum squeeze potential in the event of positive news.",
+      "High Ratio and Low DTC: Large position but sufficient liquidity to exit; the squeeze is less durable.",
+      "Low Ratio in Highly Traded Stocks: According to the evidence from Boehmer et al., this situation itself contains positive information.",
+      "Three Supplementary Tests: Does the position originate from merger arbitrage or hedging? Where has the daily turnover changed? And what is the time lag of the data to the present?"
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: November 30 Report",
+     "t": [
+      "Step 1, Total Nasdaq: Short positions rose by 500,017,626 shares, or 2.18%. The implied daily volume (position divided by DTC) reached approximately 10.58 billion shares from 10.08 billion, a growth of 4.94%; therefore, DTC decreased because volume grew faster than positions.",
+      "Step 2, Implied Daily Turnover per Symbol (Ratio divided by DTC, as a percentage of shares outstanding): TXNM is about 1.04%, GEO about 2.27%, Synaptics about 4.46%, and AXT about 17.06% per day. AXT has the highest ratio but the lowest DTC; thus, its large position can be closed in less than two days.",
+      "Step 3, Measuring Exit Pressure: Assume 20% of TXNM positions want to exit and their purchases are a maximum of 25% of daily volume (both assumptions). The exit would take 7.6 trading days. The same scenario for AXT is 1.28 days.",
+      "Interpretation: The increase in the GEO ratio from 8.5% to 13.6%, a 1.6x increase, with a DTC of 6.0, places it in the \"High Ratio and High DTC\" quadrant; however, this only shows pressure capacity, not price direction. According to Hong et al., this quadrant has had lower returns on average."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "The publication delay and the two-week gap between settlement dates mean that today's position may be very different from the reported number; in the volatile market of the past week, some positions have likely been closed or added to.",
+      "The DTC denominator is variable: a volume spike during a news event can shrink DTC without changing positions, just as the implied volume at the total Nasdaq level grew by 4.94%. Positions resulting from merger arbitrage are also not directional bets.",
+      "A squeeze is a tail-risk event, and entering a trade solely in the hope of one carries asymmetric risk; the average evidence suggests otherwise. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Read the short interest ratio and DTC together, not separately.",
+    "Note the settlement date and publication date and assess the gap to the present.",
+    "Calculate the implied daily volume to understand whether the change in DTC came from the numerator or the denominator.",
+    "Examine the origin of the positions (merger, convertible bonds, hedging).",
+    "Quantify the exit scenario with a cap on volume participation."
+   ],
+   "mistakes": [
+    "Reading every high ratio as a definitive prediction of a crash.",
+    "Ignoring liquidity and relying on a simple ratio instead of DTC.",
+    "Assuming every short position is a bearish bet.",
+    "Blindly using two-week-old data in a volatile market."
+   ],
+   "terms": [
+    [
+     "Short Interest",
+     "The number of shares sold short that have not yet been repurchased, usually as a percentage of shares outstanding."
+    ],
+    [
+     "Days to Cover",
+     "Short interest position divided by average daily volume; equivalent to the short interest ratio divided by daily turnover."
+    ],
+    [
+     "Short Squeeze",
+     "The forced buying of short sellers to close a position due to a price increase, which itself drives the price higher."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1642,6 +1725,11 @@
    "by": "gemini",
    "from": "fa",
    "at": "2026-12-23T20:49:51+00:00"
+  },
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:02:49+00:00"
   }
  }
 }

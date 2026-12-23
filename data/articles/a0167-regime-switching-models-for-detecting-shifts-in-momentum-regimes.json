@@ -402,6 +402,180 @@
      "دوره‌های کمیاب و پایدار بازده منفی شدید مومنتوم، معمولاً پس از ریزش بازار و هم‌زمان با جهش آن."
     ]
    ]
+  },
+  "en": {
+   "title": "Regime-switching models for detecting shifts in momentum regimes",
+   "dek": "Learn how the Markov regime-switching model estimates the probability of being in a \"calm\" or \"turbulent\" regime and why sharp post-crash market rebounds, like those of recent weeks, are warning signs for momentum strategies.",
+   "sections": [
+    {
+     "h": "Context: The rotation from growth to value and the post-crash rebound",
+     "t": [
+      "The Nasdaq 100 closed at 27897.92 on December 21, 2026, gaining 7.5% in one week; the S&P 500 rose 5.22% in the same week, and the VIX reached 17. This rebound occurred right after a week in which the Nasdaq 100 had reached the brink of a death cross with a 1.37% decline on December 14.",
+      "Beneath the index levels, a major rotation is underway: the Russell 1000 Value Index is more than 28 percentage points ahead of the Russell 1000 Growth Index. Margin debt also fell by $88 billion, or 6.1%, in November to $1.36 trillion, accompanied by forced selling of semiconductor stocks.",
+      "For a momentum strategy that holds past winners and discards losers, such a combination—a crash, deleveraging, and then a sharp rebound—is exactly the environment that research has linked to momentum crashes. The question is how to detect a regime shift quantitatively and early."
+     ]
+    },
+    {
+     "h": "Concept: Hidden regime, transition matrix, and filtered probability",
+     "t": [
+      "The Markov regime-switching model, introduced by Hamilton (1989), models discrete and occasional changes in the growth rate of a series; the regime is not directly observable, but algorithms are provided to infer it from data, and parameters are estimated using the maximum likelihood method.",
+      "Model components: Each regime has its own mean and volatility; the transition matrix determines the probability of staying in or moving from each regime; and the filtered probability updates the probability of being in each regime with every new observation. The expected duration of a regime is equal to 1 divided by (1 minus the probability of staying).",
+      "In momentum, two regimes are typically defined: a calm regime with stable, positive returns, and a turbulent regime that occurs after a market crash and with high volatility, where the sudden reversal of losers breaks the strategy."
+     ]
+    },
+    {
+     "h": "Research evidence: Momentum is state-dependent",
+     "t": [
+      "Cooper, Gutierrez, and Hameed (2004) showed that momentum profits are dependent on the market state: from 1929 to 1995, the average monthly momentum profit was 0.93% following positive market returns and -0.37% following negative market returns.",
+      "Daniel and Moskowitz (2016) found that momentum crashes are somewhat predictable: they occur in panic states, following market declines and during high volatility, and coincide with market rebounds. A dynamic strategy adjusted based on the prediction of momentum mean and variance nearly doubles the alpha and Sharpe ratio of a static strategy.",
+      "Barroso and Santa-Clara (2015) also showed that momentum risk is highly time-varying and predictable, and managing it almost eliminates crashes and nearly doubles the Sharpe ratio.",
+      "Methodologically, Ang and Bekaert showed that regime-switching models have better out-of-sample predictions than single-regime models and, in international allocation, identify regimes with higher correlation and volatility during bad periods."
+     ]
+    },
+    {
+     "h": "Analytical framework: Building a momentum regime monitor",
+     "t": [
+      "Step 1, Variable selection: Monthly returns of the momentum portfolio (winners minus losers) or market returns along with realized volatility; both must have long series.",
+      "Step 2, Two-regime model estimation: Estimate the mean and variance of each regime and the transition matrix using maximum likelihood, and assess the stability of the regimes based on the expected duration.",
+      "Step 3, Monthly update: Update the filtered probability with each observation; the combination of \"past market decline + high volatility + sudden rebound\" should increase the probability of the turbulent regime.",
+      "Step 4, Converting probability to position size: Instead of a complete on-off switch, scale exposure by the probability of the calm regime or by predicted volatility; the same idea seen in managed momentum strategies."
+     ]
+    },
+    {
+     "h": "Example on today's data: Updating regime probability after the Nasdaq rebound",
+     "t": [
+      "Step one, Regime stability: Assume the probability of staying in the calm regime is 0.95 and in the turbulent regime is 0.80 (hypothetical). The expected duration of the calm regime is 20 months and the turbulent regime is 5 months, and in the long run, 0.8 of the time is spent in the calm regime.",
+      "Step two, Pre-observation forecast: If the filtered probability of the turbulent regime in the previous month was 0.3 (hypothetical; after the crash week and deleveraging), this month's forecasted probability is 0.275.",
+      "Step three, Observing the rebound: The 7.5% weekly growth of the Nasdaq 100 is a post-crash rebound; the same pattern that Daniel and Moskowitz found coinciding with momentum crashes. If the likelihood of such a rebound in the turbulent regime is 0.4 and in the calm regime is 0.1 (hypothetical), the posterior probability of the turbulent regime reaches 0.60.",
+      "Step four, Expected momentum return: If we take the means from Cooper et al. (0.93% after a positive market and -0.37% after a negative market) as an approximation for the two regimes, the expected monthly return before the observation is 0.57% and after it is 0.15%.",
+      "Step five, Educational scaling: If exposure is scaled by the probability of the calm regime, exposure decreases from 72.5% to 40% of the base case; a decrease of 32.5 percentage points resulting from only one new observation."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Regime probability is highly sensitive to likelihoods and transition probabilities; in the example above, one assumption about the rebound likelihood increased the probability from 0.275 to 0.60, an increase of 0.325. Validate estimates with long data and out-of-sample testing.",
+      "Regimes are identified with a lag; smoothed probability, which uses future data, makes the result look better than reality in backtests. Only filtered probability is usable in real-time.",
+      "The historical means of Cooper et al. are conditional on past market returns, not the estimated regime; our use of them is an educational approximation.",
+      "“In a bear market fear is visible, in a bull market greed is hidden; that is why most big mistakes are sown in good times and reaped in hard ones.” — Omid Dabbaghchi Mokri",
+      "Regime detection is a risk assessment tool, not a market direction forecast; no model predicts the exact time of a crash. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have explicitly recorded the model input variable and the estimation period.",
+    "I have calculated the expected duration of each regime from the transition matrix.",
+    "I have used only filtered probability in the backtest.",
+    "I have tested the sensitivity of the result to transition probabilities and likelihoods.",
+    "I monitor the combination of past market decline, high volatility, and sudden rebound."
+   ],
+   "mistakes": [
+    "Using smoothed probability, which introduces future information into the backtest.",
+    "Interpreting a sharp post-crash rebound as a sign of momentum safety.",
+    "Complete on-off switching of exposure with every small change in probability.",
+    "Estimating the model over a short period that includes only one regime."
+   ],
+   "terms": [
+    [
+     "Markov Regime Switching",
+     "A model in which series parameters shift between several regimes with a hidden Markov variable."
+    ],
+    [
+     "Filtered Probability",
+     "The probability of being in a regime using data up to today, without future information."
+    ],
+    [
+     "Momentum Crash",
+     "Rare and persistent periods of severe negative momentum returns, usually following a market crash and coinciding with its rebound."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلەکانی گۆڕینی ڕژێم بۆ دەستنیشانکردنی گۆڕانکاری لە ڕژێمەکانی مۆمێنتەم",
+   "dek": "فێربن چۆن مۆدێلی مارکۆڤی گۆڕینی ڕژێم ئەگەری بوون لە ڕژێمی «ئارام» یان «پڕتەنگ» هەڵدەسەنگێنێت و بۆچی بازدانە خێراکانی بازاڕ دوای دابەزین، وەک هەفتەکانی ڕابردوو، نیشانەی ئاگادارکردنەوەن بۆ ستراتیژییەکانی مۆمێنتەم.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: سووڕانەوە لە گەشە بەرەو بەها و بازدان دوای دابەزین",
+     "t": [
+      "نەزدەک ١٠٠ لە ٢١ی کانوونی یەکەمی ٢٠٢٦ لە ٢٧٨٩٧.٩٢ یەکە داخرا و لە یەک هەفتەدا ٧.٥٪ گەشەی کرد؛ S&P 500 لە هەمان هەفتەدا ٥.٢٢٪ بەرزبووەوە و VIX گەیشتە ١٧ یەکە. ئەم بازدانە ڕاست دوای هەفتەیەک هات کە نەزدەک ١٠٠ لە ١٤ی کانوونی یەکەم بە دابەزینی ١.٣٧٪ گەیشتبووە لێواری پەڕینەوەی مەرگ.",
+      "لە ژێر ئاستی پێوەرەکاندا سووڕانەوەیەکی گەورە لە ئارادایە: پێوەری بەهای ڕاسڵ ١٠٠٠ زیاتر لە ٢٨ یەکەی سەدی لە پێوەری گەشەی ڕاسڵ ١٠٠٠ پێشکەوتووە. قەرزی هەژمارەکانی مارجینیش لە تشرینی دووەم ٨٨ ملیار دۆلار، واتە ٦.١٪، کەمی کرد و گەیشتە ١.٣٦ تریلیۆن دۆلار؛ لەگەڵ فرۆشتنی ناچاری پشکەکانی نیمچەگەیەنەرەکان.",
+      "بۆ ستراتیژی مۆمێنتەم کە براوەکانی ڕابردوو دەهێڵێتەوە و دۆڕاوەکان لادەدات، ئەم تێکەڵەیە، واتە دابەزین، دەرچوونی ئەستۆ (لێڤەرێج) و پاشان بازدانی خێرا، بە وردی هەمان ئەو ژینگەیەیە کە توێژینەوەکان بە داڕمانی مۆمێنتەمەوە بەستوویانەتەوە. پرسیارەکە ئەوەیە چۆن گۆڕانی ڕژێم بە شێوەیەکی چەندێتی و زووەوە دەستنیشان بکەین."
+     ]
+    },
+    {
+     "h": "چەمک: ڕژێمی شاراوە، ماتریسی گواستنەوە و ئەگەری پاڵێوراو",
+     "t": [
+      "مۆدێلی گۆڕینی ڕژێمی مارکۆڤ کە هامڵتۆن (١٩٨٩) ناساندی، گۆڕانکارییە پچڕپچڕ و هەندێکجار ڕووداوەکان لە ڕێژەی گەشەی زنجیرەیەک مۆدێل دەکات؛ ڕژێمەکە ڕاستەوخۆ نابینرێت، بەڵام ئەلگۆریتم بۆ دەرەنجامگرتنی لە داتا پێشکەش دەکرێت و پارامەترەکان بە ڕێگەی زۆرترین ڕاستەقینەیی (Maximum Likelihood) هەڵدەسەنگێنرێن.",
+      "پێکهاتەکانی مۆدێل: هەر ڕژێمێک تێکڕا و ناجێگیری خۆی هەیە؛ ماتریسی گواستنەوە ئەگەری مانەوە یان ڕۆیشتن لە هەر ڕژێمێک دیاری دەکات؛ و ئەگەری پاڵێوراو، ئەگەری بوون لە هەر ڕژێمێک لەگەڵ هەر بینینێکی نوێ نوێ دەکاتەوە. تەمەنی چاوەڕوانکراوی ڕژێمێک یەکسانە بە ١ دابەش بەسەر (١ کەمکردنەوەی ئەگەری مانەوە).",
+      "لە مۆمێنتەمدا دوو ڕژێمی باو پێناسە دەکرێت: ڕژێمی ئارام بە قازانجی ئەرێنی و جێگیر، و ڕژێمی پڕتەنگ کە دوای دابەزینی بازاڕ و بە ناجێگیری بەرز ڕوودەدات و تێیدا گەڕانەوەی لەناکاوی دۆڕاوەکان، ستراتیژییەکە دەشکێنێت."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: مۆمێنتەم بەستراوەتەوە بە دۆخی بازاڕ",
+     "t": [
+      "کوپەر، گوتیرێز و حەمید (٢٠٠٤) نیشانیاندا قازانجی مۆمێنتەم بەستراوەتەوە بە دۆخی بازاڕ: لە ١٩٢٩ تا ١٩٩٥ تێکڕای قازانجی مانگانەی مۆمێنتەم دوای قازانجی ئەرێنی بازاڕ ٠.٩٣٪ و دوای قازانجی نەرێنی بازاڕ -٠.٣٧٪ بووە.",
+      "دانیێل و مۆسکۆڤیتز (٢٠١٦) بۆیان دەرکەوت داڕمانەکانی مۆمێنتەم تا ڕادەیەک پێشبینیکراون: لە دۆخی ترسدا، دوای دابەزینی بازاڕ و لە ناجێگیری بەرزدا ڕوودەدەن و هاوکاتن لەگەڵ بازدانی بازاڕ. ستراتیژییەکی دینامیکی کە لەسەر بنەمای پێشبینیکردنی تێکڕا و ڤاریانسی مۆمێنتەم ڕێکبخرێت، ئەلفا و ڕێژەی شارپی ستراتیژییە جێگیرەکە نزیکەی دوو هێندە دەکات.",
+      "بارۆسۆ و سانتا-کلارا (٢٠١٥)یش نیشانیاندا مەترسی مۆمێنتەم بە درێژایی کات زۆر گۆڕاو و پێشبینیکراوە و بەڕێوەبردنی ئەو داڕمانانە نزیکەی لەناودەبات و ڕێژەی شارپ نزیک بە دوو هێندە دەکات.",
+      "لە ئاستی ڕێگەدا، ئینگ و بێکارەت نیشانیاندا مۆدێلەکانی گۆڕینی ڕژێم پێشبینی دەرەوەی نموونەی باشتر لە مۆدێلەکانی تاک-ڕژێمییان هەیە و لە دابەشکردنی نێودەوڵەتیدا، ئەو ڕژێمانە بە هاوبەشی و ناجێگیری بەرزتر لە ماوە خراپەکاندا دەستنیشان دەکەن."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: دروستکردنی چاودێری ڕژێمی مۆمێنتەم",
+     "t": [
+      "هەنگاوی ١، هەڵبژاردنی گۆڕاو: قازانجی مانگانەی پۆرتفۆیۆی مۆمێنتەم (براوەکان کەمکردنەوەی دۆڕاوەکان) یان قازانجی بازاڕ لەگەڵ ناجێگیری بەدیهاتوو؛ هەردووکیان دەبێت زنجیرەی درێژیان هەبێت.",
+      "هەنگاوی ٢، هەڵسەنگاندنی مۆدێلی دوو-ڕژێمی: تێکڕا و ڤاریانسی هەر ڕژێمێک و ماتریسی گواستنەوە بە زۆرترین ڕاستەقینەیی هەڵسەنگێنن و جێگیری ڕژێمەکان لەسەر بنەمای تەمەنی چاوەڕوانکراو بپێون.",
+      "هەنگاوی ٣، نوێکردنەوەی مانگانە: ئەگەری پاڵێوراو لەگەڵ هەر بینینێک نوێ بکەنەوە؛ تێکەڵەی «دابەزینی ڕابردووی بازاڕ + ناجێگیری بەرز + بازدانی لەناکاو» دەبێت ئەگەری ڕژێمی پڕتەنگ بەرز بکاتەوە.",
+      "هەنگاوی ٤، گۆڕینی ئەگەر بۆ قەبارەی پێگە: لە جیاتی پچڕاندنی تەواو، ڕووبەڕووبوونەوەکە بە ئەگەری ڕژێمی ئارام یان بە ناجێگیری پێشبینیکراو پێوانە بکەن؛ هەمان ئەو بیرۆکەیەی لە ستراتیژییە بەڕێوەبراوەکانی مۆمێنتەمدا دەبینرێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: نوێکردنەوەی ئەگەری ڕژێم دوای بازدانی نەزدەک",
+     "t": [
+      "هەنگاوی یەکەم، جێگیری ڕژێمەکان: گریمانە بکەن ئەگەری مانەوە لە ڕژێمی ئارام ٠.٩٥ و لە ڕژێمی پڕتەنگ ٠.٨٠ بێت (گریمانە). تەمەنی چاوەڕوانکراوی ڕژێمی ئارام ٢٠ مانگ و ڕژێمی پڕتەنگ ٥ مانگە و لە درێژخایەندا ٠.٨ی کات لە ڕژێمی ئارام بەسەر دەبرێت.",
+      "هەنگاوی دووەم، پێشبینیکردن پێش بینین: ئەگەر ئەگەری پاڵێوراوی ڕژێمی پڕتەنگ لە مانگی پێشوو ٠.٣ بووبێت (گریمانە؛ دوای هەفتەی دابەزین و کەمکردنەوەی ئەستۆ)، ئەگەری پێشبینیکراوی ئەم مانگە ٠.٢٧٥ە.",
+      "هەنگاوی سێیەم، بینینی بازدان: گەشەی ٧.٥٪ی هەفتانەی نەزدەک ١٠٠ بازدانێکە دوای دابەزین؛ هەمان ئەو نەخشەیەی دانیێل و مۆسکۆڤیتز هاوکات لەگەڵ داڕمانی مۆمێنتەم دۆزییانەوە. ئەگەر ڕاستەقینەیی بازدانێکی وا لە ڕژێمی پڕتەنگ ٠.٤ و لە ڕژێمی ئارام ٠.١ بێت (گریمانە)، ئەگەری پاشینی ڕژێمی پڕتەنگ دەگاتە ٠.٦٠.",
+      "هەنگاوی چوارەم، قازانجی چاوەڕوانکراوی مۆمێنتەم: ئەگەر تێکڕاکانی کوپەر و هاوکاران (٠.٩٣٪ دوای بازاڕی ئەرێنی و -٠.٣٧٪ دوای بازاڕی نەرێنی) وەک نزیکەیەک بۆ دوو ڕژێمەکە وەربگرین، قازانجی چاوەڕوانکراوی مانگانە پێش بینین ٠.٥٧٪ و دوای ئەوە ٠.١٥٪ە.",
+      "هەنگاوی پێنجەم، پێوانەکردنی پەروەردەیی: ئەگەر ڕووبەڕووبوونەوە بە ئەگەری ڕژێمی ئارام پێوانە بکرێت، ڕووبەڕووبوونەوە لە ٧٢.٥٪ بۆ ٤٠٪ی دۆخی بنەڕەتی کەمدەبێتەوە؛ کەمبوونەوەیەک یەکسان بە ٣٢.٥ یەکەی سەدی کە تەنها لە یەک بینینی نوێوە سەرچاوەی گرتووە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵانەی کە دەبێت لێیان بەدوور بن",
+     "t": [
+      "ئەگەری ڕژێم زۆر هەستیارە بە ڕاستەقینەییەکان و ئەگەرەکانی گواستنەوە؛ لە نموونەکەی سەرەوەدا گریمانەیەک دەربارەی ڕاستەقینەیی بازدان، ئەگەرەکەی لە ٠.٢٧٥ بۆ ٠.٦٠ بەرزکردەوە، واتە ٠.٣٢٥ زیادبوون. هەڵسەنگاندنەکان بە داتای درێژ و تاقیکردنەوەی دەرەوەی نموونە بپێون.",
+      "ڕژێمەکان بە دواکەوتنەوە دەستنیشان دەکرێن؛ ئەگەری نەرمکراو کە داتای داهاتوو بەکاردەهێنێت لە بەک-تێستدا ئەنجامەکە لە ڕاستی باشتر نیشان دەدات. تەنها ئەگەری پاڵێوراو لە کاتی ڕاستەقینەدا بەکارهێنراوە.",
+      "تێکڕاکانی مێژوویی کوپەر و هاوکاران بەستراوەتەوە بە قازانجی ڕابردووی بازاڕ، نەک بە ڕژێمی هەڵسەنگێنراو؛ بەکارهێنانی ئێمە لەوان نزیکەی پەروەردەیییە.",
+      "«لە بازاڕی دابەزیودا ترس دیارە و لە بازاڕی هەڵکشاودا چاوچنۆکی شاراوە؛ بۆیە زۆربەی هەڵە گەورەکان لە ڕۆژە خۆشەکاندا دەچێنرێن و لە ڕۆژە قورسەکاندا دەدورێنەوە.» — ئومێد دەباغچی مکری",
+      "دەستنیشانکردنی ڕژێم ئامێری پێوانی مەترسییە، نەک پێشبینیکردنی ئاڕاستەی بازاڕ؛ هیچ مۆدێلێک کاتی داڕمان بە وردی ڕاناگەیەنێت. ئەم بابەتە پەروەردەیییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "گۆڕاوی چوونەژوورەوەی مۆدێل و ماوەی هەڵسەنگاندنم بە ڕوونی تۆمار کردووە.",
+    "تەمەنی چاوەڕوانکراوی هەر ڕژێمێکم لە ماتریسی گواستنەوەوە ژماردووە.",
+    "تەنها ئەگەری پاڵێوراو لە بەک-تێستدا بەکارهێناوە.",
+    "هەستیاری ئەنجام بە ئەگەرەکانی گواستنەوە و ڕاستەقینەییەکانم تاقیکردووەتەوە.",
+    "تێکەڵەی دابەزینی ڕابردووی بازاڕ، ناجێگیری بەرز و بازدانی لەناکاو چاودێری دەکەم."
+   ],
+   "mistakes": [
+    "بەکارهێنانی ئەگەری نەرمکراو کە زانیاری داهاتوو دەخاتە ناو بەک-تێستەوە.",
+    "لێکدانەوەی بازدانی خێرا دوای دابەزین وەک نیشانەی سەلامەتی مۆمێنتەم.",
+    "پچڕاندنی تەواوی ڕووبەڕووبوونەوە لەگەڵ هەر گۆڕانکارییەکی بچووکی ئەگەر.",
+    "هەڵسەنگاندنی مۆدێل لەسەر ماوەیەکی کورت کە تەنها یەک ڕژێم دەگرێتەوە."
+   ],
+   "terms": [
+    [
+     "Markov Regime Switching",
+     "مۆدێلێک کە تێیدا پارامەترەکانی زنجیرە بە گۆڕاوێکی شاراوەی مارکۆڤی لە نێوان چەند ڕژێمێکدا دەگوازرێنەوە."
+    ],
+    [
+     "Filtered Probability",
+     "ئەگەری بوون لە ڕژێمێک بە بەکارهێنانی داتاکانی تا ئەمڕۆ، بەبێ زانیاری داهاتوو."
+    ],
+    [
+     "Momentum Crash",
+     "ماوە دەگمەن و جێگیرەکانی قازانجی نەرێنی توندی مۆمێنتەم، بەزۆری دوای دابەزینی بازاڕ و هاوکات لەگەڵ بازدانیدا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2126,5 +2300,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:14+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:20+00:00"
+  }
  }
 }

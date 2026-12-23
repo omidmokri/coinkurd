@@ -393,6 +393,178 @@
      "ارزش دلاری کوچک‌ترین تغییر قیمت قرارداد؛ در قرارداد یورو 6.25 دلار."
     ]
    ]
+  },
+  "en": {
+   "title": "CME FX Futures vs. Spot Market: Differences in Cost, Liquidity, and Transparency",
+   "dek": "A theoretical and practical guide to comparing CME Euro futures with the EUR/USD spot market: from cost structure and liquidity depth to price transparency, including the calculation of fair futures prices based on current weekly interest rates.",
+   "sections": [
+    {
+     "h": "Context: FX futures volume records during the rate hike month",
+     "t": [
+      "The EUR/USD reference rate closed at 1.069 on December 22, 2026, changing by −9.14% over one year; the Dollar Index rose by 7.85% during the same period. The CME Euro futures contract settled at 1.0755 on December 10, the lowest level since March 2025.",
+      "In the same month, the average daily volume of CME FX contracts reached 1.1 million contracts in November, a 45% increase, while the nominal daily volume of the group's EBS spot market grew by 34% to $70 billion. The EUR/USD futures contract also set a single-day volume record on December 9 with 1.2 million contracts (approximately $164 billion).",
+      "When the Federal Reserve has set the interest rate on reserves to 4.15% and the European Central Bank has set the deposit rate to 2.75%, the interest rate differential is directly reflected in the FX futures price. Choosing between futures and spot is no longer just a matter of preference; it is a question of cost, liquidity, and transparency."
+     ]
+    },
+    {
+     "h": "Concept: Two different structures for one exchange rate",
+     "t": [
+      "The Spot FX market is over-the-counter (OTC) and decentralized: trading occurs between banks, market makers, and platforms; the cost is often hidden in the spread, and the counterparty carries credit and execution risk. CME summarizes this difference as follows: in the spot market, transparency is low, and \"Last Look\" is common.",
+      "The FX Futures contract is standardized and centralized: the Euro contract has a volume of 125,000 EUR, its minimum price fluctuation (tick) is 0.00005, worth $6.25, it trades almost around the clock on Globex, and it is settled via physical delivery. The CME Clearing House is the counterparty to all trades, and everyone sees the same prices and transactions.",
+      "The fair futures price is derived from Covered Interest Parity (CIP): F = S × (1 + r$ × t) ÷ (1 + r€ × t). Therefore, the difference between the futures and spot price is not a cost, but a reflection of the interest rate differential."
+     ]
+    },
+    {
+     "h": "Research Evidence: Price discovery and deviations from interest rate parity",
+     "t": [
+      "Cabrera, Wang, and Yang (2009), using intraday data for the Euro and Yen across three electronic markets—namely standard futures and E-mini on Globex and the EBS interbank spot market—found that, contrary to stock market evidence, the spot market consistently led in price discovery during the sample period.",
+      "In contrast, Tse, Xiang, and Fung (2006) showed that electronic platforms perform price discovery more efficiently than trading floors, and that Globex electronic futures contracts accounted for the largest share of price discovery in the Euro. This means that the leadership role depends on the period, currency, and market structure.",
+      "Du, Tepper, and Verdelhan (2018) showed that deviations from CIP in major currencies create large, persistent, and systematic arbitrage opportunities that are not explained by credit risk or transaction costs and are more severe at the end of quarters. Thus, the futures price does not always sit exactly on the theoretical formula.",
+      "In terms of size, the daily turnover of the OTC FX market reached $9.6 trillion in April 2025, with spot turnover growing by 42%; the dollar was on one side of 89% of trades."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Comparing futures and spot across four axes",
+     "t": [
+      "Cost: In futures, the spread is observable and the commission is explicit; in spot, the cost is usually embedded in the price spread. Compare the total round-trip cost as a percentage of the nominal value.",
+      "Liquidity: The total depth of the spot market is much larger but fragmented; futures liquidity is centralized and sets records during major events. Also, consider trading hours and the year-end liquidity decline.",
+      "Transparency and counterparty risk: Futures have a public order book and a clearing house; in spot, execution quality depends on the broker and the rules of Last Look.",
+      "Pricing: Before comparing prices, remove the interest rate differential and maturity; assess the futures-spot difference using the CIP formula, not by eye."
+     ]
+    },
+    {
+     "h": "Example using today's data: Nominal value, tick, and three-month fair price",
+     "t": [
+      "Step one, nominal value and tick value: A Euro contract at a rate of 1.069 has a nominal value of approximately $133,625. The value of each tick is $6.25, which is equivalent to 0.0047% of the nominal value.",
+      "Step two, three-month fair price: With a dollar rate of 4.15%, a Euro rate of 2.75%, and a horizon of 0.25 years (assumed for a three-month maturity), the fair futures price becomes 1.0727; that is, 0.0037 higher than spot, equivalent to 74 ticks. This difference is the result of the interest rate differential, not profit or loss.",
+      "Step three, round-trip cost: If the futures spread is 1 tick and the commission is $2 per side (assumed), the total cost is $10.25 or 0.0077% of the nominal value. For the same volume of 125,000 EUR in the spot market with an assumed spread of 0.0001, the cost is $12.5.",
+      "Step four, leverage: With an assumed initial margin of $3,000, the effective leverage is 44.54x; meaning a 1% move in the rate shifts approximately 44.54% of the margin.",
+      "Step five, scale: The daily volume of CME FX futures and options ($90 billion) compared to the $9.6 trillion daily turnover of the OTC market (each trillion is 1,000 billion) is about 0.94%; an approximate comparison, as OTC turnover also includes swaps."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "The high leverage of futures with low margin makes margin calls likely during sharp fluctuations; measure position size based on nominal value, not margin.",
+      "Do not compare the futures price directly with the spot price; the interest rate differential and deviations from CIP, especially at the end of quarters and the end of the year, can change the gap.",
+      "The Euro contract has physical delivery; holding a position until maturity without a roll plan can lead to currency delivery.",
+      "Volume records on a specific day do not guarantee liquidity at all hours; during low-volume hours, the spread in both markets widens. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have calculated the nominal value of each contract and the tick value before trading.",
+    "I have calculated the fair futures price using current interest rates and maturity.",
+    "I have compared the total round-trip cost, including spread and commission, in both markets.",
+    "I have specified the maturity date and the roll plan.",
+    "I have measured effective leverage based on nominal value, not margin."
+   ],
+   "mistakes": [
+    "Interpreting the futures-spot price difference as an arbitrage opportunity without removing the interest rate differential.",
+    "Ignoring the hidden cost in the spot market spread.",
+    "Forgetting the physical delivery and maturity of the futures contract.",
+    "Measuring risk with margin instead of nominal value."
+   ],
+   "terms": [
+    [
+     "Covered Interest Parity (CIP)",
+     "The relationship that determines the currency futures price from the spot rate and the interest rate differential of the two currencies."
+    ],
+    [
+     "Last Look",
+     "The market maker's right in the spot market to reject or confirm an order after receiving it."
+    ],
+    [
+     "Tick Value",
+     "The dollar value of the smallest price change of a contract; in the Euro contract, $6.25."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "گرێبەستەکانی داهاتووی دراوی CME بەرامبەر بە بازاڕی نەقد: جیاوازی تێچوو، نەقدینەیی و شەفافیەت",
+   "dek": "ڕێبەرێکی تیۆری و پراکتیکی بۆ بەراوردکردنی گرێبەستی داهاتووی یۆرۆ لە CME لەگەڵ بازاڕی نەقدی یۆرۆ/دۆلار: لە پێکهاتەی تێچوو و قووڵایی نەقدینەییەوە تا شەفافیەتی نرخ، لەگەڵ ژماردنی نرخی دادپەروەرانەی داهاتوو لەسەر بنەمای ڕێژەی سوودی ئەم هەفتەیە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: تۆمارەکانی قەبارەی داهاتووی دراو لە مانگی بەرزبوونەوەی ڕێژەی سوودەکان",
+     "t": [
+      "نرخی ڕێژەی یۆرۆ/دۆلار لە ڕۆژی 22ی دیسەمبەری 2026 لە 1.069 داخرا و لە ماوەی یەک ساڵدا 9.14- لەسەد گۆڕانکاری بەسەردا هاتووە؛ شاخصی دۆلار لە هەمان ماوەدا 7.85 لەسەد بەرز بووەتەوە. گرێبەستی داهاتووی یۆرۆ لە CME لە ڕۆژی 10ی دیسەمبەر لە 1.0755 یەکلایی بووەوە کە نزمترین ئاست بوو لە مارسی 2025.",
+      "لە هەمان مانگدا، تێکڕای قەبارەی ڕۆژانەی گرێبەستەکانی دراوی CME لە نۆڤەمبەر گەیشتە 1.1 ملیۆن گرێبەست و 45 لەسەد گەشەی کرد، و قەبارەی ڕۆژانەی ئەسمی بازاڕی نەقدی EBS کە سەر بە هەمان گروپە بە گەشەی 34 لەسەد گەیشتە 70 ملیار دۆلار. گرێبەستی داهاتووی یۆرۆ/دۆلار لە ڕۆژی 9ی دیسەمبەر بە 1.2 ملیۆن گرێبەست (نزیکەی 164 ملیار دۆلار) تۆمارێکی قەبارەی یەک ڕۆژەی تۆمار کرد.",
+      "کاتێک فیدراڵ ڕیزێڤ ڕێژەی سوود لەسەر یەدەگەکان بۆ 4.15 لەسەد و بانکی ناوەندی ئەوروپا ڕێژەی سپاردەی بۆ 2.75 لەسەد بەرز کردووەتەوە، جیاوازی ڕێژەکان ڕاستەوخۆ لە نرخی داهاتووی دراودا جێگیر دەبێت. هەڵبژاردن لە نێوان داهاتوو و نەقد چیتر تەنها ئارەزوو نییە؛ مەسەلەی تێچوو، نەقدینەیی و شەفافیەتە."
+     ]
+    },
+    {
+     "h": "چەمک: دوو پێکهاتەی جیاواز بۆ یەک نرخی دراو",
+     "t": [
+      "بازاڕی نەقدی دراو (Spot FX) لە دەرەوەی بۆرسە و نا-ناوەندییە: مامەڵە لە نێوان بانکەکان، بازاڕسازەکان و پلاتفۆرمەکان ئەنجام دەدرێت، تێچوو زۆرجار لە سپرێددا شاردراوەتەوە و لایەنی بەرامبەر مەترسی قەرز و جێبەجێکردنی هەیە. CME هەمان جیاوازی بەم شێوەیە کورت دەکاتەوە: لە بازاڕی نەقددا شەفافیەت کەمە و «سەیری کۆتایی» (Last Look) باوە.",
+      "گرێبەستی داهاتووی دراو (FX Futures) ستاندارد و ناوەندییە: گرێبەستی یۆرۆ 125000 یۆرۆ قەبارەی هەیە، بچووکترین گۆڕانکاری نرخەکەی 0.00005 بەرامبەر 6.25 دۆلارە، نزیکەی شەو و ڕۆژ لەسەر Globex مامەڵەی پێوە دەکرێت و بە ڕادەستکردنی فیزیکی یەکلایی دەبێتەوە. ژووری پەیابوونی CME لایەنی هەموو مامەڵەکانە و هەمووان هەمان نرخ و مامەڵەکان دەبینن.",
+      "نرخی دادپەروەرانەی داهاتوو لە یەکسانی ڕێژەی سوودی داپۆشراو (CIP) بەدەست دێت: F = S × (1 + r$ × t) ÷ (1 + r€ × t). کەواتە جیاوازی نرخی داهاتوو و نەقد تێچوو نییە، بەڵکو ڕەنگدانەوەی جیاوازی ڕێژەی سوودە."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: دۆزینەوەی نرخ و لادان لە یەکسانی ڕێژەی سوود",
+     "t": [
+      "کابررا، وانگ و یانگ (2009) بە داتای ناو ڕۆژی یۆرۆ و یەن لە سێ بازاڕی ئەلیکترۆنیدا، واتە داهاتووی ئاسایی و E-mini لەسەر Globex و بازاڕی نەقدی نێوان بانکی EBS، بۆیان دەرکەوت کە پێچەوانەی بەڵگەکانی بازاڕی پشک، بازاڕی نەقد لە ماوەی نموونەکەدا بەردەوام لە دۆزینەوەی نرخدا پێشەنگ بووە.",
+      "لە بەرامبەردا، تسه، شیانگ و فانگ (2006) نیشانیاندا پلاتفۆرمە ئەلیکترۆنییەکان دۆزینەوەی نرخ کاراتر لە هۆڵی مامەڵەکردن ئەنجام دەدەن و گرێبەستەکانی داهاتووی ئەلیکترۆنی Globex زۆرترین پشکی دۆزینەوەی نرخیان لە یۆرۆدا هەبووە. واتە ڕۆڵی سەرکردایەتی بەستراوەتەوە بە ماوە، دراو و پێکهاتەی بازاڕ.",
+      "دوو، تپر و وردلان (2018) نیشانیاندا لادان لە CIP لە دراوە سەرەکییەکاندا دەرفەتی ئاربیتراژی گەورە، بەردەوام و سیستەماتیک دروست دەکات کە بە مەترسی قەرز یان تێچووی مامەڵە ڕوون ناکرێتەوە و لە کۆتایی وەرزەکاندا توندترە. کەواتە نرخی داهاتوو هەمیشە بە وردی لەسەر فۆرمۆلی تیۆری جێگیر نابێت.",
+      "لە ڕووی قەبارەوە، سووڕی ڕۆژانەی بازاڕی دەرەوەی بۆرسەی دراو لە ئەپریلی 2025 گەیشتە 9.6 تریلیۆن دۆلار و سووڕی نەقد 42 لەسەد گەشەی کرد؛ دۆلار لە 89 لەسەد مامەڵەکاندا لایەنێک بوو."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: بەراوردکردنی داهاتوو و نەقد لە چوار تەوەردا",
+     "t": [
+      "تێچوو: لە داهاتوودا، سپرێد بینراوە و کۆمیسیۆن ڕوونە؛ لە نەقددا، تێچوو بەزۆری لە سپرێدی نرخدا دەگونجێنرێت. تێچووی کۆی هاتن و چوون بەپێی لەسەدی بەهای ئەسمی بەراورد بکەن.",
+      "نەقدینەیی: قووڵایی کۆی بازاڕی نەقد زۆر گەورەترە، بەڵام بڵاوە؛ نەقدینەیی داهاتوو ناوەندییە و لە ڕووداوە گرنگەکاندا تۆمار تۆمار دەکات. کاتی مامەڵەکردن و کەمبوونەوەی نەقدینەیی کۆتایی ساڵیش لەبەرچاو بگرن.",
+      "شەفافیەت و مەترسی لایەنی بەرامبەر: داهاتوو دەفتەری داواکاری گشتی و ژووری پەیابوونی هەیە؛ لە نەقددا، کوالێتی جێبەجێکردن بەستراوەتەوە بە کارگوزار و یاساکانی سەیری کۆتایی.",
+      "نرخاندن: پێش بەراوردکردنی نرخەکان، جیاوازی ڕێژەی سوود و کاتی گەیشتن بە وادە لاببەن؛ جیاوازی داهاتوو و نەقد بە فۆرمۆلی CIP بپێون، نەک بە چاو."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: بەهای ئەسمی، تیک و نرخی دادپەروەرانەی سێ مانگە",
+     "t": [
+      "هەنگاوی یەکەم، بەهای ئەسمی و بەهای تیک: یەک گرێبەستی یۆرۆ بە نرخی 1.069 نزیکەی 133625 دۆلار بەهای ئەسمی هەیە. بەهای هەر تیکێک 6.25 دۆلارە کە بەرامبەرە بە 0.0047 لەسەدی بەهای ئەسمی.",
+      "هەنگاوی دووەم، نرخی دادپەروەرانەی سێ مانگە: بە ڕێژەی دۆلاری 4.15 لەسەد، ڕێژەی یۆرۆیی 2.75 لەسەد و ئاسۆی 0.25 ساڵ (خەیاڵی بۆ گەیشتن بە وادەی سێ مانگە)، نرخی دادپەروەرانەی داهاتوو دەبێتە 1.0727؛ واتە 0.0037 بەرزتر لە نەقد، بەرامبەر بە 74 تیک. ئەم جیاوازییە بەرهەمی جیاوازی ڕێژەی سوودە، نەک قازانج یان زیان.",
+      "هەنگاوی سێیەم، تێچووی هاتن و چوون: ئەگەر سپرێدی داهاتوو 1 تیک و کۆمیسیۆنی هەر لایەنێک 2 دۆلار بێت (خەیاڵی)، تێچووی کۆی 10.25 دۆلار یان 0.0077 لەسەدی بەهای ئەسمییە. بۆ هەمان قەبارەی 125000 یۆرۆ لە بازاڕی نەقددا بە سپرێدی خەیاڵی 0.0001، تێچوو دەبێتە 12.5 دۆلار.",
+      "هەنگاوی چوارەم، ئەستۆ (Leverage): بە بڕی دڵنیایی سەرەتایی خەیاڵی 3000 دۆلار، ئەستۆی کاریگەر 44.54 هێندەیە؛ واتە جوڵەی 1 لەسەدی نرخ نزیکەی 44.54 لەسەدی بڕی دڵنیایی دەجوڵێنێت.",
+      "هەنگاوی پێنجەم، پێوانە: قەبارەی ڕۆژانەی داهاتوو و بژاردەی دراوی CME (90 ملیار دۆلار) بەرامبەر بە سووڕی ڕۆژانەی 9.6 تریلیۆن دۆلاری بازاڕی دەرەوەی بۆرسە (هەر تریلیۆن 1000 ملیار) نزیکەی 0.94 لەسەدە؛ بەراوردێکی نزیکەیی، چونکە سووڕی دەرەوەی بۆرسە سوآپەکانیش دەگرێتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵانەی کە دەبێت لێیان بەدوور بن",
+     "t": [
+      "ئەستۆی بەرزی داهاتوو بە بڕی دڵنیایی کەم، بانگهێشتی بڕی دڵنیایی لە نوسانە توندەکاندا ئەگەری هەیە؛ قەبارەی پێگە بەپێی بەهای ئەسمی بپێون، نەک بڕی دڵنیایی.",
+      "نرخی داهاتوو لەگەڵ نرخی نەقدی ڕاستەوخۆ بەراورد مەکەن؛ جیاوازی ڕێژەی سوود و لادان لە CIP بەتایبەت لە کۆتایی وەرز و کۆتایی ساڵدا دەتوانێت مەوداکە بگۆڕێت.",
+      "گرێبەستی یۆرۆ ڕادەستکردنی فیزیکی هەیە؛ مانەوەی پێگە تا گەیشتن بە وادە بەبێ بەرنامەی درێژکردنەوە (Roll) دەتوانێت ببێتە هۆی ڕادەستکردنی دراو.",
+      "تۆمارەکانی قەبارە لە ڕۆژێکی دیاریکراودا گەرەنتی نەقدینەیی لە هەموو کاتژمێرەکاندا نییە؛ لە کاتژمێرە کەم قەبارەکاندا سپرێدی هەردوو بازاڕ فراوانتر دەبێت. ئەم بابەتە پەروەردەییە، ڕێنمایی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "بەهای ئەسمی هەر گرێبەستێک و بەهای تیکم پێش مامەڵە ژماردووە.",
+    "نرخی دادپەروەرانەی داهاتووم بە ڕێژەی سوودی ڕۆژ و گەیشتن بە وادە ژماردووە.",
+    "تێچووی کۆی هاتن و چوون بە سپرێد و کۆمیسیۆنەوە لە هەردوو بازاڕدا بەراورد کردووە.",
+    "مێژووی گەیشتن بە وادە و بەرنامەی درێژکردنەوەم دیاری کردووە.",
+    "ئەستۆی کاریگەرم بەپێی بەهای ئەسمی، نەک بڕی دڵنیایی، پێوانە کردووە."
+   ],
+   "mistakes": [
+    "لێکدانەوەی جیاوازی نرخی داهاتوو و نەقد وەک دەرفەتی ئاربیتراژ بەبێ لابردنی جیاوازی ڕێژەی سوود.",
+    "پشتگوێخستنی تێچووی شاردراوە لە سپرێدی بازاڕی نەقددا.",
+    "لەبیرکردنی ڕادەستکردنی فیزیکی و گەیشتن بە وادەی گرێبەستی داهاتوو.",
+    "پێوانەکردنی مەترسی بە بڕی دڵنیایی لە جیاتی بەهای ئەسمی."
+   ],
+   "terms": [
+    [
+     "Covered Interest Parity (CIP)",
+     "پەیوەندییەک کە نرخی داهاتووی دراو لە نرخی نەقد و جیاوازی ڕێژەی سوودی دوو دراو دیاری دەکات."
+    ],
+    [
+     "Last Look",
+     "مافی بازاڕساز لە بازاڕی نەقد بۆ ڕەتکردن یان پەسەندکردنی داواکاری دوای وەرگرتنی."
+    ],
+    [
+     "Tick Value",
+     "بەهای دۆلاری بچووکترین گۆڕانکاری نرخی گرێبەست؛ لە گرێبەستی یۆرۆدا 6.25 دۆلار."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1621,5 +1793,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:08+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:14+00:00"
+  }
  }
 }

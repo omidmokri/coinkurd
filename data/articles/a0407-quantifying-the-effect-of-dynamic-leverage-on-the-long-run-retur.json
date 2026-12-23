@@ -457,6 +457,178 @@
      "چرخهٔ اهرم؛ بالا رفتن بیش از حد اهرم در رونق و فروپاشی آن در بحران."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the Effect of Dynamic Leverage on Long-Term Return Distribution",
+   "dek": "A tutorial on quantifying the effect of daily rebalanced leverage on the compound growth, median, and dispersion of long-term returns: learn why, given the current volatility of the S&P 500, leverage beyond a certain point reduces long-term growth and how volatility targeting makes leverage dynamic.",
+   "sections": [
+    {
+     "h": "Context: The deleveraging wave in equities and crypto",
+     "t": [
+      "According to FINRA data, margin debt in the US stock market fell by $88 billion or 6.1% in November to $1.36 trillion; this figure had peaked at $1.50 trillion in June 2026 with a 50% annual growth. In crypto, liquidations of long Bitcoin futures positions reached $9.97 billion in the fourth quarter, and in the week that Bitcoin fell by about 22.5%, 78% of liquidations were on the long side; while the historical median of this share is about 30%.",
+      "Implied volatility has also shifted rapidly: the VIX index closed at 23.25 on December 11, but reached 17.0 on December 21, falling 52.63% in one month. The S&P 500 closed at 7349.16 on the same day, and Bitcoin stood at $48033.77 on December 22, with a 45.8% drop in one year."
+     ]
+    },
+    {
+     "h": "Concept: Static leverage, dynamic leverage, and volatility drag",
+     "t": [
+      "In \"static leverage,\" you borrow once and the debt ratio changes with price movement. In \"dynamic leverage,\" the leverage ratio is kept constant and the position is continuously rebalanced; such as daily leveraged ETFs or a margin account that is reset to the target ratio every day. Avellaneda and Zhang derived the value relationship of such a fund with the leverage coefficient β and showed that there is a term equal to (β minus β squared) divided by two, multiplied by the realized variance; meaning the holder is \"short volatility\" against realized volatility.",
+      "The result is that the logarithmic compound growth with leverage L is approximately equal to L multiplied by the excess return minus half of L squared multiplied by the variance. The first term grows linearly and the second term quadratically; therefore, beyond a certain point, adding leverage reduces long-term growth. This point is the \"Kelly Criterion\": the ratio of excess return to variance."
+     ]
+    },
+    {
+     "h": "Research evidence: From Kelly to volatility targeting",
+     "t": [
+      "Kelly showed in 1956 that if a gambler bets their entire capital on each turn, they will go bankrupt with probability one if the game continues indefinitely; thus, maximizing long-term growth is not inherently the same as maximizing expected return.",
+      "MacLean, Thorp, and Ziemba concluded that exceeding the Kelly bet is never optimal because it increases risk and lowers long-term growth; and since logarithmic calculations are highly sensitive to mean estimation error, the bet size should be chosen to be less than the Kelly amount. Avellaneda and Zhang also reported that in 2008, most leveraged funds lagged behind the equivalent static strategy.",
+      "Moreira and Muir showed that portfolios that take less risk during high volatility have higher alpha and Sharpe ratios, because the change in volatility is not compensated by a proportional change in expected return. At the aggregate market level, Geanakoplos explained that without intervention, leverage becomes too high in booms and too low in crises; meaning collective dynamic leverage is pro-cyclical."
+     ]
+    },
+    {
+     "h": "Analytical framework: Three numbers before choosing leverage",
+     "t": [
+      "Annualized variance: Square the annualized volatility; the VIX is the market's estimate of the next month's volatility and can be a primary substitute.",
+      "Kelly leverage: Divide the expected excess return by the variance; due to estimation error, set a fraction of it (e.g., half) as a ceiling.",
+      "Volatility cost: For the chosen leverage, calculate the term (L minus L squared) divided by two multiplied by the variance to see how much daily rebalancing costs compared to annual static leverage.",
+      "Dynamic rule: Set the leverage equal to the target volatility divided by the current volatility so that it automatically decreases during high-volatility periods."
+     ]
+    },
+    {
+     "h": "Example on today's data: Optimal leverage with VIX at 17",
+     "t": [
+      "Step 1, variance: With VIX at 17.0, the annualized volatility is 0.17 and the variance is 0.0289. With a hypothetical annual excess return of 0.05 (i.e., 5%), the Kelly leverage becomes 1.73x.",
+      "Step 2, compound growth at three leverages: With leverage 1, the excess logarithmic growth is 3.56%; with Kelly leverage 1.73 it reaches 4.33%; but with leverage 3 it falls to 2.00%, which is less than the unleveraged state. With leverage 3.46 (twice the Kelly), the expected compound growth becomes approximately zero.",
+      "Step 3, daily rebalancing cost: For leverage 3, the Avellaneda and Zhang term is 8.67% per year; meaning the daily leveraged fund lags behind the 3x static leverage by about 8.67 percentage points under constant annual volatility conditions.",
+      "Step 4, long-term dispersion: In a 4-year horizon, the standard deviation of logarithmic returns is equal to L multiplied by 0.17 multiplied by 2 (square root of 4): 0.34 for leverage 1 and 1.02 for leverage 3. The distance between the mean and median wealth on a logarithmic scale (L squared multiplied by variance multiplied by 4 divided by 2) for leverage 3 is 0.52, versus 0.06 for leverage 1; meaning with high leverage, the mean is driven by a few big winners and the average investor reaches the median.",
+      "Step 5, dynamic leverage with volatility targeting: With a hypothetical target volatility of 15%, the allowed leverage on December 11 (VIX at 23.25) was only 0.65 and on December 21 (VIX at 17.0) it reached 0.88. For a hypothetical $100,000 account, this means the position threshold has moved from $65,000 to $88,000; the rule, not emotion, has changed the size."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "“Even with a real edge, betting too much slows the growth of capital, and in its extreme form leads to ruin; the mathematics of wealth punishes greed even when you are right.” — Omid Dabbaghchi Mokri",
+      "The 5% excess return is hypothetical and the Kelly leverage is highly sensitive to it; a small error in the mean moves the \"optimal\" leverage into the negative growth range. Also, the model assumes constant volatility, while the VIX has shifted 52.63% in one month.",
+      "Collective leverage is cyclical: When everyone reduces leverage at the same time, like the 6.1% drop in margin debt in November, forced selling itself drives prices lower and breaks the model's assumptions. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "You have calculated the annualized variance from current or implied volatility.",
+    "You have calculated the Kelly leverage and set your ceiling as a fraction of it.",
+    "You have estimated the daily rebalancing cost for the chosen leverage.",
+    "You have written the rule for reducing leverage in high volatility before entering.",
+    "You have examined the median of long-term returns, not just the mean."
+   ],
+   "mistakes": [
+    "The assumption that double leverage means double long-term return.",
+    "Holding a daily leveraged fund for years without regard for volatility drag.",
+    "Using full Kelly leverage with a mean that is only an estimate.",
+    "Increasing leverage after a calm period, right before volatility returns."
+   ],
+   "terms": [
+    [
+     "Kelly Criterion",
+     "Kelly Criterion; the position size that maximizes the long-term logarithmic growth of capital."
+    ],
+    [
+     "Volatility Drag",
+     "Volatility drag; the reduction in compound growth due to variance which grows with the square of leverage."
+    ],
+    [
+     "Volatility Targeting",
+     "Volatility targeting; adjusting leverage in proportion to the target volatility to current volatility."
+    ],
+    [
+     "Leverage Cycle",
+     "Leverage cycle; the excessive rise of leverage in booms and its collapse in crises."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمکردنەوەی کاریگەریی قەرز (Leverage) لەسەر دابەشبوونی قازانجی درێژخایەن",
+   "dek": "فێرکاریی کەمکردنەوەی کاریگەریی قەرز کە ڕۆژانە ڕێکدەخرێتەوە لەسەر گەشەی تێکەڵ، ناوەند و بڵاوبوونەوەی قازانجی درێژخایەن: فێربن بۆچی لەگەڵ گۆڕانکاریی ئێستای S&P 500، قەرز لە ئاستێکی دیاریکراو زیاتر گەشەی درێژخایەن کەمدەکاتەوە و چۆن ئامانجگرتنی گۆڕانکاری (Volatility Targeting) قەرز بە شێوەیەکی دینامیکی ڕێکدەخات.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: شەپۆلی کەمکردنەوەی قەرز لە پشک و کریپتۆ",
+     "t": [
+      "بەپێی داتاکانی FINRA، قەرزی مارجین لە بازاڕی پشکی ئەمریکا لە مانگی تشرینی دووەمدا 88 ملیار دۆلار یان 6.1٪ کەمی کرد و گەیشتە 1.36 تریلیۆن دۆلار؛ ئەم ژمارەیە لە حوزەیرانی 2026 بە 50٪ گەشەی ساڵانە گەیشتبووە لوتکەی 1.50 تریلیۆن دۆلار. لە کریپتۆدا، شلکردنەوەی پۆزیسیۆنەکانی کڕینی فیوچەرز (Futures)ی بیتکۆین لە چارەکی چوارەمدا گەیشتە 9.97 ملیار دۆلار و لەو هەفتەیەی کە بیتکۆین نزیکەی 22.5٪ دابەزی، 78٪ی شلکردنەوەکان لە لایەنی کڕینەوە بوو؛ لە کاتێکدا ناوەندی مێژوویی ئەم ڕێژەیە نزیکەی 30٪ە.",
+      "گۆڕانکاریی ناڕاستەوخۆش بەخێرایی گۆڕاوە: شاخصی VIX لە 11ی کانوونی یەکەم لەسەر 23.25 داخرا، بەڵام لە 21ی کانوونی یەکەم گەیشتە 17.0 و لە ماوەی مانگێکدا 52.63٪ کەمی کرد. S&P 500 هەمان ڕۆژ لەسەر 7349.16 داخرا و بیتکۆین لە 22ی کانوونی یەکەم لەسەر 48033.77 دۆلار وەستا، بە دابەزینی 45.8٪ لە ساڵێکدا."
+     ]
+    },
+    {
+     "h": "چەمک: قەرزی جێگیر، قەرزی دینامیکی و کێشانی گۆڕانکاری",
+     "t": [
+      "لە «قەرزی جێگیر»دا یەک جار قەرز دەکەیت و ڕێژەی قەرز لەگەڵ جوڵەی نرخ دەگۆڕێت. لە «قەرزی دینامیکی» (Dynamic Leverage)دا ڕێژەی قەرز بە جێگیری دەهێڵدرێتەوە و پۆزیسیۆنەکە بەردەوام ڕێکدەخرێتەوە؛ وەک سندوقە قەرزییە ڕۆژانەکان یان حیسابی مارجین کە هەموو ڕۆژێک بۆ ڕێژەی ئامانج دەگەڕێندرێتەوە. ئومێد دەباغچی مکری و ژانگ پەیوەندیی بەهای سندوقێکی لەم شێوەیەیان لەگەڵ کۆئێفیسیێنتی قەرزی β نووسی و نیشانیاندا کە بڕگەیەکی یەکسان بە (β کەمکردنەوەی β بە توانای دوو) دابەش بە دوو، لێکدانی گۆڕانکاریی بەدیهاتوو لەوێدا هەیە؛ واتە خاوەنەکەی بەرامبەر گۆڕانکاریی بەدیهاتوو «لە مەترسیی نەرێنیدایە».",
+      "ئەنجامەکە ئەوەیە کە گەشەی تێکەڵی لۆگاریتمی لەگەڵ قەرزی L نزیکەی یەکسانە بە L لێکدانی قازانجی زیادە کەمکردنەوەی نیوەی L بە توانای دوو لێکدانی گۆڕانکاری. بڕگەی یەکەم بە هێڵی و بڕگەی دووەم بە پلەی دوو گەشە دەکات؛ کەواتە لە خاڵێک بەدواوە، زیادکردنی قەرز گەشەی درێژخایەن کەمدەکاتەوە. ئەم خاڵە هەمان «پێوەری کلی» (Kelly Criterion)یە: ڕێژەی قازانجی زیادە بە گۆڕانکاری."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: لە کلییەوە بۆ ئامانجگرتنی گۆڕانکاری",
+     "t": [
+      "کلی لە 1956 نیشانی دا کە قومارچی ئەگەر لە هەر نۆرەیەکدا هەموو سەرمایەکەی دابنێت، بە بەردەوامبوونی بێکۆتایی یارییەکە بە ئەگەرێکی زۆر تووشی ئیفلاس دەبێت؛ کەواتە بەرزکردنەوەی گەشەی درێژخایەن بە سروشت بەرزکردنەوەی قازانجی چاوەڕوانکراو نییە.",
+      "ماکلین، سۆرف و زیمبا کۆیان کردەوە کە تێپەڕین لە مەرجی کلی هەرگیز بە قازانج نییە، چونکە مەترسی بەرز و گەشەی درێژخایەن کەم دەبێتەوە؛ و چونکە ژمێرکارییە لۆگاریتمییەکان بەرامبەر بە هەڵەی خەمڵاندنی ناوەند زۆر هەستیارن، قەبارەی مەرجەکە دەبێت کەمتر لە بڕی کلی هەڵبژێردرێت. ئومێد دەباغچی مکری و ژانگ هەروەها ڕایانگەیاند لە 2008 زۆربەی سندوقە قەرزییەکان لە ستراتیژییە جێگیرە هاوتایەکەیان دواکەوتن.",
+      "مۆرێیرا و مویر نیشانیان دا ئەو پۆرتفۆلیۆیانەی کە لە کاتی گۆڕانکاریی بەرزدا مەترسیی کەمتر وەردەگرن، ئەلفای گەورە و ڕێژەی شارپی بەرزتریان هەیە، چونکە گۆڕانی گۆڕانکاری بە گۆڕانی گونجاوی قازانجی چاوەڕوانکراو قەرەبوو ناکرێتەوە. لە ئاستی کۆی بازاڕدا، جیاناکۆپۆلۆس ڕوونی کردەوە کە بەبێ دەستێوەردان، قەرز لە گەشەدا زۆر بەرز و لە قەیراندا زۆر نزم دەبێتەوە؛ واتە قەرزی دینامیکیی کۆمەڵایەتی سووڕسازە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ ژمارە پێش هەڵبژاردنی قەرز",
+     "t": [
+      "گۆڕانکاریی ساڵانە: گۆڕانکاریی ساڵانە بە توانای دوو بگەیەنە؛ VIX خەمڵاندنی بازاڕە بۆ گۆڕانکاریی مانگی داهاتوو و دەتوانێت جێگرەوەی سەرەتایی بێت.",
+      "قەرزی کلی: قازانجی زیادەی چاوەڕوانکراو دابەش بە گۆڕانکاری بکە؛ بەهۆی هەڵەی خەمڵاندنەوە، بەشێک لەو (بۆ نموونە نیوەی) وەک سەقف دابنێ.",
+      "تێچووی گۆڕانکاری: بۆ قەرزی هەڵبژێردراو، بڕگەی (L کەمکردنەوەی L بە توانای دوو) دابەش بە دوو لێکدانی گۆڕانکاری حیساب بکە تا بزانیت ڕێکخستنەوەی ڕۆژانە بەرامبەر بە قەرزی جێگیری ساڵانە چەند تێچووی هەیە.",
+      "یاسای دینامیکی: قەرز یەکسان بە گۆڕانکاریی ئامانج دابەش بە گۆڕانکاریی ئێستا دابنێ تا لە خولە پڕ گۆڕانکارییەکاندا بە خۆکار کەم ببێتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: قەرزی باشترین لەگەڵ VIX یەکسان بە 17",
+     "t": [
+      "هەنگاوی 1، گۆڕانکاری: لەگەڵ VIX یەکسان بە 17.0، گۆڕانکاریی ساڵانە 0.17 و گۆڕانکاری 0.0289ە. بە قازانجی زیادەی ساڵانەی گریمانەیی 0.05 (واتە 5٪)، قەرزی کلی 1.73 هێندە دەبێت.",
+      "هەنگاوی 2، گەشەی تێکەڵ لە سێ قەرزدا: بە قەرزی 1، گەشەی لۆگاریتمیی زیادە 3.56٪ە؛ بە قەرزی کلی 1.73 دەگاتە 4.33٪؛ بەڵام بە قەرزی 3 بۆ 2.00٪ دادەبەزێت، واتە کەمتر لە دۆخی بێ قەرز. بە قەرزی 3.46 (دوو هێندەی کلی) گەشەی تێکەڵی چاوەڕوانکراو نزیکەی سفر دەبێت.",
+      "هەنگاوی 3، تێچووی ڕێکخستنەوەی ڕۆژانە: بۆ قەرزی 3، بڕگەی ئومێد دەباغچی مکری و ژانگ یەکسانە بە 8.67٪ لە ساڵێکدا؛ واتە سندوقی قەرزیی ڕۆژانە لە بارودۆخی گۆڕانکاریی جێگیری ساڵانەدا نزیکەی 8.67 یەکەی سەدی لە قەرزی جێگیری سێ هێندەیی دوا دەکەوێت.",
+      "هەنگاوی 4، بڵاوبوونەوەی درێژخایەن: لە ئاسۆی 4 ساڵەدا لادانی پێوانەیی قازانجی لۆگاریتمی یەکسانە بە L لێکدانی 0.17 لێکدانی 2 (ڕەگی 4): 0.34 بۆ قەرزی 1 و 1.02 بۆ قەرزی 3. مەودای ناوەند و ناوەندی سەروەت لە پێوانەی لۆگاریتمیدا (L بە توانای دوو لێکدانی گۆڕانکاری لێکدانی 4 دابەش بە 2) بۆ قەرزی 3 یەکسانە بە 0.52، بەرامبەر بە 0.06 بۆ قەرزی 1؛ واتە بە قەرزی بەرز ناوەندەکە چەند براوەیەکی گەورە دروستی دەکەن و وەبەرهێنەری ئاسایی دەگاتە ناوەندەکە.",
+      "هەنگاوی 5، قەرزی دینامیکی بە ئامانجی گۆڕانکاری: بە گۆڕانکاریی ئامانجی گریمانەیی 15٪، قەرزی ڕێگەپێدراو لە 11ی کانوونی یەکەم (VIX یەکسان بە 23.25) تەنها 0.65 بوو و لە 21ی کانوونی یەکەم (VIX یەکسان بە 17.0) گەیشتە 0.88. بۆ حیسابی گریمانەیی 100000 دۆلاری واتە ئاستەنگی پۆزیسیۆن لە 65000 بۆ 88000 دۆلار گەیشتووە؛ یاسا، نەک سۆز، قەبارەکەی گۆڕیوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور بکەویتەوە",
+     "t": [
+      "«تەنانەت لەگەڵ سەروەرییەکی ڕاستەقینەشدا، گرەوی زیاد لە ئەندازە گەشەی سەرمایە خاو دەکاتەوە و لە شێوە توندڕەوەکەیدا بەرەو لەناوچوونی دەبات؛ بیرکاریی سامان، چاوچنۆکی سزا دەدات تەنانەت کاتێک تۆ لەسەر حەقیت.» — ئومێد دەباغچی مکری",
+      "قازانجی زیادەی 5٪ گریمانەییە و قەرزی کلی زۆر پێی هەستیارە؛ هەڵەی بچووک لە ناوەنددا، قەرزی «باشترین» دەباتە مەودای گەشەی نەرێنی. هەروەها مۆدێلەکە گۆڕانکاریی جێگیر گریمانە دەکات، لە کاتێکدا VIX لە مانگێکدا 52.63٪ گۆڕاوە.",
+      "قەرزی کۆمەڵایەتی سووڕسازە: کاتێک هەمووان پێکەوە قەرز کەمدەکەنەوە، وەک دابەزینی 6.1٪ی قەرزی مارجین لە تشرینی دووەمدا، فرۆشتنی ناچاری خۆی نرخەکە نزمتر دەکات و گریمانەکانی مۆدێلەکە دەشکێنێت. ئەم بابەتە فێرکارییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "گۆڕانکاریی ساڵانەت لە گۆڕانکاریی ئێستا یان ناڕاستەوخۆ حیساب کردووە.",
+    "قەرزی کلیت حیساب کردووە و سەقفی خۆتت بە بەشێک لەو داناوە.",
+    "تێچووی ڕێکخستنەوەی ڕۆژانەت بۆ قەرزی هەڵبژێردراو خەمڵاندووە.",
+    "یاسای کەمکردنەوەی قەرز لە گۆڕانکاریی بەرزدا پێش چوونەژوورەوە نووسیوە.",
+    "ناوەندی قازانجی درێژخایەن، نەک تەنها ناوەند، تاوتوێ کردووە."
+   ],
+   "mistakes": [
+    "گریمانەی ئەوەی کە قەرزی دوو هێندە واتە قازانجی درێژخایەن دوو هێندە.",
+    "هێشتنەوەی سندوقی قەرزیی ڕۆژانە بۆ چەند ساڵ بەبێ سەرنجدان بە کێشانی گۆڕانکاری.",
+    "بەکارهێنانی قەرزی کلیی تەواو بە ناوەندێک کە تەنها خەمڵاندنە.",
+    "زیادکردنی قەرز دوای خولێکی ئارام، ڕاست پێش گەڕانەوەی گۆڕانکاری."
+   ],
+   "terms": [
+    [
+     "Kelly Criterion",
+     "پێوەری کلی؛ قەبارەی پۆزیسیۆنێک کە گەشەی لۆگاریتمیی درێژخایەنی سەرمایە بەرز دەکاتەوە."
+    ],
+    [
+     "Volatility Drag",
+     "کێشانی گۆڕانکاری؛ کەمکردنەوەی گەشەی تێکەڵ بەهۆی گۆڕانکاری کە بە توانای دووی قەرز گەورە دەبێت."
+    ],
+    [
+     "Volatility Targeting",
+     "ئامانجگرتنی گۆڕانکاری؛ ڕێکخستنی قەرز بە ڕێژەی گۆڕانکاریی ئامانج بۆ گۆڕانکاریی ئێستا."
+    ],
+    [
+     "Leverage Cycle",
+     "سووڕی قەرز؛ بەرزبوونەوەی زۆری قەرز لە گەشەدا و داڕمانی لە قەیراندا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2191,5 +2363,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:38+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:43+00:00"
+  }
  }
 }

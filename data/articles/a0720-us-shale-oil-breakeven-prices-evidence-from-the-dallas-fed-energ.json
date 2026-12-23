@@ -477,6 +477,89 @@
      "ڕێژەی گۆڕانی خستنەڕوو بەرامبەر بە یەک ڕێژە گۆڕانی نرخ؛ بۆ بیرەکانی شێڵ ئەرێنی و بۆ بیرە ئاساییەکان کەم خەمڵێنراوە."
     ]
    ]
+  },
+  "en": {
+   "title": "US Shale Oil Breakeven Price: Dallas Fed Survey Data",
+   "dek": "Learn what drilling breakeven and operating breakeven prices in the Dallas Fed survey indicate, and how the gap between today's WTI price and these two levels can be used to quantify supply response.",
+   "sections": [
+    {
+     "h": "Context: Brent Near $94 and the Dallas Activity Index Declining",
+     "t": [
+      "Brent rose 6.2% in the week ending December 18 following the tanker attacks and closed at $90.02, after touching a four-month low of $82.61 on December 15. On the same day, January WTI was $81.25. Data shows Brent closing at $93.9 on December 22 with a weekly gain of 12.9%, whereas the FRED series recorded WTI closing at $15 December at $77.73 with a one-month change of -15.47%.",
+      "The Dallas Fed Energy Survey for the fourth quarter of 2026, gathered from December 2 to 10 from 118 firms, presents a dual picture: the business activity index fell from 38.8 to 20.1, while the oil production index rose from 20.7 to 32.1. The average WTI during the survey period was $85, and respondents expect an average of $79 by the end of 2027, within a range of $60 to $100.",
+      "On the supply side, US crude oil inventories fell by 2.1 million barrels to 422.5 million barrels for the week ending December 11, according to Reuters, while an increase of 860,000 barrels was expected. The primary question for an energy analyst is how far these prices are from the breakeven price of shale producers."
+     ]
+    },
+    {
+     "h": "Concept: Two Breakeven Prices with Two Decision Horizons",
+     "t": [
+      "The drilling breakeven price (full-cycle breakeven) is the WTI price at which drilling and completing a new well becomes profitable; this price determines future investment decisions. The operating breakeven price is the price that only covers the ongoing costs of existing wells; because the drilling cost of an existing well is a sunk cost, its production continues even below this level.",
+      "Analytical Implication: If the price falls between the two breakevens, current production continues, but new drilling slows down; therefore, the supply response occurs with a lag through the number of new rigs rather than through shutting down active wells. The gap between the market price and the drilling breakeven is the drilling incentive margin, and the gap to the operating breakeven is the survival margin.",
+      "The Dallas survey asks companies for both figures every year in the first quarter with special questions; therefore, this data is one of the few direct and survey-based estimates of the marginal cost of US oil supply."
+     ]
+    },
+    {
+     "h": "Research Evidence: Shale Supply Elasticity and the Role of Supply News",
+     "t": [
+      "Bjørnland, Nordvik, and Røine (2021) in the Journal of Applied Econometrics demonstrated with well-level data from North Dakota that production elasticity depends on extraction technology: the supply elasticity of shale wells is positive and ranges between 0.3 and 0.9, whereas no such response was found for conventional wells. They reconcile this pattern with Hotelling's theory of optimal extraction.",
+      "Känzig (2021) in the American Economic Review, using OPEC announcements and high-frequency data, showed that negative supply news immediately raises oil prices, gradually reduces production, and increases inventory; its impact on the US economy is lower economic activity, higher prices, and elevated inflation expectations. This finding explains why recent supply shocks, such as tanker attacks, keep prices above the shale breakeven.",
+      "Kilian and Zhou (2020) showed that the impact of strategic reserve releases on oil prices has been limited; for example, the cumulative impact of releases following Iraq's invasion of Kuwait in 1990 was a $2 reduction in the real price after 7 months. The US Strategic Petroleum Reserve has now fallen to 270.5 million barrels, the lowest level since 1982; consequently, the policy buffer against price spikes is thinner, and supply adjustment falls more heavily on shale drilling."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Assessing Price Position Within the Breakeven Band",
+     "t": [
+      "Select the relevant futures price (for the drilling horizon, longer-dated contracts are more important) and compare it with the average drilling breakeven and the regional range.",
+      "Assess the survival margin separately: the percentage price drop required for the price to reach the operating breakeven is a gauge of the probability of a decline in current production.",
+      "Do not assume breakevens are static: the Permian Basin breakeven has risen from $65 to $67, and the average operating breakeven from $41 to $43; meaning both levels have increased by about $2 annually.",
+      "Track leading indicators: a drop in the business activity index accompanied by a rise in the production index usually means that current production is driven by past investment and the drilling incentive margin has narrowed."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Drilling Margin and Survival Margin",
+     "t": [
+      "Drilling margin during the survey period: The average WTI during the survey period was $85 and the sample-wide drilling breakeven is $66; the margin is $19 or 28.79% above the breakeven. For the Permian Basin with a breakeven of $67, the margin is $18.",
+      "At today's price: The more active February WTI contract on December 21 was $81.09. The margin relative to the $66 breakeven is $15.09 or 22.86%. The distance to the $43 operating breakeven is $38.09; meaning prices must drop by 46.97% for existing well production to become unprofitable on average.",
+      "With the end-2027 expectation: If WTI reaches the expected average of $79, it has fallen by 7.06% relative to the survey period average; the average drilling margin reaches $13, and within the regional breakeven range of $62 to $70, the margin will be between $9 and $17. For natural gas, the end-2027 Henry Hub expectation of $3.39 is about 5.28% below the December 22 close of $3.579; associated gas revenues, which form part of shale well economics, will also be lower under this scenario.",
+      "Brent-WTI Spread: On December 18, Brent was $90.02 and January WTI was $81.25; a difference of $8.77. Geopolitical shocks affect marine oil the most, and a portion of Brent's surge is not transmitted to US shale producer margins."
+     ]
+    },
+    {
+     "h": "Execution Risk and Pitfalls to Avoid",
+     "t": [
+      "The average breakeven figure is from a survey sample, and dispersion across firms and regions is wide; the regional operating breakeven range spans from $34 to $47, and generalizing the average to total supply is an error.",
+      "Data from special questions corresponds to March and shifts with cost inflation, interest rates, and changes in well productivity by year-end.",
+      "The breakeven price is not a firm floor for oil prices; supply response has a lag, and in the interim, prices can fall much lower, just as supply shocks can push them much higher. This article is educational and not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "You have separated drilling and operating breakeven prices.",
+    "You have matched the date of the special questions with the price date you are comparing.",
+    "You have also examined longer-dated futures contracts for the drilling horizon.",
+    "You have viewed the regional breakeven range alongside the average.",
+    "You have factored in the Brent-WTI spread in the transmission of price shocks to US producers."
+   ],
+   "mistakes": [
+    "Confusing the drilling breakeven price with the level at which current production halts.",
+    "Using Brent instead of WTI in calculating US shale margins.",
+    "Assuming an immediate supply response to price drops.",
+    "Interpreting the survey average figure as a price floor."
+   ],
+   "terms": [
+    [
+     "Full-cycle Breakeven",
+     "The price at which drilling and completing a new well becomes profitable after accounting for all costs."
+    ],
+    [
+     "Operating Breakeven",
+     "The price that only covers the ongoing costs of an existing well."
+    ],
+    [
+     "Supply Elasticity",
+     "The percentage change in supply for a one percent change in price; estimated to be positive for shale wells and negligible for conventional wells."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2209,6 +2292,11 @@
    "by": "gemini",
    "from": "fa",
    "at": "2026-12-23T20:40:51+00:00"
+  },
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:02:14+00:00"
   }
  }
 }

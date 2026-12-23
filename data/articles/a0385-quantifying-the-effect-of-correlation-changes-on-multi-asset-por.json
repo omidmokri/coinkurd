@@ -441,6 +441,170 @@
      "دوره‌ای که ساختار همبستگی میان دارایی‌ها در آن پایدار است و با تغییر شرایط کلان یا بازار جابه‌جا می‌شود."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the Impact of Correlation Changes on Multi-Asset Portfolio Risk",
+   "dek": "A tutorial on quantifying the impact of correlation changes on the risk of a portfolio of stocks, bonds, and gold: from the correlation term in portfolio variance to a two-regime stress test using today's VIX and MOVE.",
+   "sections": [
+    {
+     "h": "Context: The week bonds hedged and gold did not",
+     "t": [
+      "During the week of December 7-11, the S&P 500 closed at 7066.17, down 3.16%, and the VIX reached 23.25. In the same week, the yield on the 10-year U.S. Treasury fell 13 basis points to 4.88%; bond prices rose, fulfilling their classic hedging role. However, spot gold fell 3.9% on December 10, declining alongside equities.",
+      "Today the picture is calmer: the S&P 500 is at 7349.16, the VIX at 17.0, the 10-year yield at 5.02%, and gold at $3607.3. The MOVE index, the implied volatility of the Treasury market, was 92.6 in December. The question of this article: If the correlation between these three assets changes, how much does the risk of a multi-asset portfolio shift?"
+     ]
+    },
+    {
+     "h": "Concept: Correlation, the hidden term of portfolio variance",
+     "t": [
+      "Portfolio variance is equal to the sum of the squared weights multiplied by the squared volatility of each asset, plus twice the weights multiplied by the volatilities multiplied by the correlation for each pair. In a three-asset portfolio, there are three correlation terms, and in balanced portfolios, these terms often determine total risk more than changes in individual asset volatilities.",
+      "The Diversification Ratio is the weighted average of volatilities divided by the portfolio volatility. The lower the correlations, the larger this ratio. When correlations move toward one during a crisis, this ratio shrinks; exactly when diversification is needed most.",
+      "Correlation cannot be assumed to be a constant number; Dynamic Conditional Correlation (DCC) models are built precisely to track these changes, combining the flexibility of univariate GARCH models with a simple parametric model for correlations."
+     ]
+    },
+    {
+     "h": "Research Evidence: Correlation rises in a bear market",
+     "t": [
+      "Longin and Solnik, using extreme value theory, showed that the multivariate normality assumption is rejected for the negative tail but not for the positive tail; correlation is linked to market trends, not volatility alone, and increases in a bear market, not a bull market.",
+      "Forbes and Rigobon warned that heteroskedasticity biases correlation-coefficient-based tests: part of the \"correlation breakdown\" in volatile periods is the statistical effect of increased volatility, not true contagion. Ang and Bekaert also showed that in bad regimes, correlation and volatility rise together, but international diversification remains valuable.",
+      "Regarding stocks and bonds, Connolly, Stivers, and Sun found a negative relationship between uncertainty measures and the future correlation of stock and bond returns: the stock-bond diversification benefit increases with stock market uncertainty. Baele, Bekaert, and Inghelbrecht also showed that macro fundamentals play a small role in explaining stock-bond correlation.",
+      "“A basket filled only with exciting assets is not diversified; only its excitement is.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Analytical Framework: A three-step correlation stress test",
+     "t": [
+      "Step one: Read each asset's volatility from the derivatives market, not just history: VIX for U.S. stocks and MOVE multiplied by approximate duration for bonds. Implied volatility reacts faster to regime changes.",
+      "Step two: Build at least two correlation matrices: one for a calm regime and one for a stress regime, where stocks and bonds move in the same direction (like inflationary periods) and gold moves with risky assets (like December 10).",
+      "Step three: Calculate portfolio volatility, the diversification ratio, and one-standard-deviation loss in both regimes, and use the worse case as the basis for the risk budget. Then, test the combined \"high volatility and high correlation\" state, as research shows these two often come together."
+     ]
+    },
+    {
+     "h": "Example using today's data: A three-asset portfolio in two correlation regimes",
+     "t": [
+      "Step 1, volatilities: For stocks, we take today's VIX of 17.0 as the annualized volatility. For bonds, a MOVE of 92.6 basis points with an assumed duration of 8 years gives a price volatility of about 7.41%. Gold volatility is assumed at 15%, and weights are assumed at 0.5, 0.3, and 0.2.",
+      "Step 2, calm regime: With an assumed correlation of -0.3 between stocks and bonds, 0 between stocks and gold, and 0.2 between bonds and gold, the portfolio variance is 77.52 and its volatility is about 8.8046%.",
+      "Step 3, stress regime: With assumed correlations of 0.5, 0.3, and 0.4, the variance reaches 125.72 and volatility reaches about 11.2126%; that is a 27.35% increase in risk without any asset's volatility changing. On a hypothetical $1 million portfolio, the one-standard-deviation annual loss rises from $88,046 to $112,126.",
+      "Step 4, diversification ratio: The weighted average of volatilities is 13.723%. This ratio is 1.56 in the calm regime and 1.22 in the stress regime; nearly half of the diversification benefit is lost.",
+      "Step 5, combined state: The VIX closed at about 26 on December 10. With the same volatility for stocks and the stress regime correlations, the variance reaches 240.58 and volatility reaches about 15.5106%; 1.76 times today's calm regime. This is the same combination that Longin and Solnik recorded in a bear market."
+     ]
+    },
+    {
+     "h": "Risk implementation and mistakes to avoid",
+     "t": [
+      "The correlation matrices in this example are hypothetical, and any historical estimate of correlation depends on the sample period and the volatility of that period; per the warning of Forbes and Rigobon, comparing the correlation coefficient of two periods with different volatility without adjustment yields misleading results.",
+      "Implied volatility is a forward-looking but noisy measure: the VIX went from about 26 on December 10 to 17.0 on December 21. Converting MOVE to price volatility also depends on the assumed duration. Record every number with its date and repeat the stress test regularly. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you updated each asset's volatility from daily implied data?",
+    "Have you built at least two correlation matrices, calm and stress, for the portfolio?",
+    "Have you calculated the diversification ratio in both regimes?",
+    "Have you tested the combined state of high volatility and high correlation?",
+    "Have you set the risk budget based on the worst-case regime?"
+   ],
+   "mistakes": [
+    "Using a long-term average correlation for all market conditions.",
+    "Assuming bonds always hedge stock losses; they move in the same direction in an inflationary regime.",
+    "Comparing the correlation of two periods with different volatility without adjusting for heteroskedasticity.",
+    "Relying on gold as a hedge during interest rate shock days."
+   ],
+   "terms": [
+    [
+     "Diversification Ratio",
+     "The weighted average of asset volatilities divided by portfolio volatility; a direct measure of the diversification benefit."
+    ],
+    [
+     "Dynamic Conditional Correlation (DCC)",
+     "A family of models that estimates the correlation between assets as time-varying and conditional."
+    ],
+    [
+     "Correlation Regime",
+     "A period in which the correlation structure between assets is stable and shifts as macro or market conditions change."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمکردنەوەی کاریگەری گۆڕانکارییەکانی پەیوەندیی ئاماری (Correlation) لەسەر مەترسیی پۆرتفۆلیۆی فرەدارایی",
+   "dek": "فێرکاریی کەمکردنەوەی کاریگەری گۆڕانی پەیوەندیی ئامارییەکان لەسەر مەترسیی سەبەتەی پشک، قەرز و زێڕ: لە پەیوەندیی ئاماری لە واریانسی سەبەتەدا تا تاقیکردنەوەی پەستانی دوو ڕژێمی بە VIX و MOVEی ئەمڕۆ.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ئەو هەفتەیەی قەرزەکان دڵنیاییان دا و زێڕ نەیدا",
+     "t": [
+      "لە هەفتەی ٧ تا ١١ی دیسەمبەردا، پێنوێنی S&P 500 بە دابەزینی ٣.١٦٪ لە ٧٠٦٦.١٧ داخرا و VIX گەیشتە ٢٣.٢٥. لە هەمان هەفتەدا سوودی قەرزی دە ساڵەی ئەمریکا ١٣ خاڵی بنەڕەتی دابەزی و گەیشتە ٤.٨٨٪؛ واتە نرخی قەرزەکان بەرز بووەوە و ڕۆڵی دڵنیایی کلاسیکی خۆی گێڕا. بەڵام زێڕی نەقد لە ڕۆژی ١٠ی دیسەمبەر ٣.٩٪ دابەزی و لەگەڵ پشکەکاندا دابەزی.",
+      "ئەمڕۆ دۆخەکە هێمنترە: S&P 500 لە ٧٣٤٩.١٦، VIX لە ١٧.٠، سوودی دە ساڵە لە ٥.٠٢٪ و زێڕ لە ٣٦٠٧.٣ دۆلار تۆمار کراوە. پێنوێنی MOVE، کە نیشاندەری گۆڕانکاریی چاوەڕوانکراوی بازاڕی قەرزی خەزێنەیە، لە دیسەمبەردا ٩٢.٦ بووە. پرسیاری ئەم وتارە: ئەگەر پەیوەندیی ئاماری لەنێوان ئەم سێ داراییەدا بگۆڕێت، مەترسیی سەبەتەیەکی فرەدارایی چەند دەگۆڕێت؟"
+     ]
+    },
+    {
+     "h": "چەمک: پەیوەندیی ئاماری، بڕگەی شاراوەی واریانسی سەبەتە",
+     "t": [
+      "واریانسی سەبەتە یەکسانە بە کۆی چوارگۆشەی کێشەکان لێکدانی چوارگۆشەی گۆڕانکاریی هەر داراییەک، لەگەڵ دوو هێندەی کێشەکان لێکدانی گۆڕانکارییەکان لێکدانی پەیوەندیی ئاماری بۆ هەر جووتێک. لە سەبەتەیەکدا بە سێ دارایی، سێ بڕگەی پەیوەندیی ئاماری هەیە و لە سەبەتە هاوسەنگەکاندا، هەر ئەم بڕگانە زۆرجار زیاتر لە گۆڕانی گۆڕانکاریی تاکە داراییەکان، مەترسیی گشتی دیاری دەکەن.",
+      "ڕێژەی هەمەچەشنکردن (Diversification Ratio) واتە تێکڕای کێشراوی گۆڕانکارییەکان دابەش بە گۆڕانکاریی سەبەتە. هەرچەند پەیوەندییە ئامارییەکان نزمتر بن، ئەم ڕێژەیە گەورەترە. کاتێک پەیوەندییە ئامارییەکان لە قەیراندا بەرەو یەک دەچن، ئەم ڕێژەیە بچووک دەبێتەوە؛ ڕێک لەو کاتەی هەمەچەشنکردن لە هەموو کاتێک زیاتر پێویستە.",
+      "پەیوەندیی ئاماری ناکرێت وەک ژمارەیەکی جێگیر سەیر بکرێت؛ مۆدێلەکانی پەیوەندیی ئاماریی مەرجدار و دینامیکی (DCC) بە وردی بۆ بەدواداچوونی هەر ئەم گۆڕانکارییانە دروست کراون و نەرمی مۆدێلەکانی GARCHی تاک-گۆڕەکی لەگەڵ مۆدێلێکی پارامتریی سادە بۆ پەیوەندییە ئامارییەکان تێکەڵ دەکەن."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: پەیوەندیی ئاماری لە بازاڕی دابەزیندا بەرز دەبێتەوە",
+     "t": [
+      "لۆنگن و سۆڵنیک بە تیۆریی بەها سنوورییەکان نیشانیان دا کە گریمانەی ئاساییبوونی فرەگۆڕەکی بۆ زنجیرەی نەرێنی ڕەت دەکرێتەوە بەڵام بۆ زنجیرەی ئەرێنی نا؛ پەیوەندیی ئاماری پەیوەستە بە ڕەوتی بازاڕەوە نەک تەنها بە گۆڕانکارییەوە و لە بازاڕی دابەزیندا بەرز دەبێتەوە، نەک لە بازاڕی بەرزبوونەوەدا.",
+      "فۆربز و ڕیگۆبۆن هۆشدارییان دا کە نایەکسانیی واریانس، تاقیکردنەوەکانی بنەما لەسەر کۆئەندامی پەیوەندیی ئاماری بەلاڕێدا دەبات: بەشێک لە «بازدانی پەیوەندیی ئاماری» لە خولە پڕ گۆڕانکارییەکاندا، کاریگەریی ئاماریی بەرزبوونەوەی گۆڕانکارییە نەک گواستنەوەی ڕاستەقینە. ئانگ و بەکارت-یش نیشانیان دا لە ڕژێمە خراپەکاندا، پەیوەندیی ئاماری و گۆڕانکاری پێکەوە بەرز دەبنەوە، بەڵام هەمەچەشنکردنی نێودەوڵەتی هێشتا بەنرخە.",
+      "سەبارەت بە پشک و قەرز، کانۆلی، ستێڤەرز و سان پەیوەندییەکی نەرێنییان لەنێوان پێوەرەکانی نادڵنیایی و پەیوەندیی ئاماریی داهاتووی قازانجی پشک و قەرز دۆزییەوە: سوودی هەمەچەشنکردنی پشک-قەرز بە نادڵنیایی بازاڕی پشک زیاتر دەبێت. باڵە، بەکارت و ئینگلبێرشت-یش نیشانیان دا بنەماکانی ماکرۆ بەشێکی کەمیان لە ڕوونکردنەوەی پەیوەندیی ئاماریی پشک و قەرزدا هەیە.",
+      "«سەبەتەیەک کە تەنها بە دارایییە پڕهەڵچوونەکان پڕ کرابێت، فرەچەشن نییە؛ تەنها هەڵچوونەکەی فرەچەشنە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: تاقیکردنەوەی پەستانی پەیوەندیی ئاماری لە سێ هەنگاودا",
+     "t": [
+      "هەنگاوی یەکەم: گۆڕانکاریی هەر داراییەک لە بازاڕی مشتەقاتەوە بخوێنەرەوە، نەک تەنها لە مێژووەکەی: VIX بۆ پشکەکانی ئەمریکا و MOVE لێکدانی ماوەی نزیکەیی بۆ قەرزەکان. گۆڕانکاریی چاوەڕوانکراو کاردانەوەی خێراتری هەیە بەرامبەر بە گۆڕانی ڕژێم.",
+      "هەنگاوی دووەم: لانیکەم دوو ماتریسی پەیوەندیی ئاماری دروست بکە: یەکێک بۆ ڕژێمی هێمن و یەکێک بۆ ڕژێمی پەستان، کە تێیدا پشک و قەرز هاوئاڕاستە دەبن (وەک خولە هەڵاوسانییەکان) و زێڕ لەگەڵ داراییە مەترسیدارەکاندا دەبێت (وەک ١٠ی دیسەمبەر).",
+      "هەنگاوی سێیەم: گۆڕانکاریی سەبەتە، ڕێژەی هەمەچەشنکردن و زیانی یەک لادانی پێوانەیی لە هەردوو ڕژێمەکەدا حیساب بکە و دۆخی خراپتر بکە بنەمای بودجەی مەترسی. پاشان دۆخی تێکەڵاوی «گۆڕانکاریی بەرز و پەیوەندیی ئاماریی بەرز»یش تاقی بکەرەوە، چونکە توێژینەوەکان نیشانی دەدەن ئەم دووانە پێکەوە دێن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: سەبەتەی سێ-دارایی لە دوو ڕژێمی پەیوەندیی ئاماریدا",
+     "t": [
+      "هەنگاوی ١، گۆڕانکارییەکان: بۆ پشک، VIXی ئەمڕۆ واتە ١٧.٠ بە گۆڕانکاریی ساڵانە وەردەگرین. بۆ قەرز، MOVE یەکسانە بە ٩٢.٦ خاڵی بنەڕەتی بە ماوەی گریمانەیی ٨ ساڵ، گۆڕانکاریی نرخی نزیکەی ٧.٤١٪ دەدات. گۆڕانکاریی زێڕ بە گریمانە ١٥٪ و کێشەکان بە گریمانە ٠.٥، ٠.٣ و ٠.٢ دانراون.",
+      "هەنگاوی ٢، ڕژێمی هێمن: بە پەیوەندیی ئاماریی گریمانەیی نەرێنی ٠.٣ لەنێوان پشک و قەرز، سفر لەنێوان پشک و زێڕ و ٠.٢ لەنێوان قەرز و زێڕ، واریانسی سەبەتە ٧٧.٥٢ و گۆڕانکارییەکەی نزیکەی ٨.٨٠٤٦٪یە.",
+      "هەنگاوی ٣، ڕژێمی پەستان: بە پەیوەندییە ئامارییە گریمانەیییەکانی ٠.٥، ٠.٣ و ٠.٤، واریانس دەگاتە ١٢٥.٧٢ و گۆڕانکاری دەگاتە نزیکەی ١١.٢١٢٦٪؛ واتە ٢٧.٣٥٪ بەرزبوونەوەی مەترسی بەبێ ئەوەی گۆڕانکاریی هیچ داراییەک گۆڕابێت. لەسەر سەبەتەیەکی گریمانەیی یەک ملیۆن دۆلاری، زیانی یەک لادانی پێوانەیی ساڵانە لە ٨٨٠٤٦ بۆ ١١٢١٢٦ دۆلار بەرز دەبێتەوە.",
+      "هەنگاوی ٤، ڕێژەی هەمەچەشنکردن: تێکڕای کێشراوی گۆڕانکارییەکان ١٣.٧٢٣٪یە. ئەم ڕێژەیە لە ڕژێمی هێمندا ١.٥٦ و لە ڕژێمی پەستاندا ١.٢٢یە؛ نزیکەی نیوەی سوودی هەمەچەشنکردن لەدەست دەچێت.",
+      "هەنگاوی ٥، دۆخی تێکەڵاو: VIXی ڕۆژی ١٠ی دیسەمبەر نزیکەی ٢٦ داخرا. بە هەمان گۆڕانکاری بۆ پشک و پەیوەندییە ئامارییەکانی ڕژێمی پەستان، واریانس دەگاتە ٢٤٠.٥٨ و گۆڕانکاری دەگاتە نزیکەی ١٥.٥١٠٦٪؛ ١.٧٦ هێندەی ڕژێمی هێمنی ئەمڕۆ. ئەمە هەمان ئەو تێکەڵاوەیە کە لۆنگن و سۆڵنیک لە بازاڕی دابەزیندا تۆماریان کردووە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "ماتریسەکانی پەیوەندیی ئاماری لەم نموونەیەدا گریمانەیین و هەر خەمڵاندنێکی مێژوویی بۆ پەیوەندیی ئاماری، بەستراوەتەوە بە خولی نموونە و گۆڕانکاریی ئەو خولە؛ بەپێی هۆشداریی فۆربز و ڕیگۆبۆن، بەراوردکردنی کۆئەندامی پەیوەندیی ئاماریی دوو خول بە گۆڕانکاریی جیاواز بەبێ ڕێکخستن، ئەنجامی هەڵە دەدات.",
+      "گۆڕانکاریی چاوەڕوانکراو پێوەرێکی داهاتوو-بینە بەڵام پڕ لە دەنگە: VIX لە نزیکەی ٢٦ لە ١٠ی دیسەمبەر بۆ ١٧.٠ لە ٢١ی دیسەمبەر دابەزی. گۆڕانی MOVE بۆ گۆڕانکاریی نرخیش بەستراوەتەوە بە ماوەی گریمانەیی. هەر ژمارەیەک بە ڕێکەوتی تۆمارکردنەوە دابنێ و تاقیکردنەوەی پەستان بە شێوەیەکی ڕێکخراو دووبارە بکەرەوە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "گۆڕانکاریی هەر داراییەکت لە داتای چاوەڕوانکراوی ڕۆژانەدا نوێ کردووەتەوە؟",
+    "لانیکەم دوو ماتریسی پەیوەندیی ئاماری، هێمن و پەستان، بۆ سەبەتەکە دروست کردووە؟",
+    "ڕێژەی هەمەچەشنکردنت لە هەردوو ڕژێمەکەدا حیساب کردووە؟",
+    "دۆخی تێکەڵاوی گۆڕانکاریی بەرز و پەیوەندیی ئاماریی بەرزت تاقی کردووەتەوە؟",
+    "بودجەی مەترسیت لەسەر بنەمای خراپترین ڕژێم ڕێکخستووە؟"
+   ],
+   "mistakes": [
+    "بەکارهێنانی پەیوەندییەکی ئاماریی تێکڕای درێژخایەن بۆ هەموو دۆخەکانی بازاڕ.",
+    "گریمانەی ئەوەی کە قەرزەکان هەمیشە زیانی پشکەکان دادەپۆشن؛ لە ڕژێمی هەڵاوسانیدا هاوئاڕاستە دەبن.",
+    "بەراوردکردنی پەیوەندیی ئاماریی دوو خول بە گۆڕانکاریی جیاواز بەبێ ڕێکخستنی نایەکسانیی واریانس.",
+    "پشت بەستن بە زێڕ وەک دڵنیایی لە ڕۆژانی شۆکی سوودی بانکی."
+   ],
+   "terms": [
+    [
+     "Diversification Ratio",
+     "تێکڕای کێشراوی گۆڕانکاریی داراییەکان دابەش بە گۆڕانکاریی سەبەتە؛ پێوەری ڕاستەوخۆی سوودی هەمەچەشنکردن."
+    ],
+    [
+     "Dynamic Conditional Correlation (DCC)",
+     "خێزانێک لە مۆدێلەکان کە پەیوەندیی ئاماریی نێوان داراییەکان بە تێپەڕبوونی کات بە گۆڕاو و مەرجدار دەخەمڵێنێت."
+    ],
+    [
+     "Correlation Regime",
+     "خولێک کە پێکهاتەی پەیوەندیی ئاماریی نێوان داراییەکان تێیدا جێگیرە و بە گۆڕانی دۆخی ماکرۆ یان بازاڕ دەگۆڕێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2219,5 +2383,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:52+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:58+00:00"
+  }
  }
 }

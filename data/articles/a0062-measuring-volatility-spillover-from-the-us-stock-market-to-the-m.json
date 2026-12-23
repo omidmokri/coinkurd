@@ -422,6 +422,178 @@
      "هم‌حرکتی پایدار دو بازار که پس از تصحیح ناهمسانی واریانس، در بحران افزایش معناداری نشان نمی‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring Volatility Spillover from the US Stock Market to Major Currency Pairs",
+   "dek": "Learn how to measure volatility spillover from US stocks to the Euro, Pound, and Yen using directional variance shares, conditional sensitivity to the VIX, and regime decomposition of booms and busts, and calculate it step-by-step using data for the week ending December 22, 2026.",
+   "sections": [
+    {
+     "h": "Context: The Subsidence of Fear on Wall Street and the Currency Pairs That Barely Moved",
+     "t": [
+      "The S&P 500 index closed at 7349.16 points on December 21, 2026; 5.22% higher than a week ago and 2.42% higher than a month ago. On the same day, the VIX volatility index stood at 17.0; its weekly change was -30.92% and its monthly change was -52.63%.",
+      "Daily FRED data illustrates this cooling path: the VIX was 25.40 on December 15, 23.77 on December 16, 20.38 on December 17, and 17.39 on December 18. A few days earlier, on December 10, the VIX had jumped 26.5% to reach approximately 26, and its recent peak was recorded near 36 on November 20.",
+      "In the currency market, the picture was quite different: EUR/USD closed at 1.069 on December 22 with a weekly change of -0.4%, GBP/USD had a weekly change of -0.3% at 1.2786, and USD/JPY moved only -0.22% at 161.684. The question of this article is: why did the stock market jump and the subsidence of fear not reach major currency pairs, and how should this transmission be measured?"
+     ]
+    },
+    {
+     "h": "Concept: Volatility Spillover, the Risk-Aversion Channel, and Safe-Haven Currencies",
+     "t": [
+      "Volatility Spillover refers to the portion of a market's future uncertainty that originates from shocks in another market. Diebold and Yilmaz operationalized this concept using forecast error variance decomposition in a Generalized VAR model; a framework whose results are independent of variable ordering and provide both total and directional spillovers, which they applied to US stocks, bonds, currencies, and commodities from 1999 to 2010.",
+      "The primary transmission channel from stocks to currencies is risk appetite. Ranaldo and Söderlind showed that the Swiss Franc and Japanese Yen strengthen when US stocks fall, US bond prices rise, and currency volatility against the dollar increases. On the other hand, Menkhoff et al. showed that high-yield currencies have a negative relationship with global currency volatility innovations, and this factor explains more than 90% of the cross-sectional return difference of five carry trade portfolios.",
+      "Brunnermeier, Nagel, and Pedersen completed the behavioral mechanism: the rate movement between high-yield and low-yield currencies has negative skewness, because the sudden closing of carry positions occurs during periods when risk appetite and funding liquidity decrease. Thus, the spillover from stocks to currencies is not linear; it is faint in calm times and activates suddenly under pressure.",
+      "“The financial world is connected, but not equally; a tremor at the center becomes an earthquake at the periphery, and an earthquake at the periphery is sometimes just a brief headline at the center.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Correlation Rises in Busts, Not in Booms",
+     "t": [
+      "Longin and Solnik, using extreme value theory, showed that the assumption of multivariate normality is rejected for the negative tail but not for the positive tail; correlation is related to the market trend rather than volatility itself, and it increases in a bear market but not in a bull market. This finding aligns perfectly with the recent week: the stock market boom did not create a significant link with currencies.",
+      "Forbes and Rigobon warned that heteroskedasticity biases correlation-based spillover tests; after correction, in the crises examined, there was almost no increase in unconditional correlation, and what was observed was 'Interdependence'. Therefore, the rise in the correlation of stocks and the Yen in a volatile week is not proof of spillover on its own.",
+      "In the Diebold and Yilmaz metric applied to 19 global stock markets, return spillover had a mild, upward trend without jumps, but volatility spillover was trendless with clear jumps. The message for the currency market is clear: volatility spillover is an episodic phenomenon, and its long-term average masks the intensity of the episodes."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Metrics for Stock-to-Currency Spillover",
+     "t": [
+      "Directional Share: In a rolling VAR with the daily volatility of the S&P 500 and three currency pairs, calculate the share of stock shocks in the forecast error variance of each currency and vice versa; the difference between the two is the net spillover of stocks to that currency.",
+      "Conditional Sensitivity to VIX: Regress the daily change of each currency pair on the VIX change, separately for days of VIX increases and decreases, to reveal the asymmetry reported by Longin and Solnik.",
+      "Heteroskedasticity Correction: Before comparing the correlation of calm and volatile periods, adjust the bias resulting from higher variance according to Forbes and Rigobon.",
+      "Position Crowding: Place CFTC Commitments of Traders data and bank positioning indices alongside the metrics; according to Brunnermeier et al., the intensity of sudden position closing depends on liquidity conditions and crowding."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: From VIX Subsidence to Yen Sensitivity",
+     "t": [
+      "Step 1, Magnitude of Volatility Shock: The VIX went from 25.40 on December 15 to 17.00 on December 21; that is a decrease of 8.40 units or 33.07% in four trading sessions.",
+      "Step 2, Fear Level One Month Ago: With a monthly change of -52.63%, the VIX was about 35.89 a month ago, which is consistent with the peak near 36 on November 20.",
+      "Step 3, Weekly Currency Elasticity to Stocks: The ratio of the weekly change of each currency pair to the 5.22% growth of the S&P 500 is -0.077 for EUR/USD, -0.057 for GBP/USD, and -0.042 for USD/JPY; meaning for every 1% growth in stocks, these pairs moved less than one-tenth of a percent. The sign of USD/JPY is even contrary to the safe-haven channel, as Yen weakening was expected in a risk-on week.",
+      "Step 4, Hypothetical Fear Return Scenario: Assume the estimated sensitivity of USD/JPY on days of rising fear is a 0.05% drop per unit increase in the VIX (hypothetical). A return of the VIX from 17.0 to the level of about 26 on December 10 is a 9-unit jump, which results in a 0.45% drop in USD/JPY and takes the rate from 161.684 to about 160.96.",
+      "Step 5, Position Crowding: According to MUFG, the Yen short position of leveraged funds is now at the 38th percentile of the historical distribution, while it was in the 87th and 99th percentiles before the interventions of April and July 2026; meaning current crowding is 49 to 61 percentiles lower. According to the CFTC, in the week ending December 14, the net position of leveraged funds in the Yen was -20.9 thousand contracts.",
+      "Example Conclusion: The small elasticities of Step 3 and the low crowding of Step 5 show that in the current regime, the spillover from stocks to currencies is weak; but because evidence suggests this spillover activates in a bust, the scenario of Step 4 should be taken more seriously than the small number of the boom week."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Estimating sensitivity in a calm period underestimates crisis-period sensitivity; because correlation rises in a bear market, assess the size of currency hedging with a stock market bust scenario rather than the full-sample average.",
+      "Monetary factors can mask the effect of stocks: The Bank of England kept rates at 4.00% with a 5-4 vote while the market had priced in an 80% probability of a hike, and GBP/USD fell from about 1.2800 to 1.2714. Without controlling for these events, the stock-to-currency spillover metric becomes contaminated.",
+      "The one-month S&P 500 skew has reached the 57th percentile from the 90th, and investors have liquidated their hedges; reduced hedging means less of a buffer in the next shock and the probability of sharper spillover. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Report the directional spillover of stocks to each currency pair in a rolling window and separate from the total spillover.",
+    "Estimate sensitivity to the VIX separately for days of rising and falling fear.",
+    "Before concluding about spillover, correct the correlation for heteroskedasticity.",
+    "Exclude or control for central bank decision days from the spillover estimation sample.",
+    "Monitor position crowding from CFTC reports alongside the volatility metric."
+   ],
+   "mistakes": [
+    "Equating co-movement in a volatile week with true spillover.",
+    "Generalizing the elasticity of a stock market boom week to a bust week.",
+    "Ignoring the negative skewness of high-yield currencies during liquidity decreases.",
+    "Relying on the long-term average of spillover and neglecting its episodic jumps."
+   ],
+   "terms": [
+    [
+     "Volatility Spillover",
+     "The share of a market's forecast error variance that comes from shocks in another market."
+    ],
+    [
+     "Safe Haven Currency",
+     "A currency that strengthens against the dollar when stocks fall and volatility rises; such as the Yen and the Franc."
+    ],
+    [
+     "Interdependence",
+     "The persistent co-movement of two markets that, after correcting for heteroskedasticity, does not show a significant increase during a crisis."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی گواستنەوەی ناجێگیری لە بازاڕی پشکەکانی ئەمریکاوە بۆ جووتە دراوە سەرەکییەکان",
+   "dek": "فێربە چۆن گواستنەوەی ناجێگیری لە پشکەکانی ئەمریکاوە بۆ یۆرۆ، پاوەند و یەن بە بەکارهێنانی پشکی ئاراستەداری گۆڕانکاری (Variance)، هەستیاریی مەرجدار بەرامبەر بە VIX و جیاکردنەوەی دۆخی گەشە و دابەزین بپێویت، و بە شێوەی هەنگاو بە هەنگاو لەسەر داتاکانی هەفتەی کۆتاییهاتوو بە ٢٢ی کانوونی یەکەمی ٢٠٢٦ حیسابی بکەیت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەتەکە: کەمبوونەوەی ترس لە وۆڵ ستریت و ئەو جووتە دراوانەی کە نزیک بوون لەوەی نەجوڵێن",
+     "t": [
+      "پێوەرەی S&P 500 لە ٢١ی کانوونی یەکەمی ٢٠٢٦ لەسەر ٧٣٤٩.١٦ خاڵ داخرا؛ ٥.٢٢٪ بەرزتر لە هەفتەیەک پێشتر و ٢.٤٢٪ بەرزتر لە مانگێک پێشتر. لە هەمان ڕۆژدا پێوەری ناجێگیری VIX لەسەر ١٧.٠ وەستا؛ گۆڕانکاریی هەفتانەکەی -٣٠.٩٢٪ و گۆڕانکاریی مانگانەکەی -٥٢.٦٣٪ بوو.",
+      "داتای ڕۆژانەی FRED ڕێڕەوی ئەم هێوربوونەوەیە نیشان دەدات: VIX لە ١٥ی کانوونی یەکەم ٢٥.٤٠، لە ١٦ی کانوونی یەکەم ٢٣.٧٧، لە ١٧ی کانوونی یەکەم ٢٠.٣٨ و لە ١٨ی کانوونی یەکەم ١٧.٣٩ بوو. چەند ڕۆژێک پێشتر، لە ١٠ی کانوونی یەکەم، VIX بە بازێکی ٢٦.٥٪ گەیشتبووە نزیکەی ٢٦ و بەرزترین ئاستی ئەم دواییەی لە نزیکەی ٣٦ لە ٢٠ی تشرینی دووەم تۆمار کرابوو.",
+      "لە بازاڕی دراودا وێنەکە بە تەواوی جیاواز بوو: EUR/USD لە ٢٢ی کانوونی یەکەم لەسەر ١.٠٦٩ داخرا بە گۆڕانکاریی هەفتانەی -٠.٤٪، GBP/USD بە ١.٢٧٨٦ گۆڕانکاریی هەفتانەی -٠.٣٪ هەبوو و USD/JPY بە ١٦١.٦٨٤ تەنها -٠.٢٢٪ جوڵەی کرد. پرسیاری ئەم وتارە هەر ئەمەیە: بۆچی بازدانی پشکەکان و کەمبوونەوەی ترس نەگەیشتە جووتە دراوە سەرەکییەکان، و چۆن دەبێت ئەم گواستنەوەیە بپێورێت؟"
+     ]
+    },
+    {
+     "h": "چەمک: گواستنەوەی ناجێگیری، کەناڵی خۆپاراستن لە مەترسی و دراوەکانی پەناگە",
+     "t": [
+      "گواستنەوەی ناجێگیری (Volatility Spillover) واتە بەشێک لە نادڵنیایی داهاتووی بازاڕێک کە لە شۆکەکانی بازاڕێکی ترەوە سەرچاوە دەگرێت. Diebold و Yilmaz ئەم چەمکەیان بە شیکردنەوەی گۆڕانکاریی هەڵەی پێشبینی لە مۆدێلێکی خۆگۆڕی ڤێکتۆری گشتگیر (Generalized VAR) کردە کردار؛ چوارچێوەیەک کە ئەنجامەکەی بە ڕیزبەندی گۆڕاوەکانەوە بەند نییە و هەم گواستنەوەی گشتی و هەم گواستنەوەی ئاراستەدار دەدات، و خۆیان لەسەر پشک، قەرز، دراو و کاڵاکانی ئەمریکا لە ١٩٩٩ تا ٢٠١٠ بەکاریان هێنا.",
+      "کەناڵی سەرەکی گواستنەوە لە پشکەوە بۆ دراو، ئارەزووی مەترسییە. Ranaldo و Söderlind نیشانیان دا کە فرانک سویسری و یەنی ژاپۆنی لە کاتی دابەزینی پشکەکانی ئەمریکا، بەرزبوونەوەی نرخی قەرزەکانی ئەمریکا و بەرزبوونەوەی ناجێگیری دراو بەرامبەر بە دۆلار بەهێز دەبن. لە لایەکی ترەوە، Menkhoff و هاوکارانی نیشانیان دا دراوە خاوەن سوودە بەرزەکان پەیوەندییەکی نەرێنییان لەگەڵ داهێنانی ناجێگیری جیهانی دراودا هەیە و ئەم هۆکارە زیاتر لە ٩٠٪ جیاوازی قازانجی کاتی پێنج سەبەتەی کری ترەید (Carry Trade) ڕوون دەکاتەوە.",
+      "Brunnermeier، Nagel و Pedersen میکانیزمی ڕەفتارییەکەیان تەواو کرد: جوڵەی نرخ لە نێوان دراوە خاوەن سوودە بەرز و نزمەکاندا چەمانەوەیەکی نەرێنی هەیە، چونکە داخستنی لەناکاوی پۆستەکانی کری لەو ماوانەدا ڕوودەدات کە ئارەزووی مەترسی و نەختینەیی دارایی کەم دەبێتەوە. کەواتە گواستنەوە لە پشکەوە بۆ دراو هێڵی نییە؛ لە ئارامیدا کاڵە و لە فشاردا بە یەکجار چالاک دەبێت.",
+      "«جیهانی دارایی بە یەکەوە بەستراوە، بەڵام نەک بە یەک ئەندازە؛ لەرزینی ناوەند لە پەراوێزدا دەبێتە بوومەلەرزە، و بوومەلەرزەی پەراوێز لە ناوەنددا هەندێک جار تەنها هەواڵێکی کورتە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: پەیوەندی لە دابەزیندا بەرز دەبێتەوە، نەک لە گەشەدا",
+     "t": [
+      "Longin و Solnik بە تیۆری بەها سنوورییەکان نیشانیان دا کە گریمانەی ئاساییبوونی فرەجۆر بۆ زنجیرەی نەرێنی ڕەت دەکرێتەوە بەڵام بۆ زنجیرەی ئەرێنی نا؛ پەیوەندی بە ڕەوتی بازاڕەوە پەیوەندیدارە نەک بە خودی ناجێگیرییەکە، و لە بازاڕی دابەزیندا زیاد دەکات بەڵام لە بازاڕی بەرزبوونەوەدا نا. ئەم دۆزینەوەیە بە وردی لەگەڵ هەفتەی ڕابردوودا دەگونجێت: گەشەی پشکەکان، پەیوەندییەکی ماناداری لەگەڵ دراوەکاندا دروست نەکرد.",
+      "Forbes و Rigobon هۆشدارییان دا کە نایەکسانی گۆڕانکاری، تاقیکردنەوەکانی گواستنەوەی پشت بەستوو بە کۆئێفیسیێنتی پەیوەندی بە هەڵە دەبات؛ دوای ڕاستکردنەوە، لە قەیرانە لێکۆڵینەوە لێکراوەکاندا نزیکەی هیچ زیادبوونێک لە پەیوەندی بێ مەرجدا نەبینرا و ئەوەی دەبینرا «پەیوەندی متقابل» (Interdependence) بوو. کەواتە بەرزبوونەوەی پەیوەندی پشک و یەن لە هەفتەیەکی پڕ ناجێگیریدا بە تەنها هۆکاری گواستنەوە نییە.",
+      "لە پێوەری Diebold و Yilmaz لەسەر ١٩ بازاڕی پشکی جیهانی، گواستنەوەی قازانج ڕەوتێکی نەرم و بەرزبووەوەی بێ بازدانی هەبوو، بەڵام گواستنەوەی ناجێگیری بێ ڕەوت و بە بازدانی ئاشکرا بوو. پەیامەکە بۆ بازاڕی دراو ڕوونە: گواستنەوەی ناجێگیری دیاردەیەکی ئەپیزۆدیکییە و تێکڕای درێژخایەنی، توندی ئەپیزۆدەکان دەشارێتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار پێوەر بۆ گواستنەوەی پشک بۆ دراو",
+     "t": [
+      "پشکی ئاراستەدار: لە VARێکی خولاوەدا لەگەڵ ناجێگیری ڕۆژانەی S&P 500 و سێ جووتە دراو، پشکی شۆکی پشکەکان لە گۆڕانکاریی هەڵەی پێشبینی هەر دراوێک و پێچەوانەکەی حیساب بکە؛ جیاوازی ئەم دووانە، گواستنەوەی پوختی پشکەکانە بۆ ئەو دراوە.",
+      "هەستیاریی مەرجدار بەرامبەر بە VIX: گۆڕانکاری ڕۆژانەی هەر جووتە دراوێک لەسەر گۆڕانکاری VIX ڕێگرێس بکە، بە جیا بۆ ڕۆژانی بەرزبوونەوە و دابەزینی VIX، تا ئەو نایەکسانییەی Longin و Solnik ڕاپۆرتیان کرد ئاشکرا ببێت.",
+      "ڕاستکردنەوەی نایەکسانی: پێش بەراوردکردنی پەیوەندی سەردەمی ئارام و پڕ فشار، هەڵەی بەرهەمهاتوو لە گۆڕانکاری بەرزتر بەپێی Forbes و Rigobon ڕێک بخە.",
+      "قەرەباڵغی پۆستەکان: داتای پابەندبوونەکانی بازرگانانی CFTC و پێوەرە بانکییەکانی پۆست لە تەنیشت پێوەرەکان دابنێ؛ بەپێی Brunnermeier و هاوکارانی، توندی داخستنی لەناکاوی پۆست بە بارودۆخی نەختینەیی و قەرەباڵغییەکەیەوە بەندە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لە کەمبوونەوەی VIX تا هەستیاری یەن",
+     "t": [
+      "هەنگاوی ١، قەبارەی شۆکی ناجێگیری: VIX لە ٢٥.٤٠ لە ١٥ی کانوونی یەکەم گەیشتە ١٧.٠٠ لە ٢١ی کانوونی یەکەم؛ واتە ٨.٤٠ یەکە یان ٣٣.٠٧٪ کەمبوونەوە لە چوار دانیشتنی بازرگانیدا.",
+      "هەنگاوی ٢، ئاستی ترس لە مانگێک پێشتر: بە گۆڕانکاریی مانگانەی -٥٢.٦٣٪، VIX مانگێک پێشتر نزیکەی ٣٥.٨٩ بووە کە لەگەڵ بەرزترین ئاستی نزیکەی ٣٦ لە ٢٠ی تشرینی دووەم دەگونجێت.",
+      "هەنگاوی ٣، کێشانی هەفتانەی دراو بۆ پشک: ڕێژەی گۆڕانکاری هەفتانەی هەر جووتە دراوێک بۆ گەشەی ٥.٢٢٪ی S&P 500 بۆ EUR/USD یەکسانە بە -٠.٠٧٧، بۆ GBP/USD یەکسانە بە -٠.٠٥٧ و بۆ USD/JPY یەکسانە بە -٠.٠٤٢؛ واتە بەرامبەر بە هەر ١٪ گەشەی پشکەکان، ئەم جووتانە کەمتر لە یەک لە دەی سەدا جوڵەیان کرد. نیشانەی USD/JPY تەنانەت پێچەوانەی کەناڵی پەناگەیە، چونکە لە هەفتەی مەترسیپەزیربووندا چاوەڕوانی لاوازبوونی یەن دەکرا.",
+      "هەنگاوی ٤، سیناریۆی گریمانەیی گەڕانەوەی ترس: گریمانە بکە هەستیاریی مەزەندەکراوی USD/JPY لە ڕۆژانی بەرزبوونەوەی ترس، ٠.٠٥٪ دابەزین بێت بەرامبەر بە هەر یەکەیەک بەرزبوونەوەی VIX (گریمانەیی). گەڕانەوەی VIX لە ١٧.٠ بۆ ئاستی نزیکەی ٢٦ لە ١٠ی کانوونی یەکەم، بازدانێکی ٩ یەکەییە کە دابەزینی ٠.٤٥٪ی USD/JPY لێ دەکەوێتەوە و نرخەکە لە ١٦١.٦٨٤ دەباتە نزیکەی ١٦٠.٩٦.",
+      "هەنگاوی ٥، قەرەباڵغی پۆست: بە ڕاپۆرتی MUFG، پۆستی فرۆشتنی یەنی سندوقە هەڵمەتەدارەکان ئێستا لە سەدەی ٣٨ی دابەشبوونی مێژووییدایە، لە کاتێکدا پێش دەستوەردانەکانی نیسان و تەمموزی ٢٠٢٦ لە سەدەکانی ٨٧ و ٩٩ بوو؛ واتە قەرەباڵغی ئێستا ٤٩ تا ٦١ سەدە کەمترە. بەپێی CFTCیش لە هەفتەی کۆتاییهاتوو بە ١٤ی کانوونی یەکەم، پوختی پۆستی سندوقە هەڵمەتەدارەکان لە یەن -٢٠.٩ هەزار گرێبەست بوو.",
+      "کۆتاییهێنان بە نموونەکە: کێشانە بچووکەکانی هەنگاوی ٣ و قەرەباڵغی نزمی هەنگاوی ٥ نیشان دەدات لە دۆخی ئێستادا گواستنەوە لە پشکەوە بۆ دراو لاوازە؛ بەڵام چونکە بەڵگەکان دەڵێن ئەم گواستنەوەیە لە دابەزیندا چالاک دەبێت، سیناریۆی هەنگاوی ٤ دەبێت لە ژمارە بچووکەکەی هەفتەی گەشە جدیتر وەربگیرێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "مەزەندەکردنی هەستیاری لە سەردەمی ئارامدا، هەستیاری سەردەمی قەیران کەمتر نیشان دەدات؛ چونکە پەیوەندی لە بازاڕی دابەزیندا بەرز دەبێتەوە، قەبارەی داپۆشینی مەترسی دراو بە سیناریۆی دابەزینی پشکەکان بپێوە نەک بە تێکڕای گشتی نموونەکە.",
+      "هۆکارە دراوییەکان دەتوانن کاریگەری پشکەکان داپۆشن: بانکی ئینگلتەرا بە دەنگی ٥ بە ٤ ڕێژەی سوودی لە ٤.٠٠٪ هێشتەوە لە کاتێکدا بازاڕ ٨٠٪ ئەگەری بەرزکردنەوەی نرخاندبوو، و GBP/USD لە نزیکەی ١.٢٨٠٠ تا ١.٢٧١٤ دابەزی. بەبێ کۆنترۆڵکردنی ئەم ڕووداوانە، پێوەری گواستنەوەی پشک بۆ دراو پیس دەبێت.",
+      "ئەسکێوی مانگانەی S&P 500 لە سەدەی ٩٠ بۆ سەدەی ٥٧ گەیشتووە و وەبەرهێنەران داپۆشینەکانی خۆیان نەخت کردووە؛ کەمبوونەوەی داپۆشین واتە ڕاگر کەمتر لە شۆکی داهاتوودا و ئەگەری گواستنەوەی توندتر. ئەم بابەتە فێرکارییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "گواستنەوەی ئاراستەداری پشک بۆ هەر جووتە دراوێک لە پەنجەرەی خولاوەدا و بە جیا لە گواستنەوەی گشتی ڕاپۆرت بکە.",
+    "هەستیاری بەرامبەر بە VIX بۆ ڕۆژانی بەرزبوونەوە و دابەزینی ترس بە جیا مەزەندە بکە.",
+    "پێش ئەنجامگیری دەربارەی گواستنەوە، پەیوەندی بۆ نایەکسانی گۆڕانکاری ڕاست بکەرەوە.",
+    "ڕۆژانی بڕیاری بانکە ناوەندییەکان لە نموونەی مەزەندەکردنی گواستنەوە جیا بکەرەوە یان کۆنترۆڵ بکە.",
+    "قەرەباڵغی پۆستەکان لە ڕاپۆرتی CFTC لە تەنیشت پێوەری ناجێگیری چاودێری بکە."
+   ],
+   "mistakes": [
+    "یەکخستنی هاوجوڵەیی لە هەفتەی پڕ ناجێگیریدا لەگەڵ گواستنەوەی ڕاستەقینە.",
+    "گشتاندنی کێشانی هەفتەی گەشەی پشک بۆ هەفتەی دابەزین.",
+    "گوێ نەدان بە چەمانەوەی نەرێنی دراوە خاوەن سوودە بەرزەکان لە کاتی کەمبوونەوەی نەختینەییدا.",
+    "پشت بەستن بە تێکڕای درێژخایەنی گواستنەوە و غەفڵەت لە بازدانە ئەپیزۆدیکییەکانی."
+   ],
+   "terms": [
+    [
+     "Volatility Spillover",
+     "بەشێک لە گۆڕانکاریی هەڵەی پێشبینی بازاڕێک کە لە شۆکەکانی بازاڕێکی ترەوە دێت."
+    ],
+    [
+     "Safe Haven Currency",
+     "دراوێک کە لە کاتی دابەزینی پشک و بەرزبوونەوەی ناجێگیری، بەرامبەر بە دۆلار بەهێز دەبێت؛ وەک یەن و فرانک."
+    ],
+    [
+     "Interdependence",
+     "هاوجوڵەیی بەردەوامی دوو بازاڕ کە دوای ڕاستکردنەوەی نایەکسانی گۆڕانکاری، لە قەیراندا زیادبوونێکی مانادار نیشان نادات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2230,5 +2402,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:11:00+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:11:05+00:00"
+  }
  }
 }

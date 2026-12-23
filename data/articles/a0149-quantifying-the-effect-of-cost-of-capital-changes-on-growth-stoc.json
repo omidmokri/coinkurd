@@ -381,6 +381,168 @@
      "تغییر نرخ تنزیل؛ منبع اصلی نوسان نسبت‌های قیمتی طبق جمع‌بندی Cochrane."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the Impact of Changes in Cost of Capital on Growth Stock Valuation",
+   "dek": "A tutorial on quantifying growth stock sensitivity to the discount rate: understand why the 'Equity Duration' of stocks with most cash flows in the distant future is longer, and demonstrate with December 2026 real yield data how a small shift in the cost of capital hits growth stock values several times harder than value stocks.",
+   "sections": [
+    {
+     "h": "Context: Higher Rates, More Volatile Growth Stocks",
+     "t": [
+      "In December 2026, the Federal Reserve raised the target range for the federal funds rate to 4.00 to 4.25 percent and signaled further hikes in 2027. The 10-year TIPS real yield was 2.84 percent on December 18, compared to 1.93 percent at the end of 2025 and 2.60 percent on October 30; the 10-year nominal yield also jumped 10 basis points to 4.98 percent that same week and stands at 5.02 percent in the site data on December 21.",
+      "However, the reaction of growth stocks was not one-sided: in the week ending December 18, the Nasdaq 100 rose about 5.8 percent, and in the site data, its one-week change through December 21 is 7.5 percent; Nvidia grew 14.42 percent in one week but is down -18.78 percent from a year ago. Previously, in November, the PHLX Semiconductor Sector index fell about 17.1 percent, and margin debt balances decreased by 87.6 billion USD. AAII reports that the Russell 1000 Value index is more than 28 percentage points ahead of the Russell 1000 Growth."
+     ]
+    },
+    {
+     "h": "Concept: Cost of Capital, Gordon Model, and Equity Duration",
+     "t": [
+      "The Cost of Equity is the rate at which future cash flows are discounted and consists of two components: the risk-free rate and the equity risk premium. In the Gordon constant growth model, price equals next year's cash flow divided by (r − g). Because growth stocks have a higher g, the denominator is smaller, and this small denominator amplifies price sensitivity to r.",
+      "Equity Duration is the weighted average time of receiving cash flows and is approximately equal to 1/(r − g) years in the Gordon model. The more a stock depends on distant earnings, the longer its duration and the more it behaves like long-term bonds; the percentage change in price is approximately equal to negative duration multiplied by the change in the discount rate. Omid Dabbaghchi Mokri summarizes this logic as follows: “The day cash pays interest again, risk-taking is no longer the default; it has to justify itself.”"
+     ]
+    },
+    {
+     "h": "Research Evidence: Duration, Discount Rate, and Rate Factor Constraints",
+     "t": [
+      "Dechow, Sloan, and Soliman, by introducing 'implied equity duration,' showed that price volatility and stock beta are both positively correlated with duration, and the book-to-market ratio is only a crude proxy for duration. Weber found that stocks with high cash flow duration earned 1.10 percent less monthly return than low-duration stocks, factor models explain only 50 percent of this difference, and after periods of high investor sentiment, this difference is three times larger.",
+      "Cochrane, in his American Finance Association presidential address, emphasized that almost all changes in the price-to-dividend ratio come from changes in the discount rate, not from changes in earnings expectations; each one percentage point increase in dividend yield predicts approximately four percentage points higher future returns, although the R2 of this regression is only 9 percent. In contrast, Maloney and Moskowitz showed that the link between the value factor and changes in bond yields is 'relatively modest' and unstable in other samples, and factor timing based on rate signals likely performs poorly."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Steps to Measure Sensitivity to Cost of Capital",
+     "t": [
+      "Step 1: Break the risk-free rate into real and inflation components; for growth stocks whose earnings also grow with inflation in the future, the real component of the rate is more influential.",
+      "Step 2: With clear assumptions for the risk premium and long-term growth rate, calculate r − g separately for growth and value stocks and derive the approximate duration from 1/(r − g).",
+      "Step 3: Take the rate change scenario from actual market data (e.g., the change in real yield over the last few weeks) and recalculate the price precisely, not just with a linear approximation, to observe the convexity effect.",
+      "Step 4: Compare the result with the index Earnings Yield; the distance of growth stock earnings yield from bond yields shows what margin the market has left for risk."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: A 24 Basis Point Shift in Two Hypothetical Stocks",
+     "t": [
+      "Step 1, Discount Rate: Take the risk-free rate as the 10-year yield of 5.02 percent and the equity risk premium hypothetically as 4 percent; r equals 9.02 percent. Consider a hypothetical growth stock with g equal to 7 percent and a hypothetical value stock with g equal to 2 percent, and assume next year's cash flow for both is 100 units.",
+      "Step 2, Initial Value and Duration: The value of the growth stock is 100 divided by 2.02, which is 49.50 units, and the value of the value stock is 100 divided by 7.02, which is 14.25 units. Thus, the approximate duration of the growth stock is about 49.50 years and the value stock is about 14.25 years.",
+      "Step 3, Rate Impulse: The 10-year real yield rose from 2.60 to 2.84 percent from October 30 to December 18, i.e., 0.24 percentage points. By adding this amount to r, the value of the growth stock reaches 44.25 and the value of the value stock reaches 13.77; their change is -10.61 and -3.37 percent respectively, meaning the hit to the growth stock is 3.15 times greater.",
+      "Step 4, Convexity: The linear duration approximation predicts an 11.88 percent drop for the growth stock, but the precise calculation is 10.61 percent; the 1.27 percentage point difference is the convexity effect, which becomes more pronounced in larger rate jumps.",
+      "Step 5, Comparison with the Market: The P/E ratio of the Russell 1000 Growth index at the end of November was 17.9; its earnings yield becomes 5.59 percent, which is only 0.61 percentage points higher than the 4.98 percent nominal yield of 10-year bonds. The value P/E of 17.0 is also 5.03 percent lower than the growth P/E, so the valuation gap between the two styles has narrowed, and sensitivity to rates is more in the cash flow horizon than in the ratios."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Model Risk: When r − g is small, a slight error in the long-term growth assumption shifts the value by several tens of percent; the Gordon model is a sensitivity measurement tool for growth stocks, not an intrinsic value estimate.",
+      "Single-Factor Risk: Nvidia's 14.42 percent weekly jump alongside rising bond yields shows that cash flow news can completely mask the effect of the discount rate; the evidence from Maloney and Moskowitz also warns that style timing with rate signals is unstable.",
+      "Leverage Risk: The 87.6 billion USD decrease in margin debt in November is a reminder that in high-duration stocks, forced selling can exacerbate rate-driven movement. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have separated the risk-free rate into real and inflation components.",
+    "I have written the risk premium and long-term growth assumptions explicitly and hypothetically.",
+    "I have calculated the approximate duration of the stock from 1/(r − g).",
+    "I have recalculated the effect of the rate change precisely, not just with a linear approximation.",
+    "I have compared the index earnings yield with the bond yield."
+   ],
+   "mistakes": [
+    "Using the Gordon model to determine a target stock price instead of measuring sensitivity.",
+    "Ignoring convexity and relying on linear duration approximation in large rate jumps.",
+    "Attributing every tech stock move to interest rates and neglecting earnings news.",
+    "Equating nominal and real yields in calculating the cost of capital."
+   ],
+   "terms": [
+    [
+     "Equity Duration",
+     "Equity Duration; the weighted average time of receiving cash flows that measures price sensitivity to the discount rate."
+    ],
+    [
+     "Cost of Equity",
+     "Cost of Equity; the discount rate of cash flows, equal to the risk-free rate plus the equity risk premium."
+    ],
+    [
+     "Discount-Rate Variation",
+     "Change in discount rate; the main source of price ratio volatility according to Cochrane's summary."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمکردنەوەی کاریگەری گۆڕانکارییەکانی تێچووی سەرمایە لەسەر هەڵسەنگاندنی پشکی گەشەسەندوو",
+   "dek": "فێربوونی کەمکردنەوەی هەستیاریی پشکی گەشەسەندوو بەرامبەر بە ڕێژەی داشکاندن: تێبگە کە بۆچی «ماوەی پشک» (Equity Duration) بۆ ئەو پشکانەی کە زۆربەی تێچووی نەختینەیان لە داهاتوویەکی دوورە، درێژترە، و بە بەکارهێنانی داتای سوودی ڕاستەقینەی کانوونی یەکەمی 2026 نیشانی بدە کە چۆن گۆڕانکارییەکی بچووک لە تێچووی سەرمایەدا چەند هێندە زیاتر لە پشکی گەشەسەندوو دەدات بەراورد بە پشکی بەها.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ڕێژەی سوودی بەرزتر، پشکی گەشەسەندووی ناجێگیرتر",
+     "t": [
+      "بانکی ناوەندی ئەمریکا (فیدراڵ ڕیزێڤ) لە کانوونی یەکەمی 2026 مەودای ئامانجی ڕێژەی سوودی فیدراڵی گەیاندە 4.00 بۆ 4.25 لەسەد و هەواڵی بەرزکردنەوەی زیاتری لە 2027 ڕاگەیاند. سوودی ڕاستەقینەی 10 ساڵەی TIPS لە 18ی کانوونی یەکەمدا 2.84 لەسەد بوو، بەرامبەر بە 1.93 لەسەد لە کۆتایی 2025 و 2.60 لەسەد لە 30ی تشرینی یەکەم؛ سوودی ئەسمی 10 ساڵەش لە هەمان هەفتەدا بە 10 خاڵی بنەڕەتییەوە بازیدا بۆ 4.98 لەسەد و لە داتای ماڵپەڕەکەدا لە 21ی کانوونی یەکەمدا 5.02 لەسەد بوو.",
+      "لەگەڵ ئەوەشدا کاردانەوەی پشکە گەشەسەندووەکان یەک ئاڕاستە نەبوو: لە هەفتەی کۆتایی 18ی کانوونی یەکەمدا Nasdaq 100 نزیکەی 5.8 لەسەد بەرزبووەوە و لە داتای ماڵپەڕەکەدا گۆڕانکاریی هەفتانەکەی تا 21ی کانوونی یەکەم 7.5 لەسەد بوو؛ Nvidia لە یەک هەفتەدا 14.42 لەسەد گەشەی کرد بەڵام بەراورد بە ساڵێک لەمەوبەر -18.78 لەسەد نزمترە. پێش ئەوە، لە تشرینی دووەمدا، پێنوێنی نیمچەگەیەنەری PHLX نزیکەی 17.1 لەسەد دابەزی و پاشماوەی قەرزەکانی هەژماری کرێدیت 87.6 ملیار دۆلار کەم بووەوە. AAII ڕاپۆرت دەدات کە پێنوێنی Russell 1000 Value زیاتر لە 28 خاڵی سەدی لە Russell 1000 Growth پێشکەوتووە."
+     ]
+    },
+    {
+     "h": "چەمک: تێچووی سەرمایە، مۆدێلی گۆردۆن و ماوەی پشک",
+     "t": [
+      "تێچووی سەرمایەی پشک (Cost of Equity) ئەو ڕێژەیەیە کە تێچووی نەختینەی داهاتوو پێی داشکێندراوە و لە دوو بەش پێکدێت: ڕێژەی بێ مەترسی و قازانجی مەترسی پشک. لە مۆدێلی گەشەی جێگیری گۆردۆن، نرخ یەکسانە بە تێچووی نەختینەی ساڵی داهاتوو دابەش بە (r − g). چونکە پشکە گەشەسەندووەکان g-ی بەرزتریان هەیە، مەخرجەکە بچووکترە و هەر ئەم مەخرجە بچووکە، هەستیاریی نرخ بەرامبەر بە r گەورە دەکات.",
+      "ماوەی پشک (Equity Duration) تێکڕای کێشراوی کاتی وەرگرتنی تێچووی نەختینەیە و لە مۆدێلی گۆردۆن نزیکەی یەکسانە بە 1/(r − g) ساڵ. هەرچەند پشکێک زیاتر پشت بە قازانجی دوورمەودا ببەستێت، ماوەکەی درێژترە و ڕەفتاری وەک قەرزە درێژخایەنەکان دەبێت؛ گۆڕانکاریی سەدی نرخ نزیکەی یەکسانە بە نێگەتیڤی ماوەی پشک لێکدانی گۆڕانکاریی ڕێژەی داشکاندن. ئومێد دەباغچی مکری ئەم لۆژیکە بەم شێوەیە کورت دەکاتەوە: «ئەو ڕۆژەی پارەی نەقد دووبارە سوود دەدات، ڕیسککردن ئیتر شتێکی بەدیهی نییە؛ دەبێت بەڵگە بهێنێتەوە.»"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: ماوەی پشک، ڕێژەی داشکاندن و سنووردارکردنی هۆکاری ڕێژە",
+     "t": [
+      "Dechow، Sloan و Soliman بە ناساندنی «ماوەی شاراوەی پشک» نیشانیان دا کە ناجێگیریی نرخ و بێتای پشک هەردووکیان پەیوەندیی ئەرێنییان لەگەڵ ماوەی پشک هەیە و ڕێژەی بەهای دەفتەری بۆ بازاڕ تەنها پێوەرێکی خاوە بۆ ماوەی پشک. Weber بۆی دەرکەوت ئەو پشکانەی ماوەی تێچووی نەختینەیان بەرزە، مانگانە 1.10 لەسەد قازانجی کەمتریان لە پشکە ماوە کورتەکان بەدەستهێناوە، مۆدێلە هۆکارییەکان تەنها 50 لەسەدی ئەم جیاوازییە ڕوون دەکەنەوە و دوای ماوەی هەستی بەرزی وەبەرهێنەران، ئەم جیاوازییە سێ هێندە گەورەترە.",
+      "Cochrane لە وتاری سەرۆکایەتی کۆمەڵەی دارایی ئەمریکا جەختی کردەوە کە نزیکەی هەموو گۆڕانکارییەکانی ڕێژەی نرخ بۆ قازانجی دابەشکراو لە گۆڕانی ڕێژەی داشکاندنەوە دێت، نەک لە گۆڕانی چاوەڕوانی قازانج؛ هەر یەک خاڵی سەدی بەرزبوونەوەی قازانجی دابەشکراو، قازانجی داهاتووی نزیکەی چوار خاڵی سەدی بەرزتر پێشبینی دەکات، هەرچەند R2-ی ئەم ڕێگرێسیۆنە تەنها 9 لەسەدە. لە بەرامبەردا، Maloney و Moskowitz نیشانیان دا پەیوەندیی هۆکاری بەها لەگەڵ گۆڕانی قازانجی قەرزەکان «بە ڕێژەیەک مامناوەندە» و لە نموونەکانی تردا ناجێگیرە و کاتدانانی هۆکارەکان لەسەر بنەمای ئاماژەی ڕێژە ئەگەری هەیە ئەنجامێکی لاوازی هەبێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار هەنگاو بۆ پێوانی هەستیاری بەرامبەر بە تێچووی سەرمایە",
+     "t": [
+      "هەنگاوی یەکەم: ڕێژەی بێ مەترسی دابەش بکە بۆ بەشی ڕاستەقینە و هەڵاوسان؛ بۆ پشکە گەشەسەندووەکان کە قازانجەکەیان لە داهاتوودا لەگەڵ هەڵاوسانیش گەشە دەکات، بەشی ڕاستەقینەی ڕێژەکە کاریگەرترە.",
+      "هەنگاوی دووەم: بە گریمانەی ڕوون بۆ قازانجی مەترسی و ڕێژەی گەشەی درێژخایەن، r − g بۆ پشکی گەشەسەندوو و پشکی بەها بە جیا حیساب بکە و ماوەی پشکی نزیککراوە لە 1/(r − g) دەربهێنە.",
+      "هەنگاوی سێیەم: سیناریۆی گۆڕانی ڕێژە لە داتای ڕاستەقینەی بازاڕ وەربگرە (بۆ نموونە گۆڕانی سوودی ڕاستەقینە لە چەند هەفتەی ڕابردوودا) و نرخەکە بە وردی، نەک تەنها بە نزیککردنەوەی هێڵی، دووبارە حیساب بکە تا کاریگەریی چەماوەیی (Convexity) ببینرێت.",
+      "هەنگاوی چوارەم: ئەنجامەکە لەگەڵ قازانجی پشک (Earnings Yield) پێنوێنەکە بەراورد بکە؛ مەودای قازانجی پشکی گەشەسەندوو لە قازانجی قەرزەکان نیشان دەدات بازاڕ چ مەودایەکی بۆ مەترسی هێشتووەتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: گۆڕانکارییەکی 24 خاڵی بنەڕەتی لە دوو پشکی گریمانەییدا",
+     "t": [
+      "هەنگاوی 1، ڕێژەی داشکاندن: ڕێژەی بێ مەترسی بە سوودی 10 ساڵەی 5.02 لەسەد و قازانجی مەترسی پشک بە گریمانەیی 4 لەسەد دابنێ؛ r یەکسانە بە 9.02 لەسەد. پشکی گەشەسەندووی گریمانەیی بە g یەکسان بە 7 لەسەد و پشکی بەهای گریمانەیی بە g یەکسان بە 2 لەسەد لەبەرچاو بگرە و تێچووی نەختینەی ساڵی داهاتووی هەردووکیان 100 یەکە دابنێ.",
+      "هەنگاوی 2، بەها و ماوەی پشکی سەرەتایی: بەهای پشکی گەشەسەندوو 100 دابەش بە 2.02 واتە 49.50 یەکە و بەهای پشکی بەها 100 دابەش بە 7.02 واتە 14.25 یەکەیە. کەواتە ماوەی پشکی نزیککراوەی پشکی گەشەسەندوو نزیکەی 49.50 ساڵ و پشکی بەها نزیکەی 14.25 ساڵە.",
+      "هەنگاوی 3، تەکانەی ڕێژە: سوودی ڕاستەقینەی 10 ساڵە لە 30ی تشرینی یەکەم تا 18ی کانوونی یەکەم لە 2.60 بۆ 2.84 لەسەد، واتە 0.24 خاڵی سەدی بەرزبووەوە. بە زیادکردنی هەمان بڕ بۆ r، بەهای پشکی گەشەسەندوو دەگاتە 44.25 و بەهای پشکی بەها دەگاتە 13.77؛ گۆڕانکارییەکەیان بە ڕیزبەندی -10.61 و -3.37 لەسەد دەبێت، واتە لێدان لە پشکی گەشەسەندوو 3.15 هێندەیە.",
+      "هەنگاوی 4، چەماوەیی: نزیککردنەوەی هێڵیی ماوەی پشک بۆ پشکی گەشەسەندوو دابەزینی 11.88 لەسەدی پێشبینی دەکات، بەڵام حیسابکردنی ورد 10.61 لەسەدە؛ جیاوازیی 1.27 خاڵی سەدی هەمان کاریگەریی چەماوەییە کە لە بازە گەورەکانی ڕێژەدا ڕوونتر دەبێت.",
+      "هەنگاوی 5، بەراورد لەگەڵ بازاڕ: ڕێژەی P/E پێنوێنی Russell 1000 Growth لە کۆتایی تشرینی دووەم 17.9 بوو؛ قازانجی پشکەکەی دەبێتە 5.59 لەسەد کە تەنها 0.61 خاڵی سەدی بەرزترە لە قازانجی ئەسمیی 4.98 لەسەدی قەرزە 10 ساڵەکان. P/E بەهای 17.0-یش 5.03 لەسەد نزمترە لە P/E گەشەسەندوو، کەواتە کەلێنی هەڵسەنگاندنی دوو شێوازەکە بچووک بووەتەوە و هەستیاری بەرامبەر بە ڕێژە زیاتر لەوەی لە ڕێژەکاندا بێت، لە ئاسۆی تێچووی نەختینەدایە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "مەترسی مۆدێل: کاتێک r − g بچووکە، هەڵەیەکی کەم لە گریمانەی گەشەی درێژخایەن بەهاکە چەند دە لەسەد دەگۆڕێت؛ مۆدێلی گۆردۆن بۆ پشکی گەشەسەندوو ئامێری پێوانی هەستیارییە، نەک خەمڵاندنی بەهای ڕاستەقینە.",
+      "مەترسی تاک-هۆکاری: بازدانی 14.42 لەسەدی هەفتانەی Nvidia هاوکات لەگەڵ بەرزبوونەوەی سوودی قەرزەکان نیشان دەدات هەواڵەکانی تێچووی نەختینە دەتوانن کاریگەریی ڕێژەی داشکاندن بە تەواوی داپۆشن؛ بەڵگەکانی Maloney و Moskowitz-یش هۆشداری دەدەن کە کاتدانانی شێوازەکان بە ئاماژەی ڕێژە ناجێگیرە.",
+      "مەترسی قەرز: کەمبوونەوەی 87.6 ملیار دۆلاری قەرزی هەژماری کرێدیت لە تشرینی دووەمدا وەبیرمان دەهێنێتەوە کە لە پشکە ماوە درێژەکاندا، فرۆشتنی ناچاری دەتوانێت جووڵەی ناشی لە ڕێژە توندتر بکات. ئەم بابەتە فێرکارییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێژەی بێ مەترسیم بۆ بەشی ڕاستەقینە و هەڵاوسان جیا کردووەتەوە.",
+    "گریمانەکانی قازانجی مەترسی و گەشەی درێژخایەنم بە ڕوونی و گریمانەیی نووسیوە.",
+    "ماوەی پشکی نزیککراوەم لە 1/(r − g) حیساب کردووە.",
+    "کاریگەریی گۆڕانی ڕێژەم بە وردی، نەک تەنها بە نزیککردنەوەی هێڵی، دووبارە حیساب کردووە.",
+    "قازانجی پشکی پێنوێنەکەم لەگەڵ قازانجی قەرزەکان بەراورد کردووە."
+   ],
+   "mistakes": [
+    "بەکارهێنانی مۆدێلی گۆردۆن بۆ دیاریکردنی نرخی ئامانجی پشکی گەشەسەندوو لە جیاتی پێوانی هەستیاری.",
+    "پشتگوێخستنی چەماوەیی و پشت بەستن بە نزیککردنەوەی هێڵیی ماوەی پشک لە بازە گەورەکانی ڕێژەدا.",
+    "پاڵدانی هەر جووڵەیەکی پشکی تەکنەلۆژیا بۆ ڕێژەی سوود و غەفڵەت لە هەواڵەکانی قازانج.",
+    "یەکخستنی قازانجی ئەسمی و ڕاستەقینە لە حیسابکردنی تێچووی سەرمایەدا."
+   ],
+   "terms": [
+    [
+     "Equity Duration",
+     "ماوەی پشک؛ تێکڕای کێشراوی کاتی وەرگرتنی تێچووی نەختینە کە هەستیاریی نرخ بەرامبەر بە ڕێژەی داشکاندن دەپێوێت."
+    ],
+    [
+     "Cost of Equity",
+     "تێچووی سەرمایەی پشک؛ ڕێژەی داشکاندنی تێچووی نەختینە، یەکسانە بە ڕێژەی بێ مەترسی بە زیادکردنی قازانجی مەترسی پشک."
+    ],
+    [
+     "Discount-Rate Variation",
+     "گۆڕانی ڕێژەی داشکاندن؛ سەرچاوەی سەرەکیی ناجێگیریی ڕێژە قیمەتییەکان بەپێی کۆکردنەوەی Cochrane."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2113,5 +2275,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:24+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:30+00:00"
+  }
  }
 }

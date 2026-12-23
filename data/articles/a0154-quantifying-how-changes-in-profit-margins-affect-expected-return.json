@@ -401,6 +401,190 @@
      "معکوس نسبت قیمت به سود؛ جزء پایهٔ بازده مورد انتظار در اتحاد ارزش‌گذاری."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the impact of profit margin changes on expected returns",
+   "dek": "An educational guide on quantifying how a one-unit change in net profit margin translates into expected returns through earnings per share, mean reversion, and the price-to-earnings ratio; with a step-by-step calculation based on the S&P 500 profit margin estimate for Q4 2026.",
+   "sections": [
+    {
+     "h": "Context: Above-average profit margins and market reaction to their direction",
+     "t": [
+      "According to the December 18 FactSet report, the estimated net profit margin for the S&P 500 for Q4 2026 is 14.9%; lower than the previous quarter's 15.1%, but higher than last year's 13.3% and the five-year average of 12.6%. The information technology sector margin is estimated at 33.3%, and the index's 12-month forward price-to-earnings ratio is 16.9, lower than the five-year average of 19.7 and the ten-year average of 19.1.",
+      "This week's micro-example is telling: Micron reported quarterly revenue of $63.61 billion, which was 366% higher than the previous year, yet its stock fell 4.3% after hours. The company's GAAP gross margin was 86.7% versus 86.8% in the previous quarter; as the report interprets, the market reacts more to the direction of the margin than its level. On the other hand, Nike's quarterly revenue fell 11% to $11.02 billion.",
+      "According to the site's data, the S&P 500 closed at 7349.16 on December 21 with a one-year return of 8.48%, and the Nasdaq 100 closed at 27897.92 with a one-year return of 11.51%. The quantitative question is what portion of the expected return is eliminated if margins revert to the mean."
+     ]
+    },
+    {
+     "h": "Concept: Profit margin in the valuation identity",
+     "t": [
+      "Net Profit Margin is the ratio of net income to revenue. Since profit is the product of revenue and margin, the price per share can be viewed as the product of three components: earnings per share, margin, and the price-to-earnings ratio. Consequently, the long-term approximate return is equal to the earnings yield (inverse P/E) plus revenue growth, plus the percentage change in margin, plus the change in the valuation multiple.",
+      "In DuPont analysis, return on assets is the product of profit margin and asset turnover. These two ratios measure different constructs: margin is sensitive to pricing power and cost structure and erodes faster under competition, while asset turnover is more dependent on operational efficiency.",
+      "The key point is the difference between 'level' and 'change'. A high level of margin does not necessarily mean high future returns, because profitability reverts to the mean in a competitive environment; however, a change in margin, especially one not fully processed by the market, contains new information about future earnings."
+     ]
+    },
+    {
+     "h": "Research evidence: Mean reversion and incomplete pricing of DuPont components",
+     "t": [
+      "Fama and French (2000, Journal of Business) provided evidence that profitability reverts to the mean in a competitive environment, and the estimated rate of this reversion in a partial adjustment model is about 38% per year; reversion occurs when profitability is below the mean and happens faster when it is further from the mean.",
+      "Fairfield and Yohn (2001, Review of Accounting Studies) showed that decomposing the level of return on assets into turnover and margin provides no incremental information for forecasting, but decomposing the 'change' in return on assets into the change in turnover and the change in margin is useful for predicting the subsequent one-year change.",
+      "Soliman (2008, The Accounting Review) found that DuPont components are related to stock returns and analyst forecast revisions, but information processing is not complete and future abnormal returns remain predictable.",
+      "At the level of pricing factors, Novy-Marx (2013) showed that gross profitability to assets has as much explanatory power for returns as the book-to-market ratio, and Fama and French (2015) added the profitability factor to the five-factor model; by adding profitability and investment factors, the value factor became redundant in their sample."
+     ]
+    },
+    {
+     "h": "Analytical framework: From margin to expected return in five steps",
+     "t": [
+      "Determine the target margin level: The company's or index's five- or ten-year average, and for companies, the industry median.",
+      "Assume a reversion rate: The research starting point is about 38% per year for profitability, with faster reversion for large deviations; this figure concerns profitability and should be tested for margin with your own data.",
+      "Isolate the earnings effect: Convert the expected percentage change in margin into a percentage change in earnings by holding revenue constant.",
+      "Construct the return identity: Earnings yield plus revenue growth plus margin effect, and then add the P/E change scenario separately.",
+      "Break down the change with DuPont: Divide the change in return on assets into the margin share and the turnover share; two companies with the same change in return on assets can have different futures."
+     ]
+    },
+    {
+     "h": "Example using today's data: S&P 500 with a 14.9% margin",
+     "t": [
+      "Step 1, distance to mean: The 14.9% margin minus the five-year average of 12.6% equals 2.3 percentage points.",
+      "Step 2, margin one year later assuming 38% reversion: 62% of the distance remains, so the expected margin is 14.03%.",
+      "Step 3, effect on earnings with constant revenue: The ratio of 14.03 to 14.9 means a 5.87% decrease in earnings solely from the margin component.",
+      "Step 4, earnings yield: The inverse of the 16.9 price-to-earnings ratio is 5.92%. With an assumed revenue growth of 5% and a constant P/E, the approximate annual return with a constant margin is 10.92% and with margin reversion is 5.05%; meaning the margin assumption alone shifts the expected return by 5.87 percentage points.",
+      "Step 5, DuPont in a hypothetical company: Revenue 1000, profit 150, and assets 2000 means a 15% margin, 0.5 turnover, and 7.5% return on assets. If the margin reaches 13% and turnover reaches 0.55, the return on assets becomes 7.15%; a 0.35 unit drop that you would not see the origin of if you only looked at the return on assets."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The 38% rate concerns profitability and is from a historical US sample; applying it to the total index margin is hypothetical. Sector composition also changes: a higher weight of technology with a 33.3% margin can keep the index average high without erosion in any single company.",
+      "Do not combine the earnings effect and the valuation effect unless as a separate scenario; the current P/E of 16.9 is below the ten-year average and its change can neutralize or exacerbate the margin effect.",
+      "Do not confuse the direction of margin change with its level; the Micron example showed that a very high but constant margin can also be accompanied by a negative price reaction.",
+      "The calculations in this article are based on simple assumptions and are for demonstrating the mechanism, and are not a forecast of index or any stock returns. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have specified the target margin level and its source (company, industry, or index).",
+    "I have assumed the mean reversion rate and recorded its source.",
+    "I have converted the margin effect into a percentage change in earnings with constant revenue.",
+    "I have calculated the earnings yield from the forward P/E.",
+    "I have broken down the change in return on assets into margin and turnover shares.",
+    "I have kept the P/E change scenario separate from the margin effect."
+   ],
+   "mistakes": [
+    "Extrapolating record margins as a steady state in a valuation model.",
+    "Interpreting revenue growth as earnings growth, without examining the margin direction.",
+    "Ignoring the effect of sector composition on the total index margin.",
+    "Relying on the level of return on assets instead of the change in its components for forecasting."
+   ],
+   "terms": [
+    [
+     "Net Profit Margin",
+     "The ratio of net income to revenue; the link between revenue growth and earnings per share growth."
+    ],
+    [
+     "DuPont Analysis",
+     "Decomposing return on assets into the product of profit margin and asset turnover to separate pricing power from operational efficiency."
+    ],
+    [
+     "Mean Reversion of Profitability",
+     "The tendency of corporate profitability to revert to the mean in a competitive environment, faster for large deviations."
+    ],
+    [
+     "Earnings Yield",
+     "The inverse of the price-to-earnings ratio; the base component of expected return in the valuation identity."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمکردنەوەی کاریگەری گۆڕانکارییەکانی حاشییەی قازانج لەسەر گەڕانەوەی چاوەڕوانکراو",
+   "dek": "فێرکاریی کەمکردنەوەی ئەوەی کە چۆن یەک یەکە گۆڕانکاری لە حاشییەی قازانجی پاکدا لە ڕێگەی قازانجی هەر پشکێک، گەڕانەوە بۆ ناوەند و ڕێژەی نرخ بۆ قازانج دەگاتە گەڕانەوەی چاوەڕوانکراو؛ بە ئەنجامدانی ژمێرکاریی هەنگاو بە هەنگاو لەسەر مەزەندەی حاشییەی قازانجی S&P 500 لە چارەکی چوارەمی 2026.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: حاشییەی قازانجی سەرووی ناوەند و کاردانەوەی بازاڕ بەرامبەر بە ئاراستەکەی",
+     "t": [
+      "بەپێی ڕاپۆرتی 18ی دیسەمبەری FactSet، حاشییەی قازانجی پاکی مەزەندەکراوی S&P 500 بۆ چارەکی چوارەمی 2026 یەکسانە بە 14.9٪؛ کەمتر لە 15.1٪ی چارەکی پێشوو، بەڵام بەرزتر لە 13.3٪ی ساڵی ڕابردوو و ناوەندی پێنج ساڵەی 12.6٪. حاشییەی بەشی تەکنەلۆژیای زانیاری 33.3٪ مەزەندە کراوە و ڕێژەی نرخ بۆ قازانجی داهاتووی دوازدە مانگەی پێوەرەکە 16.9یە، نزمتر لە ناوەندی پێنج ساڵەی 19.7 و دە ساڵەی 19.1.",
+      "نموونەی وردی ئەم هەفتەیە ڕوونە: مایکرۆن داهاتی چارەکی 63.61 ملیار دۆلاری ڕاگەیاند کە 366٪ بەرزتر بوو لە ساڵی ڕابردوو، بەڵام پشکەکەی دوای بازاڕ 4.3٪ دابەزی. حاشییەی قازانجی ناخالصی GAAPی کۆمپانیاکە 86.7٪ بوو بەرامبەر بە 86.8٪ی چارەکی پێشوو؛ بە واتای ڕاپۆرتەکە، بازاڕ زیاتر لە ئاستی حاشییەکە، کاردانەوەی بەرامبەر بە ئاراستەی جووڵەکەی هەیە. لە لایەکی دیکەوە، داهاتی چارەکی نایکی 11٪ دابەزی و گەیشتە 11.02 ملیار دۆلار.",
+      "بەپێی داتای سایتەکە، S&P 500 لە 21ی دیسەمبەر لەسەر 7349.16 یەکە داخرا بە گەڕانەوەی ساڵانەی 8.48٪ و ناسداک 100 لەسەر 27897.92 بە گەڕانەوەی ساڵانەی 11.51٪. پرسیاری چەندێتی ئەوەیە کە ئەگەر حاشییەکان بگەڕێنەوە بۆ ناوەند، چ بەشێک لە گەڕانەوەی چاوەڕوانکراو دەسڕێتەوە."
+     ]
+    },
+    {
+     "h": "چەمک: حاشییەی قازانج لە یەکێتیی هەڵسەنگاندندا",
+     "t": [
+      "حاشییەی قازانجی پاک (Net Profit Margin) ڕێژەی قازانجی پاکە بۆ داهات. چونکە قازانج یەکسانە بە ئەنجامی لێکدانی داهات لە حاشییە، نرخی هەر پشکێک دەکرێت وەک ئەنجامی لێکدانی سێ بەش ببینرێت: داهاتی هەر پشکێک، حاشییە و ڕێژەی نرخ بۆ قازانج. لە ئەنجامدا گەڕانەوەی نزیکەیی درێژخایەن یەکسانە بە گەڕانەوەی قازانج (پێچەوانەی P/E) لەگەڵ گەشەی داهات، لەگەڵ ڕێژەی گۆڕانی حاشییە، لەگەڵ گۆڕانی کۆئێفیسیێنتی هەڵسەنگاندن.",
+      "لە شیکاریی دوپۆنت (DuPont) گەڕانەوەی داراییەکان ئەنجامی لێکدانی حاشییەی قازانج لە سووڕی داراییە. ئەم دوو ڕێژەیە پێکهاتەی جیاواز دەپێون: حاشییە هەستیارە بە هێزی نرخاندن و پێکهاتەی تێچوو و لە کێبڕکێدا خێراتر دادەخورێت، لە کاتێکدا سووڕی دارایی زیاتر بەستراوەتەوە بە کارایی کارگێڕییەوە.",
+      "خاڵی سەرەکی جیاوازی «ئاست» و «گۆڕانکاری»یە. ئاستی بەرزی حاشییە بە مەرج نییە بە واتای گەڕانەوەی بەرزی داهاتوو بێت، چونکە قازانجکردن لە ژینگەی کێبڕکێدا دەگەڕێتەوە بۆ ناوەند؛ بەڵام گۆڕانی حاشییە، بەتایبەت ئەو گۆڕانەی کە بازاڕ بە تەواوی لێکی نەداوەتەوە، زانیاری نوێی لەسەر قازانجی داهاتوو تێدایە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: گەڕانەوە بۆ ناوەند و نرخاندنی ناتەواوی بەشەکانی دوپۆنت",
+     "t": [
+      "Fama و French (2000، Journal of Business) بەڵگەیان خستەڕوو کە قازانجکردن لە ژینگەی کێبڕکێدا دەگەڕێتەوە بۆ ناوەند و ڕێژەی مەزەندەکراوی ئەم گەڕانەوەیە لە مۆدێلی ڕێکخستنی بەشەکیدا نزیکەی 38٪ە لە ساڵێکدا؛ گەڕانەوە کاتێک ڕوودەدات کە قازانجکردن لە خوار ناوەندە و کاتێک لە ناوەند دوورترە خێراتر ڕوودەدات.",
+      "Fairfield و Yohn (2001، Review of Accounting Studies) نیشانیان دا جیاکردنەوەی ئاستی گەڕانەوەی داراییەکان بۆ سووڕ و حاشییە زانیاری زیادەی بۆ پێشبینیکردن نییە، بەڵام جیاکردنەوەی «گۆڕانکاری»ی گەڕانەوەی داراییەکان بۆ گۆڕانی سووڕ و گۆڕانی حاشییە بۆ پێشبینیکردنی گۆڕانی ساڵانەی داهاتوو بەسوودە.",
+      "Soliman (2008، The Accounting Review) بۆی دەرکەوت بەشەکانی دوپۆنت پەیوەستن بە گەڕانەوەی پشکەکان و پێداچوونەوەی پێشبینیی شیکارەکان، بەڵام پرۆسێسکردنی زانیارییەکان تەواو نییە و گەڕانەوەی نائاسایی داهاتوو بە پێشبینیکراوی دەمێنێتەوە.",
+      "لە ئاستی هۆکارەکانی نرخاندندا، Novy-Marx (2013) نیشانی دا قازانجکردنی ناخالص بۆ داراییەکان نزیکەی هاوکێش لەگەڵ ڕێژەی بەهای دەفتەری بۆ بازاڕ هێزی ڕوونکردنەوەی گەڕانەوەی هەیە و Fama و French (2015) هۆکاری قازانجکردنیان بۆ مۆدێلی پێنج هۆکارییەکە زیاد کرد؛ بە زیادکردنی هۆکارەکانی قازانجکردن و وەبەرهێنان، هۆکاری بەها لە نموونەکەیاندا زیادە بوو."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: لە حاشییەوە بۆ گەڕانەوەی چاوەڕوانکراو لە پێنج هەنگاودا",
+     "t": [
+      "ئاستی ئامانجی حاشییە دیاری بکەن: ناوەندی پێنج یان دە ساڵەی خودی کۆمپانیاکە یان پێوەرەکە، و بۆ کۆمپانیاکان ناوەندی پیشەسازییەکە.",
+      "ڕێژەی گەڕانەوە دیاری بکەن: خاڵی دەستپێکی توێژینەوەیی نزیکەی 38٪ە لە ساڵێکدا بۆ قازانجکردن، لەگەڵ گەڕانەوەی خێراتر بۆ لادانە گەورەکان؛ ئەم ژمارەیە دەربارەی قازانجکردنە و دەبێت بۆ حاشییە بە داتای خۆی تاقی بکرێتەوە.",
+      "کاریگەریی قازانج جیا بکەنەوە: ڕێژەی گۆڕانی حاشییەی چاوەڕوانکراو بە جێگیر هێشتنی داهات بگۆڕن بۆ ڕێژەی گۆڕانی قازانج.",
+      "یەکێتیی گەڕانەوە دروست بکەن: گەڕانەوەی قازانج لەگەڵ گەشەی داهات لەگەڵ کاریگەریی حاشییە، و پاشان سیناریۆی گۆڕانی P/E بە جیا زیاد بکەن.",
+      "گۆڕانکاری بە دوپۆنت بشکێنن: گۆڕانی گەڕانەوەی داراییەکان دابەش بکەن بۆ بەشی حاشییە و بەشی سووڕ؛ دوو کۆمپانیا بە گۆڕانکارییەکی یەکسانی گەڕانەوەی داراییەکان دەکرێت داهاتوویەکی جیاوازیان هەبێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: S&P 500 بە حاشییەی 14.9٪",
+     "t": [
+      "هەنگاوی 1، مەودای تا ناوەند: حاشییەی 14.9٪ کەمکردنەوەی ناوەندی پێنج ساڵەی 12.6٪ یەکسانە بە 2.3 یەکەی سەدی.",
+      "هەنگاوی 2، حاشییەی ساڵێکی دواتر بە گریمانەی گەڕانەوەی 38٪: 62٪ی مەوداکە دەمێنێتەوە، کەواتە حاشییەی چاوەڕوانکراو 14.03٪ە.",
+      "هەنگاوی 3، کاریگەری لەسەر قازانج بە داهاتی جێگیر: ڕێژەی 14.03 بۆ 14.9 واتە دابەزینی 5.87٪ی قازانج تەنها لە ناوچەی حاشییەوە.",
+      "هەنگاوی 4، گەڕانەوەی قازانج: پێچەوانەی ڕێژەی نرخ بۆ قازانجی 16.9 یەکسانە بە 5.92٪. بە گەشەی داهاتی گریمانەیی 5٪ و P/Eی جێگیر، گەڕانەوەی نزیکەیی ساڵانە بە حاشییەی جێگیر 10.92٪ و بە گەڕانەوەی حاشییە دەبێتە 5.05٪؛ واتە گریمانەی حاشییە بە تەنها 5.87 یەکەی سەدی گەڕانەوەی چاوەڕوانکراو دەگۆڕێت.",
+      "هەنگاوی 5، دوپۆنت لە کۆمپانیایەکی گریمانەییدا: داهاتی 1000، قازانجی 150 و دارایی 2000 واتە حاشییەی 15٪، سووڕی 0.5 و گەڕانەوەی دارایی 7.5٪. ئەگەر حاشییە بگاتە 13٪ و سووڕ بگاتە 0.55، گەڕانەوەی دارایی دەبێتە 7.15٪؛ دابەزینی 0.35 یەکەیی کە ئەگەر تەنها سەیری گەڕانەوەی دارایی بکەیت، سەرچاوەکەی نابینیت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "ڕێژەی 38٪ دەربارەی قازانجکردنە و لە نموونەی مێژوویی ئەمریکایە؛ بەکارهێنانی لەسەر حاشییەی کۆی پێوەرەکە گریمانەییە. تێکەڵەی بەشەکانیش دەگۆڕێت: کێشی زیاتری تەکنەلۆژیا بە حاشییەی 33.3٪ دەکرێت ناوەندی پێوەرەکە بەبێ داخوران لە هیچ کۆمپانیایەکدا بەرز بهێڵێتەوە.",
+      "کاریگەریی قازانج و کاریگەریی هەڵسەنگاندن بەیەکەوە کۆ مەکەنەوە مەگەر بە شێوەی سیناریۆی جیا؛ P/Eی ئێستای 16.9 لە خوار ناوەندی دە ساڵەیە و گۆڕانی دەکرێت کاریگەریی حاشییە پووچەڵ بکاتەوە یان توندی بکات.",
+      "ئاراستەی گۆڕانی حاشییە لەگەڵ ئاستەکەیدا تێکەڵ مەکەن؛ نموونەی مایکرۆن نیشانی دا حاشییەی زۆر بەرز بەڵام جێگیریش دەکرێت لەگەڵ کاردانەوەی نەرێنیی نرخدا بێت.",
+      "ژمێرکارییەکانی ئەم بابەتە بە گریمانەی سادە و بۆ نیشاندانی میکانیزمەکەیە و پێشبینیکردنی گەڕانەوەی پێوەرەکە یان هیچ پشکێک نییە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئاستی ئامانجی حاشییە و سەرچاوەکەی (کۆمپانیا، پیشەسازی یان پێوەر)م دیاری کردووە.",
+    "ڕێژەی گەڕانەوە بۆ ناوەندم گریمانە کردووە و سەرچاوەکەی تۆمار کردووە.",
+    "کاریگەریی حاشییەم بە داهاتی جێگیر گۆڕیوە بۆ ڕێژەی گۆڕانی قازانج.",
+    "گەڕانەوەی قازانجم لە P/Eی داهاتوو ژماردووە.",
+    "گۆڕانی گەڕانەوەی داراییەکانم بۆ بەشی حاشییە و سووڕ شکاندووە.",
+    "سیناریۆی گۆڕانی P/Eم بە جیا لە کاریگەریی حاشییە هێشتووەتەوە."
+   ],
+   "mistakes": [
+    "دەرەنجامگیریی حاشییەی تۆمارکراو وەک دۆخی جێگیر لە مۆدێلی هەڵسەنگاندندا.",
+    "لێکدانەوەی گەشەی داهات وەک گەشەی قازانج، بەبێ لێکۆڵینەوە لە ئاراستەی حاشییە.",
+    "پشتگوێخستنی کاریگەریی تێکەڵەی بەشەکان لە حاشییەی کۆی پێوەرەکەدا.",
+    "پشت بەستن بە ئاستی گەڕانەوەی داراییەکان لە جیاتی گۆڕانی بەشەکانی بۆ پێشبینیکردن."
+   ],
+   "terms": [
+    [
+     "Net Profit Margin",
+     "ڕێژەی قازانجی پاک بۆ داهات؛ ئەڵقەی نێوان گەشەی داهات و گەشەی قازانجی هەر پشکێک."
+    ],
+    [
+     "DuPont Analysis",
+     "شیکردنەوەی گەڕانەوەی داراییەکان بۆ ئەنجامی لێکدانی حاشییەی قازانج و سووڕی دارایی بۆ جیاکردنەوەی هێزی نرخاندن لە کارایی کارگێڕیی."
+    ],
+    [
+     "Mean Reversion of Profitability",
+     "ئاراستەی قازانجکردنی کۆمپانیاکان بۆ گەڕانەوە بۆ ناوەند لە ژینگەی کێبڕکێدا، خێراتر بۆ لادانە گەورەکان."
+    ],
+    [
+     "Earnings Yield",
+     "پێچەوانەی ڕێژەی نرخ بۆ قازانج؛ بەشی بنەڕەتیی گەڕانەوەی چاوەڕوانکراو لە یەکێتیی هەڵسەنگاندندا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1599,5 +1783,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:11:50+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:11:54+00:00"
+  }
  }
 }

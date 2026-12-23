@@ -393,6 +393,93 @@
      "احتمال اینکه ارزش نهایی پرتفوی پایین‌تر از کف قرار گیرد."
     ]
    ]
+  },
+  "en": {
+   "title": "Constant Proportion Portfolio Insurance (CPPI): Mechanism and Failure in Price Gaps",
+   "dek": "Understand how Constant Proportion Portfolio Insurance works with the floor, cushion, and multiplier, and why price jumps between rebalancing periods—using this week's S&P 500 and VIX data—can breach the protective floor.",
+   "sections": [
+    {
+     "h": "Context: A volatile week, deleveraging, and shallow liquidity",
+     "t": [
+      "The implied volatility of the US stock market showed two completely different faces in December. The VIX index closed at approximately 26 on December 10, which was 26.5% higher than the previous session, placing this figure in the 93.8th percentile of the past year. However, by December 21, the same index returned to 17.0, a change of -30.92% in one week.",
+      "Simultaneously, the S&P 500 reached 7,301.33 from 7,066.17 on December 11 and closed at 7,349.16 on December 21; its weekly change was 5.22%. Margin Debt decreased by $88 billion, equivalent to 6.1%, in November to reach $1.36 trillion; this means a portion of market leverage has been forcibly liquidated.",
+      "On the other hand, the depth of the best level of the order book in E-mini futures has reached $1.5 million, while the long-term average is about $13 to $18 million, and average orders move the price by 0.4% to 0.6%. This combination, namely rapid jumps in a shallow market, is exactly the condition that tests mechanical portfolio insurance strategies."
+     ]
+    },
+    {
+     "h": "Concept: Floor, Cushion, and Multiplier in Constant Proportion Portfolio Insurance",
+     "t": [
+      "Constant Proportion Portfolio Insurance (CPPI) is a trading strategy that allows an investor to benefit from the upside potential of a risky asset while ensuring the portfolio value does not fall below a \"floor.\" This method was first examined by Perold for fixed-income instruments and subsequently by Black and Jones, and Black and Perold for equities.",
+      "The mechanism is simple: the \"cushion\" is the distance between the portfolio value and the floor, and the allocation to the risky asset is determined by the multiplier multiplied by the cushion. In the reference example, with a value of $100, a floor of $90, and a multiplier of 5, $50 is allocated to the risky asset. As the market rises, the cushion grows and buying increases, and with a market decline, selling begins.",
+      "The logic of the multiplier is that the multiplier equals 100 divided by the size of the drop (in percentage) against which we are insured. Therefore, a multiplier of 5 only covers a sudden drop of 20%; a drop larger than this, before a rebalancing opportunity arises, breaches the floor. This is the \"gap risk\" that is considered the primary concern for a CPPI seller."
+     ]
+    },
+    {
+     "h": "Research Evidence: Gap risk grows with a larger multiplier",
+     "t": [
+      "Cont and Tankov (2009) in Mathematical Finance showed that in continuous models without jumps, CPPI has no downside risk, but in real markets where prices can jump suddenly, this risk is not negligible and grows with an increasing multiplier. They provided calculable expressions for the probability of hitting the floor and the distribution of losses so that the multiplier could be chosen based on risk aversion.",
+      "Balder, Brandl, and Mahayni (2009) in the Journal of Economic Dynamics and Control examined the discrete-time version of CPPI, as in practice, trading is only possible at discrete times. By their definition, the danger of violating the floor protection is called gap risk and in practice arises from liquidity constraints and price jumps; they estimated the shortfall probability and expected shortfall for this strategy.",
+      "Historical experience confirms this as well. On Black Monday in 1987, the Dow Jones index fell 508 points, equivalent to 22.6%, which is the largest single-day drop in its history. Portfolio insurance was known at that time as a technique that buys in a bull market and sells in a bear market; meaning its sales were exactly in the same direction as the crash."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Assessing gap risk before choosing the multiplier",
+     "t": [
+      "Step one: Determine the floor based on the minimum acceptable value and calculate the cushion daily. Step two: Estimate the largest single-period drop of the risky asset between two rebalancing intervals, not on an annual horizon.",
+      "Step three: Choose the multiplier based on an inverse relationship with the size of the insured drop and be aware that a larger multiplier has more profit in an uptrend and more gap risk in a downward jump.",
+      "Step four: Consider execution costs. When average orders move the price by 0.4% to 0.6%, mechanical selling at the moment of a drop itself creates part of the gap.",
+      "Step five: Cover part of the gap risk with out-of-the-money put options; Cont and Tankov have also analyzed hedging this downside risk with options."
+     ]
+    },
+    {
+     "h": "Example on today's data: S&P 500 weekly growth and the 1987 gap test",
+     "t": [
+      "1) Hypothetical initial status: $100 portfolio, $90 floor, and a multiplier of 5. The cushion is $10 and the risky asset allocation is $50.",
+      "2) The S&P 500 weekly growth was 5.22%. If the risky portion captures the same return, its value becomes $52.61 and the total portfolio value becomes $102.61. The new cushion is $12.61 and the target risky allocation reaches $63.05; meaning the strategy must buy another $10.44. This is the same pro-cyclical behavior.",
+      "3) Gap test: Now assume that before the next rebalancing, a drop of 22.6% occurs as on Black Monday. The loss of the risky portion is $14.25 and the portfolio value reaches $88.36; meaning $1.64 below the floor.",
+      "4) The safe multiplier against such a crash is 4.42. A multiplier of 5 fails against the 1987 gap for this reason. After the -30.92% change in the VIX in one week, the temptation to increase the multiplier is greater, while the potential gap size is not dependent on today's implied volatility."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "“Calm in the market doesn't come from knowing the future; it comes from having accepted the worst case in advance.” — Omid Dabbaghchi Mokri",
+      "CPPI works well against a gradual trend, but its guarantee depends on price continuity. Any jump larger than the inverse of the multiplier breaches the floor, and the excess loss remains the responsibility of the guarantee issuer or the investor themselves.",
+      "When many participants have similar strategies, their simultaneous sales in a shallow market create a jump themselves; the same mechanism seen in 1987. Gap risk must be budgeted separately from daily volatility. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Write down the floor, cushion, and multiplier before entering.",
+    "Adjust the multiplier to the size of the sudden drop you are insuring against.",
+    "Coordinate the rebalancing time interval with the liquidity of the asset.",
+    "Run a historical gap scenario, such as 1987, on today's portfolio.",
+    "Include the cost of the price impact of forced selling in the shortfall calculation."
+   ],
+   "mistakes": [
+    "Assuming that CPPI provides a full guarantee like a put option.",
+    "Increasing the multiplier after a calm period and cushion growth.",
+    "Ignoring that mechanical selling in a shallow market moves the price itself.",
+    "Measuring risk with daily volatility instead of the largest possible jump between two rebalancing periods."
+   ],
+   "terms": [
+    [
+     "Cushion",
+     "The distance of the portfolio value to the protective floor which is the basis for the risky asset allocation."
+    ],
+    [
+     "Multiplier",
+     "The multiplier by which the cushion is multiplied; the inverse of the insured drop size."
+    ],
+    [
+     "Gap Risk",
+     "The risk of breaching the floor due to a price jump or liquidity constraint before rebalancing."
+    ],
+    [
+     "Shortfall Probability",
+     "The probability that the final portfolio value will be lower than the floor."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1578,5 +1665,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:42+00:00"
+  }
  }
 }

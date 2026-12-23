@@ -425,6 +425,178 @@
      "میانگین وزنی پیش‌بینی چند مدل به جای اتکا به یک مدل منفرد."
     ]
    ]
+  },
+  "en": {
+   "title": "Forecasting models based on the combination of credit and technical data",
+   "dek": "Understand why market credit signals and technical indicators contain complementary information regarding future stock returns, how to combine their forecasts by weighting based on past error, and how to measure with out-of-sample R² whether the combined model is truly better than the historical mean.",
+   "sections": [
+    {
+     "h": "Context: Bullish stocks, wider credit spreads",
+     "t": [
+      "The S&P 500 closed at 7349.16 on December 21; a weekly growth of 5.22%, monthly 2.42%, and annual 8.48%. The 10-year US Treasury yield is at 5.02%. From a technical perspective, both short-term and long-term momentum are positive.",
+      "The credit market presents a different picture: according to Reuters, the US high-yield bond spread has widened by 71 basis points since late October to 385, and the investment-grade bond spread has widened by 15 basis points to 101. The spread gap between CCC and BB bonds reached 1,150 basis points, the highest value in three years of data.",
+      "In private credit, the twelve-month default rate for US loans reached 5.8% in November from 6.2% in October according to Fitch, but Fitch expects defaults to remain high in 2027. When two data families provide conflicting messages, the question is how to combine them in a forecasting model."
+     ]
+    },
+    {
+     "h": "Concept: Complementary information and forecast combination",
+     "t": [
+      "Credit data measures fundamental risk and risk-taking capacity. Gilchrist and Zakrajšek decomposed the credit spread into a component related to default probability and a residual component called the \"Excess Bond Premium\" (EBP), and considered the increase in EBP as a reflection of the reduced risk-taking capacity of the financial sector.",
+      "Technical data measures trend and price behavior. Neely, Rapach, Tu, and Zhou showed that technical indicators and macroeconomic variables have complementary information throughout the business cycle: technicals better detect the typical decline in the equity risk premium near the cycle peak, and combining both significantly improves the forecast.",
+      "Forecast combination, instead of selecting the \"best\" model, takes a weighted average of forecasts; weights can be equal or proportional to the inverse of the past Mean Squared Error (MSE) of each model. The evaluation criterion is the out-of-sample R²: one minus the ratio of the model's MSE to the historical mean's MSE."
+     ]
+    },
+    {
+     "h": "Research evidence: Why a single model fails",
+     "t": [
+      "Welch and Goyal (2008) showed that common variables for forecasting the equity risk premium have performed poorly and are unstable both in-sample and out-of-sample for 30 years. Rapach, Strauss, and Zhou (2010) responded that combining forecasts produces statistically and economically significant out-of-sample improvement over the historical mean.",
+      "At the stock level, Campbell, Hilscher, and Szilagyi (2008) found that since 1981, stocks of financially distressed firms have had low abnormal returns. Avramov et al. (2007) found a stable link between momentum and credit rating; meaning the technical momentum signal does not behave the same way across different credit groups.",
+      "Han, Subramanian, and Zhou (2017) showed that a flatter term structure of credit spreads predicts lower default risk and higher future profitability, and the slope of this structure has a negative relationship with future stock returns; this predictability is lower in stocks with high institutional ownership, analyst coverage, and liquidity."
+     ]
+    },
+    {
+     "h": "Analytical framework: Building a combined model in five steps",
+     "t": [
+      "Build two separate models: a credit model with variables such as high-yield spread change, EBP, or the slope of the spread term structure; and a technical model with moving average, momentum, and volume rules.",
+      "Estimate each model with an expanding window using only data available at that time to avoid look-ahead bias.",
+      "Record the out-of-sample MSE of each model and the historical mean during the evaluation period.",
+      "Combine the forecasts with equal weights or inverse-MSE weights and report the out-of-sample R² for all three cases.",
+      "Evaluate the result separately in boom and bust sub-samples, as the complementarity of the two data families changes over the business cycle."
+     ]
+    },
+    {
+     "h": "Example on today's data: Conflicting signal and combined forecast",
+     "t": [
+      "Step 1, credit signal: The high-yield spread has reached 385 basis points from 314; a relative growth of 22.6%. The investment-grade spread has reached 101 from 86; a growth of 17.4%. Both have a negative direction for risky assets.",
+      "Step 2, technical signal: The one-month return is 2.42% and the one-year return is 8.48% positive; the simple momentum rule gives a positive sign. The gap between the one-year and one-month return is 6.06 percentage points.",
+      "Step 3, combination with equal weights: Assume the forecast for next month's excess return is -0.6% in the credit model and 0.8% in the technical model (hypothetical). The simple average is 0.1%.",
+      "Step 4, inverse-MSE weight: With a hypothetical past MSE of 20 for the credit model, 22 for the technical model, and 21 for the historical mean, the credit model weight becomes 0.5238 and the technical weight 0.4762, and the combined forecast is 0.0667%.",
+      "Step 5, evaluation: The out-of-sample R² of the credit model is 4.76% and the technical model is -4.76%; meaning the technical model alone was worse than the historical mean. If the combined model's MSE is 19.5 (hypothetical), its R² becomes 7.14%; the combination is better than both individual models, the same pattern reported by Rapach et al."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "A positive but small out-of-sample R² is common, and the instability of coefficients, which Welch and Goyal warned about, can eliminate the advantage in the next period.",
+      "“An AI model is not an oracle; it is a probability distribution with a confident tone. Danger begins when we mistake the tone for the probability.” — Omid Dabbaghchi Mokri",
+      "Changes in credit spreads should not be attributed solely to default risk; Collin-Dufresne et al. showed that a large part of it comes from a common supply and demand factor that credit risk variables do not explain.",
+      "The forecasts and MSEs in the example are hypothetical and only demonstrate the combination mechanism. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Is every model estimated only with data available at the time of the forecast?",
+    "Is the out-of-sample R² reported relative to the historical mean?",
+    "Are the combination weights derived from past error, not from the result of the evaluation period?",
+    "Is the credit signal decomposed into the default component and the excess premium?",
+    "Have the results been examined separately in boom and bust sub-samples?"
+   ],
+   "mistakes": [
+    "Selecting a model based on the best in-sample fit.",
+    "Discarding the technical model just because of a negative R², while it might have added value in combination.",
+    "Assuming identical momentum behavior across all credit rating groups.",
+    "Reading every spread widening as an increase in default risk."
+   ],
+   "terms": [
+    [
+     "Out-of-Sample R²",
+     "One minus the ratio of the model's MSE to the historical mean's MSE; positive means the model was better than the mean."
+    ],
+    [
+     "Excess Bond Premium",
+     "The component of the credit spread that remains after deducting the expected default risk."
+    ],
+    [
+     "Forecast Combination",
+     "The weighted average of several models' forecasts instead of relying on a single model."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلەکانی پێشبینیکردن لەسەر بنەمای تێکەڵکردنی داتای کرێدیتی و تەکنیکی",
+   "dek": "تێبگە لەوەی بۆچی ئاماژەکانی بازاڕی کرێدیتی و پێوەرە تەکنیکییەکان زانیاریی تەواوکەریان لەسەر گەڕانەوەی داهاتووی پشکەکان هەیە، چۆن پێشبینییەکانیان بە کێشکردن لەسەر بنەمای هەڵەی ڕابردوو تێکەڵ بکەیت و بە R²ی دەرەوەی نموونە بپێویت کە ئایا مۆدێلە تێکەڵەکە بەڕاستی لە تێکڕای مێژوویی باشترە یان نا.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: پشکە بەرزبووەکان، سپڕێدی کرێدیتی فراوانتر",
+     "t": [
+      "S&P 500 لە ٢١ی کانوونی یەکەم لەسەر ٧٣٤٩.١٦ داخرا؛ گەشەی هەفتانە ٥.٢٢٪، مانگانە ٢.٤٢٪ و ساڵانە ٨.٤٨٪. گەڕانەوەی قەواڵە داراییەکانی دە ساڵەی ئەمریکا لەسەر ٥.٠٢٪ە. لە ڕوانگەی تەکنیکییەوە، مۆمێنتەمی کورتخایەن و درێژخایەن هەردووکیان ئەرێنیت.",
+      "بازاڕی کرێدیتی وێنەیەکی دیکە دەدات: بەپێی ڕاپۆرتی ڕۆیتەرز، سپڕێدی قەواڵە داراییە پڕگەڕانەوەکانی ئەمریکا لە کۆتاییەکانی تشرینی یەکەمەوە ٧١ خاڵی بنەڕەتی فراوان بووە و گەیشتووەتە ٣٨٥ و سپڕێدی قەواڵە داراییە پلە وەبەرهێنانییەکان ١٥ خاڵی بنەڕەتی کراوەتەوە و گەیشتووەتە ١٠١. مەودای سپڕێدی قەواڵە داراییەکانی CCC و BB گەیشتە ١١٥٠ خاڵی بنەڕەتی کە زۆرترین بڕە لە سێ ساڵی ڕابردوودا.",
+      "لە کرێدیتی تایبەتدا، ڕێژەی کەوتنەخوارەوەی دوازدە مانگەی قەرزەکانی ئەمریکا بەپێی فیچ لە تشرینی دووەمدا گەیشتە ٥.٨٪ لە ٦.٢٪ی تشرینی یەکەم، بەڵام فیچ چاوەڕوان دەکات کەوتنەخوارەوەکان لە ٢٠٢٧ بەرز بمێننەوە. کاتێک دوو خێزانی داتا پەیامی دژبەیەک دەدەن، پرسیارەکە ئەوەیە چۆن ئەوانە لە مۆدێلێکی پێشبینیکردندا تەنیشت یەک دابنێین."
+     ]
+    },
+    {
+     "h": "چەمک: زانیاریی تەواوکەر و تێکەڵکردنی پێشبینی",
+     "t": [
+      "داتای کرێدیتی مەترسیی بنەڕەتی و توانای مەترسی وەرگرتن دەپێوێت. گیلکریست و زاکرایشک سپڕێدی کرێدیتییان بۆ بەشی پەیوەندیدار بە ئەگەری کەوتنەخوارەوە و بەشی ماوەتەوە بە ناوی «سودی زیادەی قەواڵە داراییەکان» (EBP) جیا کردەوە و بەرزبوونەوەی EBPیان بە ڕەنگدانەوەی کەمبوونەوەی توانای مەترسی وەرگرتنی کەرتی دارایی دانا.",
+      "داتای تەکنیکی ڕەوت و ڕەفتاری نرخ دەپێوێت. نیلی، راپاچ، تو و ژو نیشانیان دا پێوەرە تەکنیکییەکان و گۆڕاوە گەورەکان زانیاریی تەواوکەریان لە درێژایی سووڕی بازرگانیدا هەیە: تەکنیکی دابەزینی ئاسایی سودی مەترسی پشکەکان لە نزیک لووتکەی سووڕەکە باشتر دەستنیشان دەکات و تێکەڵکردنی هەردووکیان پێشبینییەکە بە شێوەیەکی بەرچاو باشتر دەکات.",
+      "تێکەڵکردنی پێشبینی (Forecast Combination) لە جیاتی هەڵبژاردنی «باشترین» مۆدێل، تێکڕای کێشراوی پێشبینییەکان وەردەگرێت؛ کێشەکان دەتوانن یەکسان بن یان گونجاو لەگەڵ پێچەوانەی هەڵەی تێکڕای چوارگۆشەیی (MSE)ی ڕابردووی هەر مۆدێلێک. پێوەری هەڵسەنگاندن، R²ی دەرەوەی نموونەیە: یەک کەمکردنەوەی ڕێژەی MSEی مۆدێل بۆ MSEی تێکڕای مێژوویی."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: بۆچی مۆدێلی تاک شکست دەهێنێت",
+     "t": [
+      "وێڵش و گۆیاڵ (٢٠٠٨) نیشانیان دا گۆڕاوە باوەکانی پێشبینیکردنی سودی مەترسی پشکەکان هەم لەناو نموونە و هەم دەرەوەی نموونە بۆ ٣٠ ساڵ ئەنجامی لاوازیان هەبووە و ناجێگیرن. راپاچ، ستراوس و ژو (٢٠١٠) وەڵامیان دایەوە کە تێکەڵکردنی پێشبینییەکان باشتربوونی ئاماری و ئابووریی بەرچاو دەرەوەی نموونە بەراورد بە تێکڕای مێژوویی دروست دەکات.",
+      "لە ئاستی پشکدا، کامپبێل، هیڵشەر و سیلاگی (٢٠٠٨) بۆیان دەرکەوت لە ١٩٨١ەوە پشکەکانی کۆمپانیاکانی ناو تەنگژەی دارایی گەڕانەوەی نائاسایی نزمیان هەبووە. ئۆرامف و هاوکاران (٢٠٠٧) پەیوەندییەکی جێگیریان لە نێوان مۆمێنتەم و پلەی کرێدیتی دۆزییەوە؛ واتە ئاماژەی تەکنیکی مۆمێنتەم لە گروپە کرێدیتییە جیاوازەکاندا ڕەفتاری یەکسانی نییە.",
+      "هان، سێبرامانیام و ژو (٢٠١٧) نیشانیان دا پێکهاتەی کاتیی سپڕێدی کرێدیتی کەم-لێژتر کەمبوونەوەی مەترسی کەوتنەخوارەوە و بەرزبوونەوەی قازانجی داهاتوو پێشبینی دەکات و لێژیی ئەم پێکهاتەیە لەگەڵ گەڕانەوەی داهاتووی پشکەکان پەیوەندیی نەرێنیی هەیە؛ ئەم پێشبینیپێکراوییە لە پشکەکانی خاوەندارێتیی دامەزراوەیی، داپۆشینی شیکار و نەقدینەیی بەرزدا کەمترە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: دروستکردنی مۆدێلی تێکەڵ لە پێنج هەنگاودا",
+     "t": [
+      "دوو مۆدێلی جیا دروست بکە: مۆدێلی کرێدیتی بە گۆڕاوگەلێک وەک گۆڕانی سپڕێدی پڕگەڕانەوە، EBP یان لێژیی پێکهاتەی کاتیی سپڕێد؛ و مۆدێلی تەکنیکی بە یاساکانی تێکڕای جووڵاو، مۆمێنتەم و قەبارە.",
+      "هەر مۆدێلێک بە پەنجەرەی فراوانبوو تەنها لەسەر داتاکانی بەردەست لەو کاتەدا مەزەندە بکە تاوەکو لایەنگریی ڕوانین بۆ داهاتوو نەچێتە ناوەوە.",
+      "MSEی دەرەوەی نموونەی هەر مۆدێلێک و تێکڕای مێژوویی لە ماوەی هەڵسەنگاندندا تۆمار بکە.",
+      "پێشبینییەکان بە کێشی یەکسان یان کێشی پێچەوانەی MSE تێکەڵ بکە و R²ی دەرەوەی نموونە بۆ هەر سێ حاڵەتەکە ڕاپۆرت بکە.",
+      "ئەنجامەکە لە ژێرنموونەکانی گەشە و پاشەکشەدا بە جیا بپێوە، چونکە تەواوکەربوونی دوو خێزانی داتا لە سووڕی بازرگانیدا دەگۆڕێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ئاماژەی دژبەیەک و پێشبینیی تێکەڵ",
+     "t": [
+      "هەنگاوی ١، ئاماژەی کرێدیتی: سپڕێدی پڕگەڕانەوە لە ٣١٤ بۆ ٣٨٥ خاڵی بنەڕەتی گەیشتووە؛ گەشەی ڕێژەیی ٢٢.٦٪. سپڕێدی پلە وەبەرهێنانی لە ٨٦ بۆ ١٠١ گەیشتووە؛ گەشەی ١٧.٤٪. هەردووکیان ئاراستەی نەرێنی بۆ داراییە مەترسیدارەکان هەیە.",
+      "هەنگاوی ٢، ئاماژەی تەکنیکی: گەڕانەوەی مانگێک ٢.٤٢ و ساڵێک ٨.٤٨٪ ئەرێنییە؛ یاسای سادەی مۆمێنتەم نیشانەی ئەرێنی دەدات. مەودای گەڕانەوەی ساڵێک و مانگێک ٦.٠٦ خاڵی سەدییە.",
+      "هەنگاوی ٣، تێکەڵکردن بە کێشی یەکسان: گریمانە بکە پێشبینیی گەڕانەوەی زیادەی مانگی داهاتوو لە مۆدێلی کرێدیتی -٠.٦٪ و لە مۆدێلی تەکنیکی ٠.٨٪ بێت (گریمانەیی). تێکڕای سادە ٠.١٪ە.",
+      "هەنگاوی ٤، کێشی پێچەوانەی MSE: بە MSEی ڕابردووی گریمانەیی ٢٠ بۆ مۆدێلی کرێدیتی، ٢٢ بۆ مۆدێلی تەکنیکی و ٢١ بۆ تێکڕای مێژوویی، کێشی مۆدێلی کرێدیتی ٠.٥٢٣٨ و کێشی تەکنیکی ٠.٤٧٦٢ دەبێت و پێشبینیی تێکەڵ ٠.٠٦٦٧٪ە.",
+      "هەنگاوی ٥، هەڵسەنگاندن: R²ی دەرەوەی نموونەی مۆدێلی کرێدیتی ٤.٧٦٪ و مۆدێلی تەکنیکی -٤.٧٦٪ە؛ واتە مۆدێلی تەکنیکی تەنها لە تێکڕای مێژوویی خراپتر بووە. ئەگەر MSEی مۆدێلی تێکەڵ ١٩.٥ بێت (گریمانەیی)، R²ەکەی ٧.١٤٪ دەبێت؛ تێکەڵکردن لە هەردوو مۆدێلی تاک باشترە، هەمان ئەو ئەلگۆیە کە راپاچ و هاوکاران ڕاپۆرتیان کرد."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "R²ی دەرەوەی نموونەی ئەرێنی بەڵام بچووک باوە و ناجێگیریی هاوکۆلکەکان، کە وێڵش و گۆیاڵ هۆشدارییان دا، دەتوانێت لە ماوەی داهاتوودا سوودەکە لەناو ببات.",
+      "«مۆدێلی زیرەکی دەستکرد فاڵگرەوە نییە؛ دابەشبوونێکی ئەگەرییە بە ئاوازێکی دڵنیا. مەترسی لەو شوێنەوە دەست پێدەکات کە ئاوازەکە بە ئەگەر تێبگەین.» — ئومێد دەباغچی مکری",
+      "گۆڕانەکانی سپڕێدی کرێدیتی نابێت تەنها بۆ مەترسیی کەوتنەخوارەوە بگەڕێندرێتەوە؛ کالین-دوفرسێن و هاوکاران نیشانیان دا بەشێکی گەورەی لە هۆکاری هاوبەشی خستنەڕوو و داواکارییەوە دێت کە گۆڕاوەکانی مەترسیی کرێدیتی ڕوونی ناکەنەوە.",
+      "پێشبینییەکان و MSEکان گریمانەیین و تەنها میکانیزمی تێکەڵکردن نیشان دەدەن. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئایا هەر مۆدێلێک تەنها بە داتاکانی بەردەست لە کاتی پێشبینیکردندا مەزەندە کراوە؟",
+    "ئایا R²ی دەرەوەی نموونە بەراورد بە تێکڕای مێژوویی ڕاپۆرت کراوە؟",
+    "ئایا کێشەکانی تێکەڵکردن لە هەڵەی ڕابردوو بەدەست هاتوون، نەک لە ئەنجامی ماوەی هەڵسەنگاندن؟",
+    "ئایا ئاماژەی کرێدیتی بۆ بەشی کەوتنەخوارەوە و سودی زیادە جیا کراوەتەوە؟",
+    "ئایا ئەنجامەکان لە ژێرنموونەکانی گەشە و پاشەکشەدا بە جیا لێکۆڵینەوەیان بۆ کراوە؟"
+   ],
+   "mistakes": [
+    "هەڵبژاردنی مۆدێل لەسەر بنەمای باشترین گونجان لەناو نموونەدا.",
+    "فڕێدانی مۆدێلی تەکنیکی تەنها لەبەر R²ی نەرێنی، لە کاتێکدا لەوانەیە لە تێکەڵکردندا بەهای زیادەی هەبێت.",
+    "یەکسان گریمانەکردنی ڕەفتاری مۆمێنتەم لە هەموو گروپەکانی پلەی کرێدیتی.",
+    "خوێندنەوەی هەر فراوانبوونێکی سپڕێد وەک بەرزبوونەوەی مەترسیی کەوتنەخوارەوە."
+   ],
+   "terms": [
+    [
+     "Out-of-Sample R²",
+     "یەک کەمکردنەوەی ڕێژەی MSEی مۆدێل بۆ MSEی تێکڕای مێژوویی؛ ئەرێنی واتە مۆدێل لە تێکڕا باشتر بووە."
+    ],
+    [
+     "Excess Bond Premium",
+     "بەشێکی سپڕێدی کرێدیتی کە دوای کەمکردنەوەی مەترسیی کەوتنەخوارەوەی چاوەڕوانکراو دەمێنێتەوە."
+    ],
+    [
+     "Forecast Combination",
+     "تێکڕای کێشراوی پێشبینیی چەند مۆدێلێک لە جیاتی پشت بەستن بە مۆدێلێکی تاک."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1652,5 +1824,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:16:46+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:16:51+00:00"
+  }
  }
 }

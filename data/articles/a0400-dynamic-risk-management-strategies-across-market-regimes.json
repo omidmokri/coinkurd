@@ -420,6 +420,176 @@
      "سیاستی که سرمایه‌گذاری در دارایی پرریسک را به نسبت فاصلهٔ ثروت فعلی از کف مجاز (درصدی از بیشینهٔ ثروت) محدود می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Dynamic Risk Management Strategies in Different Market Regimes",
+   "dek": "A theoretical and practical guide to adjusting risk size using three layers: volatility targeting, regime detection, and drawdown control, with calculations based on the VIX transition from 25.40 to 17.00 this week.",
+   "sections": [
+    {
+     "h": "Context: Rapid transition from a high-stress to a calm regime in two weeks",
+     "t": [
+      "The U.S. stock market experienced two completely different regimes in the past month. According to Terfis, the S&P 500 fell 11.6% from its October 6 peak to November 20, and as reported by a U.S. financial media outlet, the VIX reached nearly 36 on November 20 and closed at about 26 on December 10; a level at the 93.8th percentile of the past year and significantly higher than the 12-month average of about 18.5.",
+      "FRED data shows the VIX moved from 25.40 on December 15 to 17.00 on December 21, and the site recorded its one-week change at -30.92% and its one-month change at -52.63%; meanwhile, the S&P 500 closed at 7349.16 with a weekly change of 5.22%. CBOE also reported that the one-month SPX skew returned from the 90th percentile to the 57th percentile, meaning investors have liquidated their hedges.",
+      "The 10-year U.S. Treasury yield is also at 5.02%; meaning the low-risk alternative to volatile assets offers a significant nominal return. The question of this article is how risk size should be adjusted with these regime shifts."
+     ]
+    },
+    {
+     "h": "Concept: Constant risk, not constant position",
+     "t": [
+      "Dynamic Risk Management means position size is a function of the instantaneous risk estimate, not a fixed number. Its simplest form is Volatility Targeting: the asset weight equals the ratio of the target volatility to the forecasted volatility, so as volatility rises, the position shrinks and the dollar risk remains approximately constant.",
+      "The second layer is regime detection. Hamilton (1989), with a Markov-switching model, showed that economic series sometimes undergo discrete and latent shifts that can be inferred from data. In the financial market, a high-stress regime is usually associated with higher volatility and higher correlation between assets.",
+      "The third layer is drawdown control: a ceiling for the distance of the account value from its previous maximum. Together, these three layers make the risk size sensitive to both the market state and the account's own status."
+     ]
+    },
+    {
+     "h": "Research evidence: Reducing risk in high volatility has improved the Sharpe ratio",
+     "t": [
+      "Moreira and Muir (2017, Journal of Finance) showed that portfolios that take less risk in high volatility produce higher alpha and a higher Sharpe ratio. Their explanation is that the change in factor volatility is not compensated by a proportional change in expected returns; therefore, volatility timing improves the return per unit of risk.",
+      "Harvey et al. (2018, Journal of Portfolio Management), with an annual target volatility of 10%, found that volatility scaling for risky assets like stocks and credit increases the Sharpe ratio and reduces the probability of extreme returns; in one of their results, the Sharpe ratio increased from 0.40 to a range of 0.48 to 0.51.",
+      "Ang and Bekaert (2002, Review of Financial Studies) showed that stock market correlations increase in high-volatility bear markets, but international diversification remains valuable. The important point for today: the cost of ignoring regimes for an all-equity portfolio is small, but it becomes larger when a risk-free asset is available.",
+      "Grossman and Zhou (1993), for an investor who does not want to lose more than a fixed percentage of their maximum wealth, showed that the optimal policy is to invest in the risky asset in proportion to the \"surplus,\" i.e., the distance of current wealth from the allowed floor."
+     ]
+    },
+    {
+     "h": "Analytical framework: Three layers for dynamic risk adjustment",
+     "t": [
+      "Regime layer: Define a simple regime indicator, for example, VIX versus its 12-month average (about 18.5) and the option skew percentile. Shift the regime with a multi-day confirmation so as not to move with every one-day jump.",
+      "Volatility layer: Set the weight equal to the target volatility divided by the forecasted volatility; for a stock index, the VIX is a forward-looking estimate of short-term future volatility.",
+      "Drawdown layer: Set a floor for the account value relative to its maximum and limit the position proportional to the surplus above this floor; the final position is the minimum of the layers' outputs.",
+      "Alternative layer: When the 10-year yield is at 5.02%, the reduced-risk portion goes to a low-risk asset that itself has a return; this is the condition under which Ang and Bekaert consider the cost of ignoring the regime to be higher."
+     ]
+    },
+    {
+     "h": "Example using today's data: Position size at VIX 25.40 and 17.00",
+     "t": [
+      "Step 1, Volatility layer: For a hypothetical $100,000 account with an annual target volatility of 10%, on December 15 with VIX at 25.40, the position in the index is 100,000 × 10 ÷ 25.40, which is about $39,370, and on December 21 with VIX at 17.00, it is about $58,824; meaning 49.41% larger, while the VIX has dropped about 33.07%.",
+      "Step 2, Constant daily risk: The implied daily standard deviation is VIX divided by the square root of 252 (about 15.8745); i.e., 1.600% at VIX 25.40 and 1.071% at 17.00. The risk of one daily standard deviation in both cases is 39,370 × 1.6 ÷ 100, which is $629.92, and 58,824 × 1.071 ÷ 100, which is $630.0; the position has changed but the dollar risk has remained approximately constant.",
+      "Step 3, Peak stress: With VIX near 36 on November 20, the same rule would limit the position to 100,000 × 10 ÷ 36, which is about $27,778; the same period when the index moved 11.6% away from its record.",
+      "Step 4, Regime layer: The ratio of today's VIX to the 12-month average is 17.00 ÷ 18.5, which is 0.919; so the current regime in this simple definition is \"calm,\" but only with one week of data; the multi-day confirmation rule must still be observed.",
+      "Step 5, Drawdown layer: Assume the account maximum is $100,000, the allowed floor is 90% of it, i.e., $90,000, the hypothetical current value is $96,000, and the hypothetical multiplier is 5. The surplus is 96,000 − 90,000, which is $6,000, and the position ceiling is 6,000 × 5, which is $30,000. The minimum of the two layers, i.e., $30,000 versus $58,824, is the final position size."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Implied volatility is not a perfect forecast; a sudden jump in VIX from a low level can occur before the position is reduced. Volatility targeting does not eliminate gap risk and only limits its size.",
+      "Frequent rebalancing has transaction costs. If the weight changes with every small VIX change, part of the Sharpe ratio improvement reported by research is lost in commissions and slippage; pre-determine the change threshold and rebalancing time interval.",
+      "The regime label is identified with a lag, and historical results do not guarantee the next regime; this framework is a method for measuring and limiting risk, not for predicting market direction. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "You have determined the annual target volatility before entering.",
+    "For each asset, you have specified the source of the volatility estimate (implied or historical).",
+    "You have written down the regime definition and the multi-day confirmation rule.",
+    "You have determined the drawdown floor and its multiplier based on the account maximum.",
+    "You have set a minimum weight change threshold for rebalancing to control costs."
+   ],
+   "mistakes": [
+    "Keeping the position size constant while volatility has multiplied.",
+    "Increasing the position size with only one day of VIX drop, without regime confirmation.",
+    "Ignoring the return of the low-risk asset when reducing risk.",
+    "Assuming that volatility targeting prevents gap risk."
+   ],
+   "terms": [
+    [
+     "Volatility Targeting",
+     "Adjusting the asset weight in proportion to the target volatility to the forecasted volatility, so that the portfolio risk remains approximately constant over time."
+    ],
+    [
+     "Regime Switching",
+     "A model in which return parameters, such as mean and volatility, shift between several discrete and latent states."
+    ],
+    [
+     "Drawdown Control",
+     "A policy that limits investment in a risky asset in proportion to the distance of current wealth from an allowed floor (a percentage of maximum wealth)."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی بەڕێوەبردنی مەترسیی پویا لە ڕژێمە جیاوازەکانی بازاڕدا",
+   "dek": "ڕێنمایی تیۆری و کردەیی بۆ ڕێکخستنی قەبارەی مەترسی بە سێ چینی ئامانجگرتنی هەڵبەز و دابەز، دیاریکردنی ڕژێم و کۆنترۆڵکردنی دابەزینی سەرمایە، لەگەڵ ئەنجامدانی ژمێریاری لەسەر گۆڕانی VIX لە 25.40 بۆ 17.00 لەم هەفتەیەدا.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: گواستنەوەی خێرا لە ڕژێمی پڕکێشە بۆ ڕژێمی ئارام لە ماوەی دوو هەفتەدا",
+     "t": [
+      "بازاڕی پشکەکانی ئەمریکا لە مانگی ڕابردوودا دوو ڕژێمی تەواو جیاوازی ئەزموون کرد. بەپێی ڕاپۆرتی ترفیس، S&P 500 لە تۆمارەکەی 6ی ئۆکتۆبەرەوە تا 20ی نۆڤەمبەر 11.6 لەسەد دابەزی و بەپێی ڕاپۆرتی دەزگایەکی دارایی ئەمریکی، VIX لە 20ی نۆڤەمبەر گەیشتە نزیکەی 36 و لە 10ی دیسەمبەردا لە دەوروبەری 26 داخرا؛ ئاستێک کە دەکەوێتە سەدەی 93.8ی ساڵی ڕابردوو و زۆر بەرزترە لە تێکڕای 12 مانگەی کە نزیکەی 18.5ە.",
+      "داتاکانی FRED نیشانی دەدەن کە VIX لە 25.40 لە 15ی دیسەمبەر گەیشتە 17.00 لە 21ی دیسەمبەر و ماڵپەڕەکە گۆڕانکاریی هەفتانەکەی بە -30.92 لەسەد و مانگانەکەی بە -52.63 لەسەد تۆمار کردووە؛ هاوکات S&P 500 لەسەر 7349.16 و بە گۆڕانکاریی هەفتانەی 5.22 لەسەد داخرا. سی‌بی‌او‌ای (CBOE)یش ڕایگەیاند کە چەمانەوەی (skewness) مانگانەی SPX لە سەدەی 90 گەڕایەوە بۆ سەدەی 57، واتە وەبەرهێنەران پۆشەرەکانی خۆیان نقد کردووە.",
+      "سوودی 10 ساڵەی ئەمریکاش لەسەر 5.02 لەسەد وەستاوە؛ واتە جێگرەوەی کەم-مەترسی بۆ داراییە پڕ-هەڵبەز و دابەزەکان، سوودێکی ناوی (nominal) بەرچاوی هەیە. پرسیاری ئەم وتارە ئەوەیە کە قەبارەی مەترسی چۆن دەبێت لەگەڵ ئەم گۆڕانکارییەی ڕژێمەکاندا ڕێکبخرێت."
+     ]
+    },
+    {
+     "h": "چەمک: مەترسیی جێگیر، نەک پێگەی جێگیر",
+     "t": [
+      "بەڕێوەبردنی مەترسیی پویا (Dynamic Risk Management) واتە قەبارەی پێگە (position) کاردانەوەیەک بێت بۆ خەمڵاندنی لەحزەیی مەترسی، نەک ژمارەیەکی جێگیر. سادەترین شێوەی بریتییە لە ئامانجگرتنی هەڵبەز و دابەز (Volatility Targeting): کێشی دارایی یەکسانە بە ڕێژەی هەڵبەز و دابەزی ئامانج بۆ هەڵبەز و دابەزی پێشبینیکراو، کەواتە بە بەرزبوونەوەی هەڵبەز و دابەز، پێگە بچووک دەبێتەوە و مەترسیی دۆلاری بە نزیکەیی جێگیر دەمێنێتەوە.",
+      "چینی دووەم، دیاریکردنی ڕژێم (Regime)ە. هامیڵتۆن (1989) بە مۆدێلی گۆڕانی ڕژێمی مارکۆفی نیشانی دا کە زنجیرە ئابوورییەکان هەندێک جار تووشی گواستنەوەی پچڕپچڕ و نادیار دەبن کە دەکرێت لە داتاکانەوە هەڵیانێنجین. لە بازاڕی داراییدا، ڕژێمی پڕکێشە بەزۆری لەگەڵ هەڵبەز و دابەزی بەرزتر و پەیوەندیی زیاتر لەنێوان داراییەکاندا دەردەکەوێت.",
+      "چینی سێیەم، کۆنترۆڵکردنی دابەزینی سەرمایەیە: سەقفێک بۆ مەودای بەهای هەژمار لە بەرزترین ئاستی پێشووی. ئەم سێ چینە پێکەوە، قەبارەی مەترسی هەم بۆ دۆخی بازاڕ و هەم بۆ دۆخی خودی هەژمارەکە هەستیار دەکەن."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: کەمکردنەوەی مەترسی لە هەڵبەز و دابەزی بەرزدا، ڕێژەی شارپی باشتر کردووە",
+     "t": [
+      "مۆریرا و مویر (2017، Journal of Finance) نیشانیان دا ئەو سەبەتانەی کە لە هەڵبەز و دابەزی بەرزدا مەترسیی کەمتر هەڵدەگرن، ئەلفای گەورە و ڕێژەی شارپی بەرزتر بەرهەم دەهێنن. ڕوونکردنەوەکەیان ئەوەیە کە گۆڕانی هەڵبەز و دابەزی فاکتەرەکان بە گۆڕانێکی گونجاو لە سوودی چاوەڕوانکراودا قەرەبوو ناکرێتەوە؛ بۆیە کاتدانانی هەڵبەز و دابەز، سوود لە بەرامبەر مەترسی باشتر دەکات.",
+      "هارڤی و هاوکارانی (2018، Journal of Portfolio Management) بە هەڵبەز و دابەزی ئامانجی ساڵانەی 10 لەسەد بۆیان دەرکەوت کە پێوانەکردنی هەڵبەز و دابەز بۆ داراییە پڕ-مەترسییەکان وەک پشک و قەرز، ڕێژەی شارپ بەرز دەکاتەوە و ئەگەری سوودە سنوورییەکان کەم دەکاتەوە؛ لە یەکێک لە ئەنجامەکانیاندا ڕێژەی شارپ لە 0.40 گەیشتە مەودای 0.48 بۆ 0.51.",
+      "ئەنگ و بەکەرت (2002، Review of Financial Studies) نیشانیان دا کە پەیوەندیی بازاڕەکانی پشک لە بازاڕە دابەزیوە پڕ-هەڵبەز و دابەزەکاندا زیاد دەکات، بەڵام هەمەجۆرکردنی نێودەوڵەتی هێشتا بەنرخە. خاڵی گرنگ بۆ ئەمڕۆ: تێچووی پشتگوێخستنی ڕژێمەکان بۆ سەبەتەی تەواو-پشک بچووکە، بەڵام کاتێک دارایی بێ-مەترسی لەبەردەستدا بێت، گەورەتر دەبێت.",
+      "گرۆسمان و ژۆ (1993) بۆ ئەو وەبەرهێنەرەی نایەوێت زیاتر لە ڕێژەیەکی جێگیری سەروەتەکەی لەدەست بدات، نیشانیان دا کە سیاسەتی ئۆپتیماڵ، وەبەرهێنانە لە دارایی پڕ-مەترسی بە ڕێژەی «زیادە» واتە مەودای سەروەتی ئێستا لە کەفی ڕێگەپێدراو."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ چین بۆ ڕێکخستنی پویای مەترسی",
+     "t": [
+      "چینی ڕژێم: پێوەرێکی سادەی ڕژێم دیاری بکەن، بۆ نموونە VIX بەرامبەر تێکڕای 12 مانگەی (نزیکەی 18.5) و سەدەی چەمانەوەی بژاردەی کڕین و فرۆشتن. ڕژێمەکە بە پشتڕاستکردنەوەی چەند ڕۆژە بگۆڕن تا بە هەر بازدانێکی یەک-ڕۆژە تووشی گۆڕان نەبن.",
+      "چینی هەڵبەز و دابەز: کێشەکە یەکسان بکەن بە هەڵبەز و دابەزی ئامانج دابەشکردن بەسەر هەڵبەز و دابەزی پێشبینیکراو؛ بۆ پێوەری پشک، VIX خەمڵاندنێکی ئایندەبینانەیە لە هەڵبەز و دابەزی کورتخایەنی داهاتوو.",
+      "چینی دابەزینی سەرمایە: کەفێک بۆ بەهای هەژمار بەراورد بە بەرزترین ئاستی دیاری بکەن و پێگەکە بەپێی زیادەی سەرووی ئەم کەفە سنووردار بکەن؛ پێگەی کۆتایی، بچووکترینی دەرەنجامی چینەکانە.",
+      "چینی جێگرەوە: کاتێک سوودی 10 ساڵە لەسەر 5.02 لەسەد بێت، بەشە کەمکراوەکەی مەترسی دەچێتە سەر داراییەکی کەم-مەترسی کە خۆی سوودی هەیە؛ ئەمە هەمان ئەو دۆخەیە کە ئەنگ و بەکەرت تێیدا تێچووی پشتگوێخستنی ڕژێم بە گەورەتر دەزانن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: قەبارەی پێگە لە VIX بەرامبەر 25.40 و 17.00",
+     "t": [
+      "هەنگاوی 1، چینی هەڵبەز و دابەز: بۆ هەژماری خەیاڵی 100,000 دۆلاری بە هەڵبەز و دابەزی ئامانجی ساڵانەی 10 لەسەد، لە 15ی دیسەمبەر بە VIX بەرامبەر 25.40 پێگە لە پێوەرەکەدا 100,000 × 10 ÷ 25.40 واتە نزیکەی 39370 دۆلار و لە 21ی دیسەمبەر بە VIX بەرامبەر 17.00 نزیکەی 58824 دۆلارە؛ واتە 49.41 لەسەد گەورەتر، لە کاتێکدا VIX نزیکەی 33.07 لەسەد دابەزیوە.",
+      "هەنگاوی 2، مەترسیی ڕۆژانەی جێگیر: لادانی پێوانەیی ڕۆژانەی تێگەیشتوو یەکسانە بە VIX دابەشکردن بەسەر ڕەگی دووجای 252 (نزیکەی 15.8745)؛ واتە 1.600 لەسەد لە VIX بەرامبەر 25.40 و 1.071 لەسەد لە 17.00. مەترسیی یەک لادانی پێوانەیی ڕۆژانە لە دوو دۆخەکەدا 39370 × 1.6 ÷ 100 واتە 629.92 دۆلار و 58824 × 1.071 ÷ 100 واتە 630.0 دۆلارە؛ پێگە گۆڕاوە بەڵام مەترسیی دۆلاری بە نزیکەیی جێگیر ماوەتەوە.",
+      "هەنگاوی 3، لووتکەی کێشە: بە VIX نزیکەی 36 لە 20ی نۆڤەمبەر، هەمان بنەما پێگەکەی بۆ 100,000 × 10 ÷ 36 واتە نزیکەی 27778 دۆلار سنووردار دەکرد؛ هەمان ئەو ماوەیەی کە پێوەرەکە 11.6 لەسەد لە تۆمارەکەی دوورکەوتەوە.",
+      "هەنگاوی 4، چینی ڕژێم: ڕێژەی VIXی ئەمڕۆ بۆ تێکڕای 12 مانگە 17.00 ÷ 18.5 واتە 0.919ە؛ کەواتە ڕژێمی ئێستا لەم پێناسە سادەیەدا «ئارام»ە، بەڵام تەنها بە یەک هەفتە داتا؛ بنەمای پشتڕاستکردنەوەی چەند ڕۆژە هێشتا دەبێت ڕەچاو بکرێت.",
+      "هەنگاوی 5، چینی دابەزینی سەرمایە: گریمانە بکەن بەرزترین ئاستی هەژمار 100,000 دۆلار، کەفی ڕێگەپێدراو 90 لەسەدی واتە 90,000 دۆلار، بەهای ئێستای خەیاڵی 96,000 دۆلار و کۆێفیسیێنتی خەیاڵی 5 بێت. زیادە 96,000 − 90,000 واتە 6000 دۆلار و سەقفی پێگە 6000 × 5 واتە 30000 دۆلارە. بچووکترینی دوو چینەکە، واتە 30000 دۆلار بەرامبەر 58824 دۆلار، قەبارەی کۆتایی پێگەکەیە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بین",
+     "t": [
+      "هەڵبەز و دابەزی تێگەیشتوو پێشبینییەکی تەواو نییە؛ بازدانی لەناکاوی VIX لە ئاستی نزمەوە دەکرێت پێش بچووکبوونەوەی پێگە ڕوو بدات. ئامانجگرتنی هەڵبەز و دابەز زیانی کەلێنی نرخ (price gap) ناهێڵێت و تەنها قەبارەکەی سنووردارتر دەکات.",
+      "دووبارە ڕێکخستنەوەی زۆر تێچووی مامەڵەی هەیە. ئەگەر کێشەکە بە هەر گۆڕانێکی بچووکی VIX بگۆڕێت، بەشێک لە باشبوونی ڕێژەی شارپ کە توێژینەوەکان ڕاپۆرتیان کردووە، لە کرێ و خلیسکانی نرخدا لەدەست دەچێت؛ ئاستی گۆڕان و ماوەی کاتیی دووبارە ڕێکخستنەوە لەپێشەوە دیاری بکەن.",
+      "نیشانەی ڕژێم بە دواکەوتنەوە دەناسرێت و ئەنجامە مێژووییەکان سەبارەت بە ڕژێمی داهاتوو گەرەنتی نادەن؛ ئەم چوارچێوەیە ڕێگەیەکە بۆ پێوانەکردن و سنووردارکردنی مەترسی، نەک پێشبینیکردنی ئاراستەی بازاڕ. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "هەڵبەز و دابەزی ئامانجی ساڵانەتان پێش چوونەژوورەوە دیاری کردووە.",
+    "بۆ هەر داراییەک، سەرچاوەی خەمڵاندنی هەڵبەز و دابەز (تێگەیشتوو یان مێژوویی)تان دیاری کردووە.",
+    "پێناسەی ڕژێم و بنەمای پشتڕاستکردنەوەی چەند ڕۆژەتان نووسیوە.",
+    "کەفی دابەزینی سەرمایە و کۆێفیسیێنتەکەی بەپێی بەرزترین ئاستی هەژمار دیاری کردووە.",
+    "ئاستی کەمترین گۆڕانی کێش بۆ دووبارە ڕێکخستنەوەتان بۆ کۆنترۆڵکردنی تێچوو داناوە."
+   ],
+   "mistakes": [
+    "جێگیر ڕاگرتنی قەبارەی پێگە لە کاتێکدا هەڵبەز و دابەز چەند هێندە بووە.",
+    "گەورەکردنی پێگە تەنها بە یەک ڕۆژ دابەزینی VIX، بەبێ پشتڕاستکردنەوەی ڕژێم.",
+    "پشتگوێخستنی سوودی دارایی کەم-مەترسی لە کاتی کەمکردنەوەی مەترسیدا.",
+    "گریمانەی ئەوەی کە ئامانجگرتنی هەڵبەز و دابەز ڕێگری لە کەلێنی نرخ دەکات."
+   ],
+   "terms": [
+    [
+     "Volatility Targeting",
+     "ڕێکخستنی کێشی دارایی بە ڕێژەی هەڵبەز و دابەزی ئامانج بۆ هەڵبەز و دابەزی پێشبینیکراو، تا مەترسیی سەبەتەکە بە درێژایی کات بە نزیکەیی جێگیر بمێنێتەوە."
+    ],
+    [
+     "Regime Switching",
+     "مۆدێلێک کە تێیدا پارامەترەکانی سوود، وەک تێکڕا و هەڵبەز و دابەز، لەنێوان چەند دۆخێکی پچڕپچڕ و نادیاردا دەگوازرێنەوە."
+    ],
+    [
+     "Drawdown Control",
+     "سیاسەتێک کە وەبەرهێنان لە دارایی پڕ-مەترسی بە ڕێژەی مەودای سەروەتی ئێستا لە کەفی ڕێگەپێدراو (ڕێژەیەک لە بەرزترین سەروەت) سنووردار دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2154,5 +2324,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:20+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:26+00:00"
+  }
  }
 }

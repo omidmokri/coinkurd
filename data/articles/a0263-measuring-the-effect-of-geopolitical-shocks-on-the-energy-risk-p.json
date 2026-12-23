@@ -418,6 +418,190 @@
      "ظرفیت تولیدی که در کوتاه‌مدت قابل به‌کارگیری است و ضربه‌گیر بازار در برابر اختلال عرضه به شمار می‌رود."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring the impact of geopolitical shocks on the energy risk premium",
+   "dek": "A tutorial on quantifying the geopolitical risk premium in oil using four complementary tools: price event studies, the term structure of futures contracts, the Brent-WTI spread, and the ratio of spare capacity to flow at risk; based on data from the tanker attacks in December 2026.",
+   "sections": [
+    {
+     "h": "Context: Tanker attacks and the weekly Brent surge",
+     "t": [
+      "According to Nation Thailand, Brent rose 6.2% in the week ending December 18, closing at $90.02, after touching a four-month low of $82.61 on December 15; at least eight tankers were targeted within a 24-hour period, six of which were carrying crude oil. According to the site's data, Brent closed at $93.9 on December 22, with a daily gain of 3.63%, a weekly gain of 12.9%, and a one-year gain of 55.28%.",
+      "The International Energy Agency (IEA) Oil Market Report on December 11 stated that the flow through the Strait of Hormuz was approximately stable at 11.8 million barrels per day, Persian Gulf oil exports were nearly 1 million barrels lower at 17.8 million barrels per day, and OPEC+ effective spare capacity was only 0.55 million barrels per day. The same report recorded a 38-million-barrel drop in global observed inventories in November.",
+      "Meanwhile, natural gas followed a different path than oil in the site's data, at $3.579 with a weekly change of -7.09%; a sign that this week's shock is primarily related to seaborne crude oil, rather than the entire energy complex."
+     ]
+    },
+    {
+     "h": "Concept: What is the geopolitical risk premium and where does it come from?",
+     "t": [
+      "The energy Geopolitical Risk Premium is the portion of the price that stems not from current supply and demand, but from the probability of future disruption. Two mechanisms create it: Precautionary Demand, which is the tendency of buyers to hold more inventory when uncertainty about future supply rises, and the risk compensation that investors demand for accepting the tail risk of a disruption scenario.",
+      "The main measurement problem is decomposition. An increase in oil prices may stem from a supply shock, an aggregate demand shock, or an oil-market-specific demand shock, each having a different effect. The geopolitical premium mostly falls into the third category and into \"news\" regarding future supply, not necessarily actual production cuts.",
+      "“Markets fear war, but they fear ambiguity more; they digest clear bad news faster than murky news.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: The GPR index, precautionary demand, and the role of spare capacity",
+     "t": [
+      "Caldara and Iacoviello (2022, American Economic Review) constructed a news-based index of geopolitical events and risks and showed that higher geopolitical risk is a precursor to lower investment and employment and is associated with a higher probability of disaster and greater downside risk. This index is a natural independent variable for premium regression.",
+      "Kilian (2009) showed that oil price shocks are not identical and the composition of shocks explains why the relationship between macroeconomic variables and oil prices is unstable. Alquist and Kilian (2010) added that rising uncertainty increases precautionary demand and immediately raises the spot price; a negative futures contract spread can be considered an indicator of price volatility caused by precautionary demand.",
+      "Känzig (2021, American Economic Review), by identifying high-frequency \"supply news\" shocks around OPEC announcements, showed that negative news immediately raises oil prices, production gradually decreases, and inventories increase. Kilian and Murphy (2014) identified the speculative component using inventory data; therefore, inventory is the benchmark for testing.",
+      "Pierru, Smith, and Zamrik (2018) estimated that OPEC's use of spare capacity reduced price volatility, perhaps by half. Therefore, the thinner the spare capacity buffer, the larger the premium expected to be created by the same geopolitical news."
+     ]
+    },
+    {
+     "h": "Analytical framework: Four metrics for the geopolitical premium",
+     "t": [
+      "Event study: Measure the cumulative return from the last price before the event to the end of the event window and place the return of the broader energy market (e.g., gas) alongside it as a control.",
+      "Term structure: Track the spread of the near contract minus the next contract; a tightening of backwardation, assuming other factors are constant, is a sign of precautionary demand.",
+      "Regional spread: Brent is the benchmark for seaborne oil and WTI is the domestic US benchmark; the change in the spread between these two is an approximation of the premium for maritime routes.",
+      "Supply buffer: Construct the ratio of effective spare capacity to flow at risk; this ratio measures the sensitivity of the premium to any news.",
+      "Inventory test: If the price rises and inventory also increases, the share of precautionary demand is higher; if inventory decreases, it is likely that an actual supply loss is also involved."
+     ]
+    },
+    {
+     "h": "Example based on today's data: Brent from $82.61 to $93.9",
+     "t": [
+      "Event study: From the low of $82.61 on December 15 to $90.02 on December 18, the return is 8.97%, and up to the close of $93.9 on December 22, it is 13.67%; in the same week, natural gas changed by -7.09%, so this movement is specific to oil.",
+      "WTI term structure: On December 21, the January contract was $81.58 and February was $81.09; a spread of $0.49 or 0.60% backwardation, which is consistent with the Alquist and Kilian reading for precautionary demand.",
+      "Brent-WTI spread: The December 21 close for Brent is obtained from the site's data at $90.61, and its spread with January WTI is $9.03; on December 18, this spread was $8.77. The $0.26 increase is consistent with a higher premium for seaborne oil.",
+      "Supply buffer: The effective spare capacity of 0.55 million barrels per day is only 4.66% of the 11.8 million barrels per day flow through Hormuz; a very thin buffer against any disruption.",
+      "Implied probability: If we assume the $82.61 low is the \"tension-free\" price, the premium is $11.29 or 12.02% of the price. With a hypothetical disruption scenario of $150, this premium is equivalent to an implied probability of 16.75% for that scenario; a figure that only shows the pricing logic, not a forecast."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The baseline is subjective: The $82.61 low itself may contain a premium or a discount; any change in the baseline shifts the implied probability significantly. Report the result for several baselines.",
+      "Incomplete decomposition: The 38-million-barrel drop in inventories in November means part of the surge may be actual supply loss, not a premium; according to Känzig, precautionary demand is usually accompanied by an increase in inventory.",
+      "Data asynchronicity: The site's Brent price is from Yahoo and the news settlement price is from the exchange, and the closing times differ; interpret differences of a few tens of cents with caution. The spot WTI price in the FRED series is also recorded at $77.73 on December 15, which has a noticeable gap with the futures contract price in the news; do not mix spot and futures.",
+      "The purpose of these metrics is to measure price components, not to forecast the path of oil or recommend positioning. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have pre-defined the pre-event price and the event window.",
+    "I have measured a control asset (such as gas or a stock index) alongside oil.",
+    "I have recorded the spread of the near and next contracts.",
+    "I have compared the Brent-WTI spread before and after the event.",
+    "I have calculated the ratio of spare capacity to flow at risk.",
+    "I have examined the change in inventories to decompose the premium from supply loss."
+   ],
+   "mistakes": [
+    "Attributing the entire price increase to geopolitical risk without decomposing the shocks.",
+    "Using a single baseline and reporting the implied probability as a definitive number.",
+    "Ignoring spare capacity when comparing today's shocks with the past.",
+    "Comparing prices with different closing times and sources without adjustment."
+   ],
+   "terms": [
+    [
+     "Geopolitical Risk Index",
+     "The Caldara and Iacoviello news-based index for measuring geopolitical events and threats."
+    ],
+    [
+     "Precautionary Demand",
+     "Additional demand for holding oil due to uncertainty about future supply, which immediately raises the spot price."
+    ],
+    [
+     "Backwardation",
+     "A situation where the near contract is more expensive than the further contract; usually a sign of current scarcity or precautionary demand."
+    ],
+    [
+     "Effective Spare Capacity",
+     "Production capacity that can be deployed in the short term and serves as a market buffer against supply disruption."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی کاریگەریی شۆکە جیۆپۆلیتیکییەکان لەسەر پریمیمی مەترسیی وزە",
+   "dek": "فێرکاریی چەندێتی‌کردنی پریمیمی مەترسیی جیۆپۆلیتیکی لە نەوتدا بە چوار ئامێری تەواوکەر: لێکۆڵینەوەی ڕووداوەکانی نرخ، پێکهاتەی کاتیی گرێبەستە داهاتووەکان، جیاوازیی نێوان برێنت و WTI، و ڕێژەی توانای زیادە بۆ سەر ئەو بڕە نەوتەی لە مەترسیدایە؛ لەسەر بنەمای داتای هێرشەکان بۆ سەر کەشتییە نەوتهەڵگرەکان لە کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: هێرشەکان بۆ سەر کەشتییە نەوتهەڵگرەکان و بەرزبوونەوەی هەفتانەی برێنت",
+     "t": [
+      "بەپێی ڕاپۆرتی Nation Thailand، برێنت لەو هەفتەیەی کۆتایی هات بە 18ی کانوونی یەکەم 6.2٪ بەرزبووەوە و لەسەر 90.02 دۆلار داخرا، لە کاتێکدا لە 15ی کانوونی یەکەمدا نزمترین ئاستی چوار مانگی بە 82.61 دۆلار تۆمار کردبوو؛ لە ماوەی 24 کاتژمێردا لانیکەم هەشت کەشتیی نەوتهەڵگر کرانە ئامانج کە شەشیان نەوتی خاویان هەڵگرتبوو. بەپێی داتای سایتەکە، برێنت لە 22ی کانوونی یەکەمدا لەسەر 93.9 دۆلار داخرا بە گەشەی ڕۆژانەی 3.63٪، هەفتانەی 12.9٪ و ساڵانەی 55.28٪.",
+      "ڕاپۆرتی مانگانەی بازاڕی نەوتی ئاژانسی نێودەوڵەتیی وزە (IEA) لە 11ی کانوونی یەکەمدا، ڕێژەی تێپەڕبوونی نەوت لە گەرووی هورمز بە نزیکەیی جێگیر و 11.8 ملیۆن بەرمیل لە ڕۆژێکدا دیاری کرد، هەناردەی نەوتی کەنداوی فارسیشی بە نزیکەی 1 ملیۆن بەرمیل کەمتر و 17.8 ملیۆن بەرمیل لە ڕۆژێکدا، و توانای زیادەی کاریگەری ئۆپێک پڵەسی بە تەنیا 0.55 ملیۆن بەرمیل لە ڕۆژێکدا دانا. هەمان ڕاپۆرت دابەزینی 38 ملیۆن بەرمیلی لە یەدەگە جیهانییەکان لە مانگی تشرینی دووەمدا تۆمار کرد.",
+      "هاوکات گازی سروشتی لە داتای سایتەکەدا بە 3.579 دۆلار و گۆڕانی هەفتانەی -7.09٪ ڕێچکەیەکی پێچەوانەی نەوتی هەبوو؛ ئەمە نیشانەی ئەوەیە کە شۆکی ئەم هەفتەیە زیاتر پەیوەندی بە نەوتی خاوی دەریاییەوە هەیە، نەک بە کۆی کەرتی وزە."
+     ]
+    },
+    {
+     "h": "چەمک: پریمیمی مەترسیی جیۆپۆلیتیکی چییە و لە کوێوە دێت",
+     "t": [
+      "پریمیمی مەترسیی جیۆپۆلیتیکی وزە (Geopolitical Risk Premium) ئەو بەشەی نرخە کە نەک لە خستنەڕوو و داواکاریی ئێستا، بەڵکو لە ئەگەری تێکچوونی داهاتوو سەرچاوە دەگرێت. دوو میکانیزم دروستی دەکەن: داواکاریی خۆپارێزی (Precautionary Demand)، واتە ئارەزووی کڕیاران بۆ هەڵگرتنی یەدەگی زیاتر کاتێک نادڵنیایی لەسەر خستنەڕووی داهاتوو بەرز دەبێتەوە، و قەرەبووکردنەوەی ئەو مەترسییەی کە وەبەرهێنەران بۆ قبوڵکردنی ئەگەری زیان لە سیناریۆی تێکچووندا داوای دەکەن.",
+      "کێشەی سەرەکیی پێوانەکردن، جیاکردنەوەیە. بەرزبوونەوەی نرخی نەوت ڕەنگە لە شۆکی خستنەڕوو، شۆکی داواکاریی گشتی یان شۆکی داواکاریی تایبەت بە بازاڕی نەوتەوە بێت و هەر کامیان کاریگەریی جیاوازیان هەیە. پریمیمی جیۆپۆلیتیکی زیاتر لە دەستەی سێیەمدا و لە «هەواڵەکان»ی پەیوەست بە خستنەڕووی داهاتوو جێ دەگرێت، نەک بە مەرج لە کەمبوونەوەی ڕاستەقینەی بەرهەمهێناندا.",
+      "«بازاڕەکان لە جەنگ دەترسن، بەڵام لە ناڕوونی زیاتر؛ هەواڵی خراپی ڕوون زووتر لە هەواڵی ناڕوون هەرس دەکەن.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: پێوەرەی GPR، داواکاریی خۆپارێزی و ڕۆڵی توانای زیادە",
+     "t": [
+      "Caldara و Iacoviello (2022، American Economic Review) پێوەرێکی هەواڵ‌تەوەرەیان لە ڕووداو و مەترسییە جیۆپۆلیتیکییەکان دروست کرد و نیشانیان دا کە مەترسیی جیۆپۆلیتیکیی بەرزتر پێشەکیی وەبەرهێنان و هەلی کاری کەمترە و بە ئەگەری کارەساتی بەرزتر و مەترسیی دابەزینی گەورەترەوە پەیوەستە. ئەم پێوەرە گۆڕاوێکی سەربەخۆی سروشتییە بۆ ڕێگرێسیۆنی پریمیم.",
+      "Kilian (2009) نیشانی دا کە شۆکەکانی نرخی نەوت یەکسان نین و تێکەڵەی شۆکەکان ڕوونی دەکاتەوە بۆچی پەیوەندیی گۆڕاوە ماکرۆکان لەگەڵ نرخی نەوت ناجێگیرە. Alquist و Kilian (2010) زیادیان کرد کە بەرزبوونەوەی نادڵنیایی، داواکاریی خۆپارێزی بەرز دەکاتەوە و دەستبەجێ نرخی نەختینە بەرز دەکاتەوە؛ نێگەتیڤبوونی سپرێدی گرێبەستە داهاتووەکان دەکرێت وەک نیشانەی نوسانی نرخ کە لە داواکاریی خۆپارێزییەوە سەرچاوە دەگرێت، سەیر بکرێت.",
+      "Känzig (2021، American Economic Review) بە ناسینەوەی شۆکی «هەواڵی خستنەڕوو» لە دەوری ڕاگەیاندنەکانی ئۆپێک نیشانی دا کە هەواڵی نەرێنی دەستبەجێ نرخی نەوت بەرز دەکاتەوە، بەرهەمهێنان بەهێواشی کەم دەبێتەوە و یەدەگەکان زیاد دەکەن. Kilian و Murphy (2014) بەشی سپێکولاتیڤیان بە یارمەتیی داتای یەدەگەکان ناساندەوە؛ کەواتە یەدەگ پێوەری تاقیکردنەوەیە.",
+      "Pierru، Smith و Zamrik (2018) مەزەندەیان کرد کە بەکارهێنانی توانای زیادەی ئۆپێک نوسانی نرخی کەم کردووەتەوە، ڕەنگە تا نیوە. کەواتە هەرچەندە قەڵغانی توانای زیادە تەنک‌تر بێت، چاوەڕوان دەکرێت هەمان هەواڵی جیۆپۆلیتیکی پریمیمێکی گەورەتر دروست بکات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار پێوەر بۆ پریمیمی جیۆپۆلیتیکی",
+     "t": [
+      "لێکۆڵینەوەی ڕووداو: قازانجی کۆکراوە لە دوایین نرخ پێش ڕووداوەکە تا کۆتایی پەنجەرەی ڕووداوەکە بپێوە و قازانجی بازاڕی بەرفراوانتری وزە (بۆ نموونە گاز) وەک کۆنترۆڵ لە تەنیشتی دابنێ.",
+      "پێکهاتەی کاتی: سپرێدی گرێبەستی نزیک کەمکردنەوەی گرێبەستی داهاتوو بەدواداچوون بکە؛ توندبوونی باک‌وارداسیۆن بە گریمانەی جێگیربوونی هۆکارەکانی تر، نیشانەی داواکاریی خۆپارێزییە.",
+      "جیاوازیی ناوچەیی: برێنت پێوەری نەوتی دەریاییە و WTI پێوەری ناوخۆیی ئەمریکا؛ گۆڕانی جیاوازیی ئەم دووانە، مەزەندەیەکە بۆ پریمیمی ڕێڕەوە دەریاییەکان.",
+      "قەڵغانی خستنەڕوو: ڕێژەی توانای زیادەی کاریگەر بۆ سەر ئەو بڕە نەوتەی لە مەترسیدایە دروست بکە؛ ئەم ڕێژەیە هەستیاریی پریمیم بەرامبەر هەر هەواڵێک دەپێوێت.",
+      "تاقیکردنەوەی یەدەگ: ئەگەر نرخ بەرز ببێتەوە و یەدەگیش زیاد بکات، پشکی داواکاریی خۆپارێزی زیاترە؛ ئەگەر یەدەگ کەم ببێتەوە، ڕەنگە زیانی ڕاستەقینەی خستنەڕووش لە ئارادا بێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: برێنت لە 82.61 تا 93.9 دۆلار",
+     "t": [
+      "لێکۆڵینەوەی ڕووداو: لە نزمترین ئاستی 82.61 دۆلار لە 15ی کانوونی یەکەم تا 90.02 دۆلار لە 18ی کانوونی یەکەم، قازانج 8.97٪ بووە و تا داخستنی 93.9 دۆلار لە 22ی کانوونی یەکەم 13.67٪؛ لە هەمان هەفتەدا گازی سروشتی -7.09٪ گۆڕا، کەواتە ئەم جوڵەیە تایبەتە بە نەوت.",
+      "پێکهاتەی کاتیی WTI: لە 21ی کانوونی یەکەمدا گرێبەستی کانوونی دووەم 81.58 و شوبات 81.09 دۆلار بوو؛ سپرێدی 0.49 دۆلار یان 0.60٪ باک‌وارداسیۆن، کە لەگەڵ خوێندنەوەی Alquist و Kilian بۆ داواکاریی خۆپارێزی گونجاوە.",
+      "جیاوازیی برێنت و WTI: داخستنی 21ی کانوونی یەکەمی برێنت لە داتای سایتەکە 90.61 دۆلار بەدەست دێت و جیاوازییەکەی لەگەڵ WTIی کانوونی دووەم 9.03 دۆلارە؛ لە 18ی کانوونی یەکەمدا ئەم جیاوازییە 8.77 دۆلار بوو. بەرزبوونەوەی 0.26 دۆلاری لەگەڵ پریمیمی زیاتر بۆ نەوتی دەریایی هاوتەریبە.",
+      "قەڵغانی خستنەڕوو: توانای زیادەی کاریگەر 0.55 ملیۆن بەرمیل لە ڕۆژێکدا تەنیا 4.66٪ی تێپەڕبوونی 11.8 ملیۆن بەرمیلی هورمزە؛ قەڵغانێکی زۆر تەنک بەرامبەر هەر تێکچوونێک.",
+      "ئەگەری شاراوە: ئەگەر نزمترین ئاستی 82.61 دۆلار بە گریمانە نرخی «بێ گرژی» دابنێین، پریمیم 11.29 دۆلار یان 12.02٪ی نرخە. بە سیناریۆی تێکچوونی گریمانەیی 150 دۆلار، ئەم پریمیمە هاوتای ئەگەری شاراوەی 16.75٪ە بۆ ئەو سیناریۆیە؛ ژمارەیەک کە تەنیا لۆژیکی نرخ‌دانان نیشان دەدات، نەک پێشبینی."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "هێڵی بنەما هەڵبژێردراوە: نزمترین ئاستی 82.61 دۆلار خۆی ڕەنگە پریمیم یان داشکاندنی هەبێت؛ هەر گۆڕانێک لە هێڵی بنەما ئەگەری شاراوە بە توندی دەگۆڕێت. ئەنجامەکە بۆ چەند هێڵێکی بنەما ڕاپۆرت بکە.",
+      "جیاکردنەوەی ناتەواو: دابەزینی 38 ملیۆن بەرمیلی یەدەگەکان لە تشرینی دووەم واتە بەشێک لەو بەرزبوونەوەیە ڕەنگە زیانی ڕاستەقینەی خستنەڕوو بێت، نەک پریمیم؛ بەپێی Känzig، داواکاریی خۆپارێزی بەزۆری لەگەڵ زیادبوونی یەدەگدا دێت.",
+      "نەگونجانی کاتیی داتا: نرخی برێنتی سایتەکە لە Yahoo و نرخی یەکلاکردنەوەی هەواڵەکان لە بۆرسەیە و کاتی داخستن جیاوازە؛ جیاوازیی چەند دەیەیەک سەنت بە وریاییەوە لێک بدەرەوە. نرخی نەختینەی WTI لە زنجیرەی FREDیش لە 15ی کانوونی یەکەم 77.73 دۆلار تۆمار کراوە کە لەگەڵ نرخی گرێبەستە داهاتووەکان لە هەواڵەکاندا مەودایەکی بەرچاوی هەیە؛ نەختینە و داهاتوو تێکەڵ مەکە.",
+      "ئامانجی ئەم پێوەرانە پێوانەکردنی بەشەکانی نرخە، نەک پێشبینیی ڕێچکەی نەوت یان ڕاسپاردە بۆ پێگەی وەبەرهێنان. ئەم بابەتە فێرکارییە، ڕاسپاردەی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "نرخی پێش ڕووداو و پەنجەرەی ڕووداوم لەپێشەوە دیاری کردووە.",
+    "سامانێکی کۆنترۆڵ (وەک گاز یان پێوەرەی پشک) لە تەنیشت نەوتەوە پێوانە کردووە.",
+    "سپڕێدی گرێبەستە نزیک و داهاتووەکانم تۆمار کردووە.",
+    "جیاوازیی برێنت و WTIم پێش و دوای ڕووداوەکە بەراورد کردووە.",
+    "ڕێژەی توانای زیادە بۆ سەر ئەو بڕە نەوتەی لە مەترسیدایە حیساب کردووە.",
+    "گۆڕانی یەدەگەکانم بۆ جیاکردنەوەی پریمیم لە زیانی خستنەڕوو لێکۆڵینەوە لێ کردووە."
+   ],
+   "mistakes": [
+    "پاڵدانی کۆی بەرزبوونەوەی نرخ بۆ مەترسیی جیۆپۆلیتیکی بەبێ جیاکردنەوەی شۆکەکان.",
+    "بەکارهێنانی هێڵێکی بنەمای تاک و ڕاپۆرتکردنی ئەگەری شاراوە وەک ژمارەیەکی یەکلاکەرەوە.",
+    "پشتگوێخستنی توانای زیادە کاتی بەراوردکردنی شۆکەکانی ئەمڕۆ لەگەڵ ڕابردوو.",
+    "بەراوردکردنی نرخگەلێک بە کاتی داخستن و سەرچاوەی جیاواز بەبێ ڕێکخستن."
+   ],
+   "terms": [
+    [
+     "Geopolitical Risk Index",
+     "پێوەرەی هەواڵ‌تەوەرەی Caldara و Iacoviello بۆ پێوانەکردنی ڕووداو و هەڕەشە جیۆپۆلیتیکییەکان."
+    ],
+    [
+     "Precautionary Demand",
+     "داواکاریی زیادە بۆ هەڵگرتنی نەوت بەهۆی نادڵنیایی لەسەر خستنەڕووی داهاتوو کە نرخی نەختینە دەستبەجێ بەرز دەکاتەوە."
+    ],
+    [
+     "Backwardation",
+     "دۆخێک کە گرێبەستی نزیک گرانترە لە گرێبەستی دوورتر؛ بەزۆری نیشانەی کەمیی ئێستا یان داواکاریی خۆپارێزییە."
+    ],
+    [
+     "Effective Spare Capacity",
+     "توانای بەرهەمهێنان کە لە کورتخایەندا دەکرێت بەکار بهێنرێت و وەک قەڵغانی بازاڕ بەرامبەر تێکچوونی خستنەڕوو سەیر دەکرێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2142,5 +2326,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:11:52+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:00+00:00"
+  }
  }
 }

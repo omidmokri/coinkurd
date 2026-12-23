@@ -520,6 +520,190 @@
      "روش رایان جونز که افزودن هر واحد قرارداد را به رسیدن سود به پلهٔ دلاری دلتا وابسته می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Position sizing with a fixed dollar risk target versus account percentage: Impact on growth and drawdown",
+   "dek": "An educational guide on quantifying the difference between two position-sizing rules—fixed dollar risk and fixed percentage risk—and how each alters the account growth trajectory, drawdown depth, and probability of ruin; with step-by-step calculations using today's Bitcoin data.",
+   "sections": [
+    {
+     "h": "Context: The loss ceiling that shifted from percentage to fixed dollars",
+     "t": [
+      "Last week, one of the rule changes at a proprietary trading firm (Prop Firm) was directly related to the subject of this article: the daily loss limit at one of these firms changed from 3 percent of the \"account balance at the start of the day\" to a fixed 3 percent of the \"initial account size.\" In terms of money management, the metric shifted from variable percentage risk to fixed dollar risk. In the same report, the static drawdown limit for a two-step challenge was also increased from 12 to 15 percent.",
+      "On the market side, Bitcoin is a living example of deep drawdown: from the peak of $126,199 in October 2025 to the annual low of $40,832 on December 5, a decline of 67.64 percent occurred. The closing price on December 22 in the site's data is $48,033.77; therefore, a 162.73 percent gain is still required to return to the peak. Ethereum has also declined by 48.6 percent in one year. The question of this article is whether, in such an environment, the risk unit should be defined in fixed dollars or as a percentage of the account."
+     ]
+    },
+    {
+     "h": "Concept: Additive process versus multiplicative process",
+     "t": [
+      "In the \"fixed dollar risk\" method, each trade puts a fixed amount of D dollars at risk, regardless of how large or small the account has become. The account path in this case is additive: after n consecutive losses, the account equals E0 − n·D. In the \"Fixed Fractional\" method, each trade is limited to a fixed share of the total account; thus, the path is multiplicative, and after n consecutive losses, the account equals E0·(1 − f)^n.",
+      "The behavioral consequence of these two definitions is contradictory. In the percentage method, after each loss, the size of the next trade decreases, and after each profit, it increases; meaning the rule is automatically anti-martingale. In the dollar method, when the account shrinks, the risk share of the remaining account rises; meaning that during a drawdown period, relative risk increases implicitly.",
+      "There is also a third method: \"Fixed Ratio,\" introduced by Ryan Jones in the 1999 book The Trading Game. In this method, adding each contract unit depends on the profit reaching a dollar step called delta; for example, with a delta of $3,500 and $10,000 in profit, the allowed size is 1.2 contracts. The source itself emphasizes that delta has no theoretical optimal value and is merely a risk-appetite adjustment knob."
+     ]
+    },
+    {
+     "h": "Research evidence: Geometric growth, drawdown depth, and probability of ruin",
+     "t": [
+      "MacLean, Thorp, and Ziemba, in summarizing the characteristics of the Kelly criterion, show that betting larger than the Kelly fraction is never beneficial because risk rises and long-term growth decreases; fractions smaller than Kelly trade growth for security. They warn that logarithmic calculations are highly sensitive to mean estimation errors and that for caution, trade size should be reduced.",
+      "In the additive world of dollar risk, the concept of \"Risk of Ruin\" has a direct meaning. For a random walk with an initial capital of 10 units, a standard deviation of 1, and a mean of 0.1 per step, the probability of ruin is about 0.1371, or 13.71 percent; despite a positive edge, approximately one in every seven paths reaches zero. In the fixed fractional method, the account does not mathematically reach zero but can fall below the minimum required to continue operations.",
+      "Magdon-Ismail et al. show for Brownian motion that the expected maximum drawdown in the long horizon grows linearly with positive logarithmic drift, as a square root with zero drift, and linearly with negative drift; another paper by the same authors links maximum drawdown to the mean return and Sharpe ratio. Grossman and Zhou derive the optimal rule for an investor who does not want to lose more than a fixed percentage of their peak wealth, investing proportional to the \"surplus\" Wt − αMt; that is, a direct generalization of fixed fractional to the account peak.",
+      "Bousti, Rio, and Boyd, by adding a drawdown probability constraint to the Kelly problem, construct a convex problem that guarantees compliance with the drawdown constraint. Harvey et al. also show that volatility targeting with a 10 percent annual target increases the Sharpe ratio of risky assets from 0.40 to 0.48–0.51 and reduces the probability of extreme negative returns."
+     ]
+    },
+    {
+     "h": "Analytical framework: Five steps for selecting and monitoring the rule",
+     "t": [
+      "Step one: Define the risk unit (R) explicitly; position size equals the risk amount divided by the stop-loss distance. This formula is identical in both methods, and the difference lies only in the source of the \"risk amount.\"",
+      "Step two: Determine the update frequency: every trade, every day, or in steps like the fixed ratio method. Daily updating is what the loss ceiling based on the beginning-of-day balance implemented.",
+      "Step three: Create a table of consecutive loss strings for both methods and compare the resulting drawdown with external ceilings, such as the 15 percent static drawdown limit.",
+      "Step four: Take the account peak, rather than the current account, as the percentage basis so that the rule approaches the logic of Grossman and Zhou, and as the drawdown ceiling is approached, risk automatically decreases.",
+      "Step five: Align the stop-loss distance with asset volatility; volatility targeting evidence shows that inverse scaling with volatility thins the left tail of the distribution."
+     ]
+    },
+    {
+     "h": "Example using today's data: Hypothetical $10,000 account and $48,033.77 Bitcoin",
+     "t": [
+      "Step 1, position size: With a hypothetical $10,000 account and 1 percent hypothetical risk, the risk amount is $100. If the hypothetical stop-loss is 5 percent below the $48,033.77 closing price, the stop-loss distance is $2,401.69 and the position size becomes 0.0416 Bitcoin; its nominal value is about $2,000.",
+      "Step 2, ten consecutive losses with 1 percent risk: In the percentage method, the account reaches $9,043.82, meaning a 9.56 percent drawdown. In the dollar method, the account is $9,000, meaning a 10 percent drawdown; and the eleventh trade, with the same $100, puts 1.11 percent of the remaining account at risk.",
+      "Step 3, ten consecutive losses with 2 percent hypothetical risk: The account multiplier in the percentage method is 0.8171, meaning an 18.29 percent drawdown; in the dollar method with $200 per trade, the drawdown is 20 percent, and after 50 consecutive losses, the account reaches zero. This is the difference between the additive and multiplicative paths.",
+      "Step 4, recovery: Assume that after ten losses with 1 percent risk, five profits with a return twice the risk (2R) occur. In the dollar method, five $200 profits exactly compensate for the $1,000 loss. In the percentage method, each profit is 2 percent of the current account, and the account reaches $9,985.11; meaning it is still $14.89 below the starting point.",
+      "Step 5, growth in 100 hypothetical trades with 50 2R profits and 50 1R losses: In the percentage method, the order of trades has no effect on the final result, and each pair of profit and loss creates a multiplier of 1.0098; ten pairs create a multiplier of 1.10244, and fifty pairs about 1.6285, meaning growth of about 62.85 percent. In the dollar method, the net profit is $5,000, meaning 50 percent. Thus, the percentage method is superior in growth but slower in recovering from a drawdown.",
+      "Step 6, proprietary firm rule: In a hypothetical $100,000 account whose beginning-of-day balance has reached $94,000, the old 3 percent ceiling was $2,820; the new fixed 3 percent ceiling is $3,000, which becomes 3.19 percent of the current balance. This means that in a drawdown, the new rule increases the relative loss space."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Fixed dollar risk increases relative risk during a drawdown period and, in the absence of an external ceiling, can lead the account to ruin; the 13.71 percent estimate of the probability of failure in the random walk example shows that positive edge alone is not sufficient.",
+      "Percentage risk is also not immune: the stop-loss is not guaranteed in a gapping market. Bitcoin has risen 6.63 percent in one day and fallen 21.6 percent in one month; if the price jumps over the stop-loss, the actual loss will be greater than the planned R.",
+      "Win rate and profit-to-loss ratio estimates are usually optimistic; per the advice of MacLean, Thorp, and Ziemba, take a smaller trade size against estimation error.",
+      "“The bottom of a drawdown is where most people change their strategy, exactly where the strategy needs consistency more than ever.” — Omid Dabbaghchi Mokri",
+      "Both methods are risk control tools, not forecasting tools; neither creates a trading edge, and they only change the shape of the results distribution. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have defined the risk unit R and its basis (current account, account peak, or initial size) in writing.",
+    "I have calculated the table of ten consecutive losses for both methods.",
+    "I have compared the resulting drawdown with an external drawdown ceiling, such as 15 percent static.",
+    "I have aligned the stop-loss distance with the current asset volatility.",
+    "I have considered a margin of safety in position sizing for price gaps and slippage."
+   ],
+   "mistakes": [
+    "Not increasing the dollar risk basis after account growth and not decreasing it after a drawdown.",
+    "Equating percentage drawdown with the time required for recovery; a 65 percent drawdown requires about 185.71 percent growth.",
+    "Using a fraction larger than the Kelly fraction in the hope of faster growth.",
+    "Changing the position sizing rule in the middle of a loss string, based on emotion."
+   ],
+   "terms": [
+    [
+     "Fixed Fractional",
+     "A rule that sets the risk of each trade as a fixed share of the total current account and makes the account path multiplicative."
+    ],
+    [
+     "Risk of Ruin",
+     "The probability that capital reaches zero or below the minimum required to continue trading."
+    ],
+    [
+     "Maximum Drawdown",
+     "The largest decline from a peak to the next trough in the capital path."
+    ],
+    [
+     "Fixed Ratio",
+     "Ryan Jones's method, which makes adding each contract unit dependent on profit reaching a dollar step, delta."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "قەبارەی پۆزیسیۆن بە ئامانجی مەترسیی جێگیر بە دۆلار بەرامبەر بە ڕێژەی سەدیی حیساب: کاریگەری لەسەر گەشە و دابەزین",
+   "dek": "فێرکاریی پێوانەکردنی جیاوازیی نێوان دوو بنەمای قەبارەی پۆزیسیۆن، واتە مەترسیی جێگیری دۆلاری و مەترسیی جێگیری ڕێژەیی، و ئەوەی کە هەر کامیان چۆن ڕێڕەوی گەشەی حیساب، قووڵایی دابەزین و ئەگەری مایەپووچبوون دەگۆڕن؛ بە ئەنجامدانی حیسابکردن بە هەنگاو بە هەنگاو لەسەر داتای ئەمڕۆی بیتکۆین.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ئەو سنووری زیانەی کە لە ڕێژەی سەدییەوە بۆ دۆلاری جێگیر گۆڕا",
+     "t": [
+      "هەفتەی ڕابردوو یەکێک لە گۆڕانکارییەکانی یاسای کۆمپانیاکانی دابینکردنی سەرمایەی بازرگانی (Prop Firm) ڕاستەوخۆ پەیوەندی بە بابەتی ئەم وتارەوە هەبوو: سنووری زیانی ڕۆژانە لە یەکێک لەو کۆمپانیایانە لە ٣٪ی «پاشماوەی حیساب لە سەرەتای ڕۆژ» بۆ ٣٪ی جێگیری «قەبارەی سەرەتایی حیساب» گۆڕا. بە زمانی بەڕێوەبردنی سەرمایە، پێوەرەکە لە مەترسیی ڕێژەییی گۆڕاوەوە بۆ مەترسیی دۆلاریی جێگیر گۆڕا. لە هەمان ڕاپۆرتدا، سنووری دابەزینی جێگیری چاڵنجێکی دوو قۆناغیش لە ١٢ بۆ ١٥٪ بەرزکرایەوە.",
+      "لە لایەکی بازاڕەوە، بیتکۆین نموونەیەکی زیندووی دابەزینی قووڵە: لە لووتکەی ١٢٦,١٩٩ دۆلاریی ئۆکتۆبەری ٢٠٢٥ تا نزمترین ئاستی ساڵانەی ٤٠,٨٣٢ دۆلار لە ٥ی دیسەمبەر، دابەزینێکی یەکسان بە ٦٧.٦٤٪ ڕوویدا. نرخی داخستنی ٢٢ی دیسەمبەر لە داتای سایتەکەدا ٤٨,٠٣٣.٧٧ دۆلارە؛ بۆیە بۆ گەڕانەوە بۆ لووتکەکە هێشتا ١٦٢.٧٣٪ گەشە پێویستە. ئیثێریۆمیش لە ساڵێکدا ٤٨.٦٪ دابەزیوە. پرسیاری ئەم وتارە ئەوەیە کە لە ژینگەیەکی وادا، یەکەی مەترسی بە دۆلاری جێگیر دیاری بکەین یان بە ڕێژەیەک لە حیساب."
+     ]
+    },
+    {
+     "h": "چەمک: پڕۆسەی کۆیی بەرامبەر بە پڕۆسەی لێکدانی",
+     "t": [
+      "لە ڕێگەی «مەترسیی جێگیری دۆلاری»دا، هەر مامەڵەیەک بڕی جێگیری D دۆلار دەخاتە بەر مەترسیی زیان، هەرچەند حیسابەکە گەورە یان بچووک بووبێت. ڕێڕەوی حیساب لەم حاڵەتەدا کۆییە: دوای n زیانی بەدوای یەک، حیسابەکە دەبێتە E0 − n·D. لە ڕێگەی «بەشی جێگیر» (Fixed Fractional)دا، هەر مامەڵەیەک بە بەشێکی جێگیر لە کۆی حیسابەکە سنووردار دەکرێت؛ کەواتە ڕێڕەوەکە لێکدانییە و دوای n زیانی بەدوای یەک، حیسابەکە دەبێتە E0·(1 − f)^n.",
+      "دەرەنجامی ڕەفتاریی ئەم دوو پێناسەیە دژبەرە. لە ڕێگەی ڕێژەییدا، دوای هەر زیانێک قەبارەی مامەڵەی داهاتوو بچووک دەبێتەوە و دوای هەر قازانجێک گەورە؛ واتە بنەماکە بە شێوەیەکی خۆکار دژە-مارتینگێڵە. لە ڕێگەی دۆلارییدا، کاتێک حیسابەکە بچووک دەبێتەوە، بەشی مەترسی لە حیسابی ماوەتەوە بەرز دەبێتەوە؛ واتە لە ماوەی دابەزیندا، مەترسیی ڕێژەیی بە شێوەیەکی شاراوە زیاد دەکات.",
+      "ڕێگەی سێیەمیش هەیە: «ڕێژەی جێگیر» (Fixed Ratio) کە ڕایان جۆنز لە کتێبی The Trading Game لە ١٩٩٩دا ناساندی. لەم ڕێگەیەدا زیادکردنی هەر یەکەیەکی گرێبەست بە گەیشتنی قازانج بە پلەیەکی دۆلاری بە ناوی دێڵتاوە بەستراوەتەوە؛ بۆ نموونە بە دێڵتای ٣,٥٠٠ دۆلار و ١٠,٠٠٠ دۆلار قازانج، قەبارەی ڕێگەپێدراو ١.٢ گرێبەستە. خودی سەرچاوەکە جەخت دەکاتەوە کە دێڵتا بڕی ئۆپتیمالی تیۆریی نییە و تەنها پێچی ڕێکخستنی مەترسی-قبوڵکردنە."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: گەشەی ئەندازەیی، قووڵایی دابەزین و ئەگەری مایەپووچبوون",
+     "t": [
+      "مەکڵین، تۆڕپ و زیمبا لە کۆکردنەوەی تایبەتمەندییەکانی پێوەری گشتی دەریدەخەن کە بەستنی گرەوی گەورەتر لە بەشی گشتی هەرگیز سوودبەخش نییە، چونکە مەترسی بەرز دەبێتەوە و گەشەی درێژخایەن کەم دەبێتەوە؛ بەشە بچووکتر لە گشتی، گەشە بە ئاسایش دەگۆڕنەوە. ئەوان هۆشداری دەدەن کە حیسابە لۆگاریتمییەکان زۆر هەستیارن بە هەڵەی خەمڵاندنی ناوەند و بۆ وریایی دەبێت قەبارەی مامەڵە کەم بکرێتەوە.",
+      "لە جیهانی کۆیی مەترسیی دۆلاریدا، چەمکی «ئەگەری مایەپووچبوون» (Risk of Ruin) واتای ڕاستەوخۆی هەیە. بۆ هەنگاوی هەڕەمەکی بە سەرمایەی سەرەتایی ١٠ یەکە، لادانی پێوانەیی ١ و ناوەندی ٠.١ لە هەر هەنگاوێکدا، ئەگەری شکست نزیکەی ٠.١٣٧١ واتە ١٣.٧١٪ە؛ لەگەڵ بوونی باشیی ئەرێنی، نزیکەی لە هەر حەوت ڕێڕەو یەکێکیان دەگاتە سفر. لە ڕێگەی بەشی جێگیردا، حیسابەکە لە ڕووی بیرکارییەوە ناگاتە سفر بەڵام دەکرێت بۆ ژێر کەمترین بڕی پێویست بۆ بەردەوامبوون دابەزێت.",
+      "مەگدۆن-ئیسماعیل و هاوکاران بۆ جووڵەی براونی دەریدەخەن کە زۆرترین دابەزینی چاوەڕوانکراو لە ئاسۆی درێژدا بە ڕانشی ئەرێنیی لۆگاریتمی، بە ڕانشی سفر بە شێوەی ڕەگ و بە ڕانشی نەرێنی بە شێوەی هێڵی گەشە دەکات؛ وتارێکی دیکەی هەمان نووسەران زۆرترین دابەزین بە ناوەندی قازانج و ڕێژەی شارپ دەبەستێتەوە. گراسمن و ژو بنەمای ئۆپتیمال بۆ وەبەرهێنانێک کە نایەوێت لە ڕێژەی جێگیر زیاتر لە لووتکەی سەروەتەکەی لەدەست بدات، وەبەرهێنانی گونجاو لەگەڵ «زیادە»ی Wt − αMt بەدەست دەهێنن؛ واتە گشتاندنی ڕاستەوخۆی بەشی جێگیر بۆ لووتکەی حیساب.",
+      "بوستی، ڕیۆ و بۆید بە زیادکردنی مەرجی ئەگەری دابەزین بۆ کێشەی گشتی، کێشەیەکی چەماوە دروست دەکەن کە پابەندبوون بە مەرجی دابەزین مسۆگەر دەکات. هارڤی و هاوکارانیش دەریدەخەن کە ئامانجگرتنی نۆسانی بە ئامانجی ساڵانەی ١٠٪، ڕێژەی شارپی داراییە مەترسیدارەکان لە ٠.٤٠ بۆ ٠.٤٨ تا ٠.٥١ بەرز دەکاتەوە و ئەگەری قازانجە زۆر نەرێنییەکان کەم دەکاتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێنج هەنگاو بۆ هەڵبژاردن و چاودێریکردنی بنەما",
+     "t": [
+      "هەنگاوی یەکەم: یەکەی مەترسی (R) بە ڕوونی پێناسە بکەن؛ قەبارەی پۆزیسیۆن یەکسانە بە بڕی مەترسی دابەش بە مەودای حد زیان. ئەم فۆرموڵە لە هەردوو ڕێگەکەدا یەکسانە و جیاوازییەکە تەنها لە سەرچاوەی «بڕی مەترسی»دایە.",
+      "هەنگاوی دووەم: فرێکوێنسیی نوێکردنەوە دیاری بکەن: هەر مامەڵە، هەر ڕۆژ یان پلەیەک وەک ڕێگەی ڕێژەی جێگیر. نوێکردنەوەی ڕۆژانە هەمان ئەو شتەیە کە سنووری زیانی بنەما لەسەر پاشماوەی سەرەتای ڕۆژ جێبەجێی دەکرد.",
+      "هەنگاوی سێیەم: خشتەی زنجیرەی زیانی بەدوای یەک بۆ هەردوو ڕێگەکە دروست بکەن و دابەزینی بەدەستهاتوو لەگەڵ سنوورە دەرەکییەکان، وەک سنووری دابەزینی جێگیری ١٥٪، بەراورد بکەن.",
+      "هەنگاوی چوارەم: بنەمای ڕێژەی سەدی لە جیاتی حیسابی جاری، لووتکەی حیساب وەربگرن تا بنەماکە لە لۆژیکی گراسمن و ژو نزیک بێتەوە و بە نزیکبوونەوە لە سنووری دابەزین، مەترسی بە خۆکار کەم ببێتەوە.",
+      "هەنگاوی پێنجەم: مەودای حد زیان لەگەڵ نۆسانی داراییەکە هاوئاهەنگ بکەن؛ بەڵگەکانی ئامانجگرتنی نۆسانی دەریدەخەن پێوانەکردنی پێچەوانە لەگەڵ نۆسان، کلکی چەپی دابەشبوونەکە تەنک‌تر دەکات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: حیسابی گریمانەیی ١٠,٠٠٠ دۆلاری و بیتکۆینی ٤٨,٠٣٣.٧٧ دۆلاری",
+     "t": [
+      "هەنگاوی ١، قەبارەی پۆزیسیۆن: بە حیسابی گریمانەیی ١٠,٠٠٠ دۆلار و مەترسیی گریمانەیی ١٪، بڕی مەترسی ١٠٠ دۆلارە. ئەگەر حد زیانی گریمانەیی ٥٪ لە خوار نرخی داخستنی ٤٨,٠٣٣.٧٧ دۆلار بێت، مەودای حد زیان ٢,٤٠١.٦٩ دۆلار و قەبارەی پۆزیسیۆن ٠.٠٤١٦ بیتکۆین دەبێت؛ بەهای ئەسمییەکەی نزیکەی ٢,٠٠٠ دۆلارە.",
+      "هەنگاوی ٢، دە زیانی بەدوای یەک بە مەترسیی ١٪: لە ڕێگەی ڕێژەییدا حیسابەکە دەگاتە ٩,٠٤٣.٨٢ دۆلار، واتە دابەزینی ٩.٥٦٪. لە ڕێگەی دۆلارییدا حیسابەکە ٩,٠٠٠ دۆلارە، واتە دابەزینی ١٠٪؛ و مامەڵەی یازدەیەم بە هەمان ١٠٠ دۆلار، ١.١١٪ی حیسابی ماوەتەوە دەخاتە بەر مەترسیی زیان.",
+      "هەنگاوی ٣، دە زیانی بەدوای یەک بە مەترسیی گریمانەیی ٢٪: کۆێفیسیێنتی حیساب لە ڕێگەی ڕێژەییدا ٠.٨١٧١ە، واتە دابەزینی ١٨.٢٩٪؛ لە ڕێگەی دۆلارییدا بە ٢٠٠ دۆلار لە هەر مامەڵەیەکدا، دابەزین ٢٠٪ە و دوای ٥٠ زیانی بەدوای یەک حیسابەکە دەگاتە سفر. ئەمە هەمان جیاوازیی ڕێڕەوی کۆیی و لێکدانییە.",
+      "هەنگاوی ٤، گەڕانەوە: گریمانە بکەن دوای دە زیان بە مەترسیی ١٪، پێنج قازانج بە بەرهەمداریی دوو هێندەی مەترسی (2R) ڕوو بدات. لە ڕێگەی دۆلارییدا پێنج قازانجی ٢٠٠ دۆلاری بە وردی ١,٠٠٠ دۆلار زیانەکە قەرەبوو دەکاتەوە. لە ڕێگەی ڕێژەییدا، هەر قازانجێک ٢٪ی حیسابی جارییە و حیسابەکە دەگاتە ٩,٩٨٥.١١ دۆلار؛ واتە هێشتا ١٤.٨٩ دۆلار لە خوار خاڵی دەستپێکەوەیە.",
+      "هەنگاوی ٥، گەشە لە ١٠٠ مامەڵەی گریمانەیی بە ٥٠ قازانجی 2R و ٥٠ زیانی 1R: لە ڕێگەی ڕێژەییدا ڕیزبەندیی مامەڵەکان کاریگەرییان لەسەر دەرەنجامی کۆتایی نییە و هەر جووتە قازانج و زیانێک کۆێفیسیێنتی ١.٠٠٩٨ دروست دەکات؛ دە جووت کۆێفیسیێنتی ١.١٠٢٤٤ و پەنجا جووت نزیکەی ١.٦٢٨٥، واتە گەشەی نزیکەی ٦٢.٨٥٪. لە ڕێگەی دۆلارییدا قازانجی پوخت ٥,٠٠٠ دۆلار واتە ٥٠٪ە. کەواتە ڕێگەی ڕێژەیی لە گەشەدا باشترە، بەڵام لە گەڕانەوە لە دابەزیندا خاوترە.",
+      "هەنگاوی ٦، بنەمای کۆمپانیای دابینکردنی سەرمایە: لە حیسابی گریمانەیی ١٠٠,٠٠٠ دۆلاری کە پاشماوەی سەرەتای ڕۆژی گەیشتووەتە ٩٤,٠٠٠ دۆلار، سنووری کۆنی ٣٪ یەکسان بوو بە ٢,٨٢٠ دۆلار؛ سنووری نوێی جێگیری ٣,٠٠٠ دۆلارە کە دەبێتە ٣.١٩٪ی پاشماوەی جاری. واتە لە دابەزیندا، بنەما نوێیەکە بۆشایی زیانی ڕێژەیی زیاتر دەکات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "مەترسیی دۆلاریی جێگیر لە ماوەی دابەزیندا، مەترسیی ڕێژەیی بەرز دەکاتەوە و لە نەبوونی سنووری دەرەکیدا دەکرێت حیسابەکە بەرەو مایەپووچبوون ببات؛ خەمڵاندنی ١٣.٧١٪ی ئەگەری شکست لە نموونەی هەنگاوی هەڕەمەکیدا دەریدەخات کە باشیی ئەرێنی بە تەنها بەس نییە.",
+      "مەترسیی ڕێژەییش پارێزراو نییە: حد زیان لە بازاڕی پڕ-کەلێن (Gap)دا مسۆگەر ناکرێت. بیتکۆین لە ڕۆژێکدا ٦.٦٣٪ بەرز بووەتەوە و لە مانگێکدا ٢١.٦٪ دابەزیوە؛ ئەگەر نرخەکە لەسەر حد زیانەکە باز بدات، زیانی ڕاستەقینە لە Rی پلاندانراو زیاتر دەبێت.",
+      "خەمڵاندنەکانی ڕێژەی بردنەوە و ڕێژەی قازانج بە زیان بەزۆری گەشبینانەن؛ بە ڕاسپاردەی مەکڵین، تۆڕپ و زیمبا، بەرامبەر بە هەڵەی خەمڵاندن قەبارەی مامەڵە بچووکتر وەربگرن.",
+      "«بنی کەمبوونەوەی سەرمایە ئەو شوێنەیە کە زۆربەی خەڵک ستراتیژییەکەیان دەگۆڕن؛ ڕێک لەو شوێنەدا کە ستراتیژی زیاتر لە هەمیشە پێویستی بە جێگیرییە.» — ئومێد دەباغچی مکری",
+      "هەردوو ڕێگەکە ئامێری کۆنترۆڵکردنی مەترسین، نەک ئامێری پێشبینیکردن؛ هیچ کامیان باشیی بازرگانی دروست ناکات و تەنها شێوەی دابەشبوونی دەرەنجامەکان دەگۆڕێت. ئەم بابەتە فێرکارییە، ڕاسپاردەی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "یەکەی مەترسی R و بنەماکەی (حیسابی جاری، لووتکەی حیساب یان قەبارەی سەرەتایی)م بە نووسراو پێناسە کردووە.",
+    "خشتەی دە زیانی بەدوای یەکم بۆ هەردوو ڕێگەکە حیساب کردووە.",
+    "دابەزینی بەدەستهاتووم لەگەڵ سنووری دابەزینی دەرەکی، وەک ١٥٪ی جێگیر، بەراورد کردووە.",
+    "مەودای حد زیانم لەگەڵ نۆسانی ئێستای داراییەکە هاوئاهەنگ کردووە.",
+    "بۆ کەلێنی نرخی و خلیسکان، حاشییەی دڵنیایی لە قەبارەی پۆزیسیۆندا لەبەرچاو گرتووە."
+   ],
+   "mistakes": [
+    "زیادنەکردنی بنەمای مەترسیی دۆلاری دوای گەشەی حیساب و کەمنەکردنەوەی دوای دابەزین.",
+    "یەکگرتنی دابەزینی ڕێژەیی لەگەڵ کاتی پێویست بۆ قەرەبووکردنەوە؛ دابەزینی ٦٥٪ پێویستی بە گەشەی نزیکەی ١٨٥.٧١٪ هەیە.",
+    "بەکارهێنانی بەشێکی گەورەتر لە بەشی گشتی بە هیوای گەشەی خێراتر.",
+    "گۆڕینی بنەمای قەبارەی پۆزیسیۆن لە ناوەڕاستی زنجیرەی زیاندا، بەپێی هەست و سۆز."
+   ],
+   "terms": [
+    [
+     "Fixed Fractional",
+     "بنەمایەک کە مەترسیی هەر مامەڵەیەک دەکاتە بەشێکی جێگیر لە کۆی حیسابی جاری و ڕێڕەوی حیسابەکە لێکدانی دەکات."
+    ],
+    [
+     "Risk of Ruin",
+     "ئەگەری ئەوەی سەرمایە بگاتە سفر یان بۆ ژێر کەمترین بڕی پێویست بۆ بەردەوامبوونی مامەڵە."
+    ],
+    [
+     "Maximum Drawdown",
+     "گەورەترین دابەزین لە لووتکەیەکەوە تا نزمترین ئاستی داهاتوو لە ڕێڕەوی سەرمایەدا."
+    ],
+    [
+     "Fixed Ratio",
+     "ڕێگەی ڕایان جۆنز کە زیادکردنی هەر یەکەیەکی گرێبەست بە گەیشتنی قازانج بە پلەی دۆلاریی دێڵتاوە دەبەستێتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1756,5 +1940,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:58+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:13:03+00:00"
+  }
  }
 }

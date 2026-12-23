@@ -400,6 +400,180 @@
      "پرداخت بازارساز به کارگزار برای اجرای سفارش‌های مشتریان خرد."
     ]
    ]
+  },
+  "en": {
+   "title": "Short-term movement prediction models using order flow data",
+   "dek": "A theoretical and practical guide to the three main order flow models: order imbalance, Order Flow Imbalance (OFI) at best prices, and Volume-Synchronized Probability of Informed Trading (VPIN), with step-by-step calculations and a critique of empirical evidence.",
+   "sections": [
+    {
+     "h": "Context: Who sees the order flow?",
+     "t": [
+      "A December 15 report by HedgeWeek shows that market makers paid nearly $3 billion in the first nine months of 2026 to purchase retail option order flow; more than double the amount paid for stock orders. Jane Street's share was approximately 17 percent, and three major firms together accounted for about 80 percent of these payments.",
+      "The same report states that retail investors account for more than half of the activity in 0DTE S&P 500 options, and the average quoted spread for options with less than one week to maturity is 12.6 percent. Paying such amounts to see order flow itself indicates that this data has economic value for predicting very short-term movements.",
+      "At the macro level, the S&P 500 rose 3.33 percent in the week ending December 19, and the VIX fell 14.67 percent to 17.39; according to the site's data, the index closed at 7349.16 on December 21, with a daily change of 0.66 percent; the VIX was also 17.0 on that same day."
+     ]
+    },
+    {
+     "h": "Concept: From trade imbalance to order book imbalance",
+     "t": [
+      "Order Imbalance, in its simplest form, means buy orders minus sell orders over a period of time. Chordia, Roll, and Subrahmanyam constructed this variable at the aggregate NYSE level on a daily basis.",
+      "Cont, Kukanov, and Stoikov provided a more precise definition: Order Flow Imbalance (OFI) is equal to the sum of changes in supply and demand at the best bid and ask prices; an increase in volume at the best bid or a decrease in volume at the best ask receives a positive sign. Price change in short intervals is approximately a linear function of OFI, and its slope is inversely proportional to market depth.",
+      "The third metric, VPIN, measures flow toxicity: flow is \"toxic\" when it causes adverse selection for the market maker. This metric is updated in \"volume time,\" meaning every bucket has equal volume, not equal time.",
+      "The theoretical basis for all these models is a sentence by Evans and Lyons: Order flow determines price because it conveys information."
+     ]
+    },
+    {
+     "h": "Research evidence: High explanatory power, limited predictive power",
+     "t": [
+      "In the Mark-Dollar market, Evans and Lyons achieved an R-squared (R2) higher than 60 percent for daily changes using order flow and estimated that $1 billion of net dollar buying raises the dollar price by 0.5 percent.",
+      "Chordia et al. showed that total market returns are strongly affected by contemporaneous and lagged imbalance; imbalance in either direction reduces liquidity, and after days with severe negative imbalance and large negative returns, returns reverse; meaning the lagged component can be a sign of reversal, not continuation.",
+      "Cont et al., using data from 50 US stocks, found that the relationship between price and trading volume is noisy and unstable, but its relationship with OFI is linear and stable.",
+      "Regarding VPIN, evidence is contradictory: Easley et al. considered it a useful indicator for volatility caused by flow toxicity, but Andersen and Bondarenko showed that VPIN is a poor predictor of short-term volatility, did not peak before the market flash crash and peaked after it, and has a mechanical relationship with trading intensity."
+     ]
+    },
+    {
+     "h": "Analytical framework: From metric to model",
+     "t": [
+      "Step 1: Determine the data type; OFI requires Level 1 order book data, but trade imbalance is constructed using trade data and buy/sell classification rules.",
+      "Step 2: Separate contemporaneity from prediction; the high R2 of the contemporaneous relationship (like the Evans and Lyons finding) does not mean predictive power for the future. A predictive model must only use OFI from past periods.",
+      "Step 3: Normalize the coefficient with depth; because the slope of price impact is inversely proportional to market depth, an OFI value in a shallow market has a larger impact.",
+      "Step 4: Consider costs; predicting a few ticks is not economically valuable when the spread and commissions are larger than that.",
+      "Omid Dabbaghchi Mokri expresses this limitation as follows: “When a thousand models discover the same pattern at once, the pattern dies at the moment of discovery; in the machine age, a trading edge lives shorter than a news cycle.”"
+     ]
+    },
+    {
+     "h": "Example on today's data: OFI, price impact, and VPIN",
+     "t": [
+      "Step 1, OFI in a hypothetical short interval: Best bid volume increases by 15 contracts (+15), best ask volume decreases by 15 contracts (+15), and then 10 contracts are added to the sell side (-10). The total OFI is 20 contracts.",
+      "Step 2, price impact: With a hypothetical depth of 80 contracts and a tick size of 0.25 index units, the predicted change is 0.0625 units. By comparison, the 0.66 percent daily movement of the S&P 500 from the 7349.16 level was about 48.50 units; meaning this signal explains only 0.13 percent of the daily movement.",
+      "Step 3, macro scale in the style of Evans and Lyons: If $1 billion of net flow moves the price by 0.5 percent, a hypothetical net flow of $3 billion corresponds to a 1.5 percent impact in a linear model; the assumption of linearity at a large scale must be tested separately.",
+      "Step 4, hypothetical VPIN: Five buckets with equal volume of 1000 units and buy volumes of 600, 550, 700, 450, and 650. The buy-sell difference for each bucket is 200, 100, 400, 100, and 300 respectively; the sum of 1100 divided by the total volume of 5000 gives a VPIN value of 0.22."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "Overfitting is the main risk; VPIN or OFI thresholds optimized on one period may merely reflect trading intensity, the same flaw raised by Andersen and Bondarenko.",
+      "Severe imbalance is not always a trend continuation; evidence from Chordia et al. shows that after days with severe negative imbalance, returns reverse.",
+      "Execution cost in short intervals is decisive; the 12.6 percent spread of short-term options can eliminate any predictive advantage.",
+      "This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have constructed the OFI metric from order book data, not from total trading volume.",
+    "In the predictive model, I have only used past values.",
+    "I have normalized the price impact coefficient with market depth.",
+    "I have measured out-of-sample performance after deducting spread and commissions.",
+    "I have reviewed VPIN results by controlling for trading intensity."
+   ],
+   "mistakes": [
+    "Confusing the high R2 of the contemporaneous relationship with future predictive power.",
+    "Using trading volume instead of OFI, while the relationship between volume and price is noisy.",
+    "Ignoring return reversal after severe imbalances.",
+    "Complete reliance on a toxicity metric without independent testing."
+   ],
+   "terms": [
+    [
+     "Order Flow Imbalance (OFI)",
+     "The sum of changes in supply and demand at the best bid and ask prices; the main explanatory variable for price change in short intervals."
+    ],
+    [
+     "VPIN",
+     "Probability of Informed Trading based on volume; an order flow toxicity metric that is updated in volume time."
+    ],
+    [
+     "Payment for Order Flow",
+     "Market maker payment to a broker for executing retail customer orders."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلەکانی پێشبینیکردنی جووڵەی کورتخایەن بە داتاکانی ڕەوتی فەرمانەکان",
+   "dek": "ڕێبەرێکی تیۆری و پراکتیکی بۆ سێ مۆدێلی سەرەکیی ڕەوتی فەرمان، واتە ناهاوسەنگیی فەرمان، ناهاوسەنگیی ڕەوتی فەرمان لە باشترین نرخەکاندا (OFI) و پێوەرەی ژەهراویبوونی ڕەوت (VPIN)، بە هەژمارکردنی هەنگاو بە هەنگاو و ڕەخنەگرتن لە بەڵگە ئەزموونییەکان.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: کێ ڕەوتی فەرمان دەبینێت؟",
+     "t": [
+      "ڕاپۆرتی ١٥ی دیسەمبەری هێج‌ویک نیشانی دەدات بازاڕسازەکان لە نۆ مانگی یەکەمی ٢٠٢٦ نزیکەی ٣ ملیار دۆلاریان بۆ کڕینی ڕەوتی فەرمانی وردی ئۆپشنەکان خەرج کردووە؛ زیاتر لە دوو هێندەی ئەو بڕەی بۆ فەرمانی پشکەکان خەرج کراوە. پشکی جین ستریت نزیکەی ١٧٪ بووە و سێ کۆمپانیای گەورە پێکەوە نزیکەی ٨٠٪ی ئەم پارانەیان لە دەستدا بووە.",
+      "هەمان ڕاپۆرت دەڵێت وەبەرهێنەرانی ورد زیاتر لە نیوەی چالاکیی ئۆپشنە سفر ڕۆژەکانی S&P 500 پێکدەهێنن و تێکڕای سپریدی ڕاگەیەندراوی ئۆپشنەکان بە ماوەی کەمتر لە یەک هەفتە ١٢.٦٪ە. خەرجکردنی ئەم بڕە پارانە بۆ بینینی ڕەوتی فەرمان، خۆی نیشان دەدات ئەم داتایە بۆ پێشبینیکردنی جووڵە زۆر کورتخایەنەکان بەهای ئابووریی هەیە.",
+      "لە ئاستی گشتیدا، S&P 500 لە هەفتەی کۆتاییهاتوو بە ١٩ی دیسەمبەر ٣.٣٣٪ گەشەی کرد و VIX بە دابەزینی ١٤.٦٧٪ گەیشتە ١٧.٣٩؛ بەپێی داتای ماڵپەڕەکە، پشکەکە لە ٢١ی دیسەمبەر لە ٧٣٤٩.١٦ داخرا و گۆڕانکاریی ڕۆژانەی ٠.٦٦٪ بوو؛ VIXیش لە هەمان ڕۆژدا ١٧.٠ بوو."
+     ]
+    },
+    {
+     "h": "چەمک: لە ناهاوسەنگیی مامەڵەکانەوە بۆ ناهاوسەنگیی دەفتەری فەرمان",
+     "t": [
+      "ناهاوسەنگیی فەرمان (Order Imbalance) لە سادەترین شێوەدا واتە فەرمانەکانی کڕین کەمکردنەوەی فەرمانەکانی فرۆشتن لە ماوەیەکی دیاریکراودا. چۆردیا، ڕۆڵ و سوبرامانیام ئەم گۆڕاوەیان لە ئاستی گشتیی بۆرسەی نیویۆرک بە شێوەی ڕۆژانە دروست کرد.",
+      "کۆنێت، کۆکانۆڤ و ستۆیکۆڤ پێناسەیەکی وردتریان پێشکەش کرد: ناهاوسەنگیی ڕەوتی فەرمان (OFI) یەکسانە بە کۆی گۆڕانکارییەکانی خستنەڕوو و داخوازی لە باشترین نرخی کڕین و فرۆشتن؛ زیادبوونی قەبارە لە باشترین پێشنیاری کڕین یان کەمبوونەوەی قەبارە لە باشترین پێشنیاری فرۆشتن نیشانەی ئەرێنی وەردەگرێت. گۆڕانی نرخ لە ماوە کورتەکاندا بە نزیکەیی فانکشنێکی هێڵیی OFIیە و لێژییەکەی لەگەڵ قووڵایی بازاڕدا پەیوەندیی پێچەوانەی هەیە.",
+      "پێوەرەی سێیەم، VPIN، ژەهراویبوونی ڕەوت دەپێوێت: ڕەوت کاتێک «ژەهراوییە» کە بازاڕساز تووشی هەڵبژاردنی نادروست بکات. ئەم پێوەرە لە «کاتی قەبارەییدا» نوێ دەکرێتەوە، واتە هەر سەبەتەیەک بە قەبارەی یەکسان، نەک بە کاتژمێری یەکسان.",
+      "بنەمای تیۆریی هەموو ئەم مۆدێلانە ڕستەیەکە لە ئیڤانز و لاینز: ڕەوتی فەرمان دیاریکەری نرخە، چونکە زانیاری دەگوازێتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: هێزی ڕوونکردنەوەی بەرز، هێزی پێشبینیکردنی سنووردار",
+     "t": [
+      "ئیڤانز و لاینز لە بازاڕی مارک–دۆلاردا بە ڕەوتی فەرمان گەیشتنە هاوکۆلکەی دیاریکردن (R2)ی بەرزتر لە ٦٠٪ بۆ گۆڕانکارییە ڕۆژانەییەکان و مەزەندەیان کرد ١ ملیار دۆلار کڕینی پوختی دۆلار، نرخی دۆلار ٠.٥٪ بەرز دەکاتەوە.",
+      "چۆردیا و هاوکارانی نیشانیان دا قازانجی گشتیی بازاڕ بە توندی لە ناهاوسەنگیی هاوکات و پاشکەوتوو کاریگەری وەردەگرێت، ناهاوسەنگی لە هەردوو ئاراستەدا نەختینەیی کەم دەکاتەوە و دوای ڕۆژانی پڕ لە ناهاوسەنگیی نەرێنیی توند و قازانجی نەرێنیی گەورە، قازانج دەگەڕێتەوە؛ واتە بەشە پاشکەوتووەکە دەکرێت نیشانەی گەڕانەوە بێت، نەک بەردەوامبوون.",
+      "کۆنێت و هاوکارانی بە داتای ٥٠ پشکی ئەمریکی بۆیان دەرکەوت پەیوەندیی نرخ لەگەڵ قەبارەی مامەڵەکان پڕ لە نویز و ناسەقامگیرە، بەڵام پەیوەندییەکەی لەگەڵ OFI هێڵییە و سەقامگیرە.",
+      "دەربارەی VPIN بەڵگەکان ناکۆکن: ئیزلی و هاوکارانی بە نیشاندەرێکی سوودبەخشیان زانی بۆ نوسان بەهۆی ژەهراویبوونی ڕەوت، بەڵام ئەندرسن و بۆندارێنکۆ نیشانیان دا VPIN پێشبینیکەرێکی لاوازە بۆ نوسانی کورتخایەن، پێش داڕمانی لەناکاوی بازاڕ نەگەیشتە لووتکە و دوای ئەوە گەیشتە لووتکە، و پەیوەندییەکی میکانیکیی لەگەڵ چڕیی مامەڵەکاندا هەیە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: لە پێوەرەوە بۆ مۆدێل",
+     "t": [
+      "هەنگاوی ١: جۆری داتا دیاری بکەن؛ OFI پێویستی بە داتای ئاستی یەکەمی دەفتەری فەرمان هەیە، بەڵام ناهاوسەنگیی مامەڵەکان بە داتای مامەڵەکان و یاسای پۆلێنکردنی کڕین و فرۆشتن دروست دەکرێت.",
+      "هەنگاوی ٢: هاوکاتی لە پێشبینیکردن جیا بکەنەوە؛ R2ی بەرز لە پەیوەندیی هاوکاتدا (وەک دۆزینەوەکەی ئیڤانز و لاینز) بە مانای هێزی پێشبینیکردنی داهاتوو نییە. مۆدێلی پێشبینیکردن دەبێت تەنها لە OFIی خولەکانی ڕابردوو کەڵک وەربگرێت.",
+      "هەنگاوی ٣: هاوکۆلکە لەگەڵ قووڵاییدا ئاسایی بکەنەوە؛ چونکە لێژیی کاریگەریی نرخی لەگەڵ قووڵایی بازاڕدا پەیوەندیی پێچەوانەی هەیە، بڕێکی OFI لە بازاڕی کەمقووڵدا کاریگەرییەکی گەورەتری هەیە.",
+      "هەنگاوی ٤: تێچوو لەبەرچاو بگرن؛ پێشبینیکردنی چەند تیکێک کاتێک سپرید و کرێی مامەڵە لەوە گەورەترە، بەهای ئابووریی نییە.",
+      "ئومێد دەباغچی مکری ئەم سنوورداربوونە بەم شێوەیە دەردەبڕێت: «کاتێک هەزار مۆدێل هاوکات یەک نەخش دەدۆزنەوە، نەخشەکە لە هەمان ساتی دۆزینەوەدا دەمرێت؛ لێواری بازرگانی لە سەردەمی ماشێندا تەمەنێکی کورتتری هەیە لە هەواڵێک.»"
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: OFI، کاریگەریی نرخی و VPIN",
+     "t": [
+      "هەنگاوی ١، OFI لە ماوەیەکی کورتخایەنی گریمانەییدا: قەبارەی باشترین پێشنیاری کڕین ١٥ گرێبەست زیاد دەکات (+١٥)، قەبارەی باشترین پێشنیاری فرۆشتن ١٥ گرێبەست کەم دەکاتەوە (+١٥) و پاشان ١٠ گرێبەست بۆ لای فرۆشتن زیاد دەبێت (-١٠). کۆی OFI یەکسانە بە ٢٠ گرێبەست.",
+      "هەنگاوی ٢، کاریگەریی نرخی: بە قووڵایی گریمانەیی ٨٠ گرێبەست و قەبارەی تیکی ٠.٢٥ یەکەی پشک، گۆڕانکاریی پێشبینیکراو ٠.٠٦٢٥ یەکەیە. بە بەراورد، جووڵەی ڕۆژانەی ٠.٦٦٪ی S&P 500 لە ئاستی ٧٣٤٩.١٦ یەکسان بووە بە نزیکەی ٤٨.٥٠ یەکە؛ واتە ئەم سیگناڵە تەنها ٠.١٣٪ی جووڵەی ڕۆژانە ڕوون دەکاتەوە.",
+      "هەنگاوی ٣، پێوانەی گشتی بە شێوازی ئیڤانز و لاینز: ئەگەر ١ ملیار دۆلار ڕەوتی پوخت نرخ ٠.٥٪ بجووڵێنێت، ڕەوتی پوختی گریمانەیی ٣ ملیار دۆلاری لە مۆدێلێکی هێڵیدا لەگەڵ کاریگەریی ١.٥٪دا هاوتایە؛ گریمانەی هێڵییبوون لە پێوانەی گەورەدا دەبێت بە جیا تاقی بکرێتەوە.",
+      "هەنگاوی ٤، VPINی گریمانەیی: پێنج سەبەتە بە قەبارەی یەکسانی ١٠٠٠ یەکە و قەبارەی کڕینی ٦٠٠، ٥٥٠، ٧٠٠، ٤٥٠ و ٦٥٠. جیاوازیی کڕین و فرۆشتنی هەر سەبەتەیەک بە ڕیز ٢٠٠، ١٠٠، ٤٠٠، ١٠٠ و ٣٠٠ە؛ کۆی ١١٠٠ دابەشکردنی بە کۆی قەبارەی ٥٠٠٠ بڕی VPIN یەکسان بە ٠.٢٢ دەدات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بین",
+     "t": [
+      "زیادە-گونجاندن (Overfitting) مەترسیی سەرەکییە؛ ئاستەنگەکانی VPIN یان OFI کە لەسەر خولێک بە باشترین شێوە ڕێکخراون، لەوانەیە تەنها ڕەنگدانەوەی چڕیی مامەڵەکان بن، هەمان ئەو کێشەیەی ئەندرسن و بۆندارێنکۆ باسیان کرد.",
+      "ناهاوسەنگیی توند هەمیشە بەردەوامبوونی ڕەوت نییە؛ بەڵگەکانی چۆردیا و هاوکارانی نیشانی دەدات دوای ڕۆژانی پڕ لە ناهاوسەنگیی نەرێنیی توند، قازانج دەگەڕێتەوە.",
+      "تێچووی جێبەجێکردن لە ماوە کورتەکاندا دیاریکەرە؛ سپریدی ١٢.٦٪ی ئۆپشنە کورتخایەنەکان دەکرێت هەر سوودێکی پێشبینیکردن لەناو ببات.",
+      "ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پێوەرەی OFIم لە داتای دەفتەری فەرمان دروست کردووە، نەک لە قەبارەی کۆی مامەڵەکان.",
+    "لە مۆدێلی پێشبینیکردندا تەنها لە بڕە ڕابردووەکان کەڵکم وەرگرتووە.",
+    "هاوکۆلکەی کاریگەریی نرخییم لەگەڵ قووڵایی بازاڕدا ئاسایی کردووەتەوە.",
+    "ئەنجامی دەرەوەی نموونەکەم دوای کەمکردنەوەی سپرید و کرێی مامەڵە هەڵسەنگاندووە.",
+    "ئەنجامەکانی VPINم بە کۆنترۆڵکردنی چڕیی مامەڵەکان لێکداوەتەوە."
+   ],
+   "mistakes": [
+    "تێکەڵکردنی R2ی بەرز لە پەیوەندیی هاوکات لەگەڵ توانای پێشبینیکردنی داهاتوو.",
+    "کەڵک وەرگرتن لە قەبارەی مامەڵەکان لە جیاتی OFI، لە کاتێکدا پەیوەندیی قەبارە لەگەڵ نرخ پڕ لە نویزە.",
+    "گوێنەدان بە گەڕانەوەی قازانج دوای ناهاوسەنگییە توندەکان.",
+    "متمانەی تەواو بە پێوەرەیەکی ژەهراویبوون بەبێ تاقیکردنەوەی سەربەخۆ."
+   ],
+   "terms": [
+    [
+     "Order Flow Imbalance (OFI)",
+     "کۆی گۆڕانکارییەکانی خستنەڕوو و داخوازی لە باشترین نرخەکانی کڕین و فرۆشتن؛ گۆڕاوی ڕوونکەرەوەی سەرەکیی گۆڕانی نرخ لە ماوە کورتەکاندا."
+    ],
+    [
+     "VPIN",
+     "ئەگەری مامەڵەی ئاگادارانە لەسەر بنەمای قەبارە؛ پێوەرەی ژەهراویبوونی ڕەوتی فەرمان کە لە کاتی قەبارەییدا نوێ دەکرێتەوە."
+    ],
+    [
+     "Payment for Order Flow",
+     "پارەدانی بازاڕساز بە بریکار بۆ جێبەجێکردنی فەرمانی کڕیارە وردەکان."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1579,5 +1753,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:18:08+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:18:13+00:00"
+  }
  }
 }

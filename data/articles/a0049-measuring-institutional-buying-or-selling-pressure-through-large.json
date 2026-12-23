@@ -442,6 +442,182 @@
      "گزارش هفتگی CFTC از موقعیت‌های گروه‌های مختلف معامله‌گران در بازار آتی."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring institutional buying or selling pressure through large order data",
+   "dek": "An educational guide on quantifying institutional buying and selling pressure in the currency market using three layers of data: order flow, order imbalance, and Commitment of Traders (COT) reports, along with a step-by-step calculation on Euro and Yen positions for the week ending December 14.",
+   "sections": [
+    {
+     "h": "Context: Euro at annual lows and Yen above 161",
+     "t": [
+      "The Euro futures contract on the CME fell to a daily low of 1.0750 following the release of US inflation data and settled at 1.0755; the lowest level since March 2025. The Euro has fallen approximately 4.5 percent since early November, while implied volatility (CVOL index) has risen simultaneously.",
+      "According to site data, the EUR/USD reference rate on December 22 was 1.069 with a one-month change of -2.28 percent; USD/JPY closed at 161.684 with a one-month change of 1.64 percent, and the Dollar Index closed at 106.16 with a one-month change of 2.18 percent.",
+      "The practical question is: who is driving these movements? The CFTC Commitment of Traders report for December 14 shows that in Euro futures, asset managers held 487,143 long contracts and 241,096 short contracts, while leveraged funds held 115,895 long and 192,333 short."
+     ]
+    },
+    {
+     "h": "Concept: Order flow, imbalance, and the price impact of large orders",
+     "t": [
+      "Order flow is the net of trades initiated by buyers minus sellers. Evans and Lyons (2002) demonstrated that order flow determines exchange rates because it conveys information; their model for daily changes in the German Mark against the Dollar had an R-squared of over 60 percent, and every 1 billion USD of net dollar buying pushed the dollar price up by 0.5 percent.",
+      "Large institutional orders are usually not executed all at once. Bouchaud et al. explain that metaorders must be fragmented to absorb the limited liquidity of the order book; this fragmentation explains the long memory in the sign of order flow and the 'square root' law of price impact.",
+      "Cont, Kukanov, and Stoikov showed that in short intervals, price changes are primarily explained by order flow imbalance at the best bid and ask prices, and the slope of this relationship is inversely proportional to market depth; the relationship of price with raw trading volume is noisier."
+     ]
+    },
+    {
+     "h": "Research evidence: From large blocks to flow toxicity indicators",
+     "t": [
+      "Keim and Madhavan (1996) in 'upstairs' market block trades found that price movement up to 4 weeks before the trade day has a significant relationship with trade size, temporary price impact is a concave function of order size, and the temporary impact of a large trade is approximately -2.84 percent; meaning large order information leaks into the price before execution.",
+      "Chordia, Roll, and Subrahmanyam (2002) showed that order imbalance in either direction reduces liquidity, total market returns are heavily influenced by contemporaneous and lagged imbalance, and after days of severe negative imbalance, returns revert.",
+      "In the US Treasury market, a Federal Reserve note estimates that excess buying or selling pressure explains about one-quarter of day-to-day yield changes, and cumulative imbalance during periods of stress has exceeded 2 billion USD of selling pressure.",
+      "The VPIN index was proposed to measure order flow 'toxicity', but Andersen and Bondarenko (2014) showed it is a poor predictor of short-term volatility and did not peak before the 2010 flash crash; therefore, no single metric should be accepted without testing."
+     ]
+    },
+    {
+     "h": "Analytical framework: Three layers for measuring institutional pressure in currencies",
+     "t": [
+      "Slow layer (weekly): Net position of each group in COT and its weekly change; net asset managers show structural direction and net leveraged funds show speculative direction. The ratio of net to total open interest makes the relative size comparable.",
+      "Middle layer (daily): Futures order flow imbalance or platform data and comparing it with price changes; if the price does not move with large imbalance, market depth is high or there is a large counterparty absorber.",
+      "Fast layer (intraday): Signs of metaorder fragmentation, i.e., long sequences of same-direction trades with similar size; this pattern is consistent with the long memory of the order flow sign.",
+      "Convergence of the three layers increases the weight of evidence; their divergence, for example, structural buying by asset managers versus leveraged selling, is a sign of a two-sided market, not one-way pressure."
+     ]
+    },
+    {
+     "h": "Example using today's data: Net positions and approximate price impact",
+     "t": [
+      "Step 1, Net Euro: Asset managers 487,143 minus 241,096 equals 246,047 net long contracts; leveraged funds 115,895 minus 192,333 equals -76,438 net short contracts; intermediaries 38,100 minus 234,339 equals -196,239 contracts.",
+      "Step 2, Relative and nominal size: 246,047 divided by total open interest of 1,008,995, multiplied by 100, equals 24.39 percent. With a contract size of 125,000 Euros, the nominal value of asset managers' net position is approximately 30.76 billion Euros and at a rate of 1.069, about 32.88 billion USD.",
+      "Step 3, Weekly change of leveraged funds: Longs increased by 9,291 and shorts by 4,149 contracts; net 5,142 contracts towards long, i.e., about 0.643 billion Euros or 0.687 billion USD. If we use the Evans and Lyons coefficient, i.e., 0.5 percent per 1 billion USD, purely to compare scale, the approximate impact is 0.34 percent; but the Euro changed -0.4 percent in the same week, so other flows were dominant.",
+      "Step 4, Yen: Leveraged funds in Yen had 85,390 long and 106,274 short, i.e., net -20,884 contracts or 4.43 percent of 471,364 open interest. Weekly change in longs was -8,033 and shorts was 12,207, so the net change was -20,240 contracts, i.e., towards selling Yen; with 12,500,000 Yen per contract, 253 billion Yen or at a rate of 161.684, about 1.565 billion USD."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "COT data are published with a delay and only cover the futures market; a large portion of currency trading is over-the-counter. The Evans and Lyons coefficient is also derived from the Mark and Dollar market from years ago and is only used to understand scale, not for prediction.",
+      "The position of intermediaries is often the counterparty to clients, and their net negative position is not necessarily a bearish view. Also, severe imbalance may lead to price reversal, not trend continuation.",
+      "Flow toxicity indicators like VPIN have a mechanical relationship with trading intensity and should not be the basis for decisions without validation. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the net position of each COT group and its weekly change separately.",
+    "Divide the net by total open interest to make it comparable.",
+    "Convert the nominal value to USD using the contract size and daily rate.",
+    "Measure order flow imbalance with market depth.",
+    "Check the convergence of slow, middle, and fast layers."
+   ],
+   "mistakes": [
+    "Reading the net negative of intermediaries as a bearish view.",
+    "Relying on raw trading volume instead of order imbalance.",
+    "Using historical order flow coefficients predictively.",
+    "Accepting a toxicity indicator without performance testing."
+   ],
+   "terms": [
+    [
+     "Order Flow",
+     "Net of trades initiated by buyers minus sellers that conveys information to the price."
+    ],
+    [
+     "Order Flow Imbalance",
+     "Supply and demand imbalance at the best bid and ask prices that has a linear relationship with short-term price changes."
+    ],
+    [
+     "Metaorder",
+     "A large institutional order that is fragmented into small orders to be absorbed in limited liquidity."
+    ],
+    [
+     "Commitments of Traders (COT)",
+     "The weekly CFTC report of positions of different trader groups in the futures market."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەی پەستانی فرۆشتن یان کڕینی دامەزراوەیی لە ڕێگەی داتای فەرمانە گەورەکانەوە",
+   "dek": "فێرکاریی چەندێتی‌کردنی پەستانی کڕین و فرۆشتنی دامەزراوەیی لە بازاڕی دراودا بە سێ چینی داتا: ڕۆیشتنی فەرمان (order flow)، ناهاوسەنگیی فەرمانەکان و پێگەکانی ڕاپۆرتی پابەندبوونی بازرگانان (COT)، لەگەڵ ئەنجامدانی حیساباتی هەنگاو بە هەنگاو لەسەر پێگەکانی یۆرۆ و یەن لەو هەفتەیەی کە بە ١٤ی کانوونی یەکەم کۆتایی هات.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: یۆرۆ لە نزمترین ئاستی ساڵدا و یەن لە سەرووی ١٦١",
+     "t": [
+      "گرێبەستی داهاتووی یۆرۆ لە CME دوای بڵاوبوونەوەی هەڵاوسانی ئەمریکا بۆ نزمترین ئاستی ڕۆژانەی ١.٠٧٥٠ دابەزی و لەسەر ١.٠٧٥٥ جێگیر بوو؛ نزمترین ئاست لە ئازاری ٢٠٢٥. یۆرۆ لە سەرەتای تشرینی دووەمەوە نزیکەی ٤.٥٪ دابەزیوە و هاوکات نادڵنیایی (شاخصی CVOL) بەرز بووەتەوە.",
+      "بەپێی داتای ماڵپەڕەکە، ڕێژەی بنەمایی EUR/USD لە ٢٢ی کانوونی یەکەم ١.٠٦٩ بوو و گۆڕانکاریی مانگانەکەی -٢.٢٨٪ بوو؛ USD/JPY لەسەر ١٦١.٦٨٤ بە گۆڕانکاریی مانگانەی ١.٦٤٪ و شاخصی دۆلار لەسەر ١٠٦.١٦ بە گۆڕانکاریی مانگانەی ٢.١٨٪ داخرا.",
+      "پرسیاری کردەیی ئەوەیە: کێ ئەم جوڵانە بەڕێوە دەبات؟ ڕاپۆرتی پابەندبوونی بازرگانانی CFTC بۆ ١٤ی کانوونی یەکەم نیشان دەدات لە داهاتووی یۆرۆدا، بەڕێوەبەرانی دارایی ٤٨٧١٤٣ گرێبەستی کڕین و ٢٤١٠٩٦ گرێبەستی فرۆشتنیان هەبوو و سندوقە قەرزدارەکان (leverage funds) ١١٥٨٩٥ کڕین و ١٩٢٣٣٣ فرۆشتنیان هەبوو."
+     ]
+    },
+    {
+     "h": "چەمک: ڕۆیشتنی فەرمان، ناهاوسەنگی و کاریگەریی نرخی فەرمانی گەورە",
+     "t": [
+      "ڕۆیشتنی فەرمان (Order Flow) بریتییە لە کۆی مامەڵە دەستپێکراوەکان لەلایەن کڕیارانەوە کەمکردنەوەی فرۆشیاران. Evans و Lyons (٢٠٠٢) نیشانیان دا کە ڕۆیشتنی فەرمان دیاریکەری ڕێژەی دراوە چونکە زانیاری دەگوازێتەوە؛ مۆدێلەکەیان بۆ گۆڕانکارییە ڕۆژانەکانی مارکی ئەڵمانی بەرامبەر دۆلار، کۆفیسیێنتی دیاریکەری سەرووی ٦٠٪ی هەبوو و هەر ١ ملیار دۆلار کڕینی پوختی دۆلار، نرخی دۆلاری ٠.٥٪ بەرز دەکردەوە.",
+      "فەرمانی گەورەی دامەزراوەیی بەزۆری بەیەکجار جێبەجێ ناکرێت. Bouchaud و هاوکارانی ڕوونی دەکەنەوە کە فەرمانە زەبەلاحەکان (metaorders) دەبێت ورد بکرێنەوە تاکو شلێتیی سنوورداری دەفتەری فەرمانەکان هەڵیمژێت؛ ئەم وردکردنەوەیە بیرگەی درێژخایەن لە نیشانەی ڕۆیشتنی فەرمان و یاسای «ڕەگی دووجا»ی کاریگەریی نرخ ڕوون دەکاتەوە.",
+      "Cont، Kukanov و Stoikov نیشانیان دا لە ماوە کورتەکاندا، گۆڕانی نرخ بە پلەی یەکەم بە ناهاوسەنگیی ڕۆیشتنی فەرمان لە باشترین نرخی کڕین و فرۆشتندا ڕوون دەکرێتەوە و لاریی ئەم پەیوەندییە لەگەڵ قووڵایی بازاڕدا پەیوەندیی پێچەوانەی هەیە؛ پەیوەندیی نرخ لەگەڵ قەبارەی خاوی مامەڵەکان پڕ لە ژاوەژاوە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: لە بلۆکە گەورەکانەوە تا شاخصەکانی ژەهراویبوونی ڕۆیشتن",
+     "t": [
+      "Keim و Madhavan (١٩٩٦) لە مامەڵە بلۆکییەکانی بازاڕی «سەرووی پلیکانە» بۆیان دەرکەوت جوڵەی نرخ تا ٤ هەفتە پێش ڕۆژی مامەڵە لەگەڵ قەبارەی مامەڵە پەیوەندیی واتاداری هەیە، کاریگەریی کاتیی نرخ تابعێکی چەماوەی قەبارەی فەرمانە و کاریگەریی کاتیی گەورەی نزیکەی -٢.٨٤٪ لەگەڵ مامەڵەی بلۆکیدا هەیە؛ واتە زانیاریی فەرمانی گەورە پێش جێبەجێکردن بۆ نرخ دەچۆڕێت.",
+      "Chordia، Roll و Subrahmanyam (٢٠٠٢) نیشانیان دا ناهاوسەنگیی فەرمان لە هەر ئاراستەیەکدا شلێتی کەم دەکاتەوە، قازانجی کۆی بازاڕ بە توندی لەژێر کاریگەریی ناهاوسەنگیی هاوکات و بە دواکەوتوودایە و دوای ڕۆژانی ناهاوسەنگیی نەرێنیی توند، قازانج دەگەڕێتەوە.",
+      "لە بازاڕی قەواڵەی خەزێنەی ئەمریکادا، یاداشتی فیدراڵ ڕیزێڤ مەزەندە دەکات پەستانی کڕین یان فرۆشتنی زیادە نزیکەی چارەکێکی گۆڕانکارییە ڕۆژانەکانی قازانج ڕوون دەکاتەوە و ناهاوسەنگیی کەڵەکەبوو لە ماوەکانی گرژییدا لە ٢ ملیار دۆلار پەستانی فرۆشتن تێپەڕیوە.",
+      "شاخصی VPIN بۆ پێوانی «ژەهراویبوون»ی ڕۆیشتنی فەرمان پێشنیار کرا، بەڵام Andersen و Bondarenko (٢٠١٤) نیشانیان دا پێشبینیکەرێکی لاوازە بۆ نادڵنیایی کورتخایەن و پێش داڕمانی لەناکاوی ٢٠١٠ نەگەیشتە لوتکە؛ کەواتە هیچ پێوەرێکی تاک نابێت بەبێ تاقیکردنەوە پەسەند بکرێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ چین بۆ پێوانی پەستانی دامەزراوەیی لە دراودا",
+     "t": [
+      "چینی هێواش (هەفتانە): پوختی پێگەی هەر گروپێک لە COT و گۆڕانکاریی هەفتانەی؛ پوختی بەڕێوەبەرانی دارایی ئاراستەی پێکهاتەیی و پوختی سندوقە قەرزدارەکان ئاراستەی سپێکولاتیڤ نیشان دەدات. ڕێژەی پوخت بۆ کۆی پێگە کراوەکان، قەبارەی ڕێژەیی بەراوردکراو دەکات.",
+      "چینی ناوەندی (ڕۆژانە): ناهاوسەنگیی ڕۆیشتنی فەرمانی داهاتووەکان یان داتای پلاتفۆرمەکان و بەراوردکردنی لەگەڵ گۆڕانی نرخ؛ ئەگەر نرخ بە ناهاوسەنگیی گەورە نەجوڵێت، قووڵایی بازاڕ زۆرە یان لایەنی بەرامبەر هەڵمژەرێکی گەورەی هەیە.",
+      "چینی خێرا (ناو ڕۆژ): نیشانەکانی وردکردنەوەی فەرمانی زەبەلاح، واتە زنجیرەی درێژی مامەڵە هاوئاراستەکان بە قەبارەی هاوشێوە؛ ئەم نەخشە لەگەڵ بیرگەی درێژخایەنی نیشانەی ڕۆیشتنی فەرمان گونجاوە.",
+      "یەکگرتنی سێ چینەکە کێشی بەڵگە بەرز دەکاتەوە؛ جیاوازییان، بۆ نموونە کڕینی پێکهاتەیی بەڕێوەبەرانی دارایی بەرامبەر فرۆشتنی قەرزداری، نیشانەی بازاڕی دوولایەنەیە نەک پەستانی یەک ئاراستە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پوختی پێگەکان و کاریگەریی نزیکەیی نرخ",
+     "t": [
+      "هەنگاوی ١، پوختی یۆرۆ: بەڕێوەبەرانی دارایی ٤٨٧١٤٣ کەمکردنەوەی ٢٤١٠٩٦ یەکسانە بە ٢٤٦٠٤٧ گرێبەستی پوختی کڕین؛ سندوقە قەرزدارەکان ١١٥٨٩٥ کەمکردنەوەی ١٩٢٣٣٣ یەکسانە بە -٧٦٤٣٨ گرێبەستی پوختی فرۆشتن؛ نێوەندگیەرەکان ٣٨١٠٠ کەمکردنەوەی ٢٣٤٣٣٩ یەکسانە بە -١٩٦٢٣٩ گرێبەست.",
+      "هەنگاوی ٢، قەبارەی ڕێژەیی و ئەسمی: ٢٤٦٠٤٧ دابەشکردنی بەسەر کۆی پێگە کراوەکان ١٠٠٨٩٩٥، لێکدانی لە ١٠٠، یەکسانە بە ٢٤.٣٩٪. بە قەبارەی هەر گرێبەستێک ١٢٥٠٠٠ یۆرۆ، بەهای ئەسمیی پوختی بەڕێوەبەرانی دارایی نزیکەی ٣٠.٧٦ ملیار یۆرۆ و بە ڕێژەی ١.٠٦٩ نزیکەی ٣٢.٨٨ ملیار دۆلارە.",
+      "هەنگاوی ٣، گۆڕانکاریی هەفتانەی قەرزدارەکان: کڕینی ٩٢٩١ و فرۆشتنی ٤١٤٩ گرێبەست زیاد بوو؛ پوختی ٥١٤٢ گرێبەست بەرەو کڕین، واتە نزیکەی ٠.٦٤٣ ملیار یۆرۆ یان ٠.٦٨٧ ملیار دۆلار. ئەگەر کۆفیسیێنتی Evans و Lyons، واتە ٠.٥٪ بەرامبەر هەر ١ ملیار دۆلار، تەنها بۆ بەراوردکردنی پێوانە بەکار بهێنین، کاریگەریی نزیکەیی ٠.٣٤٪یە؛ بەڵام یۆرۆ لە هەمان هەفتەدا -٠.٤٪ گۆڕا، کەواتە ڕۆیشتنەکانی تر زاڵ بوون.",
+      "هەنگاوی ٤، یەن: سندوقە قەرزدارەکان لە یەن ٨٥٣٩٠ کڕین و ١٠٦٢٧٤ فرۆشتنیان هەبوو، واتە پوختی -٢٠٨٨٤ گرێبەست یان ٤.٤٣٪ی پێگە کراوەکانی ٤٧١٣٦٤. گۆڕانکاریی هەفتانەی کڕین -٨٠٣٣ و فرۆشتن ١٢٢٠٧ بوو، کەواتە گۆڕانکاریی پوخت -٢٠٢٤٠ گرێبەست، واتە بەرەو فرۆشتنی یەن بوو؛ بە ١٢٥٠٠٠٠٠ یەن بۆ هەر گرێبەستێک، ٢٥٣ ملیار یەن یان بە ڕێژەی ١٦١.٦٨٤ نزیکەی ١.٥٦٥ ملیار دۆلار."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "داتاکانی COT بە دواکەوتنەوە بڵاو دەبنەوە و تەنها بازاڕی داهاتوو دادەپۆشن؛ بەشێکی گەورەی مامەڵەکانی دراو لە دەرەوەی بۆرسەیە. کۆفیسیێنتی Evans و Lyons یش لە بازاڕی مارک و دۆلاری ساڵانی پێشوو دەرهێنراوە و تەنها بۆ تێگەیشتن لە پێوانە بەکار دێت، نەک پێشبینی.",
+      "پێگەی نێوەندگیەرەکان زۆرجار لایەنی بەرامبەری کڕیارانە و پوختی نەرێنییان بە مەرج نییە دیدگای دابەزین بێت. هەروەها ناهاوسەنگیی توند لەوانەیە گەڕانەوەی نرخ بەدوای خۆیدا بهێنێت، نەک بەردەوامبوونی ڕەوت.",
+      "شاخصەکانی ژەهراویبوونی ڕۆیشتن وەک VPIN پەیوەندیی میکانیکییان لەگەڵ چڕیی مامەڵەکاندا هەیە و بەبێ پشتڕاستکردنەوە نابێت بنەمای بڕیار بن. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پوختی پێگەی هەر گروپێکی COT و گۆڕانکاریی هەفتانەکەی بە جیا حیساب بکە.",
+    "پوختەکە دابەش بکە بەسەر کۆی پێگە کراوەکاندا تاکو بەراوردکراو بێت.",
+    "بەهای ئەسمی بە قەبارەی گرێبەست و ڕێژەی ڕۆژ بە دۆلار بگۆڕە.",
+    "ناهاوسەنگیی ڕۆیشتنی فەرمان بە قووڵایی بازاڕ بپێوە.",
+    "یەکگرتنی چینە هێواش، ناوەندی و خێراکان بپشکنە."
+   ],
+   "mistakes": [
+    "خوێندنەوەی پوختی نەرێنیی نێوەندگیەرەکان وەک دیدگای دابەزین.",
+    "پشت بەستن بە قەبارەی خاوی مامەڵەکان لە جیاتی ناهاوسەنگیی فەرمان.",
+    "بەکارهێنانی پێشبینیکارانەی کۆفیسیێنتە مێژووییەکانی ڕۆیشتنی فەرمان.",
+    "پەسەندکردنی شاخصێکی ژەهراویبوون بەبێ تاقیکردنەوەی ئەنجام."
+   ],
+   "terms": [
+    [
+     "Order Flow",
+     "کۆی مامەڵە دەستپێکراوەکان لەلایەن کڕیارانەوە کەمکردنەوەی فرۆشیاران کە زانیاری دەگوازێتەوە بۆ نرخ."
+    ],
+    [
+     "Order Flow Imbalance",
+     "ناهاوسەنگیی دابین و خواست لە باشترین نرخەکانی کڕین و فرۆشتندا کە لەگەڵ گۆڕانکارییە کورتخایەنەکانی نرخ پەیوەندیی ڕاستەهێڵی هەیە."
+    ],
+    [
+     "Metaorder",
+     "فەرمانی گەورەی دامەزراوەیی کە بۆ هەڵمژین لە شلێتیی سنوورداردا بۆ فەرمانە بچووکەکان ورد دەکرێتەوە."
+    ],
+    [
+     "Commitments of Traders (COT)",
+     "ڕاپۆرتی هەفتانەی CFTC لە پێگەکانی گروپە جیاوازەکانی بازرگانان لە بازاڕی داهاتوودا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2180,5 +2356,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:06:47+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:06:52+00:00"
+  }
  }
 }

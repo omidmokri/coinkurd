@@ -373,6 +373,172 @@
      "روزی که قیمت در حد می‌ماند و طرف مقابل کافی برای معامله وجود ندارد."
     ]
    ]
+  },
+  "en": {
+   "title": "Daily Price Limits (Limit Up and Limit Down) in Agricultural Futures",
+   "dek": "A theoretical and practical guide to daily price limits in agricultural futures: learn how these limits are calculated and reset every six months, what empirical evidence suggests regarding their impact on volatility and liquidity, and how to quantify the risk of being 'locked' at the limit.",
+   "sections": [
+    {
+     "h": "Context: Corn under pressure and livestock at peak volatility",
+     "t": [
+      "On December 10, 2026, following a reduction in export estimates by the USDA, the March corn futures contract fell 9 cents to close at $4.4650 per bushel, the lowest close for this contract since June 29; 2026-27 ending stocks also increased by 100 million bushels to reach 1.858 billion bushels.",
+      "In the livestock market, February live cattle futures rose $3.63 on December 14 to reach 223.00, and January feeder cattle futures jumped $6.00 to settle at 326.90; the CVOL implied volatility index for these two markets was recorded at 16.3% and 17.3%, respectively. Simultaneously in energy, WTI oil changed by -15.47% in one month and natural gas by -7.09% in one week; in such an environment, the question of 'how far the price is allowed to move' is no longer theoretical."
+     ]
+    },
+    {
+     "h": "Concept: Initial Limit, Expanded Limit, and Locked Day",
+     "t": [
+      "The daily price limit determines how far the futures transaction price can deviate from the previous day's settlement price; trading at a price beyond the initial limit, up or down, is not possible. When the price reaches the ceiling, a 'Limit Up' occurs, and when it reaches the floor, a 'Limit Down' occurs.",
+      "In grains and oilseeds, limits are reset twice a year, for the first trading day of May and the first trading day of November: the average of prices over a reference period is multiplied by a specific percentage; this percentage for corn is 7%. If a contract closes at the limit, an expanded limit is activated, which is approximately 50% larger than the normal limit.",
+      "In the US stock market, the mechanism is different: 'Limit Up–Limit Down' (LULD) bands are usually 5%, 10%, or 20% around the reference price, and if the price does not return within the band within 15 seconds, trading is paused for five minutes; a market-wide halt is also triggered at thresholds of 7%, 13%, and 20%. In agricultural futures, however, trading is not paused; the price simply cannot cross the boundary.",
+      "“A trading halt in a severe crash gives the market a chance to breathe; in a world where machines never sleep, sometimes the most important rule is the rule of the pause.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Do price limits calm the market?",
+     "t": [
+      "Research on the Tokyo Stock Exchange (1997) tested three hypotheses: volatility spillover to subsequent days, delay in price discovery, and trading disruption. The results confirmed all three hypotheses and showed that price limits might be inefficient.",
+      "A study by the American Journal of Agricultural Economics (2022) using intraday futures and options data from 2014 to 2019 for hogs and live cattle showed that price limits neither reduce volatility nor improve liquidity; after reopening, volatility is significantly higher and liquidity is lower. Contrary to popular belief, trading does not shift to the options market without limits, and the implied price extracted from options on locked days is a biased and noisy estimate of the equilibrium price.",
+      "In the stock market as well, the SEC staff's assessment of the LULD pilot program did not find a reduction in clearly erroneous trades and reported an increase in the frequency of halts in Tier 2 securities; meaning price boundaries, whether in stocks or commodities, are not a substitute for risk management."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three measurements before holding a position",
+     "t": [
+      "Convert the distance to the limit into a percentage of the price: a fixed dollar limit is a larger percentage of the price at a lower price, and vice versa; the six-month reset keeps this ratio approximately around the base percentage.",
+      "Calculate the 'two-day locked' scenario: one day at the initial limit and the next day at the expanded limit, without the possibility of exiting.",
+      "Do not rely on options hedging on a locked day; evidence shows that liquidity in that market also dries up on these days.",
+      "Always read the limit figure from the current exchange notice. The last table this article was able to access was the execution table from May 1, 2026; since limits are reset again on the first trading day of November, the figures in the example below are for teaching the method and must be replaced with the current table."
+     ]
+    },
+    {
+     "h": "Example using today's data: March corn at $4.4650",
+     "t": [
+      "Step 1: With an initial limit of $0.30 and an expanded limit of $0.45 in the May table, and a price of $4.4650, the initial limit is 6.72% and the expanded limit is 10.08% of the price.",
+      "Step 2: If the average of the reference period were equal to today's price, the 7% rule would give a limit equal to $0.3126; the proximity of this number to 0.30 shows how the rule aligns the limit with the price level.",
+      "Step 3: The 9-cent drop on December 10 was equivalent to $0.09 and only 30% of the initial limit; meaning even a day with important news was far from being locked.",
+      "Step 4: With a hypothetical 5,000-bushel contract, the initial limit move is $1,500 and the expanded limit move is $2,250; two consecutive locked days without the possibility of exiting creates a $3,750 loss, which for a hypothetical $25,000 account is equal to 15% of capital.",
+      "Step 5, comparison with livestock: The $3.63 jump in live cattle on a price of 223.00 was equal to 1.63%, and the $6.00 jump in feeder cattle on 326.90 was equal to 1.84%; comparing the daily move percentage with the limit percentage shows each market's proximity to being locked."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "A price limit does not eliminate loss, it only transfers it to subsequent days; on a locked day, a stop-loss order may not execute at all, and the next day's reopening may be accompanied by higher volatility and lower liquidity.",
+      "The implied price of options on a locked day is a biased and noisy estimate; valuing a portfolio based on it can make the actual loss appear smaller than it is. Also, put the May and November reset dates on your risk calendar, because the size of the limit and consequently the worst-case scenario change. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Read the current initial and expanded limits of the contract from the latest exchange notice.",
+    "Calculate the distance from yesterday's settlement price to the limit as a percentage of the price.",
+    "Assess the loss of the two-day locked scenario with the actual position size.",
+    "Note the dates of important supply and demand reports and the dates of limit resets.",
+    "Have an alternative plan for a locked day that does not depend on options market liquidity."
+   ],
+   "mistakes": [
+    "The misconception that the price limit is the ceiling of loss; in practice, losses accumulate over consecutive days.",
+    "Using an old limit number after a six-month reset.",
+    "Equating the stock trading halt mechanism with the commodity futures price limit.",
+    "Relying on the implied price of options to value a position on a locked day."
+   ],
+   "terms": [
+    [
+     "Limit Up / Limit Down",
+     "The futures price reaching the daily allowed ceiling or floor relative to the previous day's settlement price."
+    ],
+    [
+     "Expanded Limit",
+     "A larger limit that is activated after a contract closes at the limit, which in grains is approximately 50% larger than the normal limit."
+    ],
+    [
+     "Locked-limit day",
+     "A day when the price remains at the limit and there is not enough counterparty to trade."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "سنووری نوسانی ڕۆژانە (Limit Up و Limit Down) لە گرێبەستەکانی داهاتووی کشتوکاڵیدا",
+   "dek": "ڕێبەرێکی تیۆری و کردەیی بۆ سنووری نوسانی ڕۆژانە لە گرێبەستەکانی داهاتووی کشتوکاڵیدا: فێربن کە ئەم سنوورانە چۆن دەژمێردرێن و هەر شەش مانگ جارێک چۆن نوێ دەکرێنەوە، بەڵگە ئەزموونییەکان سەبارەت بە کاریگەرییان لەسەر نوسان و شلێتی (نەقدینەیی) بازاڕ چی دەڵێن، و چۆن مەترسیی «قوفڵبوونی» نرخ بە شێوەی ژمارەیی هەڵبسەنگێنن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: گەنمەشامی لەژێر گوشار و ئاژەڵ لە لووتکەی نوساندا",
+     "t": [
+      "لە ١٠ی کانوونی یەکەمی ٢٠٢٦ و دوای کەمکردنەوەی پێشبینیی هەناردەکردن لەلایەن وەزارەتی کشتوکاڵی ئەمریکاوە، گرێبەستی داهاتووی گەنمەشامی بۆ مانگی ئازار ٩ سەنت دابەزی و لە ٤.٤٦٥٠ دۆلار بۆ هەر بۆشڵێک داخرا، کە نزمترین ئاستی داخستنی ئەم گرێبەستە بوو لە ٢٩ی حوزەیرانەوە؛ کۆگاکانی کۆتایی وەرزی ٢٠٢٦-٢٧یش ١٠٠ ملیۆن بۆشڵ زیادی کرد و گەیشتە ١.٨٥٨ ملیار بۆشڵ.",
+      "لە بازاڕی ئاژەڵدا، گرێبەستی داهاتووی گای زیندووی مانگی شوبات لە ١٤ی کانوونی یەکەمدا ٣.٦٣ دۆلار بەرز بووەوە و گەیشتە ٢٢٣.٠٠ و گرێبەستی داهاتووی گوێرەکەی قەڵەوکردنی مانگی کانوونی دووەم بە بازێکی ٦.٠٠ دۆلاری لە ٣٢٦.٩٠ وەستا؛ شاخصی نوسانی چاوەڕوانکراوی CVOL بۆ ئەم دوو بازاڕە ١٦.٣% و ١٧.٣% تۆمار کرا. هاوکات لە وزەدا، نەوتی WTI لە یەک مانگدا ١٥.٤٧%- و گازی سروشتی لە یەک هەفتەدا ٧.٠٩%- گۆڕانکارییان بەسەردا هاتووە؛ لە ژینگەیەکی وادا پرسیاری «نرخ تا کوێ ڕێگەی پێ دەدرێت بجووڵێت» چیتر تیۆری نییە."
+     ]
+    },
+    {
+     "h": "چەمک: سنووری سەرەتایی، سنووری فراوانکراو و ڕۆژی قوفڵبوو",
+     "t": [
+      "سنووری نوسانی ڕۆژانە دیاری دەکات کە نرخی مامەڵەی داهاتوو تا چ مەودایەک دەتوانێت لە نرخی یەکلاکردنەوەی ڕۆژی پێشوو دوور بکەوێتەوە؛ مامەڵەکردن بە نرخێک زیاتر لە سنووری سەرەتایی، بەرز یان نزم، مومکین نییە. کاتێک نرخ دەگاتە لووتکە «سنووری سەرەوە» (Limit Up) و کاتێک دەگاتە بنکە «سنووری خوارەوە» (Limit Down) ڕوویداوە.",
+      "لە دانەوێڵە و تۆوە ڕۆنییەکاندا، سنوورەکان دوو جار لە ساڵێکدا و بۆ یەکەم ڕۆژی مامەڵەکردنی مانگی ئایار و یەکەم ڕۆژی مامەڵەکردنی مانگی تشرینی دووەم نوێ دەکرێنەوە: تێکڕای نرخەکانی ماوەیەکی دیاریکراو لە ڕێژەیەکی دیاریکراودا لێک دەدرێت؛ ئەم ڕێژەیە بۆ گەنمەشامی ٧%یە. ئەگەر گرێبەستێک لە سنوورەکەدا دابخرێت، سنوورێکی فراوانکراو چالاک دەبێت کە نزیکەی ٥٠% گەورەترە لە سنووری ئاسایی.",
+      "لە بازاڕی پشکەکانی ئەمریکادا میکانیزمەکە جیاوازە: باندەکانی «سنووری سەرەوە-سنووری خوارەوە» (LULD) بەزۆری ٥%، ١٠% یان ٢٠%ی دەوروبەری نرخی بنەمایین و ئەگەر نرخ لە ماوەی ١٥ چرکەدا نەگەڕێتەوە ناو باندەکە، مامەڵە بۆ پێنج خولەک ڕادەگیرێت؛ ڕاگرتنی گشتیی بازاڕیش لە ئاستەکانی ٧%، ١٣% و ٢٠% چالاک دەبێت. بەڵام لە داهاتووی کشتوکاڵیدا مامەڵە ڕاناگیرێت؛ تەنها نرخ ناتوانێت لە سنوورەکە تێپەڕێت.",
+      "«وەستاندنی کاتیی مامەڵە لە ڕووخانی توندا دەرفەتی هەناسەدان دەداتە بازاڕ؛ لە جیهانێکدا کە ماشێنەکان ناخەون، هەندێک جار گرنگترین یاسا، یاسای وەستانە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: ئایا سنووری نوسان بازاڕ هێور دەکەنەوە؟",
+     "t": [
+      "توێژینەوەیەک لەسەر بۆرسەی تۆکیۆ (١٩٩٧) سێ گریمانەی تاقی کردەوە: لافاوی نوسان بۆ ڕۆژانی دواتر، دواکەوتن لە دۆزینەوەی نرخ و تێکچوونی مامەڵە. ئەنجامەکان هەرسێ گریمانەکەیان پشتڕاست کردەوە و نیشانیان دا کە سنوورە قیمەتییەکان لەوانەیە بێکاریگەر بن.",
+      "توێژینەوەی گۆڤاری ئەمریکیی ئابووریی کشتوکاڵی (٢٠٢٢) بە بەکارهێنانی داتای ڕۆژانەی داهاتوو و بژاردەی مامەڵە لە ساڵانی ٢٠١٤ تا ٢٠١٩ بۆ بەراز و گای زیندوو نیشانی دا سنوورە قیمەتییەکان نە نوسان کەم دەکەنەوە و نە شلێتی باشتر دەکەن؛ دوای کردنەوەی بازاڕ، نوسان بە شێوەیەکی بەرچاو بەرزتر و شلێتی نزمترە. پێچەوانەی تێگەیشتنی باو، مامەڵە ناگوێزرێتەوە بۆ بازاڕی بێ سنووری بژاردەی مامەڵە و نرخی چاوەڕوانکراوی وەرگیراو لە بژاردەکان لە ڕۆژانی قوفڵبوودا خەمڵاندنێکی هەڵە و پڕ لە ژاوەژاوە لە نرخی هاوسەنگ.",
+      "لە بازاڕی پشکەکانیشدا هەڵسەنگاندنی شارەزایانی کۆمیسیۆنی بۆرسەی ئەمریکا لەسەر پلانی تاقیکاریی LULD هیچ کەمبوونەوەیەکی لە مامەڵە هەڵەکاندا نەدۆزییەوە و زیادیبوونی ژمارەی ڕاگرتنەکانی لە پشکەکانی پلە دوودا ڕاگەیاند؛ واتە سنوورە قیمەتییەکان، چ لە پشک و چ لە کاڵادا، جێگرەوەی بەڕێوەبردنی مەترسی نین."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ پێوانە پێش پاراستنی پێگە",
+     "t": [
+      "مەودای تا سنوورەکە بکەن بە ڕێژەی نرخ: سنووری جێگیری دۆلاری لە نرخی نزمتردا، ڕێژەیەکی گەورەتری نرخە و بە پێچەوانەوە؛ نوێکردنەوەی شەش مانگی ئەم ڕێژەیە نزیکەی لە دەوروبەری ڕێژەی بنەڕەتی دەهێڵێتەوە.",
+      "سیناریۆی «دوو ڕۆژی قوفڵبوو» بژمێرن: ڕۆژێک بە سنووری سەرەتایی و ڕۆژی دواتر بە سنووری فراوانکراو، بەبێ ئەوەی دەرفەتی دەرچوون هەبێت.",
+      "پشت بە داپۆشین بە بژاردەی مامەڵە لە ڕۆژی قوفڵبوودا مەبەستن؛ بەڵگەکان نیشانی دەدەن شلێتی هەمان بازاڕیش لەم ڕۆژانەدا وشک دەبێت.",
+      "ژمارەی سنوورەکە هەمیشە لە ڕاگەیەندراوی ئێستای بۆرسە بخوێننەوە. دوایین خشتە کە ئەم نووسینە توانی بیکاتەوە، خشتەی جێبەجێکاریی ١ی ئایاری ٢٠٢٦ە؛ چونکە سنوورەکان لە یەکەم ڕۆژی مامەڵەکردنی تشرینی دووەمدا دووبارە ڕێک دەخرێنەوە، ژمارەکانی نموونەی خوارەوە بۆ فێرکاریی ڕێگاکەیە و دەبێت لەگەڵ خشتەی ئێستادا بگۆڕدرێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: گەنمەشامی ئازار بە ٤.٤٦٥٠ دۆلار",
+     "t": [
+      "هەنگاوی ١: بە سنووری سەرەتایی ٠.٣٠ دۆلار و سنووری فراوانکراوی ٠.٤٥ دۆلار لە خشتەی مانگی ئایاردا، و نرخی ٤.٤٦٥٠ دۆلار، سنووری سەرەتایی ٦.٧٢% و سنووری فراوانکراو ١٠.٠٨%ی نرخەکەیە.",
+      "هەنگاوی ٢: ئەگەر تێکڕای ماوەی بنەما یەکسان بوایە بە نرخی ئەمڕۆ، یاسای ٧% سنوورێکی یەکسان بە ٠.٣١٢٦ دۆلاری دەدا؛ نزیکیی ئەم ژمارەیە لە ٠.٣٠ نیشان دەدات یاساکە چۆن سنوورەکە لەگەڵ ئاستی نرخدا هاوتەریب دەکات.",
+      "هەنگاوی ٣: دابەزینی ٩ سەنتی ١٠ی کانوونی یەکەم یەکسان بوو بە ٠.٠٩ دۆلار و تەنها ٣٠%ی سنووری سەرەتایی بوو؛ واتە تەنانەت ڕۆژێکی هەواڵی گرنگیش مەودایەکی زۆری لەگەڵ قوفڵبووندا هەبوو.",
+      "هەنگاوی ٤: بە گرێبەستێکی گریمانەیی ٥٠٠٠ بۆشڵی، جووڵەی سنووری سەرەتایی ١٥٠٠ دۆلار و جووڵەی سنووری فراوانکراو ٢٢٥٠ دۆلارە؛ دوو ڕۆژی قوفڵبووی لەدوای یەک بەبێ دەرفەتی دەرچوون ٣٧٥٠ دۆلار زیان دروست دەکات کە بۆ هەژماری گریمانەیی ٢٥٠٠٠ دۆلاری یەکسانە بە ١٥%ی سەرمایە.",
+      "هەنگاوی ٥، بەراورد لەگەڵ ئاژەڵ: بازێکی ٣.٦٣ دۆلاریی گای زیندوو لەسەر نرخی ٢٢٣.٠٠ یەکسان بوو بە ١.٦٣% و بازی ٦.٠٠ دۆلاریی گوێرەکەی قەڵەوکردن لەسەر ٣٢٦.٩٠ یەکسان بوو بە ١.٨٤%؛ بەراوردی ڕێژەی جووڵەی ڕۆژانە لەگەڵ ڕێژەی سنوور، نزیکیی هەر بازاڕێک بۆ قوفڵبوون نیشان دەدات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "سنووری نوسان زیان ناهێڵێت، تەنها دەیگوازێتەوە بۆ ڕۆژانی دواتر؛ لە ڕۆژی قوفڵبوودا، فەرمانی سنووری زیان لەوانەیە هەر جێبەجێ نەکرێت و کردنەوەی ڕۆژی دواتر بە نوسانی بەرزتر و شلێتی کەمترەوە بێت.",
+      "نرخی چاوەڕوانکراوی بژاردەی مامەڵە لە ڕۆژی قوفڵبوودا خەمڵاندنێکی هەڵە و پڕ لە ژاوەژاوە؛ هەڵسەنگاندنی پۆرتفۆلیۆ لەسەر بنەمای ئەو دەتوانێت زیانی ڕاستەقینە کەمتر لەوەی هەیە نیشان بدات. هەروەها بەروارەکانی نوێکردنەوەی ئایار و تشرینی دووەم لە ڕۆژژمێری مەترسیدا دابنێن، چونکە قەبارەی سنوور و لە ئەنجامدا خراپترین سیناریۆ دەگۆڕێت. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "سنووری سەرەتایی و سنووری فراوانکراوی ئێستای گرێبەستەکە لە دوایین ڕاگەیەندراوی بۆرسە بخوێننەوە.",
+    "مەودای نرخی یەکلاکردنەوەی دوێنێ تا سنوورەکە بە ڕێژەی نرخ بژمێرن.",
+    "زیانی سیناریۆی دوو ڕۆژی قوفڵبوو بە قەبارەی ڕاستەقینەی پێگەکە هەڵبسەنگێنن.",
+    "بەرواری ڕاپۆرتە گرنگەکانی خستنەڕوو و داواکاری و بەرواری نوێکردنەوەی سنوورەکان تۆمار بکەن.",
+    "بۆ ڕۆژی قوفڵبوو بەرنامەیەکی جێگرەوەتان هەبێت کە بە شلێتی بازاڕی بژاردەکانەوە بەند نەبێت."
+   ],
+   "mistakes": [
+    "ئەم تێگەیشتنەی کە سنووری نوسان لووتکەی زیانە؛ لە کردەدا زیان لە ڕۆژانی لەدوای یەکدا کۆ دەبێتەوە.",
+    "بەکارهێنانی ژمارەی سنووری کۆن دوای نوێکردنەوەی شەش مانگی.",
+    "یەک زانینی میکانیزمی ڕاگرتنی مامەڵەی پشکەکان لەگەڵ سنووری قیمەتیی داهاتووی کاڵا.",
+    "پشت بەستن بە نرخی چاوەڕوانکراوی بژاردەکان بۆ هەڵسەنگاندنی پێگە لە ڕۆژی قوفڵبوودا."
+   ],
+   "terms": [
+    [
+     "Limit Up / Limit Down",
+     "گەیشتنی نرخی داهاتوو بە لووتکە یان بنکەی ڕێگەپێدراوی ڕۆژانە بەراورد بە نرخی یەکلاکردنەوەی ڕۆژی پێشوو."
+    ],
+    [
+     "Expanded Limit",
+     "سنوورێکی گەورەتر کە دوای داخستنی گرێبەست لە سنوورەکەدا چالاک دەبێت و لە دانەوێڵەدا نزیکەی ٥٠% گەورەترە لە سنووری ئاسایی."
+    ],
+    [
+     "Locked-limit day",
+     "ڕۆژێک کە نرخ لە سنوورەکەدا دەمێنێتەوە و لایەنی بەرامبەری پێویست بۆ مامەڵەکردن بوونی نییە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1557,5 +1723,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:35+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:42+00:00"
+  }
  }
 }

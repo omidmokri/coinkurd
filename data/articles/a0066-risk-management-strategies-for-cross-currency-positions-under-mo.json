@@ -404,6 +404,89 @@
      "احتمال زیان ناگهانی و بزرگ ناشی از بسته شدن جمعی موقعیت‌ها که چولگی منفی بازده را می‌سازد."
     ]
    ]
+  },
+  "en": {
+   "title": "Risk management strategies for cross positions under policy divergence conditions",
+   "dek": "A theoretical and practical guide to managing risk in cross-currency pairs such as GBP/JPY and EUR/JPY during a period when central banks are moving in different directions and at different speeds; from constructing cross rates from two legs to measuring carry income, break-even thresholds, and position sizing using December 2026 data.",
+   "sections": [
+    {
+     "h": "Context: Four central banks, four different paths in one week",
+     "t": [
+      "In the past week, policy divergence became evident in an unprecedented manner. The Federal Reserve raised rates by a quarter of a percentage point to 4.00%–4.25%, and futures contracts are pricing in an average of 4.64% by June 2027. The European Central Bank increased the deposit facility rate to 2.75% as of December 23. The Bank of England, in a 5-to-4 vote, held rates at 4% but signaled a potential hike in February, and the Bank of Japan, in a 7-to-2 vote, raised rates by 25 basis points to 1.5%.",
+      "Despite the rate hike in Japan, the yen initially strengthened by 0.5% before giving back most of those gains, with USD/JPY trading at 161.29. The December 22 reference rates were recorded at 161.684 for USD/JPY, 1.2786 for GBP/USD, and 1.069 for EUR/USD. MUFG estimates Japan's intervention vulnerability index at nearly 70 out of 100."
+     ]
+    },
+    {
+     "h": "Concept: Cross position, two legs, and a hidden risk",
+     "t": [
+      "A cross position is a trade on a currency pair that does not include the dollar, such as GBP/JPY or EUR/JPY. The cross rate is derived from the product of two dollar-based legs, and its return is approximately equal to the sum of the returns of the two legs. Consequently, the risk of a cross position depends on the volatility of each leg and the correlation between them; when both legs move in the same direction against the dollar, the dollar effect is neutralized, leaving only the difference between the two economies and their monetary policies.",
+      "Policy divergence has two simultaneous effects: the interest rate differential creates carry income, while simultaneously making event risk two-sided, as either central bank can surprise the market. In yen pairs, the possibility of currency intervention is a third risk that is not measured by the interest rate differential.",
+      "“Leverage doesn't lower your tolerance for mistakes; it eliminates patience. With leverage, a right analysis that pays off late is the same as a wrong one.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Carry income versus crash risk",
+     "t": [
+      "Brunnermeier, Nagel, and Pedersen demonstrated that carry traders are exposed to crash risk: the exchange rate movement between high-interest and low-interest currencies exhibits negative skewness, and this skewness stems from the sudden unwinding of positions during periods when risk appetite and funding liquidity decline. They also documented excess co-movement among currencies with similar interest rates.",
+      "Menkhoff et al., in the Journal of Finance, showed that the returns of high-interest currencies have a negative relationship with global currency market volatility shocks, and the global volatility factor explains more than 90% of the cross-sectional difference in excess returns of five carry portfolios; carry performs poorly especially during periods of turmoil.",
+      "Jurek, in the Journal of Financial Economics, using out-of-the-money options, showed that the crash risk premium accounts for at most one-third of the excess carry return in G10 currencies. The practical takeaway is that hedging crash risk may preserve a large portion of the carry income."
+     ]
+    },
+    {
+     "h": "Analytical framework: Five risk management rules for cross positions",
+     "t": [
+      "Determine position size based on the volatility of the cross rate itself, not the volatility of one of the two legs; the correlation of the legs changes during turmoil.",
+      "Global volatility filter: When overall currency market volatility rises, reduce the size of carry positions; this is the channel highlighted by Menkhoff et al.",
+      "Include crash hedging with out-of-the-money options as an insurance cost in the calculation of carry income.",
+      "View both central bank calendars and the potential intervention window together; a cross position has two event calendars, not one.",
+      "Avoid the hidden accumulation of a common risk: multiple long positions on yen pairs are, in practice, one large bet on the yen."
+     ]
+    },
+    {
+     "h": "Example using today's data: Synthetic GBP/JPY, carry income, and break-even threshold",
+     "t": [
+      "Step 1: The GBP/JPY rate is derived from the product of the two legs, 206.73 and the EUR/JPY rate of 172.84. The approximate one-month change in GBP/JPY from the sum of the two legs' changes is -0.56%, and its one-year change is -1.77%; while the pound itself changed by -5.18% in one year, a large portion of this decline was neutralized by the strengthening of the dollar against the yen.",
+      "Step 2: The policy rate differential between the UK and Japan is 2.50 percentage points, and the deposit rate differential between Europe and Japan is 1.25 percentage points. For a hypothetical long position of £100,000 in GBP/JPY, the gross annual carry income is approximately £2,500 or £208.33 per month, excluding broker costs.",
+      "Step 3: One year of income is wiped out by a 2.50% decline in the cross rate, i.e., GBP/JPY reaching 201.56. A hypothetical 5% yen shock, such as what an intervention or a Bank of Japan surprise might cause, creates a loss equal to £5,000 or 2 years of carry income.",
+      "Step 4, position sizing: With a hypothetical account of £50,000 and 1% risk per trade, the maximum allowable loss is £500. If the stop-loss distance is set at 2% based on the cross rate volatility, the position size is £25,000, which is one-fourth of the £100,000 position, and the annual carry income is £625."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Carry income in a cross position accumulates slowly and predictably, while losses arrive quickly and suddenly; the negative skewness of carry that Brunnermeier et al. documented is exactly this. Calculating returns based on the mean, without a crash scenario, provides a misleading picture.",
+      "In yen pairs, intervention risk is not managed by stop-loss distance, because the intervention move can jump over the stop-loss. The position size must be able to withstand a hypothetical multi-percent shock.",
+      "Combining volatility-based position sizing, the global volatility filter, and crash hedging does not eliminate risk but makes it measurable. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Construct the cross rate from two legs and record the changes of each leg separately.",
+    "Calculate the interest rate differential after deducting the broker's swap cost.",
+    "Write the carry income break-even threshold as a price.",
+    "Review both central bank calendars and signs of intervention weekly.",
+    "Assess the total risk of all positions that share a common currency together."
+   ],
+   "mistakes": [
+    "Relying on the interest rate differential as the sole reason for holding a position.",
+    "Measuring the risk of a cross position using the volatility of only one of the legs.",
+    "Opening several yen positions under the assumption that it is diversified.",
+    "Ignoring the cost of crash insurance in the calculation of expected returns."
+   ],
+   "terms": [
+    [
+     "Cross Rate",
+     "The rate between two non-dollar currencies obtained from the product or division of two dollar-based rates."
+    ],
+    [
+     "Carry Trade",
+     "Borrowing in a low-interest currency and holding a high-interest currency to earn the interest rate differential."
+    ],
+    [
+     "Crash Risk",
+     "The probability of a sudden and large loss resulting from the collective unwinding of positions, which creates negative return skewness."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2114,5 +2197,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:01+00:00"
+  }
  }
 }

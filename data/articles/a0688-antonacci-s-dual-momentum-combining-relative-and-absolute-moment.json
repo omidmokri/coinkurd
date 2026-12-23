@@ -373,6 +373,176 @@
      "نرخ آستانه؛ کمترین بازدهی که دارایی پرریسک باید از آن بگذرد تا ارزش نگهداری داشته باشد."
     ]
    ]
+  },
+  "en": {
+   "title": "Antonacci's Dual Momentum: Combining relative and absolute momentum in allocation",
+   "dek": "A theoretical and practical guide to Gary Antonacci's dual momentum: how relative momentum selects the winning asset among several, how absolute momentum decides whether to stay in the market based on a Treasury bill threshold, and what these two filters indicate based on current data for US stocks, European stocks, and gold.",
+   "sections": [
+    {
+     "h": "Context: Higher cash threshold, more volatile stock market",
+     "t": [
+      "On December 9, the Federal Reserve voted 12-0 to raise the target range for the federal funds rate by a quarter percentage point to 4% to 4-1/4%, noting that inflation remains high. The secondary market rate for three-month Treasury bills was 4.30% on December 18.",
+      "The S&P 500 fell 11.6% from its October 6 record to November 20; however, money flow into equity funds in 2026 was approximately 1.3 trillion USD, and technology funds set a record by attracting about 91 billion USD.",
+      "According to the site's recorded data, as of December 21, the one-year return of the S&P 500 was 8.48% and the Euro Stoxx 50 was 8.42%, while the one-year change in gold was -17.78%. When the Treasury bill rate is near 4.30%, the threshold that any risky asset must exceed also rises; this is where dual momentum becomes meaningful."
+     ]
+    },
+    {
+     "h": "Concept: Two consecutive questions",
+     "t": [
+      "Relative (or Cross-Sectional) Momentum asks: Among several assets, which has performed better over the past period? Jegadeesh and Titman showed that buying past winning stocks and selling losers over 3- to 12-month holding periods yields significant positive returns.",
+      "Absolute (or Time-Series) Momentum asks: Has this winning asset had a positive excess return relative to the risk-free asset? Antonacci defined this test using Treasury bill returns as the threshold rate: we only enter a risky asset when its return is higher than that of Treasury bills.",
+      "The combined rule is simple: first, select the winner using relative momentum, then test it with absolute momentum; if it fails, capital moves to short-term bonds or Treasury bills. Antonacci chose a twelve-month look-back period because it is more common and has lower transaction costs."
+     ]
+    },
+    {
+     "h": "Research evidence: Higher returns than one, lower drawdowns than the other",
+     "t": [
+      "According to Antonacci, relative and absolute momentum each improve returns on their own, but absolute momentum is more effective in reducing volatility and drawdowns, and combining the two yields better results. In his results, the dual strategy showed a 400 basis point increase in returns, doubled the Sharpe ratio, and halved the maximum drawdown.",
+      "Moskowitz, Ooi, and Pedersen found time-series momentum to be significant in stock, currency, commodity, and bond indices for each of 58 liquid instruments: return persistence for one to 12 months, which partially reverses over longer horizons, and best performance in extreme markets. Hurst et al. reported the consistent profitability of this strategy over 137 years.",
+      "The other side of the coin is the momentum crash: Daniel and Moskowitz showed that these crashes occur in panic states, following market declines and during high volatility, and coincide with market rebounds. Cooper et al. also reported the average monthly momentum profit as 0.93% after positive market returns and -0.37% after negative returns."
+     ]
+    },
+    {
+     "h": "Analytical framework: Step-by-step implementation of dual momentum",
+     "t": [
+      "Select a small and distinct asset universe; the classic version is US stocks, non-US stocks, and short-term bonds.",
+      "Calculate the twelve-month total return of each asset using a base currency; comparing indices in local currencies hides the effect of exchange rates.",
+      "Select the relative winner and compare its return with the Treasury bill return for the same period; if the excess return is negative, move to bonds or Treasury bills.",
+      "Review the decision monthly on a fixed day to reduce transaction costs and emotional decisions.",
+      "Before execution, test the strategy's behavior during rebound periods following a crash; that is where momentum suffers the most.",
+      "“Survival is not a coward's strategy; it is the prerequisite of courage. Only those who are still here can be brave at the next big opportunity.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Example based on current data: US stocks, Europe, and gold versus Treasury bills",
+     "t": [
+      "Step 1, twelve-month relative momentum: S&P 500 return minus Euro Stoxx 50 return is 8.48 minus 8.42, which is 0.06 percentage points; the relative winner is US stocks, but by a very small margin.",
+      "Step 2, absolute momentum: Winner's return minus the three-month Treasury bill rate is 8.48 minus 4.30, which is 4.18 percentage points; it is positive, so it passes the absolute filter. Note that 4.30 is today's annualized rate and is an approximate substitute for the realized Treasury bill return over the past twelve months.",
+      "Step 3, gold in the same test: -17.78 minus 4.30 is -22.08 percentage points; gold would have failed the absolute filter even if it were in the asset universe.",
+      "Step 4, sensitivity to the look-back period: In a one-month horizon, the Euro Stoxx 50 is ahead with 3.67% compared to the S&P 500 with 2.42%; the difference is 1.25 percentage points and the winner changes. The 0.06 percentage point difference in Step 1 means the twelve-month winner can also change with a few days of movement.",
+      "Step 5, opportunity cost of staying in cash: If the absolute filter fails and a hypothetical 100,000 USD portfolio moves to Treasury bills, at a 4.30% rate, the approximate monthly income is 358.33 USD; meaning exiting the market at these rates does not have zero cost, but it is not without return either."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Momentum is vulnerable in rebounds following a crash: the absolute filter may keep you out right after the market bottom. Also, because returns are persistent up to a year and partially reverse over longer horizons, the length of the look-back period is a sensitive variable, not a technical detail.",
+      "Recorded indices are in local currency and exclude dividends; precise comparison requires total return with a base currency. Backtest results are not a guarantee of repetition. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "The asset universe is small, distinct, and predefined.",
+    "Returns are total (including dividends) and calculated with a base currency.",
+    "The absolute threshold is the Treasury bill return for the same period.",
+    "The review day and period are fixed.",
+    "Strategy behavior has been examined during rebound periods following a crash."
+   ],
+   "mistakes": [
+    "Executing relative momentum without an absolute filter and staying in a winning asset that has simply lost less than the others.",
+    "Comparing indices in different currencies without conversion.",
+    "Changing the look-back period after seeing the result.",
+    "Interpreting a difference of a few hundredths of a percent between two assets as a meaningful lead."
+   ],
+   "terms": [
+    [
+     "Relative Momentum",
+     "Ranking assets based on past returns and selecting the winner in comparison to others."
+    ],
+    [
+     "Absolute Momentum",
+     "Comparing an asset's past return with the Treasury bill return; if the excess return is not positive, the asset is discarded."
+    ],
+    [
+     "Hurdle Rate",
+     "Threshold rate; the minimum return that a risky asset must exceed to be worth holding."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆمێنتۆمی دووانە (Dual Momentum)ی ئانتۆناچی: تێکەڵکردنی مۆمێنتۆمی ڕێژەیی و ڕەها لە تەرخانکردنی سەرمایەدا",
+   "dek": "ڕێبەری تیۆری و کردەیی مۆمێنتۆمی دووانەی گری ئانتۆناچی: چۆن مۆمێنتۆمی ڕێژەیی لە نێوان چەند داراییەکدا براوەکان هەڵدەبژێرێت، مۆمێنتۆمی ڕەها بە بەکارهێنانی ئاستی بەربەستی قەواڵە داراییەکانی خەزێنە بڕیار دەدات ئایا هەر لە بازاڕدا بمێنینەوە یان نا، و ئەم دوو پاڵێوەرە لەسەر داتاکانی ئەمڕۆی پشکەکانی ئەمریکا، ئەورووپا و زێڕ چی دەڵێن.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: ئاستی بەربەستی نەختینەی بەرزتر، بازاڕی پشکی پڕ لە گۆڕانکاری زیاتر",
+     "t": [
+      "فیدراڵ ڕیزێڤ لە ٩ی کانوونی یەکەم بە دەنگی ١٢ بە سفر، مەودای ئامانجی ڕێژەی سوودی فیدراڵی بە چارەکێکی یەکەی سەدی بەرزکردەوە بۆ ٤ بۆ ٤-١/٤ سەد و ڕایگەیاند کە هەڵاوسان هێشتا بەرزە. ڕێژەی بازاڕی دووەمی قەواڵە داراییەکانی خەزێنەی سێ مانگە لە ١٨ی کانوونی یەکەم لەسەر ٤.٣٠ سەد بوو.",
+      "S&P 500 لە لووتکەی ٦ی تشرینی یەکەم تا ٢٠ی تشرینی دووەم ١١.٦ سەد دابەزی؛ لەگەڵ ئەوەشدا، ڕۆیشتنی پارە بۆ سندووقەکانی پشک لە ٢٠٢٦ نزیکەی ١.٣ تریلیۆن دۆلار بوو و سندووقەکانی تەکنەلۆژیا بە ڕاکێشانی نزیکەی ٩١ ملیار دۆلار ژمارەی پێوانەییان تۆمار کرد.",
+      "بەپێی داتاکانی تۆمارکراوی ماڵپەڕەکە، تا ٢١ی کانوونی یەکەم قازانجی یەک ساڵەی S&P 500 بەرامبەر ٨.٤٨ سەد و Euro Stoxx 50 بەرامبەر ٨.٤٢ سەد بوو، لە کاتێکدا گۆڕانی یەک ساڵەی زێڕ -١٧.٧٨ سەد بوو. کاتێک ڕێژەی قەواڵە داراییەکانی خەزێنە نزیکەی ٤.٣٠ سەدە، ئەو ئاستەی کە هەر داراییەکی پڕمەترسی دەبێت تێیپەڕێنێت بەرزتر بووەتەوە؛ ئەمە ئەو شوێنەیە کە مۆمێنتۆمی دووانە واتای خۆی دەردەخات."
+     ]
+    },
+    {
+     "h": "چەمک: دوو پرسیار لە دوای یەک",
+     "t": [
+      "مۆمێنتۆمی ڕێژەیی (Relative یان Cross-Sectional Momentum) دەپرسێت: لە نێوان چەند داراییەکدا، کامیان لە ماوەی ڕابردوودا باشتر بووە؟ جاگدیش و تیتمان نیشانیان دا کە کڕینی پشکە براوەکانی ڕابردوو و فرۆشتنی دۆڕاوەکان لە ماوەی هەڵگرتنی ٣ بۆ ١٢ مانگدا قازانجی ئەرێنیی بەرچاو دەدات.",
+      "مۆمێنتۆمی ڕەها (Absolute یان Time-Series Momentum) دەپرسێت: ئایا هەمان دارایی براوە، بەراورد بە دارایی بێ مەترسی قازانجی زیادەی ئەرێنی هەبووە؟ ئانتۆناچی ئەم تاقیکردنەوەیەی بە قازانجی قەواڵە داراییەکانی خەزێنە وەک ڕێژەی ئاستی بەربەست پێناسە کرد: تەنها کاتێک دەچینە ناو دارایی پڕمەترسییەوە کە قازانجەکەی لە قەواڵە داراییەکانی خەزێنە زیاتر بێت.",
+      "یاسای تێکەڵکردنەکە سادەیە: سەرەتا بە مۆمێنتۆمی ڕێژەیی براوەکە هەڵبژێرە، پاشان بە مۆمێنتۆمی ڕەها تاقی بکەرەوە؛ ئەگەر ڕەتکرایەوە، سەرمایەکە دەچێتە ناو قەواڵە داراییە کورتخایەنەکان یان قەواڵە داراییەکانی خەزێنە. ئانتۆناچی ماوەی ڕوانین بۆ ڕابردووی دوازدە مانگەی هەڵبژارد، چونکە باوترە و تێچووی مامەڵەی کەمتری هەیە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: قازانجی زیاتر لە یەکێک، دابەزینی کەمتر لە ئەوی تر",
+     "t": [
+      "بە ڕاپۆرتی ئانتۆناچی، مۆمێنتۆمی ڕێژەیی و ڕەها هەر کامیان بە تەنیا قازانج باشتر دەکەن، بەڵام مۆمێنتۆمی ڕەها لە کەمکردنەوەی گۆڕانکاری و دابەزینی سەرمایە کاریگەرترە و تێکەڵکردنی ئەم دووانە ئەنجامی باشتر دەدات. لە ئەنجامەکانی ئەودا، ستراتیژی دووانە بەرزبوونەوەی ٤٠٠ خاڵی بنەڕەتی لە قازانجدا نیشان دا، ڕێژەی شارپی دوو هێندە کرد و زۆرترین دابەزینی نیوە کرد.",
+      "مۆسکۆویتز، ئۆئی و پادێرسن مۆمێنتۆمی زنجیرەی کاتییان لە پێوەرەکانی پشک، دراو، کاڵا و قەواڵە داراییەکان بۆ هەر یەک لە ٥٨ ئامێری نەختینەیی بە بەرچاو دۆزییەوە: سەقامگیری قازانج بۆ یەک تا ١٢ مانگ کە لە ئاسۆ دوورترەکاندا تا ڕادەیەک دەگەڕێتەوە، و باشترین ئەنجام لە بازاڕە سنوورییەکاندا. هێرست و هاوکارانی قازانجی بەردەوامی ئەم ستراتیژییەیان لە ١٣٧ ساڵدا ڕاگەیاند.",
+      "لایەنی تری دراوەکە، داڕمانی مۆمێنتۆمە: دانیێل و مۆسکۆویتز نیشانیان دا ئەم داڕمانانە لە دۆخی تۆقین، دوای دابەزینی بازاڕ و لە گۆڕانکاری بەرزدا ڕوودەدەن و هاوکات لەگەڵ بازبوونەوەی بازاڕدان. کووپەر و هاوکارانیش تێکڕای قازانجی مانگانەی مۆمێنتۆمیان دوای قازانجی ئەرێنی بازاڕ ٠.٩٣ سەد و دوای قازانجی نەرێنی -٠.٣٧ سەد ڕاگەیاند."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: جێبەجێکردنی قۆناغ بە قۆناغی مۆمێنتۆمی دووانە",
+     "t": [
+      "جیهانی دارایی بە بچووک و جیاواز هەڵبژێرە؛ وەشانی کلاسیک پشکەکانی ئەمریکا، پشکەکانی غەیرە ئەمریکی و قەواڵە داراییە کورتخایەنەکانە.",
+      "کۆی قازانجی دوازدە مانگەی هەر داراییەک بە دراوێکی بنەڕەتی حیساب بکە؛ بەراوردکردنی پێوەرەکان بە دراوە خۆجێییەکان، کاریگەری ڕێژەی دراو دەشارێتەوە.",
+      "براوەی ڕێژەیی هەڵبژێرە و قازانجەکەی بە قازانجی قەواڵە داراییەکانی خەزێنە لە هەمان ماوەدا بەراورد بکە؛ ئەگەر قازانجی زیادە نەرێنی بوو، بڕۆ بۆ قەواڵە داراییەکان یان قەواڵە داراییەکانی خەزێنە.",
+      "بڕیارەکە مانگانە و لە ڕۆژێکی جێگیردا پێداچوونەوەی بۆ بکە تا تێچووی مامەڵە و بڕیارە سۆزدارییەکان کەم ببێتەوە.",
+      "پێش جێبەجێکردن، ڕەفتاری ستراتیژییەکە لە ماوەکانی بازبوونەوەی دوای دابەزین تاقی بکەرەوە؛ ئەوێ شوێنێکە کە مۆمێنتۆم زۆرترین زیانی پێ دەگات.",
+      "«مانەوە ستراتیژیی ترسنۆکان نییە، مەرجی پێشوەختەی ئازایەتییە؛ تەنها ئەوەی ماوەتەوە دەتوانێت لە دەرفەتی گەورەی داهاتوودا ئازا بێت.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پشکەکانی ئەمریکا، ئەورووپا و زێڕ بەرامبەر قەواڵە داراییەکانی خەزێنە",
+     "t": [
+      "هەنگاوی ١، مۆمێنتۆمی ڕێژەیی دوازدە مانگە: قازانجی S&P 500 کەمکردنەوەی قازانجی Euro Stoxx 50 بەرامبەر ٨.٤٨ کەمکردنەوەی ٨.٤٢ واتە ٠.٠٦ یەکەی سەدییە؛ براوەی ڕێژەیی پشکەکانی ئەمریکایە، بەڵام بە مەودایەکی زۆر کەم.",
+      "هەنگاوی ٢، مۆمێنتۆمی ڕەها: قازانجی براوە کەمکردنەوەی ڕێژەی قەواڵە داراییەکانی خەزێنەی سێ مانگە بەرامبەر ٨.٤٨ کەمکردنەوەی ٤.٣٠ واتە ٤.١٨ یەکەی سەدییە؛ ئەرێنییە، کەواتە پاڵێوەری ڕەها تێدەپەڕێت. سەرنج بدە کە ٤.٣٠ ڕێژەی ساڵانەی ئەمڕۆیە و جێگرەوەی نزیکەی قازانجی بەدیهاتووی قەواڵە داراییەکانی خەزێنەیە لە دوازدە مانگی ڕابردوودا.",
+      "هەنگاوی ٣، زێڕ لە هەمان تاقیکردنەوەدا: -١٧.٧٨ کەمکردنەوەی ٤.٣٠ واتە -٢٢.٠٨ یەکەی سەدی؛ زێڕ ئەگەر لە جیهانی داراییشدا بوایە، لە پاڵێوەری ڕەها ڕەت دەبوو.",
+      "هەنگاوی ٤، هەستیاری بە ماوەی ڕوانین بۆ ڕابردوو: لە ئاسۆی یەک مانگەدا، Euro Stoxx 50 بە ٣.٦٧ سەد لە S&P 500 بە ٢.٤٢ سەد پێشترە؛ مەوداکە ١.٢٥ یەکەی سەدییە و براوەکە دەگۆڕێت. مەودای ٠.٠٦ یەکەی سەدی هەنگاوی ١ واتە براوەی دوازدە مانگەش دەکرێت بە جووڵەی چەند ڕۆژە بگۆڕێت.",
+      "هەنگاوی ٥، تێچووی دەرفەتی مانەوە لە نەختینەدا: ئەگەر پاڵێوەری ڕەها ڕەت بکرێتەوە و سەبەتەی گریمانەیی ١٠٠٠٠٠ دۆلاری بچێتە ناو قەواڵە داراییەکانی خەزێنە، بە ڕێژەی ٤.٣٠ سەد داهاتی مانگانەی نزیکەی ٣٥٨.٣٣ دۆلارە؛ واتە دەرچوون لە بازاڕ لەم ڕێژانەدا تێچووی سفر نییە، بەڵام بێ قازانجیش نییە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور بکەویتەوە",
+     "t": [
+      "مۆمێنتۆم لە بازبوونەوەکانی دوای دابەزیندا لاوازە: پاڵێوەری ڕەها ڕەنگە ڕاستەوخۆ دوای بنکەی بازاڕ تۆ لە دەرەوە بهێڵێتەوە. هەروەها چونکە قازانج تا یەک ساڵ سەقامگیرە و لە ئاسۆ دوورترەکاندا تا ڕادەیەک دەگەڕێتەوە، درێژی ماوەی ڕوانین بۆ ڕابردوو گۆڕاوێکی هەستیارە، نەک وردەکارییەکی تەکنیکی.",
+      "پێوەرە تۆمارکراوەکان بە دراوی خۆجێیین و بێ قازانجی نەختینەن؛ بەراوردکردنی ورد پێویستی بە کۆی قازانج بە دراوێکی بنەڕەتی هەیە. ئەنجامەکانی تاقیکردنەوەی ڕابردووش گەرەنتی دووبارەبوونەوە نین. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "جیهانی دارایی بچووک، جیاواز و پێشوەختە دیاریکراوە.",
+    "قازانجەکان کۆین (بە قازانجی نەختینە) و بە دراوێکی بنەڕەتی حیساب کراون.",
+    "ئاستی بەربەستی ڕەها قازانجی قەواڵە داراییەکانی خەزێنەیە لە هەمان ماوەدا.",
+    "ڕۆژ و ماوەی پێداچوونەوە جێگیرە.",
+    "ڕەفتاری ستراتیژی لە ماوەکانی بازبوونەوەی دوای دابەزین لێکۆڵینەوەی بۆ کراوە."
+   ],
+   "mistakes": [
+    "جێبەجێکردنی مۆمێنتۆمی ڕێژەیی بەبێ پاڵێوەری ڕەها و مانەوە لە دارایی براوەیەکدا کە تەنها لەوانی تر کەمتر دۆڕاوە.",
+    "بەراوردکردنی پێوەرەکان بە دراوی جیاواز بەبێ گۆڕینەوە.",
+    "گۆڕینی ماوەی ڕوانین بۆ ڕابردوو دوای بینینی ئەنجام.",
+    "لێکدانەوەی مەودای چەند سەدی سەد لە نێوان دوو داراییدا وەک پێشەنگی بەرچاو."
+   ],
+   "terms": [
+    [
+     "Relative Momentum",
+     "پلەبەندی داراییەکان بەپێی قازانجی ڕابردوو و هەڵبژاردنی براوە بەراورد بەوانی تر."
+    ],
+    [
+     "Absolute Momentum",
+     "بەراوردکردنی قازانجی ڕابردووی داراییەک لەگەڵ قازانجی قەواڵە داراییەکانی خەزێنە؛ ئەگەر قازانجی زیادە ئەرێنی نەبێت، داراییەکە دادەنرێتە لاوە."
+    ],
+    [
+     "Hurdle Rate",
+     "ڕێژەی ئاستی بەربەست؛ کەمترین قازانج کە دارایی پڕمەترسی دەبێت تێیپەڕێنێت تا شایەنی هەڵگرتن بێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2113,5 +2283,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:17:32+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:17:38+00:00"
+  }
  }
 }

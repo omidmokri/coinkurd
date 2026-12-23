@@ -426,6 +426,178 @@
      "بازخرید سهام از بازار آزاد در طول زمان، بر اساس مجوز هیئت‌مدیره."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the impact of share buybacks on ownership structure and float",
+   "dek": "An educational guide on quantifying how share buybacks increase the stake of ownership groups without them purchasing shares, alter index float factors, and cross non-linear thresholds; calculated using this week's $19.12 billion buyback.",
+   "sections": [
+    {
+     "h": "Context: 25 million shares in seven days and an S&P 500 buyback record",
+     "t": [
+      "Micron's quarterly report shows that the company repurchased 25 million of its shares worth $19.12 billion between December 9 and 17; this is 2.4 times the total $7.84 billion spent on its buyback program through December 3. This volume represents approximately 2.2% of the nearly 1.135 billion shares outstanding, with $52.04 billion remaining in the buyback authorization.",
+      "At the market level, buybacks executed by S&P 500 companies reached $825.4 billion in the first three quarters of 2026, and announced buybacks by U.S. companies totaled $1.59 trillion through the end of November, 22% higher than the previous year. The S&P 500 index closed at 7349.16 on December 21, nearly 8.48% higher than a year ago.",
+      "The impact of buybacks is usually measured by \"Earnings Per Share,\" but this article asks a different question: When a company retires shares from the market, how do the stakes of ownership groups, the Free Float, and the stock's weight in indices change? This question is raised in a week when the annual rebalancing of the Nasdaq 100 was implemented on December 21; an index that closed at 27897.92 on that same day."
+     ]
+    },
+    {
+     "h": "Concept: Buybacks from the float automatically increase ownership concentration",
+     "t": [
+      "If a company buys a fraction b of shares outstanding from the open market and the shares held by a group of owners remain constant, that group's stake increases from h to h/(1 − b). Major shareholders gain a larger stake in the company without purchasing a single share, and the float decreases in both the number of shares and as a ratio.",
+      "Index providers measure float using the \"Investable Weight Factor\" (IWF): the ratio of available float shares to total shares outstanding. In the S&P methodology, shares held by other companies, strategic partners, government entities, and directors and officers are excluded from the float if each group's stake exceeds 10% of shares outstanding.",
+      "Thresholds make the impact of buybacks non-linear: an IWF change of more than 5 percentage points resulting from corporate events is applied as soon as possible, but a smaller change waits until the annual review. Therefore, a buyback can push a group that was below 10% across the threshold and suddenly reduce the stock's index weight."
+     ]
+    },
+    {
+     "h": "Research evidence: Returns, motivation, and liquidity",
+     "t": [
+      "Ikenberry, Lakonishok, and Vermaelen, in a sample of buybacks from 1980 to 1990, showed that the average four-year abnormal return after the announcement was 12.1%, and 45.3% for value stocks; this means the market underreacts to the initial announcement, at least for value stocks. Peyer and Vermaelen later showed that this anomaly persists and that buybacks are a response to the market's overreaction to bad news.",
+      "Kahle, in \"When a Buyback Is Not a Buyback,\" showed that companies announce buybacks when managers have many stock options, and the buyback amount is positively correlated with the total exercisable employee options. Therefore, part of the buyback only offsets the dilution caused by option exercises, and the net reduction in shares and the shift in ownership are smaller than the announced figure.",
+      "Hong, Wang, and Yu modeled the firm as the \"buyer of last resort\" for its own shares and found strong evidence that greater capacity to buy back during sharp price declines alters price behavior. In contrast, Miller and McConnell found no evidence in the NYSE of a widening bid-ask spread around the announcement of buyback programs; thus, the reduction in float is not necessarily immediately reflected in transaction costs."
+     ]
+    },
+    {
+     "h": "Analytical framework: Five metrics to monitor the impact of buybacks",
+     "t": [
+      "The first metric is the ratio of buybacks to shares outstanding in each period and cumulatively; the benchmark of companies that have reduced their share count by at least 1% in nine of the last ten years is a practical example of this metric.",
+      "The second metric is the net reduction in shares after deducting shares issued for employee options.",
+      "The third metric is the stake of each control group before and after using the formula h/(1 − b) and its distance to the 10% threshold.",
+      "The fourth metric is the change in IWF and whether it exceeds 5 percentage points or is deferred to the annual review.",
+      "The fifth metric is the remaining capacity of the buyback authorization in number of shares, at the current price, as a potential ceiling for future float reduction."
+     ]
+    },
+    {
+     "h": "Example using today's data: Micron and a hypothetical ownership structure",
+     "t": [
+      "Step 1, average price and size: $19.12 billion for 25 million shares means an average of $764.8 per share. Shares outstanding are 1.135 billion, i.e., 1135 million shares, and after the buyback, they reach 1110 million; a 2.20% reduction.",
+      "Step 2, hypothetical 12% control group: 12% of 1135 million is 136.2 million shares. The IWF before the buyback is 88%. If the entire buyback is from the float, this group's stake reaches 12.27% and the IWF reaches 87.73%; a 0.27 percentage point reduction, which is below the 5-point threshold and is not applied until the annual review.",
+      "Step 3, crossing the threshold: If a hypothetical group holds 9.8% of shares and is not excluded from the float, this same 2.2% buyback brings its stake to 10.02%. This group is now above 10%, and its exclusion moves the IWF from 100 to 89.98%; a 10.02-point change, which is greater than 5 points and must be applied as soon as possible.",
+      "Step 4, impact of employee options: If, hypothetically, 10 million shares are issued in the same period for employee option exercises, the net reduction is 15 million shares, i.e., 1.32%, not 2.20%.",
+      "Step 5, future capacity: Micron's stock fell about 8% in after-hours trading following the report, reaching about $790. At this price, the $52.04 billion remaining authorization is equivalent to 65.87 million shares or 5.93% of shares post-buyback; a figure that, if fully sourced from the float, could push any control group across the threshold."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "A buyback authorization is not a commitment to purchase; the remaining amount of the authorization should not be considered equivalent to a definitive future reduction in float.",
+      "Gross buyback figures, without deducting shares issued for employees, overstate the change in ownership.",
+      "Abnormal returns after a buyback are a historical average based on the sample of past decades and are not repeated for every company; in a period where capital expenditure has outpaced the return of cash to shareholders, motivations also change.",
+      "This article's analysis concerns the mechanics of ownership structure and provides no assessment of the attractiveness of any specific stock. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have calculated the ratio of the period's buyback to total shares outstanding.",
+    "I have measured the net reduction in shares after deducting employee options.",
+    "I have updated the stake of each control group using the formula h/(1 − b).",
+    "I have checked the distance of each group to the index provider's 10% threshold.",
+    "I have compared the change in IWF with the 5 percentage point threshold for immediate implementation."
+   ],
+   "mistakes": [
+    "Equating the announced buyback amount with the executed amount.",
+    "Assuming that the reduction in shares outstanding changes the index weight by the same amount.",
+    "Ignoring the non-linear impact of index provider thresholds.",
+    "Drawing conclusions about liquidity solely based on the reduction in float, without examining the price spread."
+   ],
+   "terms": [
+    [
+     "Free Float",
+     "The portion of shares outstanding that is held by non-controlling shareholders and trades freely."
+    ],
+    [
+     "Investable Weight Factor",
+     "The ratio of available float shares to total shares outstanding that the index provider uses for weighting."
+    ],
+    [
+     "Open Market Repurchase",
+     "Repurchasing shares from the open market over time, based on board authorization."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمکردنەوەی کاریگەریی کڕینەوەی پشکەکان لەسەر پێکهاتەی خاوەندارێتی و شناوری",
+   "dek": "فێرکاریی کەمکردنەوەی ئەوەی کە چۆن کڕینەوەی پشکەکان پشکی گرووپەکانی خاوەندارێتی بەبێ کڕینیان بەرز دەکاتەوە، فاکتەری شناوریی پێوەرەکان دەگۆڕێت و لە سنوورە نالێکهێڵییەکان تێدەپەڕێت؛ بە ئەژمارکردن لەسەر کڕینەوەی 19.12 ملیار دۆلاری ئەم هەفتەیە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: 25 ملیۆن پشک لە حەوت ڕۆژدا و تۆمارکردنی کڕینەوەی پێوەری S&P 500",
+     "t": [
+      "ڕاپۆرتی وەرزیی مایکرۆن نیشانی دەدات کە ئەم کۆمپانیایە لە نێوان 9 تا 17ی دیسەمبەر 25 ملیۆن پشکی خۆی بە بەهای 19.12 ملیار دۆلار کڕیوەتەوە؛ واتە 2.4 هێندەی کۆی 7.84 ملیار دۆلارەکەی کە تا 3ی دیسەمبەر لە بەرنامەی کڕینەوەدا خەرجی کردبوو. ئەم قەبارەیە نزیکەی 2.2 لەسەدی نزیکەی 1.135 ملیار پشکی بڵاوکراوەیە و 52.04 ملیار دۆلاری دیکە لە مۆڵەتی کڕینەوە ماوەتەوە.",
+      "لە ئاستی کۆی بازاڕدا، کڕینەوەی ئەنجامدراو لە کۆمپانیاکانی S&P 500 لە سێ وەرزی یەکەمی 2026 گەیشتە 825.4 ملیار دۆلار و ڕاگەیاندنی کڕینەوەی کۆمپانیا ئەمریکییەکان تا کۆتایی نۆڤەمبەر 1.59 تریلیۆن دۆلار بوو کە 22 لەسەد زیاترە لە ساڵی پێشوو. پێوەری S&P 500 لە 21ی دیسەمبەر لە 7349.16 یەکە و نزیکەی 8.48 لەسەد بەرزتر لە ساڵێک لەمەوبەر داخرا.",
+      "کاریگەریی کڕینەوە بەزۆری بە «قازانجی هەر پشکێک» دەپێورێت، بەڵام پرسیاری ئەم وتارە شتێکی دیکەیە: کاتێک کۆمپانیا پشک لە بازاڕ کۆدەکاتەوە، پشکی هەر گرووپێکی خاوەن پشک، شناوری (Free Float) و کێشی پشک لە پێوەرەکاندا چ گۆڕانکارییەکی بەسەردا دێت؟ ئەم پرسیارە لە هەفتەیەکدا دەوروژێنرێت کە دووبارە ڕێکخستنەوەی ساڵانەی پێوەری ناسدەک 100 لە 21ی دیسەمبەر جێبەجێ کرا؛ پێوەرێک کە هەمان ڕۆژ لە 27897.92 یەکە داخرا."
+     ]
+    },
+    {
+     "h": "چەمک: کڕینەوە لە شوێنی شناور، چڕیی خاوەندارێتی بەخۆکاری بەرز دەکاتەوە",
+     "t": [
+      "ئەگەر کۆمپانیا ڕێژەی b لە پشکە بڵاوکراوەکان لە بازاڕی ئازاد بکڕێت و پشکی گرووپێک لە خاوەن پشکەکان نەگۆڕ بمێنێت، پشکی ئەو گرووپە لە h دەگاتە h/(1 − b). خاوەن پشکە گەورەکان بەبێ کڕینی تەنانەت یەک پشک، پشکی زیاتریان لە کۆمپانیاکە دەست دەکەوێت و شناورییش هەم لە ڕووی ژمارەی پشک و هەم لە ڕووی ڕێژەوە کەمدەبێتەوە.",
+      "پێوەرداڕێژەران شناوری بە «فاکتەری کێشی شیاوی وەبەرهێنان» (IWF) دەپێون: ڕێژەی پشکە شناورە بەردەستەکان بۆ کۆی پشکە بڵاوکراوەکان. لە ڕێبازی S&P، پشکی کۆمپانیاکانی دیکە و هاوبەشە ستراتیژییەکان، دامەزراوە دەوڵەتییەکان و بەڕێوەبەران و ئەندامانی دەستەی بەڕێوەبەرایەتی، ئەگەر پشکی هەر گرووپێک لە 10 لەسەدی پشکە بڵاوکراوەکان زیاتر بێت، لە شناوری کەم دەکرێتەوە.",
+      "سنوورەکان کاریگەریی کڕینەوە نالێکهێڵ دەکەن: گۆڕانی IWF زیاتر لە 5 یەکەی لەسەدی کە بەهۆی ڕووداوە کۆمپانیاییەکانەوە بێت لە زووترین کاتدا جێبەجێ دەکرێت، بەڵام گۆڕانی کەمتر لەوە تا پێداچوونەوەی ساڵانە چاوەڕێ دەکات. کەواتە کڕینەوە دەتوانێت گرووپێک کە لە خوار 10 لەسەد بوو لە سنوورەکە تێپەڕێنێت و لەناکاو کێشی پێوەریی پشکەکە کەم بکاتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: قازانج، هاندەر و شلێتی",
+     "t": [
+      "ئایکێنبەری، لاکۆنیشۆک و ڤێرمالن لە نموونەی کڕینەوەکانی 1980 تا 1990 نیشانیان دا کە تێکڕای قازانجی نائاسایی چوار ساڵەی دوای ڕاگەیاندن 12.1 لەسەد و بۆ پشکە بەهایییەکان 45.3 لەسەد بووە؛ واتە بازاڕ لانیکەم لە پشکە بەهایییەکاندا کاردانەوەی سەرەتایی کەمتر لە ئاستی پێویست نیشان دەدات. پیر و ڤێرمالن دواتر نیشانیان دا ئەم نائاساییبوونە بەردەوام ماوەتەوە و کڕینەوە وەڵامێکە بۆ کاردانەوەی زۆر لە ئاستی پێویستی بازاڕ بەرامبەر بە هەواڵە خراپەکان.",
+      "کاڵ لە «کاتێک کڕینەوە، کڕینەوە نییە» نیشانی دا کۆمپانیاکان کاتێک بەڕێوەبەران بژاردەی کڕینی پشکی زۆریان هەیە کڕینەوە ڕادەگەیەنن و بڕی کڕینەوە لەگەڵ کۆی بژاردە شیاوەکانی کارمەندان پەیوەندیی ئەرێنی هەیە. کەواتە بەشێک لە کڕینەوە تەنها ڕوونکردنەوەی بەهۆی جێبەجێکردنی بژاردەکانە و کەمبوونەوەی پوختی پشکەکان، و گواستنەوەی خاوەندارێتی، بچووکترە لەو ژمارەیەی ڕاگەیەندراوە.",
+      "هۆنگ، وانگ و یو کۆمپانیایان وەک «کڕیاری کۆتا پەناگە» بۆ پشکەکەی خۆی مۆدێل کرد و بەڵگەی بەهێزیان دۆزییەوە کە توانای زیاتر بۆ کڕینەوە لە کاتی دابەزینی توندی نرخدا، ڕەفتاری نرخ دەگۆڕێت. لە بەرامبەردا، میلەر و مەککۆنێل لە بۆرسەی نیویۆرک هیچ بەڵگەیەکیان بۆ فراوانبوونی جیاوازی نرخی پێشنیارکراوی کڕین و فرۆشتن لە دەوروبەری ڕاگەیاندنی بەرنامەکانی کڕینەوە نەدۆزییەوە؛ کەواتە کەمبوونەوەی شناوری بە مەرج نییە بە خێرایی لە تێچووی مامەڵەدا ببینرێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێنج پێوەر بۆ چاودێریکردنی کاریگەریی کڕینەوە",
+     "t": [
+      "پێوەری یەکەم، ڕێژەی کڕینەوە بۆ پشکە بڵاوکراوەکان لە هەر خولێکدا و بە شێوەی کۆکراوە؛ پێوەری ئەو کۆمپانیایانەی کە لە نۆ ساڵ لە دە ساڵی ڕابردوودا لانیکەم 1 لەسەد لە ژمارەی پشکەکانیان کەم کردووەتەوە، نموونەی بەکارهێنانی ئەم پێوەرەیە.",
+      "پێوەری دووەم، کەمبوونەوەی پوختی پشکەکان دوای کەمکردنەوەی پشکە دەرکراوەکان بۆ بژاردەی کارمەندان.",
+      "پێوەری سێیەم، پشکی هەر گرووپێکی کۆنتڕۆڵکەر پێش و دوای ئەوە بە هاوکێشەی h/(1 − b) و مەودای ئەو تا سنووری 10 لەسەد.",
+      "پێوەری چوارەم، گۆڕانی IWF و ئەوەی کە لە 5 یەکەی لەسەدی تێدەپەڕێت یان بۆ پێداچوونەوەی ساڵانە دوادەخرێت.",
+      "پێوەری پێنجەم، توانای ماوەی مۆڵەتی کڕینەوە بە ژمارەی پشک، بە نرخی ئێستا، وەک سەقفی ئەگەریی کەمبوونەوەی شناوری لە داهاتوودا."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: مایکرۆن و پێکهاتەیەکی خاوەندارێتیی گریمانەیی",
+     "t": [
+      "هەنگاوی 1، نرخی تێکڕا و قەبارە: 19.12 ملیار دۆلار بۆ 25 ملیۆن پشک واتە تێکڕای 764.8 دۆلار بۆ هەر پشکێک. پشکە بڵاوکراوەکان 1.135 ملیار واتە 1135 ملیۆن پشکە و دوای کڕینەوە دەگاتە 1110 ملیۆن؛ کەمبوونەوەی 2.20 لەسەدی.",
+      "هەنگاوی 2، گرووپی کۆنتڕۆڵکەری گریمانەیی 12 لەسەدی: 12 لەسەد لە 1135 ملیۆن واتە 136.2 ملیۆن پشک. IWF پێش کڕینەوە 88 لەسەد بوو. ئەگەر هەموو کڕینەوەکە لە پشکە شناورەکان بێت، پشکی ئەم گرووپە دەگاتە 12.27 لەسەد و IWF دەگاتە 87.73 لەسەد؛ کەمبوونەوەی 0.27 یەکەی لەسەدی کە لە خوار سنووری 5 یەکەیییەکەوەیە و تا پێداچوونەوەی ساڵانە جێبەجێ ناکرێت.",
+      "هەنگاوی 3، تێپەڕین لە سنوور: ئەگەر گرووپێکی گریمانەیی 9.8 لەسەدی پشکەکانی هەبێت و لە شناوری کەم نەکرێتەوە، هەمان کڕینەوەی 2.2 لەسەدی پشکەکەی دەگەیەنێتە 10.02 لەسەد. ئەم گرووپە ئێستا لە سەرووی 10 لەسەدەوەیە و کەمکردنەوەی، IWF لە 100 بۆ 89.98 لەسەد دەبات؛ گۆڕانێکی 10.02 یەکەیی کە لە 5 یەکە زیاترە و دەبێت لە زووترین کاتدا جێبەجێ بکرێت.",
+      "هەنگاوی 4، کاریگەریی بژاردەی کارمەندان: ئەگەر بە شێوەی گریمانەیی 10 ملیۆن پشک لە هەمان خولدا بۆ جێبەجێکردنی بژاردەی کارمەندان دەربکرێت، کەمبوونەوەی پوخت 15 ملیۆن پشک واتە 1.32 لەسەد دەبێت، نەک 2.20 لەسەد.",
+      "هەنگاوی 5، توانای داهاتوو: پشکی مایکرۆن دوای ڕاپۆرتەکە، لە مامەڵەکانی دوای بازاڕ نزیکەی 8 لەسەد دابەزی و گەیشتە نزیکەی 790 دۆلار. بەم نرخە، 52.04 ملیار دۆلار مۆڵەتی ماوەتەوە بەرامبەرە بە 65.87 ملیۆن پشک یان 5.93 لەسەدی پشکەکان دوای کڕینەوە؛ ژمارەیەک کە ئەگەر بە تەواوی لە شناوری دابین بکرێت، دەتوانێت هەر گرووپێکی کۆنتڕۆڵکەر لە سنوورەکە تێپەڕێنێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بین",
+     "t": [
+      "مۆڵەتی کڕینەوە بەڵێنی کڕین نییە؛ بڕی ماوەی مۆڵەتەکە نابێت وەک کەمبوونەوەی یەکلاکەرەوەی شناوری لە داهاتوودا سەیر بکرێت.",
+      "ژمارە ناپوختەکانی کڕینەوە بەبێ کەمکردنەوەی پشکە دەرکراوەکان بۆ کارمەندان، گۆڕانی خاوەندارێتی زیاتر لە ڕاستییەکەی نیشان دەدات.",
+      "قازانجی نائاسایی دوای کڕینەوە تێکڕایەکی مێژووییە و پشت بەستووە بە نموونەی دەیەکانی ڕابردوو و بۆ هەموو کۆمپانیایەک دووبارە نابێتەوە؛ لە خولێکدا کە وەبەرهێنانی سەرمایەیی لە گەڕانەوەی نەختینە بۆ خاوەن پشکەکان پێشکەوتووە، هاندەرەکانیش دەگۆڕێن.",
+      "شیکاریی ئەم وتارە دەربارەی میکانیزمی پێکهاتەی خاوەندارێتییە و هیچ هەڵسەنگاندنێک بۆ سەرنجڕاکێشیی پشکێکی تایبەت ناکات. ئەم بابەتە فێرکارییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێژەی کڕینەوەی خول بۆ کۆی پشکە بڵاوکراوەکانم ئەژمار کردووە.",
+    "کەمبوونەوەی پوختی پشکەکانم دوای کەمکردنەوەی بژاردەی کارمەندان پێواوە.",
+    "پشکی هەر گرووپێکی کۆنتڕۆڵکەرم بە هاوکێشەی h/(1 − b) نوێ کردووەتەوە.",
+    "مەودای هەر گرووپێک تا سنووری 10 لەسەدی پێوەرداڕێژەرم لێکۆڵینەوە لێ کردووە.",
+    "گۆڕانی IWF-م بە سنووری 5 یەکەی لەسەدی جێبەجێکردنی خێرا بەراورد کردووە."
+   ],
+   "mistakes": [
+    "یەکخستنی بڕی ڕاگەیەندراوی کڕینەوە لەگەڵ بڕی ئەنجامدراو.",
+    "گریمانەی ئەوەی کە کەمبوونەوەی پشکە بڵاوکراوەکان بە هەمان ئەندازە کێشی پێوەرەکە دەگۆڕێت.",
+    "پشتگوێخستنی کاریگەریی نالێکهێڵی سنوورەکانی پێوەرداڕێژەر.",
+    "دەرەنجامگیری دەربارەی شلێتی تەنها لەسەر بنەمای کەمبوونەوەی شناوری، بەبێ لێکۆڵینەوە لە جیاوازی نرخ."
+   ],
+   "terms": [
+    [
+     "Free Float",
+     "بەشێک لە پشکە بڵاوکراوەکان کە لە دەستی خاوەن پشکە نەکۆنتڕۆڵکەرەکاندایە و بە ئازادی مامەڵەی پێوە دەکرێت."
+    ],
+    [
+     "Investable Weight Factor",
+     "ڕێژەی پشکە شناورە بەردەستەکان بۆ کۆی پشکە بڵاوکراوەکان کە پێوەرداڕێژەر بۆ کێشدانان بەکاری دەهێنێت."
+    ],
+    [
+     "Open Market Repurchase",
+     "کڕینەوەی پشک لە بازاڕی ئازاد لە درێژایی کاتدا، لەسەر بنەمای مۆڵەتی دەستەی بەڕێوەبەرایەتی."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1660,5 +1832,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:13:59+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:04+00:00"
+  }
  }
 }

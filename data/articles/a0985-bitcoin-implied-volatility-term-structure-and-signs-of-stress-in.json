@@ -450,6 +450,89 @@
      "جیاوازیی لاریی ناڕاستەوخۆ و بەدیهاتوو؛ پاداشتێک کە فرۆشیارانی بیمەی لەرەلەر وەریدەگرن."
     ]
    ]
+  },
+  "en": {
+   "title": "Bitcoin Implied Volatility Term Structure and Signs of Stress in the Options Market",
+   "dek": "Understand what the slope and inversion of the Bitcoin implied volatility curve signify; from the November 2026 inversion to the calculation of 7-to-30-day forward variance before the Christmas expiry.",
+   "sections": [
+    {
+     "h": "Context: From the November inverted curve to the relative calm before the Christmas expiry",
+     "t": [
+      "On November 27, 2026, the Deribit implied volatility curve was inverted: the implied volatility for the nearest expiry was approximately 68%, the early December expiry was about 53%, and the mid-2027 expiries were between 47% and 48%. The DVOL index had reached 55.45, whereas it was 38 in October, with a multi-month range of 34 to 43.",
+      "On December 6, with the Bitcoin Deribit index at $43,671, the implied volatility for the Christmas expiry near the spot price was recorded at 97%. However, by December 15, the 3-day implied volatility dropped by 11.7 units in one week, and Bitcoin closed at $48,033.77 on December 22.",
+      "Simultaneously, 41% of Bitcoin options open interest on Coinbase expires on December 25. Therefore, the shape of this week's term structure is directly tied to the expiry event. For comparison, the stock market VIX index closed at 17.0 on December 21."
+     ]
+    },
+    {
+     "h": "Concept: Implied Volatility Term Structure and the Meaning of Inversion",
+     "t": [
+      "The Implied Volatility Term Structure shows the implied volatility of at-the-money (ATM) options based on their time to maturity. In a normal state, the curve is upward-sloping (contango) because long-term uncertainty accumulates more. Inversion (backwardation) means the market is pricing in higher annualized volatility for the next few days than for subsequent months; this is what the November report described with the phrase \"short-term options are more expensive than options ending in 2027.\"",
+      "Implied volatility is annualized, but variance is additive over time. Given two expiries T1 and T2, the \"forward variance\" for the interval between them can be extracted: (σ2² × T2 − σ1² × T1) / (T2 − T1). This figure shows what volatility the market expects for the intermediate period, separate from the first few days.",
+      "Skew is the second dimension of the volatility surface. In the December 6 report, put options at an equal distance from the price had 32 percentage points more implied volatility than call options; the term structure inversion combined with steep negative skew is a classic combination of stress."
+     ]
+    },
+    {
+     "h": "Research Evidence: The Slope of the Curve is Risk Price, Not Just a Forecast",
+     "t": [
+      "Johnson (2017) in JFQA showed that the shape of the VIX term structure contains information about the \"variance risk price,\" not the expected changes in the VIX itself; meaning the expectations hypothesis is rejected. The second principal component, SLOPE, summarizes almost all this information and predicts excess returns of variance swaps, VIX futures, and straddles.",
+      "Bollerslev, Tauchen, and Zhou (2009) showed that the difference between implied and realized variance, i.e., the variance risk premium, explains a non-negligible portion of stock market return variations after 1990. Research on the Treasury market also reported that the slope of the implied variance term structure has a strong link to economic activity.",
+      "Bates (1996) showed that a stochastic volatility model without jumps cannot explain the volatility smile and additional implied kurtosis, except with improbable parameters. For Bitcoin, which has large jumps, part of the high price of near-term expiries is the jump risk price."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Signs of Stress in the Options Market",
+     "t": [
+      "Track the ratio of short-term implied volatility to 30-day implied volatility; a ratio above one indicates inversion and immediate demand for hedging.",
+      "Assess the jump in DVOL relative to the multi-month range; in November, 55.45 versus the 34 to 43 range.",
+      "Observe put skew alongside the term structure; inversion without negative skew is usually related to a specific event (such as an expiry or news).",
+      "Check the expiry calendar; a concentration of open interest on a single date can make that expiry expensive without indicating general stress."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: 7-to-30-day Slope and Forward Variance",
+     "t": [
+      "November 27 Inversion: The difference between the nearest expiry and the mid-2027 expiry was about 21 percentage points, and their ratio was 1.447. DVOL also went from 38 to 55.45, meaning 1.459 times.",
+      "December 23 Reading: The 7-day ATM implied volatility is 61.12% and the 30-day BSIV index is 74.84. The short-to-30-day ratio is 0.817; meaning the curve is no longer inverted at the short end.",
+      "7-to-30-day Forward Variance: The square of 74.84% is 0.5601 and the square of 61.12% is 0.3736. The forward variance is 0.6169 and its square root is about 0.785, meaning the forward annualized volatility is about 78.5% for this interval, which is higher than both figures.",
+      "Interpretation: The first seven days, which also include the major December 25 expiry, are priced more calmly; however, the market expects higher volatility for the period thereafter up to about one month. This means stress has shifted from the short end of the curve to the intermediate section. The 25-delta 7-day skew is also -6.88, which is consistent with puts being more expensive than calls."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Inconsistent comparison: The 7-day ATM volatility figure and the 30-day figure are indices, and their methodologies are not the same; the calculated forward variance is an approximation and should be reconstructed using the full volatility surface of a single source.",
+      "Inversion is not a forecast of price direction. According to Johnson's findings, the slope of the curve reflects the variance risk price more than the expected change in volatility; 3-day implied volatility can drop 11.7 units in a week, as it did on December 15.",
+      "Short-term options around concentrated expiries behave abnormally; selling volatility in an inverted curve carries unlimited jump risk. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Obtain implied volatility for multiple expiries from a single source.",
+    "Calculate the short-to-30-day ratio to detect inversion.",
+    "Extract forward variance between expiries, not just the simple difference.",
+    "Assess skew and the expiry calendar alongside the curve slope.",
+    "Compare the DVOL level with its multi-month range."
+   ],
+   "mistakes": [
+    "Reading inversion as a signal for price direction.",
+    "Taking a simple average of annualized volatility instead of summing variances.",
+    "Comparing figures from two sources with different methodologies without caution.",
+    "Ignoring jump risk when selling short-term options."
+   ],
+   "terms": [
+    [
+     "Term Structure Inversion",
+     "A situation where the implied volatility of near-term expiries is higher than that of long-term expiries."
+    ],
+    [
+     "Forward Variance",
+     "The implied variance of the interval between two expiries, obtained from the difference of total variances."
+    ],
+    [
+     "Variance Risk Premium",
+     "The difference between implied and realized variance; the premium that sellers of volatility insurance receive."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1661,6 +1744,11 @@
    "by": "gemini",
    "from": "fa",
    "at": "2026-12-23T20:44:52+00:00"
+  },
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:02:33+00:00"
   }
  }
 }

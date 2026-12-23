@@ -331,6 +331,172 @@
      "سوگیری ناشی از جاافتادن بازده منفی سهامی که از بورس حذف شده‌اند."
     ]
    ]
+  },
+  "en": {
+   "title": "Size Premium After Quality Control: Findings by Asness et al. on Small-Cap Stocks",
+   "dek": "Understand why the small-cap size premium appears weak and unstable in raw data, how quality control (or conversely, junk) changes this picture, and what this finding means for today's gap between profitable and unprofitable Russell 2000 companies.",
+   "sections": [
+    {
+     "h": "Context: The Russell 2000 is Split in Two",
+     "t": [
+      "On December 21, the Russell 2000 index closed at 2695.66 points with a one-year return of 7.49%, while the S&P 500 rose 8.48% over the same period. A superficial look suggests that small-cap stocks have lagged once again.",
+      "However, there is a large gap within the index: a report on November 30 noted that one-third of Russell 2000 members are unprofitable; profitable stocks in this index have returned over 20% year-to-date, while unprofitable stocks have returned only 2% or 3%, representing an 18 percentage point gap. A similar gap of about 20 percentage points has been reported between low-debt and high-debt companies.",
+      "The credit market has also distinguished between quality and junk: the risk premium of CCC-rated bonds relative to BB has reached 1,150 bp, and the 10-year Treasury yield is 5.02%; an environment in which a weak balance sheet proves costly."
+     ]
+    },
+    {
+     "h": "Concept: The Size Premium and its Contamination by Junk",
+     "t": [
+      "The Size Premium refers to the expected excess return of small-cap stocks over large-cap stocks. Critics have raised four objections: weakening after discovery, concentration in microcaps, dependence on the month of January, and sensitivity to price-based metrics.",
+      "The idea of Asness et al. is that small-cap stocks are, on average, of lower quality: lower profitability, less stable growth, and higher risk. Because junk stocks have low risk-adjusted returns, the raw \"small minus big\" portfolio actually combines two effects: the positive size premium and the negative junk premium.",
+      "“Whoever reads only the winners in market history believes boldness is always rewarded; the bold who lost don't write memoirs.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: When Junk is Controlled",
+     "t": [
+      "Asness, Frazzini, Israel, Moskowitz, and Pedersen (Asness et al., 2018) in the Journal of Financial Economics showed that by controlling for quality or its inverse, junk, the objections to the size premium disappear, and a significant, time-persistent, model-specification-robust, and non-microcap-concentrated size premium emerges; a result that holds across 30 industries and 24 international stock markets.",
+      "The basis for control is the QMJ factor: quality stocks are on average more expensive but not expensive enough, and the QMJ portfolio in the long U.S. sample had a monthly CAPM alpha of 39 bp with a t-statistic of 5.43. This factor has performed well during periods of market stress, benefiting from the flight to quality.",
+      "There is also an important methodological warning: Shumway and Warther (1999) showed that the missing returns of delisted stocks are, on average, large and negative; by correcting for this bias with a -55% return, no evidence of a size effect remained in the Nasdaq. Thus, any test of the size premium must correctly include delisted stocks."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Separating Size from Quality",
+     "t": [
+      "Regress the returns of the small-cap portfolio on the size factor and the QMJ factor simultaneously; a negative QMJ coefficient means that part of the poor performance stems from junk, not from smallness.",
+      "In screening small-cap stocks, apply profitability, earnings stability, and leverage filters before the size metric.",
+      "Examine the data for delisted stocks; a database that misses bankrupt companies will show a size premium that is larger than reality.",
+      "Test non-price size metrics such as assets or sales; if the result holds only with market capitalization, the probability of pricing error is higher."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: The Role of Junk in Small-Cap Underperformance",
+     "t": [
+      "Step 1: The one-year return gap between the Russell 2000 and the S&P 500 is -0.99 percentage points.",
+      "Step 2, simple composition: If, hypothetically, two-thirds of the index are profitable with a 20% return and one-third are unprofitable with a 3% return, and they are equally weighted, the combined return is about 14.33%; that is 5.67 percentage points less than the profitable segment, solely due to the presence of junk companies.",
+      "Step 3, hypothetical factor adjustment: Assume the small-cap portfolio has a -0.5 loading on QMJ. With a monthly alpha of 39 bp for QMJ, the junk component in the monthly return is -19.5 bp and about -234 bp per year; this amount is added to the raw size premium to obtain the \"controlled\" premium.",
+      "Step 4, statistical condition: Harvey, Liu, and Zhu have argued that a new factor must have a t-statistic higher than 3.0. The 5.43 statistic for QMJ clears this hurdle, but the estimate of the controlled size premium must also be judged with the same rigor."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "The controlled size premium is a return obtained in a long-short portfolio; simply buying an unfiltered small-cap index fund is not the same thing.",
+      "Quality small-cap stocks also have lower liquidity and higher transaction costs; paper returns after costs can shrink significantly.",
+      "Research results are averages over several decades and may behave differently in the short term. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Assess the QMJ loading of the small-cap portfolio or fund.",
+    "Know the share of unprofitable and high-debt companies in the index.",
+    "Check the data for delisting bias.",
+    "Test the size metric with assets or sales as well.",
+    "Incorporate transaction costs and liquidity into returns."
+   ],
+   "mistakes": [
+    "Concluding that \"the size premium is dead\" based on raw Russell 2000 returns.",
+    "Equating small-cap stocks with quality small-cap stocks.",
+    "Using data that has excluded bankrupt companies.",
+    "Relying on a short period to judge a long-term factor."
+   ],
+   "terms": [
+    [
+     "Size Premium",
+     "The expected excess return of small-cap stocks relative to large-cap stocks."
+    ],
+    [
+     "Quality Minus Junk (QMJ)",
+     "A factor that buys quality stocks and sells junk stocks; quality is measured by profitability, growth, and safety."
+    ],
+    [
+     "Delisting Bias",
+     "Bias resulting from the omission of negative returns of stocks that have been delisted."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پرمیۆمی قەبارە دوای کۆنتڕۆڵی کوالێتی: دۆزینەوەکانی Asness و هاوکارانی دەربارەی پشکە بچووکەکان",
+   "dek": "تێبگە کە بۆچی پرمیۆمی قەبارەی پشکە بچووکەکان لە داتای خاودا لاواز و ناجێگیر دەردەکەوێت، چۆن کۆنتڕۆڵی کوالێتی (یان پێچەوانەکەی، بێ کوالێتی) ئەم وێنەیە دەگۆڕێت و ئەم دۆزینەوەیە لە کەلێنی ئەمڕۆی نێوان کۆمپانیا قازانجکەر و زیانلێکەوتووەکانی ڕاسڵ 2000 چ واتایەکی هەیە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ڕاسڵ 2000 بووەتە دوو لەت",
+     "t": [
+      "لە 21ی کانوونی یەکەمدا، پێنوێنی ڕاسڵ 2000 لەسەر 2695.66 یەکە داخرا و گەڕانەوەی ساڵانەکەی 7.49% بوو، لە کاتێکدا S&P 500 لە هەمان ماوەدا 8.48% بەرز بووەوە. ڕوانینێکی ڕووکەشی دەڵێت پشکە بچووکەکان دیسان دواکەوتوون.",
+      "بەڵام لە ناو هەمان پێنوێندا کەلێنێکی گەورە هەیە: ڕاپۆرتێک لە 30ی تشرینی دووەمدا نووسی یەک لەسەر سێی ئەندامانی ڕاسڵ 2000 زیانلێکەوتوون، پشکە قازانجکەرەکانی ئەم پێنوێنە لە سەرەتای ساڵەوە زیاتر لە 20% گەڕانەوەیان هەبووە و پشکە زیانلێکەوتووەکان تەنها 2 یان 3%؛ واتە کەلێنێکی 18 یەکەی سەدی. کەلێنێکی هاوشێوە بە نزیکەی 20 یەکەی سەدی لە نێوان کۆمپانیا قەرزکەم و قەرززۆرەکانیشدا ڕاگەیەندراوە.",
+      "بازاڕی قەرزیش لە نێوان کوالێتی و بێ کوالێتیدا مەودای داناوە: پرمیۆمی مەترسیی قەرزەکان بە پلەی CCC بەرامبەر بە BB گەیشتووەتە 1,150 خاڵی بنەڕەتی و گەڕانەوەی 10 ساڵەی خەزێنە 5.02%یە؛ ژینگەیەک کە تێیدا هاوسەنگیی دارایی لاواز بە گران تەواو دەبێت."
+     ]
+    },
+    {
+     "h": "چەمک: پرمیۆمی قەبارە و پیسبوونی بە بێ کوالێتی",
+     "t": [
+      "پرمیۆمی قەبارە (Size Premium) واتە چاوەڕوانیی گەڕانەوەی زیادەی پشکە بچووکەکان بەرامبەر بە پشکە گەورەکان. ڕەخنەگران چوار کەموکوڕییان بۆی دیاری کردووە: لاوازبوون دوای دۆزینەوە، چڕبوونەوە لە وردەپشکەکان (Microcaps)، پشت بەستن بە مانگی کانوونی دووەم و هەستیاری بە پێوەرە بنەما لەسەر نرخ.",
+      "بیرۆکەی Asness و هاوکارانی ئەوەیە کە پشکە بچووکەکان بە تێکڕا بێ کوالێتی‌ترن: قازانجکردنی کەمتر، گەشەی ناجێگیرتر و مەترسیی زیاتر. چونکە پشکە بێ کوالێتییەکان گەڕانەوەی ڕێکخراو بەپێی مەترسیی کەمیان هەیە، پۆرتفۆلیۆی خاوی «بچووک کەمکردنەوەی گەورە» لە ڕاستیدا دوو کاریگەری پێکەوە کۆ دەکاتەوە: پرمیۆمی ئەرێنیی قەبارە و پرمیۆمی نەرێنیی بێ کوالێتی.",
+      "«هەر کەسێک لە مێژووی بازاڕ تەنها براوەکان بخوێنێتەوە، وا دەزانێت بوێری هەمیشە پاداشتی هەیە؛ ئەو بوێرانەی دۆڕاندیان، کتێبی بیرەوەری نانووسن.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: کاتێک بێ کوالێتی کۆنتڕۆڵ دەکرێت",
+     "t": [
+      "ئەسنس، فراتزینی، ئیسرائیل، مۆسکۆویتز و پدرسن (Asness et al., 2018) لە Journal of Financial Economics نیشانیان دا کە بە کۆنتڕۆڵی کوالێتی یان پێچەوانەکەی، بێ کوالێتی، کەموکوڕییەکانی سەر پرمیۆمی قەبارە لەناو دەچن و پرمیۆمی قەبارەیەکی واتادار، جێگیر لە درێژەی کاتدا، خۆڕاگر بەرامبەر بە دیاریکردنی مۆدێل و ناچڕ لە وردەپشکەکاندا دەردەکەوێت؛ ئەنجامێک کە لە 30 پیشەسازی و 24 بازاڕی پشکی نێودەوڵەتیدا جێگیرە.",
+      "بنەمای کۆنتڕۆڵ، هۆکاری QMJیە: پشکە کوالێتی بەرزەکان بە تێکڕا گرانترن بەڵام نەک بەو ئەندازەیەی پێویستە، و پۆرتفۆلیۆی QMJ لە نموونەی درێژی ئەمریکادا ئەلفای مانگانەی CAPMی یەکسان بە 39 خاڵی بنەڕەتی لەگەڵ ئامارەی t یەکسان بە 5.43 هەبووە. ئەم هۆکارە لە قۆناغەکانی توندیی بازاڕدا کارکردی باشی هەبووە و لە ڕاکردن بەرەو کوالێتی سوودی بینیوە.",
+      "هۆشدارییەکی ڕێوشوێنیی گرنگیش هەیە: شوموی و وارتر (Shumway & Warther, 1999) نیشانیان دا گەڕانەوە ونبووەکانی پشکە سڕاوەکان لە بۆرسە بە تێکڕا گەورە و نەرێیین؛ بە ڕاستکردنەوەی ئەم لایەنگیرییە بە گەڕانەوەی -55%، هیچ بەڵگەیەک لە کاریگەریی قەبارە لە ناسداک نەمایەوە. کەواتە هەر تاقیکردنەوەیەکی پرمیۆمی قەبارە دەبێت پشکە سڕاوەکان بە دروستی تێدا جێ بکاتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: جیاکردنەوەی قەبارە لە کوالێتی",
+     "t": [
+      "گەڕانەوەی پۆرتفۆلیۆی بچووکەکان لەسەر هۆکاری قەبارە و هۆکاری QMJ پێکەوە ڕێگرێسیۆن بکەن؛ کۆنیشاندەری نەرێنیی QMJ واتە بەشێک لە کارکردی لاواز لە بێ کوالێتییەوە هاتووە، نەک لە بچووکی.",
+      "لە پاڵاوتنی پشکە بچووکەکاندا، پاڵێوەکانی قازانجکردن، جێگیریی قازانج و قەرز پێش پێوەری قەبارە جێبەجێ بکەن.",
+      "داتاکە لە ڕووی پشکە سڕاوەکانەوە بپشکنن؛ ئەو بنکەدراوەیەی کۆمپانیا مایەپوچبووەکانی لەبیر کردووە، پرمیۆمی قەبارە گەورەتر لە ڕاستی نیشان دەدات.",
+      "پێوەرە نەرخییەکانی قەبارە وەک دارایی یان فرۆشیش تاقی بکەنەوە؛ ئەگەر ئەنجامەکە تەنها بە بەهای بازاڕ جێگیر بێت، ئەگەری هەڵەی نرخی زیاترە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پشکی بێ کوالێتی لە دواکەوتنی بچووکەکاندا",
+     "t": [
+      "هەنگاوی یەکەم: کەلێنی گەڕانەوەی ساڵانەی ڕاسڵ 2000 و S&P 500 یەکسانە بە -0.99 یەکەی سەدی.",
+      "هەنگاوی دووەم، تێکەڵەی سادە: ئەگەر بە خەیاڵی دوو لەسەر سێی پێنوێنەکە قازانجکەر بە گەڕانەوەی 20% و یەک لەسەر سێی زیانلێکەوتوو بە گەڕانەوەی 3% و بە کێشی یەکسان بن، گەڕانەوەی تێکەڵاو دەبێتە نزیکەی 14.33%؛ واتە 5.67 یەکەی سەدی کەمتر لە بەشی قازانجکەر، تەنها بەهۆی بوونی کۆمپانیا بێ کوالێتییەکان.",
+      "هەنگاوی سێیەم، ڕاستکردنەوەی هۆکاری خەیاڵی: گریمان پۆرتفۆلیۆی بچووکەکان باری نەرێنیی 0.5ی لەسەر QMJ هەبێت. بە ئەلفای مانگانەی 39 خاڵی بنەڕەتی بۆ QMJ، پشکی بێ کوالێتی لە گەڕانەوەی مانگانەدا -19.5 خاڵی بنەڕەتی و لە ساڵدا نزیکەی -234 خاڵی بنەڕەتییە؛ ئەم بڕە بۆ پرمیۆمی خاوی قەبارە زیاد دەکرێت تا پرمیۆمی «کۆنتڕۆڵکراو» بەدەست بێت.",
+      "هەنگاوی چوارەم، مەرجی ئاماری: هارڤی، لیو و ژۆو مشتومڕیان کردووە کە هۆکاری نوێ دەبێت ئامارەی tی سەرووی 3.0ی هەبێت. ئامارەی 5.43 بۆ QMJ لەم بەربەستە تێدەپەڕێت، بەڵام مەزەندەی پرمیۆمی کۆنتڕۆڵکراوی قەبارەش دەبێت بە هەمان توندی دادوەری بکرێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "پرمیۆمی کۆنتڕۆڵکراوی قەبارە ئەو گەڕانەوەیەیە کە لە پۆرتفۆلیۆی درێژ و کورتدا بەدەست دێت؛ کڕینی سادە و بێ پاڵێوی سندوقێکی پێنوێنیی پشکە بچووکەکان هەمان شت نییە.",
+      "پشکە بچووکە کوالێتی بەرزەکانیش شلێتیی کەمتر و تێچووی مامەڵەی زیاتریان هەیە؛ گەڕانەوەی کاغەزی دوای تێچوو دەکرێت بە توندی بچووک ببێتەوە.",
+      "ئەنجامە توێژینەوەییەکان تێکڕای چەند دەیەن و لە ئاسۆی کورتدا لەوانەیە بە پێچەوانەوە کار بکەن. ئەم بابەتە فێرکارییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "باری QMJی پۆرتفۆلیۆ یان سندوقی پشکە بچووکەکان بپێون.",
+    "پشکی کۆمپانیا زیانلێکەوتوو و قەرززۆرەکان لە پێنوێنەکەدا بزانن.",
+    "داتاکە لە ڕووی لایەنگیریی سڕینەوە لە بۆرسە بپشکنن.",
+    "پێوەری قەبارە بە دارایی یان فرۆشیش تاقی بکەنەوە.",
+    "تێچووی مامەڵە و شلێتی لە گەڕانەوەکاندا لەبەرچاو بگرن."
+   ],
+   "mistakes": [
+    "دەرەنجامی «پرمیۆمی قەبارە مردووە» لەسەر گەڕانەوەی خاوی ڕاسڵ 2000.",
+    "یەک زانینی پشکە بچووکەکان لەگەڵ پشکە بچووکە کوالێتی بەرزەکان.",
+    "بەکارهێنانی داتایەک کە کۆمپانیا مایەپوچبووەکانی سڕیوەتەوە.",
+    "پشت بەستن بە قۆناغێکی کورت بۆ دادوەری دەربارەی هۆکارێکی درێژخایەن."
+   ],
+   "terms": [
+    [
+     "Size Premium",
+     "گەڕانەوەی زیادەی چاوەڕوانکراوی پشکە بچووکەکان بەرامبەر بە پشکە گەورەکان."
+    ],
+    [
+     "Quality Minus Junk (QMJ)",
+     "هۆکارێک کە پشکە کوالێتی بەرزەکان دەکڕێت و پشکە بێ کوالێتییەکان دەفرۆشێت؛ کوالێتی بە قازانجکردن، گەشە و سەلامەتی دەپێورێت."
+    ],
+    [
+     "Delisting Bias",
+     "لایەنگیریی ناشی لە لەبیرچوونی گەڕانەوەی نەرێنیی ئەو پشکانەی لە بۆرسە سڕاونەتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2015,5 +2181,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:17:59+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:18:03+00:00"
+  }
  }
 }

@@ -353,6 +353,174 @@
      "تمایل سودآوری به بازگشت به میانگین در محیط رقابتی."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the Impact of Gross Margin Changes on Trend Sustainability",
+   "dek": "A tutorial on quantifying the level, change, and momentum of gross margin, and decomposing gross profit growth into revenue effect and margin effect, using Micron's latest report.",
+   "sections": [
+    {
+     "h": "Context: Micron's record revenue and the stalled margin",
+     "t": [
+      "On December 17, Micron reported fiscal Q1 2027 revenue of $63.61 billion, exceeding the $62.16 billion expectation and 366% higher than the $13.64 billion of the previous year; adjusted EPS was $39.93 against the $38.44 expectation. However, the stock fell 4.3% after market close.",
+      "Another report indicates that the stock, which closed just under $860, dropped about 8% to near $790 in after-hours trading. The key explanation was in the gross margin: GAAP gross margin was 86.7% versus 86.8% in the previous quarter, non-GAAP margin remained flat at 87.0%, and the next quarter's guidance was also announced at approximately 87%.",
+      "At the market level, Nvidia closed at $141.44 with a weekly change of +14.42%, and the Nasdaq 100 closed at 27897.92 with a weekly change of +7.5%. The question of this article is how much the \"direction\" of the gross margin change, not its level, affects the sustainability of the price trend."
+     ]
+    },
+    {
+     "h": "Concept: Level, Change, and Momentum of Gross Margin",
+     "t": [
+      "Gross Margin is the ratio of gross profit to revenue. It has three layers of information: level, which indicates pricing power; change, meaning this year's margin minus last year's margin, which Piotroski defined as a binary signal that takes a value of one if positive; and momentum, meaning the change of the change, which shows whether the improvement is continuing or has reached a ceiling.",
+      "Gross profit growth can be decomposed into two components: the revenue effect (change in revenue multiplied by the previous margin) and the margin effect (new revenue multiplied by the change in margin). When the margin stabilizes, total growth comes from the revenue channel, and the market, which had previously priced in both engines, loses one. As the report suggests, the market reacts more to the direction of the margin's movement than to its height.",
+      "“The correlation of two charts doesn't prove one drives the other; sometimes both are pulled by a third force drawn on no chart.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Gross profitability predicts returns, but reverts to the mean",
+     "t": [
+      "Novy-Marx showed that gross profitability relative to assets has roughly the same power to explain returns as the book-to-market ratio, and profitable companies have higher returns than less profitable ones. By combining signals including gross margin change, Piotroski increased value stock returns by at least 7.5% per year, and his long-short strategy had an annual return of 23% between 1976 and 1996.",
+      "However, profitability is not persistent. Fama and French estimated that profitability reverts to the mean at a rate of about 38% per year, and this reversal is faster when profitability is further from the mean. Fairfield and Yohn also showed that decomposing the \"change\" in return on assets into changes in asset turnover and profit margin is useful for predicting the next year's profitability change, while decomposing the \"level\" provides no additional information.",
+      "Chordia and Shivakumar showed that price momentum is explained by the systematic component of earnings momentum; meaning the sustainability of the price trend is tied to the sustainability of fundamental news. The post-earnings announcement drift phenomenon also shows that prices move in the direction of the earnings surprise for at least 60 days, although this drift mainly occurs in less liquid stocks."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Margin Sustainability Score for Trend Filtering",
+     "t": [
+      "Step 1: Calculate the annual change and quarterly change of the gross margin and record the sign of both; the annual change reduces seasonal noise, and the quarterly change indicates the turning point earlier.",
+      "Step 2: Measure the distance of the current margin from the long-term industry average; the greater the distance, the stronger the pressure for mean reversion.",
+      "Step 3: Decompose gross profit growth into the revenue effect and the margin effect; a trend that relies only on the revenue effect is more dependent on sales volume and pre-signed contracts.",
+      "Step 4: If the margin momentum becomes zero or negative, mark the price trend as \"at risk of erosion,\" even if the margin level is a record; this mark is a sign of reduced sustainability, not a prediction of price direction."
+     ]
+    },
+    {
+     "h": "Example on today's data: Decomposing Micron's gross profit",
+     "t": [
+      "Step 1, Margin Change Signal: The quarterly change in GAAP margin is -0.1 percentage points; in Piotroski's logic, such a change receives a zero signal. The quarterly gross profit is approximately $55.15 billion.",
+      "Step 2, Annual Revenue Growth: From $13.64 to $63.61 billion, which is 366.35%, consistent with the reported figure of 366%.",
+      "Step 3, Next Quarter with Constant Margin: With guidance revenue of $68.0 billion and a margin of about 87%, gross profit becomes $59.16 billion; revenue growth is 6.90%, and the increase in gross profit is $4.01 billion, which comes almost entirely from the revenue channel.",
+      "Step 4, Price Reaction: From just under $860 to about $790, an 8.14% drop; despite beating expectations, the market priced in the stalling of the margin engine.",
+      "Step 5, Mean Reversion: If a company's hypothetical margin distance from the industry average is 20 percentage points, with a mean reversion speed of 38% per year, the expected distance for the following year is 12.4 percentage points."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Do not mix GAAP and non-GAAP margins; in this same example, one showed a 0.1 unit decrease and the other showed stability. Comparison must always be done with a consistent definition.",
+      "In companies where a large portion of sales is pre-contracted, the margin reacts less to the spot price; for Micron, more than 80% of this year's volume and about half of next year's volume are contracted. This stability can slow down the margin signal.",
+      "Post-earnings announcement drift is weak in liquid stocks, and transaction costs consume a large portion of the paper profits of earnings momentum strategies; do not turn the margin signal into a strategy without calculating costs. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have calculated the annual and quarterly gross margin changes using a consistent definition.",
+    "I have decomposed gross profit growth into the revenue effect and the margin effect.",
+    "I have measured the margin distance from the industry average to assess reversion pressure.",
+    "I have compared the next quarter's margin guidance with the current margin.",
+    "I have considered transaction costs and stock liquidity before using the signal."
+   ],
+   "mistakes": [
+    "Judging based on the record level of the margin without paying attention to the direction of its change.",
+    "Comparing one quarter's GAAP margin with another quarter's non-GAAP margin.",
+    "Assuming the endless sustainability of very high margins.",
+    "Interpreting the margin signal as a definitive price prediction."
+   ],
+   "terms": [
+    [
+     "Gross Margin",
+     "The ratio of gross profit to revenue; a proxy for pricing power and direct cost structure."
+    ],
+    [
+     "Gross Profitability Premium",
+     "Excess stock returns of companies with high gross profit relative to assets."
+    ],
+    [
+     "Mean Reversion in Profitability",
+     "The tendency of profitability to revert to the mean in a competitive environment."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمکردنەوەی قەبارەی کاریگەریی گۆڕانکارییەکانی حاشیەی قازانجی ناخالص لەسەر بەردەوامیی ڕەوتەکە",
+   "dek": "فێرکاریی کەمکردنەوەی قەبارەی ئاست، گۆڕانکاری و خێراییبژاردەی حاشیەی قازانجی ناخالص و شیکردنەوەی گەشەی قازانجی ناخالص بۆ کاریگەریی داهات و کاریگەریی حاشیە، لەسەر ڕاپۆرتی تازەی میکرۆن.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: تۆمارکردنی داهاتی میکرۆن و ئەو حاشیەی قازانجی کە وەستا",
+     "t": [
+      "میکرۆن لە ١٧ی کانوونی یەکەمدا داهاتی قۆناغی یەکەمی ساڵی دارایی ٢٠٢٧ی بە ٦٣.٦١ ملیار دۆلار ڕاگەیاند، کە لە چاوەڕوانیی ٦٢.١٦ ملیار دۆلار بەرزتر بوو و ٣٦٦ لە سەد لە ١٣.٦٤ ملیار دۆلاری ساڵی پێشوو زیاتر بوو؛ قازانجی هەر پشکێکی ڕێکخراویش ٣٩.٩٣ دۆلار بوو لە بەرامبەر چاوەڕوانیی ٣٨.٤٤ دۆلار. لەگەڵ ئەوەشدا، پشکەکە دوای داخستنی بازار ٤.٣ لە سەد دابەزی.",
+      "ڕاپۆرتێکی تر دەردەخات کە پشکەکە کە کەمێک لەژێر ٨٦٠ دۆلاردا داخرا بوو، دوای کاتژمێرەکانی معاملە نزیکەی ٨ لە سەد تا نزیکەی ٧٩٠ دۆلار دابەزی. ڕوونکردنەوە سەرەکییەکە لە حاشیەی قازانجی ناخالصدا بوو: حاشیەی ناخالصی GAAP بەرامبەر بە ٨٦.٧ لە سەد بوو لە بەرامبەر ٨٦.٨ لە سەدی قۆناغی پێشوو، حاشیەی نا-GAAP لە ٨٧.٠ لە سەد جێگیر مایەوە و ڕێنمایی قۆناغی داهاتووش نزیکەی ٨٧ لە سەد ڕاگەیەندرا.",
+      "لە ئاستی بازاردا، ئێنڤیدیا لە ١٤١.٤٤ دۆلار بە گۆڕانکاریی حەوتانەی +١٤.٤٢ لە سەد و نۆزداک ١٠٠ لە ٢٧٨٩٧.٩٢ یەکە بە گۆڕانکاریی حەوتانەی +٧.٥ لە سەد داخران. پرسیاری ئەم وتارە ئەوەیە کە «ئاراستەی» گۆڕانکاریی حاشیەی ناخالص، نەک ئاستەکەی، تا چەند کاریگەری لەسەر بەردەوامیی ڕەوتی نرخ هەیە."
+     ]
+    },
+    {
+     "h": "چەمک: ئاست، گۆڕانکاری و خێراییبژاردەی حاشیەی قازانجی ناخالص",
+     "t": [
+      "حاشیەی قازانجی ناخالص (Gross Margin) ڕێژەی قازانجی ناخالصە بۆ داهات. سێ چین زانیاریی تێدایە: ئاست، کە هێزی نرخدانان دەردەخات؛ گۆڕانکاری، واتە حاشیەی ئەمساڵ کەمکردنەوەی حاشیەی ساڵی پێشوو، کە پیۆترۆڤسکی ئەوەی وەکو نیشانەی دووانی ناساند و ئەگەر ئەرێنی بێت بەهای یەک وەردەگرێت؛ و خێراییبژاردە، واتە گۆڕانکاریی گۆڕانکاری، کە دەردەخات باشتربوونەکە بەردەوامە یان گەیشتووەتە ჭერი خۆی.",
+      "گەشەی قازانجی ناخالص دەکرێت دابەش بکرێت بۆ دوو بەش: کاریگەریی داهات (گۆڕانکاریی داهات لێکدراوی حاشیەی پێشوو) و کاریگەریی حاشیە (داهاتی نوێ لێکدراوی گۆڕانکاریی حاشیە). کاتێک حاشیە جێگیر دەبێت، تەواوی گەشەکە لە کەناڵی داهاتەوە دێت و بازار، کە پێشتر هەردوو مەکینەکەی نرخاندبوو، مەکینەیەک لەدەست دەدات. بە جۆرێک لە ڕاپۆرتەکەدا هاتووە، بازار زیاتر کاردانەوەی دەبێت بەرامبەر بە ئاراستەی جووڵەی حاشیە وەک لە بەرزییەکەی.",
+      "«پەیوەندیی نێوان دوو چارت ناسەلمێنێت یەکێکیان ئەوی تر ڕادەکێشێت؛ هەندێک جار هێزێکی سێیەم هەردووکیان ڕادەکێشێت کە لە هیچ چارتێکدا نەکێشراوە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: قازانجێنەریی ناخالص بەدەستهاتوو پێشبینی دەکات، بەڵام دەگەڕێتەوە بۆ تێکڕا",
+     "t": [
+      "نۆڤی‌مارکس دەریخست کە قازانجێنەریی ناخالص لە بەرامبەر داراییەکاندا نزیکەی هاوکێشەی ڕێژەی بەهای دەفتەری بۆ بازار توانای شیکردنەوەی بەدەستهاتووی هەیە و کۆمپانیا قازانجبەخشەکان بەدەستهاتووی بەرزتریان هەیە لە کۆمپانیا کەم-قازانجوکان. پیۆترۆڤسکی بە تێکەڵکردنی نیشانەکان لەوانە گۆڕانکاریی حاشیەی قازانجی ناخالص، بەدەستهاتووی پشکە بەهایییەکانی لانیکەم ٧.٥ لە سەد لە ساڵێکدا بەرز کردەوە و ستراتیژی درێژ و کورتی ئەو لە نێوان ١٩٧٦ و ١٩٩٦دا بەدەستهاتووی ساڵانەی ٢٣ لە سەدی هەبوو.",
+      "بەڵام قازانجێنەری بەردەوام نییە. فاما و فێرنچ مەزەندەیان کرد کە قازانجێنەری بە خێرایییەک نزیکەی ٣٨ لە سەد لە ساڵێکدا دەگەڕێتەوە بۆ تێکڕا و ئەم گەڕانەوەیە کاتێک قازانجێنەری لە تێکڕا دوورترە خێراترە. فێرفیلد و یۆنیش دەریانخست کە شیکردنەوەی «گۆڕانکاریی» بەدەستهاتووی دارایی بۆ گۆڕانکاریی سووڕانەوەی دارایی و گۆڕانکاریی حاشیەی قازانج بەسوودە بۆ پێشبینیکردنی گۆڕانکاریی قازانجێنەریی ساڵی داهاتوو، لە کاتێکدا شیکردنەوەی «ئاست» زانیاریی زیادە نادات.",
+      "چۆردیا و شیڤاکۆمار دەریانخست کە مۆمێنتۆمی نرخ بەشی سیستماتیکی مۆمێنتۆمی قازانج شیدەکاتەوە؛ واتە بەردەوامیی ڕەوتی نرخ بە بەردەوامیی هەواڵە بنەڕەتییەکانەوە بەستراوەتەوە. دیاردەی ڕاکێشانی دوای ڕاگەیاندنی قازانجیش دەردەخات کە نرخەکان لانیکەم بۆ ماوەی ٦٠ ڕۆژ لە ئاراستەی سەرنجڕاکێشانی قازانجدا دەجووڵێن، هەرچەندە ئەم ڕاکێشانە زیاتر لە پشکە کەم-شەفافەکاندا ڕوودەدات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: نمرەی بەردەوامیی حاشیە بۆ پاڵاوتنی ڕەوت",
+     "t": [
+      "نگاوی یەکەم: گۆڕانکاریی ساڵانە و گۆڕانکاریی فۆسڵی حاشیەی ناخالص هەژمار بکەن و نیشانەی هەردووکیان تۆمار بکەن؛ گۆڕانکاریی ساڵانە ژاوەژاوی فۆسڵی کەم دەکاتەوە و گۆڕانکاریی فۆسڵی خاڵی وەرچەرخان زووتر دەردەخات.",
+      "نگاوی دووەم: دووریی حاشیەی ئێستا لە تێکڕای درێژخایەنی پیشەسازییەکە هەڵسەنگێنن; هەرچەندە دوورییەکە زیاتر بێت، فشار بۆ گەڕانەوە بۆ تێکڕا بەهێزترە.",
+      "نگاوی سێیەم: گەشەی قازانجی ناخالص دابەش بکەن بۆ کاریگەریی داهات و کاریگەریی حاشیە؛ ڕەوتێک کە تەنها پشت بە کاریگەریی داهات دەبەستێت، زیاتر وابەستەی قەبارەی فرۆش و گرێبەستە پێشوەختەکانە.",
+      "نگاوی چوارەم: ئەگەر خێراییبژاردەی حاشیە سفر یان نەرێنی بوو، ڕەوتی نرخ وەک «لە مەترسیی داخوران» نیشانە بکەن، تەنانەت ئەگەر ئاستی حاشیە تۆمار بێت؛ ئەم نیشانەیە هێمایە بۆ کەمبوونەوەی بەردەوامی، نەک پێشبینیکردنی ئاراستەی نرخ."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر دراوی ئەمڕۆ: شیکردنەوەی قازانجی ناخالص میکرۆن",
+     "t": [
+      "نگاوی ١، نیشانەی گۆڕانکاریی حاشیە: گۆڕانکاریی فۆسڵی حاشیەی GAAP بەرامبەر بە −٠.١ یەکەی لە سەدە؛ لە لۆژیکی پیۆترۆڤسیدا گۆڕانکارییەکی لەو شێوەیە نیشانەی سفر وەردەگرێت. قازانجی ناخالصی قۆناغەکە نزیکەی ٥٥.١٥ ملیار دۆلارە.",
+      "نگاوی ٢، گەشەی ساڵانەی داهات: لە ١٣.٦٤ بۆ ٦٣.٦١ ملیار دۆلار، واتە ٣٦٦.٣٥ لە سەد، کە لەگەڵ ژمارە ڕاگەیەندراوەکەی ٣٦٦ لە سەد هاوسەنگە.",
+      "نگاوی ٣، قۆناغی داهاتوو بە حاشیەی جێگیر: بە داهاتی ڕێنمایی ٦٨.٠ ملیار دۆلار و حاشیەی نزیکەی ٨٧ لە سەد، قازانجی ناخالص دەبێتە ٥٩.١٦ ملیار دۆلار؛ گەشەی داهات ٦.٩٠ لە سەد و زیادبوونی قازانجی ناخالص ٤.٠١ ملیار دۆلارە، کە نزیکەی بە تەواوی لە کەناڵی داهاتەوە دەێت.",
+      "نگاوی ٤، کاردانەوەی نرخ: لە کەمێک لەژێر ٨٦٠ بۆ نزیکەی ٧٩٠ دۆلار، واتە دابەزینی ٨.١٤ لە سەد؛ بازار سەرەڕای تێپەڕاندنی چاوەڕوانییەکان، وەستانی مەکینەی حاشیەی نرخاند.",
+      "نگاوی ٥، گەڕانەوە بۆ تێکڕا: ئەگەر دووریی خەیاڵی حاشیەی کۆمپانیایەک لە تێکڕای پیشەسازی ٢٠ یەکەی لە سەد بێت، بە خێراییی گەڕانەوەی ٣٨ لە سەد لە ساڵێکدا، دووریی چاوەڕوانکراوی ساڵی داهاتوو ١٢.٤ یەکەی لە سەدە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت خۆیان لێ بەدوور بگیرێت",
+     "t": [
+      "حاشیەی GAAP و نا-GAAP تێکەڵ مەکەن؛ لە هەمان نموونەدا یەکێکیان ٠.١ یەکە دابەزین و ئەوی تر جێگیریی دەردەخرد. بەراوردکاری دەبێت هەمیشە بە پێناسەیەکی جێگیر ئەنجام بدرێت.",
+      "لەو کۆمپانیایانەی کە بەشێکی گەورەی فرۆش پێشوەختە گرێبەستی لەسەر کراوە، حاشیە کەمتر کاردانەوەی دەبێت بەرامبەر بە نرخی سات; بۆ میکرۆن زیاتر لە ٨٠ لە سەدی قەبارەی ئەمساڵ و نزیکەی نیوەی قەبارەی ساڵی داهاتوو گرێبەستی لەسەر کراوە. ئەم جێگیرییە دەکرێت نیشانەی حاشیە خاو بکاتەوە.",
+      "ڕاکێشانی دوای ڕاگەیاندنی قازانج لە پشکە نەقدەکاندا لاوازە و تێچووی معاملە بەشێکی گەورەی قازانجی کاغەزیی ستراتیژییەکانی مۆمێنتۆمی قازانج دەخوات؛ نیشانەی حاشیە بێ هەژمارکردنی تێچوو مەگۆڕن بۆ ستراتیژی. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "گۆڕانکاریی ساڵانە و فۆسڵی حاشیەی ناخالصم بە پێناسەیەکی جێگیر هەژمار کردووە.",
+    "گەشەی قازانجی ناخالصم بۆ کاریگەریی داهات و کاریگەریی حاشیە شیکردووەتەوە.",
+    "دووریی حاشیە لە تێکڕای پیشەسازی بۆ هەڵسەنگاندنی فشاری گەڕانەوە هەڵسەنگاندووە.",
+    "ڕێنمایی حاشیەی قۆناغی داهاتووم لەگەڵ حاشیەی ئێستادا بەراورد کردووە.",
+    "تێچووی معاملە و نەقدبوونی پشکم پێش بەکارهێنانی نیشانەکە لە بەر چاو گرتووە."
+   ],
+   "mistakes": [
+    "دادوەریکردن لەسەر بنەمای ئاستی تۆماری حاشیە بێ گرنگیدان بە ئاراستەی گۆڕانکارییەکەی.",
+    "بەراوردکردنی حاشیەی GAAPی قۆناغێک لەگەڵ حاشیەی نا-GAAPی قۆناغێکی تر.",
+    "گریمانەی بەردەوامیی کۆتایی نەهاتووی حاشیە زۆر بەرزەکان.",
+    "شیکردنەوەی نیشانەی حاشیە وەک پێشبینییەکی یەکجاریی نرخ."
+   ],
+   "terms": [
+    [
+     "Gross Margin",
+     "ڕێژەی قازانجی ناخالص بۆ داهات؛ نوێنەری هێزی نرخدانان و پێکهاتەی تێچووی ڕاستەوخۆ."
+    ],
+    [
+     "Gross Profitability Premium",
+     "بەدەستهاتووی زیادەی پشکەکانی کۆمپانیاکان کە قازانجی ناخالصیان بەرزە بەرامبەر بە داراییەکان."
+    ],
+    [
+     "Mean Reversion in Profitability",
+     "ئاراستەی قازانجێنەری بۆ گەڕانەوە بۆ تێکڕا لە ژینگەیەکی کێبڕکێکاردا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1565,5 +1733,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:05:01+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:05:10+00:00"
+  }
  }
 }

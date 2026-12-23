@@ -432,6 +432,174 @@
      "خطای ناشی از برآورد بازده، واریانس و همبستگی از دادهٔ محدود که در بهینه‌سازی بزرگ‌نمایی می‌شود."
     ]
    ]
+  },
+  "en": {
+   "title": "Hierarchical Risk Parity (HRP) by López de Prado versus Mean-Variance",
+   "dek": "A theoretical and practical guide to the Hierarchical Risk Parity (HRP) method: why mean-variance optimization is sensitive to estimation error, how HRP bypasses this problem through correlation clustering and recursive bisection of weights, and how the weights of a hypothetical four-asset portfolio are calculated using today's data.",
+   "sections": [
+    {
+     "h": "Context: Unstable correlations and divergent December returns",
+     "t": [
+      "The end of 2026 is a clear example of the instability of portfolio optimization inputs: the S&P 500 closed at 7349.16 on December 21, up 8.48% over the year, while Bitcoin had a one-year change of -45.8% at 48033.77, and gold had a one-year change of -17.78% at $3607.3. The U.S. 10-year yield also stands at 5.02%.",
+      "In the week ending December 18, the 10-year yield jumped 10 bp in one day to reach 4.98%, while the S&P 500 grew about 3.3% and the Nasdaq 100 about 5.8%. T. Rowe Price also reminds us in its 2027 outlook that the correlation between stocks and bonds has risen significantly in recent years.",
+      "When correlations and expected returns change this rapidly, a method that constructs portfolio weights directly from these estimates suffers the most from estimation error."
+     ]
+    },
+    {
+     "h": "Concept: From matrix inversion to correlation tree",
+     "t": [
+      "Mean-Variance optimization constructs weights using the inverse of the covariance matrix and the vector of expected returns. Michaud (Financial Analysts Journal, 1989) formulated the main problem as follows: this method tends to maximize the effect of error in inputs, and its unconstrained version may perform even worse than simple equal weighting.",
+      "Hierarchical Risk Parity, introduced by López de Prado in the Journal of Portfolio Management (2016), has three steps instead of matrix inversion: (1) hierarchical clustering of assets based on correlation distance, (2) sorting the covariance matrix according to the tree, and (3) recursive bisection of weights between clusters in inverse proportion to their variance. This method works even with a singular matrix and does not require expected returns.",
+      "“In the market, certainty is the most expensive commodity, because it is always sold at the latest price.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Estimation error, 1/N, and HRP",
+     "t": [
+      "López de Prado showed that HRP portfolios address the three concerns of quadratic optimizers, especially Markowitz's CLA algorithm, and Monte Carlo simulations show that HRP has lower out-of-sample variance than CLA.",
+      "DeMiguel, Garlappi, and Uppal (Review of Financial Studies, 2009) tested 14 models on seven datasets, and none consistently outperformed the simple 1/N rule in terms of Sharpe ratio, certainty-equivalent return, or portfolio turnover. According to their estimates, for a portfolio with 25 assets, about 3000 months of data are needed, and for 50 assets, about 6000 months, for sample mean-variance to outperform 1/N.",
+      "Asness, Frazzini, and Pedersen (Financial Analysts Journal, 2012) explained the theoretical basis of risk parity from the perspective of leverage aversion: lower-risk assets should provide higher risk-adjusted returns, and exploiting this requires leverage. HRP combines this same idea of risk-based allocation with a hierarchical correlation structure."
+     ]
+    },
+    {
+     "h": "Practical framework: Implementing HRP in four steps",
+     "t": [
+      "Construct the correlation matrix from daily or weekly returns and convert it to distance; the common metric is the square root of (1 minus correlation), which in the example below is squared for simplicity.",
+      "Using single-linkage clustering, place nearby assets in one branch and sort the matrix according to the order of the tree leaves so that similar assets sit next to each other.",
+      "In each cluster, determine weights in inverse proportion to variance, calculate the cluster variance, and divide the total weight between the two clusters in inverse proportion to their variances.",
+      "Compare the result with the 1/N portfolio and constrained mean-variance; according to the evidence from DeMiguel et al., any more complex method must prove its added value out-of-sample."
+     ]
+    },
+    {
+     "h": "Example using today's data: HRP weights for stocks, Bitcoin, bonds, and gold",
+     "t": [
+      "Step 1 (Assumptions): Given Bitcoin's high volatility in today's data, we assume an annual volatility of 15% for stocks, 60% for Bitcoin, 8% for bonds, and 15% for gold. The assumed stock-Bitcoin correlation is 0.6, bond-gold is 0.5, and between the two groups is 0.1. The squared distance for these three pairs becomes 0.2, 0.25, and 0.45, respectively; thus, two \"risky\" and \"defensive\" clusters are formed.",
+      "Step 2 (Risky cluster): The inverse-variance weight of stocks is 0.9412 and Bitcoin is 0.0588, and the cluster variance, accounting for correlation, becomes 271.53 (percent squared).",
+      "Step 3 (Defensive cluster): The inverse-variance weight of bonds is 0.7785 and gold is 0.2215, and the cluster variance becomes 70.52.",
+      "Step 4 (Recursive bisection): The risky cluster's share is 0.2062 and the defensive cluster's share is 0.7938 of total capital.",
+      "Step 5 (Final weight): Stocks 19.41%, Bitcoin 1.21%, bonds 61.80%, and gold 17.58%. Despite its presence in the portfolio, Bitcoin receives only about one percent of the weight because it has both high volatility and is in the same cluster as stocks; without any estimate of expected return."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "HRP does not eliminate estimation error, it only reduces sensitivity to it; if the correlation between stocks and bonds changes regime, as T. Rowe Price warns, the clusters and weights also shift, and the defensive portfolio is no longer defensive.",
+      "The heavy weight of bonds in the HRP output concentrates interest rate risk; the 10 bp jump in the 10-year yield in one day shows that a low-volatility asset can also suddenly become volatile.",
+      "This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Construct the correlation matrix over several time windows and assess the stability of the clusters.",
+    "Compare HRP weights with 1/N and constrained mean-variance out-of-sample.",
+    "Report the risk contribution of each asset, not just its capital weight.",
+    "Test the scenario of a stock-bond correlation regime shift.",
+    "Include transaction costs and turnover resulting from periodic rebalancing in the results."
+   ],
+   "mistakes": [
+    "Trusting unconstrained mean-variance weights, which magnifies input error.",
+    "Equating HRP with simple risk parity without regard for the cluster structure.",
+    "Estimating the covariance matrix from a short, noisy window and interpreting weights definitively.",
+    "Ignoring the concentration of interest rate risk in portfolios where the bond weight is high."
+   ],
+   "terms": [
+    [
+     "Hierarchical Risk Parity (HRP)",
+     "A portfolio allocation method that determines weights without inverting the covariance matrix by using hierarchical clustering of correlations and recursive bisection based on inverse variance."
+    ],
+    [
+     "Critical Line Algorithm (CLA)",
+     "Markowitz algorithm for finding the mean-variance efficient frontier with weight constraints."
+    ],
+    [
+     "Estimation Error",
+     "Error resulting from the estimation of return, variance, and correlation from limited data, which is magnified in optimization."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "یەکسانیی مەترسیی پلەبەندی (HRP) لە López de Prado بەرامبەر بە تێکڕا-گۆڕاو (Mean-Variance)",
+   "dek": "ڕێبەرێکی تیۆری و پراکتیکی بۆ ڕێبازی یەکسانیی مەترسیی پلەبەندی (HRP): بۆچی بەهێزکردنی تێکڕا-گۆڕاو هەستیارە بە هەڵەی خەمڵاندن، HRP چۆن بە پۆلێنکردنی پەیوەندییەکان و دابەشکردنی گەڕاوەی کێشەکان ئەم کێشەیە تێدەپەڕێنێت و کێشی سەبەتەیەکی چوار سەرمایەیی گریمانەیی بە داتای ئەمڕۆ چۆن هەژمار دەکرێت.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: پەیوەندییە ناجێگیرەکان و گەڕانەوە جیاوازەکانی کانوونی یەکەم",
+     "t": [
+      "کۆتایی ساڵی 2026 نموونەیەکی ڕوونی ناجێگیریی داتاکانی بەهێزکردنی سەبەتەیە: S&P 500 لە 21ی کانوونی یەکەم لەسەر 7349.16 داخرا و لە ماوەی ساڵێکدا 8.48٪ بەرزبووەتەوە، لە کاتێکدا بیتکۆین بە گۆڕانکاریی 48033.77 ساڵانەی -45.8٪ و زێڕ بە 3607.3 دۆلار گۆڕانکاریی ساڵانەی -17.78٪ی هەیە. گەڕانەوەی 10 ساڵەی ئەمریکاش لە 5.02٪دایە.",
+      "لەو هەفتەیەی کە لە 18ی کانوونی یەکەم کۆتایی هات، گەڕانەوەی 10 ساڵە 10 خاڵی بنەڕەتی لە ڕۆژێکدا بازی کرد و گەیشتە 4.98٪، لە کاتێکدا S&P 500 نزیکەی 3.3٪ و ناسداک 100 نزیکەی 5.8٪ گەشەیان کرد. تی. ڕۆ پرایسیش لە دیدگای 2027دا بیردەخاتەوە کە پەیوەندیی پشک و قەرزەکان لە ساڵانی ڕابردوودا بە شێوەیەکی بەرچاو بەرز بووەتەوە.",
+      "کاتێک پەیوەندییەکان و گەڕانەوە چاوەڕوانکراوەکان بەم خێراییە دەگۆڕێن، ئەو ڕێبازەی کە کێشی سەبەتە ڕاستەوخۆ لەم خەمڵاندنانە دروست دەکات، زۆرترین زیان لە هەڵەی خەمڵاندن دەبینێت."
+     ]
+    },
+    {
+     "h": "چەمک: لە پێچەوانەکردنی ماتریسەوە تا دارەبەنەی پەیوەندی",
+     "t": [
+      "بەهێزکردنی تێکڕا-گۆڕاو (Mean-Variance) کێشەکان بە پێچەوانەکردنی ماتریسی کۆڤاریانس و ڤێکتۆری گەڕانەوەی چاوەڕوانکراو دروست دەکات. میشۆ (Financial Analysts Journal، 1989) کێشە سەرەکییەکەی بەم شێوەیە داڕشت: ئەم ڕێبازە ئارەزووی ئەوەی هەیە کاریگەریی هەڵە لە داتاکاندا گەورە بکات و وەشانی بێ مەرجی ئەو ڕەنگە لە کێشکردنی یەکسانیی سادەش خراپتر کار بکات.",
+      "یەکسانیی مەترسیی پلەبەندی (Hierarchical Risk Parity) کە لوپز د پرادۆ لە Journal of Portfolio Management (2016) ناساندی، لە جیاتی پێچەوانەکردنی ماتریس سێ هەنگاوی هەیە: (1) پۆلێنکردنی پلەبەندیی سەرمایەکان لەسەر بنەمای مەودای پەیوەندی، (2) ڕیزبەندکردنی ماتریسی کۆڤاریانس بەپێی دارەبەنەکە، (3) دابەشکردنی گەڕاوەی کێش لەنێوان پۆلەکان بە ڕێژەی پێچەوانەی گۆڕاوەکەیان. ئەم ڕێبازە لەگەڵ ماتریسی تاکیش کار دەکات و پێویستی بە گەڕانەوەی چاوەڕوانکراو نییە.",
+      "«لە بازاڕدا دڵنیایی گرانترین کاڵایە، چونکە هەمیشە بە درەنگترین نرخ دەفرۆشرێت.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: هەڵەی خەمڵاندن، 1/N و HRP",
+     "t": [
+      "لوپز د پرادۆ نیشانی دا سەبەتەکانی HRP وەڵامی سێ نیگەرانیی بەهێزکەرە پلە دووەکان، بەتایبەت ئەلگۆریتمی CLAی مارکۆڤیتز دەدەنەوە و تاقیکردنەوەکانی مۆنتێ کارلۆ نیشانی دەدەن HRP گۆڕاوی دەرەکیی نموونەی کەمتری لە CLA هەیە.",
+      "دیمیگێل، گارلاپی و ئۆپال (Review of Financial Studies، 2009) 14 مۆدێلیان لە حەوت کۆمەڵە داتادا تاقی کردەوە و هیچ کامیان بە شێوەیەکی جێگیر لە یاسای سادەی 1/N لە ڕێژەی شارپ، گەڕانەوەی هاوتای دڵنیایی یان سووڕی مامەڵەکان باشتر نەبوون. بە خەمڵاندنی ئەوان، بۆ سەبەتەیەک بە 25 سەرمایەوە نزیکەی 3000 مانگ و بۆ 50 سەرمایە نزیکەی 6000 مانگ داتا پێویستە تا تێکڕا-گۆڕاوی نموونەیی لە 1/N پێش بکەوێت.",
+      "ئەسێنس، فرازینی و پدرسن (Financial Analysts Journal، 2012) بنەمای تیۆریی یەکسانیی مەترسییان لە گۆشەی هەڵاتن لە قەرز (Leverage) ڕوونکردەوە: سەرمایە کەم مەترسییەکان دەبێت گەڕانەوەی ڕێکخراو بەپێی مەترسیی بەرزتر بدەن و سوودوەرگرتن لێی پێویستی بە قەرزە. HRP هەمان بیرۆکەی تەرخانکردن لەسەر بنەمای مەترسی لەگەڵ پێکهاتەی پلەبەندیی پەیوەندی تێکەڵ دەکات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی پراکتیکی: جێبەجێکردنی HRP لە چوار هەنگاودا",
+     "t": [
+      "ماتریسی پەیوەندی لە گەڕانەوە ڕۆژانە یان هەفتانەکان دروست بکەن و بیکەن بە مەودا؛ پێوەرە باوەکە، ڕەگی نیوە (1 کەمکردنەوەی پەیوەندی)یە کە لە نموونەی خوارەوەدا بۆ سادەیی دووجاکەی بەکارهاتووە.",
+      "بە پۆلێنکردنی تاک-بەستەر، سەرمایە نزیکەکان لە لقێکدا دابنێن و ماتریسەکە بەپێی ڕیزبەندیی گەڵاکانی دارەبەنەکە ڕێک بخەن تا سەرمایە هاوشێوەکان لە تەنیشت یەک دابنیشن.",
+      "لە هەر پۆلێکدا کێشەکان بە ڕێژەی پێچەوانەی گۆڕاو دیاری بکەن، گۆڕاوی پۆلەکە هەژمار بکەن و کێشی کۆی گشتی لەنێوان دوو پۆلەکە بە ڕێژەی پێچەوانەی گۆڕاوەکەیان دابەش بکەن.",
+      "ئەنجامەکە لەگەڵ سەبەتەی 1/N و تێکڕا-گۆڕاوی مەرجدار بەراورد بکەن؛ بەپێی بەڵگەی دیمیگێل و هاوکاران، هەر ڕێبازێکی ئاڵۆزتر دەبێت بەهای زیادکراوەکەی لە دەرەوەی نموونە بسەلمێنێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: کێشەکانی HRP بۆ پشک، بیتکۆین، قەرز و زێڕ",
+     "t": [
+      "هەنگاوی 1 (گریمانەکان): بە لەبەرچاوگرتنی ناجێگیریی بەرزی بیتکۆین لە داتاکانی ئەمڕۆ، ناجێگیریی ساڵانەی گریمانەیی بۆ پشک 15، بیتکۆین 60، قەرز 8 و زێڕ 15٪ دادەنێین. پەیوەندیی گریمانەیی پشک-بیتکۆین 0.6، قەرز-زێڕ 0.5 و لەنێوان دوو گروپەکە 0.1ە. دووجای مەودا بۆ ئەم سێ جووتە بە ڕیز 0.2، 0.25 و 0.45 دەبێت؛ کەواتە دوو پۆلی «مەترسیدار» و «بەرگری» دروست دەبێت.",
+      "هەنگاوی 2 (پۆلی مەترسیدار): کێشی پێچەوانەی گۆڕاوی پشک 0.9412 و بیتکۆین 0.0588ە و گۆڕاوی پۆلەکە بە لەبەرچاوگرتنی پەیوەندی 271.53 (سەدی بە توان دوو) دەبێت.",
+      "هەنگاوی 3 (پۆلی بەرگری): کێشی پێچەوانەی گۆڕاوی قەرز 0.7785 و زێڕ 0.2215ە و گۆڕاوی پۆلەکە 70.52 دەبێت.",
+      "هەنگاوی 4 (دابەشکردنی گەڕاوە): پشکی پۆلی مەترسیدار 0.2062 و پشکی پۆلی بەرگری 0.7938 لە کۆی سەرمایەیە.",
+      "هەنگاوی 5 (کێشی کۆتایی): پشک 19.41، بیتکۆین 1.21، قەرز 61.80 و زێڕ 17.58٪. بیتکۆین لەگەڵ بوونی لە سەبەتەکەدا، تەنها نزیکەی یەک لەسەدی کێش وەردەگرێت، چونکە هەم ناجێگیریی بەرزی هەیە و هەم لەگەڵ پشک لە یەک پۆلدایە؛ بەبێ هیچ خەمڵاندنێک لە گەڕانەوەی چاوەڕوانکراو."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "HRP هەڵەی خەمڵاندن ناهێڵێت، تەنها هەستیاری بۆی کەم دەکاتەوە؛ ئەگەر پەیوەندیی پشک و قەرز، وەک تی. ڕۆ پرایس هۆشداری دەدات، ڕژێمەکەی بگۆڕێت، پۆلەکان و کێشەکانیش دەگوازرێنەوە و سەبەتەی بەرگری ئیتر بەرگری نییە.",
+      "کێشی قورسی قەرز لە دەرەنجامی HRP مەترسیی ڕێژەی سوود چڕ دەکاتەوە؛ بازی 10 خاڵی بنەڕەتیی گەڕانەوەی 10 ساڵە لە ڕۆژێکدا نیشانی دەدات سەرمایەی کەم-ناجێگیریش دەکرێت لەناکاو ببێت بە پڕ-ناجێگیر.",
+      "ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ماتریسی پەیوەندی لە چەند پەنجەرەی کاتیدا دروست بکەن و جێگیریی پۆلەکان بپێون.",
+    "کێشەکانی HRP لەگەڵ 1/N و تێکڕا-گۆڕاوی مەرجدار لە دەرەوەی نموونە بەراورد بکەن.",
+    "پشکی مەترسیی هەر سەرمایەیەک، نەک تەنها کێشی سەرمایەییەکەی، ڕاپۆرت بکەن.",
+    "سیناریۆی گۆڕانی ڕژێمی پەیوەندیی پشک و قەرز تاقی بکەنەوە.",
+    "تێچووی مامەڵە و سووڕی بەرهەمهاتوو لە ڕێکخستنەوەی خولی لە ئەنجامەکاندا لەبەرچاو بگرن."
+   ],
+   "mistakes": [
+    "متمانەکردن بە کێشەکانی تێکڕا-گۆڕاوی بێ مەرج، کە هەڵەی داتا گەورە دەکات.",
+    "بە یەک زانینی HRP لەگەڵ یەکسانیی مەترسیی سادە بەبێ سەرنجدان بە پێکهاتەی پۆلەکان.",
+    "خەمڵاندنی ماتریسی کۆڤاریانس لە پەنجەرەی کورت و پڕ-ژاوەژاو و لێکدانەوەی یەکلاکەرەوەی کێشەکان.",
+    "پشتگوێخستنی چڕیی مەترسیی ڕێژەی سوود لەو سەبەتانەی کە کێشی قەرز تێیاندا بەرزە."
+   ],
+   "terms": [
+    [
+     "Hierarchical Risk Parity (HRP)",
+     "ڕێبازی تەرخانکردنی سەبەتە کە بە پۆلێنکردنی پلەبەندیی پەیوەندییەکان و دابەشکردنی گەڕاوە لەسەر بنەمای پێچەوانەی گۆڕاو، کێشەکان بەبێ پێچەوانەکردنی ماتریسی کۆڤاریانس دیاری دەکات."
+    ],
+    [
+     "Critical Line Algorithm (CLA)",
+     "ئەلگۆریتمی مارکۆڤیتز بۆ دۆزینەوەی سنووری کارای تێکڕا-گۆڕاو بە مەرجە کێشییەکان."
+    ],
+    [
+     "Estimation Error",
+     "هەڵەی بەرهەمهاتوو لە خەمڵاندنی گەڕانەوە، گۆڕاو و پەیوەندی لە داتای سنووردار کە لە بەهێزکردندا گەورە دەکرێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2136,5 +2304,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:03:41+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:03:46+00:00"
+  }
  }
 }

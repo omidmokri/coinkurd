@@ -397,6 +397,180 @@
      "بازده بالاتر ماه بعد در سهامی که حجم غیرعادی بالا داشته‌اند."
     ]
    ]
+  },
+  "en": {
+   "title": "Mean reversion strategies in stocks with abnormal trading volume",
+   "dek": "A theoretical and practical guide to mean reversion in stocks with abnormal volume: learn when high volume signals liquidity pressure and price reversal, when it signals trend continuation, and how holiday season transaction costs affect the profitability of this strategy.",
+   "sections": [
+    {
+     "h": "Context: Weekly index jumps and thin holiday season volume",
+     "t": [
+      "The S&P 500 rose 235.16 points in the week after December 11, from 7,066.17 to 7,301.33; it then closed at 7,349.16 on December 21, with a one-week change of 5.22%. The Russell 2000 moved more slowly, with a weekly change of 2.87%. The VIX closed at 17.0, changing -30.92% over the week.",
+      "Meanwhile, the holiday season has thinned volume: pre- and post-market trading is shallower, the bid-ask spread widens, and market orders, especially in small-cap stocks, are filled further from the observed price. In E-mini futures, the depth of the best level of the order book was reported at $1.5 million, compared to a long-term average of about $13 to $18 million.",
+      "In such an environment, days when a stock's volume is several times its average take on double importance. The question this article addresses is whether price movement accompanied by abnormal volume leads more to mean reversion or to trend continuation."
+     ]
+    },
+    {
+     "h": "Concept: Abnormal volume, liquidity provision, and price reversal",
+     "t": [
+      "The Campbell, Grossman, and Wang model explains that risk-averse market makers absorb buying or selling pressure, and the change in expected return is their reward for this role. If high volume is caused by non-informational pressure, the price temporarily deviates from its value and then reverts.",
+      "Therefore, one must distinguish between two types of abnormal volume: volume caused by liquidity needs, such as fund rebalancing or forced selling, which is usually accompanied by price reversal; and volume caused by new information, which can lead to trend continuation.",
+      "The practical criterion for abnormal volume is the ratio of daily volume to the moving average of volume (e.g., 20-day). The second criterion is the ratio of absolute return to the rial or dollar value of trades, which Amihud calls the illiquidity index."
+     ]
+    },
+    {
+     "h": "Research evidence: Reversal in high-volume stocks, with one important exception",
+     "t": [
+      "Campbell, Grossman, and Wang (1993) in the Quarterly Journal of Economics showed that the first-order autocorrelation of daily returns decreases with increasing volume; that is, a price drop on a high-volume day is more likely to reverse than a drop on a low-volume day.",
+      "Conrad, Hameed, and Niden (1994) in the Journal of Finance, using a version of Lehmann's weekly contrarian strategy, showed that stocks with a high number of trades experience price reversal, while the returns of low-volume stocks have positive autocovariance. Avramov, Chordia, and Goyal (2006) also found a strong relationship between short-term reversal and illiquidity, but estimated the profit of the contrarian strategy to be less than the likely transaction costs.",
+      "An important exception is the work of Gervais, Kaniel, and Mingelgrin (2001): stocks that have abnormally high volume in a day or a week tend to increase in price in the following month; they attributed this \"high-volume return premium\" to the increased visibility of the stock. Thus, high volume alone does not determine the direction; its combination with the direction and magnitude of the price movement is decisive."
+     ]
+    },
+    {
+     "h": "Analytical framework: A three-step filter for mean reversion",
+     "t": [
+      "Step one, identification: Isolate stocks whose ratio of daily volume to the 20-day average is significantly high and which simultaneously have extreme returns.",
+      "Step two, separating news from pressure: If the movement is accompanied by a company announcement or fundamental news, the probability of trend continuation is higher; if there is no news and the volume came from rebalancing or forced selling, the reversal hypothesis is stronger.",
+      "Step three, cost test: Compare the expected return of the reversal with the round-trip cost, spread, and price impact; in illiquid stocks, the price impact can consume the entire profit.",
+      "Keep the reversal horizon short: Evidence is focused on daily and weekly reversals, while the high-volume premium has been observed on a one-month horizon."
+     ]
+    },
+    {
+     "h": "Example on today's data: A hypothetical stock with triple volume in a holiday week",
+     "t": [
+      "1) Volume ratio: A hypothetical stock with a 20-day average volume of 1,000,000 shares traded 3,000,000 shares today; the volume ratio is 3. The hypothetical price has dropped from $50 to $47, i.e., -6%.",
+      "2) Market context: The stock dropped in a week when the S&P 500 rose from 7,066.17 to 7,301.33, i.e., 3.33%. The relative return of the stock is -9.33 percentage points; the movement is specific to the stock itself, not the market.",
+      "3) Amihud index: The trading value is $141,000,000 and the ratio of absolute return (in percent) to trading value (in millions of dollars) is 0.0426. Comparing this number with the stock's own historical average shows whether the drop occurred under low-liquidity conditions or not.",
+      "4) Cost test: If the hypothetical expected reversal is 1.5% in one week and the hypothetical round-trip cost in the shallow holiday week is 0.6%, the net profit is 0.9%. If the spread and slippage push the cost to 1.2%, the net profit drops to 0.3%; the same warning that Avramov and colleagues gave regarding transaction costs."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "“Collective frenzy is like a stadium wave; by the time it reaches your seat, those who started it are already sitting down.” — Omid Dabbaghchi Mokri",
+      "The biggest risk of this strategy is confusing informational volume with liquidity volume. A price drop following negative fundamental news can continue, and the volume filter alone does not detect it. The high-volume premium also shows that high volume is sometimes a prelude to continued gains, not a reversal.",
+      "In the holiday season, wider spreads and greater slippage limit position size; the same number of shares carries more risk. Evaluate every backtest result after deducting actual transaction costs. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the ratio of daily volume to the 20-day average for each candidate.",
+    "Check for the existence of a company announcement or news before assuming a reversal.",
+    "Measure the stock's return relative to the market index.",
+    "Compare the Amihud illiquidity index with the stock's historical average.",
+    "Estimate the round-trip cost and slippage before entering."
+   ],
+   "mistakes": [
+    "Considering every high volume as a sign of price reversal.",
+    "Ignoring transaction costs in illiquid stocks.",
+    "Using a long horizon for a pattern seen on a daily and weekly horizon.",
+    "Keeping position size constant on shallow holiday days."
+   ],
+   "terms": [
+    [
+     "Mean Reversion",
+     "The tendency of price to revert to the mean level after a temporary extreme movement."
+    ],
+    [
+     "Abnormal Volume",
+     "Trading volume that is significantly higher than the historical average of the same stock."
+    ],
+    [
+     "Amihud Illiquidity",
+     "The average ratio of daily absolute return to the dollar value of trades."
+    ],
+    [
+     "High-Volume Return Premium",
+     "Higher returns in the following month for stocks that have had abnormally high volume."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی گەڕانەوە بۆ تێکڕا لە پشکەکاندا بە قەبارەی مامەڵەی نائاسایی",
+   "dek": "ڕێبەری تیۆری و کردەیی گەڕانەوە بۆ تێکڕا لە پشکەکاندا بە قەبارەی نائاسایی: فێربە کەی قەبارەی بەرزی مامەڵە نیشانەی فشاری نەختینەیی و گەڕانەوەی نرخە، کەی نیشانەی بەردەوامبوونی ئاراستەکەیە، و چۆن تێچووی مامەڵەکان لە وەرزی پشووەکاندا قازانجی ئەم ستراتژییە دەپێوێت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بازدانی هەفتانەی پێوەرەکان و قەبارەی لاوازی وەرزی پشووەکان",
+     "t": [
+      "S&P 500 لە هەفتەی دوای ١١ی دیسەمبەر ٢٣٥.١٦ یەکە بەرزبووەوە و لە ٧,٠٦٦.١٧ گەیشتە ٧,٣٠١.٣٣؛ دواتر لە ٢١ی دیسەمبەر لە ٧٣٤٩.١٦ داخرا و گۆڕانکاریی هەفتانەکەی ٥.٢٢% بوو. ڕاسڵ ٢٠٠٠ خاوتر جووڵایەوە و گۆڕانکاریی هەفتانەکەی ٢.٨٧% بوو. VIXیش لە ١٧.٠ داخرا و لە یەک هەفتەدا -٣٠.٩٢% گۆڕانکاریی بەخۆیەوە بینی.",
+      "لە هەمان کاتدا وەرزی پشووەکان قەبارەی مامەڵەی لاواز کردووە: مامەڵەکانی پێش و دوای کاتژمێرە فەرمییەکان قوڵییان کەمترە، جیاوازی نرخەکانی کڕین و فرۆشتن فراوانتر دەبێت و فەرمانی بازاڕ، بەتایبەت لە پشکە بچووکەکاندا، دوورتر لە نرخی بینراو جێبەجێ دەبێت. لە گرێبەستەکانی داهاتووی E-miniشدا قوڵیی باشترین ئاستی دەفتەری فەرمانەکان ١.٥ ملیۆن دۆلار ڕاگەیەندرا، بەرامبەر بە تێکڕای درێژخایەنی نزیکەی ١٣ بۆ ١٨ ملیۆن دۆلار.",
+      "لە ژینگەیەکی وادا، ئەو ڕۆژانەی قەبارەی مامەڵەی پشکێک چەند هێندەی تێکڕای خۆیەتی، گرنگییەکی دوو هێندە پەیدا دەکەن. پرسیاری ئەم وتارە ئەوەیە کە جووڵەی نرخ لەگەڵ قەبارەی نائاسایی، زیاتر بەرەو گەڕانەوە بۆ تێکڕا (Mean Reversion) دەچێت یان بەرەو بەردەوامبوونی ئاراستە."
+     ]
+    },
+    {
+     "h": "چەمک: قەبارەی نائاسایی، دابینکردنی نەختینەیی و گەڕانەوەی نرخ",
+     "t": [
+      "مۆدێلی Campbell، Grossman و Wang ڕوونی دەکاتەوە کە بازاڕسازانی ڕیسک-نەویست، فشاری کڕین یان فرۆشتن هەڵدەمژن و گۆڕانی قازانجی چاوەڕوانکراو، پاداشتی ئەوانە بۆ ئەم ڕۆڵە. ئەگەر قەبارەی بەرزی مامەڵە بەهۆی فشاری نا-زانیارییەوە بێت، نرخ بە کاتی لە بەهاکەی خۆی دوور دەکەوێتەوە و پاشان دەگەڕێتەوە.",
+      "کەواتە دەبێت جیاوازی بکرێت لە نێوان دوو جۆر قەبارەی نائاسایی: قەبارەی بەهۆی پێویستی بە نەختینەیی، وەک ڕێکخستنەوەی سندوقەکان یان فرۆشتنی ناچاری، کە بەزۆری لەگەڵ گەڕانەوەی نرخدا دەبێت؛ و قەبارەی بەهۆی زانیاریی نوێ کە دەکرێت ببێتە هۆی بەردەوامبوونی جووڵەکە.",
+      "پێوەری کردەیی قەبارەی نائاسایی، ڕێژەی قەبارەی ڕۆژە بۆ تێکڕای جووڵاوی قەبارە (بۆ نموونە بیست ڕۆژە). پێوەری دووەم، ڕێژەی بەهای ڕەهای قازانج بۆ بەهای ڕیاڵی یان دۆلاری مامەڵەکانە کە Amihud پێی دەڵێت پێوەری نەبوونی نەختینەیی."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: گەڕانەوە لە پشکە پڕمامەڵەکاندا، لەگەڵ یەک بەدەرکردنی گرنگ",
+     "t": [
+      "Campbell، Grossman و Wang (١٩٩٣) لە Quarterly Journal of Economics نیشانیاندا کە خۆبەستنەوەی پلەی یەکەمی قازانجی ڕۆژانە لەگەڵ بەرزبوونەوەی قەبارەدا کەمدەبێتەوە؛ واتە دابەزینی نرخ لە ڕۆژێکی پڕ قەبارەدا، زیاتر لە دابەزین لە ڕۆژێکی کەم قەبارەدا ئەگەری گەڕانەوەی هەیە.",
+      "Conrad، Hameed و Niden (١٩٩٤) لە Journal of Finance بە وەشانی ستراتژیی پێچەوانەی هەفتانەی Lehmann نیشانیاندا پشکەکان بە ژمارەی مامەڵەی بەرزەوە گەڕانەوەی نرخ ئەزموون دەکەن، لە کاتێکدا قازانجی پشکە کەم مامەڵەکان خۆ-کۆڤاریانسی ئەرێنییان هەیە. Avramov، Chordia و Goyal (٢٠٠٦)یش پەیوەندییەکی بەهێزی گەڕانەوەی کورتخایەنیان لەگەڵ نەبوونی نەختینەییدا دۆزییەوە، بەڵام قازانجی ستراتژیی پێچەوانەیان کەمتر لە تێچووی مامەڵە ئەگەرییەکان خەمڵاند.",
+      "بەدەرکردنی گرنگ، کاری Gervais، Kaniel و Mingelgrin (٢٠٠١)ە: ئەو پشکانەی لە ڕۆژێک یان هەفتەیەکدا قەبارەی نائاسایی بەرزیان هەیە، لە مانگی داهاتوودا ئارەزووی بەرزبوونەوەی نرخیان هەیە؛ ئەوان ئەم «قازانجی قەبارەی بەرز»ەیان بۆ بەرزبوونەوەی بینراوبوونی پشکەکە گەڕاندەوە. کەواتە قەبارەی بەرز بە تەنیا ئاراستەکە دیاری ناکات؛ تێکەڵکردنی لەگەڵ ئاراستە و قەبارەی جووڵەی نرخ دیاریکەرە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پاڵێوی سێ قۆناغی بۆ گەڕانەوە بۆ تێکڕا",
+     "t": [
+      "قۆناغی یەکەم، ناسینەوە: ئەو پشکانە جیا بکەنەوە کە ڕێژەی قەبارەی ڕۆژ بۆ تێکڕای بیست ڕۆژەیان بە شێوەیەکی بەرچاو بەرزە و هاوکات قازانجی توندیان هەیە.",
+      "قۆناغی دووەم، جیاکردنەوەی هەواڵ لە فشار: ئەگەر جووڵەکە لەگەڵ ڕاگەیەندراوی کۆمپانیا یان هەواڵی بنەڕەتیدا بێت، ئەگەری بەردەوامبوونی ئاراستەکە بەرزترە؛ ئەگەر هیچ هەواڵێک نییە و قەبارەکە لە ڕێکخستنەوە یان فرۆشتنی ناچارییەوە هاتووە، گریمانەی گەڕانەوە بەهێزترە.",
+      "قۆناغی سێیەم، تاقیکردنەوەی تێچوو: قازانجی چاوەڕوانکراوی گەڕانەوە لەگەڵ تێچووی هاتووچۆ، سپرێد و کاریگەریی نرخ بەراورد بکەن؛ لە پشکە کەم نەختینەییەکاندا، کاریگەریی نرخ دەکرێت هەموو قازانجەکە بخوات.",
+      "ئاسۆی گەڕانەوە کورت ڕابگرن: بەڵگەکان لەسەر گەڕانەوەی ڕۆژانە و هەفتانە چڕ بوونەتەوە، لە کاتێکدا قازانجی قەبارەی بەرز لە ئاسۆی مانگێکدا بینراوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پشکێکی گریمانەیی بە قەبارەی سێ هێندە لە هەفتەی پشووەکاندا",
+     "t": [
+      "١) ڕێژەی قەبارە: پشکێکی گریمانەیی بە تێکڕای قەبارەی بیست ڕۆژەی ١,٠٠٠,٠٠٠ پشک، ئەمڕۆ ٣,٠٠٠,٠٠٠ پشک مامەڵەی پێوە کراوە؛ ڕێژەی قەبارە ٣یە. نرخی گریمانەیی لە ٥٠ بۆ ٤٧ دۆلار دابەزیوە، واتە -٦%.",
+      "٢) زەمینەی بازاڕ: پشکەکە لە هەفتەیەکدا دابەزیوە کە S&P 500 لە ٧,٠٦٦.١٧ بۆ ٧,٣٠١.٣٣، واتە ٣.٣٣%، بەرز بووەتەوە. قازانجی ڕێژەیی پشکەکە -٩.٣٣ یەکە سەدییە؛ جووڵەکە تایبەتە بە خودی پشکەکە، نەک بازاڕ.",
+      "٣) پێوەری Amihud: بەهای مامەڵەکان ١٤١,٠٠٠,٠٠٠ دۆلارە و ڕێژەی بەهای ڕەهای قازانج (بە سەد) بۆ بەهای مامەڵەکان (بە ملیۆن دۆلار) ٠.٠٤٢٦ە. بەراوردکردنی ئەم ژمارەیە لەگەڵ تێکڕای مێژوویی خودی پشکەکە نیشان دەدات دابەزینەکە لە بارودۆخی نەختینەیی کەمدا ڕوویداوە یان نا.",
+      "٤) تاقیکردنەوەی تێچوو: ئەگەر گەڕانەوەی چاوەڕوانکراوی گریمانەیی ١.٥% بێت لە هەفتەیەکدا و تێچووی هاتووچۆی گریمانەیی لە هەفتەی لاوازی پشووەکاندا ٠.٦% بێت، قازانجی پوخت ٠.٩%ە. ئەگەر سپرێد و خلیسکان تێچووەکە بگەیەننە ١.٢%، قازانجی پوخت بۆ ٠.٣% کەمدەبێتەوە؛ هەمان ئەو هۆشدارییەی Avramov و هاوکارانی دەربارەی تێچووی مامەڵەکان دایان."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی ڕیسک و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "«هەڵچوونی بەکۆمەڵ وەک شەپۆلی یاریگا وایە؛ کاتێک دەگاتە کورسییەکەی تۆ، ئەوانەی دەستیان پێکرد دانیشتوون.» — ئومێد دەباغچی مکری",
+      "گەورەترین مەترسیی ئەم ستراتژییە، تێکەڵکردنی قەبارەی زانیارییە لەگەڵ قەبارەی نەختینەیی. دابەزینی نرخ دوای هەواڵی بنەڕەتیی نەرێنی دەکرێت بەردەوام بێت و پاڵێوی قەبارە بە تەنیا ناتوانێت دەستنیشانی بکات. قازانجی قەبارەی بەرزیش نیشان دەدات قەبارەی زۆر هەندێک جار پێشەکیی بەردەوامبوونی بەرزبوونەوەیە، نەک گەڕانەوە.",
+      "لە وەرزی پشووەکاندا، سپرێدی کراوە و خلیسکانی زیاتر، قەبارەی پۆزیسیۆن سنووردار دەکات؛ هەمان ژمارەی پشک ڕیسکی زیاتری هەیە. هەر ئەنجامێکی تاقیکردنەوەی ڕابردوو دوای لێدەرکردنی تێچووی ڕاستەقینەی مامەڵەکان بپێون. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێژەی قەبارەی ڕۆژ بۆ تێکڕای بیست ڕۆژە بۆ هەر بەربژێرێک حیساب بکەن.",
+    "بوونی ڕاگەیەندراو یان هەواڵی کۆمپانیا پێش گریمانەی گەڕانەوە بپشکنن.",
+    "قازانجی پشکەکە بەراورد بە پێوەری بازاڕ بپێون.",
+    "پێوەری نەبوونی نەختینەیی Amihud لەگەڵ تێکڕای مێژوویی پشکەکە بەراورد بکەن.",
+    "تێچووی هاتووچۆ و خلیسکان پێش چوونەژوورەوە بخەمڵێنن."
+   ],
+   "mistakes": [
+    "هەر قەبارەیەکی بەرز بە نیشانەی گەڕانەوەی نرخ زانین.",
+    "پشتگوێخستنی تێچووی مامەڵەکان لە پشکە کەم نەختینەییەکاندا.",
+    "بەکارهێنانی ئاسۆی درێژ بۆ مۆدێلێک کە لە ئاسۆی ڕۆژانە و هەفتانەدا بینراوە.",
+    "جێگیر ڕاگرتنی قەبارەی پۆزیسیۆن لە ڕۆژە لاوازەکانی پشوودا."
+   ],
+   "terms": [
+    [
+     "Mean Reversion",
+     "ئارەزووی نرخ بۆ گەڕانەوە بۆ ئاستی تێکڕا دوای جووڵەی توندی کاتی."
+    ],
+    [
+     "Abnormal Volume",
+     "قەبارەی مامەڵەیەک کە بە شێوەیەکی بەرچاو بەرزترە لە تێکڕای مێژوویی هەمان پشک."
+    ],
+    [
+     "Amihud Illiquidity",
+     "تێکڕای ڕێژەی بەهای ڕەهای قازانجی ڕۆژانە بۆ بەهای دۆلاری مامەڵەکان."
+    ],
+    [
+     "High-Volume Return Premium",
+     "قازانجی بەرزتر لە مانگی داهاتوودا لەو پشکانەی قەبارەی نائاسایی بەرزیان هەبووە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2113,5 +2287,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:45+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:51+00:00"
+  }
  }
 }

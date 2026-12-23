@@ -376,6 +376,168 @@
      "هجوم برای تهیهٔ نقد پیش از تاریخ پرداخت‌های تکراری مانند مستمری و سود سهام."
     ]
    ]
+  },
+  "en": {
+   "title": "The Turn-of-the-Month Effect and the Flow of Salaries and Pensions into Equities",
+   "dek": "Understand why a large portion of equity returns is concentrated in the few days around the end of the month, what the relationship is between this pattern and the cycle of salary payments, pensions, and pension fund rebalancing, and how its magnitude can be quantified using today's S&P 500 data.",
+   "sections": [
+    {
+     "h": "Context: Year-End Pension Fund Rebalancing",
+     "t": [
+      "JPMorgan strategists estimated on December 17, 2026, that quarterly rebalancing of Defined Benefit pension funds in the U.S. would lead to approximately $140 billion in equity purchases and bond sales by year-end; a figure that was estimated at $100 billion just one week earlier. The increase in the estimate over one week is 40%.",
+      "This estimate was released when the S&P 500 data closed at 7349.16 on December 21, rising 5.22% in one week; the Nasdaq 100 grew 7.5% and the Russell 2000 grew only 2.87% in the same period. The end of December is simultaneously the end of the month, the end of the quarter, and the end of the year; meaning three payment and rebalancing cycles coincide."
+     ]
+    },
+    {
+     "h": "Concept: Monthly Payment Cycle and Cash Demand",
+     "t": [
+      "The Turn-of-the-Month Effect refers to the pattern where the average equity return in the last few trading days of a month and the first few days of the next month is significantly higher than on other days. The common window in research is from three days before the end of the month (T−3) to the third day of the next month (T+3).",
+      "The explanation based on fund flows is as follows: payments require cash, so economic participants 'rush' to secure liquidity at the end of the month. Many of the largest transfers are recurring payments such as pensions and dividends, and pensions must be in the recipient's account by the morning of the last day of the month. Therefore, funds sell assets before the payment date (negative price pressure), and after salaries and dividends enter the accounts, the money returns to the market (positive pressure).",
+      "“A trader who wants a steady monthly income from the market has mistaken it for an employer; the market pays no salary, only an occasional bonus.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: From 1926 to Global Markets",
+     "t": [
+      "McConnell and Xu (2008) in the Financial Analysts Journal showed that this effect in U.S. stocks during the 1926–2005 period was so strong that, on average, investors received no reward for bearing market risk except during the turn of the month. This pattern was observed in 31 out of 35 countries studied, i.e., 88.57% of the sample, and according to them, it is not explained by end-of-month buying pressure as measured by trading volume or net flows into equity funds.",
+      "Ahtola, Rinne, Suominen, and Vaitinen (2020) in the Review of Financial Studies, focusing on the payment cycle, showed that the average return of the CRSP value-weighted index since 1995 was negative 17 basis points in the T−8 to T−4 interval and positive 77 basis points in the T−3 to T+3 interval. The abnormal return from T−3 to T−1 is significantly 25 basis points, and the Treasury market also experiences negative price pressure near the end of the month.",
+      "The difference between the two findings is instructive: McConnell and Xu do not consider equity fund flows as the cause, but Ahtola et al. focus on institutional liquidity needs prior to the payment date. This means the mechanism is likely 'forced selling before payment and return after it,' rather than merely the arrival of new salaries."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Separating the Two Pressure Windows",
+     "t": [
+      "Selling Pressure Window (T−8 to T−4): The time when funds secure cash for pension and dividend payments; prices are on average under pressure during this interval.",
+      "Return Window (T−3 to T+3): After liquidity is secured and payments enter accounts, prices recover and the average return is positive.",
+      "Combine the payment calendar with the rebalancing calendar: At the end of the quarter and year, Defined Benefit fund rebalancing can reinforce or neutralize the direction of the flow; the current estimate points to equity buying and bond selling.",
+      "Compare the dimensions of the flow with normal flows: U.S. exchange-traded funds had about $1.3 trillion in equity inflows in 2026; this figure is a benchmark for gauging the magnitude of a periodic flow."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Magnitude of the Effect on the S&P 500",
+     "t": [
+      "Step 1, daily return of each window: 77 basis points over the 7 trading days of T−3 to T+3 means 11 basis points per day, and negative 17 basis points over the 5 days of T−8 to T−4 means negative 3.4 basis points per day. The total difference between the two windows is 94 basis points.",
+      "Step 2, conversion to index points: If we apply the historical average of 77 basis points to the last S&P 500 close of 7349.16, it is equivalent to about 56.59 points; this is a historical average, not a forecast for this month.",
+      "Step 3, comparing rebalancing flow with normal flow: The monthly average of equity fund inflows in 2026 is about $108.33 billion. The $140 billion rebalancing estimate is about 1.29 times the flow of a normal month.",
+      "Step 4, cost effect on a hypothetical portfolio: For a $100,000 hypothetical portfolio, 77 basis points equals $770. If the hypothetical round-trip cost of each entry and exit is 20 basis points, $200 is deducted from it, leaving $570, or 57 basis points; and that is only if the current month behaves like the historical average."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "The historical average hides large dispersion; in many months, the T−3 to T+3 window has been negative. Furthermore, the end of December coincides with holidays, and the market is thin, with wider spreads and higher price slippage.",
+      "Small-cap stocks, represented by the Russell 2000, are more affected by illiquidity; therefore, the execution cost of such a pattern in small-cap stocks can consume a larger portion of the gross return. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Identify the exact date of pension and dividend payments in the current month's calendar.",
+    "Assess the selling pressure window and the return window separately, not as a single monthly figure.",
+    "Compare quarterly and annual rebalancing estimates with normal fund flows.",
+    "Include round-trip costs, spreads, and slippage before any return calculation.",
+    "Examine the result for large-cap and small-cap stocks separately."
+   ],
+   "mistakes": [
+    "Converting the historical average into a definitive expectation for a specific month.",
+    "Ignoring that the end of the year coincides with holidays and a thin market.",
+    "Equating the arrival of new salaries with the primary mechanism; evidence emphasizes liquidity needs prior to payment.",
+    "Comparing gross returns with profits without deducting execution costs."
+   ],
+   "terms": [
+    [
+     "Turn-of-the-Month Effect",
+     "Concentration of average stock returns in the last few days of the month and the first few days of the next month."
+    ],
+    [
+     "Defined Benefit Pension",
+     "A Defined Benefit pension fund that rebalances stocks and bonds to maintain target asset weights."
+    ],
+    [
+     "Dash for Cash",
+     "The rush to secure cash before the date of recurring payments such as pensions and dividends."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کاریگەریی سووڕی مانگ (Turn-of-the-Month) و ڕۆیشتنی مووچە و خانەنشینی بۆ سەر پشکەکان",
+   "dek": "تێبگە لەوەی بۆچی بەشێکی گەورەی قازانجی پشکەکان لە چەند ڕۆژی دەوروبەری کۆتایی مانگدا چڕ بووەتەوە، چی پەیوەندییەک لە نێوان ئەم نەخشەیە و سووڕی پێدانی مووچە، خانەنشینی و هاوسەنگکردنەوەی سندوقەکانی خانەنشینیدا هەیە و چۆن دەکرێت قەبارەکەی لەسەر داتای ئەمڕۆی S&P 500 پێوانە بکرێت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: هاوسەنگکردنەوەی کۆتایی ساڵی سندوقەکانی خانەنشینی",
+     "t": [
+      "ستراتیژیستەکانی جی‌پی‌مۆرگان لە ١٧ی کانوونی یەکەمی ٢٠٢٦ مەزەندەیان کرد کە هاوسەنگکردنەوەی وەرزیی سندوقەکانی خانەنشینی بە سوودی دیاریکراو (Defined Benefit) لە ئەمریکا دەبێتە هۆی کڕینی نزیکەی ١٤٠ ملیار دۆلار پشک و فرۆشتنی قەرزەکان تا کۆتایی ساڵ؛ ژمارەیەک کە تەنها هەفتەیەک پێشتر ١٠٠ ملیار دۆلار مەزەندە کرابوو. بەرزبوونەوەی مەزەندەکە لە یەک هەفتەدا ٤٠٪ـە.",
+      "ئەم مەزەندەیە لەو کاتەدا بڵاوکرایەوە کە داتای ماڵپەڕی S&P 500 لە ٢١ی کانوونی یەکەمدا لەسەر ٧٣٤٩.١٦ داخرا و لە یەک هەفتەدا ٥.٢٢٪ بەرز بووەوە؛ ناسداک ١٠٠ لە هەمان ماوەدا ٧.٥٪ و ڕاسڵ ٢٠٠٠ تەنها ٢.٨٧٪ گەشەی کرد. کۆتایی کانوونی یەکەم هەم کۆتایی مانگە، هەم کۆتایی وەرز و هەم کۆتایی ساڵ؛ واتە سێ سووڕی پێدان و هاوسەنگکردنەوە بەیەکدا دێن."
+     ]
+    },
+    {
+     "h": "چەمک: سووڕی پێدانی مانگانە و داواکاری بۆ نەختینە",
+     "t": [
+      "کاریگەریی سووڕی مانگ (Turn-of-the-Month Effect) بەو نەخشەیە دەوترێت کە تێکڕای قازانجی پشکەکان لە چەند ڕۆژی کۆتایی مامەڵەی مانگێک و چەند ڕۆژی یەکەمی مانگی دواتردا بە شێوەیەکی بەرچاو لە ڕۆژەکانی تر زیاترە. پەنجەرەی باو لە توێژینەوەکاندا لە سێیەم ڕۆژی پێش کۆتایی مانگ (T−3) تا سێیەم ڕۆژی مانگی دواتر (T+3)ـە.",
+      "ڕوونکردنەوەی پشت بەستوو بە ڕۆیشتنی پارە بەم شێوەیەیە: پێدانەکان پێویستیان بە نەختینەیە، بۆیە بەشداربووانی ئابووری لە کۆتایی مانگدا بۆ دابینکردنی نەختینە «هێرش» دەبەن. زۆرێک لە گەورەترین گواستنەوەکان پێدانی دووبارەبووەوەن وەک خانەنشینی و قازانجی پشکەکان و خانەنشینی دەبێت بەیانیی دواڕۆژی مانگ لە ئەژماری وەرگردا بێت. کەواتە سندوقەکان پێش وادەی پێدان دارایی دەفرۆشن (فشاری نەرێنیی نرخ) و دوای هاتنی مووچە و قازانج بۆ ئەژمارەکان، پارەکە دووبارە دەگەڕێتەوە بۆ بازاڕ (فشاری ئەرێنی).",
+      "«تریدەرێک کە داهاتی مانگانەی جێگیر لە بازاڕ دەخوازێت، بازاڕی لەگەڵ خاوەنکار تێکەڵ کردووە؛ بازاڕ مووچە نادات، تەنها هەندێک جار پاداشت دەدات.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: لە ١٩٢٦ـەوە تا بازاڕە جیهانییەکان",
+     "t": [
+      "مەککۆنێل و شۆ (٢٠٠٨) لە Financial Analysts Journal نیشانیان دا ئەم کاریگەرییە لە پشکەکانی ئەمریکا لە ماوەی ١٩٢٦ تا ٢٠٠٥ ئەوەندە بەهێز بووە کە بە تێکڕا وەبەرهێنەران جگە لە سووڕی مانگ هیچ پاداشتێکیان بۆ بەرگەگرتنی مەترسیی بازاڕ وەرنەگرتووە. ئەم نەخشەیە لە ٣١ وڵات لە کۆی ٣٥ وڵاتی لێکۆڵینەوە لێکراو، واتە ٨٨.٥٧٪ـی نموونەکە، بینرا و بە وتەی ئەوان بە فشاری کڕینی کۆتایی مانگ، بەو شێوەیەی کە بە قەبارەی مامەڵەکان یان ڕۆیشتنی پوخت بۆ سندوقەکانی پشک دەپێورێت، ڕوون ناکرێتەوە.",
+      "ئەوتۆلا، ڕینە، سوۆمینن و وایتینن (٢٠٢٠) لە Review of Financial Studies بە تەرکیزکردنە سەر سووڕی پێدان، نیشانیان دا تێکڕای قازانجی پێوەرەی کێش-بەهای CRSP لە ساڵی ١٩٩٥ لە ماوەی T−8 تا T−4 بە بڕی ١٧ خاڵی بنەڕەتی نەرێنی و لە ماوەی T−3 تا T+3 بە بڕی ٧٧ خاڵی بنەڕەتی ئەرێنی بووە. قازانجی نائاسایی لە T−3 تا T−1 بە شێوەیەکی بەرچاو ٢٥ خاڵی بنەڕەتییە و بازاڕی خەزێنەش نزیک کۆتایی مانگ فشاری نرخی نەرێنی ئەزموون دەکات.",
+      "جیاوازیی دوو دۆزینەوەکە فێرکەرە: مەککۆنێل و شۆ ڕۆیشتنی سندوقەکانی پشک بە هۆکار نازانن، بەڵام ئەوتۆلا و هاوکارانی پێویستیی نەختینەی دامەزراوەیی پێش وادەی پێدان بە تەوەری سەرەکی دەگرن. واتە میکانیزمەکە ئەگەری زۆرە لە «فرۆشتنی ناچاری پێش پێدان و گەڕانەوەی دوای ئەو» بێت، نەک تەنها هاتنی مووچەی نوێ."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: جیاکردنەوەی دوو پەنجەرەی فشار",
+     "t": [
+      "پەنجەرەی فشاری فرۆشتن (T−8 تا T−4): کاتێک سندوقەکان بۆ پێدانی خانەنشینی و قازانجی پشکەکان نەختینە دابین دەکەن؛ نرخەکان لەم ماوەیەدا بە تێکڕا لەژێر فشاردا دەبن.",
+      "پەنجەرەی گەڕانەوە (T−3 تا T+3): دوای دابینکردنی نەختینە و هاتنی پێدانەکان بۆ ئەژمارەکان، نرخەکان دەگەڕێنەوە و تێکڕای قازانج ئەرێنییە.",
+      "ڕۆژژمێری پێدان لەگەڵ ڕۆژژمێری هاوسەنگکردنەوە تێکەڵ بکە: لە کۆتایی وەرز و ساڵدا، هاوسەنگکردنەوەی سندوقەکانی سوودی دیاریکراو دەتوانێت ئاڕاستەی ڕۆیشتنەکە بەهێز یان پووچەڵ بکاتەوە؛ مەزەندەی ئێستا هەواڵ لە کڕینی پشک و فرۆشتنی قەرزەکان دەدات.",
+      "قەبارەی ڕۆیشتنەکە لەگەڵ ڕۆیشتنی ئاسایی بەراورد بکە: سندوقە گۆڕدراوەکانی بۆرسەی ئەمریکا لە ٢٠٢٦ نزیکەی ١.٣ تریلیۆن دۆلار هاتنی پشکیان هەبووە؛ ئەم ژمارەیە پێوەرێکە بۆ پێوانەکردنی گەورەیی ڕۆیشتنێکی کاتی."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: قەبارەی کاریگەری لەسەر S&P 500",
+     "t": [
+      "هەنگاوی ١، قازانجی ڕۆژانەی هەر پەنجەرەیەک: ٧٧ خاڵی بنەڕەتی لە ٧ ڕۆژی مامەڵەی T−3 تا T+3 واتە ١١ خاڵی بنەڕەتی لە ڕۆژێکدا، و ١٧ خاڵی بنەڕەتی نەرێنی لە ٥ ڕۆژی T−8 تا T−4 واتە ٣.٤ خاڵی بنەڕەتی نەرێنی لە ڕۆژێکدا. جیاوازیی کۆی دوو پەنجەرەکە ٩٤ خاڵی بنەڕەتییە.",
+      "هەنگاوی ٢، گۆڕین بۆ خاڵی پێوەر: ئەگەر تێکڕای مێژوویی ٧٧ خاڵی بنەڕەتی لەسەر دوا داخستنی S&P 500 واتە ٧٣٤٩.١٦ جێبەجێ بکەین، بەرامبەرە بە نزیکەی ٥٦.٥٩ خاڵ؛ ئەمە تێکڕایەکی مێژووییە، نەک پێشبینی بۆ ئەم مانگە.",
+      "هەنگاوی ٣، بەراوردکردنی ڕۆیشتنی هاوسەنگکردنەوە لەگەڵ ڕۆیشتنی ئاسایی: تێکڕای مانگانەی هاتنی سندوقەکانی پشک لە ٢٠٢٦ نزیکەی ١٠٨.٣٣ ملیار دۆلارە. مەزەندەی ١٤٠ ملیار دۆلاریی هاوسەنگکردنەوە نزیکەی ١.٢٩ هێندەی ڕۆیشتنی مانگێکی ئاساییە.",
+      "هەنگاوی ٤، کاریگەریی تێچوو لەسەر سەبەتەی گریمانەیی: بۆ سەبەتەی گریمانەیی ١٠٠٠٠٠ دۆلاری، ٧٧ خاڵی بنەڕەتی بەرامبەرە بە ٧٧٠ دۆلار. ئەگەر تێچووی چوون و هاتنی گریمانەیی هەر جارێک هاتنەژوور و چوونەدەر ٢٠ خاڵی بنەڕەتی بێت، ٢٠٠ دۆلاری لێ کەم دەبێتەوە و ٥٧٠ دۆلار، واتە ٥٧ خاڵی بنەڕەتی، دەمێنێتەوە؛ ئەویش تەنها لەو کاتەدا کە مانگی ئێستا وەک تێکڕای مێژوویی ڕەفتار بکات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "تێکڕای مێژوویی پەرتبوونێکی گەورە دەشارێتەوە؛ لە زۆرێک لە مانگەکاندا پەنجەرەی T−3 تا T+3 نەرێنی بووە. لەگەڵ ئەوەشدا کۆتایی کانوونی یەکەم لەگەڵ پشووەکان هاوکاتە و بازاڕ کەم-قووڵە، سپرید فراوانترە و خلیسکانی نرخ زیاترە.",
+      "پشکە بچووکەکان، کە ڕاسڵ ٢٠٠٠ نوێنەرایەتی دەکات، زیاتر لە نەبوونی نەختینەیی کاریگەر دەبن؛ بۆیە تێچووی جێبەجێکردنی ئەم نەخشەیە لە پشکە بچووکەکاندا دەتوانێت بەشێکی زیاتری قازانجی گشتی بخوات. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "وادەی وردی پێدانی خانەنشینی و قازانجی پشکەکان لە ڕۆژژمێری مانگی ئێستادا دیاری بکە.",
+    "پەنجەرەی فشاری فرۆشتن و پەنجەرەی گەڕانەوە بە جیا هەڵسەنگێنە، نەک وەک ژمارەیەکی مانگانە.",
+    "مەزەندەکانی هاوسەنگکردنەوەی وەرزی و ساڵانە لەگەڵ ڕۆیشتنی ئاسایی سندوقەکان بەراورد بکە.",
+    "تێچووی چوون و هاتن، سپرید و خلیسکان پێش هەر ژماردنێکی قازانج لەبەرچاو بگرە.",
+    "ئەنجامەکە بۆ پشکە گەورە و بچووکەکان بە جیا لێکۆڵینەوەی بۆ بکە."
+   ],
+   "mistakes": [
+    "گۆڕینی تێکڕای مێژوویی بۆ چاوەڕوانییەکی یەکلاکەرەوە بۆ مانگێکی دیاریکراو.",
+    "گوێنەدان بەوەی کە کۆتایی ساڵ هاوکاتە لەگەڵ پشووەکان و بازاڕی کەم-قووڵ.",
+    "یەکزانینی هاتنی مووچەی نوێ لەگەڵ میکانیزمی سەرەکی؛ بەڵگەکان جەخت لەسەر پێویستیی نەختینەیی پێش پێدان دەکەن.",
+    "بەراوردکردنی قازانجی گشتی لەگەڵ قازانجی بێ کەمکردنەوەی تێچووی جێبەجێکردن."
+   ],
+   "terms": [
+    [
+     "Turn-of-the-Month Effect",
+     "چڕبوونەوەی تێکڕای قازانجی پشکەکان لە چەند ڕۆژی کۆتایی مانگ و چەند ڕۆژی سەرەتای مانگی دواتر."
+    ],
+    [
+     "Defined Benefit Pension",
+     "سندوقی خانەنشینی بە سوودی دیاریکراو کە بۆ پاراستنی کێشی ئامانجی داراییەکان، پشک و قەرزەکان هاوسەنگ دەکاتەوە."
+    ],
+    [
+     "Dash for Cash",
+     "هێرش بۆ دابینکردنی نەختینە پێش وادەی پێدانە دووبارەبووەوەکان وەک خانەنشینی و قازانجی پشکەکان."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2064,5 +2226,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:57+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:02+00:00"
+  }
  }
 }

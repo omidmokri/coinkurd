@@ -399,6 +399,172 @@
      "سنجهٔ سمیت جریان سفارش که در زمان حجمی به‌روز می‌شود."
     ]
    ]
+  },
+  "en": {
+   "title": "Short-term return prediction models based on order flow data",
+   "dek": "A theoretical and practical guide to building and evaluating short-term return models based on order flow imbalance; from the findings of Evans and Lyons and Cont to the distinction between contemporaneous explanation and actual prediction, with calculations based on this week's liquidity conditions.",
+   "sections": [
+    {
+     "h": "Context: Sharp VIX decline in a low-depth market",
+     "t": [
+      "The VIX index fell from 25.40 on December 15 to 17.00 on December 21, with site data recording a one-week change of -30.92%. The S&P 500 closed the week ending December 19 with a 3.33% gain at 7,301.33, and the site's closing for 2026-12-21 is 7349.16.",
+      "However, structural liquidity remains weak: a Goldman Sachs note reported the depth of the best bid/ask level for the E-mini futures contract at $1.5 million, compared to a long-term average of approximately $13 to $18 million and a stress threshold of $7 million; under these conditions, average orders move the price by 0.4 to 0.6%.",
+      "In such a market, order flow becomes the most important explanatory variable for short-term price movement. The same logic applies to the currency market; EUR/USD is at 1.069 on 2026-12-22, and its one-month change is -2.28%. The question this article addresses is what order flow data can predict and what it merely explains contemporaneously."
+     ]
+    },
+    {
+     "h": "Concept: Order flow imbalance and price impact",
+     "t": [
+      "Signed order flow is initiator-driven buys minus initiator-driven sells. Evans and Lyons showed that order flow determines exchange rates because it conveys information; their daily model for the Mark/Dollar had an R-squared of over 60%, and every $1 billion of net dollar buying pushed the dollar price up by 0.5%.",
+      "Cont, Kukanov, and Stoikov defined 'Order Flow Imbalance' (OFI) at the best bid and ask levels: the change in the bid queue minus the change in the ask queue, including limit orders, market orders, and cancellations. Their key finding is the linear relationship between price change and OFI, the slope of which is inversely proportional to market depth.",
+      "“The order book is a map of intentions; but in today's market, some intentions are there only to be seen, not to be filled.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Strong contemporaneous explanation, weaker prediction",
+     "t": [
+      "Cont et al., using data from 50 US stocks, showed that in short intervals, price change is mainly driven by OFI, and the relationship between price and trading volume is noisier and less stable than the relationship with OFI.",
+      "Chordia, Roll, and Subrahmanyam found that total market returns are strongly influenced by contemporaneous and lagged order imbalance; imbalance in either direction reduces liquidity, and market returns reverse after days with high negative imbalance and large negative returns. This is the 'lagged' component that serves as the basis for short-term prediction.",
+      "In Treasury securities, a Federal Reserve note recalls that excess buying or selling pressure explains about one-quarter of day-to-day return variations. Nagel also showed that liquidity provision returns are predictable with VIX and jump during periods of turmoil; meaning the power of order flow is dependent on liquidity conditions."
+     ]
+    },
+    {
+     "h": "Analytical framework: Building a prediction model with lagged OFI",
+     "t": [
+      "Step 1: Construct OFI in fixed intervals (e.g., five-minute) from best-level order book data and divide it by the average depth of the same interval to make it comparable between low-depth and high-depth days.",
+      "Step 2: Regress the next interval's return on the OFI of previous intervals, not contemporaneous OFI; the high R-squared of the contemporaneous model (like the 60% figure of Evans and Lyons) is not a prediction metric. Step 3: Add a flow toxicity index like VPIN, which is updated in volume time, as a regime variable.",
+      "Step 4: Out-of-sample evaluation: Measure the out-of-sample R-squared against a simple benchmark (zero return or historical mean) and deduct transaction costs."
+     ]
+    },
+    {
+     "h": "Example using today's data: OFI, low depth, and model evaluation",
+     "t": [
+      "Step 1: VIX fell from 25.40 to 17.00, meaning a -33.07% change in four trading days; a decrease in implied volatility does not necessarily mean a return of order book depth.",
+      "Step 2, Evans and Lyons scale: With a coefficient of 0.5% per $1 billion, a hypothetical $3 billion net buy has a contemporaneous impact of about 1.5%.",
+      "Step 3, OFI: If in an interval the bid queue grows by 400 contracts and the ask queue shrinks by 250 contracts (hypothetical), the OFI is 650. With a hypothetical coefficient of 0.5 ticks and a hypothetical average depth of 1000 contracts, the predicted price change is 0.325 ticks.",
+      "Step 4, today's depth impact: The median of the long-term average E-mini depth is $15.5 million and the reported depth is $1.5 million; a ratio of 10.33. Since the impact slope is inversely proportional to depth, the same OFI moves the price by about 3.36 ticks in a low-depth market.",
+      "Step 5, evaluation: If the sum of squared errors of the lagged OFI model in the test period is 98 and the zero-return benchmark is 100 (hypothetical), the out-of-sample R-squared is 0.02; a small number but potentially significant at high frequency, provided it exceeds transaction costs."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "A common error is confusing contemporaneous explanation with prediction: a high R-squared of 60% in a contemporaneous model does not mean the ability to predict tomorrow's returns.",
+      "Regime risk: At depths below the $7 million stress threshold, price impact becomes several times larger and unstable, and coefficients estimated during calm periods are not valid. In Treasuries, on a stress day, cumulative imbalance reached over $2 billion in selling pressure. Some observed orders are also canceled before execution, making OFI noisy.",
+      "Transaction costs and data latency can eliminate the entire statistical edge; test every model with real costs and real execution latency. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Normalize OFI by average depth.",
+    "Use only lagged OFI for prediction.",
+    "Report out-of-sample R-squared against a simple benchmark.",
+    "Include liquidity status and VIX as regime variables.",
+    "Deduct transaction costs and data latency in testing."
+   ],
+   "mistakes": [
+    "Equating the contemporaneous explanatory power of order flow with predictive power.",
+    "Using raw volume instead of order flow imbalance.",
+    "Applying coefficients from a high-depth period in a low-depth market.",
+    "Ignoring return reversal after days of severe negative imbalance."
+   ],
+   "terms": [
+    [
+     "Order Flow Imbalance (OFI)",
+     "The difference between supply and demand at the best bid and ask prices, which explains short-term price change."
+    ],
+    [
+     "Market Depth",
+     "The volume of orders available at the best levels of the order book; the slope of price impact is inversely proportional to it."
+    ],
+    [
+     "VPIN",
+     "A measure of order flow toxicity that is updated in volume time."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلەکانی پێشبینیکردنی کورتخایەنی گەڕانەوە لەسەر بنەمای داتاکانی ڕەوتی فەرمانەکان",
+   "dek": "ڕێنمایی تیۆری و پراکتیکی بۆ دروستکردن و هەڵسەنگاندنی مۆدێلەکانی کورتخایەنی گەڕانەوە لەسەر بنەمای ناهاوسەنگیی ڕەوتی فەرمان؛ لە دۆزینەوەکانی ئیڤانز و لیۆنز و کانتەوە تا جیاوازیی ڕوونکردنەوەی هاوکات و پێشبینیکردنی ڕاستەقینە، لەگەڵ ئەنجامدانی حیسابات لەسەر دۆخی نەقدینەی ئەم هەفتەیە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دابەزینی خێرای VIX لە بازاڕێکدا کە قووڵایی کەمە",
+     "t": [
+      "شاخصی VIX لە 25.40 لە 15ی دیسەمبەر گەیشتە 17.00 لە 21ی دیسەمبەر و داتاکانی سایتەکە گۆڕانکاریی یەک هەفتەییەکەی بە -30.92٪ تۆمار کردووە. S&P 500 هەفتەی کۆتاییهاتوو لە 19ی دیسەمبەری بە گەشەی 3.33٪ لە 7,301.33 داخست و داخستنی سایتەکە بۆ 2026-12-21 بەرامبەرە بە 7349.16.",
+      "لەگەڵ ئەوەشدا نەقدینەی پێکهاتەیی هێشتا لاوازە: تێبینیی گۆڵدمان ساکس قووڵایی باشترین ئاستی دەفتەری فەرمانی گرێبەستی داهاتووی E-mini بە 1.5 ملیۆن دۆلار ڕاگەیاند، بەرامبەر بە تێکڕای درێژخایەنی نزیکەی 13 تا 18 ملیۆن دۆلار و سنووری گوشاری 7 ملیۆن دۆلار؛ لەم دۆخەدا فەرمانە مامناوەندەکان نرخەکە بە 0.4 تا 0.6٪ دەجوڵێنن.",
+      "لە بازاڕێکی وادا، ڕەوتی فەرمان (Order Flow) دەبێتە گرنگترین گۆڕاوی ڕوونکەرەوەی جوڵەی کورتخایەنی نرخ. هەمان لۆژیک لە بازاڕی دراویشدا هەیە؛ یۆرۆ/دۆلار لە 2026-12-22 لە 1.069دایە و گۆڕانکاریی یەک مانگەکەی -2.28٪ە. پرسیاری ئەم بابەتە ئەوەیە کە داتاکانی ڕەوتی فەرمان چی دەتوانێت پێشبینی بکات و چی تەنها بە هاوکاتی ڕوونی دەکاتەوە."
+     ]
+    },
+    {
+     "h": "چەمک: ناهاوسەنگیی ڕەوتی فەرمان و کاریگەریی نرخی",
+     "t": [
+      "ڕەوتی فەرمانی نیشانەکراو واتە کڕینە دەستپێکەرەکان کەمکردنی فرۆشتنە دەستپێکەرەکان. ئیڤانز و لیۆنز نیشانیان دا ڕەوتی فەرمان دیاریکەری نرخی دراوە چونکە زانیاری دەگوازێتەوە؛ مۆدێلی ڕۆژانەی ئەوان بۆ مارک/دۆلار هاوکێشەی دیاریکەری سەرووی 60٪ی هەبوو و هەر 1 ملیار دۆلار کڕینی پوختی دۆلار، نرخی دۆلاری 0.5٪ بەرز دەکردەوە.",
+      "کانت، کۆکانۆڤ و ستۆیکۆڤ «ناهاوسەنگیی ڕەوتی فەرمان» (OFI)یان لە ئاستی باشترین نرخەکانی کڕین و فرۆشتن پێناسە کرد: گۆڕانکاریی ڕیزی کڕین کەمکردنی گۆڕانکاریی ڕیزی فرۆشتن، بە لەبەرچاوگرتنی فەرمانە سنووردارەکان، بازاڕ و هەڵوەشاندنەوەکان. دۆزینەوە سەرەکییەکەیان پەیوەندیی هێڵیی گۆڕانکاریی نرخە لەگەڵ OFI کە لێژاییەکەی لەگەڵ قووڵایی بازاڕ پەیوەندیی پێچەوانەی هەیە.",
+      "«دەفتەری ئۆردەر نەخشەی نیازەکانە؛ بەڵام لە بازاڕی ئەمڕۆدا، هەندێک لە نیازەکان تەنها بۆ بینران لەوێن، نەک بۆ جێبەجێکردن.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: ڕوونکردنەوەی هاوکاتی بەهێز، پێشبینیکردنی لاوازتر",
+     "t": [
+      "کانت و هاوکارانی بە داتای 50 پشکی ئەمریکی نیشانیان دا لە ماوە کورتەکاندا، گۆڕانکاریی نرخ بە پلەی یەکەم لە OFIوە سەرچاوە دەگرێت و پەیوەندیی نرخ لەگەڵ قەبارەی مامەڵەکان پڕ لە دەنگە و کەمتر جێگیرە بەراورد بە پەیوەندی لەگەڵ OFI.",
+      "چۆردیا، ڕۆڵ و سوبرامانیام بۆیان دەرکەوت گەڕانەوەی کۆی بازاڕ بە توندی لەژێر کاریگەریی ناهاوسەنگیی فەرمانی هاوکات و بە پشوودانە، ناهاوسەنگی لە هەردوو ئاراستەدا نەقدینە کەمدەکاتەوە و گەڕانەوەی بازاڕ دوای ڕۆژانی خاوەن ناهاوسەنگیی نەرێنیی بەرز و گەڕانەوەی نەرێنیی گەورە، دەگەڕێتەوە. ئەمە هەمان بەشی «بە پشوودان»ە کە بنەمای پێشبینیکردنی کورتخایەن پێکدەهێنێت.",
+      "لە قەواڵە خەزێنەییەکاندا، تێبینیی فیدراڵ ڕیزێڤ بیردەخاتەوە گوشاری زیادەی کڕین یان فرۆشتن نزیکەی چارەکێکی گۆڕانکارییەکانی ڕۆژانەی گەڕانەوە ڕووندەکاتەوە. ناگێڵیش نیشانی دا گەڕانەوەی دابینکردنی نەقدینە بە VIX پێشبینیکراوە و لە سەردەمانی ئاڵۆزیدا باز دەدات؛ واتە هێزی ڕەوتی فەرمان بە دۆخی نەقدینەوە بەستراوەتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: دروستکردنی مۆدێلی پێشبینیکردن بە OFIی پشوودار",
+     "t": [
+      "هەنگاوی یەکەم، OFI لە ماوە جێگیرەکاندا (بۆ نموونە پێنج خولەکی) لە داتاکانی باشترین ئاستی دەفتەری فەرمان دروست بکەن و بەسەر قووڵایی تێکڕای هەمان ماوەدا دابەشی بکەن تا لە نێوان ڕۆژانی کەم قووڵایی و پڕ قووڵایی بەراورد بکرێت.",
+      "هەنگاوی دووەم، گەڕانەوەی ماوەی داهاتوو لەسەر OFIی ماوەکانی پێشوو ڕێگرێسیۆن بکەن، نەک OFIی هاوکات؛ هاوکێشەی دیاریکەری بەرزی مۆدێلی هاوکات (وەک ژمارەی سەرووی 60٪ی ئیڤانز و لیۆنز) پێوەری پێشبینیکردن نییە. هەنگاوی سێیەم، شاخصی ژەهراویبوونی ڕەوت وەک VPIN کە لە کاتی قەبارەییدا نوێ دەبێتەوە وەک گۆڕاوی ڕژێم زیاد بکەن.",
+      "هەنگاوی چوارەم، هەڵسەنگاندنی دەرەوەی نموونە: هاوکێشەی دیاریکەری دەرەوەی نموونە بەرامبەر بە پێوەری سادە (گەڕانەوەی سفر یان تێکڕای مێژوویی) بپێون و تێچووی مامەڵە کەم بکەنەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: OFI، قووڵایی کەم و هەڵسەنگاندنی مۆدێل",
+     "t": [
+      "هەنگاوی 1: VIX لە 25.40 گەیشتە 17.00، واتە -33.07٪ گۆڕانکاری لە چوار ڕۆژی مامەڵەدا؛ کەمبوونەوەی نائارامیی تێگەیشتوو بە مانا ئەوە نییە کە قووڵایی دەفتەری فەرمان دەگەڕێتەوە.",
+      "هەنگاوی 2، پێوانەی ئیڤانز و لیۆنز: بە هاوکێشەی 0.5٪ بەرامبەر بە هەر 1 ملیار دۆلار، کڕینی پوختی گریمانەیی 3 ملیار دۆلاری کاریگەریی هاوکاتی نزیکەی 1.5٪ی هەیە.",
+      "هەنگاوی 3، OFI: ئەگەر لە ماوەیەکدا ڕیزی کڕین 400 گرێبەست گەورە بێت و ڕیزی فرۆشتن 250 گرێبەست بچووک بێت (گریمانەیی)، OFI بەرامبەرە بە 650. بە هاوکێشەی گریمانەیی 0.5 تیک و قووڵایی تێکڕای گریمانەیی 1000 گرێبەست، گۆڕانکاریی نرخی پێشبینیکراو 0.325 تیکە.",
+      "هەنگاوی 4، کاریگەریی قووڵایی ئەمڕۆ: ناوەندی تێکڕای درێژخایەنی قووڵایی E-mini بەرامبەرە بە 15.5 ملیۆن دۆلار و قووڵایی ڕاگەیەندراو 1.5 ملیۆن؛ ڕێژەی 10.33 هێندە. چونکە لێژایی کاریگەری لەگەڵ قووڵایی پەیوەندیی پێچەوانەی هەیە، هەمان OFI لە بازاڕی کەم قووڵاییدا نزیکەی 3.36 تیک نرخ دەجوڵێنێت.",
+      "هەنگاوی 5، هەڵسەنگاندن: ئەگەر کۆی چوارگۆشەی هەڵەی مۆدێلی OFIی پشوودار لە ماوەی تاقیکردنەوەدا 98 و پێوەری گەڕانەوەی سفر 100 بێت (گریمانەیی)، هاوکێشەی دیاریکەری دەرەوەی نموونە 0.02ە؛ ژمارەیەکی بچووک بەڵام لە فرێکوێنسیی بەرزدا بە ئەگەری زۆرەوە مانادارە، بەو مەرجەی لە تێچووی مامەڵە زیاتر بێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "هەڵەی باو، تێکەڵکردنی ڕوونکردنەوەی هاوکات لەگەڵ پێشبینیکردنە: هاوکێشەی دیاریکەری سەرووی 60٪ لە مۆدێلی هاوکاتدا بە مانا ئەوە نییە کە توانای پێشبینیکردنی گەڕانەوەی سبەی هەیە.",
+      "مەترسیی ڕژێم: لە قووڵایی خوار سنووری گوشاری 7 ملیۆن دۆلار، کاریگەریی نرخی چەند هێندە و ناجێگیر دەبێت و هاوکێشە مەزەندەکراوەکان لە ماوەی ئارامدا متمانەیان نییە. لە قەواڵە خەزێنەییەکاندا لە ڕۆژێکی گوشاردا، ناهاوسەنگیی کۆکراوە گەیشتە زیاتر لە 2 ملیار دۆلار گوشاری فرۆشتن. بەشێک لە فەرمانە بینراوەکانیش پێش جێبەجێکردن هەڵدەوەشێنرێنەوە و OFI پڕ لە دەنگ دەکەن.",
+      "تێچووی مامەڵە و دواکەوتنی داتا دەتوانێت تەواوی سوودی ئاماری لەناو ببات؛ هەر مۆدێلێک بە تێچووە ڕاستەقینەکان و دواکەوتنی جێبەجێکردنی ڕاستەقینە تاقی بکەنەوە. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "OFI لەسەر قووڵایی تێکڕا ئاسایی بکەنەوە.",
+    "بۆ پێشبینیکردن تەنها لە OFIی پشوودار کەڵک وەربگرن.",
+    "هاوکێشەی دیاریکەری دەرەوەی نموونە بەرامبەر بە پێوەری سادە ڕاپۆرت بکەن.",
+    "دۆخی نەقدینە و VIX وەک گۆڕاوی ڕژێم داخڵ بکەن.",
+    "تێچووی مامەڵە و دواکەوتنی داتا لە تاقیکردنەوەکەدا کەم بکەنەوە."
+   ],
+   "mistakes": [
+    "بە یەک زانینی هێزی ڕوونکردنەوەی هاوکاتی ڕەوتی فەرمان لەگەڵ هێزی پێشبینیکردن.",
+    "بەکارهێنانی قەبارەی خاو لە جیاتی ناهاوسەنگیی ڕەوتی فەرمان.",
+    "بەکارهێنانی هاوکێشەکانی ماوەی پڕ قووڵایی لە بازاڕی کەم قووڵاییدا.",
+    "پشتگوێخستنی گەڕانەوەی گەڕانەوە دوای ڕۆژانی ناهاوسەنگیی نەرێنیی توند."
+   ],
+   "terms": [
+    [
+     "Order Flow Imbalance (OFI)",
+     "جیاوازیی خستنەڕوو و داواکاری لە باشترین نرخەکانی کڕین و فرۆشتن کە گۆڕانکاریی کورتخایەنی نرخ ڕووندەکاتەوە."
+    ],
+    [
+     "Market Depth",
+     "قەبارەی فەرمانە بەردەستەکان لە باشترین ئاستەکانی دەفتەری فەرمان؛ لێژایی کاریگەریی نرخی لەگەڵیدا پەیوەندیی پێچەوانەی هەیە."
+    ],
+    [
+     "VPIN",
+     "پێوانەی ژەهراویبوونی ڕەوتی فەرمان کە لە کاتی قەبارەییدا نوێ دەبێتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2129,5 +2295,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:03:54+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:04:02+00:00"
+  }
  }
 }

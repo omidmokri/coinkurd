@@ -369,6 +369,168 @@
      "افزایش حضور سرمایه‌گذاران مالی در بازارهای آتی کالا که همبستگی کالاها با یکدیگر و با سهام را تغییر می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Regime-Switching Models for Detecting Commodity Correlation Regime Shifts",
+   "dek": "A theoretical and practical guide to Markov Regime-Switching models for detecting the moment when the correlation between oil, copper, and gold shifts from one state to another; from transition matrices and regime duration to probability filters, using commodity market data from December 2026.",
+   "sections": [
+    {
+     "h": "Context: Oil supply shocks and the decoupling of commodity paths",
+     "t": [
+      "Brent closed at $90.02 on the week ending December 18, a 6.2% gain, after hitting a four-month low of $82.61 on December 15; at least eight tankers were targeted in 24 hours. By December 21, Brent had risen 49% year-to-date, and the data recorded on the site shows a price of $93.9 on December 22 and a weekly gain of 12.9%.",
+      "In the same period, copper on the London Metal Exchange remained nearly unchanged at $11965 per tonne, and the copper contract price according to the data recorded on the site is $5.3885 per pound with a weekly gain of 2.77%. Gold, however, took a different path: spot ounce fell 0.9% on December 21 and its futures contract stood at $3607.3 with a weekly change of -3.5%, as the US 10-year yield rose above 5%."
+     ]
+    },
+    {
+     "h": "Concept: Correlation as a regime-dependent variable",
+     "t": [
+      "In the Markov Regime-Switching model, it is assumed that the market is in one of several hidden states at any given moment, and each state has its own mean, volatility, and correlation. Movement between states is described by a transition matrix; the probability of remaining in the current regime (p) determines the expected duration of the regime, which is equal to 1 divided by (1 minus p). In other words, the transition matrix converts market memory into a number.",
+      "For commodities, two common regimes can be defined: the 'global demand' regime where oil and copper move in the same direction and correlation is high, and the 'idiosyncratic shock' regime where a commodity follows an independent path due to supply or monetary policy. The recent week is an example of the latter: the Brent jump was caused by the tanker attacks, not by demand growth.",
+      "“The market remembers its wounds; yesterday's debts, liquidations and losses change today's probabilities. Whoever sees the market from zero each day has removed history from the equation.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: From the Hamilton model to the financialization of commodities",
+     "t": [
+      "Hamilton (1989) presented a model in which a time series has discrete and occasional shifts in growth rates and showed that the transition from positive to negative growth is a recurring feature of the US business cycle. Ang and Bekaert applied the same logic to asset portfolios: market correlation increases in volatile bear markets, and ignoring regimes, especially when a risk-free asset is available, carries a cost.",
+      "Tang and Xiong showed that concurrent with the growth of index investment since the early 2000s, the futures prices of non-energy commodities in the US have found an increasing correlation with oil. Silvennoinen and Thorp found that most correlations were near zero in the 1990s, became more integrated in the early 2000s, and peaked during the crisis; higher VIX also increased the correlation of commodity returns with stocks in nearly half of the pairs.",
+      "Büyükşahin and Robe, using non-public data on trader positions in 17 commodity futures markets, showed that commodity-stock correlation rises with the increased presence of hedge funds, but the predictive power of these positions is weaker during periods of general stress. Alizadeh, Nomikos, and Pouliasis also showed that a regime-dependent hedge ratio in energy commodities significantly reduces portfolio risk."
+     ]
+    },
+    {
+     "h": "Analytical framework: Four steps for monitoring the correlation regime",
+     "t": [
+      "Define the observation variable: Select the weekly return of a commodity pair or its rolling correlation and keep the number of regimes low; two or three regimes are usually sufficient.",
+      "Estimation: Estimate parameters with maximum likelihood and the Hamilton filter algorithm and read the probability of remaining in each regime from the transition matrix.",
+      "Online filter: Update the posterior probability of each regime with every new data point; the crossing of this probability above a pre-determined threshold is a sign of a regime shift, not a single candle.",
+      "Application: Adjust weights and hedge ratios based on the probable regime; the same approach Alizadeh et al. used for energy hedging."
+     ]
+    },
+    {
+     "h": "Example using today's data: From Brent and gold divergence to the probability of a stress regime",
+     "t": [
+      "Step 1, divergence intensity: Brent's weekly growth is 12.9% and gold's weekly change is -3.5%; the distance between these two becomes 16.4 percentage points. The Brent-WTI spread on December 18 was also $8.77, indicating that the shock was more concentrated in maritime cargo.",
+      "Step 2, transition matrix: Assume the probability of remaining in the calm regime is 0.95 and in the stress regime is 0.90. The expected duration of the calm regime is 20 weeks and the stress regime is 10 weeks. The long-term probability of the calm regime equals 0.667 and the stress regime 0.333.",
+      "Step 3, filter update: If the data density for this week is hypothetically 1.5 in the stress regime and 0.5 in the calm regime, the posterior probability of the stress regime rises from 0.333 to 0.60; meaning an unusual week nearly doubles the probability of stress.",
+      "Step 4, impact on portfolio risk: For a hypothetical portfolio with equal weights of oil and copper and a hypothetical annual volatility of 30% for both, the portfolio variance equals 0.09 multiplied by (1 plus correlation) divided by 2. With a hypothetical correlation of 0.2 in the calm regime, the variance is 0.054, and with a hypothetical correlation of 0.6 in the stress regime, it is 0.072; meaning the variance becomes 1.33 times higher."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The regime-switching model updates probability with a lag, and in sudden geopolitical shocks, such as attacks on tankers, it may detect the regime shift after a large portion of the price movement has occurred. The hypothetical parameters in steps 2 through 4 are only for demonstrating the method and must be estimated on actual data.",
+      "The structure of relationships is also not constant: Büyükşahin and Robe showed that the predictive power of fund positions weakens during general stress, so a model that worked in one decade is not necessarily valid in the next. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have limited the number of regimes and chosen them to be economically interpretable.",
+    "I have calculated the probability of remaining in each regime and its expected duration.",
+    "I have pre-determined the posterior probability threshold for declaring a regime shift.",
+    "I have examined the origin of the shock (supply, demand, or monetary policy) separately.",
+    "I have tested the model out-of-sample and on crisis periods."
+   ],
+   "mistakes": [
+    "Interpreting short-term rolling correlation as a permanent regime shift.",
+    "Using a large number of regimes and overfitting the model.",
+    "Ignoring the inherent lag of the filter in sudden shocks.",
+    "Assuming gold behaves the same as industrial commodities in a high-interest-rate regime."
+   ],
+   "terms": [
+    [
+     "Markov Regime-Switching",
+     "A model in which the hidden state of the market moves from one regime to another with constant transition probabilities."
+    ],
+    [
+     "Transition Matrix",
+     "A table of probabilities of remaining in each regime or moving to another regime in the next period."
+    ],
+    [
+     "Financialization",
+     "The increased presence of financial investors in commodity futures markets, which changes the correlation of commodities with each other and with stocks."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلەکانی گۆڕینی ڕژێم بۆ دەستنیشانکردنی گۆڕانی ڕژێمی پەیوەندی نێوان کاڵاکان",
+   "dek": "ڕێبەرێکی تیۆری و پراکتیکی بۆ مۆدێلەکانی مارکۆڤی گۆڕینی ڕژێم بەمەبەستی دەستنیشانکردنی ئەو ساتەی کە پەیوەندی نێوان نەوت، مس و زێڕ لە دۆخێکەوە بۆ دۆخێکی تر دەگۆڕێت؛ لە ماتریسی گواستنەوە و تەمەنی چاوەڕوانکراوی ڕژێمەوە تا فلتەری ئەگەر، بە بەکارهێنانی داتاکانی بازاڕی کاڵا لە کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: شۆکی دابینکردنی نەوت و لێکجیابوونەوەی ڕێڕەوی کاڵاکان",
+     "t": [
+      "برێنت لە هەفتەی کۆتاییهاتوو بە 18ی کانوونی یەکەم بە گەشەی 6.2% لەسەر 90.02 دۆلار داخرا، دوای ئەوەی لە 15ی کانوونی یەکەم گەیشتبووە نزمترین ئاستی چوار مانگی ڕابردوو کە 82.61 دۆلار بوو؛ لە ماوەی 24 کاتژمێردا لانیکەم هەشت تەنکەری نەوت کرانە ئامانج. تا 21ی کانوونی یەکەم، برێنت لە سەرەتای ساڵەوە 49% گەشەی کردبوو و داتای تۆمارکراو لە سایتەکەدا نرخی 93.9 دۆلار لە 22ی کانوونی یەکەم و گەشەی هەفتانەی 12.9% نیشان دەدات.",
+      "لە هەمان ماوەدا، مس لە بۆرسەی کانزاکانی لەندەن بە 11965 دۆلار بۆ هەر تەنێک بە نزیکەیی نەگۆڕ مایەوە و نرخی گرێبەستی مس بەپێی داتای تۆمارکراو لە سایتەکە 5.3885 دۆلار بۆ هەر پاوەندێکە بە گەشەی هەفتانەی 2.77%. بەڵام زێڕ ڕێڕەوێکی تری گرتەبەر: ئۆنسی نەقد لە 21ی کانوونی یەکەم 0.9% دابەزی و گرێبەستی داهاتووی بە گۆڕانی هەفتانەی -3.5% لەسەر 3607.3 دۆلار وەستا، چونکە سوودی 10 ساڵەی ئەمریکا لە 5% بەرزتر بووەوە."
+     ]
+    },
+    {
+     "h": "چەمک: پەیوەندی وەک گۆڕاوێک کە خاوەنی ڕژێمە",
+     "t": [
+      "لە مۆدێلی مارکۆڤی گۆڕینی ڕژێم (Markov Regime-Switching)، وادادەنرێت بازاڕ لە هەر ساتێکدا لە یەکێک لە چەند دۆخێکی شاراوەدا بێت و هەر دۆخێک تێکڕا، گۆڕانکاری و پەیوەندی تایبەت بە خۆی هەیە. جوڵە لە نێوان دۆخەکاندا بە ماتریسێکی گواستنەوە وەسف دەکرێت؛ ئەگەری مانەوە لە ڕژێمی ئێستادا (p) تەمەنی چاوەڕوانکراوی ڕژێم دیاری دەکات کە یەکسانە بە یەک دابەش بە (1 کەمکردنەوەی p). بە دەربڕینێکی تر، ماتریسی گواستنەوە بیرەوەری بازاڕ دەکات بە ژمارە.",
+      "بۆ کاڵاکان، دوو ڕژێمی باو دەتوانرێت پێناسە بکرێت: ڕژێمی «داواکاری جیهانی» کە نەوت و مس بە یەک ئاڕاستەدا دەجوڵێن و پەیوەندییان بەرزە، و ڕژێمی «شۆکی تایبەت» کە کاڵایەک بەهۆی دابینکردن یان سیاسەتی دراوییەوە ڕێڕەوێکی سەربەخۆ دەگرێتەبەر. هەفتەی ڕابردوو نموونەی دووەمە: بازدانی برێنت بەهۆی هێرشی تەنکەرەکانەوە بوو، نەک گەشەی داواکاری.",
+      "«بازاڕ برینەکانی لە یاد دەمێنێت؛ قەرزەکان، لیکویدەیشنەکان و زیانەکانی دوێنێ، ئەگەرەکانی ئەمڕۆ دەگۆڕن. ئەوەی هەموو ڕۆژێک بازاڕ لە سفرەوە دەبینێت، مێژووی لە هاوکێشەکە سڕیوەتەوە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: لە مۆدێلی Hamilton تا داراییبوون (Financialization)ی کاڵاکان",
+     "t": [
+      "Hamilton لە 1989 مۆدێلێکی پێشکەش کرد کە تێیدا زنجیرەیەکی کاتی گۆڕانکاری پچڕپچڕ و هەندێک جار لە ڕێژەی گەشەدا هەیە و نیشانی دا کە گواستنەوە لە گەشەی ئەرێنی بۆ نەرێنی تایبەتمەندی دووبارەبووەوەی سووڕی بازرگانی ئەمریکایە. Ang و Bekaert هەمان لۆژیکیان بۆ سەبەتەی دارایی برد: پەیوەندی بازاڕەکان لە بازاڕە دابەزیوە پڕ گۆڕانکارییەکاندا زیاد دەکات و پشتگوێخستنی ڕژێمەکان، بەتایبەت کاتێک دارایی بێ مەترسی لەبەردەستدایە، تێچووی هەیە.",
+      "Tang و Xiong نیشانیان دا هاوکات لەگەڵ گەشەی وەبەرهێنانی شاخصی لە سەرەتای دەیەی 2000، نرخی داهاتووی کاڵاکانی نائەنێرجی لە ئەمریکا پەیوەندییەکی بەهێزی لەگەڵ نەوت پەیدا کردووە. Silvennoinen و Thorp بۆیان دەرکەوت زۆربەی پەیوەندییەکان لە دەیەی 1990 نزیک بە سفر بوون، لە سەرەتای دەیەی 2000 یەکگرتوویی زیاتریان بەخۆوە بینی و لە قەیراندا گەیشتنە لووتکە؛ VIXی بەرزتر پەیوەندی گەڕانەوەی کاڵا لەگەڵ پشکەکانیش لە نزیکەی نیوەی جووتەکاندا زیاد دەکرد.",
+      "Büyükşahin و Robe بە داتای نائاشکرای پێگەی مامەڵەکاران لە 17 بازاڕی داهاتووی کاڵادا نیشانیان دا پەیوەندی کاڵا و پشک بە ئامادەبوونی زیاتری سندوقەکانی پاراستنی مەترسی (Hedge Funds) بەرز دەبێتەوە، بەڵام توانای پێشبینیکردنی ئەم پێگانە لە قۆناغەکانی گرژی گشتیدا لاوازترە. Alizadeh، Nomikos و Pouliasisیش نیشانیان دا ڕێژەی پاراستنی مەترسی بەستراو بە ڕژێم لە کاڵاکانی وزەدا، مەترسی سەبەتەکە بە شێوەیەکی بەرچاو کەمدەکاتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار قۆناغ بۆ چاودێریکردنی ڕژێمی پەیوەندی",
+     "t": [
+      "پێناسەی گۆڕاوی بینراو: گەڕانەوەی هەفتانەی جووتە کاڵا یان پەیوەندی خولاوەی هەڵبژێرە و ژمارەی ڕژێمەکان کەم بهێڵەرەوە؛ دوو یان سێ ڕژێم بەزۆری بەسە.",
+      "خەمڵاندن: پارامەترەکان بە زۆرترین ڕاستیی و ئەلگۆریتمی فلتەری Hamilton مەزەندە بکە و ئەگەری مانەوە لە هەر ڕژێمێک لە ماتریسی گواستنەوە بخوێنەرەوە.",
+      "فلتەری ئۆنلاین: لەگەڵ هەر داتایەکی نوێدا، ئەگەری پاشینی هەر ڕژێمێک نوێ بکەرەوە؛ تێپەڕبوونی ئەم ئەگەرە لە ئاستی پێشوەختە دیاریکراو نیشانەی گۆڕانی ڕژێمە، نەک مۆمێکی تاک.",
+      "بەکارهێنان: کێش و ڕێژەی پاراستنی مەترسی بەپێی ڕژێمی ئەگەری ڕێکبخە؛ هەمان ئەو کارەی Alizadeh و هاوکارانی بۆ پاراستنی مەترسی وزە ئەنجامیاندا."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لە جیاوازی برێنت و زێڕ تا ئەگەری ڕژێمی گرژی",
+     "t": [
+      "هەنگاوی 1، توندی جیاوازی: گەشەی هەفتانەی برێنت 12.9% و گۆڕانی هەفتانەی زێڕ -3.5%ە؛ مەودای نێوان ئەم دووانە دەبێتە 16.4 یەکەی سەدی. مەودای نێوان برێنت و WTI لە 18ی کانوونی یەکەمیش 8.77 دۆلار بوو کە نیشان دەدات شۆکەکە زیاتر لە بارهەڵگری دەریاییدا بووە.",
+      "هەنگاوی 2، ماتریسی گواستنەوە: ئەگەری مانەوە لە ڕژێمی ئارام بە شێوەی گریمانەیی 0.95 و لە ڕژێمی گرژی 0.90 دابنێ. تەمەنی چاوەڕوانکراوی ڕژێمی ئارام 20 هەفتە و ڕژێمی گرژی 10 هەفتەیە. ئەگەری درێژخایەنی ڕژێمی ئارام یەکسانە بە 0.667 و ڕژێمی گرژی 0.333 دەبێت.",
+      "هەنگاوی 3، نوێکردنەوەی فلتەر: ئەگەر چڕی داتای ئەم هەفتەیە بە شێوەی گریمانەیی لە ڕژێمی گرژیدا 1.5 و لە ڕژێمی ئارامدا 0.5 بێت، ئەگەری پاشینی ڕژێمی گرژی لە 0.333 بۆ 0.60 بەرز دەبێتەوە؛ واتە هەفتەیەکی نائاسایی ئەگەری گرژی بە نزیکەیی دوو هێندە دەکات.",
+      "هەنگاوی 4، کاریگەری لەسەر مەترسی سەبەتە: بۆ سەبەتەیەکی گریمانەیی بە کێشی یەکسانی نەوت و مس و گۆڕانکاری ساڵانەی گریمانەیی 30% بۆ هەردووکیان، ڤاریانسی سەبەتە یەکسانە بە 0.09 لێکدانی (1 کۆی پەیوەندی) دابەش بە 2. بە پەیوەندی گریمانەیی 0.2 لە ڕژێمی ئارامدا ڤاریانس 0.054 و بە پەیوەندی گریمانەیی 0.6 لە ڕژێمی گرژیدا 0.072ە؛ واتە ڤاریانس 1.33 هێندە دەبێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "مۆدێلی گۆڕینی ڕژێم ئەگەر بە دواکەوتنەوە نوێ دەکاتەوە و لە شۆکە جیۆپۆلیتیکییە لەناکاوەکاندا، وەک هێرش بۆ سەر تەنکەرەکان، ڕەنگە گۆڕانی ڕژێم دوای بەشێکی گەورەی جوڵەی نرخ دەستنیشان بکات. پارامەترە گریمانەییەکانی هەنگاوی 2 تا 4 تەنها بۆ نیشاندانی ڕێگاکەن و دەبێت لەسەر داتای ڕاستەقینە مەزەندە بکرێن.",
+      "پێکهاتەی پەیوەندییەکانیش جێگیر نین: Büyükşahin و Robe نیشانیان دا توانای پێشبینیکردنی پێگەی سندوقەکان لە گرژی گشتیدا لاواز دەبێت، کەواتە مۆدێلێک کە لە دەیەیەکدا کاری کردووە مەرج نییە لە دەیەی داهاتوودا بەکەڵک بێت. ئەم بابەتە فێرکارییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ژمارەی ڕژێمەکانم سنووردار و لە ڕووی ئابوورییەوە شیکارکراو هەڵبژاردووە.",
+    "ئەگەری مانەوەی هەر ڕژێمێک و تەمەنی چاوەڕوانکراوی ئەوم حیساب کردووە.",
+    "ئاستی ئەگەری پاشین بۆ ڕاگەیاندنی گۆڕانی ڕژێم پێشوەختە دیاریم کردووە.",
+    "سەرچاوەی شۆکەکە (دابینکردن، داواکاری یان سیاسەتی دراوی) بە جیا لێکۆڵینەوەم لێ کردووە.",
+    "مۆدێلەکەم لە دەرەوەی نموونە و لەسەر قۆناغەکانی قەیران تاقی کردووەتەوە."
+   ],
+   "mistakes": [
+    "شیکردنەوەی پەیوەندی خولاوەی کورتخایەن وەک گۆڕانی ڕژێمی جێگیر.",
+    "بەکارهێنانی ژمارەیەکی زۆری ڕژێم و زیادەڕۆیی لە مۆدێلەکە (Overfitting).",
+    "پشتگوێخستنی دواکەوتنی سروشتی فلتەر لە شۆکە لەناکاوەکاندا.",
+    "بە یەکسان دانانی ڕەفتاری زێڕ لەگەڵ کاڵا پیشەسازییەکان لە ڕژێمی سوودی بەرزی بانکی."
+   ],
+   "terms": [
+    [
+     "Markov Regime-Switching",
+     "مۆدێلێک کە تێیدا دۆخی شاراوەی بازاڕ بە ئەگەرە جێگیرەکانی گواستنەوە لە ڕژێمێکەوە بۆ ڕژێمێکی تر دەگۆڕێت."
+    ],
+    [
+     "Transition Matrix",
+     "خشتەی ئەگەرەکانی مانەوە لە هەر ڕژێمێک یان چوون بۆ ڕژێمێکی تر لە قۆناغی داهاتوودا."
+    ],
+    [
+     "Financialization",
+     "زیادبوونی ئامادەبوونی وەبەرهێنەرانی دارایی لە بازاڕەکانی داهاتووی کاڵادا کە پەیوەندی نێوان کاڵاکان لەگەڵ یەکتر و لەگەڵ پشکەکاندا دەگۆڕێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2119,5 +2281,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:43+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:51+00:00"
+  }
  }
 }

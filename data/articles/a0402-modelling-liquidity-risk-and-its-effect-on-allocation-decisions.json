@@ -443,6 +443,182 @@
      "توان تأمین وجه و وثیقه برای حفظ موقعیت."
     ]
    ]
+  },
+  "en": {
+   "title": "Liquidity Risk Modeling and Its Impact on Allocation Decisions",
+   "dek": "A theoretical and practical guide to measuring market and funding liquidity risk, from the Amihud measure to Liquidity-Adjusted Value at Risk (LVaR), and why adding exit costs to a risk model changes the optimal weight of illiquid assets during low-volume year-end days.",
+   "sections": [
+    {
+     "h": "Context: Year-end repo pressure and the shallow order book",
+     "t": [
+      "According to Reuters, the repo rate for the period of December 31 to January 2 is priced at approximately 4.34%, which is 9 basis points above the Federal Reserve's target range; take-up at the SRP facility has also reached nearly 99 billion USD. This is the funding liquidity upon which leverage and large positions depend.",
+      "On the market liquidity side, Business Today reports that the top-of-book depth for E-mini S&P 500 contracts has reached 6.3 million USD, which is about 53% lower than the one-year average. Trade Ideas also notes that in the low-volume holiday market, bid-ask spreads widen and price slippage increases, especially in small-cap stocks.",
+      "According to the site's data, the S&P 500 closed at 7349.16 on December 21 with a one-year return of 8.48%, and the Russell 2000 at 2695.66 with a one-year return of 7.49%; the U.S. ten-year yield was 5.02%. With such a risk-free rate, any hidden exit cost from an illiquid asset consumes a larger share of the risk premium."
+     ]
+    },
+    {
+     "h": "Concept: Two faces of liquidity and three layers of risk",
+     "t": [
+      "Market liquidity is the ease of trading without moving the price and is measured by bid-ask spread, depth, and price impact. Funding liquidity is the ability to secure cash and collateral to maintain a position. Brunnermeier and Pedersen showed that these two reinforce each other and, through margin requirements, can lead to a liquidity spiral and sudden market dry-ups.",
+      "Liquidity risk in allocation has three layers: the level of expected exit cost (average spread), the uncertainty of this cost (spread volatility), and the co-movement of asset liquidity with overall market liquidity. The third layer is the most dangerous, as an illiquid asset is sold at a high cost precisely when the portfolio needs cash the most.",
+      "“You don't see systemic liquidity in the indicators; you see it in behavior. When even the worst assets find buyers, money has outgrown ideas.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: The illiquidity premium and liquidity in the risk model",
+     "t": [
+      "Amihud (2002) defined the illiquidity measure as the average ratio of absolute daily return to daily dollar trading volume and showed that expected market illiquidity increases future excess returns, while unexpected illiquidity has a negative relationship with contemporaneous returns; the effect is stronger in small-cap stocks.",
+      "Acharya and Pedersen (2005), in a liquidity-adjusted CAPM model, showed that the expected return of a security depends on its expected liquidity and on the covariances of its returns and liquidity with market returns and liquidity. Practical conclusion: Liquidity beta must be considered alongside market beta in allocation.",
+      "Bangia et al. (1999) showed that risk arising from bid-ask spread uncertainty can be added directly to Value at Risk models, and ignoring it can underestimate market risk in emerging markets by up to 25% to 30%."
+     ]
+    },
+    {
+     "h": "Analytical framework: From LVaR to adjusted weight",
+     "t": [
+      "For each asset, measure the average spread and the standard deviation of the spread over a rolling window, and consider the exogenous cost to be equal to half of (the average spread plus a multiple of the spread standard deviation) multiplied by the position value.",
+      "Derive the liquidity horizon from the ratio of position size to daily trading volume; a position that takes several days to sell must be included in the risk model with a longer horizon.",
+      "Allocate the risk budget based on LVaR, not VaR; otherwise, illiquid assets appear cheaper than they are and receive excessive weight.",
+      "Construct a combined stress scenario in which spreads widen and funding costs rise simultaneously; the year-end repo rate is a small example of this simultaneity."
+     ]
+    },
+    {
+     "h": "Example using today's data: LVaR of a two-component portfolio during the holiday week",
+     "t": [
+      "Step 1, funding stress: The year-end repo rate of 4.34% minus the upper bound of the target range of 4.25% equals 0.09 percentage points, which is the reported 9 basis points.",
+      "Step 2, normal VaR: A hypothetical 1,000,000 USD portfolio with 60% large-cap fund (hypothetical daily volatility of 1.2%) and 40% small-cap fund (hypothetical volatility of 2.0%). With a factor of 2.33 for 99% confidence, the one-day VaR of the two components is 16,776 and 18,640 USD.",
+      "Step 3, liquidity cost using the Bangia method: With a hypothetical average spread of 0.02% and standard deviation of 0.01% for the large-cap component, and 0.30% and 0.10% for the small-cap component, and a factor of 3, the cost for the large-cap component is 150 USD and for the small-cap component is 1,200 USD.",
+      "Step 4, exit horizon: If selling the small-cap component takes 2 days due to low holiday volume, its VaR reaches 26,357 USD with a factor of 1.414 (square root of 2); and if spreads double (hypothetical), its liquidity cost becomes 2,400 USD. The LVaR of the small-cap component equals 28,757 USD.",
+      "Step 5, impact on allocation: The small-cap component had 52.6% of the risk in normal VaR, but in LVaR its share is 62.9%; while it has taken only 40% of the capital. To return the risk share to the initial level, its weight must be reduced or a higher return premium must be expected for it."
+     ]
+    },
+    {
+     "h": "Risk implementation and mistakes to avoid",
+     "t": [
+      "Simple summation of component VaR ignores the diversification effect, but under stress, correlations rise and liquidity dries up simultaneously; therefore, simple summation is more conservative and realistic in a crisis scenario.",
+      "The spread announced on the trading screen is valid only for small volume; for a large position, price impact and order book depth, which is now about 53% below average, are decisive.",
+      "All inputs in the example are hypothetical and only demonstrate the mechanism. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record the average spread, spread volatility, and daily volume for each asset.",
+    "Estimate the liquidity horizon from the ratio of position to volume.",
+    "Allocate the risk budget based on LVaR.",
+    "Include funding costs and the repo rate in the stress scenario.",
+    "Assess order size against order book depth during low-volume year-end days."
+   ],
+   "mistakes": [
+    "Equating price volatility with liquidity risk.",
+    "Using the instantaneous spread of a high-volume day for the entire year.",
+    "Ignoring the co-movement of asset liquidity with market liquidity.",
+    "Assuming that funding liquidity is always available."
+   ],
+   "terms": [
+    [
+     "Amihud Illiquidity",
+     "The average ratio of absolute daily return to daily dollar trading volume; a measure of the price impact of each dollar traded."
+    ],
+    [
+     "LVaR",
+     "Liquidity-Adjusted Value at Risk, which adds the exogenous cost of the bid-ask spread to VaR."
+    ],
+    [
+     "Liquidity Spiral",
+     "A cycle in which a drop in market liquidity increases margin requirements, and forced selling further reduces liquidity."
+    ],
+    [
+     "Funding Liquidity",
+     "The ability to secure cash and collateral to maintain a position."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلکردنی مەترسیی نەختینەیی و کاریگەرییەکەی لەسەر بڕیارەکانی دابەشکردنی سەرمایە",
+   "dek": "ڕێبەرێکی تیۆری و پراکتیکی بۆ پێوانی مەترسیی نەختینەیی بازاڕ و دابینکردنی دارایی، لە پێوەری Amihud-ەوە تا بەهای لەبەر مەترسیی دەستکاریکراو بە نەختینەیی (LVaR)، و ئەوەی بۆچی زیادکردنی تێچووی دەرچوون بۆ مۆدێلی مەترسی، کێشی ئۆپتیمالی داراییە کەم-نەختینەییەکان لە ڕۆژانی قەبارە کەمی کۆتایی ساڵدا دەگۆڕێت.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: فشاری ڕیپۆی کۆتایی ساڵ و دەفتەری فەرمانی کەم-قووڵ",
+     "t": [
+      "بەپێی ڕاپۆرتی Reuters، ڕێژەی ڕیپۆ بۆ ماوەی ٣١ی کانوونی یەکەم تا ٢ی کانوونی دووەم بە نزیکەی ٤.٣٤٪ نرخێنراوە، واتە ٩ خاڵی بنەڕەتی بەرزتر لە مەودای ئامانجی فیدراڵ ڕیزێڤ؛ وەرگرتنی سوود لە ئاسانکاریی SRP-یش گەیشتووەتە نزیکەی ٩٩ ملیار دۆلار. ئەمە هەمان نەختینەیی دابینکردنی داراییە کە قەرز و پێگە گەورەکان پێوەی بەستراونەتەوە.",
+      "لە لایەنی نەختینەیی بازاڕدا، Business Today ڕایگەیاندووە قووڵایی بەرزی دەفتەری فەرمانی گرێبەستەکانی E-mini S&P 500 گەیشتووەتە ٦.٣ ملیار دۆلار کە نزیکەی ٥٣٪ کەمترە لە تێکڕای ساڵانە. Trade Ideas-یش بیردەخاتەوە کە لە بازاڕی قەبارە کەمی پشووەکاندا، جیاوازیی کڕین و فرۆشتن فراوانتر و خلیسکانی نرخ زیاتر دەبێت، بەتایبەت لە پشکە بچووکەکاندا.",
+      "بەپێی داتای سایتەکە، S&P 500 لە ٢١ی کانوونی یەکەم لەسەر ٧٣٤٩.١٦ داخرا بە قازانجی ساڵانەی ٨.٤٨٪ و Russell 2000 لەسەر ٢٦٩٥.٦٦ بە قازانجی ساڵانەی ٧.٤٩٪؛ قازانجی دە ساڵەی ئەمریکاش ٥.٠٢٪ بوو. لەگەڵ ئەم جۆرە ڕێژەیەکی بێ-مەترسی، هەر تێچوویەکی شاراوەی دەرچوون لە داراییەکی کەم-نەختینەیی، بەشێکی گەورەتری قازانجی مەترسییەکە دەخوات."
+     ]
+    },
+    {
+     "h": "چەمک: دوو ڕووی نەختینەیی و سێ چینی مەترسی",
+     "t": [
+      "نەختینەیی بازاڕ (Market Liquidity) ئاسانیی مامەڵەکردنە بەبێ گۆڕینی نرخ و بە جیاوازیی کڕین و فرۆشتن، قووڵایی و کاریگەریی نرخی دەپێورێت. نەختینەیی دابینکردنی دارایی (Funding Liquidity) توانای دابینکردنی پارە و بارمتەیە بۆ پاراستنی پێگە. Brunnermeier و Pedersen نیشانیان دا کە ئەم دووانە یەکتر بەهێز دەکەن و لە ڕێگەی پارەی زامنکردنەوە دەتوانن ببنە هۆی خولگەی نەختینەیی (Liquidity Spiral) و وشکبوونی لەناکاوی بازاڕ.",
+      "مەترسیی نەختینەیی لە دابەشکردندا سێ چینی هەیە: ئاستی تێچووی چاوەڕوانکراوی دەرچوون (تێکڕای جیاوازی)، نادیاریی ئەم تێچووە (گۆڕانکاریی جیاوازی)، و هاو-جووڵەیی نەختینەیی دارایی لەگەڵ نەختینەیی گشتیی بازاڕ. چینی سێیەم مەترسیدارترە، چونکە داراییە کەم-نەختینەییەکە هەر کاتێک بە گران دەفرۆشرێت کە پۆرتفۆلیۆکە زۆرترین پێویستی بە نەختینە هەیە.",
+      "«شلەیی سیستەمی لە نیشاندەرەکاندا نابینیت، لە ڕەفتاردا دەیبینیت؛ کاتێک خراپترین سامانەکانیش کڕیار دەدۆزنەوە، پارە لە بیرۆکەکان زیاتر بووە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: قازانجی نەبوونی نەختینەیی و نەختینەیی لە مۆدێلی مەترسیدا",
+     "t": [
+      "Amihud (2002) پێوەری نەبوونی نەختینەیی بە تێکڕای ڕێژەی ڕەهای قازانجی ڕۆژانە بە قەبارەی دۆلاریی مامەڵە پێناسە کرد و نیشانی دا نەبوونی نەختینەیی چاوەڕوانکراوی بازاڕ، قازانجی زیادەی داهاتوو زیاد دەکات، لە کاتێکدا نەبوونی نەختینەیی پێشبینی نەکراو پەیوەندییەکی نەرێنی لەگەڵ قازانجی هاوکات هەیە؛ کاریگەرییەکە لە پشکە بچووکەکاندا بەهێزترە.",
+      "Acharya و Pedersen (2005) لە مۆدێلی CAPM-ی دەستکاریکراو بە نەختینەیی نیشانیان دا قازانجی چاوەڕوانکراوی هەر کاغەزێکی دارایی بە نەختینەیی چاوەڕوانکراوی ئەو و بە کۆڤاریانسی قازانج و نەختینەییەکەی لەگەڵ قازانج و نەختینەیی بازاڕدا پەیوەستە. ئەنجامی پراکتیکی: بێتای نەختینەیی دەبێت لە تەنیشت بێتای بازاڕ لە دابەشکردندا ڕەچاو بکرێت.",
+      "Bangia و هاوکارانی (1999) نیشانیان دا مەترسیی ناشی لە نادیاریی جیاوازیی کڕین و فرۆشتن دەکرێت ڕاستەوخۆ بۆ مۆدێلەکانی بەهای لەبەر مەترسی (VaR) زیاد بکرێت و پشتگوێخستنی دەتوانێت مەترسیی بازاڕ لە بازاڕە تازەپێگەیشتووەکاندا تا ٢٥ بۆ ٣٠٪ کەمتر لە ڕاستی مەزەندە بکات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: لە LVaR-ەوە تا کێشی دەستکاریکراو",
+     "t": [
+      "بۆ هەر داراییەک، تێکڕای جیاوازی و لادانی پێوانەیی جیاوازی لە پەنجەرەی خلیسکاودا بپێون و تێچووی دەرەکی بە یەکسان بە نیوەی (تێکڕای جیاوازی کۆی ضریبێک لە لادانی پێوانەیی جیاوازی) لێکدانی بەهای پێگەکە لەبەرچاو بگرن.",
+      "ئاسۆی نەختینەیی لە ڕێژەی قەبارەی پێگە بۆ قەبارەی مامەڵەی ڕۆژانە بەدەست بهێنن؛ پێگەیەک کە چەند ڕۆژی پێویستە تا دەفرۆشرێت، دەبێت بە ئاسۆی درێژترەوە لە مۆدێلی مەترسیدا بێت.",
+      "بوودجەی مەترسی لەسەر بنەمای LVaR دابەش بکەن، نەک VaR؛ ئەگەرنا داراییە کەم-نەختینەییەکان هەرزانتر لە ڕاستی دەردەکەون و کێشی زیاتر لە پێویست وەردەگرن.",
+      "سیناریۆی توندیی تێکەڵ دروست بکەن کە تێیدا جیاوازییەکان فراوان ببن و هاوکات تێچووی دابینکردنی دارایی بەرز ببێتەوە؛ ڕێژەی ڕیپۆی کۆتایی ساڵ نموونەیەکی بچووکی ئەم هاوکاتییەیە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: LVaR-ی پۆرتفۆلیۆیەکی دوو بەشی لە هەفتەی پشووەکاندا",
+     "t": [
+      "هەنگاوی ١، توندیی دابینکردنی دارایی: ڕێژەی ڕیپۆی کۆتایی ساڵ ٤.٣٤٪ کەمکردنەوەی سەقفی مەودای ئامانجی ٤.٢٥٪ یەکسانە بە ٠.٠٩ خاڵی سەدی کە هەمان ٩ خاڵی بنەڕەتی ڕاپۆرتکراوە.",
+      "هەنگاوی ٢، VaR-ی ئاسایی: پۆرتفۆلیۆیەکی گریمانەیی ١,٠٠٠,٠٠٠ دۆلاری بە ٦٠٪ سندوقی کۆمپانیا گەورەکان (گۆڕانکاریی ڕۆژانەی گریمانەیی ١.٢٪) و ٤٠٪ سندوقی کۆمپانیا بچووکەکان (گۆڕانکاریی گریمانەیی ٢.٠٪). بە ضریبی ٢.٣٣ بۆ دڵنیایی ٩٩٪، VaR-ی یەک ڕۆژەی دوو بەشەکە ١٦٧٧٦ و ١٨٦٤٠ دۆلارە.",
+      "هەنگاوی ٣، تێچووی نەختینەیی بە ڕێگەی Bangia: بە تێکڕای جیاوازیی گریمانەیی ٠.٠٢٪ و لادانی پێوانەیی ٠.٠١٪ بۆ بەشی گەورە، و ٠.٣٠ و ٠.١٠٪ بۆ بەشی بچووک، و ضریبی ٣، تێچوو بۆ بەشی گەورە ١٥٠ دۆلار و بۆ بەشی بچووک ١٢٠٠ دۆلارە.",
+      "هەنگاوی ٤، ئاسۆی دەرچوون: ئەگەر فرۆشتنی بەشی بچووک بەهۆی قەبارە کەمی پشووەکان ٢ ڕۆژی پێ بچێت، VaR-ەکەی بە ضریبی ١.٤١٤ (ڕەگی دووجای ٢) دەگاتە ٢٦٣٥٧ دۆلار؛ و ئەگەر جیاوازییەکان دوو هێندە ببن (گریمانەیی)، تێچووی نەختینەییەکەی دەبێتە ٢٤٠٠ دۆلار. LVaR-ی بەشی بچووک یەکسانە بە ٢٨٧٥٧ دۆلار.",
+      "هەنگاوی ٥، کاریگەری لەسەر دابەشکردن: بەشی بچووک لە VaR-ی ئاساییدا ٥٢.٦٪ مەترسییەکەی هەبوو، بەڵام لە LVaR-دا پشکەکەی ٦٢.٩٪-ە؛ لە کاتێکدا تەنها ٤٠٪ سەرمایەکەی گرتووە. بۆ گەڕاندنەوەی پشکی مەترسی بۆ ئاستی سەرەتایی، کێشەکەی دەبێت کەم بکرێتەوە یان چاوەڕوانی قازانجی زیاتری لێ بکرێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بین",
+     "t": [
+      "کۆکردنەوەی سادەی VaR-ی بەشەکان کاریگەریی جۆراوجۆرکردن پشتگوێ دەخات، بەڵام لە توندیدا، پەیوەندییەکان بەرز دەبنەوە و نەختینەیی هاوکات وشک دەبێت؛ بۆیە کۆکردنەوەی سادە لە سیناریۆی قەیراندا پارێزکارانەتر و واقیعیترە.",
+      "جیاوازیی ڕاگەیەندراو لە پەڕەی مامەڵەدا تەنها بۆ قەبارەی بچووک دروستە؛ بۆ پێگەی گەورە کاریگەریی نرخ و قووڵایی دەفتەری فەرمان، کە ئێستا نزیکەی ٥٣٪ لە خوار تێکڕایە، یەکلاکەرەوەیە.",
+      "هەموو داتاکانی نموونەکە گریمانەیین و تەنها میکانیزمەکە نیشان دەدەن. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "بۆ هەر داراییەک تێکڕای جیاوازی، گۆڕانکاریی جیاوازی و قەبارەی ڕۆژانە تۆمار بکەن.",
+    "ئاسۆی نەختینەیی لە ڕێژەی پێگە بۆ قەبارە مەزەندە بکەن.",
+    "بوودجەی مەترسی لەسەر بنەمای LVaR دابەش بکەن.",
+    "تێچووی دابینکردنی دارایی و ڕێژەی ڕیپۆ لە سیناریۆی توندیدا هاوردە بکەن.",
+    "لە ڕۆژانی قەبارە کەمی کۆتایی ساڵدا قەبارەی فەرمان لەگەڵ قووڵایی دەفتەردا بپێون."
+   ],
+   "mistakes": [
+    "یەکخستنی گۆڕانکاریی نرخ لەگەڵ مەترسیی نەختینەیی.",
+    "بەکارهێنانی جیاوازیی ساتەوەختیی ڕۆژی قەبارە زۆر بۆ هەموو ساڵەکە.",
+    "پشتگوێخستنی هاو-جووڵەیی نەختینەیی دارایی لەگەڵ نەختینەیی بازاڕ.",
+    "گریمانەی ئەوەی کە نەختینەیی دابینکردنی دارایی هەمیشە لەبەردەستە."
+   ],
+   "terms": [
+    [
+     "Amihud Illiquidity",
+     "تێکڕای ڕێژەی ڕەهای قازانجی ڕۆژانە بە قەبارەی دۆلاریی مامەڵە؛ پێوەری کاریگەریی نرخی هەر دۆلارێکی مامەڵە."
+    ],
+    [
+     "LVaR",
+     "بەهای لەبەر مەترسیی دەستکاریکراو بە نەختینەیی کە تێچووی دەرەکیی جیاوازیی کڕین و فرۆشتن بۆ VaR زیاد دەکات."
+    ],
+    [
+     "Liquidity Spiral",
+     "خولگەیەک کە تێیدا دابەزینی نەختینەیی بازاڕ پارەی زامنکردن بەرز دەکاتەوە و فرۆشتنی ناچاری، نەختینەیی زیاتر کەم دەکاتەوە."
+    ],
+    [
+     "Funding Liquidity",
+     "توانای دابینکردنی پارە و بارمتە بۆ پاراستنی پێگە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2147,5 +2323,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:45+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:50+00:00"
+  }
  }
 }

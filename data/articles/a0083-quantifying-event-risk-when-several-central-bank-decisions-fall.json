@@ -381,6 +381,174 @@
      "تغییر ناپیوستهٔ قیمت در لحظهٔ انتشار خبر که عمدتاً به غافلگیری وابسته است."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying Event Risk in Concurrent Central Bank Time Windows",
+   "dek": "A tutorial on quantifying event risk when multiple central bank decisions cluster within a short time window: from decomposing the anticipated and surprise components of a decision to aggregating jump ranges and adjusting position sizing, using actual data from the week of December 17 and 18, 2026.",
+   "sections": [
+    {
+     "h": "Context: Four Central Banks in Less Than Two Days",
+     "t": [
+      "December 2026 was a rare example of event clustering. The Federal Reserve raised rates by 25 bp on December 9 to a range of 4.00% to 4.25%; EUR/USD initially fell 0.5%, but the dollar closed about 0.14% lower by the end of the day; meaning the initial reaction was completely reversed.",
+      "Then, on December 17, the European Central Bank raised the deposit rate from 2.50% to 2.75%, the Bank of England held rates at 4.00% with a 5-4 vote, and Norges Bank kept rates steady at 4.5%; one day later, the Bank of Japan increased rates from 1.25% to 1.50%.",
+      "For a trader holding simultaneous positions in the euro, pound, and yen, this implies multiple potential price jumps within a short window; the reference rates for December 22 for EUR/USD, GBP/USD, and USD/JPY were 1.069, 1.2786, and 161.684, respectively."
+     ]
+    },
+    {
+     "h": "Concept: Announcement Jumps, Surprises, and Risk Aggregation",
+     "t": [
+      "Event risk can be defined as the portion of variance that enters the price as a jump at the moment of announcement. The jump depends primarily on the surprise component of the decision, not the decision itself; a fully priced-in decision may only generate volatility during the press conference.",
+      "When multiple events cluster in a window, their risks aggregate. If jumps are independent, variances add up; if they all feed from a single source (e.g., the dollar), ranges aggregate almost linearly, and the worst-case scenario is the simple sum of the ranges. The most conservative budgeting is this simple sum.",
+      "“A position you enlarge with every bit of small news is no longer a plan but a reaction; size should come from a rule, not from the mood of the day.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Jumps, Asymmetry, and the Announcement Day Premium",
+     "t": [
+      "Andersen, Bollerslev, Diebold, and Vega (American Economic Review, 2003), using high-frequency dollar rate data, showed that announcement surprises create conditional jumps in the mean and that bad news has a larger effect than good news; thus, the distribution of jumps is not symmetric.",
+      "Kuttner (Journal of Monetary Economics, 2001), using the federal funds futures market, decomposed rate changes into anticipated and surprise components: the reaction of bond rates to the anticipated component was near zero, while the reaction to the surprise component was large and highly significant. Faust et al. (2007) also showed that stronger-than-expected releases strengthen the dollar on the same day.",
+      "Savor and Wilson (Journal of Financial and Quantitative Analysis, 2013) found that the average excess stock return on scheduled announcement days from 1958 to 2009 was 11.4 bp compared to 1.1 bp on other days; meaning the market pays a premium for the risk of these days, and the risk is real.",
+      "Conclusion: The jump size should be expected from the surprise, not the news headline; and because bad news has a larger effect, the risk budget must be built on the unfavorable range."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Risk Budgeting for a Multi-Event Window",
+     "t": [
+      "Step 1, Window Calendar: List all decisions, press conferences, and data releases within the holding horizon and identify their overlaps.",
+      "Step 2, Priced-in Probability: For each decision, extract the market's implied probability from futures or surveys and take the potential surprise as the difference between the possible outcome and the market expectation.",
+      "Step 3, Jump Range: From recent similar events, calculate the movement range within the announcement window as a percentage of the pre-news price and measure the sensitivity per basis point of surprise.",
+      "Step 4, Sizing: Divide the window's risk budget by the sum of the unfavorable ranges to obtain the maximum size for each position; size must be determined before the window."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: The December 17 and 18 Window",
+     "t": [
+      "Step 1, European Central Bank (Anticipated Decision): EUR/USD was around 1.0709 before the decision, rose to 1.0723, and fell to 1.0684 after the press conference. The range is 0.0039 or 0.36% of the pre-news price, and the pair returned almost to the starting point.",
+      "Step 2, Bank of England (Surprise): The market had priced in an 80% probability of a 25 bp hike; the implied expectation was 20 bp and the result was zero, so the surprise is 20 bp. GBP/USD fell from around 1.2800 to 1.2714: a range of 86 pips or 0.67%, meaning about 4.3 pips per basis point of surprise.",
+      "Step 3, Bank of Japan: USD/JPY went to around 160.916 before the announcement and reached around 161.40 afterward; a move of 0.484 yen or 0.30%.",
+      "Step 4, Aggregation and Sizing: An equally-weighted three-legged position where all three legs are aligned against the dollar has, in the worst case, a 1.33% event range. With a risk budget of $500 for this window (hypothetical), the maximum size for each leg is about $37,594; if only the European Central Bank decision were in the window, this limit would be $138,889, or 3.69 times larger."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "The previous event range is not the ceiling for the next event; the December 9 reaction showed that the initial move can be completely reversed, and a close stop-loss can be triggered before the final direction.",
+      "During announcement hours, price gaps and execution slippage are common; a stop-loss in this window is not a price guarantee.",
+      "The example ranges are extracted from real-time news reports and may differ slightly with precise price data sources; jump correlations also change in every window. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have listed all decisions and press conferences within the holding horizon.",
+    "I have estimated the priced-in probability of each decision and the potential surprise.",
+    "I have calculated the range of recent similar events as a percentage.",
+    "I have divided the window's risk budget by the sum of the unfavorable ranges.",
+    "I have fixed the position size before the start of the window."
+   ],
+   "mistakes": [
+    "Calculating the risk of each event in isolation and ignoring their overlap.",
+    "Expecting a large jump from a decision that is fully priced in.",
+    "Assuming symmetry in the reaction to good and bad news.",
+    "Increasing position size in the middle of the window based on the initial market reaction."
+   ],
+   "terms": [
+    [
+     "Event Risk",
+     "The risk of sudden price movement during a scheduled or unscheduled event."
+    ],
+    [
+     "Monetary Policy Surprise",
+     "The difference between the actual central bank decision and what the market had priced in before the announcement."
+    ],
+    [
+     "Announcement Jump",
+     "The discontinuous change in price at the moment of news release, which depends primarily on the surprise."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمکردنەوەی مەترسیی ڕووداو لە پەنجەرە کاتییە هاوکاتەکانی چەند بانکی ناوەندی",
+   "dek": "فێرکاریی کەمکردنەوەی مەترسیی ڕووداو کاتێک چەند بڕیارێکی بانکی ناوەندی لە پەنجەرەیەکی کاتیی کورتدا کۆ دەبنەوە: لە جیاکردنەوەی بەشی پێشبینیکراو و بەشی چاوەڕواننەکراوی بڕیارەکە تا کۆکردنەوەی مەودای بازدانەکان و ڕێکخستنی قەبارەی پۆزیسیۆن، بە ژمارە ڕاستەقینەکانی هەفتەی ١٧ و ١٨ی دیسەمبەری ٢٠٢٦.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: چوار بانکی ناوەندی لە کەمتر لە دوو ڕۆژدا",
+     "t": [
+      "دیسەمبەری ٢٠٢٦ نموونەیەکی دەگمەنی چڕیی ڕووداو بوو. فیدراڵ ڕیزێڤ لە ٩ی دیسەمبەردا ڕێژەی سوودی ٢٥ خاڵی بنەڕەتی بەرز کردەوە و گەیاندیە ٤.٠٠ بۆ ٤.٢٥٪؛ EUR/USD سەرەتا ٠.٥٪ دابەزی، بەڵام دۆلار لە کۆتایی ڕۆژدا نزیکەی ٠.١٤٪ نزمتر داخرا؛ واتە کاردانەوەی سەرەتایی بەتەواوی پێچەوانە بووەوە.",
+      "دواتر لە ١٧ی دیسەمبەردا بانکی ناوەندیی ئەورووپا ڕێژەی سوودی سپاردنی لە ٢.٥٠ بۆ ٢.٧٥٪ بەرز کردەوە، بانکی ئینگلتەرا بە دەنگی ٥ بەرامبەر ٤ ڕێژەکەی لە ٤.٠٠٪ هێشتەوە و نەرویژ ڕێژەکەی لە ٤.٥٪ جێگیر کرد؛ ڕۆژێک دواتر بانکی ژاپۆن ڕێژەکەی لە ١.٢٥ بۆ ١.٥٠٪ بەرز کردەوە.",
+      "بۆ بازرگانێک کە هاوکات پۆزیسیۆنی یۆرۆ، پاوەند و یەنی هەیە، ئەمە واتە چەند بازدانێکی نرخی ئەگەری لە پەنجەرەیەکی کورتدا؛ ڕێژە بنەڕەتییەکانی ٢٢ی دیسەمبەر بۆ EUR/USD، GBP/USD و USD/JPY بە ڕیز بریتی بوون لە ١.٠٦٩، ١.٢٧٨٦ و ١٦١.٦٨٤."
+     ]
+    },
+    {
+     "h": "چەمک: بازدانی ڕاگەیاندن، چاوەڕواننەکراوی و کۆکردنەوەی مەترسی",
+     "t": [
+      "مەترسیی ڕووداو دەکرێت بە بەشێک لە گۆڕانکاری (variance) دابنرێت کە لە ساتی ڕاگەیاندندا بە شێوەی بازدان دەچێتە ناو نرخەوە. بازدانەکە بە پلەی یەکەم بەستراوەتەوە بە بەشی چاوەڕواننەکراوی بڕیارەکە، نەک بە خودی بڕیارەکە؛ بڕیارێک کە بەتەواوی نرخەکەی دیاری کراوە، ڕەنگە تەنها ببێتە هۆی نوسانی کورت لە کۆنگرە ڕۆژنامەوانییەکەدا.",
+      "کاتێک چەند ڕووداوێک لە پەنجەرەیەکدا کۆ دەبنەوە، مەترسییەکەیان کۆ دەبێتەوە. ئەگەر بازدانەکان سەربەخۆ بن، گۆڕانکارییەکان کۆ دەبنەوە؛ ئەگەر هەموویان لە یەک سەرچاوەوە (بۆ نموونە دۆلار) سەرچاوە بگرن، مەوداکان بە نزیکەیی بە شێوەی هێڵی کۆ دەبنەوە و خراپترین حاڵەت، کۆی سادەی مەوداکانە. وریایانەترین بودجەدانان هەر ئەم کۆیە سادەیەیە.",
+      "«پۆزیشنێک کە بە هەر هەواڵێکی بچووک گەورەتری دەکەیت، ئیتر نەخشە نییە، کاردانەوەیە؛ قەبارە دەبێت لە یاساوە بێت، نەک لە کەشوهەوای ڕۆژ.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: بازدانەکان، نایەکسانی و قازانجی ڕۆژی ڕاگەیاندن",
+     "t": [
+      "ئاندێرسن، بۆلێرسێڤ، دیبۆڵد و ڤێگا (American Economic Review، ٢٠٠٣) بە بەکارهێنانی داتای لەحزەیی نرخی دۆلار نیشانیان دا کە چاوەڕواننەکراوییەکانی ڕاگەیاندن، بازدانی مەرجدار لە تێکڕادا دروست دەکەن و هەواڵی خراپ کاریگەرییەکی گەورەتری لە هەواڵی باش هەیە؛ کەواتە دابەشبوونی بازدانەکان یەکسان نییە.",
+      "کاتنەر (Journal of Monetary Economics، ٢٠٠١) بە بەکارهێنانی بازاڕی داهاتووی فیدراڵ فاندز، گۆڕانی ڕێژەکەی بۆ بەشی پێشبینیکراو و چاوەڕواننەکراو جیا کردەوە: کاردانەوەی نرخی قەرزەکان بەرامبەر بەشی پێشبینیکراو نزیکەی سفر و بەرامبەر بەشی چاوەڕواننەکراو گەورە و زۆر مانادار بوو. فاوست و هاوکارانیش (٢٠٠٧) نیشانیان دا کە بڵاوکردنەوەی بەهێزتر لە چاوەڕوانی، دۆلار لە هەمان ڕۆژدا بەهێز دەکات.",
+      "ساوەر و ویڵسن (Journal of Financial and Quantitative Analysis، ٢٠١٣) بۆیان دەرکەوت کە تێکڕای قازانجی زیادەی پشکەکان لە ڕۆژانی ڕاگەیاندنە پلاندانراوەکاندا لە ١٩٥٨ تا ٢٠٠٩ بەرامبەر بووە بە ١١.٤ خاڵی بنەڕەتی بەرامبەر بە ١.١ خاڵی بنەڕەتی لە ڕۆژانی تردا؛ واتە بازاڕ بۆ مەترسیی ئەم ڕۆژانە قازانج دەدات و مەترسییەکەی ڕاستەقینەیە.",
+      "کۆتایی: قەبارەی بازدانەکە دەبێت لە چاوەڕواننەکراوییەوە چاوەڕوان بکرێت، نەک لە ناونیشانی هەواڵەکە؛ و چونکە هەواڵی خراپ کاریگەرییەکی گەورەتری هەیە، بودجەی مەترسی دەبێت لەسەر مەودای نەرێنی بنیات بنرێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: بودجەی مەترسی بۆ پەنجەرەی چەند ڕووداوی",
+     "t": [
+      "هەنگاوی یەکەم، ڕۆژژمێری پەنجەرەکە: هەموو بڕیارەکان، کۆنگرە ڕۆژنامەوانییەکان و بڵاوکردنەوەی داتاکان کە لە ئاسۆی هەڵگرتنی پۆزیسیۆنەکەدان لیست بکەن و یەکتربڕینیان دیاری بکەن.",
+      "هەنگاوی دووەم، ئەگەری نرخ بۆ دانراو: بۆ هەر بڕیارێک، ئەگەری شاراوەی بازاڕ لە داهاتووەکان یان ڕاپرسییەکان دەربهێنن و چاوەڕواننەکراوییە ئەگەرییەکە بە یەکسان بە جیاوازیی ئەنجامی ئەگەری و چاوەڕوانیی بازاڕ دابنێن.",
+      "هەنگاوی سێیەم، مەودای بازدان: لە ڕووداوە هاوشێوەکانی ئەم دواییە، مەودای جووڵە لە پەنجەرەی ڕاگەیاندندا بە ڕێژەی سەدیی نرخی پێش هەواڵەکە حیساب بکەن و هەستیاری بەرامبەر هەر خاڵێکی بنەڕەتیی چاوەڕواننەکراوی بپێون.",
+      "هەنگاوی چوارەم، قەبارە: بودجەی مەترسیی پەنجەرەکە بەسەر کۆی مەودا نەرێنییەکاندا دابەش بکەن تا لوتکەی قەبارەی هەر پۆزیسیۆنێک بەدەست بێت؛ قەبارەکە دەبێت پێش پەنجەرەکە دیاری بکرێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پەنجەرەی ١٧ و ١٨ی دیسەمبەر",
+     "t": [
+      "هەنگاوی ١، بانکی ناوەندیی ئەورووپا (بڕیاری پێشبینیکراو): EUR/USD پێش بڕیارەکە نزیکەی ١.٠٧٠٩ بوو، تا ١.٠٧٢٣ بەرز بووەوە و دوای کۆنگرە ڕۆژنامەوانییەکە تا ١.٠٦٨٤ دابەزی. مەوداکە ٠.٠٠٣٩ یان ٠.٣٦٪ی نرخی پێش هەواڵەکەیە و جووت دراوەکە بە نزیکەیی بۆ خاڵی دەستپێک گەڕایەوە.",
+      "هەنگاوی ٢، بانکی ئینگلتەرا (چاوەڕواننەکراوی): بازاڕ ٨٠٪ ئەگەری بەرزکردنەوەی ٢٥ خاڵی بنەڕەتیی نرخ بۆ دانابوو؛ چاوەڕوانیی شاراوە ٢٠ خاڵی بنەڕەتی و ئەنجامەکە سفر بوو، کەواتە چاوەڕواننەکراوییەکە ٢٠ خاڵی بنەڕەتییە. GBP/USD لە نزیکەی ١.٢٨٠٠ تا ١.٢٧١٤ دابەزی: مەوداکە ٨٦ پیپ یان ٠.٦٧٪، واتە نزیکەی ٤.٣ پیپ بەرامبەر هەر خاڵێکی بنەڕەتیی چاوەڕواننەکراوی.",
+      "هەنگاوی ٣، بانکی ژاپۆن: USD/JPY پێش ڕاگەیاندن تا نزیکەی ١٦٠.٩١٦ ڕۆیشت و دوای ئەوە گەیشتە نزیکەی ١٦١.٤٠؛ جووڵەی ٠.٤٨٤ یەن یان ٠.٣٠٪.",
+      "هەنگاوی ٤، کۆکردنەوە و قەبارە: پۆزیسیۆنێکی سێ پایەیی بە قەبارەی یەکسان کە هەرسێ پایەکەی بەرامبەر دۆلار هاوئاڕاستەن، لە خراپترین حاڵەتدا ١.٣٣٪ مەودای ڕووداوی هەیە. بە بودجەی مەترسیی ٥٠٠ دۆلار بۆ ئەم پەنجەرەیە (خەیاڵی)، لوتکەی قەبارەی هەر پایەیەک نزیکەی ٣٧٥٩٤ دۆلارە؛ ئەگەر تەنها بڕیاری بانکی ناوەندیی ئەورووپا لە پەنجەرەکەدا بوایە، ئەم لوتکەیە دەبووە ١٣٨٨٨٩ دۆلار، واتە ٣.٦٩ هێندە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "مەودای ڕووداوی پێشوو لوتکەی ڕووداوی داهاتوو نییە؛ کاردانەوەی ٩ی دیسەمبەر نیشانی دا جووڵەی سەرەتایی دەکرێت بەتەواوی پێچەوانە ببێتەوە و ستۆپ لۆسی نزیک، پێش ئاڕاستەی کۆتایی چالاک ببێت.",
+      "لە کاتژمێرەکانی ڕاگەیاندندا، کەلێنی نرخ و خلیسکانی جێبەجێکردنی فەرمان باوە؛ ستۆپ لۆس لەم پەنجەرەیەدا گەرەنتیی نرخ نییە.",
+      "مەوداکانی نموونەکە لە ڕاپۆرتە لەحزەیییەکانی هەواڵەوە دەرهێنراون و لەگەڵ سەرچاوەی داتای وردی نرخدا ڕەنگە کەمێک جیاواز بێت؛ پەیوەندیی بازدانەکانیش لە هەر پەنجەرەیەکدا دەگۆڕێت. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "هەموو بڕیارەکان و کۆنگرە ڕۆژنامەوانییەکان لە ئاسۆی هەڵگرتندا لیست کردووم.",
+    "ئەگەری نرخ بۆ دانراوی هەر بڕیارێک و چاوەڕواننەکراوییە ئەگەرییەکەم خەمڵاندووە.",
+    "مەودای ڕووداوە هاوشێوەکانی ئەم دواییەم بە ڕێژەی سەدی حیساب کردووە.",
+    "بودجەی مەترسیی پەنجەرەکەم بەسەر کۆی مەودا نەرێنییەکاندا دابەش کردووە.",
+    "قەبارەی پۆزیسیۆنەکەم پێش دەستپێکی پەنجەرەکە جێگیر کردووە."
+   ],
+   "mistakes": [
+    "حیسابکردنی مەترسیی هەر ڕووداوێک بە تەنها و پشتگوێخستنی یەکتربڕینیان.",
+    "چاوەڕوانیی بازدانی گەورە لە بڕیارێک کە بەتەواوی نرخەکەی دیاری کراوە.",
+    "گریمانەی یەکسانیی کاردانەوە بەرامبەر هەواڵی باش و خراپ.",
+    "گەورەکردنی پۆزیسیۆن لە ناوەڕاستی پەنجەرەکەدا لەسەر بنەمای کاردانەوەی سەرەتایی بازاڕ."
+   ],
+   "terms": [
+    [
+     "Event Risk",
+     "مەترسیی جووڵەی لەناکاوی نرخ لە کاتی ڕووداوێکی پلاندانراو یان پێشبینینەکراودا."
+    ],
+    [
+     "Monetary Policy Surprise",
+     "جیاوازیی بڕیاری ڕاستەقینەی بانکی ناوەندی لەگەڵ ئەوەی بازاڕ پێش ڕاگەیاندن نرخەکەی بۆ دانابوو."
+    ],
+    [
+     "Announcement Jump",
+     "گۆڕانی پچڕپچڕی نرخ لە ساتی بڵاوکردنەوەی هەواڵدا کە بە پلەی یەکەم بەستراوەتەوە بە چاوەڕواننەکراوییەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2155,5 +2323,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:16:04+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:16:10+00:00"
+  }
  }
 }

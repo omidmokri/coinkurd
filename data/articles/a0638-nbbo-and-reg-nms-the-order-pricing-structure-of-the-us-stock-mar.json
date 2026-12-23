@@ -414,6 +414,172 @@
      "کارمزدی که محل معامله برای اجرا در برابر قیمت اعلام‌شده‌اش می‌گیرد و Reg NMS برای آن سقف تعیین می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "NBBO and the Reg NMS Rule: Order Pricing Structure in the U.S. Stock Market",
+   "dek": "Understand how NBBO, protected quotes, tick size, and access fees constitute the cost of order execution in the U.S. stock market, and what the repeal of the trade-through rule in December 2026 will change.",
+   "sections": [
+    {
+     "h": "Context: Repeal of the Trade-Through Rule After 21 Years",
+     "t": [
+      "The U.S. Securities and Exchange Commission (SEC) repealed Rule 611 of Regulation NMS, the requirement to prevent \"trade-throughs,\" and Rule 610(e) regarding locked and crossed markets on December 18, while also amending the definition of the National Best Bid and Offer (NBBO). These changes will become effective 180 days after publication in the Federal Register.",
+      "The decision comes in a week where the S&P 500 closed at 7349.16, gaining 5.22% over the week, the Nasdaq 100 finished the week up 7.5%, and the VIX index reached 17.0, a -52.63% change over one month. In such a calm market, the structure of order execution is less visible, but its cost is paid every day."
+     ]
+    },
+    {
+     "h": "Concept: NBBO, Protected Quote, and Trade-Through",
+     "t": [
+      "The U.S. stock market has dozens of trading venues, and the NBBO is the highest bid and lowest offer among the quotes published by these venues. A trade-through occurs when a venue executes an order at a price worse than the protected quote displayed on another venue; Rule 611 of 2005 prohibited this.",
+      "Three other pillars of Reg NMS shape transaction costs: the minimum tick size, the access fee cap, and the definition of a round lot. The 2024 amendments reduced the tick size to half a cent for approximately 1,800 high-volume stocks, covering about 66% of stock volume, lowered the access fee cap from 30 mils to 10 mils, and defined the round lot for high-priced stocks as smaller than 100 shares; their implementation was set for November 2025."
+     ]
+    },
+    {
+     "h": "Research Evidence: Market Fragmentation and Execution Quality",
+     "t": [
+      "O'Hara and Ye (2011) demonstrated that stocks more fragmented across venues have lower transaction costs and faster execution speeds, and that fragmentation does not harm market quality; in their view, the U.S. market is \"a single virtual market with multiple entry points.\" This result depended on the existence of links such as the NBBO and price protection.",
+      "Amihud (2002) showed that the expectation of market illiquidity increases the expected excess return of stocks, and that a portion of the return is a premium for illiquidity; meaning any rule that changes execution costs will ultimately affect asset prices.",
+      "Budish, Cramton, and Shim (2015) showed that price correlations break down completely at very short time horizons, creating mechanical arbitrage opportunities; they view the high-frequency trading arms race as a sign of a flawed continuous order book design and propose frequent batch auctions, for example, every tenth of a second. In a multi-venue market, it is these millisecond delays between venues that make price protection and a precise definition of the NBBO important.",
+      "The SEC itself expects that the average execution quality for retail orders \"will likely not change significantly.\" Conversely, critics argue that trade-throughs will become more common, especially since off-exchange venues have executed more than half of U.S. stock volume since the end of 2024."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Measuring Execution Quality After Rule Changes",
+     "t": [
+      "Identify the price reference: After the amendment, the NBBO is constructed only from prices that are immediately and automatically executable; therefore, comparing the execution price with the NBBO remains the primary benchmark.",
+      "Measure Price Improvement and trade-throughs separately: Execution better than the NBBO is a gain, and execution worse than the protected quote of another venue is a cost.",
+      "Assess total cost: Aggregate the effective spread, access fees, and the price impact of large orders; the half-cent tick and the 10-mil cap both have an effect on this sum.",
+      "The broker's duty of Best Execution does not disappear with the repeal of Rule 611; compare execution quality reports before and after the implementation date."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: The Cost of a Trade-Through and the Effect of the Half-Cent Tick",
+     "t": [
+      "Step 1, Constructing the NBBO: Assume (hypothetically) that Exchange A quotes a bid of 50.00 and an offer of 50.02, and Exchange B quotes a bid of 50.01 and an offer of 50.03. The NBBO is 50.01 by 50.02, and the national spread is $0.01, or 2.0 basis points from the mid-price of 50.015.",
+      "Step 2, Cost of a trade-through: If a hypothetical buy order for 1,000 shares is executed on Exchange B at 50.03 while a protected 50.02 exists on Exchange A, the additional cost is $10; equivalent to 2.0 basis points on the $50,020 trade value.",
+      "Step 3, Access fee: With the old cap of $0.003 per share, taking 1,000 shares cost $3 in fees, and with the $0.001 cap, $1; a $2 reduction, or 66.7%.",
+      "Step 4, Half-cent tick: If the spread of that same hypothetical stock compresses to a $0.005 tick, the cost of half the spread for 1,000 shares drops from $5 to $2.5. However, if trade-throughs are permitted, a one-cent worse execution ($10) is $7.5 more than this entire $2.5 saving.",
+      "Step 5, Market scale: A hypothetical portfolio worth $1,000,000 that is turned over twice a year, with an additional cost of 2.0 basis points per execution, pays $400 per year in hidden costs; small for one trade, but cumulative at the total market level."
+     ]
+    },
+    {
+     "h": "Executing Risk and Mistakes to Avoid",
+     "t": [
+      "After the changes are implemented, the price you see on a broker's screen may not be the best price available across all venues; a limit order is your only tool for capping the execution price.",
+      "A calm market with a low VIX may hide structural costs; during periods of volatility, liquidity supply decreases and the differences between venues widen.",
+      "The repealed rule remains valid until 180 days after publication in the Federal Register; follow the actual implementation date from an official source. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you compared the execution price with the NBBO at the moment of order submission?",
+    "Have you used a limit order for large orders?",
+    "Have you included access fees and broker commissions in the total cost?",
+    "Are you tracking the implementation date of the Rule 611 repeal from an official source?",
+    "Are you comparing the broker's execution quality report before and after the rule changes?"
+   ],
+   "mistakes": [
+    "Assuming that the price on the broker's screen is always the best price in the entire market.",
+    "Ignoring access fees in high-frequency trading.",
+    "Equating the repeal of the trade-through rule with the repeal of the duty of Best Execution.",
+    "Judging execution cost solely based on the quoted spread, without considering the price impact of the order."
+   ],
+   "terms": [
+    [
+     "NBBO",
+     "The National Best Bid and Offer, which is constructed from the published quotes of trading venues."
+    ],
+    [
+     "Trade-Through",
+     "Executing an order on one venue at a price worse than the protected quote of another venue."
+    ],
+    [
+     "Access Fee",
+     "A fee that a trading venue charges for execution against its published quote, for which Reg NMS sets a cap."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "NBBO و یاسای Reg NMS: پێکهاتەی دیاریکردنی نرخی فەرمانەکان لە بازاڕی پشکی ئەمریکا",
+   "dek": "تێبگە لەوەی کە NBBO، نرخی پارێزراو، هەنگاوی نرخ و کرێی دەستڕاگەیشتن چۆن تێچووی جێبەجێکردنی فەرمان لە بازاڕی پشکی ئەمریکا دروست دەکەن و هەڵوەشاندنەوەی یاسای تریدترو لە کانوونی یەکەمی 2026 چی دەگۆڕێت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: هەڵوەشاندنەوەی یاسای تریدترو دوای 21 ساڵ",
+     "t": [
+      "کۆمیسیۆنی ئاڵوگۆڕ و بەهای ئەمریکا (SEC) لە 18ی کانوونی یەکەم یاسای 611ی ڕێکخستنی Reg NMS، واتە پابەندبوون بە ڕێگریکردن لە «تریدترو»، و یاسای 610(e)ی سەبارەت بە نرخە قفڵکراو و پەڕینەکان هەڵوەشاندەوە و پێناسەی باشترین نرخی کڕین و فرۆشتنی نیشتمانی (NBBO)ی چاکسازی کرد. ئەم گۆڕانکارییانە 180 ڕۆژ دوای بڵاوبوونەوەیان لە فیدراڵ ڕێجیستەر جێبەجێ دەبن.",
+      "بڕیارەکە لە هەفتەیەکدا هاتووە کە S&P 500 لە 7349.16 خاڵ داخرا و لە ماوەی هەفتەیەکدا 5.22٪ گەشەی کرد، ناسداک 100 هەفتەکەی بە 7.5٪ گەشە کۆتایی پێ هێنا و پێنوێنی VIX گەیشتە 17.0 خاڵ، واتە -52.63٪ گۆڕانکاری لە مانگێکدا. لە بازاڕێکی ئاوادا، پێکهاتەی جێبەجێکردنی فەرمان کەمتر دەبینرێت بەڵام تێچووەکەی هەموو ڕۆژێک دەدرێت."
+     ]
+    },
+    {
+     "h": "چەمک: NBBO، نرخی پارێزراو و تریدترو",
+     "t": [
+      "بازاڕی پشکی ئەمریکا دەیان شوێنی مامەڵەی هەیە و NBBO بەرزترین نرخی کڕین و نزمترین نرخی فرۆشتنە لە نێوان نرخە ڕاگەیەندراوەکانی ئەو شوێنانەدا. تریدترو واتە شوێنێک، فەرمانێک بە نرخێکی خراپتر لە نرخی پارێزراوی نیشاندراو لە شوێنێکی تر جێبەجێ بکات؛ یاسای 611ی ساڵی 2005 هەر ئەمەی قەدەغە دەکرد.",
+      "سێ کۆڵەکەی تری Reg NMS تێچووی مامەڵە پێکدەهێنن: کەمترین هەنگاوی نرخ (Tick Size)، سەقفی کرێی دەستڕاگەیشتن بە نرخەکان و پێناسەی لۆتی تەواو. چاکسازییەکانی 2024 هەنگاوی نرخی بۆ نزیکەی 1,800 پشکی پڕمامەڵە گەیاندە نیو سەنت کە نزیکەی 66٪ی قەبارەی پشکەکان دەگرێتەوە، سەقفی کرێی لە 30 میل بۆ 10 میل کەم کردەوە و لۆتی تەواوی بۆ پشکە گرانبەهاکان لە 100 پشک بچووکتر پێناسە کرد؛ جێبەجێکردنیان لە تشرینی دووەمی 2025 بوو."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: بڵاوبوونەوەی بازاڕ و کوالێتی جێبەجێکردن",
+     "t": [
+      "ئۆهارا و یی (2011) نیشانیان دا کە ئەو پشکانەی زیاتر لە نێوان شوێنەکاندا بڵاو بوونەتەوە، تێچووی مامەڵەی کەمتر و خێرایی جێبەجێکردنی زیاتریان هەیە و بڵاوبوونەوە زیان بە کوالێتی بازاڕ ناگەیەنێت؛ بە دەربڕینی ئەوان بازاڕی ئەمریکا «بازاڕێکی خەیاڵیی یەکگرتوو لەگەڵ چەند خاڵێکی چوونەژوورەوە»یە. ئەم ئەنجامە بەستراوەتەوە بە بوونی پەیوەندییەکانی وەک NBBO و پاراستنی نرخ.",
+      "ئامیهود (2002) نیشانی دا کە چاوەڕوانی نەبوونی نەقدینەیی بازاڕ، قازانجی زیادەی چاوەڕوانکراوی پشکەکان بەرز دەکاتەوە و بەشێک لە قازانجەکە، قەرەبووی نەبوونی نەقدینەییە؛ واتە هەر یاسایەک کە تێچووی جێبەجێکردن بگۆڕێت، لە کۆتاییدا دەگاتە نرخی سەرمایەکەش.",
+      "بودیش، کرمتۆن و شیم (2015) نیشانیان دا کە لە ئاسۆ کاتییە زۆر کورتەکانیشدا پەیوەندی نرخەکان بە تەواوی تێکدەچێت و دەرفەتی ئاربیتراژی میکانیکی دروست دەبێت؛ ئەوان پێشبڕکێی چەکداری مامەڵە خێراکان بە نیشانەی دیزاینی هەڵەی دەفتەری فەرمانی بەردەوام دەزانن و زیادکردنی دەستەیی دووبارە، بۆ نموونە هەر دەیەک چرکە، پێشنیار دەکەن. لە بازاڕی فرەشوێندا، هەر ئەم دواکەوتنە میلی چرکەییانەی نێوان شوێنەکانە کە پاراستنی نرخ و پێناسەی وردی NBBO گرنگ دەکات.",
+      "خودی SEC چاوەڕوان دەکات تێکڕای کوالێتی جێبەجێکردنی فەرمانە وردەکان «لەوانەیە گۆڕانکارییەکی بەرچاو نەکات». لە بەرامبەردا، ڕەخنەگران دەڵێن تریدترۆکان باوتر دەبن؛ بەتایبەت چونکە شوێنەکانی دەرەوەی بۆرسە لە کۆتایی 2024ەوە زۆرجار زیاتر لە نیوەی قەبارەی پشکەکانی ئەمریکایان جێبەجێ کردووە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێوانی کوالێتی جێبەجێکردن دوای گۆڕانی یاساکان",
+     "t": [
+      "سەرچاوەی نرخ بناسە: دوای چاکسازی، NBBO تەنها لەو نرخە دروست دەبێت کە دەستبەجێ و ئۆتۆماتیکی جێبەجێ دەبن؛ کەواتە بەراوردکردنی نرخی جێبەجێکردن لەگەڵ NBBO هێشتا پێوەری سەرەکییە.",
+      "باشترکردنی نرخ (Price Improvement) و تریدترو بە جیا بپێوە: جێبەجێکردنی باشتر لە NBBO قازانجە، و جێبەجێکردنی خراپتر لە نرخی پارێزراوی شوێنێکی تر تێچووە.",
+      "تێچووی کۆی گشتی بپێوە: سپڕێدی کاریگەر، کرێی دەستڕاگەیشتن و کاریگەری نرخی فەرمانە گەورەکان پێکەوە کۆ بکەرەوە؛ هەنگاوی نیو سەنت و سەقفی 10 میل هەردووکیان لەم کۆکردنەوەیەدا کاریگەرییان هەیە.",
+      "ئەرکی باشترین جێبەجێکردن (Best Execution)ی بریکار بە هەڵوەشاندنەوەی یاسای 611 لەناو ناچێت؛ ڕاپۆرتەکانی کوالێتی جێبەجێکردن پێش و دوای ڕێکەوتی جێبەجێکردن بەراورد بکە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: تێچووی تریدترۆیەک و کاریگەری هەنگاوی نیو سەنت",
+     "t": [
+      "هەنگاوی 1، دروستکردنی NBBO: گریمان (خەیاڵی) بۆرسەی الف نرخی کڕینی 50.00 و فرۆشتنی 50.02 و بۆرسەی ب نرخی کڕینی 50.01 و فرۆشتنی 50.03یان ڕاگەیاندووە. NBBO یەکسانە بە 50.01 بەرامبەر 50.02 و سپڕێدی نیشتمانی 0.01 دۆلارە، واتە 2.0 خاڵی بنەڕەتی لە نرخی ناوەندی 50.015.",
+      "هەنگاوی 2، تێچووی تریدترو: ئەگەر فەرمانی کڕینی خەیاڵی 1,000 پشکی لە بۆرسەی ب بە 50.03 جێبەجێ بکرێت لە کاتێکدا 50.02ی پارێزراو لە بۆرسەی الف هەیە، تێچووی زیادە 10 دۆلارە؛ یەکسانە بە 2.0 خاڵی بنەڕەتی لەسەر بەهای 50,020 دۆلاریی مامەڵەکە.",
+      "هەنگاوی 3، کرێی دەستڕاگەیشتن: بە سەقفی کۆنی 0.003 دۆلار بۆ هەر پشکێک، کێشانی 1,000 پشک 3 دۆلار کرێی هەبوو و بە سەقفی 0.001 دۆلار، 1 دۆلار؛ کەمبوونەوەی 2 دۆلاری، واتە 66.7٪.",
+      "هەنگاوی 4، هەنگاوی نیو سەنت: ئەگەر سپڕێدی هەمان پشکی خەیاڵی بۆ هەنگاوێکی 0.005 دۆلاری پەستێنرا، تێچووی نیوەی سپڕێد بۆ 1,000 پشک لە 5 دۆلارەوە دەگاتە 2.5 دۆلار. لەگەڵ ئەوەشدا ئەگەر تریدترو ئازاد بکرێت، جێبەجێکردنێکی یەک سەنت خراپتر (10 دۆلار) لە کۆی ئەم پاشەکەوتەی 2.5 دۆلاری، بە ئەندازەی 7.5 دۆلار، زیاترە.",
+      "هەنگاوی 5، پێوانەی بازاڕ: پۆرتفۆلیۆیەکی خەیاڵی بە بەهای 1,000,000 دۆلار کە ساڵانە 2 جار بە تەواوی بگۆڕدرێت، بە تێچووی زیادەی 2.0 خاڵی بنەڕەتی لە هەر جێبەجێکردنێکدا، 400 دۆلار لە ساڵێکدا تێچووی شاراوە دەدات؛ بچووکە بۆ مامەڵەیەک، بەڵام لە ئاستی کۆی بازاڕدا کەڵەکە دەبێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "دوای جێبەجێکردنی گۆڕانکارییەکان، ئەو نرخەی لەسەر شاشەی بریکارێک دەیبینیت لەوانەیە باشترین نرخی بەردەست لە هەموو شوێنەکاندا نەبێت؛ فەرمانی سنووردار (Limit Order) تەنها ئامێری تۆیە بۆ سەقف دانان بۆ نرخی جێبەجێکردن.",
+      "بازاڕی ئارام بە VIXی نزم لەوانەیە تێچووی پێکهاتەیی بشارێتەوە؛ لە ماوەی پشێویدا، دابینکردنی نەقدینەیی کەم دەبێتەوە و جیاوازی نێوان شوێنەکان زیاتر دەبێت.",
+      "یاسای هەڵوەشاوە تا 180 ڕۆژ دوای بڵاوبوونەوە لە فیدراڵ ڕێجیستەر کارایە؛ ڕێکەوتی جێبەجێکردنی ڕاستەقینە لە سەرچاوەی فەرمی بەدواداچوون بکە. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "نرخی جێبەجێکردنت لەگەڵ NBBOی کاتی ناردنی فەرمان بەراورد کردووە؟",
+    "بۆ فەرمانە گەورەکان لە فەرمانی سنووردار کەڵکت وەرگرتووە؟",
+    "کرێی دەستڕاگەیشتن و کرێی بریکارت لە تێچووی کۆی گشتیدا لەبەرچاو گرتووە؟",
+    "ڕێکەوتی جێبەجێکردنی هەڵوەشاندنەوەی یاسای 611 لە سەرچاوەی فەرمییەوە بەدواداچوون دەکەیت؟",
+    "ڕاپۆرتی کوالێتی جێبەجێکردنی بریکار پێش و دوای گۆڕانی یاساکان بەراورد دەکەیت؟"
+   ],
+   "mistakes": [
+    "گریمانەی ئەوەی کە نرخ لەسەر شاشەی بریکار هەمیشە باشترین نرخی کۆی بازاڕە.",
+    "پشتگوێخستنی کرێی دەستڕاگەیشتن لە مامەڵە دووبارەکاندا.",
+    "یەکزانینی هەڵوەشاندنەوەی یاسای تریدترو لەگەڵ هەڵوەشاندنەوەی ئەرکی باشترین جێبەجێکردن.",
+    "دادگاییکردنی تێچووی جێبەجێکردن تەنها لەسەر بنەمای سپڕێدی ڕاگەیەندراو، بەبێ کاریگەری نرخی فەرمان."
+   ],
+   "terms": [
+    [
+     "NBBO",
+     "باشترین نرخی کڕین و فرۆشتنی نیشتمانی کە لە نرخە ڕاگەیەندراوەکانی شوێنەکانی مامەڵە دروست دەبێت."
+    ],
+    [
+     "Trade-Through",
+     "جێبەجێکردنی فەرمان لە شوێنێک بە نرخێکی خراپتر لە نرخی پارێزراوی شوێنێکی تر."
+    ],
+    [
+     "Access Fee",
+     "کرێیەک کە شوێنی مامەڵە بۆ جێبەجێکردن بەرامبەر بە نرخە ڕاگەیەندراوەکەی وەریدەگرێت و Reg NMS بۆی سەقف دیاری دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2100,5 +2266,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:06:10+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:06:17+00:00"
+  }
  }
 }

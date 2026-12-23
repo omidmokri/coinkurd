@@ -393,6 +393,172 @@
      "تابعی که احتمال‌های کوچک را در تصمیم بزرگ‌تر از مقدار واقعی وزن می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Lottery-like stocks and skewness preference: Low returns of stocks with high maximum daily return (MAX)",
+   "dek": "Understand why stocks that have had the largest daily jumps in the past month have, on average, yielded lower returns in the following month, and how to quantify MAX, probability weighting, and transaction costs in your analysis.",
+   "sections": [
+    {
+     "h": "Context: Weekly jumps and the boom in short-dated options",
+     "t": [
+      "In the site data, NVIDIA rose 14.42% and Tesla 7.99% in one week, while their one-year change is -18.78% and -19.0%, respectively; the Russell 2000 grew 2.87% in the same week. Short and large jumps in stocks that have posted losses over a long horizon are the same pattern that the literature on \"lottery-like stocks\" examines.",
+      "Demand for lottery-like payoffs is also seen in the options market. Market makers paid nearly $3 billion for retail option order flow in the first nine months of 2026, more than double that of stock orders; the average quoted spread on options with less than a week to maturity is 12.6%, and retail investors account for more than half of the activity in 0DTE S&P 500 options.",
+      "The volume of 0DTE options reached a record 24.2 million contracts per day in the third quarter of 2026."
+     ]
+    },
+    {
+     "h": "Concept: MAX, positive skewness, and probability weighting",
+     "t": [
+      "The MAX metric is simple: the stock's highest daily return in the past month. A stock with a high MAX is like a lottery ticket; it offers a small probability of a large gain. The pricing question is whether investors pay more than fair value for this \"possibility of a jump.\"",
+      "Tversky and Kahneman's cumulative prospect theory confirms a fourfold pattern in which individuals are risk-seeking for low-probability gains. The probability weighting function, w(p), according to Prelec, is greater than the probability itself for small probabilities; meaning the slight chance of a large gain is perceived in the mind as larger than it is in reality.",
+      "Barberis and Huang brought this same mechanism to market equilibrium: unlike the expected utility model, skewness itself is a priced asset, and an asset with positive skewness can be \"overvalued\" and yield negative average excess returns.",
+      "“An app that makes trading look like a game doesn't make the game look like trading; the bill is still paid in real money.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: A gap of more than 1% monthly between MAX deciles",
+     "t": [
+      "Bali, Cakici, and Whitelaw found a significant negative relationship between the previous month's maximum daily return and future returns: the average difference in raw and risk-adjusted returns between the lowest and highest MAX deciles is more than 1% per month. This result persisted after controlling for size, book-to-market ratio, momentum, short-term reversal, liquidity, and skewness.",
+      "Kumar showed that the propensity to gamble is correlated with investment decisions: investment in lottery-like stocks is higher in regions with more favorable lottery environments, and state lotteries and lottery-like stocks attract very similar socioeconomic customers.",
+      "The conclusion of the evidence is that the negative MAX premium comes from demand behavior, not fundamental risk: buyers of skewness drive up the price and lower future returns."
+     ]
+    },
+    {
+     "h": "Analytical framework: The MAX screen in three steps",
+     "t": [
+      "For each stock, calculate the highest daily return of the past month (MAX) and, for stability, the average of the top three days.",
+      "Divide stocks into deciles each month based on MAX and compare the following month's return while controlling for size and momentum.",
+      "Before any purchase after a jump, calculate the expected value using the real probability and compare it with the probability you have in mind.",
+      "A high MAX alone is not a reason for short selling; the cost of borrowing the stock and subsequent jumps can create a large loss."
+     ]
+    },
+    {
+     "h": "Example using today's data: Calculating MAX and lottery expected value",
+     "t": [
+      "Step 1, MAX: Assume the three highest daily returns of a stock in the past month were 9.5%, 6%, and 4.2% (hypothetical). The MAX is 9.5% and the average of the top three days is 6.57%. NVIDIA's 14.42% weekly jump shows that such figures also occur in large-cap stocks.",
+      "Step 2, real expected value: Consider a lottery-like payoff with a hypothetical 5% probability for a 200% gain and 95% for a 15% loss. The expected value is -4.25%.",
+      "Step 3, subjective value with probability weighting: If the 5% probability is perceived in the mind with a weight of 10% (hypothetical), this same payoff gains a subjective value of +5.75%; the 10 percentage point difference between subjective and real value is the same \"overpricing\" that Barberis and Huang predict.",
+      "Step 4, instrument cost: To express the lottery with short-dated options, the 12.6% average spread on a hypothetical $1000 option means $126 in round-trip costs, or $63 per side. The monthly gap of more than 1% in MAX deciles, on a hypothetical $10,000 portfolio, is at least $100 per month."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The MAX effect is the cross-sectional average of decile portfolios; any single stock with a high MAX can jump again the following month. Tesla's -19.0% one-year change alongside its 7.99% weekly jump shows that the short-term and long-term paths can be completely different.",
+      "Transaction costs in lottery-like instruments are high; the 12.6% spread on weekly options eats up a large portion of any potential profit.",
+      "When you see the month's largest jump, assume the probability of its repetition is lower than what you have in mind. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "You have calculated the stock's previous month MAX.",
+    "You have assessed the expected value using real probability, not subjective probability.",
+    "You have subtracted the instrument's spread cost from the potential profit.",
+    "You have isolated the MAX effect from size and momentum."
+   ],
+   "mistakes": [
+    "Buying after the largest daily jump assuming it will repeat.",
+    "Overestimating small probabilities of large gains.",
+    "Ignoring the high spread of short-dated options.",
+    "Generalizing the decile portfolio result to a single stock."
+   ],
+   "terms": [
+    [
+     "MAX",
+     "The stock's highest daily return in the past month; the criterion for being lottery-like."
+    ],
+    [
+     "Skewness preference",
+     "The tendency to pay for payoffs with a small probability of a very large gain, even with a negative expected value."
+    ],
+    [
+     "Probability weighting",
+     "A function that weights small probabilities in a decision as larger than their actual value."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پشکەکانی شێوە تیروپشک و ئارەزووی چەمانەوە: گەڕانەوەی نزم بۆ پشکەکان بە زۆرترین گەڕانەوەی ڕۆژانەی بەرز (MAX)",
+   "dek": "تێبگە کە بۆچی ئەو پشکەکانەی لە مانگی ڕابردوودا گەورەترین بازدانی ڕۆژانەیان هەبووە، بە تێکڕا لە مانگی داهاتوودا گەڕانەوەیەکی کەمتریان هەبووە، و چۆن پێوەری MAX، کێشکردنی ئەگەر و تێچووی مامەڵە لە شیکارییەکاندا بە ژمارە بکەیت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بازدانە هەفتانەییەکان و بووژانەوەی بژاردەی کورتخایەن",
+     "t": [
+      "لە داتای سایتەکەدا، ئێنڤیدیا لە یەک هەفتەدا ١٤.٤٢٪ و تێسلا ٧.٩٩٪ بەرزبوونەوە، لە کاتێکدا گۆڕانی ساڵانەیان بە ڕیزبەندی -١٨.٧٨٪ و -١٩.٠٪-ە؛ ڕاسڵ ٢٠٠٠ لە هەمان هەفتەدا ٢.٨٧٪ گەشەی کرد. بازدانە کورت و گەورەکان لەو پشکەکانەی لە ئاسۆی درێژخایەندا زیانیان هەبووە، هەمان ئەو دیاردەیەیە کە ئەدەبیاتی «پشکە شێوە تیروپشکەکان» لێکۆڵینەوەی لەسەر دەکات.",
+      "خواست بۆ پێدانی شێوە تیروپشک لە بازاڕی بژاردەکاندا دەبینرێت. بازاڕسازەکان لە نۆ مانگی یەکەمی ٢٠٢٦ نزیکەی ٣ ملیار دۆلاریان بۆ ڕەوتی فەرمانی وردی بژاردەکان خەرج کرد، کە زیاترە لە دوو هێندەی فەرمانی پشکەکان؛ تێکڕای جیاوازی نرخ (سپرید) لە بژاردەکان بە ماوەی کەمتر لە یەک هەفتە ١٢.٦٪-ە و وەبەرهێنەرانی ورد زیاتر لە نیوەی چالاکیی بژاردە سفر-ڕۆژەکانی S&P 500 پێکدەهێنن.",
+      "قەبارەی بژاردە سفر-ڕۆژەکان لە وەرزی سێیەمی ٢٠٢٦ گەیشتە ڕیکۆردی ٢٤.٢ ملیۆن گرێبەست لە ڕۆژێکدا."
+     ]
+    },
+    {
+     "h": "چەمک: MAX، چەمانەوەی ئەرێنی و کێشکردنی ئەگەر",
+     "t": [
+      "پێوەری MAX سادەیە: زۆرترین گەڕانەوەی ڕۆژانەی پشکەکە لە مانگی ڕابردوودا. پشکێک بە MAX-ی بەرز وەک بلیتی تیروپشک وایە؛ ئەگەرێکی کەم بۆ قازانجێکی گەورە پێشکەش دەکات. پرسیاری نرخاندن ئەوەیە کە ئایا وەبەرهێنەران بۆ ئەم «ئەگەری بازدانە» زیاتر لە بەهای دادپەروەرانە پارە دەدەن.",
+      "تیۆری تێکڕای پێشبینی Tversky و Kahneman ئەو دیاردە چوارینەیە پشتڕاست دەکاتەوە کە تێیدا تاکەکان بۆ قازانجە ئەگەر-کەمەکان مەترسی-خواز دەبن. فانکشنی کێشکردنی ئەگەر، واتە w(p)، بە گوتەی Prelec بۆ ئەگەرە بچووکەکان گەورەترە لە خودی ئەگەرەکە؛ واتە شانسێکی کەم بۆ قازانجێکی گەورە، لە مێشکدا گەورەتر لە ڕاستییەکە دەبینرێت.",
+      "Barberis و Huang هەمان میکانیزمیان بۆ هاوسەنگی بازاڕ برد: پێچەوانەی مۆدێلی سوودی چاوەڕوانکراو، چەمانەوە خۆی دەبێتە پارچەیەک بۆ نرخاندن و پارچەیەک بە چەمانەوەی ئەرێنی دەکرێت «گرانتر لە بەها» بێت و گەڕانەوەی زیادەی تێکڕای نەرێنی بدات.",
+      "«ئەپێک کە مامەڵە لە یاری دەچوێنێت، یاری لە مامەڵە ناچوێنێت؛ پسوولەکە هێشتا بە پارەی ڕاستەقینە دەدرێت.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: جیاوازی زیاتر لە ١٪ مانگانە لە نێوان دەیەکانی MAX",
+     "t": [
+      "Bali، Cakici و Whitelaw پەیوەندییەکی نەرێنی و واتادار لە نێوان زۆرترین گەڕانەوەی ڕۆژانەی مانگی ڕابردوو و گەڕانەوەی داهاتوو دۆزییەوە: تێکڕای جیاوازی گەڕانەوەی خاو و ڕێکخراو بەپێی مەترسی لە نێوان کەمترین و زۆرترین دەیەی MAX زیاتر لە ١٪-ە لە مانگێکدا. ئەم ئەنجامە دوای کۆنتڕۆڵکردنی قەبارە، ڕێژەی بەهای دەفتەری بۆ بازاڕ، مۆمێنتەم، گەڕانەوەی کورتخایەن، شلێتی و چەمانەوە بەردەوام مایەوە.",
+      "Kumar نیشانی دا ئارەزووی قومارکردن لەگەڵ بڕیارەکانی وەبەرهێناندا پەیوەندیدارە: وەبەرهێنان لە پشکە شێوە تیروپشکەکان لەو ناوچانەی ژینگەی تیروپشکی گونجاوتر هەیە زیاترە و تیروپشکی حکومی و پشکە شێوە تیروپشکەکان کڕیاری کۆمەڵایەتی-ئابووری زۆر هاوشێوە ڕادەکێشن.",
+      "کۆتاییهێنان بە بەڵگەکان ئەوەیە کە پاداشتی نەرێنی MAX لە ڕەفتاری خواستەوە دێت، نەک لە مەترسی بنەڕەتی: کڕیارانی چەمانەوە، نرخ بەرز دەکەنەوە و گەڕانەوەی داهاتوو دادەبەزێنن."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پاڵاوتنی MAX لە سێ هەنگاودا",
+     "t": [
+      "بۆ هەر پشکێک، زۆرترین گەڕانەوەی ڕۆژانەی مانگی ڕابردوو (MAX) و بۆ جێگیری، تێکڕای سێ ڕۆژی بەرزتر هەژمار بکە.",
+      "پشکەکان لە هەر مانگێکدا بەپێی MAX دابەش بکە بۆ دەیە و گەڕانەوەی مانگی داهاتوو بە کۆنتڕۆڵکردنی قەبارە و مۆمێنتەم بەراورد بکە.",
+      "پێش هەر کڕینێک دوای بازدان، بەهای چاوەڕوانکراو بە ئەگەری ڕاستەقینە هەژمار بکە و بەو ئەگەرەی لە مێشکتدا هەیە بەراوردی بکە.",
+      "MAX-ی بەرز بە تەنیا هۆکاری فرۆشتنی قەرز (short selling) نییە؛ تێچووی قەرزی پشک و بازدانەکانی داهاتوو دەتوانن زیانی گەورە دروست بکەن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: هەژمارکردنی MAX و بەهای چاوەڕوانکراوی تیروپشک",
+     "t": [
+      "هەنگاوی ١، MAX: گریمانە بکە سێ بەرزترین گەڕانەوەی ڕۆژانەی پشکێک لە مانگی ڕابردوودا ٩.٥، ٦ و ٤.٢٪ بووە (گریمانەیی). MAX یەکسانە بە ٩.٥٪ و تێکڕای سێ ڕۆژی باشتر ٦.٥٧٪-ە. بازدانی هەفتانەی ١٤.٤٢٪-ی ئێنڤیدیا نیشان دەدات کە ئەم ژمارانە لە پشکە گەورەکانیشدا ڕوودەدەن.",
+      "هەنگاوی ٢، بەهای چاوەڕوانکراوی ڕاستەقینە: پێدانی شێوە تیروپشک بە ئەگەری گریمانەیی ٥٪ بۆ ٢٠٠٪ قازانج و ٩٥٪ بۆ ١٥٪ زیان لەبەرچاو بگرە. بەهای چاوەڕوانکراو -٤.٢٥٪-ە.",
+      "هەنگاوی ٣، بەهای زەینی بە کێشکردنی ئەگەر: ئەگەر ئەگەری ٥٪ لە مێشکدا بە کێشی ١٠٪ (گریمانەیی) ببینرێت، هەمان پێدان بەهای زەینی +٥.٧٥٪ بەدەست دەهێنێت؛ جیاوازی ١٠ خاڵی سەدی لە نێوان بەهای زەینی و ڕاستەقینە هەمان ئەو «نرخی زیادەیە» کە Barberis و Huang پێشبینی دەکەن.",
+      "هەنگاوی ٤، تێچووی ئامراز: بۆ دەربڕینی تیروپشک بە بژاردەی کورتخایەن، سپریدی تێکڕای ١٢.٦٪ لەسەر مافی بژاردەی گریمانەیی ١٠٠٠ دۆلاری واتە ١٢٦ دۆلار تێچووی چوون و هاتن، یان ٦٣ دۆلار لە هەر لایەک. جیاوازی زیاتر لە ١٪-ی مانگانەی دەیەکانی MAX، لەسەر سەبەتەی گریمانەیی ١٠٠٠٠ دۆلاری، بەلایەنی کەمەوە ١٠٠ دۆلارە لە مانگێکدا."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان دوور بکەویتەوە",
+     "t": [
+      "کاریگەری MAX تێکڕای بڕینی سەبەتە دەیەییەکانە؛ هەر پشکێکی تاک بە MAX-ی بەرز دەکرێت مانگی داهاتوویش باز بدات. گۆڕانی ساڵانەی -١٩.٠٪-ی تێسلا لەگەڵ بازدانی هەفتانەی ٧.٩٩٪-ی نیشان دەدات کە ڕێڕەوی کورتخایەن و درێژخایەن دەکرێت بە تەواوی جیاواز بێت.",
+      "تێچووی مامەڵە لە ئامرازە شێوە تیروپشکەکاندا زۆرە؛ سپریدی ١٢.٦٪-ی بژاردە هەفتانەییەکان بەشێکی گەورەی هەر قازانجێکی ئەگەری دەخوات.",
+      "کاتێک گەورەترین بازدانی مانگ دەبینیت، ئەگەری دووبارەبوونەوەی بە کەمتر لەوەی لە مێشکتدا هەیە گریمانە بکە. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "MAX-ی مانگی ڕابردووی پشکەکەت هەژمار کردووە.",
+    "بەهای چاوەڕوانکراوت بە ئەگەری ڕاستەقینە، نەک ئەگەری زەینی، پێوانە کردووە.",
+    "تێچووی سپریدی ئامرازەکەت لە قازانجی ئەگەری کەم کردووەتەوە.",
+    "کاریگەری MAX-ت لە قەبارە و مۆمێنتەم جیا کردووەتەوە."
+   ],
+   "mistakes": [
+    "کڕین دوای گەورەترین بازدانی ڕۆژانە بە گریمانەی دووبارەبوونەوەی.",
+    "بە گەورە بینینی ئەگەرە بچووکەکانی قازانجی گەورە.",
+    "پشتگوێخستنی سپریدی بەرزی بژاردە کورتخایەنەکان.",
+    "گشتاندنی ئەنجامی سەبەتەی دەیەیی بۆ پشکێک."
+   ],
+   "terms": [
+    [
+     "MAX",
+     "زۆرترین گەڕانەوەی ڕۆژانەی پشک لە مانگی ڕابردوودا؛ پێوەری شێوە تیروپشک بوون."
+    ],
+    [
+     "Skewness preference",
+     "ئارەزووی پێدانی ئەو پارانەی ئەگەری کەمی قازانجی زۆر گەورەیان هەیە، تەنانەت بە بەهای چاوەڕوانکراوی نەرێنی."
+    ],
+    [
+     "Probability weighting",
+     "فانکشنێک کە ئەگەرە بچووکەکان لە بڕیاردا گەورەتر لە بڕی ڕاستەقینەیان کێش دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2089,5 +2255,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:16:17+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:16:22+00:00"
+  }
  }
 }

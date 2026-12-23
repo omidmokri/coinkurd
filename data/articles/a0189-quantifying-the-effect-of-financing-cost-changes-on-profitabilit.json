@@ -439,6 +439,174 @@
      "ریسک جایگزین‌شدن بدهی سررسیدشده با بدهی جدید در نرخ بالاتر یا شرایط سخت‌تر."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the Impact of Financing Cost Changes on Profitability",
+   "dek": "An educational guide on quantifying the transmission of interest rate hikes and debt refinancing costs to pre-tax profit, net income, and interest coverage, using the Degree of Financial Leverage (DFL) and a step-by-step example following the December 2026 rate hike.",
+   "sections": [
+    {
+     "h": "Context: Rate Hikes and the Debt Maturity Wall",
+     "t": [
+      "On December 9, 2026, the Federal Reserve raised the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent, emphasizing that inflation remains elevated. The 10-year Treasury yield closed at 5.02 percent on December 21.",
+      "Recent estimates indicate that new bonds are priced approximately 100 basis points higher than the debt being refinanced, and the maturity of non-financial speculative-grade debt from 2027 to 2028 has more than doubled to $588 billion. In the U.S., approximately $4.3 trillion in non-financial corporate bonds will mature between 2027 and 2031.",
+      "In the equity market, the Russell 2000, which represents smaller companies more dependent on bank debt, is trailing the S&P 500 by 0.99 percentage points, with a one-year return of 7.49 percent versus 8.48 percent."
+     ]
+    },
+    {
+     "h": "Concept: Financial Leverage and the Transmission of Debt Costs to Profit",
+     "t": [
+      "Financing costs impact profitability through two channels: the flow channel, i.e., the interest expense on floating-rate debt that adjusts immediately with every policy rate change, and the refinancing channel, i.e., fixed-rate debt that is replaced at maturity with a new rate.",
+      "The key metric is the Degree of Financial Leverage (DFL): Operating Profit (EBIT) divided by pre-tax profit (EBIT minus interest expense). The larger the DFL, the greater the percentage change in net income for any given percentage change in operating profit or interest expense. The interest coverage ratio (EBIT to interest expense) also indicates the firm's margin of safety.",
+      "Financial leverage compounds operating leverage: Novy-Marx (2011) in the Review of Finance showed that operating leverage predicts the cross-section of stock returns; a firm with both high fixed operating costs and heavy debt has a dual sensitivity to the rate cycle."
+     ]
+    },
+    {
+     "h": "Research Evidence: The Floating-Rate Channel and Small Firm Vulnerability",
+     "t": [
+      "Ippolito, Ozdagli, and Perez-Orive (2018) in the Journal of Monetary Economics showed that most bank loans have floating rates that are mechanically tied to the policy rate; firms more dependent on these loans show greater sensitivity in stock prices, cash holdings, inventory, and investment, and this channel is at least as important as the new lending channel.",
+      "Gertler and Gilchrist (1994) in the Quarterly Journal of Economics found that following monetary tightening, small firms account for a disproportionate share of the decline in the manufacturing sector and reduce their inventories more rapidly.",
+      "The Federal Reserve's October 2026 Senior Loan Officer Opinion Survey shows the same gap: commercial lending standards for large and medium-sized firms remained largely unchanged, but tightened for small firms."
+     ]
+    },
+    {
+     "h": "Analytical Framework: A Four-Step Rate Sensitivity Test",
+     "t": [
+      "Disaggregate the debt composition: the share of floating-rate debt, fixed-rate debt, and the maturity schedule for each section from the financial statement notes.",
+      "For floating-rate debt, apply the policy rate change directly to the current year's interest expense; for fixed-rate debt, replace only the portion maturing within the analysis horizon with the new refinancing rate.",
+      "Read the refinancing rate spread from the market: current estimates suggest an increase of about 100 basis points for debt being refinanced, but for CCC-rated bonds, the coupon may nearly double.",
+      "Measure the impact on three outputs: pre-tax profit, net income, and the interest coverage ratio; and compare the new DFL with the previous one."
+     ]
+    },
+    {
+     "h": "Example Using Current Data: Refinancing from 2% to 10%",
+     "t": [
+      "Market reports remind us that borrowers who appeared healthy with a 2 percent financing cost look significantly more leveraged when refinancing near 10 percent. Consider a hypothetical company with $1000 million in revenue, a 12 percent operating margin, $600 million in debt, and a 21 percent tax rate.",
+      "Step 1, Pre-Scenario: Operating profit is $120 million, interest expense at a 2 percent rate is $12 million, and pre-tax profit is $108 million. The interest coverage is 10x and the DFL is 1.11.",
+      "Step 2, Post-Refinancing at 10%: Interest expense becomes $60 million and pre-tax profit becomes $60 million; this represents a 44.44 percent drop in pre-tax profit, while operating profit remains constant. Interest coverage reaches 2x and DFL reaches 2.00.",
+      "Step 3, Net Income: With a 21 percent tax rate, net income drops from $85.32 to $47.40 million; a decline of 44.44 percent. Now assume operating profit decreases by 10 percent: in the old structure, pre-tax profit falls by 11.11 percent, and in the new structure by 20.00 percent; this is the multiplicative effect of DFL.",
+      "Step 4, Milder Scenario: If only 100 basis points are added to the total debt rate, interest expense rises by $6 million and pre-tax profit decreases by 5.56 percent. If 40 percent of the debt (hypothetically) is floating, the current month's 1/4 percentage point increase alone adds $0.6 million in annual costs."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Applying the new rate to the entire debt instead of the maturing portion exaggerates the impact; ignoring floating-rate debt underestimates the short-term impact. Interest rate hedging (swaps) can also alter both.",
+      "Operating profit does not remain constant: the same tightening that raises interest expense also slows demand; evidence regarding small firms shows these two effects arrive simultaneously.",
+      "The numbers are hypothetical and chosen to illustrate the mechanism; every company has its own debt structure, hedging, and pricing power. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have separated the floating and fixed debt shares from the financial notes.",
+    "I have identified the debt maturity table within the analysis horizon.",
+    "I have estimated the refinancing rate from the market for similarly rated bonds, not from the historical rate.",
+    "I have compared the DFL and interest coverage ratio before and after the scenario.",
+    "I have also incorporated the simultaneous effect of tightening on operating profit into the scenario."
+   ],
+   "mistakes": [
+    "Using the average historical debt rate instead of the marginal refinancing rate.",
+    "Ignoring interest rate swap contracts when evaluating floating-rate debt.",
+    "Assuming operating profit remains constant in a rate-hike scenario.",
+    "Comparing small and large firms without considering the difference in their access to credit."
+   ],
+   "terms": [
+    [
+     "Degree of Financial Leverage (DFL)",
+     "The ratio of operating profit to pre-tax profit; the multiplier for the effect of operating profit changes on shareholder earnings."
+    ],
+    [
+     "Interest Coverage Ratio",
+     "The ratio of operating profit to interest expense; a measure of the firm's ability to pay interest."
+    ],
+    [
+     "Refinancing Risk",
+     "The risk of maturing debt being replaced with new debt at a higher rate or under stricter conditions."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمکردنەوەی کاریگەری گۆڕانکارییەکانی تێچووی دابینکردنی دارایی لەسەر قازانج",
+   "dek": "فێرکاریی کەمکردنەوەی گواستنەوەی بەرزبوونەوەی ڕێژەی سوود و تێچووی دووبارە دابینکردنی قەرز بۆ سەر قازانجی پێش باج، قازانجی پاک و داپۆشینی سوود، بە بەکارهێنانی پلەی قەرزداری (Leverage) و نموونەی هەنگاو بە هەنگاو دوای بەرزبوونەوەی ڕێژەی سوود لە کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بەرزبوونەوەی ڕێژەی سوود و دیواری کاتی پێگەیشتنی قەرزەکان",
+     "t": [
+      "بانکی ناوەندی ئەمریکا (فیدراڵ ڕیزێڤ) لە 9ی کانوونی یەکەمی 2026 مەودای ئامانجی ڕێژەی سوودی فیدراڵی بە 1/4ی یەکەی سەدی بەرزکردەوە بۆ 4 بۆ 4-1/4 لەسەد و جەختی کردەوە کە هەڵاوسان هێشتا بەرزە. قازانجی قەرزە درێژخایەنەکانی 10 ساڵە لە 21ی کانوونی یەکەم لەسەر 5.02 لەسەد داخرا.",
+      "خەمڵاندنە نوێیەکان نیشان دەدەن کە قەرزە نوێیەکان نزیکەی 100 خاڵی بنەڕەتی گرانتر لەو قەرزانە نرخاندنیان بۆ دەکرێت کە لە قۆناغی دووبارە دابینکردنەوەدان و کاتی پێگەیشتنی قەرزە نادارییەکان لەگەڵ پلەی سفتەبازی لە 2027 تا 2028 زیاتر لە دوو هێندە بووە و دەگاتە 588 ملیار دۆلار. لە ئەمریکاش نزیکەی 4.3 تریلیۆن دۆلار قەرزی کۆمپانیا نادارییەکان لە نێوان 2027 و 2031 کاتی پێگەیشتنیانە.",
+      "لە بازاڕی پشکدا، راسل 2000 کە نوێنەرایەتی کۆمپانیا بچووکەکان و ئەوانەی زیاتر بە قەرزی بانکییەوە بەستراونەتەوە دەکات، بە 7.49 لەسەد قازانجی ساڵانە لە S&P 500 بە 8.48 لەسەد دواکەوتووە؛ جیاوازییەک یەکسان بە 0.99 یەکەی سەدی."
+     ]
+    },
+    {
+     "h": "چەمک: قەرزداری (Leverage) و گواستنەوەی تێچووی قەرز بۆ سەر قازانج",
+     "t": [
+      "تێچووی دابینکردنی دارایی لە دوو ڕێگاوە دەگاتە سەر قازانج: ڕێگای جەریان، واتە تێچووی سوودی قەرزی گۆڕاو کە لەگەڵ هەر گۆڕانکارییەکی ڕێژەی سیاسەتی دراویی دەستبەجێ دەگونجێت، و ڕێگای دووبارە دابینکردنەوە، واتە قەرزی خاوەن ڕێژەی جێگیر کە لە کاتی پێگەیشتندا بە ڕێژەی نوێ جێگەی دەگیرێتەوە.",
+      "پێوەرە سەرەکییەکە، پلەی قەرزداری (DFL)ە: قازانجی کارگێڕی (EBIT) دابەش بە قازانجی پێش باج (EBIT کەمکردنەوەی تێچووی سوود). هەرچەند DFL گەورەتر بێت، هەر سەدەیەک گۆڕانکاری لە قازانجی کارگێڕی یان تێچووی سوود، گۆڕانکارییەکی سەدی گەورەتر لە قازانجی پاکدا دروست دەکات. ڕێژەی داپۆشینی سوود (EBIT بۆ تێچووی سوود)یش سنووری سەلامەتی کۆمپانیاکە نیشان دەدات.",
+      "قەرزداری دارایی لەسەر قەرزداری کارگێڕی دادەنیشێت: نووی‌مارکس (2011) لە Review of Finance نیشانی دا کە قەرزداری کارگێڕی قازانجی پشکەکان پێشبینی دەکات؛ کۆمپانیایەک کە هەم تێچووی جێگیری کارگێڕیی بەرزی هەیە و هەم قەرزی زۆری هەیە، هەستیاریی دووقاتی بەرامبەر سووڕی ڕێژەی سوود هەیە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: ڕێگای ڕێژەی گۆڕاو و لاوازیی کۆمپانیا بچووکەکان",
+     "t": [
+      "ئیپۆلیتۆ، ئەزداغلی و پێرێز ئۆریۆ (2018) لە Journal of Monetary Economics نیشانیان دا زۆربەی قەرزە بانکییەکان ڕێژەی گۆڕاویان هەیە کە بە شێوەیەکی میکانیکی بە ڕێژەی سیاسەتی دراوییەوە بەستراونەتەوە؛ ئەو کۆمپانیایانەی زیاتر بەم قەرزانەوە بەستراونەتەوە، هەستیاریی زیاتر لە نرخی پشک، پاراستنی نەختینە، کۆگاکان و وەبەرهێنان نیشان دەدەن و ئەم ڕێگایە لانیکەم بە ئەندازەی ڕێگای قەرزدانی نوێ گرنگە.",
+      "گرتلەر و گیلکریست (1994) لە Quarterly Journal of Economics بۆیان دەرکەوت دوای گرژبوونی دراویی، کۆمپانیا بچووکەکان پشکی نایەکسانیان لە دابەزینی بەشی بەرهەمهێناندا هەیە و خێراتر کۆگاکانیان کەم دەکەنەوە.",
+      "ڕاپرسیی کانوونی یەکەمی 2026ی فیدراڵ ڕیزێڤ لە بەڕێوەبەرانی قەرزی بانکەکان هەمان جیاوازی نیشان دەدات: ستانداردەکانی قەرزی بازرگانی بۆ کۆمپانیا گەورە و مامناوەندەکان نزیکەی بێ گۆڕان مایەوە، بەڵام بۆ کۆمپانیا بچووکەکان سەختتر بوو."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: تاقیکردنەوەی هەستیاریی قازانج بەرامبەر ڕێژەی سوود لە چوار هەنگاودا",
+     "t": [
+      "پێکهاتەی قەرزەکە جیا بکەرەوە: پشکی قەرزی گۆڕاو، پشکی قەرزی جێگیر و خشتەی پێگەیشتنی هەر بەشێک لە تێبینییەکانی ڕاپۆرتە داراییەکان.",
+      "بۆ قەرزی گۆڕاو، گۆڕانکاریی ڕێژەی سیاسەتی دراویی ڕاستەوخۆ لە تێچووی سوودی ساڵی ئێستادا جێبەجێ بکە؛ بۆ قەرزی جێگیر، تەنها ئەو بەشەی کە لە ئاسۆی شیکاریدا پێدەگات بە ڕێژەی دووبارە دابینکردنەوەی نوێ جێگەی بگرەوە.",
+      "جیاوازیی ڕێژەی دووبارە دابینکردنەوە لە بازاڕەوە بخوێنەرەوە: خەمڵاندنە ئێستاییەکان نزیکەی 100 خاڵی بنەڕەتی بەرزبوونەوە بۆ قەرزی لە قۆناغی دووبارە دابینکردنەوەدا نیشان دەدەن، بەڵام بۆ قەرزەکانی CCC ڕەنگە کوپۆنەکە نزیکەی دوو هێندە ببێت.",
+      "کاریگەرییەکە لەسەر سێ دەرەنجام بپێوە: قازانجی پێش باج، قازانجی پاک و ڕێژەی داپۆشینی سوود؛ و DFLی نوێ لەگەڵ پێشوو بەراورد بکە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: دووبارە دابینکردنەوە لە 2 بۆ 10 لەسەد",
+     "t": [
+      "ڕاپۆرتی بازاڕ بیر دەخاتەوە ئەو قەرزوەرگرانەی کە بە تێچووی دابینکردنی 2 لەسەد تەندروست دەردەکەوتن، بە دووبارە دابینکردنەوەی نزیک بە 10 لەسەد زۆر قەرزدارتر دەردەکەون. کۆمپانیایەکی خەیاڵی بە داهاتی 1000 ملیۆن دۆلار، حاشییەی کارگێڕیی 12 لەسەد، قەرزی 600 ملیۆن دۆلار و ڕێژەی باجی 21 لەسەد لەبەرچاو بگرە.",
+      "هەنگاوی 1، دۆخی پێشوو: قازانجی کارگێڕی 120 ملیۆن دۆلار، تێچووی سوود بە ڕێژەی 2 لەسەد یەکسان بە 12 ملیۆن دۆلار و قازانجی پێش باج 108 ملیۆن دۆلارە. داپۆشینی سوود 10 هێندە و DFL یەکسان بە 1.11یە.",
+      "هەنگاوی 2، دۆخی دوای دووبارە دابینکردنەوە بە 10 لەسەد: تێچووی سوود دەبێتە 60 ملیۆن دۆلار و قازانجی پێش باج دەبێتە 60 ملیۆن دۆلار؛ واتە دابەزینی 44.44 لەسەدیی قازانجی پێش باج، لە کاتێکدا قازانجی کارگێڕی جێگیر ماوەتەوە. داپۆشینی سوود دەگاتە 2 هێندە و DFL دەگاتە 2.00.",
+      "هەنگاوی 3، قازانجی پاک: بە باجی 21 لەسەد، قازانجی پاک لە 85.32 بۆ 47.40 ملیۆن دۆلار دەگات؛ دابەزینێک یەکسان بە 44.44 لەسەد. ئێستا گریمانە بکە قازانجی کارگێڕی 10 لەسەد کەم ببێتەوە: لە پێکهاتەی کۆندا قازانجی پێش باج 11.11 لەسەد و لە پێکهاتەی نوێدا 20.00 لەسەد دادەبەزێت؛ ئەمە هەمان کاریگەریی لێکدەرەوەی DFLە.",
+      "هەنگاوی 4، سیناریۆی نەرمتر: ئەگەر تەنها 100 خاڵی بنەڕەتی بۆ ڕێژەی کۆی قەرز زیاد بکرێت، تێچووی سوود 6 ملیۆن دۆلار بەرز دەبێتەوە و قازانجی پێش باج 5.56 لەسەد کەم دەبێتەوە. ئەگەر 40 لەسەدی قەرز (گریمانەیی) گۆڕاو بێت، بەرزبوونەوەی 1/4ی یەکەی سەدیی ئەم مانگە بە تەنیا 0.6 ملیۆن دۆلار تێچووی ساڵانە زیاد دەکات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "جێبەجێکردنی ڕێژەی نوێ بۆ کۆی قەرز لە جیاتی بەشی پێگەیشتوو، کاریگەرییەکە گەورە دەکات؛ و پشتگوێخستنی قەرزی گۆڕاو، کاریگەریی کورتخایەن بچووک دەکاتەوە. داپۆشینی مەترسیی ڕێژە (سواپ)یش دەتوانێت هەردووکیان بگۆڕێت.",
+      "قازانجی کارگێڕی جێگیر نامێنێتەوە: هەمان گرژبوون کە تێچووی سوود بەرز دەکاتەوە، خواستیش خاو دەکاتەوە؛ بەڵگەکان لەسەر کۆمپانیا بچووکەکان نیشان دەدەن ئەم دوو کاریگەرییە پێکەوە دەگەن.",
+      "ژمارەکانی نموونەکە خەیاڵین و بۆ نیشاندانی میکانیزمەکە هەڵبژێردراون؛ هەر کۆمپانیایەک پێکهاتەی قەرز، داپۆشینی مەترسی و هێزی نرخاندنی خۆی هەیە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پشکی قەرزی گۆڕاو و جێگیرم لە تێبینییە داراییەکان جیا کردووەتەوە.",
+    "خشتەی پێگەیشتنی قەرز لە ئاسۆی شیکاریدا دیاری کردووە.",
+    "ڕێژەی دووبارە دابینکردنەوەم لە بازاڕی قەرزی هاوپێگە خەمڵاندووە، نەک لە ڕێژەی مێژوویی.",
+    "DFL و ڕێژەی داپۆشینی سوودم پێش و دوای سیناریۆکە بەراورد کردووە.",
+    "کاریگەریی هاوکاتی گرژبوون لەسەر قازانجی کارگێڕیشم خستووەتە ناو سیناریۆکەوە."
+   ],
+   "mistakes": [
+    "بەکارهێنانی تێکڕای ڕێژەی مێژوویی قەرز لە جیاتی ڕێژەی کۆتایی دووبارە دابینکردنەوە.",
+    "پشتگوێخستنی گرێبەستەکانی سواپی ڕێژەی سوود لە هەڵسەنگاندنی قەرزی گۆڕاودا.",
+    "جێگیر گریمانەکردنی قازانجی کارگێڕی لە سیناریۆی بەرزبوونەوەی ڕێژەی سووددا.",
+    "بەراوردکردنی کۆمپانیا بچووک و گەورەکان بەبێ سەرنجدان بە جیاوازیی دەستڕاگەیشتنیان بە قەرز."
+   ],
+   "terms": [
+    [
+     "Degree of Financial Leverage (DFL)",
+     "ڕێژەی قازانجی کارگێڕی بۆ قازانجی پێش باج؛ هاوکۆلکەی توندکردنی کاریگەریی گۆڕانی قازانجی کارگێڕی لەسەر قازانجی خاوەن پشکەکان."
+    ],
+    [
+     "Interest Coverage Ratio",
+     "ڕێژەی قازانجی کارگێڕی بۆ تێچووی سوود؛ پێوەری توانای کۆمپانیا لە پێدانی سوود."
+    ],
+    [
+     "Refinancing Risk",
+     "مەترسیی جێگرتنەوەی قەرزی پێگەیشتوو بە قەرزی نوێ لە ڕێژەی بەرزتر یان مەرجی سەختتر."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2155,5 +2323,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:17:42+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:17:46+00:00"
+  }
  }
 }

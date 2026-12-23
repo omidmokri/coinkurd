@@ -461,6 +461,180 @@
      "افقی که در چارچوب بازل فرض می‌شود برای خروج از یک عامل ریسک بدون اختلال در بازار لازم است."
     ]
    ]
+  },
+  "en": {
+   "title": "Exit Liquidity Risk: Time required to close a position during stress days",
+   "dek": "Learn how to quantify the \"exit time\" of a position using the ratio of position size to tradable volume, participation rate cap, and price impact model, and why this time multiplies during stress days and year-end holidays.",
+   "sections": [
+    {
+     "h": "Context: Prices have calmed, market depth has not",
+     "t": [
+      "The S&P 500 index closed at 7349.16 points in the latest site update, rising 5.22% in one week; the VIX volatility index reached 17.0, with a one-month change of −52.63%. A superficial look at these two numbers suggests the market has returned to normal.",
+      "However, price tranquility is not synonymous with liquidity abundance. A Goldman Sachs note in November estimated the top-of-book depth for S&P futures at only $1.5 million, compared to a long-term average of $13 to $18 million; this research considers any figure below $7 million a sign of stress, where in such conditions, average orders would move prices by 0.4% to 0.6%.",
+      "On the leverage side, Margin Debt decreased by $87.6 billion in November alone, the largest monthly dollar drop in FINRA records; and during holiday weeks, bid-ask spreads widen and market order slippage increases. This means that precisely when exit pressure is highest, the market's absorption capacity is lowest.",
+      "Bitcoin also had a one-month change of −21.6% with a close of 48033.77 Tether; a market whose depth is significantly thinner during weekend hours than on business days."
+     ]
+    },
+    {
+     "h": "Concept: Exit time is a risk variable, not a fixed assumption",
+     "t": [
+      "Exit Liquidity Risk refers to the uncertainty regarding how long it takes to fully close a position and the cost incurred during this period. Its simplest metric is \"days to liquidate\": position size divided by the product of daily tradable volume and the Participation Rate, which is the share of market volume a trader accepts without moving the price excessively.",
+      "The Basel framework for market risk has formalized this logic: instead of a fixed horizon, a \"liquidity horizon\" is defined for each risk factor; for example, 10 days for large-cap stocks, 20 days for small-cap stocks and major currency pairs, and 60 days for other types of stocks, with Expected Shortfall measured at the 97.5% one-sided percentile.",
+      "The key point is that the denominator of the fraction is not constant. Bangia et al. showed that spread uncertainty can be incorporated directly into Value at Risk (VaR) models, and ignoring it underestimates market risk in emerging markets by 25-30%. Thus, exit time itself has a distribution, and its tail lies in stress days."
+     ]
+    },
+    {
+     "h": "Research Evidence: The cost of haste and disappearing liquidity",
+     "t": [
+      "Almgren et al., using 29,509 real orders from Citigroup trading desks, showed that the square-root model is rejected at a 95% confidence level; the fitted power of temporary cost was 0.600 and the η coefficient was estimated at 0.142. Practical implication: execution cost grows faster than the square root of the exit speed.",
+      "Amihud showed that unexpected illiquidity has a negative relationship with contemporaneous returns, and its effect is stronger in small-cap stocks; meaning when liquidity dries up, the price drops at the exact moment the seller has the greatest need to exit.",
+      "Nagel showed that liquidity provision returns are predictable with VIX and spike during periods of turbulence, identifying the main cause as the withdrawal of intermediaries who themselves face financial constraints. Simply put, on a stress day, your counterparty demands a higher risk premium for taking on the position.",
+      "Research on trading halts also shows that these halts do not calm the market, and after resumption, price stability and liquidity worsen; therefore, an exit plan that relies on a quick return to normal conditions is fragile."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three questions before taking a position",
+     "t": [
+      "How many days of volume is the position? Calculate the ratio of position size to daily tradable volume in two scenarios: a normal day, and a stress day where useful volume or order book depth reaches a fraction of the long-term average.",
+      "What is the participation cap? The participation rate simultaneously determines the exit length and the price impact cost, and these two move in opposite directions: higher participation means a shorter but more expensive exit.",
+      "How much price risk do you carry during the exit? Each extra day keeps the remaining portion of the position exposed to volatility; the Basel liquidity horizon reflects this \"time cost\" in the required capital.",
+      "“Every price is only a claim until it trades; liquidity is what turns the claim into truth, or exposes it as a lie.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Example on today's data: From the weekend Bitcoin sell-off to a hypothetical stock position",
+     "t": [
+      "Step 1, current depth: The $1.5 million depth divided by the lower bound of the long-term average, i.e., $13 million, equals 11.54%; the S&P futures market at that point did not even reach one-eighth of its normal depth.",
+      "Step 2, Bitcoin hourly capacity on the weekend: From Friday evening to Saturday morning, 592.24 Bitcoin were traded in 14 hours on the Kraken CAD market; the hourly average is 42.30 Bitcoin. Selling 10 Bitcoin with a hypothetical 10% participation cap takes 2.36 hours.",
+      "Step 3, cost of haste: In reality, 10.42 Bitcoin were sold at once; the first trade was 31000 CAD and the total average was 25505 CAD. The average price drop relative to the first trade is 17.73%, the same \"near 18%\" reported.",
+      "Step 4, exit time of a hypothetical stock position: A $30 million position, $200 million daily tradable volume, and 10% participation cap (all hypothetical) mean 1.5 days. If useful volume halves to $100 million on a stress day, the exit time reaches 3 days.",
+      "Step 5, price impact cost with the Almgren model: The implied daily volatility equals VIX divided by the square root of 252 days (15.87), which is 1.0712%. With 10% participation (0.10 to the power of 0.6 equals 0.2512), the temporary cost is 0.0382%, or about $11460. If the same position is closed within one day on a stress day, the participation is 0.30 (to the power of 0.6 equals 0.4856), the cost is 0.0739%, or $22170, and the ratio of the two costs is 1.93 times.",
+      "Step 6, time cost: In a 3-day exit, the price standard deviation is about 1.0712 times the square root of 3 (1.7321), which is 1.8554%; with a 2.33 coefficient (99% one-sided percentile), the potential loss is 4.3231% or $1.2969 million on the total position, and since the position gradually shrinks, it is approximately half of that, i.e., $0.6485 million. This number is dozens of times the savings in price impact cost; on a stress day, time is usually more expensive than haste."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Almgren coefficients were estimated from US stock orders between December 2001 and June 2003; for Bitcoin, small-cap stocks, or low-volume hours, they must be re-estimated with your own execution data, otherwise you will underestimate the cost.",
+      "High volume on a stress day is not necessarily higher absorption capacity; a large part of it is forced selling in the same direction as yours. The same unprecedented drop in margin debt shows that the exit queue can become crowded simultaneously, while top-of-book depth has reached a fraction of normal.",
+      "A narrow top-of-book spread can hide the true cost of selling; what matters is the depth at several price levels and the speed of its replenishment. Assuming return normality underestimates the fat tails of stress days; supplement these calculations with historical stress testing. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have calculated the ratio of position to daily tradable volume separately in the normal scenario and the stress scenario.",
+    "I have determined the participation rate cap before entry and know the resulting exit time.",
+    "I have compared the price impact cost of a fast exit and the price risk of a slow exit side by side.",
+    "I have looked at the book depth at several price levels, not just the top-of-book spread.",
+    "I have a separate plan for low-volume hours, weekends, and holidays."
+   ],
+   "mistakes": [
+    "Equating VIX tranquility with the return of market depth.",
+    "Calculating exit time with the average volume of normal days and forgetting stress days.",
+    "Selling a large position at once in a shallow market in the hope of a narrow spread.",
+    "Counting on a quick return of liquidity after a trading halt."
+   ],
+   "terms": [
+    [
+     "Exit Liquidity Risk",
+     "Uncertainty regarding the time and cost required to fully close a position."
+    ],
+    [
+     "Participation Rate",
+     "The share of your trades in the total market volume during order execution; the determinant of both exit length and price impact cost."
+    ],
+    [
+     "Liquidity Horizon",
+     "The horizon assumed in the Basel framework necessary for exiting a risk factor without market disruption."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مەترسیی شلێتیی دەرچوون: ئەو کاتەی پێویستە بۆ داخستنی پۆزیسیۆنێک لە ڕۆژانی گرژی و ئاڵۆزیدا",
+   "dek": "فێربە چۆن «کاتی دەرچوون» لە پۆزیسیۆنێک بە بەراوردکردنی قەبارەی پۆزیسیۆن بە قەبارەی مامەڵەی بازاڕ، سەقفی ڕێژەی بەشداریکردن و مۆدێلی کاریگەریی سەر نرخ، بە شێوەی ژمارەیی دیاری بکەیت، و بۆچی ئەم کاتە لە ڕۆژانی گرژی و پشووەکانی کۆتایی ساڵدا چەند هێندە دەبێت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: نرخەکان هێمن بوونەتەوە، بەڵام قووڵایی بازاڕ نەخێر",
+     "t": [
+      "پێوەرەی S&P 500 لە دوایین تۆماری سایتەکەدا لەسەر 7349.16 خاڵ داخرا و لە ماوەی یەک هەفتەدا 5.22٪ بەرز بووەوە؛ پێوەرەی ناجێگیریی VIX گەیشتە 17.0 و گۆڕانکاریی مانگانەکەی −52.63٪ بوو. ڕوانینێکی ڕووکەشی بۆ ئەم دوو ژمارەیە پێمان دەڵێت بازاڕ گەڕاوەتەوە بۆ دۆخی ئاسایی.",
+      "بەڵام هێمنی نرخ لەگەڵ زۆریی شلێتی (نەقدینەیی) یەک شت نین. تێبینییەکەی گۆڵدمان ساکس لە مانگی نۆڤەمبەردا قووڵایی سەرەوەی دەفتەری داواکارییەکانی گرێبەستی داهاتووی S&P ی تەنها 1.5 ملیۆن دۆلار مەزەندە کرد، بەرامبەر بە تێکڕای درێژخایەنی 13 بۆ 18 ملیۆن دۆلار؛ ئەم توێژینەوەیە هەر ژمارەیەک لە خوار 7 ملیۆن دۆلار بە نیشانەی گرژی دەزانێت و لەو دۆخەدا داواکارییە مامناوەندەکان نرخەکەیان 0.4 بۆ 0.6٪ دەجوڵاند.",
+      "لە لایەنی قەرزەوە، قەرزی هەژمارە متمانەییەکان (Margin Debt) تەنها لە مانگی نۆڤەمبەردا 87.6 ملیار دۆلار کەمی کرد کە گەورەترین دابەزینی مانگانەی دۆلارییە لە تۆمارەکانی FINRA؛ و لە هەفتەکانی پشوودا، جیاوازیی کڕین و فرۆشتن (Spread) و خلیسکانی داواکارییەکانی بازاڕ زیاتر دەبێت. واتە هەر کاتێک فشاری دەرچوون زیاتر بێت، توانای هەڵمژینی بازاڕ کەمتر دەبێت.",
+      "بیتکۆینیش بە داخستنی 48033.77 تێدەر، گۆڕانکارییەکی مانگانەی بە بڕی −21.6٪ هەبووە؛ بازاڕێک کە لە کاتژمێرەکانی کۆتایی هەفتەدا قووڵاییەکەی زۆر تەنکترە لە ڕۆژانی کارکردن."
+     ]
+    },
+    {
+     "h": "چەمک: کاتی دەرچوون گۆڕاوێکی مەترسییە، نەک گریمانەیەکی جێگیر",
+     "t": [
+      "مەترسیی شلێتیی دەرچوون (Exit Liquidity Risk) واتە نەبوونی دڵنیایی لەسەر ئەوەی داخستنی تەواوی پۆزیسیۆنێک چەند کاتی دەوێت و لەم ماوەیەدا چ تێچوویەک دروست دەکات. سادەترین پێوەرەکەی «ڕۆژانی پێویست بۆ شلێتی»یە: قەبارەی پۆزیسیۆن دابەش بە ئەنجامی لێکدانی قەبارەی ڕۆژانەی مامەڵەکراو لە ڕێژەی بەشداریکردن (Participation Rate)، واتە ئەو بەشەی قەبارەی بازاڕ کە مامەڵەکار قبووڵی دەکات بەبێ ئەوەی نرخەکە زیاتر لە پێویست بجوڵێنێت.",
+      "چوارچێوەی بازڵ بۆ مەترسیی بازاڕ هەر ئەم لۆژیکەی فەرمی کردووە: لە جیاتی ئاسۆیەکی جێگیر، بۆ هەر هۆکارێکی مەترسی «ئاسۆی شلێتی» پێناسە دەکرێت؛ بۆ نموونە 10 ڕۆژ بۆ نرخی پشکە گەورەکان، 20 ڕۆژ بۆ پشکە بچووکەکان و جووتە دراوە گشتییەکان و 60 ڕۆژ بۆ جۆرەکانی تری پشک، و دابەزینی چاوەڕوانکراو (Expected Shortfall) لە سەدەی 97.5 ی یەک لایەنە دەپێورێت.",
+      "خاڵی سەرەکی ئەوەیە کە مەخرجەکەی کەرتەکە جێگیر نییە. بانگیا و هاوکارانی نیشانیان دا کە نەبوونی دڵنیایی لە سپرێد دەکرێت ڕاستەوخۆ لە مۆدێلەکانی بەهای بەر مەترسی (VaR) جێگیر بکرێت و پشتگوێخستنی، مەترسیی بازاڕ لە بازاڕە تازەپێگەیشتووەکاندا تا 25-30٪ کەمتر لە ڕاستی نیشان دەدات. کەواتە کاتی دەرچوون خۆی دابەشکارییەکی هەیە و کۆتاییەکەی لە ڕۆژانی گرژیدایە."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: تێچووی پەلەکردن و ونبوونی شلێتی",
+     "t": [
+      "ئالمگرێن و هاوکارانی بە 29509 داواکاریی ڕاستەقینەی مێزەکانی مامەڵەی سیتی گرووپ نیشانیان دا مۆدێلی ڕەگی دووجا لە ئاستی متمانەی 95٪ ڕەت دەکرێتەوە؛ توانای ڕێکخراوی تێچووی کاتی 0.600 بوو و هاوکۆلکەی η بە 0.142 مەزەندە کرا. واتای پراکتیکی: تێچووی جێبەجێکردن بە زیادبوونی خێرایی دەرچوون خێراتر لە ڕەگی دووجاکەی گەشە دەکات.",
+      "ئامیهود نیشانی دا نەبوونی شلێتیی پێشبینینەکراو پەیوەندییەکی نەرێنی لەگەڵ قازانجی هاوکات هەیە و کاریگەرییەکەی لە پشکە بچووکەکاندا بەهێزترە؛ واتە کاتێک شلێتی وشک دەبێت، نرخ هەر لەو ساتەدا دادەبەزێت کە فرۆشیار زۆرترین پێویستی بە دەرچوون هەیە.",
+      "ناگڵ نیشانی دا قازانجی دابینکردنی شلێتی بە VIX پێشبینی دەکرێت و لە قۆناغەکانی ئاڵۆزیدا باز دەدات و هۆکاری سەرەکییەکەی دەگەڕێنێتەوە بۆ پاشەکشەی ئەو نێوەندگیریانەی کە خۆیان ڕووبەڕووی سنوورداریی دارایی بوونەتەوە. بە زمانی سادە، لە ڕۆژی گرژیدا لایەنی بەرامبەرت بۆ وەرگرتنی پۆزیسیۆن، باجێکی زیاتری دەوێت.",
+      "توێژینەوە لەسەر ڕاگرتنی مامەڵەکانیش نیشان دەدات ئەم ڕاگرتنانە بازاڕ هێمن ناکەنەوە و دوای دەستپێکردنەوە، جێگیریی نرخ و شلێتی خراپتر دەبێت؛ بۆیە پلانی دەرچوون کە پشت بە گەڕانەوەی خێرا بۆ دۆخی ئاسایی ببەستێت، لاوازە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ پرسیار پێش وەرگرتنی پۆزیسیۆن",
+     "t": [
+      "پۆزیسیۆنەکە چەند ڕۆژ قەبارەیە؟ ڕێژەی قەبارەی پۆزیسیۆن بە قەبارەی ڕۆژانەی مامەڵەکراو لە دوو سیناریۆدا حیساب بکە: ڕۆژی ئاسایی، و ڕۆژی گرژی کە قەبارەی سوودبەخش یان قووڵایی دەفتەری داواکارییەکان دەگاتە بەشێک لە تێکڕای درێژخایەن.",
+      "سەقفی بەشداریکردن چەندە؟ ڕێژەی بەشداریکردن هاوکات درێژیی دەرچوون و تێچووی کاریگەریی سەر نرخ دیاری دەکات و ئەم دووانە بە ئاڕاستەی پێچەوانە دەجوڵێن: بەشداریکردنی زیاتر واتە دەرچوونی کورتتر بەڵام گرانتر.",
+      "لە ماوەی دەرچووندا چەند مەترسیی نرخ هەڵدەگریت؟ هەر ڕۆژێکی زیادە، بەشە ماوەکەی پۆزیسیۆنەکە لە بەرامبەر ناجێگیریدا دەهێڵێتەوە؛ ئاسۆی شلێتیی بازڵ هەر ئەم «تێچووی کاتە» لە سەرمایەی پێویستدا ڕەنگ دەداتەوە.",
+      "«هەر نرخێک تا مامەڵەی پێوە نەکرابێت تەنها بانگەشەیەکە؛ شلەیییە کە بانگەشە دەکات بە ڕاستی، یان درۆکەی ئاشکرا دەکات.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لە فرۆشتنی کۆتایی هەفتەی بیتکۆین تا پۆزیسیۆنێکی گریمانەیی پشک",
+     "t": [
+      "هەنگاوی 1، قووڵایی ئێستا: قووڵایی 1.5 ملیۆن دۆلاری دابەش بە سنووری خوارەوەی تێکڕای درێژخایەن واتە 13 ملیۆن دۆلار، یەکسانە بە 11.54٪؛ بازاڕی داهاتووی S&P لەو کاتەدا تەنانەت نەدەگەیشتە یەک لە هەشتی قووڵایی ئاسایی خۆی.",
+      "هەنگاوی 2، توانای کاتژمێریی بیتکۆین لە کۆتایی هەفتەدا: لە ئێوارەی هەینی تا بەیانی شەممە، لە 14 کاتژمێردا 592.24 بیتکۆین لە بازاڕی دۆلاری کەنەدای کراکن مامەڵەی پێوە کرا؛ تێکڕای کاتژمێری 42.30 بیتکۆینە. فرۆشتنی 10 بیتکۆین بە سەقفی بەشداریکردنی گریمانەیی 10٪، 2.36 کاتژمێری پێویستە.",
+      "هەنگاوی 3، تێچووی پەلەکردن: لە ڕاستیدا 10.42 بیتکۆین بەیەکجار فرۆشرا؛ یەکەم مامەڵە 31000 دۆلاری کەنەدا و تێکڕای گشتی 25505 دۆلاری کەنەدا بوو. دابەزینی نرخی تێکڕا بەرامبەر بە یەکەم مامەڵە 17.73٪ بوو، هەمان «نزیک 18٪»ی ڕاپۆرتەکە.",
+      "هەنگاوی 4، کاتی دەرچوونی پۆزیسیۆنێکی گریمانەیی پشک: پۆزیسیۆنی 30 ملیۆن دۆلاری، قەبارەی ڕۆژانەی مامەڵەکراوی 200 ملیۆن دۆلار و سەقفی بەشداریکردنی 10٪ (هەمووی گریمانەیی) واتە 1.5 ڕۆژ. ئەگەر لە ڕۆژی گرژیدا قەبارەی سوودبەخش بۆ 100 ملیۆن دۆلار نیوە ببێت، کاتی دەرچوون دەگاتە 3 ڕۆژ.",
+      "هەنگاوی 5، تێچووی کاریگەریی سەر نرخ بە مۆدێلی ئالمگرێن: ناجێگیریی ڕۆژانەی ناڕاستەوخۆ یەکسانە بە VIX دابەش بە ڕەگی 252 ڕۆژ (15.87) واتە 1.0712٪. بە بەشداریکردنی 10٪ (0.10 بە توانای 0.6 یەکسانە بە 0.2512)، تێچووی کاتی 0.0382٪ واتە نزیکەی 11460 دۆلار دەبێت. ئەگەر هەمان پۆزیسیۆن لە ڕۆژی گرژیدا لە ماوەی یەک ڕۆژدا دابخرێت، بەشداریکردن 0.30 ە (بە توانای 0.6 یەکسانە بە 0.4856)، تێچوو 0.0739٪ واتە 22170 دۆلار، و ڕێژەی دوو تێچووەکە 1.93 هێندەیە.",
+      "هەنگاوی 6، تێچووی کات: لە دەرچوونی 3 ڕۆژەدا، لادانی پێوانەیی نرخ نزیکەی 1.0712 لێکدانی ڕەگی 3 (1.7321) واتە 1.8554٪ ە؛ بە هاوکۆلکەی 2.33 (سەدەی 99٪ یەک لایەنە) زیانی ئەگەری 4.3231٪ یان 1.2969 ملیۆن دۆلارە لەسەر کۆی پۆزیسیۆنەکە و چونکە پۆزیسیۆنەکە بە وردە وردە بچووک دەبێتەوە، بە مەزەندەی نیوەی ئەوە واتە 0.6485 ملیۆن دۆلار. ئەم ژمارەیە دەیان هێندەی پاشەکەوتکردن لە تێچووی کاریگەریی سەر نرخە؛ لە ڕۆژی گرژیدا، کات بەزۆری گرانترە لە پەلەکردن."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "هاوکۆلکەکانی ئالمگرێن لە داواکارییەکانی پشکی ئەمریکا لە ماوەی دیسەمبەری 2001 تا ژوئەنی 2003 مەزەندە کراون؛ بۆ بیتکۆین، پشکە بچووکەکان یان کاتژمێرە کەم قەبارەکان دەبێت بە داتای جێبەجێکردنی خۆتان دووبارە مەزەندە بکرێن، ئەگینا تێچووەکە کەمتر لە ڕاستی دەبینیت.",
+      "قەبارەی بەرز لە ڕۆژی گرژیدا بە مەرج نییە توانای هەڵمژینی زیاتر بێت؛ بەشێکی گەورەی فرۆشتنی ناچارییە بە هەمان ئاڕاستەی تۆ. هەمان دابەزینی بێ وێنەی قەرزی متمانەیی نیشان دەدات ڕیزی دەرچوون دەکرێت هاوکات قەرەباڵغ بێت، لە کاتێکدا قووڵایی سەرەوەی دەفتەرەکە گەیشتووەتە بەشێک لە ئاسایی.",
+      "سپڕێدی تەنگی سەرەوەی دەفتەر دەکرێت تێچووی ڕاستەقینەی فرۆشتن بشارێتەوە؛ ئەوەی گرنگە قووڵاییە لە چەند ئاستێکی نرخ و خێرایی دووبارە دروستبوونەوەی. گریمانەی ئاساییبوونی قازانج، کۆتاییە پانەکانی ڕۆژانی گرژی کەمتر لە ڕاستی دەخەمڵێنێت؛ ئەم حیساباتە بە تاقیکردنەوەی گرژیی مێژوویی تەواو بکە. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێژەی پۆزیسیۆن بە قەبارەی ڕۆژانەی مامەڵەکراو لە سیناریۆی ئاسایی و سیناریۆی گرژیدا بە جیا حیسابم کردووە.",
+    "سەقفی ڕێژەی بەشداریکردن پێش چوونەژوورەوە دیاری دەکەم و کاتی دەرچوونی بەرهەمهاتوو لەوە دەزانم.",
+    "تێچووی کاریگەریی سەر نرخی دەرچوونی خێرا و مەترسیی نرخی دەرچوونی هێواشم پێکەوە بەراورد کردووە.",
+    "قووڵایی دەفتەر لە چەند ئاستێکی نرخدا دەبینم، نەک تەنها سپڕێدی سەرەوەی دەفتەر.",
+    "بۆ کاتژمێرە کەم قەبارەکان، کۆتایی هەفتە و پشووەکان پلانی جیاوازم هەیە."
+   ],
+   "mistakes": [
+    "یەکخستنی هێمنی VIX لەگەڵ گەڕانەوەی قووڵایی بازاڕ.",
+    "حیسابکردنی کاتی دەرچوون بە تێکڕای قەبارەی ڕۆژە ئاساییەکان و لەبیرکردنی ڕۆژانی گرژی.",
+    "فرۆشتنی بەیەکجاریی پۆزیسیۆنێکی گەورە لە بازاڕێکی کەم قووڵاییدا بە هیوای سپڕێدی تەنگ.",
+    "پشت بەستن بە گەڕانەوەی خێرای شلێتی دوای ڕاگرتنی مامەڵەکان."
+   ],
+   "terms": [
+    [
+     "Exit Liquidity Risk",
+     "نەبوونی دڵنیایی لەسەر کات و تێچووی پێویست بۆ داخستنی تەواوی پۆزیسیۆنێک."
+    ],
+    [
+     "Participation Rate",
+     "بەشی مامەڵەکانی تۆ لە کۆی قەبارەی بازاڕ لە ماوەی جێبەجێکردنی داواکاری؛ دیاریکەری هاوکاتی درێژیی دەرچوون و تێچووی کاریگەریی سەر نرخ."
+    ],
+    [
+     "Liquidity Horizon",
+     "ئاسۆیەک کە لە چوارچێوەی بازڵدا گریمانە دەکرێت بۆ دەرچوون لە هۆکارێکی مەترسی بەبێ تێکچوونی بازاڕ پێویستە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2208,5 +2382,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:51+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:58+00:00"
+  }
  }
 }

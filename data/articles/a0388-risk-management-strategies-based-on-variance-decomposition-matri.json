@@ -398,6 +398,168 @@
      "سهم هر دارایی از واریانس کل سبد، برابر وزن آن ضرب در کوواریانسش با سبد."
     ]
    ]
+  },
+  "en": {
+   "title": "Risk management strategies based on variance decomposition matrices",
+   "dek": "An educational guide on quantifying risk using two complementary matrices: the forecast error variance decomposition table, which shows the share of each market's shock in the volatility of other markets, and the portfolio variance decomposition, which identifies each asset's contribution to total risk; using stock, bond, and gold data from December 2026.",
+   "sections": [
+    {
+     "h": "Context: Interest rates, the common driver of volatility this month",
+     "t": [
+      "In the week the Federal Reserve raised rates to 4.00 to 4.25 percent, the 10-year yield fell 13 bp to 4.88 percent, while the S&P 500 closed at 7066.17, down 3.16 percent. The following week, the direction for both reversed: the 10-year yield jumped 10 bp on Friday and closed the week 6 bp higher at 4.98 percent, and the S&P 500 rose about 3.3 percent.",
+      "On December 21, as the 10-year yield crossed 5 percent, spot gold fell 0.9 percent, and traders saw an 85 percent probability of a 25 bp rate hike in January. The data recorded on the site also shows the 10-year yield at 5.02 percent, the S&P 500 at 7349.16, and the gold futures contract at 3607.3 USD. The risk manager's question is: in such a market, where does the volatility of each asset come from?"
+     ]
+    },
+    {
+     "h": "Concept: Two matrices, two different questions",
+     "t": [
+      "The Forecast Error Variance Decomposition matrix is derived from a Vector Autoregression (VAR) model. Row i shows what percentage of the forecast error variance of asset i is due to its own shocks and what percentage is due to shocks from other assets. The sum of off-diagonal entries, divided by the number of assets, constitutes the Total Spillover Index.",
+      "The second matrix is the portfolio variance decomposition: portfolio variance equals the sum of the product of weights and the covariance matrix, and the risk contribution of each asset equals its weight multiplied by its covariance with the total portfolio. The first matrix says where the shock comes from; the second matrix says which position turns that shock into a loss.",
+      "“Don't judge any asset alone; ask what it does alongside the rest. Sometimes an asset that is risky on its own makes the whole basket calmer.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Spillover index, contagion, and systemic risk",
+     "t": [
+      "Diebold and Yilmaz applied a variance decomposition-based spillover measure to 19 global stock markets and found that return spillover has a mild upward trend without jumps, but volatility spillover is trendless and has clear jumps. In subsequent work with a generalized VAR framework, they constructed a decomposition that is not sensitive to variable ordering and measured daily directional spillover between US stock, bond, currency, and commodity markets from January 1999 to January 2010.",
+      "Forbes and Rigobon warned that heteroskedasticity biases correlation-based contagion tests; after correcting for this bias, the increase in unconditional correlation is almost non-existent, and what remains is 'interdependence'. This is precisely why the variance decomposition matrix is superior to a simple correlation view during volatile days.",
+      "Adrian and Brunnermeier defined the CoVaR measure as the change in the Value-at-Risk of the entire system conditional on the distress of an institution; a logic that translates at the portfolio level to the same conditional share of each asset in total risk. Asness, Frazzini, and Pedersen also showed that lower-risk assets have higher risk-adjusted returns, which is the theoretical basis for equal risk distribution in a portfolio."
+     ]
+    },
+    {
+     "h": "Analytical framework: From spillover table to risk decision",
+     "t": [
+      "Estimate a VAR on daily returns or volatility with a rolling window, and calculate the variance decomposition matrix for a horizon of, for example, 10 days.",
+      "Calculate 'to others' and 'from others' spillover for each asset and take the difference as net spillover; an asset with positive net spillover is a shock transmitter, and hedging should be focused on it.",
+      "Decompose portfolio variance with updated conditional covariance, and compare each asset's risk contribution with its capital weight; a large gap between the two is the first sign of hidden risk concentration.",
+      "Interpret a sudden rise in the Total Spillover Index as a sign of a volatile regime, and in that regime, lower the total portfolio risk ceiling."
+     ]
+    },
+    {
+     "h": "Example using today's data: Interest rate spillover and portfolio risk contribution",
+     "t": [
+      "Step 1, bond hedging behavior: With a hypothetical modified duration of 8, the 13 bp drop in yield in the first week led to an approximate 1.04 percent return for bonds, while stocks fell 3.16 percent. In the second week, the 6 bp rise in yield resulted in an approximate -0.48 percent loss for bonds, and stocks rose about 3.3 percent; meaning in both weeks, bonds moved against stocks.",
+      "Step 2, hypothetical spillover matrix: Assume that in a 10-day horizon, the stock row is [70, 20, 10], the bond row is [25, 65, 10], and the gold row is [10, 30, 60] (in percent, representing the share of stock, bond, and gold shocks, respectively). The Total Spillover Index is 35 percent.",
+      "Step 3, net spillover: Bonds give 50 units to others and receive 35 units, so their net spillover is +15; stocks give 35 and receive 30 (net +5), and gold gives 20 and receives 40 (net -20). In this hypothetical matrix, the interest rate is the primary shock transmitter; a picture consistent with the fall in gold as yields crossed 5 percent.",
+      "Step 4, portfolio risk contribution: Consider a hypothetical portfolio of 60 percent stocks with 20 percent hypothetical volatility and 40 percent bonds with 8 percent hypothetical volatility. With zero correlation, portfolio variance is 0.015424 and the stock risk contribution is 93.36 percent. If an inflationary regime hypothetically pushes correlation to 0.5, variance rises to 0.019264 and the bond risk contribution increases from 6.64 to 15.28 percent; meaning with a constant weight, the bond risk contribution more than doubles."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The variance decomposition matrix is sensitive to model specifications: window length, forecast horizon, and in orthogonal decomposition, the ordering of variables changes the result. Diebold and Yilmaz proposed the generalized framework precisely to eliminate dependence on ordering; the numbers in steps 2 to 4 are hypothetical and only illustrate the method.",
+      "Correlations calculated in calm periods are misleading during volatile days due to heteroskedasticity, as Forbes and Rigobon showed. A hedge that relies solely on the historical negative correlation of stocks and bonds may suddenly lose its effectiveness in an inflationary regime. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have calculated the variance decomposition matrix using the generalized framework, independent of variable ordering.",
+    "I have examined the net spillover of each asset to identify the primary shock transmitter.",
+    "I have compared the risk contribution of each asset with its capital weight.",
+    "I have tested the scenario of a sign change in stock-bond correlation.",
+    "I have recorded the window length and forecast horizon and assessed the sensitivity of the results."
+   ],
+   "mistakes": [
+    "Equating capital weight with risk contribution.",
+    "Relying on simple correlation during volatile periods.",
+    "Ignoring the sensitivity of orthogonal decomposition to variable ordering.",
+    "Assuming the hedging role of bonds is constant in all inflationary regimes."
+   ],
+   "terms": [
+    [
+     "Forecast Error Variance Decomposition",
+     "The share of each variable's shock in the forecast error variance of other variables in a VAR model."
+    ],
+    [
+     "Spillover Index",
+     "The average share of off-diagonal entries in the variance decomposition matrix; a measure of the extent of shock transmission between markets."
+    ],
+    [
+     "Risk Contribution",
+     "Each asset's share of total portfolio variance, equal to its weight multiplied by its covariance with the portfolio."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی بەڕێوەبردنی مەترسی بەپشت بەستن بە ماتریسی شیکاریی گۆڕانکاری (Variance Decomposition)",
+   "dek": "فێرکاریی پێوانەکردنی مەترسی بە دوو ماتریسی تەواوکەر: خشتەی شیکاریی گۆڕانکاریی هەڵەی پێشبینی کە نیشانی دەدات هەر شۆکێکی بازاڕ چ پشکێکی لە نائارامیی بازاڕەکەی تردا هەیە، و شیکاریی گۆڕانکاریی سەبەتە کە پشکی هەر داراییەک لە کۆی مەترسییەکە دیاری دەکات؛ بە بەکارهێنانی داتای پشک، قەرز و زێڕ لە کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ڕێژەی سوود، بزوێنەری هاوبەشی نائارامی لەم مانگەدا",
+     "t": [
+      "لەو هەفتەیەی کە فیدراڵ ڕیزێڤ ڕێژەی سوودی بۆ 4.00 تا 4.25 لەسەد بەرزکردەوە، قازانجی 10 ساڵە 13 خاڵی بنەڕەتی دابەزی و گەیشتە 4.88 لەسەد، لە کاتێکدا پێنوێنی S&P 500 بە دابەزینی 3.16 لەسەد لە 7066.17 داخرا. هەفتەی دواتر ئاراستەی هەردوکیان گۆڕا: قازانجی 10 ساڵە لە ڕۆژی هەینی 10 خاڵی بنەڕەتی بەرزبووەوە و هەفتەکەی 6 خاڵی بنەڕەتی بەرزتر لە 4.98 لەسەد داخست، و S&P 500 نزیکەی 3.3 لەسەد گەشەی کرد.",
+      "لە 21ی کانوونی یەکەم، بە تێپەڕبوونی قازانجی 10 ساڵە لە 5 لەسەد، زێڕی نەقد 0.9 لەسەد دابەزی و بازرگانان ئەگەری بەرزکردنەوەی 25 خاڵی بنەڕەتیی ڕێژەی سوود لە کانوونی دووەمدا بە 85 لەسەد دەبینی. داتای تۆمارکراو لە ماڵپەڕەکەشدا قازانجی 10 ساڵە بە 5.02 لەسەد، S&P 500 بە 7349.16 و گرێبەستی داهاتووی زێڕ بە 3607.3 دۆلار نیشان دەدات. پرسیاری بەڕێوەبەری مەترسی ئەوەیە: لە بازاڕێکی وادا، نائارامیی هەر داراییەک لە کوێوە دێت؟"
+     ]
+    },
+    {
+     "h": "چەمک: دوو ماتریس، دوو پرسیاری جیاواز",
+     "t": [
+      "ماتریسی شیکاریی گۆڕانکاریی هەڵەی پێشبینی (Forecast Error Variance Decomposition) لە مۆدێلێکی خۆڕێکخەری ڤێکتۆری (VAR) بەدەست دێت. ڕیزەی i نیشانی دەدات چەند لەسەدی گۆڕانکاریی هەڵەی پێشبینی دارایی i لە شۆکەکانی خۆی و چەند لەسەدی لە شۆکی داراییەکانی ترەوەیە. کۆی خانەکانی دەرەوەی تیرەی سەرەکی، دابەش بە ژمارەی داراییەکان، پێنوێنی گشتیی لێشاو (Total Spillover Index) دروست دەکات.",
+      "ماتریسی دووەم، شیکاریی گۆڕانکاریی سەبەتەیە: گۆڕانکاریی سەبەتە یەکسانە بە کۆی ئەنجامی لێکدانی کێشەکان لە ماتریسی کۆگۆڕانکاری (Covariance) و پشکی مەترسی هەر داراییەک یەکسانە بە کێشەکەی لێکدانی کۆگۆڕانکاریی ئەو داراییە لەگەڵ کۆی سەبەتەکە. ماتریسی یەکەم دەڵێت شۆکەکە لە کوێوە دێت؛ ماتریسی دووەم دەڵێت کام پێگە ئەو شۆکە دەکاتە زیان.",
+      "«هیچ دارایییەک بە تەنها مەپێوە؛ بپرسە لە تەنیشت ئەوانی ترەوە چی دەکات. هەندێک جار دارایییەک کە بە تەنها پڕمەترسییە، هەموو سەبەتەکە ئارامتر دەکات.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: پێنوێنی لێشاو، گواستنەوە و مەترسی سیستەماتیک",
+     "t": [
+      "Diebold و Yilmaz پێوانەی لێشاوی پشت بەستوو بە شیکاریی گۆڕانکارییان لەسەر 19 بازاڕی پشکی جیهانی بەکارهێنا و بۆیان دەرکەوت لێشاوی قازانج ڕەوتێکی نەرمی بەرزبوونی بێ بازدانی هەیە، بەڵام لێشاوی نائارامی بێ ڕەوتە و بازدانی ئاشکرای هەیە. ئەوان لە کاری دواتریاندا بە چوارچێوەی VARی گشتگیر، شیکارییەکیان دروست کرد کە هەستیار نییە بە ڕیزبەندی گۆڕاوەکان و لێشاوی ئاراستەکراوی ڕۆژانەیان لە نێوان بازاڕەکانی پشک، قەرز، دراو و کاڵای ئەمریکا لە کانوونی دووەمی 1999 تا کانوونی دووەمی 2010 پێوانە کرد.",
+      "Forbes و Rigobon هۆشدارییان دا کە نایەکسانیی گۆڕانکاری، تاقیکردنەوەکانی گواستنەوەی پشت بەستوو بە هاوکۆلکەی هاوبەشی (Correlation) تووشی لاری دەکات؛ پاش ڕاستکردنەوەی ئەم لارییە، بەرزبوونەوەی هاوبەشیی بێ مەرج بە نزیکەیی نابینرێت و ئەوەی دەمێنێتەوە «پەیوەندیی متقابل»ە. ئەمە بە وردی هۆکاری پێشەنگیی ماتریسی شیکاریی گۆڕانکارییە بەسەر دیدی سادەی هاوبەشی لە ڕۆژە پڕ لە گرژییەکاندا.",
+      "Adrian و Brunnermeier پێوانەی CoVaRیان وەک گۆڕانی بەها لە بەرامبەر مەترسی کۆی سیستەم بە مەرجی گرژیی دامەزراوەیەک پێناسە کرد؛ لۆژیکێک کە لە ئاستی سەبەتەدا بۆ هەمان پشکی مەرجدار بۆ هەر داراییەک لە کۆی مەترسی دەگۆڕدرێت. Asness، Frazzini و Pedersenیش نیشانیان دا داراییە کەم مەترسییەکان قازانجی ڕێکخراوی مەترسی بەرزتریان هەیە، کە بنەمای تیۆریی دابەشکردنی یەکسانی مەترسییە لە سەبەتەدا."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: لە خشتەی لێشاوەوە بۆ بڕیاری مەترسی",
+     "t": [
+      "خەمڵاندنی VAR لەسەر قازانج یان نائارامیی ڕۆژانە بە پەنجەرەی خلیسکاو، و ژماردنی ماتریسی شیکاریی گۆڕانکاری بۆ ئاسۆی بۆ نموونە 10 ڕۆژە.",
+      "ژماردنی لێشاوی «بۆ ئەوانی تر» و «لەوانی تر» بۆ هەر داراییەک و جیاوازییەکەی وەک لێشاوی پوخت؛ داراییەک کە لێشاوی پوختی ئەرێنی هەبێت، نێرەری شۆکە و داپۆشینی مەترسی دەبێت لەسەر ئەو چڕ بکرێتەوە.",
+      "شیکاریی گۆڕانکاریی سەبەتە بە کۆگۆڕانکاریی مەرجداری نوێکراو، و بەراوردکردنی پشکی مەترسی هەر داراییەک لەگەڵ کێشی سەرمایەییەکەی؛ کەلێنی گەورەی نێوان ئەم دووانە، یەکەم نیشانەی چڕبوونەوەی شاراوەی مەترسییە.",
+      "بەرزبوونەوەی لەناکاوی پێنوێنی گشتیی لێشاو وەک نیشانەی ڕژێمی پڕ لە گرژی لێک بدەرەوە و لەو ڕژێمەدا، سەقفی مەترسی کۆی سەبەتەکە دابەزێنە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لێشاوی ڕێژەی سوود و پشکی مەترسی سەبەتە",
+     "t": [
+      "هەنگاوی 1، ڕەفتاری داپۆشینی قەرز: بە ماوەی ڕێکخراوی گریمانەیی 8، دابەزینی 13 خاڵی بنەڕەتیی قازانج لە هەفتەی یەکەمدا بووە هۆی قازانجی نزیکەی 1.04 لەسەد بۆ قەرز، لە کاتێکدا پشک 3.16 لەسەد دابەزی. لە هەفتەی دووەمدا، گەشەی 6 خاڵی بنەڕەتیی قازانج زیانی نزیکەی 0.48- لەسەدی بۆ قەرز هەبوو و پشک نزیکەی 3.3 لەسەد بەرزبووەوە؛ واتە لە هەردوو هەفتەکەدا قەرز پێچەوانەی پشک جووڵایەوە.",
+      "هەنگاوی 2، ماتریسی لێشاوی گریمانەیی: گریمانە بکەن لە ئاسۆی 10 ڕۆژەدا، ڕیزەی پشک [70، 20، 10]، ڕیزەی قەرز [25، 65، 10] و ڕیزەی زێڕ [10، 30، 60] بێت (بە ڕیز پشکی شۆکی پشک، قەرز و زێڕ، بە لەسەد). پێنوێنی گشتیی لێشاو یەکسانە بە 35 لەسەد.",
+      "هەنگاوی 3، لێشاوی پوخت: قەرز 50 یەکە دەدات بەوانی تر و 35 یەکە وەردەگرێت، کەواتە لێشاوی پوختی 15+یە؛ پشک 35 دەدات و 30 وەردەگرێت (پوخت 5+) و زێڕ 20 دەدات و 40 وەردەگرێت (پوخت 20-). لەم ماتریسە گریمانەییەدا، ڕێژەی سوود نێرەری سەرەکیی شۆکە؛ وێنەیەک کە لەگەڵ دابەزینی زێڕ هاوکات لەگەڵ تێپەڕبوونی قازانج لە 5 لەسەد گونجاوە.",
+      "هەنگاوی 4، پشکی مەترسی سەبەتە: سەبەتەی گریمانەیی 60 لەسەد پشک بە نائارامیی گریمانەیی 20 لەسەد و 40 لەسەد قەرز بە نائارامیی گریمانەیی 8 لەسەد لەبەرچاو بگرن. بە هاوبەشیی سفر، گۆڕانکاریی سەبەتە 0.015424 و پشکی مەترسی پشک 93.36 لەسەدە. ئەگەر ڕژێمی هەڵاوسان هاوبەشییەکە بە شێوەی گریمانەیی بگەیەنێتە 0.5، گۆڕانکاری دەگاتە 0.019264 و پشکی مەترسی قەرز لە 6.64 بۆ 15.28 لەسەد بەرز دەبێتەوە؛ واتە بە کێشی جێگیر، پشکی مەترسی قەرز زیاتر لە دوو هێندە دەبێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "ماتریسی شیکاریی گۆڕانکاری هەستیارە بە تایبەتمەندییەکانی مۆدێل: درێژیی پەنجەرە، ئاسۆی پێشبینی و لە شیکاریی ستوونیدا، ڕیزبەندیی گۆڕاوەکان ئەنجامەکە دەگۆڕێت. Diebold و Yilmaz بە وردی بۆ چارەسەرکردنی پشت بەستن بە ڕیزبەندی، چوارچێوەی گشتگیریان پێشنیار کرد؛ ژمارەکانی هەنگاوی 2 تا 4 گریمانەیین و تەنها ڕێگاکە نیشان دەدەن.",
+      "هاوبەشییە ژمێردراوەکان لە ماوە ئارامەکاندا، لە ڕۆژە پڕ لە نائارامییەکاندا بەهۆی نایەکسانیی گۆڕانکارییەوە هەڵخەڵەتێنەرن، هەروەک Forbes و Rigobon نیشانیان دا. داپۆشینی مەترسییەک کە تەنها پشت بە هاوبەشیی مێژوویی نەرێنیی پشک و قەرز ببەستێت، لە ڕژێمی هەڵاوساندا لەوانەیە لەناکاو کاراییەکەی لەدەست بدات. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ماتریسی شیکاریی گۆڕانکاریم بە چوارچێوەی گشتگیر و سەربەخۆ لە ڕیزبەندیی گۆڕاوەکان ژماردووە.",
+    "لێشاوی پوختی هەر داراییەکم بۆ ناسینەوەی نێرەری سەرەکیی شۆک لێکۆڵینەوە لێ کردووە.",
+    "پشکی مەترسی هەر داراییەکم لەگەڵ کێشی سەرمایەییەکەی بەراورد کردووە.",
+    "سیناریۆی گۆڕانی نیشانەی هاوبەشیی پشک و قەرزیم تاقی کردووەتەوە.",
+    "درێژیی پەنجەرە و ئاسۆی پێشبینیم تۆمار کردووە و هەستیاریی ئەنجامەکانم پێوانە کردووە."
+   ],
+   "mistakes": [
+    "یەکسان دانانی کێشی سەرمایەیی لەگەڵ پشکی مەترسی.",
+    "پشت بەستن بە هاوبەشیی سادە لە ماوە پڕ لە نائارامییەکاندا.",
+    "پشتگوێخستنی هەستیاریی شیکاریی ستوونی بۆ ڕیزبەندیی گۆڕاوەکان.",
+    "جێگیر گریمانەکردنی ڕۆڵی داپۆشینی قەرز لە هەموو ڕژێمەکانی هەڵاوساندا."
+   ],
+   "terms": [
+    [
+     "Forecast Error Variance Decomposition",
+     "پشکی شۆکی هەر گۆڕاوێک لە گۆڕانکاریی هەڵەی پێشبینیی گۆڕاوەکانی تر لە مۆدێلێکی VARدا."
+    ],
+    [
+     "Spillover Index",
+     "تێکڕای پشکی خانەکانی دەرەوەی تیرەی سەرەکیی ماتریسی شیکاریی گۆڕانکاری؛ پێوانەیەک بۆ ڕادەی گواستنەوەی شۆک لە نێوان بازاڕەکاندا."
+    ],
+    [
+     "Risk Contribution",
+     "پشکی هەر داراییەک لە گۆڕانکاریی کۆی سەبەتە، یەکسانە بە کێشەکەی لێکدانی کۆگۆڕانکارییەکەی لەگەڵ سەبەتەکە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2132,5 +2294,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:47+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:52+00:00"
+  }
  }
 }

@@ -460,6 +460,90 @@
      "کشفی نرخ؛ ئەو پرۆسەیەی کە تێیدا زانیاری نوێ سەرەتا لە بازارێکدا و پاشان لە بازارە پەیوەندیدارەکاندا لە نرخدا دەردەکەوێتەوە."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the impact of ETF flows and derivative products on the spot price",
+   "dek": "An educational guide to quantifying the three channels of secondary market impact on the Bitcoin spot price: net ETF flows, futures market basis and leverage, and options contract concentration; with step-by-step calculations using December 2026 data.",
+   "sections": [
+    {
+     "h": "Context: ETF flow recovery after six weeks of outflows",
+     "t": [
+      "Spot Bitcoin ETFs in the U.S. recorded $570.9 million in net inflows for the week ending December 12, following six consecutive weeks of outflows that saw approximately $7.78 billion withdrawn. A week earlier, there was a net outflow of $1.799 billion, of which $1.54 billion was attributed to IBIT.",
+      "Simultaneously, the value of Bitcoin open interest in futures contracts ranged between $40.74 billion and $42.59 billion, and 41% of options open interest on Coinbase Markets expires on December 25.",
+      "On the spot side, Bitcoin closed at $48,033.77 on 2026-12-22, gaining 6.63% in one day and 8.41% in one week; Ethereum also rose 11.99% over the week. This article asks what share of such movement can be attributed to flows from derivatives and funds."
+     ]
+    },
+    {
+     "h": "Concept: Three channels of pressure transmission to spot",
+     "t": [
+      "The first channel is net ETF flow: A fund with net inflows must purchase an equivalent amount of Bitcoin, and a fund with outflows must sell or deliver. However, the direction of causality is bidirectional, and flows mostly follow price.",
+      "The second channel is the futures basis and leverage: The difference between futures and spot prices determines the incentive for carry trades (buying spot or ETF and selling futures), and the forced liquidation of leveraged positions creates sudden selling pressure.",
+      "The third channel is the concentration of options contracts: When a large share of contracts is concentrated on a single date and several strike prices, the delta hedging of option sellers can amplify or dampen volatility near expiration."
+     ]
+    },
+    {
+     "h": "Research evidence: Price drives flow, and futures drive price discovery",
+     "t": [
+      "An examination of the first year of spot Bitcoin ETPs shows that daily price changes are the primary driver of daily net flows, and on average, a 3.4% price change is accompanied by a 0.2% net flow; the average weekly flow has also been 1.4%.",
+      "In the futures market, research published in Economics Letters using Hasbrouck’s information share metric found that the Bitcoin futures market dominates the price discovery process, and deviations from the equilibrium relationship between futures and spot predict spot returns. Another study showed that the introduction of Bitcoin futures was not the cause of the late 2017 crash.",
+      "The entry of futures-based ETFs (BITO) changed the structure of futures market investors, and ETF managers became the primary buyers against hedge funds; price efficiency was only impaired in the first three days, and long-term volatility did not change. In contrast, Ben-David et al. showed in the stock market that higher ETF ownership is associated with higher volatility and stronger negative autocorrelation."
+     ]
+    },
+    {
+     "h": "Analytical framework: A three-factor spot pressure dashboard",
+     "t": [
+      "Flow factor: Express daily net flow as a percentage of assets under management and compare it with the flow expected solely from price changes; only the surplus between these two can be considered independent demand pressure.",
+      "Basis factor: Annualize the futures premium and measure it against the dollar funding rate (SOFR); a premium lower than SOFR means the carry trade is not attractive, and structural ETF demand from this channel is weak.",
+      "Leverage factor: Calculate the ratio of liquidations to open interest; rapid growth in open interest following heavy liquidations is a sign of leverage rebuilding.",
+      "Expiration factor: Monitor the share of options open interest on the expiration date and the distance of the current price from concentrated strike prices."
+     ]
+    },
+    {
+     "h": "Example using today's data: Measuring all three channels with numbers",
+     "t": [
+      "Step 1, weekly flow sum: Inflows of 213.9, 418.1, and 177.1 million dollars and outflows of 41.1 and 197.2 million dollars total 570.8 million dollars, which differs from the reported figure of 570.9 only due to rounding. In the previous week, IBIT's share of the outflow was 85.6%.",
+      "Step 2, expected flow from price: The 0.2 to 3.4 ratio means every 1% price change is accompanied by approximately 0.0588% flow. Thus, the one-day growth of 6.63% alone explains a flow of about 0.39% of fund assets; flow beyond this can be considered independent demand.",
+      "Step 3, futures basis: The $24.35 premium of the CME contract over the $60,490.65 spot price for 23 days until expiration is 0.64% on an annualized basis; that is 3.39 percentage points lower than the SOFR equivalent of 4.03%. Therefore, the carry trade channel was effectively closed at the beginning of December.",
+      "Step 4, leverage: The liquidation of over $3.4 billion in long positions is equivalent to 8.35% of the open interest floor ($40.74 billion); the report recorded a decline of over 9%, the difference likely resulting from the effect of price drops on the dollar value of contracts.",
+      "Step 5, expiration: The price of approximately $46,716 at the time of the report was $19,284 away from the max-pain reference level of $66,000; that is 41.28% above the price. Such a distance indicates that the effect of a \"pull toward max-pain\" cannot be a base assumption for this expiration."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The 0.2 to 3.4 coefficient is an average correlation, not a causal elasticity; using it to predict price from flow reverses the direction of causality.",
+      "ETF flow data are published with a delay, and the daily sum may differ from the weekly figure by a few hundredths; always cite the source and time of aggregation.",
+      "The effect of ETFs on volatility has been proven in the stock market, but results from the Bitcoin futures market show this effect has not been long-term; one-sided generalization is an error. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Daily net flow has been converted to a percentage of assets under management.",
+    "Flow expected from price change has been deducted from actual flow.",
+    "Futures premium has been annualized and compared with SOFR.",
+    "The ratio of liquidations to open interest has been calculated.",
+    "Major options expiration dates have been recorded in the calendar."
+   ],
+   "mistakes": [
+    "Interpreting every ETF inflow as the cause of price growth, while flow often follows price.",
+    "Comparing non-annualized futures premium with the annual interest rate.",
+    "Assuming that the price at expiration will necessarily be pulled to the max-pain level.",
+    "Ignoring the change in the structure of counterparties in the futures market after the entry of ETFs."
+   ],
+   "terms": [
+    [
+     "Basis",
+     "Basis; the difference between the futures contract price and the spot price, the annualized version of which indicates the return of a carry trade."
+    ],
+    [
+     "Net Fund Flow",
+     "Net fund flow; the difference between the issuance and redemption of units, expressed as a percentage of assets under management."
+    ],
+    [
+     "Price Discovery",
+     "Price discovery; a process in which new information is first reflected in the price in one market and then in related markets."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1677,6 +1761,11 @@
    "by": "gemini",
    "from": "fa",
    "at": "2026-12-23T20:40:21+00:00"
+  },
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:01:56+00:00"
   }
  }
 }

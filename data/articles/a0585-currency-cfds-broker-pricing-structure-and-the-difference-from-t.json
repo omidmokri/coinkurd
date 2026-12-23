@@ -397,6 +397,172 @@
      "فرصت نهایی نقدینگی‌دهنده برای پذیرش یا رد درخواست معامله با قیمت مظنه‌شده."
     ]
    ]
+  },
+  "en": {
+   "title": "Forex Contracts for Difference (CFD): Broker Pricing Structure and Differences from the Underlying Market",
+   "dek": "A theoretical and practical guide to decomposing the price components of a forex CFD (base rate, markup spread, and overnight financing cost) and comparing it with spot trading in the interbank market, with a step-by-step calculation based on today's EUR/USD rate.",
+   "sections": [
+    {
+     "h": "Context: Euro at its weakest level since March 2025 and the cost of holding a position",
+     "t": [
+      "The Euro traded near 1.0650, its weakest level since March 2025, after nine consecutive weeks of decline—the longest losing streak since 2023—as the European Central Bank brought the deposit rate to 2.75 percent. According to site data, EUR/USD closed at 1.069 with a one-year change of -9.14 percent, and GBP/USD closed at 1.2786.",
+      "In such prolonged trends, many retail traders hold positions for weeks via CFDs, and the overnight financing cost becomes a significant part of the outcome. A major broker's risk warning states that 74 percent of retail investor accounts lose money when trading CFDs with that provider, and leverage of up to 30x is offered in some markets."
+     ]
+    },
+    {
+     "h": "Concept: A CFD is a bilateral contract with the broker, not a share of the underlying market",
+     "t": [
+      "In interbank spot trading, two parties exchange the actual currency with T+2 settlement. In a forex CFD, you only settle the price difference with the broker; no currency is delivered, and your counterparty is the broker itself. The CFD price has three components: the underlying market reference rate, the broker's markup spread, and the overnight financing cost or income.",
+      "Overnight financing is derived from the underlying market's tom-next rate plus an administrative fee. In the documented IG example, the fee value for a CFD equals the price in points multiplied by 0.3 percent divided by 360; for a long position, this value is added to the tom-next rate, and for a short position, it is subtracted. A position held through Wednesday night incurs three days of costs due to T+2 settlement.",
+      "The business model is also part of the price structure: an A-Book broker passes the order to the interbank market, whereas a B-Book broker becomes the counterparty to the client's trade and hedges the flows it does not wish to retain.",
+      "“The higher the leverage, the closer the liquidation point; and the closer that point, the more the trade's fate falls into the hands of meaningless swings.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Leverage, Spread, and Last Look",
+     "t": [
+      "Heimer and Simsek examined the effect of the 2010 U.S. rule limiting retail forex market leverage: the leverage cap reduced trading volume by 23 percent, decreased losses for highly leveraged traders by 40 percent, and reduced brokers' operating capital by 25 percent, but it did not change the brokers' relative bid-ask prices; meaning the spread is an independent component of leverage.",
+      "ESMA set a leverage cap of 30:1 for major currency pairs and 20:1 for non-major pairs, mandated a position-closing rule at 50 percent of the minimum margin, and reported that 74 to 89 percent of retail accounts typically lose money.",
+      "In electronic execution, 'last look' gives the liquidity provider the opportunity to accept or reject a trade request at the quoted price; the Global Foreign Exchange Committee warns that the client may trade at a worse price if rejected. A theoretical model published in Mathematics and Financial Economics shows that in a single-dealer market, last look reduces the quoted spread; therefore, a lower spread is not necessarily a lower effective cost."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Decomposing the Total Cost of a CFD",
+     "t": [
+      "Isolate the markup spread: Compare the CFD bid and ask prices with the underlying market reference quote at the same moment.",
+      "Calculate financing for the actual holding horizon, accounting for the triple-swap Wednesday night.",
+      "Measure the difference between the long and short financing rates; this difference includes the tom-next spread and twice the administrative fee.",
+      "Read the broker's execution model (A-Book or B-Book) and last look policy from their disclosure documents."
+     ]
+    },
+    {
+     "h": "Example using today's data: Financing cost of one lot of EUR/USD",
+     "t": [
+      "Step 1, Fee Value: At today's rate of 1.069, the price in points is 10690, and the administrative fee value equals 0.0891 points per night.",
+      "Step 2, Two-Sided Swap Rate: With the IG sample tom-next rate (0.34 long / 0.39 short), the long position swap rate is 0.4791 and the short position rate is 0.2509. For a standard lot with a contract value of 10 USD, this means 4.79 and 2.51 USD per night.",
+      "Step 3, Broker's Share: The difference between the two-sided rates is 0.2282 points, of which 0.1782 is twice the administrative fee; meaning 78.09 percent of the difference comes from the fee, not the underlying market.",
+      "Step 4, Holding Horizon and Spread: The administrative fee share per night for one lot is 0.891 USD, reaching 26.73 USD over 30 nights (hypothetical). If the interbank spread is 0.1 pip and the CFD spread is 0.6 pip (hypothetical), the 0.5 pip markup spread with a pip value of 10 USD is 5 USD per trade."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "In a CFD, there is counterparty risk: the counterparty is the broker, not the market; in the B-Book model, the client's profit is the broker's loss, and conflicts of interest must be managed through disclosure and oversight.",
+      "High leverage shortens the distance to a forced liquidation; under the ESMA rule, the position is closed at 50 percent of the minimum margin.",
+      "The tom-next numbers in the example are the broker's documented sample, and the actual rate changes daily; before holding for several days, check the same-day swap rate on the platform. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "You have compared the CFD price with the underlying market reference quote.",
+    "You have checked the same-day long and short swap rates.",
+    "You have included the triple-swap Wednesday night in the cost.",
+    "You have read the broker's execution model and last look policy.",
+    "You are aware of the leverage cap and the regulatory jurisdiction's position-closing rule."
+   ],
+   "mistakes": [
+    "Equating the CFD price with the interbank rate.",
+    "Ignoring the financing cost when holding for several weeks.",
+    "Using the quoted spread as the benchmark instead of the effective execution cost.",
+    "Assuming that a leverage cap also reduces the broker's spread."
+   ],
+   "terms": [
+    [
+     "Tom-next",
+     "The currency position rollover rate from tomorrow to the day after, which is the basis for the CFD overnight financing cost."
+    ],
+    [
+     "Markup spread",
+     "The portion of the CFD spread that the broker adds to the underlying market spread."
+    ],
+    [
+     "Last look",
+     "The liquidity provider's final opportunity to accept or reject a trade request at the quoted price."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "گرێبەستەکانی جیاوازی نرخ (CFD)ی دراو: پێکهاتەی نرخدیاریکردنی برۆکەر و جیاوازی لەگەڵ بازاڕی بنەڕەتی",
+   "dek": "ڕێبەرێکی تیۆری و پراکتیکی بۆ جیاکردنەوەی بەشەکانی نرخی CFDی دراو (نرخی بنەڕەتی، سپریدی زیادکراو و تێچووی دابینکردنی دارایی شەوانە) و بەراوردکردنی لەگەڵ مامەڵەی نەختینە لە بازاڕی نێوان بانکییەکاندا، بە ئەنجامدانی هەنگاو بە هەنگاوی ژمێرکاری لەسەر نرخی ئەمڕۆی EUR/USD.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: یۆرۆ لە لاوازترین ئاستیدا لە ئاداری 2025 و تێچووی هێشتنەوەی پۆزیسیۆن",
+     "t": [
+      "یۆرۆ پاش نۆ هەفتە دابەزینی بەدوای یەکدا، کە درێژترین ماوەی دابەزینە لە 2023ەوە، لە نزیک 1.0650، لاوازترین ئاست لە ئاداری 2025، مامەڵەی پێوەکرا و بانکی ناوەندی ئەوروپا نرخی سوودی سپاردنی بۆ 2.75 لەسەد بەرزکردەوە. لە داتای سایتەکەدا، EUR/USD بە گۆڕانکاری ساڵانەی -9.14 لەسەد لە 1.069 و GBP/USD لە 1.2786 داخراون.",
+      "لەو جۆرە ڕەوتە درێژخایەنانەدا، زۆرێک لە مامەڵەکارانی تاک پۆزیسیۆنەکە بۆ چەند هەفتەیەک لە ڕێگەی CFDەوە دەهێڵنەوە و تێچووی دابینکردنی دارایی شەوانە دەبێتە بەشێکی جدی لە ئەنجامەکە. هۆشداری مەترسی برۆکەرێکی گەورە دەڵێت 74 لەسەدی هەژماری وەبەرهێنەرانی تاک لە مامەڵەی CFD لەگەڵ ئەو دابینکەرە تووشی زیان دەبن و ئەستۆپێ (leverage) تا 30 هێندە لە هەندێک بازاڕدا پێشکەش دەکرێت."
+     ]
+    },
+    {
+     "h": "چەمک: CFD گرێبەستێکی دوولایەنەیە لەگەڵ برۆکەر، نەک پشکێک لە بازاڕی بنەڕەتی",
+     "t": [
+      "لە مامەڵەی نەختینەی نێوان بانکییەکاندا، دوو لایەن دراوی ڕاستەقینە بە تسویەی T+2 ئاڵوگۆڕ دەکەن. لە CFDی دراودا تۆ تەنها جیاوازی نرخ لەگەڵ برۆکەر تسویە دەکەیت؛ هیچ دراوێک ڕادەست ناکرێت و لایەنی گرێبەستەکەت خودی برۆکەرەکەیە. نرخی CFD سێ بەشی هەیە: نرخی ڕێژەیی بازاڕی بنەڕەتی، سپریدی زیادکراو (markup)ی برۆکەر و تێچوو یان داهاتی دابینکردنی دارایی شەوانە.",
+      "دابینکردنی دارایی شەوانە لە نرخی tom-nextی بازاڕی بنەڕەتی بە زیادکردنی کرێی کارگێڕی دروست دەبێت. لە نموونەی بەڵگەنامەیی IG، بۆ CFD بەهای کرێ یەکسانە بە نرخ بەپێی پۆینت لێکدانی 0.3 لەسەد دابەشکردنی بە 360؛ لە پۆزیسیۆنی کڕین ئەم بەهایە بۆ نرخی tom-next زیاد دەکرێت و لە پۆزیسیۆنی فرۆشتن لێی کەمدەکرێتەوە. پۆزیسیۆنێک کە لە شەوی چوارشەممە تێپەڕ ببێت، بەهۆی تسویەی T+2 سێ ڕۆژ تێچوو دەدات.",
+      "مۆدێلی بازرگانیش بەشێکە لە پێکهاتەی نرخ: برۆکەری A-Book فەرمانەکە بۆ بازاڕی نێوان بانکییەکان دەگوازێتەوە، بەڵام برۆکەری B-Book دەبێتە لایەنی بەرامبەری مامەڵەی کڕیار و ئەو تەوژمانەی نایەوێت بیانهێڵێتەوە، دایان دەپۆشێت.",
+      "«تا لێڤەرێج زیاتر بێت، خاڵی لیکویدەیشن نزیکترە؛ و تا ئەم خاڵە نزیکتر بێت، چارەنووسی مامەڵە زیاتر دەکەوێتە دەست هەڵبەزودابەزە بێماناکان.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: ئەستۆپێ، سپرید و دواین تەماشا",
+     "t": [
+      "Heimer و Simsek کاریگەری یاسای 2010ی ئەمریکا لە سنووردارکردنی ئەستۆپێی بازاڕی تاکفرۆشی دراویان لێکۆڵینەوە کرد: سنووردارکردنی ئەستۆپێ قەبارەی مامەڵەکانی 23 لەسەد کەمکردەوە، زیانی مامەڵەکارانی خاوەن ئەستۆپێی بەرزی 40 لەسەد کەمکردەوە و سەرمایەی کارگێڕی برۆکەرەکانی 25 لەسەد کەمکردەوە، بەڵام نرخە ڕێژەییەکانی کڕین و فرۆشتنی برۆکەرەکانی نەگۆڕی؛ واتە سپرید بەشێکی سەربەخۆیە لە ئەستۆپێ.",
+      "ESMA سەقفی ئەستۆپێی 30 بۆ 1 بۆ جووت دراوە سەرەکییەکان و 20 بۆ 1 بۆ جووت دراوە لاوەکییەکانی دیاریکرد، یاسای داخستنی پۆزیسیۆن لە 50 لەسەدی کەمترین بڕی بارمتەی بە ناچاری دانا و ڕایگەیاند 74 بۆ 89 لەسەدی هەژمارە تاکەکان بەزۆری تووشی زیان دەبن.",
+      "لە جێبەجێکردنی ئەلیکترۆنیدا، «دواین تەماشا» (last look) بە دابینکەری نەختینە دەرفەت دەدات داواکاری مامەڵەکە بە نرخی پێشنیارکراو قبوڵ یان ڕەت بکاتەوە؛ کۆمیتەی جیهانی دراو هۆشداری دەدات کڕیار لە حاڵەتی ڕەتکردنەوەدا لەوانەیە بە نرخێکی خراپتر مامەڵە بکات. مۆدێلێکی تیۆری کە لە Mathematics and Financial Economics بڵاوکراوەتەوە نیشانی دەدات لە بازاڕی تاک-ناوچەییدا، دواین تەماشا سپریدی پێشنیارکراو کەم دەکاتەوە؛ کەواتە سپریدی کەمتر بە مانا تێچووی کاریگەری کەمتر نییە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: شیکردنەوەی تێچووی کۆی CFD",
+     "t": [
+      "سپریدی زیادکراو جیا بکەرەوە: نرخی کڕین و فرۆشتنی CFD لەگەڵ پێشنیاری ڕێژەیی بازاڕی بنەڕەتی لە هەمان ساتدا بەراورد بکە.",
+      "دابینکردنی دارایی بۆ ئاسۆی هێشتنەوەی ڕاستەقینە هەژمار بکە، بە لەبەرچاوگرتنی شەوی سێ هێندەی چوارشەممە.",
+      "جیاوازی نرخی دابینکردنی دارایی کڕین و فرۆشتن بپێوە؛ ئەم جیاوازییە سپریدی tom-next و دوو هێندەی کرێی کارگێڕی لەخۆ دەگرێت.",
+      "مۆدێلی جێبەجێکردنی برۆکەر (A-Book یان B-Book) و سیاسەتی دواین تەماشا لە بەڵگەنامەکانی ئاشکراکردنی بخوێنەرەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: تێچووی دابینکردنی دارایی یەک لات EUR/USD",
+     "t": [
+      "هەنگاوی 1، بەهای کرێ: بە نرخی ئەمڕۆی 1.069، نرخ بەپێی پۆینت 10690ە و بەهای کرێی کارگێڕی یەکسانە بە 0.0891 پۆینت لە شەودا.",
+      "هەنگاوی 2، نرخی سواپی دوو لایەن: بە نرخی tom-nextی نموونەی IG (0.34 کڕین / 0.39 فرۆشتن)، نرخی سواپی پۆزیسیۆنی کڕین 0.4791 و پۆزیسیۆنی فرۆشتن 0.2509ە. بۆ یەک لاتی ستاندارد بە بەهای گرێبەستی 10 دۆلار، ئەمە واتە 4.79 و 2.51 دۆلار لە شەودا.",
+      "هەنگاوی 3، پشکی برۆکەر: جیاوازی نرخی دوو لایەن 0.2282 پۆینتە کە 0.1782ی دوو هێندەی کرێی کارگێڕییە؛ واتە 78.09 لەسەدی جیاوازییەکە لە کرێوە دێت، نەک لە بازاڕی بنەڕەتی.",
+      "هەنگاوی 4، ئاسۆی هێشتنەوە و سپرید: پشکی کرێی کارگێڕی لە هەر شەوێکدا بۆ یەک لات 0.891 دۆلارە و لە 30 شەودا (خەیاڵی) دەگاتە 26.73 دۆلار. ئەگەر سپریدی نێوان بانکییەکان 0.1 پیپ و سپریدی CFD 0.6 پیپ بێت (خەیاڵی)، سپریدی زیادکراوی 0.5 پیپی بە بەهای پیپی 10 دۆلار، 5 دۆلارە لە هەر مامەڵەیەکدا."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "لە CFD مەترسی لایەنی بەرامبەر هەیە: لایەنی گرێبەست برۆکەرە و نەک بازاڕ؛ لە مۆدێلی B-Book قازانجی کڕیار زیانی برۆکەرە و ناکۆکی بەرژەوەندییەکان دەبێت بە ئاشکراکردن و چاودێری بەڕێوەببرێت.",
+      "ئەستۆپێی بەرز مەودای تا داخستنی ناچاری کورت دەکاتەوە؛ لە یاسای ESMA پۆزیسیۆن لە 50 لەسەدی کەمترین بڕی بارمتە دادەخرێت.",
+      "ژمارەکانی tom-next لە نموونەکەدا، نموونەی بەڵگەنامەیی برۆکەرە و نرخی ڕاستەقینەی ڕۆژانە دەگۆڕێت؛ پێش هێشتنەوەی چەند ڕۆژە، نرخی سواپی هەمان ڕۆژ لە پلاتفۆرمەکەدا ببینە. ئەم بابەتە فێرکارییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "نرخی CFDت لەگەڵ پێشنیاری ڕێژەیی بازاڕی بنەڕەتی بەراورد کردووە.",
+    "نرخی سواپی کڕین و فرۆشتنی هەمان ڕۆژت بینیوە.",
+    "شەوی سێ هێندەی چوارشەممەت لە تێچووەکەدا جێگیر کردووە.",
+    "مۆدێلی جێبەجێکردنی برۆکەر و سیاسەتی دواین تەماشات خوێندووەتەوە.",
+    "سەقفی ئەستۆپێ و یاسای داخستنی پۆزیسیۆنی ناوچەی چاودێری دەزانیت."
+   ],
+   "mistakes": [
+    "بە یەک زانینی نرخی CFD لەگەڵ نرخی نێوان بانکییەکان.",
+    "پشتگوێخستنی تێچووی دابینکردنی دارایی لە هێشتنەوەی چەند هەفتەییدا.",
+    "پێوەر دانانی سپریدی پێشنیارکراو لە جیاتی تێچووی کاریگەری جێبەجێکردن.",
+    "گریمانەی ئەوەی کە سنووردارکردنی ئەستۆپێ سپریدی برۆکەریش کەم دەکاتەوە."
+   ],
+   "terms": [
+    [
+     "Tom-next",
+     "نرخی درێژکردنەوەی پۆزیسیۆنی دراوی لە سبەی بۆ دووسبەی کە بنەمای تێچووی دابینکردنی دارایی شەوانەی CFDیە."
+    ],
+    [
+     "Markup spread",
+     "بەشێک لە سپریدی CFD کە برۆکەر لەسەر سپریدی بازاڕی بنەڕەتی زیادیدەکات."
+    ],
+    [
+     "Last look",
+     "دەرفەتی کۆتایی دابینکەری نەختینە بۆ قبوڵ یان ڕەتکردنەوەی داواکاری مامەڵە بە نرخی پێشنیارکراو."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1578,5 +1744,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:16:16+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:16:20+00:00"
+  }
  }
 }

@@ -398,6 +398,176 @@
      "احساسات بازار اعتبار؛ میزان خوش‌بینی وام‌دهندگان که با اسپرد تنگ و کیفیت پایین ناشران شناخته می‌شود."
     ]
    ]
+  },
+  "en": {
+   "title": "Trading strategies based on credit market signals",
+   "dek": "A tutorial on quantifying three credit market signals for stock market decisions: the spread's distance from its historical mean, the decomposition of the spread into expected loss and \"excess premium,\" and the comparison of high-yield bond yields with equity earnings yields; with a step-by-step calculation based on the December 21, 2026, spread.",
+   "sections": [
+    {
+     "h": "Context: High-yield spread above average, but tightening",
+     "t": [
+      "The Option-Adjusted Spread (OAS) of the U.S. high-yield index was 3.57% on December 21; 0.08 percentage points lower than the previous day, but 0.67 percentage points higher than a year ago and above the 3.06% average since 2023.",
+      "Reuters reported a few days earlier that the high-yield spread had widened by 71 basis points since late October to reach 385, the investment-grade spread had risen by 15 points to reach 101, and the CCC-to-BB premium had reached 1150 basis points, the highest level in three years. Fitch also reported the twelve-month default rate for private credit loans at 5.8%.",
+      "In the same period, the S&P 500 rose 5.22% in one week, and the VIX index changed by -52.63% in one month to reach 17.0; the stock market is calmer than the weak layer of the credit market."
+     ]
+    },
+    {
+     "h": "Concept: The spread as two separate messages",
+     "t": [
+      "The credit spread is the difference between the yield of corporate bonds and government bonds of the same maturity and has two components: compensation for the expected loss from default (probability of default multiplied by one minus the recovery rate) and an \"excess premium\" that reflects risk aversion, liquidity, and the risk-bearing capacity of financial intermediaries.",
+      "For the stock market, the second component usually carries a more important message, as it indicates the state of credit supply and the risk appetite of the entire system; the first component is more related to the fundamental outlook of weak companies.",
+      "“The peak of the credit cycle is when lenders stop asking how the money will come back and only ask how much faster they can lend more.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Excess premium, credit sentiment, and common factors",
+     "t": [
+      "Elton, Gruber, Agrawal, and Mann (Elton et al.) showed that expected default explains a surprisingly small share of the corporate bond spread, and the rest is related to factors that also explain the equity risk premium.",
+      "Gilchrist & Zakrajšek decomposed the spread into the expected default component and the \"excess bond premium\" and showed that shocks to the excess premium lead to a decline in economic activity and asset prices, reflecting a reduction in the risk-bearing capacity of the financial sector.",
+      "López-Salido, Stein, and Zakrajšek, using data from 1929 to 2015, found that hot credit market sentiment in year t-2 is associated with a decline in economic activity in years t and t+1; meaning a very tight spread is itself a lagging warning signal. Collin-Dufresne et al. also showed that monthly changes in the spread mainly come from a common supply and demand factor that credit risk variables do not explain. Hahn, Subramanian, and Zhu also found that the slope of the spread term structure negatively predicts future stock returns."
+     ]
+    },
+    {
+     "h": "Analytical framework: Three signals and one regime rule",
+     "t": [
+      "Level signal: Measure the distance of the spread from the long-term mean; a spread significantly lower than the mean, according to credit sentiment evidence, is a one-to-two-year lagging warning, not a reason for complacency.",
+      "Composition signal: Divide the spread into expected loss and excess premium; a rise in the excess premium concurrent with stable default rates is a sign of reduced intermediary risk-taking.",
+      "Relative value signal: Compare the total yield of high-yield bonds (government yield plus spread) with the equity earnings yield; when high-risk bonds offer significantly higher yields than stocks, the compensation for equity risk is relatively low.",
+      "Regime rule: Summarize the signals into three states—cautious, neutral, and favorable—and use them only to adjust risk sizing and entry strictness, not the direction of the trade.",
+      "Write the rule before seeing the data and test it on several credit cycles; a threshold chosen after seeing the chart is overfitting."
+     ]
+    },
+    {
+     "h": "Example using today's data: Reading the 3.57% spread",
+     "t": [
+      "Step 1, level signal: The 3.57% spread minus the 3.06% mean is 0.51 percentage points above the mean; compared to a year ago (2.9%), it is also 0.67 points wider.",
+      "Step 2, recent path: The spread was about 314 basis points before the 71-point widening, reached 385, and returned to 357 basis points on December 21; meaning it has tightened by 28 points from its recent peak.",
+      "Step 3, hypothetical decomposition: With a hypothetical annual default rate of 3% and a hypothetical recovery rate of 40%, the expected loss is 1.8%, or 180 basis points; the excess premium is 177 basis points, and the share of expected loss in the total spread is 50.42%.",
+      "Step 4, stress scenario: If we apply the 5.8% private credit default rate to high-yield bonds, the expected loss becomes 3.48%, or 348 basis points, leaving only 9 basis points for the excess premium; meaning the current spread in that scenario offers almost no compensation for risk aversion.",
+      "Step 5, relative value: The approximate yield of high-yield bonds is equal to the 5.02% ten-year yield plus the 3.57% spread, which is 8.59%; the future earnings yield of the S&P 500 with a P/E of 17.7 is about 5.65%. The 2.94 percentage point gap in favor of high-risk bonds, combined with the above-average level of the spread and its tightening direction, indicates a \"neutral to cautious\" state in the regime rule above."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The private credit default rate is not the same as the public high-yield bond default rate; Step 4 is a stress scenario, not an estimate. Recovery rates also usually fall during recessions, increasing the expected loss.",
+      "The index OAS and figures from news reports come from different portfolios and days; use a consistent and continuous time series for a trading rule.",
+      "Credit signals work on a weekly-to-monthly horizon and may remain decoupled from the stock market in the short term; decoupling alone does not provide timing. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have calculated the distance of the spread from the long-term mean using a consistent series.",
+    "I have decomposed the spread into expected loss and excess premium and recorded the default and recovery assumptions.",
+    "I have compared the total yield of high-yield bonds with the equity earnings yield.",
+    "I have read the direction of the spread change in recent weeks alongside its level.",
+    "I have written the regime rule before seeing the data and tested it on several cycles."
+   ],
+   "mistakes": [
+    "Interpreting a very tight spread as a sign of complete security.",
+    "Equating private credit defaults with public high-yield bonds.",
+    "Converting a credit signal into a daily buy or sell order.",
+    "Ignoring the common supply and demand factor in monthly spread changes."
+   ],
+   "terms": [
+    [
+     "Option-Adjusted Spread (OAS)",
+     "Option-Adjusted Spread; the bond spread relative to the government curve after removing the effect of embedded options such as callability."
+    ],
+    [
+     "Excess Bond Premium",
+     "Excess bond premium; the portion of the spread that is not explained by expected default risk."
+    ],
+    [
+     "Credit-Market Sentiment",
+     "Credit market sentiment; the level of lender optimism, identified by a tight spread and low issuer quality."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی مامەڵەکردن لەسەر بنەمای ئاماژەکانی بازاڕی قەرز",
+   "dek": "فێربوونی پێوانەکردنی سێ ئاماژەی بازاڕی قەرز بۆ بڕیارەکانی بازاڕی پشک: مەودای سپرید لە تێکڕای مێژوویی، دابەشکردنی سپرید بۆ زیانی چاوەڕوانکراو و «پاداشتی زیادە»، و بەراوردکردنی قازانجی قەرزە بەرزەکان لەگەڵ قازانجی پشکەکان؛ بە ئەژمارکردنی هەنگاو بە هەنگاو لەسەر سپریدی ٢١ی کانوونی یەکەمی ٢٠٢٦.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: سپریدی قازانج بەرز لە سەرووی تێکڕا، بەڵام بەرەو کەمبوونەوە",
+     "t": [
+      "سپریدی ڕێکخراو بەپێی بژاردە (OAS) بۆ پێوەرەی قەرزە بەرزەکانی ئەمریکا لە ٢١ی کانوونی یەکەم ٣.٥٧٪ بوو؛ ٠.٠٨ یەکە کەمتر لە ڕۆژی پێشوو، بەڵام ٠.٦٧ یەکە بەرزتر لە ساڵێک لەمەوبەر و سەرووی تێکڕای ٣.٠٦٪ لە ٢٠٢٣ەوە تا ئێستا.",
+      "ڕۆیتەرز چەند ڕۆژێک لەمەوبەر ڕاپۆرتی دا کە سپریدی قەرزە بەرزەکان لە کۆتاییەکانی تشرینی یەکەمەوە ٧١ خاڵی بنەڕەتی فراوان بووە و گەیشتووەتە ٣٨٥، سپریدی پلەی وەبەرهێنان ١٥ یەکە بەرز بووەتەوە و گەیشتووەتە ١٠١ و پاداشتی CCC بەراورد بە BB گەیشتووەتە ١١٥٠ خاڵی بنەڕەتی، کە بەرزترین ئاستە لە سێ ساڵی ڕابردوودا. فیچیش ڕێژەی نەهاتنی دوازدە مانگەی قەرزە تایبەتەکانی ٥.٨٪ ڕاگەیاند.",
+      "لە هەمان ماوەدا S&P 500 لە یەک هەفتەدا ٥.٢٢٪ بەرز بووەوە و پێوەرەی VIX لە یەک مانگدا -٥٢.٦٣٪ گۆڕانکاری بەسەردا هات و گەیشتە ١٧.٠؛ بازاڕی پشک ئارامترە لە چینە لاوازەکەی بازاڕی قەرز."
+     ]
+    },
+    {
+     "h": "چەمک: سپرید وەک دوو پەیامی جیاواز",
+     "t": [
+      "سپریدی قەرز جیاوازی قازانجی قەرزە کۆمپانیاکان لەگەڵ قەرزە دەوڵەتییەکانە بە هەمان وادەی پێگەیشتن و دوو بەشی هەیە: قەرەبووی زیانی چاوەڕوانکراو لە نەهاتن (ئەگەری نەهاتن لێکدانی یەک کەمکردنی ڕێژەی گەڕانەوە) و «پاداشتی زیادە» کە ڕەنگدانەوەی ترس لە مەترسی، شلێتی و توانای مەترسی وەرگرتنی نێوەندگیرە داراییەکانە.",
+      "بۆ بازاڕی پشک، بەشی دووەم بەزۆری پەیامێکی گرنگتری هەیە، چونکە دۆخی دابینکردنی قەرز و ئارەزووی مەترسی گشتی سیستەمەکە نیشان دەدات؛ بەشی یەکەم زیاتر پەیوەندی بە دیدگای بنەڕەتی کۆمپانیا لاوازەکانەوە هەیە.",
+      "«لووتکەی سووڕی قەرز ئەو شوێنەیە کە قەرزدەرەکان ئیتر ناپرسن پارەکە چۆن دەگەڕێتەوە؛ تەنها دەپرسن چەند خێراتر دەتوانن زیاتر بدەن.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: پاداشتی زیادە، هەستەکانی قەرز و هۆکارە هاوبەشەکان",
+     "t": [
+      "ئێڵتۆن، گروبەر، ئەگراوال و مان (Elton et al.) نیشانیان دا کە نەهاتنی چاوەڕوانکراو بەشێکی سەرسوڕهێنەری بچووک لە سپریدی قەرزە کۆمپانیاکان ڕوون دەکاتەوە و ئەوەی دیکە پەیوەستە بەو هۆکارانەی کە پاداشتی مەترسی پشکەکانیش ڕوون دەکەنەوە.",
+      "گیلکریست و زەکەرایشێک (Gilchrist & Zakrajšek) سپریدیان بۆ بەشی نەهاتنی چاوەڕوانکراو و «پاداشتی زیادەی قەرز» (excess bond premium) دابەش کرد و نیشانیان دا کە شۆکەکانی پاداشتی زیادە دەبێتە هۆی دابەزینی چالاکی ئابووری و نرخی سەروەت و سامانەکان و ڕەنگدانەوەی کەمبوونەوەی توانای مەترسی وەرگرتنی کەرتی داراییە.",
+      "لۆپێز-سالیدۆ، ستەین و زەکەرایشێک بە داتای ١٩٢٩ تا ٢٠١٥ بۆیان دەرکەوت هەستە گەرمەکانی بازاڕی قەرز لە ساڵی t-2 لەگەڵ دابەزینی چالاکی ئابووری لە ساڵەکانی t و t+1 هاوڕێیە؛ واتە سپریدی زۆر تەسک خۆی ئاماژەیەکی هۆشدارییە بە دواکەوتنەوە. کۆلین-دوفێرێنس و هاوکارانیش نیشانیان دا کە گۆڕانکارییە مانگانەکانی سپرید بەزۆری لە هۆکارێکی هاوبەشی دابینکردن و داواکارییەوە دێت کە گۆڕاوەکانی مەترسی قەرز ڕوونی ناکەنەوە. هان، سوبڕامانیام و ژو-ش بۆیان دەرکەوت کە لاری پێکهاتەی کاتی سپرید، قازانجی داهاتووی پشکەکان بە شێوەیەکی نەرێنی پێشبینی دەکات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ ئاماژە و یەک یاسای ڕژێم",
+     "t": [
+      "ئاماژەی ئاست: مەودای سپرید لە تێکڕای درێژخایەن بپێون؛ سپریدی زۆر نزمتر لە تێکڕا بەپێی بەڵگەکانی هەستەکانی قەرز، هۆشدارییەکی دواکەوتووە بە ماوەی یەک بۆ دوو ساڵ، نەک هۆکاری ئارامی.",
+      "ئاماژەی تێکەڵە: سپرید بۆ زیانی چاوەڕوانکراو و پاداشتی زیادە دابەش بکەن؛ گەشەی پاداشتی زیادە هاوکات لەگەڵ سەقامگیری ڕێژەی نەهاتن، نیشانەی کەمبوونەوەی مەترسی وەرگرتنی نێوەندگیرەکانە.",
+      "ئاماژەی بەهای ڕێژەیی: قازانجی گشتی قەرزە بەرزەکان (قازانجی دەوڵەتی لەگەڵ سپرید) لەگەڵ قازانجی قازانجی پشکەکان بەراورد بکەن؛ کاتێک قەرزە پڕ مەترسییەکان قازانجی زۆر زیاتر لە پشکەکان دەدەن، قەرەبووی مەترسی پشکەکان بە ڕێژەیی کەمە.",
+      "یاسای ڕژێم: ئاماژەکان بۆ سێ دۆخی وریایی، بێلایەن و گونجاو کورت بکەنەوە و تەنها قەبارەی مەترسی و توندی چوونەژوورەوەی پێ ڕێک بخەن، نەک ئاڕاستەی مامەڵە.",
+      "یاساکە پێش بینینی داتا بنووسن و لەسەر چەند سووڕێکی قەرز تاقی بکەنەوە؛ ئەو ئاستەی کە دوای بینینی نەخشە هەڵدەبژێردرێت، زیادە-گونجاندنە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: خوێندنەوەی سپریدی ٣.٥٧٪",
+     "t": [
+      "هەنگاوی ١، ئاماژەی ئاست: سپریدی ٣.٥٧٪ کەمکردنی تێکڕای ٣.٠٦٪ واتە ٠.٥١ یەکەی سەدی بەرزتر لە تێکڕا؛ بەراورد بە ساڵێک لەمەوبەر (٢.٩٪)یش ٠.٦٧ یەکە فراوانترە.",
+      "هەنگاوی ٢، ڕێڕەوی ئەم دواییە: سپرید پێش فراوانبوونی ٧١ یەکەیی نزیکەی ٣١٤ خاڵی بنەڕەتی بووە، گەیشتووەتە ٣٨٥ و لە ٢١ی کانوونی یەکەم گەڕاوەتەوە بۆ ٣٥٧ خاڵی بنەڕەتی؛ واتە ٢٨ یەکە لە لووتکەی ئەم دواییە داخراوە.",
+      "هەنگاوی ٣، دابەشکردنی گریمانەیی: بە ڕێژەی نەهاتنی ساڵانەی گریمانەیی ٣٪ و ڕێژەی گەڕانەوەی گریمانەیی ٤٠٪، زیانی چاوەڕوانکراو ١.٨٪ واتە ١٨٠ خاڵی بنەڕەتییە؛ پاداشتی زیادە ١٧٧ خاڵی بنەڕەتی و پشکی زیانی چاوەڕوانکراو لە کۆی سپرید دەبێتە ٥٠.٤٢٪.",
+      "هەنگاوی ٤، سیناریۆی گرژی: ئەگەر ڕێژەی نەهاتنی ٥.٨٪ی قەرزی تایبەت بۆ قەرزە بەرزە گشتییەکان بەکار بهێنین، زیانی چاوەڕوانکراو ٣.٤٨٪ واتە ٣٤٨ خاڵی بنەڕەتی دەبێت و تەنها ٩ خاڵی بنەڕەتی بۆ پاداشتی زیادە دەمێنێتەوە؛ واتە سپریدی ئێستا لەو سیناریۆیەدا نزیکەی هیچ قەرەبوویەک بۆ ترس لە مەترسی ناکات.",
+      "هەنگاوی ٥، بەهای ڕێژەیی: قازانجی نزیکەیی قەرزە بەرزەکان یەکسانە بە ٥.٠٢٪ قازانجی دە ساڵە لەگەڵ ٣.٥٧٪ سپرید واتە ٨.٥٩٪؛ قازانجی قازانجی داهاتووی S&P 500 بە P/E یەکسان بە ١٧.٧ نزیکەی ٥.٦٥٪یە. کەلێنی ٢.٩٤ یەکەی سەدی بە سوودی قەرزە پڕ مەترسییەکان، لەگەڵ ئاستی بەرزتر لە تێکڕای سپرید و ئاڕاستەی بەرەو داخستنی، لە یاسای ڕژێمی سەرەوە دۆخی «بێلایەن بەرەو وریایی» نیشان دەدات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "ڕێژەی نەهاتنی قەرزی تایبەت لەگەڵ ڕێژەی نەهاتنی قەرزە بەرزە گشتییەکان یەک نییە؛ هەنگاوی ٤ سیناریۆی گرژییە، نەک مەزەندە. ڕێژەی گەڕانەوەش لە پاشەکشەکاندا بەزۆری نزمتر دەبێتەوە و زیانی چاوەڕوانکراو گەورەتر دەکات.",
+      "OAS پێوەرە و ژمارەکانی ڕاپۆرتە هەواڵییەکان لە سەبەتە و ڕۆژی جیاوازەوە دێن؛ بۆ یاسای مامەڵەکردن زنجیرەیەکی کاتی یەکسان و بەردەوام بەکار بهێنن.",
+      "ئاماژەکانی قەرز لەسەر ئاسۆی هەفتە تا مانگ کار دەکەن و لە کورتخایەندا ڕەنگە لەگەڵ بازاڕی پشک ناهاوسەنگ بمێننەوە؛ ناهاوسەنگی بەتەنیا کات دیاری ناکات. ئەم بابەتە فێرکارییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "مەودای سپرید لە تێکڕای درێژخایەن بە زنجیرەیەکی یەکسان ئەژمار کردووە.",
+    "سپریدم بۆ زیانی چاوەڕوانکراو و پاداشتی زیادە دابەش کردووە و گریمانەکانی نەهاتن و گەڕانەوەم تۆمار کردووە.",
+    "قازانجی گشتی قەرزە بەرزەکانم لەگەڵ قازانجی قازانجی پشکەکان بەراورد کردووە.",
+    "ئاڕاستەی گۆڕانی سپرید لە هەفتەکانی ڕابردوودا لە تەنیشت ئاستەکەیەوە خوێندوومەتەوە.",
+    "یاسای ڕژێمم پێش بینینی داتا نووسیوە و لەسەر چەند سووڕێک تاقیم کردووەتەوە."
+   ],
+   "mistakes": [
+    "لێکدانەوەی سپریدی زۆر تەسک وەک نیشانەی ئاسایشی تەواو.",
+    "یەکگرتوو دانانی نەهاتنی قەرزی تایبەت و قەرزە بەرزە گشتییەکان.",
+    "گۆڕینی ئاماژەی قەرز بۆ فەرمانی کڕین یان فرۆشتنی ڕۆژانە.",
+    "پشتگوێخستنی هۆکاری هاوبەشی دابینکردن و داواکاری لە گۆڕانکارییە مانگانەکانی سپرید."
+   ],
+   "terms": [
+    [
+     "Option-Adjusted Spread (OAS)",
+     "سپریدی ڕێکخراو بەپێی بژاردە؛ سپریدی قەرز بەراورد بە چەماوەی دەوڵەتی دوای لابردنی کاریگەری بژاردە چێنراوەکان وەک کڕینەوە."
+    ],
+    [
+     "Excess Bond Premium",
+     "پاداشتی زیادەی قەرز؛ بەشێک لە سپرید کە بە مەترسی نەهاتنی چاوەڕوانکراو ڕوون ناکرێتەوە."
+    ],
+    [
+     "Credit-Market Sentiment",
+     "هەستەکانی بازاڕی قەرز؛ ئاستی گەشبینی قەرزدەران کە بە سپریدی تەسک و کوالێتی نزمی بڵاوکەرەوەکان دەناسرێتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2132,5 +2302,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:17:54+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:17:59+00:00"
+  }
  }
 }

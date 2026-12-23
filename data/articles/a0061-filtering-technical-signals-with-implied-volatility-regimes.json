@@ -346,6 +346,168 @@
      "سوگیری ناشی از آزمودن قواعد متعدد روی یک مجموعه داده، که سودآوری ظاهری را بزرگ‌نمایی می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Strategies for filtering technical signals using implied volatility regimes",
+   "dek": "Learn how to convert option market implied volatility into a \"regime\" and use it to screen technical breakouts and crossovers in currency pairs before execution; with a step-by-step calculation on EUR/USD and the VIX index in December 2026.",
+   "sections": [
+    {
+     "h": "Context: Sharp decline in implied volatility after a tense week",
+     "t": [
+      "The VIX index, which represents the option market's expectation of 30-day volatility for the main US stock index, reached 17.00 on December 21 from 25.40 on December 15, according to FRED data. The data recorded on the site also shows this same 17.0. A few days earlier, a market report had announced that this index closed at about 26 on December 10, entering the 25 to 30 range; a range that historically signals high fear, while the 12-month average has been around 18.5.",
+      "A similar picture is seen in the currency market. The CME Group reported that the Euro futures contract fell to 1.0750 on December 10, while the CVOL implied volatility index rose. The EUR/USD reference rate was recorded at 1.069 on December 22, which is a -9.14% change compared to a year ago. In contrast, MUFG states that the one-month implied volatility of USD/JPY is near the bottom of its historical range, despite the reference rate for this currency pair reaching 161.684."
+     ]
+    },
+    {
+     "h": "Concept: Implied volatility as a state variable for signals",
+     "t": [
+      "Implied Volatility is the volatility extracted from option prices and, unlike realized volatility, it is forward-looking. A regime filter means that a technical signal (e.g., a support breakout or moving average crossover) should only be executed when it is consistent with the \"volatility state.\" The main question is: Is the price movement significant relative to the range predicted by the option market, or does it fall within the noise range?",
+      "In practice, three regimes are defined: calm, normal, and tense. The boundaries of the regimes can be determined by the ratio of current implied volatility to the 12-month average or by its historical percentile. A ratio of less than 1 means the market is calmer than usual. A complementary point is the gap between realized and implied volatility; BNY has reported that carry currencies have fluctuated more than the option market priced in over the last six weeks, meaning low implied volatility does not automatically imply security.",
+      "“A volatile chart makes an analyst timid and a calm chart makes them careless; discipline means staying equally precise in both.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Dependence of currency returns on the volatility regime",
+     "t": [
+      "Clarida, Davis, and Pedersen, using 18 years of daily data for 5 carry portfolios, showed that carry excess returns have a stable relationship with exchange rate volatility, both realized and implied. Even the famous Fama regression puzzle depends on the regime: when volatility is in the top quartile, the regression coefficient becomes positive and greater than 1. This means the behavior of a currency pair in a tense regime is structurally different from a calm regime.",
+      "Menkhoff, Sarno, Schmeling, and Schrimpf showed that innovations in global currency volatility explain more than 90 percent of the cross-sectional excess returns of five carry portfolios, and these strategies perform very poorly during periods of market turmoil. Moreira and Muir also showed that portfolios that take less risk during high volatility significantly increase their Sharpe ratio, because the change in volatility is not compensated by a proportional change in expected returns.",
+      "Regarding technical analysis itself, Menkhoff and Taylor, after reviewing the currency market literature, concluded that the most likely explanation for its widespread use is price sensitivity to non-fundamental factors. Sullivan, Timmermann, and White, using a Reality Check test on 100 years of daily data, also warned that part of the profitability of technical rules is the result of Data Snooping; therefore, every regime filter must also be tested out-of-sample."
+     ]
+    },
+    {
+     "h": "Analytical framework: Three steps for signal screening",
+     "t": [
+      "Step one, determining the regime: Calculate the ratio of current implied volatility to the 12-month average. For major currency pairs, indices such as the CME Group's CVOL or the one-month implied volatility of each currency pair are suitable, and the VIX is placed alongside them as an indicator of global risk appetite.",
+      "Step two, measuring movement significance: The expected range of one standard deviation is equal to the price multiplied by the annual implied volatility multiplied by the square root of the time horizon in years. Divide the distance from the breakout level to the current price by this range; small ratios mean the signal is within the noise range.",
+      "Step three, adjusting position size: Following the logic of Moreira and Muir, adjust the position size proportional to the ratio of the target volatility to the implied volatility so that the risk of each trade remains constant across different regimes.",
+      "In a tense regime, signals consistent with risk-off (such as support breakouts in carry currencies) are usually stronger, but price gaps and slippage are also greater; therefore, the regime filter decides both on the acceptance of the signal and its size."
+     ]
+    },
+    {
+     "h": "Example on today's data: Is the 1.0750 breakout in EUR/USD significant?",
+     "t": [
+      "Step 1, VIX regime change: From 25.40 on December 15 to 17.00 on December 21, the change is -33.07%. The ratio of the current VIX to the 12-month average of 18.5 is 0.92; meaning the global market is in a calmer-than-usual regime.",
+      "Step 2, expected range: We assume the annual implied volatility of EUR/USD is 8 percent. For a 3-month horizon, the square root of a quarter of a year is one-half; so the one standard deviation range is 1.069 multiplied by 8 percent divided by 2, which is 0.0428 USD.",
+      "Step 3, breakout significance: The distance from the 1.0750 support level reported by CME to the 1.069 rate is 0.006. The ratio of this distance to the 3-month range is 0.14 standard deviations; so crossing this support, by the option market's criteria, is considered a movement within the noise range and the regime filter does not consider it a valid signal on its own.",
+      "Step 4, position size: With a hypothetical target volatility of 10 percent, the size coefficient at 8 percent implied volatility is 1.25. If the implied volatility hypothetically reaches 12 percent, this same coefficient decreases to 0.83; meaning with a relative doubling of tension, the position size shrinks by about one-third."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Low implied volatility can be deceptive. MUFG has estimated the Yen intervention vulnerability index at near 70 out of 100, while before the interventions of April and July 2026, this index was around 75 and 97. This means the option market is calm, but the risk of a policy event remains and the regime filter does not see it.",
+      "Do not optimize regime thresholds on the same data you used to build the signal; the warning of Sullivan, Timmermann, and White about data snooping applies exactly here. Also, the VIX is a US stock market index and is not a perfect substitute for the implied volatility of every currency pair. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have calculated the ratio of current implied volatility to the 12-month average before every signal.",
+    "I have divided the distance from the breakout level to the price by the one standard deviation range.",
+    "I have checked the difference between realized and implied volatility.",
+    "I have adjusted the position size with the ratio of target volatility to implied volatility.",
+    "I have separately reviewed the calendar of policy events and intervention risk."
+   ],
+   "mistakes": [
+    "Equating the VIX with the implied volatility of currency pairs.",
+    "Optimizing the regime threshold on the same test data.",
+    "Ignoring intervention risk in a low-volatility regime.",
+    "Keeping position size constant during a volatility spike."
+   ],
+   "terms": [
+    [
+     "Implied Volatility",
+     "The market's expected volatility that is extracted from option prices and is forward-looking."
+    ],
+    [
+     "Volatility Regime",
+     "The relative state of market volatility (calm, normal, or tense) that changes price behavior and the effectiveness of signals."
+    ],
+    [
+     "Data Snooping",
+     "Bias resulting from testing multiple rules on a single dataset, which exaggerates apparent profitability."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی پاڵاوتنی ئاماژە تەکنیکییەکان بە بەکارهێنانی ڕژێمەکانی نوسانی ناڕاستەوخۆ",
+   "dek": "فێربن چۆن نوسانی ناڕاستەوخۆی بازاڕی ئۆپشن بکەن بە «ڕژێم» و بەو هۆیەوە، شکانی ئاستەکان و یەکتربڕینی تەکنیکیی جووت دراوەکان پێش جێبەجێکردن بپاڵێون؛ بە ئەژمارکردنی هەنگاو بە هەنگاو لەسەر EUR/USD و پێوەرەی VIX لە کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دابەزینی خێرای نوسانی ناڕاستەوخۆ دوای هەفتەیەکی پڕ لە گرژی",
+     "t": [
+      "پێوەرەی VIX کە چاوەڕوانیی بازاڕی ئۆپشن لە نوسانی 30 ڕۆژەی پێوەرەی سەرەکیی پشکەکانی ئەمریکا نیشان دەدات، بەپێی داتاکانی FRED لە 25.40 لە 15ی کانوونی یەکەم گەیشتە 17.00 لە 21ی کانوونی یەکەم. داتای تۆمارکراو لە ماڵپەڕەکەشدا هەمان 17.0 نیشان دەدات. چەند ڕۆژێک پێش ئەوە، ڕاپۆرتێکی بازاڕی هەواڵی ئەوەی بڵاوکردبووەوە کە ئەم پێوەرە لە 10ی کانوونی یەکەم نزیکەی 26 داخراوە و چووەتە ناو مەودای 25 بۆ 30؛ مەودایەک کە لە ڕووی مێژووییەوە نیشانەی ترسێکی بەرزە، لە کاتێکدا تێکڕای 12 مانگە نزیکەی 18.5 بووە.",
+      "لە بازاڕی دراویشدا وێنەیەکی هاوشێوە دەبینرێت. گرووپی CME ڕایگەیاند کە گرێبەستی داهاتووی یۆرۆ لە 10ی کانوونی یەکەم تا 1.0750 دابەزی و هاوکات پێوەرەی نوسانی ناڕاستەوخۆی CVOL بەرز بووەوە. نرخی ڕێژەیی EUR/USD لە 22ی کانوونی یەکەم لەسەر 1.069 تۆمار کرا کە بەراورد بە ساڵێک پێش ئێستا گۆڕانکاریی -9.14 لەسەدی پێوە دیارە. لە بەرامبەردا، MUFG دەڵێت نوسانی ناڕاستەوخۆی یەک مانگەی USD/JPY نزیکەی بنمیچی مەودای مێژوویی خۆیەتی، سەرەڕای ئەوەی نرخی ڕێژەیی ئەم جووت دراوە گەیشتووەتە 161.684."
+     ]
+    },
+    {
+     "h": "چەمک: نوسانی ناڕاستەوخۆ وەک گۆڕاوی دۆخ بۆ ئاماژە",
+     "t": [
+      "نوسانی ناڕاستەوخۆ (Implied Volatility) ئەو نوسانەیە کە لە نرخی ئۆپشن دەردەهێنرێت و بە پێچەوانەی نوسانی بەدیهاتوو، سەیری داهاتوو دەکات. پاڵێوتنی ڕژێم واتە ئاماژەی تەکنیکی (بۆ نموونە شکانی بنمیچ یان یەکتربڕینی تێکڕای جووڵاو) تەنها کاتێک جێبەجێ بکرێت کە لەگەڵ «دۆخی نوسان» گونجاو بێت. پرسیاری سەرەکی ئەوەیە: ئایا جووڵەی نرخ بەراورد بەو مەودایەی بازاڕی ئۆپشن پێشبینی کردووە، مانادارە یان لە مەودای دەنگەدەنگ (noise) دایە؟",
+      "لە پراکتیکدا سێ ڕژێم پێناسە دەکرێت: هێمن، ئاسایی و پڕ لە گرژی. سنووری ڕژێمەکان دەکرێت بە ڕێژەی نوسانی ناڕاستەوخۆی ئێستا بە تێکڕای 12 مانگە یان بە سەدەی مێژوویی دیاری بکرێت. ڕێژەی کەمتر لە 1 واتە بازاڕ هێمنترە لەوەی کە باوە. خاڵی تەواوکەر، مەودای نوسانی بەدیهاتوو و ناڕاستەوخۆیە؛ BNY ڕایگەیاندووە کە دراوەکانی کری لە شەش هەفتەی ڕابردوودا زیاتر لەوەی بازاڕی ئۆپشن نرخاندوویەتی نوسانیان هەبووە و ئەمە واتە نوسانی ناڕاستەوخۆی نزم، بە خۆکاری بە واتای ئاسایش نییە.",
+      "«چارتی پڕ هەڵبەزودابەز شیکەرەوە ترسنۆک دەکات و چارتی ئارام بێوریا؛ دیسیپلین واتە لە هەردووکیاندا بە یەک ئەندازە ورد بمێنیتەوە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: وابەستەیی قازانجی دراوی بە ڕژێمی نوسان",
+     "t": [
+      "Clarida، Davis و Pedersen بە داتای ڕۆژانەی 18 ساڵە بۆ 5 سەبەتەی کری نیشانیان دا کە قازانجی زیادەی کری لەگەڵ نوسانی نرخی دراو، چ بەدیهاتوو و چ ناڕاستەوخۆ، پەیوەندییەکی جێگیری هەیە. تەنانەت مەتەڵی بەناوبانگی ڕێگرێسۆنی Fama وابەستەی ڕژێمە: کاتێک نوسان لە چارەکی سەرەوەدایە، کۆفیسیێنتی ڕێگرێسۆن ئەرێنی و گەورەتر لە 1 دەبێت. واتە ڕەفتاری جووت دراوێک لە ڕژێمی پڕ لە گرژی لەگەڵ ڕژێمی هێمن جیاوازیی پێکهاتەیی هەیە.",
+      "Menkhoff، Sarno، Schmeling و Schrimpf نیشانیان دا کە داهێنان لە نوسانی جیهانیی دراو زیاتر لە 90 لەسەدی قازانجی زیادەی بڕگەیی پێنج سەبەتەی کری ڕوون دەکاتەوە و ئەم ستراتیژییانە لە ماوەکانی شێواویی بازاڕدا ئاستێکی زۆر لاوازیان هەیە. Moreira و Muir یش نیشانیان دا ئەو سەبەتانەی کە لە کاتی نوسانی بەرزدا مەترسیی کەمتر وەردەگرن، ڕێژەی شارپ بە شێوەیەکی مانادار بەرز دەکەنەوە، چونکە گۆڕانی نوسان بە گۆڕانێکی گونجاو لە قازانجی چاوەڕوانکراودا قەرەبوو ناکرێتەوە.",
+      "سەبارەت بە خودی شیکاریی تەکنیکی، Menkhoff و Taylor دوای پێداچوونەوە بە ئەدەبیاتی بازاڕی دراو گەیشتنە ئەو ئەنجامەی کە ئەگەرترین ڕوونکردنەوە بۆ بەکارهێنانی بەربڵاوی، هەستیاریی نرخە بە هۆکارە نا-بنەڕەتییەکان. Sullivan، Timmermann و White یش بە تاقیکردنەوەی Reality Check لەسەر 100 ساڵ داتای ڕۆژانە هۆشدارییان دا کە بەشێک لە قازانجداربوونی یاساکانی تەکنیکی، بەرهەمی داتاکاوین (Data Snooping)ە؛ کەواتە هەر پاڵێوتنی ڕژێمێکیش دەبێت لە دەرەوەی نموونە تاقی بکرێتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ هەنگاو بۆ پاڵاوتنی ئاماژە",
+     "t": [
+      "هەنگاوی یەکەم، دیاریکردنی ڕژێم: ڕێژەی نوسانی ناڕاستەوخۆی ئێستا بە تێکڕای 12 مانگە ئەژمار بکەن. بۆ جووت دراوە سەرەکییەکان، پێوەرەکانی وەک CVOLی گرووپی CME یان نوسانی ناڕاستەوخۆی یەک مانگەی هەر جووت دراوێک گونجاون و VIX وەک پێوەرەی ئارەزووی جیهانیی مەترسی لە تەنیشتیان دادەنرێت.",
+      "هەنگاوی دووەم، پێوانی ماناداریی جووڵە: مەودای چاوەڕوانکراوی یەک لادانی پێوەر یەکسانە بە نرخ لێکدانی نوسانی ناڕاستەوخۆی ساڵانە لێکدانی ڕەگی دووجای ئاسۆی کاتی بەپێی ساڵ. مەودای ئاستی شکان تا نرخی ئێستا بەسەر ئەم مەودایەدا دابەش بکەن؛ ڕێژە بچووکەکان واتە ئاماژەکە لە مەودای دەنگەدەنگ دایە.",
+      "هەنگاوی سێیەم، ڕێکخستنی قەبارەی پۆزیسیۆن: بە شوێنکەوتنی لۆژیکی Moreira و Muir، قەبارەی پۆزیسیۆن بەپێی ڕێژەی نوسانی ئامانج بە نوسانی ناڕاستەوخۆ ڕێک بخەن تا مەترسیی هەر مامەڵەیەک لە ڕژێمە جیاوازەکاندا جێگیر بمێنێتەوە.",
+      "لە ڕژێمی پڕ لە گرژیدا، ئاماژە هاوئاراستەکان لەگەڵ هەڵاتن لە مەترسی (وەک شکانی بنمیچ لە دراوەکانی کری) بەزۆری بەهێزترن، بەڵام کەلێنی نرخ و خلیسکانیش زیاترە؛ کەواتە پاڵێوتنی ڕژێمیش سەبارەت بە قبوڵکردنی ئاماژە بڕیار دەدات و هەم سەبارەت بە قەبارەکەی."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ئایا شکانی 1.0750 لە EUR/USD مانادارە؟",
+     "t": [
+      "هەنگاوی 1، گۆڕانی ڕژێمی VIX: لە 25.40 لە 15ی کانوونی یەکەم بۆ 17.00 لە 21ی کانوونی یەکەم، گۆڕانەکە یەکسانە بە 33.07- لەسەد. ڕێژەی VIXی ئێستا بە تێکڕای 12 مانگەی 18.5 یەکسانە بە 0.92؛ واتە بازاڕی جیهانی لە ڕژێمی هێمنتر لە ئاسایی دایە.",
+      "هەنگاوی 2، مەودای چاوەڕوانکراو: نوسانی ناڕاستەوخۆی ساڵانەی EUR/USD بە شێوەی گریمانەیی 8 لەسەد لەبەرچاو دەگرین. بۆ ئاسۆی 3 مانگە، ڕەگی دووجای یەک-چوارەمی ساڵ یەکسانە بە یەک-دووەم؛ کەواتە مەودای یەک لادانی پێوەر یەکسانە بە 1.069 لێکدانی 8 لەسەد دابەش بە 2، واتە 0.0428 دۆلار.",
+      "هەنگاوی 3، ماناداریی شکان: مەودای بنمیچی 1.0750 کە CME ڕایگەیاندووە تا نرخی 1.069 یەکسانە بە 0.006. ڕێژەی ئەم مەودایە بەسەر مەودای 3 مانگە یەکسانە بە 0.14 لادانی پێوەر؛ کەواتە تێپەڕین لەم بنمیچە، بە پێوەری بازاڕی ئۆپشن، جووڵەیەک لە مەودای دەنگەدەنگ دێتە ئەژمار و پاڵێوتنی ڕژێم بە تەنیا بە ئاماژەیەکی باوەڕپێکراوی نازانێت.",
+      "هەنگاوی 4، قەبارەی پۆزیسیۆن: بە نوسانی ئامانجی گریمانەیی 10 لەسەد، کۆفیسیێنتی قەبارە لە نوسانی ناڕاستەوخۆی 8 لەسەد یەکسانە بە 1.25. ئەگەر نوسانی ناڕاستەوخۆ بە شێوەی گریمانەیی بگاتە 12 لەسەد، هەمان کۆفیسیێنت بۆ 0.83 کەم دەبێتەوە؛ واتە بە دوو هێندەبوونی ڕێژەیی گرژی، قەبارەی پۆزیسیۆن نزیکەی یەک-سێیەم بچووکتر دەبێتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بن",
+     "t": [
+      "نوسانی ناڕاستەوخۆی نزم دەکرێت فریودەر بێت. MUFG پێوەرەی لاوازیی دەستێوەردانی یەنی نزیکەی 70 لە 100 خەمڵاندووە، لە کاتێکدا پێش دەستێوەردانەکانی نیسان و تەمموزی 2026 ئەم پێوەرە نزیکەی 75 و 97 بووە. واتە بازاڕی ئۆپشن هێمنە، بەڵام مەترسیی ڕووداوی سیاسەتی هەر ماوە و پاڵێوتنی ڕژێم نایبینێت.",
+      "ئاستەنگەکانی ڕژێم لەسەر هەمان ئەو داتایەی کە ئاماژەکەت پێ دروست کردووە، بەهێز مەکە؛ هۆشداریی Sullivan، Timmermann و White سەبارەت بە داتاکاوی بە وردی لێرەدا جێبەجێ دەبێت. هەروەها VIX پێوەرەی بازاڕی پشکەکانی ئەمریکایە و جێگرەوەی تەواوی نوسانی ناڕاستەوخۆی هەر جووت دراوێک نییە. ئەم بابەتە فێرکارییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێژەی نوسانی ناڕاستەوخۆی ئێستا بە تێکڕای 12 مانگە پێش هەر ئاماژەیەک ئەژمار کردووە.",
+    "مەودای ئاستی شکان تا نرخ بەسەر مەودای یەک لادانی پێوەر دابەش کردووە.",
+    "جیاوازیی نوسانی بەدیهاتوو و ناڕاستەوخۆی تاوتوێ کردووە.",
+    "قەبارەی پۆزیسیۆن بە ڕێژەی نوسانی ئامانج بە نوسانی ناڕاستەوخۆ ڕێک خستووە.",
+    "خشتەی ڕووداوە سیاسییەکان و مەترسیی دەستێوەردانی بە جیا بینیوە."
+   ],
+   "mistakes": [
+    "بە یەکسان دانانی VIX لەگەڵ نوسانی ناڕاستەوخۆی جووت دراوەکان.",
+    "بەهێزکردنی ئاستەنگی ڕژێم لەسەر هەمان داتای تاقیکردنەوە.",
+    "پشتگوێخستنی مەترسیی دەستێوەردان لە ڕژێمی کەم-نوساندا.",
+    "جێگیر هێشتنی قەبارەی پۆزیسیۆن لە کاتی بازدانی نوساندا."
+   ],
+   "terms": [
+    [
+     "Implied Volatility",
+     "نوسانی چاوەڕوانکراوی بازاڕ کە لە نرخی ئۆپشن دەردەهێنرێت و سەیری داهاتوو دەکات."
+    ],
+    [
+     "Volatility Regime",
+     "دۆخی ڕێژەیی نوسانی بازاڕ (هێمن، ئاسایی یان پڕ لە گرژی) کە ڕەفتاری نرخ و کارایی ئاماژەکان دەگۆڕێت."
+    ],
+    [
+     "Data Snooping",
+     "لادانی بەرهەمهاتوو لە تاقیکردنەوەی یاسای جۆراوجۆر لەسەر یەک کۆمەڵە داتا، کە قازانجی ڕواڵەتی گەورە دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2094,5 +2256,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:40+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:45+00:00"
+  }
  }
 }

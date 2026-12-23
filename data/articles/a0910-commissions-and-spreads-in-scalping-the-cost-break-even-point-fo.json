@@ -487,6 +487,188 @@
      "اختلاف قیمت اجرای سفارش با قیمتی که هنگام ارسال دیده شده بود."
     ]
    ]
+  },
+  "en": {
+   "title": "Fees and Spreads in Scalping: The Break-Even Cost Point for High-Frequency Strategies",
+   "dek": "A tutorial on quantifying the round-trip cost of each trade in Forex scalping and converting it into a \"break-even win rate\"; including a step-by-step calculation based on December 22, 2026, rates and a broker's spread table, along with research evidence on why most retail high-frequency traders lose money after accounting for costs.",
+   "sections": [
+    {
+     "h": "Context: Thin Year-End Liquidity and the Cost That Looms Larger",
+     "t": [
+      "The EUR/USD reference rate closed at 1.069 on December 22, 2026, with a daily change of −0.16 percent; GBP/USD was at 1.2786 and USD/JPY was at 161.684. The market has entered the year-end holiday weeks; regardless of the price direction, the cost of each trade must still be paid.",
+      "The Monday, December 21, opening report stated the EUR/USD indicator price at 1.0676 and noted that Monday morning liquidity is \"very thin\" until Asian centers enter. Simultaneously, the holiday trading guide reminds that as buyers and sellers decrease, the Bid-Ask Spread widens and market orders are filled further from the observed price (slippage).",
+      "For a scalper whose target for each trade is a few pips, these small changes determine whether the strategy has a positive mathematical expectation at all. The subject of this article is not market direction, but precise cost accounting."
+     ]
+    },
+    {
+     "h": "Concept: Round-Trip Cost and Break-Even Win Rate",
+     "t": [
+      "The Round-Trip Cost is the sum of the spread, entry and exit commissions, and slippage. It must be converted into pips to be comparable with the target and stop-loss. In \"raw\" accounts, the spread is low and the commission is separate; in \"standard\" accounts, the commission is hidden within the spread.",
+      "If the profit target is T pips, the stop-loss is S pips, and the round-trip cost is K pips, the net profit of a win is T−K and the net loss of a loss is S+K. The break-even win rate is equal to (S+K)/(T+S). Key point: K is both subtracted from the profit and added to the loss, so its effect is double its appearance.",
+      "“The smaller the timeframe, the louder the noise; and a tired mind mistakes noise for a signal.” — Omid Dabbaghchi Mokri",
+      "In scalping, T and S are small, so K accounts for a large share of both; this is what turns cost from a marginal component into the primary decision variable."
+     ]
+    },
+    {
+     "h": "Research Evidence: Spread, Competition, and Post-Fee Performance",
+     "t": [
+      "Huang and Masulis (1999) showed that the spot currency market spread decreases with increased competition among dealers, even after controlling for volatility; their estimate is that adding one competing dealer reduces the average spread by 1.7 percent. Bollerslev and Melvin (1994) also documented the positive relationship between spread size and volatility in the currency market; meaning the spread widens precisely during high-volatility or low-depth hours.",
+      "Barber, Lee, Liu, and Odean (2014) examined Taiwanese day traders: the top 500 traders had a daily return of 61.3 basis points before fees and 37.9 basis points after fees; meaning 23.4 basis points per day were spent on costs. In the weak group, returns went from −11.5 to −28.9 basis points, and less than 1 percent of the population consistently had abnormal profits after fees.",
+      "In the Brazilian stock futures market, of those who continued day trading for at least 300 days, 97 percent lost money and only 0.4 percent earned more than a bank employee's daily wage ($54) (Chague et al., 2020).",
+      "Heimer and Simsek (2019) showed that the leverage cap in US retail Forex reduced trading volume by 23 percent and reduced the losses of highly leveraged traders by 40 percent, without changing the relative bid-ask price of brokers. Novy-Marx and Velikov (2016) also found that most strategies with a monthly one-way turnover of less than 50 percent remain significant after costs, but few high-turnover strategies survive."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Cost Budgeting Before Backtesting",
+     "t": [
+      "The first step is building a \"cost card\" for each currency pair: average spread, commission per lot, average slippage, and the variation of these during different hours. A broker's table for a raw account shows the average spread for EUR/USD as 0.1, GBP/USD as 0.2, and USD/JPY as 0.3 pips, and for a standard account as 1.1, 1.2, and 1.3 pips respectively; the dollar account commission is stated as $3.50 per lot, and the data is from December 2025.",
+      "The second step is timing: the London and New York overlap (8 AM to 12 PM EST) usually has the highest volume and liquidity and tighter spreads, but sharp news moves also occur in this window. Conversely, Monday mornings and holidays have the worst cost conditions.",
+      "The third step is the acceptance criterion: a strategy is only worth investigating if its real win rate in a \"cost-inclusive\" backtest is significantly higher than the break-even win rate with a sufficient confidence interval; not just having a positive gross profit."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: Break-Even of a Three-Pip Scalp in EUR/USD",
+     "t": [
+      "Step 1, Pip Value: For a standard lot (100,000 units) and a pip size of 0.0001, the value of each EUR/USD pip is $10.",
+      "Step 2, Raw Account Cost: Assuming a $3.50 charge on entry and the same on exit, the round-trip commission is $7, which is 0.7 pips; with an average spread of 0.1, the total cost is 0.8 pips. In a standard account, assuming no separate commission, the cost is the same 1.1 pip spread.",
+      "Step 3, Cost as a Percentage of Price: 0.8 pips is 0.00008 price units; at a rate of 1.069, the cost of each round trip is about 0.0075 percent of the trade value.",
+      "Step 4, Break-Even Win Rate: For a hypothetical target and stop-loss of 3 pips, in a raw account the net profit of a win is 2.2 and the net loss is 3.8 pips, and the break-even win rate becomes 63.33 percent; in a standard account, this figure is 68.33 percent. Without costs, this same structure only required a 50 percent win rate.",
+      "Step 5, Cost Share of Target: 0.8 pips is equal to 26.67 percent of the three-pip target. If the spread hypothetically widens by 0.4 pips in thin liquidity, the cost reaches 1.2 pips and the break-even win rate reaches 70 percent.",
+      "Step 6, Annual Effect: With 20 trades per day and 250 working days (hypothetical), 5,000 round trips are performed. With a volume of 0.1 lots (pip value $1), the annual cost is $4,000; meaning 40 percent of a hypothetical $10,000 account, before the first pip of profit.",
+      "Step 7, Comparing Pairs: The USD/JPY pip value for one lot at a rate of 161.684 is about $6.185; a $7 commission in this pair is 1.13 pips, and with a 0.3 spread, the total cost is 1.43 pips; approximately 1.8 times that of EUR/USD."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Do not assume slippage is zero. The numbers in the spread table are averages, and at the moment of news or during low-depth hours, the real cost can be several times higher; backtesting must also be repeated with pessimistic costs.",
+      "Reducing leverage does not reduce the cost per trade, but as the leverage cap evidence shows, it limits losses resulting from over-trading; controlling the number of trades is as important as controlling the spread.",
+      "Research results show that the gap between pre-fee and post-fee returns is decisive for the majority of high-frequency traders; any claim of profitability without a full cost statement is incomplete. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have calculated the round-trip cost of each currency pair in pips and as a percentage of price.",
+    "I have obtained the break-even win rate using the formula (S+K)/(T+S) for my target and stop-loss.",
+    "I have repeated the backtest with the average spread and the pessimistic spread of low-depth hours.",
+    "I have aligned trading hours with the high-liquidity London and New York overlap window.",
+    "I have measured the annual cost against my actual number of trades and its ratio to capital."
+   ],
+   "mistakes": [
+    "Comparing raw and standard accounts only by spread, without converting commission to pips.",
+    "Assuming costs are identical across all pairs, while the USD/JPY pip value changes with the daily rate.",
+    "Scalping at the Monday opening or on holidays with the same volume as normal days.",
+    "Judging a strategy based on gross profit and ignoring slippage."
+   ],
+   "terms": [
+    [
+     "Round-Trip Cost",
+     "The sum of a trade's spread, entry and exit commissions, and slippage, expressed in pips or percentage of price."
+    ],
+    [
+     "Break-even Win Rate",
+     "The minimum win rate that makes the mathematical expectation zero, given a specific target, stop-loss, and cost."
+    ],
+    [
+     "Bid-Ask Spread",
+     "The distance between the best ask and bid price; it decreases with dealer competition and increases with volatility."
+    ],
+    [
+     "Slippage",
+     "The difference between the order execution price and the price observed when the order was sent."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کرێ و سپریدی بازاڕ لە سکاڵپینگدا: خاڵی یەکسانبوونی تێچوو بۆ ستراتیژییە خێراکان",
+   "dek": "فێرکاریی پێوانەکردنی تێچووی هەر مامەڵەیەکی هاتن و چوون لە سکاڵپینگی فارێکس و گۆڕینی بۆ «ڕێژەی سەرکەوتنی یەکسانبوونی تێچوو»؛ بە ئەژمارکردنی هەنگاو بە هەنگاو لەسەر نرخەکانی ٢٢ی دیسەمبەری ٢٠٢٦ و خشتەی سپریدی برۆکەرێک، لەگەڵ بەڵگەی توێژینەوەکان لەسەر ئەوەی بۆچی زۆربەی مامەڵەکارانی خێرای تاکەکەسی دوای لێدەرکردنی تێچووەکان تووشی زیان دەبن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: نەختینەیی کەم لە کۆتایی ساڵدا و ئەو تێچووەی کە گەورەتر دەردەکەوێت",
+     "t": [
+      "نرخی ڕێژەیی EUR/USD لە ٢٢ی دیسەمبەری ٢٠٢٦ لەسەر ١.٠٦٩ داخرا، بە گۆڕانکاریی −٠.١٦٪ لە ڕۆژێکدا؛ GBP/USD لەسەر ١.٢٧٨٦ و USD/JPY لەسەر ١٦١.٦٨٤ بوون. بازاڕ چووەتە ناو هەفتەکانی پشووی کۆتایی ساڵ؛ ئاڕاستەی نرخ هەرچییەک بێت، تێچووی هەر مامەڵەیەک هەر دەدرێت.",
+      "ڕاپۆرتی کردنەوەی بازاڕی دووشەممە ٢١ی دیسەمبەر، نرخی نیشاندەری EUR/USDی ١.٠٦٧٦ ڕاگەیاند و وەبیری هێنایەوە کە نەختینەیی بەیانی دووشەممە «زۆر کەمە» تا ناوەندە ئاسیاییەکان دێنە ناو بازاڕەوە. هاوکات، ڕێبەری مامەڵەکانی پشوو وەبیر دەهێنێتەوە کە بە کەمبوونەوەی کڕیار و فرۆشیار، مەودای کڕین و فرۆشتن (Bid-Ask Spread) فراوان دەبێت و فەرمانی بازاڕ دوورتر لەو نرخەی بینراوە جێبەجێ دەبێت (لغزش یان خلیسکانی نرخ).",
+      "بۆ سکاڵپەرێک کە ئامانجی هەر مامەڵەیەکی چەند پیپێکە، هەر ئەم گۆڕانکارییە بچووکانە دیاری دەکەن کە ئایا ستراتیژییەکە بە گشتی هیوای بیرکارییانەی ئەرێنی هەیە یان نا. بابەتی ئەم وتارە ئاڕاستەی بازاڕ نییە، بەڵکو ژمێریاری وردی تێچووەکانە."
+     ]
+    },
+    {
+     "h": "چەمک: تێچووی هاتن و چوون و ڕێژەی سەرکەوتنی یەکسانبوونی تێچوو",
+     "t": [
+      "تێچووی هاتن و چوون (Round-Trip Cost) بریتییە لە کۆی سپرید، کرێی چوونەژوورەوە و دەرچوون و خلیسکانی نرخ. دەبێت بکرێت بە یەکەی پیپ تا لەگەڵ ئامانج و سنووری زیان بەراورد بکرێت. لە هەژماری «خاو» سپرید کەمە و کرێ جیاوازە؛ لە هەژماری «ستاندارد»دا کرێ لەناو سپریدەکەدا شاردراوەتەوە.",
+      "ئەگەر ئامانجی قازانج T پیپ، سنووری زیان S پیپ و تێچووی هاتن و چوون K پیپ بێت، قازانجی پوختی سەرکەوتن T−K و زیانی پوختی دۆڕان S+K دەبێت. ڕێژەی سەرکەوتنی یەکسانبوونی تێچوو یەکسانە بە (S+K)/(T+S). خاڵی گرنگ: K هەم لە قازانج کەم دەبێتەوە و هەم بۆ زیان زیاد دەبێت، بۆیە کاریگەرییەکەی دوو هێندەی دەرکەوتەکەیەتی.",
+      "«تا تایم فرەیم بچووکتر بێت، دەنگی ژاوەژاو بەرزترە؛ و مێشکی ماندوو ژاوەژاو بە پەیام تێدەگات.» — ئومێد دەباغچی مکری",
+      "لە سکاڵپینگدا، T و S بچووکن، بۆیە K پشکێکی گەورەی لە هەردووکیاندا هەیە؛ هەر ئەمەیە کە تێچوو لە بەشێکی لاوەکییەوە دەکاتە گۆڕاوێکی سەرەکی بۆ بڕیاردان."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەکان: سپرید، کێبڕکێ و ئەنجام دوای لێدەرکردنی کرێ",
+     "t": [
+      "هوانگ و ماسولیس (١٩٩٩) نیشانیان دا سپریدی بازاڕی نەختی دراو بە زیادبوونی کێبڕکێی نێوان دیلەرەکان کەم دەبێتەوە، تەنانەت دوای کۆنتڕۆڵکردنی ناجێگیری؛ مەزەندەی ئەوان ئەوەیە کە زیادبوونی دیلەرێکی کێبڕکێکار، سپریدی مامناوەند ١.٧٪ کەم دەکاتەوە. بۆلێرسلۆ و مێلڤین (١٩٩٤)یش پەیوەندیی ئەرێنیی قەبارەی سپرید لەگەڵ ناجێگیرییان لە بازاڕی دراودا بەڵگەدار کرد؛ واتە سپرید ڕێک لەو کاتژمێرانەدا کە ناجێگیری زۆرە یان بازاڕ قووڵایی کەمە، فراوان دەبێت.",
+      "باربەر، لی، لیو و ئودین (٢٠١٤) مامەڵەکارانی ڕۆژانەی تایوانیان لێکۆڵینەوە کرد: ٥٠٠ مامەڵەکاری پلە یەک قازانجی ڕۆژانەی ٦١.٣ خاڵی بنەڕەتی پێش کرێ و ٣٧.٩ خاڵی بنەڕەتی دوای کرێیان هەبوو؛ واتە ٢٣.٤ خاڵی بنەڕەتی لە ڕۆژێکدا خەرجی تێچوو بوو. لە گروپی لاوازدا، قازانج لە −١١.٥ گەیشتە −٢٨.٩ خاڵی بنەڕەتی و کەمتر لە ١٪ی دانیشتووان بە شێوەیەکی بەردەوام دوای کرێ قازانجی نائاساییان هەبوو.",
+      "لە بازاڕی داهاتووی پشکەکانی بەڕازیل، لەو کەسانەی لانیکەم ٣٠٠ ڕۆژ مامەڵەی ڕۆژانەیان بەردەوام کرد، ٩٧٪ تووشی زیان بوون و تەنها ٠.٤٪ زیاتر لە مووچەی ڕۆژانەی کارمەندێکی بانک (٥٤ دۆلار) داهاتیان هەبوو (شاگە و هاوکاران، ٢٠٢٠).",
+      "هەیمەر و شەمشەک (٢٠١٩) نیشانیان دا سەقفی قەرز (Leverage) لە فارێکسی تاکەکەسی ئەمریکا قەبارەی مامەڵەکانی ٢٣٪ کەم کردەوە و زیانی مامەڵەکارانی خاوەن قەرزی زۆری ٤٠٪ کەم کردەوە، بێ ئەوەی نرخی ڕێژەیی کڕین و فرۆشتنی برۆکەرەکان بگۆڕێت. نۆڤی-مارکس و ڤێلیکۆڤ (٢٠١٦)یش بۆیان دەرکەوت زۆربەی ئەو ستراتیژییانەی کە سووڕی یەک-لایەنەی مانگانەیان کەمتر لە ٥٠٪ە، دوای تێچووەکان بە مانادار دەمێننەوە، بەڵام لە ستراتیژییە خێراکاندا ژمارەیەکی کەم دەمێننەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: بودجەی تێچوو پێش بک-تێست",
+     "t": [
+      "هەنگاوی یەکەم، دروستکردنی «کارتی تێچوو» بۆ هەر جووت-دراوێکە: سپریدی مامناوەند، کرێی هەر لاتێک، خلیسکانی مامناوەند و گۆڕانی ئەمانە لە کاتژمێرە جیاوازەکاندا. خشتەی برۆکەرێک بۆ هەژماری خاو، سپریدی مامناوەندی EUR/USD بە ٠.١، GBP/USD بە ٠.٢ و USD/JPY بە ٠.٣ پیپ نیشان دەدات و بۆ هەژماری ستاندارد بە ڕیزبەندی ١.١، ١.٢ و ١.٣ پیپ؛ کرێی هەژماری دۆلاری ٣.٥٠ دۆلار بۆ هەر لاتێک دیاری کراوە و داتاکان پەیوەستن بە دیسەمبەری ٢٠٢٥.",
+      "هەنگاوی دووەم، کات-دانانە: یەکگرتنی لەندەن و نیویۆرک (٨ی بەیانی تا ١٢ی نیوەڕۆ بە کاتی ڕۆژهەڵاتی ئەمریکا) بەزۆری زۆرترین قەبارە و نەختینەیی و سپریدی توندتری هەیە، بەڵام جووڵە هەواڵییە توندەکانیش لەم کاتەدان. لە بەرامبەردا، بەیانی دووشەممە و ڕۆژانی پشوو خراپترین دۆخی تێچوویان هەیە.",
+      "هەنگاوی سێیەم، پێوەری پەسەندکردنە: ستراتیژی تەنها کاتێک شایەنی لێکۆڵینەوەیە کە ڕێژەی سەرکەوتنی ڕاستەقینەی لە بک-تێستی «لەگەڵ تێچوو»دا بە مەودای متمانەی پێویستەوە لە ڕێژەی سەرکەوتنی یەکسانبوونی تێچوو بەرزتر بێت؛ نەک تەنها ئەوەی قازانجی ناپوختی ئەرێنی هەبێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: یەکسانبوونی تێچووی سکاڵپێکی سێ پیپی لە EUR/USD",
+     "t": [
+      "هەنگاوی ١، بەهای پیپ: بۆ لاتێکی ستاندارد (١٠٠٠٠٠ یەکە) و قەبارەی پیپی ٠.٠٠٠١، بەهای هەر پیپێکی EUR/USD یەکسانە بە ١٠ دۆلار.",
+      "هەنگاوی ٢، تێچووی هەژماری خاو: بە گریمانەی وەرگرتنی ٣.٥٠ دۆلار لە چوونەژوورەوە و هەمان بڕ لە دەرچوون، کرێی هاتن و چوون ٧ دۆلار واتە ٠.٧ پیپە؛ لەگەڵ سپریدی مامناوەندی ٠.١، کۆی تێچوو دەبێتە ٠.٨ پیپ. لە هەژماری ستاندارددا، بە گریمانەی نەبوونی کرێی جیاواز، تێچووەکە هەمان سپریدی ١.١ پیپە.",
+      "هەنگاوی ٣، تێچوو بە شێوەی ڕێژەی نرخ: ٠.٨ پیپ واتە ٠.٠٠٠٠٨ یەکەی نرخ؛ بە نرخی ١.٠٦٩، تێچووی هەر هاتن و چوونێک نزیکەی ٠.٠٠٧٥٪ی بەهای مامەڵەکەیە.",
+      "هەنگاوی ٤، ڕێژەی سەرکەوتنی یەکسانبوونی تێچوو: بۆ ئامانج و سنووری زیانی گریمانەیی ٣ پیپ، لە هەژماری خاودا قازانجی پوختی سەرکەوتن ٢.٢ و زیانی پوختی ٣.٨ پیپە و ڕێژەی سەرکەوتنی یەکسانبوونی تێچوو دەبێتە ٦٣.٣٣٪؛ لە هەژماری ستاندارددا ئەم ژمارەیە ٦٨.٣٣٪ە. بێ تێچوو، هەمان پێکهاتە تەنها پێویستی بە ٥٠٪ سەرکەوتن بوو.",
+      "هەنگاوی ٥، پشکی تێچوو لە ئامانج: ٠.٨ پیپ یەکسانە بە ٢٦.٦٧٪ی ئامانجی سێ پیپی. ئەگەر لە نەختینەیی کەمدا سپرید بە شێوەیەکی گریمانەیی ٠.٤ پیپ فراوانتر ببێت، تێچوو دەگاتە ١.٢ پیپ و ڕێژەی سەرکەوتنی یەکسانبوونی تێچوو دەگاتە ٧٠٪.",
+      "هەنگاوی ٦، کاریگەری ساڵانە: بە ٢٠ مامەڵە لە ڕۆژێکدا و ٢٥٠ ڕۆژی کاری (گریمانەیی)، ٥٠٠٠ هاتن و چوون ئەنجام دەدرێت. بە قەبارەی ٠.١ لات (بەهای پیپ ١ دۆلار)، تێچووی ساڵانە ٤٠٠٠ دۆلارە؛ واتە ٤٠٪ی هەژمارێکی گریمانەیی ١٠٠٠٠ دۆلاری، پێش یەکەم پیپ قازانج.",
+      "هەنگاوی ٧، بەراوردی جووتەکان: بەهای پیپی USD/JPY بۆ لاتێک بە نرخی ١٦١.٦٨٤ نزیکەی ٦.١٨٥ دۆلارە؛ کرێی ٧ دۆلاری لەم جووتەدا ١.١٣ پیپە و لەگەڵ سپریدی ٠.٣، کۆی تێچوو دەبێتە ١.٤٣ پیپ؛ نزیکەی ١.٨ هێندەی EUR/USD."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "خلیسکانی نرخ بە سفر مەزانە. ژمارەکانی خشتەی سپرید مامناوەندن و لە کاتی هەواڵ یان کاتژمێرە کەم-قووڵاییەکاندا، تێچووی ڕاستەقینە دەکرێت چەند هێندە بێت؛ بک-تێست دەبێت بە تێچووی ڕەشبینانەش دووبارە بکرێتەوە.",
+      "کەمکردنەوەی قەرز تێچووی هەر مامەڵەیەک کەم ناکاتەوە، بەڵام وەک بەڵگەکانی سەقفی قەرز نیشانی دەدەن، زیانی ناشی لە زۆر-مامەڵەکردن سنووردار دەکات؛ کۆنتڕۆڵکردنی ژمارەی مامەڵەکان بە ئەندازەی کۆنتڕۆڵکردنی سپرید گرنگە.",
+      "ئەنجامی توێژینەوەکان نیشانی دەدات کە کەلێنی نێوان قازانجی پێش و دوای کرێ بۆ زۆربەی مامەڵەکارانی خێرا یەکلاکەرەوەیە؛ هەر بانگەشەیەکی قازانجکردن بێ لیستی تەواوی تێچووەکان، ناتەواوە. ئەم بابەتە فێرکارییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "تێچووی هاتن و چوونی هەر جووت-دراوێکم بە پیپ و بە ڕێژەی نرخ ئەژمار کردووە.",
+    "ڕێژەی سەرکەوتنی یەکسانبوونی تێچووم بە هاوکێشەی (S+K)/(T+S) بۆ ئامانج و سنووری زیانی خۆم بەدەست هێناوە.",
+    "بک-تێستم بە سپریدی مامناوەند و بە سپریدی ڕەشبینانەی کاتژمێرە کەم-قووڵاییەکان دووبارە کردووەتەوە.",
+    "کاتژمێرەکانی مامەڵەکردنم لەگەڵ کاتی پڕ-نەختینەیی یەکگرتنی لەندەن و نیویۆرک ڕێکخستووە.",
+    "تێچووی ساڵانەم بە ژمارەی ڕاستەقینەی مامەڵەکانم و ڕێژەی ئەو بە سەرمایە پێوانە کردووە."
+   ],
+   "mistakes": [
+    "بەراوردی هەژماری خاو و ستاندارد تەنها بە سپرید، بێ گۆڕینی کرێ بۆ پیپ.",
+    "گریمانەی یەکسانبوونی تێچوو لە هەموو جووتەکاندا، لەکاتێکدا بەهای پیپی USD/JPY بە نرخی ڕۆژ دەگۆڕێت.",
+    "سکاڵپ لە کردنەوەی بازاڕی دووشەممە یان ڕۆژانی پشوو بە هەمان قەبارەی ڕۆژانی ئاسایی.",
+    "دادگاییکردنی ستراتیژی لەسەر بنەمای قازانجی ناپوخت و پشتگوێخستنی خلیسکانی نرخ."
+   ],
+   "terms": [
+    [
+     "Round-Trip Cost",
+     "کۆی سپرید، کرێی چوونەژوورەوە و دەرچوون و خلیسکانی نرخی مامەڵەیەک، کە بە پیپ یان ڕێژەی نرخ دەربڕدراوە."
+    ],
+    [
+     "Break-even Win Rate",
+     "کەمترین ڕێژەی سەرکەوتن کە بە ئامانج، سنووری زیان و تێچووی دیاریکراو، هیوای بیرکارییانە دەکاتە سفر."
+    ],
+    [
+     "Bid-Ask Spread",
+     "مەودای باشترین نرخی فرۆشتن و کڕین؛ بە کێبڕکێی دیلەرەکان کەم و بە ناجێگیری زۆر دەبێت."
+    ],
+    [
+     "Slippage",
+     "جیاوازی نرخی جێبەجێکردنی فەرمان لەگەڵ ئەو نرخەی کە کاتی ناردنی فەرمانەکە بینرابوو."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2236,5 +2418,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:43+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:50+00:00"
+  }
  }
 }

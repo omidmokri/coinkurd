@@ -359,6 +359,180 @@
      "شیب‌دارشدن منحنی همراه با افزایش بازده‌ها که بیشتر در قسمت بلند رخ می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Analyzing Yield Curve Behavior in Different Market Liquidity Regimes",
+   "dek": "Learn how the slope and volatility of the US Treasury yield curve behave differently in abundant, scarce, and crisis liquidity regimes, and how to quantitatively identify the current regime using the repo rate, reserves, and Federal Reserve purchases.",
+   "sections": [
+    {
+     "h": "Context: 17 bp positive slope and year-end repo pressure",
+     "t": [
+      "The 10-year Treasury yield closed at 4.98% on December 18, and the 2-year yield at 4.81%; meaning the 2s10s slope is 0.17 percentage points positive. NAI500 reported that this slope had previously narrowed to about 10 bp, while the 3-month to 10-year spread is still 45 bp positive. Data from the site recorded the 10-year yield at 5.02% on December 21.",
+      "In the money market, the year-end turn repo was priced at about 4.34%, which is 9 bp above the top of the 4.0% to 4.25% target range, and banks borrowed nearly $99 billion from the Standing Repo Facility (SRF) in a few sessions. The Federal Reserve has set the Interest on Reserve Balances (IORB) at 4.15% and has resumed Treasury bill purchases to maintain sufficient reserves.",
+      "According to a political.org report, the Federal Reserve is purchasing about $10 billion in short-term bills between December 14 and January 14, which is accompanied by $12.4 billion in reinvestment purchases; totaling $22.4 billion in official demand for short-term paper. The Dollar Index was also 106.16 on December 21 and has grown by 2.18% in one month."
+     ]
+    },
+    {
+     "h": "Concept: Three liquidity regimes and three curve behaviors",
+     "t": [
+      "Abundant Liquidity Regime: Bank reserves are high, repo trades below the interest on reserves, and intermediaries have balance sheet capacity to hold long-term bonds; the term premium is compressed and the curve is mostly driven by policy rate expectations. Scarce Liquidity Regime: Repo moves above the interest on reserves, the cost of financing bond positions rises, and the long end of the curve demands more premium to absorb supply. Crisis Regime: Market liquidity and funding liquidity destroy each other, and the flight to quality pulls the short end down sharply.",
+      "Thus, the curve slope is not just a message of growth or recession; part of it is the price of balance sheet capacity. This distinction explains why the prolonged 2022-2024 inversion ended without a recession.",
+      "“Money markets are the plumbing of the financial system: nobody looks at them until the day a pipe bursts and the whole building floods.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Liquidity spirals, intermediary leverage, and dealer balance sheets",
+     "t": [
+      "Brunnermeier and Pedersen (Review of Financial Studies, 2009) showed that margins are destabilizing and that market liquidity and funding liquidity reinforce each other; the result is a liquidity spiral, sudden liquidity dry-ups, and flight to quality.",
+      "Adrian and Shin (Journal of Financial Intermediation, 2010) found that market-valued leverage is highly pro-cyclical and that repo is the primary margin for adjusting intermediary balance sheets; in their view, total liquidity can be considered the rate of change of financial intermediaries' balance sheets.",
+      "Du, Hebert, and Li (2023) showed that after the Global Financial Crisis, dealers moved from a net-short to a net-long position in long-term bonds, and observed yields shifted from a \"net-short\" curve to a \"net-long\" curve; Treasury supply is a likely driver of this regime shift. Gagnon et al. (2011) also showed that the Federal Reserve's large-scale purchases lowered long-term rates primarily by reducing risk and term premiums.",
+      "The BIS report on the September 2019 stress reminds us that the intraday repo range is usually 10 and at most 20 bp, but in that event, it jumped to about 700 bp; meaning the transition from a scarce regime to a crisis can be discontinuous."
+     ]
+    },
+    {
+     "h": "Analytical Framework: A four-metric dashboard for regime identification",
+     "t": [
+      "Repo spread from IORB: Negative means abundance, positive and persistent means scarcity, a multi-fold jump means crisis.",
+      "Central bank balance sheet behavior: Resuming bond purchases to maintain sufficient reserves is a sign of approaching the scarcity threshold.",
+      "Type of curve movement: Simultaneous rise in yields with steepening (Bear Steepening) in a scarce regime usually indicates a term premium, not just inflation expectations.",
+      "Bond volatility: Read the bond volatility index alongside the slope; rising volatility accompanied by more expensive repo is a sign of a liquidity spiral risk."
+     ]
+    },
+    {
+     "h": "Example on today's data: Scarce regime, not crisis",
+     "t": [
+      "Step 1, slope change in one week: On December 11, the 10-year yield was 4.88% and the 2-year was 4.74%; slope 0.14 percentage points. By December 18, the 10-year yield rose 0.10 and the 2-year 0.07 points, and the slope steepened by 0.03 points; a bear steepening pattern.",
+      "Step 2, repo spread: Year-end repo of 4.34% minus IORB of 4.15% equals 0.19 percentage points. This number is positive, so it is not an abundant regime; but compared to the 700 bp jump in 2019, it is about 36.84 times smaller, so it is not a crisis either.",
+      "Step 3, volatility and expectations: The bond volatility index fell from 90.8 to 87.6, a 3.2 point decrease; and futures contracts have priced in an average rate of 4.64% by June 2027 against the current 4.14%; a 0.50 percentage point expected increase.",
+      "Conclusion: Positive repo, resumption of bond purchases, and bear steepening alongside decreasing volatility paint a picture of a \"scarce but controlled\" regime; in this regime, part of the 0.17 point positive slope should be attributed to balance sheet costs, not just the growth outlook."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Repo pressure at year-end and quarter-end is somewhat seasonal and can reverse after passing the balance sheet date; Reuters expects the year-end turn rate to retreat toward 4.25%. The debt ceiling, which will likely become binding from February, could change the regime again.",
+      "The regime boundary does not have a fixed threshold and is generalized from historical data such as 2019; read each metric alongside the others. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have recorded the repo rate spread from the interest on reserve balances.",
+    "I have decomposed the slope change into the contribution of the short end and the long end.",
+    "I have included central bank balance sheet actions in the analysis.",
+    "I have examined bond volatility simultaneously with the slope.",
+    "I have separated the year-end seasonal effect from the regime shift."
+   ],
+   "mistakes": [
+    "Interpreting every steepening as a sign of economic growth.",
+    "Ignoring the cost of dealer balance sheets at the long end of the curve.",
+    "Mistaking seasonal repo pressure for the start of a liquidity crisis.",
+    "Relying on a single metric to determine the regime."
+   ],
+   "terms": [
+    [
+     "Term Premium",
+     "Term premium; the extra yield that an investor demands for holding long-term bonds instead of rolling over short-term bonds."
+    ],
+    [
+     "IORB",
+     "The interest rate that the Federal Reserve pays on bank reserves."
+    ],
+    [
+     "Liquidity Spiral",
+     "Liquidity spiral; the mutual reinforcement of declining market liquidity and funding liquidity."
+    ],
+    [
+     "Bear Steepening",
+     "Curve steepening accompanied by rising yields that occurs mostly at the long end."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکردنەوەی ڕەفتاری چەماوەی قازانج لە ڕژێمە جیاوازەکانی نەختینەی بازاڕدا",
+   "dek": "فێربن کە چۆن لێژی و گۆڕانکاریی چەماوەی قازانجی خەزێنەی ئەمریکا لە ڕژێمەکانی نەختینەی زۆر، کەم و قەیراناویدا ڕەفتاری جیاوازی هەیە و چۆن بە بەکارهێنانی ڕێژەی ڕیپۆ، یەدەگەکان و کڕینەکانی فیدراڵ ڕیزێڤ، ڕژێمی ئێستا بە شێوەیەکی چەندایەتی دەستنیشان بکەن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: لێژیی ئەرێنیی 17 خاڵی بنەڕەتی و فشاری ڕیپۆ لە کۆتایی ساڵدا",
+     "t": [
+      "قازانجی قەواڵەی 10 ساڵەی خەزێنە لە 18ی دیسەمبەر لە 4.98% و قازانجی 2 ساڵە لە 4.81% داخرا؛ واتە لێژیی 2 بۆ 10 ساڵ 0.17 خاڵی سەدی ئەرێنییە. NAI500 ڕاپۆرتی دا کە ئەم لێژییە پێشتر تا نزیکەی 10 خاڵی بنەڕەتی تەسک ببووەوە، لە کاتێکدا جیاوازیی 3 مانگە و 10 ساڵە هێشتا 45 خاڵی بنەڕەتی ئەرێنییە. داتای ماڵپەڕەکە قازانجی 10 ساڵەی لە 21ی دیسەمبەردا 5.02% تۆمار کردووە.",
+      "لە بازاڕی پارەدا، ڕیپۆی ماوەی تێپەڕینی ساڵ بە نزیکەی 4.34% نرخێنرا، واتە 9 خاڵی بنەڕەتی بەرزتر لە سەقفی مەودای ئامانجی 4.0 بۆ 4.25%، و بانکەکان لە چەند دانیشتنێکدا نزیکەی 99 ملیار دۆلار لە ئاسانکارییەکانی ڕیپۆی هەمیشەیی (SRP) قەرزیان کرد. فیدراڵ ڕیزێڤ ڕێژەی سووی یەدەگەکانی (IORB) بە 4.15% دیاری کردووە و کڕینی بەڵگەنامەکانی خەزێنەی بۆ پاراستنی یەدەگی پێویست دەست پێکردووەتەوە.",
+      "بەپێی ڕاپۆرتی political.org، فیدراڵ ڕیزێڤ لە نێوان 14ی دیسەمبەر و 14ی ژانویە نزیکەی 10 ملیار دۆلار بەڵگەنامەی کورتخایەن دەکڕێت کە لەگەڵ 12.4 ملیار دۆلار کڕینی دووبارە سەرمایەگوزاریدا دەبێت؛ بە کۆی گشتی 22.4 ملیار دۆلار داواکاریی فەرمی بۆ قەواڵە کورتخایەنەکان. شاخصی دۆلاریش لە 21ی دیسەمبەردا 106.16 بوو و لە ماوەی یەک مانگدا 2.18% گەشەی کردووە."
+     ]
+    },
+    {
+     "h": "چەمک: سێ ڕژێمی نەختینە و سێ ڕەفتاری چەماوە",
+     "t": [
+      "ڕژێمی نەختینەی زۆر: یەدەگی بانکی زۆرە، ڕیپۆ لە ژێر ڕێژەی یەدەگەکان مامەڵەی پێوە دەکرێت و ترازنامەی نێوەندگیەرەکان بۆ پاراستنی قەواڵە درێژخایەنەکان جێگەی هەیە؛ قازانجی ماوە (Term Premium) پەستێنراوە و چەماوەکە زیاتر شوێن پێشبینییەکانی ڕێژەی سیاسەتی دەکەوێت. ڕژێمی نەختینەی کەم: ڕیپۆ لە ڕێژەی یەدەگەکان بەرزتر دەبێتەوە، تێچووی دابینکردنی دارایی بۆ پێگەی قەواڵەکان بەرز دەبێتەوە و بەشی درێژی چەماوەکە بۆ ڕاکێشانی خستنەڕوو قازانجی زیاتری دەوێت. ڕژێمی قەیران: نەختینەی بازاڕ و نەختینەی دابینکردنی دارایی یەکتر تێکدەشکێنن و پەلاماردان بۆ سەر سەرمایەی ئەمین، بەشی کورت بە توندی دادەبەزێنێت.",
+      "کەواتە لێژیی چەماوە تەنها پەیامی گەشە یان پاشەکشە نییە؛ بەشێکی نرخی توانای ترازنامەیە. هەر ئەم جیاکارییە ڕوونی دەکاتەوە بۆچی پێچەوانەبوونەوەی درێژخایەنی 2022 تا 2024 بێ پاشەکشە کۆتایی هات.",
+      "«بازاڕەکانی پارە بۆریکێشیی سیستەمی دارایین؛ کەس سەیریان ناکات تا ئەو ڕۆژەی بۆرییەک دەتەقێت و هەموو بیناکە ئاو دەیگرێت.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: خولگەی نەختینە، قەرزاریی نێوەندگیەرەکان و ترازنامەی دیلەرەکان",
+     "t": [
+      "برۆنەرمایر و پادرسن (Review of Financial Studies, 2009) نیشانیان دا کە بڕە گەرەنتییەکان ناسەقامگیرکەرن و نەختینەی بازاڕ و نەختینەی دابینکردنی دارایی یەکتر بەهێز دەکەن؛ ئەنجامەکەی خولگەی نەختینە، وشکبوونی لەناکاوی نەختینە و ڕاکردن بەرەو کوالێتییە.",
+      "ئادریان و شین (Journal of Financial Intermediation, 2010) بۆیان دەرکەوت کە قەرزاریی نرخێنراو بە بازاڕ بە توندی هاوخوڵقە و ڕیپۆ حاشییەی سەرەکیی ڕێکخستنی ترازنامەی نێوەندگیەرەکانە؛ بە دەربڕینی ئەوان نەختینەی گشتی دەکرێت بە ڕێژەی گۆڕانی ترازنامەی نێوەندگیەرە داراییەکان دابنرێت.",
+      "دوو، هێبێرت و لی (2023) نیشانیان دا دوای قەیرانی دارایی جیهانی، دیلەرەکان لە پێگەی فرۆشتنی پوختەوە بۆ کڕینی پوختی قەواڵە درێژخایەنەکان چوون و قازانجە بینراوەکان لە چەماوەی «فرۆشتنی پوخت» بۆ چەماوەی «کڕینی پوخت» گواسترانەوە؛ خستنەڕووی قەواڵەی خەزێنە هاندەری ئەگەریی ئەم گۆڕانی ڕژێمەیە. گانیۆن و هاوکاران (2011)یش نیشانیان دا کڕینە بەرفراوانەکانی فیدراڵ ڕیزێڤ ڕێژە درێژخایەنەکانی بە پلەی یەکەم لە ڕێگەی کەمکردنەوەی قازانجی مەترسی و قازانجی ماوە دابەزاند.",
+      "ڕاپۆرتی BIS لەبارەی گرژیی سێپتەمبەری 2019 بیر دەخاتەوە کە مەودای ڕۆژانەی ڕیپۆ بەزۆری 10 و بە ئەوپەڕی 20 خاڵی بنەڕەتییە، بەڵام لەو ڕووداوەدا بۆ نزیکەی 700 خاڵی بنەڕەتی بەرز بووەوە؛ واتە گواستنەوە لە ڕژێمی کەم بۆ قەیران دەکرێت پچڕپچڕ بێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: داشبۆردی چوار پێوەرەی دەستنیشانکردنی ڕژێم",
+     "t": [
+      "مەودای ڕیپۆ لە ڕێژەی یەدەگەکان: نەرێنی واتە زۆری، ئەرێنی و جێگیر واتە کەمی، بازدانی دەیان هێندە واتە قەیران.",
+      "ڕەفتاری ترازنامەی بانکی ناوەندی: دەستپێکردنەوەی کڕینی قەواڵە بۆ پاراستنی یەدەگی پێویست نیشانەی نزیکبوونەوەیە لە سنووری کەمی.",
+      "جۆری جووڵەی چەماوە: بەرزبوونەوەی هاوکاتی قازانجەکان لەگەڵ لێژبوون (Bear Steepening) لە ڕژێمی کەمی‌دا بەزۆری قازانجی ماوە نیشان دەدات، نەک تەنها پێشبینییە هەڵاوسانییەکان.",
+      "گۆڕانکاریی قەواڵەکان: شاخصی گۆڕانکاریی قەواڵەکان لە تەنیشت لێژییەوە بخوێننەوە؛ بەرزبوونەوەی گۆڕانکاری لەگەڵ گرانبوونی ڕیپۆ، نیشانەی مەترسیی خولگەی نەختینەیە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ڕژێمی کەم، نەک قەیراناوی",
+     "t": [
+      "هەنگاوی 1، گۆڕانی لێژی لە یەک هەفتەدا: لە 11ی دیسەمبەر قازانجی 10 ساڵە 4.88 و 2 ساڵە 4.74% بوو؛ لێژی 0.14 خاڵی سەدی. تا 18ی دیسەمبەر قازانجی 10 ساڵە 0.10 و 2 ساڵە 0.07 خاڵ بەرز بووەوە و لێژی 0.03 خاڵ توندتر بوو؛ ئەڵگۆری لێژبوونی بەرزبوونەوە.",
+      "هەنگاوی 2، مەودای ڕیپۆ: ڕیپۆی کۆتایی ساڵ 4.34% کەمکردنەوەی ڕێژەی یەدەگی 4.15% یەکسانە بە 0.19 خاڵی سەدی. ئەم ژمارەیە ئەرێنییە، کەواتە ڕژێمی زۆر نییە؛ بەڵام بە بەراورد لەگەڵ بازدانی 700 خاڵی بنەڕەتیی 2019 نزیکەی 36.84 جار بچووکترە، کەواتە قەیراناویش نییە.",
+      "هەنگاوی 3، گۆڕانکاری و پێشبینییەکان: شاخصی گۆڕانکاریی قەواڵەکان لە 90.8 بۆ 87.6 گەیشت، واتە 3.2 خاڵ دابەزین؛ و گرێبەستەکانی داهاتوو تێکڕای ڕێژەی 4.64%ی تا ژوئەنی 2027 بەرامبەر 4.14%ی ئێستا نرخاندووە؛ 0.50 خاڵی سەدی بەرزبوونەوەی پێشبینیکراو.",
+      "ئەنجام: ڕیپۆی ئەرێنی، دەستپێکردنەوەی کڕینی قەواڵە و لێژبوونی بەرزبوونەوە لە تەنیشت گۆڕانکاریی بەرەو دابەزین، وێنەی ڕژێمێکی «کەم بەڵام کۆنترۆڵکراو» دەدات؛ لەم ڕژێمەدا بەشێک لە لێژیی ئەرێنیی 0.17 خاڵییەکە دەبێت بۆ تێچووی ترازنامە بگەڕێندرێتەوە، نەک تەنها بۆ ئاسۆی گەشە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "فشاری ڕیپۆ لە کۆتایی ساڵ و کۆتایی وەرزی تا ڕادەیەک وەرزییە و دەکرێت دوای تێپەڕینی ڕێکەوتی ترازنامە بگەڕێتەوە؛ Reuters چاوەڕوان دەکات ڕێژەی ماوەی کۆتایی ساڵ بەرەو 4.25% پاشەکشە بکات. سەقفی قەرز کە ئەگەری هەیە لە فێبریوەرییەوە پابەندکەر بێت، دەکرێت ڕژێمەکە دووبارە بگۆڕێت.",
+      "سنووری ڕژێمەکان ئاستێکی جێگیری نییە و لە داتا مێژووییەکان وەک 2019 گشتێنراوە؛ هەر پێوەرێک لە تەنیشت ئەوانی ترەوە بخوێننەوە. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "مەودای ڕێژەی ڕیپۆ لە ڕێژەی سووی یەدەگەکانم تۆمار کردووە.",
+    "گۆڕانی لێژییم بۆ پشکی بەشی کورت و بەشی درێژ شیکار کردووە.",
+    "کردەوە ترازنامەییەکانی بانکی ناوەندیم لە شیکارەکەدا جێگیر کردووە.",
+    "گۆڕانکاریی قەواڵەکانم هاوکات لەگەڵ لێژییدا لێکۆڵینەوە لێ کردووە.",
+    "کاریگەریی وەرزیی کۆتایی ساڵم لە گۆڕانی ڕژێم جیا کردووەتەوە."
+   ],
+   "mistakes": [
+    "لێکدانەوەی هەر لێژبوونێک وەک نیشانەی گەشەی ئابووری.",
+    "گوێنەدان بە تێچووی ترازنامەی دیلەرەکان لە بەشی درێژی چەماوەکەدا.",
+    "هەڵە تێگەیشتن لە فشاری وەرزیی ڕیپۆ لەگەڵ دەستپێکی قەیرانی نەختینە.",
+    "پشت بەستن بە یەک پێوەر بۆ دیاریکردنی ڕژێم."
+   ],
+   "terms": [
+    [
+     "Term Premium",
+     "قازانجی ماوە؛ ئەو قازانجە زیادەیەی وەبەرهێنەر بۆ پاراستنی قەواڵە درێژخایەنەکان لە جیاتی گەڕاندنەوەی قەواڵە کورتەکان دەیەوێت."
+    ],
+    [
+     "IORB",
+     "ڕێژەی سوویەک کە فیدراڵ ڕیزێڤ بە یەدەگی بانکەکان دەیدات."
+    ],
+    [
+     "Liquidity Spiral",
+     "خولگەی نەختینە؛ بەهێزکردنی یەکترانەی دابەزینی نەختینەی بازاڕ و نەختینەی دابینکردنی دارایی."
+    ],
+    [
+     "Bear Steepening",
+     "لێژبوونی چەماوە لەگەڵ بەرزبوونەوەی قازانجەکان کە زیاتر لە بەشی درێژدا ڕوو دەدات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1584,5 +1758,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:07:59+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:08:04+00:00"
+  }
  }
 }

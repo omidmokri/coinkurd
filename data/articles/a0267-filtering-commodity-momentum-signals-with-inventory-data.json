@@ -399,6 +399,176 @@
      "اختلاف تغییر گزارش‌شدهٔ انبار با انتظار بازار پیش از انتشار گزارش."
     ]
    ]
+  },
+  "en": {
+   "title": "Strategies for filtering momentum signals with inventory data",
+   "dek": "Learn how to filter commodity momentum signals using inventory deviation from the five-year average, and calculate signal alignment and risk budget step-by-step using the December 2026 oil and gas inventory reports.",
+   "sections": [
+    {
+     "h": "Context: Negative oil momentum versus sub-average inventory",
+     "t": [
+      "According to the site's data, WTI oil closed at $77.73 on December 15, 2026, with a one-month change of -15.47%; this means the short-term momentum signal is clearly bearish. Meanwhile, Brent reached $93.9 on December 22, with a weekly growth of 12.9% and a one-year growth of 55.28%. Two oil contracts are simultaneously sending different messages.",
+      "The weekly report from the U.S. Energy Information Administration (EIA) adds another perspective: U.S. crude oil inventories fell by 2.1 million barrels in the week ending December 11, reaching 422.5 million barrels, about 1% below the five-year average; while a Reuters survey expected an increase of 860,000 barrels. Thus, the price has fallen, but physical inventory shows a relative shortage.",
+      "In natural gas, the situation is the opposite: inventory reached 3756 billion cubic feet after the weekly withdrawal, 219 billion above the five-year average of 3537 and above the entire five-year range. The January contract closed at $3.607 on December 17 with a 7.44% drop, and according to the site's data, the one-year change of the contract is near -10.17%."
+     ]
+    },
+    {
+     "h": "Concept: Why inventory determines the quality of the momentum signal",
+     "t": [
+      "Time-Series Momentum means using the direction of an asset's past returns as a predictor for the direction of future returns. In commodities, this signal is fueled by two sources: the market's gradual reaction to information, and the risk premium tied to the physical state of supply and demand.",
+      "The Theory of Storage states that the difference between futures and spot prices (Basis) is explained by interest rates, storage costs, and the convenience yield. When inventory is low, holding the physical commodity is more valuable, the convenience yield rises, and the curve moves toward backwardation. Therefore, inventory is a state variable: the same past return has a different meaning in low inventory than in high inventory.",
+      "The inventory filter means the momentum signal is accepted at full weight only when it is aligned with the inventory status: positive momentum accompanied by sub-average inventory, or negative momentum accompanied by above-average inventory. In an unaligned state, the signal weight is reduced, rather than its direction being reversed.",
+      "“Whoever checks the price every hour sees more noise than trend; an eye held too close sees the forest leaf by leaf.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Commodity momentum is partly the selection of low-inventory commodities",
+     "t": [
+      "Moskowitz, Ooi, and Pedersen found significant time-series momentum in 58 liquid futures instruments, including commodities: returns persist in the 1 to 12-month horizon and partially revert in longer horizons. This strategy had significant abnormal returns with low dependence on standard factors.",
+      "Gorton, Hayashi, and Rouwenhorst, using data from 31 commodity futures and physical inventory, showed that the futures risk premium changes with the inventory level, the convenience yield decreases non-linearly as inventory increases, and the returns of momentum and backwardation strategies partly come from selecting low-inventory commodities. This result is the theoretical basis for the inventory filter: if part of the momentum profit is actually a reward for physical scarcity, a signal accompanied by high inventory lacks its main pillar.",
+      "Fama and French found predictive power in the price basis for 10 out of 21 commodities and variable risk premiums for five; Erb and Harvey also showed that futures with more attractive term structures had higher returns, with the caveat that selection based on hindsight can be misleading.",
+      "There are also two empirical warnings: Daniel and Moskowitz showed that momentum crashes occur in panic and high-volatility states and are partially predictable; and research in the Journal of Futures Markets showed that measurement error in inventory surprises underestimates its effect, and the corrected coefficient for oil is about twice and for gas about four times the simple estimate."
+     ]
+    },
+    {
+     "h": "Analytical framework: Three steps for filtering the signal",
+     "t": [
+      "Step one, raw signal: Read the direction of past returns in a specific horizon (e.g., one month and twelve months) and do not mix horizons.",
+      "Step two, inventory deviation: Compare inventory with the five-year average and record the sign and size of the deviation in percentage; also note the weekly report surprise relative to market expectations separately.",
+      "Step three, weighting rule: In the aligned state, use the full coefficient; in the unaligned state, use a reduced coefficient (in this example, hypothetically half); and in the absence of inventory data, hold no position. The rule must be written before seeing the result to avoid being tainted by hindsight optimization.",
+      "In high-volatility states, reduce the size of total positions, as momentum crashes are concentrated precisely in these situations."
+     ]
+    },
+    {
+     "h": "Example based on today's data: Inventory filter for crude oil and natural gas",
+     "t": [
+      "Step 1, oil inventory deviation: If 422.5 million barrels is about 1% below the five-year average, the approximate average is 426.77 million barrels and the deficit is about 4.27 million barrels. The week's surprise was also negative: a 2.1 million decrease against an expected 860,000 increase, meaning a surprise of -2.96 million barrels.",
+      "Step 2, gas inventory deviation: The surplus of 219 billion cubic feet over the 3537 average is 6.19%; inventory is also 153 billion higher than last year.",
+      "Step 3, alignment: In WTI oil, one-month momentum is -15.47% but inventory is below average and the surprise is negative; thus the signal is unaligned and its weight is reduced. In gas, one-year momentum is -10.17% and inventory is 6.19% above average; the bearish signal is aligned with high inventory. Note: The one-month change for gas is 4.93% positive, so the one-month horizon is inconsistent with the one-year horizon and only one pre-selected horizon should be used.",
+      "Step 4, risk budget: With a hypothetical $100,000 account and a hypothetical 1% risk for each full signal, the gas risk budget is $1,000. For oil with a hypothetical coefficient of 0.5, the budget becomes $500; total portfolio risk is $1,500, i.e., 1.5% of the account.",
+      "Step 5, cross-check with Brent: On December 16, Brent was $85.61 and WTI was $78.06; a difference of $7.55. When the global benchmark and the U.S. benchmark have such a gap, U.S. inventory only shows part of the global supply picture and the filter should be read with more caution."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Gas inventory changes direction in winter with a few temperature forecasts; the January contract fell 7.44% in one session. An aligned signal is not immune to one-day volatility, and position size must absorb this risk.",
+      "The five-year oil average in this example was reconstructed from the phrase \"about 1%\" and is approximate; for real work, the exact number from the EIA table is necessary. Also, momentum suffers crashes during panic periods, and the inventory filter does not eliminate this risk. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Choose the momentum horizon before seeing the data and keep it consistent across all commodities.",
+    "Record the inventory deviation from the five-year average as a percentage.",
+    "Separate the weekly report surprise relative to market expectations.",
+    "Write the weighting coefficient rule for the unaligned state in advance.",
+    "Reduce the size of total positions during high volatility."
+   ],
+   "mistakes": [
+    "Reversing the signal direction instead of reducing its weight in the unaligned state.",
+    "Using U.S. inventory to judge the global Brent benchmark without considering the difference between the two benchmarks.",
+    "Combining different momentum horizons for a single commodity and choosing the horizon that fits a preconceived notion.",
+    "Ignoring measurement error in inventory surprises."
+   ],
+   "terms": [
+    [
+     "Time-Series Momentum",
+     "Predicting the direction of an asset's future returns with the direction of the same asset's past returns in a specific horizon."
+    ],
+    [
+     "Convenience Yield",
+     "The value of holding a physical commodity, which increases non-linearly as inventory decreases."
+    ],
+    [
+     "Inventory Surprise",
+     "The difference between the reported inventory change and market expectations before the report is released."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی پاڵاوتنی نیشانەکانی مۆمێنتەم لەگەڵ داتاکانی کۆگاکراو",
+   "dek": "فێربن چۆن نیشانەی مۆمێنتەمی کاڵاکان بە بەکارهێنانی لادانی کۆگاکراو لە تێکڕای پێنج ساڵە پاڵاوتە بکەن و لەگەڵ ڕاپۆرتەکانی کۆگاکراوی نەوت و گازی کانوونی یەکەمی 2026، هاوئاهەنگی نیشانە و بودجەی مەترسی بە شێوەی هەنگاو بە هەنگاو حیساب بکەن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: مۆمێنتەمی نەرێنی نەوت بەرامبەر بە کۆگاکراوی ژێر تێکڕا",
+     "t": [
+      "بەپێی داتای ماڵپەڕەکە، نەوتی WTI لە 15ی کانوونی یەکەمی 2026 لەسەر 77.73 دۆلار داخرا و گۆڕانکاری مانگانەکەی -15.47% بوو؛ واتە نیشانەی مۆمێنتەمی کورتخایەن بە ئاشکرا دابەزیوە. لە هەمان کاتدا برێنت لە 22ی کانوونی یەکەم گەیشتە 93.9 دۆلار، بە گەشەی هەفتانەی 12.9% و گەشەی ساڵانەی 55.28%. دوو گرێبەستی نەوتی لە یەک کاتدا دوو پەیامی جیاواز دەدەن.",
+      "ڕاپۆرتی هەفتانەی ئیدارەی زانیاری وزەی ئەمریکا (EIA) وێنەیەکی دیکە زیاد دەکات: کۆگاکراوی نەوتی خاوی ئەمریکا لە هەفتەی کۆتایی 11ی کانوونی یەکەم 2.1 ملیۆن بەرمیل کەم بووەوە و گەیشتە 422.5 ملیۆن بەرمیل، نزیکەی 1% ژێر تێکڕای پێنج ساڵە؛ لە کاتێکدا ڕاپرسی ڕۆیتەرز چاوەڕێی زیادبوونی 860000 بەرمیلی دەکرد. کەواتە نرخ دابەزیوە، بەڵام کۆگای فیزیکی کەمییەکی ڕێژەیی نیشان دەدات.",
+      "لە گازی سروشتیدا دۆخەکە پێچەوانەیە: کۆگاکراو دوای کێشانی هەفتانە گەیشتە 3756 ملیار پێ سێجا، 219 ملیار بەرزتر لە تێکڕای پێنج ساڵەی 3537 و بەرزتر لە تەواوی مەودای پێنج ساڵە. گرێبەستی کانوونی دووەم لە 17ی کانوونی یەکەم بە دابەزینی 7.44% لەسەر 3.607 دۆلار داخرا و بەپێی داتای ماڵپەڕەکە، گۆڕانکاری ساڵانەی گرێبەستەکە نزیکەی -10.17%ە."
+     ]
+    },
+    {
+     "h": "چەمک: بۆچی کۆگاکراو، کوالێتی نیشانەی مۆمێنتەم دیاری دەکات",
+     "t": [
+      "مۆمێنتەمی زنجیرەی کاتی (Time-Series Momentum) واتە ئاڕاستەی گەڕانەوەی ڕابردووی سەرمایەیەک وەک پێشبینیکەری ئاڕاستەی گەڕانەوەی داهاتوو بەکاربهێنین. لە کاڵاکاندا ئەم نیشانەیە لە دوو سەرچاوەوە خۆراک دەدرێت: کاردانەوەی هێواشی بازاڕ بەرامبەر بە زانیارییەکان، و قازانجی مەترسی کە بە دۆخی فیزیکی دابینکردن و خواستەوە بەستراوەتەوە.",
+      "تیۆری کۆگاکردن (Theory of Storage) دەڵێت جیاوازی نرخی داهاتوو و نەخت (Basis) بە ڕێژەی سوو، تێچووی کۆگاکردن و گەڕانەوەی سوودبەخشی (Convenience Yield) ڕوون دەکرێتەوە. کاتێک کۆگاکراو کەمە، خاوەندارێتی کاڵای فیزیکی بەهای زیاتری هەیە، گەڕانەوەی سوودبەخش بەرز دەبێتەوە و چەماوەکە بەرەو بکواردیژن (Backwardation) دەچێت. کەواتە کۆگاکراو گۆڕاوی دۆخە (State Variable): هەمان گەڕانەوەی ڕابردوو لە کۆگای کەمدا مانایەکی جیاوازی هەیە تا لە کۆگای پڕدا.",
+      "پاڵاوتنی کۆگاکراو واتە نیشانەی مۆمێنتەم تەنها کاتێک بە کێشی تەواو پەسەند بکرێت کە لەگەڵ دۆخی کۆگاکراو هاوئاهەنگ بێت: مۆمێنتەمی ئەرێنی لەگەڵ کۆگاکراوی ژێر تێکڕا، یان مۆمێنتەمی نەرێنی لەگەڵ کۆگاکراوی سەرووی تێکڕا. لە دۆخی ناهەوئاهەنگدا، کێشی نیشانەکە کەم دەبێتەوە، نەک ئاڕاستەکەی پێچەوانە بکرێتەوە.",
+      "«ئەوەی هەموو کاتژمێرێک سەیری نرخ دەکات، زیاتر هەڵبەزودابەز دەبینێت تا ئاراستە؛ چاوێک کە زۆر نزیکە، دارستان گەڵا بە گەڵا دەبینێت.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: مۆمێنتەمی کاڵا تا ڕادەیەک هەمان هەڵبژاردنی کاڵای کەم کۆگاکراوە",
+     "t": [
+      "Moskowitz، Ooi و Pedersen لە 58 ئامێری نەختینەی داهاتوودا، لەوانە کاڵاکان، مۆمێنتەمی زنجیرەی کاتی ماناداریان دۆزییەوە: گەڕانەوەکان لە ئاسۆی 1 بۆ 12 مانگ بەردەوامن و لە ئاسۆ درێژترەکاندا تا ڕادەیەک دەگەڕێنەوە. ئەم ستراتیژییە گەڕانەوەی نائاسایی بەرچاوی بە وابەستەیی کەم بە هۆکارە ستانداردەکانەوە هەبوو.",
+      "Gorton، Hayashi و Rouwenhorst بە داتای 31 کاڵای داهاتوو و کۆگای فیزیکی نیشانیان دا قازانجی مەترسی داهاتووەکان بە ئاستی کۆگاکراو دەگۆڕێت، گەڕانەوەی سوودبەخش بە زیادبوونی کۆگاکراو بە شێوەی نالێکن کەم دەبێتەوە و گەڕانەوەی ستراتیژییەکانی مۆمێنتەم و بکواردیژن تا ڕادەیەک لە هەڵبژاردنی کاڵای کەم کۆگاکراوەوە دێت. ئەم ئەنجامە بنەمای تیۆری پاڵاوتنی کۆگاکراوە: ئەگەر بەشێک لە قازانجی مۆمێنتەم لە ڕاستیدا پاداشتی کەمی فیزیکی بێت، نیشانەیەک کە لەگەڵ کۆگای پڕدا هاوڕێیە، کۆڵەکەی سەرەکی خۆی نییە.",
+      "Fama و French بۆ 10 کاڵا لە 21 کاڵا توانای پێشبینیکردن لە بنەمای نرخ و بۆ پێنج کاڵا قازانجی مەترسی گۆڕاویان دۆزییەوە؛ Erb و Harvey هەروەها نیشانیان دا داهاتووەکان بە پێکهاتەی کاتی سەرنجڕاکێشتر گەڕانەوەی بەرزیان هەبووە، لەگەڵ ئەم ئاگادارییەی کە هەڵبژاردن بە ڕوانین بۆ ڕابردوو دەکرێت هەڵخەڵەتێنەر بێت.",
+      "دوو ئاگاداری ئەزموونییش هەیە: Daniel و Moskowitz نیشانیان دا داڕمانی مۆمێنتەم لە دۆخەکانی ترس و ناجێگیری بەرز ڕوودەدەن و تا ڕادەیەک پێشبینیکراون؛ و توێژینەوەیەک لە Journal of Futures Markets نیشانی دا هەڵەی پێوانەکردن لە سەرسوڕمانی کۆگاکراو خەمڵاندنی کاریگەرییەکەی کەم دەکاتەوە و کۆفیسیێنتی چاککراو بۆ نەوت نزیکەی دوو هێندە و بۆ گاز نزیکەی چوار هێندەی خەمڵاندنی سادەیە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ هەنگاوی پاڵاوتنی نیشانە",
+     "t": [
+      "هەنگاوی یەکەم، نیشانەی خاو: ئاڕاستەی گەڕانەوەی ڕابردوو لە ئاسۆی دیاریکراو (بۆ نموونە یەک مانگ و دوازدە مانگ) بخوێننەوە و ئاسۆکان تێکەڵ مەکەن.",
+      "هەنگاوی دووەم، لادانی کۆگاکراو: کۆگاکراو لەگەڵ تێکڕای پێنج ساڵە بەراورد بکەن و نیشانە و قەبارەی لادانەکە بە سەدی تۆمار بکەن؛ سەرسوڕمانی ڕاپۆرتی هەفتانەش بەرامبەر بە چاوەڕوانی بازاڕ بە جیا یادداشت بکەن.",
+      "هەنگاوی سێیەم، یاسای کێشکردن: لە دۆخی هاوئاهەنگ کۆفیسیێنتی تەواو، لە دۆخی ناهەوئاهەنگ کۆفیسیێنتی کەمکراوە (لەو نموونەیەدا، بە گریمانە نیوە) و لە نەبوونی داتای کۆگاکراو، بێ پۆزیسیۆن. یاساکە دەبێت پێش بینینی ئەنجامەکە بنووسرێت تا بە باشترکردنی ڕابردوو (backtesting) پیس نەبێت.",
+      "لە دۆخی ناجێگیری بەرزدا، قەبارەی گشتی پۆزیسیۆنەکان بچووکتر بکەنەوە، چونکە داڕمانی مۆمێنتەم بە وردی لە هەمان دۆخەکاندا چڕ بوونەتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پاڵاوتنی کۆگاکراو بۆ نەوتی خاو و گازی سروشتی",
+     "t": [
+      "هەنگاوی 1، لادانی کۆگاکراوی نەوت: ئەگەر 422.5 ملیۆن بەرمیل نزیکەی 1% ژێر تێکڕای پێنج ساڵە بێت، تێکڕای نزیکەی 426.77 ملیۆن بەرمیلە و کەمییەکە نزیکەی 4.27 ملیۆن بەرمیلە. سەرسوڕمانی هەفتەکەش نەرێنی بوو: کەمبوونەوەی 2.1 ملیۆنی بەرامبەر بە چاوەڕوانی زیادبوونی 860000 بەرمیلی، واتە سەرسوڕمانی -2.96 ملیۆن بەرمیل.",
+      "هەنگاوی 2، لادانی کۆگاکراوی گاز: زیادەی 219 ملیار پێ سێجا لەسەر تێکڕای 3537 یەکسانە بە 6.19%; کۆگاکراویش 153 ملیار بەرزتر لە ساڵی ڕابردووە.",
+      "هەنگاوی 3، هاوئاهەنگی: لە نەوتی WTI، مۆمێنتەمی مانگانە -15.47%ە بەڵام کۆگاکراو ژێر تێکڕایە و سەرسوڕمانەکە نەرێنییە؛ کەواتە نیشانەکە ناهەوئاهەنگە و کێشەکەی کەم دەبێتەوە. لە گاز، مۆمێنتەمی ساڵانە -10.17% و کۆگاکراو 6.19% سەرووی تێکڕایە؛ نیشانەی دابەزین لەگەڵ کۆگای پڕ هاوئاهەنگە. یادداشت: گۆڕانکاری مانگانەی گاز 4.93% ئەرێنییە، کەواتە ئاسۆی مانگانە لەگەڵ ئاسۆی ساڵانە ناگونجێت و دەبێت تەنها یەک ئاسۆ لە پێشەوە هەڵبژێردرێت.",
+      "هەنگاوی 4، بودجەی مەترسی: بە حیسابی گریمانەیی 100000 دۆلاری و مەترسی گریمانەیی 1% بۆ هەر نیشانەیەکی تەواو، بودجەی مەترسی گاز 1000 دۆلارە. بۆ نەوت بە کۆفیسیێنتی گریمانەیی 0.5، بودجە 500 دۆلار دەبێت؛ کۆی مەترسی پۆرتفۆلیۆ 1500 دۆلار، واتە 1.5%ی حیسابەکە.",
+      "هەنگاوی 5، کۆنترۆڵ بە برێنت: لە 16ی کانوونی یەکەم برێنت 85.61 و WTI 78.06 دۆلار بوو؛ جیاوازی 7.55 دۆلار. کاتێک پێوەرە جیهانییەکە و پێوەرە ئەمریکییەکە چنین مەودایەکیان هەیە، کۆگای ئەمریکا تەنها بەشێک لە وێنەی دابینکردنی جیهانی نیشان دەدات و پاڵاوتەکە دەبێت بە وریایی زیاترەوە بخوێنرێتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بن",
+     "t": [
+      "کۆگای گاز لە زستاندا بە چەند پێشبینییەکی پلەی گەرمی ئاڕاستە دەگۆڕێت؛ گرێبەستی کانوونی دووەم لە یەک دانیشتندا 7.44% دابەزی. نیشانەیەکی هاوئاهەنگیش لە ناجێگیری ڕۆژانە پارێزراو نییە و قەبارەی پۆزیسیۆن دەبێت ئەم مەترسییە هەڵبمژێت.",
+      "تێکڕای پێنج ساڵەی نەوت لەم نموونەیەدا لە دەستەواژەی «نزیکەی 1%» دووبارە دروستکرایەوە و نزیکەییە؛ بۆ کاری ڕاستەقینە ژمارەی وردی خشتەی EIA پێویستە. هەروەها مۆمێنتەم لە خولەکانی ترسدا تووشی داڕمان دەبێت و پاڵاوتنی کۆگاکراو ئەم مەترسییە لانابات. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئاسۆی مۆمێنتەم پێش بینینی داتاکان هەڵبژێرن و لە هەموو کاڵاکاندا یەکسان ڕایبگرن.",
+    "لادانی کۆگاکراو لە تێکڕای پێنج ساڵە بە سەدی تۆمار بکەن.",
+    "سەرسوڕمانی ڕاپۆرتی هەفتانە بەرامبەر بە چاوەڕوانی بازاڕ بە جیا بکەن.",
+    "یاسای کۆفیسیێنتی کێش بۆ دۆخی ناهەوئاهەنگ لە پێشەوە بنووسن.",
+    "لە ناجێگیری بەرزدا قەبارەی گشتی پۆزیسیۆنەکان کەم بکەنەوە."
+   ],
+   "mistakes": [
+    "پێچەوانەکردنی ئاڕاستەی نیشانە لە جیاتی کەمکردنەوەی کێشەکەی لە دۆخی ناهەوئاهەنگدا.",
+    "بەکارهێنانی کۆگای ئەمریکا بۆ دادوەری لەسەر پێوەری جیهانی برێنت بەبێ لەبەرچاوگرتنی جیاوازی دوو پێوەرەکە.",
+    "تێکەڵکردنی ئاسۆ جیاوازەکانی مۆمێنتەم بۆ یەک کاڵا و هەڵبژاردنی ئاسۆیەک کە لەگەڵ پێشداوەریدا دەگونجێت.",
+    "پشتگوێخستنی هەڵەی پێوانەکردن لە سەرسوڕمانی کۆگاکراودا."
+   ],
+   "terms": [
+    [
+     "Time-Series Momentum",
+     "پێشبینیکردنی ئاڕاستەی گەڕانەوەی داهاتووی سەرمایەیەک بە ئاڕاستەی گەڕانەوەی ڕابردووی هەمان سەرمایە لە ئاسۆی دیاریکراودا."
+    ],
+    [
+     "Convenience Yield",
+     "بهای خاوەندارێتی کاڵای فیزیکی کە بە کەمبوونەوەی کۆگاکراو بە شێوەی نالێکن زیاد دەبێت."
+    ],
+    [
+     "Inventory Surprise",
+     "جیاوازی گۆڕانی ڕاپۆرتکراوی کۆگاکراو لەگەڵ چاوەڕوانی بازاڕ پێش بڵاوکردنەوەی ڕاپۆرتەکە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2134,5 +2304,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:46+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:52+00:00"
+  }
  }
 }

@@ -350,6 +350,176 @@
      "گزارشی که دارایی‌های درون‌زنجیره‌ای صرافی را در یک لحظه با موجودی مشتریان مقایسه می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Broker and Exchange Counterparty Risk: Lessons from MF Global and FTX for Capital Preservation",
+   "dek": "An educational guide to quantifying broker and exchange counterparty risk: From distinguishing the probability of default and loss-given-default to setting concentration limits per intermediary, incorporating lessons from the MF Global and FTX bankruptcies and current month data.",
+   "sections": [
+    {
+     "h": "Context: Bear market, reserve reports, and new custody rules",
+     "t": [
+      "Bitcoin closed at $48,033.77 on December 22; 21.6% lower than a month prior and 45.8% lower than a year ago. In such periods, withdrawal pressure on intermediaries intensifies, and the question 'Who holds my money?' shifts from the periphery to the center.",
+      "In its December 1 report, Binance announced a Bitcoin reserve ratio of 100.15%; a surplus of approximately 1,037 BTC, valued at about $48.6 million at a price of $46,900. Simultaneously, the U.S. Securities and Exchange Commission (SEC) proposed new custody rules for crypto assets on October 1, 2026, with a comment period ending December 7.",
+      "“A centralized exchange holds the keys and you hold a promise; on the day of crisis you learn which weighed more.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Concept: Your balance is a claim on the intermediary's balance sheet",
+     "t": [
+      "When assets are held with a broker or exchange, what you possess is not direct ownership, but a claim on the intermediary's assets. Counterparty risk has two components: the probability of intermediary default, and the loss following default, which depends on account segregation, rehypothecation, and bankruptcy law. Expected loss is the product of the probability of default, the loss rate, and the size of the claim.",
+      "In the case of MF Global, according to the U.S. Commodity Futures Trading Commission (CFTC) complaint, the firm illegally used segregated customer funds in the final week of October 2011 to support its own operations and those of its affiliates. This means that even in a market with formal segregation rules, segregation only works as long as it is observed.",
+      "In the case of FTX, the November 11 bankruptcy revealed an $8 billion hole in the accounts, following $6 billion in customer withdrawals. A bank run on a crypto exchange occurs over a few days, severely shortening the response time."
+     ]
+    },
+    {
+     "h": "Research evidence: Closure rates, breaches, and settlement structure",
+     "t": [
+      "Moore, Christin, and Szurdi examined the history of 80 Bitcoin exchanges established between 2010 and 2015: 38 exchanges closed, and in some cases, customer balances were lost entirely. 25 exchanges suffered security breaches, 15 of which subsequently closed; experiencing a breach was associated with a 13-fold increase in the probability of closure in the same quarter, and every doubling of trading volume reduced the probability of closure by 12%.",
+      "In the same study, of the closed exchanges, 6 provided no compensation, 5 provided full repayment, and 5 provided partial repayment of customer balances. Thus, the loss-given-default is a variable with a range of zero to 100 percent, not a fixed number.",
+      "Duffy and Zhu demonstrated that even central clearing does not always reduce counterparty risk: clearing a category of derivatives at a separate central counterparty can reduce netting efficiency and increase average exposure. The practical lesson is that the label 'cleared' or 'segregated' is no substitute for examining the structure.",
+      "Proof of Reserves is a snapshot of on-chain assets; it does not see fiat and off-chain assets and cannot prove exclusive control of the keys."
+     ]
+    },
+    {
+     "h": "Analytical framework: Five controls for holding capital with an intermediary",
+     "t": [
+      "Control 1, concentration limit: Set a limit for capital held with each intermediary so that the failure of one does not compromise the entire capital.",
+      "Control 2, working capital versus reserve: Keep only the funds necessary for current trading with the exchange; place the remainder in independent custody or lower-risk instruments.",
+      "Control 3, legal: Ask in what currency and on what date your claim is determined in bankruptcy. The 118% to 142% recovery for FTX customers was calculated based on the claim value at the date of the bankruptcy filing, not based on the number of coins.",
+      "Control 4, two-way transparency: Consider reserve reports valid only when accompanied by proof of liabilities and an independent audit.",
+      "Control 5, warning signs: Read security breaches, withdrawal delays, and declining trading volume as signals of an increased probability of default; the research by Moore et al. found a very strong relationship between breaches and closures."
+     ]
+    },
+    {
+     "h": "Example using today's data: Concentration, expected loss, and reserve margin",
+     "t": [
+      "Step 1, historical rates: The closure rate in the Moore et al. sample is 47.5%, the closure rate after a breach is 60%, and the share of non-compensating exchanges among those with known outcomes is 37.5%. These figures relate to exchanges from 2010 to 2015 and are not today's probabilities, but they illustrate the magnitude of the risk tail.",
+      "Step 2, hypothetical portfolio: Hypothetical capital of $100,000, hypothetical annual probability of default for each intermediary of 2%, and a hypothetical loss rate of 50%. If all is held with one exchange, the expected loss is $1,000 and the loss in the event of default is $50,000. With a hypothetical limit of 25% per intermediary, the expected loss remains $1,000, but the worst-case loss from a single default is reduced to $12,500.",
+      "Step 3, Binance reserve margin at today's price: The 1,037 BTC surplus at a price of $48,033.77 is approximately $49.81 million. The ratio of this surplus to the 668,693 BTC in Binance wallets is about 0.155%; meaning this margin only covers a loss of that magnitude.",
+      "Step 4, size of the run: In the case of FTX, the $6 billion customer withdrawal was equivalent to 75% of the $8 billion hole that was later revealed. Those who exited earlier transferred the loss to those who remained; this is why controls must be implemented before a crisis, not after the first rumor."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The final full payment in the MF Global case, including $1.212 billion in compensation by court order, occurred years after the 2011 bankruptcy; in the interim, customer capital was frozen. Even a 100% recovery does not compensate for the opportunity cost and liquidity risk.",
+      "Dividing capital among several intermediaries does not reduce the expected loss; it only shortens the tail of the loss. If intermediaries are interdependent or operate in the same jurisdiction, defaults become correlated, and this advantage is also lost.",
+      "Self-custody also has its own risks: lost keys, operational errors, and phishing attacks. The goal is to consciously shift risk, not to eliminate it. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you set a percentage limit for capital held with each broker or exchange?",
+    "Do you know in what currency and on what date your claim is determined in bankruptcy?",
+    "Have you reviewed the reserve report along with the proof of liabilities and its date?",
+    "Do you keep only the working capital necessary for current trading with the exchange?",
+    "Do you have a pre-written action plan for a security breach or a halt in withdrawals?"
+   ],
+   "mistakes": [
+    "Equating an exchange account balance with direct ownership of assets.",
+    "Complete reliance on reserve reports without proof of liabilities.",
+    "Assuming that the 'segregated' label means zero risk.",
+    "Waiting until the first sign of a withdrawal delay to withdraw capital."
+   ],
+   "terms": [
+    [
+     "Counterparty Risk",
+     "The risk that the counterparty or intermediary cannot fulfill its obligation to return assets or funds."
+    ],
+    [
+     "Segregated funds",
+     "Customer funds that, according to regulation, must be kept separate from the broker's own assets."
+    ],
+    [
+     "Proof of Reserves",
+     "A report that compares an exchange's on-chain assets at a single moment with customer balances."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مەترسیی لایەنی بەرامبەری برۆکەر و بۆرسە: وانەکانی MF Global و FTX بۆ پاراستنی سەرمایە",
+   "dek": "فێرکاریی پێوانەکردنی مەترسیی لایەنی بەرامبەری کارگێڕ و بۆرسە: لە جیاکردنەوەی ئەگەری مایەپووچبوون و زیانی دوای ئەو، تا سەقفی چڕکردنەوەی سەرمایە لای هەر نێوەندگیرێک، بە وانەکانی دوو مایەپووچبوونی MF Global و FTX و داتاکانی هەمان مانگ.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بازاڕی دابەزین، ڕاپۆرتی یەدەگ و ڕێساکانی نوێی ئەمانەتداری",
+     "t": [
+      "بیتکۆین لە ٢٢ی کانوونی یەکەم بە ٤٨٠٣٣.٧٧ دۆلار داخرا؛ ٢١.٦٪ نزمتر لە مانگێک پێشتر و ٤٥.٨٪ نزمتر لە ساڵێک پێشتر. لەم جۆرە قۆناغانەدا، فشاری کێشانەوە لەسەر نێوەندگیرەکان زیاتر دەبێت و پرسیاری «پارەکەم لای کێیە؟» لە پەراوێزەوە دێتە ناوەند.",
+      "بایننس لە ڕاپۆرتی یەکەمی کانوونی یەکەمدا ڕێژەی یەدەگی بیتکۆینی ١٠٠.١٥٪ ڕاگەیاند؛ زیادەیەک بە بڕی نزیکەی ١٠٣٧ بیتکۆین کە بە نرخی ٤٦٩٠٠ دۆلار، نزیکەی ٤٨.٦ ملیۆن دۆلار نرخێنرا. هاوکات کۆمیسیۆنی بۆرسەی ئەمریکا (SEC) لە یەکەمی تشرینی یەکەمی ٢٠٢٦ ڕێساکانی نوێی ئەمانەتداریی داراییە کریپتۆییەکانی پێشنیار کرد کە دوا وادە بۆ وەرگرتنی تێبینی ٧ی کانوونی یەکەم بوو.",
+      "«ئاڵوگۆڕگەی ناوەندی کلیلەکە ڕادەگرێت و تۆ بەڵێنەکە؛ لە ڕۆژی قەیراندا دەردەکەوێت کامیان قورستر بوو.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "چەمک: باڵانسی تۆ، داواکارییەکە لەسەر ترازنامەی نێوەندگیر",
+     "t": [
+      "کاتێک دارایی لای کارگێڕ یان بۆرسەیە، ئەوەی لەبەردەستتە خاوەندارێتی ڕاستەوخۆ نییە، بەڵکو داواکارییەکە لەسەر داراییەکانی نێوەندگیر. مەترسیی لایەنی بەرامبەر (Counterparty Risk) دوو بەشی هەیە: ئەگەری نەتوانایی نێوەندگیر، و زیانی دوای نەتوانایی کە بەندە بە جیاکردنەوەی هەژمارەکان، بەکارهێنانەوەی بارمتە و سیستەمی یاسایی مایەپووچبوون. زیانی چاوەڕوانکراو بریتییە لە ئەنجامی لێکدانی ئەگەری نەتوانایی، ڕێژەی زیان و قەبارەی داواکارییەکە.",
+      "لە MF Global، بەپێی سکاڵای دەزگای چاودێری بازاڕی ئایندەی ئەمریکا (CFTC)، ئەم کۆمپانیایە لە هەفتەی کۆتایی تشرینی یەکەمی ٢٠١١دا، پارە جیاکراوەکانی کڕیارانی بە نایاسایی بۆ پشتیوانیکردن لە چالاکییەکانی خۆی و کۆمپانیا وابەستەکان بەکارهێنا. واتە تەنانەت لە بازاڕێکیشدا بە ڕێسای فەرمیی جیاکردنەوە، جیاکردنەوە تەنها کاتێک کار دەکات کە ڕەچاو بکرێت.",
+      "لە FTX، مایەپووچبوونی ١١ی تشرینی دووەم کونێکی ٨ ملیار دۆلاری لە هەژمارەکاندا ئاشکرا کرد و پێش ئەوە کڕیاران ٦ ملیار دۆلاریان کێشابووەوە. هێرشی کێشانەوە لە بۆرسەی کریپتۆدا لە چەند ڕۆژێکدا ڕوودەدات و کاتی کاردانەوە زۆر کورت دەکاتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: ڕێژەی داخستن، دزەکردن و پێکهاتەی یەکلاکردنەوە",
+     "t": [
+      "مۆر، کریستین و شۆردی مێژووی ٨٠ بۆرسەی بیتکۆینیان کە لە نێوان ٢٠١٠ تا ٢٠١٥ دامەزرابوون لێکۆڵینەوە لێ کرد: ٣٨ بۆرسە داخران و هەندێک جار باڵانسی کڕیاران بەتەواوی لەدەست چوو. ٢٥ بۆرسە تووشی دزەکردنی ئەمنیی بوون کە ١٥ حاڵەتیان دواتر داخران؛ ئەزموونی دزەکردن لەگەڵ ١٣ هێندە بوونی ئەگەری داخستن لە هەمان وەرزدا هاوڕێ بوو و هەر دوو هێندە بوونی قەبارەی مامەڵەکان، ئەگەری داخستنی ١٢٪ کەم دەکردەوە.",
+      "لە هەمان توێژینەوەدا، لەو بۆرسانەی داخران ٦ حاڵەت هیچ قەرەبوویەکیان نەکرد، ٥ حاڵەت بەتەواوی و ٥ حاڵەتی دیکە بەشێکی باڵانسی کڕیارانیان گەڕاندەوە. کەواتە زیانی دوای نەتوانایی گۆڕاوێکە بە مەودای سفر تا سەد لەسەد، نەک ژمارەیەکی جێگیر.",
+      "دافی و ژۆ نیشانیان دا تەنانەت یەکلاکردنەوەی ناوەندییش هەمیشە مەترسیی لایەنی بەرامبەر کەم ناکاتەوە: یەکلاکردنەوەی دەستەیەک لە مشتەقەکان لە لایەنی بەرامبەری ناوەندیی جیاوازدا دەتوانێت کارایی تەهاتور کەم بکاتەوە و تێکڕای بەرکەوتن بەرز بکاتەوە. وانەی کردەیی ئەوەیە کە نیشانەی «یەکلاکراوە» یان «جیاکراوە» جێگەی لێکۆڵینەوەی پێکهاتە ناگرێتەوە.",
+      "بەڵگەی یەدەگ (Proof of Reserves) وێنەیەکی ساتەوەختیی داراییەکانی ناو زنجیرەیە؛ داراییە فیاتەکان و دەرەوەی زنجیرە نابینێت و ناتوانێت کۆنترۆڵی تاکەکەسیی کلیلەکان بسەلمێنێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێنج کۆنترۆڵ بۆ پاراستنی سەرمایە لای نێوەندگیر",
+     "t": [
+      "کۆنترۆڵی یەکەم، سەقفی چڕکردنەوە: بۆ سەرمایە لای هەر نێوەندگیرێک سەقف دیاری بکە تا نەتوانایی یەکێکیان هەموو سەرمایەکە تووشی کێشە نەکات.",
+      "کۆنترۆڵی دووەم، سەرمایەی کارکردن بەرامبەر یەدەگ: تەنها ئەو بڕە پارەیە لای بۆرسە بهێڵە کە بۆ مامەڵە جارییەکان پێویستە؛ ئەوەی دیکە لە پاراستنی سەربەخۆ یان ئامرازی کەم-مەترسیدا دابنێ.",
+      "کۆنترۆڵی سێیەم، یاسایی: بپرسە داواکارییەکەت لە مایەپووچبووندا بە چ دراوێک و لە چ ڕێکەوتێکدا دیاری دەکرێت. گەڕانەوەی ١١٨ تا ١٤٢ لەسەدی کڕیارانی FTX لەسەر بنەمای نرخی داواکاری لە ڕێکەوتی داواکاریی مایەپووچبوون حیساب کرا، نەک لەسەر بنەمای ژمارەی سکەکان.",
+      "کۆنترۆڵی چوارەم، شەفافییەتی دوولایەنە: ڕاپۆرتی یەدەگ تەنها لەگەڵ سەلماندنی قەرزەکان و وردبینیی سەربەخۆدا بە متمانە بزانە.",
+      "کۆنترۆڵی پێنجەم، نیشانەکانی هۆشداری: دزەکردنی ئەمنی، دواکەوتن لە کێشانەوە و دابەزینی قەبارەی مامەڵەکان بە سیگناڵی بەرزبوونەوەی ئەگەری نەتوانایی بزانە؛ توێژینەوەی مۆر و هاوکارانی پەیوەندیی دزەکردن و داخستنیان زۆر بەهێز دۆزیوەتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: چڕکردنەوە، زیانی چاوەڕوانکراو و حاشیەی یەدەگ",
+     "t": [
+      "هەنگاوی ١، ڕێژە مێژووییەکان: ڕێژەی داخستن لە نموونەی مۆر و هاوکاراندا ٤٧.٥٪یە، ڕێژەی داخستن دوای دزەکردن ٦٠٪ و پشکی بۆرسە بێ-قەرەبووەکان لە حاڵەتە ئاگادارەکاندا ٣٧.٥٪یە. ئەم ژمارانە پەیوەستن بە بۆرسەکانی ٢٠١٠ تا ٢٠١٥ و ئەگەری ئەمڕۆ نییە، بەڵام گەورەیی دوایی مەترسییەکە نیشان دەدات.",
+      "هەنگاوی ٢، سەبەتەی گریمانەیی: سەرمایەی گریمانەیی ١٠٠٠٠٠ دۆلار، ئەگەری ساڵانەی گریمانەیی نەتوانایی هەر نێوەندگیرێک ٢٪ و ڕێژەی زیانی گریمانەیی ٥٠٪. ئەگەر هەمووی لای یەک بۆرسە بێت، زیانی چاوەڕوانکراو ١٠٠٠ دۆلار و زیان لە کاتی ڕووداندا ٥٠٠٠٠ دۆلارە. بە سەقفی گریمانەیی ٢٥٪ لای هەر نێوەندگیرێک، زیانی چاوەڕوانکراو هەر ١٠٠٠ دۆلار دەمێنێتەوە بەڵام خراپترین زیانی یەک نەتوانایی بۆ ١٢٥٠٠ دۆلار کەم دەبێتەوە.",
+      "هەنگاوی ٣، حاشیەی یەدەگی بایننس بە نرخی ئەمڕۆ: زیادەی ١٠٣٧ بیتکۆین بە نرخی ٤٨٠٣٣.٧٧ دۆلار نزیکەی ٤٩.٨١ ملیۆن دۆلارە. ڕێژەی ئەم زیادەیە بۆ ٦٦٨٦٩٣ بیتکۆینی کیفپۆڵەکانی بایننس نزیکەی ٠.١٥٥٪یە؛ واتە ئەم حاشیەیە تەنها زیانێک لەم ئاستەدا دادەپۆشێت.",
+      "هەنگاوی ٤، قەبارەی هێرش: لە FTX کێشانەوەی ٦ ملیار دۆلاریی کڕیاران بەرامبەر بوو بە ٧٥٪ی کونی ٨ ملیار دۆلاری کە دواتر ئاشکرا بوو. ئەوانەی زووتر چوونە دەرەوە زیانەکەیان بۆ ئەوانەی مابوونەوە گواستەوە؛ هەر بۆیە کۆنترۆڵەکان دەبێت پێش قەیران جێبەجێ کرابن، نەک دوای یەکەم دەنگۆ."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "پێدانی تەواوی کۆتایی لە MF Global، بە بڕی ١.٢١٢ ملیار دۆلار قەرەبوو بە بڕیاری دادگا، ساڵانێک دوای مایەپووچبوونی ٢٠١١ ڕوویدا؛ لەم ماوەیەدا سەرمایەی کڕیاران بلۆک بوو. تەنانەت گەڕانەوەی سەد لەسەدیش تێچووی هەل و مەترسیی نەقدینەیی قەرەبوو ناکاتەوە.",
+      "دابەشکردنی سەرمایە لە نێوان چەند نێوەندگیرێکدا زیانی چاوەڕوانکراو کەم ناکاتەوە؛ تەنها دوایی زیانەکە کورت دەکاتەوە. ئەگەر نێوەندگیرەکان وابەستەی یەکتر بن یان لە یەک ناوچەی دادوەریدا چالاکی بکەن، نەتواناییەکان هاوکات دەبن و ئەم سوودەش لەناو دەچێت.",
+      "پاراستنی کەسییش مەترسیی خۆی هەیە: ونبوونی کلیل، هەڵەی کردەیی و هێرشەکانی فیشینگ. ئامانج، گواستنەوەی ئاگادارانەی مەترسییە نەک سڕینەوەی. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "بۆ سەرمایە لای هەر کارگێڕ یان بۆرسەیەک سەقفی ڕێژەییت دیاری کردووە؟",
+    "دەزانیت داواکارییەکەت لە مایەپووچبووندا بە چ دراوێک و لە چ ڕێکەوتێکدا دیاری دەکرێت؟",
+    "ڕاپۆرتی یەدەگت لەگەڵ سەلماندنی قەرز و ڕێکەوتەکەیدا لێکۆڵینەوە لێ کردووە؟",
+    "تەنها سەرمایەی کاری پێویست بۆ مامەڵە جارییەکانت لای بۆرسە هێشتووەتەوە؟",
+    "بۆ دزەکردنی ئەمنی یان ڕاگرتنی کێشانەوە، بەرنامەی کرداری پێشوەختەت نووسیوە؟"
+   ],
+   "mistakes": [
+    "بە یەک زانینی باڵانسی هەژماری بۆرسە لەگەڵ خاوەندارێتی ڕاستەوخۆی دارایی.",
+    "متمانەی تەواو بە ڕاپۆرتی یەدەگ بەبێ سەلماندنی قەرزەکان.",
+    "خەیاڵکردنی ئەوەی کە نیشانەی «جیاکراوە» بە واتای مەترسیی سفرە.",
+    "چاوەڕوانی تا یەکەم نیشانەی دواکەوتن لە کێشانەوە بۆ دەرکردنی سەرمایە."
+   ],
+   "terms": [
+    [
+     "Counterparty Risk",
+     "مەترسیی ئەوەی کە لایەنی بەرامبەر یان نێوەندگیر نەتوانێت پابەندییەکەی بۆ گەڕاندنەوەی دارایی یان پارە جێبەجێ بکات."
+    ],
+    [
+     "Segregated funds",
+     "پارەی کڕیاران کە بەپێی ڕێسا دەبێت جیا لە داراییەکانی خودی کارگێڕ پارێزگاری لێ بکرێت."
+    ],
+    [
+     "Proof of Reserves",
+     "ڕاپۆرتێک کە داراییەکانی ناو زنجیرەی بۆرسە لە ساتەوەختێکدا لەگەڵ باڵانسی کڕیاران بەراورد دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -996,5 +1166,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:07:28+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:07:35+00:00"
+  }
  }
 }

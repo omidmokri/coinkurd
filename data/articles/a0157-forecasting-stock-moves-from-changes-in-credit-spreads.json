@@ -384,6 +384,178 @@
      "اسپرد اوراق نسبت به منحنی بدون ریسک پس از حذف ارزش اختیارهای تعبیه‌شده."
     ]
    ]
+  },
+  "en": {
+   "title": "Stock movement prediction models based on credit spread changes",
+   "dek": "A theoretical and practical guide to constructing and evaluating a stock return predictive regression based on high-yield bond spread changes: from variable definition and sign constraints to out-of-sample testing (out-of-sample R²), using real-time spread expansion figures for the current month.",
+   "sections": [
+    {
+     "h": "Context: High-yield spread widens, stock index rises",
+     "t": [
+      "Since late October, the U.S. High Yield bond spread has widened by 71 basis points to 385, and the investment-grade bond spread has widened by 15 basis points to 101. The CCC-rated bond premium relative to BB also reached 1150 basis points, the widest level in three years of available data.",
+      "Meanwhile, according to site data, the S&P 500 index closed at 7349.16, up 5.22% in one week and 2.42% in one month, while the VIX index has fallen 52.63% in one month to 17.0. The U.S. 10-year Treasury yield is also at 5.02%.",
+      "This divergence, namely a cautious credit market and an optimistic stock market, is the exact scenario for which spread-based predictive models are built. Refinancing pressure is also real: new bonds are priced about 100 basis points higher than maturing debt, and the maturity of global non-financial speculative-grade debt from 2027 to 2028 more than doubles to $588 billion."
+     ]
+    },
+    {
+     "h": "Concept: Predictive regression and the two components of the spread",
+     "t": [
+      "The basic form is as follows: excess stock return in the next month equals a plus b multiplied by the change in the spread in the current month plus an error term. The theoretical expectation for the sign of b is negative: spread expansion means default risk or the price of risk has risen, and stock value, which is the residual claim on company assets, must decline or demand a higher premium.",
+      "Gilchrist & Zakrajšek (2012) decomposed the spread into two components: a component containing firm-specific information about expected default, and a residual called the Excess Bond Premium. An increase in this premium signals a decline in the risk-bearing capacity of the financial sector, and its shocks are associated with a decline in economic activity and asset prices.",
+      "“The bond market has a long memory; a borrower who breaks trust once must pay higher interest on every new loan for years.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Predictive power, common factor, and out-of-sample testing",
+     "t": [
+      "The Gilchrist & Zakrajšek credit spread index has significant predictive power for future economic activity. Conversely, Collin-Dufresne, Goldstein, and Martin (2001) showed that theoretical variables have limited ability to explain spread changes, and residuals largely follow a common factor attributed to local supply and demand shocks; meaning part of the spread change may not be news about default at all.",
+      "Welch & Goyal (2008) warned that equity premium predictive models have performed poorly for thirty years, both in-sample and out-of-sample, are unstable, and would not have helped an investor with access only to available information to profitably time the market.",
+      "Campbell & Thompson (2008) responded that many predictive regressions, after applying weak constraints on coefficient signs and forecast signs, perform better than the historical mean; the out-of-sample explanatory power is small but economically meaningful for a mean-variance investor."
+     ]
+    },
+    {
+     "h": "Analytical framework: Five steps to model construction",
+     "t": [
+      "Define the variable precisely: the monthly change in the high-yield OAS spread in basis points, or the ratio of the change to the initial level for comparability across different regimes.",
+      "Estimate the coefficient using only data up to the forecast time (expanding window) so that future information does not enter the model.",
+      "Apply sign constraints: if the estimated b is positive, set it to zero, and if the excess return forecast is negative, consider it zero.",
+      "Evaluate the model with out-of-sample R²: one minus the ratio of the model's mean squared error to the historical mean's mean squared error; a positive value means the model has performed better than the historical mean.",
+      "Examine the divergence of the spread and VIX separately; part of the spread change may be a supply and demand factor of the bond market, not default risk."
+     ]
+    },
+    {
+     "h": "Example using today's data: From 71 basis points to a constrained forecast",
+     "t": [
+      "Step 1, initial level: The high-yield spread before expansion was 314 and the investment-grade spread was 86 basis points. The ratio of high-yield expansion to investment-grade is 4.73 times.",
+      "Step 2, relative change: An expansion of 71 basis points on a level of 314 means a 22.6% relative increase.",
+      "Step 3, raw forecast: With hypothetical coefficients of a equal to 0.7% monthly and b equal to -0.02% per basis point, the forecast for the next month's excess return is -0.72%.",
+      "Step 4, sign constraint: Since the forecast is negative, according to the Campbell and Thompson constraint, the forecast is considered zero; instead of a \"crash,\" the model only says the expected premium has approached zero.",
+      "Step 5, evaluation: If in the test period the model's mean squared error is 19.6 and the historical mean's mean squared error is 20 (hypothetical), the out-of-sample R² is 0.02 or 2%; small, but potentially meaningful according to evidence.",
+      "Step 6, divergence check: The VIX one month ago was about 35.89. The drop in fear in the stock market simultaneously with the expansion of the high-yield spread means the two markets have priced the same news differently; this difference must be examined before relying on the forecast."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The coefficients in this example are hypothetical; the actual coefficient must be estimated with historical data and an expanding window, and its instability must be tested in sub-periods.",
+      "In-sample R² is not a criterion for success; a model that performs worse than the historical mean out-of-sample, even with a significant coefficient, has no practical value.",
+      "The credit spread is part of market information, not a definitive predictor; use these models to assess risk, not to declare buy or sell. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have recorded the spread change with a fixed definition (OAS, in basis points) and a single source.",
+    "I have estimated the coefficients using only past data and an expanding window.",
+    "I have applied the coefficient sign and forecast sign constraints.",
+    "I have calculated the out-of-sample R² against the historical mean.",
+    "I have examined the divergence of the spread with VIX and bond yields separately."
+   ],
+   "mistakes": [
+    "Reporting in-sample R² as evidence of predictive power.",
+    "Using the simultaneous spread instead of the previous month's spread and incorporating future information.",
+    "Equating every spread expansion with an increase in default risk.",
+    "Converting a raw negative forecast into a sell order without constraints and testing."
+   ],
+   "terms": [
+    [
+     "Excess Bond Premium",
+     "The part of the credit spread that is not explained by expected default and reflects the risk-bearing capacity of the financial sector."
+    ],
+    [
+     "Out-of-Sample R²",
+     "One minus the ratio of the model's mean squared error to the historical mean's mean squared error."
+    ],
+    [
+     "Option-Adjusted Spread (OAS)",
+     "The bond spread relative to the risk-free curve after removing the value of embedded options."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلەکانی پێشبینیکردنی جووڵەی پشکەکان لەسەر بنەمای گۆڕانکارییەکانی سپڕێدی قەرز",
+   "dek": "ڕێبەرێکی تیۆری و پراکتیکی بۆ دروستکردن و هەڵسەنگاندنی ڕێگرێسۆنی پێشبینیکەری قازانجی پشکەکان لەسەر بنەمای گۆڕانی سپڕێدی قەرزە پڕمەترسییەکان: لە پێناسەکردنی گۆڕاو و مەرجی نیشانەکانەوە تا تاقیکردنەوەی دەرەوەی نموونە (R² دەرەوەی نموونە)، بە بەکارهێنانی ژمارە ڕاستەقینەکانی فراوانبوونی سپڕێد لە هەمان مانگدا.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: سپڕێدی پڕمەترسی فراوان دەبێت، پێوەرەکانی پشک بەرز دەبنەوە",
+     "t": [
+      "لە کۆتاییەکانی مانگی ئۆکتۆبەرەوە، سپڕێدی قەرزە پڕمەترسییەکانی ئەمریکا (High Yield) 71 خاڵی بنەڕەتی فراوان بووە و گەیشتووەتە 385 و سپڕێدی قەرزە پلە وەبەرهێنانییەکان 15 خاڵی بنەڕەتی کراوەتەوە و گەیشتووەتە 101. هەروەها قازانجی قەرزەکانی CCC بەراورد بە BB گەیشتە 1150 خاڵی بنەڕەتی کە کراوەترین ئاستە لە سێ ساڵی داتای بەردەستدا.",
+      "لە هەمان کاتدا، بەپێی داتاکانی ماڵپەڕەکە، پێوەری S&P 500 لە 7349.16 داخراوە، لە یەک هەفتەدا 5.22٪ و لە یەک مانگدا 2.42٪ بەرز بووەتەوە و پێوەری VIX لە یەک مانگدا 52.63٪ دابەزیوە و گەیشتووەتە 17.0. قازانجی قەرزەکانی 10 ساڵەی ئەمریکاش لە 5.02٪دایە.",
+      "ئەم جیاوازییە، واتە بازاڕی قەرز بە وریاییەوە و بازاڕی پشک بە گەشبینییەوە، هەمان ئەو دۆخەیە کە مۆدێلەکانی پێشبینیکردنی پشت بەستوو بە سپڕێد بۆی دروست دەکرێن. فشاری دابینکردنی دارایی دووبارە ڕاستەقینەیە: قەرزە نوێیەکان بە نزیکەی 100 خاڵی بنەڕەتی بەرزتر لە قەرزە کاتی بەسەرچووەکان نرخاندنیان بۆ دەکرێت و کاتی بەسەرچوونی قەرزە سپیکوڵاتیڤە نا-داراییەکانی جیهان لە 2027 تا 2028 زیاتر لە دوو هێندە دەبێت و دەگاتە 588 ملیار دۆلار."
+     ]
+    },
+    {
+     "h": "چەمک: ڕێگرێسۆنی پێشبینیکەر و دوو بەشەکەی سپڕێد",
+     "t": [
+      "شێوەی بنەڕەتی بەم جۆرەیە: قازانجی زیادەی پشک لە مانگی داهاتوودا یەکسانە بە a کۆی b لێکدانی گۆڕانی سپڕێد لە مانگی ئێستادا کۆی هەڵە. چاوەڕوانی تیۆری بۆ نیشانەی b نەرێنییە: فراوانبوونی سپڕێد واتە مەترسی نەدانی قەرز یان نرخی مەترسی بەرز بووەتەوە و بەهای پشک، کە داواکاری پاشماوەیە لەسەر سەروەت و سامانی کۆمپانیا، دەبێت کەم ببێتەوە یان داوای قازانجێکی زیاتر بکات.",
+      "گیلکریست و زاکارایشێک (Gilchrist & Zakrajšek, 2012) سپڕێدیان بۆ دوو بەش دابەش کرد: بەشێک کە زانیاری تایبەتی کۆمپانیا لەبارەی نەدانی قەرزی چاوەڕوانکراو لەخۆ دەگرێت و پاشماوەیەک بە ناوی قازانجی زیادەی قەرز (Excess Bond Premium). بەرزبوونەوەی ئەم قازانجە نیشانەی کەمبوونەوەی توانای مەترسی هەڵگرتنی کەرتی داراییە و شۆکەکانی بە دابەزینی چالاکییە ئابوورییەکان و نرخی سەروەت و سامانەکانەوە پەیوەستە.",
+      "«بازاڕی بۆند یادەوەرییەکی درێژی هەیە؛ قەرزوەرگرێک کە جارێک متمانە بشکێنێت، تا ساڵانێک دەبێت بۆ هەر قەرزێکی تازە سوودی زیاتر بدات.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: هێزی پێشبینیکردن، هۆکاری هاوبەش و تاقیکردنەوەی دەرەوەی نموونە",
+     "t": [
+      "پێوەری سپڕێدی قەرزی گیلکریست و زاکارایشێک هێزی پێشبینیکردنی بەرچاوی بۆ چالاکییە ئابوورییەکانی داهاتوو هەیە. لە بەرامبەردا کالین-دوفێرن، گۆڵدستاین و مارتین (2001) نیشانیان دا کە گۆڕاوە تیۆرییەکان توانایەکی سنوورداریان هەیە لە ڕوونکردنەوەی گۆڕانکارییەکانی سپڕێد و پاشماوەکان زیاتر لە هۆکارێکی هاوبەش پەیڕەوی دەکەن کە دەگەڕێتەوە بۆ شۆکەکانی خستنەڕوو و داواکاری ناوخۆیی؛ واتە بەشێک لە گۆڕانی سپڕێد ڕەنگە هەر هەواڵێک نەبێت لەبارەی نەدانی قەرز.",
+      "وێڵش و گۆیاڵ (Welch & Goyal, 2008) هۆشدارییان دا کە مۆدێلەکانی پێشبینیکردنی قازانجی پشک سی ساڵە چ لە ناو نموونە و چ لە دەرەوەی نموونە لاواز کاریان کردووە، ناجێگیرن و یارمەتی وەبەرهێنەرێک نادەن کە تەنها دەستی بە زانیارییە بەردەستەکان ڕادەگات بۆ کات دیاریکردنی قازانجبەخشی بازاڕ.",
+      "کەمپبێڵ و تامپسۆن (Campbell & Thompson, 2008) وەڵامیان دایەوە کە زۆرێک لە ڕێگرێسۆنە پێشبینیکەرەکان، دوای جێبەجێکردنی مەرجی لاواز لەسەر نیشانەی هاوکۆلکەکان و نیشانەی پێشبینیکردن، لە تێکڕای مێژوویی باشتر کاریان کردووە؛ توانای ڕوونکردنەوەی دەرەوەی نموونە بچووکە بەڵام بۆ وەبەرهێنەری تێکڕا-گۆڕاو لە ڕووی ئابوورییەوە مانادارە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێنج هەنگاوی دروستکردنی مۆدێل",
+     "t": [
+      "گۆڕاوەکە بە وردی پێناسە بکە: گۆڕانی مانگانەی سپڕێدی OASی پڕمەترسی بە خاڵی بنەڕەتی، یان ڕێژەی گۆڕان بۆ ئاستی سەرەتایی بۆ بەراوردکردن لە ڕژێمە جیاوازەکاندا.",
+      "هاوکۆلکەکە تەنها بە داتای تا کاتی پێشبینیکردن مەزەندە بکە (پەنجەرەی فراوانبوو) تا زانیاری داهاتوو نەچێتە ناو مۆدێلەکەوە.",
+      "مەرجی نیشانە دابنێ: ئەگەر bی مەزەندەکراو ئەرێنی بوو بیکە بە سفر و ئەگەر پێشبینی قازانجی زیادە نەرێنی بوو بە سفر لەبەرچاوی بگرە.",
+      "مۆدێلەکە بە R²ی دەرەوەی نموونە هەڵبسەنگێنە: یەک کەمکردنی ڕێژەی تێکڕای چوارگۆشەی هەڵەی مۆدێل بۆ تێکڕای چوارگۆشەی هەڵەی تێکڕای مێژوویی؛ بڕی ئەرێنی واتە مۆدێلەکە لە تێکڕای مێژوویی باشتر بووە.",
+      "جیاوازی سپڕێد و VIX بە جیا لێکۆڵینەوەی بۆ بکە؛ بەشێک لە گۆڕانی سپڕێد ڕەنگە هۆکاری خستنەڕوو و داواکاری بازاڕی قەرز بێت، نەک مەترسی نەدانی قەرز."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لە 71 خاڵی بنەڕەتییەوە تا پێشبینی مەرجدارکراو",
+     "t": [
+      "هەنگاوی 1، ئاستی سەرەتایی: سپڕێدی پڕمەترسی پێش فراوانبوون 314 و سپڕێدی پلە وەبەرهێنان 86 خاڵی بنەڕەتی بووە. ڕێژەی فراوانبوونی پڕمەترسی بۆ پلە وەبەرهێنان 4.73 هێندەیە.",
+      "هەنگاوی 2، گۆڕانی ڕێژەیی: فراوانبوونی 71 خاڵی بنەڕەتی لەسەر ئاستی 314 واتە 22.6٪ بەرزبوونەوەی ڕێژەیی.",
+      "هەنگاوی 3، پێشبینی خاو: بە هاوکۆلکە گریمانەییەکانی a یەکسان بە 0.7٪ مانگانە و b یەکسان بە نەرێنی 0.02٪ بەرامبەر بە هەر خاڵێکی بنەڕەتی، پێشبینی قازانجی زیادەی مانگی داهاتوو نەرێنی 0.72٪ە.",
+      "هەنگاوی 4، مەرجی نیشانە: چونکە پێشبینییەکە نەرێنییە، بەپێی مەرجی کەمپبێڵ و تامپسۆن پێشبینییەکە بە سفر لەبەرچاو دەگیرێت؛ مۆدێلەکە لە جیاتی «داڕمان» تەنها دەڵێت قازانجی چاوەڕوانکراو نزیک بووەتەوە لە سفر.",
+      "هەنگاوی 5، هەڵسەنگاندن: ئەگەر لە ماوەی تاقیکردنەوەدا تێکڕای چوارگۆشەی هەڵەی مۆدێل 19.6 و تێکڕای چوارگۆشەی هەڵەی تێکڕای مێژوویی 20 بێت (گریمانەیی)، R²ی دەرەوەی نموونە 0.02 یان 2٪ە؛ بچووک، بەڵام بەپێی بەڵگەکان بە ئەگەرێکی زۆرەوە مانادارە.",
+      "هەنگاوی 6، لێکۆڵینەوەی جیاوازی: VIX یەک مانگ لەمەوبەر نزیکەی 35.89 بووە. دابەزینی ترس لە بازاڕی پشک هاوکات لەگەڵ فراوانبوونی سپڕێدی پڕمەترسی واتە دوو بازاڕەکە هەواڵێکیان بە جیاواز نرخاندووە؛ هەمان جیاوازی دەبێت پێش پشت بەستن بە پێشبینی لێکۆڵینەوەی بۆ بکرێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "هاوکۆلکەکانی ئەم نموونە گریمانەیین؛ هاوکۆلکەی ڕاستەقینە دەبێت بە داتای مێژوویی و پەنجەرەی فراوانبوو مەزەندە بکرێت و ناجێگیرییەکەی لە ژێر ماوەکاندا تاقی بکرێتەوە.",
+      "R²ی ناو نموونە پێوەری سەرکەوتن نییە؛ مۆدێلێک کە لە دەرەوەی نموونە لە تێکڕای مێژوویی خراپترە، تەنانەت بە هاوکۆلکەی ماناداریشەوە، بەهای بەکارهێنانی نییە.",
+      "سپڕێدی قەرز بەشێکە لە زانیارییەکانی بازاڕ، نەک پێشبینیکەری یەکلاکەرەوە؛ لەم مۆدێلانە بۆ پێوانەکردنی مەترسی بەکاریان بهێنە نەک بۆ ڕاگەیاندنی کڕین یان فرۆشتن. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "گۆڕانی سپڕێدم بە پێناسەیەکی جێگیر (OAS، بە خاڵی بنەڕەتی) و سەرچاوەیەک تۆمار کردووە.",
+    "هاوکۆلکەکانم تەنها بە داتای ڕابردوو و پەنجەرەی فراوانبوو مەزەندە کردووە.",
+    "مەرجی نیشانەی هاوکۆلکە و پێشبینیکردنم جێبەجێ کردووە.",
+    "R²ی دەرەوەی نموونەم بەرامبەر بە تێکڕای مێژوویی ژماردووە.",
+    "جیاوازی سپڕێد لەگەڵ VIX و قازانجی قەرزەکانم بە جیا لێکۆڵینەوەی بۆ کردووە."
+   ],
+   "mistakes": [
+    "ڕاپۆرتکردنی R²ی ناو نموونە وەک بەڵگەی توانای پێشبینیکردن.",
+    "بەکارهێنانی سپڕێدی هاوکات لە جیاتی سپڕێدی مانگی پێشوو و چوونە ناوەوەی زانیارییەکانی داهاتوو.",
+    "بە یەک زانینی هەر فراوانبوونێکی سپڕێد لەگەڵ بەرزبوونەوەی مەترسی نەدانی قەرز.",
+    "گۆڕینی پێشبینی نەرێنی خاو بۆ فەرمانی فرۆشتن بەبێ مەرج و تاقیکردنەوە."
+   ],
+   "terms": [
+    [
+     "Excess Bond Premium",
+     "بەشێک لە سپڕێدی قەرز کە بە نەدانی قەرزی چاوەڕوانکراو ڕوون ناکرێتەوە و توانای مەترسی هەڵگرتنی کەرتی دارایی ڕەنگ دەداتەوە."
+    ],
+    [
+     "Out-of-Sample R²",
+     "یەک کەمکردنی ڕێژەی تێکڕای چوارگۆشەی هەڵەی مۆدێل بۆ تێکڕای چوارگۆشەی هەڵەی تێکڕای مێژوویی."
+    ],
+    [
+     "Option-Adjusted Spread (OAS)",
+     "سپڕێدی قەرزەکان بەراورد بە چەماوەی بێ مەترسی دوای لابردنی بەهای ئۆپشنە چێنراوەکان."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2074,5 +2246,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:32+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:37+00:00"
+  }
  }
 }

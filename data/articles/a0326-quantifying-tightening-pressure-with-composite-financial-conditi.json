@@ -359,6 +359,174 @@
      "رشد در معرض ریسک؛ سنجش چندک‌های پایین توزیع رشد آینده به‌عنوان تابعی از شرایط مالی."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying tightening pressure through composite financial conditions indices",
+   "dek": "A tutorial on quantifying tightening pressure with composite financial conditions indices: from the weighted average method of standardized NFCI variables to the Federal Reserve's model-based FCI-G weighting, and the difference between the 'level' of financial conditions and the 'direction of change' on today's data.",
+   "sections": [
+    {
+     "h": "Context: Financial conditions level is easy, but the direction is tightening",
+     "t": [
+      "The latest value of the Chicago Fed National Financial Conditions Index (NFCI) is −0.433; a negative value means financial conditions are easier than the historical average. However, several key components have moved in a tightening direction in recent weeks.",
+      "The 10-year real yield has risen 28 bp since the beginning of November to reach 2.90%, alongside a nominal yield of 5.01%; on the site record, the 10-year yield is at 5.02%. The dollar index has reached 106.16 with a one-month growth of 2.18%.",
+      "In the credit market, the high-yield bond spread has widened 71 bp since late October to reach 385; in the repo market, year-end contract rates were priced at about 4.34%, 9 bp above the Federal Reserve's target range. In contrast, the VIX has reached 17.0 with a one-month change of −52.63%, moving in an easing direction."
+     ]
+    },
+    {
+     "h": "Concept: What a composite financial conditions index measures",
+     "t": [
+      "A Financial Conditions Index (FCI) summarizes dozens of money market, credit, equity, currency, and housing variables into a single number. The quantitative question is what weight each variable should be assigned. There are two main approaches: statistical weighting and model-based weighting.",
+      "In the statistical approach, the NFCI is a weighted average of 105 measures of financial activity, each measured relative to the sample mean and divided by the sample standard deviation; it has three sub-indices for risk, credit, and leverage. A positive value is associated with conditions tighter than the average, and the adjusted version removes the effect of economic activity and inflation before constructing the index.",
+      "In the model-based approach, the Federal Reserve's FCI-G index combines seven variables, including the federal funds rate, the 10-year Treasury yield, the 30-year mortgage rate, BBB bond yields, equity indices, house prices, and the dollar index, using weights from the FRB/US model; the weights measure the cumulative effect on GDP growth in the following year, and a positive value means a headwind to growth.",
+      "“Money is injected with celebration and withdrawn with a dry statement; monetary tightening usually begins more quietly than easing.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Financial conditions shift the lower tail of growth",
+     "t": [
+      "Adrian, Boyarchenko, and Giannone showed that the deterioration of financial conditions is associated with an increase in conditional volatility and a decrease in the conditional mean of output growth; consequently, the lower quantiles of growth change with financial conditions, while the upper quantiles remain stable over time. Thus, the primary application of the index is to measure the downside risk to growth, not point forecasting.",
+      "Hatzius et al. examined the link between financial conditions and economic activity and constructed an index with a longer time series. Brave and Butters introduced two new indices to measure the relationship between traditional and emerging financial markets with each other and with economic conditions, which is the basis of the NFCI.",
+      "Illing and Liu defined financial stress as a force that imposes uncertainty and changes in expected losses on economic agents; it is a continuous variable whose extreme values are called crises. They showed that weighting with factor analysis and GARCH-based criteria aligns better with some common definitions of crisis than the central bank's own assessment."
+     ]
+    },
+    {
+     "h": "Analytical framework: Building a 'pressure' measure from changes",
+     "t": [
+      "Separate the level from the change: The index level says where conditions are relative to history; the one- or three-month change says in which direction the pressure is moving. For this reason, the FCI-G also has a one- or three-year look-back window.",
+      "Standardize each component: Divide the change by the historical standard deviation of the same horizon so that units (bp, %, points) can be aggregated.",
+      "Unify the signs: Rising yields, spreads, and the dollar are tightening, while a falling VIX is easing.",
+      "Choose the weight consciously: Equal weighting is simple and transparent; model-based weighting is closer to the effect of each variable on growth but depends on model assumptions."
+     ]
+    },
+    {
+     "h": "Example on today's data: A four-component pressure index",
+     "t": [
+      "Step 1, standardization: With hypothetical one-month standard deviations of 1.5% for the dollar, 40 bp for the high-yield spread, 20 bp for the real yield, and 25% for the VIX, the standard scores are 1.453, 1.775, 1.4, and −2.105, respectively. The VIX sign is negative because its decline is easing.",
+      "Step 2, equal weight: The average of the four scores is 0.631; meaning a net pressure of about 0.6 standard deviations in the tightening direction, while the NFCI level is still negative.",
+      "Step 3, sensitivity to weight: If the VIX weight is reduced to 0.1 and 0.3 is assigned to each of the other three components (hypothetically), the index reaches 1.178. This means the result depends heavily on what share the stock market's calm has in the index.",
+      "Step 4, interpretation: A level of −0.433 plus a positive pressure of 0.631 means conditions are still easy but trending toward tightening; in the growth-at-risk framework, such a movement primarily shifts the lower tail of the growth distribution."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The standard deviations and weights in this example are hypothetical and chosen to demonstrate the method; before any use, they must be estimated from historical data of the same horizon.",
+      "Composite indices do not ignore the correlation between components: The dollar, yields, and spreads often move together, and simple summation can count a shock three times. The NFCI takes weights from the factor structure of the data for this reason.",
+      "The financial conditions index is a tool for measuring macro risk, not trade timing; its effect on growth is measured over a one-year horizon. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you reported the index level and its change separately?",
+    "Have you standardized the components with the standard deviation of the same horizon?",
+    "Have you unified the sign of each component in the tightening direction?",
+    "Have you tested the sensitivity of the result to the weights?",
+    "Have you compared the result with an official index such as the NFCI or FCI-G?"
+   ],
+   "mistakes": [
+    "Reading a negative NFCI value as the absence of tightening pressure, without looking at the direction of change.",
+    "Summing variables with different units without standardization.",
+    "Double-counting a shock through highly correlated components.",
+    "Using the index for point forecasting of growth, instead of measuring its downside risk."
+   ],
+   "terms": [
+    [
+     "NFCI",
+     "Federal Reserve Bank of Chicago National Financial Conditions Index; a weighted average of standardized measures where a positive value indicates conditions tighter than the average."
+    ],
+    [
+     "FCI-G",
+     "Federal Reserve Financial Conditions Index, whose weights come from the effect of each variable on output growth in the following year."
+    ],
+    [
+     "Growth-at-Risk",
+     "Growth-at-risk; measuring the lower quantiles of the future growth distribution as a function of financial conditions."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمکردنەوەی پەستانی گرژبوون لە ڕێگەی پێوەرەکانی دۆخی دارایی تێکەڵ",
+   "dek": "فێرکاریی کەمکردنەوەی پەستانی گرژبوون بە پێوەرەکانی دۆخی دارایی تێکەڵ: لە ڕێگەی تێکڕای کێشدارکراوی گۆڕاوە ستانداردکراوەکانی پێوەری NFCI تا کێشدانانی مۆدێل-تەوەرەی FCI-Gی بانکی فیدراڵی، و جیاوازیی «ئاست»ی دۆخی دارایی لەگەڵ «ئاراستەی گۆڕان»ی ئەو لەسەر داتای ئەمڕۆ.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ئاستی دۆخی دارایی ئاسانە، بەڵام ئاراستەکەی گرژبووە",
+     "t": [
+      "دوا بڕی پێوەری دۆخی دارایی نیشتمانی شیکاگۆ (NFCI) یەکسانە بە −0.433؛ بڕی نەرێنی واتە دۆخی دارایی لە تێکڕای مێژوویی ئاسانترە. لەگەڵ ئەوەشدا چەند بەشێکی گرنگ لە هەفتەکانی ڕابردوودا بەرەو گرژبوون جوڵاون.",
+      "سوودی ڕاستەقینەی 10 ساڵە لە سەرەتای نۆڤەمبەرەوە 28 خاڵی بنەڕەتی بەرز بووەتەوە و گەیشتووەتە 2.90٪، لەگەڵ سوودی ناوی 5.01٪؛ لە تۆماری سایتەکەدا، سوودی 10 ساڵە لەسەر 5.02٪ە. پێوەری دۆلار بە گەشەی یەک مانگەی 2.18٪ گەیشتووەتە 106.16.",
+      "لە بازاڕی قەرزدا، جیاوازیی (سپێرد)ی قەواڵە بەرزسوودەکان لە کۆتایی ئۆکتۆبەرەوە 71 خاڵی بنەڕەتی کراوەتەوە و گەیشتووەتە 385؛ لە بازاڕی ڕیپۆشدا نرخی گرێبەستەکانی کۆتایی ساڵ نزیکەی 4.34٪ و 9 خاڵی بنەڕەتی بەرزتر لە مەودای ئامانجی بانکی فیدراڵی نرخێنرا. لە بەرامبەردا، VIX بە گۆڕانی یەک مانگەی −52.63٪ گەیشتووەتە 17.0 و بەرەو فراوانبوونە."
+     ]
+    },
+    {
+     "h": "چەمک: پێوەری دۆخی دارایی تێکەڵ چی دەپێوێت",
+     "t": [
+      "پێوەری دۆخی دارایی (Financial Conditions Index) دەیان گۆڕاوی بازاڕی پارە، قەرز، پشک، دراو و خانووبەرە لە یەک ژمارەدا کۆدەکاتەوە. پرسیاری چەندێتی ئەوەیە کە هەر گۆڕاوێک بە چ کێشێکەوە بچێتە ناوەوە. دوو ڕێبازی سەرەکی هەیە: کێشدانانی ئاماری و کێشدانانی مۆدێل-تەوەرە.",
+      "لە ڕێبازی ئاماریدا، NFCI تێکڕای کێشدارکراوی 105 پێوەری چالاکیی داراییە کە هەر کامیان بەراورد بە تێکڕای نموونە دەپێورێن و دابەشی لادانی پێوانەیی نموونەکە دەکرێن؛ سێ ژێرپێوەری مەترسی، قەرز و قەرزاری هەیە، بڕی ئەرێنییەکەی لەگەڵ دۆخی سەختتر لە تێکڕا هاوتەریبە و وەشانی دەستکاریکراو کاریگەریی چالاکیی ئابووری و هەڵاوسان پێش دروستکردنی پێوەرەکە لادەبات.",
+      "لە ڕێبازی مۆدێل-تەوەرەدا، پێوەری FCI-Gی بانکی فیدراڵی حەوت گۆڕاو، لەوانە نرخی فەندی فیدراڵی، سوودی 10 ساڵەی خەزێنە، نرخی قەرزی خانووبەرەی 30 ساڵە، سوودی قەواڵەی BBB، پێوەری پشک، نرخی خانووبەرە و پێوەری دۆلار بە کێشەکانی مۆدێلی FRB/US تێکەڵ دەکات؛ کێشەکان کاریگەریی کۆکراوە لەسەر گەشەی بەرهەمی ناوخۆیی لە ساڵی داهاتوودا دەپێون و بڕی ئەرێنی واتە با لە دژی گەشە.",
+      "«پارە بە ئاهەنگەوە دەڕژێنرێتە ناو بازاڕ و بە ڕاگەیەندراوێکی وشک وەردەگیرێتەوە؛ تەسککردنەوەی دراو زۆرجار بێدەنگتر لە فراوانکردنی دەست پێدەکات.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: دۆخی دارایی، دمە خوارەوەی گەشە دەگۆڕێت",
+     "t": [
+      "ئادریان، بۆیارچێنکۆ و جانۆنە نیشانیان دا کە خراپبوونی دۆخی دارایی لەگەڵ بەرزبوونەوەی گۆڕانکاریی مەرجدار و دابەزینی تێکڕای مەرجداری گەشەی بەرهەم هاوتەریبە؛ لە ئەنجامدا کەمینە خوارەوەکانی گەشە بە دۆخی دارایی دەگۆڕێن و کەمینە سەرەوەکان بە درێژایی کات جێگیر دەمێننەوە. کەواتە بەکارهێنانی سەرەکیی پێوەرەکە، پێوانی مەترسیی دابەزینی گەشەیە، نەک پێشبینیی خاڵی.",
+      "هاتزیۆس و هاوکارانی پەیوەندیی دۆخی دارایی و چالاکیی ئابوورییان لێکۆڵینەوە و پێوەرێکیان بە زنجیرە کاتی درێژتر دروست کرد. براو و باتەرز دوو پێوەری نوێیان بۆ پێوانی پەیوەندیی بازاڕە داراییە سوننەتی و تازەپێگەیشتووەکان لەگەڵ یەکتر و لەگەڵ دۆخی ئابووری ناساند کە بنەمای NFCIیە.",
+      "ئیلینگ و لیو گرژیی داراییان وەک هێزێک پێناسە کرد کە نادڵنیایی و گۆڕانی چاوەڕوانیی زیان دەخاتە سەر چالاکانی ئابووری؛ گۆڕاوێکی بەردەوام کە بڕە سنوورییەکانی قەیران ناودەبرێن. ئەوان نیشانیان دا کێشدانان بە شیکاریی فاکتەری و پێوەرەکانی بنەما لەسەر GARCH لەگەڵ هەندێک پێناسەی باوی قەیران بە هەڵسەنگاندنی خودی بانکی ناوەندی باشتر دەگونجێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: دروستکردنی پێوەرێکی «پەستان» لە گۆڕانکارییەکان",
+     "t": [
+      "ئاست لە گۆڕان جیا بکەنەوە: ئاستی پێوەرەکە دەڵێت دۆخەکە بەراورد بە مێژوو لە کوێیە؛ گۆڕانی یەک یان سێ مانگە دەڵێت پەستانەکە بەرەو کام ئاراستەیە. FCI-Gیش هەر بۆیە پەنجەرەی ڕوانین بۆ دواوەی یەک یان سێ ساڵەی هەیە.",
+      "هەر بەشێک ستاندارد بکەن: گۆڕانەکە دابەشی لادانی پێوانەییی مێژوویی هەمان ئاسۆ بکەن تا یەکەکان (خاڵی بنەڕەتی، سەدی، خاڵ) شیاوی کۆکردنەوە بن.",
+      "نیشانەکان یەکبخەن: بەرزبوونەوەی سوود، سپێرد و دۆلار گرژکەرە و دابەزینی VIX فراوانکەرە.",
+      "کێش بە ئاگاییەوە هەڵبژێرن: کێشی یەکسان سادە و ڕوونە؛ کێشی مۆدێل-تەوەرە لە کاریگەریی هەر گۆڕاوێک لەسەر گەشە نزیکترە بەڵام بەستراوەتەوە بە گریمانەکانی مۆدێلەکە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پێوەری پەستانی چوار بەشی",
+     "t": [
+      "هەنگاوی 1، ستانداردسازی: بە لادانی پێوانەییی یەک مانگەی گریمانەیی 1.5٪ بۆ دۆلار، 40 خاڵی بنەڕەتی بۆ سپێردی بەرزسوود، 20 خاڵی بنەڕەتی بۆ سوودی ڕاستەقینە و 25٪ بۆ VIX، نمرە ستانداردەکان بە ڕیز 1.453، 1.775، 1.4 و −2.105 بەدەست دێن. نیشانەی VIX نەرێنییە چونکە دابەزینی فراوانکەرە.",
+      "هەنگاوی 2، کێشی یەکسان: تێکڕای چوار نمرەکە یەکسانە بە 0.631؛ واتە پەستانی پوخت نزیکەی 0.6 لادانی پێوانەیییە بەرەو ئاراستەی گرژبوون، لە کاتێکدا ئاستی NFCI هێشتا نەرێنییە.",
+      "هەنگاوی 3، هەستیاری بە کێش: ئەگەر کێشی VIX بۆ 0.1 دابەزێت و 0.3 بۆ هەر یەکێک لە سێ بەشەکەی تر بچێت (گریمانەیی)، پێوەرەکە دەگاتە 1.178. واتە ئەنجامەکە بە توندی بەستراوەتەوە بەوەی ئارامیی بازاڕی پشک چ پشکێکی لە پێوەرەکەدا هەبێت.",
+      "هەنگاوی 4، لێکدانەوە: ئاستی −0.433 بە زیادکردنی پەستانی ئەرێنیی 0.631 واتە دۆخەکە هێشتا ئاسانە بەڵام بەرەو سەختبوون دەچێت؛ لە چوارچێوەی گەشە لە بەرامبەر مەترسیدا، جوڵەیەکی لەم جۆرە پێش هەموو شتێک دمە خوارەوەی دابەشبوونی گەشە دەگۆڕێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "لادانی پێوانەییەکان و کێشەکانی ئەم نموونە گریمانەیین و بۆ نیشاندانی ڕێبازەکە هەڵبژێردراون؛ پێش هەر بەکارهێنانێک دەبێت لە داتای مێژوویی هەمان ئاسۆوە مەزەندە بکرێن.",
+      "پێوەرە تێکەڵەکان پەیوەندیی نێوان بەشەکان پشتگوێ ناخەن: دۆلار، سوود و سپێرد زۆرجار پێکەوە دەجوڵێن و کۆکردنەوەی سادە دەکرێت شۆکێک سێ جار بژمێرێت. NFCI هەر بۆیە کێشەکان لە پێکهاتەی فاکتەریی داتا وەردەگرێت.",
+      "پێوەری دۆخی دارایی ئامێری پێوانی مەترسیی گشتییە، نەک کاتدانانی مامەڵە؛ کاریگەرییەکەی لەسەر گەشە لە ئاسۆی یەک ساڵەدا دەپێورێت. ئەم بابەتە فێرکارییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئاستی پێوەر و گۆڕانەکەی بە جیا ڕاپۆرت کردووە؟",
+    "بەشەکانتان بە لادانی پێوانەییی هەمان ئاسۆ ستاندارد کردووە؟",
+    "نیشانەی هەر بەشێکیتان لە ئاراستەی گرژبووندا یەکخستووە؟",
+    "هەستیاریی ئەنجامەکەتان بە کێشەکان تاقی کردووەتەوە؟",
+    "ئەنجامەکەتان بە پێوەرێکی فەرمی وەک NFCI یان FCI-G بەراورد کردووە؟"
+   ],
+   "mistakes": [
+    "خوێندنەوەی بڕی نەرێنیی NFCI وەک نەبوونی پەستانی گرژبوون، بەبێ ڕوانین بۆ ئاراستەی گۆڕان.",
+    "کۆکردنەوەی گۆڕاوەکان بە یەکەی جیاواز بەبێ ستانداردسازی.",
+    "ژماردنی چەندبارەی شۆکێک لە ڕێگەی بەشە بە توندی پەیوەندیدارەکان.",
+    "بەکارهێنانی پێوەر بۆ پێشبینیی خاڵیی گەشە، لە جیاتی پێوانی مەترسیی دابەزینی ئەو."
+   ],
+   "terms": [
+    [
+     "NFCI",
+     "پێوەری دۆخی دارایی نیشتمانیی بانکی فیدراڵی شیکاگۆ؛ تێکڕای کێشدارکراوی پێوەرە ستانداردکراوەکان کە بڕی ئەرێنییەکەی دۆخی سەختتر لە تێکڕا نیشان دەدات."
+    ],
+    [
+     "FCI-G",
+     "پێوەری دۆخی دارایی بانکی فیدراڵی کە کێشەکانی لە کاریگەریی هەر گۆڕاوێک لەسەر گەشەی بەرهەم لە ساڵی داهاتوودا دێت."
+    ],
+    [
+     "Growth-at-Risk",
+     "گەشە لە بەرامبەر مەترسیدا؛ پێوانی کەمینە خوارەوەکانی دابەشبوونی گەشەی داهاتوو وەک کارکردێک لە دۆخی دارایی."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2107,5 +2275,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:10+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:15+00:00"
+  }
  }
 }

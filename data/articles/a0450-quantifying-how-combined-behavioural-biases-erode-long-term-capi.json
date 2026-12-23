@@ -424,6 +424,192 @@
      "اعتمادبه‌نفس بیش از حد؛ برآورد بیش از واقع از دانش یا مهارت خود که به معامله‌گری افراطی می‌انجامد."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the impact of combined behavioral biases on long-term capital drawdown",
+   "dek": "An educational guide on quantifying how multiple behavioral biases—from overconfidence to the disposition effect and the break-even effect—accumulate and, through compounding, create a significant gap in long-term capital; using fresh data on realized Bitcoin losses.",
+   "sections": [
+    {
+     "h": "Context: 45 days of selling at a loss in the Bitcoin market",
+     "t": [
+      "Bitcoin holders have sold their coins at a loss for 45 consecutive days; the third-longest period in the network's history after the 58-day record at the 2015 cycle bottom and the 49-day period following the 2022 bottom.",
+      "Short-term holders recorded a total of $14.48 billion in net realized losses over December 5, 11, and 17, and the market value of this group ($259.5 billion) is still approximately 23.5% below their cost basis ($339.1 billion).",
+      "Bitcoin fell from an October 2025 peak of $126,199 to a December 5 low of $40,832 and is currently at $48,033.77, with a one-year return of -45.8%; in the same period, the S&P 500 has had a return of 8.48%. Such a divergence is a suitable context for the simultaneous emergence of multiple biases."
+     ]
+    },
+    {
+     "h": "Concept: Biases do not add up, they multiply",
+     "t": [
+      "Each behavioral bias alone reduces the annual return by a few tenths to a few percentage points, but their effect compounds at two levels: within a year, biases reinforce each other; and over the years, the reduction in annual return turns into a large gap in terminal capital through compounding.",
+      "The typical reinforcement chain is: overconfidence increases portfolio turnover; the disposition effect causes winners to be sold early and losers to be held; the break-even effect increases risk-taking after losses; and myopic loss aversion, through frequent portfolio evaluation, ties decisions to short-term volatility.",
+      "Capital drawdown is asymmetric: recovering a drawdown of d% requires a growth of d/(100-d) multiplied by 100%; the deeper the biases make the drawdown, the longer the recovery path becomes in a non-linear fashion.",
+      "“Profit quickly becomes ordinary in the mind, while loss is slow to be forgotten; the market feeds on this mismatch of memory.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: The cost of each bias in numbers",
+     "t": [
+      "Barber & Odean (2000), in data from 66,465 households, showed that the most active trading group earned an annual return of 11.4% versus the market's 17.9%; the average household turned over 75% of its portfolio annually.",
+      "The same researchers (Barber & Odean, 2001) found in over 35,000 households that men trade 45% more than women, and trading reduces the net return of men by 2.65 percentage points annually and women by 1.72 percentage points; evidence for the cost of overconfidence.",
+      "Odean (1998), with 10,000 accounts, showed that the proportion of realized gains was 0.148 and the proportion of realized losses was 0.098, and the sold winners had, on average, 3.4% more excess return in the following year than the held losers.",
+      "Thaler & Johnson (1990) documented the \"house money effect\" and the \"break-even effect\": after a loss, options that offer a chance to break even are particularly attractive. Coval & Shumway (2005), in the Chicago bond futures market, showed that the probability of higher-than-average risk in the afternoon for traders who lost in the morning was 31.2% versus 27%.",
+      "Benartzi & Thaler (1995) showed that the combination of loss aversion and frequent portfolio evaluation, with a horizon of about one year, is consistent with the magnitude of the equity risk premium; meaning the frequency of checking the portfolio changes behavior."
+     ]
+    },
+    {
+     "h": "Analytical framework: A four-indicator audit of biases",
+     "t": [
+      "Measure the annual portfolio turnover and compare it with the 75% benchmark of the average household in the Barber & Odean study; higher turnover without higher returns is a sign of overconfidence.",
+      "Calculate the proportion of realized gains minus the proportion of realized losses from your trading journal; a persistent positive number is a sign of the disposition effect.",
+      "Compare your position size after losing days or weeks with your average; an increase is a sign of the break-even effect.",
+      "Limit and calendarize the frequency of portfolio evaluation and write down position sizing and rebalancing rules before entering.",
+      "Near the aggregate market cost basis, factor in the selling pressure to \"exit at break-even\" in your calculations."
+     ]
+    },
+    {
+     "h": "Example using today's data: The capital gap in the long-term horizon and the math of drawdown recovery",
+     "t": [
+      "Step 1, the bias-free path: A hypothetical capital of $10,000 with a hypothetical gross return of 8% reaches approximately $46,609.57 in 20 years.",
+      "Step 2, only overconfidence: By deducting the 2.65 percentage point trading cost, the net return becomes 5.35% and the terminal capital becomes approximately $28,358.99.",
+      "Step 3, adding the disposition effect: If, hypothetically, 30% of the portfolio is involved in holding losers and selling winners early, and Odean's 3.4% gap is applied to this portion, another 1.02 percentage points are lost; the net return is 4.33% and the terminal capital is approximately $23,344.48.",
+      "Step 4, the combined effect: A 3.67 percentage point reduction in annual return makes the terminal capital approximately 49.9% lower than the bias-free path; a reduction of less than half the annual return takes away nearly half the terminal capital.",
+      "Step 5, the math of Bitcoin drawdown recovery: The drawdown from $126,199 to $40,832 was -67.64% and recovering it required 209.07% growth; from today's price of $48,033.77, a 162.73% growth is still required.",
+      "Step 6, the distance of short-term holders to break-even: The recovery of this group's market value from $259.5 to $339.1 billion requires about 30.67% growth; based on the Coval & Shumway finding, the relative increase of about 15.56% in the probability of high risk-taking after a loss is a reminder that this distance can create riskier behavior."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Research figures come from different samples and periods, and combining them is only a demonstrative scenario, not a precise estimate; the actual cost of biases is different for each individual and they may overlap.",
+      "Bitcoin on-chain data shows collective behavior, not the behavior of every holder; drawing individual conclusions from it is a mistake.",
+      "The returns, horizons, and shares in this example are hypothetical and are provided to demonstrate the mechanism of compounding. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate and record your annual portfolio turnover.",
+    "Measure the proportion of realized gains and realized losses from your trading journal.",
+    "Compare position size after losing periods with your average.",
+    "Calendarize and limit the frequency of portfolio evaluation.",
+    "Simulate the compounding effect of each reduction in annual return over a long horizon."
+   ],
+   "mistakes": [
+    "Measuring the cost of each bias in isolation and ignoring the combined effect.",
+    "Increasing trade size to quickly recover losses.",
+    "Holding a loser only in the hope of reaching the purchase price.",
+    "Equating more trading with more active and better management."
+   ],
+   "terms": [
+    [
+     "Disposition Effect",
+     "Disposition effect; the tendency to sell winners early and hold losers for a long time."
+    ],
+    [
+     "Break-even Effect",
+     "Break-even effect; the special attractiveness of options that offer a chance to return to the break-even point after a loss."
+    ],
+    [
+     "Myopic Loss Aversion",
+     "Myopic loss aversion; the combination of higher sensitivity to losses and frequent portfolio evaluation."
+    ],
+    [
+     "Overconfidence",
+     "Overconfidence; overestimating one's knowledge or skill, which leads to excessive trading."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمکردنەوەی کاریگەری تێکەڵەی هەڵە تێگەیشتنە ڕەفتارییەکان لەسەر دابەزینی سەرمایەی درێژخایەن",
+   "dek": "فێرکاریی کەمکردنەوەی ئەوەی چۆن چەند هەڵە تێگەیشتنێکی ڕەفتاری، لە متمانەبەخۆبوونی زیاد لە پێویستەوە تا کاریگەریی ئارەزوو و حەز بۆ گەیشتن بە خاڵی یەکسانبوون، پێکەوە کۆ دەبنەوە و بە کاریگەریی لێکدراو، کەلێنێکی گەورە لە سەرمایەی درێژخایەندا دروست دەکەن؛ بە بەکارهێنانی داتای نوێی زیانە بەدیهاتووەکانی بیتکۆین.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ٤٥ ڕۆژ فرۆشتن بە زیان لە بازاڕی بیتکۆین",
+     "t": [
+      "خاوەنانی بیتکۆین ٤٥ ڕۆژ بەدوای یەکدا کۆینەکانی خۆیان بە زیان فرۆشتووە؛ سێیەم درێژترین ماوە لە مێژووی تۆڕەکەدا دوای تۆماری ٥٨ ڕۆژە لە بنکەی سووڕی ٢٠١٥ و ماوەی ٤٩ ڕۆژە دوای بنکەی ٢٠٢٢.",
+      "خاوەنانی کورتخایەن لە سێ ڕۆژی ٥، ١١ و ١٧ی دیسەمبەردا بە کۆی گشتی ١٤.٤٨ ملیار دۆلار زیانی پوختی بەدیهاتوویان تۆمار کرد و بەهای بازاڕی ئەم گروپە (٢٥٩.٥ ملیار دۆلار) هێشتا نزیکەی ٢٣.٥٪ لە خوار تێچووی تەواوبوونیان (٣٣٩.١ ملیار دۆلار)ە.",
+      "بیتکۆین لە لووتکەی ١٢٦١٩٩ دۆلاریی ئۆکتۆبەری ٢٠٢٥ تا بنکەی ٤٠٨٣٢ دۆلاریی ٥ی دیسەمبەر دابەزی و ئێستا لە ٤٨٠٣٣.٧٧ دۆلاردایە، بە قازانجی ساڵانەی -٤٥.٨٪؛ لە هەمان ماوەدا S&P 500 قازانجی ٨.٤٨٪ی هەبووە. ئەم جۆرە جیاوازییە بنەمایەکی گونجاوە بۆ دەرکەوتنی هاوکاتی چەند هەڵە تێگەیشتنێک."
+     ]
+    },
+    {
+     "h": "چەمک: هەڵە تێگەیشتنەکان کۆ نابنەوە، لێک دەدرێن",
+     "t": [
+      "هەر هەڵە تێگەیشتنێکی ڕەفتاری (Behavioral Bias) بە تەنیا قازانجی ساڵانە چەند دەیەیەک تا چەند یەکەیەک لە سەدا کەم دەکاتەوە، بەڵام کاریگەرییەکەیان لە دوو ئاستدا تێکەڵ دەبێت: لە ساڵێکدا، هەڵە تێگەیشتنەکان یەکتر بەهێز دەکەن؛ و لە درێژایی ساڵاندا، کەمبوونەوەی قازانجی ساڵانە بە کاریگەریی لێکدراو دەبێتە هۆی کەلێنێکی گەورە لە سەرمایەی کۆتاییدا.",
+      "زنجیرەی بەهێزکردنی باو ئەوەیە: متمانەبەخۆبوونی زیاد لە پێویست سووڕی مامەڵەکان بەرز دەکاتەوە؛ کاریگەریی ئارەزوو (Disposition Effect) دەبێتە هۆی ئەوەی براوەکان زوو بفرۆشرێن و دۆڕاوەکان ڕابگیرێن؛ کاریگەریی یەکسانبوون (Break-even Effect) دوای زیان، مەترسی هەڵگرتن بەرز دەکاتەوە؛ و زیان-نەویستیی کورتخایەن بە هەڵسەنگاندنی دووبارەی سەبەتە، بڕیارەکان بە گۆڕانکارییە کورتخایەنەکانەوە دەبەستێتەوە.",
+      "دابەزینی سەرمایە نایەکسانە: قەرەبووکردنەوەی دابەزین بە ئەندازەی d لە سەدا پێویستی بە گەشەی d/(100-d) لێکدراو لە ١٠٠ لە سەدایە؛ هەرچەند هەڵە تێگەیشتنەکان دابەزینەکە قووڵتر بکەن، ڕێگای گەڕانەوە بە شێوەیەکی نا-هێڵی درێژتر دەبێت.",
+      "«قازانج لە مێشکدا زوو ئاسایی دەبێتەوە و زیان درەنگ لەبیر دەچێت؛ بازاڕ لەم ناهاوسەنگییەی یادەوەری دەخوات.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: تێچووی هەر هەڵە تێگەیشتنێک بە ژمارە",
+     "t": [
+      "باربەر و ئۆدین (Barber & Odean, 2000) لە داتای ٦٦٤٦٥ خێزاندا نیشانیان دا زۆرترین گروپی مامەڵەکەر قازانجی ساڵانەی ١١.٤٪ بەرامبەر ١٧.٩٪ی بازاڕیان بەدەستهێناوە؛ خێزانی مامناوەند ساڵانە ٧٥٪ی سەبەتەکەی خۆی دەگۆڕی.",
+      "هەمان توێژەران (Barber & Odean, 2001) لە زیاتر لە ٣٥٠٠٠ خێزاندا بۆیان دەرکەوت پیاوان ٤٥٪ زیاتر لە ژنان مامەڵە دەکەن و مامەڵەکردن قازانجی پوختی پیاوان ساڵانە ٢.٦٥ یەکە لە سەدا و ژنان ١.٧٢ یەکە لە سەدا کەم دەکاتەوە؛ بەڵگەیەکە بۆ تێچووی متمانەبەخۆبوونی زیاد لە پێویست.",
+      "ئۆدین (Odean, 1998) بە ١٠٠٠٠ ئەکاونت نیشانی دا ڕێژەی قازانجە بەدیهاتووەکان ٠.١٤٨ و ڕێژەی زیانە بەدیهاتووەکان ٠.٠٩٨ە و براوە فرۆشراوەکان لە ساڵی دواتردا بە تێکڕا ٣.٤٪ قازانجی زیادەی زیاتریان لە دۆڕاوە ڕاگیراوەکان هەبووە.",
+      "تایلەر و جۆنسن (Thaler & Johnson, 1990) «کاریگەریی پارەی ماڵ» و «کاریگەریی یەکسانبوون»یان بەڵگەدار کرد: دوای زیان، ئەو بژاردانەی کە دەرفەتی یەکسانبوون دەدەن بەتایبەت سەرنجڕاکێشن. کۆڤال و شاموی (Coval & Shumway, 2005) لە بازاڕی داهاتووی کاغەزەکانی شیکاگۆ نیشانیان دا ئەگەری مەترسی بەرزتر لە مامناوەند لە پاشنیوەڕۆدا بۆ ئەو مامەڵەکەرانەی بەیانی زیانیان کردووە ٣١.٢٪ بەرامبەر ٢٧٪ە.",
+      "بەنارتزی و تایلەر (Benartzi & Thaler, 1995) نیشانیان دا تێکەڵەی زیان-نەویستی و هەڵسەنگاندنی دووبارەی سەبەتە، بە ئاسۆیەکی نزیکەی یەک ساڵ، لەگەڵ قەبارەی قازانجی مەترسی پشکەکان گونجاوە؛ واتە ژمارەی جارەکانی سەیرکردنی سەبەتە ڕەفتارەکە دەگۆڕێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: وردبینی چوار پێوەرەی هەڵە تێگەیشتنەکان",
+     "t": [
+      "سووڕی ساڵانەی سەبەتەکە بپێون و بەراوردی بکەن بە پێوەری ٧٥٪ی خێزانی مامناوەند لە توێژینەوەکەی باربەر و ئۆدین؛ سووڕی بەرزتر بەبێ قازانجی بەرزتر نیشانەی متمانەبەخۆبوونی زیاد لە پێویستە.",
+      "ڕێژەی قازانجە بەدیهاتووەکان کەمکردنەوەی ڕێژەی زیانە بەدیهاتووەکان لە دەفتەری مامەڵەکانتان هەژمار بکەن؛ ژمارەی ئەرێنیی جێگیر نیشانەی کاریگەریی ئارەزووە.",
+      "قەبارەی پێگە دوای ڕۆژان یان هەفتەکانی زیان-هێنەر بە تێکڕای خۆتان بەراورد بکەن؛ بەرزبوونەوەی نیشانەی کاریگەریی یەکسانبوونە.",
+      "ژمارەی جارەکانی هەڵسەنگاندنی سەبەتە سنووردار و خشتەیی بکەن و بنەماکانی قەبارەی پێگە و هاوسەنگکردنەوە پێش چوونەژوورەوە بنووسن.",
+      "نزیک بە تێچووی تەواوبوونی کۆیی بازاڕ، فشاری فرۆشتن بۆ «دەرچوون بە یەکسانبوون» لە هەژمارەکانتاندا لەبەرچاو بگرن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: کەلێنی سەرمایە لە ئاسۆی درێژخایەن و بیرکاریی قەرەبووکردنەوەی دابەزین",
+     "t": [
+      "هەنگاوی ١، ڕێگای بێ هەڵە تێگەیشتن: سەرمایەی گریمانەیی ١٠٠٠٠ دۆلار بە قازانجی پوختی گریمانەیی ٨٪ لە ٢٠ ساڵدا دەگاتە نزیکەی ٤٦٦٠٩.٥٧ دۆلار.",
+      "هەنگاوی ٢، تەنیا متمانەبەخۆبوونی زیاد لە پێویست: بە لێدەرکردنی ٢.٦٥ یەکە لە سەدا تێچووی مامەڵەکردن، قازانجی پوخت ٥.٣٥٪ و سەرمایەی کۆتایی نزیکەی ٢٨٣٥٨.٩٩ دۆلار دەبێت.",
+      "هەنگاوی ٣، زیادکردنی کاریگەریی ئارەزوو: ئەگەر بە گریمانە ٣٠٪ی سەبەتە سەرقاڵی ڕاگرتنی دۆڕاوەکان و فرۆشتنی زووی براوەکان بێت و کەلێنی ٣.٤٪ی ئۆدین لەسەر هەمان بەش جێبەجێ بکرێت، ١.٠٢ یەکە لە سەدای تر کەم دەبێتەوە؛ قازانجی پوخت ٤.٣٣٪ و سەرمایەی کۆتایی نزیکەی ٢٣٣٤٤.٤٨ دۆلارە.",
+      "هەنگاوی ٤، کاریگەریی تێکەڵاو: کەمبوونەوەی ٣.٦٧ یەکە لە سەدای قازانجی ساڵانە، سەرمایەی کۆتایی نزیکەی ٤٩.٩٪ کەمتر لە ڕێگای بێ هەڵە تێگەیشتن دەکات؛ کەمبوونەوەیەک کەمتر لە نیوەی قازانجی ساڵانە، نزیک بە نیوەی سەرمایەی کۆتایی دەبات.",
+      "هەنگاوی ٥، بیرکاریی قەرەبووکردنەوەی دابەزینی بیتکۆین: دابەزین لە ١٢٦١٩٩ تا ٤٠٨٣٢ دۆلار یەکسان بوو بە -٦٧.٦٤٪ و قەرەبووکردنەوەی گەشەی ٢٠٩.٠٧٪ی دەویست؛ لە نرخی ئەمڕۆی ٤٨٠٣٣.٧٧ دۆلار هێشتا گەشەی ١٦٢.٧٣٪ پێویستە.",
+      "هەنگاوی ٦، مەودای خاوەنانی کورتخایەن تا یەکسانبوون: گەڕانەوەی بەهای بازاڕی ئەم گروپە لە ٢٥٩.٥ بۆ ٣٣٩.١ ملیار دۆلار گەشەی نزیکەی ٣٠.٦٧٪ی دەوێت؛ لەسەر بنەمای دۆزینەوەکەی کۆڤال و شاموی، بەرزبوونەوەی ڕێژەیی نزیکەی ١٥.٥٦٪ی ئەگەری مەترسی هەڵگرتنی بەرز دوای زیان یاداوەرە کە ئەم مەودایە دەتوانێت ڕەفتاری مەترسیدارتر دروست بکات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان دوور بکەویتەوە",
+     "t": [
+      "ژمارەکانی توێژینەوەکان لە نموونە و ماوەی جیاوازەوە هاتوون و کۆکردنەوەیان تەنیا سیناریۆیەکی نمایشییە، نەک خەمڵاندنی ورد؛ تێچووی ڕاستەقینەی هەڵە تێگەیشتنەکان بۆ هەر کەسێک جیاوازە و ڕەنگە هاوبەشییان هەبێت.",
+      "داتای زنجیرەیی بیتکۆین ڕەفتاری کۆیی نیشان دەدات، نەک ڕەفتاری هەر خاوەنێک؛ دەرەنجامگیریی تاکەکەسی لێی هەڵەیە.",
+      "قازانج، ئاسۆ و پشکەکانی ئەم نموونەیە گریمانەیین و بۆ نیشاندانی میکانیزمی کاریگەریی لێکدراو هاتوون. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "سووڕی ساڵانەی سەبەتەکەت هەژمار بکە و تۆماری بکە.",
+    "ڕێژەی قازانجە بەدیهاتووەکان و زیانە بەدیهاتووەکان لە دەفتەری مامەڵەکان بپێوە.",
+    "قەبارەی پێگە دوای ماوەکانی زیان بە تێکڕا بەراورد بکە.",
+    "ژمارەی جارەکانی هەڵسەنگاندنی سەبەتە خشتەیی و سنووردار بکە.",
+    "کاریگەریی لێکدراوی هەر کەمبوونەوەیەکی قازانجی ساڵانە لە ئاسۆی درێژدا شێوەکاری بکە."
+   ],
+   "mistakes": [
+    "پێوانی تێچووی هەر هەڵە تێگەیشتنێک بە تەنیا و پشتگوێخستنی کاریگەریی تێکەڵاو.",
+    "بەرزکردنەوەی قەبارەی مامەڵە بۆ قەرەبووکردنەوەی خێرای زیان.",
+    "ڕاگرتنی دۆڕاو تەنیا بە ئومێدی گەیشتن بە نرخی کڕین.",
+    "یەکزانینی مامەڵەکردنی زیاتر لەگەڵ بەڕێوەبردنی چالاکتر و باشتر."
+   ],
+   "terms": [
+    [
+     "Disposition Effect",
+     "کاریگەریی ئارەزوو؛ ئاراستە بۆ فرۆشتنی زووی براوەکان و ڕاگرتنی درێژخایەنی دۆڕاوەکان."
+    ],
+    [
+     "Break-even Effect",
+     "کاریگەریی یەکسانبوون؛ سەرنجڕاکێشیی تایبەتی ئەو بژاردانەی کە دوای زیان دەرفەتی گەڕانەوە بۆ خاڵی یەکسانبوون دەدەن."
+    ],
+    [
+     "Myopic Loss Aversion",
+     "زیان-نەویستیی کورتخایەن؛ تێکەڵەی هەستیاریی زیاتر بە زیان و هەڵسەنگاندنی دووبارەی سەبەتە."
+    ],
+    [
+     "Overconfidence",
+     "متمانەبەخۆبوونی زیاد لە پێویست؛ خەمڵاندنی زیاتر لە ڕاستی لە زانست یان لێهاتوویی خۆت کە دەبێتە هۆی مامەڵەکردنی زیادەڕۆ."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1647,5 +1833,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:03:31+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:03:37+00:00"
+  }
  }
 }

@@ -388,6 +388,178 @@
      "تجمع سرمایه در یک عامل که بازده آن را کم و ریسک افت هم‌زمان را زیاد می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Detecting Alpha Decay After Research Publication: Evidence from McLean and Pontiff",
+   "dek": "Learn how to adjust the historical backtest returns of an anomaly using the evidence from McLean and Pontiff and subsequent research, and detect alpha decay earlier using four monitorable indicators in the volatile factor landscape of 2026.",
+   "sections": [
+    {
+     "h": "Context: Factors that changed their behavior in 2026",
+     "t": [
+      "The year 2026 was not a quiet year for factor investing. Based on Goldman Sachs Prime Brokerage data, systematic long-short managers fell 2.1% in one week and 3.1% in the five trading days preceding it; the weakest period since December 2023, occurring after the S&P Momentum index had risen for nearly three years to reach its all-time high.",
+      "An asset manager summarized 2026 by writing that the quality factor had a \"difficult and unusually volatile\" year, and free cash flow returns behaved more like quality than value. Meanwhile, the S&P 500 recorded an 8.48% one-year return at 7349.16 points, and the Russell 2000 recorded a 7.49% return.",
+      "The question of this article: When an anomaly is published in a paper, how much of its return remains, and how do we detect alpha decay before it appears in the trading account?"
+     ]
+    },
+    {
+     "h": "Concept: Three sources of return decline after discovery",
+     "t": [
+      "The return observed in a factor's historical backtest has three components: the \"data mining\" component that comes from searching through many rules and selecting the best ones, the \"risk\" component which is the actual reward for bearing a risk, and the \"mispricing\" component which is eliminated as informed capital enters.",
+      "Alpha Decay means the reduction of excess returns after the time of discovery. The out-of-sample decline before publication is the ceiling of the data mining effect, and the additional decline after publication can be attributed to traders who have learned from the paper.",
+      "Sullivan, Timmermann, and White, using a \"reality check\" bootstrap method, showed that to judge a trading rule, one must consider the entire set from which the rule was selected; they extended the 26 rules of Brock et al. over 100 years of daily Dow Jones data."
+     ]
+    },
+    {
+     "h": "Research Evidence: 58% decline after publication",
+     "t": [
+      "McLean and Pontiff (2016) in the Journal of Finance examined the returns of 97 predictor variables from 79 studies. Portfolio returns were 26% lower out-of-sample and 58% lower after publication; they estimated the 32% difference as the effect of informed trading following publication.",
+      "Three other findings are important for detecting decay: the post-publication decline is greater for predictors with higher in-sample returns; returns are more persistent in stocks with high idiosyncratic risk and low liquidity; and the correlation of each predictor's portfolio with other published predictors increases after publication.",
+      "Chordia, Subrahmanyam, and Tong (2014) showed that most anomalies have weakened after decimalization of prices, and the returns of strategies based on them have been approximately halved; they attributed this decline to hedge fund assets, short selling, and total stock turnover.",
+      "In the world of products, the \"Smart Beta Mirage\" (2024) research showed that the market-adjusted returns of smart beta indices have gone from about 3% \"on paper\" before ETF listing to about -0.50% to -1% thereafter; meaning a 3.5 to 4 percentage point decline."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Monitoring decay in four indicators",
+     "t": [
+      "First indicator, return ratio: Divide the average return after the publication date (or after your entry) by the in-sample average. A ratio close to half is consistent with empirical averages; a much lower ratio is a warning.",
+      "Second indicator, correlation with known factors: If your portfolio's correlation with published factors increases in rolling windows, imitative capital has entered.",
+      "Third indicator, crowding: Increased short selling and trading turnover in the stocks at both ends of the portfolio are signs of an influx of arbitrageurs; the experience of August 2007 showed what losses the simultaneous exit of such capital creates.",
+      "Fourth indicator, location of returns: If the remaining return is only seen in illiquid stocks or those with high idiosyncratic risk, a large portion of it is likely not harvestable after transaction costs.",
+      "“Optimizing a portfolio on past data builds a flawless basket for a world that no longer exists; a little deliberate inefficiency is insurance for the new world.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Example on today's data: Deducting decay from a historical backtest",
+     "t": [
+      "Step 1, empirical ratios: The average monthly return of predictors is 0.582% in-sample, 0.402% out-of-sample, and 0.264% post-publication. The out-of-sample ratio is 0.691 and the post-publication ratio is 0.454; meaning a simple decline of 30.9% and 54.6%, close to the regression estimates of 26% and 58%.",
+      "Step 2, adjusting a hypothetical test: Consider a strategy with a 1.2% monthly return in a historical backtest (hypothetical). Deducting 58%, the expected return is 0.504% per month and simply 6.048% per year.",
+      "Step 3, execution cost: With a transaction and stock borrowing cost of 0.2% per month (hypothetical), the net return becomes 0.304% per month or 3.648% per year.",
+      "Step 4, crowding risk: Two consecutive declines of 2.1% and 3.1% for systematic managers in 2026 total -5.13%; meaning about 1.41 times the annual net return of this hypothetical strategy is lost in two weeks.",
+      "Step 5, comparison with beta: The one-year return of the S&P 500 in the site data is 8.48%. The long-short portfolio has a beta near zero and a direct comparison is not precise, but it shows that after decay and costs, the value of the strategy is in diversification, not in raw returns."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The 58% deduction is the average of 97 predictors; the decay of any specific factor can be much higher or lower. Predictors with larger in-sample returns have shown greater declines.",
+      "Crowding creates tail risk: In August 2007, deleveraging at the market level and the sudden exit of market-making capital caused heavy losses to quantitative strategies, while the same strategies were profitable before and after that week.",
+      "Do not mistake decay for a weak period, and do not consider a short recovery as proof that decay has ended; base your judgment on multi-year windows and statistical testing. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have recorded the research publication date and the sample end date separately.",
+    "I have deducted the historical backtest return by the empirical decay coefficient.",
+    "I have subtracted transaction and stock borrowing costs separately.",
+    "I monitor the strategy's correlation with published factors in a rolling window.",
+    "I have examined the location of returns in terms of liquidity and idiosyncratic stock risk."
+   ],
+   "mistakes": [
+    "Trusting the \"on paper\" return of an index or paper without deducting decay.",
+    "Ignoring the number of rules tested before selecting the final rule.",
+    "Equating a short decline with the permanent end of a factor, or vice versa.",
+    "Ignoring crowding and the risk of simultaneous exit of similar capital."
+   ],
+   "terms": [
+    [
+     "Alpha Decay",
+     "The reduction in a strategy's excess return after its discovery or publication, due to data mining and the entry of arbitrage capital."
+    ],
+    [
+     "Data Snooping",
+     "Bias resulting from testing numerous rules on a dataset and reporting the best ones."
+    ],
+    [
+     "Factor Crowding",
+     "The accumulation of capital in a factor, which reduces its return and increases the risk of simultaneous decline."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "دەستنیشانکردنی داکشانی ئاڵفا (Alpha Decay) دوای بڵاوکردنەوەی توێژینەوە: بەڵگەکانی McLean و Pontiff",
+   "dek": "فێربن چۆن گەڕانەوەی تاقیکردنەوەی مێژوویی نائاساییەک لەگەڵ بەڵگەکانی McLean و Pontiff و توێژینەوەکانی دواتر ڕێکبخەن و داکشانی ئاڵفا بە چوار پێوەر کە دەکرێت چاودێری بکرێن، لە بۆشایی پڕ لە گۆڕانی فاکتەرەکان لە ساڵی 2026، زووتر دەستنیشان بکەن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ئەو فاکتەرانەی لە ساڵی 2026 ڕەفتاریان گۆڕا",
+     "t": [
+      "ساڵی 2026 بۆ وەبەرهێنانی فاکتەری ساڵێکی ئارام نەبوو. بە پشتبەستن بە داتاکانی پرایم برۆکەریجی گۆڵدمان ساکس، بەڕێوەبەرانی سیستەماتیکی لانگ-شۆرت لە یەک هەفتەدا 2.1% و لە پێنج ڕۆژی بازرگانی پێش ئەوەدا 3.1% داکشانیان هەبوو؛ لاوازترین ماوە لە کانوونی یەکەمی 2023، ئەوەش دوای ئەوەی پێوەرەکانی مۆمێنتەمی S&P نزیکەی سێ ساڵ بەرز بووبوونەوە و گەیشتبوونە بەرزترین ئاستی خۆیان.",
+      "بەڕێوەبەرێکی سەرمایە لە کۆتاییهێنان بە ساڵی 2026 نووسیویەتی فاکتەری کوالێتی ساڵێکی «دژوار و بە شێوەیەکی نائاسایی پڕ لە گۆڕان»ی هەبووە و گەڕانەوەی تێچووی نەختی ئازاد زیاتر لە کوالێتی ڕەفتاری کردووە تا بەها. لە هەمان کاتدا S&P 500 بە 7349.16 یەکە گەڕانەوەی ساڵانەی 8.48% و ڕاسڵ 2000 گەڕانەوەی 7.49%-یان تۆمار کردووە.",
+      "پرسیاری ئەم وتارە: کاتێک نائاساییەک (Anomaly) لە وتارێکدا بڵاو دەبێتەوە، چەند لە گەڕانەوەکەی دەمێنێتەوە و چۆن داکشانی ئاڵفا پێش ئەوەی لە ئەژمێری بازرگانیدا دەربکەوێت دەستنیشان بکەین؟"
+     ]
+    },
+    {
+     "h": "چەمک: سێ سەرچاوەی داکشانی گەڕانەوە دوای دۆزینەوە",
+     "t": [
+      "ئەو گەڕانەوەیەی لە تاقیکردنەوەی مێژوویی فاکتەرێکدا دەبینرێت سێ بەشی هەیە: بەشی «داتاکاوی» کە لە گەڕان بەدوای یاسای زۆر و هەڵبژاردنی باشترینەکانەوە دێت، بەشی «مەترسی» کە پاداشتی ڕاستەقینەی بەرگەگرتنی مەترسییەکە، و بەشی «نرخاندنی هەڵە» کە بە هاتنی سەرمایەی ئاگادار لەناو دەچێت.",
+      "داکشانی ئاڵفا (Alpha Decay) واتە کەمبوونەوەی گەڕانەوەی زیادە دوای کاتی دۆزینەوە. داکشانی دەرەوەی نموونە، پێش بڵاوکردنەوە، لوتکەی کاریگەری داتاکاوییە و داکشانی زیادەی دوای بڵاوکردنەوە دەکرێت بۆ ئەو بازرگانانە بگەڕێندرێتەوە کە لە وتارەکەوە فێربوون.",
+      "سالیڤان، تیمەرمان و وایت بە ڕێگەی بۆتستراپی «پشکنینی ڕاستی» نیشانیان دا کە بۆ دادوەری لەسەر یاسایەکی بازرگانی دەبێت کۆی ئەو کۆمەڵەیەی یاساکەی لێ هەڵبژێردراوە لەبەرچاو بگیرێت؛ ئەوان 26 یاسای برۆک و هاوکارانیان لەسەر 100 ساڵ داتای ڕۆژانەی داوجۆنز فراوان کرد."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: داکشانی 58% دوای بڵاوکردنەوە",
+     "t": [
+      "مەک‌لین و پانتیف (2016) لە Journal of Finance گەڕانەوەی 97 گۆڕاوی پێشبینیکەر لە 79 توێژینەوەیان لێکۆڵینەوە کرد. گەڕانەوەی پۆرتفۆلیۆکان لە دەرەوەی نموونە 26% و دوای بڵاوکردنەوە 58% کەمتر بوو؛ جیاوازی 32%یان بۆ کاریگەری بازرگانی ئاگادار لە بڵاوکردنەوە خەمڵاند.",
+      "سێ دۆزینەوەی دیکە بۆ دەستنیشانکردنی داکشان گرنگە: داکشانی دوای بڵاوکردنەوە بۆ پێشبینیکەرەکان بە گەڕانەوەی ناو نموونەیی بەرزتر زیاترە؛ گەڕانەوە لە پشکەکان بە مەترسی تایبەتی بەرز و نەقدینەی کەم بەردەوامترە؛ و پەیوەندی پۆرتفۆلیۆی هەر پێشبینیکەرێک لەگەڵ پێشبینیکەرەکانی دیکەی بڵاوکراوە دوای بڵاوکردنەوە بەرز دەبێتەوە.",
+      "چۆردیا، سوبترامانیام و تۆنگ (2014) نیشانیان دا زۆربەی نائاساییەکان دوای ئەشاریبوونی نرخەکان لاواز بوون و گەڕانەوەی ستراتیژی پشت بەستوو بەوان نزیکەی نیوە بووە؛ سەرمایەی سندوقەکانی پاراستنی مەترسی، فرۆشتنی قەرز و سووڕی گشتی پشکەکانیان بە هۆکاری ئەم داکشانە زانی.",
+      "لە جیهانی بەرهەمەکاندا، توێژینەوەی «سەرابی بێتای زیرەک» (2024) نیشانی دا گەڕانەوەی ڕێکخراو لەگەڵ بازاڕی پێوەرەکانی بێتای زیرەک لە نزیکەی 3% «لەسەر کاغەز» پێش لیستکردنی ETF بۆ نزیکەی -0.50 تا -1% دوای ئەوە گەیشتووە؛ واتە 3.5 تا 4 یەکەی سەدی داکشان."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چاودێریکردنی داکشان لە چوار پێوەردا",
+     "t": [
+      "پێوەری یەکەم، ڕێژەی گەڕانەوە: تێکڕای گەڕانەوە دوای ڕێکەوتی بڵاوکردنەوە (یان دوای هاتنە ژوورەوەی تۆ) دابەشی تێکڕای ناو نموونەیی بکە. ڕێژەی نزیک بە نیو لەگەڵ تێکڕای ئەزموونی گونجاوە؛ ڕێژەی زۆر نزمتر هۆشدارییە.",
+      "پێوەری دووەم، پەیوەندی لەگەڵ فاکتەرە ناسراوەکان: ئەگەر پەیوەندی پۆرتفۆلیۆکەت لەگەڵ فاکتەرە بڵاوکراوەکان لە پەنجەرە خولاوەکاندا بەرز دەبێتەوە، سەرمایەی لاساییکەرەوە هاتووەتە ژوورەوە.",
+      "پێوەری سێیەم، قەرەباڵغی (Crowding): زیادبوونی فرۆشتنی قەرز و سووڕی مامەڵەکان لە پشکەکانی دوو سەری پۆرتفۆلیۆ نیشانەی هێرشی ئاربیتراژکارانە؛ ئەزموونی ئابی 2007 نیشانی دا دەرچوونی هاوکاتی ئەم جۆرە سەرمایەیە چ زیانێک دروست دەکات.",
+      "پێوەری چوارەم، شوێنی گەڕانەوە: ئەگەر گەڕانەوەی ماوەتەوە تەنها لە پشکە کەم نەقدینەکان یان بە مەترسی تایبەتی بەرز دەبینرێت، بەشێکی گەورەی ئەگەری زۆرە دوای تێچووی مامەڵە قابل وەرگرتن نەبێت.",
+      "«باشترکردنی پۆرتفۆلیۆ لەسەر بنەمای داتای ڕابردوو، سەبەتەیەکی بێکەموکوڕی بۆ جیهانێک دروست دەکات کە ئیتر بوونی نییە؛ کەمێک ناکارایی بە ئەنقەست، بیمەیەکە بۆ جیهانی تازە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: کەمکردنەوەی داکشان لە تاقیکردنەوەیەکی مێژوویی",
+     "t": [
+      "هەنگاوی 1، ڕێژە ئەزموونییەکان: تێکڕای گەڕانەوەی مانگانەی پێشبینیکەرەکان لە ناو نموونە 0.582، دەرەوەی نموونە 0.402 و دوای بڵاوکردنەوە 0.264%ە. ڕێژەی دەرەوەی نموونە 0.691 و ڕێژەی دوای بڵاوکردنەوە 0.454ە؛ واتە داکشانی سادەی 30.9 و 54.6%، نزیک بە خەمڵاندنەکانی ڕێگرێسیۆنی 26 و 58%.",
+      "هەنگاوی 2، ڕێکخستنی تاقیکردنەوەیەکی گریمانەیی: ستراتیژییەک بە گەڕانەوەی مانگانەی 1.2% لە تاقیکردنەوەی مێژوویی (گریمانەیی) لەبەرچاو بگرن. بە کەمکردنەوەی 58%، گەڕانەوەی چاوەڕوانکراو 0.504% لە مانگێکدا و بە شێوەیەکی سادە 6.048% لە ساڵێکدا دەبێت.",
+      "هەنگاوی 3، تێچووی جێبەجێکردن: بە تێچووی مامەڵە و قەرزی پشک 0.2% لە مانگێکدا (گریمانەیی)، گەڕانەوەی پوخت 0.304% لە مانگێکدا یان 3.648% لە ساڵێکدا دەبێت.",
+      "هەنگاوی 4، مەترسی قەرەباڵغی: دوو داکشانی یەک لە دوای یەکی 2.1 و 3.1%ی بەڕێوەبەرانی سیستەماتیک لە 2026 بە کۆی گشتی -5.13%ە؛ واتە نزیکەی 1.41 هێندەی گەڕانەوەی پوختی ساڵانەی ئەم ستراتیژییە گریمانەییە لە دوو هەفتەدا لەدەست دەچێت.",
+      "هەنگاوی 5، بەراورد لەگەڵ بێتا: گەڕانەوەی ساڵانەی S&P 500 لە داتای سایتەکە 8.48%ە. پۆرتفۆلیۆی لانگ-شۆرت بێتای نزیک بە سفر هەیە و بەراوردی ڕاستەوخۆ ورد نییە، بەڵام نیشانی دەدات دوای داکشان و تێچوو، بەهای ستراتیژییەکە لە هەمەجۆرکردندایە نەک لە گەڕانەوەی خاو."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بین",
+     "t": [
+      "کەمکردنەوەی 58% تێکڕای 97 پێشبینیکەرە؛ داکشانی هەر فاکتەرێکی دیاریکراو دەکرێت زۆر زیاتر یان کەمتر بێت. ئەو پێشبینیکەرانەی گەڕانەوەی ناو نموونەیی گەورەتریان هەیە، داکشانی زیاتریان نیشان داوە.",
+      "قەرەباڵغی مەترسی کلک دروست دەکات: لە ئابی 2007 کەمکردنەوەی ئەستەم لە ئاستی بازاڕ و دەرچوونی لەناکاوی سەرمایەی بازاڕسازی زیانی قورسی بە ستراتیژییە چەندایەتییەکان گەیاند، لە کاتێکدا هەمان ستراتیژییەکان پێش و دوای ئەو هەفتەیە قازانج بەخش بوون.",
+      "داکشان لەگەڵ ماوەیەکی لاواز تێکەڵ مەکەن و گەڕانەوەیەکی کورتخایەنیش بە هۆکاری کۆتاییهاتنی داکشان مەزانن؛ دادوەری لەسەر پەنجەرەی چەند ساڵە و تاقیکردنەوەی ئاماری بنیات بنێن. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێکەوتی بڵاوکردنەوەی توێژینەوە و ڕێکەوتی کۆتایی نموونەکەم بە جیا تۆمار کردووە.",
+    "گەڕانەوەی تاقیکردنەوەی مێژووییم بە کۆفیسیێنتی داکشانی ئەزموونی کەم کردووەتەوە.",
+    "تێچووی مامەڵە و قەرزی پشکم بە جیا کەم کردووەتەوە.",
+    "پەیوەندی ستراتیژییەکە لەگەڵ فاکتەرە بڵاوکراوەکان لە پەنجەرەی خولاوەدا چاودێری دەکەم.",
+    "شوێنی گەڕانەوەم لە ڕووی نەقدینەیی و مەترسی تایبەتی پشکەکانەوە لێکۆڵینەوە لێ کردووە."
+   ],
+   "mistakes": [
+    "متمانەکردن بە گەڕانەوەی «لەسەر کاغەز»ی پێوەرێک یان وتارێک بەبێ کەمکردنەوەی داکشان.",
+    "فەرامۆشکردنی ژمارەی ئەو یاسایانەی پێش هەڵبژاردنی یاسای کۆتایی تاقیکراونەتەوە.",
+    "یەکخستنی داکشانێکی کورت لەگەڵ کۆتایی هەمیشەیی فاکتەرێک، یان بە پێچەوانەوە.",
+    "بێ ئاگایی لە قەرەباڵغی و مەترسی دەرچوونی هاوکاتی سەرمایە هاوشێوەکان."
+   ],
+   "terms": [
+    [
+     "Alpha Decay",
+     "کەمبوونەوەی گەڕانەوەی زیادەی ستراتیژییەک دوای دۆزینەوە یان بڵاوکردنەوەی، بە هۆی داتاکاوی و هاتنی سەرمایەی ئاربیتراژ."
+    ],
+    [
+     "Data Snooping",
+     "لادانی ناشی لە تاقیکردنەوەی یاسای زۆر لەسەر داتایەک و ڕاپۆرتکردنی باشترینەکانیان."
+    ],
+    [
+     "Factor Crowding",
+     "کۆبوونەوەی سەرمایە لە فاکتەرێکدا کە گەڕانەوەکەی کەم و مەترسی داکشانی هاوکات زیاد دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1577,5 +1749,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:11:15+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:11:21+00:00"
+  }
  }
 }

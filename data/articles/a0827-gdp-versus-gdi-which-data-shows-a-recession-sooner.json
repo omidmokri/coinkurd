@@ -375,6 +375,170 @@
      "داده‌ها به همان شکلی که در زمان انتشار در دسترس بودند، پیش از بازنگری‌های بعدی."
     ]
    ]
+  },
+  "en": {
+   "title": "Gross Domestic Product vs. Gross Domestic Income (GDI): Which Data Indicates a Recession Sooner",
+   "dek": "Understand why GDP and GDI differ, what research evidence says about GDI's accuracy at turning points, and how to calculate revisions, statistical discrepancy, and uncertainty intervals step-by-step using Q3 2026 data.",
+   "sections": [
+    {
+     "h": "Context: Two Aligned Estimates of Q3 Growth and Q4 Uncertainty",
+     "t": [
+      "In its second estimate, the U.S. Bureau of Economic Analysis (BEA) reported that real Gross Domestic Product (GDP) grew at an annualized rate of 4.3% in Q3 2026, which was 0.9 percentage points higher than the advance estimate; real Gross Domestic Income (GDI) grew by 4.4%, and the average of the two also grew by 4.4%. In Q2, GDP grew by 2.2% and GDI by 2.3%.",
+      "However, the Q4 picture is more ambiguous: the Atlanta Fed's GDPNow estimate on December 17 was 1.5%, while reports indicate \"jobless growth\" with a shrinking labor force and a 4% unemployment rate. The 10-year Treasury yield in the site's data stands at 5.02%, the S&P 500 at 7349.16, and the Dollar Index at 106.16, with a 7.85% growth over one year; markets still believe in the growth narrative.",
+      "At such a juncture, the critical question arises: if the economy heads toward a recession, which of the two official production measures—GDP from the expenditure side or GDI from the income side—indicates it sooner."
+     ]
+    },
+    {
+     "h": "Concept: One Economy, Two Accounting Methods",
+     "t": [
+      "In theory, the economy's total expenditure (consumption, investment, government spending, and net exports) must equal total income (wages, corporate profits, interest, rent, and depreciation). In practice, these are collected from different statistical sources, and their difference is called the \"Statistical Discrepancy.\" For this reason, the BEA also publishes the average of GDP and GDI.",
+      "GDI contains information that GDP does not, including corporate profits. In Q3, profits from current production increased by $206.0 billion, compared to a $384.0 billion increase in Q2; this type of slowdown on the income side may be visible before it appears on the expenditure side.",
+      "The problem with GDI is that its complete data is usually released later than the advance GDP estimate; therefore, \"sooner\" in this discussion refers more to accurately indicating a turning point, rather than being released earlier."
+     ]
+    },
+    {
+     "h": "Research Evidence: The GDI Cycle is Deeper and Closer to Reality",
+     "t": [
+      "Nalewaik (2010) showed that GDP and GDI had different cyclical fluctuations in the 25 years prior to the study, with GDI showing a more pronounced cycle and better reflecting real output growth fluctuations; based on GDI, the 2007–2009 recession was significantly worse than the GDP picture suggested.",
+      "Aruoba showed that U.S. macroeconomic variable revisions do not have a zero mean, are large relative to the variables themselves, and are predictable using information available at the time of release; meaning the initial announcement is not a rational forecast. Hamilton also emphasizes that actual recession analysis should be conducted using data that was available at the time, because revisions change the picture."
+     ]
+    },
+    {
+     "h": "Analytical Framework: A Three-Layer Recession Detection Dashboard",
+     "t": [
+      "Layer 1, GDI and GDP Discrepancy: Record the growth difference between the two each quarter; a negative and widening discrepancy means the income side is weaker than the expenditure side.",
+      "Layer 2, GDP and GDI Average: Instead of relying on one, use the average as the baseline and track subsequent revisions.",
+      "Layer 3, Monthly Data: The Sahm Rule states that if the three-month average unemployment rate is at least 0.50 percentage points higher than the 12-month low, the economy is likely in a recession; this rule has typically signaled 4 to 5 months after the start of a recession.",
+      "Supplementary Layer, Nowcasting: Read GDPNow with a mean absolute error of 0.76 percentage points, not as a definitive number."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Statistical Discrepancy, Revision, and Uncertainty Interval",
+     "t": [
+      "Step 1, Growth Discrepancy: In Q3, GDI growth minus GDP growth is 0.1 percentage points, and in Q2 it was also 0.1 percentage points; the simple average of the rounded Q3 figures is 4.35%, which the BEA reported as 4.4% using unrounded data.",
+      "Step 2, Revision: The Q3 GDP advance estimate was 3.4%; the 0.9-point revision is equivalent to 26.47% of the initial figure and shows why one should not rely absolutely on the first announcement.",
+      "Step 3, Income Side: Corporate profit growth slowed from $384.0 billion to $206.0 billion; meaning the profit increase in Q3 was 46.35% lower than the Q2 increase, while total GDP growth accelerated.",
+      "Step 4, Q4 Interval: With a 1.5% GDPNow estimate and a mean absolute error of 0.76 points, the approximate interval is 0.74% to 2.26%; with a root mean square error of 1.15, a wider interval of 0.35% to 2.65% is obtained.",
+      "Step 5, Hypothetical Scenario: If in a quarter GDP hypothetically showed 0.5% growth and GDI showed a 1.0% decline, the average is -0.25%, and the 1.5-point discrepancy, according to Nalewaik's findings, is a warning that should not be ignored by relying on GDP."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "No single measure declares a recession with certainty; GDI is released later and revised more, and statistical discrepancy can stem from measurement error on both sides. Omid Dabbaghchi Mokri says: “Unemployment is the last witness to reach the recession trial; by the time it testifies, markets have usually long since handed down the verdict.”",
+      "Do not compare initial data with the revised version, conduct historical analysis with real-time data, and do not consider one quarter of discrepancy a trend. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record GDP growth, GDI growth, and their average side-by-side with each release.",
+    "Track the growth discrepancy between the two measures over several consecutive quarters.",
+    "Calculate the magnitude of each estimate's revision relative to the previous announcement.",
+    "Monitor corporate profits as a component of the income side.",
+    "Read nowcasts along with their historical error."
+   ],
+   "mistakes": [
+    "Relying on the advance GDP estimate as the final figure.",
+    "Ignoring GDI because it is released later.",
+    "Comparing real-time data with revised data in indicator testing.",
+    "Interpreting one quarter of statistical discrepancy as the start of a recession."
+   ],
+   "terms": [
+    [
+     "GDI (Gross Domestic Income)",
+     "The sum of incomes derived from domestic production, including wages, profits, interest, rent, and depreciation."
+    ],
+    [
+     "Statistical Discrepancy",
+     "The difference between the expenditure-based GDP estimate and the income-based GDI estimate."
+    ],
+    [
+     "Real-time Data",
+     "Data as it was available at the time of release, before subsequent revisions."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "بەرهەمی ناوخۆیی گشتی (GDP) بەرامبەر بە داهاتی ناوخۆیی گشتی (GDI): کام داتا زووتر نیشانەی پاشەکشەی ئابووری دەردەخات",
+   "dek": "تێبگە لەوەی بۆچی GDP و GDI جیاوازییان هەیە، بەڵگە توێژینەوەییەکان سەبارەت بە وردیی GDI لە خاڵە وەرچەرخانەکاندا چی دەڵێن و چۆن بە داتای وەرزی سێیەمی 2026، پێداچوونەوە، جیاوازیی ئاماری و مەودای نادڵنیایی بە شێوەی هەنگاو بە هەنگاو حیساب بکەیت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دوو خەمڵاندنی هاوتەریب بۆ گەشەی وەرزی سێیەم و ناڕوونیی وەرزی چوارەم",
+     "t": [
+      "ئیدارەی شیکاریی ئابووریی ئەمریکا (BEA) لە دووەم خەمڵاندندا، گەشەی ساڵانەکراوی بەرهەمی ناوخۆیی گشتیی ڕاستەقینە (GDP) بۆ وەرزی سێیەمی 2026ی بە 4.3٪ ڕاگەیاند، کە 0.9 یەکەی سەدی لە خەمڵاندنی سەرەتایی بەرزتر بوو؛ داهاتی ناوخۆیی گشتیی ڕاستەقینە (GDI) بە ڕێژەی 4.4٪ و تێکڕای هەردووکیان بە 4.4٪ گەشەیان کرد. لە وەرزی دووەمدا، GDP بە ڕێژەی 2.2٪ و GDI بە ڕێژەی 2.3٪ گەشەیان کردبوو.",
+      "بەڵام وێنەی وەرزی چوارەم ناڕوونترە: خەمڵاندنی GDPNowی فیدراڵ ڕیزێڤی ئەتڵانتا لە 17ی دیسەمبەردا 1.5٪ بوو و هاوکات ڕاپۆرتەکان باس لە «گەشەی بێ کار» لەگەڵ کەمبوونەوەی هێزی کار و ڕێژەی بێکاریی 4٪ دەکەن. قازانجی قەواڵە داراییەکانی 10 ساڵە لە داتای سایتەکەدا لەسەر 5.02٪، S&P 500 لەسەر 7349.16 و پێوەرەی دۆلار لەسەر 106.16 بە گەشەی 7.85٪ لە ساڵێکدا وەستاوە؛ بازاڕەکان هێشتا باوەڕیان بە وێنەی گەشە هەیە.",
+      "لە وەها قۆناغێکدا، ئەم پرسیارە گرنگ دەبێت کە ئەگەر ئابووری بەرەو پاشەکشە بڕوات، کامیان لە دوو پێوەرە فەرمییەکەی بەرهەم، واتە GDP لە ڕوانگەی خەرجی یان GDI لە ڕوانگەی داهات، زووتر نیشانەی دەدات."
+     ]
+    },
+    {
+     "h": "چەمک: یەک ئابووری، دوو ژمێریاری",
+     "t": [
+      "لە تیۆریدا، کۆی خەرجیی ئابووری (بەکارهێنان، وەبەرهێنان، خەرجیی دەوڵەت و پاکانەی هەناردە) دەبێت لەگەڵ کۆی داهات (مووچە، قازانجی کۆمپانیاکان، سوود، کرێ و دابەزینی بەها) یەکسان بێت. لە پراکتیکدا ئەم دووانە لە سەرچاوەی ئاماریی جیاوازەوە کۆ دەکرێنەوە و جیاوازییەکەیان بە «جیاوازیی ئاماری» (Statistical Discrepancy) ناودەبرێت. هەر بۆیە BEA تێکڕای GDP و GDIیش بڵاو دەکاتەوە.",
+      "GDI زانیارییەکەی هەیە کە GDP نییەتی، لەوانە قازانجی کۆمپانیاکان. لە وەرزی سێیەمدا، قازانجی بەرهەمی ئێستا 206.0 ملیار دۆلار زیادی کرد، بەرامبەر بە زیادبوونی 384.0 ملیار دۆلاری وەرزی دووەم؛ ئەم جۆرە خاوبوونەوەیە لە لایەنی داهاتدا ڕەنگە پێش لایەنی خەرجی ببینرێت.",
+      "کێشەی کاتی GDI ئەوەیە کە داتای تەواوی ئەو بە شێوەیەکی گشتی درەنگتر لە خەمڵاندنی سەرەتایی GDP بڵاو دەبێتەوە؛ کەواتە «زووتر» لەم باسەدا زیاتر بە واتای وردتر نیشاندانی خاڵی وەرچەرخانە، نەک زووتر بڵاوکردنەوە."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: سووڕی GDI قووڵتر و نزیکترە لە ڕاستی",
+     "t": [
+      "نالِوایک (2010) نیشانی دا کە GDP و GDI لە 25 ساڵی پێش توێژینەوەکەدا نوسانی سووڕیی جیاوازیان هەبووە، GDI سووڕێکی بەرجەستەتری نیشان داوە و نوسانەکانی گەشەی ڕاستەقینەی بەرهەم باشتر ڕەنگ دەداتەوە؛ بەپێی GDI، پاشەکشەی 2007 تا 2009 بە ڕادەیەکی زۆر خراپتر لە وێنەی GDP بوو.",
+      "ئاروبا نیشانی دا پێداچوونەوەکانی گۆڕاوە مەزنەکانی ئەمریکا تێکڕای سفریان نییە، بەراورد بە خودی گۆڕاوەکان گەورەن و بە زانیاریی کاتی بڵاوکردنەوە پێشبینیکراون؛ واتە ڕاگەیاندنی سەرەتایی پێشبینییەکی عەقڵانی نییە. هەمڵتۆنیش جەخت دەکاتەوە کە شیکاریی ڕاستەقینەی پاشەکشە دەبێت بەو داتایانە ئەنجام بدرێت کە لە هەمان کاتدا بڵاو کرابوونەوە، چونکە پێداچوونەوەکان وێنەکە دەگۆڕن."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: داشبۆردی سێ چینەی دەستنیشانکردنی پاشەکشە",
+     "t": [
+      "چینی یەکەم، جیاوازیی GDI و GDP: هەر وەرزێک جیاوازیی گەشەی ئەم دووانە تۆمار بکە؛ جیاوازیی نەرێنی و بەرەو فراوانبوون، واتە لایەنی داهات لاوازترە لە لایەنی خەرجی.",
+      "چینی دووەم، تێکڕای GDP و GDI: لە جیاتی پشت بەستن بە یەکێکیان، تێکڕاکە بکە بە پێوەری بنەڕەتی و بەدواداچوون بۆ پێداچوونەوەکانی داهاتوو بکە.",
+      "چینی سێیەم، داتای مانگانە: یاسای سام دەڵێت ئەگەر تێکڕای سێ مانگەی ڕێژەی بێکاری لانیکەم 0.50 یەکەی سەدی بەرزتر بێت لە کەمترین ئاستی 12 مانگی ڕابردوو، ئابووری ئەگەری هەیە لە پاشەکشەدا بێت؛ ئەم یاسایە بە شێوەیەکی گشتی 4 تا 5 مانگ دوای دەستپێکی پاشەکشە نیشانەی داوە.",
+      "چینی تەواوکەر، پێشبینیی لەحزەیی: GDPNow بە هەڵەی تێکڕای ڕەهای 0.76 یەکەی سەدی بخوێنەرەوە، نەک وەک ژمارەیەکی یەکلاکەرەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: جیاوازیی ئاماری، پێداچوونەوە و مەودای نادڵنیایی",
+     "t": [
+      "هەنگاوی 1، جیاوازیی گەشە: لە وەرزی سێیەمدا، گەشەی GDI کەم گەشەی GDP یەکسانە بە 0.1 یەکەی سەدی و لە وەرزی دووەمیشدا 0.1 یەکەی سەدییە؛ تێکڕای سادەی ژمارە خڕکراوەکانی وەرزی سێیەم 4.35٪ە کە BEA بە داتای خڕنەکراوی 4.4 ڕایگەیاندووە.",
+      "هەنگاوی 2، پێداچوونەوە: خەمڵاندنی سەرەتایی GDPی وەرزی سێیەم 3.4٪ بووە؛ پێداچوونەوەی 0.9 یەکەیی بەرامبەرە بە 26.47٪ی ژمارەی سەرەتایی و نیشان دەدات بۆچی نابێت پشت بە ڕاگەیاندنی یەکەم ببەسترێت.",
+      "هەنگاوی 3، لایەنی داهات: زیادبوونی قازانجی کۆمپانیاکان لە 384.0 بۆ 206.0 ملیار دۆلار خاو بووەوە؛ واتە زیادبوونی قازانج لە وەرزی سێیەمدا 46.35٪ کەمتر بوو لە زیادبوونی وەرزی دووەم، لە کاتێکدا گەشەی کۆی GDP خێراتر بوو.",
+      "هەنگاوی 4، مەودای وەرزی چوارەم: بە خەمڵاندنی 1.5٪ی GDPNow و هەڵەی تێکڕای ڕەهای 0.76 یەکەیی، مەودای نزیکەیی 0.74 تا 2.26٪ە؛ بە هەڵەی ڕەگی تێکڕای چوارگۆشەکان 1.15، مەودای فراوانتری 0.35 تا 2.65٪ بە دەست دێت.",
+      "هەنگاوی 5، سیناریۆی گریمانەیی: ئەگەر لە وەرزێکدا GDP بە شێوەیەکی گریمانەیی 0.5٪ گەشە و GDI 1.0٪ دابەزین نیشان بدات، تێکڕاکە نەرێنی 0.25٪ە و جیاوازیی 1.5 یەکەیی، بەپێی دۆزینەوەکەی نالِوایک، هۆشدارییەکە کە نابێت بە پشت بەستن بە GDP پشتگوێ بخرێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "هیچ پێوەرێکی تەنیا پاشەکشە بە دڵنیاییەوە ڕاناگەیەنێت؛ GDI درەنگتر بڵاو دەبێتەوە و زیاتر پێداچوونەوەی بۆ دەکرێت و جیاوازیی ئاماری دەکرێت لە هەڵەی پێوانەکردن لە هەردوو لایەنەوە بێت. ئومێد دەباغچی مکری دەڵێت: «بێکاری دوایین شایەتە کە دەگاتە دادگای پاشەکشە؛ کاتێک شایەتی دەدات، بازاڕەکان زۆر لەمەوبەر حوکمیان دەرکردووە.»",
+      "داتای سەرەتایی لەگەڵ وەشانی پێداچوونەوەکراو بەراورد مەکە، شیکاریی مێژوویی بە داتای کاتی ڕاستەقینە ئەنجام بدە و یەک وەرز جیاوازی بە ڕەوت مەزانە. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "لە هەر بڵاوکردنەوەیەکدا، گەشەی GDP، گەشەی GDI و تێکڕای ئەوان لە تەنیشت یەکەوە تۆمار بکە.",
+    "جیاوازیی گەشەی دوو پێوەرەکە لە چەند وەرزی بەدوای یەکدا بەدواداچوون بۆ بکە.",
+    "قەبارەی پێداچوونەوەی هەر خەمڵاندنێک بەراورد بە ڕاگەیاندنی پێشوو حیساب بکە.",
+    "قازانجی کۆمپانیاکان وەک بەشێکی لایەنی داهات چاودێری بکە.",
+    "پێشبینییە لەحزەییەکان لەگەڵ هەڵەی مێژووییەکەیان بخوێنەرەوە."
+   ],
+   "mistakes": [
+    "پشت بەستن بە خەمڵاندنی سەرەتایی GDP وەک ژمارەی کۆتایی.",
+    "پشتگوێخستنی GDI چونکە درەنگتر بڵاو دەبێتەوە.",
+    "بەراوردکردنی داتای کاتی ڕاستەقینە لەگەڵ داتای پێداچوونەوەکراو لە تاقیکردنەوەی پێوەرەکاندا.",
+    "لێکدانەوەی یەک وەرز جیاوازیی ئاماری وەک دەستپێکی پاشەکشە."
+   ],
+   "terms": [
+    [
+     "GDI (Gross Domestic Income)",
+     "کۆی داهاتەکانی بەرهەمی ناوخۆیی، بە مووچە، قازانج، سوود، کرێ و دابەزینی بەهاوە."
+    ],
+    [
+     "Statistical Discrepancy",
+     "جیاوازیی نێوان خەمڵاندنی خەرجی-تەوەرەی GDP و خەمڵاندنی داهات-تەوەرەی GDI."
+    ],
+    [
+     "Real-time Data",
+     "داتاکان بەو شێوەیەی کە لە کاتی بڵاوکردنەوەدا لە بەردەست بوون، پێش پێداچوونەوەکانی داهاتوو."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2075,5 +2239,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:24+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:30+00:00"
+  }
  }
 }

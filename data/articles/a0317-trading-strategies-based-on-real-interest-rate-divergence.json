@@ -393,6 +393,166 @@
      "قرض‌گرفتن به ارز کم‌بهره و سرمایه‌گذاری در ارز پربهره برای کسب اختلاف نرخ."
     ]
    ]
+  },
+  "en": {
+   "title": "Trading Strategies Based on Real Interest Rate Divergence",
+   "dek": "A theoretical and practical guide to real interest rate divergence: learn how to calculate the real rates for the US, Japan, and the Eurozone following the December 2026 decisions, construct a divergence signal, and quantify the crash risk of carry trades.",
+   "sections": [
+    {
+     "h": "Context: Three Central Banks, Three Different Real Rates",
+     "t": [
+      "In December 2026, all three major central banks raised rates, but their real rates are not moving in the same direction. The Federal Reserve raised the rate range to 4.00% to 4.25%, while US annual CPI inflation in November was 3.7% and core inflation was 2.9%.",
+      "The Bank of Japan raised the rate from 1.25% to 1.50% with a 7-to-2 vote, but Japan's core inflation in November was 2.6%. The European Central Bank also raised the deposit rate from 2.50% to 2.75%, while Eurozone inflation in November was reported at 3.7% and core inflation at 2.4%.",
+      "At the ten-year maturity, the real yield on US inflation-indexed bonds (TIPS) was 2.84% on December 18, and the nominal ten-year Japanese yield approached approximately 2.70%. Based on site data, USD/JPY was 161.684 on December 22, EUR/USD was 1.069, and the US ten-year nominal yield was recorded at 5.02% on December 21."
+     ]
+    },
+    {
+     "h": "Concept: Real Rate Divergence and Interest Rate Parity",
+     "t": [
+      "The real interest rate is approximately equal to the nominal rate minus inflation. The ex-post version uses realized inflation, and the ex-ante version uses expected inflation. Real rate divergence, meaning the difference in real rates between two economies, should theoretically drive capital flows toward the currency with the higher real rate.",
+      "Uncovered Interest Parity (UIP) states that the high-yield currency should depreciate by the amount of the rate differential so that expected returns are equalized. Fama (1984) showed that most changes in forward rates are due to changes in the risk premium, and the risk premium is negatively correlated with the expected spot rate; this failure of UIP is the basis for strategies based on rate differentials."
+     ]
+    },
+    {
+     "h": "Research Evidence: The Engel Puzzle, Crash Risk, and Inflation News",
+     "t": [
+      "Engel (2016) combined two puzzles: high-interest-rate countries have high expected returns on short-term deposits, and countries with high real rates have stronger currencies than the expected path of real rate differentials under UIP would explain. These two findings have seemingly contradictory implications for the currency risk premium.",
+      "Brunnermeier, Nagel, and Pedersen (2008) showed that exchange rate movements between high-yield and low-yield currencies have negative skewness, and this crash risk is attributed to the sudden unwinding of carry trades during periods of reduced risk appetite and funding liquidity. Menkhoff et al. (2012) also showed that high-yield currencies have a negative relationship with global currency volatility shocks and perform poorly during market turmoil.",
+      "Clarida and Waldman (2008), using 10-minute data around inflation announcements in 10 countries, found that bad inflation news can be good news for a currency if the central bank targets inflation using a Taylor rule; the coefficient of determination for core inflation was over 0.25. Thus, the effect of an inflation figure on the expected real rate depends on the central bank's expected reaction."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Constructing a Real Rate Divergence Signal",
+     "t": [
+      "Step one, real rate metric: Policy rate minus core inflation (for the short term) and inflation-indexed bond yields or nominal yields minus expected inflation (for the long term). Test the use of headline and core inflation separately, as the ranking of countries may change.",
+      "Step two, ranking and portfolio: Rank currencies based on real rates and evaluate long positions in the highest and short positions in the lowest. Step three, risk filter: Reduce the strategy weight during periods of spikes in global currency volatility or reduced liquidity; as large losses are concentrated in these periods.",
+      "Step four, separating level and change: Engel shows that a currency with a high real rate may already be expensive; therefore, instead of the level of the differential, test its change (fresh divergence) as a separate signal."
+     ]
+    },
+    {
+     "h": "Example using today's data: Dollar against Yen and Euro",
+     "t": [
+      "US short-term real rate: The midpoint of the 4.00% to 4.25% range is 4.125%, and after subtracting 3.7% inflation, it becomes 0.425%. Japan: 1.50 minus 2.6 equals negative 1.1%. Eurozone: 2.75 minus 3.7 equals negative 0.95%, but with 2.4% core inflation, it is positive 0.35%.",
+      "Divergence: The US-Japan real rate differential is 0.425 minus negative 1.1, which is 1.525 percentage points, and the US-Eurozone differential with headline inflation is 1.375 percentage points; with Euro core inflation, this differential becomes only 0.075 percentage points. The choice of inflation metric changes the signal intensity. In the ten-year horizon, 2.70 minus 2.6 provides a rough approximation of Japan's real rate (0.10%), and its distance from the 2.84% TIPS is 2.74 percentage points.",
+      "Carry return: With a nominal rate differential of 4.125 minus 1.50, i.e., 2.625% per year, a hypothetical $100,000 long USD/JPY position earns approximately $2,625 annually and $218.75 monthly in net interest (before costs). The annual break-even point at a price of 161.684 is approximately 157.44; meaning a Yen appreciation beyond this level consumes all interest.",
+      "Crash risk: A hypothetical sudden 5% appreciation of the Yen creates a $5,000 loss, which is equal to 1.9 years of interest on this position. For comparison, USD/JPY has risen 3.41% in the past year and 1.64% in a month; meaning the exchange rate movement is equal to the annual interest."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Negative skewness: The return of the rate differential strategy is like selling insurance; small and continuous profits, and large and sudden losses during periods of reduced liquidity. Determine position size based on the crash scenario, not normal volatility.",
+      "Policy risk: The real rate is subject to future central bank decisions, and a split vote or currency intervention can change the divergence in a single day. Calculating the real rate with past inflation is only an approximation. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you calculated and compared the real rate with both headline and core inflation?",
+    "Have you examined short-term and long-term real rates separately?",
+    "Have you calculated the exchange rate break-even point against net interest?",
+    "Have you measured the crash scenario and its loss in terms of years of interest?",
+    "Have you included a global currency volatility and liquidity filter in the strategy weighting?"
+   ],
+   "mistakes": [
+    "Equating nominal rate differentials with real rate differentials.",
+    "Assuming that a currency with a higher real rate always appreciates.",
+    "Measuring risk with standard deviation, while the return distribution has negative skewness.",
+    "Ignoring the possibility of currency intervention or sudden changes in monetary policy."
+   ],
+   "terms": [
+    [
+     "Real Interest Rate",
+     "Nominal interest rate minus realized or expected inflation; the measure of the real cost of money."
+    ],
+    [
+     "Uncovered Interest Parity",
+     "A hypothesis stating that the interest rate differential is compensated by the expected depreciation of the high-yield currency."
+    ],
+    [
+     "Carry Trade",
+     "Borrowing in a low-yield currency and investing in a high-yield currency to earn the rate differential."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی مامەڵەکردن لەسەر بنەمای جیاوازیی ڕێژەی سوودی ڕاستەقینە",
+   "dek": "ڕێبەرێکی تیۆری و پراکتیکی بۆ جیاوازیی ڕێژەی سوودی ڕاستەقینە: فێربن چۆن ڕێژەی ڕاستەقینەی ئەمریکا، ژاپۆن و ناوچەی یۆرۆ دوای بڕیارەکانی کانوونی یەکەمی 2026 هەژمار بکەن، ئاماژەی جیاوازی دروست بکەن و مەترسیی داڕمانی مامەڵەکانی سوود (carry trades) کەم بکەنەوە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەتەکە: سێ بانکی ناوەندی، سێ ڕێژەی ڕاستەقینەی جیاواز",
+     "t": [
+      "لە کانوونی یەکەمی 2026 هەرسێ بانکی ناوەندییە گەورەکە ڕێژەی سوودیان بەرز کردەوە، بەڵام ڕێژەی ڕاستەقینەیان لە یەک ئاراستەدا نییە. فیدراڵ ڕیزێڤ مەودای ڕێژەی سوودی بۆ 4.00 بۆ 4.25 لەسەد بەرز کردەوە، لە کاتێکدا هەڵاوسانی ساڵانەی CPIی ئەمریکا لە تشرینی دووەم 3.7 لەسەد و هەڵاوسانی بنەڕەتی 2.9 لەسەد بوو.",
+      "بانکی ژاپۆن بە دەنگی 7 بەرامبەر 2 ڕێژەکەی لە 1.25 بۆ 1.50 لەسەد بەرز کردەوە، بەڵام هەڵاوسانی بنەڕەتیی ژاپۆن لە تشرینی دووەم 2.6 لەسەد بوو. بانکی ناوەندیی ئەوروپاش ڕێژەی سوودی سپاردنی لە 2.50 بۆ 2.75 لەسەد بەرز کردەوە، لە کاتێکدا هەڵاوسانی ناوچەی یۆرۆ لە تشرینی دووەم 3.7 لەسەد و هەڵاوسانی بنەڕەتی 2.4 لەسەد ڕاگەیەندرا.",
+      "لە ماوەی دە ساڵەدا، قازانجی ڕاستەقینەی قەواڵە داراییە هەڵاوسان-تەوەرەکانی ئەمریکا (TIPS) لە 18ی کانوونی یەکەم 2.84 لەسەد بوو و قازانجی ناوی دە ساڵەی ژاپۆن نزیک بووەوە لە نزیکەی 2.70 لەسەد. لەسەر بنەمای داتای سایتەکە، USD/JPY لە 22ی کانوونی یەکەم 161.684 و EUR/USD بەرامبەر 1.069 بوو و قازانجی ناوی دە ساڵەی ئەمریکا لە 21ی کانوونی یەکەم 5.02 لەسەد تۆمار کرا."
+     ]
+    },
+    {
+     "h": "چەمک: جیاوازیی ڕێژەی ڕاستەقینە و یەکسانیی ڕێژەی سوود",
+     "t": [
+      "ڕێژەی سوودی ڕاستەقینە (Real Interest Rate) بە نزیکەیی یەکسانە بە ڕێژەی ناوی کەمکردنی هەڵاوسان. وەشانی پاشینەکەی هەڵاوسانی بەدیهاتوو و وەشانی پێشینەکەی هەڵاوسانی چاوەڕوانکراو بەکاردەهێنێت. جیاوازیی ڕێژەی ڕاستەقینە، واتە جیاوازیی ڕێژەی ڕاستەقینەی دوو ئابووری، لە ڕوانگەی تیۆرییەوە دەبێت ڕۆیشتنی سەرمایە بەرەو دراوێک ببات کە ڕێژەی ڕاستەقینەی بەرزترە.",
+      "یەکسانیی ڕێژەی سوودی داپۆشراونەکراو (UIP) دەڵێت دراوی خاوەن سوودی بەرز دەبێت بە ئەندازەی جیاوازیی ڕێژەکە دابەزێت تا قازانجی چاوەڕوانکراو یەکسان بێت. Fama (1984) نیشانی دا کە زۆربەی گۆڕانکارییەکانی ڕێژەی داهاتوو بەهۆی گۆڕانی قازانجی مەترسییەوەیە و قازانجی مەترسی لەگەڵ ڕێژەی نەقدیی چاوەڕوانکراو پەیوەندیی نەرێنیی هەیە؛ هەر ئەم شکستەی UIP بنەمای ستراتیژییەکانی سەر بنەمای جیاوازیی ڕێژەیە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: مەتەڵی Engel، مەترسیی داڕمان و هەواڵی هەڵاوسان",
+     "t": [
+      "Engel (2016) دوو مەتەڵی پێکەوە دانا: وڵاتانی خاوەن سوودی بەرز قازانجی چاوەڕوانکراوی بەرزیان لەسەر سپاردنە کورتخایەنەکان هەیە، و وڵاتانی خاوەن ڕێژەی ڕاستەقینەی بەرز دراوێکی بەهێزتریان هەیە لەوەی کە ڕێڕەوی چاوەڕوانکراوی جیاوازیی ڕێژەی ڕاستەقینە لەژێر UIP ڕوونی دەکاتەوە. ئەم دوو دۆزینەوەیە دەربارەی قازانجی مەترسیی دراو دەرئەنجامی دژبەرییان هەیە.",
+      "Brunnermeier، Nagel و Pedersen (2008) نیشانیان دا کە جووڵەی ڕێژەی دراو لە نێوان دراوە خاوەن سوودی بەرز و کەمدا چەمانەوەی (skewness) نەرێنیی هەیە و ئەم مەترسیی داڕمانە دەگەڕێتەوە بۆ داخستنی لەناکاو لە مامەڵەکانی سوود لە قۆناغەکانی کەمبوونەوەی ئارەزووی مەترسی و نەقدینەیی دابینکردن. Menkhoff و هاوکارانی (2012)یش نیشانیان دا کە دراوە خاوەن سوودی بەرزەکان لەگەڵ شۆکەکانی گۆڕانی جیهانیی دراو پەیوەندیی نەرێنییان هەیە و لە ئاڵۆزیی بازاڕدا ئاستێکی لاوازیان هەیە.",
+      "Clarida و Waldman (2008) بە داتای 10 خولەکیی دەوروبەری ڕاگەیاندنی هەڵاوسان لە 10 وڵاتدا بۆیان دەرکەوت کە هەواڵی خراپی هەڵاوسان دەکرێت بۆ دراو هەواڵی باش بێت، ئەگەر بانکی ناوەندی بە یاسای تایلۆر هەڵاوسان ئامانج بگرێت؛ هاوکۆلکەی دیاریکردن بۆ هەڵاوسانی بنەڕەتی زیاتر لە 0.25 بوو. کەواتە کاریگەریی ژمارەیەکی هەڵاوسان لەسەر ڕێژەی ڕاستەقینەی چاوەڕوانکراو، بە کاردانەوەی چاوەڕوانکراوی بانکی ناوەندییەوە بەندە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: دروستکردنی ئاماژەی جیاوازیی ڕێژەی ڕاستەقینە",
+     "t": [
+      "هەنگاوی یەکەم، پێوانەی ڕێژەی ڕاستەقینە: ڕێژەی سیاسەتی کەمکردنی هەڵاوسانی بنەڕەتی (بۆ کورتخایەن) و قازانجی قەواڵە داراییە هەڵاوسان-تەوەرەکان یان قازانجی ناوی کەمکردنی چاوەڕوانیی هەڵاوسان (بۆ درێژخایەن). بەکارهێنانی هەڵاوسانی گشتی و بنەڕەتی بە جیا تاقی بکەنەوە، چونکە ڕیزبەندیی وڵاتان ڕەنگە بگۆڕێت.",
+      "هەنگاوی دووەم، ڕیزبەندی و سەبەتە: دراوەکان لەسەر بنەمای ڕێژەی ڕاستەقینە ڕیزبەند بکەن و پێگەی کڕین لە بەرزترینەکان و فرۆشتن لە نزمترینەکاندا هەڵبسەنگێنن. هەنگاوی سێیەم، پاڵێوی مەترسی: لە قۆناغەکانی بازدانی گۆڕانی جیهانیی دراو یان کەمبوونەوەی نەقدینەییدا، کێشی ستراتیژییەکە کەم بکەنەوە؛ چونکە زیانە گەورەکان لەم قۆناغانەدا چڕ بوونەتەوە.",
+      "هەنگاوی چوارەم، جیاکردنەوەی ئاست و گۆڕان: Engel نیشانی دەدات کە دراو بە ڕێژەی ڕاستەقینەی بەرز ڕەنگە لە پێشەوە گران بێت؛ کەواتە لە جیاتی ئاستی جیاوازی، گۆڕانەکەی (جیاوازیی نوێ)ش وەک ئاماژەیەکی جیاواز تاقی بکەنەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: دۆلار بەرامبەر یەن و یۆرۆ",
+     "t": [
+      "ڕێژەی ڕاستەقینەی کورتخایەنی ئەمریکا: ناوەڕاستی مەودای 4.00 بۆ 4.25 یەکسانە بە 4.125 و دوای لێدەرکردنی هەڵاوسانی 3.7 لەسەد، دەبێتە 0.425 لەسەد. ژاپۆن: 1.50 کەمکردنی 2.6 یەکسانە بە نەرێنی 1.1 لەسەد. ناوچەی یۆرۆ: 2.75 کەمکردنی 3.7 یەکسانە بە نەرێنی 0.95 لەسەد، بەڵام بە هەڵاوسانی بنەڕەتیی 2.4 لەسەد، دەبێتە ئەرێنی 0.35 لەسەد.",
+      "جیاوازی: جیاوازیی ڕێژەی ڕاستەقینەی ئەمریکا و ژاپۆن 0.425 کەمکردنی نەرێنی 1.1، واتە 1.525 یەکەی لەسەد، و جیاوازیی ئەمریکا و ناوچەی یۆرۆ بە هەڵاوسانی گشتی 1.375 یەکەی لەسەد؛ بە هەڵاوسانی بنەڕەتیی یۆرۆ ئەم جیاوازییە تەنها 0.075 یەکەی لەسەد دەبێت. هەڵبژاردنی پێوانەی هەڵاوسان، توندیی ئاماژەکە دەگۆڕێت. لە ئاسۆی دە ساڵەدا، 2.70 کەمکردنی 2.6 نزیککردنەوەیەکی خاوی ڕێژەی ڕاستەقینەی ژاپۆن (0.10 لەسەد) دەدات و مەوداکەی لەگەڵ 2.84 لەسەدی TIPS یەکسانە بە 2.74 یەکەی لەسەد.",
+      "قازانجی سوود: بە جیاوازیی ڕێژەی ناوی 4.125 کەمکردنی 1.50، واتە 2.625 لەسەد لە ساڵێکدا، پێگەی گریمانەیی 100000 دۆلاریی کڕینی USD/JPY ساڵانە نزیکەی 2625 دۆلار و مانگانە 218.75 دۆلار سوودی پوخت وەردەگرێت (پێش تێچووەکان). خاڵی سەربەسەر (break-even)ی ساڵانە بە نرخی 161.684 نزیکەی 157.44؛ واتە بەهێزبوونی یەن زیاتر لەم ئاستە، هەموو سوودەکە دەخوات.",
+      "مەترسیی داڕمان: بەهێزبوونێکی لەناکاوی گریمانەیی 5 لەسەدیی یەن، 5000 دۆلار زیان دروست دەکات کە یەکسانە بە 1.9 ساڵ سوودی ئەم پێگەیە. بۆ بەراورد، USD/JPY لە ساڵی ڕابردوودا 3.41 لەسەد و لە مانگێکدا 1.64 لەسەد بەرز بووەتەوە؛ واتە جووڵەی ڕێژەی دراو بە ئەندازەی سوودی ساڵانەیە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "چەمانەوەی نەرێنی: قازانجی ستراتیژیی جیاوازیی ڕێژە وەک فرۆشتنی بیمە وایە؛ قازانجی بچووک و بەردەوام، و زیانی گەورە و لەناکاو لە قۆناغەکانی کەمبوونەوەی نەقدینەییدا. قەبارەی پێگە لەسەر بنەمای سیناریۆی داڕمان دیاری بکەن، نەک گۆڕانی ئاسایی.",
+      "مەترسیی سیاسەتی: ڕێژەی ڕاستەقینە شوێن بڕیارەکانی داهاتووی بانکی ناوەندی دەکەوێت و دەنگێکی دابەشکراو یان دەستێوەردانی دراو دەکرێت جیاوازییەکە لە ڕۆژێکدا بگۆڕێت. هەژمارکردنی ڕێژەی ڕاستەقینە بە هەڵاوسانی ڕابردوو تەنها نزیککردنەوەیە. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێژەی ڕاستەقینەت هەم بە هەڵاوسانی گشتی و هەم بە هەڵاوسانی بنەڕەتی هەژمار و بەراورد کردووە؟",
+    "ڕێژەی ڕاستەقینەی کورتخایەن و درێژخایەنت بە جیا لێکۆڵینەوە لێ کردووە؟",
+    "خاڵی سەربەسەری ڕێژەی دراو بەرامبەر سوودی پوختت هەژمار کردووە؟",
+    "سیناریۆی داڕمان و زیانەکەی بەپێی چەند ساڵ سوود هەڵسەنگاندووە؟",
+    "پاڵێوی گۆڕانی جیهانیی دراو و نەقدینەییت لە کێشکردنی ستراتیژییەکەدا داناوە؟"
+   ],
+   "mistakes": [
+    "یەکخستنی جیاوازیی ڕێژەی ناوی لەگەڵ جیاوازیی ڕێژەی ڕاستەقینە.",
+    "گریمانەی ئەوەی کە دراو بە ڕێژەی ڕاستەقینەی بەرزتر هەمیشە بەهێز دەبێت.",
+    "پێوانەکردنی مەترسی بە لادانی پێوانەیی، لە کاتێکدا دابەشبوونی قازانج چەمانەوەی نەرێنیی هەیە.",
+    "پشتگوێخستنی ئەگەری دەستێوەردانی دراو یان گۆڕانی لەناکاوی سیاسەتی دراڤی."
+   ],
+   "terms": [
+    [
+     "Real Interest Rate",
+     "ڕێژەی سوودی ناوی کەمکردنی هەڵاوسانی بەدیهاتوو یان چاوەڕوانکراو؛ پێوانەی تێچووی ڕاستەقینەی پارە."
+    ],
+    [
+     "Uncovered Interest Parity",
+     "گریمانەیەک کە دەڵێت جیاوازیی ڕێژەی سوود بە دابەزینی چاوەڕوانکراوی دراوی خاوەن سوودی بەرز قەرەبوو دەکرێتەوە."
+    ],
+    [
+     "Carry Trade",
+     "قەرزکردن بە دراوی خاوەن سوودی کەم و وەبەرهێنان لە دراوی خاوەن سوودی بەرز بۆ بەدەستهێنانی جیاوازیی ڕێژە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2173,5 +2333,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:07:16+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:07:23+00:00"
+  }
  }
 }

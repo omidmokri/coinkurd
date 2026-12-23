@@ -361,6 +361,168 @@
      "تمایز وابستگی متقابل همیشگی بازارها از افزایش واقعی پیوند آن‌ها در بحران."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring Volatility Spillover from the Chinese Stock Market to Industrial Metals",
+   "dek": "A theoretical and practical guide to measuring volatility spillover: Learn how to use the Diebold–Yilmaz spillover index to isolate the contribution of Shanghai stock market volatility to copper volatility from simple co-movement, correct for correlation bias during periods of turmoil, and apply this tool to December 2026 data for copper and Chinese indices.",
+   "sections": [
+    {
+     "h": "Context: Weak Chinese data and copper that refuses to settle",
+     "t": [
+      "China's November data were weaker than expected: retail sales grew by 0.5% and industrial production by 4.6% year-on-year, both below the 0.7% and 4.9% forecasts. New bank loans were 220 billion yuan, and the growth of the yuan loan balance reached 4.6%, a new low. The Shanghai Composite Index closed at 3624.26 on December 21; the one-month change is 2.56%, but the one-year change is -7.14%. The Hang Seng has also changed by -12.99% over one year.",
+      "Meanwhile, copper has behaved more independently: three-month copper on the London Metal Exchange (LME) traded at $11,965 per tonne on December 18 and was on track to end the week with a gain of only 0.3%, while the heavily traded Shanghai Futures Exchange contract rose 1.4% to 91,000 yuan. The Yangshan premium, a gauge of Chinese import demand, remained at $420 per tonne, and LME inventories fell by 11.0 thousand tonnes in one week to 332.9 thousand tonnes. Copper futures in the site's data on December 22 are $5.3885 per pound with a one-year change of -0.94%."
+     ]
+    },
+    {
+     "h": "Concept: Volatility spillover versus return co-movement",
+     "t": [
+      "Volatility spillover refers to the portion of a market's uncertainty that originates from shocks in another market. This concept differs from return correlation: two markets can have low-correlated returns while their high-volatility periods coincide. The economic channel between Chinese stocks and industrial metals is dual: the real demand channel (construction and production expectations) and the financial risk-appetite channel (simultaneous selling of risky assets during turmoil).",
+      "For measurement, Forecast Error Variance Decomposition (FEVD) in a Vector Autoregression (VAR) model is used: the share of copper volatility forecast error variance attributed to shocks in Chinese stock market volatility is the \"directional spillover\" from China to copper. In the words of Omid Dabbaghchi Mokri, “Volatility comes in clusters; a stormy day rarely comes alone, so after the first shake don't assume it was the last.”"
+     ]
+    },
+    {
+     "h": "Research evidence: The spillover index, correlation bias, and China's role",
+     "t": [
+      "Diebold and Yilmaz, in the International Journal of Forecasting, developed a generalized VAR framework where variance decomposition is not sensitive to variable ordering and measures both total and directional spillovers; they applied this tool to daily volatility of US stocks, bonds, currencies, and commodities from January 1999 to January 2010. Forbes and Rigobon showed that heteroskedasticity biases correlation-based contagion tests, and after correction, there is almost no increase in unconditional correlation during major crises; they termed this \"interdependence\" rather than contagion.",
+      "Regarding China, the evidence is mixed. Federal Reserve research shows that a 1% policy-driven increase in China's GDP in a \"credit impulse\" strengthens China's own economy by 1.2% and raises commodity prices by 2.2%. Conversely, IMF work has found that China's impact on global commodity markets is increasing but is still smaller than that of the United States, and shocks to US real activity are more persistent and have larger spillovers. Thus, the transmission from China to metals is more through the credit and real demand channel than through stock prices themselves."
+     ]
+    },
+    {
+     "h": "Analytical framework: Five steps to build the China–metals spillover index",
+     "t": [
+      "Step 1, volatility measure: For the Shanghai index, Hang Seng, and copper futures, construct daily volatility using high-low range or absolute returns and align the series to the closing time, as Shanghai closes before London and New York.",
+      "Step 2, model: Estimate a VAR with limited lags and obtain the generalized variance decomposition for a horizon of about 10 days.",
+      "Step 3, indices: Calculate the total spillover (sum of non-diagonal shares divided by the total sum), directional spillover, and net spillover for each market.",
+      "Step 4, rolling window: Calculate the index in rolling windows to observe spillover spikes during periods of stress, such as the release of weak Chinese data.",
+      "Step 5, correlation control: Adjust every correlation comparison of calm and turmoil periods with the Forbes–Rigobon correction."
+     ]
+    },
+    {
+     "h": "Example on today's data: Hypothetical spillover, correlation correction, and the Shanghai–London gap",
+     "t": [
+      "Step 1, spillover index with hypothetical variance decomposition: Assume 80% of the forecast error variance of Shanghai volatility comes from itself and 20% from copper, and 70% of copper volatility variance comes from itself and 30% from Shanghai. The total spillover is 25%; the directional spillover from China to copper is 30 and from copper to China is 20, so the net spillover of China is positive 10 units, and China is a \"net transmitter\" of volatility in this example.",
+      "Step 2, correlation correction: Assume the return correlation between Shanghai and copper is measured at 0.5 during weeks of turmoil and Shanghai's variance has increased 5-fold in the same period (relative increase δ equals 4). The expression 1 + δ(1 − ρ²) equals 4 and its square root is 2; the corrected correlation becomes 0.25, meaning half of the \"correlation increase\" is merely an effect of higher volatility.",
+      "Step 3, the two-market gap: The Shanghai price is equivalent to $13,571.56 and the London price is $11,965; the gap is $1,606.56 or 13.43%. Part of this gap is structural import costs, but its daily change (1.4% growth in Shanghai versus a 0.28% drop in London, i.e., a 1.68 percentage point divergence in one day) shows that domestic Chinese shocks appear first in the Shanghai market.",
+      "Step 4, inventories and annual divergence: LME inventory was 343.9 thousand tonnes before the decline, and the weekly drop is 3.20%. Over the past year, the Hang Seng has changed by -12.99% and copper by -0.94%; the 12.05 percentage point difference shows that in the long horizon, the weakness of Chinese stocks has not been transmitted to copper, and supply and inventory factors have carried more weight."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Time alignment risk: The closing of the Shanghai market before London and New York, if data are not aligned, artificially shows the direction of spillover from China to copper.",
+      "Interpretation risk: The spillover index measures the statistical relationship of prediction, not economic causality; coefficients change in every window, and the chosen horizon of variance decomposition shifts the result. IMF evidence also reminds us that US shocks can have a larger spillover than China's.",
+      "Fundamental data risk: Declining inventories and import premiums can raise copper volatility without any shock from the Chinese stock market; do not attribute high spillover to Chinese stocks without examining these factors. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have aligned the volatility series to the closing time.",
+    "I have applied generalized variance decomposition so that the order of variables does not change the result.",
+    "I have reported total, directional, and net spillovers separately.",
+    "I have adjusted the correlation of turmoil periods with the Forbes–Rigobon correction.",
+    "I have examined China's credit, inventory, and import premium data alongside the spillover index."
+   ],
+   "mistakes": [
+    "Equating the increase in correlation during turmoil with actual contagion.",
+    "Drawing conclusions from a fixed time window without a rolling index.",
+    "Ignoring the difference in trading hours between Shanghai, London, and New York.",
+    "Attributing every copper fluctuation to the Chinese stock market without looking at inventory and supply."
+   ],
+   "terms": [
+    [
+     "Volatility Spillover Index",
+     "Volatility spillover index; the share of forecast error variance of each market that comes from shocks in other markets."
+    ],
+    [
+     "Generalized FEVD",
+     "Generalized forecast error variance decomposition; a method whose result does not depend on the order of variables in the VAR."
+    ],
+    [
+     "Interdependence vs. Contagion",
+     "Distinguishing the permanent interdependence of markets from the actual increase in their linkage during a crisis."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانی گواستنەوەی نوسان لە بازاڕی پشکی چینەوە بۆ کانزا پیشەسازییەکان",
+   "dek": "ڕێبەری تیۆری و کردەیی بۆ پێوانی گواستنەوەی نوسان: فێربە چۆن بە بەکارهێنانی پێوەرەکانی لێشاوی Diebold–Yilmaz، پشکی نوسانی بۆرسەی شەنگهای لە نوسانی مس لە جووڵەی هاوبەشی سادە جیا بکەیتەوە، لادانی هاوکێشی لە ماوەی قەیرانەکاندا ڕاست بکەیتەوە و ئەم ئامرازە لەسەر داتاکانی کانوونی یەکەمی 2026ی مس و پێوەرەکانی چین بەکاربهێنیت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: داتای لاوازی چین و مسێک کە ئارام نابێتەوە",
+     "t": [
+      "داتای تشرینی دووەمی چین لاوازتر بوو لەوەی چاوەڕوان دەکرا: کەرتی فرۆشتنی تاکەکەسی 0.5٪ و بەرهەمهێنانی پیشەسازی 4.6٪ گەشەی ساڵانەیان هەبوو، هەردووکیان نزمتر لە پێشبینییەکانی 0.7٪ و 4.9٪. قەرزە بانکییە نوێیەکان 220 ملیار یوان بوو و گەشەی پاشماوەی قەرزی یوان گەیشتە 4.6٪، کە نزمترین ئاستی نوێیە. پێوەری تێکەڵەی شەنگهای لە 21ی کانوونی یەکەم لەسەر 3624.26 خاڵ داخرا؛ گۆڕانکاری مانگانە 2.56٪ بەڵام گۆڕانکاری ساڵانە -7.14٪ە. Hang Sengیش لە ساڵێکدا -12.99٪ گۆڕانکاری بەخۆیەوە بینیوە.",
+      "لە هەمان کاتدا مس ڕەفتارێکی سەربەخۆتری هەبووە: مسی سێ مانگەی بۆرسەی کانزاکانی لەندەن (LME) لە 18ی کانوونی یەکەم بە 11,965 دۆلار بۆ هەر تەنێک مامەڵەی پێوەکرا و لە کۆتایی هەفتەدا تەنها 0.3٪ گەشەی کرد، لە کاتێکدا گرێبەستی پڕمامەڵەی بۆرسەی داهاتووی شەنگهای 1.4٪ گەشەی کرد و گەیشتە 91,000 یوان. جیاوازی نرخی یانگشان، کە پێوەری داواکاری هاوردەکردنی چینە، 420 دۆلار بۆ هەر تەنێک مایەوە و کۆگاکانی LME لە هەفتەیەکدا 11.0 هەزار تەن کەمی کرد و گەیشتە 332.9 هەزار تەن. مسی داهاتوو لە داتای ماڵپەڕەکەدا لە 22ی کانوونی یەکەم 5.3885 دۆلار بۆ هەر پاوەندێکە بە گۆڕانکاری ساڵانەی -0.94٪."
+     ]
+    },
+    {
+     "h": "چەمک: گواستنەوەی نوسان بەرامبەر بە جووڵەی هاوبەشی قازانج",
+     "t": [
+      "گواستنەوەی نوسان (Volatility Spillover) واتە ئەو بەشەی نادڵنیایی بازاڕێک کە لە شۆکەکانی بازاڕێکی ترەوە دێت. ئەم چەمکە جیاوازە لە هاوکێشی قازانج: دوو بازاڕ دەتوانن قازانجیان هاوکێشی نزم بێت بەڵام ماوەی نوسانەکانیان هاوکات بێت. کەناڵی ئابووری نێوان پشکەکانی چین و کانزا پیشەسازییەکان دووانەیە: کەناڵی داواکاری ڕاستەقینە (چاوەڕوانی بیناسازی و بەرهەمهێنان) و کەناڵی ئامادەیی بۆ وەرگرتنی مەترسی دارایی (فرۆشتنی هاوکاتی سەرمایە مەترسیدارەکان لە کاتی قەیراندا).",
+      "بۆ پێوانەکردن، لە شیکردنەوەی گۆڕانی هەڵەی پێشبینی (FEVD) لە مۆدێلێکی خۆگۆڕی ڤێکتۆری (VAR) کەڵک وەردەگیرێت: ئەو بەشەی گۆڕانی هەڵەی پێشبینی نوسانی مس کە دەگەڕێتەوە بۆ شۆکەکانی نوسانی بۆرسەی چین، «لێشاوی ئاراستەکراو»ە لە چینەوە بۆ مس. بە وتەی ئومێد دەباغچی مکری، «هەڵبەزودابەز هێشوو هێشوو دێت؛ ڕۆژی تۆفاناوی زۆرجار بە تەنها نایەت، کەواتە دوای یەکەم لەرزین وا دامەنێ کە دوایینیان بوو.»"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: پێوەری لێشاو، لادانی هاوکێشی و ڕۆڵی چین",
+     "t": [
+      "Diebold و Yilmaz لە International Journal of Forecasting چوارچێوەیەکی گشتی VARیان دروست کرد کە تێیدا شیکردنەوەی گۆڕان هەستیار نییە بە ڕیزبەندی گۆڕاوەکان و هەم لێشاوی گشتی و هەم لێشاوی ئاراستەکراو دەپێوێت؛ ئەوان ئەم ئامرازەیان لەسەر نوسانی ڕۆژانەی پشک، قەرز، دراو و کاڵاکانی ئەمریکا لە کانوونی دووەمی 1999 تا کانوونی دووەمی 2010 بەکارهێنا. Forbes و Rigobon سەلماندیان کە ناهاوسەنگی گۆڕان، تاقیکردنەوەکانی گواستنەوەی پشت بەستوو بە کۆئێفیسیێنتی هاوکێشی تووشی لادان دەکات و دوای ڕاستکردنەوە، لە قەیرانە گرنگەکاندا نزیکەی هیچ زیادبوونێک لە هاوکێشی بێ مەرجدا نابینرێت؛ ئەوان ئەم دۆخەیان ناونا «پەیوەندی متقابل»، نەک گواستنەوە.",
+      "سەبارەت بە چین بەڵگەکان دووانەن. توێژینەوەی فیدراڵ ڕیزێرف دەریدەخات زیادبوونی سیاسەتی 1٪ی بەرهەمی ناوخۆیی لە «تەکانەی قەرزی» چین، ئابووری خودی چین 1.2٪ بەهێز دەکات و نرخی کاڵاکان 2.2٪ بەرز دەکاتەوە. لە بەرامبەردا، کاری IMF دۆزیویەتییەوە کە کاریگەری چین لەسەر بازاڕە جیهانییەکانی کاڵا لە زیادبووندایە بەڵام هێشتا لە کاریگەری ویلایەتە یەکگرتووەکان بچووکترە و تەکانەکانی چالاکی ڕاستەقینەی ئەمریکا سەقامگیرترن و لێشاوەکەیان گەورەترە. کەواتە گواستنەوە لە چینەوە بۆ کانزاکان زیاتر لە کەناڵی قەرز و داواکاری ڕاستەقینەوەیە نەک خودی نرخی پشکەکان."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێنج هەنگاو بۆ دروستکردنی پێوەری لێشاوی چین–کانزاکان",
+     "t": [
+      "هەنگاوی یەکەم، پێوەری نوسان: بۆ پێوەری شەنگهای، Hang Seng و مسی داهاتوو، نوسانی ڕۆژانە بە مەودای بەرز–نزم یان بەهای ڕەهای قازانج دروست بکە و زنجیرەکان بە کاتژمێری داخستن هاوتەریب بکە، چونکە شەنگهای پێش لەندەن و نیویۆرک دادەخرێت.",
+      "هەنگاوی دووەم، مۆدێل: مۆدێلێکی VAR بە وەستانە سنووردارەکان مەزەندە بکە و شیکردنەوەی گۆڕانی گشتی بۆ ئاسۆی نزیکەی 10 ڕۆژ بەدەست بهێنە.",
+      "هەنگاوی سێیەم، پێوەرەکان: لێشاوی گشتی (کۆی بەشە نادیاگۆناڵەکان دابەش بە کۆی گشتی)، لێشاوی ئاراستەکراو و لێشاوی پوختی هەر بازاڕێک حیساب بکە.",
+      "هەنگاوی چوارەم، پەنجەرەی خولاوە: پێوەرەکە لە پەنجەرەی خولاوەدا حیساب بکە تاوەکو بازدانی لێشاو لە ماوەی فشارەکاندا، وەک بڵاوکردنەوەی داتای لاوازی چین، ببینرێت.",
+      "هەنگاوی پێنجەم، کۆنترۆڵی هاوکێشی: هەر بەراوردێکی هاوکێشی ئارامی و قەیران بە ڕاستکردنەوەی Forbes–Rigobon دەستکاری بکە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لێشاوی گریمانەیی، ڕاستکردنەوەی هاوکێشی و کەلێنی شەنگهای–لەندەن",
+     "t": [
+      "هەنگاوی 1، پێوەری لێشاو بە شیکردنەوەی گۆڕانی گریمانەیی: گریمانە بکە 80٪ی گۆڕانی هەڵەی پێشبینی نوسانی شەنگهای لە خۆیەوە و 20٪ لە مسەوە، و 70٪ی گۆڕانی نوسانی مس لە خۆیەوە و 30٪ لە شەنگهایەوە بێت. لێشاوی گشتی 25٪ە؛ لێشاوی ئاراستەکراو لە چینەوە بۆ مس 30 و لە مسەوە بۆ چین 20یە، کەواتە لێشاوی پوختی چین پۆزەتیڤ 10 خاڵە و چین لەم نموونەیەدا «نێرەری پوخت»ی نوسانە.",
+      "هەنگاوی 2، ڕاستکردنەوەی هاوکێشی: گریمانە بکە هاوکێشی قازانجی شەنگهای و مس لە هەفتەکانی قەیراندا 0.5 پێوانە بکرێت و گۆڕانی شەنگهای لە هەمان ماوەدا 5 هێندە بووبێت (زیادبوونی ڕێژەیی δ یەکسان بە 4). دەستەواژەی 1 + δ(1 − ρ²) یەکسان بە 4 و ڕیشەکەی 2یە؛ هاوکێشی ڕاستکراو دەبێتە 0.25، واتە نیوەی «زیادبوونی هاوکێشی» تەنها کاریگەری نوسانی بەرزترە.",
+      "هەنگاوی 3، کەلێنی دوو بازاڕەکە: نرخی شەنگهای بەرامبەر بە 13,571.56 دۆلار و نرخی لەندەن 11,965 دۆلارە؛ کەلێنەکە 1,606.56 دۆلار یان 13.43٪ە. بەشێکی ئەم کەلێنە تێچووە پێکهاتەییەکانی هاوردەکردنە، بەڵام گۆڕانی ڕۆژانەی (گەشەی 1.4٪ی شەنگهای بەرامبەر بە دابەزینی 0.28٪ی لەندەن، واتە جیاوازی 1.68 خاڵی ڕێژەیی لە ڕۆژێکدا) نیشان دەدات شۆکە ناوخۆییەکانی چین سەرەتا لە بازاڕی شەنگهای دەردەکەون.",
+      "هەنگاوی 4، کۆگا و جیاوازی ساڵانە: کۆگای LME پێش کەمبوونەوە 343.9 هەزار تەن بوو و دابەزینی هەفتانە 3.20٪ە. لە ساڵی ڕابردوودا Hang Seng -12.99٪ و مس -0.94٪ گۆڕانکارییان بەسەردا هاتووە؛ جیاوازی 12.05 خاڵی ڕێژەیی نیشان دەدات لە ئاسۆی دووردا، لاوازی پشکەکانی چین بۆ مس نەگواستراوەتەوە و هۆکارەکانی دابینکردن و کۆگا کێشی زیاتریان هەبووە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان دوور بکەویتەوە",
+     "t": [
+      "مەترسی هاوتەریبی کاتی: داخستنی بازاڕی شەنگهای پێش لەندەن و نیویۆرک، ئەگەر داتاکان هاوتەریب نەکرێن، ئاراستەی لێشاو بە شێوەیەکی دەستکرد لە چینەوە بۆ مس نیشان دەدات.",
+      "مەترسی لێکدانەوە: پێوەری لێشاو پەیوەندی ئاماری پێشبینی دەپێوێت، نەک هۆکاری ئابووری؛ کۆئێفیسیێنتەکان لە هەر پەنجەرەیەکدا دەگۆڕێن و ئاسۆی هەڵبژێردراوی شیکردنەوەی گۆڕان ئەنجامەکە دەگۆڕێت. بەڵگەکانی IMFیش بیرمان دەخاتەوە کە تەکانەکانی ئەمریکا دەتوانن لێشاوی گەورەتریان لە چین هەبێت.",
+      "مەترسی داتای بنەڕەتی: کەمبوونەوەی کۆگا و جیاوازی هاوردەکردن دەتوانن نوسانی مس بەبێ هیچ شۆکێک لە بۆرسەی چین بەرز بکەنەوە؛ لێشاوی بەرز بەبێ لێکۆڵینەوە لەم هۆکارانە مەبەستە بۆ پشکەکانی چین. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "زنجیرەکانی نوسانم بە کاتژمێری داخستن هاوتەریب کردووە.",
+    "شیکردنەوەی گۆڕانی گشتیم بەکارهێناوە تاوەکو ڕیزبەندی گۆڕاوەکان ئەنجامەکە نەگۆڕێت.",
+    "لێشاوی گشتی، ئاراستەکراو و پوختم بە جیا ڕاپۆرت کردووە.",
+    "هاوکێشی ماوەی قەیرانەکانم بە ڕاستکردنەوەی Forbes–Rigobon دەستکاری کردووە.",
+    "داتای قەرز، کۆگا و جیاوازی هاوردەکردنی چینم لە تەنیشت پێوەری لێشاوەوە لێکۆڵینەوە لێ کردووە."
+   ],
+   "mistakes": [
+    "بە یەک زانینی زیادبوونی هاوکێشی لە قەیراندا لەگەڵ گواستنەوەی ڕاستەقینە.",
+    "دەرەنجامگرتن لە پەنجەرەیەکی کاتی جێگیر بەبێ پێوەری خولاوە.",
+    "پشتگوێخستنی جیاوازی کاتژمێری مامەڵەی شەنگهای، لەندەن و نیویۆرک.",
+    "پاڵدانی هەر نوسانێکی مس بۆ بۆرسەی چین بەبێ ڕوانین بۆ کۆگا و دابینکردن."
+   ],
+   "terms": [
+    [
+     "Volatility Spillover Index",
+     "پێوەری لێشاوی نوسان؛ پشکی گۆڕانی هەڵەی پێشبینی هەر بازاڕێک کە لە شۆکەکانی بازاڕەکانی ترەوە دێت."
+    ],
+    [
+     "Generalized FEVD",
+     "شیکردنەوەی گۆڕانی هەڵەی پێشبینی گشتی؛ ڕێگایەک کە ئەنجامەکەی بە ڕیزبەندی گۆڕاوەکان لە VARدا بەند نییە."
+    ],
+    [
+     "Interdependence vs. Contagion",
+     "جیاکردنەوەی پەیوەندی متقابلی هەمیشەیی بازاڕەکان لە زیادبوونی ڕاستەقینەی پەیوەندییان لە قەیراندا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2079,5 +2241,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:26+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:31+00:00"
+  }
  }
 }

@@ -421,6 +421,180 @@
      "سیگنال‌های پیش‌نگر مؤسسهٔ رتبه‌بندی دربارهٔ جهت احتمالی تغییر رتبه که در شواهد اثری قوی‌تر از خود تغییر رتبه دارند."
     ]
    ]
+  },
+  "en": {
+   "title": "The Effect of Sovereign Credit Rating Downgrades on National Currency: An Event Study in Advanced Economies",
+   "dek": "A theoretical and practical guide to the Event Study method for measuring the impact of sovereign credit rating downgrades on the currencies of advanced economies; from the safe-haven puzzle of U.S. Treasuries following three downgrades to calculating the abnormal return of the euro using this week's data.",
+   "sections": [
+    {
+     "h": "Context: A strong dollar, a weak euro, and the memory of three U.S. downgrades",
+     "t": [
+      "The EUR/USD reference rate was recorded at 1.069 on December 22; the euro's change against the dollar is -2.28% over one month and -9.14% over one year. The one-year change for the pound was -5.18%, the dollar index closed at 106.16 on December 21 with an annual growth of 7.85%, and the U.S. ten-year yield was 5.02%.",
+      "In this context, a historical review of three U.S. downgrades was published this week: S&P in 2011, Fitch in 2023, and Moody's in 2025. The conclusion for the 2025 downgrade is that almost nothing moved by the end of the next trading day; Moody's had given the U.S. an Aaa rating since 1917, and with this action, none of the three agencies maintained a top rating for the U.S.",
+      "In Europe, Moody's downgraded Belgium's rating from Aa3 to A1 in April 2026, and S&P downgraded France in October 2025, citing \"significant fiscal uncertainties\"; analysts at the time warned that further downgrades could put fresh pressure on the euro. The question this article addresses is what effect such events actually have on the currencies of advanced economies and how it should be measured."
+     ]
+    },
+    {
+     "h": "Concept: Sovereign rating, transmission channels, and the logic of event study",
+     "t": [
+      "A sovereign credit rating is a rating agency's opinion on the likelihood of a government meeting its obligations. Cantor and Packer (1996) showed that six factors play a primary role in determining the rating: per capita income, GDP growth, inflation, external debt, level of development, and default history; and ratings affect market yields independently of public information.",
+      "The effect on currency passes through three channels: the credit risk channel (rising government bond risk premiums and capital flight), the spillover channel (the effect of one country's news on neighbors' currencies), and the safe-haven channel, where the bad news itself increases global risk aversion and boosts demand for liquid assets, even in the downgraded country.",
+      "An event study measures the Abnormal Return: the actual currency return in the event window minus the \"normal\" return estimated from a pre-event estimation window. The sum of these returns over several days is the Cumulative Abnormal Return (CAR), and its significance is measured by its ratio to the standard deviation."
+     ]
+    },
+    {
+     "h": "Research evidence: Currencies react more to outlooks than to the rating itself",
+     "t": [
+      "Alsakka and ap Gwilym (2012) in the Journal of International Money and Finance examined the currency spot market's reaction to Fitch, Moody's, and S&P signals from 1994 to 2010: positive and negative credit news affect both the downgraded country's currency and the currencies of other countries; Outlook/Watch actions and multi-notch changes have a greater impact, and reactions differ significantly between emerging and advanced economies.",
+      "The same authors (2013) compared the pre-crisis period (2000 to 2006) with the crisis period (2006 to 2010) for Europe and Central Asia: the effect of Outlook and Watch signals is stronger than the actual rating change, reactions and spillovers are much stronger during the crisis period, and negative news from all three agencies has an effect, whereas among positive news, only Moody's news generates a reaction.",
+      "Afonso, Furceri, and Gomes (2012), using European data, reported a significant reaction of government bond spreads to rating and outlook changes, especially in negative announcements, and a lasting effect for newly downgraded countries. Longstaff et al. (2011) also showed that a single principal component explains 64% of the changes in sovereign credit spreads; meaning a large part of sovereign risk is global, not national."
+     ]
+    },
+    {
+     "h": "Analytical framework: Designing an event study for currency",
+     "t": [
+      "Event definition: Record the exact date and time of the announcement. All three U.S. downgrades were announced after the stock market closed, so \"Day Zero\" is the next trading day.",
+      "News type classification: Separate downgrades, negative outlooks, and watches, and record the number of notches, as evidence shows the effect of these three is not identical.",
+      "Normal return model: The average daily return of the estimation window, or a market model that controls for the dollar index movement to isolate the global dollar effect from the news effect.",
+      "Significance test: Divide the abnormal return by the standard deviation of the estimation window, and for a multi-day window, scale the standard deviation by the square root of the number of days.",
+      "Spillover control: For a country in the eurozone, the effect on the euro should be viewed as a spillover to the entire region, not just the effect on \"that country's currency\" alone."
+     ]
+    },
+    {
+     "h": "Example using today's data: Three U.S. events and one hypothetical event for the euro",
+     "t": [
+      "Step 1, reaction of the ten-year yield on the following day: In the 2011 downgrade, the yield went from 2.58% to 2.40%, meaning a 0.18 percentage point drop, and one month later a 0.60 percentage point drop. In 2023, the next-day change was positive 0.03, and in 2025 it was also positive 0.03 percentage points.",
+      "Step 2, the safe-haven puzzle: On the Monday following the 2011 downgrade, the S&P 500 fell about 6.7%, but the U.S. ten-year yield dropped from 2.56% to 2.34%; meaning a 0.22 percentage point decrease in yield and a price increase for the very bonds that had been downgraded. Gold also rose 3.7%. In 2023, the S&P 500 drop the next day was 1.38%.",
+      "Step 3, normal euro return: We divide the -2.28% one-month EUR/USD change by 21 hypothetical trading days; the daily normal return is -0.1086%.",
+      "Step 4, abnormal return: Suppose that on the day after a hypothetical downgrade of a eurozone member, EUR/USD yields -0.60% (hypothetical figure). The abnormal return is -0.4914%. With a hypothetical daily standard deviation of 0.45%, the t-statistic equals -1.092, which is smaller than the 1.96 threshold; thus, even a drop that looks large on a chart does not statistically separate from normal volatility.",
+      "Step 5, three-day window: If the abnormal returns for days -1, 0, and +1 are -0.20%, -0.4914%, and 0.15% respectively (hypothetical), the CAR equals -0.5414%. The three-day standard deviation is 0.45 multiplied by 1.732 (approximate square root of 3), which is 0.7794, and the t-statistic equals -0.69.",
+      "Step 6, scale: The absolute value of the event-day effect is only 5.38% of the absolute value of the euro's -9.14% one-year change; the macro trend of the dollar, not the rating news, has been the dominant factor of 2026."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The sample of advanced economies is small; the three U.S. events had three different behaviors, and averaging them does not provide a reliable statistical result.",
+      "Downgrades are often anticipated; negative outlooks and watches absorb part of the effect beforehand, and examining only the day of the downgrade underestimates the effect.",
+      "In global crises, the safe-haven effect can reverse the sign; just as in 2011, the downgraded country's bonds became more expensive.",
+      "This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have recorded the exact announcement time and the first trading day thereafter.",
+    "I have separated the signal type (downgrade, outlook, watch) and the number of notches.",
+    "I have controlled for the dollar index effect on currency returns.",
+    "I have tested for significance using the estimation window's standard deviation, not by eye.",
+    "I have considered spillovers to the common currency or neighboring countries."
+   ],
+   "mistakes": [
+    "Attributing the entire event-day movement to the rating news without deducting the normal return.",
+    "Assuming that a downgrade always weakens the country's currency and bonds.",
+    "Generalizing emerging market results to advanced economies.",
+    "Ignoring negative outlook actions that preceded the downgrade."
+   ],
+   "terms": [
+    [
+     "Sovereign Credit Rating",
+     "Sovereign credit rating; a rating agency's assessment of a government's ability and willingness to repay debt."
+    ],
+    [
+     "Abnormal Return",
+     "Abnormal return; the difference between the actual return and the model's expected return during the event window."
+    ],
+    [
+     "Credit Outlook / Watch",
+     "Forward-looking signals from a rating agency regarding the likely direction of a rating change, which have a stronger effect in the evidence than the rating change itself."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کاریگەریی دابەزاندنی پلەی متمانەی حوکمی لەسەر دراوی وڵات: لێکۆڵینەوەیەکی ڕووداوەکان لە ئابوورییە پێشکەوتووەکاندا",
+   "dek": "ڕێبەرێکی تیۆری و پراکتیکی بۆ لێکۆڵینەوەی ڕووداوەکان (Event Study) بە مەبەستی پێوانی کاریگەریی دابەزاندنی پلەی متمانەی حوکمی لەسەر دراوی وڵاتە پێشکەوتووەکان؛ لە مەتەڵی پەناگەی سەلامەتی بوونی قەواڵەکانی ئەمریکا پاش سێ جار دابەزاندنی پلە تاوەکو ژماردنی قازانجی نائاسایی یۆرۆ بە داتای ئەم هەفتەیە.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەتەکە: دۆلاری بەهێز، یۆرۆی لاواز و بیرەوەریی سێ جار دابەزاندنی پلەی ئەمریکا",
+     "t": [
+      "نرخی ڕێژەیی EUR/USD لە ٢٢ی کانوونی یەکەم لەسەر ١.٠٦٩ تۆمار کرا؛ گۆڕانکاریی یۆرۆ بەرامبەر دۆلار لە مانگێکدا -٢.٢٨٪ و لە ساڵێکدا -٩.١٤٪ بووە. گۆڕانکاریی ساڵانەی پاوەند -٥.١٨٪ بووە، پێنوێنی دۆلار لە ٢١ی کانوونی یەکەم لەسەر ١٠٦.١٦ بە گەشەی ساڵانەی ٧.٨٥٪ داخرا و قازانجی دەساڵەی ئەمریکا ٥.٠٢٪ بوو.",
+      "لە هەمان دۆخدا، ئەم هەفتەیە پێداچوونەوەیەکی مێژوویی بۆ سێ جار دابەزاندنی پلەی ئەمریکا بڵاوکرایەوە: S&P لە ٢٠١١، فیچ لە ٢٠٢٣ و مودیز لە ٢٠٢٥. کۆتاییهێنانەکەی بۆ دابەزاندنی پلەی ٢٠٢٥ ئەوەیە کە تا کۆتایی ڕۆژی مامەڵەی دواتر نزیکەی هیچ شتێک نەجوڵا؛ مودیز لە ١٩١٧ەوە پلەی Aaa بە ئەمریکا دابوو و بەم هەنگاوە هیچکام لە سێ دامەزراوەکە پلەی باڵایان بۆ ئەمریکا نەهێشتەوە.",
+      "لە ئەوروپاشدا مودیز لە نیسانی ٢٠٢٦ پلەی بەلجیکای لە Aa3 بۆ A1 دابەزاند و S&P لە تشرینی یەکەمی ٢٠٢٥ فەرەنسای بە پشتبەستن بە «نادیارییە داراییە بەرچاوەکان» دابەزاند؛ شیکارکارانی ئەو کاتە هۆشدارییان دا کە دابەزاندنی زیاتر دەکرێت گوشاری نوێ بخاتە سەر یۆرۆ. پرسیاری ئەم وتارە ئەوەیە کە ئەم جۆرە ڕووداوانە بە ڕاستی چ کاریگەرییەکیان لەسەر دراوی ئابوورییە پێشکەوتووەکان هەیە و چۆن دەبێت پێوانە بکرێت."
+     ]
+    },
+    {
+     "h": "چەمک: پلەی حوکمی، کەناڵەکانی کاریگەری و لۆژیکی لێکۆڵینەوەی ڕووداوەکان",
+     "t": [
+      "پلەی متمانەی حوکمی ڕای دامەزراوەیەکی پلەبەندییە سەبارەت بە ئەگەری جێبەجێکردنی پابەندییەکانی حکوومەت. کانتۆر و پەکەر (١٩٩٦) نیشانیان دا شەش هۆکار ڕۆڵی سەرەکییان لە دیاریکردنی پلەدا هەیە: داهاتی تاکەکەسی، گەشەی بەرهەم، هەڵاوسان، قەرزی دەرەکی، ئاستی گەشەسەندن و مێژووی نەدانی قەرز؛ و پلەکان سەربەخۆ لە زانیارییە گشتییەکان کاریگەری لەسەر قازانجی بازاڕ دادەنێن.",
+      "کاریگەری لەسەر دراو لە سێ کەناڵەوە تێدەپەڕێت: کەناڵی مەترسیی متمانە (بەرزبوونەوەی تێچووی مەترسیی قەواڵە حکوومییەکان و دەرچوونی سەرمایە)، کەناڵی لێشاوی دەرەکی (کاریگەریی هەواڵی وڵاتێک لەسەر دراوی دراوسێکان) و کەناڵی پەناگەی سەلامەت، کە تێیدا هەواڵی خراپ خۆی، مەترسی-نەویستیی جیهانی بەرز دەکاتەوە و داواکاری بۆ داراییە شلەکان تەنانەت لەو وڵاتەش کە پلەکەی دابەزیوە، زیاد دەکات.",
+      "لێکۆڵینەوەی ڕووداوەکان قازانجی نائاسایی (Abnormal Return) دەپێوێت: قازانجی ڕاستەقینەی دراو لە پەنجەرەی ڕووداوەکە کەمکردنی قازانجی «ئاسایی» کە لە پەنجەرەیەکی خەمڵاندنی پێش ڕووداوەکە بەدەستهاتووە. کۆی ئەم قازانجانە لە چەند ڕۆژێکدا، قازانجی نائاسایی کۆکراوە (CAR)ە و مانادارییەکەی بە ڕێژەی ئەو لەگەڵ لادانی پێوانەیی دەپێورێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: دراوەکان زیاتر لە خودی پلەکە، کاردانەوەیان بۆ ئاسۆکان هەیە",
+     "t": [
+      "ئەلساکا و ئەپ-گویلیم (٢٠١٢) لە Journal of International Money and Finance کاردانەوەی بازاڕی نەقدی دراو بۆ ئاماژەکانی فیچ، مودیز و S&P لە ماوەی ١٩٩٤ تا ٢٠١٠ لێکۆڵینەوەیان کرد: هەواڵە ئەرێنی و نەرێنییەکانی متمانە هەم لەسەر دراوی وڵاتی پلەوەرگر و هەم لەسەر دراوی وڵاتانی دیکە کاریگەری هەیە، هەنگاوەکانی ئاسۆ و چاودێری (Outlook/Watch) و گۆڕانکارییە چەند پلەییەکان کاریگەریی زیاتریان هەیە و کاردانەوەکان لە نێوان ئابوورییە تازەپێگەیشتووەکان و پێشکەوتووەکاندا جیاوازییەکی بەرچاویان هەیە.",
+      "هەمان نووسەران (٢٠١٣) بۆ ئەوروپا و ئاسیای ناوەڕاست، ماوەی پێش قەیران (٢٠٠٠ تا ٢٠٠٦)یان لەگەڵ ماوەی قەیران (٢٠٠٦ تا ٢٠١٠) بەراورد کرد: کاریگەریی ئاماژەکانی ئاسۆ و چاودێری بەهێزترە لە گۆڕانی ڕاستەقینەی پلە، کاردانەوەکان و لێشاوەکان لە ماوەی قەیراندا زۆر بەهێزترن و هەواڵە نەرێنییەکانی هەرسێ دامەزراوەکە کاریگەرییان هەیە، لە کاتێکدا لە هەواڵە ئەرێنییەکان تەنها هەواڵی مودیز کاردانەوە دروست دەکات.",
+      "ئافۆنسۆ، فۆرچێری و گۆمێز (٢٠١٢) بە داتای ئەوروپی کاردانەوەی ماناداری سپریدی قەواڵە حکوومییەکان بۆ گۆڕانی پلە و ئاسۆ، بەتایبەت لە ڕاگەیاندنە نەرێنییەکاندا، و کاریگەریی بەردەوامی بۆ وڵاتانی تازە دابەزیو ڕاپۆرت کرد. لانگستاف و هاوکاران (٢٠١١)یش نیشانیان دا یەک پێکهاتەی سەرەکیی تاکەکەسی ٦٤٪ی گۆڕانکارییەکانی سپریدی متمانەی حوکمی ڕوون دەکاتەوە؛ واتە بەشێکی گەورەی مەترسیی حوکمی جیهانییە، نەک نیشتمانی."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: داڕشتنی لێکۆڵینەوەی ڕووداوەکان بۆ دراو",
+     "t": [
+      "پێناسەی ڕووداو: بەروار و کاتژمێری وردی ڕاگەیاندنەکە تۆمار بکەن. هەرسێ دابەزاندنی پلەی ئەمریکا پاش داخستنی بازاڕی پشکەکان ڕاگەیەندرا، کەواتە «ڕۆژی سفر» ڕۆژی مامەڵەی دواترە.",
+      "جیاکردنەوەی جۆری هەواڵ: دابەزاندنی پلە، ئاسۆی نەرێنی و چاودێری جیا بکەنەوە و ژمارەی پلەکان تۆمار بکەن، چونکە بەڵگەکان نیشان دەدەن کاریگەریی ئەم سێیانە یەکسان نییە.",
+      "مۆدێلی قازانجی ئاسایی: تێکڕای قازانجی ڕۆژانەی پەنجەرەی خەمڵاندن، یان مۆدێلی بازاڕ کە جوڵەی پێنوێنی دۆلار کۆنتڕۆڵ دەکات تا کاریگەریی دۆلاری جیهانی لە کاریگەریی هەواڵەکە جیا بکرێتەوە.",
+      "تاقیکردنەوەی ماناداری: قازانجی نائاسایی دابەشی لادانی پێوانەیی پەنجەرەی خەمڵاندن بکەن و بۆ پەنجەرەی چەند ڕۆژە لادانی پێوانەیی بە ڕەگی دووجای ژمارەی ڕۆژەکان پێوانە بکەن.",
+      "کۆنتڕۆڵی لێشاو: بۆ وڵاتێک لە ناوچەی یۆرۆ، کاریگەری لەسەر یۆرۆ دەبێت وەک لێشاو بۆ هەموو ناوچەکە ببینرێت، نەک کاریگەری لەسەر «دراوی ئەو وڵاتە» بە تەنیا."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: سێ ڕووداوی ئەمریکا و یەک ڕووداوی گریمانەیی بۆ یۆرۆ",
+     "t": [
+      "هەنگاوی ١، کاردانەوەی قازانجی دەساڵە لە ڕۆژی دواتر: لە دابەزاندنی ٢٠١١ قازانج لە ٢.٥٨ بۆ ٢.٤٠٪ گەیشت، واتە ٠.١٨ یەکەی سەدی دابەزین و مانگێک دواتر ٠.٦٠ یەکەی سەدی دابەزین. لە ٢٠٢٣ گۆڕانکاریی ڕۆژی دواتر ئەرێنی ٠.٠٣ و لە ٢٠٢٥یش ئەرێنی ٠.٠٣ یەکەی سەدی بوو.",
+      "هەنگاوی ٢، مەتەڵی پەناگە: لە دووشەممەی پاش دابەزاندنی ٢٠١١، S&P 500 نزیکەی ٦.٧٪ دابەزی بەڵام قازانجی دەساڵەی ئەمریکا لە ٢.٥٦ بۆ ٢.٣٤٪ دابەزی؛ واتە ٠.٢٢ یەکەی سەدی کەمبوونەوەی قازانج و گەشەی نرخی هەمان ئەو قەواڵانەی کە پلەکەیان دابەزیبوو. زێڕیش ٣.٧٪ بەرز بووەوە. لە ٢٠٢٣ دابەزینی S&P 500 ڕۆژی دواتر ١.٣٨٪ بوو.",
+      "هەنگاوی ٣، قازانجی ئاسایی یۆرۆ: گۆڕانکاریی مانگانەی -٢.٢٨٪ی EUR/USD دابەشی ٢١ ڕۆژی مامەڵەی گریمانەیی دەکەین؛ قازانجی ئاسایی ڕۆژانە نەرێنی ٠.١٠٨٦٪ە.",
+      "هەنگاوی ٤، قازانجی نائاسایی: گریمانە بکەن لە ڕۆژی پاش دابەزاندنی پلەی گریمانەیی ئەندامێکی ناوچەی یۆرۆ، EUR/USD نەرێنی ٠.٦٠٪ قازانج بدات (ژمارەی گریمانەیی). قازانجی نائاسایی نەرێنی ٠.٤٩١٤٪ە. بە لادانی پێوانەیی ڕۆژانەی گریمانەیی ٠.٤٥٪، ئامارەی t یەکسانە بە نەرێنی ١.٠٩٢ کە لە ئاستی ١.٩٦ بچووکترە؛ کەواتە تەنانەت دابەزینێک کە لە نەخشەکەدا گەورە دەردەکەوێت، لە ڕووی ئامارییەوە لە لادانی ئاسایی جیا نابێتەوە.",
+      "هەنگاوی ٥، پەنجەرەی سێ ڕۆژە: ئەگەر قازانجە نائاساییەکانی ڕۆژانی نەرێنی ١، سفر و ئەرێنی ١ بە ڕیز -٠.٢٠، -٠.٤٩١٤ و ٠.١٥٪ بن (گریمانەیی)، CAR یەکسانە بە نەرێنی ٠.٥٤١٤. لادانی پێوانەیی سێ ڕۆژە ٠.٤٥ لێکدانی ١.٧٣٢ (ڕەگی دووجای نزیکەی ٣) واتە ٠.٧٧٩٤ە و t یەکسانە بە نەرێنی ٠.٦٩.",
+      "هەنگاوی ٦، پێوانە: قەدری ڕەهای کاریگەریی ڕۆژی ڕووداوەکە تەنها ٥.٣٨٪ی قەدری ڕەهای گۆڕانکاریی ساڵانەی -٩.١٤٪ی یۆرۆیە؛ ڕەوتی گەورەی دۆلار، نەک هەواڵی پلە، هۆکاری زاڵی ساڵی ٢٠٢٦ بووە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بین",
+     "t": [
+      "نموونەی ئابوورییە پێشکەوتووەکان بچووکە؛ سێ ڕووداوی ئەمریکا سێ ڕەفتاری جیاوازیان هەبوو و تێکڕا گرتن لەوانیان ئەنجامی ئاماریی متمانەپێکراو نادات.",
+      "دابەزاندنی پلە زۆرجار پێشبینی کراوە؛ ئاسۆی نەرێنی و چاودێری پێش ئەوە بەشێک لە کاریگەرییەکە هەڵدەمژن و لێکۆڵینەوەی تەنها ڕۆژی دابەزین، کاریگەرییەکە کەمخەمڵاندن دەکات.",
+      "لە قەیرانە جیهانییەکاندا، کاریگەریی پەناگە دەکرێت نیشانەکە پێچەوانە بکاتەوە؛ هەروەک چۆن لە ٢٠١١ قەواڵەکانی وڵاتی دابەزیو گرانتر بوون.",
+      "ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "کاتی وردی ڕاگەیاندن و یەکەم ڕۆژی مامەڵەی پاش ئەوەم تۆمار کردووە.",
+    "جۆری ئاماژە (دابەزاندن، ئاسۆ، چاودێری) و ژمارەی پلەکانم جیا کردووەتەوە.",
+    "کاریگەریی پێنوێنی دۆلارم لە قازانجی دراو کۆنتڕۆڵ کردووە.",
+    "مانادارییەکەم بە لادانی پێوانەیی پەنجەرەی خەمڵاندن تاقی کردووەتەوە، نەک بە چاو.",
+    "لێشاو بۆ دراوی هاوبەش یان وڵاتانی دراوسێم لەبەرچاو گرتووە."
+   ],
+   "mistakes": [
+    "پاڵدانی هەموو جوڵەی ڕۆژی ڕووداو بۆ هەواڵی پلە بەبێ کەمکردنی قازانجی ئاسایی.",
+    "گریمانەی ئەوەی کە دابەزاندنی پلە هەمیشە دراو و قەواڵەکانی وڵات لاواز دەکات.",
+    "گشتاندنی ئەنجامی بازاڕە تازەپێگەیشتووەکان بۆ ئابوورییە پێشکەوتووەکان.",
+    "پشتگوێخستنی هەنگاوەکانی ئاسۆی نەرێنی کە پێش دابەزاندنی پلە هاتوون."
+   ],
+   "terms": [
+    [
+     "Sovereign Credit Rating",
+     "پلەی متمانەی حوکمی؛ هەڵسەنگاندنی دامەزراوەی پلەبەندی لە توانایی و ویستی حکوومەت بۆ دانەوەی قەرز."
+    ],
+    [
+     "Abnormal Return",
+     "قازانجی نائاسایی؛ جیاوازیی قازانجی ڕاستەقینە لەگەڵ قازانجی چاوەڕوانکراوی مۆدێل لە پەنجەرەی ڕووداوەکە."
+    ],
+    [
+     "Credit Outlook / Watch",
+     "ئاماژە پێش-نگەرەکانی دامەزراوەی پلەبەندی سەبارەت بە ئاڕاستەی ئەگەریی گۆڕانی پلە کە لە بەڵگەکاندا کاریگەرییەکی بەهێزتریان لە خودی گۆڕانی پلە هەیە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2191,5 +2365,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:16:23+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:16:28+00:00"
+  }
  }
 }

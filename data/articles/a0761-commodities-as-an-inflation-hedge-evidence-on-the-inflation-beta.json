@@ -361,6 +361,174 @@
      "مالی‌شدن کالاها؛ افزایش نقش سرمایه‌گذاران شاخصی که همبستگی کالاها با یکدیگر و با نفت را بالا می‌برد."
     ]
    ]
+  },
+  "en": {
+   "title": "Commodities as an Inflation Hedge: Evidence on the Inflation Beta of Different Commodity Sectors",
+   "dek": "Understand what inflation beta is, why commodities in aggregate are an imperfect hedge against inflation, and why energy, precious metals, and industrial metals behave differently; along with calculating real returns today.",
+   "sections": [
+    {
+     "h": "Context: 3.7% Inflation and Commodities That Do Not Move in Sync",
+     "t": [
+      "According to the U.S. Bureau of Labor Statistics, the Consumer Price Index rose by 3.7% in the 12 months ending in November 2026; the energy index rose by 13.9%, the food index by 3.4%, and core inflation (excluding food and energy) by 2.9%. In November alone, however, the seasonally adjusted headline index fell by 0.1%.",
+      "In the commodity market, the picture is not uniform: the latest site record shows gold at $3607.3 with a one-year change of -17.78%, copper at $5.3885 with a one-year change of -0.94%, and natural gas at $3.579 with a one-year change of -10.17%. WTI oil is at $77.73, having changed by -15.47% over one month.",
+      "This means that in a year where consumer energy inflation was in the double digits, three benchmark commodities have declined in dollar terms. This apparent contradiction is the main question of this article: What is the true \"inflation beta\" of each commodity sector, and over what horizon is it meaningful?"
+     ]
+    },
+    {
+     "h": "Concept: Inflation Beta and the Difference Between Expected and Unexpected Inflation",
+     "t": [
+      "Inflation Beta is the slope coefficient of the regression of an asset's nominal return on the inflation rate. A beta of 1 means the nominal return moves exactly in line with inflation and real value is preserved; a beta of less than 1 means an imperfect hedge, and a negative beta means the asset loses real value precisely when inflation rises.",
+      "Two versions of this beta are important: beta relative to headline inflation, and beta relative to Unexpected Inflation, which is the portion of inflation not factored into prices and expectations. The second version measures the true hedge, because expected inflation is already priced into rates and prices.",
+      "“An inflation hedge is a promise each asset makes in one era and takes back in another; no shield has been built for every season.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Positive Beta in Aggregate, High Dispersion in Components",
+     "t": [
+      "Bekaert and Wang, by estimating the inflation beta of assets, showed that stocks and conventional bonds are poor hedges against inflation; adding Treasury Inflation-Protected Securities (TIPS), foreign bonds, real estate, and gold improves the situation, but inflation risk remains difficult to hedge. In their view, the inflation beta of gold is always positive and often large, but it is \"not entirely clear\" that commodities are truly an excellent inflation hedge.",
+      "The same article points to the finding by Erb and Harvey that the commodity futures return index has a positive and significant beta relative to unexpected inflation. Erb and Harvey themselves have warned that single-commodity futures have historically had near-zero excess returns and that portfolio returns come mostly from rebalancing and diversification.",
+      "Neville, Draaisma, Funnell, Harvey, and van Hemert, in examining periods of inflation spikes, found that commodities have positive returns in these periods but there is \"significant dispersion within the commodity set\"; unexpected inflation is bad news for stocks and bonds, and trend-following has provided the most reliable protection.",
+      "Tang and Xiong also showed that with the growth of index investment since the early 2000s, the price of non-energy commodity futures in the U.S. has become increasingly correlated with oil; meaning part of the \"hedge\" of non-energy commodities is in practice the same as oil volatility."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Estimate Inflation Beta Sector-by-Sector and Over the Correct Horizon",
+     "t": [
+      "Energy: Has the closest mechanical link to the Consumer Price Index, as energy itself is a component of the basket; but this means high beta is part of the definition of inflation, not an independent hedge.",
+      "Precious Metals: The inflation beta of gold is positive and large in research, but over short horizons, the real interest rate and the USD can completely mask it.",
+      "Industrial and Agricultural Metals: Depend more on the growth cycle and supply; dispersion within the commodity set must be estimated with data for each sector separately.",
+      "Horizon: Estimate beta with unexpected inflation and over multi-year windows; a single year, like 2026, is an example of one observation, not a beta estimate."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: One-Year Real Return of Three Commodities and the Ratio of Energy to Headline Inflation",
+     "t": [
+      "Step 1, Real Return of Gold: With a nominal change of -17.78% and inflation of 3.7%, the real return is equal to one plus the nominal return, divided by one plus inflation, minus one; which is -20.71%.",
+      "Step 2, Copper and Natural Gas: Using the same method, the real return of copper is -4.47% and the real return of natural gas is -13.38%. None of the three commodities have preserved real value in these 12 months.",
+      "Step 3, Energy's Share in Inflation: The growth of the consumer energy index has been 3.76 times headline inflation and is 11.0 percentage points higher than core inflation. This is the reason why the energy beta relative to headline inflation is estimated to be high.",
+      "Step 4, Hedge Size with Hypothetical Beta: Assume a hypothetical portfolio loses 2 units of value for every 1 percentage point of unexpected inflation and the hypothetical beta of the commodity index relative to unexpected inflation is 5; the required hedge ratio is 0.4 units of commodity per unit of portfolio. If the actual beta is only half, this hedge only compensates for 50% of the loss."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Inflation beta is a statistical estimate with a large error; research specifies that sufficiently hedging inflation risk with one asset or even a portfolio of assets is nearly impossible.",
+      "The increasing correlation of non-energy commodities with oil means a \"diversified\" commodity portfolio may in practice be a bet on energy.",
+      "Commodity futures return is separate from the spot price and depends on the term structure and rebalancing; generalizing past returns to the future is a mistake. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Estimate inflation beta relative to unexpected inflation, not just headline inflation.",
+    "Make the return of each commodity real: Divide one plus the nominal return by one plus inflation.",
+    "Assess commodity sectors separately; energy, precious metals, and industrial metals have different betas.",
+    "Check the correlation of non-energy commodities with oil before building a portfolio.",
+    "Test the hedge ratio assuming a beta lower than the estimate."
+   ],
+   "mistakes": [
+    "Judging inflation hedging based on the performance of a single year.",
+    "Equating high energy beta with an independent hedge, while energy is a component of the price index itself.",
+    "Assuming all commodities move in the same direction as inflation.",
+    "Ignoring the difference between commodity futures return and spot price change."
+   ],
+   "terms": [
+    [
+     "Inflation Beta",
+     "Inflation Beta; the sensitivity of an asset's nominal return to the inflation rate."
+    ],
+    [
+     "Unexpected Inflation",
+     "Unexpected Inflation; the portion of realized inflation that was not factored into market expectations."
+    ],
+    [
+     "Financialization of Commodities",
+     "Financialization of commodities; the increasing role of index investors that raises the correlation of commodities with each other and with oil."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کاڵاکان وەک پارێزەری دژی هەڵاوسان: بەڵگەکانی بێتا (Beta)-ی هەڵاوسانی بەشە جیاوازەکانی کاڵا",
+   "dek": "تێبگە کە بێتای هەڵاوسان چییە، بۆچی کاڵاکان بە گشتی پارێزەرێکی ناتەواون دژی هەڵاوسان و بۆچی وزە، کانزا گرانبەهاکان و کانزا پیشەسازییەکان ڕەفتاری جیاوازیان هەیە؛ لەگەڵ ئەژمارکردنی قازانجی ڕاستەقینەی ئەمڕۆ.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: هەڵاوسانی ٣.٧٪ و ئەو کاڵایانەی کە هاوئاراستە نین",
+     "t": [
+      "بەپێی ڕاپۆرتی ئیدارەی ئاماری کاری ئەمریکا، پێوەرەی نرخی بەکاربەر لە ١٢ مانگی کۆتاییهاتوو بە تشرینی دووەمی ٢٠٢٦ بە ڕێژەی ٣.٧٪ گەشەی کرد؛ پێوەرەی وزە ١٣.٩٪، پێوەرەی خۆراک ٣.٤٪ و هەڵاوسانی بنەڕەتی (بێ خۆراک و وزە) ٢.٩٪ بەرز بوونەوە. بەڵام لە خودی مانگی تشرینی دووەمدا، پێوەرەی گشتی بە ڕێکخستنی وەرزی ٠.١٪ دابەزی.",
+      "لە بازاڕی کاڵادا وێنەکە یەکدەست نییە: دوایین تۆماری سایتەکە، زێڕ بە ٣٦٠٧.٣ دۆلار بە گۆڕانکاریی ساڵانەی -١٧.٧٨٪، مس بە ٥.٣٨٨٥ دۆلار بە گۆڕانکاریی ساڵانەی -٠.٩٤٪ و گازی سروشتی بە ٣.٥٧٩ دۆلار بە گۆڕانکاریی ساڵانەی -١٠.١٧٪ نیشان دەدات. نەوتی WTI بە ٧٧.٧٣ دۆلار، لە ماوەی یەک مانگدا -١٥.٤٧٪ گۆڕانکاریی بەسەردا هاتووە.",
+      "واتە لە ساڵێکدا کە هەڵاوسانی وزەی بەکاربەر دوو ڕەقەمی بووە، سێ کاڵای سەرەکی لە ڕووی نرخی دۆلارییەوە دابەزیون. ئەم دژبێژییە ڕواڵەتییە هەمان پرسیاری سەرەکیی ئەم وتارەیە: «بێتای هەڵاوسان»-ی هەر بەشێکی کاڵا بە ڕاستی چەندە و لە چ ئاسۆیەکی کاتیدا واتای هەیە؟"
+     ]
+    },
+    {
+     "h": "چەمک: بێتای هەڵاوسان و جیاوازیی هەڵاوسانی چاوەڕوانکراو و چاوەڕواننەکراو",
+     "t": [
+      "بێتای هەڵاوسان (Inflation Beta) بریتییە لە کۆفیسیێنتی لێژیی ڕێگرێسیۆنی قازانجی ئەسمیی داراییەک لەسەر ڕێژەی هەڵاوسان. بێتای ١ واتە قازانجی ئەسمی بە وردی هاوشانی هەڵاوسان دەجوڵێت و بەهای ڕاستەقینە دەپارێزرێت؛ بێتای کەمتر لە ١ واتە پارێزەری ناتەواو و بێتای نەرێنی واتە داراییەکە هەر کاتێک هەڵاوسان بەرز دەبێتەوە، بەهای ڕاستەقینە لەدەست دەدات.",
+      "دوو وەشانی ئەم بێتایە گرنگن: بێتا بەرامبەر بە هەڵاوسانی گشتی، و بێتا بەرامبەر بە هەڵاوسانی چاوەڕواننەکراو (Unexpected Inflation)، واتە ئەو بەشەی هەڵاوسان کە لە نرخەکان و چاوەڕوانییەکاندا ڕەچاو نەکرابوو. وەشانی دووەم پارێزەری ڕاستەقینە دەپێوێت، چونکە هەڵاوسانی چاوەڕوانکراو پێشوەختە لە نرخەکاندا جێگیر بووە.",
+      "«پاراستن لە هەڵئاوسان بەڵێنێکە کە هەر دارایییەک لە قۆناغێکدا دەیدات و لە قۆناغێکی تردا لێی پاشگەز دەبێتەوە؛ هیچ قەڵغانێک بۆ هەموو وەرزەکان دروست نەکراوە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: بێتای ئەرێنی بە گشتی، پەرتەوازەییی زۆر لە پێکهاتەکاندا",
+     "t": [
+      "بەکارت و وانگ بە خەمڵاندنی بێتای هەڵاوسانی داراییەکان نیشانیان دا کە پشک و قەرزە باوەکان پارێزەرێکی لاوازن دژی هەڵاوسان؛ زیادکردنی سەنەدی خەزێنە، قەرزی بیانی، موڵک و زێڕ دۆخەکە باشتر دەکات بەڵام مەترسیی هەڵاوسان هێشتا بە سەختی پارێزراوە. بە بۆچوونی ئەوان بێتای هەڵاوسانی زێڕ هەمیشە ئەرێنی و زۆرجار گەورەیە، بەڵام «زۆر ڕوون نییە» کە کاڵاکان بە ڕاستی پارێزەرێکی نایابی هەڵاوسان بن.",
+      "هەمان وتار ئاماژە بە دۆزینەوەی ئارب و هارڤی دەکات کە پێوەرەی قازانجی داهاتووی کاڵاکان بێتای ئەرێنی و ماناداری بەرامبەر بە هەڵاوسانی چاوەڕواننەکراو هەیە. ئارب و هارڤی خۆیان هۆشدارییان داوە کە داهاتووەکانی تاک-کاڵا بە شێوەی مێژوویی قازانجی زیادەی نزیک بە سفریان هەبووە و قازانجی سەبەتەکە زیاتر لە ڕێکخستنەوە و هەمەجۆرکردنەوە دێت.",
+      "نێڤیل، درائیسما، فانل، هارڤی و ڤان هەمەرت لە لێکۆڵینەوەی قۆناغەکانی هەڵکشانی هەڵاوساندا بۆیان دەرکەوت کاڵاکان لەم قۆناغانەدا قازانجی ئەرێنییان هەیە بەڵام «پەرتەوازەیییەکی بەرچاو لە ناو کۆمەڵەی کاڵاکاندا» هەیە؛ هەڵاوسانی چاوەڕواننەکراو بۆ پشک و قەرزەکان هەواڵێکی خراپە و ڕێچکەگرتن متمانەپێکراوترین پارێزگاریی دابین کردووە.",
+      "تانگ و شیۆنگیش نیشانیان دا بە گەشەی وەبەرهێنانی پێوەرەیی لە سەرەتای دەیەی ٢٠٠٠، نرخی داهاتووی کاڵاکانی نائەنێرجی لە ئەمریکا بە شێوەیەکی بەردەوام لەگەڵ نەوتدا هاوبەستە بووە؛ واتە بەشێک لە «پارێزەری» کاڵاکانی نائەنێرجی لە کرداردا هەمان نوسانی نەوتە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: بێتای هەڵاوسان بەش بە بەش و لە ئاسۆی دروستدا بپێون",
+     "t": [
+      "وزە: نزیکترین پەیوەندیی میکانیکی لەگەڵ پێوەرەی نرخی بەکاربەری هەیە، چونکە خودی وزە بەشێکە لە سەبەتەکە؛ بەڵام ئەمە هەر ئەوە دەگەیەنێت کە بێتای بەرز بەشێکە لە پێناسەی هەڵاوسان، نەک پارێزەرێکی سەربەخۆ.",
+      "کانزا گرانبەهاکان: بێتای هەڵاوسانی زێڕ لە توێژینەوەدا ئەرێنی و گەورەیە، بەڵام لە ئاسۆ کورتەکاندا ڕێژەی سوودی ڕاستەقینە و دۆلار دەتوانن بە تەواوی بیشارنەوە.",
+      "کانزا پیشەسازی و کشتوکاڵییەکان: زیاتر بە سووڕی گەشە و دابینکردنەوە بەستراونەتەوە؛ پەرتەوازەییی ناو کۆمەڵەی کاڵاکان دەبێت بە داتای هەر بەشێک بە جیا خەمڵێنرێت.",
+      "ئاسۆ: بێتا بە هەڵاوسانی چاوەڕواننەکراو و لە پەنجەرەی چەند ساڵەدا بخەمڵێنن؛ یەک ساڵی تاک، وەک ٢٠٢٦، نموونەیەک لە چاودێرییە، نەک خەمڵاندنی بێتا."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: قازانجی ڕاستەقینەی ساڵانەی سێ کاڵا و ڕێژەی وزە بۆ هەڵاوسانی گشتی",
+     "t": [
+      "هەنگاوی ١، قازانجی ڕاستەقینەی زێڕ: بە گۆڕانکاریی ئەسمیی -١٧.٧٨٪ و هەڵاوسانی ٣.٧٪، قازانجی ڕاستەقینە یەکسانە بە یەک کۆ قازانجی ئەسمی، دابەشکردن بەسەر یەک کۆ هەڵاوسان، کەمکردنی یەک؛ واتە -٢٠.٧١٪.",
+      "هەنگاوی ٢، مس و گازی سروشتی: بە هەمان ڕێگە، قازانجی ڕاستەقینەی مس -٤.٤٧٪ و قازانجی ڕاستەقینەی گازی سروشتی -١٣.٣٨٪ە. هیچ کام لەو سێ کاڵایە لەم ١٢ مانگەدا بەهای ڕاستەقینەیان نەپاراستووە.",
+      "هەنگاوی ٣، پشکی وزە لە هەڵاوساندا: گەشەی پێوەرەی وزەی بەکاربەر ٣.٧٦ هێندەی هەڵاوسانی گشتی بووە و ١١.٠ یەکەی سەدی لە هەڵاوسانی بنەڕەتی زیاترە. ئەمە هەمان هۆکارە کە بێتای وزە بەرامبەر بە هەڵاوسانی گشتی بەرز دەخەمڵێنرێت.",
+      "هەنگاوی ٤، قەبارەی پارێزەری بە بێتای گریمانەیی: گریمانە بکەن سەبەتەیەکی گریمانەیی بەرامبەر بە هەر ١ یەکەی سەدی هەڵاوسانی چاوەڕواننەکراو ٢ یەکە بەها لەدەست دەدات و بێتای گریمانەییی پێوەرەی کاڵا بەرامبەر بە هەڵاوسانی چاوەڕواننەکراو ٥ بێت؛ ڕێژەی پارێزەریی پێویست ٠.٤ یەکە کاڵایە بەرامبەر بە هەر یەکەی سەبەتە. ئەگەر بێتای ڕاستەقینە تەنها نیوە بێت، هەمان پارێزەری تەنها ٥٠٪ی زیانەکە قەرەبوو دەکاتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان دوور بکەونەوە",
+     "t": [
+      "بێتای هەڵاوسان خەمڵاندنێکی ئامارییە بە هەڵەیەکی گەورە؛ توێژینەوە جەخت دەکاتەوە پارێزەریی پێویستی مەترسیی هەڵاوسان بە داراییەک یان تەنانەت سەبەتەیەک لە داراییەکان نزیک بە مەحاڵە.",
+      "هاوبەستەییی بەردەوامی کاڵاکانی نائەنێرجی لەگەڵ نەوت واتە سەبەتەی «هەمەجۆر»ی کاڵا ڕەنگە لە کرداردا مەرجێک بێت لەسەر وزە.",
+      "قازانجی داهاتووی کاڵا جیاوازە لە نرخی نەقد و بەستراوەتەوە بە پێکهاتەی وادە و ڕێکخستنەوە؛ گشتاندنی قازانجی ڕابردوو بۆ داهاتوو هەڵەیە. ئەم بابەتە پەروەردەیییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "بێتای هەڵاوسان بەرامبەر بە هەڵاوسانی چاوەڕواننەکراو بخەمڵێنن، نەک تەنها هەڵاوسانی گشتی.",
+    "قازانجی هەر کاڵایەک ڕاستەقینە بکەن: دابەشکردنی یەک کۆ قازانجی ئەسمی بەسەر یەک کۆ هەڵاوسان.",
+    "بەشەکانی کاڵا بە جیا بپێون؛ وزە، کانزا گرانبەهاکان و پیشەسازییەکان بێتای جیاوازیان هەیە.",
+    "هاوبەستەییی کاڵاکانی نائەنێرجی لەگەڵ نەوت پێش دروستکردنی سەبەتە بپشکنن.",
+    "ڕێژەی پارێزەری بە گریمانەی بێتای کەمتر لە خەمڵاندنیش تاقی بکەنەوە."
+   ],
+   "mistakes": [
+    "دادوەری دەربارەی پارێزەریی هەڵاوسان لەسەر بنەمای ئەنجامی یەک ساڵی تاک.",
+    "یەکزانینی بێتای بەرزی وزە لەگەڵ پارێزەریی سەربەخۆ، لە کاتێکدا وزە بەشێکە لە خودی پێوەرەی نرخ.",
+    "گریمانەی ئەوەی کە هەموو کاڵاکان لەگەڵ هەڵاوساندا هاوئاراستە دەجوڵێن.",
+    "پشتگوێخستنی جیاوازیی قازانجی داهاتووی کاڵا لەگەڵ گۆڕانکاریی نرخی نەقد."
+   ],
+   "terms": [
+    [
+     "Inflation Beta",
+     "بێتای هەڵاوسان؛ هەستیاریی قازانجی ئەسمیی دارایی بەرامبەر بە ڕێژەی هەڵاوسان."
+    ],
+    [
+     "Unexpected Inflation",
+     "هەڵاوسانی چاوەڕواننەکراو؛ ئەو بەشەی هەڵاوسانی بەدیهاتوو کە لە چاوەڕوانییەکانی بازاڕدا ڕەچاو نەکرابوو."
+    ],
+    [
+     "Financialization of Commodities",
+     "داراییبوون (Financialization)-ی کاڵاکان؛ زیادبوونی ڕۆڵی وەبەرهێنەرانی پێوەرەیی کە هاوبەستەییی کاڵاکان لەگەڵ یەکتر و لەگەڵ نەوت بەرز دەکاتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2065,5 +2233,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:53+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:59+00:00"
+  }
  }
 }

@@ -417,6 +417,184 @@
      "سود یا هزینهٔ ناشی از تفاوت نرخ بهرهٔ دو ارز در طول نگهداری موقعیت."
     ]
    ]
+  },
+  "en": {
+   "title": "Mean Reversion Strategies in European Cross-Currency Pairs",
+   "dek": "A theoretical and practical guide to mean reversion in European cross-currency pairs such as EUR/GBP and EUR/CHF: learn why cross rates are less volatile than their two dollar-denominated legs, how to estimate the half-life of a deviation, and how to incorporate the cost of carry into your calculations.",
+   "sections": [
+    {
+     "h": "Context: Three central banks, three different paths in one week",
+     "t": [
+      "The European Central Bank raised the deposit rate by 0.25 percentage points on December 17, moving it from 2.50% to 2.75%. A day later, the Bank of England held the rate at 4% with a five-to-four vote, and the Swiss National Bank kept the rate at 0% on December 10; following this, EUR/CHF rose to approximately 0.9340.",
+      "Meanwhile, the dollar remains strong: the Dollar Index is at 106.16, up 7.85% over the year. According to the site's data, EUR/USD closed at 1.069 with a -9.14% annual change, and GBP/USD closed at 1.2786 with a -5.18% annual change. Speculative positioning according to the CFTC report shows -75.8k net short contracts for the Euro and -13.4k for the Pound.",
+      "When the primary market flow is dollar-driven, European cross rates, in which the dollar is eliminated, typically move within a tighter range; this characteristic makes them a natural laboratory for mean reversion."
+     ]
+    },
+    {
+     "h": "Concept: The cross rate as a spread of two dollar-denominated legs",
+     "t": [
+      "EUR/GBP is effectively the ratio of EUR/USD to GBP/USD. If both legs react primarily to a common factor, namely the dollar, this factor is eliminated in the ratio, leaving behind the differences between the Eurozone and UK economies; differences that typically evolve more slowly.",
+      "Statistically, mean reversion is modeled using the Ornstein–Uhlenbeck process: when the current value is above the long-term mean, the drift is negative, and vice versa. Its discrete version is the first-order autoregressive process, AR(1).",
+      "Cointegration is a more precise framework: two series that are each non-stationary may have a stationary linear combination. In this case, deviations from the equilibrium relationship are gradually corrected using an Error Correction model."
+     ]
+    },
+    {
+     "h": "Research evidence: Long half-life and profits from temporary mispricing",
+     "t": [
+      "Rogoff (1996) shows that consensus estimates place the half-life of deviations from Purchasing Power Parity (PPP) at three to five years, with deviations decaying at a rate of about 15% per year. Thus, fundamental mean reversion is very slow and does not support short-term trading horizons.",
+      "Gatev, Goetzmann, and Rouwenhorst (2006) in the Review of Financial Studies tested the pairs trading rule on daily data from 1962 to 2002 and reported annual excess returns of up to 11% for self-financing portfolios; a profit derived from the temporary mispricing of close substitutes. The logic is the same as that applied to cross-currency pairs.",
+      "Engle and Granger (1987) in Econometrica introduced cointegration tests and the two-step estimator; a tool that must confirm the existence of a stationary relationship before any mean-reversion strategy."
+     ]
+    },
+    {
+     "h": "Analytical framework: From Z-score to cost of carry",
+     "t": [
+      "Test for stationarity: First and foremost, the cross rate or the combination of the two legs must be stationary in a cointegration test; a 'range-bound looking' chart is not sufficient.",
+      "Construct a Z-score: The distance of the price from the mean divided by the standard deviation over a specified window.",
+      "Estimate the half-life: Use the AR(1) coefficient or the OU model; if the half-life is longer than your horizon, the trade effectively becomes a trend-following one.",
+      "Subtract the cost of carry: The interest rate differential between the two central banks is daily deducted from or added to the position account."
+     ]
+    },
+    {
+     "h": "Example using today's data: EUR/GBP with December 22 data",
+     "t": [
+      "Step 1, cross rate: 1.069 divided by 1.2786 equals 0.8361.",
+      "Step 2, relative calmness: In one year, EUR/USD had a -9.14% change and GBP/USD had a -5.18% change; the implied change for EUR/GBP is -4.18%. In one month, the figures of -2.28% and -2.2% result in an implied change of about -0.08% in the cross rate; meaning most of the monthly movement was dollar-driven.",
+      "Step 3, Z-score: With a hypothetical mean of 0.8450 and a hypothetical standard deviation of 0.0060, the distance is -0.0089 and the Z-score is -1.48.",
+      "Step 4, expected reversion: The deviation is 1.06% of the price. If the hypothetical half-life is 60 days, half of that, or 0.53%, will revert within this period.",
+      "Step 5, cost of carry: A long EUR/GBP position means holding the Euro at a 2.75% rate and borrowing the Pound at a 4% rate; the difference is 1.25 percentage points per year, which costs 0.2055% for 60 days. The expected net return is 0.3245%, which is about 61% of the gross reversion.",
+      "Step 6, comparison with fundamentals: With a 15% annual decay, 0.522 of the PPP deviation remains after four years; consistent with Rogoff's three-to-five-year half-life. Therefore, our hypothetical 60-day half-life only makes sense if confirmed in daily data."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Regime shift: A relationship that has been stationary for years can be destroyed by a policy decision. The removal of the Swiss Franc cap on January 15, 2015, was completely unexpected, and algorithmic traders pulled liquidity from Franc pairs.",
+      "Monetary policy divergence: When one central bank raises rates and the other holds, the historical mean may no longer be the future mean; a large Z-score in this case could be the start of a trend, not a reversion opportunity.",
+      "Both time and price stop-losses are necessary: If the price does not revert after two times the half-life, revisit the reversion assumption. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Confirm the stationary relationship with a cointegration test.",
+    "Estimate the half-life of the deviation using AR(1) or OU.",
+    "Include the interest rate differential of the two central banks in your calculation.",
+    "Compare the Z-score across multiple time windows.",
+    "Check the central bank meeting calendar before entering."
+   ],
+   "mistakes": [
+    "Confusing a multi-year fundamental half-life with a multi-day trading horizon.",
+    "Ignoring the cost of carry in multi-week positions.",
+    "Assuming the mean remains constant after a monetary policy change.",
+    "Increasing position size after every adverse move without a defined risk limit."
+   ],
+   "terms": [
+    [
+     "Mean Reversion",
+     "The tendency of a series to return to its long-term mean after a deviation."
+    ],
+    [
+     "Half-Life",
+     "The time required for half of the deviation from the mean to be corrected."
+    ],
+    [
+     "Cointegration",
+     "The existence of a stationary linear combination between two or more non-stationary series."
+    ],
+    [
+     "Carry",
+     "The profit or cost resulting from the interest rate differential between two currencies while holding a position."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی گەڕانەوە بۆ تێکڕا لە جووتە دراوە خاچەکانی ئەوروپیدا",
+   "dek": "ڕێبەرێکی تیۆری و پراکتیکی بۆ گەڕانەوە بۆ تێکڕا لە جووتە دراوە خاچەکانی ئەوروپیدا وەک EUR/GBP و EUR/CHF: فێربە بۆچی نرخی خاچ لە دوو پێیە دۆلارییەکەی خۆی هێمنترە، چۆن نیوەتەمەنی لادان مەزەندە بکەیت و تێچووی هەڵگرتن لە حیساباتدا لەبەرچاو بگریت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: سێ بانکی ناوەندی، سێ ڕێڕەوی جیاواز لە یەک هەفتەدا",
+     "t": [
+      "بانکی ناوەندی ئەوروپا لە ١٧ی کانوونی یەکەم ڕێژەی سوودی سپاردنی ٠.٢٥ یەکەی بەرزکردەوە و لە ٢.٥٠ بۆ ٢.٧٥٪ گەیاندی. ڕۆژێک دواتر بانکی ئینگلتەرا بە دەنگی پێنج بەرامبەر بە چوار ڕێژەکەی لە ٤٪ هێشتەوە و بانکی نیشتمانی سویسرا لە ١٠ی کانوونی یەکەم ڕێژەکەی لە ٠٪ جێگیر کرد؛ دوای ئەوە EUR/CHF تا نزیکەی ٠.٩٣٤٠ بەرزبووەوە.",
+      "لە هەمان کاتدا دۆلار بەهێزە: پێنوێنی دۆلار ١٠٦.١٦ یەکە بە گەشەی ٧.٨٥٪ لە ساڵێکدا. بەپێی داتای ماڵپەڕەکە، EUR/USD لە ١.٠٦٩ بە گۆڕانی -٩.١٤٪ی ساڵانە و GBP/USD لە ١.٢٧٨٦ بە گۆڕانی -٥.١٨٪ی ساڵانە داخرا. پێگەی سپێکولاتۆرەکان بەپێی ڕاپۆرتی CFTC لەسەر یۆرۆ -٧٥.٨k و لەسەر پاوەند -١٣.٤k گرێبەستی فرۆشتنی پوختە.",
+      "کاتێک ئاراستەی سەرەکی بازاڕ دۆلارییە، نرخە خاچە ئەوروپییەکان کە دۆلاریان تێدا دەردەکرێت، بەزۆری لە مەودایەکی سنووردارتردا دەجووڵێن؛ ئەم تایبەتمەندییە دەیانکات بە تاقیگەیەکی سروشتی بۆ گەڕانەوە بۆ تێکڕا."
+     ]
+    },
+    {
+     "h": "چەمک: نرخی خاچ وەک سپڕێدی دوو پێیە دۆلارییەکە",
+     "t": [
+      "EUR/GBP لە پراکتیکدا ڕێژەی EUR/USD بۆ GBP/USDیە. ئەگەر هەردوو پێیەکە بەشێوەیەکی سەرەکی کاردانەوەیان بۆ هۆکارێکی هاوبەش هەبێت، کە دۆلارە، ئەم هۆکارە لە ڕێژەکەدا دەسڕێتەوە و ئەوەی دەمێنێتەوە جیاوازییەکانی ئابووری ناوچەی یۆرۆ و بەریتانیایە؛ جیاوازیگەلێک کە بەزۆری هێواشتر دەگۆڕێن.",
+      "لە ڕووی ئامارییەوە، گەڕانەوە بۆ تێکڕا بە پرۆسەی ئۆرنستاین-ئۆڵنبێک (Ornstein–Uhlenbeck) مۆدێل دەکەن: کاتێک بڕی ئێستا لە تێکڕای درێژخایەن بەرزترە، پاڵنەری نەرێنییە و بەپێچەوانەوە. وەشانی دابەشکراوی ئەو هەمان پرۆسەی خۆڕێکخەری پلەی یەکەم، AR(1)ە.",
+      "هاوبەستەیی (Cointegration) چوارچێوەیەکی وردترە: دوو زنجیرە کە هەر کامیان ناپایەدارن ڕەنگە تێکەڵەیەکی هێڵیی پایەداریان هەبێت. لەم حاڵەتەدا لادان لە پەیوەندی هاوسەنگی بە مۆدێلی ڕاستکردنەوەی هەڵە (Error Correction) بە وردە وردە قەرەبوو دەکرێتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: نیوەتەمەنی درێژ و قازانج لە نرخاندنی هەڵەی کاتی",
+     "t": [
+      "ڕۆگۆف (١٩٩٦) نیشانی دەدات مەزەندە کۆدەنگەکان نیوەتەمەنی لادان لە یەکسانی هێزی کڕین (PPP) سێ بۆ پێنج ساڵ دادەنێن و لادانەکان بە ڕێژەی نزیکەی ١٥٪ لە ساڵێکدا دەتوێنەوە. کەواتە گەڕانەوە بۆ تێکڕای بنەڕەتی زۆر خاوە و ئاسۆی مامەڵەی کورت پشتیوانی ناکات.",
+      "گیتۆ، گۆتزمان و ڕۆڤێنھۆرست (٢٠٠٦) لە Review of Financial Studies بنەمای مامەڵەی جووتەییان لەسەر داتای ڕۆژانەی ١٩٦٢ تا ٢٠٠٢ تاقیکردەوە و قازانجی زیادەی ساڵانەی تا ١١٪ بۆ پۆرتفۆلیۆ خۆدابینکارەکان ڕاگەیاند؛ قازانجێک کە لە نرخاندنی هەڵەی کاتی جێگرەوە نزیکەکانەوە دێت. لۆژیکەکە هەمان ئەوەیە کە لە جووتە دراوە خاچەکاندا بەکاردێت.",
+      "ئەنگڵ و گرینجەر (١٩٨٧) لە Econometrica تاقیکردنەوەکانی هاوبەستەیی و مەزەندەکاری دوو قۆناغییان ناساند؛ ئامرازێک کە پێش هەر ستراتیژییەکی گەڕانەوە دەبێت بوونی پەیوەندییەکی پایەدار پشتڕاست بکاتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: لە نمرەی لادانەوە تا تێچووی هەڵگرتن",
+     "t": [
+      "پایەداری تاقی بکەرەوە: پێش هەر شتێک، نرخی خاچ یان تێکەڵەی دوو پێیەکە دەبێت لە تاقیکردنەوەی هاوبەستەییدا پایەدار بێت؛ نەخشەی «بە ڕواڵەت مەودادار» بەس نییە.",
+      "نمرەی لادان (Z-Score) دروست بکە: دووری نرخ لە تێکڕا دابەش بە لادانی پێوانەیی لە پەنجەرەیەکی دیاریکراودا.",
+      "نیوەتەمەن مەزەندە بکە: لە ڕێگەی کۆئێفیسیێنتی AR(1) یان مۆدێلی OU؛ ئەگەر نیوەتەمەن لە ئاسۆی تۆ درێژترە، مامەڵەکە بە کردەوە دەبێتە ڕەوت.",
+      "تێچووی هەڵگرتن کەم بکەرەوە: جیاوازی ڕێژەی سوودی دوو بانکی ناوەندی ڕۆژانە لە حیسابی پێگە کەم یان بۆی زیاد دەکرێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: EUR/GBP بە داتای ٢٢ی کانوونی یەکەم",
+     "t": [
+      "هەنگاوی ١، نرخی خاچ: ١.٠٦٩ دابەش بە ١.٢٧٨٦ یەکسانە بە ٠.٨٣٦١.",
+      "هەنگاوی ٢، هێمنی ڕێژەیی: لە ساڵێکدا EUR/USD گۆڕانی -٩.١٤٪ و GBP/USD گۆڕانی -٥.١٨٪یان هەبووە؛ گۆڕانی زەمینی EUR/GBP یەکسانە بە -٤.١٨٪. لە مانگێکدا، ژمارەکانی -٢.٢٨ و -٢.٢٪ دەگەنە گۆڕانی زەمینی نزیکەی -٠.٠٨٪ لە نرخی خاچدا؛ واتە زۆربەی جووڵەی مانگانە دۆلاری بووە.",
+      "هەنگاوی ٣، نمرەی لادان: بە تێکڕای گریمانەیی ٠.٨٤٥٠ و لادانی پێوانەیی گریمانەیی ٠.٠٠٦٠، دووری یەکسانە بە -٠.٠٠٨٩ و نمرەی لادان -١.٤٨ە.",
+      "هەنگاوی ٤، گەڕانەوەی چاوەڕوانکراو: لادان ١.٠٦٪ی نرخە. ئەگەر نیوەتەمەنی گریمانەیی ٦٠ ڕۆژ بێت، لەم ماوەیەدا نیوەی، واتە ٠.٥٣٪، دەگەڕێتەوە.",
+      "هەنگاوی ٥، تێچووی هەڵگرتن: پێگەی کڕینی EUR/GBP واتە هەڵگرتنی یۆرۆ بە ڕێژەی ٢.٧٥ و قەرزکردنی پاوەند بە ڕێژەی ٤٪؛ جیاوازی ١.٢٥ یەکەی سەدییە لە ساڵێکدا و بۆ ٦٠ ڕۆژ ٠.٢٠٥٥٪ تێچووی هەیە. قازانجی پوختەی چاوەڕوانکراو ٠.٣٢٤٥٪، واتە نزیکەی ٦١٪ی گەڕانەوەی ناپوختەیە.",
+      "هەنگاوی ٦، بەراورد لەگەڵ بنەما: بە توانەوەی ١٥٪ لە ساڵێکدا، دوای چوار ساڵ ٠.٥٢٢ لە لادانی PPP دەمێنێتەوە؛ گونجاو لەگەڵ نیوەتەمەنی سێ بۆ پێنج ساڵەی ڕۆگۆف. کەواتە نیوەتەمەنی ٦٠ ڕۆژەی گریمانەیی ئێمە تەنها لەو کاتەدا واتای هەیە کە لە داتای ڕۆژانەدا پشتڕاست بکرێتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "شکستی ڕژێم: پەیوەندییەک کە ساڵانێک پایەدار بووە، بە بڕیارێکی سیاسەتی لەناو دەچێت. لابردنی بنمیچی فرەنکی سویسری لە ١٥ی کانوونی دووەمی ٢٠١٥ تەواو چاوەڕواننەکراو بوو و مامەڵەکارانی ئەلگۆریتمی نەختینەییان لە جووتە فرەنکەکان دەرکرد.",
+      "جیاوازی سیاسەتی دراویی: کاتێک بانکی ناوەندییەک ڕێژە بەرز دەکاتەوە و ئەوی دیکە دەیگرێت، تێکڕای مێژوویی ڕەنگە ئیتر تێکڕای داهاتوو نەبێت؛ نمرەی لادانی گەورە لەم حاڵەتەدا دەکرێت دەستپێکی ڕەوت بێت، نەک دەرفەتی گەڕانەوە.",
+      "ستۆپ لۆسی کاتی و نرخی هەردوکیان پێویستن: ئەگەر نرخ دوای دوو هێندەی نیوەتەمەن نەگەڕایەوە، گریمانەی گەڕانەوەکە پێداچوونەوەی بۆ بکە. ئەم بابەتە فێرکارییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پەیوەندی پایەدار بە تاقیکردنەوەی هاوبەستەیی پشتڕاست بکەرەوە.",
+    "نیوەتەمەنی لادان بە AR(1) یان OU مەزەندە بکە.",
+    "جیاوازی ڕێژەی سوودی دوو بانکی ناوەندی لە حیساباتدا لەبەرچاو بگرە.",
+    "نمرەی لادان لە چەند پەنجەرەی کاتیدا بەراورد بکە.",
+    "خشتەی دانیشتنەکانی بانکە ناوەندییەکان پێش چوونەژوورەوە بپشکنە."
+   ],
+   "mistakes": [
+    "یەکخستنی نیوەتەمەنی بنەڕەتی چەند ساڵە لەگەڵ ئاسۆی مامەڵەی چەند ڕۆژە.",
+    "پشتگوێخستنی تێچووی هەڵگرتن لە پێگە چەند هەفتەییەکاندا.",
+    "گریمانەی جێگیر مانەوەی تێکڕا دوای گۆڕانی سیاسەتی دراویی.",
+    "بەرزکردنەوەی قەبارە دوای هەر جووڵەیەکی پێچەوانە، بەبێ ئەوەی بنمیچی مەترسی دیاریکرابێت."
+   ],
+   "terms": [
+    [
+     "Mean Reversion",
+     "ئاراستەی زنجیرەیەک بۆ گەڕانەوە بۆ تێکڕای درێژخایەنی خۆی دوای لادان."
+    ],
+    [
+     "Half-Life",
+     "ماوەی پێویست بۆ ئەوەی نیوەی لادان لە تێکڕا قەرەبوو بکرێتەوە."
+    ],
+    [
+     "Cointegration",
+     "بوونی تێکەڵەی هێڵیی پایەدار لەنێوان دوو یان چەند زنجیرەی ناپایەدار."
+    ],
+    [
+     "Carry",
+     "قازانج یان تێچووی بەرهاتوو لە جیاوازی ڕێژەی سوودی دوو دراو لە درێژایی هەڵگرتنی پێگە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2149,5 +2327,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:05:56+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:06:04+00:00"
+  }
  }
 }

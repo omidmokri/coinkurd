@@ -405,6 +405,178 @@
      "رد قیمت درخواستی مشتری و پیشنهاد قیمت تازه هنگام اجرا."
     ]
    ]
+  },
+  "en": {
+   "title": "Broker A-Book and B-Book Models: Conflict of Interest, Requotes, and Execution Quality",
+   "dek": "Understand how a forex broker generates revenue in A-Book and B-Book models, where conflicts of interest arise, how Requotes and Last Look affect the actual cost of trading, and how these costs can be quantified based on today's EUR/USD rate.",
+   "sections": [
+    {
+     "h": "Context: Strong Dollar and the Exit of Brokers from the Retail Market",
+     "t": [
+      "EUR/USD closed at 1.069 in the site data on December 22, 2026; a 2.28% decline in one month and a 9.14% decline in one year. It was previously reported on December 11 that this currency pair was on track for its seventh consecutive week of decline and losses in 13 of the last 14 weeks. According to the CFTC report, the net speculative position in the Euro was negative 75.8 thousand contracts, and the Dollar Index stood at 106.16; USD/JPY also closed at 161.684.",
+      "Long and one-sided trends are a serious test for brokers who stand on the opposite side of the client. Meanwhile, in the UK, eight CFD brokers applied to surrender their licenses in 2026, only four of which are ending retail business; the regulator announced in September that 21 CFD firms had closed since 2025."
+     ]
+    },
+    {
+     "h": "Concept: Broker or Counterparty?",
+     "t": [
+      "In the A-Book model, the broker operates on an agency basis and acts as an intermediary between the client and the interbank market; their revenue comes from the added spread and commission, and they have no direct interest in the client's profit or loss. In the B-Book model, the broker is a market maker and acts as the counterparty to the client's trade; the client's loss is the broker's profit.",
+      "Most brokers operate as hybrids: they hedge flows they do not wish to B-Book and internalize the rest. The conflict of interest becomes serious when the choice between these two paths depends on the client's potential profit or loss. Data from European regulators showed that 74% to 89% of retail CFD accounts typically lose money; meaning in the B-Book model, a large portion of client deposits becomes potential revenue for the broker.",
+      "A Requote means rejecting the requested price and offering a new price; Last Look is a process in which a liquidity provider decides whether to accept or reject an order after receiving it. If rejection occurs only when the price has moved in the client's favor, the design is \"asymmetric,\" and the client pays the cost.",
+      "“In the coming decade, traders' behavioral data may become more valuable than price data; whoever doesn't know their own behavior patterns gives them to others for free.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Empirical Research: Last Look, Spread, and Leverage",
+     "t": [
+      "Oomen (2017) in Quantitative Finance compared symmetric and asymmetric Last Look designs and showed that the choice of design and trading protocol determines the level of execution risk, and the trader's execution risk and cost are influenced by the Last Look logic.",
+      "Cartia, Jaimungal, and Walton showed in a model that a risk-neutral broker sets the spread in such a way that losses caused by latency arbitrageurs are compensated by other traders; the ability to reject losing trades reduces this loss and decreases the quoted spread in a single market, but when one market has Last Look and another does not, the market with Last Look may quote a larger spread.",
+      "Heimer and Imas (2022) in the Review of Financial Studies showed that regulations limiting retail trader leverage improve trading performance, enhance market timing, and reduce the Disposition Effect. Europe also imposed a leverage cap of 30:1 for major currency pairs, mandatory closing at 50% of the minimum margin, and negative balance protection."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Measuring Broker Execution Quality",
+     "t": [
+      "Record the ratio of rejected or Requoted orders separately for price movements in your favor and against you; asymmetry is a sign of an asymmetric Last Look.",
+      "Compare positive and negative slippage; in fair execution, both directions are observed.",
+      "Measure the quoted spread against the effective spread (execution price minus mid-price), especially during the release of important data.",
+      "Check the execution model disclosure, the share of losing accounts, and the license type from the regulator's website, not just from the broker's advertisements."
+     ]
+    },
+    {
+     "h": "Example on today's data: One lot of EUR/USD with 30:1 leverage",
+     "t": [
+      "Step 1, Notional Value and Margin: A hypothetical standard lot of 100,000 Euros at a rate of 1.069 equals 106,900 USD. With a leverage cap of 30:1, the required margin is approximately 3,563.33 USD.",
+      "Step 2, Margin Call Distance: The 50% rule means that when the loss reaches approximately 1,781.67 USD, the position is closed; this loss is equivalent to a movement of 0.0178 in the rate or about 178 pips, and for a long position, it gives a rate of about 1.0512. Assuming the account has no other balance besides this margin.",
+      "Step 3, Hidden Cost of Requotes and Slippage: If the average hypothetical negative slippage is 0.3 pips per trade, it is a 3 USD cost on one lot; with 20 hypothetical trades per month, it is 60 USD, meaning about 1.68% of the margin per month, without being seen in the quoted spread.",
+      "Step 4, Conflict of Interest in Numbers: If the median of the 74% to 89% range, i.e., 81.5%, of accounts are losing, in a full B-Book, the broker is the winning party in about 81.5% of accounts; this number is the European average and varies for each broker."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "B-Book is not fraud in itself and market making is legitimate; the danger lies in lack of transparency, asymmetric Last Look, and price manipulation. Some liquidity providers also do not disclose their B-Book model.",
+      "High leverage shortens the margin call distance; in a one-sided trend like the one-year decline of the Euro, a few weeks of movement is enough to lose the margin. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Ask about the broker's execution model (A-Book, B-Book, or hybrid) from their official documents.",
+    "Record and compare the Requote and slippage ratio in both price directions.",
+    "Compare the effective spread during news hours with quiet hours.",
+    "Check the broker's license and status on the regulator's website.",
+    "Calculate the margin call distance in pips before entering."
+   ],
+   "mistakes": [
+    "Equating the quoted spread with the actual cost of execution.",
+    "Accepting frequent Requotes as \"normal market conditions\" without statistical recording.",
+    "Choosing a broker solely based on higher leverage.",
+    "Assuming that every \"ECN\" broker actually sends all flow to the market."
+   ],
+   "terms": [
+    [
+     "A-Book",
+     "Agency model where the broker transfers the order to the market or a liquidity provider."
+    ],
+    [
+     "B-Book",
+     "Market making model where the broker becomes the counterparty to the client's trade."
+    ],
+    [
+     "Last Look",
+     "The opportunity that a liquidity provider has to accept or reject an order after receiving it."
+    ],
+    [
+     "Requote",
+     "Rejecting the client's requested price and offering a new price during execution."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلەکانی A-Book و B-Bookی برۆکەرەکان: ناکۆکی بەرژەوەندی، Requote و کوالێتیی جێبەجێکردن",
+   "dek": "تێبگە لەوەی برۆکەری فارێکس لە مۆدێلی A-Book و B-Book چۆن داهات دروست دەکات، ناکۆکی بەرژەوەندی لە کوێوە دێت، Requote و Last Look چ کاریگەرییەکیان لەسەر تێچووی ڕاستەقینەی مامەڵە هەیە و چۆن دەکرێت ئەم تێچووانە لەسەر نرخی ئەمڕۆی EUR/USD بە ژمارە دەرببڕدرێن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دۆلاری بەهێز و دەرچوونی برۆکەرەکان لە بازاڕی تاکەکەسی",
+     "t": [
+      "EUR/USD لە داتای سایتەکەدا لە ٢٢ی کانوونی یەکەمی ٢٠٢٦ لەسەر ١.٠٦٩ داخرا؛ ٢.٢٨٪ دابەزین لە یەک مانگدا و ٩.١٤٪ دابەزین لە یەک ساڵدا. پێشتر لە ١١ی کانوونی یەکەم ڕاپۆرت کرابوو کە ئەم جووتە دراوە لەسەر ڕێڕەوی حەوتەم هەفتەی یەک لەدوای یەکی دابەزین و زیان لە ١٣ هەفتە لە ١٤ هەفتەی ڕابردوودا بووە. پۆزیشنی پوختی سپێکولاتۆرەکان (سفتەبازان) لە یۆرۆ بەپێی ڕاپۆرتی CFTC بریتی بوو لە نێگەتیڤ ٧٥.٨ هەزار گرێبەست و شاخصی دۆلار لەسەر ١٠٦.١٦ وەستا؛ USD/JPYیش لەسەر ١٦١.٦٨٤ داخرا.",
+      "ڕەوتە درێژخایەن و یەک ئاڕاستەییەکان بۆ ئەو برۆکەرانەی کە بەرامبەری کڕیار دەوەستن تاقیکردنەوەیەکی جدییە. هاوکات، لە بەریتانیا هەشت برۆکەری CFD لە ٢٠٢٦ داوایان بۆ وازهێنان لە مۆڵەتەکەیان پێشکەش کردووە کە تەنها چوار دانەیان کۆتایی بە کاری تاکەکەسی دەهێنن؛ دەزگای چاودێر لە ئەیلوولدا ڕایگەیاندبوو ٢١ کۆمپانیای CFD لە ٢٠٢٥ داخراون."
+     ]
+    },
+    {
+     "h": "چەمک: بریکار یان لایەنی مامەڵە؟",
+     "t": [
+      "لە مۆدێلی A-Bookدا برۆکەر لەسەر بنەمای بریکاری (Agency) کار دەکات و لە نێوان کڕیار و بازاڕی نێوان بانکەکاندا وەسیتە؛ داهاتەکەی لە سپرێدی زیادکراو و کۆمیسیۆنە و هیچ قازانج یان زیانێکی ڕاستەوخۆی لە کڕیارەوە نییە. لە مۆدێلی B-Bookدا برۆکەر بازاڕسازە و دەبێتە لایەنی بەرامبەری مامەڵەی کڕیار؛ زیانی کڕیار قازانجی برۆکەرە.",
+      "زۆربەی برۆکەرەکان بە شێوەی تێکەڵ (Hybrid) کار دەکەن: ئەو جەریانانەی نایانەوێت B-Book بکەن، دەیپۆشن و ئەوانی دیکە ناوخۆیی دەکەن. ناکۆکی بەرژەوەندی کاتێک جدی دەبێت کە هەڵبژاردنی ئەم دوو ڕێڕەوە بە قازانج و زیانی ئەگەریی کڕیارەوە بەند بێت. داتاکانی چاودێرانی ئەورووپی نیشانی دا ٧٤ بۆ ٨٩٪ی هەژمارە تاکەکەسییەکانی CFD بەزۆری زیان دەکەن؛ واتە لە مۆدێلی B-Bookدا بەشێکی گەورەی سپاردەی کڕیاران دەبێتە داهاتی ئەگەریی برۆکەر.",
+      "Requote واتە ڕەتکردنەوەی نرخی داواکراو و پێشنیارکردنی نرخی نوێ؛ Last Look پرۆسەیەکە کە تێیدا دابینکەری نەقدینگی دوای وەرگرتنی فەرمانەکە بڕیار دەدات قبووڵی بکات یان ڕەتی بکاتەوە. ئەگەر ڕەتکردنەوە تەنها کاتێک ڕوو بدات کە نرخ بەرەو قازانجی کڕیار جووڵاوە، دیزاینەکە «نایەکسان»ە و کڕیار تێچووەکەی دەدات.",
+      "«لەوانەیە لە دەیەی داهاتوودا داتای ڕەفتاری تریدەرەکان لە داتای نرخ بەنرختر بێت؛ ئەوەی شێوازی ڕەفتاری خۆی نەناسێت، بە خۆڕایی وەک دیاری پێشکەشی کەسانی تری دەکات.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "توێژینەوە ئەزموونییەکان: Last Look، سپرێد و ئەستۆ (Leverage)",
+     "t": [
+      "ئۆمێن (٢٠١٧) لە Quantitative Finance دیزاینە یەکسان و نایەکسانەکانی Last Lookی بەراورد کرد و نیشانی دا هەڵبژاردنی دیزاین و پرۆتۆکۆڵی مامەڵەکردن ڕێژەی مەترسیی جێبەجێکردن دیاری دەکات و مەترسیی جێبەجێکردن و تێچووی مامەڵەکار لە لۆژیکی Last Look کاریگەری وەردەگرێت.",
+      "کارتیا، جایمونگال و واڵتۆن لە مۆدێلێکدا نیشانیان دا برۆکەر مەترسی-بێلایەن سپرێد بە جۆرێک دیاری دەکات کە زیانی ناشی لە ئاربیتراژگەرانی دواکەوتوو لە مامەڵەکارانی دیکە قەرەبوو بکرێتەوە؛ توانای ڕەتکردنەوەی مامەڵە زیانبەخشەکان ئەم زیانە کەم دەکاتەوە و لە بازاڕێکی تاکدا سپرێدی ڕاگەیەندراو کەم دەکاتەوە، بەڵام کاتێک بازاڕێک Last Lookی هەیە و ئەوی دیکە نییەتی، ڕەنگە بازاڕی خاوەن Last Look سپرێدێکی گەورەتری ڕاگەیاندبێت.",
+      "هایمەر و ئایماس (٢٠٢٢) لە Review of Financial Studies نیشانیان دا ئەو ڕێسایانەی ئەستۆی مامەڵەکارانی تاکەکەسی سنووردار دەکەن، ئەنجامی مامەڵەکردن باشتر دەکات، کاتکردنی بازاڕ باشتر دەکات و کاریگەریی ئارەزوومەندانە (Disposition Effect) کەمتر دەکات. ئەورووپاش سەقفی ئەستۆی ٣٠ بە ١ بۆ جووتە دراوە سەرەکییەکان، داخستنی زۆرەملێ لە ٥٠٪ی کەمترین پارەی گەرەنتی و پشتیوانی لە باڵانسی نێگەتیڤی دانا."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێوانی کوالێتیی جێبەجێکردنی برۆکەر",
+     "t": [
+      "ڕێژەی فەرمانە ڕەتکراوەکان یان Requote کراوەکان بە جیا بۆ جووڵەی نرخ بەرەو قازانج و بەرەو زیانی خۆتان تۆمار بکەن؛ نایەکسانی نیشانەی Last Lookی نایەکسانە.",
+      "خلیسکانی نرخ (Slippage)ی ئەرێنی و نێگەتیڤ بەراورد بکەن؛ لە جێبەجێکردنی دادپەروەرانەدا هەردوو ئاڕاستەکە دەبینرێن.",
+      "سپرێدی ڕاگەیەندراو لەگەڵ سپرێدی کاریگەر (نرخی جێبەجێکردن کەمکردنەوەی نرخی ناوەندی) بەراورد بکەن، بەتایبەت لە کاتی بڵاوبوونەوەی داتای گرنگ.",
+      "ئاشکراکردنی مۆدێلی جێبەجێکردن، پشکی هەژمارە زیانبەخشەکان و جۆری مۆڵەت لە وێبسایتی چاودێرەوە بپشکنن، نەک تەنها لە ڕیکلامی برۆکەرەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: یەک لۆتی EUR/USD بە ئەستۆی ٣٠ بە ١",
+     "t": [
+      "هەنگاوی ١، بەهای ئەسمی و پارەی گەرەنتی: یەک لۆتی ستانداردی گریمانەیی ١٠٠٠٠٠ یۆرۆ بە نرخی ١.٠٦٩ دەکاتە ١٠٦٩٠٠ دۆلار. بە سەقفی ئەستۆی ٣٠ بە ١، پارەی گەرەنتی پێویست نزیکەی ٣٥٦٣.٣٣ دۆلارە.",
+      "هەنگاوی ٢، مەودای داخستنی زۆرەملێ: یاسای ٥٠٪ واتە کاتێک زیان دەگاتە نزیکەی ١٧٨١.٦٧ دۆلار پۆزیشنەکە دادەخرێت؛ ئەم زیانە هاوتای جووڵەی ٠.٠١٧٨ لە نرخ یان نزیکەی ١٧٨ پیپە و بۆ پۆزیشنی کڕین، نرخ نزیکەی ١.٠٥١٢ دەدات. بە گریمانەی ئەوەی هەژمارەکە جگە لەم پارە گەرەنتییە باڵانسێکی دیکەی نەبێت.",
+      "هەنگاوی ٣، تێچووی شاراوەی Requote و خلیسکان: ئەگەر تێکڕای خلیسکانە نێگەتیڤە گریمانەیییەکە ٠.٣ پیپ بێت لە هەر مامەڵەیەکدا، لەسەر یەک لۆت ٣ دۆلار تێچووە؛ بە ٢٠ مامەڵەی گریمانەیی لە مانگێکدا ٦٠ دۆلار، واتە نزیکەی ١.٦٨٪ی پارەی گەرەنتی لە هەر مانگێکدا، بەبێ ئەوەی لە سپرێدی ڕاگەیەندراودا ببینرێت.",
+      "هەنگاوی ٤، ناکۆکی بەرژەوەندی لە ژمارەدا: ئەگەر ناوەندی مەودای ٧٤ بۆ ٨٩٪، واتە ٨١.٥٪، هەژمارەکان زیانبەخش بن، لە B-Bookی تەواودا برۆکەر لە نزیکەی ٨١.٥٪ی هەژمارەکاندا لایەنی براوەیە؛ ئەم ژمارەیە ناوەندی ئەورووپییە و بۆ هەر برۆکەرێک جیاوازە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "B-Book بە خۆی ساختەکاری نییە و بازاڕسازی شەرعییە؛ مەترسییەکە لە نەبوونی شەفافیەت، Last Lookی نایەکسان و دەستکاریکردنی نرخە. هەندێک دابینکەری نەقدینگی مۆدێلی B-Bookی خۆیان ئاشکرا ناکەن.",
+      "ئەستۆی بەرز مەودای داخستنی زۆرەملێ کورت دەکاتەوە؛ لە ڕەوتێکی یەک ئاڕاستەدا وەک دابەزینی ساڵانەی یۆرۆ، چەند هەفتە جووڵە بەسە بۆ ئەوەی پارەی گەرەنتی لەدەست بچێت. ئەم بابەتە فێرکارییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "مۆدێلی جێبەجێکردنی برۆکەر (A-Book، B-Book یان تێکەڵ) لە بەڵگەنامە فەرمییەکانی بپرسە.",
+    "ڕێژەی Requote و خلیسکان لە هەردوو ئاڕاستەی نرخدا تۆمار و بەراورد بکە.",
+    "سپرێدی کاریگەر لە کاتژمێرە هەواڵییەکاندا لەگەڵ کاتژمێرە ئارامەکاندا بەراورد بکە.",
+    "مۆڵەت و دۆخی برۆکەر لە وێبسایتی دەزگای چاودێردا بپشکنە.",
+    "مەودای داخستنی زۆرەملێ پێش چوونەژوورەوە بە پیپ حیساب بکە."
+   ],
+   "mistakes": [
+    "بە یەک زانینی سپرێدی ڕاگەیەندراو لەگەڵ تێچووی ڕاستەقینەی جێبەجێکردن.",
+    "قبووڵکردنی Requoteی دووبارە وەک «دۆخی ئاسایی بازاڕ» بەبێ تۆمارکردنی ئاماری.",
+    "هەڵبژاردنی برۆکەر تەنها لەسەر بنەمای ئەستۆی زیاتر.",
+    "گریمانەی ئەوەی هەر برۆکەرێکی «ECN» لە کرداردا هەموو جەریانەکە دەنێرێتە بازاڕ."
+   ],
+   "terms": [
+    [
+     "A-Book",
+     "مۆدێلی بریکاری کە برۆکەر فەرمانەکە دەگوازێتەوە بۆ بازاڕ یان دابینکەری نەقدینگی."
+    ],
+    [
+     "B-Book",
+     "مۆدێلی بازاڕسازی کە برۆکەر دەبێتە لایەنی بەرامبەری مامەڵەی کڕیار."
+    ],
+    [
+     "Last Look",
+     "دەرفەتێک کە دابینکەری نەقدینگی دوای وەرگرتنی فەرمانەکە بۆ قبووڵکردن یان ڕەتکردنەوەی هەیەتی."
+    ],
+    [
+     "Requote",
+     "ڕەتکردنەوەی نرخی داواکراوی کڕیار و پێشنیارکردنی نرخی نوێ لە کاتی جێبەجێکردندا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2123,5 +2295,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:57+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:02+00:00"
+  }
  }
 }

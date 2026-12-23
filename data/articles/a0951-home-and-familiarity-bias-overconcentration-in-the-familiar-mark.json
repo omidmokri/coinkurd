@@ -374,6 +374,170 @@
      "پایبندی نامتناسب به گزینهٔ فعلی یا تصمیم قبلی."
     ]
    ]
+  },
+  "en": {
+   "title": "Home Bias and Familiarity: Overconcentration on Familiar Markets and Assets",
+   "dek": "Understand why investors allocate a large portion of their portfolios to familiar markets and companies, quantify this bias using the home bias index and country weights in the MSCI global index, and assess its cost using current data.",
+   "sections": [
+    {
+     "h": "Context: A $2 Trillion Influx Toward Large and Familiar Names",
+     "t": [
+      "In 2026, investors allocated approximately $2 trillion to U.S. exchange-traded funds, with equity funds accounting for roughly $1.3 trillion; for every $1 flowing into small-cap company funds, $41 went to large-cap companies. Technology funds also hit a record with approximately $91 billion.",
+      "These flows gravitated heavily toward the very market and names that the investor sees every day. Meanwhile, data shows a 1-year change of 8.48 percent for the S&P 500, 21.68 percent for the Nikkei 225, and 6.19 percent for Germany's DAX; meaning the familiar market was not necessarily the year's top-performing market.",
+      "In the MSCI ACWI IMI global index, the weight of the U.S. on June 30, 2026, was 62.7 percent, Japan's was 5.6 percent, and Germany's was 1.8 percent. These weights serve as the neutral benchmark against which home bias is measured."
+     ]
+    },
+    {
+     "h": "Concept: Home Bias, Familiarity Bias, and Status Quo",
+     "t": [
+      "\"Home Bias\" means that the weight of domestic assets in an investor's portfolio is systematically greater than that country's weight in the global market portfolio. \"Familiarity Bias\" is the more general version of this phenomenon: the preference for a company whose product we know, which is headquartered in our city, or which is our own employer.",
+      "Huberman showed that shareholders of each U.S. regional telephone company are more likely to live in that same service area, and that customers of that company prefer its stock to those of similar companies. He considered this behavior to be akin to household portfolio concentration, holding employer stock in a retirement account, and international home bias.",
+      "\"Status Quo Bias\" perpetuates this pattern: individuals disproportionately cling to their current option or prior decision, even in critical real-world decisions such as selecting a retirement plan."
+     ]
+    },
+    {
+     "h": "Research Evidence: From the Japanese Portfolio to Local Managers",
+     "t": [
+      "French and Poterba reported in their classic study that over 98 percent of Japanese investors' equity portfolios are domestic, concluding that this lack of diversification is the result of investor choice rather than institutional constraints.",
+      "Coval and Moskowitz showed that home bias is observed even within a single country: U.S. capital managers favor companies whose headquarters are close to them, particularly small and high-leverage companies. They attributed this to information asymmetry between local and non-local investors, meaning part of familiarity may represent a genuine informational advantage.",
+      "On the other hand, DeMiguel and colleagues found that out of 14 optimization models across seven datasets, none consistently outperformed the simple 1/N rule. The takeaway for home bias is that simple, disciplined diversification is generally more reliable than \"conscious selection\" among familiar assets."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Home Bias Index and Familiarity Test",
+     "t": [
+      "Define the home bias index as follows: one minus the ratio of \"the foreign share in your portfolio\" to \"the foreign share in the global index.\" A figure of zero means the portfolio is market-weight global, and a figure of one means the portfolio is entirely domestic. Take the global weight benchmark from the country composition of an index such as MSCI ACWI IMI.",
+      "Familiarity test for each asset: Is the reason for holding it the forecasting of cash flows and risk, or simply because you know its product? Flag assets whose sole justification is familiarity and calculate their combined weight separately.",
+      "“Behavioral economics taught us that humans are not always rational; the market teaches that knowing this is not enough. You need a plan for it.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Example Using Current Data: Measuring Home Bias with MSCI Weights",
+     "t": [
+      "Step 1: For a U.S. investor, the share of foreign markets in the global index is 37.3 percent. If their hypothetical portfolio consists of 90 percent U.S. equities and 10 percent foreign equities, the home bias index is 0.732.",
+      "Step 2: For a Japanese investor, the foreign share in the global index is 94.4 percent. Based on the finding by French and Poterba (domestic share exceeding 98 percent, hence foreign share below 2 percent), the home bias index exceeds 0.979.",
+      "Step 3, currency effect: The Nikkei rose by 21.68 percent over a one-year period, but the USD/JPY rose by 3.41 percent over the same timeframe (the yen weakened). The approximate dollar-denominated return of the Nikkei is 17.67 percent.",
+      "Step 4: A hypothetical 100 percent S&P 500 portfolio yielded 8.48 percent over one year. A hypothetical portfolio of 70 percent S&P 500 and 30 percent Nikkei (in dollar terms) would have yielded approximately 11.24 percent. The 2.76 percentage point difference should not be extrapolated to future years; the point is that home concentration ties the portfolio's outcome to the fate of a single market."
+     ]
+    },
+    {
+     "h": "Execution Risk and Pitfalls to Avoid",
+     "t": [
+      "Risk of over-correction: Escaping home bias should not be replaced by rushing into last year's top-performing market; the 21.68 percent one-year return of the Nikkei is itself a familiar, readily available piece of data that can generate a new bias.",
+      "Currency risk and cost: Part of home bias is rational; your liabilities and expenses are in domestic currency, and international diversification introduces currency risk, as seen in Step 3. Furthermore, per the finding of Coval and Moskowitz, part of familiarity may constitute an informational advantage; establish the boundary between \"information\" and \"feeling of familiarity\" through a written test.",
+      "Status quo bias causes the portfolio to remain unreviewed after the initial decision; set a fixed review date. This is educational content, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Compare each country's weight in your portfolio with its weight in a global index.",
+    "Calculate the portfolio's home bias index and log it annually.",
+    "Write down the justification for holding each asset independently of product familiarity.",
+    "Convert foreign returns into your reference currency and evaluate the currency effect separately.",
+    "Limit and monitor the share of employer stock or local company stock separately."
+   ],
+   "mistakes": [
+    "Equating product familiarity with an understanding of risk and the asset's value.",
+    "Replacing home bias with chasing the previous year's high-performing market.",
+    "Ignoring the currency effect when comparing market returns.",
+    "Remaining in the initial portfolio composition solely because changing it requires effort."
+   ],
+   "terms": [
+    [
+     "Home Bias",
+     "A higher weight of domestic assets in the portfolio relative to the country's weight in the global market portfolio."
+    ],
+    [
+     "Familiarity Bias",
+     "The tendency to invest in familiar companies and markets while disregarding the principles of portfolio theory."
+    ],
+    [
+     "Status Quo Bias",
+     "Disproportionate adherence to the current option or a prior decision."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "لاداریی ناوخۆیی و ئاشنایی: تەرکیزکردنی زیاد لە پێویست لەسەر بازاڕ و دارایی ئاشنا",
+   "dek": "تێبگە لەوەی بۆچی وەبەرھێنەران بەشێکی گەورەی پۆرتفۆلیۆکەیان دەسپێرن بە بازاڕ و کۆمپانیا ئاشناکان، ئەم لادارییە بە پێوەری لاداریی ناوخۆیی و کێشی وڵاتان لە پێنوێنی جیھانی MSCI بە ژمارە دەرببڕە و تێچووەکەی لەسەر داتای ئەمڕۆ ھەڵبسەنگێنە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: لافاوی 2 تریلیۆن دۆلاری بەرەو ناوە گەورە و ئاشناکان",
+     "t": [
+      "وەبەرھێنەران لە ساڵی 2026 نزیکەی 2 تریلیۆن دۆلاریان سپارد بە سندووقە مامەڵەپێکراوەکانی ئەمریکی؛ پشکی سندووقە پشکەکان نزیکەی 1.3 تریلیۆن دۆلار بوو و بەرامبەر بە ھەر 1 دۆلار چوونەژوورەوە بۆ سندووقی کۆمپانیا بچووکەکان، 41 دۆلار گەیشتە کۆمپانیا گەورەکان. سندووقەکانی تەکنەلۆژیاش بە نزیکەی 91 ملیار دۆلار ریکۆردیان تۆمار کرد.",
+      "ئەم رۆیشتنانە زیاتر بەرەو ھەمان بازاڕ و ھەمان ئەو ناوانە چوون کە وەبەرھێنەر ھەموو رۆژێک دەیانبینێت. لە ھەمان کاتدا، داتاکانی ماڵپەڕ گۆڕانی یەکساڵەی S&P 500 بە 8.48 لەسەد، نیکی 225 بە 21.68 لەسەد و DAXی ئەڵمانیا بە 6.19 لەسەد نیشان دەدات؛ واتە بازاڕی ئاشنا بە مەرج نییە بازاڕی پڕقازانجی ساڵ بووبێت.",
+      "لە پێنوێنی جیھانی MSCI ACWI IMI، کێشی ئەمریکا لە 30ی حوزەیرانی 2026 بەرامبەر بە 62.7 لەسەد، ژاپۆن 5.6 لەسەد و ئەڵمانیا 1.8 لەسەد بوو. ئەم کێشانە پێوەری بێلایەنین کە لاداریی ناوخۆیی بەرامبەری دەپێورێت."
+     ]
+    },
+    {
+     "h": "چەمک: لاداریی ناوخۆیی، لاداریی ئاشنایی و دۆخی ئێستا",
+     "t": [
+      "«لاداریی ناوخۆیی» (Home Bias) واتە کێشی داراییە ناوخۆییەکان لە پۆرتفۆلیۆی وەبەرھێنەردا بە شێوەیەکی سیستماتیک زیاتر بێت لە کێشی ئەو وڵاتە لە پۆرتفۆلیۆی بازاڕی جیھانیدا. «لاداریی ئاشنایی» (Familiarity Bias) وەشانی گشتیتری ھەمان دیاردەیە: پێشخستنی ئەو کۆمپانیایەی بەرھەمەکەی دەناسین، لە شارەکەی ئێمە جێگیرە یان کاربەدەستی خۆمانە.",
+      "ھوبەرمەن نیشانی دا پشکدارانی ھەر کۆمپانیایەکی ناوچەیی تەلەفۆنی ئەمریکا زیاتر لە ھەمان ناوچەی خزمەتگوزاریدا دەژین و کڕیارانی ئەو کۆمپانیایە، پشکی ھەمان کۆمپانیا لە پشکی کۆمپانیا ھاوشێوەکان پێش دەخەن. ئەو ئەم رەفتارەی بە خزم و کەسی تەرکیزکردنی پۆرتفۆلیۆی خێزانەکان، ھێشتنەوەی پشکی کاربەدەست لە ھەژماری خانەنشینی و لاداریی ناوخۆیی نێودەوڵەتی دانا.",
+      "«لاداریی دۆخی ئێستا» (Status Quo Bias) ئەم ئەڵگۆیە جێگیر دەکات: تاکەکان بە شێوەیەکی ناڕێژەیی پابەندی بژاردەی ئێستا یان بڕیاری پێشووی خۆیان دەمێننەوە، تەنانەت لە بڕیارە گرنگە راستەقینەکاندا وەک ھەڵبژاردنی پلانی خانەنشینی."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: لە پۆرتفۆلیۆی ژاپۆنییەوە تا بەڕێوەبەرە خۆجێییەکان",
+     "t": [
+      "فرێنچ و پۆتێربا لە توێژینەوە کلاسیکییەکەیاندا راپۆرتیان دا زیاتر لە 98 لەسەدی پۆرتفۆلیۆی پشکی وەبەرھێنەرانی ژاپۆنی ناوخۆییە و گەیشتنە ئەو ئەنجامەی ئەم کەمییەی جۆراوجۆرییە بەرھەمی ھەڵبژاردنی وەبەرھێنەرانە، نەک سنووردارکردنە دامەزراوەییەکان.",
+      "کۆوال و مۆسکۆویتز نیشانیان دا لاداریی ناوخۆیی تەنانەت لە ناو وڵاتێکیشدا دەبینرێت: بەڕێوەبەرانی سەرمایەی ئەمریکی ئەو کۆمپانیایانە پێش دەخەن کە ئۆفیسی ناوەندییان لە نزیکی ئەوانە، بەتایبەت کۆمپانیا بچووک و پڕقەرزەکان. ئەوان نەبوونی ھاوسەنگی زانیاری لە نێوان وەبەرھێنەری خۆجێیی و ناخۆجێیی بە روونکردنەوەیەکی ئەگەری دانا؛ واتە بەشێک لە ئاشنایی لەوانەیە سوودی زانیاریی راستەقینە بێت.",
+      "لە لایەکی ترەوە، دیمیگێل و ھاوکارانی دۆزییانەوە لە 14 مۆدێلی باشترکردن لە حەوت کۆمەڵە داتادا، ھیچیان بە شێوەیەکی جێگیر لە بنەمای سادەی 1/N باشتر نەبوون. پەیام بۆ لاداریی ناوخۆیی ئەوەیە کە جۆراوجۆریی سادە و رێکخراو بەزۆری لە «ھەڵبژاردنی ئاگایانە» لە نێوان داراییە ئاشناکاندا متمانەپێکراوترە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێنوێنی لاداریی ناوخۆیی و تاقیکردنەوەی ئاشنایی",
+     "t": [
+      "پێنوێنی لاداریی ناوخۆیی بەم شێوەیە پێناسە بکە: یەک کەمکردنەوەی رێژەی «پشکی دەرەکی لە پۆرتفۆلیۆکەت» بۆ «پشکی دەرەکی لە پێنوێنی جیھانی». ژمارە سفر واتە پۆرتفۆلیۆ ھاوکێشی بازاڕی جیھانییە و ژمارە یەک واتە پۆرتفۆلیۆ بەتەواوی ناوخۆییە. پێوەری کێشی جیھانی لە تێکەڵەی وڵاتی پێنوێنێک وەک MSCI ACWI IMI وەربگرە.",
+      "تاقیکردنەوەی ئاشنایی بۆ ھەر داراییەک: ئایا ھۆکاری ھێشتنەوەی، پێشبینیکردنی رۆیشتنی نەختینە و مەترسییە یان تەنھا ئەوەیە کە بەرھەمەکەی دەناسیت؟ ئەو داراییانەی کە تەنھا ھۆکارەکەیان ئاشناییە نیشانە بکە و کێشی کۆی گشتییان بە جیا حیساب بکە.",
+      "«ئابووریی ڕەفتاری فێری کردین کە مرۆڤ هەمیشە ژیر نییە؛ بازاڕ فێرمان دەکات کە زانینی ئەمەش بەس نییە، دەبێت پلانی بۆ دابنێیت.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پێوانی لاداریی ناوخۆیی بە کێشەکانی MSCI",
+     "t": [
+      "ھەنگاوی 1: بۆ وەبەرھێنەری ئەمریکی، پشکی بازاڕە دەرەکییەکان لە پێنوێنی جیھانیدا بەرامبەر بە 37.3 لەسەدە. ئەگەر پۆرتفۆلیۆی گریمانەیی ئەو 90 لەسەد پشکی ئەمریکا و 10 لەسەد دەرەکی بێت، پێنوێنی لاداریی ناوخۆیی دەبێتە 0.732.",
+      "ھەنگاوی 2: بۆ وەبەرھێنەری ژاپۆنی، پشکی دەرەکی لە پێنوێنی جیھانیدا 94.4 لەسەدە. بە دۆزینەوەکەی فرێنچ و پۆتێربا (پشکی ناوخۆیی زیاتر لە 98 لەسەد، کەواتە پشکی دەرەکی کەمتر لە 2 لەسەد)، پێنوێنی لاداریی ناوخۆیی زیاتر لە 0.979.",
+      "ھەنگاوی 3، کاریگەریی دراو: نیکی لە یەک ساڵدا 21.68 لەسەد بەرز بووەوە بەڵام دۆلار/یێن لە ھەمان ماوەدا 3.41 لەسەد گەشەی کرد (یێن لاوازتر بوو). قازانجی دۆلاریی نزیکەی نیکی بەرامبەر بە 17.67 لەسەدە.",
+      "ھەنگاوی 4: پۆرتفۆلیۆی گریمانەیی 100 لەسەد S&P 500 لە یەک ساڵدا 8.48 لەسەد قازانجی ھەبوو. پۆرتفۆلیۆی گریمانەیی 70 لەسەد S&P 500 و 30 لەسەد نیکی (بە دۆلار) نزیکەی 11.24 لەسەد قازانجی دەدا. جیاوازی 2.76 یەکەی لەسەدی نابێت بۆ ساڵانی داھاتوو گشتگیر بکرێت؛ خاڵەکە ئەوەیە کە تەرکیزی ناوخۆیی، ئەنجامی پۆرتفۆلیۆ بە چارەنووسی بازاڕێکەوە دەبەستێتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو ھەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "مەترسیی چاکسازیی توندڕەو: ھەڵاتن لە لاداریی ناوخۆیی بە پەلاماردانی بازاڕی پڕقازانجی ساڵی رابردوو جێگەی نەگیرێتەوە؛ قازانجی یەکساڵەی 21.68 لەسەدی نیکی خۆی جۆرێک داتای ئاشنا و بەردەستە کە دەتوانێت لاداریی نوێ دروست بکات.",
+      "مەترسیی دراو و تێچوو: بەشێک لە لاداریی ناوخۆیی لۆژیکییە؛ قەرزەکان و تێچووەکانی تۆ بە دراوی ناوخۆییە و جۆراوجۆریی نێودەوڵەتی مەترسیی دراوی دەھێنێت، وەک ئەوەی لە ھەنگاوی 3دا بینیمان. ھەروەھا بەپێی دۆزینەوەکەی کۆوال و مۆسکۆویتز، بەشێک لە ئاشنایی لەوانەیە سوودی زانیاری بێت؛ سنووری «زانیاری» و «ھەستی ئاشنایی» بە تاقیکردنەوەی نووسراو دیاری بکە.",
+      "لاداریی دۆخی ئێستا دەبێتە ھۆی ئەوەی پۆرتفۆلیۆ دوای بڕیاری سەرەتایی پێداچوونەوەی بۆ نەکرێت؛ مێژووی پێداچوونەوەی جێگیر دیاری بکە. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "کێشی ھەر وڵاتێک لە پۆرتفۆلیۆی خۆتدا لەگەڵ کێشەکەی لە پێنوێنێکی جیھانیدا بەراورد بکە.",
+    "پێنوێنی لاداریی ناوخۆیی پۆرتفۆلیۆ حیساب بکە و ھەموو ساڵێک تۆماری بکە.",
+    "بۆ ھەر داراییەک ھۆکاری ھێشتنەوەکەی بە جیا لە ئاشنایی بە بەرھەم بنووسە.",
+    "قازانجی دەرەکی بۆ دراوی بنەمای خۆت بگۆڕە و کاریگەریی دراو بە جیا ببینە.",
+    "پشکی پشکی کاربەدەست یان کۆمپانیای ناوخۆیی بە جیا سنووردار و چاودێری بکە."
+   ],
+   "mistakes": [
+    "یەک زانینی ئاشنایی بە بەرھەم و ناسینی مەترسی و بەھای پشک.",
+    "جێگۆڕکێکردنی لاداریی ناوخۆیی بە بەدواداچوونی بازاڕی پڕقازانجی ساڵی پێشوو.",
+    "پشتگوێخستنی کاریگەریی دراو لە بەراوردکردنی قازانجی بازاڕەکان.",
+    "مانەوە لە تێکەڵەی سەرەتایی پۆرتفۆلیۆ تەنھا بەو ھۆکارەی کە گۆڕینی زەحمەتە."
+   ],
+   "terms": [
+    [
+     "Home Bias",
+     "کێشی زیاتری داراییە ناوخۆییەکان لە پۆرتفۆلیۆدا بەراورد بە کێشی وڵات لە پۆرتفۆلیۆی بازاڕی جیھانیدا."
+    ],
+    [
+     "Familiarity Bias",
+     "ئارەزووی وەبەرھێنان لە کۆمپانیا و بازاڕە ئاشناکان بە پشتگوێخستنی بنەماکانی تیۆریی پۆرتفۆلیۆ."
+    ],
+    [
+     "Status Quo Bias",
+     "پابەندبوونی ناڕێژەیی بە بژاردەی ئێستا یان بڕیاری پێشوو."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2090,5 +2254,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:03:45+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:05:35+00:00"
+  }
  }
 }

@@ -345,6 +345,180 @@
      "قرارداد اختیار با سررسید در همان روز معاملاتی."
     ]
    ]
+  },
+  "en": {
+   "title": "The Put-to-Call Ratio as a Sentiment Indicator: Testing Return Predictability",
+   "dek": "Understand that the Put-to-Call ratio has two distinct meanings at the index and equity levels; by reviewing research evidence, an out-of-sample testing framework, and a step-by-step reading of daily Cboe statistics.",
+   "sections": [
+    {
+     "h": "Context: Hedges were liquidated and fear subsided",
+     "t": [
+      "In the week prior to December 14, the SPX index fell more than 3 percent, and the one-month option skew (25-delta ratio) moved from the 90th percentile to the 57th percentile; Cboe interpreted this as a sign of liquidating existing hedges during the sell-off. One week later, the S&P 500 closed at 7349.16 with a weekly gain of 5.22 percent, and the VIX reached 17.0.",
+      "Cboe's daily statistics for December 16 show the total market Put/Call ratio at 1.04, indices at 1.17, and equities at 0.69. The question of this article is simple: do these numbers say anything about future returns, or are they merely a snapshot of today's sentiment?"
+     ]
+    },
+    {
+     "h": "Concept: The Put/Call ratio, a fear thermometer or an information footprint",
+     "t": [
+      "The Put/Call ratio divides the volume (or open interest) of put options by call options. In traditional contrarian reading, a high ratio implies widespread collective fear and the potential for a price rebound; a low ratio implies excessive optimism.",
+      "However, the composition of this ratio matters. In index options, a large portion of put buying is institutional portfolio hedging, not directional betting; this is why the index ratio is structurally higher than that of equities. The second reading is the informational reading: Pan and Poteshman constructed the ratio using only trades from buyers opening new positions to isolate the footprint of informed traders.",
+      "“The crowd is not always wrong; it is just always late to realize it was right, and later still to realize it no longer is.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Contrarian prediction in indices, information in equities",
+     "t": [
+      "Simon and Wiggins in the Journal of Futures Markets (2001) tested the volatility index, the Put/Call ratio, and the TRIN index for 10-, 20-, and 30-day horizons from January 1989 to June 1999. These variables often had statistically and economically significant predictive power, and out-of-sample simulations showed that buying S&P futures during high fear improved returns and risk-adjusted returns.",
+      "Pan and Poteshman in the Review of Financial Studies (2006) showed at the equity level that stocks with a low ratio outperformed stocks with a high ratio by more than 40 basis points the following day and more than 1 percent the following week. The key point is the direction of this effect: here, a high ratio is bad news, not a contrarian opportunity; and its origin is the private information of option traders, not market inefficiency.",
+      "The broader sentiment literature also warns that the effect is not uniform. Baker and Wurgler showed that sentiment affects stocks more whose valuations are subjective and whose arbitrage is difficult; and Da, Engelberg, and Gao, with the FEARS index, found that fear measures mostly predict short-term reversals and temporary volatility spikes."
+     ]
+    },
+    {
+     "h": "Analytical framework: Testing predictive power before application",
+     "t": [
+      "Read the equity, index, and total ratios separately; the difference between them reflects user composition more than sentiment.",
+      "Consider the share of same-day expiration (0DTE) contracts: when about 64 percent of SPX option trades are of this type, the index ratio is more a reflection of intraday trading than long-term hedging.",
+      "Convert the raw ratio into a Z-score relative to its own moving average and treat only extreme values as signals.",
+      "Pre-determine the horizon and conduct the test out-of-sample; do not generalize the 1990s result to today's market structure without re-testing.",
+      "At the equity level, one can only approach the informational reading of Pan and Poteshman using data on buyers opening positions; total volume does not have this breakdown."
+     ]
+    },
+    {
+     "h": "Example using today's data: Reading the December 16 ratio",
+     "t": [
+      "Step 1, reconstructing the equity ratio: Equity put volume was 1,646,481 and call volume was 2,383,365 contracts; dividing these two gives 0.6908, which is consistent with the reported 0.69.",
+      "Step 2, structural distance: The index ratio is 1.17 and the equity ratio is 0.69; the index ratio is about 1.70 times the equity ratio. This gap is primarily structural and is not a signal of fear on its own.",
+      "Step 3, 0DTE effect: If about 64 percent of SPX option trades are same-day expiration, only about 36 percent belong to longer horizons; meaning the 1.22 ratio in SPX is largely constructed from intraday trades.",
+      "Step 4, hypothetical Z-score: If the 20-day average of the equity ratio is 0.60 and its standard deviation is 0.08 (hypothetical numbers), today's score is about 1.13; below the hypothetical threshold of 2 and therefore not in the extreme zone.",
+      "Step 5, research effect scale: A difference of more than 1 percent in one week between low-ratio and high-ratio stocks, against the 5.22 percent move of the S&P 500 in the recent week, is about 0.19 of it; the effect is real but smaller than market volatility, and only exploitable with precise data breakdown."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "There are two conflicting readings: in indices, a high ratio is often interpreted as contrarian; in equities, a high ratio of buyers opening positions has been associated with weaker returns. Confusing these two is the most common mistake. Also, liquidating hedges during a sell-off can move the ratio without a real change in sentiment.",
+      "The growth of 0DTE contracts and the entry of retail traders have changed the data structure compared to the research sample periods; historical results do not guarantee today's predictive power. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record and compare the equity, index, and total ratios separately.",
+    "Include the share of 0DTE contracts in interpreting the index ratio.",
+    "Convert the ratio to a Z-score relative to its own history.",
+    "Determine the prediction horizon and extreme threshold before testing.",
+    "Evaluate the result out-of-sample and with transaction costs."
+   ],
+   "mistakes": [
+    "Contrarian interpretation of the equity-to-equity ratio, while equity-level evidence shows the opposite direction.",
+    "Comparing the index ratio with the equity ratio as a sign of fear.",
+    "Using the raw ratio without normalization relative to history.",
+    "Generalizing 1990s results to a market whose expiration structure has changed."
+   ],
+   "terms": [
+    [
+     "Put/Call Ratio",
+     "The ratio of volume or open interest of put options to call options in a period."
+    ],
+    [
+     "Contrarian Indicator",
+     "A measure whose extreme values are interpreted as a contrarian to prevailing sentiment."
+    ],
+    [
+     "Open-Buy Volume",
+     "The volume of options that a buyer has traded to open a new position; the basis of the ratio in the Pan and Poteshman research."
+    ],
+    [
+     "0DTE",
+     "An option contract with an expiration on the same trading day."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ڕێژەی Put بۆ Call وەک پێوەرێکی هەست و سۆز: تاقیکردنەوەی هێزی پێشبینیکردنی گەڕانەوە",
+   "dek": "تێبگە کە ڕێژەی Put بۆ Call لە ئاستی پێوەر (Index) و پشکدا دوو واتای جیاوازی هەیە؛ بە پێداچوونەوە بە بەڵگە توێژینەوەییەکان، چوارچێوەی تاقیکردنەوەی دەرەکی (Out-of-sample) و خوێندنەوەی هەنگاو بە هەنگاوی ئامارە ڕۆژانەکانی Cboe.",
+   "sections": [
+    {
+     "h": "بستێنی بابەت: پۆشەرەکان (Hedges) نقد کران و ترس کەم بووەوە",
+     "t": [
+      "لە هەفتەی پێش ١٤ی کانوونی یەکەم، پێوەری SPX زیاتر لە ٣٪ دابەزی و چەماوەیی (Skew) یەک مانگەی بژاردەی کڕین و فرۆشتن (ڕێژەی ٢٥ دێڵتا) لە سەدەی ٩٠ گەیشتە سەدەی ٥٧؛ Cboe ئەمەی بە نیشانەی نقدکردنی پۆشەرە هەبووەکان لە کاتی فرۆشتندا زانی. هەفتەیەک دواتر، S&P 500 بە گەشەی هەفتانەی ٥.٢٢٪ لەسەر ٧٣٤٩.١٦ داخرا و VIX گەیشتە ١٧.٠.",
+      "ئامارە ڕۆژانەکانی Cboe بۆ ١٦ی کانوونی یەکەم ڕێژەی فرۆشتن بە کڕین (Put/Call)ی کۆی بازاڕ ١.٠٤، پێوەرەکان ١.١٧ و پشکەکان ٠.٦٩ نیشان دەدات. پرسیاری ئەم بابەتە سادەیە: ئایا ئەم ژمارانە دەربارەی گەڕانەوەی داهاتوو شتێک دەڵێن، یان تەنها وێنەی هەست و سۆزی ئەمڕۆن؟"
+     ]
+    },
+    {
+     "h": "چەمک: ڕێژەی Put/Call، گەرمپێوی ترس یان شوێنپێی زانیاری",
+     "t": [
+      "ڕێژەی Put/Call قەبارە (یان پێگەی کراوە)ی گرێبەستەکانی بژاردەی فرۆشتن دابەشی بژاردەی کڕین دەکات. لە خوێندنەوەی نەریتی و پێچەوانەدا (Contrarian)، ڕێژەی بەرز واتە ترسی بەکۆمەڵی بەربڵاو و ئەگەری گەڕانەوەی نرخ بۆ سەرەوە؛ ڕێژەی نزم واتە گەشبینی زۆر لە ڕادەبەدەر.",
+      "ئەدەبیاتی بەربڵاوترینی هەست و سۆزیش هۆشداری دەدات کە کاریگەرییەکە یەکسان نییە. Baker و Wurgler نیشانیان دا هەست و سۆز زیاتر کاریگەری لەسەر ئەو پشکانە دەکات کە نرخاندنیان زەینییە و ئاربیترێژیان ئەستەمە؛ و Da، Engelberg و Gao بە پێوەری FEARS بۆیان دەرکەوت پێوەرەکانی ترس زیاتر گەڕانەوە کورتخایەنەکان و بازدانی کاتی گۆڕانکاری پێشبینی دەکەن.",
+      "«جەماوەر هەمیشە هەڵە ناکات؛ تەنها هەمیشە درەنگ تێدەگات کە ڕاست بووە، و درەنگتریش تێدەگات کە ئیتر ڕاست نییە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: پێشبینیکردنی پێچەوانە لە پێوەردا، زانیاری لە پشکدا",
+     "t": [
+      "Simon و Wiggins لە Journal of Futures Markets (٢٠٠١) پێوەری گۆڕانکاری، ڕێژەی Put/Call و پێوەری TRIN-یان بۆ ئاسۆی ١٠، ٢٠ و ٣٠ ڕۆژە لە کانوونی دووەمی ١٩٨٩ تا حوزەیرانی ١٩٩٩ تاقی کردەوە. ئەم گۆڕاوانە زۆرجار هێزی پێشبینیکردنی واتاداری ئاماری و ئابوورییان هەبوو و شێوەکاری دەرەکی نیشانی دا کڕینی گرێبەستەکانی داهاتووی S&P لە کاتی ترسی بەرزدا گەڕانەوە و گەڕانەوەی ڕێکخراو بە مەترسی باشتر دەکرد.",
+      "Pan و Poteshman لە Review of Financial Studies (٢٠٠٦) لە ئاستی پشکدا نیشانیان دا پشکەکان بە ڕێژەی نزم، لە پشکەکان بە ڕێژەی بەرز زیاتر لە ٤٠ خاڵی بنەڕەتی لە ڕۆژی دواتر و زیاتر لە ١٪ لە هەفتەی دواتر باشتر کاریان کرد. خاڵی سەرەکی ئاراستەی ئەم کاریگەرییەیە: لێرەدا ڕێژەی بەرز هەواڵی خراپە، نەک دەرفەتی پێچەوانە؛ و سەرچاوەکەی زانیاری نائاشکرای مامەڵەکارانی بژاردەیە، نەک نەکاریگەری بازاڕ.",
+      "ئەدەبیاتی بەرفراوانتری هەست و سۆزیش هۆشداری دەدات کە کاریگەرییەکە یەکسان نییە. Baker و Wurgler نیشانیان دا کە هەست و سۆز زیاتر کاریگەری لەسەر ئەو پشکانە دادەنێت کە نرخاندنیان بابەتییە و ئاربیتراژکردنیان ئەستەمە؛ هەروەها Da، Engelberg و Gao بە بەکارهێنانی پێوەرەی FEARS بۆیان دەرکەوت کە پێوەرەکانی ترس زیاتر پێشبینی گەڕانەوە کورتخایەنەکان و هەڵکشانی کاتیی نائارامی (نۆسانی) دەکەن."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: تاقیکردنەوەی هێزی پێشبینیکردن پێش بەکارهێنان",
+     "t": [
+      "ڕێژەی پشک، پێوەر و کۆی گشتی بە جیا بخوێننەوە؛ جیاوازی نێوانیان زیاتر نیشاندەری تێکەڵەی بەکارهێنەرانە نەک هەست و سۆز.",
+      "پشکی گرێبەستەکانی کاتی تەواوبوون لە هەمان ڕۆژ (0DTE) لەبەرچاو بگرن: کاتێک نزیکەی ٦٤٪ی مامەڵەکانی بژاردەی SPX لەم جۆرەیە، ڕێژەی پێوەری زیاتر ڕەنگدانەوەی مامەڵەکانی ناو ڕۆژە نەک پۆشەری درێژخایەن.",
+      "ڕێژەی خاو بگۆڕن بۆ خاڵی ستاندارد (Z-Score) بەرامبەر بە تێکڕای جووڵاوی خۆی و تەنها بڕە سنوورییەکان بە نیشانە بزانن.",
+      "ئاسۆکە لە پێشەوە دیاری بکەن و تاقیکردنەوەکە بە شێوەی دەرەکی ئەنجام بدەن؛ ئەنجامی دەیەی ١٩٩٠ بەبێ تاقیکردنەوەی دووبارە بۆ پێکهاتەی ئەمڕۆی بازاڕ بەکار مەهێنن.",
+      "لە ئاستی پشکدا، تەنها بە داتای مامەڵەی کردنەوەی کڕیاران دەتوانرێت بە خوێندنەوەی زانیاریی Pan و Poteshman نزیک ببنەوە؛ قەبارەی گشتی ئەم جیاکردنەوەیەی نییە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: خوێندنەوەی ڕێژەی ١٦ی کانوونی یەکەم",
+     "t": [
+      "هەنگاوی ١، دووبارە دروستکردنەوەی ڕێژەی پشک: قەبارەی Putی پشک ١٦٤٦٤٨١ و قەبارەی Callی ٢٣٨٣٣٦٥ گرێبەست بوو؛ دابەشکردنی ئەم دووانە ٠.٦٩٠٨ دەدات کە لەگەڵ ٠.٦٩ی ڕاگەیەندراو هاوتایە.",
+      "هەنگاوی ٢، مەودای پێکهاتەیی: ڕێژەی پێوەرەکان ١.١٧ و ڕێژەی پشکەکان ٠.٦٩یە؛ ڕێژەی پێوەر نزیکەی ١.٧٠ هێندەی ڕێژەی پشکەکانە. ئەم کەلێنە بە پلەی یەکەم پێکهاتەییە و بە تەنها نیشانەی ترس نییە.",
+      "هەنگاوی ٣، کاریگەری 0DTE: ئەگەر نزیکەی ٦٤٪ی مامەڵەکانی بژاردەی SPX کاتی تەواوبوونیان هەمان ڕۆژ بێت، تەنها نزیکەی ٣٦٪ بۆ ئاسۆ درێژخایەنەکان دەگەڕێتەوە؛ واتە ڕێژەی ١.٢٢ لە SPX بە پلەی یەکەم لە مامەڵەکانی ناو ڕۆژ دروست دەبێت.",
+      "هەنگاوی ٤، خاڵی ستانداردی گریمانەیی: ئەگەر تێکڕای ٢٠ ڕۆژەی ڕێژەی پشک ٠.٦٠ و لادانی پێوانەییەکەی ٠.٠٨ بێت (ژمارەی گریمانەیی)، خاڵی ئەمڕۆ نزیکەی ١.١٣یە؛ لە خوار سنووری گریمانەیی ٢ و بۆیە ناوچەی سنووری نییە.",
+      "هەنگاوی ٥، پێوانەی کاریگەری توێژینەوەیی: جیاوازی زیاتر لە ١٪ لە هەفتەیەکدا لە نێوان پشکە ڕێژە نزم و ڕێژە بەرزەکان، بەرامبەر بە جووڵەی ٥.٢٢٪ی S&P 500 لە هەفتەی ڕابردوودا نزیکەی ٠.١٩ی ئەوەیە؛ کاریگەرییەکە ڕاستەقینەیە بەڵام بچووکترە لە گۆڕانکاری بازاڕ، و تەنها لە جیاکردنەوەی وردی داتادا بەکارهێنراوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور بکەویتەوە",
+     "t": [
+      "دوو خوێندنەوەی دژبەیەک هەیە: لە پێوەردا، ڕێژەی بەرز زۆرجار وەک پێچەوانە لێک دەدرێتەوە؛ لە پشکدا، ڕێژەی بەرزی مامەڵەی کردنەوەی کڕیاران لەگەڵ گەڕانەوەی لاوازتردا هاوڕێ بووە. تێکەڵکردنی ئەم دووانە، باوترین هەڵەیە. هەروەها نقدکردنی پۆشەرەکان لە کاتی فرۆشتندا دەتوانێت ڕێژەکە بەبێ گۆڕانی ڕاستەقینەی هەست و سۆز بجووڵێنێت.",
+      "گەشەی گرێبەستەکانی 0DTE و هاتنی مامەڵەکارانی تاکەکەسی، پێکهاتەی داتاکەی بەراورد بە سەردەمی نموونەی توێژینەوەکان گۆڕیوە؛ ئەنجامە مێژووییەکان زامنی هێزی پێشبینیکردنی ئەمڕۆ نین. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێژەی پشک، پێوەر و کۆی گشتی بە جیا تۆمار و بەراورد بکەن.",
+    "پشکی گرێبەستەکانی 0DTE لە لێکدانەوەی ڕێژەی پێوەریدا لەبەرچاو بگرن.",
+    "ڕێژەکە بگۆڕن بۆ خاڵی ستاندارد بەرامبەر بە مێژووی خۆی.",
+    "ئاسۆی پێشبینیکردن و سنووری سنووری پێش تاقیکردنەوە دیاری بکەن.",
+    "ئەنجامەکە بە شێوەی دەرەکی و بە تێچووی مامەڵە بپێون."
+   ],
+   "mistakes": [
+    "لێکدانەوەی پێچەوانەی ڕێژەی پشک-بە-پشک، لە کاتێکدا بەڵگەکانی ئاستی پشک ئاراستەی پێچەوانەیان هەیە.",
+    "بەراوردکردنی ڕێژەی پێوەر لەگەڵ ڕێژەی پشک وەک نیشانەی ترس.",
+    "بەکارهێنانی ڕێژەی خاو بەبێ ئاساییکردنەوە بەرامبەر بە مێژوو.",
+    "گشتاندنی ئەنجامەکانی دەیەی ١٩٩٠ بۆ بازاڕێک کە پێکهاتەی کاتی تەواوبوونەکەی گۆڕاوە."
+   ],
+   "terms": [
+    [
+     "Put/Call Ratio",
+     "ڕێژەی قەبارە یان پێگەی کراوەی بژاردەکانی فرۆشتن بۆ بژاردەکانی کڕین لە ماوەیەکدا."
+    ],
+    [
+     "Contrarian Indicator",
+     "پێوەرێک کە بڕە سنوورییەکانی وەک پێچەوانەی هەست و سۆزی زاڵ لێک دەدرێتەوە."
+    ],
+    [
+     "Open-Buy Volume",
+     "قەبارەی بژاردەکان کە کڕیار بۆ کردنەوەی پێگەی نوێ مامەڵەی کردووە؛ بنەمای ڕێژە لە توێژینەوەی Pan و Poteshman."
+    ],
+    [
+     "0DTE",
+     "گرێبەستی بژاردە بە کاتی تەواوبوون لە هەمان ڕۆژی مامەڵەدا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1522,5 +1696,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:04:06+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:04:13+00:00"
+  }
  }
 }

@@ -396,6 +396,180 @@
      "بازده اضافی مورد انتظار نگهداری یک پول فراتر از آنچه برابری بهره پیش‌بینی می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Analyzing Real Yield Behavior and Its Impact on Exchange Rate Overshooting",
+   "dek": "Understand why the real, not nominal, interest rate differential determines the deviation of the exchange rate from its long-term level in the Dornbusch model; and using this week's dollar, yen, and euro data, see where this framework works and where the Engel risk premium puzzle emerges.",
+   "sections": [
+    {
+     "h": "Context: Three Central Banks, Three Different Real Rates",
+     "t": [
+      "On December 9, the Federal Reserve raised the federal funds rate range to 4 to 4-1/4 percent, while annual U.S. inflation through November was 3.7 percent and core inflation was 2.9 percent. The 10-year TIPS real yield was 2.84 percent on December 18; with a nominal yield of 4.98 percent, breakeven inflation is approximately 2.14 percentage points.",
+      "On December 18, the Bank of Japan voted 7 to 2 to raise the rate from 1.25 to 1.50 percent, while Japan's core inflation in November was 2.6 percent. The European Central Bank raised the deposit rate from 2.50 to 2.75 percent, with eurozone inflation at 3.7 percent in November. According to site data, USD/JPY closed at 161.684 on December 22 with a one-year growth of 3.41 percent, EUR/USD at 1.069 with a one-year change of -9.14 percent, and the dollar index at 106.16 on December 21 with a one-year growth of 7.85 percent."
+     ]
+    },
+    {
+     "h": "Concept: Real Rate, Interest Parity, and Overshooting",
+     "t": [
+      "Real yield is the nominal rate minus expected inflation. In Uncovered Interest Parity (UIP), a country with a higher rate should expect its currency to depreciate by the same amount. If we extend this logic to the real rate, a currency with a higher real rate should trade above its long-term equilibrium level today so that the expected gradual depreciation compensates for the interest advantage.",
+      "Overshooting in the Dornbusch model stems from this difference in adjustment speed: asset and currency markets adjust quickly, while the goods market is slow. Thus, a monetary shock moves the exchange rate immediately beyond its long-term movement, and then a path of gradual reversal begins. The resulting rule of thumb is: the real exchange rate's deviation from the long-term level is approximately equal to the real rate differential multiplied by the expected duration of its persistence.",
+      "“Nominal profit in an inflationary economy is running on a treadmill: you sweat, the number on the screen goes up, but you haven't moved an inch.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: From Dornbusch to the Engel Puzzle",
+     "t": [
+      "Dornbusch in the Journal of Political Economy (1976) showed that the initial overshooting of the exchange rate results from the difference in market adjustment speeds; monetary expansion leads to an immediate depreciation of the national currency that is larger than the long-term depreciation because the asset market adjusts faster than the goods market.",
+      "Engel in the American Economic Review (2016) combined two puzzles: countries with high interest rates have high expected returns on short-term deposits, and simultaneously, the currencies of countries with high real rates are stronger than what the expected path of the real rate differential under UIP would explain. This means part of the observed overshooting is a risk premium, not just interest rate mathematics.",
+      "Fama (1984) had previously shown that most changes in forward exchange rates are changes in the risk premium, and this premium is negatively correlated with the expected spot rate component. Brunnermeier, Nagel, and Pedersen also showed that currency movement between high-interest and low-interest currencies has negative skewness, because the sudden unwinding of carry trades occurs during periods of risk-off sentiment and funding liquidity constraints."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Converting Real Rates to Theoretical Currency Deviation",
+     "t": [
+      "Calculate each country's short-term real rate: policy rate minus inflation, using a consistent inflation measure for both sides.",
+      "Multiply the real rate differential by its expected duration to obtain the theoretical deviation of the currency from its long-term level.",
+      "Compare the theoretical deviation with the actual movement; a significant surplus is a sign of a risk premium or capital flow, the same Engel puzzle.",
+      "Measure the reaction to the central bank's decision by its unexpected component, not the total rate change; the anticipated decision is mostly priced in beforehand.",
+      "Incorporate the negative skewness of high-interest currencies into position sizing."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Dollar-Yen vs. Euro-Dollar",
+     "t": [
+      "Step 1, U.S. real rate: The midpoint of the 4 to 4.25 percent range is 4.125; minus 3.7 percent inflation, the real rate is about 0.425 percent. Japan's real rate: 1.50 minus 2.6 is -1.1 percent. Differential: about 1.525 percentage points in favor of the dollar.",
+      "Step 2, theoretical deviation: If the market expects this differential to hypothetically persist for 2 years, the dollar should trade about 3.05 percent above its long-term level against the yen. The 3.41 percent one-year growth of USD/JPY is in this range.",
+      "Step 3, euro: The eurozone real rate is 2.75 minus 3.7, which is -0.95 percent, and the differential with the U.S. is 1.375 percentage points. With the same 2-year assumption, the theoretical deviation is 2.75 percent; but EUR/USD has moved -9.14 percent in one year, which is about 3.32 times what this rule explains. This surplus is where the Engel risk premium and capital flows enter.",
+      "Step 4, Bank of Japan shock: A 0.25 percentage point increase with the same 2-year assumption gives a theoretical 0.5 percent strengthening of the yen. The yen strengthened 0.5 percent at the moment of the announcement but gave back most of it and remained only 0.1 percent higher; meaning about 20 percent of the initial reaction remained, because the decision was in line with economists' expectations."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "The real rate calculated with past inflation is an imperfect substitute for expected inflation, and the choice of inflation measure (headline or core) shifts the result by several tens of basis points. The 2-year persistence assumption is also an assumption, and with any change in the expectation of the rate path, the theoretical deviation changes.",
+      "In dollar-yen, real rate logic is not the only market force: the sudden unwinding of carry trades can multiply the exchange rate movement several times beyond the theoretical deviation, and this risk is accompanied by negative skewness.",
+      "The rule of real rate differential multiplied by persistence is an educational approximation and does not create a price target. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have calculated the real rate of both countries using a consistent inflation measure.",
+    "I have explicitly stated the assumption for the persistence of the rate differential.",
+    "I have compared the actual currency movement with the theoretical deviation and isolated the surplus.",
+    "I have separated the unexpected part of the central bank's decision from the total rate change.",
+    "I have considered the risk of carry trade unwinding in position sizing."
+   ],
+   "mistakes": [
+    "Comparing nominal rates instead of real rates.",
+    "Expecting a full currency reaction to a decision that was already priced in.",
+    "Attributing the entire currency movement to the rate differential and ignoring the risk premium.",
+    "Assuming the duration of the rate differential is constant."
+   ],
+   "terms": [
+    [
+     "Real Yield",
+     "Nominal interest rate minus expected inflation; purchasing power yield."
+    ],
+    [
+     "Overshooting",
+     "The immediate movement of the exchange rate beyond the long-term equilibrium level following a shock, due to slower adjustment in the goods market."
+    ],
+    [
+     "Uncovered Interest Parity",
+     "The parity according to which the interest rate differential is compensated by the expected change in the exchange rate."
+    ],
+    [
+     "Currency Risk Premium",
+     "The expected excess return of holding a currency beyond what interest parity predicts."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکردنەوەی ڕەفتاری سوودی ڕاستەقینە و کاریگەرییەکەی لەسەر بەرزبوونەوەی لەڕادەبەدەری نرخی ئاڵوگۆڕی دراو",
+   "dek": "تێبگە کە بۆچی جیاوازیی سوودی ڕاستەقینە، نەک سوودی ناوەکی، لە مۆدێلی Dornbusch دیاری دەکات کە نرخی ئاڵوگۆڕی دراو چەند لە ئاستی درێژخایەنی خۆی دوور دەکەوێتەوە؛ لەگەڵ داتاکانی ئەم هەفتەیەی دۆلار، یەن و یۆرۆ ببینە کە ئەم چوارچێوەیە لە کوێدا کار دەکات و لە کوێدا مەتەڵی پاداشتی مەترسیی Engel دەردەکەوێت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: سێ بانکی ناوەندی، سێ سوودی ڕاستەقینەی جیاواز",
+     "t": [
+      "فیدراڵ ڕیزێڤ لە ٩ی کانوونی یەکەم مەودای سوودی فیدراڵی بۆ ٤ بۆ ٤-١/٤٪ بەرزکردەوە، لە کاتێکدا هەڵاوسانی ساڵانەی ئەمریکا تا مانگی تشرینی دووەم ٣.٧٪ و هەڵاوسانی بنەڕەتی ٢.٩٪ بوو. سوودی ڕاستەقینەی بۆندەکانی TIPSی دە ساڵە لە ١٨ی کانوونی یەکەم ٢.٨٤٪ بوو؛ لەگەڵ سوودی ناوەکیی ٤.٩٨٪، هەڵاوسانی یەکسانبوونی سەرەبەخۆ نزیکەی ٢.١٤ یەکەی سەدی دەبێت.",
+      "بانکی ژاپۆن لە ١٨ی کانوونی یەکەم بە دەنگی ٧ بەرامبەر ٢ سوودەکەی لە ١.٢٥ بۆ ١.٥٠٪ بەرزکردەوە، لە کاتێکدا هەڵاوسانی بنەڕەتیی ژاپۆن لە تشرینی دووەم ٢.٦٪ بوو. بانکی ناوەندیی ئەوروپا سوودی سپاردنی لە ٢.٥٠ بۆ ٢.٧٥٪ بەرزکردەوە، لەگەڵ هەڵاوسانی ٣.٧٪ی ناوچەی یۆرۆ لە تشرینی دووەم. بەپێی داتای ماڵپەڕەکە، USD/JPY لە ٢٢ی کانوونی یەکەم لەسەر ١٦١.٦٨٤ بە گەشەی ساڵانەی ٣.٤١٪، EUR/USD لەسەر ١.٠٦٩ بە گۆڕانی ساڵانەی -٩.١٤٪ و پێوەرەی دۆلار لە ٢١ی کانوونی یەکەم لەسەر ١٠٦.١٦ بە گەشەی ساڵانەی ٧.٨٥٪ داخرا."
+     ]
+    },
+    {
+     "h": "چەمک: سوودی ڕاستەقینە، یەکسانیی سوود و بازدانی لەڕادەبەدەر",
+     "t": [
+      "سوودی ڕاستەقینە (Real Yield) بریتییە لە سوودی ناوەکی کەمکردنەوەی هەڵاوسانی چاوەڕوانکراو. لە یەکسانیی سوودی داپۆشراونەکراو (UIP)دا، وڵاتێک کە سوودی بەرزتری هەیە دەبێت چاوەڕوانی ئەوە بکات کە دراوەکەی بە هەمان ڕێژە لاواز ببێتەوە. ئەگەر هەمان لۆژیک بۆ سوودی ڕاستەقینە بەکاربهێنین، ئەو دراوەی سوودی ڕاستەقینەی بەرزتری هەیە ئەمڕۆ دەبێت لە ئاستی هاوسەنگیی درێژخایەنی خۆی بەرزتر مامەڵەی پێوە بکرێت بۆ ئەوەی چاوەڕوانیی لاوازبوونەوەی هێواش، قەرەبووی سوودە زیادەکەی بکاتەوە.",
+      "بەرزبوونەوەی لەڕادەبەدەر (Overshooting) لە مۆدێلی Dornbuschدا لەم جیاوازییەی خێرایی ڕێکخستنەوە دێت: بازاڕەکانی سەرمایە و دراو بە خێرایی ڕێک دەخرێنەوە و بازاڕی کاڵا بە هێواشی. کەواتە شۆکێکی دراویی، نرخی ئاڵوگۆڕی دراو دەستبەجێ زیاتر لە جوڵەی درێژخایەنی خۆی دەجوڵێنێت و پاشان ڕێڕەوی گەڕانەوەی هێواش دەست پێ دەکات. بنەمای گشتیی ئەمەیە: دووریی نرخی ڕاستەقینەی دراو لە ئاستی درێژخایەن نزیکەی یەکسانە بە جیاوازیی سوودی ڕاستەقینە لێکدانی ماوەی چاوەڕوانکراوی مانەوەی.",
+      "«قازانجی ناوی لە ئابوورییەکی هەڵئاوساودا ڕاکردنە لەسەر ئامێری ڕاکردن: ئارەق دەڕێژیت، ژمارەی سەر شاشە بەرز دەبێتەوە، بەڵام لە جێی خۆت نەجووڵاویت.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: لە Dornbuschەوە بۆ مەتەڵی Engel",
+     "t": [
+      "Dornbusch لە Journal of Political Economy (١٩٧٦) نیشانی دا کە بازدانی سەرەتایی لەڕادەبەدەری نرخی ئاڵوگۆڕی دراو لە جیاوازیی خێرایی ڕێکخستنەوەی بازاڕەکانەوە دێت؛ فراوانبوونی دراویی دەبێتە هۆی دابەزینی دەستبەجێی بەهای دراوی نیشتمانی کە لە دابەزینی درێژخایەن گەورەترە، چونکە بازاڕی سەرمایە خێراتر لە بازاڕی کاڵا ڕێک دەخرێتەوە.",
+      "Engel لە American Economic Review (٢٠١٦) دوو مەتەڵی پێکەوە دانا: وڵاتانی خاوەن سوودی بەرز، سوودی چاوەڕوانکراوی بەرزیان لەسەر سپاردنە کورتخایەنەکان هەیە، و لە هەمان کاتدا دراوی وڵاتانی خاوەن سوودی ڕاستەقینەی بەرز، بەهێزترە لەوەی کە ڕێڕەوی چاوەڕوانکراوی جیاوازیی سوودی ڕاستەقینە لەژێر UIPدا بتوانێت ڕوونی بکاتەوە. واتە بەشێک لەو بەرزبوونەوەی لەڕادەبەدەرەی دەبینرێت، پاداشتی مەترسییە نەک تەنها بیرکاریی سوود.",
+      "Fama (١٩٨٤) پێشتر نیشانی دابوو کە زۆربەی گۆڕانکارییەکانی نرخی داهاتووی دراو، گۆڕانە لە پاداشتی مەترسیدا و ئەم پاداشتە لەگەڵ بەشی نرخی نەقدیی چاوەڕوانکراو پەیوەندیی نەرێنیی هەیە. Brunnermeier، Nagel و Pedersenیش نیشانیان دا کە جوڵەی دراو لە نێوان دراوە سوودبەرزەکان و سوودنزمەکاندا چەمانەوەی نەرێنیی هەیە، چونکە کردنەوەی لەناکاوی مامەڵە کری (Carry trades) لە سەردەمانی دابەزینی ئارەزووی مەترسی و نەختینەیی دارایی ڕوو دەدات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: گۆڕینی سوودی ڕاستەقینە بۆ دووریی تیۆریی دراو",
+     "t": [
+      "سوودی ڕاستەقینەی کورتخایەنی هەر وڵاتێک هەژمار بکە: سوودی سیاسەتی دراویی کەمکردنەوەی هەڵاوسان، بە پێوەرێکی هەڵاوسانی یەکسان بۆ هەردوو لا.",
+      "جیاوازیی سوودی ڕاستەقینە لە ماوەی چاوەڕوانکراوی مانەوەی لێک بدە تا دووریی تیۆریی دراو لە ئاستی درێژخایەن بەدەست بێت.",
+      "دووریی تیۆری لەگەڵ جوڵەی ڕاستەقینە بەراورد بکە؛ زیادەی بەرچاو نیشانەی پاداشتی مەترسی یان ڕۆیشتنی سەرمایەیە، هەمان مەتەڵی Engel.",
+      "کاردانەوە بەرامبەر بڕیاری بانکی ناوەندی بە بەشی چاوەڕواننەکراوی بپێوە، نەک بە کۆی گۆڕانی سوود؛ بڕیاری پێشبینیکراو زۆربەی پێشتر نرخەکەی دیاری کراوە.",
+      "چەمانەوەی نەرێنیی دراوە سوودبەرزەکان لە قەبارەی پۆزیسیۆنەکەدا لەبەرچاو بگرە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: دۆلار-یەن بەرامبەر یۆرۆ-دۆلار",
+     "t": [
+      "هەنگاوی ١، سوودی ڕاستەقینەی ئەمریکا: ناوەڕاستی مەودای ٤ بۆ ٤.٢٥٪ یەکسانە بە ٤.١٢٥؛ کەمکردنەوەی هەڵاوسانی ٣.٧٪، سوودی ڕاستەقینە نزیکەی ٠.٤٢٥٪ دەبێت. سوودی ڕاستەقینەی ژاپۆن: ١.٥٠ کەمکردنەوەی ٢.٦ واتە -١.١٪. جیاوازی: نزیکەی ١.٥٢٥ یەکەی سەدی بە قازانجی دۆلار.",
+      "هەنگاوی ٢، دووریی تیۆری: ئەگەر بازاڕ چاوەڕوان بێت ئەم جیاوازییە بە شێوەی گریمانەیی ٢ ساڵ بمێنێتەوە، دۆلار دەبێت نزیکەی ٣.٠٥٪ لە ئاستی درێژخایەنی خۆی بەرامبەر یەن بەرزتر مامەڵەی پێوە بکرێت. گەشەی ساڵانەی ٣.٤١٪ی USD/JPY لەم ئاستەدایە.",
+      "هەنگاوی ٣، یۆرۆ: سوودی ڕاستەقینەی ناوچەی یۆرۆ ٢.٧٥ کەمکردنەوەی ٣.٧ واتە -٠.٩٥٪ە و جیاوازی لەگەڵ ئەمریکا ١.٣٧٥ یەکەی سەدییە. بە هەمان گریمانەی ٢ ساڵە، دووریی تیۆری ٢.٧٥٪ە؛ بەڵام EUR/USD لە ساڵێکدا -٩.١٤٪ جوڵاوە، واتە نزیکەی ٣.٣٢ هێندەی ئەوەی ئەم بنەمایە ڕوونی دەکاتەوە. ئەم زیادەیە هەمان شوێنە کە پاداشتی مەترسیی Engel و ڕۆیشتنی سەرمایە تێیدا دێنە ئاراوە.",
+      "هەنگاوی ٤، شۆکی بانکی ژاپۆن: بەرزکردنەوەی ٠.٢٥ یەکەی سەدی بە هەمان گریمانەی ٢ ساڵە، بەهێزبوونی تیۆریی ٠.٥٪ی یەن دەدات. یەن لە ساتەوەختی ڕاگەیاندنەکەدا ٠.٥٪ بەهێز بوو بەڵام زۆربەی گەڕاندەوە و تەنها ٠.١٪ بەرزتر مایەوە؛ واتە نزیکەی ٢٠٪ی کاردانەوەی سەرەتایی مایەوە، چونکە بڕیارەکە لەگەڵ چاوەڕوانیی ئابووریناسان گونجاو بوو."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "سوودی ڕاستەقینەی هەژمارکراو بە هەڵاوسانی ڕابردوو، جێگرەوەیەکی ناتەواوی هەڵاوسانی چاوەڕوانکراوە و هەڵبژاردنی پێوەری هەڵاوسان (کۆی گشتی یان بنەڕەتی) ئەنجامەکە چەند دەیەیەک خاڵی بنەڕەتی دەگۆڕێت. گریمانەی مانەوەی ٢ ساڵەش گریمانەییە و بە هەر گۆڕانێک لە چاوەڕوانیی ڕێڕەوی سوودەکان، دووریی تیۆری دەگۆڕێت.",
+      "لە دۆلار-یەن، لۆژیکی سوودی ڕاستەقینە تەنها هێزی بازاڕ نییە: کردنەوەی لەناکاوی مامەڵە کری دەتوانێت جوڵەی نرخی ئاڵوگۆڕی دراو چەند هێندەی دووریی تیۆری بکات، و ئەم مەترسییە لەگەڵ چەمانەوەی نەرێنی دێت.",
+      "بنەمای جیاوازیی سوودی ڕاستەقینە لێکدانی مانەوە، نزیککردنەوەیەکی فێرکارییە و ئامانجی نرخ دروست ناکات. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "سوودی ڕاستەقینەی هەردوو وڵاتم بە پێوەری هەڵاوسانی یەکسان هەژمار کردووە.",
+    "گریمانەی مانەوەی جیاوازیی سوودم بە ڕاشکاوی نووسیوە.",
+    "جوڵەی ڕاستەقینەی دراوم لەگەڵ دووریی تیۆری بەراورد کردووە و زیادەکەم جیا کردووەتەوە.",
+    "بەشی چاوەڕواننەکراوی بڕیاری بانکی ناوەندیم لە کۆی گۆڕانی سوود جیا کردووەتەوە.",
+    "مەترسیی کردنەوەی مامەڵە کری-م لە قەبارەی پۆزیسیۆنەکەدا بینیوە."
+   ],
+   "mistakes": [
+    "بەراوردکردنی سوودە ناوەکییەکان لە جیاتی سوودە ڕاستەقینەکان.",
+    "چاوەڕوانیی کاردانەوەی تەواوی دراو بەرامبەر بڕیارێک کە پێشتر نرخەکەی دیاری کرابوو.",
+    "پاڵدانی کۆی جوڵەی دراو بۆ جیاوازیی سوود و پشتگوێخستنی پاداشتی مەترسی.",
+    "جێگیر گریمانەکردنی ماوەی مانەوەی جیاوازیی سوود."
+   ],
+   "terms": [
+    [
+     "Real Yield",
+     "سوودی ناوەکی کەمکردنەوەی هەڵاوسانی چاوەڕوانکراو؛ بەرهەمی هێزی کڕین."
+    ],
+    [
+     "Overshooting",
+     "جوڵەی دەستبەجێی نرخی ئاڵوگۆڕی دراو زیاتر لە ئاستی هاوسەنگیی درێژخایەن پاش شۆکێک، بەهۆی ڕێکخستنەوەی هێواشتری بازاڕی کاڵا."
+    ],
+    [
+     "Uncovered Interest Parity",
+     "یەکسانییەک کە بەپێی ئەو جیاوازیی سوودی بانکی لەگەڵ گۆڕانی چاوەڕوانکراوی نرخی ئاڵوگۆڕی دراو قەرەبوو دەکرێتەوە."
+    ],
+    [
+     "Currency Risk Premium",
+     "سوودی زیادەی چاوەڕوانکراوی هەڵگرتنی دراوێک زیاتر لەوەی یەکسانیی سوود پێشبینی دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2184,5 +2358,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:11:35+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:11:40+00:00"
+  }
  }
 }

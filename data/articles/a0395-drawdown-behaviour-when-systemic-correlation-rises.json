@@ -438,6 +438,180 @@
      "هم‌حرکتی بالای پایدار بازارها که با تعدیل ناهمسانی واریانس از سرایت واقعی تفکیک می‌شود."
     ]
    ]
+  },
+  "en": {
+   "title": "Analyzing Drawdown Behavior Under Conditions of Increasing Systemic Correlation",
+   "dek": "Understand why, as systemic correlation rises, portfolio volatility and the depth of Drawdown increase non-linearly, how the Absorption Ratio measures this risk concentration, and how to calculate its impact on drawdown and the return required for recovery, step-by-step.",
+   "sections": [
+    {
+     "h": "Context: High Sector Dispersion Following a Tense Month",
+     "t": [
+      "According to site data, the S&P 500 closed at 7349.16 and the Nasdaq 100 at 27897.92; the former rose 5.22% in a week, and the latter 7.5%. The VIX index is at 17.0, down 52.63% over the month, yet still 21.43% higher than a year ago. At the end of last week, the S&P 500 closed at 7301.33 after five sessions of 3.33% growth, and the VIX closed at 17.39.",
+      "In the week ending December 18, all 11 market sectors were positive, but dispersion was high: the Technology sector (XLK) grew by 7.32% and outperformed the overall market by 5.1 percentage points, while Consumer Staples (XLP) fell by 2.10%; the gap between these two sectors is 9.42 percentage points.",
+      "High dispersion is usually a sign of lower correlation among market components. The risk management question is how much deeper the drawdown of a diversified portfolio becomes if this correlation rises systemically in the next phase."
+     ]
+    },
+    {
+     "h": "Concept: Correlation, Diversification, and the Absorption Ratio",
+     "t": [
+      "For an equal-weighted portfolio with N assets, where each has volatility σ and an average correlation ρ, the portfolio volatility equals σ multiplied by the square root of (1/N + (1 − 1/N) × ρ). As ρ increases, the 'eliminable' portion of risk shrinks, and at the limit where ρ equals one, diversification is completely eliminated.",
+      "Kritzman, Li, Page, and Rigobon (Kritzman et al., 2011) introduced the Absorption Ratio: the fraction of the total variance of a set of returns that a fixed number of eigenvectors 'absorb'. In the correlation matrix, the largest eigenvalue equals 1 + (N − 1) × ρ, so the one-factor absorption ratio is exactly equal to the same expression inside the square root above.",
+      "Drawdown is the decline from a historical peak to a trough. Magdon-Ismail et al. (2004) showed that the asymptotic behavior of the expected maximum drawdown for Brownian motion with positive logarithmic drift is of the order of the square root of time with zero drift, and linear with negative drift; and since drawdown scales with volatility, any increase in volatility caused by correlation translates directly into deeper drawdown.",
+      "“Crises carry no passports; they travel through the very channels that, in good times, carried trade and capital.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Correlation in Bear Markets and the Absorption Ratio Warning",
+     "t": [
+      "Longin & Solnik (2001) rejected the multivariate normal assumption for the negative tail but not for the positive tail; correlation is not dependent on volatility itself but on the market trend, and it increases in bear markets, not in bull markets.",
+      "Forbes & Rigobon (2002) showed that heteroskedasticity biases contagion tests based on correlation coefficients, and after adjustment, there is almost no increase in unconditional correlation; they termed this 'interdependence'. Practical conclusion: high correlation during volatile days must be adjusted before drawing conclusions.",
+      "Kritzman et al. reported that most significant US stock market drawdowns have been accompanied by or followed by a jump in the absorption ratio, and this ratio has systematically risen before market turmoil. Data from the 2007–2009 bear market also shows that US stocks fell 50.9% and commodity futures 53.4%, while Treasury bonds returned 13.3% and gold 20.4%."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Monitoring Systemic Correlation in a Portfolio",
+     "t": [
+      "Calculate the absorption ratio on the daily returns of portfolio components using a rolling window (longer for stability, shorter for faster reaction) and measure its short-term change relative to its own long-term average.",
+      "Calculate portfolio volatility under two scenarios: current correlation and 'critical' correlation. The gap between these two is the hidden risk of diversification.",
+      "Determine the drawdown budget based on the critical scenario, not the historical average; because correlation rises precisely in a bear market.",
+      "Evaluate assets that have had negative or low correlation in past crises separately, but be aware that the correlation between stocks and bonds has risen noticeably in recent years and is dependent on the inflation regime.",
+      "The absorption ratio is a risk concentration warning, not a precise market-timing tool for crashes; confirm its spikes with other indicators such as the VIX and sector dispersion."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: A Ten-Asset Portfolio in Two Correlation Regimes",
+     "t": [
+      "Step 1, Normal Regime: A hypothetical equal-weighted portfolio with 10 assets and 20% annual volatility for each, with an average correlation of 0.3. The expression inside the square root is 0.37, and the portfolio volatility is 12.17%.",
+      "Step 2, Systemic Regime: With a hypothetical correlation of 0.7, the expression inside the square root becomes 0.73, and the portfolio volatility becomes 17.09%; that is 1.40 times the normal regime, without any asset's volatility having changed.",
+      "Step 3, Absorption Ratio: The largest eigenvalue in the normal regime is 3.7 and in the systemic regime is 7.3; divided by 10 assets, the one-factor absorption ratio reaches from 0.37 to 0.73, meaning the share of a common factor in total variance has almost doubled.",
+      "Step 4, Scenario Drawdown: A two-standard-deviation annual shock creates a 24.34% drawdown in the normal regime and a 34.18% drawdown in the systemic regime.",
+      "Step 5, Return Required for Recovery: Recovering from a 24.34% drawdown requires a 32.17% return, and recovering from a 34.18% drawdown requires 51.93%; a 40% increase in volatility makes the return required to return to the peak about 61.4% higher.",
+      "Conclusion: The 9.42 percentage point sector dispersion last week shows the market is still in a lower correlation regime; what should be monitored is the change in direction of this situation, not its current level."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "All inputs in the example are hypothetical, and the correlation model is a simplification; in a real portfolio, estimate the full covariance matrix and use shrinkage estimators to reduce sample error.",
+      "Correlations on volatile days are mechanically overestimated; without adjusting for heteroskedasticity, you may see 'contagion' where there is only interdependence.",
+      "The normal assumption for the negative tail has been rejected; a two-standard-deviation shock in a real crisis can be much larger. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have calculated the average correlation and portfolio absorption ratio using a rolling window.",
+    "I have also calculated portfolio volatility in the critical correlation scenario.",
+    "I have determined the drawdown budget based on the critical scenario.",
+    "I know the return required to recover from each level of drawdown.",
+    "I have adjusted volatile-period correlations for heteroskedasticity."
+   ],
+   "mistakes": [
+    "Relying on historical average correlation to estimate crisis risk.",
+    "Assuming a linear relationship between correlation and drawdown.",
+    "Using the absorption ratio as a precise market-timing tool for crashes.",
+    "Generalizing the behavior of safe-haven assets in one crisis to all crises."
+   ],
+   "terms": [
+    [
+     "Absorption Ratio",
+     "The fraction of total return variance explained by a fixed number of eigenvectors; a measure of systemic risk concentration."
+    ],
+    [
+     "Maximum Drawdown",
+     "The largest decline from peak to trough in a period."
+    ],
+    [
+     "Interdependence",
+     "The sustained high co-movement of markets, which is distinguished from true contagion by adjusting for heteroskedasticity."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکردنەوەی ڕەفتاری Drawdown لە بارودۆخی بەرزبوونەوەی پەیوەندیی سیستەمیدا",
+   "dek": "تێبگە کە بۆچی بە بەرزبوونەوەی پەیوەندیی سیستەمی، گۆڕانکاریی (نوسان)ی پۆرتفۆلیۆی هەمەجۆر و قووڵایی دابەزینی سەرمایە (Drawdown) بە شێوەیەکی ناهێڵی زیاد دەکات، چۆن ڕێژەی مژین (Absorption Ratio) ئەم چڕبوونەوەی مەترسییە دەپێوێت و چۆن کاریگەرییەکەی لەسەر دابەزین و قازانجی پێویست بۆ قەرەبووکردنەوە، هەنگاو بە هەنگاو حیساب بکەیت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بڵاوبوونەوەی بەرزی بەشەکان دوای مانگێکی پڕ لە گرژی",
+     "t": [
+      "بەپێی داتاکانی ماڵپەڕەکە، S&P 500 لە 7349.16 و ناسداک 100 لە 27897.92 داخراون؛ یەکەمیان لە هەفتەیەکدا 5.22 و دووەمیان 7.5 لەسەد بەرز بوونەتەوە. پێنوێنی VIX لە 17.0 دایە، لە مانگێکدا 52.63 لەسەد دابەزیوە بەڵام هێشتا 21.43 لەسەد بەرزترە لە ساڵی ڕابردوو. لە کۆتایی هەفتەی پێشوودا S&P 500 دوای پێنج دانیشتنی گەشەی 3.33 لەسەدی لە 7301.33 و VIX لە 17.39 داخرا بوو.",
+      "لە هەفتەی کۆتاییهاتوو بە 18ی دیسەمبەر هەموو 11 بەشەکەی بازاڕ ئەرێنی بوون، بەڵام بڵاوبوونەوەکە زۆر بوو: بەشی تەکنەلۆژیا (XLK) 7.32 لەسەد گەشەی کرد و 5.1 یەکەی لەسەدی لە کۆی بازاڕ پێشکەوت، لە کاتێکدا کاڵاکانی بەکاربەری بنەڕەتی (XLP) 2.10 لەسەد دابەزی؛ مەودای نێوان ئەم دوو بەشە 9.42 یەکەی لەسەدییە.",
+      "بڵاوبوونەوەی بەرز بەزۆری نیشانەی پەیوەندیی نزمترە لە نێوان پێکهاتەکانی بازاڕدا. پرسیاری بەڕێوەبردنی مەترسی ئەوەیە کە ئەگەر ئەم پەیوەندییە لە قۆناغی داهاتوودا بە شێوەیەکی سیستەمی بەرز ببێتەوە، دابەزینی سەرمایەی پۆرتفۆلیۆیەکی هەمەجۆر چەند قووڵتر دەبێت."
+     ]
+    },
+    {
+     "h": "چەمک: پەیوەندی، هەمەجۆرکردن و ڕێژەی مژین",
+     "t": [
+      "بۆ پۆرتفۆلیۆی هاوکێش لەگەڵ N دارایی کە گۆڕانکاریی هەر یەکێکیان σ و پەیوەندیی مامناوەندیان ρ بێت، گۆڕانکاریی پۆرتفۆلیۆ یەکسانە بە σ لێکدانی ڕەگی (1/N + (1 − 1/N) × ρ). بە زیادبوونی ρ، پشکی «لابردنی» مەترسی بچووک دەبێتەوە و لە ئاستی ρ یەکسان بە یەک، هەمەجۆرکردن بە تەواوی لەناو دەچێت.",
+      "کریتزمن، لی، پیج و ڕیگوبۆن (Kritzman et al., 2011) ڕێژەی مژین (Absorption Ratio)-یان ناساند: ئەو بەشەی لە کۆی گۆڕانکاریی کۆمەڵێک قازانج کە ژمارەیەکی جێگیر لە ڤێکتۆرە تایبەتەکان «دەیمژن». لە ماتریسی پەیوەندییەکاندا، گەورەترین بەهای تایبەت یەکسانە بە 1 + (N − 1) × ρ، کەواتە ڕێژەی مژینی یەک-عامیلی بە وردی لەگەڵ هەمان دەستەواژەی ناو ڕەگەکەدا یەکسان دەبێت.",
+      "دابەزینی سەرمایە، کەمبوونەوەیە لە لووتکەی مێژووییەوە بۆ بنکە. مەگدوون-ئیسماعیل و هاوکارانی (2004) نیشانیان دا ڕەفتاری سنووریی هیوای زۆرترین دابەزین بۆ جووڵەی بڕاون لەگەڵ پاڵنەری ئەرێنیی لۆگاریتمی، لەگەڵ پاڵنەری سفر لە ڕیزبەندیی ڕەگی کات و لەگەڵ پاڵنەری نەرێنیی هێڵیدایە؛ و چونکە دابەزین بەپێی گۆڕانکاری پێوانە دەکرێت، هەر زیادبوونێکی گۆڕانکاری کە لە پەیوەندییەوە سەرچاوە بگرێت ڕاستەوخۆ دەبێتە هۆی دابەزینی قووڵتر.",
+      "«قەیرانەکان پاسپۆرتیان پێ نییە؛ بەو کەناڵانەدا تێدەپەڕن کە لە ڕۆژە خۆشەکاندا ڕێگای بازرگانی و سەرمایە بوون.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: پەیوەندی لە بازاڕی دابەزین و هۆشداریی ڕێژەی مژین",
+     "t": [
+      "لۆنگن و سۆڵنیک (Longin & Solnik, 2001) گریمانەی ئاسایی فرەگۆڕەکی بۆ زنجیرەی نەرێنی ڕەت کردەوە بەڵام بۆ زنجیرەی ئەرێنی نا؛ پەیوەندی بە خودی گۆڕانکارییەوە بەند نییە بەڵکو بە ڕەوتی بازاڕەوە بەندە و لە بازاڕە دابەزینەکاندا زیاد دەکات، نەک لە بازاڕە بەرزبوونەوەکاندا.",
+      "فۆربس و ڕیگوبۆن (Forbes & Rigobon, 2002) نیشانیان دا ناهاوسانیی گۆڕانکاری، تاقیکردنەوەکانی بڵاوبوونەوەی پشت بەستوو بە کۆئێفیسیێنتی پەیوەندی تووشی هەڵە دەکات و دوای ڕێکخستن، نزیکەی هیچ زیادبوونێک لە پەیوەندیی بێ مەرجدا نابینرێت؛ ئەوان ئەمەیان ناونا «پەیوەندیی متقابل». ئەنجامی کردەیی: پەیوەندیی بەرزی ڕۆژە پڕ گۆڕانکارییەکان دەبێت پێش ئەنجامگرتن ڕێک بخرێت.",
+      "کریتزمن و هاوکارانی ڕاپۆرتیان دا زۆربەی دابەزینە گرنگەکانی بازاڕی پشکی ئەمریکا لەگەڵ بازدان لە ڕێژەی مژین یان دوای ئەو ڕوویان داوە و ئەم ڕێژەیە بە شێوەیەکی سیستەمی پێش ئاڵۆزیی بازاڕ بەرز بووەتەوە. داتاکانی بازاڕی دابەزینی 2007 تا 2009-یش نیشان دەدات پشکەکانی ئەمریکا نەرێنی 50.9 و داهاتووی کاڵاکان نەرێنی 53.4 لەسەد دابەزین، لە کاتێکدا قەواڵەی خەزێنە 13.3 و زێڕ 20.4 لەسەد قازانجیان هەبوو."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چاودێریکردنی پەیوەندیی سیستەمی لە پۆرتفۆلیۆدا",
+     "t": [
+      "ڕێژەی مژین لەسەر قازانجی ڕۆژانەی پێکهاتەکانی پۆرتفۆلیۆ بە پەنجەرەی خولاو (درێژتر بۆ جێگیری، کورتتر بۆ کاردانەوەی خێراتر) حیساب بکە و گۆڕانکاریی کورتخایەنی بەراورد بە مامناوەندی درێژخایەنی خۆی بپێوە.",
+      "گۆڕانکاریی پۆرتفۆلیۆ لە دوو سیناریۆدا حیساب بکە: پەیوەندیی ئێستا و پەیوەندیی «قەیراناوی». مەودای نێوان ئەم دووانە، مەترسیی شاراوەی هەمەجۆرکردنە.",
+      "بودجەی دابەزینی سەرمایە بەپێی سیناریۆی قەیراناوی دیاری بکە، نەک مامناوەندی مێژوویی؛ چونکە پەیوەندی بە وردی لە بازاڕی دابەزیندا بەرز دەبێتەوە.",
+      "ئەو داراییانەی کە لە قەیرانەکانی ڕابردوودا پەیوەندیی نەرێنی یان نزمیان هەبووە بە جیا هەڵسەنگێنە، بەڵام بزانە پەیوەندیی پشک و قەواڵەکان لە ساڵانی دواییدا بە شێوەیەکی بەرچاو بەرز بووەتەوە و بەستراوەتەوە بە ڕژێمی هەڵاوسان.",
+      "ڕێژەی مژین هۆشداریی چڕبوونەوەی مەترسییە، نەک کاتژمێری وردی داڕمان؛ بازدانەکەی لەگەڵ پێنوێنەکانی تر وەک VIX و بڵاوبوونەوەی بەشەکان پشتڕاست بکەرەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پۆرتفۆلیۆی دە دارایی لە دوو ڕژێمی پەیوەندیدا",
+     "t": [
+      "هەنگاوی 1، ڕژێمی ئاسایی: پۆرتفۆلیۆی گریمانەیی هاوکێش لەگەڵ 10 دارایی و گۆڕانکاریی ساڵانەی 20 لەسەد بۆ هەر یەکێکیان، بە پەیوەندیی مامناوەندی 0.3. دەستەواژەی ناو ڕەگەکە 0.37 و گۆڕانکاریی پۆرتفۆلیۆ 12.17 لەسەد دەبێت.",
+      "هەنگاوی 2، ڕژێمی سیستەمی: بە پەیوەندیی گریمانەیی 0.7، دەستەواژەی ناو ڕەگەکە 0.73 و گۆڕانکاریی پۆرتفۆلیۆ 17.09 لەسەد دەبێت؛ واتە 1.40 هێندەی ڕژێمی ئاسایی، بێ ئەوەی گۆڕانکاریی هیچ داراییەک گۆڕابێت.",
+      "هەنگاوی 3، ڕێژەی مژین: گەورەترین بەهای تایبەت لە ڕژێمی ئاسایی 3.7 و لە ڕژێمی سیستەمی 7.3-ە؛ دابەشکردن بەسەر 10 دارایی، ڕێژەی مژینی یەک-عامیلی لە 0.37 دەگاتە 0.73، واتە پشکی یەک عامیلی هاوبەش لە کۆی گۆڕانکاری نزیکەی دوو هێندە بووە.",
+      "هەنگاوی 4، دابەزینی سیناریۆیی: شۆکێکی دوو لادانی پێوانەیی ساڵانە لە ڕژێمی ئاسایی دابەزینی 24.34 لەسەدی و لە ڕژێمی سیستەمی دابەزینی 34.18 لەسەدی دروست دەکات.",
+      "هەنگاوی 5، قازانجی پێویست بۆ قەرەبووکردنەوە: قەرەبووکردنەوەی دابەزینی 24.34 لەسەدی پێویستی بە 32.17 لەسەد قازانجە و قەرەبووکردنەوەی دابەزینی 34.18 لەسەدی پێویستی بە 51.93 لەسەد؛ زیادبوونی 40 لەسەدیی گۆڕانکاری، قازانجی پێویست بۆ گەڕانەوە بۆ لووتکە نزیکەی 61.4 لەسەد زیاتر دەکات.",
+      "ئەنجام: بڵاوبوونەوەی 9.42 یەکەی لەسەدیی بەشەکان لە هەفتەی ڕابردوودا نیشان دەدات بازاڕ هێشتا لە ڕژێمی پەیوەندیی نزمتردایە؛ ئەوەی دەبێت چاودێری بکرێت، گۆڕانی ئاڕاستەی ئەم دۆخەیە، نەک ئاستی ئێستای."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "هەموو داتاکانی نموونەکە گریمانەیین و مۆدێلی پەیوەندییەکان ئاسانکارییە؛ لە پۆرتفۆلیۆی ڕاستەقینەدا ماتریسی تەواوی کۆڤاریانس مەزەندە بکە و لە مەزەندەکەرە کەمکراوەکان بۆ کەمکردنەوەی هەڵەی نموونە کەڵک وەربگرە.",
+      "پەیوەندییەکانی ڕۆژە پڕ گۆڕانکارییەکان بە شێوەیەکی میکانیکی بەرز مەزەندە دەکرێن؛ بەبێ ڕێکخستنی ناهاوسانیی گۆڕانکاری، ڕەنگە «بڵاوبوونەوە» لەو شوێنە ببینیت کە تەنها پەیوەندیی متقابلە.",
+      "گریمانەی ئاسایی بۆ زنجیرەی نەرێنی ڕەت کراوەتەوە؛ شۆکی دوو لادانی پێوانەیی لە قەیرانی ڕاستەقینەدا دەکرێت زۆر گەورەتر بێت. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پەیوەندیی مامناوەند و ڕێژەی مژینی پۆرتفۆلیۆم بە پەنجەرەی خولاو حیساب کردووە.",
+    "گۆڕانکاریی پۆرتفۆلیۆم لە سیناریۆی پەیوەندیی قەیراناویدا حیساب کردووە.",
+    "بودجەی دابەزینی سەرمایەم لەسەر بنەمای سیناریۆی قەیراناوی دیاری کردووە.",
+    "قازانجی پێویست بۆ قەرەبووکردنەوەی هەر ئاستێکی دابەزین دەزانم.",
+    "پەیوەندییەکانی ماوەی پڕ گۆڕانکارییم بۆ ناهاوسانیی گۆڕانکاری ڕێک خستووە."
+   ],
+   "mistakes": [
+    "پشت بەستن بە پەیوەندیی مامناوەندی مێژوویی بۆ مەزەندەکردنی مەترسیی قەیران.",
+    "هێڵی گریمانەکردنی پەیوەندیی نێوان پەیوەندی و دابەزینی سەرمایە.",
+    "بەکارهێنانی ڕێژەی مژین وەک کاتژمێری وردی داڕمان.",
+    "گشتاندنی ڕەفتاری داراییە پەناگەییەکان لە قەیرانێکدا بۆ هەموو قەیرانەکان."
+   ],
+   "terms": [
+    [
+     "Absorption Ratio",
+     "ئەو بەشەی لە کۆی گۆڕانکاریی قازانجەکان کە ژمارەیەکی جێگیر لە ڤێکتۆرە تایبەتەکان ڕوونی دەکەنەوە؛ پێوەرێکی چڕبوونەوەی مەترسیی سیستەمی."
+    ],
+    [
+     "Maximum Drawdown",
+     "گەورەترین دابەزین لە لووتکەوە بۆ بنکە لە ماوەیەکدا."
+    ],
+    [
+     "Interdependence",
+     "پێکەوە-جووڵەی بەرزی بەردەوامی بازاڕەکان کە بە ڕێکخستنی ناهاوسانیی گۆڕانکاری لە بڵاوبوونەوەی ڕاستەقینە جیا دەکرێتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2156,5 +2330,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:37+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:42+00:00"
+  }
  }
 }

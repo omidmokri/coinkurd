@@ -356,6 +356,180 @@
      "توان معامله‌گران برای تأمین مالی موقعیت‌ها با وام و وجه تضمین."
     ]
    ]
+  },
+  "en": {
+   "title": "Strategies for filtering trades with multidimensional risk criteria",
+   "dek": "A theoretical and practical guide to building a multidimensional trade filter: understand why a single risk metric is insufficient and how to combine volatility, market regime, liquidity, and funding leverage into a calculable score to predetermine the size or authorization of any trade.",
+   "sections": [
+    {
+     "h": "Context: VIX halved in one month and leverage still deleveraging",
+     "t": [
+      "The VIX index closed at approximately 26 on December 10, 2026, jumping 26.5%, placing it at the 93.8th percentile of the past year and well above the 12-month average of approximately 18.5; its recent peak was near 36 on November 20. Now, in the site data, the VIX on December 21 is at 17.0, with a one-month change of -52.63%, while the S&P 500 has risen 5.22% and the Nasdaq 100 7.5% in one week.",
+      "However, not all risk dimensions have calmed simultaneously. Margin debt fell by $88 billion, or 6.1%, in November to $1.36 trillion, following a peak of $1.50 trillion in June 2026. In the options market, the one-month SPX skew also moved from the 90th percentile to the 57th, as investors liquidated their hedges."
+     ]
+    },
+    {
+     "h": "Concept: Multidimensional risk filter",
+     "t": [
+      "A trade filter is a condition checked before executing a signal that either authorizes entry or adjusts position size. A one-dimensional filter, such as 'only when VIX is low,' sees one source of risk; a multidimensional filter assesses several independent sources of risk simultaneously, as crises often arise from their combination.",
+      "The four most commonly used dimensions are: volatility regime, market regime following sharp declines, asset liquidity, and leverage or funding liquidity. Brunnermeier and Pedersen showed that market liquidity and funding liquidity reinforce each other, and under certain conditions, margin requirements are destabilizing; therefore, the fourth dimension is not independent of the first, but it shifts earlier or later than it.",
+      "“Healthy doubt sharpens a decision; sick doubt paralyzes it. The line between them is a criterion, set in advance, for when to stop doubting.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: What each dimension predicts",
+     "t": [
+      "Moreira and Muir showed that portfolios that take less risk during high volatility produce large alpha and significantly higher Sharpe ratios, because changes in factor volatility are not compensated by proportional changes in expected returns. This is the basis of the volatility dimension.",
+      "Daniel and Moskowitz found that momentum crashes are somewhat predictable: they occur in 'panic regimes,' following market declines and during high volatility, and coincide with market reversals. A dynamic strategy that predicts momentum mean and variance almost doubles the alpha and Sharpe ratio of a static strategy. This is the basis of the market regime dimension.",
+      "Amihud defined the ratio of the absolute daily return to dollar volume as a measure of illiquidity and showed that expected market illiquidity increases future excess returns, and contemporaneous returns have a negative relationship with unexpected illiquidity; the effect is stronger in small-cap stocks."
+     ]
+    },
+    {
+     "h": "Analytical framework: Four-dimensional score with predetermined thresholds",
+     "t": [
+      "Volatility dimension: Compare current VIX with the 12-month average; below the average is one point. Also, adjust size inversely proportional to volatility.",
+      "Market regime dimension: If the index has fallen in the last month and volatility is high, it is a panic regime and momentum strategies are prone to crashing; a positive one-month return is one point.",
+      "Liquidity dimension: Calculate the Amihud ratio for the target asset and if it exceeds its usual level, do not award a point.",
+      "Funding dimension: Trend of margin debt and margin requirements; a sharp reduction in leverage is a sign of forced selling and does not award a point.",
+      "Write the decision rule before seeing the market: for example, full score is normal size, one point less is reduced size, and less than that is no entry."
+     ]
+    },
+    {
+     "h": "Example on today's data: Scoring a signal on the S&P 500",
+     "t": [
+      "Step 1, volatility: Current VIX of 17.0 divided by the 12-month average of 18.5 equals 0.92, so it is below the average and scores 1 point. The simplified size coefficient based on today's volatility ratio is 1.09; this same coefficient on December 10 with VIX near 26 was 0.71.",
+      "Step 2, market regime: The one-month return of the S&P 500 is 2.42% and positive; 1 point.",
+      "Step 3, funding: Margin debt has reached $1.36 trillion from a peak of $1.50 trillion, i.e., -9.33%, and fell 6.1% in November; according to the rule, 0 points.",
+      "Step 4, hypothetical liquidity: If the asset's absolute daily return is 0.8% and dollar volume is $400 million, the Amihud ratio is 0.00002 return per million dollars; assuming it is lower than its average, 1 point. The total score is 3 out of 4, i.e., 0.75; with a hypothetical threshold of 4 for full size and 3 for half size, the authorized position size on a hypothetical $10,000 account with 1% base risk is $50 of risk."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "If the thresholds for each dimension are optimized on the same data used to test the filter, the filter will be overfitted; each new dimension is a new degree of freedom. Derive thresholds from economic logic or published research.",
+      "Risk dimensions are interdependent: in a crisis, market and funding liquidity dry up simultaneously, and four independent points effectively become one redundant point. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you written the metric and threshold for each risk dimension before testing?",
+    "Have you compared the VIX level with its long-term average, rather than a fixed number?",
+    "Have you examined the market regime following sharp declines separately?",
+    "Have you calculated the liquidity metric for the target asset itself?",
+    "Have you included the trend of market leverage and margin requirements in the score?",
+    "Have you written down the rule for converting the score into position size?"
+   ],
+   "mistakes": [
+    "Relying on a single volatility metric and ignoring liquidity and leverage.",
+    "Simultaneously optimizing the thresholds of all dimensions over a short data range.",
+    "Changing thresholds in the middle of a volatile market after seeing the result.",
+    "Counting correlated dimensions as independent evidence."
+   ],
+   "terms": [
+    [
+     "Trade Filter",
+     "A condition checked before executing a signal that determines entry authorization or position size."
+    ],
+    [
+     "Volatility-Managed Portfolio",
+     "A portfolio that reduces risk size during high volatility and increases it during low volatility."
+    ],
+    [
+     "Amihud Illiquidity",
+     "The ratio of absolute daily return to dollar trading volume; the larger it is, the more the price moves per dollar traded."
+    ],
+    [
+     "Funding Liquidity",
+     "The ability of traders to finance positions with loans and margin."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی پاڵاوتنی مامەڵەکان بە پێوەرە فرەڕەهەندەکانی مەترسی",
+   "dek": "ڕێبەرێکی تیۆری و کردەیی بۆ دروستکردنی پاڵێوەرێکی مامەڵەی فرەڕەهەند: تێبگە کە بۆچی تەنیا یەک پێوەری مەترسی بەس نییە و چۆن گۆڕانکاری، دۆخی بازاڕ، شلێتی (نەقدینەیی) و قەرزی دارایی لە خاڵێکی ژمێردراودا تێکەڵ بکەیت بۆ ئەوەی قەبارە یان مۆڵەتی هەر مامەڵەیەک پێشوەختە دیاری بکرێت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: نیوەبوونی VIX لە یەک مانگدا و ئەو قەرزەی هێشتا لە بازاڕدا دەردەچێت",
+     "t": [
+      "پێنوێنی VIX لە ڕۆژی 10ی کانوونی یەکەمی 2026 بە بەرزبوونەوەی 26.5 لەسەد لەسەر ئاستی نزیکەی 26 داخرا، کە دەکەوێتە سەدەی 93.8ی ساڵی ڕابردوو و زۆر بەرزترە لە تێکڕای 12 مانگەی نزیکەی 18.5؛ بەرزترین ئاستی نزیکەی 36 بوو لە 20ی تشرینی دووەمدا. ئێستا لە داتای سایتەکەدا، VIX لە 21ی کانوونی یەکەم لەسەر 17.0یە و گۆڕانکارییەکەی لە یەک مانگدا -52.63 لەسەدە، لە کاتێکدا S&P 500 لە یەک هەفتەدا 5.22 لەسەد و ناسداک 100 بە ڕێژەی 7.5 لەسەد بەرز بوونەتەوە.",
+      "بەڵام هەموو ڕەهەندەکانی مەترسی بە یەکجار هێمن نەبوونەتەوە. قەرزی هەژمارەکانی مارجین لە تشرینی دووەمدا 88 ملیار دۆلار، واتە 6.1 لەسەد، کەم بووەوە و گەیشتە 1.36 تریلیۆن دۆلار، دوای ئەوەی لە حوزەیرانی 2026 گەیشتبووە لوتکەی 1.50 تریلیۆن. لە بازاڕی بژاردەی مامەڵەشدا، چەماوەیی (skew) یەک مانگەی SPX لە سەدەی 90 گەیشتە سەدەی 57، چونکە وەبەرهێنەران دڵنیاییەکانی مەترسی خۆیان نقد کرد."
+     ]
+    },
+    {
+     "h": "چەمک: پاڵێوەری مەترسی فرەڕەهەند",
+     "t": [
+      "پاڵێوەری مامەڵە (Trade Filter) مەرجێکە کە پێش جێبەجێکردنی ئاماژەکان دەپشکنرێت و یان ڕێگە بە چوونەژوورەوە دەدات یان قەبارەی پۆزیسیۆنەکە دەگۆڕێت. پاڵێوەری تاک-ڕەهەند، بۆ نموونە «تەنیا کاتێک VIX نزمە»، تەنیا یەک سەرچاوەی مەترسی دەبینێت؛ پاڵێوەری فرەڕەهەند چەند سەرچاوەیەکی سەربەخۆی مەترسی بە یەکجار دەپێوێت، چونکە قەیرانەکان زۆرجار لە تێکەڵبوونی ئەوانەوە دروست دەبن.",
+      "چوار ڕەهەندی بەکارهاتوو بریتین لە: ڕژێمی گۆڕانکاری، دۆخی بازاڕ دوای دابەزینە توندەکان، شلێتی دارایی، و قەرز یان شلێتی دارایی. برونەرمایەر و پیدێرسن نیشانیان دا کە شلێتی بازاڕ و شلێتی دارایی یەکتر بەهێز دەکەن و لە هەلومەرجی تایبەتدا، پێداویستییەکانی پارەی زەمانەت (margin) ناسەقامگیرکەرە؛ بۆیە ڕەهەندی چوارەم سەربەخۆ نییە لە ڕەهەندی یەکەم، بەڵام زووتر یان درەنگتر لەو دەجوڵێت.",
+      "«گومانی تەندروست بڕیار ورد دەکات و گومانی نەخۆش ئیفلیجی دەکات؛ سنووری نێوانیان پێوەرێکە کە پێشوەختە بڵێت کەی دەبێت واز لە دوودڵی بهێنیت.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: هەر ڕەهەندێک چی پێشبینی دەکات",
+     "t": [
+      "مۆرێرا و مویر نیشانیان دا ئەو سەبەتانەی کە لە کاتی گۆڕانکاری بەرزدا مەترسی کەمتر هەڵدەگرن، ئاڵفای گەورە و ڕێژەی شارپی زۆر بەرزتر بەرهەم دەهێنن، چونکە گۆڕانکارییەکانی گۆڕانکاری فاکتەرەکان بە گۆڕانکاری گونجاوی قازانجی چاوەڕوانکراو قەرەبوو ناکرێتەوە. ئەمە بنەمای ڕەهەندی گۆڕانکارییە.",
+      "دانیێل و مۆسکۆویتز بۆیان دەرکەوت کە دابەزینەکانی مۆمێنتۆم تا ڕادەیەک پێشبینی‌کراون: لە «دۆخی تۆقین»، دوای دابەزینی بازاڕ و لە گۆڕانکاری بەرزدا ڕوودەدەن و هاوکاتن لەگەڵ گەڕانەوەی بازاڕ. ستراتیژییەک کە تێکڕا و گۆڕانکاری مۆمێنتۆم پێشبینی دەکات، ئاڵفا و ڕێژەی شارپی ستراتیژی جێگیر نزیکەی دوو هێندە دەکات. ئەمە بنەمای ڕەهەندی دۆخی بازاڕە.",
+      "ئامیهود تێکڕای ڕەهای قازانجی ڕۆژانە بەسەر قەبارەی دۆلاریدا وەک پێوەری نەبوونی شلێتی پێناسە کرد و نیشانی دا نەبوونی شلێتی چاوەڕوانکراوی بازاڕ، قازانجی زیادەی داهاتوو زیاد دەکات و قازانجی هاوکات لەگەڵ نەبوونی شلێتی چاوەڕواننەکراو پەیوەندی نەرێنی هەیە؛ کاریگەرییەکە لە پشکە بچووکەکاندا بەهێزترە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: خاڵبەندی چوار ڕەهەندی بە ئاستەنگە پێشوەختە نووسراوەکان",
+     "t": [
+      "ڕەهەندی گۆڕانکاری: VIXی ئێستا لەگەڵ تێکڕای 12 مانگە بەراورد بکە؛ لە خوار تێکڕاوە یەک خاڵ. هەروەها قەبارەکە بە ڕێژەی پێچەوانەی گۆڕانکاری ڕێک بخە.",
+      "ڕەهەندی دۆخی بازاڕ: ئەگەر پێنوێنەکە لە مانگی ڕابردوودا دابەزیوە و گۆڕانکاری بەرزە، دۆخی تۆقینە و ستراتیژییەکانی مۆمێنتۆم لە مەترسی دابەزیندان؛ قازانجی یەک مانگەی ئەرێنی یەک خاڵە.",
+      "ڕەهەندی شلێتی: ڕێژەی ئامیهود بۆ دارایی ئامانج حیساب بکە و ئەگەر لە ئاستی ئاسایی خۆی زیاتر بوو، خاڵ وەرنەگرێت.",
+      "ڕەهەندی دارایی: ڕەوتی قەرزی مارجین و پێداویستییەکانی پارەی زەمانەت؛ کەمبوونەوەی توندی قەرز نیشانەی فرۆشتنی ناچارییە و خاڵ وەرناگرێت.",
+      "یاسای بڕیاردان پێش بینینی بازاڕ بنووسە: بۆ نموونە خاڵی تەواو قەبارەی ئاسایی، یەک خاڵ کەمتر قەبارەی کەمکراوە، و کەمتر لەوە نەچوونەژوورەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: خاڵبەندی ئاماژەیەک لەسەر S&P 500",
+     "t": [
+      "هەنگاوی 1، گۆڕانکاری: VIXی ئێستا 17.0 دابەش بە تێکڕای 12 مانگەی 18.5 دەکاتە 0.92، کەواتە لە خوار تێکڕاوە و خاڵی 1. کۆفیێنتی قەبارەی ئاسانکراو لەسەر بنەمای ڕێژەی گۆڕانکاری ئەمڕۆ 1.09یە؛ هەمان کۆفیێنت لە ڕۆژی 10ی کانوونی یەکەم بە VIX نزیکەی 26 دەکردە 0.71.",
+      "هەنگاوی 2، دۆخی بازاڕ: قازانجی یەک مانگەی S&P 500 دەکاتە 2.42 لەسەد و ئەرێنییە؛ خاڵی 1.",
+      "هەنگاوی 3، دارایی: قەرزی مارجین لە لوتکەی 1.50 بۆ 1.36 تریلیۆن دۆلار، واتە -9.33 لەسەد، دابەزیوە و لە تشرینی دووەمیش 6.1 لەسەد دابەزینی هەبووە؛ بەپێی یاساکە خاڵی 0.",
+      "هەنگاوی 4، شلێتی گریمانەیی: ئەگەر ڕێژەی ڕەهای قازانجی ڕۆژانەی دارایی 0.8 لەسەد و قەبارەی دۆلاری 400 ملیۆن دۆلار بێت، ڕێژەی ئامیهود دەکاتە 0.00002 قازانج بەرامبەر هەر ملیۆن دۆلار؛ بە گریمانەی ئەوەی لە تێکڕای خۆی کەمترە، خاڵی 1. کۆی خاڵەکان 3 لە 4، واتە 0.75ە؛ بە ئاستەنگی گریمانەیی 4 بۆ قەبارەی تەواو و 3 بۆ قەبارەی نیوە، قەبارەی ڕێگەپێدراوی پۆزیسیۆن لەسەر هەژماری گریمانەیی 10000 دۆلاری بە مەترسی بنەڕەتی 1 لەسەد، 50 دۆلار مەترسییە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان دوور بکەویتەوە",
+     "t": [
+      "ئاستەنگەکانی هەر ڕەهەندێک ئەگەر لەسەر هەمان داتا باشتر بکرێن کە پاڵێوەرەکەی پێ تاقی دەکرێتەوە، پاڵێوەرەکە تووشی زیادەڕۆیی (overfitting) دەبێت؛ هەر ڕەهەندێکی نوێ پلەیەکی ئازادی نوێیە. ئاستەنگەکان لە لۆژیکی ئابووری یان توێژینەوە بڵاوکراوەکان وەربگرە.",
+      "ڕەهەندەکانی مەترسی پەیوەستن بەیەکەوە: لە قەیراندا، شلێتی بازاڕ و دارایی بە یەکجار وشک دەبن و چوار خاڵی سەربەخۆ لە کردەدا دەبنە یەک خاڵی دووبارە. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "بۆ هەر ڕەهەندێکی مەترسی، پێوەر و ئاستەنگت پێش تاقیکردنەوە نووسیوە؟",
+    "ئاستی VIXت لەگەڵ تێکڕای درێژخایەنی خۆی بەراورد کردووە، نەک لەگەڵ ژمارەیەکی جێگیر؟",
+    "دۆخی بازاڕ دوای دابەزینە توندەکانت بە جیا پشکنیوە؟",
+    "پێوەری شلێتیم بۆ خودی دارایی ئامانج حیساب کردووە؟",
+    "ڕەوتی قەرزی بازاڕ و پێداویستییەکانی پارەی زەمانەتت لە خاڵبەندییەکەدا لەبەرچاو گرتووە؟",
+    "یاسای گۆڕینی خاڵ بۆ قەبارەی پۆزیسیۆنت بە نووسراوی هەیە؟"
+   ],
+   "mistakes": [
+    "پشت بەستن بە یەک پێوەری گۆڕانکاری و پشتگوێخستنی شلێتی و قەرز.",
+    "باشترکردنی هاوکاتی ئاستەنگی هەموو ڕەهەندەکان لەسەر ماوەیەکی کورتی داتا.",
+    "گۆڕینی ئاستەنگەکان لە ناوەڕاستی بازاڕی پڕ گۆڕانکاریدا، دوای بینینی ئەنجامەکە.",
+    "ژماردنی ڕەهەندە پەیوەستەکان وەک بەڵگەی سەربەخۆ."
+   ],
+   "terms": [
+    [
+     "Trade Filter",
+     "مەرجێکە کە پێش جێبەجێکردنی ئاماژەکان دەپشکنرێت و مۆڵەتی چوونەژوورەوە یان قەبارەی پۆزیسیۆن دیاری دەکات."
+    ],
+    [
+     "Volatility-Managed Portfolio",
+     "سەبەتەیەک کە قەبارەی مەترسی لە کاتی گۆڕانکاری بەرزدا کەم دەکاتەوە و لە کاتی گۆڕانکاری نزمدا زیاد دەکات."
+    ],
+    [
+     "Amihud Illiquidity",
+     "ڕێژەی ڕەهای قازانجی ڕۆژانە بەسەر قەبارەی دۆلاری مامەڵەکاندا؛ هەرچی گەورەتر بێت، نرخ بەرامبەر هەر دۆلارێکی مامەڵە زیاتر دەجوڵێت."
+    ],
+    [
+     "Funding Liquidity",
+     "توانای مامەڵەکاران بۆ دابینکردنی دارایی پۆزیسیۆنەکان بە قەرز و پارەی زەمانەت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2060,5 +2234,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:07+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:12+00:00"
+  }
  }
 }

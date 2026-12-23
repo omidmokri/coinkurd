@@ -427,6 +427,186 @@
      "هدف‌گذاری نوسان؛ تنظیم اندازهٔ موقعیت به نسبت معکوس نوسان برآوردی برای ثابت نگه داشتن ریسک."
     ]
    ]
+  },
+  "en": {
+   "title": "Comprehensive Risk Management Models for Multi-Asset and Multi-Strategy Portfolios",
+   "dek": "A theoretical and practical guide to building a layered risk management framework for multi-asset and multi-strategy portfolios: robust covariance estimation, risk contribution budgeting, expected shortfall, integrated stress testing, and volatility targeting, with step-by-step calculations based on December 2026 market conditions.",
+   "sections": [
+    {
+     "h": "Context: Deleveraging, positive stock-bond correlation, and the decline in gold",
+     "t": [
+      "Margin debt in the U.S. declined by $119.3 billion over two months, with an $87.6 billion drop in November alone, marking the largest one-month dollar decline in FINRA records; simultaneously, the Philadelphia Semiconductor Index fell 17.1%. This is a classic picture of forced liquidation in leveraged and directional strategies.",
+      "According to Cboe, the S&P 500 fell more than 3% in the week leading up to December 14, but the slope of one-month implied volatility moved from the 90th percentile to the 57th percentile; this means investors used the dip to cash in existing hedges.",
+      "Based on site data, the S&P 500 closed at 7349.16 on December 21 with a one-year return of 8.48%, the 10-year Treasury yield was 5.02%, and gold closed at $3607.3 on December 22 with a one-year change of −17.78%. At the same time, T. Rowe Price notes that the correlation between stocks and bonds has risen dramatically in recent years; meaning the two traditional pillars of diversification no longer hedge each other automatically."
+     ]
+    },
+    {
+     "h": "Concept: Measure risk at the factor, contribution, and tail levels, not at the capital level",
+     "t": [
+      "In a multi-asset and multi-strategy portfolio, capital weight is misleading. A comprehensive risk model has five layers: robust estimation of the covariance matrix, decomposition of total risk into the \"Risk Contribution\" of each asset or strategy, measurement of the distribution tail with Expected Shortfall, stress testing with probabilistic scenarios, and a rule for adjusting leverage based on volatility.",
+      "At the strategy layer, the primary danger is hidden overlap: strategies that are independent on paper may hold positions in a common factor (e.g., tech stock momentum or leverage) and all suffer losses simultaneously on a day of pressure. The number of \"independent bets\" in a portfolio is the true measure of diversification, not the number of strategies.",
+      "“Risk management is ethics more than mathematics: respect for money that took a lifetime to earn.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Estimation error, distribution tail, and leverage",
+     "t": [
+      "Ledoit and Wolf (2003) emphasized that the sample covariance matrix should not be used for portfolio optimization because it contains estimation error that most severely biases the mean-variance optimizer; the \"Shrinkage\" method pulls extreme coefficients toward intermediate values. DeMiguel, Garlappi, and Uppal (2009) showed in the Review of Financial Studies that out of 14 models across seven datasets, none consistently outperformed the equal-weight rule, and approximately 3000 months of data are required to beat it in a 25-asset portfolio.",
+      "Asness, Frazzini, and Pedersen (2012) showed in the Financial Analysts Journal that lower-risk assets have higher risk-adjusted returns and that exploiting this requires leverage; this is the logic of \"Risk Parity.\" Harvey et al. (2018), targeting a 10% annual volatility, found that volatility targeting for stocks and credit improves the Sharpe ratio from 0.40 to 0.48–0.51 and reduces the probability of extreme negative returns.",
+      "Acerbi and Tasche (2002) showed that Expected Shortfall, unlike Value at Risk (VaR) which is not a coherent measure in the general case, is coherent by precise definition and is estimable even where common VaR estimators fail. Berkowitz (1999) suggested in a Federal Reserve paper that stress testing should be integrated into the model by assigning a probability to each scenario rather than executing it outside the risk model."
+     ]
+    },
+    {
+     "h": "Analytical framework: The five layers of the comprehensive model",
+     "t": [
+      "Layer 1, Covariance: Estimate the matrix using shrinkage and measure stock-bond correlation separately in growth and inflation regimes.",
+      "Layer 2, Risk Contribution: Calculate each component's share of total variance as the product of its weight and its covariance with the portfolio, divided by total variance, and set a risk contribution cap for each strategy.",
+      "Layer 3, Tail: Report Expected Shortfall instead of VaR, and set loss limits based on it.",
+      "Layer 4, Stress Testing: Incorporate scenarios such as leveraged forced liquidation or positive stock-bond correlation into the model with specific probabilities.",
+      "Layer 5, Leverage: Adjust total leverage by the ratio of target volatility to estimated volatility and set an absolute cap for it, as volatility targeting reacts slowly to sudden shocks.",
+      "Diversification metric: Measure the effective number of independent bets using principal component analysis; Meucci has proposed an entropy-based index for this purpose."
+     ]
+    },
+    {
+     "h": "Example based on today's data: Risk contribution, target leverage, and stress testing",
+     "t": [
+      "Step 1, Inputs (all hypothetical): Stock weight 0.4, bond 0.4, and gold 0.2; annual volatility of stocks 16%, bonds 7%, and gold 15%; stock-bond correlation 0.3 (positive correlation regime) and gold correlation with both at zero. Variances are 16 × 16 = 256, 7 × 7 = 49, and 15 × 15 = 225, and the stock-bond covariance is 0.3 × 16 × 7 = 33.6.",
+      "Step 2, Portfolio variance: 0.4 × 0.4 × 256 + 0.4 × 0.4 × 49 + 0.2 × 0.2 × 225 + 2 × 0.4 × 0.4 × 33.6 = 68.552. Stock risk contribution is 0.4 × (256 × 0.4 + 33.6 × 0.4) = 46.336, which is 46.336 ÷ 68.552 × 100 = 67.59%; bonds 0.4 × (33.6 × 0.4 + 49 × 0.4) = 13.216, which is 13.216 ÷ 68.552 × 100 = 19.28%; and gold 0.2 × 225 × 0.2 = 9, which is 9 ÷ 68.552 × 100 = 13.13%. Stocks, which have a capital weight of 0.4, account for about two-thirds of the risk.",
+      "Step 3, Leverage with volatility target: The square root of 68.552 is approximately 8.28% (check: 8.28 × 8.28 = 68.56). With a 10% target volatility used in the research by Harvey et al., the leverage factor becomes 10 ÷ 8.28 = 1.21.",
+      "Step 4, Stress testing: Consider a scenario where the stock portion loses as much as the 17.1% decline in the semiconductor index in November, and in a positive correlation regime, bonds fall 2% and gold 4% (bond and gold declines are hypothetical). The unleveraged portfolio loss is 0.4 × 17.1 + 0.4 × 2 + 0.2 × 4 = 8.44%, and with the leverage from Step 3, it equals 8.44 × 1.21 = 10.21%; more than a full year of target volatility in one month.",
+      "Interpretation: The comprehensive model reveals this contradiction; volatility targeting increases leverage in normal conditions, but when stocks and bonds move in the same direction, that same leverage magnifies the loss in a stress scenario. Therefore, the leverage cap must come from stress testing, not just volatility."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Correlations are not constant; covariance estimated during a calm period underestimates the true risk contribution during a forced liquidation period.",
+      "Full optimization with high-error inputs may perform worse than a simple equal-weight allocation; model complexity does not replace data quality.",
+      "The numbers in this example are hypothetical and only illustrate the mechanism; volatilities, correlations, and scenarios must be estimated from the portfolio's own data. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have estimated the covariance matrix using the shrinkage method and for several market regimes.",
+    "I report the risk contribution of each asset and each strategy, not just the capital weight.",
+    "I have set the loss limit on Expected Shortfall, not just on VaR.",
+    "I have tested the scenario of positive stock-bond correlation and leveraged forced liquidation.",
+    "I have set an absolute cap for the leverage factor resulting from volatility targeting."
+   ],
+   "mistakes": [
+    "Equating capital weight with risk contribution in a multi-asset portfolio.",
+    "Using raw sample covariance in a mean-variance optimizer.",
+    "Counting the number of strategies instead of the number of independent bets as a measure of diversification.",
+    "Executing stress tests outside the risk model and without assigning probabilities to scenarios."
+   ],
+   "terms": [
+    [
+     "Risk Contribution",
+     "Risk Contribution: The portion of the total portfolio variance or volatility attributed to an asset or strategy."
+    ],
+    [
+     "Expected Shortfall",
+     "Expected Shortfall: The average loss in the worst part of the return distribution, which, unlike VaR, is a coherent measure."
+    ],
+    [
+     "Covariance Shrinkage",
+     "Covariance Shrinkage: Combining the sample matrix with a target structure to reduce estimation error."
+    ],
+    [
+     "Volatility Targeting",
+     "Volatility Targeting: Adjusting position size in inverse proportion to estimated volatility to keep risk constant."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلە گشتگیرەکانی بەڕێوەبردنی مەترسی بۆ پۆرتفۆلیۆی فرەدارایی و فرەستراتژی",
+   "dek": "ڕێنمایی تیۆری و کردەیی بۆ دروستکردنی چوارچێوەیەکی چینبەندی بۆ بەڕێوەبردنی مەترسی لە پۆرتفۆلیۆی فرەدارایی و فرەستراتژی: خەمڵاندنی جێگیری کۆڤاریانس، بودجەدانانی بەشی مەترسی، دابەزینی چاوەڕوانکراو، تاقیکردنەوەی پەستانی یەکگرتوو و ئامانجگرتنی نۆسانی، لەگەڵ ئەژمارکردنی هەنگاو بە هەنگاو لەسەر دۆخی بازاڕی کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: کەمکردنەوەی ئەڤێرج (Leverage)، پەیوەندی ئەرێنی پشک و قەرزەکان و دابەزینی زێڕ",
+     "t": [
+      "قەرزی هەژمارە کرێدییەکان (Margin Debt) لە ئەمریکا لە ماوەی دوو مانگدا 119.3 ملیار دۆلار کەمی کرد و تەنها لە مانگی تشرینی دووەمدا 87.6 ملیار دۆلار کەمی کرد کە گەورەترین دابەزینی مانگانەی دۆلارییە لە تۆمارەکانی FINRA؛ هاوکات پێنوێنی نیمچەگەیەنەرەکانی فیلادێلفیا 17.1٪ دابەزی. ئەمە وێنەیەکی کلاسیکی فرۆشتنی ناچارییە لە ستراتیژییە ئەڤێرجدارەکان و هاوئاراستەکاندا.",
+      "بەپێی ڕاپۆرتی Cboe، S&P 500 لە هەفتەی پێش 14ی کانوونی یەکەم زیاتر لە 3٪ دابەزی، بەڵام لاری نۆسانی چاوەڕوانکراوی یەک مانگە لە سەدەی 90 گەیشتە سەدەی 57؛ واتە وەبەرهێنەران لە دابەزینەکە کەڵکیان وەرگرت بۆ نقدکردنی پارێزگارییە مەترسییە هەبووەکان.",
+      "بەپێی داتاکانی ماڵپەڕەکە، S&P 500 لە 21ی کانوونی یەکەم لەسەر 7349.16 و بە قازانجی ساڵانەی 8.48٪، قازانجی دەی ساڵەی خەزێنە 5.02٪ و زێڕ لە 22ی کانوونی یەکەم لەسەر 3607.3 دۆلار بە گۆڕانی ساڵانەی 17.78-٪ داخرا. هاوکات، تی. ڕۆ پرایس بیر دەخاتەوە کە پەیوەندی نێوان پشک و قەرزەکان لە ساڵانی دواییدا بە شێوەیەکی بەرچاو بەرز بووەتەوە؛ واتە دوو کۆڵەکەی نەریتی هەمەجۆرکردن ئیتر بە خۆکاری یەکتر پارێزگاری ناکەن."
+     ]
+    },
+    {
+     "h": "چەمک: مەترسی لە ئاستی فاکتەر، بەش و کۆتایی دابەشبوون بپێون، نەک لە ئاستی سەرمایە",
+     "t": [
+      "لە پۆرتفۆلیۆی فرەدارایی و فرەستراتژیدا، کێشی سەرمایە هەڵخەڵەتێنەرە. مۆدێلێکی گشتگیری مەترسی پێنج چینی هەیە: خەمڵاندنی جێگیری ماتریسی کۆڤاریانس، شیکردنەوەی مەترسی گشتی بۆ «بەشی مەترسی» (Risk Contribution) هەر دارایی یان ستراتیژییەک، پێوانی کۆتایی دابەشبوون بە دابەزینی چاوەڕوانکراو (Expected Shortfall)، تاقیکردنەوەی پەستان بە سیناریۆکانی خاوەن ئەگەر، و ڕێسای ڕێکخستنی ئەڤێرج بەپێی نۆسان.",
+      "لە چینی ستراتیژییەکاندا، مەترسی سەرەکی هاوبەشی شاراوەیە: ئەو ستراتیژییانەی لەسەر کاغەز سەربەخۆن، لەوانەیە لە فاکتەرێکی هاوبەشدا (بۆ نموونە مۆمێنتۆمی پشکی تەکنەلۆژیا یان ئەڤێرج) پێگەیان هەبێت و لە ڕۆژی پەستاندا هەموویان پێکەوە زیان بکەن. ژمارەی «مەرجە سەربەخۆکانی» پۆرتفۆلیۆ، پێوەری ڕاستەقینەی هەمەجۆرکردنە، نەک ژمارەی ستراتیژییەکان.",
+      "«بەڕێوەبردنی ڕیسک زیاتر لەوەی بیرکاری بێت ئەخلاقە: ڕێزگرتن لەو پارەیەی بۆ بەدەستهێنانی تەمەن خەرج کراوە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: هەڵەی خەمڵاندن، کۆتایی دابەشبوون و ئەڤێرج",
+     "t": [
+      "لێدوا و وۆڵف (2003) جەختیان کردەوە ماتریسی کۆڤاریانسی نموونەیی نابێت بۆ باشترکردنی پۆرتفۆلیۆ بەکار بهێنرێت، چونکە هەڵەی خەمڵاندنی هەیە کە زیاتر لە هەموو شتێک باشترکەری تێکڕای-گۆڕاو (Mean-Variance) لادەدات؛ ڕێگای «گرژبوون» (Shrinkage) هاوکۆلکە توندڕەوەکان نزیک دەکاتەوە لە بڕە ناوەندییەکان. دیمیگێل، گارلاپی و ئۆپاڵ (2009) لە Review of Financial Studies نیشانیان دا لە 14 مۆدێل لە حەوت کۆمەڵە داتادا، هیچ کامیان بە شێوەیەکی جێگیر لە ڕێسای کێشی یەکسان باشتر نەبوو و بۆ زاڵبوون بەسەریدا لە پۆرتفۆلیۆی 25 دارایی نزیکەی 3000 مانگ داتا پێویستە.",
+      "ئەسێنس، فراتزینی و پادێرسن (2012) لە Financial Analysts Journal نیشانیان دا داراییە کەم مەترسییەکان قازانجی ڕێکخراو بە مەترسی بەرزتریان هەیە و سوودوەرگرتن لێی پێویستی بە ئەڤێرجە؛ ئەمە لۆژیکی «یەکسانی مەترسی» (Risk Parity)یە. هارڤی و هاوکارانی (2018) بە ئامانجی نۆسانی ساڵانەی 10٪ بۆیان دەرکەوت ئامانجگرتنی نۆسان بۆ پشک و کرێدی ڕێژەی شارپ لە 0.40 بۆ 0.48 تا 0.51 باشتر دەکات و ئەگەری قازانجە زۆر نەرێنییەکان کەم دەکاتەوە.",
+      "ئاجێربی و تاشێ (2002) نیشانیان دا دابەزینی چاوەڕوانکراو، بە پێچەوانەی بەها لە مەترسیدا (VaR) کە لە دۆخی گشتیدا پێوەرێکی یەکگرتوو نییە، بە پێناسەی ورد یەکگرتووە و تەنانەت لەو شوێنانەی خەمڵێنەرە باوەکانی VaR شکست دەهێنن، شیاوی خەمڵاندنە. بێرکۆڤیتز (1999) لە وتارێکی فیدراڵ ڕیزێڤ پێشنیاری کرد تاقیکردنەوەی پەستان لە جیاتی جێبەجێکردن لە دەرەوەی مۆدێلی مەترسی، بە تەرخانکردنی ئەگەر بۆ هەر سیناریۆیەک لە ناو مۆدێلەکەدا تێکەڵ بکرێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێنج چینی مۆدێلی گشتگیر",
+     "t": [
+      "چینی 1، کۆڤاریانس: ماتریسەکە بە گرژبوون خەمڵێنە و پەیوەندی پشک و قەرزەکان لە دوو ڕژێمی گەشە و هەڵاوسان بە جیا بپێوە.",
+      "چینی 2، بەشی مەترسی: بەشی هەر پێکهاتەیەک لە گۆڕاوی گشتی بە ئەنجامی لێکدانی کێش لە کۆڤاریانسی لەگەڵ پۆرتفۆلیۆ، دابەشکردن بەسەر گۆڕاوی گشتی ئەژمار بکە و بۆ هەر ستراتیژییەک سەقفی بەشی مەترسی دیاری بکە.",
+      "چینی 3، کۆتایی: لە جیاتی VaR، دابەزینی چاوەڕوانکراو ڕاپۆرت بکە و سنووری زیان لەسەر ئەو دابنێ.",
+      "چینی 4، تاقیکردنەوەی پەستان: سیناریۆکانی وەک فرۆشتنی ناچاری ئەڤێرجدار یان پەیوەندی ئەرێنی پشک و قەرزەکان بە ئەگەری دیاریکراو بخەرە ناو مۆدێلەکەوە.",
+      "چینی 5، ئەڤێرج: ئەڤێرژی گشتی بە ڕێژەی نۆسانی ئامانج بۆ نۆسانی خەمڵێنراو ڕێک بخە و بۆی سەقفی ڕەها دابنێ، چونکە ئامانجگرتنی نۆسان لە شۆکی لەناکاو درەنگ کاردانەوە نیشان دەدات.",
+      "پێوەری هەمەجۆرکردن: ژمارەی کاریگەری مەرجە سەربەخۆکان بە شیکردنەوەی پێکهاتە سەرەکییەکان بپێوە؛ میوچی پێنوێنێکی بنەما لەسەر ئەنترۆپی بۆ ئەم کارە پێشنیار کردووە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: بەشی مەترسی، ئەڤێرژی ئامانج و تاقیکردنەوەی پەستان",
+     "t": [
+      "هەنگاوی 1، دەرەنجامەکان (هەمووی گریمانەیی): کێشی پشک 0.4، قەرز 0.4 و زێڕ 0.2؛ نۆسانی ساڵانەی پشک 16، قەرز 7 و زێڕ 15٪؛ پەیوەندی پشک و قەرز 0.3 (ڕژێمی پەیوەندی ئەرێنی) و پەیوەندی زێڕ لەگەڵ هەردوکیان سفر. گۆڕاوەکان 16 × 16 = 256، 7 × 7 = 49 و 15 × 15 = 225 و کۆڤاریانسی پشک و قەرز 0.3 × 16 × 7 = 33.6یە.",
+      "هەنگاوی 2، گۆڕاوی پۆرتفۆلیۆ: 0.4 × 0.4 × 256 + 0.4 × 0.4 × 49 + 0.2 × 0.2 × 225 + 2 × 0.4 × 0.4 × 33.6 = 68.552. بەشی مەترسی پشک 0.4 × (256 × 0.4 + 33.6 × 0.4) = 46.336 واتە 46.336 ÷ 68.552 × 100 = 67.59٪؛ قەرز 0.4 × (33.6 × 0.4 + 49 × 0.4) = 13.216 واتە 13.216 ÷ 68.552 × 100 = 19.28٪؛ و زێڕ 0.2 × 225 × 0.2 = 9 واتە 9 ÷ 68.552 × 100 = 13.13٪. پشکێک کە کێشی سەرمایەی 0.4ی هەیە، نزیکەی دوو لەسەر سێی مەترسییەکە دروست دەکات.",
+      "هەنگاوی 3، ئەڤێرج بە ئامانجی نۆسان: ڕەگی 68.552 نزیکەی 8.28٪یە (کۆنترۆڵ: 8.28 × 8.28 = 68.56). بە نۆسانی ئامانجی 10٪ کە لە توێژینەوەی هارڤی و هاوکاراندا بەکار هاتووە، هاوکۆلکەی ئەڤێرج 10 ÷ 8.28 = 1.21 دەبێت.",
+      "هەنگاوی 4، تاقیکردنەوەی پەستان: سیناریۆیەک لەبەرچاو بگرە کە بەشی پشک بە ئەندازەی دابەزینی 17.1٪ی پێنوێنی نیمچەگەیەنەرەکان لە تشرینی دووەم زیان بکات و لە ڕژێمی پەیوەندی ئەرێنیدا، قەرز 2 و زێڕ 4٪ دابەزن (دابەزینی قەرز و زێڕ گریمانەییە). زیانی پۆرتفۆلیۆ بەبێ ئەڤێرج 0.4 × 17.1 + 0.4 × 2 + 0.2 × 4 = 8.44٪ و بە ئەڤێرژی هەنگاوی 3 یەکسانە بە 8.44 × 1.21 = 10.21٪؛ زیاتر لە ساڵێکی تەواوی نۆسانی ئامانج لە مانگێکدا.",
+      "لێکدانەوە: مۆدێلی گشتگیر هەر ئەم دژبێژییە ئاشکرا دەکات؛ ئامانجگرتنی نۆسان لە دۆخی ئاساییدا ئەڤێرج بەرز دەکاتەوە، بەڵام کاتێک پشک و قەرزەکان هاوئاراستە دەبن، هەمان ئەڤێرج زیانی سیناریۆی پەستانەکە گەورەتر دەکات. کەواتە سەقفی ئەڤێرج دەبێت لە تاقیکردنەوەی پەستانەوە بێت، نەک تەنها لە نۆسانەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "پەیوەندییەکان جێگیر نین؛ کۆڤاریانسێک کە لە ماوەی ئارامدا خەمڵێنراوە، لە ماوەی فرۆشتنی ناچاریدا بەشی مەترسی ڕاستەقینە کەمتر لە ڕاستی نیشان دەدات.",
+      "باشترکردنی تەواو بە دەرەنجامە پڕ هەڵەکان لەوانەیە لە تەرخانکردنی سادەی کێشی یەکسان خراپتر کار بکات؛ ئاڵۆزی مۆدێل جێگەی کوالێتی داتا ناگرێتەوە.",
+      "ژمارەکانی ئەم نموونەیە گریمانەیین و تەنها میکانیزمەکە نیشان دەدەن؛ نۆسانەکان، پەیوەندییەکان و سیناریۆکان دەبێت لە داتای پۆرتفۆلیۆی خۆتەوە خەمڵێنرێن. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ماتریسی کۆڤاریانسم بە ڕێگای گرژبوون و بۆ چەند ڕژێمێکی بازاڕ خەمڵاندووە.",
+    "بەشی مەترسی هەر دارایی و هەر ستراتیژییەک، نەک تەنها کێشی سەرمایە، ڕاپۆرت دەکەم.",
+    "سنووری زیانم لەسەر دابەزینی چاوەڕوانکراو داناوە، نەک تەنها لەسەر VaR.",
+    "سیناریۆی پەیوەندی ئەرێنی پشک و قەرزەکان و فرۆشتنی ناچاری ئەڤێرجدارم تاقی کردووەتەوە.",
+    "بۆ هاوکۆلکەی ئەڤێرژی ناشی لە ئامانجگرتنی نۆسان سەقفی ڕەهام دیاری کردووە."
+   ],
+   "mistakes": [
+    "یەکخستنی کێشی سەرمایە لەگەڵ بەشی مەترسی لە پۆرتفۆلیۆی فرەداراییدا.",
+    "بەکارهێنانی کۆڤاریانسی نموونەیی خاو لە باشترکەری تێکڕای-گۆڕاودا.",
+    "ژماردنی ژمارەی ستراتیژییەکان لە جیاتی ژمارەی مەرجە سەربەخۆکان وەک پێوەری هەمەجۆرکردن.",
+    "جێبەجێکردنی تاقیکردنەوەی پەستان لە دەرەوەی مۆدێلی مەترسی و بەبێ تەرخانکردنی ئەگەر بۆ سیناریۆکان."
+   ],
+   "terms": [
+    [
+     "Risk Contribution",
+     "بەشی مەترسی؛ بەشێک لە گۆڕاو یان نۆسانی گشتی پۆرتفۆلیۆ کە دەدرێتە پاڵ داراییەک یان ستراتیژییەک."
+    ],
+    [
+     "Expected Shortfall",
+     "دابەزینی چاوەڕوانکراو؛ تێکڕای زیان لە خراپترین بەشی دابەشبوونی قازانج، کە بە پێچەوانەی VaR پێوەرێکی یەکگرتووە."
+    ],
+    [
+     "Covariance Shrinkage",
+     "گرژبوونی کۆڤاریانس؛ تێکەڵکردنی ماتریسی نموونەیی لەگەڵ پێکهاتەیەکی ئامانج بۆ کەمکردنەوەی هەڵەی خەمڵاندن."
+    ],
+    [
+     "Volatility Targeting",
+     "ئامانجگرتنی نۆسان؛ ڕێکخستنی قەبارەی پێگە بە ڕێژەی پێچەوانەی نۆسانی خەمڵێنراو بۆ جێگیر هێشتنەوەی مەترسی."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2193,5 +2373,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:16:00+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:16:05+00:00"
+  }
  }
 }

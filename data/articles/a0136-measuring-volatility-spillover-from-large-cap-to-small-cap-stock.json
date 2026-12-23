@@ -426,6 +426,176 @@
      "سرایت خالص؛ سرایت ارسالی منهای سرایت دریافتی یک بازار."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring volatility spillover from large-cap to small-cap stocks",
+   "dek": "A tutorial on quantifying the direction and intensity of volatility transmission from the S&P 500 to the Russell 2000 using the Diebold-Yilmaz directional spillover index, the momentum transmission ratio, and VIX implied volatility; including a step-by-step calculation based on the past week's data, during which the VIX fell from 25.40 to 17.00.",
+   "sections": [
+    {
+     "h": "Context: Easing fear and the lagging performance of small-cap stocks",
+     "t": [
+      "According to a U.S. capital market news outlet, the VIX surged 26.5% on December 10, 2026, to close at approximately 26, with a recent peak of nearly 36 on November 20; that closing level was at the 93.8th percentile of the past year, while the twelve-month average is approximately 18.5.",
+      "Subsequently, the pressure subsided: according to FRED data, the VIX fell from 25.40 on December 15 to 20.38 on December 17 and 17.00 on December 21. Cboe also reported that following a more than 3% decline in the S&P 500, the one-month option skew dropped from the 90th percentile to the 57th percentile; meaning investors liquidated their hedges.",
+      "In the market rebound, large-cap stocks led: based on site data, the weekly return of the S&P 500 was 5.22% and the Russell 2000 was 2.87%, with one-day returns of 0.66% and 0.32%, respectively. The question this article addresses is with what intensity volatility—not just returns—is transmitted from large-cap to small-cap stocks."
+     ]
+    },
+    {
+     "h": "Concept: Directional volatility spillover and the role of firm size",
+     "t": [
+      "Volatility spillover is the share of a market's variance forecast error that originates from shocks in another market. Diebold and Yilmaz measure this share using forecast error variance decomposition in a vector autoregression model, and in their 2012 version, they separate total spillover from directional spillover using a generalized framework that is invariant to variable ordering.",
+      "Why is the direction from large to small important? Large-cap stocks are more heavily traded and hedged, and macroeconomic information is typically reflected first in their prices and in index futures prices; it then transmits to less liquid stocks. Hong, Torous, and Valkanov demonstrated this same logic of gradual information diffusion for cross-asset predictability.",
+      "On the receiving end, small-cap stocks have two characteristics that amplify shock reception: greater sensitivity to illiquidity and risk asymmetry in tight credit regimes. Therefore, volatility spillover to small-cap stocks can occur both with a lag and with a larger magnitude."
+     ]
+    },
+    {
+     "h": "Research evidence: Spillover bursts, price delays, and small-cap vulnerability",
+     "t": [
+      "In their study of 19 global stock markets, Diebold and Yilmaz found that return spillover exhibits a smooth, upward trend without bursts, whereas volatility spillover has no trend and exhibits clear bursts. Thus, volatility spillover is a regime-dependent phenomenon and must be measured in rolling windows.",
+      "In the directional version, using daily data from January 1999 to January 2010, they showed that spillover between markets was limited before the 2007 crisis and increased as the crisis intensified; specifically, after the Lehman Brothers bankruptcy in September 2008, significant spillover occurred from the stock market to other markets.",
+      "Lo and MacKinlay strongly rejected the random walk hypothesis for the weekly returns of indices and size-sorted portfolios during the 1962–1985 period; evidence that stock prices, particularly in size-based portfolios, react to information with a lag.",
+      "Amihud showed that illiquidity has a stronger effect on small-cap stocks and that returns have a contemporaneous negative relationship with unexpected illiquidity. Perez-Quiros and Timmermann also showed that small firms have the greatest risk asymmetry between recessions and expansions."
+     ]
+    },
+    {
+     "h": "Analytical framework: Three tools for measuring large-to-small spillover",
+     "t": [
+      "The first tool, the momentum transmission ratio: Russell 2000 return divided by S&P 500 return across various horizons. A ratio of less than one during rallies and greater than one during declines is the classic pattern of asymmetric transmission.",
+      "The second tool, the directional spillover index: Estimate the daily volatility of the two indices using a bivariate vector autoregression model and generalized variance decomposition; subtract the spillover 'to Russell from S&P' from the reverse spillover to obtain the net spillover.",
+      "The third tool, the volatility transmission coefficient: Derive the S&P 500 daily implied volatility from the VIX and estimate the expected Russell 2000 volatility using the historical ratio coefficient of the two indices' volatility.",
+      "Perform the measurement in a rolling window; because volatility spillover is explosive, its long-term average during stress days is much lower than the actual value."
+     ]
+    },
+    {
+     "h": "Example using today's data: Transmission ratio, net spillover, and the fear-return scenario",
+     "t": [
+      "Step 1, momentum transmission ratio: At the one-day horizon 0.48, weekly 0.55, monthly 0.63, and annual 0.88. Small-cap stocks have followed only about half of the daily and weekly movement of large-cap stocks in the recent rally.",
+      "Step 2, hypothetical spillover index: Assume that a ten-day horizon variance decomposition shows 38% of Russell's forecast error variance comes from S&P shocks and 15% of S&P's variance comes from Russell shocks. The S&P net spillover is 23 units and the total spillover index is 26.5%.",
+      "Step 3, today's implied volatility: With the VIX at 17.0, the S&P 500 daily implied volatility is approximately 1.07%. With a hypothetical volatility transmission coefficient of 1.25, the expected daily volatility of the Russell 2000 is approximately 1.34% and its annual volatility is approximately 21.27%.",
+      "Step 4, fear-return scenario: If the VIX returns to the December 10 level of approximately 26, the S&P 500 daily volatility becomes approximately 1.64% and the expected Russell 2000 volatility becomes approximately 2.05%; a 0.71 percentage point increase for small-cap stocks versus 0.57 for large-cap stocks.",
+      "Step 5, easing intensity: The VIX drop from 25.40 to 17.00 was -33.07% and the one-month change recorded on the site is -52.63%; such a rapid decline is usually accompanied by a decrease in total spillover, but based on the finding that spillover is explosive, its return can also be sudden."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "A simple ratio of returns is not volatility spillover; it is only an initial indicator. To draw conclusions about direction, use generalized variance decomposition, which is not sensitive to variable ordering.",
+      "The volatility transmission coefficient is not constant and becomes larger for small-cap stocks in a credit stress and illiquidity regime; do not use the coefficient estimated from a calm period for a crisis scenario.",
+      "Price delays in small-cap portfolios can cause correlation and spillover to be underestimated in daily data; test results with weekly data as well. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "The momentum transmission ratio has been calculated across several time horizons.",
+    "The directional spillover index has been estimated in a rolling window.",
+    "Large-cap implied volatility has been converted from the VIX to daily volatility.",
+    "The volatility transmission coefficient has been estimated separately for the calm regime and the stress regime.",
+    "Results have been compared using daily and weekly data."
+   ],
+   "mistakes": [
+    "Equating return correlation with directional volatility spillover.",
+    "Using the long-term average of spillover during stress days.",
+    "Ignoring price delays and the illiquidity of small-cap stocks.",
+    "Interpreting the rapid VIX decline as the definitive end of the spillover period."
+   ],
+   "terms": [
+    [
+     "Volatility Spillover",
+     "Volatility spillover; the share of a market's volatility forecast error variance attributable to shocks from another market."
+    ],
+    [
+     "Directional Spillover",
+     "Directional spillover; spillover measured from a specific market to another specific market."
+    ],
+    [
+     "Net Spillover",
+     "Net spillover; transmitted spillover minus received spillover for a market."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی بڵاوبوونەوەی گۆڕانکاری لە پشکە گەورەکانەوە بۆ پشکە بچووکەکان",
+   "dek": "فێرکاریی پێوانەکردنی ئاراستە و توندیی گواستنەوەی گۆڕانکاری لە S&P 500 بۆ راسل 2000 بە بەکارهێنانی پێوەرەکانی بڵاوبوونەوەی ئاراستەداری دیبولد و ییلماز، ڕێژەی گواستنەوەی جووڵە و گۆڕانکاریی چاوەڕوانکراوی VIX؛ لەگەڵ ئەنجامدانی هەنگاو بە هەنگاوی ژمێرکارییەکان لەسەر داتای هەفتەی ڕابردوو کە تێیدا VIX لە 25.40 گەیشتە 17.00.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: هێوربوونەوەی ترس و دواکەوتنی پشکە بچووکەکان",
+     "t": [
+      "بەپێی ڕاپۆرتێکی دەزگایەکی هەواڵی بازاڕی سەرمایەی ئەمریکا لە 10ی دیسەمبەری 2026، VIX بە بەرزبوونەوەی 26.5 لەسەدی نزیکەی 26 داخرا و لوتکەی ئەم دواییەی نزیکەی 36 بوو لە 20ی نۆڤەمبەر؛ ئەو داخستنە لە سەدەی 93.8ی ساڵی ڕابردوودا بوو، لە کاتێکدا تێکڕای دوازدە مانگە نزیکەی 18.5ە.",
+      "پاشان پەستانی بازاڕ کەم بووەوە: بەپێی داتای FRED، VIX لە 25.40 لە 15ی دیسەمبەر گەیشتە 20.38 لە 17ی دیسەمبەر و 17.00 لە 21ی دیسەمبەر. Cboe هەروەها ڕایگەیاند دوای دابەزینی زیاتر لە 3 لەسەدی S&P 500، چەماوەیی (skewness) یەک مانگەی بژاردەکان (options) لە سەدەی 90ەوە هاتە سەدەی 57؛ واتە وەبەرهێنەران پارێزگارییەکانی مەترسییان نقد کردەوە.",
+      "لە کاتی گەڕانەوەی بازاڕدا، پشکە گەورەکان پێشەنگ بوون: بەپێی داتای ماڵپەڕەکە، قازانجی هەفتانەی S&P 500 یەکسان بوو بە 5.22 لەسەد و راسل 2000 یەکسان بوو بە 2.87 لەسەد، و قازانجی یەک ڕۆژە بە ڕیز 0.66 و 0.32 لەسەد بوو. پرسیاری ئەم وتارە ئەوەیە کە گۆڕانکاری، نەک تەنها قازانج، بە چ توندییەک لە پشکە گەورەکانەوە بۆ پشکە بچووکەکان دەگوازرێتەوە."
+     ]
+    },
+    {
+     "h": "چەمک: بڵاوبوونەوەی ئاراستەداری گۆڕانکاری و ڕۆڵی قەبارەی کۆمپانیا",
+     "t": [
+      "بڵاوبوونەوەی گۆڕانکاری (Volatility Spillover) واتە ئەو بەشەی هەڵەی پێشبینیی گۆڕانکاریی بازاڕێک کە لە شۆکەکانی بازاڕێکی ترەوە دێت. دیبولد و ییلماز ئەم بەشە بە شیکردنەوەی واریانسی هەڵەی پێشبینی لە مۆدێلێکی خۆگۆڕی ڤێکتۆری (VAR) دەپێون و لە وەشانی 2012دا، بە چوارچێوەیەکی گشتگیر کە هەستیار نییە بە ڕیزبەندی گۆڕاوەکان، بڵاوبوونەوەی گشتی و بڵاوبوونەوەی ئاراستەدار لە یەکتر جیا دەکەنەوە.",
+      "بۆچی ئاراستەی گەورە بۆ بچووک گرنگە؟ پشکە گەورەکان مامەڵەی زۆرتریان لەسەر دەکرێت و زیاتر پارێزگارییان لێ دەکرێت و زانیارییە گشتییەکان بەزۆری سەرەتا لە نرخەکانیاندا و لە نرخی گرێبەستەکانی داهاتووی شاخصەکاندا ڕەنگ دەداتەوە؛ پاشان بۆ پشکە کەمتر نقدکراوەکان دەگوازرێتەوە. هونگ، توروس و ڤالکانۆڤ هەمان لۆژیکی بڵاوبوونەوەی هێواشی زانیارییان بۆ پێشبینی‌کردنی نێوان داراییەکان نیشان دا.",
+      "لە لای وەرگردا، پشکە بچووکەکان دوو تایبەتمەندییان هەیە کە وەرگرتنی شۆک بەهێز دەکات: هەستیاریی زیاتر بە نەبوونی نقدینەیی و نایەکسانیی مەترسی لە ڕژێمە قەرزە سەختەکاندا. کەواتە بڵاوبوونەوەی گۆڕانکاری بۆ پشکە بچووکەکان دەکرێت هەم بە دواکەوتن و هەم بە مەودایەکی گەورەتر ڕوو بدات."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: تەقینەوەکانی بڵاوبوونەوە، دواکەوتنی نرخی و لاوازیی پشکە بچووکەکان",
+     "t": [
+      "دیبولد و ییلماز لە لێکۆڵینەوەی 19 بازاڕی پشکی جیهانیدا بۆیان دەرکەوت بڵاوبوونەوەی قازانج ڕەوتێکی نەرم و بەرزبووەوەی هەیە و بێ تەقینەوەیە، بەڵام بڵاوبوونەوەی گۆڕانکاری ڕەوتی نییە و تەقینەوەی ئاشکرای هەیە. کەواتە بڵاوبوونەوەی گۆڕانکاری دیاردەیەکی ڕژێمییە و دەبێت لە پەنجەرە گەڕۆکەکاندا بپێورێت.",
+      "لە وەشانی ئاراستەداردا، ئەوان لەسەر داتای ڕۆژانەی کانوونی دووەمی 1999 تا کانوونی دووەمی 2010 نیشانیان دا بڵاوبوونەوەی نێوان بازاڕەکان تا پێش قەیرانی 2007 سنووردار بوو و لەگەڵ توندبوونی قەیرانەکەدا زیادی کرد؛ بەتایبەت دوای مایەپووچبوونی لیمن برادەرز لە ئەیلوولی 2008، بڵاوبوونەوەیەکی گرنگ لە بازاڕی پشکەوە بۆ بازاڕەکانی تر ڕوویدا.",
+      "لۆ و مەک‌کینلی گریمانەی هەنگاوی هەڕەمەکییان بۆ قازانجی هەفتانەی شاخصەکان و پۆرتفۆلیۆ ڕیزبەندکراوەکان بەپێی قەبارە لە ماوەی 1962 تا 1985 بە توندی ڕەت کردەوە؛ بەڵگەیەک لەسەر ئەوەی نرخی پشک، بەتایبەت لە پۆرتفۆلیۆ قەبارە-تەوەرەکاندا، بە دواکەوتنەوە کاردانەوە بۆ زانیارییەکان نیشان دەدات.",
+      "ئامیهود نیشانی دا نەبوونی نقدینەیی کاریگەریی بەهێزتری لەسەر پشکە بچووکەکان هەیە و قازانج پەیوەندییەکی نەرێنیی هاوکاتی لەگەڵ نەبوونی نقدینەیی چاوەڕواننەکراودا هەیە. پێرێز-کیرۆس و تیمەرمان-یش نیشانیان دا کۆمپانیا بچووکەکان زۆرترین نایەکسانیی مەترسییان لە نێوان پاشەکشە و گەشەدا هەیە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ ئامراز بۆ پێوانی بڵاوبوونەوەی گەورە بۆ بچووک",
+     "t": [
+      "ئامرازی یەکەم، ڕێژەی گواستنەوەی جووڵە: قازانجی راسل 2000 دابەش بە قازانجی S&P 500 لە ئاسۆ جیاوازەکاندا. ڕێژەی کەمتر لە یەک لە کاتی بەرزبوونەوە و زیاتر لە یەک لە کاتی دابەزیندا، نەخشی کلاسیکی گواستنەوەی نایەکسانە.",
+      "ئامرازی دووەم، پێوەری بڵاوبوونەوەی ئاراستەدار: گۆڕانکاریی ڕۆژانەی دوو شاخصەکە بە مۆدێلێکی خۆگۆڕی ڤێکتۆری دوو گۆڕاوە و شیکردنەوەی واریانسی گشتگیر مەزەندە بکەن؛ بڵاوبوونەوەی «بۆ راسل لە S&P» کەم بکەنەوە لە بڵاوبوونەوەی پێچەوانە تا بڵاوبوونەوەی پوخت بەدەست بێت.",
+      "ئامرازی سێیەم، کۆئێفیسیێنتی گواستنەوەی گۆڕانکاری: گۆڕانکاریی ڕۆژانەی چاوەڕوانکراوی S&P 500 لە VIX وەربگرن و بە کۆئێفیسیێنتی مێژوویی ڕێژەی گۆڕانکاریی دوو شاخصەکە، گۆڕانکاریی چاوەڕوانکراوی راسل 2000 مەزەندە بکەن.",
+      "پێوانەکردنەکە لە پەنجەرەی گەڕۆکدا ئەنجام بدەن؛ چونکە بڵاوبوونەوەی گۆڕانکاری تەقینەوەییە، تێکڕای درێژخایەنی لە ڕۆژانی گرژی و ئاڵۆزیدا زۆر کەمترە لە بڕە ڕاستەقینەکە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ڕێژەی گواستنەوە، بڵاوبوونەوەی پوخت و سیناریۆی گەڕانەوەی ترس",
+     "t": [
+      "هەنگاوی 1، ڕێژەی گواستنەوەی جووڵە: لە ئاسۆی یەک ڕۆژە 0.48، هەفتانە 0.55، مانگانە 0.63 و ساڵانە 0.88. پشکە بچووکەکان لە بەرزبوونەوەی ئەم دواییەدا تەنها نزیکەی نیوەی جووڵەی ڕۆژانە و هەفتانەی پشکە گەورەکانیان بەدوادا هاتووە.",
+      "هەنگاوی 2، پێوەری بڵاوبوونەوەی گریمانەیی: گریمانە بکەن شیکردنەوەی واریانسی ئاسۆی دە ڕۆژە نیشان بدات 38 لەسەدی واریانسی هەڵەی راسل لە شۆکەکانی S&P و 15 لەسەدی واریانسی S&P لە شۆکەکانی راسل دێت. بڵاوبوونەوەی پوختی S&P یەکسانە بە 23 یەکە و پێوەری بڵاوبوونەوەی گشتی 26.5 لەسەدەیە.",
+      "هەنگاوی 3، گۆڕانکاریی چاوەڕوانکراوی ئەمڕۆ: بە VIX یەکسان بە 17.0، گۆڕانکاریی ڕۆژانەی چاوەڕوانکراوی S&P 500 نزیکەی 1.07 لەسەدەیە. بە کۆئێفیسیێنتی گواستنەوەی گۆڕانکاریی گریمانەیی 1.25، گۆڕانکاریی ڕۆژانەی چاوەڕوانکراوی راسل 2000 نزیکەی 1.34 لەسەد و ساڵانەکەی نزیکەی 21.27 لەسەد دەبێت.",
+      "هەنگاوی 4، سیناریۆی گەڕانەوەی ترس: ئەگەر VIX بۆ ئاستی 10ی دیسەمبەر واتە نزیکەی 26 بگەڕێتەوە، گۆڕانکاریی ڕۆژانەی S&P 500 نزیکەی 1.64 لەسەد و گۆڕانکاریی چاوەڕوانکراوی راسل 2000 نزیکەی 2.05 لەسەد دەبێت؛ بەرزبوونەوەی 0.71 یەکەی سەدی بۆ پشکە بچووکەکان بەرامبەر 0.57 بۆ پشکە گەورەکان.",
+      "هەنگاوی 5، توندیی هێورکردنەوە: دابەزینی VIX لە 25.40 بۆ 17.00 یەکسان بوو بە -33.07 لەسەد و گۆڕانی یەک مانگەی تۆمارکراو لە ماڵپەڕەکەدا -52.63 لەسەدەیە؛ دابەزینێکی ئەوەندە خێرا بەزۆری بە کەمبوونەوەی بڵاوبوونەوەی گشتی هاوڕێیە، بەڵام بەپێی دۆزینەوەی تەقینەوەییبوونی بڵاوبوونەوە، گەڕانەوەکەشی دەکرێت لەناکاو بێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بین",
+     "t": [
+      "ڕێژەی سادەی قازانجەکان بڵاوبوونەوەی گۆڕانکاری نییە؛ تەنها نیشانەیەکی سەرەتاییە. بۆ دەرەنجامگرتن لەسەر ئاراستە، لە شیکردنەوەی واریانسی گشتگیر کەڵک وەربگرن کە هەستیار نییە بە ڕیزبەندی گۆڕاوەکان.",
+      "کۆئێفیسیێنتی گواستنەوەی گۆڕانکاری جێگیر نییە و لە ڕژێمی گرژیی قەرز و دابەزینی نقدینەییدا بۆ پشکە بچووکەکان گەورەتر دەبێت؛ ئەو کۆئێفیسیێنتەی لە ماوەی ئارامدا مەزەندە کراوە بۆ سیناریۆی قەیران بەکار مەهێنن.",
+      "دواکەوتنی نرخی لە پۆرتفۆلیۆ پشکە بچووکەکاندا دەکرێت پەیوەندی و بڵاوبوونەوە لە داتای ڕۆژانەدا کەمتر لە ڕاستی نیشان بدات؛ دەرەنجامەکان بە داتای هەفتانەش تاقی بکەنەوە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێژەی گواستنەوەی جووڵە لە چەند ئاسۆیەکی کاتیدا ژمێرکراوە.",
+    "پێوەری بڵاوبوونەوەی ئاراستەدار لە پەنجەرەی گەڕۆکدا مەزەندە کراوە.",
+    "گۆڕانکاریی چاوەڕوانکراوی پشکە گەورەکان لە VIXەوە بۆ گۆڕانکاریی ڕۆژانە گۆڕدراوە.",
+    "کۆئێفیسیێنتی گواستنەوەی گۆڕانکاری لە ڕژێمی ئارام و ڕژێمی گرژیدا بە جیا مەزەندە کراوە.",
+    "دەرەنجامەکان بە داتای ڕۆژانە و هەفتانە بەراورد کراون."
+   ],
+   "mistakes": [
+    "یەکخستنی پەیوەندیی قازانج لەگەڵ بڵاوبوونەوەی ئاراستەداری گۆڕانکاری.",
+    "بەکارهێنانی تێکڕای درێژخایەنی بڵاوبوونەوە لە ڕۆژانی گرژیدا.",
+    "پشتگوێخستنی دواکەوتنی نرخی و کەمیی نقدینەیی پشکە بچووکەکان.",
+    "لێکدانەوەی دابەزینی خێرای VIX وەک کۆتایی یەکجاریی ماوەی بڵاوبوونەوە."
+   ],
+   "terms": [
+    [
+     "Volatility Spillover",
+     "بڵاوبوونەوەی گۆڕانکاری؛ بەشی شۆکەکانی بازاڕێک لە واریانسی هەڵەی پێشبینیی گۆڕانکاریی بازاڕێکی تر."
+    ],
+    [
+     "Directional Spillover",
+     "بڵاوبوونەوەی ئاراستەدار؛ بڵاوبوونەوەیەک کە لە بازاڕێکی دیاریکراوەوە بۆ بازاڕێکی دیاریکراوی تر دەپێورێت."
+    ],
+    [
+     "Net Spillover",
+     "بڵاوبوونەوەی پوخت؛ بڵاوبوونەوەی نێردراو کەم بکەنەوە لە بڵاوبوونەوەی وەرگیراوی بازاڕێک."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2150,5 +2320,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:05:59+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:06:06+00:00"
+  }
  }
 }

@@ -358,6 +358,168 @@
      "سهامی با سود نقدی پایدار که سرمایه‌گذاران آن را جانشین اوراق می‌دانند و به بازده اوراق حساس است."
     ]
    ]
+  },
+  "en": {
+   "title": "Analyzing the behavior of defensive and defensive-oriented stocks in high-volatility regimes",
+   "dek": "Understand how defensive stocks (consumer staples, utilities, and healthcare) behave in a high-volatility regime, why their advantage fades rapidly during market rebounds, and how to weigh portfolio beta, valuation, and bond yields together within a quantitative framework.",
+   "sections": [
+    {
+     "h": "Context: Two contrasting weeks on Wall Street",
+     "t": [
+      "During the week of December 7-11, the S&P 500 index fell 3.16% to close at 7066.17, the technology sector (XLK) retreated 6.60%, and the VIX rose 7.29% to reach 23.25. The following week, the trend reversed: XLK gained 7.32% over five sessions and the SPY fund rose about 2.22%, while the Consumer Staples Select Sector SPDR Fund (XLP) fell 2.10%.",
+      "Simultaneously, according to FRED data, the VIX dropped from 25.40 on December 15 to 17.00 on December 21, and the S&P 500 closed at 7349.16 on December 21. XTB had reported on December 10 that XLP had risen about 11% over the previous three months, while the S&P 500 had fallen about 5%; this represents an outperformance of approximately 15 percentage points for the defensive sector."
+     ]
+    },
+    {
+     "h": "Concept: Being defensive means low beta, not guaranteed returns",
+     "t": [
+      "Defensive stocks are companies whose product demand is less sensitive to the economic cycle, such as consumer staples, utilities, and healthcare. Their statistical characteristic is a beta of less than 1; meaning they fall less in market downturns and rise less in rallies. The SPLV fund is a practical example of this logic: it selects 100 stocks with the lowest realized volatility, and 27% of it is allocated to utilities.",
+      "The term \"defensive\" in this discussion refers to investor behavior: the rotation of capital toward these sectors when implied volatility rises. This rotation itself moves prices; therefore, defensive stocks benefit from both low beta and capital inflows in a high-stress regime, and both advantages reverse simultaneously during a market rebound.",
+      "“Build your portfolio like a house where every room has a purpose: one for shelter, one for growth, one for cash. A house with nothing but a living room is cold in winter.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: The low-volatility anomaly and leverage constraints",
+     "t": [
+      "Blitz and van Vliet showed that low-volatility stocks have higher risk-adjusted returns, and the annual alpha difference between global low-volatility and high-volatility deciles reached 12% in the 1986-2006 period. Baker, Bradley, and Wurgler attributed part of this anomaly to the \"benchmark tracking\" constraint among institutional managers, which limits arbitrage of low-beta stocks.",
+      "Frazzini and Pedersen, in the \"Betting Against Beta\" (BAB) model, showed that investors with leverage constraints buy high-beta stocks at a premium; however, when financing constraints tighten, the return of the BAB factor decreases and betas compress toward 1. This is the moment when, at the peak of stress, correlations rise and the gap between defensive and aggressive behavior narrows.",
+      "Novy-Marx and Velikov warned that accounting for transaction costs reduces the profitability of BAB by approximately 60%, and market volatility explains 47% of its time-series variation. The practical takeaway is that the low-risk factor itself is dependent on the volatility regime and should not be considered an unconditional safe haven."
+     ]
+    },
+    {
+     "h": "Analytical framework: Three metrics for evaluating a defensive haven",
+     "t": [
+      "Conditional beta: Divide the defensive sector's return separately in down and up weeks by the index return. An asymmetric ratio means the defensive sector has acted as insurance, but the cost of this insurance is paid during the rally.",
+      "Valuation pressure: XTB reported the forward P/E ratio of consumer staples at 24.7x, with a 10-year average of 20.3x, which is 2.4 standard deviations above the historical mean. A haven bought at a high price is more vulnerable when volatility normalizes.",
+      "Competition with bonds: Many defensive stocks are considered \"bond substitutes\"; therefore, compare the earnings yield (the inverse of P/E) with the 10-year Treasury bond yield.",
+      "Alongside these three, track the VIX path: Rotation into defensive stocks usually begins with a spike in implied volatility and reverses as it subsides."
+     ]
+    },
+    {
+     "h": "Example using today's data: The cost of the haven in the rebound week",
+     "t": [
+      "Step 1, volatility subside: The change in VIX from 25.40 to 17.00 is -33.07%; meaning the regime has shifted from high-stress to calmer.",
+      "Step 2, rally week beta: The ratio of XLK return to SPY is 3.30, and the ratio of XLP to SPY is -0.95. XLP's underperformance relative to the market this week was 4.32 percentage points; this is the cost of holding the haven at the moment of risk reversal.",
+      "Step 3, valuation versus bonds: The earnings yield of consumer staples with a forward P/E of 24.7x is 4.05%. With a 5.02% yield on the 10-year bond on December 21, the spread is -0.97 percentage points; meaning this sector is not cheaper than credit-risk-free bonds in terms of current yield. The P/E gap from the 10-year average is also 21.67%.",
+      "Step 4, portfolio beta: A hypothetical portfolio with a 0.6 weight in defensive stocks with a hypothetical beta of 0.6, and a 0.4 weight in cyclical stocks with a hypothetical beta of 1.2, has a beta of 0.84. If the 3.16% drop of the week of December 7-11 were to repeat, the expected portfolio drop based on beta is 2.65%; and in a week like the following one with a 2.22% gain, the expected gain would be 1.86%."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Historical beta does not remain constant during a crisis; Frazzini and Pedersen showed that increased funding liquidity risk compresses betas toward 1. Therefore, the calculation in Step 4 is only an approximation, and in a real crash, the drop in a defensive portfolio can approach the market drop.",
+      "Late rotation into defensive stocks after a VIX spike usually means buying at peak valuation and missing the rebound; the transaction costs of frequent rotations, as Novy-Marx and Velikov showed, also erode a large portion of the advantage. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have measured the defensive sector beta separately in down and up weeks.",
+    "I have compared the sector's forward P/E ratio with its long-term average.",
+    "I have placed the earnings yield against the 10-year bond yield.",
+    "I have examined the VIX path and the volatility regime before sectoral rotation.",
+    "I have included the transaction costs of rotating between sectors in the calculation."
+   ],
+   "mistakes": [
+    "Considering any stock that has fallen less in a single week as defensive.",
+    "Assuming constant beta during crisis periods.",
+    "Ignoring the high valuation of havens after capital rotation.",
+    "Forgetting the competition of bond-substitute stocks with high Treasury yields."
+   ],
+   "terms": [
+    [
+     "Low-Volatility Anomaly",
+     "Empirical observation that low-volatility and low-beta stocks have had higher risk-adjusted returns than high-volatility stocks."
+    ],
+    [
+     "Betting Against Beta",
+     "A factor that holds a long leveraged position in low-beta stocks and a short position in high-beta stocks."
+    ],
+    [
+     "Bond Proxy",
+     "Stocks with stable dividends that investors consider bond substitutes and are sensitive to bond yields."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکردنەوەی ڕەفتاری پشکە بەرگرییەکان و بەرگری‌کارانە لە ڕژێمەکانی بەرزبوونەوەی گۆڕانکارییەکاندا",
+   "dek": "تێبگە کە پشکە بەرگرییەکان (کاڵای بەکاربەریی سەرەکی، خزمەتگوزارییە گشتییەکان و تەندروستی) لە ڕژێمی بەرزبوونەوەی گۆڕانکارییەکاندا چۆن ڕەفتار دەکەن، بۆچی سوودەکەیان لە کاتی گەڕانەوەی بازاڕدا بەخێرایی کەم دەبێتەوە و چۆن بێتا (beta)-ی سەبەتە، نرخاندن و قازانجی قەواڵەکان لە چوارچێوەیەکی چەندایەتیدا پێکەوە هەڵدەسەنگێنیت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دوو هەفتەی دژبەیەک لە وۆڵ ستریت",
+     "t": [
+      "لە هەفتەی ٧ تا ١١ی کانوونی یەکەم، پێنوێنی S&P 500 بە دابەزینی ٣.١٦٪ لە ٧٠٦٦.١٧ داخرا، بەشی تەکنەلۆژیا (XLK) ٦.٦٠٪ پاشەکشەی کرد و VIX بە گەشەی ٧.٢٩٪ گەیشتە ٢٣.٢٥. هەفتەی دواتر دۆخەکە پێچەوانە بووەوە: XLK لە پێنج دانیشتندا ٧.٣٢٪ و سندوقی SPY نزیکەی ٢.٢٢٪ بەرز بوونەوە، بەڵام سندوقی کاڵای بەکاربەریی سەرەکی (XLP) ٢.١٠٪ دابەزی.",
+      "هاوکات VIX بەپێی داتای FRED لە ٢٥.٤٠ لە ١٥ی کانوونی یەکەم گەیشتە ١٧.٠٠ لە ٢١ی کانوونی یەکەم و S&P 500 لە ٢١ی کانوونی یەکەم لەسەر ٧٣٤٩.١٦ داخرا. XTB لە ١٠ی کانوونی یەکەم ڕاپۆرتی دابوو کە XLP لە سێ مانگی ڕابردوودا نزیکەی ١١٪ بەرز بووەتەوە، لە کاتێکدا S&P 500 نزیکەی ٥٪ دابەزیوە؛ واتە باڵادەستییەکی نزیکەی ١٥ خاڵی سەدیی بەشی بەرگری."
+     ]
+    },
+    {
+     "h": "چەمک: بەرگریبوون واتە بێتای نزم، نەک قازانجی مسۆگەر",
+     "t": [
+      "پشکە بەرگرییەکان (Defensive Stocks) ئەو کۆمپانیایانەن کە داواکاری بۆ بەرهەمەکانیان هەستیارییەکی کەمی بۆ سووڕی ئابووری هەیە؛ وەک کاڵای بەکاربەریی سەرەکی، خزمەتگوزارییە گشتییەکان (Utilities) و تەندروستی. تایبەتمەندیی ئامارییان بێتای کەمتر لە ١ـە؛ واتە لە دابەزینی بازاڕدا کەمتر دادەبەزن و لە بەرزبوونەوەشدا کەمتر بەرز دەبنەوە. سندوقی SPLV نموونەیەکی کردەیی ئەم لۆژیکەیە: ١٠٠ پشک بە کەمترین گۆڕانکاریی بەدیهاتوو هەڵدەبژێرێت و ٢٧٪ی بۆ خزمەتگوزارییە گشتییەکان تەرخان کراوە.",
+      "وشەی «بەرگری‌کارانە» لەم باسەدا ئاماژەیە بۆ ڕەفتاری وەبەرهێنەر: سووڕانەوەی سەرمایە بەرەو ئەم بەشانە کاتێک گۆڕانکاریی ناڕاستەوخۆ بەرز دەبێتەوە. ئەم سووڕانەوەیە خۆی نرخ دەجووڵێنێت؛ بۆیە بەرگرییەکان لە ڕژێمی پڕکێشەشدا هەم لە بێتای نزم سوود وەردەگرن و هەم لە ڕۆیشتنی پارە، و لە کاتی گەڕانەوەی بازاڕدا هەردوو سوودەکە پێکەوە پێچەوانە دەبنەوە.",
+      "«سەبەتەی سەرمایە وەک خانوویەک بنیات بنێ کە هەر ژوورێکی کارێکی هەیە: یەکێک بۆ پەنا، یەکێک بۆ گەشە، یەکێک بۆ پارەی نەقد؛ خانوویەک کە تەنها دیوەخانی هەبێت، لە زستاندا ساردە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: نائاساییبوونی گۆڕانکاریی نزم و بەربەستی قەرز",
+     "t": [
+      "Blitz و van Vliet نیشانیان دا کە پشکە گۆڕانکاریی نزمەکان قازانجی ڕێکخراو بە ڕێژەی مەترسیی بەرزتریان هەیە و جیاوازیی ئاڵفای ساڵانەی دەیەکەکانی گۆڕانکاریی نزم و بەرز لە جیهاندا لە ماوەی ١٩٨٦ تا ٢٠٠٦ گەیشتە ١٢٪. Baker، Bradley و Wurgler بەشێک لەم نائاساییبوونەیان بۆ بەربەستی «شکستی پێنوێنی سەرچاوە» لە بەڕێوەبەرانی دامەزراوەیی گەڕاندەوە کە ئاربیتراژی پشکە بێتا نزمەکان سنووردار دەکات.",
+      "Frazzini و Pedersen لە مۆدێلی «شرط‌بندی دژی بێتا» (BAB) نیشانیان دا ئەو وەبەرهێنەرانەی بەربەستی قەرزیان هەیە، پشکە بێتا بەرزەکان بە گران دەکڕن؛ بەڵام کاتێک بەربەستەکانی دابینکردنی دارایی سەختتر دەبێت، قازانجی عاملی BAB دادەبەزێت و بێتاکان بەرەو ١ دەگۆشرێن. ئەمە هەمان ئەو ساتەیە کە لە لووتکەی کێشەکاندا، پەیوەندییەکان بەرز دەبنەوە و مەودای ڕەفتاری بەرگری و هێرشبەرانە کەم دەبێتەوە.",
+      "Novy-Marx و Velikov هۆشدارییان دا کە لەبەرچاوگرتنی تێچووی مامەڵەکان قازانجداربوونی BAB نزیکەی ٦٠٪ کەمدەکاتەوە و گۆڕانکاریی بازاڕ ٤٧٪ی گۆڕانکارییە کاتییەکانی ڕوون دەکاتەوە. پەیامی کردەیی ئەوەیە کە عاملی مەترسیی نزم خۆی بەستراوەتەوە بە ڕژێمی گۆڕانکاری و نابێت وەک پەناگەیەکی بێ مەرج سەیر بکرێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ پێوەر بۆ هەڵسەنگاندنی پەناگەی بەرگری",
+     "t": [
+      "بێتای مەرجدار: قازانجی بەشی بەرگری بە جیا لە هەفتە دابەزین و بەرزبوونەوەکاندا دابەش بکە بەسەر قازانجی پێنوێنەکەدا. ڕێژەی نایەکسان واتە بەشی بەرگری ڕۆڵی بیمەی بینیوە، بەڵام تێچووی ئەم بیمەیە لە بەرزبوونەوەدا دەدرێت.",
+      "فشاری نرخاندن: XTB ڕێژەی P/Eی داهاتووی کاڵای بەکاربەریی سەرەکی ٢٤.٧ هێندە و تێکڕای ١٠ ساڵەی ٢٠.٣ هێندە ڕاگەیاندووە کە ٢.٤ لادانی پێوانەیی لە تێکڕای مێژوویی بەرزترە. پەناگەیەک کە بە گران بکرێت، لە ئاساییبوونەوەی گۆڕانکارییەکاندا زیاتر زیانپێکەوتووە.",
+      "کێبڕکێ لەگەڵ قەواڵەکان: زۆرێک لە پشکە بەرگرییەکان بە «جێگرەوەی قەواڵەکان» دەژمێردرێن؛ بۆیە قازانجی سوود (پێچەوانەی P/E) لەگەڵ قازانجی قەواڵەی ١٠ ساڵەی خەزێنە بەراورد بکە.",
+      "لەپاڵ ئەم سێیانەدا، ڕێڕەوی VIX بەدواداچوون بکە: سووڕانەوە بەرەو بەرگرییەکان بەزۆری بە بازدانی گۆڕانکاریی ناڕاستەوخۆ دەست پێ دەکات و بە کەمبوونەوەی پێچەوانە دەبێتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: تێچووی پەناگە لە هەفتەی گەڕانەوەدا",
+     "t": [
+      "هەنگاوی ١، کەمبوونەوەی گۆڕانکاری: گۆڕانی VIX لە ٢٥.٤٠ بۆ ١٧.٠٠ یەکسانە بە ٣٣.٠٧-٪؛ واتە ڕژێم لە پڕکێشەوە بۆ ئارامتر گۆڕاوە.",
+      "هەنگاوی ٢، بێتای هەفتەی بەرزبوونەوە: ڕێژەی قازانجی XLK بۆ SPY یەکسانە بە ٣.٣٠ و ڕێژەی XLP بۆ SPY یەکسانە بە ٠.٩٥-. پاشەکشەی XLP لە بازاڕ لەم هەفتەیەدا ٤.٣٢ خاڵی سەدی بوو؛ ئەمە تێچووی هێشتنەوەی پەناگە لە ساتی گەڕانەوەی مەترسییە.",
+      "هەنگاوی ٣، نرخاندن بەرامبەر قەواڵەکان: قازانجی سوودی کاڵای بەکاربەریی سەرەکی بە P/Eی داهاتووی ٢٤.٧ یەکسانە بە ٤.٠٥٪. لەگەڵ قازانجی ٥.٠٢٪ی قەواڵەی ١٠ ساڵە لە ٢١ی کانوونی یەکەم، مەوداکە دەبێتە ٠.٩٧- خاڵی سەدی؛ واتە ئەم بەشە لە ڕووی قازانجی ئێستاوە لە قەواڵەی بێ مەترسیی قەرز هەرزانتر نییە. مەودای P/E لە تێکڕای ١٠ ساڵەش ٢١.٦٧٪یە.",
+      "هەنگاوی ٤، بێتای سەبەتە: سەبەتەیەکی گریمانەیی بە کێشی ٠.٦ لە پشکە بەرگرییەکان بە بێتای گریمانەیی ٠.٦ و کێشی ٠.٤ لە پشکە سووڕییەکان بە بێتای گریمانەیی ١.٢، بێتای ٠.٨٤ی هەیە. ئەگەر دابەزینی ٣.١٦٪ی هەفتەی ٧ تا ١١ی کانوونی یەکەم دووبارە ببێتەوە، دابەزینی چاوەڕوانکراوی سەبەتە لەسەر بنەمای بێتا ٢.٦٥٪یە؛ و لە هەفتەیەکی وەک هەفتەی دواتر بە گەشەی ٢.٢٢٪، گەشەی چاوەڕوانکراو ١.٨٦٪ دەبێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "بێتای مێژوویی لە قەیراندا جێگیر نامێنێتەوە؛ Frazzini و Pedersen نیشانیان دا بەرزبوونەوەی مەترسیی نەختینەیی دابینکردنی دارایی بێتاکان بەرەو ١ دەگۆشرێت. بۆیە ژماردنی هەنگاوی ٤ تەنیا خەمڵاندنە و لە داڕمانی ڕاستەقینەدا، دابەزینی سەبەتەی بەرگری دەکرێت نزیک ببێتەوە لە دابەزینی بازاڕ.",
+      "سووڕانەوەی درەنگوەخت بۆ بەرگرییەکان دوای بازدانی VIX، بەزۆری بە واتای کڕین لە لووتکەی نرخاندن و بەجێمان لە گەڕانەوەیە؛ تێچووی مامەڵەی سووڕانەوە دووبارەکانیش، وەک ئەوەی Novy-Marx و Velikov نیشانیان دا، بەشێکی گەورەی سوودەکە لەناو دەبات. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "بێتای بەشی بەرگریم بە جیا لە هەفتە دابەزین و بەرزبوونەوەکاندا هەڵسەنگاندووە.",
+    "ڕێژەی P/Eی داهاتووی بەشەکەم لەگەڵ تێکڕای درێژخایەنی بەراورد کردووە.",
+    "قازانجی سوودم لە بەرامبەر قازانجی قەواڵەی ١٠ ساڵە داناوە.",
+    "ڕێڕەوی VIX و ڕژێمی گۆڕانکاریم پێش سووڕانەوەی بەشیی لێکۆڵینەوە کردووە.",
+    "تێچووی مامەڵەی سووڕانەوە لەنێوان بەشەکانم لە ژماردنەکەدا هێناوە."
+   ],
+   "mistakes": [
+    "بەرگری زانینی هەر پشکێک کە لە هەفتەیەکدا کەمتر دابەزیوە.",
+    "گریمانەی جێگیربوونی بێتا لە ماوەکانی قەیراندا.",
+    "پشتگوێخستنی نرخاندنی بەرزی پەناگەکان دوای سووڕانەوەی سەرمایە.",
+    "لەبیرکردنی کێبڕکێی پشکە جێگرەوەکانی قەواڵە لەگەڵ قازانجی بەرزی خەزێنە."
+   ],
+   "terms": [
+    [
+     "Low-Volatility Anomaly",
+     "بینینی ئەزموونی کە پشکە گۆڕانکاریی نزم و بێتا نزمەکان قازانجی ڕێکخراو بە ڕێژەی مەترسیی بەرزتریان لە پشکە گۆڕانکاریی بەرزەکان هەبووە."
+    ],
+    [
+     "Betting Against Beta",
+     "عاملی کە پێگەی کڕینی قەرزی لە پشکە بێتا نزمەکان و فرۆشتن لە پشکە بێتا بەرزەکان هەیە."
+    ],
+    [
+     "Bond Proxy",
+     "پشکگەلێک بە قازانجی نەختینەیی جێگیر کە وەبەرهێنەران وەک جێگرەوەی قەواڵە سەیری دەکەن و بە قازانجی قەواڵەکان هەستیارە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2090,5 +2252,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:41+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:47+00:00"
+  }
  }
 }

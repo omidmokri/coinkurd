@@ -391,6 +391,172 @@
      "میانگین نسبت قدرمطلق بازده روزانه به حجم دلاری معاملات؛ هرچه بزرگ‌تر، هر دلار معامله قیمت را بیشتر جابه‌جا می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Analyzing Trader Behavior in Conditions of Low Liquidity and High Slippage",
+   "dek": "Understand why a thinning order book does not merely increase execution costs, but also alters trader decision-making under time pressure and emotional stress; calculate slippage in terms of risk using S&P 500 futures depth data and the VIX decline in December 2026.",
+   "sections": [
+    {
+     "h": "Context: $1.5 Million Depth and the Low-Volume Year-End Market",
+     "t": [
+      "A Goldman Sachs note dated November 20, 2026, estimated the top-of-book depth in E-mini S&P 500 futures at only $1.5 million, whereas the long-term average for this metric typically ranges between $13 million and $18 million, with Goldman considering the $7 million level the threshold for \"stressed liquidity.\" According to the same report, relatively small orders moved the contract price by 0.4% to 0.6%.",
+      "We have now reached the final weeks of the year. The S&P 500 closed at 7349.16 on December 21, gaining 5.22% in one week; the VIX was at 17.0 that same day, with a one-month change of -52.63%. A Trade Ideas report on December 18 noted that in low-volume holiday markets, \"spreads widen\" and market orders \"fill further away from the price you saw.\""
+     ]
+    },
+    {
+     "h": "Concept: Slippage as a Behavioral Trigger, Not Just a Cost",
+     "t": [
+      "Slippage is the difference between the executed price and the price the trader saw on the screen at the moment of decision. In a deep market, this difference is negligible; however, when order book depth decreases, every market order \"eats\" through multiple price levels, and slippage becomes a fixed component of the trade outcome.",
+      "From a behavioral finance perspective, market thinness activates three psychological channels: First, time pressure, as prices move faster than planned. Second, the intensity of emotional reactions to sudden gains and losses. Third, anchoring bias to a price that was seen but never available. The result is that the trader reacts to instantaneous price movement rather than executing their plan.",
+      "“Algorithms have no feelings, but they feed on ours. The future of markets is not machine against machine; it is machine against human emotion.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Emotion, Time Pressure, and Liquidity Evaporation",
+     "t": [
+      "Lo, Repin, and Steenbarger (2005), in a clinical study of 80 day traders with daily monitoring of emotional states over a five-week period, showed that individuals who exhibited more intense emotional reactions to gains and losses, whether positive or negative, recorded significantly poorer trading performance.",
+      "Kocher, Pahlke, and Trautmann (2013) found in two experiments that time pressure has no effect on risk attitude in the domain of gains, but increases risk aversion in the domain of losses, making individuals simultaneously more loss-averse and more greedy; a combination that leads to hasty trade exits or price chasing in a high-slippage market.",
+      "At the market level, Nagel (2012) showed that liquidity provision returns are predictable by the VIX and spike during periods of turmoil; meaning the withdrawal of liquidity providers is the primary driver of \"liquidity evaporation.\" Amihud (2002) also demonstrated that stock returns are negatively related to contemporaneous unexpected illiquidity. The Bank of England's research on the removal of the Swiss Franc cap also showed that algorithmic traders withdrew liquidity and created noise volatility, while human traders acted in the opposite manner."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Translating Slippage into a Risk Budget",
+     "t": [
+      "Step one is assessing the liquidity status before entry: order book depth, spread width, and time of day. The Trade Ideas report emphasizes that trading before and after official hours is even thinner.",
+      "Step two is adding estimated slippage to the stop-loss distance; meaning the actual loss equals the stop-loss distance plus the potential slippage upon exit. In a normal market, this can be ignored, but not in a thin market.",
+      "Step three is reducing position size until the actual loss, not the loss on paper, remains within the risk budget. The same report explicitly states: \"Reduce size.\"",
+      "Step four is writing a behavioral rule before entry: if the price is filled with slippage, the trader must not move the stop-loss or send a new market order to compensate. This rule is a direct response to the findings of Kocher et al. regarding behavior under time pressure."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: 0.4% to 0.6% Slippage in a Hypothetical Account",
+     "t": [
+      "First, let us quantify the intensity of the thinness. The $1.5 million depth is only about 11.5% of the long-term average floor, and its ceiling is 12 times the current depth on average.",
+      "If we apply the same 0.4% to 0.6% price impact to the S&P 500 close of 7349.16, the displacement caused by an average order would be between 29.40 and 44.09 index points.",
+      "Consider a hypothetical $100,000 account with a 1% risk rule per trade; the risk budget is $1,000. If the notional value of the hypothetical position is $200,000 and the stop-loss is 0.5%, the loss on paper is exactly $1,000. However, 0.4% to 0.6% slippage on exit adds $800 to $1,200; that is 80% to 120% of the risk budget.",
+      "In the worst-case scenario, the actual loss is $2,200 or 2.2% of the account. For the actual loss to remain $1,000 with 0.6% slippage, the notional value of the position must be reduced to about $90,909.09, which is less than half.",
+      "Another behavioral note: The VIX dropped from about 26 on December 10 to 17.0 on December 21, a decline of about 34.6%, and is now below the 12-month average of 18.5. The apparent calm of the fear index does not necessarily mean a return of order book depth; these two must be measured separately."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Slippage in a thin market is asymmetric: in an emergency exit, which is the exact moment the stop-loss is triggered, the highest slippage occurs. Nagel's research shows that liquidity withdraws precisely during periods of turmoil.",
+      "The finding by Lo et al. warns that intense emotional reaction, whether to sudden gain or loss, is associated with poorer performance; high slippage produces exactly these sudden shocks.",
+      "Therefore, risk must be defined based on actual loss and after slippage, position size must be reduced in a low-volume market, and behavioral rules must be written before entry. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Before entry, assess order book depth and spread width and compare them with the normal average of that market.",
+    "Add estimated slippage to the stop-loss distance and size the position based on the actual loss.",
+    "During off-hours and holidays, avoid market orders or reduce size.",
+    "Write down the rule \"After slippage, the stop-loss is not moved\" before entry.",
+    "Do not equate VIX calm with order book depth and track both separately."
+   ],
+   "mistakes": [
+    "Anchoring to a price seen on the screen and attempting to \"reclaim\" slippage with a new trade.",
+    "Calculating risk with a stop-loss on paper and ignoring the cost of exit in a thin market.",
+    "Increasing position size after a loss caused by slippage to recover quickly.",
+    "Relying on market orders at the moment of news announcements when liquidity providers have withdrawn."
+   ],
+   "terms": [
+    [
+     "Slippage (لغزش)",
+     "The difference between the executed price and the price seen when the order was sent; it becomes larger and more asymmetric in a thin market."
+    ],
+    [
+     "Top-of-Book Depth (عمق بهترین سطح)",
+     "The dollar volume of orders available at the best bid and ask; a metric used by Goldman Sachs to measure liquidity pressure in E-mini futures."
+    ],
+    [
+     "Amihud Illiquidity (غیرنقدشوندگی آمیهود)",
+     "The average ratio of absolute daily returns to dollar trading volume; the larger it is, the more each dollar traded moves the price."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکردنەوەی ڕەفتاری مامەڵەکاران لە دۆخی نزمبوونی نەختینەیی و لغاوچوونی بەرزدا",
+   "dek": "تێبگە لەوەی بۆچی کەمبوونەوەی قووڵایی دەفتەری فەرمانەکان تەنها تێچووی جێبەجێکردن بەرز ناکاتەوە، بەڵکو بڕیاردانی مامەڵەکار لەژێر فشاری کات و سۆزدا دەگۆڕێت؛ بە بەکارهێنانی داتای قووڵایی گرێبەستە داهاتووەکانی S&P 500 و دابەزینی VIX لە کانوونی یەکەمی 2026، لغاوچوون بە زمانی مەترسی حیساب بکە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: قووڵایی 1.5 ملیۆن دۆلاری و بازاڕی قەبارە نزم لە کۆتایی ساڵدا",
+     "t": [
+      "تێبینییەکەی گۆڵدمان ساکس بە ڕێکەوتی 20ی تشرینی دووەمی 2026، قووڵایی باشترین ئاستی دەفتەری فەرمانەکان (top-of-book) لە گرێبەستە داهاتووەکانی E-mini بۆ پێوەرەی S&P 500 تەنها بە 1.5 ملیۆن دۆلار مەزەندە کرد؛ لە کاتێکدا تێکڕای درێژخایەنی ئەم پێوەرە بەزۆری لە نێوان 13 بۆ 18 ملیۆن دۆلاردایە و گۆڵدمان ئاستی 7 ملیۆن دۆلار بە سنووری «نەختینەیی لەژێر فشاردا» دەزانێت. بەپێی هەمان ڕاپۆرت، فەرمانە نەک زۆر گەورەکانیش نرخی گرێبەستەکەیان 0.4 بۆ 0.6 لەسەد دەجوڵاند.",
+      "ئێستا گەیشتووینەتە هەفتەکانی کۆتایی ساڵ. پێوەرەی S&P 500 لە ڕۆژی 21ی کانوونی یەکەم لە 7349.16 خاڵ داخرا و لە یەک هەفتەدا 5.22 لەسەد گەشەی کرد؛ VIX لە هەمان ڕۆژدا لەسەر 17.0 بوو و گۆڕانکاری مانگانەکەی -52.63 لەسەد بوو. ڕاپۆرتی Trade Ideas لە 18ی کانوونی یەکەمدا بیردەخاتەوە کە لە بازاڕە قەبارە نزمەکانی پشوودا «جیاوازی نرخ (سپرید) فراوانتر دەبێت» و فەرمانی بازاڕ «دوورتر لەو نرخەی بینیوتە جێبەجێ دەبێت»."
+     ]
+    },
+    {
+     "h": "چەمک: لغاوچوون وەک هاندەرێکی ڕەفتاری، نەک تەنها تێچوو",
+     "t": [
+      "لغاوچوون (Slippage) بریتییە لە مەودای نێوان نرخی جێبەجێکراو و ئەو نرخەی کە مامەڵەکار لە کاتی بڕیارداندا لەسەر شاشەکە بینیویەتی. لە بازاڕی قووڵدا ئەم مەودایە کەمە؛ بەڵام کاتێک قووڵایی دەفتەری فەرمانەکان کەم دەبێتەوە، هەر فەرمانێکی بازاڕ چەند ئاستێکی نرخ «دەخوات» و لغاوچوون دەبێتە بەشێکی جێگیر لە ئەنجامی مامەڵەکە.",
+      "لە ڕوانگەی دارایی ڕەفتارییەوە، کەمقووڵیی بازاڕ سێ کەناڵی دەروونی چالاک دەکات: یەکەم، فشاری کات؛ چونکە نرخ خێراتر لە پلانەکە دەجوڵێت. دووەم، توندی کاردانەوەی سۆزداری بەرامبەر قازانج و زیانە لەناکاوەکان. سێیەم، هەڵەی لەنگەرگرتن (anchoring) لەسەر ئەو نرخەی بینراوە بەڵام هەرگیز لەبەردەستدا نەبووە. ئەنجامەکە ئەوەیە کە مامەڵەکار لە جیاتی جێبەجێکردنی پلانەکە، کاردانەوەی بۆ جوڵەی لەناکاوی نرخ دەبێت.",
+      "«ئەلگۆریتمەکان هەستیان نییە، بەڵام لە هەستەکانی ئێمە دەخۆن. داهاتووی بازاڕ شەڕی ماشین لەگەڵ ماشین نییە؛ شەڕی ماشینە لەگەڵ هەڵچوونی مرۆڤ.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: سۆز، فشاری کات و هەڵمبوونی نەختینەیی",
+     "t": [
+      "لۆ، ڕێپین و ستینبەرگەر (2005) لە توێژینەوەیەکی کلینیکیدا لەسەر 80 مامەڵەکەری ڕۆژانە و بە پێوانی ڕۆژانەی دۆخی سۆزداری لە ماوەی پێنج هەفتەدا نیشانیاندا ئەو کەسانەی کاردانەوەی سۆزداری توندیان بەرامبەر قازانج و زیان هەبوو، چ لە لایەنی ئەرێنی و چ نەرێنی، ئەنجامی مامەڵەکردنی بەرچاو لاوازتریان تۆمار کرد.",
+      "کۆچەر، پاڵکە و تراوتمان (2013) لە دوو تاقیکردنەوەدا بۆیان دەرکەوت فشاری کات لەسەر تێڕوانین بۆ مەترسی لە مەودای قازانجدا کاریگەری نییە، بەڵام لە مەودای زیاندا خۆبەدوورگرتن لە مەترسی زیاد دەکات و کەسەکان هاوکات زیان-نەویستتر و قازانج-خوازتر دەبن؛ تێکەڵەیەک کە لە بازاڕی لغاوچوونی بەرزدا دەبێتە هۆی داخستنی پەلەپەلی مامەڵە یان ڕاوەدوونانی نرخ.",
+      "لە ئاستی بازاڕدا، ناگێل (2012) نیشانی دا قازانجی دابینکردنی نەختینەیی بە VIX پێشبینیکراوە و لە قۆناغەکانی ئاڵۆزیدا باز دەدات؛ واتە کشانەوەی دابینکەرانی نەختینەیی هاندەری سەرەکی «هەڵمبوونی نەختینەیی»یە. ئامیهود (2002)یش نیشانی دا قازانجی پشکەکان پەیوەندییەکی نەرێنی لەگەڵ نەبوونی نەختینەیی پێشبینینەکراوی هاوکات هەیە. توێژینەوەی بانکی ئینگلتەرا دەربارەی لابردنی سەقفی فرەنکی سویسریش نیشانی دا مامەڵەکارە ئەلگۆریتمییەکان نەختینەییان کێشایەوە و ناجێگیری بێ-ئاگایان دروست کرد، لە کاتێکدا مامەڵەکارە مرۆییەکان بە پێچەوانەوە کاریان کرد."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: وەرگێڕانی لغاوچوون بۆ بودجەی مەترسی",
+     "t": [
+      "هەنگاوی یەکەم، پێوانی دۆخی نەختینەییە پێش چوونەژوورەوە: قووڵایی دەفتەری فەرمانەکان، پانی سپرید و کاتی مامەڵەکردن. ڕاپۆرتی Trade Ideas جەخت دەکاتەوە مامەڵەکانی پێش و دوای کاتە فەرمییەکان تەنانەت کەمقووڵترن.",
+      "هەنگاوی دووەم، زیادکردنی لغاوچوونی مەزەندەکراوە بۆ مەودای سنووری زیان؛ واتە زیانی ڕاستەقینە یەکسانە بە مەودای سنووری زیان لەگەڵ لغاوچوونی ئەگەری لە کاتی دەرچووندا. لە بازاڕی ئاساییدا ئەم ڕستەیە دەکرێت پشتگوێ بخرێت، بەڵام لە بازاڕی کەمقووڵدا نەخێر.",
+      "هەنگاوی سێیەم، بچووککردنەوەی قەبارەی پۆزیشنەکەیە تا ئەو ئاستەی زیانی ڕاستەقینە، نەک زیانی سەر کاغەز، لە بودجەی مەترسیدا بمێنێتەوە. هەمان ڕاپۆرت بە ڕاشکاوی دەڵێت: «قەبارەکە بچووکتر بکەرەوە.»",
+      "هەنگاوی چوارەم، نووسینی بنەمای ڕەفتارییە پێش چوونەژوورەوە: ئەگەر نرخ بە لغاوچوون پڕ بوو، مامەڵەکار نابێت بۆ قەرەبووکردنەوەی، سنووری زیان بگۆڕێت یان فەرمانی بازاڕی نوێ بنێرێت. ئەم بنەمایە وەڵامێکی ڕاستەوخۆیە بۆ دۆزینەوەی کۆچەر و هاوکارانی دەربارەی ڕەفتار لەژێر فشاری کاتدا."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لغاوچوونی 0.4 بۆ 0.6 لەسەدی لە ئەژمارێکی گریمانەییدا",
+     "t": [
+      "سەرەتا توندی کەمقووڵییەکە بە ژمارە دەرببڕین. قووڵایی 1.5 ملیۆن دۆلاری تەنها نزیکەی 11.5 لەسەدی بنمیچی تێکڕای درێژخایەنە و سەقفەکەی تێکڕای 12 هێندەی قووڵایی ئێستایە.",
+      "ئەگەر هەمان کاریگەری نرخی 0.4 بۆ 0.6 لەسەدی لەسەر داخستنی 7349.16 خاڵی S&P 500 جێبەجێ بکەین، جوڵەی بەرهەمهاتوو لە فەرمانێکی مامناوەند لە نێوان 29.40 بۆ 44.09 خاڵی پێوەرەکە دەبێت.",
+      "ئەژمارێکی گریمانەیی 100000 دۆلاری بە بنەمای مەترسی 1 لەسەد لە هەر مامەڵەیەکدا لەبەرچاو بگرن؛ بودجەی مەترسی 1000 دۆلارە. ئەگەر بەهای ئەسمیی پۆزیشنی گریمانەیی 200000 دۆلار و سنووری زیان 0.5 لەسەد بێت، زیانی سەر کاغەز بە وردی دەبێتە 1000 دۆلار. بەڵام لغاوچوونی 0.4 بۆ 0.6 لەسەدی لە دەرچووندا 800 بۆ 1200 دۆلار زیاد دەکات؛ واتە 80 بۆ 120 لەسەدی بودجەی مەترسی.",
+      "لە خراپترین حاڵەتدا، زیانی ڕاستەقینە 2200 دۆلار یان 2.2 لەسەدی ئەژمارەکەیە. بۆ ئەوەی زیانی ڕاستەقینە بە لغاوچوونی 0.6 لەسەدی هەر 1000 دۆلار بمێنێتەوە، بەهای ئەسمیی پۆزیشنەکە دەبێت بۆ نزیکەی 90909.09 دۆلار، واتە کەمتر لە نیوە، کەم بکرێتەوە.",
+      "تێبینییەکی ڕەفتاریی تر: VIX لە نزیکەی 26 لە 10ی کانوونی یەکەم گەیشتە 17.0 لە 21ی کانوونی یەکەم، واتە نزیکەی 34.6 لەسەد دابەزین، و ئێستا لە خوار تێکڕای 12 مانگەی 18.5دایە. ئارامیی ڕواڵەتیی پێوەرەی ترس بەو مانایە نییە کە قووڵایی دەفتەری فەرمانەکان گەڕاوەتەوە؛ ئەم دووانە دەبێت بە جیا پێوان بکرێن."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "لغاوچوون لە بازاڕی کەمقووڵدا نایەکسانە: لە دەرچوونی بەپەلەدا، واتە هەمان ئەو ساتەی سنووری زیان چالاک دەبێت، زۆرترین لغاوچوون ڕوو دەدات. توێژینەوەی ناگێل نیشانی دەدات نەختینەیی بە وردی لە قۆناغەکانی ئاڵۆزیدا دەکشێتەوە.",
+      "دۆزینەوەی لۆ و هاوکارانی هۆشداری دەدات کە کاردانەوەی سۆزداری توند، چ بەرامبەر قازانجی لەناکاو و چ بەرامبەر زیان، لەگەڵ ئەنجامی لاوازتردا هاوڕێیە؛ لغاوچوونی بەرز بە وردی هەمان شۆکە لەناکاوەکان دروست دەکات.",
+      "کەواتە مەترسی دەبێت لەسەر بنەمای زیانی ڕاستەقینە و دوای لغاوچوون پێناسە بکرێت، قەبارەی پۆزیشن لە بازاڕی قەبارە نزمدا بچووک بکرێتەوە و بنەمای ڕەفتاری پێش چوونەژوورەوە بنووسرێت. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پێش چوونەژوورەوە، قووڵایی دەفتەری فەرمانەکان و پانی سپرید بپێوە و بە تێکڕای ئاسایی هەمان بازاڕ بەراوردی بکە.",
+    "لغاوچوونی مەزەندەکراو بۆ مەودای سنووری زیان زیاد بکە و قەبارەی پۆزیشن لەسەر بنەمای زیانی ڕاستەقینە ڕێک بخە.",
+    "لە کاتەکانی دەرەوەی دانیشتنی فەرمی و ڕۆژانی پشوودا، لە فەرمانی بازاڕ بەدوور بە یان قەبارەکە کەم بکەرەوە.",
+    "بنەمای «دوای لغاوچوون، سنووری زیان ناگۆڕدرێت» پێش چوونەژوورەوە تۆمار بکە.",
+    "ئارامی VIX لەگەڵ قووڵایی دەفتەری فەرمانەکان تێکەڵ مەکە و هەردووکیان بە جیا بەدواداچوون بۆ بکە."
+   ],
+   "mistakes": [
+    "لەنگەرگرتن لەسەر ئەو نرخەی لەسەر شاشەکە بینراوە و هەوڵدان بۆ «گەڕاندنەوەی» لغاوچوون بە مامەڵەی نوێ.",
+    "حیسابکردنی مەترسی بە سنووری زیانی سەر کاغەز و پشتگوێخستنی تێچووی دەرچوون لە بازاڕی کەمقووڵدا.",
+    "زیادکردنی قەبارەی پۆزیشن دوای زیانێکی بەرهەمهاتوو لە لغاوچوون بۆ قەرەبووکردنەوەی خێرا.",
+    "پشت بەستن بە فەرمانی بازاڕ لە ساتی ڕاگەیاندنی هەواڵدا، کاتێک دابینکەرانی نەختینەیی کشاونەتەوە."
+   ],
+   "terms": [
+    [
+     "Slippage (لغزش)",
+     "جیاوازی نرخی جێبەجێکراو لەگەڵ ئەو نرخەی لە کاتی ناردنی فەرمانەکەدا بینراوە؛ لە بازاڕی کەمقووڵدا گەورەتر و نایەکسانتر دەبێت."
+    ],
+    [
+     "Top-of-Book Depth (عمق بهترین سطح)",
+     "قەبارەی دۆلاریی فەرمانە بەردەستەکان لە باشترین نرخی کڕین و فرۆشتندا؛ پێوەرێک کە گۆڵدمان ساکس بۆ پێوانی فشاری نەختینەیی لە گرێبەستە داهاتووەکانی E-mini بەکاری هێناوە."
+    ],
+    [
+     "Amihud Illiquidity (غیرنقدشوندگی آمیهود)",
+     "تێکڕای ڕێژەی بەهای ڕەهای قازانجی ڕۆژانە بە قەبارەی دۆلاریی مامەڵەکان؛ هەرچەند گەورەتر بێت، هەر دۆلارێکی مامەڵە نرخەکە زیاتر دەجوڵێنێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1598,5 +1764,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:05:13+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:05:20+00:00"
+  }
  }
 }

@@ -383,6 +383,90 @@
      "گروهی از معامله‌گران در گزارش CFTC شامل صندوق‌های پوشش ریسک و مدیران معاملات کالایی."
     ]
    ]
+  },
+  "en": {
+   "title": "Retail Sentiment as a Contrarian Signal in Currency Pairs",
+   "dek": "Understand why the majority of retail traders in currency pairs often position themselves against the trend, what research evidence says for and against the contrarian signal, and how to convert the retail positioning ratio into a quantitative metric alongside CFTC data and seasonality; with a step-by-step calculation on EUR/USD in December 2026.",
+   "sections": [
+    {
+     "h": "Context: Two-thirds of retail accounts against the dollar, a dollar that grew stronger",
+     "t": [
+      "On December 1, 2026, approximately two-thirds of retail accounts at IG brokerage were positioned against the US dollar: 66% of accounts with positions in EUR/USD were long, and this tendency was seen in the pound at 67%, the Australian dollar at 70%, and the New Zealand dollar at 77%. 66% of accounts were short in USD/JPY and 60% in USD/CAD; meaning the majority of clients in six out of the seven major pairs required the dollar to fall.",
+      "The market went the other way. Euro futures fell to 1.0750 on December 10, the lowest level since March 2025, and the euro had fallen about 4.5% since early November. EUR/USD closed at 1.069 on December 22 with a monthly change of -2.28%; GBP/USD had a monthly change of -2.2% at 1.2786, and USD/JPY rose 1.64% in one month to 161.684.",
+      "On the institutional side, according to the CFTC report for the week ending December 14, the net position of speculators in the euro was -75.8 thousand contracts and leveraged funds were -76.4 thousand contracts; meaning the retail crowd and institutional leveraged money were standing on exactly opposite sides of a trade."
+     ]
+    },
+    {
+     "h": "Concept: Retail sentiment, contrarian trading, and the contrarian signal",
+     "t": [
+      "The contrarian signal is based on the assumption that the collective positioning of retail traders contains information about their systematic errors: retail traders in a downtrend usually increase buying because they see lower prices as \"cheap\" and avoid closing losses. Consequently, a high long ratio in a downtrend, rather than predicting a reversal, is often a sign of trend continuation.",
+      "The standard metric is the long-to-short ratio or the distance of the buyers' share from the 50/50 equilibrium point. Its mechanism of impact is twofold: if retail traders have weaker information, their counterparty profits; and if positions are leveraged and crowded, movement against them is exacerbated by margin calls and forced liquidations.",
+      "“Independent thinking in the market means being able to stand alone, not always standing against the crowd; constant contrarianism is just another form of imitation.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Retail loss is more certain than the validity of the contrarian signal",
+     "t": [
+      "Barber and Odean showed in data from 66,465 households at a discount brokerage that the most active trading group earned an annual return of 11.4% while the market returned 17.9%. Barber et al. estimated in another study that the aggregate portfolio of individuals incurs an annual performance penalty of 3.8 percentage points, and almost all the loss is attributed to their aggressive orders, while institutions gain an annual improvement of 1.5 percentage points.",
+      "Simon and Wiggins showed that contrarian sentiment indices, including the volatility index and the put-to-call ratio, often had statistically and economically significant predictive power for future S&P returns over 10, 20, and 30-day horizons from 1989 to 1999. However, Nolte and Nolte reached a different conclusion in the currency market: retail trader activity contains meaningful real information, and these traders are not pure noise traders in aggregate, but rather process dispersed information.",
+      "Baker and Wurgler explain that sentiment waves have a larger effect on securities whose valuation is subjective and whose arbitrage is difficult. Major currency pairs are the most liquid market in the world, and arbitrage in them is cheap; therefore, one should expect the edge of the contrarian signal in EUR/USD to be smaller than in less liquid assets."
+     ]
+    },
+    {
+     "h": "Analytical framework: From position ratio to composite score",
+     "t": [
+      "Deviation index: Convert the share of retail buyers into a fraction, multiply by two, and subtract 1 to obtain a number between -1 and +1; the sign of the contrarian signal is the negative of this number.",
+      "Change, not level: Measure the change in the index over one to two weeks; an increase in retail buying simultaneously with a price drop is the classic \"catching a falling knife\" pattern.",
+      "Institutional confirmation: Place the position of leveraged funds and asset managers from the CFTC Commitments of Traders report alongside the retail index; the signal is stronger when leveraged money is on the opposite side of retail.",
+      "Competing statistical basis: Measure seasonality and interest rate differentials separately so that the contrarian signal is combined with or neutralized by a stronger belief."
+     ]
+    },
+    {
+     "h": "Example on today's data: Contrarian signal on EUR/USD",
+     "t": [
+      "Step 1, Deviation index: With 66% buyers, the sellers' share is 34% and the long-to-short ratio is 1.94. The deviation index is 0.32 and the contrarian signal is -0.32, meaning a tendency toward euro weakness.",
+      "Step 2, Performance after the signal: With a monthly change of -2.28% and a close of 1.069, the level of EUR/USD one month ago was approximately 1.0939. For a hypothetical 100,000 euro long position opened at that level, the unrealized loss is $2,490.",
+      "Step 3, Institutional counterparty: Leveraged funds in euro futures had 115,895 long contracts and 192,333 short contracts; a net of -76,438 contracts, which, with a 125,000 euro contract, is equivalent to a 9,554,750,000 euro short position. In contrast, asset managers with 487,143 longs and 241,096 shorts were net 246,047 contracts long; so \"smart money\" is not monolithic.",
+      "Step 4, Competing seasonal basis: The euro has strengthened against the dollar on December 18 from December 27 since 1999, i.e., 66.7% of cases, and in nine out of the last 11 Decembers, i.e., 81.8%. The retail contrarian signal and the seasonal basis were in two opposite directions this month, and by December 22, the contrarian signal was the winner.",
+      "Step 5, More extreme picture in crypto: In Bitcoin, the share of retail long positions reached 58% from 82% within five days after a drop of about 22.5%, and long positions accounted for 78% of liquidations, against a historical median of about 30%; meaning 2.6 times the normal state. This is the same forced liquidation mechanism that strengthens the contrarian signal in leveraged markets."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Retail position data usually comes from one broker and is not representative of the entire market; furthermore, according to Nolte and Nolte, retail order flow carries real information. Never use the contrarian signal alone without confirming the trend and institutional data.",
+      "The contrarian signal can remain \"wrong\" for weeks in a strong trend: the euro fell for three consecutive months while the retail majority was long. Every contrarian signal requires a predefined stop-loss and a position size proportional to volatility.",
+      "One month's result is not proof of efficiency; evaluate the signal's validity with out-of-sample testing, transaction costs, and different interest rate cycles. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record the retail deviation index as a number between -1 and +1 along with its weekly change.",
+    "Place the position of leveraged funds and asset managers from the CFTC report alongside it.",
+    "Measure competing bases like seasonality and interest rate differentials separately.",
+    "Know the source of the retail data and its sample size.",
+    "Evaluate the signal with out-of-sample testing and after deducting transaction costs."
+   ],
+   "mistakes": [
+    "Trading against the retail direction at any level, regardless of the trend and the magnitude of the deviation.",
+    "Assuming all retail traders are pure noise.",
+    "Generalizing stock market and illiquid asset evidence to major currency pairs without adjustment.",
+    "Drawing conclusions from one month of signal performance."
+   ],
+   "terms": [
+    [
+     "Retail Sentiment",
+     "The percentage of retail accounts that are long or short in a symbol, usually from one broker's data."
+    ],
+    [
+     "Contrarian Signal",
+     "A signal that considers the opposite direction of the population's dominant position more likely."
+    ],
+    [
+     "Leveraged Funds",
+     "A group of traders in the CFTC report including hedge funds and commodity trading advisors."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2123,5 +2207,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:11:07+00:00"
+  }
  }
 }

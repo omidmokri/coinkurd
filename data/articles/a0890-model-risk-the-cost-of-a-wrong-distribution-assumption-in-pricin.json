@@ -413,6 +413,188 @@
      "اندازهٔ شرطی کوچک‌تر از Kelly کامل که رشد کمتری را در ازای حساسیت کمتر به خطای برآورد می‌پذیرد."
     ]
    ]
+  },
+  "en": {
+   "title": "Model Risk: The Consequence of Distributional Assumption Errors in Pricing and Position Sizing",
+   "dek": "Understand that when the assumption of return normality proves incorrect, the error does not remain merely a statistical figure; it translates directly into option pricing, stop-loss distance, position sizing, and capital growth rates. A step-by-step example using VIX and S&P 500 this week.",
+   "sections": [
+    {
+     "h": "Context: Two weeks, two completely different prices for tail risk",
+     "t": [
+      "On December 10, the VIX index closed at approximately 26, jumping 26.5% from the previous session; its recent peak was nearly 36 on November 20, and that day's close placed it in the 93.8th percentile of the past year, while the 12-month average is around 18.5.",
+      "By December 21, according to site data, the VIX reached 17.0 with a one-month change of -52.63%, and the S&P 500 closed at 7349.16 with a weekly gain of 5.22%. Simultaneously, Cboe reported that the one-month SPX skew (25-delta ratio) had flattened from the 90th percentile to the 57th. This means that in less than two weeks, the market rewrote the price of tail risk several times; a model that derives its parameters from only one of these moments will calculate both option prices and position sizes differently."
+     ]
+    },
+    {
+     "h": "Concept: Model Risk and the Two Channels of Distributional Error Transmission",
+     "t": [
+      "Model Risk is the loss resulting not from market movement, but from the incorrectness of the assumptions in the model used for decision-making. The most common hidden assumption is the normality of returns: that by knowing the mean and standard deviation, we know the entire distribution. Mandelbrot showed that the actual distribution of price changes has a sharper peak and fatter tails than a normal distribution, and Cont later summarized these features in a set of \"Stylized Facts\" of asset returns.",
+      "In a normal distribution, a movement outside 3 standard deviations occurs 1 in 370 observations, outside 4 standard deviations 1 in 15,787 observations, and outside 5 standard deviations 1 in 1,744,278 observations. Any model working with sigma implicitly accepts this table.",
+      "“Standard deviation tells us how much the market usually moves, not how much it can; the real danger hides in the second half of that sentence.” — Omid Dabbaghchi Mokri",
+      "This error reaches the trader's account through two channels: in pricing, out-of-the-money options that serve as tail insurance are seen as cheaper than their true value; in position sizing, a stop-loss that appears \"safe\" in terms of sigma is, in practice, touched or bypassed with a price gap much more often than the model expects."
+     ]
+    },
+    {
+     "h": "Research Evidence: From Fat Tails to Skew Adjustment in Option Pricing",
+     "t": [
+      "Mandelbrot wrote in the Journal of Business (1963) that empirical distributions of price changes are usually too \"peaked\" to be a sample from a Gaussian population, and the tails are so fat that the sample second moment changes irregularly; meaning the very sigma upon which the model is built is unstable.",
+      "Opdyke noted in the Journal of Asset Management (2007) that the assumption of normal returns in the Sharpe ratio statistic is \"widely rejected\" and provided a formula that remains valid with kurtosis, asymmetry, and variable conditional volatility. Thus, even performance evaluation, if it relies on the normal assumption, produces false confidence.",
+      "In pricing, Bandi, Fusari, and Renò, using expansions similar to Edgeworth for the characteristic function of log returns, incorporated skewness and kurtosis adjustments in closed form into 0DTE option prices and reported significant improvements in pricing and hedging compared to existing advanced models. The message is clear: the third and fourth moments have monetary value.",
+      "In position sizing, MacLean, Thorp, and Ziemba showed that Kelly criterion calculations are \"highly sensitive\" to mean estimation error, betting more than Kelly is never beneficial, and for caution, one should reduce the bet size. The Basel Committee has also, in the MAR33 framework, required banks to calibrate ES at the 97.5th percentile based on a 12-month stress period, not the current calm period."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Sensitivity Testing of Decisions to Distributional Assumptions",
+     "t": [
+      "Express the stop-loss distance in terms of daily sigma and read the frequency of its being touched from the normal table; then assume what the actual frequency is and see if your decision changes.",
+      "Estimate sigma twice: once from the current period and once from the stress period, the same logic Basel uses for ES; evaluate position size based on the worse of the two.",
+      "Evaluate the price gap scenario separately from the stop-loss: the stop-loss does not execute in a gap, and the loss continues until the opening price.",
+      "In option pricing, discard constant volatility and look at implied skew; the flattening of skew from the 90th to the 57th percentile means tail insurance has become cheaper, not that the tail has become smaller.",
+      "In the Kelly criterion, use Fractional Kelly, because mean estimation error causes the most damage to the optimal size."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: One Stop-Loss, Two Volatility Regimes, and One Price Gap",
+     "t": [
+      "Step 1, S&P 500 daily sigma: VIX of 17.0 divided by the square root of 252 trading days (approx. 15.875) means about 1.07% per day.",
+      "Step 2, Position sizing: In a hypothetical $10,000 account with 1% risk, the loss budget is $100. If the stop-loss is at 3 sigma, i.e., 3.21%, the position value becomes about $3,115.",
+      "Step 3, What the normal model promises: Two-sided movement outside 3 sigma is 1 in 370 days; for one-sided downward movement, it is 1 in 740 days, i.e., about 2.94 trading years.",
+      "Step 4, The same stop-loss in a stress regime: With VIX near 36 at the November 20 peak, the daily sigma would be about 2.27%, and the 3.21% stop-loss was only about 1.41 sigma away; that is, within the same ±2 sigma range that, according to the 68–95–99.7 rule, contains about 95% of observations. A fixed rule represents two completely different risks in two regimes.",
+      "Step 5, Price gap: If the market opens with a 5-sigma gap, i.e., 5.35%, the loss on the $3,115 position is about $166.65, which is 1.67 times the risk budget; an event the normal model considers to be 1 in 1,744,278 observations.",
+      "Step 6, Mean error in Kelly: With a hypothetical excess return of 8% and annual volatility of 17.0%, the Kelly fraction is about 2.77. If the actual excess return is 4%, the true Kelly is about 1.38, and the logarithmic growth rate with a fraction of 2.77 approaches 0.00: leverage twice the optimum consumes the entire advantage."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Converting VIX to daily sigma is an approximation: VIX is one-month implied volatility, not realized volatility, and it changes with the market regime. As Mandelbrot warned, when the second moment is unstable, any sigma figure is just a snapshot of a single moment.",
+      "Replacing the normal distribution with a fat-tailed distribution does not eliminate model risk, it only changes its shape. The practical way is to test the sensitivity of the decision to several assumptions and choose a size that is tolerable even in the worst of them.",
+      "No stop-loss is guaranteed against a price gap, and the examples in this article are hypothetical. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have calculated the stop-loss distance separately based on current sigma and stress-period sigma.",
+    "I have measured the loss of the price gap scenario against the risk budget.",
+    "In option pricing, I have observed implied skew and have not priced with constant volatility.",
+    "I have determined the position size using a fraction of Kelly rather than full Kelly.",
+    "I have written down the model's distributional assumption so that I can track its error later."
+   ],
+   "mistakes": [
+    "Equating \"rare in the model\" with \"rare in the market.\"",
+    "Estimating sigma from the calmest weeks and generalizing it to the entire year.",
+    "Interpreting the cheapening of tail insurance as a reduction in tail risk.",
+    "Trusting a stop-loss in a market that can open with a gap."
+   ],
+   "terms": [
+    [
+     "Model Risk",
+     "Loss resulting from the incorrectness of assumptions or the structure of the model used for pricing or position sizing."
+    ],
+    [
+     "Leptokurtosis",
+     "Kurtosis greater than a normal distribution; a sharper peak and fatter tails that make large events more frequent."
+    ],
+    [
+     "Expected Shortfall",
+     "The average loss in the worst part of the distribution, beyond the VaR threshold; a metric Basel uses for market risk."
+    ],
+    [
+     "Fractional Kelly",
+     "A bet size smaller than full Kelly that accepts lower growth in exchange for less sensitivity to estimation error."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مەترسیی مۆدێل: دەرەنجامی هەڵەی گریمانەی دابەشبوون لە نرخاندن و قەبارەی پۆزیسیۆن",
+   "dek": "تێبگە کە کاتێک گریمانەی ئاساییبوونی (نۆرمال) گەڕانەوەکان هەڵە دەردەچێت، هەڵەکە تەنها لە ژمارەیەکی ئاماریدا نامێنێتەوە؛ ڕاستەوخۆ دەگوازرێتەوە بۆ نرخی بژاردەی مامەڵە (option)، مەودای ستۆپ لۆس، قەبارەی پۆزیسیۆن و ڕێژەی گەشەی سەرمایە. نموونەیەکی هەنگاو بە هەنگاو لەسەر VIX و S&P 500 لەم هەفتەیەدا.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دوو هەفتە، دوو نرخی تەواو جیاواز بۆ مەترسیی لێوار (tail risk)",
+     "t": [
+      "لە ١٠ی کانوونی یەکەم، پێنوێنی VIX بە بازێکی ٢٦.٥ لەسەدی بەراورد بە دانیشتنی پێشوو لە نزیکەی ٢٦ داخرا؛ بەرزترین ئاستی ئەم دواییەی نزیکەی ٣٦ بوو لە ٢٠ی تشرینی دووەم و داخستنی ئەو ڕۆژە لە سەدی ٩٣.٨ی ساڵی ڕابردوو بوو، لە کاتێکدا تێکڕای ١٢ مانگە نزیکەی ١٨.٥ە.",
+      "تا ٢١ی کانوونی یەکەم، بەپێی داتای ماڵپەڕەکە، VIX بە گۆڕانی مانگانەی -٥٢.٦٣ لەسەد گەیشتە ١٧.٠ و S&P 500 لەسەر ٧٣٤٩.١٦ بە گەشەی هەفتانەی ٥.٢٢ لەسەد داخرا. هاوکات Cboe ڕایگەیاند کە چەمانەوەی (skewness) مانگانەی SPX (ڕێژەی ٢٥-دێڵتا) لە سەدی ٩٠ بۆ سەدی ٥٧ تەخت بووەتەوە. واتە لە کەمتر لە دوو هەفتەدا، بازاڕ نرخی مەترسیی لێواری چەند جارێک نووسییەوە؛ مۆدێلێک کە پارامەترەکەی تەنها لە یەکێک لەم ساتانە وەربگرێت، هەم نرخی بژاردە و هەم قەبارەی پۆزیسیۆن بە جیاواز حیساب دەکات."
+     ]
+    },
+    {
+     "h": "چەمک: مەترسیی مۆدێل و دوو کەناڵی گواستنەوەی هەڵەی دابەشبوون",
+     "t": [
+      "مەترسیی مۆدێل (Model Risk) ئەو زیانەیە کە نەک لە جووڵەی بازاڕ، بەڵکو لە هەڵەبوونی گریمانەکانی مۆدێلێکەوە سەرچاوە دەگرێت کە بۆ بڕیاردان بەکارمان هێناوە. باوترین گریمانەی شاراوە، ئاساییبوونی گەڕانەوەکانە: ئەوەی کە بە زانینی تێکڕا و لادانی پێوانەیی، تەواوی دابەشبوونەکە دەناسین. Mandelbrot نیشانی دا کە دابەشبوونی ڕاستەقینەی گۆڕانکارییەکانی نرخ، لووتکەیەکی تیژتر و لێواری درێژتری لە دابەشبوونی ئاسایی هەیە و Cont دواتر ئەم تایبەتمەندییانەی لە کۆمەڵەیەک لە «ڕاستییە ئامارییە چەسپاوەکان» (Stylized Facts)ی گەڕانەوەی داراییەکاندا کۆ کردەوە.",
+      "لە دابەشبوونی ئاساییدا، جووڵەیەک لە دەرەوەی ٣ لادانی پێوانەیی ١ جار لە ٣٧٠ بینین، لە دەرەوەی ٤ لادانی پێوانەیی ١ جار لە ١٥٧٨٧ بینین و لە دەرەوەی ٥ لادانی پێوانەیی ١ جار لە ١٧٤٤٢٧٨ بینین ڕوودەدات. هەر مۆدێلێک کە بە سیگما کار دەکات، ئەم خشتەیەی بە شێوەیەکی ناڕاستەوخۆ قبوڵ کردووە.",
+      "«لادانی پێوانەیی پێمان دەڵێت بازاڕ بە زۆری چەندە دەلەرزێت، نەک ئەوەی لە زۆرترین حاڵەتدا چەند دەتوانێت؛ مەترسیی ڕاستەقینە لە هەمان نیوەی دووەمی ڕستەکەدا شاراوەیە.» — ئومێد دەباغچی مکری",
+      "ئەم هەڵەیە لە دوو کەناڵەوە دەگاتە حیسابی مامەڵەکار: لە نرخاندندا، بژاردەکانی دوور لە پارە (out-of-the-money) کە بیمەی لێوارن، هەرزانتر لە بەهای ڕاستەقینە دەبینرێن؛ لە قەبارەی پۆزیسیۆندا، ستۆپ لۆسێک کە بەپێی سیگما «سەلامەت» دەردەکەوێت، لە کرداردا زۆر زیاتر لە چاوەڕوانیی مۆدێلەکە دەستکاری دەکرێت یان بە کەلێنی نرخ (gap) تێدەپەڕێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: لە لێوارە درێژەکانەوە تا ڕێکخستنی چەمانەوە لە نرخی بژاردەدا",
+     "t": [
+      "Mandelbrot لە Journal of Business (١٩٦٣) نووسی کە دابەشبوونە ئەزموونییەکانی گۆڕانکارییەکانی نرخ بەزۆری لەوە «نووکتیژتر»ن کە نموونەیەک بن لە کۆمەڵەی گاوسی و لێوارەکان ئەوەندە درێژن کە گەردی دووەمی نموونەکە بە شێوەیەکی ناڕێک دەگۆڕێت؛ واتە خودی ئەو سیگمایەی مۆدێلەکەی لەسەر بنیات نراوە، ناجێگیرە.",
+      "Opdyke لە Journal of Asset Management (٢٠٠٧) بیرخستەوە کە گریمانەی گەڕانەوەی ئاسایی لە ئاماری ڕێژەی شارپ «بە شێوەیەکی بەرفراوان ڕەت کراوەتەوە» و فۆرمولەیەکی پێشکەش کرد کە لەگەڵ کێشان (kurtosis)، ناتەبایی و گۆڕانی مەرجدار و گۆڕاویشدا هەر بە دروستی بمێنێتەوە. کەواتە تەنانەت هەڵسەنگاندنی ئەنجامیش، ئەگەر پشت بە گریمانەی ئاسایی ببەستێت، متمانەیەکی ساختە دروست دەکات.",
+      "لە نرخاندندا، Bandi، Fusari و Renò بە درێژکردنەوەکانێک هاوشێوەی Edgeworth بۆ فەنکشنی تایبەتمەندیی گەڕانەوەی لۆگاریتمی، ڕێکخستنەکانی چەمانەوە و کێشانیان بە شێوەی پاکێج خستە ناو نرخی بژاردەکانی 0DTE و باشتربوونی بەرچاویان لە نرخاندن و داپۆشینی مەترسی بەراورد بە مۆدێلە پێشکەوتووەکانی بەردەست ڕاگەیاند. پەیامەکە ڕوونە: گەردی سێیەم و چوارەم پارەیان تێدایە.",
+      "لە قەبارەی پۆزیسیۆندا، MacLean، Thorp و Ziemba نیشانیان دا کە حیساباتی پێوەری Kelly بۆ هەڵەی خەمڵاندنی تێکڕا «زۆر هەستیار»ە، بەشداریی زیاتر لە Kelly هەرگیز سوودبەخش نییە و بۆ وریایی دەبێت قەبارەی بەشدارییەکە کەم بکرێتەوە. کۆمیتەی بال (Basel)یش لە چوارچێوەی MAR33 بانکەکانی پابەند کردووە کە ES لە سەدی ٩٧.٥ و بەپێی ماوەیەکی ١٢ مانگەی گوشار کالیبرە بکەن، نەک بەپێی ماوەیەکی ئارامی ئێستا."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: تاقیکردنەوەی هەستیاریی بڕیار بە گریمانەی دابەشبوون",
+     "t": [
+      "مەودای ستۆپ لۆس بەپێی سیگمای ڕۆژانە دەرببڕە و فرەیی دەستکاریکردنی لە خشتەی ئاسایی بخوێنەرەوە؛ پاشان گریمانە بکە کە فرەیی ڕاستەقینە چەند هێندەیە و ببینە بڕیارەکەت دەگۆڕێت یان نا.",
+      "سیگما دوو جار بخەمڵێنە: جارێک لە ماوەی ئێستا و جارێک لە ماوەی گوشار، هەمان لۆژیک کە بال بۆ ES بەکاری دەهێنێت؛ قەبارەی پۆزیسیۆن بە خراپترینی ئەم دووانە بپێوە.",
+      "سیناریۆی کەلێنی نرخ (Gap) بە جیا لە ستۆپ لۆس بپێوە: ستۆپ لۆس لە کەلێندا جێبەجێ نابێت و زیان تا نرخی کردنەوە بەردەوام دەبێت.",
+      "لە نرخاندنی بژاردەدا، گۆڕانی جێگیر بەلاوە بنێ و چەمانەوەی ناڕاستەوخۆ (implied skewness) ببینە؛ تەختبوونی چەمانەوە لە سەدی ٩٠ بۆ ٥٧ واتە بیمەی لێوار هەرزانتر بووە، نەک ئەوەی لێوارەکە بچووکتر بووبێت.",
+      "لە پێوەری Kellyدا لە کەسرەی Kelly (Fractional Kelly) کەڵک وەربگرە، چونکە هەڵەی خەمڵاندنی تێکڕا زۆرترین زیان بە قەبارەی گونجاو دەگەیەنێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: یەک ستۆپ لۆس، دوو ڕژێمی گۆڕان و یەک کەلێنی نرخ",
+     "t": [
+      "هەنگاوی ١، سیگمای ڕۆژانەی S&P 500: VIX یەکسانە بە ١٧.٠ دابەش بە ڕەگی دووجای ٢٥٢ ڕۆژی مامەڵە (نزیکەی ١٥.٨٧٥) واتە نزیکەی ١.٠٧ لەسەد لە ڕۆژێکدا.",
+      "هەنگاوی ٢، قەبارەی پۆزیسیۆن: لە حیسابێکی گریمانەیی ١٠٠٠٠ دۆلاری بە مەترسیی ١ لەسەد، بودجەی زیان ١٠٠ دۆلارە. ئەگەر ستۆپ لۆس لەسەر ٣ سیگما واتە ٣.٢١ لەسەد بێت، بەهای پۆزیسیۆن نزیکەی ٣١١٥ دۆلار دەبێت.",
+      "هەنگاوی ٣، ئەوەی مۆدێلی ئاسایی بەڵێنی دەدات: جووڵەی دوولایەنە لە دەرەوەی ٣ سیگما ١ جار لە ٣٧٠ ڕۆژدایە؛ بۆ جووڵەی دابەزینی یەکلایەنە ١ جار لە ٧٤٠ ڕۆژ، واتە نزیکەی ٢.٩٤ ساڵی مامەڵە.",
+      "هەنگاوی ٤، هەمان ستۆپ لۆس لە ڕژێمی گوشاردا: بە VIX نزیک بە ٣٦ لە لووتکەی ٢٠ی تشرینی دووەم، سیگمای ڕۆژانە نزیکەی ٢.٢٧ لەسەد دەبوو و ستۆپ لۆسی ٣.٢١ لەسەدی تەنها نزیکەی ١.٤١ سیگما مەودای هەبوو؛ واتە لە ناو هەمان مەودای ±٢ سیگما کە بە وتەی یاسای ٦٨–٩٥–٩٩.٧ نزیکەی ٩٥ لەسەدی بینینەکان لەوێدان. یاسایەکی جێگیر، لە دوو ڕژێمدا دوو مەترسیی تەواو جیاوازە.",
+      "هەنگاوی ٥، کەلێنی نرخ: ئەگەر بازاڕ بە کەلێنی ٥ سیگما واتە ٥.٣٥ لەسەد بکرێتەوە، زیانی پۆزیسیۆنی ٣١١٥ دۆلاری نزیکەی ١٦٦.٦٥ دۆلارە، واتە ١.٦٧ هێندەی بودجەی مەترسی؛ ڕووداوێک کە مۆدێلی ئاسایی بە ١ جار لە ١٧٤٤٢٧٨ بینین دایدەنێت.",
+      "هەنگاوی ٦، هەڵەی تێکڕا لە Kelly: بە گەڕانەوەی زیادەی گریمانەیی ٨ لەسەد و گۆڕانی ساڵانەی ١٧.٠ لەسەد، کەسرەی Kelly نزیکەی ٢.٧٧ە. ئەگەر گەڕانەوەی زیادەی ڕاستەقینە ٤ لەسەد بێت، Kellyی ڕاستەقینە نزیکەی ١.٣٨ە و ڕێژەی گەشەی لۆگاریتمی بە کەسرەی ٢.٧٧ بە نزیکەیی دەگاتە ٠.٠٠: ئەستۆی (leverage) دوو هێندەی گونجاو، تەواوی قازانجەکە دەخوات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "گۆڕینی VIX بۆ سیگمای ڕۆژانە خەمڵاندنە: VIX گۆڕانی ناڕاستەوخۆی مانگانەیە، نەک گۆڕانی بەدیهاتوو، و خۆی لەگەڵ ڕژێمی بازاڕدا دەگۆڕێت. هەروەک Mandelbrot هۆشداری دا، کاتێک گەردی دووەم ناجێگیرە، هەر ژمارەیەکی سیگما تەنها وێنەی ساتێکە.",
+      "جێگۆڕکێی ئاسایی بە دابەشبوونێکی لێوارپانیش مەترسیی مۆدێل ناهێڵێت، تەنها شێوەکەی دەگۆڕێت. ڕێگەی کردەیی، تاقیکردنەوەی هەستیاریی بڕیارە بە چەند گریمانەیەک و هەڵبژاردنی قەبارەیەک کە لە خراپترینیاندا جێگەی بەرگەگرتن بێت.",
+      "هیچ ستۆپ لۆسێک بەرامبەر کەلێنی نرخ گەرەنتی نییە و نموونەکانی ئەم بابەتە گریمانەیین. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "مەودای ستۆپ لۆسم بەپێی سیگمای ئێستا و سیگمای ماوەی گوشار بە جیا حیساب کردووە.",
+    "زیانی سیناریۆی کەلێنی نرخم بەراورد بە بودجەی مەترسی پێوانە کردووە.",
+    "لە نرخی بژاردەدا، چەمانەوەی ناڕاستەوخۆم بینیوە و بە گۆڕانی جێگیر نرخاندنم نەکردووە.",
+    "قەبارەی پۆزیسیۆنم لە جیاتی Kellyی تەواو بە کەسرێک لەو دیاری کردووە.",
+    "گریمانەی دابەشبوونی مۆدێلم نووسیوە تا دواتر بتوانم هەڵەکەی بەدواداچوون بکەم."
+   ],
+   "mistakes": [
+    "بە یەک زانینی «دەگمەن لە مۆدێل» لەگەڵ «دەگمەن لە بازاڕ».",
+    "خەمڵاندنی سیگما لە ئارامترین هەفتەکان و گشتاندنی بۆ تەواوی ساڵ.",
+    "لێکدانەوەی هەرزانبوونی بیمەی لێوار وەک کەمبوونەوەی مەترسیی لێوار.",
+    "متمانە بە ستۆپ لۆس لە بازاڕێکدا کە دەکرێت بە کەلێن بکرێتەوە."
+   ],
+   "terms": [
+    [
+     "Model Risk",
+     "زیانی سەرچاوەگرتوو لە نادروستیی گریمانەکان یان پێکهاتەی مۆدێلێک کە بۆ نرخاندن یان قەبارەی پۆزیسیۆن بەکار هاتووە."
+    ],
+    [
+     "Leptokurtosis",
+     "کێشانی زیاتر لە دابەشبوونی ئاسایی؛ لووتکەی تیژتر و لێواری پانتر کە ڕووداوە گەورەکان دووبارەبووەتر دەکات."
+    ],
+    [
+     "Expected Shortfall",
+     "تێکڕای زیان لە خراپترین بەشی دابەشبوون، زیاتر لە ئاستی VaR؛ پێوەرێک کە بال بۆ مەترسیی بازاڕ بەکاری دەهێنێت."
+    ],
+    [
+     "Fractional Kelly",
+     "قەبارەی بەشدارییەک بچووکتر لە Kellyی تەواو کە گەشەی کەمتر لە بەرامبەر هەستیاریی کەمتر بە هەڵەی خەمڵاندن قبوڵ دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1620,5 +1802,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:38+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:45+00:00"
+  }
  }
 }

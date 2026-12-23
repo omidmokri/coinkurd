@@ -393,6 +393,174 @@
      "اصلاح بعدی رقم اولیهٔ آماری؛ بزرگی و اریبی آن غافلگیری اولیه را پرخطا می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the impact of Chinese industrial production news on AUD and NZD",
+   "dek": "A tutorial on quantifying the impact of Chinese industrial production data surprises on the Australian Dollar and New Zealand Dollar: from constructing a standardized surprise to isolating the USD factor from the China news component, using the December 15 release figures and the movements of that week.",
+   "sections": [
+    {
+     "h": "Context: Industrial production at 4.6% and the New Zealand Dollar near 2009 lows",
+     "t": [
+      "China's industrial production grew by 4.6% year-on-year in November, below the 4.9% consensus and the previous figure of 4.8%; retail sales also lagged, at 0.5% against a 0.7% forecast. Following this release, NZD/USD fell for the second consecutive day, trading around 0.5350, near 2009 lows.",
+      "One day later, AUD/USD reached a 17-month low at 0.6400, while the US Dollar Index (DXY) hit a 21-month high of 106.25. Secondary Chinese data also confirmed weakness: November steel production grew by only 0.6% year-on-year, and the annual growth of outstanding yuan loans hit a new low at 4.6%.",
+      "The practical question is: of the decline in these two currencies, what share is truly related to the China news, and what share is due to a strong dollar and domestic monetary policy, such as the 4.85% RBA rate?"
+     ]
+    },
+    {
+     "h": "Concept: The commodity channel and standardized surprise",
+     "t": [
+      "Australia and New Zealand are commodity exporters, and China is the primary destination for a large portion of these exports. Chen and Rogoff showed that for Australia and New Zealand, the global price of exported commodities has a \"strong and persistent\" effect on the real floating exchange rate. China's industrial production is a proxy for the physical demand for these same commodities; therefore, news regarding it is transmitted to the AUD and NZD through the commodity price expectations channel.",
+      "The market does not react to the level of data, but to the surprise: the difference between the actual figure and the consensus. Andersen, Bollerslev, Diebold, and Vega (2003) showed that macroeconomic announcement surprises create conditional mean jumps in exchange rates, and the effect of bad news is larger than that of good news. To compare between releases, the surprise is divided by the historical standard deviation of surprises."
+     ]
+    },
+    {
+     "h": "Research evidence: Commodity currencies, news shocks, and measurement error",
+     "t": [
+      "Cashin, Céspedes, and Sahay, using a monthly index of commodity export prices for 58 countries from 1980 to 2002, found a long-term relationship between the real exchange rate and real commodity prices for about two-fifths of the countries, estimating the half-life of adjustment at about eight months; much shorter than the common three-to-five-year estimate.",
+      "Chen, Rogoff, and Rossi (2010) observed that commodity currency rates have a surprising ability to predict global commodity prices, but the inverse relationship is far less stable. That is, the AUD and NZD often price in demand news earlier than the commodity price itself.",
+      "Aruoba showed that macroeconomic data revisions do not have a zero mean and are large relative to the variables themselves. The implication for us: the initial surprise is measured with error, and the estimated reaction coefficient is biased toward zero."
+     ]
+    },
+    {
+     "h": "Analytical framework: Four layers of movement decomposition",
+     "t": [
+      "Construct the surprise: Actual figure minus consensus, and separately, the change relative to the previous figure.",
+      "Standardize: Divide the surprise by the standard deviation of past surprises of the same series so that different releases are comparable.",
+      "Set aside the dollar factor: The simultaneous movement of AUD and NZD with the DXY is mostly a dollar factor; the AUD/NZD cross rate or a basket of both against several currencies better shows the idiosyncratic share.",
+      "Obtain commodity confirmation: The co-directional reaction of copper and regional stock indices strengthens the assumption of transmission via the commodity demand channel."
+     ]
+    },
+    {
+     "h": "Example using today's data: Decomposition of the AUD and NZD decline",
+     "t": [
+      "Step 1, raw surprise: Industrial production at 4.6 versus a 4.9 consensus means -0.3 percentage points, and versus the previous figure of 4.8 means -0.2 percentage points. With a hypothetical standard deviation of 0.5 percentage points for past surprises, the standardized surprise is -0.6.",
+      "Step 2, estimated news effect: Assume your event regression has a hypothetical coefficient of 0.15% change in AUD/USD per one standard deviation of data surprise. The expected effect of the November news is -0.09%. Because, per Aruoba, measurement error in initial data is large, if we double the coefficient to compensate, we reach -0.18%.",
+      "Step 3, comparison with observed movement: In the next day's table, the AUD and NZD weakened by 0.51% and 0.52% against the dollar, respectively. Even with the -0.18% estimate, the China news share is about 35.3% of the AUD decline, and the rest is consistent with the 21-month high of the DXY.",
+      "Step 4, cross rate: The difference in the decline of the two currencies is only 0.01 percentage points; meaning that on that day, the AUD/NZD practically did not change and the movement was joint. With the reported levels, the ratio of 0.6400 to 0.5350 is about 1.1963; this cross rate is where the difference in the sensitivity of the two economies to China, apart from the dollar, is seen.",
+      "Step 5, confirmation from related markets: According to site records, copper rose 2.77% in one week, Shanghai changed -0.23%, and the ASX 200 changed only 0.11%; the commodity channel does not show a persistent negative shock this week, which is consistent with the dominance of the dollar factor."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Reaction coefficients in this example are hypothetical; the actual coefficient must be estimated with intraday data and a short window around the release, otherwise other news from the same day leaks into the coefficient.",
+      "Chinese data overlaps in one day with retail sales, loans, and RBA policy data. The policy rate differential and the probability of another rate hike in Australia can neutralize or amplify the effect of the China news.",
+      "The initial figure may be revised; trading based on a small -0.3 percentage point surprise transfers the risk of measurement error directly to the position. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have measured the surprise relative to the consensus, not relative to the previous figure.",
+    "I have standardized the surprise using the historical standard deviation of the same series.",
+    "I have examined the DXY movement in the same window.",
+    "I have looked at the AUD/NZD cross rate to isolate the idiosyncratic share.",
+    "I have assessed the reaction of copper and regional stocks as confirmation of the commodity channel.",
+    "I have checked the RBA and RBNZ calendars for event overlaps."
+   ],
+   "mistakes": [
+    "Attributing the entire AUD and NZD decline to China news on a day when the dollar is at a multi-month high.",
+    "Using the level of data instead of the surprise relative to the consensus.",
+    "Ignoring data revisions and measurement error in the surprise.",
+    "Assuming that the relationship between currency and commodity prices holds in every short interval, while the long-term relationship has only been found for a portion of countries."
+   ],
+   "terms": [
+    [
+     "Commodity Currency",
+     "A currency whose real rate has a stable relationship with the global price of the country's exported commodities; AUD and NZD are primary examples."
+    ],
+    [
+     "Standardized Surprise",
+     "The difference between the actual figure and the consensus divided by the standard deviation of past surprises, for comparing releases."
+    ],
+    [
+     "Data Revision",
+     "The subsequent correction of the initial statistical figure; its magnitude and bias make the initial surprise error-prone."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمکردنەوەی کاریگەری هەواڵەکانی بەرهەمهێنانی پیشەسازیی چین لەسەر AUD و NZD",
+   "dek": "فێربوونی کەمکردنەوەی کاریگەریی سەرسوڕهێنەری داتاکانی بەرهەمهێنانی پیشەسازیی چین لەسەر دۆلاری ئوسترالی و دۆلاری نیوزیلەندی: لە دروستکردنی سەرسوڕهێنەری ستانداردکراو تا جیاکردنەوەی پشکی هۆکاری دۆلاری ئەمریکی لە پشکی هەواڵی چین، بە بەکارهێنانی ژمارەکانی بڵاوکراوەی ١٥ی کانوونی یەکەم و جووڵەکانی هەمان هەفتە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بەرهەمهێنانی پیشەسازی ٤.٦٪ و دۆلاری نیوزیلەندی نزیک لە نزمترین ئاستی ٢٠٠٩",
+     "t": [
+      "بەرهەمهێنانی پیشەسازیی چین لە مانگی تشرینی دووەمدا ٤.٦٪ بەراورد بە ساڵی پێشوو گەشەی کرد، کە کەمتر بوو لە کۆدەنگیی ٤.٩٪ و ژمارەی پێشووی ٤.٨٪؛ فرۆشتنی تاکەکەسییش بە ٠.٥٪ لە پێشبینیی ٠.٧٪ دواکەوت. دوای ئەم بڵاوکردنەوەیە، NZD/USD بۆ دووەم ڕۆژی لەسەریەک دابەزی و بە نزیکەی ٠.٥٣٥٠، کە نزیکە لە نزمترین ئاستەکانی ٢٠٠٩، مامەڵەی پێوەکرا.",
+      "ڕۆژێک دواتر، AUD/USD گەیشتە نزمترین ئاستی ١٧ مانگی ڕابردوو لە ٠.٦٤٠٠، لە کاتێکدا پێوەرەی دۆلار (DXY) لە بەرزترین ئاستی ٢١ مانگی ڕابردوو لە ١٠٦.٢٥ بوو. داتاکانی لاوەکیی چینیش لاوازییەکەیان پشتڕاست دەکردەوە: بەرهەمهێنانی پۆڵای مانگی تشرینی دووەم تەنها ٠.٦٪ گەشەی ساڵانەی هەبوو و گەشەی ساڵانەی پاشماوەی قەرزە یوانەکان بە ٤.٦٪ گەیشتە نزمترین ئاستی نوێ.",
+      "پرسیاری کردەیی ئەوەیە: لە دابەزینی ئەم دوو دراوە، چ پشکێک بەڕاستی پەیوەندی بە هەواڵی چینەوە هەیە و چ پشکێک پەیوەندی بە دۆلاری بەهێز و سیاسەتی دراویی ناوخۆییەوە هەیە، وەک ڕێژەی ٤.٨٥٪ی RBA؟"
+     ]
+    },
+    {
+     "h": "چەمک: کەناڵی کاڵا و سەرسوڕهێنەری ستانداردکراو",
+     "t": [
+      "ئوسترالیا و نیوزیلەندا هەناردەکاری کاڵان و چین مەبەستی سەرەکیی بەشێکی زۆری ئەم هەناردەکردنەیە. چێن و ڕۆگۆف نیشانیان دا بۆ ئوسترالیا و نیوزیلەندا نرخی جیهانیی کاڵا هەناردەکراوەکان کاریگەرییەکی «بەهێز و بەردەوام»ی لەسەر نرخی دراوی ڕاستەقینەی مەلەکەر هەیە. بەرهەمهێنانی پیشەسازیی چین پێوەرێکە بۆ داواکاریی فیزیکی بۆ هەمان کاڵاکان؛ بۆیە هەواڵەکەی لە ڕێگەی کەناڵی چاوەڕوانییەکانی نرخی کاڵاوە بۆ AUD و NZD دەگوازرێتەوە.",
+      "بازاڕ کاردانەوەی بۆ ئاستی داتا نییە، بەڵکو کاردانەوەی بۆ سەرسوڕهێنەر (Surprise) هەیە: جیاوازیی ژمارەی ڕاستەقینە و کۆدەنگی. ئەندەرسن، بۆلێرسێلف، دیبۆڵد و ڤێگا (٢٠٠٣) نیشانیان دا سەرسوڕهێنەرەکانی ڕاگەیاندنی ئابووریی گشتی لە نرخی دراودا بازدانی تێکڕای مەرجدار دروست دەکەن و کاریگەریی هەواڵی خراپ گەورەترە لە هەواڵی باش. بۆ بەراوردکردنی نێوان بڵاوکراوەکان، سەرسوڕهێنەرەکە دابەشی لادانی پێوانەییی مێژوویی سەرسوڕهێنەرەکان دەکەن."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: دراوە کاڵاییەکان، شۆکی هەواڵ و هەڵەی پێوانەکردن",
+     "t": [
+      "کەشین، سێسپێدس و ساهای بە پێوەرەی مانگانەی نرخی هەناردەی کاڵایی ٥٨ وڵات لە ماوەی ١٩٨٠ تا ٢٠٠٢ بۆ نزیکەی دوو لەسەر پێنجی وڵاتەکان پەیوەندیی درێژخایەنیان لە نێوان نرخی دراوی ڕاستەقینە و نرخی ڕاستەقینەی کاڵا دۆزییەوە و نیوەتەمەنی ڕێکخستنەکەیان بە نزیکەی هەشت مانگ خەمڵاند؛ زۆر کورتتر لە خەمڵاندنی سێ بۆ پێنج ساڵەی باو.",
+      "چێن، ڕۆگۆف و ڕۆسی (٢٠١٠) بینییان نرخی دراوە کاڵاییەکان توانایەکی سەرسوڕهێنەریان لە پێشبینیکردنی نرخی جیهانیی کاڵادا هەیە، بەڵام پەیوەندییە پێچەوانەکە بە ڕادەیەکی زۆر کەمتر بەردەوامە. واتە AUD و NZD زۆرجار زووتر لە خودی نرخی کاڵا، هەواڵی داواکاری نرخ دادەنێن.",
+      "ئاروبا نیشانی دا پێداچوونەوەکانی داتا گشتییەکان تێکڕای سفریان نییە و بەراورد بە خودی گۆڕاوەکان گەورەن. دەرەنجام بۆ ئێمە: سەرسوڕهێنەری سەرەتایی بە هەڵە پێوانە دەکرێت و کۆفیسیێنتی کاردانەوەی خەمڵێنراو بەرەو سفر ڕادەکێشرێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: چوار چینی شیکردنەوەی جووڵە",
+     "t": [
+      "سەرسوڕهێنەرەکە دروست بکەن: ژمارەی ڕاستەقینە کەمکردنەوەی کۆدەنگی، و بە جیا گۆڕانکاری بەراورد بە ژمارەی پێشوو.",
+      "ستانداردسازی بکەن: سەرسوڕهێنەرەکە دابەشی لادانی پێوانەییی سەرسوڕهێنەرەکانی ڕابردووی هەمان زنجیرە بکەن تا بڵاوکراوە جیاوازەکان شیاوی بەراوردکردن بن.",
+      "هۆکاری دۆلار وەلا بنێن: جووڵەی هاوکاتی AUD و NZD لەگەڵ DXY زیاتر هۆکاری دۆلارە؛ نرخی تێپەڕی AUD/NZD یان سەبەتەی هەردووکیان بەرامبەر چەند دراوێک، پشکی تایبەت باشتر نیشان دەدات.",
+      "پشتڕاستکردنەوەی کاڵایی وەربگرن: کاردانەوەی هاوئاراستەی مس و پێوەرەکانی پشکی ناوچەکە، گریمانەی گواستنەوە لە کەناڵی داواکاریی کاڵا بەهێز دەکات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: شیکردنەوەی دابەزینی AUD و NZD",
+     "t": [
+      "هەنگاوی ١، سەرسوڕهێنەری خاو: بەرهەمهێنانی پیشەسازی ٤.٦ بەرامبەر کۆدەنگیی ٤.٩ واتە -٠.٣ یەکەی سەدی، و بەرامبەر ژمارەی پێشووی ٤.٨ واتە -٠.٢ یەکەی سەدی. بە لادانی پێوانەییی گریمانەیی ٠.٥ یەکەی سەدی بۆ سەرسوڕهێنەرەکانی ڕابردوو، سەرسوڕهێنەری ستانداردکراو -٠.٦ـە.",
+      "هەنگاوی ٢، کاریگەریی خەمڵێنراوی هەواڵ: گریمانە بکەن ڕێگرێسۆنی ڕووداوەکەتان کۆفیسیێنتی گریمانەیی ٠.١٥٪ گۆڕانکاریی AUD/USD بەرامبەر هەر یەک لادانی پێوانەییی سەرسوڕهێنەری داتا بێت. کاریگەریی چاوەڕوانکراوی هەواڵی تشرینی دووەم -٠.٠٩٪ـە. چونکە بە نیشانەی ئاروبا هەڵەی پێوانەکردن لە داتا سەرەتاییەکان گەورەیە، ئەگەر بۆ قەرەبووکردنەوەی گریمانەییی ئەو کۆفیسیێنتە دوو هێندە بکەین، دەگەینە -٠.١٨٪.",
+      "هەنگاوی ٣، بەراورد لەگەڵ جووڵەی بینراو: لە خشتەی ڕۆژی دواتر، AUD ٠.٥١ و NZD ٠.٥٢٪ بەرامبەر دۆلار لاواز بوون. تەنانەت بە خەمڵاندنی -٠.١٨٪، پشکی هەواڵی چین نزیکەی ٣٥.٣٪ی دابەزینی AUDـە و ئەوەی تر لەگەڵ بەرزترین ئاستی ٢١ مانگی DXY گونجاوە.",
+      "هەنگاوی ٤، نرخی تێپەڕ: جیاوازیی دابەزینی دوو دراوەکە تەنها ٠.٠١ یەکەی سەدییە؛ واتە لەو ڕۆژەدا AUD/NZD بە کردەیی گۆڕانکارییەکی نەکرد و جووڵەکە هاوبەش بوو. بە ئاستە ڕاگەیەندراوەکان، ڕێژەی ٠.٦٤٠٠ بۆ ٠.٥٣٥٠ نزیکەی ١.١٩٦٣ـە؛ ئەم نرخە تێپەڕە ئەو شوێنەیە کە جیاوازیی هەستیاریی دوو ئابوورییەکە بەرامبەر چین، بە جیا لە دۆلار، دەبینرێت.",
+      "هەنگاوی ٥، پشتڕاستکردنەوەی بازاڕە پەیوەندیدارەکان: بەپێی تۆماری ماڵپەڕەکە، مس لە یەک هەفتەدا ٢.٧٧٪ بەرز بووەوە، شانگهای -٠.٢٣٪ و ASX 200 تەنها ٠.١١٪ گۆڕانکاریی کرد؛ کەناڵی کاڵا لەم هەفتەیەدا شۆکی نەرێنیی بەردەوام نیشان نادات، کە لەگەڵ زاڵبوونی هۆکاری دۆلار گونجاوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "کۆفیسیێنتەکانی کاردانەوە لەم نموونە گریمانەیییەدان؛ کۆفیسیێنتی ڕاستەقینە دەبێت بە داتای ناو ڕۆژ و پەنجەرەی کورتی دەوروبەری بڵاوکردنەوە خەمڵێنرێت، ئەگینا هەواڵەکانی تری هەمان ڕۆژ لە کۆفیسیێنتەکەدا دەچۆڕێن.",
+      "داتای چین لە یەک ڕۆژدا لەگەڵ داتای فرۆشتنی تاکەکەسی، قەرز و سیاسەتی RBA هاوبەشیی هەیە. جیاوازیی ڕێژەی سیاسەتی و ئەگەری بەرزکردنەوەی دووبارەی ڕێژە لە ئوسترالیا دەتوانێت کاریگەریی هەواڵی چین بێلایەن یان بەهێز بکات.",
+      "ژمارەی سەرەتایی لەوانەیە پێداچوونەوەی بۆ بکرێت؛ مامەڵەکردن لەسەر بنەمای سەرسوڕهێنەرێکی بچووکی -٠.٣ یەکەی سەدی، مەترسیی هەڵەی پێوانەکردن ڕاستەوخۆ دەگوازێتەوە بۆ پۆزیسیۆنەکە. ئەم بابەتە فێرکارییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "سەرسوڕهێنەرەکەم بەراورد بە کۆدەنگی، نەک بەراورد بە ژمارەی پێشوو، پێوانە کردووە.",
+    "سەرسوڕهێنەرەکەم بە لادانی پێوانەییی مێژوویی هەمان زنجیرە ستانداردسازی کردووە.",
+    "جووڵەی DXY لە هەمان پەنجەرەدا لێکۆڵینەوەم کردووە.",
+    "نرخی تێپەڕی AUD/NZDـم بۆ جیاکردنەوەی پشکی تایبەت سەیر کردووە.",
+    "کاردانەوەی مس و پشکەکانی ناوچەکەم وەک پشتڕاستکردنەوەی کەناڵی کاڵا هەڵسەنگاندووە.",
+    "خشتەی RBA و RBNZـم بۆ هاوبەشیی ڕووداوەکان پشکنیوە."
+   ],
+   "mistakes": [
+    "پاڵپێوەنانی تەواوی دابەزینی AUD و NZD بۆ هەواڵی چین لە ڕۆژێکدا کە دۆلار لە بەرزترین ئاستی چەند مانگدایە.",
+    "بەکارهێنانی ئاستی داتا لە جیاتی سەرسوڕهێنەر بەراورد بە کۆدەنگی.",
+    "پشتگوێخستنی پێداچوونەوەی داتا و هەڵەی پێوانەکردن لە سەرسوڕهێنەردا.",
+    "گریمانەی ئەوەی پەیوەندیی دراو و نرخی کاڵا لە هەر ماوەیەکی کورتدا بەردەوامە، لە کاتێکدا پەیوەندیی درێژخایەن تەنها بۆ بەشێک لە وڵاتان دۆزراوەتەوە."
+   ],
+   "terms": [
+    [
+     "Commodity Currency",
+     "دراوێک کە نرخی ڕاستەقینەکەی لەگەڵ نرخی جیهانیی کاڵا هەناردەکراوەکانی وڵات پەیوەندیی بەردەوامی هەیە؛ AUD و NZD نموونەی سەرەکین."
+    ],
+    [
+     "Standardized Surprise",
+     "جیاوازیی ژمارەی ڕاستەقینە و کۆدەنگی دابەشی لادانی پێوانەییی سەرسوڕهێنەرەکانی ڕابردوو، بۆ بەراوردکردنی بڵاوکراوەکان."
+    ],
+    [
+     "Data Revision",
+     "چاکسازیی دواتری ژمارەی سەرەتایی ئاماری؛ گەورەیی و لارییەکەی سەرسوڕهێنەری سەرەتایی پڕ لە هەڵە دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2154,5 +2322,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:05:33+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:05:38+00:00"
+  }
  }
 }

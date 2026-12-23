@@ -445,6 +445,180 @@
      "خرید مبتنی بر توجه؛ خریدی که مجموعهٔ گزینه‌هایش را محرک‌های جلب توجه تعیین می‌کنند."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the impact of FOMO and the fear of missing out on trade entry quality",
+   "dek": "A tutorial on quantifying how a chasing entry following a price surge alters the reward-to-risk ratio, permissible position size, and break-even win rate; using a three-indicator scorecard and step-by-step calculation on the recent daily Bitcoin candle.",
+   "sections": [
+    {
+     "h": "Context: A one-day surge following a month of decline",
+     "t": [
+      "According to data recorded on the site, Bitcoin closed at 48033.77 USD on December 22, 2026, with a 6.63% daily gain; while its one-month return is -21.6% and its one-year return is -45.8%. Ethereum rose 3.99% on the same day, bringing its weekly return to 11.99%.",
+      "A few days earlier, the picture was the opposite: according to CryptoBriefing, the share of retail long positions dropped from 82% to 58% in five days, Bitcoin had fallen about 22.5% in the preceding week, and 78% of liquidations were from buyers, compared to a historical median of about 30%.",
+      "This sequence—the flushing of leverage followed by large green candles—is the exact environment where the fear of missing out (FOMO) exerts the greatest influence on entry decisions. The subject of this article is not 'whether FOMO exists' but 'to what extent entry quality degrades'."
+     ]
+    },
+    {
+     "h": "Concept: Entry quality as a measurable variable",
+     "t": [
+      "Entry quality can be defined by three quantities: the distance of the entry price from the planned point (Chase Premium), the reward-to-risk (R:R) ratio after entry, and the break-even win rate derived from that ratio. FOMO occurs when a trader keeps the stop-loss and structural target fixed but moves the entry to a higher price.",
+      "The key point is that the structural stop-loss does not move with the price; therefore, every unit of price chasing both widens the risk distance and narrows the distance to the target. The result is a two-sided compression of the reward-to-risk ratio, which in practice leads to a smaller permissible position size or a forced increase in the required win rate.",
+      "“FOMO is the modern form of the ancient fear of being left behind by the tribe; the market has simply put a price on it.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Attention-based buying and extrapolation of recent returns",
+     "t": [
+      "Barber and Odean demonstrated that individual investors are net buyers of attention-grabbing stocks; because searching among thousands of options is difficult, attention first determines the choice set and then the final selection preferences. A large daily candle is precisely such an attention trigger.",
+      "In Robinhood user data, the 20-day abnormal return of stocks that were most bought each day was on average -4.7%; meaning the cost of emotional buying is not just theoretical and is reflected in subsequent returns.",
+      "Da, Huang, and Jin, using collective forecasting data, showed that investors extrapolate from recent returns and that the crowd's consensus ranking negatively predicts the following week's return. This is the same mechanism that, following a strong candle, inflates expectations of continued movement beyond reasonable levels.",
+      "Odean, in a study of 10,000 accounts from 1987 to 1993, found that the average return of purchased securities was 3.3% lower than that of sold securities. Barber and Odean also showed that households that traded the most earned an annual return of 11.4%, while the market returned 17.9%.",
+      "George and Hwang showed that the proximity of the price to the 52-week high explains a large portion of momentum profit; therefore, every strong move is not necessarily a sign of a bad entry, and one must distinguish between structural momentum and emotional chasing."
+     ]
+    },
+    {
+     "h": "Analytical framework: The three-indicator entry quality scorecard",
+     "t": [
+      "First indicator, Chase Premium: The percentage distance of the entry price from the planned price, divided by the Average True Range (ATR) in percentage. A value higher than one ATR means the entry was made after the bulk of the daily move.",
+      "Second indicator, Retained Reward-to-Risk Ratio: The actual R:R ratio divided by the planned R:R. If this ratio falls below half, the trade is effectively a different trade with different statistics.",
+      "Third indicator, Break-even Win Rate Jump: The difference in 1/(1+RR) between the actual entry and the planned entry. This number shows how much more accurate the strategy must become to remain break-even.",
+      "Always determine the stop-loss from the chart structure and the position size from a fixed dollar risk; then, price chasing will automatically reduce the position size, and the cost of FOMO will be visible in the account, not hidden."
+     ]
+    },
+    {
+     "h": "Example using today's data: Entry after Bitcoin's 6.63% candle",
+     "t": [
+      "Step 1, Reference Price: With a close of 48033.77 and a 6.63% daily gain, the previous day's close was 45047.1 USD. Assume the hypothetical plan was to enter at the previous day's close with a stop-loss 3% below it and a target 10% above it.",
+      "Step 2, Planned Trade: The stop-loss is 43695.69 and the target is 49551.81 USD. The risk distance is 1351.41 and the reward distance is 4504.71 USD, with a reward-to-risk ratio of 3.33.",
+      "Step 3, Chasing Entry at 48033.77: With the same stop-loss and target, the risk becomes 4338.08 and the reward 1518.04 USD, and the reward-to-risk ratio falls to 0.35. The retained ratio is only 0.105; meaning about 10.5% of the plan's quality remains.",
+      "Step 4, Break-even Win Rate: It is 23.1% in the plan and 74.1% in the chasing entry; a jump of 51 percentage points. With a hypothetical risk of 1000 USD per trade, the position size decreases from 0.74 to 0.23 Bitcoin.",
+      "Step 5, Chase Premium in terms of ATR: If the hypothetical daily ATR is 3%, the entry was made 2.21 ATR above the planned price. Simultaneously, Ethereum's weekly growth was 1.43 times Bitcoin's weekly growth, and attention pressure spilled over into more volatile assets.",
+      "Step 6, Leverage Context: The drop in the share of retail long positions was 24 percentage points, and the buyers' share of liquidations was 2.6 times the historical median. An emotional entry in such a market is accompanied by volatility that easily triggers a tight stop-loss."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Moving the stop-loss below the new entry price to 'fix' the reward-to-risk ratio does not solve the problem; it only ignores structural risk. If the analysis invalidation level has not changed, the stop-loss should not change either.",
+      "Not every strong candle is a sign of FOMO; 52-week high evidence shows that structural momentum can continue. The diagnostic criterion is pre-recording the plan: an entry not recorded in the journal before the move is considered an emotional entry.",
+      "Record the scorecard for at least 30 trades and compare the average retained ratio and win rate jump with the actual result; decisions about entry rules should come from these statistics, not from a single trade. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "The entry price, stop-loss, and target were recorded in the journal before the move.",
+    "Chase Premium has been calculated in terms of ATR and is less than one ATR.",
+    "The retained reward-to-risk ratio was calculated before entry.",
+    "Position size was derived from fixed dollar risk and the actual distance to the stop-loss.",
+    "Market leverage status and the share of liquidations have been reviewed."
+   ],
+   "mistakes": [
+    "Maintaining the planned position size despite a later entry, which multiplies the dollar risk.",
+    "Tightening the stop-loss to make the reward-to-risk ratio appear better.",
+    "Equating structural momentum with emotional chasing without a pre-recorded plan.",
+    "Judging entry rules based on the outcome of one or two trades."
+   ],
+   "terms": [
+    [
+     "Chase Premium",
+     "Chase Premium; the distance of the actual entry price from the planned price, usually in terms of ATR."
+    ],
+    [
+     "Break-even Win Rate",
+     "Break-even win rate; equal to 1/(1+RR), the minimum percentage of winning trades to remain break-even."
+    ],
+    [
+     "Attention-Driven Buying",
+     "Attention-based buying; buying where the choice set is determined by attention-grabbing stimuli."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمکردنەوەی کاریگەری FOMO و ترس لە لەدەستدان بۆ سەر کوالێتیی چوونە ناو مامەڵە",
+   "dek": "فێرکاریی پێوانەکردنی ئەوەی کە چوونەژوورەوەی بەدواداچوون (Chasing Entry) دوای بەرزبوونەوەیەکی نرخ، چۆن ڕێژەی قازانج بە مەترسی، قەبارەی ڕێگەپێدراوی پۆزیشن و ڕێژەی بردنەوەی بێزیان (Break-even) دەگۆڕێت؛ بە بەکارهێنانی کارتی خاڵبەندیی سێ-نیشاندەر و ژماردنی هەنگاو بە هەنگاو لەسەر مۆمی ڕۆژانەی ئەم دواییەی بیتکۆین.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بەرزبوونەوەی یەک ڕۆژە دوای مانگێک دابەزین",
+     "t": [
+      "بیتکۆین بەپێی داتای تۆمارکراو لە ماڵپەڕەکەدا، ڕۆژی 22ی دیسەمبەری 2026 بە 6.63٪ گەشەی ڕۆژانە لە 48033.77 دۆلار داخرا؛ لە کاتێکدا قازانجی مانگانەکەی -21.6٪ و قازانجی ساڵانەکەی -45.8٪ بووە. ئەتێریۆم هەمان ڕۆژ 3.99٪ بەرز بووەوە و قازانجی هەفتانەکەی گەیشتە 11.99٪.",
+      "چەند ڕۆژێک پێشتر وێنەکە پێچەوانە بوو: بەپێی ڕاپۆرتی کریپتۆبریفینگ، پشکی پۆزیشنەکانی کڕینی تاکەکەسی لە پێنج ڕۆژدا لە 82٪ بۆ 58٪ دابەزی، بیتکۆین لە هەفتەی پێش ئەوەدا نزیکەی 22.5٪ دابەزیبوو و 78٪ی لیکوێدبوونەکان لەلایەن کڕیارەکانەوە بوو، بەرامبەر بە ناوەندی مێژوویی کە نزیکەی 30٪ بوو.",
+      "ئەم زنجیرەیە، واتە بەتاڵبوونەوەی لێڤەرێج و پاشان مۆمە سەوزە گەورەکان، هەمان ئەو دۆخەیە کە ترس لە لەدەستدان (FOMO) تێیدا زۆرترین کاریگەری لەسەر بڕیاری چوونەژوورەوە دادەنێت. بابەتی ئەم وتارە ئەوە نییە کە «ئایا FOMO بوونی هەیە» بەڵکو «کوالێتیی چوونەژوورەوە تا چەند دادەبەزێت»."
+     ]
+    },
+    {
+     "h": "چەمک: کوالێتیی چوونەژوورەوە وەک گۆڕاوێکی پێوانەکراو",
+     "t": [
+      "کوالێتیی چوونەژوورەوە دەکرێت بە سێ بڕ پێناسە بکرێت: مەودای نرخی چوونەژوورەوە لە خاڵی پلاندانراو (Chase Premium)، ڕێژەی قازانج بە مەترسی (Reward-to-Risk) دوای چوونەژوورەوە، و ڕێژەی بردنەوەی بێزیان (Break-even Win Rate) کە لە هەمان ڕێژەوە بەدەست دێت. FOMO کاتێک ڕوودەدات کە مامەڵەکار ستۆپ لۆس و ئامانجی پێکهاتەیی جێگیر دەهێڵێتەوە بەڵام چوونەژوورەوە دەگوازێتەوە بۆ نرخێکی بەرزتر.",
+      "خاڵی سەرەکی ئەوەیە کە ستۆپ لۆسی پێکهاتەیی لەگەڵ نرخدا ناجووڵێت؛ بۆیە هەر یەکەیەکی بەدواداچوونی نرخ، هەم مەودای مەترسی گەورە دەکات و هەم مەودای تا ئامانج بچووک دەکات. ئەنجامەکە، پەستانێکی دوولایەنەی ڕێژەی قازانج بە مەترسییە کە لە پراکتیکدا دەبێتە هۆی بچووکبوونەوەی قەبارەی ڕێگەپێدراوی پۆزیشن یان بەرزبوونەوەی ناچاریی ڕێژەی بردنەوەی پێویست.",
+      "«فۆمۆ شێوە نوێیەکەی هەمان ترسی کۆنی دواکەوتنە لە هۆز؛ بازاڕ تەنها نرخی بۆ داناوە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: کڕینی پشت بەستوو بە سەرنج و پێشبینیکردنی قازانجی ئەم دواییە",
+     "t": [
+      "باربەر و ئۆدین نیشانیاندا کە وەبەرهێنەرانی تاکەکەسی کڕیاری ڕاستەقینەی پشکە سەرنجڕاکێشەکانن؛ چونکە گەڕان لەنێوان هەزاران بژاردەدا ئەستەمە، سەرەتا سەرنج کۆمەڵەی هەڵبژاردن دیاری دەکات و پاشان ئارەزووەکان هەڵبژاردنی کۆتایی. مۆمی گەورەی ڕۆژانە بە وردی هاندەرێکی سەرنجی لەو شێوەیەیە.",
+      "لە داتای بەکارهێنەرانی ڕۆبنھود، قازانجی نائاسایی 20 ڕۆژەی ئەو پشکانەی کە هەموو ڕۆژێک زۆرترین کڕینیان هەبوو بە تێکڕا −4.7٪ بوو؛ واتە تێچووی کڕینی سۆزداری تەنها تیۆری نییە و لە قازانجی داهاتوودا دەردەکەوێت.",
+      "دا، هوانگ و جین بە داتاکانی پێشبینیکردنی بەکۆمەڵ نیشانیاندا کە وەبەرهێنەران لە قازانجەکانی ئەم دواییە پێشبینی (Extrapolation) دەکەن و ڕیزبەندی کۆدەنگیی جەماوەر، قازانجی هەفتەی داهاتوو بە شێوەیەکی نەرێنی پێشبینی دەکات. ئەمە هەمان ئەو میکانیزمەیە کە دوای مۆمێکی بەهێز، چاوەڕوانی بەردەوامبوونی جووڵەکە زیاتر لە ئەندازە بەرز دەکاتەوە.",
+      "ئۆدین لە لێکۆڵینەوەی مامەڵەی 10,000 ئەکاونت لە 1987 تا 1993 بۆی دەرکەوت قازانجی تێکڕای ئەو پشکانەی کڕدراون 3.3٪ کەمتر بوو لەو پشکانەی فرۆشراون. باربەر و ئۆدینیش نیشانیاندا ئەو خێزانانەی زۆرترین مامەڵەیان دەکرد ساڵانە 11.4٪ قازانجیان دەکرد، لە کاتێکدا بازاڕ 17.9٪ قازانجی دابوو.",
+      "جۆرج و هوانگ نیشانیاندا نزیکیی نرخ لە لوتکەی 52 هەفتەیی بەشێکی گەورەی قازانجی مۆمێنتەم ڕوون دەکاتەوە؛ کەواتە هەر جووڵەیەکی بەهێز بە مەرج نییە نیشانەی چوونەژوورەوەی خراپ بێت و دەبێت لەنێوان مۆمێنتەمی پێکهاتەیی و بەدواداچوونی سۆزداری جیاوازی بکرێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: کارتی خاڵبەندیی سێ-نیشاندەری کوالێتیی چوونەژوورەوە",
+     "t": [
+      "نیشاندەری یەکەم، تێچووی بەدواداچوون: ڕێژەی مەودای نرخی چوونەژوورەوە لە نرخی پلاندانراو، دابەشکراو بەسەر تێکڕای مەودای ڕاستەقینەی ڕۆژانە (ATR) بە ڕێژەی سەدی. بڕی بەرزتر لە یەک ATR واتە چوونەژوورەوە دوای بەشێکی گەورەی جووڵەی ڕۆژ ئەنجام دراوە.",
+      "نیشاندەری دووەم، ڕێژەی پارێزراوی قازانج بە مەترسی: ڕێژەی R:Rی ڕاستەقینە دابەشکراو بەسەر R:Rی بەرنامە. ئەگەر ئەم ڕێژەیە بۆ خوار نیوە دابەزی، مامەڵەکە لە پراکتیکدا مامەڵەیەکی دیکەیە بە ئامارێکی جیاوازەوە.",
+      "نیشاندەری سێیەم، بازدانی ڕێژەی بردنەوەی بێزیان: جیاوازی 1/(1+RR) لە چوونەژوورەوەی ڕاستەقینە و چوونەژوورەوەی بەرنامە. ئەم ژمارەیە نیشان دەدات بۆ بێزیان مانەوە، ستراتیژییەکە دەبێت چەند یەکەی سەدی وردتر بێت.",
+      "ستۆپ لۆس هەمیشە لە پێکهاتەی نەخشەکە دیاری بکەن و قەبارەی پۆزیشن لە مەترسیی دۆلاریی جێگیرەوە؛ ئەوکات بەدواداچوونی نرخ خۆبەخۆ قەبارەی پۆزیشن بچووک دەکات و تێچووی FOMO لە ئەکاونتەکەدا دەردەکەوێت، نەک شاراوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: چوونەژوورەوە دوای مۆمی 6.63٪ی بیتکۆین",
+     "t": [
+      "هەنگاوی 1، نرخی بنەما: بە داخستنی 48033.77 و گەشەی ڕۆژانەی 6.63٪، داخستنی ڕۆژی پێشوو 45047.1 دۆلار بووە. گریمانەی بەرنامەی گریمانەیی، چوونەژوورەوە لە داخستنی ڕۆژی پێشوو بە ستۆپ لۆسی 3٪ لە خوارەوەی و ئامانجی 10٪ لە سەرەوەی بوو.",
+      "هەنگاوی 2، مامەڵەی بەرنامە: ستۆپ لۆس 43695.69 و ئامانج 49551.81 دۆلارە. مەودای مەترسی 1351.41 و مەودای قازانج 4504.71 دۆلار و ڕێژەی قازانج بە مەترسی 3.33یە.",
+      "هەنگاوی 3، چوونەژوورەوەی بەدواداچوون لە 48033.77: بە هەمان ستۆپ لۆس و ئامانج، مەترسی دەبێتە 4338.08 و قازانج 1518.04 دۆلار و ڕێژەی قازانج بە مەترسی بۆ 0.35 دادەبەزێت. ڕێژەی پارێزراو تەنها 0.105ە؛ واتە نزیکەی 10.5٪ی کوالێتیی بەرنامەکە ماوەتەوە.",
+      "هەنگاوی 4، ڕێژەی بردنەوەی بێزیان: لە بەرنامەکەدا 23.1٪ و لە چوونەژوورەوەی بەدواداچووندا 74.1٪ە؛ بازدانێکی 51 یەکەی سەدی. بە مەترسیی گریمانەیی 1000 دۆلار لە هەر مامەڵەیەکدا، قەبارەی پۆزیشن لە 0.74 بۆ 0.23 بیتکۆین کەمدەبێتەوە.",
+      "هەنگاوی 5، تێچووی بەدواداچوون بەپێی ATR: ئەگەر ATRی ڕۆژانەی گریمانەیی 3٪ بێت، چوونەژوورەوە 2.21 ATR بەرزتر لە نرخی بەرنامە ئەنجام دراوە. هاوکات گەشەی هەفتانەی ئەتێریۆم 1.43 هێندەی گەشەی هەفتانەی بیتکۆین بووە و پەستانی سەرنج بۆ سەر داراییە پڕنوسانەکان ڕژاوە.",
+      "هەنگاوی 6، زەمینەی لێڤەرێجی: دابەزینی پشکی پۆزیشنەکانی کڕینی تاکەکەسی 24 یەکەی سەدی بوو و پشکی کڕیارەکان لە لیکوێدبوونەکان 2.6 هێندەی ناوەندی مێژوویی. چوونەژوورەوەی سۆزداری لە بازاڕێکی وادا بە نوسانێکەوەیە کە ستۆپ لۆسی نزیک بە ئاسانی چالاک دەکات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "گواستنەوەی ستۆپ لۆس بۆ خوار نرخی چوونەژوورەوەی نوێ بۆ «ڕاستکردنەوەی» ڕێژەی قازانج بە مەترسی، کێشەکە چارەسەر ناکات؛ تەنها مەترسیی پێکهاتەیی پشتگوێ دەخات. ئەگەر ئاستی هەڵوەشاندنەوەی شیکارییەکە نەگۆڕاوە، ستۆپ لۆسیش نابێت بگۆڕێت.",
+      "هەر مۆمێکی بەهێز نیشانەی FOMO نییە؛ بەڵگەی لوتکەی 52 هەفتەیی نیشان دەدات مۆمێنتەمی پێکهاتەیی دەکرێت بەردەوام بێت. پێوەری دەستنیشانکردن، پێش-تۆمارکردنی بەرنامەکەیە: چوونەژوورەوەیەک کە پێش جووڵەکە لە ژۆرناڵدا تۆمار نەکراوە، چوونەژوورەوەی سۆزداری هەژمار دەکرێت.",
+      "کارتی خاڵبەندییەکە بۆ لانیکەم 30 مامەڵە تۆمار بکەن و تێکڕای ڕێژەی پارێزراو و بازدانی ڕێژەی بردنەوە لەگەڵ ئەنجامی ڕاستەقینە بەراورد بکەن؛ بڕیاردان لەسەر بنەماکانی چوونەژوورەوە دەبێت لەم ئامارەوە بێت، نەک لە یەک مامەڵە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "نرخی چوونەژوورەوە، ستۆپ لۆس و ئامانج پێش جووڵەکە لە ژۆرناڵدا تۆمار کراوە.",
+    "تێچووی بەدواداچوون بەپێی ATR ژمێردراوە و لە یەک ATR کەمترە.",
+    "ڕێژەی پارێزراوی قازانج بە مەترسی پێش چوونەژوورەوە ژمێردراوە.",
+    "قەبارەی پۆزیشن لە مەترسیی دۆلاریی جێگیر و مەودای ڕاستەقینە تا ستۆپ لۆس بەدەست هاتووە.",
+    "دۆخی لێڤەرێجی بازاڕ و پشکی لیکوێدبوونەکان پشکنراوە."
+   ],
+   "mistakes": [
+    "پاراستنی قەبارەی پۆزیشنی بەرنامە سەرەڕای چوونەژوورەوەی درەنگتر، کە مەترسیی دۆلاری چەند هێندە دەکات.",
+    "نزیککردنەوەی ستۆپ لۆس بۆ باشتر نیشاندانی ڕێژەی قازانج بە مەترسی.",
+    "یەک زانینی مۆمێنتەمی پێکهاتەیی لەگەڵ بەدواداچوونی سۆزداری بەبێ بەرنامەی پێش-تۆمارکراو.",
+    "دادگاییکردن لەسەر بنەماکانی چوونەژوورەوە لەسەر بنەمای ئەنجامی یەک یان دوو مامەڵە."
+   ],
+   "terms": [
+    [
+     "Chase Premium",
+     "تێچووی بەدواداچوون؛ مەودای نرخی چوونەژوورەوەی ڕاستەقینە لە نرخی پلاندانراو، بەزۆری بەپێی ATR."
+    ],
+    [
+     "Break-even Win Rate",
+     "ڕێژەی بردنەوەی بێزیان؛ یەکسانە بە 1/(1+RR)، کەمترین ڕێژەی مامەڵە براوەکان بۆ بێزیان مانەوە."
+    ],
+    [
+     "Attention-Driven Buying",
+     "کڕینی پشت بەستوو بە سەرنج؛ کڕینێک کە کۆمەڵەی بژاردەکانی هاندەرانی سەرنجڕاکێش دیارییان دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1614,5 +1788,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:06:08+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:06:14+00:00"
+  }
  }
 }

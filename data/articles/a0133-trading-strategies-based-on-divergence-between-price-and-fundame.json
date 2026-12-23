@@ -449,6 +449,186 @@
      "حدود آربیتراژ؛ سرمایه‌بر و پرریسک بودن آربیتراژ واقعی که اجازه می‌دهد قیمت‌ها مدت‌ها از ارزش بنیادی فاصله بگیرند."
     ]
    ]
+  },
+  "en": {
+   "title": "Trading strategies based on the divergence between price and fundamental value",
+   "dek": "A theoretical and practical guide to measuring the gap between price and fundamental value using the V/P ratio and the Residual Income Model; from today's S&P 500 CAPE to the valuation of a hypothetical stock with an updated discount rate, including quality filters, momentum, and limits to arbitrage.",
+   "sections": [
+    {
+     "h": "Context: CAPE near 38 and the rebound of value stocks",
+     "t": [
+      "The Shiller CAPE ratio for the S&P 500 was approximately 38.3 on December 11, more than double its historical average of 17.8; this ratio reached a peak of 44.2 in December 1999, and the index fell by about 49 percent between the March 2000 peak and October 2002. The S&P 500 closed at 7349.16 and the Nasdaq 100 at 27897.92 on December 21.",
+      "Simultaneously, the Russell 1000 Value index has outperformed the Russell 1000 Growth by more than 28 percentage points. The P/E ratio of the value index was 17.0 at the end of November, only 5.0 percent lower than the 17.9 of the growth index. This means the valuation gap between the two styles, which had been deep for years, has largely closed.",
+      "The ten-year Treasury yield is also 5.02 percent. These three figures—total market valuation, the closing of the style gap, and the high discount rate—form the basis of this article's discussion: how can one measure the divergence of price from fundamental value and turn it into a systematic strategy?"
+     ]
+    },
+    {
+     "h": "Concept: Intrinsic value, V/P ratio, and cointegration of price and value",
+     "t": [
+      "Fundamental value (V) is an estimate of the present value of future cash flows. In the Residual Income Model, value equals current book value plus the present value of earnings in excess of the cost of capital. A V/P ratio greater than one means the price is lower than the estimated value, and less than one means it is higher.",
+      "Lee, Myers, and Swaminathan modeled the relationship between price and intrinsic value as a cointegrated system: price and value may temporarily diverge, but their distance is stationary and reverts to zero. The basis of divergence strategies is this assumption of mean reversion, not the claim that price \"must\" immediately reach value.",
+      "The critical issue is the speed and cost of closing the gap. Shleifer and Vishny explained that arbitrage in practice is capital-intensive and risky, performed by a small group of specialized investors using other people's capital; therefore, under extreme conditions, precisely when prices have diverged significantly from fundamental value, it may become inefficient.",
+      "“Low price is not the same as cheap; an asset that fell for no reason is cheap, and an asset that fell for a reason has only become cheaper.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: V/P, balance sheet quality, and limits to arbitrage",
+     "t": [
+      "Lee, Myers, and Swaminathan (1999) in the Journal of Finance showed on Dow Jones stocks that traditional market multiples—B/P, E/P, and D/P—have little predictive power, but the V/P ratio based on the Residual Income Model has reliable statistical predictive power; and time-varying interest rates and analyst forecasts are important for the success of V.",
+      "Piotroski (2000) showed that among stocks with a high book-to-market ratio, less than 44 percent have positive market-adjusted returns; however, selecting strong companies using the nine-signal F-SCORE index increases returns by at least 7.5 percent per year. The average adjusted return of strong companies was 0.134 and weak companies was negative, and the difference in means of 0.230 was reported as significant at the 1 percent level.",
+      "Arnott et al. (2021) showed that the value factor (HML) experienced a 55 percent drawdown from 2007 to mid-2020, and the change in the valuation gap between growth and value portfolios explains this entire decline. Asness, Moskowitz, and Pedersen (2013) also found value and momentum premiums across eight markets and asset classes and reported a negative correlation between the two."
+     ]
+    },
+    {
+     "h": "Analytical framework: Constructing a price-value divergence strategy",
+     "t": [
+      "Value estimation: Calculate V using the Residual Income Model and an updated discount rate (risk-free rate plus risk premium); the variable discount rate is part of the model's success.",
+      "Ranking: Rank stocks based on V/P and examine only the extreme deciles; small differences in V/P are within the margin of estimation error.",
+      "Quality filter: In the cheap decile, separate companies with a high F-SCORE from declining companies to distinguish \"cheap for a reason\" from \"cheap for no reason.\"",
+      "Combining with momentum: Since value and momentum have a negative correlation, delay entry until the downward price trend stops or combine both factors into a single score.",
+      "Risk control: Limit the size of each position, as divergence can grow larger before closing."
+     ]
+    },
+    {
+     "h": "Example using today's data: From index CAPE to the V/P of a hypothetical stock",
+     "t": [
+      "Step 1, market level: CAPE of 38.3 is about 2.15 times the historical average of 17.8. The cyclically adjusted earnings yield is 2.61 percent, which is 2.41 percentage points lower than the ten-year yield of 5.02 percent.",
+      "Step 2, style gap: The difference in P/E between the growth and value indices is 0.9 units, meaning 5.0 percent; a small gap indicating that a large portion of the historical divergence between the two styles has closed.",
+      "Step 3, value of a hypothetical stock using the Residual Income Model: Book value of $50, return on equity of 15 percent, and cost of capital equal to the ten-year yield plus a hypothetical risk premium of 4 percentage points, i.e., 9.02 percent. Assuming constant residual income, its present value is $33.15 and V equals $83.15.",
+      "Step 4, V/P ratio: With a hypothetical price of $100, V/P equals 0.83; the price is 20.3 percent higher than the estimated value.",
+      "Step 5, rate sensitivity: If the cost of capital rises by one percentage point to 10.02 percent, V reaches $74.85 and V/P reaches 0.75; the value drops by 9.98 percent without the price having changed. This means part of the \"divergence\" can simply be due to a change in the discount rate."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "Total market valuation tools are poor for timing: The coefficient of determination (R-squared) of CAPE with future S&P 500 returns is reported between 0.03 and 0.26 for short horizons and reaches 0.86 at a 16-year horizon. High divergence can persist for years.",
+      "Intrinsic value is an estimate and is highly sensitive to inputs such as return on equity and risk premium; as the example showed, a one percentage point change in the rate moved the value by about 10 percent.",
+      "Limits to arbitrage mean you may suffer a large paper loss before the gap closes; the value factor itself has experienced a 55 percent drawdown. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you estimated intrinsic value with an updated discount rate based on the current risk-free rate?",
+    "Have you examined only the extreme V/P deciles, rather than small differences?",
+    "Have you measured balance sheet quality and profitability (F-SCORE) in the cheap decile?",
+    "Have you checked the price trend (momentum) before entering?",
+    "Have you calculated the sensitivity of the estimated value to a one percentage point change in the rate?"
+   ],
+   "mistakes": [
+    "Using raw B/P or E/P instead of model-based value; research showed traditional multiples have little predictive power.",
+    "Buying any cheap stock without a quality filter; more than half of stocks with high B/M have negative adjusted returns.",
+    "Expecting the price-value gap to close quickly and using high leverage.",
+    "Using total market CAPE for short-term timing."
+   ],
+   "terms": [
+    [
+     "Intrinsic Value (V)",
+     "Intrinsic value; an estimate of the present value of future cash flows constructed in the Residual Income Model from book value and earnings in excess of the cost of capital."
+    ],
+    [
+     "Cointegration",
+     "Cointegration; a relationship in which two series may diverge but their distance is stationary."
+    ],
+    [
+     "F-SCORE",
+     "A set of nine binary financial signals to separate strong from weak companies among value stocks."
+    ],
+    [
+     "Limits of Arbitrage",
+     "Limits to arbitrage; the capital-intensive and risky nature of real-world arbitrage that allows prices to remain far from fundamental value for long periods."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی مامەڵەکردن لەسەر بنەمای جیاوازی نێوان نرخ و بەهای بنەڕەتی",
+   "dek": "ڕێبەرێکی تیۆری و پراکتیکی بۆ پێوانی مەودای نێوان نرخ و بەهای بنەڕەتی بە بەکارهێنانی ڕێژەی V/P و مۆدێلی داهاتی پاشماوە؛ لە CAPE-ی ئەمڕۆی S&P 500 تا هەڵسەنگاندنی پشکێکی گریمانەیی بە ڕێژەی داشکاندنی نوێکراوە، لەگەڵ فلتەری کوالێتی، مۆمێنتەم و سنوورەکانی ئاربیتراژ.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: CAPE نزیک لە 38 و گەڕانەوەی پشکە بەها-تەوەرەکان",
+     "t": [
+      "ڕێژەی CAPE-ی شیلەر بۆ S&P 500 لە 11ی کانوونی یەکەم نزیکەی 38.3 بوو، کە زیاتر لە دوو هێندەی تێکڕای مێژوویی 17.8 بوو؛ ئەم ڕێژەیە لە کانوونی یەکەمی 1999 گەیشتبووە لوتکەی 44.2 و پاش لوتکەی ئازاری 2000 تا تشرینی یەکەمی 2002، شاخصەکە نزیکەی 49 لەسەد دابەزی. S&P 500 لە 21ی کانوونی یەکەم لەسەر 7349.16 و ناسداک 100 لەسەر 27897.92 داخرا.",
+      "هاوکات، شاخصی Russell 1000 Value زیاتر لە 28 خاڵی سەدی لە Russell 1000 Growth پێشکەوتووە. ڕێژەی P/E-ی شاخصی بەها-تەوەر لە کۆتایی تشرینی دووەم 17.0 بوو، تەنیا 5.0 لەسەد کەمتر لە 17.9-ی شاخصی گەشە-تەوەر. واتە کەلێنی هەڵسەنگاندن لە نێوان دوو شێوازەکەدا کە ساڵانێکی زۆر قووڵ بوو، تا ڕادەیەکی زۆر داخراوە.",
+      "سوودی دەساڵەی خەزێنەش 5.02 لەسەدە. ئەم سێ ژمارەیە، واتە هەڵسەنگاندنی کۆی بازاڕ، داخستنی کەلێنی شێوازەکان و ڕێژەی بەرزی داشکاندن، بنەمای گفتوگۆی ئەم وتارەن: چۆن دەکرێت جیاوازی نرخ لە بەهای بنەڕەتی بپێورێت و بکرێت بە ستراتیژییەکی ڕێکخراو؟"
+     ]
+    },
+    {
+     "h": "چەمک: بەهای زاتی، ڕێژەی V/P و هاو-کۆبوونەوەی نرخ و بەها",
+     "t": [
+      "بەهای بنەڕەتی (V) مەزەندەیەکە بۆ بەهای ئێستای داهاتووی دراوەکان. لە مۆدێلی داهاتی پاشماوە (Residual Income Model)، بەها یەکسانە بە بەهای دەفتەریی ئێستا لەگەڵ بەهای ئێستای قازانجە زیادەکان لەسەرووی تێچووی سەرمایە. ڕێژەی V/P-ی بەرزتر لە یەک واتە نرخ نزمترە لە بەها مەزەندەکراوەکە و کەمتر لە یەک واتە بەرزترە.",
+      "لی، مایەرز و سوامیناتان پەیوەندی نرخ و بەهای زاتییان وەک سیستمێکی هاو-کۆبووەوە (Cointegrated) مۆدێل کرد: نرخ و بەها دەکرێت کاتییانە لە یەک دوور بکەونەوە، بەڵام مەودای نێوانیان جێگیرە و بەرەو سفر دەگەڕێتەوە. بنەمای ستراتیژییەکانی جیاوازی، هەر ئەم گریمانەی گەڕانەوەیەیە، نەک ئەو بانگەشەیەی کە نرخ «دەبێت» دەستبەجێ بگاتە بەها.",
+      "کێشەی گرنگ، خێرایی و تێچووی داخستنی مەوداکەیە. شلایفەر و ڤیشنی ڕوونیان کردەوە کە ئاربیتراژ لە پراکتیکدا سەرمایە-بەر و پڕمەترسییە و لەلایەن گروپێکی بچووک لە وەبەرهێنەرانی پسپۆڕ بە سەرمایەی کەسانی دیکە ئەنجام دەدرێت؛ بۆیە لە دۆخە توندەکاندا، بە وردی کاتێک نرخەکان زۆر لە بەهای بنەڕەتی دوور کەوتوونەتەوە، ڕەنگە بێکاریگەر ببێت.",
+      "«نرخی نزم هەمان هەرزانی نییە؛ دارایییەک بێ هۆ دابەزیبێت هەرزانە، و دارایییەک بە هۆوە دابەزیبێت تەنها هەرزانتر بووە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: V/P، کوالێتی ترازنامە و سنوورەکانی ئاربیتراژ",
+     "t": [
+      "لی، مایەرز و سوامیناتان (1999) لە Journal of Finance لەسەر پشکەکانی داوجۆنز نیشانیان دا کە لێکدەرە سوننەتییەکانی بازاڕ، واتە B/P، E/P و D/P، هێزی پێشبینیکردنی کەمیان هەیە، بەڵام ڕێژەی V/P لەسەر بنەمای مۆدێلی داهاتی پاشماوە هێزی پێشبینیکردنی ئاماریی متمانەپێکراوی هەیە؛ و ڕێژەکانی سوودی گۆڕاو لە کاتدا و پێشبینییەکانی شیکاران بۆ سەرکەوتنی V گرنگن.",
+      "پیۆترۆسکی (2000) نیشانی دا لە نێوان پشکەکان بە ڕێژەی بەهای دەفتەری بۆ بازاڕی بەرز، کەمتر لە 44 لەسەد قازانجی ڕێکخراو لەگەڵ بازاڕیان ئەرێنییە؛ بەڵام هەڵبژاردنی کۆمپانیا بەهێزەکان بە شاخصی نۆ-نیشانەیی F-SCORE قازانجەکە بەلایەنی کەمەوە 7.5 لەسەد لە ساڵێکدا بەرز دەکاتەوە. تێکڕای قازانجی ڕێکخراوی کۆمپانیا بەهێزەکان 0.134 و کۆمپانیا لاوازەکان نەرێنی بوو و جیاوازی تێکڕاکە 0.230 لە ئاستی 1 لەسەد بە مانادار ڕاگەیەندرا.",
+      "ئارنەت و هاوکاران (2021) نیشانیان دا کە عاملی بەها (HML) لە 2007 تا ناوەڕاستی 2020 دابەزینێکی 55 لەسەدی هەبوو و گۆڕانی کەلێنی هەڵسەنگاندن لە نێوان سەبەتەی گەشە-تەوەر و بەها-تەوەر ئەم دابەزینە ڕوون دەکاتەوە. ئاسێنس، مۆسکۆڤیتز و پێدەرسن (2013)یش قازانجی بەها و مۆمێنتەمیان لە هەشت بازاڕ و چینی دارایی دۆزییەوە و پەیوەندی ئەم دووانەیان بە نەرێنی ڕاگەیاند."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: دروستکردنی ستراتیژیی جیاوازی نرخ-بەها",
+     "t": [
+      "مەزەندەکردنی بەها: V بە مۆدێلی داهاتی پاشماوە و ڕێژەی داشکاندنی نوێکراوە (قازانجی بێ مەترسی لەگەڵ قازانجی مەترسی) دروست بکە؛ ڕێژەی داشکاندنی گۆڕاو بەشێکە لە سەرکەوتنی مۆدێلەکە.",
+      "ڕیزبەندی: پشکەکان لەسەر بنەمای V/P ڕیزبەندی بکە و تەنیا دەیەکانی کۆتایی بپشکنە؛ جیاوازییە بچووکەکانی V/P لە مەودای هەڵەی مەزەندەکردندان.",
+      "فلتەری کوالێتی: لە دەیەی هەرزاندا، کۆمپانیاکانی خاوەن F-SCORE-ی بەرز لە کۆمپانیاکانی لە حاڵی دابەزین جیا بکەرەوە تا «هەرزان بە هۆکار» لە «هەرزان بێ هۆکار» جیابکرێتەوە.",
+      "تێکەڵکردن لەگەڵ مۆمێنتەم: چونکە بەها و مۆمێنتەم پەیوەندی نەرێنییان هەیە، چوونەژوورەوە تا وەستانی ڕەوتی دابەزینی نرخ دوابخە یان هەردوو عاملەکە لە خاڵێکدا تێکەڵ بکە.",
+      "کۆنترۆڵی مەترسی: قەبارەی هەر پێگەیەک سنووردار بکە، چونکە جیاوازی دەکرێت پێش داخستن گەورەتر ببێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لە CAPE-ی شاخصەوە تا V/P-ی پشکێکی گریمانەیی",
+     "t": [
+      "هەنگاوی 1، ئاستی بازاڕ: CAPE یەکسان بە 38.3 نزیکەی 2.15 هێندەی تێکڕای مێژوویی 17.8-ە. قازانجی سوودی سووڕی 2.61 لەسەدە کە 2.41 خاڵی سەدی کەمترە لە قازانجی دەساڵەی 5.02 لەسەدی.",
+      "هەنگاوی 2، کەلێنی شێوازەکان: جیاوازی P/E-ی شاخصی گەشە-تەوەر و بەها-تەوەر 0.9 خاڵە، واتە 5.0 لەسەد؛ کەلێنێکی بچووک کە نیشان دەدات بەشێکی گەورەی جیاوازی مێژوویی دوو شێوازەکە داخراوە.",
+      "هەنگاوی 3، بەهای پشکێکی گریمانەیی بە مۆدێلی داهاتی پاشماوە: بەهای دەفتەری 50 دۆلار، قازانجی خاوەن پشکەکان 15 لەسەد و تێچووی سەرمایە یەکسان بە قازانجی دەساڵە لەگەڵ قازانجی مەترسی گریمانەیی 4 خاڵی سەدی، واتە 9.02 لەسەد. بە گریمانەی جێگیری داهاتی پاشماوە، بەهای ئێستای 33.15 دۆلار و V یەکسانە بە 83.15 دۆلار.",
+      "هەنگاوی 4، ڕێژەی V/P: بە نرخی گریمانەیی 100 دۆلار، V/P یەکسانە بە 0.83؛ نرخ 20.3 لەسەد بەرزترە لە بەها مەزەندەکراوەکە.",
+      "هەنگاوی 5، هەستیاری بە ڕێژە: ئەگەر تێچووی سەرمایە یەک خاڵی سەدی بەرز ببێتەوە و بگاتە 10.02 لەسەد، V دەگاتە 74.85 دۆلار و V/P دەگاتە 0.75؛ بەها 9.98 لەسەد دادەبەزێت بەبێ ئەوەی نرخ گۆڕانکاری بەسەردا هاتبێت. واتە بەشێک لە «جیاوازی» دەکرێت تەنیا بەهۆی گۆڕانی ڕێژەی داشکاندنەوە بێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "ئامرازەکانی هەڵسەنگاندنی کۆی بازاڕ بۆ کات دیاریکردن لاوازن: لێکدەری دیاریکردنی CAPE لەگەڵ قازانجی داهاتووی S&P 500 لە ئاسۆ کورتەکاندا لە نێوان 0.03 تا 0.26 ڕاگەیەندراوە و لە ئاسۆی 16 ساڵەدا دەگاتە 0.86. جیاوازی بەرز دەکرێت ساڵانێکی زۆر بەردەوام بێت.",
+      "بەهای زاتی مەزەندەیەکە و زۆر هەستیارە بەو داتایانەی وەک قازانجی خاوەن پشکەکان و قازانجی مەترسی؛ هەر وەک نموونەکە نیشانی دا، یەک خاڵی سەدی گۆڕانی ڕێژە، بەهاکەی نزیکەی 10 لەسەد جووڵاند.",
+      "سنوورەکانی ئاربیتراژ واتە ڕەنگە پێش داخستنی مەوداکە، زیانێکی دەفتەری گەورە قبوڵ بکەیت؛ عاملی بەها خۆی دابەزینێکی 55 لەسەدی ئەزموون کردووە. ئەم بابەتە فێرکارییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "بەهای زاتیت بە ڕێژەی داشکاندنی نوێکراوە و لەسەر بنەمای قازانجی بێ مەترسی ئێستا مەزەندە کردووە؟",
+    "تەنیا دەیەکانی کۆتایی V/P-ت پشکنیوە، نەک جیاوازییە بچووکەکان؟",
+    "کوالێتی ترازنامە و قازانجکردن (F-SCORE)-ت لە دەیەی هەرزاندا پێواوە؟",
+    "ڕەوتی نرخ (مۆمێنتەم)-ت پێش چوونەژوورەوە پشکنیوە؟",
+    "هەستیاری بەهای مەزەندەکراو بۆ یەک خاڵی سەدی گۆڕانی ڕێژەت حیساب کردووە؟"
+   ],
+   "mistakes": [
+    "بەکارهێنانی B/P یان E/P-ی خاو لە جیاتی بەهای لەسەر بنەمای مۆدێل؛ توێژینەوە نیشانی دا لێکدەرە سوننەتییەکان هێزی پێشبینیکردنی کەمیان هەیە.",
+    "کڕینی هەر پشکێکی هەرزان بەبێ فلتەری کوالێتی؛ زیاتر لە نیوەی پشکەکان بە B/M-ی بەرز قازانجی ڕێکخراوی نەرێنییان هەیە.",
+    "چاوەڕوانی داخستنی خێرای مەودای نرخ و بەها و بەکارهێنانی ئەستۆ (Leverage)-ی بەرز.",
+    "بەکارهێنانی CAPE-ی کۆی بازاڕ بۆ کات دیاریکردنی کورتخایەن."
+   ],
+   "terms": [
+    [
+     "Intrinsic Value (V)",
+     "بەهای زاتی؛ مەزەندەی بەهای ئێستای داهاتووی دراوەکان کە لە مۆدێلی داهاتی پاشماوە لە بەهای دەفتەری و قازانجی زیادە لەسەرووی تێچووی سەرمایە دروست دەبێت."
+    ],
+    [
+     "Cointegration",
+     "هاو-کۆبوونەوە؛ پەیوەندییەک کە تێیدا دوو زنجیرە دەکرێت لە یەک دوور بکەونەوە بەڵام مەودای نێوانیان جێگیرە."
+    ],
+    [
+     "F-SCORE",
+     "کۆمەڵەی نۆ نیشانەی دووانی دارایی بۆ جیاکردنەوەی کۆمپانیا بەهێزەکان لە لاوازەکان لە نێوان پشکە بەها-تەوەرەکان."
+    ],
+    [
+     "Limits of Arbitrage",
+     "سنوورەکانی ئاربیتراژ؛ سەرمایە-بەر و پڕمەترسی بوونی ئاربیتراژی ڕاستەقینە کە ڕێگە دەدات نرخەکان بۆ ماوەیەکی زۆر لە بەهای بنەڕەتی دوور بکەونەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2169,5 +2349,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:04:24+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:04:31+00:00"
+  }
  }
 }

@@ -438,6 +438,178 @@
      "چرخه‌ای که در آن مارجین و نقدشوندگی بازار یکدیگر را تضعیف می‌کنند."
     ]
    ]
+  },
+  "en": {
+   "title": "Stock Liquidity Risk: The Pastor-Stambaugh Metric and the Illiquid Stock Return Premium",
+   "dek": "Understand why, in stock pricing, it is not just 'illiquidity' that matters, but also the 'sensitivity to aggregate market liquidity' that is rewarded, and how the Pastor-Stambaugh metric measures this risk from order-flow-induced reversals.",
+   "sections": [
+    {
+     "h": "Context: Thin Market Depth and Forced Selling at the End of 2026",
+     "t": [
+      "A Goldman Sachs note in November showed that the top-of-book depth in S&P 500 futures contracts reached $1.5 million, while the long-term average is approximately $13 to $18 million; meaning market depth had shrunk by a factor of 8.67 to 12. In this environment, average orders moved prices by 0.4% to 0.6%, and the stress threshold for this research is $7 million.",
+      "Simultaneously, margin debt fell by $88 billion or 6.1% in November to $1.36 trillion; from the $1.50 trillion peak in June, this represents a 9.33% reduction in leverage and a sign of forced selling.",
+      "In site data, the S&P 500 rose 5.22% in one week, while the Russell 2000 rose only 2.87%; the 2.35 percentage point gap is to the detriment of smaller and typically less liquid stocks. The VIX index also reached 17 with a weekly change of -30.92%. The question of this article is: when aggregate market liquidity dries up, which stocks suffer more, and does the market reward the bearing of this risk?"
+     ]
+    },
+    {
+     "h": "Concept: Liquidity Level vs. Liquidity Risk",
+     "t": [
+      "Two concepts must be distinguished. 'Liquidity level' refers to transaction costs under normal conditions; Amihud measures this with the daily average of the ratio of absolute return to dollar trading volume (ILLIQ) and shows that part of the expected stock return is an illiquidity premium, an effect stronger in small-cap stocks.",
+      "'Liquidity risk,' however, is a covariance: a stock that loses more value precisely when aggregate market liquidity collapses harms the investor at the worst possible time. In the liquidity-adjusted CAPM of Acharya and Pedersen, the required return of any security depends on its expected liquidity and the covariance of its return and liquidity with market return and liquidity.",
+      "The Pastor-Stambaugh metric is built on the principle that order flow in an illiquid market creates larger price reversals. For each stock and each month, the next day's excess return is regressed on today's return and 'signed volume' (volume signed by the same day's excess return relative to the market); the more negative the signed volume coefficient (gamma), the stronger the volume-related reversal and the lower the liquidity. The cross-sectional average of these coefficients creates the monthly aggregate market liquidity index.",
+      "“A bank run was once a line outside the branch; today it is a few social media posts and a few clicks. Liquidity risk now moves at internet speed.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: 7.5% Annual Premium for Liquidity Sensitivity",
+     "t": [
+      "Pastor and Stambaugh, in a 34-year period (1966 to 1999), showed that the average return of stocks with high sensitivity to aggregate market liquidity, after adjusting for market, size, value, and momentum factors, was 7.5% per year higher than low-sensitivity stocks. Their liquidity index saw its largest drop in October 1987.",
+      "Their second finding was that the liquidity risk spread reduces the alpha of the momentum strategy by half over the entire period; meaning part of the momentum profit is actually a reward for bearing liquidity risk.",
+      "Amihud showed at the time-series level that expected market illiquidity increases future excess returns, and unexpected illiquidity has a negative relationship with contemporaneous returns; for this reason, stocks that are hit during a liquidity shock suffer losses at the moment of the shock and command a higher premium thereafter.",
+      "Brunnermeier and Pedersen explain the mechanism of these shocks: margin requirements are destabilizing, and market liquidity and funding liquidity reinforce each other; the same thing that the recent decline in margin debt reminds us of."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Measuring Liquidity Beta in Four Steps",
+     "t": [
+      "Step 1, Liquidity Level: For each stock, calculate monthly ILLIQ from daily data (absolute return divided by dollar volume).",
+      "Step 2, Market Index: Construct the monthly aggregate market liquidity series using the volume-related reversal regression method and isolate its innovation (the unexpected component).",
+      "Step 3, Liquidity Beta: Regress the stock's monthly return simultaneously on market return, size and value factors, and liquidity innovation; the latter coefficient is the liquidity beta.",
+      "Step 4, Separating Two Effects: A stock may have low ILLIQ but high liquidity beta; in the Acharya and Pedersen model, both channels enter the required return separately.",
+      "The reported annual premium is the historical average of a decile portfolio and is not a return forecast for a specific stock or month."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Monthly Premium vs. Exit Cost",
+     "t": [
+      "Step 1, Monthly Premium: The 7.5% annual premium is equivalent to 0.625% per month. On a hypothetical $100,000 portfolio, this means about $625 in expected additional return per month, assuming the historical pattern repeats.",
+      "Step 2, Exit Cost in a Thin Market: If in a $1.5 million depth environment each side of the trade has a 0.6% price impact, a full round-trip costs $1,200, which is 1.92 times the one-month premium; with a 0.4% impact, this cost is $800 or 1.28 months of premium.",
+      "Step 3, Comparing ILLIQ: Hypothetical stock A with a 2% daily return on $5 million volume has an ILLIQ of 0.4% per million dollars; hypothetical stock B with a 1% return on $500 million volume has 0.002. Stock A shows 200 times more price impact for the same order volume.",
+      "Step 4, Indices: The one-year return gap between the S&P 500 (8.48%) and the Russell 2000 (7.49%) is 0.99 percentage points; this gap alone does not measure the liquidity premium, as it also contains differences in size and industry composition."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "The liquidity premium is not paid exactly when you need it; the reward is for bearing this loss simultaneously with a crisis. The KBE bank ETF fell 13% in 12 consecutive sessions and stood 21.8% below its 52-week high; such periods are the very liquidity shocks that hit high-beta stocks harder.",
+      "Transaction costs in illiquid stocks can swallow the entire premium; as the example showed, a round-trip in a thin market costs more than one month's premium. Align position size with the actual order book depth, not the average volume.",
+      "Estimating liquidity beta for a single stock is highly erroneous and should be done at the portfolio level and with a long window. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "You have calculated the liquidity level (ILLIQ) and liquidity beta separately.",
+    "You have compared the order book depth with the stress threshold.",
+    "You have measured the round-trip cost against the monthly premium.",
+    "You have stress-tested the portfolio's leverage and margin for a liquidity dry-up scenario.",
+    "You have separated the liquidity effect from the size and momentum effects."
+   ],
+   "mistakes": [
+    "Equating a 'low-volume stock' with a 'high-liquidity-beta stock'.",
+    "Ignoring the price impact cost when exiting in thin weeks.",
+    "Generalizing a portfolio's historical average to forecast a single stock's return.",
+    "Using high margin in stocks that suffer the most during crises."
+   ],
+   "terms": [
+    [
+     "Liquidity beta",
+     "The sensitivity of a stock's return to innovations in aggregate market liquidity, which is priced in the Pastor-Stambaugh model."
+    ],
+    [
+     "Amihud ILLIQ",
+     "The daily average of the ratio of absolute return to dollar volume; a metric for the level of illiquidity."
+    ],
+    [
+     "Liquidity spiral",
+     "A cycle in which margin and market liquidity weaken each other."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مەترسیی شلەیی پشکەکان: پێوەری Pastor-Stambaugh و پریمیمی گەڕانەوەی پشکە کەم-شلەکان",
+   "dek": "تێبگە لەوەی بۆچی لە دیاریکردنی نرخی پشکدا، تەنیا «کەم-شلەیی» گرنگ نییە، بەڵکو «هەستیاری بەرامبەر بە شلەیی تەواوی بازاڕ»یش پاداشتی هەیە، و چۆن پێوەری Pastor-Stambaugh ئەم مەترسییە لە گەڕانەوەکانی سەرچاوەگرتوو لە ڕۆیشتنی فەرمانەکان دەپێوێت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: قووڵایی تەنکی بازاڕ و فرۆشتنی ناچاری لە کۆتایی ٢٠٢٦",
+     "t": [
+      "تێبینیی Goldman Sachs لە مانگی نۆڤەمبەردا دەریخست کە قووڵایی باشترین ئاستی دەفتەری فەرمانەکان (top-of-book depth) لە گرێبەستەکانی داهاتووی S&P 500 گەیشتووەتە ١.٥ ملیۆن دۆلار، لە کاتێکدا تێکڕای درێژخایەن نزیکەی ١٣ بۆ ١٨ ملیۆن دۆلارە؛ واتە قووڵایی بازاڕ بە ئەندازەی ٨.٦٧ بۆ ١٢ هێندە بچووک بووەتەوە. لەم دۆخەدا، فەرمانە مامناوەندەکان نرخەکەیان ٠.٤ بۆ ٠.٦٪ دەجوڵاند و ئاستی پەستانی ئەم توێژینەوەیە ٧ ملیۆن دۆلارە.",
+      "هاوکات قەرزی مارجین (margin debt) لە نۆڤەمبەردا ٨٨ ملیار دۆلار یان ٦.١٪ دابەزی و گەیشتە ١.٣٦ تریلیۆن دۆلار؛ لە لوتکەی ١.٥٠ تریلیۆن دۆلاریی مانگی حوزەیرانەوە، ئەمە واتە کەمبوونەوەی ٩.٣٣٪ی قەرز و نیشانەی فرۆشتنی ناچارییە.",
+      "لە داتای سایتەکەدا، S&P 500 لە یەک هەفتەدا ٥.٢٢٪ و ڕاسڵ ٢٠٠٠ تەنیا ٢.٨٧٪ بەرز بوونەوە؛ جیاوازیی ٢.٣٥ خاڵی سەدی بە زیانی پشکە بچووکەکان و بەگشتی کەم-شلەکانە. پێنوێنی VIXیش بە گۆڕانی هەفتانەی -٣٠.٩٢٪ گەیشتە ١٧. پرسیاری ئەم وتارە هەر ئەمەیە: کاتێک شلەیی تەواوی بازاڕ وشک دەبێت، کام پشک زیاتر زیان دەبینن و ئایا بازاڕ بۆ بەرگەگرتنی ئەم مەترسییە پاداشت دەدات؟"
+     ]
+    },
+    {
+     "h": "چەمک: ئاستی شلەیی بەرامبەر بە مەترسیی شلەیی",
+     "t": [
+      "دەبێت دوو چەمک لە یەکتر جیا بکرێنەوە. «ئاستی شلەیی» واتە تێچووی مامەڵە لە دۆخی ئاساییدا؛ Amihud بە تێکڕای ڕۆژانەی ڕێژەی بەهای ڕەهای گەڕانەوە بۆ قەبارەی دۆلاریی مامەڵەکان (ILLIQ) دەیپێوێت و نیشانی دەدات بەشێک لە گەڕانەوەی چاوەڕوانکراوی پشکەکان، پریمیمی کەم-شلەیییە و ئەم کاریگەرییە لە پشکە بچووکەکاندا بەهێزترە.",
+      "بەڵام «مەترسیی شلەیی» کۆڤاریانسێکە: ئەو پشکەی کە هەر کاتێک شلەیی تەواوی بازاڕ دادەڕمێت بەهاکەی زیاتر دابەزێت، لە خراپترین کاتی گونجاودا زیان بە وەبەرهێنەر دەگەیەنێت. لە مۆدێلی CAPMی ڕێکخراو بە شلەییی Acharya و Pedersen، گەڕانەوەی پێویستی هەر کاغەزێک بە شلەییی چاوەڕوانکراوی ئەو و بە کۆڤاریانسی گەڕانەوە و شلەیییەکەی لەگەڵ گەڕانەوە و شلەییی بازاڕدا پەیوەستە.",
+      "پێوەری Pastor-Stambaugh لەسەر ئەو بنەمایە دامەزراوە کە ڕۆیشتنی فەرمان لە بازاڕی کەم-شلەدا، گەڕانەوەی نرخی گەورەتر دروست دەکات. بۆ هەر پشکێک و هەر مانگێک، گەڕانەوەی زیادەی ڕۆژی دواتر لەسەر گەڕانەوەی ئەمڕۆ و «قەبارەی نیشانەکراو» (قەبارە بە نیشانەی گەڕانەوەی زیادەی هەمان ڕۆژ بەرامبەر بە بازاڕ) ڕێگرێس دەکرێت؛ هاوکۆلکەی قەبارەی نیشانەکراو (گاما) هەرچەند نەرێنیتر بێت، گەڕانەوەی پەیوەست بە قەبارە بەهێزتر و شلەیی کەمترە. تێکڕای بڕگەییی ئەم هاوکۆلکانە، پێنوێنی مانگانەی شلەییی تەواوی بازاڕ دروست دەکات.",
+      "«هەڵکوتانە سەر بانک ڕۆژگارێک ڕیزێک بوو لە بەردەم لقی بانکەکە؛ ئەمڕۆ چەند پۆستێکە لە تۆڕە کۆمەڵایەتییەکاندا و چەند کلیکێک. مەترسیی شلەیی خێرایی ئینتەرنێتی وەرگرتووە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: ٧.٥٪ پریمیمی ساڵانە بۆ هەستیاری بەرامبەر بە شلەیی",
+     "t": [
+      "Pastor و Stambaugh لە ماوەی ٣٤ ساڵەدا (١٩٦٦ بۆ ١٩٩٩) نیشانیان دا تێکڕای گەڕانەوەی پشکەکان بە هەستیاریی بەرز بەرامبەر بە شلەییی تەواوی بازاڕ، دوای ڕێکخستن بۆ هۆکارەکانی بازاڕ، قەبارە، بەها و مۆمێنتۆم، ساڵانە ٧.٥٪ لە پشکە کەم-هەستیارەکان زیاترە. گەورەترین دابەزینی پێنوێنی شلەییی ئەوان لە ئۆکتۆبەری ١٩٨٧ ڕوویدا.",
+      "دۆزینەوەی دووەمی ئەوان ئەوە بوو کە سپڕێدی مەترسیی شلەیی، ئەلفای ستراتیژیی مۆمێنتۆم لە تەواوی ماوەکەدا بۆ نیوە کەم دەکاتەوە؛ واتە بەشێک لە قازانجی مۆمێنتۆم لە ڕاستیدا پاداشتی بەرگەگرتنی مەترسیی شلەیییە.",
+      "Amihud لە ئاستی کاتیدا نیشانی دا کەم-شلەییی چاوەڕوانکراوی بازاڕ، گەڕانەوەی زیادەی داهاتوو زیاد دەکات و کەم-شلەییی پێشبینی نەکراو لەگەڵ گەڕانەوەی هاوکات پەیوەندیی نەرێنیی هەیە؛ هەر بۆیە ئەو پشکەی لە شۆکی شلەییدا لێی دەدرێت، لە ساتی شۆکەکەدا زیان و لە درێژەدا پریمیمی بەرزتری هەیە.",
+      "Brunnermeier و Pedersen میکانیزمی ئەم شۆکانە ڕوون دەکەنەوە: پێداویستییەکانی مارجین ناجێگیرکەرە و شلەییی بازاڕ و شلەییی دابینکردنی دارایی یەکتر بەهێز دەکەن؛ هەمان ئەو شتەی کە کەمبوونەوەی ئەم دواییەی قەرزی مارجین بیرمان دەخاتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێوانی بێتای شلەیی لە چوار هەنگاودا",
+     "t": [
+      "هەنگاوی یەکەم، ئاستی شلەیی: بۆ هەر پشکێک ILLIQی مانگانە لە داتای ڕۆژانەدا حیساب بکە (بەهای ڕەهای گەڕانەوە دابەش بە قەبارەی دۆلاری).",
+      "هەنگاوی دووەم، پێنوێنی بازاڕ: زنجیرەی مانگانەی شلەییی تەواوی بازاڕ بە ڕێگەی ڕێگرێسۆنی گەڕانەوەی پەیوەست بە قەبارە دروست بکە و داهێنان (بەشی پێشبینی نەکراو)ی لێ جیا بکەرەوە.",
+      "هەنگاوی سێیەم، بێتای شلەیی: گەڕانەوەی مانگانەی پشکەکە هاوکات لەسەر گەڕانەوەی بازاڕ، هۆکارەکانی قەبارە و بەها و داهێنانی شلەیی ڕێگرێس بکە؛ هاوکۆلکەی کۆتایی بێتای شلەیییە.",
+      "هەنگاوی چوارەم، جیاکردنەوەی دوو کاریگەری: پشکێک لەوانەیە ILLIQی نزم بەڵام بێتای شلەییی بەرز بێت؛ لە مۆدێلی Acharya و Pedersenدا هەردوو کەناڵەکە بە جیا دەچنە ناو گەڕانەوەی پێویستەوە.",
+      "پریمیمی ساڵانەی ڕاگەیەندراو تێکڕای مێژوویی سەبەتەی دەیەکە و بۆ پشکێک یان مانگێکی دیاریکراو پێشبینیی گەڕانەوە نییە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پریمیمی مانگانە بەرامبەر بە تێچووی دەرچوون",
+     "t": [
+      "هەنگاوی ١، پریمیمی مانگانە: پریمیمی ساڵانەی ٧.٥٪ بەرامبەرە بە ٠.٦٢٥٪ لە مانگێکدا. لەسەر سەبەتەی گریمانەیی ١٠٠٠٠٠ دۆلاری، ئەمە واتە نزیکەی ٦٢٥ دۆلار گەڕانەوەی زیادەی چاوەڕوانکراو لە مانگێکدا، بە مەرجی دووبارەبوونەوەی نەخشی مێژوویی.",
+      "هەنگاوی ٢، تێچووی دەرچوون لە بازاڕی تەنکدا: ئەگەر لە دۆخی قووڵایی ١.٥ ملیۆن دۆلاریی هەر لایەکی مامەڵەدا ٠.٦٪ کاریگەریی نرخی هەبێت، هاتنەژوورەوە و دەرچوونی تەواو ١٢٠٠ دۆلار تێچووی هەیە کە ١.٩٢ هێندەی پریمیمی مانگێکە؛ بە کاریگەریی ٠.٤٪ ئەم تێچووە ٨٠٠ دۆلار یان ١.٢٨ مانگ پریمیمە.",
+      "هەنگاوی ٣، بەراوردکردنی ILLIQ: پشکی گریمانەیی A بە گەڕانەوەی ڕۆژانەی ٢٪ لەسەر ٥ ملیۆن دۆلار قەبارە، ILLIQی بەرامبەر ٠.٤٪ بۆ هەر ملیۆن دۆلارێک هەیە؛ پشکی گریمانەیی B بە گەڕانەوەی ١٪ لەسەر ٥٠٠ ملیۆن دۆلار قەبارە، ٠.٠٠٢. پشکی A بۆ هەمان قەبارەی فەرمان ٢٠٠ هێندە کاریگەریی نرخی زیاتر نیشان دەدات.",
+      "هەنگاوی ٤، پێنوێنەکان: جیاوازیی گەڕانەوەی یەک ساڵەی S&P 500 (٨.٤٨٪) و ڕاسڵ ٢٠٠٠ (٧.٤٩٪) ٠.٩٩ خاڵی سەدییە؛ ئەم جیاوازییە بە تەنیا پریمیمی شلەیی ناپێوێت، چونکە جیاوازیی قەبارە و پێکهاتەی پیشەسازییشی لە خۆیدا هەیە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "پریمیمی شلەیی بە وردی لەو ساتەدا نادرێت کە پێویستت پێیەتی؛ پاداشتی بەرگەگرتنی هەمان ئەو زیانە هاوکات لەگەڵ قەیرانە. ETFی بانکیی KBE لە ١٢ دانیشتنی بەدوای یەکدا ١٣٪ دابەزی و ٢١.٨٪ نزمتر لە لوتکەی ٥٢ هەفتەیی وەستا؛ ئەم جۆرە ماوانە هەمان شۆکەکانی شلەیین کە پشکە پڕ-بێتاکان زیاتر لێیان دەدات.",
+      "تێچووی مامەڵە لە پشکە کەم-شلەکاندا دەتوانێت تەواوی پریمیمەکە قوت بدات؛ هەروەک نموونەکە نیشانی دا، هاتن و چوونێک لە بازاڕی تەنکدا زیاتر لە پریمیمی مانگێک تێچووی هەیە. قەبارەی پۆزیسیۆنەکە لەگەڵ قووڵایی ڕاستەقینەی دەفتەری فەرمانەکاندا هاوئاهەنگ بکە، نەک لەگەڵ تێکڕای قەبارە.",
+      "خەمڵاندنی بێتای شلەیی بۆ تاک-پشک هەڵەی زۆری تێدایە و دەبێت لە ئاستی سەبەتە و بە پەنجەرەی درێژ ئەنجام بدرێت. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئاستی شلەیی (ILLIQ) و بێتای شلەییت بە جیا حیساب کردووە.",
+    "قووڵایی دەفتەری فەرمانەکانت لەگەڵ ئاستی پەستاندا بەراورد کردووە.",
+    "تێچووی هاتن و چوونیت لەگەڵ پریمیمی مانگانەدا پێواوە.",
+    "قەرز و مارجینی سەبەتەکەت بۆ سیناریۆی وشکبوونی شلەیی تاقی کردووەتەوە.",
+    "کاریگەریی شلەییت لە کاریگەریی قەبارە و مۆمێنتۆم جیا کردووەتەوە."
+   ],
+   "mistakes": [
+    "یەکخستنی «پشکی کەم-قەبارە» لەگەڵ «پشکی پڕ-بێتای شلەیی».",
+    "پشتگوێخستنی تێچووی کاریگەریی نرخ لە کاتی دەرچوون لە هەفتە تەنکەکاندا.",
+    "گشتاندنی تێکڕای مێژوویی سەبەتە بۆ پێشبینیی گەڕانەوەی پشکێک.",
+    "بەکارهێنانی مارجینی بەرز لەو پشکانەدا کە لە قەیرانەکاندا زۆرترین دابەزینیان هەیە."
+   ],
+   "terms": [
+    [
+     "Liquidity beta",
+     "هەستیاریی گەڕانەوەی پشک بەرامبەر بە داهێنان لە شلەییی تەواوی بازاڕدا، کە لە مۆدێلی Pastor-Stambaughدا نرخ بۆ دادەنرێت."
+    ],
+    [
+     "Amihud ILLIQ",
+     "تێکڕای ڕۆژانەی ڕێژەی بەهای ڕەهای گەڕانەوە بۆ قەبارەی دۆلاری؛ پێوەری ئاستی کەم-شلەیی."
+    ],
+    [
+     "Liquidity spiral",
+     "سوڕێک کە تێیدا مارجین و شلەییی بازاڕ یەکتر لاواز دەکەن."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2136,5 +2308,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:16:11+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:16:16+00:00"
+  }
  }
 }

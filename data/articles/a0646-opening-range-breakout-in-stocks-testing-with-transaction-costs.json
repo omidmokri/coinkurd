@@ -406,6 +406,186 @@
      "کمترین نرخ برد لازم تا امید ریاضی پس از هزینه صفر شود."
     ]
    ]
+  },
+  "en": {
+   "title": "Opening Range Breakout (ORB) in Equities: Testing with Transaction Costs",
+   "dek": "An educational guide on quantifying the net performance of an Opening Range Breakout strategy after accounting for commissions, bid-ask spreads, and slippage; including the calculation of the break-even win rate using current S&P 500 data.",
+   "sections": [
+    {
+     "h": "Context: Price Breakouts in Low-Volume Year-End Markets",
+     "t": [
+      "U.S. indices have experienced a high-momentum week: S&P 500 data closed at 7349.16 with a one-week return of 5.22%, Nasdaq 100 at 27897.92 with a one-week return of 7.5%, and the Russell 2000 at 2695.66.",
+      "However, entering the holiday weeks alters trade execution quality: reduced buyer and seller participation widens the bid-ask spread, market orders are filled further away from the observed price, particularly in small-cap stocks, and liquidity is even lower during pre- and post-market hours. These are the exact conditions that make \"false breakouts\" of price ranges common.",
+      "The Opening Range Breakout (ORB) strategy bets on these very moments; therefore, the primary question is what remains of its gross profit after transaction costs."
+     ]
+    },
+    {
+     "h": "Concept: Opening Range, Breakout Threshold, and Execution Cost",
+     "t": [
+      "In an ORB, the high and low prices of the first few minutes of trading define the \"opening range.\" The trader enters only when the price crosses a pre-determined threshold; the goal is to identify large intraday moves, and the rule is based on the joint distribution of open, high, low, and close prices over a time horizon.",
+      "The opening price on the Nasdaq exchange is determined by an auction, and order imbalance information for this auction is released starting at 9:25. This means the first few minutes of continuous trading reflect overnight accumulated orders and the opening auction, and its volatility is structural, not necessarily informational.",
+      "Execution cost is measured by \"Implementation Shortfall\": the gap between paper profit, based on the price observed at the time of the decision, and actual profit at the executed price. In an ORB, where entry occurs at the moment of price momentum, this gap is typically larger than the average."
+     ]
+    },
+    {
+     "h": "Research Evidence: Gross Profit Yes, Net Profit for the Minority",
+     "t": [
+      "Holmberg, Lönnbark, and Lundström (2013), using a statistical framework based on open, high, low, and close prices, showed that the returns of their ORB strategy were significantly greater than zero; however, this test focused on gross returns.",
+      "Barber, Lee, Liu, and Odean (2014), using data from Taiwanese day traders, showed that the top 500 traders in the following year had a daily pre-commission return of 61.3 basis points and 37.9 basis points after commissions, but less than 1 percent of the total population was able to consistently earn positive abnormal returns after commissions.",
+      "Schagg, De-Losso, and Giovannetti (2020) examined all individuals who traded at least 300 days of day trading in the Brazilian stock futures market: 97 percent incurred losses and only 0.4 percent earned more than a bank employee's salary, i.e., 54 dollars per day.",
+      "Boguslavsky and Muravyev (2023) showed that the price impact of trading in auctions is lower than in continuous trading; meaning that trading at the peak of continuous momentum, such as an ORB entry, is the most expensive point of the day in terms of price cost."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Testing ORB with Real Costs",
+     "t": [
+      "Fix the range and threshold before testing and perform tests on several separate periods so that the rule is not overfitted to historical data.",
+      "Include round-trip costs in three parts: commissions, the bid-ask half-spread on both sides, and entry/exit price slippage.",
+      "Calculate the break-even win rate after costs and compare it with the test win rate; a small gap between these two indicates that the strategy is fragile.",
+      "Test low-volume days and small-cap stocks separately, as the bid-ask spread and slippage are higher in them.",
+      "“Every time horizon has its own enemy: the day trader fights fees, the swing trader fights noise, and the long-term investor fights their own impatience.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Example Using Current Data: ORB Break-Even Win Rate on S&P 500",
+     "t": [
+      "Step 1, Range Size: With the S&P 500 at 7349.16 and a hypothetical opening range width of 0.4 percent, the range is 29.40 index points and the risk per trade, from the upper bound to the lower bound, is 40 basis points.",
+      "Step 2, Gross Expected Value: With a hypothetical target of 2 times the risk and a hypothetical win rate of 40 percent, the expected value of each trade is 0.2 times the risk, i.e., 8 basis points.",
+      "Step 3, Break-Even Win Rate After Costs: The break-even win rate is equal to the sum of risk and cost, divided by 3 times the risk. With a hypothetical round-trip cost of 3 basis points on a normal day, the break-even win rate is 35.83 percent; with a hypothetical cost of 6 basis points on a low-volume day, it is 38.33 percent; and for small-cap stocks with a hypothetical cost of 15 basis points, it is 45.83 percent, which is higher than the hypothetical win rate of 40 percent.",
+      "Step 4, Net Profit: The gross expectation of 8 basis points reaches 5 after a 3-point cost and 2 basis points after a 6-point cost; meaning that on a low-volume day, 75 percent of the gross profit is consumed by costs.",
+      "Step 5, Comparison with Evidence: In the Taiwan data, the gap between pre- and post-commission returns for top traders was 23.4 basis points per day; a figure that is several times the 8-basis-point gross expectation of our example."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "In a low-volume market, wider bid-ask spreads and sharper fluctuations mean that the same number of shares carries more risk; position size must be adjusted based on the actual cost and volatility of that day, not by habit.",
+      "A positive gross test result, like that reported in ORB research, is not proof of net profitability; evidence from day traders shows that the majority incur losses after costs.",
+      "The numbers in the example are hypothetical and are provided to demonstrate sensitivity to costs. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Fix the range width and entry threshold before testing.",
+    "Estimate round-trip costs using commissions, bid-ask spreads, and slippage.",
+    "Calculate the break-even win rate after costs.",
+    "Test low-volume days and small-cap stocks separately.",
+    "Evaluate the result on an out-of-sample period."
+   ],
+   "mistakes": [
+    "Reporting gross profit instead of net profit.",
+    "Assuming order fills exactly at the range boundary.",
+    "Using the same position size on low-volume days.",
+    "Adjusting the threshold on the same data being tested."
+   ],
+   "terms": [
+    [
+     "Opening Range Breakout",
+     "Entry when the price crosses the pre-determined threshold of the opening range."
+    ],
+    [
+     "Implementation Shortfall",
+     "Implementation Shortfall."
+    ],
+    [
+     "Slippage",
+     "The gap between the executed price and the price observed when the order was placed."
+    ],
+    [
+     "Breakeven Win Rate",
+     "The minimum win rate required for the expected value after costs to reach zero."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شکستی مەودای کردنەوە (Opening Range Breakout) لە پشکەکاندا: تاقیکردنەوە بە تێچووی مامەڵەکان",
+   "dek": "فێرکاریی پێوانەکردنی ئەوەی کە ستراتیژی شکستی مەودای کردنەوە دوای کارمێزد، جیاوازیی کڕین و فرۆشتن و خلیسکانی نرخ چۆن دەمێنێتەوە؛ بە هەژمارکردنی ڕێژەی بردنەوەی سەربەسەر لەسەر داتای ئەمڕۆی S&P 500.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: شکستەکانی نرخ لە بازاڕی کەم‌قەبارەی کۆتایی ساڵ",
+     "t": [
+      "پێوەرەکانی ئەمریکا هەفتەیەکی خێرایان تێپەڕاند: لە داتای ماڵپەڕی S&P 500 لەسەر 7349.16 بە قازانجی هەفتانەی 5.22 لەسەد، ناسداک 100 لەسەر 27897.92 بە قازانجی هەفتانەی 7.5 لەسەد و ڕاسڵ 2000 لەسەر 2695.66 داخراون.",
+      "بەڵام چوونە ناو هەفتەکانی پشووەکان کوالێتیی جێبەجێکردنی مامەڵە دەگۆڕێت: کەمبوونەوەی کڕیار و فرۆشیار جیاوازیی نرخی کڕین و فرۆشتن فراوانتر دەکات، فەرمانی بازاڕ دوورتر لەو نرخەی بینراوە پڕ دەبێتەوە، بەتایبەت لە پشکە بچووکەکاندا، و شلێتیی بازاڕ پێش و پاش کاتژمێرە فەرمییەکان تەنانەت کەمترە. ئەمانە هەمان ئەو بارودۆخانەن کە «شکستی ساختە»ی مەودای نرخ باو دەکەن.",
+      "ستراتیژی شکستی مەودای کردنەوە (Opening Range Breakout یان ORB) ڕێک لەسەر هەمان ساتەکان بەڵێن دەدات؛ کەواتە پرسیاری سەرەکی ئەوەیە کە قازانجی گشتییەکەی دوای تێچووی مامەڵە چی لێ دێت."
+     ]
+    },
+    {
+     "h": "چەمک: مەودای کردنەوە، ئاستەنگی شکست و تێچووی جێبەجێکردن",
+     "t": [
+      "لە ORBدا، بەرزترین و نزمترین نرخی چەند خولەکی یەکەمی مامەڵەکان، «مەودای کردنەوە» پێکدەهێنێت. مامەڵەکار تەنها کاتێک دەچێتە ناوەوە کە نرخ لە ئاستەنگێکی پێشوەختە دیاریکراو تێپەڕێت؛ ئامانج ناسینەوەی جووڵە گەورەکانی ناو ڕۆژە و بنەماکە لەسەر دابەشبوونی هاوبەشی نرخی کردنەوە، بەرز، نزم و داخستن لە ئاسۆیەکی کاتیدا دادەمەزرێت.",
+      "نرخی کردنەوە لە بۆرسەی ناسداک لە مەزادێکەوە دیاری دەکرێت و زانیاریی ناهاوسەنگیی فەرمانەکان بۆ ئەم مەزادە لە کاتژمێر 9:25 بڵاو دەبێتەوە. واتە چەند خولەکی یەکەمی مامەڵەی بەردەوام، ڕەنگدانەوەی فەرمانە کەڵەکەبووەکانی شەوانە و مەزادی کردنەوەیە و نوسانی ئەو ساختارییە، نەک بە مەرجێک زانیاریی بێت.",
+      "تێچووی جێبەجێکردن بە «کەمیی جێبەجێکردن» (Implementation Shortfall) دەپێون: جیاوازیی قازانجی کاغەزی، لەگەڵ ئەو نرخەی لە کاتی بڕیارداندا بینراوە، تا قازانجی ڕاستەقینە بە نرخی جێبەجێکراو. لە ORBدا کە چوونەژوورەوە لە ساتی خێرایی نرخ ڕوودەدات، ئەم جیاوازییە بەزۆری لە تێکڕا گەورەترە."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: قازانجی گشتی بەڵێ، قازانجی پوخت بۆ کەمینە",
+     "t": [
+      "هۆڵمبێرگ، لۆنبێرک و لۆندسترۆم (2013) بە چوارچێوەیەکی ئاماری لەسەر بنەمای نرخەکانی کردنەوە، بەرز، نزم و داخستن نیشانیان دا کە قازانجی ستراتیژی ORBی ئەوان بە شێوەیەکی بەرچاو زیاتر لە سفرە؛ ئەم تاقیکردنەوەیە بەڵام لەسەر قازانجی گشتی چڕ ببووەوە.",
+      "باربەر، لی، لیو و ئۆدین (2014) بە داتای مامەڵەکارانی ڕۆژانەی تایوان نیشانیان دا 500 مامەڵەکاری پلە یەک لە ساڵی دواتردا ڕۆژانە 61.3 یەکەی بنەڕەتی قازانجی پێش کارمێزد و 37.9 یەکەی بنەڕەتی پاش کارمێزدیان هەبوو، بەڵام کەمتر لە 1 لەسەدی کۆی دانیشتووان توانییان پاش کارمێزد بە شێوەیەکی بەردەوام قازانجی نائاسایی ئەرێنی بەدەست بهێنن.",
+      "شاگ، د-لۆسۆ و جیۆڤانتی (2020) هەموو ئەو کەسانەیان کە لە بازاڕی داهاتووی پشکەکانی بەڕازیل لانیکەم 300 ڕۆژ مامەڵەی ڕۆژانەیان کردووە لێکۆڵینەوە لێ کرد: 97 لەسەد زیانیان کرد و تەنها 0.4 لەسەد زیاتر لە مووچەی کارمەندێکی بانک، واتە 54 دۆلار لە ڕۆژێکدا، داهاتیان هەبوو.",
+      "بۆگۆسلاوسکی و مۆراڤیف (2023) نیشانیان دا کاریگەریی نرخی مامەڵە لە مەزادەکاندا کەمترە لە مامەڵە بەردەوامەکان؛ واتە مامەڵەکردن لە لووتکەی خێرایی بەردەوام، وەک چوونەژوورەوەی ORB، لە ڕووی تێچووی نرخییەوە گرانترین خاڵی ڕۆژە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: تاقیکردنەوەی ORB بە تێچووی ڕاستەقینە",
+     "t": [
+      "مەودا و ئاستەنگەکە پێش تاقیکردنەوە جێگیر بکەن و لەسەر چەند خولێکی جیا تاقیکردنەوە بکەن تا بنەماکە لەسەر داتای ڕابردوو بە زیاد لە پێویست ڕێک نەخرێت.",
+      "تێچووی هاتووچۆ بە سێ بەشی دابنێن: کارمێزد، نیوەی جیاوازیی کڕین و فرۆشتن لە دوو لا، و خلیسکانی نرخی چوونەژوورەوە و دەرچوون.",
+      "ڕێژەی بردنەوەی سەربەسەر پاش تێچوو هەژمار بکەن و لەگەڵ ڕێژەی بردنەوەی تاقیکردنەوە بەراورد بکەن؛ جیاوازیی کەم لە نێوان ئەم دووانە واتە ستراتیژییەکە لاوازە.",
+      "ڕۆژە کەم‌قەبارەکان و پشکە بچووکەکان بە جیا تاقیکردنەوە بکەن، چونکە جیاوازیی کڕین و فرۆشتن و خلیسکان لەواندا زیاترە.",
+      "«هەر ئاسۆیەکی کات دوژمنی خۆی هەیە: تریدەری ڕۆژانە لەگەڵ کرێی مامەڵە دەجەنگێت، سوینگ تریدەر لەگەڵ ژاوەژاو و وەبەرهێنەری درێژخایەن لەگەڵ بێحەوسەڵەییی خۆی.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ڕێژەی بردنەوەی سەربەسەری ORB لەسەر S&P 500",
+     "t": [
+      "هەنگاوی 1، قەبارەی مەودا: بە S&P 500 لەسەر 7349.16 و پانیی گریمانەیی مەودای کردنەوەی 0.4 لەسەد، مەوداکە 29.40 یەکەی پێوەرە و مەترسیی هەر مامەڵەیەک، لە سنووری سەرەوە تا سنووری خوارەوە، 40 یەکەی بنەڕەتییە.",
+      "هەنگاوی 2، ئومێدی بیرکاریی گشتی: بە ئامانجی گریمانەیی 2 هێندەی مەترسی و ڕێژەی بردنەوەی گریمانەیی 40 لەسەد، ئومێدی بیرکاریی هەر مامەڵەیەک 0.2 هێندەی مەترسی، واتە 8 یەکەی بنەڕەتییە.",
+      "هەنگاوی 3، ڕێژەی بردنەوەی سەربەسەر پاش تێچوو: ڕێژەی بردنەوەی سەربەسەر یەکسانە بە کۆی مەترسی و تێچوو، دابەش بە 3 هێندەی مەترسی. بە تێچووی هاتووچۆی گریمانەیی 3 یەکەی بنەڕەتی لە ڕۆژی ئاساییدا، ڕێژەی بردنەوەی سەربەسەر 35.83 لەسەدە؛ بە تێچووی گریمانەیی 6 یەکەی بنەڕەتی لە ڕۆژی کەم‌قەبارەدا 38.33 لەسەد؛ و بۆ پشکە بچووکەکان بە تێچووی گریمانەیی 15 یەکەی بنەڕەتی 45.83 لەسەد، کە لە ڕێژەی بردنەوەی گریمانەیی 40 لەسەد بەرزترە.",
+      "هەنگاوی 4، قازانجی پوخت: ئومێدی گشتی 8 یەکەی بنەڕەتی پاش تێچووی 3 یەکەیی دەگاتە 5 و پاش تێچووی 6 یەکەیی دەگاتە 2 یەکەی بنەڕەتی؛ واتە لە ڕۆژی کەم‌قەبارەدا 75 لەسەدی قازانجی گشتی بۆ تێچوو دەڕوات.",
+      "هەنگاوی 5، بەراورد لەگەڵ بەڵگەکان: لە داتای تایواندا، جیاوازیی قازانجی پێش و پاش کارمێزد بۆ مامەڵەکارانی پلە یەک 23.4 یەکەی بنەڕەتی لە ڕۆژێکدا بوو؛ ژمارەیەک کە چەند هێندەی ئومێدی گشتی 8 یەکەیی نموونەکەی ئێمەیە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "لە بازاڕی کەم‌قەبارەدا، گەورەبوونی جیاوازیی کڕین و فرۆشتن و نوسانە توندترەکان واتە هەمان ژمارەی پشک مەترسیی زیاتری هەیە؛ قەبارەی پێگە دەبێت بە تێچووی ڕاستەقینە و نوسانی ئەو ڕۆژە ڕێک بخرێت، نەک بە عادەت.",
+      "ئەنجامی ئەرێنیی تاقیکردنەوەی گشتی، وەک ئەوەی لە توێژینەوەی ORBدا ڕاپۆرت کرا، هۆکاری قازانجی پوخت نییە؛ بەڵگەکان لە مامەڵەکارانی ڕۆژانە نیشانی دەدەن زۆرینە پاش تێچوو زیان دەبینن.",
+      "ژمارەکان گریمانەیین و بۆ نیشاندانی هەستیاری بە تێچوو هاتوون. ئەم بابەتە فێرکارییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پانیی مەودا و ئاستەنگی چوونەژوورەوە پێش تاقیکردنەوە جێگیر بکەن.",
+    "تێچووی هاتووچۆ بە کارمێزد، جیاوازیی کڕین و فرۆشتن و خلیسکان مەزەندە بکەن.",
+    "ڕێژەی بردنەوەی سەربەسەر پاش تێچوو هەژمار بکەن.",
+    "ڕۆژە کەم‌قەبارەکان و پشکە بچووکەکان بە جیا تاقیکردنەوە بکەن.",
+    "ئەنجامەکە لەسەر خولی دەرەوەی نموونە بپێون."
+   ],
+   "mistakes": [
+    "ڕاپۆرتکردنی قازانجی گشتی لە جیاتی قازانجی پوخت.",
+    "گریمانەی پڕبوونەوەی فەرمان ڕێک لەسەر سنووری مەوداکە.",
+    "بەکارهێنانی هەمان قەبارەی پێگە لە ڕۆژە کەم‌قەبارەکاندا.",
+    "ڕێکخستنی ئاستەنگ لەسەر هەمان ئەو داتایەی تاقیکردنەوەی لەسەر دەکرێت."
+   ],
+   "terms": [
+    [
+     "Opening Range Breakout",
+     "چوونەژوورەوە لە کاتی تێپەڕینی نرخ لە ئاستەنگی پێشوەختە دیاریکراوی مەودای دەستپێکی مامەڵەکان."
+    ],
+    [
+     "Implementation Shortfall",
+     "جیاوازیی قازانجی کاغەزی تا قازانجی ڕاستەقینە پاش جێبەجێکردنی فەرمان."
+    ],
+    [
+     "Slippage",
+     "جیاوازیی نرخی جێبەجێکراو لەو نرخەی لە کاتی تۆمارکردنی فەرماندا بینراوە."
+    ],
+    [
+     "Breakeven Win Rate",
+     "کەمترین ڕێژەی بردنەوەی پێویست تا ئومێدی بیرکاری پاش تێچوو سفر ببێتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2112,5 +2292,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:04+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:09+00:00"
+  }
  }
 }

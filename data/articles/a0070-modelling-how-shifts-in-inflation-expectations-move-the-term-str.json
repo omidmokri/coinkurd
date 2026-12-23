@@ -544,6 +544,194 @@
      "فاصلهٔ هزینهٔ واقعی تأمین ارز از طریق سواپ با آنچه CIP حکم می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Modeling the Effect of Inflation Expectation Changes on the FX Term Structure",
+   "dek": "Understand how changes in inflation expectations shift the entire EUR/USD forward rate curve via the Fisher equation and covered interest parity, and why an identical shock has a multiplied effect on long-dated maturities compared to short-dated ones.",
+   "sections": [
+    {
+     "h": "Context: Muted inflation expectations in the US, higher inflation forecasts in Europe",
+     "t": [
+      "US market inflation expectations remained within a narrow range this week: the five-year breakeven inflation rate was 2.13% on December 21, the ten-year breakeven was 2.16% on December 22, and the five-year, five-year forward (5y5y) inflation expectation was 2.17%. This implies that the market expectation curve is nearly flat.",
+      "Household expectations, however, are higher but trending downward: in the final December University of Michigan survey, one-year inflation expectations fell from 3.7% to 3.5%, and five-year expectations dropped from 3.3% to 3.2%. Across the Atlantic, the European Central Bank raised its inflation forecast for the coming year from 2.5% to 3.1%.",
+      "In this environment, the EUR/USD reference rate was 1.069 on December 22, down 2.28% over the month, and the Dollar Index (DXY) reached 106.16. The question this article addresses is how a change in inflation expectations shifts not just the spot rate, but the entire \"term structure\" of the exchange rate—that is, the forward rate curve across various maturities."
+     ]
+    },
+    {
+     "h": "Concept: From the Fisher equation to the forward rate curve",
+     "t": [
+      "Covered Interest Parity (CIP) links the forward rate for maturity T to the spot rate and the interest rate differential: F(T) = S × [(1 + i$)/(1 + i€)]^T for EUR/USD. According to the decomposition by Ang, Bekaert, and Wei, every nominal interest rate is composed of three parts: the real interest rate, expected inflation, and the inflation risk premium. Thus, the difference in inflation expectations at each maturity directly enters the slope of the forward curve.",
+      "The key point is the T coefficient: an identical change in inflation expectations shifts the forward rate by approximately five times as much at the ten-year maturity as it does at the two-year maturity. This is why the \"FX term structure\" is far more sensitive to long-term inflation expectations than to short-term ones.",
+      "The effect on the spot rate, however, can have a different sign. Clarida and Waldmann demonstrate that when a central bank follows a Taylor rule to target inflation, bad inflation news—i.e., inflation higher than expected—can be good news for the national currency, strengthening it. In the long horizon, however, relative purchasing power parity has the opposite effect, and higher inflation leads to a gradual weakening of the currency."
+     ]
+    },
+    {
+     "h": "Research Evidence: Short-term effects, long-term effects, and frictions",
+     "t": [
+      "Using data from ten-minute windows around inflation announcements in 10 countries from July 2001 to March 2005, Clarida and Waldmann showed that bad inflation news is, in practice, good news for the nominal exchange rate, with the coefficient of determination for core inflation indices exceeding 0.25.",
+      "Ang, Bekaert, and Wei found that the unconditional real rate curve in the US is nearly flat around 1.3%, and that the inflation risk premium, which increases with maturity, fully explains the typical upward slope of the nominal curve. The implication for the exchange rate is that the long end of the forward curve carries an inflation risk premium in addition to expected inflation.",
+      "Rogoff, in \"The Purchasing Power Parity Puzzle,\" shows that consensus estimates place the half-life of deviations from purchasing power parity at three to five years, implying a decay of about 15% per year. Therefore, the inflation-exchange rate channel becomes active over multi-year horizons, not on the day of the news.",
+      "At the execution level, Du, Tepper, and Verdelhan showed that deviations from CIP for major currencies are persistent and are not explained by credit risk or transaction costs; Borio et al. also reported at the Bank for International Settlements that a 1% increase in the Libor-OIS spread, accompanied by higher hedging demand, widened the three-month Yen-Dollar basis by about 45 basis points. Lustig et al. also showed that carry trade returns decrease as bond maturity increases."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Six steps for modeling",
+     "t": [
+      "Step 1: At each maturity, decompose the nominal rate into the real rate (from inflation-protected securities, TIPS) and the breakeven inflation rate.",
+      "Step 2: Using the nominal rates of two economies, calculate the forward rate for short and long maturities using the CIP formula.",
+      "Step 3: Apply a hypothetical shock to inflation expectations and, while keeping the real rate constant, measure the change in the forward rate at each maturity.",
+      "Step 4: Interpret the sign of the spot effect based on the central bank's reaction; if the market expects further tightening, the short-term effect is likely currency appreciation.",
+      "Step 5: Read the implied volatility term structure alongside the forward curve; the slope of this curve indicates at which horizon the market perceives concentrated uncertainty.",
+      "Step 6: Account for the currency basis for the gap between the theoretical forward rate and the market; CIP does not hold perfectly in practice."
+     ]
+    },
+    {
+     "h": "Example using today's data: EUR/USD forward curve and a hypothetical 0.10 percentage point shock",
+     "t": [
+      "Step 1, US rate decomposition: The five-year real yield was 2.69% and the ten-year was 2.84% on December 18. Adding the breakeven rates of 2.13% and 2.16%, the implied five-year nominal rate is 4.82% and the ten-year is 5.00%, which is 0.02 percentage points away from the 5.02% ten-year yield recorded on the site; the difference in dates accounts for part of this gap.",
+      "Step 2, two-year forward: The US two-year yield is 4.86% and Germany's is 3.07%. The ratio of 1.0486 to 1.0307 is 1.017367, and its square is 1.035036; thus, the two-year forward rate is 1.1065, and its distance from the 1.069 spot rate is about 375 pips.",
+      "Step 3, ten-year forward: With a 5.02% US yield and a 3.22% German Bund yield, the annual ratio is 1.017438 and its tenth power is 1.18872; the ten-year forward rate becomes 1.2707, and the distance from the spot rate is about 2017 pips.",
+      "Step 4, hypothetical shock: Assume US inflation expectations rise by 0.10 percentage points across all maturities, while the real rate and European rates remain constant. The US two-year rate becomes 4.96% and the ten-year becomes 5.12%. The two-year forward reaches 1.1086, a 21-pip shift; the ten-year forward reaches 1.2829, a 122-pip shift. The ratio of these two effects is about 5.8.",
+      "Step 5, volatility term structure: The implied volatility in EUR/USD at-the-money options rises from 5.25 for the one-week maturity to 6.58 for the one-year, a slope of 1.33 units; for USD/JPY, this slope is 3.93 units, from 4 to 7.93. The 25-delta one-year risk reversal for EUR/USD is also negative 0.87, meaning the market pays a premium to hedge against a Euro decline."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The forward rate is not a forecast of the future spot rate; the carry trade literature shows that the currency risk premium and the bond term premium at different maturities offset each other, so the gap between the forward rate and the future rate is not merely a reflection of expectations.",
+      "The breakeven inflation rate is not the same as expected inflation; it contains an inflation risk premium, and this premium increases with maturity.",
+      "Deviations from CIP become more severe, especially at quarter-ends and year-ends when banks constrain their balance sheets; the final weeks of December are exactly such a period.",
+      "Omid Dabbaghchi Mokri expresses this link as follows: “Central bank independence is a lock on the temptation to print money; the stronger the lock, the deeper the faith in money's tomorrow.” For the forward curve, this means the central bank's credibility determines whether an inflation shock remains persistent in the long end of the curve or dissipates.",
+      "This article's model is a tool for structural analysis and does not predict any price direction. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have decomposed the nominal rate for each maturity into the real rate and the breakeven inflation rate.",
+    "I have calculated the forward rate for at least two short and long maturities.",
+    "I have measured the effect of a hypothetical expectations shock while holding the real rate constant.",
+    "I have matched the sign of the short-term effect with the likely central bank reaction.",
+    "I have examined the implied volatility term structure and risk reversal.",
+    "I have considered the currency basis and the quarter-end effect."
+   ],
+   "mistakes": [
+    "Equating the breakeven inflation rate with the pure inflation expectation.",
+    "Extrapolating the reaction on the day of an inflation announcement to multi-year horizons.",
+    "Interpreting the ten-year forward rate as a price target.",
+    "Ignoring the maturity coefficient when comparing the effect of a shock in the short term versus the long term."
+   ],
+   "terms": [
+    [
+     "Covered Interest Parity",
+     "The condition that links the forward rate to the spot rate and the interest rate differential of two currencies at the same maturity."
+    ],
+    [
+     "Breakeven Inflation",
+     "The difference between the yield on nominal bonds and inflation-protected bonds with the same maturity; a measure of market-expected inflation."
+    ],
+    [
+     "Inflation Risk Premium",
+     "The compensation an investor requires for the uncertainty of future inflation, which increases with maturity."
+    ],
+    [
+     "Cross-Currency Basis",
+     "The gap between the actual cost of funding currency via swaps and what CIP dictates."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلکردنی کاریگەریی گۆڕانکاریی چاوەڕوانییە هەڵاوسانییەکان لەسەر پێکهاتەی تێرمی نرخی ئاڵوگۆڕ",
+   "dek": "تێبگە لەوەی چۆن گۆڕانی چاوەڕوانییە هەڵاوسانییەکان لە ڕێگەی هاوکێشەی فیشەر و یەکسانیی نرخی سوودی هەژمارکراو (CIP) تەواوی چەماوەی نرخی سلفی EUR/USD دەجوڵێنێت، و بۆچی شۆکێکی یەکسان لە ماوەی درێژخایەندا کاریگەرییەکی چەند هێندەی ماوەی کورتخایەنی هەیە.",
+   "sections": [
+    {
+     "h": "بستێنی بابەت: چاوەڕوانییە هەڵاوسانییەکی هێمن لە ئەمریکا، پێشبینیی هەڵاوسانی بەرزتر لە ئەوروپا",
+     "t": [
+      "چاوەڕوانییە هەڵاوسانییەکانی بازاڕی ئەمریکا لەم هەفتەیەدا لە مەودایەکی تەسکدا جێگیرە: نرخی سەربەسەری هەڵاوسانی پێنج ساڵە (Breakeven) لە ٢١ی کانوونی یەکەم ٢.١٣٪، نرخی سەربەسەری دە ساڵە لە ٢٢ی کانوونی یەکەم ٢.١٦٪ و چاوەڕوانیی هەڵاوسانی پێنج ساڵەی پێنج ساڵی داهاتوو (5y5y) ٢.١٧٪ بوو. ئەمە واتە چەماوەی چاوەڕوانییەکانی بازاڕ بە نزیکەیی ئاسۆییە.",
+      "چاوەڕوانییەکانی خێزانەکان بەڵام بەرزترە و ڕوو لە دابەزینە: لە ڕاپرسیی کۆتایی کانوونی یەکەمی زانکۆی میشیگان، چاوەڕوانیی هەڵاوسانی یەک ساڵە لە ٣.٧ بۆ ٣.٥٪ و چاوەڕوانیی پێنج ساڵە لە ٣.٣ بۆ ٣.٢٪ دابەزی. لە دیوەکەی تری ئۆقیانوس، بانکی ناوەندیی ئەوروپا پێشبینیی هەڵاوسانی ساڵی داهاتووی لە ٢.٥ بۆ ٣.١٪ بەرز کردەوە.",
+      "لە هەمان دۆخدا، نرخی ڕێژەیی EUR/USD لە ٢٢ی کانوونی یەکەم ١.٠٦٩ بووە و لە ماوەی یەک مانگدا ٢.٢٨٪ دابەزیوە و پێوەرەی دۆلار (DXY) گەیشتووەتە ١٠٦.١٦. پرسیاری ئەم وتارە ئەوەیە کە گۆڕانی چاوەڕوانییە هەڵاوسانییەکان چۆن نەک تەنیا نرخی نەخت، بەڵکو تەواوی «پێکهاتەی تێرم»ی نرخی ئاڵوگۆڕ، واتە چەماوەی نرخە سلفییەکان لە ماوە جیاوازەکاندا، دەجوڵێنێت."
+     ]
+    },
+    {
+     "h": "چەمک: لە هاوکێشەی فیشەرەوە تا چەماوەی نرخی سلف",
+     "t": [
+      "یەکسانیی نرخی سوودی هەژمارکراو (CIP) نرخی سلفی ماوەی T بە نرخی نەخت و جیاوازیی نرخەکانی سوود دەبەستێتەوە: F(T) = S × [(1 + i$)/(1 + i€)]^T بۆ EUR/USD. هەر نرخێکی سوودی ناوی، بەپێی شیکاریی ئانگ، بەکائێرت و ڤی، لە سێ بەش پێکهاتووە: نرخی سوودی ڕاستەقینە، هەڵاوسانی چاوەڕوانکراو و قەرەبووی مەترسیی هەڵاوسان. کەواتە جیاوازیی چاوەڕوانییە هەڵاوسانییەکان لە هەر ماوەیەکدا ڕاستەوخۆ دەچێتە ناو لاریی چەماوەی سلفەوە.",
+      "خاڵی سەرەکی بریتییە لە لێکدەری T: گۆڕانکارییەکی یەکسان لە چاوەڕوانییە هەڵاوسانییەکاندا، لە ماوەی دە ساڵەدا بە نزیکەیی پێنج هێندەی ماوەی دوو ساڵە نرخی سلف دەجوڵێنێت. هەر بۆیە «پێکهاتەی تێرمی نرخی ئاڵوگۆڕ» بەرامبەر بە چاوەڕوانییە هەڵاوسانییە درێژخایەنەکان زۆر هەستیارترە وەک لە چاوەڕوانییە کورتخایەنەکان.",
+      "کاریگەری لەسەر نرخی نەخت بەڵام دەکرێت نیشانەیەکی جیاوازی هەبێت. کلاریدا و والدمن نیشانی دەدەن کاتێک بانکی ناوەندی بە یاسای تێیلۆر ئامانجی هەڵاوسان دەپێکێت، هەواڵی خراپی هەڵاوسان، واتە هەڵاوسانی بەرزتر لە چاوەڕوانی، دەکرێت هەواڵێکی باش بێت بۆ دراوی نیشتمانی و بەهێزی بکات. لە ئاسۆی درێژخایەندا، بەڵام، یەکسانیی هێزی کڕین کاریگەریی پێچەوانەی هەیە و هەڵاوسانی بەرزتر دەبێتە هۆی لاوازبوونی وردەوردەی دراوەکە."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: کاریگەریی کورتخایەن، کاریگەریی درێژخایەن و ئاستەنگەکان",
+     "t": [
+      "کلاریدا و والدمن بە بەکارهێنانی داتای پەنجەرەی دە خولەکی لە دەوروبەری ڕاگەیاندنی هەڵاوسان لە ١٠ وڵاتدا، لە تەممووزی ٢٠٠١ تا ئاداری ٢٠٠٥، نیشانیان دا کە هەواڵی خراپی هەڵاوسان لە پراکتیکدا هەواڵی باشە بۆ نرخی ئاڵوگۆڕی ناوی و لێکدەری دیاریکردن بۆ پێوەرەکانی هەڵاوسانی بنەڕەتی لە ٠.٢٥ تێدەپەڕێت.",
+      "ئانگ، بەکائێرت و ڤی بۆیان دەرکەوت چەماوەی نرخی ڕاستەقینەی بێ مەرج لە ئەمریکا بە نزیکەیی ئاسۆییە و لە دەوروبەری ١.٣٪دایە و قەرەبووی مەترسیی هەڵاوسان کە لەگەڵ ماوەدا زیاد دەکات، لاریی بەرزبووەوەی ئاسایی چەماوەی ناوی بە تەواوی ڕوون دەکاتەوە. پەیامەکە بۆ نرخی ئاڵوگۆڕ ئەوەیە کە بەشی درێژی چەماوەی سلف جگە لە هەڵاوسانی چاوەڕوانکراو، هەڵگری قەرەبووی مەترسیی هەڵاوسانیشە.",
+      "ڕۆگۆف لە «مەتەڵی یەکسانیی هێزی کڕین» نیشانی دەدات کە خەمڵاندنە کۆدەنگییەکان نیوەتەمەنی لادان لە یەکسانیی هێزی کڕین بە سێ تا پێنج ساڵ دەزانن، واتە کەمبوونەوەی نزیکەی ١٥٪ لە ساڵێکدا. کەواتە کەناڵی هەڵاوسان-نرخی ئاڵوگۆڕ لە ئاسۆی چەند ساڵەدا چالاک دەبێت، نەک لە ڕۆژی هەواڵەکەدا.",
+      "لە ئاستی جێبەجێکردندا، دوو، تێپەر و ڤێردلان نیشانیان دا لادان لە CIP بۆ دراوە سەرەکییەکان جێگیرە و بە مەترسیی قەرز یان تێچووی مامەڵە ڕوون ناکرێتەوە؛ بۆریۆ و هاوکارانیشی لە بانکی نێودەوڵەتیی تسویەکان ڕاپۆرتیان دا کە بەرزبوونەوەی ١٪ی سپڕێدی Libor-OIS لەگەڵ داواکاریی بەرگریی بەرزتر، بیسی سێ مانگەی یەن-دۆلاری نزیکەی ٤٥ خاڵی بنەڕەتی فراوانتر کرد. لۆستیگ و هاوکارانیشی نیشانیان دا قازانجی مامەڵەکانی هەڵگرتن (Carry trade) بە زیادبوونی ماوەی قەرزەکان کەم دەبێتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: شەش هەنگاو بۆ مۆدێلکردن",
+     "t": [
+      "هەنگاوی یەکەم: لە هەر ماوەیەکدا، نرخی ناوی بۆ نرخی ڕاستەقینە (لە قەرزە پارێزراوەکان بەرامبەر هەڵاوسان، TIPS) و نرخی سەربەسەری هەڵاوسان شیکار بکە.",
+      "هەنگاوی دووەم: بە نرخە ناوییەکانی دوو ئابوورییەکە، نرخی سلف بۆ ماوە کورت و درێژەکان بە هاوکێشەی CIP هەژمار بکە.",
+      "هەنگاوی سێیەم: شۆکێکی گریمانەیی بخەرە سەر چاوەڕوانییە هەڵاوسانییەکان و بە جێگیر هێشتنی نرخی ڕاستەقینە، گۆڕانی نرخی سلف لە هەر ماوەیەکدا بپێوە.",
+      "هەنگاوی چوارەم: نیشانەی کاریگەریی نەخت بە کاردانەوەی بانکی ناوەندی لێک بدەرەوە؛ ئەگەر بازاڕ چاوەڕوانیی توندکردنەوەی زیاتر دەکات، کاریگەریی کورتخایەن ئەگەری هەیە بەهێزکردنی دراو بێت.",
+      "هەنگاوی پێنجەم: پێکهاتەی تێرمی نوسانی ناڕاستەوخۆ لە تەنیشت چەماوەی سلف بخوێنەرەوە؛ لاریی ئەم چەماوەیە نیشانی دەدات بازاڕ نادڵنیایی لە کام ئاسۆدا چڕ دەکاتەوە.",
+      "هەنگاوی شەشەم: بۆ مەودای نرخی سلفی تیۆری لەگەڵ بازاڕ، بیسی دراوی لەبەرچاو بگرە؛ CIP لە پراکتیکدا بە وردی جێبەجێ نابێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: چەماوەی سلفی EUR/USD و شۆکی گریمانەیی ٠.١٠ خاڵی سەدی",
+     "t": [
+      "هەنگاوی ١، شیکاریی نرخی ئەمریکا: قازانجی ڕاستەقینەی پێنج ساڵە لە ١٨ی کانوونی یەکەم ٢.٦٩ و دە ساڵە ٢.٨٤٪ بوو. بە زیادکردنی نرخە سەربەسەرەکانی ٢.١٣ و ٢.١٦٪، نرخی ناویی ناڕاستەوخۆی پێنج ساڵە ٤.٨٢ و دە ساڵە ٥.٠٠٪ دەبێت کە لەگەڵ قازانجی دە ساڵەی ٥.٠٢٪ی تۆمارکراو لە ماڵپەڕەکەدا ٠.٠٢ خاڵی سەدی جیاوازی هەیە؛ جیاوازیی بەروارەکان بەشێکە لەم مەودایە.",
+      "هەنگاوی ٢، سلفی دوو ساڵە: قازانجی دوو ساڵەی ئەمریکا ٤.٨٦٪ و ئەڵمانیا ٣.٠٧٪یە. ڕێژەی ١.٠٤٨٦ بۆ ١.٠٣٠٧ یەکسانە بە ١.٠١٧٣٦٧ و دووجاکەی ١.٠٣٥٠٣٦ە؛ کەواتە نرخی سلفی دوو ساڵە ١.١٠٦٥ و مەوداکەی لەگەڵ نرخی نەختی ١.٠٦٩ نزیکەی ٣٧٥ پیپە.",
+      "هەنگاوی ٣، سلفی دە ساڵە: بە قازانجی ٥.٠٢٪ی ئەمریکا و ٣.٢٢٪ی بۆندی ئەڵمانیا، ڕێژەی ساڵانە ١.٠١٧٤٣٨ و توانای دەیەمی ١.١٨٨٧٢ە؛ نرخی سلفی دە ساڵە ١.٢٧٠٧ و مەوداکە لەگەڵ نرخی نەخت نزیکەی ٢٠١٧ پیپ دەبێت.",
+      "هەنگاوی ٤، شۆکی گریمانەیی: گریمانە بکە چاوەڕوانییە هەڵاوسانییەکانی ئەمریکا لە هەموو ماوەکاندا ٠.١٠ خاڵی سەدی بەرز ببێتەوە و نرخی ڕاستەقینە و نرخەکانی ئەوروپا جێگیر بمێننەوە. نرخی دوو ساڵەی ئەمریکا ٤.٩٦ و دە ساڵە ٥.١٢٪ دەبێت. سلفی دوو ساڵە دەگاتە ١.١٠٨٦، واتە ٢١ پیپ جوڵە؛ سلفی دە ساڵە دەگاتە ١.٢٨٢٩، واتە ١٢٢ پیپ. ڕێژەی ئەم دوو کاریگەرییە نزیکەی ٥.٨ە.",
+      "هەنگاوی ٥، پێکهاتەی تێرمی نوسان: نوسانی ناڕاستەوخۆ لە جێگەی دراوی EUR/USD لە ٥.٢٥ لە ماوەی یەک هەفتەییدا بۆ ٦.٥٨ لە یەک ساڵەدا دەگات، واتە لاریی ١.٣٣ یەکە؛ بۆ USD/JPY ئەم لارییە لە ٤ بۆ ٧.٩٣ یەکسانە بە ٣.٩٣ یەکە. ڕیسک-ڕیڤێرسالی ٢٥ دێلتای یەک ساڵەی EUR/USDیش نێگەتیڤ ٠.٨٧ە، واتە بازاڕ بۆ پاراستن بەرامبەر دابەزینی یۆرۆ بەهای زیاتر دەدات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "نرخی سلف پێشبینیی نرخی نەختی داهاتوو نییە؛ ئەدەبیاتی مامەڵەکانی هەڵگرتن نیشان دەدات قەرەبووی مەترسیی دراوی و قەرەبووی تێرمی قەرزەکان لە ماوە جیاوازەکاندا یەکتر پووچەڵ دەکەنەوە، کەواتە مەودای نرخی سلف لەگەڵ نرخی داهاتوو تەنیا ڕەنگدانەوەی چاوەڕوانییەکان نییە.",
+      "نرخی سەربەسەری هەڵاوسان لەگەڵ چاوەڕوانیی هەڵاوسان یەک نییە؛ قەرەبووی مەترسیی هەڵاوسان لە ناویاندا حەشار دراوە و ئەم قەرەبووە لەگەڵ ماوەدا گەورەتر دەبێت.",
+      "لادان لە CIP بەتایبەت لە کۆتایی وەرزەکان و کۆتایی ساڵدا، کە بانکەکان باڵانس شیت سنووردار دەکەن، توندتر دەبێت؛ هەفتەکانی کۆتایی کانوونی یەکەم بە وردی سەردەمێکی لەو شێوەیەیە.",
+      "ئومێد دەباغچی مکری ئەم پەیوەندییە بەم شێوەیە دەردەبڕێت: «سەربەخۆییی بانکی ناوەندی قفڵێکە لەسەر وەسوەسەی چاپکردنی پارە؛ تا ئەم قفڵە پتەوتر بێت، باوەڕ بە سبەی پارە قووڵترە.» بۆ چەماوەی سلف، ئەمە واتە متمانەی بانکی ناوەندی دیاری دەکات شۆکی هەڵاوسانی لە بەشی درێژی چەماوەکەدا بەردەوام بێت یان ون ببێت.",
+      "مۆدێلی ئەم وتارە ئامرازێکی شیکاریی پێکهاتەیە و هیچ ئاراستەیەک بۆ نرخ پێشبینی ناکات. ئەم بابەتە فێرکارییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "نرخی ناویی هەر ماوەیەکم بۆ نرخی ڕاستەقینە و نرخی سەربەسەری هەڵاوسان شیکار کردووە.",
+    "نرخی سلفم بۆ کەمترین دوو ماوەی کورت و درێژ هەژمار کردووە.",
+    "کاریگەریی شۆکێکی گریمانەییی چاوەڕوانییەکانم بە جێگیر هێشتنی نرخی ڕاستەقینە پێواوە.",
+    "نیشانەی کاریگەریی کورتخایەنم لەگەڵ کاردانەوەی ئەگەریی بانکی ناوەندی گونجاندووە.",
+    "پێکهاتەی تێرمی نوسانی ناڕاستەوخۆ و ڕیسک-ڕیڤێرسالم لێکۆڵینەوە لێ کردووە.",
+    "بیسی دراوی و کاریگەریی کۆتایی وەرزم لەبەرچاو گرتووە."
+   ],
+   "mistakes": [
+    "بە یەکسان دانانی نرخی سەربەسەری هەڵاوسان لەگەڵ چاوەڕوانیی پوختی هەڵاوسان.",
+    "گشتاندنی کاردانەوەی ڕۆژی ڕاگەیاندنی هەڵاوسان بۆ ئاسۆکانی چەند ساڵە.",
+    "لێکدانەوەی نرخی سلفی دە ساڵە وەک ئامانجی نرخی.",
+    "فەرامۆشکردنی لێکدەری ماوە کاتی بەراوردکردنی کاریگەریی شۆک لە کورتخایەن و درێژخایەندا."
+   ],
+   "terms": [
+    [
+     "Covered Interest Parity",
+     "مەرجێک کە نرخی سلف بە نرخی نەخت و جیاوازیی نرخەکانی سوودی دوو دراو لە هەمان ماوەدا دەبەستێتەوە."
+    ],
+    [
+     "Breakeven Inflation",
+     "جیاوازیی قازانجی قەرزە ناوییەکان و قەرزە پارێزراوەکان بەرامبەر هەڵاوسان بە ماوەی یەکسان؛ پێوەرێک لە هەڵاوسانی چاوەڕوانکراوی بازاڕ."
+    ],
+    [
+     "Inflation Risk Premium",
+     "قەرەبوویەک کە وەبەرهێنەر بۆ نادڵنیایی هەڵاوسانی داهاتوو دەیەوێت و لەگەڵ ماوەدا زیاد دەکات."
+    ],
+    [
+     "Cross-Currency Basis",
+     "مەودای تێچووی ڕاستەقینەی دابینکردنی دراو لە ڕێگەی سواپەوە لەگەڵ ئەوەی CIP حوکمی دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2392,5 +2580,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:57+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:13:44+00:00"
+  }
  }
 }

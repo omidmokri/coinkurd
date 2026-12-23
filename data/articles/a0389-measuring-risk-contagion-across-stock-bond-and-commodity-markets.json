@@ -408,6 +408,176 @@
      "دارایی‌ای که در شرایط حدی بازار سهام با آن همبستگی منفی یا صفر دارد."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring risk contagion between stock, bond, and commodity markets",
+   "dek": "A tutorial on quantifying risk contagion among stocks, Treasury bonds, oil, and gold using the \"co-exceedance of extreme shocks\" method: Understand why the co-movement of large moves, not average correlation, is the signature of contagion, and measure it step-by-step over two contrasting windows in December 2026.",
+   "sections": [
+    {
+     "h": "Context: Two contrasting weeks in one month",
+     "t": [
+      "In the week of December 7-11, 2026, the S&P 500 closed at 7066.17 with a 3.16% decline, and the VIX rose 7.29% to 23.25; the Dow Jones fell 1,767 points, marking the second-worst week of the year following the Federal Reserve's hawkish decision, sticky 3.7% inflation, and uncertainty regarding AI infrastructure financing.",
+      "During the same days, the shock hit commodities: spot gold fell 3.9% and silver 8.0% on December 10, and Brent crude dropped 6% on December 11, closing at $84.77. In contrast, the 10-year Treasury yield fell 13 bp during the week to 4.88%; meaning bond prices rose.",
+      "Ten days later, the picture reversed: the S&P 500 stood at 7349.16 on December 21, Brent reached $93.9 on December 22 with a 12.9% weekly gain, gold futures closed at $3607.3 with a -3.5% weekly change, and the 10-year yield returned to 5.02%."
+     ]
+    },
+    {
+     "h": "Concept: Contagion as the co-exceedance of extreme shocks",
+     "t": [
+      "Bae, Karolyi, and Stulz proposed a measure that assesses contagion as the simultaneous occurrence of extreme return shocks across different markets and estimates its scope, economic significance, and determinants using a multinomial logit model. Their finding was that contagion is predictable and depends on interest rates, exchange rate changes, and conditional stock market volatility.",
+      "The advantage of this measure for contagion between asset classes is clear: instead of average correlation that forms during calm days, it counts days when multiple markets simultaneously cross an extreme threshold. Longin and Solnik also showed that correlation increases in a bear market but not in a bull market; therefore, the negative tail is where contagion should be sought.",
+      "The transmission mechanism is not necessarily common news. In the Kodres and Pritsker model, investors transmit a shock specific to one market to other markets by rebalancing their portfolio risk; this model can create contagion even without news and between markets that do not share common macroeconomic risk.",
+      "“Financial shocks now spread at the speed of data, but their repair still moves at the speed of institutional decisions; that mismatch makes every crisis last longer than it should.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Bonds hedge during fear, gold not always",
+     "t": [
+      "Connolly, Stivers, and Sun found a negative relationship between uncertainty measures and the future correlation of stock and bond returns: on days when implied volatility rises, bond returns are high relative to stocks, and the diversification benefits of stocks and bonds increase with stock market uncertainty. The week of December 7-11 showed exactly this pattern.",
+      "Baele, Bekaert, and Inghelbrecht, using a dynamic factor model, showed that macroeconomic fundamentals have a small share in explaining the correlation of stock and bond returns and the model largely fails to fit covariances; meaning the correlation of stocks and bonds can shift without significant changes in fundamentals.",
+      "Baur and Lucey found gold to be, on average, a hedge against stocks and a safe haven under extreme stock market conditions. However, on December 10, gold fell alongside stocks; meaning in a shock originating from the expectation of higher interest rates, gold's safe-haven function temporarily failed."
+     ]
+    },
+    {
+     "h": "Analytical framework: The co-exceedance table in four steps",
+     "t": [
+      "Thresholding: Define an extreme threshold for each asset; in practice, the 5th and 95th percentiles of the daily or weekly return of that same asset in a long window.",
+      "Directional alignment: For bonds, convert the yield change to price change using modified duration so that signs are comparable with stocks and commodities.",
+      "Counting and the co-movement index: Count the number of assets that crossed the threshold simultaneously with stocks and in the same direction, and construct the index of \"number of co-moving assets minus number of counter-moving assets, divided by the number of assets.\"",
+      "Modeling: Regress the occurrence of co-exceedance using a multinomial logit on interest rates, exchange rates, and conditional stock volatility, the same variables that Bae et al. found to be determinants."
+     ]
+    },
+    {
+     "h": "Example on today's data: Co-exceedance in the shock window and the recovery window",
+     "t": [
+      "Step 1, converting bond yield to price: With a hypothetical modified duration of 8, the 13 bp drop in yield in the shock window is equivalent to a 1.04% rise in bond prices. In the recovery window, the yield went from 4.88% to 5.02%; a 0.14 percentage point increase is equivalent to a 1.12% price drop.",
+      "Step 2, recovery window returns: The S&P 500 grew from 7066.17 to 7349.16, i.e., 4.00%, and Brent grew from $84.77 to $93.9, i.e., 10.77%; the weekly change in gold was -3.5%.",
+      "Step 3, thresholds and counting: Take the hypothetical extreme threshold for stocks and commodities as 3% and for bonds as 1%. In the shock window, all four assets crossed the threshold: stocks -3.16%, gold -3.9%, Brent -6%, and bonds +1.04%. In the recovery window, all four also crossed: stocks +4.00%, Brent +10.77%, gold -3.5%, and bonds -1.12%.",
+      "Step 4, co-movement index with stocks: In the shock window, gold and Brent moved in the same direction as stocks, and bonds moved in the opposite direction, so the index is 0.33. In the recovery window, only Brent moved in the same direction, and gold and bonds moved in the opposite direction; the index becomes -0.33.",
+      "Step 5, interpretation: The shock window has the signature of contagion from stocks to commodities, while bonds maintained their hedging role; the recovery window is more of a rotation between assets than contagion. For a hypothetical portfolio that is half stocks and half bonds, the shock window return was -1.06%, while a portfolio of half stocks and half gold would have lost -3.53%."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Two windows are not a sample; a reliable estimate requires dozens of extreme events. Also, the shock window in this example placed the weekly return of stocks alongside the one-day movement of gold and Brent, and this horizon mismatch makes the count optimistic or pessimistic.",
+      "The hedging property of bonds is not permanent; when the source of the shock is inflation or the expectation of higher rates, stocks and bonds can fall simultaneously. The 10-year yield was 4.98% on December 18, and the futures market had priced in an average rate of 4.64% until June 2027; meaning rate risk is still active.",
+      "Readjust thresholds according to conditional volatility; a fixed threshold overcounts extreme events in a high-volatility regime and undercounts them in a calm regime. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Define a separate extreme threshold for each asset based on the historical distribution of that same asset.",
+    "Convert bond yield changes to price changes before comparison.",
+    "Count co-exceedances separately for the negative and positive tails.",
+    "Identify the source of the shock (growth or interest rates) before relying on gold or bonds as a hedge.",
+    "Keep the time horizon of all returns identical."
+   ],
+   "mistakes": [
+    "Using average correlation to judge behavior in a crisis.",
+    "Assuming gold is a safe haven in every crash.",
+    "Drawing conclusions from one or two events without statistical testing.",
+    "Ignoring the portfolio rebalancing channel that creates contagion without common news."
+   ],
+   "terms": [
+    [
+     "Co-exceedance",
+     "The simultaneous crossing of the extreme threshold by the returns of several markets within a time interval."
+    ],
+    [
+     "Flight to Quality",
+     "Shifting capital to government bonds during an increase in stock market uncertainty."
+    ],
+    [
+     "Safe Haven",
+     "An asset that has a negative or zero correlation with the stock market under extreme conditions."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەی بڵاوبوونەوەی مەترسی لەنێوان بازاڕەکانی پشک، قەرز و کاڵاکان",
+   "dek": "فێرکاریی چەندێتی‌کردنی بڵاوبوونەوەی مەترسی لەنێوان پشک، قەرزی خەزێنە، نەوت و زێڕ بە ڕێگەی «ڕوودانی هاوکاتی شۆکە سنوورییەکان»: تێبگە کە بۆچی هاوئاراستەیی جووڵە گەورەکان، نەک هاوکۆڵێی تێکڕا، ئیمزای بڵاوبوونەوەیە، و لەسەر دوو پەنجەرەی دژبەری کانوونی یەکەمی 2026 بە هەنگاو بیپێوە.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: دوو هەفتەی دژبەر لە یەک مانگدا",
+     "t": [
+      "لە هەفتەی 7 تا 11ی کانوونی یەکەمی 2026، پێنوێنی S&P 500 بە دابەزینی 3.16 لەسەدی لەسەر 7066.17 داخرا و VIX بە 7.29 لەسەد گەشە گەیشتە 23.25؛ داو جۆنز 1,767 یەکە دابەزی و ئەم هەفتەیە بە دووەم خراپترین هەفتەی ساڵ ناوزەد کرا، پاش بڕیاری توندکردنەوەی فیدراڵ ڕیزێڤ، هەڵاوسانی چەسپاوی 3.7 لەسەدی و گومان لەبارەی دابینکردنی دارایی ژێرخانی زیرەکیی دەستکرد.",
+      "لە هەمان ڕۆژاندا شۆکەکە گەیشتە کاڵاکان: زێڕی نەقد لە 10ی کانوونی یەکەم 3.9 لەسەد و زیو 8.0 لەسەد دابەزی، و برێنت لە 11ی کانوونی یەکەم 6 لەسەد دابەزی و لەسەر 84.77 دۆلار داخرا. لە بەرامبەردا، سوودی قەرزی 10 ساڵەی خەزێنە لە هەفتەکەدا 13 خاڵی بنەڕەتی دابەزی و گەیشتە 4.88 لەسەد؛ واتە نرخی قەرزەکان بەرز بووەوە.",
+      "دە ڕۆژ دواتر وێنەکە پێچەوانە بووەوە: S&P 500 لە 21ی کانوونی یەکەم لەسەر 7349.16 وەستا، برێنت لە 22ی کانوونی یەکەم بە 12.9 لەسەد گەشەی هەفتانە گەیشتە 93.9 دۆلار، زێڕی ئاتی بە گۆڕانی هەفتانەی -3.5 لەسەد لەسەر 3607.3 دۆلار داخرا و سوودی 10 ساڵە بۆ 5.02 لەسەد گەڕایەوە."
+     ]
+    },
+    {
+     "h": "چەمک: بڵاوبوونەوە وەک ڕوودانی هاوکاتی شۆکە سنوورییەکان",
+     "t": [
+      "Bae، Karolyi و Stulz پێوەرێکیان پێشنیار کرد کە بڵاوبوونەوە وەک هاوکاتیی شۆکە سنوورییەکانی قازانج لە بازاڕە جیاوازەکاندا دەپێوێت و بە مۆدێلی لاجیتی فرەجۆر، مەودا، گرنگیی ئابووری و هۆکارە دیاریکەرەکانی هەڵدەسەنگێنێت. دۆزینەوەکەیان ئەوە بوو کە بڵاوبوونەوە پێشبینیکراوە و بەستراوەتەوە بە ڕێژەی سوود، گۆڕانکارییەکانی ڕێژەی دراو و ناجێگیریی مەرجدار لە پشکەکاندا.",
+      "سوودی ئەم پێوەرە بۆ بڵاوبوونەوە لەنێوان پۆلە داراییەکاندا ڕوونە: لە جیاتی هاوکۆڵێی تێکڕا کە لە ڕۆژە ئارامەکاندا دروست دەبێت، ئەو ڕۆژانە دەژمێرێت کە چەند بازاڕێک بە هاوکاتی لە ئاستی سنووری تێپەڕ دەبن. Longin و Solnikیش نیشانیان دا هاوکۆڵێ لە بازاڕی دابەزیندا زیاد دەکات بەڵام لە بازاڕی بەرزبوونەوەدا نا؛ کەواتە کۆتاییە نەرێنییەکە ئەو شوێنەیە کە بڵاوبوونەوەی تێدا دەگەڕێت.",
+      "میکانیزمی گواستنەوە مەرج نییە هەواڵی هاوبەش بێت. لە مۆدێلی Kodres و Pritskerدا، وەبەرهێنەران بە ڕێکخستنەوەی مەترسیی سەبەتەکەیان، شۆکی تایبەتی بازاڕێک بۆ بازاڕەکانی تر دەگوازنەوە؛ ئەم مۆدێلە دەتوانێت تەنانەت بێ هەواڵ و لەنێوان بازاڕانێکدا کە مەترسیی گەورەی هاوبەشیان نییە، بڵاوبوونەوە دروست بکات.",
+      "«شۆکە داراییەکانی ئەمڕۆ بە خێرایی داتا تەشەنە دەکەن، بەڵام چاکبوونەوەیان هێشتا بە خێرایی بڕیاردانی دامەزراوەکان دەڕوات؛ هەر ئەم ناهاوسەنگییە هەر قەیرانێک درێژتر لە پێویست دەکاتەوە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: قەرز لە کاتی ترسدا دڵنیایی دەدات، زێڕ هەمیشە نا",
+     "t": [
+      "Connolly، Stivers و Sun پەیوەندییەکی نەرێنییان لەنێوان پێوەرەکانی نادڵنیایی و هاوکۆڵێی داهاتووی قازانجی پشک و قەرز دۆزییەوە: لەو ڕۆژانەی ناجێگیریی ناڕاستەوخۆ بەرز دەبێتەوە، قازانجی قەرز بەراورد بە پشک بەرزە و سوودەکانی هەمەجۆرکردنی پشک و قەرز لەگەڵ نادڵنیایی بازاڕی پشک زیاد دەکات. هەفتەی 7 تا 11ی کانوونی یەکەم بە وردی ئەم ئەڵگۆیە نیشان دا.",
+      "Baele، Bekaert و Inghelbrecht بە مۆدێلی هۆکاریی دینامیکی نیشانیان دا بنەماکانی ئابووریی گەورە پشکێکی کەمیان لە ڕوونکردنەوەی هاوکۆڵێی قازانجی پشک و قەرزدا هەیە و مۆدێلەکە بەگشتی لە گونجاندنی کۆڤاریانسەکاندا سەرکەوتوو نییە؛ واتە هاوکۆڵێی پشک و قەرز دەتوانێت بەبێ گۆڕانی بەرچاوی بنەماکان بجووڵێت.",
+      "Baur و Lucey زێڕیان بە تێکڕا وەک دڵنیاییەک لە بەرامبەر پشک و پەناگەیەکی ئارام لە دۆخە سنوورییەکانی بازاڕی پشک دۆزییەوە. بەڵام لە 10ی کانوونی یەکەم زێڕ هاوشانی پشک دابەزی؛ واتە لە شۆکێکدا کە سەرچاوەکەی چاوەڕوانیی ڕێژەی سوودی بەرزتر بوو، کارکردی پەناگەیی زێڕ کاتییانە لە کار کەوت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: خشتەی ڕوودانی هاوکات لە چوار هەنگاودا",
+     "t": [
+      "دانانی ئاستی سنووری: بۆ هەر داراییەک ئاستێکی سنووری دیاری بکە؛ لە پراکتیکدا سەدی پێنجەم و نەوەد و پێنجەمی قازانجی ڕۆژانە یان هەفتانەی هەمان دارایی لە پەنجەرەیەکی درێژدا.",
+      "یەکخستنی ئاراستە: بۆ قەرز، گۆڕانی قازانج بە ماوەی ڕێکخراو بۆ گۆڕانی نرخ بگۆڕە تا نیشانەکان لەگەڵ پشک و کاڵا بەراورد بکرێن.",
+      "ژماردن و پێنوێنی هاوئاراستەیی: ژمارەی ئەو داراییانەی کە بە هاوکاتی لەگەڵ پشک و لە هەمان ئاراستەدا لە ئاستی سنووری تێپەڕ بوون بژمێرە و پێنوێنی «ژمارەی هاوئاراستە کەمکردنی ژمارەی دژەئاراستە، دابەشکردن بەسەر ژمارەی داراییەکان» دروست بکە.",
+      "مۆدێلکردن: ڕوودانی هاوکاتی بە لاجیتی فرەجۆر لەسەر ڕێژەی سوود، ڕێژەی دراو و ناجێگیریی مەرجداری پشک ڕێگرێس بکە، هەمان ئەو گۆڕاوانەی کە Bae و هاوکارانی وەک دیاریکەر دۆزییانەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ڕوودانی هاوکات لە پەنجەرەی شۆک و پەنجەرەی گەڕانەوە",
+     "t": [
+      "هەنگاوی 1، گۆڕینی قازانجی قەرز بۆ نرخ: بە ماوەی ڕێکخراوی گریمانەیی 8، دابەزینی 13 خاڵی بنەڕەتیی قازانج لە پەنجەرەی شۆکدا بەرامبەرە بە 1.04 لەسەد گەشەی نرخی قەرز. لە پەنجەرەی گەڕانەوەدا، قازانج لە 4.88 بۆ 5.02 لەسەد گەیشت؛ بەرزبوونەوەی 0.14 خاڵی بنەڕەتی بەرامبەرە بە 1.12 لەسەد دابەزینی نرخ.",
+      "هەنگاوی 2، قازانجی پەنجەرەی گەڕانەوە: S&P 500 لە 7066.17 بۆ 7349.16 واتە 4.00 لەسەد و برێنت لە 84.77 بۆ 93.9 دۆلار واتە 10.77 لەسەد گەشەی کرد؛ گۆڕانی هەفتانەی زێڕ -3.5 لەسەد بوو.",
+      "هەنگاوی 3، ئاستە سنوورییەکان و ژماردن: ئاستی سنووریی گریمانەیی بۆ پشک و کاڵاکان 3 لەسەد و بۆ قەرز 1 لەسەد دابنێ. لە پەنجەرەی شۆکدا هەموو چوار داراییەکە لە ئاستەکە تێپەڕ بوون: پشک -3.16، زێڕ -3.9، برێنت -6 و قەرز +1.04 لەسەد. لە پەنجەرەی گەڕانەوەشدا هەموو چواریان تێپەڕ بوون: پشک +4.00، برێنت +10.77، زێڕ -3.5 و قەرز -1.12 لەسەد.",
+      "هەنگاوی 4، پێنوێنی هاوئاراستەیی لەگەڵ پشک: لە پەنجەرەی شۆکدا، زێڕ و برێنت هاوئاراستەی پشک و قەرز دژەئاراستە بوو، کەواتە پێنوێنەکە یەکسانە بە 0.33. لە پەنجەرەی گەڕانەوەدا، تەنیا برێنت هاوئاراستە بوو و زێڕ و قەرز دژەئاراستە؛ پێنوێنەکە دەبێتە -0.33.",
+      "هەنگاوی 5، لێکدانەوە: پەنجەرەی شۆک ئیمزای بڵاوبوونەوە لە پشکەوە بۆ کاڵاکانی هەیە، لە کاتێکدا قەرز ڕۆڵی دڵنیاییەکەی پاراست؛ پەنجەرەی گەڕانەوە زیاتر سووڕانەوەیە لەنێوان داراییەکاندا نەک بڵاوبوونەوە. بۆ سەبەتەی گریمانەیی کە نیوەی پشک و نیوەی قەرزە، قازانجی پەنجەرەی شۆک -1.06 لەسەد بوو، لە کاتێکدا سەبەتەی نیوە پشک و نیوە زێڕ -3.53 لەسەد لەدەست دەدا."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "دوو پەنجەرەکە نموونە نین؛ هەڵسەنگاندنی جێی متمانە پێویستی بە دەیان ڕووداوی سنووری هەیە. هەروەها پەنجەرەی شۆک لەم نموونەیەدا قازانجی هەفتانەی پشکی لەگەڵ جووڵەی یەک ڕۆژەی زێڕ و برێنت داناوە و ئەم نایەکسانییەی ئاسۆیە، ژماردنەکە گەشبینانە یان ڕەشبینانە دەکات.",
+      "تایبەتمەندیی دڵنیایی قەرز هەمیشەیی نییە؛ کاتێک سەرچاوەی شۆک هەڵاوسان یان چاوەڕوانیی ڕێژەی بەرزتر بێت، پشک و قەرز دەتوانن بە هاوکاتی دابەزن. قازانجی 10 ساڵە لە 18ی کانوونی یەکەم 4.98 لەسەد بوو و بازاڕی ئاتییەکان ڕێژەی تێکڕای 4.64 لەسەدی تا حوزەیرانی 2027 نرخاندبوو؛ واتە مەترسیی ڕێژە هێشتا چالاکە.",
+      "ئاستە سنوورییەکان بە لەبەرچاوگرتنی ناجێگیریی مەرجدار ڕێکبخەرەوە؛ ئاستی سنووریی جێگیر لە ڕژێمی پڕناجێگیردا ڕووداوە سنوورییەکان زیاتر لە پێویست و لە ڕژێمی ئارامدا کەمتر لە پێویست دەژمێرێت. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "بۆ هەر داراییەک ئاستێکی سنووریی جیاواز و بەپێی دابەشبوونی مێژوویی هەمان دارایی دیاری بکە.",
+    "گۆڕانی قازانجی قەرز پێش بەراوردکردن بۆ گۆڕانی نرخ بگۆڕە.",
+    "ڕوودانی هاوکاتەکان بە جیا بۆ کۆتاییە نەرێنی و ئەرێنییەکان بژمێرە.",
+    "سەرچاوەی شۆک (گەشە یان ڕێژەی سوود) پێش پشت بەستن بە زێڕ یان قەرز وەک دڵنیایی دەستنیشان بکە.",
+    "ئاسۆی کاتیی هەموو قازانجەکان یەکسان ڕابگرە."
+   ],
+   "mistakes": [
+    "بەکارهێنانی هاوکۆڵێی تێکڕا بۆ بڕیاردان لەبارەی ڕەفتار لە قەیراندا.",
+    "گریمانەی ئەوەی کە زێڕ لە هەر دابەزینێکدا پەناگەیە.",
+    "دەرەنجامگرتن لە یەک یان دوو ڕووداو بەبێ تاقیکردنەوەی ئاماری.",
+    "پشتگوێخستنی کەناڵی ڕێکخستنەوەی سەبەتە کە بەبێ هەواڵی هاوبەش بڵاوبوونەوە دروست دەکات."
+   ],
+   "terms": [
+    [
+     "Co-exceedance",
+     "تێپەڕبوونی هاوکاتی قازانجی چەند بازاڕێک لە ئاستی سنووری لە ماوەیەکی کاتی دیاریکراودا."
+    ],
+    [
+     "Flight to Quality",
+     "گواستنەوەی سەرمایە بۆ قەرزی دەوڵەتی لە کاتی بەرزبوونەوەی نادڵنیایی پشکدا."
+    ],
+    [
+     "Safe Haven",
+     "داراییەک کە لە دۆخە سنوورییەکانی بازاڕی پشکدا لەگەڵی هاوکۆڵێی نەرێنی یان سفری هەیە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2190,5 +2360,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:11:05+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:11:11+00:00"
+  }
  }
 }

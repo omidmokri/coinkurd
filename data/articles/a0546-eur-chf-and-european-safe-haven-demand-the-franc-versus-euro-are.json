@@ -348,6 +348,168 @@
      "اختلاف نرخ بهرهٔ دو ارز که دارندهٔ ارز با بهرهٔ بالاتر در طول زمان دریافت می‌کند و دارندهٔ ارز کم‌بهره از آن چشم می‌پوشد."
     ]
    ]
+  },
+  "en": {
+   "title": "EUR/CHF and European Safe-Haven Demand: The Franc Against Eurozone Sovereign Risks",
+   "dek": "Understand why EUR/CHF is a thermometer for Eurozone sovereign risk and how to synthesize the Italian-German bond spread, the interest rate differential between the two central banks, and speculative positioning as of December 2026 within a quantitative framework.",
+   "sections": [
+    {
+     "h": "Context: The Swiss National Bank at Zero and the 102 Basis Point Spread",
+     "t": [
+      "The Swiss National Bank (SNB) held its policy rate at 0 percent on December 10. Swiss inflation reached 1.4 percent in November, which remains within the 0 to 2 percent price stability range. Following the announcement, USD/CHF rose from 0.8529 to approximately 0.8586, and EUR/CHF rose to about 0.9340; this indicated selling pressure concentrated on the franc itself. The bank also reiterated that it would be active in the foreign exchange market if necessary.",
+      "On the other hand, the 10-year Italian (BTP) bond spread over the German Bund reached 102 basis points on December 16. The 10-year Bund yield rose from above 3.15 percent on December 17 to above 3.22 percent on December 22, with expectations that the European Central Bank will raise the deposit rate to 2.75 percent. EUR/USD closed at 1.069 on December 22, and the Euro Stoxx 50 closed at 6160.26."
+     ]
+    },
+    {
+     "h": "Concept: The Franc as an Intra-European Safe Haven",
+     "t": [
+      "A safe-haven currency is one that appreciates during periods of market stress. For the European investor, the Swiss franc is the closest refuge: it is free from currency conversion risk to the dollar, has a small economy, a current account surplus, and an independent central bank. Therefore, when concerns about the debt of a Eurozone member state rise, a portion of capital shifts from that country's bonds into franc-denominated assets, causing EUR/CHF to decline.",
+      "This mechanism has three loops: the widening of sovereign spreads (e.g., BTP over Bund), the shift of capital toward safe-haven assets, and the reaction of the Swiss National Bank, which can curb excessive franc appreciation through currency intervention or interest rates. For this reason, EUR/CHF cannot be interpreted without simultaneously reading spreads and SNB signals."
+     ]
+    },
+    {
+     "h": "Research Evidence: The Haven, Self-Fulfilling Crises, and the Memory of 2015",
+     "t": [
+      "Ranaldo and Söderlind (2010) demonstrated that the Swiss franc and the Japanese yen appreciate when US stocks fall, US bond prices rise, and currency volatility against the dollar increases; this means their safe-haven behavior is systematic.",
+      "De Grauwe and Ji (2013) showed that a significant portion of the spike in Eurozone peripheral country spreads from 2010 to 2011 was decoupled from changes in debt-to-GDP ratios and was linked to self-fulfilling market sentiment; member states of a monetary union are more fragile in the face of liquidity crises. Longstaff et al. (2011) also found that a common component explains 64 percent of the changes in sovereign credit spreads, and the risk premium accounts for about one-third of the spread on average; thus, a large portion of sovereign risk has global roots.",
+      "The experience of the 1.20 franc per euro floor serves as a lasting warning. Research in the Journal of Money, Credit and Banking using option prices showed that the probability of this policy surviving over a three-month horizon was usually less than 75 percent, reaching 95 percent in August 2014. A few months later, in January 2015, the SNB removed the floor, and the franc jumped approximately 30 percent against the euro in five minutes."
+     ]
+    },
+    {
+     "h": "Analytical Framework: The Three-Layer EUR/CHF Dashboard",
+     "t": [
+      "Sovereign Risk Layer: Monitor the BTP-to-Bund spread daily; the spread can be constructed directly from the difference between the two yields and reconciled with the reported figure.",
+      "Interest Rate Layer: The difference between the ECB and SNB policy rates determines the cost of holding the franc against the euro (carry). The larger this differential, the more expensive it is to seek refuge in the franc, and only extreme fear justifies it.",
+      "Positioning Layer: CFTC data for the week ending December 14 shows net speculative positioning on the franc at -23.7 thousand contracts. A large net short position means that if a sovereign shock occurs, the closing of these positions could exacerbate the franc's movement.",
+      "Policy Layer: The phrase \"being active in the foreign exchange market if necessary\" from the SNB means there is an operational ceiling for the speed of franc appreciation, but as 2015 showed, this ceiling is not absolute."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Spread, Implied Rate, and Carry Cost",
+     "t": [
+      "Constructing the Spread: The BTP yield is recorded at approximately 4.2 percent and the Bund at 3.18 percent; the difference of 1.02 percentage points, or 102 basis points, matches the figure reported by QuiFinanza.",
+      "SNB Daily Reaction: The jump in USD/CHF from 0.8529 to 0.8586 represents approximately a 0.67 percent depreciation of the franc against the dollar. By dividing EUR/CHF by USD/CHF at that moment, an implied EUR/USD rate of approximately 1.0878 is obtained; the cross-currency relationship helps us see which side the movement originated from.",
+      "Cost of Refuge: If the ECB deposit rate reaches 2.75 percent and the SNB rate remains at 0, the annual differential is 2.75 percentage points and the monthly differential is approximately 0.229 percent. Therefore, a hypothetical 1 percent appreciation of the franc offsets or wipes out about 4.37 months of interest rate income for a euro holder against the franc.",
+      "Conversion to Franc: EUR/CHF at 0.9340 means each franc is worth approximately 1.0707 euros. A hypothetical 1 percent appreciation of the franc would take EUR/CHF to approximately 0.9247."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Policy risk is two-sided: the SNB can curb franc appreciation through intervention, but the history of 2015 showed that abandoning a currency commitment can create a move of approximately 30 percent in a few minutes.",
+      "The sovereign spread is not just national risk; according to the findings of Longstaff et al., a large portion comes from global factors. Therefore, an increase in the BTP spread should not be automatically interpreted as an \"Italian crisis.\"",
+      "Evaluate the carry cost, collective positioning, and central bank signals together, and do not base decisions on any one of them alone. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Construct the BTP-to-Bund spread yourself from the two yields and compare it with the reported figure.",
+    "Convert the ECB and SNB policy rate differential into the monthly cost of carry.",
+    "Examine the net speculative positioning on the franc in the weekly CFTC report.",
+    "Read SNB statements regarding currency intervention alongside interest rates.",
+    "Decompose the EUR/CHF movement with EUR/USD and USD/CHF to clarify the source of the movement."
+   ],
+   "mistakes": [
+    "Equating every drop in EUR/CHF with a sovereign crisis without examining SNB and dollar signals.",
+    "Ignoring the cost of holding the franc when seeking refuge in it for a long period.",
+    "Assuming that any central bank currency ceiling or floor is absolute.",
+    "Interpreting a country's spread without considering the global component of credit risk."
+   ],
+   "terms": [
+    [
+     "Safe-Haven Currency (ارز امن)",
+     "A currency that systematically appreciates during stock market declines and rising volatility; the Swiss franc and the yen are prime examples."
+    ],
+    [
+     "Sovereign Spread (اسپرد حاکمیتی)",
+     "The difference in yield between a government's bonds and benchmark government bonds, such as Italy's BTP relative to the German Bund, in basis points."
+    ],
+    [
+     "Carry (هزینه/درآمد نگهداری)",
+     "The interest rate differential between two currencies that the holder of the higher-yielding currency receives over time and the holder of the lower-yielding currency foregoes."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "EUR/CHF و داخوازیی ئەمنیی ئەوروپی: فرانک بەرامبەر بە مەترسییە حوکمڕانییەکانی ناوچەی یۆرۆ",
+   "dek": "تێبگە کە بۆچی EUR/CHF گەرمیپێوی مەترسیی حوکمڕانیی ناوچەی یۆرۆیە و چۆن جیاوازیی قازانجی (سپرید)ی قەواڵە داراییەکانی ئیتالیا و ئەڵمانیا، جیاوازیی ڕێژەی سوودی دوو بانکی ناوەندی و پێگەی سپێکولاتۆرەکان لە کانوونی یەکەمی 2026 لە چوارچێوەیەکی چەندایەتیدا پێکەوە گرێ بدەیت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بانکی نیشتمانیی سویسرا لە سفر و سپریدی 102 خاڵی بنەڕەتی",
+     "t": [
+      "بانکی نیشتمانیی سویسرا (SNB) ڕۆژی 10ی کانوونی یەکەم ڕێژەی سیاسەتی دراویی لە 0 لەسەد هێشتەوە. هەڵاوسان لە سویسرا لە تشرینی دووەم گەیشتە 1.4 لەسەد کە هێشتا لە ناو مەودای سەقامگیریی نرخی 0 بۆ 2 لەسەددایە. دوای ڕاگەیاندنەکە، USD/CHF لە 0.8529 بۆ نزیکەی 0.8586 و EUR/CHF بۆ نزیکەی 0.9340 بەرز بووەوە؛ واتە فرۆشتنەکە بەتایبەت لەسەر خودی فرانک بوو. بانکەکە دووبارە جەختی کردەوە کە لە کاتی پێویستدا لە بازاڕی دراودا چالاک دەبێت.",
+      "لە لایەکی دیکەوە، سپریدی قەواڵە داراییەکانی 10 ساڵەی ئیتالیا (BTP) بەرامبەر بە بۆندی ئەڵمانیا لە 16ی کانوونی یەکەم گەیشتە 102 خاڵی بنەڕەتی. قازانجی بۆندی 10 ساڵە لە سەرووی 3.15 لەسەد لە 17ی کانوونی یەکەم بۆ سەرووی 3.22 لەسەد لە 22ی کانوونی یەکەم بەرز بووەوە و چاوەڕوان دەکرێت بانکی ناوەندیی ئەوروپا ڕێژەی سوودی سپاردن بۆ 2.75 لەسەد بەرز بکاتەوە. EUR/USD ڕۆژی 22ی کانوونی یەکەم لەسەر 1.069 و یۆرۆ ستۆکس 50 لەسەر 6160.26 داخرا."
+     ]
+    },
+    {
+     "h": "چەمک: فرانک وەک پەناگەیەکی ناوخۆیی ئەوروپا",
+     "t": [
+      "دراوی ئەمن (Safe-Haven Currency) ئەو دراوەیە کە لە سەردەمی گرژیی بازاڕدا بەهای بەرز دەبێتەوە. بۆ وەبەرهێنەری ئەوروپی، فرانکی سویسری نزیکترین پەناگەیە: بێ مەترسیی گۆڕینەوەی دراو بۆ دۆلار، بە ئابوورییەکی بچووک، زیادەی حیسابی جاری و بانکی ناوەندیی سەربەخۆ. بۆیە کاتێک نیگەرانی لە قەرزی دەوڵەتێکی ئەندامی ناوچەی یۆرۆ بەرز دەبێتەوە، بەشێک لە سەرمایە لە قەواڵە داراییەکانی ئەو وڵاتە دەگوازرێتەوە بۆ داراییەکانی فرانک و EUR/CHF دادەبەزێت.",
+      "ئەم میکانیزمە سێ ئەڵقەی هەیە: بەرزبوونەوەی سپریدی حوکمڕانی (بۆ نموونە BTP بەرامبەر بە بۆند)، گواستنەوەی سەرمایە بەرەو دارایی ئەمن، و کاردانەوەی بانکی نیشتمانیی سویسرا کە دەتوانێت بە دەستێوەردانی دراوی یان ڕێژەی سوود ڕێگری لە بەهێزبوونی زیاد لە پێویستی فرانک بکات. هەر بۆیە EUR/CHF ناکرێت بەبێ خوێندنەوەی هاوکاتی سپریدەکان و ئاماژەکانی SNB لێک بدرێتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: پەناگە، قەیرانی خۆبەدیهێنەر و بیرەوەریی 2015",
+     "t": [
+      "Ranaldo و Söderlind (2010) نیشانیان دا فرانکی سویسری و یەنی ژاپۆنی لە کاتی دابەزینی پشکەکانی ئەمریکا، بەرزبوونەوەی نرخی قەواڵە داراییەکانی ئەمریکا و بەرزبوونەوەی ناجێگیریی دراو بەرامبەر بە دۆلار بەهێز دەبن؛ واتە ڕەفتاری پەناگەییانەیان سیستەماتیکە.",
+      "De Grauwe و Ji (2013) نیشانیان دا بەشێکی گرنگی بازدانی سپریدی وڵاتانی پەراوێزی ناوچەی یۆرۆ لە 2010 بۆ 2011 لە گۆڕانی ڕێژەی قەرز بۆ بەرهەمهێنان جیا بوو و بە هەستە نەرێنییە خۆبەدیهێنەرەکانی بازاڕەوە گرێ درابوو؛ وڵاتانی ئەندامی یەکێتیی دراوی بەرامبەر بە قەیرانی نەختینەیی لاوازترن. Longstaff و هاوکارانی (2011)یش بۆیان دەرکەوت پێکهاتەیەکی سەرەکی 64 لەسەدی گۆڕانکارییەکانی سپریدە قەرزارییەکانی حوکمڕانی ڕوون دەکاتەوە و قازانجی مەترسی بە تێکڕا نزیکەی یەک لەسەر سێی سپریدەکەیە؛ کەواتە بەشێکی گەورەی مەترسیی حوکمڕانی ڕەگێکی جیهانی هەیە.",
+      "ئەزموونی بنمیچی 1.20 فرانک بەرامبەر بە هەر یۆرۆیەک هۆشدارییەکی بەردەوامە. توێژینەوەیەک لە Journal of Money, Credit and Banking بە نرخی بژاردەکان (options) نیشانی دا ئەگەری مانەوەی ئەم سیاسەتە لە ئاسۆی سێ مانگدا بەزۆری کەمتر لە 75 لەسەد بوو و لە ئابی 2014 گەیشتە 95 لەسەد. چەند مانگ دواتر، لە کانوونی دووەمی 2015، SNB بنمیچەکەی لابرد و فرانک لە پێنج خولەکدا نزیکەی 30 لەسەد بەرامبەر بە یۆرۆ بازیدا."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: داشبۆردی سێ چینی EUR/CHF",
+     "t": [
+      "چینی مەترسیی حوکمڕانی: سپریدی BTP بەرامبەر بە بۆند ڕۆژانە بەدواداچوون بکە؛ سپریدەکە دەکرێت ڕاستەوخۆ لە جیاوازیی دوو قازانجەکە دروست بکرێت و لەگەڵ ژمارەی ڕاگەیەندراودا بەراورد بکرێت.",
+      "چینی ڕێژەی سوود: جیاوازیی ڕێژەی سیاسەتی بانکی ناوەندیی ئەوروپا و SNB، تێچووی ڕاگرتنی فرانک بەرامبەر بە یۆرۆ (carry) دیاری دەکات. هەرچەند ئەم جیاوازییە گەورەتر بێت، پەنابردنە بەر فرانک گرانترە و تەنیا ترسێکی توند پاساوی بۆ دەهێنێتەوە.",
+      "چینی پێگەگرتن: داتاکانی CFTC لە هەفتەی کۆتاییهاتوو بە 14ی کانوونی یەکەم، پێگەی پوختی سپێکولاتۆرەکان لەسەر فرانک بە -23.7 هەزار گرێبەست نیشان دەدات. پێگەی پوختی فرۆشتنی گەورە واتە ئەگەر شۆکێکی حوکمڕانی ڕوو بدات، داخستنی ئەم پێگانە دەتوانێت جووڵەی فرانک توندتر بکات.",
+      "چینی سیاسەتی: ڕستەی «چالاکبوون لە بازاڕی دراودا لە کاتی پێویستدا» لە لایەن SNB واتە بنمیچێکی کردەیی بۆ خێرایی بەهێزبوونی فرانک هەیە، بەڵام وەک ئەوەی 2015 نیشانی دا، ئەم بنمیچە یەکلاکەرەوە نییە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: سپرید، ڕێژەی ناڕاستەوخۆ و تێچووی ڕاگرتن",
+     "t": [
+      "دروستکردنی سپرید: قازانجی BTP نزیکەی 4.2 لەسەد و بۆند 3.18 لەسەد تۆمار کراوە؛ جیاوازیی 1.02 خاڵی سەدی، واتە 102 خاڵی بنەڕەتی، کە لەگەڵ ژمارەی ڕاگەیەندراوی QuiFinanza دەگونجێت.",
+      "کاردانەوەی ڕۆژی SNB: بازدانی USD/CHF لە 0.8529 بۆ 0.8586 واتە نزیکەی 0.67 لەسەد لاوازبوونی فرانک بەرامبەر بە دۆلار. لە دابەشکردنی EUR/CHF بەسەر USD/CHF لە هەمان ساتدا، ڕێژەی ناڕاستەوخۆی EUR/USD نزیکەی 1.0878 بەدەست دێت؛ پەیوەندیی دراوی پەڕین (cross currency) یارمەتیمان دەدات ببینین جووڵەکە لە کام لایەنەوە هاتووە.",
+      "تێچووی پەناگە: ئەگەر ڕێژەی سپاردنی بانکی ناوەندیی ئەوروپا بگاتە 2.75 لەسەد و ڕێژەی SNB لە 0 بمێنێتەوە، جیاوازیی ساڵانە 2.75 خاڵی سەدی و مانگانە نزیکەی 0.229 لەسەدە. بۆیە بەهێزبوونێکی گریمانەیی 1 لەسەدیی فرانک، داهاتی ڕێژەی سوودی نزیکەی 4.37 مانگ بۆ خاوەن یۆرۆ بەرامبەر بە فرانک قەرەبوو یان پاک دەکاتەوە.",
+      "گۆڕینەوە بۆ فرانک: EUR/CHF لە 0.9340 واتە هەر فرانکێک نزیکەی 1.0707 یۆرۆ دەکات. بەهێزبوونێکی گریمانەیی 1 لەسەدیی فرانک، EUR/CHF دەباتە نزیکەی 0.9247."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "مەترسیی سیاسەتی دوولایەنەیە: SNB دەتوانێت بە دەستێوەردان ڕێگری لە بەهێزبوونی فرانک بکات، بەڵام مێژووی 2015 نیشانی دا وازهێنان لە پابەندبوونێکی دراوی دەتوانێت جووڵەیەکی نزیکەی 30 لەسەدی لە چەند خولەکێکدا دروست بکات.",
+      "سپریدی حوکمڕانی تەنیا مەترسیی نیشتمانی نییە؛ بەپێی دۆزینەوەی Longstaff و هاوکاران بەشێکی گەورەی لە هۆکارە جیهانییەکانەوە دێت. بۆیە بەرزبوونەوەی سپریدی BTP نابێت بە شێوەیەکی خۆکار بۆ «قەیرانی ئیتالیا» لێک بدرێتەوە.",
+      "تێچووی ڕاگرتن، پێگەگرتنی بەکۆمەڵ و ئاماژەکانی بانکی ناوەندی پێکەوە هەڵسەنگێنە و هیچ کامیان بە تەنیا مەکەرە بنەمای بڕیار. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "سپریدی BTP بەرامبەر بە بۆند خۆت لە دوو قازانجەکە دروست بکە و لەگەڵ ژمارەی ڕاگەیەندراودا بەراورد بکە.",
+    "جیاوازیی ڕێژەی سیاسەتی بانکی ناوەندیی ئەوروپا و SNB بکە بە تێچووی مانگانەی ڕاگرتن.",
+    "پێگەی پوختی سپێکولاتۆرەکان لەسەر فرانک لە ڕاپۆرتی هەفتانەی CFTC بپشکنە.",
+    "بەیاننامەکانی SNB لەبارەی دەستێوەردانی دراوی لە تەنیشت ڕێژەی سوودەوە بخوێنەرەوە.",
+    "جووڵەی EUR/CHF لەگەڵ EUR/USD و USD/CHF جیا بکەرەوە تا سەرچاوەی جووڵەکە ڕوون ببێتەوە."
+   ],
+   "mistakes": [
+    "یەکزانینی هەر دابەزینێکی EUR/CHF لەگەڵ قەیرانی حوکمڕانی، بەبێ پشکنینی ئاماژەکانی SNB و دۆلار.",
+    "پشتگوێخستنی تێچووی ڕاگرتنی فرانک لە کاتی پەنابردنە بەر ئەو بۆ ماوەیەکی درێژ.",
+    "گریمانەی یەکلاکەرەوبوونی هەر بنمیچ یان بنمیچی دراوی بانکی ناوەندی.",
+    "لێکدانەوەی سپریدی وڵاتێک بەبێ لەبەرچاوگرتنی پێکهاتەی جیهانیی مەترسیی قەرزاری."
+   ],
+   "terms": [
+    [
+     "Safe-Haven Currency (ارز امن)",
+     "دراوێک کە لە کاتی دابەزینی بازاڕی پشک و بەرزبوونەوەی ناجێگیری، بە شێوەیەکی سیستەماتیک بەهێز دەبێت؛ فرانکی سویسری و یەن نموونەی دیاری ئەوانەن."
+    ],
+    [
+     "Sovereign Spread (اسپرد حاکمیتی)",
+     "جیاوازیی قازانجی قەواڵە داراییەکانی دەوڵەتێک لەگەڵ قەواڵە داراییەکانی دەوڵەتی پێوەر، وەک BTPی ئیتالیا بەرامبەر بە بۆندی ئەڵمانیا، بە خاڵی بنەڕەتی."
+    ],
+    [
+     "Carry (هزینه/درآمد نگهداری)",
+     "جیاوازیی ڕێژەی سوودی دوو دراو کە خاوەن دراو بە سوودی بەرزتر لە درێژەی کاتدا وەریدەگرێت و خاوەن دراوی کەم-سوود لێی بێبەش دەبێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1580,5 +1742,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:05:17+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:05:22+00:00"
+  }
  }
 }

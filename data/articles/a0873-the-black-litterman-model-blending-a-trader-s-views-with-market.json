@@ -487,6 +487,186 @@
      "خطای برآورد میانگین و کوواریانس که بهینه‌سازی خام را ناپایدار می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "The Black-Litterman Model: Combining Investor Views with Market Equilibrium",
+   "dek": "An educational guide on quantifying the combination of personal views with implied market equilibrium returns; using a two-asset portfolio of stocks and gold and today's data, see step-by-step why directly inputting views creates extreme weights and how Black-Litterman constrains it.",
+   "sections": [
+    {
+     "h": "Context: High stock valuations, weak gold, and rising rates",
+     "t": [
+      "The S&P 500 closed at 7349.16 on December 21 with a one-year return of 8.48%, while gold closed at 3607.3 USD on December 22, having fallen 17.78% over the year. The 10-year Treasury yield is 5.02%.",
+      "Simultaneously, the Shiller CAPE ratio for the S&P 500 was approximately 38.3 on December 11, more than double the historical average of 17.8, and the Federal Reserve raised the target rate range to 4 to 4-1/4% on December 9. Such conditions create strong views: one sees stocks as expensive, another sees gold as cheap.",
+      "The problem is that if these views are directly input into mean-variance optimization, weights shift toward extreme positions. The Black-Litterman model was built for this exact issue: it combines views with 'market equilibrium' rather than replacing it."
+     ]
+    },
+    {
+     "h": "Concept: Implied equilibrium returns, views, and confidence levels",
+     "t": [
+      "The model was developed in 1990 at Goldman Sachs by Fischer Black and Robert Litterman. Its starting point is equilibrium allocation: expected returns are assumed to be those that optimize current market weights. This is done via 'reverse optimization': Π = δΣw, where w is the market weight, Σ is the covariance matrix, and δ is the risk-aversion coefficient.",
+      "The investor then expresses their views in the form of Q (expected return of the view), P (which asset the view concerns), and Ω (uncertainty of the view). The posterior mean is a weighted combination of Π and Q: the smaller the Ω, the more weight the view receives. The parameter τ is the scaling factor for the uncertainty of the equilibrium estimate.",
+      "Black and Litterman emphasized that the equilibrium returns of stocks, bonds, and currencies are a 'neutral starting point' and the investor can control the intensity with which each view affects portfolio weights."
+     ]
+    },
+    {
+     "h": "Research evidence: Why raw optimization is fragile",
+     "t": [
+      "Best and Grauer (1991) in the Review of Financial Studies showed that the weights, mean, and variance of a mean-variance efficient portfolio can be 'highly sensitive' to changes in the mean asset returns; a surprisingly small increase in the mean of just one asset drives half of the securities out of the portfolio.",
+      "Black and Litterman (1991) wrote in a Goldman Sachs research report that standard models without artificial constraints choose unbalanced portfolios and that optimal weights 'almost always' prescribe large short positions in many assets. Their 1992 paper in the Financial Analysts Journal also identified these 'ill-behaved' portfolios as the reason quantitative models remain underutilized.",
+      "DeMiguel, Garlappi, and Uppal (2009) tested 14 models on seven datasets and none consistently outperformed the simple 1/N rule; they estimated that the estimation window required for the sample mean-variance strategy to outperform is about 3000 months for 25 assets. The message for Black-Litterman is clear: estimation error of the mean is the primary enemy, and the equilibrium anchor constrains this error."
+     ]
+    },
+    {
+     "h": "Analytical framework: Five steps to implementing Black-Litterman",
+     "t": [
+      "Estimate the market reference weights (w) and the covariance matrix (Σ) using historical data and construct the implied returns Π = δΣw.",
+      "Write each view explicitly and measurably: absolute (excess return of an asset) or relative (difference in returns of two assets).",
+      "For each view, set Ω proportional to the actual confidence; in the example below, for simplicity, the view variance is set equal to τ times the asset variance, meaning confidence is weighted equally with the equilibrium estimate.",
+      "Calculate the posterior mean and only then perform the optimization; the weight of assets for which there is no view should remain approximately at equilibrium.",
+      "Assess the change in weights against risk tolerance and the fresh correlations of stocks and bonds; correlations have risen in recent years.",
+      "“Fundamental analysis tells you what to buy, technical analysis tells you when, and risk management tells you how much; drop any one and the others limp.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Example using today's data: A two-asset portfolio of stocks and gold with one valuation view",
+     "t": [
+      "Hypothetical inputs: Annual standard deviation of stocks 0.16 and gold 0.15, correlation 0.2, market weights 0.6 and 0.4, δ equals 2.5, and τ equals 0.05. Stock variance is 0.0256, gold variance is 0.0225, and their covariance is 0.0048.",
+      "Step 1, implied equilibrium returns: 4.32% for stocks and 2.97% for gold (annual excess return).",
+      "Step 2, view: With a CAPE of 38.3, the cyclically adjusted earnings yield is 2.61%, and after subtracting the 10-year yield of 5.02%, a simple educational view for stock excess return of negative 2.41% is obtained; its distance from equilibrium is negative 6.73 percentage points.",
+      "Step 3, combination: With Ω equal to τ times stock variance (0.00128), the view weight is 0.5. The posterior mean for stocks becomes 0.96%, and gold, without any view, is adjusted to 2.34% solely through covariance.",
+      "Step 4, weights with w = (1/δ)Σ⁻¹μ: The determinant of Σ is 0.00055296. Directly inputting the raw view drives stocks to a 49.5% short position and gold to 63.4%. With the posterior mean, the stock weight is 7.5% and the gold weight remains exactly 40%; meaning only the asset with the view shifted and the portfolio remained logical."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The model output is highly dependent on τ and Ω, and these two cannot be observed directly; sensitivity analysis on several values is part of the work, not extra work.",
+      "The CAPE-based view is a weak tool for short-term timing and was used only to demonstrate the mechanism; the covariance matrix also changes during crises, and the correlation between stocks and bonds has risen in recent years.",
+      "Black-Litterman does not eliminate view error, it only constrains the magnitude of its effect. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you calculated the implied equilibrium returns before entering any views?",
+    "Have you written each view with a number, horizon, and type (absolute or relative)?",
+    "Have you set a separate confidence level (Ω) for each view?",
+    "Have you compared the resulting weights with raw optimization weights to observe the effect of the equilibrium anchor?",
+    "Have you performed sensitivity analysis on τ and Ω?"
+   ],
+   "mistakes": [
+    "Directly inputting return forecasts into a mean-variance optimizer and accepting large short positions.",
+    "Overconfidence in a view by choosing a very small Ω, which returns the model to the same raw optimization.",
+    "Ignoring estimation error; research shows that sample optimization fails even against the 1/N rule.",
+    "Assuming constant correlations between stocks, bonds, and gold."
+   ],
+   "terms": [
+    [
+     "Reverse Optimization",
+     "Extracting expected returns that optimize current market weights (Π = δΣw)."
+    ],
+    [
+     "Implied Equilibrium Returns",
+     "Implied equilibrium returns; the model's neutral starting point before entering views."
+    ],
+    [
+     "View Uncertainty (Ω)",
+     "The error variance of each view that determines the intensity with which the view changes the weights."
+    ],
+    [
+     "Estimation Error",
+     "Estimation error of mean and covariance that makes raw optimization unstable."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلی Black-Litterman: تێکەڵکردنی بۆچوونی مامەڵەکار لەگەڵ هاوسەنگیی بازاڕ",
+   "dek": "فێرکاریی پێوانەکردنی تێکەڵکردنی بۆچوونی کەسی لەگەڵ گەڕانەوەی چاوەڕوانکراوی هاوسەنگیی بازاڕ؛ بە بەکارهێنانی پۆرتفۆلیۆیەکی دوو دارایی پشک و زێڕ و داتای ئەمڕۆ، بە شێوەی هەنگاو بە هەنگاو ببینە بۆچی داخڵکردنی ڕاستەوخۆی بۆچوونەکان بۆ ناو ئۆپتیمایزەر دەبێتە هۆی دروستبوونی کێشی توندڕەوانە و چۆن مۆدێلی Black-Litterman ئەمە کۆنتڕۆڵ دەکات.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بەهای بەرزی پشکەکان، زێڕی لاواز و بەرزبوونەوەی ڕێژەی سوود",
+     "t": [
+      "S&P 500 لە ٢١ی کانوونی یەکەم لەسەر ٧٣٤٩.١٦ یەکە داخرا و گەڕانەوەی ساڵانەکەی ٨.٤٨٪ بوو، لە کاتێکدا زێڕ لە ٢٢ی کانوونی یەکەم لەسەر ٣٦٠٧.٣ دۆلار داخرا و لە ماوەی یەک ساڵدا ١٧.٧٨٪ دابەزیوە. گەڕانەوەی دە ساڵەی خەزێنەش ٥.٠٢٪ە.",
+      "هاوکات، ڕێژەی CAPEی شیلەر بۆ S&P 500 لە ١١ی کانوونی یەکەم نزیکەی ٣٨.٣ بووە، کە زیاترە لە دوو هێندەی تێکڕای مێژوویی ١٧.٨، و فیدراڵ ڕیزێڤ لە ٩ی کانوونی یەکەم مەودای ئامانجی ڕێژەی سوودی بۆ ٤ بۆ ٤-١/٤٪ بەرز کردەوە. ئەم دۆخانە بۆچوونی بەهێز دروست دەکەن: یەکێک پشکەکان بە گران دەبینێت، ئەوی دیکە زێڕ بە هەرزان.",
+      "کێشەکە ئەوەیە ئەگەر ئەم بۆچوونانە ڕاستەوخۆ بچنە ناو ئۆپتیمایزەری تێکڕا-گۆڕاو (mean-variance)، کێشەکان بەرەو پێگەی توندڕەوانە دەڕۆن. مۆدێلی Black-Litterman بۆ ئەم کێشەیە دروست کراوە: بۆچوون لەگەڵ «هاوسەنگیی بازاڕ» تێکەڵ دەکات، نەک ئەوەی جێگەی بگرێتەوە."
+     ]
+    },
+    {
+     "h": "چەمک: گەڕانەوەی چاوەڕوانکراوی هاوسەنگی، بۆچوون و ئاستی دڵنیایی",
+     "t": [
+      "ئەم مۆدێلە لە ساڵی ١٩٩٠ لە گۆڵدمان ساکس لەلایەن فیشەر بلاک و ڕۆبێرت لیترمانەوە پەرەی پێ درا. خاڵی دەستپێکی، دابەشکردنی هاوسەنگە: گەڕانەوەی چاوەڕوانکراو هەمان ئەوانە دادەنرێن کە کێشەکانی ئێستای بازاڕ ئۆپتیمایز دەکەن. ئەم کارە بە «ئۆپتیمایزکردنی پێچەوانە» دەکرێت: Π = δΣw، کە تێیدا w کێشی بازاڕ، Σ ماتریسی کۆڤاریانس و δ کۆئێفیسیێنتی خۆلادان لە مەترسییە.",
+      "دواتر وەبەرهێنەر بۆچوونەکانی خۆی بە شێوەی Q (گەڕانەوەی چاوەڕوانکراوی بۆچوون)، P (ئەوەی بۆچوونەکە لەسەر کام داراییەیە) و Ω (نادیاریی بۆچوون) دەردەبڕێت. تێکڕای پاشین تێکەڵەیەکی کێشدارە لە Π و Q: هەرچەند Ω بچووکتر بێت، بۆچوونەکە کێشی زیاتر وەردەگرێت. پارامەتری τ پێوانەی نادیاریی خەمڵاندنی هاوسەنگییە.",
+      "بلاک و لیترمان جەختیان کردەوە کە گەڕانەوەی هاوسەنگیی پشک، قەرز و دراوەکان «خاڵی دەستپێکی بێلایەن»ن و وەبەرهێنەر دەتوانێت کۆنتڕۆڵ بکات هەر بۆچوونێک بە چ توندییەک کاریگەری لەسەر کێشی پۆرتفۆلیۆکە دابنێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: بۆچی ئۆپتیمایزکردنی خاو لاوازە",
+     "t": [
+      "بێست و گراوەر (١٩٩١) لە Review of Financial Studies نیشانیان دا کە کێشەکان، تێکڕا و گۆڕاوی پۆرتفۆلیۆی کارای تێکڕا-گۆڕاو دەکرێت بەرامبەر بە گۆڕانی تێکڕای گەڕانەوەی داراییەکان «زۆر هەستیار» بێت؛ بەرزبوونەوەیەکی سەرسوڕهێنەرانە بچووک لە تێکڕای تەنها یەک دارایی، نیوەی قەرزەکان لە پۆرتفۆلیۆکە دەردەکات.",
+      "بلاک و لیترمان (١٩٩١) لە ڕاپۆرتی توێژینەوەی گۆڵدمان ساکس نووسییان مۆدێلە ستانداردەکان بەبێ بەربەستی دەستکرد، پۆرتفۆلیۆی ناهاوسەنگ هەڵدەبژێرن و کێشە ئۆپتیمایزکراوەکان «نزیکەی هەمیشە» پێگەی فرۆشتنی گەورە لە زۆرێک لە داراییەکان پێشنیار دەکەن. وتارەکەی ساڵی ١٩٩٢یان لە Financial Analysts Journal هۆکاری کەم بەکارهێنانی مۆدێلە چەندێتییەکانی هەر ئەم پۆرتفۆلیۆ «خراپ-ڕەفتار»انە زانی.",
+      "دێمیگێل، گارلاپی و ئۆپال (٢٠٠٩) ١٤ مۆدێلیان لەسەر حەوت کۆمەڵەداتای جیاواز تاقی کردەوە و هیچ کامیان بە شێوەیەکی جێگیر لە یاسای سادەی 1/N باشتر نەبوو؛ بە خەمڵاندنی ئەوان، پەنجەرەی خەمڵاندنی پێویست بۆ سەرکەوتنی ستراتیژی تێکڕا-گۆڕاوی نموونەیی نزیکەی ٣٠٠٠ مانگە بۆ ٢٥ دارایی. پەیامەکە بۆ بلاک-لیترمان ڕوونە: هەڵەی خەمڵاندنی تێکڕا، دوژمنی سەرەکییە و لەنگەری هاوسەنگی ئەم هەڵەیە کۆنتڕۆڵ دەکات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێنج هەنگاوی جێبەجێکردنی بلاک-لیترمان",
+     "t": [
+      "کێشەکانی ڕێژەی بازاڕ (w) و ماتریسی کۆڤاریانس (Σ) بە داتای مێژوویی بخەمڵێنە و گەڕانەوەی چاوەڕوانکراوی Π = δΣw دروست بکە.",
+      "هەر بۆچوونێک بە ڕوونی و پێوانەکراوی بنووسە: ڕەها (گەڕانەوەی زیادەی داراییەک) یان ڕێژەیی (جیاوازی گەڕانەوەی دوو دارایی).",
+      "بۆ هەر بۆچوونێک، Ω بەپێی دڵنیایی ڕاستەقینە دیاری بکە؛ لە نموونەی خوارەوە بۆ سادەیی، گۆڕاوی بۆچوونەکە بە ئەندازەی τ یەکسان بە گۆڕاوی داراییەکە گیراوە، واتە دڵنیاییەک هاوتەریب لەگەڵ خەمڵاندنی هاوسەنگی.",
+      "تێکڕای پاشین حیساب بکە و تەنها دوای ئەوە ئۆپتیمایز بکە؛ کێشی ئەو داراییانەی بۆچوونیان لەسەر نییە دەبێت نزیکەی هاوسەنگ بمێنێتەوە.",
+      "گۆڕانی کێشەکان بە بەرگەی مەترسی و پەیوەندییە نوێکانی پشک و قەرزەکان هەڵبسەنگێنە؛ پەیوەندییەکان لە ساڵانی ڕابردوودا بەرز بوونەتەوە.",
+      "«شیکاریی بنەڕەتی دەڵێت چی بکڕە، شیکاریی تەکنیکی دەڵێت کەی، و بەڕێوەبردنی ڕیسک دەڵێت چەند؛ هەر کامیان لاببەیت، ئەوانی تر دەشەلێن.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پۆرتفۆلیۆی دوو دارایی پشک و زێڕ لەگەڵ یەک بۆچوونی بەهاپێدان",
+     "t": [
+      "داخراوە گریمانەییەکان: لادانی پێوانەیی ساڵانەی پشک ٠.١٦ و زێڕ ٠.١٥، پەیوەندی ٠.٢، کێشی بازاڕ ٠.٦ و ٠.٤، δ یەکسان بە ٢.٥ و τ یەکسان بە ٠.٠٥. گۆڕاوی پشک ٠.٠٢٥٦، گۆڕاوی زێڕ ٠.٠٢٢٥ و کۆڤاریانسیان ٠.٠٠٤٨ە.",
+      "هەنگاوی ١، گەڕانەوەی چاوەڕوانکراوی هاوسەنگی: بۆ پشک ٤.٣٢٪ و بۆ زێڕ ٢.٩٧٪ (گەڕانەوەی زیادەی ساڵانە).",
+      "هەنگاوی ٢، بۆچوون: بە CAPE یەکسان بە ٣٨.٣، گەڕانەوەی قازانجی ڕێکخراوی سووڕی ٢.٦١٪ە و دوای لێدەرکردنی گەڕانەوەی دە ساڵەی ٥.٠٢٪، بۆچوونێکی سادەی فێرکاری بۆ گەڕانەوەی زیادەی پشک نێگەتیڤ ٢.٤١٪ بەدەست دێت؛ مەوداکەی لە هاوسەنگی نێگەتیڤ ٦.٧٣ یەکەی سەدییە.",
+      "هەنگاوی ٣، تێکەڵکردن: بە Ω یەکسان بە τ لێکدانی گۆڕاوی پشک (٠.٠٠١٢٨)، کێشی بۆچوونەکە ٠.٥ە. تێکڕای پاشینی پشک دەبێتە ٠.٩٦٪ و زێڕ، بەبێ هیچ بۆچوونێک، تەنها لە ڕێگەی کۆڤاریانسەوە بۆ ٢.٣٤٪ ڕێک دەخرێت.",
+      "هەنگاوی ٤، کێشەکان بە w = (1/δ)Σ⁻¹μ: دێتێرمینانتی Σ یەکسان بە ٠.٠٠٠٥٥٢٩٦ە. داخڵکردنی ڕاستەوخۆی بۆچوونی خاو، پشک دەباتە فرۆشتنی ٤٩.٥٪ و زێڕ بۆ ٦٣.٤٪. بە تێکڕای پاشین، کێشی پشک ٧.٥٪ و کێشی زێڕ بە وردی ٤٠٪ دەمێنێتەوە؛ واتە تەنها دارایی خاوەن بۆچوون گۆڕا و پۆرتفۆلیۆکە بە لۆژیکی مایەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "دەرەنجامی مۆدێلەکە زۆر بەستراوەتەوە بە τ و Ω و ئەم دووانە ناکرێت ڕاستەوخۆ ببینرێن؛ شیکاری هەستیاری لەسەر چەند بڕێک، بەشێکە لە کارەکە نەک کاری زیادە.",
+      "بۆچوونی بنەما لەسەر CAPE ئامرازێکی لاوازە بۆ کات دیاریکردنی کورتخایەن و تەنها بۆ نیشاندانی میکانیزمەکە بەکار هات؛ ماتریسی کۆڤاریانسیش لە قەیرانەکاندا دەگۆڕێت و پەیوەندی پشک و قەرزەکان لە ساڵانی ڕابردوودا بەرز بوونەتەوە.",
+      "بلاک-لیترمان هەڵەی بۆچوون ناهێڵێت، تەنها قەبارەی کاریگەرییەکەی کۆنتڕۆڵ دەکات. ئەم بابەتە فێرکارییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "گەڕانەوەی چاوەڕوانکراوی هاوسەنگیت پێش داخڵکردنی هەر بۆچوونێک حیساب کردووە؟",
+    "هەر بۆچوونێکت بە ژمارە، ئاسۆ و جۆر (ڕەها یان ڕێژەیی) نووسیوە؟",
+    "بۆ هەر بۆچوونێک ئاستی دڵنیایی (Ω) بە جیا دیاریت کردووە؟",
+    "کێشە بەدەستهاتووەکانت لەگەڵ کێشەکانی ئۆپتیمایزکردنی خاو بەراورد کردووە تا کاریگەری لەنگەری هاوسەنگی ببینرێت؟",
+    "شیکاری هەستیاری لەسەر τ و Ω ئەنجامت داوە؟"
+   ],
+   "mistakes": [
+    "داخڵکردنی ڕاستەوخۆی پێشبینی گەڕانەوە بۆ ناو ئۆپتیمایزەری تێکڕا-گۆڕاو و قبوڵکردنی پێگەی فرۆشتنی گەورە.",
+    "دڵنیایی زۆر بە بۆچوون بە هەڵبژاردنی Ω زۆر بچووک، کە مۆدێلەکە دەگەڕێنێتەوە بۆ هەمان ئۆپتیمایزکردنی خاو.",
+    "پشتگوێخستنی هەڵەی خەمڵاندن؛ توێژینەوەکان نیشانی دەدەن ئۆپتیمایزکردنی نموونەیی تەنانەت لە یاسای 1/N یش شکست دەهێنێت.",
+    "گریمانەی جێگیربوونی پەیوەندییەکان لە نێوان پشک، قەرز و زێڕ."
+   ],
+   "terms": [
+    [
+     "Reverse Optimization",
+     "دەرکێشانی گەڕانەوەی چاوەڕوانکراو کە کێشەکانی ئێستای بازاڕ ئۆپتیمایز دەکەن (Π = δΣw)."
+    ],
+    [
+     "Implied Equilibrium Returns",
+     "گەڕانەوەی چاوەڕوانکراوی هاوسەنگی؛ خاڵی دەستپێکی بێلایەنی مۆدێلەکە پێش داخڵکردنی بۆچوونەکان."
+    ],
+    [
+     "View Uncertainty (Ω)",
+     "گۆڕاوی هەڵەی هەر بۆچوونێک کە دیاری دەکات بۆچوونەکە بە چ توندییەک کێشەکان دەگۆڕێت."
+    ],
+    [
+     "Estimation Error",
+     "هەڵەی خەمڵاندنی تێکڕا و کۆڤاریانس کە ئۆپتیمایزکردنی خاو نائەستەقام دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2205,5 +2385,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:04:16+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:04:22+00:00"
+  }
  }
 }

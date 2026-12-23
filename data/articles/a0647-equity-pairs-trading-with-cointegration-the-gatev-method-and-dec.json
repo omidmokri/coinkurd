@@ -408,6 +408,176 @@
      "محدودیت‌های سرمایه و ریسک که مانع می‌شود آربیتراژگران قیمت‌گذاری نادرست را فوراً اصلاح کنند."
     ]
    ]
+  },
+  "en": {
+   "title": "Pairs Trading with Cointegration: The Gatev Method and the Erosion of Profitability Over Time",
+   "dek": "A theoretical and practical guide to pairs trading: the Gatev distance method, the Engle-Granger cointegration test, evidence of profitability decay, and a step-by-step calculation of distance, z-score, and costs using today's Meta and Alphabet data.",
+   "sections": [
+    {
+     "h": "Context: Extreme divergence within an industry and the retreat of leveraged capital",
+     "t": [
+      "In the site's data, Meta shares have risen 21.18% and Alphabet 6.42% over one month; both companies derive their revenue primarily from advertising. On a one-year horizon, Meta has grown 8.74% while Alphabet has declined 4.07%. The S&P 500 closed at 7349.16 and the Nasdaq 100 at 27897.92.",
+      "Simultaneously, in the week ending December 18, the technology sector rose 7.32% and consumer staples fell 2.10%; meanwhile, margin debt in US brokerage accounts decreased by $119.3 billion in two months as hedge funds retreated from AI stocks.",
+      "Such divergences are the primary fuel for pairs trading, a strategy that bets on the mean reversion of the spread between two similar stocks. However, the key question is why the profitability of this method has declined in recent decades."
+     ]
+    },
+    {
+     "h": "Concept: From the distance method to cointegration",
+     "t": [
+      "In the Gatev, Goetzmann, and Rouwenhorst method, stocks are paired based on the minimum distance between historical normalized prices. When the spread between two stocks deviates from the historical pattern, the more expensive stock is shorted and the cheaper one is bought until the spread closes. The portfolio is self-financing: the proceeds from the short sale fund the purchase of the other leg.",
+      "Cointegration provides a more rigorous statistical foundation. According to the Engle-Granger definition, two time series are cointegrated if each is stationary only after differencing, but a linear combination of them is stationary itself. In the two-step method, the equilibrium relationship and the hedge ratio are estimated first, and then the stationarity of the residuals is tested.",
+      "Practical difference: The distance method only measures historical similarity, whereas cointegration tests for the existence of an equilibrium anchor; however, neither guarantees that the relationship will hold in the future."
+     ]
+    },
+    {
+     "h": "Research evidence: Initial profitability and its erosion",
+     "t": [
+      "Using daily data from 1962 to 2002, Gatev et al. showed that a simple rule for self-financing pair portfolios yielded up to 11% annual excess return, and profits generally exceeded conservative transaction cost estimates; they interpreted this as temporary mispricing between close substitutes.",
+      "Do and Faff (2010) confirmed the continuous downward trend in pairs trading profitability but found that the strategy performs strongly during periods of prolonged volatility, including the Global Financial Crisis, and that alternative algorithms combined with other metrics increase profits for bank stocks by 22 bp per month.",
+      "Avellaneda and Lee also reported a mean Sharpe ratio of 1.44 after costs for statistical arbitrage based on principal component analysis, which reached 0.9 in 2003–2007. Shleifer and Vishny explain that real arbitrage requires capital and is risky, and may become inefficient in extreme conditions when prices are furthest from fundamental value."
+     ]
+    },
+    {
+     "h": "Analytical framework: Five filters for a reliable pair",
+     "t": [
+      "Economic co-industry: Two stocks must share a common source of revenue and risk; Do and Faff achieved improved profits by pairing based on industry homogeneity.",
+      "Test for residual stationarity in the formation period and repeat it in the trading period; past cointegration must be re-tested.",
+      "Entry and exit thresholds based on the standard deviation of the spread, not raw percentages.",
+      "Deduct transaction costs and stock borrowing fees for all four legs of the trade, i.e., opening and closing both stocks.",
+      "Crowding risk: When leveraged funds exit simultaneously, spreads widen instead of closing; the losses of the week of August 6, 2007, were accompanied by a reduction in market leverage and a sudden withdrawal of market-making capital."
+     ]
+    },
+    {
+     "h": "Example using today's data: The Meta and Alphabet spread",
+     "t": [
+      "Step 1, normalized distance: In one month, the return difference between Meta and Alphabet is 14.76 percentage points, and over one year it is 12.81 percentage points.",
+      "Step 2, z-score: Hypothetically, if the historical mean of this monthly spread is zero and its standard deviation is 5 percentage points, the z-score is 2.95; above the hypothetical threshold of 2, it signals a position entry in a simple rule.",
+      "Step 3, cost: With a hypothetical cost of 0.1% per leg, four legs cost 0.4%. If the hypothetical gross return per round is 1.5%, the net return is 1.1%, and costs consume 26.67% of gross profit.",
+      "Step 4, erosion scale: Gatev's up to 11% annual return is equivalent to about 0.92% per month; Do and Faff's 22 bp increase for bank stocks means 0.22% per month or about 2.64% per year. The Avellaneda and Lee Sharpe ratio also declined by 37.5%.",
+      "Step 5, interpretation: A high z-score in this example only indicates that the spread is unusual; if the cause is different fundamental news regarding the two companies, the relationship may have broken, and the spread may not close."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The greatest risk in pairs trading is the breakdown of the relationship, not daily volatility; the second risk is the simultaneous exit of leveraged capital, as seen in the $87.6 billion decline in November margin debt. Omid Dabbaghchi Mokri says: “Every profitable strategy has stretches when it seems completely useless; whoever abandons it in those stretches has paid the cost and missed the reward.”",
+      "Define time and price stop-loss limits for each pair, periodically re-test cointegration, and do not judge past profits without deducting stock borrowing and execution costs. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Select two stocks from the same industry with a common risk source.",
+    "Test residual stationarity in the formation period and re-test in the trading period.",
+    "Set entry thresholds based on the standard deviation of the spread.",
+    "Deduct the cost of all four legs of the trade and stock borrowing fees from the return.",
+    "Before entering, check for different fundamental news regarding the two companies.",
+    "Set a time-based stop-loss for a pair that does not close."
+   ],
+   "mistakes": [
+    "Equating high correlation with cointegration.",
+    "Relying on 1960s to 1980s returns without considering profit erosion.",
+    "Ignoring the risk of simultaneous exit by leveraged funds.",
+    "Assuming the hedge ratio is constant over time."
+   ],
+   "terms": [
+    [
+     "Pairs Trading",
+     "Buying the relatively cheap stock and short-selling the relatively expensive similar stock in the hope that the price spread will close."
+    ],
+    [
+     "Cointegration",
+     "A situation where non-stationary series have a stationary linear combination and move around a long-term equilibrium."
+    ],
+    [
+     "Limits to Arbitrage",
+     "Capital and risk constraints that prevent arbitrageurs from immediately correcting mispricing."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مامەڵەی جووتە پشکەکان لەگەڵ پێکەوەکۆبوونەوەدا: ڕێبازی Gatev و کەمبوونەوەی قازانج لە تێپەڕبوونی کاتدا",
+   "dek": "ڕێبەری تیۆری و کردەیی مامەڵەی جووتە پشکەکان: ڕێبازی مەودای Gatev، تاقیکردنەوەی پێکەوەکۆبوونەوەی ئینگڵ و گرەینجەر، بەڵگەکانی کەمبوونەوەی قازانج و ژماردنی مەودا بە هەنگاو، ئامارەی z و تێچوو لەسەر داتای ئەمڕۆی Meta و Alphabet.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: جیاوازییەکی توند لە ناو یەک پیشەسازیدا و پاشەکشەی سەرمایەی قەرزکراو",
+     "t": [
+      "لە داتای سایتەکەدا، پشکەکانی Meta لە ماوەی یەک مانگدا 21.18٪ و Alphabet 6.42٪ بەرز بوونەتەوە؛ دوو کۆمپانیا کە داهاتی هەردووکیان بە پلەی یەکەم لە ڕیکلامەوەیە. لە ئاسۆی یەک ساڵیشدا Meta 8.74٪ گەشەی کردووە و Alphabet 4.07٪ دابەزیوە. S&P 500 لەسەر 7349.16 و Nasdaq 100 لەسەر 27897.92 داخراون.",
+      "هاوکات لە هەفتەی کۆتاییهاتوو بە 18ی دیسەمبەر، کەرتی تەکنەلۆژیا 7.32٪ بەرز بووەوە و کاڵا سەرەکییەکانی بەکاربەر 2.10٪ دابەزی؛ و قەرزی کرێدیت لە هەژمارەکانی برۆکەری ئەمریکا لە دوو مانگدا 119.3 ملیار دۆلار کەم بووەوە، چونکە سندوقەکانی هەج (Hedge Funds) لە پشکەکانی زیرەکی دەستکرد پاشەکشەیان کرد.",
+      "ئەم جۆرە جیاوازییانە خۆراکی سەرەکیی مامەڵەی جووتە پشکەکانن (Pairs Trading)؛ ستراتیژێک کە لەسەر گەڕانەوەی مەودای نێوان دوو پشکی هاوشێوە بەستێن دەبەستێت. بەڵام پرسیاری سەرەکی ئەوەیە بۆچی قازانجی ئەم ڕێبازە لە دەیەکانی ڕابردوودا کەم بووەتەوە."
+     ]
+    },
+    {
+     "h": "چەمک: لە ڕێبازی مەوداوە بۆ پێکەوەکۆبوونەوە",
+     "t": [
+      "لە ڕێبازی گیتۆ، گۆتزمان و ڕۆوێنھۆرستدا، پشکەکان بەپێی کەمترین مەودای نێوان نرخە ئاساییکراوە مێژووییەکان جووت دەکرێن و کاتێک مەودای نێوان دوو پشکەکە لە نەخشی مێژوویی دوور کەوتەوە، پشکە گرانەکە دەفرۆشرێت و پشکە هەرزانەکە دەکڕدرێت تا مەوداکە دادەخرێت. سەبەتەکە خۆدابینکارە: پارەی فرۆشتنی کورت (Short Selling)، کڕینی لایەنەکەی تر دابین دەکات.",
+      "پێکەوەکۆبوونەوە (Cointegration) بنەمایەکی ئاماریی وردتر دەدات. بە پێناسەی ئینگڵ و گرەینجەر، دوو زنجیرەی کاتی پێکەوەکۆبوونەوەیان هەیە ئەگەر هەر یەکێکیان تەنها دوای جیاکاری (Differencing) ببێتە جێگیر، بەڵام تێکەڵەی هێڵییەکەیان خۆی جێگیر بێت. لە ڕێبازی دوو قۆناغیدا، سەرەتا پەیوەندی هاوسەنگی و کۆفیسیێنتی پۆشین خەمڵێندراو دەبێت و پاشان جێگیریی پاشماوەکان تاقی دەکرێتەوە.",
+      "جیاوازی کردەیی: ڕێبازی مەودا تەنها هاوشێوەیی ڕابردوو دەپێوێت، بەڵام پێکەوەکۆبوونەوە بوونی لەنگەرێکی هاوسەنگی تاقی دەکاتەوە؛ لەگەڵ ئەوەشدا هیچ کامیان گەرەنتی ناکات پەیوەندییەکە لە داهاتووشدا بەردەوام بێت."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: قازانجی سەرەتایی و داخورانی",
+     "t": [
+      "گیتۆ و هاوکارانی بە داتای ڕۆژانەی 1962 تا 2002 نیشانیان دا کە یاسایەکی سادە بۆ سەبەتە خۆدابینکارەکانی جووتە پشکەکان تا 11٪ قازانجی زیادەی ساڵانەی هەبووە و قازانجەکە بەزۆری لە خەمڵاندنە پارێزکارانەکانی تێچووی مامەڵە زیاتر بووە؛ لێکدانەوەی ئەوان نرخاندنی هەڵەی کاتی لە نێوان جێگرەوە نزیکەکاندا بووە.",
+      "دوو و فاف (2010) ڕەوتی دابەزینی بەردەوامی قازانجی مامەڵەی جووتە پشکەکانیان پشتڕاست کردەوە، بەڵام بۆیان دەرکەوت کە ستراتیژەکە لە ماوەکانی تلاطم (Volatility)ی درێژخایەندا، لەوانە قەیرانی دارایی جیهانی، ئەنجامی بەهێزی هەیە و ئەلگۆریتمە جێگرەوەکان لەگەڵ پێوەرەکانی تردا قازانج بۆ پشکە بانکییەکان 22 خاڵی بنەڕەتی لە مانگێکدا زیاد دەکات.",
+      "ئاوێلاندا و لی-ش بۆ ئاربیتراژی ئاماریی پشت بەستوو بە شیکاریی پێکهاتە سەرەکییەکان، ڕێژەی شارپی ناوەندی 1.44 دوای تێچوویان ڕاگەیاند کە لە 2003 تا 2007 گەیشتە 0.9. شلایفەر و ڤیشنی ڕوونی دەکەنەوە کە ئاربیتراژی ڕاستەقینە سەرمایەی دەوێت و پڕ مەترسییە و لەوانەیە لە بارودۆخی تونددا، کاتێک نرخەکان زۆرترین مەودایان لەگەڵ بەهای بنەڕەتیدا هەیە، کارامەیی نەمێنێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێنج پاڵێو بۆ جووتە پشکێکی متمانەپێکراو",
+     "t": [
+      "هاوپیشەسازیی ئابووری: دوو پشکەکە دەبێت سەرچاوەی داهات و مەترسی هاوبەشیان هەبێت؛ دوو و فاف باشتربوونی قازانجیان بە جووتکردن لەسەر بنەمای هاوشێوەیی پیشەسازی بەدەست هێنا.",
+      "تاقیکردنەوەی جێگیریی پاشماوە لە قۆناغی پێکهێناندا، و دووبارەکردنەوەی لە قۆناغی مامەڵەدا؛ پێکەوەکۆبوونەوەی ڕابردوو دەبێت دووبارە تاقی بکرێتەوە.",
+      "ئاستی چوونەژوورەوە و دەرچوون بەپێی لادانی پێوانەیی مەوداکە، نەک بەپێی ڕێژەی خاو.",
+      "تێچووی مامەڵە و قەرزی پشکەکان بۆ هەر چوار قاچی مامەڵەکە، واتە کردنەوە و داخستنی دوو پشکەکە، کەم بکەرەوە.",
+      "مەترسی قەرەباڵغی: کاتێک سندوقە قەرزکراوەکان پێکەوە دێنە دەرەوە، مەوداکان لە جیاتی داخستن، زیاتر دەکرێنەوە؛ زیانەکانی هەفتەی 6ی ئاب 2007 لەگەڵ کەمبوونەوەی قەرزی بازاڕ و دەرچوونی لەناکاوی سەرمایەی بازاڕسازی ڕوویدا."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: مەودای Meta و Alphabet",
+     "t": [
+      "هەنگاوی 1، مەودای ئاساییکراو: لە ماوەی یەک مانگدا، جیاوازی قازانجی Meta و Alphabet 14.76 خاڵی ڕێژەیی و لە یەک ساڵدا 12.81 خاڵی ڕێژەییە.",
+      "هەنگاوی 2، ئامارەی z: ئەگەر بە شێوەیەکی گریمانەیی ناوەندی مێژوویی ئەم مەودایە مانگانە سفر و لادانی پێوانەییەکەی 5 خاڵی ڕێژەیی بێت، z یەکسانە بە 2.95؛ بەرزتر لە ئاستی گریمانەیی 2 و لە یاسایەکی سادەدا، نیشانەی کردنەوەی پۆزیسیۆنە.",
+      "هەنگاوی 3، تێچوو: بە تێچووی گریمانەیی 0.1٪ بۆ هەر قاچێک، چوار قاچ 0.4٪ تێچووی هەیە. ئەگەر قازانجی ناخالیسی گریمانەیی هەر خولێک 1.5٪ بێت، قازانجی خالیس 1.1٪ دەبێت و تێچوو 26.67٪ی قازانجی ناخالیس دەبات.",
+      "هەنگاوی 4، پێوانەی داخوران: قازانجی تا 11٪ ساڵانەی گیتۆ هاوتایە لەگەڵ نزیکەی 0.92٪ لە مانگێکدا؛ زیادبوونی 22 خاڵی بنەڕەتیی دوو و فاف بۆ پشکە بانکییەکان واتە 0.22٪ لە مانگێکدا یان نزیکەی 2.64٪ لە ساڵێکدا. ڕێژەی شارپی ئاوێلاندا و لی-ش 37.5٪ کەم بووەوە.",
+      "هەنگاوی 5، لێکدانەوە: zی بەرز لەم نموونەیەدا تەنها نیشان دەدات مەوداکە نائاساییە؛ ئەگەر هۆکارەکەی هەواڵێکی بنەڕەتی جیاواز بێت دەربارەی دوو کۆمپانیاکە، پەیوەندییەکە لەوانەیە شکابێت و مەوداکە دانەخرێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "گەورەترین مەترسی مامەڵەی جووتە پشکەکان شکانی پەیوەندییەکەیە، نەک نوسانی ڕۆژانە؛ و دووەم مەترسی، دەرچوونی هاوکاتی سەرمایەی قەرزکراوە کە لە کەمبوونەوەی 87.6 ملیار دۆلاری قەرزی کرێدیتی نۆڤەمبەردا دەبینرێت. ئومێد دەباغچی مکری دەڵێت: «هەر ستراتیژییەکی قازانجبەخش ماوەی وای هەیە کە بە تەواوی بێسوود دەردەکەوێت؛ ئەوەی لە هەمان ماوەدا وازی لێ بهێنێت، تێچووەکەی داوە و پاداشتەکەی وەرنەگرتووە.»",
+      "بۆ هەر جووتێک سنووری زیانی کاتی و نرخی دیاری بکە، پێکەوەکۆبوونەوەکە بە شێوەی خولی دووبارە تاقی بکەرەوە و قازانجی ڕابردوو بەبێ لێدەرکردنی تێچووی قەرزی پشکەکان و جێبەجێکردنی مامەڵە هەڵمەسەنگێنە. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "دوو پشکەکە لە یەک پیشەسازی و بە سەرچاوەی مەترسی هاوبەش هەڵبژێرە.",
+    "جێگیریی پاشماوە لە قۆناغی پێکهێناندا تاقی بکەرەوە و لە قۆناغی مامەڵەدا دووبارە تاقی بکەرەوە.",
+    "ئاستی چوونەژوورەوە بەپێی لادانی پێوانەیی مەوداکە دیاری بکە.",
+    "تێچووی هەر چوار قاچی مامەڵەکە و قەرزی پشکەکان لە قازانجەکە کەم بکەرەوە.",
+    "پێش چوونەژوورەوە، هەواڵی بنەڕەتی جیاوازی دوو کۆمپانیاکە بپشکنە.",
+    "سنووری زیانی کاتی بۆ جووتێک کە دانەخرێت دیاری بکە."
+   ],
+   "mistakes": [
+    "بە یەک زانینی هاوکۆڕیی (Correlation) بەرز لەگەڵ پێکەوەکۆبوونەوە.",
+    "پشت بەستن بە قازانجەکانی دەیەی 1960 تا 1980 بەبێ لەبەرچاوگرتنی داخورانی قازانج.",
+    "پشتگوێخستنی مەترسی دەرچوونی هاوکاتی سندوقە قەرزکراوەکان.",
+    "جێگیر فرضکردنی کۆفیسیێنتی پۆشین لە درێژایی کاتدا."
+   ],
+   "terms": [
+    [
+     "Pairs Trading",
+     "کڕینی پشکێکی بەراورد بە هەرزان و فرۆشتنی کورت (Short Selling)ی پشکێکی هاوشێوەی بەراورد بە گران بە هیوای داخستنی مەودای نرخەکان."
+    ],
+    [
+     "Cointegration",
+     "بارودۆخێک کە زنجیرە نا جێگیرەکان تێکەڵەیەکی هێڵیی جێگیریان هەیە و بە دەوری هاوسەنگییەکی درێژخایەندا دەجووڵێن."
+    ],
+    [
+     "Limits to Arbitrage",
+     "سنووردارکردنەکانی سەرمایە و مەترسی کە ڕێگری دەکات ئاربیتراژکاران نرخاندنی هەڵە بە خێرایی چاک بکەنەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2143,5 +2313,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:22+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:27+00:00"
+  }
  }
 }

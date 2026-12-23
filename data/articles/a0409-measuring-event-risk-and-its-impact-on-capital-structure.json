@@ -390,6 +390,184 @@
      "شدت نکول؛ احتمال نکول در واحد زمان به شرط بقا تا آن لحظه، که از اسپرد و نرخ بازیافت تقریب زده می‌شود."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring Event Risk and Its Impact on Capital Structure",
+   "dek": "An educational guide on quantifying Event Risk—the sudden jump in a company's credit quality—and tracking its impact on the cost of debt, equity value, and capital structure decisions, by calculating the implied probability of default step-by-step from Oracle's credit default swap spread as of December 2026.",
+   "sections": [
+    {
+     "h": "Context: Oracle's CDS spread doubles in three months",
+     "t": [
+      "Oracle's five-year credit default swap (CDS) spread has doubled from 200 to 400 basis points in three months. On December 4, 2026, this spread widened by 21.27 basis points in a single day to reach a record 384.87, and surpassed 400 a few days later; Oracle's stock fell between 7.8% and 9.4% around that time. According to the same report, the CDS market reflects a five-year probability of default of approximately 30%.",
+      "The root of this jump lies in financing decisions: Oracle's free cash flow in the last quarter was negative 24.4 billion USD, much deeper than the negative 14.5 billion USD estimate. Capital expenditures, primarily for data centers, reached 30.8 billion USD in the same quarter; this means asset growth is effectively being financed by external sources.",
+      "This event is occurring in a fragile credit market: the US high-yield bond spread has widened by 71 basis points since late October to reach 385, and the investment-grade bond spread has risen by 15 basis points to reach 101. However, the S&P 500 rose 5.22% in the week ending December 21, the 10-year Treasury yield was 5.02%, and the VIX index was recorded at 17.0 on the same day; this means event risk is currently being priced at the company level, not across the entire stock market."
+     ]
+    },
+    {
+     "h": "Concept: Event risk, the jump that continuous models miss",
+     "t": [
+      "Event risk refers to the probability of a sudden and discrete change in credit quality or company value: leveraged buyouts, debt-financed share repurchases, massive debt-financed investment programs, credit rating downgrades, or regulatory shocks. Its key characteristic is that it shifts the distribution of spread changes from a continuous state to a \"jump\" state; therefore, metrics that rely solely on daily volatility underestimate its magnitude.",
+      "The impact on capital structure operates through the wealth transfer channel: when a company increases leverage with new debt, the default risk of existing debt rises, and a portion of value is transferred from existing bondholders to shareholders. The market's response is to raise the spread on new debt and demand protective covenants such as a \"Poison Put\" (put option upon change of control).",
+      "“Leverage is easy to take and hard to give back; a click signs the contract, and the market settles it at the worst moment.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Bondholder losses, the value of protective covenants, and the common spread factor",
+     "t": [
+      "Crabbe (1991) in the Journal of Finance examined bondholder losses during the wave of leveraged restructurings in the 1980s: a portion of industrial investment-grade bonds associated with these restructurings had been downgraded to speculative grade by August 1989. In response, more than 40% of newly issued industrial investment-grade bonds were equipped with protective covenants, and these covenants initially reduced the issuers' interest costs by approximately 20 to 30 basis points.",
+      "Liu, Longstaff, and Pan (2003) in the Journal of Finance showed that major events often create sudden jumps in stock prices and volatility, and an investor facing event risk is less inclined to take leveraged positions or engage in short selling.",
+      "Collin-Dufresne, Goldstein, and Martin (2001) in the Journal of Finance found that variables that theoretically should explain credit spread changes have limited explanatory power, and a large portion of monthly changes is driven by a common factor resulting from local supply and demand shocks.",
+      "Elton et al. (2001) in the same journal showed that expected default explains only a small fraction of corporate bond spreads, and the remainder resembles equity risk premium factors; thus, converting a spread into a probability of default provides an upper bound for the actual probability."
+     ]
+    },
+    {
+     "h": "Analytical framework: Assessing event risk in four layers",
+     "t": [
+      "First layer, jump intensity: Measure the change in CDS or bond spreads in a short window around the event and compare it with the simultaneous change in the overall market credit index to isolate the company-specific share from the common factor share.",
+      "Second layer, implied probability: Construct the implied annual default rate by approximating the spread divided by one minus the recovery rate, and convert it into a multi-year cumulative probability.",
+      "Third layer, cash flow channel: Assess the free cash flow gap relative to expectations and the growth in capital expenditures; an event originating from within the balance sheet is usually visible in these figures before it appears in the spread.",
+      "Fourth layer, capital structure impact: Calculate the additional cost of new financing with the new spread and the value of protective covenants. In the current environment, new bonds are priced approximately 100 basis points higher than the debt being replaced, which increases the cost of the event on the debt-equity mix."
+     ]
+    },
+    {
+     "h": "Example using today's data: Implied probability of default and the cost of Oracle's leverage",
+     "t": [
+      "Step 1, jump intensity: The spread has reached 400 basis points from 200; the change is 400 - 200 = 200 basis points and the ratio is 400 ÷ 200 = 2 times. In the same period, the total high-yield bond spread has only widened by 71 basis points; therefore, 200 - 71 = 129 basis points of the jump can be approximately attributed to company-specific risk.",
+      "Step 2, implied default rate: With a hypothetical recovery rate of 40%, the annual default intensity is approximately 400 ÷ 100 ÷ (1 - 40 ÷ 100) = 6.67%. The annual survival probability is 1 - 6.67 ÷ 100 = 0.9333, and the five-year cumulative default probability becomes (1 - 0.9333 × 0.9333 × 0.9333 × 0.9333 × 0.9333) × 100 = 29.19%, which is consistent with the report's estimate of approximately 30%.",
+      "Step 3, cash flow channel: The free cash flow gap relative to expectation is -24.4 - (-14.5) = -9.9 billion USD, and capital expenditures have grown by (30.8 ÷ 18.6 - 1) × 100 = 65.59% compared to the previous year's 18.6 billion USD. These two figures indicate that the credit event originated from within the investment decision, not from an external shock.",
+      "Step 4, impact on capital structure: If the company issues new debt in the hypothetical amount of 10 billion USD with a spread 200 basis points higher, the additional interest cost is 10 × 200 ÷ 10000 = 0.2 billion USD per year. Conversely, if a protective covenant creates a saving in the range of the Crabbe estimate midpoint of 20 to 30 basis points, i.e., (20 + 30) ÷ 2 = 25 basis points, it is worth 10 × 25 ÷ 10000 × 1000 = 25 million USD per year (a hypothetical generalization from 1980s evidence).",
+      "Interpretation: The ratio of the additional leverage cost to the protective covenant value is 0.2 × 1000 ÷ 25 = 8 times; meaning that once the event has occurred, the market charges for it much more than the cost of contractual prevention."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The probability of default extracted from the spread is \"risk-neutral\" and includes risk and liquidity premiums; according to the evidence from Elton et al., do not consider it the actual probability of default.",
+      "The hypothetical recovery rate shifts the result; repeat the calculation with at least two recovery scenarios and report the resulting range.",
+      "Isolating the company-specific jump from the market common factor is approximate, because single-name CDS spreads and high-yield bond indices do not have the same maturity and composition. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have compared the company's spread change with the simultaneous change in the market credit index.",
+    "I have calculated the implied probability of default using at least two recovery rate assumptions.",
+    "I have examined the free cash flow gap relative to expectations and the growth in capital expenditures.",
+    "I have estimated the cost of new financing with the new spread at the capital structure level.",
+    "I have read the existing bond protective covenants, such as the put option upon change of control."
+   ],
+   "mistakes": [
+    "Measuring event risk using only historical volatility, while its nature is jump-based.",
+    "Equating the implied probability of default from the spread with the actual probability of default.",
+    "Ignoring the wealth transfer from existing bondholders to shareholders when increasing leverage.",
+    "Attributing the entire spread jump to the company without deducting the market credit common factor share."
+   ],
+   "terms": [
+    [
+     "Event Risk",
+     "The risk of a sudden and discrete change in credit quality or company value due to an event such as a leveraged restructuring or a rating downgrade."
+    ],
+    [
+     "Credit Default Swap (CDS)",
+     "A default insurance contract where the buyer pays a percentage of the insured amount annually as a spread."
+    ],
+    [
+     "Poison Put",
+     "A clause in a bond contract that allows the holder to return the bonds to the issuer in the event of a change of control or leveraged restructuring."
+    ],
+    [
+     "Hazard Rate",
+     "Default intensity; the probability of default per unit of time conditional on survival until that moment, which is approximated from the spread and the recovery rate."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی مەترسیی ڕووداو و کاریگەرییەکەی لەسەر پێکهاتەی سەرمایە",
+   "dek": "فێرکاریی چەندێتی‌کردنی مەترسیی ڕووداو (Event Risk)، واتە بازدانی لەناکاو لە کوالێتیی قەرزاریی کۆمپانیایەک، و بەدواداچوونی کاریگەرییەکەی لەسەر تێچووی قەرز، بەهای سەرمایەی خاوەن‌پشکەکان و بڕیارەکانی پێکهاتەی سەرمایە؛ بە هەژمارکردنی هەنگاو بە هەنگاوی ئەگەری نەدانی قەرز (Default) لە ڕێگەی سپری سووپی نەدانی قەرزی (CDS) کۆمپانیای Oracle لە کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "ژینگەی بابەت: دوو هێندەبوونی سپری CDS-ی Oracle لە ماوەی سێ مانگدا",
+     "t": [
+      "سپری سووپی نەدانی قەرزی (CDS) پێنج ساڵەی Oracle لە ماوەی سێ مانگدا لە 200 بۆ 400 خاڵی بنەڕەتی (bp) دوو هێندە بووە. لە 4ی کانوونی یەکەمی 2026 ئەم سپرە لە یەک ڕۆژدا 21.27 خاڵی بنەڕەتی فراوان بوو و گەیشتە ڕیکۆردی 384.87 و چەند ڕۆژێک دواتر لە 400 تێپەڕی؛ پشکەکانی Oracle لەو دەوروبەرەدا لە نێوان 7.8 بۆ 9.4 لەسەد دابەزی. بەپێی هەمان ڕاپۆرت، بازاڕی CDS ئەگەری نەدانی قەرزی پێنج ساڵە بە ڕێژەی نزیکەی 30 لەسەد نیشان دەدات.",
+      "ڕەگ و ڕیشەی ئەم بازدانە، بڕیارەکانی دابینکردنی داراییە: دراوی نەختی ئازادی Oracle لە وەرزی ڕابردوودا منفی 24.4 ملیار دۆلار بوو، کە زۆر قووڵتر بوو لە مەزەندەی منفی 14.5 ملیار دۆلار. خەرجییە سەرمایەییەکان، بەتایبەت بۆ سەنتەرەکانی داتا، لە هەمان وەرزدا گەیشتە 30.8 ملیار دۆلار؛ واتە گەشەی داراییەکان بە کردەوە بە سەرچاوەی دەرەکی دابین دەکرێت.",
+      "ئەم ڕووداوە لە بازاڕێکی قەرزاریی لاوازدا ڕوودەدات: سپری قەرزە پڕقازانجەکانی ئەمریکا لە کۆتاییەکانی تشرینی یەکەمەوە 71 خاڵی بنەڕەتی فراوان بووە و گەیشتووەتە 385 و سپری قەرزە پلە وەبەرهێنانییەکان 15 خاڵی بنەڕەتی بەرز بووەتەوە و گەیشتووەتە 101. لەگەڵ ئەوەشدا، S&P 500 لە هەفتەی کۆتایی 21ی کانوونی یەکەم 5.22 لەسەد بەرز بووەوە، قازانجی دە ساڵەی خەزێنە 5.02 لەسەد و پێنوێنی VIX لە هەمان ڕۆژدا 17.0 تۆمار کراوە؛ واتە مەترسیی ڕووداو ئێستا لە ئاستی کۆمپانیاکەدا نرخ بۆ دادەنرێت، نەک لە تەواوی بازاڕی پشکەکاندا."
+     ]
+    },
+    {
+     "h": "چەمک: مەترسیی ڕووداو، ئەو بازدانەی مۆدێلە بەردەوامەکان نایبینن",
+     "t": [
+      "مەترسیی ڕووداو بە ئەگەری گۆڕانکاریی لەناکاو و پچڕپچڕ لە کوالێتیی قەرزاری یان بەهای کۆمپانیا دەوترێت: کڕینی بە قەرز (Leveraged Buyout)، کڕینەوەی پشک بە قەرز، بەرنامەی وەبەرهێنانی زەبەلاح بە دابینکردنی دارایی لە ڕێگەی قەرز، دابەزینی پلەی متمانە یان شۆکی ڕێکخراوەیی. تایبەتمەندیی سەرەکیی ئەوەیە کە دابەشبوونی گۆڕانکارییەکانی سپر لە دۆخی بەردەوامەوە دەباتە دۆخی «بازدان»؛ بۆیە ئەو پێوەرانەی تەنها پشت بە گۆڕانکاریی ڕۆژانە دەبەستن، قەبارەکەی بە کەم دەخەمڵێنن.",
+      "کاریگەری لەسەر پێکهاتەی سەرمایە لە ڕێگەی کەناڵی گواستنەوەی سامانەوە کار دەکات: کاتێک کۆمپانیا بە قەرزی نوێ قەرزارییەکەی بەرز دەکاتەوە، مەترسیی نەدانی قەرزی پێشوو زیاد دەکات و بەشێک لە بەهاکە لە خاوەن قەرزە کۆنەکانەوە بۆ خاوەن پشکەکان دەگوازرێتەوە. کاردانەوەی بازاڕ، بەرزکردنەوەی سپری قەرزی نوێ و داواکردنی بەندە پارێزەرییەکانە وەک «مافی فرۆشتن لە کاتی گۆڕانی کۆنترۆڵدا» (Poison Put).",
+      "«لێڤەرێج ئاسان دەست دەکەوێت و قورس دەدرێتەوە؛ گرێبەستەکەی بە یەک کلیک دەبەسترێت و یەکلاکردنەوەکەی بازاڕ دەیکات، لە خراپترین ساتدا.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: زیانی خاوەن قەرزەکان، بەهای بەندە پارێزەرییەکان و هۆکاری هاوبەشی سپر",
+     "t": [
+      "کرب (1991) لە Journal of Finance زیانی خاوەن قەرزەکانی لە شەپۆلی دووبارە ڕێکخستنەوەی قەرزارییەکانی دەیەی 1980 لێکۆڵینەوە کرد: بەشێک لە قەرزە پلە وەبەرهێنانییە پیشەسازییەکانی پەیوەندیدار بەم ڕێکخستنەوانە تا ئابی 1989 بۆ پلەی سفتەبازانە دابەزی بوون. لە کاردانەوەدا، زیاتر لە 40 لەسەدی قەرزە پلە وەبەرهێنانییە پیشەسازییە تازە بڵاوکراوەکان بە بەندی پارێزەری ئامادە کران و ئەم بەندانە لە سەرەتادا تێچووی سوودی قەرزدەرانیان نزیکەی 20 بۆ 30 خاڵی بنەڕەتی کەم کردەوە.",
+      "لیو، لانگستاف و پێن (2003) لە Journal of Finance نیشانیان دا ڕووداوە گەورەکان زۆرجار بازدانی لەناکاو لە نرخی پشک و گۆڕانکارییەکان دروست دەکەن و ئەو وەبەرهێنەرەی ڕووبەڕووی مەترسیی ڕووداو دەبێتەوە، ئارەزووی کەمتری هەیە بۆ گرتنی پێگەی قەرزاری یان فرۆشتنی بە قەرز (Short Selling).",
+      "کالین‌دوفرن، گلدستاین و مارتین (2001) لە Journal of Finance بۆیان دەرکەوت ئەو گۆڕانکارانەی لە ڕووی تیۆرییەوە دەبێت گۆڕانی سپری قەرزاری ڕوون بکەنەوە، هێزی ڕوونکردنەوەی سنوورداریان هەیە و بەشێکی گەورەی گۆڕانکارییە مانگانەکان هۆکارێکی هاوبەش کە لە شۆکەکانی دابینکردن و داواکاریی ناوخۆییەوە سەرچاوە دەگرێت، ئاراستەی دەکات.",
+      "ئەلتۆن و هاوکاران (2001) لە هەمان گۆڤاردا نیشانیان دا نەدانی قەرزی چاوەڕوانکراو تەنها بەشێکی بچووکی سپری قەرزە کۆمپانیاکان ڕوون دەکاتەوە و پاشماوەکەی بە هۆکارەکانی قازانجی مەترسیی پشکەکان دەچێت؛ کەواتە گۆڕینی سپر بۆ ئەگەری نەدانی قەرز، سنووری سەرەوەی ئەگەری ڕاستەقینە دەدات."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێوانەکردنی مەترسیی ڕووداو لە چوار چیندا",
+     "t": [
+      "چینی یەکەم، توندیی بازدان: گۆڕانی سپری CDS یان قەرزەکان لە پەنجەرەی کورتدا لە دەوری ڕووداوەکە بپێوە و بەراوردی بکە لەگەڵ گۆڕانی هاوکاتی پێنوێنی قەرزاریی تەواوی بازاڕدا تا پشکی تایبەتی کۆمپانیا لە پشکی هۆکاری هاوبەش جیا بکرێتەوە.",
+      "چینی دووەم، ئەگەری ناڕاستەوخۆ: ڕێژەی ساڵانەی نەدانی قەرزی ناڕاستەوخۆ بە نزیککردنەوەی سپر دابەشکردن بەسەر یەک کەمکردنی ڕێژەی گەڕانەوە دروست بکە و بیگۆڕە بۆ ئەگەری کۆکراوەی چەند ساڵە.",
+      "چینی سێیەم، کەناڵی دراوی نەخت: کەلێنی دراوی نەختی ئازاد لەگەڵ چاوەڕوانییەکان و گەشەی خەرجییە سەرمایەییەکان بپێوە؛ ڕووداوێک کە لە ناوەوەی هاوسەنگیی داراییەوە دێت، بەزۆری پێش سپر لەم ژمارانەدا دەبینرێت.",
+      "چینی چوارەم، کاریگەریی پێکهاتەی سەرمایە: تێچووی زیادەی دابینکردنی دارایی نوێ بە سپری نوێ و بەهای بەندە پارێزەرییەکان هەژمار بکە. لە ژینگەی ئێستادا، قەرزە تازەکان نزیکەی 100 خاڵی بنەڕەتی بەرزتر لە قەرزی لە حاڵی جێگرەوەدا نرخ بۆ دادەنرێت و هەر ئەمەش، تێچووی ڕووداوەکە لەسەر تێکەڵەی قەرز و پشک گەورەتر دەکات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ئەگەری نەدانی قەرزی ناڕاستەوخۆ و تێچووی قەرزاریی Oracle",
+     "t": [
+      "هەنگاوی 1، توندیی بازدان: سپر لە 200 بۆ 400 خاڵی بنەڕەتی گەیشتووە؛ گۆڕانی 400 − 200 = 200 خاڵی بنەڕەتی و ڕێژەی 400 ÷ 200 = 2 هێندەیە. لە هەمان ماوەدا، سپری تەواوی قەرزە پڕقازانجەکان تەنها 71 خاڵی بنەڕەتی فراوان بووە؛ کەواتە 200 − 71 = 129 خاڵی بنەڕەتی لە بازدانەکە دەتوانرێت بە شێوەیەکی نزیکەیی بۆ مەترسیی تایبەتی کۆمپانیا دابنرێت.",
+      "هەنگاوی 2، ڕێژەی نەدانی قەرزی ناڕاستەوخۆ: بە ڕێژەی گەڕانەوەی گریمانەیی 40 لەسەد، توندیی نەدانی قەرزی ساڵانە نزیکەی 400 ÷ 100 ÷ (1 − 40 ÷ 100) = 6.67 لەسەد دەبێت. ئەگەری مانەوەی ساڵانە 1 − 6.67 ÷ 100 = 0.9333 و ئەگەری نەدانی قەرزی کۆکراوەی پێنج ساڵە (1 − 0.9333 × 0.9333 × 0.9333 × 0.9333 × 0.9333) × 100 = 29.19 لەسەد دەبێت کە لەگەڵ مەزەندەی نزیکەی 30 لەسەدی ڕاپۆرتەکەدا دەگونجێت.",
+      "هەنگاوی 3، کەناڵی دراوی نەخت: کەلێنی دراوی نەختی ئازاد لەگەڵ چاوەڕوانییەکان یەکسانە بە −24.4 − (−14.5) = −9.9 ملیار دۆلار و خەرجییە سەرمایەییەکان بەراورد بە 18.6 ملیار دۆلاری ساڵی پێشوو (30.8 ÷ 18.6 − 1) × 100 = 65.59 لەسەد گەشەی کردووە. ئەم دوو ژمارەیە نیشانی دەدەن ڕووداوی قەرزاری لە ناو بڕیاری وەبەرهێنانەوە هاتووە، نەک لە شۆکی دەرەکییەوە.",
+      "هەنگاوی 4، کاریگەری لەسەر پێکهاتەی سەرمایە: ئەگەر کۆمپانیا قەرزێکی نوێ بە بڕی گریمانەیی 10 ملیار دۆلار بە سپرێکی 200 خاڵی بنەڕەتی بەرزتر بڵاو بکاتەوە، تێچووی سوودی زیادە 10 × 200 ÷ 10000 = 0.2 ملیار دۆلار لە ساڵێکدایە. لە بەرامبەردا، ئەگەر بەندێکی پارێزەری سوودێکی لە ئاستی ناوەندی 20 بۆ 30 خاڵی بنەڕەتیی مەزەندەی کرب، واتە (20 + 30) ÷ 2 = 25 خاڵی بنەڕەتی دروست بکات، لەسەر هەمان بڕی 10 × 25 ÷ 10000 × 1000 = 25 ملیۆن دۆلار لە ساڵێکدا بەهای هەیە (گشتاندنی گریمانەیی لە بەڵگەکانی دەیەی 1980).",
+      "لێکدانەوە: ڕێژەی تێچووی زیادەی قەرزاری بە بەهای بەندی پارێزەری 0.2 × 1000 ÷ 25 = 8 هێندەیە؛ واتە کاتێک ڕووداوەکە ڕوویداوە، بازاڕ باجەکەی زۆر زیاتر لە تێچووی پێشگیریکردنی گرێبەستی وەردەگرێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "ئەگەری نەدانی قەرز کە لە سپر دەردەهێنرێت «مەترسی-بێلایەن»ە و قازانجی مەترسی و شلێتی (Liquidity)یشی تێدایە؛ بەپێی بەڵگەکانی ئەلتۆن و هاوکاران، بە ئەگەری ڕاستەقینەی نەدانی قەرزی مەزانە.",
+      "ڕێژەی گەڕانەوەی گریمانەیی ئەنجامەکە دەگۆڕێت؛ هەژمارکردنەکە بەلایەنی کەمەوە بە دوو سیناریۆی گەڕانەوە دووبارە بکەرەوە و مەودای بەدەستهاتوو ڕاپۆرت بکە.",
+      "جیاکردنەوەی بازدانی تایبەتی کۆمپانیا لە هۆکاری هاوبەشی بازاڕ نزیکەییە، چونکە سپری CDS-ی تاک-ناو و پێنوێنی قەرزە پڕقازانجەکان ماوە و تێکەڵەی یەکسانیان نییە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "گۆڕانی سپری کۆمپانیاکەم بە گۆڕانی هاوکاتی پێنوێنی قەرزاریی بازاڕ بەراورد کردووە.",
+    "ئەگەری نەدانی قەرزی ناڕاستەوخۆم بە بەلایەنی کەمەوە دوو گریمانەی ڕێژەی گەڕانەوە هەژمار کردووە.",
+    "کەلێنی دراوی نەختی ئازاد لەگەڵ چاوەڕوانییەکان و گەشەی خەرجییە سەرمایەییەکانم لێکۆڵینەوە کردووە.",
+    "تێچووی دابینکردنی دارایی نوێ بە سپری نوێ لە ئاستی پێکهاتەی سەرمایەدا مەزەندە کردووە.",
+    "بەندە پارێزەرییەکانی قەرزە هەبووەکان، وەک مافی فرۆشتن لە کاتی گۆڕانی کۆنترۆڵدا، خوێندوومەتەوە."
+   ],
+   "mistakes": [
+    "پێوانەکردنی مەترسیی ڕووداو تەنها بە گۆڕانکاریی مێژوویی، لە کاتێکدا سروشتەکەی بازدانییە.",
+    "بە یەک زانینی ئەگەری نەدانی قەرزی ناڕاستەوخۆ لە سپر لەگەڵ ئەگەری ڕاستەقینەی نەدانی قەرز.",
+    "پشتگوێخستنی گواستنەوەی سامان لە خاوەن قەرزە هەبووەکانەوە بۆ خاوەن پشکەکان لە کاتی بەرزکردنەوەی قەرزاری.",
+    "پاڵدانی تەواوی بازدانی سپر بۆ کۆمپانیا بەبێ کەمکردنی پشکی هۆکاری هاوبەشی بازاڕی قەرزاری."
+   ],
+   "terms": [
+    [
+     "Event Risk",
+     "مەترسیی گۆڕانی لەناکاو و پچڕپچڕ لە کوالێتیی قەرزاری یان بەهای کۆمپانیا بەهۆی ڕووداوێک وەک دووبارە ڕێکخستنەوەی قەرزاری یان دابەزینی پلەی متمانە."
+    ],
+    [
+     "Credit Default Swap (CDS)",
+     "گرێبەستی بیمەی نەدانی قەرز کە کڕیارەکەی ساڵانە ڕێژەیەک لە بڕی بیمەکراو وەک سپر دەدات."
+    ],
+    [
+     "Poison Put",
+     "بەندێک لە گرێبەستی قەرزدا کە ڕێگە بە خاوەنەکەی دەدات لە کاتی گۆڕانی کۆنترۆڵ یان دووبارە ڕێکخستنەوەی قەرزاری، قەرزەکان بۆ قەرزدەر بگەڕێنێتەوە."
+    ],
+    [
+     "Hazard Rate",
+     "توندیی نەدانی قەرز؛ ئەگەری نەدانی قەرز لە یەکەی کاتدا بە مەرجی مانەوە تا ئەو ساتە، کە لە سپر و ڕێژەی گەڕانەوە نزیک دەکرێتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2108,5 +2286,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:54+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:16:00+00:00"
+  }
  }
 }

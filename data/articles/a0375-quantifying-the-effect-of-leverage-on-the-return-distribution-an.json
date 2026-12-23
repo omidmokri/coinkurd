@@ -481,6 +481,190 @@
      "اندازهٔ موقعیتی کوچک‌تر از اندازهٔ کلی که رشد را با امنیت بیشتر معاوضه می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the impact of leverage on return distribution and fat tails",
+   "dek": "An educational guide on quantifying how leverage scales mean and standard deviation, shifts the account liquidation threshold into the distribution tail, and erodes compounded growth via realized variance; calculated using today's Bitcoin and S&P 500 data.",
+   "sections": [
+    {
+     "h": "Context: Historical leverage deleveraging and its subsequent resurgence",
+     "t": [
+      "According to a Cointribune report, approximately 9.97 billion USD in Bitcoin long positions have been liquidated since the beginning of Q4 2026; a figure more than triple the 3.09 billion USD in Q3. However, Open Interest has increased by 9 percent following the latest crash, meaning the market has re-leveraged after the purge.",
+      "Crypto Briefing reports that the estimated leverage ratio (traders' borrowed debt relative to exchange reserves) reached 0.281 on December 3, the highest level since November 2022, before declining to 0.259 by December 8.",
+      "In the US stock market, according to Wolf Street based on FINRA data, margin debt decreased by 88 billion USD, or 6.1 percent, in November to reach 1.36 trillion USD, following a peak of 1.50 trillion USD in June 2026.",
+      "Simultaneously, Bitcoin closed at 48033.77 on December 22 with a daily gain of 6.63 percent, while its one-month change is -21.6 percent. Such volatility is precisely where the impact of leverage on return distribution must be viewed numerically, not intuitively."
+     ]
+    },
+    {
+     "h": "Concept: Leverage does not change the shape of the distribution, it changes the location of the liquidation threshold",
+     "t": [
+      "For a single period, the return of a leveraged position is approximately equal to L multiplied by the asset return (before financing costs). Thus, both the mean and standard deviation are scaled by L, but skewness and kurtosis, which are dimensionless ratios, remain unchanged. What changes is the location of the liquidation boundary: collateral is fully depleted when the adverse move reaches 1/L; with 10x leverage, a 10 percent move, and with 60x leverage, a move of approximately 1.67 percent.",
+      "Therefore, as L increases, the risk question shifts from the \"center of the distribution\" to the \"probability of the left tail exceeding 1/L.\" It is at this point that fat tails become significant: Cont introduced a set of \"Stylized Facts\" of asset returns in 2001, and a 2024 review of his 11 facts found definitive evidence for eight of them.",
+      "In a multi-period horizon, a second effect appears. Avellaneda and Zhang show that the value of an instrument with a beta coefficient follows the relation Lt/L0 = (St/S0)^β · exp{((1−β)r − f)t + ((β−β²)/2)∫σ² ds}; for β greater than one, the variance coefficient is negative, and the holder is exposed to negative realized variance. This means the cost of volatility grows with the square of the leverage, not with leverage itself."
+     ]
+    },
+    {
+     "h": "Research evidence: From leveraged ETFs to Bitcoin futures liquidations",
+     "t": [
+      "Cheng and Madhavan in the Journal of Investment Management provide a simple example: if the index falls 10 percent on the first day, a 2x fund reaches 80 USD, and with a 10 percent gain the next day, it only returns to 96 USD. In their view, if volatility is high enough, the median investor faces value erosion in the long run.",
+      "Avellaneda and Zhang showed in 2008 data that most leveraged ETFs lagged behind the corresponding static strategy; the same consequence of the negative variance coefficient.",
+      "The research \"Liquidation, Leverage and Optimal Margin in Bitcoin Futures Markets,\" using Generalized Extreme Value (GEV) theory, shows that daily forced liquidations relative to open interest on BitMEX averaged 3.51 percent for longs and 1.89 percent for shorts; liquidated traders had an average leverage of 60x, and to bring the daily probability of a margin call to 1 percent, collateral must be 33 percent (3x leverage) for longs and 20 percent (5x leverage) for shorts. The authors specify that the assumption of normally distributed returns significantly underestimates the optimal margin.",
+      "MacLean, Thorp, and Ziemba, in their review of the Kelly criterion, conclude that exceeding the Kelly size both increases risk and reduces long-term growth, and because the calculation of E log is highly sensitive to estimation errors of the mean, the position size should be kept smaller."
+     ]
+    },
+    {
+     "h": "Analytical framework: Three numbers for every leverage level",
+     "t": [
+      "The first number is the actual distance to liquidation, which is less than 1/L due to the Maintenance Margin. The Bybit guide calculates the long liquidation price by subtracting the leverage share and dividing by (1 minus the maintenance margin rate).",
+      "The second number is the annual variance drag: (L−L²)/2 multiplied by σ². This term is always negative for L greater than one and grows with the square of the leverage.",
+      "The third number is the tail probability of crossing the 1/L threshold. To estimate it, instead of a normal distribution, one should use Extreme Value Theory methods; this theory, according to Springer research, provides a solid foundation for modeling rare and extreme events, and the threshold method uses data more efficiently.",
+      "Finally, the expected compounded growth can be approximated by g(L) = Lμ − L²σ²/2, which is maximized at μ/σ²; but since μ is estimated with error, a fraction of this amount (Fractional Kelly) is more prudent.",
+      "“A liquidation cascade shows how the market turns one person's mistake into a thousand people's loss.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Example using today's data: Bitcoin, S&P 500, and VIX",
+     "t": [
+      "Step 1: Bitcoin gained 6.63 percent on December 22. On the collateral of a 10x leveraged position, this move is a 66.3 percent return (or loss for a short position), and with 20x leverage, it reaches 132.6 percent; meaning a 20x short position would have lost more than the entire collateral in one day.",
+      "Step 2: The one-month change is -21.6 percent. A static multiplication by 3x leverage gives -64.8 percent, and by 5x leverage, -108 percent; the latter implies total destruction before the end of the month, regardless of the path.",
+      "Step 3: Using the simplified Bybit formula for a long entry at 40000 with 50x leverage and a 0.5 percent maintenance margin rate (without additional collateral or fees), the liquidation price is 39396.98; meaning the actual distance is 1.51 percent, not the nominal 2 percent.",
+      "Step 4: The S&P 500 closed at 7349.16 on December 21, and the VIX was at 17.0. If we substitute the 17 percent implied volatility for the annual σ, σ is 0.17 and σ² is 0.0289. The variance drag for 2x leverage is -0.0289, or 2.89 percent per year, and for 3x leverage, -0.0867, or 8.67 percent per year; tripling the leverage increases the volatility cost by more than three times.",
+      "Step 5: With a hypothetical excess return of 0.06 per year, the expected compounded growth at 2x leverage is 0.0622 (6.22 percent) and at 4x leverage is only 0.0088 (0.88 percent); the theoretical optimal leverage is 2.08x. Doubling the leverage from 2 to 4 reduces growth by approximately seven times."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The assumption of normality underestimates the probability of crossing the 1/L threshold; Bitcoin futures research shows this assumption significantly underestimates the optimal margin.",
+      "Simple multiplication of the monthly change by L ignores the path; the actual return of a leveraged instrument depends on the realized variance of the path and lags behind the static product in a volatile market.",
+      "Implied volatility is not the same as realized volatility, and the volatility regime changes rapidly: the one-month change in VIX was -52.63 percent, so today's σ is no guarantee for the next month.",
+      "The 9.97 billion USD decrease in long positions in one quarter shows that liquidations occur in clusters and the distribution tail widens during times of stress. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the 1/L threshold after deducting the maintenance margin and fees.",
+    "Estimate the variance drag (L−L²)/2·σ² using both realized and implied volatility.",
+    "Assess tail probability using empirical distribution or Extreme Value Theory, not a normal distribution.",
+    "Take leverage as a fraction of μ/σ², because μ is estimated with error.",
+    "Check the total market leverage ratio and open interest before increasing personal leverage."
+   ],
+   "mistakes": [
+    "The misconception that leverage only magnifies returns and leaves the risk profile untouched.",
+    "Using daily standard deviation with a normal assumption to determine stop or liquidation distances.",
+    "Holding a leveraged instrument daily for months expecting a return equal to L multiplied by the index return.",
+    "Increasing leverage after a major purge under the assumption that the danger has passed."
+   ],
+   "terms": [
+    [
+     "Volatility Drag",
+     "Reduction in compounded growth caused by volatility; for an instrument with a beta coefficient, proportional to (β−β²)/2 multiplied by variance."
+    ],
+    [
+     "Heavy Tails",
+     "Tails wider than a normal distribution that increase the probability of large moves; from the stylized facts of asset returns."
+    ],
+    [
+     "Maintenance Margin",
+     "The minimum collateral below which the account triggers a position liquidation."
+    ],
+    [
+     "Fractional Kelly",
+     "A position size smaller than the Kelly size that trades off growth for greater security."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمکردنەوەی کاریگەریی قەرز (Leverage) لەسەر دابەشبوونی قازانج و کلکە قورسەکان",
+   "dek": "فێرکاریی کەمکردنەوەی ئەوەی کە چۆن قەرز تێکڕا و لادانی پێوانەیی دەپێوێت، سنووری لەناوچوونی هەژمار دەباتە سەر کلکی دابەشبوونەکە و گەشەی تێکەڵاو لە ڕێگەی گۆڕانکاریی بەدیهاتوو (Realized Variance) دەخورێنێت؛ بە ئەنجامدانی ژمێریاری لەسەر داتای ئەمڕۆی بیتکۆین و S&P 500.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بەتاڵبوونەوەی مێژوویی قەرز و گەڕانەوەی دووبارەی",
+     "t": [
+      "بەپێی ڕاپۆرتی Cointribune، لە سەرەتای چارەکی چوارەمی 2026 نزیکەی 9.97 ملیار دۆلار پۆزیشنی کڕین (Long) لە بیتکۆین لیکویید کراوە؛ ژمارەیەک کە زیاترە لە سێ هێندەی 3.09 ملیار دۆلاری چارەکی سێیەم. لەگەڵ ئەوەشدا، پۆزیشینە کراوەکان (Open Interest) دوای کۆتا دابەزین 9 لەسەد زیادی کردووە؛ واتە بازاڕ دوای پاکسازی، دیسان قەرزی وەرگرتووەتەوە.",
+      "Crypto Briefing ڕاپۆرت دەدات کە ڕێژەی قەرزی خەمڵێنراو (قەرزی بازرگانان بەراورد بە یەدەگی بۆرسەکان) لە 3ی کانوونی یەکەم گەیشتە 0.281 کە بەرزترین ئاست بوو لە تشرینی دووەمی 2022 و تا 8ی کانوونی یەکەم بۆ 0.259 دابەزی.",
+      "لە بازاڕی پشکی ئەمریکاشدا بەپێی ڕاپۆرتی Wolf Street لەسەر بنەمای داتای FINRA، قەرزی مارجین لە تشرینی دووەمدا 88 ملیار دۆلار، بەرامبەر بە 6.1 لەسەد، کەم بووەوە و گەیشتە 1.36 تریلیۆن دۆلار؛ دوای لوتکەیەک بە بڕی 1.50 تریلیۆن دۆلار لە حوزەیرانی 2026.",
+      "هاوکات، بیتکۆین لە 22ی کانوونی یەکەم بە گەشەی ڕۆژانەی 6.63 لەسەد لە 48033.77 داخرا، لە کاتێکدا گۆڕانکاریی مانگانەکەی -21.6 لەسەدە. ئەم جۆرە ناجێگیرییە بە وردی ئەو شوێنەیە کە کاریگەریی قەرز لەسەر دابەشبوونی قازانج دەبێت بە ژمارە ببینرێت، نەک بە هەست."
+     ]
+    },
+    {
+     "h": "چەمک: قەرز شێوەی دابەشبوون ناگۆڕێت، شوێنی سنووری لەناوچوون دەگۆڕێت",
+     "t": [
+      "بۆ ماوەیەکی دیاریکراو، قازانجی پۆزیشنی قەرزدار نزیکەی یەکسانە بە L لێکدانی قازانجی داراییەکە (پێش تێچووی دابینکردنی دارایی). کەواتە تێکڕا و لادانی پێوانەیی هەردووکیان L هێندە دەبن، بەڵام چەمانەوە (Skewness) و کشاوی (Kurtosis) کە ڕێژەی بێ پێوانەن گۆڕانیان بەسەردا نایەت. ئەوەی دەگۆڕێت شوێنی سنووری لەناوچوونە: بارمتە کاتێک بە تەواوی لەناو دەچێت کە جووڵەی پێچەوانە بگاتە 1/L؛ بە قەرزی 10 هێندە جووڵەی 10 لەسەدی و بە قەرزی 60 هێندە جووڵەی نزیکەی 1.67 لەسەدی.",
+      "کەواتە بە بەرزبوونەوەی L، پرسیاری مەترسی لە «ناوەندی دابەشبوون» دەگوازرێتەوە بۆ «ئەگەری کلکی چەپ زیاتر لە 1/L». لەم خاڵەدا کلکە قورسەکان گرنگی پەیدا دەکەن: Cont لە ساڵی 2001 کۆمەڵێک «ڕاستییە دیارەکان» (Stylized Facts)-ی قازانجی داراییەکانی ناساند و پێداچوونەوەی ساڵی 2024 بۆ 11 ڕاستییەکەی، بۆ هەشت دانەیان بەڵگەی یەکلاکەرەوەی دۆزییەوە.",
+      "لە ئاسۆی چەند خولیدا، کاریگەرییەکی دووەمیش دەردەکەوێت. Avellaneda و Zhang نیشانی دەدەن بەهای ئامێرێک بە کۆنیشانی β لە پەیوەندیی Lt/L0 = (St/S0)^β · exp{((1−β)r − f)t + ((β−β²)/2)∫σ² ds} شوێن دەکەوێت؛ بۆ β گەورەتر لە یەک، کۆنیشانی گۆڕانکاری نەرێنییە و خاوەنەکەی ڕووبەڕووی نەرێنیی گۆڕانکاریی بەدیهاتوو دەبێتەوە. واتە تێچووی ناجێگیری بە دووجای قەرز گەشە دەکات، نەک بە خۆی."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: لە ETFە قەرزدارەکانەوە تا لیکوییدیشنی فیوچەرزی بیتکۆین",
+     "t": [
+      "Cheng و Madhavan لە Journal of Investment Management نموونەیەکی سادە دەهێننەوە: ئەگەر پێوەرەکە ڕۆژی یەکەم 10 لەسەد دابەزێت، سندوقی دوو هێندەیی دەگاتە بەهای 80 دۆلار و بە گەشەی 10 لەسەدی ڕۆژی دواتر تەنها دەگەڕێتەوە بۆ 96 دۆلار. بە واتای ئەوان، ئەگەر ناجێگیری بە ئەندازەی پێویست بەرز بێت، وەبەرهێنەری ناوەند لە درێژخایەندا ڕووبەڕووی داخورانی بەها دەبێتەوە.",
+      "Avellaneda و Zhang لە داتای ساڵی 2008 نیشانیان دا زۆربەی ETFە قەرزدارەکان لە ستراتیژیی جێگیری هاوتای خۆیان دواکەوتن؛ هەمان دەرەنجامی کۆنیشانی نەرێنیی گۆڕانکاری.",
+      "توێژینەوەی «Liquidation, Leverage and Optimal Margin in Bitcoin Futures Markets» بە تیۆریی بڕی سنووری گشتگیر (GEV) نیشانی دەدات لیکوییدیشنی زۆرەملێی ڕۆژانە بەراورد بە پۆزیشینە کراوەکان لە BitMEX بە تێکڕا 3.51 لەسەد بۆ کڕین و 1.89 لەسەد بۆ فرۆشتن بووە، بازرگانە لیکوییدکراوەکان بە تێکڕا قەرزی 60 هێندەیان هەبووە و بۆ گەیاندنی ئەگەری ڕۆژانەی کال مارجین بۆ 1 لەسەد، بارمتە دەبێت 33 لەسەد (قەرزی 3 هێندە) بۆ کڕین و 20 لەسەد (قەرزی 5 هێندە) بۆ فرۆشتن بێت. نووسەران جەخت دەکەنەوە گریمانەی ئاساییبوونی قازانج، بارمتەی گونجاو بە شێوەیەکی بەرچاو کەمتر لە ڕاستی مەزەندە دەکات.",
+      "MacLean، Thorp و Ziemba لە پێداچوونەوەی پێوەری گشتی (Kelly) دەگەنە ئەو ئەنجامەی کە تێپەڕین لە قەبارەی گشتی هەم مەترسی بەرز دەکاتەوە و هەم گەشەی درێژخایەن کەم دەکاتەوە، و چونکە ژمێریاریی E log بۆ هەڵەی مەزەندەکردنی تێکڕا زۆر هەستیارە، قەبارەی پۆزیشین دەبێت بچووکتر بگیرێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ ژمارە بۆ هەر ئاستێکی قەرز",
+     "t": [
+      "ژمارەی یەکەم، مەودای ڕاستەقینە تا لیکوییدیشنە کە بەهۆی بارمتەی پاراستن (Maintenance Margin) کەمترە لە 1/L. ڕێنمایی Bybit نرخی لیکوییدیشنی کڕین بە کەمکردنەوەی پشکی قەرز و دابەشکردن بەسەر (1 کەمکردنی ڕێژەی بارمتەی پاراستن) بەدەست دەهێنێت.",
+      "ژمارەی دووەم، کشاوی گۆڕانکاریی ساڵانەیە: (L−L²)/2 لێکدانی σ². ئەم دەستەواژەیە بۆ L گەورەتر لە یەک هەمیشە نەرێنییە و بە دووجای قەرز گەورە دەبێت.",
+      "ژمارەی سێیەم، ئەگەری کلکییە کە لە سنووری 1/L تێپەڕێت. بۆ مەزەندەکردنی لە جیاتی دابەشبوونی ئاسایی دەبێت لە ڕێگاکانی تیۆریی بڕی سنووری کەڵک وەربگیرێت؛ ئەم تیۆرییە بە واتای توێژینەوەی Springer بنەمایەکی پتەو بۆ مۆدێلکردنی ڕووداوە دەگمەن و سنوورییەکان دابین دەکات و ڕێگای سنوور لە داتا بە کارامەیی زیاتر کەڵک وەردەگرێت.",
+      "لە کۆتاییدا، گەشەی تێکەڵاوی چاوەڕوانکراو دەکرێت بە g(L) = Lμ − L²σ²/2 مەزەندە بکرێت کە لوتکەکەی لە μ/σ² دایە؛ بەڵام چونکە μ بە هەڵە مەزەندە دەکرێت، بەشێک لەم بڕە (Fractional Kelly) ژیرانەترە.",
+      "«زنجیرەی لیکویدەیشن پیشانی دەدات بازاڕ چۆن هەڵەی یەک کەس دەکاتە زیانی هەزار کەس.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: بیتکۆین، S&P 500 و VIX",
+     "t": [
+      "هەنگاوی 1: بیتکۆین لە 22ی کانوونی یەکەم 6.63 لەسەد گەشەی کرد. لەسەر بارمتەی پۆزیشینێک بە قەرزی 10 هێندە، ئەم جووڵەیە 66.3 لەسەد قازانجە (یان زیان بۆ پۆزیشنی فرۆشتن) و بە قەرزی 20 هێندە دەگاتە 132.6 لەسەد؛ واتە پۆزیشنی فرۆشتنی 20 هێندە لە ڕۆژێکدا زیاتر لە کۆی بارمتەکەی لەدەست دەدا.",
+      "هەنگاوی 2: گۆڕانکاریی مانگانە -21.6 لەسەدە. لێکدانی جێگیر لە قەرزی 3 هێندە دەکاتە -64.8 لەسەد و لە قەرزی 5 هێندە دەکاتە -108 لەسەد؛ ئەوەی دووەمیان واتە لەناوچوونی تەواو پێش کۆتایی مانگ، بەبێ ڕەچاوکردنی ڕێگاکە.",
+      "هەنگاوی 3: بە هاوکێشەی ئاسانکراوی Bybit بۆ چوونەژوورەوەی کڕین لە 40000 بە قەرزی 50 هێندە و ڕێژەی بارمتەی پاراستنی 0.5 لەسەد (بەبێ بارمتەی زیادە و کرێ)، نرخی لیکوییدیشن 39396.98ە؛ واتە مەودای ڕاستەقینە 1.51 لەسەدە، نەک 2 لەسەدی ناوی.",
+      "هەنگاوی 4: S&P 500 لە 21ی کانوونی یەکەم لە 7349.16 داخرا و VIX لە 17.0 بوو. ئەگەر ناجێگیریی تێگەیشتراو (Implied) 17 لەسەد جێگەی σ ساڵانە بگرینەوە، σ دەکاتە 0.17 و σ² دەکاتە 0.0289. کشاوی گۆڕانکاری بۆ قەرزی 2 هێندە دەکاتە -0.0289 واتە 2.89 لەسەد لە ساڵێکدا و بۆ قەرزی 3 هێندە دەکاتە -0.0867 واتە 8.67 لەسەد لە ساڵێکدا؛ سێ هێندەبوونی قەرز، تێچووی ناجێگیری زیاتر لە سێ هێندە دەکات.",
+      "هەنگاوی 5: بە قازانجی زیادەی خەمڵێنراوی 0.06 لە ساڵێکدا، گەشەی تێکەڵاوی چاوەڕوانکراو لە قەرزی 2 هێندە 0.0622 (6.22 لەسەد) و لە قەرزی 4 هێندە تەنها 0.0088 (0.88 لەسەد)ە؛ قەرزی گونجاوی تیۆری 2.08 هێندە بەدەست دێت. دوو هێندەکردنی قەرز لە 2 بۆ 4 گەشە نزیکەی حەوت هێندە بچووک دەکاتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "گریمانەی ئاساییبوون، ئەگەری تێپەڕین لە سنووری 1/L کەم مەزەندە دەکات؛ توێژینەوەی فیوچەرزی بیتکۆین نیشانی دەدات ئەم گریمانەیە بارمتەی گونجاو بە شێوەیەکی بەرچاو کەمتر لە ڕاستی نیشان دەدات.",
+      "لێکدانی سادەی گۆڕانکاریی مانگانە لە L ڕێگاکە پشتگوێ دەخات؛ قازانجی ڕاستەقینەی ئامێری قەرزدار بە گۆڕانکاریی بەدیهاتووی ڕێگاکە بەستراوەتەوە و لە بازاڕی پڕ ناجێگیریدا لە ئەنجامی لێکدانی جێگیر دوا دەکەوێت.",
+      "ناجێگیریی تێگەیشتراو هەمان ناجێگیریی بەدیهاتوو نییە و ڕژێمی ناجێگیری خێرا دەگۆڕێت: گۆڕانکاریی مانگانەی VIX بەرامبەر بە -52.63 لەسەد بووە، کەواتە σی ئەمڕۆ بۆ مانگی داهاتوو گەرەنتی نییە.",
+      "کەمبوونەوەی 9.97 ملیار دۆلاری پۆزیشینەکانی کڕین لە چارەکێکدا نیشانی دەدات لیکوییدیشنەکان بە کۆمەڵ ڕوو دەدەن و کلکی دابەشبوون لە کاتی گوشاردا پانتر دەبێت. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "سنووری 1/L دوای کەمکردنەوەی بارمتەی پاراستن و کرێ هەژمار بکە.",
+    "کشاوی گۆڕانکاری (L−L²)/2·σ² بە ناجێگیریی بەدیهاتوو و تێگەیشتراو هەردووکیان مەزەندە بکە.",
+    "ئەگەری کلک بە دابەشبوونی ئەزموونی یان تیۆریی بڕی سنووری بپێوە، نەک بە دابەشبوونی ئاسایی.",
+    "قەرز بەشێک لە μ/σ² وەربگرە، چونکە μ بە هەڵە مەزەندە دەکرێت.",
+    "ڕێژەی قەرزی کۆی بازاڕ و پۆزیشینە کراوەکان پێش بەرزکردنەوەی قەرزی کەسی بپشکنە."
+   ],
+   "mistakes": [
+    "ئەم تێڕوانینەی کە قەرز تەنها قازانج گەورە دەکات و شێوەی مەترسی بە دەستنەخراوی دەهێڵێتەوە.",
+    "بەکارهێنانی لادانی پێوانەیی ڕۆژانە بە گریمانەی ئاسایی بۆ دیاریکردنی مەودای ستۆپ یان لیکوییدیشن.",
+    "هێشتنەوەی ئامێری قەرزدار بە شێوەی ڕۆژانە بۆ چەند مانگ بە چاوەڕوانیی قازانجی یەکسان بە L لێکدانی قازانجی پێوەرەکە.",
+    "بەرزکردنەوەی قەرز دوای پاکسازییەکی گەورە بەو گومانەی کە مەترسی کۆتایی هاتووە."
+   ],
+   "terms": [
+    [
+     "Volatility Drag",
+     "کەمبوونەوەی گەشەی تێکەڵاو بەهۆی ناجێگیری؛ بۆ ئامێر بە کۆنیشانی β گونجاو لەگەڵ (β−β²)/2 لێکدانی گۆڕانکاری."
+    ],
+    [
+     "Heavy Tails",
+     "کلکگەلێک پانتر لە دابەشبوونی ئاسایی کە ئەگەری جووڵە گەورەکان زیاتر دەکەن؛ لە ڕاستییە دیارەکانی قازانجی داراییەکان."
+    ],
+    [
+     "Maintenance Margin",
+     "کەمترین بارمتە کە ئەگەر هەژمارەکە بۆ خوار ئەو بڕە دابەزێت، پۆزیشینەکە لیکویید دەبێت."
+    ],
+    [
+     "Fractional Kelly",
+     "قەبارەی پۆزیشینێک بچووکتر لە قەبارەی گشتی کە گەشە بە ئاسایشی زیاتر ئاڵوگۆڕ دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2233,5 +2417,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:06:31+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:06:39+00:00"
+  }
  }
 }

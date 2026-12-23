@@ -365,6 +365,172 @@
      "انتقال سیاست پولی از راه تغییر اسپرد سپرده و جریان سپرده‌ها در نظام بانکی."
     ]
    ]
+  },
+  "en": {
+   "title": "Bank Deposit Beta: Why Bank Profits Rise Initially with Rate Hikes and Then Compress",
+   "dek": "Understand how deposit beta operates with a lag and asymmetrically, why the net interest margin widens in the initial months of rate hikes and then compresses, and how these two phases can be quantified using today's data.",
+   "sections": [
+    {
+     "h": "Context: Three rate hikes since September and banks entering a bear market",
+     "t": [
+      "The Federal Reserve implemented its first rate hike in three years in September 2026 by a quarter of a percentage point. At the next meeting, as noted in the November 4 KBRA report, it added another 25 basis points, and on December 9, it raised the target range by 1/4 of a percentage point to 4 to 4-1/4 percent. The total of these three steps is 0.75 percentage points.",
+      "In the short term, these increases helped bank margins: the net interest margin (NIM) of U.S. insured banks rose by 7 basis points to 3.39 percent in the third quarter, although net income fell 5.9 percent to $84.8 billion. It was warned from the very first days that higher rates would increase the cost of deposits and compress the margin.",
+      "The stock market has reacted earlier than financial statements: the KBE fund closed down 13 percent over twelve consecutive sessions and is 21.8 percent below its 52-week high; the 10-year yield at 4.90 percent was only 0.18 percentage points higher than the 2-year yield. Now the 10-year yield is at 5.02 percent and the S&P 500 is at 7349.16."
+     ]
+    },
+    {
+     "h": "Concept: Deposit beta, adjustment lag, and the two phases of the margin",
+     "t": [
+      "Deposit Beta is the ratio of the change in the rate paid by a bank to depositors to the change in the policy rate. A beta of 0.30 means that for every 100 basis points of rate increase, only 30 basis points reach the depositor.",
+      "This beta is not constant over time. In the first phase, floating-rate assets are repriced quickly while the deposit rate remains almost constant, and the margin widens. In the second phase, competition, deposit outflows toward money market funds, and the rising cost of time deposits increase the cumulative beta, while a large portion of loans and securities remain at old fixed rates; the margin compresses.",
+      "“In times of inflation, debt can look profitable, until the day interest rates follow inflation and bring the real bill with them.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Deposit market power and natural balance sheet hedging",
+     "t": [
+      "Drechsler, Savov, and Schnabl (2017) showed that as interest rates rise, banks widen the deposit spread and deposits exit the banking system; this effect is stronger in more concentrated markets, and this same channel can explain the entire transmission of monetary policy from bank balance sheets.",
+      "The same researchers (2021), using data from January 1984 to December 2017, found that deposits account for more than 70 percent of bank liabilities, the average cost beta is 0.345 and the average income beta is 0.351, the annual standard deviation of NIM changes is only 0.15 percent, and the total NIM of banks has never moved outside the 2.2 to 3.8 percent range; a 100-basis-point shock reduces the net worth of banks by only 4.2 percent.",
+      "Neumark and Sharpe (1992) showed that banks in concentrated markets are slower to raise deposit rates and faster to lower them; that is, upward stickiness and downward flexibility are consequences of market concentration. This is the same mechanism that creates the first phase of margin widening.",
+      "English, Van den Heuvel, and Zakrajšek (2018) found that bank stock prices decrease significantly after an unexpected increase in the level or slope of the yield curve, and this reaction is larger for banks reliant on core deposits."
+     ]
+    },
+    {
+     "h": "Analytical framework: Tracking cumulative beta and NIM sensitivity",
+     "t": [
+      "Step one, measure the cumulative beta from the beginning of the cycle: change in the cost of interest-bearing deposits divided by the change in the policy rate. KBRA sample data shows that the cost of interest-bearing deposits had decreased by 40 basis points to 2.26 percent by the second quarter of 2026; meaning the new cycle started from a low level.",
+      "Step two, estimate the change in NIM using the simple relationship of \"share of repriced assets multiplied by rate change, minus the ratio of deposits to assets multiplied by deposit beta multiplied by rate change.\" Step three, repeat this calculation for two separate horizons: the first months and one to two years later.",
+      "Step four, examine the deposit structure: a high share of non-interest-bearing deposits and market concentration keep the beta low; large and institutional deposits have a higher beta. Step five, also consider the slope of the curve, as a flat curve limits the income from repricing long-term assets."
+     ]
+    },
+    {
+     "h": "Example using today's data: Initial beta and a hypothetical bank",
+     "t": [
+      "The national savings account rate in FDIC data rose from 0.37 percent in September to 0.39 percent in November; a 0.02 percentage point increase against two 0.25 percentage point increases up to that time. The initial beta of this index is 0.04.",
+      "Consider a hypothetical bank where 40 percent of its assets have a floating rate and deposits are 80 percent of its assets. In the first phase with a beta of 0.04, the NIM rises by about 0.276 percentage points; from the 3.39 percent level to about 3.67 percent.",
+      "In the second phase, assume the share of repriced assets reaches 60 percent and the deposit beta reaches 0.60 (both hypothetical). The increase in NIM relative to the start of the cycle reaches 0.09 percentage points; meaning 0.186 percentage points of the initial profit is clawed back and the NIM returns to about 3.48 percent.",
+      "For comparison, with the long-term betas of Drechsler et al., the net effect of a 0.75 percentage point rate increase on NIM is only 0.0045 percentage points; in the long run, for the average bank, the two phases almost cancel each other out."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The widening of NIM in the first quarters should not be generalized to the entire cycle; cumulative beta usually rises with a lag. The national savings rate is also an average of low-interest accounts, and the beta of time and institutional deposits is much higher.",
+      "A bank whose deposits exit quickly is forced to obtain more expensive funding; in that case, the assumption of natural balance sheet hedging fails and the bank's stock becomes more sensitive to unexpected rate increases.",
+      "This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have calculated the cumulative beta from the beginning of the rate hike cycle.",
+    "I have specified the share of floating-rate assets and the repricing time of the rest.",
+    "I have examined the deposit mix (non-interest-bearing, savings, time, institutional).",
+    "I have calculated the NIM effect separately for two short and long horizons.",
+    "I have incorporated the yield curve slope and the risk of deposit outflow into the analysis."
+   ],
+   "mistakes": [
+    "Using a constant beta for the entire rate cycle.",
+    "Generalizing the first-quarter margin widening to subsequent years.",
+    "Equating the national savings rate with the bank's actual cost of funding.",
+    "Ignoring the difference between large and regional banks in deposit structure."
+   ],
+   "terms": [
+    [
+     "Deposit Beta",
+     "The ratio of the change in the deposit rate to the change in the policy rate over a specific period."
+    ],
+    [
+     "Net Interest Margin",
+     "The difference between interest income and interest expense divided by interest-earning assets."
+    ],
+    [
+     "Deposits Channel",
+     "The transmission of monetary policy through changes in the deposit spread and deposit flows in the banking system."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "بەتای سپاردەی بانکەکان: بۆچی سوودی بانکی لەگەڵ بەرزبوونەوەی ڕێژە سەرەتا بەرز دەبێتەوە و پاشان پەستان دەخرێتە سەری",
+   "dek": "تێبگە لەوەی کە چۆن بەتای سپاردە بە دواکەوتن و بە شێوەیەکی نایەکسان کار دەکات، بۆچی جیاوازی سوودی پوختی بانکی لە مانگەکانی سەرەتای بەرزبوونەوەی ڕێژە فراوان دەبێت و پاشان پەستان دەخرێتە سەری و چۆن دەکرێت ئەم دوو قۆناغە بە داتاکانی ئەمڕۆ پێوانە بکرێن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: سێ بەرزبوونەوەی ڕێژە لە مانگی سێپتەمبەرەوە و ئەو بانکانەی کە چوونە ناو بازاڕی دابەزینەوە",
+     "t": [
+      "فیدراڵ ڕیزێڤ لە سێپتەمبەری 2026 یەکەم بەرزکردنەوەی ڕێژەی لە سێ ساڵدا بە بڕی یەک-چوارەمی یەکەیەک لە سەدا ئەنجامدا، لە کۆبوونەوەی داهاتوودا، کە ڕاپۆرتی 4ی نۆڤەمبەری KBRA ئاماژەی پێ دەکات، 25 خاڵی بنەڕەتی تری زیاد کرد و لە 9ی دیسەمبەردا مەودای ئامانجەکەی بە بەرزکردنەوەی 1/4 یەکەیەک لە سەدا گەیاندە 4 بۆ 4-1/4 لە سەدا. کۆی ئەم سێ هەنگاوە 0.75 یەکەیەک لە سەدایە.",
+      "لە کورتخایەندا، ئەم بەرزبوونەوانە یارمەتی جیاوازی سوودی بانکەکانی دا: جیاوازی سوودی پوختی بانکی (NIM)ی بانکە بیمەکراوەکانی ئەمریکا لە چارەکی سێیەمدا بە 7 خاڵی بنەڕەتی بەرزبووەوە بۆ 3.39 لە سەدا، هەرچەندە سوودی پوخت 5.9 لە سەدا دابەزی و گەیشتە 84.8 ملیار دۆلار. هەر لە ڕۆژانی سەرەتادا هۆشداری درا کە ڕێژەی بەرزتر تێچووی سپاردە بەرز دەکاتەوە و جیاوازییەکە پەست دەکات.",
+      "بازاڕی پشکەکان زووتر لە ڕاپۆرتە داراییەکان کاردانەوەی نیشان داوە: سندوقی KBE دوازدە دانیشتنی لەسەریەک بە دابەزینی 13 لە سەدا داخرا و بەراورد بە لوتکەی 52 هەفتەیی 21.8 لە سەدا نزمترە؛ قازانجی 10 ساڵە لە 4.90 لە سەدا تەنها 0.18 خاڵی بنەڕەتی لە قازانجی 2 ساڵە بەرزتر بوو. ئێستا قازانجی 10 ساڵە لەسەر 5.02 لە سەدایە و S&P 500 لەسەر 7349.16 جێگیرە."
+     ]
+    },
+    {
+     "h": "چەمک: بەتای سپاردە، دواکەوتنی ڕێکخستن و دوو قۆناغی جیاوازی سوود",
+     "t": [
+      "بەتای سپاردە (Deposit Beta) بریتییە لە ڕێژەی گۆڕانی ئەو ڕێژەیەی بانک دەیدات بە سپاردەکاران بەرامبەر بە گۆڕانی ڕێژەی سیاسەتی دراویی. بەتای 0.30 واتە لە هەر 100 خاڵێکی بنەڕەتی بەرزبوونەوەی ڕێژە، تەنها 30 خاڵی بنەڕەتی دەگاتە دەستی سپاردەکار.",
+      "ئەم بەتایە بە تێپەڕبوونی کات جێگیر نییە. لە قۆناغی یەکەمدا، داراییە خاوەن ڕێژەی گۆڕاو بە خێرایی نرخەکەیان دیاری دەکرێتەوە بەڵام ڕێژەی سپاردە نزیکەی جێگیر دەمێنێتەوە و جیاوازی سوود فراوان دەبێت. لە قۆناغی دووەمدا، کێبڕکێ، ڕۆیشتنی سپاردە بەرەو سندوقەکانی بازاڕی دراو و گرانبوونی سپاردە ماوەدارەکان، بەتای کۆکراوە بەرز دەکاتەوە، لە کاتێکدا بەشێکی زۆری قەرزەکان و بەڵگەنامە داراییەکان بە ڕێژەی جێگیر ماونەتەوە؛ جیاوازی سوود پەست دەبێت.",
+      "«لە سەردەمی هەڵئاوساندا، قەرز هەندێک جار قازانجبەخش دەردەکەوێت؛ تا ئەو ڕۆژەی ڕێژەی سوود بەدوای هەڵئاوساندا دێت و پسوولەی ڕاستەقینە لەگەڵ خۆی دەهێنێت.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: هێزی بازاڕی سپاردە و داپۆشینی سروشتی هاوسەنگی دارایی",
+     "t": [
+      "درێکسلەر، ساڤۆف و شنابڵ (2017) نیشانیان دا کە لەگەڵ بەرزبوونەوەی ڕێژەی سوود، بانکەکان جیاوازی سپاردە فراوان دەکەن و سپاردە لە سیستەمی بانکی دەردەچێت؛ ئەم کاریگەرییە لە بازاڕە چڕترەکاندا بەهێزترە و هەمان کەناڵ دەتوانێت تەواوی گواستنەوەی سیاسەتی دراویی لە هاوسەنگی دارایی بانکەکانەوە ڕوون بکاتەوە.",
+      "هەمان توێژەران (2021) بە داتای کانوونی دووەمی 1984 تا دیسەمبەری 2017 بۆیان دەرکەوت کە سپاردەکان زیاتر لە 70 لە سەدی قەرزەکانی بانکەکان پێکدەهێنن، بەتای تێکڕای تێچوو 0.345 و بەتای تێکڕای داهات 0.351ە، لادانی پێوانەیی ساڵانەی گۆڕانکارییەکانی NIM تەنها 0.15 لە سەدایە و NIMی گشتی بانکەکان هەرگیز لە مەودای 2.2 بۆ 3.8 لە سەدا دەرنەچووە؛ شۆکێکی 100 خاڵی بنەڕەتی تەنها 4.2 لە سەدی بەهای پوختی بانکەکان کەمدەکاتەوە.",
+      "نیومارک و شارپ (1992) نیشانیان دا کە بانکەکان لە بازاڕە چڕەکاندا لە بەرزکردنەوەی ڕێژەی سپاردە خاوترن و لە دابەزاندنیدا خێراترن؛ واتە پێوەنووسانی بەرەو سەرەوە و نەرمی بەرەو خوارەوە دەرەنجامی چڕیی بازاڕە. ئەمە هەمان ئەو میکانیزمەیە کە قۆناغی یەکەمی فراوانبوونی جیاوازی سوود دروست دەکات.",
+      "ئینگلش، ڤان دێن هیول و زاکارایشێک (2018) بۆیان دەرکەوت کە نرخی پشکەکانی بانکەکان دوای بەرزبوونەوەی چاوەڕواننەکراوی ئاست یان لاری چەماوەی قازانج بە شێوەیەکی بەرچاو دادەبەزێت و ئەم کاردانەوەیە بۆ ئەو بانکانەی پشت بە سپاردە سەرەکییەکان دەبەستن گەورەترە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: بەدواداچوونی بەتای کۆکراوە و هەستیاری NIM",
+     "t": [
+      "هەنگاوی یەکەم، بەتای کۆکراوە لە سەرەتای سووڕەکەوە بپێوە: گۆڕانی تێچووی سپاردە خاوەن سوودەکان دابەش بە گۆڕانی ڕێژەی سیاسەتی دراویی. داتای نموونەی KBRA نیشانی دەدات تێچووی سپاردە خاوەن سوودەکان تا چارەکی دووەمی 2026، 40 خاڵی بنەڕەتی دابەزیوە و گەیشتووەتە 2.26 لە سەدا؛ واتە سووڕی نوێ لە ئاستێکی نزمەوە دەستی پێکرد.",
+      "هەنگاوی دووەم، گۆڕانی NIM بە پەیوەندییە سادەکەی «پشکی دارایی نرخ دیاریکراو جارانی گۆڕانی ڕێژە، کەمکردنەوەی ڕێژەی سپاردە بۆ دارایی جارانی بەتای سپاردە جارانی گۆڕانی ڕێژە» مەزەندە بکە. هەنگاوی سێیەم، ئەم ژمێریارییە بۆ دوو ئاسۆی جیاواز، مانگەکانی سەرەتا و یەک تا دوو ساڵ دواتر، دووبارە بکەرەوە.",
+      "هەنگاوی چوارەم، پێکهاتەی سپاردەکان تاوتوێ بکە: پشکی بەرزی سپاردە بێ سوودەکان و چڕیی بازاڕ، بەتاکە نزم دەهێڵێتەوە؛ سپاردە گەورەکان و دامەزراوەییەکان بەتای بەرزتریان هەیە. هەنگاوی پێنجەم، لاری چەماوەکەش لەبەرچاو بگرە، چونکە چەماوەی تەخت داهاتی نرخ دیاریکردنی داراییە درێژخایەنەکان سنووردار دەکات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: بەتای سەرەتایی و بانکێکی گریمانەیی",
+     "t": [
+      "ڕێژەی نیشتمانی هەژماری پاشەکەوت لە داتای FDIC لە 0.37 لە سەدا لە سێپتەمبەر بۆ 0.39 لە سەدا لە نۆڤەمبەر بەرزبووەوە؛ بەرزبوونەوەیەکی 0.02 یەکەیەک لە سەدایی بەرامبەر بە دوو بەرزبوونەوەی 0.25 یەکەیەک لە سەدایی تا ئەو کاتە. بەتای سەرەتایی ئەم پێوەرە 0.04ە.",
+      "بانکێکی گریمانەیی لەبەرچاو بگرە کە 40 لە سەدی داراییەکانی ڕێژەی گۆڕاوی هەیە و سپاردەکان 80 لە سەدی داراییەکانی پێکدەهێنن. لە قۆناغی یەکەمدا بە بەتای 0.04، NIM نزیکەی 0.276 یەکەیەک لە سەدا بەرز دەبێتەوە؛ لە ئاستی 3.39 لە سەدا بۆ نزیکەی 3.67 لە سەدا.",
+      "لە قۆناغی دووەمدا گریمانە بکە پشکی دارایی نرخ دیاریکراو بگاتە 60 لە سەدا و بەتای سپاردە بگاتە 0.60 (هەردووکیان گریمانەیین). بەرزبوونەوەی NIM بەراورد بە سەرەتای سووڕەکە دەگاتە 0.09 یەکەیەک لە سەدا؛ واتە 0.186 یەکەیەک لە سەدا لە سوودی سەرەتایی وەردەگیرێتەوە و NIM دەگەڕێتەوە بۆ نزیکەی 3.48 لە سەدا.",
+      "بۆ بەراورد، بە بەتا درێژخایەنەکانی درێکسلەر و هاوکارانی، کاریگەری پوختی 0.75 یەکەیەک لە سەدا بەرزبوونەوەی ڕێژە لەسەر NIM تەنها 0.0045 یەکەیەک لە سەدایە؛ لە درێژخایەندا، بۆ بانکی تێکڕا، دوو قۆناغەکە نزیکەی یەکتر پوچەڵ دەکەنەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "فراوانبوونی NIM لە چارەکە سەرەتاییەکاندا نابێت بەسەر تەواوی سووڕەکەدا گشتگیر بکرێت؛ بەتای کۆکراوە بەزۆری بە دواکەوتنەوە بەرز دەبێتەوە. ڕێژەی نیشتمانی پاشەکەوتیش تێکڕایەکە لە هەژمارە کەم سوودەکان و بەتای سپاردە ماوەدار و دامەزراوەییەکان زۆر بەرزترە.",
+      "بانکێک کە سپاردەکانی بە خێرایی دەربچن ناچارە دابینکردنی دارایی گرانتر وەربگرێت؛ لەو حاڵەتەدا، گریمانەی داپۆشینی سروشتی هاوسەنگی دارایی لە کار دەکەوێت و پشکەکانی بانکەکە بەرامبەر بە بەرزبوونەوەی چاوەڕواننەکراوی ڕێژە هەستیارتر دەبن.",
+      "ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "بەتای کۆکراوەم لە سەرەتای سووڕی بەرزبوونەوەی ڕێژەوە ژماردووە.",
+    "پشکی داراییە خاوەن ڕێژە گۆڕاوەکان و کاتی نرخ دیاریکردنەوەی ئەوانی ترم دیاری کردووە.",
+    "پێکهاتەی سپاردە (بێ سوود، پاشەکەوت، ماوەدار، دامەزراوەیی)م تاوتوێ کردووە.",
+    "کاریگەری NIMم بۆ دوو ئاسۆی کورت و درێژ بە جیا ژماردووە.",
+    "لاری چەماوەی قازانج و مەترسی دەرچوونی سپاردەم لە شیکارییەکەدا جێگیر کردووە."
+   ],
+   "mistakes": [
+    "بەکارهێنانی بەتای جێگیر بۆ تەواوی سووڕی ڕێژەکان.",
+    "گشتگیرکردنی فراوانبوونی جیاوازی سوودی چارەکی یەکەم بۆ ساڵانی دواتر.",
+    "یەکخستنی ڕێژەی پاشەکەوتی نیشتمانی لەگەڵ تێچووی ڕاستەقینەی دابینکردنی دارایی بانک.",
+    "پشتگوێخستنی جیاوازی بانکە گەورەکان و هەرێمییەکان لە پێکهاتەی سپاردەدا."
+   ],
+   "terms": [
+    [
+     "Deposit Beta",
+     "ڕێژەی گۆڕانی ڕێژەی سپاردە بۆ گۆڕانی ڕێژەی سیاسەتی دراویی لە ماوەیەکی دیاریکراودا."
+    ],
+    [
+     "Net Interest Margin",
+     "جیاوازی داهاتی سوود و تێچووی سوود دابەش بە داراییە داهات بەخشەکان."
+    ],
+    [
+     "Deposits Channel",
+     "گواستنەوەی سیاسەتی دراویی لە ڕێگەی گۆڕانی جیاوازی سپاردە و ڕۆیشتنی سپاردەکان لە سیستەمی بانکیدا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1584,5 +1750,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:11+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:18+00:00"
+  }
  }
 }

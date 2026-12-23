@@ -419,6 +419,180 @@
      "فعال شدن زنجیره‌ای سفارش‌های توقف زیان که حرکت قیمت را شتاب می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "GBP/USD Asian Session Range Breakout: A Statistical Test Accounting for Transaction Costs",
+   "dek": "Learn how to statistically test the Asian session range breakout rule for the GBP/USD currency pair and why spread and slippage can render a significant gross result meaningless; includes a step-by-step calculation of the t-statistic before and after costs, and lessons from the Bank of England decision day volatility.",
+   "sections": [
+    {
+     "h": "Context: The 5-4 Bank of England Vote and the Volatile Pound Thursday",
+     "t": [
+      "On December 18, 2026, the Bank of England held interest rates at 4.00% with a 5-4 vote, while the market had priced in an 80% probability of a rate hike. Following the decision release at noon London time, GBP/USD fell from approximately 1.2800 to a daily low near 1.2714, but closed the day up by about 0.30%.",
+      "UK consumer inflation remained at 3.6% in November, above the Bank's 2% target. According to site data, GBP/USD closed at 1.2786 on December 22, with a one-month change of -2.2% and a one-year change of -5.18%, while the Dollar Index was at 106.16. The Bank of England decision day demonstrates that large moves in the Pound often occur after the Asian session and during London hours; the same assumption upon which the Asian range breakout rule is built."
+     ]
+    },
+    {
+     "h": "Concept: The Asian Range, Breakout, and Stop Order Logic",
+     "t": [
+      "The Asian session range is the high and low price during Tokyo trading hours, which for GBP/USD is typically less active than London. The Range Breakout rule states that if the price crosses the ceiling or floor of this range by a threshold distance during European hours, enter in the direction of the breakout; a version of the Opening Range Breakout strategy.",
+      "The microstructure justification for this rule has two foundations. First, intraday market activity and volatility follow a U-shaped pattern, rising with the opening of major centers. Second, stop-loss orders cluster near round levels and obvious boundaries, accelerating the move when triggered.",
+      "“An attractive narrative lowers the bar of scrutiny; the more beautiful the story, the harder you must ask its statistical questions.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Intraday Seasonality, Order Clustering, and Data Mining Bias",
+     "t": [
+      "Ito and Hashimoto (2006), using Electronic Broking Services data, confirmed the U-shaped pattern of activity and volatility for Tokyo and London participants and found a negative correlation between volatility and the bid-ask spread; meaning transaction costs are higher during low-activity hours.",
+      "Osler, in a New York Fed staff report, examined approximately 9,700 conditional orders involving the Dollar-Pound and showed that the largest cluster is at levels ending in 00, where on average about 8.7% of orders are placed. In subsequent research, she showed that when the rate reaches stop-order accumulation levels, the trend is unusually fast; an effect that is significant for a few hours but not for several days.",
+      "Holmberg et al. (2013) found that the ORB strategy has returns significantly greater than zero. However, Sullivan, Timmermann, and White (1999), using the Reality Check test, showed that selecting the best rule from hundreds of rules without adjusting for data mining yields misleading results; Harvey and Liu (2015) also showed that a fixed 50% haircut of the Sharpe ratio for ratios smaller than 0.4 is too lenient."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Designing a Fair Test",
+     "t": [
+      "Fix the definition before seeing the data: Asian session hours, breakout threshold, stop loss, target, and forced exit time. Every subsequent change is a new test and must be counted in the number of tests.",
+      "Include costs realistically: spread at the moment of entry, entry stop order slippage, and wider spreads during low-activity hours and at the moment of news release.",
+      "Report the t-statistic of the average profit per trade before and after costs and make the significance threshold stricter for the number of rules tested.",
+      "Analyze news days like central bank decisions separately; the move on December 18 was a policy surprise, not a structural range breakout."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: From the 86-pip news day to the net t-statistic",
+     "t": [
+      "Step 1, News move scale: The drop from 1.2800 to 1.2714 is 86 pips. If that day's Asian range was 40 pips (hypothetical), the news move was 2.15 times the range.",
+      "Step 2, Round-trip cost: With a hypothetical spread of 1.2 pips and hypothetical slippage of 0.5 pips, the cost per trade is 1.7 pips, equivalent to 4.25% of the 40-pip hypothetical range.",
+      "Step 3, Gross test: For a hypothetical sample of 250 trades with an average gross profit of 3.0 pips and a standard deviation of 20 pips, the standard error of the mean is 1.265 pips and the t-statistic is 2.37; above the critical value of 1.96 at the 5% level.",
+      "Step 4, Net test: Deducting 1.7 pips brings the average profit to 1.3 pips and the t-statistic to 1.03; it is no longer statistically significant. This means costs have absorbed 56.7% of the gross profit.",
+      "Step 5, In Dollars: With a hypothetical volume of 100,000 Pounds, each pip is worth 10 USD. In 250 trades, the total cost is 4250 USD and the estimated net profit is 3250 USD; a figure that is indistinguishable from zero with a statistic of 1.03."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Slippage in entry stop orders is highest exactly when price accelerates, because the breakout is accompanied by a wave of triggered stop orders; the test cost must reflect this.",
+      "The effect of stop orders is significant on an hourly horizon and not on a daily horizon; holding a breakout position into subsequent days changes the test assumption.",
+      "Optimizing thresholds and hours on the same data creates data mining bias; verify the result on an out-of-sample period and with real costs. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Fix the Asian session hours and entry/exit rules before testing.",
+    "Estimate spread and slippage separately and for different hours.",
+    "Report the t-statistic before and after costs.",
+    "Record the number of rules tested and adjust the significance threshold.",
+    "Examine central bank decision days and data releases separately."
+   ],
+   "mistakes": [
+    "Testing without costs and reporting gross profit as the final result.",
+    "Selecting a threshold that was best in the past and declaring it as a rule.",
+    "Generalizing a volatile news day to normal range breakout behavior.",
+    "Ignoring wider spreads during low-activity hours."
+   ],
+   "terms": [
+    [
+     "Opening Range Breakout",
+     "A strategy that enters a trade after the price crosses the ceiling or floor of a session's initial range by a specified threshold."
+    ],
+    [
+     "Data Snooping",
+     "Repeated use of a single dataset to select a rule, which increases the probability of a good random result."
+    ],
+    [
+     "Slippage",
+     "The difference between the actual execution price and the expected price when placing an order."
+    ],
+    [
+     "Stop-Loss Cascade",
+     "The chain reaction of triggered stop-loss orders that accelerates price movement."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شکستنی مەودای دانیشتنی ئاسیا لە GBP/USD: تاقیکردنەوەیەکی ئاماری بە لەبەرچاوگرتنی تێچووی مامەڵەکان",
+   "dek": "فێربن چۆن بنەمای شکاندنی مەودای دانیشتنی ئاسیا بۆ جووت دراوی GBP/USD بە شێوەیەکی ئاماری تاقیبکەنەوە و بۆچی سپرید و خلیسکانی نرخ (Slippage) دەتوانێت ئەنجامی ناخالسی مانادار بێمانا بکات؛ بە ئەژمارکردنی هەنگاو بە هەنگاوی ئامارەی t پێش و پاش تێچوو و وانەکانی گۆڕانکاریی ڕۆژی بڕیاری بانکی ئینگلتەرا.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دەنگدانی ٥ بە ٤ی بانکی ئینگلتەرا و پێنجشەممەی پڕ لە گۆڕانکاریی پاوەند",
+     "t": [
+      "بانکی ئینگلتەرا لە ١٨ی کانوونی یەکەمی ٢٠٢٦ ڕێژەی سوودی بە دەنگدانی ٥ بە ٤ لە ٤.٠٠٪ هێشتەوە، لە کاتێکدا بازاڕ ئەگەری ٨٠٪ی بەرزکردنەوەی ڕێژەکەی بە نرخ خەمڵاندبوو. بە بڵاوبوونەوەی بڕیارەکە لە نیوەڕۆ بە کاتی لەندەن، GBP/USD لە نزیکەی ١.٢٨٠٠ بۆ نزمترین ئاستی ڕۆژانە نزیکەی ١.٢٧١٤ دابەزی، بەڵام لە کۆتایی ڕۆژدا بە نزیکەی ٠.٣٠٪ بەرزبوونەوە داخرا.",
+      "هەڵاوسانی بەکاربەری بەریتانیا لە تشرینی دووەم لە ٣.٦٪ مایەوە، کە لە ئامانجی ٢٪ی بانکەکە بەرزتر بوو. بەپێی داتای سایتەکە، GBP/USD لە ٢٢ی کانوونی یەکەم لەسەر ١.٢٧٨٦ داخرا بە گۆڕانکاریی مانگانەی -٢.٢٪ و ساڵانەی -٥.١٨٪، و پێنوێنی دۆلار لەسەر ١٠٦.١٦ بوو. ڕۆژی بڕیاری بانکی ئینگلتەرا نیشانی دەدات کە جووڵە گەورەکانی پاوەند زۆرجار پاش دانیشتنی ئاسیا و لە کاتژمێرەکانی لەندەن ڕوودەدەن؛ هەمان ئەو گریمانەیەی کە بنەمای شکاندنی مەودای ئاسیا لەسەری دامەزراوە."
+     ]
+    },
+    {
+     "h": "چەمک: مەودای ئاسیا، شکاندن و لۆژیکی فەرمانەکانی وەستان (Stop Orders)",
+     "t": [
+      "مەودای دانیشتنی ئاسیا بەرزترین و نزمترین نرخە لە کاتژمێرەکانی مامەڵەکردنی تۆکیۆ، کە بۆ GBP/USD بەزۆری کەمتر لە لەندەن چالاکە. بنەمای شکاندن (Range Breakout) دەڵێت ئەگەر نرخ لە کاتژمێرەکانی ئەوروپا لە سەقف یان کەفی ئەم مەودایە بە مەودایەکی دیاریکراو تێپەڕی، بە ئاراستەی شکاندنەکە بچنە ناو مامەڵەوە؛ وەشانی ستراتیژی شکاندنی مەودای دەستپێک (Opening Range Breakout).",
+      "پاساوی پێکهاتەیی ئەم بنەمایە دوو پایەی هەیە. یەکەم، چالاکی و گۆڕانکاریی ڕۆژانەی بازاڕی دراو شێوەی U هەیە و بە کردنەوەی ناوەندە گەورەکان بەرزدەبێتەوە. دووەم، فەرمانەکانی وەستانی زیان لە نزیک ئاستە بازنەییەکان و سنوورە ئاشکراکان کۆدەبنەوە و بە چالاکبوونیان، جووڵەکە خێراتر دەکەن.",
+      "«گێڕانەوەی سەرنجڕاکێش پێوەری ڕەخنە نزم دەکاتەوە؛ تا چیرۆکێک جوانتر بێت، پرسیارە ئامارییەکانی دەبێت توندتر بکرێن.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: وەرزیبوونی ڕۆژانە، کۆبوونەوەی فەرمانەکان و لایەنگریی داتاکۆڵین (Data Mining)",
+     "t": [
+      "Ito و Hashimoto (٢٠٠٦) بە داتاکانی سیستەمی کارگێڕیی ئەلیکترۆنی، شێوەی Uی چالاکی و گۆڕانکارییان بۆ بەشداربووانی تۆکیۆ و لەندەن پشتڕاست کردەوە و پەیوەندییەکی نەرێنییان لە نێوان گۆڕانکاری و مەودای کڕین و فرۆشتن دۆزییەوە؛ واتە تێچووی مامەڵە لە کاتژمێرە کەم چالاکەکاندا زیاترە.",
+      "Osler لە ڕاپۆرتی کارمەندانی فیدراڵ ڕیزەرڤی نیویۆرک نزیکەی ٩,٧٠٠ فەرمانی مەرجدار بە دۆلار-پاوەندی لێکۆڵینەوە و نیشانی دا کە گەورەترین کۆمەڵە لە ئاستەکانی کۆتایی بە ٠٠دایە کە بە تێکڕا نزیکەی ٨.٧٪ی فەرمانەکانی تێدایە. ئەو لە توێژینەوەی دواتردا نیشانی دا کاتێک نرخ دەگاتە ئاستەکانی کۆبوونەوەی فەرمانی وەستان، ڕەوتەکە بە شێوەیەکی نائاسایی خێرایە؛ کاریگەرییەک کە بۆ چەند کاتژمێرێک مانادارە بەڵام بۆ چەند ڕۆژێک نا.",
+      "Holmberg و هاوکاران (٢٠١٣) بۆیان دەرکەوت ستراتیژی ORB قازانجی بە شێوەیەکی مانادار زیاتر لە سفرە. بەڵام Sullivan، Timmermann و White (١٩٩٩) بە تاقیکردنەوەی Reality Check نیشانیان دا کە هەڵبژاردنی باشترین بنەما لە نێوان سەدان بنەما، بەبێ ڕێکخستنی داتاکۆڵین، ئەنجامی هەڵخەڵەتێنەر دەدات؛ Harvey و Liu (٢٠١٥)یش نیشانیان دا کە بەشە جێگیرەکەی ٥٠٪ی ڕێژەی شارپ بۆ ڕێژە بچووکترەکان لە ٠.٤ زۆر نەرمە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: داڕشتنی تاقیکردنەوەیەکی دادپەروەرانە",
+     "t": [
+      "پێناسەکە پێش بینینی داتا جێگیر بکەن: کاتژمێرەکانی دانیشتنی ئاسیا، ئاستی شکاندن، سنووری زیان، ئامانج و کاتی دەرچوونی ناچاری. هەر گۆڕانکارییەکی دواتر تاقیکردنەوەیەکی نوێیە و دەبێت لە ژمارەی تاقیکردنەوەکاندا ئەژمار بکرێت.",
+      "تێچوو بە شێوەیەکی واقیعی داخڵ بکەن: سپرید لە ساتی چوونەژوورەوە، خلیسکانی فەرمانی وەستانی چوونەژوورەوە، و سپریدی پانتر لە کاتژمێرە کەم چالاکەکان و ساتی بڵاوبوونەوەی هەواڵ.",
+      "ئامارەی tی تێکڕای قازانجی هەر مامەڵەیەک پێش و پاش تێچوو ڕاپۆرت بکەن و ئاستی ماناداری بۆ ژمارەی بنەما تاقیکراوەکان توندتر بکەن.",
+      "ڕۆژە هەواڵییەکان وەک بڕیاری بانکی ناوەندی بە جیا شیکار بکەن؛ جووڵەی ١٨ی کانوونی یەکەم لە جۆری سەرسوڕمانی سیاسەتی بوو، نەک شکاندنی پێکهاتەیی مەوداکە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لە ٨٦ پیپی ڕۆژی بڕیارەوە تا ئامارەی tی خاڵس",
+     "t": [
+      "هەنگاوی ١، پێوانەی جووڵەی هەواڵیی: دابەزین لە ١.٢٨٠٠ بۆ ١.٢٧١٤ یەکسانە بە ٨٦ پیپ. ئەگەر مەودای ئاسیای ئەو ڕۆژە ٤٠ پیپ بووبێت (گریمانەیی)، جووڵەی هەواڵیی ٢.١٥ هێندەی مەوداکە بووە.",
+      "هەنگاوی ٢، تێچووی هاتووچۆ: بە سپریدی گریمانەیی ١.٢ پیپ و خلیسکانی گریمانەیی ٠.٥ پیپ، تێچووی هەر مامەڵەیەک ١.٧ پیپ و یەکسانە بە ٤.٢٥٪ی مەودای گریمانەیی ٤٠ پیپی.",
+      "هەنگاوی ٣، تاقیکردنەوەی ناخاڵس: بۆ نموونەی گریمانەیی ٢٥٠ مامەڵە بە تێکڕای قازانجی ناخاڵسی ٣.٠ پیپ و لادانی پێوانەیی ٢٠ پیپ، هەڵەی پێوانەیی تێکڕا ١.٢٦٥ پیپ و ئامارەی t یەکسانە بە ٢.٣٧؛ بەرزتر لە بڕی ڕەخنەیی ١.٩٦ لە ئاستی ٥٪.",
+      "هەنگاوی ٤، تاقیکردنەوەی خاڵس: لێدەرکردنی ١.٧ پیپ تێچوو تێکڕاکە بۆ ١.٣ پیپ و ئامارەی t بۆ ١.٠٣ کەم دەکاتەوە؛ ئیتر لە ڕووی ئامارییەوە مانادار نییە. واتە تێچوو ٥٦.٧٪ی قازانجی ناخاڵسی هەڵمژیوە.",
+      "هەنگاوی ٥، بە دۆلار: بە قەبارەی گریمانەیی ١٠٠,٠٠٠ پاوەند، بەهای هەر پیپ ١٠ دۆلارە. لە ٢٥٠ مامەڵەدا، تێچووی کۆی گشتی ٤٢٥٠ دۆلار و قازانجی خاڵسی خەمڵێنراو ٣٢٥٠ دۆلارە؛ ژمارەیەک کە بە ئامارەی ١.٠٣ لە سفر جیا ناکرێتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "خلیسکان لە فەرمانەکانی وەستانی چوونەژوورەوە ڕێک لەو کاتەی نرخ خێرا دەبێت زۆرترینە، چونکە شکاندن بە چالاکبوونی شەپۆلێک لە فەرمانەکانی وەستانەوە هاوڕێیە؛ تێچووی تاقیکردنەوە دەبێت ئەمە ڕەنگ بداتەوە.",
+      "کاریگەریی فەرمانەکانی وەستان لە ئاسۆی کاتژمێریدا مانادارە و لە ئاسۆی ڕۆژانەدا نا؛ هێشتنەوەی هەڵوێستی شکاندن تا ڕۆژانی دواتر، گریمانەی تاقیکردنەوەکە دەگۆڕێت.",
+      "باشترکردنی ئاست و کاتژمێرەکان لەسەر هەمان داتا، لایەنگریی داتاکۆڵین دروست دەکات؛ ئەنجامەکە لەسەر ماوەی دەرەوەی نموونە و بە تێچووی واقیعی پشتڕاست بکەنەوە. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "کاتژمێرەکانی دانیشتنی ئاسیا و بنەماکانی چوونەژوورەوە و دەرچوون پێش تاقیکردنەوە جێگیر بکەن.",
+    "سپرید و خلیسکان بە جیا و بۆ کاتژمێرە جیاوازەکان بخەمڵێنن.",
+    "ئامارەی t پێش و پاش تێچوو ڕاپۆرت بکەن.",
+    "ژمارەی بنەما تاقیکراوەکان تۆمار بکەن و ئاستی ماناداری ڕێک بخەن.",
+    "ڕۆژانی بڕیاری بانکی ناوەندی و بڵاوبوونەوەی داتا بە جیا لێکۆڵینەوە بکەن."
+   ],
+   "mistakes": [
+    "تاقیکردنەوە بەبێ تێچوو و ڕاپۆرتکردنی قازانجی ناخاڵس وەک ئەنجامی کۆتایی.",
+    "هەڵبژاردنی ئاستێک کە لە ڕابردوودا باشترین بووە و ڕاگەیاندنی وەک بنەما.",
+    "گشتاندنی ڕۆژێکی هەواڵیی پڕ لە گۆڕانکاری بۆ ڕەفتاری ئاسایی شکاندنی مەودا.",
+    "پشتگوێخستنی سپریدی پانتر لە کاتژمێرە کەم چالاکەکان."
+   ],
+   "terms": [
+    [
+     "Opening Range Breakout",
+     "ستراتیژییەک کە پاش تێپەڕبوونی نرخ لە سەقف یان کەفی مەودای دەستپێکی دانیشتنێک بە ئاستێکی دیاریکراو دەچێتە ناو مامەڵەوە."
+    ],
+    [
+     "Data Snooping",
+     "بەکارهێنانی دووبارەی کۆمەڵە داتایەک بۆ هەڵبژاردنی بنەما کە ئەگەری ئەنجامی هەڕەمەکیی باش بەرز دەکاتەوە."
+    ],
+    [
+     "Slippage",
+     "جیاوازیی نرخی جێبەجێکردنی واقیعی لەگەڵ نرخی چاوەڕوانکراو لە کاتی ناردنی فەرمان."
+    ],
+    [
+     "Stop-Loss Cascade",
+     "چالاکبوونی زنجیرەیی فەرمانەکانی وەستانی زیان کە جووڵەی نرخ خێرا دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1627,5 +1801,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:46+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:50+00:00"
+  }
  }
 }

@@ -374,6 +374,180 @@
      "نرخ بهره‌ای که فدرال رزرو به ذخایر بانک‌ها می‌پردازد."
     ]
    ]
+  },
+  "en": {
+   "title": "BTFP and the Discount Window: Federal Reserve Emergency Liquidity Facilities",
+   "dek": "Understand how the Discount Window and the BTFP facility operate, why par-value collateral valuation and borrowing stigma matter, and how to read the Federal Reserve's current rate structure to gauge liquidity stress.",
+   "sections": [
+    {
+     "h": "Context: Rate Hikes and Year-End Pressure in the Repo Market",
+     "t": [
+      "On December 9, the Federal Reserve raised the target range for the federal funds rate to 4% to 4.25%, while simultaneously increasing the Primary Credit rate—the Discount Window rate—to 4.25%, the Interest on Reserve Balances (IORB) to 4.15%, and the Standing Repo Facility (SRF) rate to 4.25%.",
+      "According to Reuters, year-end repo was priced at approximately 4.34%, which is 9 basis points above the top of the target range, and banks and financial institutions borrowed nearly $99 billion from the Standing Repo Facility over three trading sessions.",
+      "The 10-year Treasury yield in the data stands at 5.02%. In such an environment, the market value of long-term bonds on bank balance sheets is under pressure, and the question of emergency liquidity tools arises again. The dollar index also closed at 106.16, having strengthened by 2.18% in one month."
+     ]
+    },
+    {
+     "h": "Concept: The Discount Window vs. BTFP",
+     "t": [
+      "The Discount Window is the permanent lender-of-last-resort tool: a sound bank borrows against collateral, usually overnight or short-term, at the Primary Credit rate, and collateral is assessed based on market value with a haircut.",
+      "The Bank Term Funding Program (BTFP) was created in March 2023 following the collapse of Silicon Valley Bank. Its key feature was par-value collateral valuation; loans were provided for up to one year at the one-year overnight index swap (OIS) rate plus 10 basis points, and from January 24, 2024, the floor for this rate became the IORB.",
+      "The main difference is that the BTFP removed unrealized bond losses from the collateral equation; a bank that was not forced to sell bonds did not recognize the loss."
+     ]
+    },
+    {
+     "h": "Research Evidence: Discount Window Stigma and the BTFP Track Record",
+     "t": [
+      "Armantier et al. (2015) showed that during the 2007–2008 crisis, banks were willing to pay an average of about 44 basis points more, and 126 basis points after the Lehman collapse, to avoid borrowing from the Discount Window; this stigma increased the borrowing cost for some banks by as much as 32 basis points of pre-tax return on assets.",
+      "Arseneau, Kelly, Koutidis, and Zymek (2025) report that the BTFP balance peaked at $168 billion in February 2024, borrowing from it was on average 62 basis points cheaper than the Discount Window, and all balances were fully repaid. In their view, the program prevented a potential systemic crisis.",
+      "Brunnermeier and Pedersen (2009) explain the theoretical mechanism of these tools: market liquidity and funding liquidity reinforce each other, and collateral margins are destabilizing under stress conditions."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Reading Signs of Liquidity Stress",
+     "t": [
+      "Monitor the spread between the market repo rate and the Standing Repo Facility and Primary Credit rates; if repo exceeds these rates, it means using Federal Reserve facilities has become cost-effective.",
+      "Compare the volume of emergency tool usage with their purpose: seasonal and year-end usage is fundamentally different from usage driven by deposit flight.",
+      "Isolate the pricing effect: part of the borrowing from the BTFP had a financial motive, i.e., cheap loans and depositing at the Federal Reserve at the IORB rate.",
+      "A high balance in a facility is not necessarily a sign of crisis; its pricing design can increase borrowing without real stress."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Liquidity Cost for a Hypothetical Bank",
+     "t": [
+      "Step 1, Rate Structure: The spread between the Primary Credit rate and the IORB is 0.10 percentage points, and year-end repo was priced 0.09 percentage points above the Standing Repo Facility rate; for this reason, the Federal Reserve facility was a cheaper alternative on those days.",
+      "Step 2, Par-Value Effect: A hypothetical bank has bonds with a par value of $100 million, whose market value is $85 million. Par-value valuation creates $15 million more in collateral, i.e., 17.65% more than the market value.",
+      "Step 3, Interest Cost: A hypothetical one-year $100 million loan at today's Primary Credit rate has $4.25 million in interest; if the 62-basis-point average gap of the BTFP period is repeated, the saving is $0.62 million.",
+      "Step 4, Effective Cost Including Stigma: If we add the 44-basis-point stigma premium from the crisis period to today's rate, the effective cost of the Discount Window becomes 4.69%, and with the post-Lehman figure, it becomes 5.51%; both are higher than or close to the 5.02% yield of 10-year bonds."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "The stigma figures come from the 2007–2008 crisis and the BTFP cost gap from the 2023–2024 period; generalizing them directly to today is only an educational scenario, not a current market estimate.",
+      "The BTFP no longer provides new loans, and any similar future tool may have different conditions; analysis must rely on the official terms of each facility.",
+      "Do not consider the use of emergency facilities as a definitive sign of a banking crisis on its own. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record the Primary Credit rate, IORB, and the Standing Repo Facility rate after every Federal Reserve meeting.",
+    "Monitor the spread of market repo against these rates at the end of the month and the end of the year.",
+    "Follow the unrealized bond losses on bank balance sheets from official reports.",
+    "Read the collateral conditions and pricing of each emergency facility from its official document.",
+    "Distinguish seasonal use of facilities from use caused by deposit flight."
+   ],
+   "mistakes": [
+    "Equating every increase in borrowing from the Federal Reserve with a banking crisis.",
+    "Ignoring the stigma effect in the analysis of the real cost of the Discount Window.",
+    "Assuming that the BTFP or a similar tool still provides new loans.",
+    "Confusing par value and market value of collateral in estimating borrowing capacity."
+   ],
+   "terms": [
+    [
+     "Discount Window",
+     "The Federal Reserve's permanent tool for short-term lending to banks against collateral at the Primary Credit rate."
+    ],
+    [
+     "BTFP",
+     "The 2023 emergency facility that provided loans up to one year with collateral valued at par."
+    ],
+    [
+     "Stigma",
+     "The credit and reputational cost that banks expect from disclosing borrowing from the lender of last resort."
+    ],
+    [
+     "IORB",
+     "The interest rate that the Federal Reserve pays on bank reserves."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ئاسانکارییەکانی BTFP و پەنجەرەی دابەزاندن: ئامرازەکانی نەختینەیی بەپەلەی فیدراڵ ڕیزێڤ",
+   "dek": "تێبگە لەوەی کە پەنجەرەی دابەزاندن و ئاسانکارییەکانی BTFP چۆن کار دەکەن، بۆچی هەڵسەنگاندنی بارمتە بە بەهای ڕووکەش (Par) و شەرمی قەرزکردن گرنگن و چۆن پێکهاتەی ڕێژەی سوودی ئەمڕۆی فیدراڵ ڕیزێڤ بخوێنینەوە بۆ پێوانەکردنی گوشاری نەختینەیی.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بەرزبوونەوەی ڕێژەی سوود و گوشاری کۆتایی ساڵ لە بازاڕی ڕیپۆدا",
+     "t": [
+      "فیدراڵ ڕیزێڤ لە ٩ی کانوونی یەکەمدا مەودای ئامانجی ڕێژەی سوودی فیدراڵیی بۆ ٤ بۆ ٤.٢٥٪ بەرزکردەوە و هاوکات ڕێژەی کرێدیتی سەرەتایی (Primary Credit)، واتە ڕێژەی پەنجەرەی دابەزاندنی بۆ ٤.٢٥٪، ڕێژەی سوودی یەدەگەکان (IORB) بۆ ٤.١٥٪ و ڕێژەی ئاسانکاریی ڕیپۆی هەمیشەیی بۆ ٤.٢٥٪ بەرزکردەوە.",
+      "بەپێی ڕاپۆرتی ڕۆیتەرز، ڕیپۆی گەیشتن بە وادەی کۆتایی ساڵ بە نزیکەی ٤.٣٤٪ نرخێنرا، واتە ٩ خاڵی بنەڕەتی بەرزتر لە سەقفی مەودای ئامانج، و بانکەکان و دامەزراوە داراییەکان لە ماوەی سێ دانیشتنی مامەڵەکردندا نزیکەی ٩٩ ملیار دۆلار لە ئاسانکارییەکانی ڕیپۆی هەمیشەییان وەرگرت.",
+      "قازانجی قەواڵە داراییەکانی ١٠ ساڵە لە داتاکانی سایتەکەدا لەسەر ٥.٠٢٪ وەستاوە. لە ژینگەیەکی وادا، بەهای بازاڕی قەواڵە داراییە درێژخایەنەکان لە هاوسەنگیی بانکەکاندا لەژێر گوشاردایە و پرسیاری ئامرازەکانی نەختینەیی بەپەلە جارێکی تر دێتە ئاراوە. پێنوێنی دۆلاریش لەسەر ١٠٦.١٦ داخراوە و لە ماوەی مانگێکدا ٢.١٨٪ بەهێزتر بووە."
+     ]
+    },
+    {
+     "h": "چەمک: پەنجەرەی دابەزاندن بەرامبەر بە BTFP",
+     "t": [
+      "پەنجەرەی دابەزاندن (Discount Window) ئامرازی هەمیشەیی قەرزدەری کۆتاییە: بانکی ساغ بەرامبەر بە بارمتە، بەزۆری بۆ یەک شەو یان کورتخایەن، بە ڕێژەی کرێدیتی سەرەتایی قەرز وەردەگرێت و بارمتەکە لەسەر بنەمای بەهای بازاڕ و بە لێدەرکردنی حاشییە دەپێورێت.",
+      "ئاسانکاریی دابینکردنی دارایی ماوەدار بۆ بانکەکان (BTFP) لە ئازاری ٢٠٢٣ دوای ئیفلاسکردنی سیلیکۆن ڤالی بانک دروست کرا. تایبەتمەندییە سەرەکییەکەی هەڵسەنگاندنی بارمتە بە بەهای ڕووکەش (Par) بوو؛ قەرزەکان تا یەک ساڵ و بە ڕێژەی سووپی یەک ساڵەی شەوانە (OIS) بە زیادکردنی ١٠ خاڵی بنەڕەتی دەدرا و لە ٢٤ی کانوونی دووەمی ٢٠٢٤ەوە کەفی ئەم ڕێژەیە یەکسان بوو بە IORB.",
+      "جیاوازییە سەرەکییەکە لەوەدایە کە BTFP زیانی نەهاتوو لە قەواڵە داراییەکانی لە هاوکێشەی بارمتەدا لادەبرد؛ ئەو بانکەی ناچار نەبوو قەواڵەکان بفرۆشێت، زیانەکەی تۆمار نەدەکرد."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: شەرمی پەنجەرەی دابەزاندن و کارنامەی BTFP",
+     "t": [
+      "ئارمانتیە و هاوکارانی (٢٠١٥) نیشانیاندا لە قەیرانی ٢٠٠٧–٢٠٠٨ بانکەکان ئامادە بوون بە تێکڕا نزیکەی ٤٤ خاڵی بنەڕەتی، و دوای ئیفلاسکردنی لیمن ١٢٦ خاڵی بنەڕەتی، زیاتر بدەن بۆ ئەوەی لە پەنجەرەی دابەزاندن قەرز وەرنەگرن؛ ئەم شەرمە (Stigma) تێچووی قەرزکردنی هەندێک بانکی بە ڕادەی ٣٢ خاڵی بنەڕەتی لە قازانجی دارایی پێش باج بەرز کردەوە.",
+      "ئارسێنۆ، کێلی، کوتیدیس و زیمەر (٢٠٢٥) ڕاپۆرت دەکەن کە پاشماوەی BTFP لە شوباتی ٢٠٢٤ گەیشتە لوتکەی ١٦٨ ملیار دۆلار، قەرزکردن لێی بە تێکڕا ٦٢ خاڵی بنەڕەتی هەرزانتر بوو لە پەنجەرەی دابەزاندن و هەموو پاشماوەکان بە تەواوی گەڕێندرانەوە. بە بۆچوونی ئەوان بەرنامەکە ڕێگری لە قەیرانێکی سیستەماتیکی ئەگەری کرد.",
+      "برۆنەرمایر و پادێرسن (٢٠٠٩) سازوکاری تیۆریی ئەم ئامرازانە ڕوون دەکەنەوە: نەختینەیی بازاڕ و نەختینەیی دابینکردنی دارایی یەکتر بەهێز دەکەن و حاشییەکانی بارمتە لە بارودۆخی گوشاردا ناسەقامگیرکەرن."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: خوێندنەوەی نیشانەکانی گوشاری نەختینەیی",
+     "t": [
+      "مەودای ڕێژەی ڕیپۆی بازاڕ لەگەڵ ڕێژەی ئاسانکاریی ڕیپۆی هەمیشەیی و ڕێژەی کرێدیتی سەرەتایی چاودێری بکەن؛ تێپەڕینی ڕیپۆ لەم ڕێژانە واتە بەکارهێنانی ئاسانکارییەکانی فیدراڵ بەسوود بووە.",
+      "قەبارەی بەکارهێنانی ئامرازە بەپەلەکان لەگەڵ ئامانجەکەیاندا بەراورد بکەن: بەکارهێنانی وەرزی و کۆتایی ساڵ لەگەڵ بەکارهێنانی ناشی لە ڕاکردنی سپاردە جیاوازیی بنەڕەتی هەیە.",
+      "کاریگەریی نرخاندن جیا بکەنەوە: بەشێک لە قەرزکردن لە BTFP پاڵنەری دارایی هەبوو، واتە قەرزی هەرزان و سپاردەکردن لای فیدراڵ ڕیزێڤ بە ڕێژەی IORB.",
+      "بەرزبوونی پاشماوەی ئاسانکارییەک بە مەرج نییە نیشانەی قەیران بێت؛ دیزاینی نرخەکەی دەتوانێت قەرزکردن بەبێ گوشاری ڕاستەقینە بەرز بکاتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: تێچووی نەختینەیی بۆ بانکێکی گریمانەیی",
+     "t": [
+      "هەنگاوی ١، پێکهاتەی ڕێژەکان: مەودای ڕێژەی کرێدیتی سەرەتایی لەگەڵ IORB یەکسانە بە ٠.١٠ خاڵی سەدی و ڕیپۆی کۆتایی ساڵ ٠.٠٩ خاڵی سەدی بەرزتر لە ڕێژەی ئاسانکاریی ڕیپۆی هەمیشەیی نرخێنرا؛ هەر بۆیە ئاسانکاریی فیدراڵ لەو ڕۆژانەدا جێگرەوەیەکی هەرزانتر بوو.",
+      "هەنگاوی ٢، کاریگەریی هەڵسەنگاندنی ڕووکەش: بانکێکی گریمانەیی قەواڵەیەک بە بەهای ڕووکەشی ١٠٠ ملیۆن دۆلار هەیە کە بەهای بازاڕەکەی ٨٥ ملیۆن دۆلارە. هەڵسەنگاندن بە بەهای ڕووکەش ١٥ ملیۆن دۆلار بارمتەی زیاتر دروست دەکات، واتە ١٧.٦٥٪ زیاتر لە بەهای بازاڕ.",
+      "هەنگاوی ٣، تێچووی سوود: قەرزی گریمانەیی یەک ساڵەی ١٠٠ ملیۆن دۆلاری بە ڕێژەی کرێدیتی سەرەتایی ئەمڕۆ ٤.٢٥ ملیۆن دۆلار سوودی هەیە؛ ئەگەر کەلێنی تێکڕای ٦٢ خاڵی بنەڕەتیی سەردەمی BTFP دووبارە ببێتەوە، پاشەکەوتکردن ٠.٦٢ ملیۆن دۆلارە.",
+      "هەنگاوی ٤، تێچووی کاریگەر بە لەبەرچاوگرتنی شەرم: ئەگەر پریمیمی شەرمی ٤٤ خاڵی بنەڕەتیی سەردەمی قەیران بۆ ڕێژەی ئەمڕۆ زیاد بکەین، تێچووی کاریگەری پەنجەرەی دابەزاندن دەبێتە ٤.٦٩٪ و بە ژمارەی دوای لیمن دەبێتە ٥.٥١٪؛ هەردووکیان بەرزتر لە قازانجی ٥.٠٢٪ی قەواڵە داراییەکانی ١٠ ساڵە یان نزیک بەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بین",
+     "t": [
+      "ژمارەکانی شەرم لە قەیرانی ٢٠٠٧–٢٠٠٨ و کەلێنی تێچووی BTFP لە سەردەمی ٢٠٢٣–٢٠٢٤ هاتوون؛ گشتاندنی ڕاستەوخۆیان بۆ ئەمڕۆ تەنها سیناریۆیەکی پەروەردەییە، نەک خەمڵاندنی بازاڕی ئێستا.",
+      "BTFP ئیتر قەرزی نوێ نادات و هەر ئامرازێکی هاوشێوەی داهاتوو لەوانەیە بارودۆخی جیاوازی هەبێت؛ شیکاری دەبێت پشت بە بەڵگەنامەی فەرمیی مەرجەکانی هەر ئاسانکارییەک ببەستێت.",
+      "بەکارهێنانی ئاسانکارییە بەپەلەکان بە تەنها بە نیشانەی یەکلاکەرەوەی قەیرانی بانکی مەزانن. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێژەی کرێدیتی سەرەتایی، IORB و ڕێژەی ئاسانکاریی ڕیپۆی هەمیشەیی دوای هەر دانیشتنێکی فیدراڵ تۆمار بکەن.",
+    "مەودای ڕیپۆی بازاڕ لەگەڵ ئەم ڕێژانە لە کۆتایی مانگ و کۆتایی ساڵدا چاودێری بکەن.",
+    "زیانی نەهاتووی قەواڵە داراییەکان لە هاوسەنگیی بانکەکاندا لە ڕاپۆرتە فەرمییەکانەوە بەدواداچوون بکەن.",
+    "مەرجەکانی بارمتە و نرخی هەر ئاسانکارییەکی بەپەلە لە بەڵگەنامەی فەرمییەکەیەوە بخوێننەوە.",
+    "بەکارهێنانی وەرزیی ئاسانکارییەکان لە بەکارهێنانی ناشی لە ڕاکردنی سپاردە جیا بکەنەوە."
+   ],
+   "mistakes": [
+    "یەکزانینی هەر بەرزبوونەوەیەکی قەرزکردن لە فیدراڵ ڕیزێڤ لەگەڵ قەیرانی بانکی.",
+    "پشتگوێخستنی کاریگەریی شەرم لە شیکاریی تێچووی ڕاستەقینەی پەنجەرەی دابەزاندن.",
+    "گریمانەی ئەوەی کە BTFP یان ئامرازێکی هاوشێوە هێشتا قەرزی نوێ دەدات.",
+    "تێکەڵکردنی بەهای ڕووکەش و بەهای بازاڕی بارمتە لە خەمڵاندنی توانای قەرزکردندا."
+   ],
+   "terms": [
+    [
+     "Discount Window",
+     "ئامرازی هەمیشەیی فیدراڵ ڕیزێڤ بۆ قەرزی کورتخایەن بە بانکەکان بەرامبەر بە بارمتە بە ڕێژەی کرێدیتی سەرەتایی."
+    ],
+    [
+     "BTFP",
+     "ئاسانکاریی بەپەلەی ٢٠٢٣ کە قەرزی تا یەک ساڵ بە بارمتەی هەڵسەنگێنراو بە بەهای ڕووکەش دەدا."
+    ],
+    [
+     "Stigma",
+     "تێچووی کرێدیتی و ناوبانگی کە بانکەکان لە ئاشکراکردنی قەرزکردن لە قەرزدەری کۆتایی چاوەڕوانی دەکەن."
+    ],
+    [
+     "IORB",
+     "ڕێژەی سوودی بانکی کە فیدراڵ ڕیزێڤ بە یەدەگی بانکەکان دەیدات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1549,5 +1723,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:07:48+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:07:53+00:00"
+  }
  }
 }

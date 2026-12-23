@@ -382,6 +382,182 @@
      "تفاوت نوسان ضمنی اختیار خرید و فروش با دلتای برابر؛ نشانگر چولگی و جهت ترس بازار."
     ]
    ]
+  },
+  "en": {
+   "title": "Modeling the impact of changes in US real interest rates on safe-haven and risky currencies",
+   "dek": "An educational guide on quantifying the sensitivity of the yen, franc, euro, and commodity currencies to US real rates, by estimating implied beta using December 2026 data and reading market fear from risk reversals.",
+   "sections": [
+    {
+     "h": "Context: 10-year real rates at a peak and a dollar that has risen for eight consecutive weeks",
+     "t": [
+      "The real yield on 10-year US Treasury Inflation-Protected Securities (TIPS) reached 2.84% on December 18; this figure was 1.93% on December 31, 2025, and had even reached 2.95% on December 3. Simultaneously, the 10-year nominal yield, according to FRED data recorded on the site, closed at 5.02% on December 21.",
+      "In the currency market, the US Dollar Index (DXY) stands at 106.16, having grown by 7.85% over one year, while EUR/USD at 1.069 has seen a change of −9.14% in the same period. The Australian dollar, a classic example of a risky and commodity currency, reached a 17-month low of 0.6400 on December 16, while the DXY simultaneously recorded a 21-month high of 106.25. The dollar is on the verge of its eighth consecutive week of growth, its longest upward trend in the last two years.",
+      "On the other hand, the Bank of Japan raised its policy rate from 1.25% to 1.50%, and USD/JPY remains at 161.684; the Swiss National Bank has kept its rate at 0%, and USD/CHF is trading around 0.8670. According to FedWatch, the market has priced in an approximately 83.8% probability of another Federal Reserve rate hike in January. The question this article addresses is how and with what intensity the change in US real rates is distributed among safe-haven and risky currencies."
+     ]
+    },
+    {
+     "h": "Concept: Real rate, yield differential, and two channels of influence on currencies",
+     "t": [
+      "The real interest rate is the difference between the nominal rate and expected inflation. On December 18, the difference between the 4.98% nominal yield and the 2.84% real yield was 2.14 units, which is the market's breakeven inflation. In the early December report, a 2.90% real yield against a 5.01% nominal yield also indicated a 2.11% breakeven inflation.",
+      "The rise in US real rates affects currencies through two channels: the first channel is the 'yield differential,' which makes holding the dollar more attractive compared to low-interest currencies and is the basis for carry trades; the second channel is 'risk appetite,' because a higher real rate increases the financing cost of risky assets and can lead to a sudden unwinding of carry positions.",
+      "A safe-haven currency is a currency that appreciates during periods of market stress, i.e., falling stocks and spiking volatility. The Swiss franc and Japanese yen are well-known examples of this group; in contrast, the Australian dollar and New Zealand dollar are known as high-yield and risky currencies. Therefore, the final effect of the real rate on each currency is the result of two sometimes opposing forces."
+     ]
+    },
+    {
+     "h": "Research evidence: Safe-haven currencies, carry trade crash risk, and the transmission of monetary policy to real rates",
+     "t": [
+      "Ranaldo and Söderlind (2010) in the Review of Finance showed that the Swiss franc and Japanese yen appreciate against the dollar when US stocks fall, US bond prices rise, and currency volatility increases. This finding means the relationship between rates and safe-haven currencies is not the same in normal days versus crisis days.",
+      "Brunnermeier, Nagel, and Pedersen showed that currency movements between high-yield and low-yield currencies have negative skewness; meaning carry trade profits accumulate slowly and losses occur suddenly, especially when risk appetite and funding liquidity decrease. Habib and Stracca (2012) also found that the net foreign asset position is one of the main factors in a currency's safe-haven status, and the importance of the interest rate differential with the US has only been significant during recent crises.",
+      "Hanson and Stein (2015) in the Journal of Financial Economics reported that a 100-basis-point increase in the 2-year nominal yield on the day of an FOMC decision announcement is associated with a 42-basis-point increase in the forward 10-year real rate. Research by the Japan Center for Economic Research also shows that the yen has not appreciated in all crises, and its safe-haven role has mainly appeared during financial crises and provided the Japanese financial system is healthy."
+     ]
+    },
+    {
+     "h": "Analytical framework: A two-factor model of currency sensitivity to real rates and risk appetite",
+     "t": [
+      "A simple and testable model is: the percentage change in the exchange rate equals sensitivity to the real rate (rate beta) multiplied by the change in the real rate, plus sensitivity to the risk shock multiplied by the market stress index. For risky currencies, both terms usually move in the same direction, and for safe-haven currencies, the second term can neutralize the first.",
+      "Practical steps: (1) Read the change in the real rate from the TIPS curve, not from the nominal rate; (2) Estimate the rate beta for each currency pair separately and in rolling windows; (3) Incorporate the counterparty central bank's policy into the model, as a Bank of Japan rate hike shrinks the yield differential; (4) Read the skewness of the options market via the 25-delta risk reversal as a thermometer for carry trade crash fear.",
+      "Note: A beta derived from two points or a short period is only for demonstrating the mechanism and lacks stability; the research above shows that these coefficients change depending on the market regime."
+     ]
+    },
+    {
+     "h": "Example using today's data: Implied beta of the yen, euro, and dollar relative to the real rate",
+     "t": [
+      "Step 1, the change in the 10-year real rate from the end of 2025 to December 18: 2.84 minus 1.93 equals 0.91 percentage points or 91 basis points.",
+      "Step 2, simple implied beta: The one-year increase in USD/JPY is 3.41%; dividing it by 0.91 gives about 3.75% per percentage point of the real rate. The same calculation for the DXY with 7.85% growth reaches 8.63, and for EUR/USD with a −9.14% change, it reaches −10.04.",
+      "Interpretation: Despite the large rate gap, the yen has weakened about 2.7 times less than the euro against the dollar. Part of this difference is due to the Bank of Japan's rate hike to 1.50% and part is due to the yen's safe-haven role.",
+      "Step 3, hypothetical scenario: If the real rate rises by another 0.25 percentage points and the yen's beta remains constant, the expected change is 3.75 multiplied by 0.25, which is 0.94%, and USD/JPY would go from 161.684 to about 163.20. This number is not a forecast; it only shows the magnitude of sensitivity.",
+      "Step 4, fear thermometer: The 1-month 25-delta risk reversal for USD/JPY on December 22 was −1.59 and for EUR/USD was −0.87. The ratio of these two numbers is about 1.83; meaning the market pays approximately 1.83 times more to insure against a sudden yen appreciation than for similar insurance for the euro."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The biggest mistake is the linear generalization of beta to crisis days. The negative skewness of carry trades means safe-haven currencies may recover a large portion of months of weakening in a few sessions; as the negative USD/JPY risk reversal shows, the market takes this possibility seriously.",
+      "The second mistake is ignoring the counterparty policymaker and currency intervention. With an 83.8% probability of a Federal Reserve rate hike in January and a simultaneous Bank of Japan rate hike, the yield differential can change from both sides.",
+      "“Savings on one side of the world keep interest rates low on the other; no economy is priced by its own money alone anymore.” — Omid Dabbaghchi Mokri",
+      "The models in this article are tools for measuring sensitivity, not a trading map; test every estimate with different time windows and assess position sizing with a pessimistic scenario. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Read the real rate from the TIPS curve and separate the breakeven inflation.",
+    "Estimate the beta of each currency pair separately and in rolling windows.",
+    "Incorporate the decisions of the counterparty central bank (Bank of Japan, Swiss National Bank) into the model.",
+    "Monitor the 25-delta risk reversal as an indicator of carry trade crash fear.",
+    "Test every scenario with a crisis state where the safe-haven currency suddenly appreciates."
+   ],
+   "mistakes": [
+    "Equating the nominal rate and the real rate in currency analysis.",
+    "Assuming that the yen or franc will definitely appreciate in every crisis.",
+    "Estimating beta from two points and using it as a forecast.",
+    "Ignoring the negative skewness of carry trade returns and the risk of sudden unwinding."
+   ],
+   "terms": [
+    [
+     "Real Interest Rate",
+     "Nominal interest rate minus expected inflation; in the US, it is read from TIPS yields."
+    ],
+    [
+     "Safe Haven Currency",
+     "A currency that appreciates during periods of stock market decline and increased volatility, such as the Swiss franc and Japanese yen."
+    ],
+    [
+     "Carry Trade",
+     "Borrowing in a low-interest currency and investing in a high-interest currency to earn the yield differential."
+    ],
+    [
+     "Risk Reversal",
+     "The difference in implied volatility between call and put options with the same delta; indicates the skewness and direction of market fear."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلکردنی کاریگەریی گۆڕانکارییەکانی ڕێژەی سووی ڕاستەقینەی ئەمریکا لەسەر دراوە سەلامەت و مەترسیدارەکان",
+   "dek": "فێرکاریی پێوانەکردنی هەستیاریی یەن، فرانک، یۆرۆ و دراوە کاڵایییەکان بەرامبەر بە ڕێژەی ڕاستەقینەی ئەمریکا، بە مەزەندەکردنی بێتا (beta) لەسەر داتاکانی کانوونی یەکەمی 2026 و خوێندنەوەی ترسی بازاڕ لە ڕێگەی ڕیسک ڕیڤێرسەڵەکانەوە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ڕێژەی ڕاستەقینەی 10 ساڵە لە لووتکەدا و دۆلارێک کە هەشت هەفتەیە بەردەوام بەرز دەبێتەوە",
+     "t": [
+      "قازانجی ڕاستەقینەی بۆندە 10 ساڵییەکانی خەزێنەی ئەمریکا کە بەپێی هەڵاوسان دیاری دەکرێن (TIPS) لە 18ی کانوونی یەکەم گەیشتە 2.84٪؛ ئەم ژمارەیە لە 31ی کانوونی یەکەمی 2025 بەرامبەر بوو بە 1.93٪ و لە 3ی کانوونی یەکەم تەنانەت گەیشتبووە 2.95٪. هاوکات قازانجی ناوی 10 ساڵە بەپێی داتای FRED کە ماڵپەڕەکە تۆماری کردووە، لە 21ی کانوونی یەکەم لەسەر 5.02٪ داخرا.",
+      "لە بازاڕی دراودا، پێوەرەی دۆلار (DXY) لەسەر 106.16 یەکە وەستاوە و لە ماوەی یەک ساڵدا 7.85٪ گەشەی کردووە، لە کاتێکدا یۆرۆ/دۆلار بە 1.069 لە هەمان ماوەدا گۆڕانکارییەکی بەرامبەر بە −9.14٪ی هەبووە. دۆلاری ئوسترالی، وەک نموونەیەکی کلاسیکی دراوی مەترسیدار و کاڵایی، لە 16ی کانوونی یەکەم گەیشتە نزمترین ئاستی 17 مانگی ڕابردوو لە 0.6400 و DXY هاوکات بەرزترین ئاستی 21 مانگی لە 106.25 تۆمار کرد. دۆلار لە ئاستی هەشتەمین هەفتەی بەردەوامی گەشەدایە، کە درێژترین ڕەوتی بەرزبوونەوەیەتی لە دوو ساڵی ڕابردوودا.",
+      "لە لایەکی دیکەوە، بانکی ژاپۆن ڕێژەی سیاسەتی لە 1.25 بۆ 1.50٪ بەرز کردەوە و USD/JPY هێشتا لە 161.684دایە؛ بانکی نیشتمانیی سویسرا ڕێژەکەی خۆی لە 0٪ هێشتەوە و USD/CHF بە دەوری 0.8670 مامەڵەی پێوە دەکرێت. بازاڕ بە وتەی FedWatch نزیکەی 83.8٪ ئەگەری بەرزکردنەوەیەکی دیکەی ڕێژەی فیدراڵ ڕیزێڤ لە کانوونی دووەمدا بە نرخ خەمڵاندووە. پرسیاری ئەم وتارە ئەوەیە کە گۆڕانی ڕێژەی ڕاستەقینەی ئەمریکا چۆن و بە چ چڕییەک لە نێوان دراوە سەلامەت و مەترسیدارەکاندا دابەش دەبێت."
+     ]
+    },
+    {
+     "h": "چەمک: ڕێژەی ڕاستەقینە، جیاوازیی قازانج و دوو کەناڵی کاریگەری لەسەر دراوەکان",
+     "t": [
+      "ڕێژەی سووی ڕاستەقینە (Real Interest Rate) جیاوازیی نێوان ڕێژەی ناوی و هەڵاوسانی چاوەڕوانکراوە. لە 18ی کانوونی یەکەم، جیاوازیی قازانجی ناوی 4.98٪ و قازانجی ڕاستەقینە 2.84٪ بەرامبەر بە 2.14 یەکە بوو کە هەمان هەڵاوسانی سەربەسەر (Breakeven Inflation)ی بازاڕە. لە ڕاپۆرتی سەرەتای کانوونی یەکەمیشدا قازانجی ڕاستەقینەی 2.90٪ بەرامبەر بە قازانجی ناوی 5.01٪، هەڵاوسانی سەربەسەری 2.11٪ی نیشان دەدا.",
+      "بەرزبوونەوەی ڕێژەی ڕاستەقینەی ئەمریکا لە دوو کەناڵەوە کاریگەری لەسەر دراوەکان دادەنێت: کەناڵی یەکەم «جیاوازیی قازانج»ە کە هێشتنەوەی دۆلار بەرامبەر بە دراوە کەم‌قازانجەکان سەرنجڕاکێشتر دەکات و بنەمای مامەڵەکانی هەڵگرتن (Carry Trade)ە؛ کەناڵی دووەم «ئارەزووی مەترسی»یە، چونکە ڕێژەی ڕاستەقینەی بەرزتر تێچووی دابینکردنی دارایی بۆ سەرمایە مەترسیدارەکان زیاد دەکات و دەکرێت ببێتە هۆی داخستنی لەناکاوی پۆزیسیۆنەکانی هەڵگرتن.",
+      "دراوی سەلامەت (Safe Haven Currency) دراوێکە کە لە سەردەمانی فشاری بازاڕدا، واتە دابەزینی پشکەکان و هەڵکشانی ناجێگیری، بەهایەکەی بەرز دەبێتەوە. فرانک سویسری و یەنی ژاپۆنی نموونەی ناسراوی ئەم گروپەن؛ لە بەرامبەردا، دۆلاری ئوسترالی و دۆلاری نیوزیلەندی وەک دراوی پڕقازانج و مەترسیدار دەناسرێن. کەواتە کاریگەریی کۆتاییی ڕێژەی ڕاستەقینە لەسەر هەر دراوێک، ئەنجامی دوو هێزی هەندێک جار دژبەیەکە."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەیییەکان: دراوە سەلامەتەکان، مەترسیی داڕمانی هەڵگرتن و گواستنەوەی سیاسەتی دراویی بۆ ڕێژەی ڕاستەقینە",
+     "t": [
+      "ڕۆناڵدۆ و زۆدەرلیند (2010) لە Review of Finance نیشانیاندا فرانک سویسری و یەنی ژاپۆنی کاتی دابەزینی پشکەکانی ئەمریکا، بەرزبوونەوەی نرخی بۆندەکانی ئەمریکا و بەرزبوونەوەی ناجێگیریی دراو، بەرامبەر بە دۆلار بەهێز دەبن. ئەم دۆزینەوەیە واتە پەیوەندیی نێوان ڕێژە و دراوی سەلامەت لە ڕۆژانی ئاسایی و ڕۆژانی قەیراندا یەک نییە.",
+      "برۆنەرمایر، ناگڵ و پەدێرسێن نیشانیاندا جووڵەی نرخی دراو لە نێوان دراوە پڕقازانج و کەم‌قازانجەکاندا چەماوەییی نەرێنیی هەیە؛ واتە قازانجی هەڵگرتن بە هێواشی کۆ دەبێتەوە و زیانەکەی لەناکاو ڕوو دەدات، بەتایبەت کاتێک ئارەزووی مەترسی و نەختینەیی بۆ دابینکردنی دارایی کەم دەبێتەوە. حەبیب و ئەستراکا (2012)یش بۆیان دەرکەوت کە پێگەی پوختی دارایییە بیانییەکان لە هۆکارە سەرەکییەکانی سەلامەتبوونی دراوێکە و گرنگیی جیاوازیی ڕێژەی سوو لەگەڵ ئەمریکا تەنیا لە قەیرانی ئەم دوایییەدا مانادار بووە.",
+      "هانسۆن و ستەین (2015) لە Journal of Financial Economics ڕاپۆرتیان کرد کە بەرزبوونەوەی 100 خاڵی بنەڕەتی لە قازانجی ناوی 2 ساڵە لە ڕۆژی ڕاگەیاندنی بڕیاری FOMC لەگەڵ بەرزبوونەوەی 42 خاڵی بنەڕەتی لە ڕێژەی ڕاستەقینەی پێشووی 10 ساڵەدا هاوڕێیە. توێژینەوەی ناوەندی توێژینەوە ئابوورییەکانی ژاپۆنیش نیشانی دەدات یەن لە هەموو قەیرانەکاندا بەهێز نەبووە و ڕۆڵی سەلامەتییەکەی زیاتر لە قەیرانە دارایییەکان و بە مەرجی تەندروستیی سیستەمی داراییی ژاپۆن دەرکەوتووە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: مۆدێلی دوو هۆکاریی هەستیاریی دراو بەرامبەر بە ڕێژەی ڕاستەقینە و ئارەزووی مەترسی",
+     "t": [
+      "مۆدێلێکی سادە و تاقیکردنەوەیی ئەوەیە: ڕێژەی گۆڕانی نرخی دراو بەرامبەرە بە هەستیاری بەرامبەر بە ڕێژەی ڕاستەقینە (بێتای ڕێژە) لێکدانی گۆڕانی ڕێژەی ڕاستەقینە، لەگەڵ هەستیاری بەرامبەر بە شۆکی مەترسی لێکدانی پێوەرەی فشاری بازاڕ. بۆ دراوە مەترسیدارەکان هەردوو ڕستەکە بەزۆری هاوئاڕاستەن و بۆ دراوە سەلامەتەکان ڕستەی دووەم دەتوانێت ڕستەی یەکەم پوچەڵ بکاتەوە.",
+      "هەنگاوە کردەییەکان: (1) گۆڕانی ڕێژەی ڕاستەقینە لە چەماوەی TIPS بخوێننەوە، نەک لە ڕێژەی ناوی؛ (2) بێتای ڕێژە بۆ هەر جووت دراوێک بە جیا و لە پەنجەرە خولاوەکاندا مەزەندە بکەن؛ (3) سیاسەتی بانکی ناوەندیی بەرامبەر بخەنە ناو مۆدێلەکەوە، چونکە بەرزکردنەوەی ڕێژەی بانکی ژاپۆن جیاوازیی قازانج بچووک دەکاتەوە؛ (4) چەماوەییی بازاڕی بژاردەی مامەڵە لە ڕێگەی ڕیسک ڕیڤێرسەڵی 25 دێڵتا وەک گەرمپێوی ترسی داڕمانی هەڵگرتن بخوێننەوە.",
+      "تێبینی: ئەو بێتایەی لە دوو خاڵ یان ماوەیەکی کورت بەدەست دێت تەنیا بۆ نیشاندانی میکانیزمەکەیە و جێگیر نییە؛ توێژینەوەکانی سەرەوە نیشانی دەدەن ئەم کۆئێفیسیێنتانە بەپێی ڕژێمی بازاڕ دەگۆڕێن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: بێتای ضمنیی یەن، یۆرۆ و دۆلار بەرامبەر بە ڕێژەی ڕاستەقینە",
+     "t": [
+      "هەنگاوی 1، گۆڕانی ڕێژەی ڕاستەقینەی 10 ساڵە لە کۆتایی 2025 تا 18ی کانوونی یەکەم: 2.84 کەمکردنەوەی 1.93 بەرامبەر بە 0.91 یەکەی سەدی یان 91 خاڵی بنەڕەتییە.",
+      "هەنگاوی 2، بێتای ضمنیی سادە: بەرزبوونەوەی یەک‌ساڵەی USD/JPY بەرامبەر بە 3.41٪ە؛ دابەشکردنی بەسەر 0.91 نزیکەی 3.75٪ بەرامبەر بە هەر یەکەی سەدی ڕێژەی ڕاستەقینە دەدات. هەمان ژماردن بۆ DXY بە گەشەی 7.85٪ دەگاتە 8.63 و بۆ یۆرۆ/دۆلار بە گۆڕانی −9.14٪ دەگاتە −10.04.",
+      "شیکردنەوە: یەن سەرەڕای دووریی زۆری ڕێژەکان، نزیکەی 2.7 جار کەمتر لە یۆرۆ بەرامبەر بە دۆلار لاواز بووە. بەشێکی ئەم جیاوازییە بۆ بەرزکردنەوەی ڕێژەی بانکی ژاپۆن بۆ 1.50٪ و بەشێکی بۆ ڕۆڵی سەلامەتیی یەن دەگەڕێتەوە.",
+      "هەنگاوی 3، سیناریۆی گریمانەیی: ئەگەر ڕێژەی ڕاستەقینە 0.25 یەکەی سەدی دیکە بەرز ببێتەوە و بێتای یەن جێگیر بمێنێتەوە، گۆڕانی چاوەڕوانکراو 3.75 لێکدانی 0.25 واتە 0.94٪ە و USD/JPY لە 161.684ەوە دەگاتە نزیکەی 163.20. ئەم ژمارەیە پێشبینی نییە، تەنیا قەبارەی هەستیارییەکە نیشان دەدات.",
+      "هەنگاوی 4، گەرمپێوی ترس: ڕیسک ڕیڤێرسەڵی 25 دێڵتای یەک‌مانگەی USD/JPY لە 22ی کانوونی یەکەم −1.59 و بۆ یۆرۆ/دۆلار −0.87 بوو. ڕێژەی ئەم دوو ژمارەیە نزیکەی 1.83ە؛ واتە بازاڕ بۆ بیمەی بەهێزبوونی لەناکاوی یەن نزیکەی 1.83 جار زیاتر لە بیمەی هاوشێوە بۆ یۆرۆ پارە دەدات."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "گەورەترین هەڵە، گشتاندنی هێڵیی بێتا بۆ ڕۆژانی قەیرانە. چەماوەییی نەرێنیی مامەڵەکانی هەڵگرتن واتە دراوە سەلامەتەکان ڕەنگە لە چەند دانیشتنێکدا بەشێکی گەورەی لاوازبوونی چەند مانگە قەرەبوو بکەنەوە؛ هەروەک چۆن ڕیسک ڕیڤێرسەڵی نەرێنیی USD/JPY نیشانی دەدات، بازاڕ ئەم ئەگەرە بە جددی وەردەگرێت.",
+      "هەڵەی دووەم، پشتگوێخستنی سیاسەتدانەری بەرامبەر و دەستوەردانی دراوییە. بە 83.8٪ ئەگەری بەرزکردنەوەی ڕێژەی فیدراڵ ڕیزێڤ لە کانوونی دووەم و بەرزبوونەوەی هاوکاتی ڕێژەی بانکی ژاپۆن، جیاوازیی قازانج دەکرێت لە هەردوو لاوە بگۆڕێت.",
+      "«پاشەکەوتی لایەکی جیهان ڕێژەی سوودی لایەکەی تر نزم ڕادەگرێت؛ هیچ ئابوورییەک چیتر تەنها بە پارەی خۆی نرخی بۆ دانانرێت.» — ئومێد دەباغچی مکری",
+      "مۆدێلەکانی ئەم وتارە ئامێری پێوانەکردنی هەستیارین، نەک نەخشەی مامەڵە؛ هەر مەزەندەیەک بە پەنجەرەی کاتیی جیاواز تاقی بکەنەوە و قەبارەی پۆزیسیۆنەکە بە سیناریۆی گەشبینانە مەزەندە بکەن. ئەم بابەتە فێرکارییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕێژەی ڕاستەقینە لە چەماوەی TIPS بخوێننەوە و هەڵاوسانی سەربەسەر جیا بکەنەوە.",
+    "بێتای هەر جووت دراوێک بە جیا و لە پەنجەرە خولاوەکاندا مەزەندە بکەن.",
+    "بڕیارەکانی بانکی ناوەندیی لایەنی بەرامبەر (بانکی ژاپۆن، بانکی نیشتمانیی سویسرا) لە مۆدێلەکەدا لەبەرچاو بگرن.",
+    "ڕیسک ڕیڤێرسەڵی 25 دێڵتا وەک پێوەرەی ترسی داڕمانی هەڵگرتن چاودێری بکەن.",
+    "هەر سیناریۆیەک بە دۆخێکی قەیران کە دراوی سەلامەت لەناکاو بەهێز دەبێت تاقی بکەنەوە."
+   ],
+   "mistakes": [
+    "یەکگرتنی ڕێژەی ناوی و ڕێژەی ڕاستەقینە لە شیکاریی دراودا.",
+    "گریمانەی ئەوەی کە یەن یان فرانک لە هەر قەیرانێکدا حەتمەن بەهێز دەبن.",
+    "مەزەندەکردنی بێتا لە دوو خاڵ و بەکارهێنانی وەک پێشبینی.",
+    "بێئاگایی لە چەماوەییی نەرێنیی قازانجی مامەڵەکانی هەڵگرتن و مەترسیی داخستنی لەناکاو."
+   ],
+   "terms": [
+    [
+     "Real Interest Rate",
+     "ڕێژەی سووی ناوی کەمکردنەوەی هەڵاوسانی چاوەڕوانکراو؛ لە ئەمریکا لە قازانجی TIPS دەخوێنرێتەوە."
+    ],
+    [
+     "Safe Haven Currency",
+     "دراوێک کە لە سەردەمانی دابەزینی پشکەکان و بەرزبوونەوەی ناجێگیری بەهێز دەبێت، وەک فرانک سویسری و یەنی ژاپۆنی."
+    ],
+    [
+     "Carry Trade",
+     "قەرزکردن بە دراوی کەم‌قازانج و وەبەرهێنان لە دراوی پڕقازانج بۆ بەدەستهێنانی جیاوازیی قازانج."
+    ],
+    [
+     "Risk Reversal",
+     "جیاوازیی ناجێگیریی ضمنیی بژاردەی کڕین و فرۆشتن بە دێڵتای یەکسان؛ نیشاندەری چەماوەیی و ئاڕاستەی ترسی بازاڕ."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2170,5 +2346,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:17:05+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:17:09+00:00"
+  }
  }
 }

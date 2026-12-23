@@ -386,6 +386,174 @@
      "دیرش جریان نقدی؛ میانگین زمانی دریافت جریان‌های نقدی سهم که حساسیت آن به نرخ تنزیل را تعیین می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "The PEG Ratio in Relative Valuation: Limitations in a High-Interest-Rate Environment",
+   "dek": "Understand what the PEG ratio (Price-to-Earnings divided by earnings growth) measures and what it ignores, why 'PEG equals one' is no longer a benchmark for cheapness in a period where the U.S. 10-year Treasury yield is above 5%, and how to reverse the effect of the discount rate on this multiple with a few simple calculations.",
+   "sections": [
+    {
+     "h": "Context: High earnings growth, rising interest rates",
+     "t": [
+      "FactSet estimates 16.4% earnings growth for the S&P 500 for 2027; growth for the Magnificent 7 is 14.0% and 17.3% for the other 493 companies. The forward 12-month P/E ratio was 17.7 on November 5, lower than the five-year average of 19.8 and the ten-year average of 19.1; the index's trailing P/E is reported at 22.4.",
+      "Simultaneously, the Federal Reserve raised rates by 0.25 percentage points on December 9 to 4.00%–4.25%, signaled the possibility of two more hikes in 2027, and raised the neutral rate estimate from 3.2% to 3.4%. The 10-year Treasury yield was 5.02% on December 21, and the S&P 500 has grown 8.48% in one year."
+     ]
+    },
+    {
+     "h": "Concept: What PEG normalizes and what it does not",
+     "t": [
+      "PEG equals P/E divided by the expected earnings growth rate (in percent). Its logic is simple: a higher P/E is justified when backed by higher growth. P/E can be trailing (past 12-month earnings) or forward (estimated next 12-month earnings), and PEG inherits this duality.",
+      "The problem lies in the denominator: fair P/E depends not only on growth but also on the discount rate, growth sustainability, and the payout ratio. PEG only normalizes growth; if the discount rate rises, the fair P/E falls, but the 'PEG equals one' threshold does not change.",
+      "“At the peak of history's manias, assets were no longer measured by their earnings but by how fast they were rising; once momentum replaces fundamentals, momentum only has to slow for everything to collapse.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: PEG bias, discount rate, and cash flow duration",
+     "t": [
+      "Easton showed that PEG accounts for differences in short-term earnings growth but implicitly assumes that short-term growth forecasts describe the long-term future; the implied rate of return estimated from PEG is biased downward, although this bias and the weakness of correlation are much larger for P/E-based estimates.",
+      "Cochrane, in his American Finance Association presidential address, concluded that almost all variations in the price-dividend ratio come from changes in the discount rate, not from changes in growth expectations; meaning a metric that does not see the discount rate misses the main part of the story.",
+      "Weber found that stocks with high cash flow duration have had 1.10% lower monthly returns than short-duration stocks. However, Maloney & Moskowitz warned that the direct link between style returns and interest rates is weak and unstable; therefore, the rate should be incorporated into valuation rather than turned into a timing signal."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Rate-adjusted PEG",
+     "t": [
+      "Always construct PEG with P/E and growth on the same horizon: forward P/E with next year's growth, not trailing P/E with five-year growth.",
+      "For each stock, calculate the fair P/E using a simple discount model (payout ratio ÷ (discount rate minus long-term growth)) under two rate scenarios and construct the fair PEG from it.",
+      "Compare the earnings yield (the inverse of P/E) with the 10-year Treasury yield; a small gap means a smaller margin of safety for growth forecast errors.",
+      "Compare PEG only among companies with similar risk, leverage, and growth sustainability.",
+      "If short-term growth is significantly higher than defensible long-term growth, per Easton's findings, treat PEG as a ranking indicator, not a valuation estimate."
+     ]
+    },
+    {
+     "h": "Example using today's data: Index PEG and a hypothetical stock at two rates",
+     "t": [
+      "Step 1, Index PEG: Forward P/E of 17.7 divided by 16.4% growth equals 1.08; with a trailing P/E of 22.4, this ratio becomes 1.37. The choice of the numerator alone has created a 0.29 unit difference.",
+      "Step 2, Segmenting groups: If both groups traded at the index P/E of 17.7 (assumption), the PEG of the Magnificent 7 with 14.0% growth would be 1.26, and the PEG of the other 493 companies with 17.3% growth would be 1.02; a lower PEG is not necessarily cheap if the higher growth is not sustainable.",
+      "Step 3, Today's discount rate: With a 10-year yield of 5.02% and a hypothetical equity risk premium of 4%, the discount rate is 9.02%. For a stock with a hypothetical payout ratio of 0.4 and a hypothetical long-term growth of 5%, the fair P/E is 9.95 and the fair PEG is 1.99.",
+      "Step 4, The same stock with a rate 3 units lower: If the 10-year yield were 2.02% (hypothetical), the discount rate would be 6.02%, the fair P/E 39.22, and the fair PEG 7.84. With constant growth, the mere change in rate has made the fair PEG about 3.94 times higher; the fixed 'PEG equals one' threshold does not see this difference.",
+      "Step 5, Earnings yield versus bonds: The index forward earnings yield is 5.65% and is only 0.63 percentage points higher than the 5.02% yield of the 10-year bond; a narrow margin to absorb the error of the 16.4% growth estimate."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "The model in steps 3 and 4 is very sensitive to the difference between the discount rate and growth; when this difference narrows, the fair P/E rises explosively. Use it to show the direction of the rate effect, not for a target price.",
+      "The forward P/E of 17.7 is as of November 5, and since then, both price and earnings estimates have changed; construct PEG with contemporaneous data.",
+      "Analysts' expected growth is an estimate and can be revised; a PEG built on optimistic growth shows false cheapness. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have paired P/E and growth on the same time horizon (forward with forward).",
+    "I have calculated the fair P/E in at least two discount rate scenarios.",
+    "I have compared the earnings yield with the 10-year bond yield.",
+    "I have assessed the sustainability of short-term growth against defensible long-term growth.",
+    "I have compared PEG only among companies with similar risk and leverage."
+   ],
+   "mistakes": [
+    "Using the fixed 'PEG equals one' threshold without regard to the level of interest rates.",
+    "Dividing trailing P/E by future growth or vice versa.",
+    "Extrapolating the growth of a boom year to all future years.",
+    "Comparing the PEG of a loss-making company or one with negative growth, which is effectively meaningless."
+   ],
+   "terms": [
+    [
+     "PEG Ratio",
+     "P/E ratio divided by the expected earnings growth rate in percent."
+    ],
+    [
+     "Earnings Yield",
+     "Earnings yield; the inverse of P/E, used for comparison with bond yields."
+    ],
+    [
+     "Cash Flow Duration",
+     "Cash flow duration; the time-weighted average of receiving a stock's cash flows, which determines its sensitivity to the discount rate."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مضرب PEG لە هەڵسەنگاندنی ڕێژەییدا: سنووردارکردنەکان لە سەردەمی ڕێژەی سوودی بەرزدا",
+   "dek": "تێبگە کە ڕێژەی PEG (نرخ بۆ قازانج دابەشکراو بەسەر گەشەی قازانج) چی دەپێوێت و چی پشتگوێ دەخات، بۆچی لە سەردەمێکدا کە قازانجی قەواڵەی دەساڵەی ئەمریکا لە سەرووی 5 لەسەدەوەیە «PEG یەکسان بە یەک» ئیتر پێوەرێکی هەرزانی نییە و چۆن بە چەند ژمێرکارییەکی سادە کاریگەریی ڕێژەی داشکاندن بۆ ئەم مضربە بگەڕێنیتەوە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: گەشەی قازانجی بەرز، ڕێژەی سوودی ڕوو لە هەڵکشان",
+     "t": [
+      "FactSet بۆ ساڵی 2027 گەشەی 16.4 لەسەدی قازانجی S&P 500 مەزەندە دەکات؛ گەشەی حەوت کۆمپانیا گەورەکە (Magnificent 7) 14.0 لەسەد و 493 کۆمپانیاکەی دیکە 17.3 لەسەد. ڕێژەی P/Eی داهاتووی دوازدە مانگە لە 5ی نۆڤەمبەر 17.7 بوو، نزمتر لە تێکڕای پێنج ساڵەی 19.8 و دە ساڵەی 19.1؛ P/Eی ڕابردووی شاخصەکە 22.4 ڕاگەیەندراوە.",
+      "هاوکات فیدراڵ ڕیزێڤ لە 9ی دیسەمبەر ڕێژەکەی 0.25 یەکەی لەسەد بەرز کردەوە و گەیاندیە 4.00 بۆ 4.25 لەسەد، باسی ئەگەری دوو بەرزکردنەوەی دیکەی لە 2027 کرد و مەزەندەی ڕێژەی بێلایەنی لە 3.2 بۆ 3.4 لەسەد بەرز کردەوە. قازانجی قەواڵەی دەساڵە لە 21ی دیسەمبەر 5.02 لەسەد بوو و S&P 500 لە یەک ساڵدا 8.48 لەسەد گەشەی کردووە."
+     ]
+    },
+    {
+     "h": "چەمک: PEG چی ئاسایی دەکاتەوە و چی نا",
+     "t": [
+      "PEG یەکسانە بە P/E دابەشکراو بەسەر ڕێژەی گەشەی چاوەڕوانکراوی قازانج (بە لەسەد). لۆژیکەکەی سادەیە: P/Eی بەرزتر کاتێک جێگەی پاساوە کە گەشەیەکی بەرزتر لە پشتەوە بێت. P/E دەکرێت ڕابردوو (قازانجی دوازدە مانگی ڕابردوو) یان داهاتوو (قازانجی مەزەندەکراوی دوازدە مانگی داهاتوو) بێت و PEG ئەم دووانەییە بە میرات وەردەگرێت.",
+      "کێشەکە لە مخرجەکەدایە: P/Eی دادپەروەرانە نەک تەنها بە گەشە، بەڵکو بە ڕێژەی داشکاندن، سەقامگیریی گەشە و ڕێژەی دابەشکردنی قازانجەوە بەندە. PEG تەنها گەشە ئاسایی دەکاتەوە؛ ئەگەر ڕێژەی داشکاندن بەرز ببێتەوە، P/Eی دادپەروەرانە دادەبەزێت بەڵام ئاستەنگی «PEG یەکسان بە یەک» گۆڕانی بەسەردا نایەت.",
+      "«لە لووتکەی شێتییە مێژووییەکاندا سامانیان چیتر بە قازانجەکەی نەدەپێوا، بە خێرایی گرانبوونەکەی دەیانپێوا؛ کاتێک تاو جێی بناغە دەگرێتەوە، بەسە تاوەکە کەم بێتەوە تا هەموو شت بڕووخێت.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: لاریی PEG، ڕێژەی داشکاندن و ماوەی ڕۆیشتنی پارە",
+     "t": [
+      "ئیستۆن (Easton) نیشانی دا PEG جیاوازیی گەشەی کورتخایەنی قازانج لەبەرچاو دەگرێت، بەڵام بە شێوەیەکی ناڕاستەوخۆ وادادەنێت پێشبینیی گەشەی کورتخایەن، داهاتووی درێژخایەنیش وەسف دەکات؛ ڕێژەی قازانجی ناڕاستەوخۆی مەزەندەکراو لە PEG بەرەو خوارەوە لاریی هەیە، هەرچەند ئەم لارییە و لاوازیی پەیوەندییە بۆ مەزەندەکانی بنەماکراو لەسەر P/E زۆر گەورەترە.",
+      "کاکرین (Cochrane) لە وتاری سەرۆکایەتیی ئەنجومەنی دارایی ئەمریکا گەیشتە ئەو ئەنجامەی نزیکەی هەموو گۆڕانکارییەکانی ڕێژەی نرخ بۆ قازانجی دابەشکراو لە گۆڕانی ڕێژەی داشکاندنەوە دێت، نەک لە گۆڕانی چاوەڕوانیی گەشە؛ واتە پێوەرێک کە ڕێژەی داشکاندن نەبینێت، بەشە سەرەکییەکەی چیرۆکەکە نابینێت.",
+      "وێبەر (Weber) بۆی دەرکەوت پشکەکانی خاوەن ماوەی ڕۆیشتنی پارەی بەرز، مانگانە 1.10 لەسەد قازانجی کەمتریان لە پشکەکانی خاوەن ماوەی کورت هەبووە. لەگەڵ ئەوەشدا مالۆنی و مۆسکۆویتس (Maloney & Moskowitz) هۆشدارییان دا پەیوەندیی ڕاستەوخۆی قازانجی شێوازەکان لەگەڵ ڕێژەی سوود لاواز و ناجێگیرە؛ کەواتە ڕێژەکە دەبێت لە هەڵسەنگاندندا لەبەرچاو بگیرێت، نەک بکرێتە ئاماژەی کات دیاریکردن."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: PEGی ڕێکخراو لەگەڵ ڕێژە",
+     "t": [
+      "PEG هەمیشە لەگەڵ P/E و گەشەی هاوئاسۆ دروست بکەن: P/Eی داهاتوو لەگەڵ گەشەی ساڵی داهاتوو، نەک P/Eی ڕابردوو لەگەڵ گەشەی پێنج ساڵە.",
+      "بۆ هەر پشکێک، P/Eی دادپەروەرانە بە مۆدێلێکی سادەی داشکاندن (ڕێژەی دابەشکردنی قازانج ÷ (ڕێژەی داشکاندن کەمکردنەوەی گەشەی درێژخایەن)) لە دوو سیناریۆی ڕێژەدا حیساب بکەن و PEGی دادپەروەرانە لەو دروست بکەن.",
+      "قازانجی پشک (پێچەوانەی P/E) لەگەڵ قازانجی قەواڵەی دەساڵە بەراورد بکەن؛ مەودای کەم واتە حاشییەی دڵنیایی کەمتر بۆ هەڵەی پێشبینیی گەشە.",
+      "PEG تەنها لە نێوان کۆمپانیاکانی خاوەن مەترسی، قەرز و سەقامگیریی گەشەی هاوشێوەدا بەراورد بکەن.",
+      "ئەگەر گەشەی کورتخایەن لە گەشەی درێژخایەنی جێگەی بەرگری زۆر زیاترە، بەپێی دۆزینەوەکەی ئیستۆن PEG بە نیشاندەری ڕیزبەندی بزانن، نەک مەزەندەی نرخ."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: PEGی شاخص و پشکێکی گریمانەیی لە دوو ڕێژەدا",
+     "t": [
+      "هەنگاوی 1، PEGی شاخص: P/Eی داهاتووی 17.7 دابەشکراو بەسەر گەشەی 16.4 لەسەد یەکسانە بە 1.08؛ بە P/Eی ڕابردووی 22.4 هەمان ڕێژە دەبێتە 1.37. هەڵبژاردنی صورتەکەی کسر بە تەنیا 0.29 یەکە جیاوازی دروست کردووە.",
+      "هەنگاوی 2، جیاکردنەوەی گروپەکان: ئەگەر هەردوو گروپ بە P/Eی شاخص واتە 17.7 مامەڵەیان دەکرد (گریمانە)، PEGی حەوت کۆمپانیا گەورەکە بە گەشەی 14.0 لەسەد دەبووە 1.26 و PEGی 493 کۆمپانیاکەی دیکە بە گەشەی 17.3 لەسەد دەبووە 1.02؛ PEGی نزمتر بە مەرج نییە هەرزانی بێت ئەگەر گەشەی بەرزتر سەقامگیر نەبێت.",
+      "هەنگاوی 3، ڕێژەی داشکاندنی ئەمڕۆ: بە قازانجی دەساڵەی 5.02 لەسەد و قەرەبووی مەترسیی پشکی گریمانەیی 4 لەسەد، ڕێژەی داشکاندن 9.02 لەسەد دەبێت. بۆ پشکێک بە ڕێژەی دابەشکردنی قازانجی گریمانەیی 0.4 و گەشەی درێژخایەنی گریمانەیی 5 لەسەد، P/Eی دادپەروەرانە یەکسانە بە 9.95 و PEGی دادپەروەرانە 1.99 دەبێت.",
+      "هەنگاوی 4، هەمان پشک بە ڕێژەی 3 یەکە نزمتر: ئەگەر قازانجی دەساڵە 2.02 لەسەد بوایە (گریمانە)، ڕێژەی داشکاندن 6.02 لەسەد، P/Eی دادپەروەرانە 39.22 و PEGی دادپەروەرانە 7.84 دەبوو. بە گەشەی جێگیر، تەنها گۆڕانی ڕێژە PEGی دادپەروەرانەی نزیکەی 3.94 هێندە کردووە؛ ئاستەنگی جێگیری «PEG یەکسان بە یەک» ئەم جیاوازییە نابینێت.",
+      "هەنگاوی 5، قازانجی پشک بەرامبەر قەواڵە: قازانجی پشکی داهاتووی شاخص 5.65 لەسەد دەبێت و تەنها 0.63 یەکەی لەسەد بەرزتر لە قازانجی 5.02 لەسەدی قەواڵەی دەساڵە جێگیر بووە؛ حاشییەیەکی تەسک بۆ وەرگرتنی هەڵەی مەزەندەی گەشەی 16.4 لەسەد."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "مۆدێلی هەنگاوی 3 و 4 بە جیاوازیی ڕێژەی داشکاندن و گەشە زۆر هەستیارە؛ کاتێک ئەم جیاوازییە بچووک دەبێتەوە، P/Eی دادپەروەرانە بە شێوەیەکی تەقینەوەیی بەرز دەبێتەوە. بۆ نیشاندانی ئاڕاستەی کاریگەریی ڕێژە بەکاری بهێنن، نەک بۆ نرخی ئامانج.",
+      "P/Eی داهاتووی 17.7 پەیوەستە بە 5ی نۆڤەمبەر و لە دوای ئەوە نرخ و مەزەندەی قازانج هەردوو گۆڕاون؛ PEG بە داتای هاوکات دروست بکەن.",
+      "گەشەی چاوەڕوانکراوی شیکارەکان مەزەندەیە و دەکرێت پێداچوونەوەی بۆ بکرێت؛ PEGی دروستکراو لەسەر گەشەی گەشبینانە، هەرزانیی ساختە نیشان دەدات. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "P/E و گەشەم لە یەک ئاسۆی کاتیدا (داهاتوو لەگەڵ داهاتوو) جووت کردووە.",
+    "P/Eی دادپەروەرانەم لە کەمترین دوو سیناریۆی ڕێژەی داشکاندندا حیساب کردووە.",
+    "قازانجی پشکم لەگەڵ قازانجی قەواڵەی دەساڵە بەراورد کردووە.",
+    "سەقامگیریی گەشەی کورتخایەنم بە گەشەی درێژخایەنی جێگەی بەرگری پێواوە.",
+    "PEGم تەنها لە نێوان کۆمپانیاکانی خاوەن مەترسی و قەرزی هاوشێوەدا بەراورد کردووە."
+   ],
+   "mistakes": [
+    "بەکارهێنانی ئاستەنگی جێگیری «PEG یەکسان بە یەک» بەبێ سەرنجدان بە ئاستی ڕێژەی سوود.",
+    "دابەشکردنی P/Eی ڕابردوو بەسەر گەشەی داهاتوو یان بەپێچەوانەوە.",
+    "برەودان بە گەشەی ساڵێکی پڕ لە دەستکەوت بۆ هەموو ساڵەکانی داهاتوو.",
+    "بەراوردکردنی PEGی کۆمپانیای زیانبار یان خاوەن گەشەی نەرێنی کە بە کردەوە بێمانایە."
+   ],
+   "terms": [
+    [
+     "PEG Ratio",
+     "ڕێژەی P/E دابەشکراو بەسەر ڕێژەی گەشەی چاوەڕوانکراوی قازانج بە لەسەد."
+    ],
+    [
+     "Earnings Yield",
+     "قازانجی پشک؛ پێچەوانەی P/E کە بۆ بەراوردکردن لەگەڵ قازانجی قەواڵە بەکاردێت."
+    ],
+    [
+     "Cash Flow Duration",
+     "ماوەی ڕۆیشتنی پارە؛ تێکڕای کاتی وەرگرتنی ڕۆیشتنە پارەییەکانی پشک کە هەستیارییەکەی بەرامبەر ڕێژەی داشکاندن دیاری دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1607,5 +1775,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:17:52+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:17:59+00:00"
+  }
  }
 }

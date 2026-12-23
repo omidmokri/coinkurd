@@ -401,6 +401,172 @@
      "جدایی بازارها به دلیل محدودیت سرمایه که اجازه می‌دهد یک دارایی در دو بازار دو قیمت پایدار داشته باشد."
     ]
    ]
+  },
+  "en": {
+   "title": "A-share vs. H-share premium in China: The Hang Seng AH Premium Index",
+   "dek": "Understand why the same shares of a Chinese company trade at a higher price in Shanghai than in Hong Kong, and calculate the AH premium, the yuan cross-rate, and the implied expected return step-by-step using December 2026 data.",
+   "sections": [
+    {
+     "h": "Context: One company, two prices, two markets",
+     "t": [
+      "The Hang Seng Index closed at 22126.36 on December 15, 2026, down 0.9%, while the CSI 300 in mainland China fell only 0.2%. According to site data, the Hang Seng was at 22214.8 on December 21 with a one-year change of -12.99%, and the Shanghai Composite Index was at 3624.26 with a one-year change of -7.14%.",
+      "Mainland investors bought 11.7 billion HKD worth of Hong Kong shares in November via the Stock Connect, following a net sale of 28 billion HKD in October. This Southbound flow is the most significant force shifting the price gap between A-shares and H-shares.",
+      "The Hang Seng AH Premium Index was below 120 in April 2026, following a peak of 157.89 in February 2024; the reason cited was the valuation of Chinese tech companies by global investors. In August 2026, however, the average A-share premium reached 23% again, nearing its one-year high."
+     ]
+    },
+    {
+     "h": "Concept: The AH premium and what the index measures",
+     "t": [
+      "Many large Chinese companies have both A-shares (yuan-denominated, in Shanghai or Shenzhen) and H-shares (HKD-denominated, on the Hong Kong Stock Exchange). Shareholder rights are identical in both, but the buyers differ. The AH premium is the A-share price converted to HKD, divided by the H-share price, minus one.",
+      "The Hang Seng AH Premium Index shows the weighted average of these ratios for dual-listed companies: a figure of 100 means parity, above 100 means A-shares are more expensive, and its distance from 100 is approximately the average percentage premium. Since rights are identical, a persistent premium is a sign of differences in expected return, liquidity, information, and capital constraints."
+     ]
+    },
+    {
+     "h": "Research evidence: Expected return, information, and speculation",
+     "t": [
+      "Fernald and Rogers showed in the Chinese A- and B-share markets that foreigners paid only about one-quarter of the domestic price for identical shares, and this gap is consistent with the simplest pricing model and a difference of about four percentage points in expected return; they attributed the lower domestic expected return to a lack of investment options in China.",
+      "Chan, Menkveld, and Yang showed that measures of information asymmetry—namely, price impact and the adverse selection component in the bid-ask spread—explain 44% and 46% of the cross-sectional variation in B-share discounts, respectively, and are more significant than all control variables in a multivariate model.",
+      "Mei, Scheinkman, and Xiong, using a two-tier market with strict short-selling constraints, showed that speculative trading explains a significant portion of the price difference between the two tiers. Thus, the AH premium is a combination of three components: the difference in discount rates, information differences, and the speculative premium."
+     ]
+    },
+    {
+     "h": "Analytical framework: Decomposing the premium into measurable components",
+     "t": [
+      "Construct the conversion rate correctly: The A-share price is in yuan and must be converted to HKD using the yuan cross-rate; the HKD is pegged to the USD within a band of 7.75 to 7.85.",
+      "Interpret the premium using a simple discount model: The ratio of the two prices is approximately equal to the ratio of (expected return minus growth) in the two markets; extract the implied gap in expected return from the premium.",
+      "Compare the implied gap with the difference in interest rates on both sides of the border and isolate the Southbound flow as a short-term force.",
+      "Compare the premium of each stock with the index average; less liquid stocks usually have a higher premium because information asymmetry is greater for them."
+     ]
+    },
+    {
+     "h": "Example using today's data: From exchange rate to implied return",
+     "t": [
+      "Step 1, reading the index: A level of 120 means a 20% average premium, and a peak of 157.89 means 57.89%. The decline from the peak to 120 is -24.0%.",
+      "Step 2, cross-rate: The midpoint of the HKD band is 7.80 and the offshore yuan was 6.6996 against the USD; thus, each yuan is approximately 1.1642 HKD.",
+      "Step 3, premium of a hypothetical stock: If an A-share is hypothetically 30 yuan and an H-share is 25 HKD, the A-share is equivalent to 34.93 HKD and its premium is 39.72%, higher than the 23% August average.",
+      "Step 4, implied return: With a hypothetical expected return of 10% in Hong Kong and a hypothetical growth of 5%, a 23% premium means (return minus growth) in the A-market is 4.07%; the expected return of A is about 9.07% and the gap is only 0.93 percentage points. With the same assumptions, the four-percentage-point gap of Fernald and Rogers creates a 5x price ratio, consistent with foreigners paying about one-quarter of the price.",
+      "Step 5, rates on both sides of the border: One-month HIBOR is about 3.6% and China's seven-day reverse repo rate is 1.40%; the 2.2 percentage point gap, which is larger than the 0.93 percentage point implied gap, explains why domestic Chinese capital accepts a lower discount rate.",
+      "Step 6, one-year relative performance: With -7.14% for Shanghai, -12.99% for the Hang Seng, and about 4% yuan growth, the Shanghai index in HKD terms has outperformed the Hang Seng by about 10.99%; the composition of the two indices is different, but the direction is consistent with the rise in the premium in 2026."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "The AH premium is not directly arbitrageable: A-shares and H-shares are not convertible into one another, short selling is limited, and Stock Connect quotas and rules can change. The premium can remain high for years or even reverse, as occurred in some tech stocks.",
+      "The discount model was built assuming identical growth in both markets; if the two groups of investors expect different growth, the implied return gap is misleading. The yuan exchange rate risk also affects every comparison. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Convert the A-share price using the yuan to HKD cross-rate.",
+    "Translate the index level into an average percentage premium.",
+    "Compare the implied expected return gap with the interest rate difference between the two markets.",
+    "Track Southbound flow monthly.",
+    "Assess each stock's premium against the index average and its liquidity."
+   ],
+   "mistakes": [
+    "Assuming that a high premium will close soon, while direct arbitrage is not possible.",
+    "Comparing A-share and H-share prices without currency conversion.",
+    "Equating a change in the premium with a change in the company's fundamental value.",
+    "Ignoring the difference in the composition of the Shanghai and Hang Seng indices when comparing performance."
+   ],
+   "terms": [
+    [
+     "AH Premium",
+     "The ratio of the A-share price converted to HKD to the H-share price of the same company, minus one."
+    ],
+    [
+     "Southbound Flow",
+     "Buying and selling of Hong Kong shares by mainland Chinese investors via the Stock Connect."
+    ],
+    [
+     "Market Segmentation",
+     "Market segmentation due to capital constraints that allows an asset to have two stable prices in two markets."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پرمیۆمی پشکی A بەرامبەر H لە چین: پێوەرەی Hang Seng AH Premium",
+   "dek": "تێبگە بۆچی هەمان پشکی کۆمپانیایەکی چینی لە شەنگهای بە نرخێکی گرانتر لە هۆنگ کۆنگ مامەڵەی پێوە دەکرێت و بە بەکارهێنانی داتای کانوونی یەکەمی 2026، پرمیۆمی AH، نرخی تێپەڕی یوان و چاوەڕوانیی قازانجی تێگەیشتوو بە هەنگاو بە هەنگاو حیساب بکە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەتەکە: یەک کۆمپانیا، دوو نرخ، دوو بازاڕ",
+     "t": [
+      "پێوەرەی هانگ سەنگ لە 15ی کانوونی یەکەمی 2026 بە دابەزینی 0.9% لەسەر 22126.36 داخرا، لە کاتێکدا لە خاکی سەرەکی چین CSI 300 تەنها 0.2% دابەزی. بەپێی داتای ماڵپەڕەکە، هانگ سەنگ لە 21ی کانوونی یەکەم 22214.8 بوو بە گۆڕانکاریی ساڵانەی -12.99%، و پێوەرەی تێکەڵەی شەنگهای 3624.26 بوو بە گۆڕانکاریی ساڵانەی -7.14%.",
+      "وەبەرهێنەرانی خاکی سەرەکی لە تشرینی دووەم لە ڕێگەی Stock Connect بڕی 11.7 ملیار دۆلاری هۆنگ کۆنگ پشکی هانگ سەنگیان کڕی، ئەمەش دوای فرۆشتنی پوختی 28 ملیار دۆلاری هۆنگ کۆنگ لە تشرینی یەکەم. ئەم جوڵەیەی بەرەو باشوور (Southbound) گرنگترین هێزە کە مەودای نرخی پشکی A و H دەگۆڕێت.",
+      "پێوەرەی پرمیۆمی AHی هانگ سەنگ لە نیسانی 2026 لە خوار 120 بوو، دوای ئەوەی لە شوباتی 2024 گەیشتە لوتکەی 157.89؛ هۆکارەکەشی بە کەم نرخاندنی کۆمپانیا تەکنەلۆژییە چینییەکان لەلایەن وەبەرهێنەرانی جیهانییەوە دەستنیشان کرا. بەڵام لە ئابی 2026 تێکڕای پرمیۆمی پشکی A دیسان گەیشتەوە 23% و نزیک بووەوە لە بەرزترین ئاستی ساڵانە."
+     ]
+    },
+    {
+     "h": "چەمک: پرمیۆمی AH و ئەوەی پێوەرەکە دەیپێوێت",
+     "t": [
+      "زۆرێک لە کۆمپانیا گەورە چینییەکان هەم پشکی A (بە یوان، لە شەنگهای یان شێنجن) و هەم پشکی H (بە دۆلاری هۆنگ کۆنگ، لە بۆرسەی هۆنگ کۆنگ)یان هەیە. مافی پشکدار لە هەردووکیاندا یەکسانە، بەڵام کڕیارەکان جیاوازن. پرمیۆمی AH واتە نرخی پشکی A دوای گۆڕین بۆ دۆلاری هۆنگ کۆنگ، دابەشکردنی بەسەر نرخی پشکی H، کەمکردنەوەی یەک.",
+      "پێوەرەی پرمیۆمی AHی هانگ سەنگ تێکڕای کێشراوی ئەم ڕێژانە بۆ کۆمپانیا دوو بۆرسەییەکان نیشان دەدات: ژمارەی 100 واتە یەکسانی، سەرووی 100 واتە پشکی A گرانترە، و مەوداکەی لە 100 نزیکەی هەمان پرمیۆمی سەدیی تێکڕایە. چونکە مافەکان یەکسانن، پرمیۆمی جێگیر نیشانەی جیاوازییە لە چاوەڕوانیی قازانج، شلێتی (نەقدینەیی)، زانیاری و سنووردارکردنی سەرمایە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: چاوەڕوانیی قازانج، زانیاری و قۆڵبڕین",
+     "t": [
+      "فێرناڵد و ڕۆجەرز لە بازاڕی پشکی A و Bی چین نیشانیاندا کە بیانییەکان بۆ پشکی تەواو یەکسان تەنها نزیکەی چارەکێکی نرخی ناوخۆییان دەدا و ئەم مەودایە لەگەڵ سادەترین مۆدێلی نرخاندن و جیاوازیی نزیکەی چوار یەکەی سەدی لە چاوەڕوانیی قازانجدا گونجاوە؛ ئەوان چاوەڕوانیی قازانجی نزمی ناوخۆییان بۆ کەمیی بژاردەکانی وەبەرهێنان لە چین گەڕاندەوە.",
+      "چان، مێنکڤێڵد و یانگ نیشانیاندا کە پێوەرەکانی نەبوونی هاوسەنگیی زانیاری، واتە کاریگەریی نرخ و بەشی هەڵبژاردنی نادروست لە جیاوازیی نرخی کڕین و فرۆشتن، بە تەنیا 44 و 46%ی گۆڕانکارییە کاتییەکانی داشکاندنی پشکی B ڕوون دەکەنەوە و لە مۆدێلی فرە گۆڕەکیدا لە هەموو گۆڕەکە کۆنترۆڵییەکان مانادارترن.",
+      "مەی، شینکمان و شیۆنگ بە بازاڕی دوو چینەیی کە سنووردارکردنی توندی فرۆشتنی قەرز (Short selling)ی هەبوو، نیشانیاندا کە مامەڵەی قۆڵبڕانە بەشێکی بەرچاوی جیاوازیی نرخی دوو چینەکە ڕوون دەکاتەوە. کەواتە پرمیۆمی AH تێکەڵەیەکە لە سێ بەش: جیاوازیی نرخی داشکاندن، جیاوازیی زانیاری و پرمیۆمی قۆڵبڕین."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: شیکردنەوەی پرمیۆم بۆ بەشە پێوراوەکان",
+     "t": [
+      "نرخی گۆڕین بە دروستی دروست بکە: نرخی A بە یوانە و دەبێت بە نرخی تێپەڕی یوان بۆ دۆلاری هۆنگ کۆنگ بگۆڕدرێت؛ دۆلاری هۆنگ کۆنگ لە مەودای 7.75 بۆ 7.85 بە دۆلارەوە بەستراوەتەوە.",
+      "پرمیۆم بە مۆدێلی داشکاندنی سادە لێک بدەرەوە: ڕێژەی دوو نرخ نزیکەی یەکسانە بە ڕێژەی (نرخی چاوەڕوانیی قازانج کەمکردنەوەی گەشە) لە دوو بازاڕەکەدا؛ لە پرمیۆمەوە، مەودای تێگەیشتووی چاوەڕوانیی قازانج دەربهێنە.",
+      "مەودای تێگەیشتوو بە جیاوازیی نرخەکانی سوودی دوو لای سنوورەکە بەراورد بکە و جوڵەی بەرەو باشوور وەک هێزێکی کورتخایەن جیا بکەرەوە.",
+      "پرمیۆمی هەر پشکێک بە تێکڕای پێوەرەکە بەراورد بکە؛ پشکە کەم شلێتەکان بەزۆری پرمیۆمی بەرزتریان هەیە، چونکە نەبوونی هاوسەنگیی زانیاری تێیاندا زیاترە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لە نرخی دراوەوە تا قازانجی تێگەیشتوو",
+     "t": [
+      "هەنگاوی 1، خوێندنەوەی پێوەر: ئاستی 120 واتە پرمیۆمی تێکڕای 20% و لوتکەی 157.89 واتە 57.89%. دابەزین لە لوتکەوە بۆ 120 یەکسانە بە -24.0%.",
+      "هەنگاوی 2، نرخی تێپەڕ: ناوەڕاستی مەودای دۆلاری هۆنگ کۆنگ 7.80یە و یوان لە دەرەوەی کەناراوەکان 6.6996 بەرامبەر دۆلار بوو؛ کەواتە هەر یوانێک نزیکەی 1.1642 دۆلاری هۆنگ کۆنگە.",
+      "هەنگاوی 3، پرمیۆمی پشکێکی گریمانەیی: ئەگەر پشکی A بە گریمانە 30 یوان و پشکی H بە گریمانە 25 دۆلاری هۆنگ کۆنگ بێت، پشکی A یەکسانە بە 34.93 دۆلاری هۆنگ کۆنگ و پرمیۆمەکەی 39.72%یە، بەرزتر لە تێکڕای 23%ی ئاب.",
+      "هەنگاوی 4، قازانجی تێگەیشتوو: بە نرخی چاوەڕوانیی قازانجی گریمانەیی 10% لە هۆنگ کۆنگ و گەشەی گریمانەیی 5%، پرمیۆمی 23% واتە (قازانج کەمکردنەوەی گەشە) لە بازاڕی A یەکسانە بە 4.07%؛ چاوەڕوانیی قازانجی A نزیکەی 9.07% و مەوداکە تەنها 0.93 یەکەی سەدییە. بە هەمان گریمانەکان، مەودای چوار یەکەی سەدیی فێرناڵد و ڕۆجەرز ڕێژەی نرخی 5 هێندە دروست دەکات، هاوتەریب لەگەڵ پێدانی نزیکەی چارەکێکی نرخ لەلایەن بیانییەکانەوە.",
+      "هەنگاوی 5، نرخەکانی دوو لای سنوور: هایبۆری یەک مانگە نزیکەی 3.6% و نرخی ڕیپۆی پێچەوانەی حەوت ڕۆژەی چین 1.40%ە؛ مەودای 2.2 یەکەی سەدی، کە لە مەودای تێگەیشتووی 0.93 یەکە گەورەترە، ڕوون دەکاتەوە بۆچی سەرمایەی ناوخۆیی چین نرخی داشکاندنی نزمتر قبوڵ دەکات.",
+      "هەنگاوی 6، ئەنجامی ڕێژەیی ساڵانە: بە -7.14%ی شەنگهای، -12.99%ی هانگ سەنگ و گەشەی نزیکەی 4%ی یوان، پێوەرەی شەنگهای بە دۆلاری هۆنگ کۆنگ نزیکەی 10.99% لە هانگ سەنگ باشتر کاری کردووە؛ تێکەڵەی دوو پێوەرەکە جیاوازە، بەڵام ئاراستەکەی لەگەڵ بەرزبوونەوەی پرمیۆم لە ساڵی 2026 گونجاوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "پرمیۆمی AH شیاوی ئاربیتاجی ڕاستەوخۆ نییە: پشکی A و H شیاوی گۆڕین نین بۆ یەکتر، فرۆشتنی قەرز سنووردارە و پشک و یاساکانی پەیوەندیی بۆرسەکان دەکرێت بگۆڕێت. پرمیۆم دەکرێت ساڵانێک بەرز بمێنێتەوە یان تەنانەت پێچەوانە ببێتەوە، وەک ئەوەی لە هەندێک پشکی تەکنەلۆژیدا ڕوویدا.",
+      "مۆدێلی داشکاندن بە گریمانەی گەشەی یەکسان لە دوو بازاڕەکەدا دروست کرا؛ ئەگەر دوو گروپی وەبەرهێنەر چاوەڕوانیی گەشەی جیاوازیان هەبێت، مەودای تێگەیشتووی قازانج هەڵخەڵەتێنەرە. مەترسیی نرخی دراوی یوانیش کاریگەری لەسەر هەر بەراوردێک هەیە. ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "نرخی A بە نرخی تێپەڕی یوان بۆ دۆلاری هۆنگ کۆنگ بگۆڕە.",
+    "ئاستی پێوەرەکە بۆ پرمیۆمی سەدیی تێکڕا وەربگێڕە.",
+    "مەودای تێگەیشتووی چاوەڕوانیی قازانج بە جیاوازیی نرخی سوودی دوو بازاڕەکە بەراورد بکە.",
+    "جوڵەی بەرەو باشوور بە شێوەی مانگانە بەدواداچوون بکە.",
+    "پرمیۆمی هەر پشکێک بە تێکڕای پێوەرەکە و شلێتییەکەی بپێوە."
+   ],
+   "mistakes": [
+    "گریمانەی ئەوەی کە پرمیۆمی بەرز بەم زووانە دادەخرێت، لە کاتێکدا ئاربیتاجی ڕاستەوخۆ مومکین نییە.",
+    "بەراوردکردنی نرخی A و H بەبێ گۆڕینی دراو.",
+    "یەک زانینی گۆڕانی پرمیۆم لەگەڵ گۆڕانی بەهای بنەڕەتیی کۆمپانیا.",
+    "پشتگوێخستنی جیاوازیی تێکەڵەی پێوەرەی شەنگهای و هانگ سەنگ لە بەراوردکردنی ئەنجامدا."
+   ],
+   "terms": [
+    [
+     "AH Premium",
+     "ڕێژەی نرخی پشکی Aی گۆڕدراو بۆ دۆلاری هۆنگ کۆنگ بۆ نرخی پشکی Hی هەمان کۆمپانیا، کەمکردنەوەی یەک."
+    ],
+    [
+     "Southbound Flow",
+     "کڕین و فرۆشتنی پشکی هۆنگ کۆنگ لەلایەن وەبەرهێنەرانی خاکی سەرەکیی چینەوە لە ڕێگەی پەیوەندیی بۆرسەکان."
+    ],
+    [
+     "Market Segmentation",
+     "جیاکردنەوەی بازاڕەکان بەهۆی سنووردارکردنی سەرمایە کە ڕێگە دەدات داراییەک لە دوو بازاڕدا دوو نرخی جێگیری هەبێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1618,5 +1784,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:51+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:57+00:00"
+  }
  }
 }

@@ -390,6 +390,176 @@
      "شکاف میان بازده حسابی و هندسی که با واریانس بزرگ‌تر می‌شود."
     ]
    ]
+  },
+  "en": {
+   "title": "Mean reversion strategies in stocks with high historical standard deviation",
+   "dek": "A tutorial on quantifying mean reversion using historical standard deviation units: from z-scores and variance ratio tests to volatility drag and position sizing in volatile stocks.",
+   "sections": [
+    {
+     "h": "Context: Weekly rebound following forced liquidation",
+     "t": [
+      "Last week was a clear example of extreme movements in volatile stocks. NVIDIA rose 14.42% in one week according to site data, while its one-month change is -3.11% and its one-year change is -18.78%. The S&P 500 grew 5.22% in the same week and the VIX reached 17.",
+      "This rebound followed a period where margin debt fell 6.1% in November with the semiconductor stock crash and forced liquidation, and Cboe reported that the S&P 500 had fallen more than 3% the previous week, with investors using the dip to liquidate hedges. The move from forced liquidation to a rapid rebound is precisely the environment for which mean reversion strategies are designed."
+     ]
+    },
+    {
+     "h": "Concept: Distance from the mean in terms of the stock's own sigma",
+     "t": [
+      "In volatile stocks, a 10% move may be normal, while in calm stocks it is exceptional. Therefore, the distance from the mean must be normalized by the historical standard deviation of the same stock: the z-score is equal to the period return divided by the historical sigma of the same horizon. Entry and exit criteria are defined in terms of z, not raw percentages.",
+      "Mean reversion implies that part of the price change is transitory. If the price were composed only of permanent components (random walk), the variance of the q-period return would be exactly q times the variance of one period. A variance ratio of less than 1 is a sign of a transitory component and reversion, and greater than 1 is a sign of persistence and momentum.",
+      "The second point is volatility drag: the geometric return is approximately equal to the arithmetic return minus half the variance, so a stock whose arithmetic mean remains constant creates less wealth with higher volatility.",
+      "“Volatility wears away wealth even when it leaves the average unchanged; up ten percent and down ten percent does not take you back to where you started.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Transitory price component and returns of reversal strategies",
+     "t": [
+      "Lo and MacKinlay, by comparing variance at different frequencies, rejected the random walk hypothesis for weekly returns throughout the 1962–1985 period and all sub-periods.",
+      "Poterba and Summers showed that stock returns have positive serial correlation at short horizons and negative correlation at long horizons; their point estimate for the standard deviation of the transitory price component is between 15% and 25%, and this component explains more than half of the variance of monthly returns.",
+      "Jegadeesh found first-order negative serial correlation in monthly returns to be highly significant and reported a 2.49% monthly abnormal return difference for extreme deciles from 1934 to 1987. Gatev et al., in pairs trading, which is essentially mean reversion in the distance between two similar stocks, found annual excess returns of up to 11%.",
+      "In contrast, Ang et al. showed that stocks with high sensitivity to aggregate market volatility shocks have low average returns; meaning that being \"volatile\" is not rewarded in itself, and a reversal strategy must be evaluated independently of aggregate market volatility risk."
+     ]
+    },
+    {
+     "h": "Analytical framework: Designing a strategy in terms of sigma",
+     "t": [
+      "Calculate the historical sigma for the same trading horizon (daily or weekly) and with a fixed window.",
+      "Before any rule, test the variance ratio; if it is close to or greater than 1, there is no evidence of reversion.",
+      "Define the entry threshold in terms of z (e.g., 2) and the exit at a return to near zero.",
+      "Size the position such that the distance of one more sigma to the stop-loss risks a fixed percentage of capital.",
+      "Short-term reversion coexists with persistence at other horizons; Poterba and Summers have also reported positive correlation at short horizons."
+     ]
+    },
+    {
+     "h": "Example based on today's data: NVIDIA and S&P 500 z-scores",
+     "t": [
+      "Step 1, z-score: With a hypothetical weekly sigma of 6% for NVIDIA, the 14.42% jump equals a z of about 2.40. For the S&P 500 with a hypothetical weekly sigma of 2.5%, the 5.22% growth has a z of about 2.09. Both have crossed the threshold of 2, but their raw percentages are nearly three times apart.",
+      "Step 2, variance ratio: If the hypothetical daily sigma is 3% and the observed five-day sigma is 5.5%, the variance ratio is 0.672; a number less than 1, which is consistent with the presence of a transitory component.",
+      "Step 3, position sizing: With a hypothetical capital of $100,000 and 1% risk, the risk budget is $1,000. If the stop-loss is one weekly sigma (6%) away, the position size is $16,666.67.",
+      "Step 4, volatility drag: With a hypothetical annual volatility of 50%, the difference between arithmetic and geometric returns is about 12.5 percentage points; with a hypothetical volatility of 15%, it is only 1.125 points. A 10% up-and-down round trip brings wealth to 0.99 times its value."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The greatest risk of this strategy is that the \"extreme move\" is actually a regime shift; NVIDIA's -18.78% one-year change shows that the long-term mean itself is shifting and the historical sigma becomes larger after a shock.",
+      "Short-term reversal profit is highly sensitive to transaction costs; the 2.49% monthly difference of deciles is gross of costs and diminishes rapidly with the high turnover of this strategy.",
+      "In forced liquidation, the price can go several more sigmas; small size and a predetermined stop-loss are essential. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "You have calculated the historical sigma for the same trading horizon.",
+    "You have tested the variance ratio before implementing the rule.",
+    "You have written the entry and exit thresholds in terms of z.",
+    "You have derived the position size from the risk budget and the sigma distance.",
+    "You have deducted transaction costs from the gross return."
+   ],
+   "mistakes": [
+    "Comparing the raw percentage move of volatile and low-volatility stocks without normalization.",
+    "Assuming the mean remains constant after a fundamental change.",
+    "Confusing short-term reversion with the aggregate market volatility premium.",
+    "Ignoring volatility drag when evaluating long-term returns."
+   ],
+   "terms": [
+    [
+     "Z-score",
+     "Period return divided by the historical standard deviation of the same horizon; distance from the mean in terms of sigma."
+    ],
+    [
+     "Variance ratio",
+     "The ratio of multi-period return variance to the multiple of single-period variance; less than 1 is a sign of reversion."
+    ],
+    [
+     "Volatility drag",
+     "The gap between arithmetic and geometric returns that increases with variance."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی گەڕانەوە بۆ تێکڕا لە پشکەکاندا بە لادانی پێوانەیی مێژوویی بەرز",
+   "dek": "فێرکاریی پێوانەکردنی گەڕانەوە بۆ تێکڕا بە یەکەی لادانی پێوانەیی مێژوویی: لە نمرەی z و تاقیکردنەوەی ڕێژەی گۆڕانکارییەوە تا داخورانی ناجێگیری و پێوانەکردنی قەبارەی پۆزیسیۆن لە پشکە ناجێگیرەکاندا.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بازدانی هەفتانە دوای فرۆشتنی ناچاری",
+     "t": [
+      "هەفتەی ڕابردوو نموونەیەکی ڕوون بوو لە جووڵە توندەکان لە پشکە ناجێگیرەکاندا. ئانویدیا (Nvidia) لە داتای سایتەکەدا لە ماوەی یەک هەفتەدا ١٤.٤٢٪ بەرز بووەوە، لە کاتێکدا گۆڕانی مانگانەکەی -٣.١١٪ و گۆڕانی ساڵانەکەی -١٨.٧٨٪ە. S&P 500 لە هەمان هەفتەدا ٥.٢٢٪ گەشەی کرد و VIX گەیشتە ١٧.",
+      "ئەم بازدانە دوای قۆناغێک هات کە قەرزی مارجین لە مانگی نۆڤەمبەردا بەهۆی دابەزینی پشکەکانی نیمچەگەیەنەر و فرۆشتنی ناچارییەوە ٦.١٪ دابەزی، و Cboe ڕایگەیاند کە S&P 500 لە هەفتەی پێشوودا زیاتر لە ٣٪ دابەزیوە و وەبەرهێنەران لە دابەزینەکە بۆ نەقدکردنی پۆششی مەترسییەکان کەڵکیان وەرگرتووە. جووڵە لە فرۆشتنی ناچارییەوە بۆ بازدانی خێرا، بە وردی ئەو زەمینەیەیە کە ستراتیژییەکانی گەڕانەوە بۆ تێکڕای بۆ دیزاین کراون."
+     ]
+    },
+    {
+     "h": "چەمک: دووری لە تێکڕا بەپێی سیگمای خودی پشکەکە",
+     "t": [
+      "لە پشکە ناجێگیرەکاندا، جووڵەیەکی ١٠٪ ڕەنگە ئاسایی بێت و لە پشکە هێمنەکاندا دەگمەن. کەواتە دووری لە تێکڕا دەبێت بە لادانی پێوانەیی مێژوویی هەمان پشک ئاسایی بکرێتەوە: نمرەی z یەکسانە بە قازانجی ماوەکە دابەش بە سیگمای مێژوویی هەمان ئاسۆ. پێوەری چوونەژوورەوە و دەرچوون بەپێی z پێناسە دەکرێت، نەک بەپێی ڕێژەی سەدیی خاو.",
+      "گەڕانەوە بۆ تێکڕا واتە بەشێک لە گۆڕانی نرخ کاتییە. ئەگەر نرخ تەنها لە پێکهاتە هەمیشەیییەکان پێکهاتبێت (گەشتی هەڕەمەکی)، گۆڕانکاریی قازانجی q ماوەیی بە وردی q ئەوەندەی گۆڕانکاریی یەک ماوەیە. ڕێژەی گۆڕانکاریی کەمتر لە ١ نیشانەی پێکهاتەی کاتی و گەڕانەوەیە و زیاتر لە ١ نیشانەی بەردەوامی و مۆمێنتۆمە.",
+      "خاڵی دووەم داخورانی ناجێگیرییە: قازانجی ئەندازەیی بە نزیکەیی یەکسانە بە قازانجی ژمێریاری کەمکردنی نیوەی گۆڕانکاری، بۆیە پشکێک کە تێکڕای ژمێریارییەکەی جێگیر دەمێنێتەوە، بە ناجێگیریی بەرزتر سامانی کەمتر دروست دەکات.",
+      "«هەڵبەزودابەز تەنانەت کاتێک تێکڕا ناگۆڕێت، سامان دەسوێت؛ دە لە سەد سەرکەوتن و دە لە سەد دابەزین، ناتگەڕێنێتەوە بۆ خاڵی یەکەم.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: پێکهاتەی کاتیی نرخ و قازانجی ستراتیژییە گەڕاوەکان",
+     "t": [
+      "Lo و MacKinlay بە بەراوردکردنی گۆڕانکاری لە فرێکوێنسییە جیاوازەکاندا، گریمانەی گەشتی هەڕەمەکییان بۆ قازانجی هەفتانە لە تەواوی ماوەی ١٩٦٢ تا ١٩٨٥ و هەموو ژێرماوەکاندا ڕەت کردەوە.",
+      "Poterba و Summers نیشانیان دا کە قازانجی پشکەکان لە ئاسۆی کورتدا پەیوەندیی پەیتاپەیتی ئەرێنی و لە ئاسۆی درێژدا پەیوەندیی نەرێنی هەیە؛ مەزەندەی خاڵیی ئەوان بۆ لادانی پێوانەیی پێکهاتەی کاتیی نرخ لە نێوان ١٥ تا ٢٥٪دایە و ئەم پێکهاتەیە زیاتر لە نیوەی گۆڕانکاریی قازانجی مانگانە ڕوون دەکاتەوە.",
+      "Jegadeesh پەیوەندیی پەیتاپەیتی نەرێنیی پلەی یەکەمی لە قازانجی مانگانەدا زۆر بە واتادار دۆزییەوە و جیاوازیی قازانجی نائاسایی دەیەکەکانی سنووری لە ١٩٣٤ تا ١٩٨٧ بە مانگانە ٢.٤٩٪ ڕاگەیاند. Gatev و هاوکارانی لە مامەڵە جووتەکاندا، کە هەمان گەڕانەوە بۆ تێکڕایە لە دووریی نێوان دوو پشکی هاوشێوەدا، قازانجی زیادەی ساڵانەی تا ١١٪یان دۆزییەوە.",
+      "لە بەرامبەردا، Ang و هاوکارانی نیشانیان دا پشکگەلێک کە هەستیارییەکی بەرزیان بە تەکانەکانی ناجێگیریی کۆی بازاڕ هەیە، قازانجی تێکڕای نزمیان هەیە؛ واتە «ناجێگیر بوون» بە خۆی پاداشت ناکرێت و ستراتیژیی گەڕاوە دەبێت لە مەترسیی ناجێگیریی کۆی بازاڕ جیا هەڵسەنگێندرێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: دیزاینی ستراتیژی بەپێی سیگما",
+     "t": [
+      "سیگمای مێژوویی بۆ هەمان ئاسۆی مامەڵەکردن (ڕۆژانە یان هەفتانە) و بە پەنجەرەی جێگیر حیساب بکەن.",
+      "پێش هەر یاسایەک، ڕێژەی گۆڕانکاری تاقی بکەنەوە؛ ئەگەر نزیک یان زیاتر لە ١ بوو، بەڵگەیەک بۆ گەڕانەوە بوونی نییە.",
+      "ئاستەنگی چوونەژوورەوە بەپێی z (بۆ نموونە ٢) و دەرچوون لە گەڕانەوە بۆ نزیکی سفر پێناسە بکەن.",
+      "قەبارەی پۆزیسیۆن بە جۆرێک وەربگرن کە دووریی یەک سیگمای دیکە تا سنووری زیان، ڕێژەیەکی جێگیری سەرمایە بخاتە مەترسییەوە.",
+      "گەڕانەوەی کورتخایەن لەگەڵ بەردەوامی لە ئاسۆکانی دیکەدا پێکەوە دەژین؛ Poterba و Summers پەیوەندیی ئەرێنی لە ئاسۆی کورتدا ڕاگەیاندووە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: نمرەی zی ئانویدیا و S&P 500",
+     "t": [
+      "هەنگاوی ١، نمرەی z: بە سیگمای هەفتانەی گریمانەیی ٦٪ بۆ ئانویدیا، بازدانی ١٤.٤٢٪ یەکسانە بە zی نزیکەی ٢.٤٠. بۆ S&P 500 بە سیگمای هەفتانەی گریمانەیی ٢.٥٪، گەشەی ٥.٢٢٪ zی نزیکەی ٢.٠٩ی هەیە. هەردووکیان لە ئاستەنگی ٢ تێپەڕیون، بەڵام ڕێژەی سەدیی خاوی ئەوان بە نزیکەیی سێ هێندەی یەکترە.",
+      "هەنگاوی ٢، ڕێژەی گۆڕانکاری: ئەگەر سیگمای ڕۆژانەی گریمانەیی ٣٪ و سیگمای بینراوی پێنج ڕۆژە ٥.٥٪ بێت، ڕێژەی گۆڕانکاری یەکسانە بە ٠.٦٧٢؛ ژمارەیەک کەمتر لە ١ کە لەگەڵ بوونی پێکهاتەی کاتی گونجاوە.",
+      "هەنگاوی ٣، قەبارەی پۆزیسیۆن: بە سەرمایەی گریمانەیی ١٠٠٠٠٠ دۆلار و مەترسیی ١٪، بودجەی مەترسی ١٠٠٠ دۆلارە. ئەگەر سنووری زیان یەک سیگمای هەفتانە (٦٪) دوورتر بێت، قەبارەی پۆزیسیۆن ١٦٦٦٦.٦٧ دۆلارە.",
+      "هەنگاوی ٤، داخورانی ناجێگیری: بە ناجێگیریی ساڵانەی گریمانەیی ٥٠٪، جیاوازیی قازانجی ژمێریاری و ئەندازەیی نزیکەی ١٢.٥ یەکەی سەدییە؛ بە ناجێگیریی گریمانەیی ١٥٪ تەنها ١.١٢٥ یەکە. هاتوچۆیەکی ١٠٪ی سەر و خوار سامانەکە دەگەیەنێتە ٠.٩٩ هێندە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بن",
+     "t": [
+      "گەورەترین مەترسیی ئەم ستراتیژییە ئەوەیە کە «جووڵەی توند» لە ڕاستیدا گۆڕانی ڕژێم بێت؛ گۆڕانی ساڵانەی -١٨.٧٨٪ی ئانویدیا نیشان دەدات تێکڕای درێژخایەن خۆی دەگوازێتەوە و سیگمای مێژوویی دوای شۆکەکە گەورەتر دەبێت.",
+      "قازانجی گەڕاوەی کورتخایەن بە تێچووی مامەڵە زۆر هەستیارە؛ جیاوازیی مانگانەی ٢.٤٩٪ی دەیەکەکان پێش تێچووە و بە سووڕی بەرزی ئەم ستراتیژییە بە خێرایی کەم دەبێتەوە.",
+      "لە فرۆشتنی ناچاریدا، نرخ دەتوانێت چەند سیگمایەکی دیکەش بڕوات؛ قەبارەی بچووک و سنووری زیانی پێشوەختە دیاریکراو پێویستە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "سیگمای مێژوویی بۆ هەمان ئاسۆی مامەڵەکردن حیساب کردووە.",
+    "ڕێژەی گۆڕانکاری پێش جێبەجێکردنی یاساکە تاقی کردووەتەوە.",
+    "ئاستەنگی چوونەژوورەوە و دەرچوون بەپێی z نووسراوە.",
+    "قەبارەی پۆزیسیۆن لە بودجەی مەترسی و دووریی سیگما دەرهێنراوە.",
+    "تێچووی مامەڵە لە قازانجی گشتی کەم کراوەتەوە."
+   ],
+   "mistakes": [
+    "بەراوردکردنی ڕێژەی سەدیی خاوی جووڵەی پشکە ناجێگیر و کەم ناجێگیرەکان بەبێ ئاساییکردنەوە.",
+    "گریمانەی جێگیر مانەوەی تێکڕا دوای گۆڕانی بنەڕەتی.",
+    "تێکەڵکردنی گەڕانەوەی کورتخایەن لەگەڵ پاداشتی ناجێگیریی کۆی بازاڕ.",
+    "پشتگوێخستنی داخورانی ناجێگیری لە هەڵسەنگاندنی قازانجی درێژخایەن."
+   ],
+   "terms": [
+    [
+     "Z-score",
+     "قازانجی ماوەکە دابەش بە لادانی پێوانەیی مێژوویی هەمان ئاسۆ؛ دووری لە تێکڕا بەپێی سیگما."
+    ],
+    [
+     "Variance ratio",
+     "ڕێژەی گۆڕانکاریی قازانجی چەند ماوەیی بۆ هێندەی گۆڕانکاریی یەک ماوەیی؛ کەمتر لە ١ نیشانەی گەڕانەوەیە."
+    ],
+    [
+     "Volatility drag",
+     "کەلێنی نێوان قازانجی ژمێریاری و ئەندازەیی کە بە گۆڕانکاریی گەورەتر دەبێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2088,5 +2258,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:16:13+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:16:17+00:00"
+  }
  }
 }

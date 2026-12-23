@@ -390,6 +390,174 @@
      "یافتن الگوهای ظاهراً معنادار در اثر آزمودن فرضیه‌های فراوان روی یک مجموعه‌داده."
     ]
    ]
+  },
+  "en": {
+   "title": "\"Sell in May\": A statistical test of six-month seasonality in 300 years of data",
+   "dek": "Learn how to measure the Halloween effect or \"Sell in May\" using the difference-in-means test, the sign test, and temporal subsamples; what evidence from over three centuries of British stock market data and 109 global markets suggests; and why a statistically significant result does not mean a guaranteed profit in a specific year.",
+   "sections": [
+    {
+     "h": "Context: A volatile December in the middle of the \"winter\" half",
+     "t": [
+      "The S&P 500 index closed at 7349.16 on December 21, 2026; a return of 5.22% in one week and 2.42% in one month. This jump followed a week in which the Dow Jones fell 1,767 points, and 3.7% inflation and the Federal Reserve's hawkish stance dampened risk appetite. The Dow Jones also closed at 49799.83 on December 21.",
+      "The S&P 500 rose from 7,066.17 on December 11 to 7,301.33, closing the week with a 3.33% gain and recording its fourth week of over 5% growth in 2026. The UK's FTSE 100, the market with the longest history of Halloween effect data, closed at 10753.5, and its one-year return was 9.0%. We are now in the middle of the November-to-April period; the same half that the old \"Sell in May and go away\" rule considers the strong season of the market."
+     ]
+    },
+    {
+     "h": "Concept: The Halloween effect and its three forms of testing",
+     "t": [
+      "The Halloween Indicator claims that the average stock return in the six months from November to April (the \"winter\" half) is higher than in the six months from May to October (the \"summer\" half). This is a calendar anomaly and contradicts the efficient market hypothesis because it creates a predictable pattern based on the calendar.",
+      "Three common tests: First, a regression of monthly returns on a winter dummy variable, where the coefficient is the difference between the two halves and is measured by the t-statistic; second, the sign test, which asks in how many years the winter half has been the winner; third, repeating the test in subsamples and independent markets to determine if the effect is not the result of data mining.",
+      "Difference in means alone is not enough: one must ask how many times this difference exceeds the standard error and in what percentage of years it repeats."
+     ]
+    },
+    {
+     "h": "Research evidence: From 37 markets to over three centuries of British data",
+     "t": [
+      "Bouman and Jacobsen (2002) confirmed this rule in 36 out of 37 developed and emerging markets. The November-to-April return was more than 5% higher; the effect was significant in 20 out of 37 countries and remained significant at the one percent level in 10 countries. Their evidence showed that the effect in the UK has been observable since 1694.",
+      "Jacobsen and Zhang expanded the sample to 109 global stock markets and found that the average return of the winter half is higher in 82 out of 109 countries. For the UK, they had over 310 years of monthly data, and in total, 56,679 monthly observations over 319 years showed a strong Halloween effect: a 4.5% difference with a t-statistic of 11.42. In the five most recent 10-year subsamples, the difference was also between 5.08% and 8.91%.",
+      "Key point for the individual investor: In the total sample, the Halloween strategy outperformed the buy-and-hold strategy in only 63.09% of years (200 out of 317 years), but with a 10-year horizon, this probability reached 91.56%. Zhang and Jacobsen (2021), with 62,962 observations from all global indices, estimated the difference in means at about 4% and the summer excess return as negative, at about −1%."
+     ]
+    },
+    {
+     "h": "Analytical framework: Five steps for testing seasonality in a market",
+     "t": [
+      "Define the windows in advance (November to April and May to October) and do not change them after seeing the data; shifting boundaries after observation is data mining.",
+      "Regress monthly returns on the winter dummy variable and use standard errors robust to autocorrelation and heteroskedasticity.",
+      "Run the sign test separately: compare the share of years in which the winter half was the winner with half of the years, i.e., the random expectation.",
+      "Measure stability in 10-year subsamples and independent markets; an effect seen only in one decade is weak evidence.",
+      "Before any practical conclusion, incorporate transaction costs, taxes, and the return of alternative assets in the summer half."
+     ]
+    },
+    {
+     "h": "Example on today's data: Sign test, signal-to-noise ratio, and execution cost",
+     "t": [
+      "Step 1, sign test on 317 years of UK data: 200 winning years means 63.09%. If there were no effect, we would expect 158.5 winning years; the surplus is 41.5 years. The variance of the binomial distribution with a probability of one-half is 79.25. We take its root as about 8.9 and check by squaring (79.21). The z-statistic is about 4.66; meaning the superiority of the winter half in the number of years, apart from the size of the difference, is not explainable by chance.",
+      "Step 2, global dispersion: The share of countries with a stronger winter half is 75.23%, compared to the 54.5 countries expected under the null hypothesis.",
+      "Step 3, signal versus noise: The implicit standard error of the 4.5% UK difference is 0.394 percentage points, but this error is for the 319-year average. In a single year, the noise is much larger: the S&P 500's recent one-week move alone, 5.22%, is 1.16 times the entire historical six-month mean difference. This is why the buy-and-hold strategy has been the winner in 36.91% of years.",
+      "Step 4, execution cost on a $10,000 account (hypothetical): The 4% mean difference is expectedly equivalent to $400 per year. With a cost of 0.1% (hypothetical) for each move and two moves per year, the cost is $20 and the expected net surplus is $380; taxes on realized gains and summer alternative returns can significantly change this figure."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Statistical significance in a multi-century sample is no guarantee for the current year: even in the UK, the result has been the opposite in 36.91% of years, and only in a 10-year horizon has the probability of superiority reached 91.56%.",
+      "Many calendar anomalies have been tested, and some are merely the result of data mining; the Halloween effect is distinct in that it has repeated in independent markets and centuries, but researchers still do not have a definitive explanation for it.",
+      "“The human mind loves patterns, even where there are none; half of learning analysis is learning to see randomness.” — Omid Dabbaghchi Mokri",
+      "This framework is for understanding the method of testing a calendar pattern and is not a market-timing manual; before any decision, assess your costs, taxes, and time horizon. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Define and record seasonal windows before seeing the result.",
+    "Report the difference in means along with the t-statistic and robust standard error.",
+    "Run the sign test alongside the mean test.",
+    "Repeat the result in 10-year subsamples and other markets.",
+    "Subtract transaction costs, taxes, and the return of alternative assets from the gross profit."
+   ],
+   "mistakes": [
+    "Converting a multi-century average into a certain expectation for the current year.",
+    "Shifting the month boundaries after seeing the data to improve the result.",
+    "Ignoring the fact that one week of noise can be larger than the entire seasonal difference.",
+    "Reporting an effect in one market without checking its repetition in independent markets."
+   ],
+   "terms": [
+    [
+     "Halloween Indicator (اثر هالووین)",
+     "The pattern of higher average stock returns in November to April compared to May to October."
+    ],
+    [
+     "Sign Test (آزمون علامت)",
+     "A test that compares the number of times one group outperforms with a fifty-fifty random expectation."
+    ],
+    [
+     "Data Snooping (جست‌وجوی داده)",
+     "Finding seemingly significant patterns as a result of testing numerous hypotheses on a single dataset."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "«لە مانگی ئایاردا بیفرۆشە»: تاقیکردنەوەی ئاماریی وەرزیبوونی شەش مانگی لە ٣٠٠ ساڵ داتادا",
+   "dek": "فێربن چۆن کاریگەریی ھالۆوین یان «لە مانگی ئایاردا بیفرۆشە» بە تاقیکردنەوەی جیاوازیی ناوەند، تاقیکردنەوەی نیشانە و ژێرنموونە کاتییەکان بپێون، بەڵگەکانی زیاتر لە سێ سەدە داتای بۆرسەی بەریتانیا و ١٠٩ بازاڕی جیھان چی دەڵێن و بۆچی ئەنجامی ماناداری ئاماری بە واتای قازانجی مسۆگەر لە ساڵێکی دیاریکراودا نییە.",
+   "sections": [
+    {
+     "h": "بستێنی بابەت: دیسەمبەرێکی پڕ لە گۆڕانکاری لە ناوەڕاستی نیوەی «زستانە»",
+     "t": [
+      "پێنوێنی S&P 500 لە ٢١ی دیسەمبەری ٢٠٢٦ لە ٧٣٤٩.١٦ یەکەدا داخرا؛ قازانجی ٥.٢٢٪ لە یەک ھەفتەدا و ٢.٤٢٪ لە یەک مانگدا. ئەم بازدانە دوای ھەفتەیەک ھات کە داوجۆنز تێیدا ١,٧٦٧ یەکە دابەزی و ھەڵاوسانی ٣.٧٪ و ھەڵوێستی توندی فیدراڵ ڕیزێڤ، ئارەزووی مەترسیگرتنی کەمکردەوە. داوجۆنزیش لە ٢١ی دیسەمبەر لە ٤٩٧٩٩.٨٣ داخرا.",
+      "S&P 500 لە ٧,٠٦٦.١٧ لە ١١ی دیسەمبەر گەیشتە ٧,٣٠١.٣٣، ھەفتەکەی بە گەشەی ٣.٣٣٪ داخست و چوارەمین ھەفتەی گەشەی زیاتر لە ٥٪ لە ساڵی ٢٠٢٦دا تۆمار کرد. فوتسی ١٠٠ی بەریتانیا، ئەو بازاڕەی کە درێژترین مێژووی داتای کاریگەریی ھالۆوین-ی ھەیە، لە ١٠٧٥٣.٥ داخرا و قازانجی ساڵانەکەی ٩.٠٪ بوو. ئێمە ئێستا لە ناوەڕاستی ماوەی نۆڤەمبەر تا ئەپریلداین؛ ھەمان نیوەیەک کە یاسای کۆنی «لە مانگی ئایاردا بیفرۆشە و بڕۆ» بە وەرزی بەھێزی بازاڕی دەزانێت."
+     ]
+    },
+    {
+     "h": "چەمک: کاریگەریی ھالۆوین و سێ شێوازی تاقیکردنەوەکەی",
+     "t": [
+      "کاریگەریی ھالۆوین (Halloween Indicator) بانگەشەی ئەوە دەکات کە ناوەندی قازانجی پشکەکان لە شەش مانگی نۆڤەمبەر تا ئەپریل (نیوەی «زستانە») لە شەش مانگی ئایار تا ئۆکتۆبەر (نیوەی «ھاوینە») زیاترە. ئەمە نائاساییبوونێکی ڕۆژژمێرییە (Calendar Anomaly) و لەگەڵ گریمانەی بازاڕی کارادا دژبەرە، چونکە نەخشەیەکی پێشبینیکراو لەسەر بنەمای ڕۆژژمێر دروست دەکات.",
+      "سێ تاقیکردنەوەی باو: یەکەم، ڕێگرێسۆنی قازانجی مانگانە لەسەر گۆڕاوێکی خەیاڵیی زستان کە کۆئێفیسیێنتەکەی ھەمان جیاوازیی دوو نیوەکەیە و بە ئامارەی t دەپێورێت؛ دووەم، تاقیکردنەوەی نیشانە (Sign Test) کە دەپرسێت لە چەند ساڵدا نیوەی زستانە براوە بووە؛ سێیەم، دووبارەکردنەوەی تاقیکردنەوەکە لە ژێرنموونەکان و بازاڕە سەربەخۆکاندا تا دەربکەوێت کاریگەرییەکە بەھۆی گەڕان بەدوای داتادا نییە.",
+      "جیاوازیی ناوەند بەتەنیا بەس نییە: دەبێت بپرسین ئەم جیاوازییە چەند ئەوەندەی ھەڵەی ستانداردە و لە چەند لەسەدی ساڵەکاندا دووبارە دەبێتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگەکانی توێژینەوە: لە ٣٧ بازاڕەوە تا زیاتر لە سێ سەدە داتای بەریتانیا",
+     "t": [
+      "بۆمێن و یاکۆبسن (٢٠٠٢) ئەم یاسایەیان لە ٣٦ بازاڕ لە کۆی ٣٧ بازاڕی پەرەسەندو و تازەپێگەیشتوو پشتڕاست کردەوە. قازانجی نۆڤەمبەر تا ئەپریل زیاتر لە ٥٪ بەرزتر بوو، کاریگەرییەکە لە ٢٠ وڵات لە کۆی ٣٧ وڵات مانادار و لە ١٠ وڵاتدا لە ئاستی یەک لەسەد مانادار مایەوە. بەڵگەکانیان نیشانی دا کە کاریگەرییەکە لە بەریتانیا لە ١٦٩٤ەوە دەبینرێت.",
+      "یاکۆبسن و ژانگ نموونەکەیان بۆ ١٠٩ بازاڕی پشک لە جیھاندا فراوان کرد و بینییان ناوەندی قازانجی نیوەی زستانە لە ٨٢ وڵات لە کۆی ١٠٩ وڵات بەرزترە. بۆ بەریتانیا زیاتر لە ٣١٠ ساڵ داتای مانگانەیان لەبەردەست بوو و بە گشتی، ٥٦,٦٧٩ بینینی مانگانە لە ٣١٩ ساڵدا کاریگەرییەکی بەھێزی ھالۆوین-یان نیشان دا: جیاوازیی ٤.٥٪ بە ئامارەی t یەکسان بە ١١.٤٢. لە پێنج ژێرنموونەی ١٠ ساڵەی دواییدا جیاوازییەکە لە نێوان ٥.٠٨ و ٨.٩١٪ بوو.",
+      "خاڵی سەرەکی بۆ وەبەرھێنەری تاکەکەسی: لە کۆی نموونەکەدا، ستراتیژیی ھالۆوین تەنیا لە ٦٣.٠٩٪ی ساڵەکاندا (٢٠٠ ساڵ لە کۆی ٣١٧ ساڵ) لە ستراتیژیی کڕین و ھێشتنەوە باشتر بوو، بەڵام بە ئاسۆی ١٠ ساڵە ئەم ئەگەرە گەیشتە ٩١.٥٦٪. ژانگ و یاکۆبسن (٢٠٢١) بە ٦٢٩٦٢ بینین لە ھەموو پێنوێنەکانی جیھان، جیاوازیی ناوەندەکەیان بە نزیکەی ٤٪ و قازانجی زیادەی ھاوینەیان بە نەرێنی و نزیکەی ١-٪ خەمڵاند."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێنج ھەنگاو بۆ تاقیکردنەوەی وەرزیبوون لە بازاڕێکدا",
+     "t": [
+      "پەنجەرەکان لە پێشەوە دیاری بکەن (نۆڤەمبەر تا ئەپریل و ئایار تا ئۆکتۆبەر) و دوای بینینی داتا مەیاگۆڕن؛ گۆڕینی سنوورەکان دوای بینین، ھەمان گەڕان بەدوای داتادایە.",
+      "قازانجی مانگانە لەسەر گۆڕاوی خەیاڵیی زستان ڕێگرێس بکەن و ھەڵەی ستانداردی خۆڕاگر لە بەرامبەر خۆپەیوەندی و نایەکسانیی واریانس بەکار بھێنن.",
+      "تاقیکردنەوەی نیشانە بە جیا ئەنجام بدەن: پشکی ئەو ساڵانەی کە نیوەی زستانە براوە بووە لەگەڵ نیوەی ساڵەکان، واتە چاوەڕوانیی ھەڕەمەکی، بەراورد بکەن.",
+      "جێگیری لە ژێرنموونەکانی ١٠ ساڵە و بازاڕە سەربەخۆکاندا بپێون؛ کاریگەرییەک کە تەنیا لە یەک دەیەیەکدا ببینرێت، بەڵگەی لاوازە.",
+      "پێش ھەر ئەنجامگیرییەکی کردەیی، تێچووی مامەڵە، باج و قازانجی دارایی جێگرەوە لە نیوەی ھاوینەدا داخل بکەن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: تاقیکردنەوەی نیشانە، ڕێژەی سیگناڵ بە نۆیز و تێچووی جێبەجێکردن",
+     "t": [
+      "ھەنگاوی ١، تاقیکردنەوەی نیشانە لەسەر ٣١٧ ساڵی بەریتانیا: ٢٠٠ ساڵ بردنەوە واتە ٦٣.٠٩٪. ئەگەر کاریگەرییەک نەبوایە، چاوەڕوانیی ١٥٨.٥ ساڵ بردنەوەمان دەکرد؛ زیادەی ٤١.٥ ساڵە. واریانسی دابەشبوونی دووژمارەیی بە ئەگەری یەک لەسەر دوو یەکسانە بە ٧٩.٢٥. ڕیشەکەی بە نزیکەی ٨.٩ وەردەگرین و بە دووجاکردن کۆنتڕۆڵی دەکەین (٧٩.٢١). ئامارەی z نزیکەی ٤.٦٦ە؛ واتە باڵادەستیی نیوەی زستانە لە ژمارەی ساڵەکاندا، جیا لە قەبارەی جیاوازییەکە، بە بەخت ڕوون ناکرێتەوە.",
+      "ھەنگاوی ٢، بڵاوبوونەوەی جیھانی: پشکی وڵاتانی خاوەن نیوەی زستانەی بەھێزتر ٧٥.٢٣٪ە، لە بەرامبەر ٥٤.٥ وڵاتەکەی کە لەژێر گریمانەی بێکاریگەریدا چاوەڕوان دەکرا.",
+      "ھەنگاوی ٣، سیگناڵ لە بەرامبەر نۆیز: ھەڵەی ستانداردی ناچاریی جیاوازیی ٤.٥٪ی بەریتانیا ٠.٣٩٤ یەکەی سەدییە، بەڵام ئەم ھەڵەیە بۆ ناوەندی ٣١٩ ساڵە. لە ساڵێکی تاکدا نۆیز زۆر گەورەترە: تەنیا جووڵەی یەک ھەفتەی دوایی S&P 500، واتە ٥.٢٢٪، ١.١٦ ئەوەندەی کۆی جیاوازیی ناوەندی شەش مانگەی مێژووییە. ھەر بۆیە لە ٣٦.٩١٪ی ساڵەکاندا ستراتیژیی کڕین و ھێشتنەوە براوە بووە.",
+      "ھەنگاوی ٤، تێچووی جێبەجێکردن لەسەر ھەژماری ١٠٠٠٠ دۆلاری (خەیاڵی): جیاوازیی ناوەندی ٤٪ بە شێوەی چاوەڕوانکراو یەکسانە بە ٤٠٠ دۆلار لە ساڵێکدا. بە تێچووی ٠.١٪ (خەیاڵی) بۆ ھەر گواستنەوەیەک و دوو گواستنەوە لە ساڵێکدا، تێچووەکە ٢٠ دۆلار و زیادەی پوختی چاوەڕوانکراو ٣٨٠ دۆلار دەبێت؛ باج لەسەر قازانجی بەدیھاتوو و قازانجی جێگرەوەی ھاوینە دەتوانێت ئەم ژمارەیە بە شێوەیەکی بەرچاو بگۆڕێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ھەڵانەی کە دەبێت لێیان بەدوور بن",
+     "t": [
+      "ماناداریی ئاماری لە نموونەی چەند سەد ساڵەدا گەرەنتییەک نییە بۆ ئەمساڵ: تەنانەت لە بەریتانیاش لە ٣٦.٩١٪ی ساڵەکاندا ئەنجامەکە پێچەوانە بووە و تەنیا لە ئاسۆی ١٠ ساڵەدا ئەگەری باڵادەستی گەیشتووەتە ٩١.٥٦٪.",
+      "نائاساییبوونە ڕۆژژمێرییەکان زۆر تاقیکراونەتەوە و ھەندێکیان تەنیا بەرھەمی گەڕان بەدوای داتادان؛ کاریگەریی ھالۆوین لەم ڕووەوە جیاوازە کە لە بازاڕ و سەدە سەربەخۆکاندا دووبارە بووەتەوە، بەڵام توێژەران ھێشتا ڕوونکردنەوەیەکی مسۆگەریان بۆ نییە.",
+      "«مێشکی مرۆڤ عاشقی شێوازە، تەنانەت لەو شوێنەی شێوازێک نییە؛ نیوەی فێربوونی شیکاری، فێربوونی بینینی ڕێکەوتە.» — ئومێد دەباغچی مکری",
+      "ئەم چوارچێوەیە بۆ تێگەیشتن لە شێوازی تاقیکردنەوەی نەخشەیەکی ڕۆژژمێرییە و نەک ڕێنمایی کاتدیاریکردنی بازاڕ؛ پێش ھەر بڕیارێک، تێچوو، باج و ئاسۆی کاتیی خۆتان بپێون. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پەنجەرە وەرزییەکان پێش بینینی ئەنجام دیاری و تۆمار بکەن.",
+    "جیاوازیی ناوەند لەگەڵ ئامارەی t و ھەڵەی ستانداردی خۆڕاگر ڕاپۆرت بکەن.",
+    "تاقیکردنەوەی نیشانە لە تەنیشت تاقیکردنەوەی ناوەند ئەنجام بدەن.",
+    "ئەنجامەکە لە ژێرنموونەکانی ١٠ ساڵە و بازاڕەکانی تردا دووبارە بکەنەوە.",
+    "تێچووی مامەڵە، باج و قازانجی دارایی جێگرەوە لە قازانجی پوخت کەم بکەنەوە."
+   ],
+   "mistakes": [
+    "گۆڕینی ناوەندێکی چەند سەد ساڵە بۆ چاوەڕوانییەکی مسۆگەر بۆ ئەمساڵ.",
+    "گۆڕینی سنووری مانگەکان دوای بینینی داتا تا ئەنجامەکە باشتر بێت.",
+    "پشتگوێخستنی ئەم ڕاستییەی کە نۆیز-ی یەک ھەفتە دەتوانێت لە کۆی جیاوازیی وەرزی گەورەتر بێت.",
+    "ڕاپۆرتکردنی کاریگەری لە بازاڕێکدا بەبێ پشکنینی دووبارەبوونەوەی لە بازاڕە سەربەخۆکاندا."
+   ],
+   "terms": [
+    [
+     "Halloween Indicator (اثر هالووین)",
+     "نەخشەی بەرزتربوونی ناوەندی قازانجی پشکەکان لە نۆڤەمبەر تا ئەپریل بەراورد بە ئایار تا ئۆکتۆبەر."
+    ],
+    [
+     "Sign Test (آزمون علامت)",
+     "تاقیکردنەوەیەک کە ژمارەی جارەکانی باڵادەستیی گرووپێک لەگەڵ چاوەڕوانیی ھەڕەمەکیی پەنجا-پەنجا بەراورد دەکات."
+    ],
+    [
+     "Data Snooping (جست‌وجوی داده)",
+     "دۆزینەوەی نەخشەی بە ڕواڵەت مانادار لە ئەنجامی تاقیکردنەوەی گریمانە زۆرەکان لەسەر کۆمەڵە داتایەک."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2076,5 +2244,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:33+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:40+00:00"
+  }
  }
 }

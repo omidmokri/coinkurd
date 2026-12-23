@@ -373,6 +373,174 @@
      "اسپرد میان آخرین قرارداد محصول قدیم و نخستین قرارداد محصول جدید که انتظار عرضهٔ برداشت را منعکس می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Corn Calendar Spreads and the Harvest Cycle: Seasonality of the Futures Structure",
+   "dek": "A guide to quantifying corn calendar spreads using the concept of \"Full Carry\": Understand why the spread within a crop year is limited by storage and financing costs, why the spread between old and new crop has a different logic, and what the Chicago corn curve says today after the December WASDE report.",
+   "sections": [
+    {
+     "h": "Context: Rising ending stocks and the contango curve",
+     "t": [
+      "In the December WASDE report, the USDA reduced 2026-27 corn exports from 3.275 to 3.175 billion bushels and increased ending stocks from 1.758 to 1.858 billion bushels; yields remained unchanged at 179.6 bushels per acre. According to Farm Progress, the March corn contract fell 9 cents that same day, closing at 4.4650 USD per bushel.",
+      "In the December 18 contract table, March 2027 corn traded at 441'0, May at 450'4, July at 459'0, and December 2027 at 475'0 cents; meaning each deferred contract is more expensive than the nearer one. Simultaneously, the US Dollar Index, with a 7.85% year-over-year growth, has pressured the competitiveness of US grain exports."
+     ]
+    },
+    {
+     "h": "Concept: Theory of Storage, Full Carry, and the Harvest Boundary",
+     "t": [
+      "A calendar spread is the price difference between two futures contracts of a commodity with different maturities. According to the theory of storage tested by Fama and French, the difference between futures and spot prices is explained by interest rates, storage costs, and the convenience yield.",
+      "\"Full Carry\" is the theoretical ceiling for a positive spread within a crop year: the storage cost for the interval between two maturities plus the cost of financing the inventory. If the deferred contract becomes more expensive than this amount, one could take delivery of corn with the near contract, store it, and deliver it against the deferred contract; therefore, a spread above full carry is not sustainable. The percentage of the actual spread relative to full carry is a thermometer for inventory abundance.",
+      "The harvest boundary breaks this logic. Between July (the last old-crop contract) and December (the first new-crop contract), one can store old corn until December, but corn that has not yet been harvested cannot be delivered in July. Therefore, the July-December spread can become sharply inverted and has no arbitrage ceiling; this is the seasonality of the convenience yield."
+     ]
+    },
+    {
+     "h": "Research Evidence: Stocks, Seasonality, and Reports",
+     "t": [
+      "Fama and French (1987) found evidence that the basis reacts to both interest rates and the seasonality of the convenience yield; for 10 out of 21 commodities, they found predictive power for futures prices, and for five commodities, they found time-varying risk premiums.",
+      "Gorton, Hayashi, and Rouwenhorst, using data from 31 commodity futures and physical inventories from 1969 to 2006, showed that the convenience yield decreases non-linearly as inventories increase and that commodity risk premiums depend on inventory levels; part of the return of backwardation strategies comes from selecting low-inventory commodities.",
+      "Wright (2011), in examining grain price volatility, emphasized that the balance between consumption, available supply, and stocks remains as important for understanding these markets as it was in past decades. Isengildina-Massa et al. (2008) showed that the variance of corn futures returns during WASDE report release sessions is about 7.38 times higher than normal; thus, spreads also jump on report days."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Reading the Corn Curve in Four Steps",
+     "t": [
+      "Convert intra-crop year spreads (March-May, May-July) into a percentage of full carry; a high percentage means abundant stocks and low convenience yield, while a low percentage or inverted spread means scarcity of spot corn.",
+      "Analyze the July-December spread separately; this spread reflects the market's expectation of new-crop supply versus old-crop stocks, not the cost of storage.",
+      "Calculate the ratio of ending stocks to total consumption from the WASDE table and compare its change with the change in the full carry percentage.",
+      "Update the financing rate with market rates; the 10-year Treasury yield at 5.02% is a benchmark for the general level of rates, although a warehouse operator effectively borrows at a short-term rate."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Full Carry Percentage in the Corn Curve",
+     "t": [
+      "Step 1: In the price notation, 450'4 means 450 and 4/8 cents, equal to 450.5 cents per bushel. The March-May spread is 9.5 cents, May-July is 8.5 cents, and July-December 2027 is 16 cents in favor of the December contract.",
+      "Step 2: With an assumed storage cost of 5 cents per bushel per month and an assumed annual financing rate of 5%, the two-month full carry for March-May is 13.68 cents, and the actual spread covers 69.44% of it.",
+      "Step 3: For May-July, the full carry is 13.75 cents and the 8.5-cent spread is 61.82% of it; a meaningful contango, but less than full carry, which is consistent with abundant but not saturated stocks.",
+      "Step 4: There are five months between July and December; the assumed full carry is 34.56 cents and the 16-cent spread covers only 46.3% of it. The expectation of new-crop arrival in the fall has kept the December contract cheaper relative to the full cost of holding old-crop corn; this is the seasonal signature of the harvest period.",
+      "Step 5: The ratio of ending stocks to total US corn consumption in the December table is 11.5%, compared to 10.82% in the November estimate. The increase in this ratio is consistent with the logic of Gorton et al., meaning a lower convenience yield and spreads closer to full carry."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Storage costs and financing rates in this example are hypothetical; the actual cost for commercial warehouses and the borrowing rate for each player differ, and the full carry percentage is sensitive to these two assumptions. Before drawing any conclusions, replace the assumptions with local data.",
+      "The July-December spread has no arbitrage ceiling; in low-stock or drought years, it can suddenly invert. A position that assumes this spread behaves like intra-year spreads faces large tail risk.",
+      "WASDE release days have volatility several times higher than normal days; the size of a spread position on the eve of a report must be adjusted for this increased variance.",
+      "A trading spread does not mean it is risk-free; both legs of the spread can move against expectations simultaneously, and margin requirements can change. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Convert fractional price symbols (like 450'4) to decimal cents before calculating.",
+    "Convert intra-crop year spreads into a percentage of full carry.",
+    "Analyze the old-crop/new-crop spread separately using the logic of harvest supply.",
+    "Update the stocks-to-use ratio after every WASDE report.",
+    "Explicitly state the assumptions for storage costs and financing rates and test the sensitivity of the result."
+   ],
+   "mistakes": [
+    "Comparing the July-December spread to full carry as if it were arbitrageable.",
+    "Interpreting contango as a prediction of rising spot prices.",
+    "Ignoring the volatility jump on the day official reports are released.",
+    "Using a fixed financing rate during a period when rates have changed."
+   ],
+   "terms": [
+    [
+     "Full Carry",
+     "The sum of storage and financing costs between two maturities, which is the theoretical ceiling for a positive spread within a crop year."
+    ],
+    [
+     "Convenience Yield",
+     "The benefit of holding physical goods, which rises as stocks decrease and pushes the spread toward inversion."
+    ],
+    [
+     "Old Crop / New Crop Spread",
+     "The spread between the last old-crop contract and the first new-crop contract, which reflects the expectation of harvest supply."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "سپردەکانی کاتژمێری گەنمەشامی و وەرزی دروێنە: وەرزیبوونی پێکهاتەی داهاتوو",
+   "dek": "فێرکاریی پێوانەکردنی سپردەکانی کاتژمێری گەنمەشامی بە چەمکی «هەڵگرتنی تەواو» (Full Carry): تێبگە بۆچی سپرد لە ناو ساڵێکی بەرهەمدا بە تێچووی کۆگاکردن و دابینکردنی دارایی سنووردار دەبێت، بۆچی سپردی نێوان بەرهەمی کۆن و نوێ لۆژیکێکی دیکەی هەیە و چەماوەی ئەمڕۆی گەنمەشامی شیکاگۆ دوای ڕاپۆرتی WASDEی کانوونی یەکەم چی دەڵێت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بەرزبوونەوەی کۆگاکانی کۆتایی خول و چەماوە لە دۆخی کانتانگۆدا",
+     "t": [
+      "وەزارەتی کشتوکاڵی ئەمریکا لە ڕاپۆرتی WASDEی کانوونی یەکەمدا، هەناردەی گەنمەشامی ساڵی کشتوکاڵی ٢٠٢٦-٢٧ی لە ٣.٢٧٥ بۆ ٣.١٧٥ ملیار بۆشڵ کەمکردەوە و کۆگاکانی کۆتایی خولی لە ١.٧٥٨ بۆ ١.٨٥٨ ملیار بۆشڵ زیاد کرد؛ بەرهەمهێنان بەبێ گۆڕان لە ١٧٩.٦ بۆشڵ لە هەر ئەیکەرێکدا مایەوە. بەپێی ڕاپۆرتی Farm Progress، گرێبەستی گەنمەشامیی ئازار هەر لەو ڕۆژەدا ٩ سەنت دابەزی و لە ٤.٤٦٥٠ دۆلار بۆ هەر بۆشڵێک داخرا.",
+      "لە خشتەی گرێبەستەکانی ١٨ی کانوونی یەکەمدا، گەنمەشامیی ئازاری ٢٠٢٧ بە ٤٤١'٠، ئایار بە ٤٥٠'٤، تەممووز بە ٤٥٩'٠ و کانوونی یەکەمی ٢٠٢٧ بە ٤٧٥'٠ سەنت مامەڵەیان پێوە کراوە؛ واتە هەر گرێبەستێکی دوورتر گرانترە لە گرێبەستێکی نزیکتر. هاوکات شاخصی دۆلار بە گەشەی ساڵانەی ٧.٨٥٪، کێبڕکێکاریی هەناردەی دانەوێڵەی ئەمریکای خستووەتە ژێر گوشارەوە."
+     ]
+    },
+    {
+     "h": "چەمک: تیۆریی کۆگاکردن، هەڵگرتنی تەواو و سنووری وەرزی دروێنە",
+     "t": [
+      "سپردی کاتژمێری (Calendar Spread) جیاوازی نرخی دوو گرێبەستی داهاتووی کاڵایەکە بە کاتی جیاوازی گەیشتن بە وادە. بەپێی تیۆریی کۆگاکردن کە Fama و French تاقییان کردەوە، جیاوازی نرخی داهاتوو و نەقد بە ڕێژەی سوو، تێچووی کۆگاکردن و قازانجی سوودمەندی (Convenience Yield) ڕووندەکرێتەوە.",
+      "«هەڵگرتنی تەواو» سەقفی تیۆریی سپردی ئەرێنی لە ناو ساڵێکی بەرهەمدا بریتییە لە: تێچووی کۆگا بۆ ماوەی نێوان دوو وادە لەگەڵ تێچووی دابینکردنی دارایی بۆ کەلوپەلەکە. ئەگەر گرێبەستی دوور لەم بڕە گرانتر بێت، دەکرێت گەنمەشامی بە گرێبەستی نزیک وەربگیرێت، کۆگا بکرێت و بە گرێبەستی دوور ڕادەست بکرێت؛ کەواتە سپردی سەرووی هەڵگرتنی تەواو بەردەوام نابێت. ڕێژەی سپردی ڕاستەقینە لە هەڵگرتنی تەواو، پێوانەی زۆریی کۆگاکانە.",
+      "سنووری دروێنە ئەم لۆژیکە دەشکێنێت. لە نێوان تەممووز (دواین گرێبەستی بەرهەمی کۆن) و کانوونی یەکەم (یەکەم گرێبەستی بەرهەمی نوێ) دەکرێت گەنمەشامیی کۆن تا کانوونی یەکەم کۆگا بکرێت، بەڵام ئەو گەنمەشامییەی هێشتا دروێنە نەکراوە ناتوانرێت لە تەممووزدا ڕادەست بکرێت. بۆیە سپردی تەممووز-کانوونی یەکەم دەکرێت بە توندی پێچەوانە ببێتەوە و سەقفی ئاربیتراژی نییە؛ ئەمە هەمان وەرزیبوونی قازانجی سوودمەندییە."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: کۆگاکان، وەرز و ڕاپۆرتەکان",
+     "t": [
+      "Fama و French (١٩٨٧) بەڵگەیان دۆزییەوە کە بنەما (Basis) هەم بە ڕێژەی سوو و هەم بە وەرزیبوونی قازانجی سوودمەندی کاردانەوەی هەیە؛ ئەوان بۆ ١٠ کاڵا لە ٢١ کاڵا توانای پێشبینیکردنی نرخی داهاتوو و بۆ پێنج کاڵا قازانجی مەترسیی گۆڕاو لە کاتدا دۆزییەوە.",
+      "Gorton، Hayashi و Rouwenhorst بە داتای ٣١ گرێبەستی داهاتووی کاڵا و کۆگای فیزیکی لە ١٩٦٩ تا ٢٠٠٦ نیشانیان دا قازانجی سوودمەندی بە زیادبوونی کۆگاکان بە شێوەی نالێکن (non-linear) کەمدەبێتەوە و قازانجی مەترسیی کاڵاکان بەستراوەتەوە بە ئاستی کۆگاکان؛ بەشێک لە قازانجی ستراتیژییەکانی بەکوەردیشن (Backwardation) لە هەڵبژاردنی کاڵای کەم‌کۆگا دێت.",
+      "Wright (٢٠١١) لە لێکۆڵینەوەی نوسانی نرخی دانەوێڵەدا جەختی کردەوە هاوسەنگیی نێوان بەکاربردن، خستنەڕووی بەردەست و کۆگاکان هێشتا وەک دەیەکانی ڕابردوو بۆ تێگەیشتن لەم بازاڕانە گرنگە. Isengildina-Massa و هاوکارانی (٢٠٠٨) نیشانیان دا گۆڕانی قازانجی داهاتووی گەنمەشامی لە دانیشتنەکانی بڵاوکردنەوەی ڕاپۆرتی WASDE نزیکەی ٧.٣٨ هێندەی دۆخی ئاساییە؛ کەواتە سپردەکانیش لە ڕۆژی ڕاپۆرتدا باز دەدەن."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: خوێندنەوەی چەماوەی گەنمەشامی لە چوار هەنگاودا",
+     "t": [
+      "سپردەکانی ناو ساڵی بەرهەم (ئازار-ئایار، ئایار-تەممووز) بکەن بە ڕێژەیەک لە هەڵگرتنی تەواو؛ ڕێژەی بەرز واتە کۆگای زۆر و قازانجی سوودمەندیی کەم، ڕێژەی نزم یان سپردی پێچەوانە واتە کەمیی گەنمەشامیی نەقد.",
+      "سپردی تەممووز-کانوونی یەکەم بە جیا شیکار بکەن؛ ئەم سپردە چاوەڕوانیی بازاڕ لە خستنەڕووی بەرهەمی نوێ بەرامبەر بە کۆگای بەرهەمی کۆن نیشان دەدات، نەک تێچووی کۆگا.",
+      "ڕێژەی کۆگاکانی کۆتایی خول بۆ کۆی بەکاربردن لە خشتەی WASDE هەژمار بکەن و گۆڕانەکەی بە گۆڕانی ڕێژەی هەڵگرتنی تەواو بەراورد بکەن.",
+      "ڕێژەی دابینکردنی دارایی بە ڕێژەکانی بازاڕ نوێ بکەنەوە؛ قازانجی ١٠ ساڵەی خەزێنە بە ٥.٠٢٪ پێوەرێکە لە ئاستی گشتیی ڕێژەکان، هەرچەندە کۆگاکار بە کردەوە بە ڕێژەی کورتخایەن قەرز وەردەگرێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: ڕێژەی هەڵگرتنی تەواو لە چەماوەی گەنمەشامیدا",
+     "t": [
+      "هەنگاوی ١: لە هێمای نرخدا، ٤٥٠'٤ واتە ٤٥٠ و ٤/٨ سەنت، یەکسانە بە ٤٥٠.٥ سەنت بۆ هەر بۆشڵێک. سپردی ئازار-ئایار ٩.٥ سەنت، ئایار-تەممووز ٨.٥ سەنت و تەممووز-کانوونی یەکەمی ٢٠٢٧ یەکسانە بە ١٦ سەنت بە قازانجی گرێبەستی کانوونی یەکەم.",
+      "هەنگاوی ٢: بە تێچووی کۆگای گریمانەیی ٥ سەنت بۆ هەر بۆشڵێک لە مانگێکدا و ڕێژەی دابینکردنی دارایی گریمانەیی ٥٪ ساڵانە، هەڵگرتنی تەواوی دوومانگەی ئازار-ئایار ١٣.٦٨ سەنتە و سپردی ڕاستەقینە ٦٩.٤٤٪ی ئەوە پێکدەهێنێت.",
+      "هەنگاوی ٣: بۆ ئایار-تەممووز، هەڵگرتنی تەواو ١٣.٧٥ سەنتە و سپردی ٨.٥ سەنت یەکسانە بە ٦١.٨٢٪ی ئەوە؛ کانتانگۆیەکی واتادار بەڵام کەمتر لە هەڵگرتنی تەواو کە لەگەڵ کۆگای زۆر بەڵام نەک تێرکەردا گونجاوە.",
+      "هەنگاوی ٤: تەممووز تا کانوونی یەکەم پێنج مانگ مەودای هەیە؛ هەڵگرتنی تەواوی گریمانەیی ٣٤.٥٦ سەنتە و سپردی ١٦ سەنت تەنها ٤٦.٣٪ی ئەوە پێکدەهێنێت. چاوەڕوانیی هاتنی بەرهەمی نوێ لە پاییزدا، گرێبەستی کانوونی یەکەمی بەراورد بە تێچووی تەواوی هەڵگرتنی گەنمەشامیی کۆن هەرزانتر هێشتووەتەوە؛ ئەمە واژۆی وەرزیی وەرزی دروێنەیە.",
+      "هەنگاوی ٥: ڕێژەی کۆگاکانی کۆتایی خول بۆ کۆی بەکاربردنی گەنمەشامیی ئەمریکا لە خشتەی کانوونی یەکەمدا ١١.٥٪ە، بەرامبەر بە ١٠.٨٢٪ لە مەزەندەی تشرینی دووەمدا. بەرزبوونەوەی ئەم ڕێژەیە لەگەڵ لۆژیکی Gorton و هاوکارانی، واتە قازانجی سوودمەندیی نزمتر و سپردی نزیکتر لە هەڵگرتنی تەواو، هاوئاراستەیە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "تێچووی کۆگا و ڕێژەی دابینکردنی دارایی لەم نموونە گریمانەییەدان؛ تێچووی ڕاستەقینەی کۆگا بازرگانییەکان و ڕێژەی قەرزی هەر یاریزانێک جیاوازە و ڕێژەی هەڵگرتنی تەواو بەم دوو گریمانەیە هەستیارە. پێش هەر ئەنجامگیرییەک، گریمانەکان بە داتای ناوخۆیی بگۆڕن.",
+      "سپردی تەممووز-کانوونی یەکەم سەقفی ئاربیتراژی نییە؛ لە ساڵانی کەم‌کۆگا یان وشکەساڵیدا دەکرێت لەناکاو پێچەوانە ببێتەوە. ئەو دۆخەی گریمانە دەکات ئەم سپردە وەک سپردەکانی ناو ساڵ ڕەفتار دەکات، ڕووبەڕووی مەترسیی گەورە دەبێتەوە.",
+      "ڕۆژانی بڵاوکردنەوەی WASDE نوسانی چەند هێندەی ڕۆژانی ئاساییان هەیە؛ قەبارەی پێگەی سپردی لە ئاستی ڕاپۆرتدا دەبێت بەم زیادبوونی گۆڕانە ڕێکبخرێت.",
+      "سپردی مامەڵەیی بە مانای بێ‌مەترسی بوون نییە؛ دوو لای سپردەکە دەکرێت هاوکات پێچەوانەی چاوەڕوانی بجووڵێن و پێداویستییەکانی بارمتە (Margin) بگۆڕێت. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "هێمای نرخە کەرتەکان (وەک ٤٥٠'٤) پێش هەژمارکردن بکەن بە سەنت بە دەیەیی.",
+    "سپردەکانی ناو ساڵی بەرهەم بکەن بە ڕێژەی هەڵگرتنی تەواو.",
+    "سپردی بەرهەمی کۆن-نوێ بە جیا و بە لۆژیکی خستنەڕووی دروێنە شیکار بکەن.",
+    "ڕێژەی کۆگاکان بۆ بەکاربردن دوای هەر ڕاپۆرتێکی WASDE نوێ بکەنەوە.",
+    "گریمانەی تێچووی کۆگا و ڕێژەی دابینکردنی دارایی بە ڕوونی بنووسن و هەستیاریی ئەنجامەکە بپێون."
+   ],
+   "mistakes": [
+    "بەراوردکردنی سپردی تەممووز-کانوونی یەکەم لەگەڵ هەڵگرتنی تەواو وەک ئەوەی ئاربیتراژپەذیر بێت.",
+    "لێکدانەوەی کانتانگۆ وەک پێشبینیکردنی بەرزبوونەوەی نرخی نەقد.",
+    "پشتگوێخستنی بازدانی نوسان لە ڕۆژی بڵاوکردنەوەی ڕاپۆرتە فەرمییەکان.",
+    "بەکارهێنانی ڕێژەیەکی جێگیری دابینکردنی دارایی لە سەردەمێکدا کە ڕێژەکان گۆڕاون."
+   ],
+   "terms": [
+    [
+     "Full Carry",
+     "کۆی تێچووی کۆگا و دابینکردنی دارایی لە نێوان دوو وادەدا کە سەقفی تیۆریی سپردی ئەرێنی لە ناو ساڵێکی بەرهەمدا."
+    ],
+    [
+     "Convenience Yield",
+     "قازانجی هەڵگرتنی کاڵای فیزیکی کە بە کەمیی کۆگاکان بەرز دەبێتەوە و سپرد بەرەو پێچەوانەبوونەوە دەبات."
+    ],
+    [
+     "Old Crop / New Crop Spread",
+     "سپردی نێوان دواین گرێبەستی بەرهەمی کۆن و یەکەم گرێبەستی بەرهەمی نوێ کە چاوەڕوانیی خستنەڕووی دروێنە نیشان دەدات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1564,5 +1732,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:08:26+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:08:29+00:00"
+  }
  }
 }

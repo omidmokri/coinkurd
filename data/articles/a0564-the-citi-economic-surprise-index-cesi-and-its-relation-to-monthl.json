@@ -356,6 +356,174 @@
      "رابطه‌ای که تغییر مورد انتظار نرخ ارز را به تفاوت نرخ بهرهٔ دو کشور پیوند می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "The Citi Economic Surprise Index (CESI) and its relationship with monthly currency returns",
+   "dek": "Understand how the Citi Economic Surprise Index aggregates the deviation of actual data from market expectations, why the impact of a surprise on the same day differs from monthly currency returns, and step-by-step assess the relative surprise of the US and the Eurozone using December employment and inflation data.",
+   "sections": [
+    {
+     "h": "Context: Surprising data and a volatile month for the dollar",
+     "t": [
+      "The US November employment report was one of the biggest surprises this year: non-farm payrolls fell by 6,000, while the Reuters poll expected an increase of about 90,000, with a range of estimates from 50,000 to 210,000. The unemployment rate, however, was better than the 4.2% forecast at 4.0%. At the moment of release, the dollar index moved from 105.14 to 104.86, and EUR/USD rose about 0.3% to 1.0832.",
+      "A week later, US annual core inflation was reported at 2.9%, higher than the 2.8% expectation, and according to the CME report, the euro futures contract reached 1.0750, the lowest level since March 2025; the euro has fallen about 4.5% since early November. In the Eurozone, November inflation was 3.7%, lower than the 3.9% expectation.",
+      "According to the site data, EUR/USD closed at 1.069 on December 22, changing -2.28% in one month; USD/JPY rose 1.64% in one month at 161.684, and the dollar index rose 2.18% in one month at 106.16."
+     ]
+    },
+    {
+     "h": "Concept: The surprise index, aggregating the gap between reality and consensus",
+     "t": [
+      "The Citi Economic Surprise Index (CESI) compares and aggregates the release of actual economic data with consensus forecasts compiled by Bloomberg. A positive number means data was stronger than expected, and a negative number means it was weaker than expected. For example, this index for the US reached 63.2 in June, and remaining above 60 was described as rare in normal economic conditions.",
+      "The key point is that the CESI does not measure the level of economic growth, but rather the forecast error. When analysts adjust their expectations with new data, subsequent surprises become smaller; therefore, the index tends to revert to zero, and for a currency, the relative surprise of two economies is more important than the absolute level of one country.",
+      "“A good belief is like a map, not an oath; it shifts a little with every new piece of data, without being redrawn from scratch each time.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: From minute-by-minute reaction to lasting effect",
+     "t": [
+      "Andersen, Bollerslev, Diebold, and Vega showed with six years of intraday exchange rate data that announcement surprises, i.e., the gap between expectation and reality, cause jumps in the conditional mean of exchange rates, and the reaction is asymmetric: bad news has a larger effect than good news.",
+      "Faust, Rogers, Wang, and Wright showed that the release of stronger-than-expected data strengthens the dollar on the same day, but in light of Uncovered Interest Parity or changes in risk premia, it also contains the expected significant future weakening of the dollar. This finding explains why the daily effect of a surprise does not necessarily translate into monthly returns.",
+      "Clarida and Waldman showed in data from 10 countries that in countries where the central bank has an inflation target, inflation \"bad news,\" i.e., higher-than-expected inflation, can be \"good news\" for the currency because it raises expectations for a more hawkish policy; the coefficient of determination for core inflation was over 0.25."
+     ]
+    },
+    {
+     "h": "Analytical framework: Reading the CESI for a monthly horizon",
+     "t": [
+      "Relative surprise: Compare the US surprise with the surprise of the currency pair's counterpart, not in isolation.",
+      "Separating growth and inflation: An inflation surprise in an economy with an inflation-targeting central bank operates through the interest rate expectation channel.",
+      "Dissecting report components: In an employment report, employment, unemployment, and wages may have opposing directions.",
+      "Mean reversion: A very high or low level of the index increases the probability of smaller subsequent surprises.",
+      "Horizon: Separate the reaction on the day of release from monthly returns; policy events can reverse the daily effect."
+     ]
+    },
+    {
+     "h": "Example using today's data: Relative surprise and one-month euro return",
+     "t": [
+      "Step 1, employment surprise: The actual figure of -6,000 minus the expectation of 90,000 equals -96,000. If we take the range of estimates, 160,000, as an approximate scale, the standardized surprise becomes -0.6.",
+      "Step 2, same-day reaction: The change in the dollar index from 105.14 to 104.86 is -0.27%; its direction is consistent with the negative employment surprise.",
+      "Step 3, relative inflation surprise: US annual core inflation was 0.1 percentage points higher than expected, and Eurozone inflation was 0.2 percentage points lower than expected; the difference in favor of higher tightening expectations in the US is 0.3 percentage points.",
+      "Step 4, monthly return: Despite the negative employment surprise, EUR/USD changed -2.28% in one month. For a hypothetical $10,000 position in the euro, this change equals -$228. The monthly direction is consistent with the relative inflation surprise and the finding of Clarida and Waldman, not with the reaction on the day of employment."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The CESI is a proprietary index and its weighting details are not public; manually reconstructing it with a few data points is only an approximation of the surprise trend.",
+      "A large surprise can be neutralized by revisions to previous data: In the November report, employment from two months prior was revised by a total of -78,000. Also, the asymmetric market reaction to bad news means the intensity of the effect depends on the direction of the surprise.",
+      "The relationship between surprise and monthly currency returns is not fixed, and central bank decisions, capital flows, and geopolitical risk can reverse it. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "For each data point, record the actual figure, consensus, and range of estimates.",
+    "Divide the surprise by a scale such as the range or historical standard deviation.",
+    "View the surprises of the two economies of a currency pair side-by-side.",
+    "Keep inflation and growth surprises separate.",
+    "Include revisions to previous months' data in the calculation."
+   ],
+   "mistakes": [
+    "Equating the level of economic growth with economic surprise.",
+    "Generalizing the minute-by-minute market reaction to the total monthly return.",
+    "Ignoring the index's tendency to revert to zero.",
+    "Relying on the news headline and ignoring the conflicting components of a report."
+   ],
+   "terms": [
+    [
+     "Economic Surprise",
+     "The distance of an economic data point's released figure from the market's consensus forecast."
+    ],
+    [
+     "Consensus Forecast",
+     "The median of analysts' forecasts before the data release, which serves as the basis for measuring surprise."
+    ],
+    [
+     "Uncovered Interest Parity",
+     "A relationship that links the expected change in the exchange rate to the interest rate differential between two countries."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێنوێنی سوپرایزی ئابووریی سیتی (CESI) و پەیوەندییەکەی لەگەڵ گەڕانەوەی مانگانەی دراوەکان",
+   "dek": "تێبگە لەوەی کە چۆن پێنوێنی سوپرایزی ئابووریی سیتی جیاوازیی داتای ڕاستەقینە لە چاوەڕوانیی بازاڕ کۆدەکاتەوە، بۆچی کاریگەریی سوپرایزێک لە هەمان ڕۆژدا لەگەڵ گەڕانەوەی مانگانەی دراوێکدا یەک نییە، و بە بەکارهێنانی داتاکانی کار و هەڵاوسانی مانگی کانوونی یەکەم، سوپرایزی ڕێژەیی ئەمریکا و ناوچەی یۆرۆ هەنگاو بە هەنگاو هەڵبسەنگێنە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: داتاکانی سەرسوڕهێنەر و مانگێکی پڕ لە گۆڕانکاری بۆ دۆلار",
+     "t": [
+      "ڕاپۆرتی کاری مانگی تشرینی دووەمی ئەمریکا یەکێک بوو لە گەورەترین سوپرایزەکانی ئەمساڵ: کاری کەرتی نەکشتوکاڵی ٦٠٠٠ کەس کەمی کرد، لە کاتێکدا ڕاپرسیی ڕۆیتەرز چاوەڕوانیی زیادبوونی نزیکەی ٩٠٠٠٠ کەسی دەکرد و مەودای خەمڵاندنەکان لە ٥٠٠٠٠ بۆ ٢١٠٠٠٠ بوو. بەڵام ڕێژەی بێکاری بە ٤.٠٪ لە پێشبینیی ٤.٢٪ باشتر بوو. لە ساتەوەختی بڵاوکردنەوەیدا، پێنوێنی دۆلار لە ١٠٥.١٤ بۆ ١٠٤.٨٦ دابەزی و EUR/USD نزیکەی ٠.٣٪ بۆ ١.٠٨٣٢ بەرز بووەوە.",
+      "هەفتەیەک دواتر، هەڵاوسانی بنەڕەتیی ساڵانەی ئەمریکا ٢.٩٪ ڕاگەیەندرا، کە لە چاوەڕوانیی ٢.٨٪ بەرزتر بوو، و بەپێی ڕاپۆرتی CME گرێبەستی داهاتووی یۆرۆ گەیشتە ١.٠٧٥٠ و نزمترین ئاستی لە ئازاری ٢٠٢٥ تۆمار کرد؛ یۆرۆ لە سەرەتای تشرینی دووەمەوە نزیکەی ٤.٥٪ دابەزیوە. لە ناوچەی یۆرۆشدا هەڵاوسانی تشرینی دووەم بوو بە ٣.٧٪، کە لە چاوەڕوانیی ٣.٩٪ کەمتر بوو.",
+      "بەپێی داتای سایتەکە، EUR/USD لە ٢٢ی کانوونی یەکەم لەسەر ١.٠٦٩ داخرا و لە ماوەی یەک مانگدا -٢.٢٨٪ گۆڕانکاریی بەسەردا هات؛ USD/JPY بە ١٦١.٦٨٤ لە یەک مانگدا ١.٦٤٪ و پێنوێنی دۆلار بە ١٠٦.١٦ لە یەک مانگدا ٢.١٨٪ بەرز بوونەتەوە."
+     ]
+    },
+    {
+     "h": "چەمک: پێنوێنی سوپرایز، کۆکردنەوەی جیاوازیی ڕاستیی لە کۆدەنگی",
+     "t": [
+      "پێنوێنی سوپرایزی ئابووریی سیتی (Citi Economic Surprise Index) بڵاوکردنەوەی داتاکانی ڕاستەقینەی ئابووری لەگەڵ پێشبینییە کۆدەنگییەکان کە بلومبێرگ کۆیان دەکاتەوە، بەراورد و کۆدەکاتەوە. ژمارەی ئەرێنی واتە داتاکان لەوەی چاوەڕوان دەکرا بەهێزتر بوون و ژمارەی نەرێنی واتە لاوازتر لە چاوەڕوانی. بۆ نموونە، ئەم پێنوێنە بۆ ئەمریکا لە مانگی حوزەیران گەیشتە ٦٣.٢ و مانەوە لە سەرووی ٦٠ لە بارودۆخی ئاسایی ئابووریدا بە دەگمەن وەسف کرا.",
+      "خاڵی سەرەکی ئەوەیە کە CESI ئاستی گەشەی ئابووری ناپێوێت، بەڵکو هەڵەی پێشبینی دەپێوێت. کاتێک شیکاران چاوەڕوانییەکانی خۆیان لەگەڵ داتای نوێ ڕێک دەخەن، سوپرایزەکانی داهاتوو بچووکتر دەبن؛ بۆیە پێنوێنەکە ئارەزووی گەڕانەوە بۆ سفر دەکات و بۆ دراو، سوپرایزی ڕێژەییی دوو ئابووری گرنگترە لە ئاستی ڕەهای یەک وڵات.",
+      "«باوەڕی باش وەک نەخشە وایە، نەک سوێند؛ بە هەر داتایەکی تازە کەمێک دەجووڵێت، بێ ئەوەی هەر جارە لە نوێوە بکێشرێتەوە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: لە کاردانەوەی خولەکییەوە تا کاریگەریی بەردەوام",
+     "t": [
+      "Andersen، Bollerslev، Diebold و Vega بە شەش ساڵ داتای ساتەوەختیی نرخی دراو نیشانیان دا کە سوپرایزی ڕاگەیاندنەکان، واتە جیاوازیی چاوەڕوانی و ڕاستی، لە تێکڕای مەرجدارکراوی نرخی دراوەکاندا بازدان دروست دەکەن و کاردانەوەکە نایەکسانە: هەواڵی خراپ کاریگەرییەکی گەورەتری لە هەواڵی باش هەیە.",
+      "Faust، Rogers، Wang و Wright نیشانیان دا بڵاوکردنەوەی داتایەک بەهێزتر لە چاوەڕوانی، دۆلار لە هەمان ڕۆژدا بەهێز دەکات، بەڵام لە ڕوانگەی یەکسانیی سوودی داپۆشراونەکراو یان گۆڕانی قازانجی مەترسی، لاوازبوونی بەرچاوی چاوەڕوانکراوی دۆلار لە داهاتووش لە خۆ دەگرێت. ئەم دۆزینەوەیە ڕوونی دەکاتەوە بۆچی کاریگەریی ڕۆژانەی سوپرایز بە مەرج نییە بۆ گەڕانەوەی مانگانە بگوازرێتەوە.",
+      "Clarida و Waldman لە داتای ١٠ وڵاتدا نیشانیان دا لەو وڵاتانەی کە بانکی ناوەندی ئامانجی هەڵاوسانی هەیە، «هەواڵی خراپ»ی هەڵاوسانی، واتە هەڵاوسانی بەرزتر لە چاوەڕوانی، دەکرێت بۆ دراو «هەواڵی باش» بێت، چونکە چاوەڕوانیی سیاسەتی توندتر بەرز دەکاتەوە؛ هاوکۆلکەی دیاریکردن بۆ هەڵاوسانی بنەڕەتی زیاتر لە ٠.٢٥ بوو."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: خوێندنەوەی CESI بۆ ئاسۆی مانگانە",
+     "t": [
+      "سوپرایزی ڕێژەیی: سوپرایزی ئەمریکا لەگەڵ سوپرایزی لایەنی بەرامبەری جووتە دراوەکە بەراورد بکە، نەک بە تەنیا.",
+      "جیاکردنەوەی گەشە و هەڵاوسان: سوپرایزی هەڵاوسانی لە ئابوورییەکدا کە بانکی ناوەندیی ئامانجگری هەڵاوسانی هەیە، لە ڕێگەی کەناڵی چاوەڕوانیی ڕێژەی سوودەوە کار دەکات.",
+      "جیاکردنەوەی پێکهاتەکانی ڕاپۆرتێک: لە ڕاپۆرتێکی کاردا، کار، بێکاری و مووچە ڕەنگە ئاراستەی پێچەوانەیان هەبێت.",
+      "گەڕانەوە بۆ تێکڕا: ئاستی زۆر بەرز یان نزمی پێنوێنەکە ئەگەری سوپرایزی بچووکتر لە داهاتوودا زیاد دەکات.",
+      "ئاسۆ: کاردانەوەی ڕۆژی بڵاوکردنەوە لە گەڕانەوەی مانگانە جیا بکەرەوە؛ ڕووداوە سیاسییەکان دەتوانن کاریگەریی ڕۆژانە پێچەوانە بکەنەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: سوپرایزی ڕێژەیی و گەڕانەوەی یەک مانگەی یۆرۆ",
+     "t": [
+      "هەنگاوی ١، سوپرایزی کار: ژمارەی ڕاستەقینەی -٦٠٠٠ کەمکردنی چاوەڕوانیی ٩٠٠٠٠ یەکسانە بە -٩٦٠٠٠ کەس. ئەگەر مەودای خەمڵاندنەکان، ١٦٠٠٠٠ کەس، وەک پێوانەی نزیکەیی وەربگرین، سوپرایزی ستانداردکراو دەبێت بە -٠.٦.",
+      "هەنگاوی ٢، کاردانەوەی هەمان ڕۆژ: گۆڕانی پێنوێنی دۆلار لە ١٠٥.١٤ بۆ ١٠٤.٨٦ یەکسانە بە -٠.٢٧٪؛ ئاراستەکەی لەگەڵ سوپرایزی نەرێنیی کاردا گونجاوە.",
+      "هەنگاوی ٣، سوپرایزی هەڵاوسانی ڕێژەیی: هەڵاوسانی بنەڕەتیی ساڵانەی ئەمریکا ٠.١ یەکەی سەدی لە چاوەڕوانی بەرزتر و هەڵاوسانی ناوچەی یۆرۆ ٠.٢ یەکەی سەدی لە چاوەڕوانی نزمتر بوو؛ جیاوازییەکە بە قازانجی چاوەڕوانیی توندکردنەوەی زیاتر لە ئەمریکا ٠.٣ یەکەی سەدییە.",
+      "هەنگاوی ٤، گەڕانەوەی مانگانە: سەرەڕای سوپرایزی نەرێنیی کار، EUR/USD لە یەک مانگدا -٢.٢٨٪ گۆڕانکاریی بەسەردا هات. بۆ پۆزیسیۆنی گریمانەیی ١٠٠٠٠ دۆلاری لە یۆرۆدا، ئەم گۆڕانکارییە یەکسانە بە -٢٢٨ دۆلار. ئاراستەی مانگانە لەگەڵ سوپرایزی هەڵاوسانی ڕێژەیی و دۆزینەوەکەی Clarida و Waldman گونجاوە، نەک لەگەڵ کاردانەوەی ڕۆژی کار."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "CESI پێنوێنێکی تایبەتە و وردەکاریی کێشکردنەکەی گشتی نییە؛ دووبارە دروستکردنەوەی دەستیی ئەو بە چەند داتایەک تەنیا خەمڵاندنێکی نزیکەیییە لە ڕەوتی سوپرایزەکان.",
+      "سوپرایزێکی گەورە دەکرێت بە پێداچوونەوەی داتاکانی پێشوو پووچەڵ بکرێتەوە: لە ڕاپۆرتی تشرینی دووەمدا، کاری دوو مانگ پێشتر بە کۆی گشتی -٧٨٠٠٠ کەس پێداچوونەوەی بۆ کرا. هەروەها کاردانەوەی نایەکسانی بازاڕ بۆ هەواڵی خراپ واتە چڕیی کاریگەرییەکە بەستراوەتەوە بە ئاراستەی سوپرایزەکە.",
+      "پەیوەندیی سوپرایز و گەڕانەوەی مانگانەی دراو جێگیر نییە و بڕیارەکانی بانکی ناوەندی، ڕۆیشتنی سەرمایە و مەترسیی جیۆپۆلیتیکی دەتوانن پێچەوانەی بکەنەوە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "بۆ هەر داتایەک، ژمارەی ڕاستەقینە، کۆدەنگی و مەودای خەمڵاندنەکان تۆمار بکە.",
+    "سوپرایزەکە لەسەر پێوانەیەک وەک مەودا یان لادانی ستاندارد لە مێژوودا دابەش بکە.",
+    "سوپرایزی دوو ئابووریی جووتە دراوەکە پێکەوە ببینە.",
+    "سوپرایزی هەڵاوسان و گەشە بە جیا بهێڵەرەوە.",
+    "پێداچوونەوەی داتاکانی مانگەکانی پێشوو لە ژمێرەدا بەکار بهێنە."
+   ],
+   "mistakes": [
+    "یەکگرتنی ئاستی گەشەی ئابووری لەگەڵ سوپرایزی ئابووری.",
+    "گشتاندنی کاردانەوەی خولەکیی بازاڕ بۆ گەڕانەوەی کۆی مانگ.",
+    "پشتگوێخستنی ئارەزووی پێنوێنەکە بۆ گەڕانەوە بۆ سفر.",
+    "پشت بەستن بە سەردێڕی هەواڵ و پشتگوێخستنی پێکهاتە دژبەرەکانی ڕاپۆرتێک."
+   ],
+   "terms": [
+    [
+     "Economic Surprise",
+     "جیاوازیی ژمارەی بڵاوکراوەی داتایەکی ئابووری لە پێشبینیی کۆدەنگیی بازاڕ."
+    ],
+    [
+     "Consensus Forecast",
+     "ناوەندی پێشبینیی شیکاران پێش بڵاوکردنەوەی داتا کە بنەمای پێوانی سوپرایزە."
+    ],
+    [
+     "Uncovered Interest Parity",
+     "پەیوەندییەک کە گۆڕانی چاوەڕوانکراوی نرخی دراو بە جیاوازیی ڕێژەی سوودی دوو وڵات دەبەستێتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2072,5 +2240,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:11:25+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:11:34+00:00"
+  }
  }
 }

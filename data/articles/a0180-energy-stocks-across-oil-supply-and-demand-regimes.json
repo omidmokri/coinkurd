@@ -357,6 +357,172 @@
      "کمترین قیمت نفت که حفاری چاه جدید را سودآور می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Analyzing the behavior of energy stocks in supply and demand shift regimes",
+   "dek": "Understand why energy stocks do not react identically to every oil spike and how to apply regime-dependent beta to December 2026 data by identifying the supply or demand regime.",
+   "sections": [
+    {
+     "h": "Context: Weekly Brent spike versus energy stock decline",
+     "t": [
+      "Brent crude closed at $93.9 on December 22; a 3.63% gain in one day, 12.9% in one week, and 55.28% in one year. Reports attribute this movement to the intensification of Iranian attacks on oil tankers, and Brent has risen 49% since the beginning of the year. In contrast, WTI crude was at $77.73 on December 15, with a one-month change of −15.47%.",
+      "Energy stocks have followed a different path: the XLE fund, which includes Exxon, Chevron, and 19 other energy companies, has fallen from its October 30 record of $70 to $57, dropping 9% in the week ending Wednesday, more than double the decline of the S&P 500. Each share of XLE is now priced equivalent to 0.74 barrels of oil, which is more expensive than 92% of the days since 1999.",
+      "On the supply side, the number of U.S. oil and gas drilling rigs has reached 612, with oil rigs increasing by four to reach 476. Crude oil inventories decreased by 2.1 million barrels in the week ending December 11, reaching 422.5 million barrels, while the market expected an increase of 860,000 barrels."
+     ]
+    },
+    {
+     "h": "Concept: Supply shock regime, demand shock regime, and their implications for energy stocks",
+     "t": [
+      "Kilian (2009) demonstrated that real oil price shocks have three origins: oil supply shocks, aggregate demand shocks for industrial commodities, and oil-market-specific demand shocks, such as precautionary demand. Each has a different effect on oil prices and the U.S. economy, and changes in the composition of these shocks explain why simple regressions are unstable.",
+      "For energy stocks, the regime matters: in a demand regime, oil prices and corporate profits rise alongside economic growth, and energy stocks and the broader market move in the same direction. In a supply regime, oil prices rise due to production disruptions, but the broader market may suffer, and the market may be skeptical about the sustainability of high prices; consequently, energy stocks do not fully capture the oil spike.",
+      "A simple indicator for regime identification is the simultaneous sign of oil price changes and stock market changes: positive oil and positive stocks point to a demand regime, while positive oil and negative stocks point to a supply regime. This indicator is crude and should be supplemented with inventory data, rig counts, and geopolitical news."
+     ]
+    },
+    {
+     "h": "Research evidence: Differential stock return reactions to the origin of oil shocks",
+     "t": [
+      "Kilian and Park (2009) in the International Economic Review showed that the reaction of U.S. real stock returns to oil price shocks varies significantly depending on whether the origin is demand or supply; oil supply and oil-market-specific demand shocks together explain 22% of the long-term variation in U.S. real stock returns.",
+      "Känzig (2021) in the American Economic Review, using OPEC announcements, identified a \"supply news\" shock: negative supply news immediately raises oil prices, gradually reduces production and increases inventories, causes U.S. economic activity to decline, and raises inflation expectations.",
+      "Alizadeh, Nomikos, and Pouliasis (2008) showed that the relationship between spot and futures prices in energy commodities is regime-dependent, and state-dependent hedge ratios significantly reduce portfolio risk. The practical implication for energy stocks is that the sensitivity coefficient to oil must be estimated separately for each regime."
+     ]
+    },
+    {
+     "h": "Analytical framework: Regime-dependent beta and break-even profit margin",
+     "t": [
+      "Step one, read the origin of the oil movement using three metrics: change in inventories relative to expectations, change in rig counts, and supply disruption news. Step two, estimate the probability of each regime. Step three, estimate the energy stock beta relative to oil for each regime separately and weight them by probabilities. Step four, assess the oil price margin relative to the drilling break-even price.",
+      "The Dallas Fed Energy Survey in the fourth quarter, with responses from 118 firms, showed that the business activity index fell from 38.8 to 20.1, but the oil production index rose from 20.7 to 32.1. Respondents expect the WTI price to be around $79 at the end of 2027 on average. In the first-quarter survey, the average profitable drilling break-even price was $66 per barrel."
+     ]
+    },
+    {
+     "h": "Example using today's data: Regime identification and composite energy stock beta",
+     "t": [
+      "Step 1, XLE decline from record: (57 minus 70) divided by 70 equals −18.57%; as the source says, one million dollars of capital on the record day is now about $815,000.",
+      "Step 2, rig growth: An increase of 70 rigs compared to the previous year, on a base of 542 rigs, is about 12.92% growth, which is consistent with the source's rounded figure of 13%.",
+      "Step 3, break-even margin: The $79 expectation for WTI minus the $66 break-even price is a $13 margin per barrel, meaning about 19.7% above break-even; however, WTI today at $77.73 is only $11.73 above this threshold.",
+      "Step 4, hypothetical composite beta: If the energy stock beta to oil is 0.8 in a demand regime and 0.4 in a supply regime, and the probability of a supply regime is assumed to be 0.6 given the attacks on oil tankers, the composite beta is 0.56. With a 12.9% weekly growth in Brent, the expected reaction of energy stocks would be about 7.22%.",
+      "Step 5, comparison with the market: The S&P 500 grew 5.22% in the same week. Positive oil and positive stocks according to the crude indicator signal a demand regime, but the news of attacks on oil tankers is a supply signal. This conflict is exactly the situation for which the composite beta is designed."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The relationship between energy stocks and oil is not linear: in 2022, the XLE fund grew 64% while the S&P 500 fell 18% and oil closed only 6% higher; in 2008, when oil lost more than half its value, XLE fell 39%.",
+      "Geopolitical supply shocks can reverse as quickly as they are created; update the regime probability with every new data point and news item, and test the portfolio sensitivity against a scenario of a complete reversal of the oil spike.",
+      "“The energy transition is one of the largest capital rebuilds of our generation; its winners may not be those who arrived first, but those who didn't go bankrupt halfway.” — Omid Dabbaghchi Mokri",
+      "The betas and probabilities in this article are hypothetical and for educational purposes regarding the mechanism, not a definitive estimate. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Assess the origin of oil movements using inventories, rig counts, and supply news.",
+    "Estimate a separate energy stock beta to oil for each regime.",
+    "Update the regime probability with every new data point and news item.",
+    "Monitor the distance between the oil price and the drilling break-even price.",
+    "Compare the ratio of the energy fund price to the oil price with its history."
+   ],
+   "mistakes": [
+    "Assuming that every oil increase automatically drives energy stocks higher.",
+    "Using a single fixed beta for all periods.",
+    "Ignoring market expectations when reading oil inventory data.",
+    "Treating Brent and WTI as identical without considering their history and price differences."
+   ],
+   "terms": [
+    [
+     "Oil Supply Shock",
+     "Oil price change resulting from disruption or changes in production expectations."
+    ],
+    [
+     "Regime Switching",
+     "A model in which the relationship between variables changes depending on the hidden state of the market."
+    ],
+    [
+     "Breakeven Price",
+     "The lowest oil price that makes drilling a new well profitable."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکردنەوەی ڕەفتاری پشکەکانی وزە لە ڕژێمەکانی گۆڕانی خواست و خستنەڕوودا",
+   "dek": "تێبگە کە بۆچی پشکەکانی وزە بە هەمان شێوە کاردانەوەیان بۆ هەر بازدانێکی نەوت نییە و چۆن دەکرێت بە دەستنیشانکردنی ڕژێمی خستنەڕوو یان خواست، بێتای پەیوەست بە ڕژێم لەسەر داتاکانی کانوونی یەکەمی 2026 بەکاربهێنرێت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بازدانی هەفتانەی برێنت بەرامبەر بە دابەزینی پشکەکانی وزە",
+     "t": [
+      "نەوتی برێنت لە 22ی کانوونی یەکەم لەسەر 93.9 دۆلار داخرا؛ 3.63٪ گەشە لە یەک ڕۆژدا، 12.9٪ لە یەک هەفتەدا و 55.28٪ لە یەک ساڵدا. ڕاپۆرتەکان ئەم جوڵەیە بۆ توندتربوونی هێرشەکانی ئێران بۆ سەر نەوتهەڵگرەکان دەگەڕێننەوە و برێنت لە سەرەتای ساڵەوە 49٪ بەرز بووەتەوە. لە بەرامبەردا، نەوتی WTI لە 15ی کانوونی یەکەم 77.73 دۆلار بووە و گۆڕانی مانگانەکەی 15.47-٪ بووە.",
+      "پشکەکانی وزە ڕێگەیەکی تریان گرتووەتە بەر: سندوقی XLE کە ئێکسۆن، شەڤرۆن و 19 کۆمپانیای تری وزە لەخۆ دەگرێت، لە ڕیکۆردی 70 دۆلاری 30ی تشرینی یەکەمەوە گەیشتووەتە 57 دۆلار و لە هەفتەی کۆتاییهاتوو بە چوارشەممە 9٪ دابەزیوە، کە زیاترە لە دوو هێندەی دابەزینی S&P 500. هەر پشکێکی XLE ئێستا بەهای 0.74 بەرمیل نەوتی هەیە کە لە 92٪ی ڕۆژانی دوای 1999 گرانترە.",
+      "لە لایەنی خستنەڕوودا، ژمارەی دەرگاکانی هەڵکەندنی نەوت و گازی ئەمریکا گەیشتووەتە 612 و دەرگاکانی نەوت بە زیادبوونی چوار دەرگا گەیشتوونەتە 476. یەدەگی نەوتی خاو لە هەفتەی کۆتاییهاتوو بە 11ی کانوونی یەکەم 2.1 ملیۆن بەرمیل کەمی کرد و گەیشتە 422.5 ملیۆن بەرمیل، لە کاتێکدا بازاڕ چاوەڕوانی زیادبوونی 860,000 بەرمیلی دەکرد."
+     ]
+    },
+    {
+     "h": "چەمک: ڕژێمی شۆکی خستنەڕوو، ڕژێمی شۆکی خواست و دەرئەنجامەکەی بۆ پشکەکانی وزە",
+     "t": [
+      "کیلیان (2009) نیشانی دا شۆکەکانی نرخی ڕاستەقینەی نەوت سێ سەرچاوەیان هەیە: شۆکی خستنەڕووی نەوت، شۆکی خواستی گشتی بۆ کاڵا پیشەسازییەکان و شۆکی خواستی تایبەتی بازاڕی نەوت، وەک خواستی خۆپارێزی. هەر کامیان کاریگەری جیاوازیان لەسەر نرخی نەوت و ئابووری ئەمریکا هەیە و گۆڕانی تێکەڵەی ئەم شۆکانە ڕوونی دەکاتەوە بۆچی ڕێگرێسیۆنە سادەکان ناجێگیرن.",
+      "بۆ پشکەکانی وزە، ڕژێم (Regime) گرنگە: لە ڕژێمی خواستدا، نرخی نەوت و قازانجی کۆمپانیاکان هاوتەریب لەگەڵ گەشەی ئابووری بەرز دەبنەوە و پشکەکانی وزە و بازاڕی گشتی هاوئاڕاستەن. لە ڕژێمی خستنەڕوودا، نرخی نەوت بەهۆی تێکچوونی بەرهەمهێنان بەرز دەبێتەوە، بەڵام بازاڕی گشتی لەوانەیە زیانی پێ بگات و بازاڕ گومانی هەبێت لە بەردەوامی نرخی بەرز؛ لە ئەنجامدا پشکەکانی وزە بەشێک لە بازدانەکەی نەوت قبوڵ ناکەن.",
+      "پێوەرە سادەکەی دەستنیشانکردنی ڕژێم، نیشانەی هاوکاتی گۆڕانی نەوت و گۆڕانی بازاڕی پشکەکانە: نەوتی ئەرێنی و پشکەکانی ئەرێنی ئاماژەن بۆ ڕژێمی خواست، نەوتی ئەرێنی و پشکەکانی نەرێنی بۆ ڕژێمی خستنەڕوو. ئەم پێوەرە خاوە و دەبێت بە داتای یەدەگ، دەرگاکان و هەواڵە جیۆپۆلیتیکییەکان تەواو بکرێت."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: کاردانەوەی جیاوازی گەڕانەوەی پشکەکان بەرامبەر بە سەرچاوەی شۆکی نەوتی",
+     "t": [
+      "کیلیان و پارک (2009) لە International Economic Review نیشانیان دا کاردانەوەی گەڕانەوەی ڕاستەقینەی پشکەکانی ئەمریکا بەرامبەر بە شۆکی نرخی نەوت بەپێی ئەوەی سەرچاوەکەی خواست بێت یان خستنەڕوو، زۆر جیاوازە؛ شۆکەکانی خستنەڕوو و خواستی بازاڕی نەوت پێکەوە 22٪ی گۆڕانکارییە درێژخایەنەکانی گەڕانەوەی ڕاستەقینەی پشکەکانی ئەمریکا ڕوون دەکەنەوە.",
+      "کێنزیگ (2021) لە American Economic Review بە بەکارهێنانی ڕاگەیەندراوەکانی ئۆپێک، شۆکی «هەواڵی خستنەڕوو»ی دەستنیشان کرد: هەواڵی نەرێنی خستنەڕوو دەستبەجێ نرخی نەوت بەرز دەکاتەوە، بەرهەمهێنان بە هێواشی کەمدەکاتەوە و یەدەگەکان زیاد دەکات، چالاکی ئابووری ئەمریکا دادەبەزێت و چاوەڕوانییە هەڵاوسانییەکان بەرز دەبنەوە.",
+      "عەلیزادە، نومیکۆس و پۆلیاسیس (2008) نیشانیان دا پەیوەندی نرخی نەقد و ئایندە لە کاڵاکانی وزەدا بە ڕژێمەوە بەندە و ڕێژەکانی داپۆشینی مەترسی پەیوەست بە دۆخ، مەترسی سەبەتەکە بە شێوەیەکی بەرچاو کەمدەکەنەوە. پەیامی کردەیی بۆ پشکەکانی وزە ئەوەیە کە کۆفیێنتی هەستیاری بەرامبەر بە نەوت دەبێت بۆ هەر ڕژێمێک بە جیا مەزەندە بکرێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: بێتای پەیوەست بە ڕژێم و حاشییەی قازانجی سەربەسەر",
+     "t": [
+      "هەنگاوی یەکەم، سەرچاوەی جوڵەی نەوت بە سێ پێوەر بخوێنەرەوە: گۆڕانی یەدەگەکان بەرامبەر بە چاوەڕوانی، گۆڕانی ژمارەی دەرگاکان و هەواڵی تێکچوونی خستنەڕوو. هەنگاوی دووەم، ئەگەری هەر ڕژێمێک مەزەندە بکە. هەنگاوی سێیەم، بێتای پشکەکانی وزە بەرامبەر بە نەوت بۆ هەر ڕژێمێک بە جیا مەزەندە بکە و بە ئەگەرەکان کێش بکە. هەنگاوی چوارەم، حاشییەی نرخی نەوت بەرامبەر بە نرخی سەربەسەری هەڵکەندن بپێوە.",
+      "ڕاپرسی وزەی فیدراڵ ڕیزێڤی دالاس لە وەرزی چوارەمدا، بە وەڵامی 118 کۆمپانیا، نیشانی دا شاخصی چالاکی بازرگانی لە 38.8 بۆ 20.1 دابەزیوە، بەڵام شاخصی بەرهەمهێنانی نەوت لە 20.7 بۆ 32.1 گەیشتووە. وەڵامدەران بە تێکڕا نرخی WTI لە کۆتایی 2027 بە نزیکەی 79 دۆلار چاوەڕوان دەکەن. لە ڕاپرسی وەرزی یەکەمدا، تێکڕای نرخی سەربەسەری هەڵکەندنی قازانج بەخش 66 دۆلار بوو لە هەر بەرمیلێکدا."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: دەستنیشانکردنی ڕژێم و بێتای تێکەڵەی پشکەکانی وزە",
+     "t": [
+      "هەنگاوی 1، دابەزینی XLE لە ڕیکۆرد: (57 کەمکردنەوەی 70) دابەشکردن بەسەر 70 یەکسانە بە 18.57-٪؛ هەر وەک سەرچاوەکە دەڵێت، یەک ملیۆن دۆلار سەرمایە لە ڕۆژی ڕیکۆرددا ئێستا نزیکەی 815,000 دۆلارە.",
+      "هەنگاوی 2، گەشەی دەرگاکان: زیادبوونی 70 دەرگا بەرامبەر بە ساڵی پێشوو، لەسەر بنەمای 542 دەرگا، نزیکەی 12.92٪ گەشەیە کە لەگەڵ ژمارەی خڕکراوەی 13٪ی سەرچاوەکە گونجاوە.",
+      "هەنگاوی 3، حاشییەی سەربەسەر: چاوەڕوانی 79 دۆلاری بۆ WTI کەمکردنەوەی نرخی سەربەسەری 66 دۆلاری، 13 دۆلار حاشییە لە هەر بەرمیلێکدا واتە نزیکەی 19.7٪ بەرزتر لە سەربەسەرە؛ بەڵام WTI ئەمڕۆ بە 77.73 دۆلار تەنها 11.73 دۆلار لە سەرووی ئەم ئاستەوەیە.",
+      "هەنگاوی 4، بێتای تێکەڵەی گریمانەیی: ئەگەر بێتای پشکەکانی وزە بۆ نەوت لە ڕژێمی خواستدا 0.8 و لە ڕژێمی خستنەڕوودا 0.4 بێت و ئەگەری ڕژێمی خستنەڕوو بە لەبەرچاوگرتنی هێرشەکان بۆ سەر نەوتهەڵگرەکان 0.6 گریمانە بکرێت، بێتای تێکەڵە 0.56یە. بە گەشەی هەفتانەی 12.9٪ی برێنت، کاردانەوەی چاوەڕوانکراوی پشکەکانی وزە نزیکەی 7.22٪ دەبێت.",
+      "هەنگاوی 5، بەراورد لەگەڵ بازاڕ: S&P 500 لە هەمان هەفتەدا 5.22٪ گەشەی کرد. نەوتی ئەرێنی و پشکەکانی ئەرێنی بەپێی پێوەرە خاوەکە نیشانەی ڕژێمی خواستە، بەڵام هەواڵی هێرشەکان بۆ سەر نەوتهەڵگرەکان نیشانەی خستنەڕووە. ئەم ناکۆکییە بە وردی ئەو دۆخەیە کە بێتای تێکەڵە بۆی دیزاین کراوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "پەیوەندی پشکەکانی وزە و نەوت هێڵی نییە: لە 2022 سندوقی XLE 64٪ گەشەی کرد لە کاتێکدا S&P 500 18٪ دابەزی و نەوت تەنها 6٪ بەرزتر داخرا؛ لە 2008 کە نەوت زیاتر لە نیوەی بەهاکەی لەدەست دا، XLE 39٪ دابەزی.",
+      "شۆکەکانی خستنەڕووی جیۆپۆلیتیکی دەتوانن بە هەمان خێرایی کە دروست بوون پێچەوانە ببنەوە؛ ئەگەری ڕژێمەکە بە هەر داتا و هەواڵێکی نوێ نوێ بکەرەوە و هەستیاری سەبەتەکە بە سیناریۆی پێچەوانەبوونەوەی تەواوی بازدانی نەوت بپێوە.",
+      "«گواستنەوەی وزە یەکێکە لە گەورەترین نۆژەنکردنەوە سەرمایەییەکانی نەوەی ئێمە؛ ڕەنگە براوەکانی نەک ئەوانە بن کە زووتر گەیشتن، بەڵکو ئەوانە کە لە نیوەی ڕێگادا مایەپووچ نەبوون.» — ئومێد دەباغچی مکری",
+      "بێتاکان و ئەگەرەکانی ئەم وتارە گریمانەیین و بۆ فێرکاری میکانیزمەکەن، نەک مەزەندەی یەکلاکەرەوە. ئەم بابەتە فێرکارییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "سەرچاوەی جوڵەی نەوت بە یەدەگ، دەرگاکان و هەواڵی خستنەڕوو بپێوە.",
+    "بۆ هەر ڕژێمێک بێتای جیاوازی پشکەکانی وزە بەرامبەر بە نەوت مەزەندە بکە.",
+    "ئەگەری ڕژێمەکە بە هەر داتا و هەواڵێکی نوێ نوێ بکەرەوە.",
+    "مەودای نرخی نەوت تا نرخی سەربەسەری هەڵکەندن چاودێری بکە.",
+    "ڕێژەی نرخی سندوقی وزە بۆ نرخی نەوت لەگەڵ مێژووەکەیدا بەراورد بکە."
+   ],
+   "mistakes": [
+    "گریمانەی ئەوەی کە هەر بەرزبوونەوەیەکی نەوت بە شێوەیەکی ئۆتۆماتیکی پشکەکانی وزە بەرز دەکاتەوە.",
+    "بەکارهێنانی بێتایەکی جێگیر بۆ هەموو خولەکان.",
+    "گوێنەدان بە چاوەڕوانی بازاڕ لە خوێندنەوەی داتای یەدەگی نەوت.",
+    "یەکخستنی برێنت و WTI بەبێ لەبەرچاوگرتنی مێژوو و جیاوازی نرخیان."
+   ],
+   "terms": [
+    [
+     "Oil Supply Shock",
+     "گۆڕانی نرخی نەوت کە بەهۆی تێکچوون یان گۆڕانی چاوەڕوانی بەرهەمهێنانەوە بێت."
+    ],
+    [
+     "Regime Switching",
+     "مۆدێلێک کە تێیدا پەیوەندی گۆڕاوەکان بەپێی دۆخی شاراوەی بازاڕ دەگۆڕێت."
+    ],
+    [
+     "Breakeven Price",
+     "کەمترین نرخی نەوت کە هەڵکەندنی بیری نوێ قازانج بەخش دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2103,5 +2269,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:17:09+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:17:13+00:00"
+  }
  }
 }

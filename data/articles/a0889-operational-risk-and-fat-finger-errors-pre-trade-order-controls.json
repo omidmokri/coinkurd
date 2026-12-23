@@ -441,6 +441,184 @@
      "سازوکار قطع فوری ارسال سفارش‌های یک الگوریتم یا حساب هنگام عبور از سقف‌های ریسک."
     ]
    ]
+  },
+  "en": {
+   "title": "Operational Risk and Fat-Finger Errors: Pre-Trade Controls",
+   "dek": "Understand how order entry errors translate into losses or market disruption within seconds, and how to design and test pre-trade controls (value limits, volume limits, price bands, and kill switches) with specific figures.",
+   "sections": [
+    {
+     "h": "Context: Low Order Book Liquidity and the Illusion of Calm Volatility",
+     "t": [
+      "The S&P 500 index closed at 7349.16 on December 21, rising 5.22% in one week; the VIX index was at 17.0 on the same day and changed by -30.92% over the week. The market appears calm, but the calm of volatility is not synonymous with sufficient order book depth.",
+      "A Goldman Sachs note on November 20, 2026, estimated the depth of the best level of the E-mini contract order book at $1.5 million, compared to a long-term average of $13 to $18 million and a stress threshold of $7 million; according to the same report, relatively small orders have moved the price by 0.4% to 0.6%. At such depth, an extra zero in order size has a much larger consequence than on normal days."
+     ]
+    },
+    {
+     "h": "Concept: Fat-finger error is an operational risk event, not a market risk",
+     "t": [
+      "Operational risk is the loss resulting from process, system, or human error. \"Fat-finger\" is the colloquial term for manual order entry errors: an extra zero, unit displacement (shares instead of value), wrong side, or incorrect limit price. Its characteristic is that with the speed of electronic execution, the gap between the error and the loss is measured in seconds.",
+      "Pre-Trade Control is a layer that evaluates every order against strict rules before it reaches the market: per-order value limit, volume limit, price deviation from reference, daily cumulative limit, and total basket blocker. The difference between a \"hard block\" and a \"soft warning\" is critical: a soft warning can be dismissed with a single click.",
+      "The next layer consists of market-level mechanisms: Limit Up-Limit Down (LULD) bands for each stock and market-wide circuit breakers at 7%, 13%, and 20% drops in the S&P 500. These operate after an error occurs and are not a substitute for internal controls."
+     ]
+    },
+    {
+     "h": "Research Evidence: From the 2010 Flash Crash to the 2022 Basket Error",
+     "t": [
+      "Kirilenko, Kyle, Samadi, and Tuzun showed in the Journal of Finance that during the E-mini contract Flash Crash, a large automated sell program executed at high speed, and the trading pattern of the most active high-frequency traders did not change during the price drop. Operational lesson: An algorithm that executes without speed and participation rate limits is itself a source of shock.",
+      "Research in the Journal of Financial Markets showed that the VPIN index is a poor predictor of short-term volatility and its peak occurred after the Flash Crash, not before it. Therefore, relying on a market warning index instead of strict internal controls is a high-risk approach.",
+      "In the event of May 2, 2022, a CGML trader made an entry error while inputting a basket of stocks into the order management system, creating a basket worth $444 billion. Controls stopped $255 billion, but there was no hard block to completely reject the basket, the pop-up warning could be dismissed without reading all alerts, and ultimately $1.4 billion in stocks were sold on European exchanges. The FCA imposed a fine of £27,766,200 for these deficiencies.",
+      "The SEC's DERA report on the LULD pilot program recorded a large number of halts and limit states in second-tier stocks, the concentration of these events at the start of the trading day, and the lack of reduction in clearly erroneous trades; meaning market bands alone do not eliminate entry errors."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four-Layer Pre-Trade Control Architecture",
+     "t": [
+      "Layer 1, Input Validation: Displaying the dollar value of the order next to the quantity, and comparing it with the average order size of the same user; a multi-fold difference must require a second confirmation.",
+      "Layer 2, Hard Block: Per-order value limit and total basket limit that cannot be dismissed with a click; a deficiency explicitly recorded in the CGML case.",
+      "Layer 3, Price Band: Rejecting a limit order that deviates from the reference price by more than a certain percentage; its logic is similar to the 5%, 10%, and 20% LULD bands.",
+      "Layer 4, Real-time Monitoring and Kill Switch: Cumulative value limit executed per minute and automatic algorithm cutoff; the delay in referencing alerts was one of the FCA's findings.",
+      "“In a moment of panic, the best analysis is sometimes a deep breath; a few seconds' pause keeps many regrettable orders unplaced.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Example on Today's Data: Assessing an Erroneous Order with Three Controls",
+     "t": [
+      "Assumption (hypothetical): A $1,000,000 account, a stock priced at $100, and an intention to buy 500 shares, meaning $50,000 or 5% of the account. The trader types three extra zeros, and an order for 500,000 shares worth $50,000,000 is created; 50 times the total account.",
+      "Step 1, Value Limit: If the limit for each order is 10% of the account, i.e., $100,000, the order is 500 times the limit and a hard block rejects it. Step 2, Volume Limit: With a limit of 5,000 shares, the violation ratio is 100 times.",
+      "Step 3, Price Band on Today's Index: With a reference of 7349.16 and a 5% band, any limit order outside the range of 6981.70 to 7716.62 is rejected.",
+      "Step 4, Distance to Market Circuit Breakers: Level 1 (7% drop) is at 6834.72, Level 2 (13%) at 6393.77, and Level 3 (20%) at 5879.33. These are the final boundary; internal control must act long before them.",
+      "Step 5, Lesson of the CGML Case in Numbers: Out of the $444 billion basket, $255 billion was stopped, meaning 57.43%; $189 billion reached the algorithm and $1.4 billion of it, about 0.74%, was executed. Even a small percentage of a large error, in an order book with $1.5 million depth, is about 933.33 times the depth of the best level."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "A soft warning that can be dismissed with a click is not a control; in the CGML case, the same possibility of dismissing the warning without reading all alerts was recorded.",
+      "Limits that are set only once and never reviewed become ineffective or intrusive with changes in price and account size; limits must be defined in terms of value and account percentage, not just quantity.",
+      "Relying on market mechanisms (LULD and circuit breakers) instead of internal control does not limit the loss; these mechanisms operate after the price reaches the band. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Every order is assessed before submission with a value limit and quantity limit, and the limits are hard blocks.",
+    "The dollar value of the order is displayed next to the quantity.",
+    "The price band relative to the daily reference is active for limit orders.",
+    "The cumulative execution limit per minute and the kill switch have been tested.",
+    "Multi-stock baskets are assessed before submission by total value, not just individual lines."
+   ],
+   "mistakes": [
+    "Replacing a hard block with a dismissible warning window.",
+    "Relying on market warning indices like VPIN instead of internal limits.",
+    "Ignoring low order book depth on low-volatility days.",
+    "Executing a large sell algorithm without speed and participation rate limits."
+   ],
+   "terms": [
+    [
+     "Fat-Finger Error",
+     "Manual order entry error, such as an extra zero or unit displacement, which reaches the market immediately via electronic execution."
+    ],
+    [
+     "Hard Block",
+     "A control that completely rejects an order violating the limit and cannot be bypassed by the user."
+    ],
+    [
+     "Limit Up-Limit Down (LULD)",
+     "Price bands for each stock in the US market that halt trading if the price remains on the band."
+    ],
+    [
+     "Kill Switch",
+     "Mechanism for immediate cutoff of order submission for an algorithm or account when risk limits are exceeded."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مەترسیی کارگێڕیی و هەڵەی پەنجەی قەڵەو: کۆنتڕۆڵەکانی پێش ناردنی فەرمان",
+   "dek": "تێبگە کە چۆن هەڵەی تۆمارکردنی فەرمان لە چەند چرکەیەکدا دەبێتە هۆی زیان یان تێکچوونی بازاڕ و چۆن کۆنتڕۆڵەکانی پێش ناردن (تەنی بەها، تەنی قەبارە، مەودای نرخ و ڕاگرتنی کتوپڕ) بە ژمارە دیزاین و تاقی بکەیتەوە.",
+   "sections": [
+    {
+     "h": "زەمینەی بابەت: نقدینەی کەمی دەفتەری فەرمانەکان و ئارامیی ڕواڵەتیی نوسان",
+     "t": [
+      "پێنوێنی S&P 500 لە ٢١ی کانوونی یەکەم لە ٧٣٤٩.١٦ داخرا و لە یەک هەفتەدا ٥.٢٢٪ بەرز بووەوە؛ پێنوێنی VIX لە هەمان ڕۆژدا ١٧.٠ بوو و لە یەک هەفتەدا -٣٠.٩٢٪ گۆڕانکاریی بەسەردا هات. ڕواڵەتی بازاڕ ئارامە، بەڵام ئارامیی نوسان لەگەڵ قووڵایی پێویستی دەفتەری فەرمانەکان یەک شت نین.",
+      "تێبینیی Goldman Sachs لە ٢٠ی تشرینی دووەمی ٢٠٢٦ قووڵایی باشترین ئاستی دەفتەری فەرمانی گرێبەستەکانی E-mini بە ١.٥ ملیۆن دۆلار مەزەندە کرد، بەرامبەر بە تێکڕای درێژخایەنی ١٣ بۆ ١٨ ملیۆن دۆلار و ئاستی ئاگادارکردنەوەی ٧ ملیۆن دۆلار؛ بەپێی هەمان ڕاپۆرت، فەرمانە نەک زۆر گەورەکان نرخەکەیان ٠.٤ بۆ ٠.٦٪ جووڵاندووە. لە قووڵاییەکی وادا، سفرێکی زیادە لە قەبارەی فەرماندا دەرەنجامێکی زۆر گەورەتری لە ڕۆژانی ئاسایی هەیە."
+     ]
+    },
+    {
+     "h": "چەمک: هەڵەی پەنجەی قەڵەو ڕووداوێکی مەترسیی کارگێڕییە، نەک مەترسیی بازاڕ",
+     "t": [
+      "مەترسیی کارگێڕیی بریتییە لە زیانی بەرهەمی پڕۆسە، سیستەم یان هەڵەی مرۆیی. «پەنجەی قەڵەو» (Fat-Finger) ناوی باوی هەڵەی تۆمارکردنی دەستیی فەرمانە: سفرێکی زیادە، گۆڕینی یەکە (پشک لە جیاتی بەها)، لایەنی هەڵە یان نرخی سنووردارکراوی نادروست. تایبەتمەندییەکەی ئەوەیە کە بە خێرایی جێبەجێکردنی ئەلیکترۆنی، مەودای نێوان هەڵە و زیان دەگاتە چرکە.",
+      "کۆنتڕۆڵی پێش ناردن (Pre-Trade Control) ئەو چینەیە کە هەر فەرمانێک پێش گەیشتن بە بازاڕ بە یاسای توند دەپێوێت: تەنی بەهای هەر فەرمان، تەنی ژمارە، مەودای نرخ لە سەرچاوە، تەنی کۆکراوەی ڕۆژانە و بلۆککەری تەواوی سەبەتە. جیاوازیی «بلۆکی توند» لەگەڵ «ئاگادارکردنەوەی نەرم» گرنگە: ئاگادارکردنەوەی نەرم دەکرێت بە یەک کلیک تێپەڕێنرێت.",
+      "چینی داهاتوو میکانیزمەکانی ئاستی بازاڕە: مەوداکانی Limit Up-Limit Down بۆ هەر پشکێک و ڕاگرتنی تەواوی بازاڕ لە دابەزینی ٧، ١٣ و ٢٠٪ی S&P 500. ئەمانە دوای هەڵە کار دەکەن و جێگرەوەی کۆنتڕۆڵی ناوخۆیی نین."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: لە داڕمانی کتوپڕی ٢٠١٠ تا هەڵەی سەبەتەی ٢٠٢٢",
+     "t": [
+      "Kirilenko، Kyle، Samadi و Tuzun لە Journal of Finance نیشانیان دا کە لە داڕمانی کتوپڕ (Flash Crash)ی گرێبەستەکانی E-mini، بەرنامەیەکی فرۆشتنی ئۆتۆماتیکیی گەورە بە خێرایی جێبەجێ کرا و نەخشی مامەڵەی چالاکترین مامەڵەکارانی خێرا لە کاتی دابەزینی نرخدا نەگۆڕا. وانەی کارگێڕیی: ئەلگۆریتمێک کە بەبێ تەنی خێرایی و پشکی بەشداریکردن جێبەجێ دەبێت، خۆی سەرچاوەی شۆکە.",
+      "توێژینەوەیەک لە Journal of Financial Markets نیشانی دا پێنوێنی VPIN پێشبینیکەرێکی لاوازی نوسانی کورتخایەنە و لووتکەکەی دوای داڕمانی کتوپڕ هات، نەک پێش ئەوە. بۆیە پشت بەستن بە پێنوێنێکی ئاگادارکردنەوەی بازاڕ لە جیاتی کۆنتڕۆڵی توندی ناوخۆیی، پشت بەستنێکی پڕمەترسییە.",
+      "لە ڕووداوی ٢ی ئایاری ٢٠٢٢، مامەڵەکار CGML لە کاتی تۆمارکردنی سەبەتەیەکی پشک لە سیستەمی بەڕێوەبردنی فەرماندا هەڵەی تۆمارکردنی کرد و سەبەتەیەک بە بەهای ٤٤٤ ملیار دۆلار دروست بوو. کۆنتڕۆڵەکان ٢٥٥ ملیار دۆلاریان ڕاگرت، بەڵام بلۆکێکی توند بۆ ڕەتکردنەوەی تەواوی سەبەتەکە نەبوو، ئاگادارکردنەوەی کراوە بەبێ خوێندنەوەی هەموو ئاگادارکردنەوەکان دەکرا تێپەڕێنرێت و لە کۆتاییدا ١.٤ ملیار دۆلار پشک لە بۆرسەکانی ئەوروپا فرۆشرا. FCA لە بەرامبەر ئەم کەموکوڕییانە ٢٧,٧٦٦,٢٠٠ پاوەند سزای دیاری کرد.",
+      "ڕاپۆرتی DERA لە SEC دەربارەی پلانی تاقیکاریی LULD ژمارەیەکی زۆری ڕاگرتن و دۆخی سنووری لە پشکەکانی پلە دوو، چڕبوونەوەی ئەم ڕووداوانە لە سەرەتای ڕۆژی مامەڵە و نەبوونی کەمبوونەوە لە مامەڵە بە ئاشکرا هەڵەکان تۆمار کرد؛ واتە مەوداکانی بازاڕ بە تەنیا هەڵەی تۆمارکردن نەسڕنەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: تەلارسازیی چوار چینی کۆنتڕۆڵی پێش ناردن",
+     "t": [
+      "چینی ١، پشتڕاستکردنەوەی تۆمارکراو: نیشاندانی بەهای دۆلاریی فەرمان لە تەنیشت ژمارە، و بەراوردکردنی لەگەڵ تێکڕای قەبارەی فەرمانی هەمان بەکارهێنەر؛ جیاوازیی چەند قات دەبێت پشتڕاستکردنەوەی دووەمی بوێت.",
+      "چینی ٢، بلۆکی توند: تەنی بەهای هەر فەرمان و تەنی کۆی سەبەتە کە نەکرێت بە کلیک تێپەڕێنرێت؛ کەموکوڕییەک کە لە دۆسیەی CGML بە ئاشکرا تۆمار کرا.",
+      "چینی ٣، مەودای نرخ: ڕەتکردنەوەی فەرمانی سنووردارکراو کە لە نرخی سەرچاوە زیاتر لە ڕێژەیەکی دیاریکراو دوورە؛ لۆژیکەکەی هاوشێوەی مەوداکانی ٥، ١٠ و ٢٠٪ی LULDە.",
+      "چینی ٤، چاودێریی بێ وەستان و ڕاگرتنی کتوپڕ (Kill Switch): تەنی کۆکراوەی بەهای جێبەجێکراو لە هەر خولەکێکدا و بڕینی ئۆتۆماتیکیی ئەلگۆریتم؛ خاوی لە ئاماژەدان بە ئاگادارکردنەوەکان یەکێک لە دۆزینەوەکانی FCA بوو.",
+      "«لە ساتی تۆقیندا، باشترین شیکاری هەندێک جار هەناسەیەکی قووڵە؛ چەند چرکە وەستان، زۆر ئۆردەری پەشیمانکەرەوە تۆمارنەکراو دەهێڵێتەوە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پێوانی فەرمانێکی هەڵە بە سێ کۆنتڕۆڵ",
+     "t": [
+      "خەمڵاندن (خەیاڵی): هەژماری ١,٠٠٠,٠٠٠ دۆلاری، پشکێک بە نرخی ١٠٠ دۆلار و نیازی کڕینی ٥٠٠ پشک، واتە ٥٠,٠٠٠ دۆلار یان ٥٪ی هەژمار. مامەڵەکار سێ سفر زیاد دەنوسێت و فەرمانی ٥٠٠,٠٠٠ پشک بە بەهای ٥٠,٠٠٠,٠٠٠ دۆلار دروست دەبێت؛ ٥٠ قات لە کۆی هەژمار.",
+      "هەنگاوی ١، تەنی بەها: ئەگەر تەنی هەر فەرمان ١٠٪ی هەژمار، واتە ١٠٠,٠٠٠ دۆلار بێت، فەرمانەکە ٥٠٠ قات لە تەنی زیاترە و بلۆکی توند ڕەتی دەکاتەوە. هەنگاوی ٢، تەنی قەبارە: بە تەنی ٥,٠٠٠ پشک، ڕێژەی سەرپێچی ١٠٠ قاتە.",
+      "هەنگاوی ٣، مەودای نرخ لەسەر پێنوێنی ئەمڕۆ: بە سەرچاوەی ٧٣٤٩.١٦ و مەودای ٥٪، هەر فەرمانێکی سنووردارکراو لە دەرەوەی مەودای ٦٩٨١.٧٠ تا ٧٧١٦.٦٢ ڕەت دەکرێتەوە.",
+      "هەنگاوی ٤، مەودای تا ڕاگرتنی بازاڕ: ئاستی ١ (دابەزینی ٧٪) لە ٦٨٣٤.٧٢، ئاستی ٢ (١٣٪) لە ٦٣٩٣.٧٧ و ئاستی ٣ (٢٠٪) لە ٥٨٧٩.٣٣ دایە. ئەمانە سنووری کۆتایین؛ کۆنتڕۆڵی ناوخۆیی دەبێت زۆر پێش ئەوان کار بکات.",
+      "هەنگاوی ٥، وانەی دۆسیەی CGML بە ژمارە: لە سەبەتەی ٤٤٤ ملیار دۆلاری، ٢٥٥ ملیار ڕاگیرا، واتە ٥٧.٤٣٪؛ ١٨٩ ملیار دۆلار گەیشتە ئەلگۆریتمەکە و ١.٤ ملیارەکەی، نزیکەی ٠.٧٤٪، جێبەجێ کرا. تەنانەت ڕێژەیەکی بچووکی هەڵەیەکی گەورە، لە دەفتەری فەرمانێک بە قووڵایی ١.٥ ملیۆن دۆلار، نزیکەی ٩٣٣.٣٣ قات لە قووڵایی باشترین ئاستە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "ئاگادارکردنەوەی نەرم کە بە یەک کلیک تێپەڕ دەبێت، کۆنتڕۆڵ نییە؛ لە دۆسیەی CGML هەمان توانای تێپەڕاندنی ئاگادارکردنەوە بەبێ خوێندنەوەی هەموو ئاگادارکردنەوەکان تۆمار کرا.",
+      "تەنییەکان کە تەنیا جارێک ڕێک دەخرێن و هەرگیز پێداچوونەوەیان بۆ ناکرێت، بە گۆڕانی نرخ و قەبارەی هەژمار بێ کاریگەر یان بێزارکەر دەبن؛ تەنییەکان دەبێت بەپێی بەها و ڕێژەی هەژمار پێناسە بکرێن، نەک تەنیا ژمارە.",
+      "پشت بەستن بە میکانیزمەکانی بازاڕ (LULD و ڕاگرتنەکان) لە جیاتی کۆنتڕۆڵی ناوخۆیی، زیان سنووردار ناکات؛ ئەم میکانیزمانە دوای گەیشتنی نرخ بە مەوداکە کار دەکەن. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "هەر فەرمانێک پێش ناردن بە تەنی بەها و تەنی ژمارە دەپێورێت و تەنییەکان بلۆکی توندن.",
+    "بەهای دۆلاریی فەرمان لە تەنیشت ژمارە نیشان دەدرێت.",
+    "مەودای نرخ بەپێی سەرچاوەی ڕۆژ بۆ فەرمانە سنووردارکراوەکان چالاکە.",
+    "تەنی کۆکراوەی جێبەجێکردن لە هەر خولەکێکدا و کلیلی ڕاگرتنی کتوپڕ تاقی کراوەتەوە.",
+    "سەبەتە فرەپشکەکان پێش ناردن بە بەهای کۆ دەپێورێن، نەک تەنیا دێڕ بە دێڕ."
+   ],
+   "mistakes": [
+    "جێگرەوەکردنی بلۆکی توند بە پەنجەرەی ئاگادارکردنەوەی تێپەڕێنراو.",
+    "پشت بەستن بە پێنوێنەکانی ئاگادارکردنەوەی بازاڕ وەک VPIN لە جیاتی تەنییە ناوخۆییەکان.",
+    "گوێنەدان بە قووڵایی کەمی دەفتەری فەرمانەکان لە ڕۆژانی کەم نوساندا.",
+    "جێبەجێکردنی ئەلگۆریتمی فرۆشتنی گەورە بەبێ تەنی خێرایی و ڕێژەی بەشداریکردن."
+   ],
+   "terms": [
+    [
+     "Fat-Finger Error",
+     "هەڵەی تۆمارکردنی دەستیی فەرمان، وەک سفرێکی زیادە یان گۆڕینی یەکە، کە بە جێبەجێکردنی ئەلیکترۆنی دەستبەجێ دەگاتە بازاڕ."
+    ],
+    [
+     "Hard Block",
+     "کۆنتڕۆڵێک کە فەرمانی سەرپێچیکەری تەنی بە تەواوی ڕەت دەکاتەوە و بەکارهێنەر ناتوانێت تێپەڕی بکات."
+    ],
+    [
+     "Limit Up-Limit Down (LULD)",
+     "مەوداکانی نرخی هەر پشکێک لە بازاڕی ئەمریکا کە لە حاڵەتی مانەوەی نرخ لەسەر مەوداکە، مامەڵە ڕادەگرن."
+    ],
+    [
+     "Kill Switch",
+     "میکانیزمی بڕینی دەستبەجێی ناردنی فەرمانی ئەلگۆریتمێک یان هەژمارێک لە کاتی تێپەڕین لە تەنییەکانی مەترسی."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1598,5 +1776,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:21+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:26+00:00"
+  }
  }
 }

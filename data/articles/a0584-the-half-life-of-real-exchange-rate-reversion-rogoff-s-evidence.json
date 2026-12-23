@@ -365,6 +365,176 @@
      "خطای برآورد ناشی از ترکیب اجزایی با پویایی متفاوت در یک شاخص کل، که پایداری نرخ واقعی را بیش از واقع نشان می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "The half-life of real exchange rate reversion: Rogoff’s research evidence on the PPP puzzle",
+   "dek": "A tutorial on quantifying the speed of real exchange rate reversion to purchasing power parity: from Rogoff’s three-to-five-year consensus estimate to the critique of aggregation bias, and converting the half-life into a numerical decay path for the deviation of the euro and the yen using December 2026 data.",
+   "sections": [
+    {
+     "h": "Context: Yen near intervention floors and euro at an annual low",
+     "t": [
+      "The Japanese yen reached below 162 against the dollar on December 16; a level near the July floor that had gone below 163 and led to coordinated buying of over 15 trillion yen (approximately 96 billion USD) by Japan and the United States. The USD/JPY reference rate on December 22 was 161.684, 3.41% higher than a year ago.",
+      "Simultaneously, EUR/USD at a rate of 1.069 has recorded a one-year change of −9.14%. US annual inflation was reported at 3.7%, the eurozone inflation at 3.7%, and Japan’s core inflation (excluding fresh food) at 2.6%.",
+      "The question of this article is: if a portion of these movements is a deviation from purchasing power parity, at what speed is it expected to decay? The classic answer is provided by Kenneth Rogoff’s paper, \"The Purchasing Power Parity Puzzle.\""
+     ]
+    },
+    {
+     "h": "Concept: Real exchange rate, half-life, and the PPP puzzle",
+     "t": [
+      "The real exchange rate is the nominal rate adjusted by the ratio of price levels in two countries. Purchasing power parity (PPP) in its relative form states that nominal rate changes compensate for inflation differentials in the long run; therefore, the real rate should revert to its mean. The half-life is the time required for half of a deviation from that mean to dissipate.",
+      "The core of the PPP puzzle in Rogoff’s summary is the slowness of this reversion: consensus half-life estimates of three to five years indicate that deviations decay at a rate of approximately 15% per year. For a trader working with a weekly or monthly horizon, such a rate effectively means \"persistent deviation\"; for a multi-year investor, it means a slow but real force.",
+      "One of the mechanisms for this slowness is the price of non-tradable goods and services. Burstein, Eichenbaum, and Rebelo, in their study of five sharp currency devaluations, including Argentina (2001), Korea (1997), and Mexico (1994), showed that the large drop in the real rate following devaluation stems primarily from the slow adjustment of non-tradable goods prices."
+     ]
+    },
+    {
+     "h": "Research evidence: Three to five years, or eleven months?",
+     "t": [
+      "Rogoff (Journal of Economic Literature, 1996) summarized the consensus half-life estimate of three to five years and an annual decay of about 15%. Taylor and Taylor (Journal of Economic Perspectives, 2004), in their review of the PPP debate, noted that estimates generally fall within this three-to-five-year range and that purchasing power parity holds more closely in countries with relatively high inflation.",
+      "“Under chronic inflation everyone becomes an exchange-rate expert, not out of interest but out of necessity; and a society whose whole mind is busy preserving value has little room to create it.” — Omid Dabbaghchi Mokri",
+      "Imbs, Mumtaz, Ravn, and Rey (Quarterly Journal of Economics, 2005) showed that part of the puzzle stems from \"dynamic aggregation bias\": the aggregate real rate appears persistent because its components have heterogeneous dynamics. By controlling for this heterogeneity in Eurostat data, the half-life may decrease to eleven months, which is significantly lower than the \"consensus view\" of three to five years.",
+      "Conclusion: The half-life is not a fixed natural constant; it depends on the estimation method, the level of price index aggregation, and the inflation regime. Its practical use is to construct a scenario range, not a point forecast."
+     ]
+    },
+    {
+     "h": "Analytical framework: From half-life to decay path",
+     "t": [
+      "Step one, constructing the real rate: Adjust the nominal rate change by the inflation differential of the two countries. To maintain consistency, the price indices on both sides must be of the same type (both headline or both core).",
+      "Step two, determining the deviation: Measure the deviation from the long-term mean of the real rate, not from the point of one year ago. If your starting point was not in equilibrium, the actual deviation is larger or smaller.",
+      "Step three, decay path: Assuming geometric decay, the remaining deviation after each year equals the previous deviation multiplied by one minus the decay rate. With Rogoff’s 15% rate, the annual coefficient is 0.85.",
+      "Step four, scenario range: Calculate the path with at least two assumptions: the three-to-five-year consensus and the eleven-month fast estimate; the distance between these two paths is itself a measure of uncertainty."
+     ]
+    },
+    {
+     "h": "Example using today's data: Decay of the dollar's real deviation against the yen",
+     "t": [
+      "Step 1, coefficient consistency: With a coefficient of 0.85, after four years 0.522 of the deviation remains; meaning a half-life of about four years, in the middle of Rogoff’s consensus range.",
+      "Step 2, USD/JPY real rate: The one-year nominal change in USD/JPY is 3.41%; with US inflation of 3.7% and Japan’s of 2.6%, the real value of the dollar against the yen has risen by about 4.52%.",
+      "Step 3, path with Rogoff’s consensus: Assuming for simplification that this entire 4.52% is a deviation from equilibrium (a hypothesis), the remaining deviation after one year is 3.84%, after two years 3.27%, and after three years 2.78%; meaning after three years, more than half of the deviation still remains.",
+      "Step 4, path with fast estimate: If the half-life is eleven months, that same deviation reaches 2.26% in less than a year. The 1.58 percentage point gap between the two paths at the end of the first year is the magnitude of model ambiguity.",
+      "Step 5, euro: Since US and eurozone inflation are both 3.7%, the real change in EUR/USD is the same as the −9.14% nominal change; this means the entire one-year drop of the euro, if moving away from equilibrium, is of the nature of a real deviation and not a compensation for inflation differentials."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The three-to-five-year half-life is not a trade timing tool; deviations can grow larger for years before reverting, and the cost of holding the position during this time is heavy.",
+      "Combining a country’s headline inflation with another country’s core inflation distorts the real rate; in the example above, the Japanese data is core and the result is approximate.",
+      "The starting point of the example is assumed to be equilibrium; in practice, the long-term mean of the real rate is unknown and may shift with productivity and terms of trade. This article is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have converted the nominal rate to the real rate using the same type of price index for both countries.",
+    "I have measured the deviation relative to the long-term mean, not relative to an arbitrary point.",
+    "I have calculated the decay path using at least two half-life assumptions.",
+    "I have estimated the holding cost and interest rate differential over a multi-year horizon.",
+    "I have considered the effect of non-tradable goods in countries with sharp currency devaluations."
+   ],
+   "mistakes": [
+    "Interpreting the three-to-five-year half-life as the exact time of reversion.",
+    "Ignoring aggregation bias and relying on a single estimate.",
+    "Equating nominal movement with real movement when the inflation differential is large.",
+    "Assuming that purchasing power parity holds as quickly in low-inflation economies as it does in high-inflation economies."
+   ],
+   "terms": [
+    [
+     "Purchasing Power Parity (PPP)",
+     "Purchasing power parity; the idea that the exchange rate in the long run compensates for the difference in price levels or inflation between two countries."
+    ],
+    [
+     "Half-life",
+     "The time duration in which half of the real exchange rate's deviation from its long-term mean dissipates."
+    ],
+    [
+     "Aggregation Bias",
+     "Estimation error resulting from combining components with different dynamics into an aggregate index, which makes the real rate appear more persistent than it actually is."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "دۆخی نیوەتەمەنی گەڕانەوەی نرخی ڕاستەقینەی دراو: بەڵگە توێژینەوەییەکانی Rogoff لەسەر مەتەڵی PPP",
+   "dek": "فێرکاریی پێوانەکردنی خێرایی گەڕانەوەی نرخی ڕاستەقینەی دراو بۆ یەکسانیی هێزی کڕین: لە مەزەندەی کۆدەنگیی سێ بۆ پێنج ساڵەی Rogoff-ەوە تا ڕەخنەگرتن لە لادانی کۆکردنەوە (aggregation bias)، و گۆڕینی نیوەتەمەن بۆ ڕێڕەوی ژمارەیی کەمبوونەوەی لادان بۆ یۆرۆ و یەن بە بەکارهێنانی داتاکانی کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "بەرەوپێشچوونی بابەت: یەن لە نزیک نزمترین ئاستەکانی دەستێوەردان و یۆرۆ لە نزمترین ئاستی ساڵانەدا",
+     "t": [
+      "یەنی ژاپۆنی لە 16ی کانوونی یەکەمدا گەیشتە خوار 162 بەرامبەر دۆلار؛ ئاستێک نزیک لە نزمترین ئاستی مانگی تەممووز کە بۆ خوار 163 دابەزی بوو و بووە هۆی کڕینی هاوئاهەنگی زیاتر لە 15 تریلیۆن یەن (نزیکەی 96 ملیار دۆلار) لەلایەن ژاپۆن و ئەمریکاوە. نرخی ڕێژەیی USD/JPY لە 22ی کانوونی یەکەمدا لەسەر 161.684 بوو، کە 3.41٪ بەرزترە لە ساڵێک لەمەوبەر.",
+      "هاوکات EUR/USD بە نرخی 1.069 گۆڕانکاریی ساڵانەی 9.14-٪-ی تۆمار کردووە. هەڵاوسانی ساڵانەی ئەمریکا لە تشرینی دووەمدا 3.7٪، هەڵاوسانی ناوچەی یۆرۆش 3.7٪ و هەڵاوسانی بنەڕەتیی ژاپۆن (بێ خواردەمەنییە تازەکان) 2.6٪ ڕاگەیەندرا.",
+      "پرسیاری ئەم بابەتە ئەوەیە: ئەگەر بەشێک لەم جوڵانە لادان بێت لە یەکسانیی هێزی کڕین، بە چ خێراییەک چاوەڕوان دەکرێت کەم ببێتەوە؟ وەڵامی کلاسیکی لەلایەن وتاری «مەتەڵی یەکسانیی هێزی کڕین»-ی کێنێت ڕۆگۆف (Kenneth Rogoff) دراوە."
+     ]
+    },
+    {
+     "h": "چەمک: نرخی ڕاستەقینەی دراو، نیوەتەمەن و مەتەڵی PPP",
+     "t": [
+      "نرخی ڕاستەقینەی دراو ئەو نرخە ئەسمییەیە کە بە ڕێژەی ئاستی نرخەکانی دوو وڵات ڕێکخرا بێت. یەکسانیی هێزی کڕین (PPP) لە شێوەی ڕێژەییدا دەڵێت گۆڕانی نرخی ئەسمی لە ماوەی درێژخایەندا جیاوازیی هەڵاوسانەکان قەرەبوو دەکاتەوە؛ کەواتە نرخی ڕاستەقینە دەبێت بگەڕێتەوە بۆ تێکڕاکەی خۆی. نیوەتەمەن (Half-life) ئەو ماوەیەیە کە تێیدا نیوەی لادانێک لەو تێکڕایە لەناو دەچێت.",
+      "ناوەڕۆکی مەتەڵی PPP لە کۆتاییهێنانەکەی ڕۆگۆفدا، خاوبوونی هەر ئەم گەڕانەوەیەیە: مەزەندە کۆدەنگییەکانی نیوەتەمەنی سێ بۆ پێنج ساڵە نیشانی دەدەن، واتە لادانەکان بە خێرایی نزیکەی 15٪ لە ساڵێکدا کەم دەبنەوە. بۆ بازرگانێک کە بە ئاسۆی هەفتە و مانگ کار دەکات، ئەم خێراییە بە کردەوە واتە «لادانی بەردەوام»؛ بۆ وەبەرهێنەری چەند ساڵە، واتە هێزێکی خاو بەڵام ڕاستەقینە.",
+      "یەکێک لە هۆکارەکانی خاوبوونەوە، نرخی کاڵا و خزمەتگوزارییە نەگۆڕەکانە (non-tradable). بێرستاین، ئایشنبام و ڕێبلۆ لە لێکۆڵینەوەی پێنج دابەزینی توندی بەهای دراودا، لەوانە ئەرجەنتین (2001)، کۆریا (1997) و مەکسیک (1994)، نیشانیان دا دابەزینی گەورەی نرخی ڕاستەقینە دوای دابەزینی بەها، بە پلەی یەکەم لە ڕێکخستنی خاوی نرخی کاڵا نەگۆڕەکانەوە دێت."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: سێ بۆ پێنج ساڵ، یان یازدە مانگ؟",
+     "t": [
+      "ڕۆگۆف (Journal of Economic Literature، 1996) مەزەندەی کۆدەنگیی نیوەتەمەنی سێ بۆ پێنج ساڵ و کەمبوونەوەی ساڵانەی نزیکەی 15٪-ی کۆ کردەوە. تایلۆر و تایلۆر (Journal of Economic Perspectives، 2004) لە پێداچوونەوەی مشتومڕی PPP-دا بیریان هێنایەوە کە مەزەندەکان بە زۆری لەم مەودای سێ بۆ پێنج ساڵەدا جێگیر دەبن و یەکسانیی هێزی کڕین لە وڵاتانی خاوەن هەڵاوسانی بەرزتردا نزیکتر جێبەجێ دەبێت.",
+      "«لە هەڵئاوسانی درێژخایەندا، هەمووان دەبنە پسپۆڕی نرخی دراو، نەک لە حەزەوە بەڵکو لە ناچارییەوە؛ و کۆمەڵگەیەک کە هەموو مێشکی خەریکی پاراستنی بەهایە، دەرفەتی کەمتری هەیە بۆ دروستکردنی بەها.» — ئومێد دەباغچی مکری",
+      "ئایمبس، مومتاز، ڕاون و ڕەی (Quarterly Journal of Economics، 2005) نیشانیان دا بەشێک لە مەتەڵەکە لە «لادانی کۆکردنەوەی دینامیکی»-یەوە سەرچاوە دەگرێت: نرخی ڕاستەقینەی گشتی بەردەوام دەردەکەوێت چونکە پێکهاتەکانی دینامیکیی جیاوازیان هەیە. بە کۆنترۆڵکردنی ئەم جیاوازییە لە داتاکانی Eurostat-دا، نیوەتەمەن ڕەنگە بۆ یازدە مانگ کەم ببێتەوە کە بە شێوەیەکی بەرچاو کەمترە لە «تێڕوانینی کۆدەنگیی» سێ بۆ پێنج ساڵ.",
+      "کۆتایی: نیوەتەمەن ژمارەیەکی جێگیری سروشتی نییە؛ بەندە بە شێوازی مەزەندەکردن، ئاستی کۆکردنەوەی پێنوێنی نرخ و ڕژێمی هەڵاوسان. بەکارهێنانی کردەییەکەی، دروستکردنی سیناریۆی مەوداییە نەک پێشبینیی خاڵی."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: لە نیوەتەمەنەوە بۆ ڕێڕەوی کەمبوونەوە",
+     "t": [
+      "هەنگاوی یەکەم، دروستکردنی نرخی ڕاستەقینە: گۆڕانی نرخی ئەسمی بە جیاوازیی هەڵاوسانی دوو وڵات ڕێکبخە. بۆ پاراستنی هاوئاهەنگی، پێنوێنی نرخی هەردوو لا دەبێت لە یەک جۆر بێت (هەردووکیان گشتی یان هەردووکیان بنەڕەتی).",
+      "هەنگاوی دووەم، دیاریکردنی لادان: لادان لە تێکڕای درێژخایەنی نرخی ڕاستەقینە بپێوە، نەک لە خاڵی ساڵێک لەمەوبەر. ئەگەر خاڵی دەستپێکەکەت لە هاوسەنگیدا نەبووبێت، لادانی ڕاستەقینە گەورەتر یان بچووکترە.",
+      "هەنگاوی سێیەم، ڕێڕەوی کەمبوونەوە: بە گریمانەی کەمبوونەوەی ئەندازەیی، لادانی ماوە دوای هەر ساڵێک یەکسانە بە لادانی پێشوو لێکدانی یەک کەمکردنی ڕێژەی کەمبوونەوە. بە ڕێژەی 15٪-ی ڕۆگۆف، کۆئێفیسیێنتی ساڵانە 0.85-ە.",
+      "هەنگاوی چوارەم، مەودای سیناریۆ: ڕێڕەوەکە بەلایەنی کەمەوە بە دوو گریمانە حیساب بکە: کۆدەنگیی سێ بۆ پێنج ساڵە و مەزەندەی خێرای یازدە مانگە؛ مەودای نێوان ئەم دوو ڕێڕەوە خۆی پێوەرێکی نادڵنیاییە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: کەمبوونەوەی لادانی ڕاستەقینەی دۆلار بەرامبەر یەن",
+     "t": [
+      "هەنگاوی 1، هاوئاهەنگیی کۆئێفیسیێنت: بە کۆئێفیسیێنتی 0.85، دوای چوار ساڵ 0.522 لە لادانەکە دەمێنێتەوە؛ واتە نیوەتەمەن نزیکەی چوار ساڵە، لە ناوەڕاستی مەودای کۆدەنگیی ڕۆگۆف.",
+      "هەنگاوی 2، نرخی ڕاستەقینەی دۆلار بۆ یەن: گۆڕانی ساڵانەی ئەسمیی USD/JPY یەکسانە بە 3.41٪؛ بە هەڵاوسانی 3.7٪-ی ئەمریکا و 2.6٪-ی ژاپۆن، بەهای ڕاستەقینەی دۆلار بەرامبەر یەن نزیکەی 4.52٪ بەرز بووەتەوە.",
+      "هەنگاوی 3، ڕێڕەو بە کۆدەنگیی ڕۆگۆف: بە گریمانەی ئاسانکاریی ئەوەی کە هەموو ئەم 4.52٪-ە لادان بێت لە هاوسەنگی (گریمانە)، لادانی ماوە دوای یەک ساڵ 3.84، دوای دوو ساڵ 3.27 و دوای سێ ساڵ 2.78٪-ە؛ واتە دوای سێ ساڵ هێشتا زیاتر لە نیوەی لادانەکە ماوە.",
+      "هەنگاوی 4، ڕێڕەو بە مەزەندەی خێرا: ئەگەر نیوەتەمەن یازدە مانگ بێت، هەمان لادان لە ماوەی کەمتر لە ساڵێکدا دەگاتە 2.26٪. مەودای 1.58 یەکەی سەدی لە نێوان دوو ڕێڕەوەکە لە کۆتایی ساڵی یەکەمدا، قەبارەی گومانی مۆدێلەکەیە.",
+      "هەنگاوی 5، یۆرۆ: چونکە هەڵاوسانی ئەمریکا و ناوچەی یۆرۆ هەردووکیان 3.7٪-ن، گۆڕانی ڕاستەقینەی EUR/USD هەمان 9.14-٪-ی ئەسمییە؛ ئەمە واتە هەموو دابەزینی ساڵانەی یۆرۆ، لە حاڵەتی دوورکەوتنەوە لە هاوسەنگی، لە جۆری لادانی ڕاستەقینەیە و نەک قەرەبووی جیاوازیی هەڵاوسان."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "نیوەتەمەنی سێ بۆ پێنج ساڵە ئامێری کاتدانانی بازرگانی نییە؛ لادانەکان دەتوانن ساڵانێک پێش گەڕانەوە گەورەتر ببن و تێچووی ڕاگرتنی پۆزیسیۆن لەم ماوەیەدا قورسە.",
+      "تێکەڵکردنی هەڵاوسانی گشتیی وڵاتێک لەگەڵ هەڵاوسانی بنەڕەتیی وڵاتێکی تر، نرخی ڕاستەقینە تێک دەدات؛ لە نموونەکەی سەرەوەدا داتاکانی ژاپۆن بنەڕەتییە و ئەنجامەکە نزیکەییە.",
+      "خاڵی دەستپێکی نموونەکە، بە هاوسەنگی دانراوە؛ لە کردەوەدا تێکڕای درێژخایەنی نرخی ڕاستەقینە نادیارە و ڕەنگە بەهۆی بەرهەمداری و پەیوەندیی ئاڵوگۆڕەوە بگۆڕێت. ئەم بابەتە فێرکارییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "نرخی ئەسمیم بە پێنوێنی نرخی هاوجۆری دوو وڵات بۆ نرخی ڕاستەقینە گۆڕیوە.",
+    "لادانم بەراورد بە تێکڕای درێژخایەن پێوانە کردووە، نەک بەراورد بە خاڵێکی دڵخواز.",
+    "ڕێڕەوی کەمبوونەوەم بەلایەنی کەمەوە بە دوو گریمانەی نیوەتەمەن حیساب کردووە.",
+    "تێچووی ڕاگرتن و جیاوازیی نرخی سوودم لە ئاسۆی چەند ساڵەدا مەزەندە کردووە.",
+    "کاریگەریی کاڵا نەگۆڕەکانم لە وڵاتانی خاوەن دابەزینی توندی بەها لەبەرچاو گرتووە."
+   ],
+   "mistakes": [
+    "وەرگرتنی نیوەتەمەنی سێ بۆ پێنج ساڵە وەک کاتی وردی گەڕانەوە.",
+    "پشتگوێخستنی لادانی کۆکردنەوە و پشت بەستن بە یەک مەزەندەی تەنیا.",
+    "یەکخستنی جوڵەی ئەسمی لەگەڵ جوڵەی ڕاستەقینە کاتێک جیاوازیی هەڵاوسان گەورەیە.",
+    "گریمانەی ئەوەی کە یەکسانیی هێزی کڕین لە ئابوورییە خاوەن هەڵاوسانی کەمدا بەو خێراییە جێبەجێ دەبێت کە لە ئابوورییە خاوەن هەڵاوسانی بەرزدا هەیە."
+   ],
+   "terms": [
+    [
+     "Purchasing Power Parity (PPP)",
+     "یەکسانیی هێزی کڕین؛ ئەو بیرۆکەیەی کە نرخی دراو لە ماوەی درێژخایەندا جیاوازیی ئاستی نرخەکان یان هەڵاوسانی دوو وڵات قەرەبوو دەکاتەوە."
+    ],
+    [
+     "Half-life",
+     "ئەو ماوەیەی کە تێیدا نیوەی لادانی نرخی ڕاستەقینەی دراو لە تێکڕای درێژخایەنەکەی لەناو دەچێت."
+    ],
+    [
+     "Aggregation Bias",
+     "هەڵەی مەزەندەکردن کە لە تێکەڵکردنی پێکهاتەکان بە دینامیکیی جیاواز لە پێنوێنێکی گشتیدا دروست دەبێت، کە بەردەوامیی نرخی ڕاستەقینە زیاتر لە ڕاستییەکەی نیشان دەدات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1556,5 +1726,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:16:09+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:16:16+00:00"
+  }
  }
 }

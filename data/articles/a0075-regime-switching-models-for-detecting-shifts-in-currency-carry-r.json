@@ -390,6 +390,184 @@
      "برابری بهرهٔ پوشش‌نیافته؛ فرضیه‌ای که اختلاف نرخ را با تغییر مورد انتظار نرخ ارز برابر می‌داند."
     ]
    ]
+  },
+  "en": {
+   "title": "Regime-switching models for detecting shifts in carry trade regimes",
+   "dek": "Learn how the Markov regime-switching model extracts the probability of a carry trade transition from a calm regime to an accelerated unwinding regime using return and volatility data; by calculating the Hamilton filter step-by-step on the USD/JPY currency pair following the Bank of Japan's rate hike.",
+   "sections": [
+    {
+     "h": "Context: Bank of Japan rate hike and the yen in the intervention zone",
+     "t": [
+      "The Bank of Japan raised its policy interest rate from 1.25% to 1.50% on December 18, 2026; a decision made by a 7-to-2 vote, effective December 21. A few days earlier, the Federal Reserve had unanimously raised rates to the 4.00% to 4.25% range, and USD/JPY moved from 161.25 to 161.58 at the moment of the announcement. This means both sides of the carry trade equation have shifted simultaneously.",
+      "According to site data, USD/JPY closed at 161.684 on December 22; the one-month return was 1.64% and the one-year return was 3.41%. Meanwhile, the VIX index closed at 17.0 on December 21, with a one-month change of -52.63%. A sharp drop in implied volatility is usually associated with a return of risk appetite, but it does not indicate a regime change on its own.",
+      "There is no shortage of conflicting signals. BNY reported that investor positioning in emerging market currencies is at its weakest level since the first half of 2020, and the realized volatility of their carry portfolios has remained higher than implied volatility. MUFG has estimated the intervention vulnerability index at near 70 out of 100, while before the April and July 2026 interventions, this index was around 75 and 97. This is a situation where systematic regime detection is more valuable than intuitive judgment."
+     ]
+    },
+    {
+     "h": "Concept: Hidden regime, transition matrix, and filtered probability",
+     "t": [
+      "Carry trade means borrowing in a low-interest currency and investing in a high-interest currency. Based on Uncovered Interest Parity (UIP), the interest rate differential should be neutralized by the depreciation of the high-interest currency, but in practice, this does not happen. The return of this strategy has two different faces: long periods of earning a calm interest differential, and short periods of sudden position unwinding with large losses.",
+      "The Markov regime-switching model assumes there is a hidden variable called a regime that determines the mean and variance of returns and changes from day to day according to a transition matrix. If the probability of staying in regime i is p, the expected duration of that regime is 1 divided by (1 minus p). The main output of the model is the filtered probability: the probability that we are in each regime today, using data up to today.",
+      "“History's crashes rarely began with terrible news; more often with ordinary news that arrived at a fragile moment. The spark is small; the powder keg is large.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: From Hamilton's business cycle to carry volatility regimes",
+     "t": [
+      "Hamilton (1989) in Econometrica presented a method for inferring unobserved discrete shifts and estimating parameters with maximum likelihood, showing that the transition from positive to negative growth is a recurring feature of the US business cycle; in his estimation, every typical recession was accompanied by a permanent 3% drop in the level of production. This same algorithm is the basis for almost all regime models in the currency market.",
+      "Ang and Bekaert (2002), using interest rate data from the US, Germany, and the UK, showed that regime-switching models predict better out-of-sample than single-regime models, and adding international short-term rate information and the slope of the curve improves regime classification. For carry trade, which is built on interest rate differentials, this finding is directly applicable.",
+      "Brunnermeier, Nagel, and Pedersen showed that carry returns have negative skewness because sudden unwinding of positions occurs during periods of reduced risk appetite and funding liquidity. Menkhoff et al. (2012) found that global currency volatility risk explains more than 90% of the cross-sectional return difference of five carry portfolios, and carry performs poorly during periods of market turbulence.",
+      "Clarida, Davis, and Pedersen, using 18 years of daily data for five carry portfolios, showed that the famous result of the Fama regression—a negative coefficient instead of one—is a product of the volatility regime: when volatility is in the top quartile, the coefficient becomes positive and greater than one. Thus, the regime is not just a statistical description; it reverses the economic relationship between the interest rate differential and the exchange rate."
+     ]
+    },
+    {
+     "h": "Analytical framework: Building a regime monitor for yen carry",
+     "t": [
+      "Take the dependent variable as the daily return of the carry position (exchange rate change plus annualized daily interest differential) and define two regimes with separate means and variances. Select the number of regimes using information criteria and out-of-sample stability, not by in-sample fitting.",
+      "Include auxiliary variables such as stock or currency implied volatility and the yield curve slope in the transition probability; Ang and Bekaert's evidence shows that rate and slope information improves classification quality.",
+      "Use only the filtered probability for decision-making. The smoothed probability utilizes future data and creates look-ahead bias in backtesting.",
+      "Combine the model output with positioning data: MUFG considers the yen short position of leveraged funds to be at the 38th percentile now, compared to the 87th and 99th percentiles before previous interventions. Less crowding means less fuel for an accelerated unwinding, but the risk of a jump caused by intervention remains."
+     ]
+    },
+    {
+     "h": "Example using today's data: Hamilton filter on USD/JPY",
+     "t": [
+      "Step 1, interest rate differential: The Fed's upper bound minus the Bank of Japan's rate is 2.75 percentage points per year, which is about 0.23% on a monthly basis.",
+      "Step 2, break-even point: If the yen appreciates by the full amount of the interest rate differential in one year, USD/JPY reaches 157.24 from 161.684; meaning a move of about 4.45 yen wipes out the entire annual carry income. The 1.64% monthly currency return has been about 7.13 times the monthly carry income, so exchange rate risk outweighs interest income.",
+      "Step 3, hypothetical transition matrix: The probability of staying in the calm regime is assumed to be 0.95 and in the turbulent regime 0.80. The expected duration of the calm regime is 20 days and the turbulent regime is 5 days, and the long-term probability of the calm regime is 0.8.",
+      "Step 4, prior prediction: If yesterday's filtered probability of the calm regime was 0.9 (hypothetically), today's prior probability is 0.875.",
+      "Step 5, Bayesian update: Consider a hypothetical return of negative one percent in one day. With a hypothetical standard deviation of 0.5% for the calm regime and 1.2% for the turbulent regime, the normal density of this observation is 0.108 and 0.235, respectively. The filtered probability of the calm regime falls to 0.76; one bad day is enough for the probability of the turbulent regime to rise from 0.125 to about 0.24."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The regime model reacts with a lag: the probability of the turbulent regime usually rises after the first large losses, and because carry unwinding has negative skewness, part of the loss has occurred before the model's warning.",
+      "Jumps caused by official intervention do not fit into the normal distribution of two regimes. When the MUFG vulnerability index is near 70 out of 100, assess the jump scenario separately from the model.",
+      "Estimated parameters are unstable and shift with changes in monetary policy; evaluate the model on a rolling and out-of-sample basis and include transaction costs and actual swaps in the return. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Update the interest rate differential with the actual rates of both central banks, following the latest decision.",
+    "Use only the filtered probability for decision-making, not the smoothed one.",
+    "Calculate the exchange rate break-even point for the holding horizon.",
+    "Select the number of regimes using an out-of-sample test.",
+    "Read positioning data and intervention risk alongside the model output."
+   ],
+   "mistakes": [
+    "Interpreting the VIX drop as definitive confirmation of the calm regime.",
+    "Fitting three or four regimes on short data and capturing noise instead of structure.",
+    "Ignoring negative skewness and assuming a symmetric distribution for carry losses.",
+    "Using Fama regression without separating the volatility regime."
+   ],
+   "terms": [
+    [
+     "Carry Trade",
+     "Borrowing in a low-interest currency and investing in a high-interest currency to earn the interest rate differential."
+    ],
+    [
+     "Markov Regime-Switching",
+     "A model in which the hidden regime changes according to a transition matrix and return parameters are regime-dependent."
+    ],
+    [
+     "Filtered Probability",
+     "The probability of being in each regime using data up to the current moment, without future information."
+    ],
+    [
+     "UIP",
+     "Uncovered Interest Parity; a hypothesis that considers the interest rate differential equal to the expected change in the exchange rate."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلەکانی گۆڕینی ڕژێم بۆ دەستنیشانکردنی گۆڕانکاری لە ڕژێمەکانی مامەڵەی هەڵگرتنی دراو (Carry Trade)",
+   "dek": "فێربە کە چۆن مۆدێلی مارکۆڤی گۆڕینی ڕژێم (Markov Regime-Switching) ئەگەری گواستنەوەی مامەڵەی هەڵگرتنی دراو (Carry Trade) لە ڕژێمی ئارامەوە بۆ ڕژێمی کردنەوەی خێرای پۆزیسیۆنەکان لە داتای قازانج و گۆڕانکارییەکان دەردەهێنێت؛ بە ئەنجامدانی هەنگاو بە هەنگاوی فلتەری هامڵتۆن (Hamilton filter) لەسەر جووت دراوی USD/JPY دوای بەرزکردنەوەی ڕێژەی سوود لەلایەن بانکی ژاپۆنەوە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بەرزکردنەوەی ڕێژەی سوودی بانکی ژاپۆن و یەن لە سنووری دەستێوەرداندا",
+     "t": [
+      "بانکی ناوەندیی ژاپۆن لە ١٨ی کانوونی یەکەمی ٢٠٢٦ ڕێژەی سوودی سیاسەتی لە ١.٢٥ بۆ ١.٥٠٪ بەرزکردەوە؛ بڕیارێک بە دەنگی ٧ بە ٢ کە لە ٢١ی کانوونی یەکەمەوە جێبەجێ دەکرێت. چەند ڕۆژێک پێشتر فیدراڵ ڕیزێڤ ڕێژەی سوودی بە دەنگی یەکگرتوو بۆ مەودای ٤.٠٠ بۆ ٤.٢٥٪ بەرزکردبووەوە و USD/JPY لە ساتەوەختی ڕاگەیاندنەکەدا لە ١٦١.٢٥ بۆ ١٦١.٥٨ ڕۆیشت. واتە هەردوو لای هاوکێشەی مامەڵەی هەڵگرتنی دراو بە یەک کات گۆڕاون.",
+      "بەپێی داتای سایتەکە، USD/JPY لە ٢٢ی کانوونی یەکەم لەسەر ١٦١.٦٨٤ داخرا؛ قازانجی یەک مانگە ١.٦٤٪ و یەک ساڵە ٣.٤١٪ بوو. لە هەمان کاتدا پێوەرەی VIX لە ٢١ی کانوونی یەکەم لەسەر ١٧.٠ داخرا و گۆڕانکاریی یەک مانگەی -٥٢.٦٣٪ بوو. دابەزینی خێرای گۆڕانکاریی چاوەڕوانکراو (Implied Volatility) بەزۆری لەگەڵ گەڕانەوەی ئارەزووی مەترسی (Risk Appetite) دێت، بەڵام بە تەنیا ناڵێت کە ڕژێم گۆڕاوە.",
+      "نیشانە ناکۆکەکان کەم نین. BNY ڕاپۆرتی داوە کە پۆزیسیۆنی وەبەرهێنەران لە دراوە تازەپێگەیشتووەکاندا لە لاوازترین ئاستدایە لە نیوەی یەکەمی ٢٠٢٠ەوە و گۆڕانکاریی بەدیهاتووی سەبەتەی هەڵگرتنی دراوەکەیان لە سەرووی گۆڕانکاریی چاوەڕوانکراوەوە ماوەتەوە. MUFG پێوەری لاوازیی دەستێوەردانی بە نزیکەی ٧٠ لە ١٠٠ مەزەندە کردووە، لە کاتێکدا پێش دەستێوەردانەکانی نیسان و تەممووزی ٢٠٢٦ ئەم پێوەرە نزیکەی ٧٥ و ٩٧ بوو. ئەمە هەمان ئەو دۆخەیە کە تێیدا دەستنیشانکردنی ڕژێم بە شێوەیەکی سیستەماتیک لە دادوەریی هەستەکی بەنرخترە."
+     ]
+    },
+    {
+     "h": "چەمک: ڕژێمی شاراوە، ماتریسی گواستنەوە و ئەگەری فلتەرکراو",
+     "t": [
+      "مامەڵەی هەڵگرتنی دراو (Carry Trade) واتە قەرزکردن بە دراوێکی سوودکەم و وەبەرهێنان لە دراوێکی سوودزۆر. لەسەر بنەمای یەکسانیی سوودی بێ دڵنیایی (UIP)، جیاوازیی سوود دەبێت بە لاوازبوونی دراوە سوودزۆرەکە خەنسا بکرێت، بەڵام لە پراکتیکدا وا دەرناچێت. قازانجی ئەم ستراتیژە دوو ڕووی جیاوازی هەیە: ماوەی درێژخایەنی بەدەستهێنانی ئارامی جیاوازیی سوود، و ماوەی کورتی کردنەوەی لەناکاوی پۆزیسیۆنەکان بە زیانی گەورە.",
+      "مۆدێلی مارکۆڤی گۆڕینی ڕژێم (Markov Regime-Switching) وادادەنێت کە گۆڕاوێکی شاراوە بە ناوی ڕژێم بوونی هەیە کە تێکڕا و گۆڕانکاریی قازانج دیاری دەکات و بەپێی ماتریسێکی گواستنەوە لە ڕۆژێکەوە بۆ ڕۆژێکی تر دەگۆڕێت. ئەگەر ئەگەری مانەوە لە ڕژێمی i یەکسان بێت بە p، ئەوا درێژیی چاوەڕوانکراوی ئەو ڕژێمە یەکسانە بە ١ دابەش بەسەر (١ کەمکردنەوەی p). دەرەنجامی سەرەکیی مۆدێلەکە، ئەگەری فلتەرکراوە (Filtered Probability): ئەگەری ئەوەی ئەمڕۆ لە هەر ڕژێمێکدا بین، بە بەکارهێنانی داتا تا ئەمڕۆ.",
+      "«ڕووخانە مێژووییەکان کەمتر بە هەواڵێکی خراپ دەستیان پێکردووە و زیاتر بە هەواڵێکی ئاسایی کە لە ساتی ناسکیدا گەیشت؛ پریشکەکە بچووکە، کۆگای باروتەکە گەورە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: لە سووڕی بازرگانیی هامڵتۆنەوە تا ڕژێمەکانی گۆڕانکاریی هەڵگرتنی دراو",
+     "t": [
+      "Hamilton (1989) لە Econometrica ڕێگەیەکی بۆ لێکدانەوەی گواستنەوە پچڕپچڕە نەبینراوەکان و مەزەندەکردنی پارامەترەکان بە زۆرترین ئەگەر (Maximum Likelihood) پێشکەش کرد و نیشانی دا کە گواستنەوە لە گەشەی ئەرێنی بۆ نەرێنی تایبەتمەندییەکی دووبارەبووەوەی سووڕی بازرگانیی ئەمریکایە؛ لە مەزەندەکردنەکەیدا هەر پاشەکشەیەکی ئاسایی لەگەڵ دابەزینی هەمیشەیی ٣٪ی ئاستی بەرهەمهێناندا بوو. هەمان ئەلگۆریتم بنەمای نزیکەی هەموو مۆدێلەکانی ڕژێمە لە بازاڕی دراودا.",
+      "Ang و Bekaert (2002) لەسەر داتای ڕێژەی سوودی ئەمریکا، ئەڵمانیا و بەریتانیا نیشانیان دا کە مۆدێلەکانی گۆڕینی ڕژێم لە دەرەوەی نموونە (Out-of-sample) باشتر لە مۆدێلە تاک-ڕژێمییەکان پێشبینی دەکەن و زیادکردنی زانیاریی نێودەوڵەتیی ڕێژەی کورتخایەن و لاریی چەماوەی سوود، پۆلێنکردنی ڕژێمەکان باشتر دەکات. بۆ هەڵگرتنی دراو، کە لەسەر جیاوازیی سوود بنیات نراوە، ئەم دۆزینەوەیە ڕاستەوخۆ بەکارهێنانی هەیە.",
+      "Brunnermeier، Nagel و Pedersen نیشانیان دا کە قازانجی هەڵگرتنی دراو چەمانەوەی نەرێنی (Negative Skewness) هەیە، چونکە کردنەوەی لەناکاوی پۆزیسیۆنەکان لە ماوەی کەمبوونەوەی ئارەزووی مەترسی و نەختینەیی دابینکردنی دارایی ڕوودەدات. Menkhoff و هاوکارانی (2012) بۆیان دەرکەوت کە مەترسیی گۆڕانکاریی جیهانیی دراو زیاتر لە ٩٠٪ی جیاوازیی قازانجی بڕگەیی پێنج سەبەتەی هەڵگرتنی دراو ڕووندەکاتەوە و هەڵگرتنی دراو لە ماوەی ئاڵۆزیی بازاڕدا ئەنجامێکی لاوازی هەیە.",
+      "Clarida، Davis و Pedersen بە داتای ڕۆژانەی ١٨ ساڵە بۆ پێنج سەبەتەی هەڵگرتنی دراو نیشانیان دا کە ئەنجامی بەناوبانگی ڕێگرێسنی Fama، واتە کۆنیشاندەری نەرێنی لە جیاتی یەک، بەرهەمی ڕژێمی گۆڕانکارییە: کاتێک گۆڕانکاری لە چارەکی سەرەوەدایە، کۆنیشاندەرەکە ئەرێنی و گەورەتر لە یەک دەبێت. کەواتە ڕژێم تەنیا وەسفێکی ئاماری نییە؛ پەیوەندیی ئابووریی نێوان جیاوازیی سوود و نرخی دراو پێچەوانە دەکاتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: دروستکردنی چاودێری ڕژێم بۆ هەڵگرتنی یەن",
+     "t": [
+      "گۆڕاوی وابەستە وەک قازانجی ڕۆژانەی پۆزیسیۆنی هەڵگرتنی دراو (گۆڕانی نرخی دراو لەگەڵ جیاوازیی سوودی ڕۆژانەکراو) وەربگرە و دوو ڕژێم بە تێکڕا و گۆڕانکاریی جیاواز پێناسە بکە. ژمارەی ڕژێمەکان بە پێوەری زانیاری و سەقامگیریی دەرەوەی نموونە هەڵبژێرە، نەک بە گونجاندنی ناو نموونە.",
+      "گۆڕاوە یاریدەدەرەکان وەک گۆڕانکاریی چاوەڕوانکراوی پشک یان دراو و لاریی چەماوەی سوود بخەرە ناو ئەگەری گواستنەوە؛ بەڵگەکانی Ang و Bekaert نیشانی دەدات کە زانیاریی سوود و لاری، کوالێتیی پۆلێنکردن بەرز دەکاتەوە.",
+      "بۆ بڕیاردان تەنیا لە ئەگەری فلتەرکراو کەڵک وەربگرە. ئەگەری نەرمکراو (Smoothed) سوود لە داتای داهاتوو وەردەگرێت و لە تاقیکردنەوەی ڕابردوودا (Backtesting) لایەنگریی سەیری داهاتوو دروست دەکات.",
+      "دەرەنجامی مۆدێلەکە لەگەڵ داتای پۆزیسیۆنەکان تێکەڵ بکە: MUFG پۆزیسیۆنی فرۆشتنی یەنی سندوقە قەرزکراوەکان (Leveraged funds) ئێستا لە سەدەی ٣٨ دەبینێت، بەرامبەر بە سەدەکانی ٨٧ و ٩٩ پێش دەستێوەردانەکانی پێشوو. قەرەباڵغیی کەمتر واتە سووتەمەنیی کەمتر بۆ کردنەوەی خێرای پۆزیسیۆنەکان، بەڵام مەترسیی بازدان بەهۆی دەستێوەردانەوە هەر ماوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: فلتەری هامڵتۆن لەسەر USD/JPY",
+     "t": [
+      "هەنگاوی ١، جیاوازیی سوود: سەقفی مەودای فیدراڵ ڕیزێڤ کەمکردنەوەی ڕێژەی بانکی ژاپۆن یەکسانە بە ٢.٧٥ یەکەی سەدی لە ساڵێکدا کە بە شێوەی مانگانە نزیکەی ٠.٢٣٪ دەبێت.",
+      "هەنگاوی ٢، خاڵی سەربەسەر: ئەگەر یەن لە ساڵێکدا بە ئەندازەی کۆی جیاوازیی سوود بەهێز ببێت، USD/JPY لە ١٦١.٦٨٤ دەگاتە ١٥٧.٢٤؛ واتە جووڵەیەک نزیکەی ٤.٤٥ یەن کۆی داهاتی ساڵانەی هەڵگرتنی دراو لەناو دەبات. قازانجی یەک مانگەی ١.٦٤٪ی دراو نزیکەی ٧.١٣ هێندەی داهاتی مانگانەی هەڵگرتنی دراو بووە، کەواتە مەترسیی نرخی دراو بەسەر داهاتی سووددا زاڵە.",
+      "هەنگاوی ٣، ماتریسی گواستنەوەی گریمانەیی: ئەگەری مانەوە لە ڕژێمی ئارام ٠.٩٥ و لە ڕژێمی ئاڵۆز ٠.٨٠ دادەنرێت. درێژیی چاوەڕوانکراوی ڕژێمی ئارام ٢٠ ڕۆژ و ڕژێمی ئاڵۆز ٥ ڕۆژە و ئەگەری درێژخایەنی ڕژێمی ئارام ٠.٨ بەدەست دێت.",
+      "هەنگاوی ٤، پێشبینیی پێشین: ئەگەر دوێنێ ئەگەری فلتەرکراوی ڕژێمی ئارام ٠.٩ بووبێت (گریمانەیی)، ئەگەری پێشینی ئەمڕۆ یەکسانە بە ٠.٨٧٥.",
+      "هەنگاوی ٥، نوێکردنەوەی بەیزی: قازانجی گریمانەیی نەرێنیی یەک لەسەد لە ڕۆژێکدا لەبەرچاو بگرە. بە لادانی پێوانەیی گریمانەیی ٠.٥٪ بۆ ڕژێمی ئارام و ١.٢٪ بۆ ڕژێمی ئاڵۆز، چڕیی ئاسایی ئەم بینینە بە ڕیز ٠.١٠٨ و ٠.٢٣٥یە. ئەگەری فلتەرکراوی ڕژێمی ئارام بۆ ٠.٧٦ دادەبەزێت؛ ڕۆژێکی خراپ بەسە بۆ ئەوەی ئەگەری ڕژێمی ئاڵۆز لە ٠.١٢٥ بۆ نزیکەی ٠.٢٤ بەرز ببێتەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "مۆدێلی ڕژێم بە دواکەوتنەوە کاردانەوە نیشان دەدات: ئەگەری ڕژێمی ئاڵۆز بەزۆری دوای یەکەم زیانە گەورەکان بەرز دەبێتەوە، و چونکە کردنەوەی هەڵگرتنی دراو چەمانەوەی نەرێنی هەیە، بەشێک لە زیانەکە پێش هۆشداریی مۆدێلەکە ڕوویداوە.",
+      "بازدانەکانی بەهۆی دەستێوەردانی فەرمییەوە لە دابەشبوونی ئاسایی دوو ڕژێمیدا جێگەی نابێتەوە. کاتێک پێوەری لاوازیی MUFG نزیکەی ٧٠ لە ١٠٠ە، سیناریۆی بازدان بە جیا لە مۆدێلەکە هەڵسەنگێنە.",
+      "پارامەترە مەزەندەکراوەکان ناسەقامگیرن و بە گۆڕانی سیاسەتی دراوییەوە دەگۆڕێن؛ مۆدێلەکە بە شێوەی خولاو و دەرەوەی نموونە هەڵسەنگێنە و تێچووی مامەڵە و سواپی ڕاستەقینە لە قازانجدا لەبەرچاو بگرە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "جیاوازیی سوود بە ڕێژە ڕاستەقینەکانی هەردوو بانکی ناوەندی، دوای دوایین بڕیار، نوێ بکەرەوە.",
+    "تەنیا لە ئەگەری فلتەرکراو بۆ بڕیاردان کەڵک وەربگرە، نەک نەرمکراو.",
+    "خاڵی سەربەسەری نرخی دراو بۆ ئاسۆی هەڵگرتن حیساب بکە.",
+    "ژمارەی ڕژێمەکان بە تاقیکردنەوەی دەرەوەی نموونە هەڵبژێرە.",
+    "داتای پۆزیسیۆنەکان و مەترسیی دەستێوەردان لە تەنیشت دەرەنجامی مۆدێلەکە بخوێنەرەوە."
+   ],
+   "mistakes": [
+    "لێکدانەوەی دابەزینی VIX وەک پشتڕاستکردنەوەی یەکجاریی ڕژێمی ئارام.",
+    "گونجاندنی سێ یان چوار ڕژێم لەسەر داتای کورت و وەرگرتنی ژاوەژاو لە جیاتی پێکهاتە.",
+    "پشتگوێخستنی چەمانەوەی نەرێنی و گریمانەی دابەشبوونی یەکسان بۆ زیانی هەڵگرتنی دراو.",
+    "بەکارهێنانی ڕێگرێسنی Fama بەبێ جیاکردنەوەی ڕژێمی گۆڕانکاری."
+   ],
+   "terms": [
+    [
+     "Carry Trade",
+     "قەرزکردن بە دراوێکی سوودکەم و وەبەرهێنان لە دراوێکی سوودزۆر بۆ بەدەستهێنانی جیاوازیی سوود."
+    ],
+    [
+     "Markov Regime-Switching",
+     "مۆدێلێک کە تێیدا ڕژێمی شاراوە بەپێی ماتریسی گواستنەوە دەگۆڕێت و پارامەترەکانی قازانج وابەستەی ڕژێمن."
+    ],
+    [
+     "Filtered Probability",
+     "ئەگەری بوون لە هەر ڕژێمێکدا بە بەکارهێنانی داتا تا ساتەوەختی ئێستا، بەبێ زانیاریی داهاتوو."
+    ],
+    [
+     "UIP",
+     "یەکسانیی سوودی بێ دڵنیایی؛ گریمانەیەک کە جیاوازیی سوود بە گۆڕانی چاوەڕوانکراوی نرخی دراو یەکسان دەزانێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1597,5 +1775,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:41+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:47+00:00"
+  }
  }
 }

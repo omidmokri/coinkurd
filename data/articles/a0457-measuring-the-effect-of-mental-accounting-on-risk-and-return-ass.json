@@ -411,6 +411,184 @@
      "ترکیب زیان‌گریزی و ارزیابی مکرر سبد که ریسک‌گریزی را بیش از حد بالا می‌برد."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring the impact of mental accounting on risk and return assessment",
+   "dek": "A tutorial on quantifying mental accounting: how segregating assets into separate \"accounts,\" combined with a loss-averse value function, alters our perception of the risk and return of a single portfolio, and how to measure this effect numerically.",
+   "sections": [
+    {
+     "h": "Context: The December that split portfolios",
+     "t": [
+      "According to site data, Bitcoin closed at $48,033.77 on December 22, 2026, with a one-year change of -45.8%, while the S&P 500 index rose 8.48% over the same horizon and gold changed by -17.78%. Crypto media outlets are reporting Bitcoin's worst December in 13 years.",
+      "Simultaneously, margin debt in the U.S. has decreased by $119.3 billion in two months, with an $87.6 billion drop in November alone, the largest monthly dollar decline in FINRA records. In such an environment, an investor holding a portfolio often experiences it as several separate accounts: a \"crypto account in loss\" and a \"stock account in profit.\"",
+      "The question this article addresses is how much this mental segregation shifts the assessment of risk and return, and how it can be quantified."
+     ]
+    },
+    {
+     "h": "Concept: Coding, categorization, and evaluation period",
+     "t": [
+      "Mental Accounting is a framework by Richard Thaler that explains how individuals code, categorize, and evaluate economic outcomes; its significant result is the violation of the principle of fungibility: a dollar in a \"profit account\" is not felt the same as a dollar in a \"loss account.\"",
+      "Three mechanisms are important for the market: how choices are grouped, the frequency of account evaluation, and the reference point of each account (usually the purchase price). The prospect theory value function assigns value to gains and losses relative to a reference point, not to final wealth; it is concave for gains and convex for losses.",
+      "“The market is neither fair nor cruel; it is only indifferent. Bearing that indifference is the first lesson of financial maturity.” — Omid Dabbaghchi Mokri; the market does not know your purchase price, but mental accounting organizes everything around that very number."
+     ]
+    },
+    {
+     "h": "Research evidence: From the laboratory to real brokerage accounts",
+     "t": [
+      "Tversky and Kahneman, in the cumulative version of prospect theory, estimated the median loss aversion coefficient (λ) at 2.25 and the value function exponent at 0.88 for gains and losses. Benartzi and Thaler showed that combining loss aversion with frequent portfolio evaluation, i.e., Myopic Loss Aversion, can explain the high equity risk premium if investors evaluate their portfolios annually.",
+      "Thaler and Johnson showed that prior outcomes affect risk-taking: the \"house money effect\" after gains and the special attractiveness of options that offer a chance to break even after losses. Barberis, Huang, and Santos incorporated this idea into pricing: performance-dependent loss aversion can explain high mean, excess volatility, and the predictability of stock returns.",
+      "Odean, by examining trades in 10,000 brokerage accounts, showed that investors significantly realize gains earlier than losses, and tax-motivated selling is higher in December. Haigh and List also found that professional Chicago Board of Trade traders exhibit even more myopic loss-averse behavior than students. A registered replication in 2025 on 17 classic Thaler problems found supporting evidence for 11 of them."
+     ]
+    },
+    {
+     "h": "Analytical framework: Three indicators to measure the effect",
+     "t": [
+      "Framing gap: Calculate the mental value of the portfolio once by summing the accounts separately and once by the total net portfolio; the difference between the two is the psychological cost of segregation.",
+      "Loss intensification coefficient: Measure the ratio of segregated mental value to integrated mental value; a number greater than 1 means segregation makes risk appear larger than it is.",
+      "Disposition test: Compare the ratio of realized gains to total gains (PGR) with the same ratio for losses (PLR); a method Odean applied to real accounts.",
+      "Evaluation period: Repeat the same calculation for monthly and annual horizons to observe the effect of frequent evaluation."
+     ]
+    },
+    {
+     "h": "Example using today's data: The split Bitcoin and S&P 500 portfolio",
+     "t": [
+      "Step 1, outcomes (hypothetical): An investor put $10,000 in Bitcoin and $10,000 in the S&P 500 index one year ago. With the site's one-year changes, the Bitcoin account has a $4,580 loss and the stock account has an $848 gain; the net portfolio has a $3,732 loss.",
+      "Step 2, segregated evaluation with λ equal to 2.25 (linearized function for simplicity): The mental value equals 848 minus 10,305, which is -9,457 units.",
+      "Step 3, integrated evaluation: The same net loss of $3,732 with λ has a value of -8,397. The framing gap is 1,060 units and the loss intensification coefficient is 1.126; meaning segregating accounts makes the same financial result appear about 12.6% more painful.",
+      "Step 4, effect of evaluation period: If this same person looks at the Bitcoin account monthly, the one-month change of -21.6% alone creates $2,160 in paper losses and -4,860 units of negative mental value, meaning 47.16% of the total annual mental pain is experienced in just one month.",
+      "Step 5, disposition test (hypothetical): If 12 cases were sold out of 40 profitable positions and 6 cases out of 60 loss-making positions, the PGR is 0.30 and the PLR is 0.10; a ratio of 3 is a strong sign of the disposition effect."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The linearized model is a simplification; with an exponent of 0.88, diminishing sensitivity to large figures changes the results slightly, although the direction of the segregation effect remains constant. The coefficient of 2.25 is also the experimental median and varies for each individual.",
+      "Mental accounting is not always detrimental; mental budgeting can build discipline. The problem arises when the decision to sell or increase risk is made solely to \"break even on an account\"; the same trap described by Thaler and Johnson.",
+      "December tax selling and deleveraging can temporarily shift prices; consider the figures in this example the result of a specific period, not a stable pattern.",
+      "This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Before any decision, evaluate the entire portfolio in an integrated manner, not account by account.",
+    "Separate the reference point of each position (purchase price) from your future analysis of it.",
+    "Choose your portfolio evaluation period consciously and do not check it frequently.",
+    "Calculate the PGR and PLR of your own trading records.",
+    "Before increasing risk after a gain, ask yourself if you have accounted for the \"house money\" separately."
+   ],
+   "mistakes": [
+    "Holding onto a loss just to break even on an account.",
+    "Taking more risk after a gain, as if that gain is someone else's money.",
+    "Comparing each asset to its purchase price instead of its expected future return.",
+    "Daily evaluation of a long-term asset and perceiving its risk as too large."
+   ],
+   "terms": [
+    [
+     "Mental Accounting",
+     "Coding and categorizing financial outcomes into separate mental accounts that violate the principle of fungibility of money."
+    ],
+    [
+     "Loss Aversion",
+     "Greater sensitivity to losses compared to gains of the same magnitude, measured by the λ coefficient."
+    ],
+    [
+     "House Money Effect",
+     "Increased risk-taking after gains, because the prior gain is treated as different money."
+    ],
+    [
+     "Myopic Loss Aversion",
+     "The combination of loss aversion and frequent portfolio evaluation that excessively increases risk aversion."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانەکردنی کاریگەریی ژمێریاریی زەینی لەسەر هەڵسەنگاندنی مەترسی و قازانج",
+   "dek": "فێرکاریی پێوانەکردنی ژمێریاریی زەینی: چۆن جیاکردنەوەی داراییەکان لە «ژمێری» جیاوازدا، لەگەڵ فانکشنی بەهای زیان-نەویست، تێگەیشتنی ئێمە لە مەترسی و قازانجی پۆرتفۆلیۆیەکی یەکگرتوو دەگۆڕێت و چۆن ئەم کاریگەرییە بە ژمارە بپێوین.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ئەو کانوونی یەکەمەی کە پۆرتفۆلیۆکانی دووپارچە کرد",
+     "t": [
+      "لە داتای سایتەکەدا، بیتکۆین لە ٢٢ی کانوونی یەکەمی ٢٠٢٦ لە ٤٨٠٣٣.٧٧ دۆلار داخراوە و گۆڕانکاریی ساڵانەکەی -٤٥.٨%ە، لە کاتێکدا ئیندێکسی S&P 500 لە هەمان ئاسۆدا ٨.٤٨% بەرز بووەتەوە و زێڕ -١٧.٧٨% گۆڕاوە. میدیاکانی دراوی دیجیتاڵی باس لە خراپترین کانوونی یەکەمی بیتکۆین لە ١٣ ساڵی ڕابردوودا دەکەن.",
+      "هاوکات قەرزی مارجین لە ئەمریکا لە ماوەی دوو مانگدا ١١٩.٣ ملیار دۆلار کەم بووەتەوە و تەنها لە تشرینی دووەمدا ٨٧.٦ ملیار دۆلار دابەزیوە کە گەورەترین دابەزینی مانگانەی دۆلارییە لە تۆمارەکانی FINRAدا. لە دۆخێکی وەهادا، وەبەرهێنەرێک کە پۆرتفۆلیۆیەکی هەیە، زۆرجار وەک چەند ژمێری جیاواز ئەزموونی دەکات: «ژمێری کریپتۆ لە زیاندا» و «ژمێری پشک لە قازانجدا».",
+      "پرسیاری ئەم وتارە ئەوەیە کە ئەم جیاکردنەوە زەینییە چەند هەڵسەنگاندنی مەترسی و قازانج دەگۆڕێت و چۆن دەکرێت بە ژمارە بکرێت."
+     ]
+    },
+    {
+     "h": "چەمک: کۆدکردن، پۆلێنکردن و ماوەی هەڵسەنگاندن",
+     "t": [
+      "ژمێریاریی زەینی (Mental Accounting) مۆدێلێکە لە ڕیچارد تالەر کە ڕوونی دەکاتەوە تاکەکان چۆن دەرەنجامە ئابوورییەکان کۆد، پۆلێن و هەڵسەنگاندن دەکەن؛ دەرەنجامە گرنگەکەی پێشێلکردنی بنەمای جێگرەوەیی پارە (Fungibility)یە: دۆلارێک لە «ژمێری قازانج»دا وەک دۆلارێک لە «ژمێری زیان»دا هەست پێ ناکرێت.",
+      "سێ میکانیزم بۆ بازاڕ گرنگن: شێوازی گرووپبەندی هەڵبژاردنەکان، ژمارەی جارەکانی هەڵسەنگاندنی ژمێرییەکان، و خاڵی وەرچەرخانی هەر ژمێرییەک (بەزۆری نرخی کڕین). فانکشنی بەهای تیۆریی ئاسۆ (Prospect Theory) بە قازانج و زیان بەراورد بە خاڵی وەرچەرخان بەها دەدات، نەک بە سەروەتی کۆتایی؛ بۆ قازانج چەماوەیە و بۆ زیان هەڵاوساوە.",
+      "«بازاڕ نە دادپەروەرە نە ستەمکار؛ تەنها بێلایەنە. بەرگەگرتنی ئەم بێلایەنییە یەکەم وانەی پێگەیشتنی داراییە.» — ئومێد دەباغچی مکری؛ بازاڕ نرخی کڕینی تۆ ناناسێت، بەڵام ژمێریاریی زەینی هەموو شتێک لە دەوری هەمان ژمارە ڕێک دەخات."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: لە تاقیگەوە تا ژمێرییە ڕاستەقینەکانی برۆکەرایەتی",
+     "t": [
+      "تڤێرسکی و کانێمان لە وەشانی کۆکراوەی تیۆریی ئاسۆدا، ناوەندی کۆئێفیسیێنتی زیان-نەویستی (λ)یان بە ٢.٢٥ و توانای فانکشنی بەهایان بە ٠.٨٨ بۆ قازانج و زیان مەزەندە کرد. بێنارتی و تالەر نیشانیان دا تێکەڵکردنی زیان-نەویستی لەگەڵ هەڵسەنگاندنی دووبارەی پۆرتفۆلیۆ، واتە زیان-نەویستیی کورت-بینانە (Myopic Loss Aversion)، دەتوانێت قەرەبووی مەترسیی بەرزی پشکەکان ڕوون بکاتەوە ئەگەر وەبەرهێنەران پۆرتفۆلیۆکە ساڵانە هەڵسەنگێنن.",
+      "تالەر و جۆنسن نیشانیان دا دەرەنجامەکانی پێشوو کاریگەرییان لەسەر مەترسی-پەذیربوون هەیە: «کاریگەریی پارەی ماڵ» دوای قازانج و سەرنجڕاکێشیی تایبەتی ئەو بژاردانەی کە دەرفەتی یەکسانبوونەوە دەدەن دوای زیان. باربێریس، هوانگ و سانتۆس هەمان بیرۆکەیان هێنایە ناو نرخاندنەوە: زیان-نەویستیی پەیوەست بە ئەنجامی پێشوو دەتوانێت تێکڕای بەرز، نائارامیی زیادە و پێشبینیکردنی قازانجی پشکەکان ڕوون بکاتەوە.",
+      "ئۆدین بە لێکۆڵینەوە لە مامەڵەی ١٠,٠٠٠ ژمێری برۆکەرایەتی نیشانی دا وەبەرهێنەران بە شێوەیەکی بەرچاو قازانجەکان زووتر لە زیانەکان بەدی دەهێنن و فرۆشتن بە هاندەری باج لە کانوونی یەکەمدا زیاترە. هایگ و لیستیش بۆیان دەرکەوت بازرگانە پیشەییەکانی بۆرسەی شیکاگۆ تەنانەت زیاتر لە خوێندکاران ڕەفتاری زیان-نەویستیی کورت-بینانە نیشان دەدەن. دووبارەکردنەوەیەکی تۆمارکراو لە ٢٠٢٥ لەسەر ١٧ کێشەی کلاسیکی تالەر، بۆ ١١ کێشە بەڵگەی پشتڕاستکەرەوەی دۆزییەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ ئیندێکس بۆ پێوانی کاریگەرییەکە",
+     "t": [
+      "کەلێنی چوارچێوەبەندی: بەهای زەینیی پۆرتفۆلیۆ جارێک بە کۆکردنەوەی جیاجیای ژمێرییەکان و جارێک بە کۆی گشتیی پۆرتفۆلیۆ هەڵسەنگێنە؛ جیاوازیی ئەم دووانە، تێچووی دەروونیی جیاکردنەوەیە.",
+      "کۆئێفیسیێنتی چڕکردنەوەی زیان: ڕێژەی بەهای زەینیی جیاکراوە بە بەهای زەینیی یەکگرتوو بپێوە؛ ژمارەی سەرووی ١ واتە جیاکردنەوە، مەترسی گەورەتر لە ڕاستی نیشان دەدات.",
+      "تاقیکردنەوەی ئارەزوو (Disposition): ڕێژەی قازانجە بەدیهاتووەکان بە کۆی قازانجەکان (PGR) لەگەڵ هەمان ڕێژە بۆ زیانەکان (PLR) بەراورد بکە؛ ئەو ڕێگەیەی کە ئۆدین لەسەر ژمێرییە ڕاستەقینەکان بەکاری هێنا.",
+      "ماوەی هەڵسەنگاندن: هەمان پێوانەکردن بۆ ئاسۆی مانگانە و ساڵانە دووبارە بکەرەوە تا کاریگەریی هەڵسەنگاندنی دووبارە ببینرێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پۆرتفۆلیۆی دووپارچەی بیتکۆین و S&P 500",
+     "t": [
+      "هەنگاوی ١، دەرەنجامەکان (خەیاڵی): وەبەرهێنەرێک ساڵێک لەمەوبەر ١٠,٠٠٠ دۆلاری لە بیتکۆین و ١٠,٠٠٠ دۆلاری لە ئیندێکسی S&P 500 داناوە. بە گۆڕانکارییە ساڵانەکانی سایتەکە، ژمێریی بیتکۆین ٤٥٨٠ دۆلار زیان و ژمێریی پشک ٨٤٨ دۆلار قازانجی هەیە؛ کۆی پۆرتفۆلیۆ ٣٧٣٢ دۆلار زیانە.",
+      "هەنگاوی ٢، هەڵسەنگاندنی جیاکراوە بە λ یەکسان بە ٢.٢٥ (فانکشنێکی هێڵکاری بۆ ئاسانکاری): بەهای زەینی یەکسانە بە ٨٤٨ کەمکردنەوەی ١٠٣٠٥، واتە -٩٤٥٧ یەکە.",
+      "هەنگاوی ٣، هەڵسەنگاندنی یەکگرتوو: هەمان زیانی کۆی ٣٧٣٢ دۆلاری بە λ بەهای -٨٣٩٧ی هەیە. کەلێنی چوارچێوەبەندی ١٠٦٠ یەکەیە و کۆئێفیسیێنتی چڕکردنەوەی زیان ١.١٢٦؛ واتە جیاکردنەوەی ژمێرییەکان هەمان دەرەنجامی دارایی بە نزیکەی ١٢.٦% بەئازارتر نیشان دەدات.",
+      "هەنگاوی ٤، کاریگەریی ماوەی هەڵسەنگاندن: ئەگەر هەمان کەس ژمێریی بیتکۆین مانگانە سەیر بکات، گۆڕانکاریی مانگانەی -٢١.٦% بە تەنها ٢١٦٠ دۆلار زیان لەسەر کاغەز و ٤٨٦٠ یەکە بەهای نەرێنیی زەینی دروست دەکات، واتە ٤٧.١٦%ی ئازاری زەینیی کۆی ساڵ تەنها لە یەک مانگدا ئەزموون دەکرێت.",
+      "هەنگاوی ٥، تاقیکردنەوەی ئارەزوو (خەیاڵی): ئەگەر لە ٤٠ هەڵوێستی قازانج-بەخش ١٢ دانە و لە ٦٠ هەڵوێستی زیان-بەخش ٦ دانە فرۆشرابێت، PGR یەکسانە بە ٠.٣٠ و PLR یەکسانە بە ٠.١٠؛ ڕێژەی ٣ نیشانەیەکی بەهێزی کاریگەریی ئارەزووە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "مۆدێلی هێڵکاری ئاسانکارییە؛ بە توانای ٠.٨٨، هەستیاریی کەمکەرەوە بۆ ژمارە گەورەکان دەرەنجامەکان کەمێک دەگۆڕێت، هەرچەندە ئاراستەی کاریگەریی جیاکردنەوە جێگیر دەمێنێتەوە. کۆئێفیسیێنتی ٢.٢٥ش ناوەندی تاقیکردنەوەکەیە و بۆ هەر کەسێک جیاوازە.",
+      "ژمێریاریی زەینی هەمیشە زیانبەخش نییە؛ بودجەدانانی زەینی دەتوانێت دیسپلین دروست بکات. کێشەکە کاتێکە کە بڕیاری فرۆشتن یان زیادکردنی مەترسی تەنها بۆ «یەکسانبوونەوەی ژمێرییەک» دەدرێت؛ هەمان داو کە تالەر و جۆنسن باسیان کردووە.",
+      "فرۆشتنی باجی کانوونی یەکەم و کەمکردنەوەی ئەستۆ (Leverage) دەتوانێت نرخەکان بە کاتی بگۆڕێت؛ ژمارەکانی ئەم نموونەیە بە دەرەنجامی ماوەیەکی تایبەت بزانە، نەک مۆدێلێکی جێگیر.",
+      "ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پێش هەر بڕیارێک، کۆی پۆرتفۆلیۆکە بە یەکگرتوویی هەڵسەنگێنە، نەک ژمێری بە ژمێری.",
+    "خاڵی وەرچەرخانی هەر هەڵوێستێک (نرخی کڕین) لە شیکاریی داهاتووی جیا بکەرەوە.",
+    "ماوەی هەڵسەنگاندنی پۆرتفۆلیۆ بە ئاگاییەوە هەڵبژێرە و بە بەردەوامی سەیری مەکە.",
+    "PGR و PLRی تۆمارە مامەڵەیییەکانی خۆت بپێوە.",
+    "پێش زیادکردنی مەترسی دوای قازانج، بپرسە ئایا «پارەی ماڵ»ت جیا ژماردووە."
+   ],
+   "mistakes": [
+    "هێشتنەوەی زیان تەنها بۆ یەکسانبوونەوەی ژمێرییەک.",
+    "مەترسی-پەذیربوونی زیاتر بە قازانجی پێشوو، وەک ئەوەی ئەو قازانجە پارەی کەسێکی تر بێت.",
+    "بەراوردکردنی هەر داراییەک بە نرخی کڕین لە جیاتی قازانجی چاوەڕوانکراوی داهاتوو.",
+    "هەڵسەنگاندنی ڕۆژانەی دارایی درێژخایەن و گەورەبینینی مەترسییەکەی."
+   ],
+   "terms": [
+    [
+     "Mental Accounting",
+     "کۆدکردن و پۆلێنکردنی دەرەنجامە داراییەکان لە ژمێرییە زەینییە جیاوازەکاندا کە جێگرەوەیی پارە پێشێل دەکات."
+    ],
+    [
+     "Loss Aversion",
+     "هەستیاریی زیاتر بۆ زیان بەراورد بە قازانجی هاوتەریب، کە بە کۆئێفیسیێنتی λ دەپێورێت."
+    ],
+    [
+     "House Money Effect",
+     "زیادکردنی مەترسی-پەذیربوون دوای قازانج، چونکە قازانجی پێشوو وەک پارەی کەسێکی تر سەیر دەکرێت."
+    ],
+    [
+     "Myopic Loss Aversion",
+     "تێکەڵکردنی زیان-نەویستی و هەڵسەنگاندنی دووبارەی پۆرتفۆلیۆ کە مەترسی-نەویستی بە ڕادەیەک بەرز دەکاتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2161,5 +2339,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:06:58+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:07:04+00:00"
+  }
  }
 }

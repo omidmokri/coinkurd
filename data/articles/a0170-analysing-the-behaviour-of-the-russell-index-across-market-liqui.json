@@ -430,6 +430,184 @@
      "وضعیت کلی فراخ یا تنگ نقدینگی که حساسیت دارایی‌های کم‌نقدشونده را تغییر می‌دهد."
     ]
    ]
+  },
+  "en": {
+   "title": "Analyzing the behavior of the Russell index in different market liquidity regimes",
+   "dek": "Understand why the small-cap Russell 2000 index is more sensitive to market liquidity and funding liquidity than the S&P 500, and how to measure the liquidity regime using repo rates, fund flows, and market depth; with a step-by-step calculation based on December 2026 data.",
+   "sections": [
+    {
+     "h": "Context: Small-cap lag in a year where capital flowed toward large-cap companies",
+     "t": [
+      "The Russell 2000 closed at 2695.66 on December 21, 2026; a 2.87% weekly gain and a 7.49% annual gain. The S&P 500 was at 7349.16 on the same day with a 5.22% weekly gain and an 8.48% annual gain. During the week of December 7 to 11, the Russell lagged the S&P 500 by 1.41 percentage points.",
+      "Capital flows show the same picture: in 2026, about $2 trillion entered exchange-traded funds, but small-cap funds attracted only $20.8 billion, which is about 30% below the five-year average; for every $1 of inflow into small-caps, $41 went into large-caps.",
+      "On the funding liquidity side, the Federal Reserve raised the rate range to 4.00% to 4.25%, and the December 31 to January 2 repo was priced at about 4.34%, which is 9 basis points above the target range; nearly $99 billion was also drawn from the Standing Repo Facility. The 10-year yield is 5.02%.",
+      "“A credit boom feeds itself: loans push asset prices up and pricier assets become collateral for bigger loans; and on the way back, the loop unwinds just as fast.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Concept: Two layers of liquidity and small-cap liquidity beta",
+     "t": [
+      "Market Liquidity refers to the cost and price impact of trading a stock; a common measure is the Amihud ratio, which is the average absolute daily return divided by dollar volume. Funding Liquidity refers to the ease with which intermediaries and traders can borrow, which is observed in repo rates and margin requirements.",
+      "A liquidity regime is a combination of these two: in a \"loose\" regime, intermediary balance sheets expand and less-liquid stocks see higher demand; in a \"tight\" regime, leverage decreases and the first assets sold are those with higher price impact. Russell small-caps have a higher liquidity beta due to lower volume, greater dependence on bank credit, and a higher share of loss-making companies."
+     ]
+    },
+    {
+     "h": "Research evidence: Amihud, credit cycle, and liquidity spiral",
+     "t": [
+      "Amihud (2002) showed that expected low liquidity increases the ex-ante excess return of stocks, but an unexpected decrease in liquidity is associated with negative contemporaneous returns, and this effect is stronger for small-cap companies. This means that at the start of a tight regime, the Russell should fall more and subsequently be priced at a higher liquidity premium.",
+      "Perez-Quiros and Timmermann (2000) found that small companies with less collateral have the greatest risk asymmetry between recessions and expansions, and their expected returns are more sensitive to credit condition variables. Research in the Financial Analysts Journal (2005) also showed that small-caps are more sensitive to changes in monetary conditions, although part of this result was dependent on a monetary period in the mid-1990s.",
+      "Brunnermeier and Pedersen (2009) showed that market liquidity and funding liquidity reinforce each other and that margin requirements are destabilizing; Adrian and Shin (2010) found that the market-valued leverage of intermediaries is highly pro-cyclical and considered the repo as the main margin for balance sheet adjustment. Chordia, Roll, and Subrahmanyam (2002) also showed that order imbalance in any direction reduces liquidity, and after days with severe negative imbalance, market returns reverse."
+     ]
+    },
+    {
+     "h": "Analytical framework: Three-variable liquidity regime dashboard",
+     "t": [
+      "Funding liquidity: The spread of the repo rate from the upper bound of the Fed range and the usage level of the Standing Repo Facility; a positive and persistent spread is a sign of balance sheet tightness.",
+      "Market liquidity: Futures order book depth and the Amihud ratio for small-caps; for example, a recent Goldman note reported a $1.5 million depth against a $7 million stress threshold.",
+      "Capital flows: The ratio of small-cap to large-cap fund inflows; the 1 to 41 ratio in 2026 shows that final demand for less-liquid stocks is weak.",
+      "Interpretation: If all three variables are in a tight state simultaneously, the Russell's sensitivity to negative shocks is expected to be greater than the S&P 500; if only one is tight, the evidence for a regime change is weak."
+     ]
+    },
+    {
+     "h": "Example using today's data: Measuring relative performance and Russell stress beta",
+     "t": [
+      "Step 1, relative performance: The difference in one-year returns between the Russell and S&P 500 is -0.99 percentage points, the weekly difference is -2.35, and the one-month difference is -0.89 percentage points.",
+      "Step 2, ratio of the two indices: The ratio of the Russell to the S&P 500 today is 0.3668. Reconstructing the level from one year ago (Russell about 2507.82 and S&P 500 about 6774.67), the ratio at that time was 0.3702; meaning the ratio has decreased by 0.92%.",
+      "Step 3, stress week beta: During the week of December 7 to 11, the S&P 500 fell about 3.16% and the Russell was 1.41 percentage points worse; the approximate fall of the Russell was 4.57% and its ratio of decline to the S&P 500 decline is about 1.45.",
+      "Step 4, funding tightness index: The 4.34% repo rate is 0.09 percentage points, or 9 basis points, away from the 4.25% ceiling of the Fed range.",
+      "Step 5, flows: The $20.8 billion small-cap inflow with a 1 to 41 ratio is equivalent to about $852.8 billion in inflows to large-caps; and if $20.8 billion is 30% below the five-year average, that average was about $29.71 billion.",
+      "Summary of the example: All three dashboard variables in December 2026 are leaning toward tightness, and the Russell's behavior in the stress week (decline ratio of 1.45) is consistent with the research literature's prediction regarding the higher sensitivity of small-caps; this is a description, not a prediction of the future path."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The result of one week should not be considered a structural beta; for a valid estimate, at least several liquidity cycles and rolling windows are needed. Year-end repo pressure also has a seasonal component and may resolve with the start of January.",
+      "The relationship between monetary policy and small-caps has not been constant over time, and part of the historical evidence is dependent on specific periods; relying on a fixed relationship creates model error.",
+      "In a tight regime, the spread and price impact of small-caps increase and the execution of large orders becomes more expensive. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I track the repo rate spread from the Fed range weekly.",
+    "I follow the Amihud ratio or market depth for small-caps.",
+    "I compare small-cap fund flows with large-caps.",
+    "I estimate the Russell beta to the S&P 500 separately in stress and calm weeks.",
+    "I separate the year-end seasonal effect from the actual regime change."
+   ],
+   "mistakes": [
+    "Equating market liquidity and funding liquidity.",
+    "Drawing conclusions from one week or one month about the structural behavior of an index.",
+    "Ignoring the credit sensitivity of small companies during a rate-hike cycle.",
+    "Comparing the returns of two indices without considering their sectoral composition."
+   ],
+   "terms": [
+    [
+     "Amihud Illiquidity",
+     "The average ratio of absolute daily return to dollar volume; a measure of trade price impact."
+    ],
+    [
+     "Funding Liquidity",
+     "The ease of funding for intermediaries and traders, observable in repo rates and margin requirements."
+    ],
+    [
+     "Liquidity Spiral",
+     "The mutual reinforcement of market and funding liquidity declines that leads to forced selling."
+    ],
+    [
+     "Liquidity Regime",
+     "The general loose or tight liquidity state that changes the sensitivity of less-liquid assets."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکردنەوەی ڕەفتاری پێنوێنی ڕاسڵ لە دۆخە جیاوازەکانی نەختینەی بازاڕدا",
+   "dek": "تێبگە کە بۆچی پێنوێنی پشکە بچووکەکانی ڕاسڵ 2000 بەرامبەر بە نەختینەی بازاڕ و نەختینەی دابینکردنی دارایی هەستیارترە لە S&P 500 و چۆن دەکرێت دۆخی نەختینە بە ڕێژەی ڕیپۆ، ڕۆیشتنی سندوقەکان و قووڵایی بازاڕ بپێورێت؛ بە ئەنجامدانی هەنگاو بە هەنگاوی ژمێرکاری لەسەر داتاکانی کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دواکەوتنی پشکە بچووکەکان لە ساڵێکدا کە پارە بەرەو کۆمپانیا گەورەکان ڕۆیشت",
+     "t": [
+      "ڕاسڵ 2000 لە 21ی کانوونی یەکەمی 2026 لەسەر 2695.66 داخرا؛ 2.87٪ گەشەی هەفتانە و 7.49٪ گەشەی ساڵانە. S&P 500 لە هەمان ڕۆژدا 7349.16 بوو بە 5.22٪ گەشەی هەفتانە و 8.48٪ گەشەی ساڵانە. لە هەفتەی 7 بۆ 11ی کانوونی یەکەمیشدا ڕاسڵ 1.41 خاڵی سەدی لە S&P 500 دواکەوت.",
+      "ڕۆیشتنی سەرمایەش هەمان وێنە نیشان دەدات: لە 2026 نزیکەی 2 تریلیۆن دۆلار هاتە ناو سندوقە مامەڵەپێکراوەکانەوە، بەڵام سندوقی پشکە بچووکەکان تەنها 20.8 ملیار دۆلاریان ڕاکێشا کە نزیکەی 30٪ کەمترە لە تێکڕای پێنج ساڵە؛ بەرامبەر بە هەر 1 دۆلار کە چووەتە ناو پشکە بچووکەکان، 41 دۆلار چووەتە ناو پشکە گەورەکان.",
+      "لە لایەنی نەختینەی دابینکردنی دارایی، فیدراڵ ڕیزێڤ مەودای ڕێژەی سوودی گەیاندە 4.00 بۆ 4.25٪ و ڕیپۆی 31ی کانوونی یەکەم تا 2ی کانوونی دووەم بە نزیکەی 4.34٪ نرخێنرا، واتە 9 خاڵی بنەڕەتی بەرزتر لە مەودای ئامانج، نزیکەی 99 ملیار دۆلاریش لە ئاسانکارییە هەمیشەیییەکانی ڕیپۆ ڕاکێشرا. سوودی 10 ساڵە 5.02٪ە.",
+      "«گەشانەوەی قەرز خۆی خۆراک دەدات: قەرز نرخی دارایی بەرز دەکاتەوە و داراییی گرانتر دەبێتە بارمتەی قەرزێکی گەورەتر؛ و ئەم بازنەیە لە گەڕانەوەدا بە هەمان خێرایی دەکرێتەوە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "چەمک: دوو چینی نەختینە و بێتا-ی نەختینەی پشکە بچووکەکان",
+     "t": [
+      "نەختینەی بازاڕ (Market Liquidity) واتە ئەوەی بە چ تێچوو و کاریگەرییەکی نرخییەوە دەکرێت پشکێک مامەڵەی پێوە بکرێت؛ پێوەرە باوەکەی ڕێژەی ئامیهودە، واتە تێکڕای ڕەهای گەڕانەوەی ڕۆژانە دابەشکراو بەسەر قەبارەی دۆلاری. نەختینەی دابینکردنی دارایی (Funding Liquidity) واتە ئاسانی قەرزکردنی نێوەندگیەرەکان و مامەڵەکاران، کە لە ڕێژەی ڕیپۆ و پارەی زامنکردندا دەردەکەوێت.",
+      "دۆخی نەختینە تێکەڵەیەکە لەم دووانە: لە دۆخی «فراوان»دا، باڵانسی نێوەندگیەرەکان فراوان دەبێت و پشکە کەم-نەختینەکان خواستی زیاتریان لەسەرە؛ لە دۆخی «تەنگ»دا، قەرز (لێڤەرێج) کەمدەبێتەوە و یەکەم دارایی کە دەفرۆشرێن ئەوانەن کە کاریگەری نرخی زیاتریان هەیە. پشکە بچووکەکانی ڕاسڵ بەهۆی قەبارەی کەمتر، وابەستەیی زیاتر بە قەرزی بانکی و پشکی زیاتری کۆمپانیا زیانبارەکان، بێتا-ی نەختینەی بەرزتریان هەیە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: ئامیهود، سووڕی قەرز و گێژەلووکەی نەختینە",
+     "t": [
+      "ئامیهود (2002) نیشانی دا نەختینەیی نزمی چاوەڕوانکراو، گەڕانەوەی زیادەی پێشوەختەی پشکەکان بەرز دەکاتەوە، بەڵام کەمبوونەوەی چاوەڕواننەکراوی نەختینە لەگەڵ گەڕانەوەی نەرێنی هاوکاتدا دێت و ئەم کاریگەرییە لەسەر پشکەکانی کۆمپانیا بچووکەکان بەهێزترە. واتە لە دەستپێکی دۆخی تەنگدا، ڕاسڵ دەبێت زیاتر دابەزێت و لە درێژەدا قازانجی نەختینەی بەرزتر نرخێنراو بێت.",
+      "پێریز-کیرۆس و تیمەرمان (2000) بۆیان دەرکەوت کۆمپانیا بچووکەکان بە زامنی کەمتر، زۆرترین نایەکسانی مەترسییان لە نێوان پاشەکشە و گەشەدا هەیە و گەڕانەوەی چاوەڕوانکراویان بەرامبەر بە گۆڕاوەکانی دۆخی قەرز هەستیارترە. توێژینەوەیەک لە گۆڤاری شیکەرەوە داراییەکان (2005)یش نیشانی دا پشکە بچووکەکان بەرامبەر بە گۆڕانی دۆخی دراویی هەستیارترن، هەرچەندە بەشێک لەم ئەنجامە بەستراوەتەوە بە قۆناغێکی دراویی لە ناوەڕاستی دەیەی 1990.",
+      "برۆنەرمایەر و پێدەرسن (2009) نیشانیان دا نەختینەی بازاڕ و نەختینەی دابینکردنی دارایی یەکتر بەهێز دەکەن و پارەی زامنکردنەکان ناسەقامگیرکەرن؛ ئەدریان و شین (2010) قەرزی نرخێنراو بە بازاڕی نێوەندگیەرەکانیان بە توندی هاوسووڕ دۆزییەوە و ڕیپۆیان بە حاشییەی سەرەکی ڕێکخستنی باڵانس دانا. چۆردیا، ڕۆڵ و سابرامانیام (2002)یش نیشانیان دا نایەکسانی فەرمان لە هەر ئاراستەیەکدا نەختینە کەمدەکاتەوە و دوای ڕۆژانی نایەکسانی نەرێنی توند، گەڕانەوەی بازاڕ دەگەڕێتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: داشبۆردی سێ-گۆڕاوی دۆخی نەختینە",
+     "t": [
+      "نەختینەی دابینکردنی دارایی: مەودای ڕێژەی ڕیپۆ لە سەقفی مەودای فیدراڵ و ڕێژەی بەکارهێنانی ئاسانکارییە هەمیشەیییەکانی ڕیپۆ؛ مەودای ئەرێنی و بەردەوام نیشانەی تەنگی باڵانسەکانە.",
+      "نەختینەی بازاڕ: قووڵایی دەفتەری فەرمانی داهاتووەکان و ڕێژەی ئامیهود بۆ پشکە بچووکەکان؛ بۆ نموونە، تێبینییەکەی ئەم دواییەی گۆڵدمان قووڵایی 1.5 ملیۆن دۆلاری لە بەرامبەر ئاستەنگی گوشاری 7 ملیۆنیدا ڕاگەیاند.",
+      "ڕۆیشتنی سەرمایە: ڕێژەی هاتنی سندوقی پشکە بچووکەکان بۆ گەورەکان؛ ڕێژەی 1 بۆ 41 لە 2026 نیشان دەدات خواستی کۆتایی بۆ پشکە کەم-نەختینەکان لاوازە.",
+      "لێکدانەوە: ئەگەر هەرسێ گۆڕاوەکە هاوکات لە دۆخی تەنگدا بن، چاوەڕوان دەکرێت هەستیاری ڕاسڵ بەرامبەر بە شۆکە نەرێنییەکان زیاتر بێت لە S&P 500؛ ئەگەر تەنها یەکێکیان تەنگ بێت، بەڵگەکان بۆ گۆڕانی دۆخەکە لاوازن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پێوانی ئەنجامی ڕێژەیی و بێتا-ی گوشاری ڕاسڵ",
+     "t": [
+      "هەنگاوی 1، ئەنجامی ڕێژەیی: جیاوازی گەڕانەوەی ساڵانەی ڕاسڵ و S&P 500 یەکسانە بە -0.99 خاڵی سەدی، جیاوازی هەفتانە -2.35 و جیاوازی مانگانە -0.89 خاڵی سەدییە.",
+      "هەنگاوی 2، ڕێژەی دوو پێنوێنەکە: ڕێژەی ڕاسڵ بۆ S&P 500 ئەمڕۆ 0.3668ە. بە دووبارە دروستکردنەوەی ئاستی ساڵێک لەمەوبەر (ڕاسڵ نزیکەی 2507.82 و S&P 500 نزیکەی 6774.67)، ڕێژەی ئەو کاتە 0.3702 بووە؛ واتە ڕێژەکە 0.92٪ دابەزیوە.",
+      "هەنگاوی 3، بێتا-ی هەفتەی گوشار: لە هەفتەی 7 بۆ 11ی کانوونی یەکەم S&P 500 نزیکەی 3.16٪ دابەزی و ڕاسڵ 1.41 خاڵی سەدی خراپتر بوو؛ دابەزینی نزیکەیی ڕاسڵ 4.57٪ و ڕێژەی دابەزینەکەی بۆ دابەزینی S&P 500 نزیکەی 1.45ە.",
+      "هەنگاوی 4، پێنوێنی تەنگی دابینکردنی دارایی: ڕیپۆی 4.34٪ بەرامبەر بە سەقفی 4.25٪ی مەودای فیدراڵ 0.09 خاڵی سەدی، واتە 9 خاڵی بنەڕەتی، مەودای هەیە.",
+      "هەنگاوی 5، ڕۆیشتنەکان: هاتنی 20.8 ملیار دۆلاری پشکە بچووکەکان بە ڕێژەی 1 بۆ 41، بەرامبەرە بە نزیکەی 852.8 ملیار دۆلار هاتن بۆ پشکە گەورەکان؛ و ئەگەر 20.8 ملیار 30٪ ژێر تێکڕای پێنج ساڵە بێت، ئەو تێکڕایە نزیکەی 29.71 ملیار دۆلار بووە.",
+      "کۆتاییهێنان بە نموونە: هەرسێ گۆڕاوەکەی داشبۆردەکە لە کانوونی یەکەمی 2026 بەرەو تەنگی دەچن و ڕەفتاری ڕاسڵ لە هەفتەی گوشاردا (ڕێژەی دابەزینی 1.45) لەگەڵ پێشبینی ئەدەبیاتی توێژینەوە سەبارەت بە هەستیاری زیاتری پشکە بچووکەکان گونجاوە؛ ئەمە وەسفێکە، نەک پێشبینی ڕێڕەوی داهاتوو."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بین",
+     "t": [
+      "ئەنجامی یەک هەفتە نابێت بە بێتا-ی پێکهاتەیی دابنرێت؛ بۆ خەمڵاندنی متمانەپێکراو، لانیکەم چەند سووڕێکی نەختینە و پەنجەرەی خولاوە پێویستە. گوشاری ڕیپۆی کۆتایی ساڵیش بەشێکی وەرزی هەیە و ڕەنگە بە دەستپێکی کانوونی دووەم چارەسەر ببێت.",
+      "پەیوەندی سیاسەتی دراویی و پشکە بچووکەکان بە درێژایی کات جێگیر نەبووە و بەشێک لە بەڵگە مێژووییەکان بەستراوەتەوە بە قۆناغی تایبەتەوە؛ پشت بەستن بە پەیوەندییەکی جێگیر هەڵەی مۆدێل دروست دەکات.",
+      "لە دۆخی تەنگدا، سپڕێد و کاریگەری نرخی پشکە بچووکەکان زیاتر دەبێت و جێبەجێکردنی فەرمانە گەورەکان گرانتر تەواو دەبێت. ئەم بابەتە پەروەردەیییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "مەودای ڕێژەی ڕیپۆ لە مەودای فیدراڵ بە هەفتانە تۆمار دەکەم.",
+    "ڕێژەی ئامیهود یان قووڵایی بازاڕ بۆ پشکە بچووکەکان بەدواداچوون دەکەم.",
+    "ڕۆیشتنی سندوقی پشکە بچووکەکان لەگەڵ پشکە گەورەکان بەراورد دەکەم.",
+    "بێتا-ی ڕاسڵ بۆ S&P 500 بە جیا لە هەفتەکانی گوشار و ئارامدا دەخەمڵێنم.",
+    "کاریگەری وەرزی کۆتایی ساڵ لە گۆڕانی ڕاستەقینەی دۆخەکە جیا دەکەمەوە."
+   ],
+   "mistakes": [
+    "یەکخستنی نەختینەی بازاڕ و نەختینەی دابینکردنی دارایی.",
+    "دەرەنجامگرتن لە یەک هەفتە یان یەک مانگ سەبارەت بە ڕەفتاری پێکهاتەیی پێنوێنەکە.",
+    "گوێ نەدان بە هەستیاری قەرزی کۆمپانیا بچووکەکان لە قۆناغی بەرزکردنەوەی ڕێژەی سووددا.",
+    "بەراوردکردنی گەڕانەوەی دوو پێنوێنەکە بەبێ سەرنجدان بە پێکهاتەی کەرتەکانیان."
+   ],
+   "terms": [
+    [
+     "Amihud Illiquidity",
+     "تێکڕای ڕێژەی ڕەهای گەڕانەوەی ڕۆژانە بۆ قەبارەی دۆلاری؛ پێوەری کاریگەری نرخی مامەڵە."
+    ],
+    [
+     "Funding Liquidity",
+     "ئاسانی دابینکردنی دارایی نێوەندگیەرەکان و مامەڵەکاران، کە لە ڕێژەی ڕیپۆ و پارەی زامنکردندا دەبینرێت."
+    ],
+    [
+     "Liquidity Spiral",
+     "بەهێزکردنی یەکترانەی دابەزینی نەختینەی بازاڕ و دابینکردنی دارایی کە دەبێتە هۆی فرۆشتنی ناچاری."
+    ],
+    [
+     "Liquidity Regime",
+     "دۆخی گشتی فراوان یان تەنگی نەختینە کە هەستیاری داراییە کەم-نەختینەکان دەگۆڕێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2192,5 +2370,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:47+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:15:52+00:00"
+  }
  }
 }

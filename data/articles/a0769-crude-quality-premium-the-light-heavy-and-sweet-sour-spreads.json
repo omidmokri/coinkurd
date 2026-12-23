@@ -394,6 +394,170 @@
      "اختلاف قیمت یک نوع نفت با نفت شاخص که کیفیت، مکان و شرایط عرضه را منعکس می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Oil Quality Premium: Light-Heavy and Sweet-Sour Spreads",
+   "dek": "Understand why each barrel of oil is priced differently depending on density and sulfur content, and step-by-step calculate the WCS discount, the March and Brent-Dubai spreads, and refinery margins using December 2026 data.",
+   "sections": [
+    {
+     "h": "Context: The $22 Canadian Heavy Oil Discount",
+     "t": [
+      "Canadian heavy oil (Western Canada Select or WCS) for January delivery at Hardisty settled on December 14, 2026, at a $22.40 discount to WTI, unchanged from the previous business day. On December 3, this discount was $23, compared to $22.80 the day before, and about $10 higher than last year.",
+      "Kpler reported that WCS has returned from a $30 discount to the low $20 range. In the Persian Gulf, the first-to-third month Dubai spread averaged $0.90 in November, compared to $8.20 in October, and the region's national oil companies expected to lower the January official selling price to Asia by about $2.",
+      "According to the site data, WTI was $77.73 on December 15 and Brent was $93.9 on December 22; Brent has grown by 55.28% in one year. The main takeaway: Oil is not a single commodity and the price of each barrel depends on its quality."
+     ]
+    },
+    {
+     "h": "Concept: Density, Sulfur, and the Refining Value of a Barrel",
+     "t": [
+      "Crude oil quality is measured by two characteristics: density, expressed in API degrees, which varies from light to heavy (higher API means lighter), and sulfur content, which makes oil sweet (low-sulfur) or sour (high-sulfur). Light and sweet oil is usually more expensive than heavy and sour oil because it yields gasoline and diesel more easily and cheaply, requiring a simpler refinery.",
+      "The Quality Premium has two main spreads: the light-heavy spread, such as WTI versus WCS, and the sweet-sour spread, such as Brent versus Dubai or WTI versus Mars sour oil in the Gulf of Mexico. These spreads are not constant; they change with the supply of each quality, the capacity of complex refineries built for sour oil, and transportation costs."
+     ]
+    },
+    {
+     "h": "Research Evidence: A Large Pool with Leaky Walls",
+     "t": [
+      "Fattouh, using a threshold autoregressive model, showed that the prices of various crude oils are linked and the market is generally 'a large pool'; however, arbitrage is not free or risk-free, and temporary index failures can decouple prices. This means the quality spread returns in the long run, but not always and not at a constant speed.",
+      "Giulietti, Iregui, and Otero showed in two studies that the price difference between pairs of oils with similar physical and chemical characteristics is smaller and these pairs converge faster after a shock, while OPEC-produced oil returns to equilibrium more slowly. Practical implication: The light-heavy spread, which compares two very different qualities, should have higher volatility and slower reversion.",
+      "The year 2026 was a natural test of this claim: Persian Gulf sour oil exports in the second quarter reached 5.88 million barrels per day, compared to 16.88 million in the same period of 2025, and the Brent-Dubai spread hit a record $18.49 on March 31, while it had rarely exceeded $2 in the previous two years."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three Layers of Reading the Quality Premium",
+     "t": [
+      "Read the spread in dollars and as a percentage of the benchmark price; a fixed dollar discount is a larger share of the barrel's value at a lower price.",
+      "Compare the spread with historical levels and recent records to understand if the shock is being absorbed or has just begun.",
+      "Approximate the complex refinery margin: feedstock discount minus the additional cost of processing heavy and sour oil; if this number approaches zero, refinery demand for cheap oil weakens.",
+      "Separate non-quality factors such as pipeline capacity, transportation costs, and producers' official selling prices so that the quality premium is not confused with the location premium."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: WCS Discount, March Volatility, and Refinery Margin",
+     "t": [
+      "Step 1, Implied WCS Price: With WTI at $77.73 and a $22.40 discount, WCS is about $55.33; the discount equals 28.82% of the WTI price. The dates of the two figures are one day apart, so the result is approximate.",
+      "Step 2, Annual Change: The $23 discount on December 3 was about $10 higher than the previous year, so last year's discount was about $13, and the spread has widened by 76.92%.",
+      "Step 3, US Sweet-Sour Spread: Mars sour oil went from a $10 premium to a $4 discount relative to WTI in less than a month; a $14 shift. The distance from the $17.50 record in the spring is $21.5.",
+      "Step 4, Brent-Dubai Spread: It went from $18.49 on March 31 to $9.37 on September 8; a $9.12 drop or -49.32%. The drop in Persian Gulf sour oil exports is also -65.17%, consistent with the 65% figure in the report. Meanwhile, on December 16, Brent was $85.61 and WTI was $78.06, meaning a $7.55 difference.",
+      "Step 5, Hypothetical Refinery Margin: A refinery with a hypothetical capacity of 100,000 barrels per day using WCS feedstock pays $2,240,000 less per day than with WTI feedstock. If the additional cost of processing heavy and sour oil is assumed to be $8 per barrel, the net advantage is $14.40 per barrel or $1,440,000 per day. With last year's discount, the net advantage was only $5 per barrel."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Quality spreads can shift by tens of dollars in a few weeks with supply shocks; the $14 March shift in less than a month shows that spread trading is by no means low-risk and leverage is dangerous in it.",
+      "The WCS discount does not only reflect quality; pipeline capacity and distance to market also play a role, and the results of studies on convergence do not guarantee a definitive or rapid return. The processing cost is hypothetical in the example. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record the spread both in dollars and as a percentage of the benchmark price.",
+    "Compare the current spread with last year and with the recent record.",
+    "Approximate the net complex refinery margin with processing costs.",
+    "Follow the official selling prices of Middle Eastern producers.",
+    "Separate the location and transportation premium from the quality premium."
+   ],
+   "mistakes": [
+    "Assuming all types of oil trade at the same price.",
+    "Expecting a rapid return of the light-heavy spread like same-quality pairs.",
+    "Comparing prices of two different dates without considering the time difference.",
+    "Ignoring the capacity of complex refineries in sour oil demand."
+   ],
+   "terms": [
+    [
+     "API Gravity",
+     "Crude oil density metric; higher degree means lighter oil."
+    ],
+    [
+     "Sweet / Sour Crude",
+     "Low-sulfur (sweet) oil versus high-sulfur (sour) oil, which requires a more complex refinery to process."
+    ],
+    [
+     "Quality Differential",
+     "The price difference of a type of oil with the benchmark oil, reflecting quality, location, and supply conditions."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پریمیمی کوالێتی نەوت: جیاوازیی سووک-قورس و شیرین-تڕش",
+   "dek": "تێبگە لەوەی بۆچی هەر بەرمیلێک نەوت بەپێی چڕی و گۆگرد نرخێکی جیاوازی هەیە و بە بەکارهێنانی داتاکانی کانوونی یەکەمی 2026، داشکاندنی WCS، جیاوازیی مانگی ئازار و برێنت-دوبی و قازانجی پاڵاوگەکان هەنگاو بە هەنگاو حیساب بکە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: داشکاندنی 22 دۆلاری نەوتی قورسی کەنەدا",
+     "t": [
+      "نەوتی قورسی کەنەدا (Western Canada Select یان WCS) بۆ ڕادەستکردن لە کانوونی دووەم لە هاردیستی لە 14ی کانوونی یەکەمی 2026 بە 22.40 دۆلار داشکاندن بەرامبەر بە WTI یەکلایی بووەوە، بەبێ گۆڕانکاری بەراورد بە ڕۆژی کاری پێشوو. لە 3ی کانوونی یەکەمدا ئەم داشکاندنە 23 دۆلار بوو، بەرامبەر بە 22.80 دۆلار لە ڕۆژێک پێشتر، و نزیکەی 10 دۆلار زیاتر لە ساڵی ڕابردوو.",
+      "کپلەر ڕایگەیاند WCS لە داشکاندنی 30 دۆلارییەوە گەڕاوەتەوە بۆ ئاستی خوارەوەی 20 دۆلار. لە کەنداوی فارس، جیاوازیی نرخی مانگی یەکەم تا سێیەمی دوبی لە تشرینی دووەمدا بە تێکڕا 0.90 دۆلار بوو، بەرامبەر بە 8.20 دۆلار لە تشرینی یەکەمدا، و کۆمپانیا نیشتمانییەکانی نەوتی ناوچەکە چاوەڕێیان دەکرد نرخی فەرمیی فرۆشتنی کانوونی دووەم بۆ ئاسیا نزیکەی 2 دۆلار کەم بکەنەوە.",
+      "بەپێی داتای ماڵپەڕەکە، WTI لە 15ی کانوونی یەکەمدا 77.73 دۆلار و برێنت لە 22ی کانوونی یەکەمدا 93.9 دۆلار بوو؛ برێنت لە ماوەی ساڵێکدا 55.28 لەسەد گەشەی کردووە. پەیامی سەرەکی: نەوت کاڵایەکی یەکگرتوو نییە و نرخی هەر بەرمیلێک بەندە بە کوالێتییەکەیەوە."
+     ]
+    },
+    {
+     "h": "چەمک: چڕی، گۆگرد و بەهای پاڵاوتنی بەرمیل",
+     "t": [
+      "کوالێتی نەوتی خاو بە دوو تایبەتمەندی دەپێورێت: چڕی، کە بە پلەی API دەردەبڕدرێت و لە سووکەوە بۆ قورس دەگۆڕێت (API بەرزتر واتە سووکتر)، و ڕێژەی گۆگرد، کە نەوت دەکاتە شیرین (کەم گۆگرد) یان تڕش (زۆر گۆگرد). نەوتی سووک و شیرین بەزۆری گرانترە لە نەوتی قورس و تڕش، چونکە بەنزین و دیزڵ بە ئاسانی و هەرزانتر لێ بەرهەم دێت و پێویستی بە پاڵاوگەی سادەتر هەیە.",
+      "پریمیمی کوالێتی (Quality Premium) دوو جیاوازیی سەرەکی هەیە: جیاوازیی سووک-قورس، وەک WTI بەرامبەر بە WCS، و جیاوازیی شیرین-تڕش، وەک برێنت بەرامبەر بە دوبی یان WTI بەرامبەر بە نەوتی تڕشی مارس (Mars) لە کەنداوی مەکسیک. ئەم جیاوازییانە جێگیر نین؛ بەپێی خستنەڕووی هەر کوالێتییەک، توانای پاڵاوگە ئاڵۆزەکان کە بۆ نەوتی تڕش دروست کراون و تێچووی گواستنەوە دەگۆڕێن."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: حەوزێکی گەورە بە دیواری کونەوە",
+     "t": [
+      "فاتوح بە مۆدێلی خۆڕێکخەری ئاستی (Threshold Autoregression) نیشانی دا کە نرخی جۆرەکانی نەوتی خاو بەیەکەوە بەستراونەتەوە و بازاڕ لە ئاستی گشتیدا «حەوزێکی گەورە»یە؛ بەڵام ئاربیتراژ بێبەرامبەر یان بێ مەترسی نییە و لەکارکەوتنی کاتیی پێوەرەکان دەتوانێت نرخەکان لە یەکتر جیا بکاتەوە. واتە جیاوازیی کوالێتی لە درێژخایەندا دەگەڕێتەوە، بەڵام نەک هەمیشە و نەک بە خێراییەکی جێگیر.",
+      "جولیێتی، ئیرێگی و ئۆتێرۆ لە دوو توێژینەوەدا نیشانیان دا جیاوازیی نرخ لە نێوان جووتە نەوتەکاندا کە تایبەتمەندی فیزیکی و کیمیایی هاوشێوەیان هەیە بچووکترە و ئەم جووتانە دوای شۆک خێراتر یەک دەگرنەوە، لە کاتێکدا نەوتی بەرهەمهێنراوی ئۆپێک هێواشتر دەگەڕێتەوە بۆ هاوسەنگی. دەرەنجامی کردەیی: جیاوازیی سووک-قورس، کە دوو کوالێتی زۆر جیاواز بەراورد دەکات، دەبێت نوسانی گەورەتر و گەڕانەوەیەکی هێواشتری هەبێت.",
+      "ساڵی 2026 تاقیکردنەوەیەکی سروشتی بوو بۆ ئەم بانگەشەیە: هەناردەی نەوتی تڕشی کەنداوی فارس لە وەرزی دووەمدا گەیشتە 5.88 ملیۆن بەرمیل لە ڕۆژێکدا، بەرامبەر بە 16.88 ملیۆن لە هەمان ماوەی 2025، و جیاوازیی برێنت-دوبی لە 31ی ئازاردا گەیشتە ڕیکۆردی 18.49 دۆلار، لە کاتێکدا لە دوو ساڵی پێشتردا بە دەگمەن لە 2 دۆلار تێپەڕیبوو."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ چینی خوێندنەوەی پریمیمی کوالێتی",
+     "t": [
+      "جیاوازییەکە بە دۆلار و بە لەسەدی نرخی پێوەرەکە بخوێنەرەوە؛ داشکاندنی دۆلاریی جێگیر لە نرخی نزمتردا بەشێکی گەورەتری بەهای بەرمیلەکەیە.",
+      "جیاوازییەکە لەگەڵ ئاستی مێژوویی و ڕیکۆردی ئەم دواییە بەراورد بکە بۆ ئەوەی بزانیت شۆکەکە لە حاڵی مژینە یان تازە دەستی پێکردووە.",
+      "قازانجی پاڵاوگەی ئاڵۆز بە خەمڵاندن دیاری بکە: داشکاندنی خاوی تێچوو کەمکردنەوەی تێچووی زیادەی پاڵاوتنی نەوتی قورس و تڕش؛ ئەگەر ئەم ژمارەیە نزیک بووەوە لە سفر، داواکاریی پاڵاوگە بۆ نەوتی هەرزان لاواز دەبێت.",
+      "هۆکارە نەکوالێتییەکان وەک توانای بۆری نەوت، تێچووی گواستنەوە و نرخی فەرمیی فرۆشتنی بەرهەمهێنەران جیا بکەرەوە بۆ ئەوەی پریمیمی کوالێتی لەگەڵ پریمیمی شوێن تێکەڵ نەبێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: داشکاندنی WCS، نوسانی ئازار و قازانجی پاڵاوگە",
+     "t": [
+      "هەنگاوی 1، نرخی گریمانەیی WCS: لەگەڵ WTI بە 77.73 دۆلار و داشکاندنی 22.40 دۆلار، WCS نزیکەی 55.33 دۆلارە؛ داشکاندنەکە یەکسانە بە 28.82 لەسەدی نرخی WTI. مێژووی دوو ژمارەکە ڕۆژێک جیاوازییان هەیە، بۆیە ئەنجامەکە خەمڵاندنە.",
+      "هەنگاوی 2، گۆڕانی ساڵانە: داشکاندنی 23 دۆلاری لە 3ی کانوونی یەکەمدا نزیکەی 10 دۆلار زیاتر بوو لە ساڵی پێشوو، بۆیە داشکاندنی ساڵی ڕابردوو نزیکەی 13 دۆلار بووە و جیاوازییەکە 76.92 لەسەد کراوەتەوە.",
+      "هەنگاوی 3، جیاوازیی شیرین-تڕشی ئەمریکا: نەوتی تڕشی مارس لە کەمتر لە مانگێکدا لە 10 دۆلار قازانجەوە گەیشتە 4 دۆلار داشکاندن بەرامبەر بە WTI؛ گۆڕانکاریی 14 دۆلاری. دووری لە ڕیکۆردی 17.50 دۆلاری بەهار 21.5 دۆلارە.",
+      "هەنگاوی 4، جیاوازیی برێنت-دوبی: لە 18.49 دۆلار لە 31ی ئازاردا گەیشتە 9.37 دۆلار لە 8ی ئەیلوولدا؛ دابەزینی 9.12 دۆلار یان -49.32 لەسەد. دابەزینی هەناردەی نەوتی تڕشی کەنداوی فارسیش -65.17 لەسەد بوو، هاوتەریب لەگەڵ ژمارەی 65 لەسەدی ڕاپۆرتەکە. هاوکات لە 16ی کانوونی یەکەمدا برێنت 85.61 و WTI 78.06 دۆلار بوو، واتە جیاوازیی 7.55 دۆلار.",
+      "هەنگاوی 5، قازانجی گریمانەیی پاڵاوگە: پاڵاوگەیەک بە توانای گریمانەیی 100000 بەرمیل لە ڕۆژێکدا بە خاوی WCS، ڕۆژانە 2240000 دۆلار کەمتر لە خاوی WTI دەدات. ئەگەر تێچووی زیادەی پاڵاوتنی نەوتی قورس و تڕش بە گریمانە 8 دۆلار بێت لە هەر بەرمیلێک، قازانجی پوخت 14.40 دۆلارە لە هەر بەرمیلێک یان 1440000 دۆلار لە ڕۆژێکدا. بە داشکاندنی ساڵی ڕابردوو، قازانجی پوخت تەنها 5 دۆلار بوو لە هەر بەرمیلێک."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "جیاوازییەکانی کوالێتی بە شۆکی خستنەڕوو دەتوانن لە چەند هەفتەدا دەیان دۆلار بگۆڕێن؛ گۆڕانکاریی 14 دۆلاریی مارس لە کەمتر لە مانگێکدا نیشان دەدات کە مامەڵەی جیاوازیی نرخ بە هیچ شێوەیەک کەم مەترسی نییە و بەکارهێنانی قەرز (Leverage) تێیدا مەترسیدارە.",
+      "داشکاندنی WCS تەنها کوالێتی نیشان نادات؛ توانای بۆری نەوت و دووری تا بازاڕیش تێیدا بەشدارن و ئەنجامی توێژینەوەکان سەبارەت بە یەکگرتنەوە، گەڕانەوەی یەکلاکەرەوە یان خێرا مسۆگەر ناکات. تێچووی پاڵاوتن لە نموونە گریمانەییە. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "جیاوازییەکە هەم بە دۆلار و هەم بە لەسەدی نرخی پێوەرەکە تۆمار بکە.",
+    "جیاوازیی ئێستا لەگەڵ ساڵی ڕابردوو و ڕیکۆردی ئەم دواییە بەراورد بکە.",
+    "قازانجی پوختی پاڵاوگەی ئاڵۆز بە تێچووی پاڵاوتن خەمڵاندن بکە.",
+    "نرخی فەرمیی فرۆشتنی بەرهەمهێنەرانی ڕۆژهەڵاتی ناوەڕاست بەدواداچوون بکە.",
+    "پریمیمی شوێن و گواستنەوە لە پریمیمی کوالێتی جیا بکەرەوە."
+   ],
+   "mistakes": [
+    "گریمانەی ئەوەی کە هەموو جۆرەکانی نەوت بە یەک نرخ مامەڵەیان پێوە دەکرێت.",
+    "چاوەڕوانی گەڕانەوەی خێرای جیاوازیی سووک-قورس وەک جووتە هاوکوالێتییەکان.",
+    "بەراوردکردنی نرخی دوو مێژووی جیاواز بەبێ سەرنجدان بە جیاوازیی کاتی.",
+    "پشتگوێخستنی توانای پاڵاوگە ئاڵۆزەکان لە داواکاریی نەوتی تڕش."
+   ],
+   "terms": [
+    [
+     "API Gravity",
+     "پێوەری چڕی نەوتی خاو؛ پلەی بەرزتر واتە نەوتی سووکتر."
+    ],
+    [
+     "Sweet / Sour Crude",
+     "نەوتی کەم گۆگرد (شیرین) بەرامبەر بە نەوتی زۆر گۆگرد (تڕش) کە پاڵاوتنی پاڵاوگەیەکی ئاڵۆزتری دەوێت."
+    ],
+    [
+     "Quality Differential",
+     "جیاوازیی نرخی جۆرێکی نەوت لەگەڵ نەوتی پێوەر کە کوالێتی، شوێن و بارودۆخی خستنەڕوو نیشان دەدات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1610,5 +1774,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:53+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:59+00:00"
+  }
  }
 }

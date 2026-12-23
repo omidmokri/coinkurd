@@ -405,6 +405,172 @@
      "هم‌حرکتی پایدار و بالای بازارها در همهٔ دوره‌ها، متمایز از افزایش موقت همبستگی در بحران."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring Volatility Spillover Between the US Stock Market and European Markets",
+   "dek": "A tutorial on quantifying volatility spillover from Wall Street to European exchanges using the Diebold–Yilmaz spillover index, the Forbes–Rigobon correlation correction, and recent weeks' volatility data, and understanding why raw correlation is misleading during volatile days.",
+   "sections": [
+    {
+     "h": "Context: The week when tension traveled from New York to Europe and back",
+     "t": [
+      "In the week ending December 12, 2026, the Dow Jones index fell 1,767 points, marking the second-worst week of 2026; the combination of the Federal Reserve's hawkish tone, 3.7% consumer inflation, and uncertainty regarding AI infrastructure financing suppressed risk appetite. The VIX index closed at approximately 26 on December 10, which was 26.5% higher than the previous session and in the 93.8th percentile of the past year.",
+      "Europe was not spared from this wave: on December 11, following the US CPI report, the STOXX 600 index saw a -1.3% change, and Newsquawk wrote that European exchanges were \"swept up by global sentiment,\" while US indices were only slightly lower, and the US market recovery during New York trading hours offset part of the decline.",
+      "Then the tension subsided: based on FRED data, the VIX reached 17.00 on December 21 from 25.40 on December 15. On the same day, the S&P 500 closed at 7349.16 with a weekly gain of 5.22%, the Euro Stoxx 50 at 6160.26 with a weekly gain of 1.4%, and the DAX at 25786.97 with a weekly gain of 1.69%."
+     ]
+    },
+    {
+     "h": "Concept: Volatility spillover, interdependence, and direction of transmission",
+     "t": [
+      "Volatility Spillover means that a volatility shock in one market explains the volatility of another market in subsequent periods. Engle, Ito, and Lin distinguished this with two metaphors: the \"heat wave,\" where volatility depends only on the history of the same market, and the \"meteor shower,\" where volatility is transmitted from one market to the next throughout the day. The chronological order of trading (Europe before and concurrent with the New York morning) makes the spillover between the US and Europe a clear example of a meteor shower.",
+      "Diebold and Yilmaz developed an operational measure for this idea: in a Vector Autoregression (VAR) model, the share of forecast error variance of each market that comes from shocks in other markets is the \"spillover.\" The 2012 version, using generalized variance decomposition, eliminated the dependence of the result on the order of variables and separated total spillover from directional spillover (from whom to whom).",
+      "“Collective fear is like a fever: it starts with a few, reaches everyone, and just when everyone is bedridden, it is often near its end.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Volatility spillover is explosive, not trending",
+     "t": [
+      "By applying their measure to 19 global stock markets since the early 1990s, Diebold and Yilmaz found that return spillover has a slow, upward trend without jumps, but volatility spillover has no trend and shows clear jumps. In the 2012 study, spillover between stock, bond, currency, and commodity markets was limited before the 2007 crisis, and with the intensification of the crisis, especially after the collapse of Lehman Brothers, significant spillover occurred from the stock market to other markets.",
+      "Engle, Ito, and Lin generally found evidence against the heat wave hypothesis; meaning volatility is transmitted from one market to another. However, Forbes and Rigobon warned that heteroskedasticity biases correlation coefficient-based spillover tests; after correction, in the 1997 Asian crisis, the 1994 Mexican peso devaluation, and the 1987 US crash, almost no increase in unconditional correlation was observed, and what remained was high \"interdependence\" in all periods.",
+      "Kodres and Pritsker explained the transmission mechanism: investors transmit a shock specific to one market to other markets by rebalancing their portfolio hedges, and this is possible even without news and between markets that do not share common macro risk."
+     ]
+    },
+    {
+     "h": "Analytical framework: Measuring US–Europe spillover in practice",
+     "t": [
+      "Construct volatility series: For each index (S&P 500, Euro Stoxx 50, DAX), extract daily volatility from the price range or implied indices such as VIX and VSTOXX.",
+      "Resolve asynchronous trading hours: The European close is before the US close; the effect of US day t on Europe is usually seen on day t+1.",
+      "Estimate the VAR on a rolling window and calculate total and net directional spillover for each window using generalized variance decomposition.",
+      "Test every increase in correlation with a heteroskedasticity correction before labeling it \"spillover.\"",
+      "Match index jumps with specific events (CPI, central bank meetings) to distinguish spillover caused by common news from actual transmission."
+     ]
+    },
+    {
+     "h": "Example on today's data: From VIX decline to hypothetical spillover index",
+     "t": [
+      "Step 1, volatility subsidence: The VIX decline from 25.40 to 17.00 is 33.07%; the 17.00 level is only 0.92 times the 12-month average of about 18.5, meaning the US market has returned to the below-average zone.",
+      "Step 2, incomplete recovery transmission: The ratio of the weekly gain of the Euro Stoxx 50 to the S&P 500 is 0.27, and the ratio of the DAX to the S&P 500 is 0.32. This means that in the week of calming, Europe repeated only about one-third of the US recovery; while on December 11, the European decline (1.3%) was larger than the US decline. This asymmetry is itself a sign of directional spillover in the tension phase, which must be tested with the model.",
+      "Step 3, spillover index with hypothetical numbers: Assume that in a 10-day variance decomposition, 40% of the Euro Stoxx 50 forecast error variance comes from S&P 500 shocks, and 15% of the S&P 500 variance comes from Europe. The total spillover in this two-market system is 27.5%, and the net spillover from the US to Europe is 25 percentage points.",
+      "Step 4, correlation correction: Assume the raw correlation of the two indices during tension days is 0.5 and the US market variance during these days is 5 times higher than the calmed period; so the relative variance increase (δ) is 4. The expression under the radical in the denominator of the Forbes–Rigobon correction is 4, and its square root is 2, so the corrected correlation is 0.25; meaning half of the observed correlation is merely the effect of higher volatility, not new transmission."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "Raw correlation mechanically rises during volatile days; without heteroskedasticity correction, every volatile week looks like \"spillover.\" The spillover index is sensitive to window length, forecast horizon, and the number of lags, and its jumps, according to evidence, are sudden, so do not consider the result of one window as definitive.",
+      "Common news (like US CPI on December 11) can move both markets simultaneously without any transmission occurring from one to the other. Also, Cboe reported that during the S&P 500's decline of more than 3% in the week before December 14, investors liquidated existing hedges; such hedging flows, in the words of Kodres and Pritsker, are themselves a path of spillover and can break the historical pattern. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Did you account for the asynchronous US and European trading hours in the data?",
+    "Did you calculate spillover with generalized variance decomposition so it is not dependent on the order of variables?",
+    "Did you test the increase in correlation with a heteroskedasticity correction?",
+    "Did you report total and net directional spillover separately?",
+    "Did you match index jumps with the macro news calendar?"
+   ],
+   "mistakes": [
+    "Equating high correlation on a crisis day with spillover.",
+    "Using the same-day US close to explain the same-day European close.",
+    "Generalizing the result of a short time window to the entire period, while volatility spillover is jumpy.",
+    "Ignoring hedging flows as a transmission channel."
+   ],
+   "terms": [
+    [
+     "Volatility Spillover Index",
+     "The share of market forecast error variance that comes from shocks in other markets."
+    ],
+    [
+     "Directional Spillover",
+     "The spillover that a market gives to or receives from others; the difference between these two is net spillover."
+    ],
+    [
+     "Interdependence",
+     "The stable and high co-movement of markets in all periods, distinct from the temporary increase in correlation during a crisis."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێوانی بڵاوبوونەوەی گۆڕانکاریی نرخ لە نێوان بازاڕی پشکی ئەمریکا و بازاڕەکانی ئەوروپا",
+   "dek": "فێرکاریی چەندێتی‌کردنی بڵاوبوونەوەی گۆڕانکاریی نرخ لە وۆڵ ستریتەوە بۆ بۆرسەکانی ئەوروپا بە بەکارهێنانی پێوەری بڵاوبوونەوەی دیبولد–ییلماز، چاککردنەوەی هاوتەریبی فۆربس–ریگوبۆن و داتاکانی گۆڕانکاریی نرخ لە هەفتەکانی ڕابردوودا، و تێگەیشتن لەوەی بۆچی هاوتەریبیی خاو لە ڕۆژە پڕتەنگژەکاندا هەڵخەڵەتێنەرە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ئەو هەفتەیەی تەنگژە لە نیویۆرکەوە گەیشتە ئەوروپا و گەڕایەوە",
+     "t": [
+      "لە هەفتەی کۆتاییهاتوو بە ١٢ی دیسەمبەری ٢٠٢٦، شاخصی داوجۆنز ١٧٦٧ خاڵ دابەزی و ئەو هەفتەیە بوو بە دووەم خراپترین هەفتەی ساڵی ٢٠٢٦؛ تێکەڵەی سیاسەتی توندی فیدراڵ ڕیزێڤ، هەڵاوسانی بەکاربەر بە ڕێژەی ٣.٧٪ و گومان لەسەر دابینکردنی دارایی ژێرخانی زیرەکیی دەستکرد، ئارەزووی مەترسیی کەمکردەوە. شاخصی VIX لە ١٠ی دیسەمبەردا لە دەوروبەری ٢٦ داخرا کە بەراورد بە دانیشتنی پێشوو ٢٦.٥٪ بەرزتر بوو و لە سەدەی ٩٣.٨ی ساڵی ڕابردوودا بوو.",
+      "ئەوروپا لەم شەپۆلە بەدەر نەبوو: لە ١١ی دیسەمبەر و پاش ڕاپۆرتی CPIی ئەمریکا، شاخصی STOXX 600 گۆڕانکارییەکی ١.٣-٪ی هەبوو و Newsquawk نووسی کە بۆرسەکانی ئەوروپا «بە هەستە جیهانییەکاندا ڕاپێچ کران»، لە کاتێکدا شاخصەکانی ئەمریکا تەنها کەمێک نزمتر بوون و گەڕانەوەی بازاڕی ئەمریکا لە کاتژمێرەکانی کاری نیویۆرکدا بەشێکی دابەزینەکەی قەرەبوو کردەوە.",
+      "پاشان تەنگژەکە هێور بووەوە: بەپێی داتای FRED، VIX لە ٢٥.٤٠ لە ١٥ی دیسەمبەر گەیشتە ١٧.٠٠ لە ٢١ی دیسەمبەر. لە هەمان ڕۆژدا S&P 500 لەسەر ٧٣٤٩.١٦ و بە گەشەی هەفتانەی ٥.٢٢٪ داخرا، Euro Stoxx 50 لەسەر ٦١٦٠.٢٦ بە گەشەی هەفتانەی ١.٤٪ و DAX لەسەر ٢٥٧٨٦.٩٧ بە گەشەی هەفتانەی ١.٦٩٪."
+     ]
+    },
+    {
+     "h": "چەمک: بڵاوبوونەوەی گۆڕانکاریی نرخ، پشتبەستنی یەکتر و ئاڕاستەی گواستنەوە",
+     "t": [
+      "بڵاوبوونەوەی گۆڕانکاریی نرخ (Volatility Spillover) واتە شۆکی گۆڕانکاریی نرخ لە بازاڕێکدا، گۆڕانکاریی نرخی بازاڕێکی تر لە خولەکانی دواتردا ڕوون بکاتەوە. ئینگڵ، ئیتۆ و لین ئەمەیان بە دوو وێنەی خوازراوەوە جیا کردەوە: «شەپۆلی گەرما» کە گۆڕانکاریی نرخ تەنها بە مێژووی هەمان بازاڕەوە بەستراوەتەوە، و «بارانی ئەستێرەیی» کە گۆڕانکاریی نرخ لە درێژایی ڕۆژدا لە بازاڕێکەوە بۆ بازاڕێکی تر دەگوازرێتەوە. ڕیزبەندیی کاتیی مامەڵەکان (ئەوروپا پێش و هاوکات لەگەڵ بەیانیی نیویۆرک) بڵاوبوونەوەی نێوان ئەمریکا و ئەوروپا دەکات بە نموونەیەکی ڕوونی بارانی ئەستێرەیی.",
+      "دیبولد و ییلماز پێوەرێکی کردەییان بۆ ئەم بیرۆکەیە دروست کرد: لە مۆدێلێکی خۆگۆڕی وێکچووی ڤێکتۆری (VAR)، پشکی گۆڕانکاریی هەڵەی پێشبینیی هەر بازاڕێک کە لە شۆکی بازاڕەکانی ترەوە دێت، «بڵاوبوونەوە»یە. وەشانی ٢٠١٢ بە شیکاریی گۆڕانکاریی گشتگیر، پشتبەستنی ئەنجامەکەی بە ڕیزبەندیی گۆڕاوەکان لابرد و بڵاوبوونەوەی گشتیی لە بڵاوبوونەوەی ئاڕاستەکراو (لە کێوە بۆ کێ) جیا کردەوە.",
+      "«ترسی بەکۆمەڵ وەک تا وایە: لە چەند کەسێکەوە دەست پێدەکات، دەگاتە هەمووان، و ڕێک کاتێک هەمووان کەوتوون، زۆرجار خولەکەی بەرەو کۆتایییە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: بڵاوبوونەوەی گۆڕانکاریی نرخ تەقینەوەییە، نەک ڕەوتی",
+     "t": [
+      "دیبولد و ییلماز بە بەکارهێنانی پێوەرەکەیان لەسەر ١٩ بازاڕی پشکی جیهانی لە سەرەتای دەیەی ١٩٩٠دا بۆیان دەرکەوت کە بڵاوبوونەوەی قازانج ڕەوتێکی هێمن و بەرزبووەوەی بێ بازدانی هەیە، بەڵام بڵاوبوونەوەی گۆڕانکاریی نرخ ڕەوتی نییە و بازدانی ڕوون نیشان دەدات. لە توێژینەوەی ٢٠١٢شدا بڵاوبوونەوەی نێوان بازاڕەکانی پشک، قەرز، دراو و کاڵا تا پێش قەیرانی ٢٠٠٧ سنووردار بوو و بە توندبوونی قەیرانەکە، بەتایبەت پاش داڕمانی Lehman Brothers، بڵاوبوونەوەیەکی گرنگ لە بازاڕی پشکەوە بۆ بازاڕەکانی تر ڕوویدا.",
+      "ئینگڵ، ئیتۆ و لین بەڵگەکانیان بە گشتی دژی گریمانەی شەپۆلی گەرما دۆزییەوە؛ واتە گۆڕانکاریی نرخ لە بازاڕێکەوە بۆ بازاڕێکی تر دەگوازرێتەوە. بەڵام فۆربس و ڕیگۆبۆن هۆشدارییان دا کە ناهاوتەریبیی گۆڕانکاریی نرخ (Heteroskedasticity) تاقیکردنەوەکانی بڵاوبوونەوەی پشت بەستوو بە کۆئێفیسیێنتی هاوتەریبی بەلاڕێدا دەبات؛ پاش چاککردنەوە، لە قەیرانی ئاسیای ١٩٩٧، دابەزینی بەهای پێزۆی مەکسیک لە ١٩٩٤ و داڕمانی ١٩٨٧ی ئەمریکا نزیکەی هیچ بەرزبوونەوەیەک لە هاوتەریبیی بێ مەرجدا نەبینرا و ئەوەی دەمێنێتەوە «پشتبەستنی یەکتر»ی بەرز بوو لە هەموو خولەکاندا.",
+      "کۆدرێس و پریتسکەر میکانیزمی گواستنەوەکەیان ڕوون کردەوە: وەبەرهێنەران بە ڕێکخستنەوەی دیسانەوەی داپۆشینی مەترسیی سەبەتەکەیان، شۆکی تایبەتی بازاڕێک بۆ بازاڕەکانی تر دەگوازنەوە و ئەمە تەنانەت بەبێ هەواڵ و لە نێوان بازاڕانێکدا کە مەترسیی گشتیی هاوبەشیان نییەش ئەگەری هەیە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێوانی بڵاوبوونەوەی ئەمریکا–ئەوروپا لە کردەدا",
+     "t": [
+      "زنجیرەی گۆڕانکاریی نرخ دروست بکەن: بۆ هەر شاخصێک (S&P 500، Euro Stoxx 50، DAX) گۆڕانکاریی نرخی ڕۆژانە لە مەودای نرخ یان شاخصە تێگەیشتووەکان وەک VIX و VSTOXX دەربهێنن.",
+      "ناهاوکاتیی کاتژمێرەکانی مامەڵە چارەسەر بکەن: داخستنی ئەوروپا پێش داخستنی ئەمریکایە؛ کاریگەریی ڕۆژی tی ئەمریکا لەسەر ئەوروپا بەزۆری لە ڕۆژی t+1دا دەبینرێت.",
+      "VAR لەسەر پەنجەرەی خلیسکاو هەڵسەنگێنن و لە شیکاریی گۆڕانکاریی گشتگیر، بڵاوبوونەوەی گشتی و پوختی ئاڕاستەکراو بۆ هەر پەنجەرەیەک حیساب بکەن.",
+      "هەر بەرزبوونەوەیەکی هاوتەریبی پێش ناو نانی بە «بڵاوبوونەوە»، بە چاککردنەوەی ناهاوتەریبیی گۆڕانکاریی نرخ تاقی بکەنەوە.",
+      "بازدانەکانی شاخصی بڵاوبوونەوە لەگەڵ ڕووداوە دیاریکراوەکان (CPI، دانیشتنی بانکی ناوەندی) بگونجێنن تا بڵاوبوونەوەی ناشی لە هەواڵی هاوبەش لە گواستنەوەی ڕاستەقینە جیا بکرێتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: لە دابەزینی VIXەوە تا شاخصی بڵاوبوونەوەی گریمانەیی",
+     "t": [
+      "هەنگاوی ١، هێوربوونەوەی گۆڕانکاریی نرخ: دابەزینی VIX لە ٢٥.٤٠ بۆ ١٧.٠٠ یەکسانە بە ٣٣.٠٧٪؛ ئاستی ١٧.٠٠ بەراورد بە تێکڕای ١٢ مانگەی دەوروبەری ١٨.٥ تەنها ٠.٩٢ هێندەیە، واتە بازاڕی ئەمریکا گەڕاوەتەوە بۆ ناوچەی ژێر تێکڕا.",
+      "هەنگاوی ٢، گواستنەوەی ناتەواوی گەڕانەوە: ڕێژەی گەشەی هەفتانەی Euro Stoxx 50 بۆ S&P 500 یەکسانە بە ٠.٢٧ و ڕێژەی DAX بۆ S&P 500 یەکسانە بە ٠.٣٢. واتە لە هەفتەی هێوربوونەوەدا، ئەوروپا تەنها نزیکەی یەک لەسەر سێی گەڕانەوەی ئەمریکای دووبارە کردەوە؛ لە کاتێکدا لە ١١ی دیسەمبەردا دابەزینی ئەوروپا (١.٣٪) لە دابەزینی ئەمریکا گەورەتر بوو. ئەم نایەکسانییە خۆی نیشانەی بڵاوبوونەوەی ئاڕاستەکراوە لە قۆناغی تەنگژەدا، کە دەبێت بە مۆدێل تاقی بکرێتەوە.",
+      "هەنگاوی ٣، شاخصی بڵاوبوونەوە بە ژمارەی گریمانەیی: گریمانە بکەن لە شیکاریی گۆڕانکاریی ١٠ ڕۆژەدا، ٤٠٪ی گۆڕانکاریی هەڵەی پێشبینیی Euro Stoxx 50 لە شۆکەکانی S&P 500ەوە بێت و ١٥٪ی گۆڕانکاریی S&P 500 لە ئەوروپاوە. بڵاوبوونەوەی گشتی لەم سیستمە دوو بازاڕییەدا ٢٧.٥٪ و بڵاوبوونەوەی پوخت لە ئەمریکاوە بۆ ئەوروپا ٢٥ یەکەی سەدییە.",
+      "هەنگاوی ٤، چاککردنەوەی هاوتەریبی: گریمانە بکەن هاوتەریبیی خاوی دوو شاخصەکە لە ڕۆژە پڕتەنگژەکاندا ٠.٥ بێت و گۆڕانکاریی نرخی بازاڕی ئەمریکا لەم ڕۆژانەدا ٥ هێندەی خولی هێوربوونەوە بێت؛ کەواتە بەرزبوونەوەی ڕێژەییی گۆڕانکاریی نرخ (δ) یەکسانە بە ٤. دەستەواژەی ژێر ڕادیکاڵ لە مەخرەجی چاککردنەوەی فۆربس–ریگۆبۆن یەکسانە بە ٤ و ڕادیکاڵەکەی دەبێت بە ٢، کەواتە هاوتەریبیی چاککراو ٠.٢٥یە؛ واتە نیوەی هاوتەریبیی بینراو تەنها کاریگەریی گۆڕانکاریی نرخی بەرزترە، نەک گواستنەوەی نوێ."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "هاوتەریبیی خاو لە ڕۆژە پڕتەنگژەکاندا بە شێوەیەکی میکانیکی بەرز دەبێتەوە؛ بەبێ چاککردنەوەی ناهاوتەریبیی گۆڕانکاریی نرخ، هەر هەفتەیەکی پڕ گۆڕانکاریی نرخ بە «بڵاوبوونەوە» دەردەکەوێت. شاخصی بڵاوبوونەوە هەستیارە بە درێژیی پەنجەرە، ئاسۆی پێشبینی و ژمارەی وەستانەکان و بازدانەکانی، بەپێی بەڵگەکان، لەناکاون، کەواتە ئەنجامی پەنجەرەیەک بە یەکلاکەرەوە مەزانن.",
+      "هەواڵی هاوبەش (وەک CPIی ئەمریکا لە ١١ی دیسەمبەر) دەتوانێت هەردوو بازاڕەکە هاوکات بجووڵێنێت بەبێ ئەوەی گواستنەوەیەک لە یەکێکەوە بۆ ئەوی تر ڕوویدابێت. هەروەها Cboe ڕاپۆرتی دا کە لە دابەزینی زیاتر لە ٣٪ی S&P 500 لە هەفتەی پێش ١٤ی دیسەمبەردا، وەبەرهێنەران داپۆشینە هەبووەکانیان نقد کرد؛ ئەم جۆرە ڕەوتە داپۆشینانە، بە لێکدانەوەی کۆدرێس و پریتسکەر، خۆیان ڕێڕەوی بڵاوبوونەوەن و دەتوانن ئەڵگۆری مێژوویی بشکێنن. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ناهاوکاتیی کاتژمێرەکانی مامەڵەی ئەمریکا و ئەوروپات لە داتاکاندا لەبەرچاو گرتووە؟",
+    "بڵاوبوونەوەت بە شیکاریی گۆڕانکاریی گشتگیر حیساب کردووە تا بە ڕیزبەندیی گۆڕاوەکانەوە بەستراو نەبێت؟",
+    "بەرزبوونەوەی هاوتەریبییەت بە چاککردنەوەی ناهاوتەریبیی گۆڕانکاریی نرخ تاقی کردووەتەوە؟",
+    "بڵاوبوونەوەی گشتی و پوختی ئاڕاستەکراوت بە جیا ڕاپۆرت کردووە؟",
+    "بازدانەکانی شاخصەکەت لەگەڵ ڕۆژژمێری هەواڵە گشتییەکاندا گونجاندووە؟"
+   ],
+   "mistakes": [
+    "یەکگرتنی هاوتەریبیی بەرز لە ڕۆژی قەیراندا لەگەڵ بڵاوبوونەوە.",
+    "بەکارهێنانی داخستنی هەمان ڕۆژی ئەمریکا بۆ ڕوونکردنەوەی داخستنی هەمان ڕۆژی ئەوروپا.",
+    "گشتاندنی ئەنجامی پەنجەرەیەکی کاتیی کورت بۆ تەواوی خولەکە، لە کاتێکدا بڵاوبوونەوەی گۆڕانکاریی نرخ بازدانە.",
+    "پشتگوێخستنی ڕەوتەکانی داپۆشینی مەترسی وەک کەناڵی گواستنەوە."
+   ],
+   "terms": [
+    [
+     "Volatility Spillover Index",
+     "پشکی گۆڕانکاریی هەڵەی پێشبینیی بازاڕەکان کە لە شۆکی بازاڕەکانی ترەوە دێت."
+    ],
+    [
+     "Directional Spillover",
+     "بڵاوبوونەوەیەک کە بازاڕێک بەوانی تری دەدات یان لێیان وەریدەگرێت؛ جیاوازیی ئەم دووانە، بڵاوبوونەوەی پوختە."
+    ],
+    [
+     "Interdependence",
+     "پێکەوەجووڵانی بەردەوام و بەرزی بازاڕەکان لە هەموو خولەکاندا، جیاواز لە بەرزبوونەوەی کاتیی هاوتەریبی لە قەیراندا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2157,5 +2323,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:35+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:37+00:00"
+  }
  }
 }

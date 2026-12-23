@@ -377,6 +377,184 @@
      "سوگیری ناشی از آزمودن قواعد زیاد روی یک داده و انتخاب بهترین نتیجه."
     ]
    ]
+  },
+  "en": {
+   "title": "Strategies for filtering technical breakouts with fundamental supply data",
+   "dek": "Learn how to validate a technical breakout in oil and gas using weekly inventory data, market expectation surprises, and spare production capacity to distinguish supported moves from false breakouts, especially in thin year-end markets.",
+   "sections": [
+    {
+     "h": "Context: Brent surge and gas slump in one week",
+     "t": [
+      "Brent closed at $93.9 on December 22, 2026, according to site data; a 3.63% one-day gain and a 12.9% weekly gain mean the price has cleared several resistance levels in a short span. Meanwhile, natural gas closed at $3.579 with a weekly return of -7.09%.",
+      "Both moves appear as \"breakouts\" on the chart, but their fundamental backing is not the same. The weekly U.S. Energy Information Administration (EIA) report showed a 2.1 million barrel draw in crude oil inventories to 422.5 million barrels, while a Reuters poll expected an 860,000 barrel build. In gas, storage inventory is 3,756 billion cubic feet, 219 billion cubic feet above the five-year average.",
+      "A timing factor is also important: during holiday weeks, volume is low, spreads are wider, and false breakouts are more frequent. Thus, a fundamental filter is more valuable during these days."
+     ]
+    },
+    {
+     "h": "Concept: Technical breakout as hypothesis, supply data as test",
+     "t": [
+      "A breakout is the price crossing above or below a trading range. Statistically, this event is only a hypothesis: \"the supply-demand equilibrium has shifted.\" In the commodity market, supply data—namely inventory, production, and spare capacity—is the most direct test of this hypothesis.",
+      "The Theory of Storage is the basis for this link: the difference between futures and spot prices (the basis) is explained by interest rates, storage costs, and convenience yield, with convenience yield rising when inventory is low. Therefore, a decrease in inventory makes a price rise more sustainable, while inventory accumulation supports a downward breakout.",
+      "The fundamental filter has three simple questions: Is the direction of the supply data surprise aligned with the direction of the breakout? Where is the inventory level relative to the seasonal average? And is the supply buffer, i.e., spare capacity, thin enough that shocks are transmitted more significantly?"
+     ]
+    },
+    {
+     "h": "Research evidence: The breakout rule works, but with statistical caution",
+     "t": [
+      "Brock, Lakonishok, and LeBaron tested trading range breakout and moving average rules on the Dow Jones index from 1897 to 1986 and found strong support for these rules using the bootstrap method. However, Sullivan, Timmermann, and White, using White's \"Reality Check,\" showed that some of these results could be the result of data snooping; thus, adding an independent, economic filter is better than optimizing the parameters of the rule itself.",
+      "Fama and French, using the storage model for 21 commodities, showed that the basis has predictive power in 10 commodities and that the risk premium is time-varying in five; meaning storage conditions contain information beyond the chart.",
+      "Mu showed that conditional volatility of gas prices is significantly higher on the day of storage report releases and that weather surprises affect both the mean and volatility. Känzig, using high-frequency data of OPEC announcements, showed that negative supply news immediately raises oil prices. Other research also shows that OPEC's use of spare capacity has perhaps reduced price volatility by half."
+     ]
+    },
+    {
+     "h": "Analytical framework: Three-layer scoring for every breakout",
+     "t": [
+      "Surprise layer: Calculate the actual inventory change minus market expectations and divide it by the inventory level to obtain the relative size of the shock. Its sign must be consistent with the direction of the breakout.",
+      "Level layer: Compare inventory with the five-year average for that same week; the EIA report provides this comparison separately for crude oil, gasoline, and distillates.",
+      "Buffer layer: Assess effective spare capacity relative to sustainable capacity; the smaller this ratio, the more persistent an upward breakout caused by a supply shock is.",
+      "Timing: Do not consider a breakout that occurs during the high-volatility hours of report releases as confirmed until the daily close, and apply stricter volume criteria during low-volume holiday days."
+     ]
+    },
+    {
+     "h": "Example using today's data: Brent versus natural gas",
+     "t": [
+      "Step 1, oil surprise: The actual change was -2.1 million barrels and the expectation was +0.86 million barrels; the surprise equals a 2.96 million barrel draw, which is about 0.70% relative to the 422.5 million barrel inventory. Its direction (supply decrease) is aligned with Brent's upward breakout.",
+      "Step 2, inventory level: Crude oil is 1% below the five-year average, distillates are 5% below, and only gasoline is 2% above it. Two out of three components support the rise.",
+      "Step 3, buffer: According to the International Energy Agency report, OPEC+ effective spare capacity is 0.55 million barrels per day against a sustainable capacity of 43.95, which is about 1.25%. Observed global inventories also fell by 38 million barrels in November. Result of the three layers: Brent's upward breakout has supply backing.",
+      "Step 4, natural gas: The January contract went from $3.897 to $3.607 on December 17, a $0.29 or 7.44% drop. The storage surplus of 219 billion cubic feet relative to the five-year average of 3,537 is about 6.19%. Here, the supply data confirms the downward breakout, not a reversal.",
+      "Step 5, (hypothetical) position sizing: With a hypothetical $10,000 account and 1% risk, the loss limit is $100; if the hypothetical stop-loss distance is $4 per barrel, the size becomes 25 barrels. In a breakout that lacks a fundamental filter, the educational rule is to halve this number: 12.5 barrels."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Weekly data is volatile and subject to revision; a 0.70% surprise does not create a trend on its own and must be repeated over several consecutive reports.",
+      "Geopolitical shocks can render any filter ineffective in a single day; thin spare capacity means the range of volatility is larger in both directions, not just the upside.",
+      "The WTI price has changed by -15.47% in one month according to site data; this means the recent Brent breakout occurred against the backdrop of a large monthly decline in U.S. oil, and the difference between the two indices should not be ignored.",
+      "This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you calculated the inventory surprise relative to market expectations and the total level?",
+    "Have you compared the inventory with the five-year average for that same week?",
+    "Have you considered the spare production capacity?",
+    "Have you confirmed the breakout until the daily close and with sufficient volume?",
+    "Have you tested the breakout rule without over-optimizing the parameters?"
+   ],
+   "mistakes": [
+    "Confusing the inventory level with its change relative to expectations.",
+    "Trusting a breakout during low-volume holiday hours without confirmation.",
+    "Ignoring the difference between Brent and WTI and the different inventory components.",
+    "Building a rule through data snooping and expecting the result to repeat in the future."
+   ],
+   "terms": [
+    [
+     "Breakout",
+     "The price crossing above or below a trading range, which is considered the start of a new trend."
+    ],
+    [
+     "Theory of Storage",
+     "A theory that explains the difference between futures and spot prices using interest rates, storage costs, and convenience yield."
+    ],
+    [
+     "Spare Capacity",
+     "Production that can be quickly brought to market and acts as a supply buffer."
+    ],
+    [
+     "Data Snooping",
+     "Bias resulting from testing many rules on a single dataset and selecting the best result."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ستراتژییەکانی پاڵاوتنی شکانی تەکنیکی بە بەکارهێنانی داتای بنەڕەتیی خستنەڕوو",
+   "dek": "فێربن چۆن شکانی ئاستێکی تەکنیکی لە نەوت و گازدا بە داتای هەفتانەی کۆگاکراو، جیاوازیی چاوەڕوانیی بازاڕ و توانای زیادەی بەرهەمهێنان هەڵدەسەنگێنن، بۆ ئەوەی شکانە ساختەکان، بەتایبەت لە بازاڕە لاوازەکانی کۆتایی ساڵدا، لە جووڵە پشتگیریکراوەکان جیا بکەنەوە.",
+   "sections": [
+    {
+     "h": "چوارچێوەی بابەت: بەرزبوونەوەی برێنت و دابەزینی گاز لە یەک هەفتەدا",
+     "t": [
+      "برێنت لە داتای سایتەکەدا لە ٢٢ی کانوونی یەکەمی ٢٠٢٦ لە ٩٣.٩ دۆلار داخراوە؛ گەشەی یەک ڕۆژەی ٣.٦٣٪ و گەشەی یەک هەفتەیی ١٢.٩٪ واتە نرخ لە ماوەیەکی کورتدا چەند ئاستێکی بەرگریی تێپەڕاندووە. لە هەمان کاتدا گازی سروشتی لە ٣.٥٧٩ دۆلار داخراوە و قازانجی یەک هەفتەییەکەی -٧.٠٩٪ بووە.",
+      "هەردوو جووڵەکە لە نەخشەکەدا وەک «شکان» دەردەکەون، بەڵام پشتگیریی بنەڕەتییان یەک نییە. ڕاپۆرتی هەفتانەی ئیدارەی زانیاریی وزەی ئەمریکا (EIA) کەمبوونەوەی ٢.١ ملیۆن بەرمیل لە کۆگای نەوتی خاوی بۆ ٤٢٢.٥ ملیۆن بەرمیل نیشان دا، لە کاتێکدا ڕاپرسیی ڕۆیتەرز چاوەڕوانیی زیادبوونی ٨٦٠,٠٠٠ بەرمیلی دەکرد. لە گازدا، کۆگاکراوەکە ٣,٧٥٦ ملیار پێ سێجایە و ٢١٩ ملیار پێ سێجا لە سەرووی تێکڕای پێنج ساڵەوەیە.",
+      "خاڵێکی کاتیش گرنگە: لە هەفتەکانی پشوودا قەبارەی مامەڵە کەم و جیاوازیی نرخ (سپرید) فراوانترە و شکانە ساختەکان زیاتر دەبینرێن. بۆیە پاڵاوتنی بنەڕەتی لەم ڕۆژانەدا بەهای زیاتری هەیە."
+     ]
+    },
+    {
+     "h": "چەمک: شکانی تەکنیکی وەک گریمانە، داتای خستنەڕوو وەک تاقیکردنەوە",
+     "t": [
+      "شکان (Breakout) واتە تێپەڕینی نرخ لە سەقف یان کەفی مەودایەکی مامەڵەکردن. لە ڕوانگەی ئامارییەوە، ئەم ڕووداوە تەنها گریمانەیەکە: «هاوسەنگیی خستنەڕوو و داواکاری گۆڕاوە». لە بازاڕی کاڵادا، داتای خستنەڕوو، واتە کۆگای کۆگاکراو، بەرهەمهێنان و توانای زیادە، ڕاستەوخۆترین تاقیکردنەوەی ئەم گریمانەیەیە.",
+      "تیۆریی کۆگاکردن (Theory of Storage) بنەمای ئەم پەیوەندییەیە: جیاوازیی نرخی داهاتوو و نەخت (بیس) بە ڕێژەی سوود، تێچووی کۆگاکردن و قازانجی بەکارهێنان (Convenience Yield) ڕوون دەکرێتەوە و قازانجی بەکارهێنان کاتێک کۆگاکراو کەمە، بەرز دەبێتەوە. کەواتە کەمبوونەوەی کۆگاکراو، بەرزبوونەوەی نرخ بەردەوامتر دەکات و کۆبوونەوەی کۆگاکراو، شکانی دابەزین.",
+      "پاڵاوتنی بنەڕەتی سێ پرسیاری سادەی هەیە: ئایا ئاراستەی جیاوازیی داتای خستنەڕوو لەگەڵ ئاراستەی شکانەکەدا هاوتایە؟ ئاستی کۆگاکراو بەراورد بە تێکڕای وەرزی لە کوێیە؟ و ئایا ڕاگرتنی خستنەڕوو، واتە توانای زیادە، ئەوەندە تەنکە کە شۆکەکان بە گەورەیی بگوازرێنەوە؟"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: یاسای شکان کار دەکات، بەڵام بە وریایی ئامارییەوە",
+     "t": [
+      "براک، لاکۆنیشۆک و لەبارۆن یاسای شکانی مەودای مامەڵەکردن و تێکڕای جووڵاو (Moving Average)یان لەسەر پێوەرەی داوجۆنز لە ١٨٩٧ تا ١٩٨٦ تاقی کردەوە و بە ڕێگەی بۆتستراپ پشتگیرییەکی بەهێزیان بۆ ئەم یاسایانە دۆزییەوە. بەڵام سالیڤان، تیمەرمان و وایت بە تاقیکردنەوەی «ڕاستی‌سەنجی» وایت نیشانیان دا کە بەشێک لەم ئەنجامانە دەکرێت بەرهەمی گەڕان بەدوای داتادا (Data Snooping) بێت؛ بۆیە زیادکردنی پاڵێوەرێکی سەربەخۆ و ئابووری باشترە لە باشترکردنی پارامەترەکانی خودی یاساکە.",
+      "فاما و فرێنچ بە مۆدێلی کۆگاکردن بۆ ٢١ کاڵا نیشانیان دا کە بیس لە ١٠ کاڵادا هێزی پێشبینیکردنی هەیە و قازانجی مەترسی لە پێنج کاڵادا بەپێی کات دەگۆڕێت؛ واتە بارودۆخی کۆگاکردن زانیاریی زیاتری لە نەخشەکە هەیە.",
+      "مو (Mu) نیشانی دا کە نوسانی مەرجدار بۆ نرخی گاز لە ڕۆژی بڵاوکردنەوەی ڕاپۆرتی کۆگاکراو بە شێوەیەکی بەرچاو بەرزترە و جیاوازیی کەشوهەوا کاریگەریی لەسەر تێکڕا و نوسان هەیە. کەنزیگ (Känzig) بە داتای وردتری ڕاگەیاندنەکانی ئۆپێک نیشانی دا هەواڵی نەرێنیی خستنەڕوو دەستبەجێ نرخی نەوت بەرز دەکاتەوە. توێژینەوەیەکی دیکەش نیشانی دەدات بەکارهێنانی توانای زیادەی ئۆپێک، نوسانی نرخی ڕەنگە تا نیوە کەم کردبێتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: خاڵبەندیی سێ چین بۆ هەر شکانێک",
+     "t": [
+      "چینی جیاوازی: گۆڕانی ڕاستەقینەی کۆگاکراو کەمکردنەوەی چاوەڕوانیی بازاڕ حیساب بکەن و دابەشی ئاستی کۆگاکراوی بکەن تا قەبارەی ڕێژەیی شۆکەکە بەدەست بێت. نیشانەکەی دەبێت لەگەڵ ئاراستەی شکانەکەدا گونجاو بێت.",
+      "چینی ئاست: کۆگاکراو بەراورد بە تێکڕای پێنج ساڵەی هەمان هەفتە بکەن؛ ڕاپۆرتی EIA ئەم بەراوردە بۆ نەوتی خاو، بەنزین و بەرهەمە پاڵێوراوەکان بە جیا دەدات.",
+      "چینی ڕاگرتن: توانای زیادەی کاریگەر بەراورد بە توانای بەردەوام هەڵبسەنگێنن؛ هەرچەند ئەم ڕێژەیە بچووکتر بێت، شکانی بەرزبوونەوەی بەرهەمی شۆکی خستنەڕوو بەردەوامترە.",
+      "کاتبەندی: ئەو شکانەی لە کاتژمێرە پڕنوسانەکانی بڵاوکردنەوەی ڕاپۆرتەکەدا ڕوو دەدات، تا داخستنی ڕۆژەکە بە پشتڕاستکراو مەزانن و لە ڕۆژە کەم‌قەبارەکانی پشوودا پێوەری قەبارە توندتر بکەن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: برێنت بەرامبەر گازی سروشتی",
+     "t": [
+      "هەنگاوی ١، جیاوازیی نەوت: گۆڕانی ڕاستەقینە نەرێنی ٢.١ و چاوەڕوانی ئەرێنی ٠.٨٦ ملیۆن بەرمیل بوو؛ جیاوازییەکە یەکسانە بە ٢.٩٦ ملیۆن بەرمیل کەمبوونەوە کە بەراورد بە کۆگاکراوی ٤٢٢.٥ ملیۆن بەرمیل دەبێتە نزیکەی ٠.٧٠٪. ئاراستەکەی (کەمبوونەوەی خستنەڕوو) لەگەڵ شکانی بەرزبوونەوەی برێنت هاوتایە.",
+      "هەنگاوی ٢، ئاستی کۆگاکراو: نەوتی خاو ١٪ لە خوار تێکڕای پێنج ساڵەوەیە، بەرهەمە پاڵێوراوەکان ٥٪ لە خوارەوە و تەنها بەنزین ٢٪ لە سەرووی ئەوەوەیە. دوو بەش لە سێ بەش پشتگیریی بەرزبوونەوە دەکەن.",
+      "هەنگاوی ٣، ڕاگرتن: بەپێی ڕاپۆرتی ئاژانسی نێودەوڵەتیی وزە، توانای زیادەی کاریگەری ئۆپێک پڵەس ٠.٥٥ ملیۆن بەرمیل لە ڕۆژێکدا بەرامبەر بە توانای بەردەوامی ٤٣.٩٥، واتە نزیکەی ١.٢٥٪. کۆگاکراوە بینراوە جیهانییەکانیش لە تشرینی دووەمدا ٣٨ ملیۆن بەرمیل کەمی کردووە. ئەنجامی سێ چینەکە: شکانی بەرزبوونەوەی برێنت پشتگیریی خستنەڕووی هەیە.",
+      "هەنگاوی ٤، گازی سروشتی: گرێبەستی کانوونی دووەم لە ١٧ی کانوونی یەکەم لە ٣.٨٩٧ بۆ ٣.٦٠٧ دۆلار گەیشت، واتە ٠.٢٩ دۆلار یان ٧.٤٤٪ دابەزین. زیادەی کۆگاکردن ٢١٩ ملیار پێ سێجا بەراورد بە تێکڕای پێنج ساڵەی ٣,٥٣٧ نزیکەی ٦.١٩٪یە. لێرەدا داتای خستنەڕوو شکانی دابەزین پشتڕاست دەکاتەوە، نەک گەڕانەوە.",
+      "هەنگاوی ٥، قەبارەی تاقیکردنەوەیی پۆزیسیۆن (گریمانەیی): بە حیسابی گریمانەیی ١٠,٠٠٠ دۆلار و مەترسیی ١٪، سەقفی زیان ١٠٠ دۆلارە؛ ئەگەر مەودای حدەزیان گریمانەیی ٤ دۆلار بێت لە هەر بەرمیلێکدا، قەبارەکە دەبێتە ٢٥ بەرمیل. لە شکانێکدا کە پاڵێوەری بنەڕەتی نییە، یاسای پەروەردەیی ئەوەیە کە هەمان ژمارە نیوە بکرێت: ١٢.٥ بەرمیل."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان دوور بکەویتەوە",
+     "t": [
+      "داتای هەفتانە پڕنوسانە و پێداچوونەوەی بۆ دەکرێت؛ جیاوازییەکی ٠.٧٠٪ بە تەنیا ڕەوت دروست ناکات و دەبێت لە چەند ڕاپۆرتێکی بەدوای یەکدا دووبارە ببێتەوە.",
+      "شۆکە جیۆپۆلیتیکییەکان دەتوانن لە یەک ڕۆژدا هەر پاڵێوەرێک بێ‌کاریگەر بکەن؛ توانای زیادەی تەنک واتە مەودای نوسانی هەردوو لا گەورەترە، نەک تەنها لایەنی بەرزبوونەوە.",
+      "نرخی WTI لە داتای سایتەکەدا لە یەک مانگدا -١٥.٤٧٪ گۆڕاوە؛ واتە شکانی ئەم دواییەی برێنت لە چوارچێوەی دابەزینێکی گەورەی مانگانە لە نەوتی ئەمریکادا ڕوویداوە و نابێت جیاوازیی هەردوو پێوەرەکە پشتگوێ بخرێت.",
+      "ئەم بابەتە پەروەردەییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "جیاوازیی کۆگاکراوت بەراورد بە چاوەڕوانیی بازاڕ و ئاستی گشتی حیساب کردووە؟",
+    "کۆگاکراوت بەراورد بە تێکڕای پێنج ساڵەی هەمان هەفتە کردووە؟",
+    "توانای زیادەی بەرهەمهێنانت لەبەرچاو گرتووە؟",
+    "شکانەکەت تا داخستنی ڕۆژەکە و بە قەبارەی پێویست پشتڕاست کردووەتەوە؟",
+    "یاسای شکانەکەت بەبێ باشترکردنی زیاد لە پێویستی پارامەترەکان تاقی کردووەتەوە؟"
+   ],
+   "mistakes": [
+    "یەکخستنی ئاستی کۆگاکراو لەگەڵ گۆڕانەکەی بەراورد بە چاوەڕوانی.",
+    "متمانەکردن بە شکان لە کاتژمێرە کەم‌قەبارەکانی پشوودا بەبێ پشتڕاستکردنەوە.",
+    "پشتگوێخستنی جیاوازیی برێنت و WTI و بەشە جیاوازەکانی کۆگاکراو.",
+    "دروستکردنی یاسا بە گەڕان بەدوای داتادا و چاوەڕوانیی دووبارەبوونەوەی ئەنجامەکە لە داهاتوودا."
+   ],
+   "terms": [
+    [
+     "Breakout",
+     "تێپەڕینی نرخ لە سەقف یان کەفی مەودایەکی مامەڵەکردن کە بە دەستپێکی ڕەوتێکی نوێ دادەنرێت."
+    ],
+    [
+     "Theory of Storage",
+     "تیۆرییەک کە جیاوازیی نرخی داهاتوو و نەخت بە ڕێژەی سوود، تێچووی کۆگاکردن و قازانجی بەکارهێنان ڕوون دەکاتەوە."
+    ],
+    [
+     "Spare Capacity",
+     "بەرهەمهێنانێک کە دەکرێت بەخێرایی بخرێتە بازاڕەوە و ڕۆڵی ڕاگرتنی خستنەڕووی هەیە."
+    ],
+    [
+     "Data Snooping",
+     "لایەنگریی بەرهەمی تاقیکردنەوەی یاسای زۆر لەسەر داتایەک و هەڵبژاردنی باشترین ئەنجام."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2139,5 +2317,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:06:50+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:06:57+00:00"
+  }
  }
 }

@@ -384,6 +384,182 @@
      "کشمکش میان گروه‌های سرمایه‌گذاری که در شب و روز فعال‌ترند و بازده دو جزء را در جهت مخالف می‌برند."
     ]
    ]
+  },
+  "en": {
+   "title": "Overnight vs. Intraday Returns: Decomposing US Equity Returns",
+   "dek": "An educational guide on quantifying the decomposition of close-to-close returns into two components: overnight (close-to-open) and intraday (open-to-close). This includes research evidence on which strategies capture their profits at night versus during the day, and a step-by-step calculation of this decomposition using quarterly reports and current US market data.",
+   "sections": [
+    {
+     "h": "Context: Earnings Season and After-Hours Gaps",
+     "t": [
+      "Last week provided a clear example of the divergence between overnight and daytime returns: Micron shares rose 7.6% during the regular session on December 17 following its quarterly report, only to fall 4.3% in after-hours trading. A few days earlier, Lululemon shares dropped more than 7% in pre-market trading following a downward revision of its annual revenue forecast.",
+      "At the index level, the S&P 500 recorded its best three-day period since April 2025, closing the week up 3.3%, though it remains 6.62% below its October 6 record. The last recorded close is 7349.16 points, and the Nasdaq 100 led with a weekly gain of 7.5%. During the low-volume weeks at the end of the year, according to Trade Ideas, liquidity before and after regular hours is lower and bid-ask spreads are wider."
+     ]
+    },
+    {
+     "h": "Concept: The Two Components of a Daily Return",
+     "t": [
+      "Close-to-close returns can be decomposed into the product of two components: the overnight return (close-to-open), from yesterday's closing price to today's opening price, and the intraday return (open-to-close), from today's opening to closing price. The exact relationship is multiplicative: one plus the total return equals the product of one plus each component.",
+      "The importance of this decomposition lies in the fact that the two components involve different participants and information. Corporate news, quarterly reports, and events in other markets are primarily released outside of regular hours and are absorbed into the opening price, while the bulk of institutional trading volume occurs during regular hours. French and Roll (1986) showed that price volatility is much higher during trading hours than during closed hours, with the variance of each trading hour being about 70 times that of a weekend closed hour."
+     ]
+    },
+    {
+     "h": "Research Evidence: The Tug-of-War Between Night and Day",
+     "t": [
+      "Kelly and Clark (2011), using index funds, showed that risk-adjusted returns during regular hours and outside of them are not identical; for QQQQ in the 1999 to 2006 period, the geometric mean of the close-to-open risk premium was +23.7% and the open-to-close premium was -23.3%, with lower volatility for the overnight component.",
+      "Lou, Polk, and Skouras (2019), by examining 14 trading strategies, showed that the profit of each strategy is earned either entirely at night or entirely during the day; various forms of momentum fall into the overnight group, and the two components often have opposite signs. They interpret this phenomenon as a \"tug-of-war\" between investor clienteles and show that the smoothed spread of a strategy's overnight and intraday returns is associated with its subsequent performance.",
+      "Berkman et al. (2012) showed that the strong tendency for positive overnight returns and intraday reversals is caused by high opening prices relative to intraday prices and is concentrated in stocks that have recently attracted retail investor attention; the implicit cost of buying these stocks near the open is often higher than the effective half-spread.",
+      "“The train you missed was not the only train at this station; the market has a new journey every day, and only those who still have a ticket get on.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Analytical Framework: Decomposing Your Own Strategy's Returns",
+     "t": [
+      "For every trade or every day of holding, record the previous closing price, the opening price, and the closing price, and calculate the two components separately; compare the mean, standard deviation, and Sharpe ratio of each component.",
+      "If your strategy is momentum-based, according to the findings of Lou et al., expect a large portion of the profit to be in the overnight component; entering late at the open may miss that exact portion.",
+      "For high-attention stocks following news, take the implicit cost of buying at the open seriously; the findings of Berkman et al. show that the opening price in these stocks is systematically high.",
+      "Assess gap risk separately: stop-loss orders do not trigger at night, and the opening price can jump over them; the size of a position held overnight must be adjusted for this risk."
+     ]
+    },
+    {
+     "h": "Example Using Current Data: Return Decomposition and Gap Cost",
+     "t": [
+      "Step 1, Micron: The intraday component is +7.6% and the after-hours component is -4.3%. Using the multiplicative relationship, if the next day's open is the same as the after-hours price, the cumulative factor is 1.0297 and the two-component return is 2.97%; meaning the night took back about 4.3% of the day's profit.",
+      "Step 2, Lululemon gap: A hypothetical $10,000 position with a hypothetical 3% stop-loss has a planned loss of $300. A pre-market gap of at least 7% means a loss of at least $700, 2.33 times the plan.",
+      "Step 3, Index volatility scale: VIX at 17, divided by the square root of 252 trading days (15.87), gives a daily standard deviation of about 1.07% for the S&P 500. The average intraday low-to-high range in the last 20 days has been 1.60%, which is 1.5 times this standard deviation.",
+      "Step 4, Comparing the two components in Kelly and Clark's evidence: The gap between the QQQQ overnight and intraday premium is 47 percentage points; a difference that shows holding time, not just asset selection, has determined part of the outcome.",
+      "Step 5, Window differences: The reported 3.3% weekly growth (Friday to Friday) has a 1.92 percentage point difference from the 5.22% weekly growth in the site's data (up to December 21); meaning even a one-day shift in the calculation window changes the return picture. The same precision must be observed in the night and day decomposition."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Gap risk: Stop-loss orders are not executed during closed hours, and as we saw in the example, the actual loss can be several times the planned loss. Overnight holding on quarterly report release days carries a larger tail risk.",
+      "Execution cost: In pre- and post-market hours, the spread is wider and price slippage is higher; a strategy that captures overnight returns on paper may not be profitable after transaction costs.",
+      "Generalizing evidence: Kelly and Clark's results relate to a specific period and fund, and the findings of Lou et al. show that the sign of the overnight component depends on the type of strategy; none of this creates a universal rule of \"buy at the close, sell at the open.\"",
+      "Opening data does not have uniform quality; the official opening price, the first trade, and the opening auction price may differ and change the result of the decomposition. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "For every day of holding, record the previous close, the open, and the close.",
+    "Calculate the two overnight and intraday components using the multiplicative relationship, not simple addition.",
+    "Compare the mean, volatility, and Sharpe ratio of each component separately.",
+    "Check the quarterly report calendar of stocks in the portfolio before holding overnight.",
+    "Adjust the size of the overnight position based on gap risk, not the distance of the stop-loss."
+   ],
+   "mistakes": [
+    "Assuming that a stop-loss protects against losses at night.",
+    "Buying high-attention stocks immediately at the open after news without considering the implicit cost.",
+    "Drawing conclusions from a specific historical period and generalizing them to all strategies.",
+    "Ignoring the wide spread and slippage in pre- and post-market hours."
+   ],
+   "terms": [
+    [
+     "Overnight Return",
+     "Return from the previous day's closing price to the current day's opening price."
+    ],
+    [
+     "Intraday Return",
+     "Return from the opening price to the closing price of the same day."
+    ],
+    [
+     "Gap Risk",
+     "The risk of price movement in the interval between two trading sessions that bypasses the stop-loss."
+    ],
+    [
+     "Clientele Tug of War",
+     "The tug-of-war between investor groups that are more active at night and during the day and drive the returns of the two components in opposite directions."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "قازانجی شەوانە بەرامبەر بە قازانجی ناو ڕۆژ: جیاکردنەوەی قازانجی پشکەکانی ئەمریکا",
+   "dek": "فێرکاریی پێوانەکردنی جیاکردنەوەی قازانجی داخستن-بۆ-داخستن بۆ دوو بەشی شەوانە (داخستن بۆ کردنەوە) و ناو ڕۆژ (کردنەوە بۆ داخستن): بەڵگەی توێژینەوەکان لەسەر ئەوەی کام ستراتیژییەکان قازانجەکەیان لە شەودا و کامیان لە ڕۆژدا بەدەست دەهێنن، و هەژمارکردنی هەنگاو بە هەنگاوی ئەم جیاکردنەوەیە لەسەر ڕاپۆرتە وەرزییەکان و داتای ئەمڕۆی بازاڕی ئەمریکا.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: وەرزی ڕاپۆرتەکان و کەلێنەکانی دوای کاتە فەرمییەکان",
+     "t": [
+      "هەفتەی ڕابردوو نموونەیەکی ڕوونی جیاکردنەوەی قازانجی شەو و ڕۆژ بوو: پشکی Micron دوای بڵاوکردنەوەی ڕاپۆرتی وەرزی لە ١٧ی دیسەمبەر، لە دانیشتنی فەرمیدا ٧.٦٪ بەرز بووەوە و پاشان لە مامەڵەکانی دوای داخستندا ٤.٣٪ دابەزی. چەند ڕۆژێک پێشتر، پشکی Lululemon دوای کەمکردنەوەی پێشبینی داهاتی ساڵانە، لە مامەڵەکانی پێش کردنەوەدا زیاتر لە ٧٪ دابەزی.",
+      "لە ئاستی پێوەردا، S&P 500 باشترین ماوەی سێ ڕۆژەی خۆی لە نیسانی ٢٠٢٥ تۆمار کرد و هەفتەکەی بە ٣.٣٪ گەشە داخست، هەرچەندە هێشتا ٦.٦٢٪ لە خوار ڕیکۆردی ٦ی ئۆکتۆبەرە. دوایین داخستنی تۆمارکراو ٧٣٤٩.١٦ یەکە بوو و ناسداک ١٠٠ بە گەشەی هەفتانەی ٧.٥٪ پێشەنگ بووە. لە هەفتە کەم قەبارەکانی کۆتایی ساڵدا، بە وتەی Trade Ideas، نەختینەیی پێش و دوای کاتە فەرمییەکان کەمتر و سپریدی کڕین و فرۆشتن پانتر دەبێت."
+     ]
+    },
+    {
+     "h": "چەمک: دوو بەشی قازانجێکی ڕۆژانە",
+     "t": [
+      "قازانجی داخستن-بۆ-داخستن (Close-to-Close) دەکرێت بۆ ئەنجامی لێکدانی دوو بەش دابەش بکرێت: قازانجی شەوانە (Close-to-Open)، لە نرخی داخستنی دوێنێ تا نرخی کردنەوەی ئەمڕۆ، و قازانجی ناو ڕۆژ (Open-to-Close)، لە کردنەوە تا داخستنی ئەمڕۆ. پەیوەندییەکە بە وردی لێکدانییە: یەک کۆی قازانجی گشتی یەکسانە بە ئەنجامی لێکدانی یەک کۆی هەر بەشێک.",
+      "گرنگی ئەم جیاکردنەوەیە لەوەدایە کە دوو بەشەکە، ئەکتەر و زانیاری جیاوازیان هەیە. هەواڵی کۆمپانیاکان، ڕاپۆرتە وەرزییەکان و ڕووداوەکانی بازاڕەکانی تر بەشێوەیەکی سەرەکی لە دەرەوەی کاتە فەرمییەکان بڵاو دەبنەوە و لە نرخی کردنەوەدا دەمژرێن، لە کاتێکدا بەشی زۆری قەبارەی مامەڵە دامەزراوەییەکان لە کاتە فەرمییەکاندا ئەنجام دەدرێن. French و Roll (١٩٨٦) نیشانیان دا کە گۆڕانکاری نرخی پشک لە کاتەکانی مامەڵەدا زۆر زیاترە لە کاتەکانی پشوودان و ڤاریانسی هەر کاتژمێرێکی مامەڵە نزیکەی ٧٠ هێندەی کاتژمێرێکی پشوودانی کۆتایی هەفتە بووە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەکان: ململانێی نێوان شەو و ڕۆژ",
+     "t": [
+      "Kelly و Clark (٢٠١١) بە سندوقە پێوەرەکان نیشانیان دا قازانجی ڕێکخراو لەگەڵ مەترسی لە کاتە فەرمییەکان و دەرەوەی ئەواندا یەکسان نییە؛ بۆ QQQQ لە ماوەی ١٩٩٩ تا ٢٠٠٦، ناوەندی ئەندازەیی قازانجی مەترسی داخستن-بۆ-کردنەوە +٢٣.٧٪ و قازانجی کردنەوە-بۆ-داخستن -٢٣.٣٪ بوو، لەگەڵ مەترسییەکی کەمتر بۆ بەشی شەوانە.",
+      "Lou، Polk و Skouras (٢٠١٩) بە لێکۆڵینەوە لە ١٤ ستراتیژی مامەڵەکردن نیشانیان دا قازانجی هەر ستراتیژییەک یان بەتەواوی لە شەودا یان بەتەواوی لە ڕۆژدا بەدەست دێت؛ جۆرەکانی جیاوازی مۆمێنتەم لە گروپی شەوانەدا جێگیر دەبن و دوو بەشەکە زۆرجار نیشانەی پێچەوانەیان هەیە. ئەوان ئەم دیاردەیە وەک «ململانێ» لە نێوان گروپەکانی وەبەرهێنەر (Clientele) لێک دەدەنەوە و نیشانی دەدەن سپریدی ڕێکخراوی قازانجی شەوانە و ناو ڕۆژی ستراتیژییەک، پەیوەندی بە ئەنجامی داهاتوویەوە هەیە.",
+      "Berkman و هاوکارانی (٢٠١٢) نیشانیان دا ئاراستەی بەهێز بۆ قازانجی ئەرێنی شەوانە و گەڕانەوە لە درێژایی ڕۆژدا، بەهۆی نرخی کردنەوەی بەرز بەراورد بە نرخەکانی ناو ڕۆژە و لەو پشکانەدا چڕ بووەتەوە کە تازە سەرنجی وەبەرهێنەرانی تاکەکەسییان ڕاکێشاوە؛ تێچووی ناڕاستەوخۆی کڕینی ئەم پشکانە نزیک کردنەوە زۆرجار لە نیوە-سپریدی کاریگەر زیاترە.",
+      "«ئەو شەمەندەفەرەی لە دەستت چوو، تاکە شەمەندەفەری ئەم وێستگەیە نەبوو؛ بازاڕ هەموو ڕۆژێک گەشتێکی تازەی هەیە و تەنها ئەو کەسە سوار دەبێت کە هێشتا بلیتی ماوە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: جیاکردنەوەی قازانجی ستراتیژییەکەی خۆتان",
+     "t": [
+      "بۆ هەر مامەڵەیەک یان هەر ڕۆژێک هەڵگرتن، نرخی داخستنی پێشوو، کردنەوە و داخستن تۆمار بکەن و دوو بەشەکە بە جیا هەژمار بکەن؛ ناوەند، لادانی پێوانەیی و ڕێژەی شارپی هەر بەشێک بەراورد بکەن.",
+      "ئەگەر ستراتیژییەکەتان لە جۆری مۆمێنتەمە، بەپێی دۆزینەوەی Lou و هاوکارانی چاوەڕوان بن بەشێکی گەورەی قازانجەکە لە بەشی شەوانەدا بێت؛ چوونەژوورەوەی درەنگ لە کردنەوەدا ڕەنگە بە وردی هەمان بەش لەدەست بدات.",
+      "بۆ پشکە پڕ سەرنجەکان دوای هەواڵ، تێچووی ناڕاستەوخۆی کڕین لە کردنەوەدا بە جدی وەربگرن؛ دۆزینەوەی Berkman و هاوکارانی نیشان دەدات نرخی کردنەوە لەم پشکانەدا بە شێوەیەکی سیستەماتیک بەرزە.",
+      "مەترسی کەلێن بە جیا هەڵسەنگێنن: حد زەرەر لە شەودا چالاک نابێت و نرخی کردنەوە دەکرێت بەسەریدا باز بدات؛ قەبارەی ئەو پۆزیشنەی شەو هەڵدەگیرێت دەبێت لەگەڵ ئەم مەترسییەدا ڕێک بخرێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: جیاکردنەوەی قازانج و تێچووی کەلێن",
+     "t": [
+      "هەنگاوی ١، Micron: بەشی ناو ڕۆژ +٧.٦٪ و بەشی دوای داخستن -٤.٣٪یە. بە پەیوەندی لێکدانی، ئەگەر کردنەوەی ڕۆژی دواتر هەمان نرخی دوای داخستن بێت، کۆی گشتی ١.٠٢٩٧ و قازانجی دوو بەشی ٢.٩٧٪یە؛ واتە شەو نزیکەی ٤.٣٪ لە قازانجی ڕۆژی گەڕاندەوە.",
+      "هەنگاوی ٢، کەلێنی Lululemon: پۆزیشنی گریمانەیی ١٠٠٠٠ دۆلاری لەگەڵ حد زەرەری گریمانەیی ٣٪، زیانی پلاندانراوی ٣٠٠ دۆلاری هەیە. کەلێنی پێش کردنەوەی لانیکەم ٧٪ واتە زیانی لانیکەم ٧٠٠ دۆلار، ٢.٣٣ هێندەی پلانەکە.",
+      "هەنگاوی ٣، پێوانەی گۆڕانکاری پێوەر: VIX یەکسان بە ١٧ بە دابەشکردن بەسەر ڕەگی دووجای ٢٥٢ ڕۆژی مامەڵە (١٥.٨٧)، لادانی پێوانەیی ڕۆژانەی نزیکەی ١.٠٧٪ بۆ S&P 500 دەدات. ناوەندی مەودای نزم تا بەرز لە ناو ڕۆژدا لە ٢٠ ڕۆژی ڕابردوودا ١.٦٠٪ بووە، واتە ١.٥ هێندەی ئەم لادانە پێوانەییە.",
+      "هەنگاوی ٤، بەراوردکردنی دوو بەشەکە لە بەڵگەی Kelly و Clark: مەودای قازانجی شەوانە و ناو ڕۆژی QQQQ یەکسانە بە ٤٧ یەکەی سەدی؛ جیاوازییەک کە نیشان دەدات کاتی هەڵگرتن، نەک تەنها هەڵبژاردنی دارایی، بەشێکی ئەنجامەکەی دیاری کردووە.",
+      "هەنگاوی ٥، جیاوازی پەنجەرەکان: گەشەی هەفتانەی ٣.٣٪ی ڕاپۆرتکراو (هەینی تا هەینی) لەگەڵ گەشەی هەفتانەی ٥.٢٢٪ی داتای سایت (تا ٢١ی دیسەمبەر) ١.٩٢ یەکەی سەدی جیاوازی هەیە؛ واتە تەنانەت گواستنەوەی ڕۆژێک لە پەنجەرەی هەژمارکردندا، وێنەی قازانجەکە دەگۆڕێت. هەمان وردبینی دەبێت لە جیاکردنەوەی شەو و ڕۆژدا ڕەچاو بکرێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان دوور بکەونەوە",
+     "t": [
+      "مەترسی کەلێن: حد زەرەر لە کاتەکانی پشووداندا جێبەجێ نابێت و وەک لە نموونەکەدا بینیمان، زیانی ڕاستەقینە دەکرێت چەند هێندەی زیانی پلاندانراو بێت. هەڵگرتنی شەوانە لە ڕۆژەکانی بڵاوکردنەوەی ڕاپۆرتی وەرزی مەترسی دمێکی گەورەتری هەیە.",
+      "تێچووی جێبەجێکردن: لە کاتەکانی پێش و دوای بازاڕدا، سپرید پانتر و لغژی نرخی زیاترە؛ ستراتیژییەک کە لەسەر کاغەز قازانجی شەوانە ڕاو دەکات، ڕەنگە دوای تێچووی مامەڵەکان قازانجی نەبێت.",
+      "گشتاندنی بەڵگەکان: ئەنجامەکانی Kelly و Clark پەیوەندی بە ماوە و سندوقێکی تایبەتەوە هەیە و دۆزینەوەی Lou و هاوکارانی نیشان دەدات نیشانەی بەشی شەوانە بە جۆری ستراتیژییەکەوە بەستراوەتەوە؛ هیچ کامیان بنەمای هەمیشەیی «کڕین لە داخستن، فرۆشتن لە کردنەوە» دروست ناکات.",
+      "داتاکانی کردنەوە هەموویان کوالێتی یەکسانیان نییە؛ نرخی کردنەوەی فەرمی، یەکەم مامەڵە و نرخی مەزادکردنی کردنەوە ڕەنگە جیاواز بن و ئەنجامی جیاکردنەوەکە بگۆڕن. ئەم بابەتە فێرکارییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "بۆ هەر ڕۆژێک هەڵگرتن، داخستنی پێشوو، کردنەوە و داخستن تۆمار بکەن.",
+    "دوو بەشی شەوانە و ناو ڕۆژ بە پەیوەندی لێکدانی هەژمار بکەن، نەک بە کۆکردنەوەی سادە.",
+    "ناوەند، گۆڕانکاری و ڕێژەی شارپی هەر بەشێک بە جیا بەراورد بکەن.",
+    "خشتەی ڕاپۆرتە وەرزییەکانی پشکەکانی ناو سەبەتەکە پێش هەڵگرتنی شەوانە بپشکنن.",
+    "قەبارەی پۆزیشنی شەوانە بە مەترسی کەلێن، نەک مەودای حد زەرەر، ڕێک بخەن."
+   ],
+   "mistakes": [
+    "گریمانەی ئەوەی حد زەرەر لە شەودا لە زیان دەتپارێزێت.",
+    "کڕینی پشکە پڕ سەرنجەکان دەستبەجێ لە کردنەوەدا دوای هەواڵ بەبێ ڕەچاوکردنی تێچووی ناڕاستەوخۆ.",
+    "دەرەنجامگرتن لە ماوەیەکی مێژوویی تایبەت و گشتاندنی بۆ هەموو ستراتیژییەکان.",
+    "پشتگوێخستنی سپریدی پان و لغژی لە کاتەکانی پێش و دوای بازاڕدا."
+   ],
+   "terms": [
+    [
+     "Overnight Return",
+     "قازانج لە نرخی داخستنی ڕۆژی پێشوو تا نرخی کردنەوەی ڕۆژی ئێستا."
+    ],
+    [
+     "Intraday Return",
+     "قازانج لە نرخی کردنەوە تا نرخی داخستنی هەمان ڕۆژ."
+    ],
+    [
+     "Gap Risk",
+     "مەترسی گواستنەوەی نرخ لە مەودای نێوان دوو دانیشتنی مامەڵەدا کە حد زەرەر تێدەپەڕێنێت."
+    ],
+    [
+     "Clientele Tug of War",
+     "ململانێی نێوان گروپەکانی وەبەرهێنان کە لە شەو و ڕۆژدا چالاکترن و قازانجی دوو بەشەکە بەرەو ئاراستەی پێچەوانە دەبەن."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2102,5 +2278,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:08:23+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:08:31+00:00"
+  }
  }
 }

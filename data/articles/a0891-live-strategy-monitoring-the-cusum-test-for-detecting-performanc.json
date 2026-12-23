@@ -395,6 +395,174 @@
      "کسر چندآزمونی؛ کاهش شارپ بک‌تست برای جبران شمار آزمون‌های انجام‌شده."
     ]
    ]
+  },
+  "en": {
+   "title": "Live Strategy Monitoring: CUSUM Test for Detecting Performance Degradation Relative to Backtest",
+   "dek": "A guide to quantifying the detection of live performance degradation of a strategy using the Cumulative Sum (CUSUM) test: from standardizing returns and selecting k and h to step-by-step calculation of the statistic and the moment of alert.",
+   "sections": [
+    {
+     "h": "Context: Two weeks, two completely different volatility regimes",
+     "t": [
+      "During the week of December 7 to 11, the S&P 500 index closed at 7066.17 with a 3.16% decline, and the VIX fear index rose 7.29% to 23.25. A week later, the same index rose by 235.16 points to reach 7301.33.",
+      "The latest site record shows the S&P 500 at 7349.16 with a weekly growth of 5.22%, and the VIX at 17.0 with a weekly change of -30.92% and a monthly change of -52.63%; Bitcoin has also changed by -21.6% in one month and 6.63% in one day. A strategy whose parameters are tuned to one of these regimes may behave completely differently in the other compared to the backtest.",
+      "The practical question is: How does a trader know if the decline in live results is 'normal bad luck' or a sign that the strategy's statistical edge has vanished? The CUSUM test is designed to answer this question sequentially, day by day."
+     ]
+    },
+    {
+     "h": "Concept: Cumulative sum of deviations and the alert threshold",
+     "t": [
+      "CUSUM, or the Cumulative Sum Control Chart, is a method from the family of sequential analysis introduced by E. S. Page in the article 'Continuous Inspection Scheme' in the journal Biometrika. The idea is simple: the deviation of each observation from the target value is summed, and whenever this sum exceeds a certain threshold, a change in the mean is detected.",
+      "To monitor performance degradation, we standardize the live daily return using the backtest mean and standard deviation: z equals the return minus the backtest mean, divided by the standard deviation. The lower statistic S for each day equals the maximum of zero and yesterday's value plus z plus k. The parameter k is the 'allowance value' and is usually chosen as half the size of the degradation we want to detect; when S falls below negative h, an alert is issued.",
+      "“Before every trade, ask what will be the first sign if this idea is wrong; whoever doesn't define the sign of error in advance won't see it in the moment.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Why live performance is almost always weaker than backtest",
+     "t": [
+      "Bailey, Borwein, Lopez de Prado, and Zhu showed that as soon as a researcher tests more than one configuration, overfitting is always present, and the probability of finding a false positive result increases with the number of tests on a dataset; the 5% error level is only valid if the test is performed exactly once.",
+      "Harvey and Liu argued that a fixed 50% haircut of the backtest Sharpe is incorrect because this fraction is non-linear: it is too lenient for Sharpe ratios smaller than 0.4 and too strict for those larger than 1.0. In their example, the annualized adjusted Sharpe is 0.438 and the corresponding fraction is 52.0%.",
+      "Lo also showed that the components of the Sharpe ratio, namely mean and volatility, are themselves estimates with statistical error, and serial correlation of monthly returns can overstate the annual Sharpe by up to 65%. Conclusion: The backtest mean is not a reliable reference, and CUSUM should be tuned with a conservative mean."
+     ]
+    },
+    {
+     "h": "Analytical framework: Tuning CUSUM for a live strategy",
+     "t": [
+      "Reference mean: Instead of the raw backtest mean, use the mean adjusted with the multiple-testing correction logic, as the backtest Sharpe is usually an overestimation.",
+      "Standard deviation: Use the volatility of live returns or a combination of backtest and live; in a regime where the VIX has halved within a month, the backtest volatility may no longer be representative.",
+      "Parameter k: Half the size of the degradation that is meaningful to you (in terms of standard deviation); a larger k reduces false alerts and slows down detection.",
+      "Threshold h: The trade-off between false alerts and detection delay; a larger h means fewer but later alerts. Register the threshold before starting live trading, not after seeing losses.",
+      "Pre-defined response: A CUSUM alert means reducing position size and review, not necessarily a complete stop; document this rule."
+     ]
+    },
+    {
+     "h": "Example on today's data: Eight days in the life of a hypothetical strategy",
+     "t": [
+      "Assume a hypothetical strategy's backtest had a daily mean return of 0.1% and a standard deviation of 1%, and we have chosen k=0.5 and h=4 (all hypothetical). Live returns (hypothetical) for days one through four: -0.8%, -1.2%, 0.3%, and -1.5%.",
+      "The S statistic after four days is negative and trending downward; on the third day, the positive return raised it slightly but did not zero it out. This is cumulative memory: one good day does not erase the sequence of bad days.",
+      "Days five through eight (hypothetical): -0.9%, -1.1%, -1.4%, and -0.7%. S reaches -2.1, -2.8, -3.8, and -4.1 respectively, and on the eighth day, it crosses the -4 threshold; an alert is issued.",
+      "Comparison with the simple cumulative stop-loss rule is instructive: the sum of returns for these eight days is -7.3%, and a daily mean of -0.91% against an expectation of 0.1% means a distance of about 1.01 standard deviations per day; CUSUM measures this persistent distance, not just the depth of the loss."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "If the reference mean comes from an overfitted backtest, CUSUM will alert early even for a healthy strategy; and if you take the standard deviation from a high-volatility regime, actual degradation in a calm regime will be discovered late.",
+      "Changing k and h after seeing live results repeats the same multiple-testing error that deceived the backtest; parameters must be registered before starting.",
+      "CUSUM assumes the independence of returns; in strategies with serial correlation, the statistic reaches the threshold earlier or later than reality and should be used with aggregated data or volatility adjustment. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Take the reference mean from the haircut-adjusted backtest Sharpe, not from its raw number.",
+    "Determine and document k and h before starting live trading.",
+    "Standardize live returns every day using the same mean and standard deviation.",
+    "Pre-define the reaction to an alert (size reduction, review, stop).",
+    "Monitor volatility regime changes separately, as they invalidate the reference standard deviation."
+   ],
+   "mistakes": [
+    "Measuring performance degradation only by the depth of loss, ignoring the persistence of the distance from expectation.",
+    "Mentally resetting the statistic to zero after a profitable day.",
+    "Moving the threshold after seeing losses to prevent an alert.",
+    "Using an overfitted backtest mean as the target value."
+   ],
+   "terms": [
+    [
+     "CUSUM",
+     "Cumulative Sum Control Chart; a sequential test that compares accumulated deviations from a target with a threshold."
+    ],
+    [
+     "Backtest Overfitting",
+     "Backtest overfitting; selecting parameters that explain the noise of past data instead of a real edge."
+    ],
+    [
+     "Haircut",
+     "Multiple-testing correction; reducing the backtest Sharpe to compensate for the number of tests performed."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "چاودێریی زیندووی ستراتیژی: تاقیکردنەوەی CUSUM بۆ دەستنیشانکردنی دابەزینی ئاستی کارایی بەراورد بە بک‌تێست",
+   "dek": "فێرکاریی چەندێتیی دەستنیشانکردنی دابەزینی ئاستی کاراییی زیندووی ستراتیژییەک بە تاقیکردنەوەی کۆی گشتیی CUSUM: لە ستانداردکردنی قازانجەکان و هەڵبژاردنی k و h تاوەکو هەژمارکردنی هەنگاو بە هەنگاوی ئامارەکان و کاتی ئاگادارکردنەوە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دوو هەفتە، دوو دۆخی جیاوازی نائارامی (نۆسانی)",
+     "t": [
+      "لە هەفتەی ٧ تا ١١ی کانوونی یەکەم، پێنوێنی S&P 500 بە دابەزینی ٣.١٦٪ لە ٧٠٦٦.١٧ داخرا و پێنوێنی ترس VIX بە گەشەی ٧.٢٩٪ گەیشتە ٢٣.٢٥. هەفتەیەک دواتر، هەمان پێنوێن ٢٣٥.١٦ یەکە بەرز بووەوە و گەیشتە ٧٣٠١.٣٣.",
+      "دوایین تۆماری ماڵپەڕ، S&P 500 بە ٧٣٤٩.١٦ بە گەشەی هەفتانەی ٥.٢٢٪ و VIX بە ١٧.٠ بە گۆڕانی هەفتانەی -٣٠.٩٢٪ و گۆڕانی مانگانەی -٥٢.٦٣٪ نیشان دەدات؛ بیتکۆینیش لە یەک مانگدا -٢١.٦٪ و لە یەک ڕۆژدا ٦.٦٣٪ گۆڕانی بەسەردا هاتووە. ستراتیژییەک کە پارامەترەکانی لەسەر یەکێک لەم دۆخانە ڕێکخرابێت، لە دۆخێکی تردا لەوانەیە ڕەفتارێکی تەواو جیاواز لە بک‌تێست نیشان بدات.",
+      "پرسیاری کردەیی ئەوەیە: بازرگان لە کوێوە بزانێت دابەزینی ئەنجامە زیندووەکان «بەدبەختیی ئاسایی»یە یان نیشانەی ئەوەی کە لێواری ئاماریی ستراتیژییەکە لەناو چووە؟ تاقیکردنەوەی CUSUM بۆ وەڵامی هەر ئەم پرسیارە، بە شێوەی ڕیزبەندی و ڕۆژانە، دروست کراوە."
+     ]
+    },
+    {
+     "h": "چەمک: کۆی گشتیی لادانەکان و سنووری ئاگادارکردنەوە",
+     "t": [
+      "CUSUM یان نەخشەی کۆنترۆڵی کۆی گشتی (Cumulative Sum Control Chart) ڕێگایەکە لە خێزانی شیکاریی ڕیزبەندی کە E. S. Page لە وتاری «Continuous Inspection Scheme» لە گۆڤاری Biometrika ناساندی. بیرۆکەکە سادەیە: لادانی هەر چاودێرییەک لە بڕی ئامانج کۆ دەکرێتەوە و هەر کاتێک ئەم کۆیە لە سنوورێکی دیاریکراو تێپەڕی، گۆڕان لە تێکڕادا دەستنیشان دەکرێت.",
+      "بۆ چاودێریی دابەزینی ئاستی کارایی، قازانجی ڕۆژانەی زیندوو بە تێکڕا و لادانی پێوانەیی بک‌تێست ستاندارد دەکەین: z یەکسانە بە قازانج کەمکردنی تێکڕای بک‌تێست، دابەشکردنی بەسەر لادانی پێوانەییدا. ئامارەی خوارەوەی S هەر ڕۆژ یەکسانە بە کەمترین بڕی سفر و بڕی دوێنێ لەگەڵ z لەگەڵ k. پارامەتری k «بڕی ڕێگەپێدراو»ە و بەزۆری نیوەی قەبارەی ئەو دابەزینە هەڵدەبژێردرێت کە دەمانەوێت بیدۆزینەوە؛ کاتێک S دەگاتە خوار -h، ئاگادارکردنەوە دەردەچێت.",
+      "«پێش هەر مامەڵەیەک بپرسە ئەگەر ئەم بیرۆکەیە هەڵە بێت، چی پێش هەموو شتێک ئاگادارم دەکاتەوە؛ ئەوەی نیشانەی هەڵە پێشوەختە دیاری نەکات، لە ساتەکەدا نایبینێت.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: بۆچی کاراییی زیندوو نزیکەی هەمیشە لە بک‌تێست لاوازترە",
+     "t": [
+      "بەیڵی، بۆروین، لۆپێز دێ پرادۆ و ژۆ نیشانیان دا بەڵکو توێژەر زیاتر لە پێکهاتەیەک تاقی بکاتەوە، زیادە-ڕێکخستن (Overfitting) هەمیشە بوونی هەیە و ئەگەری دۆزینەوەی ئەنجامی هەڵەی ئەرێنی بە ژمارەی تاقیکردنەوەکان لەسەر داتا بەرز دەبێتەوە؛ ئاستی ٥٪ی هەڵە تەنها کاتێک دروستە کە تاقیکردنەوەکە بە وردی یەک جار ئەنجام بدرێت.",
+      "هارڤی و لیو مشتومڕیان کرد کە بەشێکی جێگیری ٥٠٪ی شارپی بک‌تێست هەڵەیە، چونکە ئەم بەشە ناهێڵییە: بۆ شارپەکانی بچووکتر لە ٠.٤ زۆر نەرم و بۆ شارپەکانی گەورەتر لە ١.٠ زۆر توندە. لە نموونەکەیاندا، شارپی ڕێکخراوی ساڵانە ٠.٤٣٨ و بەشی پەیوەندیدار ٥٢.٠٪ە.",
+      "لۆش نیشانی دا پێکهاتەکانی ڕێژەی شارپ، واتە تێکڕا و نۆسان، خۆیان خەمڵاندنێکن بە هەڵەی ئاماری و پەیوەندیی زنجیرەیی قازانجە مانگانەکان دەتوانێت شارپی ساڵانە تا ٦٥٪ زیاتر لە ڕاستی نیشان بدات. ئەنجام: تێکڕای بک‌تێست سەرچاوەیەکی متمانەپێکراو نییە و CUSUM دەبێت بە تێکڕایەکی پارێزکارانە ڕێک بخرێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: ڕێکخستنی CUSUM بۆ ستراتیژییەکی زیندوو",
+     "t": [
+      "تێکڕای سەرچاوە: لە جیاتی تێکڕای خاوی بک‌تێست، تێکڕای کەمکراوە بە لۆژیکی کەمکردنی فرەتاقیکردنەوە بکە بە بنەما، چونکە شارپی بک‌تێست بەزۆری زیاتر لە ڕاستییە.",
+      "لادانی پێوانەیی: لە نۆسانی قازانجە زیندووەکان یان تێکەڵەیەک لە بک‌تێست و زیندوو کەڵک وەربگرە؛ لە دۆخێکدا کە VIX لە ماوەی مانگێکدا نیوە بووە، نۆسانی بک‌تێست لەوانەیە چیتر نوێنەر نەبێت.",
+      "پارامەتری k: نیوەی قەبارەی ئەو دابەزینەی کە بۆ تۆ مانادارە (بەپێی لادانی پێوانەیی)؛ kی گەورەتر ئاگادارکردنەوە هەڵەکان کەمدەکاتەوە و دەستنیشانکردنەکە خاو دەکاتەوە.",
+      "سنووری h: مامەڵەی نێوان ئاگادارکردنەوەی هەڵە و دواکەوتنی دەستنیشانکردنە؛ hی گەورەتر واتە ئاگادارکردنەوەی کەمتر بەڵام درەنگتر. سنوورەکە پێش دەستپێکردنی مامەڵەی زیندوو تۆمار بکە، نەک دوای بینینی زیان.",
+      "وەڵامی پێشوەختە دیاریکراو: ئاگادارکردنەوەی CUSUM بە واتای کەمکردنەوەی قەبارەی پۆزیسیۆن و پێداچوونەوەیە، نەک بە مەرج تەواو وەستان؛ ئەم یاسایە بنووسە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: هەشت ڕۆژی ژیانی ستراتیژییەکی خەیاڵی",
+     "t": [
+      "وا دابنێ بک‌تێستی ستراتیژییەکی خەیاڵی تێکڕای قازانجی ڕۆژانەی ٠.١٪ و لادانی پێوانەیی ١٪ی هەبووە و ئێمە kمان ٠.٥ و hمان ٤ هەڵبژاردووە (هەمووی خەیاڵین). قازانجە زیندووەکان (خەیاڵی)ی ڕۆژانی یەکەم تا چوارەم: -٠.٨، -١.٢، ٠.٣ و -١.٥٪.",
+      "ئامارەی S دوای چوار ڕۆژ نەرێنی و ڕوو بە خوارە؛ ڕۆژی سێیەم، قازانجی ئەرێنی کەمێک بەرزیکردەوە بەڵام سفر نەبوو. بیرگەی کۆکەرەوە هەر ئەمەیە: ڕۆژێکی باش، زنجیرەی ڕۆژە خراپەکان پاک ناکاتەوە.",
+      "ڕۆژانی پێنجەم تا هەشتەم (خەیاڵی): -٠.٩، -١.١، -١.٤ و -٠.٧٪. S بە ڕیز دەگاتە -٢.١، -٢.٨، -٣.٨ و -٤.١ و لە ڕۆژی هەشتەم لە سنووری -٤ تێپەڕ دەکات؛ ئاگادارکردنەوە دەردەچێت.",
+      "بەراوردکردن لەگەڵ یاسای سادەی سنووری زیانی کۆکراوە فێرکەرە: کۆی قازانجەکانی ئەم هەشت ڕۆژە -٧.٣٪ە، و تێکڕای ڕۆژانەی -٠.٩١٪ بەرامبەر چاوەڕوانیی ٠.١٪ واتە مەودایەک نزیکەی ١.٠١ لادانی پێوانەیی لە هەر ڕۆژێکدا؛ CUSUM هەر ئەم مەودایە جێگیرە دەپێوێت، نەک تەنها قووڵایی زیان."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "ئەگەر تێکڕای سەرچاوە لە بک‌تێستێکی زیادە-ڕێکخراو بێت، CUSUM تەنانەت بۆ ستراتیژییەکی ساغیش زوو ئاگادارکردنەوە دەدات؛ و ئەگەر لادانی پێوانەیی لە دۆخی پڕنۆسان وەربگریت، دابەزینی ڕاستەقینە لە دۆخی ئارامدا درەنگ دەدۆزرێتەوە.",
+      "گۆڕینی k و h دوای بینینی ئەنجامە زیندووەکان، هەمان هەڵەی فرەتاقیکردنەوە دووبارە دەکاتەوە کە بک‌تێستی فریو دابوو؛ پارامەترەکان دەبێت پێش دەستپێکردن تۆمار بکرێن.",
+      "CUSUM گریمانەی سەربەخۆیی قازانجەکانی هەیە؛ لە ستراتیژییەکاندا بە پەیوەندیی زنجیرەیی، ئامارەکە زووتر یان درەنگتر لە ڕاستی دەگاتە سنوورەکە و دەبێت بە داتا کۆکراوەکان یان ڕێکخستنی نۆسان بەکار بێت. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "تێکڕای سەرچاوە لە شارپی کەمکراوەی بک‌تێست وەربگرە، نەک لە ژمارە خاوەکەی.",
+    "k و h پێش دەستپێکردنی مامەڵەی زیندوو دیاری و تۆمار بکە.",
+    "قازانجە زیندووەکان هەر ڕۆژ بە هەمان تێکڕا و لادانی پێوانەیی ستاندارد بکە.",
+    "کاردانەوە بەرامبەر ئاگادارکردنەوە (کەمکردنەوەی قەبارە، پێداچوونەوە، وەستان) پێشوەختە دیاری بکە.",
+    "گۆڕانی دۆخی نۆسان بە جیا چاودێری بکە، چونکە لادانی پێوانەییی سەرچاوە بێبایەخ دەکات."
+   ],
+   "mistakes": [
+    "پێوانی دابەزینی ئاستی کارایی تەنها بە قووڵایی زیان، بێ ئاگایی لە جێگیریی مەودا لە چاوەڕوانی.",
+    "سفرکردنی هزریی ئامارە دوای ڕۆژێکی قازانج‌بەخش.",
+    "گواستنەوەی سنوور دوای بینینی زیان بۆ ڕێگریکردن لە ئاگادارکردنەوە.",
+    "بەکارهێنانی تێکڕای بک‌تێستی زیادە-ڕێکخراو وەک بڕی ئامانج."
+   ],
+   "terms": [
+    [
+     "CUSUM",
+     "نەخشەی کۆنترۆڵی کۆی گشتی؛ تاقیکردنەوەیەکی ڕیزبەندی کە لادانە کۆکراوەکان لە ئامانج بەراورد دەکات لەگەڵ سنوور."
+    ],
+    [
+     "Backtest Overfitting",
+     "زیادە-ڕێکخستنی بک‌تێست؛ هەڵبژاردنی پارامەترانێک کە لە جیاتی لێواری ڕاستەقینە، دەنگی داتای ڕابردوو ڕوون دەکەنەوە."
+    ],
+    [
+     "Haircut",
+     "کەمکردنی فرەتاقیکردنەوە؛ کەمکردنەوەی شارپی بک‌تێست بۆ قەرەبووکردنەوەی ژمارەی تاقیکردنەوە ئەنجامدراوەکان."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2082,5 +2250,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:10:56+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:11:02+00:00"
+  }
  }
 }

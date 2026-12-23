@@ -349,6 +349,86 @@
      "تفاوت سرایت داده‌شده و دریافت‌شدهٔ یک بازار؛ مثبت یعنی فرستندهٔ خالص نوسان."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring Volatility Spillover Between the Energy Market and Commodity-Linked Currency Markets",
+   "dek": "A theoretical and practical guide to measuring volatility spillover: Understand why the Brent surge in December 2026 did not transmit to the Canadian Dollar and Norwegian Krone, and how to quantify the transmission of energy shocks to commodity-linked currencies using the Diebold–Yilmaz index and empirical elasticities.",
+   "sections": [
+    {
+     "h": "Context: The Brent surge amid tanker attacks and the silence of commodity-linked currencies",
+     "t": [
+      "Brent rose 6.2% in the week ending December 18, settling at $90.02, after hitting a four-month low of $82.61 on December 15; the primary driver was Iran's attack on at least eight oil tankers within a 24-hour period. On December 21, Brent rose another 0.6%, bringing its year-to-date gain to 49%. Based on site data, Brent closed at $93.9 on December 22, with a one-day gain of 3.63% and a weekly gain of 12.9%.",
+      "However, commodity-linked currencies did not follow suit. USD/CAD remained slightly above 1.4400, near the 21-month high of 1.4500, and, as FXStreet noted, the 5% weekly rise in oil—which typically supports the Canadian Dollar—did not help this time. The Canadian Dollar recorded its second consecutive weekly decline, and the Canadian two-year yield was about 156 bp below the comparable US rate.",
+      "In Norway, Norges Bank held the rate at 4.5% and announced that the Krone had weakened again after strengthening in October and is now slightly weaker than the bank's assumption. The Australian Dollar also reached a 17-month low of 0.6400, coinciding with the 21-month high of the Dollar Index at 106.25."
+     ]
+    },
+    {
+     "h": "Concept: Volatility Spillover and the Diebold–Yilmaz Connectedness Index",
+     "t": [
+      "Volatility Spillover refers to the share of a market's future uncertainty that originates from shocks in another market. Diebold and Yilmaz (2009) quantified this concept using forecast error variance decomposition in a Vector Autoregression (VAR) model: the share of 'others' shocks in the variance of each variable's error is summed and divided by the total to obtain the total spillover index. Their finding was that return spillover has a smooth trend, but volatility spillover is trendless and appears explosively.",
+      "The 2012 version by the same authors, using generalized variance decomposition, eliminated the dependence of the result on variable ordering and defined directional spillover: 'given' spillover from a market, 'received' by it, and net spillover. In this framework, one can ask whether oil is currently a net transmitter of volatility to the Canadian Dollar and Krone, or a receiver."
+     ]
+    },
+    {
+     "h": "Research Evidence: Strong long-term linkage, unstable short-term spillover",
+     "t": [
+      "Cashin, Céspedes, and Sahay (2004), using monthly commodity export price indices for 58 countries from 1980 to 2002, found a long-term relationship between the real exchange rate and real commodity prices for about one-third of the countries; these currencies are the 'commodity-linked currencies'.",
+      "In the short term, research presented at the Bank of Canada workshop estimated the contemporaneous elasticity of the exchange rate to commodity prices mainly between 0.2 and 1; for Canada, the full-sample coefficient was 0.312, which was 0.172 before inflation targeting and 0.546 after. This means the intensity of transmission is not constant and depends on the monetary regime.",
+      "Diebold and Yilmaz (2012), regarding US stocks, bonds, currencies, and commodities from 1999 to 2010, showed that inter-market spillover was limited before the financial crisis and jumped as the crisis intensified. A study on 17 energy price series (electricity, gas, coal, oil, and carbon) also showed that natural gas might be replacing oil as the benchmark energy price."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three layers for measuring spillover",
+     "t": [
+      "First layer, daily returns and volatility: For Brent, USD/CAD, USD/NOK, and AUD/USD, construct realized volatility (e.g., from daily range) and estimate a rolling-window VAR to track the total and directional spillover index over time.",
+      "Second layer, controlling for the Dollar factor: When the Dollar Index is at a multi-month high, the co-movement of commodity-linked currencies may come from the Dollar rather than oil; therefore, include the Dollar Index as a control variable in the model.",
+      "Third layer, interest rate channel: The short-term rate differential with the US can neutralize the effect of commodity prices; a Reuters report explicitly cited interest rate divergence as a factor putting pressure on the Canadian Dollar."
+     ]
+    },
+    {
+     "h": "Example on today's data: Brent versus the Canadian Dollar",
+     "t": [
+      "Oil shock range: From the low of $82.61 on December 15 to the settlement of $90.02 on December 18, the growth is 8.97%; and it reaches 13.67% by the close of $93.9 on December 22.",
+      "Expected reaction based on elasticity: If we multiply the 12.9% weekly growth of Brent by the 0.546 elasticity of the inflation-targeting period, an appreciation of about 7.04% for the Canadian Dollar is expected; even the lower bound of 0.2 shows a 2.58% appreciation. This is an approximation, as the elasticity is estimated for a commodity index and not just oil.",
+      "Actual reaction: The Canadian Dollar fell 0.2% in the same week and was at 1.4415 against the US Dollar, while the energy-heavy S&P/TSX Canadian stock index grew 1.64% in the recent week. The distance of the actual reaction from the model's lower bound, 2.58 plus 0.2, is 2.78 percentage points; a sign that the Dollar and interest rate channel dominated the oil channel this week.",
+      "Spillover index in a hypothetical two-variable model: Suppose in the variance decomposition, 20% of the oil forecast error variance comes from the Canadian Dollar shock and 30% of the Canadian Dollar forecast error variance comes from the oil shock. The total spillover index is (20 + 30) ÷ (2 × 100) × 100 = 25%, and the net spillover of oil to the Canadian Dollar is 30 minus 20, which is 10 percentage points; therefore, oil is a net transmitter."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Volatility spillover does not have a stable trend and appears explosively; therefore, an index estimated in a calm window is underestimated on the day of a geopolitical shock. Elasticities also change between monetary regimes and should not be assumed constant.",
+      "Causal interpretation of the spillover index is a mistake: Variance share is the correlation of shocks within the model's framework, not proof that oil has moved the currency. Separate the coincidence with Dollar strengthening and interest rate differentials. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you calculated the realized volatility of oil and commodity-linked currencies in a rolling window?",
+    "Have you constructed the spillover index with generalized variance decomposition so that it is not sensitive to the ordering of variables?",
+    "Have you included the Dollar factor and interest rate differential as controls in the model?",
+    "Have you reported the directional spillover (given, received, and net) separately?",
+    "Have you compared the expected elasticity with the actual reaction and interpreted the gap?"
+   ],
+   "mistakes": [
+    "Assuming that every oil surge automatically strengthens the Canadian Dollar or Krone.",
+    "Using a constant elasticity across all monetary regimes.",
+    "Causal interpretation of the spillover index, which only shows the variance share.",
+    "Ignoring natural gas alongside oil when measuring an energy shock."
+   ],
+   "terms": [
+    [
+     "Volatility Spillover",
+     "The share of a market's forecast error variance that is attributed to shocks in other markets."
+    ],
+    [
+     "Commodity Currency",
+     "A currency whose real rate is co-moving with the real price of the country's commodity exports in the long run."
+    ],
+    [
+     "Net Directional Spillover",
+     "The difference between a market's given and received spillover; positive means a net transmitter of volatility."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2101,5 +2181,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:07:14+00:00"
+  }
  }
 }

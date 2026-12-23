@@ -434,6 +434,188 @@
      "صرف نرخ قراردادهای کوتاه‌مدتی که از تاریخ پایان سال یا فصل عبور می‌کنند."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying USD liquidity pressure via cross-currency swap market indicators",
+   "dek": "A tutorial on quantifying USD liquidity pressure using three currency swap market metrics: the slope of the synthetic dollar premium term structure, the headroom to the Federal Reserve swap line ceiling, and the year-end 'turn' premium in the repo market, combined into a single standardized score using this week's data.",
+   "sections": [
+    {
+     "h": "Context: Strong dollar, year-end, and a tighter repo market",
+     "t": [
+      "On December 9, the Federal Reserve raised rates by 25 bp, bringing the target range to 4.00%–4.25%. The European Central Bank raised the deposit rate from 2.50% to 2.75%, and the Bank of Japan raised the policy rate to 1.5%; meaning the rate differential between the USD and the EUR and JPY remains wide.",
+      "In the US money market, repo contracts that cross the year-end 'turn' are priced at approximately 4.34%, 9 bp above the top of the target range, and banks have drawn nearly $99 billion from the Federal Reserve's Standing Repo Facility (SRF) over three trading sessions.",
+      "Simultaneously, the dollar recorded its eighth consecutive week of gains. According to the site's data, the dollar index closed at 106.16, up 7.85% over the year; EUR/USD is at 1.069 and USD/JPY is at 161.684. The question of this article is quantitative: How much pressure is there in the currency swap market, and has it reached a stress threshold?"
+     ]
+    },
+    {
+     "h": "Concept: Three metrics instead of one number",
+     "t": [
+      "The Synthetic Dollar Premium is the additional cost of obtaining USD via currency swaps compared to direct USD borrowing in the money market; it is the deviation from Covered Interest Parity (CIP), expressed with a positive sign. In this article, we define the premium as the negative of the basis.",
+      "The first metric, Term Structure Slope: one-year premium minus one-week premium. Normally, the premium rises with maturity and the one-year premium is about twice the one-week premium, but during funding stress, this slope compresses or inverts. This slope is the price of 'maturity transformation' by dealers who provide long-term dollars and roll them over with short-term swaps.",
+      "The second metric, Ceiling Headroom: The Federal Reserve's standing swap lines offer USD at the USD OIS rate plus 25 bp with an 84-day maturity, theoretically placing a ceiling on CIP deviation. The third metric, Turn Premium, is the distance of the year-end repo rate from the top of the target range.",
+      "“No one sees the full map of the world's financial network before a crisis; only on the day of the crisis does it become clear who owed whom.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Balance sheets, swap line ceilings, and hedging demand",
+     "t": [
+      "Du, Tepper & Verdelhan (2018) showed that CIP deviation for major currencies is persistent and systematic and is not explained by credit risk or transaction costs; this deviation is more severe for contracts that sit on bank balance sheets at quarter-end and is correlated with other fixed-income spreads.",
+      "Bordier, Ranaldo, and Schrimpf, in a December 4 Bank for International Settlements study using daily CLS settlement data, showed that dealers hold multi-hundred-billion-dollar maturity mismatches; a jump in long-term client demand is followed two days later by dealers' short-term borrowing, and the daily turnover of this market is about $4 trillion.",
+      "Bahaj & Reis (2022) showed that swap lines should place a ceiling on CIP deviation and reduce borrowing costs for banks in the recipient country. Borio et al. (2016) also estimated that a 1% increase in the Libor-OIS spread was associated with 1% higher hedging demand, with the three-month JPY/USD basis widening by about 45 bp, and that the hedge ratio of Japanese life insurers on dollar bonds was about 60% to 70%."
+     ]
+    },
+    {
+     "h": "Analytical framework: Constructing the USD liquidity pressure score",
+     "t": [
+      "Step 1: Record the synthetic dollar premium for three maturities—one-week, three-month, and one-year—in a currency pair (e.g., EUR/USD or USD/JPY) and keep the source and sign convention constant.",
+      "Step 2: Calculate the slope and measure it against the normal ratio; a negative slope means pressure is concentrated in short maturities.",
+      "Step 3: Compare the cost of the three-month synthetic dollar (OIS plus premium) with the swap line rate; the smaller the gap, the higher the probability of foreign central banks turning to the swap line.",
+      "Step 4: Standardize each metric with its own mean and standard deviation from the past year (z-score) and adjust the directions so that a larger number means more stress; the average of the three scores is the composite score.",
+      "Read the composite score alongside the dollar index; the triangular relationship of a strong dollar, larger CIP deviation, and contraction in cross-border lending shows that aligned signals are more meaningful."
+     ]
+    },
+    {
+     "h": "Example using today's data: Pressure score with three inputs",
+     "t": [
+      "Step 1, base rate and ceiling: The midpoint of the Fed target range is 4.125%. Assuming the three-month OIS equals this midpoint (hypothetical), the swap line rate becomes 4.375%.",
+      "Step 2, slope: Take hypothetical premiums of 40 bp for the one-week (year-end turn effect) and 20 bp for the one-year. The slope is negative 20 bp and the one-year to one-week ratio is 0.5, whereas normally it is about 2; meaning the structure has inverted.",
+      "Step 3, headroom: With a hypothetical three-month premium of 18 bp, the synthetic dollar cost is 4.305% and the distance to the swap line rate is only 0.07% or 7 bp.",
+      "Step 4, turn premium: 4.34 minus 4.25 equals 0.09% or 9 bp.",
+      "Step 5, standardization with hypothetical one-year statistics: For a slope mean of 15 and standard deviation of 10, the score is -3.5; for a headroom mean of 20 and standard deviation of 8, the score is -1.625; for a turn premium mean of 2 and standard deviation of 4, the score is 1.75. By reversing the sign of the first two scores, the composite score is 2.29.",
+      "Interpretation: A score above 2 in this framework means all three metrics are simultaneously in the tail of their one-year distribution, but the inverted slope—usually a year-end balance sheet effect—contributes the most; therefore, before concluding, re-evaluate the score after the reporting date has passed."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The inputs in this example are hypothetical; obtain the actual basis from a market data source with specific maturity and sign convention, and do not replace OIS with the policy rate.",
+      "The swap line ceiling is leaky in practice because access is through the local central bank and requires collateral; approaching the ceiling means a probability of usage, not a certainty.",
+      "The composite score is a liquidity measurement tool, not a forecast for the direction of EUR/USD or USD/JPY; do not build a trading rule from it without out-of-sample testing. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have recorded the synthetic dollar premium in three maturities and from a constant source.",
+    "I have compared the term structure slope with its normal ratio.",
+    "I have measured the synthetic dollar cost against the swap line rate (OIS plus 25 bp).",
+    "I have calculated the year-end repo turn premium separately.",
+    "I have standardized each metric with its own one-year statistics and aligned the sign directions."
+   ],
+   "mistakes": [
+    "Reading the jump in the one-week year-end premium as a structural liquidity crisis.",
+    "Combining bases with different sign conventions from two sources.",
+    "Assuming the swap line ceiling is available to all banks at all hours.",
+    "Averaging unstandardized scores with different units."
+   ],
+   "terms": [
+    [
+     "Synthetic Dollar Premium",
+     "The additional cost of borrowing USD via currency swaps compared to direct borrowing in the money market; the negative of the basis."
+    ],
+    [
+     "Term Structure Slope",
+     "The difference between long-term and short-term premiums; it compresses or inverts during stress."
+    ],
+    [
+     "Central Bank Swap Line",
+     "A currency exchange agreement between the Federal Reserve and foreign central banks that provides USD at the OIS rate plus a fixed premium."
+    ],
+    [
+     "Turn Premium",
+     "The premium on the rate of short-term contracts that cross the year-end or quarter-end date."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمکردنەوەی فشاری نەختینەی دۆلار لە ڕێگەی پێوەرەکانی بازاڕی سواپی کرۆس-کەرەنسی",
+   "dek": "فێرکاریی کەمکردنەوەی فشاری نەختینەی دۆلار بە سێ پێوەری بازاڕی سواپی دراو: لێژیی پێکهاتەی ماوەی پێگەیشتنی پاداشتی دۆلاری دەستکرد، مەودای تا سەقفی هێڵەکانی سواپی فیدراڵ ڕیزێڤ و پاداشتی «سوڕانەوە»ی کۆتایی ساڵ لە بازاڕی ڕیپۆ، و تێکەڵکردنیان لە نمرەیەکی ستانداردکراوی یەکگرتوو بە داتاکانی هەمان هەفتە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دۆلاری بەهێز، کۆتایی ساڵ و بازاڕی ڕیپۆی تەنگتر",
+     "t": [
+      "فیدراڵ ڕیزێڤ لە ٩ی کانوونی یەکەم ڕێژەی سوودی ٢٥ خاڵی بنەڕەتی بەرز کردەوە و مەودای ئامانجەکەی گەیاندە ٤.٠٠ بۆ ٤.٢٥ لەسەد. بانکی ناوەندیی ئەوروپا ڕێژەی سوودی سپاردەی لە ٢.٥٠ بۆ ٢.٧٥ لەسەد و بانکی ناوەندیی ژاپۆن ڕێژەی سیاسەتی دراویی بۆ ١.٥ لەسەد بەرز کردەوە؛ واتە جیاوازیی ڕێژەی سوودی دۆلار لەگەڵ یۆرۆ و یەن هێشتا فراوانە.",
+      "لە بازاڕی پارەی ئەمریکادا، گرێبەستەکانی ڕیپۆ کە لە «سوڕانەوە»ی کۆتایی ساڵ تێدەپەڕن بە نزیکەی ٤.٣٤ لەسەد نرخێنراون، ٩ خاڵی بنەڕەتی بەرزتر لە سەقفی مەودای ئامانج، و بانکەکان لە سێ دانیشتنی مامەڵەدا نزیکەی ٩٩ ملیار دۆلار لە ئاسانکاریی ڕیپۆی هەمیشەیی (SRP)ی فیدراڵ ڕیزێڤیان وەرگرتووە.",
+      "هاوکات دۆلار هەشتەمین هەفتەی بەدوای یەکی گەشەی تۆمار کرد. بەپێی داتای سایتەکە، پێوەری دۆلار لە ١٠٦.١٦ داخراوە و لە ماوەی ساڵێکدا ٧.٨٥ لەسەد بەرز بووەتەوە؛ یۆرۆ/دۆلار لە ١.٠٦٩ و دۆلار/یەن لە ١٦١.٦٨٤ جێگیرە. پرسیاری ئەم وتارە چەندێتییە: ئەم فشارە لە بازاڕی سواپی دراودا چەندە و ئایا گەیشتووەتە ئاستی گرژی؟"
+     ]
+    },
+    {
+     "h": "چەمک: سێ پێوەر لە جیاتی یەک ژمارە",
+     "t": [
+      "پاداشتی دۆلاری دەستکرد (Synthetic Dollar Premium) تێچووی زیادەی دابینکردنی دۆلارە لە ڕێگەی سواپی دراوەوە بەراورد بە قەرزکردنی ڕاستەوخۆی دۆلار لە بازاڕی پارەدا؛ هەمان لادان لە یەکسانیی سوودی داپۆشراو (CIP)ە کە بە نیشانەی ئەرێنی دەربڕدراوە. لەم وتارەدا پاداشتەکە بە پێچەوانەی بیسیس پێناسە دەکەین.",
+      "پێوەری یەکەم، لێژیی پێکهاتەی ماوەی پێگەیشتن (Term Structure Slope): پاداشتی یەک ساڵە کەمکردنەوەی پاداشتی یەک هەفتەیی. لە دۆخی ئاساییدا پاداشت بە ماوەی پێگەیشتن بەرز دەبێتەوە و پاداشتی یەک ساڵە نزیکەی دوو هێندەی پاداشتی یەک هەفتەییە، بەڵام لە کاتی گرژیی دابینکردنی دارایی ئەم لێژییە تەسک یان پێچەوانە دەبێتەوە. ئەم لێژییە نرخی «گۆڕینی ماوەی پێگەیشتن»ی دیلەرەکانە کە دۆلاری درێژخایەن دەدەن و بە سواپی کورتخایەن نوێی دەکەنەوە.",
+      "پێوەری دووەم، مەودا تا سەقف (Ceiling Headroom): هێڵەکانی سواپی هەمیشەیی فیدراڵ ڕیزێڤ بە ڕێژەی OISی دۆلار لەگەڵ ٢٥ خاڵی بنەڕەتی و ماوەی پێگەیشتنی ٨٤ ڕۆژە دۆلار دابین دەکەن و لە ڕووی تیۆرییەوە سەقفێک بۆ لادانی CIP دادەنێن. پێوەری سێیەم، پاداشتی سوڕانەوە (Turn Premium)، مەودای ڕێژەی ڕیپۆی کۆتایی ساڵە لە سەقفی مەودای ئامانج.",
+      "«نەخشەی تەواوی تۆڕی دارایی جیهان کەس پێش قەیران نایبینێت؛ لە ڕۆژی قەیراندا ئینجا دەردەکەوێت کێ قەرزداری کێ بووە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: هاوسەنگیی دارایی، سەقفی هێڵەکانی سواپ و داواکاریی داپۆشین",
+     "t": [
+      "دو، تەپەر و ڤێردێلان (Du, Tepper & Verdelhan, 2018) نیشانیان دا لادان لە CIP بۆ دراوە سەرەکییە گەورەکان، بەردەوام و سیستەماتیکە و بە مەترسیی قەرز یان تێچووی مامەڵە ڕوون ناکرێتەوە؛ ئەم لادانە بۆ گرێبەستەکان کە لە کۆتایی وەرزدا لەسەر هاوسەنگیی دارایی بانکەکان دادەنیشن توندترە و لەگەڵ سپاردەکانی تری داهاتی جێگیردا پەیوەندیی هەیە.",
+      "بۆردیێ، ڕانالۆ و شریمپف لە توێژینەوەی ٤ی کانوونی یەکەمی بانکی نێودەوڵەتیی تسویە (BIS) بە داتای ڕۆژانەی تسویەی CLS نیشانیان دا دیلەرەکان ناهاوسەنگیی ماوەی پێگەیشتنی چەند سەد ملیار دۆلاری هەڵدەگرن، بازدانی داواکاریی درێژخایەنی کڕیاران دوو ڕۆژ دواتر بە قەرزی کورتخایەنی دیلەرەکان بەدوای خۆیدا دێنێت و سووڕی ڕۆژانەی ئەم بازاڕە نزیکەی ٤ تریلیۆن دۆلارە.",
+      "بەهج و ڕیس (Bahaj & Reis, 2022) نیشانیان دا هێڵەکانی سواپ دەبێت سەقفێک بۆ لادانی CIP دابنێن و تێچووی قەرزی بانکەکانی وڵاتی وەرگر کەم دەکەنەوە. بۆریۆ و هاوکاران (٢٠١٦)یش مەزەندەیان کرد ١ لەسەد بەرزبوونەوەی سپاردی Libor-OIS لەگەڵ ١ لەسەد داواکاریی زیاتری داپۆشین لەگەڵ بیسیسی سێ مانگەی یەن/دۆلار نزیکەی ٤٥ خاڵی بنەڕەتی فراوانتر بووە و ڕێژەی داپۆشینی بیمەکارانی تەمەنی ژاپۆنی لەسەر قەواڵە دۆلارییەکان نزیکەی ٦٠ بۆ ٧٠ لەسەد بووە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: دروستکردنی نمرەی فشاری نەختینەی دۆلار",
+     "t": [
+      "هەنگاوی یەکەم: پاداشتی دۆلاری دەستکرد بۆ سێ ماوەی پێگەیشتنی یەک هەفتەیی، سێ مانگە و یەک ساڵە لە جووتە دراوێکدا (بۆ نموونە یۆرۆ/دۆلار یان دۆلار/یەن) تۆمار بکەن و سەرچاوە و گرێبەستی نیشانەکە جێگیر ڕابگرن.",
+      "هەنگاوی دووەم: لێژییەکە حیساب بکەن و بە ڕێژەی ئاسایی بیپێون؛ لێژیی نەرێنی واتە فشار لە ماوەی پێگەیشتنی کورتدا چڕ بووەتەوە.",
+      "هەنگاوی سێیەم: تێچووی دۆلاری دەستکردی سێ مانگە (OIS لەگەڵ پاداشت) لەگەڵ ڕێژەی هێڵی سواپ بەراورد بکەن؛ هەرچەند مەوداکە کەمتر بێت، ئەگەری پەنابردنی بانکە ناوەندییە بیانییەکان بۆ هێڵی سواپ زیاترە.",
+      "هەنگاوی چوارەم: هەر پێوەرێک بە تێکڕا و لادانی پێوانەیی ساڵی ڕابردووی خۆی ستاندارد بکەن (z-score) و ئاراستەکان بە جۆرێک ڕێک بخەن کە ژمارەی گەورەتر واتە فشاری زیاتر؛ تێکڕای سێ نمرەکە، نمرەی تێکەڵە.",
+      "نمرەی تێکەڵ هەمیشە لە تەنیشت پێوەری دۆلار بخوێننەوە؛ پەیوەندیی سێگۆشەیی دۆلاری بەهێز، لادانی گەورەتری CIP و تەنگبوونەوەی قەرزدانی دەرەکی نیشان دەدات کە ئاماژە هاوئاراستەکان واتادارترن."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: نمرەی فشار بە سێ دەرەنجام",
+     "t": [
+      "هەنگاوی ١، ڕێژەی بنەڕەتی و سەقف: ناوەندی مەودای ئامانجی فیدراڵ ٤.١٢٥ لەسەدە. بە گریمانەی ئەوەی OISی سێ مانگە یەکسان بێت بەم ناوەندە (گریمانەیی)، ڕێژەی هێڵی سواپ دەبێتە ٤.٣٧٥ لەسەد.",
+      "هەنگاوی ٢، لێژی: پاداشتە گریمانەییەکان بە ٤٠ خاڵی بنەڕەتی بۆ یەک هەفتەیی (کاریگەریی سوڕانەوەی ساڵ) و ٢٠ خاڵی بنەڕەتی بۆ یەک ساڵە دابنێن. لێژییەکە نەرێنی ٢٠ خاڵی بنەڕەتییە و ڕێژەی یەک ساڵە بۆ یەک هەفتەیی ٠.٥ە، لە کاتێکدا لە دۆخی ئاساییدا نزیکەی ٢ە؛ واتە پێکهاتەکە پێچەوانە بووەتەوە.",
+      "هەنگاوی ٣، مەودا تا سەقف: بە پاداشتی گریمانەیی سێ مانگەی ١٨ خاڵی بنەڕەتی، تێچووی دۆلاری دەستکرد ٤.٣٠٥ لەسەد و مەودا تا ڕێژەی هێڵی سواپ تەنها ٠.٠٧ لەسەد یان ٧ خاڵی بنەڕەتییە.",
+      "هەنگاوی ٤، پاداشتی سوڕانەوە: ٤.٣٤ کەمکردنەوەی ٤.٢٥ یەکسانە بە ٠.٠٩ لەسەد یان ٩ خاڵی بنەڕەتی.",
+      "هەنگاوی ٥، ستانداردکردن بە ئاماری گریمانەیی یەک ساڵە: بۆ لێژیی تێکڕای ١٥ و لادانی پێوانەیی ١٠، نمرەی نەرێنی ٣.٥؛ بۆ مەودا تا سەقفی تێکڕای ٢٠ و لادانی پێوانەیی ٨، نمرەی نەرێنی ١.٦٢٥؛ بۆ پاداشتی سوڕانەوەی تێکڕای ٢ و لادانی پێوانەیی ٤، نمرەی ١.٧٥. بە پێچەوانەکردنی نیشانەی دوو نمرە یەکەمەکە، نمرەی تێکەڵ ٢.٢٩یە.",
+      "لێکدانەوە: نمرەی سەرووی ٢ لەم چوارچێوەیەدا واتە سێ پێوەرەکە هاوکات لە کۆتایی دابەشبوونی ساڵانەی خۆیاندا جێگیرن، بەڵام زۆرترین پشکی لێژیی پێچەوانەیە کە بەزۆری کاریگەریی هاوسەنگیی دارایی کۆتایی ساڵە؛ کەواتە پێش دەرەنجامگرتن، نمرەکە دوای تێپەڕبوون بە مێژووی ڕاپۆرتکردنەکە دووبارە هەڵسەنگێنن."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بن",
+     "t": [
+      "دەرەنجامەکانی ئەم نموونەیە گریمانەیین؛ بیسیسی ڕاستەقینە لە سەرچاوەی داتای بازاڕ بە ماوەی پێگەیشتن و گرێبەستی نیشانەی دیاریکراو وەربگرن و ڕێژەی سیاسەتی دراویی جێگەی OISی هاوماوەی پێگەیشتن مەکەن.",
+      "سەقفی هێڵەکانی سواپ لە کرداردا دزەپێکەرە، چونکە دەستگەیشتن پێی لە ڕێگەی بانکی ناوەندیی خۆجێیی و بە بارمتەیە؛ نزیکبوونەوە لە سەقف واتە ئەگەری بەکارهێنان، نەک دڵنیاییەکەی.",
+      "نمرەی تێکەڵ ئامێری پێوانی نەختینەیە، نەک پێشبینیکردنی ئاراستەی یۆرۆ/دۆلار یان دۆلار/یەن؛ بەبێ تاقیکردنەوەی دەرەوەی نموونە لێی بنەمای مامەڵە دروست مەکەن. ئەم بابەتە فێرکارییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "پاداشتی دۆلاری دەستکردم لە سێ ماوەی پێگەیشتن و لە سەرچاوەیەکی جێگیردا تۆمار کردووە.",
+    "لێژیی پێکهاتەی ماوەی پێگەیشتنم بە ڕێژەی ئاسایی خۆی بەراورد کردووە.",
+    "تێچووی دۆلاری دەستکردم بە ڕێژەی هێڵی سواپ (OIS لەگەڵ ٢٥ خاڵی بنەڕەتی) پێواوە.",
+    "پاداشتی سوڕانەوەی ڕیپۆی کۆتایی ساڵم بە جیا حیساب کردووە.",
+    "هەر پێوەرێکم بە ئاماری ساڵانەی خۆی ستاندارد و ئاراستەی نیشانەکانم یەکخستووە."
+   ],
+   "mistakes": [
+    "خوێندنەوەی بازدانی پاداشتی یەک هەفتەیی کۆتایی ساڵ وەک قەیرانی پێکهاتەیی نەختینە.",
+    "تێکەڵکردنی بیسیسەکان بە گرێبەستی نیشانەی جیاواز لە دوو سەرچاوەوە.",
+    "گریمانەی ئەوەی سەقفی هێڵی سواپ بۆ هەموو بانکەکان لە هەموو کاتژمێرەکاندا بەردەستە.",
+    "تێکڕاگرتن لە نمرە ستانداردنەکراوەکان بە یەکەی جیاواز."
+   ],
+   "terms": [
+    [
+     "Synthetic Dollar Premium",
+     "تێچووی زیادەی قەرزی دۆلار لە ڕێگەی سواپی دراوەوە بەراورد بە قەرزی ڕاستەوخۆ لە بازاڕی پارەدا؛ پێچەوانەی بیسیس."
+    ],
+    [
+     "Term Structure Slope",
+     "جیاوازیی پاداشتی درێژخایەن و کورتخایەن؛ لە کاتی گرژیدا تەسک یان پێچەوانە دەبێتەوە."
+    ],
+    [
+     "Central Bank Swap Line",
+     "گرێبەستی ئاڵوگۆڕی دراو لە نێوان فیدراڵ ڕیزێڤ و بانکە ناوەندییە بیانییەکان کە دۆلار بە ڕێژەی OIS لەگەڵ پاداشتی جێگیر دابین دەکات."
+    ],
+    [
+     "Turn Premium",
+     "پاداشتی ڕێژەی گرێبەستە کورتخایەنەکان کە لە مێژووی کۆتایی ساڵ یان وەرز تێدەپەڕن."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2179,5 +2361,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:31+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:12:37+00:00"
+  }
  }
 }

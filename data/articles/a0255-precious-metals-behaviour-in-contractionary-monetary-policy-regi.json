@@ -417,6 +417,172 @@
      "مدلی که پارامترهای فرایند را در چند حالت پنهان متفاوت می‌داند و بین آن‌ها جابه‌جا می‌شود."
     ]
    ]
+  },
+  "en": {
+   "title": "Analysis of Precious Metals Behavior in Contractionary Monetary Policy Regimes",
+   "dek": "Understand why gold, silver, and platinum do not react uniformly in a monetary contraction regime, how the beta of each metal relative to gold and the gold-to-silver ratio shifts in this regime, and how to measure this difference step-by-step using December 2026 data.",
+   "sections": [
+    {
+     "h": "Context: Rate hikes, real yields near 3%, and metals that do not fall in unison",
+     "t": [
+      "On December 9, 2026, the Federal Reserve raised the policy rate by 25 bp to a range of 4.00% to 4.25%, and the median projection indicated a year-end 2027 rate of 4.6%, approximately 50 bp higher than the current rate. The following day, spot gold fell 3.9% and spot silver fell 8.0%; the Gold Miners ETF (GDX) declined 6.9% and the GLD ETF fell 4.1%.",
+      "The 10-year U.S. Treasury real yield reached 2.95% on December 3, the highest level of 2026; 1.01 percentage points higher than the 1.94% at the start of the year. On December 21, spot gold fell 0.9% to $3625.57, the 10-year nominal yield exceeded 5%, and traders saw an 85% probability for another 25 bp hike in January.",
+      "Site data also shows the divergence of metals: on December 22, gold closed at $3607.3 with a year-on-year change of −17.78%, silver at $40.977 with a year-on-year change of −38.7%, and platinum at $1304.0 with a year-on-year change of −35.23%; the 10-year yield was 5.02% on December 21."
+     ]
+    },
+    {
+     "h": "Concept: Contractionary regime and three channels of impact on metals",
+     "t": [
+      "A contractionary monetary policy regime is a period where the policy rate and its expected path rise, and real yields increase. Regime-Switching models for interest rates, as reported by Ang and Bekaert, provide better out-of-sample forecasts than single-regime models, and interest rate regimes in the U.S. align well with business cycles; therefore, it is logical to assess the behavior of metals conditional on the regime.",
+      "The first channel is opportunity cost: Barsky and Summers showed that a shock that raises the underlying real rate of return of the economy lowers the equilibrium relative price of gold. The second channel is the dollar, which typically strengthens during contraction. The third channel is industrial and cyclical demand, which exposes silver and platinum to growth slowdowns more than gold. The combination of these three channels explains why \"precious metals\" are not a single asset in a contractionary regime."
+     ]
+    },
+    {
+     "h": "Research evidence: Real yields, temporary safe haven, and distinct metals",
+     "t": [
+      "Erb and Harvey, using month-end data from the inception of TIPS trading in 1997, reported a correlation of −0.82 between the 10-year TIPS real yield and the real price of gold; however, in the longer U.K. sample, this correlation reaches −0.31 and explains only 9% of the changes in the real price of gold. Thus, the relationship between real yields and gold is strong but period-dependent.",
+      "Baur and Lucey found that gold is, on average, a hedge against stocks and a safe haven during extreme stock market conditions, but the safe-haven property is short-term. Batten, Ciner, and Lucey, by examining gold, silver, platinum, and palladium, found limited evidence that identical macro factors drive the volatility of all of them and concluded that these commodities are too distinct to be a single asset class, although volatility feedback between them is observed.",
+      "Regarding the gold-silver relationship, a study of monthly data from 1971 to 1990 found clear evidence of a contemporaneous relationship between the returns of the two metals, but long-term cointegration held only in certain periods, and out-of-sample dependence weakened. This means the gold-to-silver ratio has no fixed anchor."
+     ]
+    },
+    {
+     "h": "Analytical framework: Measuring behavior conditional on the regime",
+     "t": [
+      "Define the regime using objective variables: the direction of the policy rate, the change in the 10-year real yield, and the implied probability of the next meeting; not by the price movement of the metal itself.",
+      "Calculate the beta of each metal relative to gold separately on policy shock days; the beta of normal days is usually lower.",
+      "Monitor the gold-to-silver ratio as a cyclical risk indicator, not as a level that must revert to the mean.",
+      "Observe the positioning of speculative groups in the CFTC report alongside the price; the change in direction of these groups in a contractionary regime is a movement accelerator.",
+      "Consider official central bank demand as a factor outside the rate channel that can reduce gold's sensitivity relative to silver."
+     ]
+    },
+    {
+     "h": "Example on today's data: Beta of metals in the December contractionary shock",
+     "t": [
+      "Step 1, shock beta: On December 10, the ratio of the decline of silver to gold was 2.05 and the ratio of the decline of GDX to GLD was 1.68; meaning silver moved approximately twice as much as gold on the shock day.",
+      "Step 2, regime beta in a one-year horizon: The annual decline ratio of silver to gold is 2.18 and platinum to gold is 1.98; in the weekly horizon, the silver-to-gold ratio is 1.31. The beta of silver on the shock day and in the entire regime is close to 2, but it becomes smaller in quieter weeks.",
+      "Step 3, gold-to-silver ratio: With the December 22 closes, the ratio is 88.03, higher than the 85.85 that FXEmpire reported on December 18; the 2.18 unit increase in a few days is consistent with real yield pressure and a strong dollar.",
+      "Step 4, descriptive sensitivity to real yields: The decline of gold futures from the peak of $5318.40 to $3793.30 is 28.68%, concurrent with a 1.01 percentage point increase in real yields; the simple ratio is 28.4% decline per percentage point. This ratio shows correlation, not causation.",
+      "Step 5, hypothetical portfolio scenario: In a hypothetical portfolio worth $10,000 with $5,000 in gold and $5,000 in silver, repeating the December 10 pattern creates a loss of $195 for gold and $400 for silver, totaling $595 or 5.95% of the portfolio; silver's share of the loss is 67.23%, even though its weight is half of the portfolio."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Extrapolating the −0.82 correlation to every period is an error; the same research found a much weaker relationship in longer data. Official central bank buying, estimated at about 321 tons in one quarter, can decouple gold from its usual relationship with real yields.",
+      "Extreme speculative positions carry the risk of sharp reversals: The Managed Money group in silver has taken the largest net short position since February 2024, while they have been net buyers 90% of the time over the past 20 years. The high beta of silver in a contractionary shock also acts with the same intensity in the opposite direction during a regime reversal. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Did you define the monetary regime by the policy rate and real yield, not by the metal price?",
+    "Did you calculate the beta of silver and platinum relative to gold separately on shock days?",
+    "Did you record the gold-to-silver ratio and its trend?",
+    "Did you check the CFTC position report?",
+    "Did you measure the share of each metal in the scenario loss, not just its weight?"
+   ],
+   "mistakes": [
+    "Considering gold, silver, and platinum as a single asset class.",
+    "Expecting a definitive return of the gold-to-silver ratio to a fixed mean.",
+    "Relying on gold's safe-haven property over a long horizon; this property is short-term.",
+    "Ignoring official central bank buying in the analysis of gold's sensitivity to real yields."
+   ],
+   "terms": [
+    [
+     "Real Yield",
+     "Bond yields after deducting expected inflation; the primary metric for the opportunity cost of holding gold."
+    ],
+    [
+     "Gold/Silver Ratio",
+     "The number of silver ounces equivalent to one ounce of gold; it usually rises in a contractionary regime."
+    ],
+    [
+     "Regime-Switching Model",
+     "A model that considers the process parameters in several different hidden states and switches between them."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "شیکردنەوەی ڕەفتاری کانزا گرانبەهاکان لە ڕژێمەکانی سیاسەتی نەختینەیی توندکردنەوەدا",
+   "dek": "تێبگە کە بۆچی زێڕ، زیو و پلاتین لە ڕژێمی توندکردنەوەی نەختینەییدا کاردانەوەیەکی یەکگرتوویان نییە، چۆن بێتا-ی هەر کانزایەک بەرامبەر بە زێڕ و ڕێژەی زێڕ بۆ زیو لەم ڕژێمەدا دەگۆڕێت و چۆن ئەم جیاوازییە بە داتاکانی کانوونی یەکەمی 2026 هەنگاو بە هەنگاو هەڵدەسەنگێنیت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بەرزبوونەوەی ڕێژەی سوود، سوودی ڕاستەقینەی نزیک لە 3٪ و ئەو کانزایانەی کە بە یەکسانی دانابەزن",
+     "t": [
+      "فیدراڵ ڕیزێڤ لە 9ی کانوونی یەکەمی 2026 ڕێژەی سیاسەتی نەختینەیی بە 25 خاڵی بنەڕەتی بەرزکردەوە و گەیاندیە مەودای 4.00 بۆ 4.25٪ و ناوەندی پێشبینییەکان ڕێژەی کۆتایی ساڵی 2027ی بە 4.6٪ نیشاندا، نزیکەی 50 خاڵی بنەڕەتی بەرزتر لە ڕێژەی ئێستا. ڕۆژی دواتر، زێڕی نەخت 3.9٪ و زیوی نەخت 8.0٪ دابەزی؛ سندووقی کانزاکارانی زێڕ (GDX) 6.9٪ و سندووقی GLD 4.1٪ دابەزین.",
+      "سوودی ڕاستەقینەی 10 ساڵەی خەزێنەی ئەمریکا لە 3ی کانوونی یەکەم گەیشتە 2.95٪، بەرزترین ئاستی 2026؛ 1.01 خاڵی سەدی بەرزتر لە 1.94٪ی سەرەتای ساڵ. لە 21ی کانوونی یەکەم، زێڕی نەخت 0.9٪ دابەزی و گەیشتە 3625.57 دۆلار، سوودی ناوی 10 ساڵە لە 5٪ تێپەڕی و مامەڵەکاران ئەگەری 85٪یان بۆ بەرزکردنەوەی 25 خاڵی بنەڕەتی دیکە لە کانوونی دووەمدا دەبینی.",
+      "داتاکانی ماڵپەڕەکەش جیاوازی کانزاکان نیشان دەدات: لە 22ی کانوونی یەکەم زێڕ بە 3607.3 دۆلار لەگەڵ گۆڕانی ساڵانەی 17.78-٪، زیو بە 40.977 دۆلار لەگەڵ گۆڕانی ساڵانەی 38.7-٪ و پلاتین بە 1304.0 دۆلار لەگەڵ گۆڕانی ساڵانەی 35.23-٪ داخرا؛ سوودی 10 ساڵە لە 21ی کانوونی یەکەم 5.02٪ بوو."
+     ]
+    },
+    {
+     "h": "چەمک: ڕژێمی توندکردنەوە و سێ کەناڵی کاریگەری لەسەر کانزاکان",
+     "t": [
+      "ڕژێمی سیاسەتی نەختینەیی توندکردنەوە (Contractionary Regime) ئەو ماوەیەیە کە ڕێژەی سیاسەتی نەختینەیی و چاوەڕوانی ڕێڕەوەکەی بەرز دەبێتەوە و سوودی ڕاستەقینە زیاد دەکات. مۆدێلەکانی گۆڕانی ڕژێم (Regime-Switching) بۆ ڕێژەی سوود، بەپێی ڕاپۆرتی Ang و Bekaert، پێشبینی دەرەوەی نموونەی باشتریان هەیە لە مۆدێلەکانی تاک-ڕژێمی و ڕژێمەکانی ڕێژەی سوود لە ئەمریکا تا ڕادەیەکی باش لەگەڵ سووڕە بازرگانییەکان دەگونجێن؛ کەواتە لۆژیکییە ڕەفتاری کانزاکانیش بەپێی ڕژێم هەڵبسەنگێنین.",
+      "کەناڵی یەکەم تێچووی هەلە: Barsky و Summers نیشانیاندا ئەو شۆکەی ڕێژەی سوودی ڕاستەقینەی بنەڕەتی ئابووری بەرز بکاتەوە، نرخی هاوسەنگی ڕێژەیی زێڕ دادەبەزێنێت. کەناڵی دووەم دۆلارە کە لە کاتی توندکردنەوەدا بەزۆری بەهێز دەبێت. کەناڵی سێیەم داواکاری پیشەسازی و سووڕییە کە زیو و پلاتین زیاتر لە زێڕ تووشی خاوبوونەوەی گەشە دەکات. تێکەڵەی ئەم سێ کەناڵە ڕوونی دەکاتەوە بۆچی «کانزا گرانبەهاکان» لە ڕژێمی توندکردنەوەدا داراییەکی یەکگرتوو نین."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: سوودی ڕاستەقینە، پەناگەی کاتی و کانزای جیاواز",
+     "t": [
+      "Erb و Harvey بە بەکارهێنانی داتاکانی کۆتایی مانگ لە سەرەتای مامەڵەکانی TIPS لە 1997، هاوکۆلێری سوودی ڕاستەقینەی 10 ساڵەی TIPS و نرخی ڕاستەقینەی زێڕیان بە 0.82- ڕاگەیاند؛ بەڵام لە نموونەی درێژتری بەریتانیادا ئەم هاوکۆلێرییە دەگاتە 0.31- و تەنها 9٪ی گۆڕانکارییەکانی نرخی ڕاستەقینەی زێڕ ڕوون دەکاتەوە. کەواتە پەیوەندی سوودی ڕاستەقینە و زێڕ بەهێزە بەڵام بەستراوەتەوە بە ماوەکە.",
+      "Baur و Lucey بۆیان دەرکەوت زێڕ بە تێکڕا بەرگرییە بەرامبەر پشکەکان و لە بارودۆخی توندی بازاڕی پشکەکاندا پەناگەیەکی ئارامە، بەڵام تایبەتمەندی پەناگەکە کورتخایەنە. Batten، Ciner و Lucey بە لێکۆڵینەوە لە زێڕ، زیو، پلاتین و پەلادیۆم بەڵگەی سنوورداریان دۆزییەوە کە هۆکارە گەورەکان بە یەکسانی کاریگەری لەسەر هەموویان هەبێت و گەیشتنە ئەو ئەنجامەی کە ئەم کاڵایانە بۆ چینێکی دارایی یەکگرتوو زۆر جیاوازن، هەرچەندە کاردانەوەی ناجێگیری لە نێوانیاندا دەبینرێت.",
+      "لە پەیوەندی زێڕ و زیودا، لێکۆڵینەوەی داتاکانی مانگانەی 1971 تا 1990 بەڵگەی ڕوونی پەیوەندی هاوکاتی سوودی هەردوو کانزاکەی دۆزییەوە، بەڵام هاو-کۆبوونەوەی درێژخایەن تەنها لە هەندێک ماوەدا هەبوو و پشتپێبەستنی دەرەوەی نموونە لاوازتر دەبوو. ئەمە واتە ڕێژەی زێڕ بۆ زیو لەنگەرێکی جێگیری نییە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێوانی ڕەفتار بەپێی ڕژێم",
+     "t": [
+      "ڕژێمەکە بە گۆڕاوە بابەتییەکان پێناسە بکە: ئاراستەی ڕێژەی سیاسەتی نەختینەیی، گۆڕانی سوودی ڕاستەقینەی 10 ساڵە و ئەگەری گریمانەیی دانیشتنی داهاتوو؛ نەک بە جووڵەی نرخی خودی کانزاکە.",
+      "بێتا-ی هەر کانزایەک بەرامبەر بە زێڕ لە ڕۆژانی شۆکی سیاسەتی نەختینەییدا بە جیا حیساب بکە؛ بێتا-ی ڕۆژانی ئاسایی بەزۆری کەمترە.",
+      "ڕێژەی زێڕ بۆ زیو وەک پێوەرێکی مەترسی سووڕیی چاودێری بکە، نەک وەک ئاستێک کە دەبێت بگەڕێتەوە بۆ ناوەند.",
+      "پێگەی گرووپە سپێکولاتۆرەکان (سەرمایەگوزارانی کورتخایەن) لە ڕاپۆرتی CFTC لە تەنیشت نرخەوە ببینە؛ گۆڕانی ئاراستەی ئەم گرووپانە لە ڕژێمی توندکردنەوەدا خێراکاری جووڵەکەیە.",
+      "داواکاری فەرمی بانکە ناوەندییەکان وەک هۆکارێکی دەرەکی لە کەناڵی ڕێژەی سوود لەبەرچاو بگرە کە دەتوانێت هەستیاری زێڕ بەرامبەر بە زیو کەم بکاتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: بێتا-ی کانزاکان لە شۆکی توندکردنەوەی کانوونی یەکەم",
+     "t": [
+      "هەنگاوی 1، بێتا-ی شۆک: لە ڕۆژی 10ی کانوونی یەکەم، ڕێژەی دابەزینی زیو بۆ زێڕ 2.05 و ڕێژەی دابەزینی GDX بۆ GLD یەکسان بوو بە 1.68؛ واتە زیو لە ڕۆژی شۆکدا نزیکەی دوو هێندەی زێڕ جووڵەی کرد.",
+      "هەنگاوی 2، بێتا-ی ڕژێم لە ئاسۆی یەک ساڵەدا: ڕێژەی دابەزینی ساڵانەی زیو بۆ زێڕ 2.18 و پلاتین بۆ زێڕ 1.98ە؛ لە ئاسۆی هەفتانەدا ڕێژەی زیو بۆ زێڕ 1.31ە. بێتا-ی زیو لە ڕۆژی شۆک و لە کۆی ڕژێمەکەدا هەردووکیان نزیکەی 2ن، بەڵام لە هەفتە ئارامەکاندا بچووکتر دەبێتەوە.",
+      "هەنگاوی 3، ڕێژەی زێڕ بۆ زیو: بە داخستنەکانی 22ی کانوونی یەکەم ڕێژەکە یەکسانە بە 88.03، بەرزتر لە 85.85 کە FXEmpire لە 18ی کانوونی یەکەم ڕایگەیاند؛ بەرزبوونەوەی 2.18 یەکە لە چەند ڕۆژێکدا، لەگەڵ فشاری سوودی ڕاستەقینە و دۆلاری بەهێزدا گونجاوە.",
+      "هەنگاوی 4، هەستیاری وەسفی بۆ سوودی ڕاستەقینە: دابەزینی زێڕی ئاتی لە لوتکەی 5318.40 بۆ 3793.30 دۆلار یەکسانە بە 28.68٪، هاوکات لەگەڵ 1.01 خاڵی سەدی بەرزبوونەوەی سوودی ڕاستەقینە؛ ڕێژەی سادەی 28.4٪ دابەزینە بەرامبەر بە هەر خاڵێکی سەدی. ئەم ڕێژەیە هاوکۆلێری نیشان دەدات، نەک هۆکارێتی.",
+      "هەنگاوی 5، سیناریۆی گریمانەیی سەبەتە: لە سەبەتەیەکی گریمانەییدا بە بەهای 10000 دۆلار بە 5000 دۆلار زێڕ و 5000 دۆلار زیو، دووبارەکردنەوەی ئەلگۆریتمی 10ی کانوونی یەکەم زیانی 195 دۆلار بۆ زێڕ و 400 دۆلار بۆ زیو، بە کۆی گشتی 595 دۆلار یان 5.95٪ی سەبەتەکە دروست دەکات؛ پشکی زیو لە زیانەکە 67.23٪ە، لەگەڵ ئەوەی کێشەکەی نیوەی سەبەتەکەیە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "پێشبینیکردنی هاوکۆلێری 0.82- بۆ هەر ماوەیەک هەڵەیە؛ هەمان توێژینەوە لە داتای درێژتردا پەیوەندییەکی زۆر لاوازتری دۆزییەوە. کڕینی فەرمی بانکە ناوەندییەکان، کە لە وەرزێکدا نزیکەی 321 تەن مەزەندە کرا، دەتوانێت زێڕ لە پەیوەندییە ئاساییەکەی لەگەڵ سوودی ڕاستەقینە جیا بکاتەوە.",
+      "پێگە توندەکانی سپێکولاتۆرەکان مەترسی گەڕانەوەی خێرایان هەیە: گرووپی Managed Money لە زیودا گەورەترین پێگەی فرۆشتنی پوختی لە شوباتی 2024 وەرگرتووە، لە کاتێکدا لە ماوەی 20 ساڵی ڕابردوودا 90٪ی کاتەکان کڕیاری پوخت بوون. بێتا-ی بەرزی زیو لە شۆکی توندکردنەوەدا، لە گەڕانەوەی ڕژێمیشدا بە هەمان توندی لە ئاراستەی پێچەوانەدا کار دەکات. ئەم بابەتە فێرکارییە، ئامۆژگاری دارایی نییە. ئومێد دەباغچی مکری"
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕژێمی نەختینەییت بە ڕێژەی سیاسەتی نەختینەیی و سوودی ڕاستەقینە پێناسە کرد، نەک بە نرخی کانزاکە؟",
+    "بێتا-ی زیو و پلاتین بەرامبەر بە زێڕت بە جیا لە ڕۆژانی شۆکدا حیساب کرد؟",
+    "ڕێژەی زێڕ بۆ زیو و ڕەوتەکەی تۆمار کرد؟",
+    "ڕاپۆرتی پێگەی CFTCت پشکنی؟",
+    "پشکی هەر کانزایەک لە زیانی سیناریۆکە، نەک تەنها کێشەکەی، هەڵت سەنگاند؟"
+   ],
+   "mistakes": [
+    "لەبەرچاوگرتنی زێڕ، زیو و پلاتین وەک چینێکی دارایی یەکگرتوو.",
+    "چاوەڕوانی گەڕانەوەی یەکلاکەرەوەی ڕێژەی زێڕ بۆ زیو بۆ ناوەندێکی جێگیر.",
+    "پشت بەستن بە تایبەتمەندی پەناگەی ئارامی زێڕ لە ئاسۆی درێژخایەندا؛ ئەم تایبەتمەندییە کورتخایەنە.",
+    "پشتگوێخستنی کڕینی فەرمی بانکە ناوەندییەکان لە شیکاری هەستیاری زێڕ بەرامبەر بە سوودی ڕاستەقینە."
+   ],
+   "terms": [
+    [
+     "Real Yield",
+     "سوودی قەواڵەکان دوای لێدەرکردنی هەڵاوسانی چاوەڕوانکراو؛ پێوەری سەرەکی تێچووی هەلی هەڵگرتنی زێڕ."
+    ],
+    [
+     "Gold/Silver Ratio",
+     "ژمارەی ئۆنسە زیوێک کە لەگەڵ یەک ئۆنسە زێڕدا هاوتایە؛ لە ڕژێمی توندکردنەوەدا بەزۆری بەرز دەبێتەوە."
+    ],
+    [
+     "Regime-Switching Model",
+     "مۆدێلێک کە پارامەترەکانی پرۆسەکە لە چەند دۆخێکی شاراوەی جیاوازدا دەبینێت و لە نێوانیاندا دەگۆڕێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2211,5 +2377,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:33+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:38+00:00"
+  }
  }
 }

@@ -372,6 +372,174 @@
      "حد بالای وزن یا اهرم که مدل در نوسان بسیار پایین از آن عبور نمی‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Volatility Targeting models and dynamic leverage adjustment",
+   "dek": "Learn how the Volatility Targeting model adjusts position size and leverage as volatility changes, what research evidence suggests regarding the Sharpe ratio and tail risk, and how a hypothetical portfolio's weight is recalculated given the sharp decline in VIX over the last month.",
+   "sections": [
+    {
+     "h": "Context: Volatility subsiding after a turbulent month",
+     "t": [
+      "According to the site's data, the VIX index closed at 17.0 on December 21; this index has changed by -30.92% in one week and -52.63% in one month. On the same day, the S&P 500 closed at 7349.16 points, and its one-week return was 5.22%.",
+      "This calm followed a tense period: the Dow Jones fell 1767 points in the week ending December 12, marking its second-worst week of 2026. According to Wolf Street, margin debt fell by $88 billion, or 6.1%, in November to $1.36 trillion; its peak was $1.50 trillion in June.",
+      "Simultaneously, low-volatility funds such as SPLV, which selects the 100 least volatile stocks of the S&P 500, have regained attention. The primary question for a risk manager is how much and how quickly leverage should be adjusted when volatility is halved."
+     ]
+    },
+    {
+     "h": "Concept: Weight proportional to the inverse of volatility",
+     "t": [
+      "In volatility targeting, the weight of the risky asset in each period is equal to the ratio of the target volatility to the estimated volatility. Harvey et al. state that the scaled return is simply proportional to the inverse of the conditional volatility estimate; throughout their study, they set the target volatility at 10% per annum. If the estimated volatility falls below the target, the weight exceeds 100% and the model takes on leverage.",
+      "Volatility estimation can be backward-looking (standard deviation of recent returns) or forward-looking. According to the Cboe methodology, VIX measures the 30-day expected volatility of the S&P 500 and is derived from option prices; therefore, it reacts faster, but it also incorporates the variance risk premium.",
+      "“Volatility in itself is not danger; the danger is the day you are forced to decide right at the lowest point of the swing.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Sharpe ratio, tail risk, and the cost of leverage",
+     "t": [
+      "Moreira and Muir demonstrated that portfolios that take less risk during high volatility generate larger alphas and higher Sharpe ratios for factors, because changes in volatility are not compensated by proportional changes in expected returns.",
+      "Harvey et al. found that volatility scaling for risky assets (equities and credit) increases the Sharpe ratio from 0.40 to between 0.48 and 0.51, representing an improvement of 20% to 27.5%, and consistently reduces the probability of extreme negative returns.",
+      "Asness, Frazzini, and Pedersen argue that lower-risk assets have higher risk-adjusted returns and that exploiting this requires leverage. Cheng and Madhavan show the other side of the coin: a fund with double leverage reaches $96 after a 10% drop and a 10% rise in the index, while the index itself is at 99; high volatility erodes the value of levered positions with daily rebalancing."
+     ]
+    },
+    {
+     "h": "Analytical framework: Five decisions in model design",
+     "t": [
+      "Target volatility: Choose a level commensurate with loss tolerance; the research by Harvey et al. used 10% per annum.",
+      "Volatility estimator: Combining short-term realized volatility and implied volatility reduces estimation lag.",
+      "Leverage cap: Limit the weight to a hypothetical ceiling, e.g., 1.5x, so that leverage does not become infinite during very low volatility.",
+      "Tolerance band: Trade only when the target weight deviates from the current weight by more than a fixed threshold to reduce turnover and costs.",
+      "Financing cost: The levered portion of the portfolio incurs interest costs and reduces net returns."
+     ]
+    },
+    {
+     "h": "Example based on today's data: Hypothetical portfolio weight on two dates",
+     "t": [
+      "Step 1, today's weight: With a target volatility of 10% and VIX at 17.0 as the volatility estimate, the equity weight is 58.82%. For a hypothetical $100,000 account, the S&P 500 position becomes $58,820.",
+      "Step 2, VIX level one month ago: With a change of -52.63%, the VIX at that time was approximately 35.89; the model's weight at that time was 27.86% and the position was $27,860.",
+      "Step 3, mechanical flow: The model must add $30,960 to the position solely due to the decline in volatility; this means the position has increased 2.11 times, without any new view on returns.",
+      "Step 4, leverage threshold: If the estimated volatility reaches a hypothetical 8%, the weight becomes 125% and the portfolio takes on 1.25x leverage; this is still below the hypothetical 150% cap."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Volatility estimation is always lagging the market: A sudden price jump occurs before the weight reduction, and a portfolio that has taken leverage during low volatility takes the full brunt of the first hit. The $88 billion drop in margin debt in one month is an example of simultaneous forced selling.",
+      "When large amounts of capital are managed with a similar rule, simultaneous weight reductions exacerbate selling. Also, evidence of Sharpe improvement is stronger for equities and credit and should not be generalized to all assets without testing.",
+      "Include transaction costs, leverage financing costs, and erosion from frequent rebalancing in backtesting before execution. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Determine target volatility before starting and based on drawdown tolerance.",
+    "Document the volatility estimator and its time window.",
+    "Set a cap for leverage and a tolerance band for trading.",
+    "Deduct the financing cost of the levered portion from net returns.",
+    "Test model behavior separately during sudden volatility spikes."
+   ],
+   "mistakes": [
+    "Taking uncapped leverage during very calm periods.",
+    "Equating implied volatility with future realized volatility.",
+    "Daily rebalancing without a tolerance band and the accumulation of transaction costs.",
+    "Generalizing equity results to all asset classes without testing."
+   ],
+   "terms": [
+    [
+     "Volatility Targeting",
+     "A rule that adjusts the weight of a risky asset equal to the ratio of target volatility to estimated volatility."
+    ],
+    [
+     "Volatility Drag",
+     "The erosion of the value of levered positions with frequent rebalancing due to volatility, even when the mean return is zero."
+    ],
+    [
+     "Leverage Cap",
+     "The upper limit of weight or leverage that the model does not exceed during very low volatility."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلەکانی Volatility Targeting و ڕێکخستنی پویا بۆ قەرز (Leverage)",
+   "dek": "فێربن کە چۆن مۆدێلی ئامانجگرتنی نوسان (Volatility Targeting) قەبارەی پۆزیسیۆن و قەرز ڕێکدەخات لەگەڵ گۆڕانی نوساندا، بەڵگە توێژینەوەییەکان سەبارەت بە ڕێژەی شارپ و زنجیرەی زیانەکان چی دەڵێن، و لەگەڵ دابەزینی توندی VIX لە مانگی ڕابردوودا، کێشی پۆرتفۆلیۆیەکی گریمانەیی چۆن دووبارە حیساب دەکرێتەوە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: هێوربوونەوەی نوسان دوای مانگێکی پڕ لە ئاڵۆزی",
+     "t": [
+      "بەپێی داتای ماڵپەڕەکە، پێنوێنی VIX لە ٢١ی کانوونی یەکەم لەسەر ١٧.٠ داخرا؛ ئەم پێنوێنە لە یەک هەفتەدا -٣٠.٩٢٪ و لە یەک مانگدا -٥٢.٦٣٪ گۆڕاوە. لە هەمان ڕۆژدا S&P 500 لەسەر ٧٣٤٩.١٦ یەکە داخرا و قازانجی هەفتانەکەی ٥.٢٢٪ بوو.",
+      "ئەم ئارامییە دوای قۆناغێکی پڕ لە ئاڵۆزی هات: داوجۆنز لە هەفتەی کۆتایی ١٢ی کانوونی یەکەم ١٧٦٧ یەکە دابەزی و دووەم خراپترین هەفتەی ٢٠٢٦ی تۆمار کرد. بەپێی ڕاپۆرتی Wolf Street قەرزی مارجین لە تشرینی دووەم ٨٨ ملیار دۆلار، واتە ٦.١٪، دابەزی و گەیشتە ١.٣٦ تریلیۆن دۆلار؛ لوتکەکەی لە حوزەیراندا ١.٥٠ تریلیۆن دۆلار بوو.",
+      "هاوکات سندوقەکانی نوسان-کەم وەک SPLV، کە ١٠٠ پشکە کەم-نوسانەکەی S&P 500 هەڵدەبژێرێت، دووبارە بوونەتە جێگەی سەرنج. پرسیاری سەرەکی بۆ بەڕێوەبەری مەترسی ئەوەیە کە کاتێک نوسان نیوە دەبێتەوە، قەرز دەبێت چەند و بە چ خێراییەک بگۆڕدرێت."
+     ]
+    },
+    {
+     "h": "چەمک: کێشی گونجاو لەگەڵ پێچەوانەی نوسان",
+     "t": [
+      "لە ئامانجگرتنی نوساندا، کێشی دارایی پڕمەترسی لە هەر خولێکدا یەکسانە بە ڕێژەی نوسانی ئامانج بەسەر نوسانی مەزەندەکراو. Harvey و هاوکارانی ئەمە بەو شێوەیە دەردەبڕن کە قازانجی پێوانەکراو بە سادەیی لەگەڵ پێچەوانەی مەزەندەی مەرجدار بۆ نوسان دەگونجێت؛ ئەوان لە تەواوی توێژینەوەکەدا نوسانی ئامانجیان ١٠٪ی ساڵانە دانا. ئەگەر نوسانی مەزەندەکراو لە ئامانج کەمتر بێت، کێشەکە لە ١٠٠٪ بەرزتر دەبێتەوە و مۆدێلەکە قەرز وەردەگرێت.",
+      "مەزەندەی نوسان دەکرێت ڕابردووبین (لادانی پێوانەیی قازانجەکانی ڕابردوو) یان داهاتووبین بێت. VIX بەپێی ڕێکارەکانی Cboe نوسانی چاوەڕوانکراوی ٣٠ ڕۆژەی S&P 500 دەپێوێت و لە نرخی بژاردەکان (Options) دەردەهێنرێت؛ بۆیە خێراتر کاردانەوەی دەبێت، بەڵام قەرەبووی مەترسی واریانسیشی تێدایە.",
+      "«هەڵبەزودابەز بە خۆی مەترسی نییە؛ مەترسی ئەو ڕۆژەیە کە ناچار بیت ڕێک لە نزمترین خاڵی هەڵبەزودابەزدا بڕیار بدەیت.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: ڕێژەی شارپ، زنجیرەی زیانەکان و تێچووی قەرز",
+     "t": [
+      "Moreira و Muir نیشانیاندا ئەو پۆرتفۆلیۆیانەی لە نوسانی بەرزدا مەترسی کەمتر وەردەگرن، ئەلفای گەورە و ڕێژەی شارپی بەرزتر بۆ فاکتەرەکان دروست دەکەن، چونکە گۆڕانکارییەکانی نوسان بە گۆڕانکاری گونجاو لە قازانجی چاوەڕوانکراودا قەرەبوو ناکرێتەوە.",
+      "Harvey و هاوکارانی بۆیان دەرکەوت کە پێوانەکردن بە نوسان بۆ داراییە پڕمەترسییەکان (پشک و قەرز) ڕێژەی شارپ لە ٠.٤٠ بۆ ٠.٤٨ تا ٠.٥١ بەرز دەکاتەوە، واتە باشتربوونێک لە نێوان ٢٠ تا ٢٧.٥٪، و ئەگەری قازانجە زۆر نەرێنییەکان بە شێوەیەکی بەردەوام کەم دەکاتەوە.",
+      "Asness، Frazzini و Pedersen جەخت دەکەنەوە کە داراییە کەم-مەترسییەکان قازانجی ڕێکخراو بەپێی مەترسی بەرزتریان هەیە و سوودوەرگرتن لێی پێویستی بە قەرزە. لایەنەکەی تری دراوەکە Cheng و Madhavan نیشانی دەدەن: سندوقێک بە قەرزی دوو هێندە دوای دابەزینی ١٠٪ و گەشەی ١٠٪ی پێنوێنەکە دەگاتە ٩٦ دۆلار، لە کاتێکدا خودی پێنوێنەکە ٩٩یە؛ نوسانی بەرز بەهای پۆزیسیۆنە قەرزدارەکان بە ڕێکخستنەوەی ڕۆژانە دەخورێنێت."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێنج بڕیار لە دیزاینی مۆدێلدا",
+     "t": [
+      "نوسانی ئامانج: ئاستێک بگونجێنن لەگەڵ توانای بەرگەگرتنی زیان؛ توێژینەوەی Harvey و هاوکارانی ١٠٪ی ساڵانەی بەکارهێناوە.",
+      "مەزەندەکاری نوسان: تێکەڵکردنی نوسانی بەدیهاتووی کورتخایەن و نوسانی ناڕاستەوخۆ، دواکەوتنی مەزەندە کەم دەکاتەوە.",
+      "سقفی قەرز: کێشەکە بە سقفی گریمانەیی، بۆ نموونە ١.٥ هێندە، سنووردار بکەن بۆ ئەوەی لە نوسانی زۆر نزمدا قەرز بێ سنوور نەبێت.",
+      "باندی بەرگەگرتن: تەنها کاتێک مامەڵە بکەن کە کێشی ئامانج لە کێشی ئێستا زیاتر لە ئاستێکی دیاریکراو دوور کەوتەوە بۆ ئەوەی سووڕانەوە و تێچوو کەم بێت.",
+      "تێچووی دابینکردنی دارایی: بەشی قەرزداری پۆرتفۆلیۆ تێچووی سووی هەیە و قازانجی پوخت کەم دەکاتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: کێشی پۆرتفۆلیۆی گریمانەیی لە دوو ڕێکەوتدا",
+     "t": [
+      "هەنگاوی ١، کێشی ئەمڕۆ: بە نوسانی ئامانجی ١٠٪ و VIX یەکسان بە ١٧.٠ وەک مەزەندەی نوسان، کێشی پشکەکان ٥٨.٨٢٪یە. بۆ حیسابێکی گریمانەیی ١٠٠٠٠٠ دۆلاری، پۆزیسیۆنی S&P 500 یەکسانە بە ٥٨٨٢٠ دۆلار.",
+      "هەنگاوی ٢، ئاستی VIX مانگێک لەمەوبەر: بە گۆڕانی -٥٢.٦٣٪، VIX لەو کاتەدا نزیکەی ٣٥.٨٩ بووە؛ کێشی مۆدێلەکە لەو کاتەدا ٢٧.٨٦٪ و پۆزیسیۆنەکە ٢٧٨٦٠ دۆلار بووە.",
+      "هەنگاوی ٣، ڕەوتی میکانیکی: مۆدێلەکە تەنها بەهۆی دابەزینی نوسانەوە دەبێت ٣٠٩٦٠ دۆلار بۆ پۆزیسیۆنەکە زیاد بکات؛ واتە پۆزیسیۆنەکە ٢.١١ هێندە بووە، بەبێ هیچ تێڕوانینێکی نوێ سەبارەت بە قازانج.",
+      "هەنگاوی ٤، ئاستی قەرز: ئەگەر نوسانی مەزەندەکراو بگاتە ٨٪ی گریمانەیی، کێشەکە دەبێتە ١٢٥٪ و پۆرتفۆلیۆکە ١.٢٥ هێندە قەرز وەردەگرێت؛ ئەمە هێشتا لە خوار سقفی گریمانەیی ١٥٠٪دایە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان دوور بکەویتەوە",
+     "t": [
+      "مەزەندەی نوسان هەمیشە لە بازاڕ دواکەوتووترە: بازدانی لەناکاوی نرخ پێش کەمکردنەوەی کێش ڕوودەدات و پۆرتفۆلیۆیەک کە لە نوسانی نزمدا قەرزی وەرگرتووە، یەکەم گورز بە تەواوی دەخوات. دابەزینی ٨٨ ملیار دۆلاری قەرزی مارجین لە یەک مانگدا نموونەیەکی فرۆشتنی ناچاری هاوکاتە.",
+      "کاتێک سەرمایەیەکی زۆر بە یاسای هاوشێوە بەڕێوە دەبرێت، کەمکردنەوەی هاوکاتی کێشەکان فرۆشتنەکە توندتر دەکات. هەروەها بەڵگەکانی باشتربوونی شارپ بۆ پشک و قەرز بەهێزترە و نابێت بەبێ تاقیکردنەوە بۆ هەموو داراییەکان گشتگیر بکرێت.",
+      "تێچووی مامەڵە، تێچووی دابینکردنی دارایی قەرز و داخورانی بەرهەم لە ڕێکخستنەوەی بەردەوام پێش جێبەجێکردن لە تاقیکردنەوەی ڕابردووبیندا لەبەرچاو بگرن. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "نوسانی ئامانج پێش دەستپێکردن و لەسەر بنەمای توانای بەرگەگرتنی دابەزینی سەرمایە دیاری بکەن.",
+    "مەزەندەکاری نوسان و پەنجەرەی کاتییەکەی بەڵگەنامە بکەن.",
+    "بۆ قەرز سقف و بۆ مامەڵە باندی بەرگەگرتن دابنێن.",
+    "تێچووی دابینکردنی دارایی بەشی قەرزداری لە قازانجی پوخت کەم بکەنەوە.",
+    "ڕەفتاری مۆدێلەکە لە بازدانە لەناکاوەکانی نوساندا بە جیا تاقی بکەنەوە."
+   ],
+   "mistakes": [
+    "قەرزوەرگرتنی بێ سقف لە قۆناغە زۆر ئارامەکاندا.",
+    "یەکخستنی نوسانی ناڕاستەوخۆ لەگەڵ نوسانی بەدیهاتووی داهاتوو.",
+    "ڕێکخستنەوەی ڕۆژانە بەبێ باندی بەرگەگرتن و کەڵەکەبوونی تێچووی مامەڵە.",
+    "گشتگیرکردنی ئەنجامەکانی پشک بۆ هەموو پۆلەکانی دارایی بەبێ تاقیکردنەوە."
+   ],
+   "terms": [
+    [
+     "Volatility Targeting",
+     "یاسایەک کە کێشی دارایی پڕمەترسی یەکسان بە ڕێژەی نوسانی ئامانج بەسەر نوسانی مەزەندەکراو ڕێکدەخات."
+    ],
+    [
+     "Volatility Drag",
+     "داخورانی بەهای پۆزیسیۆنە قەرزدارەکان بە ڕێکخستنەوەی بەردەوام بەهۆی نوسانەوە، تەنانەت کاتێک قازانجی ناوەندی سفرە."
+    ],
+    [
+     "Leverage Cap",
+     "ئاستی سەرەوەی کێش یان قەرز کە مۆدێلەکە لە نوسانی زۆر نزمدا تێپەڕی ناکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1563,5 +1731,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:11:24+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:11:29+00:00"
+  }
  }
 }

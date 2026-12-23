@@ -345,6 +345,176 @@
      "تفاوت نرخ سوآپ و بازده اوراق خزانهٔ هم‌سررسید که از عرضهٔ اوراق و ترازنامهٔ معامله‌گران اثر می‌پذیرد."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the impact of quantitative purchases on spread compression and Term Premium",
+   "dek": "An educational guide to quantifying the impact of central bank asset purchases on the Term Premium and spread compression: from the coefficients of research by the Federal Reserve, the Bank of England, and the Eurozone to a step-by-step estimation of the impact of reserve management purchases resumed by the Federal Reserve in December 2026.",
+   "sections": [
+    {
+     "h": "Context: Rate hikes concurrent with the return of Treasury purchases",
+     "t": [
+      "On December 9, 2026, the Federal Reserve raised the target range for the federal funds rate to 4.00 to 4.25 percent, but two days later, the Federal Reserve Bank of New York announced it would resume Reserve Management Purchases following a pause that began in mid-August: approximately 10 billion USD in short-term Treasury bills between December 14 and January 14, along with 12.4 billion USD in reinvestment purchases. The Federal Reserve's total assets stand at 6.7 trillion USD and could grow by 100 to 200 billion USD.",
+      "The 10-year Treasury yield rose 6 basis points in the week ending December 18, closing at 4.98 percent, and reached 5.02 percent on December 21. The dollar index also stood at 106.16, having risen 7.85 percent over one year. The simultaneity of rate tightening and balance sheet expansion raises the question: which part of the yield does asset purchasing move exactly, and by how much?"
+     ]
+    },
+    {
+     "h": "Concept: Term Premium, asset purchase channels, and spread compression",
+     "t": [
+      "Long-term bond yields are decomposed into two components: the average of expected short-term rates over the life of the bond, and the Term Premium, which is the compensation for the risk of holding long-term bonds instead of rolling over short-term bonds. The Term Premium is not directly observable and is estimated using term structure models, such as the Kim-Wright three-factor model.",
+      "Central bank asset purchases (QE) affect the market through several channels. The Portfolio Balance channel reduces the Term Premium by removing duration from investors' hands. The signaling channel lowers the expected path of rates. The scarcity channel compresses the yields of specific bonds. And portfolio rebalancing also reduces the spreads of non-purchased assets, such as corporate bonds. A key quantitative point is that the effect of the portfolio balance channel is proportional to the duration removed, not the nominal purchase amount.",
+      "“Long-term bond yields are not just a guess about future rates; they are the wage the market demands for enduring the uncertainty of distant years.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Coefficients of the impact of asset purchases on yields and the Term Premium",
+     "t": [
+      "Gagnon et al., in their review of the Federal Reserve's large-scale purchases, found \"economically meaningful and persistent\" declines in long-term rates, including in bonds not included in the purchase program, and showed that these declines were primarily driven by a reduction in risk premiums, including the Term Premium, rather than a reduction in future rate expectations. The 1.725 trillion USD purchase from December 2008 to March 2010 reduced the 10-year Term Premium by between 38 and 82 basis points.",
+      "Joyce et al. estimated that the Bank of England's 200 billion GBP purchase lowered medium- and long-term government bond yields by about 100 basis points. Koijen et al., using bond-level data from the Eurozone, showed that QE from 2015 to 2017 reduced government bond yields by an average of 65 basis points, with a range of 38 to 83 basis points across countries, and that most purchases were supplied by investors outside the region.",
+      "In the opposite direction, research on Quantitative Tightening (QT) shows that the announcement of QT raises government bond yields and steepens the curve, and that active QT has a larger effect than passive QT, especially on long maturities. D'Amico et al. also showed that after the financial crisis, changes in the dealer balance sheet regime and Treasury supply led to negative swap spreads; meaning spreads are not just a function of credit risk, but are also shaped by bond supply and balance sheet capacity."
+     ]
+    },
+    {
+     "h": "Analytical framework: Quantifying the impact of a purchase program",
+     "t": [
+      "Step 1, distinguishing the type of purchase: Purchasing long-term bonds (classic QE) removes significant duration from the market; purchasing short-term bills for reserve management removes almost no duration and is aimed at money market liquidity.",
+      "Step 2, reference coefficient: The effect of each unit of purchase is extracted from event studies (such as 38 to 82 basis points for 1.725 trillion USD) and normalized per 100 billion USD.",
+      "Step 3, duration adjustment: The reference coefficient is multiplied by the ratio of the new program's duration to the reference program's duration; for short-term bills, this ratio is very small.",
+      "Step 4, conversion to price: The estimated effect on yield is multiplied by the bond's duration to obtain the price effect and compared with the models' Term Premium estimate."
+     ]
+    },
+    {
+     "h": "Example using today's data: The potential impact of reserve management purchases",
+     "t": [
+      "Yield decomposition: On December 2, 2025, the 4.17 percent 10-year yield was divided into 3.02 percent expected rate and 1.15 percentage points of Term Premium. The Federal Reserve's Kim-Wright series shows the 10-year Term Premium on December 4, 2026, at 0.9048 percent; if we compare this with the 5.02 percent yield of December 21, the Term Premium is about 18.0 percent of the yield (with the caveat that the dates are not identical).",
+      "Reference coefficient: 38 to 82 basis points for 1,725 billion USD is 2.20 to 4.75 basis points per 100 billion USD. If the 100 to 200 billion USD balance sheet growth had the same duration as classic QE, its effect would be between 2.20 and 9.51 basis points.",
+      "Duration adjustment: If the duration of the purchased short-term bills is assumed to be one-tenth of the reference QE portfolio duration, the ceiling of the effect drops to about 0.95 basis points; meaning it is practically lost in daily volatility. With the approximation of a \"4 percent price drop per 0.5 percentage point yield increase,\" the duration is about 8, and the 0.95 basis point price effect for such bonds would be about 0.08 percent.",
+      "Intensity comparison: The pace of 10 billion USD per month is 25 percent of the 40 billion USD monthly pace at the start of the program in December 2025. For comparison, the Bank of England coefficient was equivalent to 0.5 basis points per billion GBP of long-term bond purchases."
+     ]
+    },
+    {
+     "h": "Execution risk and mistakes to avoid",
+     "t": [
+      "The Term Premium is a model-based variable; three Federal Reserve system models have estimated the same concept at different dates at about 0.6, 0.9, and 1.3 percentage points. Any quantification must be done with more than one model and with an understanding of the difference in data dates.",
+      "The coefficients of the 2008–2010 period were obtained under zero-rate conditions and a distressed market, and transferring them directly to an environment with a policy rate above 4 percent creates an overestimation. Also, equating short-term bill purchases with classic QE is a common error in news analysis. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Specify the maturity and duration of the purchased assets before estimating the impact.",
+    "Normalize the reference coefficient per 100 billion USD.",
+    "Compare the Term Premium from at least two term structure models.",
+    "Align the dates of data series when comparing.",
+    "Convert the effect on yield to a price effect using duration."
+   ],
+   "mistakes": [
+    "Equating reserve management purchases with classic QE.",
+    "Using the nominal purchase amount instead of the duration removed.",
+    "Generalizing zero-rate period coefficients to tightening periods.",
+    "Treating the Term Premium as an observable and definitive number."
+   ],
+   "terms": [
+    [
+     "Term Premium",
+     "The compensation an investor demands for holding long-term bonds instead of rolling over short-term bonds."
+    ],
+    [
+     "Portfolio Balance Channel",
+     "A channel in which central bank purchasing lowers risk premiums and yields by reducing duration supply."
+    ],
+    [
+     "Reserve Management Purchases",
+     "Purchasing short-term Treasury bills to maintain sufficient bank reserves, not to stimulate the economy."
+    ],
+    [
+     "Swap Spread",
+     "The difference between the swap rate and the yield of Treasury bonds of the same maturity, which is influenced by bond supply and dealer balance sheets."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمکردنەوەی کاریگەریی کڕینەکان لەسەر پەستانی سپریدەکان و Term Premium",
+   "dek": "فێرکاریی کەمکردنەوەی کاریگەریی کڕینی دارایی لەلایەن بانکی ناوەندییەوە لەسەر قەرەبووی کاتی (Term Premium) و پەستانی سپریدەکان: لە کۆفیسیێنتەکانی توێژینەوەکانی فیدراڵ ڕیزێرف، بانکی ئینگلاند و ناوچەی یۆرۆوە تا خەمڵاندنی قۆناغ بە قۆناغی کاریگەریی کڕینەکانی بەڕێوەبردنی یەدەگ کە فیدراڵ ڕیزێرف لە کانوونی یەکەمی 2026 دەستی پێکردەوە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بەرزبوونەوەی ڕێژەی سوود هاوکات لەگەڵ گەڕانەوەی کڕینی ئۆراقی خەزێنە",
+     "t": [
+      "فیدراڵ ڕیزێرف لە 9ی کانوونی یەکەمی 2026 مەودای ئامانجی ڕێژەی سوودی فیدراڵیی بۆ 4.00 تا 4.25 لەسەد بەرزکردەوە، بەڵام دوو ڕۆژ دواتر فیدراڵ ڕیزێرفی نیویۆرک ڕایگەیاند کە کڕینەکانی بەڕێوەبردنی یەدەگ (Reserve Management Purchases) دوای وەستانێک کە لە ناوەڕاستی ئابەوە دەستی پێکردبوو، دەست پێدەکاتەوە: نزیکەی 10 ملیار دۆلار سەنەدی خەزێنەی کورتخایەن لە نێوان 14ی کانوونی یەکەم و 14ی کانوونی دووەم، لەگەڵ 12.4 ملیار دۆلار کڕینی جێگرەوەی ماوە بەسەرچووەکان. کۆی داراییەکانی فیدراڵ ڕیزێرف 6.7 تریلیۆن دۆلارە و دەکرێت 100 تا 200 ملیار دۆلار گەشە بکات.",
+      "قازانجی ئۆراقی دە ساڵەی خەزێنە لە هەفتەی کۆتایی 18ی کانوونی یەکەم 6 خاڵی بنەڕەتی بەرز بووەوە و لە 4.98 لەسەد داخرا و لە 21ی کانوونی یەکەم گەیشتە 5.02 لەسەد. شاخصی دۆلاریش لە 106.16 وەستا و لە ماوەی ساڵێکدا 7.85 لەسەد گەشەی کردووە. هاوکاتبوونی توندکردنەوەی ڕێژەی سوود و فراوانکردنی ترازنامە ئەم پرسیارە دروست دەکات: کڕینی دارایی بە وردی کام بەشی قازانج دەگۆڕێت و بە چ ئەندازەیەک؟"
+     ]
+    },
+    {
+     "h": "چەمک: قەرەبووی کاتی، کەناڵەکانی کڕینی دارایی و پەستانی سپرید",
+     "t": [
+      "قازانجی ئۆراقی درێژخایەن بۆ دوو بەش دابەش دەبێت: تێکڕای ڕێژەی سوودی کورتخایەنی چاوەڕوانکراو لە ماوەی تەمەنی ئۆراقەکە، و قەرەبووی کاتی (Term Premium) کە قەرەبووی مەترسیی هەڵگرتنی ئۆراقی درێژخایەنە لە جیاتی گۆڕینی ئۆراقی کورتخایەن. قەرەبووی کاتی ڕاستەوخۆ نابینرێت و بە مۆدێلەکانی پێکهاتەی کاتی، وەک مۆدێلی سێ فاکتەری کیم و ڕایت، دەخەمڵێنرێت.",
+      "کڕینی دارایی بانکی ناوەندی (QE) لە چەند کەناڵێکەوە کاریگەری دادەنێت. کەناڵی هاوسەنگیی سەبەتە (Portfolio Balance) بە دەرکردنی ماوە (Duration) لە دەستی وەبەرهێنەران، قەرەبووی کاتی کەم دەکاتەوە. کەناڵی ئاماژەدان، ڕێڕەوی چاوەڕوانکراوی ڕێژەی سوود دادەبەزێنێت. کەناڵی دەگمەنی، قازانجی ئۆراقی تایبەت پەست دەکات. و هاوسەنگکردنەوەی سەبەتە، سپریدی داراییە نەکڕدراوەکان، وەک ئۆراقی کۆمپانیاکان، کەم دەکاتەوە. خاڵی گرنگی کەمایەتی ئەوەیە کە کاریگەریی کەناڵی هاوسەنگیی سەبەتە گونجاوە لەگەڵ ماوەی دەرکراو، نەک بڕی ئەسمیی کڕین.",
+      "«سوودی بۆندی درێژخایەن تەنها مەزەندەی ڕێژەکانی داهاتوو نییە؛ کرێیەکە کە بازاڕ بۆ بەرگەگرتنی تەمومژی ساڵە دوورەکان داوای دەکات.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: کۆفیسیێنتەکانی کاریگەریی کڕینی دارایی لەسەر قازانج و قەرەبووی کاتی",
+     "t": [
+      "گانیۆن و هاوکارانی لە لێکۆڵینەوەی کڕینە بەرفراوانەکانی فیدراڵ ڕیزێرفدا دابەزینی «ئابووریی مانادار و بەردەوام»یان لە ڕێژە درێژخایەنەکاندا دۆزییەوە، لەوانە لەو ئۆراقانەی لە بەرنامەی کڕیندا نەبوون، و نیشانیان دا ئەم دابەزینانە بە پلەی یەکەم لە کەمبوونەوەی قەرەبووی مەترسییەکان، لەوانە قەرەبووی کاتی، سەرچاوەی گرتووە نەک لە کەمبوونەوەی چاوەڕوانیی ڕێژەی سوودی داهاتوو. کڕینی 1.725 تریلیۆن دۆلاری کانوونی یەکەمی 2008 تا ئازاری 2010 قەرەبووی کاتیی دە ساڵەی نێوان 38 تا 82 خاڵی بنەڕەتی کەم کردەوە.",
+      "جۆیس و هاوکارانی خەمڵاندیان کڕینی 200 ملیار پاوەندیی بانکی ئینگلاند قازانجی ئۆراقی دەوڵەتیی مامناوەند و درێژخایەنی نزیکەی 100 خاڵی بنەڕەتی دابەزاند. کویجن و هاوکارانی بە داتاکانی ئاستی ئۆراقی ناوچەی یۆرۆ نیشانیان دا QE لە 2015 تا 2017 قازانجی ئۆراقی دەوڵەتیی بە تێکڕا 65 خاڵی بنەڕەتی کەم کردەوە، بە مەودای 38 تا 83 خاڵی بنەڕەتی لە نێوان وڵاتاندا، و زۆربەی کڕینەکانی وەبەرهێنەرانی دەرەوەی ناوچەکە دابینیان کرد.",
+      "لە ئاراستەی پێچەوانەدا، توێژینەوەی توندکردنەوەی کەمایەتی (QT) نیشان دەدات ڕاگەیاندنی QT قازانجی ئۆراقی دەوڵەتی بەرز دەکاتەوە و چەماوەکە لێژتر دەکات و QTی چالاک کاریگەرییەکی گەورەتری لە QTی ناچالاک، بەتایبەت لەسەر ماوە بەسەرچوونە درێژەکان، هەیە. دوو و هاوکارانیش نیشانیان دا دوای قەیرانی دارایی، گۆڕانی ڕژێمی ترازنامەی مامەڵەکاران و خستنەڕووی ئۆراقی خەزێنە بووە هۆی سپریدی سووپی نەرێنی؛ واتە سپریدەکان تەنیا سەر بە مەترسیی قەرز نین و خستنەڕووی ئۆراق و توانای ترازنامەش ئەوان دروست دەکەن."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: کەمکردنەوەی کاریگەریی بەرنامەیەکی کڕین",
+     "t": [
+      "هەنگاوی یەکەم، جیاکردنەوەی جۆری کڕین: کڕینی ئۆراقی درێژخایەن (QEی کلاسیک) ماوەیەکی زۆر لە بازاڕ دەردەکات؛ کڕینی سەنەدی کورتخایەن بۆ بەڕێوەبردنی یەدەگ نزیکەی هیچ ماوەیەک دەرناکات و ئامانجەکەی نەختینەیی بازاڕی پارەیە.",
+      "هەنگاوی دووەم، کۆفیسیێنتی ڕێنمایی: کاریگەریی هەر یەکە کڕین لە توێژینەوە ڕووداوەییەکان (وەک 38 تا 82 خاڵی بنەڕەتی بۆ 1.725 تریلیۆن دۆلار) دەرهێنراوە و بەپێی هەر 100 ملیار دۆلار نۆرمال دەکرێت.",
+      "هەنگاوی سێیەم، ڕێکخستنی ماوە: کۆفیسیێنتی ڕێنمایی لە ڕێژەی ماوەی بەرنامەی نوێ بۆ ماوەی بەرنامەی ڕێنمایی لێک دەدرێت؛ بۆ سەنەدی کورتخایەن ئەم ڕێژەیە زۆر بچووکە.",
+      "هەنگاوی چوارەم، گۆڕین بۆ نرخ: کاریگەریی خەمڵێنراو لەسەر قازانج لە ماوەی ئۆراق لێک دەدرێت تا کاریگەریی نرخی بەدەست بێت و لەگەڵ خەمڵاندنی قەرەبووی کاتیی مۆدێلەکان بەراورد بکرێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: کاریگەریی ئەگەریی کڕینەکانی بەڕێوەبردنی یەدەگ",
+     "t": [
+      "شیکردنەوەی قازانج: لە 2ی کانوونی یەکەمی 2025 قازانجی دە ساڵەی 4.17 لەسەد بۆ 3.02 لەسەد ڕێژەی چاوەڕوانکراو و 1.15 خاڵی سەدی قەرەبووی کاتی دابەش کرابوو. زنجیرەی کیم-ڕایتی فیدراڵ ڕیزێرف قەرەبووی کاتیی دە ساڵە لە 4ی کانوونی یەکەمی 2026 یەکسان بە 0.9048 لەسەد نیشان دەدات؛ ئەگەر ئەو لەگەڵ قازانجی 5.02 لەسەدی 21ی کانوونی یەکەم بەراورد بکەین، قەرەبووی کاتی نزیکەی 18.0 لەسەدی قازانجە (بەو ئاگادارییەی کە ڕێکەوتەکان یەک نین).",
+      "کۆفیسیێنتی ڕێنمایی: 38 تا 82 خاڵی بنەڕەتی بۆ 1,725 ملیار دۆلار، بەپێی هەر 100 ملیار دۆلار 2.20 تا 4.75 خاڵی بنەڕەتییە. ئەگەر گەشەی 100 تا 200 ملیار دۆلاری ترازنامە هەمان ماوەی QEی کلاسیکی هەبوایە، کاریگەرییەکەی لە نێوان 2.20 و 9.51 خاڵی بنەڕەتی دەبوو.",
+      "ڕێکخستنی ماوە: ئەگەر ماوەی سەنەدە کورتخایەنە کڕدراوەکان بە گریمانە یەک لە دەی ماوەی سەبەتەی QEی ڕێنمایی بێت، سەقفی کاریگەرییەکە بۆ نزیکەی 0.95 خاڵی بنەڕەتی کەم دەبێتەوە؛ واتە بە کردەوە لە گۆڕانی ڕۆژانەدا ون دەبێت. بە نزیککردنەوەی «دابەزینی 4 لەسەدی نرخ بەپێی 0.5 خاڵی سەدی بەرزبوونەوەی قازانج»، ماوە نزیکەی 8ە و کاریگەریی نرخی 0.95 خاڵی بنەڕەتی بۆ ئۆراقێکی وا نزیکەی 0.08 لەسەد دەبێت.",
+      "بەراوردی توندی: خێرایی 10 ملیار دۆلار لە مانگێکدا، 25 لەسەدی خێرایی 40 ملیار دۆلاری مانگانەیە لە سەرەتای بەرنامەکە لە کانوونی یەکەمی 2025. بۆ بەراورد، کۆفیسیێنتی بانکی ئینگلاند یەکسان بە 0.5 خاڵی بنەڕەتی بووە بەپێی هەر ملیار پاوەند کڕینی ئۆراقی درێژخایەن."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵانێک کە دەبێت لێیان بەدوور بین",
+     "t": [
+      "قەرەبووی کاتی گۆڕاوێکی مۆدێل-تەوەرە؛ سێ مۆدێلی سیستەمی فیدراڵ ڕیزێرف هەمان چەمک لە ڕێکەوتی جیاوازدا نزیکەی 0.6، 0.9 و 1.3 خاڵی سەدییان خەمڵاندووە. هەر کەمکردنەوەیەک دەبێت بە زیاتر لە مۆدێلێک و بە تێگەیشتن لە جیاوازیی ڕێکەوتی داتاکان ئەنجام بدرێت.",
+      "کۆفیسیێنتەکانی سەردەمی 2008 تا 2010 لە بارودۆخی ڕێژەی سوودی سفر و بازاڕی ئاڵۆزدا بەدەست هاتوون و گواستنەوەی ڕاستەوخۆیان بۆ ژینگەیەک بە ڕێژەی سوودی سیاسەتی سەرووی 4 لەسەد، خەمڵاندنی زیادە دروست دەکات. هەروەها یەکگرتنی کڕینی سەنەدی کورتخایەن لەگەڵ QEی کلاسیک هەڵەیەکی باوە لە شیکاریی هەواڵدا. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ماوە بەسەرچوون و ماوەی داراییە کڕدراوەکان پێش خەمڵاندنی کاریگەری دیاری بکەن.",
+    "کۆفیسیێنتی ڕێنمایی بەپێی هەر 100 ملیار دۆلار نۆرمال بکەن.",
+    "قەرەبووی کاتی لە لانیکەم دوو مۆدێلی پێکهاتەی کاتی بەراورد بکەن.",
+    "ڕێکەوتی زنجیرە داتاکان لە کاتی بەراوردکردندا هاوتەریب بکەن.",
+    "کاریگەری لەسەر قازانج بە ماوە بۆ کاریگەریی نرخی بگۆڕن."
+   ],
+   "mistakes": [
+    "یەکگرتنی کڕینەکانی بەڕێوەبردنی یەدەگ لەگەڵ QEی کلاسیک.",
+    "بەکارهێنانی بڕی ئەسمیی کڕین لە جیاتی ماوەی دەرکراو.",
+    "گشتاندنی کۆفیسیێنتەکانی سەردەمی ڕێژەی سوودی سفر بۆ سەردەمە توندکردنەوەییەکان.",
+    "تێگەیشتن لە قەرەبووی کاتی وەک ژمارەیەکی بینراو و یەکلاکەرەوە."
+   ],
+   "terms": [
+    [
+     "Term Premium",
+     "قەرەبوویەک کە وەبەرهێنەر بۆ هەڵگرتنی ئۆراقی درێژخایەن لە جیاتی گۆڕینی ئۆراقی کورتخایەن داوای دەکات."
+    ],
+    [
+     "Portfolio Balance Channel",
+     "کەناڵێک کە تێیدا کڕینی بانکی ناوەندی بە کەمکردنەوەی خستنەڕووی ماوە، قەرەبووی مەترسی و قازانج دادەبەزێنێت."
+    ],
+    [
+     "Reserve Management Purchases",
+     "کڕینی سەنەدی خەزێنەی کورتخایەن بۆ پاراستنی یەدەگی پێویستی بانکەکان، نەک بۆ بووژاندنەوەی ئابووری."
+    ],
+    [
+     "Swap Spread",
+     "جیاوازیی ڕێژەی سووپی و قازانجی ئۆراقی خەزێنەی هاوماوە کە لە خستنەڕووی ئۆراق و ترازنامەی مامەڵەکاران کاریگەری وەردەگرێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1569,5 +1739,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:08:36+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:08:43+00:00"
+  }
  }
 }

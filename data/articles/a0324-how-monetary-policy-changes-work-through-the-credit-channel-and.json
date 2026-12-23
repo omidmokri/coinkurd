@@ -440,6 +440,89 @@
      "وامی که سرمایه‌گذاران از کارگزار برای خرید سهام می‌گیرند؛ سنجهٔ اهرم بازار سهام."
     ]
    ]
+  },
+  "en": {
+   "title": "Analyzing the impact of monetary policy changes on the credit and leverage channel",
+   "dek": "Understand how interest rate hikes reach the stock and credit markets through floating-rate loans, corporate balance sheets, and financial intermediary leverage, and quantify this mechanism using margin debt data, high-yield bond spreads, and the December 2026 financial conditions index.",
+   "sections": [
+    {
+     "h": "Context: Higher rates, melting leverage, and widening spreads",
+     "t": [
+      "The Federal Reserve raised the target range by a quarter percentage point on December 9, 2026, and the 10-year Treasury yield was 5.02% on December 21. Simultaneously, FINRA data showed that Margin Debt fell by $88 billion, or 6.1%, in November to $1.36 trillion; the June 2026 peak was $1.50 trillion, 50% higher than a year earlier.",
+      "In the credit market, the CCC-to-BB bond risk premium reached 1150 bp, the highest level in three years, and the total US high-yield bond spread widened by 71 bp since late October to 385; the investment-grade bond spread increased by 15 bp to 101. The 12-month default rate for private credit loans was 5.8% in November.",
+      "However, the Chicago Financial Conditions Index (NFCI) was recorded at −0.433 on December 11; meaning financial conditions are still looser than average. This divergence between contractionary policy and overall financial conditions is precisely where the credit channel analysis becomes meaningful."
+     ]
+    },
+    {
+     "h": "Concept: Three transmission loops, from rates to leverage",
+     "t": [
+      "The Credit Channel posits that monetary policy does not act solely through the cost of capital; it is also transmitted by changing the balance sheet strength of borrowers and the lending capacity of banks. The first loop is the \"floating-rate channel\": most bank loans have floating rates that are mechanically tied to the policy rate, so monetary policy directly affects corporate liquidity and balance sheet strength through existing loans.",
+      "The second loop is the leverage of financial intermediaries: Adrian and Shin showed that mark-to-market leverage is highly pro-cyclical and that Repurchase (Repo) agreements are the primary margin for intermediary balance sheet adjustment. Bruno and Shin identified the adjustment of bank leverage as the \"pivot\" of the monetary transmission mechanism through risk-taking. The third loop is Geanakoplos's \"leverage cycle\": without intervention, leverage becomes too high in booms and too low in busts.",
+      "“Leverage means you have handed part of the decision to the lender, and on a bad day they won't ask whether you still believe in your analysis.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: The effect of existing loans, leverage, and credit market sentiment",
+     "t": [
+      "Ippolito, Ozdagli, and Perez-Orive found that firms reliant on floating-rate bank loans show greater sensitivity in stock prices, cash holdings, inventory, and fixed investment to monetary policy; this effect disappears at the zero lower bound, and the floating-rate channel is at least as important as the bank lending channel through new loans.",
+      "Bruno and Shin found evidence of the spillover of US monetary policy on cross-border bank capital flows: a US monetary policy contractionary shock reduces these flows, and this reduction is accompanied by a strengthening of the dollar. López-Salido, Stein, and Zakrajšek, using US data from 1929 to 2015, showed that hot credit market sentiment in year t-2 is associated with lower economic activity in years t and t+1, and net debt issuance declines in year t."
+     ]
+    },
+    {
+     "h": "Analytical framework: The five-indicator credit channel dashboard",
+     "t": [
+      "Bank loop: Follow the Federal Reserve's SLOOS survey; in the October 2026 edition, C&I lending standards for large and medium-sized firms remained roughly unchanged, but tightened for small firms.",
+      "Bank balance sheet loop: Review the weekly H.8 report for asset composition and cash share.",
+      "Corporate loop: Monitor the CCC-to-BB spread and the private credit default rate as a thermometer for highly leveraged firms.",
+      "Investor loop: Follow the monthly change in margin debt as a measure of stock market leverage.",
+      "Conclusion: Read the overall financial conditions index alongside these four loops; their divergence indicates where the contraction is concentrated."
+     ]
+    },
+    {
+     "h": "Example using current data: From refinancing to forced liquidation",
+     "t": [
+      "Step 1, floating-rate channel and refinancing: Consider a hypothetical firm with $100 million in debt and $15 million in operating profit. At a 2% rate, interest expense is $2 million and interest coverage is 7.5x; if refinancing occurs at a rate near 10%, as Reuters reported, interest becomes $10 million and interest coverage becomes 1.5x.",
+      "Step 2, leverage cycle: Assume a hypothetical intermediary with 100 units of assets and 10 units of equity (10x leverage). A 2% drop in asset value brings equity to 8 units and raises leverage to 12.25x. To return leverage to 10, assets must reach 80; meaning 18 units of forced liquidation, which itself pushes prices lower.",
+      "Step 3, stock market leverage: The decline in margin debt from the $1.50 trillion peak to $1.36 trillion is 9.33%; the two-month decline of $119.3 billion is about 7.95% of the peak, and November's share of that is 73.43%.",
+      "Step 4, credit risk pricing: The high-yield bond spread in late October was 314 bp and the investment-grade spread was 86 bp; the ratio of high-yield to investment-grade spread widening is 4.73. The contraction is mainly concentrated on weaker borrowers.",
+      "Step 5, reflection in stocks: The ratio of the one-month return of the Russell 2000 to the S&P 500 is 0.63; smaller companies that are more dependent on bank loans and whose lending standards have tightened have lagged behind the large-cap index. In bank balance sheets, the share of cash assets to total assets is 11.81%."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The overall financial conditions index may hide contraction concentrated in highly leveraged sectors; a negative NFCI alongside a three-year high in CCC spreads is an example of this mismatch. Also, the effect of the floating-rate channel depends on the debt structure and, according to evidence, disappears at the zero lower bound; so do not carry coefficients from one period to another.",
+      "The refinancing wave is still ahead: Global speculative-grade debt maturities from 2027 to 2028 more than double to $588 billion, and new bonds are priced about 100 bp higher than the replaced debt. Fitch also expects defaults to remain high in 2027. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Did you identify the share of floating-rate debt in the capital structure of the firms under review?",
+    "Did you calculate interest coverage using the likely refinancing rate, not the current rate?",
+    "Are you monitoring the change in margin debt and intermediary leverage?",
+    "Did you examine lending standards for small firms separately from large ones?",
+    "Did you record the divergence between the overall financial conditions index and high-yield spreads?"
+   ],
+   "mistakes": [
+    "Relying on the overall financial conditions index and ignoring stress in the CCC sector.",
+    "Assuming that the effect of rate hikes is transmitted only through new loans.",
+    "Viewing deleveraging as linear; forced liquidation itself pushes prices lower and leverage higher again.",
+    "Interpreting hot credit market sentiment as a sign of future economic health."
+   ],
+   "terms": [
+    [
+     "Floating-Rate Channel",
+     "Direct transmission of the policy rate to the interest expense of existing floating-rate loans."
+    ],
+    [
+     "Procyclical Leverage",
+     "Leverage that rises in booms and falls during price drops through asset sales."
+    ],
+    [
+     "Margin Debt",
+     "Loans that investors take from a broker to buy stocks; a measure of stock market leverage."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2234,5 +2317,12 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:09:34+00:00"
+  }
  }
 }

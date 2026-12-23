@@ -474,6 +474,176 @@
      "نسبت واریانس برآوردگر ساده به واریانس برآوردگر مورد نظر؛ عدد بزرگ‌تر یعنی دادهٔ کمتر برای همان دقت."
     ]
    ]
+  },
+  "en": {
+   "title": "Parkinson and Garman-Klass Estimators vs. Close-to-Close: Measuring Realized Currency Volatility",
+   "dek": "Learn how to measure realized EUR/USD volatility more efficiently than the Close-to-Close method using daily open, high, low, and close prices with the Parkinson and Garman-Klass estimators, and understand the hidden assumptions of each method during central bank decision weeks.",
+   "sections": [
+    {
+     "h": "Context: Euro near annual lows and days when the closing price masked the range",
+     "t": [
+      "The EUR/USD rate closed at 1.069 on December 22; the one-month change is -2.28% and the one-year change is -9.14%. This movement occurred in a week when the European Central Bank raised the deposit rate from 2.50% to 2.75%, meaning the monetary decision and price movement coincided, making volatility estimation of practical importance.",
+      "The Bank of England decision day is a clear example of the limitation of the Close-to-Close method: GBP/USD fell from around 1.2800 to a low near 1.2714 after a 5-to-4 vote to keep the rate at 4.00%, but ended the day about 0.30% higher. The intraday range was at least 0.68%, while the close-to-close return shows only 0.30%; someone looking only at the closing price misses more than half of that day's volatility.",
+      "In the same week, GBP/USD closed at 1.2786 and USD/JPY at 161.684; all three major currency pairs were affected by consecutive monetary decisions, raising the question of which estimator and how many days of data should be used to measure true volatility."
+     ]
+    },
+    {
+     "h": "Concept: Three estimators for one variance",
+     "t": [
+      "The Close-to-Close method takes the daily variance as the average of the squared daily returns (assuming a zero mean) and uses only one number from each day. Parkinson proposed the \"extreme value\" method in 1980: the daily variance is equal to the squared logarithm of the high-to-low ratio divided by 4 ln 2. The coefficient of this formula with the mathematical constant ln 2 becomes 0.3607.",
+      "Garman-Klass incorporates the distance between the close and the open (c) in addition to the high and low. Its exact form is 0.511(h − l)² − 0.019(c(h + l) − 2hl) − 0.383c², and its practical form is 0.5 (h − l)² − (2 ln 2 − 1) c²; the coefficient of the second term is 0.3863. Its logic is simple: the portion of the range spent on a directional move is offset by the negative c² term.",
+      "In major currency pairs where the daily range is usually less than one percent, the logarithm of the high-to-low ratio is approximately equal to the simple ratio of (high minus low) divided by the low; in the example below, this simple ratio is used for calculation clarity."
+     ]
+    },
+    {
+     "h": "Research evidence: 4.9x and 7.4x efficiency and the cost of assumptions",
+     "t": [
+      "Efficiency is the ratio of the variance of the simple estimator to the variance of another estimator. Molnár reports the efficiency of the simple estimator as 1, Parkinson as 4.9, Garman-Klass as 7.4, and Meilijson as 7.7. Meilijson also confirms the 7.4 efficiency for Garman-Klass and introduces an estimator with an efficiency of 7.7322, showing that the theoretical Cramér–Rao bound is 8.471. In practical terms, five days of data with Parkinson contains as much information as 24.5 days, and with Garman-Klass as much as 37 days of Close-to-Close data.",
+      "Brandt and Diebold extended this logic to covariance and correlation, showing that the range-based estimator is highly efficient and at the same time robust against market microstructure noise, i.e., the bid-ask bounce and asynchronous trading; an advantage that is important for multi-source currency data.",
+      "This efficiency comes at a cost: range estimators rely on Brownian motion without drift and continuous trading. Molnár specifies that if range estimators are not adjusted for opening jumps, they underestimate true volatility."
+     ]
+    },
+    {
+     "h": "Analytical framework: From OHLC table to annual volatility",
+     "t": [
+      "Step 1: Choose a source that provides the open, high, low, and close for a full trading day with a fixed reference hour; the daily reference rate, which is only one number, is not enough for Parkinson and Garman-Klass.",
+      "Step 2: Create three quantities for each day: close-to-close return, range ratio (high to low), and the distance of the close from the open; express all three as percentages so that the squares are comparable.",
+      "Step 3: Calculate the daily variance of each estimator and take the average over the time window; then, using the convention of 252 trading days per year, annualize the variance and report its square root as the annual volatility.",
+      "Step 4: Read the three numbers side by side. If Close-to-Close is significantly higher than the two range estimators, either there is a price jump/gap or the sample is so small that estimation noise has dominated; if Garman-Klass is below Parkinson, there have been more trending days with closes near the high or low.",
+      "After central bank decisions where the volatility regime changes, a short window with a more efficient estimator provides a more up-to-date picture than a long Close-to-Close window that carries data from the previous regime."
+     ]
+    },
+    {
+     "h": "Example on today's data: Five days of EUR/USD from December 16 to 22",
+     "t": [
+      "Market data (open, high, low, close): December 16 1.0762, 1.0766, 1.0663, 1.0667; December 17 1.0667, 1.0732, 1.0667, 1.0725; December 18 1.0725, 1.0746, 1.0664, 1.0667; December 21 1.0673, 1.0718, 1.0669, 1.0699; December 22 1.0699, 1.0719, 1.0675, 1.0700. The December 15 close was 1.0762.",
+      "Close-to-Close: Daily returns are -0.8827, 0.5437, -0.5408, 0.3000, and 0.0093 percent, respectively. The mean of the squares is 0.2915 (squared percent) and the annual volatility is 8.57%.",
+      "Parkinson: Range ratios are 0.9660, 0.6094, 0.7689, 0.4593, and 0.4122 percent; the sum of squares is 2.2766 and the average daily variance with the 0.3607 coefficient is 0.1642, which gives an annual volatility of 6.43%.",
+      "Garman-Klass: The distance of the close from the open in the first three days is equal to the daily return, because the open was the same as the previous day's close; for December 21 and 22, this distance is 0.2436 and 0.0093 percent. The sum of c squares is 1.4267, the daily variance is 0.1174, and the annual volatility is 5.44%.",
+      "Interpretation: The Close-to-Close variance is about 2.48 times that of Garman-Klass. Two factors explain this gap. First, December 16 and 18 were trending days and closed near the low, so the c² term in Garman-Klass reduced a large share of the range. Second, with five observations, the Close-to-Close sampling error is large. The December 21 open was also 0.0562% higher than the Friday close; this weekend gap is not seen in either of the two range estimators."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Keep the data source consistent: For December 22, the ECB reference rate is 1.0690, while the market close in the same table is recorded as 1.0700; mixing the open of one source with the close of another artificially inflates or deflates c and the return.",
+      "On low-liquidity year-end days, a rogue trade can create a false high or low, and because the range is squared, its error is amplified in Parkinson; compare unusual highs and lows with a second source before calculating.",
+      "Past realized volatility is not a prediction of the future; in weeks when several central banks make decisions in succession, the volatility regime can change in one day. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Are the open, high, low, and close all taken from the same source and with the same reference hour?",
+    "Has the gap between the Friday close and the Monday open been examined separately?",
+    "Have all three estimators been calculated over the same time window and with the same annualization convention?",
+    "Have unusual highs and lows on low-liquidity days been checked against a second source?",
+    "Has the difference between Close-to-Close and range estimators been interpreted rather than ignored?"
+   ],
+   "mistakes": [
+    "Using a daily reference rate that has only one price instead of full OHLC data.",
+    "Assuming the more efficient estimator is always more correct, while it does not see jumps and gaps.",
+    "Combining a long window before a central bank decision with data from the new volatility regime.",
+    "Comparing daily and annual volatility without standardizing the trading day count convention."
+   ],
+   "terms": [
+    [
+     "Parkinson Estimator",
+     "Volatility estimator based on the squared logarithm of the daily high-to-low ratio divided by 4 ln 2."
+    ],
+    [
+     "Garman-Klass Estimator",
+     "An estimator that combines high, low, open, and close, and whose efficiency is reported as about 7.4 compared to the classical method."
+    ],
+    [
+     "Efficiency",
+     "The ratio of the variance of the simple estimator to the variance of the estimator in question; a larger number means less data for the same precision."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "خەمڵێنەرەکانی Parkinson و Garman-Klass بەرامبەر Close-to-Close: پێوانی نوسانی بەدیهاتووی دراو",
+   "dek": "فێربن چۆن بە بەکارهێنانی نرخی کردنەوە، بەرزترین، نزمترین و نرخی داخستنی ڕۆژانە، نوسانی بەدیهاتووی EUR/USD بە خەمڵێنەرەکانی Parkinson و Garman-Klass بە شێوەیەکی کاراتر لە ڕێگەی Close-to-Close بپێون و گریمانە شاراوەکانی هەر ڕێگەیەک لە هەفتەی پڕ لە بڕیاری بانکە ناوەندییەکان بناسن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: یۆرۆ لە نزیک نزمترین ئاستی ساڵانە و ئەو ڕۆژانەی کە نرخی داخستن، مەوداکەی شاردەوە",
+     "t": [
+      "نرخی EUR/USD لە داتای سایت لە ڕۆژی ٢٢ی کانوونی یەکەم لەسەر ١.٠٦٩ داخرا؛ گۆڕانکاری مانگانە -٢.٢٨٪ و گۆڕانکاری ساڵانە -٩.١٤٪ە. ئەم جوڵەیە لە هەفتەیەکدا ڕوویدا کە بانکی ناوەندی ئەوروپا ڕێژەی سوودی سپاردنی لە ٢.٥٠ بۆ ٢.٧٥٪ بەرزکردەوە، واتە بڕیاری دراویی و جوڵەی نرخ هاوکات بوون و خەمڵاندنی نوسان گرنگییەکی کردەیی پەیدا کرد.",
+      "ڕۆژی بڕیاری بانکی ئینگلتەرا نموونەیەکی ڕوونی سنوورداربوونی ڕێگەی Close-to-Closeە: GBP/USD دوای دەنگدانی ٥ بە ٤ بۆ هێشتنەوەی ڕێژەی ٤.٠٠٪، لە نزیک ١.٢٨٠٠ بۆ نزمترین ئاستی نزیک ١.٢٧١٤ دابەزی، بەڵام ڕۆژەکەی بە نزیکەی ٠.٣٠٪ بەرزتر کۆتایی پێهێنا. مەودای ناو ڕۆژەکە لانیکەم ٠.٦٨٪ بوو، لە کاتێکدا قازانجی داخستن بۆ داخستن تەنها ٠.٣٠٪ نیشان دەدات؛ کەسێک تەنها سەیری نرخی داخستن بکات، زیاتر لە نیوەی نوسانی ئەو ڕۆژە نابینێت.",
+      "لە هەمان هەفتەدا GBP/USD لە داتای سایت لەسەر ١.٢٧٨٦ و USD/JPY لەسەر ١٦١.٦٨٤ داخرا؛ سێ جووت دراوی سەرەکی هەموویان لە بڕیارە دراوییە بەدوایەکداهاتووەکان کاریگەریان لەسەر بوو و ئەم پرسیارەیان هێنایە پێشەوە کە نوسانی ڕاستەقینە بە کام خەمڵێنەر و بە چەند ڕۆژ داتا دەبێت بپێورێت."
+     ]
+    },
+    {
+     "h": "چەمک: سێ خەمڵێنەر بۆ یەک ڤاریانس",
+     "t": [
+      "ڕێگەی Close-to-Close ڤاریانسی ڕۆژانە بە تێکڕای چوارگۆشەی قازانجی ڕۆژانە (بە گریمانەی تێکڕای سفر) وەردەگرێت و لە هەر ڕۆژێک تەنها یەک ژمارە بەکاردەهێنێت. Parkinson لە ١٩٨٠ ڕێگەی «بڕی سنووری» پێشنیار کرد: ڤاریانسی ڕۆژانە یەکسانە بە چوارگۆشەی لۆگاریتمی ڕێژەی بەرزترین بۆ نزمترین دابەش بە ٤ ln ٢. کۆئێفیسیێنتی ئەم فۆرموڵە بە نەگۆڕی بیرکاری ln ٢ یەکسانە بە ٠.٣٦٠٧.",
+      "Garman-Klass جگە لە بەرزترین و نزمترین، مەودای داخستن لە کردنەوە (c)یش دەخاتە ناوەوە. شێوەی وردی بریتییە لە ٠.٥١١(h − l)² − ٠.٠١٩(c(h + l) − ٢hl) − ٠.٣٨٣c² و شێوەی بەکارهێنانی بریتییە لە ٠.٥ (h − l)² − (٢ ln ٢ − ١) c²؛ کۆئێفیسیێنتی بڕگەی دووەم ٠.٣٨٦٣ە. لۆژیکەکەی سادەیە: بەشێک لە مەوداکە کە بۆ جوڵەیەکی ئاڕاستەدار تەرخان کراوە، بە بڕگەی نەرێنی c² قەرەبوو دەکرێتەوە.",
+      "لە جووت دراوە سەرەکییەکاندا کە مەودای ڕۆژانە بەزۆری کەمتر لە یەک لەسەدە، لۆگاریتمی ڕێژەی بەرزترین بۆ نزمترین نزیکە لە ڕێژەی سادەی (بەرزترین کەمکردنەوەی نزمترین) دابەش بە نزمترین؛ لە نموونەی خوارەوە بۆ ڕوونی ژمێرکاری لە هەمان ڕێژەی سادە کەڵک وەردەگیرێت."
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: کارایی ٤.٩ و ٧.٤ بەرامبەر و باجی گریمانەکان",
+     "t": [
+      "کارایی واتە ڕێژەی ڤاریانسی خەمڵێنەری سادە بۆ ڤاریانسی خەمڵێنەرێکی تر. Molnár کارایی خەمڵێنەری سادە بە ١، Parkinson بە ٤.٩، Garman-Klass بە ٧.٤ و Meilijson بە ٧.٧ ڕادەگەیەنێت. Meilijsonیش کارایی ٧.٤ بۆ Garman-Klass پشتڕاست دەکاتەوە و خەمڵێنەرێک بە کارایی ٧.٧٣٢٢ دەناسێنێت و نیشان دەدات سنووری تیۆری Cramér–Rao یەکسانە بە ٨.٤٧١. بە زمانی کردەیی، پێنج ڕۆژ داتا بە Parkinson ئەوەندەی ٢٤.٥ ڕۆژ و بە Garman-Klass ئەوەندەی ٣٧ ڕۆژ داتای Close-to-Close زانیاری تێدایە.",
+      "Brandt و Diebold هەمان لۆژیکیان بۆ کۆڤاریانس و هاوکۆکی فراوان کرد و نیشانیاندا خەمڵێنەری پشت بەستوو بە مەودا زۆر کارایە و لە هەمان کاتدا بەرامبەر بە دەنگی پێکهاتەی وردی بازاڕ، واتە بازدانی نێوان نرخی کڕین و فرۆشتن (bid-ask bounce) و مامەڵە ناهاوکاتەکان، خۆڕاگرە؛ سوودێک کە بۆ داتاکانی دراوی فرە سەرچاوە گرنگە.",
+      "ئەم کاراییە باجێکی هەیە: خەمڵێنەرەکانی مەودا پشت بە جوڵەی براونی بێ ڕێڕەو و مامەڵەی بەردەوام دەبەستن. Molnár ڕوونی دەکاتەوە ئەگەر خەمڵێنەرەکانی مەودا بۆ بازدانەکانی کردنەوە ڕێک نەخرێن، نوسانی ڕاستەقینە کەمتر لە واقیع دەخەمڵێنن."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: لە خشتەی OHLC بۆ نوسانی ساڵانە",
+     "t": [
+      "هەنگاوی یەکەم: سەرچاوەیەک هەڵبژێرن کە کردنەوە، بەرزترین، نزمترین و داخستن بۆ ڕۆژێکی تەواوی مامەڵەکردن و بە کاتژمێرێکی پێوانەیی جێگیر بدات؛ نرخی پێوانەیی ڕۆژانە کە تەنها یەک ژمارەیە، بۆ Parkinson و Garman-Klass بەس نییە.",
+      "هەنگاوی دووەم: بۆ هەر ڕۆژێک سێ بڕ دروست بکەن: قازانجی داخستن بۆ داخستن، ڕێژەی مەودا (بەرزترین بۆ نزمترین) و مەودای داخستن لە کردنەوە؛ هەرسێکیان بە سەدا دەرببڕن تا چوارگۆشەکان شیاوی بەراوردکردن بن.",
+      "هەنگاوی سێیەم: ڤاریانسی ڕۆژانەی هەر خەمڵێنەرێک بژمێرن و لە پەنجەرەی کاتیدا تێکڕای بگرن؛ پاشان بە گرێبەستی ٢٥٢ ڕۆژی مامەڵەکردن لە ساڵێکدا، ڤاریانسەکە ساڵانە بکەن و ڕەگی دووجای وەک نوسانی ساڵانە ڕاپۆرت بکەن.",
+      "هەنگاوی چوارەم: سێ ژمارەکە پێکەوە بخوێننەوە. ئەگەر Close-to-Close بە شێوەیەکی مانادار بەرزتر لە دوو خەمڵێنەرەکەی مەودا بێت، یان بازدان و کەلێنی نرخی لە ئارادایە یان نموونەکە ئەوەندە بچووکە کە دەنگی خەمڵاندن زاڵ بووە؛ ئەگەر Garman-Klass لە خوار Parkinson بێت، ڕۆژە ئاڕاستەدارەکان بە داخستن لە نزیک بەرزترین یان نزمترین زیاتر بوون.",
+      "دوای بڕیاری بانکە ناوەندییەکان کە ڕژێمی نوسان دەگۆڕێت، پەنجەرەی کورت بە خەمڵێنەری کاراتر لە پەنجەرەی درێژی Close-to-Close کە داتاکانی ڕژێمی پێشوو لەگەڵ خۆی هەڵدەگرێت، وێنەیەکی نوێتر دەدات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پێنج ڕۆژی EUR/USD لە ١٦ تا ٢٢ی کانوونی یەکەم",
+     "t": [
+      "داتای بازاڕ (کردنەوە، بەرزترین، نزمترین، داخستن): ١٦ی کانوونی یەکەم ١.٠٧٦٢، ١.٠٧٦٦، ١.٠٦٦٣، ١.٠٦٦٧؛ ١٧ی کانوونی یەکەم ١.٠٦٦٧، ١.٠٧٣٢، ١.٠٦٦٧، ١.٠٧٢٥؛ ١٨ی کانوونی یەکەم ١.٠٧٢٥، ١.٠٧٤٦، ١.٠٦٦٤، ١.٠٦٦٧؛ ٢١ی کانوونی یەکەم ١.٠٦٧٣، ١.٠٧١٨، ١.٠٦٦٩، ١.٠٦٩٩؛ ٢٢ی کانوونی یەکەم ١.٠٦٩٩، ١.٠٧١٩، ١.٠٦٧٥، ١.٠٧٠٠. داخستنی ١٥ی کانوونی یەکەم ١.٠٧٦٢ بوو.",
+      "Close-to-Close: قازانجە ڕۆژانەکان بە ڕیز -٠.٨٨٢٧، ٠.٥٤٣٧، -٠.٥٤٠٨، ٠.٣٠٠٠ و ٠.٠٠٩٣ سەدان. تێکڕای چوارگۆشەکان ٠.٢٩١٥ (سەدی چوارگۆشە) و نوسانی ساڵانە ٨.٥٧٪ دەبێت.",
+      "Parkinson: ڕێژەی مەوداکان ٠.٩٦٦٠، ٠.٦٠٩٤، ٠.٧٦٨٩، ٠.٤٥٩٣ و ٠.٤١٢٢ سەدان؛ کۆی چوارگۆشەکان ٢.٢٧٦٦ و ڤاریانسی ڕۆژانەی تێکڕا بە کۆئێفیسیێنتی ٠.٣٦٠٧ یەکسانە بە ٠.١٦٤٢ کە نوسانی ساڵانەی ٦.٤٣٪ دەدات.",
+      "Garman-Klass: مەودای داخستن لە کردنەوە لە سێ ڕۆژی سەرەتادا لەگەڵ قازانجی ڕۆژانە یەکسانە، چونکە کردنەوە هەمان داخستنی ڕۆژی پێشوو بوو؛ بۆ ٢١ و ٢٢ی کانوونی یەکەم ئەم مەودایە ٠.٢٤٣٦ و ٠.٠٠٩٣ سەدانە. کۆی چوارگۆشەی c یەکسانە بە ١.٤٢٦٧، ڤاریانسی ڕۆژانە ٠.١١٧٤ و نوسانی ساڵانە ٥.٤٤٪ دەبێت.",
+      "لێکدانەوە: ڤاریانسی Close-to-Close نزیکەی ٢.٤٨ بەرامبەری Garman-Klassە. دوو هۆکار ئەم کەلێنە ڕوون دەکەنەوە. یەکەم، ڕۆژانی ١٦ و ١٨ی کانوونی یەکەم ئاڕاستەدار بوون و لە نزیک نزمترین ئاست داخراون، بۆیە بڕگەی c² لە Garman-Klass بەشێکی گەورەی مەوداکەی کەمکردەوە. دووەم، بە پێنج چاودێری هەڵەی نموونەیی Close-to-Close گەورەیە. کردنەوەی ٢١ی کانوونی یەکەمیش ٠.٠٥٦٢٪ بەرزتر لە داخستنی هەینی بوو؛ ئەم کەلێنەی کۆتایی هەفتەیە لە هیچ کام لە دوو خەمڵێنەرەکەی مەودا نابینرێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بن",
+     "t": [
+      "سەرچاوەی داتا یەکگرتوو بهێڵنەوە: بۆ ٢٢ی کانوونی یەکەم نرخی پێوانەیی بانکی ناوەندی ئەوروپا ١.٠٦٩٠ە، لە کاتێکدا داخستنی بازاڕ لە هەمان خشتە ١.٠٧٠٠ تۆمار کراوە؛ تێکەڵکردنی کردنەوەی سەرچاوەیەک لەگەڵ داخستنی سەرچاوەیەکی تر، c و قازانج بە دەستکردی گەورە یان بچووک دەکات.",
+      "لە ڕۆژانی کەم نەقدینەیی کۆتایی ساڵدا مامەڵەیەکی پڕت دەتوانێت بەرزترین یان نزمترین ئاستی ساختە دروست بکات و چونکە مەودا دەچێتە توان دوو، هەڵەکەی لە Parkinson توندتر دەبێت؛ پێش ژماردن بەرزترین و نزمترینە نائاساییەکان لەگەڵ سەرچاوەی دووەم بەراورد بکەن.",
+      "نوسانی بەدیهاتووی ڕابردوو پێشبینیکەری داهاتوو نییە؛ لەو هەفتانەی کە چەند بانکی ناوەندی بەدوایەکدا بڕیار دەدەن، ڕژێمی نوسان دەتوانێت لە ڕۆژێکدا بگۆڕێت. ئەم بابەتە فێرکارییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئایا کردنەوە، بەرزترین، نزمترین و داخستن هەموویان لە یەک سەرچاوە و بە یەک کاتژمێری پێوانەیی وەرگیراون؟",
+    "ئایا کەلێنی نێوان داخستنی هەینی و کردنەوەی دووشەممە بە جیا تاوتوێ کراوە؟",
+    "ئایا هەرسێ خەمڵێنەرەکە لەسەر یەک پەنجەرەی کاتی و بە یەک گرێبەستی ساڵانەکردن ژمێردراون؟",
+    "ئایا بەرزترین و نزمترینە نائاساییەکانی ڕۆژانی کەم نەقدینەیی لەگەڵ سەرچاوەی دووەم کۆنتڕۆڵ کراون؟",
+    "ئایا جیاوازی Close-to-Close و خەمڵێنەرەکانی مەودا لێکدراوەتەوە و پشتگوێ نەخراوە؟"
+   ],
+   "mistakes": [
+    "بەکارهێنانی نرخی پێوانەیی ڕۆژانە کە تەنها یەک نرخی هەیە لە جیاتی داتای تەواوی OHLC.",
+    "گریمانەی ئەوەی خەمڵێنەری کاراتر هەمیشە ڕاستترە، لە کاتێکدا بازدان و کەلێنەکان نابینێت.",
+    "تێکەڵکردنی پەنجەرەی درێژی پێش بڕیاری بانکی ناوەندی لەگەڵ داتاکانی ڕژێمی نوێی نوسان.",
+    "بەراوردکردنی نوسانی ڕۆژانە و ساڵانە بەبێ یەکخستنی گرێبەستی ژماردنی ڕۆژانی مامەڵەکردن."
+   ],
+   "terms": [
+    [
+     "Parkinson Estimator",
+     "خەمڵێنەری نوسان لەسەر بنەمای چوارگۆشەی لۆگاریتمی ڕێژەی بەرزترین بۆ نزمترین ڕۆژانە دابەش بە ٤ ln ٢."
+    ],
+    [
+     "Garman-Klass Estimator",
+     "خەمڵێنەرێک کە بەرزترین، نزمترین، کردنەوە و داخستن تێکەڵ دەکات و کاراییەکەی بەرامبەر بە ڕێگەی کلاسیک نزیکەی ٧.٤ ڕاگەیەندراوە."
+    ],
+    [
+     "Efficiency",
+     "ڕێژەی ڤاریانسی خەمڵێنەری سادە بۆ ڤاریانسی خەمڵێنەری مەبەست؛ ژمارەی گەورەتر واتە داتای کەمتر بۆ هەمان وردبینی."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2178,5 +2348,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:10+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:15+00:00"
+  }
  }
 }

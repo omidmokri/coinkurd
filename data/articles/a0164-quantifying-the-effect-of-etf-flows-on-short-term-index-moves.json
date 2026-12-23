@@ -420,6 +420,182 @@
      "حساسیت موقعیت پوششی معامله‌گران اختیار به حرکت شاخص؛ گامای منفی پوشش هم‌جهت با حرکت را لازم می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the Impact of ETF Flows on Short-Term Index Movements",
+   "dek": "An educational guide on quantifying price pressure resulting from Exchange-Traded Fund (ETF) flows and year-end portfolio rebalancing on U.S. equity indices; from the unit creation and redemption mechanism to calculating the flow-to-market-depth ratio based on this week's data.",
+   "sections": [
+    {
+     "h": "Context: The $2 Trillion ETF Year and Year-End Rebalancing",
+     "t": [
+      "According to InvestmentNews, investors poured approximately $2 trillion into U.S. ETFs and exchange-traded products in 2026, nearly 40% more than in 2025. Equity funds accounted for about $1.3 trillion, or nearly 70% of the total, while small-cap funds attracted only $20.8 billion; for every $1 of inflow into small-caps, $41 went into large-caps.",
+      "Simultaneously, JPMorgan strategists raised their estimate for equity purchases resulting from pension fund seasonal rebalancing from $100 billion to $140 billion. According to site data, the S&P 500 closed at 7349.16 on December 21 with a weekly return of 5.22%, the Nasdaq 100 at 27897.92 with a weekly return of 7.5%, and the Russell 2000 with a weekly return of 2.87%.",
+      "In the five sessions ending December 18, the XLK technology fund rose about 7.32% and SPY about 2.22%. The question this article addresses is what portion of such short-term movements can be attributed to money flow rather than fundamental news."
+     ]
+    },
+    {
+     "h": "Concept: Non-Fundamental Demand and the Arbitrage Channel",
+     "t": [
+      "An ETF is linked to its underlying basket through the Creation/Redemption mechanism. When demand for fund units rises and its price exceeds the Net Asset Value (NAV), an Authorized Participant buys the underlying shares and creates new units. In this way, demand that may have no information about individual companies is converted into buy orders for all stocks in the basket.",
+      "Price Pressure occurs when the stock demand curve is not perfectly horizontal and a large flow relative to market depth temporarily pushes the price away from its fundamental value. A classic sign of this is the subsequent price Reversal: if the movement was driven solely by flow, it partially reverses once the flow ends.",
+      "“In the market everyone sees the crowd's mistake, and few see that they are part of that same crowd.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Volatility, Return Convergence, and Flow Predictability",
+     "t": [
+      "Ben-David, Franzoni, and Moussawi (2018) in the Journal of Finance showed that stocks with higher ETF ownership have significantly higher volatility, and ETF ownership increases negative price autocorrelation; meaning that flow-driven movements partially reverse. These stocks earn a risk premium of up to 56 bp per month.",
+      "Brown, Davies, and Ringgenberg (2021) in the Review of Finance showed that unit creation and redemption activity is a signal of non-fundamental demand shocks; a strategy built on these flows yielded an excess return of 1.1% to 2.0% per month. The main takeaway: high flow today is associated with weaker subsequent relative returns.",
+      "Israeli, Lee, and Sridharan (2017) found that higher ETF ownership is associated with higher transaction costs, greater stock return co-movement, and less analyst coverage; therefore, index flow can obscure firm-specific information in the price."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three Ratios to Measure Flow Pressure",
+     "t": [
+      "Flow-to-Volume Ratio: Divide the daily net flow by the dollar value of underlying stock trading. The larger this ratio, the higher the probability of temporary price pressure.",
+      "Flow-to-Depth Ratio: Compare forced flows, such as options traders' gamma hedging, with the top-of-book market depth. Business Today reported that the top-of-book depth for E-mini S&P 500 contracts reached $6.3 million, about 53% lower than the one-year average.",
+      "Reversal Test: After days of intense flow, measure the index or sector's return over the following few days. A significant reversal indicates the movement was driven more by flow than by news.",
+      "Flow Concentration: Money flowing into a few large technology funds has an asymmetric effect on market-cap-weighted indices; compare the NDX and RUT return gap over one week alongside the composition of flows."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Flow, Portfolio Rebalancing, and Negative Gamma",
+     "t": [
+      "Step 1, Average Daily Flow: Assuming 252 trading days, $2 trillion in annual inflows is equivalent to approximately $7.94 billion per day, with equity funds accounting for about $5.16 billion per day.",
+      "Step 2, JPMorgan Rebalancing Scale: The $140 billion purchase is equal to about 27.1 days of average equity fund flow; meaning several weeks of normal flow are compressed into a few days.",
+      "Step 3, Hypothetical Price Pressure: If this purchase is spread over 5 days (hypothetically), it is $28 billion per day. With a hypothetical trading volume of $500 billion, the participation rate is 5.6%, and with a hypothetical impact coefficient of 0.1, price pressure is estimated at about 0.56% per day. The five-day total is 2.8%, which is about 53.6% of the S&P 500's 5.22% weekly return; a figure that only shows flow can be a significant part of the movement, not that it was.",
+      "Step 4, Negative Gamma vs. Depth: Business Today reported options traders' gamma position at near negative $8 billion per 1% index move. With the index at 7349.16, 1% is about 73.49 points, and $8 billion in forced hedging is about 1269.8 times the $6.3 million top-of-book depth of the E-mini.",
+      "Step 5, Concentration and Gap: The five-day return difference between XLK and SPY is 5.10 percentage points, which is consistent with the reported 5.1 figure; and the small-cap share of the combined large and small-cap flow was only about 2.38%."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Flow and returns are determined simultaneously: Money often follows past returns, so the simultaneous correlation between flow and price should not be considered causality. Use pre-announced flows (such as seasonal rebalancing) or a reversal test.",
+      "Options estimates rely on assumptions about traders' positions; the report itself emphasizes that these figures do not mean the actual movement of trillions of dollars.",
+      "Price impact coefficients are unstable and change during low-volume holiday days; the example above is hypothetical and is not sufficient for trading decisions. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Normalize net flow to the value of underlying stock trading, not to the fund's assets.",
+    "Mark forced and calendar-based flows (seasonal rebalancing, option expiration) separately.",
+    "Measure order book depth simultaneously with flow.",
+    "Test for multi-day reversals following intense flow.",
+    "Examine flow concentration in sectors and weighted indices."
+   ],
+   "mistakes": [
+    "Equating ETF inflows with positive fundamental news.",
+    "Using simultaneous flow to explain returns without controlling for past returns.",
+    "Ignoring transaction costs and reduced liquidity in stocks with high ETF ownership.",
+    "Generalizing an impact coefficient from a high-liquidity period to low-volume year-end days."
+   ],
+   "terms": [
+    [
+     "Creation/Redemption",
+     "The mechanism of ETF unit creation and redemption by an Authorized Participant that ties the fund price to the underlying basket."
+    ],
+    [
+     "Price Pressure",
+     "Temporary deviation of price from fundamental value due to large flow relative to market depth."
+    ],
+    [
+     "Non-Fundamental Demand",
+     "Demand that does not stem from new information about asset value, such as mechanical portfolio rebalancing."
+    ],
+    [
+     "Dealer Gamma",
+     "The sensitivity of options traders' hedging positions to index movement; negative gamma necessitates hedging in the same direction as the movement."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەمکردنەوەی کاریگەریی تەوژمی ETF لەسەر جووڵە کورتخایەنەکانی پێوەر",
+   "dek": "فێربوونی کەمکردنەوەی پەستانی نرخ کە لە تەوژمی سندووقە ئاڵوگۆڕکراوەکان (ETF) و ڕێکخستنەوەی پۆرتفۆلیۆی کۆتایی ساڵ لەسەر پێوەرەکانی پشکی ئەمریکا دروست دەبێت؛ لە میکانیزمی دروستکردن و کڕینەوەی یەکەکانەوە تا ژماردنی ڕێژەی تەوژم بۆ قووڵایی بازاڕ لەسەر داتاکانی ئەم هەفتەیە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ساڵی ٢ تریلیۆن دۆلاری ETFەکان و کڕینی ڕێکخستنەوەی کۆتایی ساڵ",
+     "t": [
+      "بەپێی ڕاپۆرتی InvestmentNews، وەبەرهێنەران لە ساڵی ٢٠٢٦ نزیکەی ٢ تریلیۆن دۆلاریان خستە ناو ETFەکان و بەرهەمە ئاڵوگۆڕکراوەکانی ئەمریکا، کە نزیکەی ٤٠٪ زیاترە لە ساڵی ٢٠٢٥. پشکی سندووقە پشکییەکان نزیکەی ١.٣ تریلیۆن دۆلار یان نزیکەی ٧٠٪ی کۆی گشتی بوو، لە کاتێکدا سندووقی کۆمپانیا بچووکەکان تەنها ٢٠.٨ ملیار دۆلاریان ڕاکێشا؛ بەرامبەر بە هەر ١ دۆلار کە چووە ناو کۆمپانیا بچووکەکان، ٤١ دۆلار چووە ناو کۆمپانیا گەورەکان.",
+      "هاوکات ستراتیژیستەکانی JPMorgan مەزەندەی خۆیان بۆ کڕینی پشک بەهۆی ڕێکخستنەوەی وەرزیی سندووقەکانی خانەنشینی لە ١٠٠ ملیار دۆلارەوە بۆ ١٤٠ ملیار دۆلار بەرز کردەوە. بەپێی داتای ماڵپەڕەکە، S&P 500 لە ٢١ی کانوونی یەکەم لەسەر ٧٣٤٩.١٦ داخرا بە قازانجی هەفتانەی ٥.٢٢٪، Nasdaq 100 لەسەر ٢٧٨٩٧.٩٢ بە قازانجی هەفتانەی ٧.٥٪ و Russell 2000 بە قازانجی هەفتانەی ٢.٨٧٪.",
+      "لە پێنج دانیشتنی کۆتایی تا ١٨ی کانوونی یەکەم، سندووقی تەکنەلۆژیای XLK نزیکەی ٧.٣٢٪ و SPY نزیکەی ٢.٢٢٪ بەرز بوونەوە. پرسیاری ئەم وتارە ئەوەیە کە چ بەشێکی ئەم جووڵە کورتخایەنانە دەکرێت بۆ تەوژمی پارە و نەک بۆ هەواڵی بنەڕەتی بگەڕێندرێتەوە."
+     ]
+    },
+    {
+     "h": "چەمک: داواکاریی نا-بنەڕەتی و کەناڵی ئاربیتراژ",
+     "t": [
+      "ETF لە ڕێگەی میکانیزمی دروستکردن و کڕینەوە (Creation/Redemption) بە سەبەتەی بنەڕەتییەوە بەستراوەتەوە. کاتێک داواکاری بۆ یەکەکانی سندووقەکە بەرز دەبێتەوە و نرخەکەی لە بەهای پوختی داراییەکان (NAV) تێدەپەڕێت، بەشداربووی ڕێگەپێدراو (Authorized Participant) پشکە بنەڕەتییەکان دەکڕێت و یەکەی نوێ دروست دەکات. بەم شێوەیە ئەو داواکارییەی کە ڕەنگە هیچ زانیارییەکی لەسەر کۆمپانیا تاکەکان نەبێت، دەبێتە فەرمانی کڕین لە هەموو پشکەکانی سەبەتەکەدا.",
+      "پەستانی نرخ (Price Pressure) کاتێک ڕوودەدات کە چەماوەی داواکاریی پشک بەتەواوی ئاسۆیی نەبێت و تەوژمی گەورە بەراورد بە قووڵایی بازاڕ، نرخ بەشێوەیەکی کاتی لە بەهای بنەڕەتی دوور بخاتەوە. نیشانەی کلاسیکی ئەوە گەڕانەوەی (Reversal) دواتری نرخە: ئەگەر جووڵەکە تەنها لە تەوژمەوە هاتبێت، بە کۆتاییهاتنی تەوژمەکە بەشێکی دەگەڕێتەوە.",
+      "«لە بازاڕدا هەمووان هەڵەی جەماوەر دەبینن و کەم کەس دەبینێت کە خۆیشی بەشێکە لە هەمان جەماوەر.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: ناجێگیری، یەکگرتوویی قازانج و پێشبینی‌کراویی لە تەوژمەوە",
+     "t": [
+      "Ben-David، Franzoni و Moussawi (٢٠١٨) لە Journal of Finance نیشانیاندا ئەو پشکانەی خاوەندارێتیی ETFی زیاتریان هەیە، ناجێگیرییەکی بەمانای زیاتریان هەیە و خاوەندارێتیی ETF خۆ-هاوبەستیی نەرێنیی نرخ زیاد دەکات؛ واتە جووڵەکانی سەرچاوەگرتوو لە تەوژم تا ڕادەیەک دەگەڕێنەوە. ئەم پشکانە قازانجی مەترسی تا ٥٦ یەکەی بنەڕەتی لە مانگێکدا بەدەست دەهێنن.",
+      "Brown، Davies و Ringgenberg (٢٠٢١) لە Review of Finance نیشانیاندا چالاکیی دروستکردن و کڕینەوەی یەکەکان، ئاماژەیەکە بۆ شۆکی داواکاریی نا-بنەڕەتی؛ ئەو ستراتیژییەی لەسەر بنەمای ئەم تەوژمانە دروستکرا، قازانجی زیادەی ١.١ تا ٢.٠٪ لە مانگێکدا هەبوو. پەیامی سەرەکی: تەوژمی بەرز ئەمڕۆ لەگەڵ قازانجی ڕێژەییی لاوازتری دواتر هاوڕێیە.",
+      "Israeli، Lee و Sridharan (٢٠١٧) بۆیان دەرکەوت خاوەندارێتیی زیاتری ETF لەگەڵ تێچووی مامەڵەی زیاتر، هاو-جووڵەیی زیاتری قازانجی پشک و داپۆشینی کەمتر لەلایەن شیکارەوە هاوڕێیە؛ بۆیە تەوژمی پێوەر دەتوانێت زانیاریی تایبەتی کۆمپانیا لە نرخدا کاڵ بکاتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ ڕێژە بۆ پێوانی پەستانی تەوژم",
+     "t": [
+      "ڕێژەی تەوژم بۆ قەبارە: تەوژمی پوختی ڕۆژانە دابەش بکە بەسەر بەهای دۆلاریی مامەڵەی پشکە بنەڕەتییەکان. هەرچەند ئەم ڕێژەیە گەورەتر بێت، ئەگەری پەستانی نرخی کاتی زیاترە.",
+      "ڕێژەی تەوژم بۆ قووڵایی: تەوژمی ناچاری وەک داپۆشینی گامای مامەڵەکارانی بژاردە (Option) بەراورد بکە بە قووڵایی بەرزی دەفتەری فەرمانەکان. Business Today ڕاپۆرتی داوە قووڵایی بەرزی دەفتەری گرێبەستەکانی E-mini S&P 500 گەیشتووەتە ٦.٣ ملیار دۆلار، نزیکەی ٥٣٪ کەمتر لە تێکڕای ساڵانە.",
+      "تاقیکردنەوەی گەڕانەوە: دوای ڕۆژەکانی تەوژمی توند، قازانجی چەند ڕۆژی دواتری پێوەر یان بەشەکە بپێوە. گەڕانەوەی بەمانا نیشان دەدات جووڵەکە زیاتر لە تەوژمەوە بووە نەک لە هەواڵ.",
+      "چڕکردنەوەی تەوژم: هاتنی پارە بۆ چەند سندووقێکی گەورەی تەکنەلۆژیا کاریگەریی ناهاوسەنگی لەسەر پێوەرە کێش-سەرمایەییەکان هەیە؛ جیاوازیی قازانجی NDX و RUT لە یەک هەفتەدا لەگەڵ تێکەڵەی تەوژمەکان بخوێنەرەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: تەوژم، ڕێکخستنەوەی پۆرتفۆلیۆ و گامای نەرێنی",
+     "t": [
+      "هەنگاوی ١، تەوژمی ڕۆژانەی تێکڕا: بە گریمانەی ٢٥٢ ڕۆژی مامەڵە، ٢ تریلیۆن دۆلار هاتنی ساڵانە بەرامبەرە بە نزیکەی ٧.٩٤ ملیار دۆلار لە ڕۆژێکدا و پشکی سندووقە پشکییەکان نزیکەی ٥.١٦ ملیار دۆلار لە ڕۆژێکدا.",
+      "هەنگاوی ٢، پێوانەی ڕێکخستنەوەی JPMorgan: کڕینی ١٤٠ ملیار دۆلاری بەرامبەرە بە نزیکەی ٢٧.١ ڕۆژی تەوژمی تێکڕای سندووقە پشکییەکان؛ واتە چەند هەفتە تەوژمی ئاسایی لە چەند ڕۆژێکدا چڕ دەبێتەوە.",
+      "هەنگاوی ٣، پەستانی نرخی گریمانەیی: ئەگەر ئەم کڕینە لە ٥ ڕۆژدا بڵاو ببێتەوە (گریمانەیی)، ڕۆژانە ٢٨ ملیار دۆلارە. بە قەبارەی مامەڵەی گریمانەیی ٥٠٠ ملیار دۆلار، ڕێژەی بەشداریکردن ٥.٦٪ دەبێت و بە کۆفیسیێنتی کاریگەریی گریمانەیی ٠.١، پەستانی نرخ نزیکەی ٠.٥٦٪ لە ڕۆژێکدا مەزەندە دەکرێت. کۆی پێنج ڕۆژەکە ٢.٨٪ە، واتە نزیکەی ٥٣.٦٪ی قازانجی هەفتانەی ٥.٢٢٪ی S&P 500؛ ژمارەیەک کە تەنها نیشان دەدات تەوژم دەتوانێت بەشێکی گرنگی جووڵەکە بێت، نەک ئەوەی بووبێت.",
+      "هەنگاوی ٤، گامای نەرێنی بەرامبەر بە قووڵایی: Business Today پێگەی گامای مامەڵەکارانی نزیک بە نەرێنی ٨ ملیار دۆلار بەرامبەر بە هەر ١٪ جووڵەی پێوەر ڕاپۆرت کردووە. بە پێوەری ٧٣٤٩.١٦، هەر ١٪ نزیکەی ٧٣.٤٩ یەکەیە و ٨ ملیار دۆلار داپۆشینی ناچاری نزیکەی ١٢٦٩.٨ هێندەی قووڵایی ٦.٣ ملیار دۆلاری بەرزی دەفتەری E-miniیە.",
+      "هەنگاوی ٥، چڕکردنەوە و جیاوازی: جیاوازیی قازانجی پێنج ڕۆژەی XLK و SPY بەرامبەرە بە ٥.١٠ یەکەی سەدی کە لەگەڵ ژمارەی ٥.١ی ڕاپۆرتکراو هاوتایە؛ و پشکی کۆمپانیا بچووکەکان لە تەوژمی هاوبەشی گەورە و بچووک تەنها نزیکەی ٢.٣٨٪ بوو."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "تەوژم و قازانج هاوکات دیاری دەکرێن: پارە زۆرجار بەدوای قازانجی ڕابردوودا دێت، بۆیە هاوبەستیی هاوکاتی تەوژم و نرخ نابێت بە هۆکاریی (عیللەت) دابنرێت. لە تەوژمە پێشوەختە ڕاگەیەندراوەکان (وەک ڕێکخستنەوەی وەرزی) یان تاقیکردنەوەی گەڕانەوە کەڵک وەربگرە.",
+      "مەزەندەکانی بژاردەی مامەڵە گریمانەیان لەسەر پێگەی مامەڵەکاران هەیە؛ خودی ڕاپۆرتەکە جەخت دەکاتەوە ئەم ژمارانە بە واتای گواستنەوەی ڕاستەقینەی تریلیۆنەها دۆلار نین.",
+      "کۆفیسیێنتەکانی کاریگەریی نرخ ناجێگیرن و لە ڕۆژانی کەم-قەبارەی پشووەکاندا دەگۆڕێن؛ نموونەی سەرەوە گریمانەییە و بۆ بڕیاری مامەڵە بەس نییە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "تەوژمی پوخت بۆ بەهای مامەڵەی پشکە بنەڕەتییەکان نۆرمال بکە، نەک بۆ دارایی سندووقەکە.",
+    "تەوژمە ناچاری و خشتەیییەکان (ڕێکخستنەوەی وەرزی، کاتی کۆتایی بژاردە) بە جیا نیشانە بکە.",
+    "قووڵایی دەفتەری فەرمانەکان هاوکات لەگەڵ تەوژم بپێوە.",
+    "گەڕانەوەی چەند ڕۆژە دوای تەوژمی توند تاقی بکەرەوە.",
+    "چڕکردنەوەی تەوژم لە بەشەکان و پێوەرە کێشدارەکاندا بپشکنە."
+   ],
+   "mistakes": [
+    "یەکخستنی هاتنی پارە بۆ ETF لەگەڵ هەواڵی ئەرێنیی بنەڕەتی.",
+    "بەکارهێنانی تەوژمی هاوکات بۆ ڕوونکردنەوەی قازانج بەبێ کۆنترۆڵکردنی قازانجی ڕابردوو.",
+    "فەرامۆشکردنی تێچووی مامەڵە و کەمبوونەوەی نەختینەیی لە پشکە پڕ-خاوەندارێتییەکانی ETF.",
+    "گشتاندنی کۆفیسیێنتی کاریگەریی قۆناغێکی پڕ-نەختینەیی بۆ ڕۆژانی کەم-قەبارەی کۆتایی ساڵ."
+   ],
+   "terms": [
+    [
+     "Creation/Redemption",
+     "میکانیزمی دروستکردن و کڕینەوەی یەکەکانی ETF لەلایەن بەشداربووی ڕێگەپێدراوەوە کە نرخی سندووقەکە بە سەبەتەی بنەڕەتییەوە دەبەستێتەوە."
+    ],
+    [
+     "Price Pressure",
+     "لادانی کاتیی نرخ لە بەهای بنەڕەتی بەهۆی تەوژمی گەورە بەراورد بە قووڵایی بازاڕ."
+    ],
+    [
+     "Non-Fundamental Demand",
+     "داواکارییەک کە لە زانیاریی نوێ لەسەر بەهای دارایی سەرچاوە ناگرێت، وەک ڕێکخستنەوەی میکانیکیی پۆرتفۆلیۆ."
+    ],
+    [
+     "Dealer Gamma",
+     "هەستیاریی پێگەی داپۆشینی مامەڵەکارانی بژاردە بەرامبەر بە جووڵەی پێوەر؛ گامای نەرێنی داپۆشینی هاو-ئاراستە لەگەڵ جووڵەکە پێویست دەکات."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2122,5 +2298,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:44+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:14:49+00:00"
+  }
  }
 }

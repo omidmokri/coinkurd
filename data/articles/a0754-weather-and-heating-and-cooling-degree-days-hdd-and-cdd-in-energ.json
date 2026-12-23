@@ -367,6 +367,174 @@
      "انحراف دمای واقع‌شده یا پیش‌بینی تازه از انتظار قبلی بازار که قیمت و نوسان را جابه‌جا می‌کند."
     ]
    ]
+  },
+  "en": {
+   "title": "Weather and Heating/Cooling Degree Days (HDD and CDD) in Energy Trading",
+   "dek": "Learn how Heating and Cooling Degree Days are calculated, why the gas market reacts to weather surprises, and how to quantify HDD deficits, storage surpluses, and contract values based on December 2026 data.",
+   "sections": [
+    {
+     "h": "Context: The start of a warmer-than-normal winter and above-average gas storage",
+     "t": [
+      "Based on NOAA data published by the American Gas Association (AGA), the total U.S. Heating Degree Days (HDD) for the week ending December 5, 2026, was 128; while the normal for the same week is 175 and the previous year's figure is 216. This means the week was 26.9% warmer than normal and 40.7% warmer than the previous year.",
+      "Natural gas storage for the week ending December 11 reached 3,756 billion cubic feet with a withdrawal of 55 billion cubic feet; 219 billion cubic feet above the five-year average. The January 2027 futures contract settled at 3.607 USD per million BTU on December 17, a 7.44% decline.",
+      "Site data also shows the natural gas futures price on 2026-12-22 at 3.579 USD with a weekly change of -7.09%; WTI crude was at 77.73 USD on 2026-12-15 and changed by -15.47% in one month."
+     ]
+    },
+    {
+     "h": "Concept: How Heating and Cooling Degree Days are constructed",
+     "t": [
+      "A Degree Day measures the coldness or warmth of a location. First, the daily mean temperature is derived from the average of the maximum and minimum, then compared to a base temperature; in the U.S., the base temperature is 65 degrees Fahrenheit. If the mean is above 65, the difference is the \"Cooling Degree Day\" (CDD), and if it is below, the difference is the \"Heating Degree Day\" (HDD).",
+      "The economic logic is simple: the higher the HDD, the greater the need for heating and the consumption of gas and petroleum products; the higher the CDD, the greater the summer electricity load and power plant gas consumption. CME also states that heating demand in unusually cold winters drives up natural gas prices. Each Henry Hub futures contract is equivalent to 10,000 million BTU.",
+      "“Long-term investors have feelings too; they have just learned to see the daily chart as today's weather, not as the climate.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Weather surprise, not the weather itself",
+     "t": [
+      "Mu (Energy Economics, 2007) shows that the \"weather surprise\" variable has a significant effect on both the conditional mean and conditional volatility of natural gas prices, and that volatility is noticeably higher on Mondays and on the day the storage report is released.",
+      "Campbell and Diebold (JASA, 2005), using a time-series model of daily mean temperatures in U.S. cities, find strong dynamics in the conditional mean and conditional variance of temperature and conclude that such forecasts are useful for weather derivatives participants.",
+      "In the orange juice market, where sensitivity to frost is well-known, Roll et al. show that fundamental weather factors explain about 50% of return variations, even though only 4.5% of winter days coincide with freezing temperatures. The common message: price moves with expectations, and only the deviation from expectation is news."
+     ]
+    },
+    {
+     "h": "Analytical Framework: From temperature forecasting to price pressure",
+     "t": [
+      "Compare the forecasted HDD with the normal and the previous year; the deviation from normal is the surprising demand component.",
+      "Track the change in forecast between two model runs; according to Mu's findings, it is the surprise that shifts the price mean and volatility.",
+      "Read storage alongside weather: Storage surplus relative to the five-year average dampens the effect of a cold wave.",
+      "Observe the curve structure: According to the AGA report, on December 10, the winter strip price closed 0.90 USD below the front-month contract, which was the largest discount since January 28, 2026; meaning the market attributes the cold mainly to the near month.",
+      "Do not forget the global LNG market: Henry Hub went from 4.0 USD on December 11 to 3.6 USD on December 18, coinciding with a drop in Asian and European prices."
+     ]
+    },
+    {
+     "h": "Example using today's data: From degree days to contract value",
+     "t": [
+      "Step one, HDD for a hypothetical day: Hypothetical maximum of 40 and minimum of 20 degrees Fahrenheit; the mean is 30 and the HDD is 35.",
+      "Step two, weekly deficit: 175 minus 128 means 47 degree days less than normal, equivalent to 26.86%; the same 26.9% figure reported by the AGA. Compared to the previous year, 88 degree days less, which is 40.74%.",
+      "Step three, storage surplus: 3,756 minus 3,537 equals 219 billion cubic feet, meaning 6.19% above the five-year average; close to the 6.2% reported by the AGA.",
+      "Step four, dollar value of the move: The settlement drop from 3.897 to 3.607 USD means 0.29 USD per million BTU, equivalent to 7.44%. With a contract size of 10,000 million BTU, this move is 2,900 USD per contract."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "A week warmer than normal is not news in itself if forecasts had already indicated it; the price reacts to the surprise, and volatility is higher on the day of the storage report.",
+      "The 65-degree base temperature is a U.S. convention, and the national HDD aggregate summarizes the weight of different regions; a cold wave in a high-consumption region may have a larger effect than the national figure.",
+      "The leverage of energy contracts is high: A 0.29 USD move in one day was equivalent to 2,900 USD per contract. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you compared the forecasted HDD or CDD with the normal and the previous year?",
+    "Are you tracking the change in forecast between model runs instead of the absolute level of temperature?",
+    "Have you calculated the storage surplus or deficit relative to the five-year average?",
+    "Have you incorporated the release time of the weekly storage report into your risk schedule?",
+    "Do you know the dollar value of each price move based on the contract size?"
+   ],
+   "mistakes": [
+    "Reacting to today's temperature instead of its deviation from the forecast and normal.",
+    "Ignoring storage and production when interpreting a cold wave.",
+    "Equating the effect of national HDD with the effect of cold in high-consumption regions.",
+    "Underestimating the volatility of the storage report day and Monday."
+   ],
+   "terms": [
+    [
+     "HDD",
+     "Heating Degree Day; the amount by which the daily mean temperature is below the base temperature, a measure of heating demand."
+    ],
+    [
+     "CDD",
+     "Cooling Degree Day; the amount by which the daily mean temperature is above the base temperature, a measure of cooling demand."
+    ],
+    [
+     "Weather Surprise",
+     "The deviation of realized temperature or a new forecast from the market's previous expectation, which shifts price and volatility."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کەشوهەوا و پلەی گەرمی ڕۆژانەی گەرمکردنەوە و ساردکردنەوە (HDD و CDD) لە مامەڵەکانی وزەدا",
+   "dek": "فێربن کە چۆن پلەی گەرمی ڕۆژانەی گەرمکردنەوە و ساردکردنەوە هەژمار دەکرێن، بۆچی بازاڕی گاز کاردانەوەی بۆ شۆکی کەشوهەوایی هەیە و چۆن کەمیی HDD، زیادەی کۆگاکان و بەهای گرێبەستەکان لەسەر داتاکانی کانوونی یەکەمی ٢٠٢٦ هەڵدەسەنگێنین.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دەستپێکی زستانێکی گەرمتر لە ئاسایی و کۆگاکانی گازی سەرووی تێکڕا",
+     "t": [
+      "بەپێی داتاکانی NOAA کە کۆمەڵەی گازی ئەمریکا (AGA) بڵاوی دەکاتەوە، کۆی پلەی گەرمی ڕۆژانەی گەرمکردنەوە (HDD) لە ئەمریکا لە هەفتەی کۆتاییهاتوو بە ٥ی کانوونی یەکەمی ٢٠٢٦ یەکسان بوو بە ١٢٨؛ لە کاتێکدا تێکڕای هەمان هەفتە ١٧٥ و ژمارەی ساڵی پێشوو ٢١٦ بووە. واتە هەفتەکە ٢٦.٩٪ گەرمتر لە ئاسایی و ٤٠.٧٪ گەرمتر لە ساڵی ڕابردوو بووە.",
+      "کۆگاکانی گازی سروشتی لە هەفتەی کۆتاییهاتوو بە ١١ی کانوونی یەکەم بە کشانەوەی ٥٥ ملیار پێ سێجا گەیشتە ٣٧٥٦ ملیار پێ سێجا؛ ٢١٩ ملیار پێ سێجا سەرووی تێکڕای پێنج ساڵە. گرێبەستی داهاتووی کانوونی دووەمی ٢٠٢٧ لە ١٧ی کانوونی یەکەم بە دابەزینی ٧.٤٤٪ لە ٣.٦٠٧ دۆلار بۆ هەر ملیۆن BTU یەکلایی بووەوە.",
+      "داتاکانی ماڵپەڕەکەش نرخی داهاتووی گازی سروشتی لە ٢٠٢٦-١٢-٢٢ بە ٣.٥٧٩ دۆلار بە گۆڕانکاری هەفتانەی -٧.٠٩٪ نیشان دەدات؛ نەوتی WTI لە ٢٠٢٦-١٢-١٥ لە ٧٧.٧٣ دۆلار بوو و لە ماوەی یەک مانگدا -١٥.٤٧٪ گۆڕانکاری بەسەردا هات."
+     ]
+    },
+    {
+     "h": "چەمک: پلەی گەرمی ڕۆژانەی گەرمکردنەوە و ساردکردنەوە چۆن دروست دەبێت",
+     "t": [
+      "پلەی گەرمی ڕۆژانە (Degree Day) ئاستی ساردی یان گەرمی شوێنێک دەپێوێت. سەرەتا تێکڕای پلەی گەرمی ڕۆژ لە تێکڕای بەرزترین و نزمترین پلە بەدەست دێت و بەراورد بە پلەی گەرمی بنچینەیی دەکرێت؛ لە ئەمریکا پلەی گەرمی بنچینەیی ٦٥ پلەی فارنهایتە. ئەگەر تێکڕاکە لە ٦٥ بەرزتر بێت، جیاوازییەکەی «پلەی گەرمی ڕۆژانەی ساردکردنەوە» (CDD) و ئەگەر نزمتر بێت، جیاوازییەکەی «پلەی گەرمی ڕۆژانەی گەرمکردنەوە» (HDD)یە.",
+      "لۆژیکی ئابووری سادەیە: هەرچەند HDD زیاتر بێت، پێویستی بە گەرمکردنەوە و بەکارهێنانی گاز و بەرهەمە نەوتییەکان زیاترە؛ هەرچەند CDD زیاتر بێت، باری کارەبای هاوینە و بەکارهێنانی گازی وێستگەکان زیاترە. CME جەخت دەکاتەوە کە داواکاری گەرمکردنەوە لە زستانە نائاساییە ساردەکاندا نرخی گازی سروشتی بەرز دەکاتەوە. هەر گرێبەستێکی داهاتووی هێنری هاب یەکسانە بە ١٠٠٠٠ ملیۆن BTU.",
+      "«وەبەرهێنەری درێژخایەنیش هەستی هەیە؛ تەنها فێر بووە چارتی ڕۆژانە وەک کەشوهەوای ئەمڕۆ ببینێت، نەک وەک ئاووهەوای وڵات.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: شۆکی کەشوهەوایی، نەک خودی کەشوهەوا",
+     "t": [
+      "مو (Energy Economics، ٢٠٠٧) نیشانی دەدات کە گۆڕاوی «شۆکی کەشوهەوایی» کاریگەری بەرچاوی لەسەر تێکڕای مەرجدار و گۆڕانکاری مەرجداری نرخی گازی سروشتی هەیە و گۆڕانکاری لە ڕۆژی دووشەممە و ڕۆژی بڵاوکردنەوەی ڕاپۆرتی کۆگاکان بە شێوەیەکی بەرچاو بەرزترە.",
+      "کامپبڵ و دیبۆڵد (JASA، ٢٠٠٥) بە مۆدێلی زنجیرە کاتییەکانی تێکڕای پلەی گەرمی ڕۆژانەی شارەکانی ئەمریکا، دینامیکی بەهێز لە تێکڕای مەرجدار و گۆڕانکاری مەرجداری پلەی گەرمیدا دەدۆزنەوە و ئەنجام دەدەن کە ئەم جۆرە پێشبینییانە بۆ چالاکوانانی مشتەقە کەشوهەواییەکان سوودبەخشن.",
+      "لە بازاڕی شەربەتی پرتەقاڵدا، کە هەستیارییەکەی بۆ سەهۆڵبەندان ناسراوە، بۆدۆخ و هاوکارانی نیشانی دەدەن کە هۆکارە بنەڕەتییەکانی کەشوهەوا نزیکەی ٥٠٪ گۆڕانکارییەکانی قازانج ڕوون دەکەنەوە، هەرچەندە تەنها ٤.٥٪ ڕۆژانی زستان هاوکاتە لەگەڵ پلەی گەرمی سەهۆڵبەندان. پەیامی هاوبەش: نرخ بە پێشبینی پێش دەکەوێت و تەنها لادان لە چاوەڕوانی، هەواڵە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: لە پێشبینی پلەی گەرمی تا گوشار بۆ سەر نرخ",
+     "t": [
+      "HDDی پێشبینیکراو لەگەڵ ئاسایی و ساڵی پێشوو بەراورد بکەن؛ لادان لە ئاسایی بەشی داواکاری شۆکهێنەرە.",
+      "گۆڕانی پێشبینی لە نێوان دوو جێبەجێکردنی مۆدێلەکەدا بەدواداچوون بکەن؛ بەپێی دۆزینەوەکانی مو، شۆکە کە تێکڕا و گۆڕانکاری نرخ دەجوڵێنێت.",
+      "کۆگاکان لەگەڵ کەشوهەوا بخوێننەوە: زیادەی کۆگاکان بەراورد بە تێکڕای پێنج ساڵە، کاریگەری شەپۆلێکی سەرمایە کەم دەکاتەوە.",
+      "پێکهاتەی چەماوەکە ببینن: بەپێی ڕاپۆرتی AGA، لە ١٠ی کانوونی یەکەم نرخی ستریپی زستان ٠.٩٠ دۆلار نزمتر لە گرێبەستی نزیک داخرا کە گەورەترین داشکاندن بوو لە ٢٨ی کانوونی دووەمی ٢٠٢٦؛ واتە بازاڕ سەرمایەکە بە شێوەیەکی سەرەکی بۆ مانگی نزیک دەگەڕێنێتەوە.",
+      "بازاڕی جیهانی LNG لەبیر مەکەن: هێنری هاب لە ٤.٠ دۆلار لە ١١ی کانوونی یەکەم گەیشتە ٣.٦ دۆلار لە ١٨ی کانوونی یەکەم، هاوکات لەگەڵ دابەزینی نرخەکان لە ئاسیا و ئەوروپا."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتاکانی ئەمڕۆ: لە پلەی گەرمی ڕۆژانە تا بەهای گرێبەست",
+     "t": [
+      "هەنگاوی یەکەم، HDDی ڕۆژێکی گریمانەیی: بەرزترین گریمانەیی ٤٠ و نزمترین گریمانەیی ٢٠ پلەی فارنهایت؛ تێکڕا ٣٠ و HDD یەکسانە بە ٣٥.",
+      "هەنگاوی دووەم، کەمیی هەفتانە: ١٧٥ کەمکردنەوەی ١٢٨ واتە ٤٧ پلەی گەرمی ڕۆژانە کەمتر لە ئاسایی، یەکسانە بە ٢٦.٨٦٪؛ هەمان ژمارەی ٢٦.٩٪ی ڕاپۆرتی AGA. بەراورد بە ساڵی پێشوو، ٨٨ پلەی گەرمی ڕۆژانە کەمتر واتە ٤٠.٧٤٪.",
+      "هەنگاوی سێیەم، زیادەی کۆگاکان: ٣٧٥٦ کەمکردنەوەی ٣٥٣٧ یەکسانە بە ٢١٩ ملیار پێ سێجا، واتە ٦.١٩٪ بەرزتر لە تێکڕای پێنج ساڵە؛ نزیک بە ٦.٢٪ کە AGA ڕاپۆرتی کرد.",
+      "هەنگاوی چوارەم، بەهای دۆلاری جوڵەکە: دابەزینی یەکلاییکردنەوە لە ٣.٨٩٧ بۆ ٣.٦٠٧ دۆلار واتە ٠.٢٩ دۆلار بۆ هەر ملیۆن BTU، یەکسانە بە ٧.٤٤٪. بە قەبارەی گرێبەستی ١٠٠٠٠ ملیۆن BTU، ئەم جوڵەیە ٢٩٠٠ دۆلارە بۆ هەر گرێبەستێک."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بن",
+     "t": [
+      "هەفتەیەکی گەرمتر لە ئاسایی بەخۆی هەواڵ نییە ئەگەر پێشبینییەکان لە پێشەوە نیشانیان دابێت؛ نرخ کاردانەوە بۆ شۆک نیشان دەدات و گۆڕانکاری لە ڕۆژی ڕاپۆرتی کۆگاکان زیاترە.",
+      "پلەی گەرمی بنچینەیی ٦٥ پلە، گرێبەستێکی ئەمریکییە و کۆی نیشتمانی HDD کێشی ناوچە جیاوازەکان کۆ دەکاتەوە؛ شەپۆلێکی سەرمایە لە ناوچەیەکی پڕ بەکارهێناندا لەوانەیە کاریگەری گەورەتری لە ژمارەی نیشتمانی هەبێت.",
+      "قەرزاری گرێبەستەکانی وزە بەرزە: جوڵەی ٠.٢٩ دۆلاری لە یەک ڕۆژدا یەکسان بوو بە ٢٩٠٠ دۆلار بۆ هەر گرێبەستێک. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "HDD یان CDDی پێشبینیکراوت لەگەڵ ئاسایی و ساڵی پێشوو بەراورد کردووە؟",
+    "گۆڕانی پێشبینی لە نێوان جێبەجێکردنی مۆدێلەکاندا بەدواداچوون دەکەیت نەک ئاستی ڕەهای پلەی گەرمی؟",
+    "زیادە یان کەمی کۆگاکان بەراورد بە تێکڕای پێنج ساڵە هەژمار کردووە؟",
+    "کاتی بڵاوکردنەوەی ڕاپۆرتی هەفتانەی کۆگاکانت لە بەرنامەی مەترسی خۆتدا لەبەرچاو گرتووە؟",
+    "بەهای دۆلاری هەر جوڵەیەکی نرخ بەپێی قەبارەی گرێبەست دەزانیت؟"
+   ],
+   "mistakes": [
+    "کاردانەوە بۆ پلەی گەرمی ئەمڕۆ لە جیاتی لادانەکەی لە پێشبینی و ئاسایی.",
+    "پشتگوێخستنی کۆگاکان و بەرهەمهێنان لە کاتی لێکدانەوەی شەپۆلێکی سەرمادا.",
+    "بە یەکسان دانانی کاریگەری HDDی نیشتمانی لەگەڵ کاریگەری سەرمایە لە ناوچە پڕ بەکارهێنانەکاندا.",
+    "بە کەم سەیرکردنی گۆڕانکاری ڕۆژی ڕاپۆرتی کۆگاکان و ڕۆژی دووشەممە."
+   ],
+   "terms": [
+    [
+     "HDD",
+     "پلەی گەرمی ڕۆژانەی گەرمکردنەوە؛ بڕی نزمبوونی تێکڕای پلەی گەرمی ڕۆژ لە پلەی گەرمی بنچینەیی، پێوەری پێویستی بە گەرمکردنەوە."
+    ],
+    [
+     "CDD",
+     "پلەی گەرمی ڕۆژانەی ساردکردنەوە؛ بڕی بەرزبوونی تێکڕای پلەی گەرمی ڕۆژ لە پلەی گەرمی بنچینەیی، پێوەری پێویستی بە ساردکردنەوە."
+    ],
+    [
+     "Weather Surprise",
+     "لادانی پلەی گەرمی ڕوویداو یان پێشبینی نوێ لە چاوەڕوانی پێشووی بازاڕ کە نرخ و گۆڕانکاری دەجوڵێنێت."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1567,5 +1735,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:08:45+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:08:51+00:00"
+  }
  }
 }

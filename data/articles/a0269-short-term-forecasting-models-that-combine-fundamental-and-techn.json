@@ -420,6 +420,180 @@
      "تداوم جهت بازده گذشتهٔ هر دارایی در افق 1 تا 12 ماه که در آتی‌های کالا، ارز، سهام و اوراق مشاهده شده است."
     ]
    ]
+  },
+  "en": {
+   "title": "Short-term forecasting models based on the combination of fundamental and technical data",
+   "dek": "A theoretical and practical guide to combining fundamental signals (inventory levels, EIA report surprises, futures curve structure) with technical signals (time-series momentum) in the commodity market: Learn why combining two sources of information reduces forecast error and how to quantify the weight of each source using oil and copper data in December 2026.",
+   "sections": [
+    {
+     "h": "Context: US oil inventory decline and weekly Brent jump",
+     "t": [
+      "According to the US Energy Information Administration (EIA) report, US crude oil inventories fell by 2.1 million barrels in the week ending December 11 to 422.5 million barrels, while a Reuters survey expected an increase of 860,000 barrels. On the same day, Brent rose $2.44 to $85.61, and WTI traded at $78.06.",
+      "The fundamental picture is not uniform: crude oil stocks are 1% below the five-year average, but gasoline stocks increased by 3.1 million barrels and are about 2% above the five-year average; distillate stocks are about 5% below the average. On the other hand, market estimates point to a global inventory build averaging 3.5 million barrels per day in the first half of 2027.",
+      "Price data also shows divergence. Brent closed at $93.9 on December 22, with a one-week return of 12.9% and a one-year return of 55.28%; while WTI, at the last FRED recorded figure of December 15, was at $77.73 with a one-month change of -15.47%. In copper, LME inventories fell by 11.0 thousand tonnes in one week to 332.9 thousand tonnes."
+     ]
+    },
+    {
+     "h": "Concept: Two sources of information and the logic of forecast combination",
+     "t": [
+      "The short-term fundamental model in the commodity market relies on physical variables: inventory levels relative to the seasonal average, weekly report surprises (the difference between the actual figure and expectations), and the structure of the futures curve. The Theory of Storage is the basis of this approach: the difference between futures and spot prices (basis) depends on interest rates and the convenience yield, and the convenience yield increases as inventories decrease.",
+      "The short-term technical model relies on price behavior itself; its most well-known research example is time-series momentum, which is the continuation of the past return direction of any asset. Forecast combination means that instead of choosing one of the two models, we use the weighted average of the output of both; if the errors of the two models are not perfectly correlated, some of the errors cancel each other out.",
+      "“Fundamental analysis asks what this asset is; technical analysis asks what people are doing with it. The truth is usually found in the conversation between the two questions.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Combination, inventory, and momentum",
+     "t": [
+      "Clemen, in a comprehensive literature review on forecast combination, concluded that forecast accuracy can be significantly improved by combining several independent forecasts, and simple methods, including simple averaging, often perform acceptably against more complex methods.",
+      "Neely, Rapach, Tu, and Zhou showed in the US stock market that technical indicators have statistically and economically significant predictive power, both in-sample and out-of-sample, that is equal to or greater than macroeconomic variables; the two types of information are complementary throughout the business cycle, and their combination improves the forecast more than either one alone. This evidence relates to stocks, and its transfer to commodities is a hypothesis that must be tested.",
+      "In the commodity market, Gorton, Hayashi, and Rouwenhorst, using data from 31 commodity futures contracts from 1971 to 2010, showed that the futures risk premium changes with the level of physical inventory and that price metrics such as basis and past returns reflect the inventory situation; however, the position of traders in the futures market does not predict the risk premium. Fama and French also found evidence of futures price predictive power for 10 out of 21 commodities.",
+      "Moskowitz, Ooi, and Pedersen reported significant time-series momentum in all 58 liquid futures instruments in their study, including commodities; return persistence is observed in the 1 to 12-month horizon and reverses to some extent in longer horizons. Research on energy inventory reports also showed that measurement error in inventory surprises underestimates the estimated effect: the corrected coefficients for petroleum products were about twice the OLS estimate."
+     ]
+    },
+    {
+     "h": "Analytical framework: Building a composite score in four steps",
+     "t": [
+      "Standardization: Bring each signal to a common scale, for example, a sign (+1, 0, -1) or deviation from the mean divided by the historical standard deviation; without this step, combining signals is meaningless.",
+      "Fundamental score: Score inventory surprise, the distance of inventory from the five-year average for crude oil and products, and the supply-demand balance outlook separately, and take the average.",
+      "Technical score: Assess the sign of returns in several horizons (one week, one month, one year); alignment of horizons increases the credibility of the signal.",
+      "Weighting: Start with a simple average; if you have the out-of-sample error history of each model, determine the weight by the inverse of the error variance so that the more accurate model gets a larger share.",
+      "Date alignment: Read weekly fundamental data and daily prices in a common time slice; comparing the December 15 WTI price with the December 22 Brent price passes off a time difference as a fundamental difference."
+     ]
+    },
+    {
+     "h": "Example on today's data: Composite score for Brent oil and a look at copper",
+     "t": [
+      "Step 1, inventory surprise: The expectation figure of 860,000 barrels is equal to 0.86 million barrels; therefore, the surprise is -2.1 minus 0.86, which is -2.96 million barrels, meaning a larger decrease than expected. Since 422.5 million barrels is 1% below the five-year average, this average is estimated at about 426.77 million barrels.",
+      "Step 2, fundamental score with five signed indicators: negative inventory surprise (+1), crude oil below average (+1), gasoline above average (-1), distillate below average (+1), and global surplus outlook (-1). The average of these five indicators is 0.2, meaning a weak fundamental bias.",
+      "Step 3, Brent technical score: The one-week return of 12.9%, one-month of 1.44%, and one-year of 55.28% are all positive; therefore, the technical score is 1. From December 16 to December 22, Brent went from $85.61 to $93.9, which is 9.68%.",
+      "Step 4, combination: With a simple average, the composite score is 0.6. Assume the out-of-sample error variance of the fundamental model is 4 and the technical model is 9 (hypothetical). The inverse variance weight for the fundamental model is 9 divided by 13, which is 0.69, and for the technical model is 0.31, and the composite score reaches 0.45. If the errors are uncorrelated, the combination error variance is 2.77, which is 30.75% less than the best single model.",
+      "Step 5, copper: LME inventory before the decrease was 332.9 plus 11.0, which is 343.9 thousand tonnes, and its weekly drop is 3.20% (positive fundamental indicator); but the one-week return of copper is 2.77% and the one-month is -1.62%, meaning the technical signal is split. In such a case, the composite score is close to zero, and the model effectively says \"I don't know.\"",
+      "These scores are descriptions of the signal status, not price forecasts; only after out-of-sample testing on historical data can one say what relationship such a score has had with subsequent returns."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Data Snooping: Sullivan, Timmermann, and White showed that when we choose the best from a large set of technical rules, its apparent performance must be corrected for selection bias; combining dozens of signals and choosing the best weights doubles this risk.",
+      "Measurement error in fundamental data: Survey expectations and initial inventory figures are noisy and revised; do not base fixed weights on the price reaction to a single report.",
+      "Weight instability: A weight that was optimal in one period may perform worse than a simple average in the next regime; for this reason, simple and conservative weights are usually more stable. This is educational material, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have brought all signals to a common scale before combination.",
+    "I have aligned the fundamental and price data dates.",
+    "I have built the fundamental score from several indicators, not from a single report.",
+    "I have checked the alignment of returns across several horizons for the technical score.",
+    "I have determined weights only with out-of-sample error, not with in-sample fitting."
+   ],
+   "mistakes": [
+    "Choosing one of the two models instead of combining them after a few weeks of good performance.",
+    "Optimizing weights on the same data used for evaluation.",
+    "Comparing prices of two different dates and attributing the difference to fundamental factors.",
+    "Directly generalizing stock market research results to the commodity market without testing."
+   ],
+   "terms": [
+    [
+     "Forecast Combination",
+     "The weighted average of the output of several forecasting models to reduce total error; a simple average is often a suitable starting point."
+    ],
+    [
+     "Convenience Yield",
+     "The benefit of holding physical goods that increases with declining inventory and is reflected in the difference between futures and spot prices."
+    ],
+    [
+     "Time Series Momentum",
+     "The persistence of the past return direction of any asset in the 1 to 12-month horizon, which has been observed in commodity, currency, stock, and bond futures."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلەکانی پێشبینیکردنی کورتخایەن لەسەر بنەمای تێکەڵکردنی داتای بنەڕەتی و تەکنیکی",
+   "dek": "ڕێنمایی تیۆری و کردەیی بۆ تێکەڵکردنی ئاماژە بنەڕەتییەکان (موجوودی کۆگا، سەرسوڕمانی ڕاپۆرتی EIA، پێکهاتەی چەماوەی داهاتوو) لەگەڵ ئاماژە تەکنیکییەکان (مۆمێنتەمی زنجیرەی کاتی) لە بازاڕی کاڵادا: فێربە بۆچی تێکەڵکردنی دوو سەرچاوەی زانیاری هەڵەی پێشبینیکردن کەمدەکاتەوە و چۆن کێشی هەر سەرچاوەیەک بە داتای نەوت و مس لە کانوونی یەکەمی 2026 دیاری بکەیت.",
+   "sections": [
+    {
+     "h": "بستێنی بابەت: دابەزینی موجوودی نەوتی ئەمریکا و بازدانی هەفتانەی برێنت",
+     "t": [
+      "بەپێی ڕاپۆرتی ئیدارەی زانیاری وزەی ئەمریکا (EIA)، یەدەگی نەوتی خاوی ئەمریکا لە هەفتەی کۆتاییهاتوو بە 11ی کانوونی یەکەم 2.1 ملیۆن بەرمیل دابەزی و گەیشتە 422.5 ملیۆن بەرمیل، لە کاتێکدا ڕاپرسییەکەی ڕۆیتەرز چاوەڕێی زیادبوونی 860000 بەرمیلی دەکرد. لە هەمان ڕۆژدا برێنت 2.44 دۆلار بەرزبووەوە و گەیشتە 85.61 دۆلار و WTI بە 78.06 دۆلار مامەڵەی پێوەکرا.",
+      "وێنەی بنەڕەتی یەکدەست نییە: یەدەگی نەوتی خاو 1 لەسەد لە خوار تێکڕای پێنج ساڵەیە، بەڵام یەدەگی بەنزین 3.1 ملیۆن بەرمیل زیادی کردووە و نزیکەی 2 لەسەد لە سەرووی تێکڕای پێنج ساڵەوەیە؛ یەدەگی پاڵێوراو نزیکەی 5 لەسەد لە خوار تێکڕاکەیە. لە لایەکی دیکەوە، خەمڵاندنەکانی بازاڕ باس لە زیادبوونی موجوودی جیهانی بە تێکڕای 3.5 ملیۆن بەرمیل لە ڕۆژێکدا لە نیوەی یەکەمی 2027 دەکەن.",
+      "داتای نرخیش جیاوازی هەیە. برێنت ڕۆژی 22ی کانوونی یەکەم بە 93.9 دۆلار داخرا، بە قازانجی هەفتانەی 12.9 لەسەد و ساڵانەی 55.28 لەسەد؛ لە کاتێکدا WTI لە دوایین ژمارەی تۆمارکراوی FRED، واتە 15ی کانوونی یەکەم، لە 77.73 دۆلار و بە گۆڕانی مانگانەی -15.47 لەسەد بوو. لە مس، موجوودی LME لە یەک هەفتەدا 11.0 هەزار تەن کەم بوو و گەیشتە 332.9 هەزار تەن."
+     ]
+    },
+    {
+     "h": "چەمک: دوو سەرچاوەی زانیاری و لۆژیکی تێکەڵکردنی پێشبینی",
+     "t": [
+      "مۆدێلی بنەڕەتی کورتخایەن لە بازاڕی کاڵادا پشت بە گۆڕاوە فیزیکییەکان دەبەستێت: ئاستی موجوودی بەراورد بە تێکڕای وەرزی، سەرسوڕمانی ڕاپۆرتی هەفتانە (جیاوازی ژمارەی ڕاستەقینە لەگەڵ چاوەڕوانکراو) و پێکهاتەی چەماوەی داهاتوو. تیۆری کۆگاکردن (Theory of Storage) بنەمای ئەم ڕێبازەیە: جیاوازی نرخی داهاتوو و نەخت (Basis) بەستراوەتەوە بە ڕێژەی سوو و قازانجی سوودمەندی (Convenience Yield) و قازانجی سوودمەندی بە کەمبوونەوەی موجوودی زیاد دەکات.",
+      "مۆدێلی تەکنیکی کورتخایەن پشت بە ڕەفتاری خودی نرخ دەبەستێت؛ ناسراوترین نموونەی توێژینەوەیی ئەوە مۆمێنتەمی زنجیرەی کاتی (Time Series Momentum)ـە، واتە بەردەوامبوونی ئاراستەی قازانجی ڕابردووی هەر داراییەک. تێکەڵکردنی پێشبینی (Forecast Combination) واتە لە جیاتی هەڵبژاردنی یەکێک لە دوو مۆدێلەکە، تێکڕای کێشدارکراوی دەرەنجامی هەردووکیان بەکاربهێنین؛ ئەگەر هەڵەی دوو مۆدێلەکە بەتەواوی هاوبەست نەبێت، بەشێک لە هەڵەکان یەکتر پوچەڵ دەکەنەوە.",
+      "«شیکاریی بنەڕەتی دەپرسێت ئەم سامانە چییە؛ شیکاریی تەکنیکی دەپرسێت خەڵک چی لەگەڵیدا دەکەن. ڕاستی بە زۆری لە گفتوگۆی ئەم دوو پرسیارەدا دەدۆزرێتەوە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: تێکەڵکردن، موجوودی و مۆمێنتەم",
+     "t": [
+      "Clemen لە پێداچوونەوەیەکی گشتگیری ئەدەبیاتی تێکەڵکردنی پێشبینیدا گەیشتە ئەو ئەنجامەی کە وردیی پێشبینیکردن بە تێکەڵکردنی چەند پێشبینییەکی سەربەخۆ دەتوانێت بە شێوەیەکی بەرچاو باشتر بێت و ڕێبازە سادەکان، لەوانە تێکڕای سادە، زۆرجار بەرامبەر ڕێبازە ئاڵۆزترەکان ئەنجامێکی قبوڵکراویان هەیە.",
+      "Neely، Rapach، Tu و Zhou لە بازاڕی پشکی ئەمریکادا نیشانیاندا کە ئاماژە تەکنیکییەکان هێزی پێشبینیکردنی ماناداری ئاماری و ئابووری، ناو-نموونەیی و دەر-نموونەیی، هەیە کە هاوتایە یان زیاترە لە گۆڕاوە مەزنەکان؛ دوو جۆر زانیاری لە درێژایی سووڕی بازرگانیدا تەواوکەری یەکترن و تێکەڵکردنیان پێشبینی لە هەر کامیان بەتەنیا باشتر دەکات. ئەم بەڵگانە پەیوەستن بە پشک و گواستنەوەی بۆ کاڵا خۆی گریمانەیەکە کە دەبێت تاقی بکرێتەوە.",
+      "لە بازاڕی کاڵادا، Gorton، Hayashi و Rouwenhorst بە داتای 31 گرێبەستی داهاتووی کاڵا لە 1971 تا 2010 نیشانیاندا کە قازانجی مەترسی داهاتووەکان بە ئاستی موجوودی فیزیکی دەگۆڕێت و پێوەرە نرخییەکان وەک بیس و قازانجی ڕابردوو دۆخی موجوودی ڕەنگ دەدەنەوە؛ بەڵام پێگەی مامەڵەکاران لە بازاڕی داهاتوودا قازانجی مەترسی پێشبینی ناکات. Fama و Frenchیش بۆ 10 کاڵا لە 21 کاڵا بەڵگەی هێزی پێشبینیکردنی نرخی داهاتوویان دۆزییەوە.",
+      "Moskowitz، Ooi و Pedersen مۆمێنتەمی زنجیرەی کاتی ماناداریان لە هەر 58 ئامێری داهاتووی نەختینەی توێژینەوەکەیان، لەوانە کاڵاکان، ڕاگەیاند؛ بەردەوامی قازانج لە ئاسۆی 1 تا 12 مانگ دەبینرێت و لە ئاسۆ درێژترەکاندا تا ڕادەیەک دەگەڕێتەوە. توێژینەوەیەک دەربارەی ڕاپۆرتەکانی موجوودی وزەش نیشانیدا هەڵەی پێوانەکردن لە سەرسوڕمانی موجوودیدا، کاریگەری خەمڵێنراو کەم نیشان دەدات: هاوکۆلکە چاککراوەکان بۆ بەرهەمە نەوتییەکان نزیکەی دوو هێندەی خەمڵاندنی OLS بوو."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: دروستکردنی خاڵی تێکەڵکراو لە چوار هەنگاودا",
+     "t": [
+      "ستانداردکردن: هەر ئاماژەیەک ببە بۆ پێوەرێکی هاوبەش، بۆ نموونە نیشانەی (+1، 0، -1) یان لادان لە تێکڕا دابەش بە لادانی پێوانەیی مێژوویی؛ بەبێ ئەم هەنگاوە، تێکەڵکردنی ئاماژەکان هیچ مانایەکی نییە.",
+      "خاڵی بنەڕەتی: سەرسوڕمانی موجوودی، مەودای موجوودی لە تێکڕای پێنج ساڵە بۆ نەوتی خاو و بەرهەمەکان، و ئاسۆی هاوسەنگی خواست و خستنەڕوو بە جیا خاڵبەندی بکە و تێکڕایان بگرە.",
+      "خاڵی تەکنیکی: نیشانەی قازانج لە چەند ئاسۆدا (یەک هەفتە، یەک مانگ، یەک ساڵ) هەڵسەنگێنە؛ هاوئاراستەیی ئاسۆکان متمانەی ئاماژەکە زیاتر دەکات.",
+      "کێشدانان: بە تێکڕای سادە دەست پێ بکە؛ ئەگەر مێژووی هەڵەی دەر-نموونەیی هەر مۆدێلێکت هەیە، کێشەکە بە پێچەوانەی ڤاریانسی هەڵە دیاری بکە تا مۆدێلی وردتر پشکی زیاتری هەبێت.",
+      "گونجاندنی بەروارەکان: داتا بنەڕەتییە هەفتانەییەکان و نرخە ڕۆژانەییەکان لە یەک بڕگەی کاتیدا بخوێنەرەوە؛ بەراوردکردنی نرخی 15ی کانوونی یەکەمی WTI لەگەڵ نرخی 22ی کانوونی یەکەمی برێنت، جیاوازی کاتی لە جیاتی جیاوازی بنەڕەتی دەخاتە ڕوو."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: خاڵی تێکەڵکراو بۆ نەوتی برێنت و نیگایەک بۆ مس",
+     "t": [
+      "هەنگاوی 1، سەرسوڕمانی موجوودی: ژمارەی چاوەڕوانکراوی 860000 بەرمیل یەکسانە بە 0.86 ملیۆن بەرمیل؛ کەواتە سەرسوڕمان یەکسانە بە -2.1 کەمکردنەوەی 0.86 واتە -2.96 ملیۆن بەرمیل، واتە دابەزینێکی گەورەتر لە چاوەڕوانی. چونکە 422.5 ملیۆن بەرمیل 1 لەسەد لە خوار تێکڕای پێنج ساڵەیە، ئەم تێکڕایە نزیکەی 426.77 ملیۆن بەرمیل خەمڵێنراوە.",
+      "هەنگاوی 2، خاڵی بنەڕەتی بە پێنج نیشانەی نیشانەدارەوە: سەرسوڕمانی نەرێنی موجوودی (+1)، نەوتی خاو لە خوار تێکڕا (+1)، بەنزین لە سەرووی تێکڕا (-1)، پاڵێوراو لە خوار تێکڕا (+1) و ئاسۆی زیادەی جیهانی (-1). تێکڕای ئەم پێنج نیشانەیە 0.2یە، واتە ئاراستەی بنەڕەتی لاوازە.",
+      "هەنگاوی 3، خاڵی تەکنیکی برێنت: قازانجی هەفتانەی 12.9، مانگانەی 1.44 و ساڵانەی 55.28 لەسەد هەرسێکیان ئەرێنین؛ کەواتە خاڵی تەکنیکی 1ە. لە 16ی کانوونی یەکەم تا 22ی کانوونی یەکەم، برێنت لە 85.61 بۆ 93.9 دۆلار، واتە 9.68 لەسەد، ڕۆیشتووە.",
+      "هەنگاوی 4، تێکەڵکردن: بە تێکڕای سادە، خاڵی تێکەڵکراو 0.6ە. گریمانە بکە ڤاریانسی هەڵەی دەر-نموونەیی مۆدێلی بنەڕەتی 4 و مۆدێلی تەکنیکی 9 بێت (گریمانەیی). کێشی پێچەوانەی ڤاریانس بۆ مۆدێلی بنەڕەتی 9 دابەش بە 13 واتە 0.69 و بۆ مۆدێلی تەکنیکی 0.31 دەبێت و خاڵی تێکەڵکراو دەگاتە 0.45. ئەگەر هەڵەکان ناهاوبەست بن، ڤاریانسی هەڵەی تێکەڵکردن 2.77ە، واتە 30.75 لەسەد کەمتر لە باشترین مۆدێلی تاک.",
+      "هەنگاوی 5، مس: موجوودی LME پێش دابەزین 332.9 کۆی 11.0 واتە 343.9 هەزار تەن بووە و دابەزینی هەفتانەکەی 3.20 لەسەدە (نیشانەی بنەڕەتی ئەرێنی)؛ بەڵام قازانجی هەفتانەی مس 2.77 لەسەد و مانگانەی -1.62 لەسەدە، واتە ئاماژەی تەکنیکی دووپارەیە. لە دۆخێکی وادا خاڵی تێکەڵکراو نزیک بە سفرە و مۆدێلەکە بە کردەیی دەڵێت «نازانم».",
+      "ئەم خاڵانە وەسفی دۆخی ئاماژەکانن، نەک پێشبینیکردنی نرخ؛ تەنیا دوای تاقیکردنەوەی دەر-نموونەیی لەسەر داتای مێژوویی دەکرێت بگوترێت خاڵێکی لەم جۆرە چ پەیوەندییەکی بە قازانجی داهاتووەوە هەبووە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "داتاکۆڵین (Data Snooping): Sullivan، Timmermann و White نیشانیاندا کە کاتێک لە کۆمەڵەیەکی گەورە لە یاسا تەکنیکییەکان باشترینیان هەڵدەبژێرین، ئەنجامی ڕواڵەتییەکەی دەبێت بۆ لایەنگری هەڵبژاردن چاک بکرێت؛ تێکەڵکردنی دەیان ئاماژە و هەڵبژاردنی باشترین کێشەکان هەمان مەترسی دوو هێندە دەکات.",
+      "هەڵەی پێوانەکردن لە داتای بنەڕەتیدا: چاوەڕوانی ڕاپرسییەکان و ژمارە سەرەتاییەکانی موجوودی پڕ لە ژاوەژاون و پێداچوونەوەیان بۆ دەکرێت؛ کاردانەوەی نرخ بەرامبەر ڕاپۆرتێکی تاک مەکە بە بنەمای کێشی جێگیر.",
+      "ناجێگیری کێشەکان: کێشێک کە لە قۆناغێکدا باشترین بووە، لە ڕژێمی داهاتوودا ڕەنگە خراپتر لە تێکڕای سادە کار بکات؛ هەر بۆیە کێشە سادە و پارێزکارانەکان زۆرجار جێگیرترن. ئەم بابەتە فێرکارییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "هەموو ئاماژەکانم پێش تێکەڵکردن بردووەتە سەر پێوەرێکی هاوبەش.",
+    "بەرواری داتای بنەڕەتی و نرخم لەگەڵ یەک گونجاندووە.",
+    "خاڵی بنەڕەتیم لە چەند نیشانەیەک دروست کردووە، نەک لە ڕاپۆرتێکی تاک.",
+    "هاوئاراستەیی قازانج لە چەند ئاسۆدا بۆ خاڵی تەکنیکی لێکۆڵینەوەم کردووە.",
+    "کێشەکانم تەنیا بە هەڵەی دەر-نموونەیی دیاری کردووە، نەک بە گونجاندنی ناو-نموونەیی."
+   ],
+   "mistakes": [
+    "هەڵبژاردنی یەکێک لە دوو مۆدێلەکە لە جیاتی تێکەڵکردنیان دوای چەند هەفتەیەک لە ئەنجامی باش.",
+    "باشترکردنی کێشەکان لەسەر هەمان ئەو داتایەی بۆ هەڵسەنگاندن بەکاردێت.",
+    "بەراوردکردنی نرخی دوو بەرواری جیاواز و پاڵدانی جیاوازییەکە بۆ هۆکارە بنەڕەتییەکان.",
+    "گشتاندنی ڕاستەوخۆی ئەنجامی توێژینەوەکانی بازاڕی پشک بۆ بازاڕی کاڵا بەبێ تاقیکردنەوە."
+   ],
+   "terms": [
+    [
+     "Forecast Combination",
+     "تێکڕای کێشداری دەرەنجامی چەند مۆدێلێکی پێشبینیکردن بۆ کەمکردنەوەی هەڵەی گشتی؛ تێکڕای سادە زۆرجار خاڵی دەستپێکی گونجاوە."
+    ],
+    [
+     "Convenience Yield",
+     "قازانجی هەڵگرتنی کاڵای فیزیکی کە بە کەمبوونەوەی موجوودی زیاد دەکات و لە جیاوازی نرخی داهاتوو و نەختدا ڕەنگ دەداتەوە."
+    ],
+    [
+     "Time Series Momentum",
+     "بەردەوامی ئاراستەی قازانجی ڕابردووی هەر داراییەک لە ئاسۆی 1 تا 12 مانگ کە لە داهاتووەکانی کاڵا، دراو، پشک و کاغەزەکاندا بینراوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2185,5 +2359,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:13:48+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:13:54+00:00"
+  }
  }
 }

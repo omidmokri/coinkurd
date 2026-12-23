@@ -392,6 +392,182 @@
      "سهم هزینه‌های ثابت در ساختار هزینهٔ عملیاتی که حساسیت سود به فروش را بالا می‌برد."
     ]
    ]
+  },
+  "en": {
+   "title": "Corporate Financial Leverage and Stock Returns: Debt-to-EBITDA in a Period of Expensive Refinancing",
+   "dek": "Learn how the Debt-to-EBITDA ratio translates into interest coverage, equity value, and financial distress risk during a period of refinancing at higher rates, and why research evidence has found a negative relationship between leverage and stock returns, contrary to simple expectations; using a hypothetical company and December 2026 data.",
+   "sections": [
+    {
+     "h": "Context: The Maturity Wall and High-Yield Bonds Under Pressure",
+     "t": [
+      "The yield on the 10-year U.S. Treasury closed at 5.02% on December 21, and the S&P 500 index was at 7349.16 points on the same day. At this rate level, corporate debt refinancing is no longer a routine task.",
+      "According to an Ankura report on December 17, new bonds are priced about 100 basis points more expensive than the debt they replace, and the maturity of non-financial speculative-grade debt globally from 2027 to 2028 has more than doubled, reaching $588 billion.",
+      "In the high-yield bond market, the risk premium of CCC bonds relative to BB reached 1150 basis points, the widest level in three years; the total high-yield bond spread has widened by 71 basis points since late October, reaching 385. The twelve-month default rate for private credit loans was also 5.8% in November. As the Reuters report puts it, a company that looked healthy with a 2% financing cost appears much more leveraged when refinancing at a rate near 10%."
+     ]
+    },
+    {
+     "h": "Concept: Debt-to-EBITDA, Interest Coverage, and Equity Leverage",
+     "t": [
+      "The Debt-to-EBITDA ratio shows how many years it takes for a company to pay off its debt using operating profit before depreciation and amortization. This ratio alone does not account for the interest rate; its complement is Interest Coverage, which is EBITDA divided by interest expense. In expensive refinancing, the debt ratio remains constant, but interest coverage collapses.",
+      "The second mechanism is value leverage: equity value equals the total value of the firm minus debt. The larger the share of debt in the total value, the larger the percentage change in equity value for a one percent change in operating value. The total value-to-EBITDA multiple for the entire U.S. market excluding financial firms was about 16.95 in January 2026.",
+      "“Debt is an accelerator in a boom and an anchor in a bust; one tool, two faces.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: The Low-Leverage Stock Return Puzzle",
+     "t": [
+      "The simple expectation is that stocks of leveraged companies should have higher expected returns due to greater risk. However, George and Hwang (Journal of Financial Economics, 2010) noted that stock returns have a negative relationship with the intensity of financial distress and leverage. Their explanation: companies with high distress costs choose low leverage but remain exposed to the systematic risk of these costs in bad economic states; the low-leverage return premium was small or insignificant before 1980 and large and significant thereafter.",
+      "Campbell, Hilscher, and Szilagyi (Journal of Finance, 2008) in \"In Search of Distress Risk\" showed that since 1981, stocks of distressed companies have had abnormally low returns; meaning the market has not paid a sufficient premium for accepting bankruptcy risk.",
+      "Novy-Marx (Review of Finance, 2011) showed that operating leverage, i.e., the share of fixed operating costs, predicts the cross-section of stock returns, and sorting strategies based on it have had significant excess returns. Practical message: financial leverage should be viewed alongside operating leverage, as both increase the sensitivity of earnings to the economic cycle.",
+      "Conclusion: High leverage does not necessarily create a higher return premium; evidence points more toward a \"discount\" for distressed and leveraged stocks. Therefore, leverage analysis is a tool for identifying left-tail risk, not a tool for hunting returns."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Refinancing Stress Test",
+     "t": [
+      "Step 1, Maturity Map: Separate the debts that mature in the next two years; refinancing risk is only active on this portion.",
+      "Step 2, New Rate: Replace the current coupon rate with today's market rate for the same credit rating. Market evidence shows new bonds are priced about 100 basis points higher than old debt, and for lower ratings, the gap is much larger.",
+      "Step 3, New Interest Coverage: Divide EBITDA by the new interest expense and, alongside it, test an EBITDA decline scenario; profit decline and debt expensiveness usually occur simultaneously.",
+      "Step 4, Impact on Equity: Estimate total value using the EV/EBITDA multiple, subtract debt, and measure the sensitivity of equity value to changes in EBITDA."
+     ]
+    },
+    {
+     "h": "Example on Today's Data: A hypothetical company with debt five times EBITDA",
+     "t": [
+      "Step 1, Structure: Consider a company with an annual EBITDA of 100 and debt of $500 million (hypothetical). The Debt-to-EBITDA ratio is 5. With a 2% financing cost, annual interest is 10 and interest coverage is 10 times.",
+      "Step 2, Refinancing: If the entire debt is refinanced at a rate near 10%, interest reaches 50 and interest coverage falls to 2 times; the Debt-to-EBITDA ratio, however, remains 5. The additional annual cost is $40 million, equivalent to 40% of EBITDA.",
+      "Step 3, Equity Value: With the 16.95 multiple of the total market excluding financial firms, total value is 1695 and equity value is 1195 million dollars. The value leverage multiple (total value to equity value) is 1.42.",
+      "Step 4, Decline Scenario: If EBITDA drops by 20% (hypothetical) and the multiple remains constant, total value becomes 1356 and equity value becomes 856; meaning a 28.37% drop in equity against a 20% drop in operating profit. Simultaneously, interest coverage in the refinancing scenario reaches 1.6 times."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "The total value multiple does not remain constant in a crisis; in practice, an EBITDA drop is usually accompanied by a multiple contraction, and the equity drop will be greater than the 28.37% in the example.",
+      "Do not interpret the Debt-to-EBITDA ratio without a maturity map and coupon rate; the real risk is in the gap between the old coupon and the new rate and in the timing of maturities.",
+      "Adjusted EBITDA in company reports is often more optimistic than actual cash flow, and a large part of defaults in the private credit market occurs in the form of distressed maturity extensions. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have extracted the maturities for the next two years and the current coupon rate.",
+    "I have recalculated the interest coverage with today's market rate for the same rating.",
+    "I have tested the simultaneous scenario of EBITDA decline and debt expensiveness.",
+    "I have measured the sensitivity of equity value with the total value-to-equity value multiple.",
+    "I have examined operating leverage alongside financial leverage."
+   ],
+   "mistakes": [
+    "Assuming that higher leverage automatically provides higher expected returns, contrary to cross-sectional evidence.",
+    "Relying on the Debt-to-EBITDA ratio without looking at interest expense and maturity.",
+    "Buying distressed stocks in the hope of a rebound, despite evidence of low returns for this group.",
+    "Using management's adjusted EBITDA instead of operating cash flow."
+   ],
+   "terms": [
+    [
+     "Debt/EBITDA",
+     "The ratio of debt to earnings before interest, taxes, depreciation, and amortization; the number of years of operating profit required to cover debt."
+    ],
+    [
+     "Interest Coverage Ratio",
+     "EBITDA or operating profit divided by interest expense; the company's ability to pay interest."
+    ],
+    [
+     "Distress Risk",
+     "The risk of a company's inability to meet debt obligations; distressed stocks have had low returns in post-1981 evidence."
+    ],
+    [
+     "Operating Leverage",
+     "The share of fixed costs in the operating cost structure that increases the sensitivity of earnings to sales."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "قەرزی کۆمپانیاکان و قازانجی پشکەکان: قەرز بە ڕێژەی EBITDA لە سەردەمی دووبارە دابینکردنەوەی گران",
+   "dek": "فێربن کە چۆن ڕێژەی قەرز بە EBITDA لە سەردەمی دووبارە دابینکردنەوە بە ڕێژەی سوودی بەرزتر، دەگۆڕێت بۆ داپۆشینی سوود، بەهای پشک و مەترسیی تێوەگلانی دارایی، و بۆچی بەڵگە توێژینەوەییەکان پەیوەندی نێوان قەرز و قازانجی پشکەکانیان بە پێچەوانەی چاوەڕوانییە سادەکان، بە نەرێنی دۆزیوەتەوە؛ لەگەڵ کۆمپانیایەکی خەیاڵی و داتاکانی کانوونی یەکەمی 2026.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: دیواری وادەی کۆتایی و قەواڵە پڕمەترسییەکان لەژێر گوشاردا",
+     "t": [
+      "قازانجی قەواڵەی 10 ساڵەی ئەمریکا لە 21ی کانوونی یەکەم لەسەر 5.02 لەسەد داخرا و پێنوێنی S&P 500 لە هەمان ڕۆژدا 7349.16 خاڵ بوو. لەم ئاستەی ڕێژەی سوودەدا، دووبارە دابینکردنەوەی قەرزی کۆمپانیاکان ئیتر کارێکی ڕۆتین نییە.",
+      "بەپێی ڕاپۆرتی Ankura لە 17ی کانوونی یەکەم، قەواڵە نوێیەکان نزیکەی 100 خاڵی بنەڕەتی گرانتر لەو قەرزە نرخ بۆ دادەنرێت کە جێگەی دەگرنەوە، و وادەی کۆتایی قەرزی نا-دارایی بە پلەی سفتەبازانە لە ئاستی جیهانیدا لە 2027 تا 2028 زیاتر لە دوو هێندە بووە و دەگاتە 588 ملیار دۆلار.",
+      "لە بازاڕی قەواڵەی پڕقازانجدا، جیاوازی مەترسیی قەواڵەی CCC بەراورد بە BB گەیشتە 1150 خاڵی بنەڕەتی کە فراوانترین ئاستە لە سێ ساڵی ڕابردوودا؛ جیاوازی گشتی قەواڵە پڕقازانجەکان لە کۆتاییەکانی تشرینی یەکەمەوە 71 خاڵی بنەڕەتی فراوانتر بوو و گەیشتە 385. ڕێژەی نەدانی قەرزی دوازدە مانگەی قەرزە تایبەتەکانیش لە تشرینی دووەمدا 5.8 لەسەد بوو. بە واتای هەمان ڕاپۆرتی ڕۆیتەرز، کۆمپانیایەک کە بە تێچووی دابینکردنی دارایی 2 لەسەد تەندروست دەردەکەوت، لە دووبارە دابینکردنەوە بە ڕێژەی نزیک بە 10 لەسەد زۆر قەرزارتر دەردەکەوێت."
+     ]
+    },
+    {
+     "h": "چەمک: قەرز بە EBITDA، داپۆشینی سوود و قەرزی بەهای پشک",
+     "t": [
+      "ڕێژەی قەرز بە EBITDA نیشان دەدات کۆمپانیا بە قازانجی کارپێکردنی پێش دابەزینی بەها چەند ساڵی پێویستە تا قەرزەکەی بداتەوە. ئەم ڕێژەیە بە تەنیا ڕێژەی سوود نابینێت؛ تەواوکەرەکەی داپۆشینی سوودە (Interest Coverage)، واتە EBITDA دابەش بە تێچووی سوود. لە دووبارە دابینکردنەوەی گراندا، ڕێژەی قەرز جێگیر دەمێنێتەوە بەڵام داپۆشینی سوود دادەڕمێت.",
+      "میکانیزمی دووەم، قەرزی بەهاکەیە: بەهای پشک یەکسانە بە بەهای گشتی کۆمپانیا کەمکردنەوەی قەرز. هەرچەند قەرز بەشێکی گەورەتری بەهای گشتی بێت، یەک لەسەد گۆڕانکاری لە بەهای کارپێکردندا، ڕێژەیەکی گەورەتر لە بەهای پشک دروست دەکات. ڕێژەی بەهای گشتی بە EBITDA بۆ تەواوی بازاڕی ئەمریکا بەبێ کۆمپانیا داراییەکان لە کانوونی دووەمی 2026 نزیکەی 16.95 بوو.",
+      "«قەرز لە گەشانەوەدا خێراکەرە و لە داکشاندا لەنگەر؛ یەک ئامراز، دوو ڕوو.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: مەتەڵی قازانجی کەمی پشکە قەرزارەکان",
+     "t": [
+      "چاوەڕوانی سادە ئەوەیە کە پشکی کۆمپانیا قەرزارەکان، بەهۆی مەترسی زیاترەوە، قازانجی چاوەڕوانکراوی بەرزتریان هەبێت. بەڵام جۆرج و هوانگ (Journal of Financial Economics، 2010) بیریان هێنایەوە کە قازانجی پشکەکان لەگەڵ توندیی تێوەگلانی دارایی و قەرز پەیوەندی نەرێنییان هەیە. ڕوونکردنەوەکەیان: ئەو کۆمپانیایانەی تێچووی تێوەگلانی بەرزیان هەیە، قەرزی کەم هەڵدەبژێرن بەڵام هێشتا لە بەرامبەر مەترسی سیستەماتیکی ئەم تێچووانە لە دۆخە خراپەکانی ئابووریدا ماونەتەوە؛ قازانجی قەرزی کەم پێش 1980 بچووک یان بێ واتابوو و دوای ئەوە گەورە و واتادار بووە.",
+      "کەمبڵ، هیڵشەر و سیلاگی (Journal of Finance، 2008) لە «لە گەڕان بەدوای مەترسی تێوەگلان» نیشانیاندا لە 1981 بەدواوە پشکی کۆمپانیا تێوەگلاوەکان قازانجی نائاسایی کەمیان هەبووە؛ واتە بازاڕ بۆ وەرگرتنی مەترسی مایەپووچبوون قازانجی پێویستی نەداوە.",
+      "نۆڤی-مارکس (Review of Finance، 2011) نیشانی دا قەرزی کارپێکردن، واتە بەشی تێچووە جێگیرەکانی کارپێکردن، قازانجی کاتی پشکەکان پێشبینی دەکات و ستراتیژییەکانی ڕیزبەندی لەسەر بنەمای ئەوە قازانجی زیادەی واتاداریان هەبووە. پەیامی کردەیی: قەرزی دارایی دەبێت لەپاڵ قەرزی کارپێکردندا ببینرێت، چونکە هەردووکیان هەستیاری قازانج بە سووڕی ئابووری بەرز دەکەنەوە.",
+      "کۆتایی: قەرزی بەرز بە مەرج نییە قازانجی بەرزتر دروست بکات؛ بەڵگەکان زیاتر لە «داشکاندن»ی پشکی تێوەگلاو و قەرزار دەدوێن. کەواتە شیکاری قەرز، ئامێری ناسینەوەی مەترسی لای چەپە، نەک ئامێری ڕاوکردنی قازانج."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: تاقیکردنەوەی گوشاری دووبارە دابینکردنەوە",
+     "t": [
+      "هەنگاوی یەکەم، نەخشەی وادەی کۆتایی: ئەو قەرزانەی کە لە دوو ساڵی داهاتوودا وادەیان کۆتایی دێت جیا بکەنەوە؛ مەترسی دووبارە دابینکردنەوە تەنیا لەسەر ئەم بەشە چالاکە.",
+      "هەنگاوی دووەم، ڕێژەی نوێ: ڕێژەی کوپۆنی ئێستا لەگەڵ ڕێژەی بازاڕی ئەمڕۆ بۆ هەمان پلەی متمانەی دارایی جێگۆڕکێ بکەن. بەڵگەکانی بازاڕ نیشان دەدات قەواڵە نوێیەکان نزیکەی 100 خاڵی بنەڕەتی بەرزتر لە قەرزی کۆن نرخ بۆ دادەنرێت و بۆ پلە نزمەکان مەوداکە زۆر زیاترە.",
+      "هەنگاوی سێیەم، داپۆشینی سوودی نوێ: EBITDA دابەش بە تێچووی سوودی نوێ بکەن و لەپاڵ ئەوەدا، سیناریۆی دابەزینی EBITDA تاقی بکەنەوە؛ دابەزینی قازانج و گرانی قەرز بەزۆری بەیەکەوە ڕوودەدەن.",
+      "هەنگاوی چوارەم، کاریگەری لەسەر پشک: بەهای گشتی بە ڕێژەی EV/EBITDA مەزەندە بکەن، قەرز کەم بکەنەوە و هەستیاری بەهای پشک بە گۆڕانی EBITDA بپێون."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: کۆمپانیایەکی خەیاڵی بە قەرزی پێنج هێندەی EBITDA",
+     "t": [
+      "هەنگاوی 1، پێکهاتە: کۆمپانیایەک بە EBITDAی ساڵانەی 100 و قەرزی 500 ملیۆن دۆلار لەبەرچاو بگرن (خەیاڵی). ڕێژەی قەرز بە EBITDA یەکسانە بە 5. بە تێچووی دابینکردنی دارایی 2 لەسەد، سوودی ساڵانە 10 و داپۆشینی سوود 10 هێندەیە.",
+      "هەنگاوی 2، دووبارە دابینکردنەوە: ئەگەر تەواوی قەرز بە ڕێژەی نزیک بە 10 لەسەد دووبارە دابین بکرێتەوە، سوود دەگاتە 50 و داپۆشینی سوود بۆ 2 هێندە دادەڕمێت؛ ڕێژەی قەرز بە EBITDA بەڵام هەر 5ە. تێچووی زیادەی ساڵانە 40 ملیۆن دۆلار، بەرامبەرە بە 40 لەسەدی EBITDA.",
+      "هەنگاوی 3، بەهای پشک: بە ڕێژەی 16.95ی تەواوی بازاڕ بەبێ کۆمپانیا داراییەکان، بەهای گشتی 1695 و بەهای پشک 1195 ملیۆن دۆلارە. ڕێژەی قەرزی بەها (بەهای گشتی بە بەهای پشک) 1.42یە.",
+      "هەنگاوی 4، سیناریۆی دابەزین: ئەگەر EBITDA 20 لەسەد دابەزێت (خەیاڵی) و ڕێژەکە جێگیر بمێنێتەوە، بەهای گشتی 1356 و بەهای پشک دەبێتە 856؛ واتە دابەزینی 28.37 لەسەدی پشک لە بەرامبەر دابەزینی 20 لەسەدی قازانجی کارپێکردن. هاوکات داپۆشینی سوود لە سیناریۆی دووبارە دابینکردنەوەدا دەگاتە 1.6 هێندە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بن",
+     "t": [
+      "ڕێژەی بەهای گشتی لە قەیراندا جێگیر نامێنێتەوە؛ لە کردەدا دابەزینی EBITDA بەزۆری لەگەڵ کەمبوونەوەی ڕێژەکەدایە و دابەزینی پشک لە 28.37 لەسەدی نموونەکە زیاتر دەبێت.",
+      "ڕێژەی قەرز بە EBITDA بەبێ نەخشەی وادەی کۆتایی و ڕێژەی کوپۆن لێک مەدەنەوە؛ مەترسی ڕاستەقینە لە مەودای کوپۆنی کۆن و ڕێژەی نوێ و لە کاتبەندی وادەی کۆتاییەکانە.",
+      "EBITDAی دەستکاریکراو لە ڕاپۆرتی کۆمپانیاکاندا زۆرجار گەشبینانەترە لە تەوژمی نەختی ڕاستەقینە و نەدانی قەرز لە بازاڕی قەرزی تایبەتدا بەشێکی گەورەی بە شێوەی درێژکردنەوەی وادەی کۆتایی لەژێر گوشاردا ڕوودەدات. ئەم بابەتە فێرکارییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "وادەی کۆتایی دوو ساڵی داهاتوو و ڕێژەی کوپۆنی ئێستام دەرهێناوە.",
+    "داپۆشینی سوودم بە ڕێژەی بازاڕی ئەمڕۆ بۆ هەمان پلە دووبارە ژماردووەتەوە.",
+    "سیناریۆی هاوکاتی دابەزینی EBITDA و گرانی قەرزم تاقی کردووەتەوە.",
+    "هەستیاری بەهای پشکم بە ڕێژەی بەهای گشتی بە بەهای پشک پێواوە.",
+    "قەرزی کارپێکردنم لەپاڵ قەرزی داراییدا تاوتوێ کردووە."
+   ],
+   "mistakes": [
+    "گریمانەی ئەوەی کە قەرزی بەرز بە خۆکاری قازانجی چاوەڕوانکراوی بەرزتر دەدات، پێچەوانەی بەڵگە کاتییەکانە.",
+    "پشت بەستن بە ڕێژەی قەرز بە EBITDA بەبێ بینینی تێچووی سوود و وادەی کۆتایی.",
+    "کڕینی پشکی تێوەگلاو بە هیوای بەرزبوونەوە، لەگەڵ بوونی بەڵگەی قازانجی کەمی ئەم گروپە.",
+    "بەکارهێنانی EBITDAی دەستکاریکراوی بەڕێوەبەرایەتی لە جیاتی تەوژمی نەختی کارپێکردن."
+   ],
+   "terms": [
+    [
+     "Debt/EBITDA",
+     "ڕێژەی قەرز بە قازانجی کارپێکردنی پێش سوود، باج و دابەزینی بەها؛ ژمارەی ئەو ساڵانەی کە قازانجی کارپێکردن بۆ داپۆشینی قەرز پێویستە."
+    ],
+    [
+     "Interest Coverage Ratio",
+     "EBITDA یان قازانجی کارپێکردن دابەش بە تێچووی سوود؛ توانای کۆمپانیا لە پێدانی سوود."
+    ],
+    [
+     "Distress Risk",
+     "مەترسی توانانەبوونی کۆمپانیا لە جێبەجێکردنی پابەندییەکانی قەرز؛ پشکی تێوەگلاو لە بەڵگەکانی دوای 1981 قازانجی کەمیان هەبووە."
+    ],
+    [
+     "Operating Leverage",
+     "بەشی تێچووە جێگیرەکان لە پێکهاتەی تێچووی کارپێکردندا کە هەستیاری قازانج بە فرۆش بەرز دەکاتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1567,5 +1743,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:16:04+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:16:09+00:00"
+  }
  }
 }

@@ -400,6 +400,178 @@
      "سنجهٔ فراریت بنزین؛ هرچه کمتر، فراریت کمتر و تولید گران‌تر."
     ]
    ]
+  },
+  "en": {
+   "title": "RBOB Gasoline Crack and Spread: Driving Season and Refinery Margins",
+   "dek": "An educational guide on quantifying the gasoline crack spread using RBOB and WTI crude contracts, distinguishing it from the diesel crack and the 3:2:1 spread, and understanding why changes in summer gasoline formulations and the driving season shift refinery margins throughout the year.",
+   "sections": [
+    {
+     "h": "Context: Cheap winter gasoline and inventories above the average",
+     "t": [
+      "According to S&P Global on December 11, 2026, the front-month RBOB contract on NYMEX fell 12.22 cents to settle at $2.3563 per gallon, the lowest level since March; however, RBOB is still 33.9% higher than the previous year. On the same day, January ULSD fell 13.08 cents to $3.2193 per gallon, and January WTI dropped $4.71 to close at $77.20.",
+      "Based on weekly EIA data, total motor gasoline inventories rose by 3.1 million barrels in the week ending December 11 and are about 2% above the five-year average, while crude oil inventories fell by 2.1 million barrels to 422.5 million barrels—contrary to the increase expected in the Reuters poll—placing them 1% below the five-year average, with distillate stocks about 5% below that average.",
+      "On the crude oil side, WTI closed at $77.73 on December 15 with a one-month change of -15.47%, but Brent reached $93.9 on December 22 with a one-week change of 12.9%. Such a jump in feedstock costs, without a corresponding move in products, directly compresses refining margins."
+     ]
+    },
+    {
+     "h": "Concept: Gasoline crack, diesel crack, and the 3:2:1 spread",
+     "t": [
+      "The crack spread is the price difference between refined products and crude oil, providing an approximation of the gross refining margin. Since RBOB and ULSD are traded in cents or dollars per gallon and crude oil in dollars per barrel, according to CME, the product price must be multiplied by 42 (42 gallons per barrel) to express the spread in dollars per barrel.",
+      "The simple gasoline crack (1:1) is equal to the per-barrel price of RBOB minus the price of WTI. The 3:2:1 spread pits three crude oil contracts against two gasoline contracts and one ULSD contract, because, as per CME, the output of a typical refinery is roughly twice as much gasoline as distillate fuel.",
+      "RBOB is the base blendstock gasoline, and its formula changes throughout the year. According to the EIA, the hot summer months require a different formula than the cold winter months; the U.S. Environmental Protection Agency mandates a lower Reid Vapor Pressure (RVP) for summer gasoline, with a cap of 9.0 psi in the contiguous United States. Gasoline with lower RVP is more expensive to produce because it requires more costly blending components."
+     ]
+    },
+    {
+     "h": "Research Evidence: Cointegration, spread stationarity, and hedging",
+     "t": [
+      "Research by Girma and Paulson in the Journal of Futures Markets showed that futures prices for crude oil, unleaded gasoline, and heating oil are cointegrated and the spread between crude oil and its products is stationary; risky arbitrage opportunities in the three common oil spreads have been profitable and statistically significant in the past, although the authors clarify that one cannot be certain these opportunities still exist.",
+      "Haigh and Holt in the Journal of Applied Econometrics analyzed crude oil, heating oil, and unleaded gasoline futures contracts simultaneously and showed that time-varying hedge ratios that account for volatility spillovers create a significant reduction in crack hedge uncertainty, even after transaction costs.",
+      "Market evidence also shows the range of crack volatility: according to RBN Energy, the U.S. Gulf Coast 3-2-1 spread retreated from just over $31.56 per barrel on November 18, 2025, to $23.25 on December 1, coinciding with the seasonal decline in diesel demand."
+     ]
+    },
+    {
+     "h": "Analytical Framework: The gasoline crack seasonal calendar",
+     "t": [
+      "Formula change: According to the EIA, the summer season for refineries and major terminals is from May 1 to September 15, and for retailers from June 1 to September 15; therefore, spring RBOB contracts price in the more expensive summer gasoline.",
+      "Return to winter formula: According to the EIA, in the fall, there is typically a return to winter gasoline because its production cost is lower; this is a structural component of gasoline crack weakness in winter.",
+      "Inventories: Comparing gasoline stocks with the five-year average measures supply pressure on the crack; the current surplus is about 2%.",
+      "Separating gasoline and diesel: In winter, the diesel crack usually carries the main burden of the margin; therefore, always decompose the 3:2:1 spread into its two components.",
+      "Specific regions: California has a stricter constraint with a summer RVP cap of 7.0 psi, and its regional crack behaves independently of NYMEX RBOB."
+     ]
+    },
+    {
+     "h": "Example using today's data: December 11 settlement cracks",
+     "t": [
+      "Step 1, unit conversion: RBOB at $2.3563 per gallon equals $98.96 per barrel, and ULSD at $3.2193 per gallon equals $135.21 per barrel.",
+      "Step 2, simple cracks: The gasoline crack equals $98.96 minus $77.20, which is $21.76 per barrel, and the diesel crack is $58.01 per barrel; the diesel crack is about 2.67 times the gasoline crack, reflecting the winter face of the market.",
+      "Step 3, 3:2:1 spread: Two barrels of gasoline and one barrel of ULSD minus three barrels of WTI, divided by three, gives $33.84 per barrel; a figure higher than the CME educational example of $30.40, with nearly one-third coming from the diesel share.",
+      "Step 4, same-day movement: The 12.22-cent drop in RBOB is equivalent to $5.13 per barrel, and WTI fell $4.71; thus, the gasoline crack compressed by $0.42 per barrel that day. A year ago, considering the 33.9% growth, RBOB was about $1.76 per gallon.",
+      "Step 5, feedstock pressure scenario: If WTI rises by the 12.9% weekly growth of Brent and RBOB remains constant, WTI reaches $87.16 and the gasoline crack decreases from $21.76 to $11.80 per barrel; this is a hypothetical educational scenario, not a forecast."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The NYMEX crack is not the actual margin of any refinery; the type of crude oil, product yields, operating costs, and regional prices change it. Comparing RBN figures for the Gulf Coast with the NYMEX spread should be done with caution.",
+      "Historical stationarity of the spread is no guarantee of its return; Girma and Paulson themselves clarify that it is not known whether past opportunities still exist.",
+      "Match contract months; combining the front-month RBOB with the next-month WTI or with Brent makes the crack appear artificially large or small.",
+      "A fixed hedge ratio is less efficient during periods of volatility spillovers, and a static hedge may reduce risk less than expected. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Convert RBOB and ULSD prices to dollars per barrel by multiplying by 42.",
+    "Calculate the gasoline crack and diesel crack separately and assess the contribution of each to the 3:2:1.",
+    "Mark the summer and winter formula change dates on the contract calendar.",
+    "Compare gasoline inventories weekly with the five-year average.",
+    "Use the same maturity month for the product and crude oil in the crack calculation."
+   ],
+   "mistakes": [
+    "Subtracting the dollar-per-gallon price from the dollar-per-barrel price without unit conversion.",
+    "Attributing the strength of the 3:2:1 spread to gasoline while diesel is keeping it elevated.",
+    "Ignoring the difference between summer and winter formulas when comparing spring and fall contracts.",
+    "Assuming a certain return of the spread to the historical mean."
+   ],
+   "terms": [
+    [
+     "RBOB",
+     "The base blendstock gasoline for NYMEX futures contracts that is blended with ethanol and traded in dollars per gallon."
+    ],
+    [
+     "Crack Spread",
+     "The price difference between refined products and crude oil in dollars per barrel; an approximation of the gross refining margin."
+    ],
+    [
+     "Reid Vapor Pressure (RVP)",
+     "A measure of gasoline volatility; the lower it is, the lower the volatility and the more expensive the production."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کرکی بەنزین و سپریدی RBOB: وەرزی شۆفێری و حاشییەی پاڵاوگەکان",
+   "dek": "فێرکاریی پێوانەکردنی کرکی بەنزین بە بەکارهێنانی گرێبەستەکانی RBOB و نەوتی WTI، جیاکردنەوەی لە کرکی دیزڵ و سپریدی 3:2:1، و تێگەیشتن لەوەی بۆچی گۆڕانی فۆرموولەی بەنزینی هاوینە و وەرزی شۆفێری، حاشییەی پاڵاوگەکان لە درێژایی ساڵدا دەگۆڕێت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بەنزینی زستانەی هەرزان و کۆگاکانی پڕتر لە تێکڕا",
+     "t": [
+      "بەپێی ڕاپۆرتی S&P Global لە 11ی دیسەمبەری 2026، گرێبەستی مانگی ئێستای RBOB لە نایمێکس 12.22 سەنت دابەزی و لە 2.3563 دۆلار بۆ هەر گالۆنێک جێگیر بوو کە نزمترین ئاست بوو لە مانگی مارسەوە؛ لەگەڵ ئەوەشدا RBOB هێشتا 33.9٪ لە ساڵی پێشوو بەرزترە. لە هەمان ڕۆژدا ULSDی مانگی ژانویە 13.08 سەنت دابەزی و گەیشتە 3.2193 دۆلار بۆ هەر گالۆنێک و WTIی ژانویە 4.71 دۆلار دابەزی و لە 77.20 دۆلار داخرا.",
+      "بەپێی داتای هەفتانەی EIA، کۆگاکانی گشتیی بەنزینی ماتۆڕ لە هەفتەی کۆتاییهاتوو لە 11ی دیسەمبەر 3.1 ملیۆن بەرمیل زیادی کرد و نزیکەی 2٪ لە تێکڕای پێنج ساڵە بەرزترە، لە کاتێکدا کۆگاکانی نەوتی خاو بە کەمبوونەوەی 2.1 ملیۆن بەرمیل، بە پێچەوانەی چاوەڕوانیی زیادبوون لە ڕاپرسیی ڕۆیتەرز، گەیشتە 422.5 ملیۆن بەرمیل و 1٪ لە خوار تێکڕای پێنج ساڵەوەیە و کۆگاکانی بەرهەمە پاڵێوراوەکان نزیکەی 5٪ لە خوار ئەو ئاستەوەن.",
+      "لە لایەنی نەوتی خاوەوە، WTI لە 15ی دیسەمبەر لە 77.73 دۆلار داخرا بە گۆڕانکاریی مانگانەی -15.47٪، بەڵام برێنت لە 22ی دیسەمبەر گەیشتە 93.9 دۆلار و گۆڕانکاریی هەفتانەکەی 12.9٪ بوو. ئەم بازدانە لە تێچووی خاوی بەرهەمهێنان، بەبێ جووڵەی هاوتەریبی بەرهەمەکان، ڕاستەوخۆ حاشییەی پاڵاوتن تەنگ دەکاتەوە."
+     ]
+    },
+    {
+     "h": "چەمک: کرکی بەنزین، کرکی دیزڵ و سپریدی 3:2:1",
+     "t": [
+      "کرک (Crack Spread) مەودای نێوان نرخی بەرهەم و نرخی نەوتی خاوە و خەمڵاندنێک لە حاشییەی گشتیی پاڵاوتن دەدات. لەبەر ئەوەی RBOB و ULSD بە سەنت یان دۆلار بۆ هەر گالۆنێک و نەوتی خاو بە دۆلار بۆ هەر بەرمیلێک مامەڵەیان پێوە دەکرێت، بەپێی ڕوونکردنەوەی CME دەبێت نرخی بەرهەم لە 42 بدرێت (هەر بەرمیلێک 42 گالۆنە) تا سپریدەکە بە دۆلار بۆ هەر بەرمیلێک دەرببڕدرێت.",
+      "کرکی سادەی بەنزین (1:1) یەکسانە بە نرخی بەرمیلی RBOB کەمکردنەوەی نرخی WTI. سپریدی 3:2:1 سێ گرێبەستی نەوتی خاو لە بەرامبەر دوو گرێبەستی بەنزین و یەک گرێبەستی ULSD دادەنێت، چونکە بەپێی لێکدانەوەی CME دەرچوونی بەنزینی پاڵاوگەیەکی ئاسایی نزیکەی دوو هێندەی سووتەمەنیی پاڵێوراوە.",
+      "RBOB بەنزینی بنەڕەتیی تێکەڵکراوە و فۆرموولەکەی لە درێژایی ساڵدا دەگۆڕێت. بە وتەی EIA، مانگە گەرمەکانی هاوین فۆرموولەیەکی جیاواز لە مانگە ساردەکانی زستان دەخوازن؛ ئاژانسی پاراستنی ژینگەی ئەمریکا بۆ بەنزینی هاوینە پەستانی هەڵمی ڕید (RVP)ی نزمترینی دیاری کردووە و لە بەشی بەردەوامی ئەمریکادا سەقفەکەی 9.0 پاوەند بۆ هەر ئینج چوارگۆشەیە. بەنزین بە RVPی نزمتر گرانتر بەرهەم دێت چونکە پێکهاتەی تێکەڵکراوی گرانتر پێویستە."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: هاو-کۆبوونەوە، جێگیریی سپرید و دڵنیایی (پۆششی مەترسی)",
+     "t": [
+      "توێژینەوەی Girma و Paulson لە Journal of Futures Markets دەریخست کە نرخەکانی داهاتووی نەوتی خاو، بەنزینی بێ سەرەم و نەوتی گەرمکەرەوە هاو-کۆبوونەوەیان هەیە و سپریدی نێوان نەوتی خاو و بەرهەمەکانی جێگیرە؛ دەرفەتەکانی ئاربیتراژی مەترسیدار لە سێ سپریدە باوەکەی نەوتدا لە ڕابردوودا قازانج بەخش و لە ڕووی ئامارییەوە مانادار بوون، هەرچەندە نووسەران جەخت دەکەنەوە کە ناتوانرێت دڵنیا بین ئەو دەرفەتانە هێشتا بوونیان هەیە.",
+      "Haigh و Holt لە Journal of Applied Econometrics گرێبەستەکانی داهاتووی نەوتی خاو، نەوتی گەرمکەرەوە و بەنزینی بێ سەرەمیان بە هاوکات شیکار کرد و نیشانیان دا کە ڕێژەکانی پۆششی گۆڕاو بە کات کە لافاوی گۆڕانکارییەکان لەبەرچاو دەگرن، تەنانەت دوای تێچووی مامەڵەش، کەمبوونەوەیەکی مانادار لە نادڵنیایی پۆششی کرک دروست دەکەن.",
+      "بەڵگەی بازاڕیش مەودای گۆڕانکاریی کرک نیشان دەدات: بە ڕاپۆرتی RBN Energy، سپریدی 3-2-1ی کەناری کەنداوی ئەمریکا لە کەمێک زیاتر لە 31.56 دۆلار بۆ هەر بەرمیلێک لە 18ی نۆڤەمبەری 2025 بۆ 23.25 دۆلار لە 1ی دیسەمبەر پاشەکشەی کرد، هاوکات لەگەڵ دابەزینی وەرزیی خواست بۆ دیزڵ."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: خشتەی وەرزیی کرکی بەنزین",
+     "t": [
+      "گۆڕانی فۆرموولە: بەپێی EIA وەرزی هاوینە بۆ پاڵاوگەکان و وێستگە گەورەکان لە 1ی مایۆ تا 15ی سێپتەمبەر و بۆ فرۆشیارانی وردە لە 1ی ژووئەن تا 15ی سێپتەمبەرە؛ بۆیە گرێبەستەکانی RBOBی بەهار، بەنزینی هاوینەی گرانتر نرخ‌دانانی بۆ دەکرێت.",
+      "گەڕانەوە بۆ فۆرموولەی زستانە: بە وتەی EIA لە پاییزدا بەزۆری دەگەڕێنەوە بۆ بەنزینی زستانە چونکە تێچووی بەرهەمهێنانی کەمترە؛ ئەمە بەشێکی پێکهاتەیی لاوازیی کرکی بەنزینە لە زستاندا.",
+      "کۆگاکان: بەراوردکردنی کۆگاکانی بەنزین لەگەڵ تێکڕای پێنج ساڵە، پەستانی خستنەڕوو لەسەر کرک دەپێوێت؛ زیادەی ئێستا نزیکەی 2٪یە.",
+      "جیاکردنەوەی بەنزین و دیزڵ: لە زستاندا کرکی دیزڵ بەزۆری باری سەرەکیی حاشییەکە دەکێشێت؛ بۆیە سپریدی 3:2:1 هەمیشە بۆ دوو بەشەکەی دابەش بکەن.",
+      "ناوچە تایبەتەکان: کالیفۆرنیا بە سەقفی RVPی هاوینەی 7.0 psi سنووردارکردنی توندتری هەیە و کرکی ناوچەییەکەی جیا لە RBOBی نایمێکس ڕەفتار دەکات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: کرکەکانی جێگیربوونی 11ی دیسەمبەر",
+     "t": [
+      "هەنگاوی 1، گۆڕینی یەکە: RBOB بە 2.3563 دۆلار بۆ هەر گالۆنێک یەکسانە بە 98.96 دۆلار بۆ هەر بەرمیلێک و ULSD بە 3.2193 دۆلار بۆ هەر گالۆنێک یەکسانە بە 135.21 دۆلار بۆ هەر بەرمیلێک.",
+      "هەنگاوی 2، کرکە سادەکان: کرکی بەنزین یەکسانە بە 98.96 کەمکردنەوەی 77.20 واتە 21.76 دۆلار بۆ هەر بەرمیلێک و کرکی دیزڵ یەکسانە بە 58.01 دۆلار بۆ هەر بەرمیلێک؛ کرکی دیزڵ نزیکەی 2.67 هێندەی کرکی بەنزینە کە ڕووخساری زستانەی بازاڕ نیشان دەدات.",
+      "هەنگاوی 3، سپریدی 3:2:1: دوو بەرمیل بەنزین و یەک بەرمیل ULSD کەمکردنەوەی سێ بەرمیل WTI، دابەشکردن بەسەر سێ، 33.84 دۆلار بۆ هەر بەرمیلێک دەدات؛ ژمارەیەک بەرزتر لە نموونەی فێرکاریی CME بە 30.40 دۆلار کە نزیکەی یەک لەسەر سێی لە پشکی دیزڵەوە دێت.",
+      "هەنگاوی 4، جووڵەی هەمان ڕۆژ: دابەزینی 12.22 سەنتەی RBOB بەرامبەرە بە 5.13 دۆلار بۆ هەر بەرمیلێک و WTI 4.71 دۆلار دابەزی؛ کەواتە کرکی بەنزین لەو ڕۆژەدا 0.42 دۆلار بۆ هەر بەرمیلێک تەنگ بووەوە. RBOB ساڵێک لەمەوبەر، بە لەبەرچاوگرتنی گەشەی 33.9٪، نزیکەی 1.76 دۆلار بۆ هەر گالۆنێک بووە.",
+      "هەنگاوی 5، سیناریۆی پەستانی خاوی بەرهەمهێنان: ئەگەر WTI بە ئەندازەی گەشەی هەفتانەی 12.9٪ی برێنت بەرز ببێتەوە و RBOB جێگیر بمێنێت، WTI دەگاتە 87.16 دۆلار و کرکی بەنزین لە 21.76 بۆ 11.80 دۆلار بۆ هەر بەرمیلێک کەم دەبێتەوە؛ ئەمە سیناریۆیەکی گریمانەیی فێرکارییە، نەک پێشبینی."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "کرکی نایمێکس حاشییەی ڕاستەقینەی هیچ پاڵاوگەیەک نییە؛ جۆری نەوتی خاو، بەرهەمی بەرهەمەکان، تێچووی کارگێڕی و نرخە ناوچەییەکان دەیگۆڕن. بەراوردکردنی ژمارەکانی RBN بۆ کەناری کەنداو لەگەڵ سپریدی نایمێکس دەبێت بە وریاییەوە ئەنجام بدرێت.",
+      "جێگیریی مێژوویی سپرید گەرەنتیی گەڕانەوەی نییە؛ Girma و Paulson خۆیان جەخت دەکەنەوە کە دیار نییە دەرفەتەکانی ڕابردوو هێشتا بوونیان هەبێت.",
+      "مانگەکانی گرێبەست لەگەڵ یەکتر بگونجێنن؛ تێکەڵکردنی RBOBی مانگی ئێستا لەگەڵ WTIی مانگی داهاتوو یان لەگەڵ برێنت، کرکەکە بە شێوەیەکی دەستکرد گەورە یان بچووک نیشان دەدات.",
+      "ڕێژەی پۆششی جێگیر لە قۆناغەکانی لافاوی گۆڕانکارییەکاندا کارایی کەمتری هەیە و پۆششی جێگیر ڕەنگە مەترسی لەوەی چاوەڕوان دەکرێت کەمتر کەم بکاتەوە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "نرخی RBOB و ULSD بە لێدانی لە 42 بۆ دۆلار بۆ هەر بەرمیلێک بگۆڕن.",
+    "کرکی بەنزین و کرکی دیزڵ بە جیا حیساب بکەن و پشکی هەر کامیان لە 3:2:1 بپێون.",
+    "بەروارەکانی گۆڕانی فۆرموولەی هاوینە و زستانە لەسەر خشتەی گرێبەستەکان نیشانە بکەن.",
+    "کۆگاکانی بەنزین هەموو هەفتەیەک لەگەڵ تێکڕای پێنج ساڵە بەراورد بکەن.",
+    "مانگی وادەی بەرهەم و نەوتی خاو لە حیسابکردنی کرکدا یەکسان وەربگرن."
+   ],
+   "mistakes": [
+    "کەمکردنەوەی نرخی دۆلار بۆ هەر گالۆنێک لە نرخی دۆلار بۆ هەر بەرمیلێک بەبێ گۆڕینی یەکە.",
+    "پاڵپێوەنانی هێزی سپریدی 3:2:1 بۆ بەنزین لە کاتێکدا دیزڵ بەرز ڕایگرتووە.",
+    "پشتگوێخستنی جیاوازیی فۆرموولەی هاوینە و زستانە لە بەراوردکردنی گرێبەستەکانی بەهار و پاییز.",
+    "گریمانەی گەڕانەوەی یەکلاکەرەوەی سپرید بۆ تێکڕای مێژوویی."
+   ],
+   "terms": [
+    [
+     "RBOB",
+     "بەنزینی بنەڕەتیی تێکەڵکراوی گرێبەستەکانی داهاتووی نایمێکس کە لەگەڵ ئەتانۆڵ تێکەڵ دەکرێت و بە دۆلار بۆ هەر گالۆنێک مامەڵەی پێوە دەکرێت."
+    ],
+    [
+     "Crack Spread",
+     "مەودای نرخی بەرهەمە پاڵێوراوەکان لەگەڵ نەوتی خاو بە دۆلار بۆ هەر بەرمیلێک؛ خەمڵاندنێک لە حاشییەی گشتیی پاڵاوتن."
+    ],
+    [
+     "Reid Vapor Pressure (RVP)",
+     "پێوانەی فراریی بەنزین؛ هەرچی کەمتر بێت، فراریی کەمتر و بەرهەمهێنان گرانترە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1583,5 +1755,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:06:39+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:06:44+00:00"
+  }
  }
 }

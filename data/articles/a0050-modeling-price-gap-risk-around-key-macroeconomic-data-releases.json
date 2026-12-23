@@ -392,6 +392,170 @@
      "دستوری که پس از رسیدن به قیمت توقف، فقط در قیمت محدود یا بهتر اجرا می‌شود و ممکن است پر نشود."
     ]
    ]
+  },
+  "en": {
+   "title": "Modeling Price Gap Risk During Key Macroeconomic Data Releases",
+   "dek": "Education in Price Gap Risk Quantification: Learn why a stop-loss during CPI and PCE releases is not a price guarantee, and how to use the gap scenario to adjust EUR/USD position size ahead of the November PCE release.",
+   "sections": [
+    {
+     "h": "Context: Today's PCE Release and the Fresh Memory of the CPI Shock",
+     "t": [
+      "Today, December 23, the U.S. Bureau of Economic Analysis (BEA) releases the November Personal Consumption Expenditures (PCE) price index at 8:30 a.m. Eastern Time. Bank estimates for core PCE monthly growth are around 0.25 percent versus 0.29 percent in October, and headline annual inflation is projected to decline from 3.8 to 3.7 percent.",
+      "The foreign exchange market still remembers the impact of the December 10 CPI release: the unrounded core CPI figure was 0.245 percent, while consensus expected 0.2 percent. Following this figure, the euro futures contract on the CME dropped to a daily low of 1.0750 and settled at 1.0755, the lowest level since March 2025, alongside a simultaneous increase in the CVOL implied volatility index.",
+      "One day earlier, on the Federal Reserve's rate decision day, the dollar initially surged upon the announcement of a rate hike but gave back all of those gains and more, closing the day about 0.14 percent lower. Based on website data, EUR/USD on December 22 was recorded at 1.069 with a monthly change of -2.28 percent, and the U.S. Dollar Index (DXY) closed at 106.16."
+     ]
+    },
+    {
+     "h": "Concept: Price Gap as a Jump Component of Returns",
+     "t": [
+      "A price gap means the price moves from one level to another without any trades being recorded at intermediate levels. At the moment of a macroeconomic data release, order book liquidity decreases, and the first price after the news can be several tens of pips away. In this state, a standard stop-loss order becomes a market order, and, as stated by the U.S. Securities and Exchange Commission bulletin, its execution price may deviate significantly from the stop price; a stop-limit order may also not be executed at all.",
+      "From a modeling perspective, short-term returns can be viewed as the sum of a continuous component (normal volatility) and a jump component. The size of the jump is a function of the surprise, which is the distance between the actual figure and market expectations. Bates (1996) showed that a purely stochastic volatility model cannot explain the implied excess kurtosis in Deutsche Mark options except with unreasonable parameters; meaning that jumps are an inseparable part of the exchange rate process.",
+      "“A still market is not calm; it is storing energy. The tighter the coil, the sharper the next move.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Surprise, Mean Jumps, and Risk Concentration on Announcement Days",
+     "t": [
+      "Andersen, Bollerslev, Diebold, and Vega (2003), using high-frequency exchange rate data, economic forecasts, and announced figures, showed that announcement surprises generate jumps in the conditional mean of the exchange rate and that the market reacts asymmetrically to news: bad news has a larger impact than good news.",
+      "Faust et al. (2007), examining the high-frequency response of exchange rates and interest rates to macro announcements, found that stronger-than-expected releases strengthen the dollar on the same day; thus, the direction of the gap is linked to the sign of the surprise, although its magnitude is not constant.",
+      "In the stock market, Savor and Wilson (2013) estimated the average excess return of scheduled announcement days from 1958 to 2009 at 11.4 basis points versus 1.1 basis points on other days; meaning the announcement day return is about 10.36 times higher, and more than 60 percent of the annual risk premium is earned on these exact days. The message for risk management is clear: risk and reward are concentrated in a few days."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Measuring Positions Using the Worst-Case Gap Scenario",
+     "t": [
+      "Step one, calendar: record the exact release time, consensus figure, and previous figure. Step two, standardized surprise: divide the difference between the actual figure and consensus by the standard deviation of past surprises of the same data to make news intensity comparable.",
+      "Step three, gap scenario: for each level of surprise, define a probable gap size and calculate the loss using the maximum of the \"stop-loss distance\" and \"gap size\" instead of just the stop-loss distance. Step four, position sizing: divide the risk budget by the worst-case scenario loss, not by the stop-loss distance.",
+      "Step five, liquidity: in low-volume markets, such as the year-end days of December, the bid-ask spread widens and market orders are filled further away from the observed price; the common recommendation is that with the same number of units, higher risk is carried, and the size must be reduced."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: EUR/USD Ahead of the PCE Release",
+     "t": [
+      "The core CPI surprise on December 10 was 0.245 minus 0.2, which equals 0.045 percentage points. For today's PCE, the distance between the 0.25 estimate and the October figure of 0.29 is negative 0.04 percentage points; thus, the market expects a deceleration, and any number close to the October figure is considered a bullish inflation surprise.",
+      "Scale of normal movement: a -0.4 percent weekly change in EUR/USD at a price of 1.069 is equivalent to 42.76 pips; meaning the total net movement of a week is within a few tens of pips, and a news gap of a similar magnitude can occur in a few seconds.",
+      "A hypothetical $10,000 account with 1 percent risk has a $100 risk budget. With a hypothetical 25-pip stop-loss and a value of $10 per pip for one standard lot, the normal position size is 100 divided by 250, which equals 0.4 lots.",
+      "Now consider a hypothetical 60-pip gap at the moment of the release, which bypasses the stop-loss: the actual loss is 0.4 × 60 × 10 = $240, which is 2.4 percent of the account and 2.4 times the budget. If the hypothetical probability of such a gap is 0.3, the expected loss becomes 0.7 × 100 + 0.3 × 240 = $142.",
+      "Adjusted size: for the worst-case scenario not to exceed $100, the size must be 100 divided by 600, or about 0.1667 lots; and if the criterion is the expected loss, 100 divided by 355 (i.e., 175 plus 180) yields about 0.2817 lots. Both numbers are clearly smaller than 0.4 lots."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Model risk: the probability and size of the gap are hypothetical and must be estimated from the history of the same data and the same currency pair. Reaction asymmetry, meaning the larger impact of bad news, necessitates evaluating both sides of the scenario separately.",
+      "Execution risk: a stop-loss at the moment of news is not a price guarantee, and a stop-limit may not be filled, leaving the position unprotected. Initial reactions are also unreliable; Fed day showed that the initial spike can be completely reversed during the same session. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you recorded the release time, consensus figure, and previous figure of the data before opening a position?",
+    "Have you calculated the loss using the maximum of the stop-loss distance and the scenario gap size, rather than just the stop-loss?",
+    "Have you reduced the position size based on the worst-case scenario or expected loss?",
+    "Have you factored the widening spread and price slippage during low-volume hours and days into the cost?",
+    "Have you evaluated positive and negative surprise scenarios separately?"
+   ],
+   "mistakes": [
+    "Assuming the stop-loss is executed precisely at the designated price.",
+    "Trading based on the reaction of the first few seconds, while a full reversal on the same day is possible.",
+    "Using normal-day volatility to measure release-day risk.",
+    "Ignoring the previous figure and revisions when assessing surprises."
+   ],
+   "terms": [
+    [
+     "Price Gap",
+     "Price jumping between two consecutive trades without trading at intermediate levels; the most important source of stop-loss slippage."
+    ],
+    [
+     "Announcement Surprise",
+     "The distance of the released figure from market expectations, which determines the magnitude and direction of the price jump."
+    ],
+    [
+     "Stop-Limit Order",
+     "An order that, once the stop price is reached, is executed only at the limit price or better and may not be filled."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلکردنی مەترسیی کەلێنی نرخ لە کاتی بڵاوکردنەوەی داتاکانی سەرەکیی ئابووریی گشتی",
+   "dek": "فێرکاریی پێوانەکردنی مەترسیی کەلێنی نرخ: فێربە بۆچی «ستۆپ لۆس» (حد ضرر) لە ساتەوەختی بڵاوکردنەوەی CPI و PCE گەرەنتیی نرخ نییە و چۆن لەگەڵ سیناریۆی کەلێندا، قەبارەی پۆزیشنی EUR/USD پێش بڵاوکردنەوەی PCEی مانگی نۆڤەمبەر ڕێک دەخەیت.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: بڵاوکردنەوەی PCEی ئەمڕۆ و بیرەوەریی تازەی شۆکی CPI",
+     "t": [
+      "ئەمڕۆ، ٢٣ی دیسەمبەر، نووسینگەی شیکاریی ئابووریی ئەمریکا (BEA) شاخصی نرخی خەرجیی بەکاربەری کەسی (PCE)ی مانگی نۆڤەمبەر کاتژمێر ٨:٣٠ بە کاتی ڕۆژهەڵاتی ئەمریکا بڵاو دەکاتەوە. مەزەندەی بانکەکان بۆ گەشەی مانگانەی PCEی بنەڕەتی نزیکەی ٠.٢٥٪ بەرامبەر بە ٠.٢٩٪ی ئۆکتۆبەرە و پێشبینی دەکرێت هەڵاوسانی ساڵانەی گشتی لە ٣.٨ بۆ ٣.٧٪ دابەزیبێت.",
+      "بازاڕی دراو هێشتا کاریگەریی بڵاوکردنەوەی CPI لە ١٠ی دیسەمبەر لە یادە: ژمارەی خاوێنەکراوی CPIی بنەڕەتی ٠.٢٤٥٪ بوو، لە کاتێکدا کۆدەنگیی بازاڕ چاوەڕێی ٠.٢٪ی دەکرد. دوای ئەم ژمارەیە، گرێبەستی داهاتووی یۆرۆ لە CME تا نزمترین ئاستی ڕۆژانەی ١.٠٧٥٠ دابەزی و لە ١.٠٧٥٥ یەکلایی بووەوە؛ نزمترین ئاست لە مارسی ٢٠٢٥، لەگەڵ بەرزبوونەوەی هاوکاتی شاخصی نوسانی چاوەڕوانکراوی CVOL.",
+      "ڕۆژێک پێشتر، لە ڕۆژی بڕیاری فیدراڵ ڕیزێڤ، دۆلار سەرەتا بە ڕاگەیاندنی بەرزکردنەوەی سوود بازێکی دا، بەڵام هەموو ئەو بەرزبوونەوەیە و زیاتریشی گەڕاندەوە و ڕۆژەکەی بە نزیکەی ٠.١٤٪ نزمتر داخست. بە پشتبەستن بە داتای ماڵپەڕەکە، EUR/USD لە ڕۆژی ٢٢ی دیسەمبەر لەسەر ١.٠٦٩ بە گۆڕانی مانگانەی -٢.٢٨٪ تۆمار کراوە و شاخصی دۆلار (DXY) لەسەر ١٠٦.١٦ داخراوە."
+     ]
+    },
+    {
+     "h": "چەمک: کەلێنی نرخ وەک بەشێکی بازدانی گەڕانەوە",
+     "t": [
+      "کەلێنی نرخ (Price Gap) واتە نرخ لە ئاستێکەوە بۆ ئاستێکی تر دەچێت، بەبێ ئەوەی لە ئاستەکانی ناوەڕاستدا مامەڵەیەک تۆمار بکرێت. لە ساتەوەختی بڵاوکردنەوەی داتای گشتی، نەختینەیی دەفتەری فەرمانەکان کەم دەبێتەوە و یەکەم نرخ دوای هەواڵەکە دەکرێت چەند دەیەک پیپ دوورتر بێت. لەم حاڵەتەدا، فەرمانی ستۆپ لۆسی ئاسایی دەبێتە فەرمانی بازاڕ و، بە پێی ڕاگەیەندراوی کۆمیسیۆنی ئاڵوگۆڕی ئەمریکا، نرخی جێبەجێکردنی لەوانەیە بە شێوەیەکی بەرچاو لە نرخی ستۆپ دوور بکەوێتەوە؛ فەرمانی ستۆپ-لیمیتیش (Stop-Limit) لەوانەیە هەر جێبەجێ نەبێت.",
+      "لە ڕوانگەی مۆدێلکردنەوە، گەڕانەوەی کورتخایەن دەکرێت بە کۆی بەشێکی بەردەوام (نوسانی ئاسایی) و بەشێکی بازدانی دابنرێت. قەبارەی بازدانەکە سەر بە «سەرسوڕمان» (Surprise)ە، واتە مەودای ژمارەی ڕاستەقینە لە چاوەڕوانیی بازاڕ. Bates (1996) نیشانی دا کە مۆدێلی تەنیا پشت بەستوو بە نوسانی هەڕەمەکی، کشاوەیی زیادەی چاوەڕوانکراو لە بژاردەکانی مارکی ئەڵمانیا جگە بە پارامێترە نادروستەکان ڕوون ناکاتەوە؛ واتە بازدان، بەشێکی دانەبڕاوە لە پرۆسەی نرخی دراو.",
+      "«بازاڕی بێجووڵە ئارام نییە؛ وزەکەی کۆ دەکاتەوە. تا پەستاوتر بێت، جووڵەی داهاتوو توندتر دەبێت.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: سەرسوڕمان، بازدانی تێکڕا و چڕبوونەوەی مەترسی لە ڕۆژی ڕاگەیاندندا",
+     "t": [
+      "Andersen، Bollerslev، Diebold و Vega (2003) بە داتای ساتەوەختیی نرخی دراو، پێشبینییە ئابوورییەکان و ژمارە بڵاوکراوەکان نیشانیان دا کە سەرسوڕمانەکانی ڕاگەیاندن، بازدان لە تێکڕای مەرجدار بۆ نرخی دراو دروست دەکەن و بازاڕ بەرامبەر بە هەواڵ کاردانەوەیەکی نایەکسانی هەیە: هەواڵی خراپ کاریگەرییەکی گەورەتری لە هەواڵی باش هەیە.",
+      "Faust و هاوکارانی (2007) لە وەڵامی خێرایی بەرزی نرخی دراو و نرخی سوود بۆ ڕاگەیاندنە گشتییەکان بۆیان دەرکەوت کە بڵاوکردنەوەی بەهێزتر لە چاوەڕوانی، دۆلار لە هەمان ڕۆژدا بەهێز دەکات؛ کەواتە ئاڕاستەی کەلێنەکە بە نیشانەی سەرسوڕمانەوە بەستراوەتەوە، هەرچەندە گەورەیییەکەی جێگیر نییە.",
+      "لە بازاڕی پشکدا، Savor و Wilson (2013) تێکڕای گەڕانەوەی زیادەی ڕۆژانی ڕاگەیاندنی پلاندانراو لە ١٩٥٨ تا ٢٠٠٩یان بەرامبەر بە ١١.٤ یەکەی بنەڕەتی بەرامبەر بە ١.١ یەکەی بنەڕەتی لە ڕۆژانی تردا مەزەندە کرد؛ واتە گەڕانەوەی ڕۆژی ڕاگەیاندن نزیکەی ١٠.٣٦ هێندەیە و زیاتر لە ٦٠٪ی قازانجی مەترسیی ساڵانە لە هەمان ئەو ڕۆژانەدا بەدەست دێت. پەیام بۆ بەڕێوەبردنی مەترسی ڕوونە: مەترسی و پاداشت لە چەند ڕۆژێکی کەمدا چڕ دەبنەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: پێوانەکردنی پۆزیشن بە سیناریۆی خراپترین کەلێن",
+     "t": [
+      "هەنگاوی یەکەم، ڕۆژژمێر: کاتی وردی بڵاوکردنەوە، ژمارەی کۆدەنگی و ژمارەی پێشوو تۆمار بکە. هەنگاوی دووەم، سەرسوڕمانی ستانداردکراو: جیاوازیی ژمارەی ڕاستەقینە و کۆدەنگی دابەش بکە بەسەر لادانی پێوانەییی سەرسوڕمانەکانی ڕابردووی هەمان داتا تا توندیی هەواڵەکان بەراورد بکرێن.",
+      "هەنگاوی سێیەم، سیناریۆی کەلێن: بۆ هەر ئاستێکی سەرسوڕمان، قەبارەیەکی کەلێنی ئەگەری پێناسە بکە و زیانەکە لە جیاتی مەودای ستۆپ لۆس، بە زۆرترین «مەودای ستۆپ لۆس» و «قەبارەی کەلێن» حیساب بکە. هەنگاوی چوارەم، قەبارەی پۆزیشن: بودجەی مەترسی دابەش بکە بەسەر زیانی سیناریۆی خراپترین حاڵەت، نەک بەسەر مەودای ستۆپ لۆس.",
+      "هەنگاوی پێنجەم، نەختینەیی: لە بازاڕە کەم قەبارەکاندا، وەک ڕۆژانی کۆتایی دیسەمبەر، جیاوازیی نرخی کڕین و فرۆشتن فراوانتر دەبێت و فەرمانەکانی بازاڕ دوورتر لە نرخی بینراو جێبەجێ دەبن؛ ئامۆژگاریی باو ئەوەیە کە بە هەمان ژمارەی یەکە، مەترسیی زیاتر هەڵدەگیرێت و دەبێت قەبارەکە بچووک بکرێتەوە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: EUR/USD پێش بڵاوکردنەوەی PCE",
+     "t": [
+      "سەرسوڕمانی CPIی بنەڕەتی لە ١٠ی دیسەمبەر بەرامبەر بە ٠.٢٤٥ کەمکردنەوەی ٠.٢، واتە ٠.٠٤٥ یەکەی سەدی بوو. بۆ PCEی ئەمڕۆ، مەودای مەزەندەی ٠.٢٥ لە ژمارەی ئۆکتۆبەری ٠.٢٩ بەرامبەر بە نێگەتیڤ ٠.٠٤ یەکەی سەدییە؛ کەواتە بازاڕ چاوەڕێی دابەزینی خێرایی دەکات و هەر ژمارەیەک نزیک بە ژمارەی ئۆکتۆبەر، سەرسوڕمانێکی بەرزکەرەوە بۆ هەڵاوسان دەژمێردرێت.",
+      "پێوانەی جووڵەی ئاسایی: گۆڕانی هەفتانەی -٠.٤٪ی EUR/USD لە نرخی ١.٠٦٩ بەرامبەر بە ٤٢.٧٦ پیپە؛ واتە کۆی جووڵەی پوختی یەک هەفتە لە ئاستی چەند دەیەک پیپدایە و کەلێنێکی هەواڵیش بە هەمان قەبارە دەکرێت لە چەند چرکەیەکدا ڕوو بدات.",
+      "هەژماری خەیاڵیی ١٠٠٠٠ دۆلاری بە مەترسیی ١٪، بودجەی مەترسیی ١٠٠ دۆلاری هەیە. بە ستۆپ لۆسی خەیاڵیی ٢٥ پیپ و بەهای ١٠ دۆلار بۆ هەر پیپێک بۆ یەک لاتی ستاندارد، قەبارەی ئاسایی پۆزیشن ١٠٠ دابەش بە ٢٥٠، واتە ٠.٤ لاتە.",
+      "ئێستا کەلێنی خەیاڵیی ٦٠ پیپی لە ساتەوەختی بڵاوکردنەوەدا لەبەرچاو بگرە کە ستۆپ لۆسەکە تێدەپەڕێنێت: زیانی ڕاستەقینە ٠.٤ × ٦٠ × ١٠ = ٢٤٠ دۆلار، واتە ٢.٤٪ی هەژمارەکە و ٢.٤ هێندەی بودجەکەیە. ئەگەر ئەگەری خەیاڵیی کەلێنێکی وا ٠.٣ بێت، زیانی چاوەڕوانکراو دەبێتە ٠.٧ × ١٠٠ + ٠.٣ × ٢٤٠ = ١٤٢ دۆلار.",
+      "قەبارەی ڕێکخراو: بۆ ئەوەی خراپترین سیناریۆ لە ١٠٠ دۆلار زیاتر نەبێت، قەبارەکە دەبێت ١٠٠ دابەش بە ٦٠٠، واتە نزیکەی ٠.١٦٦٧ لات بێت؛ و ئەگەر پێوەرەکە زیانی چاوەڕوانکراو بێت، ١٠٠ دابەش بە ٣٥٥ (واتە ١٧٥ زیادکردنی ١٨٠) نزیکەی ٠.٢٨١٧ لات بەدەست دێت. هەردوو ژمارەکە بە ڕوونی لە ٠.٤ لات بچووکترن."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "مەترسیی مۆدێل: ئەگەر و قەبارەی کەلێن لە نموونە خەیاڵییەکاندا هەن و دەبێت لە مێژووی هەمان داتا و هەمان جووتە دراو مەزەندە بکرێن. نایەکسانیی کاردانەوە، واتە کاریگەریی گەورەتری هەواڵی خراپ، پێویست دەکات سیناریۆی هەردوو لا بە جیا هەڵبسەنگێنیت.",
+      "مەترسیی جێبەجێکردن: ستۆپ لۆس لە ساتەوەختی هەواڵدا گەرەنتیی نرخ نییە و ستۆپ-لیمیتیش لەوانەیە پڕ نەبێتەوە و پۆزیشنەکە بێ پارێزگار بهێڵێتەوە. کاردانەوەی سەرەتاییش جێگەی متمانە نییە؛ ڕۆژی فیدراڵ ڕیزێڤ نیشانی دا کە بازدانی یەکەم دەکرێت لە هەمان دانیشتندا بە تەواوی پێچەوانە ببێتەوە. ئەم بابەتە فێرکارییە، ئامۆژگاریی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "کاتی بڵاوکردنەوە، ژمارەی کۆدەنگی و ژمارەی پێشووی داتاکەت پێش کردنەوەی پۆزیشن تۆمار کردووە؟",
+    "زیانەکەت بە زۆرترین مەودای ستۆپ لۆس و قەبارەی کەلێنی سیناریۆ حیساب کردووە، نەک تەنیا بە ستۆپ لۆس؟",
+    "قەبارەی پۆزیشنت لەسەر بنەمای خراپترین سیناریۆ یان زیانی چاوەڕوانکراو بچووک کردووەتەوە؟",
+    "فراوانبوونی سپرێد و خلیسکانی نرخ لە کاتژمێر و ڕۆژە کەم قەبارەکاندا لە تێچووەکەدا لەبەرچاو گرتووە؟",
+    "سیناریۆی سەرسوڕمانی ئەرێنی و نەرێنی بە جیا هەڵسەنگاندووە؟"
+   ],
+   "mistakes": [
+    "خەیاڵکردنی ئەوەی کە ستۆپ لۆس بە وردی لە نرخی دیاریکراودا جێبەجێ دەبێت.",
+    "مامەڵەکردن لەسەر بنەمای کاردانەوەی چرکە سەرەتاییەکان، لە کاتێکدا گەڕانەوەی تەواو لە هەمان ڕۆژدا دەکرێت ڕوو بدات.",
+    "بەکارهێنانی نوسانی ڕۆژانی ئاسایی بۆ پێوانەکردنی مەترسیی ڕۆژی بڵاوکردنەوە.",
+    "گوێنەدان بە ژمارەی پێشوو و پێداچوونەوەکان لە کاتی هەڵسەنگاندنی سەرسوڕماندا."
+   ],
+   "terms": [
+    [
+     "Price Gap",
+     "بازدانی نرخ لە نێوان دوو مامەڵەی بەدوای یەکدا بەبێ مامەڵە لە ئاستەکانی ناوەڕاستدا؛ گرنگترین سەرچاوەی خلیسکانی ستۆپ لۆس."
+    ],
+    [
+     "Announcement Surprise",
+     "مەودای ژمارەی بڵاوکراوە لە چاوەڕوانیی بازاڕ کە قەبارە و ئاڕاستەی بازدانی نرخ دیاری دەکات."
+    ],
+    [
+     "Stop-Limit Order",
+     "فەرمانێک کە دوای گەیشتن بە نرخی ستۆپ، تەنیا لە نرخی لیمیت یان باشتر جێبەجێ دەبێت و لەوانەیە پڕ نەبێتەوە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1603,5 +1767,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:07:12+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:07:18+00:00"
+  }
  }
 }

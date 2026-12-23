@@ -374,6 +374,172 @@
      "سهام صنایعی مانند الکل، دخانیات و قمار که برخی سرمایه‌گذاران به دلیل هنجارهای اجتماعی از آن‌ها پرهیز می‌کنند."
     ]
    ]
+  },
+  "en": {
+   "title": "ESG Disclosure and Stock Returns: Does the Sustainability Premium Persist After Transaction Costs?",
+   "dek": "Understand to what extent past returns of sustainable stocks stem from expected returns versus surges in concerns and capital flows, and how portfolio turnover and ESG rating divergence erode the gross premium, by calculating the cost break-even point step-by-step on 2026 flows.",
+   "sections": [
+    {
+     "h": "Context: Divergent Flows in Sustainable Funds",
+     "t": [
+      "The MSCI report on December 8, 2026, shows that in the first nine months of 2026, \"sustainable\" funds with environmental or social objectives saw $31.1 billion in outflows, while ESG-based funds attracted approximately $34.3 billion in inflows. Five funds accounted for about half of the sustainable equity outflows.",
+      "In Europe, since the beginning of the year, Article 8 and 9 funds under SFDR regulations have attracted €177.5 billion, compared to €485.1 billion for conventional funds; assets in Article 9 funds have also fallen by 2.6% to reach €344.6 billion.",
+      "Simultaneously, the S&P 500 closed at 7349.16 points with an 8.48% one-year return, and the Euro Stoxx 50 at 6160.26 points recorded an 8.42% return. The question is whether the \"sustainability premium\" in stock returns truly persists after deducting transaction costs."
+     ]
+    },
+    {
+     "h": "Concept: Realized Returns versus Expected Returns",
+     "t": [
+      "In pricing theory, if investors derive non-financial utility from holding green stocks, the expected return of these stocks is lower and the return of \"brown\" stocks is higher. However, realized returns can be the opposite if environmental concerns increase unexpectedly and demand drives up the price of green stocks.",
+      "The Net ESG Premium has three components: the difference between the gross return of the ESG portfolio and the benchmark, transaction costs resulting from portfolio turnover, and the hidden cost arising from rating discrepancies that create unnecessary rebalancing.",
+      "“In the attention economy, price sometimes reflects the number of eyes more than value; and eyes move on sooner than value does.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: From Sin Stocks to Rating Divergence",
+     "t": [
+      "Pástor, Stambaugh, and Taylor (2022) in the Journal of Financial Economics showed that the high returns of green assets in recent years reflect an unexpected increase in environmental concerns, not high expected returns.",
+      "Hong and Kacperczyk (2009) in the same journal showed that \"sin\" stocks (alcohol, tobacco, and gambling) have higher expected returns than comparable stocks; the Stern School summary reports this advantage at approximately 2.5% per year, risk-adjusted, in data from 1926 to 2006. This means that normative exclusion of stocks has come at a cost to the excluder.",
+      "Berg, Kölbel, and Rigobon (2022) in the Review of Finance decomposed ESG rating divergence: measurement explains 56%, scope of criteria 38%, and weighting 6% of the divergence. Therefore, a \"sustainable share\" depends on the rater's choice.",
+      "Novy-Marx and Velikov (2016) showed that most anomalies with monthly one-way turnover of less than 50% still have a significant spread after costs, and high-turnover anomalies rarely do; in another study, the same authors found that transaction costs reduce the profitability of a well-known factor by approximately 60%."
+     ]
+    },
+    {
+     "h": "Analytical Framework: The Three-Layer Net Premium Test",
+     "t": [
+      "Layer 1, Decomposing the Source of Return: Separate the portion of past return that came from a surge in concerns or inflows from the expected return; recent outflows from sustainable funds show this component can reverse.",
+      "Layer 2, Turnover Cost: Multiply monthly one-way turnover by both sides of the trade and the one-way cost to obtain the annual cost drag; turnover below the 50% threshold is a necessary condition for premium survival, not a sufficient one.",
+      "Layer 3, Sensitivity to Rater: Construct the portfolio with two different raters; if the premium disappears with a change in rater, it is not a sustainability premium but an effect of the measurement method."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Gross Premium, Cost, and Break-Even Point",
+     "t": [
+      "Step 1, Flow Picture: Net flow of the two groups of ESG and sustainable funds in the MSCI report is $3.2 billion, and the share of Article 8 and 9 funds in total European capital attraction is 26.79%; meaning fresh flows have mainly gone to conventional funds.",
+      "Step 2, Annual Turnover Cost: Consider a hypothetical portfolio with a gross premium of 1.5% per year, monthly one-way turnover of 8%, and a one-way cost of 0.2%. The annual two-way turnover is 192% and the cost drag is 0.384% per year; a net premium of 1.116% remains.",
+      "Step 3, Effect of Rating Discrepancy: If changing the rater or revising ratings increases monthly turnover to 25% (hypothetical), the cost drag becomes 1.2% and the net premium becomes 0.3%. The break-even point is the turnover that consumes the entire premium: 31.25% per month, which is still below the research's 50% threshold; thus, crossing that threshold alone does not guarantee the survival of the premium.",
+      "Step 4, Exclusion Cost: If the sustainable portfolio excludes sin stocks and their historical 2.5% advantage repeats, the opportunity cost of exclusion on the hypothetical 4% weight of these stocks is about 0.1% per year; the net premium from Step 2 reaches 1.016% with this deduction."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "The hypothetical gross premium in the example is an assumption; according to evidence from Pástor et al., the expected return of green stocks in equilibrium can be lower, and past return is not a predictor of the future.",
+      "The one-way cost for small-cap stocks and shallow markets is much higher than the example figure; also, the concentration of flows in a few large funds can create temporary price pressure that reverses with flow reversal.",
+      "The definition of ESG is not identical among raters, and any conclusion must be reported with a specific rater. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have decomposed past returns into the expected component and the component resulting from the shock of concerns and flows.",
+    "I have calculated the portfolio's monthly one-way turnover and the annual cost drag.",
+    "I have tested the result with at least two ESG raters.",
+    "I have included the opportunity cost of excluded stocks in the calculation.",
+    "I have compared the turnover break-even point with the actual portfolio turnover."
+   ],
+   "mistakes": [
+    "Extrapolating multi-year green stock returns as expected returns.",
+    "Reporting gross premium without deducting turnover costs and price slippage.",
+    "Treating ESG ratings from different raters as identical.",
+    "Ignoring the opportunity cost of excluding entire industries from the portfolio."
+   ],
+   "terms": [
+    [
+     "Turnover",
+     "The percentage of portfolio value bought or sold in a period; the basis for calculating transaction costs."
+    ],
+    [
+     "ESG Rating Divergence",
+     "The discrepancy in a company's ESG ratings across different raters, arising from measurement, scope, and weighting."
+    ],
+    [
+     "Sin Stocks",
+     "Stocks of industries such as alcohol, tobacco, and gambling that some investors avoid due to social norms."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "ئاشکراکردنی ESG و قازانجی پشکەکان: ئایا پریمیمی بەردەوامی دوای تێچووی مامەڵەکان دەمێنێتەوە؟",
+   "dek": "تێبگە لەوەی کە تا چەند قازانجی پێشووی پشکە بەردەوامەکان لە قازانجی چاوەڕوانکراو و تا چەند لە هەڵکشانی نیگەرانییەکان و ڕۆیشتنی سەرمایە هاتووە، و چۆن سووڕی پۆرتفۆلیۆ و جیاوازی پلەکانی ESG پریمیمی پوخت دەخورێنێت، بە ئەژمارکردنی هەنگاو بە هەنگاوی خاڵی یەکسانبوونی تێچوو لەسەر ڕۆیشتنەکانی ساڵی 2026.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: ڕۆیشتنی جیاواز لە سندوقە بەردەوامەکاندا",
+     "t": [
+      "ڕاپۆرتی MSCI لە 8ی کانوونی یەکەمی 2026 نیشانی دەدات لە نۆ مانگی یەکەمی 2026 سندوقە «بەردەوامەکان» کە ئامانجی ژینگەیی یان کۆمەڵایەتییان هەیە 31.1 ملیار دۆلار دەرچوونی سەرمایەیان هەبووە، لە کاتێکدا سندوقەکانی بنەما لەسەر ESG نزیکەی 34.3 ملیار دۆلار هاتنی سەرمایەیان ڕاکێشاوە. پێنج سندوق نزیکەی نیوەی دەرچوونی پشکە بەردەوامەکانیان پێکهێناوە.",
+      "لە ئەوروپاش لە سەرەتای ساڵەوە، سندوقەکانی مادەی 8 و 9ی ڕێساکانی SFDR بڕی 177.5 ملیار یۆرۆیان ڕاکێشاوە، بەرامبەر بە 485.1 ملیار یۆرۆ بۆ سندوقە ئاساییەکان؛ دارایی سندوقەکانی مادەی 9یش 2.6 لەسەد دابەزیوە و گەیشتووەتە 344.6 ملیار یۆرۆ.",
+      "هاوکات S&P 500 بە داخستنی 7349.16 خاڵ قازانجی ساڵانەی 8.48 لەسەد و Euro Stoxx 50 بە 6160.26 خاڵ قازانجی 8.42 لەسەدیان تۆمار کردووە. پرسیارەکە ئەوەیە کە ئایا «پریمیمی بەردەوامی» لە قازانجی پشکەکان دوای لێدەرکردنی تێچووی مامەڵەکان بەڕاستی دەمێنێتەوە."
+     ]
+    },
+    {
+     "h": "چەمک: قازانجی بەدیهاتوو بەرامبەر بە قازانجی چاوەڕوانکراو",
+     "t": [
+      "لە تیۆری نرخاندندا، ئەگەر وەبەرهێنەران بۆ هێشتنەوەی پشکە سەوزەکان سوودێکی نائابوورییان هەبێت، قازانجی چاوەڕوانکراوی ئەم پشکانە نزمتر و قازانجی پشکە «قاوەییەکان» بەرزترە. بەڵام قازانجی بەدیهاتوو دەکرێت پێچەوانەی ئەمە بێت، ئەگەر نیگەرانییە ژینگەییەکان بە شێوەیەکی چاوەڕواننەکراو زیاد بکەن و خواست نرخی پشکە سەوزەکان بەرز بکاتەوە.",
+      "پریمیمی بەردەوامی دوای تێچوو (Net ESG Premium) سێ بەشی هەیە: جیاوازی قازانجی پوختی پۆرتفۆلیۆی ESG لەگەڵ پێوەر، تێچووی مامەڵەکان کە لە سووڕی پۆرتفۆلیۆ (Turnover) دێت، و تێچووی شاراوەی ناشی لە نەگونجانی پلەکان کە بازچینی ناپێویست دروست دەکات.",
+      "«لە ئابووریی سەرنجدا نرخ هەندێک جار زیاتر لەوەی بەها نیشان بدات، ژمارەی نیگاکان نیشان دەدات؛ و نیگا زووتر لە بەها کۆچ دەکات.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: لە پشکە گوناهبارەکانەوە تا جیاوازی پلەکان",
+     "t": [
+      "پاستۆر، ستەمبا و تایلۆر (2022) لە Journal of Financial Economics نیشانیان دا قازانجی بەرزی داراییە سەوزەکان لە ساڵانی ڕابردوودا ڕەنگدانەوەی زیادبوونی چاوەڕواننەکراوی نیگەرانییە ژینگەییەکان بووە، نەک قازانجی چاوەڕوانکراوی بەرز.",
+      "هانگ و کاچپەرچیک (2009) لە هەمان گۆڤاردا نیشانیان دا پشکە «گوناهبارەکان» (مەی، تووتن و قومار) قازانجی چاوەڕوانکراوی بەرزتریان لە پشکە هاوشێوەکان هەیە؛ پوختەی کۆلێژی ستێرن ئەم سوودەی بە نزیکەی 2.5 لەسەد لە ساڵێکدا، ڕێکخراو لەسەر بنەمای مەترسی، لە داتای 1926 تا 2006 ڕاگەیاندووە. ئەمە واتە لابردنی ڕێسایی پشکەکان، بۆ لابەر تێچووی هەبووە.",
+      "بێرگ، کۆلبێل و ریگۆبۆن (2022) لە Review of Finance جیاوازی پلەکانی ESG-یان شیکردەوە: پێوانە 56 لەسەد، مەودای پێوەرەکان 38 لەسەد و کێشکردن 6 لەسەدی جیاوازییەکە ڕوون دەکاتەوە. کەواتە «پشکی بەردەوام» بەستراوەتەوە بە هەڵبژاردنی پلەدانەرەکەوە.",
+      "نۆڤی-مارکس و ڤێلیکۆڤ (2016) نیشانیان دا زۆربەی نائاساییەکان بە سووڕی مانگانەی یەک-لایەنەی کەمتر لە 50 لەسەد دوای تێچوو هێشتا سپریدێکی ماناداریان هەیە و نائاساییە پڕ-سووڕەکان بە دەگمەن وادەبن؛ لە توێژینەوەیەکی تردا هەمان نووسەران بۆیان دەرکەوت تێچووی مامەڵەکان قازانجی هۆکارێکی بەناوبانگ نزیکەی 60 لەسەد کەمدەکاتەوە."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: تاقیکردنەوەی سێ-چینەیی پریمیمی پوخت",
+     "t": [
+      "چینی 1، جیاکردنەوەی سەرچاوەی قازانج: بەشێک لە قازانجی پێشوو کە لە هەڵکشانی نیگەرانییەکان یان هاتنی سەرمایە هاتووە لە قازانجی چاوەڕوانکراو جیا بکەنەوە؛ ڕۆیشتنە دەرەوەکانی ئەم دواییەی سندوقە بەردەوامەکان نیشانی دەدات ئەم بەشە دەکرێت بگەڕێتەوە.",
+      "چینی 2، تێچووی سووڕ: سووڕی مانگانەی یەک-لایەنە لە دوو لای مامەڵەکە و لە تێچووی یەک-لایەنەدا لێکبدەن تا کێشانی ساڵانەی تێچوو بەدەست بێت؛ سووڕی ژێر ئاستی 50 لەسەد مەرجی پێویستی مانەوەی پریمیمە، نەک مەرجی تەواو.",
+      "چینی 3، هەستیاری بە پلەدانەر: پۆرتفۆلیۆکە بە دوو پلەدانەری جیاواز دروست بکەن؛ ئەگەر پریمیمەکە بە گۆڕینی پلەدانەر ون بوو، پریمیمی بەردەوامی نییە بەڵکو کاریگەری شێوازی پێوانەیە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: پریمیمی پوخت، تێچوو و خاڵی یەکسانبوون",
+     "t": [
+      "هەنگاوی 1، وێنەی ڕۆیشتنەکان: پوختی ڕۆیشتنی دوو گروپی سندوقەکانی ESG و بەردەوام لە ڕاپۆرتی MSCI بەرامبەر بە 3.2 ملیار دۆلارە و پشکی سندوقەکانی مادەی 8 و 9 لە کۆی ڕاکێشانی سەرمایەی ئەوروپی 26.79 لەسەد بووە؛ واتە ڕۆیشتنی تازە بە پلەی یەکەم بۆ سندوقە ئاساییەکان چووە.",
+      "هەنگاوی 2، تێچووی ساڵانەی سووڕ: پۆرتفۆلیۆیەکی گریمانەیی بە پریمیمی پوختی 1.5 لەسەد لە ساڵێکدا، سووڕی مانگانەی یەک-لایەنەی 8 لەسەد و تێچووی یەک-لایەنەی 0.2 لەسەد لەبەرچاو بگرن. سووڕی ساڵانەی دوو-لایەنە 192 لەسەد و کێشانی تێچوو 0.384 لەسەد لە ساڵێکدایە؛ پریمیمی پوخت 1.116 لەسەد دەمێنێتەوە.",
+      "هەنگاوی 3، کاریگەری نەگونجانی پلەکان: ئەگەر گۆڕینی پلەدانەر یان پێداچوونەوەی پلەکان سووڕی مانگانە بگەیەنێتە 25 لەسەد (گریمانەیی)، کێشانی تێچوو 1.2 لەسەد و پریمیمی پوخت 0.3 لەسەد دەبێت. خاڵی یەکسانبوون، ئەو سووڕەیە کە کۆی پریمیمەکە بەکاردەبات: 31.25 لەسەد لە مانگێکدا، کە هێشتا لە ژێر ئاستی 50 لەسەدی توێژینەوەکەیە؛ کەواتە تێپەڕین لەو ئاستە بە تەنیا مانەوەی پریمیمەکە مسۆگەر ناکات.",
+      "هەنگاوی 4، تێچووی لابردن: ئەگەر پۆرتفۆلیۆی بەردەوام پشکە گوناهبارەکان لاببات و سوودە مێژووییەکەی 2.5 لەسەدییان دووبارە ببێتەوە، تێچووی دەرفەتی لابردن لەسەر کێشی گریمانەیی 4 لەسەدی ئەم پشکانە نزیکەی 0.1 لەسەد لە ساڵێکدایە؛ پریمیمی پوختی هەنگاوی 2 بەم لێدەرکردنە دەگاتە 1.016 لەسەد."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان بەدوور بن",
+     "t": [
+      "پریمیمی پوختی گریمانەیی نموونەکە، گریمانەییە؛ بەپێی بەڵگەکانی پاستۆر و هاوکارانی، قازانجی چاوەڕوانکراوی پشکە سەوزەکان لە هاوسەنگیدا دەکرێت نزمتر بێت و قازانجی پێشوو پێشبینیکەری داهاتوو نییە.",
+      "تێچووی یەک-لایەنە بۆ پشکە بچووکەکان و بازاڕە قووڵ-نەکراوەکان زۆر زیاترە لە ژمارەی نموونەکە؛ هەروەها چڕبوونەوەی ڕۆیشتنەکان لە چەند سندوقێکی گەورەدا دەکرێت فشاری نرخی کاتی دروست بکات کە بە گەڕانەوەی ڕۆیشتنەکە پێچەوانە ببێتەوە.",
+      "پێناسەی ESG لە نێوان پلەدانەرەکاندا یەک نییە و هەر ئەنجامگیرییەک دەبێت بە پلەدانەری دیاریکراو ڕابگەیەنرێت. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "قازانجی پێشووم بۆ بەشی چاوەڕوانکراو و بەشی ناشی لە شۆکی نیگەرانی و ڕۆیشتن جیا کردووەتەوە.",
+    "سووڕی مانگانەی یەک-لایەنەی پۆرتفۆلیۆ و کێشانی ساڵانەی تێچووم ئەژمار کردووە.",
+    "ئەنجامەکەم بە کەمترین دوو پلەدانەری ESG تاقی کردووەتەوە.",
+    "تێچووی دەرفەتی پشکە لابراوەکانم لە ئەژمارکردنەکەدا داناوە.",
+    "خاڵی یەکسانبوونی سووڕم لەگەڵ سووڕی ڕاستەقینەی پۆرتفۆلیۆ بەراورد کردووە."
+   ],
+   "mistakes": [
+    "لێکدانەوەی قازانجی چەند ساڵەی پشکە سەوزەکان وەک قازانجی چاوەڕوانکراو.",
+    "ڕاگەیاندنی پریمیمی پوخت بەبێ لێدەرکردنی تێچووی سووڕ و خلیسکانی نرخ.",
+    "یەکزانینی پلەکانی ESGی پلەدانەرە جیاوازەکان.",
+    "پشتگوێخستنی تێچووی دەرفەتی لابردنی پیشەسازییە تەواوەکان لە پۆرتفۆلیۆ."
+   ],
+   "terms": [
+    [
+     "Turnover",
+     "ڕێژەیەک لە بەهای پۆرتفۆلیۆ کە لە خولێکدا دەکڕدرێت یان دەفرۆشرێت؛ بنەمای ئەژمارکردنی تێچووی مامەڵەکان."
+    ],
+    [
+     "ESG Rating Divergence",
+     "نەگونجانی پلەکانی ESGی کۆمپانیایەک لای پلەدانەرە جیاوازەکان کە لە پێوانە، مەودا و کێشکردنەوە دێت."
+    ],
+    [
+     "Sin Stocks",
+     "پشکەکانی پیشەسازییەکانی وەک مەی، تووتن و قومار کە هەندێک وەبەرهێنەر بەهۆی ڕێسا کۆمەڵایەتییەکانەوە لێیان بەدوور دەبن."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1566,5 +1732,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:17:42+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:17:47+00:00"
+  }
  }
 }

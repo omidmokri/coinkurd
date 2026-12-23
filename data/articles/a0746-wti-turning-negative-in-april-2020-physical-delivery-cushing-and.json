@@ -414,6 +414,188 @@
      "خرید نقدی کالا، انبار کردن آن و فروش هم‌زمان قرارداد آتی برای کسب اختلاف قیمت."
     ]
    ]
+  },
+  "en": {
+   "title": "WTI Oil Turning Negative in April 2020: Physical Delivery, Cushing, and Contract Expiry",
+   "dek": "Understand why the WTI oil futures contract settled below zero on April 20, 2020, how physical delivery in Cushing and storage capacity determine the expiry price, and how the structure of the WTI curve today differs from that day.",
+   "sections": [
+    {
+     "h": "Context: The January Expiry in a Backwardated Curve",
+     "t": [
+      "The WTI January contract (ticker CLF2027) had its last trading day on 2026-12-21 according to the NYMEX contract list and was trading at $81.25 prior to that; on the same day, the January contract rose 0.4% to $81.58, and the more active February contract reached $81.09.",
+      "Simultaneously, Brent rose 6.2% in the week ending December 18 to close at $90.02, and according to the site's data, Brent closed at $93.9 on December 22, 2026, a 55.28% increase from a year prior. On the physical supply side, U.S. crude oil inventories fell by 2.1 million barrels to 422.5 million barrels, which is 1% below the five-year average.",
+      "The site's data for the WTI spot price (FRED series) also shows a figure of $77.73 for December 15 and a -15.47% change over one month; this means price volatility is high, but the curve structure is still downward-sloping.",
+      "This picture, i.e., a downward-sloping curve (backwardation) and lower-than-usual inventories, is exactly the opposite of the conditions in April 2020; that is why now is a suitable time to review the mechanism of expiry and physical delivery."
+     ]
+    },
+    {
+     "h": "Concept: Physically Settled Futures Contracts and the Theory of Storage",
+     "t": [
+      "The NYMEX WTI futures contract is settled via physical delivery, and its delivery point is the Cushing, Oklahoma storage tanks. A long position holder who remains until expiry must take delivery of the oil; if they do not have access to a tank, pipeline, or end-buyer, their only option is to close the position before trading ends.",
+      "The Theory of Storage explains the difference between futures and spot prices, i.e., the basis, using interest rates, storage costs, and convenience yield. When storage is full, the convenience yield approaches zero, and the contract price near expiry must fall enough to compensate for storage costs; this is contango.",
+      "At the limit, if empty storage capacity approaches zero, the marginal cost of storage can exceed the value of the oil itself. In that state, a seller delivering a barrel is effectively relieving the buyer of a 'storage obligation,' and a negative price is the payment for this service."
+     ]
+    },
+    {
+     "h": "Research Evidence: Storage, Arbitrage, and Expiry Long Positions",
+     "t": [
+      "Fama and French (1987) showed that the basis changes in response to interest rates and the seasonality of convenience yield, and they found evidence of the predictive power of futures prices for 10 out of 21 commodities.",
+      "Gorton, Hayashi, and Rouwenhorst (2013), using data from 31 commodity futures contracts and physical inventories from 1969 to 2006, showed that convenience yield decreases non-linearly as inventories increase and that the risk premium depends on the inventory level; meaning the fuller the storage, the more prone the curve is to deep contango.",
+      "Fernandez-Perez, Fuertes, and Miffre (2023) concluded in The Energy Journal that cash-and-carry arbitrage during the severe contango period of early 2020 played a large role in the Cushing storage capacity shortage and that index trackers were not the drivers of the negative price.",
+      "Gilje, Ready, Roussanov, and Tayar, in NBER Working Paper No. 34905, emphasize the accumulation of unusually large long positions in the expiring contract and the pressure it placed on limited storage capacity; in other words, traders who could not take delivery were forced to sell at any price on the final day."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three Indicators for Assessing Expiry Risk",
+     "t": [
+      "The first indicator, curve slope: the difference between the near-month contract and the contract twelve months out. A negative slope (backwardation) means the market pays a premium for immediate oil, and the risk of delivery pressure on buyers is low; a steep positive slope is a warning of full storage.",
+      "The second indicator, Cushing empty capacity relative to working capacity: in April 2020, there were 58 million barrels in Cushing tanks against 76 million barrels of working capacity, and the U.S. Energy Information Administration reported utilization at 76%.",
+      "The third indicator, concentration of open interest in the expiring contract during the final days of trading: the later the volume of the near-month contract is rolled to the next contract, the higher the risk of forced selling.",
+      "According to CME data, the crude oil market has been in contango about 42% of the time and in backwardation 58% of the time; thus, neither state is an exception, and analysis must cover both."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Comparing the 2026 Curve with April 2020",
+     "t": [
+      "Step 1, twelve-month slope: The CLF2027 contract is at $81.25 and CLF2028 is at $69.74. The difference is $11.51, which is 14.17% of the near-month contract price; this is a significant backwardation.",
+      "Step 2, implied convenience yield: The cost of financing a barrel for one year with a 5.02% yield on ten-year bonds (as an approximation of the interest rate) is $4.08. With a hypothetical storage cost of $0.5 per month, the annual cost is $6. Thus, the implied net convenience yield is $21.59, or 26.57% of the near-month price.",
+      "Step 3, April 2020: The May contract went from $17.73 to a settlement of -$37.63; a $55.36 drop in one day. If someone had held a hypothetical 10,000 barrels until that day, their loss would have been $553,600; more than three times the total initial value of the position, which was $177,300.",
+      "Step 4, empty capacity on that day: 76 minus 58 meant only 18 million barrels of empty space remained; equivalent to 23.68% of working capacity. Under these conditions, the convenience yield effectively became negative, and the expiry price was pulled toward the marginal cost of storage.",
+      "Summary of the example: Today, the curve has an $11.51 negative slope and inventories are 1% below the five-year average; meaning the mechanism that pushed the price below zero in 2020 is currently acting in the opposite direction. This comparison is structural and not a price forecast."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Holding a long position in a physical contract until the final days without access to storage is the same error that proved costly in 2020; brokerages and funds must execute the roll calendar before the expiry window.",
+      "Assuming the price has a floor of zero is incorrect in physical contracts; WTI traded as low as -$40.32 on that day and remained below zero for part of the following day as well.",
+      "“Market history is full of clever people who got out too late; intelligence finds the entry, humility finds the exit.” — Omid Dabbaghchi Mokri",
+      "Today's backwardation is not permanent; if supply increases and storage fills up, the curve slope can reverse. Assess expiry risk using the curve slope, storage level, and open interest, not the spot price. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Know the contract's last trading day before entering.",
+    "Calculate the difference between the near-month and twelve-month contracts every week.",
+    "Compare the weekly crude oil inventory report with the five-year average.",
+    "Track the ratio of Cushing inventory to working capacity.",
+    "Execute the position roll plan before the expiry window."
+   ],
+   "mistakes": [
+    "Equating a physical contract with a cash-settled contract or a CFD.",
+    "Attributing the negative price solely to index funds; evidence does not support this.",
+    "Ignoring storage costs when calculating the basis.",
+    "Generalizing today's backwardation to all future months."
+   ],
+   "terms": [
+    [
+     "Contango",
+     "A state where the price of a further-dated contract is higher than the near-month contract, usually accompanied by full storage."
+    ],
+    [
+     "Convenience Yield",
+     "The benefit of holding the physical commodity at the moment, which decreases as inventory increases."
+    ],
+    [
+     "Physical Delivery",
+     "Settlement of a contract by actual delivery of the commodity at the designated location, which for WTI is Cushing."
+    ],
+    [
+     "Cash-and-Carry",
+     "Buying a commodity in the spot market, storing it, and simultaneously selling a futures contract to capture the price difference."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "نەرێنیبوونی نەوتی WTI لە نیسانی ٢٠٢٠: ڕادەستکردنی فیزیکی، کوشینگ و وادەی کۆتایی گرێبەست",
+   "dek": "تێبگە لەوەی بۆچی گرێبەستی داهاتووی نەوتی WTI لە ٢٠ی نیسانی ٢٠٢٠ بە کەمتر لە سفر یەکلایی کرایەوە، چۆن ڕادەستکردنی فیزیکی لە کوشینگ و توانای کۆگاکردن نرخی وادەی کۆتایی دروست دەکات، و پێکهاتەی ئەمڕۆی چەماوەی WTI چ جیاوازییەکی لەگەڵ ئەو ڕۆژەدا هەیە.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: وادەی کۆتایی کانوونی دووەم لە چەماوەیەکی پێچەوانەدا",
+     "t": [
+      "گرێبەستی کانوونی دووەمی WTI (کۆدی CLF2027) بەپێی لیستی گرێبەستەکانی نایمێکس لە ٢٠٢٦-١٢-٢١ دوا ڕۆژی مامەڵەکردنی بوو و پێش ئەوە بە ٨١.٢٥ دۆلار مامەڵەی پێوە دەکرا؛ لە هەمان ڕۆژدا گرێبەستی کانوونی دووەم بە ٠.٤٪ بەرزبوونەوە گەیشتە ٨١.٥٨ دۆلار و گرێبەستی چالاکتری شوبات گەیشتە ٨١.٠٩ دۆلار.",
+      "هاوکات برێنت لە هەفتەی کۆتاییهاتوو بە ١٨ی کانوونی یەکەم ٦.٢٪ بەرزبووەوە و لە ٩٠.٠٢ دۆلار داخرا و بەپێی داتای سایتەکە، برێنت لە ٢٢ی کانوونی یەکەمی ٢٠٢٦ لە ٩٣.٩ دۆلار و بە گەشەی ٥٥.٢٨٪ بەراورد بە ساڵێک پێشتر داخرا. لە لایەنی دابینکردنی فیزیکی، کۆگای نەوتی خاوی ئەمریکا بە کەمبوونەوەی ٢.١ ملیۆن بەرمیل گەیشتە ٤٢٢.٥ ملیۆن بەرمیل کە ١٪ لە خوار تێکڕای پێنج ساڵەیە.",
+      "داتای سایتەکە لە نرخی نەقدی WTI (زنجیرەی FRED) بۆ ١٥ی کانوونی یەکەم ژمارەی ٧٧.٧٣ دۆلار و گۆڕانی -١٥.٤٧٪ لە مانگێکدا نیشان دەدات؛ واتە نوسانی نرخ زۆرە، بەڵام پێکهاتەی چەماوەکە هێشتا بەرەو خوارەوەیە.",
+      "ئەم وێنەیە، واتە چەماوەی دابەزیو (بەکوارڵدێیشن) و کۆگاکانی کەمتر لە ئاسایی، بە تەواوی پێچەوانەی بارودۆخی نیسانی ٢٠٢٠یە؛ هەر بۆیە ئێستا کاتێکی گونجاوە بۆ ئەوەی میکانیزمی وادەی کۆتایی و ڕادەستکردنی فیزیکی لە نوێوە بخوێنینەوە."
+     ]
+    },
+    {
+     "h": "چەمک: گرێبەستی داهاتوو بە ڕادەستکردنی فیزیکی و تیۆری کۆگاکردن",
+     "t": [
+      "گرێبەستی داهاتووی WTI نایمێکس بە ڕادەستکردنی فیزیکی یەکلایی دەکرێتەوە و خاڵی ڕادەستکردنی کۆگاکانی کوشینگ لە ئۆکلاهۆمایە. خاوەنی پۆزیشنی کڕین (Long) کە تا وادەی کۆتایی بمێنێتەوە، دەبێت نەوتەکە وەربگرێت؛ ئەگەر دەستی بە کۆگا، بۆری گواستنەوە یان کڕیاری کۆتایی نەگات، تەنها ڕێگەی داخستنی پۆزیشنی پێش کۆتایی مامەڵەکانە.",
+      "تیۆری کۆگاکردن (Theory of Storage) جیاوازی نرخی داهاتوو و نەقدی، واتە بنەما (Basis)، بە ڕێژەی سوود، تێچووی کۆگاکردن و قازانجی بەکارهێنان (Convenience Yield) ڕوون دەکاتەوە. کاتێک کۆگا پڕە، قازانجی بەکارهێنان نزیک بە سفر دەبێتەوە و نرخی گرێبەستی نزیک دەبێت ئەوەندە دابەزێت کە تێچووی هەڵگرتن قەرەبوو بکاتەوە؛ ئەمە هەمان کانتنگۆ (Contango)یە.",
+      "لە ئاستی کۆتاییدا، ئەگەر توانای بەتاڵی کۆگا نزیک بە سفر ببێتەوە، تێچووی کۆتایی کۆگاکردن دەکرێت لە بەهای خودی نەوتەکە زیاتر بێت. لەو حاڵەتەدا فرۆشیارێک کە بەرمیلەکە ڕادەست دەکات لە ڕاستیدا «ئەرکێکی کۆگاکردن» لە کۆڵی کڕیار لادەدات و نرخی نەرێنی، پارەدانە بۆ هەمان خزمەتگوزاری."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوەیی: کۆگا، ئاربیتراژ و پۆزیشنی کڕینی وادەی کۆتایی",
+     "t": [
+      "فاما و فرنچ (١٩٨٧) نیشانیاندا کە بنەما لە وەڵامی ڕێژەی سوود و وەرزیبوونی قازانجی بەکارهێنان دەگۆڕێت و بۆ ١٠ کاڵا لە ٢١ کاڵا بەڵگەیان لەسەر هێزی پێشبینیکردنی نرخەکانی داهاتوو دۆزییەوە.",
+      "گۆرتۆن، هایاشی و ڕۆڤێنھۆرست (٢٠١٣) بە داتای ٣١ گرێبەستی داهاتووی کاڵایی و کۆگای فیزیکی لە ١٩٦٩ تا ٢٠٠٦ نیشانیاندا کە قازانجی بەکارهێنان بە زیادبوونی کۆگا بە شێوەی نالێکهێڵ کەم دەبێتەوە و قازانجی مەترسی بە ئاستی کۆگا بەستراوەتەوە؛ واتە هەرچی کۆگا پڕتر، چەماوەکە ئامادەتر بۆ کانتنگۆی قووڵ.",
+      "فرناندز-پێرز، فوێرتس و مەیفەر (٢٠٢٣) لە The Energy Journal گەیشتنە ئەو ئەنجامەی کە ئاربیتراژی کڕینی نەقدی و فرۆشتنی داهاتوو (Cash-and-Carry) لە سەردەمی کانتنگۆی توندی سەرەتای ٢٠٢٠ پشکێکی گەورەی لە کەمی توانای کۆگای کوشینگ هەبوو و شوێنپێهەڵگرانی شاخص هاندەری نرخی نەرێنی نەبوون.",
+      "گیلجە، ڕەدی، ڕۆسانۆڤ و تایاڕ لە وتاری کاری NBER ژمارە ٣٤٩٠٥ جەخت لەسەر کۆبوونەوەی پۆزیشنی کڕینی نائاسایی گەورە لە گرێبەستی وادەی کۆتایی و فشاری ئەو لەسەر توانای سنوورداری کۆگا دەکەن؛ بە دەربڕینێکی تر، مامەڵەکارانێک کە توانای ڕادەستکردنیان نەبوو لە ڕۆژی کۆتاییدا ناچار بە فرۆشتن بە هەر نرخێک بوون."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ شاخص بۆ پێوانی مەترسی وادەی کۆتایی",
+     "t": [
+      "شاخصی یەکەم، لاری چەماوە: جیاوازی گرێبەستی نزیک لەگەڵ گرێبەستی دوازدە مانگ دواتر. لاری نەرێنی (بەکوارڵدێیشن) واتە بازاڕ بۆ نەوتی دەستبەجێ قازانج دەدات و مەترسی فشاری ڕادەستکردن لەسەر کڕیاران کەمە؛ لاری ئەرێنی و توند هۆشداری کۆگای پڕە.",
+      "شاخصی دووەم، توانای بەتاڵی کوشینگ بەراورد بە توانای کارکردن: لە نیسانی ٢٠٢٠، ٥٨ ملیۆن بەرمیل لە کۆگاکانی کوشینگ بەرامبەر ٧٦ ملیۆن بەرمیل توانای کارکردن بوو و ئیدارەی زانیاری وزەی ئەمریکا پڕبوونی بە ٧٦٪ ڕاگەیاند.",
+      "شاخصی سێیەم، چڕبوونەوەی پۆزیشنی کراوە لە گرێبەستی وادەی کۆتایی لە ڕۆژانی کۆتایی مامەڵەکان: هەرچی قەبارەی کراوەی گرێبەستی نزیک درەنگتر بۆ گرێبەستی داهاتوو بگوازرێتەوە (Roll)، مەترسی فرۆشتنی ناچاری زیاترە.",
+      "بەپێی داتاکانی CME، بازاڕی نەوتی خاو نزیکەی ٤٢٪ کات لە کانتنگۆ و ٥٨٪ لە بەکوارڵدێیشن بووە؛ کەواتە هیچ کام لە دوو حاڵەتەکە بەدەر نییە و شیکاری دەبێت هەردووکیان لەخۆ بگرێت."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: بەراوردکردنی چەماوەی ٢٠٢٦ لەگەڵ نیسانی ٢٠٢٠",
+     "t": [
+      "هەنگاوی ١، لاری دوازدە مانگە: گرێبەستی CLF2027 لە ٨١.٢٥ و CLF2028 لە ٦٩.٧٤ دۆلارە. جیاوازییەکە ١١.٥١ دۆلارە کە ١٤.١٧٪ نرخی گرێبەستی نزیک دەبێت؛ واتە بەکوارڵدێیشنێکی بەرچاو.",
+      "هەنگاوی ٢، قازانجی بەکارهێنانی ناڕاستەوخۆ: تێچووی دابینکردنی دارایی بەرمیلێک بۆ ساڵێک بە قازانجی ٥.٠٢٪ی ئوراق دەی ساڵە (وەک نزیککراوەیەک لە ڕێژەی سوود) یەکسانە بە ٤.٠٨ دۆلار. بە تێچووی کۆگاکردنی گریمانەیی ٠.٥ دۆلار لە مانگێکدا، تێچووی ساڵانە ٦ دۆلار دەبێت. کەواتە قازانجی بەکارهێنانی پوختی ناڕاستەوخۆ ٢١.٥٩ دۆلار، واتە ٢٦.٥٧٪ نرخی نزیکە.",
+      "هەنگاوی ٣، نیسانی ٢٠٢٠: گرێبەستی مای لە ١٧.٧٣ دۆلارەوە گەیشتە یەکلاییکردنەوەی نەرێنی ٣٧.٦٣ دۆلار؛ واتە ٥٥.٣٦ دۆلار دابەزین لە ڕۆژێکدا. ئەگەر کەسێک ١٠٠٠٠ بەرمیلی گریمانەیی تا ئەو ڕۆژە هەڵگرتبا، زیانەکەی ٥٥٣٦٠٠ دۆلار بوو؛ زیاتر لە سێ هێندەی کۆی بەهای سەرەتایی پۆزیشنی کە ١٧٧٣٠٠ دۆلار بوو.",
+      "هەنگاوی ٤، توانای بەتاڵی ئەو ڕۆژە: ٧٦ کەمکردنەوەی ٥٨ واتە تەنها ١٨ ملیۆن بەرمیل جێگای بەتاڵ مابوو؛ بەرامبەر ٢٣.٦٨٪ توانای کارکردن. لەم بارودۆخەدا قازانجی بەکارهێنان بە کردەوە نەرێنی بوو و نرخی وادەی کۆتایی بەرەو تێچووی کۆتایی کۆگاکردن ڕاکێشرا.",
+      "کۆتاییهێنان بە نموونە: ئەمڕۆ چەماوەکە ١١.٥١ دۆلار لاری نەرێنی هەیە و کۆگا ١٪ لە خوار تێکڕای پێنج ساڵەیە؛ واتە ئەو میکانیزمەی لە ٢٠٢٠ نرخەکەی برد بۆ ژێر سفر، ئێستا بە ئاڕاستەی پێچەوانە کار دەکات. ئەم بەراوردە پێکهاتەییە و پێشبینیکردنی نرخ نییە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی دەبێت لێیان بەدوور بیت",
+     "t": [
+      "هەڵگرتنی پۆزیشنی کڕین لە گرێبەستی فیزیکی تا ڕۆژانی کۆتایی بەبێ دەستگەیشتن بە کۆگا، هەمان ئەو هەڵەیەیە کە لە ٢٠٢٠ بە گران تەواو بوو؛ کارگێڕییەکان و سندوقەکان دەبێت خشتەی گواستنەوە (Roll) پێش پەنجەرەی وادەی کۆتایی جێبەجێ بکەن.",
+      "گریمانەی ئەوەی نرخ بنەمای سەفری هەیە، لە گرێبەستە فیزیکییەکاندا هەڵەیە؛ WTI لەو ڕۆژەدا تا نەرێنی ٤٠.٣٢ دۆلاریش مامەڵەی پێوە کرا و بەشێک لە ڕۆژی دواتریش لە ژێر سفر مایەوە.",
+      "«مێژووی بازاڕ پڕە لە مرۆڤی زیرەک کە درەنگ دەرچوون؛ زیرەکی دەرگای چوونەژوورەوە دەدۆزێتەوە و خاکەڕایی دەرگای دەرچوون.» — ئومێد دەباغچی مکری",
+      "بەکوارڵدێیشنی ئەمڕۆ هەمیشەیی نییە؛ ئەگەر دابینکردن زیاد بکات و کۆگاکان پڕ ببن، لاری چەماوەکە دەکرێت بگەڕێتەوە. مەترسی وادەی کۆتایی بە لاری چەماوە، ئاستی کۆگا و قەبارەی کراوە بپێوە، نەک بە نرخی لەحزەیی. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "مێژووی دوا ڕۆژی مامەڵەکردنی گرێبەستەکە پێش چوونە ژوورەوە بزانە.",
+    "جیاوازی گرێبەستی نزیک و دوازدە مانگە هەموو هەفتەیەک حیساب بکە.",
+    "ڕاپۆرتی هەفتانەی کۆگای نەوتی خاو لەگەڵ تێکڕای پێنج ساڵە بەراورد بکە.",
+    "ڕێژەی کۆگای کوشینگ بە توانای کارکردن بەدواداچوون بکە.",
+    "بەرنامەی گواستنەوەی پۆزیشن پێش پەنجەرەی وادەی کۆتایی جێبەجێ بکە."
+   ],
+   "mistakes": [
+    "یەک زانینی گرێبەستی فیزیکی لەگەڵ گرێبەستی نەقدی-یەکلایی یان CFD.",
+    "پاڵدانی نرخی نەرێنی تەنها بۆ سندوقە شاخصییەکان؛ بەڵگەکان ئەمە پشتڕاست ناکەنەوە.",
+    "پشتگوێخستنی تێچووی کۆگاکردن لە حیسابکردنی بنەما.",
+    "گشتاندنی بەکوارڵدێیشنی ئەمڕۆ بۆ هەموو مانگەکانی داهاتوو."
+   ],
+   "terms": [
+    [
+     "Contango",
+     "حاڵەتێک کە نرخی گرێبەستی دوورتر لە گرێبەستی نزیک بەرزترە و بەزۆری لەگەڵ کۆگای پڕدا دەبێت."
+    ],
+    [
+     "Convenience Yield",
+     "قازانجێک کە خاوەندارێتی کاڵای فیزیکی لە لەحزەدا هەیەتی و بە زیادبوونی کۆگا کەم دەبێتەوە."
+    ],
+    [
+     "Physical Delivery",
+     "یەکلاییکردنەوەی گرێبەست بە ڕادەستکردنی ڕاستەقینەی کاڵا لە شوێنی دیاریکراو، کە بۆ WTI کوشینگ-ە."
+    ],
+    [
+     "Cash-and-Carry",
+     "کڕینی نەقدی کاڵا، کۆگاکردنی و فرۆشتنی هاوکاتی گرێبەستی داهاتوو بۆ بەدەستهێنانی جیاوازی نرخ."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2160,5 +2342,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:05:51+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:05:56+00:00"
+  }
  }
 }

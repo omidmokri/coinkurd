@@ -398,6 +398,186 @@
      "گزارش فصلی موجودی سهام مدیران بزرگ دارایی نزد کمیسیون بورس آمریکا."
     ]
    ]
+  },
+  "en": {
+   "title": "Predictive models for short-term movement based on institutional order flow data",
+   "dek": "A theoretical and practical guide to order flow models: Learn how order imbalance, order book depth, and the footprint of institutional block trades explain short-term price movement, and why the impact of each unit of order flow is multiplied in a market where the top-of-book liquidity of S&P 500 futures has reached $1.5 million.",
+   "sections": [
+    {
+     "h": "Context: Thin liquidity, forced selling, and $2 trillion in fund flows",
+     "t": [
+      "A Goldman Sachs note on November 20, 2026, estimated the top-of-book liquidity of E-mini S&P 500 futures at $1.5 million, while the long-term average for this metric is typically between $13 million and $18 million, with $7 million considered the threshold for a \"stressed\" state. Under these conditions, relatively small orders moved the contract price by 0.4% to 0.6%.",
+      "Simultaneously, margin account debt fell by $88 billion, or 6.1%, in November to reach $1.36 trillion; a sign of leveraged forced selling. On the other hand, approximately $2 trillion entered U.S. exchange-traded funds in 2026, of which $1.3 trillion, about 70%, went into equity funds, with $41 going into large-cap stocks for every $1 of inflow into small-cap stocks.",
+      "The S&P 500 index closed at 7349.16 on December 21, rising 5.22% in one week; the Nasdaq 100 also saw a 7.5% weekly gain at 27897.92 points. Such jumps in a thin market are more dependent on order flow than ever before."
+     ]
+    },
+    {
+     "h": "Concept: Order imbalance, market depth, and information embedded in flow",
+     "t": [
+      "Order flow is the signed volume of trades: buyer-initiated minus seller-initiated. Chordia, Roll, and Subrahmanyam defined daily order imbalance as \"buy orders minus sell orders.\" Cont, Kukanov, and Stoikov constructed a more precise metric: Order Flow Imbalance (OFI) at the best bid and ask, which measures the change in supply and demand at the first level of the order book.",
+      "The economic logic was clarified by Evans and Lyons: order flow determines price because it conveys information. A large institutional order is often the result of analysis or a portfolio adjustment need and moves the price until a counterparty is willing to accept it.",
+      "Institutional data is of two types: slow data such as Form 13F, which managers with over $100 million in assets must file within 45 days after the end of the quarter and only shows end-of-quarter holdings; and fast data such as the tape and the order book. For a short-term horizon, only the latter is applicable.",
+      "“Smart money doesn't shout; it whispers in the volume, and by the time the crowd hears it, it is gone.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research evidence: Linear relationship with depth, contemporaneous impact, and reversal",
+     "t": [
+      "Cont et al., using TAQ data for 50 U.S. stocks, showed that in short intervals, price change is mainly driven by OFI and has a linear relationship whose slope is inversely proportional to market depth; in contrast, the relationship of price with trading volume is noisy and less stable.",
+      "Chordia, Roll, and Subrahmanyam found in the NYSE that total market returns are heavily influenced by contemporaneous and lagged imbalance; imbalance in either direction reduces liquidity, and after days with severe negative imbalance and large negative returns, returns tend to reverse. In the currency market, the Evans and Lyons model with order flow had an R-squared of over 60%, and $1 billion of net dollar buying raised its price by 0.5%.",
+      "Keim and Madhavan, in upstairs market block trades, showed that price movement up to 4 weeks before the trade date has a significant relationship with block size; meaning institutional order information leaks before execution. The temporary price impact is a concave function of order size, and in their sample, a large temporary impact of about -2.84% was observed accompanying the block trade."
+     ]
+    },
+    {
+     "h": "Analytical framework: Building a prediction model in five layers",
+     "t": [
+      "Layer 1, measuring OFI: In each short interval, sum the volume change at the best bid and ask; raw trade volume is not a suitable substitute.",
+      "Layer 2, normalization by depth: Divide OFI by order book depth, because the price impact of each unit of flow is inversely proportional to depth.",
+      "Layer 3, horizon separation: The contemporaneous impact is strong but the lagged impact is weaker; therefore, the model must evaluate the prediction of the next interval separately from explaining the current interval.",
+      "Layer 4, reversal condition: After days of severe negative imbalance and large declines, include the probability of reversal as a separate variable.",
+      "Layer 5, institutional footprint: Use the flow jump before block trades and predictable fund flows as a conditional variable, not an independent signal."
+     ]
+    },
+    {
+     "h": "Example on today's data: The impact of thin depth on a constant imbalance",
+     "t": [
+      "Step 1, order book thinness ratio: The long-term average of $13 million to $18 million versus $1.5 million means depth is 8.67 to 12 times lower than usual. Even the $7 million stress threshold is 4.67 times the current level.",
+      "Step 2, hypothetical $3 million imbalance: With the linear relationship of Cont et al., the price impact is proportional to the ratio of OFI to depth. This ratio is 2 today and 0.23 at the usual $13 million depth; so the same order now has about 8.67 times the impact.",
+      "Step 3, conversion to index units: The reported 0.4% to 0.6% movement on the 7349.16 level equals 29.40 to 44.09 points; a range that a short-term model should consider \"structural noise\" resulting from depth, not necessarily information.",
+      "Step 4, forced selling scale: The $88 billion reduction in margin debt against the $1.36 trillion balance means 6.47% of the ending balance; selling flow that stemmed from leverage, not information, and according to the findings of Chordia et al., creates the ground for reversal after days of severe pressure.",
+      "Summary of the example: At current depth, an OFI model without depth normalization overestimates predictive power; because a large part of the movement is the result of market thinness. The 5.22% weekly growth of the S&P 500 after this period is also consistent with the reversal pattern after selling pressure, although it does not prove causality."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Coefficients do not transfer from one market to another: The 0.5% impact of Evans and Lyons relates to the German mark and the dollar and is not valid for stocks or index futures.",
+      "OFI is more explanatory than predictive in very short horizons; execution costs and spreads in a thin market can eliminate the entire statistical edge. 13F data with a 45-day lag also has no utility for a daily horizon.",
+      "Before relying on any order flow model, test it on out-of-sample data, in different liquidity regimes, and with actual execution costs. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you constructed order flow from the change in the order book at the best prices, rather than raw volume?",
+    "Have you divided OFI by the instantaneous market depth?",
+    "Have you measured the model's performance separately for the current interval and the next interval?",
+    "Have you compared the current liquidity regime with the long-term average?",
+    "Have you included execution costs and spreads in the out-of-sample test?"
+   ],
+   "mistakes": [
+    "Equating high volume with directional buy or sell flow.",
+    "Using 13F quarterly reports to predict daily movement.",
+    "Transferring the price impact coefficient from the currency market or one liquidity period to another.",
+    "Ignoring price reversal after days of severe selling pressure."
+   ],
+   "terms": [
+    [
+     "Order Flow Imbalance (OFI)",
+     "Order Flow Imbalance: The difference in the change of supply and demand at the best bid and ask prices."
+    ],
+    [
+     "Market Depth",
+     "Market depth: The volume of orders available at levels near the price; the price impact of flow is inversely proportional to it."
+    ],
+    [
+     "Block Trade",
+     "Block trade: A large institutional trade that is often negotiated and executed outside the normal order book."
+    ],
+    [
+     "Form 13F",
+     "Quarterly report of equity holdings of large asset managers to the U.S. Securities and Exchange Commission."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "مۆدێلەکانی پێشبینیکردنی جووڵەی کورتخایەن لەسەر بنەمای داتاکانی ڕۆیشتنی فەرمانی دامەزراوەیی",
+   "dek": "ڕێبەری تیۆری و پراکتیکی مۆدێلەکانی ڕۆیشتنی فەرمان: فێربە چۆن ناهاوسەنگیی فەرمان، قووڵایی دەفتەری فەرمان و شوێنپێی مامەڵە گەورەکانی دامەزراوەیی، جووڵەی کورتخایەنی نرخ ڕووندەکەنەوە و بۆچی لە بازاڕێکدا کە نقدینەی بەرزی دەفتەری فەرمانی گرێبەستەکانی داهاتووی S&P 500 گەیشتووەتە 1.5 ملیۆن دۆلار، کاریگەری هەر یەکەیەکی ڕۆیشتنی فەرمان چەند هێندە دەبێت.",
+   "sections": [
+    {
+     "h": "بستێنی بابەت: نقدینەی تەنک، فرۆشتنی ناچاری و ڕۆیشتنی 2 تریلیۆن دۆلاری سندوقەکان",
+     "t": [
+      "تێبینییەکەی Goldman Sachs لە 20ی نۆڤەمبەری 2026 نقدینەی بەرزی دەفتەری فەرمانی گرێبەستەکانی E-mini لەسەر S&P 500ی بە 1.5 ملیۆن دۆلار خەمڵاند، لە کاتێکدا تێکڕای درێژخایەنی ئەم پێوەرە بەزۆری لە نێوان 13 بۆ 18 ملیۆن دۆلارە و 7 ملیۆن دۆلار سنووری دۆخی «گوشار» بە ئەژمار دێت. لەم دۆخەدا، فەرمانە نەک زۆر گەورەکان نرخی گرێبەستەکەیان 0.4 بۆ 0.6 لەسەد دەجووڵاند.",
+      "هاوکات، قەرزی هەژمارەکانی مارجین لە نۆڤەمبەردا 88 ملیار دۆلار یان 6.1 لەسەد کەمی کرد و گەیشتە 1.36 تریلیۆن دۆلار؛ نیشانەیەک لە فرۆشتنی ناچاریی بەکارهێنانی قەرز (leverage). لە لایەکی دیکەوە، نزیکەی 2 تریلیۆن دۆلار لە ساڵی 2026 هاتە ناو سندوقە مامەڵەپێکراوەکانی ئەمریکا کە 1.3 تریلیۆن دۆلاری، نزیکەی 70 لەسەد، بۆ سندوقەکانی پشک چوو و بەرامبەر هەر 1 دۆلار هاتوو بۆ پشکە بچووکەکان، 41 دۆلار بۆ پشکە گەورەکان چوو.",
+      "پێنوێنی S&P 500 لە 21ی دیسەمبەر لە 7349.16 داخرا و لە هەفتەیەکدا 5.22 لەسەد بەرزبووەوە؛ ناسداک 100یش بە 27897.92 یەکە گەشەی هەفتانەی 7.5 لەسەدی هەبوو. ئەم جۆرە بازدانانە لە بازاڕی کەمقووڵدا، زیاتر لە هەر کاتێک بە ڕۆیشتنی فەرمانەوە بەستراوەتەوە."
+     ]
+    },
+    {
+     "h": "چەمک: ناهاوسەنگیی فەرمان، قووڵایی بازاڕ و زانیاریی شاراوە لە ڕۆیشتنەکەدا",
+     "t": [
+      "ڕۆیشتنی فەرمان (Order Flow) قەبارەی نیشانەکراوی مامەڵەکانە: کڕینی دەستپێکراو کەمکردنی فرۆشتنی دەستپێکراو. Chordia، Roll و Subrahmanyam ناهاوسەنگیی فەرمانی ڕۆژانەیان بە «فەرمانەکانی کڕین کەمکردنی فەرمانەکانی فرۆشتن» پێناسە کرد. Cont، Kukanov و Stoikov پێوەرێکی وردتریان دروست کرد: ناهاوسەنگیی ڕۆیشتنی فەرمان (OFI) لە باشترین نرخی کڕین و فرۆشتن، کە گۆڕانی خواست و خستنەڕوو لە ئاستی یەکەمی دەفتەری فەرمان دەپێوێت.",
+      "لۆژیکی ئابوورییەکەی Evans و Lyons ڕوونیان کردەوە: ڕۆیشتنی فەرمان دیاریکەری نرخە، چونکە زانیاری دەگوازێتەوە. فەرمانی دامەزراوەیی گەورە زۆرجار بەرهەمی شیکاری یان پێویستیی دەستکاریکردنی پۆرتفۆلیۆیە و نرخ تا ئەو جێگایە دەجووڵێنێت کە لایەنی بەرامبەر ئامادە بێت قبووڵی بکات.",
+      "داتای دامەزراوەیی دوو جۆرە: داتای خاو وەک فۆرمی 13F کە بەڕێوەبەرانی خاوەن زیاتر لە 100 ملیۆن دۆلار سەرمایە دەبێت لە ماوەی 45 ڕۆژ دوای کۆتایی وەرزی دارایی پێشکەشی بکەن و تەنها پاشەکەوتی کۆتایی وەرز نیشان دەدات؛ و داتای خێرا وەک تەیپی مامەڵەکان و دەفتەری فەرمان. بۆ ئاسۆی کورتخایەن، تەنها جۆری دووەم بەکارهێنانی هەیە.",
+      "«پارەی زیرەک هاوار ناکات؛ لە قەبارەی مامەڵەکاندا دەچرپێنێت و تا جەماوەر دەیبیستێت، ڕۆیشتووە.» — ئومێد دەباغچی مکری"
+     ]
+    },
+    {
+     "h": "بەڵگە توێژینەوەییەکان: پەیوەندیی هێڵیی لەگەڵ قووڵایی، کاریگەریی هاوکات و گەڕانەوە",
+     "t": [
+      "Cont و هاوکارانی بە داتای TAQ بۆ 50 پشکی ئەمریکی نیشانیان دا کە لە ماوە کورتەکاندا، گۆڕانی نرخ بە پلەی یەکەم لە OFI سەرچاوە دەگرێت و پەیوەندییەکی هێڵیی هەیە کە لێژاییەکەی لەگەڵ قووڵایی بازاڕ پەیوەندیی پێچەوانەی هەیە؛ لە بەرامبەردا، پەیوەندیی نرخ لەگەڵ قەبارەی مامەڵەکان پڕ لە ژاوەژاو و کەمتر جێگیرە.",
+      "Chordia، Roll و Subrahmanyam لە بۆرسەی نیویۆرک بۆیان دەرکەوت کە قازانجی گشتیی بازاڕ بە توندی لە ناهاوسەنگیی هاوکات و بە وەستانەوە کاریگەری وەردەگرێت، ناهاوسەنگی لە هەردوو ئاراستەدا نقدینەیی کەمدەکاتەوە و دوای ڕۆژانی خاوەن ناهاوسەنگیی نەرێنیی توند و قازانجی نەرێنیی گەورە، قازانج دەگەڕێتەوە. لە بازاڕی دراودا، مۆدێلی Evans و Lyons بە ڕۆیشتنی فەرمانەوە کۆئێفیسیێنتێکی دیاریکەری بەرزی 60 لەسەدی هەبوو و 1 ملیار دۆلار کڕینی پوختی دۆلار، نرخەکەی 0.5 لەسەد بەرزدەکردەوە.",
+      "Keim و Madhavan لە مامەڵە گەورەکانی بازاڕی باڵادەستدا نیشانیان دا کە جووڵەی نرخ تا 4 هەفتە پێش ڕێکەوتی مامەڵەکە لەگەڵ قەبارەی مامەڵەکە پەیوەندیی ماناداری هەیە؛ واتە زانیاریی فەرمانی دامەزراوەیی پێش جێبەجێکردن دزە دەکات. کاریگەریی کاتیی نرخی، تابعێکی چەماوەیی قەبارەی فەرمانە و لە نموونەکەیاندا کاریگەریی کاتیی گەورەی نزیکەی -2.84 لەسەد لەگەڵ مامەڵە گەورەکەدا بینرا."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: دروستکردنی مۆدێلی پێشبینیکردن لە پێنج چیندا",
+     "t": [
+      "چینی یەکەم، پێوانی OFI: لە هەر ماوەیەکی کورتدا، گۆڕانی قەبارە لە باشترین نرخی کڕین و فرۆشتندا کۆبکەرەوە؛ قەبارەی خاوی مامەڵەکان جێگرەوەیەکی گونجاو نییە.",
+      "چینی دووەم، ئاساییکردنەوە بە قووڵایی: OFI دابەش بکە بەسەر قووڵایی دەفتەری فەرماندا، چونکە کاریگەریی نرخی هەر یەکەیەکی ڕۆیشتن لەگەڵ قووڵایی پەیوەندیی پێچەوانەی هەیە.",
+      "چینی سێیەم، جیاکردنەوەی ئاسۆ: کاریگەریی هاوکات بەهێزە بەڵام کاریگەریی بە وەستان لاوازترە؛ کەواتە مۆدێلەکە دەبێت پێشبینیکردنی ماوەی داهاتوو بە جیا لە ڕوونکردنەوەی ماوەی ئێستا هەڵبسەنگێنێت.",
+      "چینی چوارەم، مەرجی گەڕانەوە: دوای ڕۆژانی ناهاوسەنگیی نەرێنیی توند و دابەزینی گەورە، ئەگەری گەڕانەوە وەک گۆڕاوێکی جیاواز داخڵ بکە.",
+      "چینی پێنجەم، شوێنپێی دامەزراوەیی: بازدانی ڕۆیشتن پێش مامەڵە گەورەکان و ڕۆیشتنە پێشبینیکراوەکانی سندوقەکان وەک گۆڕاوی مەرجدار، نەک سیگناڵی سەربەخۆ، بەکاربهێنە."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: کاریگەریی قووڵایی تەنک لەسەر ناهاوسەنگییەکی جێگیر",
+     "t": [
+      "هەنگاوی 1، ڕێژەی تەنکیی دەفتەری فەرمان: تێکڕای درێژخایەنی 13 بۆ 18 ملیۆن دۆلار بەرامبەر 1.5 ملیۆن دۆلار، واتە قووڵایی 8.67 بۆ 12 هێندە کەمتر لە ئاسایی. تەنانەت سنووری گوشاری 7 ملیۆن دۆلاریش 4.67 هێندەی ئاستی ئێستایە.",
+      "هەنگاوی 2، ناهاوسەنگیی گریمانەیی 3 ملیۆن دۆلاری: بە پەیوەندیی هێڵیی Cont و هاوکارانی، کاریگەریی نرخی لەگەڵ ڕێژەی OFI بۆ قووڵایی گونجاوە. ئەم ڕێژەیە ئەمڕۆ 2یە و لە قووڵایی ئاسایی 13 ملیۆن دۆلاریدا 0.23یە؛ کەواتە هەمان فەرمان ئێستا نزیکەی 8.67 هێندە کاریگەری هەیە.",
+      "هەنگاوی 3، گۆڕین بۆ یەکەی پێنوێن: جووڵانی 0.4 بۆ 0.6 لەسەدی ڕاپۆرتکراو لەسەر ئاستی 7349.16 بەرامبەر 29.40 بۆ 44.09 یەکەیە؛ مەودایەک کە مۆدێلی کورتخایەن دەبێت بە «ژاوەژاوی پێکهاتەیی» سەرچاوەگرتوو لە قووڵایی بیزانێت، نەک بە مەرج زانیاری.",
+      "هەنگاوی 4، پێوانەی فرۆشتنی ناچاری: کەمکردنی 88 ملیار دۆلاری قەرزی مارجین بەرامبەر پاشەکەوتی 1.36 تریلیۆن دۆلاری، واتە 6.47 لەسەدی پاشەکەوتی کۆتایی؛ ڕۆیشتنی فرۆشتنێک کە لە قەرزەوە، نەک لە زانیارییەوە، سەرچاوەی گرتبوو و بەپێی دۆزینەوەکەی Chordia و هاوکارانی دوای ڕۆژانی گوشاری توند، زەمینەی گەڕانەوە دروست دەکات.",
+      "کۆکردنەوەی نموونە: لە قووڵایی ئێستادا، مۆدێلێکی OFI بەبێ ئاساییکردنەوەی قووڵایی، هێزی پێشبینیکردن زیاتر لە ڕاستی نیشان دەدات؛ چونکە بەشێکی گەورەی جووڵەکە بەرهەمی تەنکیی بازاڕە. گەشەی هەفتانەی 5.22 لەسەدی S&P 500 دوای ئەم ماوەیەش لەگەڵ ئەڵگۆریتمی گەڕانەوە دوای گوشاری فرۆشتن هاوئاهەنگە، هەرچەندە هۆکارەکەی نەسەلمێنێت."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و هەڵانەی کە دەبێت لێیان بەدوور بیت",
+     "t": [
+      "کۆئێفیسیێنتەکانی بازاڕێک بۆ بازاڕێکی دیکە ناگوازرێتەوە: کاریگەریی 0.5 لەسەدی Evans و Lyons پەیوەستە بە مارکی ئەڵمانی و دۆلار و بۆ پشک یان داهاتووی پێنوێن بەکەڵک نییە.",
+      "OFI لە ئاسۆ زۆر کورتەکاندا زیاتر ڕوونکەرەوەیە تا پێشبینیکەر؛ تێچووی جێبەجێکردن و سپڕێد لە بازاڕی کەمقووڵدا دەتوانێت تەواوی لێواری ئامارییەکە لەناو ببات. داتای 13F بە دواکەوتنی 45 ڕۆژەش هیچ بەکارهێنانێکی بۆ ئاسۆی ڕۆژانە نییە.",
+      "پێش پشت بەستن بە هەر مۆدێلێکی ڕۆیشتنی فەرمان، لەسەر داتای دەرەوەی نموونە، لە ڕژێمە جیاوازەکانی نقدینەیی و بە تێچووە ڕاستەقینەکانی جێبەجێکردن تاقی بکەرەوە. ئەم بابەتە پەروەردەییە، ڕاوێژی دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئایا ڕۆیشتنی فەرمانت لە گۆڕانی دەفتەری فەرمان لە باشترین نرخەکاندا دروست کردووە، نەک لە قەبارەی خاو؟",
+    "ئایا OFIت دابەش کردووە بەسەر قووڵایی ساتەوەختیی بازاڕدا؟",
+    "ئایا کارایی مۆدێلەکەت بە جیا بۆ ماوەی ئێستا و ماوەی داهاتوو پێوانە کردووە؟",
+    "ئایا ڕژێمی نقدینەیی ئێستات لەگەڵ تێکڕای درێژخایەندا بەراورد کردووە؟",
+    "ئایا تێچووی جێبەجێکردن و سپڕێد لە تاقیکردنەوەی دەرەوەی نموونەدا لەبەرچاو گیراوە؟"
+   ],
+   "mistakes": [
+    "بە یەک زانینی قەبارەی بەرز لەگەڵ ڕۆیشتنی کڕین یان فرۆشتنی ئاراستەکراو.",
+    "بەکارهێنانی ڕاپۆرتە وەرزییەکانی 13F بۆ پێشبینیکردنی جووڵەی ڕۆژانە.",
+    "گواستنەوەی کۆئێفیسیێنتی کاریگەریی نرخی لە بازاڕی دراو یان ماوەیەکی نقدینەیی بۆ ماوەیەکی دیکە.",
+    "پشتگوێخستنی گەڕانەوەی نرخ دوای ڕۆژانی گوشاری فرۆشتنی توند."
+   ],
+   "terms": [
+    [
+     "Order Flow Imbalance (OFI)",
+     "ناهاوسەنگیی ڕۆیشتنی فەرمان: جیاوازیی گۆڕانی خواست و خستنەڕوو لە باشترین نرخی کڕین و فرۆشتندا."
+    ],
+    [
+     "Market Depth",
+     "قووڵایی بازاڕ: قەبارەی فەرمانە بەردەستەکان لە ئاستەکانی نزیک نرخ؛ کاریگەریی نرخی ڕۆیشتن لەگەڵیدا پەیوەندیی پێچەوانەی هەیە."
+    ],
+    [
+     "Block Trade",
+     "مامەڵەی گەورە: مامەڵەی گەورەی دامەزراوەیی کە زۆرجار لە دەرەوەی دەفتەری فەرمانی ئاسایی دانوستان و جێبەجێ دەکرێت."
+    ],
+    [
+     "Form 13F",
+     "ڕاپۆرتی وەرزیی پاشەکەوتی پشکی بەڕێوەبەرانی گەورەی سەرمایە لای کۆمیسیۆنی بۆرسەی ئەمریکا."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1589,5 +1769,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:06:25+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-23T21:06:29+00:00"
+  }
  }
 }
