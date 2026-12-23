@@ -37,6 +37,17 @@
   var AU = { fa: 'امید دباغچی مکری', ckb: 'ئومێد دەباغچی مکری', en: 'Omid Dabbaghchi Mokri' };
   var PAGE = 50;
   var L = function () { return lang === 'ckb' || lang === 'en' ? lang : 'fa'; };
+  /* a reader in one of the site's world languages (the globe, a /de/quotes/ copy, or the Arabic layer) reads the page
+     in English underneath; the quotes then come from /data/quotes/<code>.json, Omid's lines translated by
+     scripts/owner_l10n.py, and fall back to English while that file is not there yet */
+  var RTL = { ar: 1, ur: 1, ps: 1, bal: 1, iw: 1 };
+  function WL() {
+    if (L() !== 'en') return '';
+    var g = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+    var c = (window.EKLP && window.EKLP.c) || (g('ek_ar') === '1' ? 'ar' : g('ek_l')) || '';
+    return /^[a-z]{2,4}$/.test(c) && c !== 'fa' && c !== 'ckb' && c !== 'en' ? c : '';
+  }
+  function FL() { return WL() || L(); }
   var cl = function (s) { return String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim(); };
   var FD = '۰۱۲۳۴۵۶۷۸۹', AD = '٠١٢٣٤٥٦٧٨٩';
   function dg(n) { var s = String(n), l = L(); return l === 'en' ? s : s.replace(/\d/g, function (d) { return (l === 'ckb' ? AD : FD)[+d]; }); }
@@ -72,6 +83,7 @@
     if (!out.length) return null;
     out.sort(function (a, b) { return a.n - b.n; });
     var au = j.author && typeof j.author === 'object' && typeof j.author[want] === 'string' && j.author[want].length <= 80 ? cl(j.author[want]) : '';
+    if (!au && j.author && typeof j.author === 'object' && typeof j.author.en === 'string' && j.author.en.length <= 80) au = cl(j.author.en);
     return { src: j.lang === want ? want : 'fa', au: au, list: out };
   }
   function get(l) {
@@ -82,7 +94,8 @@
     if (!S.busy[l]) S.busy[l] = get(l).then(function (j) {
       var d = clean(j, l);
       if (d || l === 'fa') return d;
-      return get('fa').then(function (f) { var x = clean(f, l); if (x) x.src = 'fa'; return x; });
+      var back = WL() === l ? 'en' : 'fa';     /* a world language not translated yet: English, as the page around it */
+      return get(back).then(function (f) { var x = clean(f, back); if (x) { x.src = back; x.au = x.au || AU[back]; } return x; });
     }).then(function (d) { if (d) S.data[l] = d; S.busy[l] = null; return d; });
     return S.busy[l];
   }
@@ -98,12 +111,12 @@
     });
   }
   function card(x) {
-    var ql = S.src, dir = ql === 'en' ? 'ltr' : 'rtl', ci = S.cats.indexOf(x.c), canShare = !!navigator.share;
+    var ql = S.src, dir = ql === 'fa' || ql === 'ckb' || RTL[ql] ? 'rtl' : 'ltr', nt = WL() ? ' translate="no"' : '', ci = S.cats.indexOf(x.c), canShare = !!navigator.share;
     return '<article class="card qx-q" id="q-' + x.n + '">' +
-      '<p class="qx-t" lang="' + ql + '" dir="' + dir + '">' + esc(x.t) + '</p>' +
+      '<p class="qx-t" lang="' + ql + '" dir="' + dir + '"' + nt + '>' + esc(x.t) + '</p>' +
       '<p class="qx-a">— ' + esc(S.au || AU[L()]) + '</p>' +
       '<div class="row qx-f"><a class="chip num" href="#q-' + x.n + '">#' + dg(x.n) + '</a>' +
-      (x.c ? '<button type="button" class="chip qx-c" data-ci="' + ci + '" lang="' + ql + '">' + esc(x.c) + '</button>' : '') +
+      (x.c ? '<button type="button" class="chip qx-c" data-ci="' + ci + '" lang="' + ql + '" dir="' + dir + '"' + nt + '>' + esc(x.c) + '</button>' : '') +
       '<button type="button" class="btn qx-s" data-n="' + x.n + '" aria-label="' + esc(T('linkL')) + '">🔗 ' + esc(canShare ? T('share') : T('link')) + '</button></div>' +
       '</article>';
   }
@@ -157,7 +170,7 @@
   }
 
   function start() {
-    var l = L();
+    var l = FL();
     inp.placeholder = T('ph'); inp.setAttribute('aria-label', T('sL')); sel.setAttribute('aria-label', T('cL'));
     if (S.l === l && S.list.length) { fillCats(); draw(); return; }
     S.l = l; S.list = []; S.c = -1; S.s = -1; S.shown = PAGE;

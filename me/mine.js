@@ -74,6 +74,7 @@
       .sort(function (a, b) { return a.n - b.n; });
     if (!list.length) return null;
     var au = j.author && typeof j.author === 'object' && typeof j.author[want] === 'string' && j.author[want].length <= 80 ? cl(j.author[want]).trim() : null;
+    if (!au && j.author && typeof j.author.en === 'string' && j.author.en.length <= 80) au = cl(j.author.en).trim();
     return { lang: j.lang === want ? want : 'fa', au: au, list: list };
   }
   function qGet(l) {
@@ -83,23 +84,33 @@
     if (!QP[l]) QP[l] = qGet(l).then(function (j) {
       var d = qClean(j, l);
       if (d || l === 'fa') return d;
-      return qGet('fa').then(function (f) { var x = qClean(f, l); if (x) x.lang = 'fa'; return x; });
+      var back = QW() === l ? 'en' : 'fa';
+      return qGet(back).then(function (f) { var x = qClean(f, back); if (x) x.lang = back; return x; });
     }).then(function (d) { QD[l] = d || QF; return QD[l]; });
     return QP[l];
   }
+  /* a reader in a world language (the globe, a page copy, Arabic) gets the line in that language when
+     /data/quotes/<code>.json is there (scripts/owner_l10n.py), else the English one */
+  var QRTL = { ar: 1, ur: 1, ps: 1, bal: 1, iw: 1 };
+  function QW() {
+    if (L3() !== 'en') return '';
+    var g = function (k) { try { return localStorage.getItem(k); } catch (x) { return null; } };
+    var c = (window.EKLP && window.EKLP.c) || (g('ek_ar') === '1' ? 'ar' : g('ek_l')) || '';
+    return /^[a-z]{2,4}$/.test(c) && c !== 'fa' && c !== 'ckb' && c !== 'en' ? c : '';
+  }
   function day() { return Math.floor(Date.now() / 864e5); }   /* whole UTC days: the same quote as the Telegram bot (scripts/bot_quotes.py) */
   function renderQuote() {
-    var l = L3(), d = QD[l], box = $('#mnQ');
+    var l = QW() || L3(), d = QD[l], box = $('#mnQ');
     if (!box) return;
     if (!d) {
       box.innerHTML = '<span class="mn-qk" aria-hidden="true">❝</span><div><small>' + e(t().qT) + '</small><p>…</p></div>';
-      qLoad(l).then(function () { if (L3() === l) renderQuote(); });
+      qLoad(l).then(function () { if ((QW() || L3()) === l) renderQuote(); });
       return;
     }
-    var Q = d.list, i = ((day() + qOff) % Q.length + Q.length) % Q.length, q = Q[i], ql = d.lang === 'en' ? 'en' : d.lang === 'ckb' ? 'ckb' : 'fa';
+    var Q = d.list, i = ((day() + qOff) % Q.length + Q.length) % Q.length, q = Q[i], ql = /^[a-z]{2,4}$/.test(d.lang) ? d.lang : 'fa', qd = ql === 'fa' || ql === 'ckb' || QRTL[ql] ? 'rtl' : 'ltr';
     box.innerHTML = '<span class="mn-qk" aria-hidden="true">❝</span><div><small>' + e(t().qT) + '</small>' +
-      '<p lang="' + ql + '" dir="' + (ql === 'en' ? 'ltr' : 'rtl') + '">' + e(q.t) + '</p>' +
-      '<small class="mn-qa"><a href="/quotes/#q-' + q.n + '">— ' + e(d.au || QA[l]) + '</a></small></div>' +
+      '<p lang="' + ql + '" dir="' + qd + '"' + (QW() ? ' translate="no"' : '') + '>' + e(q.t) + '</p>' +
+      '<small class="mn-qa"><a href="/quotes/#q-' + q.n + '">— ' + e(d.au || QA[l] || QA.en) + '</a></small></div>' +
       '<button class="btn mn-qn" type="button" id="mnQn">↻ ' + e(t().qNext) + '</button>';
     $('#mnQn').onclick = function () { qOff++; renderQuote(); };
   }
