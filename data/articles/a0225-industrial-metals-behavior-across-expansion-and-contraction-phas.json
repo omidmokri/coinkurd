@@ -1,0 +1,1663 @@
+{
+ "slug": "a0225-industrial-metals-behavior-across-expansion-and-contraction-phas",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T11:18:37+00:00",
+ "cat": "commodities",
+ "level": "advanced",
+ "markets": [
+  "COPPER",
+  "OIL"
+ ],
+ "snapshot": [
+  {
+   "id": "COPPER",
+   "name": "Copper",
+   "group": "commodity",
+   "unit": "USD/lb",
+   "date": "2026-12-22",
+   "close": 5.3885,
+   "chg_1d": -0.51,
+   "chg_1w": 2.77,
+   "chg_1m": -1.62,
+   "chg_1y": -0.94,
+   "source": "Copper · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/HG%3DF/"
+  },
+  {
+   "id": "OIL",
+   "name": "WTI oil",
+   "group": "energy",
+   "unit": "USD/bbl",
+   "date": "2026-12-15",
+   "close": 77.73,
+   "chg_1m": -15.47,
+   "source": "FRED DCOILWTICO",
+   "url": "https://fred.stlouisfed.org/series/DCOILWTICO"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     8,
+     6,
+     1
+    ]
+   ],
+   [
+    [
+     3,
+     11
+    ],
+    [
+     6
+    ],
+    [
+     10
+    ]
+   ],
+   [
+    [
+     9,
+     2
+    ],
+    [
+     10
+    ],
+    [
+     11,
+     12,
+     13
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     6
+    ],
+    [
+     8,
+     7,
+     10
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4
+    ],
+    [
+     6
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     5
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     7,
+     6
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    3
+   ],
+   [
+    6
+   ],
+   [
+    8,
+    7
+   ],
+   [
+    4,
+    1
+   ],
+   [
+    13
+   ]
+  ],
+  "mistakes": [
+   [
+    5,
+    6
+   ],
+   [
+    10
+   ],
+   [
+    1
+   ],
+   [
+    9
+   ]
+  ],
+  "terms": [
+   [
+    3
+   ],
+   [
+    10
+   ],
+   [
+    9
+   ],
+   [
+    4
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "53.8 - 52.2",
+      "result": "1.6",
+      "given": {}
+     },
+     {
+      "expr": "53.7 - 51.3",
+      "result": "2.4",
+      "given": {}
+     },
+     {
+      "expr": "54.0 - 52.2",
+      "result": "1.8",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "11965 ÷ 2204.62",
+      "result": "5.4272",
+      "given": {
+       "پوند در هر تن متریک (ضریب تبدیل)": 2204.62
+      }
+     },
+     {
+      "expr": "(5.3885 ÷ 5.4272 - 1) × 100",
+      "result": "-0.71",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "(13571.56 ÷ 11965 - 1) × 100",
+      "result": "13.43",
+      "given": {}
+     },
+     {
+      "expr": "420 ÷ 11965 × 100",
+      "result": "3.51",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "3600 ÷ 256",
+      "result": "14.06",
+      "given": {}
+     },
+     {
+      "expr": "140 ÷ 10",
+      "result": "14",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "213025 - 211350",
+      "result": "1675",
+      "given": {}
+     },
+     {
+      "expr": "273000 ÷ 211350",
+      "result": "1.29",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "15100 ÷ (1 - 4.69 ÷ 100)",
+      "result": "15843",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "تحلیل رفتار فلزات صنعتی در چرخه‌های انبساط و انقباض تولید جهانی",
+   "dek": "درک کنید که فلزات صنعتی در فازهای انبساط و انقباض تولید جهانی چرا رفتار یکسانی ندارند؛ از افت PMI دسامبر و آرامش مس تا شوک عرضهٔ آلومینیوم اروپا و موجودی کم انبارهای LME.",
+   "sections": [
+    {
+     "h": "بستر موضوع: کند شدن کارخانه‌ها و واکنش ناهمگون مس، نیکل و آلومینیوم",
+     "t": [
+      "شاخص مدیران خرید (PMI) مقدماتی بخش تولید آمریکا در دسامبر از 53.8 به 52.2 افت کرد و از انتظار 54.0 پایین‌تر بود؛ شاخص ترکیبی نیز از 53.7 به 51.3 رسید و تولید کارخانه‌ها برای نخستین بار در بیش از یک سال و نیم کاهش یافت.",
+      "فلزات صنعتی واکنش یکسانی نشان ندادند. مس سه‌ماههٔ بورس فلزات لندن (LME) در 18 دسامبر با 0.28 درصد افت در 11965 دلار هر تن معامله شد و در مسیر پایان هفته با فقط 0.3 درصد رشد بود؛ صرف یانگشان، سنجهٔ تقاضای وارداتی چین، در 420 دلار بالا ماند. نیکل در 14 دسامبر به 15100 دلار، پایین‌ترین سطح از اکتبر، رسید و در چهار هفته 4.69 درصد افت کرد.",
+      "آلومینیوم داستان عرضه است: قیمت LME حدود 2925 دلار در تن و موجودی انبارهای LME در پایین‌ترین سطح از 1990 است، در حالی که حدود نیمی از ظرفیت ذوب اتحادیهٔ اروپا به دلیل گرانی برق متوقف یا محدود شده است. مس کامکس نیز در 22 دسامبر روی 5.3885 دلار هر پوند بسته شد."
+     ]
+    },
+    {
+     "h": "مفهوم: چرخهٔ تولید جهانی، موجودی انبار و تأخیر پاسخ عرضه",
+     "t": [
+      "تقاضای فلزات صنعتی مشتق از تولید کارخانه‌ای، ساخت‌وساز و سرمایه‌گذاری است. در فاز انبساط، سفارش‌های جدید بالا می‌رود و موجودی‌ها کم می‌شود؛ در فاز انقباض، سفارش کاهش می‌یابد و موجودی‌ها انباشته می‌شوند. PMI به دلیل ماهانه و پیش‌نگر بودن، دماسنج رایج این چرخه است.",
+      "سوی عرضه کند واکنش می‌دهد: احداث معدن یا کارخانهٔ ذوب سال‌ها زمان می‌برد، اما تعطیلی موقت می‌تواند سریع باشد، به‌ویژه وقتی هزینهٔ انرژی از قیمت فلز پیشی بگیرد. به همین دلیل یک فلز ممکن است در فاز انقباض تقاضا، به دلیل شوک عرضه، گران بماند.",
+      "موجودی انبار حلقهٔ اتصال این دو سو است. بازده نگهداری (Convenience Yield) با افزایش موجودی به‌صورت غیرخطی کاهش می‌یابد؛ بنابراین در موجودی کم، قیمت نقدی و منحنی آتی به تغییر تقاضا حساس‌ترند."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: ابرچرخه‌ها، موجودی و فعالیت اقتصادی جهانی",
+     "t": [
+      "ارتن و اوکامپو با تجزیهٔ قیمت واقعی کالاها چهار ابرچرخه را در 1865 تا 2009 با طول 30 تا 40 سال و دامنهٔ 20 تا 40 درصد بالاتر یا پایین‌تر از روند بلندمدت یافتند. ابرچرخه‌های کالاهای غیرنفتی از تولید ناخالص جهانی پیروی می‌کنند، یعنی اساساً تقاضامحورند؛ در نفت جهت علیت برعکس است. نمونهٔ امروز: نفت WTI در 15 دسامبر روی 77.73 دلار بسته شد و تغییر یک‌ماههٔ آن -15.47 درصد بود؛ بر پایهٔ همین یافته، چنین حرکتی را نباید خودکار به چرخهٔ تولید نسبت داد.",
+      "گورتون، هایاشی و روونهورست با داده‌های 31 کالا میان 1971 و 2010 نشان دادند صرف ریسک قراردادهای آتی بسته به سطح موجودی فیزیکی تغییر می‌کند و سنجه‌هایی مانند پایهٔ آتی، بازده‌های گذشته و نوسان قیمت نقدی وضعیت موجودی را بازتاب می‌دهند.",
+      "کیلیان و ژو (2018) نشان دادند تغییرات غیرمنتظرهٔ فعالیت اقتصادی جهانی محرک اصلی تقاضا و قیمت کالاهاست. چن، روگوف و روسی (2010) نیز دریافتند نرخ ارز کشورهای صادرکنندهٔ کالا توان پیش‌بینی قیمت جهانی کالاها را دارد. موسکوویتز، اویی و پدرسن (2012) در 58 ابزار، از جمله کالاها، پایداری بازده در افق 1 تا 12 ماه را مستند کردند."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: ماتریس تقاضا–عرضه برای هر فلز",
+     "t": [
+      "محور تقاضا: جهت و سرعت تغییر PMI تولید و زیرشاخص تولید را دنبال کنید؛ افت هم‌زمان هر دو نشانهٔ گذار از انبساط به کندی است.",
+      "محور عرضه: هزینهٔ نهایی تولید را با قیمت مقایسه کنید؛ وقتی هزینهٔ برق یک تن از قیمت فلز بیشتر شود، تعطیلی ظرفیت محتمل است.",
+      "محور موجودی: تغییر موجودی انبارهای بورس را با مازاد یا کسری پیش‌بینی‌شده مقایسه کنید.",
+      "محور منطقه‌ای: اختلاف قیمت شانگهای، لندن و نیویورک و صرف واردات چین را بسنجید تا معلوم شود فشار تقاضا از کجاست.",
+      "فلزی که تقاضایش ضعیف می‌شود ولی عرضه‌اش شوک دارد (آلومینیوم اروپا) با فلزی که فقط با تقاضا حرکت می‌کند (نیکل) در یک فاز چرخه رفتار متفاوتی دارد."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: سنجش فشار تقاضا و عرضه در مس و آلومینیوم",
+     "t": [
+      "گام 1، شتاب کاهش PMI: شاخص تولید 1.6 واحد و شاخص ترکیبی 2.4 واحد پایین آمد؛ فاصلهٔ عدد واقعی تولید با انتظار نیز 1.8 واحد بود.",
+      "گام 2، مقایسهٔ لندن و نیویورک: قیمت 11965 دلار هر تن LME با ضریب تبدیل 2204.62 پوند در تن برابر 5.4272 دلار هر پوند است. مس کامکس در 5.3885، یعنی 0.71 درصد پایین‌تر از لندن.",
+      "گام 3، فشار تقاضای چین: قرارداد شانگهای 13571.56 دلار در برابر 11965 دلار لندن، اختلافی 13.43 درصدی دارد که بخشی از آن مالیات و هزینهٔ واردات است؛ صرف یانگشان 420 دلار نیز 3.51 درصد قیمت لندن است.",
+      "گام 4، شدت انرژی آلومینیوم: هزینهٔ برق 3600 یورو در تن با قیمت 256 یورو هر مگاوات‌ساعت یعنی مصرف حدود 14.06 مگاوات‌ساعت در تن؛ با حساسیت 140 یورو به ازای هر 10 یورو افزایش، همان 14 مگاوات‌ساعت به دست می‌آید.",
+      "گام 5، موجودی در برابر مازاد: موجودی LME از 213025 تن در 1 دسامبر به 211350 تن در 7 دسامبر رسید، یعنی 1675 تن کاهش. مازاد پیش‌بینی‌شدهٔ 273000 تنی 2027 برابر 1.29 برابر این موجودی است؛ اگر محقق شود، کمبود انبار در یک سال جبران‌پذیر است.",
+      "گام 6، نیکل: افت 4.69 درصدی تا 15100 دلار یعنی قیمت چهار هفته پیش حدود 15843 دلار بوده است؛ فلزی که بیشتر تابع تقاضاست، زودتر کندی کارخانه‌ها را منعکس کرده است."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "PMI مقدماتی است و نسخهٔ نهایی ممکن است تغییر کند؛ PMI یک کشور نیز جای تقاضای جهانی، به‌ویژه چین، را نمی‌گیرد.",
+      "قیمت‌ها از منابع و ساعت‌های متفاوت گرفته شده‌اند؛ مقایسهٔ لندن، شانگهای و نیویورک به یکسانی زمان، ارز و مالیات حساس است و اختلاف کوچک را نباید به‌تنهایی فرصت آربیتراژ تلقی کرد.",
+      "پیش‌بینی مازاد و کسری بازار بارها بازنگری می‌شود و تصمیم‌های سیاسی دربارهٔ انرژی یا سقف ظرفیت می‌تواند آن را جابه‌جا کند. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "جهت PMI تولید و زیرشاخص تولید را هر ماه ثبت کنید.",
+    "هزینهٔ انرژی هر تن فلز را با قیمت بورس مقایسه کنید.",
+    "تغییر موجودی انبارهای بورس را کنار مازاد یا کسری پیش‌بینی‌شده ببینید.",
+    "اختلاف قیمت لندن، شانگهای و نیویورک را با واحد یکسان حساب کنید.",
+    "پایداری روند را در افق چندماهه، نه چندروزه، بسنجید."
+   ],
+   "mistakes": [
+    "یکسان فرض کردن واکنش همهٔ فلزات به کندی تقاضا.",
+    "نادیده گرفتن نقش موجودی انبار در حساسیت قیمت.",
+    "تبدیل نکردن واحدها پیش از مقایسهٔ قیمت بورس‌ها.",
+    "برداشت یک ابرچرخهٔ چنددهه‌ای از تغییر یک‌ماههٔ PMI."
+   ],
+   "terms": [
+    [
+     "PMI",
+     "شاخص مدیران خرید؛ نظرسنجی ماهانه از بنگاه‌ها که بالاتر بودن از سطح میانی آن انبساط و پایین‌تر بودن انقباض را نشان می‌دهد."
+    ],
+    [
+     "Convenience Yield",
+     "منفعت نگهداری کالای فیزیکی که با افزایش موجودی کاهش می‌یابد."
+    ],
+    [
+     "Commodity Super-cycle",
+     "نوسان چنددهه‌ای قیمت واقعی کالاها حول روند بلندمدت."
+    ],
+    [
+     "Yangshan Premium",
+     "صرف پرداختی برای مس وارداتی در بندر یانگشان چین؛ سنجهٔ تقاضای واردات."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Copper — Copper · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/HG%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "Copper (USD/lb), source Copper · Yahoo Finance: daily close 5.3885 on 2026-12-22; change over 1 day: -0.51%; change over 1 week: 2.77%; change over 1 month: -1.62%; change over 1 year: -0.94%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "WTI oil — FRED DCOILWTICO",
+   "url": "https://fred.stlouisfed.org/series/DCOILWTICO",
+   "publisher": "fred.stlouisfed.org",
+   "date": "2026-12-15",
+   "excerpt": "WTI oil (USD/bbl), source FRED DCOILWTICO: daily close 77.73 on 2026-12-15; change over 1 month: -15.47%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "S&P Global flash US composite PMI falls from 53.7 to 51.3 in December",
+   "url": "https://stockanalysis.com/news/sp-global-flash-us-pmi-december-2026/",
+   "publisher": "StockAnalysis",
+   "date": "2026-12-16",
+   "excerpt": "The flash US composite PMI fell from 53.7 to 51.3 in December ... The manufacturing index fell from 53.8 to 52.2, missing expectations of 54.0. ... Factory output fell for the first time in more than a year and a half",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Copper drifts lower in London but set to end week flat",
+   "url": "https://www.brecorder.com/news/40454239",
+   "publisher": "Business Recorder (Reuters)",
+   "date": "2026-12-18",
+   "excerpt": "Benchmark three-month copper on the London Metal Exchange was down 0.28% at $11,965 a metric ton by 0345 GMT. ... That puts it on track to end the week only 0.3% up from last week. ... The main gauge of China's appetite for imported copper, the Yangshan premium remained elevated, at $420 a ton. ... The most-traded copper contract on the Shanghai Futures Exchange rose 1.4% to 91,000 yuan ($13,571.56) a ton.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Nickel Hits 8-week Low",
+   "url": "https://tradingeconomics.com/commodity/nickel/news/609491",
+   "publisher": "Trading Economics",
+   "date": "2026-12-14",
+   "excerpt": "Nickel decreased to 15100.00 USD/T, the lowest since October 2026. Over the past 4 weeks, Nickel lost 4.69%, and in the last 12 months, it increased 5.75%.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "European aluminum smelters face risk of production cuts as power prices surge",
+   "url": "https://www.spglobal.com/energy/en/news-research/latest-news/metals/121026-european-aluminum-smelters-face-risk-of-production-cuts-as-power-prices-surge",
+   "publisher": "S&P Global Commodity Insights",
+   "date": "2026-12-10",
+   "excerpt": "At November's average Romanian day-ahead price of about €256/MWh, electricity alone would cost roughly €3,600/mt ... more than the metal fetches on the LME ... every €10/MWh increase in price adds around €140/mt to aluminum production costs ... around half of the EU's primary aluminum production capacity was curtailed or shut down. ... Half of EU smelting capacity stays offline",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Commodities 2027: Aluminum prices face pressure from projected oversupply",
+   "url": "https://www.spglobal.com/energy/en/news-research/latest-news/metals/120926-commodities-2027-aluminum-prices-face-pressure-from-projected-oversupply",
+   "publisher": "S&P Global Commodity Insights",
+   "date": "2026-12-09",
+   "excerpt": "Norton expects the LME three-month aluminum price to average $2,778/mt in 2027 ... The London Metal Exchange three-month aluminum price stood at $2,790/metric ton Nov. 30 ... The global primary aluminum market balance could shift to a surplus of 273,000 metric tons in 2027 ... China's primary aluminum capacity is capped at 45 million metric tons/year",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "Aluminiumpreis: LME-Lager auf Tiefstand seit 1990",
+   "url": "https://aktiencheck.de/en/artikel/aluminiumpreis-lme-lager-tiefstand-seit-1990-21-12-2026",
+   "publisher": "aktiencheck.de",
+   "date": "2026-12-21",
+   "excerpt": "Aluminum costs 2,925 dollars per ton at the London Metal Exchange ... stocks are around 210,000 tons according to Fastmarkets ... LME aluminum stocks were 213,025 tons on December 1 and 211,350 tons on December 7. [headline: LME stocks at lowest level since 1990]",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Super-cycles of commodity prices since the mid-nineteenth century",
+   "url": "https://www.un.org/en/desa/super-cycles-commodity-prices-mid-nineteenth-century",
+   "publisher": "UN DESA (working paper; journal version in World Development 44, 14-30, 2013)",
+   "date": "2012-02-01",
+   "excerpt": "Decomposition of real commodity prices suggests four super-cycles during 1865-2009 ranging between 30-40 years with amplitudes 20-40 percent higher or lower than the long-run trend. Non-oil price super-cycles follow world GDP, indicating they are essentially demand-determined; causality runs in the opposite direction for oil prices.",
+   "authors": "Bilge Erten, José Antonio Ocampo",
+   "venue": "World Development",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "The Fundamentals of Commodity Futures Returns",
+   "url": "https://econpapers.repec.org/RePEc:oup:revfin:v:17:y:2013:i:1:p:35-105",
+   "publisher": "Oxford University Press",
+   "date": "2013-01-01",
+   "excerpt": "Commodity futures risk premiums vary across commodities and over time depending on the level of physical inventories. The convenience yield is a decreasing, nonlinear function of inventories. Price measures, such as the futures basis, prior futures returns, prior spot returns, and spot price volatilities reflect the state of inventories and are informative about commodity futures risk premiums. We verify these theoretical predictions using a comprehensive data set on 31 commodity futures and physical inventories between 1971 and 2010. We find no evidence that the positions of participants in futures markets predict risk premiums on commodity futures.",
+   "authors": "Gary B. Gorton, Fumio Hayashi, K. Geert Rouwenhorst",
+   "venue": "Review of Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Modeling fluctuations in the global demand for commodities",
+   "url": "https://econpapers.repec.org/RePEc:eee:jimfin:v:88:y:2018:i:c:p:54-78",
+   "publisher": "Elsevier",
+   "date": "2018",
+   "excerpt": "It is widely understood that the real price of globally traded commodities is determined by the forces of demand and supply. [Abstract as read on the page, summarized: unexpected shifts in global real economic activity are a major driver of commodity demand and prices; the paper assesses which measures of global real activity suit modeling industrial commodity prices, tests whether global activity slowed between 2011 and 2016, and concludes that the 2000s commodity price boom was largely temporary and that the partial recovery after 2016 was driven more by advanced economies than by China.]",
+   "authors": "Lutz Kilian, Xiaoqing Zhou",
+   "venue": "Journal of International Money and Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Can Exchange Rates Forecast Commodity Prices?",
+   "url": "https://econpapers.repec.org/RePEc:oup:qjecon:v:125:y:2010:i:3:p:1145-1194.",
+   "publisher": "Oxford University Press",
+   "date": "2010-08-01",
+   "excerpt": "\"commodity currency\" exchange rates have surprisingly robust power in predicting global commodity prices ... the reverse relationship [forecasting exchange rates] is notably less robust.",
+   "authors": "Yu-Chin Chen, Kenneth S. Rogoff, Barbara Rossi",
+   "venue": "Quarterly Journal of Economics",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Time series momentum",
+   "url": "https://econpapers.repec.org/RePEc:eee:jfinec:v:104:y:2012:i:2:p:228-250",
+   "publisher": "Elsevier",
+   "date": "2012-05-01",
+   "excerpt": "significant “time series momentum” in equity index, currency, commodity, and bond futures for each of the 58 liquid instruments we consider. We find persistence in returns for one to 12 months that partially reverses over longer horizons, consistent with sentiment theories of initial under-reaction and delayed over-reaction. ... delivers substantial abnormal returns with little exposure to standard asset pricing factors and performs best during extreme markets.",
+   "authors": "Tobias J. Moskowitz, Yao Hua Ooi, Lasse Heje Pedersen",
+   "venue": "Journal of Financial Economics",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  }
+ ],
+ "words": 1076,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 225,
+ "queue_by": "omid",
+ "publish_at": "2027-02-20T20:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "COPPER",
+    "name": "Copper",
+    "unit": "USD/lb",
+    "source": "Copper · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/HG%3DF/",
+    "pts": [
+     [
+      "2026-06-24",
+      6.0705
+     ],
+     [
+      "2026-06-25",
+      6.1415
+     ],
+     [
+      "2026-06-28",
+      6.0975
+     ],
+     [
+      "2026-06-29",
+      6.1925
+     ],
+     [
+      "2026-06-30",
+      6.1235
+     ],
+     [
+      "2026-07-01",
+      6.1145
+     ],
+     [
+      "2026-07-05",
+      6.178
+     ],
+     [
+      "2026-07-06",
+      6.1715
+     ],
+     [
+      "2026-07-07",
+      6.0545
+     ],
+     [
+      "2026-07-08",
+      6.215
+     ],
+     [
+      "2026-07-09",
+      6.2335
+     ],
+     [
+      "2026-07-12",
+      6.233
+     ],
+     [
+      "2026-07-13",
+      6.33
+     ],
+     [
+      "2026-07-14",
+      6.2935
+     ],
+     [
+      "2026-07-15",
+      6.296
+     ],
+     [
+      "2026-07-16",
+      6.22
+     ],
+     [
+      "2026-07-19",
+      6.299
+     ],
+     [
+      "2026-07-20",
+      6.511
+     ],
+     [
+      "2026-07-21",
+      6.451
+     ],
+     [
+      "2026-07-22",
+      6.305
+     ],
+     [
+      "2026-07-23",
+      6.32
+     ],
+     [
+      "2026-07-26",
+      6.339
+     ],
+     [
+      "2026-07-27",
+      6.322
+     ],
+     [
+      "2026-07-28",
+      6.2735
+     ],
+     [
+      "2026-07-29",
+      6.4445
+     ],
+     [
+      "2026-07-30",
+      6.436
+     ],
+     [
+      "2026-08-02",
+      6.514
+     ],
+     [
+      "2026-08-03",
+      6.6185
+     ],
+     [
+      "2026-08-04",
+      6.703
+     ],
+     [
+      "2026-08-05",
+      6.687
+     ],
+     [
+      "2026-08-06",
+      6.5705
+     ],
+     [
+      "2026-08-09",
+      6.5945
+     ],
+     [
+      "2026-08-10",
+      6.612
+     ],
+     [
+      "2026-08-11",
+      6.597
+     ],
+     [
+      "2026-08-12",
+      6.5925
+     ],
+     [
+      "2026-08-13",
+      6.5995
+     ],
+     [
+      "2026-08-16",
+      6.604
+     ],
+     [
+      "2026-08-17",
+      6.4825
+     ],
+     [
+      "2026-08-18",
+      6.4875
+     ],
+     [
+      "2026-08-19",
+      6.46
+     ],
+     [
+      "2026-08-20",
+      6.5795
+     ],
+     [
+      "2026-08-23",
+      6.599
+     ],
+     [
+      "2026-08-24",
+      6.7095
+     ],
+     [
+      "2026-08-25",
+      6.5945
+     ],
+     [
+      "2026-08-26",
+      6.587
+     ],
+     [
+      "2026-08-27",
+      6.562
+     ],
+     [
+      "2026-08-30",
+      6.5935
+     ],
+     [
+      "2026-08-31",
+      6.5065
+     ],
+     [
+      "2026-09-01",
+      6.501
+     ],
+     [
+      "2026-09-02",
+      6.577
+     ],
+     [
+      "2026-09-03",
+      6.597
+     ],
+     [
+      "2026-09-07",
+      6.739
+     ],
+     [
+      "2026-09-08",
+      6.8035
+     ],
+     [
+      "2026-09-09",
+      6.467
+     ],
+     [
+      "2026-09-10",
+      6.4695
+     ],
+     [
+      "2026-09-13",
+      6.33
+     ],
+     [
+      "2026-09-14",
+      6.3685
+     ],
+     [
+      "2026-09-15",
+      6.4315
+     ],
+     [
+      "2026-09-16",
+      6.5865
+     ],
+     [
+      "2026-09-17",
+      6.615
+     ],
+     [
+      "2026-09-20",
+      6.6865
+     ],
+     [
+      "2026-09-21",
+      6.7595
+     ],
+     [
+      "2026-09-22",
+      6.678
+     ],
+     [
+      "2026-09-23",
+      6.7185
+     ],
+     [
+      "2026-09-24",
+      6.6955
+     ],
+     [
+      "2026-09-27",
+      6.566
+     ],
+     [
+      "2026-09-28",
+      6.5435
+     ],
+     [
+      "2026-09-29",
+      6.559
+     ],
+     [
+      "2026-09-30",
+      6.482
+     ],
+     [
+      "2026-10-01",
+      6.492
+     ],
+     [
+      "2026-10-04",
+      6.5855
+     ],
+     [
+      "2026-10-05",
+      6.5945
+     ],
+     [
+      "2026-10-06",
+      6.5965
+     ],
+     [
+      "2026-10-07",
+      6.519
+     ],
+     [
+      "2026-10-08",
+      6.6425
+     ],
+     [
+      "2026-10-11",
+      6.6985
+     ],
+     [
+      "2026-10-12",
+      6.678
+     ],
+     [
+      "2026-10-13",
+      6.6115
+     ],
+     [
+      "2026-10-14",
+      6.5115
+     ],
+     [
+      "2026-10-15",
+      6.531
+     ],
+     [
+      "2026-10-18",
+      6.538
+     ],
+     [
+      "2026-10-19",
+      6.5665
+     ],
+     [
+      "2026-10-20",
+      6.543
+     ],
+     [
+      "2026-10-21",
+      6.3625
+     ],
+     [
+      "2026-10-22",
+      6.476
+     ],
+     [
+      "2026-10-25",
+      6.508
+     ],
+     [
+      "2026-10-26",
+      6.622
+     ],
+     [
+      "2026-10-27",
+      6.6415
+     ],
+     [
+      "2026-10-28",
+      6.581
+     ],
+     [
+      "2026-10-29",
+      6.4585
+     ],
+     [
+      "2026-11-02",
+      6.5435
+     ],
+     [
+      "2026-11-03",
+      6.3785
+     ],
+     [
+      "2026-11-04",
+      6.403
+     ],
+     [
+      "2026-11-05",
+      6.249
+     ],
+     [
+      "2026-11-06",
+      6.218
+     ],
+     [
+      "2026-11-09",
+      6.3285
+     ],
+     [
+      "2026-11-10",
+      6.2195
+     ],
+     [
+      "2026-11-11",
+      6.2745
+     ],
+     [
+      "2026-11-12",
+      6.1825
+     ],
+     [
+      "2026-11-13",
+      6.0795
+     ],
+     [
+      "2026-11-16",
+      5.9975
+     ],
+     [
+      "2026-11-17",
+      5.976
+     ],
+     [
+      "2026-11-18",
+      5.6595
+     ],
+     [
+      "2026-11-19",
+      5.625
+     ],
+     [
+      "2026-11-20",
+      5.477
+     ],
+     [
+      "2026-11-23",
+      5.627
+     ],
+     [
+      "2026-11-24",
+      5.3625
+     ],
+     [
+      "2026-11-25",
+      5.3325
+     ],
+     [
+      "2026-11-27",
+      5.517
+     ],
+     [
+      "2026-11-30",
+      5.462
+     ],
+     [
+      "2026-12-01",
+      5.504
+     ],
+     [
+      "2026-12-02",
+      5.589
+     ],
+     [
+      "2026-12-03",
+      5.618
+     ],
+     [
+      "2026-12-04",
+      5.578
+     ],
+     [
+      "2026-12-07",
+      5.469
+     ],
+     [
+      "2026-12-08",
+      5.5025
+     ],
+     [
+      "2026-12-09",
+      5.5785
+     ],
+     [
+      "2026-12-10",
+      5.475
+     ],
+     [
+      "2026-12-11",
+      5.389
+     ],
+     [
+      "2026-12-14",
+      5.235
+     ],
+     [
+      "2026-12-15",
+      5.2435
+     ],
+     [
+      "2026-12-16",
+      5.2225
+     ],
+     [
+      "2026-12-17",
+      5.4115
+     ],
+     [
+      "2026-12-18",
+      5.383
+     ],
+     [
+      "2026-12-21",
+      5.416
+     ],
+     [
+      "2026-12-22",
+      5.3885
+     ]
+    ]
+   },
+   {
+    "id": "OIL",
+    "name": "WTI oil",
+    "unit": "USD/bbl",
+    "source": "FRED DCOILWTICO",
+    "url": "https://fred.stlouisfed.org/series/DCOILWTICO",
+    "pts": [
+     [
+      "2026-06-24",
+      71.92
+     ],
+     [
+      "2026-06-25",
+      69.23
+     ],
+     [
+      "2026-06-28",
+      70.75
+     ],
+     [
+      "2026-06-29",
+      69.5
+     ],
+     [
+      "2026-06-30",
+      68.58
+     ],
+     [
+      "2026-07-01",
+      68.69
+     ],
+     [
+      "2026-07-05",
+      68.55
+     ],
+     [
+      "2026-07-06",
+      70.44
+     ],
+     [
+      "2026-07-07",
+      73.52
+     ],
+     [
+      "2026-07-08",
+      72.08
+     ],
+     [
+      "2026-07-09",
+      71.41
+     ],
+     [
+      "2026-07-12",
+      78.14
+     ],
+     [
+      "2026-07-13",
+      79.34
+     ],
+     [
+      "2026-07-14",
+      79.6
+     ],
+     [
+      "2026-07-15",
+      78.95
+     ],
+     [
+      "2026-07-16",
+      82.49
+     ],
+     [
+      "2026-07-19",
+      83.23
+     ],
+     [
+      "2026-07-20",
+      84.91
+     ],
+     [
+      "2026-07-21",
+      86.83
+     ],
+     [
+      "2026-07-22",
+      92.19
+     ],
+     [
+      "2026-07-23",
+      89.31
+     ],
+     [
+      "2026-07-26",
+      82.61
+     ],
+     [
+      "2026-07-27",
+      79.26
+     ],
+     [
+      "2026-07-28",
+      84.46
+     ],
+     [
+      "2026-07-29",
+      83.59
+     ],
+     [
+      "2026-07-30",
+      84.67
+     ],
+     [
+      "2026-08-02",
+      80.34
+     ],
+     [
+      "2026-08-03",
+      75.77
+     ],
+     [
+      "2026-08-04",
+      75.22
+     ],
+     [
+      "2026-08-05",
+      77.29
+     ],
+     [
+      "2026-08-06",
+      78.18
+     ],
+     [
+      "2026-08-09",
+      82.13
+     ],
+     [
+      "2026-08-10",
+      83.2
+     ],
+     [
+      "2026-08-11",
+      83.27
+     ],
+     [
+      "2026-08-12",
+      81.25
+     ],
+     [
+      "2026-08-13",
+      82.4
+     ],
+     [
+      "2026-08-16",
+      84.5
+     ],
+     [
+      "2026-08-17",
+      84.94
+     ],
+     [
+      "2026-08-18",
+      85.83
+     ],
+     [
+      "2026-08-19",
+      87.83
+     ],
+     [
+      "2026-08-20",
+      87.06
+     ],
+     [
+      "2026-08-23",
+      85.01
+     ],
+     [
+      "2026-08-24",
+      82.36
+     ],
+     [
+      "2026-08-25",
+      82.23
+     ],
+     [
+      "2026-08-26",
+      83.53
+     ],
+     [
+      "2026-08-27",
+      83.4
+     ],
+     [
+      "2026-08-30",
+      85.76
+     ],
+     [
+      "2026-08-31",
+      90.22
+     ],
+     [
+      "2026-09-01",
+      91.01
+     ],
+     [
+      "2026-09-02",
+      91.3
+     ],
+     [
+      "2026-09-03",
+      91.48
+     ],
+     [
+      "2026-09-07",
+      93.03
+     ],
+     [
+      "2026-09-08",
+      96.05
+     ],
+     [
+      "2026-09-09",
+      102.48
+     ],
+     [
+      "2026-09-10",
+      100.05
+     ],
+     [
+      "2026-09-13",
+      101.39
+     ],
+     [
+      "2026-09-14",
+      105.83
+     ],
+     [
+      "2026-09-15",
+      102.43
+     ],
+     [
+      "2026-09-16",
+      101.91
+     ],
+     [
+      "2026-09-17",
+      100.3
+     ],
+     [
+      "2026-09-20",
+      95.78
+     ],
+     [
+      "2026-09-21",
+      94.59
+     ],
+     [
+      "2026-09-22",
+      92.16
+     ],
+     [
+      "2026-09-23",
+      94.61
+     ],
+     [
+      "2026-09-24",
+      92.41
+     ],
+     [
+      "2026-09-27",
+      92.6
+     ],
+     [
+      "2026-09-28",
+      89.38
+     ],
+     [
+      "2026-09-29",
+      90.42
+     ],
+     [
+      "2026-09-30",
+      92.87
+     ],
+     [
+      "2026-10-01",
+      91.11
+     ],
+     [
+      "2026-10-04",
+      89.43
+     ],
+     [
+      "2026-10-05",
+      89.44
+     ],
+     [
+      "2026-10-06",
+      88.28
+     ],
+     [
+      "2026-10-07",
+      91.49
+     ],
+     [
+      "2026-10-08",
+      91.85
+     ],
+     [
+      "2026-10-11",
+      93.74
+     ],
+     [
+      "2026-10-12",
+      94.14
+     ],
+     [
+      "2026-10-13",
+      95.09
+     ],
+     [
+      "2026-10-14",
+      97.97
+     ],
+     [
+      "2026-10-15",
+      101.41
+     ],
+     [
+      "2026-10-18",
+      103.66
+     ],
+     [
+      "2026-10-19",
+      101.79
+     ],
+     [
+      "2026-10-20",
+      97.15
+     ],
+     [
+      "2026-10-21",
+      99.47
+     ],
+     [
+      "2026-10-22",
+      103.27
+     ],
+     [
+      "2026-10-25",
+      101.76
+     ],
+     [
+      "2026-10-26",
+      99.9
+     ],
+     [
+      "2026-10-27",
+      102.78
+     ],
+     [
+      "2026-10-28",
+      102.0
+     ],
+     [
+      "2026-10-29",
+      104.12
+     ],
+     [
+      "2026-11-02",
+      96.46
+     ],
+     [
+      "2026-11-03",
+      96.09
+     ],
+     [
+      "2026-11-04",
+      88.12
+     ],
+     [
+      "2026-11-05",
+      90.52
+     ],
+     [
+      "2026-11-06",
+      90.83
+     ],
+     [
+      "2026-11-09",
+      86.85
+     ],
+     [
+      "2026-11-10",
+      86.04
+     ],
+     [
+      "2026-11-11",
+      86.53
+     ],
+     [
+      "2026-11-12",
+      88.74
+     ],
+     [
+      "2026-11-13",
+      88.56
+     ],
+     [
+      "2026-11-16",
+      85.72
+     ],
+     [
+      "2026-11-17",
+      86.01
+     ],
+     [
+      "2026-11-18",
+      83.26
+     ],
+     [
+      "2026-11-19",
+      83.21
+     ],
+     [
+      "2026-11-20",
+      83.98
+     ],
+     [
+      "2026-11-23",
+      80.17
+     ],
+     [
+      "2026-11-24",
+      82.05
+     ],
+     [
+      "2026-11-25",
+      83.68
+     ],
+     [
+      "2026-11-27",
+      83.08
+     ],
+     [
+      "2026-11-30",
+      82.4
+     ],
+     [
+      "2026-12-01",
+      86.41
+     ],
+     [
+      "2026-12-02",
+      86.99
+     ],
+     [
+      "2026-12-03",
+      84.36
+     ],
+     [
+      "2026-12-04",
+      83.15
+     ],
+     [
+      "2026-12-07",
+      81.59
+     ],
+     [
+      "2026-12-08",
+      82.29
+     ],
+     [
+      "2026-12-09",
+      82.01
+     ],
+     [
+      "2026-12-10",
+      81.91
+     ],
+     [
+      "2026-12-11",
+      77.2
+     ],
+     [
+      "2026-12-14",
+      77.52
+     ],
+     [
+      "2026-12-15",
+      76.08
+     ],
+     [
+      "2026-12-16",
+      78.34
+     ],
+     [
+      "2026-12-17",
+      81.51
+     ],
+     [
+      "2026-12-18",
+      81.25
+     ],
+     [
+      "2026-12-21",
+      81.94
+     ],
+     [
+      "2026-12-22",
+      84.34
+     ]
+    ]
+   }
+  ]
+ }
+}

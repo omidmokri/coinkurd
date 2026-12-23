@@ -1,0 +1,1610 @@
+{
+ "slug": "a0939-pre-mortem-a-pre-entry-exercise-to-identify-failure-scenarios",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T11:20:19+00:00",
+ "cat": "psychology",
+ "level": "intermediate",
+ "markets": [
+  "BTC",
+  "VIX"
+ ],
+ "snapshot": [
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 48033.77,
+   "chg_1d": 6.63,
+   "chg_1w": 8.41,
+   "chg_1m": -21.6,
+   "chg_1y": -45.8,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 17.0,
+   "chg_1d": -2.24,
+   "chg_1w": -30.92,
+   "chg_1m": -52.63,
+   "chg_1y": 21.43,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3,
+     4
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     4,
+     8
+    ]
+   ],
+   [
+    [
+     5
+    ],
+    [
+     5
+    ],
+    [
+     5
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     10
+    ]
+   ],
+   [
+    [
+     5
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3
+    ],
+    [
+     3
+    ],
+    [
+     11
+    ]
+   ],
+   [
+    [
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     1,
+     10
+    ],
+    [
+     3
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     3
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "warn",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    5
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3
+   ],
+   [
+    3
+   ],
+   [
+    10
+   ],
+   [
+    11
+   ]
+  ],
+  "mistakes": [
+   [
+    5
+   ],
+   [
+    3
+   ],
+   [
+    10
+   ],
+   [
+    11
+   ]
+  ],
+  "terms": [
+   [
+    5
+   ],
+   [
+    5
+   ],
+   [
+    6
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "10000 × 1 ÷ 100",
+      "result": "100",
+      "given": {
+       "حساب فرضی (دلار)": 10000,
+       "سقف ریسک هر معامله (درصد، فرضی)": 1,
+       "فاصلهٔ حد ضرر فرضی (درصد)": 5
+      }
+     },
+     {
+      "expr": "100 ÷ 5 × 100",
+      "result": "2000",
+      "given": {
+       "حساب فرضی (دلار)": 10000,
+       "سقف ریسک هر معامله (درصد، فرضی)": 1,
+       "فاصلهٔ حد ضرر فرضی (درصد)": 5
+      }
+     }
+    ],
+    [
+     {
+      "expr": "48033.77 × (1 - 22.8 ÷ 100)",
+      "result": "37082.07",
+      "given": {}
+     },
+     {
+      "expr": "2000 × 22.8 ÷ 100",
+      "result": "456",
+      "given": {}
+     },
+     {
+      "expr": "456 ÷ 10000 × 100",
+      "result": "4.56",
+      "given": {
+       "حساب فرضی (دلار)": 10000,
+       "سقف ریسک هر معامله (درصد، فرضی)": 1,
+       "فاصلهٔ حد ضرر فرضی (درصد)": 5
+      }
+     }
+    ],
+    [
+     {
+      "expr": "48033.77 × (1 + (-21.6) ÷ 100)",
+      "result": "37658.48",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "100 ÷ 22.8 × 100",
+      "result": "438.60",
+      "given": {}
+     },
+     {
+      "expr": "438.60 ÷ 2000",
+      "result": "0.2193",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "پیش‌مرگ‌نگری (Pre-Mortem): تمرین پیش از ورود برای شناسایی سناریوهای شکست",
+   "dek": "بیاموزید که چگونه با تمرین پیش‌مرگ‌نگری (Pre-Mortem)، پیش از ورود به معامله فرض کنید شکست خورده‌اید و دلایل آن را فهرست کنید؛ از پژوهش «پس‌نگری آینده‌نگر» تا آزمون فشار یک پوزیشن فرضی بیت‌کوین با سقوط دو روزهٔ دسامبر.",
+   "sections": [
+    {
+     "h": "بستر موضوع: آرامش پس از طوفان و بازگشت اهرم",
+     "t": [
+      "بیت‌کوین در اوایل دسامبر 2026 در دو روز 22.8 درصد افت کرد: قرارداد دائمی BTC/USDT بایننس از 58900 دلار در 2 دسامبر به 45474 دلار در 4 دسامبر رسید و کف 5 دسامبر 40797 دلار بود. لیکوئید پوزیشن‌های خرید از ابتدای فصل چهارم به 9.97 میلیارد دلار رسید، بیش از سه برابر 3.09 میلیارد دلار فصل سوم؛ با این حال بهرهٔ باز پس از سقوط 9 درصد افزایش یافت.",
+      "اکنون بازار آرام‌تر به نظر می‌رسد: بیت‌کوین در 22 دسامبر روی 48033.77 دلار بسته شد و در یک هفته 8.41 درصد بالا رفت؛ شاخص VIX در 21 دسامبر روی 17.0 ایستاد و تغییر یک‌ماههٔ آن -52.63 درصد بود.",
+      "این ترکیب، یعنی سقوطی تازه، آرامشی سریع و اهرمی که دوباره بالا رفته، دقیقاً همان شرایطی است که ذهن معامله‌گر خاطرهٔ شکست را کم‌رنگ می‌کند و با اطمینان بیشتری وارد می‌شود. پیش‌مرگ‌نگری ابزاری برای مقابله با همین لحظه است."
+     ]
+    },
+    {
+     "h": "مفهوم: فرض شکست پیش از ورود",
+     "t": [
+      "پیش‌مرگ‌نگری را Gary Klein در شمارهٔ سپتامبر 2007 مجلهٔ Harvard Business Review معرفی کرد: اعضای تیم فرض می‌کنند پروژه‌ای که در حال برنامه‌ریزی آن هستند همین حالا شکست خورده است و سپس دلایل شکست را می‌نویسند. برخلاف «کالبدشکافی» پس از شکست، این تمرین پیش از تصمیم انجام می‌شود، وقتی هنوز می‌توان طرح را تغییر داد.",
+      "پشتوانهٔ آن پژوهش Deborah J. Mitchell، Jay Russo و Nancy Pennington در 1989 است: «پس‌نگری آینده‌نگر» (Prospective Hindsight)، یعنی تصور اینکه رویدادی از پیش رخ داده است، توانایی شناسایی درست دلایل پیامدهای آینده را 30 درصد افزایش می‌دهد. نکته در قطعیت است: پرسیدن «چه چیزی ممکن است خراب شود؟» با پرسیدن «چرا خراب شد؟» پاسخ‌های متفاوتی تولید می‌کند.",
+      "در معامله‌گری، «پروژه» همان پوزیشن است. پیش از ورود فرض می‌کنید سه ماه بعد این معامله بزرگ‌ترین زیان سال شما بوده و دلایل محتمل آن را، از رویداد کلان تا خطای اجرا و نقدشوندگی، فهرست می‌کنید؛ سپس برای هر دلیل یا یک اقدام پیشگیرانه می‌گذارید یا اندازهٔ پوزیشن را کم می‌کنید."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: سوگیری‌هایی که پیش‌مرگ‌نگری هدف می‌گیرد",
+     "t": [
+      "Roese و Vohs سوگیری پس‌نگری را ترکیبی از تحریف حافظه، باور به حتمی‌بودن رویدادها و بیش‌برآورد توان پیش‌بینی خود می‌دانند که با تمرکز کوته‌بینانه بر یک تبیین علّی تقویت می‌شود؛ مداخله‌ای که افراد را به بررسی تبیین‌های علّی جایگزین تشویق کند، آن را کاهش می‌دهد. پیش‌مرگ‌نگری دقیقاً چنین مداخله‌ای است.",
+      "Biais و Weber در مطالعهٔ 85 بانکدار سرمایه‌گذاری در لندن و فرانکفورت نشان دادند سوگیری پس‌نگری برآورد نوسان را کاهش می‌دهد و افراد سوگیرتر عملکرد پایین‌تری دارند؛ این نتیجه پس از کنترل بیش‌اطمینانی و تجربه نیز پابرجا بود.",
+      "Gervais و Odean نشان دادند معامله‌گران چون سهم بیشتری از موفقیت‌ها را به توانایی خود نسبت می‌دهند، به‌تدریج بیش‌اطمینان می‌شوند؛ این اثر در آغاز فعالیت بیشترین شدت را دارد.",
+      "Tversky و Kahneman نشان دادند داوری در عدم قطعیت بر اکتشافی‌هایی مانند دسترس‌پذیری نمونه‌ها یا سناریوها تکیه دارد که اقتصادی‌اند اما خطاهای نظام‌مند و قابل پیش‌بینی می‌سازند. نوشتن صریح سناریوهای شکست، سناریوهای کمتر در دسترس را وارد محاسبه می‌کند.",
+      "Staw در آزمایشی با 240 دانشجوی کسب‌وکار نشان داد افراد وقتی شخصاً مسئول پیامد منفی‌اند، بیشترین منابع را به ادامهٔ همان مسیر اختصاص می‌دهند. تعیین شرایط خروج پیش از ورود، این تشدید تعهد را محدود می‌کند."
+     ]
+    },
+    {
+     "h": "چارچوب عملی: پنج گام پیش‌مرگ‌نگری پیش از هر ورود",
+     "t": [
+      "گام 1، فرض شکست: جمله را با قطعیت بنویسید: «این معامله با بیشترین زیان مجاز بسته شد.»",
+      "گام 2، فهرست دلایل در سه دسته: رویداد بازار (سقوط، شکاف قیمت)، ساختار بازار (نقدشوندگی، تسویهٔ اجباری زنجیره‌ای) و خطای شخصی (اهرم، جابه‌جاکردن حد ضرر). برای هر دسته دست‌کم یک سابقهٔ واقعی پیدا کنید.",
+      "گام 3، کمی‌سازی: برای هر سناریو، زیان را با بزرگ‌ترین حرکت واقعی اخیر محاسبه کنید، نه با فاصلهٔ حد ضرر.",
+      "گام 4، تصمیم: اندازهٔ پوزیشن را طوری تنظیم کنید که بدترین سناریوی مستند هم از سقف ریسک شما عبور نکند، یا از معامله صرف‌نظر کنید.",
+      "گام 5، ثبت: فهرست را در ژورنال نگه دارید و پس از بستن معامله، فرایند را جدا از نتیجه ارزیابی کنید؛ پژوهش سوگیری نتیجه نشان می‌دهد ارزیاب‌ها پس از یک موفقیت تصادفی از تصمیم‌گیرنده رضایت بیشتری دارند."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: آزمون فشار یک پوزیشن فرضی بیت‌کوین",
+     "t": [
+      "فرض: حساب فرضی 10000 دلاری، سقف ریسک هر معامله 1 درصد یعنی 100 دلار، ورود فرضی در قیمت بستهٔ 22 دسامبر 48033.77 دلار و حد ضرر 5 درصدی. اندازهٔ پوزیشن «عادی» با این حد ضرر 2000 دلار است.",
+      "سناریوی شکست 1، تکرار سقوط دسامبر: افت 22.8 درصدی در دو روز قیمت را به 37082.07 دلار می‌رساند. اگر حد ضرر در یک شکاف قیمتی اجرا نشود، زیان پوزیشن 2000 دلاری 456 دلار یعنی 4.56 درصد حساب است: 4.56 برابر سقف ریسک.",
+      "سناریوی شکست 2، فرسایش تدریجی: بازدهی یک‌ماههٔ بیت‌کوین تا 22 دسامبر -21.6 درصد بوده است. تکرار آن قیمت را به 37658.48 دلار می‌رساند؛ در این سناریو حد ضرر اجرا می‌شود، اما فقط اگر معامله‌گر آن را جابه‌جا نکند، یعنی همان تشدید تعهدی که Staw توصیف کرد.",
+      "نتیجهٔ پیش‌مرگ‌نگری: اگر بدترین سناریوی مستند (22.8 درصد) معیار اندازه‌گیری باشد، بیشینهٔ پوزیشن برای ماندن در سقف 100 دلار حدود 438.60 دلار است، یعنی حدود یک‌پنجم اندازهٔ «عادی». تمرین، تصمیم را از «ورود یا عدم ورود» به «با چه اندازه‌ای» تغییر می‌دهد."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "پیش‌مرگ‌نگری ابزار پیش‌بینی نیست؛ سناریوها احتمال ندارند، بلکه مرز تحمل شما را می‌سنجند. خطر دیگر، تبدیل تمرین به فهرستی تکراری و بی‌روح است که در آن همیشه همان دلایل آشنا نوشته می‌شود و سناریوهای کمتر در دسترس، که اکتشافی دسترس‌پذیری از آن‌ها غافل است، باز هم جا می‌مانند.",
+      "افراط در جهت مخالف نیز هزینه دارد: فهرست بی‌پایان دلایل شکست می‌تواند به فلج تصمیم یا اندازه‌های بسیار کوچک بینجامد. معیار، سابقهٔ مستند و سقف ریسک از پیش تعیین‌شده است، نه اضطراب لحظه‌ای. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "پیش از ورود، جملهٔ شکست را با قطعیت بنویسید.",
+    "برای هر دلیل شکست، یک نمونهٔ واقعی از بازار پیدا کنید.",
+    "زیان هر سناریو را با بزرگ‌ترین حرکت مستند اخیر محاسبه کنید.",
+    "اندازهٔ پوزیشن را بر پایهٔ بدترین سناریو تنظیم کنید، نه فقط فاصلهٔ حد ضرر.",
+    "شرایط خروج را پیش از ورود ثبت کنید و بعداً تغییر ندهید.",
+    "پس از بستن معامله، فرایند را جدا از نتیجه ارزیابی کنید."
+   ],
+   "mistakes": [
+    "پرسیدن «چه چیزی ممکن است خراب شود» به‌جای «چرا خراب شد».",
+    "فرض اینکه حد ضرر در هر شرایطی با همان قیمت اجرا می‌شود.",
+    "انجام تمرین پس از ورود، وقتی تعهد به موقعیت شکل گرفته است.",
+    "قضاوت دربارهٔ کیفیت تمرین بر اساس سود یا زیان همان معامله."
+   ],
+   "terms": [
+    [
+     "Pre-Mortem",
+     "تمرینی که در آن پیش از تصمیم فرض می‌شود طرح شکست خورده و دلایل آن فهرست می‌شود."
+    ],
+    [
+     "Prospective Hindsight",
+     "تصور اینکه رویدادی آینده از پیش رخ داده است تا دلایل آن دقیق‌تر شناسایی شود."
+    ],
+    [
+     "Hindsight Bias",
+     "تمایل به حتمی دانستن رویدادها پس از وقوع و بیش‌برآورد توان پیش‌بینی خود."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-22",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 48033.77 on 2026-12-22; change over 1 day: 6.63%; change over 1 week: 8.41%; change over 1 month: -21.6%; change over 1 year: -45.8%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 17.0 on 2026-12-21; change over 1 day: -2.24%; change over 1 week: -30.92%; change over 1 month: -52.63%; change over 1 year: 21.43%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Crypto Funding Rates Explained: What Bitcoin's December Crash Showed Futures Traders",
+   "url": "https://tradebrains.in/crypto/crypto-funding-rates-explained-what-bitcoins-december-crash-showed-futures-traders-12911667",
+   "publisher": "Trade Brains",
+   "date": "2026-12-15",
+   "excerpt": "Bitcoin lost almost a quarter of its value in two days in early December 2026. On Binance's BTC/USDT perpetual futures contract, the price closed at $58,900 on 2 December and at $45,474 on 4 December (UTC), a fall of 22.8%. It touched $40,797 on 5 December, and on the morning of 15 December it traded near $44,200.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin leverage rebounds despite historic liquidations",
+   "url": "https://cointribune.com/en/bitcoin-leverage-rebounds-despite-historic-liquidations",
+   "publisher": "Cointribune",
+   "date": "2026-12-11",
+   "excerpt": "Nearly 10 billion dollars of long positions on bitcoin have been liquidated since October ... The fourth quarter of 2026 shows the second highest amount of long liquidations in Bitcoin history. Despite this historic purge, open interest increased by 9% after the last crash. ... have reached $9.97 billion since the start of the fourth quarter. This amount is more than triple the $3.09 billion recorded between July and September.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "ref",
+   "title": "Performing a Project Premortem (Harvard Business Review, September 2007)",
+   "url": "https://comprobo24.github.io/assignments/performing_a_project_premortem.pdf",
+   "publisher": "Harvard Business Review (copy of the article)",
+   "date": "2007-09-01",
+   "excerpt": "Research conducted in 1989 by Deborah J. Mitchell, of the Wharton School; Jay Russo, of Cornell; and Nancy Pennington, of the University of Colorado ... increases the ability to correctly identify reasons for future outcomes by 30%. ... team members assume that the project they are planning has just failed ... appeared in the September 2007 issue of Harvard Business Review.",
+   "authors": "Gary Klein",
+   "venue": null,
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "paper",
+   "title": "Hindsight Bias",
+   "url": "https://www.kellogg.northwestern.edu/academics-research/research/detail/2012/hindsight-bias/",
+   "publisher": "Kellogg School of Management (record of the article)",
+   "date": "2012",
+   "excerpt": "Hindsight bias embodies any combination of three aspects: memory distortion ... beliefs about events' objective likelihoods ... subjective beliefs about one’s own prediction abilities ... myopic attention to a single causal understanding of the past ... general overconfidence in the certainty of one’s judgments ... an intervention that encourages people to consider alternative causal explanations",
+   "authors": "Neal J. Roese, Kathleen D. Vohs",
+   "venue": "Perspectives on Psychological Science",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Hindsight Bias, Risk Perception, and Investment Performance",
+   "url": "https://ideas.repec.org/a/inm/ormnsc/v55y2009i6p1018-1029.html",
+   "publisher": "INFORMS",
+   "date": "2009",
+   "excerpt": "knew it all along ... learning about volatility will underestimate it ... 85 investment bankers in London and Frankfurt ... more biased agents have lower performance ... hindsight bias reduces volatility estimates ... These findings are robust to differences in location, information, overconfidence, and experience.",
+   "authors": "Bruno Biais, Martin Weber",
+   "venue": "Management Science",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Learning to be Overconfident",
+   "url": "https://econpapers.repec.org/RePEc:oup:rfinst:v:14:y:2001:i:1:p:1-27",
+   "publisher": "Oxford University Press",
+   "date": "2001-01-01",
+   "excerpt": "A trader in our model initially does not know his own ability. [Abstract summary as read on the page: in a multiperiod market model traders learn their ability from successes and failures; because they take too much credit for successes they become overconfident; overconfidence is greatest early in a career and declines as experience gives a more accurate self-assessment.]",
+   "authors": "Simon Gervais, Terrance Odean",
+   "venue": "Review of Financial Studies",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Judgment under Uncertainty: Heuristics and Biases",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/17835457/",
+   "publisher": "Science (PubMed record, DOI 10.1126/science.185.4157.1124)",
+   "date": "1974-09-27",
+   "excerpt": "The abstract describes three heuristics employed in judgments under uncertainty: representativeness, availability of instances or scenarios, and adjustment from an anchor. \"These heuristics are highly economical and usually effective, but they lead to systematic and predictable errors.\"",
+   "authors": "Amos Tversky, Daniel Kahneman",
+   "venue": "Science",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Knee-Deep in the Big Muddy: A Study of Escalating Commitment to a Chosen Course of Action",
+   "url": "https://Www.Gwern.net/doc/psychology/cognitive-bias/sunk-cost/1976-staw.pdf",
+   "publisher": "Organizational Behavior and Human Performance",
+   "date": "1976",
+   "excerpt": "persons committed the greatest amount of resources to a previously chosen course of action … when they were personally responsible for negative consequences … Specifically, 240 business school students participated in a role-playing exercise in which … subjects allocated an average of 11.08 million dollars to the corporate divisions they had earlier … subjects allocated an additional 8.89 million dollars to the corporate divisions … while 11.20 million was allocated under negative consequences … subjects allocated an average of 8.77 million to the previously chosen alternative … they subsequently allocated an average of 13.07 million dollars to",
+   "authors": "Barry M. Staw",
+   "venue": "Organizational Behavior and Human Performance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Good decision vs. good results: Outcome bias in the evaluation of financial agents",
+   "url": "https://link.springer.com/article/10.1007/s11238-020-09773-1",
+   "publisher": "Springer",
+   "date": "2021",
+   "excerpt": "We document outcome bias in situations where an agent makes risky financial decisions for a principal. In three experiments, we show that the principal's evaluations and financial rewards for the agent are strongly affected ... Principals are more satisfied with the agent after a random success",
+   "authors": null,
+   "venue": "Theory and Decision",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  }
+ ],
+ "words": 1101,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 939,
+ "queue_by": "editor",
+ "publish_at": "2027-03-01T12:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "BTC",
+    "name": "Bitcoin",
+    "unit": "USDT",
+    "source": "Binance BTCUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/BTC_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      69334.79
+     ],
+     [
+      "2026-08-20",
+      73025.15
+     ],
+     [
+      "2026-08-21",
+      78338.03
+     ],
+     [
+      "2026-08-22",
+      77074.93
+     ],
+     [
+      "2026-08-23",
+      77734.0
+     ],
+     [
+      "2026-08-24",
+      78992.75
+     ],
+     [
+      "2026-08-25",
+      78539.14
+     ],
+     [
+      "2026-08-26",
+      79023.75
+     ],
+     [
+      "2026-08-27",
+      80249.58
+     ],
+     [
+      "2026-08-28",
+      77845.87
+     ],
+     [
+      "2026-08-29",
+      78230.0
+     ],
+     [
+      "2026-08-30",
+      77682.0
+     ],
+     [
+      "2026-08-31",
+      78581.29
+     ],
+     [
+      "2026-09-01",
+      77439.0
+     ],
+     [
+      "2026-09-02",
+      77340.01
+     ],
+     [
+      "2026-09-03",
+      81270.37
+     ],
+     [
+      "2026-09-04",
+      79660.77
+     ],
+     [
+      "2026-09-05",
+      79831.75
+     ],
+     [
+      "2026-09-06",
+      80341.83
+     ],
+     [
+      "2026-09-07",
+      79112.01
+     ],
+     [
+      "2026-09-08",
+      78455.8
+     ],
+     [
+      "2026-09-09",
+      78306.43
+     ],
+     [
+      "2026-09-10",
+      76568.72
+     ],
+     [
+      "2026-09-11",
+      77225.7
+     ],
+     [
+      "2026-09-12",
+      77278.73
+     ],
+     [
+      "2026-09-13",
+      76842.01
+     ],
+     [
+      "2026-09-14",
+      78189.21
+     ],
+     [
+      "2026-09-15",
+      75644.48
+     ],
+     [
+      "2026-09-16",
+      76206.01
+     ],
+     [
+      "2026-09-17",
+      76417.01
+     ],
+     [
+      "2026-09-18",
+      80883.87
+     ],
+     [
+      "2026-09-19",
+      81249.99
+     ],
+     [
+      "2026-09-20",
+      81178.0
+     ],
+     [
+      "2026-09-21",
+      86620.0
+     ],
+     [
+      "2026-09-22",
+      86208.56
+     ],
+     [
+      "2026-09-23",
+      84397.6
+     ],
+     [
+      "2026-09-24",
+      84410.24
+     ],
+     [
+      "2026-09-25",
+      84099.99
+     ],
+     [
+      "2026-09-26",
+      84433.1
+     ],
+     [
+      "2026-09-27",
+      84472.0
+     ],
+     [
+      "2026-09-28",
+      83500.01
+     ],
+     [
+      "2026-09-29",
+      83663.66
+     ],
+     [
+      "2026-09-30",
+      83623.6
+     ],
+     [
+      "2026-10-01",
+      84880.05
+     ],
+     [
+      "2026-10-02",
+      84518.01
+     ],
+     [
+      "2026-10-03",
+      84753.56
+     ],
+     [
+      "2026-10-04",
+      86530.0
+     ],
+     [
+      "2026-10-05",
+      85766.87
+     ],
+     [
+      "2026-10-06",
+      85549.93
+     ],
+     [
+      "2026-10-07",
+      83321.81
+     ],
+     [
+      "2026-10-08",
+      81754.45
+     ],
+     [
+      "2026-10-09",
+      82635.55
+     ],
+     [
+      "2026-10-10",
+      82988.36
+     ],
+     [
+      "2026-10-11",
+      83773.12
+     ],
+     [
+      "2026-10-12",
+      81850.0
+     ],
+     [
+      "2026-10-13",
+      83169.0
+     ],
+     [
+      "2026-10-14",
+      81682.01
+     ],
+     [
+      "2026-10-15",
+      82245.93
+     ],
+     [
+      "2026-10-16",
+      81615.64
+     ],
+     [
+      "2026-10-17",
+      81491.04
+     ],
+     [
+      "2026-10-18",
+      82116.0
+     ],
+     [
+      "2026-10-19",
+      81938.4
+     ],
+     [
+      "2026-10-20",
+      83028.15
+     ],
+     [
+      "2026-10-21",
+      84093.42
+     ],
+     [
+      "2026-10-22",
+      81416.09
+     ],
+     [
+      "2026-10-23",
+      81189.43
+     ],
+     [
+      "2026-10-24",
+      80888.16
+     ],
+     [
+      "2026-10-25",
+      80154.09
+     ],
+     [
+      "2026-10-26",
+      80150.56
+     ],
+     [
+      "2026-10-27",
+      80909.77
+     ],
+     [
+      "2026-10-28",
+      81343.5
+     ],
+     [
+      "2026-10-29",
+      77991.89
+     ],
+     [
+      "2026-10-30",
+      77368.77
+     ],
+     [
+      "2026-10-31",
+      77582.02
+     ],
+     [
+      "2026-11-01",
+      78354.0
+     ],
+     [
+      "2026-11-02",
+      76816.0
+     ],
+     [
+      "2026-11-03",
+      77453.86
+     ],
+     [
+      "2026-11-04",
+      80504.01
+     ],
+     [
+      "2026-11-05",
+      76088.01
+     ],
+     [
+      "2026-11-06",
+      75844.0
+     ],
+     [
+      "2026-11-07",
+      75867.59
+     ],
+     [
+      "2026-11-08",
+      74851.44
+     ],
+     [
+      "2026-11-09",
+      75368.41
+     ],
+     [
+      "2026-11-10",
+      73796.06
+     ],
+     [
+      "2026-11-11",
+      74015.19
+     ],
+     [
+      "2026-11-12",
+      71460.0
+     ],
+     [
+      "2026-11-13",
+      68314.0
+     ],
+     [
+      "2026-11-14",
+      64150.0
+     ],
+     [
+      "2026-11-15",
+      65351.05
+     ],
+     [
+      "2026-11-16",
+      64882.87
+     ],
+     [
+      "2026-11-17",
+      64947.35
+     ],
+     [
+      "2026-11-18",
+      63068.22
+     ],
+     [
+      "2026-11-19",
+      61986.73
+     ],
+     [
+      "2026-11-20",
+      58951.51
+     ],
+     [
+      "2026-11-21",
+      60215.77
+     ],
+     [
+      "2026-11-22",
+      61271.08
+     ],
+     [
+      "2026-11-23",
+      61270.93
+     ],
+     [
+      "2026-11-24",
+      59832.0
+     ],
+     [
+      "2026-11-25",
+      60458.01
+     ],
+     [
+      "2026-11-26",
+      60577.18
+     ],
+     [
+      "2026-11-27",
+      59923.1
+     ],
+     [
+      "2026-11-28",
+      59373.34
+     ],
+     [
+      "2026-11-29",
+      60013.02
+     ],
+     [
+      "2026-11-30",
+      59612.76
+     ],
+     [
+      "2026-12-01",
+      59696.32
+     ],
+     [
+      "2026-12-02",
+      58934.83
+     ],
+     [
+      "2026-12-03",
+      52853.16
+     ],
+     [
+      "2026-12-04",
+      45500.0
+     ],
+     [
+      "2026-12-05",
+      43078.71
+     ],
+     [
+      "2026-12-06",
+      46428.74
+     ],
+     [
+      "2026-12-07",
+      47428.06
+     ],
+     [
+      "2026-12-08",
+      47328.08
+     ],
+     [
+      "2026-12-09",
+      50433.05
+     ],
+     [
+      "2026-12-10",
+      46920.25
+     ],
+     [
+      "2026-12-11",
+      46962.88
+     ],
+     [
+      "2026-12-12",
+      47625.38
+     ],
+     [
+      "2026-12-13",
+      47601.21
+     ],
+     [
+      "2026-12-14",
+      45740.22
+     ],
+     [
+      "2026-12-15",
+      44306.35
+     ],
+     [
+      "2026-12-16",
+      44038.03
+     ],
+     [
+      "2026-12-17",
+      44843.37
+     ],
+     [
+      "2026-12-18",
+      45741.63
+     ],
+     [
+      "2026-12-19",
+      47076.66
+     ],
+     [
+      "2026-12-20",
+      46442.97
+     ],
+     [
+      "2026-12-21",
+      45047.52
+     ],
+     [
+      "2026-12-22",
+      48033.77
+     ]
+    ]
+   },
+   {
+    "id": "VIX",
+    "name": "Volatility index (VIX)",
+    "unit": "pts",
+    "source": "Volatility index (VIX) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EVIX/",
+    "pts": [
+     [
+      "2026-06-26",
+      18.41
+     ],
+     [
+      "2026-06-29",
+      17.65
+     ],
+     [
+      "2026-06-30",
+      16.45
+     ],
+     [
+      "2026-07-01",
+      16.59
+     ],
+     [
+      "2026-07-02",
+      16.15
+     ],
+     [
+      "2026-07-06",
+      15.57
+     ],
+     [
+      "2026-07-07",
+      16.13
+     ],
+     [
+      "2026-07-08",
+      16.9
+     ],
+     [
+      "2026-07-09",
+      15.84
+     ],
+     [
+      "2026-07-10",
+      15.03
+     ],
+     [
+      "2026-07-13",
+      17.16
+     ],
+     [
+      "2026-07-14",
+      16.5
+     ],
+     [
+      "2026-07-15",
+      15.67
+     ],
+     [
+      "2026-07-16",
+      16.73
+     ],
+     [
+      "2026-07-17",
+      18.77
+     ],
+     [
+      "2026-07-20",
+      18.65
+     ],
+     [
+      "2026-07-21",
+      17.05
+     ],
+     [
+      "2026-07-22",
+      16.64
+     ],
+     [
+      "2026-07-23",
+      18.7
+     ],
+     [
+      "2026-07-24",
+      18.58
+     ],
+     [
+      "2026-07-27",
+      18.67
+     ],
+     [
+      "2026-07-28",
+      18.21
+     ],
+     [
+      "2026-07-29",
+      20.66
+     ],
+     [
+      "2026-07-30",
+      17.09
+     ],
+     [
+      "2026-07-31",
+      15.99
+     ],
+     [
+      "2026-08-03",
+      15.86
+     ],
+     [
+      "2026-08-04",
+      16.5
+     ],
+     [
+      "2026-08-05",
+      15.81
+     ],
+     [
+      "2026-08-06",
+      15.15
+     ],
+     [
+      "2026-08-07",
+      14.9
+     ],
+     [
+      "2026-08-10",
+      15.46
+     ],
+     [
+      "2026-08-11",
+      15.28
+     ],
+     [
+      "2026-08-12",
+      14.55
+     ],
+     [
+      "2026-08-13",
+      14.63
+     ],
+     [
+      "2026-08-14",
+      14.25
+     ],
+     [
+      "2026-08-17",
+      15.19
+     ],
+     [
+      "2026-08-18",
+      15.84
+     ],
+     [
+      "2026-08-19",
+      14.89
+     ],
+     [
+      "2026-08-20",
+      16.01
+     ],
+     [
+      "2026-08-21",
+      15.13
+     ],
+     [
+      "2026-08-24",
+      15.85
+     ],
+     [
+      "2026-08-25",
+      15.45
+     ],
+     [
+      "2026-08-26",
+      15.21
+     ],
+     [
+      "2026-08-27",
+      14.51
+     ],
+     [
+      "2026-08-28",
+      14.43
+     ],
+     [
+      "2026-08-31",
+      14.92
+     ],
+     [
+      "2026-09-01",
+      16.34
+     ],
+     [
+      "2026-09-02",
+      15.2
+     ],
+     [
+      "2026-09-03",
+      14.32
+     ],
+     [
+      "2026-09-04",
+      14.53
+     ],
+     [
+      "2026-09-07",
+      15.3
+     ],
+     [
+      "2026-09-08",
+      15.72
+     ],
+     [
+      "2026-09-09",
+      16.46
+     ],
+     [
+      "2026-09-10",
+      17.84
+     ],
+     [
+      "2026-09-11",
+      15.84
+     ],
+     [
+      "2026-09-14",
+      17.1
+     ],
+     [
+      "2026-09-15",
+      17.2
+     ],
+     [
+      "2026-09-16",
+      17.71
+     ],
+     [
+      "2026-09-17",
+      15.44
+     ],
+     [
+      "2026-09-18",
+      14.81
+     ],
+     [
+      "2026-09-21",
+      14.87
+     ],
+     [
+      "2026-09-22",
+      14.21
+     ],
+     [
+      "2026-09-23",
+      15.18
+     ],
+     [
+      "2026-09-24",
+      15.67
+     ],
+     [
+      "2026-09-25",
+      14.87
+     ],
+     [
+      "2026-09-28",
+      16.07
+     ],
+     [
+      "2026-09-29",
+      16.04
+     ],
+     [
+      "2026-09-30",
+      16.34
+     ],
+     [
+      "2026-10-01",
+      16.39
+     ],
+     [
+      "2026-10-02",
+      15.31
+     ],
+     [
+      "2026-10-05",
+      15.52
+     ],
+     [
+      "2026-10-06",
+      15.01
+     ],
+     [
+      "2026-10-07",
+      15.08
+     ],
+     [
+      "2026-10-08",
+      15.41
+     ],
+     [
+      "2026-10-09",
+      14.84
+     ],
+     [
+      "2026-10-12",
+      15.21
+     ],
+     [
+      "2026-10-13",
+      15.27
+     ],
+     [
+      "2026-10-14",
+      16.87
+     ],
+     [
+      "2026-10-15",
+      16.46
+     ],
+     [
+      "2026-10-16",
+      19.99
+     ],
+     [
+      "2026-10-19",
+      18.44
+     ],
+     [
+      "2026-10-20",
+      17.31
+     ],
+     [
+      "2026-10-21",
+      16.68
+     ],
+     [
+      "2026-10-22",
+      19.03
+     ],
+     [
+      "2026-10-23",
+      19.45
+     ],
+     [
+      "2026-10-26",
+      18.39
+     ],
+     [
+      "2026-10-27",
+      17.52
+     ],
+     [
+      "2026-10-28",
+      16.91
+     ],
+     [
+      "2026-10-29",
+      17.2
+     ],
+     [
+      "2026-10-30",
+      19.42
+     ],
+     [
+      "2026-11-02",
+      21.15
+     ],
+     [
+      "2026-11-03",
+      20.83
+     ],
+     [
+      "2026-11-04",
+      16.61
+     ],
+     [
+      "2026-11-05",
+      28.18
+     ],
+     [
+      "2026-11-06",
+      25.64
+     ],
+     [
+      "2026-11-09",
+      19.92
+     ],
+     [
+      "2026-11-10",
+      19.46
+     ],
+     [
+      "2026-11-11",
+      17.49
+     ],
+     [
+      "2026-11-12",
+      18.7
+     ],
+     [
+      "2026-11-13",
+      19.3
+     ],
+     [
+      "2026-11-16",
+      22.91
+     ],
+     [
+      "2026-11-17",
+      25.46
+     ],
+     [
+      "2026-11-18",
+      24.56
+     ],
+     [
+      "2026-11-19",
+      28.44
+     ],
+     [
+      "2026-11-20",
+      35.89
+     ],
+     [
+      "2026-11-23",
+      26.62
+     ],
+     [
+      "2026-11-24",
+      26.36
+     ],
+     [
+      "2026-11-25",
+      28.29
+     ],
+     [
+      "2026-11-26",
+      26.8
+     ],
+     [
+      "2026-11-27",
+      23.81
+     ],
+     [
+      "2026-11-30",
+      21.96
+     ],
+     [
+      "2026-12-01",
+      19.26
+     ],
+     [
+      "2026-12-02",
+      18.38
+     ],
+     [
+      "2026-12-03",
+      18.46
+     ],
+     [
+      "2026-12-04",
+      21.67
+     ],
+     [
+      "2026-12-07",
+      23.26
+     ],
+     [
+      "2026-12-08",
+      21.83
+     ],
+     [
+      "2026-12-09",
+      20.73
+     ],
+     [
+      "2026-12-10",
+      26.23
+     ],
+     [
+      "2026-12-11",
+      23.25
+     ],
+     [
+      "2026-12-14",
+      24.61
+     ],
+     [
+      "2026-12-15",
+      25.4
+     ],
+     [
+      "2026-12-16",
+      23.77
+     ],
+     [
+      "2026-12-17",
+      20.38
+     ],
+     [
+      "2026-12-18",
+      17.39
+     ],
+     [
+      "2026-12-21",
+      17.0
+     ]
+    ]
+   }
+  ]
+ }
+}

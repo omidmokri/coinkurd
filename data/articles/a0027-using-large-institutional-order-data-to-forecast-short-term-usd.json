@@ -1,0 +1,1575 @@
+{
+ "slug": "a0027-using-large-institutional-order-data-to-forecast-short-term-usd",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T11:18:13+00:00",
+ "cat": "forex",
+ "level": "advanced",
+ "markets": [
+  "DXY",
+  "EURUSD"
+ ],
+ "snapshot": [
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 106.16,
+   "chg_1d": -0.12,
+   "chg_1w": 0.23,
+   "chg_1m": 2.18,
+   "chg_1y": 7.85,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "EURUSD",
+   "name": "EUR/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-22",
+   "close": 1.069,
+   "chg_1d": -0.16,
+   "chg_1w": -0.4,
+   "chg_1m": -2.28,
+   "chg_1y": -9.14,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     4
+    ],
+    [
+     3
+    ],
+    [
+     1,
+     2,
+     5
+    ]
+   ],
+   [
+    [],
+    [
+     6
+    ],
+    [
+     6
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     10
+    ],
+    [
+     9
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     7,
+     8
+    ],
+    [
+     10
+    ],
+    [
+     3
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     6
+    ]
+   ],
+   [
+    [
+     11
+    ],
+    [
+     9
+    ],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "warn"
+   ],
+   [
+    "p",
+    "warn",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    6
+   ],
+   [
+    8
+   ],
+   [
+    10
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "0.8586 - 0.8529",
+      "result": "0.0057",
+      "given": {}
+     },
+     {
+      "expr": "0.0057 × 10000",
+      "result": "57",
+      "given": {
+       "تعداد پیپ در هر واحد نرخ (قرارداد بازار)": 10000
+      }
+     },
+     {
+      "expr": "0.0057 ÷ 0.8529 × 100",
+      "result": "0.67",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "0.9340 ÷ 1.069",
+      "result": "0.8737",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "2 × 0.5",
+      "result": "1",
+      "given": {
+       "خرید خالص فرضی (میلیارد دلار)": 2
+      }
+     },
+     {
+      "expr": "0.8586 × (1 + 1 ÷ 100)",
+      "result": "0.8672",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "0.86 - 0.8586",
+      "result": "0.0014",
+      "given": {
+       "سطح رند فرضی": 0.86,
+       "تعداد پیپ در هر واحد نرخ (قرارداد بازار)": 10000
+      }
+     },
+     {
+      "expr": "0.0014 × 10000",
+      "result": "14",
+      "given": {}
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "استفاده از داده‌های سفارشات بزرگ نهادی برای پیش‌بینی حرکات کوتاه‌مدت USD/CHF",
+   "dek": "بیاموزید که جریان سفارش (Order Flow) نهادی چگونه اطلاعات را به نرخ ارز منتقل می‌کند، چه شواهدی دربارهٔ قدرت توضیحی و پیش‌بینی آن وجود دارد، و چگونه می‌توان آن را با داده‌های هفتهٔ تصمیم بانک ملی سوئیس روی USD/CHF به کار برد.",
+   "sections": [
+    {
+     "h": "بستر موضوع: هفتهٔ دو تصمیم و فرانکی که خودش فروخته شد",
+     "t": [
+      "فدرال رزرو در نشست دسامبر 2026 نرخ بهره را با رأی هم‌صدا 25 واحد پایه افزایش داد و به بازهٔ 4.00 تا 4.25 درصد رساند؛ دلار ابتدا جهش کرد ولی در پایان روز حدود 0.14 درصد پایین‌تر بسته شد و بازدهی اوراق خزانه‌داری 5.5 واحد پایه تا حدود 4.96 درصد افت کرد.",
+      "یک روز بعد بانک ملی سوئیس (SNB) نرخ سیاستی را در 0 درصد نگه داشت. تورم سوئیس در نوامبر به 1.4 درصد رسیده بود (از 0.8 درصد در اوت). پس از اعلام، USD/CHF از 0.8529 به حدود 0.8586 و EUR/CHF به حدود 0.9340 رسید؛ بالا رفتن هم‌زمان هر دو نشان می‌دهد فشار فروش روی خود فرانک متمرکز بود و آمادگی SNB برای مداخله در بازار ارز هم تکرار شد.",
+      "در سطح دلار، شاخص DXY در 21 دسامبر روی 106.16 بسته شد و در یک ماه 2.18 درصد بالا رفته است؛ EUR/USD نیز در 22 دسامبر 1.069 بود. هم‌زمان، داده‌های جریان نگهداری BNY iFlow نشان می‌دادند ارزهای نوظهور در کم‌وزن‌ترین وضعیت از نیمهٔ نخست 2020 قرار دارند؛ نمونه‌ای از این‌که داده‌های جریان نهادی امروز به‌طور روزمره در تحلیل ارز به کار می‌روند."
+     ]
+    },
+    {
+     "h": "مفهوم: جریان سفارش به‌عنوان حامل اطلاعات",
+     "t": [
+      "جریان سفارش، حجم علامت‌دار معاملات است: خریدهای آغازشده توسط خریدار منهای فروش‌های آغازشده توسط فروشنده. در بازار ارز که متمرکز نیست، این داده از سه منبع اصلی می‌آید: جریان مشتریان یک بانک یا امین (Custodian)، پلتفرم‌های بین‌بانکی، و حجم قراردادهای آتی ارز.",
+      "ایوانز و لاینز نشان دادند جریان سفارش عامل تعیین‌کنندهٔ نرخ ارز است «چون اطلاعات منتقل می‌کند»؛ مدل آن‌ها برای تغییرات لگاریتمی روزانهٔ مارک آلمان به دلار ضریب تعیین (R2) بالای 60 درصد داشت و هر 1 میلیارد دلار خرید خالص دلار، قیمت دلار را 0.5 درصد بالا می‌برد.",
+      "تمایز اساسی: یافتهٔ ایوانز و لاینز توضیح هم‌زمان است، نه پیش‌بینی. برای پیش‌بینی کوتاه‌مدت باید نشان داد جریان دورهٔ قبل، بازده دورهٔ بعد را توضیح می‌دهد؛ این آزمون جداگانه و معمولاً ضعیف‌تر است."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: اثر سفارش‌ها بر افق ساعتی",
+     "t": [
+      "اوسلر با نخستین داده‌های سفارش‌های حد ضرر و حد سود ارز نشان داد سفارش‌های حد سود به‌شدت روی اعداد رند و سفارش‌های حد ضرر درست پس از اعداد رند خوشه می‌شوند؛ الگویی که موفقیت نسبی تحلیل تکنیکال در سطوح حمایت و مقاومت را توضیح می‌دهد.",
+      "اوسلر در پژوهش بعدی نشان داد وقتی نرخ به سطوح خوشهٔ حد ضرر می‌رسد، روندها به‌طور غیرعادی سریع می‌شوند؛ واکنش به حد ضررها بزرگ‌تر و ماندگارتر از واکنش به حد سودهاست و بیشتر نتایج در افق چندساعته معنادارند، نه چندروزه. این همان افق «کوتاه‌مدت» عنوان این مقاله است.",
+      "رانالدو و زودرلیند نشان دادند فرانک سوئیس و ین ژاپن هنگام افت سهام آمریکا و افزایش نوسان ارزی در برابر دلار تقویت می‌شوند. پس جریان سفارش USD/CHF در روزهای تنش بخشی از رفتار پناهگاهی است، نه فقط اطلاعات خصوصی.",
+      "بریدن و همکاران در بررسی روز حذف سقف فرانک نشان دادند معامله‌گران الگوریتمی نقدینگی را پس کشیدند و نوسان بی‌اطلاع در جفت‌ارزهای فرانک ساختند، در حالی که معامله‌گران انسانی عکس این رفتار کردند."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی / کاربرد: از دادهٔ جریان تا سناریوی ساعتی",
+     "t": [
+      "منبع جریان را مشخص کنید و سری خالص خرید دلار در برابر فرانک را بسازید؛ سپس آن را نسبت به میانگین و انحراف معیار خودش استاندارد کنید تا روزهای غیرعادی دیده شوند.",
+      "دو آزمون جدا انجام دهید: رگرسیون هم‌زمان (جریان امروز با بازده امروز) و رگرسیون پیش‌بین (جریان این ساعت با بازده ساعت بعد). فقط دومی برای پیش‌بینی معتبر است.",
+      "خوشه‌های احتمالی سفارش را روی نمودار علامت بزنید: حد سودها روی اعداد رند و حد ضررها کمی آن‌سوتر؛ شکست این سطوح ممکن است حرکت را چندساعته تشدید کند.",
+      "رژیم بازار را فیلتر کنید: در روزهای افت سهام و جهش نوسان، جریان پناهگاهی فرانک می‌تواند اثر جریان اطلاعاتی را بپوشاند.",
+      "پای دلار و پای یورو را جدا کنید: اگر EUR/CHF و USD/CHF هم‌زمان بالا بروند، فشار روی فرانک است؛ اگر فقط USD/CHF حرکت کند، عامل دلار است."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: اندازهٔ حرکت روز SNB و اثر فرضی جریان",
+     "t": [
+      "حرکت USD/CHF پس از تصمیم SNB برابر 0.0057، یعنی 57 پیپ بود؛ در مقیاس درصدی، 0.67 درصد.",
+      "ترکیب دو پا: اگر EUR/CHF در 0.9340 بماند و EUR/USD برابر 1.069 باشد، USD/CHF ضمنی 0.8737 می‌شود. یعنی ضعف یورو در برابر دلار به‌تنهایی می‌تواند USD/CHF را بالا نگه دارد، بی‌آن‌که جریان تازه‌ای روی فرانک لازم باشد.",
+      "اثر فرضی جریان: اگر ضریب ایوانز و لاینز، یعنی 0.5 درصد به‌ازای هر 1 میلیارد دلار، با احتیاط به‌کار رود، خرید خالص فرضی 2 میلیارد دلاری دلار در برابر فرانک با حرکتی حدود 1 درصد هم‌خوان است: از 0.8586 تا حدود 0.8672.",
+      "سطح رند فرضی 0.8600 تنها 0.0014، یعنی 14 پیپ، بالاتر از نرخ پس از اعلام بود. طبق یافته‌های اوسلر، حد ضررهای فروشندگان دلار احتمالاً کمی بالاتر از این سطح خوشه شده‌اند و عبور از آن می‌توانست حرکت را برای چند ساعت شتاب دهد.",
+      "ضریب ایوانز و لاینز از دادهٔ مارک به دلار در دههٔ 1990 به دست آمده است؛ استفاده از آن برای USD/CHF امروز فقط برای درک مرتبهٔ بزرگی است و باید با دادهٔ خود جفت‌ارز دوباره برآورد شود."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "ریسک سیاستی فرانک بی‌همتاست: در روز حذف کف نرخ 1.20 فرانک به‌ازای یورو در ژانویهٔ 2015، فرانک در پنج دقیقه 30 درصد در برابر یورو تقویت شد، لحظه‌ای تا 0.75 فرانک به‌ازای یورو رفت و سپس در حدود 1.02 آرام گرفت. هیچ دادهٔ جریانی این جهش را پیش‌بینی نکرد.",
+      "در شوک‌ها نقدینگی ناپدید می‌شود: الگوریتم‌ها عقب می‌کشند و حد ضررها با لغزش شدید اجرا می‌شوند. اندازهٔ موقعیت را بر اساس بدترین شکاف قیمتی محتمل تعیین کنید، نه نوسان عادی.",
+      "دادهٔ جریان هر بانک فقط بخشی از بازار است و ممکن است با تأخیر منتشر شود؛ نسبت دادن کل حرکت قیمت به آن خطاست. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "منبع دادهٔ جریان، پوشش بازار و تأخیر انتشار آن را می‌دانم.",
+    "آزمون هم‌زمان و آزمون پیش‌بین را جدا اجرا کرده‌ام.",
+    "سطوح رند و خوشه‌های احتمالی حد ضرر را علامت زده‌ام.",
+    "پای دلار و پای یورو را با EUR/CHF و EUR/USD تفکیک کرده‌ام.",
+    "تقویم بانک‌های مرکزی و ریسک مداخلهٔ SNB را در نظر گرفته‌ام."
+   ],
+   "mistakes": [
+    "یکی گرفتن ضریب تعیین بالای رگرسیون هم‌زمان با قدرت پیش‌بینی.",
+    "تعمیم ضریب اثر قیمتی یک جفت‌ارز و یک دهه به جفت‌ارز و دورهٔ دیگر.",
+    "نادیده گرفتن رفتار پناهگاهی فرانک در روزهای افت سهام.",
+    "گذاشتن حد ضرر دقیقاً روی همان سطوحی که بیشتر بازار گذاشته است."
+   ],
+   "terms": [
+    [
+     "Order Flow",
+     "خالص حجم معاملات آغازشده توسط خریداران منهای فروشندگان؛ متغیری که اطلاعات پراکنده را به قیمت منتقل می‌کند."
+    ],
+    [
+     "Stop-loss Cascade",
+     "زنجیره‌ای از اجرای پیاپی حد ضررها که حرکت قیمت را در افق ساعتی تشدید می‌کند."
+    ],
+    [
+     "Safe Haven Currency",
+     "ارزی که هنگام افت سهام و افزایش نوسان تقویت می‌شود، مانند فرانک و ین."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.16 on 2026-12-21; change over 1 day: -0.12%; change over 1 week: 0.23%; change over 1 month: 2.18%; change over 1 year: 7.85%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "EUR/USD — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-22",
+   "excerpt": "EUR/USD (USD), source ECB reference rate · Frankfurter (close only): daily close 1.069 on 2026-12-22; change over 1 day: -0.16%; change over 1 week: -0.4%; change over 1 month: -2.28%; change over 1 year: -9.14%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "SNB rate decision December 2026: hold at 0 percent, watchful on inflation",
+   "url": "https://www.babypips.com/news/headline-snb-rate-decision-december-2026-hold-0-percent-watchful-inflation",
+   "publisher": "BabyPips",
+   "date": "2026-12-10",
+   "excerpt": "The Swiss National Bank (SNB) held its policy rate at 0% on Thursday, matching market expectations. … Swiss inflation rose to 1.4% in November from 0.8% in August, still inside the SNB's 0% to 2% price-stability range. … The SNB lifted its 2027 and 2028 projections to 0.9% from 0.8% and kept 2026 at 0.7%. … USD/CHF rose from 0.8529 just before the release to about 0.8586 by 8:15 AM ET, and a higher reading means a weaker franc. … EUR/CHF climbed too, to about 0.9340 by around 6:15 AM ET, which suggests the selling centered on the franc itself. … willing to be active in the foreign exchange market as necessary.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Hawkish Hike, Weaker Dollar: Inside the Fed Day Reversal",
+   "url": "https://www.babypips.com/news/headline-hawkish-hike-weaker-dollar-inside-fed-day-reversal-2026-12-10",
+   "publisher": "BabyPips",
+   "date": "2026-12-10",
+   "excerpt": "raised interest rates by 25 basis points to a 4.00% to 4.25% range during their December 2026 meeting ... voted unanimously in favor of the hike ... initially spiked on the hike announcement but wound up erasing these gains and more ... ultimately closing about 0.14% lower. ... fell 5.5 basis points to about 4.96%",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "EM FX: Low carry positioning and Dollar pressure - BNY",
+   "url": "https://www.mitrade.com/insights/news/live-news/article-6-2305883-20261209",
+   "publisher": "Mitrade (BNY iFlow commentary)",
+   "date": "2026-12-09",
+   "excerpt": "our data show that EM currencies are now at their worst-held position since H1 2020. ... The main drag on our EUR-funded basket of BRL, COP and ZAR remains high realized volatility relative to implied. ... Over the last six weeks, these carry names continued to move more than options markets have priced ... The input of the dollar into EM FX financial conditions remains very high ... We believe Fed pricing will have to stabilize before the market returns to carry.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "paper",
+   "title": "Order Flow and Exchange Rate Dynamics",
+   "url": "https://ideas.repec.org/a/ucp/jpolec/v110y2002i1p170-180.html",
+   "publisher": "University of Chicago Press",
+   "date": "2002-02-01",
+   "excerpt": "This paper presents an exchange rate model of a new kind. ... Order flow is a determinant because it conveys information. ... Our model of daily deutsche mark/dollar log changes produces an R2 statistic above 60 percent. ... we find that $1 billion of net dollar purchases increases the deutsche mark price of a dollar by 0.5 percent.",
+   "authors": "Martin D. D. Evans, Richard K. Lyons",
+   "venue": "Journal of Political Economy 110(1)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Currency Orders and Exchange Rate Dynamics: An Explanation for the Predictive Success of Technical Analysis",
+   "url": "https://ideas.repec.org/a/bla/jfinan/v58y2003i5p1791-1819.html",
+   "publisher": "American Finance Association / Wiley",
+   "date": "2003-10-01",
+   "excerpt": "Take‐profit orders cluster particularly strongly at round numbers ... Stop‐loss orders cluster strongly just beyond round numbers [Abstract, as summarized on the page: the paper uses the first available data on individual currency stop-loss and take-profit orders; the clustering may explain two technical analysis patterns: trends reversing at support and resistance levels, and faster price movement after rates break through those levels.]",
+   "authors": "Carol L. Osler",
+   "venue": "The Journal of Finance 58(5)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Stop-loss orders and price cascades in currency markets",
+   "url": "https://ideas.repec.org/p/fip/fednsr/150.html",
+   "publisher": "Federal Reserve Bank of New York; Journal of International Money and Finance",
+   "date": "2005-03-01",
+   "excerpt": "Exchange rate trends are unusually rapid when rates reach exchange rate levels at which stop-loss order have been documented to cluster. ... The response to stop-loss orders is larger than the response to take-profit orders ... The response to stop-loss orders lasts longer than the response to take-profit orders. ... Most results are statistically significant for hours, although not for days. ... Together, these results indicate that stop-loss orders propagate trends ... are sometimes triggered in waves, contributing to price cascades.",
+   "authors": "Carol L. Osler",
+   "venue": "Journal of International Money and Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Judgement Day: algorithmic trading around the Swiss franc cap removal",
+   "url": "https://ideas.repec.org/p/boe/boeewp/0711.html",
+   "publisher": "Bank of England",
+   "date": "2018-02-01",
+   "excerpt": "the cap on the Swiss franc on 15 January 2015 … came as a complete surprise to market participants … algorithmic traders withdrew liquidity and generated uninformative volatility in Swiss franc currency pairs … human traders did the opposite … we find no evidence that algorithmic trading propagated these adverse effects on market quality to other currency pairs",
+   "authors": "Francis Breedon, Louisa Chen, Angelo Ranaldo, Nicholas Vause",
+   "venue": "Bank of England Staff Working Paper 711",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Safe Haven Currencies",
+   "url": "https://econpapers.repec.org/RePEc:oup:revfin:v:14:y:2010:i:3:p:385-407",
+   "publisher": "Review of Finance",
+   "date": "2010-07-01",
+   "excerpt": "The Swiss franc and the Japanese yen ... appreciate against the US dollar when US stock prices decrease ... US bond prices and FX volatility increase.",
+   "authors": "Angelo Ranaldo, Paul Söderlind",
+   "venue": "Review of Finance 14(3)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "web",
+   "title": "A remarkable day on the currency markets",
+   "url": "https://www.weforum.org/stories/2015/01/a-remarkable-day-on-the-currency-markets/",
+   "publisher": "World Economic Forum",
+   "excerpt": "the Swiss franc rose by an astonishing 30% against the euro in a mere five minutes … at a minimum rate of 1.20 Swiss francs per euro … At one point shortly after the announcement the Swiss franc was trading at a mere 0.75 to one euro … before settling at the 1.02 francs per euro later in the morning … fall of more then 10% in the Swiss Market Index which measures the value of Swiss shares",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  }
+ ],
+ "words": 1093,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 27,
+ "queue_by": "omid",
+ "publish_at": "2027-02-22T20:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "DXY",
+    "name": "US dollar index",
+    "unit": "pts",
+    "source": "US dollar index (ICE) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+    "pts": [
+     [
+      "2026-06-23",
+      101.61
+     ],
+     [
+      "2026-06-24",
+      101.43
+     ],
+     [
+      "2026-06-25",
+      101.36
+     ],
+     [
+      "2026-06-28",
+      101.11
+     ],
+     [
+      "2026-06-29",
+      101.19
+     ],
+     [
+      "2026-06-30",
+      101.39
+     ],
+     [
+      "2026-07-01",
+      100.86
+     ],
+     [
+      "2026-07-05",
+      100.85
+     ],
+     [
+      "2026-07-06",
+      101.14
+     ],
+     [
+      "2026-07-07",
+      101.05
+     ],
+     [
+      "2026-07-08",
+      100.94
+     ],
+     [
+      "2026-07-09",
+      100.97
+     ],
+     [
+      "2026-07-12",
+      101.28
+     ],
+     [
+      "2026-07-13",
+      100.94
+     ],
+     [
+      "2026-07-14",
+      100.5
+     ],
+     [
+      "2026-07-15",
+      100.73
+     ],
+     [
+      "2026-07-16",
+      100.75
+     ],
+     [
+      "2026-07-19",
+      100.99
+     ],
+     [
+      "2026-07-20",
+      101.18
+     ],
+     [
+      "2026-07-21",
+      101.14
+     ],
+     [
+      "2026-07-22",
+      101.43
+     ],
+     [
+      "2026-07-23",
+      101.47
+     ],
+     [
+      "2026-07-26",
+      101.51
+     ],
+     [
+      "2026-07-27",
+      101.38
+     ],
+     [
+      "2026-07-28",
+      100.8
+     ],
+     [
+      "2026-07-29",
+      100.01
+     ],
+     [
+      "2026-07-30",
+      99.8
+     ],
+     [
+      "2026-08-02",
+      99.96
+     ],
+     [
+      "2026-08-03",
+      99.89
+     ],
+     [
+      "2026-08-04",
+      99.69
+     ],
+     [
+      "2026-08-05",
+      99.97
+     ],
+     [
+      "2026-08-06",
+      99.6
+     ],
+     [
+      "2026-08-09",
+      99.81
+     ],
+     [
+      "2026-08-10",
+      99.82
+     ],
+     [
+      "2026-08-11",
+      100.01
+     ],
+     [
+      "2026-08-12",
+      99.96
+     ],
+     [
+      "2026-08-13",
+      99.67
+     ],
+     [
+      "2026-08-16",
+      99.64
+     ],
+     [
+      "2026-08-17",
+      99.65
+     ],
+     [
+      "2026-08-18",
+      98.83
+     ],
+     [
+      "2026-08-19",
+      98.9
+     ],
+     [
+      "2026-08-20",
+      98.8
+     ],
+     [
+      "2026-08-23",
+      99.0
+     ],
+     [
+      "2026-08-24",
+      98.92
+     ],
+     [
+      "2026-08-25",
+      99.17
+     ],
+     [
+      "2026-08-26",
+      99.16
+     ],
+     [
+      "2026-08-27",
+      99.7
+     ],
+     [
+      "2026-08-30",
+      99.43
+     ],
+     [
+      "2026-08-31",
+      99.67
+     ],
+     [
+      "2026-09-01",
+      99.56
+     ],
+     [
+      "2026-09-02",
+      99.0
+     ],
+     [
+      "2026-09-03",
+      99.16
+     ],
+     [
+      "2026-09-07",
+      98.84
+     ],
+     [
+      "2026-09-08",
+      98.77
+     ],
+     [
+      "2026-09-09",
+      99.09
+     ],
+     [
+      "2026-09-10",
+      99.12
+     ],
+     [
+      "2026-09-13",
+      99.46
+     ],
+     [
+      "2026-09-14",
+      99.65
+     ],
+     [
+      "2026-09-15",
+      100.31
+     ],
+     [
+      "2026-09-16",
+      100.22
+     ],
+     [
+      "2026-09-17",
+      100.22
+     ],
+     [
+      "2026-09-20",
+      100.43
+     ],
+     [
+      "2026-09-21",
+      100.6
+     ],
+     [
+      "2026-09-22",
+      101.1
+     ],
+     [
+      "2026-09-23",
+      101.29
+     ],
+     [
+      "2026-09-24",
+      100.97
+     ],
+     [
+      "2026-09-27",
+      101.2
+     ],
+     [
+      "2026-09-28",
+      101.37
+     ],
+     [
+      "2026-09-29",
+      101.45
+     ],
+     [
+      "2026-09-30",
+      102.1
+     ],
+     [
+      "2026-10-01",
+      101.93
+     ],
+     [
+      "2026-10-04",
+      102.17
+     ],
+     [
+      "2026-10-05",
+      101.83
+     ],
+     [
+      "2026-10-06",
+      102.24
+     ],
+     [
+      "2026-10-07",
+      102.14
+     ],
+     [
+      "2026-10-08",
+      102.21
+     ],
+     [
+      "2026-10-11",
+      102.58
+     ],
+     [
+      "2026-10-12",
+      102.18
+     ],
+     [
+      "2026-10-13",
+      102.55
+     ],
+     [
+      "2026-10-14",
+      102.0
+     ],
+     [
+      "2026-10-15",
+      101.84
+     ],
+     [
+      "2026-10-18",
+      101.98
+     ],
+     [
+      "2026-10-19",
+      101.73
+     ],
+     [
+      "2026-10-20",
+      101.78
+     ],
+     [
+      "2026-10-21",
+      101.61
+     ],
+     [
+      "2026-10-22",
+      101.81
+     ],
+     [
+      "2026-10-25",
+      101.96
+     ],
+     [
+      "2026-10-26",
+      102.32
+     ],
+     [
+      "2026-10-27",
+      102.19
+     ],
+     [
+      "2026-10-28",
+      102.04
+     ],
+     [
+      "2026-10-29",
+      101.88
+     ],
+     [
+      "2026-11-02",
+      101.75
+     ],
+     [
+      "2026-11-03",
+      101.87
+     ],
+     [
+      "2026-11-04",
+      101.51
+     ],
+     [
+      "2026-11-05",
+      101.55
+     ],
+     [
+      "2026-11-06",
+      102.3
+     ],
+     [
+      "2026-11-09",
+      101.65
+     ],
+     [
+      "2026-11-10",
+      102.23
+     ],
+     [
+      "2026-11-11",
+      102.91
+     ],
+     [
+      "2026-11-12",
+      103.17
+     ],
+     [
+      "2026-11-13",
+      103.41
+     ],
+     [
+      "2026-11-16",
+      103.55
+     ],
+     [
+      "2026-11-17",
+      103.49
+     ],
+     [
+      "2026-11-18",
+      103.86
+     ],
+     [
+      "2026-11-19",
+      103.9
+     ],
+     [
+      "2026-11-20",
+      103.81
+     ],
+     [
+      "2026-11-23",
+      104.32
+     ],
+     [
+      "2026-11-24",
+      103.81
+     ],
+     [
+      "2026-11-25",
+      103.67
+     ],
+     [
+      "2026-11-27",
+      104.01
+     ],
+     [
+      "2026-11-30",
+      104.39
+     ],
+     [
+      "2026-12-01",
+      104.72
+     ],
+     [
+      "2026-12-02",
+      104.84
+     ],
+     [
+      "2026-12-03",
+      105.04
+     ],
+     [
+      "2026-12-04",
+      104.9
+     ],
+     [
+      "2026-12-07",
+      104.64
+     ],
+     [
+      "2026-12-08",
+      104.74
+     ],
+     [
+      "2026-12-09",
+      104.65
+     ],
+     [
+      "2026-12-10",
+      105.67
+     ],
+     [
+      "2026-12-11",
+      105.51
+     ],
+     [
+      "2026-12-14",
+      105.92
+     ],
+     [
+      "2026-12-15",
+      105.72
+     ],
+     [
+      "2026-12-16",
+      106.62
+     ],
+     [
+      "2026-12-17",
+      106.05
+     ],
+     [
+      "2026-12-18",
+      106.29
+     ],
+     [
+      "2026-12-21",
+      106.16
+     ]
+    ]
+   },
+   {
+    "id": "EURUSD",
+    "name": "EUR/USD",
+    "unit": "USD",
+    "source": "ECB reference rate · Frankfurter (close only)",
+    "url": "https://www.frankfurter.app/",
+    "pts": [
+     [
+      "2026-06-30",
+      1.1394
+     ],
+     [
+      "2026-07-01",
+      1.1383
+     ],
+     [
+      "2026-07-02",
+      1.1399
+     ],
+     [
+      "2026-07-03",
+      1.1448
+     ],
+     [
+      "2026-07-06",
+      1.1415
+     ],
+     [
+      "2026-07-07",
+      1.1433
+     ],
+     [
+      "2026-07-08",
+      1.1404
+     ],
+     [
+      "2026-07-09",
+      1.1435
+     ],
+     [
+      "2026-07-10",
+      1.143
+     ],
+     [
+      "2026-07-13",
+      1.1424
+     ],
+     [
+      "2026-07-14",
+      1.1405
+     ],
+     [
+      "2026-07-15",
+      1.1406
+     ],
+     [
+      "2026-07-16",
+      1.1467
+     ],
+     [
+      "2026-07-17",
+      1.1435
+     ],
+     [
+      "2026-07-20",
+      1.1426
+     ],
+     [
+      "2026-07-21",
+      1.1418
+     ],
+     [
+      "2026-07-22",
+      1.1408
+     ],
+     [
+      "2026-07-23",
+      1.1392
+     ],
+     [
+      "2026-07-24",
+      1.1377
+     ],
+     [
+      "2026-07-27",
+      1.1389
+     ],
+     [
+      "2026-07-28",
+      1.1367
+     ],
+     [
+      "2026-07-29",
+      1.138
+     ],
+     [
+      "2026-07-30",
+      1.1476
+     ],
+     [
+      "2026-07-31",
+      1.1485
+     ],
+     [
+      "2026-08-03",
+      1.1535
+     ],
+     [
+      "2026-08-04",
+      1.1515
+     ],
+     [
+      "2026-08-05",
+      1.1554
+     ],
+     [
+      "2026-08-06",
+      1.1542
+     ],
+     [
+      "2026-08-07",
+      1.1535
+     ],
+     [
+      "2026-08-10",
+      1.1555
+     ],
+     [
+      "2026-08-11",
+      1.154
+     ],
+     [
+      "2026-08-12",
+      1.1545
+     ],
+     [
+      "2026-08-13",
+      1.1534
+     ],
+     [
+      "2026-08-14",
+      1.1567
+     ],
+     [
+      "2026-08-17",
+      1.1593
+     ],
+     [
+      "2026-08-18",
+      1.1576
+     ],
+     [
+      "2026-08-19",
+      1.1605
+     ],
+     [
+      "2026-08-20",
+      1.1681
+     ],
+     [
+      "2026-08-21",
+      1.1699
+     ],
+     [
+      "2026-08-24",
+      1.1664
+     ],
+     [
+      "2026-08-25",
+      1.1662
+     ],
+     [
+      "2026-08-26",
+      1.1669
+     ],
+     [
+      "2026-08-27",
+      1.1645
+     ],
+     [
+      "2026-08-28",
+      1.1643
+     ],
+     [
+      "2026-08-31",
+      1.1596
+     ],
+     [
+      "2026-09-01",
+      1.159
+     ],
+     [
+      "2026-09-02",
+      1.1578
+     ],
+     [
+      "2026-09-03",
+      1.1615
+     ],
+     [
+      "2026-09-04",
+      1.1622
+     ],
+     [
+      "2026-09-07",
+      1.1622
+     ],
+     [
+      "2026-09-08",
+      1.1614
+     ],
+     [
+      "2026-09-09",
+      1.1652
+     ],
+     [
+      "2026-09-10",
+      1.1616
+     ],
+     [
+      "2026-09-11",
+      1.1592
+     ],
+     [
+      "2026-09-14",
+      1.1551
+     ],
+     [
+      "2026-09-15",
+      1.1539
+     ],
+     [
+      "2026-09-16",
+      1.1537
+     ],
+     [
+      "2026-09-17",
+      1.1481
+     ],
+     [
+      "2026-09-18",
+      1.146
+     ],
+     [
+      "2026-09-21",
+      1.149
+     ],
+     [
+      "2026-09-22",
+      1.1463
+     ],
+     [
+      "2026-09-23",
+      1.1411
+     ],
+     [
+      "2026-09-24",
+      1.1367
+     ],
+     [
+      "2026-09-25",
+      1.1403
+     ],
+     [
+      "2026-09-28",
+      1.1378
+     ],
+     [
+      "2026-09-29",
+      1.1355
+     ],
+     [
+      "2026-09-30",
+      1.1355
+     ],
+     [
+      "2026-10-01",
+      1.1298
+     ],
+     [
+      "2026-10-02",
+      1.1225
+     ],
+     [
+      "2026-10-05",
+      1.1204
+     ],
+     [
+      "2026-10-06",
+      1.1269
+     ],
+     [
+      "2026-10-07",
+      1.1177
+     ],
+     [
+      "2026-10-08",
+      1.1186
+     ],
+     [
+      "2026-10-09",
+      1.1206
+     ],
+     [
+      "2026-10-12",
+      1.1181
+     ],
+     [
+      "2026-10-13",
+      1.1188
+     ],
+     [
+      "2026-10-14",
+      1.1195
+     ],
+     [
+      "2026-10-15",
+      1.1208
+     ],
+     [
+      "2026-10-16",
+      1.1253
+     ],
+     [
+      "2026-10-19",
+      1.1225
+     ],
+     [
+      "2026-10-20",
+      1.1215
+     ],
+     [
+      "2026-10-21",
+      1.1234
+     ],
+     [
+      "2026-10-22",
+      1.1205
+     ],
+     [
+      "2026-10-23",
+      1.1193
+     ],
+     [
+      "2026-10-26",
+      1.1188
+     ],
+     [
+      "2026-10-27",
+      1.115
+     ],
+     [
+      "2026-10-28",
+      1.1133
+     ],
+     [
+      "2026-10-29",
+      1.113
+     ],
+     [
+      "2026-10-30",
+      1.1172
+     ],
+     [
+      "2026-11-02",
+      1.1216
+     ],
+     [
+      "2026-11-03",
+      1.1179
+     ],
+     [
+      "2026-11-04",
+      1.1267
+     ],
+     [
+      "2026-11-05",
+      1.1224
+     ],
+     [
+      "2026-11-06",
+      1.1165
+     ],
+     [
+      "2026-11-09",
+      1.1193
+     ],
+     [
+      "2026-11-10",
+      1.1214
+     ],
+     [
+      "2026-11-11",
+      1.1127
+     ],
+     [
+      "2026-11-12",
+      1.1081
+     ],
+     [
+      "2026-11-13",
+      1.1052
+     ],
+     [
+      "2026-11-16",
+      1.1014
+     ],
+     [
+      "2026-11-17",
+      1.0989
+     ],
+     [
+      "2026-11-18",
+      1.0968
+     ],
+     [
+      "2026-11-19",
+      1.0992
+     ],
+     [
+      "2026-11-20",
+      1.099
+     ],
+     [
+      "2026-11-23",
+      1.0939
+     ],
+     [
+      "2026-11-24",
+      1.0963
+     ],
+     [
+      "2026-11-25",
+      1.0935
+     ],
+     [
+      "2026-11-26",
+      1.0975
+     ],
+     [
+      "2026-11-27",
+      1.0957
+     ],
+     [
+      "2026-11-30",
+      1.0894
+     ],
+     [
+      "2026-12-01",
+      1.0907
+     ],
+     [
+      "2026-12-02",
+      1.0856
+     ],
+     [
+      "2026-12-03",
+      1.0827
+     ],
+     [
+      "2026-12-04",
+      1.0801
+     ],
+     [
+      "2026-12-07",
+      1.0865
+     ],
+     [
+      "2026-12-08",
+      1.0846
+     ],
+     [
+      "2026-12-09",
+      1.088
+     ],
+     [
+      "2026-12-10",
+      1.0855
+     ],
+     [
+      "2026-12-11",
+      1.082
+     ],
+     [
+      "2026-12-14",
+      1.0754
+     ],
+     [
+      "2026-12-15",
+      1.0733
+     ],
+     [
+      "2026-12-16",
+      1.0704
+     ],
+     [
+      "2026-12-17",
+      1.0711
+     ],
+     [
+      "2026-12-18",
+      1.0704
+     ],
+     [
+      "2026-12-21",
+      1.0707
+     ],
+     [
+      "2026-12-22",
+      1.069
+     ]
+    ]
+   }
+  ]
+ }
+}

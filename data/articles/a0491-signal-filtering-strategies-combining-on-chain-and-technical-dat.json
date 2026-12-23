@@ -1,0 +1,1651 @@
+{
+ "slug": "a0491-signal-filtering-strategies-combining-on-chain-and-technical-dat",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T11:19:16+00:00",
+ "cat": "crypto",
+ "level": "advanced",
+ "markets": [
+  "BTC",
+  "ETH"
+ ],
+ "snapshot": [
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 48033.77,
+   "chg_1d": 6.63,
+   "chg_1w": 8.41,
+   "chg_1m": -21.6,
+   "chg_1y": -45.8,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  },
+  {
+   "id": "ETH",
+   "name": "Ethereum",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 1546.79,
+   "chg_1d": 3.99,
+   "chg_1w": 11.99,
+   "chg_1m": -10.3,
+   "chg_1y": -48.6,
+   "source": "Binance ETHUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/ETH_USDT"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     5,
+     4
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     4
+    ]
+   ],
+   [
+    [
+     7,
+     8
+    ],
+    [
+     9
+    ],
+    [
+     10,
+     11,
+     12
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     7,
+     12
+    ],
+    [
+     9
+    ],
+    [
+     11
+    ],
+    [
+     12
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     4
+    ],
+    [
+     3
+    ],
+    [
+     3
+    ]
+   ],
+   [
+    [
+     3,
+     12
+    ],
+    [
+     9,
+     6
+    ],
+    [
+     10,
+     5
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "tip",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    3
+   ],
+   [
+    12
+   ],
+   [
+    9
+   ],
+   [],
+   [
+    11
+   ]
+  ],
+  "mistakes": [
+   [],
+   [
+    3
+   ],
+   [
+    9
+   ],
+   [
+    12
+   ]
+  ],
+  "terms": [
+   [],
+   [
+    4
+   ],
+   [
+    11
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "5 ÷ 9 × 100",
+      "result": "55.6",
+      "given": {}
+     },
+     {
+      "expr": "5 ÷ (9 - 5)",
+      "result": "1.25",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "259.5 ÷ 339.1",
+      "result": "0.765",
+      "given": {}
+     },
+     {
+      "expr": "(1 - 0.765) × 100",
+      "result": "23.5",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "1.25 × 1.4",
+      "result": "1.75",
+      "given": {
+       "نسبت درست‌نمایی فرضی فیلتر تکنیکال": 1.4
+      }
+     },
+     {
+      "expr": "1.75 ÷ (1 + 1.75) × 100",
+      "result": "63.6",
+      "given": {}
+     },
+     {
+      "expr": "1.75 × 1.3",
+      "result": "2.275",
+      "given": {
+       "نسبت درست‌نمایی فرضی فیلتر روی زنجیره": 1.3
+      }
+     },
+     {
+      "expr": "2.275 ÷ (1 + 2.275) × 100",
+      "result": "69.5",
+      "given": {}
+     },
+     {
+      "expr": "1.75 × 1.1",
+      "result": "1.925",
+      "given": {
+       "نسبت مؤثر فرضی پس از همبستگی": 1.1
+      }
+     },
+     {
+      "expr": "1.925 ÷ (1 + 1.925) × 100",
+      "result": "65.8",
+      "given": {}
+     },
+     {
+      "expr": "69.5 - 65.8",
+      "result": "3.7",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "0.556 × (1 - 0.556) ÷ 9",
+      "result": "0.02743",
+      "given": {
+       "نرخ پایهٔ گردشده": 0.556
+      }
+     },
+     {
+      "expr": "0.1656 × 0.1656",
+      "result": "0.02742",
+      "given": {
+       "مقدار آزمایشی ریشهٔ دوم": 0.1656
+      }
+     },
+     {
+      "expr": "0.1656 × 100",
+      "result": "16.56",
+      "given": {}
+     },
+     {
+      "expr": "63.6 - 55.6",
+      "result": "8",
+      "given": {}
+     },
+     {
+      "expr": "69.5 - 55.6",
+      "result": "13.9",
+      "given": {}
+     },
+     {
+      "expr": "365 × 30 ÷ 100 × (20 ÷ 100)",
+      "result": "21.9",
+      "given": {
+       "روزهای سال فرضی": 365,
+       "سهم فرضی روزهای فعال فیلتر روی زنجیره (درصد)": 20,
+       "سهم فرضی روزهای فعال سیگنال تکنیکال (درصد)": 30
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "استراتژی‌های فیلتر کردن سیگنال‌ها با ترکیب داده‌های روی زنجیره و تکنیکال",
+   "dek": "آموزش کمی‌سازی ترکیب یک سیگنال تکنیکال با شاخص‌های روی زنجیره به روش به‌روزرسانی بیزی؛ اینکه هر فیلتر چقدر احتمال موفقیت را بالا می‌برد، چه تعداد سیگنال را حذف می‌کند و چرا همبستگی میان فیلترها ارزش آن‌ها را کم می‌کند.",
+   "sections": [
+    {
+     "h": "بستر موضوع: سیگنال‌های متناقض روی زنجیره پس از افت دسامبر",
+     "t": [
+      "بیت‌کوین در 22 دسامبر روی 48033.77 دلار بسته شد؛ بازده یک‌هفته‌ای 8.41 درصد مثبت است، اما بازده یک‌ماهه -21.6 درصد و یک‌ساله -45.8 درصد. اتریوم نیز با 1546.79 دلار در یک هفته 11.99 درصد بالا رفته ولی یک‌ماهه -10.3 درصد است. یعنی افق‌های زمانی تکنیکال جهت‌های مخالف نشان می‌دهند.",
+      "داده‌های روی زنجیره (On-Chain) هم یک‌صدا نیستند. دارندگان بلندمدت میان 3 تا 5 دسامبر نزدیک 99,000 بیت‌کوین به صرافی‌ها فرستادند، اما پس از کف 5 دسامبر صرافی‌ها حدود 28,000 بیت‌کوین بیشتر از دریافتی خارج کرده‌اند. میانگین هفت‌روزهٔ خالص جریان کوین‌بیس تا 8 دسامبر -5,251 بیت‌کوین در روز بود، در حالی که میانگین همهٔ صرافی‌ها +2,990 بود.",
+      "هم‌زمان، فروش با زیان 45 روز پیاپی ادامه یافته که سومین رشتهٔ طولانی تاریخ شبکه است؛ رکورد 58 روز است. دارندگان کوتاه‌مدت در سه روز 14.48 میلیارد دلار زیان خالص تحقق‌یافته ثبت کردند. در چنین وضعی، پرسش اصلی این است: کدام ترکیب از این نشانه‌ها احتمال موفقیت یک سیگنال را واقعاً بالا می‌برد؟"
+     ]
+    },
+    {
+     "h": "مفهوم: فیلتر به‌عنوان نسبت درست‌نمایی، نه دروازهٔ بله یا خیر",
+     "t": [
+      "فیلتر کردن سیگنال (Signal Filtering) یعنی پذیرفتن سیگنال اصلی فقط وقتی شرط دیگری برقرار است. روش رایج «و» منطقی است: سیگنال تکنیکال و تأیید روی زنجیره. روش دقیق‌تر، به‌روزرسانی بیزی است: نرخ پایهٔ موفقیت سیگنال به شکل شانس (Odds) نوشته می‌شود و هر فیلتر آن را در نسبت درست‌نمایی (Likelihood Ratio) خود ضرب می‌کند.",
+      "نسبت درست‌نمایی یعنی احتمال فعال بودن فیلتر در موارد موفق تقسیم بر احتمال فعال بودن آن در موارد ناموفق. نسبت 1 یعنی فیلتر بی‌اطلاع است. ضرب ساده‌ی نسبت‌ها فقط وقتی درست است که فیلترها به شرط نتیجه مستقل باشند؛ اگر هر دو فیلتر یک پدیده (مثلاً فشار فروش دارندگان کوتاه‌مدت) را از دو زاویه بسنجند، ضرب آن‌ها اطمینان کاذب می‌سازد.",
+      "یک شاخص روی زنجیرهٔ رایج، نسبت ارزش بازار به ارزش تحقق‌یافتهٔ دارندگان کوتاه‌مدت است: اگر کمتر از یک باشد، این گروه به‌طور میانگین زیر بهای تمام‌شدهٔ خود قرار دارد. طبق CryptoQuant ارزش تحقق‌یافتهٔ این گروه 339.1 میلیارد دلار و ارزش بازار آن 259.5 میلیارد دلار است."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: هر دو منبع اطلاعات دارند، اما آزمون چندگانه خطرناک است",
+     "t": [
+      "دتزل و همکاران (2021) نشان دادند نسبت قیمت به میانگین متحرک، بازده روزانهٔ بیت‌کوین را درون و برون از نمونه پیش‌بینی می‌کند و راهبردهای مبتنی بر آن آلفا و بهبود نسبت شارپ اقتصادی معنادار نسبت به خرید و نگهداری دارند؛ آن‌ها تحلیل تکنیکال را نتیجهٔ یادگیری عقلایی در دارایی‌های با بنیاد دشوار‌ارزش‌گذاری می‌دانند. لیو و سیوینسکی (2021) نیز مومنتوم سری زمانی قوی و قدرت پیش‌بینی شاخص‌های توجه را در رمزارزها مستند کردند.",
+      "در سوی روی زنجیره، آنته و فیدلر 2,132 تراکنش دست‌کم 500 بیت‌کوینی را بررسی کردند. نتیجه برای کل تراکنش‌ها قطعی نبود، اما با تفکیک اندازه و انگیزهٔ احتمالی انتقال بر اساس نشانی‌های شناخته‌شدهٔ صرافی‌ها، اثر قیمتی معنادار دیده شد؛ یعنی بازار ماهیت انتقال را تشخیص می‌دهد. پس جریان خام کمتر از جریان طبقه‌بندی‌شده اطلاعات دارد.",
+      "بروک، لاکونیشوک و لبارون (1992) نشان دادند سیگنال‌های خرید میانگین متحرک بازده بالاتر و کم‌نوسان‌تری از سیگنال‌های فروش دارند. اما سالیوان، تیمرمن و وایت (1999) با روش بوت‌استرپ Reality Check نشان دادند باید اثر جست‌وجو در کل جهان قواعد را تعدیل کرد. بیلی و همکاران هشدار می‌دهند احتمال مثبت کاذب با تعداد آزمون‌ها روی یک داده بالا می‌رود و سطح 5 درصد فقط برای یک آزمون معتبر است."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: پنج گام برای ساختن فیلتر ترکیبی",
+     "t": [
+      "نرخ پایهٔ سیگنال اصلی را از رویدادهای مستقل گذشته بگیرید و آن را به شانس تبدیل کنید؛ تعداد رویدادها را همیشه کنار نرخ گزارش کنید.",
+      "برای هر فیلتر، نسبت درست‌نمایی را در نمونهٔ آموزش برآورد کنید و در نمونهٔ جدا آزمون کنید.",
+      "همبستگی فیلترها را بسنجید؛ اگر دو فیلتر یک پدیده را می‌سنجند، فقط قوی‌تر را نگه دارید یا نسبت دوم را به سمت 1 کوچک کنید.",
+      "هزینهٔ فیلتر را بشمارید: هر شرط اضافه تعداد سیگنال‌ها را کم و خطای برآورد را بیشتر می‌کند.",
+      "تعداد کل ترکیب‌های آزموده را ثبت کنید و نتیجه را برای آزمون چندگانه تعدیل کنید."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: سیگنال خروج از کوین‌بیس با دو فیلتر",
+     "t": [
+      "نرخ پایه: طبق CryptoQuant در 9 دورهٔ قبلی با خروج مشابه از کوین‌بیس، بیت‌کوین در 5 مورد 30 روز بعد بالاتر بود. نرخ پایه 55.6 درصد و شانس پایه 1.25 است.",
+      "فیلتر روی زنجیره: نسبت ارزش بازار به ارزش تحقق‌یافتهٔ دارندگان کوتاه‌مدت 0.765 است، یعنی زیان تحقق‌نیافتهٔ این گروه 23.5 درصد بهای تمام‌شده است و با رقم گزارش‌شده می‌خواند.",
+      "به‌روزرسانی بیزی با نسبت‌های درست‌نمایی فرضی: فیلتر تکنیکال (قیمت بالای میانگین متحرک) با نسبت 1.4 شانس را به 1.75 و احتمال را به 63.6 درصد می‌رساند. اگر فیلتر روی زنجیره با نسبت 1.3 مستقل باشد، شانس 2.275 و احتمال 69.5 درصد می‌شود؛ اما اگر به‌دلیل هم‌پوشانی با فیلتر تکنیکال، نسبت مؤثرش فقط 1.1 باشد، احتمال 65.8 درصد است. تفاوت 3.7 واحد درصد، ارزشی است که همبستگی از بین می‌برد.",
+      "هزینهٔ آماری: واریانس نرخ پایه با 9 مشاهده 0.02743 و خطای معیار آن حدود 0.1656، یعنی 16.56 واحد درصد است؛ بسیار بزرگ‌تر از بهبود 8 تا 13.9 واحد درصدی فیلترها. اگر در یک سال فرضی 365 روزه سیگنال تکنیکال در 30 درصد روزها و فیلتر روی زنجیره در 20 درصد روزها فعال باشد، شرط «و» با فرض استقلال فقط حدود 21.9 روز باقی می‌گذارد."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "نمونهٔ 9 رویدادی برای برآورد نسبت درست‌نمایی کافی نیست؛ خطای معیار 16.56 واحد درصدی که در مثال حساب شد یعنی بهبود ظاهری فیلترها ممکن است فقط نویز باشد. هر بار که آستانهٔ یک فیلتر را برای بهتر شدن نتیجهٔ گذشته تغییر می‌دهید، یک آزمون جدید انجام داده‌اید.",
+      "جریان‌های صرافی به طبقه‌بندی نشانی‌ها وابسته‌اند و ممکن است جابه‌جایی داخلی یک صرافی یا حضانت صندوق را فشار فروش نشان دهند؛ همان‌طور که آنته و فیدلر نشان دادند، انگیزهٔ انتقال تعیین‌کننده است.",
+      "در بازار نزولی طولانی، سیگنال‌های خرید میانگین متحرک ممکن است بارها شکست بخورند؛ فیلتر ترکیبی ریسک را حذف نمی‌کند و فقط توزیع احتمال را جابه‌جا می‌کند. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "نرخ پایه و تعداد رویدادهای سیگنال اصلی را ثبت کنید.",
+    "برای هر فیلتر نسبت درست‌نمایی را در دادهٔ جدا آزمون کنید.",
+    "همبستگی میان فیلترهای تکنیکال و روی زنجیره را بسنجید.",
+    "تعداد سیگنال‌های باقی‌مانده پس از هر فیلتر را بشمارید.",
+    "تعداد کل قواعد آزموده را برای تعدیل آزمون چندگانه نگه دارید."
+   ],
+   "mistakes": [
+    "ضرب نسبت‌های درست‌نمایی دو فیلتری که یک پدیده را می‌سنجند.",
+    "گزارش نرخ موفقیت بدون تعداد مشاهدات.",
+    "استفاده از جریان خام صرافی بدون طبقه‌بندی انگیزهٔ انتقال.",
+    "بهینه‌سازی آستانه‌ها روی همان داده‌ای که نتیجه را با آن می‌سنجید."
+   ],
+   "terms": [
+    [
+     "Likelihood Ratio",
+     "نسبت احتمال فعال بودن یک فیلتر در موارد موفق به موارد ناموفق؛ ضریب به‌روزرسانی شانس."
+    ],
+    [
+     "STH MVRV",
+     "نسبت ارزش بازار به ارزش تحقق‌یافتهٔ دارندگان کوتاه‌مدت بیت‌کوین."
+    ],
+    [
+     "Data Snooping",
+     "سوگیری ناشی از آزمودن قواعد بسیار روی یک داده و گزارش بهترین آن‌ها."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-22",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 48033.77 on 2026-12-22; change over 1 day: 6.63%; change over 1 week: 8.41%; change over 1 month: -21.6%; change over 1 year: -45.8%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Ethereum — Binance ETHUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/ETH_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-22",
+   "excerpt": "Ethereum (USDT), source Binance ETHUSDT daily candles: daily close 1546.79 on 2026-12-22; change over 1 day: 3.99%; change over 1 week: 11.99%; change over 1 month: -10.3%; change over 1 year: -48.6%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Coinbase Bitcoin Netflow Falls to Its Lowest 7-Day Average Since Nov 2022",
+   "url": "https://cryptoquant.com/insights/quicktake/6b19bc721ce50b24c6cf90f9-Coinbase-Bitcoin-Netflow-Falls-to-Its-Lowest-7-Day-Average-Since-Nov-2022-While-",
+   "publisher": "CryptoQuant",
+   "date": "2026-12-09",
+   "excerpt": "Coinbase Bitcoin netflow, deposits minus withdrawals, averaged -5,251 BTC per day over the seven days ending Dec 8, 2026. ... On Dec 5, Coinbase recorded -30.6K BTC in one day. ... BTC's data close on Dec 8 was $47,288 ... Dec 5 accounts for about 83% of the net seven-day outflow of roughly 36.8K BTC. The other six days averaged about -1,033 BTC per day. ... Binance's seven-day average netflow was +2,307 BTC per day, so deposits exceeded withdrawals. The all-exchange average was +2,990. ... There were 9 earlier episodes at or below this level. BTC was higher 30 days later in 5 of them.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin Short-Term Holders Realize $14.48B in Net Losses Across Three Days",
+   "url": "https://cryptoquant.com/insights/quicktake/6b253e5ad432cc468b961905-Bitcoin-Short-Term-Holders-Realize-1448B-in-Net-Losses-Across-Three-Days-Surpass",
+   "publisher": "CryptoQuant",
+   "date": "2026-12-18",
+   "excerpt": "Bitcoin's short-term holders experienced three major waves of realized losses between December 5 and December 17, 2026 ... December 5: $5.21 billion — 42.5% higher. December 11: $4.76 billion — 30.2% higher. December 17: $4.50 billion — 23.0% higher. Combined net realized losses across these three days reached $14.48 billion. Meanwhile, the Short-Term Holder Realized Cap stands at $339.1 billion, compared with a Market Cap of $259.5 billion, indicating an aggregate unrealized loss of approximately $79.6 billion, or 23.5% of the cohort's cost basis.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin sold at a loss for 45 straight days, third-longest streak on record",
+   "url": "https://cryptobriefing.com/bitcoin-sold-at-loss-45-consecutive-days/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-21",
+   "excerpt": "Bitcoin holders have now sold coins at a loss for 45 consecutive days, according to on-chain analyst Maartunn. That makes it the third-longest such streak in the network's history. The record is 58 days, set around the 2015 cycle low. Second place goes to a 49-day run that followed the 2022 bottom.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin exchanges see net outflow of about 28,000 BTC since December 5 low, Glassnode says",
+   "url": "https://cryptobriefing.com/bitcoin-exchange-net-outflow-28000-btc",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-11",
+   "excerpt": "Long-term holders moved nearly 99,000 BTC onto exchanges between December 3 and December 5 ... exchanges have sent out about 28,000 more BTC than they took in",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Learning and predictability via technical analysis: Evidence from bitcoin and stocks with hard-to-value fundamentals",
+   "url": "https://ideas.repec.org/a/bla/finmgt/v50y2021i1p107-137.html",
+   "publisher": "Financial Management",
+   "date": "2021",
+   "excerpt": "What predicts returns on assets with “hard-to-value” fundamentals such as Bitcoin and stocks in new industries? We are the first to propose an equilibrium model that shows how technical analysis can arise endogenously via rational learning, providing a theoretical foundation for using technical analysis in practice. We document that ratios of prices to their moving averages forecast daily Bitcoin returns in and out of sample. Trading strategies based on these ratios generate an economically significant alpha and Sharpe ratio gains relative to a buy-and-hold position.",
+   "authors": "Andrew Detzel; Hong Liu; Jack Strauss; Guofu Zhou; Yingzi Zhu",
+   "venue": "Financial Management 50(1), 107-137",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Risks and Returns of Cryptocurrency",
+   "url": "https://ideas.repec.org/a/oup/rfinst/v34y2021i6p2689-2727..html",
+   "publisher": "Oxford University Press",
+   "date": "2021-06-01",
+   "excerpt": "We establish that the risk-return tradeoff of cryptocurrencies (Bitcoin, Ripple, and Ethereum) is distinct from those of stocks, currencies, and precious metals. Cryptocurrencies have no exposure to most common stock market and macroeconomic factors. ... In contrast, we show that the cryptocurrency returns can be predicted by factors which are specific to cryptocurrency markets. Specifically, we determine that there is a strong time-series momentum effect and that proxies for investor attention strongly forecast cryptocurrency returns.",
+   "authors": "Yukun Liu, Aleh Tsyvinski",
+   "venue": "Review of Financial Studies, 34(6)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Market reaction to large transfers on the Bitcoin blockchain - Do size and motive matter?",
+   "url": "https://ideas.repec.org/a/eee/finlet/v39y2021ics1544612320304438.html",
+   "publisher": "Elsevier",
+   "date": "2021",
+   "excerpt": "How does the market react to large Bitcoin transactions? We analyze effects of 2,132 transactions involving at least 500 Bitcoins. While results for all transactions are inconclusive, further analysis of transaction size and presumed transfer motives based on publicly known Bitcoin addresses of cryptocurrency exchanges reveals significant price effects depending on the type of transaction. The results indicate that the market recognizes the nature of the transfer and prices in new information.",
+   "authors": "Lennart Ante, Ingo Fiedler",
+   "venue": "Finance Research Letters 39; DOI 10.1016/j.frl.2020.101619",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Simple Technical Trading Rules and the Stochastic Properties of Stock Returns",
+   "url": "https://ideas.repec.org/a/bla/jfinan/v47y1992i5p1731-64.html",
+   "publisher": "Journal of Finance",
+   "date": "1992",
+   "excerpt": "This paper tests two of the simplest and most popular trading rules--moving average and trading range break--by utilizing the Dow Jones Index from 1897 to 1986. Standard statistical analysis is extended through the use of bootstrap techniques. … Buy signals consistently generate higher returns than sell signals, and further, the returns following buy signals are less volatile than returns following sell signals. Moreover, returns following sell signals are negative",
+   "authors": "William Brock; Josef Lakonishok; Blake LeBaron",
+   "venue": "Journal of Finance 47(5), 1731-1764",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Data-Snooping, Technical Trading Rule Performance, and the Bootstrap",
+   "url": "https://doi.org/10.1111/0022-1082.00163",
+   "publisher": "Wiley / American Finance Association",
+   "excerpt": "In this paper we utilize White's Reality Check bootstrap methodology (White (1999)) to evaluate simple technical trading rules while quantifying the data-snooping bias and fully adjusting for its effect in the context of the full universe from which the trading rules were drawn. ... We consider the study of Brock, Lakonishok, and LeBaron (1992), expand their universe of 26 trading rules, apply the rules to 100 years of daily data on the Dow Jones Industrial Average, and determine the effects of data-snooping.",
+   "authors": "Ryan Sullivan, Allan Timmermann, Halbert White",
+   "venue": "Journal of Finance 54(5), 1647-1691 (1999)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "The Probability of Backtest Overfitting",
+   "url": "https://escholarship.org/content/qt4w1110bb/qt4w1110bb.pdf",
+   "publisher": "The Journal of Computational Finance",
+   "date": "2017",
+   "excerpt": "Backtests are used to \"select investment strategies and allocate capital\". \"as long as the researcher tries more than one strategy configuration, overfitting is always present\" \"The probability of finding false positives increases with the number of tests conducted on the same data\" \"a 5% false positive probability only holds when we apply the test exactly once\"",
+   "authors": "David H. Bailey, Jonathan M. Borwein, Marcos López de Prado, Qiji Jim Zhu",
+   "venue": "Journal of Computational Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  }
+ ],
+ "words": 1100,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 491,
+ "queue_by": "omid",
+ "publish_at": "2027-03-05T04:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "BTC",
+    "name": "Bitcoin",
+    "unit": "USDT",
+    "source": "Binance BTCUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/BTC_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      69334.79
+     ],
+     [
+      "2026-08-20",
+      73025.15
+     ],
+     [
+      "2026-08-21",
+      78338.03
+     ],
+     [
+      "2026-08-22",
+      77074.93
+     ],
+     [
+      "2026-08-23",
+      77734.0
+     ],
+     [
+      "2026-08-24",
+      78992.75
+     ],
+     [
+      "2026-08-25",
+      78539.14
+     ],
+     [
+      "2026-08-26",
+      79023.75
+     ],
+     [
+      "2026-08-27",
+      80249.58
+     ],
+     [
+      "2026-08-28",
+      77845.87
+     ],
+     [
+      "2026-08-29",
+      78230.0
+     ],
+     [
+      "2026-08-30",
+      77682.0
+     ],
+     [
+      "2026-08-31",
+      78581.29
+     ],
+     [
+      "2026-09-01",
+      77439.0
+     ],
+     [
+      "2026-09-02",
+      77340.01
+     ],
+     [
+      "2026-09-03",
+      81270.37
+     ],
+     [
+      "2026-09-04",
+      79660.77
+     ],
+     [
+      "2026-09-05",
+      79831.75
+     ],
+     [
+      "2026-09-06",
+      80341.83
+     ],
+     [
+      "2026-09-07",
+      79112.01
+     ],
+     [
+      "2026-09-08",
+      78455.8
+     ],
+     [
+      "2026-09-09",
+      78306.43
+     ],
+     [
+      "2026-09-10",
+      76568.72
+     ],
+     [
+      "2026-09-11",
+      77225.7
+     ],
+     [
+      "2026-09-12",
+      77278.73
+     ],
+     [
+      "2026-09-13",
+      76842.01
+     ],
+     [
+      "2026-09-14",
+      78189.21
+     ],
+     [
+      "2026-09-15",
+      75644.48
+     ],
+     [
+      "2026-09-16",
+      76206.01
+     ],
+     [
+      "2026-09-17",
+      76417.01
+     ],
+     [
+      "2026-09-18",
+      80883.87
+     ],
+     [
+      "2026-09-19",
+      81249.99
+     ],
+     [
+      "2026-09-20",
+      81178.0
+     ],
+     [
+      "2026-09-21",
+      86620.0
+     ],
+     [
+      "2026-09-22",
+      86208.56
+     ],
+     [
+      "2026-09-23",
+      84397.6
+     ],
+     [
+      "2026-09-24",
+      84410.24
+     ],
+     [
+      "2026-09-25",
+      84099.99
+     ],
+     [
+      "2026-09-26",
+      84433.1
+     ],
+     [
+      "2026-09-27",
+      84472.0
+     ],
+     [
+      "2026-09-28",
+      83500.01
+     ],
+     [
+      "2026-09-29",
+      83663.66
+     ],
+     [
+      "2026-09-30",
+      83623.6
+     ],
+     [
+      "2026-10-01",
+      84880.05
+     ],
+     [
+      "2026-10-02",
+      84518.01
+     ],
+     [
+      "2026-10-03",
+      84753.56
+     ],
+     [
+      "2026-10-04",
+      86530.0
+     ],
+     [
+      "2026-10-05",
+      85766.87
+     ],
+     [
+      "2026-10-06",
+      85549.93
+     ],
+     [
+      "2026-10-07",
+      83321.81
+     ],
+     [
+      "2026-10-08",
+      81754.45
+     ],
+     [
+      "2026-10-09",
+      82635.55
+     ],
+     [
+      "2026-10-10",
+      82988.36
+     ],
+     [
+      "2026-10-11",
+      83773.12
+     ],
+     [
+      "2026-10-12",
+      81850.0
+     ],
+     [
+      "2026-10-13",
+      83169.0
+     ],
+     [
+      "2026-10-14",
+      81682.01
+     ],
+     [
+      "2026-10-15",
+      82245.93
+     ],
+     [
+      "2026-10-16",
+      81615.64
+     ],
+     [
+      "2026-10-17",
+      81491.04
+     ],
+     [
+      "2026-10-18",
+      82116.0
+     ],
+     [
+      "2026-10-19",
+      81938.4
+     ],
+     [
+      "2026-10-20",
+      83028.15
+     ],
+     [
+      "2026-10-21",
+      84093.42
+     ],
+     [
+      "2026-10-22",
+      81416.09
+     ],
+     [
+      "2026-10-23",
+      81189.43
+     ],
+     [
+      "2026-10-24",
+      80888.16
+     ],
+     [
+      "2026-10-25",
+      80154.09
+     ],
+     [
+      "2026-10-26",
+      80150.56
+     ],
+     [
+      "2026-10-27",
+      80909.77
+     ],
+     [
+      "2026-10-28",
+      81343.5
+     ],
+     [
+      "2026-10-29",
+      77991.89
+     ],
+     [
+      "2026-10-30",
+      77368.77
+     ],
+     [
+      "2026-10-31",
+      77582.02
+     ],
+     [
+      "2026-11-01",
+      78354.0
+     ],
+     [
+      "2026-11-02",
+      76816.0
+     ],
+     [
+      "2026-11-03",
+      77453.86
+     ],
+     [
+      "2026-11-04",
+      80504.01
+     ],
+     [
+      "2026-11-05",
+      76088.01
+     ],
+     [
+      "2026-11-06",
+      75844.0
+     ],
+     [
+      "2026-11-07",
+      75867.59
+     ],
+     [
+      "2026-11-08",
+      74851.44
+     ],
+     [
+      "2026-11-09",
+      75368.41
+     ],
+     [
+      "2026-11-10",
+      73796.06
+     ],
+     [
+      "2026-11-11",
+      74015.19
+     ],
+     [
+      "2026-11-12",
+      71460.0
+     ],
+     [
+      "2026-11-13",
+      68314.0
+     ],
+     [
+      "2026-11-14",
+      64150.0
+     ],
+     [
+      "2026-11-15",
+      65351.05
+     ],
+     [
+      "2026-11-16",
+      64882.87
+     ],
+     [
+      "2026-11-17",
+      64947.35
+     ],
+     [
+      "2026-11-18",
+      63068.22
+     ],
+     [
+      "2026-11-19",
+      61986.73
+     ],
+     [
+      "2026-11-20",
+      58951.51
+     ],
+     [
+      "2026-11-21",
+      60215.77
+     ],
+     [
+      "2026-11-22",
+      61271.08
+     ],
+     [
+      "2026-11-23",
+      61270.93
+     ],
+     [
+      "2026-11-24",
+      59832.0
+     ],
+     [
+      "2026-11-25",
+      60458.01
+     ],
+     [
+      "2026-11-26",
+      60577.18
+     ],
+     [
+      "2026-11-27",
+      59923.1
+     ],
+     [
+      "2026-11-28",
+      59373.34
+     ],
+     [
+      "2026-11-29",
+      60013.02
+     ],
+     [
+      "2026-11-30",
+      59612.76
+     ],
+     [
+      "2026-12-01",
+      59696.32
+     ],
+     [
+      "2026-12-02",
+      58934.83
+     ],
+     [
+      "2026-12-03",
+      52853.16
+     ],
+     [
+      "2026-12-04",
+      45500.0
+     ],
+     [
+      "2026-12-05",
+      43078.71
+     ],
+     [
+      "2026-12-06",
+      46428.74
+     ],
+     [
+      "2026-12-07",
+      47428.06
+     ],
+     [
+      "2026-12-08",
+      47328.08
+     ],
+     [
+      "2026-12-09",
+      50433.05
+     ],
+     [
+      "2026-12-10",
+      46920.25
+     ],
+     [
+      "2026-12-11",
+      46962.88
+     ],
+     [
+      "2026-12-12",
+      47625.38
+     ],
+     [
+      "2026-12-13",
+      47601.21
+     ],
+     [
+      "2026-12-14",
+      45740.22
+     ],
+     [
+      "2026-12-15",
+      44306.35
+     ],
+     [
+      "2026-12-16",
+      44038.03
+     ],
+     [
+      "2026-12-17",
+      44843.37
+     ],
+     [
+      "2026-12-18",
+      45741.63
+     ],
+     [
+      "2026-12-19",
+      47076.66
+     ],
+     [
+      "2026-12-20",
+      46442.97
+     ],
+     [
+      "2026-12-21",
+      45047.52
+     ],
+     [
+      "2026-12-22",
+      48033.77
+     ]
+    ]
+   },
+   {
+    "id": "ETH",
+    "name": "Ethereum",
+    "unit": "USDT",
+    "source": "Binance ETHUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/ETH_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      2252.8
+     ],
+     [
+      "2026-08-20",
+      2326.82
+     ],
+     [
+      "2026-08-21",
+      2516.3
+     ],
+     [
+      "2026-08-22",
+      2422.6
+     ],
+     [
+      "2026-08-23",
+      2463.41
+     ],
+     [
+      "2026-08-24",
+      2482.31
+     ],
+     [
+      "2026-08-25",
+      2442.64
+     ],
+     [
+      "2026-08-26",
+      2506.78
+     ],
+     [
+      "2026-08-27",
+      2510.94
+     ],
+     [
+      "2026-08-28",
+      2442.8
+     ],
+     [
+      "2026-08-29",
+      2457.67
+     ],
+     [
+      "2026-08-30",
+      2416.88
+     ],
+     [
+      "2026-08-31",
+      2467.65
+     ],
+     [
+      "2026-09-01",
+      2418.57
+     ],
+     [
+      "2026-09-02",
+      2391.92
+     ],
+     [
+      "2026-09-03",
+      2507.51
+     ],
+     [
+      "2026-09-04",
+      2455.85
+     ],
+     [
+      "2026-09-05",
+      2480.34
+     ],
+     [
+      "2026-09-06",
+      2514.48
+     ],
+     [
+      "2026-09-07",
+      2490.16
+     ],
+     [
+      "2026-09-08",
+      2485.06
+     ],
+     [
+      "2026-09-09",
+      2468.13
+     ],
+     [
+      "2026-09-10",
+      2438.27
+     ],
+     [
+      "2026-09-11",
+      2516.43
+     ],
+     [
+      "2026-09-12",
+      2525.93
+     ],
+     [
+      "2026-09-13",
+      2477.1
+     ],
+     [
+      "2026-09-14",
+      2515.75
+     ],
+     [
+      "2026-09-15",
+      2398.26
+     ],
+     [
+      "2026-09-16",
+      2418.26
+     ],
+     [
+      "2026-09-17",
+      2447.28
+     ],
+     [
+      "2026-09-18",
+      2612.14
+     ],
+     [
+      "2026-09-19",
+      2632.69
+     ],
+     [
+      "2026-09-20",
+      2645.21
+     ],
+     [
+      "2026-09-21",
+      2776.19
+     ],
+     [
+      "2026-09-22",
+      2753.63
+     ],
+     [
+      "2026-09-23",
+      2684.71
+     ],
+     [
+      "2026-09-24",
+      2688.05
+     ],
+     [
+      "2026-09-25",
+      2691.61
+     ],
+     [
+      "2026-09-26",
+      2696.33
+     ],
+     [
+      "2026-09-27",
+      2688.65
+     ],
+     [
+      "2026-09-28",
+      2688.71
+     ],
+     [
+      "2026-09-29",
+      2677.98
+     ],
+     [
+      "2026-09-30",
+      2686.01
+     ],
+     [
+      "2026-10-01",
+      2706.42
+     ],
+     [
+      "2026-10-02",
+      2668.59
+     ],
+     [
+      "2026-10-03",
+      2687.23
+     ],
+     [
+      "2026-10-04",
+      2726.94
+     ],
+     [
+      "2026-10-05",
+      2709.98
+     ],
+     [
+      "2026-10-06",
+      2697.49
+     ],
+     [
+      "2026-10-07",
+      2574.14
+     ],
+     [
+      "2026-10-08",
+      2474.8
+     ],
+     [
+      "2026-10-09",
+      2487.7
+     ],
+     [
+      "2026-10-10",
+      2506.52
+     ],
+     [
+      "2026-10-11",
+      2536.94
+     ],
+     [
+      "2026-10-12",
+      2447.17
+     ],
+     [
+      "2026-10-13",
+      2497.95
+     ],
+     [
+      "2026-10-14",
+      2421.6
+     ],
+     [
+      "2026-10-15",
+      2442.08
+     ],
+     [
+      "2026-10-16",
+      2423.54
+     ],
+     [
+      "2026-10-17",
+      2402.82
+     ],
+     [
+      "2026-10-18",
+      2410.31
+     ],
+     [
+      "2026-10-19",
+      2408.01
+     ],
+     [
+      "2026-10-20",
+      2449.2
+     ],
+     [
+      "2026-10-21",
+      2473.76
+     ],
+     [
+      "2026-10-22",
+      2389.14
+     ],
+     [
+      "2026-10-23",
+      2387.6
+     ],
+     [
+      "2026-10-24",
+      2358.82
+     ],
+     [
+      "2026-10-25",
+      2329.87
+     ],
+     [
+      "2026-10-26",
+      2324.55
+     ],
+     [
+      "2026-10-27",
+      2350.36
+     ],
+     [
+      "2026-10-28",
+      2359.68
+     ],
+     [
+      "2026-10-29",
+      2253.13
+     ],
+     [
+      "2026-10-30",
+      2245.54
+     ],
+     [
+      "2026-10-31",
+      2255.66
+     ],
+     [
+      "2026-11-01",
+      2275.31
+     ],
+     [
+      "2026-11-02",
+      2253.29
+     ],
+     [
+      "2026-11-03",
+      2274.77
+     ],
+     [
+      "2026-11-04",
+      2424.61
+     ],
+     [
+      "2026-11-05",
+      2238.01
+     ],
+     [
+      "2026-11-06",
+      2238.67
+     ],
+     [
+      "2026-11-07",
+      2240.24
+     ],
+     [
+      "2026-11-08",
+      2127.46
+     ],
+     [
+      "2026-11-09",
+      2135.24
+     ],
+     [
+      "2026-11-10",
+      2053.21
+     ],
+     [
+      "2026-11-11",
+      2056.36
+     ],
+     [
+      "2026-11-12",
+      2019.74
+     ],
+     [
+      "2026-11-13",
+      1929.88
+     ],
+     [
+      "2026-11-14",
+      1769.2
+     ],
+     [
+      "2026-11-15",
+      1835.35
+     ],
+     [
+      "2026-11-16",
+      1820.67
+     ],
+     [
+      "2026-11-17",
+      1824.88
+     ],
+     [
+      "2026-11-18",
+      1777.19
+     ],
+     [
+      "2026-11-19",
+      1757.32
+     ],
+     [
+      "2026-11-20",
+      1623.09
+     ],
+     [
+      "2026-11-21",
+      1685.63
+     ],
+     [
+      "2026-11-22",
+      1724.33
+     ],
+     [
+      "2026-11-23",
+      1710.65
+     ],
+     [
+      "2026-11-24",
+      1680.11
+     ],
+     [
+      "2026-11-25",
+      1692.65
+     ],
+     [
+      "2026-11-26",
+      1689.85
+     ],
+     [
+      "2026-11-27",
+      1662.48
+     ],
+     [
+      "2026-11-28",
+      1647.4
+     ],
+     [
+      "2026-11-29",
+      1656.21
+     ],
+     [
+      "2026-11-30",
+      1665.49
+     ],
+     [
+      "2026-12-01",
+      1663.52
+     ],
+     [
+      "2026-12-02",
+      1647.16
+     ],
+     [
+      "2026-12-03",
+      1614.46
+     ],
+     [
+      "2026-12-04",
+      1414.43
+     ],
+     [
+      "2026-12-05",
+      1329.78
+     ],
+     [
+      "2026-12-06",
+      1431.96
+     ],
+     [
+      "2026-12-07",
+      1442.96
+     ],
+     [
+      "2026-12-08",
+      1429.18
+     ],
+     [
+      "2026-12-09",
+      1510.15
+     ],
+     [
+      "2026-12-10",
+      1449.36
+     ],
+     [
+      "2026-12-11",
+      1449.66
+     ],
+     [
+      "2026-12-12",
+      1458.35
+     ],
+     [
+      "2026-12-13",
+      1469.86
+     ],
+     [
+      "2026-12-14",
+      1384.6
+     ],
+     [
+      "2026-12-15",
+      1381.24
+     ],
+     [
+      "2026-12-16",
+      1360.46
+     ],
+     [
+      "2026-12-17",
+      1437.69
+     ],
+     [
+      "2026-12-18",
+      1515.79
+     ],
+     [
+      "2026-12-19",
+      1564.01
+     ],
+     [
+      "2026-12-20",
+      1541.58
+     ],
+     [
+      "2026-12-21",
+      1487.46
+     ],
+     [
+      "2026-12-22",
+      1546.79
+     ]
+    ]
+   }
+  ]
+ }
+}

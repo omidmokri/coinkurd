@@ -1,0 +1,1606 @@
+{
+ "slug": "a0531-beer-and-feer-fair-value-models-estimating-equilibrium-exchange",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T11:19:27+00:00",
+ "cat": "forex",
+ "level": "advanced",
+ "markets": [
+  "EURUSD",
+  "DXY"
+ ],
+ "snapshot": [
+  {
+   "id": "EURUSD",
+   "name": "EUR/USD",
+   "group": "fx",
+   "unit": "USD",
+   "date": "2026-12-22",
+   "close": 1.069,
+   "chg_1d": -0.16,
+   "chg_1w": -0.4,
+   "chg_1m": -2.28,
+   "chg_1y": -9.14,
+   "source": "ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 106.16,
+   "chg_1d": -0.12,
+   "chg_1w": 0.23,
+   "chg_1m": 2.18,
+   "chg_1y": 7.85,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     5,
+     4,
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     7,
+     6
+    ]
+   ],
+   [
+    [
+     8
+    ],
+    [
+     8
+    ],
+    []
+   ],
+   [
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     10
+    ],
+    [
+     11
+    ]
+   ],
+   [
+    [
+     8
+    ],
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [],
+    [
+     10
+    ]
+   ],
+   [
+    [
+     7,
+     6
+    ],
+    [
+     1
+    ],
+    [
+     9
+    ],
+    [
+     2
+    ],
+    [
+     9
+    ]
+   ],
+   [
+    [
+     8
+    ],
+    [
+     10
+    ],
+    [
+     9
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    8
+   ],
+   [],
+   [],
+   [
+    9
+   ],
+   []
+  ],
+  "mistakes": [
+   [],
+   [
+    10
+   ],
+   [],
+   []
+  ],
+  "terms": [
+   [
+    8
+   ],
+   [
+    8
+   ],
+   [
+    9
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "4.25 - 2.75",
+      "result": "1.5",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "1.15 × (1 - 2 ÷ 100 × 1.5)",
+      "result": "1.1155",
+      "given": {
+       "hypothetical EUR/USD equilibrium at zero rate gap": 1.15,
+       "hypothetical BEER coefficient (% per 1 pp of rate gap)": 2
+      }
+     },
+     {
+      "expr": "(1.069 ÷ 1.1155 - 1) × 100",
+      "result": "-4.17",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "4.17 × (1 - 15 ÷ 100)",
+      "result": "3.54",
+      "given": {}
+     },
+     {
+      "expr": "(1 - 15 ÷ 100) × (1 - 15 ÷ 100) × (1 - 15 ÷ 100) × (1 - 15 ÷ 100)",
+      "result": "0.52",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "-2 - (-4)",
+      "result": "2",
+      "given": {
+       "hypothetical US current account (% of GDP)": -4,
+       "hypothetical sustainable norm (% of GDP)": -2,
+       "hypothetical CA response (% of GDP per 1% real depreciation)": 0.2
+      }
+     },
+     {
+      "expr": "2 ÷ 0.2",
+      "result": "10",
+      "given": {}
+     },
+     {
+      "expr": "10 ÷ 4.17",
+      "result": "2.4",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "4.17 × 15 ÷ 100",
+      "result": "0.63",
+      "given": {
+       "hypothetical position (USD)": 100000
+      }
+     },
+     {
+      "expr": "100000 × 0.63 ÷ 100",
+      "result": "630",
+      "given": {}
+     },
+     {
+      "expr": "100000 × 1.5 ÷ 100",
+      "result": "1500",
+      "given": {}
+     },
+     {
+      "expr": "0.63 - 1.5",
+      "result": "-0.87",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "مدل‌های ارزش منصفانه BEER و FEER: برآورد نرخ تعادلی ارز از نظریه تا داده",
+   "dek": "راهنمای نظری و عملی برآورد نرخ ارز تعادلی: درک کنید که BEER و FEER چه تفاوتی دارند و چگونه با EUR/USD، شاخص دلار و تفاوت نرخ بهرهٔ دسامبر 2026، انحراف از ارزش منصفانه، سرعت بازگشت و هزینهٔ کری را گام‌به‌گام محاسبه کنید.",
+   "sections": [
+    {
+     "h": "بستر موضوع: هشتمین هفتهٔ صعود دلار و یورو در کمترین سطح از مارس 2025",
+     "t": [
+      "دلار آمریکا در دسامبر 2026 به سوی هشتمین هفتهٔ پیاپی صعود رفت و شاخص دلار از 106.6 بالاتر رفت. EUR/USD زیر 1.0800 معامله شد و در 13 هفته از 14 هفتهٔ اخیر افت داشت؛ قرارداد آتی یورو در CME تا 1.0750 پایین آمد، کمترین سطح از مارس 2025، و از اوایل نوامبر حدود 4.5 درصد افت کرده بود.",
+      "دادهٔ امروز: EUR/USD در 22 دسامبر 1.069 بسته شد؛ تغییر یک‌ماهه -2.28 درصد و یک‌ساله -9.14 درصد. شاخص دلار در 21 دسامبر 106.16 واحد بود، با رشد یک‌سالهٔ 7.85 درصد. پرسش اصلی تحلیل‌گر ارز این است: آیا این حرکت فاصله گرفتن از نرخ تعادلی است، یا خود نرخ تعادلی جابه‌جا شده است؟",
+      "تفاوت سیاست پولی بخشی از پاسخ است: فدرال رزرو دامنهٔ هدف را به 4.0 تا 4.25 درصد رساند و بانک مرکزی اروپا نرخ سپرده را از 2.50 به 2.75 درصد افزایش داد. مدل‌های ارزش منصفانه دقیقاً برای تفکیک چنین عوامل ادواری از عوامل بنیادی بلندمدت ساخته شده‌اند."
+     ]
+    },
+    {
+     "h": "مفهوم: FEER هنجاری در برابر BEER رفتاری",
+     "t": [
+      "نرخ ارز تعادلی بنیادی (FEER) نرخ ارز حقیقی‌ای است که حساب جاری را در شرایط اشتغال کامل با جریان «پایدار» سرمایه برابر می‌کند. این رویکرد هنجاری است: تحلیل‌گر باید هدف حساب جاری را تعیین کند و سپس بپرسد چه نرخ ارزی شکاف میان حساب جاری واقعی و این هدف را می‌بندد.",
+      "نرخ ارز تعادلی رفتاری (BEER) با روش‌های اقتصادسنجی رابطه‌ای رفتاری میان نرخ ارز حقیقی و متغیرهای اقتصادی مرتبط برآورد می‌کند؛ مثلاً تفاوت نرخ بهرهٔ حقیقی، رابطهٔ مبادله، بهره‌وری نسبی و دارایی‌های خارجی خالص. خروجی BEER مقدار برازش‌شدهٔ همین رابطه است و فاصلهٔ نرخ واقعی از آن «انحراف کل» نام دارد.",
+      "تفاوت کلیدی در افق است: FEER پرسشی میان‌مدت و سیاستی است (نرخی که تعادل خارجی پایدار می‌سازد)، در حالی که BEER متغیرهای ادواری مانند تفاوت نرخ بهره را هم در خود دارد و در نتیجه با چرخهٔ پولی جابه‌جا می‌شود. به همین دلیل دو روش برای یک ارز در یک روز می‌توانند پاسخ‌های متفاوتی بدهند."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: بازگشت کند به تعادل و تعادلی که ثابت نیست",
+     "t": [
+      "کلارک و مک‌دونالد (IMF، WP/98/67) این دو رویکرد را به‌طور روش‌شناختی مقایسه کردند و برای مقایسهٔ تجربی BEER و FEER، یک مدل نرخ ارز برای ارزهای G-3 برآورد کردند. پیام اصلی مقاله این است که انتخاب روش، خود بخشی از نتیجه است.",
+      "راگوف (Journal of Economic Literature، 1996) در مرور «معمای برابری قدرت خرید» نشان داد انحراف‌ها از برابری قدرت خرید با نرخ تقریبی 15 درصد در سال میرا می‌شوند و نیمه‌عمر آن‌ها 3 تا 5 سال است. یعنی حتی اگر برآورد ارزش منصفانه درست باشد، بازگشت به آن معمولاً چندساله است، نه چندهفته‌ای.",
+      "کشین، سسپدس و ساهای (Journal of Development Economics، 2004) با شاخص‌های ماهانهٔ قیمت صادرات کالایی برای 58 کشور صادرکنندهٔ کالا در دورهٔ 1980 تا 2002، برای حدود یک‌سوم این کشورها رابطهٔ بلندمدت میان نرخ ارز حقیقی و قیمت حقیقی کالاها یافتند و نتیجه گرفتند نرخ ارز حقیقی بلندمدت «ثابت نیست». این همان منطق BEER است: تعادل با بنیادها حرکت می‌کند.",
+      "در سوی FEER، ویلیامسون و کلاین برآوردهای FEER را به‌صورت شش‌ماهه به‌روز می‌کردند و از جمله از روش صندوق بین‌المللی پول به دلیل پذیرش اهداف بالای مازاد حساب جاری برای برخی کشورها انتقاد کردند؛ نمونه‌ای از اینکه هنجار حساب جاری، خود محل اختلاف است."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: از معادلهٔ BEER تا شکاف حساب جاری",
+     "t": [
+      "BEER: نرخ ارز حقیقی را بر متغیرهای بنیادی و ادواری رگرس کنید، مقدار برازش‌شده را تعادل بگیرید و انحراف کل را به بخش ادواری و بخش بنیادی تفکیک کنید.",
+      "FEER: حساب جاری زیربنایی (تعدیل‌شده برای چرخه) را با هنجار پایدار مقایسه کنید و شکاف را بر کشش حساب جاری نسبت به نرخ ارز حقیقی تقسیم کنید.",
+      "افق زمانی: برای تبدیل انحراف به انتظار بازده، از نرخ میرایی تجربی استفاده کنید، نه فرض بازگشت فوری.",
+      "هزینهٔ نگهداری: انتظار بازگشت را با تفاوت نرخ بهره (کری) مقایسه کنید؛ بازگشت کند ممکن است هزینهٔ نگهداری را پوشش ندهد.",
+      "برای ارزهای کالایی، رابطهٔ مبادله یا شاخص قیمت صادرات کالایی را در معادلهٔ BEER وارد کنید؛ تعادل این ارزها با چرخهٔ کالا جابه‌جا می‌شود."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: EUR/USD در آینهٔ BEER و FEER",
+     "t": [
+      "گام اول، متغیر ادواری: تفاوت سقف دامنهٔ فدرال رزرو (4.25 درصد) و نرخ سپردهٔ بانک مرکزی اروپا (2.75 درصد) برابر 1.5 واحد درصد به نفع دلار است.",
+      "گام دوم، BEER فرضی: فرض کنید نرخ تعادلی در تفاوت نرخ صفر 1.15 است و هر 1 واحد درصد تفاوت نرخ به نفع آمریکا، تعادل را 2 درصد پایین می‌آورد. BEER برابر 1.1155 می‌شود و EUR/USD با 1.069 حدود 4.17 درصد زیر این تعادل قرار دارد؛ یعنی یورو در این مدل فرضی کمتر از ارزش منصفانه ارزش‌گذاری شده است.",
+      "گام سوم، سرعت بازگشت: با نرخ میرایی 15 درصد در سال، پس از یک سال 3.54 درصد از انحراف باقی می‌ماند. پس از 4 سال ضریب باقی‌مانده 0.52 است؛ یعنی نیمه‌عمر در این فرض حدود 4 سال است که در بازهٔ 3 تا 5 سالهٔ ادبیات قرار می‌گیرد.",
+      "گام چهارم، FEER فرضی: اگر حساب جاری زیربنایی آمریکا -4 درصد تولید ناخالص و هنجار پایدار -2 درصد باشد، شکاف 2 واحد درصد است. با کشش فرضی 0.2 واحد درصد بهبود حساب جاری به ازای هر 1 درصد کاهش ارزش حقیقی، FEER به کاهش ارزش حقیقی 10 درصدی دلار اشاره می‌کند؛ این 2.4 برابر انحراف BEER است. شاخص دلار اما در یک سال 7.85 درصد بالا رفته؛ یعنی حرکت اخیر از دید FEER در جهت مخالف تعدیل بوده است.",
+      "گام پنجم، مقایسه با کری: برای موقعیت فرضی 100000 دلاری، بازگشت مورد انتظار یک‌ساله 0.63 درصد یا 630 دلار است، در حالی که تفاوت نرخ 1.5 درصدی هزینه‌ای حدود 1500 دلار برای نگهداری یورو در برابر دلار ایجاد می‌کند. خالص انتظار -0.87 درصد است: انحراف از ارزش منصفانه به‌تنهایی، با این پارامترها، هزینهٔ زمان را جبران نمی‌کند."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "حساسیت به ضرایب و هنجارها: ضریب BEER و هنجار حساب جاری در FEER از برآورد یا داوری تحلیل‌گر می‌آیند؛ تغییر کوچک در هر کدام، اندازه و حتی علامت انحراف را عوض می‌کند. اعداد مثال فرضی‌اند.",
+      "تعادل متحرک: اگر نرخ ارز حقیقی بلندمدت ثابت نباشد، فاصله از میانگین تاریخی نشانهٔ انحراف نیست؛ ممکن است خود تعادل جابه‌جا شده باشد.",
+      "افق نامتناسب: با نیمه‌عمر 3 تا 5 ساله، ابزار ارزش منصفانه برای افق‌های کوتاه مناسب نیست و نتیجه‌اش را نباید با زمان‌بندی ورود و خروج یکی دانست. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "پیش از هر برآورد، مشخص کنید پرسش شما میان‌مدت و هنجاری (FEER) است یا رفتاری و ادواری (BEER).",
+    "متغیرهای BEER را با منطق اقتصادی انتخاب کنید و پایداری ضرایب را در زیرنمونه‌ها بیازمایید.",
+    "حساب جاری را پیش از محاسبهٔ FEER برای چرخهٔ تجاری تعدیل کنید.",
+    "انحراف را با نرخ میرایی تجربی به انتظار سالانه تبدیل کنید.",
+    "انتظار بازگشت را با هزینهٔ کری مقایسه کنید."
+   ],
+   "mistakes": [
+    "یکی گرفتن ارزش منصفانه با هدف قیمتی کوتاه‌مدت.",
+    "استفاده از میانگین تاریخی نرخ ارز به جای تعادل، در حالی که بنیادها تغییر کرده‌اند.",
+    "نادیده گرفتن اینکه BEER با تغییر نرخ بهره خودش جابه‌جا می‌شود.",
+    "گزارش یک عدد انحراف بدون بازهٔ عدم‌قطعیت و بدون ذکر هنجار انتخاب‌شده."
+   ],
+   "terms": [
+    [
+     "FEER (Fundamental Equilibrium Exchange Rate)",
+     "نرخ ارز حقیقی‌ای که حساب جاری را در اشتغال کامل با جریان پایدار سرمایه برابر می‌کند."
+    ],
+    [
+     "BEER (Behavioural Equilibrium Exchange Rate)",
+     "نرخ ارز حقیقی برازش‌شده از رابطهٔ اقتصادسنجی با متغیرهای بنیادی و ادواری."
+    ],
+    [
+     "Half-life",
+     "مدت زمانی که طول می‌کشد نیمی از انحراف نرخ ارز از تعادل از بین برود."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "EUR/USD — ECB reference rate · Frankfurter (close only)",
+   "url": "https://www.frankfurter.app/",
+   "publisher": "frankfurter.app",
+   "date": "2026-12-22",
+   "excerpt": "EUR/USD (USD), source ECB reference rate · Frankfurter (close only): daily close 1.069 on 2026-12-22; change over 1 day: -0.16%; change over 1 week: -0.4%; change over 1 month: -2.28%; change over 1 year: -9.14%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.16 on 2026-12-21; change over 1 day: -0.12%; change over 1 week: 0.23%; change over 1 month: 2.18%; change over 1 year: 7.85%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Euro FX futures drop to 1.0750 as U.S. dollar strengthens on CPI",
+   "url": "https://www.cmegroup.com/videos/2026/12/10/euro-fx-futures-drop-to-1-0750-as-u-s-dollar-strengthens-on-cpi.html",
+   "publisher": "CME Group",
+   "date": "2026-12-10",
+   "excerpt": "Euro FX futures declined to an intraday low of 1.0750 before settling at 1.0755, marking a new year-to-date low and the lowest level since March 2025. ... The euro has fallen roughly 4.5% since early November ... as a strengthening U.S. dollar gained further momentum following a persistent CPI print ... implied volatility measured by the CME Group CVOL Index moved higher alongside the currency's retreat.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "The dollar is having a December to remember as risk aversion takes hold",
+   "url": "https://investinglive.com/forex/the-dollar-is-having-a-december-to-remember-as-risk-aversion-takes-hold/",
+   "publisher": "investingLive",
+   "date": "2026-12-11",
+   "excerpt": "EUR/USD is now trading below 1.0800 and is poised for a seventh consecutive week of declines. ... In fact, the pair is on course to register losses in 13 out of the last 14 weeks since September.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Dollar nears longest rally in 2 years, drawing dot-com parallels",
+   "url": "https://aa.com.tr/en/economy/dollar-nears-longest-rally-in-2-years-drawing-dot-com-parallels/4162629",
+   "publisher": "Anadolu Agency",
+   "date": "2026-12-17",
+   "excerpt": "The US dollar is heading for its eighth consecutive weekly gain ... The US dollar index, which measures the greenback against a basket of six major currencies, climbed above 106.6 this week after gaining 0.58% last week to close at 105.51. ... The dollar also strengthened against the euro, reaching levels last seen in March 2025.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "ECB raises rates (December 2026)",
+   "url": "https://stockanalysis.com/news/ecb-raises-rates-december-2026/",
+   "publisher": "StockAnalysis",
+   "date": "2026-12-17",
+   "excerpt": "The European Central Bank lifted its key interest rate by 0.25% on Thursday, from 2.50% to 2.75%, ... The new 2.75% level is the deposit rate's highest since March 2025. ... Banks will pay 2.90% for weekly loans from the ECB and 3.15% for overnight loans, starting December 23.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "US funding markets face modest year-end stress, but debt ceiling risks loom (Reuters)",
+   "url": "https://www.kitco.com/news/off-the-wire/2026-12-18/us-funding-markets-face-modest-year-end-stress-debt-ceiling-risks-loom",
+   "publisher": "Reuters via Kitco",
+   "date": "2026-12-18",
+   "excerpt": "The market has priced repos at the turn of this year ... at around 4.34% on Wednesday, broker-dealer Curvature Securities said ... or 9 basis points above the Fed's target range of 4.0%-4.25%. ... expects the 'turn' to fall back toward 4.25% as the year comes to a close. ... US banks and other financial institutions borrowed nearly $99 billion from the SRP ... over three trading sessions from the end of November to the beginning of December ... The central bank announced plans last Friday to purchase $10 billion in Treasury securities ... between mid-December and mid-January ... The debt limit is likely to become binding in February",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Exchange Rates and Economic Fundamentals: A Methodological Comparison of BEERs and FEERs",
+   "url": "https://ideas.repec.org/p/imf/imfwpa/1998-067.html",
+   "publisher": "International Monetary Fund",
+   "date": "1998-05-01",
+   "excerpt": "This paper compares two approaches for examining the extent to which a country’s actual real effective exchange rate is consistent with economic fundamentals: the FEER approach, which involves calculating the real exchange rate that equates the current account at full employment with sustainable net capital flows, and the BEER approach, which uses econometric methods to establish a behavioral link between the real rate and relevant economic variables. An exchange rate model is estimated for the G-3 currencies to provide illustrative comparisons of BEERs and FEERs.",
+   "authors": "Peter B. Clark, Ronald MacDonald",
+   "venue": "IMF Working Paper WP/98/67",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "The Purchasing Power Parity Puzzle",
+   "url": "https://web.williams.edu/Economics/macro/rogoff.pdf",
+   "publisher": "American Economic Association",
+   "date": "1996-06-01",
+   "excerpt": "\"deviations appear to damp out at a rate of roughly 15 percent per year.\" ... \"suggest a half-life of three to five years\" ... \"The consensus among these studies on the half-life of PPP deviations is remarkable\" (three to five years)",
+   "authors": "Kenneth Rogoff",
+   "venue": "Journal of Economic Literature 34(2), 647-668",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Commodity currencies and the real exchange rate",
+   "url": "https://ideas.repec.org/a/eee/deveco/v75y2004i1p239-268.html",
+   "publisher": "Elsevier",
+   "date": "2004-10-01",
+   "excerpt": "\"we construct new monthly indices of national commodity export prices for 58 commodity-exporting countries over 1980-2002.\" \"Evidence of a longrun relationship between national real exchange rate and real commodity prices is found\" \"for about onethird of the commodity-exporting countries.\" \"The long-run real exchange rate of these 'commodity currencies' is not constant\"",
+   "authors": "Paul Cashin, Luis F. Céspedes, Ratna Sahay",
+   "venue": "Journal of Development Economics 75(1), 239-268",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "ref",
+   "title": "Updated Estimates of Fundamental Equilibrium Exchange Rates",
+   "url": "https://piie.com/publications/policy-briefs/updated-estimates-fundamental-equilibrium-exchange-rates",
+   "publisher": "Peterson Institute for International Economics",
+   "date": "2012-11-01",
+   "excerpt": "semiannual update of their estimates of fundamental equilibrium exchange rates (FEERs) ... awarding high acceptable current account surplus targets, particularly to Singapore and Switzerland ... have become much more modest than in previous years",
+   "authors": "John Williamson, William R. Cline",
+   "venue": "PIIE Policy Brief 12-23",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  }
+ ],
+ "words": 1206,
+ "read_min": 6,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 531,
+ "queue_by": "editor",
+ "publish_at": "2027-02-28T16:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "EURUSD",
+    "name": "EUR/USD",
+    "unit": "USD",
+    "source": "ECB reference rate · Frankfurter (close only)",
+    "url": "https://www.frankfurter.app/",
+    "pts": [
+     [
+      "2026-06-30",
+      1.1394
+     ],
+     [
+      "2026-07-01",
+      1.1383
+     ],
+     [
+      "2026-07-02",
+      1.1399
+     ],
+     [
+      "2026-07-03",
+      1.1448
+     ],
+     [
+      "2026-07-06",
+      1.1415
+     ],
+     [
+      "2026-07-07",
+      1.1433
+     ],
+     [
+      "2026-07-08",
+      1.1404
+     ],
+     [
+      "2026-07-09",
+      1.1435
+     ],
+     [
+      "2026-07-10",
+      1.143
+     ],
+     [
+      "2026-07-13",
+      1.1424
+     ],
+     [
+      "2026-07-14",
+      1.1405
+     ],
+     [
+      "2026-07-15",
+      1.1406
+     ],
+     [
+      "2026-07-16",
+      1.1467
+     ],
+     [
+      "2026-07-17",
+      1.1435
+     ],
+     [
+      "2026-07-20",
+      1.1426
+     ],
+     [
+      "2026-07-21",
+      1.1418
+     ],
+     [
+      "2026-07-22",
+      1.1408
+     ],
+     [
+      "2026-07-23",
+      1.1392
+     ],
+     [
+      "2026-07-24",
+      1.1377
+     ],
+     [
+      "2026-07-27",
+      1.1389
+     ],
+     [
+      "2026-07-28",
+      1.1367
+     ],
+     [
+      "2026-07-29",
+      1.138
+     ],
+     [
+      "2026-07-30",
+      1.1476
+     ],
+     [
+      "2026-07-31",
+      1.1485
+     ],
+     [
+      "2026-08-03",
+      1.1535
+     ],
+     [
+      "2026-08-04",
+      1.1515
+     ],
+     [
+      "2026-08-05",
+      1.1554
+     ],
+     [
+      "2026-08-06",
+      1.1542
+     ],
+     [
+      "2026-08-07",
+      1.1535
+     ],
+     [
+      "2026-08-10",
+      1.1555
+     ],
+     [
+      "2026-08-11",
+      1.154
+     ],
+     [
+      "2026-08-12",
+      1.1545
+     ],
+     [
+      "2026-08-13",
+      1.1534
+     ],
+     [
+      "2026-08-14",
+      1.1567
+     ],
+     [
+      "2026-08-17",
+      1.1593
+     ],
+     [
+      "2026-08-18",
+      1.1576
+     ],
+     [
+      "2026-08-19",
+      1.1605
+     ],
+     [
+      "2026-08-20",
+      1.1681
+     ],
+     [
+      "2026-08-21",
+      1.1699
+     ],
+     [
+      "2026-08-24",
+      1.1664
+     ],
+     [
+      "2026-08-25",
+      1.1662
+     ],
+     [
+      "2026-08-26",
+      1.1669
+     ],
+     [
+      "2026-08-27",
+      1.1645
+     ],
+     [
+      "2026-08-28",
+      1.1643
+     ],
+     [
+      "2026-08-31",
+      1.1596
+     ],
+     [
+      "2026-09-01",
+      1.159
+     ],
+     [
+      "2026-09-02",
+      1.1578
+     ],
+     [
+      "2026-09-03",
+      1.1615
+     ],
+     [
+      "2026-09-04",
+      1.1622
+     ],
+     [
+      "2026-09-07",
+      1.1622
+     ],
+     [
+      "2026-09-08",
+      1.1614
+     ],
+     [
+      "2026-09-09",
+      1.1652
+     ],
+     [
+      "2026-09-10",
+      1.1616
+     ],
+     [
+      "2026-09-11",
+      1.1592
+     ],
+     [
+      "2026-09-14",
+      1.1551
+     ],
+     [
+      "2026-09-15",
+      1.1539
+     ],
+     [
+      "2026-09-16",
+      1.1537
+     ],
+     [
+      "2026-09-17",
+      1.1481
+     ],
+     [
+      "2026-09-18",
+      1.146
+     ],
+     [
+      "2026-09-21",
+      1.149
+     ],
+     [
+      "2026-09-22",
+      1.1463
+     ],
+     [
+      "2026-09-23",
+      1.1411
+     ],
+     [
+      "2026-09-24",
+      1.1367
+     ],
+     [
+      "2026-09-25",
+      1.1403
+     ],
+     [
+      "2026-09-28",
+      1.1378
+     ],
+     [
+      "2026-09-29",
+      1.1355
+     ],
+     [
+      "2026-09-30",
+      1.1355
+     ],
+     [
+      "2026-10-01",
+      1.1298
+     ],
+     [
+      "2026-10-02",
+      1.1225
+     ],
+     [
+      "2026-10-05",
+      1.1204
+     ],
+     [
+      "2026-10-06",
+      1.1269
+     ],
+     [
+      "2026-10-07",
+      1.1177
+     ],
+     [
+      "2026-10-08",
+      1.1186
+     ],
+     [
+      "2026-10-09",
+      1.1206
+     ],
+     [
+      "2026-10-12",
+      1.1181
+     ],
+     [
+      "2026-10-13",
+      1.1188
+     ],
+     [
+      "2026-10-14",
+      1.1195
+     ],
+     [
+      "2026-10-15",
+      1.1208
+     ],
+     [
+      "2026-10-16",
+      1.1253
+     ],
+     [
+      "2026-10-19",
+      1.1225
+     ],
+     [
+      "2026-10-20",
+      1.1215
+     ],
+     [
+      "2026-10-21",
+      1.1234
+     ],
+     [
+      "2026-10-22",
+      1.1205
+     ],
+     [
+      "2026-10-23",
+      1.1193
+     ],
+     [
+      "2026-10-26",
+      1.1188
+     ],
+     [
+      "2026-10-27",
+      1.115
+     ],
+     [
+      "2026-10-28",
+      1.1133
+     ],
+     [
+      "2026-10-29",
+      1.113
+     ],
+     [
+      "2026-10-30",
+      1.1172
+     ],
+     [
+      "2026-11-02",
+      1.1216
+     ],
+     [
+      "2026-11-03",
+      1.1179
+     ],
+     [
+      "2026-11-04",
+      1.1267
+     ],
+     [
+      "2026-11-05",
+      1.1224
+     ],
+     [
+      "2026-11-06",
+      1.1165
+     ],
+     [
+      "2026-11-09",
+      1.1193
+     ],
+     [
+      "2026-11-10",
+      1.1214
+     ],
+     [
+      "2026-11-11",
+      1.1127
+     ],
+     [
+      "2026-11-12",
+      1.1081
+     ],
+     [
+      "2026-11-13",
+      1.1052
+     ],
+     [
+      "2026-11-16",
+      1.1014
+     ],
+     [
+      "2026-11-17",
+      1.0989
+     ],
+     [
+      "2026-11-18",
+      1.0968
+     ],
+     [
+      "2026-11-19",
+      1.0992
+     ],
+     [
+      "2026-11-20",
+      1.099
+     ],
+     [
+      "2026-11-23",
+      1.0939
+     ],
+     [
+      "2026-11-24",
+      1.0963
+     ],
+     [
+      "2026-11-25",
+      1.0935
+     ],
+     [
+      "2026-11-26",
+      1.0975
+     ],
+     [
+      "2026-11-27",
+      1.0957
+     ],
+     [
+      "2026-11-30",
+      1.0894
+     ],
+     [
+      "2026-12-01",
+      1.0907
+     ],
+     [
+      "2026-12-02",
+      1.0856
+     ],
+     [
+      "2026-12-03",
+      1.0827
+     ],
+     [
+      "2026-12-04",
+      1.0801
+     ],
+     [
+      "2026-12-07",
+      1.0865
+     ],
+     [
+      "2026-12-08",
+      1.0846
+     ],
+     [
+      "2026-12-09",
+      1.088
+     ],
+     [
+      "2026-12-10",
+      1.0855
+     ],
+     [
+      "2026-12-11",
+      1.082
+     ],
+     [
+      "2026-12-14",
+      1.0754
+     ],
+     [
+      "2026-12-15",
+      1.0733
+     ],
+     [
+      "2026-12-16",
+      1.0704
+     ],
+     [
+      "2026-12-17",
+      1.0711
+     ],
+     [
+      "2026-12-18",
+      1.0704
+     ],
+     [
+      "2026-12-21",
+      1.0707
+     ],
+     [
+      "2026-12-22",
+      1.069
+     ]
+    ]
+   },
+   {
+    "id": "DXY",
+    "name": "US dollar index",
+    "unit": "pts",
+    "source": "US dollar index (ICE) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+    "pts": [
+     [
+      "2026-06-23",
+      101.61
+     ],
+     [
+      "2026-06-24",
+      101.43
+     ],
+     [
+      "2026-06-25",
+      101.36
+     ],
+     [
+      "2026-06-28",
+      101.11
+     ],
+     [
+      "2026-06-29",
+      101.19
+     ],
+     [
+      "2026-06-30",
+      101.39
+     ],
+     [
+      "2026-07-01",
+      100.86
+     ],
+     [
+      "2026-07-05",
+      100.85
+     ],
+     [
+      "2026-07-06",
+      101.14
+     ],
+     [
+      "2026-07-07",
+      101.05
+     ],
+     [
+      "2026-07-08",
+      100.94
+     ],
+     [
+      "2026-07-09",
+      100.97
+     ],
+     [
+      "2026-07-12",
+      101.28
+     ],
+     [
+      "2026-07-13",
+      100.94
+     ],
+     [
+      "2026-07-14",
+      100.5
+     ],
+     [
+      "2026-07-15",
+      100.73
+     ],
+     [
+      "2026-07-16",
+      100.75
+     ],
+     [
+      "2026-07-19",
+      100.99
+     ],
+     [
+      "2026-07-20",
+      101.18
+     ],
+     [
+      "2026-07-21",
+      101.14
+     ],
+     [
+      "2026-07-22",
+      101.43
+     ],
+     [
+      "2026-07-23",
+      101.47
+     ],
+     [
+      "2026-07-26",
+      101.51
+     ],
+     [
+      "2026-07-27",
+      101.38
+     ],
+     [
+      "2026-07-28",
+      100.8
+     ],
+     [
+      "2026-07-29",
+      100.01
+     ],
+     [
+      "2026-07-30",
+      99.8
+     ],
+     [
+      "2026-08-02",
+      99.96
+     ],
+     [
+      "2026-08-03",
+      99.89
+     ],
+     [
+      "2026-08-04",
+      99.69
+     ],
+     [
+      "2026-08-05",
+      99.97
+     ],
+     [
+      "2026-08-06",
+      99.6
+     ],
+     [
+      "2026-08-09",
+      99.81
+     ],
+     [
+      "2026-08-10",
+      99.82
+     ],
+     [
+      "2026-08-11",
+      100.01
+     ],
+     [
+      "2026-08-12",
+      99.96
+     ],
+     [
+      "2026-08-13",
+      99.67
+     ],
+     [
+      "2026-08-16",
+      99.64
+     ],
+     [
+      "2026-08-17",
+      99.65
+     ],
+     [
+      "2026-08-18",
+      98.83
+     ],
+     [
+      "2026-08-19",
+      98.9
+     ],
+     [
+      "2026-08-20",
+      98.8
+     ],
+     [
+      "2026-08-23",
+      99.0
+     ],
+     [
+      "2026-08-24",
+      98.92
+     ],
+     [
+      "2026-08-25",
+      99.17
+     ],
+     [
+      "2026-08-26",
+      99.16
+     ],
+     [
+      "2026-08-27",
+      99.7
+     ],
+     [
+      "2026-08-30",
+      99.43
+     ],
+     [
+      "2026-08-31",
+      99.67
+     ],
+     [
+      "2026-09-01",
+      99.56
+     ],
+     [
+      "2026-09-02",
+      99.0
+     ],
+     [
+      "2026-09-03",
+      99.16
+     ],
+     [
+      "2026-09-07",
+      98.84
+     ],
+     [
+      "2026-09-08",
+      98.77
+     ],
+     [
+      "2026-09-09",
+      99.09
+     ],
+     [
+      "2026-09-10",
+      99.12
+     ],
+     [
+      "2026-09-13",
+      99.46
+     ],
+     [
+      "2026-09-14",
+      99.65
+     ],
+     [
+      "2026-09-15",
+      100.31
+     ],
+     [
+      "2026-09-16",
+      100.22
+     ],
+     [
+      "2026-09-17",
+      100.22
+     ],
+     [
+      "2026-09-20",
+      100.43
+     ],
+     [
+      "2026-09-21",
+      100.6
+     ],
+     [
+      "2026-09-22",
+      101.1
+     ],
+     [
+      "2026-09-23",
+      101.29
+     ],
+     [
+      "2026-09-24",
+      100.97
+     ],
+     [
+      "2026-09-27",
+      101.2
+     ],
+     [
+      "2026-09-28",
+      101.37
+     ],
+     [
+      "2026-09-29",
+      101.45
+     ],
+     [
+      "2026-09-30",
+      102.1
+     ],
+     [
+      "2026-10-01",
+      101.93
+     ],
+     [
+      "2026-10-04",
+      102.17
+     ],
+     [
+      "2026-10-05",
+      101.83
+     ],
+     [
+      "2026-10-06",
+      102.24
+     ],
+     [
+      "2026-10-07",
+      102.14
+     ],
+     [
+      "2026-10-08",
+      102.21
+     ],
+     [
+      "2026-10-11",
+      102.58
+     ],
+     [
+      "2026-10-12",
+      102.18
+     ],
+     [
+      "2026-10-13",
+      102.55
+     ],
+     [
+      "2026-10-14",
+      102.0
+     ],
+     [
+      "2026-10-15",
+      101.84
+     ],
+     [
+      "2026-10-18",
+      101.98
+     ],
+     [
+      "2026-10-19",
+      101.73
+     ],
+     [
+      "2026-10-20",
+      101.78
+     ],
+     [
+      "2026-10-21",
+      101.61
+     ],
+     [
+      "2026-10-22",
+      101.81
+     ],
+     [
+      "2026-10-25",
+      101.96
+     ],
+     [
+      "2026-10-26",
+      102.32
+     ],
+     [
+      "2026-10-27",
+      102.19
+     ],
+     [
+      "2026-10-28",
+      102.04
+     ],
+     [
+      "2026-10-29",
+      101.88
+     ],
+     [
+      "2026-11-02",
+      101.75
+     ],
+     [
+      "2026-11-03",
+      101.87
+     ],
+     [
+      "2026-11-04",
+      101.51
+     ],
+     [
+      "2026-11-05",
+      101.55
+     ],
+     [
+      "2026-11-06",
+      102.3
+     ],
+     [
+      "2026-11-09",
+      101.65
+     ],
+     [
+      "2026-11-10",
+      102.23
+     ],
+     [
+      "2026-11-11",
+      102.91
+     ],
+     [
+      "2026-11-12",
+      103.17
+     ],
+     [
+      "2026-11-13",
+      103.41
+     ],
+     [
+      "2026-11-16",
+      103.55
+     ],
+     [
+      "2026-11-17",
+      103.49
+     ],
+     [
+      "2026-11-18",
+      103.86
+     ],
+     [
+      "2026-11-19",
+      103.9
+     ],
+     [
+      "2026-11-20",
+      103.81
+     ],
+     [
+      "2026-11-23",
+      104.32
+     ],
+     [
+      "2026-11-24",
+      103.81
+     ],
+     [
+      "2026-11-25",
+      103.67
+     ],
+     [
+      "2026-11-27",
+      104.01
+     ],
+     [
+      "2026-11-30",
+      104.39
+     ],
+     [
+      "2026-12-01",
+      104.72
+     ],
+     [
+      "2026-12-02",
+      104.84
+     ],
+     [
+      "2026-12-03",
+      105.04
+     ],
+     [
+      "2026-12-04",
+      104.9
+     ],
+     [
+      "2026-12-07",
+      104.64
+     ],
+     [
+      "2026-12-08",
+      104.74
+     ],
+     [
+      "2026-12-09",
+      104.65
+     ],
+     [
+      "2026-12-10",
+      105.67
+     ],
+     [
+      "2026-12-11",
+      105.51
+     ],
+     [
+      "2026-12-14",
+      105.92
+     ],
+     [
+      "2026-12-15",
+      105.72
+     ],
+     [
+      "2026-12-16",
+      106.62
+     ],
+     [
+      "2026-12-17",
+      106.05
+     ],
+     [
+      "2026-12-18",
+      106.29
+     ],
+     [
+      "2026-12-21",
+      106.16
+     ]
+    ]
+   }
+  ]
+ }
+}

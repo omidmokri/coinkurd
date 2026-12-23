@@ -1,0 +1,1622 @@
+{
+ "slug": "a0433-trader-behavior-after-consecutive-winning-and-losing-streaks",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T11:19:05+00:00",
+ "cat": "psychology",
+ "level": "advanced",
+ "markets": [
+  "BTC",
+  "SPX"
+ ],
+ "snapshot": [
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 48033.77,
+   "chg_1d": 6.63,
+   "chg_1w": 8.41,
+   "chg_1m": -21.6,
+   "chg_1y": -45.8,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  },
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 7349.16,
+   "chg_1d": 0.66,
+   "chg_1w": 5.22,
+   "chg_1m": 2.42,
+   "chg_1y": 8.48,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     6
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     8
+    ]
+   ],
+   [
+    [
+     11
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8
+    ],
+    [
+     6
+    ]
+   ],
+   [
+    [
+     11
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     6
+    ],
+    [
+     6
+    ],
+    [
+     8
+    ]
+   ],
+   [
+    [
+     11
+    ],
+    [
+     8
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    11
+   ],
+   [
+    7
+   ],
+   [
+    6
+   ],
+   [
+    8
+   ],
+   [
+    10
+   ]
+  ],
+  "mistakes": [
+   [
+    6
+   ],
+   [
+    9
+   ],
+   [
+    8
+   ],
+   [
+    11
+   ]
+  ],
+  "terms": [
+   [
+    6
+   ],
+   [
+    6
+   ],
+   [
+    8
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "1 - 0.55",
+      "result": "0.45",
+      "given": {
+       "hypothetical win rate": 0.55,
+       "hypothetical win rate (%)": 55
+      }
+     },
+     {
+      "expr": "0.45 × 0.45 × 0.45 × 0.45 × 0.45",
+      "result": "0.0185",
+      "given": {}
+     },
+     {
+      "expr": "0.0185 × 100",
+      "result": "1.85",
+      "given": {}
+     },
+     {
+      "expr": "200 × 0.55 × 0.45 × 0.45 × 0.45 × 0.45 × 0.45",
+      "result": "2.03",
+      "given": {
+       "hypothetical trades": 200
+      }
+     }
+    ],
+    [
+     {
+      "expr": "45 ÷ 58 × 100",
+      "result": "77.59",
+      "given": {}
+     },
+     {
+      "expr": "14 ÷ 8",
+      "result": "1.75",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "1 - 2 ÷ 100",
+      "result": "0.98",
+      "given": {}
+     },
+     {
+      "expr": "20000 × 0.98 × 0.98 × 0.98 × 0.98 × 0.98",
+      "result": "18078.42",
+      "given": {
+       "hypothetical account (USD)": 20000
+      }
+     },
+     {
+      "expr": "(20000 - 18078.42) ÷ 20000 × 100",
+      "result": "9.61",
+      "given": {}
+     },
+     {
+      "expr": "1 - 1 ÷ 100",
+      "result": "0.99",
+      "given": {}
+     },
+     {
+      "expr": "20000 × 0.99 × 0.99 × 0.99 × 0.99 × 0.99",
+      "result": "19019.80",
+      "given": {}
+     },
+     {
+      "expr": "(20000 - 19019.80) ÷ 20000 × 100",
+      "result": "4.90",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "(20000 ÷ 18078.42 - 1) × 100",
+      "result": "10.63",
+      "given": {
+       "hypothetical account (USD)": 20000
+      }
+     }
+    ],
+    [
+     {
+      "expr": "(0.55 × 0.45 ÷ 20) × × 0.5",
+      "result": "0.1112",
+      "given": {
+       "hypothetical trades after streak": 20,
+       "hypothetical base win rate": 0.55,
+       "square-root exponent": 0.5,
+       "hypothetical base win rate (%)": 55
+      }
+     },
+     {
+      "expr": "0.1112 × 100",
+      "result": "11.12",
+      "given": {}
+     },
+     {
+      "expr": "2 × 11.12",
+      "result": "22.24",
+      "given": {}
+     },
+     {
+      "expr": "70 - 55",
+      "result": "15",
+      "given": {
+       "hypothetical win rate after streak (%)": 70
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "تحلیل رفتار معامله‌گران پس از رشته‌های برد و باخت متوالی",
+   "dek": "درک کنید که رشته‌های برد و باخت متوالی تا چه حد از شانس محض ناشی می‌شوند و چگونه ریسک‌پذیری معامله‌گر را پس از خود تغییر می‌دهند؛ با محاسبهٔ احتمال رشتهٔ باخت، اثر بزرگ‌کردن حجم پس از برد و آزمون آماری عملکرد پس از رشته، روی دادهٔ امروز بازار.",
+   "sections": [
+    {
+     "h": "بستر موضوع: رشته‌های طولانی زیان و ترس در بازار کریپتو",
+     "t": [
+      "دارندگان بیت‌کوین به گزارش تحلیلگر زنجیره‌ای Maartunn، 45 روز پیاپی کوین‌های خود را با زیان فروخته‌اند؛ سومین رشتهٔ طولانی تاریخ شبکه، پس از رکورد 58 روزه در کف چرخهٔ 2015 و رشتهٔ 49 روزه پس از کف 2022.",
+      "شاخص ترس و طمع کریپتو در 9 دسامبر به 5 رسید و دست‌کم 27 روز پیاپی در محدودهٔ ترس شدید ماند؛ این شاخص از 4 تا 17 دسامبر هر روز زیر 10 بود، در حالی که طولانی‌ترین رشتهٔ تک‌رقمی پیشین 8 روز بود.",
+      "داده‌های سایت، بیت‌کوین را در 22 دسامبر 48033.77 دلار با تغییر یک‌روزهٔ 6.63 درصد و تغییر یک‌ماهه -21.6 درصد نشان می‌دهد؛ شاخص S&P 500 در 21 دسامبر با تغییر یک‌هفته‌ای 5.22 درصد در 7349.16 واحد بسته شد. معامله‌گری که در یک بازار رشتهٔ باخت و در بازار دیگر رشتهٔ برد را تجربه کرده، دقیقاً در معرض سوگیری‌های این مقاله است."
+     ]
+    },
+    {
+     "h": "مفهوم: رشته، شانس و ویرایش ذهنی نتایج قبلی",
+     "t": [
+      "رشته (Streak) دنباله‌ای از نتایج هم‌جهت است. حتی در فرایندی کاملاً مستقل، رشته‌های طولانی به‌طور طبیعی رخ می‌دهند؛ مسئله این است که ذهن آن‌ها را نشانهٔ تغییر مهارت یا تغییر بازار تفسیر می‌کند. دو خطای متقابل اینجا مطرح است: مغالطهٔ قمارباز (Gambler's Fallacy) که پس از چند باخت «نوبت برد» را انتظار دارد، و باور دست داغ (Hot Hand) که پس از چند برد ادامهٔ برد را مسلم می‌داند.",
+      "لایهٔ دوم، اثر نتیجهٔ قبلی بر ریسک‌پذیری است. Thaler و Johnson یک قاعدهٔ ویرایش ذهنی پیشنهاد کردند: پس از سود، «اثر پول خانه» (House Money) ریسک‌پذیری را بالا می‌برد و پس از زیان، گزینه‌هایی که شانس سربه‌سر شدن (Break-even) می‌دهند به‌طور ویژه جذاب می‌شوند؛ در حالی که نظریهٔ هنجاری فقط نتایج افزایشی را مهم می‌داند."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: از آزمایشگاه تا تالار معاملات آتی",
+     "t": [
+      "Liu و همکاران در Management Science (2010) با داده‌های بازار اختیار معاملهٔ شاخص بورس تایوان نشان دادند میان نتایج معاملات قبلی و ریسک‌پذیری بعدی رابطهٔ مثبت قوی وجود دارد: معامله‌گران پس از سود صبحگاهی، در معاملات بعدازظهر ریسکی بالاتر از میانگین می‌پذیرند و این الگو در هر سه نوع حساب بازارسازان دیده می‌شود.",
+      "Croson و Sundali در Journal of Risk and Uncertainty (2005) با فیلم‌های رفتار مشتریان کازینو، سوگیری‌های کوچک اما معنادار مغالطهٔ قمارباز و دست داغ را در محیط واقعی تأیید کردند. Gervais و Odean در Review of Financial Studies (2001) نشان دادند معامله‌گری که توانایی خود را از موفقیت‌ها و شکست‌ها می‌آموزد، سهم بیشتری از موفقیت را به خود نسبت می‌دهد و بیش‌اطمینان می‌شود؛ رشتهٔ برد سوخت همین فرایند است.",
+      "Miller و Sanjurjo در Econometrica (2018) نشان دادند معیار رایج سنجش وابستگی نتیجه به رشته‌های قبلی، در دنباله‌های کوتاه سوگیری قابل‌توجهی دارد که با طول رشته بزرگ‌تر می‌شود؛ پس از اصلاح آن، نتیجهٔ مطالعهٔ کلاسیک مغالطهٔ دست داغ برعکس شد. پیام عملی: ارزیابی «عملکرد پس از رشته» در ژورنال شخصی، بدون اصلاح آماری، گمراه‌کننده است."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: ممیزی رشته در ژورنال معاملاتی",
+     "t": [
+      "ابتدا انتظار آماری را بسازید: با نرخ برد واقعی خود، احتمال رشته‌های باخت را محاسبه کنید تا رشتهٔ عادی را با افت مهارت اشتباه نگیرید.",
+      "اندازهٔ ریسک هر معامله را پس از رشته‌های 3 بردی و 3 باختی جدا ثبت کنید؛ افزایش حجم پس از برد نشانهٔ اثر پول خانه و افزایش آن پس از باخت نشانهٔ اثر سربه‌سر شدن است.",
+      "نرخ برد پس از رشته را با فاصلهٔ اطمینان بسنجید، نه با عدد خام؛ نمونهٔ کوچک پس از رشته تقریباً همیشه پرنوسان است.",
+      "قاعدهٔ ثابت حجم را از پیش بنویسید تا تصمیم اندازه به نتیجهٔ معاملهٔ قبلی وابسته نباشد."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: احتمال رشته و هزینهٔ بزرگ‌کردن حجم",
+     "t": [
+      "گام 1، احتمال رشتهٔ باخت: با نرخ برد فرضی 55 درصد، احتمال باخت 0.45 است و احتمال پنج باخت پیاپی از یک نقطهٔ مشخص 0.0185، یعنی 1.85 درصد. در 200 معاملهٔ فرضی، انتظار حدود 2.03 رشتهٔ پنج‌باختی یا بلندتر وجود دارد؛ یعنی چنین رشته‌ای در یک سال پرمعامله کاملاً عادی است.",
+      "گام 2، مقایسه با بازار: رشتهٔ فعلی فروش زیان‌ده بیت‌کوین 45 روز است، یعنی 77.59 درصد رکورد 58 روزه؛ و رشتهٔ 14 روزهٔ شاخص ترس زیر 10، 1.75 برابر رکورد قبلی 8 روزه است. رشته‌های بازار هم، مانند رشته‌های حساب شخصی، به‌تنهایی پایان یا ادامهٔ روند را پیش‌بینی نمی‌کنند.",
+      "گام 3، هزینهٔ اثر پول خانه: حساب فرضی 20,000 دلاری را در نظر بگیرید. اگر معامله‌گر پس از رشتهٔ برد ریسک هر معامله را از 1 به 2 درصد برساند و سپس پنج باخت پیاپی رخ دهد، سرمایه به 18,078.42 دلار و افت به 9.61 درصد می‌رسد؛ با ریسک ثابت 1 درصد، سرمایه 19,019.80 دلار و افت 4.90 درصد می‌بود.",
+      "گام 4، فشار سربه‌سر شدن: برای جبران افت 9.61 درصدی، بازدهی 10.63 درصدی لازم است. همین فاصله است که پس از رشتهٔ باخت، گزینه‌های پرریسک با شانس سربه‌سر شدن را جذاب می‌کند.",
+      "گام 5، آزمون نرخ برد پس از رشته: اگر در 20 معاملهٔ فرضی پس از سه برد پیاپی، نرخ برد 70 درصد ثبت شده باشد، خطای معیار با نرخ پایهٔ 55 درصد حدود 0.1112، یعنی 11.12 واحد درصد است و بازهٔ تقریبی دو خطای معیار 22.24 واحد درصد می‌شود. اختلاف 15 واحدی از این بازه کوچک‌تر است؛ پس شاهدی بر «دست داغ» وجود ندارد."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "افزایش پله‌ای حجم پس از باخت برای جبران زیان، مسیر کلاسیک ورشکستگی قمارباز است: بازیکنی با سرمایهٔ محدود در بازی منصفانه در برابر حریفی با سرمایهٔ نامحدود سرانجام همه‌چیز را می‌بازد، و در بازی با امید ریاضی منفی وضع بدتر است.",
+      "نرخ برد، حجم و اندازهٔ حساب در این مثال فرضی‌اند. محاسبهٔ احتمال رشته فرض استقلال معاملات را دارد که در بازارهای روندی کامل برقرار نیست؛ با این حال نقطهٔ شروع درستی برای تشخیص رشتهٔ عادی از رشتهٔ غیرعادی است. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "احتمال رشته‌های باخت را با نرخ برد واقعی خود محاسبه و یادداشت کنید.",
+    "درصد ریسک هر معامله را پس از رشته‌های برد و باخت جداگانه ثبت کنید.",
+    "قاعدهٔ اندازهٔ ثابت را پیش از شروع دوره بنویسید و به نتیجهٔ قبلی گره نزنید.",
+    "نرخ برد پس از رشته را با فاصلهٔ اطمینان ارزیابی کنید.",
+    "پس از رشتهٔ برد، فرضیهٔ بیش‌اطمینانی را صریحاً بررسی کنید."
+   ],
+   "mistakes": [
+    "بزرگ‌کردن حجم پس از چند برد با این تصور که سود قبلی «پول بازار» است.",
+    "انتظار برد قطعی پس از چند باخت پیاپی.",
+    "نتیجه‌گیری از نرخ برد خام پس از رشته در نمونه‌ای کوچک.",
+    "تفسیر هر رشتهٔ باخت عادی به‌عنوان از دست رفتن مهارت یا لبهٔ معاملاتی."
+   ],
+   "terms": [
+    [
+     "House Money Effect",
+     "افزایش ریسک‌پذیری پس از سود، به‌دلیل اینکه سود قبلی در ذهن جدا از سرمایهٔ اصلی حساب می‌شود."
+    ],
+    [
+     "Break-even Effect",
+     "جذابیت ویژهٔ گزینه‌هایی که پس از زیان شانس بازگشت به نقطهٔ سربه‌سر را می‌دهند."
+    ],
+    [
+     "Streak Selection Bias",
+     "سوگیری معیار رایج سنجش وابستگی نتایج به رشته‌های قبلی در دنباله‌های کوتاه، که با طول رشته بزرگ‌تر می‌شود."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-22",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 48033.77 on 2026-12-22; change over 1 day: 6.63%; change over 1 week: 8.41%; change over 1 month: -21.6%; change over 1 year: -45.8%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7349.16 on 2026-12-21; change over 1 day: 0.66%; change over 1 week: 5.22%; change over 1 month: 2.42%; change over 1 year: 8.48%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin sold at a loss for 45 straight days, third-longest streak on record",
+   "url": "https://cryptobriefing.com/bitcoin-sold-at-loss-45-consecutive-days/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-21",
+   "excerpt": "Bitcoin holders have now sold coins at a loss for 45 consecutive days, according to on-chain analyst Maartunn. That makes it the third-longest such streak in the network's history. The record is 58 days, set around the 2015 cycle low. Second place goes to a 49-day run that followed the 2022 bottom.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Fear and Greed Index Stays Below 10 for 14 Days as Bitcoin Rebounds 4%",
+   "url": "https://financefeeds.com/fear-and-greed-index-stays-below-10-for-14-days-as-bitcoin-rebounds-4/",
+   "publisher": "FinanceFeeds",
+   "date": "2026-12-17",
+   "excerpt": "The index has recorded a reading below 10 every day from December 4 through December 17 ... identifies the previous longest single-digit streak as eight days, from June 14 through June 21, 2022. ... At approximately 12:20 UTC, Bitcoin traded at $45,702, up 4.0% over the preceding 24 hours. ... The funds recorded approximately $281.6 million in net outflows on Wednesday, December 16 ... Bitcoin ETF withdrawals have exceeded $1 billion over the latest five trading sessions ... Bitcoin closed June 21 near $20,723. ... By July 21, however, Bitcoin had recovered to approximately $23,165. ... On September 21, 2022, Bitcoin closed near $18,547",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Crypto Fear & Greed Index drops to 5, extending its extreme fear streak",
+   "url": "https://cryptobriefing.com/crypto-fear-greed-index-extreme-fear-5/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-09",
+   "excerpt": "The Crypto Fear & Greed Index printed a reading of 5 on December 9, 2026, inside its \"Extreme Fear\" zone. The index runs from 0 to 100, and 5 is very close to the floor. One day earlier it read 7. A week before that, on December 2, it was at 12. A month ago it was between 29 and 32. The index has now stayed in Extreme Fear for at least 27 days in a row ... Alternative.me has maintained the index since 2018.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "paper",
+   "title": "Gambling with the House Money and Trying to Break Even: The Effects of Prior Outcomes on Risky Choice",
+   "url": "https://ideas.repec.org/a/inm/ormnsc/v36y1990i6p643-660.html",
+   "publisher": "INFORMS (RePEc listing)",
+   "date": "1990-06-01",
+   "excerpt": "How is risk-taking affected by prior gains and losses? While normative theory implores decision makers to only consider incremental outcomes, real decision makers are influenced by prior outcomes. We propose an editing rule to describe how decision makers frame such problems. ... house money effect ... break-even effects ... outcomes which offer a chance to break even are especially attractive.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Prior Consequences and Subsequent Risk Taking: New Field Evidence from the Taiwan Futures Exchange",
+   "url": "https://econpapers.repec.org/RePEc:inm:ormnsc:v:56:y:2010:i:4:p:606-620",
+   "publisher": "INFORMS",
+   "date": "2010",
+   "excerpt": "We use a data set from market participants in the Taiwan Stock Exchange Capitalization Weighted Stock Index options markets to demonstrate a strong positive relationship between prior trading outcomes and subsequent risk taking. In particular, investors in this market take above-average risks in afternoon trading after morning gains. The phenomenon is prevalent in all three types of market makers' accounts and across different types of market participants. Our findings are consistent with the argument that prior outcomes affect subsequent risk taking through a relationship that is sensitive to the model parameters (i.e., expected return, trading period, and curvature of the value function), because prospect theory can predict both increased and decreased levels of subsequent risk taking.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Surprised by the Hot Hand Fallacy? A Truth in the Law of Small Numbers",
+   "url": "https://doi.org/10.3982/ECTA14943",
+   "publisher": "The Econometric Society",
+   "date": "2018-11-01",
+   "excerpt": "We prove that a subtle but substantial bias exists in a common measure of the conditional dependence of present outcomes on streaks of past outcomes in sequential data. The magnitude of this streak selection bias generally decreases as the sequence gets longer, but increases in streak length, and remains substantial for a range of sequence lengths often used in empirical work. We observe that the canonical study in the influential hot hand fallacy literature, along with replications, are vulnerable to the bias. Upon correcting for the bias, we find that the longstanding conclusions of the canonical study are reversed.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "The Gambler's Fallacy and the Hot Hand: Empirical Data from Casinos",
+   "url": "https://econpapers.repec.org/RePEc:kap:jrisku:v:30:y:2005:i:3:p:195-209",
+   "publisher": "Springer (Journal of Risk and Uncertainty), DOI 10.1007/s11166-005-1153-2",
+   "date": "2005",
+   "excerpt": "[Abstract, as summarized on the page: the study uses videotapes of casino patrons to examine the gambler's fallacy and the hot hand in a naturalistic setting.] \"We find small but significant biases in our population, consistent with those observed in the lab.\"",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Learning to be Overconfident",
+   "url": "https://econpapers.repec.org/RePEc:oup:rfinst:v:14:y:2001:i:1:p:1-27",
+   "publisher": "Oxford University Press",
+   "date": "2001-01-01",
+   "excerpt": "A trader in our model initially does not know his own ability. [Abstract summary as read on the page: in a multiperiod market model traders learn their ability from successes and failures; because they take too much credit for successes they become overconfident; overconfidence is greatest early in a career and declines as experience gives a more accurate self-assessment.]",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "ref",
+   "title": "Gambler's ruin — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Gambler%27s_ruin",
+   "publisher": "Wikipedia",
+   "date": "2026-09-04",
+   "excerpt": "a persistent gambler with finite wealth, playing a fair game ... will eventually and inevitably go broke against an opponent with infinite wealth ... The eventual fate of a player at a game with negative expected value cannot be better than the player at a fair game, so they will go broke as well.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  }
+ ],
+ "words": 1097,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 433,
+ "queue_by": "omid",
+ "publish_at": "2027-02-19T00:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "BTC",
+    "name": "Bitcoin",
+    "unit": "USDT",
+    "source": "Binance BTCUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/BTC_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      69334.79
+     ],
+     [
+      "2026-08-20",
+      73025.15
+     ],
+     [
+      "2026-08-21",
+      78338.03
+     ],
+     [
+      "2026-08-22",
+      77074.93
+     ],
+     [
+      "2026-08-23",
+      77734.0
+     ],
+     [
+      "2026-08-24",
+      78992.75
+     ],
+     [
+      "2026-08-25",
+      78539.14
+     ],
+     [
+      "2026-08-26",
+      79023.75
+     ],
+     [
+      "2026-08-27",
+      80249.58
+     ],
+     [
+      "2026-08-28",
+      77845.87
+     ],
+     [
+      "2026-08-29",
+      78230.0
+     ],
+     [
+      "2026-08-30",
+      77682.0
+     ],
+     [
+      "2026-08-31",
+      78581.29
+     ],
+     [
+      "2026-09-01",
+      77439.0
+     ],
+     [
+      "2026-09-02",
+      77340.01
+     ],
+     [
+      "2026-09-03",
+      81270.37
+     ],
+     [
+      "2026-09-04",
+      79660.77
+     ],
+     [
+      "2026-09-05",
+      79831.75
+     ],
+     [
+      "2026-09-06",
+      80341.83
+     ],
+     [
+      "2026-09-07",
+      79112.01
+     ],
+     [
+      "2026-09-08",
+      78455.8
+     ],
+     [
+      "2026-09-09",
+      78306.43
+     ],
+     [
+      "2026-09-10",
+      76568.72
+     ],
+     [
+      "2026-09-11",
+      77225.7
+     ],
+     [
+      "2026-09-12",
+      77278.73
+     ],
+     [
+      "2026-09-13",
+      76842.01
+     ],
+     [
+      "2026-09-14",
+      78189.21
+     ],
+     [
+      "2026-09-15",
+      75644.48
+     ],
+     [
+      "2026-09-16",
+      76206.01
+     ],
+     [
+      "2026-09-17",
+      76417.01
+     ],
+     [
+      "2026-09-18",
+      80883.87
+     ],
+     [
+      "2026-09-19",
+      81249.99
+     ],
+     [
+      "2026-09-20",
+      81178.0
+     ],
+     [
+      "2026-09-21",
+      86620.0
+     ],
+     [
+      "2026-09-22",
+      86208.56
+     ],
+     [
+      "2026-09-23",
+      84397.6
+     ],
+     [
+      "2026-09-24",
+      84410.24
+     ],
+     [
+      "2026-09-25",
+      84099.99
+     ],
+     [
+      "2026-09-26",
+      84433.1
+     ],
+     [
+      "2026-09-27",
+      84472.0
+     ],
+     [
+      "2026-09-28",
+      83500.01
+     ],
+     [
+      "2026-09-29",
+      83663.66
+     ],
+     [
+      "2026-09-30",
+      83623.6
+     ],
+     [
+      "2026-10-01",
+      84880.05
+     ],
+     [
+      "2026-10-02",
+      84518.01
+     ],
+     [
+      "2026-10-03",
+      84753.56
+     ],
+     [
+      "2026-10-04",
+      86530.0
+     ],
+     [
+      "2026-10-05",
+      85766.87
+     ],
+     [
+      "2026-10-06",
+      85549.93
+     ],
+     [
+      "2026-10-07",
+      83321.81
+     ],
+     [
+      "2026-10-08",
+      81754.45
+     ],
+     [
+      "2026-10-09",
+      82635.55
+     ],
+     [
+      "2026-10-10",
+      82988.36
+     ],
+     [
+      "2026-10-11",
+      83773.12
+     ],
+     [
+      "2026-10-12",
+      81850.0
+     ],
+     [
+      "2026-10-13",
+      83169.0
+     ],
+     [
+      "2026-10-14",
+      81682.01
+     ],
+     [
+      "2026-10-15",
+      82245.93
+     ],
+     [
+      "2026-10-16",
+      81615.64
+     ],
+     [
+      "2026-10-17",
+      81491.04
+     ],
+     [
+      "2026-10-18",
+      82116.0
+     ],
+     [
+      "2026-10-19",
+      81938.4
+     ],
+     [
+      "2026-10-20",
+      83028.15
+     ],
+     [
+      "2026-10-21",
+      84093.42
+     ],
+     [
+      "2026-10-22",
+      81416.09
+     ],
+     [
+      "2026-10-23",
+      81189.43
+     ],
+     [
+      "2026-10-24",
+      80888.16
+     ],
+     [
+      "2026-10-25",
+      80154.09
+     ],
+     [
+      "2026-10-26",
+      80150.56
+     ],
+     [
+      "2026-10-27",
+      80909.77
+     ],
+     [
+      "2026-10-28",
+      81343.5
+     ],
+     [
+      "2026-10-29",
+      77991.89
+     ],
+     [
+      "2026-10-30",
+      77368.77
+     ],
+     [
+      "2026-10-31",
+      77582.02
+     ],
+     [
+      "2026-11-01",
+      78354.0
+     ],
+     [
+      "2026-11-02",
+      76816.0
+     ],
+     [
+      "2026-11-03",
+      77453.86
+     ],
+     [
+      "2026-11-04",
+      80504.01
+     ],
+     [
+      "2026-11-05",
+      76088.01
+     ],
+     [
+      "2026-11-06",
+      75844.0
+     ],
+     [
+      "2026-11-07",
+      75867.59
+     ],
+     [
+      "2026-11-08",
+      74851.44
+     ],
+     [
+      "2026-11-09",
+      75368.41
+     ],
+     [
+      "2026-11-10",
+      73796.06
+     ],
+     [
+      "2026-11-11",
+      74015.19
+     ],
+     [
+      "2026-11-12",
+      71460.0
+     ],
+     [
+      "2026-11-13",
+      68314.0
+     ],
+     [
+      "2026-11-14",
+      64150.0
+     ],
+     [
+      "2026-11-15",
+      65351.05
+     ],
+     [
+      "2026-11-16",
+      64882.87
+     ],
+     [
+      "2026-11-17",
+      64947.35
+     ],
+     [
+      "2026-11-18",
+      63068.22
+     ],
+     [
+      "2026-11-19",
+      61986.73
+     ],
+     [
+      "2026-11-20",
+      58951.51
+     ],
+     [
+      "2026-11-21",
+      60215.77
+     ],
+     [
+      "2026-11-22",
+      61271.08
+     ],
+     [
+      "2026-11-23",
+      61270.93
+     ],
+     [
+      "2026-11-24",
+      59832.0
+     ],
+     [
+      "2026-11-25",
+      60458.01
+     ],
+     [
+      "2026-11-26",
+      60577.18
+     ],
+     [
+      "2026-11-27",
+      59923.1
+     ],
+     [
+      "2026-11-28",
+      59373.34
+     ],
+     [
+      "2026-11-29",
+      60013.02
+     ],
+     [
+      "2026-11-30",
+      59612.76
+     ],
+     [
+      "2026-12-01",
+      59696.32
+     ],
+     [
+      "2026-12-02",
+      58934.83
+     ],
+     [
+      "2026-12-03",
+      52853.16
+     ],
+     [
+      "2026-12-04",
+      45500.0
+     ],
+     [
+      "2026-12-05",
+      43078.71
+     ],
+     [
+      "2026-12-06",
+      46428.74
+     ],
+     [
+      "2026-12-07",
+      47428.06
+     ],
+     [
+      "2026-12-08",
+      47328.08
+     ],
+     [
+      "2026-12-09",
+      50433.05
+     ],
+     [
+      "2026-12-10",
+      46920.25
+     ],
+     [
+      "2026-12-11",
+      46962.88
+     ],
+     [
+      "2026-12-12",
+      47625.38
+     ],
+     [
+      "2026-12-13",
+      47601.21
+     ],
+     [
+      "2026-12-14",
+      45740.22
+     ],
+     [
+      "2026-12-15",
+      44306.35
+     ],
+     [
+      "2026-12-16",
+      44038.03
+     ],
+     [
+      "2026-12-17",
+      44843.37
+     ],
+     [
+      "2026-12-18",
+      45741.63
+     ],
+     [
+      "2026-12-19",
+      47076.66
+     ],
+     [
+      "2026-12-20",
+      46442.97
+     ],
+     [
+      "2026-12-21",
+      45047.52
+     ],
+     [
+      "2026-12-22",
+      48033.77
+     ]
+    ]
+   },
+   {
+    "id": "SPX",
+    "name": "S&P 500",
+    "unit": "pts",
+    "source": "S&P 500 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+    "pts": [
+     [
+      "2026-06-24",
+      7358.22
+     ],
+     [
+      "2026-06-25",
+      7357.49
+     ],
+     [
+      "2026-06-26",
+      7354.02
+     ],
+     [
+      "2026-06-29",
+      7440.43
+     ],
+     [
+      "2026-06-30",
+      7499.36
+     ],
+     [
+      "2026-07-01",
+      7483.23
+     ],
+     [
+      "2026-07-02",
+      7483.24
+     ],
+     [
+      "2026-07-06",
+      7537.43
+     ],
+     [
+      "2026-07-07",
+      7503.85
+     ],
+     [
+      "2026-07-08",
+      7482.71
+     ],
+     [
+      "2026-07-09",
+      7543.64
+     ],
+     [
+      "2026-07-10",
+      7575.39
+     ],
+     [
+      "2026-07-13",
+      7515.34
+     ],
+     [
+      "2026-07-14",
+      7543.59
+     ],
+     [
+      "2026-07-15",
+      7572.4
+     ],
+     [
+      "2026-07-16",
+      7533.77
+     ],
+     [
+      "2026-07-17",
+      7457.69
+     ],
+     [
+      "2026-07-20",
+      7443.28
+     ],
+     [
+      "2026-07-21",
+      7509.2
+     ],
+     [
+      "2026-07-22",
+      7498.96
+     ],
+     [
+      "2026-07-23",
+      7408.3
+     ],
+     [
+      "2026-07-24",
+      7411.98
+     ],
+     [
+      "2026-07-27",
+      7413.18
+     ],
+     [
+      "2026-07-28",
+      7428.78
+     ],
+     [
+      "2026-07-29",
+      7316.15
+     ],
+     [
+      "2026-07-30",
+      7437.63
+     ],
+     [
+      "2026-07-31",
+      7489.72
+     ],
+     [
+      "2026-08-03",
+      7600.5
+     ],
+     [
+      "2026-08-04",
+      7736.52
+     ],
+     [
+      "2026-08-05",
+      7723.55
+     ],
+     [
+      "2026-08-06",
+      7709.96
+     ],
+     [
+      "2026-08-07",
+      7757.64
+     ],
+     [
+      "2026-08-10",
+      7753.11
+     ],
+     [
+      "2026-08-11",
+      7728.2
+     ],
+     [
+      "2026-08-12",
+      7748.5
+     ],
+     [
+      "2026-08-13",
+      7798.99
+     ],
+     [
+      "2026-08-14",
+      7785.76
+     ],
+     [
+      "2026-08-17",
+      7745.06
+     ],
+     [
+      "2026-08-18",
+      7691.76
+     ],
+     [
+      "2026-08-19",
+      7707.98
+     ],
+     [
+      "2026-08-20",
+      7641.16
+     ],
+     [
+      "2026-08-21",
+      7674.37
+     ],
+     [
+      "2026-08-24",
+      7652.86
+     ],
+     [
+      "2026-08-25",
+      7677.28
+     ],
+     [
+      "2026-08-26",
+      7675.7
+     ],
+     [
+      "2026-08-27",
+      7730.99
+     ],
+     [
+      "2026-08-28",
+      7711.76
+     ],
+     [
+      "2026-08-31",
+      7686.14
+     ],
+     [
+      "2026-09-01",
+      7631.47
+     ],
+     [
+      "2026-09-02",
+      7666.6
+     ],
+     [
+      "2026-09-03",
+      7747.71
+     ],
+     [
+      "2026-09-04",
+      7718.6
+     ],
+     [
+      "2026-09-08",
+      7673.52
+     ],
+     [
+      "2026-09-09",
+      7636.36
+     ],
+     [
+      "2026-09-10",
+      7591.7
+     ],
+     [
+      "2026-09-11",
+      7656.98
+     ],
+     [
+      "2026-09-14",
+      7619.98
+     ],
+     [
+      "2026-09-15",
+      7585.73
+     ],
+     [
+      "2026-09-16",
+      7551.81
+     ],
+     [
+      "2026-09-17",
+      7637.76
+     ],
+     [
+      "2026-09-18",
+      7650.5
+     ],
+     [
+      "2026-09-21",
+      7764.7
+     ],
+     [
+      "2026-09-22",
+      7764.64
+     ],
+     [
+      "2026-09-23",
+      7706.03
+     ],
+     [
+      "2026-09-24",
+      7704.13
+     ],
+     [
+      "2026-09-25",
+      7743.41
+     ],
+     [
+      "2026-09-28",
+      7683.69
+     ],
+     [
+      "2026-09-29",
+      7670.84
+     ],
+     [
+      "2026-09-30",
+      7651.54
+     ],
+     [
+      "2026-10-01",
+      7666.45
+     ],
+     [
+      "2026-10-02",
+      7722.72
+     ],
+     [
+      "2026-10-05",
+      7773.95
+     ],
+     [
+      "2026-10-06",
+      7818.93
+     ],
+     [
+      "2026-10-07",
+      7801.77
+     ],
+     [
+      "2026-10-08",
+      7765.36
+     ],
+     [
+      "2026-10-09",
+      7811.54
+     ],
+     [
+      "2026-10-12",
+      7807.24
+     ],
+     [
+      "2026-10-13",
+      7805.45
+     ],
+     [
+      "2026-10-14",
+      7718.94
+     ],
+     [
+      "2026-10-15",
+      7744.06
+     ],
+     [
+      "2026-10-16",
+      7659.44
+     ],
+     [
+      "2026-10-19",
+      7690.73
+     ],
+     [
+      "2026-10-20",
+      7712.57
+     ],
+     [
+      "2026-10-21",
+      7757.17
+     ],
+     [
+      "2026-10-22",
+      7663.43
+     ],
+     [
+      "2026-10-23",
+      7623.68
+     ],
+     [
+      "2026-10-26",
+      7676.77
+     ],
+     [
+      "2026-10-27",
+      7722.6
+     ],
+     [
+      "2026-10-28",
+      7743.98
+     ],
+     [
+      "2026-10-29",
+      7720.39
+     ],
+     [
+      "2026-10-30",
+      7580.07
+     ],
+     [
+      "2026-11-02",
+      7541.4
+     ],
+     [
+      "2026-11-03",
+      7568.92
+     ],
+     [
+      "2026-11-04",
+      7688.62
+     ],
+     [
+      "2026-11-05",
+      7353.73
+     ],
+     [
+      "2026-11-06",
+      7376.86
+     ],
+     [
+      "2026-11-09",
+      7549.94
+     ],
+     [
+      "2026-11-10",
+      7520.93
+     ],
+     [
+      "2026-11-11",
+      7619.38
+     ],
+     [
+      "2026-11-12",
+      7592.4
+     ],
+     [
+      "2026-11-13",
+      7561.67
+     ],
+     [
+      "2026-11-16",
+      7416.59
+     ],
+     [
+      "2026-11-17",
+      7340.53
+     ],
+     [
+      "2026-11-18",
+      7323.63
+     ],
+     [
+      "2026-11-19",
+      7175.83
+     ],
+     [
+      "2026-11-20",
+      6910.39
+     ],
+     [
+      "2026-11-23",
+      7237.17
+     ],
+     [
+      "2026-11-24",
+      7201.09
+     ],
+     [
+      "2026-11-25",
+      7182.78
+     ],
+     [
+      "2026-11-27",
+      7297.49
+     ],
+     [
+      "2026-11-30",
+      7344.73
+     ],
+     [
+      "2026-12-01",
+      7404.2
+     ],
+     [
+      "2026-12-02",
+      7401.26
+     ],
+     [
+      "2026-12-03",
+      7405.98
+     ],
+     [
+      "2026-12-04",
+      7297.07
+     ],
+     [
+      "2026-12-07",
+      7222.54
+     ],
+     [
+      "2026-12-08",
+      7257.08
+     ],
+     [
+      "2026-12-09",
+      7258.07
+     ],
+     [
+      "2026-12-10",
+      7046.57
+     ],
+     [
+      "2026-12-11",
+      7066.17
+     ],
+     [
+      "2026-12-14",
+      6984.58
+     ],
+     [
+      "2026-12-15",
+      6893.46
+     ],
+     [
+      "2026-12-16",
+      6974.08
+     ],
+     [
+      "2026-12-17",
+      7196.6
+     ],
+     [
+      "2026-12-18",
+      7301.33
+     ],
+     [
+      "2026-12-21",
+      7349.16
+     ]
+    ]
+   }
+  ]
+ }
+}

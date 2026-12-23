@@ -1,0 +1,1598 @@
+{
+ "slug": "a0986-spent-output-profit-ratio-sopr-and-short-term-holder-behaviour-a",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T11:20:28+00:00",
+ "cat": "crypto",
+ "level": "advanced",
+ "markets": [
+  "BTC",
+  "ETH"
+ ],
+ "snapshot": [
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 48033.77,
+   "chg_1d": 6.63,
+   "chg_1w": 8.41,
+   "chg_1m": -21.6,
+   "chg_1y": -45.8,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  },
+  {
+   "id": "ETH",
+   "name": "Ethereum",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 1546.79,
+   "chg_1d": 3.99,
+   "chg_1w": 11.99,
+   "chg_1m": -10.3,
+   "chg_1y": -48.6,
+   "source": "Binance ETHUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/ETH_USDT"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   [
+    [
+     8
+    ],
+    [
+     8
+    ],
+    [
+     3
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     10
+    ],
+    [
+     11
+    ],
+    [
+     12
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     4
+    ],
+    [
+     6
+    ],
+    []
+   ],
+   [
+    [
+     1
+    ],
+    [
+     3
+    ],
+    [
+     7,
+     3,
+     1
+    ],
+    [
+     4,
+     6
+    ]
+   ],
+   [
+    [],
+    [
+     6
+    ],
+    [
+     8
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [],
+   [
+    8
+   ],
+   [],
+   [
+    9
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "48033.77 ÷ 60000",
+      "result": "0.80",
+      "given": {
+       "قیمت فرضی ایجاد خروجی (دلار)": 60000
+      }
+     },
+     {
+      "expr": "(1 - 0.80) × 100",
+      "result": "20",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "339.1 - 259.5",
+      "result": "79.6",
+      "given": {}
+     },
+     {
+      "expr": "(339.1 - 259.5) ÷ 339.1 × 100",
+      "result": "23.47",
+      "given": {}
+     },
+     {
+      "expr": "259.5 ÷ 339.1",
+      "result": "0.765",
+      "given": {}
+     },
+     {
+      "expr": "(339.1 ÷ 259.5 - 1) × 100",
+      "result": "30.67",
+      "given": {}
+     },
+     {
+      "expr": "5.21 + 4.76 + 4.50",
+      "result": "14.47",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "44700 × 339.1 ÷ 259.5",
+      "result": "58411.4",
+      "given": {}
+     },
+     {
+      "expr": "(58411.4 - 48033.77) ÷ 48033.77 × 100",
+      "result": "21.60",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "45 ÷ 58 × 100",
+      "result": "77.59",
+      "given": {}
+     },
+     {
+      "expr": "425 - 406",
+      "result": "19",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "سود‌وزیان خرج‌شده (SOPR) و رفتار دارندگان کوتاه‌مدت در کف‌های بازار",
+   "dek": "بیاموزید که نسبت سود خرج‌شده (SOPR) و نسخهٔ دارندگان کوتاه‌مدت آن چگونه سود و زیان تحقق‌یافته را روی زنجیره اندازه می‌گیرند، چرا موج‌های زیان‌فروشی تازه‌واردان در کف‌های بازار برجسته می‌شوند و داده‌های دسامبر 2026 دربارهٔ وضعیت این گروه چه می‌گویند.",
+   "sections": [
+    {
+     "h": "بستر موضوع: سه موج زیان‌فروشی دارندگان کوتاه‌مدت در دسامبر",
+     "t": [
+      "دارندگان کوتاه‌مدت بیت‌کوین میان 5 تا 17 دسامبر 2026 سه موج بزرگ زیان تحقق‌یافته ثبت کردند: 5.21 میلیارد دلار در 5 دسامبر، 4.76 میلیارد در 11 دسامبر و 4.50 میلیارد در 17 دسامبر؛ مجموع زیان خالص تحقق‌یافته در این سه روز 14.48 میلیارد دلار بود. هم‌زمان ارزش تحقق‌یافتهٔ این گروه 339.1 میلیارد دلار و ارزش بازارش 259.5 میلیارد دلار برآورد شد.",
+      "بر پایهٔ گزارشی دیگر، دارندگان پیش‌تر در یک روز 4 میلیارد و روز بعد 5 میلیارد دلار زیان تحقق دادند که رکورد تک‌روزه بود و قیمت تا حدود 40800 دلار پایین رفت. داده‌های زنجیره‌ای همچنین نشان می‌دهد بیت‌کوین 45 روز پیاپی با زیان فروخته شده است؛ سومین رشتهٔ طولانی تاریخ پس از رکورد 58 روزه در چرخهٔ 2015 و رشتهٔ 49 روزهٔ پس از کف 2022.",
+      "بیت‌کوین در 22 دسامبر در 48033.77 دلار بسته شد، با رشد هفتگی 8.41 درصد ولی تغییر یک‌سالهٔ ‎-45.8 درصد؛ اتریوم نیز در 1546.79 دلار بسته شد. پرسش آموزشی این است که SOPR در چنین فازی دقیقاً چه چیزی را اندازه می‌گیرد."
+     ]
+    },
+    {
+     "h": "مفهوم: نسبت ارزش هنگام خرج به ارزش هنگام ایجاد",
+     "t": [
+      "SOPR برای هر خروجی خرج‌شده (UTXO)، ارزش دلاری آن در لحظهٔ خرج شدن را بر ارزش دلاری همان خروجی در لحظهٔ ایجاد تقسیم می‌کند و نتیجه را روی همهٔ خروجی‌های خرج‌شدهٔ یک دوره تجمیع می‌کند. عدد بزرگ‌تر از 1 یعنی کوین‌های جابه‌جاشده به‌طور میانگین با سود خرج شده‌اند و عدد کمتر از 1 یعنی با زیان.",
+      "STH-SOPR نسخه‌ای از همین شاخص است که فقط خروجی‌های جوان‌تر از 155 روز را در نظر می‌گیرد؛ یعنی رفتار تازه‌واردانی را نشان می‌دهد که حساس‌ترین گروه به نوسان قیمت‌اند و احتمال خرج شدن کوین‌هایشان بیشتر است.",
+      "مفهوم مکمل، ارزش تحقق‌یافتهٔ گروه (Realized Cap) است که هر کوین را با قیمت آخرین جابه‌جایی‌اش ارزش‌گذاری می‌کند. نسبت ارزش بازار به ارزش تحقق‌یافتهٔ دارندگان کوتاه‌مدت، تصویری از سود یا زیان تحقق‌نیافتهٔ همین گروه می‌دهد و SOPR نشان می‌دهد چه مقدار از آن واقعاً تحقق پیدا کرده است."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: اکراه از تحقق زیان و لحظهٔ تسلیم",
+     "t": [
+      "Odean (1998) با بررسی سوابق 10000 حساب در یک کارگزاری نشان داد سرمایه‌گذاران به‌طور معناداری سودها را زودتر از زیان‌ها تحقق می‌دهند (اثر تمایلی) و این رفتار با عملکرد بعدی پرتفوی توجیه نمی‌شود. از این منظر، SOPR پایین‌تر از 1 به معنای غلبه بر یک اکراه رفتاری قوی است.",
+      "Imas (2016) نشان داد پس از زیانِ تحقق‌یافته افراد از ریسک دوری می‌کنند، اما اگر همان زیان تحقق نیابد و کاغذی بماند، ریسک بیشتری می‌پذیرند. بنابراین موج زیان‌فروشی فقط یک رقم زنجیره‌ای نیست؛ وضعیت روانی و ریسک‌پذیری گروه فروشنده را هم تغییر می‌دهد.",
+      "Frazzini (2006) نشان داد سهامی که دارندگانشان زیان تحقق‌نیافتهٔ بزرگ دارند، فقط به اخبار منفی کم‌واکنشی نشان می‌دهند. ترجمهٔ این یافته به زنجیره، فرضیه‌ای آزمون‌پذیر است: تا وقتی دارندگان کوتاه‌مدت زیر قیمت تمام‌شده‌اند، اخبار منفی ممکن است آهسته‌تر در قیمت جذب شود.",
+      "Kogan و همکاران با داده‌های 200000 معامله‌گر خرد eToro نشان دادند همین افراد در سهام و طلا رفتار خلاف‌روند دارند ولی در رمزارزها از راهبردی شبیه مومنتوم پیروی می‌کنند؛ یعنی الگوهای رفتاری بازار سهام را نمی‌توان بی‌آزمون به کریپتو تعمیم داد."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: خواندن STH-SOPR در فاز کف‌سازی",
+     "t": [
+      "وضعیت گروه را بسنجید: نسبت ارزش بازار به ارزش تحقق‌یافتهٔ دارندگان کوتاه‌مدت نشان می‌دهد این گروه به‌طور میانگین چقدر زیر قیمت تمام‌شده است.",
+      "شدت تحقق را بسنجید: STH-SOPR پایین‌تر از 1 همراه با رقم بزرگ زیان تحقق‌یافته، نشانهٔ تسلیم تازه‌واردان است، نه لزوماً پایان روند.",
+      "تداوم را بسنجید: طول رشته‌های زیان‌فروشی را با رشته‌های تاریخی مقایسه کنید، اما به یاد داشته باشید که نمونهٔ تاریخی فقط چند چرخه است.",
+      "زمان را بسنجید: فاصلهٔ سقف تا کف در چرخه‌های پیشین 363 تا 406 روز بوده و کف اخیر 425 روز پس از سقف آمده است؛ چرخه‌ها کلیشه‌ای تکرار نمی‌شوند.",
+      "همگرایی بخواهید: SOPR را با قیمت، نقدشوندگی و جریان صندوق‌ها ترکیب کنید و هیچ‌گاه آن را به‌تنهایی مبنای تصمیم قرار ندهید."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: قیمت تمام‌شدهٔ ضمنی دارندگان کوتاه‌مدت",
+     "t": [
+      "SOPR یک خروجی فرضی: کوینی که در قیمت فرضی 60000 دلار ایجاد شده و در قیمت امروز 48033.77 دلار خرج شود، SOPR برابر 0.80 دارد؛ یعنی فروشنده حدود 20 درصد زیر قیمت ورود خارج شده است.",
+      "وضعیت گروه: زیان تحقق‌نیافتهٔ دارندگان کوتاه‌مدت 79.6 میلیارد دلار یا 23.47 درصد ارزش تحقق‌یافته است و نسبت ارزش بازار به ارزش تحقق‌یافته 0.765 است. این گروه برای بازگشت به نقطهٔ سربه‌سر به رشد 30.67 درصدی نیاز داشت. جمع سه موج زیان 14.47 میلیارد دلار است که با رقم گزارش‌شدهٔ 14.48 فقط در گرد کردن تفاوت دارد.",
+      "قیمت تمام‌شدهٔ ضمنی: اگر قیمت حدود 44700 دلار در 18 دسامبر را بر نسبت 0.765 تقسیم کنیم، میانگین قیمت تمام‌شدهٔ ضمنی دارندگان کوتاه‌مدت حدود 58411.4 دلار به دست می‌آید که 21.60 درصد بالاتر از بستهٔ 48033.77 دلاری 22 دسامبر است؛ با این فرض ساده‌کننده که ترکیب این گروه در چند روز تغییر محسوسی نکرده باشد.",
+      "تداوم و زمان: رشتهٔ 45 روزه 77.59 درصد طول رکورد 58 روزه است و کف اخیر 19 روز دیرتر از طولانی‌ترین فاصلهٔ سقف تا کف در چرخه‌های پیشین آمده است."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "SOPR جابه‌جایی‌های داخلی صرافی‌ها و انتقال میان کیف‌پول‌های یک مالک را هم ممکن است به‌عنوان «خرج» ثبت کند؛ ارقام ارائه‌دهندگان مختلف، بسته به روش حذف این جابه‌جایی‌ها، با هم تفاوت دارند.",
+      "پیوند میان تسلیم تازه‌واردان و کف قیمت یک الگوی تاریخی محدود است، نه قانون؛ کف اخیر خود 425 روز پس از سقف آمد، در حالی که چرخه‌های پیشین بین 363 تا 406 روز بودند.",
+      "قیمت تمام‌شدهٔ ضمنی بالا یک برآورد است و با ورود و خروج کوین‌ها از گروه 155 روزه دائماً تغییر می‌کند. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "تعریف گروه دارندگان کوتاه‌مدت و آستانهٔ سنی آن را نزد ارائه‌دهندهٔ داده بررسی کرده‌ام.",
+    "SOPR را همراه با رقم دلاری زیان تحقق‌یافته خوانده‌ام، نه به‌تنهایی.",
+    "نسبت ارزش بازار به ارزش تحقق‌یافتهٔ گروه را محاسبه کرده‌ام.",
+    "طول رشته‌های زیان‌فروشی را با سوابق تاریخی و محدودیت نمونه مقایسه کرده‌ام.",
+    "شاخص زنجیره‌ای را با قیمت، نقدشوندگی و جریان صندوق‌ها تطبیق داده‌ام."
+   ],
+   "mistakes": [
+    "برابر دانستن SOPR کمتر از 1 با کف قطعی قیمت.",
+    "مقایسهٔ ارقام SOPR از ارائه‌دهندگان مختلف بدون توجه به تفاوت روش.",
+    "تعمیم الگوی چرخه‌های قبلی با چند نمونهٔ محدود به چرخهٔ فعلی.",
+    "نادیده گرفتن اینکه ترکیب گروه کوتاه‌مدت هر روز تغییر می‌کند."
+   ],
+   "terms": [
+    [
+     "SOPR (Spent Output Profit Ratio)",
+     "نسبت ارزش دلاری خروجی‌های خرج‌شده هنگام خرج به ارزش آن‌ها هنگام ایجاد."
+    ],
+    [
+     "STH-SOPR",
+     "نسخهٔ SOPR که فقط خروجی‌های جوان‌تر از 155 روز را در نظر می‌گیرد."
+    ],
+    [
+     "Realized Cap",
+     "ارزش‌گذاری هر کوین با قیمت آخرین جابه‌جایی آن روی زنجیره."
+    ],
+    [
+     "Disposition Effect",
+     "تمایل به تحقق زودهنگام سود و نگه داشتن طولانی زیان."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-22",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 48033.77 on 2026-12-22; change over 1 day: 6.63%; change over 1 week: 8.41%; change over 1 month: -21.6%; change over 1 year: -45.8%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Ethereum — Binance ETHUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/ETH_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-22",
+   "excerpt": "Ethereum (USDT), source Binance ETHUSDT daily candles: daily close 1546.79 on 2026-12-22; change over 1 day: 3.99%; change over 1 week: 11.99%; change over 1 month: -10.3%; change over 1 year: -48.6%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin Short-Term Holders Realize $14.48B in Net Losses Across Three Days",
+   "url": "https://cryptoquant.com/insights/quicktake/6b253e5ad432cc468b961905-Bitcoin-Short-Term-Holders-Realize-1448B-in-Net-Losses-Across-Three-Days-Surpass",
+   "publisher": "CryptoQuant",
+   "date": "2026-12-18",
+   "excerpt": "Bitcoin's short-term holders experienced three major waves of realized losses between December 5 and December 17, 2026 ... December 5: $5.21 billion — 42.5% higher. December 11: $4.76 billion — 30.2% higher. December 17: $4.50 billion — 23.0% higher. Combined net realized losses across these three days reached $14.48 billion. Meanwhile, the Short-Term Holder Realized Cap stands at $339.1 billion, compared with a Market Cap of $259.5 billion, indicating an aggregate unrealized loss of approximately $79.6 billion, or 23.5% of the cohort's cost basis.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin sold at a loss for 45 straight days, third-longest streak on record",
+   "url": "https://cryptobriefing.com/bitcoin-sold-at-loss-45-consecutive-days/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-21",
+   "excerpt": "Bitcoin holders have now sold coins at a loss for 45 consecutive days, according to on-chain analyst Maartunn. That makes it the third-longest such streak in the network's history. The record is 58 days, set around the 2015 cycle low. Second place goes to a 49-day run that followed the 2022 bottom.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin's $9 billion capitulation marks a macro margin call",
+   "url": "https://blockhead.co/2026/12/08/bitcoins-9-billion-capitulation-marks-a-macro-margin-call",
+   "publisher": "Blockhead",
+   "date": "2026-12-08",
+   "excerpt": "Holders realized $4 billion in losses on Thursday and another $5 billion on Friday, a new single-day record … Bitcoin fell to about $40,800 on Saturday, its lowest level since January 2024 … The key level is the realized price of long-term holders, their average cost basis, at about $48,000",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin's latest bear market low came 425 days after its peak, analyst says",
+   "url": "https://cryptobriefing.com/bitcoin-bear-market-low-425-days/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-17",
+   "excerpt": "Earlier bear markets bottomed between 363 and 406 days after their tops. ... Past cycles saw declines of 76% to over 85%.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin lost over 65% from its record high: What went wrong and what comes next",
+   "url": "https://www.fxstreet.com/cryptocurrencies/news/bitcoin-lost-over-65-from-its-record-high-what-went-wrong-and-what-comes-next-202612181322",
+   "publisher": "FXStreet",
+   "date": "2026-12-18",
+   "excerpt": "reached a new all-time high of $126,199 in October 2025 ... reaching a yearly low of $40,832 on December 5. ... as of December 18, trades around $44,700. ... Bitcoin had fallen over 65% from its October 2025 all-time high ... net flows for the year were $6.93 billion in outflows through mid-December.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "ref",
+   "title": "STH-SOPR — Glassnode Docs (metric guides)",
+   "url": "https://docs.glassnode.com/guides-and-tutorials/metric-guides/sopr/sth-sopr",
+   "publisher": "Glassnode",
+   "excerpt": "STH-SOPR is an indicator which reflects the degree of realised profit and loss for all coins moved on-chain ... a variant of SOPR ... takes into account only spent outputs younger than 155 days ... coin lifespan < 155-days ... UTXOs younger than 155 days",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Are Investors Reluctant to Realize Their Losses?",
+   "url": "https://faculty.haas.berkeley.edu/odean/papers/disposition/disposition.html",
+   "publisher": "Wiley (Journal of Finance)",
+   "date": "1998-10-01",
+   "excerpt": "I test the disposition effect, the tendency of investors to hold losing investments too long and sell winning investments too soon, by analysing trading records for 10,000 accounts at a large discount brokerage house. These investors demonstrate a strong preference for realizing winners rather than losers. Their behavior does not appear to be motivated by a desire to rebalance portfolios, or to avoid the higher trading costs of low price stocks. Nor is it justified by subsequent portfolio performance. For taxable investments it is non-optimal and leads to lower after-tax returns. Tax-motivated selling is most evident in December.",
+   "authors": "Terrance Odean",
+   "venue": "The Journal of Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "The Realization Effect: Risk-Taking after Realized versus Paper Losses",
+   "url": "https://ideas.repec.org/a/aea/aecrev/v106y2016i8p2086-2109.html",
+   "publisher": "American Economic Review",
+   "date": "2016",
+   "excerpt": "A large literature documents the significant influence of prior losses on risk attitudes. The findings appear contradictory: some studies find greater risk-taking after a loss, whereas others show the opposite that people take on less risk. I reconcile these seemingly inconsistent findings by distinguishing between realized versus paper losses. Using new and existing data, I replicate prior findings and demonstrate that following a realized loss, individuals avoid risk; if the same loss is not realized, a paper loss, individuals take on greater risk.",
+   "authors": "Alex Imas",
+   "venue": "American Economic Review",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "The Disposition Effect and Underreaction to News",
+   "url": "https://www.aqr.com/Insights/Research/Journal-Article/The-Disposition-Effect-and-the-UnderReaction-to-News",
+   "publisher": "The Journal of Finance",
+   "date": "2006-08-01",
+   "excerpt": "This paper tests whether the “disposition effect” — that is, the tendency of investors to ride losses and realize gains — induces “underreaction” to news, leading to return predictability. Stocks with large unrealized capital gains underreact to, and only to, positive news, while stocks with large unrealized capital losses underreact to, and only to, negative news.",
+   "authors": "Andrea Frazzini",
+   "venue": "The Journal of Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Are Cryptos Different? Evidence from Retail Trading",
+   "url": "https://www.nber.org/papers/w31317",
+   "publisher": "NBER / Elsevier",
+   "date": "2024-01-01",
+   "excerpt": "Trading in cryptocurrencies has grown rapidly over the last decade, primarily dominated by retail investors. Using a dataset of 200,000 retail traders from eToro ... Retail traders in our sample are contrarian in stocks and gold ... the same traders follow a momentum-like strategy in cryptocurrencies.",
+   "authors": "Shimon Kogan, Igor Makarov, Marina Niessner, Antoinette Schoar",
+   "venue": "NBER Working Paper 31317",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  }
+ ],
+ "words": 1069,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 986,
+ "queue_by": "editor",
+ "publish_at": "2027-02-18T00:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "BTC",
+    "name": "Bitcoin",
+    "unit": "USDT",
+    "source": "Binance BTCUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/BTC_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      69334.79
+     ],
+     [
+      "2026-08-20",
+      73025.15
+     ],
+     [
+      "2026-08-21",
+      78338.03
+     ],
+     [
+      "2026-08-22",
+      77074.93
+     ],
+     [
+      "2026-08-23",
+      77734.0
+     ],
+     [
+      "2026-08-24",
+      78992.75
+     ],
+     [
+      "2026-08-25",
+      78539.14
+     ],
+     [
+      "2026-08-26",
+      79023.75
+     ],
+     [
+      "2026-08-27",
+      80249.58
+     ],
+     [
+      "2026-08-28",
+      77845.87
+     ],
+     [
+      "2026-08-29",
+      78230.0
+     ],
+     [
+      "2026-08-30",
+      77682.0
+     ],
+     [
+      "2026-08-31",
+      78581.29
+     ],
+     [
+      "2026-09-01",
+      77439.0
+     ],
+     [
+      "2026-09-02",
+      77340.01
+     ],
+     [
+      "2026-09-03",
+      81270.37
+     ],
+     [
+      "2026-09-04",
+      79660.77
+     ],
+     [
+      "2026-09-05",
+      79831.75
+     ],
+     [
+      "2026-09-06",
+      80341.83
+     ],
+     [
+      "2026-09-07",
+      79112.01
+     ],
+     [
+      "2026-09-08",
+      78455.8
+     ],
+     [
+      "2026-09-09",
+      78306.43
+     ],
+     [
+      "2026-09-10",
+      76568.72
+     ],
+     [
+      "2026-09-11",
+      77225.7
+     ],
+     [
+      "2026-09-12",
+      77278.73
+     ],
+     [
+      "2026-09-13",
+      76842.01
+     ],
+     [
+      "2026-09-14",
+      78189.21
+     ],
+     [
+      "2026-09-15",
+      75644.48
+     ],
+     [
+      "2026-09-16",
+      76206.01
+     ],
+     [
+      "2026-09-17",
+      76417.01
+     ],
+     [
+      "2026-09-18",
+      80883.87
+     ],
+     [
+      "2026-09-19",
+      81249.99
+     ],
+     [
+      "2026-09-20",
+      81178.0
+     ],
+     [
+      "2026-09-21",
+      86620.0
+     ],
+     [
+      "2026-09-22",
+      86208.56
+     ],
+     [
+      "2026-09-23",
+      84397.6
+     ],
+     [
+      "2026-09-24",
+      84410.24
+     ],
+     [
+      "2026-09-25",
+      84099.99
+     ],
+     [
+      "2026-09-26",
+      84433.1
+     ],
+     [
+      "2026-09-27",
+      84472.0
+     ],
+     [
+      "2026-09-28",
+      83500.01
+     ],
+     [
+      "2026-09-29",
+      83663.66
+     ],
+     [
+      "2026-09-30",
+      83623.6
+     ],
+     [
+      "2026-10-01",
+      84880.05
+     ],
+     [
+      "2026-10-02",
+      84518.01
+     ],
+     [
+      "2026-10-03",
+      84753.56
+     ],
+     [
+      "2026-10-04",
+      86530.0
+     ],
+     [
+      "2026-10-05",
+      85766.87
+     ],
+     [
+      "2026-10-06",
+      85549.93
+     ],
+     [
+      "2026-10-07",
+      83321.81
+     ],
+     [
+      "2026-10-08",
+      81754.45
+     ],
+     [
+      "2026-10-09",
+      82635.55
+     ],
+     [
+      "2026-10-10",
+      82988.36
+     ],
+     [
+      "2026-10-11",
+      83773.12
+     ],
+     [
+      "2026-10-12",
+      81850.0
+     ],
+     [
+      "2026-10-13",
+      83169.0
+     ],
+     [
+      "2026-10-14",
+      81682.01
+     ],
+     [
+      "2026-10-15",
+      82245.93
+     ],
+     [
+      "2026-10-16",
+      81615.64
+     ],
+     [
+      "2026-10-17",
+      81491.04
+     ],
+     [
+      "2026-10-18",
+      82116.0
+     ],
+     [
+      "2026-10-19",
+      81938.4
+     ],
+     [
+      "2026-10-20",
+      83028.15
+     ],
+     [
+      "2026-10-21",
+      84093.42
+     ],
+     [
+      "2026-10-22",
+      81416.09
+     ],
+     [
+      "2026-10-23",
+      81189.43
+     ],
+     [
+      "2026-10-24",
+      80888.16
+     ],
+     [
+      "2026-10-25",
+      80154.09
+     ],
+     [
+      "2026-10-26",
+      80150.56
+     ],
+     [
+      "2026-10-27",
+      80909.77
+     ],
+     [
+      "2026-10-28",
+      81343.5
+     ],
+     [
+      "2026-10-29",
+      77991.89
+     ],
+     [
+      "2026-10-30",
+      77368.77
+     ],
+     [
+      "2026-10-31",
+      77582.02
+     ],
+     [
+      "2026-11-01",
+      78354.0
+     ],
+     [
+      "2026-11-02",
+      76816.0
+     ],
+     [
+      "2026-11-03",
+      77453.86
+     ],
+     [
+      "2026-11-04",
+      80504.01
+     ],
+     [
+      "2026-11-05",
+      76088.01
+     ],
+     [
+      "2026-11-06",
+      75844.0
+     ],
+     [
+      "2026-11-07",
+      75867.59
+     ],
+     [
+      "2026-11-08",
+      74851.44
+     ],
+     [
+      "2026-11-09",
+      75368.41
+     ],
+     [
+      "2026-11-10",
+      73796.06
+     ],
+     [
+      "2026-11-11",
+      74015.19
+     ],
+     [
+      "2026-11-12",
+      71460.0
+     ],
+     [
+      "2026-11-13",
+      68314.0
+     ],
+     [
+      "2026-11-14",
+      64150.0
+     ],
+     [
+      "2026-11-15",
+      65351.05
+     ],
+     [
+      "2026-11-16",
+      64882.87
+     ],
+     [
+      "2026-11-17",
+      64947.35
+     ],
+     [
+      "2026-11-18",
+      63068.22
+     ],
+     [
+      "2026-11-19",
+      61986.73
+     ],
+     [
+      "2026-11-20",
+      58951.51
+     ],
+     [
+      "2026-11-21",
+      60215.77
+     ],
+     [
+      "2026-11-22",
+      61271.08
+     ],
+     [
+      "2026-11-23",
+      61270.93
+     ],
+     [
+      "2026-11-24",
+      59832.0
+     ],
+     [
+      "2026-11-25",
+      60458.01
+     ],
+     [
+      "2026-11-26",
+      60577.18
+     ],
+     [
+      "2026-11-27",
+      59923.1
+     ],
+     [
+      "2026-11-28",
+      59373.34
+     ],
+     [
+      "2026-11-29",
+      60013.02
+     ],
+     [
+      "2026-11-30",
+      59612.76
+     ],
+     [
+      "2026-12-01",
+      59696.32
+     ],
+     [
+      "2026-12-02",
+      58934.83
+     ],
+     [
+      "2026-12-03",
+      52853.16
+     ],
+     [
+      "2026-12-04",
+      45500.0
+     ],
+     [
+      "2026-12-05",
+      43078.71
+     ],
+     [
+      "2026-12-06",
+      46428.74
+     ],
+     [
+      "2026-12-07",
+      47428.06
+     ],
+     [
+      "2026-12-08",
+      47328.08
+     ],
+     [
+      "2026-12-09",
+      50433.05
+     ],
+     [
+      "2026-12-10",
+      46920.25
+     ],
+     [
+      "2026-12-11",
+      46962.88
+     ],
+     [
+      "2026-12-12",
+      47625.38
+     ],
+     [
+      "2026-12-13",
+      47601.21
+     ],
+     [
+      "2026-12-14",
+      45740.22
+     ],
+     [
+      "2026-12-15",
+      44306.35
+     ],
+     [
+      "2026-12-16",
+      44038.03
+     ],
+     [
+      "2026-12-17",
+      44843.37
+     ],
+     [
+      "2026-12-18",
+      45741.63
+     ],
+     [
+      "2026-12-19",
+      47076.66
+     ],
+     [
+      "2026-12-20",
+      46442.97
+     ],
+     [
+      "2026-12-21",
+      45047.52
+     ],
+     [
+      "2026-12-22",
+      48033.77
+     ]
+    ]
+   },
+   {
+    "id": "ETH",
+    "name": "Ethereum",
+    "unit": "USDT",
+    "source": "Binance ETHUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/ETH_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      2252.8
+     ],
+     [
+      "2026-08-20",
+      2326.82
+     ],
+     [
+      "2026-08-21",
+      2516.3
+     ],
+     [
+      "2026-08-22",
+      2422.6
+     ],
+     [
+      "2026-08-23",
+      2463.41
+     ],
+     [
+      "2026-08-24",
+      2482.31
+     ],
+     [
+      "2026-08-25",
+      2442.64
+     ],
+     [
+      "2026-08-26",
+      2506.78
+     ],
+     [
+      "2026-08-27",
+      2510.94
+     ],
+     [
+      "2026-08-28",
+      2442.8
+     ],
+     [
+      "2026-08-29",
+      2457.67
+     ],
+     [
+      "2026-08-30",
+      2416.88
+     ],
+     [
+      "2026-08-31",
+      2467.65
+     ],
+     [
+      "2026-09-01",
+      2418.57
+     ],
+     [
+      "2026-09-02",
+      2391.92
+     ],
+     [
+      "2026-09-03",
+      2507.51
+     ],
+     [
+      "2026-09-04",
+      2455.85
+     ],
+     [
+      "2026-09-05",
+      2480.34
+     ],
+     [
+      "2026-09-06",
+      2514.48
+     ],
+     [
+      "2026-09-07",
+      2490.16
+     ],
+     [
+      "2026-09-08",
+      2485.06
+     ],
+     [
+      "2026-09-09",
+      2468.13
+     ],
+     [
+      "2026-09-10",
+      2438.27
+     ],
+     [
+      "2026-09-11",
+      2516.43
+     ],
+     [
+      "2026-09-12",
+      2525.93
+     ],
+     [
+      "2026-09-13",
+      2477.1
+     ],
+     [
+      "2026-09-14",
+      2515.75
+     ],
+     [
+      "2026-09-15",
+      2398.26
+     ],
+     [
+      "2026-09-16",
+      2418.26
+     ],
+     [
+      "2026-09-17",
+      2447.28
+     ],
+     [
+      "2026-09-18",
+      2612.14
+     ],
+     [
+      "2026-09-19",
+      2632.69
+     ],
+     [
+      "2026-09-20",
+      2645.21
+     ],
+     [
+      "2026-09-21",
+      2776.19
+     ],
+     [
+      "2026-09-22",
+      2753.63
+     ],
+     [
+      "2026-09-23",
+      2684.71
+     ],
+     [
+      "2026-09-24",
+      2688.05
+     ],
+     [
+      "2026-09-25",
+      2691.61
+     ],
+     [
+      "2026-09-26",
+      2696.33
+     ],
+     [
+      "2026-09-27",
+      2688.65
+     ],
+     [
+      "2026-09-28",
+      2688.71
+     ],
+     [
+      "2026-09-29",
+      2677.98
+     ],
+     [
+      "2026-09-30",
+      2686.01
+     ],
+     [
+      "2026-10-01",
+      2706.42
+     ],
+     [
+      "2026-10-02",
+      2668.59
+     ],
+     [
+      "2026-10-03",
+      2687.23
+     ],
+     [
+      "2026-10-04",
+      2726.94
+     ],
+     [
+      "2026-10-05",
+      2709.98
+     ],
+     [
+      "2026-10-06",
+      2697.49
+     ],
+     [
+      "2026-10-07",
+      2574.14
+     ],
+     [
+      "2026-10-08",
+      2474.8
+     ],
+     [
+      "2026-10-09",
+      2487.7
+     ],
+     [
+      "2026-10-10",
+      2506.52
+     ],
+     [
+      "2026-10-11",
+      2536.94
+     ],
+     [
+      "2026-10-12",
+      2447.17
+     ],
+     [
+      "2026-10-13",
+      2497.95
+     ],
+     [
+      "2026-10-14",
+      2421.6
+     ],
+     [
+      "2026-10-15",
+      2442.08
+     ],
+     [
+      "2026-10-16",
+      2423.54
+     ],
+     [
+      "2026-10-17",
+      2402.82
+     ],
+     [
+      "2026-10-18",
+      2410.31
+     ],
+     [
+      "2026-10-19",
+      2408.01
+     ],
+     [
+      "2026-10-20",
+      2449.2
+     ],
+     [
+      "2026-10-21",
+      2473.76
+     ],
+     [
+      "2026-10-22",
+      2389.14
+     ],
+     [
+      "2026-10-23",
+      2387.6
+     ],
+     [
+      "2026-10-24",
+      2358.82
+     ],
+     [
+      "2026-10-25",
+      2329.87
+     ],
+     [
+      "2026-10-26",
+      2324.55
+     ],
+     [
+      "2026-10-27",
+      2350.36
+     ],
+     [
+      "2026-10-28",
+      2359.68
+     ],
+     [
+      "2026-10-29",
+      2253.13
+     ],
+     [
+      "2026-10-30",
+      2245.54
+     ],
+     [
+      "2026-10-31",
+      2255.66
+     ],
+     [
+      "2026-11-01",
+      2275.31
+     ],
+     [
+      "2026-11-02",
+      2253.29
+     ],
+     [
+      "2026-11-03",
+      2274.77
+     ],
+     [
+      "2026-11-04",
+      2424.61
+     ],
+     [
+      "2026-11-05",
+      2238.01
+     ],
+     [
+      "2026-11-06",
+      2238.67
+     ],
+     [
+      "2026-11-07",
+      2240.24
+     ],
+     [
+      "2026-11-08",
+      2127.46
+     ],
+     [
+      "2026-11-09",
+      2135.24
+     ],
+     [
+      "2026-11-10",
+      2053.21
+     ],
+     [
+      "2026-11-11",
+      2056.36
+     ],
+     [
+      "2026-11-12",
+      2019.74
+     ],
+     [
+      "2026-11-13",
+      1929.88
+     ],
+     [
+      "2026-11-14",
+      1769.2
+     ],
+     [
+      "2026-11-15",
+      1835.35
+     ],
+     [
+      "2026-11-16",
+      1820.67
+     ],
+     [
+      "2026-11-17",
+      1824.88
+     ],
+     [
+      "2026-11-18",
+      1777.19
+     ],
+     [
+      "2026-11-19",
+      1757.32
+     ],
+     [
+      "2026-11-20",
+      1623.09
+     ],
+     [
+      "2026-11-21",
+      1685.63
+     ],
+     [
+      "2026-11-22",
+      1724.33
+     ],
+     [
+      "2026-11-23",
+      1710.65
+     ],
+     [
+      "2026-11-24",
+      1680.11
+     ],
+     [
+      "2026-11-25",
+      1692.65
+     ],
+     [
+      "2026-11-26",
+      1689.85
+     ],
+     [
+      "2026-11-27",
+      1662.48
+     ],
+     [
+      "2026-11-28",
+      1647.4
+     ],
+     [
+      "2026-11-29",
+      1656.21
+     ],
+     [
+      "2026-11-30",
+      1665.49
+     ],
+     [
+      "2026-12-01",
+      1663.52
+     ],
+     [
+      "2026-12-02",
+      1647.16
+     ],
+     [
+      "2026-12-03",
+      1614.46
+     ],
+     [
+      "2026-12-04",
+      1414.43
+     ],
+     [
+      "2026-12-05",
+      1329.78
+     ],
+     [
+      "2026-12-06",
+      1431.96
+     ],
+     [
+      "2026-12-07",
+      1442.96
+     ],
+     [
+      "2026-12-08",
+      1429.18
+     ],
+     [
+      "2026-12-09",
+      1510.15
+     ],
+     [
+      "2026-12-10",
+      1449.36
+     ],
+     [
+      "2026-12-11",
+      1449.66
+     ],
+     [
+      "2026-12-12",
+      1458.35
+     ],
+     [
+      "2026-12-13",
+      1469.86
+     ],
+     [
+      "2026-12-14",
+      1384.6
+     ],
+     [
+      "2026-12-15",
+      1381.24
+     ],
+     [
+      "2026-12-16",
+      1360.46
+     ],
+     [
+      "2026-12-17",
+      1437.69
+     ],
+     [
+      "2026-12-18",
+      1515.79
+     ],
+     [
+      "2026-12-19",
+      1564.01
+     ],
+     [
+      "2026-12-20",
+      1541.58
+     ],
+     [
+      "2026-12-21",
+      1487.46
+     ],
+     [
+      "2026-12-22",
+      1546.79
+     ]
+    ]
+   }
+  ]
+ }
+}

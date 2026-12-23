@@ -1,0 +1,1669 @@
+{
+ "slug": "a0991-cross-exchange-funding-rate-arbitrage-delta-neutral-position-and",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T11:20:29+00:00",
+ "cat": "crypto",
+ "level": "advanced",
+ "markets": [
+  "BTC",
+  "ETH"
+ ],
+ "snapshot": [
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 48033.77,
+   "chg_1d": 6.63,
+   "chg_1w": 8.41,
+   "chg_1m": -21.6,
+   "chg_1y": -45.8,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  },
+  {
+   "id": "ETH",
+   "name": "Ethereum",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 1546.79,
+   "chg_1d": 3.99,
+   "chg_1w": 11.99,
+   "chg_1m": -10.3,
+   "chg_1y": -48.6,
+   "source": "Binance ETHUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/ETH_USDT"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3
+    ],
+    [
+     4,
+     1,
+     2
+    ],
+    [
+     3
+    ]
+   ],
+   [
+    [
+     10
+    ],
+    [
+     6
+    ],
+    [
+     11
+    ]
+   ],
+   [
+    [
+     13
+    ],
+    [
+     12
+    ],
+    [
+     14
+    ],
+    [
+     9
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     5
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     8,
+     1,
+     3
+    ]
+   ],
+   [
+    [
+     14
+    ],
+    [
+     9,
+     13
+    ],
+    [
+     7
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "warn",
+    "warn",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    6,
+    7
+   ],
+   [
+    8
+   ],
+   [
+    8
+   ],
+   [
+    3
+   ],
+   [
+    5
+   ]
+  ],
+  "mistakes": [
+   [
+    7
+   ],
+   [
+    14
+   ],
+   [
+    8
+   ],
+   [
+    9
+   ]
+  ],
+  "terms": [
+   [
+    10,
+    11
+   ],
+   [
+    10
+   ],
+   [
+    8
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "0.0049 - (-0.0032)",
+      "result": "0.0081",
+      "given": {}
+     },
+     {
+      "expr": "0.0081 × 3 × 365",
+      "result": "8.87",
+      "given": {
+       "سرمایهٔ فرضی هر پایه (دلار)": 50000,
+       "اهرم فرضی": 2,
+       "روزهای سال": 365
+      }
+     }
+    ],
+    [
+     {
+      "expr": "50000 × 2",
+      "result": "100000",
+      "given": {
+       "سرمایهٔ فرضی هر پایه (دلار)": 50000,
+       "اهرم فرضی": 2,
+       "روزهای سال": 365
+      }
+     },
+     {
+      "expr": "100000 × 0.0081 ÷ 100",
+      "result": "8.1",
+      "given": {}
+     },
+     {
+      "expr": "8.1 × 3",
+      "result": "24.3",
+      "given": {}
+     },
+     {
+      "expr": "24.3 × 365",
+      "result": "8869.5",
+      "given": {
+       "سرمایهٔ فرضی هر پایه (دلار)": 50000,
+       "اهرم فرضی": 2,
+       "روزهای سال": 365
+      }
+     }
+    ],
+    [
+     {
+      "expr": "4 × 100000 × 0.055 ÷ 100",
+      "result": "220",
+      "given": {}
+     },
+     {
+      "expr": "220 ÷ 24.3",
+      "result": "9.05",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "48033.77 × (1 - 1 ÷ 5) ÷ (1 - 0.5 ÷ 100)",
+      "result": "38620.12",
+      "given": {}
+     },
+     {
+      "expr": "(48033.77 - 38620.12) ÷ 48033.77 × 100",
+      "result": "19.6",
+      "given": {}
+     },
+     {
+      "expr": "48033.77 × (1 + 1 ÷ 5) ÷ (1 + 0.5 ÷ 100)",
+      "result": "57353.76",
+      "given": {}
+     },
+     {
+      "expr": "(57353.76 - 48033.77) ÷ 48033.77 × 100",
+      "result": "19.4",
+      "given": {}
+     },
+     {
+      "expr": "48033.77 × (1 - 1 ÷ 2) ÷ (1 - 0.5 ÷ 100)",
+      "result": "24137.57",
+      "given": {}
+     },
+     {
+      "expr": "48033.77 × (1 + 1 ÷ 2) ÷ (1 + 0.5 ÷ 100)",
+      "result": "71692.19",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "آربیتراژ نرخ تأمین مالی بین صرافی‌ها: پوزیشن دلتا خنثی و ریسک‌های عملیاتی",
+   "dek": "راهنمای نظری و عملی آربیتراژ نرخ تأمین مالی بین صرافی‌ها: چگونه دو قرارداد دائمی هم‌اندازه، ریسک قیمت را خنثی می‌کنند ولی ریسک تسویهٔ اجباری، کارمزد و طرف مقابل را باقی می‌گذارند؛ با محاسبهٔ عددی روی قیمت امروز بیت‌کوین.",
+   "sections": [
+    {
+     "h": "بستر موضوع: سقوط دسامبر و بازگشت سریع اهرم",
+     "t": [
+      "بیت‌کوین در اوایل دسامبر 2026 در دو روز نزدیک یک‌چهارم ارزش خود را از دست داد: قرارداد دائمی BTC/USDT بایننس در 2 دسامبر روی 58900 دلار و در 4 دسامبر روی 45474 دلار بسته شد، یعنی افت 22.8 درصد؛ کف 5 دسامبر 40797 دلار بود.",
+      "با این حال اهرم سریع بازگشت: لیکوئید پوزیشن‌های خرید بیت‌کوین از ابتدای فصل چهارم به 9.97 میلیارد دلار رسید، بیش از سه برابر 3.09 میلیارد دلار فصل سوم، و بهرهٔ باز پس از آخرین سقوط 9 درصد افزایش یافت. بیت‌کوین در 22 دسامبر روی 48033.77 دلار و اتریوم روی 1546.79 دلار بسته شد؛ بازدهی هفتگی آن‌ها 8.41 و 11.99 درصد بود.",
+      "در چنین محیطی، نرخ تأمین مالی (Funding Rate) قراردادهای دائمی میان صرافی‌ها یکسان نیست. استراتژی‌ای که از این اختلاف کسب درآمد می‌کند، روی کاغذ «بدون ریسک قیمت» است؛ اما سقوط دسامبر نشان داد ریسک واقعی آن در جای دیگری پنهان است."
+     ]
+    },
+    {
+     "h": "مفهوم: دو پایهٔ دائمی، یک موقعیت دلتا خنثی",
+     "t": [
+      "در قرارداد دائمی، سررسیدی برای همگرایی با قیمت نقد وجود ندارد؛ به همین دلیل خریداران به‌طور دوره‌ای نرخ تأمین مالی متناسب با فاصلهٔ قیمت قرارداد از قیمت نقد را به فروشندگان می‌پردازند. He، Manela، Ross و von Wachter نشان دادند انحراف از قیمت‌های بدون آربیتراژ در کریپتو بزرگ‌تر از بازارهای ارز سنتی است و استراتژی آربیتراژ ضمنی نسبت شارپ بالایی دارد.",
+      "در بایننس، نرخ با فرمول ترکیب «میانگین شاخص پرمیوم» و نرخ بهره‌ای که به‌طور پیش‌فرض 0.03% روزانه، یعنی 0.01% در هر دورهٔ 8 ساعته است، محاسبه می‌شود و مبلغ پرداختی برابر ارزش اسمی پوزیشن ضرب در نرخ است. پرداخت‌ها در ساعت‌های 00:00، 08:00 و 16:00 به وقت UTC انجام می‌شود.",
+      "آربیتراژ بین صرافی‌ها یعنی فروش قرارداد دائمی در صرافی با نرخ بالاتر و خرید هم‌اندازهٔ آن در صرافی با نرخ پایین‌تر یا منفی. دلتای مجموع دو پایه صفر است: سود یک پایه زیان دیگری را جبران می‌کند و خالص درآمد، اختلاف نرخ‌های تأمین مالی منهای کارمزدهاست. Ackerer، Hugonnier و Jermann نشان دادند لنگرشدن قیمت قرارداد دائمی به قیمت نقد از راه همین پرداخت‌های دوره‌ای تأمین می‌شود؛ پس شدت لنگر و در نتیجه نرخ هر صرافی می‌تواند متفاوت باشد."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: سود بالا، محدودیت آربیتراژ و ریسک دنباله",
+     "t": [
+      "Schmeling، Schrimpf و Todorov در پژوهش «Crypto carry» برای بانک تسویه بین‌المللی نشان دادند کری کریپتو می‌تواند بسیار بزرگ (تا 60 درصد سالانه) و به‌شدت متغیر باشد و انجام آن به سبب جهش وجه تضمین و تسویه‌های اجباری در افت‌ها پرریسک است.",
+      "Makarov و Schoar دوره‌هایی از فرصت‌های آربیتراژ بزرگ و تکرارشونده میان صرافی‌ها را مستند کردند و نشان دادند انحراف‌ها بین کشورها بسیار بزرگ‌تر از درون کشورهاست؛ یعنی موانع جابه‌جایی سرمایه، نه کمبود معامله‌گر، اختلاف را زنده نگه می‌دارد.",
+      "پژوهش داده‌های BitMEX نشان داد تسویهٔ اجباری روزانه نسبت به قراردادهای باز برای خریداران 3.51 درصد و برای فروشندگان 1.89 درصد است، افراد لیکوئیدشده به‌طور میانگین با اهرم 60 برابر معامله می‌کنند، و برای رساندن احتمال روزانهٔ فراخوان وجه تضمین به 1 درصد، وجه تضمین باید 33 درصد (اهرم 3 برابر) برای خرید و 20 درصد (اهرم 5 برابر) برای فروش باشد.",
+      "ریسک طرف مقابل نیز نظری نیست: در ورشکستگی FTX حفره‌ای 8 میلیارد دلاری در حساب‌ها آشکار شد و موج برداشت مشتریان به 6 میلیارد دلار رسید. یک پایهٔ آربیتراژ در صرافی ورشکسته یعنی موقعیت جهت‌دار عریان در صرافی دیگر."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: از اختلاف نرخ تا درآمد خالص تعدیل‌شده با ریسک",
+     "t": [
+      "اختلاف را هم‌دوره کنید: نرخ‌ها را به یک بازهٔ مشترک (مثلاً 8 ساعت) یا سالانه تبدیل کنید، چون برخی صرافی‌ها ساعتی و برخی هر 8 ساعت تسویه می‌کنند. در تصویر لحظه‌ای 22 اکتبر، Hyperliquid ساعتی +0.0013% و OKX هر 8 ساعت +0.0049% پرداخت می‌کرد.",
+      "کارمزد ورود و خروج هر چهار معامله را از درآمد مورد انتظار کم کنید و «دورهٔ سربه‌سر» را بر حسب روز بسنجید. اگر اختلاف نرخ زودتر از این دوره بسته شود، استراتژی زیان‌ده است.",
+      "قیمت لیکوئید هر پایه را با فرمول صرافی محاسبه کنید و با بزرگ‌ترین حرکت دو روزهٔ اخیر مقایسه کنید؛ دو پایه در دو حساب جدا هستند و سود یک پایه به‌طور خودکار وجه تضمین پایهٔ دیگر را تأمین نمی‌کند.",
+      "سلامت صرافی را پایش کنید: برای نمونه بایننس در 1 دسامبر نسبت ذخیرهٔ بیت‌کوین را 100.15 درصد و USDT را 102.80 درصد گزارش کرد. چنین گزارش‌هایی جایگزین تنوع‌بخشی میان طرف‌های مقابل نیستند، اما نشانهٔ اولیهٔ تنش را می‌دهند."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: درآمد، کارمزد و فاصلهٔ لیکوئید",
+     "t": [
+      "اختلاف نرخ: در تصویر 22 اکتبر، OKX هر 8 ساعت +0.0049% و MEXC هر 8 ساعت -0.0032% بود. فروش در OKX (دریافت 0.0049%) و خرید در MEXC (که چون نرخ آن منفی است، خریدار دریافت‌کننده است) اختلاف 0.0081% در هر دوره می‌دهد؛ با 3 دوره در روز و 365 روز، معادل 8.87 درصد سالانه روی ارزش اسمی.",
+      "درآمد دلاری: با سرمایهٔ فرضی 50000 دلار در هر صرافی و اهرم فرضی 2، ارزش اسمی هر پایه 100000 دلار است. درآمد هر دوره 8.1 دلار، روزانه 24.3 دلار و سالانه 8869.5 دلار است؛ روی کل سرمایهٔ 100000 دلاری یعنی 8.87 درصد.",
+      "کارمزد و سربه‌سر: با نرخ کارمزد Taker معادل 0.0550% در مثال بای‌بیت، چهار معامله (ورود و خروج هر پایه) روی 100000 دلار ارزش اسمی 220 دلار هزینه دارد؛ یعنی 9.05 روز درآمد تأمین مالی فقط صرف پوشش کارمزد می‌شود. اختلافی که کمتر از این دوام بیاورد، زیان خالص می‌سازد.",
+      "فاصلهٔ لیکوئید: با فرمول بای‌بیت (بدون وجه تضمین اضافه و با کسر نگهداری صفر)، نرخ وجه تضمین نگهداری 0.5% و ورود فرضی در قیمت امروز 48033.77 دلار، پایهٔ خرید با اهرم 5 در 38620.12 دلار لیکوئید می‌شود، یعنی 19.6 درصد پایین‌تر از ورود؛ در حالی که بیت‌کوین در 2 تا 4 دسامبر 22.8 درصد افت کرد. پایهٔ فروش با اهرم 5 در 57353.76 دلار (19.4 درصد بالاتر) لیکوئید می‌شود. با اهرم 2، همین قیمت‌ها به 24137.57 و 71692.19 دلار می‌رسند. پس در سقوط دسامبر، آربیتراژِ «دلتا خنثی» با اهرم 5 یک پایهٔ خود را از دست می‌داد و به موقعیت جهت‌دار تبدیل می‌شد."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "ریسک تسویهٔ اجباری یک‌طرفه: سود پایهٔ برنده در صرافی دیگر قفل است و انتقال وجه در بحران ممکن است کند یا متوقف شود. پژوهش BitMEX اهرم 3 برابر برای خرید و 5 برابر برای فروش را حد احتیاطی برای احتمال روزانهٔ 1 درصدی فراخوان می‌داند و فرض نرمال‌بودن بازده را کم‌برآوردکنندهٔ وجه تضمین بهینه می‌شمارد.",
+      "ریسک‌های عملیاتی دیگر: تغییر نرخ تأمین مالی پیش از دورهٔ سربه‌سر، تفاوت قیمت شاخص و قیمت نشانه‌گذاری میان صرافی‌ها، توقف برداشت، و ریسک طرف مقابل که در FTX دیده شد. کری کریپتو به‌شدت متغیر است و در افت‌ها با جهش وجه تضمین همراه می‌شود.",
+      "هیچ‌کدام از اعداد این مقاله پیش‌بینی نرخ‌های آینده نیست؛ تصویر نرخ‌ها مربوط به یک لحظهٔ مشخص است و می‌تواند در چند ساعت تغییر کند. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "نرخ‌ها را پیش از مقایسه به دورهٔ مشترک یا سالانه تبدیل کنید.",
+    "دورهٔ سربه‌سر کارمزد را بر حسب روز محاسبه کنید.",
+    "قیمت لیکوئید هر پایه را جداگانه با فرمول همان صرافی بسنجید.",
+    "فاصلهٔ لیکوئید را با بزرگ‌ترین حرکت چندروزهٔ اخیر مقایسه کنید.",
+    "گزارش‌های ذخیره و وضعیت برداشت هر صرافی را پایش کنید."
+   ],
+   "mistakes": [
+    "یکسان فرض‌کردن دورهٔ تسویهٔ ساعتی و 8 ساعته در مقایسهٔ نرخ‌ها.",
+    "استفاده از اهرم بالا با این تصور که موقعیت دلتا خنثی هرگز لیکوئید نمی‌شود.",
+    "نادیده‌گرفتن کارمزد چهار معامله در محاسبهٔ بازده.",
+    "نگه‌داشتن هر دو پایه در صرافی‌هایی با ریسک طرف مقابل نامعلوم."
+   ],
+   "terms": [
+    [
+     "Funding Rate",
+     "پرداخت دوره‌ای میان خریداران و فروشندگان قرارداد دائمی که قیمت آن را به قیمت نقد لنگر می‌کند."
+    ],
+    [
+     "Delta Neutral",
+     "ترکیبی از پوزیشن‌ها که حساسیت خالص آن به تغییر قیمت دارایی پایه صفر است."
+    ],
+    [
+     "Maintenance Margin",
+     "حداقل وجه تضمینی که برای باز ماندن پوزیشن لازم است و زیر آن تسویهٔ اجباری آغاز می‌شود."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-22",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 48033.77 on 2026-12-22; change over 1 day: 6.63%; change over 1 week: 8.41%; change over 1 month: -21.6%; change over 1 year: -45.8%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Ethereum — Binance ETHUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/ETH_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-22",
+   "excerpt": "Ethereum (USDT), source Binance ETHUSDT daily candles: daily close 1546.79 on 2026-12-22; change over 1 day: 3.99%; change over 1 week: 11.99%; change over 1 month: -10.3%; change over 1 year: -48.6%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Crypto Funding Rates Explained: What Bitcoin's December Crash Showed Futures Traders",
+   "url": "https://tradebrains.in/crypto/crypto-funding-rates-explained-what-bitcoins-december-crash-showed-futures-traders-12911667",
+   "publisher": "Trade Brains",
+   "date": "2026-12-15",
+   "excerpt": "Bitcoin lost almost a quarter of its value in two days in early December 2026. On Binance's BTC/USDT perpetual futures contract, the price closed at $58,900 on 2 December and at $45,474 on 4 December (UTC), a fall of 22.8%. It touched $40,797 on 5 December, and on the morning of 15 December it traded near $44,200.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin leverage rebounds despite historic liquidations",
+   "url": "https://cointribune.com/en/bitcoin-leverage-rebounds-despite-historic-liquidations",
+   "publisher": "Cointribune",
+   "date": "2026-12-11",
+   "excerpt": "Nearly 10 billion dollars of long positions on bitcoin have been liquidated since October ... The fourth quarter of 2026 shows the second highest amount of long liquidations in Bitcoin history. Despite this historic purge, open interest increased by 9% after the last crash. ... have reached $9.97 billion since the start of the fourth quarter. This amount is more than triple the $3.09 billion recorded between July and September.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Binance reports 100.15% Bitcoin reserve ratio, maintains full asset backing in December",
+   "url": "https://en.coin-turk.com/binance-reports-100-15yuzde-bitcoin-reserve-ratio-maintains-full-asset-backing-in-december/",
+   "publisher": "CoinTurk News",
+   "date": "2026-12-12",
+   "excerpt": "On December 1, Binance recorded a Bitcoin reserve ratio of 100.15%, up slightly from 100.05% observed on November 12. This ratio measures the amount of Bitcoin held by the exchange compared to the total customer balances. ... Customer Bitcoin balances declined by roughly 13,010 BTC, or 1.89%, between the two reporting dates. ... The data reveals that Binance-controlled wallets store approximately 668,693 BTC, with an additional 7,246 BTC held through third-party custodians. The difference translates to a reserve surplus of about 1,037 BTC, valued at around $48.6 million based on a Bitcoin price of $46,900. ... Ethereum reserves are at 100.58%, while BNB and USDC reserves stand at 100.23% and 100.16%, respectively. ... Tether's USDT posts a higher reserve ratio of 102.80%",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "web",
+   "title": "Introduction to Binance Futures Funding Rates",
+   "url": "https://www.binance.com/en/support/faq/360033525031",
+   "publisher": "Binance",
+   "date": "2026-12-23",
+   "excerpt": "Funding Rate (F) = [Average Premium Index (P) + clamp (interest rate - Premium Index (P), 0.05%, -0.05%)] / (8 / N) ... the interest rate is fixed at 0.03% daily by default ... 0.01% per funding interval since funding occurs every 8 hours ... Funding Amount = Nominal Value of Positions * Funding Rate ... The default funding interval is every 8 hours at 00:00 (UTC), 08:00 (UTC), and 16:00 (UTC).",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "web",
+   "title": "Bitcoin perpetual funding rates across exchanges (DeFi Rate snapshot)",
+   "url": "https://defirate.com/perp/bitcoin/",
+   "publisher": "DeFi Rate",
+   "date": "2026-10-22",
+   "excerpt": "Rates observed Oct 22, 8:25 AM ET. Hyperliquid +0.0013% every 1h, annualized +11.0% ... OKX +0.0049% every 8h, annualized +5.4% ... Deribit +0.0020% every 8h, annualized +2.2% ... MEXC −0.0032% every 8h, annualized −3.5% ... HTX +0.0098% every 8h, annualized +10.7%",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "ref",
+   "title": "Unified Trading Risk Management — Liquidation Process",
+   "url": "https://www.bybit.com/en/help-center/article/UTA-Trading-Rules-Liquidation-Process",
+   "publisher": "Bybit Help Center",
+   "date": "2026-12-22",
+   "excerpt": "Liquidation Price (Long) = [(Entry Price × Position Size) − (Entry Price × Position Size ÷ Leverage) − (Extra Margin Added ÷ ( 1 − Taker Fee Rate)) − MM Deduction] ÷ [Position Size − (Position Size × MM Rate)] ... Liquidation Price (Short) = [(Entry Price × Position Size) + (Entry Price × Position Size ÷ Leverage) + (Extra Margin Added ÷ ( 1 + Taker Fee Rate)) + MM Deduction] ÷ [Position Size + (Position Size × MM Rate)] ... Trader A initially placed a long entry of 1 BTC at 40,000 USDT with 50x leverage. Subsequently, he manually added 3,000 USDT more to his position margin. Assuming the maintenance margin rate is 0.5% and the taker fee rate is 0.0550%. ... Fee to Close = 1 x 40,000 × (1 − 1 ÷ 50) × 0.055% = 21.56 USDT ... Maintenance Margin = (40,000 x 0.5%) − 0 + 21.56 = 221.56 USDT ... Liquidation Price = [(40,000 × 1) − (40,000 × 1 ÷ 50) − (3,000 ÷ ( 1 − 0.0550%)) − 0] ÷ [1 − (1 × 0.5%)] = 36,380.25 USDT",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "ref",
+   "title": "Bankruptcy of FTX",
+   "url": "https://en.wikipedia.org/wiki/Bankruptcy_of_FTX",
+   "publisher": "Wikipedia",
+   "date": "2026-11-30",
+   "excerpt": "On 11 November, FTX, FTX US, Alameda Research, and more than 100 affiliates filed for bankruptcy in Delaware. ... an $8 billion hole in FTX's accounts ... resulting in $6 billion of customer withdrawals from FTX.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Fundamentals of Perpetual Futures",
+   "url": "https://arxiv.org/abs/2212.06888",
+   "publisher": "arXiv",
+   "date": "2026-09-17",
+   "excerpt": "Perpetual futures are the most popular cryptocurrency derivatives. ... Unlike fixed-maturity futures, perpetuals are not guaranteed to converge to the spot price. ... long investors periodically pay shorts a funding rate proportional to this difference. ... Empirically, deviations from these prices in crypto are larger than in traditional currency markets ... An implied arbitrage strategy yields high Sharpe ratios.",
+   "authors": "Songrun He, Asaf Manela, Omri Ross, Victor von Wachter",
+   "venue": "arXiv",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Perpetual Futures Pricing",
+   "url": "https://www.nber.org/papers/w32936",
+   "publisher": "National Bureau of Economic Research",
+   "date": "2024-09-01",
+   "excerpt": "the anchoring of the futures price to the spot price is ensured by periodic funding payments from long to short ... the futures price is given by the risk-neutral expectation of the spot sampled at a random time that reflects the intensity of the price anchoring",
+   "authors": "Damien Ackerer, Julien Hugonnier, Urban Jermann",
+   "venue": "NBER Working Paper 32936",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Trading and arbitrage in cryptocurrency markets",
+   "url": "https://econpapers.repec.org/RePEc:eee:jfinec:v:135:y:2020:i:2:p:293-319",
+   "publisher": "Elsevier (EconPapers record)",
+   "date": "2020-02-01",
+   "excerpt": "periods of large, recurrent arbitrage opportunities across exchanges. ... These price deviations are much larger across than within countries, and smaller between cryptocurrencies ... highlighting the importance of capital controls for the movement of arbitrage capital. ... in times of large bitcoin appreciation. ... Countries with higher bitcoin premia over the US bitcoin price see widening arbitrage deviations when bitcoin appreciates. ... The common component explains 80% of bitcoin returns.",
+   "authors": "Igor Makarov, Antoinette Schoar",
+   "venue": "Journal of Financial Economics",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Crypto carry",
+   "url": "https://www.bis.org/publications/working-paper-1087-crypto-carry",
+   "publisher": "Bank for International Settlements",
+   "date": "2023-04-04",
+   "excerpt": "can become very large (up to 60% p.a.) and varies strongly over time. ... Engaging in the latter is risky due to spikes in margins and liquidations amid drawdowns. ... severe market crashes are a frequent feature of crypto markets.",
+   "authors": "Maik Schmeling, Andreas Schrimpf, Karamfil Todorov",
+   "venue": "BIS Working Papers No 1087",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Liquidation, Leverage and Optimal Margin in Bitcoin Futures Markets",
+   "url": "https://arxiv.org/abs/2102.04591",
+   "publisher": "arXiv",
+   "date": "2021-02-09",
+   "excerpt": "Using the generalized extreme value theory to characterize tail distributions, we address liquidation, leverage, and optimal margins for bitcoin long and short futures positions. The empirical analysis of perpetual bitcoin futures on BitMEX shows that (1) daily forced liquidations to out- standing futures are substantial at 3.51%, and 1.89% for long and short; (2) investors got forced liquidation do trade aggressively with average leverage of 60X; and (3) exchanges should elevate current 1% margin requirement to 33% (3X leverage) for long and 20% (5X leverage) for short to reduce the daily margin call probability to 1%. Our results further suggest normality assumption on return significantly underestimates optimal margins.",
+   "authors": null,
+   "venue": "arXiv",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 14
+  }
+ ],
+ "words": 1251,
+ "read_min": 6,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 991,
+ "queue_by": "editor",
+ "publish_at": "2027-03-01T16:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "BTC",
+    "name": "Bitcoin",
+    "unit": "USDT",
+    "source": "Binance BTCUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/BTC_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      69334.79
+     ],
+     [
+      "2026-08-20",
+      73025.15
+     ],
+     [
+      "2026-08-21",
+      78338.03
+     ],
+     [
+      "2026-08-22",
+      77074.93
+     ],
+     [
+      "2026-08-23",
+      77734.0
+     ],
+     [
+      "2026-08-24",
+      78992.75
+     ],
+     [
+      "2026-08-25",
+      78539.14
+     ],
+     [
+      "2026-08-26",
+      79023.75
+     ],
+     [
+      "2026-08-27",
+      80249.58
+     ],
+     [
+      "2026-08-28",
+      77845.87
+     ],
+     [
+      "2026-08-29",
+      78230.0
+     ],
+     [
+      "2026-08-30",
+      77682.0
+     ],
+     [
+      "2026-08-31",
+      78581.29
+     ],
+     [
+      "2026-09-01",
+      77439.0
+     ],
+     [
+      "2026-09-02",
+      77340.01
+     ],
+     [
+      "2026-09-03",
+      81270.37
+     ],
+     [
+      "2026-09-04",
+      79660.77
+     ],
+     [
+      "2026-09-05",
+      79831.75
+     ],
+     [
+      "2026-09-06",
+      80341.83
+     ],
+     [
+      "2026-09-07",
+      79112.01
+     ],
+     [
+      "2026-09-08",
+      78455.8
+     ],
+     [
+      "2026-09-09",
+      78306.43
+     ],
+     [
+      "2026-09-10",
+      76568.72
+     ],
+     [
+      "2026-09-11",
+      77225.7
+     ],
+     [
+      "2026-09-12",
+      77278.73
+     ],
+     [
+      "2026-09-13",
+      76842.01
+     ],
+     [
+      "2026-09-14",
+      78189.21
+     ],
+     [
+      "2026-09-15",
+      75644.48
+     ],
+     [
+      "2026-09-16",
+      76206.01
+     ],
+     [
+      "2026-09-17",
+      76417.01
+     ],
+     [
+      "2026-09-18",
+      80883.87
+     ],
+     [
+      "2026-09-19",
+      81249.99
+     ],
+     [
+      "2026-09-20",
+      81178.0
+     ],
+     [
+      "2026-09-21",
+      86620.0
+     ],
+     [
+      "2026-09-22",
+      86208.56
+     ],
+     [
+      "2026-09-23",
+      84397.6
+     ],
+     [
+      "2026-09-24",
+      84410.24
+     ],
+     [
+      "2026-09-25",
+      84099.99
+     ],
+     [
+      "2026-09-26",
+      84433.1
+     ],
+     [
+      "2026-09-27",
+      84472.0
+     ],
+     [
+      "2026-09-28",
+      83500.01
+     ],
+     [
+      "2026-09-29",
+      83663.66
+     ],
+     [
+      "2026-09-30",
+      83623.6
+     ],
+     [
+      "2026-10-01",
+      84880.05
+     ],
+     [
+      "2026-10-02",
+      84518.01
+     ],
+     [
+      "2026-10-03",
+      84753.56
+     ],
+     [
+      "2026-10-04",
+      86530.0
+     ],
+     [
+      "2026-10-05",
+      85766.87
+     ],
+     [
+      "2026-10-06",
+      85549.93
+     ],
+     [
+      "2026-10-07",
+      83321.81
+     ],
+     [
+      "2026-10-08",
+      81754.45
+     ],
+     [
+      "2026-10-09",
+      82635.55
+     ],
+     [
+      "2026-10-10",
+      82988.36
+     ],
+     [
+      "2026-10-11",
+      83773.12
+     ],
+     [
+      "2026-10-12",
+      81850.0
+     ],
+     [
+      "2026-10-13",
+      83169.0
+     ],
+     [
+      "2026-10-14",
+      81682.01
+     ],
+     [
+      "2026-10-15",
+      82245.93
+     ],
+     [
+      "2026-10-16",
+      81615.64
+     ],
+     [
+      "2026-10-17",
+      81491.04
+     ],
+     [
+      "2026-10-18",
+      82116.0
+     ],
+     [
+      "2026-10-19",
+      81938.4
+     ],
+     [
+      "2026-10-20",
+      83028.15
+     ],
+     [
+      "2026-10-21",
+      84093.42
+     ],
+     [
+      "2026-10-22",
+      81416.09
+     ],
+     [
+      "2026-10-23",
+      81189.43
+     ],
+     [
+      "2026-10-24",
+      80888.16
+     ],
+     [
+      "2026-10-25",
+      80154.09
+     ],
+     [
+      "2026-10-26",
+      80150.56
+     ],
+     [
+      "2026-10-27",
+      80909.77
+     ],
+     [
+      "2026-10-28",
+      81343.5
+     ],
+     [
+      "2026-10-29",
+      77991.89
+     ],
+     [
+      "2026-10-30",
+      77368.77
+     ],
+     [
+      "2026-10-31",
+      77582.02
+     ],
+     [
+      "2026-11-01",
+      78354.0
+     ],
+     [
+      "2026-11-02",
+      76816.0
+     ],
+     [
+      "2026-11-03",
+      77453.86
+     ],
+     [
+      "2026-11-04",
+      80504.01
+     ],
+     [
+      "2026-11-05",
+      76088.01
+     ],
+     [
+      "2026-11-06",
+      75844.0
+     ],
+     [
+      "2026-11-07",
+      75867.59
+     ],
+     [
+      "2026-11-08",
+      74851.44
+     ],
+     [
+      "2026-11-09",
+      75368.41
+     ],
+     [
+      "2026-11-10",
+      73796.06
+     ],
+     [
+      "2026-11-11",
+      74015.19
+     ],
+     [
+      "2026-11-12",
+      71460.0
+     ],
+     [
+      "2026-11-13",
+      68314.0
+     ],
+     [
+      "2026-11-14",
+      64150.0
+     ],
+     [
+      "2026-11-15",
+      65351.05
+     ],
+     [
+      "2026-11-16",
+      64882.87
+     ],
+     [
+      "2026-11-17",
+      64947.35
+     ],
+     [
+      "2026-11-18",
+      63068.22
+     ],
+     [
+      "2026-11-19",
+      61986.73
+     ],
+     [
+      "2026-11-20",
+      58951.51
+     ],
+     [
+      "2026-11-21",
+      60215.77
+     ],
+     [
+      "2026-11-22",
+      61271.08
+     ],
+     [
+      "2026-11-23",
+      61270.93
+     ],
+     [
+      "2026-11-24",
+      59832.0
+     ],
+     [
+      "2026-11-25",
+      60458.01
+     ],
+     [
+      "2026-11-26",
+      60577.18
+     ],
+     [
+      "2026-11-27",
+      59923.1
+     ],
+     [
+      "2026-11-28",
+      59373.34
+     ],
+     [
+      "2026-11-29",
+      60013.02
+     ],
+     [
+      "2026-11-30",
+      59612.76
+     ],
+     [
+      "2026-12-01",
+      59696.32
+     ],
+     [
+      "2026-12-02",
+      58934.83
+     ],
+     [
+      "2026-12-03",
+      52853.16
+     ],
+     [
+      "2026-12-04",
+      45500.0
+     ],
+     [
+      "2026-12-05",
+      43078.71
+     ],
+     [
+      "2026-12-06",
+      46428.74
+     ],
+     [
+      "2026-12-07",
+      47428.06
+     ],
+     [
+      "2026-12-08",
+      47328.08
+     ],
+     [
+      "2026-12-09",
+      50433.05
+     ],
+     [
+      "2026-12-10",
+      46920.25
+     ],
+     [
+      "2026-12-11",
+      46962.88
+     ],
+     [
+      "2026-12-12",
+      47625.38
+     ],
+     [
+      "2026-12-13",
+      47601.21
+     ],
+     [
+      "2026-12-14",
+      45740.22
+     ],
+     [
+      "2026-12-15",
+      44306.35
+     ],
+     [
+      "2026-12-16",
+      44038.03
+     ],
+     [
+      "2026-12-17",
+      44843.37
+     ],
+     [
+      "2026-12-18",
+      45741.63
+     ],
+     [
+      "2026-12-19",
+      47076.66
+     ],
+     [
+      "2026-12-20",
+      46442.97
+     ],
+     [
+      "2026-12-21",
+      45047.52
+     ],
+     [
+      "2026-12-22",
+      48033.77
+     ]
+    ]
+   },
+   {
+    "id": "ETH",
+    "name": "Ethereum",
+    "unit": "USDT",
+    "source": "Binance ETHUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/ETH_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      2252.8
+     ],
+     [
+      "2026-08-20",
+      2326.82
+     ],
+     [
+      "2026-08-21",
+      2516.3
+     ],
+     [
+      "2026-08-22",
+      2422.6
+     ],
+     [
+      "2026-08-23",
+      2463.41
+     ],
+     [
+      "2026-08-24",
+      2482.31
+     ],
+     [
+      "2026-08-25",
+      2442.64
+     ],
+     [
+      "2026-08-26",
+      2506.78
+     ],
+     [
+      "2026-08-27",
+      2510.94
+     ],
+     [
+      "2026-08-28",
+      2442.8
+     ],
+     [
+      "2026-08-29",
+      2457.67
+     ],
+     [
+      "2026-08-30",
+      2416.88
+     ],
+     [
+      "2026-08-31",
+      2467.65
+     ],
+     [
+      "2026-09-01",
+      2418.57
+     ],
+     [
+      "2026-09-02",
+      2391.92
+     ],
+     [
+      "2026-09-03",
+      2507.51
+     ],
+     [
+      "2026-09-04",
+      2455.85
+     ],
+     [
+      "2026-09-05",
+      2480.34
+     ],
+     [
+      "2026-09-06",
+      2514.48
+     ],
+     [
+      "2026-09-07",
+      2490.16
+     ],
+     [
+      "2026-09-08",
+      2485.06
+     ],
+     [
+      "2026-09-09",
+      2468.13
+     ],
+     [
+      "2026-09-10",
+      2438.27
+     ],
+     [
+      "2026-09-11",
+      2516.43
+     ],
+     [
+      "2026-09-12",
+      2525.93
+     ],
+     [
+      "2026-09-13",
+      2477.1
+     ],
+     [
+      "2026-09-14",
+      2515.75
+     ],
+     [
+      "2026-09-15",
+      2398.26
+     ],
+     [
+      "2026-09-16",
+      2418.26
+     ],
+     [
+      "2026-09-17",
+      2447.28
+     ],
+     [
+      "2026-09-18",
+      2612.14
+     ],
+     [
+      "2026-09-19",
+      2632.69
+     ],
+     [
+      "2026-09-20",
+      2645.21
+     ],
+     [
+      "2026-09-21",
+      2776.19
+     ],
+     [
+      "2026-09-22",
+      2753.63
+     ],
+     [
+      "2026-09-23",
+      2684.71
+     ],
+     [
+      "2026-09-24",
+      2688.05
+     ],
+     [
+      "2026-09-25",
+      2691.61
+     ],
+     [
+      "2026-09-26",
+      2696.33
+     ],
+     [
+      "2026-09-27",
+      2688.65
+     ],
+     [
+      "2026-09-28",
+      2688.71
+     ],
+     [
+      "2026-09-29",
+      2677.98
+     ],
+     [
+      "2026-09-30",
+      2686.01
+     ],
+     [
+      "2026-10-01",
+      2706.42
+     ],
+     [
+      "2026-10-02",
+      2668.59
+     ],
+     [
+      "2026-10-03",
+      2687.23
+     ],
+     [
+      "2026-10-04",
+      2726.94
+     ],
+     [
+      "2026-10-05",
+      2709.98
+     ],
+     [
+      "2026-10-06",
+      2697.49
+     ],
+     [
+      "2026-10-07",
+      2574.14
+     ],
+     [
+      "2026-10-08",
+      2474.8
+     ],
+     [
+      "2026-10-09",
+      2487.7
+     ],
+     [
+      "2026-10-10",
+      2506.52
+     ],
+     [
+      "2026-10-11",
+      2536.94
+     ],
+     [
+      "2026-10-12",
+      2447.17
+     ],
+     [
+      "2026-10-13",
+      2497.95
+     ],
+     [
+      "2026-10-14",
+      2421.6
+     ],
+     [
+      "2026-10-15",
+      2442.08
+     ],
+     [
+      "2026-10-16",
+      2423.54
+     ],
+     [
+      "2026-10-17",
+      2402.82
+     ],
+     [
+      "2026-10-18",
+      2410.31
+     ],
+     [
+      "2026-10-19",
+      2408.01
+     ],
+     [
+      "2026-10-20",
+      2449.2
+     ],
+     [
+      "2026-10-21",
+      2473.76
+     ],
+     [
+      "2026-10-22",
+      2389.14
+     ],
+     [
+      "2026-10-23",
+      2387.6
+     ],
+     [
+      "2026-10-24",
+      2358.82
+     ],
+     [
+      "2026-10-25",
+      2329.87
+     ],
+     [
+      "2026-10-26",
+      2324.55
+     ],
+     [
+      "2026-10-27",
+      2350.36
+     ],
+     [
+      "2026-10-28",
+      2359.68
+     ],
+     [
+      "2026-10-29",
+      2253.13
+     ],
+     [
+      "2026-10-30",
+      2245.54
+     ],
+     [
+      "2026-10-31",
+      2255.66
+     ],
+     [
+      "2026-11-01",
+      2275.31
+     ],
+     [
+      "2026-11-02",
+      2253.29
+     ],
+     [
+      "2026-11-03",
+      2274.77
+     ],
+     [
+      "2026-11-04",
+      2424.61
+     ],
+     [
+      "2026-11-05",
+      2238.01
+     ],
+     [
+      "2026-11-06",
+      2238.67
+     ],
+     [
+      "2026-11-07",
+      2240.24
+     ],
+     [
+      "2026-11-08",
+      2127.46
+     ],
+     [
+      "2026-11-09",
+      2135.24
+     ],
+     [
+      "2026-11-10",
+      2053.21
+     ],
+     [
+      "2026-11-11",
+      2056.36
+     ],
+     [
+      "2026-11-12",
+      2019.74
+     ],
+     [
+      "2026-11-13",
+      1929.88
+     ],
+     [
+      "2026-11-14",
+      1769.2
+     ],
+     [
+      "2026-11-15",
+      1835.35
+     ],
+     [
+      "2026-11-16",
+      1820.67
+     ],
+     [
+      "2026-11-17",
+      1824.88
+     ],
+     [
+      "2026-11-18",
+      1777.19
+     ],
+     [
+      "2026-11-19",
+      1757.32
+     ],
+     [
+      "2026-11-20",
+      1623.09
+     ],
+     [
+      "2026-11-21",
+      1685.63
+     ],
+     [
+      "2026-11-22",
+      1724.33
+     ],
+     [
+      "2026-11-23",
+      1710.65
+     ],
+     [
+      "2026-11-24",
+      1680.11
+     ],
+     [
+      "2026-11-25",
+      1692.65
+     ],
+     [
+      "2026-11-26",
+      1689.85
+     ],
+     [
+      "2026-11-27",
+      1662.48
+     ],
+     [
+      "2026-11-28",
+      1647.4
+     ],
+     [
+      "2026-11-29",
+      1656.21
+     ],
+     [
+      "2026-11-30",
+      1665.49
+     ],
+     [
+      "2026-12-01",
+      1663.52
+     ],
+     [
+      "2026-12-02",
+      1647.16
+     ],
+     [
+      "2026-12-03",
+      1614.46
+     ],
+     [
+      "2026-12-04",
+      1414.43
+     ],
+     [
+      "2026-12-05",
+      1329.78
+     ],
+     [
+      "2026-12-06",
+      1431.96
+     ],
+     [
+      "2026-12-07",
+      1442.96
+     ],
+     [
+      "2026-12-08",
+      1429.18
+     ],
+     [
+      "2026-12-09",
+      1510.15
+     ],
+     [
+      "2026-12-10",
+      1449.36
+     ],
+     [
+      "2026-12-11",
+      1449.66
+     ],
+     [
+      "2026-12-12",
+      1458.35
+     ],
+     [
+      "2026-12-13",
+      1469.86
+     ],
+     [
+      "2026-12-14",
+      1384.6
+     ],
+     [
+      "2026-12-15",
+      1381.24
+     ],
+     [
+      "2026-12-16",
+      1360.46
+     ],
+     [
+      "2026-12-17",
+      1437.69
+     ],
+     [
+      "2026-12-18",
+      1515.79
+     ],
+     [
+      "2026-12-19",
+      1564.01
+     ],
+     [
+      "2026-12-20",
+      1541.58
+     ],
+     [
+      "2026-12-21",
+      1487.46
+     ],
+     [
+      "2026-12-22",
+      1546.79
+     ]
+    ]
+   }
+  ]
+ }
+}

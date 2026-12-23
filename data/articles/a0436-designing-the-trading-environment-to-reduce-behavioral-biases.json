@@ -1,0 +1,1660 @@
+{
+ "slug": "a0436-designing-the-trading-environment-to-reduce-behavioral-biases",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T11:19:06+00:00",
+ "cat": "psychology",
+ "level": "advanced",
+ "markets": [
+  "NDX",
+  "SPX"
+ ],
+ "snapshot": [
+  {
+   "id": "NDX",
+   "name": "Nasdaq 100",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 27897.92,
+   "chg_1d": 0.26,
+   "chg_1w": 7.5,
+   "chg_1m": 5.21,
+   "chg_1y": 11.51,
+   "source": "Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/"
+  },
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 7349.16,
+   "chg_1d": 0.66,
+   "chg_1w": 5.22,
+   "chg_1m": 2.42,
+   "chg_1y": 8.48,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    []
+   ],
+   [
+    [
+     11,
+     8
+    ],
+    [
+     10
+    ],
+    [
+     6
+    ],
+    [
+     5
+    ],
+    [
+     9
+    ]
+   ],
+   [
+    [
+     4
+    ],
+    [
+     12,
+     9
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     13
+    ]
+   ],
+   [
+    [
+     4
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     5
+    ],
+    [
+     8,
+     13
+    ],
+    []
+   ],
+   [
+    [
+     3
+    ],
+    [
+     12
+    ],
+    [
+     5
+    ],
+    [
+     1
+    ],
+    []
+   ],
+   [
+    [],
+    [
+     4
+    ],
+    [
+     7
+    ],
+    [],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "li",
+    "li",
+    "li",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    4
+   ],
+   [
+    6
+   ],
+   [
+    5
+   ],
+   [],
+   [
+    8
+   ],
+   [
+    13
+   ]
+  ],
+  "mistakes": [
+   [],
+   [
+    6
+   ],
+   [
+    5
+   ],
+   [
+    9
+   ]
+  ],
+  "terms": [
+   [],
+   [
+    10
+   ],
+   [
+    6
+   ],
+   [
+    4
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "119.3 ÷ (1.50 × 1000) × 100",
+      "result": "7.95",
+      "given": {
+       "billions per trillion": 1000
+      }
+     }
+    ],
+    [
+     {
+      "expr": "0.1442 ÷ 0.0863",
+      "result": "1.67",
+      "given": {}
+     },
+     {
+      "expr": "0.1442 - 0.0863",
+      "result": "0.0579",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "10000 × -4.7 ÷ 100",
+      "result": "-470",
+      "given": {
+       "hypothetical position (USD)": 10000
+      }
+     }
+    ],
+    [
+     {
+      "expr": "27897.92 × (1 - 5 ÷ 100)",
+      "result": "26503.02",
+      "given": {
+       "hypothetical stop distance (%)": 5
+      }
+     }
+    ],
+    [
+     {
+      "expr": "50000 × 1 ÷ 100",
+      "result": "500",
+      "given": {
+       "hypothetical account (USD)": 50000,
+       "hypothetical risk per trade (%)": 1
+      }
+     },
+     {
+      "expr": "500 ÷ (5 ÷ 100)",
+      "result": "10000",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "استراتژی‌های طراحی محیط معاملاتی برای کاهش تورش‌های رفتاری",
+   "dek": "بیاموزید که چگونه می‌توان به‌جای جنگیدن با تورش‌های رفتاری، محیط معاملاتی را طوری طراحی کرد که سفارش خودکار، تواتر ارزیابی، پیش‌فرض‌ها و شرایط جسمی معامله‌گر به نفع تصمیم منطقی کار کنند؛ با محاسبهٔ هزینهٔ این تورش‌ها بر دادهٔ همین هفته.",
+   "sections": [
+    {
+     "h": "بستر موضوع: کوچک‌شدن بی‌سابقهٔ بدهی اعتباری و جهش هفتگی شاخص‌ها",
+     "t": [
+      "طبق دادهٔ FINRA، بدهی اعتباری (Margin Debt) سرمایه‌گذاران آمریکایی که امسال به رکورد 1.50 تریلیون دلار رسیده بود، در دو ماه 119.3 میلیارد دلار کوچک شد؛ تنها در نوامبر 87.6 میلیارد دلار کاهش یافت و به 1.36 تریلیون دلار رسید، که بزرگ‌ترین افت یک‌ماههٔ دلاری در سوابق FINRA است. در همین دوره شاخص نیمه‌هادی PHLX 17.1 درصد افت کرد.",
+      "اما فقط چند هفته بعد، Nasdaq 100 در یک هفته 7.5 درصد و S&P 500 حدود 5.22 درصد بالا رفتند. چنین نوسان‌های تند و پی‌درپی دقیقاً همان شرایطی است که در آن تصمیم‌های هیجانی، فروش زودهنگام سودها، نگه‌داشتن زیان‌ها و معامله‌های بیش از حد شدت می‌گیرد.",
+      "پرسش اصلی این مقاله این است: اگر دانستن تورش برای حذف آن کافی نیست، چه تغییری در «محیط» معامله‌گر می‌تواند رفتار او را به‌طور قابل‌اندازه‌گیری اصلاح کند؟"
+     ]
+    },
+    {
+     "h": "مفهوم: معماری انتخاب در میز معاملاتی",
+     "t": [
+      "معماری انتخاب (Choice Architecture) یعنی طراحی آگاهانهٔ شرایطی که تصمیم در آن گرفته می‌شود: گزینهٔ پیش‌فرض، زمان‌بندی دیدن نتایج، میزان اصطکاک برای اقدام و قالب نمایش اطلاعات. پژوهش‌ها نشان می‌دهد افراد به‌طور نامتناسبی به وضع موجود و گزینهٔ پیش‌فرض می‌چسبند؛ همین چسبندگی را می‌توان به‌جای دشمن، به ابزار تبدیل کرد.",
+      "اثر تمایلی (Disposition Effect): تمایل به فروش زودهنگام موقعیت‌های سودده و نگه‌داشتن موقعیت‌های زیان‌ده.",
+      "زیان‌گریزی کوته‌بینانه (Myopic Loss Aversion): ترکیب حساسیت بیشتر به زیان نسبت به سود با ارزیابی مکرر پرتفوی.",
+      "معامله‌گری ناشی از توجه (Attention-Induced Trading): خرید سهامی که فقط به‌خاطر دیده‌شدن در فهرست‌ها و اعلان‌ها توجه را جلب کرده‌اند.",
+      "بیش‌معامله‌گری (Overtrading): معامله‌ای که هزینه‌اش از ارزش اطلاعاتی آن بیشتر است."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: کدام تغییر محیطی واقعاً اثر دارد",
+     "t": [
+      "فیشباخر، هافمن و شودی (2017) در آزمایشی کنترل‌شده نشان دادند که امکان استفاده از سفارش‌های حد ضرر و حد سود خودکار، اثر تمایلی را به‌طور معناداری کاهش می‌دهد، اما «یادآوری» برنامهٔ فروش هنگام رسیدن قیمت به حد، چنین اثری ندارد. نتیجهٔ کلیدی: تعهد پیشینی به فروش خودکار، علّی است؛ یادآوری صرف کافی نیست.",
+      "اودین در داده‌های 10000 حساب کارگزاری، نسبت تحقق سود (PGR) را 0.1442 و نسبت تحقق زیان (PLR) را 0.0863 یافت و نشان داد سهامی که ارزششان بالا رفته بود تقریباً 65 درصد بیشتر احتمال فروش داشتند. در پژوهشی دیگر، بازده متوسط اوراق خریداری‌شده 3.3 درصد کمتر از اوراق فروخته‌شده بود.",
+      "بنارتزی و تالر (1995) نشان دادند صرف ریسک سهام با پارامترهای نظریهٔ چشم‌انداز سازگار است اگر سرمایه‌گذاران پرتفوی را سالانه ارزیابی کنند. هایگ و لیست (2005) با معامله‌گران بورس CBOT دریافتند که حرفه‌ای‌ها حتی بیش از دانشجویان رفتار سازگار با زیان‌گریزی کوته‌بینانه نشان می‌دهند؛ یعنی تجربه، جایگزین طراحی محیط نیست.",
+      "باربر، هوانگ، اودین و شوارتز (2022) گزارش کردند بازده غیرعادی 20 روزهٔ پرخریدترین سهام روزانهٔ کاربران رابین‌هود به‌طور متوسط −4.7 درصد بوده و قطعی‌های این پلتفرم، معامله در سهام پرتوجه را به‌طور نامتناسبی کاهش داده است؛ یعنی اصطکاک، معاملهٔ توجه‌محور را کم می‌کند. مادریان و شی (2001) نیز نشان دادند تغییر صرف گزینهٔ پیش‌فرض، بدون تغییر هیچ ویژگی اقتصادی، رفتار پس‌انداز را به‌شدت دگرگون کرد.",
+      "شرایط جسمی هم بخشی از محیط است: در پژوهش ونکاترامان و همکاران روی گروهی از بزرگسالان سالم، یک شب بی‌خوابی راهبرد تصمیم‌گیری پرریسک را از دفاع در برابر زیان به جست‌وجوی سود بیشتر تغییر داد و افراد ریسک‌پذیرتر شدند."
+     ]
+    },
+    {
+     "h": "چارچوب کاربردی: طراحی محیط در چهار لایه",
+     "t": [
+      "لایهٔ پیش از معامله: حد ضرر و حد سود به‌صورت سفارش خودکار و هم‌زمان با ورود ثبت شود، نه به‌صورت هشدار یا یادداشت؛ شواهد نشان می‌دهد فقط تعهد خودکار اثر علّی دارد.",
+      "لایهٔ حین معامله: نمایش لحظه‌ای سود و زیان حذف یا محدود شود و ارزیابی پرتفوی در فواصل از پیش تعیین‌شده انجام گیرد تا اثر زیان‌گریزی کوته‌بینانه کاهش یابد.",
+      "لایهٔ اصطکاک: فهرست‌های «پرطرفدارترین» و اعلان‌های قیمتی از صفحهٔ اصلی حذف شوند و هر سفارش خارج از برنامه، یک مرحلهٔ تأیید با ذکر دلیل داشته باشد.",
+      "لایهٔ پیش‌فرض‌ها و شرایط جسمی: اندازهٔ پیش‌فرض موقعیت کوچک تعیین شود، تغییر آن نیاز به اقدام آگاهانه داشته باشد و پس از کم‌خوابی، معامله‌های جدید به حالت تعلیق درآیند.",
+      "منطق مشترک این چهار لایه آن است که تصمیم درست، «مسیر کم‌هزینه» باشد و تصمیم هیجانی نیازمند صرف انرژی آگاهانه."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: هزینهٔ کمّی تورش‌ها و طراحی یک قاعدهٔ خودکار",
+     "t": [
+      "گام 1، ابعاد کاهش اهرم: سهم کاهش دوماههٔ بدهی اعتباری از اوج آن برابر 119.3 ÷ (1.50 × 1000) × 100 = 7.95 درصد است (هر تریلیون برابر 1000 میلیارد)، که با «حدود 8 درصد» گزارش‌شده سازگار است.",
+      "گام 2، شدت اثر تمایلی: نسبت PGR به PLR برابر 0.1442 ÷ 0.0863 = 1.67 و فاصلهٔ آن‌ها 0.1442 − 0.0863 = 0.0579 است؛ یعنی در آن نمونه، احتمال تحقق سود حدود 1.67 برابر احتمال تحقق زیان بوده است.",
+      "گام 3، هزینهٔ معاملهٔ توجه‌محور: اگر موقعیت فرضی 10000 دلاری در سهامی با مشخصات میانگین پرخریدترین سهام رابین‌هود گرفته شود، بازده غیرعادی متوسط 20 روزه معادل 10000 × (−4.7) ÷ 100 = −470 دلار، یعنی 470 دلار عقب‌ماندگی نسبی از بازار است.",
+      "گام 4، قاعدهٔ خودکار روی Nasdaq 100: با بستهٔ 27897.92 و حد ضرر فرضی 5 درصدی که هم‌زمان با ورود ثبت شود، سطح خروج 27897.92 × (1 − 5 ÷ 100) = 26503.02 است. این سطح پیش از ورود تعیین می‌شود و در طول معامله قابل جابه‌جایی به سمت زیان بیشتر نیست.",
+      "گام 5، ریسک دلاری همین قاعده: با حساب فرضی 50000 دلاری و ریسک فرضی 1 درصد در هر معامله، حداکثر زیان مجاز 50000 × 1 ÷ 100 = 500 دلار و اندازهٔ موقعیت 500 ÷ (5 ÷ 100) = 10000 دلار است؛ یعنی فاصلهٔ حد ضرر، اندازهٔ موقعیت را تعیین می‌کند، نه هیجان لحظه."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "سفارش حد ضرر خودکار در بازارهای پرشکاف ممکن است با لغزش قابل‌توجه اجرا شود؛ طراحی محیط ریسک قیمت را حذف نمی‌کند، فقط تصمیم هیجانی را کنار می‌گذارد.",
+      "تکیه بر هشدار و یادآوری به‌جای سفارش خودکار؛ شواهد آزمایشگاهی نشان می‌دهد یادآوری اثر تمایلی را کاهش نمی‌دهد.",
+      "فرض این‌که تجربه به‌تنهایی تورش را حذف می‌کند؛ معامله‌گران حرفه‌ای در آزمایش هایگ و لیست زیان‌گریزی کوته‌بینانهٔ بیشتری نشان دادند.",
+      "نتایج پژوهش‌ها میانگین گروه‌ها را نشان می‌دهد و ضریب‌ها مستقیماً به یک فرد یا یک دورهٔ خاص قابل انتقال نیستند.",
+      "هدف این چارچوب بهبود فرایند تصمیم است، نه پیش‌بینی بازار یا تضمین سود. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "حد ضرر و حد سود را هم‌زمان با ورود به‌صورت سفارش خودکار ثبت کنید.",
+    "زمان‌های ارزیابی پرتفوی را از پیش تعیین کنید و نمایش لحظه‌ای سود و زیان را محدود کنید.",
+    "فهرست‌های پرطرفدار و اعلان‌های قیمتی را از صفحهٔ اصلی پلتفرم حذف کنید.",
+    "برای هر سفارش خارج از برنامه، دلیل کتبی ثبت کنید.",
+    "اندازهٔ پیش‌فرض موقعیت را کوچک و تغییر آن را آگاهانه کنید.",
+    "پس از شب کم‌خوابی، ورود به معاملهٔ جدید را به تعویق بیندازید."
+   ],
+   "mistakes": [
+    "جابه‌جا کردن حد ضرر به سمت زیان بیشتر در طول معامله.",
+    "ارزیابی پرتفوی در هر دقیقه و واکنش به نوسان‌های کوتاه.",
+    "خرید سهمی فقط چون در فهرست پرمعامله‌ترین‌ها دیده شده است.",
+    "معامله‌های پرتعداد با این تصور که فعالیت بیشتر یعنی بازده بیشتر."
+   ],
+   "terms": [
+    [
+     "Choice Architecture",
+     "طراحی آگاهانهٔ شرایط تصمیم، شامل گزینهٔ پیش‌فرض، اصطکاک و قالب نمایش اطلاعات."
+    ],
+    [
+     "Disposition Effect",
+     "تمایل به فروش زودهنگام موقعیت‌های سودده و نگه‌داشتن موقعیت‌های زیان‌ده."
+    ],
+    [
+     "Myopic Loss Aversion",
+     "ترکیب زیان‌گریزی با ارزیابی مکرر پرتفوی که ریسک‌پذیری را به‌طور غیرمنطقی کاهش می‌دهد."
+    ],
+    [
+     "Pre-commitment",
+     "تعهد پیشینی به یک اقدام، مانند سفارش خودکار، پیش از قرار گرفتن در شرایط هیجانی."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Nasdaq 100 — Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Nasdaq 100 (pts), source Nasdaq 100 · Yahoo Finance: daily close 27897.92 on 2026-12-21; change over 1 day: 0.26%; change over 1 week: 7.5%; change over 1 month: 5.21%; change over 1 year: 11.51%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7349.16 on 2026-12-21; change over 1 day: 0.66%; change over 1 week: 5.22%; change over 1 month: 2.42%; change over 1 year: 8.48%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "US Margin Debt Drops $119 Billion, Topping 2008, as Hedge Funds Flee AI Stocks",
+   "url": "https://beincrypto.com/us-margin-debt-drop-tops-2008/",
+   "publisher": "BeInCrypto",
+   "date": "2026-12-14",
+   "excerpt": "Americans borrowed a record $1.50 trillion from their brokers this year to buy stocks. In two months, that debt shrank by $119.3 billion ... This time, about 8% is gone, and hedge funds have already turned against tech stocks. November alone wiped out $87.6 billion, the largest one-month dollar drop in FINRA's records. ... The decline edges past the $118 billion slide in late 2008, FINRA data shows. ... Investors cut margin balances by $87.6 billion in November to $1.36 trillion, per FINRA data going back to 1997 ... the PHLX Semiconductor Index fell 17.1% ... November's $1.36 trillion balance is still higher than any month on record before May 2026.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "paper",
+   "title": "The Causal Effect of Stop-Loss and Take-Gain Orders on the Disposition Effect",
+   "url": "https://ideas.repec.org/a/oup/rfinst/v30y2017i6p2110-2129..html",
+   "publisher": "Oxford University Press",
+   "date": "2017-06-01",
+   "excerpt": "We investigate whether automatic selling devices causally reduce investors' disposition effect (DE) in a laboratory experiment. ... Investors in the treatment group use stop-loss and take-gain options to automatically sell assets. In addition, we introduce a reminder condition that reminds investors about their selling plan if a limit is hit. Results show that the automatic selling device treatment significantly reduces the DEs, but the reminder treatment does not. Thus, the opportunity to ex ante commit to automatically selling at a loss causally reduces the disposition effect.",
+   "authors": "Urs Fischbacher, Gerson Hoffmann, Simeon Schudy",
+   "venue": "The Review of Financial Studies",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "paper",
+   "title": "Attention-Induced Trading and Returns: Evidence from Robinhood Users",
+   "url": "https://ideas.repec.org/a/bla/jfinan/v77y2022i6p3141-3190.html",
+   "publisher": "American Finance Association / Wiley",
+   "date": "2022-12-01",
+   "excerpt": "Average 20‐day abnormal returns are −4.7% for the top stocks purchased each day. ... Robinhood outages disproportionately reduce trading in high‐attention stocks.",
+   "authors": "Brad M. Barber, Xing Huang, Terrance Odean, Christopher Schwarz",
+   "venue": "Journal of Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "paper",
+   "title": "Myopic Loss Aversion and the Equity Premium Puzzle",
+   "url": "https://www.nber.org/papers/w4369",
+   "publisher": "NBER / Oxford University Press",
+   "date": "1995-02-01",
+   "excerpt": "First, investors are assumed to be 'loss averse' meaning they are distinctly more sensitive to losses than to gains. Second, investors are assumed to evaluate their portfolios frequently, even if they have long-term investment goals such as saving for retirement or managing a pension plan. We dub this combination 'myopic loss aversion'. Using simulations we find that the size of the equity premium is consistent with the previously estimated parameters of prospect theory if investors evaluate their portfolios annually. That is, investors appear to choose portfolios as if they were operating with a time horizon of about one year.",
+   "authors": "Shlomo Benartzi, Richard H. Thaler",
+   "venue": "Quarterly Journal of Economics",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Do Professional Traders Exhibit Myopic Loss Aversion? An Experimental Analysis",
+   "url": "https://ideas.repec.org/a/bla/jfinan/v60y2005i1p523-534.html",
+   "publisher": "American Finance Association / Wiley",
+   "date": "2005-02-01",
+   "excerpt": "Using traders recruited from the CBOT, we do indeed find behavioral differences between professionals and students, but rather than discovering that the anomaly is muted, we find that traders exhibit behavior consistent with MLA to a greater extent than students.",
+   "authors": "Michael S. Haigh, John A. List",
+   "venue": "Journal of Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "The Power of Suggestion: Inertia in 401(k) Participation and Savings Behavior",
+   "url": "https://www.nber.org/papers/w7682",
+   "publisher": "NBER; Quarterly Journal of Economics",
+   "date": "2001",
+   "excerpt": "In this paper, we analyze the 401(k) savings behavior of employees in a large U.S. corporation ... Before the plan change, employees were required to affirmatively elect participation in the 401(k) plan. ... After the plan change, employees were automatically and immediately enrolled in the 401(k) plan ... Although none of the economic features of the plan changed, this switch to automatic enrollment ... dramatically changed the savings behavior of employees. ... First, 401(k) participation is significantly higher under automatic enrollment. ... A substantial fraction of 401(k) participants hired under automatic enrollment exhibit what we call default' ... behavior--sticking to both the default contribution rate and the default fund allocation ... This default' behavior appears to result both from participant inertia and from many employees ... taking the default as investment advice on the part of the company.",
+   "authors": "Brigitte C. Madrian, Dennis F. Shea",
+   "venue": "Quarterly Journal of Economics",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Do Investors Trade Too Much?",
+   "url": "https://econweb.ucsd.edu/~jandreon/Econ264/papers/Odean%20AER%201999.pdf",
+   "publisher": "American Economic Association",
+   "date": "1999-12-01",
+   "excerpt": "but on average the securities they buy underperform those they sell. ... the average return to a purchased security is 3.3 percent lower than the average return to a security sold. ... There are 97,483 such trades: 49,948 purchases and 47,535 sales. ... The trades file includes the records of all trades made in the 10,000 accounts from January 1987 through December 1993.",
+   "authors": "Terrance Odean",
+   "venue": "American Economic Review",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "ref",
+   "title": "Disposition effect — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Disposition_effect",
+   "publisher": "Wikipedia",
+   "date": "2026-11-09",
+   "excerpt": "The disposition effect is the tendency, or disposition, of investors to sell their winning positions too early ... In a 1985 paper, Hersh Shefrin and Meir Statman coined the term disposition effect ... In particular, prospect theory does not explain the full disposition effect.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Status Quo Bias in Decision Making",
+   "url": "https://ideas.repec.org/a/kap/jrisku/v1y1988i1p7-59.html",
+   "publisher": "Kluwer Academic Publishers / Springer",
+   "date": "1988",
+   "excerpt": "Most real decisions, unlike those of economics texts, have a status quo alternative--that is, doing nothing ... or maintaining one's current or previous decision. ... A series of decision-making experiments shows that individuals disproportionately stick with the status quo. ... Data on the selections of health plans and retirement programs by faculty members reveal that the status quo bias ... is substantial in important real decisions. ... Economics, psychology, and decision theory provide possible explanations for this bias.",
+   "authors": "William Samuelson, Richard Zeckhauser",
+   "venue": "Journal of Risk and Uncertainty",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "web",
+   "title": "The Courage of Misguided Convictions: The Trading Behavior of Individual Investors (working paper)",
+   "url": "https://faculty.haas.berkeley.edu/odean/Papers/Courage/Courage.pdf",
+   "publisher": "University of California, Davis",
+   "date": "1999-07-01",
+   "excerpt": "For this new dataset, the PGR measure is 0.1442 and the PLR measure is 0.0863. ... stocks that had increased in value were approximately 65 percent more likely to be sold",
+   "authors": "Terrance Odean",
+   "venue": null,
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Sleep Deprivation Biases the Neural Mechanisms Underlying Economic Preferences",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6622793",
+   "publisher": "Society for Neuroscience",
+   "date": "2011-03-09",
+   "excerpt": "Twenty-nine healthy young adults ... were monitored in the laboratory from 6:00 P.M. onwards ... scanning took place at 6:00 A.M. the next day ... a single night of SD evoked a strategy shift during risky decision making ... from defending against losses to seeking increased gains ... Participants were more risk-seeking following SD. ... The shift in economic preferences was not correlated with changes in psychomotor vigilance.",
+   "authors": "Vinod Venkatraman et al.",
+   "venue": "The Journal of Neuroscience",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  }
+ ],
+ "words": 1187,
+ "read_min": 6,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 436,
+ "queue_by": "omid",
+ "publish_at": "2027-02-23T16:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "NDX",
+    "name": "Nasdaq 100",
+    "unit": "pts",
+    "source": "Nasdaq 100 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5ENDX/",
+    "pts": [
+     [
+      "2026-06-24",
+      29220.06
+     ],
+     [
+      "2026-06-25",
+      29440.32
+     ],
+     [
+      "2026-06-26",
+      29118.24
+     ],
+     [
+      "2026-06-29",
+      29774.75
+     ],
+     [
+      "2026-06-30",
+      30276.35
+     ],
+     [
+      "2026-07-01",
+      29809.13
+     ],
+     [
+      "2026-07-02",
+      29329.21
+     ],
+     [
+      "2026-07-06",
+      29697.87
+     ],
+     [
+      "2026-07-07",
+      29173.02
+     ],
+     [
+      "2026-07-08",
+      29252.56
+     ],
+     [
+      "2026-07-09",
+      29727.1
+     ],
+     [
+      "2026-07-10",
+      29825.11
+     ],
+     [
+      "2026-07-13",
+      29264.1
+     ],
+     [
+      "2026-07-14",
+      29586.29
+     ],
+     [
+      "2026-07-15",
+      29502.6
+     ],
+     [
+      "2026-07-16",
+      29025.77
+     ],
+     [
+      "2026-07-17",
+      28592.66
+     ],
+     [
+      "2026-07-20",
+      28604.23
+     ],
+     [
+      "2026-07-21",
+      29155.18
+     ],
+     [
+      "2026-07-22",
+      28998.1
+     ],
+     [
+      "2026-07-23",
+      28454.81
+     ],
+     [
+      "2026-07-24",
+      28128.34
+     ],
+     [
+      "2026-07-27",
+      28039.21
+     ],
+     [
+      "2026-07-28",
+      27763.13
+     ],
+     [
+      "2026-07-29",
+      27192.31
+     ],
+     [
+      "2026-07-30",
+      28106.35
+     ],
+     [
+      "2026-07-31",
+      28274.2
+     ],
+     [
+      "2026-08-03",
+      28776.8
+     ],
+     [
+      "2026-08-04",
+      29733.16
+     ],
+     [
+      "2026-08-05",
+      29487.79
+     ],
+     [
+      "2026-08-06",
+      29373.33
+     ],
+     [
+      "2026-08-07",
+      29722.3
+     ],
+     [
+      "2026-08-10",
+      29621.8
+     ],
+     [
+      "2026-08-11",
+      29525.48
+     ],
+     [
+      "2026-08-12",
+      29742.6
+     ],
+     [
+      "2026-08-13",
+      30084.5
+     ],
+     [
+      "2026-08-14",
+      30046.14
+     ],
+     [
+      "2026-08-17",
+      29995.38
+     ],
+     [
+      "2026-08-18",
+      29490.96
+     ],
+     [
+      "2026-08-19",
+      29426.02
+     ],
+     [
+      "2026-08-20",
+      29213.16
+     ],
+     [
+      "2026-08-21",
+      29308.86
+     ],
+     [
+      "2026-08-24",
+      29023.18
+     ],
+     [
+      "2026-08-25",
+      29209.23
+     ],
+     [
+      "2026-08-26",
+      29224.52
+     ],
+     [
+      "2026-08-27",
+      29641.56
+     ],
+     [
+      "2026-08-28",
+      29433.43
+     ],
+     [
+      "2026-08-31",
+      29456.97
+     ],
+     [
+      "2026-09-01",
+      29077.22
+     ],
+     [
+      "2026-09-02",
+      29143.33
+     ],
+     [
+      "2026-09-03",
+      29482.32
+     ],
+     [
+      "2026-09-04",
+      29544.15
+     ],
+     [
+      "2026-09-08",
+      29507.7
+     ],
+     [
+      "2026-09-09",
+      29421.55
+     ],
+     [
+      "2026-09-10",
+      29103.51
+     ],
+     [
+      "2026-09-11",
+      29368.44
+     ],
+     [
+      "2026-09-14",
+      29127.16
+     ],
+     [
+      "2026-09-15",
+      28937.84
+     ],
+     [
+      "2026-09-16",
+      28945.06
+     ],
+     [
+      "2026-09-17",
+      29446.98
+     ],
+     [
+      "2026-09-18",
+      29644.17
+     ],
+     [
+      "2026-09-21",
+      30482.35
+     ],
+     [
+      "2026-09-22",
+      30732.4
+     ],
+     [
+      "2026-09-23",
+      30470.29
+     ],
+     [
+      "2026-09-24",
+      30478.86
+     ],
+     [
+      "2026-09-25",
+      30608.13
+     ],
+     [
+      "2026-09-28",
+      30276.81
+     ],
+     [
+      "2026-09-29",
+      30339.33
+     ],
+     [
+      "2026-09-30",
+      30408.5
+     ],
+     [
+      "2026-10-01",
+      30501.56
+     ],
+     [
+      "2026-10-02",
+      30807.93
+     ],
+     [
+      "2026-10-05",
+      31076.44
+     ],
+     [
+      "2026-10-06",
+      31224.47
+     ],
+     [
+      "2026-10-07",
+      31160.08
+     ],
+     [
+      "2026-10-08",
+      30725.81
+     ],
+     [
+      "2026-10-09",
+      30883.15
+     ],
+     [
+      "2026-10-12",
+      30664.7
+     ],
+     [
+      "2026-10-13",
+      30569.48
+     ],
+     [
+      "2026-10-14",
+      29950.82
+     ],
+     [
+      "2026-10-15",
+      29935.6
+     ],
+     [
+      "2026-10-16",
+      29187.55
+     ],
+     [
+      "2026-10-19",
+      29529.35
+     ],
+     [
+      "2026-10-20",
+      29490.28
+     ],
+     [
+      "2026-10-21",
+      29822.52
+     ],
+     [
+      "2026-10-22",
+      28958.69
+     ],
+     [
+      "2026-10-23",
+      28957.53
+     ],
+     [
+      "2026-10-26",
+      29273.4
+     ],
+     [
+      "2026-10-27",
+      29651.44
+     ],
+     [
+      "2026-10-28",
+      29813.16
+     ],
+     [
+      "2026-10-29",
+      29402.51
+     ],
+     [
+      "2026-10-30",
+      28384.85
+     ],
+     [
+      "2026-11-02",
+      27989.82
+     ],
+     [
+      "2026-11-03",
+      28180.26
+     ],
+     [
+      "2026-11-04",
+      28437.17
+     ],
+     [
+      "2026-11-05",
+      26629.81
+     ],
+     [
+      "2026-11-06",
+      26989.99
+     ],
+     [
+      "2026-11-09",
+      27907.63
+     ],
+     [
+      "2026-11-10",
+      27740.79
+     ],
+     [
+      "2026-11-11",
+      28374.25
+     ],
+     [
+      "2026-11-12",
+      28289.19
+     ],
+     [
+      "2026-11-13",
+      27943.74
+     ],
+     [
+      "2026-11-16",
+      27197.15
+     ],
+     [
+      "2026-11-17",
+      27001.78
+     ],
+     [
+      "2026-11-18",
+      27116.26
+     ],
+     [
+      "2026-11-19",
+      26517.05
+     ],
+     [
+      "2026-11-20",
+      25028.98
+     ],
+     [
+      "2026-11-23",
+      26746.1
+     ],
+     [
+      "2026-11-24",
+      26214.17
+     ],
+     [
+      "2026-11-25",
+      26046.9
+     ],
+     [
+      "2026-11-27",
+      26726.39
+     ],
+     [
+      "2026-11-30",
+      27065.43
+     ],
+     [
+      "2026-12-01",
+      27523.77
+     ],
+     [
+      "2026-12-02",
+      27367.56
+     ],
+     [
+      "2026-12-03",
+      27610.99
+     ],
+     [
+      "2026-12-04",
+      26895.39
+     ],
+     [
+      "2026-12-07",
+      26454.18
+     ],
+     [
+      "2026-12-08",
+      26691.38
+     ],
+     [
+      "2026-12-09",
+      26852.44
+     ],
+     [
+      "2026-12-10",
+      25980.12
+     ],
+     [
+      "2026-12-11",
+      26312.85
+     ],
+     [
+      "2026-12-14",
+      25951.63
+     ],
+     [
+      "2026-12-15",
+      25728.48
+     ],
+     [
+      "2026-12-16",
+      26252.68
+     ],
+     [
+      "2026-12-17",
+      27406.29
+     ],
+     [
+      "2026-12-18",
+      27826.76
+     ],
+     [
+      "2026-12-21",
+      27897.92
+     ]
+    ]
+   },
+   {
+    "id": "SPX",
+    "name": "S&P 500",
+    "unit": "pts",
+    "source": "S&P 500 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+    "pts": [
+     [
+      "2026-06-24",
+      7358.22
+     ],
+     [
+      "2026-06-25",
+      7357.49
+     ],
+     [
+      "2026-06-26",
+      7354.02
+     ],
+     [
+      "2026-06-29",
+      7440.43
+     ],
+     [
+      "2026-06-30",
+      7499.36
+     ],
+     [
+      "2026-07-01",
+      7483.23
+     ],
+     [
+      "2026-07-02",
+      7483.24
+     ],
+     [
+      "2026-07-06",
+      7537.43
+     ],
+     [
+      "2026-07-07",
+      7503.85
+     ],
+     [
+      "2026-07-08",
+      7482.71
+     ],
+     [
+      "2026-07-09",
+      7543.64
+     ],
+     [
+      "2026-07-10",
+      7575.39
+     ],
+     [
+      "2026-07-13",
+      7515.34
+     ],
+     [
+      "2026-07-14",
+      7543.59
+     ],
+     [
+      "2026-07-15",
+      7572.4
+     ],
+     [
+      "2026-07-16",
+      7533.77
+     ],
+     [
+      "2026-07-17",
+      7457.69
+     ],
+     [
+      "2026-07-20",
+      7443.28
+     ],
+     [
+      "2026-07-21",
+      7509.2
+     ],
+     [
+      "2026-07-22",
+      7498.96
+     ],
+     [
+      "2026-07-23",
+      7408.3
+     ],
+     [
+      "2026-07-24",
+      7411.98
+     ],
+     [
+      "2026-07-27",
+      7413.18
+     ],
+     [
+      "2026-07-28",
+      7428.78
+     ],
+     [
+      "2026-07-29",
+      7316.15
+     ],
+     [
+      "2026-07-30",
+      7437.63
+     ],
+     [
+      "2026-07-31",
+      7489.72
+     ],
+     [
+      "2026-08-03",
+      7600.5
+     ],
+     [
+      "2026-08-04",
+      7736.52
+     ],
+     [
+      "2026-08-05",
+      7723.55
+     ],
+     [
+      "2026-08-06",
+      7709.96
+     ],
+     [
+      "2026-08-07",
+      7757.64
+     ],
+     [
+      "2026-08-10",
+      7753.11
+     ],
+     [
+      "2026-08-11",
+      7728.2
+     ],
+     [
+      "2026-08-12",
+      7748.5
+     ],
+     [
+      "2026-08-13",
+      7798.99
+     ],
+     [
+      "2026-08-14",
+      7785.76
+     ],
+     [
+      "2026-08-17",
+      7745.06
+     ],
+     [
+      "2026-08-18",
+      7691.76
+     ],
+     [
+      "2026-08-19",
+      7707.98
+     ],
+     [
+      "2026-08-20",
+      7641.16
+     ],
+     [
+      "2026-08-21",
+      7674.37
+     ],
+     [
+      "2026-08-24",
+      7652.86
+     ],
+     [
+      "2026-08-25",
+      7677.28
+     ],
+     [
+      "2026-08-26",
+      7675.7
+     ],
+     [
+      "2026-08-27",
+      7730.99
+     ],
+     [
+      "2026-08-28",
+      7711.76
+     ],
+     [
+      "2026-08-31",
+      7686.14
+     ],
+     [
+      "2026-09-01",
+      7631.47
+     ],
+     [
+      "2026-09-02",
+      7666.6
+     ],
+     [
+      "2026-09-03",
+      7747.71
+     ],
+     [
+      "2026-09-04",
+      7718.6
+     ],
+     [
+      "2026-09-08",
+      7673.52
+     ],
+     [
+      "2026-09-09",
+      7636.36
+     ],
+     [
+      "2026-09-10",
+      7591.7
+     ],
+     [
+      "2026-09-11",
+      7656.98
+     ],
+     [
+      "2026-09-14",
+      7619.98
+     ],
+     [
+      "2026-09-15",
+      7585.73
+     ],
+     [
+      "2026-09-16",
+      7551.81
+     ],
+     [
+      "2026-09-17",
+      7637.76
+     ],
+     [
+      "2026-09-18",
+      7650.5
+     ],
+     [
+      "2026-09-21",
+      7764.7
+     ],
+     [
+      "2026-09-22",
+      7764.64
+     ],
+     [
+      "2026-09-23",
+      7706.03
+     ],
+     [
+      "2026-09-24",
+      7704.13
+     ],
+     [
+      "2026-09-25",
+      7743.41
+     ],
+     [
+      "2026-09-28",
+      7683.69
+     ],
+     [
+      "2026-09-29",
+      7670.84
+     ],
+     [
+      "2026-09-30",
+      7651.54
+     ],
+     [
+      "2026-10-01",
+      7666.45
+     ],
+     [
+      "2026-10-02",
+      7722.72
+     ],
+     [
+      "2026-10-05",
+      7773.95
+     ],
+     [
+      "2026-10-06",
+      7818.93
+     ],
+     [
+      "2026-10-07",
+      7801.77
+     ],
+     [
+      "2026-10-08",
+      7765.36
+     ],
+     [
+      "2026-10-09",
+      7811.54
+     ],
+     [
+      "2026-10-12",
+      7807.24
+     ],
+     [
+      "2026-10-13",
+      7805.45
+     ],
+     [
+      "2026-10-14",
+      7718.94
+     ],
+     [
+      "2026-10-15",
+      7744.06
+     ],
+     [
+      "2026-10-16",
+      7659.44
+     ],
+     [
+      "2026-10-19",
+      7690.73
+     ],
+     [
+      "2026-10-20",
+      7712.57
+     ],
+     [
+      "2026-10-21",
+      7757.17
+     ],
+     [
+      "2026-10-22",
+      7663.43
+     ],
+     [
+      "2026-10-23",
+      7623.68
+     ],
+     [
+      "2026-10-26",
+      7676.77
+     ],
+     [
+      "2026-10-27",
+      7722.6
+     ],
+     [
+      "2026-10-28",
+      7743.98
+     ],
+     [
+      "2026-10-29",
+      7720.39
+     ],
+     [
+      "2026-10-30",
+      7580.07
+     ],
+     [
+      "2026-11-02",
+      7541.4
+     ],
+     [
+      "2026-11-03",
+      7568.92
+     ],
+     [
+      "2026-11-04",
+      7688.62
+     ],
+     [
+      "2026-11-05",
+      7353.73
+     ],
+     [
+      "2026-11-06",
+      7376.86
+     ],
+     [
+      "2026-11-09",
+      7549.94
+     ],
+     [
+      "2026-11-10",
+      7520.93
+     ],
+     [
+      "2026-11-11",
+      7619.38
+     ],
+     [
+      "2026-11-12",
+      7592.4
+     ],
+     [
+      "2026-11-13",
+      7561.67
+     ],
+     [
+      "2026-11-16",
+      7416.59
+     ],
+     [
+      "2026-11-17",
+      7340.53
+     ],
+     [
+      "2026-11-18",
+      7323.63
+     ],
+     [
+      "2026-11-19",
+      7175.83
+     ],
+     [
+      "2026-11-20",
+      6910.39
+     ],
+     [
+      "2026-11-23",
+      7237.17
+     ],
+     [
+      "2026-11-24",
+      7201.09
+     ],
+     [
+      "2026-11-25",
+      7182.78
+     ],
+     [
+      "2026-11-27",
+      7297.49
+     ],
+     [
+      "2026-11-30",
+      7344.73
+     ],
+     [
+      "2026-12-01",
+      7404.2
+     ],
+     [
+      "2026-12-02",
+      7401.26
+     ],
+     [
+      "2026-12-03",
+      7405.98
+     ],
+     [
+      "2026-12-04",
+      7297.07
+     ],
+     [
+      "2026-12-07",
+      7222.54
+     ],
+     [
+      "2026-12-08",
+      7257.08
+     ],
+     [
+      "2026-12-09",
+      7258.07
+     ],
+     [
+      "2026-12-10",
+      7046.57
+     ],
+     [
+      "2026-12-11",
+      7066.17
+     ],
+     [
+      "2026-12-14",
+      6984.58
+     ],
+     [
+      "2026-12-15",
+      6893.46
+     ],
+     [
+      "2026-12-16",
+      6974.08
+     ],
+     [
+      "2026-12-17",
+      7196.6
+     ],
+     [
+      "2026-12-18",
+      7301.33
+     ],
+     [
+      "2026-12-21",
+      7349.16
+     ]
+    ]
+   }
+  ]
+ }
+}

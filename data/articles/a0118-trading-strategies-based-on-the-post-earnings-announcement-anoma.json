@@ -1,0 +1,1655 @@
+{
+ "slug": "a0118-trading-strategies-based-on-the-post-earnings-announcement-anoma",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T11:18:27+00:00",
+ "cat": "stocks",
+ "level": "advanced",
+ "markets": [
+  "RUT",
+  "SPX"
+ ],
+ "snapshot": [
+  {
+   "id": "RUT",
+   "name": "Russell 2000",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 2695.66,
+   "chg_1d": 0.32,
+   "chg_1w": 2.87,
+   "chg_1m": 1.53,
+   "chg_1y": 7.49,
+   "source": "Russell 2000 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ERUT/"
+  },
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 7349.16,
+   "chg_1d": 0.66,
+   "chg_1w": 5.22,
+   "chg_1m": 2.42,
+   "chg_1y": 8.48,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     7,
+     11
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [
+     9
+    ],
+    [
+     10
+    ],
+    [
+     11
+    ],
+    [
+     13
+    ]
+   ],
+   [
+    [
+     8,
+     9
+    ],
+    [
+     6
+    ],
+    [
+     10
+    ],
+    [
+     11,
+     13
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [
+     11
+    ],
+    [
+     9,
+     13
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   [
+    [
+     12
+    ],
+    [
+     11
+    ],
+    [
+     11
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "warn",
+    "warn",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    6,
+    8
+   ],
+   [
+    9
+   ],
+   [
+    11
+   ],
+   [
+    9,
+    11
+   ],
+   [
+    12
+   ]
+  ],
+  "mistakes": [
+   [
+    11
+   ],
+   [
+    8
+   ],
+   [
+    12
+   ],
+   [
+    6
+   ]
+  ],
+  "terms": [
+   [
+    6
+   ],
+   [
+    6
+   ],
+   [
+    11
+   ]
+  ],
+  "calcs": [
+   [
+    [
+     {
+      "expr": "8.48 - 7.49",
+      "result": "0.99",
+      "given": {}
+     }
+    ],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    [
+     {
+      "expr": "2.43 ÷ 0.04",
+      "result": "60.75",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "(0.42 - 0.35) ÷ 0.05",
+      "result": "1.4",
+      "given": {
+       "سود هر سهم اعلام‌شده (دلار، فرضی)": 0.42,
+       "سود پیش‌بینی‌شده (دلار، فرضی)": 0.35,
+       "انحراف معیار غافلگیری‌های گذشته (دلار، فرضی)": 0.05
+      }
+     }
+    ],
+    [
+     {
+      "expr": "3 ÷ 2",
+      "result": "1.5",
+      "given": {
+       "قدر مطلق بازده روزانه (درصد، فرضی)": 3,
+       "حجم معاملات روزانه (میلیون دلار، فرضی)": 2,
+       "اندازهٔ سفارش (میلیون دلار، فرضی)": 0.2,
+       "اسپرد رفت‌وبرگشت (درصد، فرضی)": 0.8
+      }
+     },
+     {
+      "expr": "1.5 × 0.2",
+      "result": "0.3",
+      "given": {
+       "قدر مطلق بازده روزانه (درصد، فرضی)": 3,
+       "حجم معاملات روزانه (میلیون دلار، فرضی)": 2,
+       "اندازهٔ سفارش (میلیون دلار، فرضی)": 0.2,
+       "اسپرد رفت‌وبرگشت (درصد، فرضی)": 0.8
+      }
+     },
+     {
+      "expr": "0.8 + 2 × 0.3",
+      "result": "1.4",
+      "given": {
+       "قدر مطلق بازده روزانه (درصد، فرضی)": 3,
+       "حجم معاملات روزانه (میلیون دلار، فرضی)": 2,
+       "اندازهٔ سفارش (میلیون دلار، فرضی)": 0.2,
+       "اسپرد رفت‌وبرگشت (درصد، فرضی)": 0.8
+      }
+     }
+    ],
+    [
+     {
+      "expr": "2.21 - 1.4",
+      "result": "0.81",
+      "given": {}
+     },
+     {
+      "expr": "1.4 ÷ 2.21 × 100",
+      "result": "63.3",
+      "given": {}
+     },
+     {
+      "expr": "0.81 × 4",
+      "result": "3.24",
+      "given": {}
+     },
+     {
+      "expr": "3.62 - 1.4",
+      "result": "2.22",
+      "given": {}
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "استراتژی‌های معاملاتی مبتنی بر آنومالی پس از اعلام سود در سهام کوچک",
+   "dek": "راهنمای نظری و عملی استراتژی‌های مبتنی بر رانش قیمت پس از اعلام سود (PEAD) در سهام کوچک: چرا این آنومالی در سهام کم‌نقدشونده قوی‌تر است، چگونه غافلگیری استاندارد سود را می‌سنجیم و هزینهٔ معامله چه سهمی از بازده نظری را می‌بلعد.",
+   "sections": [
+    {
+     "h": "بستر موضوع: فصل سود دسامبر و عقب‌ماندگی سهام کوچک",
+     "t": [
+      "شاخص Russell 2000، معیار سهام کوچک آمریکا، در 21 دسامبر 2026 روی 2695.66 بسته شد؛ بازدهی هفتگی آن 2.87 درصد و یک‌ساله 7.49 درصد بود. در همین فاصله S&P 500 بازدهی یک‌سالهٔ 8.48 درصد داشت؛ یعنی سهام کوچک 0.99 واحد درصد عقب‌تر ماندند.",
+      "واکنش به اعلام سود در این هفته آموزنده بود. Micron درآمد سه‌ماههٔ بعدی را حدود 68 میلیارد دلار پیش‌بینی کرد که بالاتر از برآورد تحلیلگران بود، اما سهام Micron، SanDisk و SK hynix پیش از گشایش بازار بیش از 5 درصد افت کردند. بازار اختیار معامله پیش از اعلام، حرکت ضمنی ±7.8 درصد را برای Micron قیمت‌گذاری کرده بود، در برابر میانگین ده‌سالهٔ ±8.8 درصد.",
+      "Nike نیز با درآمد 11.02 میلیارد دلاری، حدود 100 میلیون دلار کمتر از اجماع، و سود هر سهم 0.37 دلار که 0.01 دلار کمتر از انتظار بود، 2.7 درصد در پیش‌بازار افت کرد. اینها سهام بزرگ‌اند؛ پرسش این مقاله این است که در سهام کوچک، که پوشش تحلیلگری و نقدشوندگی کمتری دارند، چه بخشی از این واکنش به روزهای بعد منتقل می‌شود."
+     ]
+    },
+    {
+     "h": "مفهوم: رانش پس از اعلام سود و غافلگیری استاندارد",
+     "t": [
+      "رانش قیمت پس از اعلام سود (Post-Earnings-Announcement Drift) گرایش بازده غیرعادی تجمعی سهم به حرکت در جهت غافلگیری سود است. این پدیده نخستین بار در مطالعهٔ Ball و Brown در 1968 مستند شد و سهام دارای غافلگیری مثبت دست‌کم تا 60 روز پس از اعلام به حرکت صعودی ادامه می‌دهند.",
+      "معیار رایج، غافلگیری استانداردشدهٔ سود (SUE) است: اختلاف سود واقعی و سود مورد انتظار، تقسیم بر انحراف معیار غافلگیری‌ها. Livnat و Mendenhall نشان دادند وقتی غافلگیری بر پایهٔ پیش‌بینی تحلیلگران تعریف شود، رانش به‌طور معناداری بزرگ‌تر از تعریف مبتنی بر مدل سری زمانی است.",
+      "دو تبیین رقیب وجود دارد: واکنش تأخیری قیمت (کم‌واکنشی سرمایه‌گذاران) یا صرف ریسک جبران‌نشده در مدل‌ها؛ همین پرسش عنوان مقالهٔ کلاسیک Bernard و Thomas است. در سهام کوچک هر دو تبیین تقویت می‌شوند: اطلاعات کندتر پخش می‌شود و ریسک نقدشوندگی بیشتر است."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: اندازهٔ اثر، نقش درآمد و هزینهٔ نقدشوندگی",
+     "t": [
+      "طبق جمع‌بندی ادبیات، استراتژی‌های مبتنی بر SUE بازده غیرعادی حدود 8 تا 9 درصد در یک فصل داشته‌اند، بازده آن‌ها در 41 فصل از 48 فصل دورهٔ 1974 تا 1985 مثبت بوده و حدود 25 تا 30 درصد رانش در پنجره‌های سه‌روزهٔ اعلام‌های بعدی رخ می‌دهد.",
+      "Jegadeesh و Livnat نشان دادند وقتی غافلگیری درآمد هم‌جهت غافلگیری سود باشد، رانش قوی‌تر است: میانگین بازده پوشش‌یافتهٔ فصلی برای پرتفوی مبتنی بر سود حدود 1.94 درصد و برای پرتفوی سود و فروش حدود 2.21 درصد بود؛ در نمونهٔ پیش‌بینی تحلیلگران این ارقام 2.20 و 3.62 درصد بودند.",
+      "DellaVigna و Pollet نشان دادند وقتی شرکت‌های بیشتری در یک روز سود اعلام می‌کنند، واکنش فوری قیمت و حجم ضعیف‌تر و رانش بعدی قوی‌تر است؛ سهام کوچکِ کم‌دیده در روزهای شلوغ بیشتر از توجه بازمی‌مانند.",
+      "Amihud نشان داد عدم نقدشوندگی، که با نسبت قدر مطلق بازده روزانه به حجم دلاری سنجیده می‌شود، بر سهام شرکت‌های کوچک اثر قوی‌تری دارد و بخشی از بازده مورد انتظار، صرف عدم نقدشوندگی است.",
+      "Chordia و همکاران نشان دادند رانش عمدتاً در سهام بسیار کم‌نقدشونده رخ می‌دهد: استراتژی خرید سهام با غافلگیری بالا و فروش سهام با غافلگیری پایین، بازده ماهانهٔ وزنی 0.04 درصد در نقدشونده‌ترین سهام و 2.43 درصد در کم‌نقدشونده‌ترین سهام داشت، یعنی حدود 60.75 برابر؛ اما هزینه‌های معامله 70 تا 100 درصد سود کاغذی این استراتژی را مصرف می‌کرد."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: طراحی استراتژی PEAD برای سهام کوچک",
+     "t": [
+      "سنجش غافلگیری: SUE را بر پایهٔ پیش‌بینی تحلیلگران محاسبه کنید و، در صورت امکان، غافلگیری درآمد را هم بسنجید؛ هم‌جهتی این دو، طبق شواهد Jegadeesh و Livnat، بازده پوشش‌یافته را بالاتر می‌برد.",
+      "زمان‌بندی: ورود پس از واکنش اولیه و نگه‌داری تا حدود 60 روز یا اعلام سود بعدی؛ بخشی از رانش در پنجرهٔ اعلام بعدی رخ می‌دهد.",
+      "فیلتر توجه: روزهایی که اعلام سود شلوغ است، نامزدهای بهتری برای کم‌واکنشی‌اند.",
+      "فیلتر نقدشوندگی: نسبت Amihud و اسپرد هر سهم را بسنجید و فقط سهامی را نگه دارید که بازده مورد انتظار پس از کسر هزینهٔ رفت‌وبرگشت مثبت می‌ماند."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: SUE، هزینهٔ معامله و بازده خالص",
+     "t": [
+      "گام 1، غافلگیری: یک سهم کوچک فرضی سود هر سهم 0.42 دلار اعلام می‌کند، در برابر پیش‌بینی 0.35 دلار؛ انحراف معیار غافلگیری‌های گذشتهٔ آن 0.05 دلار است. SUE برابر 1.4 است.",
+      "گام 2، هزینهٔ اثر قیمتی: قدر مطلق بازده روزانهٔ فرضی 3 درصد و حجم روزانه 2 میلیون دلار است؛ نسبت Amihud برابر 1.5 درصد به ازای هر میلیون دلار است. سفارش فرضی 0.2 میلیون دلاری با تقریب خطی حدود 0.3 درصد اثر قیمتی در هر طرف دارد. با اسپرد رفت‌وبرگشت فرضی 0.8 درصد، کل هزینهٔ رفت‌وبرگشت 1.4 درصد است.",
+      "گام 3، بازده خالص: اگر بازده پوشش‌یافتهٔ فصلی پرتفوی سود و فروش را 2.21 درصد بگیریم، پس از کسر 1.4 درصد هزینه، 0.81 درصد در فصل باقی می‌ماند؛ یعنی هزینه 63.3 درصد از بازده نظری را مصرف می‌کند؛ رقمی که حتی از کران پایین برآورد 70 تا 100 درصدی Chordia و همکاران کمتر است و نشان می‌دهد فرض‌های هزینهٔ این مثال خوش‌بینانه‌اند. با چهار دورهٔ نگه‌داری در سال، بازده خالص ساده حدود 3.24 درصد است. با رقم 3.62 درصدی نمونهٔ تحلیلگران، بازده خالص فصلی 2.22 درصد می‌شود.",
+      "تفسیر: میانگین‌های پژوهشی از نمونه‌های چندده‌ساله آمده‌اند و هزینهٔ معامله در سهام کوچک تعیین‌کنندهٔ اصلی سود یا زیان است. مقایسهٔ Russell 2000 با S&P 500 در یک سال اخیر (0.99 واحد درصد عقب‌ماندگی) نشان می‌دهد پرتفوی خرید و فروش هم‌زمان، ریسک عامل اندازه را نیز باید خنثی کند."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "سوگیری حذف از بورس: Shumway و Warther نشان دادند بازده‌های گم‌شدهٔ سهام حذف‌شده از Nasdaq بزرگ و منفی است و با اصلاح آن (بازده -55 درصد) شواهدی از اثر اندازه در Nasdaq باقی نمی‌ماند. آزمون گذشتهٔ استراتژی روی سهام کوچک بدون این اصلاح، بازده را بیش از واقع نشان می‌دهد.",
+      "ریسک نقدشوندگی: بازده سهام با عدم نقدشوندگی غیرمنتظره رابطهٔ منفی دارد؛ در دوره‌های تنش، خروج از سهام کوچک گران‌تر از برآورد عادی است.",
+      "پایهٔ فروش استراتژی در سهام کوچک کم‌نقدشونده با همان هزینه‌های اثر قیمتی و اسپرد روبه‌روست و می‌تواند بازده خالص را منفی کند. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "SUE را بر پایهٔ پیش‌بینی تحلیلگران و با انحراف معیار غافلگیری‌های گذشته محاسبه کنید.",
+    "هم‌جهتی غافلگیری درآمد و سود را بررسی کنید.",
+    "نسبت Amihud و اسپرد را پیش از ورود بسنجید.",
+    "بازده خالص را پس از هزینهٔ رفت‌وبرگشت گزارش کنید.",
+    "داده‌های آزمون گذشته را برای سهام حذف‌شده اصلاح کنید."
+   ],
+   "mistakes": [
+    "مقایسهٔ بازده نظری پژوهش‌ها با بازده قابل‌دستیابی بدون کسر هزینه.",
+    "استفاده از مدل سری زمانی به‌جای پیش‌بینی تحلیلگران و کم‌برآورد رانش.",
+    "نادیده‌گرفتن سوگیری حذف از بورس در آزمون سهام کوچک.",
+    "ورود در لحظهٔ اعلام به‌جای انتظار برای پایان واکنش اولیه."
+   ],
+   "terms": [
+    [
+     "PEAD",
+     "گرایش بازده غیرعادی تجمعی سهم به ادامهٔ حرکت در جهت غافلگیری سود پس از اعلام."
+    ],
+    [
+     "SUE",
+     "غافلگیری استانداردشدهٔ سود: اختلاف سود واقعی و مورد انتظار تقسیم بر انحراف معیار غافلگیری‌ها."
+    ],
+    [
+     "Amihud Illiquidity",
+     "میانگین نسبت قدر مطلق بازده روزانه به حجم دلاری معاملات؛ سنجهٔ اثر قیمتی."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Russell 2000 — Russell 2000 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ERUT/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Russell 2000 (pts), source Russell 2000 · Yahoo Finance: daily close 2695.66 on 2026-12-21; change over 1 day: 0.32%; change over 1 week: 2.87%; change over 1 month: 1.53%; change over 1 year: 7.49%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7349.16 on 2026-12-21; change over 1 day: 0.66%; change over 1 week: 5.22%; change over 1 month: 2.42%; change over 1 year: 8.48%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "US semiconductor shares decline as Micron revenue outlook overshadows first-quarter earnings beat",
+   "url": "https://finviz.com/news/435149/us-semiconductor-shares-decline-as-micron-revenue-outlook-overshadows-first-quarter-earnings-beat",
+   "publisher": "Finviz",
+   "date": "2026-12-18",
+   "excerpt": "For fiscal Q2, Micron expects revenue of approximately $68 billion and earnings per share of $43.15 ... above analyst estimates ... but the guidance fell short of some higher market expectations. Micron, SanDisk, and SK hynix declined more than 5% ahead of the market opening. Intel, Marvell, and AMD recorded declines of between 2% and 3%.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "web",
+   "title": "Earnings implied moves: week of Dec 14–18, 2026",
+   "url": "https://earnings-watcher.com/wiki/earnings-implied-moves-2026-12-14",
+   "publisher": "Earnings Watcher",
+   "date": "2026-12-17",
+   "excerpt": "MU (Micron Technology Inc) options implied move for December 17, 2026 earnings (after market close): ±7.8%. ... Its average earnings move over the last 10 years is ±8.8%. ... ORCL (Oracle Corp) options implied move for December 14, 2026 earnings (after market close): ±4.7%. ... Its average earnings move over the last 10 years is ±10.2%.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Nike shares fall as second-quarter revenue and earnings miss Wall Street estimates",
+   "url": "https://finviz.com/news/435107/nike-shares-fall-27-as-second-quarter-revenue-and-earnings-miss-wall-street-estimates",
+   "publisher": "Finviz",
+   "date": "2026-12-18",
+   "excerpt": "declined 2.7% to $33.08 in pre-market trading … Quarterly revenue fell 11% year-on-year to $11.02 billion … approximately $100 million below consensus estimates … Earnings per share reached $0.37 … missing analyst expectations by $0.01",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "ref",
+   "title": "Post–earnings-announcement drift",
+   "url": "https://en.wikipedia.org/wiki/Post-earnings-announcement_drift",
+   "publisher": "Wikipedia",
+   "date": "2026-07-25",
+   "excerpt": "the tendency for a stock's cumulative abnormal returns to drift in the direction of an earnings surprise ... PEAD was first documented by Ball and Brown in their seminal 1968 study ... SUE: The difference between actual earnings and expected earnings ... normalized by the standard deviation of earnings ... positive in 41 of the 48 quarters from 1974 to 1985 ... approximately 25-30% of the post-earnings announcement drift occurs during the three-day windows ... generated abnormal returns of approximately 8-9% over a quarter ... tend to drift upwards for at least 60 days following their earnings announcement",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Post-Earnings-Announcement Drift: Delayed Price Response or Risk Premium?",
+   "url": "https://econpapers.repec.org/RePEc:bla:joares:v:27:y:1989:i::p:1-36",
+   "publisher": "Journal of Accounting Research",
+   "date": "1989-01-01",
+   "excerpt": "POST-EARNINGS-ANNOUNCEMENT DRIFT - DELAYED PRICE RESPONSE OR RISK PREMIUM. Keywords: Post-Earnings-Announcement drift; Risk premium; Delayed market reaction; Incomplete risk adjustment.",
+   "authors": "Victor L. Bernard, Jacob K. Thomas",
+   "venue": "Journal of Accounting Research",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Comparing the Post–Earnings Announcement Drift for Surprises Calculated from Analyst and Time Series Forecasts",
+   "url": "https://ideas.repec.org/a/bla/joares/v44y2006i1p177-205.html",
+   "publisher": "Journal of Accounting Research",
+   "date": "2006-03-01",
+   "excerpt": "Post–earnings announcement drift is the tendency for a stock's cumulative abnormal returns to drift in the direction of an earnings surprise for several weeks following an earnings announcement. We show that the drift is significantly larger when defining the earnings surprise using analysts' forecasts and actual earnings from I/B/E/S than when using a time series model based on Compustat earnings data.",
+   "authors": "Joshua Livnat, Richard R. Mendenhall",
+   "venue": "Journal of Accounting Research",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "web",
+   "title": "Post-Earnings-Announcement Drift: The Role of Revenue Surprises and Earnings Persistence (working paper)",
+   "url": "https://archive.nyu.edu/bitstream/2451/27572/2/SSRN-id416302.pdf",
+   "publisher": "NYU Stern",
+   "date": "2003-06-12",
+   "excerpt": "the earnings drift is stronger when the revenue surprise is in the same direction as the earnings surprise ... Table 4: average quarterly hedge returns of about 1.94% for the earnings-based portfolio and about 2.21% for the earnings-and-sales portfolio; in the analyst-forecast sample, 2.20% and 3.62%.",
+   "authors": "Narasimhan Jegadeesh, Joshua Livnat",
+   "venue": null,
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Driven to Distraction: Extraneous Events and Underreaction to Earnings News",
+   "url": "https://ideas.repec.org/a/bla/jfinan/v64y2009i5p2289-2325.html",
+   "publisher": "Journal of Finance",
+   "date": "2009-10-01",
+   "excerpt": "The investor distraction hypothesis holds that extraneous news inhibits market reactions to relevant news. ... when more other firms announce earnings on the same day, a firm's immediate price and volume reaction to its earnings surprise is weaker, and post-announcement drift is stronger.",
+   "authors": "Stefano DellaVigna, Joshua M. Pollet",
+   "venue": "Journal of Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Illiquidity and stock returns: cross-section and time-series effects",
+   "url": "https://www.cis.upenn.edu/~mkearns/finread/amihud.pdf",
+   "publisher": "Journal of Financial Markets (Elsevier)",
+   "date": "2002",
+   "excerpt": "\"This paper shows that over time, expected market illiquidity positively affects ex ante stock excess return,\" \"suggesting that expected stock excess return partly represents an illiquidity premium.\" \"Also, stock returns are negatively related over time to contemporaneous unexpected illiquidity.\" \"The illiquidity measure here is the average across stocks of the daily ratio of absolute stock return to dollar volume,\" \"Illiquidity affects more strongly small firm stocks\"",
+   "authors": "Yakov Amihud",
+   "venue": "Journal of Financial Markets",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "The Delisting Bias in CRSP's Nasdaq Data and Its Implications for the Size Effect",
+   "url": "https://ideas.repec.org/a/bla/jfinan/v54y1999i6p2361-2379.html",
+   "publisher": "American Finance Association",
+   "date": "1999-12-01",
+   "excerpt": "missing returns are large and negative on average ... We estimate that using a corrected return of −55 percent for missing performance‐related delisting returns corrects the bias. ... After correcting for the delisting bias, there is no evidence that there ever was a size effect on Nasdaq.",
+   "authors": "Tyler Shumway, Vincent A. Warther",
+   "venue": "Journal of Finance",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Liquidity and the Post-Earnings-Announcement Drift",
+   "url": "https://ideas.repec.org/a/taf/ufajxx/v65y2009i4p18-32.html",
+   "publisher": "Taylor & Francis / CFA Institute",
+   "date": "2009-07-01",
+   "excerpt": "This study documents that the post-earnings-announcement drift occurs mainly in highly illiquid stocks. A trading strategy that goes long high-earnings-surprise stocks and short low-earnings-surprise stocks provides a monthly value-weighted return of 0.04 percent in the most liquid stocks and 2.43 percent in the most illiquid stocks. The illiquid stocks have high trading costs and high market impact costs. By using a multitude of estimates, the study finds that transaction costs account for 70–100 percent of the paper profits from a long–short strategy designed to exploit the earnings momentum anomaly.",
+   "authors": "Tarun Chordia, Amit Goyal, Gil Sadka, Ronnie Sadka, Lakshmanan Shivakumar",
+   "venue": "Financial Analysts Journal 65(4), 18-32",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  }
+ ],
+ "words": 1136,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 118,
+ "queue_by": "omid",
+ "publish_at": "2027-03-02T00:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "RUT",
+    "name": "Russell 2000",
+    "unit": "pts",
+    "source": "Russell 2000 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5ERUT/",
+    "pts": [
+     [
+      "2026-06-24",
+      2986.63
+     ],
+     [
+      "2026-06-25",
+      3007.86
+     ],
+     [
+      "2026-06-26",
+      3010.08
+     ],
+     [
+      "2026-06-29",
+      3010.42
+     ],
+     [
+      "2026-06-30",
+      3024.37
+     ],
+     [
+      "2026-07-01",
+      3012.59
+     ],
+     [
+      "2026-07-02",
+      2996.11
+     ],
+     [
+      "2026-07-06",
+      3009.54
+     ],
+     [
+      "2026-07-07",
+      2982.49
+     ],
+     [
+      "2026-07-08",
+      2956.39
+     ],
+     [
+      "2026-07-09",
+      2992.54
+     ],
+     [
+      "2026-07-10",
+      2977.81
+     ],
+     [
+      "2026-07-13",
+      2953.17
+     ],
+     [
+      "2026-07-14",
+      2964.76
+     ],
+     [
+      "2026-07-15",
+      2976.26
+     ],
+     [
+      "2026-07-16",
+      2974.57
+     ],
+     [
+      "2026-07-17",
+      2962.22
+     ],
+     [
+      "2026-07-20",
+      2942.43
+     ],
+     [
+      "2026-07-21",
+      2987.4
+     ],
+     [
+      "2026-07-22",
+      2959.94
+     ],
+     [
+      "2026-07-23",
+      2940.16
+     ],
+     [
+      "2026-07-24",
+      2930.0
+     ],
+     [
+      "2026-07-27",
+      2948.04
+     ],
+     [
+      "2026-07-28",
+      2953.8
+     ],
+     [
+      "2026-07-29",
+      2906.31
+     ],
+     [
+      "2026-07-30",
+      2946.1
+     ],
+     [
+      "2026-07-31",
+      2931.34
+     ],
+     [
+      "2026-08-03",
+      2981.91
+     ],
+     [
+      "2026-08-04",
+      3036.98
+     ],
+     [
+      "2026-08-05",
+      3019.19
+     ],
+     [
+      "2026-08-06",
+      3001.55
+     ],
+     [
+      "2026-08-07",
+      3034.49
+     ],
+     [
+      "2026-08-10",
+      3017.4
+     ],
+     [
+      "2026-08-11",
+      3027.12
+     ],
+     [
+      "2026-08-12",
+      3045.48
+     ],
+     [
+      "2026-08-13",
+      3052.85
+     ],
+     [
+      "2026-08-14",
+      3068.42
+     ],
+     [
+      "2026-08-17",
+      3057.54
+     ],
+     [
+      "2026-08-18",
+      3017.89
+     ],
+     [
+      "2026-08-19",
+      3032.94
+     ],
+     [
+      "2026-08-20",
+      2992.43
+     ],
+     [
+      "2026-08-21",
+      3017.87
+     ],
+     [
+      "2026-08-24",
+      2995.08
+     ],
+     [
+      "2026-08-25",
+      3010.02
+     ],
+     [
+      "2026-08-26",
+      3005.9
+     ],
+     [
+      "2026-08-27",
+      3014.34
+     ],
+     [
+      "2026-08-28",
+      2972.37
+     ],
+     [
+      "2026-08-31",
+      2956.45
+     ],
+     [
+      "2026-09-01",
+      2920.13
+     ],
+     [
+      "2026-09-02",
+      2953.17
+     ],
+     [
+      "2026-09-03",
+      2968.27
+     ],
+     [
+      "2026-09-04",
+      2975.65
+     ],
+     [
+      "2026-09-08",
+      2960.2
+     ],
+     [
+      "2026-09-09",
+      2921.24
+     ],
+     [
+      "2026-09-10",
+      2890.95
+     ],
+     [
+      "2026-09-11",
+      2903.94
+     ],
+     [
+      "2026-09-14",
+      2892.24
+     ],
+     [
+      "2026-09-15",
+      2870.29
+     ],
+     [
+      "2026-09-16",
+      2858.81
+     ],
+     [
+      "2026-09-17",
+      2874.63
+     ],
+     [
+      "2026-09-18",
+      2860.4
+     ],
+     [
+      "2026-09-21",
+      2875.36
+     ],
+     [
+      "2026-09-22",
+      2889.92
+     ],
+     [
+      "2026-09-23",
+      2838.66
+     ],
+     [
+      "2026-09-24",
+      2835.57
+     ],
+     [
+      "2026-09-25",
+      2837.55
+     ],
+     [
+      "2026-09-28",
+      2817.91
+     ],
+     [
+      "2026-09-29",
+      2807.92
+     ],
+     [
+      "2026-09-30",
+      2796.86
+     ],
+     [
+      "2026-10-01",
+      2806.63
+     ],
+     [
+      "2026-10-02",
+      2832.9
+     ],
+     [
+      "2026-10-05",
+      2847.14
+     ],
+     [
+      "2026-10-06",
+      2830.3
+     ],
+     [
+      "2026-10-07",
+      2793.2
+     ],
+     [
+      "2026-10-08",
+      2794.13
+     ],
+     [
+      "2026-10-09",
+      2806.98
+     ],
+     [
+      "2026-10-12",
+      2794.48
+     ],
+     [
+      "2026-10-13",
+      2783.37
+     ],
+     [
+      "2026-10-14",
+      2729.53
+     ],
+     [
+      "2026-10-15",
+      2767.27
+     ],
+     [
+      "2026-10-16",
+      2721.37
+     ],
+     [
+      "2026-10-19",
+      2728.3
+     ],
+     [
+      "2026-10-20",
+      2773.42
+     ],
+     [
+      "2026-10-21",
+      2781.02
+     ],
+     [
+      "2026-10-22",
+      2784.03
+     ],
+     [
+      "2026-10-23",
+      2775.9
+     ],
+     [
+      "2026-10-26",
+      2786.42
+     ],
+     [
+      "2026-10-27",
+      2818.87
+     ],
+     [
+      "2026-10-28",
+      2830.51
+     ],
+     [
+      "2026-10-29",
+      2859.22
+     ],
+     [
+      "2026-10-30",
+      2811.84
+     ],
+     [
+      "2026-11-02",
+      2805.88
+     ],
+     [
+      "2026-11-03",
+      2812.45
+     ],
+     [
+      "2026-11-04",
+      2856.95
+     ],
+     [
+      "2026-11-05",
+      2729.89
+     ],
+     [
+      "2026-11-06",
+      2754.11
+     ],
+     [
+      "2026-11-09",
+      2840.81
+     ],
+     [
+      "2026-11-10",
+      2821.38
+     ],
+     [
+      "2026-11-11",
+      2846.26
+     ],
+     [
+      "2026-11-12",
+      2799.06
+     ],
+     [
+      "2026-11-13",
+      2790.49
+     ],
+     [
+      "2026-11-16",
+      2742.94
+     ],
+     [
+      "2026-11-17",
+      2701.87
+     ],
+     [
+      "2026-11-18",
+      2714.31
+     ],
+     [
+      "2026-11-19",
+      2655.11
+     ],
+     [
+      "2026-11-20",
+      2581.79
+     ],
+     [
+      "2026-11-23",
+      2669.66
+     ],
+     [
+      "2026-11-24",
+      2684.94
+     ],
+     [
+      "2026-11-25",
+      2704.06
+     ],
+     [
+      "2026-11-27",
+      2750.3
+     ],
+     [
+      "2026-11-30",
+      2751.26
+     ],
+     [
+      "2026-12-01",
+      2766.06
+     ],
+     [
+      "2026-12-02",
+      2781.24
+     ],
+     [
+      "2026-12-03",
+      2778.7
+     ],
+     [
+      "2026-12-04",
+      2772.91
+     ],
+     [
+      "2026-12-07",
+      2725.26
+     ],
+     [
+      "2026-12-08",
+      2716.49
+     ],
+     [
+      "2026-12-09",
+      2734.86
+     ],
+     [
+      "2026-12-10",
+      2653.03
+     ],
+     [
+      "2026-12-11",
+      2646.16
+     ],
+     [
+      "2026-12-14",
+      2620.58
+     ],
+     [
+      "2026-12-15",
+      2585.55
+     ],
+     [
+      "2026-12-16",
+      2606.77
+     ],
+     [
+      "2026-12-17",
+      2667.86
+     ],
+     [
+      "2026-12-18",
+      2687.17
+     ],
+     [
+      "2026-12-21",
+      2695.66
+     ]
+    ]
+   },
+   {
+    "id": "SPX",
+    "name": "S&P 500",
+    "unit": "pts",
+    "source": "S&P 500 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+    "pts": [
+     [
+      "2026-06-24",
+      7358.22
+     ],
+     [
+      "2026-06-25",
+      7357.49
+     ],
+     [
+      "2026-06-26",
+      7354.02
+     ],
+     [
+      "2026-06-29",
+      7440.43
+     ],
+     [
+      "2026-06-30",
+      7499.36
+     ],
+     [
+      "2026-07-01",
+      7483.23
+     ],
+     [
+      "2026-07-02",
+      7483.24
+     ],
+     [
+      "2026-07-06",
+      7537.43
+     ],
+     [
+      "2026-07-07",
+      7503.85
+     ],
+     [
+      "2026-07-08",
+      7482.71
+     ],
+     [
+      "2026-07-09",
+      7543.64
+     ],
+     [
+      "2026-07-10",
+      7575.39
+     ],
+     [
+      "2026-07-13",
+      7515.34
+     ],
+     [
+      "2026-07-14",
+      7543.59
+     ],
+     [
+      "2026-07-15",
+      7572.4
+     ],
+     [
+      "2026-07-16",
+      7533.77
+     ],
+     [
+      "2026-07-17",
+      7457.69
+     ],
+     [
+      "2026-07-20",
+      7443.28
+     ],
+     [
+      "2026-07-21",
+      7509.2
+     ],
+     [
+      "2026-07-22",
+      7498.96
+     ],
+     [
+      "2026-07-23",
+      7408.3
+     ],
+     [
+      "2026-07-24",
+      7411.98
+     ],
+     [
+      "2026-07-27",
+      7413.18
+     ],
+     [
+      "2026-07-28",
+      7428.78
+     ],
+     [
+      "2026-07-29",
+      7316.15
+     ],
+     [
+      "2026-07-30",
+      7437.63
+     ],
+     [
+      "2026-07-31",
+      7489.72
+     ],
+     [
+      "2026-08-03",
+      7600.5
+     ],
+     [
+      "2026-08-04",
+      7736.52
+     ],
+     [
+      "2026-08-05",
+      7723.55
+     ],
+     [
+      "2026-08-06",
+      7709.96
+     ],
+     [
+      "2026-08-07",
+      7757.64
+     ],
+     [
+      "2026-08-10",
+      7753.11
+     ],
+     [
+      "2026-08-11",
+      7728.2
+     ],
+     [
+      "2026-08-12",
+      7748.5
+     ],
+     [
+      "2026-08-13",
+      7798.99
+     ],
+     [
+      "2026-08-14",
+      7785.76
+     ],
+     [
+      "2026-08-17",
+      7745.06
+     ],
+     [
+      "2026-08-18",
+      7691.76
+     ],
+     [
+      "2026-08-19",
+      7707.98
+     ],
+     [
+      "2026-08-20",
+      7641.16
+     ],
+     [
+      "2026-08-21",
+      7674.37
+     ],
+     [
+      "2026-08-24",
+      7652.86
+     ],
+     [
+      "2026-08-25",
+      7677.28
+     ],
+     [
+      "2026-08-26",
+      7675.7
+     ],
+     [
+      "2026-08-27",
+      7730.99
+     ],
+     [
+      "2026-08-28",
+      7711.76
+     ],
+     [
+      "2026-08-31",
+      7686.14
+     ],
+     [
+      "2026-09-01",
+      7631.47
+     ],
+     [
+      "2026-09-02",
+      7666.6
+     ],
+     [
+      "2026-09-03",
+      7747.71
+     ],
+     [
+      "2026-09-04",
+      7718.6
+     ],
+     [
+      "2026-09-08",
+      7673.52
+     ],
+     [
+      "2026-09-09",
+      7636.36
+     ],
+     [
+      "2026-09-10",
+      7591.7
+     ],
+     [
+      "2026-09-11",
+      7656.98
+     ],
+     [
+      "2026-09-14",
+      7619.98
+     ],
+     [
+      "2026-09-15",
+      7585.73
+     ],
+     [
+      "2026-09-16",
+      7551.81
+     ],
+     [
+      "2026-09-17",
+      7637.76
+     ],
+     [
+      "2026-09-18",
+      7650.5
+     ],
+     [
+      "2026-09-21",
+      7764.7
+     ],
+     [
+      "2026-09-22",
+      7764.64
+     ],
+     [
+      "2026-09-23",
+      7706.03
+     ],
+     [
+      "2026-09-24",
+      7704.13
+     ],
+     [
+      "2026-09-25",
+      7743.41
+     ],
+     [
+      "2026-09-28",
+      7683.69
+     ],
+     [
+      "2026-09-29",
+      7670.84
+     ],
+     [
+      "2026-09-30",
+      7651.54
+     ],
+     [
+      "2026-10-01",
+      7666.45
+     ],
+     [
+      "2026-10-02",
+      7722.72
+     ],
+     [
+      "2026-10-05",
+      7773.95
+     ],
+     [
+      "2026-10-06",
+      7818.93
+     ],
+     [
+      "2026-10-07",
+      7801.77
+     ],
+     [
+      "2026-10-08",
+      7765.36
+     ],
+     [
+      "2026-10-09",
+      7811.54
+     ],
+     [
+      "2026-10-12",
+      7807.24
+     ],
+     [
+      "2026-10-13",
+      7805.45
+     ],
+     [
+      "2026-10-14",
+      7718.94
+     ],
+     [
+      "2026-10-15",
+      7744.06
+     ],
+     [
+      "2026-10-16",
+      7659.44
+     ],
+     [
+      "2026-10-19",
+      7690.73
+     ],
+     [
+      "2026-10-20",
+      7712.57
+     ],
+     [
+      "2026-10-21",
+      7757.17
+     ],
+     [
+      "2026-10-22",
+      7663.43
+     ],
+     [
+      "2026-10-23",
+      7623.68
+     ],
+     [
+      "2026-10-26",
+      7676.77
+     ],
+     [
+      "2026-10-27",
+      7722.6
+     ],
+     [
+      "2026-10-28",
+      7743.98
+     ],
+     [
+      "2026-10-29",
+      7720.39
+     ],
+     [
+      "2026-10-30",
+      7580.07
+     ],
+     [
+      "2026-11-02",
+      7541.4
+     ],
+     [
+      "2026-11-03",
+      7568.92
+     ],
+     [
+      "2026-11-04",
+      7688.62
+     ],
+     [
+      "2026-11-05",
+      7353.73
+     ],
+     [
+      "2026-11-06",
+      7376.86
+     ],
+     [
+      "2026-11-09",
+      7549.94
+     ],
+     [
+      "2026-11-10",
+      7520.93
+     ],
+     [
+      "2026-11-11",
+      7619.38
+     ],
+     [
+      "2026-11-12",
+      7592.4
+     ],
+     [
+      "2026-11-13",
+      7561.67
+     ],
+     [
+      "2026-11-16",
+      7416.59
+     ],
+     [
+      "2026-11-17",
+      7340.53
+     ],
+     [
+      "2026-11-18",
+      7323.63
+     ],
+     [
+      "2026-11-19",
+      7175.83
+     ],
+     [
+      "2026-11-20",
+      6910.39
+     ],
+     [
+      "2026-11-23",
+      7237.17
+     ],
+     [
+      "2026-11-24",
+      7201.09
+     ],
+     [
+      "2026-11-25",
+      7182.78
+     ],
+     [
+      "2026-11-27",
+      7297.49
+     ],
+     [
+      "2026-11-30",
+      7344.73
+     ],
+     [
+      "2026-12-01",
+      7404.2
+     ],
+     [
+      "2026-12-02",
+      7401.26
+     ],
+     [
+      "2026-12-03",
+      7405.98
+     ],
+     [
+      "2026-12-04",
+      7297.07
+     ],
+     [
+      "2026-12-07",
+      7222.54
+     ],
+     [
+      "2026-12-08",
+      7257.08
+     ],
+     [
+      "2026-12-09",
+      7258.07
+     ],
+     [
+      "2026-12-10",
+      7046.57
+     ],
+     [
+      "2026-12-11",
+      7066.17
+     ],
+     [
+      "2026-12-14",
+      6984.58
+     ],
+     [
+      "2026-12-15",
+      6893.46
+     ],
+     [
+      "2026-12-16",
+      6974.08
+     ],
+     [
+      "2026-12-17",
+      7196.6
+     ],
+     [
+      "2026-12-18",
+      7301.33
+     ],
+     [
+      "2026-12-21",
+      7349.16
+     ]
+    ]
+   }
+  ]
+ }
+}

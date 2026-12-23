@@ -1,0 +1,1584 @@
+{
+ "slug": "a0358-conditional-var-and-expected-shortfall-models-in-crisis-regimes",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T11:18:57+00:00",
+ "cat": "risk",
+ "level": "advanced",
+ "markets": [
+  "SPX",
+  "VIX"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 7349.16,
+   "chg_1d": 0.66,
+   "chg_1w": 5.22,
+   "chg_1m": 2.42,
+   "chg_1y": 8.48,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 17.0,
+   "chg_1d": -2.24,
+   "chg_1w": -30.92,
+   "chg_1m": -52.63,
+   "chg_1y": 21.43,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     5,
+     4
+    ],
+    [
+     3,
+     2,
+     1,
+     6
+    ],
+    []
+   ],
+   [
+    [],
+    [
+     8
+    ],
+    [
+     7
+    ],
+    [
+     11
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     10
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   [
+    [],
+    [
+     7
+    ],
+    [],
+    [
+     7
+    ]
+   ],
+   [
+    [
+     4,
+     3
+    ],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     8
+    ],
+    [
+     3
+    ],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "li"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "warn",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "mistakes": [
+   [],
+   [],
+   [],
+   []
+  ],
+  "terms": [
+   [],
+   [],
+   []
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     {
+      "expr": "100 - 97.5",
+      "result": "2.5",
+      "given": {}
+     }
+    ],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "36 ÷ 17.00",
+      "result": "2.12",
+      "given": {}
+     },
+     {
+      "expr": "200 × 2.5 ÷ 100",
+      "result": "5",
+      "given": {
+       "hypothetical sample length (days)": 200
+      }
+     }
+    ],
+    [
+     {
+      "expr": "(2.0 + 2.2 + 2.5 + 2.8 + 3.5) ÷ 5",
+      "result": "2.60",
+      "given": {
+       "loss 1 (%)": 2.0,
+       "loss 2 (%)": 2.2,
+       "loss 3 (%)": 2.5,
+       "loss 4 (%)": 2.8,
+       "loss 5 (%)": 3.5
+      }
+     },
+     {
+      "expr": "2.60 ÷ 2.0",
+      "result": "1.30",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "(4.0 + 4.5 + 5.5 + 7.0 + 10.0) ÷ 5",
+      "result": "6.20",
+      "given": {
+       "loss 1 (%)": 4.0,
+       "loss 2 (%)": 4.5,
+       "loss 3 (%)": 5.5,
+       "loss 4 (%)": 7.0,
+       "loss 5 (%)": 10.0
+      }
+     },
+     {
+      "expr": "6.20 ÷ 4.0",
+      "result": "1.55",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "2.60 × 2.12",
+      "result": "5.51",
+      "given": {}
+     },
+     {
+      "expr": "6.20 - 5.51",
+      "result": "0.69",
+      "given": {}
+     },
+     {
+      "expr": "0.69 ÷ 6.20 × 100",
+      "result": "11.13",
+      "given": {}
+     },
+     {
+      "expr": "100000 × 2.60 ÷ 100",
+      "result": "2600",
+      "given": {
+       "hypothetical portfolio (USD)": 100000
+      }
+     },
+     {
+      "expr": "100000 × 6.20 ÷ 100",
+      "result": "6200",
+      "given": {
+       "hypothetical portfolio (USD)": 100000
+      }
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "مدل‌های Conditional VaR و Expected Shortfall در رژیم‌های بحرانی",
+   "dek": "درک کنید که چرا ارزش در معرض ریسک (VaR) در رژیم بحرانی شدت زیان را کمتر از واقع نشان می‌دهد و چگونه زیان مورد انتظار دنباله (Expected Shortfall) را برای رژیم آرام و رژیم بحران جداگانه محاسبه کنید؛ با دادهٔ نوسان بازار سهام آمریکا در نوامبر و دسامبر 2026.",
+   "sections": [
+    {
+     "h": "از VIX نزدیک 36 تا 17 در یک ماه",
+     "t": [
+      "شاخص S&P 500 از رکورد 6 اکتبر تا 20 نوامبر 2026 به میزان 11.6 درصد افت کرد و در 10 دسامبر هنوز 9.5 درصد زیر آن رکورد بود. شاخص VIX در 20 نوامبر به اوج نزدیک 36 رسید، در 10 دسامبر حدود 26 بسته شد که در صدک 93.8 یک سال گذشته قرار داشت، و میانگین 12 ماههٔ آن حدود 18.5 بود.",
+      "یک ماه بعد تصویر کاملاً متفاوت است: VIX روز 21 دسامبر در 17.00 بسته شد و تغییر یک‌ماههٔ آن -52.63 درصد بود، در حالی که S&P 500 در 7349.16 واحد ایستاد. هم‌زمان بدهی حساب‌های اعتباری (Margin Debt) در دو ماه 119.3 میلیارد دلار کوچک شد، حدود 8 درصد، و فقط در نوامبر 87.6 میلیارد دلار کاهش یافت.",
+      "چنین جابه‌جایی سریعی میان رژیم آرام و رژیم پرتنش، پرسش اصلی مدیریت ریسک را پیش می‌کشد: مدلی که روی دادهٔ آرام کالیبره شده، در رژیم بحرانی چه اندازه زیان را پنهان می‌کند؟"
+     ]
+    },
+    {
+     "h": "VaR، Expected Shortfall و شرطی کردن بر رژیم",
+     "t": [
+      "ارزش در معرض ریسک (Value at Risk) در سطح اطمینان مشخص، آستانهٔ زیانی است که فقط در درصد کوچکی از روزها از آن فراتر می‌رود؛ اما دربارهٔ اندازهٔ زیان در همان روزهای بد چیزی نمی‌گوید. زیان مورد انتظار دنباله (Expected Shortfall) یا CVaR میانگین زیان در همان دنباله است و بنابراین شکل دنباله را می‌بیند.",
+      "Acerbi و Tasche ES را درمان کاستی‌های VaR معرفی کردند که به‌طور کلی سنجهٔ ریسک منسجم (Coherent) نیست. به گفتهٔ آن‌ها تعریف‌های مختلف ES برای توزیع‌های پیوستهٔ زیان به نتیجهٔ یکسان می‌رسند، اما در توزیع‌های گسسته ممکن است ویژگی انسجام از دست برود، و ES را می‌توان حتی در مواردی که برآوردگرهای معمول VaR شکست می‌خورند، به‌طور مؤثر برآورد کرد.",
+      "چارچوب بازل نیز همین منطق را پذیرفته است: در محاسبهٔ ES باید از صدک 97.5 یک‌طرفه استفاده شود، ES از افق نقدشوندگی پایهٔ 10 روزه ساخته می‌شود و باید روی یک دورهٔ تنش 12 ماهه کالیبره شود.",
+      "مدل‌های شرطی: ریسک را به یک وضعیت شرطی می‌کنند. CoVaR در کار Adrian و Brunnermeier تغییر ارزش در معرض ریسک سیستم مالی به شرط قرار گرفتن یک نهاد در وضعیت تنش است؛ ES شرطی بر رژیم نیز همین ایده را برای «رژیم آرام» و «رژیم بحران» به کار می‌گیرد."
+     ]
+    },
+    {
+     "h": "دنباله‌ها در بازار نزولی رفتار دیگری دارند",
+     "t": [
+      "Longin و Solnik فرض نرمال بودن چندمتغیره را برای دنبالهٔ منفی بازده سهام بین‌المللی رد کردند، اما نه برای دنبالهٔ مثبت. آن‌ها دریافتند که همبستگی به روند بازار وابسته است، نه به خود نوسان: همبستگی در بازار نزولی بالا می‌رود، اما در بازار صعودی نه.",
+      "Ang و Bekaert با مدل جابه‌جایی رژیم نشان دادند که همبستگی بازده بازارهای سهام در بازارهای نزولی پرنوسان افزایش می‌یابد و رژیم‌ها با همبستگی و نوسان بالاتر در دوره‌های بد مشخص می‌شوند. به گفتهٔ آن‌ها هزینهٔ نادیده گرفتن رژیم‌ها برای سبدهای تماماً سهامی کوچک است، اما وقتی دارایی بدون ریسک شرطی در دسترس باشد، بزرگ می‌شود.",
+      "پیامد عملی: اگر دنبالهٔ منفی در بحران نرمال نیست و همبستگی‌ها هم بالا می‌روند، مقیاس کردن سادهٔ ریسک رژیم آرام با نسبت نوسان، زیان دنباله را کمتر از واقع برآورد می‌کند."
+     ]
+    },
+    {
+     "h": "ساخت ES شرطی بر رژیم در چهار گام",
+     "t": [
+      "شناسایی رژیم: با معیاری شفاف، مانند سطح VIX نسبت به میانگین 12 ماهه یا مدل جابه‌جایی رژیم، روزهای تاریخی را به رژیم آرام و رژیم بحران تقسیم کنید.",
+      "برآورد جداگانه: برای هر رژیم، دنبالهٔ 2.5 درصدی زیان‌ها را جدا کنید و VaR و ES را جداگانه محاسبه کنید.",
+      "نسبت ES به VaR: این نسبت شکل دنباله را خلاصه می‌کند؛ افزایش آن در رژیم بحران یعنی زیان‌های دنباله نه‌فقط بزرگ‌تر، بلکه پراکنده‌ترند.",
+      "سرمایهٔ ریسک را بر پایهٔ ES رژیم بحران تعیین کنید، حتی وقتی بازار در رژیم آرام است؛ این همان منطق کالیبراسیون بر دورهٔ تنش در چارچوب بازل است."
+     ]
+    },
+    {
+     "h": "ES رژیم آرام و رژیم بحران برای یک سبد فرضی",
+     "t": [
+      "گام 1، نسبت نوسان دو رژیم: اوج VIX در 20 نوامبر حدود 36 و سطح 21 دسامبر 17.00 بود؛ نسبت این دو 2.12 است. گام 2، اندازهٔ دنباله: در نمونهٔ فرضی 200 روزه، دنبالهٔ 2.5 درصدی شامل 5 روز بدترین زیان است.",
+      "گام 3، رژیم آرام: پنج زیان بزرگ فرضی 2.0، 2.2، 2.5، 2.8 و 3.5 درصد است. VaR در مرز دنباله 2.0 درصد و ES، میانگین این پنج زیان، 2.60 درصد است؛ نسبت ES به VaR برابر 1.30.",
+      "گام 4، رژیم بحران: پنج زیان بزرگ فرضی 4.0، 4.5، 5.5، 7.0 و 10.0 درصد است. VaR برابر 4.0 درصد و ES برابر 6.20 درصد است؛ نسبت ES به VaR به 1.55 می‌رسد، یعنی دنباله در بحران پهن‌تر شده است.",
+      "گام 5، خطای مقیاس‌سازی: اگر ES رژیم آرام را فقط با نسبت VIX بزرگ کنیم، 5.51 درصد به دست می‌آید که 0.69 واحد درصد، یا 11.13 درصد، کمتر از ES رژیم بحران است. گام 6، به دلار: برای سبد فرضی 100000 دلاری، ES روزانه در رژیم آرام 2600 دلار و در رژیم بحران 6200 دلار است.",
+      "نتیجهٔ مثال: VaR رژیم بحران (4.0 درصد) حتی از ES رژیم بحران کمتر است و مقیاس‌سازی خطی نوسان نیز بخشی از زیان دنباله را پنهان می‌کند؛ بنابراین گزارش هم‌زمان VaR، ES و نسبت آن دو برای هر رژیم ضروری است."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "با 5 مشاهده در دنباله، برآورد ES خطای نمونه‌گیری بزرگی دارد؛ یک روز استثنایی می‌تواند میانگین را به‌شدت جابه‌جا کند. Acerbi و Tasche هشدار می‌دهند که در توزیع‌های گسسته، جزئیات تعریف ES برای حفظ انسجام اهمیت دارد؛ همین نکته در نمونه‌های تجربی کوچک نیز صدق می‌کند.",
+      "تشخیص رژیم با تأخیر انجام می‌شود: وقتی VIX از میانگین 12 ماهه فاصله می‌گیرد، بخشی از زیان رخ داده است. اتکا به ES رژیم آرام در روزهای آرام، مانند سطح 17.00 در 21 دسامبر، ممکن است سرمایهٔ ریسک را درست پیش از تغییر رژیم کاهش دهد.",
+      "اعداد زیان در مثال فرضی‌اند و فقط سازوکار را نشان می‌دهند؛ برای کاربرد واقعی، دنباله را از دادهٔ تاریخی همان سبد و با کالیبراسیون بر دورهٔ تنش برآورد کنید. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "معیار شفافی برای تفکیک رژیم آرام و رژیم بحران تعریف کرده‌اید؟",
+    "VaR و ES را برای هر رژیم جداگانه محاسبه کرده‌اید؟",
+    "نسبت ES به VaR را در هر رژیم گزارش کرده‌اید؟",
+    "سرمایهٔ ریسک را بر پایهٔ دورهٔ تنش کالیبره کرده‌اید؟",
+    "خطای نمونه‌گیری ES را با تعداد کم مشاهدات دنباله در نظر گرفته‌اید؟"
+   ],
+   "mistakes": [
+    "اتکا به VaR به‌تنهایی و نادیده گرفتن اندازهٔ زیان در روزهای فراتر از آستانه.",
+    "مقیاس کردن خطی ریسک رژیم آرام با نسبت نوسان برای برآورد ریسک بحران.",
+    "فرض نرمال بودن دنبالهٔ منفی و ثابت بودن همبستگی‌ها در بازار نزولی.",
+    "کاهش سرمایهٔ ریسک صرفاً به این دلیل که شاخص ترس به سطح پایین برگشته است."
+   ],
+   "terms": [
+    [
+     "Expected Shortfall",
+     "میانگین زیان در روزهایی که زیان از آستانهٔ VaR فراتر می‌رود؛ سنجه‌ای که شکل دنباله را می‌بیند."
+    ],
+    [
+     "Coherent Risk Measure",
+     "سنجهٔ ریسکی که ویژگی‌هایی مانند زیرجمعی بودن را دارد، یعنی ریسک سبد متنوع بیشتر از مجموع ریسک اجزا نمی‌شود."
+    ],
+    [
+     "Regime Switching",
+     "مدلی که فرض می‌کند بازار میان چند وضعیت با نوسان و همبستگی متفاوت جابه‌جا می‌شود."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7349.16 on 2026-12-21; change over 1 day: 0.66%; change over 1 week: 5.22%; change over 1 month: 2.42%; change over 1 year: 8.48%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 17.0 on 2026-12-21; change over 1 day: -2.24%; change over 1 week: -30.92%; change over 1 month: -52.63%; change over 1 year: 21.43%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "web",
+   "title": "CBOE Volatility Index: VIX (VIXCLS)",
+   "url": "https://fred.stlouisfed.org/series/vixcls",
+   "publisher": "Federal Reserve Bank of St. Louis (FRED)",
+   "date": "2026-12-21",
+   "excerpt": "CBOE Volatility Index: VIX (VIXCLS). Index, Not Seasonally Adjusted. Daily, Close. 2026-12-21: 17.00; 2026-12-18: 17.39; 2026-12-17: 20.38; 2026-12-16: 23.77; 2026-12-15: 25.40. VIX measures market expectation of near term volatility conveyed by stock index option prices.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "VIX Today: What Wall Street's Fear Gauge Is Telling Investors This Morning",
+   "url": "https://247wallst.com/investing/2026/12/11/vix-today-what-wall-streets-fear-gauge-is-telling-investors-this-morning/",
+   "publisher": "24/7 Wall St.",
+   "date": "2026-12-11",
+   "excerpt": "closed at about 26 on December 10, up 26.5% from the prior session, as fears about AI funding hit tech stocks. ... The recent peak was almost 36 on November 20. ... The 5.5-point jump pushed the VIX into the 25 to 30 zone, which historically signals high fear. ... Thursday's close ranks in the 93.8 percentile of the past year, well above the 12-month average of about 18.5.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "How long did 27 market sell-offs last?",
+   "url": "https://www.trefis.com/stock/spy/articles/633813/how-long-did-27-market-sell-offs-last/2026-12-11",
+   "publisher": "Trefis",
+   "date": "2026-12-11",
+   "excerpt": "The S&P 500 fell 11.6% from its Oct. 6 record to Nov. 20. On Dec. 10 it was 9.5% below that record. ... The six biggest buyers in the AI build-out have added $403 billion of debt in a year.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "US Margin Debt Drops $119 Billion, Topping 2008, as Hedge Funds Flee AI Stocks",
+   "url": "https://beincrypto.com/us-margin-debt-drop-tops-2008/",
+   "publisher": "BeInCrypto",
+   "date": "2026-12-14",
+   "excerpt": "Americans borrowed a record $1.50 trillion from their brokers this year to buy stocks. In two months, that debt shrank by $119.3 billion ... This time, about 8% is gone, and hedge funds have already turned against tech stocks. November alone wiped out $87.6 billion, the largest one-month dollar drop in FINRA's records. ... The decline edges past the $118 billion slide in late 2008, FINRA data shows. ... Investors cut margin balances by $87.6 billion in November to $1.36 trillion, per FINRA data going back to 1997 ... the PHLX Semiconductor Index fell 17.1% ... November's $1.36 trillion balance is still higher than any month on record before May 2026.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "ref",
+   "title": "MAR33 Internal models approach: capital requirements calculation",
+   "url": "https://www.bis.org/committees/bcbs/basel-framework/81304/chapter-no-footnotes.pdf",
+   "publisher": "Basel Committee on Banking Supervision (BIS)",
+   "date": "2022-01-01",
+   "excerpt": "In calculating ES, a bank must use a 97.5th percentile, one-tailed confidence level. ... The ES for a liquidity horizon must be calculated from an ES at a base liquidity horizon of 10 days ... The ES measure must be calibrated to a period of stress. ... banks must identify the 12-month period of stress over the observation horizon",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "On the coherence of Expected Shortfall",
+   "url": "https://www.arxiv.org/abs/cond-mat/0104295",
+   "publisher": "arXiv / Journal of Banking & Finance",
+   "date": "2002-05-02",
+   "excerpt": "most definitions of ES lead to the same results when applied to continuous loss distributions. Differences may appear when the underlying loss distributions have discontinuities. In this case even the coherence property of ES can get lost unless one took care of the details in its definition. ... which in general is not a coherent risk measure. ... this Expected Shortfall can be estimated effectively even in cases where the usual estimators for VaR fail.",
+   "authors": "Carlo Acerbi, Dirk Tasche",
+   "venue": "Journal of Banking & Finance 26, 2002, pp. 1487-1503",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Extreme Correlation of International Equity Markets",
+   "url": "https://econpapers.repec.org/RePEc:bla:jfinan:v:56:y:2001:i:2:p:649-676",
+   "publisher": "Journal of Finance",
+   "date": "2001-04-01",
+   "excerpt": "Empirically, we reject the null hypothesis of multivariate normality for the negative tail, but not for the positive tail. We also find that correlation is not related to market volatility per se but to the market trend. Correlation increases in bear markets, but not in bull markets.",
+   "authors": "François Longin, Bruno Solnik",
+   "venue": "Journal of Finance 56(2), 649-676",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "International Asset Allocation With Regime Shifts",
+   "url": "https://econpapers.repec.org/RePEc:oup:rfinst:v:15:y:2002:i:4:p:1137-1187",
+   "publisher": "EconPapers/RePEc",
+   "date": "2002-10-01",
+   "excerpt": "Correlations between international equity market returns tend to increase in highly volatile bear markets, which has led some to doubt the benefits of international diversification. This article solves the dynamic portfolio choice problem of a U.S. investor faced with a time-varying investment opportunity set modeled using a regime-switching process which may be characterized by correlations and volatilities that increase in bad times. International diversification is still valuable with regime changes and currency hedging imparts further benefit. The costs of ignoring the regimes are small for all-equity portfolios but increase when a conditionally risk-free asset can be held.",
+   "authors": "Andrew Ang, Geert Bekaert",
+   "venue": "Review of Financial Studies 15(4), 1137-1187",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "CoVaR",
+   "url": "https://econpapers.repec.org/RePEc:aea:aecrev:v:106:y:2016:i:7:p:1705-41",
+   "publisher": "American Economic Association",
+   "date": "2016-01-01",
+   "excerpt": "CoVaR, defined as the change in the value at risk of the financial system conditional on an institution being under distress",
+   "authors": "Tobias Adrian, Markus K. Brunnermeier",
+   "venue": "American Economic Review 106(7), 1705-41",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  }
+ ],
+ "words": 1135,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 358,
+ "queue_by": "omid",
+ "publish_at": "2027-03-02T12:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "SPX",
+    "name": "S&P 500",
+    "unit": "pts",
+    "source": "S&P 500 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+    "pts": [
+     [
+      "2026-06-24",
+      7358.22
+     ],
+     [
+      "2026-06-25",
+      7357.49
+     ],
+     [
+      "2026-06-26",
+      7354.02
+     ],
+     [
+      "2026-06-29",
+      7440.43
+     ],
+     [
+      "2026-06-30",
+      7499.36
+     ],
+     [
+      "2026-07-01",
+      7483.23
+     ],
+     [
+      "2026-07-02",
+      7483.24
+     ],
+     [
+      "2026-07-06",
+      7537.43
+     ],
+     [
+      "2026-07-07",
+      7503.85
+     ],
+     [
+      "2026-07-08",
+      7482.71
+     ],
+     [
+      "2026-07-09",
+      7543.64
+     ],
+     [
+      "2026-07-10",
+      7575.39
+     ],
+     [
+      "2026-07-13",
+      7515.34
+     ],
+     [
+      "2026-07-14",
+      7543.59
+     ],
+     [
+      "2026-07-15",
+      7572.4
+     ],
+     [
+      "2026-07-16",
+      7533.77
+     ],
+     [
+      "2026-07-17",
+      7457.69
+     ],
+     [
+      "2026-07-20",
+      7443.28
+     ],
+     [
+      "2026-07-21",
+      7509.2
+     ],
+     [
+      "2026-07-22",
+      7498.96
+     ],
+     [
+      "2026-07-23",
+      7408.3
+     ],
+     [
+      "2026-07-24",
+      7411.98
+     ],
+     [
+      "2026-07-27",
+      7413.18
+     ],
+     [
+      "2026-07-28",
+      7428.78
+     ],
+     [
+      "2026-07-29",
+      7316.15
+     ],
+     [
+      "2026-07-30",
+      7437.63
+     ],
+     [
+      "2026-07-31",
+      7489.72
+     ],
+     [
+      "2026-08-03",
+      7600.5
+     ],
+     [
+      "2026-08-04",
+      7736.52
+     ],
+     [
+      "2026-08-05",
+      7723.55
+     ],
+     [
+      "2026-08-06",
+      7709.96
+     ],
+     [
+      "2026-08-07",
+      7757.64
+     ],
+     [
+      "2026-08-10",
+      7753.11
+     ],
+     [
+      "2026-08-11",
+      7728.2
+     ],
+     [
+      "2026-08-12",
+      7748.5
+     ],
+     [
+      "2026-08-13",
+      7798.99
+     ],
+     [
+      "2026-08-14",
+      7785.76
+     ],
+     [
+      "2026-08-17",
+      7745.06
+     ],
+     [
+      "2026-08-18",
+      7691.76
+     ],
+     [
+      "2026-08-19",
+      7707.98
+     ],
+     [
+      "2026-08-20",
+      7641.16
+     ],
+     [
+      "2026-08-21",
+      7674.37
+     ],
+     [
+      "2026-08-24",
+      7652.86
+     ],
+     [
+      "2026-08-25",
+      7677.28
+     ],
+     [
+      "2026-08-26",
+      7675.7
+     ],
+     [
+      "2026-08-27",
+      7730.99
+     ],
+     [
+      "2026-08-28",
+      7711.76
+     ],
+     [
+      "2026-08-31",
+      7686.14
+     ],
+     [
+      "2026-09-01",
+      7631.47
+     ],
+     [
+      "2026-09-02",
+      7666.6
+     ],
+     [
+      "2026-09-03",
+      7747.71
+     ],
+     [
+      "2026-09-04",
+      7718.6
+     ],
+     [
+      "2026-09-08",
+      7673.52
+     ],
+     [
+      "2026-09-09",
+      7636.36
+     ],
+     [
+      "2026-09-10",
+      7591.7
+     ],
+     [
+      "2026-09-11",
+      7656.98
+     ],
+     [
+      "2026-09-14",
+      7619.98
+     ],
+     [
+      "2026-09-15",
+      7585.73
+     ],
+     [
+      "2026-09-16",
+      7551.81
+     ],
+     [
+      "2026-09-17",
+      7637.76
+     ],
+     [
+      "2026-09-18",
+      7650.5
+     ],
+     [
+      "2026-09-21",
+      7764.7
+     ],
+     [
+      "2026-09-22",
+      7764.64
+     ],
+     [
+      "2026-09-23",
+      7706.03
+     ],
+     [
+      "2026-09-24",
+      7704.13
+     ],
+     [
+      "2026-09-25",
+      7743.41
+     ],
+     [
+      "2026-09-28",
+      7683.69
+     ],
+     [
+      "2026-09-29",
+      7670.84
+     ],
+     [
+      "2026-09-30",
+      7651.54
+     ],
+     [
+      "2026-10-01",
+      7666.45
+     ],
+     [
+      "2026-10-02",
+      7722.72
+     ],
+     [
+      "2026-10-05",
+      7773.95
+     ],
+     [
+      "2026-10-06",
+      7818.93
+     ],
+     [
+      "2026-10-07",
+      7801.77
+     ],
+     [
+      "2026-10-08",
+      7765.36
+     ],
+     [
+      "2026-10-09",
+      7811.54
+     ],
+     [
+      "2026-10-12",
+      7807.24
+     ],
+     [
+      "2026-10-13",
+      7805.45
+     ],
+     [
+      "2026-10-14",
+      7718.94
+     ],
+     [
+      "2026-10-15",
+      7744.06
+     ],
+     [
+      "2026-10-16",
+      7659.44
+     ],
+     [
+      "2026-10-19",
+      7690.73
+     ],
+     [
+      "2026-10-20",
+      7712.57
+     ],
+     [
+      "2026-10-21",
+      7757.17
+     ],
+     [
+      "2026-10-22",
+      7663.43
+     ],
+     [
+      "2026-10-23",
+      7623.68
+     ],
+     [
+      "2026-10-26",
+      7676.77
+     ],
+     [
+      "2026-10-27",
+      7722.6
+     ],
+     [
+      "2026-10-28",
+      7743.98
+     ],
+     [
+      "2026-10-29",
+      7720.39
+     ],
+     [
+      "2026-10-30",
+      7580.07
+     ],
+     [
+      "2026-11-02",
+      7541.4
+     ],
+     [
+      "2026-11-03",
+      7568.92
+     ],
+     [
+      "2026-11-04",
+      7688.62
+     ],
+     [
+      "2026-11-05",
+      7353.73
+     ],
+     [
+      "2026-11-06",
+      7376.86
+     ],
+     [
+      "2026-11-09",
+      7549.94
+     ],
+     [
+      "2026-11-10",
+      7520.93
+     ],
+     [
+      "2026-11-11",
+      7619.38
+     ],
+     [
+      "2026-11-12",
+      7592.4
+     ],
+     [
+      "2026-11-13",
+      7561.67
+     ],
+     [
+      "2026-11-16",
+      7416.59
+     ],
+     [
+      "2026-11-17",
+      7340.53
+     ],
+     [
+      "2026-11-18",
+      7323.63
+     ],
+     [
+      "2026-11-19",
+      7175.83
+     ],
+     [
+      "2026-11-20",
+      6910.39
+     ],
+     [
+      "2026-11-23",
+      7237.17
+     ],
+     [
+      "2026-11-24",
+      7201.09
+     ],
+     [
+      "2026-11-25",
+      7182.78
+     ],
+     [
+      "2026-11-27",
+      7297.49
+     ],
+     [
+      "2026-11-30",
+      7344.73
+     ],
+     [
+      "2026-12-01",
+      7404.2
+     ],
+     [
+      "2026-12-02",
+      7401.26
+     ],
+     [
+      "2026-12-03",
+      7405.98
+     ],
+     [
+      "2026-12-04",
+      7297.07
+     ],
+     [
+      "2026-12-07",
+      7222.54
+     ],
+     [
+      "2026-12-08",
+      7257.08
+     ],
+     [
+      "2026-12-09",
+      7258.07
+     ],
+     [
+      "2026-12-10",
+      7046.57
+     ],
+     [
+      "2026-12-11",
+      7066.17
+     ],
+     [
+      "2026-12-14",
+      6984.58
+     ],
+     [
+      "2026-12-15",
+      6893.46
+     ],
+     [
+      "2026-12-16",
+      6974.08
+     ],
+     [
+      "2026-12-17",
+      7196.6
+     ],
+     [
+      "2026-12-18",
+      7301.33
+     ],
+     [
+      "2026-12-21",
+      7349.16
+     ]
+    ]
+   },
+   {
+    "id": "VIX",
+    "name": "Volatility index (VIX)",
+    "unit": "pts",
+    "source": "Volatility index (VIX) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EVIX/",
+    "pts": [
+     [
+      "2026-06-26",
+      18.41
+     ],
+     [
+      "2026-06-29",
+      17.65
+     ],
+     [
+      "2026-06-30",
+      16.45
+     ],
+     [
+      "2026-07-01",
+      16.59
+     ],
+     [
+      "2026-07-02",
+      16.15
+     ],
+     [
+      "2026-07-06",
+      15.57
+     ],
+     [
+      "2026-07-07",
+      16.13
+     ],
+     [
+      "2026-07-08",
+      16.9
+     ],
+     [
+      "2026-07-09",
+      15.84
+     ],
+     [
+      "2026-07-10",
+      15.03
+     ],
+     [
+      "2026-07-13",
+      17.16
+     ],
+     [
+      "2026-07-14",
+      16.5
+     ],
+     [
+      "2026-07-15",
+      15.67
+     ],
+     [
+      "2026-07-16",
+      16.73
+     ],
+     [
+      "2026-07-17",
+      18.77
+     ],
+     [
+      "2026-07-20",
+      18.65
+     ],
+     [
+      "2026-07-21",
+      17.05
+     ],
+     [
+      "2026-07-22",
+      16.64
+     ],
+     [
+      "2026-07-23",
+      18.7
+     ],
+     [
+      "2026-07-24",
+      18.58
+     ],
+     [
+      "2026-07-27",
+      18.67
+     ],
+     [
+      "2026-07-28",
+      18.21
+     ],
+     [
+      "2026-07-29",
+      20.66
+     ],
+     [
+      "2026-07-30",
+      17.09
+     ],
+     [
+      "2026-07-31",
+      15.99
+     ],
+     [
+      "2026-08-03",
+      15.86
+     ],
+     [
+      "2026-08-04",
+      16.5
+     ],
+     [
+      "2026-08-05",
+      15.81
+     ],
+     [
+      "2026-08-06",
+      15.15
+     ],
+     [
+      "2026-08-07",
+      14.9
+     ],
+     [
+      "2026-08-10",
+      15.46
+     ],
+     [
+      "2026-08-11",
+      15.28
+     ],
+     [
+      "2026-08-12",
+      14.55
+     ],
+     [
+      "2026-08-13",
+      14.63
+     ],
+     [
+      "2026-08-14",
+      14.25
+     ],
+     [
+      "2026-08-17",
+      15.19
+     ],
+     [
+      "2026-08-18",
+      15.84
+     ],
+     [
+      "2026-08-19",
+      14.89
+     ],
+     [
+      "2026-08-20",
+      16.01
+     ],
+     [
+      "2026-08-21",
+      15.13
+     ],
+     [
+      "2026-08-24",
+      15.85
+     ],
+     [
+      "2026-08-25",
+      15.45
+     ],
+     [
+      "2026-08-26",
+      15.21
+     ],
+     [
+      "2026-08-27",
+      14.51
+     ],
+     [
+      "2026-08-28",
+      14.43
+     ],
+     [
+      "2026-08-31",
+      14.92
+     ],
+     [
+      "2026-09-01",
+      16.34
+     ],
+     [
+      "2026-09-02",
+      15.2
+     ],
+     [
+      "2026-09-03",
+      14.32
+     ],
+     [
+      "2026-09-04",
+      14.53
+     ],
+     [
+      "2026-09-07",
+      15.3
+     ],
+     [
+      "2026-09-08",
+      15.72
+     ],
+     [
+      "2026-09-09",
+      16.46
+     ],
+     [
+      "2026-09-10",
+      17.84
+     ],
+     [
+      "2026-09-11",
+      15.84
+     ],
+     [
+      "2026-09-14",
+      17.1
+     ],
+     [
+      "2026-09-15",
+      17.2
+     ],
+     [
+      "2026-09-16",
+      17.71
+     ],
+     [
+      "2026-09-17",
+      15.44
+     ],
+     [
+      "2026-09-18",
+      14.81
+     ],
+     [
+      "2026-09-21",
+      14.87
+     ],
+     [
+      "2026-09-22",
+      14.21
+     ],
+     [
+      "2026-09-23",
+      15.18
+     ],
+     [
+      "2026-09-24",
+      15.67
+     ],
+     [
+      "2026-09-25",
+      14.87
+     ],
+     [
+      "2026-09-28",
+      16.07
+     ],
+     [
+      "2026-09-29",
+      16.04
+     ],
+     [
+      "2026-09-30",
+      16.34
+     ],
+     [
+      "2026-10-01",
+      16.39
+     ],
+     [
+      "2026-10-02",
+      15.31
+     ],
+     [
+      "2026-10-05",
+      15.52
+     ],
+     [
+      "2026-10-06",
+      15.01
+     ],
+     [
+      "2026-10-07",
+      15.08
+     ],
+     [
+      "2026-10-08",
+      15.41
+     ],
+     [
+      "2026-10-09",
+      14.84
+     ],
+     [
+      "2026-10-12",
+      15.21
+     ],
+     [
+      "2026-10-13",
+      15.27
+     ],
+     [
+      "2026-10-14",
+      16.87
+     ],
+     [
+      "2026-10-15",
+      16.46
+     ],
+     [
+      "2026-10-16",
+      19.99
+     ],
+     [
+      "2026-10-19",
+      18.44
+     ],
+     [
+      "2026-10-20",
+      17.31
+     ],
+     [
+      "2026-10-21",
+      16.68
+     ],
+     [
+      "2026-10-22",
+      19.03
+     ],
+     [
+      "2026-10-23",
+      19.45
+     ],
+     [
+      "2026-10-26",
+      18.39
+     ],
+     [
+      "2026-10-27",
+      17.52
+     ],
+     [
+      "2026-10-28",
+      16.91
+     ],
+     [
+      "2026-10-29",
+      17.2
+     ],
+     [
+      "2026-10-30",
+      19.42
+     ],
+     [
+      "2026-11-02",
+      21.15
+     ],
+     [
+      "2026-11-03",
+      20.83
+     ],
+     [
+      "2026-11-04",
+      16.61
+     ],
+     [
+      "2026-11-05",
+      28.18
+     ],
+     [
+      "2026-11-06",
+      25.64
+     ],
+     [
+      "2026-11-09",
+      19.92
+     ],
+     [
+      "2026-11-10",
+      19.46
+     ],
+     [
+      "2026-11-11",
+      17.49
+     ],
+     [
+      "2026-11-12",
+      18.7
+     ],
+     [
+      "2026-11-13",
+      19.3
+     ],
+     [
+      "2026-11-16",
+      22.91
+     ],
+     [
+      "2026-11-17",
+      25.46
+     ],
+     [
+      "2026-11-18",
+      24.56
+     ],
+     [
+      "2026-11-19",
+      28.44
+     ],
+     [
+      "2026-11-20",
+      35.89
+     ],
+     [
+      "2026-11-23",
+      26.62
+     ],
+     [
+      "2026-11-24",
+      26.36
+     ],
+     [
+      "2026-11-25",
+      28.29
+     ],
+     [
+      "2026-11-26",
+      26.8
+     ],
+     [
+      "2026-11-27",
+      23.81
+     ],
+     [
+      "2026-11-30",
+      21.96
+     ],
+     [
+      "2026-12-01",
+      19.26
+     ],
+     [
+      "2026-12-02",
+      18.38
+     ],
+     [
+      "2026-12-03",
+      18.46
+     ],
+     [
+      "2026-12-04",
+      21.67
+     ],
+     [
+      "2026-12-07",
+      23.26
+     ],
+     [
+      "2026-12-08",
+      21.83
+     ],
+     [
+      "2026-12-09",
+      20.73
+     ],
+     [
+      "2026-12-10",
+      26.23
+     ],
+     [
+      "2026-12-11",
+      23.25
+     ],
+     [
+      "2026-12-14",
+      24.61
+     ],
+     [
+      "2026-12-15",
+      25.4
+     ],
+     [
+      "2026-12-16",
+      23.77
+     ],
+     [
+      "2026-12-17",
+      20.38
+     ],
+     [
+      "2026-12-18",
+      17.39
+     ],
+     [
+      "2026-12-21",
+      17.0
+     ]
+    ]
+   }
+  ]
+ }
+}

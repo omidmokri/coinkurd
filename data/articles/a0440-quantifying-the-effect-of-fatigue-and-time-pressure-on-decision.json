@@ -1,0 +1,1648 @@
+{
+ "slug": "a0440-quantifying-the-effect-of-fatigue-and-time-pressure-on-decision",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T11:19:07+00:00",
+ "cat": "psychology",
+ "level": "advanced",
+ "markets": [
+  "BTC",
+  "VIX"
+ ],
+ "snapshot": [
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 48033.77,
+   "chg_1d": 6.63,
+   "chg_1w": 8.41,
+   "chg_1m": -21.6,
+   "chg_1y": -45.8,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 17.0,
+   "chg_1d": -2.24,
+   "chg_1w": -30.92,
+   "chg_1m": -52.63,
+   "chg_1y": 21.43,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     1,
+     6
+    ],
+    [
+     2
+    ]
+   ],
+   [
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     7
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     11,
+     12
+    ]
+   ],
+   [
+    [
+     3,
+     9
+    ],
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     5
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     1
+    ],
+    [
+     3
+    ]
+   ],
+   [
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     4,
+     5
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    3
+   ],
+   [
+    9
+   ],
+   [
+    7
+   ],
+   [
+    8
+   ],
+   [
+    5
+   ]
+  ],
+  "mistakes": [
+   [
+    9
+   ],
+   [
+    7
+   ],
+   [
+    10
+   ],
+   [
+    5
+   ]
+  ],
+  "terms": [
+   [
+    8
+   ],
+   [
+    9
+   ],
+   [
+    11
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "390 ÷ 12",
+      "result": "32.5",
+      "given": {
+       "طول جلسهٔ فرضی (دقیقه)": 390
+      }
+     },
+     {
+      "expr": "390 - 3 × 60",
+      "result": "210",
+      "given": {
+       "دقیقه در هر ساعت": 60
+      }
+     },
+     {
+      "expr": "210 ÷ 12",
+      "result": "17.5",
+      "given": {}
+     },
+     {
+      "expr": "(32.5 - 17.5) ÷ 32.5 × 100",
+      "result": "46.2",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "12 × 5 + 0.5 × (11 × 12 ÷ 2)",
+      "result": "93",
+      "given": {
+       "احتمال خطای پایهٔ فرضی (درصد)": 5,
+       "افزایش فرضی به ازای هر تصمیم (واحد درصد)": 0.5
+      }
+     },
+     {
+      "expr": "93 ÷ 100",
+      "result": "0.93",
+      "given": {}
+     },
+     {
+      "expr": "2 × (6 × 5 + 0.5 × (5 × 6 ÷ 2))",
+      "result": "75",
+      "given": {}
+     },
+     {
+      "expr": "75 ÷ 100",
+      "result": "0.75",
+      "given": {}
+     },
+     {
+      "expr": "(0.93 - 0.75) ÷ 0.93 × 100",
+      "result": "19.4",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "10000 × 6.63 ÷ 100",
+      "result": "663",
+      "given": {
+       "موقعیت فرضی (دلار)": 10000
+      }
+     },
+     {
+      "expr": "2 × 663",
+      "result": "1326",
+      "given": {}
+     },
+     {
+      "expr": "0.93 × 663",
+      "result": "616.6",
+      "given": {}
+     },
+     {
+      "expr": "0.75 × 663",
+      "result": "497.3",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "210 ÷ 6",
+      "result": "35",
+      "given": {}
+     },
+     {
+      "expr": "6 × 5 + 0.5 × (5 × 6 ÷ 2)",
+      "result": "37.5",
+      "given": {
+       "احتمال خطای پایهٔ فرضی (درصد)": 5,
+       "افزایش فرضی به ازای هر تصمیم (واحد درصد)": 0.5
+      }
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "کمی‌سازی تأثیر خستگی و فشار زمانی بر خطاهای تصمیم‌گیری",
+   "dek": "آموزش کمی‌سازی دو سازوکار جدا اما هم‌افزا، یعنی فرسایش کیفیت تصمیم با تعداد تصمیم‌ها و تغییر نگرش به ریسک زیر فشار زمانی، و ساختن یک مدل سادهٔ خطای مورد انتظار برای جلسهٔ کوتاه شب کریسمس و سررسید بزرگ اختیارهای بیت‌کوین.",
+   "sections": [
+    {
+     "h": "بستر موضوع: جلسهٔ کوتاه، سررسید بزرگ و بازار کم‌عمق",
+     "t": [
+      "بورس نیویورک و نزدک در شب کریسمس 2026 ساعت 1 بعدازظهر به وقت شرق آمریکا، یعنی سه ساعت زودتر از معمول، بسته می‌شوند؛ 25 دسامبر تعطیل‌اند و معاملات عادی از دوشنبه 28 دسامبر از سر گرفته می‌شود. هم‌زمان، طبق Coinbase Markets، 41 درصد بهرهٔ باز اختیارهای بیت‌کوین این صرافی در قراردادهای سررسید 25 دسامبر متمرکز است.",
+      "بازارهای تعطیلات کم‌حجم‌اند: اختلاف قیمت خرید و فروش گسترده‌تر می‌شود، سفارش‌های بازار دورتر از قیمت دیده‌شده پر می‌شوند و همان تعداد واحد ریسک بیشتری حمل می‌کند. بیت‌کوین در 22 دسامبر در یک روز 6.63 درصد بالا رفت و روی 48033.77 دلار بسته شد، پس از آنکه شاخص ترس و طمع از 4 تا 17 دسامبر هر روز زیر 10 بود.",
+      "این ترکیب، یعنی زمان کمتر برای تصمیم، تعداد بیشتری تصمیم فشرده و هزینهٔ بالاتر هر خطا، همان شرایطی است که پژوهش‌های تصمیم‌گیری آن را پرخطا می‌دانند. VIX در 21 دسامبر روی 17.0 بسته شد، اما آرامش سطح شاخص، فشار زمانی جلسه را کم نمی‌کند."
+     ]
+    },
+    {
+     "h": "مفهوم: دو سازوکار متفاوت؛ فرسایش و فشردگی",
+     "t": [
+      "خستگی تصمیم (Decision Fatigue) به افت کیفیت تصمیم پس از یک جلسهٔ طولانی تصمیم‌گیری اشاره دارد: هرچه تعداد تصمیم‌های قبلی بیشتر باشد، فرد بیشتر به میان‌برهای ذهنی پناه می‌برد، مثل پیروی از اجماع، تکرار تصمیم قبلی یا گرد کردن اعداد. این سازوکار تابع «تعداد» است.",
+      "فشار زمانی (Time Pressure) سازوکار دیگری است و تابع «زمان در دسترس برای هر تصمیم» است. اثر آن یکنواخت نیست: نگرش به ریسک در قلمرو سود تغییر نمی‌کند، اما در قلمرو زیان ریسک‌گریزی بالا می‌رود و در گزینه‌های مختلط فرد هم‌زمان زیان‌گریزتر و سودجوتر می‌شود.",
+      "برای کمی‌سازی، این دو را جدا مدل کنید: احتمال خطا در تصمیم k ام برابر نرخ پایه به‌علاوهٔ افزایشی به ازای هر تصمیم قبلی است (اثر خستگی)، و زمان هر تصمیم برابر طول جلسه تقسیم بر تعداد تصمیم‌هاست (شاخص فشار زمانی). یک وقفه، شمارندهٔ خستگی را صفر می‌کند."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: از دادگاه تا تحلیلگران وال‌استریت",
+     "t": [
+      "دانزیگر، لواو و اونائیم-پسو (2011) با بررسی 1,112 رأی قضایی هشت قاضی در 50 روز طی 10 ماه نشان دادند درصد آرای مساعد در هر جلسه به‌تدریج از حدود 65 درصد به نزدیک صفر می‌رسد و پس از استراحت ناگهان به حدود 65 درصد بازمی‌گردد.",
+      "هیرشلایفر، لوی، لوری و تئو (2019) در Journal of Financial Economics نشان دادند دقت پیش‌بینی تحلیلگران در طول روز با افزایش تعداد پیش‌بینی‌های صادرشده کاهش می‌یابد و تحلیلگر بیشتر به اجماع نزدیک می‌شود، پیش‌بینی قبلی خود را تکرار می‌کند و عدد گرد اعلام می‌کند؛ بازار نیز این اثر را تشخیص می‌دهد و تنزیل می‌کند.",
+      "کوخر، پالکه و تراوتمان (2013) در دو آزمایش دریافتند فشار زمانی اثری بر نگرش به ریسک در سودها ندارد، اما ریسک‌گریزی در زیان‌ها را افزایش می‌دهد. ونکاترامان و همکاران (2011) نیز با بیست‌ونه بزرگسال جوان نشان دادند یک شب بی‌خوابی راهبرد تصمیم را از دفاع در برابر زیان به جست‌وجوی سود بیشتر جابه‌جا می‌کند، بدون آنکه با افت هوشیاری حرکتی همبسته باشد.",
+      "در سطح بازار، هیرشلایفر، لیم و تئو (2009) نشان دادند وقتی شرکت‌های بیشتری در یک روز سود اعلام می‌کنند، واکنش فوری قیمت ضعیف‌تر و رانش پس از اعلام قوی‌تر است؛ یعنی توجه محدود، قیمت‌ها را هم تحت تأثیر قرار می‌دهد. کامسترا، کرامر و لوی نیز اثر آخر هفته را در دو آخر هفتهٔ تغییر ساعت تابستانی شدیدتر یافتند."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: چهار سنجه برای یک جلسهٔ پرفشار",
+     "t": [
+      "زمان در دسترس برای هر تصمیم را پیش از جلسه حساب کنید؛ اگر جلسه کوتاه شده، تعداد تصمیم‌ها را کم کنید، نه زمان هر تصمیم را.",
+      "تعداد تصمیم‌های پیاپی را بشمارید و وقفهٔ اجباری بگذارید؛ شواهد دادگاه نشان می‌دهد اثر استراحت ناگهانی است.",
+      "نشانه‌های میان‌بر ذهنی را در دفتر معاملات بسنجید: تکرار عین تصمیم قبلی، گرد کردن اندازهٔ موقعیت و پیروی از اجماع.",
+      "در بازار کم‌عمق اندازهٔ موقعیت را کوچک کنید، چون هزینهٔ هر خطای اجرایی با گسترش اسپرد و لغزش قیمت بزرگ‌تر می‌شود."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: مدل خطای مورد انتظار برای جلسهٔ شب کریسمس",
+     "t": [
+      "فشار زمانی: معامله‌گری فرضی در جلسهٔ عادی 390 دقیقه‌ای 12 تصمیم می‌گیرد، یعنی 32.5 دقیقه برای هر تصمیم. با بسته شدن سه ساعت زودتر، جلسه 210 دقیقه است؛ اگر تعداد تصمیم‌ها ثابت بماند، زمان هر تصمیم 17.5 دقیقه و 46.2 درصد کمتر می‌شود.",
+      "خستگی: فرض کنید احتمال خطای تصمیم نخست 5 درصد است و به ازای هر تصمیم قبلی 0.5 واحد درصد بالا می‌رود. جمع احتمال‌ها برای 12 تصمیم پیاپی 93 واحد درصد است، یعنی 0.93 خطای مورد انتظار. با یک وقفه پس از تصمیم ششم، که شمارنده را صفر می‌کند، جمع 75 واحد درصد و خطای مورد انتظار 0.75 است؛ 19.4 درصد کمتر.",
+      "هزینهٔ هر خطا: روی موقعیت فرضی 10,000 دلاری بیت‌کوین، حرکت یک‌روزهٔ 6.63 درصدی معادل 663 دلار است. اگر خطای ناشی از عجله اندازهٔ موقعیت را دو برابر کند، همین حرکت 1,326 دلار اثر دارد. با 0.93 خطای مورد انتظار، هزینهٔ مورد انتظار حدود 616.6 دلار و با وقفه حدود 497.3 دلار است.",
+      "نتیجه: کاهش تعداد تصمیم‌ها از 12 به 6 در جلسهٔ کوتاه، زمان هر تصمیم را به 35 دقیقه می‌رساند که حتی از جلسهٔ عادی بیشتر است، و جمع احتمال خطا را به 37.5 واحد درصد کاهش می‌دهد."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "ضرایب مدل خطا فرضی‌اند؛ پژوهش‌ها جهت اثر را نشان می‌دهند، نه عدد دقیق آن برای هر فرد. ضرایب خود را از دفتر معاملات شخصی و با تعداد کافی مشاهده برآورد کنید.",
+      "فشار زمانی ریسک‌گریزی در زیان را بالا می‌برد؛ یعنی معامله‌گر زیر فشار ممکن است زیان کوچک را زودتر از برنامه ببندد یا در گزینه‌های مختلط هم‌زمان رفتار متناقض نشان دهد. قاعدهٔ حد ضرر را پیش از جلسه ثابت کنید.",
+      "تمرکز 41 درصدی سررسید در یک روز تعطیل و بازار کم‌عمق، لغزش قیمت را بزرگ‌تر می‌کند و یک خطای کوچک اجرایی را گران می‌سازد. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "طول جلسه و تعداد تصمیم‌های برنامه‌ریزی‌شده را پیش از شروع ثبت کنید.",
+    "زمان هر تصمیم را حساب کنید و اگر کم شد تعداد تصمیم‌ها را کاهش دهید.",
+    "پس از هر چند تصمیم یک وقفهٔ واقعی بگذارید.",
+    "تکرار تصمیم قبلی و اعداد گرد را در دفتر معاملات علامت بزنید.",
+    "در روزهای کم‌حجم اندازهٔ موقعیت را کوچک کنید."
+   ],
+   "mistakes": [
+    "جبران کوتاهی جلسه با تصمیم‌های سریع‌تر به جای تصمیم‌های کمتر.",
+    "ادامهٔ معامله پس از یک رشتهٔ طولانی تصمیم بدون استراحت.",
+    "یکی دانستن خستگی با بی‌خوابی؛ بی‌خوابی جهت ریسک‌پذیری را عوض می‌کند.",
+    "نادیده گرفتن لغزش قیمت در بازار تعطیلات."
+   ],
+   "terms": [
+    [
+     "Decision Fatigue",
+     "افت کیفیت تصمیم و پناه بردن به میان‌برهای ذهنی پس از یک جلسهٔ طولانی تصمیم‌گیری."
+    ],
+    [
+     "Time Pressure",
+     "کمبود زمان در دسترس برای هر تصمیم که نگرش به ریسک، به‌ویژه در زیان‌ها، را تغییر می‌دهد."
+    ],
+    [
+     "Limited Attention",
+     "محدودیت ظرفیت پردازش اطلاعات که واکنش به خبر مهم را در حضور خبرهای هم‌زمان کند می‌کند."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-22",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 48033.77 on 2026-12-22; change over 1 day: 6.63%; change over 1 week: 8.41%; change over 1 month: -21.6%; change over 1 year: -45.8%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 17.0 on 2026-12-21; change over 1 day: -2.24%; change over 1 week: -30.92%; change over 1 month: -52.63%; change over 1 year: 21.43%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Is the Stock Market Open on Christmas Eve 2026? NYSE and Nasdaq Holiday Hours",
+   "url": "https://coinpaper.com/40841/is-the-stock-market-open-on-christmas-eve-2026-nyse-and-nasdaq-holiday-hours",
+   "publisher": "Coinpaper",
+   "date": "2026-12-20",
+   "excerpt": "US stock markets close at 1 p.m. on Christmas Eve … Both the New York Stock Exchange (NYSE) and Nasdaq will close at 1 p.m. Eastern Time, three hours earlier than usual. … US equity markets will remain closed on Christmas Day, Friday, December 25. … Regular daytime trading will resume on Monday, December 28, following the three-day holiday weekend.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Coinbase Markets says 41% of Bitcoin options open interest expires December 25",
+   "url": "https://cryptobriefing.com/coinbase-bitcoin-options-december-25-expiry/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-11",
+   "excerpt": "41% of open interest on the exchange’s Bitcoin options sits in contracts that expire on December 25. ... Coinbase Markets also flagged three strikes where positioning clusters: $45,000, $60,000 and $80,000. ... Bitcoin was trading at approximately $46,716 when the December 11 update was posted. ... The max-pain reference level was cited at $66,000. ... At roughly $46,716, Bitcoin is about $19,000 below the $66,000 reference level.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "How to Trade Thin Holiday Markets: Low Volume, Wide Spreads, and Fake Breakouts",
+   "url": "https://www.trade-ideas.com/2026/12/18/holiday-trading-low-volume-markets/",
+   "publisher": "Trade Ideas",
+   "date": "2026-12-18",
+   "excerpt": "\"Pre-market and after-hours trading is even thinner, with volume and liquidity dipping lower outside regular hours.\" \"Wider spreads: With fewer buyers and sellers, the gap between the bid and the ask can widen.\" \"More slippage: Market orders tend to fill farther from the price you saw, especially in smaller stocks.\" \"Size smaller: Wider spreads and bigger swings mean the same share count carries more risk.\"",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Fear and Greed Index Stays Below 10 for 14 Days as Bitcoin Rebounds 4%",
+   "url": "https://financefeeds.com/fear-and-greed-index-stays-below-10-for-14-days-as-bitcoin-rebounds-4/",
+   "publisher": "FinanceFeeds",
+   "date": "2026-12-17",
+   "excerpt": "The index has recorded a reading below 10 every day from December 4 through December 17 ... identifies the previous longest single-digit streak as eight days, from June 14 through June 21, 2022. ... At approximately 12:20 UTC, Bitcoin traded at $45,702, up 4.0% over the preceding 24 hours. ... The funds recorded approximately $281.6 million in net outflows on Wednesday, December 16 ... Bitcoin ETF withdrawals have exceeded $1 billion over the latest five trading sessions ... Bitcoin closed June 21 near $20,723. ... By July 21, however, Bitcoin had recovered to approximately $23,165. ... On September 21, 2022, Bitcoin closed near $18,547",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Extraneous factors in judicial decisions",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3084045",
+   "publisher": "Proceedings of the National Academy of Sciences",
+   "date": "2011-04-11",
+   "excerpt": "Are judicial rulings based solely on laws and facts? ... judicial rulings can be swayed by extraneous variables that should have no bearing on legal decisions ... 1,112 judicial rulings, collected over 50 d in a 10-mo period, by eight Jewish-Israeli judges ... the percentage of favorable rulings drops gradually from ≈65% to nearly zero within each decision session ... returns abruptly to ≈65% after a break",
+   "authors": "Shai Danziger, Jonathan Levav, Liora Avnaim-Pesso",
+   "venue": "PNAS 108(17), 6889-6892; DOI 10.1073/pnas.1018033108",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Decision fatigue and heuristic analyst forecasts",
+   "url": "https://ideas.repec.org/a/eee/jfinec/v133y2019i1p83-98.html",
+   "publisher": "Elsevier",
+   "date": "2019",
+   "excerpt": "Psychological evidence indicates that decision quality declines after an extensive session of decision-making, a phenomenon known as decision fatigue. We study whether decision fatigue affects analysts’ judgments. We find that forecast accuracy declines over the course of a day as the number of forecasts the analyst has already issued increases. Also consistent with decision fatigue, we find that the more forecasts an analyst issues, the higher the likelihood the analyst resorts to more heuristic decisions by herding more closely with the consensus forecast, self-herding (i.e., reissuing their own previous outstanding forecasts), and issuing a rounded forecast. Finally, we find that the stock market understands these effects and discounts for analyst decision fatigue.",
+   "authors": "David Hirshleifer, Yaron Levi, Ben Lourie, Siew Hong Teoh",
+   "venue": "Journal of Financial Economics 133(1), 83-98; DOI 10.1016/j.jfineco.2019.01.005",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Tempus Fugit: Time Pressure in Risky Decisions",
+   "url": "https://econpapers.repec.org/RePEc:inm:ormnsc:v:59:y:2013:i:10:p:2380-2391",
+   "publisher": "INFORMS (EconPapers record)",
+   "date": "2013",
+   "excerpt": "In two experiments we find that time pressure has no effect on risk attitudes for gains ... increases risk aversion for losses ... subjects become simultaneously more loss averse and more gain seeking under time pressure",
+   "authors": "Martin Kocher, Julius Pahlke, Stefan Trautmann",
+   "venue": "Management Science 59(10), 2380-2391",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Sleep Deprivation Biases the Neural Mechanisms Underlying Economic Preferences",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6622793",
+   "publisher": "Society for Neuroscience",
+   "date": "2011-03-09",
+   "excerpt": "Twenty-nine healthy young adults ... were monitored in the laboratory from 6:00 P.M. onwards ... scanning took place at 6:00 A.M. the next day ... a single night of SD evoked a strategy shift during risky decision making ... from defending against losses to seeking increased gains ... Participants were more risk-seeking following SD. ... The shift in economic preferences was not correlated with changes in psychomotor vigilance.",
+   "authors": "Vinod Venkatraman, Scott A. Huettel, Lisa Y. M. Chuah, John W. Payne, Michael W. L. Chee",
+   "venue": "Journal of Neuroscience 31(10)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Driven to Distraction: Extraneous Events and Underreaction to Earnings News",
+   "url": "https://ideas.repec.org/a/bla/jfinan/v64y2009i5p2289-2325.html",
+   "publisher": "Journal of Finance",
+   "date": "2009-10-01",
+   "excerpt": "The investor distraction hypothesis holds that extraneous news inhibits market reactions to relevant news. ... when more other firms announce earnings on the same day, a firm's immediate price and volume reaction to its earnings surprise is weaker, and post-announcement drift is stronger.",
+   "authors": "David Hirshleifer; Sonya Seongyeon Lim; Siew Hong Teoh",
+   "venue": "Journal of Finance 64(5), 2289-2325",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Losing Sleep at the Market: The Daylight-Savings Anomaly",
+   "url": "https://ideas.repec.org/p/sfu/sfudps/dp98-04.html",
+   "publisher": "Simon Fraser University / American Economic Association",
+   "date": "2000-09-01",
+   "excerpt": "Motivated by the recent flurry of activity in sleep research, this paper explores the connection between sleep disruptions following Spring and Fall clock shifts associated with daylight-savings time, and equity returns. It is shown that the \"weekend effect\" in the form of the lower-than-expected Friday-to Monday returns is particularly pronounced for the two weekends involving daylight-savings clock changes.",
+   "authors": "Mark J. Kamstra, Lisa A. Kramer, Maurice D. Levi",
+   "venue": "American Economic Review 90(4), 1005-1011 (2000); working paper SFU dp98-04 (1998)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  }
+ ],
+ "words": 1090,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 440,
+ "queue_by": "omid",
+ "publish_at": "2027-03-05T00:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "BTC",
+    "name": "Bitcoin",
+    "unit": "USDT",
+    "source": "Binance BTCUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/BTC_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      69334.79
+     ],
+     [
+      "2026-08-20",
+      73025.15
+     ],
+     [
+      "2026-08-21",
+      78338.03
+     ],
+     [
+      "2026-08-22",
+      77074.93
+     ],
+     [
+      "2026-08-23",
+      77734.0
+     ],
+     [
+      "2026-08-24",
+      78992.75
+     ],
+     [
+      "2026-08-25",
+      78539.14
+     ],
+     [
+      "2026-08-26",
+      79023.75
+     ],
+     [
+      "2026-08-27",
+      80249.58
+     ],
+     [
+      "2026-08-28",
+      77845.87
+     ],
+     [
+      "2026-08-29",
+      78230.0
+     ],
+     [
+      "2026-08-30",
+      77682.0
+     ],
+     [
+      "2026-08-31",
+      78581.29
+     ],
+     [
+      "2026-09-01",
+      77439.0
+     ],
+     [
+      "2026-09-02",
+      77340.01
+     ],
+     [
+      "2026-09-03",
+      81270.37
+     ],
+     [
+      "2026-09-04",
+      79660.77
+     ],
+     [
+      "2026-09-05",
+      79831.75
+     ],
+     [
+      "2026-09-06",
+      80341.83
+     ],
+     [
+      "2026-09-07",
+      79112.01
+     ],
+     [
+      "2026-09-08",
+      78455.8
+     ],
+     [
+      "2026-09-09",
+      78306.43
+     ],
+     [
+      "2026-09-10",
+      76568.72
+     ],
+     [
+      "2026-09-11",
+      77225.7
+     ],
+     [
+      "2026-09-12",
+      77278.73
+     ],
+     [
+      "2026-09-13",
+      76842.01
+     ],
+     [
+      "2026-09-14",
+      78189.21
+     ],
+     [
+      "2026-09-15",
+      75644.48
+     ],
+     [
+      "2026-09-16",
+      76206.01
+     ],
+     [
+      "2026-09-17",
+      76417.01
+     ],
+     [
+      "2026-09-18",
+      80883.87
+     ],
+     [
+      "2026-09-19",
+      81249.99
+     ],
+     [
+      "2026-09-20",
+      81178.0
+     ],
+     [
+      "2026-09-21",
+      86620.0
+     ],
+     [
+      "2026-09-22",
+      86208.56
+     ],
+     [
+      "2026-09-23",
+      84397.6
+     ],
+     [
+      "2026-09-24",
+      84410.24
+     ],
+     [
+      "2026-09-25",
+      84099.99
+     ],
+     [
+      "2026-09-26",
+      84433.1
+     ],
+     [
+      "2026-09-27",
+      84472.0
+     ],
+     [
+      "2026-09-28",
+      83500.01
+     ],
+     [
+      "2026-09-29",
+      83663.66
+     ],
+     [
+      "2026-09-30",
+      83623.6
+     ],
+     [
+      "2026-10-01",
+      84880.05
+     ],
+     [
+      "2026-10-02",
+      84518.01
+     ],
+     [
+      "2026-10-03",
+      84753.56
+     ],
+     [
+      "2026-10-04",
+      86530.0
+     ],
+     [
+      "2026-10-05",
+      85766.87
+     ],
+     [
+      "2026-10-06",
+      85549.93
+     ],
+     [
+      "2026-10-07",
+      83321.81
+     ],
+     [
+      "2026-10-08",
+      81754.45
+     ],
+     [
+      "2026-10-09",
+      82635.55
+     ],
+     [
+      "2026-10-10",
+      82988.36
+     ],
+     [
+      "2026-10-11",
+      83773.12
+     ],
+     [
+      "2026-10-12",
+      81850.0
+     ],
+     [
+      "2026-10-13",
+      83169.0
+     ],
+     [
+      "2026-10-14",
+      81682.01
+     ],
+     [
+      "2026-10-15",
+      82245.93
+     ],
+     [
+      "2026-10-16",
+      81615.64
+     ],
+     [
+      "2026-10-17",
+      81491.04
+     ],
+     [
+      "2026-10-18",
+      82116.0
+     ],
+     [
+      "2026-10-19",
+      81938.4
+     ],
+     [
+      "2026-10-20",
+      83028.15
+     ],
+     [
+      "2026-10-21",
+      84093.42
+     ],
+     [
+      "2026-10-22",
+      81416.09
+     ],
+     [
+      "2026-10-23",
+      81189.43
+     ],
+     [
+      "2026-10-24",
+      80888.16
+     ],
+     [
+      "2026-10-25",
+      80154.09
+     ],
+     [
+      "2026-10-26",
+      80150.56
+     ],
+     [
+      "2026-10-27",
+      80909.77
+     ],
+     [
+      "2026-10-28",
+      81343.5
+     ],
+     [
+      "2026-10-29",
+      77991.89
+     ],
+     [
+      "2026-10-30",
+      77368.77
+     ],
+     [
+      "2026-10-31",
+      77582.02
+     ],
+     [
+      "2026-11-01",
+      78354.0
+     ],
+     [
+      "2026-11-02",
+      76816.0
+     ],
+     [
+      "2026-11-03",
+      77453.86
+     ],
+     [
+      "2026-11-04",
+      80504.01
+     ],
+     [
+      "2026-11-05",
+      76088.01
+     ],
+     [
+      "2026-11-06",
+      75844.0
+     ],
+     [
+      "2026-11-07",
+      75867.59
+     ],
+     [
+      "2026-11-08",
+      74851.44
+     ],
+     [
+      "2026-11-09",
+      75368.41
+     ],
+     [
+      "2026-11-10",
+      73796.06
+     ],
+     [
+      "2026-11-11",
+      74015.19
+     ],
+     [
+      "2026-11-12",
+      71460.0
+     ],
+     [
+      "2026-11-13",
+      68314.0
+     ],
+     [
+      "2026-11-14",
+      64150.0
+     ],
+     [
+      "2026-11-15",
+      65351.05
+     ],
+     [
+      "2026-11-16",
+      64882.87
+     ],
+     [
+      "2026-11-17",
+      64947.35
+     ],
+     [
+      "2026-11-18",
+      63068.22
+     ],
+     [
+      "2026-11-19",
+      61986.73
+     ],
+     [
+      "2026-11-20",
+      58951.51
+     ],
+     [
+      "2026-11-21",
+      60215.77
+     ],
+     [
+      "2026-11-22",
+      61271.08
+     ],
+     [
+      "2026-11-23",
+      61270.93
+     ],
+     [
+      "2026-11-24",
+      59832.0
+     ],
+     [
+      "2026-11-25",
+      60458.01
+     ],
+     [
+      "2026-11-26",
+      60577.18
+     ],
+     [
+      "2026-11-27",
+      59923.1
+     ],
+     [
+      "2026-11-28",
+      59373.34
+     ],
+     [
+      "2026-11-29",
+      60013.02
+     ],
+     [
+      "2026-11-30",
+      59612.76
+     ],
+     [
+      "2026-12-01",
+      59696.32
+     ],
+     [
+      "2026-12-02",
+      58934.83
+     ],
+     [
+      "2026-12-03",
+      52853.16
+     ],
+     [
+      "2026-12-04",
+      45500.0
+     ],
+     [
+      "2026-12-05",
+      43078.71
+     ],
+     [
+      "2026-12-06",
+      46428.74
+     ],
+     [
+      "2026-12-07",
+      47428.06
+     ],
+     [
+      "2026-12-08",
+      47328.08
+     ],
+     [
+      "2026-12-09",
+      50433.05
+     ],
+     [
+      "2026-12-10",
+      46920.25
+     ],
+     [
+      "2026-12-11",
+      46962.88
+     ],
+     [
+      "2026-12-12",
+      47625.38
+     ],
+     [
+      "2026-12-13",
+      47601.21
+     ],
+     [
+      "2026-12-14",
+      45740.22
+     ],
+     [
+      "2026-12-15",
+      44306.35
+     ],
+     [
+      "2026-12-16",
+      44038.03
+     ],
+     [
+      "2026-12-17",
+      44843.37
+     ],
+     [
+      "2026-12-18",
+      45741.63
+     ],
+     [
+      "2026-12-19",
+      47076.66
+     ],
+     [
+      "2026-12-20",
+      46442.97
+     ],
+     [
+      "2026-12-21",
+      45047.52
+     ],
+     [
+      "2026-12-22",
+      48033.77
+     ]
+    ]
+   },
+   {
+    "id": "VIX",
+    "name": "Volatility index (VIX)",
+    "unit": "pts",
+    "source": "Volatility index (VIX) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EVIX/",
+    "pts": [
+     [
+      "2026-06-26",
+      18.41
+     ],
+     [
+      "2026-06-29",
+      17.65
+     ],
+     [
+      "2026-06-30",
+      16.45
+     ],
+     [
+      "2026-07-01",
+      16.59
+     ],
+     [
+      "2026-07-02",
+      16.15
+     ],
+     [
+      "2026-07-06",
+      15.57
+     ],
+     [
+      "2026-07-07",
+      16.13
+     ],
+     [
+      "2026-07-08",
+      16.9
+     ],
+     [
+      "2026-07-09",
+      15.84
+     ],
+     [
+      "2026-07-10",
+      15.03
+     ],
+     [
+      "2026-07-13",
+      17.16
+     ],
+     [
+      "2026-07-14",
+      16.5
+     ],
+     [
+      "2026-07-15",
+      15.67
+     ],
+     [
+      "2026-07-16",
+      16.73
+     ],
+     [
+      "2026-07-17",
+      18.77
+     ],
+     [
+      "2026-07-20",
+      18.65
+     ],
+     [
+      "2026-07-21",
+      17.05
+     ],
+     [
+      "2026-07-22",
+      16.64
+     ],
+     [
+      "2026-07-23",
+      18.7
+     ],
+     [
+      "2026-07-24",
+      18.58
+     ],
+     [
+      "2026-07-27",
+      18.67
+     ],
+     [
+      "2026-07-28",
+      18.21
+     ],
+     [
+      "2026-07-29",
+      20.66
+     ],
+     [
+      "2026-07-30",
+      17.09
+     ],
+     [
+      "2026-07-31",
+      15.99
+     ],
+     [
+      "2026-08-03",
+      15.86
+     ],
+     [
+      "2026-08-04",
+      16.5
+     ],
+     [
+      "2026-08-05",
+      15.81
+     ],
+     [
+      "2026-08-06",
+      15.15
+     ],
+     [
+      "2026-08-07",
+      14.9
+     ],
+     [
+      "2026-08-10",
+      15.46
+     ],
+     [
+      "2026-08-11",
+      15.28
+     ],
+     [
+      "2026-08-12",
+      14.55
+     ],
+     [
+      "2026-08-13",
+      14.63
+     ],
+     [
+      "2026-08-14",
+      14.25
+     ],
+     [
+      "2026-08-17",
+      15.19
+     ],
+     [
+      "2026-08-18",
+      15.84
+     ],
+     [
+      "2026-08-19",
+      14.89
+     ],
+     [
+      "2026-08-20",
+      16.01
+     ],
+     [
+      "2026-08-21",
+      15.13
+     ],
+     [
+      "2026-08-24",
+      15.85
+     ],
+     [
+      "2026-08-25",
+      15.45
+     ],
+     [
+      "2026-08-26",
+      15.21
+     ],
+     [
+      "2026-08-27",
+      14.51
+     ],
+     [
+      "2026-08-28",
+      14.43
+     ],
+     [
+      "2026-08-31",
+      14.92
+     ],
+     [
+      "2026-09-01",
+      16.34
+     ],
+     [
+      "2026-09-02",
+      15.2
+     ],
+     [
+      "2026-09-03",
+      14.32
+     ],
+     [
+      "2026-09-04",
+      14.53
+     ],
+     [
+      "2026-09-07",
+      15.3
+     ],
+     [
+      "2026-09-08",
+      15.72
+     ],
+     [
+      "2026-09-09",
+      16.46
+     ],
+     [
+      "2026-09-10",
+      17.84
+     ],
+     [
+      "2026-09-11",
+      15.84
+     ],
+     [
+      "2026-09-14",
+      17.1
+     ],
+     [
+      "2026-09-15",
+      17.2
+     ],
+     [
+      "2026-09-16",
+      17.71
+     ],
+     [
+      "2026-09-17",
+      15.44
+     ],
+     [
+      "2026-09-18",
+      14.81
+     ],
+     [
+      "2026-09-21",
+      14.87
+     ],
+     [
+      "2026-09-22",
+      14.21
+     ],
+     [
+      "2026-09-23",
+      15.18
+     ],
+     [
+      "2026-09-24",
+      15.67
+     ],
+     [
+      "2026-09-25",
+      14.87
+     ],
+     [
+      "2026-09-28",
+      16.07
+     ],
+     [
+      "2026-09-29",
+      16.04
+     ],
+     [
+      "2026-09-30",
+      16.34
+     ],
+     [
+      "2026-10-01",
+      16.39
+     ],
+     [
+      "2026-10-02",
+      15.31
+     ],
+     [
+      "2026-10-05",
+      15.52
+     ],
+     [
+      "2026-10-06",
+      15.01
+     ],
+     [
+      "2026-10-07",
+      15.08
+     ],
+     [
+      "2026-10-08",
+      15.41
+     ],
+     [
+      "2026-10-09",
+      14.84
+     ],
+     [
+      "2026-10-12",
+      15.21
+     ],
+     [
+      "2026-10-13",
+      15.27
+     ],
+     [
+      "2026-10-14",
+      16.87
+     ],
+     [
+      "2026-10-15",
+      16.46
+     ],
+     [
+      "2026-10-16",
+      19.99
+     ],
+     [
+      "2026-10-19",
+      18.44
+     ],
+     [
+      "2026-10-20",
+      17.31
+     ],
+     [
+      "2026-10-21",
+      16.68
+     ],
+     [
+      "2026-10-22",
+      19.03
+     ],
+     [
+      "2026-10-23",
+      19.45
+     ],
+     [
+      "2026-10-26",
+      18.39
+     ],
+     [
+      "2026-10-27",
+      17.52
+     ],
+     [
+      "2026-10-28",
+      16.91
+     ],
+     [
+      "2026-10-29",
+      17.2
+     ],
+     [
+      "2026-10-30",
+      19.42
+     ],
+     [
+      "2026-11-02",
+      21.15
+     ],
+     [
+      "2026-11-03",
+      20.83
+     ],
+     [
+      "2026-11-04",
+      16.61
+     ],
+     [
+      "2026-11-05",
+      28.18
+     ],
+     [
+      "2026-11-06",
+      25.64
+     ],
+     [
+      "2026-11-09",
+      19.92
+     ],
+     [
+      "2026-11-10",
+      19.46
+     ],
+     [
+      "2026-11-11",
+      17.49
+     ],
+     [
+      "2026-11-12",
+      18.7
+     ],
+     [
+      "2026-11-13",
+      19.3
+     ],
+     [
+      "2026-11-16",
+      22.91
+     ],
+     [
+      "2026-11-17",
+      25.46
+     ],
+     [
+      "2026-11-18",
+      24.56
+     ],
+     [
+      "2026-11-19",
+      28.44
+     ],
+     [
+      "2026-11-20",
+      35.89
+     ],
+     [
+      "2026-11-23",
+      26.62
+     ],
+     [
+      "2026-11-24",
+      26.36
+     ],
+     [
+      "2026-11-25",
+      28.29
+     ],
+     [
+      "2026-11-26",
+      26.8
+     ],
+     [
+      "2026-11-27",
+      23.81
+     ],
+     [
+      "2026-11-30",
+      21.96
+     ],
+     [
+      "2026-12-01",
+      19.26
+     ],
+     [
+      "2026-12-02",
+      18.38
+     ],
+     [
+      "2026-12-03",
+      18.46
+     ],
+     [
+      "2026-12-04",
+      21.67
+     ],
+     [
+      "2026-12-07",
+      23.26
+     ],
+     [
+      "2026-12-08",
+      21.83
+     ],
+     [
+      "2026-12-09",
+      20.73
+     ],
+     [
+      "2026-12-10",
+      26.23
+     ],
+     [
+      "2026-12-11",
+      23.25
+     ],
+     [
+      "2026-12-14",
+      24.61
+     ],
+     [
+      "2026-12-15",
+      25.4
+     ],
+     [
+      "2026-12-16",
+      23.77
+     ],
+     [
+      "2026-12-17",
+      20.38
+     ],
+     [
+      "2026-12-18",
+      17.39
+     ],
+     [
+      "2026-12-21",
+      17.0
+     ]
+    ]
+   }
+  ]
+ }
+}

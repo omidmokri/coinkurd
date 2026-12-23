@@ -1,0 +1,1630 @@
+{
+ "slug": "a0990-bitcoin-covered-call-yield-products-the-source-of-yield-and-the",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T11:20:29+00:00",
+ "cat": "crypto",
+ "level": "advanced",
+ "markets": [
+  "BTC",
+  "ETH"
+ ],
+ "snapshot": [
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 48033.77,
+   "chg_1d": 6.63,
+   "chg_1w": 8.41,
+   "chg_1m": -21.6,
+   "chg_1y": -45.8,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  },
+  {
+   "id": "ETH",
+   "name": "Ethereum",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 1546.79,
+   "chg_1d": 3.99,
+   "chg_1w": 11.99,
+   "chg_1m": -10.3,
+   "chg_1y": -48.6,
+   "source": "Binance ETHUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/ETH_USDT"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     6
+    ],
+    [
+     2,
+     3,
+     4,
+     5
+    ],
+    [
+     7
+    ]
+   ],
+   [
+    [
+     8
+    ],
+    [
+     8,
+     11
+    ],
+    [
+     3,
+     12
+    ]
+   ],
+   [
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     10,
+     11
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [
+     7,
+     9
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     8
+    ]
+   ],
+   [
+    [
+     1,
+     3,
+     12
+    ],
+    [
+     3,
+     4,
+     7
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     1
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     8,
+     12
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    7
+   ],
+   [
+    4,
+    12
+   ],
+   [
+    3
+   ],
+   [
+    1
+   ],
+   [
+    8
+   ]
+  ],
+  "mistakes": [
+   [
+    8
+   ],
+   [
+    4
+   ],
+   [
+    8
+   ],
+   [
+    6
+   ]
+  ],
+  "terms": [
+   [
+    8
+   ],
+   [
+    8,
+    11
+   ],
+   [
+    12
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "30 ÷ 365",
+      "result": "0.0822",
+      "given": {}
+     },
+     {
+      "expr": "0.2867 × 0.2867",
+      "result": "0.0822",
+      "given": {
+       "مقدار آزمایشی ریشهٔ دوم": 0.2867
+      }
+     },
+     {
+      "expr": "0.4 × 74.84 ÷ 100 × 0.2867",
+      "result": "0.08583",
+      "given": {
+       "ضریب تقریب قیمت ATM": 0.4,
+       "مقدار آزمایشی ریشهٔ دوم": 0.2867
+      }
+     },
+     {
+      "expr": "0.08583 × 48033.77",
+      "result": "4122.74",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "0.08583 × 100",
+      "result": "8.583",
+      "given": {}
+     },
+     {
+      "expr": "8.583 × 12",
+      "result": "103",
+      "given": {}
+     },
+     {
+      "expr": "74.84 ÷ 42.4",
+      "result": "1.765",
+      "given": {}
+     },
+     {
+      "expr": "30 ÷ 100 × 8.583",
+      "result": "2.575",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "60000 - 48033.77",
+      "result": "11966.23",
+      "given": {}
+     },
+     {
+      "expr": "11966.23 - 4122.74",
+      "result": "7843.49",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "-1 × -21.6",
+      "result": "21.6",
+      "given": {}
+     },
+     {
+      "expr": "48033.77 × 21.6 ÷ 100",
+      "result": "10375.29",
+      "given": {}
+     },
+     {
+      "expr": "10375.29 - 4122.74",
+      "result": "6252.55",
+      "given": {}
+     },
+     {
+      "expr": "4122.74 ÷ 10375.29",
+      "result": "0.397",
+      "given": {}
+     },
+     {
+      "expr": "0.397 × 100",
+      "result": "39.7",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "محصولات بازده Covered Call بیت‌کوین: منبع بازده و ریسک از دست دادن رالی",
+   "dek": "درک کنید که «بازده» محصولات Covered Call بیت‌کوین از کجا می‌آید، چرا با نوسان ضمنی فعلی بزرگ به نظر می‌رسد، و با دادهٔ امروز حساب کنید که در رالی چه مقدار سود و در ریزش چه مقدار حفاظت از دست می‌رود.",
+   "sections": [
+    {
+     "h": "بستر موضوع: نوسان ضمنی بالا پس از ریزش 65 درصدی",
+     "t": [
+      "بیت‌کوین پس از سقف 126199 دلار در اکتبر 2025، تا 5 دسامبر به کف سالانهٔ 40832 دلار رسید و بیش از 65 درصد از اوج فاصله گرفت. طبق دادهٔ سایت، قیمت در 22 دسامبر روی 48033.77 بسته شد؛ تغییر یک‌ماهه -21.6 درصد و یک‌هفته‌ای 8.41 درصد است.",
+      "در همین حال شاخص نوسان ضمنی 30 روزهٔ BSIV در 23 دسامبر روی 74.84 و نوسان ضمنی ATM هفت‌روزه 61.12 درصد است، در حالی که میانگین DVOL در سال 2026 تا اوایل نوامبر فقط 42.4 بود. طبق Coinbase Markets نیز 41 درصد موقعیت‌های باز اختیار معامله در 25 دسامبر سررسید می‌شود. اتریوم هم با نوسان ضمنی ATM هفت‌روزهٔ 66.33 درصد روی 1546.79 بسته شده است.",
+      "در چنین فضایی محصولاتی مانند صندوق BITA که روی حدود 25 تا 35 درصد دارایی خود اختیار خرید ATM می‌فروشند و ماهانه توزیع می‌کنند، با «بازده» بالا جلب توجه می‌کنند."
+     ]
+    },
+    {
+     "h": "مفهوم: بازده Covered Call از کجا می‌آید",
+     "t": [
+      "در استراتژی Covered Call، دارندهٔ دارایی پایه یک اختیار خرید (Call) می‌فروشد و پرمیوم آن را دریافت می‌کند. این پرمیوم سود تقسیمی نیست؛ بهای فروش بخشی از بازده صعودی آینده است.",
+      "Israelov و Nielsen (2015) این استراتژی را به سه جزء تجزیه کردند: مواجههٔ دارایی پایه، فروش نوسان (Short Volatility)، و یک استراتژی «بازگشت ساده» که پاداشی ندارد. منبع بازده واقعی جزء دوم یعنی صرف ریسک نوسان (Volatility Risk Premium) است: تفاوت نوسان ضمنی با نوسانی که بعداً تحقق می‌یابد.",
+      "پس نرخ اعلام‌شدهٔ توزیع بیش از هر چیز تابع سطح نوسان ضمنی است: وقتی نوسان ضمنی بالاست پرمیوم بیشتر است، اما همین نوسان بالا یعنی احتمال حرکت‌های بزرگ‌تر قیمت در هر دو جهت هم بیشتر است."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: از BXM تا صرف ریسک نوسان بیت‌کوین",
+     "t": [
+      "در تجزیهٔ Israelov و Nielsen، جزء فروش نوسان نسبت شارپ نزدیک 1.0 داشت اما فقط 10 درصد ریسک را تشکیل می‌داد؛ جزء بازگشت حدود 25 درصد ریسک را می‌آورد و تقریباً بازدهی نداشت. بیشتر ریسک و بازده از خود دارایی پایه بود.",
+      "مطالعهٔ Callan دربارهٔ شاخص BXM (خرید S&P 500 و فروش ماهانهٔ Call) نشان داد بازده مرکب سالانه از ژوئن 1988 برابر 11.77 درصد در برابر 11.67 درصد شاخص بود، با انحراف معیار 9.29 درصد که دوسوم نوسان 13.89 درصدی S&P 500 است.",
+      "پژوهش دانشگاه ساسکس با بیش از 7 میلیون قیمت اختیار معامله از Deribit، شاخص نوسان ضمنی بیت‌کوین را به روش VIX ساخت و صرف ریسک واریانس آن را بررسی کرد؛ در بازار سهام نیز نشان داده شده که تفاوت واریانس ضمنی و تحقق‌یافته بخش قابل توجهی از بازده‌های بعدی را توضیح می‌دهد."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: چهار پرسش پیش از ارزیابی یک محصول بازده",
+     "t": [
+      "چه درصدی از دارایی پوشش داده می‌شود؟ فروش Call روی همهٔ دارایی سقف کامل می‌گذارد؛ پوشش جزئی مانند 25 تا 35 درصد، بخشی از رالی را نگه می‌دارد و پرمیوم کمتری می‌دهد.",
+      "قیمت اعمال و سررسید چیست؟ Call ها ATM و کوتاه‌مدت بیشترین پرمیوم و بیشترین محدودیت صعود را دارند.",
+      "نوسان ضمنی نسبت به میانگین تاریخی کجاست؟ نرخ توزیع امروز را نباید به سال آینده تعمیم داد.",
+      "در سناریوی ریزش، پرمیوم چه کسری از زیان را جبران می‌کند؟ Covered Call ابزار حفاظت در برابر سقوط نیست."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: پرمیوم، سقف سود و حفاظت ناقص",
+     "t": [
+      "گام 1، پرمیوم تقریبی Call ماهانهٔ ATM با تقریب 0.4 × σ × √T: کسر سال 30 روزه 0.0822 و ریشهٔ دوم آن حدود 0.2867 است (0.2867 در 0.2867 برابر 0.0822). با σ برابر 74.84 درصد، پرمیوم حدود 0.08583 قیمت یا 4122.74 دلار برای هر بیت‌کوین 48033.77 دلاری است.",
+      "گام 2، بازده «سالانه‌شده»: 8.583 درصد ماهانه ضرب در 12 حدود 103 درصد می‌شود، اما این عدد فقط در صورت تکرار همین نوسان ضمنی در تمام سال معنا دارد. سطح فعلی 1.765 برابر میانگین 42.4 امسال است. صندوقی که فقط 30 درصد دارایی را پوشش دهد، حدود 2.575 درصد ماهانه پرمیوم می‌گیرد.",
+      "گام 3، هزینهٔ از دست دادن رالی: اگر قیمت تا یکی از خوشه‌های موقعیت باز یعنی 60000 دلار بالا برود، دارندهٔ ساده 11966.23 دلار سود می‌کند، اما Covered Call کامل فقط پرمیوم 4122.74 دلار را دارد؛ 7843.49 دلار سود از دست می‌رود. نقطهٔ سربه‌سر صعود همان 8.583 درصد است.",
+      "گام 4، حفاظت ناقص: اگر قیمت مانند ماه گذشته 21.6 درصد افت کند، زیان دارایی پایه 10375.29 دلار است و پس از کسر پرمیوم 6252.55 دلار زیان می‌ماند؛ پرمیوم فقط حدود 0.397 یا 39.7 درصد زیان را جبران کرده است."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "تقریب ساده‌ای که در مثال به کار رفت فقط برای قیمت ATM و نرخ بهرهٔ پایین دقیق است؛ چولگی منفی بازار (چولگی 25 دلتای هفت‌روزه -6.88) و هزینه‌های اجرا و کارمزد صندوق، پرمیوم واقعی را تغییر می‌دهند.",
+      "نرخ توزیع بالا معمولاً نشانهٔ نوسان بالاست، نه درآمد بی‌خطر؛ در سقوط شدید بیشتر زیان دارایی پایه باقی می‌ماند و در رالی تند بخش عمدهٔ سود از دست می‌رود. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "درصد پوشش، قیمت اعمال و سررسید Call های فروخته‌شده را در امیدنامهٔ محصول بخوانید.",
+    "نوسان ضمنی فعلی را با میانگین تاریخی DVOL مقایسه کنید.",
+    "نقطهٔ سربه‌سر صعود (پرمیوم تقسیم بر قیمت) را حساب کنید.",
+    "سهم پرمیوم از زیان در سناریوی ریزش را بسنجید.",
+    "نرخ توزیع را با بازده کل (قیمت به‌علاوهٔ توزیع) مقایسه کنید."
+   ],
+   "mistakes": [
+    "یکی دانستن پرمیوم اختیار معامله با سود نقدی یا بهره.",
+    "سالانه کردن پرمیوم یک ماه پرنوسان و انتظار تکرار آن.",
+    "فرض اینکه Covered Call در برابر سقوط حفاظت کامل می‌دهد.",
+    "نادیده گرفتن سقف سود در رالی‌های تند بیت‌کوین."
+   ],
+   "terms": [
+    [
+     "Covered Call",
+     "نگهداری دارایی پایه و فروش هم‌زمان اختیار خرید روی آن برای دریافت پرمیوم در ازای محدود کردن سود صعودی."
+    ],
+    [
+     "Volatility Risk Premium",
+     "تفاوت معمولاً مثبت نوسان ضمنی با نوسان تحقق‌یافته که فروشندهٔ اختیار معامله به‌عنوان پاداش پذیرش ریسک دریافت می‌کند."
+    ],
+    [
+     "DVOL",
+     "شاخص نوسان ضمنی 30 روزهٔ Deribit برای بیت‌کوین که انتظار سالانه‌شدهٔ نوسان را نشان می‌دهد."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-22",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 48033.77 on 2026-12-22; change over 1 day: 6.63%; change over 1 week: 8.41%; change over 1 month: -21.6%; change over 1 year: -45.8%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Ethereum — Binance ETHUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/ETH_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-22",
+   "excerpt": "Ethereum (USDT), source Binance ETHUSDT daily candles: daily close 1546.79 on 2026-12-22; change over 1 day: 3.99%; change over 1 week: 11.99%; change over 1 month: -10.3%; change over 1 year: -48.6%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "web",
+   "title": "Block Scholes market ticker (BTC and ETH implied volatility)",
+   "url": "https://www.blockscholes.com/research/no-signs-of-impending-santa-rally",
+   "publisher": "Block Scholes",
+   "date": "2026-12-23",
+   "excerpt": "Ticker reading as shown on the page, dated 23 Dec 2026: BTC ATM 7-day IV 61.12% ... BTC 25-delta 7-day skew -6.88 ... BSIV 30-day 74.84 ... ETH ATM 7-day IV 66.33%",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "bitcoin options calmest year deribit dvol",
+   "url": "https://cryptobriefing.com/bitcoin-options-calmest-year-deribit-dvol/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-11-04",
+   "excerpt": "Deribit's DVOL index has averaged 42.4 in 2026, the lowest annual reading since the gauge launched in March 2021 ... A November 4 snapshot put DVOL at 39.6. ... After the US midterm elections, it slipped further to a low of 37.03. ... DVOL closed below 40 on 54 of the prior 60 days. ... 2021: 93.2 ... 2022: 73 ... 2023: 51 ... 2024: 56 ... 2025: 45.8 ... The 2026 average is less than half of the 2021 reading. ... After a late-October incident involving Binance, DVOL spiked to roughly 44.25.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Coinbase Markets says 41% of Bitcoin options open interest expires December 25",
+   "url": "https://cryptobriefing.com/coinbase-bitcoin-options-december-25-expiry/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-11",
+   "excerpt": "41% of open interest on the exchange’s Bitcoin options sits in contracts that expire on December 25. ... Coinbase Markets also flagged three strikes where positioning clusters: $45,000, $60,000 and $80,000. ... Bitcoin was trading at approximately $46,716 when the December 11 update was posted. ... The max-pain reference level was cited at $66,000. ... At roughly $46,716, Bitcoin is about $19,000 below the $66,000 reference level.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin lost over 65% from its record high: What went wrong and what comes next",
+   "url": "https://www.fxstreet.com/cryptocurrencies/news/bitcoin-lost-over-65-from-its-record-high-what-went-wrong-and-what-comes-next-202612181322",
+   "publisher": "FXStreet",
+   "date": "2026-12-18",
+   "excerpt": "reached a new all-time high of $126,199 in October 2025 ... reaching a yearly low of $40,832 on December 5. ... as of December 18, trades around $44,700. ... Bitcoin had fallen over 65% from its October 2025 all-time high ... net flows for the year were $6.93 billion in outflows through mid-December.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "web",
+   "title": "Introducing BITA – the iShares Bitcoin Premium Income ETF",
+   "url": "https://www.ishares.com/us/insights/portfolio-insights/bita-bitcoin-premium-income-strategy",
+   "publisher": "BlackRock iShares",
+   "date": "2026-06-17",
+   "excerpt": "selling call options on IBIT on approximately 25-35% of the portfolio ... at-the-money IBIT calls across four weekly expiries ... systematically writing ~7.5% notional exposure ... BITA intends to make monthly distributions based on the option premiums collected.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Covered Calls Uncovered",
+   "url": "https://doi.org/10.2469/faj.v71.n6.1",
+   "publisher": "CFA Institute / Taylor & Francis",
+   "date": "2015-11-01",
+   "excerpt": "Typical covered call strategies collect the equity and volatility risk premiums but also embed exposure to a naive equity reversal strategy that is uncompensated. ... Historically, the equity exposure contributed most of the risk and return. The short volatility exposure realized a Sharpe ratio of nearly 1.0 but contributed only 10% of the risk. The equity reversal exposure contributed approximately 25% of the risk but provided little return in exchange.",
+   "authors": "Roni Israelov, Lars N. Nielsen",
+   "venue": "Financial Analysts Journal 71(6), 44-57",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "web",
+   "title": "An Historical Evaluation of the CBOE S&P 500 BuyWrite Index Strategy",
+   "url": "https://cdn.cboe.com/resources/education/research_publications/Callan_CBOE.pdf",
+   "publisher": "Callan Associates (for CBOE)",
+   "date": "2006-10",
+   "excerpt": "compound annual return of the BXM Index since June 1, 1988 is 11.77 percent ... 11.67 percent for the S&P 500 ... standard deviation of 9.29%, two-thirds of the 13.89% volatility of the S&P 500",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "The Bitcoin VIX and its Variance Risk Premium",
+   "url": "https://sro.sussex.ac.uk/id/eprint/91094/",
+   "publisher": "University of Sussex Research Online",
+   "date": "2020",
+   "excerpt": "We acquire a unique dataset of high-frequency traded prices for bitcoin call and put options from the Deribit cryptocurrency derivatives exchange, by 15-minute sampling via the application programming interface. We use these prices to construct a term structure of bitcoin implied volatility indices using a variance swap fair-value formula that is employed by the CBOE for the VIX, an index commonly referred to as the 'investor fear gauge' for the US stock market. Employing over 7 million option prices, we construct the bitcoin implied volatility indices with maturities from one week to three months, sampled every 15 minutes from March 2019 to March 2020. ... We also examine the relationship between bitcoin's 30-day realised variance, volatility index and variance risk premium with their equivalent for US equities, oil, gold, the USD/EUR exchange rate and the 10-year US treasury note.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Expected Stock Returns and Variance Risk Premia",
+   "url": "https://econpapers.repec.org/RePEc:oup:rfinst:v:22:y:2009:i:11:p:4463-4492",
+   "publisher": "Oxford University Press",
+   "date": "2009-11-01",
+   "excerpt": "we show that the difference between implied and realized variation, or the variance risk premium, is able to explain a nontrivial fraction of the time-series variation in post-1990 aggregate stock market returns, with high (low) premia predicting high (low) future returns. ... The magnitude of the predictability is particularly strong at the intermediate quarterly return horizon, where it dominates that afforded by other popular predictor variables, such as the P/E ratio, the default spread, and the consumption--wealth ratio.",
+   "authors": null,
+   "venue": "Review of Financial Studies 22(11)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "ref",
+   "title": "DVOL — Deribit Implied Volatility Index",
+   "url": "https://medium.com/deribitofficial/dvol-deribit-implied-volatility-index-72bda8b22ce6",
+   "publisher": "Deribit (official blog)",
+   "date": "2021-03-31",
+   "excerpt": "It gives the 30 day (forward-looking) annualised expectation of volatility. ... uses the implied volatility smile of the relevant expiries to output one number ... To get a rough idea of the expected daily move in Bitcoin, just divide this value by 20. ... More precisely, you should divide DVOL by the square root of 365 to get an estimate of the expected daily move.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  }
+ ],
+ "words": 943,
+ "read_min": 4,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 990,
+ "queue_by": "editor",
+ "publish_at": "2027-02-27T08:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "BTC",
+    "name": "Bitcoin",
+    "unit": "USDT",
+    "source": "Binance BTCUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/BTC_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      69334.79
+     ],
+     [
+      "2026-08-20",
+      73025.15
+     ],
+     [
+      "2026-08-21",
+      78338.03
+     ],
+     [
+      "2026-08-22",
+      77074.93
+     ],
+     [
+      "2026-08-23",
+      77734.0
+     ],
+     [
+      "2026-08-24",
+      78992.75
+     ],
+     [
+      "2026-08-25",
+      78539.14
+     ],
+     [
+      "2026-08-26",
+      79023.75
+     ],
+     [
+      "2026-08-27",
+      80249.58
+     ],
+     [
+      "2026-08-28",
+      77845.87
+     ],
+     [
+      "2026-08-29",
+      78230.0
+     ],
+     [
+      "2026-08-30",
+      77682.0
+     ],
+     [
+      "2026-08-31",
+      78581.29
+     ],
+     [
+      "2026-09-01",
+      77439.0
+     ],
+     [
+      "2026-09-02",
+      77340.01
+     ],
+     [
+      "2026-09-03",
+      81270.37
+     ],
+     [
+      "2026-09-04",
+      79660.77
+     ],
+     [
+      "2026-09-05",
+      79831.75
+     ],
+     [
+      "2026-09-06",
+      80341.83
+     ],
+     [
+      "2026-09-07",
+      79112.01
+     ],
+     [
+      "2026-09-08",
+      78455.8
+     ],
+     [
+      "2026-09-09",
+      78306.43
+     ],
+     [
+      "2026-09-10",
+      76568.72
+     ],
+     [
+      "2026-09-11",
+      77225.7
+     ],
+     [
+      "2026-09-12",
+      77278.73
+     ],
+     [
+      "2026-09-13",
+      76842.01
+     ],
+     [
+      "2026-09-14",
+      78189.21
+     ],
+     [
+      "2026-09-15",
+      75644.48
+     ],
+     [
+      "2026-09-16",
+      76206.01
+     ],
+     [
+      "2026-09-17",
+      76417.01
+     ],
+     [
+      "2026-09-18",
+      80883.87
+     ],
+     [
+      "2026-09-19",
+      81249.99
+     ],
+     [
+      "2026-09-20",
+      81178.0
+     ],
+     [
+      "2026-09-21",
+      86620.0
+     ],
+     [
+      "2026-09-22",
+      86208.56
+     ],
+     [
+      "2026-09-23",
+      84397.6
+     ],
+     [
+      "2026-09-24",
+      84410.24
+     ],
+     [
+      "2026-09-25",
+      84099.99
+     ],
+     [
+      "2026-09-26",
+      84433.1
+     ],
+     [
+      "2026-09-27",
+      84472.0
+     ],
+     [
+      "2026-09-28",
+      83500.01
+     ],
+     [
+      "2026-09-29",
+      83663.66
+     ],
+     [
+      "2026-09-30",
+      83623.6
+     ],
+     [
+      "2026-10-01",
+      84880.05
+     ],
+     [
+      "2026-10-02",
+      84518.01
+     ],
+     [
+      "2026-10-03",
+      84753.56
+     ],
+     [
+      "2026-10-04",
+      86530.0
+     ],
+     [
+      "2026-10-05",
+      85766.87
+     ],
+     [
+      "2026-10-06",
+      85549.93
+     ],
+     [
+      "2026-10-07",
+      83321.81
+     ],
+     [
+      "2026-10-08",
+      81754.45
+     ],
+     [
+      "2026-10-09",
+      82635.55
+     ],
+     [
+      "2026-10-10",
+      82988.36
+     ],
+     [
+      "2026-10-11",
+      83773.12
+     ],
+     [
+      "2026-10-12",
+      81850.0
+     ],
+     [
+      "2026-10-13",
+      83169.0
+     ],
+     [
+      "2026-10-14",
+      81682.01
+     ],
+     [
+      "2026-10-15",
+      82245.93
+     ],
+     [
+      "2026-10-16",
+      81615.64
+     ],
+     [
+      "2026-10-17",
+      81491.04
+     ],
+     [
+      "2026-10-18",
+      82116.0
+     ],
+     [
+      "2026-10-19",
+      81938.4
+     ],
+     [
+      "2026-10-20",
+      83028.15
+     ],
+     [
+      "2026-10-21",
+      84093.42
+     ],
+     [
+      "2026-10-22",
+      81416.09
+     ],
+     [
+      "2026-10-23",
+      81189.43
+     ],
+     [
+      "2026-10-24",
+      80888.16
+     ],
+     [
+      "2026-10-25",
+      80154.09
+     ],
+     [
+      "2026-10-26",
+      80150.56
+     ],
+     [
+      "2026-10-27",
+      80909.77
+     ],
+     [
+      "2026-10-28",
+      81343.5
+     ],
+     [
+      "2026-10-29",
+      77991.89
+     ],
+     [
+      "2026-10-30",
+      77368.77
+     ],
+     [
+      "2026-10-31",
+      77582.02
+     ],
+     [
+      "2026-11-01",
+      78354.0
+     ],
+     [
+      "2026-11-02",
+      76816.0
+     ],
+     [
+      "2026-11-03",
+      77453.86
+     ],
+     [
+      "2026-11-04",
+      80504.01
+     ],
+     [
+      "2026-11-05",
+      76088.01
+     ],
+     [
+      "2026-11-06",
+      75844.0
+     ],
+     [
+      "2026-11-07",
+      75867.59
+     ],
+     [
+      "2026-11-08",
+      74851.44
+     ],
+     [
+      "2026-11-09",
+      75368.41
+     ],
+     [
+      "2026-11-10",
+      73796.06
+     ],
+     [
+      "2026-11-11",
+      74015.19
+     ],
+     [
+      "2026-11-12",
+      71460.0
+     ],
+     [
+      "2026-11-13",
+      68314.0
+     ],
+     [
+      "2026-11-14",
+      64150.0
+     ],
+     [
+      "2026-11-15",
+      65351.05
+     ],
+     [
+      "2026-11-16",
+      64882.87
+     ],
+     [
+      "2026-11-17",
+      64947.35
+     ],
+     [
+      "2026-11-18",
+      63068.22
+     ],
+     [
+      "2026-11-19",
+      61986.73
+     ],
+     [
+      "2026-11-20",
+      58951.51
+     ],
+     [
+      "2026-11-21",
+      60215.77
+     ],
+     [
+      "2026-11-22",
+      61271.08
+     ],
+     [
+      "2026-11-23",
+      61270.93
+     ],
+     [
+      "2026-11-24",
+      59832.0
+     ],
+     [
+      "2026-11-25",
+      60458.01
+     ],
+     [
+      "2026-11-26",
+      60577.18
+     ],
+     [
+      "2026-11-27",
+      59923.1
+     ],
+     [
+      "2026-11-28",
+      59373.34
+     ],
+     [
+      "2026-11-29",
+      60013.02
+     ],
+     [
+      "2026-11-30",
+      59612.76
+     ],
+     [
+      "2026-12-01",
+      59696.32
+     ],
+     [
+      "2026-12-02",
+      58934.83
+     ],
+     [
+      "2026-12-03",
+      52853.16
+     ],
+     [
+      "2026-12-04",
+      45500.0
+     ],
+     [
+      "2026-12-05",
+      43078.71
+     ],
+     [
+      "2026-12-06",
+      46428.74
+     ],
+     [
+      "2026-12-07",
+      47428.06
+     ],
+     [
+      "2026-12-08",
+      47328.08
+     ],
+     [
+      "2026-12-09",
+      50433.05
+     ],
+     [
+      "2026-12-10",
+      46920.25
+     ],
+     [
+      "2026-12-11",
+      46962.88
+     ],
+     [
+      "2026-12-12",
+      47625.38
+     ],
+     [
+      "2026-12-13",
+      47601.21
+     ],
+     [
+      "2026-12-14",
+      45740.22
+     ],
+     [
+      "2026-12-15",
+      44306.35
+     ],
+     [
+      "2026-12-16",
+      44038.03
+     ],
+     [
+      "2026-12-17",
+      44843.37
+     ],
+     [
+      "2026-12-18",
+      45741.63
+     ],
+     [
+      "2026-12-19",
+      47076.66
+     ],
+     [
+      "2026-12-20",
+      46442.97
+     ],
+     [
+      "2026-12-21",
+      45047.52
+     ],
+     [
+      "2026-12-22",
+      48033.77
+     ]
+    ]
+   },
+   {
+    "id": "ETH",
+    "name": "Ethereum",
+    "unit": "USDT",
+    "source": "Binance ETHUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/ETH_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      2252.8
+     ],
+     [
+      "2026-08-20",
+      2326.82
+     ],
+     [
+      "2026-08-21",
+      2516.3
+     ],
+     [
+      "2026-08-22",
+      2422.6
+     ],
+     [
+      "2026-08-23",
+      2463.41
+     ],
+     [
+      "2026-08-24",
+      2482.31
+     ],
+     [
+      "2026-08-25",
+      2442.64
+     ],
+     [
+      "2026-08-26",
+      2506.78
+     ],
+     [
+      "2026-08-27",
+      2510.94
+     ],
+     [
+      "2026-08-28",
+      2442.8
+     ],
+     [
+      "2026-08-29",
+      2457.67
+     ],
+     [
+      "2026-08-30",
+      2416.88
+     ],
+     [
+      "2026-08-31",
+      2467.65
+     ],
+     [
+      "2026-09-01",
+      2418.57
+     ],
+     [
+      "2026-09-02",
+      2391.92
+     ],
+     [
+      "2026-09-03",
+      2507.51
+     ],
+     [
+      "2026-09-04",
+      2455.85
+     ],
+     [
+      "2026-09-05",
+      2480.34
+     ],
+     [
+      "2026-09-06",
+      2514.48
+     ],
+     [
+      "2026-09-07",
+      2490.16
+     ],
+     [
+      "2026-09-08",
+      2485.06
+     ],
+     [
+      "2026-09-09",
+      2468.13
+     ],
+     [
+      "2026-09-10",
+      2438.27
+     ],
+     [
+      "2026-09-11",
+      2516.43
+     ],
+     [
+      "2026-09-12",
+      2525.93
+     ],
+     [
+      "2026-09-13",
+      2477.1
+     ],
+     [
+      "2026-09-14",
+      2515.75
+     ],
+     [
+      "2026-09-15",
+      2398.26
+     ],
+     [
+      "2026-09-16",
+      2418.26
+     ],
+     [
+      "2026-09-17",
+      2447.28
+     ],
+     [
+      "2026-09-18",
+      2612.14
+     ],
+     [
+      "2026-09-19",
+      2632.69
+     ],
+     [
+      "2026-09-20",
+      2645.21
+     ],
+     [
+      "2026-09-21",
+      2776.19
+     ],
+     [
+      "2026-09-22",
+      2753.63
+     ],
+     [
+      "2026-09-23",
+      2684.71
+     ],
+     [
+      "2026-09-24",
+      2688.05
+     ],
+     [
+      "2026-09-25",
+      2691.61
+     ],
+     [
+      "2026-09-26",
+      2696.33
+     ],
+     [
+      "2026-09-27",
+      2688.65
+     ],
+     [
+      "2026-09-28",
+      2688.71
+     ],
+     [
+      "2026-09-29",
+      2677.98
+     ],
+     [
+      "2026-09-30",
+      2686.01
+     ],
+     [
+      "2026-10-01",
+      2706.42
+     ],
+     [
+      "2026-10-02",
+      2668.59
+     ],
+     [
+      "2026-10-03",
+      2687.23
+     ],
+     [
+      "2026-10-04",
+      2726.94
+     ],
+     [
+      "2026-10-05",
+      2709.98
+     ],
+     [
+      "2026-10-06",
+      2697.49
+     ],
+     [
+      "2026-10-07",
+      2574.14
+     ],
+     [
+      "2026-10-08",
+      2474.8
+     ],
+     [
+      "2026-10-09",
+      2487.7
+     ],
+     [
+      "2026-10-10",
+      2506.52
+     ],
+     [
+      "2026-10-11",
+      2536.94
+     ],
+     [
+      "2026-10-12",
+      2447.17
+     ],
+     [
+      "2026-10-13",
+      2497.95
+     ],
+     [
+      "2026-10-14",
+      2421.6
+     ],
+     [
+      "2026-10-15",
+      2442.08
+     ],
+     [
+      "2026-10-16",
+      2423.54
+     ],
+     [
+      "2026-10-17",
+      2402.82
+     ],
+     [
+      "2026-10-18",
+      2410.31
+     ],
+     [
+      "2026-10-19",
+      2408.01
+     ],
+     [
+      "2026-10-20",
+      2449.2
+     ],
+     [
+      "2026-10-21",
+      2473.76
+     ],
+     [
+      "2026-10-22",
+      2389.14
+     ],
+     [
+      "2026-10-23",
+      2387.6
+     ],
+     [
+      "2026-10-24",
+      2358.82
+     ],
+     [
+      "2026-10-25",
+      2329.87
+     ],
+     [
+      "2026-10-26",
+      2324.55
+     ],
+     [
+      "2026-10-27",
+      2350.36
+     ],
+     [
+      "2026-10-28",
+      2359.68
+     ],
+     [
+      "2026-10-29",
+      2253.13
+     ],
+     [
+      "2026-10-30",
+      2245.54
+     ],
+     [
+      "2026-10-31",
+      2255.66
+     ],
+     [
+      "2026-11-01",
+      2275.31
+     ],
+     [
+      "2026-11-02",
+      2253.29
+     ],
+     [
+      "2026-11-03",
+      2274.77
+     ],
+     [
+      "2026-11-04",
+      2424.61
+     ],
+     [
+      "2026-11-05",
+      2238.01
+     ],
+     [
+      "2026-11-06",
+      2238.67
+     ],
+     [
+      "2026-11-07",
+      2240.24
+     ],
+     [
+      "2026-11-08",
+      2127.46
+     ],
+     [
+      "2026-11-09",
+      2135.24
+     ],
+     [
+      "2026-11-10",
+      2053.21
+     ],
+     [
+      "2026-11-11",
+      2056.36
+     ],
+     [
+      "2026-11-12",
+      2019.74
+     ],
+     [
+      "2026-11-13",
+      1929.88
+     ],
+     [
+      "2026-11-14",
+      1769.2
+     ],
+     [
+      "2026-11-15",
+      1835.35
+     ],
+     [
+      "2026-11-16",
+      1820.67
+     ],
+     [
+      "2026-11-17",
+      1824.88
+     ],
+     [
+      "2026-11-18",
+      1777.19
+     ],
+     [
+      "2026-11-19",
+      1757.32
+     ],
+     [
+      "2026-11-20",
+      1623.09
+     ],
+     [
+      "2026-11-21",
+      1685.63
+     ],
+     [
+      "2026-11-22",
+      1724.33
+     ],
+     [
+      "2026-11-23",
+      1710.65
+     ],
+     [
+      "2026-11-24",
+      1680.11
+     ],
+     [
+      "2026-11-25",
+      1692.65
+     ],
+     [
+      "2026-11-26",
+      1689.85
+     ],
+     [
+      "2026-11-27",
+      1662.48
+     ],
+     [
+      "2026-11-28",
+      1647.4
+     ],
+     [
+      "2026-11-29",
+      1656.21
+     ],
+     [
+      "2026-11-30",
+      1665.49
+     ],
+     [
+      "2026-12-01",
+      1663.52
+     ],
+     [
+      "2026-12-02",
+      1647.16
+     ],
+     [
+      "2026-12-03",
+      1614.46
+     ],
+     [
+      "2026-12-04",
+      1414.43
+     ],
+     [
+      "2026-12-05",
+      1329.78
+     ],
+     [
+      "2026-12-06",
+      1431.96
+     ],
+     [
+      "2026-12-07",
+      1442.96
+     ],
+     [
+      "2026-12-08",
+      1429.18
+     ],
+     [
+      "2026-12-09",
+      1510.15
+     ],
+     [
+      "2026-12-10",
+      1449.36
+     ],
+     [
+      "2026-12-11",
+      1449.66
+     ],
+     [
+      "2026-12-12",
+      1458.35
+     ],
+     [
+      "2026-12-13",
+      1469.86
+     ],
+     [
+      "2026-12-14",
+      1384.6
+     ],
+     [
+      "2026-12-15",
+      1381.24
+     ],
+     [
+      "2026-12-16",
+      1360.46
+     ],
+     [
+      "2026-12-17",
+      1437.69
+     ],
+     [
+      "2026-12-18",
+      1515.79
+     ],
+     [
+      "2026-12-19",
+      1564.01
+     ],
+     [
+      "2026-12-20",
+      1541.58
+     ],
+     [
+      "2026-12-21",
+      1487.46
+     ],
+     [
+      "2026-12-22",
+      1546.79
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,2240 @@
+{
+ "slug": "a0354-modelling-liquidity-risk-in-shallow-markets-and-thin-trading-hou",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T11:18:56+00:00",
+ "cat": "risk",
+ "level": "advanced",
+ "markets": [
+  "BTC",
+  "SPX",
+  "VIX"
+ ],
+ "snapshot": [
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 48033.77,
+   "chg_1d": 6.63,
+   "chg_1w": 8.41,
+   "chg_1m": -21.6,
+   "chg_1y": -45.8,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  },
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 7349.16,
+   "chg_1d": 0.66,
+   "chg_1w": 5.22,
+   "chg_1m": 2.42,
+   "chg_1y": 8.48,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 17.0,
+   "chg_1d": -2.24,
+   "chg_1w": -30.92,
+   "chg_1m": -52.63,
+   "chg_1y": 21.43,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     5
+    ],
+    [
+     6
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   [
+    [
+     15
+    ],
+    [
+     7
+    ],
+    [
+     11
+    ]
+   ],
+   [
+    [
+     10
+    ],
+    [
+     11
+    ],
+    [
+     12,
+     13
+    ],
+    [
+     14,
+     8
+    ]
+   ],
+   [
+    [
+     4
+    ],
+    [
+     7
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     15
+    ],
+    [
+     9
+    ]
+   ],
+   [
+    [
+     7
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     9
+    ],
+    [
+     8
+    ],
+    [
+     2,
+     5
+    ]
+   ],
+   [
+    [
+     4,
+     7
+    ],
+    [
+     3,
+     13
+    ],
+    [
+     12
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "p",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    5,
+    6
+   ],
+   [
+    7
+   ],
+   [],
+   [
+    15
+   ],
+   [
+    12
+   ]
+  ],
+  "mistakes": [
+   [
+    7
+   ],
+   [
+    8
+   ],
+   [
+    10
+   ],
+   [
+    6
+   ]
+  ],
+  "terms": [
+   [
+    11
+   ],
+   [],
+   [
+    12
+   ],
+   [
+    15
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "31000 - 25505",
+      "result": "5495",
+      "given": {}
+     },
+     {
+      "expr": "5495 ÷ 31000 × 100",
+      "result": "17.73",
+      "given": {}
+     },
+     {
+      "expr": "5495 × 10.42",
+      "result": "57257.9",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "6.63 ÷ 20",
+      "result": "0.3315",
+      "given": {
+       "hypothetical normal daily dollar volume (USD bn)": 20
+      }
+     },
+     {
+      "expr": "20 ÷ 2",
+      "result": "10",
+      "given": {}
+     },
+     {
+      "expr": "6.63 ÷ 10",
+      "result": "0.663",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "100000 × 0.02 ÷ 100",
+      "result": "20",
+      "given": {
+       "hypothetical position (USD)": 100000,
+       "hypothetical normal spread (%)": 0.02
+      }
+     },
+     {
+      "expr": "0.02 × (1 + 230 ÷ 100)",
+      "result": "0.066",
+      "given": {}
+     },
+     {
+      "expr": "100000 × 0.066 ÷ 100",
+      "result": "66",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "10000 × 1 ÷ 100",
+      "result": "100",
+      "given": {
+       "hypothetical account (USD)": 10000
+      }
+     },
+     {
+      "expr": "2 × 2.33",
+      "result": "4.66",
+      "given": {}
+     },
+     {
+      "expr": "4.66 + 1",
+      "result": "5.66",
+      "given": {}
+     },
+     {
+      "expr": "100 ÷ 5.66 × 100",
+      "result": "1766.78",
+      "given": {}
+     },
+     {
+      "expr": "100 ÷ 4.66 × 100",
+      "result": "2145.92",
+      "given": {}
+     },
+     {
+      "expr": "(2145.92 - 1766.78) ÷ 2145.92 × 100",
+      "result": "17.67",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "6.5 - 3",
+      "result": "3.5",
+      "given": {
+       "regular NYSE session (hours, convention)": 6.5
+      }
+     },
+     {
+      "expr": "3.5 ÷ 6.5 × 100",
+      "result": "53.8",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "مدل‌سازی ریسک نقدینگی در بازارهای کم‌عمق و ساعات کم‌معامله",
+   "dek": "آموزش کمی‌سازی ریسک نقدینگی: بیاموزید که چگونه اسپرد، عمق دفتر سفارش و تقویم معاملاتی را در یک مدل سه‌لایه کنار هم بگذارید و با داده‌های هفتهٔ کریسمس 2026 هزینهٔ واقعی خروج از موقعیت را گام‌به‌گام برآورد کنید.",
+   "sections": [
+    {
+     "h": "بستر موضوع: هفتهٔ کریسمس، جلسهٔ کوتاه و سررسید بزرگ اختیار معامله",
+     "t": [
+      "هفتهٔ پایانی دسامبر 2026 نمونهٔ کلاسیک بازار کم‌عمق است. بورس نیویورک و نزدک در شب کریسمس ساعت 1 بعدازظهر به وقت شرق آمریکا، یعنی 3 ساعت زودتر از معمول، بسته می‌شوند؛ 25 دسامبر تعطیل‌اند و معاملات عادی از دوشنبه 28 دسامبر از سر گرفته می‌شود. در همین فاصله بازار رمزارز بی‌وقفه باز است.",
+      "هم‌زمان، به گزارش Coinbase Markets حدود 41 درصد موقعیت‌های باز اختیار معاملهٔ بیت‌کوین در این صرافی در قراردادهایی است که 25 دسامبر سررسید می‌شوند و تراکم موقعیت در سطوح 45,000، 60,000 و 80,000 دلار است. سررسید بزرگ در روز تعطیل یعنی بخشی از پوشش ریسک (Hedging) باید در ساعاتی تعدیل شود که عمق دفتر سفارش کمتر از حالت عادی است.",
+      "داده‌های سایت نیز نشان می‌دهد بیت‌کوین در 22 دسامبر روی 48033.77 بسته شد و تنها در یک روز 6.63 درصد بالا رفت، در حالی که تغییر یک‌ماهه‌اش -21.6 درصد است. هم‌زمان VIX در 21 دسامبر روی 17.0 بسته شد و تغییر یک‌ماهه‌اش -52.63 درصد بود. آرامش ظاهری شاخص نوسان با عمق واقعی بازار در ساعات کم‌معامله یکی نیست."
+     ]
+    },
+    {
+     "h": "مفهوم: ریسک نقدینگی بازار و دو جزء آن",
+     "t": [
+      "ریسک نقدینگی بازار (Market Liquidity Risk) احتمال آن است که تبدیل یک موقعیت به پول نقد، در زمانی که لازم است، با هزینه‌ای بسیار بیش از برآورد انجام شود. این هزینه دو جزء دارد: جزء موقت که همان اسپرد خرید و فروش و لغزش اجرای سفارش است، و جزء ماندگار که اثر سفارش بر قیمت تعادلی است. مدل Almgren–Chriss این دو را «اثر موقت» و «اثر دائمی» می‌نامد و فروش را مبادلهٔ میانگین-واریانس میان هزینهٔ اثر بازار و ریسک زمان‌بندی می‌داند.",
+      "در بازار کم‌عمق، اسپرد ظاهری می‌تواند گمراه‌کننده باشد. در یک نمونهٔ ثبت‌شده در بازار دلار کانادای Kraken، فروش حدود 10.42 بیت‌کوین در شب آخر هفته در 104 معامله پر شد؛ نخستین معامله 31,000 دلار کانادا و میانگین کل 25,505 دلار کانادا بود، یعنی نزدیک 18 درصد پایین‌تر. اسپرد باریک، هزینهٔ فروش حجم بزرگ را پنهان کرده بود.",
+      "شاخص عدم نقدشوندگی Amihud این جزء ماندگار را با یک نسبت ساده تقریب می‌زند: قدر مطلق بازده روزانه تقسیم بر حجم دلاری معاملات. هرچه یک درصد حرکت قیمت با پول کمتری رخ دهد، بازار کم‌عمق‌تر است."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: اطلاعات در ساعات معامله می‌رسد، نقدینگی در بحران تبخیر می‌شود",
+     "t": [
+      "French و Roll نشان دادند قیمت‌ها در ساعات معامله بسیار پرنوسان‌تر از ساعات تعطیل‌اند: واریانس بازده یک آخر هفتهٔ سه‌روزه فقط 10.7 درصد بیشتر از واریانس یک روز عادی است و واریانس هر ساعت معامله حدود 70 برابر یک ساعت تعطیل آخر هفته است. نتیجهٔ عملی: نوسان در زمان تعطیلی انباشته نمی‌شود، بلکه در نخستین ساعات بازگشایی با نقدینگی محدود تخلیه می‌شود.",
+      "Amihud نشان داد عدم نقدشوندگی مورد انتظار بازده مازاد پیشین را افزایش می‌دهد و بازده هم‌زمان با عدم نقدشوندگی غیرمنتظره رابطهٔ منفی دارد؛ این اثر در سهام کوچک قوی‌تر است. یعنی جهش ناگهانی کم‌عمقی، خود منبع زیان است.",
+      "Brunnermeier و Pedersen نشان دادند وجه تضمین (Margin) می‌تواند بی‌ثبات‌کننده باشد و نقدینگی بازار و نقدینگی تأمین مالی یکدیگر را تقویت می‌کنند؛ حاصل، مارپیچ نقدینگی و خشک شدن ناگهانی بازار است. Nagel نیز نشان داد بازده تأمین نقدینگی با VIX قابل پیش‌بینی است و در آشفتگی جهش می‌کند؛ عرضه‌کنندگان نقدینگی محدود عقب می‌کشند.",
+      "در رمزارز، مطالعه‌ای روی بیش از 15 میلیون مشاهده از هفت صرافی فعالیت کمتر در ساعات عصر محلی و آخر هفته را ثبت کرد. گزارش CME نیز نوسان آخر هفتهٔ بیت‌کوین را حدود 75 درصد روزهای کاری برآورد کرده است: 2.33 درصد در برابر 3.10 درصد."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: مدل سه‌لایهٔ هزینهٔ نقدینگی",
+     "t": [
+      "لایهٔ اول، اسپرد: نیمی از اسپرد هزینهٔ ورود و نیم دیگر هزینهٔ خروج است. در بازار کم‌معامله اسپرد گسترده‌تر و لغزش سفارش بازار بیشتر می‌شود.",
+      "لایهٔ دوم، عمق: اندازهٔ سفارش را با عمق دفتر سفارش مقایسه کنید، نه با حجم روزانه. نمونهٔ Kraken نشان داد حجم کل شب و صبح آخر هفته 592.24 بیت‌کوین بود، اما فروش کمتر از 2 درصد آن قیمت را حدود 18 درصد پایین برد.",
+      "لایهٔ سوم، زمان: ریسک زمان‌بندی را با تقویم بسنجید؛ جلسه‌های کوتاه، تعطیلات و سررسیدها را جدا علامت بزنید.",
+      "تبدیل به اندازهٔ موقعیت: زیان مجاز را بر مجموع فاصلهٔ حدضرر و هزینهٔ نقدینگی برآوردی تقسیم کنید، نه فقط بر فاصلهٔ حدضرر.",
+      "نسبت حجم روزهای کاری به آخر هفته در بیت‌کوین حدود 2 برابر گزارش شده است؛ این نسبت پایه‌ای ساده برای تعدیل فرض‌های عمق در آخر هفته است."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: هزینهٔ نقدینگی یک موقعیت فرضی بیت‌کوین در هفتهٔ تعطیلات",
+     "t": [
+      "گام 1، لغزش واقعی نمونهٔ Kraken: اختلاف میانگین فروش با نخستین معامله برابر 5,495 دلار کانادا به ازای هر کوین، یعنی 17.73 درصد است؛ برای 10.42 کوین، هزینهٔ کل حدود 57,257.9 دلار کانادا می‌شود.",
+      "گام 2، شاخص Amihud با حجم فرضی: بازده 6.63 درصدی 22 دسامبر را در نظر بگیرید. اگر حجم دلاری عادی را فرضی 20 میلیارد دلار بگیریم، نسبت Amihud برابر 0.3315 درصد به ازای هر میلیارد دلار است. اگر حجم آخر هفته طبق نسبت گزارش‌شده نصف شود، یعنی 10 میلیارد دلار، همان حرکت قیمت نسبت 0.663 را می‌دهد: دو برابر کم‌عمق‌تر.",
+      "گام 3، اسپرد: برای موقعیت فرضی 100,000 دلاری با اسپرد فرضی 0.02 درصد، هزینهٔ رفت و برگشت 20 دلار است. اگر هزینهٔ معامله مانند افت 1 فوریه 230 درصد افزایش یابد، اسپرد به 0.066 درصد و هزینه به 66 دلار می‌رسد.",
+      "گام 4، اندازهٔ موقعیت تعدیل‌شده: با حساب فرضی 10,000 دلاری و ریسک فرضی 1 درصد، زیان مجاز 100 دلار است. حدضرری برابر 2 برابر نوسان روزانهٔ آخر هفته یعنی 4.66 درصد، به‌علاوهٔ لغزش فرضی 1 درصد در اجرای حدضرر، فاصلهٔ مؤثر را 5.66 درصد می‌کند. اندازهٔ موقعیت 1,766.78 دلار می‌شود، در حالی که بدون لحاظ لغزش 2,145.92 دلار بود: حدود 17.67 درصد کوچک‌تر.",
+      "گام 5، جلسهٔ کوتاه سهام: در حالی که S&P 500 در 21 دسامبر روی 7349.16 بسته شد، جلسهٔ شب کریسمس با فرض جلسهٔ عادی 6.5 ساعته، 3.5 ساعت یعنی حدود 53.8 درصد جلسهٔ عادی است. سفارش بزرگی که معمولاً در طول روز پخش می‌شود، باید در زمانی تقریباً نصف اجرا شود."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "حدضرر بازار در ساعات کم‌معامله تضمین قیمت نیست؛ در عمق کم، سفارش حدضرر می‌تواند چند سطح پایین‌تر پر شود و زیان واقعی از برنامه فراتر رود.",
+      "VIX پایین را نشانهٔ عمق کافی نگیرید. VIX انتظار نوسان سهام آمریکاست، نه اندازهٔ دفتر سفارش رمزارز در شب تعطیل؛ پژوهش Nagel نشان می‌دهد عقب‌نشینی عرضه‌کنندگان نقدینگی در زمان آشفتگی سریع رخ می‌دهد.",
+      "اهرم بالا در بازار کم‌عمق خطر مارپیچ نقدینگی را بزرگ می‌کند: افت قیمت، فراخوان وجه تضمین، فروش اجباری و افت بیشتر. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "ساعات کوتاه، تعطیلات و سررسیدهای بزرگ هفته را پیش از ورود در تقویم علامت بزنید.",
+    "اندازهٔ سفارش را با عمق نزدیک قیمت میانی مقایسه کنید، نه با حجم روزانه.",
+    "هزینهٔ لغزش برآوردی را به فاصلهٔ حدضرر اضافه کنید و سپس اندازهٔ موقعیت را حساب کنید.",
+    "برای سفارش‌های بزرگ، اجرای تدریجی را بر سفارش بازار یک‌جا ترجیح دهید.",
+    "اهرم را در شب‌ها و آخر هفته‌ها پایین‌تر از روزهای کاری نگه دارید."
+   ],
+   "mistakes": [
+    "قضاوت دربارهٔ نقدینگی فقط از روی اسپرد نخستین سطح دفتر سفارش.",
+    "یکی گرفتن نوسان کمتر آخر هفته با ریسک کمتر.",
+    "استفاده از سفارش بازار در جلسهٔ کوتاه یا لحظهٔ بازگشایی پس از تعطیلی.",
+    "نادیده گرفتن اثر سررسید بزرگ اختیار معامله در روز تعطیل."
+   ],
+   "terms": [
+    [
+     "Amihud Illiquidity Ratio",
+     "قدر مطلق بازده روزانه تقسیم بر حجم دلاری معاملات؛ معیار حرکت قیمت به ازای هر واحد پول معامله‌شده."
+    ],
+    [
+     "Market Depth",
+     "مجموع سفارش‌های خرید و فروش در فاصلهٔ مشخصی از قیمت میانی؛ ظرفیت بازار برای جذب سفارش بدون جابه‌جایی بزرگ قیمت."
+    ],
+    [
+     "Liquidity Spiral",
+     "چرخهٔ خودتقویت‌شونده میان افت قیمت، افزایش وجه تضمین و فروش اجباری."
+    ],
+    [
+     "Temporary vs Permanent Impact",
+     "هزینهٔ فوری نقدینگی که ماندگار نیست، در برابر اثر پایدار معامله بر قیمت تعادلی."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-22",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 48033.77 on 2026-12-22; change over 1 day: 6.63%; change over 1 week: 8.41%; change over 1 month: -21.6%; change over 1 year: -45.8%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7349.16 on 2026-12-21; change over 1 day: 0.66%; change over 1 week: 5.22%; change over 1 month: 2.42%; change over 1 year: 8.48%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 17.0 on 2026-12-21; change over 1 day: -2.24%; change over 1 week: -30.92%; change over 1 month: -52.63%; change over 1 year: 21.43%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "How to Trade Thin Holiday Markets: Low Volume, Wide Spreads, and Fake Breakouts",
+   "url": "https://www.trade-ideas.com/2026/12/18/holiday-trading-low-volume-markets/",
+   "publisher": "Trade Ideas",
+   "date": "2026-12-18",
+   "excerpt": "\"Pre-market and after-hours trading is even thinner, with volume and liquidity dipping lower outside regular hours.\" \"Wider spreads: With fewer buyers and sellers, the gap between the bid and the ask can widen.\" \"More slippage: Market orders tend to fill farther from the price you saw, especially in smaller stocks.\" \"Size smaller: Wider spreads and bigger swings mean the same share count carries more risk.\"",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Is the Stock Market Open on Christmas Eve 2026? NYSE and Nasdaq Holiday Hours",
+   "url": "https://coinpaper.com/40841/is-the-stock-market-open-on-christmas-eve-2026-nyse-and-nasdaq-holiday-hours",
+   "publisher": "Coinpaper",
+   "date": "2026-12-20",
+   "excerpt": "US stock markets close at 1 p.m. on Christmas Eve … Both the New York Stock Exchange (NYSE) and Nasdaq will close at 1 p.m. Eastern Time, three hours earlier than usual. … US equity markets will remain closed on Christmas Day, Friday, December 25. … Regular daytime trading will resume on Monday, December 28, following the three-day holiday weekend.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Coinbase Markets says 41% of Bitcoin options open interest expires December 25",
+   "url": "https://cryptobriefing.com/coinbase-bitcoin-options-december-25-expiry/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-11",
+   "excerpt": "41% of open interest on the exchange’s Bitcoin options sits in contracts that expire on December 25. ... Coinbase Markets also flagged three strikes where positioning clusters: $45,000, $60,000 and $80,000. ... Bitcoin was trading at approximately $46,716 when the December 11 update was posted. ... The max-pain reference level was cited at $66,000. ... At roughly $46,716, Bitcoin is about $19,000 below the $66,000 reference level.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "web",
+   "title": "How market depth shapes the price of a weekend bitcoin sale",
+   "url": "https://cointelegraph.com/news/how-market-depth-shapes-the-price-of-a-weekend-bitcoin-sale",
+   "publisher": "Cointelegraph",
+   "date": "2026-11-23",
+   "excerpt": "Over 14 hours, Bitcoin traded on Kraken's Canadian dollar market at an average 37.3% discount ... A narrow bid-ask spread can conceal the cost of selling 10 Bitcoin. ... From Friday evening to Saturday morning, 592.24 Bitcoin (BTC) changed hands on Kraken's Canadian dollar market ... On the Canadian dollar market, the first of 104 fills fetched CA$31,000 per coin. ... Across the 10.42 BTC sold, the average was CA$25,505, nearly 18% lower.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "web",
+   "title": "Aligning Cryptocurrency Derivatives with Spot Markets: Measuring the 24/7 Trading Opportunity",
+   "url": "https://www.cmegroup.com/articles/2026/aligning-cryptocurrency-derivatives-with-spot-markets-measuring-the-247-trading-opportunity.html",
+   "publisher": "CME Group",
+   "date": "2026-04-20",
+   "excerpt": "Starting on May 29, 2026, pending regulatory review ... a $10,000 gap emerged in Bitcoin futures by the time trading resumed ... weekend volatility has consistently remained at approximately 75% of weekday levels ... which stands at 3.10% for weekdays and 2.33% for weekends ... a typical weekday move of 2.66% compared to 1.91% on weekends ... spot bitcoin daily volatility reached 7.83% ... This figure significantly exceeded the 2.14% recorded earlier that day while regulated markets were open.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "web",
+   "title": "How institutions made Bitcoin a weekday market so retail takes on all the weekend risk",
+   "url": "https://cryptoslate.com/how-institutions-made-bitcoin-a-weekday-market-so-retail-takes-on-all-the-weekend-risk/",
+   "publisher": "CryptoSlate",
+   "date": "2026-04-11",
+   "excerpt": "Weekday volumes now consistently run at double weekend levels. ... pushing the share of trading volume occurring in those hours to roughly 47%. ... On Feb. 1, Bitcoin price plunged below $78,000 on a Saturday afternoon, triggering roughly $2.2 billion in liquidations. ... the cost of trading BTC-USDT on Bybit surged 230% from its normal level.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Stock Return Variances: The Arrival of Information and the Reaction of Traders",
+   "url": "https://www-2.rotman.utoronto.ca/~kan/3032/pdf/AssetPricingAnomalies/French_Roll_JFE_1986.pdf",
+   "publisher": "Journal of Financial Economics (copy hosted at University of Toronto)",
+   "date": "1986",
+   "excerpt": "Asset prices are much more volatile during exchange trading hours than during non-trading hours. … Although a significant fraction of the daily variance is caused by mispricing, the behavior of returns around exchange holidays suggests that private information is the principle factor behind high trading-time variances. … the variance for a three-day weekend return is only 10.7% higher than the variance for a normal one-day return. … the per hour return variance was about 70 times larger during a trading hour than during a weekend non-trading hour.",
+   "authors": "Kenneth R. French; Richard Roll",
+   "venue": "Journal of Financial Economics",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Illiquidity and stock returns: cross-section and time-series effects",
+   "url": "https://www.cis.upenn.edu/~mkearns/finread/amihud.pdf",
+   "publisher": "Journal of Financial Markets (Elsevier)",
+   "date": "2002",
+   "excerpt": "\"This paper shows that over time, expected market illiquidity positively affects ex ante stock excess return,\" \"suggesting that expected stock excess return partly represents an illiquidity premium.\" \"Also, stock returns are negatively related over time to contemporaneous unexpected illiquidity.\" \"The illiquidity measure here is the average across stocks of the daily ratio of absolute stock return to dollar volume,\" \"Illiquidity affects more strongly small firm stocks\"",
+   "authors": "Yakov Amihud",
+   "venue": "Journal of Financial Markets",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Market Liquidity and Funding Liquidity",
+   "url": "https://econpapers.repec.org/RePEc:oup:rfinst:v:22:y:2009:i:6:p:2201-2238",
+   "publisher": "Oxford University Press (EconPapers record)",
+   "date": "2009",
+   "excerpt": "margins are destabilizing and market liquidity and funding liquidity are mutually reinforcing ... [leading to liquidity spirals; the model explains why market liquidity can suddenly dry up and relates to volatility and flight to quality]",
+   "authors": "Markus K. Brunnermeier; Lasse Heje Pedersen",
+   "venue": "Review of Financial Studies",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Evaporating Liquidity",
+   "url": "https://econpapers.repec.org/RePEc:oup:rfinst:v:25:y:2012:i:7:p:2005-2039",
+   "publisher": "Oxford University Press / Society for Financial Studies",
+   "date": "2012-07-01",
+   "excerpt": "The returns of short-term reversal strategies in equity markets can be interpreted as a proxy for the returns from liquidity provision. Using this approach, this article shows that the return from liquidity provision is highly predictable with the VIX index. Expected returns and conditional Sharpe ratios from liquidity provision spike during periods of financial market turmoil. The results point to withdrawal of liquidity supply and an associated increase in the expected returns from liquidity provision, as a main driver behind the evaporation of liquidity during times of financial market turmoil, consistent with theories of liquidity provision by financially constrained intermediaries.",
+   "authors": "Stefan Nagel",
+   "venue": "Review of Financial Studies",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Bitcoin time-of-day, day-of-week and month-of-year effects in returns and trading volume",
+   "url": "https://ideas.repec.org/a/eee/finlet/v31y2019icp78-92.html",
+   "publisher": "Elsevier",
+   "date": "2019",
+   "excerpt": "Using more than 15 million observations from seven global and continuously-traded Bitcoin exchanges, ... with lower activity during local evening hours and on weekends. ... both retail and institutional investors are actively trading Bitcoin. ... find time-specific anomalies in returns but no persistent effects across time",
+   "authors": null,
+   "venue": "Finance Research Letters",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 14
+  },
+  {
+   "kind": "ref",
+   "title": "Almgren–Chriss model",
+   "url": "https://en.wikipedia.org/wiki/Almgren%E2%80%93Chriss_model",
+   "publisher": "Wikipedia",
+   "date": "2026-12-14",
+   "excerpt": "Permanent impact represents \"the lasting effect of the trade on the equilibrium price.\" Temporary impact reflects \"the immediate liquidity cost that does not persist.\" The model frames liquidation as a \"mean-variance trade-off between market impact costs\" and timing risk. With zero risk aversion the schedule is linear in time (TWAP); as risk aversion becomes infinite the trader liquidates immediately.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 15
+  }
+ ],
+ "words": 1252,
+ "read_min": 6,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 354,
+ "queue_by": "omid",
+ "publish_at": "2027-02-21T04:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "BTC",
+    "name": "Bitcoin",
+    "unit": "USDT",
+    "source": "Binance BTCUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/BTC_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      69334.79
+     ],
+     [
+      "2026-08-20",
+      73025.15
+     ],
+     [
+      "2026-08-21",
+      78338.03
+     ],
+     [
+      "2026-08-22",
+      77074.93
+     ],
+     [
+      "2026-08-23",
+      77734.0
+     ],
+     [
+      "2026-08-24",
+      78992.75
+     ],
+     [
+      "2026-08-25",
+      78539.14
+     ],
+     [
+      "2026-08-26",
+      79023.75
+     ],
+     [
+      "2026-08-27",
+      80249.58
+     ],
+     [
+      "2026-08-28",
+      77845.87
+     ],
+     [
+      "2026-08-29",
+      78230.0
+     ],
+     [
+      "2026-08-30",
+      77682.0
+     ],
+     [
+      "2026-08-31",
+      78581.29
+     ],
+     [
+      "2026-09-01",
+      77439.0
+     ],
+     [
+      "2026-09-02",
+      77340.01
+     ],
+     [
+      "2026-09-03",
+      81270.37
+     ],
+     [
+      "2026-09-04",
+      79660.77
+     ],
+     [
+      "2026-09-05",
+      79831.75
+     ],
+     [
+      "2026-09-06",
+      80341.83
+     ],
+     [
+      "2026-09-07",
+      79112.01
+     ],
+     [
+      "2026-09-08",
+      78455.8
+     ],
+     [
+      "2026-09-09",
+      78306.43
+     ],
+     [
+      "2026-09-10",
+      76568.72
+     ],
+     [
+      "2026-09-11",
+      77225.7
+     ],
+     [
+      "2026-09-12",
+      77278.73
+     ],
+     [
+      "2026-09-13",
+      76842.01
+     ],
+     [
+      "2026-09-14",
+      78189.21
+     ],
+     [
+      "2026-09-15",
+      75644.48
+     ],
+     [
+      "2026-09-16",
+      76206.01
+     ],
+     [
+      "2026-09-17",
+      76417.01
+     ],
+     [
+      "2026-09-18",
+      80883.87
+     ],
+     [
+      "2026-09-19",
+      81249.99
+     ],
+     [
+      "2026-09-20",
+      81178.0
+     ],
+     [
+      "2026-09-21",
+      86620.0
+     ],
+     [
+      "2026-09-22",
+      86208.56
+     ],
+     [
+      "2026-09-23",
+      84397.6
+     ],
+     [
+      "2026-09-24",
+      84410.24
+     ],
+     [
+      "2026-09-25",
+      84099.99
+     ],
+     [
+      "2026-09-26",
+      84433.1
+     ],
+     [
+      "2026-09-27",
+      84472.0
+     ],
+     [
+      "2026-09-28",
+      83500.01
+     ],
+     [
+      "2026-09-29",
+      83663.66
+     ],
+     [
+      "2026-09-30",
+      83623.6
+     ],
+     [
+      "2026-10-01",
+      84880.05
+     ],
+     [
+      "2026-10-02",
+      84518.01
+     ],
+     [
+      "2026-10-03",
+      84753.56
+     ],
+     [
+      "2026-10-04",
+      86530.0
+     ],
+     [
+      "2026-10-05",
+      85766.87
+     ],
+     [
+      "2026-10-06",
+      85549.93
+     ],
+     [
+      "2026-10-07",
+      83321.81
+     ],
+     [
+      "2026-10-08",
+      81754.45
+     ],
+     [
+      "2026-10-09",
+      82635.55
+     ],
+     [
+      "2026-10-10",
+      82988.36
+     ],
+     [
+      "2026-10-11",
+      83773.12
+     ],
+     [
+      "2026-10-12",
+      81850.0
+     ],
+     [
+      "2026-10-13",
+      83169.0
+     ],
+     [
+      "2026-10-14",
+      81682.01
+     ],
+     [
+      "2026-10-15",
+      82245.93
+     ],
+     [
+      "2026-10-16",
+      81615.64
+     ],
+     [
+      "2026-10-17",
+      81491.04
+     ],
+     [
+      "2026-10-18",
+      82116.0
+     ],
+     [
+      "2026-10-19",
+      81938.4
+     ],
+     [
+      "2026-10-20",
+      83028.15
+     ],
+     [
+      "2026-10-21",
+      84093.42
+     ],
+     [
+      "2026-10-22",
+      81416.09
+     ],
+     [
+      "2026-10-23",
+      81189.43
+     ],
+     [
+      "2026-10-24",
+      80888.16
+     ],
+     [
+      "2026-10-25",
+      80154.09
+     ],
+     [
+      "2026-10-26",
+      80150.56
+     ],
+     [
+      "2026-10-27",
+      80909.77
+     ],
+     [
+      "2026-10-28",
+      81343.5
+     ],
+     [
+      "2026-10-29",
+      77991.89
+     ],
+     [
+      "2026-10-30",
+      77368.77
+     ],
+     [
+      "2026-10-31",
+      77582.02
+     ],
+     [
+      "2026-11-01",
+      78354.0
+     ],
+     [
+      "2026-11-02",
+      76816.0
+     ],
+     [
+      "2026-11-03",
+      77453.86
+     ],
+     [
+      "2026-11-04",
+      80504.01
+     ],
+     [
+      "2026-11-05",
+      76088.01
+     ],
+     [
+      "2026-11-06",
+      75844.0
+     ],
+     [
+      "2026-11-07",
+      75867.59
+     ],
+     [
+      "2026-11-08",
+      74851.44
+     ],
+     [
+      "2026-11-09",
+      75368.41
+     ],
+     [
+      "2026-11-10",
+      73796.06
+     ],
+     [
+      "2026-11-11",
+      74015.19
+     ],
+     [
+      "2026-11-12",
+      71460.0
+     ],
+     [
+      "2026-11-13",
+      68314.0
+     ],
+     [
+      "2026-11-14",
+      64150.0
+     ],
+     [
+      "2026-11-15",
+      65351.05
+     ],
+     [
+      "2026-11-16",
+      64882.87
+     ],
+     [
+      "2026-11-17",
+      64947.35
+     ],
+     [
+      "2026-11-18",
+      63068.22
+     ],
+     [
+      "2026-11-19",
+      61986.73
+     ],
+     [
+      "2026-11-20",
+      58951.51
+     ],
+     [
+      "2026-11-21",
+      60215.77
+     ],
+     [
+      "2026-11-22",
+      61271.08
+     ],
+     [
+      "2026-11-23",
+      61270.93
+     ],
+     [
+      "2026-11-24",
+      59832.0
+     ],
+     [
+      "2026-11-25",
+      60458.01
+     ],
+     [
+      "2026-11-26",
+      60577.18
+     ],
+     [
+      "2026-11-27",
+      59923.1
+     ],
+     [
+      "2026-11-28",
+      59373.34
+     ],
+     [
+      "2026-11-29",
+      60013.02
+     ],
+     [
+      "2026-11-30",
+      59612.76
+     ],
+     [
+      "2026-12-01",
+      59696.32
+     ],
+     [
+      "2026-12-02",
+      58934.83
+     ],
+     [
+      "2026-12-03",
+      52853.16
+     ],
+     [
+      "2026-12-04",
+      45500.0
+     ],
+     [
+      "2026-12-05",
+      43078.71
+     ],
+     [
+      "2026-12-06",
+      46428.74
+     ],
+     [
+      "2026-12-07",
+      47428.06
+     ],
+     [
+      "2026-12-08",
+      47328.08
+     ],
+     [
+      "2026-12-09",
+      50433.05
+     ],
+     [
+      "2026-12-10",
+      46920.25
+     ],
+     [
+      "2026-12-11",
+      46962.88
+     ],
+     [
+      "2026-12-12",
+      47625.38
+     ],
+     [
+      "2026-12-13",
+      47601.21
+     ],
+     [
+      "2026-12-14",
+      45740.22
+     ],
+     [
+      "2026-12-15",
+      44306.35
+     ],
+     [
+      "2026-12-16",
+      44038.03
+     ],
+     [
+      "2026-12-17",
+      44843.37
+     ],
+     [
+      "2026-12-18",
+      45741.63
+     ],
+     [
+      "2026-12-19",
+      47076.66
+     ],
+     [
+      "2026-12-20",
+      46442.97
+     ],
+     [
+      "2026-12-21",
+      45047.52
+     ],
+     [
+      "2026-12-22",
+      48033.77
+     ]
+    ]
+   },
+   {
+    "id": "SPX",
+    "name": "S&P 500",
+    "unit": "pts",
+    "source": "S&P 500 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+    "pts": [
+     [
+      "2026-06-24",
+      7358.22
+     ],
+     [
+      "2026-06-25",
+      7357.49
+     ],
+     [
+      "2026-06-26",
+      7354.02
+     ],
+     [
+      "2026-06-29",
+      7440.43
+     ],
+     [
+      "2026-06-30",
+      7499.36
+     ],
+     [
+      "2026-07-01",
+      7483.23
+     ],
+     [
+      "2026-07-02",
+      7483.24
+     ],
+     [
+      "2026-07-06",
+      7537.43
+     ],
+     [
+      "2026-07-07",
+      7503.85
+     ],
+     [
+      "2026-07-08",
+      7482.71
+     ],
+     [
+      "2026-07-09",
+      7543.64
+     ],
+     [
+      "2026-07-10",
+      7575.39
+     ],
+     [
+      "2026-07-13",
+      7515.34
+     ],
+     [
+      "2026-07-14",
+      7543.59
+     ],
+     [
+      "2026-07-15",
+      7572.4
+     ],
+     [
+      "2026-07-16",
+      7533.77
+     ],
+     [
+      "2026-07-17",
+      7457.69
+     ],
+     [
+      "2026-07-20",
+      7443.28
+     ],
+     [
+      "2026-07-21",
+      7509.2
+     ],
+     [
+      "2026-07-22",
+      7498.96
+     ],
+     [
+      "2026-07-23",
+      7408.3
+     ],
+     [
+      "2026-07-24",
+      7411.98
+     ],
+     [
+      "2026-07-27",
+      7413.18
+     ],
+     [
+      "2026-07-28",
+      7428.78
+     ],
+     [
+      "2026-07-29",
+      7316.15
+     ],
+     [
+      "2026-07-30",
+      7437.63
+     ],
+     [
+      "2026-07-31",
+      7489.72
+     ],
+     [
+      "2026-08-03",
+      7600.5
+     ],
+     [
+      "2026-08-04",
+      7736.52
+     ],
+     [
+      "2026-08-05",
+      7723.55
+     ],
+     [
+      "2026-08-06",
+      7709.96
+     ],
+     [
+      "2026-08-07",
+      7757.64
+     ],
+     [
+      "2026-08-10",
+      7753.11
+     ],
+     [
+      "2026-08-11",
+      7728.2
+     ],
+     [
+      "2026-08-12",
+      7748.5
+     ],
+     [
+      "2026-08-13",
+      7798.99
+     ],
+     [
+      "2026-08-14",
+      7785.76
+     ],
+     [
+      "2026-08-17",
+      7745.06
+     ],
+     [
+      "2026-08-18",
+      7691.76
+     ],
+     [
+      "2026-08-19",
+      7707.98
+     ],
+     [
+      "2026-08-20",
+      7641.16
+     ],
+     [
+      "2026-08-21",
+      7674.37
+     ],
+     [
+      "2026-08-24",
+      7652.86
+     ],
+     [
+      "2026-08-25",
+      7677.28
+     ],
+     [
+      "2026-08-26",
+      7675.7
+     ],
+     [
+      "2026-08-27",
+      7730.99
+     ],
+     [
+      "2026-08-28",
+      7711.76
+     ],
+     [
+      "2026-08-31",
+      7686.14
+     ],
+     [
+      "2026-09-01",
+      7631.47
+     ],
+     [
+      "2026-09-02",
+      7666.6
+     ],
+     [
+      "2026-09-03",
+      7747.71
+     ],
+     [
+      "2026-09-04",
+      7718.6
+     ],
+     [
+      "2026-09-08",
+      7673.52
+     ],
+     [
+      "2026-09-09",
+      7636.36
+     ],
+     [
+      "2026-09-10",
+      7591.7
+     ],
+     [
+      "2026-09-11",
+      7656.98
+     ],
+     [
+      "2026-09-14",
+      7619.98
+     ],
+     [
+      "2026-09-15",
+      7585.73
+     ],
+     [
+      "2026-09-16",
+      7551.81
+     ],
+     [
+      "2026-09-17",
+      7637.76
+     ],
+     [
+      "2026-09-18",
+      7650.5
+     ],
+     [
+      "2026-09-21",
+      7764.7
+     ],
+     [
+      "2026-09-22",
+      7764.64
+     ],
+     [
+      "2026-09-23",
+      7706.03
+     ],
+     [
+      "2026-09-24",
+      7704.13
+     ],
+     [
+      "2026-09-25",
+      7743.41
+     ],
+     [
+      "2026-09-28",
+      7683.69
+     ],
+     [
+      "2026-09-29",
+      7670.84
+     ],
+     [
+      "2026-09-30",
+      7651.54
+     ],
+     [
+      "2026-10-01",
+      7666.45
+     ],
+     [
+      "2026-10-02",
+      7722.72
+     ],
+     [
+      "2026-10-05",
+      7773.95
+     ],
+     [
+      "2026-10-06",
+      7818.93
+     ],
+     [
+      "2026-10-07",
+      7801.77
+     ],
+     [
+      "2026-10-08",
+      7765.36
+     ],
+     [
+      "2026-10-09",
+      7811.54
+     ],
+     [
+      "2026-10-12",
+      7807.24
+     ],
+     [
+      "2026-10-13",
+      7805.45
+     ],
+     [
+      "2026-10-14",
+      7718.94
+     ],
+     [
+      "2026-10-15",
+      7744.06
+     ],
+     [
+      "2026-10-16",
+      7659.44
+     ],
+     [
+      "2026-10-19",
+      7690.73
+     ],
+     [
+      "2026-10-20",
+      7712.57
+     ],
+     [
+      "2026-10-21",
+      7757.17
+     ],
+     [
+      "2026-10-22",
+      7663.43
+     ],
+     [
+      "2026-10-23",
+      7623.68
+     ],
+     [
+      "2026-10-26",
+      7676.77
+     ],
+     [
+      "2026-10-27",
+      7722.6
+     ],
+     [
+      "2026-10-28",
+      7743.98
+     ],
+     [
+      "2026-10-29",
+      7720.39
+     ],
+     [
+      "2026-10-30",
+      7580.07
+     ],
+     [
+      "2026-11-02",
+      7541.4
+     ],
+     [
+      "2026-11-03",
+      7568.92
+     ],
+     [
+      "2026-11-04",
+      7688.62
+     ],
+     [
+      "2026-11-05",
+      7353.73
+     ],
+     [
+      "2026-11-06",
+      7376.86
+     ],
+     [
+      "2026-11-09",
+      7549.94
+     ],
+     [
+      "2026-11-10",
+      7520.93
+     ],
+     [
+      "2026-11-11",
+      7619.38
+     ],
+     [
+      "2026-11-12",
+      7592.4
+     ],
+     [
+      "2026-11-13",
+      7561.67
+     ],
+     [
+      "2026-11-16",
+      7416.59
+     ],
+     [
+      "2026-11-17",
+      7340.53
+     ],
+     [
+      "2026-11-18",
+      7323.63
+     ],
+     [
+      "2026-11-19",
+      7175.83
+     ],
+     [
+      "2026-11-20",
+      6910.39
+     ],
+     [
+      "2026-11-23",
+      7237.17
+     ],
+     [
+      "2026-11-24",
+      7201.09
+     ],
+     [
+      "2026-11-25",
+      7182.78
+     ],
+     [
+      "2026-11-27",
+      7297.49
+     ],
+     [
+      "2026-11-30",
+      7344.73
+     ],
+     [
+      "2026-12-01",
+      7404.2
+     ],
+     [
+      "2026-12-02",
+      7401.26
+     ],
+     [
+      "2026-12-03",
+      7405.98
+     ],
+     [
+      "2026-12-04",
+      7297.07
+     ],
+     [
+      "2026-12-07",
+      7222.54
+     ],
+     [
+      "2026-12-08",
+      7257.08
+     ],
+     [
+      "2026-12-09",
+      7258.07
+     ],
+     [
+      "2026-12-10",
+      7046.57
+     ],
+     [
+      "2026-12-11",
+      7066.17
+     ],
+     [
+      "2026-12-14",
+      6984.58
+     ],
+     [
+      "2026-12-15",
+      6893.46
+     ],
+     [
+      "2026-12-16",
+      6974.08
+     ],
+     [
+      "2026-12-17",
+      7196.6
+     ],
+     [
+      "2026-12-18",
+      7301.33
+     ],
+     [
+      "2026-12-21",
+      7349.16
+     ]
+    ]
+   },
+   {
+    "id": "VIX",
+    "name": "Volatility index (VIX)",
+    "unit": "pts",
+    "source": "Volatility index (VIX) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EVIX/",
+    "pts": [
+     [
+      "2026-06-26",
+      18.41
+     ],
+     [
+      "2026-06-29",
+      17.65
+     ],
+     [
+      "2026-06-30",
+      16.45
+     ],
+     [
+      "2026-07-01",
+      16.59
+     ],
+     [
+      "2026-07-02",
+      16.15
+     ],
+     [
+      "2026-07-06",
+      15.57
+     ],
+     [
+      "2026-07-07",
+      16.13
+     ],
+     [
+      "2026-07-08",
+      16.9
+     ],
+     [
+      "2026-07-09",
+      15.84
+     ],
+     [
+      "2026-07-10",
+      15.03
+     ],
+     [
+      "2026-07-13",
+      17.16
+     ],
+     [
+      "2026-07-14",
+      16.5
+     ],
+     [
+      "2026-07-15",
+      15.67
+     ],
+     [
+      "2026-07-16",
+      16.73
+     ],
+     [
+      "2026-07-17",
+      18.77
+     ],
+     [
+      "2026-07-20",
+      18.65
+     ],
+     [
+      "2026-07-21",
+      17.05
+     ],
+     [
+      "2026-07-22",
+      16.64
+     ],
+     [
+      "2026-07-23",
+      18.7
+     ],
+     [
+      "2026-07-24",
+      18.58
+     ],
+     [
+      "2026-07-27",
+      18.67
+     ],
+     [
+      "2026-07-28",
+      18.21
+     ],
+     [
+      "2026-07-29",
+      20.66
+     ],
+     [
+      "2026-07-30",
+      17.09
+     ],
+     [
+      "2026-07-31",
+      15.99
+     ],
+     [
+      "2026-08-03",
+      15.86
+     ],
+     [
+      "2026-08-04",
+      16.5
+     ],
+     [
+      "2026-08-05",
+      15.81
+     ],
+     [
+      "2026-08-06",
+      15.15
+     ],
+     [
+      "2026-08-07",
+      14.9
+     ],
+     [
+      "2026-08-10",
+      15.46
+     ],
+     [
+      "2026-08-11",
+      15.28
+     ],
+     [
+      "2026-08-12",
+      14.55
+     ],
+     [
+      "2026-08-13",
+      14.63
+     ],
+     [
+      "2026-08-14",
+      14.25
+     ],
+     [
+      "2026-08-17",
+      15.19
+     ],
+     [
+      "2026-08-18",
+      15.84
+     ],
+     [
+      "2026-08-19",
+      14.89
+     ],
+     [
+      "2026-08-20",
+      16.01
+     ],
+     [
+      "2026-08-21",
+      15.13
+     ],
+     [
+      "2026-08-24",
+      15.85
+     ],
+     [
+      "2026-08-25",
+      15.45
+     ],
+     [
+      "2026-08-26",
+      15.21
+     ],
+     [
+      "2026-08-27",
+      14.51
+     ],
+     [
+      "2026-08-28",
+      14.43
+     ],
+     [
+      "2026-08-31",
+      14.92
+     ],
+     [
+      "2026-09-01",
+      16.34
+     ],
+     [
+      "2026-09-02",
+      15.2
+     ],
+     [
+      "2026-09-03",
+      14.32
+     ],
+     [
+      "2026-09-04",
+      14.53
+     ],
+     [
+      "2026-09-07",
+      15.3
+     ],
+     [
+      "2026-09-08",
+      15.72
+     ],
+     [
+      "2026-09-09",
+      16.46
+     ],
+     [
+      "2026-09-10",
+      17.84
+     ],
+     [
+      "2026-09-11",
+      15.84
+     ],
+     [
+      "2026-09-14",
+      17.1
+     ],
+     [
+      "2026-09-15",
+      17.2
+     ],
+     [
+      "2026-09-16",
+      17.71
+     ],
+     [
+      "2026-09-17",
+      15.44
+     ],
+     [
+      "2026-09-18",
+      14.81
+     ],
+     [
+      "2026-09-21",
+      14.87
+     ],
+     [
+      "2026-09-22",
+      14.21
+     ],
+     [
+      "2026-09-23",
+      15.18
+     ],
+     [
+      "2026-09-24",
+      15.67
+     ],
+     [
+      "2026-09-25",
+      14.87
+     ],
+     [
+      "2026-09-28",
+      16.07
+     ],
+     [
+      "2026-09-29",
+      16.04
+     ],
+     [
+      "2026-09-30",
+      16.34
+     ],
+     [
+      "2026-10-01",
+      16.39
+     ],
+     [
+      "2026-10-02",
+      15.31
+     ],
+     [
+      "2026-10-05",
+      15.52
+     ],
+     [
+      "2026-10-06",
+      15.01
+     ],
+     [
+      "2026-10-07",
+      15.08
+     ],
+     [
+      "2026-10-08",
+      15.41
+     ],
+     [
+      "2026-10-09",
+      14.84
+     ],
+     [
+      "2026-10-12",
+      15.21
+     ],
+     [
+      "2026-10-13",
+      15.27
+     ],
+     [
+      "2026-10-14",
+      16.87
+     ],
+     [
+      "2026-10-15",
+      16.46
+     ],
+     [
+      "2026-10-16",
+      19.99
+     ],
+     [
+      "2026-10-19",
+      18.44
+     ],
+     [
+      "2026-10-20",
+      17.31
+     ],
+     [
+      "2026-10-21",
+      16.68
+     ],
+     [
+      "2026-10-22",
+      19.03
+     ],
+     [
+      "2026-10-23",
+      19.45
+     ],
+     [
+      "2026-10-26",
+      18.39
+     ],
+     [
+      "2026-10-27",
+      17.52
+     ],
+     [
+      "2026-10-28",
+      16.91
+     ],
+     [
+      "2026-10-29",
+      17.2
+     ],
+     [
+      "2026-10-30",
+      19.42
+     ],
+     [
+      "2026-11-02",
+      21.15
+     ],
+     [
+      "2026-11-03",
+      20.83
+     ],
+     [
+      "2026-11-04",
+      16.61
+     ],
+     [
+      "2026-11-05",
+      28.18
+     ],
+     [
+      "2026-11-06",
+      25.64
+     ],
+     [
+      "2026-11-09",
+      19.92
+     ],
+     [
+      "2026-11-10",
+      19.46
+     ],
+     [
+      "2026-11-11",
+      17.49
+     ],
+     [
+      "2026-11-12",
+      18.7
+     ],
+     [
+      "2026-11-13",
+      19.3
+     ],
+     [
+      "2026-11-16",
+      22.91
+     ],
+     [
+      "2026-11-17",
+      25.46
+     ],
+     [
+      "2026-11-18",
+      24.56
+     ],
+     [
+      "2026-11-19",
+      28.44
+     ],
+     [
+      "2026-11-20",
+      35.89
+     ],
+     [
+      "2026-11-23",
+      26.62
+     ],
+     [
+      "2026-11-24",
+      26.36
+     ],
+     [
+      "2026-11-25",
+      28.29
+     ],
+     [
+      "2026-11-26",
+      26.8
+     ],
+     [
+      "2026-11-27",
+      23.81
+     ],
+     [
+      "2026-11-30",
+      21.96
+     ],
+     [
+      "2026-12-01",
+      19.26
+     ],
+     [
+      "2026-12-02",
+      18.38
+     ],
+     [
+      "2026-12-03",
+      18.46
+     ],
+     [
+      "2026-12-04",
+      21.67
+     ],
+     [
+      "2026-12-07",
+      23.26
+     ],
+     [
+      "2026-12-08",
+      21.83
+     ],
+     [
+      "2026-12-09",
+      20.73
+     ],
+     [
+      "2026-12-10",
+      26.23
+     ],
+     [
+      "2026-12-11",
+      23.25
+     ],
+     [
+      "2026-12-14",
+      24.61
+     ],
+     [
+      "2026-12-15",
+      25.4
+     ],
+     [
+      "2026-12-16",
+      23.77
+     ],
+     [
+      "2026-12-17",
+      20.38
+     ],
+     [
+      "2026-12-18",
+      17.39
+     ],
+     [
+      "2026-12-21",
+      17.0
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,1724 @@
+{
+ "slug": "a0487-dynamic-hedging-strategies-with-bitcoin-futures-and-options",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T11:19:15+00:00",
+ "cat": "crypto",
+ "level": "advanced",
+ "markets": [
+  "BTC",
+  "ETH"
+ ],
+ "snapshot": [
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 48033.77,
+   "chg_1d": 6.63,
+   "chg_1w": 8.41,
+   "chg_1m": -21.6,
+   "chg_1y": -45.8,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  },
+  {
+   "id": "ETH",
+   "name": "Ethereum",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 1546.79,
+   "chg_1d": 3.99,
+   "chg_1w": 11.99,
+   "chg_1m": -10.3,
+   "chg_1y": -48.6,
+   "source": "Binance ETHUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/ETH_USDT"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     13,
+     4
+    ],
+    [
+     5
+    ]
+   ],
+   [
+    [
+     12
+    ],
+    [],
+    [
+     10
+    ],
+    [
+     9
+    ],
+    [
+     8
+    ]
+   ],
+   [
+    [
+     12
+    ],
+    [
+     11,
+     15
+    ],
+    [
+     16
+    ],
+    [
+     14
+    ]
+   ],
+   [
+    [
+     12
+    ],
+    [
+     6
+    ],
+    [
+     7
+    ],
+    [
+     8
+    ]
+   ],
+   [
+    [
+     1,
+     10
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     10
+    ],
+    [],
+    [
+     1,
+     9
+    ],
+    [
+     7
+    ]
+   ],
+   [
+    [
+     14
+    ],
+    [
+     5
+    ],
+    [
+     6,
+     13
+    ],
+    [
+     6,
+     16
+    ],
+    []
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "li",
+    "li",
+    "li",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [
+    8
+   ],
+   [
+    7,
+    9
+   ],
+   [
+    14
+   ],
+   [
+    5
+   ]
+  ],
+  "mistakes": [
+   [
+    12
+   ],
+   [],
+   [
+    14
+   ],
+   [
+    6,
+    7
+   ]
+  ],
+  "terms": [
+   [],
+   [
+    12
+   ],
+   [
+    9
+   ],
+   [
+    6
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "10 × 48033.77",
+      "result": "480337.7",
+      "given": {
+       "hypothetical holding (BTC)": 10
+      }
+     },
+     {
+      "expr": "10 ÷ 5",
+      "result": "2",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "61.12 ÷ 19.10",
+      "result": "3.20",
+      "given": {
+       "square root of 365 (rounded)": 19.1,
+       "days per year": 365
+      }
+     },
+     {
+      "expr": "480337.7 × 3.20 ÷ 100",
+      "result": "15370.81",
+      "given": {}
+     },
+     {
+      "expr": "61.12 ÷ 20",
+      "result": "3.06",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "10 + 10 × (-0.40)",
+      "result": "6",
+      "given": {
+       "hypothetical put delta": -0.4
+      }
+     },
+     {
+      "expr": "6 ÷ 5",
+      "result": "1.2",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "10 + 10 × (-0.32)",
+      "result": "6.8",
+      "given": {
+       "hypothetical put delta after the move": -0.32
+      }
+     },
+     {
+      "expr": "6.8 - 6",
+      "result": "0.8",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "6 × 48033.77",
+      "result": "288202.62",
+      "given": {}
+     },
+     {
+      "expr": "288202.62 × 0.03 ÷ 100",
+      "result": "86.46",
+      "given": {}
+     },
+     {
+      "expr": "0.03 × 365",
+      "result": "10.95",
+      "given": {
+       "days per year": 365
+      }
+     }
+    ],
+    [
+     {
+      "expr": "24.35 ÷ 60490.65 × 100",
+      "result": "0.0403",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "استراتژی‌های هجینگ دینامیک با استفاده از آتی و اختیار بیت‌کوین",
+   "dek": "راهنمای نظری و عملی هجینگ دینامیک بیت‌کوین: چگونه نسبت پوشش با آتی تعیین می‌شود، دلتای یک پوت محافظ با قرارداد دائمی خنثی می‌شود و نوسان ضمنی، اسکیو و نرخ تأمین مالی همین هفته هزینه و دقت این پوشش را تغییر می‌دهند.",
+   "sections": [
+    {
+     "h": "بستر موضوع: نوسان ضمنی بالا، اسکیو منفی و سررسید بزرگ کریسمس",
+     "t": [
+      "بیت‌کوین در 22 دسامبر در 48033.77 دلار بسته شد؛ 6.63 درصد بالاتر از روز قبل، اما با تغییر −21.6 درصد در یک ماه و −45.8 درصد در یک سال. اتریوم نیز در 1546.79 دلار و با جهش 11.99 درصدی هفتگی بسته شد.",
+      "در بازار اختیار، نوسان ضمنی هفت‌روزهٔ در پول (ATM) بیت‌کوین در 23 دسامبر 61.12 درصد، اسکیو 25 دلتای هفت‌روزه −6.88 و شاخص نوسان 30 روزهٔ BSIV برابر 74.84 بود؛ این در حالی است که میانگین شاخص مشابه DVOL دریبیت در سال 2026 تا اوایل نوامبر فقط 42.4 بوده است. هم‌زمان، نوسان ضمنی سه‌روزه در یک هفته 11.7 واحد افت کرد.",
+      "به گزارش Coinbase Markets، 41 درصد موقعیت‌های باز اختیار بیت‌کوین در این صرافی در قراردادهای سررسید 25 دسامبر متمرکز است و تجمع موقعیت‌ها روی قیمت‌های اعمال 45000، 60000 و 80000 دلار دیده می‌شود. چنین تمرکزی دلتای بازارگردان‌ها را در روزهای پیش از سررسید به‌سرعت تغییر می‌دهد و همین، موضوع هجینگ دینامیک را عملی و فوری می‌کند."
+     ]
+    },
+    {
+     "h": "مفهوم: از نسبت پوشش ایستا تا خنثی‌سازی دلتا",
+     "t": [
+      "هجینگ ایستا یعنی گرفتن موقعیت مخالف در آتی به اندازهٔ ثابت و رها کردن آن تا سررسید. هجینگ دینامیک یعنی نسبت پوشش با تغییر نوسان، همبستگی و قیمت به‌طور مداوم به‌روز شود. در آتی، نسبت پوشش حداقل واریانس (Minimum-Variance Hedge Ratio) برابر حاصل‌ضرب همبستگی در نسبت انحراف معیار اسپات به آتی است و با مدل‌هایی مانند GARCH در طول زمان تغییر می‌کند.",
+      "در اختیار، معیار اصلی دلتا (Delta) است: حساسیت ارزش اختیار به یک دلار تغییر قیمت پایه. پرتفوی «اسپات + پوت محافظ» دلتایی کمتر از اسپات خالص دارد و با تغییر قیمت، دلتای پوت نیز تغییر می‌کند (اثر گاما)؛ بنابراین خنثی نگه داشتن دلتا نیازمند معاملهٔ مکرر در آتی یا قرارداد دائمی است.",
+      "ابزار آتی سررسیددار: هر قرارداد آتی بیت‌کوین CME معادل 5 بیت‌کوین است و به‌صورت نقدی بر پایهٔ نرخ مرجع BRR تسویه می‌شود.",
+      "ابزار دائمی (Perpetual): بدون سررسید و با پرداخت دوره‌ای نرخ تأمین مالی؛ در بایننس فاصلهٔ پیش‌فرض پرداخت هر 8 ساعت و نرخ بهرهٔ پیش‌فرض 0.03 درصد روزانه، معادل 0.01 درصد در هر دوره است.",
+      "شاخص نوسان: DVOL انتظار سالانه‌شدهٔ نوسان 30 روز آینده را از لبخند نوسان ضمنی استخراج می‌کند و تقسیم آن بر جذر 365 تخمینی از حرکت روزانه می‌دهد."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: آیا پوشش پویا ارزش هزینه‌اش را دارد؟",
+     "t": [
+      "کرونر و سلطان (1993) با مدل تصحیح خطای دومتغیره با ساختار خطای GARCH روی آتی ارز نشان دادند نسبت‌های پوشش متغیر در زمان، کاهش ریسک بیشتری نسبت به مدل‌های متعارف ایجاد می‌کنند و این کاهش ریسک برای بیشتر سرمایه‌گذاران بیش از هزینهٔ معاملاتی است.",
+      "الکساندر و همکاران (2020) با دادهٔ دقیقه‌به‌دقیقه نشان دادند مشتقات BitMEX در کشف قیمت از صرافی‌های اسپات پیشی می‌گیرند و اثر سرریز خالص مثبت دارند. کاپار و اولمو (2019) نیز دریافتند بازار آتی بیت‌کوین بر فرایند کشف قیمت مسلط است؛ یعنی ابزار پوشش، خود منبع اصلی اطلاعات قیمتی است.",
+      "الکساندر و ایمراج با بیش از 7 میلیون قیمت اختیار از دریبیت، شاخص‌های نوسان ضمنی بیت‌کوین را با سررسید یک هفته تا سه ماه ساختند و صرف ریسک واریانس را بررسی کردند؛ این صرف همان هزینه‌ای است که خریدار پوت محافظ به‌طور ساختاری می‌پردازد.",
+      "پژوهشی روی قراردادهای دائمی BitMEX نشان داد انحلال اجباری روزانه نسبت به موقعیت‌های باز برای خریداران 3.51 درصد و برای فروشندگان 1.89 درصد است، اهرم متوسط انحلال‌شدگان 60 برابر بوده و برای کاهش احتمال کال مارجین روزانه به 1 درصد، وجه تضمین باید برای فروش 20 درصد (اهرم 5 برابر) باشد. پیام برای پوشش‌دهنده: پای آتی پوشش خودش می‌تواند منحل شود."
+     ]
+    },
+    {
+     "h": "چارچوب کاربردی: سه لایهٔ پوشش پویا",
+     "t": [
+      "لایهٔ اول، پوشش دلتا با آتی: اندازهٔ فروش آتی برابر دلتای خالص پرتفوی است و با هر تغییر معنادار قیمت یا دلتای اختیارها به‌روز می‌شود.",
+      "لایهٔ دوم، پوشش دم با پوت: پوت محافظ زیان‌های شدید را محدود می‌کند، اما اسکیو منفی آن را گران می‌کند؛ در سررسید کریسمس، پوت‌ها در فاصلهٔ مشابه از قیمت 32 واحد درصد نوسان ضمنی بیشتری از کال‌ها داشتند.",
+      "لایهٔ سوم، مدیریت هزینهٔ حمل: نرخ تأمین مالی قرارداد دائمی و بیس آتی CME باید با نرخ بدون ریسک مقایسه شود؛ در 1 دسامبر، بیس سالانهٔ ساده 0.64 درصد و پایین‌تر از SOFR معادل 4.03 درصد بود.",
+      "قاعدهٔ تعدیل نیز باید از پیش تعریف شود: یا در فواصل زمانی ثابت، یا وقتی قیمت به اندازهٔ حرکت روزانهٔ مورد انتظار جابه‌جا شد. انتخاب آستانهٔ خیلی کوچک هزینهٔ معاملاتی را بالا می‌برد و آستانهٔ خیلی بزرگ، پوشش را ناقص می‌کند."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: پوشش 10 بیت‌کوین با پوت و قرارداد دائمی",
+     "t": [
+      "گام 1، ارزش موقعیت: موجودی فرضی 10 بیت‌کوین با بستهٔ 48033.77 دلار برابر 10 × 48033.77 = 480337.7 دلار است. برای پوشش کامل با آتی CME، تعداد قرارداد 10 ÷ 5 = 2 قرارداد است.",
+      "گام 2، حرکت روزانهٔ مورد انتظار: با نوسان ضمنی هفت‌روزهٔ 61.12 درصد و جذر 365 (تقریباً 19.10)، حرکت روزانه 61.12 ÷ 19.10 = 3.20 درصد و به دلار 480337.7 × 3.20 ÷ 100 = 15370.81 دلار است. قاعدهٔ سرانگشتی تقسیم بر 20 نیز 61.12 ÷ 20 = 3.06 درصد می‌دهد.",
+      "گام 3، دلتای پرتفوی با پوت: اگر روی همین 10 بیت‌کوین پوت خارج از پول با دلتای فرضی −0.40 خریده شود، دلتای خالص 10 + 10 × (−0.40) = 6 بیت‌کوین است؛ برای خنثی‌سازی، 6 بیت‌کوین در قرارداد دائمی فروخته می‌شود (معادل 6 ÷ 5 = 1.2 قرارداد CME که چون قرارداد کسری ندارد، ابزار دائمی دقیق‌تر است).",
+      "گام 4، تعدیل پس از حرکت: اگر قیمت به اندازهٔ یک حرکت روزانهٔ مورد انتظار بالا برود و دلتای پوت به −0.32 (فرضی) برسد، دلتای خالص 10 + 10 × (−0.32) = 6.8 می‌شود؛ پس 6.8 − 6 = 0.8 بیت‌کوین فروش اضافه لازم است. این همان «دینامیک» بودن پوشش است.",
+      "گام 5، هزینه یا درآمد تأمین مالی: ارزش اسمی فروش دائمی 6 × 48033.77 = 288202.62 دلار است. با نرخ پیش‌فرض 0.03 درصد روزانه، جریان روزانه 288202.62 × 0.03 ÷ 100 = 86.46 دلار و نرخ سالانهٔ معادل 0.03 × 365 = 10.95 درصد است؛ نرخ واقعی بسته به صرف شاخص تغییر می‌کند و ممکن است علامتش برگردد.",
+      "گام 6، مقایسه با آتی CME: در 1 دسامبر، صرف 24.35 دلاری آتی بر قیمت مرجع 60490.65 دلار برابر 24.35 ÷ 60490.65 × 100 = 0.0403 درصد برای 23 روز تا سررسید بود؛ یعنی حمل آتی سررسیددار در آن لحظه تقریباً بی‌هزینه بود، اما نیاز به تمدید در سررسید 24 دسامبر داشت."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "پای آتی یا دائمی پوشش با اهرم بالا ممکن است در یک جهش قیمتی منحل شود و درست در لحظهٔ نیاز، پوشش از بین برود؛ وجه تضمین این پا باید با ریسک دم تنظیم شود، نه با فرض توزیع نرمال.",
+      "ریسک بیس: قیمت آتی و اسپات کاملاً هم‌حرکت نیستند و با نزدیک شدن به سررسید، تمرکز 41 درصدی موقعیت‌ها در سررسید 25 دسامبر می‌تواند بیس را ناپایدار کند.",
+      "هزینهٔ اسکیو: خرید مداوم پوت در شرایط اسکیو منفی، صرف ریسک واریانس را به‌طور ساختاری به فروشنده منتقل می‌کند.",
+      "تعدیل بیش از حد: هر تعدیل دلتا هزینهٔ معاملاتی و لغزش دارد؛ آستانهٔ تعدیل را بر پایهٔ حرکت روزانهٔ مورد انتظار تعیین کنید، نه هر نوسان کوچک.",
+      "هجینگ ریسک را حذف نمی‌کند، بلکه نوع آن را تغییر می‌دهد: از ریسک قیمت به ریسک بیس، نقدشوندگی و طرف مقابل. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "دلتای خالص پرتفوی (اسپات، اختیارها و آتی) را روزانه محاسبه کنید.",
+    "آستانهٔ تعدیل را بر اساس حرکت روزانهٔ ضمنی از نوسان ضمنی تعیین کنید.",
+    "نرخ تأمین مالی و بیس آتی را با نرخ بدون ریسک مقایسه کنید.",
+    "اهرم و وجه تضمین پای پوشش را با سناریوی حرکت شدید بیازمایید.",
+    "تاریخ سررسیدهای پرحجم و قیمت‌های اعمال پرتمرکز را پیش از تعدیل بررسی کنید."
+   ],
+   "mistakes": [
+    "استفاده از نسبت پوشش ثابت در حالی که نوسان و همبستگی در حال تغییرند.",
+    "نادیده گرفتن تغییر دلتای پوت پس از حرکت قیمت (اثر گاما).",
+    "باز کردن پای پوشش با اهرم بسیار بالا و از دست دادن آن در انحلال.",
+    "مقایسه نکردن هزینهٔ پوت با هزینهٔ حمل آتی پیش از انتخاب ابزار."
+   ],
+   "terms": [
+    [
+     "Delta Hedging",
+     "خنثی‌سازی حساسیت پرتفوی به تغییر قیمت پایه با معامله در آتی یا اسپات."
+    ],
+    [
+     "Minimum-Variance Hedge Ratio",
+     "نسبتی از آتی که واریانس پرتفوی پوشش‌یافته را کمینه می‌کند و در مدل‌های GARCH در زمان تغییر می‌کند."
+    ],
+    [
+     "Funding Rate",
+     "پرداخت دوره‌ای میان خریداران و فروشندگان قرارداد دائمی برای نزدیک نگه داشتن قیمت آن به شاخص اسپات."
+    ],
+    [
+     "Volatility Skew",
+     "اختلاف نوسان ضمنی اختیارهای فروش و خرید در فاصلهٔ برابر از قیمت جاری."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-22",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 48033.77 on 2026-12-22; change over 1 day: 6.63%; change over 1 week: 8.41%; change over 1 month: -21.6%; change over 1 year: -45.8%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Ethereum — Binance ETHUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/ETH_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-22",
+   "excerpt": "Ethereum (USDT), source Binance ETHUSDT daily candles: daily close 1546.79 on 2026-12-22; change over 1 day: 3.99%; change over 1 week: 11.99%; change over 1 month: -10.3%; change over 1 year: -48.6%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "web",
+   "title": "Block Scholes market ticker (BTC and ETH implied volatility)",
+   "url": "https://www.blockscholes.com/research/no-signs-of-impending-santa-rally",
+   "publisher": "Block Scholes",
+   "date": "2026-12-23",
+   "excerpt": "Ticker reading as shown on the page, dated 23 Dec 2026: BTC ATM 7-day IV 61.12% ... BTC 25-delta 7-day skew -6.88 ... BSIV 30-day 74.84 ... ETH ATM 7-day IV 66.33%",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin three-day implied volatility drops 11.7 points in one week, Coinbase Markets says",
+   "url": "https://cryptobriefing.com/bitcoin-three-day-implied-volatility-drops",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-15",
+   "excerpt": "Bitcoin three-day implied volatility fell 11.7 points over the course of a week, Coinbase Markets reported. ... So an 11.7-point drop in the three-day measure means the market sharply cut its estimate ... This was the steepest repricing anywhere on the volatility term structure",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Coinbase Markets says 41% of Bitcoin options open interest expires December 25",
+   "url": "https://cryptobriefing.com/coinbase-bitcoin-options-december-25-expiry/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-11",
+   "excerpt": "41% of open interest on the exchange’s Bitcoin options sits in contracts that expire on December 25. ... Coinbase Markets also flagged three strikes where positioning clusters: $45,000, $60,000 and $80,000. ... Bitcoin was trading at approximately $46,716 when the December 11 update was posted. ... The max-pain reference level was cited at $66,000. ... At roughly $46,716, Bitcoin is about $19,000 below the $66,000 reference level.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin's $8.6 billion Christmas options expiry carries a downside premium",
+   "url": "https://cryptoslate.com/bitcoins-8-6-billion-christmas-options-expiry-carries-a-downside-premium/",
+   "publisher": "CryptoSlate",
+   "date": "2026-12-06",
+   "excerpt": "The 02:31 UTC Andra Markets' options snapshot showed 113,342 BTC of open calls and 83,796 BTC of open puts. The dashboard put the total across expiries at $19.7 billion. For the Christmas expiry, the dashboard showed implied volatility of 118% about 20% below the prevailing Bitcoin price ... Implied volatility near the prevailing price was 97%. Puts carried 32 percentage points more implied volatility at comparable distances from Bitcoin's price. Deribit's Bitcoin index stood at $43,671 in the same update.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin futures premium sits below dollar funding benchmark",
+   "url": "https://alpha-maven.com/news/crypto/bitcoin-futures-premium-sits-below-dollar-funding-benchmark-wwwtokenpostcom",
+   "publisher": "AlphaMaven (via TokenPost)",
+   "date": "2026-12-02",
+   "excerpt": "CME December Bitcoin futures settled at $60,515 per Bitcoin on Dec. 1 … while the spot reference stood at $60,490.65 at 4 p.m. ET. … a $24.35 premium over the spot reference of $60,490.65 … implying a 0.64% simple annualized gross carry over the 23 days to the Dec. 24 expiration. … The implied annualized carry falls below the 4.03% Nov. 30 Secured Overnight Financing Rate (SOFR)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "ref",
+   "title": "DVOL — Deribit Implied Volatility Index",
+   "url": "https://medium.com/deribitofficial/dvol-deribit-implied-volatility-index-72bda8b22ce6",
+   "publisher": "Deribit (official blog)",
+   "date": "2021-03-31",
+   "excerpt": "It gives the 30 day (forward-looking) annualised expectation of volatility. ... uses the implied volatility smile of the relevant expiries to output one number ... To get a rough idea of the expected daily move in Bitcoin, just divide this value by 20. ... More precisely, you should divide DVOL by the square root of 365 to get an estimate of the expected daily move.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "web",
+   "title": "Introduction to Binance Futures Funding Rates",
+   "url": "https://www.binance.com/en/support/faq/360033525031",
+   "publisher": "Binance",
+   "date": "2026-12-23",
+   "excerpt": "Funding Rate (F) = [Average Premium Index (P) + clamp (interest rate - Premium Index (P), 0.05%, -0.05%)] / (8 / N) ... the interest rate is fixed at 0.03% daily by default ... 0.01% per funding interval since funding occurs every 8 hours ... Funding Amount = Nominal Value of Positions * Funding Rate ... The default funding interval is every 8 hours at 00:00 (UTC), 08:00 (UTC), and 16:00 (UTC).",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "ref",
+   "title": "What are Bitcoin Futures? (Introduction to Bitcoin course)",
+   "url": "https://www.cmegroup.com/education/courses/introduction-to-bitcoin/what-are-bitcoin-futures",
+   "publisher": "CME Group",
+   "excerpt": "Bitcoin Futures contract size is 5 Bitcoins … is a USD cash-settled contract based on the CME CF Bitcoin Reference Rate (BRR)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "BitMEX bitcoin derivatives: Price discovery, informational efficiency, and hedging effectiveness",
+   "url": "https://ideas.repec.org/a/wly/jfutmk/v40y2020i1p23-43.html",
+   "publisher": "Wiley",
+   "date": "2020-01-01",
+   "excerpt": "BitMEX is the largest unregulated bitcoin derivatives exchange, listing contracts suitable for leverage trading and hedging. Using minute‐by‐minute data, we examine its price discovery and hedging effectiveness. We find that BitMEX derivatives lead prices on major bitcoin spot exchanges. ... Further analysis shows that BitMEX derivatives have positive net spillover effects",
+   "authors": "Carol Alexander, Jaehyuk Choi, Heungju Park, Sungbin Sohn",
+   "venue": "Journal of Futures Markets",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Time-Varying Distributions and Dynamic Hedging with Foreign Currency Futures",
+   "url": "https://ideas.repec.org/a/cup/jfinqa/v28y1993i04p535-551_00.html",
+   "publisher": "Cambridge University Press",
+   "date": "1993-12-01",
+   "excerpt": "a bivariate error correction model with a GARCH error structure ... affects the hedging performance of the existing models ... greater risk reduction than the conventional models ... the potential risk reduction is more than enough to offset the transactions costs for most investors. [Page summary: risk-minimizing futures hedge ratios for several currencies; within-sample and out-of-sample tests.]",
+   "authors": "Kenneth F. Kroner, Jahangir Sultan",
+   "venue": "Journal of Financial and Quantitative Analysis",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "news",
+   "title": "bitcoin options calmest year deribit dvol",
+   "url": "https://cryptobriefing.com/bitcoin-options-calmest-year-deribit-dvol/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-11-04",
+   "excerpt": "Deribit's DVOL index has averaged 42.4 in 2026, the lowest annual reading since the gauge launched in March 2021 ... A November 4 snapshot put DVOL at 39.6. ... After the US midterm elections, it slipped further to a low of 37.03. ... DVOL closed below 40 on 54 of the prior 60 days. ... 2021: 93.2 ... 2022: 73 ... 2023: 51 ... 2024: 56 ... 2025: 45.8 ... The 2026 average is less than half of the 2021 reading. ... After a late-October incident involving Binance, DVOL spiked to roughly 44.25.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Liquidation, Leverage and Optimal Margin in Bitcoin Futures Markets",
+   "url": "https://arxiv.org/abs/2102.04591",
+   "publisher": "arXiv",
+   "date": "2021-02-09",
+   "excerpt": "Using the generalized extreme value theory to characterize tail distributions, we address liquidation, leverage, and optimal margins for bitcoin long and short futures positions. The empirical analysis of perpetual bitcoin futures on BitMEX shows that (1) daily forced liquidations to out- standing futures are substantial at 3.51%, and 1.89% for long and short; (2) investors got forced liquidation do trade aggressively with average leverage of 60X; and (3) exchanges should elevate current 1% margin requirement to 33% (3X leverage) for long and 20% (5X leverage) for short to reduce the daily margin call probability to 1%. Our results further suggest normality assumption on return significantly underestimates optimal margins.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "An analysis of price discovery between Bitcoin futures and spot markets",
+   "url": "https://econpapers.repec.org/RePEc:eee:ecolet:v:174:y:2019:i:c:p:62-64",
+   "publisher": "Elsevier",
+   "date": "2019-01-01",
+   "excerpt": "compute Hasbrouck's information share and Gonzalo and Granger's common factor component … Both measures coincide in suggesting that the Bitcoin futures market dominates the price discovery process. … deviations from the equilibrium condition equating the futures and spot log-price have predictive ability for the return on the Bitcoin spot price but not on the futures price.",
+   "authors": "Burcu Kapar, Jose Olmo",
+   "venue": "Economics Letters",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 15
+  },
+  {
+   "kind": "paper",
+   "title": "The Bitcoin VIX and its Variance Risk Premium",
+   "url": "https://sro.sussex.ac.uk/id/eprint/91094/",
+   "publisher": "University of Sussex Research Online",
+   "date": "2020",
+   "excerpt": "We acquire a unique dataset of high-frequency traded prices for bitcoin call and put options from the Deribit cryptocurrency derivatives exchange, by 15-minute sampling via the application programming interface. We use these prices to construct a term structure of bitcoin implied volatility indices using a variance swap fair-value formula that is employed by the CBOE for the VIX, an index commonly referred to as the 'investor fear gauge' for the US stock market. Employing over 7 million option prices, we construct the bitcoin implied volatility indices with maturities from one week to three months, sampled every 15 minutes from March 2019 to March 2020. ... We also examine the relationship between bitcoin's 30-day realised variance, volatility index and variance risk premium with their equivalent for US equities, oil, gold, the USD/EUR exchange rate and the 10-year US treasury note.",
+   "authors": "Carol Alexander, Arben Imeraj",
+   "venue": null,
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 16
+  }
+ ],
+ "words": 1371,
+ "read_min": 7,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 487,
+ "queue_by": "omid",
+ "publish_at": "2027-02-23T20:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "BTC",
+    "name": "Bitcoin",
+    "unit": "USDT",
+    "source": "Binance BTCUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/BTC_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      69334.79
+     ],
+     [
+      "2026-08-20",
+      73025.15
+     ],
+     [
+      "2026-08-21",
+      78338.03
+     ],
+     [
+      "2026-08-22",
+      77074.93
+     ],
+     [
+      "2026-08-23",
+      77734.0
+     ],
+     [
+      "2026-08-24",
+      78992.75
+     ],
+     [
+      "2026-08-25",
+      78539.14
+     ],
+     [
+      "2026-08-26",
+      79023.75
+     ],
+     [
+      "2026-08-27",
+      80249.58
+     ],
+     [
+      "2026-08-28",
+      77845.87
+     ],
+     [
+      "2026-08-29",
+      78230.0
+     ],
+     [
+      "2026-08-30",
+      77682.0
+     ],
+     [
+      "2026-08-31",
+      78581.29
+     ],
+     [
+      "2026-09-01",
+      77439.0
+     ],
+     [
+      "2026-09-02",
+      77340.01
+     ],
+     [
+      "2026-09-03",
+      81270.37
+     ],
+     [
+      "2026-09-04",
+      79660.77
+     ],
+     [
+      "2026-09-05",
+      79831.75
+     ],
+     [
+      "2026-09-06",
+      80341.83
+     ],
+     [
+      "2026-09-07",
+      79112.01
+     ],
+     [
+      "2026-09-08",
+      78455.8
+     ],
+     [
+      "2026-09-09",
+      78306.43
+     ],
+     [
+      "2026-09-10",
+      76568.72
+     ],
+     [
+      "2026-09-11",
+      77225.7
+     ],
+     [
+      "2026-09-12",
+      77278.73
+     ],
+     [
+      "2026-09-13",
+      76842.01
+     ],
+     [
+      "2026-09-14",
+      78189.21
+     ],
+     [
+      "2026-09-15",
+      75644.48
+     ],
+     [
+      "2026-09-16",
+      76206.01
+     ],
+     [
+      "2026-09-17",
+      76417.01
+     ],
+     [
+      "2026-09-18",
+      80883.87
+     ],
+     [
+      "2026-09-19",
+      81249.99
+     ],
+     [
+      "2026-09-20",
+      81178.0
+     ],
+     [
+      "2026-09-21",
+      86620.0
+     ],
+     [
+      "2026-09-22",
+      86208.56
+     ],
+     [
+      "2026-09-23",
+      84397.6
+     ],
+     [
+      "2026-09-24",
+      84410.24
+     ],
+     [
+      "2026-09-25",
+      84099.99
+     ],
+     [
+      "2026-09-26",
+      84433.1
+     ],
+     [
+      "2026-09-27",
+      84472.0
+     ],
+     [
+      "2026-09-28",
+      83500.01
+     ],
+     [
+      "2026-09-29",
+      83663.66
+     ],
+     [
+      "2026-09-30",
+      83623.6
+     ],
+     [
+      "2026-10-01",
+      84880.05
+     ],
+     [
+      "2026-10-02",
+      84518.01
+     ],
+     [
+      "2026-10-03",
+      84753.56
+     ],
+     [
+      "2026-10-04",
+      86530.0
+     ],
+     [
+      "2026-10-05",
+      85766.87
+     ],
+     [
+      "2026-10-06",
+      85549.93
+     ],
+     [
+      "2026-10-07",
+      83321.81
+     ],
+     [
+      "2026-10-08",
+      81754.45
+     ],
+     [
+      "2026-10-09",
+      82635.55
+     ],
+     [
+      "2026-10-10",
+      82988.36
+     ],
+     [
+      "2026-10-11",
+      83773.12
+     ],
+     [
+      "2026-10-12",
+      81850.0
+     ],
+     [
+      "2026-10-13",
+      83169.0
+     ],
+     [
+      "2026-10-14",
+      81682.01
+     ],
+     [
+      "2026-10-15",
+      82245.93
+     ],
+     [
+      "2026-10-16",
+      81615.64
+     ],
+     [
+      "2026-10-17",
+      81491.04
+     ],
+     [
+      "2026-10-18",
+      82116.0
+     ],
+     [
+      "2026-10-19",
+      81938.4
+     ],
+     [
+      "2026-10-20",
+      83028.15
+     ],
+     [
+      "2026-10-21",
+      84093.42
+     ],
+     [
+      "2026-10-22",
+      81416.09
+     ],
+     [
+      "2026-10-23",
+      81189.43
+     ],
+     [
+      "2026-10-24",
+      80888.16
+     ],
+     [
+      "2026-10-25",
+      80154.09
+     ],
+     [
+      "2026-10-26",
+      80150.56
+     ],
+     [
+      "2026-10-27",
+      80909.77
+     ],
+     [
+      "2026-10-28",
+      81343.5
+     ],
+     [
+      "2026-10-29",
+      77991.89
+     ],
+     [
+      "2026-10-30",
+      77368.77
+     ],
+     [
+      "2026-10-31",
+      77582.02
+     ],
+     [
+      "2026-11-01",
+      78354.0
+     ],
+     [
+      "2026-11-02",
+      76816.0
+     ],
+     [
+      "2026-11-03",
+      77453.86
+     ],
+     [
+      "2026-11-04",
+      80504.01
+     ],
+     [
+      "2026-11-05",
+      76088.01
+     ],
+     [
+      "2026-11-06",
+      75844.0
+     ],
+     [
+      "2026-11-07",
+      75867.59
+     ],
+     [
+      "2026-11-08",
+      74851.44
+     ],
+     [
+      "2026-11-09",
+      75368.41
+     ],
+     [
+      "2026-11-10",
+      73796.06
+     ],
+     [
+      "2026-11-11",
+      74015.19
+     ],
+     [
+      "2026-11-12",
+      71460.0
+     ],
+     [
+      "2026-11-13",
+      68314.0
+     ],
+     [
+      "2026-11-14",
+      64150.0
+     ],
+     [
+      "2026-11-15",
+      65351.05
+     ],
+     [
+      "2026-11-16",
+      64882.87
+     ],
+     [
+      "2026-11-17",
+      64947.35
+     ],
+     [
+      "2026-11-18",
+      63068.22
+     ],
+     [
+      "2026-11-19",
+      61986.73
+     ],
+     [
+      "2026-11-20",
+      58951.51
+     ],
+     [
+      "2026-11-21",
+      60215.77
+     ],
+     [
+      "2026-11-22",
+      61271.08
+     ],
+     [
+      "2026-11-23",
+      61270.93
+     ],
+     [
+      "2026-11-24",
+      59832.0
+     ],
+     [
+      "2026-11-25",
+      60458.01
+     ],
+     [
+      "2026-11-26",
+      60577.18
+     ],
+     [
+      "2026-11-27",
+      59923.1
+     ],
+     [
+      "2026-11-28",
+      59373.34
+     ],
+     [
+      "2026-11-29",
+      60013.02
+     ],
+     [
+      "2026-11-30",
+      59612.76
+     ],
+     [
+      "2026-12-01",
+      59696.32
+     ],
+     [
+      "2026-12-02",
+      58934.83
+     ],
+     [
+      "2026-12-03",
+      52853.16
+     ],
+     [
+      "2026-12-04",
+      45500.0
+     ],
+     [
+      "2026-12-05",
+      43078.71
+     ],
+     [
+      "2026-12-06",
+      46428.74
+     ],
+     [
+      "2026-12-07",
+      47428.06
+     ],
+     [
+      "2026-12-08",
+      47328.08
+     ],
+     [
+      "2026-12-09",
+      50433.05
+     ],
+     [
+      "2026-12-10",
+      46920.25
+     ],
+     [
+      "2026-12-11",
+      46962.88
+     ],
+     [
+      "2026-12-12",
+      47625.38
+     ],
+     [
+      "2026-12-13",
+      47601.21
+     ],
+     [
+      "2026-12-14",
+      45740.22
+     ],
+     [
+      "2026-12-15",
+      44306.35
+     ],
+     [
+      "2026-12-16",
+      44038.03
+     ],
+     [
+      "2026-12-17",
+      44843.37
+     ],
+     [
+      "2026-12-18",
+      45741.63
+     ],
+     [
+      "2026-12-19",
+      47076.66
+     ],
+     [
+      "2026-12-20",
+      46442.97
+     ],
+     [
+      "2026-12-21",
+      45047.52
+     ],
+     [
+      "2026-12-22",
+      48033.77
+     ]
+    ]
+   },
+   {
+    "id": "ETH",
+    "name": "Ethereum",
+    "unit": "USDT",
+    "source": "Binance ETHUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/ETH_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      2252.8
+     ],
+     [
+      "2026-08-20",
+      2326.82
+     ],
+     [
+      "2026-08-21",
+      2516.3
+     ],
+     [
+      "2026-08-22",
+      2422.6
+     ],
+     [
+      "2026-08-23",
+      2463.41
+     ],
+     [
+      "2026-08-24",
+      2482.31
+     ],
+     [
+      "2026-08-25",
+      2442.64
+     ],
+     [
+      "2026-08-26",
+      2506.78
+     ],
+     [
+      "2026-08-27",
+      2510.94
+     ],
+     [
+      "2026-08-28",
+      2442.8
+     ],
+     [
+      "2026-08-29",
+      2457.67
+     ],
+     [
+      "2026-08-30",
+      2416.88
+     ],
+     [
+      "2026-08-31",
+      2467.65
+     ],
+     [
+      "2026-09-01",
+      2418.57
+     ],
+     [
+      "2026-09-02",
+      2391.92
+     ],
+     [
+      "2026-09-03",
+      2507.51
+     ],
+     [
+      "2026-09-04",
+      2455.85
+     ],
+     [
+      "2026-09-05",
+      2480.34
+     ],
+     [
+      "2026-09-06",
+      2514.48
+     ],
+     [
+      "2026-09-07",
+      2490.16
+     ],
+     [
+      "2026-09-08",
+      2485.06
+     ],
+     [
+      "2026-09-09",
+      2468.13
+     ],
+     [
+      "2026-09-10",
+      2438.27
+     ],
+     [
+      "2026-09-11",
+      2516.43
+     ],
+     [
+      "2026-09-12",
+      2525.93
+     ],
+     [
+      "2026-09-13",
+      2477.1
+     ],
+     [
+      "2026-09-14",
+      2515.75
+     ],
+     [
+      "2026-09-15",
+      2398.26
+     ],
+     [
+      "2026-09-16",
+      2418.26
+     ],
+     [
+      "2026-09-17",
+      2447.28
+     ],
+     [
+      "2026-09-18",
+      2612.14
+     ],
+     [
+      "2026-09-19",
+      2632.69
+     ],
+     [
+      "2026-09-20",
+      2645.21
+     ],
+     [
+      "2026-09-21",
+      2776.19
+     ],
+     [
+      "2026-09-22",
+      2753.63
+     ],
+     [
+      "2026-09-23",
+      2684.71
+     ],
+     [
+      "2026-09-24",
+      2688.05
+     ],
+     [
+      "2026-09-25",
+      2691.61
+     ],
+     [
+      "2026-09-26",
+      2696.33
+     ],
+     [
+      "2026-09-27",
+      2688.65
+     ],
+     [
+      "2026-09-28",
+      2688.71
+     ],
+     [
+      "2026-09-29",
+      2677.98
+     ],
+     [
+      "2026-09-30",
+      2686.01
+     ],
+     [
+      "2026-10-01",
+      2706.42
+     ],
+     [
+      "2026-10-02",
+      2668.59
+     ],
+     [
+      "2026-10-03",
+      2687.23
+     ],
+     [
+      "2026-10-04",
+      2726.94
+     ],
+     [
+      "2026-10-05",
+      2709.98
+     ],
+     [
+      "2026-10-06",
+      2697.49
+     ],
+     [
+      "2026-10-07",
+      2574.14
+     ],
+     [
+      "2026-10-08",
+      2474.8
+     ],
+     [
+      "2026-10-09",
+      2487.7
+     ],
+     [
+      "2026-10-10",
+      2506.52
+     ],
+     [
+      "2026-10-11",
+      2536.94
+     ],
+     [
+      "2026-10-12",
+      2447.17
+     ],
+     [
+      "2026-10-13",
+      2497.95
+     ],
+     [
+      "2026-10-14",
+      2421.6
+     ],
+     [
+      "2026-10-15",
+      2442.08
+     ],
+     [
+      "2026-10-16",
+      2423.54
+     ],
+     [
+      "2026-10-17",
+      2402.82
+     ],
+     [
+      "2026-10-18",
+      2410.31
+     ],
+     [
+      "2026-10-19",
+      2408.01
+     ],
+     [
+      "2026-10-20",
+      2449.2
+     ],
+     [
+      "2026-10-21",
+      2473.76
+     ],
+     [
+      "2026-10-22",
+      2389.14
+     ],
+     [
+      "2026-10-23",
+      2387.6
+     ],
+     [
+      "2026-10-24",
+      2358.82
+     ],
+     [
+      "2026-10-25",
+      2329.87
+     ],
+     [
+      "2026-10-26",
+      2324.55
+     ],
+     [
+      "2026-10-27",
+      2350.36
+     ],
+     [
+      "2026-10-28",
+      2359.68
+     ],
+     [
+      "2026-10-29",
+      2253.13
+     ],
+     [
+      "2026-10-30",
+      2245.54
+     ],
+     [
+      "2026-10-31",
+      2255.66
+     ],
+     [
+      "2026-11-01",
+      2275.31
+     ],
+     [
+      "2026-11-02",
+      2253.29
+     ],
+     [
+      "2026-11-03",
+      2274.77
+     ],
+     [
+      "2026-11-04",
+      2424.61
+     ],
+     [
+      "2026-11-05",
+      2238.01
+     ],
+     [
+      "2026-11-06",
+      2238.67
+     ],
+     [
+      "2026-11-07",
+      2240.24
+     ],
+     [
+      "2026-11-08",
+      2127.46
+     ],
+     [
+      "2026-11-09",
+      2135.24
+     ],
+     [
+      "2026-11-10",
+      2053.21
+     ],
+     [
+      "2026-11-11",
+      2056.36
+     ],
+     [
+      "2026-11-12",
+      2019.74
+     ],
+     [
+      "2026-11-13",
+      1929.88
+     ],
+     [
+      "2026-11-14",
+      1769.2
+     ],
+     [
+      "2026-11-15",
+      1835.35
+     ],
+     [
+      "2026-11-16",
+      1820.67
+     ],
+     [
+      "2026-11-17",
+      1824.88
+     ],
+     [
+      "2026-11-18",
+      1777.19
+     ],
+     [
+      "2026-11-19",
+      1757.32
+     ],
+     [
+      "2026-11-20",
+      1623.09
+     ],
+     [
+      "2026-11-21",
+      1685.63
+     ],
+     [
+      "2026-11-22",
+      1724.33
+     ],
+     [
+      "2026-11-23",
+      1710.65
+     ],
+     [
+      "2026-11-24",
+      1680.11
+     ],
+     [
+      "2026-11-25",
+      1692.65
+     ],
+     [
+      "2026-11-26",
+      1689.85
+     ],
+     [
+      "2026-11-27",
+      1662.48
+     ],
+     [
+      "2026-11-28",
+      1647.4
+     ],
+     [
+      "2026-11-29",
+      1656.21
+     ],
+     [
+      "2026-11-30",
+      1665.49
+     ],
+     [
+      "2026-12-01",
+      1663.52
+     ],
+     [
+      "2026-12-02",
+      1647.16
+     ],
+     [
+      "2026-12-03",
+      1614.46
+     ],
+     [
+      "2026-12-04",
+      1414.43
+     ],
+     [
+      "2026-12-05",
+      1329.78
+     ],
+     [
+      "2026-12-06",
+      1431.96
+     ],
+     [
+      "2026-12-07",
+      1442.96
+     ],
+     [
+      "2026-12-08",
+      1429.18
+     ],
+     [
+      "2026-12-09",
+      1510.15
+     ],
+     [
+      "2026-12-10",
+      1449.36
+     ],
+     [
+      "2026-12-11",
+      1449.66
+     ],
+     [
+      "2026-12-12",
+      1458.35
+     ],
+     [
+      "2026-12-13",
+      1469.86
+     ],
+     [
+      "2026-12-14",
+      1384.6
+     ],
+     [
+      "2026-12-15",
+      1381.24
+     ],
+     [
+      "2026-12-16",
+      1360.46
+     ],
+     [
+      "2026-12-17",
+      1437.69
+     ],
+     [
+      "2026-12-18",
+      1515.79
+     ],
+     [
+      "2026-12-19",
+      1564.01
+     ],
+     [
+      "2026-12-20",
+      1541.58
+     ],
+     [
+      "2026-12-21",
+      1487.46
+     ],
+     [
+      "2026-12-22",
+      1546.79
+     ]
+    ]
+   }
+  ]
+ }
+}

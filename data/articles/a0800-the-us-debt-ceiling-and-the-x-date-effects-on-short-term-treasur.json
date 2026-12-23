@@ -1,0 +1,1619 @@
+{
+ "slug": "a0800-the-us-debt-ceiling-and-the-x-date-effects-on-short-term-treasur",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T11:19:59+00:00",
+ "cat": "macro",
+ "level": "advanced",
+ "markets": [
+  "US10Y",
+  "DXY"
+ ],
+ "snapshot": [
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-21",
+   "close": 5.02,
+   "chg_1m": -0.02,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 106.16,
+   "chg_1d": -0.12,
+   "chg_1w": 0.23,
+   "chg_1m": 2.18,
+   "chg_1y": 7.85,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3
+    ],
+    [
+     5
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     7
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [
+     8
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     11
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     9
+    ],
+    [
+     8
+    ]
+   ],
+   [
+    [
+     3,
+     4
+    ],
+    [
+     5
+    ],
+    [
+     4,
+     5,
+     6
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     9,
+     10
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "warn",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    3
+   ],
+   [
+    6
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    9
+   ],
+   [
+    10
+   ]
+  ],
+  "mistakes": [
+   [
+    7
+   ],
+   [
+    6
+   ],
+   [
+    8
+   ],
+   [
+    9,
+    10
+   ]
+  ],
+  "terms": [
+   [
+    9
+   ],
+   [
+    7
+   ],
+   [
+    10
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "4.34 - 4.25",
+      "result": "0.09",
+      "given": {}
+     },
+     {
+      "expr": "4.34 - 4.30",
+      "result": "0.04",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "585 ÷ 703",
+      "result": "0.832",
+      "given": {}
+     },
+     {
+      "expr": "0.832 × 100",
+      "result": "83.2",
+      "given": {}
+     },
+     {
+      "expr": "7.61 ÷ (23.4 ÷ 100)",
+      "result": "32.52",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "13 × 7",
+      "result": "91",
+      "given": {}
+     },
+     {
+      "expr": "1000000 × (1 - 4.30 ÷ 100 × 91 ÷ 360)",
+      "result": "989130.56",
+      "given": {
+       "اسمی فرضی (دلار)": 1000000,
+       "مبنای روزشمار": 360
+      }
+     },
+     {
+      "expr": "4.30 + 8 ÷ 100",
+      "result": "4.38",
+      "given": {}
+     },
+     {
+      "expr": "1000000 × (1 - 4.38 ÷ 100 × 91 ÷ 360)",
+      "result": "988928.33",
+      "given": {}
+     },
+     {
+      "expr": "989130.56 - 988928.33",
+      "result": "202.23",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "166 ÷ 100 ÷ (100 - 40) × 100",
+      "result": "2.767",
+      "given": {
+       "نرخ بازیافت فرضی (درصد)": 40
+      }
+     },
+     {
+      "expr": "2.767 × 2 ÷ 3",
+      "result": "1.845",
+      "given": {}
+     },
+     {
+      "expr": "10000000 × 166 ÷ 10000",
+      "result": "166000",
+      "given": {
+       "اسمی فرضی (دلار)": 10000000,
+       "واحد پایه در هر واحد": 10000
+      }
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "سقف بدهی آمریکا و تاریخ X: اثر بر اسناد خزانه کوتاه‌مدت و CDS حاکمیتی",
+   "dek": "درک کنید که چرا با نزدیک شدن سقف بدهی آمریکا به مرحلهٔ الزام‌آور، بازدهٔ اوراق خزانهٔ کوتاه‌مدتی که نزدیک «تاریخ X» سررسید می‌شوند و قیمت CDS حاکمیتی آمریکا جدا از بقیهٔ منحنی حرکت می‌کنند، و این اثر را چگونه با دادهٔ امروز کمّی کنیم.",
+   "sections": [
+    {
+     "h": "بستر موضوع: سقف بدهی که در فوریه الزام‌آور می‌شود",
+     "t": [
+      "گزارش رویترز در 18 دسامبر 2026 می‌گوید سقف بدهی آمریکا احتمالاً در فوریه الزام‌آور می‌شود. در همان گزارش آمده است که نرخ ریپو برای گذر سال حدود 4.34 درصد قیمت‌گذاری شده، یعنی 9 واحد پایه بالاتر از دامنهٔ هدف 4.0 تا 4.25 درصدی فدرال رزرو، و بانک‌ها در چند جلسه نزدیک به 99 میلیارد دلار از تسهیلات ریپوی دائمی (SRP) گرفته‌اند.",
+      "هم‌زمان عرضهٔ اسناد خزانه (T-bill) بسیار سنگین است: در هفتهٔ منتهی به 13 دسامبر، 703 میلیارد دلار اوراق خزانه فروخته شد که 585 میلیارد دلار آن اسناد کوتاه‌مدت بود؛ موجودی اسناد خزانه به 7.61 تریلیون دلار و سهم آن از کل اوراق قابل معامله به 23.4 درصد رسید.",
+      "در سر بلند منحنی نیز بازده 10 ساله طبق دادهٔ سایت روی 5.02 درصد بسته شده و شاخص دلار 106.16 واحد است. پرسش این مقاله این است که وقتی سقف بدهی نزدیک می‌شود، فشار ابتدا در کدام بخش منحنی و در کدام ابزار دیده می‌شود."
+     ]
+    },
+    {
+     "h": "مفهوم: تاریخ X، اسناد در معرض تأخیر و قرارداد CDS حاکمیتی",
+     "t": [
+      "تاریخ X (X-date) روزی است که خزانه‌داری پس از رسیدن به سقف و مصرف «اقدامات فوق‌العاده»، دیگر راهی برای تأمین مالی خود ندارد. در بحران 2023 این تاریخ ممکن بود 1 ژوئن باشد.",
+      "از آنجا که خطر عملی، تأخیر در پرداخت اصل یا کوپن است و نه نکول به معنای حذف بدهی، بازار ریسک را روی اسنادی متمرکز می‌کند که درست پس از تاریخ X سررسید می‌شوند. اوراق خزانه در حالت عادی به دلیل امنیت و نقدشوندگی «صرف پول» (money premium) دارند و کاهش امنیت ادراک‌شده این صرف را فرسایش می‌دهد.",
+      "قرارداد سوآپ نکول اعتباری حاکمیتی (Sovereign CDS) بیمهٔ خریدار در برابر رویداد اعتباری دولت است. چون فروشندهٔ بیمه در صورت نکول آمریکا خود نیز آسیب جدی می‌بیند، این بازار کم‌عمق است و قیمت آن بیشتر بیانگر صرف ریسک و تقاضای پوشش است تا احتمال واقعی نکول."
+     ]
+    },
+    {
+     "h": "تحقیقات تجربی: آنچه بن‌بست‌های 2011، 2013 و 2023 نشان دادند",
+     "t": [
+      "Cashin و همکاران (2017) با بررسی بن‌بست‌های 2011 و 2013 نشان دادند بازده همهٔ اوراق خزانه 4 تا 8 واحد پایه بالا رفت، در حالی که بازده اضافی اسنادی که در معرض تأخیر پرداخت اصل بودند در 2013 به‌طور معناداری بزرگ‌تر بود.",
+      "Cassidy (2025) نشان می‌دهد در دوره‌های سقف بدهی خزانه‌داری اجازه می‌دهد اسناد بیشتری از مقدار انتشار سررسید شوند؛ این نوسان عرضه در سال‌های اخیر از 1 درصد تولید ناخالص داخلی بیشتر بوده و صرف راحتی (convenience premium) و قیمت اعتبار شرکتی را مخدوش کرده است.",
+      "در 2023 قیمت CDS یک‌سالهٔ آمریکا به 166 واحد پایه رسید و از سطوح 2011 و 2013 فراتر رفت؛ CDS پنج‌ساله حدود 100 واحد پایه پایین‌تر بود و حجم خالص قراردادها فقط 5.5 میلیارد دلار بود. Longstaff و همکاران (2011) نیز نشان دادند یک مؤلفهٔ اصلی 64 درصد تغییرات اسپرد CDS حاکمیتی را توضیح می‌دهد و به‌طور میانگین حدود یک‌سوم اسپرد، صرف ریسک است.",
+      "پژوهشی در Journal of Finance (2021) نشان داد صرف راحتی دارایی امن آمریکا را می‌توان از پایهٔ خزانه (Treasury basis) استخراج کرد و گشاد شدن آن با تقویت فوری دلار همراه است؛ بنابراین فشار سقف بدهی می‌تواند از مسیر صرف راحتی به بازار ارز هم برسد."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: سه لایه برای پایش ریسک تاریخ X",
+     "t": [
+      "لایهٔ اول، منحنی اسناد: بازده اسنادی که پیش و پس از تاریخ X تخمینی سررسید می‌شوند مقایسه شود. «پیچ» (kink) در منحنی نزدیک این تاریخ، نشانهٔ قیمت‌گذاری ریسک تأخیر است، نه انتظار تغییر نرخ بهره.",
+      "لایهٔ دوم، عرضه و نقدینگی: در دورهٔ سقف، خالص عرضهٔ اسناد کم می‌شود و صرف راحتی تغییر می‌کند؛ پس اختلاف بازده اسناد با نرخ ریپو و تقاضای تسهیلات SRP را باید کنار هم دید.",
+      "لایهٔ سوم، CDS: اسپرد CDS یک‌ساله در کنار پنج‌ساله پایش شود. وارونگی (یک‌ساله بالاتر از پنج‌ساله) یعنی بازار ریسک را کوتاه‌مدت و رویدادمحور می‌بیند.",
+      "پس از حل بن‌بست معمولاً خزانه‌داری با انتشار سنگین اسناد، حساب نقد خود را بازسازی می‌کند و این خود فشار تازه‌ای بر نقدینگی کوتاه‌مدت است."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: هزینهٔ صرف تاریخ X و احتمال ضمنی CDS",
+     "t": [
+      "گام 1، شکاف ریپو و اسناد: ریپوی گذر سال 4.34 درصد و سقف دامنهٔ هدف 4.25 درصد است؛ اختلاف 0.09 واحد درصد یا 9 واحد پایه است. نرخ تنزیلی اسناد سه‌ماهه در 18 دسامبر 4.30 درصد بود، یعنی 0.04 واحد درصد زیر ریپو.",
+      "گام 2، ترکیب عرضه: سهم اسناد کوتاه‌مدت از فروش هفتگی 585 تقسیم بر 703، حدود 0.832 یا 83.2 درصد است. اگر 7.61 تریلیون دلار اسناد 23.4 درصد کل باشد، کل اوراق قابل معامله حدود 32.52 تریلیون دلار است.",
+      "گام 3، هزینهٔ صرف تاریخ X روی یک سند 13 هفته‌ای (91 روزه) با اسمی فرضی 1000000 دلار و قرارداد 360 روزه: قیمت با نرخ تنزیل 4.30 درصد حدود 989130.56 دلار است. اگر سندی که بعد از تاریخ X سررسید می‌شود 8 واحد پایه بیشتر بدهد (سقف دامنهٔ 2011 و 2013)، نرخ 4.38 درصد و قیمت 988928.33 دلار می‌شود؛ تفاوت 202.23 دلار روی هر میلیون.",
+      "گام 4، احتمال ضمنی از CDS: با اسپرد 166 واحد پایه و نرخ بازیافت فرضی 40 درصد، شدت نکول خنثی‌به‌ریسک تقریباً 166 تقسیم بر (100 منهای 40) یعنی 2.767 درصد در سال است. اگر حدود یک‌سوم اسپرد صرف ریسک باشد، مؤلفهٔ ریسک نکول حدود 1.845 درصد می‌ماند. هزینهٔ سالانهٔ پوشش برای اسمی فرضی 10000000 دلار، 166000 دلار است.",
+      "تفسیر: اختلاف چندصد دلاری روی هر میلیون کوچک به نظر می‌رسد، اما برای صندوق‌های بازار پول که نمی‌توانند سند در معرض تأخیر نگه دارند، همین پیچ منحنی دلیل فروش اجباری و جابه‌جایی به سررسیدهای امن‌تر است."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "تاریخ X یک عدد قطعی نیست؛ به دریافت‌های مالیاتی و مخارج روزانه بستگی دارد و برآوردهای آن با هر گزارش خزانه‌داری جابه‌جا می‌شود. سقف بدهی فعلاً فقط «احتمالاً در فوریه» الزام‌آور توصیف شده است.",
+      "بازار CDS آمریکا کم‌عمق است و قیمت آن می‌تواند بیشتر از تقاضای پوشش و صرف ریسک اثر بپذیرد تا احتمال واقعی نکول؛ تبدیل مستقیم اسپرد به احتمال بدون در نظر گرفتن یک‌سوم صرف ریسک، برآورد را بزرگ‌نمایی می‌کند. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "تاریخ X تخمینی را از آخرین برآوردهای رسمی و گزارش‌های معتبر به‌روز کنید.",
+    "بازده اسناد پیش و پس از تاریخ X را مقایسه و پیچ منحنی را اندازه بگیرید.",
+    "اختلاف بازده اسناد با نرخ ریپو و استفاده از تسهیلات SRP را هم‌زمان پایش کنید.",
+    "CDS یک‌ساله و پنج‌ساله را کنار هم ببینید و به وارونگی آن‌ها توجه کنید.",
+    "در تبدیل اسپرد CDS به احتمال، فرض نرخ بازیافت و سهم صرف ریسک را صریح بنویسید."
+   ],
+   "mistakes": [
+    "یکی دانستن ریسک تأخیر پرداخت با نکول دائمی و حذف اصل بدهی.",
+    "خواندن جهش بازده اسناد کوتاه‌مدت در دورهٔ سقف بدهی به‌عنوان انتظار افزایش نرخ بهره.",
+    "نادیده گرفتن انتشار سنگین اسناد پس از حل بن‌بست و اثر آن بر نقدینگی.",
+    "استفاده از CDS کم‌عمق آمریکا به‌عنوان سنجهٔ دقیق احتمال نکول."
+   ],
+   "terms": [
+    [
+     "X-date",
+     "روزی که خزانه‌داری پس از رسیدن به سقف بدهی و مصرف اقدامات فوق‌العاده دیگر نمی‌تواند همهٔ تعهدات را به‌موقع بپردازد."
+    ],
+    [
+     "Money Premium",
+     "بازده کمتری که سرمایه‌گذار به‌خاطر امنیت و نقدشوندگی اوراق خزانه می‌پذیرد و با کاهش امنیت ادراک‌شده فرسایش می‌یابد."
+    ],
+    [
+     "Sovereign CDS",
+     "قرارداد بیمهٔ اعتباری روی بدهی یک دولت که اسپرد آن ترکیبی از ریسک نکول و صرف ریسک است."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "US 10y yield — FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10",
+   "publisher": "fred.stlouisfed.org",
+   "date": "2026-12-21",
+   "excerpt": "US 10y yield (%), source FRED DGS10: daily close 5.02 on 2026-12-21; change over 1 month: -0.02%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.16 on 2026-12-21; change over 1 day: -0.12%; change over 1 week: 0.23%; change over 1 month: 2.18%; change over 1 year: 7.85%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "US funding markets face modest year-end stress, but debt ceiling risks loom (Reuters)",
+   "url": "https://www.kitco.com/news/off-the-wire/2026-12-18/us-funding-markets-face-modest-year-end-stress-debt-ceiling-risks-loom",
+   "publisher": "Reuters via Kitco",
+   "date": "2026-12-18",
+   "excerpt": "The market has priced repos at the turn of this year ... at around 4.34% on Wednesday, broker-dealer Curvature Securities said ... or 9 basis points above the Fed's target range of 4.0%-4.25%. ... expects the 'turn' to fall back toward 4.25% as the year comes to a close. ... US banks and other financial institutions borrowed nearly $99 billion from the SRP ... over three trading sessions from the end of November to the beginning of December ... The central bank announced plans last Friday to purchase $10 billion in Treasury securities ... between mid-December and mid-January ... The debt limit is likely to become binding in February",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "web",
+   "title": "3-Month Treasury Bill Secondary Market Rate, Discount Basis (DTB3)",
+   "url": "https://fred.stlouisfed.org/series/DTB3",
+   "publisher": "Federal Reserve Bank of St. Louis (FRED)",
+   "date": "2026-12-18",
+   "excerpt": "3-Month Treasury Bill Secondary Market Rate, Discount Basis (DTB3) ... Percent, Not Seasonally Adjusted ... 2026-12-18: 4.30 ... 2026-12-17: 4.29 ... 2026-12-16: 4.28",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "The Treasury Market Last Week: T-Bills, Notes, and Bonds",
+   "url": "https://wolfstreet.com/2026/12/13/the-treasury-market-last-week-t-bills-notes-and-bonds/",
+   "publisher": "Wolf Street",
+   "date": "2026-12-13",
+   "excerpt": "US Government sold $703 billion of Treasury securities during the week, spread over nine auctions ... [of which] $585 billion [were T-bills] ... 13-week, Dec-07, $102 billion, high rate 4.255% ... The total amount of T-bills outstanding at the end of November jumped to $7.61 trillion. ... The share of T-bills of total marketable Treasury securities jumped to 23.4% at the end of November ... the 10-year Treasury note sold at the auction on Wednesday at a yield of 4.977% ... The 30-year Treasury bond sold at the auction on Thursday at a yield of 5.30%",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "paper",
+   "title": "Take it to the Limit: The Debt Ceiling and Treasury Yields",
+   "url": "https://ideas.repec.org/p/fip/fedgfe/2017-52.html",
+   "publisher": "Board of Governors of the Federal Reserve System",
+   "date": "2017",
+   "excerpt": "We use the 2011 and 2013 U.S. debt limit impasses to examine the extent to which investors react to a heightened possibility of financial contagion. ... We then demonstrate empirically that yields on all Treasuries rose by 4 to 8 basis points during both impasses, while excess yields on bills at risk of delayed principal payments were significantly larger in 2013.",
+   "authors": "David B. Cashin, Erin E. Syron Ferris, Elizabeth C. Klee, Cailey Stevens",
+   "venue": "Finance and Economics Discussion Series 2017-052",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Treasury Safety, Liquidity, and Money Premium Dynamics: Evidence from Recent Debt Limit Impasses",
+   "url": "https://ideas.repec.org/p/fip/fedgfe/2020-08.html",
+   "publisher": "Board of Governors of the Federal Reserve System",
+   "date": "2020",
+   "excerpt": "Treasury securities normally possess unparalleled safety and liquidity and, consequently, carry a money premium. We use recent debt limit impasses, which temporarily increased the riskiness of Treasuries, to investigate the relationship between the money premium, safety, and liquidity. ... We first establish that a decline in the perceived safety of Treasuries erodes the money premium at all times. Meanwhile, changes in liquidity only affected the money premium during the impasses.",
+   "authors": "David B. Cashin, Erin E. Syron Ferris, Elizabeth C. Klee",
+   "venue": "Finance and Economics Discussion Series 2020-008",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "The Debt Ceiling's Disruptive Impact: Evidence from Many Markets",
+   "url": "https://www.chicagobooth.edu/research/fama-miller/finance-research/working-papers/2025/the-debt-ceilings-disruptive-impact",
+   "publisher": "University of Chicago Booth School of Business (Fama-Miller Working Paper)",
+   "date": "2025",
+   "excerpt": "During debt ceiling episodes, the Treasury allows more bills to mature than it issues. In recent years, this force has induced fluctuations in bill supply greater than one percent of GDP. We exploit this to construct an instrument for bill supply and show that the debt ceiling distorts convenience premia and the pricing of investment-grade corporate credit.",
+   "authors": "William Cassidy",
+   "venue": "Fama-Miller Working Paper",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "news",
+   "title": "US default insurance cost eclipses Brazil, Mexico as X-day nears",
+   "url": "https://www.bnnbloomberg.ca/us-default-insurance-cost-eclipses-brazil-mexico-as-x-day-nears-1.1918194",
+   "publisher": "BNN Bloomberg",
+   "date": "2023-05-10",
+   "excerpt": "US credit-default swaps are more expensive than contracts on the bonds of Greece, Mexico and Brazil ... These contracts against a default over the next year traded at 166 basis points Wednesday ... surpassing the levels during previous debt-ceiling standoffs in 2011 and 2013. ... Net notional volumes outstanding on US CDS are also now comparable with many larger emerging markets, at $5.5 billion ... still trade about 100 basis points below one-year tenors. ... the Treasury risks running out of room to stay under the debt ceiling as soon as June 1 ... the date when the government exhausts its options to fund itself, commonly referred to as X-day.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "How Sovereign Is Sovereign Credit Risk?",
+   "url": "https://dspace.mit.edu/handle/1721.1/65581",
+   "publisher": "American Economic Association",
+   "date": "2011",
+   "excerpt": "We study the nature of sovereign credit risk using an extensive set of sovereign CDS data. We find that the majority of sovereign credit risk can be linked to global factors. A single principal component accounts for 64 percent of the variation in sovereign credit spreads. ... We decompose credit spreads into their risk premium and default risk components. On average, the risk premium represents about a third of the credit spread.",
+   "authors": "Francis A. Longstaff, Jun Pan, Lasse H. Pedersen, Kenneth J. Singleton",
+   "venue": "American Economic Journal: Macroeconomics 3(2), 75-103",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Foreign Safe Asset Demand and the Dollar Exchange Rate",
+   "url": "https://econpapers.repec.org/RePEc:bla:jfinan:v:76:y:2021:i:3:p:1049-1089",
+   "publisher": "Journal of Finance",
+   "date": "2021-06-01",
+   "excerpt": "convenience yield that foreign investors derive from holding U.S. safe assets ... show that this convenience yield can be inferred from the Treasury basis ... a widening of the basis coincides with an immediate appreciation and a subsequent depreciation of the dollar.",
+   "authors": null,
+   "venue": "Journal of Finance 76(3)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  }
+ ],
+ "words": 1166,
+ "read_min": 6,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 800,
+ "queue_by": "editor",
+ "publish_at": "2027-02-26T20:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "US10Y",
+    "name": "US 10y yield",
+    "unit": "%",
+    "source": "FRED DGS10",
+    "url": "https://fred.stlouisfed.org/series/DGS10",
+    "pts": [
+     [
+      "2026-06-24",
+      4.402
+     ],
+     [
+      "2026-06-25",
+      4.392
+     ],
+     [
+      "2026-06-26",
+      4.372
+     ],
+     [
+      "2026-06-29",
+      4.374
+     ],
+     [
+      "2026-06-30",
+      4.418
+     ],
+     [
+      "2026-07-01",
+      4.475
+     ],
+     [
+      "2026-07-02",
+      4.485
+     ],
+     [
+      "2026-07-06",
+      4.479
+     ],
+     [
+      "2026-07-07",
+      4.529
+     ],
+     [
+      "2026-07-08",
+      4.569
+     ],
+     [
+      "2026-07-09",
+      4.539
+     ],
+     [
+      "2026-07-10",
+      4.569
+     ],
+     [
+      "2026-07-13",
+      4.609
+     ],
+     [
+      "2026-07-14",
+      4.585
+     ],
+     [
+      "2026-07-15",
+      4.545
+     ],
+     [
+      "2026-07-16",
+      4.569
+     ],
+     [
+      "2026-07-17",
+      4.541
+     ],
+     [
+      "2026-07-20",
+      4.598
+     ],
+     [
+      "2026-07-21",
+      4.628
+     ],
+     [
+      "2026-07-22",
+      4.657
+     ],
+     [
+      "2026-07-23",
+      4.703
+     ],
+     [
+      "2026-07-24",
+      4.679
+     ],
+     [
+      "2026-07-27",
+      4.641
+     ],
+     [
+      "2026-07-28",
+      4.604
+     ],
+     [
+      "2026-07-29",
+      4.622
+     ],
+     [
+      "2026-07-30",
+      4.663
+     ],
+     [
+      "2026-07-31",
+      4.745
+     ],
+     [
+      "2026-08-03",
+      4.686
+     ],
+     [
+      "2026-08-04",
+      4.627
+     ],
+     [
+      "2026-08-05",
+      4.617
+     ],
+     [
+      "2026-08-06",
+      4.67
+     ],
+     [
+      "2026-08-07",
+      4.66
+     ],
+     [
+      "2026-08-10",
+      4.699
+     ],
+     [
+      "2026-08-11",
+      4.684
+     ],
+     [
+      "2026-08-12",
+      4.682
+     ],
+     [
+      "2026-08-13",
+      4.641
+     ],
+     [
+      "2026-08-14",
+      4.696
+     ],
+     [
+      "2026-08-17",
+      4.724
+     ],
+     [
+      "2026-08-18",
+      4.706
+     ],
+     [
+      "2026-08-19",
+      4.653
+     ],
+     [
+      "2026-08-20",
+      4.696
+     ],
+     [
+      "2026-08-21",
+      4.738
+     ],
+     [
+      "2026-08-24",
+      4.704
+     ],
+     [
+      "2026-08-25",
+      4.639
+     ],
+     [
+      "2026-08-26",
+      4.664
+     ],
+     [
+      "2026-08-27",
+      4.672
+     ],
+     [
+      "2026-08-28",
+      4.72
+     ],
+     [
+      "2026-08-31",
+      4.758
+     ],
+     [
+      "2026-09-01",
+      4.796
+     ],
+     [
+      "2026-09-02",
+      4.796
+     ],
+     [
+      "2026-09-03",
+      4.762
+     ],
+     [
+      "2026-09-04",
+      4.784
+     ],
+     [
+      "2026-09-08",
+      4.806
+     ],
+     [
+      "2026-09-09",
+      4.837
+     ],
+     [
+      "2026-09-10",
+      4.944
+     ],
+     [
+      "2026-09-11",
+      4.975
+     ],
+     [
+      "2026-09-14",
+      4.961
+     ],
+     [
+      "2026-09-15",
+      4.996
+     ],
+     [
+      "2026-09-16",
+      5.006
+     ],
+     [
+      "2026-09-17",
+      4.947
+     ],
+     [
+      "2026-09-18",
+      4.998
+     ],
+     [
+      "2026-09-21",
+      4.963
+     ],
+     [
+      "2026-09-22",
+      4.968
+     ],
+     [
+      "2026-09-23",
+      5.114
+     ],
+     [
+      "2026-09-24",
+      5.162
+     ],
+     [
+      "2026-09-25",
+      5.184
+     ],
+     [
+      "2026-09-28",
+      5.24
+     ],
+     [
+      "2026-09-29",
+      5.255
+     ],
+     [
+      "2026-09-30",
+      5.293
+     ],
+     [
+      "2026-10-01",
+      5.237
+     ],
+     [
+      "2026-10-02",
+      5.277
+     ],
+     [
+      "2026-10-05",
+      5.311
+     ],
+     [
+      "2026-10-06",
+      5.269
+     ],
+     [
+      "2026-10-07",
+      5.277
+     ],
+     [
+      "2026-10-08",
+      5.231
+     ],
+     [
+      "2026-10-09",
+      5.244
+     ],
+     [
+      "2026-10-12",
+      5.24
+     ],
+     [
+      "2026-10-13",
+      5.217
+     ],
+     [
+      "2026-10-14",
+      5.19
+     ],
+     [
+      "2026-10-15",
+      5.089
+     ],
+     [
+      "2026-10-16",
+      5.098
+     ],
+     [
+      "2026-10-19",
+      5.136
+     ],
+     [
+      "2026-10-20",
+      5.117
+     ],
+     [
+      "2026-10-21",
+      5.146
+     ],
+     [
+      "2026-10-22",
+      4.953
+     ],
+     [
+      "2026-10-23",
+      4.988
+     ],
+     [
+      "2026-10-26",
+      4.986
+     ],
+     [
+      "2026-10-27",
+      4.993
+     ],
+     [
+      "2026-10-28",
+      5.045
+     ],
+     [
+      "2026-10-29",
+      4.989
+     ],
+     [
+      "2026-10-30",
+      4.929
+     ],
+     [
+      "2026-11-02",
+      4.894
+     ],
+     [
+      "2026-11-03",
+      4.952
+     ],
+     [
+      "2026-11-04",
+      4.894
+     ],
+     [
+      "2026-11-05",
+      4.837
+     ],
+     [
+      "2026-11-06",
+      4.859
+     ],
+     [
+      "2026-11-09",
+      4.864
+     ],
+     [
+      "2026-11-10",
+      4.983
+     ],
+     [
+      "2026-11-11",
+      4.998
+     ],
+     [
+      "2026-11-12",
+      5.103
+     ],
+     [
+      "2026-11-13",
+      5.154
+     ],
+     [
+      "2026-11-16",
+      5.121
+     ],
+     [
+      "2026-11-17",
+      5.103
+     ],
+     [
+      "2026-11-18",
+      5.066
+     ],
+     [
+      "2026-11-19",
+      5.052
+     ],
+     [
+      "2026-11-20",
+      4.912
+     ],
+     [
+      "2026-11-23",
+      4.918
+     ],
+     [
+      "2026-11-24",
+      4.904
+     ],
+     [
+      "2026-11-25",
+      4.848
+     ],
+     [
+      "2026-11-27",
+      4.936
+     ],
+     [
+      "2026-11-30",
+      4.923
+     ],
+     [
+      "2026-12-01",
+      5.054
+     ],
+     [
+      "2026-12-02",
+      5.076
+     ],
+     [
+      "2026-12-03",
+      5.076
+     ],
+     [
+      "2026-12-04",
+      5.022
+     ],
+     [
+      "2026-12-07",
+      5.004
+     ],
+     [
+      "2026-12-08",
+      5.004
+     ],
+     [
+      "2026-12-09",
+      4.937
+     ],
+     [
+      "2026-12-10",
+      4.929
+     ],
+     [
+      "2026-12-11",
+      4.883
+     ],
+     [
+      "2026-12-14",
+      4.859
+     ],
+     [
+      "2026-12-15",
+      4.839
+     ],
+     [
+      "2026-12-16",
+      4.895
+     ],
+     [
+      "2026-12-17",
+      4.971
+     ],
+     [
+      "2026-12-18",
+      4.979
+     ],
+     [
+      "2026-12-21",
+      5.01
+     ]
+    ]
+   },
+   {
+    "id": "DXY",
+    "name": "US dollar index",
+    "unit": "pts",
+    "source": "US dollar index (ICE) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+    "pts": [
+     [
+      "2026-06-23",
+      101.61
+     ],
+     [
+      "2026-06-24",
+      101.43
+     ],
+     [
+      "2026-06-25",
+      101.36
+     ],
+     [
+      "2026-06-28",
+      101.11
+     ],
+     [
+      "2026-06-29",
+      101.19
+     ],
+     [
+      "2026-06-30",
+      101.39
+     ],
+     [
+      "2026-07-01",
+      100.86
+     ],
+     [
+      "2026-07-05",
+      100.85
+     ],
+     [
+      "2026-07-06",
+      101.14
+     ],
+     [
+      "2026-07-07",
+      101.05
+     ],
+     [
+      "2026-07-08",
+      100.94
+     ],
+     [
+      "2026-07-09",
+      100.97
+     ],
+     [
+      "2026-07-12",
+      101.28
+     ],
+     [
+      "2026-07-13",
+      100.94
+     ],
+     [
+      "2026-07-14",
+      100.5
+     ],
+     [
+      "2026-07-15",
+      100.73
+     ],
+     [
+      "2026-07-16",
+      100.75
+     ],
+     [
+      "2026-07-19",
+      100.99
+     ],
+     [
+      "2026-07-20",
+      101.18
+     ],
+     [
+      "2026-07-21",
+      101.14
+     ],
+     [
+      "2026-07-22",
+      101.43
+     ],
+     [
+      "2026-07-23",
+      101.47
+     ],
+     [
+      "2026-07-26",
+      101.51
+     ],
+     [
+      "2026-07-27",
+      101.38
+     ],
+     [
+      "2026-07-28",
+      100.8
+     ],
+     [
+      "2026-07-29",
+      100.01
+     ],
+     [
+      "2026-07-30",
+      99.8
+     ],
+     [
+      "2026-08-02",
+      99.96
+     ],
+     [
+      "2026-08-03",
+      99.89
+     ],
+     [
+      "2026-08-04",
+      99.69
+     ],
+     [
+      "2026-08-05",
+      99.97
+     ],
+     [
+      "2026-08-06",
+      99.6
+     ],
+     [
+      "2026-08-09",
+      99.81
+     ],
+     [
+      "2026-08-10",
+      99.82
+     ],
+     [
+      "2026-08-11",
+      100.01
+     ],
+     [
+      "2026-08-12",
+      99.96
+     ],
+     [
+      "2026-08-13",
+      99.67
+     ],
+     [
+      "2026-08-16",
+      99.64
+     ],
+     [
+      "2026-08-17",
+      99.65
+     ],
+     [
+      "2026-08-18",
+      98.83
+     ],
+     [
+      "2026-08-19",
+      98.9
+     ],
+     [
+      "2026-08-20",
+      98.8
+     ],
+     [
+      "2026-08-23",
+      99.0
+     ],
+     [
+      "2026-08-24",
+      98.92
+     ],
+     [
+      "2026-08-25",
+      99.17
+     ],
+     [
+      "2026-08-26",
+      99.16
+     ],
+     [
+      "2026-08-27",
+      99.7
+     ],
+     [
+      "2026-08-30",
+      99.43
+     ],
+     [
+      "2026-08-31",
+      99.67
+     ],
+     [
+      "2026-09-01",
+      99.56
+     ],
+     [
+      "2026-09-02",
+      99.0
+     ],
+     [
+      "2026-09-03",
+      99.16
+     ],
+     [
+      "2026-09-07",
+      98.84
+     ],
+     [
+      "2026-09-08",
+      98.77
+     ],
+     [
+      "2026-09-09",
+      99.09
+     ],
+     [
+      "2026-09-10",
+      99.12
+     ],
+     [
+      "2026-09-13",
+      99.46
+     ],
+     [
+      "2026-09-14",
+      99.65
+     ],
+     [
+      "2026-09-15",
+      100.31
+     ],
+     [
+      "2026-09-16",
+      100.22
+     ],
+     [
+      "2026-09-17",
+      100.22
+     ],
+     [
+      "2026-09-20",
+      100.43
+     ],
+     [
+      "2026-09-21",
+      100.6
+     ],
+     [
+      "2026-09-22",
+      101.1
+     ],
+     [
+      "2026-09-23",
+      101.29
+     ],
+     [
+      "2026-09-24",
+      100.97
+     ],
+     [
+      "2026-09-27",
+      101.2
+     ],
+     [
+      "2026-09-28",
+      101.37
+     ],
+     [
+      "2026-09-29",
+      101.45
+     ],
+     [
+      "2026-09-30",
+      102.1
+     ],
+     [
+      "2026-10-01",
+      101.93
+     ],
+     [
+      "2026-10-04",
+      102.17
+     ],
+     [
+      "2026-10-05",
+      101.83
+     ],
+     [
+      "2026-10-06",
+      102.24
+     ],
+     [
+      "2026-10-07",
+      102.14
+     ],
+     [
+      "2026-10-08",
+      102.21
+     ],
+     [
+      "2026-10-11",
+      102.58
+     ],
+     [
+      "2026-10-12",
+      102.18
+     ],
+     [
+      "2026-10-13",
+      102.55
+     ],
+     [
+      "2026-10-14",
+      102.0
+     ],
+     [
+      "2026-10-15",
+      101.84
+     ],
+     [
+      "2026-10-18",
+      101.98
+     ],
+     [
+      "2026-10-19",
+      101.73
+     ],
+     [
+      "2026-10-20",
+      101.78
+     ],
+     [
+      "2026-10-21",
+      101.61
+     ],
+     [
+      "2026-10-22",
+      101.81
+     ],
+     [
+      "2026-10-25",
+      101.96
+     ],
+     [
+      "2026-10-26",
+      102.32
+     ],
+     [
+      "2026-10-27",
+      102.19
+     ],
+     [
+      "2026-10-28",
+      102.04
+     ],
+     [
+      "2026-10-29",
+      101.88
+     ],
+     [
+      "2026-11-02",
+      101.75
+     ],
+     [
+      "2026-11-03",
+      101.87
+     ],
+     [
+      "2026-11-04",
+      101.51
+     ],
+     [
+      "2026-11-05",
+      101.55
+     ],
+     [
+      "2026-11-06",
+      102.3
+     ],
+     [
+      "2026-11-09",
+      101.65
+     ],
+     [
+      "2026-11-10",
+      102.23
+     ],
+     [
+      "2026-11-11",
+      102.91
+     ],
+     [
+      "2026-11-12",
+      103.17
+     ],
+     [
+      "2026-11-13",
+      103.41
+     ],
+     [
+      "2026-11-16",
+      103.55
+     ],
+     [
+      "2026-11-17",
+      103.49
+     ],
+     [
+      "2026-11-18",
+      103.86
+     ],
+     [
+      "2026-11-19",
+      103.9
+     ],
+     [
+      "2026-11-20",
+      103.81
+     ],
+     [
+      "2026-11-23",
+      104.32
+     ],
+     [
+      "2026-11-24",
+      103.81
+     ],
+     [
+      "2026-11-25",
+      103.67
+     ],
+     [
+      "2026-11-27",
+      104.01
+     ],
+     [
+      "2026-11-30",
+      104.39
+     ],
+     [
+      "2026-12-01",
+      104.72
+     ],
+     [
+      "2026-12-02",
+      104.84
+     ],
+     [
+      "2026-12-03",
+      105.04
+     ],
+     [
+      "2026-12-04",
+      104.9
+     ],
+     [
+      "2026-12-07",
+      104.64
+     ],
+     [
+      "2026-12-08",
+      104.74
+     ],
+     [
+      "2026-12-09",
+      104.65
+     ],
+     [
+      "2026-12-10",
+      105.67
+     ],
+     [
+      "2026-12-11",
+      105.51
+     ],
+     [
+      "2026-12-14",
+      105.92
+     ],
+     [
+      "2026-12-15",
+      105.72
+     ],
+     [
+      "2026-12-16",
+      106.62
+     ],
+     [
+      "2026-12-17",
+      106.05
+     ],
+     [
+      "2026-12-18",
+      106.29
+     ],
+     [
+      "2026-12-21",
+      106.16
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,1663 @@
+{
+ "slug": "a0224-modeling-liquidity-gap-risk-in-thin-commodity-futures",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T11:18:36+00:00",
+ "cat": "commodities",
+ "level": "advanced",
+ "markets": [
+  "NATGAS",
+  "PLAT"
+ ],
+ "snapshot": [
+  {
+   "id": "NATGAS",
+   "name": "Natural gas",
+   "group": "commodity",
+   "unit": "USD/MMBtu",
+   "date": "2026-12-22",
+   "close": 3.579,
+   "chg_1d": 2.29,
+   "chg_1w": -7.09,
+   "chg_1m": 4.93,
+   "chg_1y": -10.17,
+   "source": "Natural gas · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NG%3DF/"
+  },
+  {
+   "id": "PLAT",
+   "name": "Platinum",
+   "group": "commodity",
+   "unit": "USD/oz",
+   "date": "2026-12-22",
+   "close": 1304.0,
+   "chg_1d": -0.93,
+   "chg_1w": -0.12,
+   "chg_1m": 1.13,
+   "chg_1y": -35.23,
+   "source": "Platinum · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/PL%3DF/"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3,
+     4
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   [
+    [
+     8
+    ],
+    [
+     9,
+     6
+    ],
+    [
+     7
+    ]
+   ],
+   [
+    [
+     9
+    ],
+    [
+     10
+    ],
+    [
+     11
+    ],
+    [
+     12
+    ],
+    [
+     13
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     6
+    ],
+    [
+     3
+    ]
+   ],
+   [
+    [
+     3,
+     7
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     3
+    ],
+    [
+     1,
+     7,
+     3
+    ],
+    [
+     9
+    ]
+   ],
+   [
+    [
+     8,
+     12
+    ],
+    [
+     10
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "warn"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li",
+    "li"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    3
+   ],
+   [],
+   [
+    7
+   ],
+   [
+    9
+   ],
+   [
+    6,
+    3
+   ]
+  ],
+  "mistakes": [
+   [
+    8
+   ],
+   [
+    3
+   ],
+   [
+    9
+   ],
+   [
+    10
+   ]
+  ],
+  "terms": [
+   [
+    8
+   ],
+   [
+    9
+   ],
+   [
+    10
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "3.897 - 3.607",
+      "result": "0.29",
+      "given": {}
+     },
+     {
+      "expr": "0.29 × 10000",
+      "result": "2900",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "(3.897 - 3.80) × 10000",
+      "result": "970",
+      "given": {
+       "hypothetical stop price (USD/MMBtu)": 3.8
+      }
+     },
+     {
+      "expr": "2900 ÷ 970",
+      "result": "2.99",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "50000 × 1 ÷ 100",
+      "result": "500",
+      "given": {
+       "hypothetical account (USD)": 50000
+      }
+     },
+     {
+      "expr": "500 ÷ 1.5 × 100",
+      "result": "33333.33",
+      "given": {
+       "hypothetical stop distance (%)": 1.5
+      }
+     },
+     {
+      "expr": "33333.33 × 7.44 ÷ 100",
+      "result": "2480",
+      "given": {}
+     },
+     {
+      "expr": "2480 ÷ 50000 × 100",
+      "result": "4.96",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "50000 × 2 ÷ 100",
+      "result": "1000",
+      "given": {
+       "hypothetical account (USD)": 50000
+      }
+     },
+     {
+      "expr": "1000 ÷ 7.44 × 100",
+      "result": "13440.86",
+      "given": {}
+     },
+     {
+      "expr": "3.579 × 10000",
+      "result": "35790",
+      "given": {}
+     },
+     {
+      "expr": "35790 ÷ 13440.86",
+      "result": "2.66",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "2 ÷ 400",
+      "result": "0.005",
+      "given": {
+       "hypothetical front-month dollar volume (USD m)": 400
+      }
+     },
+     {
+      "expr": "2 ÷ 5",
+      "result": "0.4",
+      "given": {
+       "hypothetical deferred dollar volume (USD m)": 5
+      }
+     },
+     {
+      "expr": "0.4 ÷ 0.005",
+      "result": "80",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "مدل‌سازی ریسک شکاف نقدینگی در قراردادهای آتی کم‌عمق کالا",
+   "dek": "آموزش کمی‌سازی ریسک شکاف نقدینگی (Liquidity Gap Risk) در قراردادهای آتی کالایی کم‌عمق: بیاموزید که چرا حد ضرر در بازار کم‌عمق سقف زیان نیست و چگونه اندازهٔ موقعیت را با سناریوی شکاف، نسبت عدم نقدشوندگی Amihud و داده‌های گاز طبیعی و پلاتین این هفته تنظیم کنید.",
+   "sections": [
+    {
+     "h": "بستر موضوع: افت 7.44 درصدی گاز در یک جلسه و دفترهای سفارش نازک پایان سال",
+     "t": [
+      "قرارداد آتی ژانویهٔ 2027 گاز طبیعی هنری هاب در 17 دسامبر با افت 29.00 سنتی، یعنی 7.44 درصد، از تسویهٔ 3.897 دلار در 16 دسامبر به 3.607 دلار بر میلیون بی‌تی‌یو رسید. محرک این حرکت گزارش ذخایر بود: کل گاز کاری به 3,756 میلیارد فوت مکعب رسید و بالای دامنهٔ تاریخی پنج‌ساله قرار گرفت. پیش از آن، در 10 دسامبر که قیمت به بالاترین سطح یازده‌ماهه یعنی 3.97 دلار رسیده بود، استریپ قراردادهای آتی 0.90 دلار زیر ماه نزدیک تسویه شد؛ بزرگ‌ترین تخفیف از 28 ژانویهٔ 2026. این فاصله نشان می‌دهد ماه‌های مختلف یک کالا می‌توانند رفتار بسیار متفاوتی داشته باشند.",
+      "داده‌های سایت قیمت گاز را در 22 دسامبر 3.579 دلار، با تغییر یک‌روزهٔ 2.29 درصد و تغییر یک‌هفته‌ای -7.09 درصد ثبت کرده است. پلاتین، نمونهٔ دیگری از قراردادهای کم‌عمق‌تر، در همان روز 1304.0 دلار بر اونس بسته شد و تغییر یک‌ساله‌اش -35.23 درصد است.",
+      "هم‌زمان فصل تعطیلات عمق بازارها را کاهش داده است. یادداشت گلدمن ساکس عمق بهترین سطح دفتر سفارش (Top-of-Book) قرارداد E-mini شاخص S&P 500 را 1.5 میلیون دلار برآورد کرد؛ میانگین بلندمدت این معیار بین 13 تا 18 میلیون دلار است و سطح 7 میلیون دلار مرز تنش به شمار می‌رود. در این شرایط سفارش‌های نسبتاً کوچک قیمت را 0.4 تا 0.6 درصد جابه‌جا کرده‌اند. وقتی عمیق‌ترین قرارداد آتی سهام چنین رقیق می‌شود، قراردادهای کالایی که در حالت عادی هم عمق کمتری دارند در برابر همین پدیده حساس‌ترند."
+     ]
+    },
+    {
+     "h": "مفهوم: فاصلهٔ قیمت حد ضرر تا قیمت اجرا",
+     "t": [
+      "ریسک شکاف نقدینگی یعنی قیمت از یک سطح به سطح دیگر برسد، بی‌آنکه در فاصلهٔ میان آن‌ها حجم کافی برای اجرای سفارش وجود داشته باشد. سفارش حد ضرر (Stop Order) پس از فعال شدن به سفارش بازار تبدیل می‌شود و به تصریح کمیسیون بورس آمریکا، قیمت اجرای آن می‌تواند به‌طور چشمگیری از قیمت حد ضرر فاصله بگیرد؛ سفارش حد ضرر-محدود هم ممکن است اصلاً اجرا نشود. پس حد ضرر سقف زیان را تضمین نمی‌کند.",
+      "قرارداد کم‌عمق دو ویژگی دارد: حجم کم در هر سطح قیمت و ناپیوستگی جریان سفارش. Amihud معیار عدم نقدشوندگی (Illiquidity) را میانگین نسبت قدرمطلق بازده روزانه به حجم دلاری معاملات تعریف کرد؛ هرچه این نسبت بزرگ‌تر باشد، هر دلار معامله قیمت را بیشتر جابه‌جا می‌کند. در دوره‌های کم‌حجم نیز اسپرد خرید و فروش بازتر و لغزش (Slippage) سفارش‌های بازار بیشتر می‌شود.",
+      "در بازار کالا اندازهٔ قرارداد ثابت است: هر قرارداد آتی هنری هاب معادل 10,000 میلیون بی‌تی‌یو گاز است. بنابراین هر شکاف قیمتی، مستقیم و بدون تعدیل، در این ضریب ضرب می‌شود و تعداد قرارداد را نمی‌توان به‌دلخواه خرد کرد."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: چرا نقدینگی درست در لحظهٔ نیاز ناپدید می‌شود",
+     "t": [
+      "Amihud در Journal of Financial Markets (2002) نشان داد عدم نقدشوندگی مورد انتظار بازار اثر مثبت بر بازده مازاد دارد، اما بازده با عدم نقدشوندگی غیرمنتظرهٔ هم‌زمان رابطهٔ منفی دارد؛ یعنی جهش ناگهانی کم‌عمقی با افت هم‌زمان قیمت همراه است.",
+      "Brunnermeier و Pedersen در Review of Financial Studies (2009) نشان دادند وجه تضمین‌ها (Margins) بی‌ثبات‌کننده‌اند و نقدشوندگی بازار و نقدینگی تأمین مالی یکدیگر را تقویت می‌کنند. حاصل، مارپیچ نقدینگی است که توضیح می‌دهد چرا نقدشوندگی بازار می‌تواند ناگهان خشک شود.",
+      "Nagel در Review of Financial Studies (2012) نشان داد بازده تأمین نقدینگی با شاخص VIX قابل پیش‌بینی است و در دوره‌های آشفتگی جهش می‌کند؛ از نگاه او، عقب‌نشینی تأمین‌کنندگان نقدینگی که از نظر مالی محدودند، محرک اصلی تبخیر نقدینگی است.",
+      "Osler در مطالعهٔ بانک فدرال رزرو نیویورک (منتشرشده در Journal of International Money and Finance) نشان داد روند نرخ ارز در سطوحی که سفارش‌های حد ضرر انباشته شده‌اند به‌طور غیرعادی سریع می‌شود و این سفارش‌ها گاهی موجی فعال می‌شوند و آبشار قیمتی (Price Cascade) می‌سازند. در قرارداد کم‌عمق، همین آبشار با حجم کمتری آغاز می‌شود.",
+      "نمونهٔ حدی: در آوریل 2020 قرارداد WTI در شرایط نقدینگی پایین و ظرفیت ذخیره‌سازی محدود تا 40.32- دلار بر بشکه معامله شد؛ در آن زمان مخازن کاشینگ 76 درصد پر بود."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: اندازهٔ موقعیت بر پایهٔ شکاف، نه فاصلهٔ حد ضرر",
+     "t": [
+      "سناریوی شکاف را از تاریخچهٔ خود قرارداد بسازید: بزرگ‌ترین حرکت یک‌جلسه‌ای اخیر، مانند 7.44 درصد گاز در 17 دسامبر، حداقل فرض شکاف است، نه حداکثر آن.",
+      "دو زیان را جدا بسنجید: زیان برنامه‌ریزی‌شده با حد ضرر و زیان سناریوی شکاف؛ برای دومی سقف جداگانه‌ای به‌صورت درصدی از حساب تعیین کنید.",
+      "نسبت Amihud را برای ماه نزدیک و ماه‌های دورتر مقایسه کنید؛ قراردادی که نسبت بزرگ‌تری دارد، هزینهٔ خروج اضطراری بالاتری خواهد داشت.",
+      "در دوره‌های کم‌حجم، مانند تعطیلات پایان سال، اندازه را کوچک‌تر کنید؛ اسپرد بازتر و نوسان بیشتر یعنی همان تعداد قرارداد ریسک بیشتری دارد.",
+      "تقویم رویدادها را کنار سناریو بگذارید: گزارش هفتگی ذخایر همان رویدادی بود که حرکت 17 دسامبر را ساخت."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: از زیان برنامه‌ریزی‌شده تا زیان شکاف",
+     "t": [
+      "گام 1، اندازهٔ حرکت: 3.897 منهای 3.607 برابر 0.29 دلار است و با اندازهٔ قرارداد 10,000 میلیون بی‌تی‌یو، 2,900 دلار برای هر قرارداد می‌شود.",
+      "گام 2، حد ضرری که اجرا نشد: فرض کنید موقعیت خرید در 3.897 باز شده و حد ضرر در 3.80 (فرضی) قرار دارد. زیان برنامه‌ریزی‌شده 970 دلار است. اگر همین حرکت به‌صورت شکاف رخ دهد و سفارش در 3.607 اجرا شود، زیان واقعی 2,900 دلار، یعنی 2.99 برابر زیان برنامه‌ریزی‌شده خواهد بود.",
+      "گام 3، اندازه‌گذاری متعارف: حساب فرضی 50,000 دلاری با ریسک 1 درصد، 500 دلار ریسک مجاز دارد. با فاصلهٔ حد ضرر فرضی 1.5 درصد، ارزش اسمی مجاز 33,333.33 دلار است. اما اگر شکافی هم‌اندازهٔ 7.44 درصد رخ دهد، زیان 2,480 دلار، یعنی 4.96 درصد حساب می‌شود؛ تقریباً پنج برابر ریسک برنامه‌ریزی‌شده.",
+      "گام 4، اندازه‌گذاری با شکاف: اگر سقف زیان سناریوی شکاف 2 درصد حساب، یعنی 1,000 دلار، باشد، ارزش اسمی مجاز به 13,440.86 دلار کاهش می‌یابد. ارزش اسمی یک قرارداد استاندارد گاز در قیمت 3.579 دلار برابر 35,790 دلار است؛ یعنی 2.66 برابر این سقف. نتیجه: در این حساب فرضی، حتی یک قرارداد استاندارد از بودجهٔ شکاف بزرگ‌تر است.",
+      "گام 5، نسبت Amihud با ارقام فرضی: اگر قرارداد ماه نزدیک با بازده 2 درصد و حجم دلاری فرضی 400 میلیون دلار معامله شود، نسبت 0.005 درصد به‌ازای هر میلیون دلار است؛ قرارداد ماه دور با همان بازده و حجم فرضی 5 میلیون دلار، نسبت 0.4 دارد که 80 برابر است. یعنی خروج از قرارداد دور در روز پرتنش، به‌ازای هر دلار، چندده برابر قیمت را جابه‌جا می‌کند."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "حد ضرر در بازار کم‌عمق ابزار خروج است، نه بیمهٔ زیان. وقتی سفارش‌های حد ضرر در یک سطح انباشته شوند، فعال شدن موجی آن‌ها خود می‌تواند شکاف را بزرگ‌تر کند.",
+      "ارقام حساب، حد ضرر و حجم‌های این مثال فرضی‌اند و فقط روش را نشان می‌دهند. شکاف واقعی می‌تواند از بزرگ‌ترین حرکت اخیر هم بزرگ‌تر باشد و در شرایط مارپیچ نقدینگی، افزایش وجه تضمین هم‌زمان با زیان قیمتی رخ می‌دهد. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "برای هر قرارداد، بزرگ‌ترین حرکت یک‌جلسه‌ای اخیر را به‌عنوان حداقل سناریوی شکاف ثبت کنید.",
+    "زیان سناریوی شکاف را جدا از زیان حد ضرر محاسبه و برای آن سقف درصدی تعیین کنید.",
+    "ارزش اسمی یک قرارداد را پیش از ورود با بودجهٔ شکاف حساب مقایسه کنید.",
+    "نسبت Amihud ماه نزدیک و ماه‌های دور را پیش از انتخاب سررسید بسنجید.",
+    "در هفته‌های تعطیلات و روز انتشار گزارش ذخایر، اندازهٔ موقعیت را کاهش دهید."
+   ],
+   "mistakes": [
+    "فرض اینکه قیمت اجرای حد ضرر همان قیمت حد ضرر است.",
+    "اندازه‌گذاری فقط بر پایهٔ فاصلهٔ حد ضرر و نادیده گرفتن شکاف ناشی از گزارش‌ها.",
+    "معامله در قرارداد ماه دور با همان اندازهٔ ماه نزدیک، بدون سنجش عمق بازار.",
+    "نادیده گرفتن هم‌زمانی افزایش وجه تضمین و زیان قیمتی در دوره‌های تنش."
+   ],
+   "terms": [
+    [
+     "Liquidity Gap Risk",
+     "ریسک جابه‌جایی قیمت از یک سطح به سطح دیگر بدون حجم کافی در فاصلهٔ میان آن‌ها، که سبب اجرای سفارش دور از قیمت مورد انتظار می‌شود."
+    ],
+    [
+     "Amihud Illiquidity",
+     "میانگین نسبت قدرمطلق بازده روزانه به حجم دلاری معاملات؛ معیاری از اثر قیمتی هر دلار معامله."
+    ],
+    [
+     "Liquidity Spiral",
+     "چرخه‌ای که در آن کاهش نقدشوندگی بازار و افزایش وجه تضمین یکدیگر را تقویت می‌کنند."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Natural gas — Natural gas · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/NG%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "Natural gas (USD/MMBtu), source Natural gas · Yahoo Finance: daily close 3.579 on 2026-12-22; change over 1 day: 2.29%; change over 1 week: -7.09%; change over 1 month: 4.93%; change over 1 year: -10.17%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Platinum — Platinum · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/PL%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-22",
+   "excerpt": "Platinum (USD/oz), source Platinum · Yahoo Finance: daily close 1304.0 on 2026-12-22; change over 1 day: -0.93%; change over 1 week: -0.12%; change over 1 month: 1.13%; change over 1 year: -35.23%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Natural Gas Storage Hits a 10-Year Mid-December High as January Futures Drop 7.44%",
+   "url": "https://energynewsbeat.co/enb-publisher-picks/natural-gas-storage-hits-a-10-year-mid-december-high-as-january-futures-drop-7-44/",
+   "publisher": "Energy News Beat",
+   "date": "2026-12-18",
+   "excerpt": "Stocks fell by 55 Bcf during the week ... 153 Bcf higher than last year at this time and 219 Bcf above the five-year average of 3,537 Bcf. At 3,756 Bcf, total working gas is above the five-year historical range. ... January 2027 futures settled Thursday, December 17, at $3.607/MMBtu ... lost 29.00 cents per million British thermal units, or 7.44% ... from the $3.897 settle on December 16 ... the lowest settlement since December 8, 2026",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Natural Gas Market Indicators – December 17, 2026",
+   "url": "https://aga.org/research-policy/resource-library/natural-gas-market-indicators-december-17-2026/",
+   "publisher": "American Gas Association",
+   "date": "2026-12-17",
+   "excerpt": "reaching an 11-month high of $3.97/MMBtu on December 10 before easing to $3.90/MMBtu on December 16. On December 10, the strip settled $0.90/MMBtu below the prompt month, its largest discount since January 28, 2026. ... Henry Hub spot prices will average $3.03/MMBtu for the 2026-2027 winter ... Net withdrawals from lower 48 underground storage totaled 55 Bcf for the week ending December 11 ... leaving inventories 6.2% above average and 4.2% above year-ago levels.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "ZeroHedge flags E-mini order book wipeout as liquidity hits record low",
+   "url": "https://cryptobriefing.com/e-mini-futures-liquidity-record-low/",
+   "publisher": "Crypto Briefing",
+   "date": "2026-11-27",
+   "excerpt": "A Goldman Sachs note dated November 20, 2026, put top-of-book liquidity in S&P 500 E-mini futures at $1.5 million ... Long-term averages for this measure typically sit between $13 million and $18 million. Goldman marks $7 million as the line where liquidity counts as stressed. ... modestly sized orders have been pushing the futures contracts by 0.4% to 0.6%",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "How to Trade Thin Holiday Markets: Low Volume, Wide Spreads, and Fake Breakouts",
+   "url": "https://www.trade-ideas.com/2026/12/18/holiday-trading-low-volume-markets/",
+   "publisher": "Trade Ideas",
+   "date": "2026-12-18",
+   "excerpt": "\"Pre-market and after-hours trading is even thinner, with volume and liquidity dipping lower outside regular hours.\" \"Wider spreads: With fewer buyers and sellers, the gap between the bid and the ask can widen.\" \"More slippage: Market orders tend to fill farther from the price you saw, especially in smaller stocks.\" \"Size smaller: Wider spreads and bigger swings mean the same share count carries more risk.\"",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "ref",
+   "title": "Natural Gas futures product overview",
+   "url": "https://www.cmegroup.com/education/courses/introduction-to-natural-gas/nat-gas-product-overview.html",
+   "publisher": "CME Group",
+   "date": "2026-12-23",
+   "excerpt": "Each Henry Hub futures contract represents 10,000 million British thermal units of deliverable natural gas. ... minimum tick price of $.001 per MMBtu ... Heating demand drives natural gas price higher during unusually cold winters.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "ref",
+   "title": "Stop, Stop-Limit, and Trailing Stop Orders – Investor Bulletin",
+   "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-15",
+   "publisher": "U.S. Securities and Exchange Commission (Investor.gov)",
+   "date": "2026-08-18",
+   "excerpt": "combines the features of a stop order and a limit order ... The execution price an investor receives for this market order can deviate significantly from the stop price ... a stop-limit order may not be executed if the stock's price moves away from the specified limit price ... a stop or stop limit order in which the stop price is not a specific price ... short-term market fluctuations in a stock's price can activate a trailing stop order",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Illiquidity and stock returns: cross-section and time-series effects",
+   "url": "https://www.cis.upenn.edu/~mkearns/finread/amihud.pdf",
+   "publisher": "Journal of Financial Markets (Elsevier)",
+   "date": "2002",
+   "excerpt": "\"This paper shows that over time, expected market illiquidity positively affects ex ante stock excess return,\" \"suggesting that expected stock excess return partly represents an illiquidity premium.\" \"Also, stock returns are negatively related over time to contemporaneous unexpected illiquidity.\" \"The illiquidity measure here is the average across stocks of the daily ratio of absolute stock return to dollar volume,\" \"Illiquidity affects more strongly small firm stocks\"",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Market Liquidity and Funding Liquidity",
+   "url": "https://econpapers.repec.org/RePEc:oup:rfinst:v:22:y:2009:i:6:p:2201-2238",
+   "publisher": "Oxford University Press (EconPapers record)",
+   "date": "2009",
+   "excerpt": "margins are destabilizing and market liquidity and funding liquidity are mutually reinforcing ... [leading to liquidity spirals; the model explains why market liquidity can suddenly dry up and relates to volatility and flight to quality]",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Evaporating Liquidity",
+   "url": "https://econpapers.repec.org/RePEc:oup:rfinst:v:25:y:2012:i:7:p:2005-2039",
+   "publisher": "Oxford University Press / Society for Financial Studies",
+   "date": "2012-07-01",
+   "excerpt": "The returns of short-term reversal strategies in equity markets can be interpreted as a proxy for the returns from liquidity provision. Using this approach, this article shows that the return from liquidity provision is highly predictable with the VIX index. Expected returns and conditional Sharpe ratios from liquidity provision spike during periods of financial market turmoil. The results point to withdrawal of liquidity supply and an associated increase in the expected returns from liquidity provision, as a main driver behind the evaporation of liquidity during times of financial market turmoil, consistent with theories of liquidity provision by financially constrained intermediaries.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Stop-loss orders and price cascades in currency markets",
+   "url": "https://ideas.repec.org/p/fip/fednsr/150.html",
+   "publisher": "Federal Reserve Bank of New York; Journal of International Money and Finance",
+   "date": "2005-03-01",
+   "excerpt": "Exchange rate trends are unusually rapid when rates reach exchange rate levels at which stop-loss order have been documented to cluster. ... The response to stop-loss orders is larger than the response to take-profit orders ... The response to stop-loss orders lasts longer than the response to take-profit orders. ... Most results are statistically significant for hours, although not for days. ... Together, these results indicate that stop-loss orders propagate trends ... are sometimes triggered in waves, contributing to price cascades.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 12
+  },
+  {
+   "kind": "ref",
+   "title": "Low liquidity and limited available storage pushed WTI crude oil futures prices below zero",
+   "url": "https://www.eia.gov/todayinenergy/detail.php?id=43495",
+   "publisher": "U.S. Energy Information Administration (Today in Energy)",
+   "date": "2020-04-27",
+   "excerpt": "At about 2:30 p.m. ET, WTI traded as low as -$40.32/b; prices remained below zero for part of the following trading day. ... the Brent contract for June 2020 delivery closing at $19.33/b on April 21. ... crude oil storage facilities at Cushing have 76 million barrels of working storage capacity. As of April 17, Cushing inventories totaled 60 million barrels. ... The remaining 58 million barrels are held in tank farms at Cushing, implying that storage was 76% full.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 13
+  }
+ ],
+ "words": 1297,
+ "read_min": 6,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 224,
+ "queue_by": "omid",
+ "publish_at": "2027-02-18T12:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "NATGAS",
+    "name": "Natural gas",
+    "unit": "USD/MMBtu",
+    "source": "Natural gas · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/NG%3DF/",
+    "pts": [
+     [
+      "2026-06-24",
+      3.343
+     ],
+     [
+      "2026-06-25",
+      3.231
+     ],
+     [
+      "2026-06-28",
+      3.181
+     ],
+     [
+      "2026-06-29",
+      3.275
+     ],
+     [
+      "2026-06-30",
+      3.22
+     ],
+     [
+      "2026-07-01",
+      3.196
+     ],
+     [
+      "2026-07-05",
+      3.245
+     ],
+     [
+      "2026-07-06",
+      3.265
+     ],
+     [
+      "2026-07-07",
+      3.212
+     ],
+     [
+      "2026-07-08",
+      3.012
+     ],
+     [
+      "2026-07-09",
+      2.94
+     ],
+     [
+      "2026-07-12",
+      2.897
+     ],
+     [
+      "2026-07-13",
+      2.904
+     ],
+     [
+      "2026-07-14",
+      2.924
+     ],
+     [
+      "2026-07-15",
+      2.858
+     ],
+     [
+      "2026-07-16",
+      2.911
+     ],
+     [
+      "2026-07-19",
+      2.86
+     ],
+     [
+      "2026-07-20",
+      2.865
+     ],
+     [
+      "2026-07-21",
+      2.925
+     ],
+     [
+      "2026-07-22",
+      2.916
+     ],
+     [
+      "2026-07-23",
+      2.871
+     ],
+     [
+      "2026-07-26",
+      2.767
+     ],
+     [
+      "2026-07-27",
+      2.662
+     ],
+     [
+      "2026-07-28",
+      2.725
+     ],
+     [
+      "2026-07-29",
+      2.758
+     ],
+     [
+      "2026-07-30",
+      2.747
+     ],
+     [
+      "2026-08-02",
+      2.781
+     ],
+     [
+      "2026-08-03",
+      2.682
+     ],
+     [
+      "2026-08-04",
+      2.688
+     ],
+     [
+      "2026-08-05",
+      2.64
+     ],
+     [
+      "2026-08-06",
+      2.662
+     ],
+     [
+      "2026-08-09",
+      2.794
+     ],
+     [
+      "2026-08-10",
+      2.767
+     ],
+     [
+      "2026-08-11",
+      2.804
+     ],
+     [
+      "2026-08-12",
+      2.727
+     ],
+     [
+      "2026-08-13",
+      2.733
+     ],
+     [
+      "2026-08-16",
+      2.69
+     ],
+     [
+      "2026-08-17",
+      2.776
+     ],
+     [
+      "2026-08-18",
+      2.814
+     ],
+     [
+      "2026-08-19",
+      2.733
+     ],
+     [
+      "2026-08-20",
+      2.773
+     ],
+     [
+      "2026-08-23",
+      2.782
+     ],
+     [
+      "2026-08-24",
+      2.77
+     ],
+     [
+      "2026-08-25",
+      2.842
+     ],
+     [
+      "2026-08-26",
+      2.907
+     ],
+     [
+      "2026-08-27",
+      2.888
+     ],
+     [
+      "2026-08-30",
+      2.935
+     ],
+     [
+      "2026-08-31",
+      2.904
+     ],
+     [
+      "2026-09-01",
+      2.956
+     ],
+     [
+      "2026-09-02",
+      2.913
+     ],
+     [
+      "2026-09-03",
+      2.975
+     ],
+     [
+      "2026-09-07",
+      2.916
+     ],
+     [
+      "2026-09-08",
+      2.822
+     ],
+     [
+      "2026-09-09",
+      2.834
+     ],
+     [
+      "2026-09-10",
+      2.831
+     ],
+     [
+      "2026-09-13",
+      2.896
+     ],
+     [
+      "2026-09-14",
+      2.919
+     ],
+     [
+      "2026-09-15",
+      2.891
+     ],
+     [
+      "2026-09-16",
+      2.901
+     ],
+     [
+      "2026-09-17",
+      2.912
+     ],
+     [
+      "2026-09-20",
+      2.836
+     ],
+     [
+      "2026-09-21",
+      2.965
+     ],
+     [
+      "2026-09-22",
+      3.023
+     ],
+     [
+      "2026-09-23",
+      3.297
+     ],
+     [
+      "2026-09-24",
+      3.196
+     ],
+     [
+      "2026-09-27",
+      3.0
+     ],
+     [
+      "2026-09-28",
+      3.011
+     ],
+     [
+      "2026-09-29",
+      3.026
+     ],
+     [
+      "2026-09-30",
+      2.967
+     ],
+     [
+      "2026-10-01",
+      3.035
+     ],
+     [
+      "2026-10-04",
+      3.066
+     ],
+     [
+      "2026-10-05",
+      3.114
+     ],
+     [
+      "2026-10-06",
+      3.203
+     ],
+     [
+      "2026-10-07",
+      3.168
+     ],
+     [
+      "2026-10-08",
+      3.22
+     ],
+     [
+      "2026-10-11",
+      3.167
+     ],
+     [
+      "2026-10-12",
+      3.283
+     ],
+     [
+      "2026-10-13",
+      3.198
+     ],
+     [
+      "2026-10-14",
+      3.236
+     ],
+     [
+      "2026-10-15",
+      3.116
+     ],
+     [
+      "2026-10-18",
+      3.058
+     ],
+     [
+      "2026-10-19",
+      2.963
+     ],
+     [
+      "2026-10-20",
+      2.79
+     ],
+     [
+      "2026-10-21",
+      2.796
+     ],
+     [
+      "2026-10-22",
+      2.64
+     ],
+     [
+      "2026-10-25",
+      2.602
+     ],
+     [
+      "2026-10-26",
+      2.697
+     ],
+     [
+      "2026-10-27",
+      2.817
+     ],
+     [
+      "2026-10-28",
+      2.952
+     ],
+     [
+      "2026-10-29",
+      2.898
+     ],
+     [
+      "2026-11-02",
+      2.856
+     ],
+     [
+      "2026-11-03",
+      2.895
+     ],
+     [
+      "2026-11-04",
+      2.959
+     ],
+     [
+      "2026-11-05",
+      2.947
+     ],
+     [
+      "2026-11-06",
+      2.998
+     ],
+     [
+      "2026-11-09",
+      3.218
+     ],
+     [
+      "2026-11-10",
+      3.296
+     ],
+     [
+      "2026-11-11",
+      3.215
+     ],
+     [
+      "2026-11-12",
+      3.34
+     ],
+     [
+      "2026-11-13",
+      3.23
+     ],
+     [
+      "2026-11-16",
+      3.122
+     ],
+     [
+      "2026-11-17",
+      3.208
+     ],
+     [
+      "2026-11-18",
+      3.372
+     ],
+     [
+      "2026-11-19",
+      3.268
+     ],
+     [
+      "2026-11-20",
+      3.411
+     ],
+     [
+      "2026-11-23",
+      3.184
+     ],
+     [
+      "2026-11-24",
+      3.323
+     ],
+     [
+      "2026-11-25",
+      3.269
+     ],
+     [
+      "2026-11-27",
+      3.491
+     ],
+     [
+      "2026-11-30",
+      3.383
+     ],
+     [
+      "2026-12-01",
+      3.485
+     ],
+     [
+      "2026-12-02",
+      3.552
+     ],
+     [
+      "2026-12-03",
+      3.659
+     ],
+     [
+      "2026-12-04",
+      3.584
+     ],
+     [
+      "2026-12-07",
+      3.477
+     ],
+     [
+      "2026-12-08",
+      3.607
+     ],
+     [
+      "2026-12-09",
+      3.648
+     ],
+     [
+      "2026-12-10",
+      3.974
+     ],
+     [
+      "2026-12-11",
+      3.971
+     ],
+     [
+      "2026-12-14",
+      3.939
+     ],
+     [
+      "2026-12-15",
+      3.852
+     ],
+     [
+      "2026-12-16",
+      3.897
+     ],
+     [
+      "2026-12-17",
+      3.607
+     ],
+     [
+      "2026-12-18",
+      3.571
+     ],
+     [
+      "2026-12-21",
+      3.499
+     ],
+     [
+      "2026-12-22",
+      3.579
+     ]
+    ]
+   },
+   {
+    "id": "PLAT",
+    "name": "Platinum",
+    "unit": "USD/oz",
+    "source": "Platinum · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/PL%3DF/",
+    "pts": [
+     [
+      "2026-06-24",
+      1601.7
+     ],
+     [
+      "2026-06-25",
+      1630.9
+     ],
+     [
+      "2026-06-28",
+      1574.5
+     ],
+     [
+      "2026-06-29",
+      1550.2
+     ],
+     [
+      "2026-06-30",
+      1588.9
+     ],
+     [
+      "2026-07-01",
+      1616.6
+     ],
+     [
+      "2026-07-05",
+      1631.7
+     ],
+     [
+      "2026-07-06",
+      1651.2
+     ],
+     [
+      "2026-07-07",
+      1576.4
+     ],
+     [
+      "2026-07-08",
+      1618.8
+     ],
+     [
+      "2026-07-09",
+      1618.1
+     ],
+     [
+      "2026-07-12",
+      1602.2
+     ],
+     [
+      "2026-07-13",
+      1631.5
+     ],
+     [
+      "2026-07-14",
+      1631.5
+     ],
+     [
+      "2026-07-15",
+      1635.7
+     ],
+     [
+      "2026-07-16",
+      1605.8
+     ],
+     [
+      "2026-07-19",
+      1592.2
+     ],
+     [
+      "2026-07-20",
+      1626.1
+     ],
+     [
+      "2026-07-21",
+      1643.2
+     ],
+     [
+      "2026-07-22",
+      1599.1
+     ],
+     [
+      "2026-07-23",
+      1593.4
+     ],
+     [
+      "2026-07-26",
+      1620.6
+     ],
+     [
+      "2026-07-27",
+      1612.2
+     ],
+     [
+      "2026-07-28",
+      1590.1
+     ],
+     [
+      "2026-07-29",
+      1651.9
+     ],
+     [
+      "2026-07-30",
+      1650.3
+     ],
+     [
+      "2026-08-02",
+      1618.0
+     ],
+     [
+      "2026-08-03",
+      1747.3
+     ],
+     [
+      "2026-08-04",
+      1737.4
+     ],
+     [
+      "2026-08-05",
+      1729.0
+     ],
+     [
+      "2026-08-06",
+      1750.1
+     ],
+     [
+      "2026-08-09",
+      1744.5
+     ],
+     [
+      "2026-08-10",
+      1745.8
+     ],
+     [
+      "2026-08-11",
+      1761.1
+     ],
+     [
+      "2026-08-12",
+      1725.2
+     ],
+     [
+      "2026-08-13",
+      1750.0
+     ],
+     [
+      "2026-08-16",
+      1781.5
+     ],
+     [
+      "2026-08-17",
+      1726.4
+     ],
+     [
+      "2026-08-18",
+      1802.6
+     ],
+     [
+      "2026-08-19",
+      1831.0
+     ],
+     [
+      "2026-08-20",
+      1887.3
+     ],
+     [
+      "2026-08-23",
+      1880.1
+     ],
+     [
+      "2026-08-24",
+      1852.6
+     ],
+     [
+      "2026-08-25",
+      1835.7
+     ],
+     [
+      "2026-08-26",
+      1845.3
+     ],
+     [
+      "2026-08-27",
+      1847.6
+     ],
+     [
+      "2026-08-30",
+      1788.4
+     ],
+     [
+      "2026-08-31",
+      1761.5
+     ],
+     [
+      "2026-09-01",
+      1759.8
+     ],
+     [
+      "2026-09-02",
+      1828.4
+     ],
+     [
+      "2026-09-03",
+      1821.0
+     ],
+     [
+      "2026-09-07",
+      1848.2
+     ],
+     [
+      "2026-09-08",
+      1914.4
+     ],
+     [
+      "2026-09-09",
+      1797.1
+     ],
+     [
+      "2026-09-10",
+      1793.5
+     ],
+     [
+      "2026-09-13",
+      1775.9
+     ],
+     [
+      "2026-09-14",
+      1773.2
+     ],
+     [
+      "2026-09-15",
+      1783.2
+     ],
+     [
+      "2026-09-16",
+      1791.4
+     ],
+     [
+      "2026-09-17",
+      1803.5
+     ],
+     [
+      "2026-09-20",
+      1798.5
+     ],
+     [
+      "2026-09-21",
+      1822.6
+     ],
+     [
+      "2026-09-22",
+      1745.7
+     ],
+     [
+      "2026-09-23",
+      1749.1
+     ],
+     [
+      "2026-09-24",
+      1774.7
+     ],
+     [
+      "2026-09-27",
+      1721.2
+     ],
+     [
+      "2026-09-28",
+      1680.1
+     ],
+     [
+      "2026-09-29",
+      1702.3
+     ],
+     [
+      "2026-09-30",
+      1705.5
+     ],
+     [
+      "2026-10-01",
+      1683.2
+     ],
+     [
+      "2026-10-04",
+      1706.9
+     ],
+     [
+      "2026-10-05",
+      1692.7
+     ],
+     [
+      "2026-10-06",
+      1633.2
+     ],
+     [
+      "2026-10-07",
+      1625.7
+     ],
+     [
+      "2026-10-08",
+      1679.3
+     ],
+     [
+      "2026-10-11",
+      1679.4
+     ],
+     [
+      "2026-10-12",
+      1657.4
+     ],
+     [
+      "2026-10-13",
+      1601.3
+     ],
+     [
+      "2026-10-14",
+      1610.7
+     ],
+     [
+      "2026-10-15",
+      1623.3
+     ],
+     [
+      "2026-10-18",
+      1638.8
+     ],
+     [
+      "2026-10-19",
+      1646.6
+     ],
+     [
+      "2026-10-20",
+      1625.5
+     ],
+     [
+      "2026-10-21",
+      1567.5
+     ],
+     [
+      "2026-10-22",
+      1554.2
+     ],
+     [
+      "2026-10-25",
+      1536.7
+     ],
+     [
+      "2026-10-26",
+      1535.0
+     ],
+     [
+      "2026-10-27",
+      1547.9
+     ],
+     [
+      "2026-10-28",
+      1494.8
+     ],
+     [
+      "2026-10-29",
+      1438.0
+     ],
+     [
+      "2026-11-02",
+      1459.0
+     ],
+     [
+      "2026-11-03",
+      1432.4
+     ],
+     [
+      "2026-11-04",
+      1501.1
+     ],
+     [
+      "2026-11-05",
+      1524.4
+     ],
+     [
+      "2026-11-06",
+      1538.2
+     ],
+     [
+      "2026-11-09",
+      1561.2
+     ],
+     [
+      "2026-11-10",
+      1538.9
+     ],
+     [
+      "2026-11-11",
+      1539.0
+     ],
+     [
+      "2026-11-12",
+      1518.1
+     ],
+     [
+      "2026-11-13",
+      1488.5
+     ],
+     [
+      "2026-11-16",
+      1448.0
+     ],
+     [
+      "2026-11-17",
+      1426.2
+     ],
+     [
+      "2026-11-18",
+      1360.1
+     ],
+     [
+      "2026-11-19",
+      1347.6
+     ],
+     [
+      "2026-11-20",
+      1289.4
+     ],
+     [
+      "2026-11-23",
+      1323.2
+     ],
+     [
+      "2026-11-24",
+      1258.7
+     ],
+     [
+      "2026-11-25",
+      1241.4
+     ],
+     [
+      "2026-11-27",
+      1313.9
+     ],
+     [
+      "2026-11-30",
+      1300.1
+     ],
+     [
+      "2026-12-01",
+      1294.8
+     ],
+     [
+      "2026-12-02",
+      1322.5
+     ],
+     [
+      "2026-12-03",
+      1354.8
+     ],
+     [
+      "2026-12-04",
+      1351.1
+     ],
+     [
+      "2026-12-07",
+      1345.0
+     ],
+     [
+      "2026-12-08",
+      1329.4
+     ],
+     [
+      "2026-12-09",
+      1355.6
+     ],
+     [
+      "2026-12-10",
+      1303.2
+     ],
+     [
+      "2026-12-11",
+      1288.2
+     ],
+     [
+      "2026-12-14",
+      1264.7
+     ],
+     [
+      "2026-12-15",
+      1305.6
+     ],
+     [
+      "2026-12-16",
+      1258.8
+     ],
+     [
+      "2026-12-17",
+      1319.8
+     ],
+     [
+      "2026-12-18",
+      1321.1
+     ],
+     [
+      "2026-12-21",
+      1316.2
+     ],
+     [
+      "2026-12-22",
+      1304.0
+     ]
+    ]
+   }
+  ]
+ }
+}

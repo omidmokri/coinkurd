@@ -1,0 +1,1610 @@
+{
+ "slug": "a0438-analysing-behaviour-under-extreme-volatility-and-high-uncertaint",
+ "date": "2026-12-23",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-23T11:19:07+00:00",
+ "cat": "psychology",
+ "level": "advanced",
+ "markets": [
+  "VIX",
+  "BTC"
+ ],
+ "snapshot": [
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-21",
+   "close": 17.0,
+   "chg_1d": -2.24,
+   "chg_1w": -30.92,
+   "chg_1m": -52.63,
+   "chg_1y": 21.43,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  },
+  {
+   "id": "BTC",
+   "name": "Bitcoin",
+   "group": "crypto",
+   "unit": "USDT",
+   "date": "2026-12-22",
+   "close": 48033.77,
+   "chg_1d": 6.63,
+   "chg_1w": 8.41,
+   "chg_1m": -21.6,
+   "chg_1y": -45.8,
+   "source": "Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     3
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     4
+    ]
+   ],
+   [
+    [
+     11
+    ],
+    [
+     5
+    ],
+    []
+   ],
+   [
+    [
+     6
+    ],
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   [
+    [
+     3
+    ],
+    [],
+    [
+     9,
+     10
+    ],
+    [
+     5
+    ],
+    [
+     7
+    ],
+    [
+     8
+    ]
+   ],
+   [
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     3
+    ],
+    [
+     7
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   [
+    [
+     6
+    ],
+    [],
+    [
+     5
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "li",
+    "li",
+    "li",
+    "li",
+    "li",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "warn",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [],
+   [
+    9
+   ],
+   [
+    5
+   ],
+   [
+    8
+   ]
+  ],
+  "mistakes": [
+   [],
+   [
+    9
+   ],
+   [
+    10
+   ],
+   [
+    7
+   ]
+  ],
+  "terms": [
+   [
+    11
+   ],
+   [
+    9
+   ],
+   [
+    7
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     {
+      "expr": "36 ÷ 15.87",
+      "result": "2.27",
+      "given": {
+       "annualisation factor, square root of trading days (rounded)": 15.87,
+       "trading days per year": 252
+      }
+     },
+     {
+      "expr": "26 ÷ 15.87",
+      "result": "1.64",
+      "given": {}
+     },
+     {
+      "expr": "17 ÷ 15.87",
+      "result": "1.07",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "(36 - 17) ÷ 36 × 100",
+      "result": "52.8",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "100 ÷ 2.27 × 100",
+      "result": "4405",
+      "given": {
+       "hypothetical account (USD)": 10000,
+       "hypothetical daily risk budget (USD)": 100
+      }
+     },
+     {
+      "expr": "100 ÷ 1.64 × 100",
+      "result": "6098",
+      "given": {}
+     },
+     {
+      "expr": "100 ÷ 1.07 × 100",
+      "result": "9346",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "14 ÷ 25",
+      "result": "0.56",
+      "given": {}
+     },
+     {
+      "expr": "9346 × 0.56",
+      "result": "5234",
+      "given": {}
+     }
+    ],
+    [
+     {
+      "expr": "(48033.77 - 42450) ÷ 42450 × 100",
+      "result": "13.15",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "fa": {
+   "title": "تحلیل رفتار در شرایط نوسان شدید و عدم قطعیت بالا",
+   "dek": "درک کنید که نوسان شدید و ابهام چگونه از مسیر هورمون‌های استرس، واکنش نامتقارن به خبر بد و ارزیابی کوتاه‌مدت، تصمیم‌های معاملاتی را تغییر می‌دهد و چگونه با یک پروتکل رفتاری دو رژیمی و محاسبهٔ نوسان ضمنی، اندازهٔ موقعیت را از حال‌وهوای ذهن جدا کنید.",
+   "sections": [
+    {
+     "h": "بستر موضوع: VIX از نزدیک 36 تا 17 در یک ماه",
+     "t": [
+      "شاخص ترس وال‌استریت (VIX) در 20 نوامبر به اوج نزدیک 36 رسید. در 10 دسامبر با جهش 5.5 واحدی و رشد 26.5% نسبت به جلسهٔ قبل حدود 26 بسته شد؛ سطحی که در صدک 93.8 یک سال گذشته و بسیار بالاتر از میانگین 12 ماهه، یعنی حدود 18.5، قرار داشت.",
+      "تا 21 دسامبر، VIX با تغییر -52.63% در یک ماه به 17 رسید. در همان بازه بیت‌کوین در 22 دسامبر در 48033.77 دلار بسته شد؛ 6.63% رشد در یک روز، اما -21.6% در یک ماه.",
+      "در بازار رمزارز، شاخص ترس و طمع روی 8 ایستاد و 14 روز پیاپی زیر 10 ماند؛ طولانی‌ترین دورهٔ ترس شدید از زمان ساخت این شاخص. بیت‌کوین در 5 دسامبر نزدیک 40,800 و این هفته حدود 42,450 کف زد. این چند هفته، آزمایشگاهی واقعی برای رفتار تحت نوسان شدید است."
+     ]
+    },
+    {
+     "h": "مفهوم: ریسک، ابهام و ذهنی که زیر فشار است",
+     "t": [
+      "ریسک یعنی پیامدهای نامعلوم با احتمال‌های کم‌وبیش معلوم؛ ابهام (Ambiguity) یعنی خود احتمال‌ها هم نامعلوم‌اند. در روزهای نوسان شدید هر دو با هم بالا می‌روند. Fox و Tversky نشان دادند بیزاری از ابهام از مقایسه با رویدادهای کم‌ابهام‌تر پدید می‌آید؛ یعنی وقتی معامله‌گر شرایط امروز را با دوره‌های آرام قبلی مقایسه می‌کند، این بیزاری تشدید می‌شود.",
+      "Epstein و Schneider (2008) نشان دادند سرمایه‌گذاران در برابر اطلاعات کم‌کیفیت چنان رفتار می‌کنند که گویی بدترین ارزیابی را از کیفیت اطلاعات می‌پذیرند؛ به خبر بد شدیدتر از خبر خوب واکنش نشان می‌دهند و شوک به کیفیت اطلاعات می‌تواند حتی بدون تغییر بنیادها اثر منفی ماندگار بر قیمت‌ها بگذارد.",
+      "لایهٔ سوم، بدن است: پاسخ فیزیولوژیک استرس، به‌ویژه هورمون کورتیزول، ترجیح ریسک را تغییر می‌دهد. بنابراین رفتار در نوسان شدید را باید در سه سطح تحلیل کرد: ادراک احتمال، پردازش خبر و وضعیت فیزیولوژیک."
+     ]
+    },
+    {
+     "h": "شواهد پژوهشی: هورمون، هیجان و افق ارزیابی",
+     "t": [
+      "Coates و Herbert (2008) سطح هورمون 17 معامله‌گر لندنی را در 8 روز کاری متوالی اندازه گرفتند. کورتیزول با واریانس نتایج معاملاتی و نوسان بازار بالا رفت و میانگین روزانهٔ کورتیزول گروه با نوسان ضمنی اوراق آلمان (Bund) هم‌بستگی قوی با r² = 0.86 داشت.",
+      "Kandasamy و همکاران (2014) کورتیزول داوطلبان را طی 8 روز به همان اندازهٔ مشاهده‌شده در معامله‌گران بالا بردند. شرکت‌کنندگان ریسک‌گریزتر شدند و معادل قطعی (Certainty Equivalent) از 25 به 14 پوند افت کرد، یعنی کاهش 44%؛ در حالی که افزایش کوتاه‌مدت کورتیزول اثر معناداری نداشت. استرس مزمن، نه لحظه‌ای، ترجیح ریسک را جابه‌جا می‌کند.",
+      "Lo، Repin و Steenbarger (2005) با پیمایش روزانهٔ هیجان 80 معامله‌گر روزانه در پنج هفته دریافتند کسانی که به سود و زیان واکنش هیجانی شدیدتری در هر دو جهت داشتند، عملکرد به‌طور معناداری بدتری ثبت کردند.",
+      "Benartzi و Thaler (1995) زیان‌گریزی کوته‌بینانه را توضیح دادند: حساسیت بیشتر به زیان همراه با ارزیابی مکرر سبد. Haigh و List (2005) نشان دادند معامله‌گران حرفه‌ای بورس شیکاگو این رفتار را حتی بیشتر از دانشجویان نشان می‌دهند؛ تجربه به‌تنهایی سپر نیست."
+     ]
+    },
+    {
+     "h": "چارچوب تحلیلی: پروتکل رفتاری دو رژیمی",
+     "t": [
+      "تشخیص رژیم: ورود VIX به محدودهٔ 25 تا 30 یا صدک‌های بسیار بالای یک سال گذشته را رژیم «ترس بالا» تعریف کنید و قواعد رفتاری آن را از پیش بنویسید، نه در لحظه.",
+      "اندازهٔ موقعیت معکوس نوسان: ریسک دلاری روزانه را ثابت نگه دارید و اندازهٔ موقعیت را بر نوسان روزانهٔ ضمنی تقسیم کنید تا افزایش نوسان، خودکار حجم را کم کند.",
+      "کاهش بسامد ارزیابی: در رژیم ترس بالا، بررسی سود و زیان را به نقاط از پیش تعیین‌شده محدود کنید تا زیان‌گریزی کوته‌بینانه تصمیم را نرباید.",
+      "فیلتر خبر نامتقارن: برای هر خبر بد، خبر خوب هم‌وزن را هم ثبت کنید؛ گرایش به ارزیابی بدترین حالت، وزن خبر بد را بیش از اندازه بالا می‌برد.",
+      "تأخیر اشتهای ریسک: پس از چند هفته استرس، ریسک‌گریزی ممکن است درست زمانی به اوج برسد که نوسان فروکش کرده است؛ بازگشت به اندازهٔ عادی را به قاعده بسپارید، نه به حس.",
+      "دفترچهٔ هیجان: شدت هیجان روزانه را روی مقیاس ثابت ثبت کنید و آن را با نتیجهٔ معاملات مقایسه کنید."
+     ]
+    },
+    {
+     "h": "مثال روی دادهٔ امروز: نوسان روزانهٔ ضمنی و اندازهٔ موقعیت",
+     "t": [
+      "۱) تبدیل VIX به حرکت روزانهٔ ضمنی: با تقسیم بر ضریب سالانه‌سازی 15.87 (جذر 252 روز معاملاتی)، اوج 36 معادل 2.27%، سطح 26 معادل 1.64% و سطح امروز 17 معادل 1.07% حرکت روزانهٔ مورد انتظار است.",
+      "۲) فروکش نوسان: افت VIX از اوج 36 به 17 برابر 52.8% است؛ یعنی در کمتر از یک ماه، بازار از رژیم ترس بالا به نزدیکی میانگین یک ساله بازگشته است.",
+      "۳) اندازهٔ موقعیت با ریسک ثابت: برای حساب فرضی 10,000 دلاری با بودجهٔ ریسک روزانهٔ فرضی 100 دلار، اندازهٔ موقعیت در اوج نوسان 4405 دلار، در سطح 26 حدود 6098 دلار و در سطح امروز 9346 دلار است.",
+      "۴) شکاف رفتاری: اگر اثر استرس مزمن به همان نسبت آزمایش Kandasamy عمل کند، اشتهای ریسک به 0.56 سطح عادی می‌رسد و معامله‌گر به‌جای 9346 دلار فقط حدود 5234 دلار موقعیت می‌گیرد. این عدد تصویری فرضی است، اما نشان می‌دهد ذهن ممکن است هنوز در رژیم ترس باشد، در حالی که قاعده اندازهٔ عادی را مجاز می‌داند.",
+      "۵) هیجان پشت قیمت: بیت‌کوین از کف حدود 42,450 به 48033.77 دلار رسید که 13.15% بازگشت است، در حالی که شاخص ترس هنوز روی 8 بود. احساس جمعی از قیمت عقب می‌ماند؛ این همان فاصله‌ای است که پروتکل رفتاری برای پر کردنش طراحی شده است."
+     ]
+    },
+    {
+     "h": "اجرای ریسک و اشتباهاتی که باید از آن‌ها اجتناب کرد",
+     "t": [
+      "یافته‌های آزمایشگاهی و نمونه‌های کوچک، مانند 17 معامله‌گر، را نمی‌توان مستقیم به یک فرد تعمیم داد؛ از آن‌ها برای طراحی قاعده استفاده کنید، نه برای پیش‌بینی رفتار دقیق خود.",
+      "VIX نوسان ضمنی سهام آمریکاست و حرکت روزانهٔ ضمنی آن برای رمزارزها یا سهم‌های منفرد معیار مناسبی نیست؛ برای هر دارایی نوسان خودش را بسنجید.",
+      "کاهش نوسان به معنای پایان عدم قطعیت نیست؛ شوک به کیفیت اطلاعات می‌تواند ماندگار باشد. قواعد اندازهٔ موقعیت و حد زیان را پیش از ورود بنویسید و در هر رژیم به آن پایبند بمانید. این مطلب آموزشی است، توصیهٔ مالی نیست."
+     ]
+    }
+   ],
+   "checklist": [
+    "رژیم فعلی نوسان را با معیار عددی از پیش تعریف‌شده تشخیص داده‌اید؟",
+    "اندازهٔ موقعیت را بر پایهٔ نوسان روزانه و بودجهٔ ریسک ثابت حساب کرده‌اید؟",
+    "زمان‌های بررسی سود و زیان را محدود و از پیش تعیین کرده‌اید؟",
+    "خبرهای خوب و بد را با وزن برابر ثبت کرده‌اید؟",
+    "شدت هیجان امروز را پیش از تصمیم در دفترچه نوشته‌اید؟"
+   ],
+   "mistakes": [
+    "ثابت نگه داشتن حجم معاملات در حالی که نوسان روزانه دو برابر شده است.",
+    "بررسی لحظه‌ای سبد در روزهای پرنوسان و واکنش به هر زیان کوچک.",
+    "گمان اینکه تجربهٔ حرفه‌ای به‌تنهایی از سوگیری‌های رفتاری محافظت می‌کند.",
+    "تصمیم‌گیری بر پایهٔ حال‌وهوای بازار به‌جای قاعده، پس از چند هفته فشار."
+   ],
+   "terms": [
+    [
+     "Ambiguity Aversion",
+     "ترجیح گزینه‌هایی که احتمال‌هایشان معلوم است بر گزینه‌هایی با احتمال‌های نامعلوم."
+    ],
+    [
+     "Myopic Loss Aversion",
+     "ترکیب حساسیت بیشتر به زیان با ارزیابی مکرر سبد که به رفتار محافظه‌کارانهٔ افراطی می‌انجامد."
+    ],
+    [
+     "Certainty Equivalent",
+     "مبلغ قطعی‌ای که فرد آن را با یک گزینهٔ پرریسک برابر می‌داند؛ کاهش آن نشانهٔ افزایش ریسک‌گریزی است."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-21",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 17.0 on 2026-12-21; change over 1 day: -2.24%; change over 1 week: -30.92%; change over 1 month: -52.63%; change over 1 year: 21.43%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Bitcoin — Binance BTCUSDT daily candles",
+   "url": "https://www.binance.com/en/trade/BTC_USDT",
+   "publisher": "binance.com",
+   "date": "2026-12-22",
+   "excerpt": "Bitcoin (USDT), source Binance BTCUSDT daily candles: daily close 48033.77 on 2026-12-22; change over 1 day: 6.63%; change over 1 week: 8.41%; change over 1 month: -21.6%; change over 1 year: -45.8%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "VIX Today: What Wall Street's Fear Gauge Is Telling Investors This Morning",
+   "url": "https://247wallst.com/investing/2026/12/11/vix-today-what-wall-streets-fear-gauge-is-telling-investors-this-morning/",
+   "publisher": "24/7 Wall St.",
+   "date": "2026-12-11",
+   "excerpt": "closed at about 26 on December 10, up 26.5% from the prior session, as fears about AI funding hit tech stocks. ... The recent peak was almost 36 on November 20. ... The 5.5-point jump pushed the VIX into the 25 to 30 zone, which historically signals high fear. ... Thursday's close ranks in the 93.8 percentile of the past year, well above the 12-month average of about 18.5.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 3
+  },
+  {
+   "kind": "news",
+   "title": "Bitcoin posts near-8% bounce while fear index stays at extreme lows",
+   "url": "https://cryptobriefing.com/bitcoin-bounce-fear-index-double-bottom",
+   "publisher": "Crypto Briefing",
+   "date": "2026-12-17",
+   "excerpt": "Bitcoin climbed almost 8% on Wednesday and was on track for its best single-day gain in weeks. ... The Crypto Fear & Greed Index sat at 8, deep in extreme fear territory. The index has now stayed below 10 for 14 straight days, the longest run of extreme fear since the gauge was created. ... A day earlier it had touched an intraday low of approximately $42,450. ... Bitcoin's two dips, near $40,800 on December 5 and around $42,450 this week ... The pattern only confirms if price clears $50,900 ... The early December low came after Bitcoin slid from around $60,000 as investors pulled back from risk.",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 4
+  },
+  {
+   "kind": "paper",
+   "title": "Ambiguity, Information Quality, and Asset Pricing",
+   "url": "https://ideas.repec.org/a/bla/jfinan/v63y2008i1p197-228.html",
+   "publisher": "American Finance Association (IDEAS/RePEc record)",
+   "date": "2008-02-01",
+   "excerpt": "they act as if they take a worst‐case assessment of quality ... they react more strongly to bad news than to good news ... They also dislike assets for which information quality is poor, especially when the underlying fundamentals are volatile. ... These effects induce ambiguity premia that depend on idiosyncratic risk in fundamentals as well as skewness in returns. ... shocks to information quality can have persistent negative effects on prices even if fundamentals do not change",
+   "authors": "Larry G. Epstein; Martin Schneider",
+   "venue": "Journal of Finance, vol. 63, issue 1",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 5
+  },
+  {
+   "kind": "paper",
+   "title": "Endogenous steroids and financial risk taking on a London trading floor",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2329689",
+   "publisher": "Proceedings of the National Academy of Sciences",
+   "date": "2008-04-22",
+   "excerpt": "We found that a trader's morning testosterone level predicts his day's profitability. We also found that a trader's cortisol rises with both the variance of his trading results and the volatility of the market. ... [17 male traders] ... We followed these 17 traders for 8 consecutive business days ... traders made a P&L for the rest of the day that was significantly greater than on lower testosterone days (t = 3.03, P = 0.008, n = 17) [14 of 17 subjects had higher P&L on high-testosterone days] ... the more volatile a trader's P&L, the higher were both his average daily cortisol levels (r² = 0.48, P = 0.004, n = 17) ... daily group average cortisol levels did, in fact, correlate strongly with Bund implied volatility (r² = 0.86, F = 38.1, P = 0.001, n = 11) ... individual levels of cortisol relate not to the rate of economic return, as does testosterone, but to the variance of return.",
+   "authors": "J. M. Coates; J. Herbert",
+   "venue": "PNAS",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 6
+  },
+  {
+   "kind": "paper",
+   "title": "Cortisol shifts financial risk preferences",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3948282",
+   "publisher": "Proceedings of the National Academy of Sciences",
+   "date": "2014-03-04",
+   "excerpt": "we raised cortisol levels in volunteers over 8 d to the same extent previously observed in traders ... participants became more risk-averse ... These results suggest that risk preferences are highly dynamic. ... [Results as reported in the article: 36 participants; chronic cortisol rose 69% over the study period; placebo participants had a £25 certainty equivalent] under sustained cortisol exposure this number fell to £14, a decrease of 44% ... [acute exposure: no significant change in risk aversion, P = 0.328]",
+   "authors": "Narayanan Kandasamy et al.",
+   "venue": "PNAS",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 7
+  },
+  {
+   "kind": "paper",
+   "title": "Fear and Greed in Financial Markets: A Clinical Study of Day-Traders",
+   "url": "https://www.nber.org/papers/w11243",
+   "publisher": "American Economic Association / NBER",
+   "date": "2005-05-01",
+   "excerpt": "We investigate several possible links between psychological factors and trading performance in a sample of 80 anonymous day-traders. Using daily emotional-state surveys over a five-week period as well as personality inventory surveys, we construct measures of personality traits and emotional states for each subject and correlate these measures with daily normalized profits-and-losses records. We find that subjects whose emotional reaction to monetary gains and losses was more intense on both the positive and negative side exhibited significantly worse trading performance.",
+   "authors": "Andrew W. Lo; Dmitry V. Repin; Brett N. Steenbarger",
+   "venue": "American Economic Review (NBER Working Paper 11243)",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 8
+  },
+  {
+   "kind": "paper",
+   "title": "Myopic Loss Aversion and the Equity Premium Puzzle",
+   "url": "https://ideas.repec.org/a/oup/qjecon/v110y1995i1p73-92..html",
+   "publisher": "Oxford University Press",
+   "date": "1995-02-01",
+   "excerpt": "distinctly more sensitive to losses than to gains ... even long-term investors are assumed to evaluate their portfolios frequently ... myopic loss aversion ... if investors evaluate their portfolios annually.",
+   "authors": "Shlomo Benartzi; Richard H. Thaler",
+   "venue": "Quarterly Journal of Economics",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Do Professional Traders Exhibit Myopic Loss Aversion? An Experimental Analysis",
+   "url": "https://ideas.repec.org/a/bla/jfinan/v60y2005i1p523-534.html",
+   "publisher": "American Finance Association / Wiley",
+   "date": "2005-02-01",
+   "excerpt": "Using traders recruited from the CBOT, we do indeed find behavioral differences between professionals and students, but rather than discovering that the anomaly is muted, we find that traders exhibit behavior consistent with MLA to a greater extent than students.",
+   "authors": "Michael S. Haigh; John A. List",
+   "venue": "Journal of Finance, vol. 60, issue 1",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Ambiguity Aversion and Comparative Ignorance",
+   "url": "https://ideas.repec.org/a/oup/qjecon/v110y1995i3p585-603..html",
+   "publisher": "President and Fellows of Harvard College (IDEAS/RePEc record)",
+   "date": "1995-08-01",
+   "excerpt": "ambiguity aversion is produced by a comparison with less ambiguous events",
+   "authors": "Craig R. Fox; Amos Tversky",
+   "venue": "Quarterly Journal of Economics",
+   "checked": {
+    "at": "2026-12-23T00:00:00+00:00",
+    "status": 200,
+    "by": "opened and read by the writer"
+   },
+   "n": 11
+  }
+ ],
+ "words": 1120,
+ "read_min": 5,
+ "check": {
+  "by": "article_kit.py check: every number tied to a cited excerpt, every calculation re-done, every source opened"
+ },
+ "method": "written in Persian by Claude for the owner's queue; every source opened and quoted",
+ "queue_n": 438,
+ "queue_by": "omid",
+ "publish_at": "2027-02-28T08:30:00Z",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "VIX",
+    "name": "Volatility index (VIX)",
+    "unit": "pts",
+    "source": "Volatility index (VIX) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EVIX/",
+    "pts": [
+     [
+      "2026-06-26",
+      18.41
+     ],
+     [
+      "2026-06-29",
+      17.65
+     ],
+     [
+      "2026-06-30",
+      16.45
+     ],
+     [
+      "2026-07-01",
+      16.59
+     ],
+     [
+      "2026-07-02",
+      16.15
+     ],
+     [
+      "2026-07-06",
+      15.57
+     ],
+     [
+      "2026-07-07",
+      16.13
+     ],
+     [
+      "2026-07-08",
+      16.9
+     ],
+     [
+      "2026-07-09",
+      15.84
+     ],
+     [
+      "2026-07-10",
+      15.03
+     ],
+     [
+      "2026-07-13",
+      17.16
+     ],
+     [
+      "2026-07-14",
+      16.5
+     ],
+     [
+      "2026-07-15",
+      15.67
+     ],
+     [
+      "2026-07-16",
+      16.73
+     ],
+     [
+      "2026-07-17",
+      18.77
+     ],
+     [
+      "2026-07-20",
+      18.65
+     ],
+     [
+      "2026-07-21",
+      17.05
+     ],
+     [
+      "2026-07-22",
+      16.64
+     ],
+     [
+      "2026-07-23",
+      18.7
+     ],
+     [
+      "2026-07-24",
+      18.58
+     ],
+     [
+      "2026-07-27",
+      18.67
+     ],
+     [
+      "2026-07-28",
+      18.21
+     ],
+     [
+      "2026-07-29",
+      20.66
+     ],
+     [
+      "2026-07-30",
+      17.09
+     ],
+     [
+      "2026-07-31",
+      15.99
+     ],
+     [
+      "2026-08-03",
+      15.86
+     ],
+     [
+      "2026-08-04",
+      16.5
+     ],
+     [
+      "2026-08-05",
+      15.81
+     ],
+     [
+      "2026-08-06",
+      15.15
+     ],
+     [
+      "2026-08-07",
+      14.9
+     ],
+     [
+      "2026-08-10",
+      15.46
+     ],
+     [
+      "2026-08-11",
+      15.28
+     ],
+     [
+      "2026-08-12",
+      14.55
+     ],
+     [
+      "2026-08-13",
+      14.63
+     ],
+     [
+      "2026-08-14",
+      14.25
+     ],
+     [
+      "2026-08-17",
+      15.19
+     ],
+     [
+      "2026-08-18",
+      15.84
+     ],
+     [
+      "2026-08-19",
+      14.89
+     ],
+     [
+      "2026-08-20",
+      16.01
+     ],
+     [
+      "2026-08-21",
+      15.13
+     ],
+     [
+      "2026-08-24",
+      15.85
+     ],
+     [
+      "2026-08-25",
+      15.45
+     ],
+     [
+      "2026-08-26",
+      15.21
+     ],
+     [
+      "2026-08-27",
+      14.51
+     ],
+     [
+      "2026-08-28",
+      14.43
+     ],
+     [
+      "2026-08-31",
+      14.92
+     ],
+     [
+      "2026-09-01",
+      16.34
+     ],
+     [
+      "2026-09-02",
+      15.2
+     ],
+     [
+      "2026-09-03",
+      14.32
+     ],
+     [
+      "2026-09-04",
+      14.53
+     ],
+     [
+      "2026-09-07",
+      15.3
+     ],
+     [
+      "2026-09-08",
+      15.72
+     ],
+     [
+      "2026-09-09",
+      16.46
+     ],
+     [
+      "2026-09-10",
+      17.84
+     ],
+     [
+      "2026-09-11",
+      15.84
+     ],
+     [
+      "2026-09-14",
+      17.1
+     ],
+     [
+      "2026-09-15",
+      17.2
+     ],
+     [
+      "2026-09-16",
+      17.71
+     ],
+     [
+      "2026-09-17",
+      15.44
+     ],
+     [
+      "2026-09-18",
+      14.81
+     ],
+     [
+      "2026-09-21",
+      14.87
+     ],
+     [
+      "2026-09-22",
+      14.21
+     ],
+     [
+      "2026-09-23",
+      15.18
+     ],
+     [
+      "2026-09-24",
+      15.67
+     ],
+     [
+      "2026-09-25",
+      14.87
+     ],
+     [
+      "2026-09-28",
+      16.07
+     ],
+     [
+      "2026-09-29",
+      16.04
+     ],
+     [
+      "2026-09-30",
+      16.34
+     ],
+     [
+      "2026-10-01",
+      16.39
+     ],
+     [
+      "2026-10-02",
+      15.31
+     ],
+     [
+      "2026-10-05",
+      15.52
+     ],
+     [
+      "2026-10-06",
+      15.01
+     ],
+     [
+      "2026-10-07",
+      15.08
+     ],
+     [
+      "2026-10-08",
+      15.41
+     ],
+     [
+      "2026-10-09",
+      14.84
+     ],
+     [
+      "2026-10-12",
+      15.21
+     ],
+     [
+      "2026-10-13",
+      15.27
+     ],
+     [
+      "2026-10-14",
+      16.87
+     ],
+     [
+      "2026-10-15",
+      16.46
+     ],
+     [
+      "2026-10-16",
+      19.99
+     ],
+     [
+      "2026-10-19",
+      18.44
+     ],
+     [
+      "2026-10-20",
+      17.31
+     ],
+     [
+      "2026-10-21",
+      16.68
+     ],
+     [
+      "2026-10-22",
+      19.03
+     ],
+     [
+      "2026-10-23",
+      19.45
+     ],
+     [
+      "2026-10-26",
+      18.39
+     ],
+     [
+      "2026-10-27",
+      17.52
+     ],
+     [
+      "2026-10-28",
+      16.91
+     ],
+     [
+      "2026-10-29",
+      17.2
+     ],
+     [
+      "2026-10-30",
+      19.42
+     ],
+     [
+      "2026-11-02",
+      21.15
+     ],
+     [
+      "2026-11-03",
+      20.83
+     ],
+     [
+      "2026-11-04",
+      16.61
+     ],
+     [
+      "2026-11-05",
+      28.18
+     ],
+     [
+      "2026-11-06",
+      25.64
+     ],
+     [
+      "2026-11-09",
+      19.92
+     ],
+     [
+      "2026-11-10",
+      19.46
+     ],
+     [
+      "2026-11-11",
+      17.49
+     ],
+     [
+      "2026-11-12",
+      18.7
+     ],
+     [
+      "2026-11-13",
+      19.3
+     ],
+     [
+      "2026-11-16",
+      22.91
+     ],
+     [
+      "2026-11-17",
+      25.46
+     ],
+     [
+      "2026-11-18",
+      24.56
+     ],
+     [
+      "2026-11-19",
+      28.44
+     ],
+     [
+      "2026-11-20",
+      35.89
+     ],
+     [
+      "2026-11-23",
+      26.62
+     ],
+     [
+      "2026-11-24",
+      26.36
+     ],
+     [
+      "2026-11-25",
+      28.29
+     ],
+     [
+      "2026-11-26",
+      26.8
+     ],
+     [
+      "2026-11-27",
+      23.81
+     ],
+     [
+      "2026-11-30",
+      21.96
+     ],
+     [
+      "2026-12-01",
+      19.26
+     ],
+     [
+      "2026-12-02",
+      18.38
+     ],
+     [
+      "2026-12-03",
+      18.46
+     ],
+     [
+      "2026-12-04",
+      21.67
+     ],
+     [
+      "2026-12-07",
+      23.26
+     ],
+     [
+      "2026-12-08",
+      21.83
+     ],
+     [
+      "2026-12-09",
+      20.73
+     ],
+     [
+      "2026-12-10",
+      26.23
+     ],
+     [
+      "2026-12-11",
+      23.25
+     ],
+     [
+      "2026-12-14",
+      24.61
+     ],
+     [
+      "2026-12-15",
+      25.4
+     ],
+     [
+      "2026-12-16",
+      23.77
+     ],
+     [
+      "2026-12-17",
+      20.38
+     ],
+     [
+      "2026-12-18",
+      17.39
+     ],
+     [
+      "2026-12-21",
+      17.0
+     ]
+    ]
+   },
+   {
+    "id": "BTC",
+    "name": "Bitcoin",
+    "unit": "USDT",
+    "source": "Binance BTCUSDT daily candles",
+    "url": "https://www.binance.com/en/trade/BTC_USDT",
+    "pts": [
+     [
+      "2026-08-19",
+      69334.79
+     ],
+     [
+      "2026-08-20",
+      73025.15
+     ],
+     [
+      "2026-08-21",
+      78338.03
+     ],
+     [
+      "2026-08-22",
+      77074.93
+     ],
+     [
+      "2026-08-23",
+      77734.0
+     ],
+     [
+      "2026-08-24",
+      78992.75
+     ],
+     [
+      "2026-08-25",
+      78539.14
+     ],
+     [
+      "2026-08-26",
+      79023.75
+     ],
+     [
+      "2026-08-27",
+      80249.58
+     ],
+     [
+      "2026-08-28",
+      77845.87
+     ],
+     [
+      "2026-08-29",
+      78230.0
+     ],
+     [
+      "2026-08-30",
+      77682.0
+     ],
+     [
+      "2026-08-31",
+      78581.29
+     ],
+     [
+      "2026-09-01",
+      77439.0
+     ],
+     [
+      "2026-09-02",
+      77340.01
+     ],
+     [
+      "2026-09-03",
+      81270.37
+     ],
+     [
+      "2026-09-04",
+      79660.77
+     ],
+     [
+      "2026-09-05",
+      79831.75
+     ],
+     [
+      "2026-09-06",
+      80341.83
+     ],
+     [
+      "2026-09-07",
+      79112.01
+     ],
+     [
+      "2026-09-08",
+      78455.8
+     ],
+     [
+      "2026-09-09",
+      78306.43
+     ],
+     [
+      "2026-09-10",
+      76568.72
+     ],
+     [
+      "2026-09-11",
+      77225.7
+     ],
+     [
+      "2026-09-12",
+      77278.73
+     ],
+     [
+      "2026-09-13",
+      76842.01
+     ],
+     [
+      "2026-09-14",
+      78189.21
+     ],
+     [
+      "2026-09-15",
+      75644.48
+     ],
+     [
+      "2026-09-16",
+      76206.01
+     ],
+     [
+      "2026-09-17",
+      76417.01
+     ],
+     [
+      "2026-09-18",
+      80883.87
+     ],
+     [
+      "2026-09-19",
+      81249.99
+     ],
+     [
+      "2026-09-20",
+      81178.0
+     ],
+     [
+      "2026-09-21",
+      86620.0
+     ],
+     [
+      "2026-09-22",
+      86208.56
+     ],
+     [
+      "2026-09-23",
+      84397.6
+     ],
+     [
+      "2026-09-24",
+      84410.24
+     ],
+     [
+      "2026-09-25",
+      84099.99
+     ],
+     [
+      "2026-09-26",
+      84433.1
+     ],
+     [
+      "2026-09-27",
+      84472.0
+     ],
+     [
+      "2026-09-28",
+      83500.01
+     ],
+     [
+      "2026-09-29",
+      83663.66
+     ],
+     [
+      "2026-09-30",
+      83623.6
+     ],
+     [
+      "2026-10-01",
+      84880.05
+     ],
+     [
+      "2026-10-02",
+      84518.01
+     ],
+     [
+      "2026-10-03",
+      84753.56
+     ],
+     [
+      "2026-10-04",
+      86530.0
+     ],
+     [
+      "2026-10-05",
+      85766.87
+     ],
+     [
+      "2026-10-06",
+      85549.93
+     ],
+     [
+      "2026-10-07",
+      83321.81
+     ],
+     [
+      "2026-10-08",
+      81754.45
+     ],
+     [
+      "2026-10-09",
+      82635.55
+     ],
+     [
+      "2026-10-10",
+      82988.36
+     ],
+     [
+      "2026-10-11",
+      83773.12
+     ],
+     [
+      "2026-10-12",
+      81850.0
+     ],
+     [
+      "2026-10-13",
+      83169.0
+     ],
+     [
+      "2026-10-14",
+      81682.01
+     ],
+     [
+      "2026-10-15",
+      82245.93
+     ],
+     [
+      "2026-10-16",
+      81615.64
+     ],
+     [
+      "2026-10-17",
+      81491.04
+     ],
+     [
+      "2026-10-18",
+      82116.0
+     ],
+     [
+      "2026-10-19",
+      81938.4
+     ],
+     [
+      "2026-10-20",
+      83028.15
+     ],
+     [
+      "2026-10-21",
+      84093.42
+     ],
+     [
+      "2026-10-22",
+      81416.09
+     ],
+     [
+      "2026-10-23",
+      81189.43
+     ],
+     [
+      "2026-10-24",
+      80888.16
+     ],
+     [
+      "2026-10-25",
+      80154.09
+     ],
+     [
+      "2026-10-26",
+      80150.56
+     ],
+     [
+      "2026-10-27",
+      80909.77
+     ],
+     [
+      "2026-10-28",
+      81343.5
+     ],
+     [
+      "2026-10-29",
+      77991.89
+     ],
+     [
+      "2026-10-30",
+      77368.77
+     ],
+     [
+      "2026-10-31",
+      77582.02
+     ],
+     [
+      "2026-11-01",
+      78354.0
+     ],
+     [
+      "2026-11-02",
+      76816.0
+     ],
+     [
+      "2026-11-03",
+      77453.86
+     ],
+     [
+      "2026-11-04",
+      80504.01
+     ],
+     [
+      "2026-11-05",
+      76088.01
+     ],
+     [
+      "2026-11-06",
+      75844.0
+     ],
+     [
+      "2026-11-07",
+      75867.59
+     ],
+     [
+      "2026-11-08",
+      74851.44
+     ],
+     [
+      "2026-11-09",
+      75368.41
+     ],
+     [
+      "2026-11-10",
+      73796.06
+     ],
+     [
+      "2026-11-11",
+      74015.19
+     ],
+     [
+      "2026-11-12",
+      71460.0
+     ],
+     [
+      "2026-11-13",
+      68314.0
+     ],
+     [
+      "2026-11-14",
+      64150.0
+     ],
+     [
+      "2026-11-15",
+      65351.05
+     ],
+     [
+      "2026-11-16",
+      64882.87
+     ],
+     [
+      "2026-11-17",
+      64947.35
+     ],
+     [
+      "2026-11-18",
+      63068.22
+     ],
+     [
+      "2026-11-19",
+      61986.73
+     ],
+     [
+      "2026-11-20",
+      58951.51
+     ],
+     [
+      "2026-11-21",
+      60215.77
+     ],
+     [
+      "2026-11-22",
+      61271.08
+     ],
+     [
+      "2026-11-23",
+      61270.93
+     ],
+     [
+      "2026-11-24",
+      59832.0
+     ],
+     [
+      "2026-11-25",
+      60458.01
+     ],
+     [
+      "2026-11-26",
+      60577.18
+     ],
+     [
+      "2026-11-27",
+      59923.1
+     ],
+     [
+      "2026-11-28",
+      59373.34
+     ],
+     [
+      "2026-11-29",
+      60013.02
+     ],
+     [
+      "2026-11-30",
+      59612.76
+     ],
+     [
+      "2026-12-01",
+      59696.32
+     ],
+     [
+      "2026-12-02",
+      58934.83
+     ],
+     [
+      "2026-12-03",
+      52853.16
+     ],
+     [
+      "2026-12-04",
+      45500.0
+     ],
+     [
+      "2026-12-05",
+      43078.71
+     ],
+     [
+      "2026-12-06",
+      46428.74
+     ],
+     [
+      "2026-12-07",
+      47428.06
+     ],
+     [
+      "2026-12-08",
+      47328.08
+     ],
+     [
+      "2026-12-09",
+      50433.05
+     ],
+     [
+      "2026-12-10",
+      46920.25
+     ],
+     [
+      "2026-12-11",
+      46962.88
+     ],
+     [
+      "2026-12-12",
+      47625.38
+     ],
+     [
+      "2026-12-13",
+      47601.21
+     ],
+     [
+      "2026-12-14",
+      45740.22
+     ],
+     [
+      "2026-12-15",
+      44306.35
+     ],
+     [
+      "2026-12-16",
+      44038.03
+     ],
+     [
+      "2026-12-17",
+      44843.37
+     ],
+     [
+      "2026-12-18",
+      45741.63
+     ],
+     [
+      "2026-12-19",
+      47076.66
+     ],
+     [
+      "2026-12-20",
+      46442.97
+     ],
+     [
+      "2026-12-21",
+      45047.52
+     ],
+     [
+      "2026-12-22",
+      48033.77
+     ]
+    ]
+   }
+  ]
+ }
+}
