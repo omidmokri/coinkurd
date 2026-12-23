@@ -1019,6 +1019,7 @@
   Cell.prototype.tfSec = function () { var tf = P.parseTF(this.cfg.tf); return tf ? tf.sec : 3600; };
   Cell.prototype.load = function () {
     var self = this, c = this.cfg;
+    if (P.redir && P.redir(c.sym) !== c.sym) c.sym = P.redir(c.sym);          /* tgju's ounce → the real spot ounce (owner 2026-12-23) */
     if (this.sub) { this.sub.off(); this.sub = null; }
     this.bars = []; this.disp = []; this.state = 'load'; this.feed = null; this.lastSel = null; this.btMarks = null; this._btHist = null;
     this.main.setData([]); this.clearInds();
@@ -1914,7 +1915,7 @@
     if (this.sub) this.sub.off(); if (this.replay && P.replayStop) P.replayStop(this, true);
     if (this.ro) this.ro.disconnect(); if (this.drawer) this.drawer.destroy(); try { this.chart.remove(); } catch (e) { } this.el.remove();
   };
-  Cell.prototype.setSym = function (sym) { if (!SYM_RE.test(sym) || !hasLogo(sym) || sym === this.cfg.sym) return; this.cfg.sym = sym; if (this.replay && P.replayStop) P.replayStop(this, true); this.load(); this.drawer.select(null); try { this.scw(); } catch (e) { } save(); emit('sym', this); };
+  Cell.prototype.setSym = function (sym) { if (P.redir) sym = P.redir(sym); if (!SYM_RE.test(sym) || !hasLogo(sym) || sym === this.cfg.sym) return; this.cfg.sym = sym; if (this.replay && P.replayStop) P.replayStop(this, true); this.load(); this.drawer.select(null); try { this.scw(); } catch (e) { } save(); emit('sym', this); };
   Cell.prototype.setEx = function (ex) {
     var self = this;
     ex = P.EX && P.EX[ex] && ex !== 'binance' ? ex : null;
@@ -2677,7 +2678,7 @@
   P.fsearch = { norm: fsNorm, index: fsIndex, score: fsScore };
   /* names traders type for a market listed under another name: the world gold and silver ounce in dollars are XAUUSD and
      XAGUSD on TradingView (Omid Dabbaghchi Mokri) */
-  var SYMALIAS = { IR_ONS: ['XAUUSD', 'XAU', 'GOLD'], IR_SILVER: ['XAGUSD', 'XAG', 'SILVER'] };
+  var SYMALIAS = { FX_XAUUSD: ['XAUUSD', 'XAU', 'GOLD', 'XAU/USD', 'انس', 'انس طلا', 'ئۆنس'], FX_XAGUSD: ['XAGUSD', 'XAG', 'SILVER', 'XAG/USD', 'انس نقره'] };
   function symbolSearch(q, onPick) {             /* onPick: the watchlist's «add» uses the same search, every market */
     var pick = typeof onPick === 'function' ? onPick : applySym;
     var box = h('<div class="pm-ss"><div class="pm-sshead"><input class="pm-in" type="search" autocomplete="off" spellcheck="false"><div class="pm-sscat" role="tablist"></div><div class="pm-sssub"></div></div><div class="pm-ssl" role="listbox"></div><p class="pm-note pm-ssn"></p></div>');
@@ -2723,7 +2724,7 @@
     function source() { return listOf(cat, sub); }
     function listOf(cat, sub) {
       if (!M) return [];
-      var loc = M.loc || [], xq = M.xq || [], goldC = function (x) { return /^(XAUT|PAXG)(_|$)/.test(x); };
+      var SPOTM = P.metals ? P.metals() : [], loc = M.loc || [], xq = M.xq || [], goldC = function (x) { return /^(XAUT|PAXG)(_|$)/.test(x); };
       /* gold and silver: the world ounce in dollars (tgju) for every reader, Iran's own gold and coin markets as well
          where the toman is the currency or the reader is Persian or Kurdish, plus the tokenised ounces on Binance */
       var metal = M.ir.filter(function (x) { var g = P.irGroup(x); return IRC ? /gold|coin|silver/.test(g) : /gold|silver/.test(g) && (P.inst(x) || {}).quote === 'USD'; });
@@ -2734,9 +2735,9 @@
         sub === 'irt' ? M.irt : sub === 'loc' ? loc : M.usdt.concat(xq, M.bs || [], IRC ? M.irt : [], loc);
       if (cat === 'fut') return M.fut || [];
       if (cat === 'fxc') return sub === 'forex' ? (M.fx2 || []) : sub === 'fx' ? irfx : (M.fx2 || []).concat(irfx);
-      if (cat === 'gold') return metal.concat(M.usdt.filter(goldC), loc.filter(goldC));
+      if (cat === 'gold') return SPOTM.concat(metal, M.usdt.filter(goldC), loc.filter(goldC));
       if (cat === 'idx') return sub === 'gm' ? (M.gm || []) : sub === 'dom' ? (M.dom || []) : (M.gm || []).concat(M.dom || []);
-      return (IRC ? M.ir : []).concat(M.usdt, xq, M.dom || [], M.fx2 || [], M.gm || [], metal, loc, IRC ? M.irt : [], M.fut || [], M.bs || []);
+      return SPOTM.concat(IRC ? M.ir : [], M.usdt, xq, M.dom || [], M.fx2 || [], M.gm || [], metal, loc, IRC ? M.irt : [], M.fut || [], M.bs || []);
     }
     function paintSrc(all) {
       var ex = [], sig; all.forEach(function (x) { var e = exOf(x); if (e && ex.indexOf(e) < 0) ex.push(e); }); ex.sort();

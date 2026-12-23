@@ -170,6 +170,7 @@
     var xq = /^([A-Z0-9]{1,12})_(BTC|ETH|BNB)$/.exec(sym);       /* a coin against bitcoin, ether or BNB, straight from Binance */
     if (xq && xq[1] !== xq[2]) return { sym: sym, kind: 'xq', base: xq[1], quote: xq[2], logo: '/data/logos/' + xq[1] + '.png', coin: xq[1], src: 'Binance', minSec: 1 };
     var xm = /^FX_([A-Z]{3})([A-Z]{3})$/.exec(sym);   /* a world pair: USD here is the real dollar, so the US flag (Omid Dabbaghchi Mokri) */
+    if (xm && METAL[xm[1]] && xm[2] === 'USD') return { sym: sym, kind: 'fx2', base: xm[1], quote: 'USD', name: METAL[xm[1]][0], logo: METAL[xm[1]][1], coin: null, src: 'Dukascopy', minSec: 900, metal: true };
     if (xm && xm[1] !== xm[2]) return { sym: sym, kind: 'fx2', base: xm[1], quote: xm[2], logo: P.fx ? P.fx.flag(xm[1] === 'USD' ? 'USN' : xm[1]) : '', coin: null, src: 'fx', minSec: FXR && FXR.indexOf(xm[1] + xm[2]) >= 0 ? 3600 : 86400 };
     var fm = /^([A-Z0-9]{1,12})_([A-Z]{3})$/.exec(sym);
     if (fm) {
@@ -179,6 +180,10 @@
     }
     return { sym: sym, kind: 'usdt', base: sym, quote: 'USDT', logo: '/data/logos/' + sym + '.png', coin: sym, src: 'Binance', minSec: 1 };
   };
+  /* FX_XAUUSD, FX_XAGUSD: the world ounce of gold and silver in dollars, real spot (see M15 below) */
+  var METAL = { XAU: [N('طلا (انس جهانی)', 'زێڕ (ئۆنسی جیهانی)', 'الذهب (أونصة)', 'Gold spot (ounce)'), '/assets/pro/ic/ons.svg'],
+    XAG: [N('نقره (انس جهانی)', 'زیو (ئۆنسی جیهانی)', 'الفضة (أونصة)', 'Silver spot (ounce)'), '/assets/pro/ic/silver.svg'] };
+  P.metals = function () { return ['FX_XAUUSD', 'FX_XAGUSD']; };
   P.logo = function (sym) { var i = P.inst(sym); return i ? i.logo : ''; };
   /* the pair as people say it: BTC/USDT · BTC/تومان · دلار آمریکا */
   P.pair = function (sym, short) {
@@ -186,6 +191,7 @@
     if (i.kind === 'ir') return short ? i.base : i.name[l] || i.name.en;
     if (i.kind === 'gm') return short ? i.base : (i.name[l] || i.name.en) + ' (' + i.base + ')';
     if (i.kind === 'fut') return i.base + '1!';
+    if (i.kind === 'fx2' && i.metal) return short || !i.name ? i.base + i.quote : (i.name[l] || i.name.en) + ' (' + i.base + i.quote + ')';
     if (i.kind === 'fiat' || i.kind === 'fxr' || i.kind === 'fx2' || i.kind === 'xq') return i.base + '/' + i.quote;
     return i.base + '/' + (i.quote === 'IRT' ? (TMN[l] || TMN.en) : 'USDT');
   };
@@ -196,6 +202,7 @@
   P.precFor = function (sym, p) {
     var i = P.inst(sym);
     if (i && i.kind === 'gm' && (i.grp === 'crypto' || i.grp === 'cidx')) return 2;
+    if (i && i.kind === 'fx2' && i.metal) return i.base === 'XAU' ? 2 : 3;                 /* as TradingView's OANDA:XAUUSD and XAGUSD */
     if (i && (i.kind === 'fiat' || i.kind === 'fxr' || i.kind === 'fx2') && P.fx) return P.fx.prec(i.quote, p);
     return P.isToman(sym) && Math.abs(p) >= 1000 ? 0 : P.prec(p);
   };
@@ -208,7 +215,11 @@
   /* funds whose tgju numbers can't be trusted (history stops weeks ago, the price stands still or moves against the metal
      the fund holds): left out of every list; a chart already saved on one still opens */
   var IRHIDE = { GFLOTUSS: 1, GFNAHAL: 1, SFSILVER: 1, SFSIMIN: 1, SFNOGHRABI: 1, SFNOGHRAN: 1, SFNOGHRIN: 1 };
-  P.irList = function () { return CAT.filter(function (r) { return !IRHIDE[r[0]]; }).map(function (r) { return 'IR_' + r[0]; }).filter(P.hasLogo); };
+  /* tgju's ounce of gold and silver in dollars: its hours stop in July 2026 and its days are flat (owner 2026-12-23), so a
+     chart on them opens the real spot ounce instead (FX_XAUUSD, FX_XAGUSD); their price still feeds the toman tables */
+  var REDIR = { IR_ONS: 'FX_XAUUSD', IR_SILVER: 'FX_XAGUSD' };
+  P.redir = function (sym) { return REDIR[sym] || sym; };
+  P.irList = function () { return CAT.filter(function (r) { return !IRHIDE[r[0]] && !REDIR['IR_' + r[0]]; }).map(function (r) { return 'IR_' + r[0]; }).filter(P.hasLogo); };
   P.irGroup = function (sym) { var i = P.inst(sym); return i && i.grp; };
 
   /* ---------------------------------------------------------------- tgju */
@@ -585,8 +596,29 @@
      them (weeks start on Monday, as on TradingView). The yuan, rupee, real, won and rouble have no free candles, so those
      pairs keep the daily reference rates below, as does any pair the store has not got yet. */
   var FXR = ['EURUSD', 'USDJPY', 'GBPUSD', 'AUDUSD', 'USDCAD', 'USDCHF', 'NZDUSD', 'EURJPY', 'EURGBP', 'GBPJPY', 'EURCHF', 'AUDJPY',
-    'CADJPY', 'CHFJPY', 'EURAUD', 'EURCAD', 'AUDNZD', 'GBPAUD', 'GBPCAD', 'USDTRY', 'USDMXN', 'USDZAR', 'USDSEK', 'USDNOK', 'USDPLN'];
+    'CADJPY', 'CHFJPY', 'EURAUD', 'EURCAD', 'AUDNZD', 'GBPAUD', 'GBPCAD', 'USDTRY', 'USDMXN', 'USDZAR', 'USDSEK', 'USDNOK', 'USDPLN',
+    'XAUUSD', 'XAGUSD'];
   var FXO = null, FXO_AT = 0, FXW0 = 345600;                           /* 1970-01-05, a Monday */
+  /* owner 2026-12-23 (Omid Dabbaghchi Mokri): «دادهای طلا روتایم فریم های اصلی دقیق نیست و آپدیت نیست». The world ounce of
+     gold and silver in dollars is real spot now, as on TradingView's OANDA:XAUUSD: Dukascopy's bid candles from the store
+     (15 minutes since 2025, hours since 2019, the forex day), and the bar still open from the site's own server, which
+     reads Swissquote's public bid every few seconds (no free live gold price answers a browser directly). */
+  var M15 = { XAUUSD: 1, XAGUSD: 1 }, SPOT = 'https://77-216-236-152.sslip.io/v1/candles?s=FX_';
+  /* intraday bars from 2 hours to 12 start with the forex day at 17:00 New York, as on TradingView and the brokers
+     (a 4-hour chart: 17:00, 21:00, 01:00 … New York); New York's offset is read once per day, daylight saving included */
+  var NYO = {}, NYF = null;
+  function nyOff(t) {
+    var k = Math.floor(t / 86400); if (NYO[k] != null) return NYO[k];
+    var o = 18000;
+    try {
+      NYF = NYF || new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' });
+      var u = (k * 86400 + 43200) * 1000, q = {}; NYF.formatToParts(new Date(u)).forEach(function (p) { q[p.type] = +p.value; });
+      var loc = Date.UTC(q.year, q.month - 1, q.day, q.hour % 24, q.minute); o = Math.round((u - loc) / 1000);
+    } catch (e) { }
+    return (NYO[k] = o);
+  }
+  function fxDay0(t) { var o = nyOff(t), s = t - o + 25200; return s - ((s % 86400) + 86400) % 86400 - 25200 + o; }
+  P.fxDay0 = fxDay0;
   function fxoIndex() {
     if (FXO && Date.now() - FXO_AT > 6e5) FXO = null;
     if (!FXO) { FXO_AT = Date.now(); FXO = P.getJSON('/data/fxo/index.json?v=' + Math.floor(Date.now() / 6e5), 8000).then(function (j) { return j && j.s ? j : null; }, function () { FXO = null; return null; }); }
@@ -594,7 +626,8 @@
   }
   function fxoChunks(base, a, b) {
     var d = new Date(a * 1000), e = new Date(b * 1000), y = d.getUTCFullYear(), m = d.getUTCMonth(), ey = e.getUTCFullYear(), em = e.getUTCMonth(), out = [];
-    if (base === '1h') { while (y < ey || (y === ey && m <= em)) { out.push(y + '-' + (m < 9 ? '0' : '') + (m + 1)); if (++m > 11) { m = 0; y++; } } }
+    if (base === '15m') { for (var w = a - (((a - FXW0) % 604800) + 604800) % 604800; w <= b; w += 604800) out.push(new Date(w * 1000).toISOString().slice(0, 10)); }
+    else if (base === '1h') { while (y < ey || (y === ey && m <= em)) { out.push(y + '-' + (m < 9 ? '0' : '') + (m + 1)); if (++m > 11) { m = 0; y++; } } }
     else for (; y <= ey; y++) out.push(String(y));
     return out;
   }
@@ -618,6 +651,17 @@
   }
   function fxoBars(rows, tf, bsec) {
     if (tf.sec === bsec && !tf.mon) return rows.slice();
+    if (tf.sec < 86400 && !tf.mon && tf.u !== 'w' && tf.u !== 'd') {
+      var o2 = [], c2 = null, d0 = null, dEnd = -1;
+      for (var j = 0; j < rows.length; j++) {
+        var r = rows[j];
+        if (r.t >= dEnd || r.t < d0) { d0 = fxDay0(r.t); dEnd = d0 + 86400; }
+        var kk = d0 + Math.floor((r.t - d0) / tf.sec) * tf.sec;
+        if (!c2 || c2.t !== kk) { c2 = { t: kk, o: r.o, h: r.h, l: r.l, c: r.c, v: r.v }; o2.push(c2); }
+        else { if (r.h > c2.h) c2.h = r.h; if (r.l < c2.l) c2.l = r.l; c2.c = r.c; c2.v += r.v; }
+      }
+      return o2;
+    }
     if (tf.u === 'w') {
       var out = [], cur = null;
       for (var i = 0; i < rows.length; i++) {
@@ -640,16 +684,43 @@
   Fx2Feed.prototype.start = function () {
     var self = this, tf = this.tf;
     if (!this.real) return this.startRef();
-    if (tf.sec < 3600 || (tf.sec < 86400 && tf.sec % 3600 && !tf.dec)) { this.state = 'error'; this.err = 'tf'; this.tell('state'); return; }
+    var q15 = !!M15[this.pair] && tf.sec < 3600 && tf.sec % 900 === 0 && !tf.dec;
+    if (!q15 && (tf.sec < 3600 || (tf.sec < 86400 && tf.sec % 3600 && !tf.dec))) { this.state = 'error'; this.err = 'tf'; this.tell('state'); return; }
     this.state = 'load'; this.tell('state');
-    var base = tf.sec >= 86400 ? '1d' : '1h', bsec = base === '1d' ? 86400 : 3600, need = Math.min(60000, 1500 * Math.ceil(tf.sec / bsec));
+    var base = q15 ? '15m' : tf.sec >= 86400 ? '1d' : '1h', bsec = q15 ? 900 : base === '1d' ? 86400 : 3600, need = Math.min(60000, 1500 * Math.ceil(tf.sec / bsec));
     this.fbase = base; this.fbsec = bsec; this.fneed = need;
     fxoRows(this.pair, base, need, null).then(function (S) {
       if (self.dead) return;
       if (!S.rows.length) throw new Error('empty');
       self.rows = S.rows; self.full = S.done; self.fxo = true;
-      self.state = 'snap'; self.setBars(fxoBars(S.rows, tf, bsec)); self.tell('state'); self.poll();
-    }).catch(function () { if (self.dead) return; self.real = false; self.startRef(); });
+      self.state = 'snap'; self.setBars(fxoBars(S.rows, tf, bsec)); self.tell('state'); self.poll(); if (M15[self.pair]) self.spot();
+    }).catch(function () { if (self.dead) return; if (M15[self.pair]) { self.state = 'error'; self.err = 'nodata'; self.tell('state'); return; } self.real = false; self.startRef(); });
+  };
+  /* gold and silver: the bars the store has not got yet (the last hour or two, and the bar still open) from the site's
+     server every 5 seconds, built there from the same store and Swissquote's live bid; the server's answer for a bar
+     replaces the store's, newer bars are added. A server that does not answer leaves the store's bars as they are. */
+  Fx2Feed.prototype.spot = function () {
+    var self = this; clearTimeout(this.st);
+    if (this.dead) return;
+    if (document.hidden) { this.st = setTimeout(function () { self.spot(); }, 5000); return; }
+    P.getJSON(SPOT + this.pair + '&tf=' + encodeURIComponent(this.tf.id), 9000).then(function (j) {
+      if (self.dead || !j || !Array.isArray(j.k) || !self.bars.length) return;
+      var bars = self.bars, last = bars[bars.length - 1].t, from = last - 3 * self.tf.sec, add = [], ch = false, i, k;
+      for (i = 0; i < j.k.length; i++) {
+        k = j.k[i]; var t = Math.floor(+k[0] / 1000), b = { t: t, o: +k[1], h: +k[2], l: +k[3], c: +k[4], v: +k[5] || 0 };
+        if (!(t >= from) || !(b.o > 0 && b.h > 0 && b.l > 0 && b.c > 0)) continue;
+        add.push(b);
+      }
+      if (!add.length) return;
+      var m = {}; for (i = Math.max(0, bars.length - 10); i < bars.length; i++) m[bars[i].t] = i;
+      add.forEach(function (b) {
+        var ix = m[b.t];
+        if (ix != null) { var a = bars[ix]; if (a.o !== b.o || a.h !== b.h || a.l !== b.l || a.c !== b.c) { bars[ix] = b; ch = true; } }
+        else if (b.t > bars[bars.length - 1].t) { bars.push(b); ch = true; }
+      });
+      self.live = true;
+      if (ch) { self.at = Date.now(); self.tell('tick', { bar: bars[bars.length - 1], isNew: false, closed: false }); self.tell('reset'); }
+    }).catch(function () { }).then(function () { if (!self.dead) self.st = setTimeout(function () { self.spot(); }, 5000); });
   };
   /* the store is read again every 10 minutes (it changes once an hour): the newest candles replace the ones shown */
   Fx2Feed.prototype.poll = function () {
@@ -660,7 +731,12 @@
         if (self.dead || !S.rows.length || !self.rows) return;
         var cut = S.rows[0].t, keep = self.rows.filter(function (b) { return b.t < cut; }), all = keep.concat(S.rows);
         var a = self.rows[self.rows.length - 1], z = all[all.length - 1];
-        if (all.length !== self.rows.length || a.t !== z.t || a.c !== z.c || a.h !== z.h || a.l !== z.l) { self.rows = all; self.setBars(fxoBars(all, self.tf, self.fbsec)); }
+        if (all.length !== self.rows.length || a.t !== z.t || a.c !== z.c || a.h !== z.h || a.l !== z.l) {
+          self.rows = all; var nb = fxoBars(all, self.tf, self.fbsec);
+          /* the live bars the server gave after the store's last one stay until the store has them */
+          if (self.live && nb.length) { var zt = nb[nb.length - 1].t; nb = nb.concat(self.bars.filter(function (b) { return b.t > zt; })); }
+          self.setBars(nb);
+        }
       }).catch(function () { }).then(function () { self.poll(); });
     }, 6e5);
   };
@@ -691,7 +767,7 @@
     }).catch(function () { if (self.dead) return; self.state = 'error'; self.err = 'rate'; self.tell('state'); });
   };
   Fx2Feed.prototype.stop = function () {
-    this.dead = true; clearTimeout(this.pt);
+    this.dead = true; clearTimeout(this.pt); clearTimeout(this.st);
     if (this.onRate) [this.RB, this.RQ].forEach(function (R) { var i = R.subs.indexOf(this.onRate); if (i >= 0) R.subs.splice(i, 1); }, this);
     if (this.rated) { this.RB.use(false); this.RQ.use(false); }
     delete FEEDS[this.key];
