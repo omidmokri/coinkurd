@@ -21,7 +21,8 @@ import os
 import sys
 import time
 from collections import defaultdict
-from datetime import datetime, timezone
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -32,6 +33,7 @@ H = 3600_000
 HOLD = 24
 MIN_N = 30
 ALPHA = 0.05
+EVERY_H = 23                                           # hours between two audits
 
 
 def load(p, d):
@@ -111,6 +113,15 @@ def fetch_bars(coin, t0, t1, fetch=None):
 
 
 def main():
+    # Three months of hourly bars for some 260 coins move the answer very little in an hour, and this took five
+    # minutes of every build. So: once a day (SCANAUDIT_FORCE=1 runs it now).
+    try:
+        age = datetime.now(timezone.utc) - datetime.fromisoformat(load(OUT, {})["updated_at"])
+        if age < timedelta(hours=EVERY_H) and os.environ.get("SCANAUDIT_FORCE") != "1":
+            print(f"scanaudit: {age.total_seconds() / 3600:.1f} h old, next after {EVERY_H} h")
+            return
+    except (KeyError, ValueError, TypeError):
+        pass
     log = load(LOG, {})
     items = log.get("items", [])
     if not items:
@@ -121,16 +132,20 @@ def main():
     t0 = (min(f["t_ms"] for f in fs) // H) * H
     t1 = (now // H) * H - HOLD * H                       # last hour whose 24h exit already exists
     bars, failed = {}, 0
-    for c in sorted({f["coin"] for f in fs}):
+
+    def one(c):
         try:
-            op = fetch_bars(c, t0, now)
+            return c, fetch_bars(c, t0, now), None
         except Exception as e:  # noqa: BLE001
-            failed += 1
-            print(f"scanaudit {c}: {e}")
-            op = {}
-        if op:
-            bars[c] = op
-        time.sleep(0.05)
+            return c, {}, e
+
+    with ThreadPoolExecutor(4) as pool:                  # four at a time: far under Binance's limit (weight 2 a call)
+        for c, op, err in pool.map(one, sorted({f["coin"] for f in fs})):
+            if err is not None:
+                failed += 1
+                print(f"scanaudit {c}: {err}")
+            if op:
+                bars[c] = op
     if not bars:
         print("scanaudit: no market data — keeping the old file")
         return

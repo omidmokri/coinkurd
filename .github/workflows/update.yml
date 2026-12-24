@@ -135,7 +135,7 @@ jobs:
         timeout-minutes: 6
         run: python scripts/scanlog.py
 
-      - name: Scanner audit (each pattern vs the same coins at other hours, exact shift test)
+      - name: Scanner audit (each pattern vs the same coins at other hours, exact shift test; once a day)
         continue-on-error: true
         timeout-minutes: 5
         run: python scripts/scanaudit.py
@@ -360,7 +360,8 @@ jobs:
         continue-on-error: true
         timeout-minutes: 5
         env:
-          HYPE_FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
+          # by hand only: the chain starts its runs by workflow_dispatch too, so "daily" was computed on every run
+          HYPE_FORCE: ${{ github.event_name == 'workflow_dispatch' && github.actor != 'github-actions[bot]' && '1' || '0' }}
         run: python scripts/hype.py
 
       - name: Silent exit detector (hourly)
@@ -565,9 +566,27 @@ jobs:
         continue-on-error: true
         run: python scripts/build_map.py
 
+      # a fresh checkout makes every picture look new, and all 370 were compressed again on every run (100 s):
+      # the copies are kept between runs under the SHA-256 of their picture. Saved right here, not at the end of
+      # the job, so a run that is cut off later still leaves them for the next one.
+      - name: WebP copies of earlier runs
+        id: webpcache
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/entekhab-webp
+          key: webp1-${{ hashFiles('data/deepimg/*.jpg', 'assets/ic3d/*.png', 'assets/coin-*.png') }}
+          restore-keys: webp1-
       - name: Make the WebP copies of new pictures
         continue-on-error: true
-        run: python -I scripts/webp.py
+        run: WEBP_CACHE="$HOME/.cache/entekhab-webp" python -I scripts/webp.py
+      - name: Keep the WebP copies for the next run
+        if: steps.webpcache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.cache/entekhab-webp
+          key: ${{ steps.webpcache.outputs.cache-primary-key }}
 
       - name: Rebuild the markets library (data/library.json)
         continue-on-error: true

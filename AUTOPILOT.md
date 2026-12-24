@@ -363,6 +363,14 @@ The site's strategy (agreed with the owner, 2026-11-07):
     repository's Branches page. Harmless meanwhile (it points at a commit already on main). Do not retry.
 
 ## Log (newest first)
+### 2026-12-24 · The full build fits its 30 minutes again (owner's request in chat, not by the loop)
+- Every full run since 06:11 UTC was cut off at `timeout-minutes: 30` before its deploy; only the light rebuild was publishing. A normal run already took
+  28 to 30 minutes, and the day's new pages and languages added about five.
+- `scripts/scanaudit.py` ran into its 5-minute cap on every run: now once a day (`EVERY_H`, `SCANAUDIT_FORCE=1` for now) and four requests at a time.
+- `scripts/logos.py` read CoinGecko's whole list for five coins that no source has a logo for: asked again after a week (80 s a run).
+- `scripts/hype.py` is daily, but the chain's own runs forced it: only a run started by hand does now (75 s).
+- `scripts/webp.py` compressed all 370 pictures on every run: with `WEBP_CACHE` (update.yml only) unchanged ones come from the cache (100 s). Same bytes.
+- The limit itself is unchanged. When a run passes 28 minutes again, look at the language steps (`i18n_site.py`, `build_lang_pages.py`) first.
 ### 2026-12-24 · The chat's wallet in plain words, and every step of it made to work (owner's request on a call, not by the loop)
 - Guide in the chat, six folds from zero: satoshi, mint, token, Cashu; practice; money in, moving, out; Bluetooth; other wallets with official links
   (Cashu.me, Minibits, Wallet of Satoshi, Phoenix, Alby); the risks. fa, ckb, en by hand, kmr by hand in `data/i18n_fixes.json`, the rest by the usual run.

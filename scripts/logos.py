@@ -57,7 +57,17 @@ def main():
     have = {f[:-4] for f in os.listdir(L) if f.endswith(".png")}
     need = want - have
     print("coins:", len(want), f"(binance usdt: {len(bb)})", "have:", len(have), "need:", len(need))
-    if need:
+    # The few coins that no source had a logo for are asked about again after a week, not on every run: reading
+    # CoinGecko's list for them alone took 80 seconds of each build (2026-12-24).
+    try:
+        asked_at = json.load(open(os.path.join(L, "nologo.json")))
+        week = time.time() - 7 * 86400
+        new = {s for s in need if float(asked_at.get(s, 0)) < week}
+    except Exception:  # noqa: BLE001
+        new = need
+    if need and not new:
+        print("no logo anywhere yet, asked within the week:", sorted(need))
+    if new:
         img = {}
         t_gecko = time.time() + 120                          # the CI step has 6 minutes: paging and searching stop in time to download and index
         for page in range(1, 7):
