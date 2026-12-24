@@ -208,7 +208,7 @@ def ok(cond, what):
 def edition(age=0, saved=0, key="2026-12-24:m", cap="متن گزارش\n\n#بیت_کوین", n=10):
     t = datetime.now(timezone.utc)
     return {"key": key, "slot": (t - timedelta(minutes=age)).isoformat(), "saved_at": (t + timedelta(seconds=saved)).isoformat(),
-            "caption": cap, "base": URL + "/raw/" + SHA + "/",
+            "caption": cap, "approved": True, "base": URL + "/raw/" + SHA + "/",
             "files": [{"name": f"{i:02d}.jpg", "sha256": hashlib.sha256(b).hexdigest()} for i, b in enumerate(PICS[:n], 1)]}
 
 
@@ -319,6 +319,20 @@ for root, _, fs in os.walk(T + "/ig"):
     allout += "".join(open(os.path.join(root, f), encoding="utf-8").read() for f in fs)
 ok(TOKEN not in allout, "the key is in no log, message or saved file")
 
+fresh(day=dict(edition(key="2026-12-24:d", n=1), approved="yes"), ed={k: v for k, v in edition().items() if k != "approved"}); tick(3)
+ok(not G["created"] and not G["uploads"] and not P.state()["done"], "a report without Omid's yes is left alone, on both pages")
+fresh(on=False, ed=False, pages=None)
+with contextlib.redirect_stdout(buf):
+    P.link()
+ok(P.pages() == BOTH and not G["created"] and not G["uploads"] and not G["posts"], "link only reads, and writes the two pages down")
+fresh(on=False, pages=None); G["channels"].pop(2)
+try:
+    P.link(); bad = True
+except P.Refused:
+    bad = False
+ok(not bad and not P.pages(), "link without the Facebook Page says so")
+ok(TOKEN not in buf.getvalue(), "and shows no key")
+
 print("bot")
 SIG = '<a href="https://t.me/x">CK</a> 📸<a href="https://www.instagram.com/coin_kurd">Instagram</a>'
 cap = '<b>📊 گزارش &amp; بازار</b>\n\n🌐 <a href="https://entekhab.net/">سایت انتخاب؛ داده‌های زنده</a>\n\n#الف #ب\n\n' + SIG
@@ -340,6 +354,7 @@ for i in range(2):
     ok(B.deliver(T + "/ig"), "pushed")
 ed = P.read(T + "/ig/bot/edition.json")
 g = lambda *a: subprocess.run(["git", "-C", bare, *a], capture_output=True, text=True, check=True).stdout
+ok(ed["approved"] is False and not B.PAGE_APPROVED, "the ten pictures are not marked approved before Omid's yes")
 ok(g("rev-list", "--count", B.BRANCH).strip() == "1" and ed["base"].split("/")[-2] == g("rev-parse", B.BRANCH).strip(), "one commit on the outbox, its id in the note")
 ok(g("ls-tree", "--name-only", B.BRANCH).split() == [f"{i:02d}.jpg" for i in range(1, 11)] + ["edition.json"], "only the ten pictures and the note are public")
 ok(not B.deliver(T + "/ig"), "nothing left to push")
@@ -351,7 +366,7 @@ ok(not B.daily(T + "/ig", day(5, 19)) and not B.daily(T + "/ig", day(6, 31)) and
 ok(B.daily(T + "/ig", day(5, 21)) and not B.daily(T + "/ig", day(5, 40)) and len(made_at) == 1, "once a day")
 ok(B.deliver(T + "/ig", "daily"), "pushed")
 dd, ee = P.read(T + "/ig/bot/daily.json"), P.read(T + "/ig/bot/edition.json")
-ok(dd["key"] == "2026-12-25:d" and dd["slot"] == day(5, 30).isoformat() and len(dd["files"]) == 2 and ee["key"] == "2026-12-25:e", "a note of its own, due at 05:30 UTC; Facebook's note untouched")
+ok(dd["approved"] is True and dd["key"] == "2026-12-25:d" and dd["slot"] == day(5, 30).isoformat() and len(dd["files"]) == 2 and ee["key"] == "2026-12-25:e", "a note of its own, due at 05:30 UTC; Facebook's note untouched")
 ok(g("rev-list", "--count", "instagram-daily").strip() == "1" and ee["base"].split("/")[-2] == g("rev-parse", B.BRANCH).strip(), "a branch of its own")
 said.clear(); real_time = B.time.time
 B.CFG["daily"] = lambda t: 1 / 0

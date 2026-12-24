@@ -32,6 +32,7 @@ REPO = os.environ.get("GITHUB_REPOSITORY", "omidmokri/coinkurd")
 BRANCH = "instagram-outbox"
 FEEDS = {"report": ("pending", "edition.json", BRANCH), "daily": ("pending-daily", "daily.json", "instagram-daily")}
 DAILY_AT = (5, 30)                            # UTC: nine in the morning in Tehran; the evening (17:30) is for the reels
+PAGE_APPROVED = False                         # True only after Omid's typed yes to the ten pictures on the Facebook Page
 DAILY_APPROVED = False                        # True only after Omid has said yes to the design of daily_report.py
 MAX_AGE = timedelta(hours=2)                  # a report older than this is not handed over: its prices are stale
 CAP_MAX = 2200                                # Instagram's caption limit
@@ -70,8 +71,8 @@ def _write(path, data):
     os.replace(tmp, path)
 
 
-def save(out, key, slot, pics, caption):
-    """the edition as files: 01.jpg … and edition.json with their checksums"""
+def save(out, key, slot, pics, caption, approved):
+    """the edition as files: 01.jpg … and edition.json with their checksums. The poster leaves one alone that is not approved"""
     tmp = out + ".new"
     shutil.rmtree(tmp, ignore_errors=True)
     os.makedirs(tmp)
@@ -79,7 +80,8 @@ def save(out, key, slot, pics, caption):
     for i, b in enumerate(pics, 1):
         _write(os.path.join(tmp, f"{i:02d}.jpg"), b)
         files.append({"name": f"{i:02d}.jpg", "sha256": hashlib.sha256(b).hexdigest()})
-    ed = {"key": key, "slot": slot, "saved_at": datetime.now(timezone.utc).isoformat(), "caption": caption, "files": files}
+    ed = {"key": key, "slot": slot, "saved_at": datetime.now(timezone.utc).isoformat(), "caption": caption,
+          "approved": approved is True, "files": files}
     _write(os.path.join(tmp, "edition.json"), json.dumps(ed, ensure_ascii=False, indent=1))
     shutil.rmtree(out, ignore_errors=True)
     os.replace(tmp, out)
@@ -115,7 +117,7 @@ def hand_over(key, slot, pics, cap, sig=""):
             return False
         pics = list(pics)
         text = caption_for(cap, sig)
-        save(os.path.join(h, "bot", "pending"), key, slot, pics, text)
+        save(os.path.join(h, "bot", "pending"), key, slot, pics, text, PAGE_APPROVED)
         _WAKE.set()
         return True
     except Exception as ex:
@@ -142,7 +144,7 @@ def daily(h, t):
         pics = list(pics)
         if not 1 <= len(pics) <= 10:
             raise ValueError(f"{len(pics)} pictures")
-        save(os.path.join(h, "bot", "pending-daily"), key, due.isoformat(), pics, caption_for(text))
+        save(os.path.join(h, "bot", "pending-daily"), key, due.isoformat(), pics, caption_for(text), True)
         _write(p, json.dumps({"key": key, "made": True}))
         return True
     except Exception as ex:

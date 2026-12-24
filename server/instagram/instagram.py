@@ -9,7 +9,10 @@ one post of its pictures and text on that page.
 
 What it guarantees
   • it posts only while the switch /config/on exists, only reports made after the switch was turned on, never before
-    their hour, and only on the pages «check» has written down: the Instagram account ACCOUNT and the one Facebook Page
+    their hour, and only on the pages «link» or «check» has written down: the Instagram account ACCOUNT and the one
+    Facebook Page
+  • it posts only a report the bot has marked as approved, which the bot does for a page only after Omid's own yes to it;
+    a note without that mark is left alone
   • Instagram never gets the morning/evening report, and Facebook never gets Instagram's
   • each page has its own record: one that fails neither stops nor repeats the other
   • the pictures are compared with the bot's checksums before Buffer gets them
@@ -18,7 +21,7 @@ What it guarantees
   • a report older than MAX_AGE is dropped, never posted late with old prices
   • the key goes to Buffer only, over HTTPS, and is cut out of every message and log line
 
-instagram.py run | check (everything except publishing) | status
+instagram.py run | link (reads only: the key and the pages) | check (everything except publishing) | status
 """
 import base64
 import hashlib
@@ -181,7 +184,7 @@ def usable(c):
 
 
 def pages():
-    """what «check» wrote down; the service posts nowhere else"""
+    """what «link» or «check» wrote down; the service posts nowhere else"""
     return read(os.path.join(SHARED, "poster", "pages.json")) or {}
 
 
@@ -353,7 +356,7 @@ def tick():
     persist = lambda: save(st)
     for kind, (note, keys, _) in FEEDS.items():
         ed = read(os.path.join(SHARED, "bot", note)) if kind in pg else None
-        if not ed or not keys.match(str(ed.get("key"))) or not switched_on(ed) or now() < datetime.fromisoformat(ed["slot"]):
+        if not ed or ed.get("approved") is not True or not keys.match(str(ed.get("key"))) or not switched_on(ed) or now() < datetime.fromisoformat(ed["slot"]):
             continue
         rec = st["done"].setdefault(ed["key"], {}).setdefault(kind, {"state": "pending", "tries": 0})
         if rec["state"] != "pending" or time.time() < rec.get("next", 0):
@@ -422,6 +425,20 @@ def run():
         time.sleep(TICK)
 
 
+def link():
+    """does the key work, and which pages are connected? Only reads; what it finds is written down for the service"""
+    for o in ask(Q_ORGS)["account"]["organizations"]:
+        for c in channels(o["id"]):
+            print(f"[OK] connected to Buffer: {c['service']} «{c.get('displayName') or named(c)}»" + (" (connection lost)" if c.get("isDisconnected") else ""))
+    pg = find_pages()
+    if "facebook" not in pg:
+        raise Refused("no Facebook Page is connected to this Buffer account", final=True)
+    for kind in PAGES:
+        already(pg["org"], pg[kind]["id"], "-", now() - timedelta(days=1))          # may the key read a page's posts?
+    write(os.path.join(SHARED, "poster", "pages.json"), pg)
+    print("[OK] the key works; the reports will go to: " + ", ".join(f"{k} «{pg[k]['name']}»" for k in PAGES))
+
+
 def check():
     """the whole way up to the last step, with a real report: a draft on each page's Buffer desk, read back and deleted.
     Nothing appears on Instagram or Facebook"""
@@ -466,7 +483,7 @@ def status():
 
 if __name__ == "__main__":
     try:
-        {"run": run, "check": check, "status": status}[sys.argv[1] if len(sys.argv) > 1 else "run"]()
+        {"run": run, "link": link, "check": check, "status": status}[sys.argv[1] if len(sys.argv) > 1 else "run"]()
     except (Refused, Lost) as ex:
         print("[FAIL]", clean(ex))
         sys.exit(1)
