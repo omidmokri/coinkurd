@@ -6,7 +6,7 @@
 # script saved there since the last start joins in. If the new version does not come up, the old one is put back.
 # Indicator code stays in the vault; nothing here reads or stores it.
 set -Eeuo pipefail
-COMMIT="d61d4e4b4554d96ea9e3ce8bc1806ae30d9a6c1f"
+COMMIT="122d811b705c145383461327e271873ccc91844e"
 DIR=/opt/entekhab/indicators
 ok()  { echo "[OK] $*"; }
 say() { echo "[..] $*"; }
@@ -21,8 +21,8 @@ cd "$DIR"
 say "1/3 files"
 OLD="$DIR/old-$(date -u +%Y%m%d-%H%M%S)"; mkdir -p "$OLD"; cp -p runner.mjs markets.mjs "$OLD/"
 get() { curl -fsSL "https://raw.githubusercontent.com/omidmokri/coinkurd/$COMMIT/server/indicators/$1" -o "$1.new" || die "$1 did not download"; echo "$2  $1.new" | sha256sum -c --quiet || { rm -f "$1.new"; die "$1 did not match its checksum"; }; }
-get runner.mjs d3b2e6537d63e06d3acd73c02b49ce7feff2b393e996e8019aed631105adae6c
-get markets.mjs 3567022dd3dfed85da3f8742666fbd0394e0468a53aa3c16023eb0cf74b39fc4
+get runner.mjs 9514067b84de608b3c78c14f1793b0072ff2a56a6f0d724482f4542d6de4cf8b
+get markets.mjs 9f2e77aef5753347992502fd41c22e326020bb1aeacbbc415904512b3bdfba9d
 mv runner.mjs.new runner.mjs; mv markets.mjs.new markets.mjs
 ok "files checked (the old ones are in $OLD)"
 
@@ -42,11 +42,11 @@ fi
 
 say "3/3 check (up to 3 minutes)"
 A="https://$SITE_HOST/v1"
-for q in FX_EURUSD:1h FX_EURUSD:4h BTC_F1:1h IR_USD:4h; do curl -fs -m 10 "$A/ind/kurdistan-roj?s=${q%%:*}&tf=${q##*:}" >/dev/null 2>&1 || true; done
+for q in FX_EURUSD:1h FX_EURUSD:4h BTC_F1:1h IR_SFSIMIN:1d; do curl -fs -m 10 "$A/ind/kurdistan-roj?s=${q%%:*}&tf=${q##*:}" >/dev/null 2>&1 || true; done
 for _ in $(seq 1 18); do
-  N=0; for q in FX_EURUSD:1h FX_EURUSD:4h BTC_F1:1h IR_USD:4h; do curl -fs -m 10 "$A/ind/kurdistan-roj?s=${q%%:*}&tf=${q##*:}" >/dev/null 2>&1 && N=$((N+1)); done
+  N=0; for q in FX_EURUSD:1h FX_EURUSD:4h BTC_F1:1h IR_SFSIMIN:1d; do curl -fs -m 10 "$A/ind/kurdistan-roj?s=${q%%:*}&tf=${q##*:}" >/dev/null 2>&1 && N=$((N+1)); done
   [ "$N" = 4 ] && break; sleep 10
 done
-[ "$N" = 4 ] && ok "EURUSD 1h and 4h, the bitcoin future 1h and the Tehran dollar 4h answer" || echo "[!!] $N of 4 checks answered so far; the rest may still be in the queue"
+[ "$N" = 4 ] && ok "EURUSD 1h and 4h, the bitcoin future 1h and a silver fund 1d answer" || echo "[!!] $N of 4 checks answered so far; the rest may still be in the queue"
 curl -fs -m 10 "$A/state" | jq -c '{main: .warm.ids, ready: .warm.tiers}' || true
 echo "=== DONE markets ==="
