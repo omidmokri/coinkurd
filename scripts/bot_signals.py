@@ -234,12 +234,14 @@ def match(x, sc):
     return best
 
 
-def written(e, sc):
+def written(e, sc, et=0, sec=0):
     """the names an indicator writes at the right of its levels, only when its entry line is this very trade's:
-    «📍 / 🚦 / ▲» at the entry, then «💰 TP3 …», «💯2», «🛑 …» on the same candle; the place of the name is the level"""
+    «📍 / 🚦 / ▲» at the entry, then «💰 TP3 …», «💯2», «🛑 …» on the same candle; the place of the name is the level. A pattern's «📍» is the edge that broke,
+    a little beside the fill: it counts when its flat line begins with this very trade"""
     L = [(q.get("x"), q.get("y"), re.sub("[\u200e\u200f\u2066-\u2069]", "", str(q.get("tx") or "")).strip()) for q in sc.get("L") or []]
     o = {"tps": [], "stop": None, "now": None}
-    at = next((x for x, y, tx in reversed(L) if y and near(y, e, 1e-4) and re.match(r"^(📍$|🚦 [+−-]|[▲▼] [\d,.]+)", tx)), None)
+    own = lambda y: near(y, e, 0.012) and any(g["y1"] == g.get("y2") and near(g["y1"], y, 1e-5) and -2 * sec <= g["x1"] - et <= 2 * sec for g in sc.get("G") or [])
+    at = next((x for x, y, tx in reversed(L) if y and (near(y, e, 1e-4) or sec and tx == "📍" and own(y)) and re.match(r"^(📍$|🚦 [+−-]|[▲▼] [\d,.]+)", tx)), None)
     if at is None:
         return o
     up = None
@@ -265,7 +267,7 @@ def levels(x, tr, sc):
     up, e = x["dir"] == "long", tr["ep"]
     o = {"entry": e, "stop": None, "tps": [], "now": None}
     if x["ind"] != ROJ:                                    # the others write the levels of the last trade beside the chart
-        o.update(written(e, sc))
+        o.update(written(e, sc, tr["et"], SEC[x["tf"]]))
     elif not x["mk"]:                                        # flat lines that start at the entry candle: stop and targets
         ys = [g["y1"] for g in sc.get("G") or [] if g.get("x1") == tr["et"] and g.get("y1") == g.get("y2") and g.get("x2", 0) > tr["et"]]
         win = sorted({y for y in ys if (y > e) == up and not near(y, e, 1e-5)}, reverse=not up)

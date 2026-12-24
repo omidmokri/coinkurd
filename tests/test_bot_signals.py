@@ -182,6 +182,8 @@ W = B.written(47087.09, {"L": [{"x": 5, "y": 47087.09, "tx": "🚦 \u2066+4.93%\
 ok(W["stop"] == 46160.8 and W["tps"] == [], "stop from the name beside its line")
 W = B.written(48042.6, {"L": [{"x": 5, "y": 48042.6, "tx": "📍"}, {"x": 5, "y": 49383.1, "tx": "💰1"}, {"x": 5, "y": 50723.7, "tx": "💯2"}, {"x": 1, "y": 49588, "tx": "💰"}]})
 ok(W["tps"] == [49383.1, 50723.7] and B.written(9, {"L": [{"x": 5, "y": 9, "tx": "▲ 9 +1R"}, {"x": 5, "y": 12, "tx": "💰 TP3 12"}]})["tps"] == [] and B.written(1, {"L": [{"x": 5, "y": 2, "tx": "📍"}]})["tps"] == [], "targets only of this very entry")
+lab = {"L": [{"x": 5, "y": 59.45, "tx": "📍"}, {"x": 5, "y": 63.1, "tx": "💰1"}], "G": [dict(flat(59.45, T0 - 14400))]}
+ok(B.written(59.791, lab, T0, 14400)["tps"] == [63.1] and B.written(59.791, lab, T0 + 90 * 14400, 14400)["tps"] == [], "a pattern's edge beside the fill: only when its line begins with this trade")
 asked = []; S = B.Scan(D3); S.keys = [(B.ROJ, "BTC", "1h")]
 def get(*k): asked.append(k); return sc_of([], last=S.last)
 S.last = t1; S.round(t1 + 30 * H + 5, get=get); S.round(t1 + 30 * H + 10, get=get); S.last = t1 + 30 * H; S.round(t1 + 30 * H + 26, get=get); S.round(t1 + 30 * H + 60, get=get)
