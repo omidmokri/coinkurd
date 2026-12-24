@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Author: Omid Dabbaghchi Mokri
+# entekhab-ssh: status | keep | undo   — the lock on this server's sign-in.
+#   keep   run from a NEW window right after a change: it proves you can still get in, and only then the change stays
+#   undo   puts the sign-in settings back as they were before the last change (this also runs by itself if "keep" does not come)
+set -uo pipefail
+export LC_ALL=C
+C=/etc/ssh/sshd_config.d/10-entekhab.conf; P=/etc/pam.d/sshd; B=/var/lib/entekhab/ssh-before; U=entekhab-ssh-undo
+[ "$(id -u)" = 0 ] || { echo "[FAIL] run as root"; exit 1; }
+how() { # how this very connection signed in: publickey, password, keyboard-interactive/pam or nothing
+  local a p; read -r a p _ <<<"${SSH_CONNECTION:-}"; [ -n "$a" ] || return 0
+  journalctl -q --since '-1 day' -t sshd -t sshd-session -o cat --no-pager 2>/dev/null | grep -F " from $a port $p " | grep -oP '^Accepted \K\S+' | tail -1
+}
+case "${1:-status}" in
+  how) how ;;
+  status)
+    sshd -T -C user=root,host=x,addr=192.0.2.1,laddr=192.0.2.2,lport=22 2>/dev/null | grep -E '^(permitrootlogin|passwordauthentication|kbdinteractiveauthentication|authenticationmethods) ' | paste -sd';' | sed 's/;/ · /g'
+    [ -d "$B" ] && echo "last change: NOT confirmed yet (entekhab-ssh keep)" || echo "last change: confirmed" ;;
+  keep)
+    [ -d "$B" ] || { echo "[OK] nothing is waiting; the lock is on"; exit 0; }
+    H=$(how); W=$(cat "$B/want"); read -r _ port _ <<<"${SSH_CONNECTION:-}"
+    [ "$port" != "$(cat "$B/port")" ] || { echo "[FAIL] this is the old window; run it from a new one"; exit 1; }
+    [ "$H" = "$W" ] || { echo "[FAIL] this window came in with '${H:-unknown}', not '$W'; nothing is confirmed"; exit 1; }
+    systemctl stop "$U.timer" >/dev/null 2>&1; rm -rf "$B"
+    echo "[OK] CONFIRMED: you came in with $H, and the change stays" ;;
+  undo)
+    [ -d "$B" ] || { echo "nothing to put back"; exit 0; }
+    if [ -f "$B/conf" ]; then cp -p "$B/conf" "$C"; else rm -f "$C"; fi
+    [ -f "$B/pam" ] && cp -p "$B/pam" "$P"
+    sshd -t && systemctl reload ssh; systemctl stop "$U.timer" >/dev/null 2>&1; rm -rf "$B"
+    echo "[OK] put back as before" ;;
+  *) echo "use: entekhab-ssh status | keep | undo"; exit 1 ;;
+esac
