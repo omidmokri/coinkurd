@@ -8,10 +8,13 @@ import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TV = "https://www.tradingview.com/script/"
+IMG_W, IMG_H = 1227, 839   # assets/tv-km-strategy.webp
 
 
-def it(id_, tv, slug, name, kind, access, group, esig, chart, w, h, t, bt=None, engine="tv"):
-    return {"id": id_, "tv": tv, "url": f"{TV}{tv}-{slug}/", "name": name, "kind": kind, "access": access, "group": group,
+def it(id_, tv, slug, name, kind, access, group, esig, chart, w, h, t, bt=None, engine="tv", url=None):
+    """access "on-site": a script that has no TradingView page; it runs only on the site's live chart (/market/, «our
+    indicators»), url is that chart with it on, tv only names its picture (assets/tv-<tv>.webp)."""
+    return {"id": id_, "tv": tv, "url": url or f"{TV}{tv}-{slug}/", "name": name, "kind": kind, "access": access, "group": group,
             "esig": esig, "chart": chart, "img": {"w": w, "h": h}, "engine": engine, "bt": bt, "t": t}
 
 
@@ -364,6 +367,36 @@ NEW = [
 
 ITEMS += NEW
 
+# Scripts that run on the site itself, from his own server (/market/ «our indicators»), without a TradingView page.
+# Backtest figures: TradingView's Strategy report of the script on the chart named here, on 2026-12-24.
+SITE_ONLY = [
+    it("kurdistani-mokri-strategy", "km-strategy", "", "Kurdistani Mokri Strategy", "strategy", "on-site", "mokri", "kmstrat", "BTCUSDT · 4h · Binance", IMG_W, IMG_H, {
+        "fa": {"sum": "استراتژی تصمیم‌گیر مکری با سه موتور و یک بودجهٔ ریسک مشترک: شکست خط روند Mokri، پله‌های هم‌جهت روند با روش ODM، و خرید افت کوتاه در روند صعودی سهام و شاخص. پنل فارسی‌اش روی نمودار می‌گوید الان وارد شوی یا نه، و چرا.",
+               "how": ["موتور شکست: حمایت صعودی زیر موج‌ها یا مقاومت نزولی روی آن‌ها را خودش می‌کشد و سفارش ورود را کمی آن‌طرف خط می‌گذارد؛ RSI ۱۷، جای قیمت در روند، هزینهٔ معامله و کارنامهٔ خود همان سطح باید تأییدش کنند.",
+                       "موتور پله‌ها (ODM): تا وقتی روند ادامه دارد پله‌پله به پوزیشن اضافه می‌کند و هر پله حد ضرر و قفل سود خودش را دارد. در کریپتو پلهٔ خرید فقط وقتی باز می‌شود که بیت‌کوین بالای میانگین روزانه‌اش باشد.",
+                       "موتور افت: در سهام و شاخص، ضعف کوتاه داخل یک روند صعودی بلند را می‌خرد و با برگشت قیمت خارج می‌شود؛ فارکس فقط با نسخهٔ سخت‌گیرتر همین موتور معامله می‌شود.",
+                       "قفل اوج: وقتی سود باز بزرگ شد، فقط بخش کوچکی از آن پس داده می‌شود.",
+                       "بدون ری‌پینت: فقط کندل بسته تصمیم می‌سازد. برای همهٔ بازارها و از یک دقیقه تا هفتگی؛ ریسک هر معامله، زبان پنل (فارسی/انگلیسی) و بقیهٔ ورودی‌ها قابل تنظیم‌اند.",
+                       "عددهای بک‌تست مال نمودار ۴ساعتهٔ بیت‌کوین از ۲۰۱۷ با ریسک ۱٪ است و TradingView خروج از هر بخش پوزیشن را یک معامله می‌شمارد. نمودار زندهٔ سایت ۱۰۰۰ کندل آخر را حساب می‌کند، پس عددهای پنلش کوچک‌ترند."]},
+        "ckb": {"sum": "ستراتیژیی بڕیاردەری مکری بە سێ بزوێنەر و یەک بودجەی مەترسیی هاوبەش: شکانی هێڵی ڕەوتی Mokri، پلەکانی هاوئاراستەی ڕەوت بە ڕێبازی ODM، و کڕینی دابەزینی کورت لە ناو ڕەوتی بەرزبوونەوەی پشک و ئیندێکسدا. پانێڵەکەی سەر چارت پێت دەڵێت ئێستا بچیتە ژوورەوە یان نا، و بۆچی.",
+                "how": ["بزوێنەری شکان: پاڵپشتیی سەرەوەچووی ژێر شەپۆلەکان یان بەرگریی دابەزیوی سەریان خۆی دەکێشێت و فەرمانی چوونەژوورەوە کەمێک لەولای هێڵەکەوە دادەنێت؛ RSI 17، شوێنی نرخ لە ڕەوتدا، تێچووی مامەڵە و کارنامەی هەمان ئاست دەبێت پشتڕاستی بکەنەوە.",
+                        "بزوێنەری پلەکان (ODM): هەتا ڕەوت بەردەوامە پلە بە پلە پۆزیشنەکە زیاد دەکات و هەر پلەیەک وەستاندنی زیان و قوفڵی قازانجی خۆی هەیە. لە کریپتۆدا پلەی کڕین تەنها کاتێک دەکرێتەوە کە بیتکۆین لە سەرووی تێکڕای ڕۆژانەی خۆیەوە بێت.",
+                        "بزوێنەری دابەزین: لە پشک و ئیندێکسدا لاوازیی کورتی ناو ڕەوتێکی بەرزبوونەوەی درێژ دەکڕێت و لەگەڵ گەڕانەوەی نرخ دەردەچێت؛ فۆرێکس تەنها بە وەشانێکی توندتری هەمان بزوێنەر مامەڵەی پێ دەکرێت.",
+                        "قوفڵی لووتکە: کاتێک قازانجی کراوە گەورە بوو، تەنها بەشێکی بچووکی دەگەڕێتەوە.",
+                        "بێ repaint: تەنها مۆمی داخراو بڕیار دروست دەکات. بۆ هەموو بازاڕەکان و لە یەک خولەکەوە تا هەفتانە؛ مەترسیی هەر مامەڵەیەک، زمانی پانێڵ (فارسی/ئینگلیزی) و ڕێکخستنەکانی تر دەگۆڕدرێن.",
+                        "ژمارەکانی backtest هی چارتی ٤ کاتژمێریی بیتکۆینن لە ٢٠١٧ەوە بە مەترسیی ١٪، و TradingView دەرچوون لە هەر بەشێکی پۆزیشن بە مامەڵەیەک دەژمێرێت. چارتی زیندووی ماڵپەڕەکە ١٠٠٠ مۆمی کۆتایی دەژمێرێت، بۆیە ژمارەکانی پانێڵەکەی بچووکترن."]},
+        "en": {"sum": "A decision-making strategy with three engines and one shared risk budget: breaks of Mokri trendlines, steps added with the trend by the ODM method, and short dips bought inside long uptrends of stocks and indices. Its on-chart panel says whether to enter now or not, and why.",
+               "how": ["Break engine: draws the rising support under the swings or the falling resistance over them by itself and waits a little beyond the line; RSI 17, the price’s place in the trend, trading cost and that level’s own track record must confirm it.",
+                       "Step engine (ODM): adds to the position step by step while the trend goes on, each step with its own stop and profit lock. In crypto, long steps open only while Bitcoin is above its daily average.",
+                       "Dip engine: buys a short weakness inside a long uptrend of a stock or an index and leaves on the rebound; forex trades only with a stricter version of this engine.",
+                       "Peak lock: once an open profit grows large, only a small part of it is given back.",
+                       "No repaint: only closed candles make decisions. Every market, from one minute to weekly; risk per trade, panel language (Persian / English) and every other input can be changed.",
+                       "The backtest figures are for the 4-hour Bitcoin chart since 2017 with 1% risk, and TradingView counts leaving each part of a position as one trade. The site’s live chart works on the last 1,000 candles, so its panel shows smaller numbers."]}},
+       bt={"pnl": "+297.91%", "dd": "8.46%", "win": "70.05%", "trades": "386/551", "pf": "2.900"},
+       url="https://entekhab.net/market/#ours=kurdistani-mokri-strategy"),
+]
+ITEMS = SITE_ONLY + ITEMS
+
 GROUPS = {
     "mokri": {"fa": "روش مهندس امید دباغچی مکری · خط روند و Body Way", "ckb": "ڕێبازی ئەندازیار ئومێد دەباغچی مکری · هێڵی ڕەوت و Body Way", "en": "Mokri method · trendlines & Body Way"},
     "signals": {"fa": "استراتژی‌ها و سیگنال‌ها", "ckb": "ستراتیژی و سیگناڵ", "en": "Strategies & signals"},
@@ -375,7 +408,7 @@ GROUPS = {
 
 ITEMS.sort(key=lambda x: list(GROUPS).index(x["group"]))  # stable: keeps each group together for the bot list
 
-doc = {"updated": "2026-11-10", "author": "Coin_Kurd", "profile": "https://www.tradingview.com/u/Coin_Kurd/#published-scripts",
+doc = {"updated": "2026-12-24", "author": "Coin_Kurd", "profile": "https://www.tradingview.com/u/Coin_Kurd/#published-scripts",
        "relay": {"channel": "Entekhab_Live_Relay", "note": "public Telegram channel that receives the TradingView webhook alerts (bot @Kurd_kurdistan_bot posts, owner-created 2026-11-10)"},
        "groups": GROUPS, "items": ITEMS}
 json.dump(doc, open(os.path.join(ROOT, "data", "indicators.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
