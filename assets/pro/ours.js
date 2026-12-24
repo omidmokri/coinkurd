@@ -37,6 +37,11 @@
      step labels, so the tester's order marks on top of them only cover the candles; the Style tab shows them
      (Omid Dabbaghchi Mokri) */
   var HIDE0 = { 'kurdistani-mokri-strategy': { tr: 1 } };
+  /* an indicator that is offered on some timeframes only (owner 2026-12-24: this strategy on 15 minutes, 1 hour, 4 hours and the
+     day), and one that waits for its check against TradingView: it is not in the list until then, except in a browser with
+     ek_ours_check set (Omid Dabbaghchi Mokri) */
+  var TFO = { 'kurdistani-mokri-strategy': ['15m', '1h', '4h', '1d'] }, HOLD = { 'kurdistani-mokri-strategy': 1 }, CHECK = false;
+  try { CHECK = localStorage.getItem('ek_ours_check') === '1'; } catch (e) {}
   function hide(o, k, v) { Object.defineProperty(o, k, { value: v, enumerable: false }); }   /* kept out of CSV export and loops over plots */
 
   function reg(L) {
@@ -45,7 +50,8 @@
     (Array.isArray(L.symbols) ? L.symbols : []).forEach(function (s) { if (typeof s === 'string' && s.length < 24) syms[s] = 1; });
     L.list.slice(0, 200).forEach(function (x) {
       if (!x || !RID.test(x.id || '') || !x.name || !x.style || !x.style.lines || typeof x.style.lines !== 'object' || !Array.isArray(x.tfs)) return;
-      var id = pid(x.id), sl = x.style.lines, keys = Object.keys(sl).filter(function (k) { return RKEY.test(k); }).slice(0, 16), tfs = TF8.filter(function (t) { return x.tfs.indexOf(t) >= 0; });
+      var id = pid(x.id), sl = x.style.lines, keys = Object.keys(sl).filter(function (k) { return RKEY.test(k); }).slice(0, 16), tfs = TF8.filter(function (t) { return x.tfs.indexOf(t) >= 0 && (!TFO[x.id] || TFO[x.id].indexOf(t) >= 0); });
+      if (HOLD[x.id] && !CHECK) return;
       if (!tfs.length || order.indexOf(id) >= 0) return;
       var en = String(x.name.en || x.id).slice(0, 60), fa = String(x.name.fa || en).slice(0, 60);
       META[id] = { id: x.id, tfs: tfs };
