@@ -468,8 +468,8 @@ def words(x, tr=None, lv=None, entry=None, cur=None):
             L.append("🛑 حد ضرر: عددی نبود که با اطمینان بنویسم؛ روی خود چارت نگاه کن.")
             K.append("وەستاندنی زیان: ژمارەیەکی دڵنیا نەبوو؛ لەسەر چارتەکە سەیری بکە.")
         if lv and (lv["tps"] or lv["stop"]):
-            K.append((f"ئامانج: {' · '.join(num(v) for v in lv['tps'])}" if lv["tps"] else "") +
-                     (f" · وەستاندنی زیان: {num(lv['stop'])}" if lv["stop"] else ""))
+            K.append(" · ".join(([f"ئامانج: {' · '.join(num(v) for v in lv['tps'])}"] if lv["tps"] else []) +
+                                ([f"وەستاندنی زیان: {num(lv['stop'])}"] if lv["stop"] else [])))
     elif x["kind"] == "exit":
         L.append(f"ℹ️ این «{'فروش' if x['side'] == 'sell' else 'خرید'}» بستن همون {'خرید' if x['dir'] == 'long' else 'فروش'} قبلیه، نه معامله‌ی تازه.")
         f, k = why_out(tr)
