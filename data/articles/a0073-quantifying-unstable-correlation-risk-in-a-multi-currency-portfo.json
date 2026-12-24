@@ -507,6 +507,90 @@
      "ڕاکێشانی کۆئێفیسیێنتە سنوورییەکانی ماتریسی کۆڤاریانسی نموونەیی بەرەو ئامانجێکی پێکهاتەیی بۆ کەمکردنەوەی هەڵەی مەزەندە."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying Unstable Correlation Risk in a Multi-Currency Portfolio",
+   "dek": "An educational guide on quantifying how shifts in correlation across currency pairs impact multi-currency portfolio risk: from the sensitivity of portfolio variance to the correlation coefficient, to scenario testing using a Bank of England decision day where the euro and the pound closed in opposite directions.",
+   "sections": [
+    {
+     "h": "Context: Three Central Banks, Three Decisions, and the Decoupling of the Euro from the Pound on a Single Day",
+     "t": [
+      "According to the site data, the one-month change in EUR/USD is -2.28 percent and in GBP/USD is -2.2 percent; both currency pairs moved almost in tandem over the monthly horizon. USD/JPY rose by 1.64 percent over the same period, closing at 161.684. The monthly view paints a picture of high and stable correlation between the euro and the pound.",
+      "However, last week three central banks took three different paths: the European Central Bank raised rates from 2.50 to 2.75 percent, the Bank of Japan increased rates from 1.25 to 1.50 percent, and the Bank of England held rates at 4.00 percent with a 5 to 4 vote, whereas the market had priced in an 80 percent probability of a hike.",
+      "The outcome was visible on a single day: on December 18, EUR/USD moved from 1.0725 to 1.0667, representing -0.5408 percent, while GBP/USD finished the day about 0.30 percent higher. Two currencies that were directionally aligned on the monthly horizon closed in opposite directions on the monetary policy decision day."
+     ]
+    },
+    {
+     "h": "Concept: Sensitivity of Portfolio Variance to the Correlation Coefficient",
+     "t": [
+      "For a portfolio with two dollar-denominated positions a and b and volatilities σ1 and σ2, the portfolio variance equals a²σ1² + b²σ2² + 2abρσ1σ2. The derivative of variance with respect to ρ is 2abσ1σ2; meaning that correlation risk scales directly with the size of the two positions and the volatility of both currencies.",
+      "The sign of the positions determines the direction of this risk. In an aligned portfolio (long both currencies against the dollar), a drop in correlation reduces risk; in a relative value position (long the euro and short the pound), that same drop in correlation increases risk. A multi-currency portfolio typically combines both, so a single correlation figure cannot summarize its risk.",
+      "Unstable correlation risk means that ρ itself is a random variable: its historical estimate is subject to error, and its regime changes with monetary policy decisions, market trends, and liquidity."
+     ]
+    },
+    {
+     "h": "Research Evidence: Dynamic, Asymmetric Correlation and Imperfect Predictability",
+     "t": [
+      "Engle showed using Dynamic Conditional Correlation (DCC) models that the flexibility of univariate GARCH can be combined with parsimonious correlation models and estimated via simple two-step methods; the premise of this family is that correlation changes over time.",
+      "Longin and Solnik demonstrated that correlation is not related to volatility itself but rather to market trends, increasing in bear markets rather than bull markets; the multivariate normality assumption is rejected for the negative tail.",
+      "In the foreign exchange market, implied correlation extracted from dollar-mark, dollar-yen, and mark-yen options at one- and three-month horizons outperformed historical correlation, the RiskMetrics exponential moving average, and bivariate GARCH; an outperformance that persisted even after weighting errors by the correlation share in the dollar variance of a multi-currency portfolio.",
+      "Ledoit and Wolf warn that the sample covariance matrix carries the exact type of estimation error that inflicts the most damage on optimizers, and suggest shrinking extreme coefficients toward central values. Brandt and Diebold also introduced range-based covariance and correlation estimators as highly efficient and robust to microstructure noise."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three Regimes, One Sensitivity, and One Warning Threshold",
+     "t": [
+      "Estimate correlation across multiple horizons (for instance, a short window, a long window, and a dynamic estimate) and treat their dispersion as the instability index itself.",
+      "For each pair, calculate the sensitivity 2abσ1σ2 and identify the positions with the highest sensitivity ahead of monetary policy decision days.",
+      "Measure portfolio volatility under at least two scenarios—calm correlation and broken correlation—and set the risk ceiling based on the worst-case scenario for the current portfolio structure.",
+      "Following each decision day, divide the actual portfolio movement by the model standard deviation; recurring multi-standard-deviation moves indicate a broken correlation assumption rather than bad luck in the market."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Euro Versus Pound Relative Value Position on December 18",
+     "t": [
+      "Hypothetical inputs: Long 500 thousand dollars of EUR/USD and short 500 thousand dollars of GBP/USD, with hypothetical annual volatilities of 7 percent for the euro and 8 percent for the pound. The dollar risk of each position is 35 and 40 thousand dollars, and the variance-to-correlation sensitivity is 2800 (thousand dollars squared).",
+      "Calm scenario with a hypothetical correlation of 0.8: variance of 585 and annual volatility of the relative value position of 24.19 thousand dollars. Broken scenario with a hypothetical correlation of 0.3: variance of 1985 and volatility of 44.55 thousand dollars, which is 1.84 times higher. That same drop in correlation in an aligned portfolio (long both) reduces volatility from 71.17 to 60.54 thousand dollars.",
+      "Daily standard deviation assuming 252 trading days: 1.524 thousand dollars in the calm scenario and 2.806 thousand dollars in the broken scenario. Actual movement on December 18 for this hypothetical position: 500 thousand dollars multiplied by (-0.5408 minus 0.30 percent), resulting in a loss of 4.204 thousand dollars.",
+      "Interpretation: This loss represents 2.76 standard deviations under the calm correlation model, but only 1.50 standard deviations under the broken correlation model. A manager who set a risk ceiling based on a correlation of 0.8 witnessed a rare event; a manager who also accounted for the 0.3 scenario faced a volatile yet anticipated day."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Monthly correlation conceals daily risk: in the site data, the one-month change of the euro and the pound is roughly equal, but on the Bank of England decision day the two currencies had opposite signs. Align your risk ceiling with your actual holding horizon.",
+      "Standardize closing times; recording prices at different hours for two currency pairs artificially lowers the correlation, especially on days when policy announcements occur mid-session.",
+      "Relative value positions built on high correlation suffer the most during weeks of monetary policy divergence; evaluate position sizing using the broken correlation scenario rather than the historical average. This is educational material, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you estimated the correlation of each pair across at least two time horizons and one dynamic method?",
+    "Has the portfolio variance-to-correlation sensitivity been calculated for each pair?",
+    "Have central bank decision calendars for the portfolio currencies been reviewed?",
+    "Is the portfolio volatility under the broken correlation scenario lower than the risk ceiling?",
+    "Is the actual movement following each event compared against the model standard deviation?"
+   ],
+   "mistakes": [
+    "Using a single fixed correlation figure for all regimes and all horizons.",
+    "Assuming that a drop in correlation always reduces risk, whereas in relative value positions it increases risk.",
+    "Relying on the sample covariance matrix without shrinking extreme coefficients.",
+    "Ignoring the currency in which you report and its impact on position signs."
+   ],
+   "terms": [
+    [
+     "Dynamic Conditional Correlation (DCC)",
+     "A family of models that estimate conditional correlation between assets over time using a two-step method."
+    ],
+    [
+     "Correlation Sensitivity",
+     "The derivative of portfolio variance with respect to the correlation coefficient, equal to 2abσ1σ2 for two positions."
+    ],
+    [
+     "Shrinkage",
+     "Shrinking extreme coefficients of the sample covariance matrix toward a structured target to reduce estimation error."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2245,6 +2329,11 @@
    "by": "gemini",
    "from": "fa",
    "at": "2026-12-24T00:33:45+00:00"
+  },
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-24T14:20:24+00:00"
   }
  }
 }
