@@ -4,7 +4,7 @@
 set -uo pipefail
 export LC_ALL=C
 [ "$(id -u)" = 0 ] || { echo "[FAIL] run as root"; exit 1; }
-SINCE=${1:--90min}
+SINCE=${1:--90min}; DAY=${2:-$(date '+%F')}   # from when, and from which day in the guard's own record
 mask(){ sed -E 's/\b([0-9]{1,3}\.[0-9]{1,3})\.[0-9]{1,3}\.[0-9]{1,3}\b/\1.x.x/g'; }
 echo "=== Entekhab: phone code, what happened — $(date -u '+%F %H:%M UTC') — $(hostname) ==="
 echo "now: $(entekhab-ssh status 2>&1 | paste -sd'|')"
@@ -16,7 +16,7 @@ M=$(grep -E "sshd(-session)?\[(${P:-0})\]|pam_google_authenticator|Timeout befor
 echo; echo "-- the records"
 sed -E 's/^[^T]*T([0-9:]{8})\S* \S+ /\1 /' <<<"$M" | mask | tail -45
 echo; echo "-- shut out by the guard? (server clock, one hour ahead of UTC)"
-B=""; for i in $IPS; do B="$B$(grep -hF " $i" /var/log/fail2ban.log 2>/dev/null | grep -E 'Ban|Unban|Found' | grep "$(date '+%F')" | tail -8)
+B=""; for i in $IPS; do B="$B$(grep -hF " $i" /var/log/fail2ban.log 2>/dev/null | grep -E 'Ban|Unban|Found' | awk -v d="$DAY" '$1>=d' | tail -8)
 "; done; B=$(grep . <<<"$B" || true)
 [ -n "$B" ] && sed -E 's/^\S+ ([0-9:]+),[0-9]+ .*(Found|Ban|Unban)/\1 \2/' <<<"$B" | mask || echo "no"
 n(){ grep -cE "$1" <<<"$2" || true; }

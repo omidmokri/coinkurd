@@ -31,6 +31,11 @@ EXP=$(tr -d '\r' < "$T/d" | grep -i '^github-authentication-token-expiration:' |
 [ "$(code "repos/$REPO/actions/workflows/refbot.yml")" = 200 ] || die "the new token needs Actions: Read and write; nothing was changed"
 W=$(curl -sS -m 30 -o /dev/null -w '%{http_code}' -K "$T/c" "$WEB/$REPO.git/info/refs?service=git-receive-pack" || true)
 [ "$W" = 200 ] || die "the new token needs Contents: Read and write; nothing was changed"
+# real writes that change nothing on the site: a loose text no branch holds, and "enable" on a workflow that is already on
+X=$(curl -sS -m 30 -o /dev/null -w '%{http_code}' -H @"$T/h" -H 'Accept: application/vnd.github+json' -d '{"content":"entekhab token check","encoding":"utf-8"}' "$API/repos/$REPO/git/blobs" || true)
+[ "$X" = 201 ] || die "GitHub did not let the new token save (answer $X): it needs Contents: Read and write; nothing was changed"
+X=$(curl -sS -m 30 -o /dev/null -w '%{http_code}' -X PUT -H @"$T/h" -H 'Accept: application/vnd.github+json' "$API/repos/$REPO/actions/workflows/pages.yml/enable" || true)
+[ "$X" = 204 ] || die "GitHub did not let the new token start the site's build (answer $X): it needs Actions: Read and write; nothing was changed"
 ok "GitHub accepts it: it can open and save to $REPO${EXP:+; valid until $EXP}"
 
 put() { # $1 file that holds the token's header line; written in place, so the bot's container sees the same file
@@ -45,7 +50,13 @@ PY
 python3 -I -c 'import json,sys; print("x", json.load(open(sys.argv[1]))["GH_TOKEN"])' "$SEC" > "$T/old"
 start() { local s; s=$(date -u +%Y-%m-%dT%H:%M:%SZ); docker restart "$CT" >/dev/null || return 1
   for _ in $(seq 1 60); do docker logs --since "$s" "$CT" 2>&1 | grep -q 'bot starting' && return 0; sleep 3; done; return 1; }
+saves() { # the bot's own git, inside its container, with the token now in its file; --dry-run sends nothing
+  docker exec "$CT" bash -c 'export GH_TOKEN=$(python3 -c "import json;print(json.load(open(\"/run/secrets/tgbot.json\"))[\"GH_TOKEN\"])"); cd /data/state && GIT_TERMINAL_PROMPT=0 timeout 60 git push -q --dry-run origin HEAD:refs/heads/token-check' >/dev/null 2>&1
+}
 put "$T/h"; ok "saved; the bot saves its users and starts again (up to 4 minutes, please wait)"
-if start; then ok "the bot runs with the new token"
-else put "$T/old"; start || true; die "the bot did not start with the new token; the old one is back"; fi
-echo "=== DONE. Do NOT delete the old token on GitHub yet: send these lines first, so Claude sees the bot save with the new one ==="
+if ! start; then put "$T/old"; start || true; die "the bot did not start with the new token; the old one is back"; fi
+ok "the bot runs with the new token"
+OKS=0; for _ in 1 2 3; do if saves; then OKS=1; break; fi; sleep 10; done
+[ "$OKS" = 1 ] || { put "$T/old"; start || true; die "the bot could not save to GitHub with the new token; the old one is back"; }
+ok "the bot can save to GitHub with it"
+echo "=== DONE. Now the OLD tokens can be deleted on GitHub: Settings > Developer settings > Fine-grained tokens. Keep only the new one ==="
