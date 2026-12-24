@@ -43,6 +43,16 @@ const DEEP_IDS = String(process.env.DEEP_IDS || 'kurdistani-mokri-strategy').spl
 const DEEP = { on: process.env.DEEP !== '0' && HELPERS > 1, min: 20000, helpers: 1, top: 4, ext: 20000, ht: 1, at: 0, last: [], open: 0, why: '' };
 const DEEP_URL = process.env.DEEP_URL || 'https://raw.githubusercontent.com/omidmokri/coinkurd/server-all-markets/server/indicators/deep.json';
 const isDeep = id => DEEP.on && DEEP_IDS.includes(id);
+// His other main scripts keep statistics too (net profit, profit factor, number of trades), and on 1000 bars those are not
+// TradingView's (Kurdistan Roj on BTCUSDT 1h, 2026-12-24: 31 trades and +10.21 % there, one and +0.77 % here). So they run a
+// second time in the long-history browser. That result is kept beside the usual one, under the script's name with DSUF, and is
+// the one shown while it is fresh; until it is ready, the usual one is shown. Which scripts: also (worked out on closed bars, as
+// TradingView does with a strategy) and live (indicators: with the bar still open), both read from deep.json and only from
+// this list. atop: on how many of the most open markets it is kept ready; on any other, when someone opens it.
+// Omid Dabbaghchi Mokri
+const DSUF = '--d', ALSO_OK = ['kurdistan-roj', 'kurdistan-omid-d-mokri', 'kurdistan-roj-rsi', 'kurdistani-mokri', 'kurdistan-eagle-v2', 'kurdistani-rsi-helper'];
+Object.assign(DEEP, { also: ['kurdistan-roj', 'kurdistan-omid-d-mokri', 'kurdistan-roj-rsi'], live: [], atop: 2, mext: 1000, drain: false, reopen: false });
+const isAlso = id => DEEP.on && (DEEP.also.includes(id) || DEEP.live.includes(id)), isLive = id => DEEP.on && DEEP.live.includes(id);
 const MAIN_HELPERS = DEEP.on ? Math.max(1, HELPERS - 1) : HELPERS;
 const ALL_TFS = MK.TF_IDS;
 const TFS = (process.env.TFS || 'all') === 'all' ? ALL_TFS : process.env.TFS.split(',').filter(t => ALL_TFS.includes(t));
@@ -160,9 +170,9 @@ async function deepCandles(s, tf, closed) {
 }
 // are these the bars of a chart (they end at the last closed one), or a higher timeframe that a running script reads?
 // A chart asked from here starts at once; otherwise a run in progress on a lower timeframe is the one that asks
-let deepRaw = null; const deepAsked = new Map();
+let deepRaw = null; const deepAsked = new Map(), deepLive = new Map(), deepMode = new Map();   // deepLive: asked with the bar still open
 async function deepChart(s, tf) {
-  if ((deepAsked.get(s + '|' + tf) || 0) > Date.now() - 4000) return true;
+  if ((deepAsked.get(s + '|' + tf) || 0) > Date.now() - 4000) return !((deepLive.get(s + '|' + tf) || 0) > Date.now() - 4000);
   let run = []; try { run = await deepRaw.evaluate(() => window.__running ? window.__running() : []); } catch { }
   return !run.some(b => secOf(tf) > secOf(b));
 }
@@ -277,6 +287,7 @@ const WANT_JS = `
   if (a) {                                   // already running for the automatic queue: only the asked scripts' waiting runs go first
     const mine = jobs.filter(j => j.unit === a && ids.includes(j.id));
     if (mine.length) { jobs = jobs.filter(j => !mine.includes(j)); for (const j of mine) j.pr = pri || 1; const n = jobs.findIndex(j => (j.pr || 0) < (pri || 1) + (pri === 2 ? 1 : 0)); jobs.splice(n < 0 ? jobs.length : n, 0, ...mine); }
+    if (!mine.length && window.__deep) return 2;                    // the long-history page: other scripts of this market run now, these start after them
     pump(); return 3;
   }
   const i = units.findIndex(u => u.key === key);
@@ -382,9 +393,10 @@ const wantAt = new Map(), pend = new Map(); let wantWin = 0, wantN = 0;
 const WST = { asked: 0, noPage: 0, notWantable: 0, cool: 0, capped: 0, queued: 0, r: {}, last: [] };
 const coolOf = tf => Math.min(10 * 60e3, Math.max(40e3, secOf(tf) * 1000));
 function wantable(s, tf) { const k = MK.kindOf(s); return !!k && MK.tfOk(k, tf) && TFS.includes(tf) && !((NODATA.get(s + '|' + tf) || 0) > Date.now()); }
-function want(s, tf, id, pri = 2) {                                  // pri 2: a chart open on the site · 1: kept ready
-  const deep = !!id && isDeep(id), key = s + '|' + tf + (deep ? '|deep' : ''), now = Date.now(), wk = s + '|' + tf + '|' + (id || '*');
+function want(s, tf, id, pri = 2, again = false) {                   // pri 2: a chart open on the site · 1: kept ready · again: the second, long-history run
+  const deep = !!id && (isDeep(id) || again), lv = again && isLive(id), key = s + '|' + tf + (deep ? '|deep' + (lv ? 'L' : again ? 'A' : '') : ''), now = Date.now(), wk = s + '|' + tf + '|' + (id || '*') + (again ? DSUF : '');
   WST.asked++;
+  if (deep && DEEP.drain) return false;                              // that browser finishes what it has and opens afresh
   if (!(deep ? deepPage : page) || (deep && !DEEP_TFS.includes(tf))) { WST.noPage++; return false; }
   if (!wantable(s, tf)) { WST.notWantable++; return false; }
   if ((wantAt.get(wk) || 0) > now - (deep ? Math.max(coolOf(tf), 600e3) : coolOf(tf))) { WST.cool++; return false; }
@@ -393,16 +405,18 @@ function want(s, tf, id, pri = 2) {                                  // pri 2: a
   wantAt.set(wk, now); wantN++; WST.queued++;
   if (wantAt.size > 20000) for (const [q, t] of wantAt) if (t < now - 10 * 60e3) wantAt.delete(q);
   let p = pend.get(key);
-  if (!p) { p = { s, tf, ids: new Set(), all: false, tries: 0, deep, pri: 1 }; pend.set(key, p); setTimeout(() => flushWant(key), 400); }
+  if (!p) { p = { s, tf, ids: new Set(), all: false, tries: 0, deep, live: lv, pri: 1 }; pend.set(key, p); setTimeout(() => flushWant(key), 400); }
   p.pri = Math.max(p.pri, pri); if (id) p.ids.add(id); else p.all = true;
   return true;
 }
 async function flushWant(key) {
   const p = pend.get(key); if (!p) return;
-  let r = 0; if (p.deep) deepAsked.set(p.s + '|' + p.tf, Date.now());
+  // a chart's candles are asked right after it starts: one run on closed bars and one with the open bar never start together
+  if (p.deep) { const k = p.s + '|' + p.tf, m = deepMode.get(k); if (m && m[0] !== !!p.live && m[1] > Date.now() - 4500) { setTimeout(() => flushWant(key), 1500); return; } deepMode.set(k, [!!p.live, Date.now()]); if (deepMode.size > 5000) deepMode.clear(); }
+  let r = 0; if (p.deep) { deepAsked.set(p.s + '|' + p.tf, Date.now()); if (p.live) deepLive.set(p.s + '|' + p.tf, Date.now()); else deepLive.delete(p.s + '|' + p.tf); }
   try { r = await (p.deep ? deepPage : page).evaluate(([a, b, c, d]) => window.__want ? window.__want(a, b, c, d) : 0, [p.s, p.tf, p.all ? null : [...p.ids], p.pri]); } catch { r = -9; }
   WST.r[r] = (WST.r[r] || 0) + 1; WST.last.push([Math.floor(Date.now() / 1000), p.s, p.tf, r]); if (WST.last.length > 15) WST.last.shift();
-  if (r === 2 && ++p.tries < 60) { setTimeout(() => flushWant(key), 4000); return; }   // this chart is running now: its next run starts when it ends
+  if (r === 2 && ++p.tries < (p.deep ? 400 : 60)) { setTimeout(() => flushWant(key), 4000); return; }   // this chart is running now: its next run starts when it ends
   pend.delete(key);
   if (r === 1 || r === 3) log(r === 3 ? 'moved first (open on the site):' : 'run now (open on the site):', p.s, p.tf, p.all ? 'all' : [...p.ids].join(' '));
 }
@@ -496,20 +510,21 @@ async function warm() {
 // the strategies' own round: the most open markets on the four timeframes, then every market on the day and on 4 hours,
 // a few at a time; any other market runs when someone opens it (Omid Dabbaghchi Mokri)
 async function warmDeep() {
-  if (!deepPage || Date.now() - deepAt < 45e3) return;
+  if (!deepPage || DEEP.drain || Date.now() - deepAt < 45e3) return;
   let w = null; try { w = await deepPage.evaluate(() => window.__wstate ? window.__wstate() : null); } catch { }
   if (!w) return;
   const room = DEEP.helpers * 3 - (w.jobs + w.active.length + w.slots.filter(x => !x.idle).length); if (room <= 0) return;
   const now = Date.now() / 1000, plan = [], top = WARM_SYMS.slice(0, DEEP.top), rest = [...new Set([...WARM_SYMS, ...SYMS])].filter(s => !top.includes(s));
-  for (const tf of ['1h', '4h', '1d', '15m']) for (const s of top) plan.push([s, tf]);
-  for (const tf of ['1d', '4h']) for (const s of rest) plan.push([s, tf]);
+  for (const tf of ['1h', '4h', '1d', '15m']) for (const s of top) plan.push([s, tf, DEEP_IDS]);
+  for (const tf of ['1h', '4h', '1d', '15m']) for (const s of WARM_SYMS.slice(0, DEEP.atop)) plan.push([s, tf, [...DEEP.also, ...DEEP.live].filter(id => !DEEP_IDS.includes(id)), DSUF]);
+  for (const tf of ['1d', '4h']) for (const s of rest) plan.push([s, tf, DEEP_IDS]);
   let n = 0, ok = 0, need = 0;
-  for (const [s, tf] of plan) for (const id of DEEP_IDS) {
+  for (const [s, tf, ids, suf = ''] of plan) for (const id of ids) {
     if (!wantable(s, tf)) continue;
-    const e = (await recIdx(s, tf))[id], old = !e || !e[0] || (e[0] + 2 * secOf(tf) <= now && now - e[1] >= Math.max(1800, Math.min(secOf(tf), 6 * 3600))) || e[2] !== deepKey();
+    const e = (await recIdx(s, tf))[id + suf], old = !e || !e[0] || (e[0] + 2 * secOf(tf) <= now && now - e[1] >= Math.max(1800, Math.min(secOf(tf), 6 * 3600))) || e[2] !== deepKey();
     if (!old) { ok++; continue; }
-    need++; const k = s + '|' + tf + '|' + id; if (n >= room || !rested(k)) continue;
-    if (want(s, tf, id, 1)) { n++; const t = TRY.get(k); TRY.set(k, [t ? t[0] + 1 : 1, Date.now()]); }
+    need++; const k = s + '|' + tf + '|' + id + suf; if (n >= room || !rested(k)) continue;
+    if (want(s, tf, id, 1, !!suf)) { n++; const t = TRY.get(k); TRY.set(k, [t ? t[0] + 1 : 1, Date.now()]); }
   }
   DEEP.ok = ok; DEEP.need = need;
 }
@@ -630,7 +645,7 @@ async function routes(ctx, deep = false) {
     const nd = (t, k) => '(' + t + '&&' + t + '.' + k + '?' + t + '.' + k + '.type+(' + t + '.' + k + '.type==="Identifier"?(/^\\$/.test(' + t + '.' + k + '.name)?":"+' + t + '.' + k + '.name.replace(/\\$/g,"S"):":own"):' + t + '.' + k + '.type==="MemberExpression"&&' + t + '.' + k + '.property&&' + t + '.' + k + '.property.type==="Identifier"?(/^(\\$|const|let|var|glb|params|_)/.test(' + t + '.' + k + '.property.name)?"."+' + t + '.' + k + '.property.name.replace(/\\$/g,"S").replace(/_[A-Za-z].*$/,"_x"):".own"):""):"-")';
     if (re.test(body)) body = body.replace(re, (m, t, f, E) => m.slice(0, -1) + '+" obj="+' + nd(t, 'object') + '+" prop="+' + nd(t, 'property') + ')');
     else log('engine changed: the member-access note did not apply');
-    const px = patchPinets(body, deep ? DEEP.ext : 0, await lotSteps(), DEEP.ht); body = px.body;
+    const px = patchPinets(body, deep ? DEEP.ext : DEEP.mext, await lotSteps(), DEEP.ht); body = px.body;
     if (px.missed.length) log('engine changed:', px.missed.length, 'engine fixes did not apply');
     await route.fulfill({ response: r, body });
   });
@@ -640,7 +655,7 @@ async function routes(ctx, deep = false) {
       if (deep) {
         if (p === '/api/runcfg' && m === 'GET') {
           const r = await route.fetch(), j = await r.json(); if (!r.ok() || !j.cfg) return route.fulfill({ response: r });
-          const ids = (j.cfg.ids || []).filter(isDeep);
+          const ids = (j.cfg.ids || []).filter(id => isDeep(id) || isAlso(id));
           return json(route, 200, { cfg: { ...j.cfg, ids, syms: ['BTC'], cur: [], tfs: DEEP_TFS, only: {}, bars: 30000 } });
         }
         if (p === '/api/runcfg' || p === '/api/runfit') return json(route, 200, { ok: true });
@@ -670,8 +685,9 @@ async function routes(ctx, deep = false) {
           const z = Object.values(b.scn || {})[0], v = Object.values(b.res || {})[0]; let nb = 0, a = 0; try { const j = JSON.parse(v); nb = j.x.length - 1; a = lastBar(j); } catch { }
           const live = a && a + secOf(b.tf) > Date.now() / 1000 + 2; if (live) DEEP.open++;                     // a bar still open got in: shown, and run again
           DEEP.last.push([Math.floor(Date.now() / 1000), String(b.s || '').slice(0, 20), String(b.tf || ''), nb, a, typeof z === 'string' ? z.length : 0, live ? 1 : 0]); if (DEEP.last.length > 12) DEEP.last.shift();
-          for (const id of Object.keys(b.res || {})) if (typeof b.res[id] === 'string') b.res[id] = cutRes(b.res[id], 1000, live ? 1 : deepKey());
+          for (const id of Object.keys(b.res || {})) if (typeof b.res[id] === 'string') b.res[id] = cutRes(b.res[id], 1000, live && !isLive(id) ? 1 : deepKey());
           for (const id of Object.keys(b.scn || {})) if (typeof b.scn[id] === 'string') b.scn[id] = cutScn(b.scn[id]);
+          for (const o of [b.res, b.scn]) for (const id of Object.keys(o || {})) if (!isDeep(id)) { if (isAlso(id)) o[id + DSUF] = o[id]; delete o[id]; }
         }
         const n = await store(b), fw = deep ? null : forwardPart(b);                       // the strategies' results stay on this server
         if (fw) { stat.sent++; stat.sentRows += (Object.keys(fw.res).length ? 1 : 0) + Object.keys(fw.scn).length; return route.continue({ postData: JSON.stringify(fw) }); }
@@ -718,12 +734,15 @@ let deepCtx = null, deepPage = null, deepAt = 0, deepFail = 0, deepNext = 0;
 const deepKey = () => DEEP.min + DEEP.ext + DEEP.ht * 100000 + (DEEP.rev | 0);
 async function deepCfg() {
   if (Date.now() - DEEP.at < 600e3) return false; DEEP.at = Date.now();
-  const n = (v, a, b, d) => (Number.isInteger(v) && v >= a && v <= b ? v : d), o = [DEEP.min, DEEP.helpers, DEEP.ext, DEEP.ht, DEEP.rev].join();
+  const n = (v, a, b, d) => (Number.isInteger(v) && v >= a && v <= b ? v : d), o = [DEEP.min, DEEP.helpers, DEEP.ext, DEEP.ht, DEEP.rev, DEEP.also, DEEP.live].join(), mx = DEEP.mext + '|' + DEEP.ht;
+  const ls = (v, d) => (Array.isArray(v) ? v.filter(x => ALSO_OK.includes(x)) : d);
   try {
     const r = await fetch(DEEP_URL, { signal: AbortSignal.timeout(10000) }); if (!r.ok) return false;
     const j = await r.json(); DEEP.min = n(j.min, 1000, 20000, DEEP.min); DEEP.helpers = n(j.helpers, 1, Math.max(1, HELPERS - 2), DEEP.helpers); DEEP.top = n(j.top, 0, 60, DEEP.top); DEEP.ext = n(j.ext, 0, 30000, DEEP.ext); DEEP.ht = n(j.ht, 0, 30000, DEEP.ht); DEEP.rev = n(j.rev, 0, 9999, 0);
+    DEEP.live = ls(j.live, DEEP.live); DEEP.also = ls(j.also, DEEP.also).filter(x => !DEEP.live.includes(x)); DEEP.atop = n(j.atop, 0, 30, DEEP.atop); DEEP.mext = n(j.mext, 0, 5000, DEEP.mext);
   } catch { }
-  return o !== [DEEP.min, DEEP.helpers, DEEP.ext, DEEP.ht, DEEP.rev].join();
+  if (mx !== DEEP.mext + '|' + DEEP.ht) DEEP.reopen = true;            // the main page reads its engine again
+  return o !== [DEEP.min, DEEP.helpers, DEEP.ext, DEEP.ht, DEEP.rev, DEEP.also, DEEP.live].join();
 }
 // the memory really in use (without the disk cache) and the container's limit, in MB
 const memNow = () => { try { return Math.round(+/^anon (\d+)/m.exec(readFileSync('/sys/fs/cgroup/memory.stat', 'utf8'))[1] / 1048576); } catch { return 0; } };
@@ -734,11 +753,14 @@ async function deepStep() {
   const m = memNow(), M = memMax(); DEEP.peak = Math.max(DEEP.peak || 0, m);
   // a long history leaves memory behind in the page: once more than 60% is in use and nothing is being worked out, it is
   // opened afresh at once, so it never comes to the half-hour rest below (Omid Dabbaghchi Mokri)
+  // (with work always waiting it was never idle: from here on it takes no new work until it has been opened afresh)
   if (deepCtx && deepPage && M && m > M * 0.6 && Date.now() - deepAt > 120e3) {
+    if (!DEEP.drain) { DEEP.drain = true; DEEP.drainAt = Date.now(); }
     let w = null; try { w = await deepPage.evaluate(() => window.__wstate ? window.__wstate() : null); } catch { }
-    if (!w || !w.slots.some(x => !x.idle)) { log('strategy page opened afresh at', m, 'of', M, 'MB'); DEEP.fresh = (DEEP.fresh | 0) + 1; deepPage = null; try { await deepCtx.close(); } catch { } deepCtx = null; }
+    if (!w || !w.slots.some(x => !x.idle) && !w.jobs) { log('strategy page opened afresh at', m, 'of', M, 'MB'); DEEP.fresh = (DEEP.fresh | 0) + 1; deepPage = null; try { await deepCtx.close(); } catch { } deepCtx = null; }
   }
-  if (deepCtx && M && m > M * 0.85) { log('memory is short (' + m + ' of ' + M + ' MB): the strategy page rests half an hour'); DEEP.why = 'memory ' + m + '/' + M; deepPage = null; try { await deepCtx.close(); } catch { } deepCtx = null; deepNext = Date.now() + 30 * 60e3; }
+  if (deepCtx && M && m > M * 0.85) { log('memory is short (' + m + ' of ' + M + ' MB): the strategy page is closed and opened again'); DEEP.why = 'memory ' + m + '/' + M; deepPage = null; try { await deepCtx.close(); } catch { } deepCtx = null; deepNext = Date.now() + 2 * 60e3; }
+  if (!deepCtx || (M && m < M * 0.5)) DEEP.drain = false;
   if (Date.now() < deepNext) return;
   try {
     const changed = await deepCfg();
@@ -888,7 +910,7 @@ const api = http.createServer(async (req, res) => {
       if (!MK.SYM_RE.test(s) || !ALL_TFS.includes(tf)) return send(res, req, 400, { error: 'bad_request' });
       const all = await readRes(s, tf); if (!all) return send(res, req, 404, { error: 'not_ready' });
       const out = {};
-      for (const [id, v] of Object.entries(all)) { try { const j = JSON.parse(closedOnly(v, tf)); out[id] = { r: isT(j.r) ? j.r : 0, a: isT(j.a) ? j.a : 0, s: (Array.isArray(j.s) ? j.s : []).filter(q => Array.isArray(q) && isT(q[0]) && SIDE[q[1]]).slice(-50).map(q => [q[0], q[1], lv(q[2]) || 0]) }; } catch { } }
+      for (const [id, v] of Object.entries(all)) { if (id.endsWith(DSUF)) continue; try { const j = JSON.parse(closedOnly(v, tf)); out[id] = { r: isT(j.r) ? j.r : 0, a: isT(j.a) ? j.a : 0, s: (Array.isArray(j.s) ? j.s : []).filter(q => Array.isArray(q) && isT(q[0]) && SIDE[q[1]]).slice(-50).map(q => [q[0], q[1], lv(q[2]) || 0]) }; } catch { } }
       return send(res, req, 200, { s, tf, ind: out });
     }
     const id = p[2] || '';
@@ -896,10 +918,17 @@ const api = http.createServer(async (req, res) => {
       const other = [...u.searchParams.keys()].some(k => k !== 's' && k !== 'tf');
       if (!other && MK.SYM_RE.test(s) && ALL_TFS.includes(tf)) {
         const all = await readRes(s, tf);
-        let rec = null; try { rec = all && all[id] ? JSON.parse(all[id]) : null; } catch { }
+        let rec = null, use = id; try { rec = all && all[id] ? JSON.parse(all[id]) : null; } catch { }
+        // the second, long-history result of his other main scripts: shown while it is fresh (a bar or half an hour late at most)
+        if (isAlso(id) && DEEP_TFS.includes(tf)) {
+          let d = null; try { d = all && all[id + DSUF] ? JSON.parse(all[id + DSUF]) : null; } catch { }
+          const now = Date.now() / 1000, sec = secOf(tf), n = isLive(id) ? 1 : 2, lb = d ? lastBar(d) : 0, ok = d && (d.dm | 0) === deepKey();
+          if (!ok || lb + n * sec <= now || (isLive(id) && now - (d.r | 0) > Math.max(600, coolOf(tf) / 1000))) want(s, tf, id, 2, true);
+          if (ok && lb + n * sec + Math.max(1800, sec) > now) { rec = d; use = id + DSUF; }
+        }
         // a newer bar has opened, or the open bar's values are older than the timeframe's cool-down: run it again for this chart
         // (a strategy worked out on closed bars has a new result only when a bar closes)
-        if (rec && (isDeep(id) ? lastBar(rec) + 2 * secOf(tf) <= Date.now() / 1000 : isOld(lastBar(rec), tf) || Date.now() - (rec.r | 0) * 1000 > coolOf(tf))) want(s, tf, id);
+        if (rec && use === id && (isDeep(id) ? lastBar(rec) + 2 * secOf(tf) <= Date.now() / 1000 : isOld(lastBar(rec), tf) || Date.now() - (rec.r | 0) * 1000 > coolOf(tf))) want(s, tf, id);
         const cc = { 'cache-control': 'public, max-age=' + maxAge(tf) };
         if (p[1] === 'ind') {
           const L = await baseList(), def = (L && L.list && L.list.find(x => x.id === id)) || (STY[id] && { id, style: STY[id] });
@@ -909,7 +938,7 @@ const api = http.createServer(async (req, res) => {
             try { const o = decodeRec(def, s, tf, rec, PRUNE); if (o) return send(res, req, 200, o, { ...cc, etag: tag }); } catch { }
           }
         } else {
-          const z = await readScn(s, tf, id), b = z && z.slice(z.indexOf(':') + 1);
+          const z = await readScn(s, tf, use), b = z && z.slice(z.indexOf(':') + 1);
           if (b && /^[A-Za-z0-9+/]+={0,2}$/.test(b)) {
             const tag = '"s' + z.slice(0, z.indexOf(':')) + '-' + b.length + '"';
             if (req.headers['if-none-match'] === tag) return send(res, req, 304, '', { ...cc, etag: tag });
@@ -941,7 +970,7 @@ async function main() {
   let fails = 0;
   for (;;) {
     try {
-      if (!page || page.isClosed() || Date.now() - signedAt > RELOGIN_MS) await open();
+      if (!page || page.isClosed() || DEEP.reopen || Date.now() - signedAt > RELOGIN_MS) { DEEP.reopen = false; await open(); }
       await look(); fails = 0;
       if (Date.now() - Math.max(storeAt, signedAt) > STALL_MS) {
         let busy = true; try { const w = await page.evaluate(() => window.__wstate ? window.__wstate() : null); busy = !w || w.queued > 0 || w.active.length > 0; } catch { }

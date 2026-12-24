@@ -13,13 +13,13 @@
 //      network data, MVRV, XBT, 1000SHIB-style coins and A/B ratio tickers
 //   8. a script's own function named like its own type or a library alias: the function gets a new name (__f)
 //   9. drawings made with force_overlay = true (labels, lines, boxes, …): the engine keeps them apart (__labels_overlay__
-//      and the like) and the runner read only the usual ones, so on a price-chart script they were lost; TradingView
-//      draws them on the price chart, so they are now read with the others
+//      and the like) and the runner read only the usual ones; TradingView draws them on the price chart, so they are read
+//      with the others, and FO lists them for a script that has a pane of its own
 export const CORE_VER = '2026-12-23a';   // a new one makes the server check the vault's failing scripts again
 export const CORE_FIXES = [
   // 9: drawings made with force_overlay = true are read too when the script itself sits on the price chart
   ["  const live = (k, max) => { const row = ctx.plots && ctx.plots[k] && ctx.plots[k].data; const all = []; for (const r of Array.isArray(row) ? row : []) for (const z of Array.isArray(r && r.value) ? r.value : []) if (z && !z._deleted) all.push(z); return all.slice(-Math.max(1, Math.min(500, max | 0 || 50))); };",
-   "  const live = (k, max) => { { const sc = (ctx.strategy && ctx.strategy.config || {})['max_' + String(k).replace(/_/g, '') + '_count'] | 0; if (sc > 50) max = Math.max(max | 0, sc); } const all = []; for (const kk of ind.overlay === false ? [k] : [k, k.replace(/__$/, '_overlay__')]) { const row = ctx.plots && ctx.plots[kk] && ctx.plots[kk].data; for (const r of Array.isArray(row) ? row : []) for (const z of Array.isArray(r && r.value) ? r.value : []) if (z && !z._deleted) all.push(z); } return all.slice(-Math.max(1, Math.min(500, max | 0 || 50))); };"],
+   "  const live = (k, max) => { { const sc = (ctx.strategy && ctx.strategy.config || {})['max_' + String(k).replace(/_/g, '') + '_count'] | 0; if (sc > 50) max = Math.max(max | 0, sc); } const all = []; for (const kk of [k, k.replace(/__$/, '_overlay__')]) { const row = ctx.plots && ctx.plots[kk] && ctx.plots[kk].data; for (const r of Array.isArray(row) ? row : []) for (const z of Array.isArray(r && r.value) ? r.value : []) if (z && !z._deleted) all.push(z); } return all.slice(-Math.max(1, Math.min(500, max | 0 || 50))); };"],
   // labels the chart does not show: how many the script made, deleted, or left without a place (a time or a price),
   // with a few of their texts, kept in the scene as LD so the reason can be read from the result alone
   ["  for (const z of live('__labels__', ind.max_labels_count)) {\n    const t = tOf(z.xloc, z.x); if (t === null || (z.yloc === 'pr' && !fin(z.y))) continue;",
@@ -32,7 +32,17 @@ export const CORE_FIXES = [
    + "  for (const z of live('__labels__', ind.max_labels_count)) {\n"
    + "    const t = tOf(z.xloc, z.x); if (t === null || (z.yloc === 'pr' && !fin(z.y))) { if (t === null) LD.nx++; else LD.ny++; if (LD.s.length < 12) LD.s.push([String(TX(z.text) || '').slice(0, 40), String(z.xloc), ldv(z.x), String(z.yloc), ldv(z.y)]); continue; }"],
   ["  if (L.length) scene.L = L; if (G.length) scene.G = G;",
-   "  if (ctx.__lst) { LD.cr = ctx.__lst.cr; LD.lim = ctx.__lst.lim; LD.rb = ctx.__lst.rb; LD.dd = ctx.__lst.dd | 0; LD.dt = ctx.__lst.dt; LD.ct = ctx.__lst.ct; LD.ev = ctx.__lst.ev; LD.bs = ctx.__lst.bs; LD.lt = ctx.__lst.lt; LD.mx = ind.max_labels_count | 0 || 50; }\n  if (L.length) scene.L = L; if (LD.all || ctx.__lst) scene.LD = LD; if (G.length) scene.G = G;"],
+   "  if (ctx.__lst) { LD.cr = ctx.__lst.cr; LD.lim = ctx.__lst.lim; LD.rb = ctx.__lst.rb; LD.dd = ctx.__lst.dd | 0; LD.dt = ctx.__lst.dt; LD.ct = ctx.__lst.ct; LD.ev = ctx.__lst.ev; LD.bs = ctx.__lst.bs; LD.lt = ctx.__lst.lt; LD.mx = ind.max_labels_count | 0 || 50; }\n  if (L.length) scene.L = L; if (LD.all || ctx.__lst) scene.LD = LD; if (G.length) scene.G = G;\n"
+   + "  try { scene.FO = foOf(ctx); } catch { }"],
+  // which drawings the code puts on the price chart (force_overlay), by their levels: a script with a pane of its own keeps
+  // the others there, as on TradingView (Omid Dabbaghchi Mokri)
+  ["export function libPatch(src) {",
+   "function foOf(ctx) {\n"
+   + "  const o = {}, n = v => (typeof v === 'number' && Number.isFinite(v) ? +v.toPrecision(9) : null);\n"
+   + "  const get = (k, f) => { const r = ctx.plots && ctx.plots[k] && ctx.plots[k].data, a = []; for (const x of Array.isArray(r) ? r : []) for (const z of Array.isArray(x && x.value) ? x.value : []) if (z && !z._deleted) a.push(f(z)); return a.slice(-500); };\n"
+   + "  const L = get('__labels_overlay__', z => [n(z.y), String(z.yloc || 'pr')]), G = get('__lines_overlay__', z => [n(z.y1), n(z.y2)]), B = get('__boxes_overlay__', z => [n(z.top), n(z.bottom)]);\n"
+   + "  if (L.length) o.L = L; if (G.length) o.G = G; if (B.length) o.B = B; return o;\n}\n"
+   + "export function libPatch(src) {"],
   // 1 + 2: own functions only block a rename; v5 reserved names
   ["  const ren = (s, from, to) => own.has(from) ? s : s.replace(",
    "  const ownFn = new Set(); for (const m of s.matchAll(/^\\s*([A-Za-z_]\\w*)\\s*\\([^\\n]*?\\)\\s*=>/gm)) ownFn.add(m[1]);\n"
