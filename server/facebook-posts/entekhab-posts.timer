@@ -1,0 +1,11 @@
+# Author: Omid Dabbaghchi Mokri
+[Unit]
+Description=Entekhab: looks once an hour whether a post is due to be handed to Facebook
+
+[Timer]
+OnCalendar=hourly
+RandomizedDelaySec=900
+Persistent=true
+
+[Install]
+WantedBy=timers.target

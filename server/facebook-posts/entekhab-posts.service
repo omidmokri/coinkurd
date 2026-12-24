@@ -1,0 +1,20 @@
+# Author: Omid Dabbaghchi Mokri
+[Unit]
+Description=Entekhab: hands the approved posts to the Facebook Page
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -I /opt/entekhab/facebook-posts/posts.py run
+TimeoutStartSec=600
+Nice=10
+MemoryMax=200M
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/etc/entekhab/facebook-posts
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=

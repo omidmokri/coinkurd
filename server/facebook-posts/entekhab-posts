@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# entekhab-posts: the scheduled posts of the Facebook Page Entekhab.net.   Author: Omid Dabbaghchi Mokri
+# status | check | on | off | now | logs | remove
+set -u
+C=/etc/entekhab/facebook-posts; P=(python3 -I /opt/entekhab/facebook-posts/posts.py)
+[ "$(id -u)" = 0 ] || { echo "run as root"; exit 1; }
+case "${1:-status}" in
+  status) "${P[@]}" status; echo "timer: $(systemctl is-active entekhab-posts.timer)" ;;
+  check)  "${P[@]}" check ;;
+  on)     [ -s /etc/entekhab/facebook/page.json ] || { echo "no Page key yet; run once: entekhab-facebook setup"; exit 1; }
+          "${P[@]}" check || exit 1
+          install -m 600 /dev/null "$C/on"; systemctl enable --now entekhab-posts.timer >/dev/null 2>&1; systemctl start entekhab-posts.service
+          "${P[@]}" status ;;
+  off)    rm -f "$C/on"; echo "[OK] OFF: nothing new goes to Facebook. What is already scheduled there stays and can be seen in Meta Business Suite" ;;
+  now)    systemctl start entekhab-posts.service; "${P[@]}" status ;;
+  logs)   journalctl -u entekhab-posts -n 40 --no-pager -o cat ;;
+  remove) rm -f "$C/on"; systemctl disable --now entekhab-posts.timer >/dev/null 2>&1; systemctl stop entekhab-posts.service 2>/dev/null
+          rm -f /etc/systemd/system/entekhab-posts.service /etc/systemd/system/entekhab-posts.timer /usr/local/bin/entekhab-posts
+          rm -rf /opt/entekhab/facebook-posts; systemctl daemon-reload
+          echo "[OK] removed. The Page key belongs to the live and stays; what was sent is still noted in $C" ;;
+  *)      echo "entekhab-posts status | check | on | off | now | logs | remove" ;;
+esac
