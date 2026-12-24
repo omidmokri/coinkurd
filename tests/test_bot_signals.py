@@ -194,6 +194,11 @@ ok(B.from_table(63088.7, False, cells("▼ فروش باز  +2.04R", "💵 57,88
 rt = dict(T(t1, "RS", -5, ep=0.0493), ec="▼ RSI 45"); rs = dict(sc_of([rt]), **cells("▼ @ 0.04930", "x", "RSI ↩ 45 · 0.05037", "TP · SL"))
 rx = B.events(B.RSI, "DOGE", "1h", rs, t1 + 2 * H)[0]; rw = B.words(rx, rt, B.levels(rx, rt, rs))
 ok("0.05037" in rw and "RSI به ۴۵" in rw and "با اطمینان" not in rw and "None" not in rw and "\nوەستاندنی زیان: 0.05037" in rw, "and both stand in the post")
+import types
+fx, fd = [], types.SimpleNamespace(d={}, save=lambda: None)
+B.put_right(fd, lambda m, t: False); ok(fd.d["fixed"] == [], "a refused correction is not ticked off")
+B.put_right(fd, lambda m, t: fx.append((m, t)) or True); B.put_right(fd, lambda m, t: fx.append((m, t)) or True)
+ok([m for m, _ in fx] == [288703] and fx[0][1].count("0.05037") == 2 and "ننوشته" not in fx[0][1] and "نەنووسیوە" not in fx[0][1], "a correction goes once, with the stop in both languages")
 asked = []; S = B.Scan(D3); S.keys = [(B.ROJ, "BTC", "1h")]
 def get(*k): asked.append(k); return sc_of([], last=S.last)
 S.last = t1; S.round(t1 + 30 * H + 5, get=get); S.round(t1 + 30 * H + 10, get=get); S.last = t1 + 30 * H; S.round(t1 + 30 * H + 26, get=get); S.round(t1 + 30 * H + 60, get=get)

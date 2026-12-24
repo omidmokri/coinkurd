@@ -1334,6 +1334,13 @@ def signal_edit(mid, text, img):
     return bool(group_edit_media(GROUP, mid, img, text).get("ok"))
 
 
+def signal_caption(mid, text):
+    """the words under a posted signal, its picture untouched; never sent as a new post"""
+    r = _with_emoji(GROUP, "caption", {"chat_id": GROUP, "message_id": mid, "caption": fix_amp(text), "parse_mode": "HTML"},
+                    lambda q: _post_with_retry("editMessageCaption", q))
+    return bool(r.get("ok")) or "not modified" in str(r.get("description"))
+
+
 def group_delete(chat_id, mid):
     return tg("deleteMessage", chat_id=chat_id, message_id=mid)
 
@@ -2346,7 +2353,7 @@ def main():
                  lambda p: DP.ai.generate(p, temperature=0.2, max_tokens=3500))   # 07:00 news list, 08:00 calendar
     AL.start(s, API, CHANNEL, sorted(ADMIN_IDS), V.SIG, lambda: (save_state(s), push_state()),
              DP.push_files, MAIN_WT)          # picture report: 07:30 and 19:30 Tehran
-    SG.start(signal_post, signal_edit, lambda text: [send(a, text) for a in sorted(ADMIN_IDS)])
+    SG.start(signal_post, signal_edit, lambda text: [send(a, text) for a in sorted(ADMIN_IDS)], signal_caption)
     # Owner's rule (Dec 4): a channel post is sent once, complete, and is never deleted or deleted-and-sent-again.
     # The old one-time picture repair (bot_fixmedia) kept re-sending every new dossier and deleting the original,
     # so it is gone for good.
