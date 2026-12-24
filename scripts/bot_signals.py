@@ -878,7 +878,8 @@ def note(folder, desk, scan):
     except Exception:
         o = {}
     o["scan"] = dict(scan.n, at=int(time.time()), markets=sum(1 for q in scan.due.values() if not q[1]), waiting=len(desk.jobs),
-                     posted=[f"{time.strftime('%d %H:%M', time.gmtime(q[0]))} {q[1]} {q[2]} {q[3]} {q[4]}" for q in desk.d["new"][-12:]])
+                     posted=[f"{time.strftime('%d %H:%M', time.gmtime(q[0]))} {q[1]} {q[2]} {q[3]} {q[4]}" for q in desk.d["new"][-12:]],
+                     messages=[[time.strftime("%d %H:%M", time.gmtime(v[0])), v[1]] for v in sorted(desk.d["sent"].values()) if v[1]][-12:])
     with open(p, "w", encoding="utf-8") as f:
         json.dump(o, f)
 
