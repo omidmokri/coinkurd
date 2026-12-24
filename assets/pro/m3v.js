@@ -6,11 +6,12 @@
      met        the price reached it (it was the best bid or ask): traded, or taken away at the touch; from outside nobody can tell which
      vanished   it was taken away before the price reached it. Its empty frame stays: a sign, never proof. An order may simply have been moved,
                 and when the same size appears at once at another price, that is said.
-   What was seen stays on this device for a day (localStorage), so the history grows with every visit. Nothing is sent anywhere. */
+   What was seen stays on this device for a day (localStorage), so the history grows with every visit. For Bitcoin, Ether and Solana Omid's own
+   server watches the same book by the same rules day and night (server/walls); its last day is read once at the start. Nothing is sent anywhere. */
 (function () {
   'use strict';
   var P = window.PRO; if (!P || P.m3v) return;
-  var K = null, B = null, LS = 'ek_m3walls', KEEP = 86400, SHOW = 3600, MINLIFE = 5, GONE = 0.3, onlyGone = false;
+  var K = null, B = null, SRV = 'https://walls.77-216-236-152.sslip.io/walls?s=', SRVP = { BTCUSDT: 1, ETHUSDT: 1, SOLUSDT: 1 }, LS = 'ek_m3walls', KEEP = 86400, SHOW = 3600, MINLIFE = 5, GONE = 0.3, onlyGone = false;
   function T(k, a) { return K.T(k, a); }
   function ltr(s) { return K.ltr(K.esc(s)); }
   function now() { return Date.now() / 1000; }
@@ -22,7 +23,7 @@
   Book.prototype.snap = function (j, t) {
     var me = this; me.b.clear(); me.a.clear(); (j.bids || []).forEach(function (r) { if (+r[1] > 0) me.b.set(+r[0], +r[1]); }); (j.asks || []).forEach(function (r) { if (+r[1] > 0) me.a.set(+r[0], +r[1]); });
     me.id = +j.lastUpdateId || 0; me.ready = true; me.top();
-    if (!me.t0) { me.t0 = t; var base = me.min, k = base; while (k > base / 10 * 1.01 && me.count(k) < 6) k = Math.max(base / 10, k / 2); me.min = k; }
+    if (!me.t0) { me.t0 = t; if (me.fix) me.min = me.fix; var base = me.min, k = base; while (!me.fix && k > base / 10 * 1.01 && me.count(k) < 6) k = Math.max(base / 10, k / 2); me.min = k; }
     me.step(t);
   };
   Book.prototype.count = function (min) { var n = 0, mid = (this.bid + this.ask) / 2; [this.b, this.a].forEach(function (m) { m.forEach(function (q, p) { if (p * q >= min && Math.abs(p / mid - 1) < 0.05) n++; }); }); return n; };
@@ -55,16 +56,26 @@
   Book.prototype.stand = function () { var t = this.path.length ? this.path[this.path.length - 1][0] : 0, o = []; this.walls.forEach(function (w) { if (t - w.t >= MINLIFE || w.from) o.push({ s: w.s, p: w.p, t: w.t, e: t, u: w.q * w.p, now: true, met: w.met, d: 0, from: w.from }); }); return o; };
 
   /* ================================================================ reading it */
-  function load(pair) { try { var j = JSON.parse(localStorage.getItem(LS) || '{}'), a = Array.isArray(j[pair]) ? j[pair] : [], o = now() - KEEP; return a.filter(function (x) { return x && x.e > o && x.p > 0 && x.u > 0 && x.t <= x.e; }); } catch (e) { return []; } }
+  function load(pair) { try { var j = JSON.parse(localStorage.getItem(LS) || '{}'), a = Array.isArray(j[pair]) ? j[pair] : [], o = now() - KEEP; return a.filter(function (x) { return x && (x.s === 'b' || x.s === 'a') && x.e > o && x.p > 0 && x.u > 0 && x.t <= x.e; }); } catch (e) { return []; } }
   function save(pair, L) { try { var j = JSON.parse(localStorage.getItem(LS) || '{}'); j[pair] = L.slice(-200); var ks = Object.keys(j); if (ks.length > 8) delete j[ks[0]]; localStorage.setItem(LS, JSON.stringify(j)); } catch (e) { } }
   function open(pair, coin) {
     var S = { pair: pair, coin: coin, book: new Book(coin), old: load(pair), buf: [], ws: null, dead: false, tries: 0, on: false, pre: [], n0: 0 };
     function read() {
       return K.getJSON(K.API + 'depth?symbol=' + pair + '&limit=5000', 20000).then(function (j) {
         if (S.dead) return; if (!j || !Array.isArray(j.bids) || !j.bids.length) throw new Error('book');
-        S.book.snap(j, now()); var q = S.buf; S.buf = []; q.forEach(function (x) { S.book.diff(x, now()); }); S.on = true; S.reading = false;
+        S.book.snap(j, now()); var q = S.buf; S.buf = []; q.forEach(function (x) { S.book.diff(x, now()); }); born(); S.on = true; S.reading = false;
       });
     }
+    /* the last day as the server saw it: missing, late or odd, the view simply starts from now */
+    function past() {
+      if (!SRVP[pair]) return Promise.resolve(); return K.getJSON((P.WALLS_API || SRV) + pair, 5000).then(function (j) {
+        if (S.dead || !j || j.v !== 1 || !Array.isArray(j.done) || !(j.min > 0)) return; var o = now() - KEEP, ok = function (x) { return x && (x.s === 'b' || x.s === 'a') && x.p > 0 && x.u > 0 && x.t > o - KEEP; };
+        S.book.fix = j.min; var have = {}; j.done = j.done.filter(function (x) { return ok(x) && x.e > o && x.e >= x.t; }); j.done.forEach(function (x) { have[x.s + x.p + '|' + Math.round(x.e / 10)] = 1; });
+        S.old = S.old.filter(function (x) { var k = x.s + x.p + '|', e = Math.round(x.e / 10); return x.e < j.since && !have[k + e] && !have[k + (e - 1)] && !have[k + (e + 1)]; }).concat(j.done).sort(function (a, b) { return a.e - b.e; });
+        S.birth = {}; (Array.isArray(j.stand) ? j.stand : []).filter(ok).forEach(function (x) { S.birth[x.s + x.p] = x; }); S.road = (Array.isArray(j.path) ? j.path : []).filter(function (q) { return q && q[0] > 0 && q[1] > 0; }); S.since = j.since;
+      }).catch(function () { });
+    }
+    function born() { if (S.birth) S.book.walls.forEach(function (w, k) { var x = S.birth[k]; if (x && w.from) { w.t = Math.min(w.t, x.t); w.from = !!x.from; } }); S.birth = null; }
     function sock() {
       var w; try { w = new WebSocket(K.WS + pair.toLowerCase() + '@depth@1000ms'); } catch (e) { S.fail = true; return; } S.ws = w;
       w.onopen = function () { S.tries = 0; S.book.ready = false; S.buf = []; S.reading = true; setTimeout(function () { if (!S.dead && S.ws === w) read().catch(function () { S.reading = false; S.fail = true; try { w.close(); } catch (e) { } }); }, 300); };
@@ -73,7 +84,7 @@
       w.onclose = function () { if (S.dead || S.ws !== w) return; S.tries++; setTimeout(function () { if (!S.dead) sock(); }, Math.min(30000, 1500 * S.tries)); };
       w.onerror = function () { };
     }
-    sock();
+    past().then(function () { if (!S.dead) sock(); });
     K.klines(pair, '1m', Math.floor(now()) - 1800, Math.floor(now())).then(function (r) { S.pre = r.map(function (b) { return [b.t + 60, b.c]; }); }, function () { });
     S.stop = function () { S.dead = true; clearInterval(S.tm); try { S.ws.close(); } catch (e) { } keep(S); };
     return S;
@@ -88,7 +99,7 @@
     var bk = S.book, tn = bk.path.length ? bk.path[bk.path.length - 1][0] : now(), win = S.win = windowOf(S), ta = tn - win, mid = (bk.bid + bk.ask) / 2, root = V.root, WX = K.WX, HY = K.HY;
     var L = all(S).filter(function (x) { return x.e > ta; }), st = bk.stand(), up = pal.up, dn = pal.dn;
     var see = st.slice().sort(function (a, b) { return Math.abs(a.p - mid) - Math.abs(b.p - mid); }).slice(0, 14).concat(L), far = 0; see.forEach(function (x) { far = Math.max(far, Math.abs(x.p / mid - 1)); });
-    var path = S.pre.filter(function (q) { return q[0] >= ta && q[0] < bk.t0; }).map(function (q) { return [q[0], q[1], q[1]]; }).concat(bk.path.filter(function (q) { return q[0] >= ta; }));
+    var path = (S.road && S.road.length > 20 ? S.road : S.pre).filter(function (q) { return q[0] >= ta && q[0] < bk.t0; }).map(function (q) { return [q[0], q[1], q[1]]; }).concat(bk.path.filter(function (q) { return q[0] >= ta; }));
     path.forEach(function (q) { far = Math.max(far, Math.abs(q[1] / mid - 1)); }); far = K.clamp(far * 1.12, 0.0015, 0.05);
     /* the price window only grows, and shrinks slowly: the picture must not jump every second */
     S.far = S.far ? (far > S.far ? far : S.far * 0.98 + far * 0.02) : far; if (!S.c0 || Math.abs(mid / S.c0 - 1) > S.far * 0.35) S.c0 = mid; var lo = S.c0 * (1 - S.far), hi = S.c0 * (1 + S.far);
@@ -113,7 +124,7 @@
     if (fr.length) { root.add(K.lines(fr, null, { color: pal.acc, opacity: 0.85 })); root.add(K.done(cut)); V.pick.push(cut); }
     /* the price itself: the room between best bid and best ask, as a bright road */
     if (path.length > 1) { var pp = []; for (var i = 1; i < path.length; i++) { var y0 = Y(K.clamp((path[i - 1][1] + path[i - 1][2]) / 2, lo, hi)), y1 = Y(K.clamp((path[i][1] + path[i][2]) / 2, lo, hi)); [0, 0.22, -0.22].forEach(function (o) { pp.push(X(path[i - 1][0]), y0 + o, 0.4, X(path[i][0]), y1 + o, 0.4); }); } root.add(K.lines(pp, null, { color: pal.light ? '#111827' : '#f0efe8', opacity: 0.95 })); }
-    if (bk.t0 > ta + 5) { var xo = X(bk.t0); root.add(K.lines([xo, fl, zb, xo, HY / 2, zb, xo, fl, zb, xo, fl, DZ * 0.7], null, { color: pal.acc, opacity: 0.35 })); K.label(xo, HY / 2, zb, K.esc(T('m3v_since')), 'm3d-flr', 4); }
+    if (bk.t0 > ta + 5 && !S.since) { var xo = X(bk.t0); root.add(K.lines([xo, fl, zb, xo, HY / 2, zb, xo, fl, zb, xo, fl, DZ * 0.7], null, { color: pal.acc, opacity: 0.35 })); K.label(xo, HY / 2, zb, K.esc(T('m3v_since')), 'm3d-flr', 4); }
     K.label(WX / 2 + 0.8, Y(mid), 0.4, '<b>' + K.esc(S.coin) + '</b> ' + ltr(K.fp(mid)), 'm3d-tag', 30);
     solid.concat(gone).sort(function (a, b) { return b.u - a.u; }).slice(0, K.M ? 5 : 12).forEach(function (x, k) { if (x.now) K.label(WX / 2 + 0.8, Y(x.p), depth(x.u), '<b class="' + (x.s === 'b' ? 'up' : 'dn') + '">' + ltr(K.usd(x.u)) + '</b>', 'm3d-dy', 10 - k * 0.1); else K.label(X(x.e) + 0.5, Y(x.p), depth(x.u), '<b>' + ltr(K.usd(x.u)) + '</b> <small>' + K.esc(T('m3v_gone')) + '</small>', 'm3d-lvl', 12 - k * 0.1); });
     S.last = { solid: solid.length, met: met.length, gone: gone.length, path: path.length, win: win, lo: lo, hi: hi }; V.dirty = true; card();
@@ -129,7 +140,7 @@
   function card() {
     var V = K.V(), q = V && V.ui.vcard; if (!V || V.mode !== 'walls' || !B || !B.on) { if (q) q.hidden = true; return; }
     if (!q) { q = V.ui.vcard = K.h('<div class="m3d-card m3d-mcard"></div>'); V.el.appendChild(q); }
-    var L = all(B), g = L.filter(function (x) { return !x.met; }), mv = g.filter(function (x) { return x.mv; }).length, m = L.length - g.length, st = B.book.stand().length, h0 = L.reduce(function (a, x) { return Math.min(a, x.t); }, B.book.t0), s = '<div class="m3d-th">' + K.esc(T('m3v_title', { d: life(now() - h0) })) + '</div>' +
+    var L = all(B), g = L.filter(function (x) { return !x.met; }), mv = g.filter(function (x) { return x.mv; }).length, m = L.length - g.length, st = B.book.stand().length, h0 = L.reduce(function (a, x) { return Math.min(a, x.t); }, Math.min(B.book.t0, B.since || Infinity)), s = '<div class="m3d-th">' + K.esc(T('m3v_title', { d: life(now() - h0) })) + '</div>' +
       '<div class="m3d-v3"><span><b class="ac">' + g.length + '</b>' + K.esc(T('m3v_cGone')) + '</span><span><b>' + m + '</b>' + K.esc(T('m3v_cMet')) + '</span><span><b>' + st + '</b>' + K.esc(T('m3v_cNow')) + '</span></div>';
     var last = g.slice().sort(function (a, b) { return b.e - a.e; }).slice(0, K.M ? 1 : 4);
     if (last.length) s += last.map(function (x) { return '<div class="m3d-trw"><span>' + ltr(clock(x.e)) + ' <i class="' + (x.s === 'b' ? 'up' : 'dn') + '">' + K.esc(T(x.s === 'b' ? 'm3v_buy' : 'm3v_sell')) + '</i></span><b>' + ltr(K.usd(x.u) + ' @ ' + K.fp(x.p)) + '</b></div>'; }).join('');

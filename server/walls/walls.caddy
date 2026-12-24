@@ -1,0 +1,6 @@
+# entekhab.net vanishing walls (Author: Omid Dabbaghchi Mokri): its own name under the server's sslip.io name, with a free Let's Encrypt certificate.
+walls.{$SITE_HOST} {
+	header -Server
+	encode gzip
+	reverse_proxy walls:8098
+}

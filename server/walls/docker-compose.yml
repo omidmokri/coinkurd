@@ -1,0 +1,30 @@
+# entekhab.net vanishing walls on Omid's own server (Author: Omid Dabbaghchi Mokri): one small Node service, no packages. It reads Binance's public
+# order book for three coins and keeps the last day in /var/lib/entekhab/walls (a few hundred kilobytes).
+services:
+  walls:
+    image: node:22-alpine
+    container_name: entekhab-walls
+    restart: unless-stopped
+    user: "10900:10900"
+    command: ["node", "--max-old-space-size=160", "/app/walls.mjs"]
+    environment:
+      PORT: "8098"
+      DATA: /data
+      PAIRS: "BTCUSDT,ETHUSDT,SOLUSDT"
+    volumes:
+      - ./walls.mjs:/app/walls.mjs:ro
+      - ./m3v.js:/app/m3v.js:ro
+      - /var/lib/entekhab/walls:/data
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 300m
+    cpus: 0.5
+    pids_limit: 64
+    networks: [entekhab]
+    logging:
+      driver: json-file
+      options: { max-size: "2m", max-file: "2" }
+networks:
+  entekhab:
+    external: true

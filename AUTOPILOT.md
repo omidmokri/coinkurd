@@ -2009,3 +2009,5 @@ is untouched.
   *Vanishing walls* (`m3v.js`, key 9; similar days is 0): Binance spot's public book (`depth` 5000 + `@depth@1000ms`) in the reader's browser while the view is open. An order counts from $1M on Bitcoin, $500K Ether, $100K others
   (halved, down to a tenth, until six stand). Its end is *met* (it was the best bid or ask) or *vanished* (never was); the same size at another price within 3 s is *moved*; under 5 s is no wall. Seen ones stay a day in
   localStorage `ek_m3walls`. The words must keep saying: a sign, not proof.
+  `server/walls` (installer `server/walls.sh`, service `entekhab-walls` on Contabo, walls.<server>.sslip.io) keeps the last day for BTC, ETH and SOL by the very same class `Book` out of `m3v.js`; without it the view starts from now.
+  Real-data check of all of this: push a commit with `tests/m3d_live.mjs` and a workflow to the branch `check-3d`; pictures and numbers come back on `shots-3d` (first run Dec 24: trades equal to the 2D chart on 15m, 1h, 4h, 1D).

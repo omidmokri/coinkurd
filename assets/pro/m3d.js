@@ -1293,18 +1293,34 @@
     var p = M.lastTrade ? M.lastTrade.p : M.base[M.base.length - 1].c, ah = aheadSec(M), s2 = 2 * sd * Math.sqrt(ah / sec);
     V.cone = { p: p, sd: sd, sec: sec, lo2: p * Math.exp(-s2), hi2: p * Math.exp(s2) };
   }
+  /* an element as it stands on the page (its boxes, then every word in its own place and colour) drawn into the picture */
+  function drawEl(g, el, k, font) {
+    var o = V.cv.getBoundingClientRect(), it = d.createTreeWalker(el, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT), n = el, rg = d.createRange();
+    do {
+      if (n.nodeType === 1) {
+        var b = n.getBoundingClientRect(), cs = getComputedStyle(n), bg = cs.backgroundColor; if (!b.width || !bg || /, 0\)$|transparent/.test(bg)) continue;
+        var x = (b.left - o.left) * k, y = (b.top - o.top) * k, w = b.width * k, h2 = b.height * k, r = Math.min(parseFloat(cs.borderTopLeftRadius) * k || 0, h2 / 2);
+        g.fillStyle = bg; g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h2, r); g.arcTo(x + w, y + h2, x, y + h2, r); g.arcTo(x, y + h2, x, y, r); g.arcTo(x, y, x + w, y, r); g.fill();
+        if (parseFloat(cs.borderTopWidth) > 0) { g.strokeStyle = cs.borderTopColor; g.lineWidth = k; g.stroke(); }
+      } else {
+        var ps = getComputedStyle(n.parentNode), re = /\S+/g, m, op = 1; for (var e = n.parentNode; e && e !== V.el; e = e.parentNode) op *= +getComputedStyle(e).opacity;
+        g.font = ps.fontWeight + ' ' + (parseFloat(ps.fontSize) * k).toFixed(1) + 'px ' + font; g.fillStyle = ps.color; g.textBaseline = 'middle'; g.textAlign = 'center'; g.globalAlpha = op;
+        while ((m = re.exec(n.nodeValue))) {
+          rg.setStart(n, m.index); rg.setEnd(n, m.index + m[0].length); var q = rg.getBoundingClientRect(), tx = m[0].replace(/[\u2066\u2069]/g, ''); if (!q.width || !tx) continue;
+          g.direction = /[\u0590-\u08ff]/.test(tx) ? 'rtl' : 'ltr'; g.fillText(tx, (q.left + q.width / 2 - o.left) * k, (q.top + q.height / 2 - o.top) * k);
+        }
+        g.globalAlpha = 1;
+      }
+    } while ((n = it.nextNode()));
+  }
   /* a picture of what is on screen, labels and the site's name included */
   function snap() {
     V.renderer.render(V.scene, V.cam);
     var w = V.cv.width, hh = V.cv.height, k = w / V.cv.clientWidth, c = d.createElement('canvas'); c.width = w; c.height = hh;
     var g = c.getContext('2d'); g.fillStyle = V.pal.bg; g.fillRect(0, 0, w, hh); g.drawImage(V.cv, 0, 0); if (P.m3x) P.m3x.snap(g, w, hh, k);
     var font = getComputedStyle(V.el).fontFamily || 'sans-serif';
-    V.labels.forEach(function (L) {
-      if (!L.on) return; var r = L.el.getBoundingClientRect(), o = V.cv.getBoundingClientRect(), cs = getComputedStyle(L.el);
-      g.font = cs.fontWeight + ' ' + Math.round(parseFloat(cs.fontSize) * k) + 'px ' + font; g.fillStyle = cs.color; g.textBaseline = 'top';
-      g.direction = d.documentElement.dir === 'rtl' ? 'rtl' : 'ltr'; g.textAlign = g.direction === 'rtl' ? 'right' : 'left';
-      g.fillText(L.el.textContent.replace(/[\u2066\u2069]/g, ''), ((g.direction === 'rtl' ? r.right : r.left) - o.left) * k, (r.top - o.top + 2) * k);
-    });
+    V.labels.forEach(function (L) { if (L.on) drawEl(g, L.el, k, font); });
+    $$('.m3d-mcard', V.el).forEach(function (q) { if (!q.hidden) drawEl(g, q, k, font); });
     g.font = '600 ' + Math.round(13 * k) + 'px ' + font; g.fillStyle = 'rgba(247,147,26,.9)'; g.textAlign = 'right'; g.direction = 'ltr'; g.fillText('entekhab.net', w - 12 * k, hh - 12 * k);
     var a = d.createElement('a'); a.download = 'entekhab-3d-' + (V.M ? V.M.coin : 'market') + '-' + new Date().toISOString().slice(0, 16).replace(/[:T]/g, '') + '.png';
     a.href = c.toDataURL('image/png'); d.body.appendChild(a); a.click(); a.remove();
