@@ -1,0 +1,25 @@
+# Preview of the signal posts (pictures and captions) on a GitHub runner. Nothing is sent to Telegram from here.
+# Author: Omid Dabbaghchi Mokri
+name: Signals preview
+on:
+  push:
+    branches: [signals-preview]
+permissions:
+  contents: write
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests pillow playwright==1.66.0 arabic-reshaper python-bidi fonttools
+      - continue-on-error: true
+        run: mkdir -p out && CHROME=/usr/bin/google-chrome timeout 540 python lab.py 2>&1 | tee out/log.txt
+      - run: |
+          cd out
+          git init -q -b signals-preview-out
+          git config user.name "Omid Dabbaghchi Mokri"
+          git config user.email "omidmokri@users.noreply.github.com"
+          git add -A
+          git commit -q -m "signals preview ${{ github.sha }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:signals-preview-out
