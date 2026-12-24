@@ -121,7 +121,7 @@ _T = {
     "s89": ("اعتبارسنجی مدل به‌مثابه سبک", "پەیژەی پشکنین", "Model validation as a style"),
     "x83": ("بهینه‌سازی و بک‌تست", "باشترکردن و بەک‌تێست", "Optimisation and back-testing"),
     "x85": ("ویژگی‌سازی و بیش‌برازش", "تایبەتمەندیسازی و زیادگونجاندن", "Feature engineering and overfitting"),
-    "x87": ("شبیه‌سازی و مدل بازار", "شبیەسازی و مۆدێلی بازاڕ", "Simulation and market models"),
+    "x87": ("شبیه‌سازی و مدل بازار", "هاوشێوەسازی و مۆدێلی بازاڕ", "Simulation and market models"),
     "s90": ("معاملات در سطح پرتفوی", "مامەڵە لە ئاستی پۆرتفۆلیۆدا", "Trading at portfolio level"),
     "k1": ("تنوع چه چیزی می‌خرد؟", "فرەڕەنگی چی دەکڕێت؟", "What does diversification buy?"),
     "k2": ("شش مسیر: یافتهٔ اصلی کتاب", "شەش ڕێگا: دۆزینەوەی سەرەکیی کتێبەکە", "Six paths: the book's main finding"),
