@@ -6,7 +6,7 @@
 # Later:  entekhab-backtest          shows the results so far
 #         entekhab-backtest stop     stops it (running this file again goes on where it was)
 set -Eeuo pipefail
-COMMIT="5fbba2dea5f1a277f2ca9133f23a3613588eaba9"
+COMMIT="8671205e16890b5fec04f1abf74a29e2c3789ba6"
 RAW="https://raw.githubusercontent.com/omidmokri/coinkurd/$COMMIT/server"
 IND=/opt/entekhab/indicators; BOT=/opt/entekhab/trade-bot; DIR=/opt/entekhab/backtest; KEY=/etc/entekhab/runner-key.pem
 RUID=10900; IMG=entekhab-indicator-runner:2; LOG=/var/log/entekhab-backtest-setup.log
@@ -49,7 +49,7 @@ TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
 get() { curl -fsSL --retry 3 "$RAW/$1" -o "$TMP/$2"; echo "$3  $TMP/$2" | sha256sum -c --quiet || die "$1 did not match its checksum"; }
 get indicators/EntekhabSignals.py EntekhabSignals.py 52dafd5a68028830026c7154997f98a0cbbc28be45f38f0a21354e80bb4cb4dc
 get backtest/replay.mjs replay.mjs 031fa03445799aaeffe3d4096694b8cf681f6448f28580ce1e287e3b6b1c8fb9
-get backtest/report.mjs report.mjs f68ca587639a4ad74b27bf7138d062ac01bf751b92e9b9e75c9628f4845f74d5
+get backtest/report.mjs report.mjs 0a4d6bfa51e448221bad4c0668a1d0f3e47b1b5b62d11c7c7fe5ceb8872b68e9
 get backtest/sim.mjs sim.mjs 4cdb682e170058ff7b86717e2ff5108799d639e85d7d78a5ea22e79bc2611422
 ok "files checked"
 
