@@ -205,19 +205,20 @@ def ok(cond, what):
     print("  ok ", what)
 
 
-def edition(age=0, saved=0, key="2026-12-24:m", cap="متن گزارش\n\n#بیت_کوین"):
+def edition(age=0, saved=0, key="2026-12-24:m", cap="متن گزارش\n\n#بیت_کوین", n=10):
     t = datetime.now(timezone.utc)
     return {"key": key, "slot": (t - timedelta(minutes=age)).isoformat(), "saved_at": (t + timedelta(seconds=saved)).isoformat(),
             "caption": cap, "base": URL + "/raw/" + SHA + "/",
-            "files": [{"name": f"{i:02d}.jpg", "sha256": hashlib.sha256(b).hexdigest()} for i, b in enumerate(PICS, 1)]}
+            "files": [{"name": f"{i:02d}.jpg", "sha256": hashlib.sha256(b).hexdigest()} for i, b in enumerate(PICS[:n], 1)]}
 
 
 BOTH = {"org": "org1", "instagram": {"id": "ch-ig", "name": "coin_kurd"}, "facebook": {"id": "ch-fb", "name": "انتخاب"}}
 
 
-def fresh(on=True, ed=None, pages=BOTH, **kw):
+def fresh(on=True, ed=None, day=None, pages=BOTH, **kw):
+    """ed: the morning/evening note (Facebook); day: the note of the one daily report (Instagram), by default ed with its key"""
     reset(**kw)
-    for f in ("ig/poster/state.json", "ig/poster/notice.json", "ig/poster/pages.json", "config/on", "ig/bot/edition.json"):
+    for f in ("ig/poster/state.json", "ig/poster/notice.json", "ig/poster/pages.json", "config/on", "ig/bot/edition.json", "ig/bot/daily.json"):
         with contextlib.suppress(FileNotFoundError):
             os.remove(os.path.join(T, f))
     if on:
@@ -226,7 +227,10 @@ def fresh(on=True, ed=None, pages=BOTH, **kw):
     if pages:
         P.write(T + "/ig/poster/pages.json", pages)
     if ed is not False:
-        P.write(T + "/ig/bot/edition.json", ed or edition())
+        ed = ed or edition()
+        P.write(T + "/ig/bot/edition.json", ed)
+        if day is not False:
+            P.write(T + "/ig/bot/daily.json", day or dict(ed, key=ed["key"].replace(":m", ":d")))
 
 
 def tick(n=1):
@@ -235,8 +239,8 @@ def tick(n=1):
             P.tick()
 
 
-def rec(kind="instagram", key="2026-12-24:m"):
-    return (P.state()["done"].get(key) or {}).get(kind) or {}
+def rec(kind="instagram"):
+    return (P.state()["done"].get("2026-12-24:" + ("d" if kind == "instagram" else "m")) or {}).get(kind) or {}
 
 
 def notes():
@@ -255,6 +259,12 @@ ok(all(p["text"] == edition()["caption"] and len(p["assets"]) == 10 for p in G["
 ok(G["uploads"] == [f"{i:02d}.jpg" for i in range(1, 11)] * 2, "the pictures in order")
 ok(not notes(), "a post that went well sends no message")
 ok(G["asked"] - 20 <= 14, f"few questions to Buffer: {G['asked'] - 20} for two pages")
+fresh(day=False); tick(4); ok(not made("ch-ig") and len(on("ch-fb")) == 1, "the morning/evening report never goes to Instagram")
+fresh(day=edition()); tick(4); ok(not made("ch-ig"), "not even when its note lies in Instagram's place")
+fresh(ed=edition(key="2026-12-24:d")); tick(4); ok(len(on("ch-ig")) == 1 and not made("ch-fb"), "and Instagram's report never goes to Facebook")
+fresh(day=edition(key="2026-12-24:d", n=3)); tick(4); ok(len(on("ch-ig")[0]["assets"]) == 3 and len(on("ch-fb")[0]["assets"]) == 10, "a compact report of three pictures on Instagram, the ten on Facebook")
+fresh(day=edition(key="2026-12-24:d", n=1, age=-30)); tick(3); ok(not made("ch-ig") and len(on("ch-fb")) == 1, "before its hour the daily report waits")
+fresh(day=edition(key="2026-12-24:d", n=0)); tick(3); ok(not made("ch-ig") and rec()["state"] == "failed", "a report without pictures is not sent")
 fresh(on=False); tick(3); ok(not G["asked"], "switch off: Buffer is not even asked")
 fresh(pages=None); tick(3); ok(not G["asked"], "before the test has written the pages down: nothing")
 fresh(pages={k: BOTH[k] for k in ("org", "instagram")}); tick(4); ok(len(on("ch-ig")) == 1 and not made("ch-fb"), "no Facebook Page yet: Instagram alone")
@@ -324,7 +334,7 @@ B.CFG.update(home=T + "/ig", tell=said.append)
 bare = T + "/remote.git"
 subprocess.run(["git", "init", "-q", "--bare", bare], check=True)
 real = B.push
-B.push = lambda folder: real(folder, bare)
+B.push = lambda folder, branch: real(folder, branch, bare)
 for i in range(2):
     ok(B.hand_over("2026-12-25:m", datetime.now(timezone.utc).isoformat(), PICS, cap, SIG), "handed over") if not i else B.hand_over("2026-12-25:e", datetime.now(timezone.utc).isoformat(), PICS, cap, SIG)
     ok(B.deliver(T + "/ig"), "pushed")
@@ -333,7 +343,25 @@ g = lambda *a: subprocess.run(["git", "-C", bare, *a], capture_output=True, text
 ok(g("rev-list", "--count", B.BRANCH).strip() == "1" and ed["base"].split("/")[-2] == g("rev-parse", B.BRANCH).strip(), "one commit on the outbox, its id in the note")
 ok(g("ls-tree", "--name-only", B.BRANCH).split() == [f"{i:02d}.jpg" for i in range(1, 11)] + ["edition.json"], "only the ten pictures and the note are public")
 ok(not B.deliver(T + "/ig"), "nothing left to push")
-B.push = lambda folder: (_ for _ in ()).throw(RuntimeError("no GitHub"))
+day = lambda h, m: datetime(2026, 12, 25, h, m, tzinfo=timezone.utc)
+made_at = []
+ok(not B.daily(T + "/ig", day(17, 30)), "no daily report before its design is there")
+B.CFG["daily"] = lambda t: (made_at.append(t), (PICS[:2], "متن روز\n\n#بیت_کوین"))[1]
+ok(not B.daily(T + "/ig", day(17, 19)) and not B.daily(T + "/ig", day(18, 31)) and not made_at, "outside its hour nothing is made")
+ok(B.daily(T + "/ig", day(17, 21)) and not B.daily(T + "/ig", day(17, 40)) and len(made_at) == 1, "once a day")
+ok(B.deliver(T + "/ig", "daily"), "pushed")
+dd, ee = P.read(T + "/ig/bot/daily.json"), P.read(T + "/ig/bot/edition.json")
+ok(dd["key"] == "2026-12-25:d" and dd["slot"] == day(17, 30).isoformat() and len(dd["files"]) == 2 and ee["key"] == "2026-12-25:e", "a note of its own, due at 17:30 UTC; Facebook's note untouched")
+ok(g("rev-list", "--count", "instagram-daily").strip() == "1" and ee["base"].split("/")[-2] == g("rev-parse", B.BRANCH).strip(), "a branch of its own")
+said.clear(); real_time = B.time.time
+B.CFG["daily"] = lambda t: 1 / 0
+for i in range(7):
+    B.time.time = lambda i=i: real_time() + i * 700
+    B.daily(T + "/ig", datetime(2026, 12, 26, 17, 25, tzinfo=timezone.utc))
+B.time.time = real_time
+ok(len(said) == 1 and "2026-12-26" in said[0], "a daily report that cannot be made: tried again, told once")
+B.CFG["daily"] = None
+B.push = lambda folder, branch: (_ for _ in ()).throw(RuntimeError("no GitHub"))
 B.hand_over("2026-12-26:m", "s", PICS, cap, SIG)
 try:
     B.deliver(T + "/ig")

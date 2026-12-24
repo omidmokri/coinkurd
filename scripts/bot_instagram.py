@@ -1,12 +1,15 @@
 """
-گزارش تصویری روی اینستاگرام — the bot's half of the Instagram copy of the twice-daily picture report.
+گزارش بازار روی اینستاگرام و فیسبوک — the bot's half of the market report on Instagram and Facebook.
 Author: Omid Dabbaghchi Mokri.
 
-After the report is in the Telegram channel, and only then, bot_album.py hands the same ten pictures and the same text
-to this module. It puts them on the branch «instagram-outbox» (one commit, replaced every time: Instagram fetches
-pictures from a public address, and these pictures are public in the channel already) and leaves a note beside the bot
-for the poster (server/instagram on Omid's server), which holds the Instagram key and does the posting. The bot never
-sees that key. Everything here runs in its own thread: nothing in it can delay, stop or repeat the Telegram report.
+Two feeds, because Omid wants one compact report a day on Instagram (24 Dec 2026) and not the ten pictures twice:
+  report  after a morning/evening report is in the Telegram channel, and only then, bot_album.py hands the same ten
+          pictures and the same text to this module. For the Facebook Page.
+  daily   once a day at DAILY_AT, the pictures and text that CFG["daily"] makes. For Instagram. Until that maker is set
+          (its design waits for Omid's yes) nothing at all goes to Instagram.
+Each feed has a branch of its own (one commit, replaced every time) and a note beside the bot for the poster
+(server/instagram on Omid's server), which holds the key and does the posting. The bot never sees that key. Everything
+here runs in its own thread: nothing in it can delay, stop or repeat the Telegram report.
 
 It does nothing at all unless the folder «instagram» exists beside the bot's state (the server installer makes it).
 """
@@ -27,9 +30,11 @@ log = logging.getLogger("instagram")
 
 REPO = os.environ.get("GITHUB_REPOSITORY", "omidmokri/coinkurd")
 BRANCH = "instagram-outbox"
+FEEDS = {"report": ("pending", "edition.json", BRANCH), "daily": ("pending-daily", "daily.json", "instagram-daily")}
+DAILY_AT = (17, 30)                           # UTC: nine in the evening in Tehran, when the page's followers are there
 MAX_AGE = timedelta(hours=2)                  # a report older than this is not handed over: its prices are stale
 CAP_MAX = 2200                                # Instagram's caption limit
-CFG = {"home": None, "tell": None}
+CFG = {"home": None, "tell": None, "daily": None}   # daily: a function of the time → (one to ten JPEGs, plain text)
 _WAKE = threading.Event()
 
 
@@ -65,7 +70,7 @@ def _write(path, data):
 
 
 def save(out, key, slot, pics, caption):
-    """the edition as files: 01.jpg … 10.jpg and edition.json with their checksums"""
+    """the edition as files: 01.jpg … and edition.json with their checksums"""
     tmp = out + ".new"
     shutil.rmtree(tmp, ignore_errors=True)
     os.makedirs(tmp)
@@ -80,7 +85,7 @@ def save(out, key, slot, pics, caption):
     return ed
 
 
-def push(folder, remote=None):
+def push(folder, branch=BRANCH, remote=None):
     """one commit with no history on the outbox branch → its id (the pictures' address is fixed by it)"""
     work = tempfile.mkdtemp(prefix="ig-outbox-")
     try:
@@ -89,13 +94,13 @@ def push(folder, remote=None):
             if r.returncode:
                 raise RuntimeError(f"git {a[0]}: {(r.stderr or r.stdout).strip()[-200:]}")
             return r.stdout.strip()
-        git("init", "-q", "-b", BRANCH)
+        git("init", "-q", "-b", branch)
         for n in sorted(os.listdir(folder)):
             shutil.copy(os.path.join(folder, n), work)
         git("add", "-A")
         git("-c", "user.name=Omid Dabbaghchi Mokri", "-c", "user.email=omidmokri@users.noreply.github.com",
-            "commit", "-q", "-m", "picture report for Instagram")
-        git("push", "-q", "-f", remote or f"https://github.com/{REPO}.git", f"HEAD:refs/heads/{BRANCH}")
+            "commit", "-q", "-m", "market report for the social pages")
+        git("push", "-q", "-f", remote or f"https://github.com/{REPO}.git", f"HEAD:refs/heads/{branch}")
         return git("rev-parse", "HEAD")
     finally:
         shutil.rmtree(work, ignore_errors=True)
@@ -113,27 +118,57 @@ def hand_over(key, slot, pics, cap, sig=""):
         _WAKE.set()
         return True
     except Exception as ex:
-        log.exception("not handed to Instagram")
-        _tell(f"گزارش تصویری {key} برای اینستاگرام آماده نشد: {type(ex).__name__}")
+        log.exception("not handed to the poster")
+        _tell(f"گزارش تصویری {key} برای فیسبوک آماده نشد: {type(ex).__name__}")
         return False
 
 
-def deliver(h):
-    """pending pictures → the outbox branch → the note the poster reads. A round that dies midway is finished by the next"""
-    pend = os.path.join(h, "bot", "pending")
+def daily(h, t):
+    """the one report of the day for Instagram, made from ten minutes before DAILY_AT to an hour after it, once"""
+    due = t.replace(hour=DAILY_AT[0], minute=DAILY_AT[1], second=0, microsecond=0)
+    if not CFG["daily"] or not due - timedelta(minutes=10) <= t <= due + timedelta(hours=1):
+        return False
+    key, p = f"{t:%Y-%m-%d}:d", os.path.join(h, "bot", "daily_last.json")
+    try:
+        last = json.load(open(p, encoding="utf-8"))
+    except (FileNotFoundError, ValueError):
+        last = {}
+    if last.get("key") == key and (last.get("made") or time.time() < last.get("next", 0)):
+        return False
+    tries = last.get("tries", 0) + 1 if last.get("key") == key else 1
+    try:
+        pics, text = CFG["daily"](t)
+        pics = list(pics)
+        if not 1 <= len(pics) <= 10:
+            raise ValueError(f"{len(pics)} pictures")
+        save(os.path.join(h, "bot", "pending-daily"), key, due.isoformat(), pics, caption_for(text))
+        _write(p, json.dumps({"key": key, "made": True}))
+        return True
+    except Exception as ex:
+        log.exception("the daily report for Instagram was not made (try %d)", tries)
+        _write(p, json.dumps({"key": key, "tries": tries, "next": time.time() + 600}))
+        if tries == 5:
+            _tell(f"گزارش روزانه‌ی اینستاگرام {t:%Y-%m-%d} ساخته نشد: {type(ex).__name__}")
+        return False
+
+
+def deliver(h, feed="report"):
+    """pending pictures → the feed's branch → the note the poster reads. A round that dies midway is finished by the next"""
+    folder, note, branch = FEEDS[feed]
+    pend = os.path.join(h, "bot", folder)
     try:
         ed = json.load(open(os.path.join(pend, "edition.json"), encoding="utf-8"))
     except FileNotFoundError:
         return False
     if datetime.now(timezone.utc) - datetime.fromisoformat(ed["saved_at"]) > MAX_AGE:
         shutil.rmtree(pend, ignore_errors=True)
-        _tell(f"گزارش تصویری {ed['key']} به اینستاگرام نرسید: عکس‌ها تا دو ساعت روی گیت‌هاب بالا نرفتند. تلگرام سر جایش است.")
+        _tell(f"گزارش {ed['key']} به {'اینستاگرام' if feed == 'daily' else 'فیسبوک'} نرسید: عکس‌ها تا دو ساعت روی گیت‌هاب بالا نرفتند. تلگرام سر جایش است.")
         return False
-    sha = push(pend)
+    sha = push(pend, branch)
     ed["base"] = f"https://raw.githubusercontent.com/{REPO}/{sha}/"
-    _write(os.path.join(h, "bot", "edition.json"), json.dumps(ed, ensure_ascii=False, indent=1))
+    _write(os.path.join(h, "bot", note), json.dumps(ed, ensure_ascii=False, indent=1))
     shutil.rmtree(pend, ignore_errors=True)
-    log.info("report %s handed to the Instagram poster (%s)", ed["key"], sha[:10])
+    log.info("report %s handed to the poster (%s)", ed["key"], sha[:10])
     return True
 
 
@@ -177,11 +212,14 @@ def start(tell):
             h = home()
             if not h:
                 continue
-            try:
-                deliver(h)
-            except Exception as ex:
-                log.warning("outbox not pushed, trying again in two minutes: %s", ex)
-                wait = 120
+            for feed in FEEDS:
+                try:
+                    if feed == "daily":
+                        daily(h, datetime.now(timezone.utc))
+                    deliver(h, feed)
+                except Exception as ex:
+                    log.warning("%s not pushed, trying again in two minutes: %s", feed, ex)
+                    wait = 120
             try:
                 relay_notice(h)
             except Exception:

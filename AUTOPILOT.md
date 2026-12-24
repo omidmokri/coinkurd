@@ -73,10 +73,11 @@ The site's strategy (agreed with the owner, 2026-11-07):
   @Coin_Kurd every night at 24:00 Tehran for the day that ended, and after it the week (Friday 24:00), the Jalali month
   (the night its last day ends) and the Jalali year (the eve of Nowruz). Keep them running; don't change their schedule,
   content, captions or checks without the owner. Ledger: `data/world_posts.json` (never post a period twice).
-  **The picture report on Instagram and Facebook (owner's request, 2026-12-24).** After the 07:30/19:30 report is in the channel,
-  `scripts/bot_instagram.py` hands the same ten pictures and text to `server/instagram` on his server, which posts them on
-  instagram.com/coin_kurd and on Entekhab's Facebook Page through Buffer's free plan. It is off until he turns it on,
-  never touches the Telegram report, and sends no "Instagram package" messages. Test: `python tests/test_instagram.py`.
+  **The market report on Instagram and Facebook (owner's request, 2026-12-24).** Facebook's Page gets the ten pictures and
+  text of the 07:30/19:30 report after it is in the channel; Instagram gets one compact report a day at 17:30 UTC (his
+  choice), and nothing until its design has his yes and is set as `CFG["daily"]` in `scripts/bot_instagram.py`. `server/instagram`
+  on his server posts both through Buffer's free plan. It is off until he turns it on, never touches the Telegram report,
+  and sends no "Instagram package" messages. Test: `python tests/test_instagram.py`.
 - **Nothing destructive.** Don't delete pages, data or history; no force-push or history rewriting; don't touch secrets,
   the `refbot-state` branch or existing page URLs; don't change the visual identity.
 - **Channel posts are sent once and never deleted (owner, 2026-12-04).** No job may delete a post the bot published in

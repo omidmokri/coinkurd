@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
 """
-Posts the twice-daily picture report of @Coin_Kurd on instagram.com/coin_kurd and on Entekhab's Facebook Page
-— Author: Omid Dabbaghchi Mokri.
+Posts the market report of @Coin_Kurd: one compact post a day on instagram.com/coin_kurd, and the ten pictures of the
+morning and the evening on Entekhab's Facebook Page — Author: Omid Dabbaghchi Mokri.
 
 Through Buffer's free plan and its own API (api.buffer.com), Python's standard library only, no open port.
-The Telegram bot leaves a note (/shared/bot/edition.json) after a report is in the channel; this service, the only place
-that holds the Buffer key, then makes one post of the ten pictures with the text on each connected page.
+The Telegram bot leaves a note for each page (FEEDS); this service, the only place that holds the Buffer key, then makes
+one post of its pictures and text on that page.
 
 What it guarantees
-  • it posts only while the switch /config/on exists, only morning/evening reports made after the switch was turned on,
-    and only on the pages «check» has written down: the Instagram account ACCOUNT and the one Facebook Page
+  • it posts only while the switch /config/on exists, only reports made after the switch was turned on, never before
+    their hour, and only on the pages «check» has written down: the Instagram account ACCOUNT and the one Facebook Page
+  • Instagram never gets the morning/evening report, and Facebook never gets Instagram's
   • each page has its own record: one that fails neither stops nor repeats the other
-  • the ten pictures are compared with the bot's checksums before Buffer gets them
+  • the pictures are compared with the bot's checksums before Buffer gets them
   • a report is never posted twice: when an answer is lost, the page's posts at Buffer are read before anything is sent
     again, and a post Buffer could not publish is reported, not repeated
   • a report older than MAX_AGE is dropped, never posted late with old prices
@@ -45,8 +46,10 @@ RETRY = float(os.environ.get("IG_RETRY", "300"))
 MAX_TRIES = 8
 KEEP = 60
 MAX_TAGS = 5                                  # what Buffer lets through on Instagram
-KEY_RE = re.compile(r"^\d{4}-\d{2}-\d{2}:[me]$")
 PAGES = {"instagram": "اینستاگرام", "facebook": "فیسبوک"}
+# page → the bot's note for it, the reports it takes (d: the one of the day, m/e: morning and evening), how many pictures
+FEEDS = {"instagram": ("daily.json", re.compile(r"^\d{4}-\d{2}-\d{2}:d$"), range(1, 11)),
+         "facebook": ("edition.json", re.compile(r"^\d{4}-\d{2}-\d{2}:[me]$"), range(10, 11))}
 
 
 class Refused(Exception):
@@ -220,14 +223,14 @@ def fetch(url, limit=8_000_000):
         return r.read(limit + 1), r.headers.get_content_type()
 
 
-def verify(ed):
-    """→ the ten pictures, each one compared with the bot's checksum"""
+def verify(ed, count=range(10, 11)):
+    """→ the pictures, each one compared with the bot's checksum"""
     base = str(ed.get("base") or "")
     if not re.fullmatch(re.escape(RAW) + r"[0-9a-f]{40}/", base):
         raise Refused("the pictures' address is not the outbox", final=True)
     files = ed.get("files") or []
-    if len(files) != 10:
-        raise Refused(f"{len(files)} pictures instead of 10", final=True)
+    if len(files) not in count:
+        raise Refused(f"{len(files)} pictures", final=True)
     cap = ed.get("caption") or ""
     if not cap.strip() or len(cap.encode("utf-16-le")) // 2 > 2200 or len(re.findall(r"#\w", cap)) > MAX_TAGS:
         raise Refused("the text does not fit Instagram", final=True)
@@ -316,8 +319,9 @@ def step(kind, pg, ed, rec, persist):
         since = datetime.fromisoformat(ed["saved_at"]) - timedelta(minutes=5)
         rec["post"] = already(org, ch, ed["caption"], since)
         if not rec["post"]:
-            pics = None if len(rec.get("assets") or []) == 10 else verify(ed)
-            for i in range(len(rec.setdefault("assets", [])), 10):
+            n = len(ed.get("files") or [])
+            pics = None if n and len(rec.get("assets") or []) == n else verify(ed, FEEDS[kind][2])
+            for i in range(len(rec.setdefault("assets", [])), n):
                 rec["assets"].append(upload(org, f"{i + 1:02d}.jpg", pics[i]))
                 persist()
             if late(ed) or not switched_on(ed):
@@ -345,13 +349,11 @@ def failed(ed, kind, rec, why):
 
 
 def tick():
-    ed = read(os.path.join(SHARED, "bot", "edition.json"))
-    if not ed or not KEY_RE.match(str(ed.get("key"))) or not switched_on(ed):
-        return
     st, pg = state(), pages()
     persist = lambda: save(st)
-    for kind in PAGES:
-        if kind not in pg:
+    for kind, (note, keys, _) in FEEDS.items():
+        ed = read(os.path.join(SHARED, "bot", note)) if kind in pg else None
+        if not ed or not keys.match(str(ed.get("key"))) or not switched_on(ed) or now() < datetime.fromisoformat(ed["slot"]):
             continue
         rec = st["done"].setdefault(ed["key"], {}).setdefault(kind, {"state": "pending", "tries": 0})
         if rec["state"] != "pending" or time.time() < rec.get("next", 0):
@@ -435,7 +437,7 @@ def check():
         ed = json.loads(fetch(RAW + ref + "/edition.json")[0])
         ed["base"] = RAW + ref + "/"
     pics = verify(ed)
-    print("[OK] ten pictures are reachable and are the ones the bot made")
+    print("[OK] the ten pictures of a real report are reachable and are the ones the bot made")
     for kind in PAGES:
         if kind not in pg:
             continue
