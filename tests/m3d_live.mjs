@@ -29,7 +29,7 @@ try {
   await chip('.m3d-cams [data-k="turned"]'); await still(); await chip('.m3d-xrow [data-x="cut"]'); await p.waitForTimeout(800); await shot('3cut'); await chip('.m3d-xrow [data-x="cut"]');
   await chip('.m3d-xrow [data-x="on"], .m3d-xrow [data-x="ours"], .m3d-xrow [data-x="strat"]'); await p.waitForTimeout(500);
   if (await chip('.m3d-sub [data-k="weave"]')) { await p.waitForTimeout(3000); await still(); await shot('4weave'); }
-  if (await chip('.m3d-sub [data-k="walls"]')) { await p.waitForTimeout(45000); await still(); await shot('7walls'); R.walls = await p.evaluate(() => PRO.m3f ? PRO.m3f.state() : null); }
   for (const m of ['floors', 'days']) if (await chip(`.m3d-cams [data-k="${m}"]`)) { await p.waitForTimeout(1500); await p.waitForFunction(() => window.PRO.m3m && !PRO.m3d.state().loading, null, { timeout: 60000 }).catch(() => 0); await still(); await shot(m === 'floors' ? '5floors' : '6days'); R[m] = await p.evaluate(m => { const s = PRO.m3m.state(); return { err: PRO.m3d.state().err, r: m === 'floors' ? s.F : s.D }; }, m); }
+  if (await chip('.m3d-cams [data-k="walls"]')) { await p.waitForFunction(() => window.PRO.m3v && PRO.m3v.state() && PRO.m3v.state().on, null, { timeout: 40000 }).catch(() => 0); await p.waitForTimeout(150000); await still(); await shot('7walls'); R.walls = await p.evaluate(() => ({ err: PRO.m3d.state().err, r: PRO.m3v.state() })); }
 } catch (e) { R.fail = String(e.message || e).slice(0, 400); await shot('x').catch(() => 0); }
 R.err = err.slice(0, 10); fs.writeFileSync(path.join(OUT, TF + '.json'), JSON.stringify(R, null, 1)); console.log(JSON.stringify(R)); await b.close();
