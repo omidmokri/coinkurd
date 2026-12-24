@@ -67,7 +67,7 @@ SHOWN = {"kurdistan-roj": ("روژ کردستان", "ڕۆژی کوردستان")
 RSI, MOKRI, OMID, ROJ = "kurdistan-roj-rsi", "kurdistani-mokri-strategy", "kurdistan-omid-d-mokri", "kurdistan-roj"
 SCAN = {ROJ: ("1d", "4h", "1h", "15m"), MOKRI: ("1d", "4h", "1h", "15m"), RSI: ("1d", "4h", "1h", "15m"), OMID: ("1d", "4h", "1h", "15m")}
 CLOSED = {MOKRI}                                            # its run holds closed candles only
-AT_CLOSE = {ROJ}                                            # its orders fill at the close of their candle, the others' at the next open
+AT_OPEN = {OMID}                                            # its orders fill at the open of the candle after the signal, the others' in or at the end of theirs
 CAP = {"day": 14, "15m": 5, "hour": 4}                      # new trades from the engine in 24 hours, of them on 15m, in one hour
 ECODE = re.compile(r"^(?:MK|R)?[LS](x|X|a|b|c|h|r)?$")
 # exits that happen the moment the price touches a level; every other exit waits for its candle to close
@@ -138,7 +138,7 @@ def events(ind, sym, tf, sc, now):
         if not t.get("q") or not ECODE.match(ei) or (ei[-1] == "L") != up or not t.get("ep"):
             continue                                        # the strategy's added steps (T1, T2 …) are not signals of their own
         x = {"sym": sym, "quote": "USDT", "tf": tf, "ind": ind, "dir": "long" if up else "short", "mk": ei.startswith("MK"), "ent": eid(ind, sym, tf, t)}
-        late = sec if ind in AT_CLOSE else 0                # an order that fills at the open of a candle was settled by the close before it
+        late = 0 if ind in AT_OPEN else sec                 # an order that fills at the open of a candle was settled by the close before it
         if t["et"] + late <= now:
             o.setdefault(x["ent"], dict(x, id=x["ent"], at=t["et"] + late, bar=t["et"], side="buy" if up else "sell", price=float(t["ep"]), code=ei, part="", kind="entry"))
         if t.get("xt") and t.get("xp"):
@@ -159,8 +159,8 @@ def fits_candle(x):
             r = requests.get(b + "/api/v3/klines", params={"symbol": x["sym"] + "USDT", "interval": x["tf"], "startTime": int(t) * 1000, "limit": 1}, headers=UA, timeout=15)
             if r.ok and r.json():
                 k = r.json()[0]
-                if x["kind"] == "entry":
-                    return int(k[0]) == int(t) * 1000 and near(float(k[4 if x["ind"] in AT_CLOSE else 1]), x["price"], 0.002)
+                if x["kind"] == "entry" and x["ind"] in (ROJ, OMID):
+                    return int(k[0]) == int(t) * 1000 and near(float(k[1 if x["ind"] in AT_OPEN else 4]), x["price"], 0.002)
                 return int(k[0]) == int(t) * 1000 and float(k[3]) * 0.998 <= x["price"] <= float(k[2]) * 1.002
         except Exception as ex:
             log.info("binance: %s", ex)
@@ -409,7 +409,7 @@ def words(x, tr=None, lv=None, entry=None, cur=None):
     ico = ("🎯" if tr and re.search("🎯|💯|💰", str(tr.get("xc"))) else "🏁") if x["kind"] == "exit" else "🟢" if x["dir"] == "long" or x["side"] == "buy" else "🔴"
     n_fa, n_ku = SHOWN.get(x["ind"], ("اندیکاتور کوین کورد", "ئیندیکاتۆری Coin_Kurd"))
     L = [f"{ico} <b>{h} {COINS[x['sym']][0]}</b> · <code>{P}</code> · {TF_FA[x['tf']]}",
-         f"💵 قیمت: <b>{num(x['price'])}</b>  🕐 {fa(t.astimezone(TEHRAN).strftime('%H:%M'))} تهران · {fa(t.astimezone(ERBIL).strftime('%H:%M'))} هولیر", *([f"⏱ ورود مال همون ساعته؛ قیمت الان <b>{num(cur)}</b>."] if cur and x["kind"] == "entry" else []), ""]
+         f"💵 قیمت: <b>{num(x['price'])}</b>  🕐 {fa(t.astimezone(TEHRAN).strftime('%H:%M'))} تهران · {fa(t.astimezone(ERBIL).strftime('%H:%M'))} هولیر", *([f"⏱ قیمت همین الان: <b>{num(cur)}</b>"] if cur and not near(cur, x["price"]) else []), ""]
     K = [f"☀️ <b>{hk}ی {COINS[x['sym']][1]}</b> · {TF_KU[x['tf']]} · نرخ {num(x['price'])}"]
     if x["kind"] == "entry":
         f, k = why_in(x, tr)
@@ -673,7 +673,7 @@ class Desk:
                     continue                                # after its entry, on the next round
                 if not (e and e[1]):
                     continue                                # its entry is not in the group, so its exit says nothing there
-            elif now - x["at"] > (SEC[x["tf"]] + 7200 if x["ind"] in CLOSED else min(LATEST, 2 * SEC[x["tf"]])):
+            elif now - x["at"] > min(LATEST, 2 * SEC[x["tf"]]):
                 self.done(i)
                 continue
             elif self.full(x, now):
@@ -722,8 +722,8 @@ class Desk:
                 del self.jobs[i]
                 return
             self.jobs.pop(ours, None)
-        # a run of closed candles shows its trade one candle later: the post says so, with the price of this moment
-        text = words(x, tr, lv, j["entry"], price_now(x["sym"]) if x.get("ent") and x["kind"] == "entry" and time.time() - x["at"] > 1200 else None)
+        # an order can fill inside its candle: when the price has moved on since, the post says where it is now
+        text = words(x, tr, lv, j["entry"], price_now(x["sym"]) if x.get("ent") and x["kind"] == "entry" else None)
         try:
             img = picture(x, tr, sc if tr else None, lv)
         except Exception as ex:
