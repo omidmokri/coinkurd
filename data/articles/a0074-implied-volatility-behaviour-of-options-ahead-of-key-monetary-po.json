@@ -506,6 +506,91 @@
      "لادانی پێوانەیی جووڵەی نرخ لە ڕۆژی ڕووداوەکەدا کە لە پێکهاتەی کاتی لادانی ناڕاستەوخۆ دەردەهێنرێت."
     ]
    ]
+  },
+  "en": {
+   "title": "Analyzing the behavior of option implied volatility ahead of key monetary policy decisions",
+   "dek": "Educational guide on quantifying implied movement on central bank meeting days by separating tenors' variance and comparing it with actual currency reactions, focusing on December meetings of the Federal Reserve, the Bank of England, and the Bank of Japan.",
+   "sections": [
+    {
+     "h": "Context: Three monetary decisions in ten days and reactions that defy pricing",
+     "t": [
+      "In December 2026, the Federal Reserve, the Bank of England, and the Bank of Japan made decisions within a short span. The Fed hiked rates by 25 bps to 4.00%-4.25%; the dollar initially jumped but gave back all of it and more, closing the day about 0.14% lower.",
+      "The market had priced an 80% probability of a 25 bps hike for the Bank of England, but the MPC held rates at 4.00% with a 5-4 vote; GBP/USD dropped from around 1.2800 to near 1.2714 and then closed the day about 0.30% higher. The Bank of Japan raised rates to 1.5%; the yen initially strengthened by 0.5% and ultimately finished only 0.1% higher with USD/JPY at 161.29.",
+      "Now, per MUFG, the market has priced an 80% probability of a 25 bps hike at the January 27 meeting, while USD/JPY one-month implied volatility is near the bottom of its historical range. In the euro, a CME report showed the CVOL index rising concurrently with the currency's decline. In the latest site records, GBP/USD is at 1.2786, USD/JPY at 161.684, and EUR/USD at 1.069."
+     ]
+    },
+    {
+     "h": "Concept: Implied volatility rises prior to an event and 'crushes' afterward",
+     "t": [
+      "The price of an option whose expiry falls after a central bank meeting incorporates the variance of the decision day in addition to normal-day volatility. For this reason, the implied volatility of tenors encompassing the meeting is typically higher than that of prior tenors, dropping after the decision is announced as uncertainty is resolved; a phenomenon known as volatility crush.",
+      "To isolate the share of the meeting day, we divide total variance to expiry into two parts: normal-day variance and event-day variance. The square root of the second part is the \"implied movement of the meeting day\"; that is, the standard deviation the market prices for that specific day.",
+      "The second point is the difference between \"priced probability\" and \"surprise.\" If an 80% hike probability is priced, even an expected decision carries a small surprise, and a contrary decision a larger one; however, the magnitude of price reaction also depends on how the market reads the forward-looking guidance.",
+      "Omid Dabbaghchi Mokri expresses this situation as follows: “Market decisions are always made with incomplete information; the skill is not in completing the information but in building a decision that can live with its gaps.”"
+     ]
+    },
+    {
+     "h": "Research evidence: The options market prices scheduled events in advance",
+     "t": [
+      "Ederington and Lee (1996, JFQA), examining Treasury, Eurodollar, and German mark options markets, showed that implied volatility ahead of major data releases incorporates the anticipated impact and typically declines post-release; they also documented the pattern of implied volatility falling on Fridays and rising on Mondays.",
+      "Patell and Wolfson (1979), examining call option prices in the days leading up to and following annual earnings releases, demonstrated systematic changes in Black-Scholes implied variance rates; meaning investors price the event's impact prior to occurrence.",
+      "Kelly, Pastor, and Veronesi (2016, Journal of Finance) showed that options whose lifespans span political events are more expensive, and political uncertainty is priced into the options market as theory predicts.",
+      "Savor and Wilson (2013, JFQA) demonstrated for U.S. equities from 1958 to 2009 that average excess return on macroeconomic data announcement days is 11.4 bps versus 1.1 bps on other days, with the Sharpe ratio being 10 times higher; evidence that macro event days carry special significance for investors."
+     ]
+    },
+    {
+     "h": "Analytical framework: Four steps to read implied volatility ahead of a meeting",
+     "t": [
+      "Select tenors: Place two near tenors side by side, one before and one after the meeting date; the slope of the term structure between them is the primary sign of event pricing.",
+      "Extract implied movement: By separating variance, calculate the standard deviation of the meeting day and compare it with the standard deviation of a normal day.",
+      "Benchmark against history: Compare implied movement with actual reactions of recent meetings, both intraday and closing; the Bank of England's intraday reaction and the pound's positive close show that these two can have opposite directions.",
+      "Read probability: Place the priced decision probability alongside implied volatility; low implied volatility combined with skewed probabilities means the market has sold cheap currency protection for the low-probability scenario."
+     ]
+    },
+    {
+     "h": "Example using today's data: Bank of England meeting-day implied movement for GBP/USD",
+     "t": [
+      "Step 1, total variance (hypothetical figures): Assume one-week implied volatility (5 trading days) including the meeting is 9% and normal-day volatility is 6%. Total variance equals 0.09 × 0.09 × 5 ÷ 252, or 0.000161, and 4 normal-day variance equals 0.06 × 0.06 × 4 ÷ 252, or 0.0000571.",
+      "Step 2, meeting-day share: The difference 0.000161 − 0.0000571, or 0.000104, is event-day variance, and its square root is approximately 0.0102 (check: 0.0102 × 0.0102 = 0.000104), meaning an implied movement of one standard deviation of 1.02%. A normal day's standard deviation is the square root of 0.06 × 0.06 ÷ 252, or the square root of 0.0000143, which is about 0.378%; thus the meeting day is priced at 1.02 ÷ 0.378, or 2.70 times a normal day.",
+      "Step 3, convert to price: At the 1.2786 level, a 1.02% movement equals 1.2786 × 1.02 ÷ 100, or 0.01304 USD, roughly 130.4 pips. The mean absolute movement for a normal distribution is about 0.7979 times the standard deviation, meaning 0.7979 × 1.02 equals 0.814%.",
+      "Step 4, compare with reality: The intraday drop from 1.2800 to 1.2714 equaled (1.2714 − 1.2800) ÷ 1.2800, or -0.672%, and the close was about 0.30% higher; both within one hypothetical implied standard deviation. Rate surprise, based on an 80% probability, was 0.8 × 25, or 20 bps of expectation versus zero; a significant surprise that did not translate into a move larger than priced."
+     ]
+    },
+    {
+     "h": "Risk execution and pitfalls to avoid",
+     "t": [
+      "Implied volatility in this hypothetical example is illustrative; in practice, rates must be extracted from actual OTC market data or currency futures options, precisely matching expiry dates with the decision announcement time. A one-day error in dates completely skews the variance separation.",
+      "Volatility crush post-meeting is not guaranteed; if the central bank's forward guidance generates fresh uncertainty, implied volatility can remain elevated after the event, as seen in the dollar's directional reversal following the Fed decision.",
+      "In the yen, intervention risk is an undated event and does not appear in the implied volatility term structure like a central bank meeting; do not mistake low implied volatility for low risk. This is educational material, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "You have matched the date and time of the decision announcement with the options' expiry date.",
+    "You have separated the meeting-day variance from normal-day variance.",
+    "You have compared implied movement with intraday and closing reactions of recent meetings.",
+    "You have read the priced decision probability alongside implied volatility.",
+    "You have examined the post-meeting implied volatility scenario, both with and without crush."
+   ],
+   "mistakes": [
+    "Comparing the implied volatility of a tenor including the meeting with a tenor excluding the meeting, without variance separation.",
+    "Treating rate surprise as a prediction of currency movement direction and magnitude.",
+    "Ignoring the post-event drop in implied volatility when buying options ahead of a meeting.",
+    "Equating low implied volatility with low risk in a market subject to intervention risk."
+   ],
+   "terms": [
+    [
+     "Event Variance",
+     "The portion of total variance to option expiry belonging to the event day, obtained by subtracting normal-day variance."
+    ],
+    [
+     "Volatility Crush",
+     "The decline in implied volatility following the announcement of a scheduled event once priced uncertainty is resolved."
+    ],
+    [
+     "Implied Move",
+     "The standard deviation of price movement on the event day, extracted from the implied volatility term structure."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2258,6 +2343,11 @@
    "by": "gemini",
    "from": "fa",
    "at": "2026-12-23T21:14:35+00:00"
+  },
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-24T09:02:35+00:00"
   }
  }
 }

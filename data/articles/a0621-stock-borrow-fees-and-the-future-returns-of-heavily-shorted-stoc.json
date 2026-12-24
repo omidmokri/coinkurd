@@ -488,6 +488,90 @@
      "پشکی تایبەت کارمەندی بەرزە؛ پشکی بارمتەی گشتی نزیک بێ تێچوو قەرزار دەدرێت."
     ]
    ]
+  },
+  "en": {
+   "title": "Stock Borrow Fee and Future Returns of Heavily Shorted Stocks",
+   "dek": "Understand what information the stock borrow fee conveys about overpricing and future returns, and how to calculate the rebate rate, period cost, and short selling break-even point step-by-step using the December 2026 fee table.",
+   "sections": [
+    {
+     "h": "Context: 978.6% Borrow Fee and Negative Rebate in December 2026",
+     "t": [
+      "In December 2026, the highest annualized stock borrow fee in the US market belonged to EZGO: 978.6% on December 14, with a rebate rate of -974.7% at the end of the same day. This data is compiled from 16 daily trading packages from December 1 to 22. The top five names of the month were EZGO, RAYA, LVWR, JZ, and NRSN.",
+      "In the December 11 table, JZ also led with a fee of 438.1%, GRRR with 122.5%, WKHS with 51.4%, BYND with 46.8%, and XRX with 39.9%. These are \"Special\" stocks; in contrast, large index stocks are lent out at virtually zero cost.",
+      "At the market-wide level, the S&P 500 closed at 7349.16 on December 21 with a one-year return of 8.48%; the Russell 2000 stood at 2695.66 on the same day with a one-year return of 7.49%. Triple-digit fees almost always occur in the small, illiquid tail of the market, not in major indices."
+     ]
+    },
+    {
+     "h": "Concept: Borrow Fee, Rebate, and \"Special\" Stock",
+     "t": [
+      "A short seller borrows a stock from a lender (typically an institutional entity) and posts the sale proceeds as collateral. The lender returns an interest on this collateral called the \"rebate\". The borrow fee is the difference between the collateral reference rate and the rebate: the scarcer the stock, the lower and even negative the rebate becomes, meaning the seller not only foregoes interest but also pays an additional amount.",
+      "Most stocks are \"General Collateral\" with negligible fees; a minority become \"Special\". Borrow supply depends largely on institutional ownership, and the likelihood of becoming a special increases with firm size being small and investor disagreement being high.",
+      "The economic logic linking the borrow fee to future returns is simple: when the cost of short selling is high, pessimists cannot easily incorporate their views into the price, and the price may remain above fundamental value; this is the \"overpricing hypothesis\"."
+     ]
+    },
+    {
+     "h": "Research Evidence: High Fee, Low Future Returns, but Not Necessarily Net Profit",
+     "t": [
+      "Dechow et al. (Journal of Financial Economics, 2002) showed that 91% of borrowed stocks are general collateral with an average fee of only 17 basis points per year; the remaining 9% (about 200 stocks per day) are specials with an average fee of 4.30% per year, occasionally reaching \"staggering\" figures. Institutional ownership explains about 55% of the variance in borrow supply, and 16% of CRSP stocks that are likely un-borrowable altogether account for less than 0.6% of market capitalization.",
+      "Jones and Lamont (Journal of Financial Economics, 2002), using public stock borrow market data from 1926 to 1933, found that stocks with expensive borrowing or those newly entering the borrow market exhibit high valuation and low future returns; size-adjusted returns for new entrants were 1% to 2% lower per month, and despite high costs, their short selling was profitable.",
+      "Engelberg, Reed, and Ringgenberg (Journal of Finance, 2018) showed that the risk of borrowing becoming expensive and the risk of recall (\"shorting risk\") affect prices themselves: stocks with higher shorting risk have lower returns, lower price efficiency, and less short selling. Thus, not only the fee level, but its volatility also carries information."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Reading the Fee as the Price of a Constraint",
+     "t": [
+      "Classification: Categorize the stock as general collateral or special based on the fee; the empirical threshold for specials is a few percent per year, not a few tens of basis points.",
+      "Reference Rate: Extract the implied collateral reference rate from the difference between the fee and the rebate on a given day and compare it with the money market short-term interest rate.",
+      "Return Signal: Read a high fee as a sign of intense shorting demand and potential overpricing, not as a definitive price forecast.",
+      "Path Risk: Incorporate the probability of fee increases and loan recalls into expected return calculations, alongside the fee level.",
+      "The fee is reported annually but changes daily; the actual cost is the sum of daily fees over the holding period."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: 30-Day Cost and Break-Even Point",
+     "t": [
+      "Step one, implied reference rate: For JZ, the difference between the fee and the absolute value of the rebate is 3.9 percentage points, and the same 3.9 is obtained for BYND and XRX. This reference rate is slightly below the floor of the Federal Reserve's target range (4.0%); meaning the negative rebate stems almost entirely from the borrow fee, not from the interest rate.",
+      "Step two, period cost: For a hypothetical $10,000 position and a hypothetical 30-day holding period on a 360-day basis, the borrow cost for BYND with a 46.8% fee is $390; meaning the stock must drop by 3.9% just to cover the fee. For JZ with a 438.1% fee, the cost is $3,650.83 and the required drop is 36.51%.",
+      "Step three, comparison with evidence: The average fee for special stocks in Dechow et al.'s data is 4.30% per year or 0.358% per month, which is lower than Jones and Lamont's monthly underperformance of 1% to 2%; for a general collateral stock at 17 basis points, the cost of the same 30-day position is only $1.42. However, JZ's monthly fee is equivalent to 36.51%, which is 18.3 times the upper bound of the 2% historical underperformance.",
+      "Step four, impact of fee volatility: If BYND's fee in the second half of the period rises from 46.8% to JZ's 438.1% level of December 11, the cost for the second 15 days reaches $1,825.42, bringing the total cost to $2,020.42; more than 5 times the initial estimate. This is the \"shorting risk\" that is not captured by today's fee level alone."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Loan Recall: The lender can demand the stock back and the position may be closed at the worst possible time; this risk is higher in high-fee stocks.",
+      "Data Source Discrepancy: Rates vary depending on the broker and the timestamp; a public table figure is not necessarily the rate available to you.",
+      "Misgeneralization of Historical Evidence: The profitability of shorting new entrants in 1926–1933 data is not comparable to today's triple-digit fees; future underperformance is not the same as net profit after costs. This article is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Convert the annualized fee to your holding period cost.",
+    "Read the rebate rate and implied reference rate alongside the borrow fee.",
+    "Classify the stock in terms of general collateral or special.",
+    "Incorporate the scenario of fee increases and loan recalls into the calculation.",
+    "Compare the required drop for break-even with historical underperformance evidence."
+   ],
+   "mistakes": [
+    "Conflating future stock underperformance with the net profit of short selling after fees.",
+    "Using the annualized fee without converting it to the actual holding period.",
+    "Ignoring fee volatility and assuming it remains constant.",
+    "Generalizing the behavior of small and illiquid stocks to the entire market."
+   ],
+   "terms": [
+    [
+     "Borrow Fee",
+     "The annualized fee paid by a short seller to borrow a stock; the difference between the collateral reference rate and the rebate."
+    ],
+    [
+     "Rebate Rate",
+     "The interest returned by the lender on cash collateral; becomes negative in scarce stocks."
+    ],
+    [
+     "Special / General Collateral",
+     "A special stock has a high borrow fee; a general collateral stock is lent out at virtually no cost."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1655,6 +1739,11 @@
    "by": "gemini",
    "from": "fa",
    "at": "2026-12-23T20:51:41+00:00"
+  },
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-24T09:02:10+00:00"
   }
  }
 }

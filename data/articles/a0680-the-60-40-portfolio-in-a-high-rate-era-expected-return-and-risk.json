@@ -577,6 +577,98 @@
      "ڕێژەی نرخ بە تێکڕای دەیەیی سوودی ڕاستەقینە؛ پێچەوانەکەی گەڕانەوەی سوودی ڕێکخراوی خولییە."
     ]
    ]
+  },
+  "en": {
+   "title": "The 60/40 Portfolio in a High-Rate Regime: Expected Return and Risk of the Stock-Bonds Mix",
+   "dek": "An educational guide to quantifying the expected return and risk of a 60/40 portfolio when the 10-year US Treasury yield reaches 5.02%: from building expected return with the risk premium to measuring the stock-bond correlation effect, the risk contribution of each component, and the diversification return from rebalancing.",
+   "sections": [
+    {
+     "h": "Context: 5% Yields Alongside Expensive Equities",
+     "t": [
+      "According to recorded site data, the US 10-year Treasury yield stood at 5.02% and the S&P 500 index at 7349.16 on December 21; the index has gained 8.48% over the past year. At this rate level, the fixed-income component of the portfolio itself generates a substantial current yield, and the core question is no longer just \"equity return,\" but rather what return and risk profile the combination of the two components creates.",
+      "Simultaneously, equity valuations are elevated: the Shiller CAPE ratio for the S&P 500 was about 38.3 on December 11, more than double its historical average of 17.8. In its December 9 projections, the Federal Reserve also estimated the median core PCE inflation at 3.3% for 2026 and 2.7% for 2027—inflation that remains above target.",
+      "Rebalancing flows have also made headlines: JPMorgan strategists estimated that year-end quarterly rebalancing by defined-benefit pension funds would generate approximately USD 140 billion in stock purchases and bond sales, compared to the previous week's estimate of USD 100 billion."
+     ]
+    },
+    {
+     "h": "Concept: The Sixty-Forty Portfolio as a Combination of Two Risk Premiums and a Correlation",
+     "t": [
+      "A 60/40 portfolio means 60 percent equities and 40 percent bonds (totaling 100 percent), with periodic rebalancing back to these weights. Its expected return is the weighted average of the expected returns of the two components, but its risk depends on the Stock-Bond Correlation: the more negative the correlation, the greater the shock-absorbing role bonds play on bad days for equities.",
+      "T. Rowe Price's 2027 outlook report notes that the stock-bond correlation has noticeably risen in recent years and was positive in most periods prior to the early 2000s. According to the report, correlation partly reflects whether the market is reacting more to growth expectations or inflation expectations; higher correlation does not mean diversification becomes impossible.",
+      "Booth and Fama (1992) demonstrated that the compound return of any asset is approximately equal to its mean return minus half of its variance, and the compound return of a portfolio exceeds the weighted average of the component compound returns; this excess return stems from diversification. Villenbroker (2011) emphasized that the primary source of this \"Diversification Return\" is rebalancing itself, rather than merely variance reduction.",
+      "“Build your portfolio for the day you hate it, not for the day you are proud of it; the good days can take care of themselves.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Empirical Evidence: Unstable Correlation and the Superiority of Simple Rules",
+     "t": [
+      "Baele, Bekaert, and Inghelbrecht (2010), using a dynamic factor model, found that macroeconomic fundamentals play a minor role in explaining stock-bond return correlations, and the model particularly fails in fitting covariances. Practical takeaway: correlation cannot be reliably predicted from macroeconomic data.",
+      "Connolly, Stivers, and Sun (2005) found a negative relationship between equity market uncertainty measures and future stock-bond correlation: on days when implied volatility rises, bond returns tend to be higher relative to equities, and the diversification benefit increases with rising uncertainty.",
+      "DeMiguel, Garlappi, and Uppal (2009) evaluated 14 optimization models across seven datasets and found none that consistently outperformed the naive 1/N rule, because estimation error destroys optimization gains. By their estimate, for a portfolio with 25 assets, an estimation window of about 3000 months is required for the mean-variance approach to surpass the simple rule.",
+      "Asness, Frazzini, and Pedersen (2012) argued that because many investors are averse to leverage, lower-risk assets must offer higher risk-adjusted returns, and harvesting this requires leverage—forming the theoretical basis of the \"Risk Parity\" approach versus capital-weighted 60/40."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Steps to Evaluate the 60/40 Portfolio at High Rates",
+     "t": [
+      "Build the expected return of equities by summing the risk-free rate and the implied risk premium, and evaluate it using a second method: the cyclically adjusted earnings yield (the inverse of CAPE).",
+      "Take the current bond yield as a proxy for the expected return of the fixed-income component, and separately compare its real version with Treasury Inflation-Protected Securities yields.",
+      "Calculate portfolio risk under both positive and negative correlation scenarios; the inflationary regime typically pushes correlation toward positive territory.",
+      "Report the risk contribution of each component and the diversification return from rebalancing separately from the expected return.",
+      "Pay attention to units: if volatility is in percentage terms, variance is in percentage squared, and every 100 units thereof equals 1 percentage point of return."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Return, Variance, and Rebalancing of a Hypothetical Portfolio",
+     "t": [
+      "Step 1 (Expected Nominal Return): A risk-free rate of 4.96% plus an implied risk premium of 4.62% brings the expected return of equities to 9.58%. With a 10-year Treasury yield of 5.02%, the expected return of the 60/40 portfolio is approximately 7.76%.",
+      "Step 2 (Real Version with CAPE): The inverse of CAPE, meaning 100 divided by 38.3, yields a real earnings yield of 2.61%, which is 0.23 units lower than the 2.84% real yield of 10-year TIPS. The portfolio's expected real return using this method is about 2.70%. The two methods provide differing pictures of equity attractiveness.",
+      "Step 3 (Variance in Two Correlation Regimes): Assuming a volatility of 16% for equities and 7% for bonds, the equity component generates 92.16 and the bond component 7.84 percentage squared of variance, and the covariance term with an assumed correlation of 0.3 equals 16.128. Portfolio variance becomes 116.128 percentage squared with positive correlation and 83.872 with negative correlation.",
+      "Step 4 (Equity Risk Contribution): In the positive correlation scenario, equities generate 86.30% of the portfolio's variance; meaning a portfolio with sixty percent of its capital in equities is, in terms of risk, virtually an equity portfolio. This is the exact point upon which the risk parity approach relies.",
+      "Step 5 (Diversification Return and Compounding Drag): The weighted average component variance is 173.2 percentage squared. According to the Booth-Fama approximation, the diversification return is 0.285% with positive correlation and 0.447% with negative correlation; and the portfolio compounding return drag decreases from 0.581% to 0.419%.",
+      "Step 6 (Weight Drift and Rebalancing): In a hypothetical USD 100,000 portfolio, if equities grow by 8.48% over the past year like the S&P 500 while bonds remain flat, the equity component rises from USD 60,000 to USD 65,088 and the total portfolio reaches USD 105,088; the equity weight becomes 61.94%, and returning to the target weight of 0.6 requires selling USD 2,035.2 of equities. JPMorgan's upward revision from USD 100 to USD 140 billion—a 40% increase—represents this exact mechanism on the scale of pension funds."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Correlation Regime Risk: The result of Step 3 shows that with a change in the sign of the correlation, portfolio variance is 38.46% higher than in the negative correlation scenario; and Baele et al.'s evidence shows this shift cannot be reliably predicted using macroeconomic data.",
+      "Estimation Risk: The expected return of equities was estimated using two methods at 9.58% nominal and 2.61% real; input estimation error, as DeMiguel et al. showed, can render any delicate optimization ineffective.",
+      "Execution Risk: Rebalancing in a thin year-end market involves transaction costs and taxes, and everyone is trading in the same direction. This is educational content, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Estimate the expected return of equities using at least two independent methods.",
+    "Calculate portfolio risk under both positive and negative correlation scenarios.",
+    "Report the risk contribution of each component separately from its capital weight.",
+    "Pre-define your rebalancing rule (periodic or threshold) and incorporate transaction costs into it.",
+    "Place the real version of returns alongside the nominal version."
+   ],
+   "mistakes": [
+    "Assuming that the negative stock-bond correlation of past decades is permanent.",
+    "Equating the sixty percent capital weight of equities with their sixty percent risk share.",
+    "Using average returns instead of compound returns in long-term planning.",
+    "Precisely optimizing weights using inputs with large estimation errors."
+   ],
+   "terms": [
+    [
+     "Stock-Bond Correlation",
+     "The correlation between stock and bond returns that determines the shock-absorbing effect of bonds within a portfolio."
+    ],
+    [
+     "Diversification Return",
+     "The excess compound return that a rebalanced portfolio achieves relative to the weighted average of the component compound returns."
+    ],
+    [
+     "Risk Parity",
+     "An allocation method that determines weights based on equal risk contributions rather than equal capital allocations."
+    ],
+    [
+     "CAPE Ratio",
+     "The price-to-ten-year-average-real-earnings ratio; its inverse is the cyclically adjusted earnings yield."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1822,6 +1914,11 @@
    "by": "gemini",
    "from": "fa",
    "at": "2026-12-23T21:17:08+00:00"
+  },
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-24T09:02:21+00:00"
   }
  }
 }

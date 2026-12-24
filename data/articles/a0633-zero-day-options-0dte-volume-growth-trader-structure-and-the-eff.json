@@ -455,6 +455,91 @@
      "کڕین و فرۆشتنی بەردەوامی دارایی بنەڕەتی لەلایەن دروستکەری بازاڕەوە بۆ بێلایەن هێشتنەوەی دێڵتای پێگەی بژاردە."
     ]
    ]
+  },
+  "en": {
+   "title": "Zero-Day to Expiry (0DTE) Options: Volume Growth, Trader Structure, and Intraday Volatility Impact",
+   "dek": "Understand how 0DTE options have reached over a third of U.S. option volume, who trades them, and under what conditions market maker gamma hedging can amplify or curb intraday index volatility.",
+   "sections": [
+    {
+     "h": "Context: Record 0DTE Volume and Volatile December Trading",
+     "t": [
+      "According to Cboe, in Q3 2026 the average daily option volume across the entire U.S. market was 70.6 million contracts, with Zero Days to Expiry (0DTE) options hitting a record daily average of 24.2 million contracts; a share of approximately 36 percent of total volume.",
+      "December also proved to be a critical test for this market: the VIX index surged by 26.5 percent on December 10 to close near 26, but retreated to 17.0 by December 21, registering a one-week change of -30.92 percent. The S&P 500 closed at 7349.16 on that same day.",
+      "The holiday calendar also affects this instrument: U.S. exchanges close at 1:00 PM on Christmas Eve, three hours earlier than usual; meaning that day's 0DTE contracts expire in a shorter and typically less-liquid session."
+     ]
+    },
+    {
+     "h": "Concept: Gamma, Zero Time, and Market Maker Hedging",
+     "t": [
+      "A 0DTE option is a contract that expires on the very day it is traded. In this horizon, time value is virtually zero, and the sensitivity of delta to changes in the underlying price—namely gamma—becomes extremely large for at-the-money contracts; every small movement in the index shifts the position delta rapidly.",
+      "The market maker, who takes the opposite side of the client, neutralizes their delta by trading in futures or the underlying basket. If the market maker holds negative gamma, they must trade in the direction of the market to hedge, thereby exacerbating the movement; with positive gamma, they trade against the direction and subdue volatility. The key question is therefore what sign the net client positioning carries.",
+      "Omid Dabbaghchi Mokri describes this difference in horizon as follows: “The investor partners with time, the speculator with the moment. Danger begins when someone holding the tools of the moment imagines a partnership with time.”"
+     ]
+    },
+    {
+     "h": "Research Evidence: From Price Clustering to 0DTE Pricing",
+     "t": [
+      "Ni, Pearson, and Poteshman (Journal of Financial Economics, 2005) showed that on expiration days, the closing prices of optionable stocks cluster around strike prices, and the returns of these stocks shift by at least 16.5 basis points on average; equivalent to a market capitalization shift of approximately 9 billion USD. Part of this effect is attributed to market maker hedging.",
+      "The same group along with White (Review of Financial Studies, 2021) documented a non-information channel: option market maker hedge rebalancing alters stock return volatility and the probability of large price movements.",
+      "Bandi, Fusari, and Renault (accepted in Journal of Finance), extending pseudo-Edgeworth expansions, presented a model for ultra-short-term options that significantly improves 0DTE pricing and hedging relative to existing advanced models and estimates return and variance risk premia from them.",
+      "Research at HKUST using data from 2020 to 2024 found a large risk premium in the prices of these contracts, but concluded after transaction costs that \"0DTEs are expensive but appear not to be mispriced.\""
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three Metrics for Tracking the 0DTE Impact",
+     "t": [
+      "Client Buy/Sell Equilibrium: Cboe's analysis of 2023 data showed that market makers held only about 3 thousand net short contracts in one sample (52 thousand buys versus 55 thousand sells); meaning two-way flow neutralizes a large portion of gamma.",
+      "Hedge Size versus Market Depth: The same analysis estimated potential hedging flow between 0.04 and 0.17 percent of daily S&P futures liquidity; small on a normal day, but this ratio grows larger in thin sessions such as holiday periods.",
+      "Trader Composition: According to data cited from Cboe, retail traders accounted for approximately 53 percent of SPX 0DTE volume in August 2025, and over 95 percent of trades were long positions or spreads with defined maximum loss, with only 4 percent being naked option sales.",
+      "Read these metrics alongside the VIX level: a higher VIX means a larger expected daily range and activates the gamma of at-the-money contracts across a wider band."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: 0DTE Share, Notional Value, and Expected Daily Range",
+     "t": [
+      "Step 1: 0DTE Share in SPX: In Q3 2026, 3.2 million contracts out of 4.9 million daily SPX contracts were 0DTE, representing about 65.31 percent.",
+      "Step 2: Share in the Total Market: 24.2 divided by 70.6 million contracts comes to roughly 34.28 percent; Cboe has reported the share at around 36 percent, with the difference stemming from the counting basis. The growth relative to the 2025 daily average of about 14 million contracts is roughly 1.73 times.",
+      "Step 3: Gross Notional Value: With a multiplier of 100 and an index of 7349.16, each SPX contract has a notional value of about 734916 USD, and 3.2 million daily contracts amount to approximately 2.35 trillion USD in gross notional value; a figure that does not represent real risk, as most positions are spread or neutralized.",
+      "Step 4: Expected Daily Range Using the Common Approximation of Dividing VIX by 16 (Hypothetical Approximation of the Square Root of Trading Days): With a VIX of 17.0, a one-standard-deviation daily move is about 1.06 percent or 78.08 index points.",
+      "Step 5: The same calculation with a VIX of about 26 on December 10 brings the daily range to roughly 1.625 percent or 119.42 points; meaning that during stressful days, more strike prices fall into the high-gamma zone."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Defined maximum loss does not mean low risk: in a 0DTE option, the entire premium can be wiped out in a few hours, and naked selling on a volatile day carries unlimited loss.",
+      "Do not accept the narrative that \"0DTE is breaking the market\" without net gamma data; Cboe evidence shows two-way flow and small hedging relative to depth, but this equilibrium can break down during short holiday sessions and news-heavy days.",
+      "This content is educational and not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Assess the 0DTE share both across the total market and within the SPX separately.",
+    "Examine the sign of the market maker's net gamma before interpreting intraday volatility.",
+    "Calculate the expected daily range from the VIX and compare it with the distance of heavy-volume strike prices.",
+    "Account for short session calendars and holidays regarding reduced market depth.",
+    "Do not equate gross notional value with the actual risk of positions."
+   ],
+   "mistakes": [
+    "Equating high volume with one-sided pressure; a large portion of the flow is two-way and spread-based.",
+    "Treating a cheap contract price as an opportunity; research has found a large risk premium embedded in 0DTE pricing.",
+    "Applying long-term pricing models to a multi-hour horizon without skew and kurtosis adjustments.",
+    "Ignoring the expiration effect on the closing price and clustering around strike prices."
+   ],
+   "terms": [
+    [
+     "0DTE (Zero Days to Expiry)",
+     "An option contract that expires on the very day it is traded."
+    ],
+    [
+     "Gamma",
+     "The rate of change in an option's delta relative to the price of the underlying asset; near expiration, it reaches its maximum for at-the-money contracts."
+    ],
+    [
+     "Hedge Rebalancing",
+     "The continuous buying and selling of the underlying asset by a market maker to keep the delta of the option position neutral."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1664,6 +1749,11 @@
    "by": "gemini",
    "from": "fa",
    "at": "2026-12-23T21:03:42+00:00"
+  },
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-24T09:02:10+00:00"
   }
  }
 }

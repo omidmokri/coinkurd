@@ -495,6 +495,95 @@
      "کاڵا و خزمەتگوزارییە نەگۆڕەکان وەک کرێ، کە نرخەکەیان بە خاوی ڕێک دەخرێت و لادانی نرخی ڕاستەقینە بەردەوام دەکات."
     ]
    ]
+  },
+  "en": {
+   "title": "Analyzing Persistent Deviations from Purchasing Power Parity in High-Inflation Regimes",
+   "dek": "Understand why purchasing power parity holds better in high-inflation economies than in low-inflation ones, yet can still exhibit persistent deviations for several years; and learn how to calculate the real exchange rate deviation step-by-step and estimate its half-life using November 2026 inflation data for Turkey and the United Kingdom.",
+   "sections": [
+    {
+     "h": "Context: Turkey's 30 Percent Inflation and 36 Percent Interest Rate",
+     "t": [
+      "Turkey's annual inflation reached 30.08 percent in November 2026, with consumer prices rising 1.11 percent in the same month; rents increased by 38.61 percent over the year. Concurrently, the UK's annual inflation remained stable at 3.6 percent, and US inflation stood at 3.7 percent for the twelve months ending in November.",
+      "The Central Bank of the Republic of Turkey kept its policy rate at 36 percent on December 10 and announced a medium-term inflation target of 5 percent. On the same day, the GBP/TRY exchange rate was 66.56, having risen from 57.06 on December 10, 2025—an increase of approximately 17 percent. Over this same one-year period, the British pound changed by -5.18 percent against the US dollar, and the US Dollar Index, at 106.16 units, was 7.85 percent higher than a year ago.",
+      "The question addressed in this article is simple: if the inflation differential between the two countries over the year was 26.48 percentage points, why did the pound appreciate against the lira by only about 17 percent? The answer lies in the concept of persistent deviation from purchasing power parity."
+     ]
+    },
+    {
+     "h": "Concept: Relative Parity, Real Exchange Rate, and the Half-Life of Deviations",
+     "t": [
+      "Relative purchasing power parity (Relative PPP) states that the change in the nominal exchange rate must offset the inflation differential between two countries: the ratio of (1 + domestic inflation) to (1 + foreign inflation). The real exchange rate is the nominal rate adjusted by the price level; if the nominal rate moves by less than the inflation differential, the currency of the high-inflation country has effectively \"appreciated\" in real terms.",
+      "Rogoff summarized the consensus of estimates as follows: deviations from purchasing power parity decay at a half-life of three to five years, meaning approximately 15 percent of the deviation dissipates annually. Taylor and Taylor also reported this same three-to-five-year band, adding that this rule holds more precisely in countries with relatively high inflation.",
+      "“When a government pays its debt by printing money, the bill does not disappear; it just lands in the pockets of those who saved.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Empirical Evidence: Why High Inflation Brings Parity Closer But Does Not Eliminate Deviations",
+     "t": [
+      "Su Zhou, in a cointegration test for four high-inflation countries, found that the variables are integrated and exhibit structural breaks, concluding that purchasing power parity holds reasonably well, at least in its weak form, in high-inflation countries. The logic is straightforward: when the general price level moves at high speed, its effect dominates micro-level frictions.",
+      "However, structural breaks are precisely where persistent deviation is born. Burstein, Eichenbaum, and Rebelo, examining five major currency devaluations including Argentina in 2001 and Mexico in 1994, demonstrated that the primary force behind the large drop in the real rate following a devaluation is the slow adjustment of the prices of non-tradable goods and services. The same mechanism works in reverse: when rents and services become expensive faster than the exchange rate, the real value of the domestic currency rises.",
+      "The third factor is monetary policy. With a policy rate of 36 percent against an inflation rate of 30.08 percent, lira-denominated assets yield a positive real return, and carry trade capital flows can keep the nominal rate away from the parity path for some time."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Four Steps to Measure Deviation in an Inflationary Regime",
+     "t": [
+      "Aligning periods: Annual inflation and the change in the exchange rate must cover the same time span; take the exchange rate from a date that corresponds with the reference month of the price index.",
+      "Calculating expected change using the multiplicative formula (1 + domestic inflation) / (1 + foreign inflation) rather than simple subtraction; in high-inflation environments, the error of simple subtraction is substantial.",
+      "Decomposing the inflation mix: Examine the share of non-tradable goods such as rents separately, because according to the evidence by Burstein and colleagues, this sector adjusts slowly.",
+      "Assessing the real interest rate and estimating the half-life: A positive real return is the factor maintaining the deviation, and the three-to-five-year half-life provides a pessimistic ceiling for persistence."
+     ]
+    },
+    {
+     "h": "Example Using Current Data: Real GBP/TRY Exchange Rate Deviation",
+     "t": [
+      "Step 1, Expected change according to relative parity: With inflation at 30.08 percent in Turkey and 3.6 percent in the UK, the expected multiplier is 1.2556; meaning the pound should have appreciated by approximately 25.56 percent against the lira.",
+      "Step 2, Actual change in the nominal rate: Moving from 57.06 to 66.56 yields a multiplier of 1.1665, or 16.65 percent.",
+      "Step 3, Real exchange rate change: The ratio of the actual multiplier to the expected multiplier is 0.9290; meaning the lira experienced a real appreciation of approximately 7.1 percent against the pound. The parity-consistent rate was 71.64, which is 7.63 percent higher than the rate of 66.56.",
+      "Step 4, Fisherian real interest rate: The ratio of (1 + 36 percent) to (1 + 30.08 percent) equals 1.0455; the real yield is approximately 4.55 percent, which acts as the sustaining factor for this deviation.",
+      "Step 5, Decay path using the Rogoff consensus rate: If 15 percent of the deviation dissipates annually, out of 7.1 percent, 6.04 percent remains after one year and 5.13 percent after two years; this picture illustrates how a deviation can appear \"persistent\" for years.",
+      "Interpretation: Taylor and Taylor's finding regarding the more precise holding of parity under high inflation implies that Turkey's rate of decay is likely faster than the 15 percent average; hence, 5.13 percent represents a slow scenario rather than a forecast."
+     ]
+    },
+    {
+     "h": "Execution Risks and Pitfalls to Avoid",
+     "t": [
+      "The periods in this example are not perfectly identical: inflation is measured through the end of November and the exchange rate through December 10. With a monthly inflation rate of 1.11 percent, even a few weeks of period mismatch constitutes part of the \"deviation.\"",
+      "The choice of the base year is decisive; relative parity shows only the change in deviation, and if the base year itself is out of equilibrium, the result is misleading. The structural breaks found by Zhou can also shift the equilibrium level.",
+      "Real deviations are not timing signals; with a half-life of three to five years, the return to parity can occur much later than any trade horizon, and in the interim, the risk of a sudden currency depreciation—such as the examples by Burstein and colleagues—remains. This content is educational and does not constitute financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Are the inflation period and the exchange rate period consistent with each other?",
+    "Have you calculated the expected change using the multiplicative formula?",
+    "Have you measured the real interest rate of the high-inflation country using the Fisher method?",
+    "Have you examined the share of rents and non-tradable services in inflation separately?",
+    "Have you constructed a decay scenario for the deviation assuming a half-life of three to five years?"
+   ],
+   "mistakes": [
+    "Simply subtracting inflation rates instead of dividing multipliers during high inflation.",
+    "Interpreting any real deviation as a definitive short-term reversion opportunity.",
+    "Ignoring the effect of positive real interest rates and carry trade flows on the nominal rate.",
+    "Assuming that evidence from low-inflation countries applies identically to high-inflation countries."
+   ],
+   "terms": [
+    [
+     "Relative Purchasing Power Parity",
+     "Relative purchasing power parity: The change in the nominal exchange rate equals the ratio of (1 + domestic inflation) to (1 + foreign inflation)."
+    ],
+    [
+     "Real Exchange Rate",
+     "Real exchange rate: The nominal rate adjusted by the price levels of the two countries, serving as a measure of the true purchasing power of money."
+    ],
+    [
+     "Half-life of PPP deviations",
+     "Half-life of deviation: The duration over which half of the real exchange rate deviation from parity dissipates; the consensus estimate is three to five years."
+    ],
+    [
+     "Non-tradable goods",
+     "Non-tradable goods and services, such as rent, whose prices adjust slowly and make real exchange rate deviations persistent."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1706,6 +1795,11 @@
    "by": "gemini",
    "from": "fa",
    "at": "2026-12-23T21:06:28+00:00"
+  },
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-24T09:02:12+00:00"
   }
  }
 }

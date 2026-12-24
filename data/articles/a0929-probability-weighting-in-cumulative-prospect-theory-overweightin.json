@@ -446,6 +446,94 @@
      "نرخبەندکردنی چەماوەیی خودی دارایی؛ دارایی خاوەن چەماوەیی ئەرێنی دەتوانێت زیاتر نرخێنرابێت."
     ]
    ]
+  },
+  "en": {
+   "title": "Probability Weighting in Cumulative Prospect Theory: Overweighting Rare Events",
+   "dek": "Understand why the human mind prices low-probability events above their true weight and step-by-step measure the cost of this bias in prediction market contracts and out-of-the-money Bitcoin options.",
+   "sections": [
+    {
+     "h": "Context: 2-Cent Contracts and Out-of-the-Money Christmas Options",
+     "t": [
+      "On the Kalshi prediction market, for the Federal Reserve's January 27 meeting, the option \"rate hike greater than 25 bps\" shows a 1 percent probability, but its \"Yes\" ask price is 2 cents; in contrast, the popular option \"rate hike of 25 bps\" trades at a 78 percent probability and a price of 78 cents.",
+      "In the options market, according to Coinbase Markets, 41 percent of open Bitcoin option positions expire on December 25, and one of the three main position clusters is at the 80,000 USD strike price, while Bitcoin was around 46,716 USD at the time of publication. Bitcoin closed at 48033.77 USD on December 22 and has changed by -45.8 percent over one year.",
+      "Conversely, for the same Christmas expiration, the implied volatility of options about 20 percent below the spot price was 118 percent, compared to 97 percent near the spot price; meaning the market pays an even higher premium to insure against rare crashes."
+     ]
+    },
+    {
+     "h": "Concept: Decision Weight vs. Probability",
+     "t": [
+      "In expected utility theory, every outcome is weighted by its objective probability. Kahneman and Tversky's Prospect Theory attributes value to gains and losses relative to a reference point rather than final wealth, considering the value function concave for gains and typically convex for losses.",
+      "The Probability Weighting Function, w(p), transforms objective probability into a \"decision weight.\" According to Prelec, empirical estimates show this function is inversely S-shaped: for small probabilities, the decision weight is larger than the probability itself (overweighting), and for medium and large probabilities, it is smaller.",
+      "The innovation of the cumulative version (Cumulative Prospect Theory, 1992) is that weights are assigned not to individual outcomes, but to their rank in the distribution; thus, overweighting focuses precisely on the tails of the distribution, namely extremely large gains and severe losses."
+     ]
+    },
+    {
+     "h": "Research Evidence: The Fourfold Pattern and Skewness Pricing",
+     "t": [
+      "Tversky and Kahneman (Journal of Risk and Uncertainty, 1992) estimated the median exponent of the value function for gains and losses at 0.88 and the median loss-aversion coefficient at 2.25, confirming the \"fourfold pattern of risk\": risk aversion for high-probability gains and risk seeking for high-probability losses, and conversely, risk seeking for low-probability gains and risk aversion for low-probability losses.",
+      "The second part of this pattern is the overweighting of rare events: buying lottery tickets and out-of-the-money contracts (risk seeking in low-probability gains) and buying insurance and out-of-the-money put options (risk aversion in low-probability losses) both stem from the same mechanism.",
+      "Barberis and Huang (NBER 2007; American Economic Review, 2008) examined the pricing implication of the probability weighting component and showed that, unlike the standard expected utility model, the skewness of an asset itself is priced: an asset with positive skewness can be \"overpriced\" and have a negative mean excess return."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Identifying Overweighting in Prices",
+     "t": [
+      "Compare the binary contract price with its estimated probability; the price-to-probability ratio in low-probability options reflects the cost of \"buying a dream.\"",
+      "For out-of-the-money options, compare the required percentage move to the strike price with the time remaining to expiration and the implied volatility.",
+      "Construct the historical frequency of the event from data, not from memory; rare events that have occurred recently stand out more in the mind.",
+      "In your portfolio, evaluate the share of assets with extreme positive skewness separately; according to Barberis and Huang, these very assets are prone to negative mean returns."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: The Cost of Overweighting in a 2-Cent Contract and an 80K Option",
+     "t": [
+      "Step 1: The \"Yes\" contract for a rate hike greater than 25 bps is priced at 2 cents and pays 100 cents if it occurs; the payout-to-price ratio is 50. If we base our calculation on the displayed 1 percent probability, the expected value of each contract is 1 cent and its expected return is -50 percent.",
+      "Step 2: For the popular option, the price is 78 cents and the probability is 78 percent; the expected value is 78 cents and the expected return is zero. The difference between these two options is a microcosm of rare-event overweighting in a real market.",
+      "Step 3: Bitcoin needs to rise by 71.25 percent from 46,716 to reach the 80,000 USD strike price; this move must occur within roughly two weeks until the December 25 expiration. The distance from the price to the maximum pain level at 66,000 USD is also 19,284 USD.",
+      "Step 4: The implied volatility of options 20 percent below the price (118 percent) is 1.22 times the implied volatility near the price (97 percent); meaning rare-crash insurance is priced about 22 percent higher than the median benchmark.",
+      "Step 5: Throughout its entire history, the Fear and Greed Index has reached 6 or lower only about 7 times out of 3,225 daily readings; a frequency of 0.22 percent. Such an event is rare, but when it occurs, it imprints on the trader's memory far more vividly than its statistical weight."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "The displayed probability in a prediction market is a market estimate and is not identical to objective probability; the sum of the \"Yes\" and \"No\" prices in this example (2 and 99 cents) is 1 cent higher than the 100-cent payout, and this excess is also part of the transaction cost. Calculating expected return without these costs is misleading.",
+      "The expensiveness of tail insurance does not mean it is useless; loss aversion with a median coefficient of 2.25 shows that for many individuals, the psychological cost of a large loss is real. The goal is to be aware of the price of this preference, not to eliminate it completely.",
+      "This material is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I have compared the price of each low-probability contract with my own independent probability estimate.",
+    "I have calculated the required percentage move to the strike price before purchasing out-of-the-money options.",
+    "I have extracted the historical frequency of the event from data, not from memory.",
+    "I have factored the bid-ask spread cost into the expected return.",
+    "I have evaluated the share of assets with extreme positive skewness in the portfolio separately."
+   ],
+   "mistakes": [
+    "Equating the binary contract price with the objective probability of the event.",
+    "Being lured by a large payout ratio without calculating the expected value.",
+    "Overestimating the probability of an event that has occurred recently.",
+    "Repeatedly buying out-of-the-money options in the hope of recovering previous losses."
+   ],
+   "terms": [
+    [
+     "Probability Weighting Function",
+     "A function that transforms objective probability into a decision weight and overweights small probabilities."
+    ],
+    [
+     "Cumulative Prospect Theory",
+     "The 1992 version of Prospect Theory that determines weights based on the rank of the outcome in the distribution."
+    ],
+    [
+     "Fourfold Pattern",
+     "The pattern of differing risk aversion and risk seeking in high- and low-probability gains and losses."
+    ],
+    [
+     "Skewness Pricing",
+     "The pricing of the asset's own skewness; an asset with positive skewness can be overpriced."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1116,6 +1204,11 @@
    "by": "gemini",
    "from": "fa",
    "at": "2026-12-23T20:41:04+00:00"
+  },
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-24T09:02:05+00:00"
   }
  }
 }

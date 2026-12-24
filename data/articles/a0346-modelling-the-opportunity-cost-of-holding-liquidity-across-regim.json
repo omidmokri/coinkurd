@@ -472,6 +472,89 @@
      "بەهای توانای کڕین یان نەکردنی کارێک بۆ فرۆشتنی ناچاری لە ڕێژیمی گرژیدا."
     ]
    ]
+  },
+  "en": {
+   "title": "Modeling the Opportunity Cost of Holding Liquidity Across Different Regimes",
+   "dek": "Educational guide on quantifying the opportunity cost of holding liquidity: from the nominal rate as the price of non-interest-bearing money and inflationary erosion to the relative cost of cash versus risky assets in calm and crisis regimes, comparing rates from 2020, 2023, and December 2026.",
+   "sections": [
+    {
+     "h": "Context: Cash in 2026 is No Longer \"Costless\" or \"Yield-Free\"",
+     "t": [
+      "On December 9, 2026, the Federal Reserve raised the federal funds rate target range by 1/4 percentage point to 4 to 4-1/4 percent. In the same week, annual consumer inflation was reported at 3.7 percent, and the real yield on 10-year Treasury Inflation-Protected Securities (TIPS) reached 2.90 percent, against a nominal yield of 5.01 percent.",
+      "This situation differs from two past regimes: on March 15, 2020, the rate range was lowered to 0 to 1/4 percent, and on July 26, 2023, it reached 5-1/4 to 5-1/2 percent. Consequently, the opportunity cost of holding non-interest-bearing cash, and the relative return of cash versus equities and gold, has shifted by several orders of magnitude from one regime to another.",
+      "At year-end, the repo rate for December 31 through January 2 was priced at approximately 4.34 percent, 9 basis points above the target range; liquidity has its own price during periods of scarcity."
+     ]
+    },
+    {
+     "h": "Concept: The Three Layers of Liquidity Opportunity Cost",
+     "t": [
+      "The first layer is the cost of holding non-interest-bearing money, measured in monetary theory by the nominal interest rate; Lucas (2000) estimated the welfare cost of inflation through this exact channel, showing that reducing annual inflation from 10 percent to zero is worth slightly less than one percent of real income.",
+      "The second layer is the erosion of purchasing power: non-interest-bearing cash loses real value at the rate of inflation, whereas cash deposited in short-term instruments yields approximately the short-term real rate.",
+      "The third layer is the relative cost against risky assets: the expected equity risk premium that is foregone by holding cash. However, cash also possesses option value; during a crisis, a cash buyer is the only one not forced to sell. The net cost of liquidity is the difference between these two and depends on market regime."
+     ]
+    },
+    {
+     "h": "Empirical Evidence: Regimes Alter the Value of Risk-Free Assets",
+     "t": [
+      "Ang and Bekaert (2002) demonstrated that regime-switching interest rate models forecast better out-of-sample than single-regime models, and interest rate regimes in the U.S. align well with business cycles.",
+      "The same authors showed in the international asset allocation problem that correlation and volatility rise in volatile bear markets; the cost of ignoring regimes is small for an all-equity portfolio, but increases when a conditional risk-free asset is available. In other words, the decision regarding cash weighting is precisely where a regime model adds value.",
+      "Brunnermeier and Pedersen (2009) showed that market liquidity and funding liquidity reinforce each other and that margins are destabilizing; this exact spiral spikes the value of cash during a crisis. Ang, Bekaert, and Wei (2008) also estimated the U.S. real rate term structure unconditionally at about 1.3 percent and roughly flat; a benchmark for assessing how far today's real rate deviates from its long-term average."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Probability-Weighted Opportunity Cost",
+     "t": [
+      "1) Record the accessible short-term nominal rate (short-term Treasury bills or a money market fund) and current inflation, and calculate the cost of non-interest-bearing money and the real return of deposited cash separately.",
+      "2) Define two or three regimes (calm, stress, crisis) with the probability and expected equity excess return in each regime; derive probabilities from a regime-switching model or at least from volatility and credit indicators.",
+      "3) Take the relative cost of cash as the probability-weighted average of equity excess returns, rather than the long-term historical average.",
+      "4) Incorporate the rate path: futures contracts imply an average rate of 4.64 percent by June 2027 compared to the current 4.14 percent; if this path materializes, the yield on deposited cash rises and its relative cost decreases. The World Gold Council also notes that higher rates have increased the opportunity cost of holding a non-yielding asset like gold."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: USD 100K Cash Across Three Rate Regimes",
+     "t": [
+      "1) The midpoint of today's rate range is 4.125 percent. For a hypothetical amount of USD 100,000 in non-interest-bearing cash, the one-year opportunity cost is USD 4125. The same calculation for 2023 with a midpoint of 5.375 percent yields USD 5375, and for 2020 with 0.125 percent, it yields only USD 125; today's cost is 33 times that of 2020.",
+      "2) With inflation at 3.7 percent, non-interest-bearing cash loses about USD 3700 in purchasing power over a year; the approximate real return of deposited cash at a 4.125 percent rate is only 0.425 percent, whereas 10-year TIPS yield a real rate of 2.90 percent and the 10-year nominal yield in the site's data is 5.02 percent.",
+      "3) Relative cost against equities with hypothetical regimes: calm regime with a probability of 0.7 and an expected excess return of 7 percent, stress regime with a probability of 0.3 and an excess return of -10 percent. The probability-weighted average is 1.9 percent; if a hypothetical single-regime average of 5 percent were used instead, the cost of holding cash would be overstated by 3.1 percentage points.",
+      "4) For a hypothetical amount of USD 100,000, this overstatement is USD 3100 per year; a figure that could induce an investor to unnecessarily underweight cash right before a stress regime. Site data also shows that a non-yielding asset like gold returned -17.78 percent over one year."
+     ]
+    },
+    {
+     "h": "Execution Risk and Pitfalls to Avoid",
+     "t": [
+      "Regime probabilities are not stationary and their estimation is updated with a lag; a regime-switching model may fail to adequately reproduce sample moments. Interpret model output as a range, not a point estimate.",
+      "Cash is not entirely risk-free either: during periods of liquidity scarcity such as year-end, short-term rates diverge from the target range and accessing cash may become costly. The S&P 500 index currently stands at 7349.16, and the opportunity cost of cash against it is meaningful only after defining the regime.",
+      "Comparing the nominal return of cash with equity returns without deducting inflation and taxes distorts the picture. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record the accessible short-term nominal rate and current inflation.",
+    "Calculate the cost of non-interest-bearing money and the real return of deposited cash separately.",
+    "Define at least two regimes with the probability and excess return of each regime.",
+    "Incorporate the priced-in path of the policy rate into the calculation.",
+    "Explicitly consider the option value of cash in a stress regime."
+   ],
+   "mistakes": [
+    "Using a single-regime historical average for equity excess returns.",
+    "Ignoring inflation and speaking of the nominal \"return\" of cash.",
+    "Equating non-interest-bearing cash with cash deposited in short-term securities.",
+    "Assuming cash is instantly available always and in any volume."
+   ],
+   "terms": [
+    [
+     "Opportunity Cost of Money",
+     "The return foregone by holding non-interest-bearing money; in monetary theory, equal to the nominal interest rate."
+    ],
+    [
+     "Regime Switching",
+     "A model in which return, volatility, or interest rate parameters switch among several hidden states with transition probabilities."
+    ],
+    [
+     "Option Value of Cash",
+     "The value of purchasing power or the ability to refrain from forced selling during a stress regime."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2260,6 +2343,11 @@
    "by": "gemini",
    "from": "fa",
    "at": "2026-12-23T20:39:42+00:00"
+  },
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-24T09:02:01+00:00"
   }
  }
 }

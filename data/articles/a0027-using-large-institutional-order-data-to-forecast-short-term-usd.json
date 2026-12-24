@@ -451,6 +451,92 @@
      "دراوێک کە کاتی دابەزینی پشکەکان و زیادبوونی ناجێگیری بەهێز دەبێت، وەک فرانک و یەن."
     ]
    ]
+  },
+  "en": {
+   "title": "Using large institutional order data to forecast short-term USD/CHF movements",
+   "dek": "Learn how institutional order flow transfers information into exchange rates, what evidence exists regarding its explanatory and predictive power, and how it can be applied using Swiss National Bank decision week data on USD/CHF.",
+   "sections": [
+    {
+     "h": "Context: The two-decision week and the franc that sold itself",
+     "t": [
+      "The Federal Reserve raised interest rates by a unanimous 25 basis points at its December 2026 meeting, bringing the target range to 4.00% to 4.25%; the dollar initially jumped but closed down about 0.14% on the day, with Treasury yields falling 5.5 basis points to roughly 4.96%.",
+      "One day later, the Swiss National Bank (SNB) kept its policy rate at 0%. Swiss inflation had reached 1.4% in November (up from 0.8% in August). Following the announcement, USD/CHF rose from 0.8529 to approximately 0.8586, and EUR/CHF to about 0.9340; the simultaneous rise of both indicated that selling pressure was concentrated on the franc itself, and the SNB's readiness to intervene in the foreign exchange market was reiterated.",
+      "On the dollar front, the DXY index closed at 106.16 on December 21, up 2.18% over the month; EUR/USD was at 1.069 on December 22. At the same time, BNY iFlow custody flow data showed emerging market currencies at their most underweight status since the first half of 2020—an illustration of how institutional flow data is routinely utilized in currency analysis today."
+     ]
+    },
+    {
+     "h": "Concept: Order flow as an information carrier",
+     "t": [
+      "Order flow is signed trading volume: buyer-initiated purchases minus seller-initiated sales. In the decentralized foreign exchange market, this data originates from three primary sources: a bank's or custodian's client flows, interbank platforms, and currency futures volumes.",
+      "Evans and Lyons demonstrated that order flow is the key determinant of exchange rates \"because it conveys information\"; their model for daily logarithmic changes of the Deutsche Mark against the US dollar achieved a coefficient of determination (R2) of over 60%, with every $1 billion of net USD purchases pushing the dollar price up by 0.5%.",
+      "Crucial distinction: The Evans and Lyons finding represents contemporaneous explanation, not forecasting. For short-term forecasting, one must demonstrate that past-period flow explains subsequent-period returns; this is a separate and typically weaker test."
+     ]
+    },
+    {
+     "h": "Research evidence: The impact of orders on hourly horizons",
+     "t": [
+      "Using the first currency stop-loss and take-profit order data, Osler showed that take-profit orders cluster heavily around round numbers, while stop-loss orders cluster just beyond round numbers—a pattern that explains the relative success of technical analysis at support and resistance levels.",
+      "In subsequent research, Osler showed that when rates reach stop-loss cluster levels, trends accelerate abnormally fast; the reaction to stop-losses is larger and more persistent than the reaction to take-profits, with most results significant on a multi-hour horizon rather than a multi-day one. This is the \"short-term\" horizon referred to in the title of this article.",
+      "Ranaldo and Soderlind showed that the Swiss franc and Japanese yen appreciate against the US dollar during US equity declines and rising FX volatility. Therefore, USD/CHF order flow during periods of tension is part of safe-haven behavior, not merely private information.",
+      "Breedon and co-authors, examining the day the franc exchange rate ceiling was removed, showed that algorithmic traders pulled back liquidity and created uninformed volatility in franc currency pairs, whereas human traders behaved in the exact opposite manner."
+     ]
+    },
+    {
+     "h": "Analytical framework / Application: From flow data to hourly scenarios",
+     "t": [
+      "Identify the source of the flow and construct the net dollar-purchase series against the franc; then standardize it relative to its own mean and standard deviation to highlight anomalous days.",
+      "Perform two separate tests: contemporaneous regression (today's flow with today's returns) and predictive regression (this hour's flow with the next hour's returns). Only the latter is valid for forecasting.",
+      "Mark potential order clusters on the chart: take-profits at round numbers and stop-losses slightly beyond; breaking these levels may amplify movement over several hours.",
+      "Filter the market regime: during days of equity declines and volatility spikes, the franc's safe-haven flow can overshadow the impact of information flow.",
+      "Separate the dollar leg and the euro leg: if EUR/CHF and USD/CHF rise simultaneously, the pressure is on the franc; if only USD/CHF moves, the driver is the dollar."
+     ]
+    },
+    {
+     "h": "Example using today's data: The scale of the SNB day move and hypothetical flow impact",
+     "t": [
+      "The USD/CHF move following the SNB decision was 0.0057, meaning 57 pips; in percentage terms, 0.67%.",
+      "Combining the two legs: If EUR/CHF remains at 0.9340 and EUR/USD is 1.069, the implied USD/CHF becomes 0.8737. This means euro weakness against the dollar alone can drive USD/CHF higher without requiring fresh flow on the franc.",
+      "Hypothetical flow impact: If the Evans and Lyons coefficient—namely 0.5% per $1 billion—is applied cautiously, a hypothetical net purchase of $2 billion in USD against the franc is consistent with a move of about 1%: from 0.8586 to approximately 0.8672.",
+      "The hypothetical round level of 0.8600 was only 0.0014—or 14 pips—above the post-announcement rate. According to Osler's findings, dollar sellers' stop-losses were likely clustered slightly above this level, and breaching it could have accelerated the movement for several hours.",
+      "The Evans and Lyons coefficient was derived from Deutsche Mark to US dollar data in the 1990s; using it for today's USD/CHF serves only to understand the order of magnitude and must be re-estimated with data specific to the currency pair."
+     ]
+    },
+    {
+     "h": "Risk execution and pitfalls to avoid",
+     "t": [
+      "Franc policy risk is unique: on the day the 1.20 EUR/CHF exchange rate floor was removed in January 2015, the franc appreciated 30% against the euro in five minutes, momentarily touching 0.75 franc per euro before settling around 1.02. No flow data predicted this jump.",
+      "Liquidity vanishes during shocks: algorithms withdraw and stop-losses are executed with severe slippage. Determine position sizing based on the worst plausible price gap rather than normal volatility.",
+      "A single bank's flow data represents only a fraction of the market and may be published with a lag; attributing the entire price movement to it is a mistake. This material is educational and does not constitute financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "I know the flow data source, its market coverage, and its publication lag.",
+    "I have executed the contemporaneous test and the predictive test separately.",
+    "I have marked round numbers and potential stop-loss clusters.",
+    "I have disaggregated the dollar leg and the euro leg using EUR/CHF and EUR/USD.",
+    "I have taken into account the central bank calendar and SNB intervention risk."
+   ],
+   "mistakes": [
+    "Confusing the high coefficient of determination from contemporaneous regression with predictive power.",
+    "Extrapolating the price impact coefficient of one currency pair and one decade to another pair and period.",
+    "Disregarding the safe-haven behavior of the franc during equity market downturns.",
+    "Placing stop-loss orders exactly at the same levels chosen by the majority of the market."
+   ],
+   "terms": [
+    [
+     "Order Flow",
+     "Net volume of buyer-initiated trades minus seller-initiated trades; a variable that transmits dispersed information into prices."
+    ],
+    [
+     "Stop-loss Cascade",
+     "A chain of sequential stop-loss executions that intensifies price movement over an hourly horizon."
+    ],
+    [
+     "Safe Haven Currency",
+     "A currency that appreciates during equity market declines and rising volatility, such as the franc and the yen."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1663,6 +1749,11 @@
    "by": "gemini",
    "from": "fa",
    "at": "2026-12-23T21:02:53+00:00"
+  },
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-24T09:02:06+00:00"
   }
  }
 }
