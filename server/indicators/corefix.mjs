@@ -358,6 +358,19 @@ export const CORE_FIXES = [
 //   f. a function the engine's first look missed: the script is read again with the full list of functions (below)
 //   g. a drawing method called on an na object (set_…, get_…, delete): nothing happens and get_… gives na, as in Pine (below)
 //   m. x[n] of a value that is not a series (a function's result, array.get(…)[1]) (below)
+// a copy of a Pine array, matrix, map or object (and what it holds), drawings kept as they are; written into the engine as text
+export const pinSnap = function pinSnap(o, seen) {
+  if (o === null || typeof o !== 'object') return o;
+  if (Array.isArray(o)) return o.map(x => pinSnap(x, seen));
+  const k = Array.isArray(o.array) && '_unshift' in o ? 'array' : Array.isArray(o.matrix) ? 'matrix' : o.map instanceof Map ? 'map' : o._udt && o._definition ? 'udt' : '';
+  if (!k) return o;
+  seen = seen || new Map(); if (seen.has(o)) return seen.get(o);
+  const c = Object.assign(Object.create(Object.getPrototypeOf(o)), o); seen.set(o, c);
+  if (k === 'map') { c.map = new Map(); for (const [a, b] of o.map) c.map.set(a, pinSnap(b, seen)); }
+  else if (k === 'udt') { for (const f of Object.keys(o)) if (f !== '_udt' && f !== '_definition' && f !== 'context') c[f] = pinSnap(o[f], seen); }
+  else c[k] = o[k].map(x => pinSnap(x, seen));
+  return c;
+};
 export const PINETS_FIXES = [
   // c. a loop variable named like a function or type (for pivot in …, for [i, ob] in …): its uses are renamed to
   //    pivot_var by the engine but the loop variable itself was not, so the script stopped with "pivot_var" undeclared
@@ -466,6 +479,32 @@ export const PINETS_FIXES = [
   //    as before. Omid Dabbaghchi Mokri
   [/get\((\w+),(\w+)\)\{if\(\(\2==null\|\|Number\.isNaN\(\2\)\)&&\(\2=0\),typeof \2=="number"&&!Number\.isInteger\(\2\)&&\(\2=Math\.trunc\(\2\)\),\1 instanceof (\w+)\)return \1\.get\(\2\);if\(Array\.isArray\(\1\)\)\{const (\w+)=\1\.length-1-\2;return \4<0\|\|\4>=\1\.length\?NaN:\1\[\4\]\}return \1\}/,
    (m, e, i, Y, r) => m.slice(0, -('return ' + e + '}').length) + 'return ' + i + '>0&&' + e + '&&typeof ' + e + '=="object"&&typeof ' + e + '._createdAtBar=="number"&&' + e + '._createdAtBar>this.idx-' + i + '?NaN:' + e + '}'],
+  // p. an array, matrix, map or object handed out by request.security: on TradingView every bar of the requested series gives
+  //    a copy of what it held on that bar. The engine kept the same object for all bars, so the chart read on every old bar
+  //    what the array held at the very end. The value is now copied on the requested bar and again where the chart reads it.
+  //    Omid Dabbaghchi Mokri
+  [/return ([\w$]+)\.params\[([\w$]+)\]\.length===0\?\1\.params\[\2\]\.push\(([\w$]+)\):\1\.params\[\2\]\[\1\.params\[\2\]\.length-1\]=\3,\1\._requestParamSources\|\|/,
+   (m, t, r, n) => 'if(' + t + '.isSecondaryContext&&typeof ' + n + '=="object"&&' + n + ')' + n + '=(globalThis.__pinSnap||(globalThis.__pinSnap=' + pinSnap + '))(' + n + ');' + m],
+  [/const ([\w$]+)=([\w$]+)\.params\[([\w$]+)\]\[([\w$]+)\];if\(!([\w$]+)&&([\w$]+)\)\{const/,
+   m => m.replace(/^const [\w$]+=[\w$]+\.params\[[\w$]+\]\[[\w$]+\]/, x => { const i = x.indexOf('='); return x.slice(0, i + 1) + '(__v=>typeof __v=="object"&&__v&&globalThis.__pinSnap?globalThis.__pinSnap(__v):__v)(' + x.slice(i + 1) + ')'; })],
+  [/const ([\w$]+)=([\w$]+)\.params\[([\w$]+)\]\[([\w$]+)\];return!/,
+   m => m.replace(/^const [\w$]+=[\w$]+\.params\[[\w$]+\]\[[\w$]+\]/, x => { const i = x.indexOf('='); return x.slice(0, i + 1) + '(__v=>typeof __v=="object"&&__v&&globalThis.__pinSnap?globalThis.__pinSnap(__v):__v)(' + x.slice(i + 1) + ')'; })],
+  // q. str.tostring with a format of two parts ("+0.0;-0.0"): TradingView takes the first part for zero and up and the second
+  //    for a number below zero, which is then written without its own minus sign. The engine wrote both parts into the text
+  //    ("+0.3;-0.0"). Omid Dabbaghchi Mokri
+  [/function ([\w$]+)\(([\w$]+),([\w$]+),([\w$]+)\)\{if\(!Number\.isFinite\(\2\)\)return String\(\2\);const\{prefix:/,
+   (m, f, t, e, i) => m.replace('{if(', '{if(Number.isFinite(' + t + ')&&typeof ' + e + '=="string"&&' + e + '.indexOf(";")>0){const __p=' + e + '.split(";");if(__p.length===2&&/[#0]/.test(__p[0])&&/[#0]/.test(__p[1]))return ' + t + '<0?' + f + '(-' + t + ',__p[1],' + i + '):' + f + '(' + t + ',__p[0],' + i + ')}if(')],
+  // r. every array the engine made carried 43 functions of its own, made anew each time, so a script that makes arrays on
+  //    every bar spent its time and memory there. The functions only need the run they belong to: they are made once a run
+  //    and shared. No result changes. Omid Dabbaghchi Mokri
+  [/(this\.array=([\w$]+),this\.type=([\w$]+),this\.context=([\w$]+)),([\w$]+\(this,"_abs"\),[^{}]*?)\}get length\(\)\{return this\.array\.length\}/,
+   (m, head, a, b, c, rest) => {
+     const L = [...rest.matchAll(/this\.(_\w+)=([\w$]+)\(this\.context\)/g)]; if (L.length < 30 || rest.replace(/this\._\w+=[\w$]+\(this\.context\),?/g, '').replace(/[\w$]+\(this,"_\w+"\),?/g, '') !== '') return m;
+     return head + '}get __gm(){const c=this.context;if(c&&c.__gm)return c.__gm;const m={' + L.map(x => x[1] + ':' + x[2] + '(c)').join(',') + '};if(c)Object.defineProperty(c,"__gm",{value:m,configurable:!0});return m}'
+       + L.map(x => 'get ' + x[1] + '(){return this.__gm.' + x[1] + '}').join('') + 'get length(){return this.array.length}';
+   }],
+  // s. the two fields of every series value set plainly: the same object, made several times faster. Omid Dabbaghchi Mokri
+  [/(this\.data=[\w$]+,this\.offset=[\w$]+,)[\w$]+\(this,"beforeStart",NaN\),[\w$]+\(this,"varip"\)/, (m, a) => a + 'this.beforeStart=NaN,this.varip=void 0'],
 ];
 // l. a strategy's own max_lines_count, max_labels_count, max_boxes_count and max_polylines_count: the engine kept them with
 //    the strategy but counted with the indicator's, so every strategy lost all but its last 50 drawings (Kurdistani Mokri
