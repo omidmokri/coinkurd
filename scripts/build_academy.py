@@ -171,6 +171,7 @@ def write_map(M):
     """/academy/data/map.js or map-ckb.js; its version tag is a hash of what it holds"""
     import hashlib
     t = "window.EKACMAP=" + json.dumps(M, ensure_ascii=False, separators=(",", ":")) + ";\n"
+    t = t.replace('"/ckb/academy/', '"/krd/academy/')      # krd_paths.py rewrites links in pages and JSON, not in scripts
     MAP_V[LG] = hashlib.sha1(t.encode("utf-8")).hexdigest()[:8]
     os.makedirs(os.path.join(OUT, "data"), exist_ok=True)
     with open(os.path.join(OUT, "data", f'map{"-ckb" if LG == "ckb" else ""}.js'), "w", encoding="utf-8") as fh:
