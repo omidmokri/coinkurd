@@ -64,6 +64,11 @@ const IRCAT = {
   GFNAFIS: ['ime_fund_nafis', 'fund', 10, 1, 'صندوق طلای نفیس'], GFNEGINFARS: ['ime_fund_negin_fars', 'fund', 10, 1, 'صندوق طلای نگین فارس'],
   GFHAMIYAN: ['ime_fund_hamiyan', 'fund', 10, 1, 'صندوق طلای همیان'], GFMIRAS: ['ime_fund_miras', 'fund', 10, 1, 'صندوق طلای میراث'],
   GFSAFRON: ['ime_fund_safron', 'fund', 10, 1, 'صندوق طلای سافرون'],
+  // seven funds the site lists and this list had missed, so no indicator ran on them (Omid Dabbaghchi Mokri, 2026-12-24)
+  GFLOTUSS: ['ime_fund_lotuss', 'fund', 10, 1, 'صندوق طلای لوتوس'], GFNAHAL: ['ime_fund_nahal', 'fund', 10, 1, 'صندوق طلای نهال'],
+  SFSILVER: ['ime_fund_silver', 'fund', 10, 1, 'صندوق نقره سیلور'], SFSIMIN: ['ime_fund_simin', 'fund', 10, 1, 'صندوق نقره سیمین'],
+  SFNOGHRABI: ['ime_fund_noghrabi', 'fund', 10, 1, 'صندوق نقره نقرابی'], SFNOGHRAN: ['ime_fund_noghran', 'fund', 10, 1, 'صندوق نقره نقران'],
+  SFNOGHRIN: ['ime_fund_noghrin', 'fund', 10, 1, 'صندوق نقره نقرین'],
 };
 const FXP = ['XAUUSD', 'XAGUSD', 'EURUSD', 'USDJPY', 'GBPUSD', 'AUDUSD', 'USDCAD', 'USDCHF', 'NZDUSD', 'EURJPY', 'EURGBP', 'GBPJPY', 'EURCHF', 'AUDJPY', 'CADJPY', 'CHFJPY',
   'EURAUD', 'EURCAD', 'AUDNZD', 'GBPAUD', 'GBPCAD', 'USDCNY', 'USDTRY', 'USDINR', 'USDBRL', 'USDMXN', 'USDZAR', 'USDSEK', 'USDNOK', 'USDPLN', 'USDKRW', 'USDRUB'];
@@ -788,4 +793,4 @@ async function universe() {
 // the newest bid of gold and silver and when it was read, for the site's price chip in every page's header (Omid Dabbaghchi Mokri, 2026-12-23)
 function spotNow() { const o = {}; for (const [k, e] of SPOT) { if (!METAL.has(k)) continue; const b = e.bars[e.bars.length - 1]; if (b && e.last > 0 && b[4] > 0) o[k] = { p: b[4], t: e.last }; } return o; }
 
-export { marketRows, spreadRows, universe, kindOf, tfOk, TFX, TF_IDS, SYM_RE, spotStart, spotNow, M15, FXR, METAL };
+export { marketRows, spreadRows, universe, kindOf, tfOk, TFX, TF_IDS, SYM_RE, spotStart, spotNow, M15, FXR, METAL, IRCAT };

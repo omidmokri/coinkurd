@@ -38,7 +38,7 @@ const PRE_TFS = String(process.env.PRE_TFS || '1m,5m,15m,1h,2h,4h,1d,1w').split(
 const MARKETS = process.env.MARKETS || 'all';                       // all, or top:N (the N biggest coins plus Iran, forex, futures)
 const D1_ROWS = +process.env.D1_ROWS || 80000;                      // most rows a day sent on to Cloudflare (its free limit is 100 000)
 const SCN_GB = +process.env.SCN_GB || 20;                           // most disk the full pictures may use
-const STALL_MS = 20 * 60e3, RELOGIN_MS = 20 * 3600e3, LOOK_MS = 60e3, ORIGINS = ['https://entekhab.net', 'https://www.entekhab.net'];
+const STALL_MS = 20 * 60e3, RELOGIN_MS = 3 * 3600e3, DIAG_MS = 20 * 3600e3, LOOK_MS = 60e3, ORIGINS = ['https://entekhab.net', 'https://www.entekhab.net'];
 const log = (...a) => console.log(new Date().toISOString().slice(0, 19).replace('T', ' '), ...a);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const secOf = tf => (tf === '1M' ? 2592000 : MK.TFX[tf]);
@@ -486,7 +486,8 @@ function patchRunner(js) {
   ];
   for (const [a, b] of P) { if (js.includes(a)) js = js.replace(a, b); else log('runner page changed: one server-mode change did not apply (' + a.slice(0, 30) + ')'); }
   // the store has quarters and hours of gold, silver and 25 currency pairs (markets.mjs M15): the page's own check ran FX_
-  // pairs on days only, so EURUSD on 1h and 4h never ran, whoever opened it. Its check is kept for every other market
+  // pairs on days only, so EURUSD on 1h and 4h never ran, whoever opened it. Iran's market follows markets.mjs too, so a
+  // fund added there needs no change in the vault. Its check is kept for every other market
   // (Omid Dabbaghchi Mokri, 2026-12-24)
   if (/function\s+tfOk\s*\(/.test(js)) js = js.replace(/function\s+tfOk\s*\(/, 'function tfOk0(') + METAL_JS;
   else if (/\b(const|let|var)\s+tfOk\s*=/.test(js)) js = js.replace(/\b(const|let|var)\s+tfOk\s*=/, '$1 tfOk0 =') + METAL_JS;
@@ -494,10 +495,12 @@ function patchRunner(js) {
   return js + WANT_JS + DIAG_JS;
 }
 const METAL_JS = `
-;var __M15 = ${JSON.stringify([...MK.M15])};
+;var __M15 = ${JSON.stringify([...MK.M15])}, __IR = ${JSON.stringify(Object.fromEntries(Object.entries(MK.IRCAT).map(([k, v]) => [k, v[3] ? 86400 : 300])))};
 ;function tfOk(s, tf) {
   const m = /^FX_([A-Z]{6})$/.exec(String(s || ''));
   if (m && __M15.includes(m[1])) { const t = TFS[tf]; return !!t && (t[1] >= 86400 || (t[1] >= 900 && t[1] % 900 === 0)); }
+  const q = /^IR_([A-Z0-9]+)$/.exec(String(s || ''));
+  if (q && __IR[q[1]]) { const t = TFS[tf]; return !!t && t[1] >= __IR[q[1]]; }
   return tfOk0(s, tf);
 }
 ;window.__tfx = 1;
@@ -583,7 +586,7 @@ async function open() {
     page.on('crash', () => { log('page crashed; opening it again'); page = null; });
   }
   await page.goto(VAULT + '/runner', { waitUntil: 'domcontentloaded', timeout: 60e3 });
-  await signIn(); signedAt = Date.now(); diagAt = 0;   // a fresh page holds no notes yet, so the check of failing scripts runs again
+  await signIn(); signedAt = Date.now(); if (Date.now() - diagAt > DIAG_MS) diagAt = 0;   // the page is opened again every 3 hours, so a script Omid saves and ticks in the vault joins in by itself; the check of failing scripts runs once in 20 hours (Omid Dabbaghchi Mokri)
   await page.goto(VAULT + '/runner', { waitUntil: 'domcontentloaded', timeout: 60e3 });
   await page.waitForSelector('#state', { timeout: 60e3 });
   log('runner page open; automatic mode:', await page.$eval('#auto', e => e.checked ? 'on' : 'off'), '· helpers', HELPERS, 'of', CORES, 'cores ·', SYMS.length, 'markets ·', TFS.length, 'timeframes');
