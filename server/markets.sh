@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# Author: Omid Dabbaghchi Mokri
+# entekhab.net indicators on Omid's own server (Contabo): his main indicators on every market of the site, on 15 minutes,
+# 1 hour, 4 hours and the day. Replaces only the runner's own two files and starts the runner again; the trade bot, the
+# backtest, the web door and the ODM helper are left as they are. Starting it again also reads the vault's list anew, so a
+# script saved there since the last start joins in. If the new version does not come up, the old one is put back.
+# Indicator code stays in the vault; nothing here reads or stores it.
+set -Eeuo pipefail
+COMMIT="d61d4e4b4554d96ea9e3ce8bc1806ae30d9a6c1f"
+DIR=/opt/entekhab/indicators
+ok()  { echo "[OK] $*"; }
+say() { echo "[..] $*"; }
+die() { echo "[FAIL] $*"; exit 1; }
+[ "$(id -u)" = 0 ] || die "run as root"
+exec 9>/run/entekhab-indicators-setup.lock
+flock -n 9 || { echo "[..] another install is running; waiting for it to finish"; flock 9; }
+echo "=== Entekhab: main indicators on every market — $(date -u '+%F %H:%M UTC') — $(hostname) ==="
+[ -s "$DIR/runner.mjs" ] && [ -s "$DIR/docker-compose.yml" ] && [ -s "$DIR/.env" ] || die "the indicators are not installed in $DIR"
+cd "$DIR"
+
+say "1/3 files"
+OLD="$DIR/old-$(date -u +%Y%m%d-%H%M%S)"; mkdir -p "$OLD"; cp -p runner.mjs markets.mjs "$OLD/"
+get() { curl -fsSL "https://raw.githubusercontent.com/omidmokri/coinkurd/$COMMIT/server/indicators/$1" -o "$1.new" || die "$1 did not download"; echo "$2  $1.new" | sha256sum -c --quiet || { rm -f "$1.new"; die "$1 did not match its checksum"; }; }
+get runner.mjs d3b2e6537d63e06d3acd73c02b49ce7feff2b393e996e8019aed631105adae6c
+get markets.mjs 3567022dd3dfed85da3f8742666fbd0394e0468a53aa3c16023eb0cf74b39fc4
+mv runner.mjs.new runner.mjs; mv markets.mjs.new markets.mjs
+ok "files checked (the old ones are in $OLD)"
+
+SITE_HOST=$(grep -oP '^SITE_HOST=\K.*' .env)
+up() {                                             # build, start, and wait until the runner's page is open
+  docker compose build -q runner >/tmp/entekhab-markets.log 2>&1 || { tail -5 /tmp/entekhab-markets.log; return 1; }
+  docker compose up -d --no-deps --force-recreate runner >>/tmp/entekhab-markets.log 2>&1 || { tail -5 /tmp/entekhab-markets.log; return 1; }
+  for _ in $(seq 1 36); do [ -n "$(docker logs entekhab-indicators 2>&1 | grep 'runner page open' || true)" ] && return 0; sleep 5; done
+  docker logs --tail 15 entekhab-indicators 2>&1; return 1
+}
+say "2/3 start (about a minute; the site shows the last results meanwhile)"
+if up; then ok "$(docker logs entekhab-indicators 2>&1 | grep 'runner page open' | tail -1 | cut -c21-)"
+else
+  echo "[!!] the new version did not start; putting the old one back"
+  cp -p "$OLD/runner.mjs" "$OLD/markets.mjs" .; up && die "the old version is running again; nothing changed" || die "the old version did not start either: send this output to Claude"
+fi
+
+say "3/3 check (up to 3 minutes)"
+A="https://$SITE_HOST/v1"
+for q in FX_EURUSD:1h FX_EURUSD:4h BTC_F1:1h IR_USD:4h; do curl -fs -m 10 "$A/ind/kurdistan-roj?s=${q%%:*}&tf=${q##*:}" >/dev/null 2>&1 || true; done
+for _ in $(seq 1 18); do
+  N=0; for q in FX_EURUSD:1h FX_EURUSD:4h BTC_F1:1h IR_USD:4h; do curl -fs -m 10 "$A/ind/kurdistan-roj?s=${q%%:*}&tf=${q##*:}" >/dev/null 2>&1 && N=$((N+1)); done
+  [ "$N" = 4 ] && break; sleep 10
+done
+[ "$N" = 4 ] && ok "EURUSD 1h and 4h, the bitcoin future 1h and the Tehran dollar 4h answer" || echo "[!!] $N of 4 checks answered so far; the rest may still be in the queue"
+curl -fs -m 10 "$A/state" | jq -c '{main: .warm.ids, ready: .warm.tiers}' || true
+echo "=== DONE markets ==="
