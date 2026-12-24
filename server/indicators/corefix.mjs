@@ -460,7 +460,16 @@ export const PINETS_FIXES = [
 // l. a strategy's own max_lines_count, max_labels_count, max_boxes_count and max_polylines_count: the engine kept them with
 //    the strategy but counted with the indicator's, so every strategy lost all but its last 50 drawings (Kurdistani Mokri
 //    Strategy on BTCUSDT 4h, 2026-12-24: TradingView 501 lines and 502 boxes, here 50 and 50). Omid Dabbaghchi Mokri
-export function patchPinets(body, ext = 0, steps = null) {
+// how far before the chart's first bar a higher timeframe is read, in ms (written into the page as text: nothing from outside)
+export const htfBack = function (md, h, ext, ht) {
+  const old = Math.max(30 * 864e5, 2 * h); if (!(md?.length > 1) || !(h > md[1].openTime - md[0].openTime)) return old;
+  const s = md[0].openTime, e = md[md.length - 1].openTime;
+  if (!ht) return Math.max(old, ext * h);
+  if (ht >= 1000) { const n = Math.ceil((e - s) / h); return n < ht ? (ht - n) * h : s % h; }
+  if (h >= 864e5) return Math.max(old, ext * h);
+  const d = new Date(s); return s - (h < 36e5 ? Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1) : Date.UTC(d.getUTCFullYear(), 0, 1));
+};
+export function patchPinets(body, ext = 0, steps = null, ht = 0) {
   const missed = [];
   for (const [re, f] of PINETS_FIXES) { if (re.test(body)) body = body.replace(re, f); else missed.push(String(re).slice(1, 30)); }
   let n = 0; body = body.replace(/this\.context\.indicator\?\.max_(labels|lines|boxes|polylines)_count\?\?50/g, (m, k) => { n++; return '(this.context.indicator?.max_' + k + '_count??((this.context.strategy?.config?.max_' + k + '_count|0)||50))'; });
@@ -473,12 +482,19 @@ export function patchPinets(body, ext = 0, steps = null) {
     else missed.push('order size step');
   }
   // m. (only for the scripts worked out on TradingView's depth) request.security on a higher timeframe reads its history from
-  //    30 days before the chart's first bar; TradingView has it from much earlier, so a daily or 4-hour level of the first
-  //    months was missing. With ext, that many more bars of the higher timeframe are read (Omid Dabbaghchi Mokri)
+  //    30 days before the chart's first bar. On TradingView that start follows the higher timeframe itself, as the chart's own
+  //    does (checked on BTCUSDT, 2026-12-24): under an hour from the first of the month, from an hour from the first of the
+  //    year, the day and longer from the market's beginning. So on a 1-hour chart the 4-hour levels start with the chart, on a
+  //    15-minute one they start in January, and the daily ones are there from the first bar.
+  //    ext = bars of a higher timeframe read before the chart; ht = 1 the rule above, 0 always ext bars, 1000 or more: that
+  //    many bars in all. Omid Dabbaghchi Mokri
   if (ext) {
     const re = /([\w$]+)=Math\.max\(1e3\*60\*60\*24\*30,2\*([\w$]+)\*1e3\)/, q = /([\w$]+)=([\w$]+)\.sDate\|\|\(\2\.marketData\?\.length>0\?\2\.marketData\[0\]\.openTime:void 0\),[\w$]+=[\w$]+\?void 0:\1\?\1-/.exec(body);
-    if (re.test(body) && q) body = body.replace(re, (m, v, h) => v + '=Math.max(1e3*60*60*24*30,2*' + h + '*1e3,' + q[2] + '.marketData?.length>1&&' + h + '*1e3>' + q[2] + '.marketData[1].openTime-' + q[2] + '.marketData[0].openTime?' + (ext | 0) + '*' + h + '*1e3:0)');
+    if (re.test(body) && q) body = body.replace(re, (m, v, h) => v + '=(' + htfBack + ')(' + q[2] + '.marketData,' + h + '*1e3,' + (ext | 0) + ',' + (ht | 0) + ')');
     else missed.push('higher timeframe history');
+    // o. color.new cuts a transparency of 89.9 down to 89; TradingView keeps the fraction (0x1a, not 0x1c)
+    const ct = /\?100:([\w$]+)\(Math\.trunc\(([\w$]+)\),0,100\)/;
+    if (ct.test(body)) body = body.replace(ct, '?100:$1($2,0,100)'); else missed.push('transparency');
   }
   return { body, missed };
 }

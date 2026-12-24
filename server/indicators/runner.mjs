@@ -40,7 +40,7 @@ const UNITS = Math.max(3, Math.ceil(HELPERS / 2));
 // within bounds) are read from deep.json in the same public repo folder, so they can be tuned without a new install.
 // Omid Dabbaghchi Mokri
 const DEEP_IDS = String(process.env.DEEP_IDS || 'kurdistani-mokri-strategy').split(',').map(x => x.trim()).filter(Boolean), DEEP_TFS = ['15m', '1h', '4h', '1d'];
-const DEEP = { on: process.env.DEEP !== '0' && HELPERS > 1, min: 20000, helpers: 1, top: 4, ext: 20000, at: 0, last: [], open: 0, why: '' };
+const DEEP = { on: process.env.DEEP !== '0' && HELPERS > 1, min: 20000, helpers: 1, top: 4, ext: 20000, ht: 1, at: 0, last: [], open: 0, why: '' };
 const DEEP_URL = process.env.DEEP_URL || 'https://raw.githubusercontent.com/omidmokri/coinkurd/server-all-markets/server/indicators/deep.json';
 const isDeep = id => DEEP.on && DEEP_IDS.includes(id);
 const MAIN_HELPERS = DEEP.on ? Math.max(1, HELPERS - 1) : HELPERS;
@@ -506,7 +506,7 @@ async function warmDeep() {
   let n = 0, ok = 0, need = 0;
   for (const [s, tf] of plan) for (const id of DEEP_IDS) {
     if (!wantable(s, tf)) continue;
-    const e = (await recIdx(s, tf))[id], old = !e || !e[0] || (e[0] + 2 * secOf(tf) <= now && now - e[1] >= Math.max(1800, Math.min(secOf(tf), 6 * 3600))) || e[2] !== DEEP.min + DEEP.ext + (DEEP.rev | 0);
+    const e = (await recIdx(s, tf))[id], old = !e || !e[0] || (e[0] + 2 * secOf(tf) <= now && now - e[1] >= Math.max(1800, Math.min(secOf(tf), 6 * 3600))) || e[2] !== deepKey();
     if (!old) { ok++; continue; }
     need++; const k = s + '|' + tf + '|' + id; if (n >= room || !rested(k)) continue;
     if (want(s, tf, id, 1)) { n++; const t = TRY.get(k); TRY.set(k, [t ? t[0] + 1 : 1, Date.now()]); }
@@ -630,7 +630,7 @@ async function routes(ctx, deep = false) {
     const nd = (t, k) => '(' + t + '&&' + t + '.' + k + '?' + t + '.' + k + '.type+(' + t + '.' + k + '.type==="Identifier"?(/^\\$/.test(' + t + '.' + k + '.name)?":"+' + t + '.' + k + '.name.replace(/\\$/g,"S"):":own"):' + t + '.' + k + '.type==="MemberExpression"&&' + t + '.' + k + '.property&&' + t + '.' + k + '.property.type==="Identifier"?(/^(\\$|const|let|var|glb|params|_)/.test(' + t + '.' + k + '.property.name)?"."+' + t + '.' + k + '.property.name.replace(/\\$/g,"S").replace(/_[A-Za-z].*$/,"_x"):".own"):""):"-")';
     if (re.test(body)) body = body.replace(re, (m, t, f, E) => m.slice(0, -1) + '+" obj="+' + nd(t, 'object') + '+" prop="+' + nd(t, 'property') + ')');
     else log('engine changed: the member-access note did not apply');
-    const px = patchPinets(body, deep ? DEEP.ext : 0, await lotSteps()); body = px.body;
+    const px = patchPinets(body, deep ? DEEP.ext : 0, await lotSteps(), DEEP.ht); body = px.body;
     if (px.missed.length) log('engine changed:', px.missed.length, 'engine fixes did not apply');
     await route.fulfill({ response: r, body });
   });
@@ -670,7 +670,7 @@ async function routes(ctx, deep = false) {
           const z = Object.values(b.scn || {})[0], v = Object.values(b.res || {})[0]; let nb = 0, a = 0; try { const j = JSON.parse(v); nb = j.x.length - 1; a = lastBar(j); } catch { }
           const live = a && a + secOf(b.tf) > Date.now() / 1000 + 2; if (live) DEEP.open++;                     // a bar still open got in: shown, and run again
           DEEP.last.push([Math.floor(Date.now() / 1000), String(b.s || '').slice(0, 20), String(b.tf || ''), nb, a, typeof z === 'string' ? z.length : 0, live ? 1 : 0]); if (DEEP.last.length > 12) DEEP.last.shift();
-          for (const id of Object.keys(b.res || {})) if (typeof b.res[id] === 'string') b.res[id] = cutRes(b.res[id], 1000, live ? 1 : DEEP.min + DEEP.ext + (DEEP.rev | 0));
+          for (const id of Object.keys(b.res || {})) if (typeof b.res[id] === 'string') b.res[id] = cutRes(b.res[id], 1000, live ? 1 : deepKey());
           for (const id of Object.keys(b.scn || {})) if (typeof b.scn[id] === 'string') b.scn[id] = cutScn(b.scn[id]);
         }
         const n = await store(b), fw = deep ? null : forwardPart(b);                       // the strategies' results stay on this server
@@ -714,14 +714,16 @@ async function look() {
 }
 // the strategies' own browser. Whatever goes wrong here is noted and tried again later; the main page is not touched
 let deepCtx = null, deepPage = null, deepAt = 0, deepFail = 0, deepNext = 0;
+// what a stored result was made with: another depth, rule or revision means it is made again
+const deepKey = () => DEEP.min + DEEP.ext + DEEP.ht * 100000 + (DEEP.rev | 0);
 async function deepCfg() {
   if (Date.now() - DEEP.at < 600e3) return false; DEEP.at = Date.now();
-  const n = (v, a, b, d) => (Number.isInteger(v) && v >= a && v <= b ? v : d), o = [DEEP.min, DEEP.helpers, DEEP.ext, DEEP.rev].join();
+  const n = (v, a, b, d) => (Number.isInteger(v) && v >= a && v <= b ? v : d), o = [DEEP.min, DEEP.helpers, DEEP.ext, DEEP.ht, DEEP.rev].join();
   try {
     const r = await fetch(DEEP_URL, { signal: AbortSignal.timeout(10000) }); if (!r.ok) return false;
-    const j = await r.json(); DEEP.min = n(j.min, 1000, 20000, DEEP.min); DEEP.helpers = n(j.helpers, 1, Math.max(1, HELPERS - 2), DEEP.helpers); DEEP.top = n(j.top, 0, 60, DEEP.top); DEEP.ext = n(j.ext, 0, 30000, DEEP.ext); DEEP.rev = n(j.rev, 0, 9999, 0);
+    const j = await r.json(); DEEP.min = n(j.min, 1000, 20000, DEEP.min); DEEP.helpers = n(j.helpers, 1, Math.max(1, HELPERS - 2), DEEP.helpers); DEEP.top = n(j.top, 0, 60, DEEP.top); DEEP.ext = n(j.ext, 0, 30000, DEEP.ext); DEEP.ht = n(j.ht, 0, 30000, DEEP.ht); DEEP.rev = n(j.rev, 0, 9999, 0);
   } catch { }
-  return o !== [DEEP.min, DEEP.helpers, DEEP.ext, DEEP.rev].join();
+  return o !== [DEEP.min, DEEP.helpers, DEEP.ext, DEEP.ht, DEEP.rev].join();
 }
 // the memory really in use (without the disk cache) and the container's limit, in MB
 const memNow = () => { try { return Math.round(+/^anon (\d+)/m.exec(readFileSync('/sys/fs/cgroup/memory.stat', 'utf8'))[1] / 1048576); } catch { return 0; } };
@@ -730,6 +732,12 @@ async function deepStep() {
   if (!DEEP.on) return;
   // both browsers share the container's memory: when it runs short, the strategies' browser is the one that closes
   const m = memNow(), M = memMax(); DEEP.peak = Math.max(DEEP.peak || 0, m);
+  // a long history leaves memory behind in the page: once more than 60% is in use and nothing is being worked out, it is
+  // opened afresh at once, so it never comes to the half-hour rest below (Omid Dabbaghchi Mokri)
+  if (deepCtx && deepPage && M && m > M * 0.6 && Date.now() - deepAt > 120e3) {
+    let w = null; try { w = await deepPage.evaluate(() => window.__wstate ? window.__wstate() : null); } catch { }
+    if (!w || !w.slots.some(x => !x.idle)) { log('strategy page opened afresh at', m, 'of', M, 'MB'); DEEP.fresh = (DEEP.fresh | 0) + 1; deepPage = null; try { await deepCtx.close(); } catch { } deepCtx = null; }
+  }
   if (deepCtx && M && m > M * 0.85) { log('memory is short (' + m + ' of ' + M + ' MB): the strategy page rests half an hour'); DEEP.why = 'memory ' + m + '/' + M; deepPage = null; try { await deepCtx.close(); } catch { } deepCtx = null; deepNext = Date.now() + 30 * 60e3; }
   if (Date.now() < deepNext) return;
   try {
