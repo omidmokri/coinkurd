@@ -1856,3 +1856,6 @@ is untouched.
   Before the release: `EXTRA_ORIGINS` of the account Worker must hold the app's origin (see `cloudflare/account/wrangler.toml`).
 - 2026-12-24 · correction to the entries above: the emulator test shows that the link back from a sign-in was not lost when
   Android had closed the app (Android hands it to `onNewIntent` after the page is restored), so `onCreate` stays as it was.
+- 2026-12-24 · `android/release.sh`: one command for an Android release (same key only, newer version only, writes `app/app.json`).
+  Emulator, Android 16, WebView 133: 1.5.0 turns passkeys on, the button shows, and Android answers the page's passkey request;
+  over 1.4.1 it installs with the data kept. Order of the release: `EXTRA_ORIGINS` on the account Worker first, then the APK.
