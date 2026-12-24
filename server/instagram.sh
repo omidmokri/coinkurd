@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The twice-daily picture report on instagram.com/coin_kurd and Entekhab's Facebook Page, from Omid's own server (Contabo),
+# The market report on instagram.com/coin_kurd (once a day) and Entekhab's Facebook Page (morning and evening), from Omid's own server (Contabo),
 # through his free Buffer account — Author: Omid Dabbaghchi Mokri.
 # Installs server/instagram: one small Python service with no open port. It asks for one thing, the Buffer key; the key
 # is not shown while you paste it and is kept only in /etc/entekhab/instagram/token (root and this service).
@@ -8,7 +8,7 @@
 #   bash instagram.sh on     the same, and turn automatic posting on if every test passed
 # Run again any time: Enter keeps the saved key. A Facebook Page connected later is added by:  entekhab-instagram check
 set -euo pipefail
-COMMIT="7021bc44213a780047a4247a5a8bbd3471582652"; SAMPLE="24b41b644211733ebe414303fb668e05380f0295"
+COMMIT="94eb69c08f1c0b9ea3d1bc6fb994836c4cb28544"; SAMPLE="24b41b644211733ebe414303fb668e05380f0295"
 DIR=/opt/entekhab/instagram; BOT=/opt/entekhab/tgbot/data; CFG=/etc/entekhab/instagram; IGID=10902; BUID=10901
 say(){ echo; echo "== $*"; }; ok(){ echo "[ok] $*"; }; die(){ echo "[!!] $*"; exit 1; }
 [ "$(id -u)" = 0 ] || die "run as root"
@@ -40,8 +40,8 @@ install -d -m 755 -o "$BUID" -g "$BUID" "$BOT/instagram" "$BOT/instagram/bot"
 install -d -m 755 -o "$IGID" -g "$IGID" "$BOT/instagram/poster"
 mkdir -p "$DIR"; cd "$DIR"
 get(){ curl -fsSL "https://raw.githubusercontent.com/omidmokri/coinkurd/$COMMIT/server/instagram/$1" -o "$1.new"; echo "$2  $1.new" | sha256sum -c --quiet || die "$1 did not match its checksum"; mv "$1.new" "$1"; chmod 644 "$1"; }
-get instagram.py 74d6091accacad29787eac755e1a3ddbd3ba35b02525e6444264d52c38092471
-get docker-compose.yml 72af57b1914d34e1787197470194ca94670c3f644c8c0ba1ac06c5cedf28f391
+get instagram.py b992c9ebbf4ca541f1cc86e1aea43c25f1b17df6bb82fb24df3802e647154b0c
+get docker-compose.yml 338f0a340d73c3d63538861079ecc4e7c341fa87d05ccf509e7714d9093bf8b3
 echo "IG_SAMPLE=$SAMPLE" > .env
 cat > /usr/local/bin/entekhab-instagram <<'HLP'
 #!/usr/bin/env bash
