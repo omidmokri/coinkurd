@@ -30,8 +30,8 @@ n_pages, n_cats = E.site_pages()
 path = os.path.join(E.SRC, "pages.js")
 ok("the build writes pages.js into the package source", os.path.exists(path))
 raw = open(path, encoding="utf-8").read()
-ok("it is a plain assignment the popup can load", raw.rstrip().endswith(";") and "window.EK_PAGES=" in raw)
-doc = json.loads(raw.split("window.EK_PAGES=", 1)[1].rstrip().rstrip(";"))
+ok("it is a plain assignment the popup can load", raw.rstrip().endswith(";") and "self.EK_PAGES=" in raw)
+doc = json.loads(raw.split("self.EK_PAGES=", 1)[1].rstrip().rstrip(";"))
 
 # ---------------------------------------------------------------- nothing in the site's menu is missing
 want = {}
@@ -45,7 +45,7 @@ missing = sorted(set(want) - set(have))
 extra = sorted(set(have) - set(want))
 ok("every page in the site's menu is in the extension", not missing, missing)
 ok("the extension invents no page the site does not have", not extra, extra)
-ok("the count the build reports is the count in the file", n_pages == len(have), (n_pages, len(have)))
+ok("the count the build reports is the count in the file", n_pages == sum(len(c["items"]) for c in doc["cats"]), (n_pages, len(have)))
 ok("there are far more than the eight links the popup used to carry", len(have) >= 60, len(have))
 
 wrong = [h for h in want if h in have and have[h][0] != want[h][0]]

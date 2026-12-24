@@ -11,6 +11,8 @@
   // Our own Android app (a WebView) and other apps' built-in browsers: Google refuses to sign in inside them. Our app
   // hands the sign-in to the phone's browser and takes it back with a one-time code (see hand-off below).
   var isApp = /EntekhabApp\//.test(UA);
+  // Our Windows app is the same: Google and GitHub open in the person's own browser, and the one-time code is pasted back here.
+  var isWin = /EntekhabWin\//.test(UA);
   var inApp = !isApp && /; wv\)|FBAN|FBAV|Instagram|Line\/|Telegram|MicroMessenger/i.test(UA);
   var android = /Android/i.test(UA), ios = /iPhone|iPad|iPod/i.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
   var mobile = android || ios || isApp;
@@ -120,12 +122,12 @@
   function leaving(url) { try { sessionStorage.setItem('ek_acct_wait', String(Date.now())); } catch (e) { } location.href = url; }
   function oauth(p) {
     pkPick = false;
-    if (isApp) {                    // the phone's browser does the sign-in; the code comes back to this app
+    if (isApp || isWin) {           // the phone's (or the computer's) browser does the sign-in; the code comes back to this app
       busy = true; render();
       newHand().then(function (c) { return call('POST', '/v1/auth/' + p + '/start', { mode: mode(), ret: '/me/', hand: c }); }).then(function (j) {
         var ok = p === 'github' ? /^https:\/\/github\.com\/login\/oauth\/authorize\?/ : /^https:\/\/accounts\.google\.com\/o\/oauth2\/v2\/auth\?/;
         if (!ok.test(j.url)) throw Object.assign(new Error('x'), { code: 'default' });
-        busy = false; pasteOpen = false; msg = { kind: 'info', text: mt('handGo') }; render();
+        busy = false; pasteOpen = isWin; msg = { kind: 'info', text: mt(isWin ? 'handGoW' : 'handGo') }; render();
         location.href = j.url;        // the app opens this in the phone's browser
       }).catch(fail);
       return;

@@ -346,6 +346,12 @@ function refresh() {
    pages.js is written at build time from the site's own menu (chrome.NAV), so this list cannot fall behind the
    site: a page added there shows up here on the next build. Nothing is fetched; the list ships with the extension
    and works offline. */
+/* the page's own address in the reader's language, where the site has one (it.l, from build_lang_pages.CORE) */
+function pageAt(it) {
+  const c = { ckb: 'krd', ar: 'ar', en: 'en' }[L];
+  if (!c || !it.l) return it.h;
+  return it.h === '/market/' ? '/market/' + c + '/' : '/' + c + it.h;
+}
 function renderPages() {
   const box = $('#pages'); if (!box) return;
   const data = window.EK_PAGES;
@@ -363,7 +369,7 @@ function renderPages() {
     shown += hits.length;
     html += '<h4>' + esc(c.t[lx] || c.t.en) + '</h4><div class="pgrid">';
     for (const it of hits) {
-      html += '<a href="' + esc(data.site + it.h) + '" target="_blank" rel="noopener">' +
+      html += '<a href="' + esc(data.site + pageAt(it)) + '" target="_blank" rel="noopener">' +
         esc(it.t[lx] || it.t.en) + '</a>';
     }
     html += '</div>';
