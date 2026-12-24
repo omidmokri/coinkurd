@@ -134,6 +134,10 @@ jobs:
       - name: Leave the build caches out of the package
         continue-on-error: true
         run: python scripts/pages_trim.py --hold "$RUNNER_TEMP/held-build"
+      # old price files and old full-size JPEGs that the second host (data.entekhab.net) already has: read from there
+      - name: Leave out the old files that data.entekhab.net serves
+        continue-on-error: true
+        run: python scripts/data_host.py --hold "$RUNNER_TEMP/held-data"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: "." }

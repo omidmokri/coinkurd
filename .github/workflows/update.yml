@@ -655,6 +655,10 @@ jobs:
       - name: Leave the build caches out of the package
         continue-on-error: true
         run: python scripts/pages_trim.py --hold "$RUNNER_TEMP/held-build"
+      # old price files and old full-size JPEGs that the second host (data.entekhab.net) already has: read from there
+      - name: Leave out the old files that data.entekhab.net serves
+        continue-on-error: true
+        run: python scripts/data_host.py --hold "$RUNNER_TEMP/held-data"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: "." }
@@ -664,6 +668,9 @@ jobs:
       - name: Put the build caches back
         if: always()
         run: python scripts/pages_trim.py --restore "$RUNNER_TEMP/held-build"
+      - name: Put the old files back
+        if: always()
+        run: python scripts/data_host.py --restore "$RUNNER_TEMP/held-data"
 
       # GitHub drops most of our scheduled runs: a "every 15 minutes" cron fired about once every
       # three hours, so prices, the friction score, the correlation matrix, the hype half-life, the
