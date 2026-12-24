@@ -29,8 +29,12 @@ adb logcat -d -s EntekhabPasskey | tail -2
 curl -s -X POST -d '{}' http://127.0.0.1:8002/reset >/dev/null; go "$S/me/?s=3"; seen "REPORT .*s=3&" 40
 if grep "REPORT .*s=3&" $L | grep -q '"tile": true'; then say "after: passkey button is in the app"; else say "after: NO passkey button in the app"; bad=1; fi
 # this throwaway app is not in anybody's assetlinks.json, so Android must refuse the passkey itself: that it answers shows the way is open
-adb logcat -c; go "$S/me/?s=4&create=1"; seen "REPORT .*made" 40 || say "passkey request: Android shows its own sheet and waits"
+adb logcat -c; go "$S/me/?s=4&create=1"; seen "REPORT .*s=4&" 40; sleep 12
+say "passkey request: in front is $(adb shell dumpsys activity activities | grep -m1 -o 'topResumedActivity=.*' | cut -c1-160)"
+timeout 30 adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; echo "on the screen:"; adb shell cat /sdcard/u.xml | grep -oE '(text|content-desc)="[^"]+"' | head -15
 adb exec-out screencap -p > /tmp/passkey.png
-adb logcat -d | grep -iE "fido|credential|webauthn|passkey" | cut -c1-260 | tail -25
+if ! grep -q "REPORT .*made" $L; then adb shell input keyevent KEYCODE_BACK; seen "REPORT .*made" 20 || say "passkey request: no answer yet"; fi
+grep -o '"made": "[^"]*", "why": "[^"]*", "ms": [0-9]*' $L | sed 's/^/RESULT passkey request, answer to the page: /'
+adb logcat -d | grep -iE "fido2?\.|assetlinks|rp ?id|CredentialManager[: ]|cr_.*(webauth|cred)" | grep -v PrefCtrl | cut -c1-260 | tail -25
 echo "--- account service log"; cat $L
 exit $bad
