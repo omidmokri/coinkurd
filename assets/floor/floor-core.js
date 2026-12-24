@@ -7,7 +7,10 @@
      kind 30023 (NIP-23, replaceable)       les a lesson
      kind 8765  (stays as written)          rv  what changed in a playbook   pl  a plan   ch  a change to a plan   cx  a plan called off
                                             q   a question   an  an answer   cm  a comment   ses a live session   up  one update of a session
+                                            fp  one part of a file, base64, found by the file's own SHA-256 (tag x) and never read as a post
      kind 7     like, helpful               kind 5  a request to delete      kind 1059  a private message (NIP-17, chat/core.js)
+   A question, an answer, a comment, a line of a room and a lesson may carry one file: {n name, t type, s bytes, h SHA-256, p parts}. What is
+   in it is checked by shield.js before it goes out and again before it opens at a reader; this file only sees that the parts fit together.
    The content is JSON with v:1 and only the fields named in CLEAN below. Whatever else an event holds is dropped on reading, and never
    written: there is no field for money, size, balance, account, address, mail or a list of trades, so none can go out by mistake.
 
@@ -25,9 +28,9 @@
   var F = {}, MIN = 6e4, DAY = 864e5, HEX = /^[0-9a-f]{64}$/, DID = /^[a-z0-9]{6,24}$/;
   F.K = { set: 30078, log: 8765, art: 30023, like: 7, del: 5 };
   F.TYPES = { pb: 30078, ev: 30078, rt: 30078, md: 30078, les: 30023, rv: 8765, pl: 8765, ch: 8765, cx: 8765, q: 8765, an: 8765, cm: 8765, ses: 8765, up: 8765 };
-  F.MAX = 60000; F.PIC = 32000; F.EDGE = [-1.5, -0.5, 0, 0.5, 1, 2, 3, 5]; F.EV_MIN = 8; F.EV_SHOW = 3; F.SOON = 300; F.LATE = 120;
+  F.MAX = 60000; F.PIC = 32000; F.PART = 30000; F.PARTS = 14; F.EDGE = [-1.5, -0.5, 0, 0.5, 1, 2, 3, 5]; F.EV_MIN = 8; F.EV_SHOW = 3; F.SOON = 300; F.LATE = 120;
   /* the most of one kind that one key can put on the page in a day; what is beyond that is counted and left out */
-  F.CAP = { md: 100, pb: 40, ev: 60, rt: 60, les: 20, rv: 60, pl: 20, ch: 60, cx: 20, q: 20, an: 40, cm: 60, ses: 12, up: 600, like: 200, del: 60 };
+  F.CAP = { md: 600, pb: 40, ev: 60, rt: 60, les: 20, rv: 60, pl: 20, ch: 60, cx: 20, q: 20, an: 40, cm: 60, ses: 12, up: 600, like: 200, del: 60 };
 
   /* ---------------------------------------------------------------- small checks */
   function n0(v, lo, hi) { return typeof v === 'number' && isFinite(v) && v >= lo && v <= hi; }
@@ -105,6 +108,13 @@
   var HIDE = /^([0-9a-f]{64}|(30078|30023):[0-9a-f]{64}:ekf-[a-z]{2,3}:[a-z0-9]{6,24})$/;
   function list(a, re) { return (Array.isArray(a) ? a : []).filter(function (x, i, A) { return typeof x === 'string' && re.test(x) && A.indexOf(x) === i; }).slice(-300); }
   var PICT = /^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+/]{40,}={0,2}$/;
+  /* a file as a post names it; the ending decides the type, so a name cannot say one thing and the type another */
+  var FT = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', gif: 'image/gif', pdf: 'application/pdf', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation', txt: 'text/plain', md: 'text/plain', pine: 'text/plain', csv: 'text/csv', json: 'application/json' };
+  F.file = function (o) {
+    if (!o || typeof o !== 'object') return null; var n = line(o.n, 60), m = /^[^\\/:*?"<>|.]{1,50}\.([a-z]{2,5})$/.exec(n), t = m && Object.prototype.hasOwnProperty.call(FT, m[1]) ? FT[m[1]] : ''; if (!t || o.t !== t || !HEX.test(o.h) || !n0(o.s, 1, F.PART * F.PARTS) || (o.s | 0) !== o.s || o.p !== Math.ceil(o.s / F.PART)) return null;
+    return { n: n, t: t, s: o.s, h: o.h, p: o.p };
+  };
+  function filed(c, o) { var f = F.file(o.f); if (f) c.f = f; return c; }
   var FLD = ['n', 'd', 'c', 'r', 'im'];
   var CLEAN = {
     pb: function (o) {
@@ -119,13 +129,13 @@
     pl: planOf,
     ch: function (o) { var v = levels(o); if (!v) return null; var y = txt(o.y, 300); if (y) v.y = y; return v; },
     cx: function (o) { var y = txt(o.y, 300); return y ? { y: y } : {}; },
-    q: function (o) { var x = txt(o.x, 1000); return x ? { x: x } : null; }, an: function (o) { var x = txt(o.x, 2000); return x ? { x: x } : null; }, cm: function (o) { var x = txt(o.x, 1000); return x ? { x: x } : null; },
+    q: function (o) { var x = txt(o.x, 1000); return x ? filed({ x: x }, o) : null; }, an: function (o) { var x = txt(o.x, 2000); return x ? filed({ x: x }, o) : null; }, cm: function (o) { var x = txt(o.x, 1000); return x ? filed({ x: x }, o) : null; },
     ses: function (o) { var p = planOf(o); if (!p) return null; delete p.why; p.ti = line(o.ti, 80); return p; },
     up: function (o) {
       var c = { k: o.k, i: n0(o.i, 1, 1e5) ? Math.round(o.i) : 1, tg: tags(o.tg) }, x = txt(o.x, 600); if (x) c.x = x;
       if (o.k === 'f') { if ((o.d !== 1 && o.d !== -1) || !n0(o.p, 1e-15, 1e15) || !n0(o.w, 0.01, 1000)) return null; c.d = o.d; c.p = r6(o.p); c.w = r3(o.w); return c; }
       if (o.k === 'r') { var v = levels(o); if (!v) return null; c.e = v.e; c.sl = v.sl; if (v.lad) c.lad = v.lad; else if (v.tp) c.tp = v.tp; return c; }
-      return o.k === 'z' || (o.k === 't' && x) ? c : null;
+      return o.k === 'z' ? c : o.k === 't' && x ? filed(c, o) : null;
     }
   };
 
@@ -139,7 +149,7 @@
     if (o.e) { if (!HEX.test(o.e)) throw new Error('e'); t.push(['e', o.e, '', 'root']); } if (o.pv) { if (!HEX.test(o.pv)) throw new Error('pv'); t.push(['e', o.pv, '', 'reply']); }
     (o.p || []).filter(function (x, i, A) { return HEX.test(x) && A.indexOf(x) === i; }).slice(0, 4).forEach(function (x) { t.push(['p', x]); });
     t.push(['t', 'ekfloor'], ['t', 'ekf-' + type], ['n', who]);
-    if (type === 'les') { if (c.ti) t.push(['title', c.ti]); if (c.su) t.push(['summary', c.su]); c.tg.forEach(function (x) { t.push(['t', x]); }); if (o.first) t.push(['published_at', String(o.first)]); return { type: type, kind: kind, tags: t, content: c.x }; }
+    if (type === 'les') { if (c.ti) t.push(['title', c.ti]); if (c.su) t.push(['summary', c.su]); c.tg.forEach(function (x) { t.push(['t', x]); }); if (c.f) t.push(['file', c.f.n, c.f.t, String(c.f.s), c.f.h, String(c.f.p)]); if (o.first) t.push(['published_at', String(o.first)]); return { type: type, kind: kind, tags: t, content: c.x }; }
     t.push(['alt', 'entekhab.net shared record: ' + type]); return { type: type, kind: kind, tags: t, content: JSON.stringify(Object.assign({ v: 1 }, c)) };
   };
   F.like = function (r, name) { return { type: 'like', kind: 7, tags: [['e', r.id], ['p', r.pub], ['k', String(r.kind)], ['t', 'ekfloor'], ['n', F.name(name) || 'anon']], content: '+' }; };
@@ -167,7 +177,7 @@
   F.root = function (r) { return r.c.o ? F.addr('pb', r.c.o.p, r.c.o.d) : r.a; };
 
   /* ---------------------------------------------------------------- lessons: long text, plain. "## " starts a section, "- " a list line */
-  F.lesson = function (o) { var ti = line(o.ti, 120), x = txt(o.x, 40000); if (!ti || x.length < 2) return null; return { ti: ti, su: line(o.su, 300), x: x, tg: tags(o.tg) }; };
+  F.lesson = function (o) { var ti = line(o.ti, 120), x = txt(o.x, 40000); if (!ti || x.length < 2) return null; return filed({ ti: ti, su: line(o.su, 300), x: x, tg: tags(o.tg) }, o); };
   F.sections = function (x) {
     var S = [], c = { h: '', b: [] }, li = null; S.push(c); String(x).split('\n').forEach(function (l) {
       var m = /^#{1,4}\s+(.{1,160})$/.exec(l); if (m) { c = { h: m[1].trim(), b: [] }; S.push(c); li = null; return; } m = /^\s*[-*•]\s+(.+)$/.exec(l); if (m) { if (!li) { li = { l: [] }; c.b.push(li); } li.l.push(m[1]); return; }
@@ -194,17 +204,29 @@
   /* does a text hold one of the words the site does not carry (invitations, sale of signals)? */
   F.barred = function (s, W) { s = F.plain(s); return lines(W, 60, 40).some(function (w) { return s.indexOf(F.plain(w)) >= 0; }); };
   /* every text a draft would carry, for the check above */
-  F.words = function (d) { var out = []; (function go(v) { if (typeof v === 'string') { if (!/^data:image\//.test(v)) out.push(v); } else if (v && typeof v === 'object') Object.keys(v).forEach(function (k) { if (k !== 'p' || typeof v[k] !== 'string' || !HEX.test(v[k])) go(v[k]); }); })(d.type === 'les' ? { x: d.content, t: d.tags.filter(function (t) { return t[0] === 'title' || t[0] === 'summary'; }).map(function (t) { return t[1]; }) } : d.content && d.content[0] === '{' ? JSON.parse(d.content) : d.content); return out.join('\n'); };
+  F.words = function (d) { var out = []; (function go(v) { if (typeof v === 'string') { if (!/^data:image\//.test(v)) out.push(v); } else if (v && typeof v === 'object') { if (F.file(v)) return out.push(v.n); Object.keys(v).forEach(function (k) { if (k !== 'p' || typeof v[k] !== 'string' || !HEX.test(v[k])) go(v[k]); }); } })(d.type === 'les' ? { x: d.content, t: d.tags.filter(function (t) { return t[0] === 'title' || t[0] === 'summary' || t[0] === 'file'; }).map(function (t) { return t[1]; }) } : d.content && d.content[0] === '{' ? JSON.parse(d.content) : d.content); return out.join('\n'); };
 
   /* ---------------------------------------------------------------- a little work before a post goes out (NIP-13): costs a person a blink and a spammer hours */
   F.bits = function (id) { var n = 0; for (var i = 0; i < id.length; i++) { var v = parseInt(id[i], 16); if (!v) { n += 4; continue; } return n + (v >= 8 ? 0 : v >= 4 ? 1 : v >= 2 ? 2 : 3); } return n; };
-  F.need = function (ev) { return ev.kind === 5 || ev.kind === 0 ? 0 : ev.content.length > 4000 ? 8 : 12; };
+  /* the parts of a file cost no work: nobody is shown one, it is only asked for by its hash and its writer once a post (which did cost work) names it */
+  function sort1(ev) { for (var i = 0; i < ev.tags.length; i++) if (ev.tags[i][0] === 't' && /^ekf-[a-z]+$/.test(ev.tags[i][1])) return ev.tags[i][1]; return ''; }
+  F.need = function (ev) { return ev.kind === 5 || ev.kind === 0 || (ev.kind === F.K.log && sort1(ev) === 'ekf-fp') ? 0 : ev.content.length > 4000 ? 8 : 12; };
   F.worked = function (ev) { var n = F.need(ev), t = ev.tags.filter(function (x) { return x[0] === 'nonce'; })[0]; return !n || !!(t && +t[2] >= n && F.bits(ev.id) >= n); };
   /* C: window.EKCN. → the signed event, by callback; works in short turns so the page stays alive */
   F.seal = function (C, d, sk, at, done, wait) {
     var need = F.need(d), pub = C.pubOf(sk), e = { pubkey: pub, created_at: at, kind: d.kind, tags: d.tags.concat(need ? [['nonce', '0', String(need)]] : []), content: d.content }, i = 0, last = e.tags[e.tags.length - 1]; if (!need) return done(C.sign(e, sk));
     (function turn() { for (var k = 0; k < 400; k++) { last[1] = String(i++); if (F.bits(C.eventId(e)) >= need) return done(C.sign(e, sk)); } (wait || setTimeout)(turn, 0); })();
   };
+
+  /* ---------------------------------------------------------------- files: in parts small enough for every relay */
+  function b64(u) { var s = ''; for (var i = 0; i < u.length; i += 8190) s += String.fromCharCode.apply(null, u.subarray(i, i + 8190)); return btoa(s); }
+  F.cut = function (f, bytes, name) { var o = []; for (var i = 0; i < f.p; i++) o.push({ type: 'fp', kind: F.K.log, tags: [['x', f.h], ['i', String(i)], ['t', 'ekfloor'], ['t', 'ekf-fp'], ['n', F.name(name) || 'anon']], content: b64(bytes.subarray(i * F.PART, (i + 1) * F.PART)) }); return o; };
+  /* a part that arrived → [its place, its bytes], or null when it is not a part of this file by this writer */
+  F.part = function (ev, f, pub) {
+    if (!ev || ev.kind !== F.K.log || ev.pubkey !== pub || typeof ev.content !== 'string' || ev.content.length > F.PART * 4 / 3 + 4) return null; var T = {}; ev.tags.forEach(function (t) { if (T[t[0]] == null) T[t[0]] = t[1]; }); var i = /^\d{1,2}$/.test(T.i || '') ? +T.i : -1; if (T.x !== f.h || i < 0 || i >= f.p || !/^[A-Za-z0-9+/]+={0,2}$/.test(ev.content)) return null;
+    try { var s = atob(ev.content), u = new Uint8Array(s.length); for (var k = 0; k < s.length; k++) u[k] = s.charCodeAt(k); return u.length === (i < f.p - 1 ? F.PART : f.s - F.PART * (f.p - 1)) ? [i, u] : null; } catch (x) { return null; }
+  };
+  F.join = function (P, f) { var u = new Uint8Array(f.s); for (var i = 0; i < f.p; i++) { if (!P[i]) return null; u.set(P[i], i * F.PART); } return u; };
 
   /* ---------------------------------------------------------------- reading: a checked event (signature already verified) → a clean record, or null */
   F.read = function (ev) {
@@ -216,7 +238,7 @@
     if (!Object.prototype.hasOwnProperty.call(F.TYPES, type) || F.TYPES[type] !== ev.kind) return null; r.type = type;
     if (ev.kind >= 30000) { var m = /^ekf-([a-z]+):([a-z0-9]{6,24})$/.exec(T.d || ''); if (!m || m[1] !== r.type) return null; r.did = m[2]; r.a = F.addr(r.type, r.pub, r.did); }
     if (T.a) { var a = F.unaddr(T.a); if (a && a.type === 'pb') r.ref = T.a; } for (i = 0; i < e.length; i++) { if (e[i][3] === 'reply') r.pv = e[i][1]; else if (!r.e) r.e = e[i][1]; }
-    if (r.type === 'les') { r.c = F.lesson({ ti: T.title, su: T.summary, x: ev.content, tg: ev.tags.filter(function (t) { return t[0] === 't' && !/^ekf/.test(t[1]); }).map(function (t) { return t[1]; }) }); if (!r.c) return ev.content === '' ? Object.assign(r, { c: { x: '', gone: 1 } }) : null; r.first = Math.min(r.at, n0(+T.published_at, 1.7e9, 4e9) ? +T.published_at : r.at); return r; }
+    if (r.type === 'les') { r.c = F.lesson({ ti: T.title, su: T.summary, x: ev.content, tg: ev.tags.filter(function (t) { return t[0] === 't' && !/^ekf/.test(t[1]); }).map(function (t) { return t[1]; }), f: ev.tags.filter(function (t) { return t[0] === 'file'; }).map(function (t) { return { n: t[1], t: t[2], s: +t[3], h: t[4], p: +t[5] }; })[0] }); if (!r.c) return ev.content === '' ? Object.assign(r, { c: { x: '', gone: 1 } }) : null; r.first = Math.min(r.at, n0(+T.published_at, 1.7e9, 4e9) ? +T.published_at : r.at); return r; }
     var o; try { o = JSON.parse(ev.content); } catch (x) { return null; } if (!o || typeof o !== 'object' || o.v !== 1) return null; r.c = CLEAN[r.type](o); if (!r.c) return null;
     if (r.type === 'pb' && r.c.o) { if (r.ref !== F.addr('pb', r.c.o.p, r.c.o.d) || r.ref === r.a) return null; } if (/^(ev|rt|rv|q|an|pl|ses)$/.test(r.type) && !r.ref) return null; if (/^(an|cm|ch|cx|ses|up)$/.test(r.type) && !r.e) return null;
     if (r.type === 'rv' && F.unaddr(r.ref).pub !== r.pub) return null; if (r.type === 'pl' || r.type === 'ses') { if (F.unaddr(r.ref).pub !== r.pub) r.other = 1; } return r;
@@ -246,6 +268,8 @@
     }
     S.hidden = hidden;
     S.ver = function () { return ver; }; S.get = function (x) { var r = S.by[x] || S.adr[x] || null; return r && hidden(r) ? null : r; };
+    /* what an admin has hidden, for the admin's own list: the record as it is, hidden or not */
+    S.raw = function (x) { return S.by[x] || S.adr[x] || null; };
     /* taken back by its writer? */
     S.gone = function (r) { return !!((gone[r.id + r.pub] || 0) >= r.at || (r.a && (goneA[r.a] || 0) >= r.at) || (r.c && (r.c.x === 1 || r.c.gone))); };
     S.kids = function (key, type) { return (kids[key + '|' + type] || []).filter(function (r) { return (r.type === 'pl' || !S.gone(r)) && !hidden(r); }).sort(cmp); };

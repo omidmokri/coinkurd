@@ -20,7 +20,7 @@ import chrome  # noqa: E402
 from reality_common import L  # noqa: E402
 
 e = BP.e
-VER = "3"
+VER = "4"
 T = {
     "title": L("فضای مشترک: پلی‌بوک، پلن و اجرای زنده", "فەزای هاوبەش: پلەیبووک، پلان و جێبەجێکردنی زیندوو", "The shared space: playbooks, plans and live execution"),
     "desc": L("پلی‌بوک، پلن و معاملهٔ زنده‌ات را با نامی که در سایت داری ثبت کن و ثبت‌های دیگران را ببین. همه چیز به R است؛ مبلغ، موجودی و حجم هیچ‌وقت منتشر نمی‌شود.",
@@ -45,7 +45,7 @@ def page(root, relays=""):
                 f"<h1>{e(T['title'][lg])}</h1><p class='rc-lead'>{e(T['desc'][lg])}</p><p class='note fl-pub'><b>{e(T['pub'][lg])}</b></p><p class='note'>{e(T['note'][lg])} {e(T['rule'][lg])}</p>"
                 f"<noscript><p class='note'>{e(T['nojs'][lg])}</p></noscript>")
 
-    files = ("chat/noble", "chat/core", "journal/core", "journal/candles", "journal/arc-core", "floor/floor-core", "floor/floor")
+    files = ("chat/noble", "chat/core", "journal/core", "journal/candles", "journal/arc-core", "floor/floor-core", "floor/shield", "floor/floor")
     js = "".join(f"<script src='/assets/{f}.js?v={VER}' defer></script>" for f in files)
     body = BR.tri(intro) + f"<div id='fl' class='fl' data-relays='{e(relays)}'><p class='mut'>…</p></div><script>{BR.LANG_JS}</script>" + js
     css = "".join(f"<link rel='stylesheet' href='/assets/{f}.css?v={VER}'>" for f in ("journal/journal", "floor/floor"))

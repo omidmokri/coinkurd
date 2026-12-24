@@ -8,6 +8,8 @@
    POST /guard/hashes {h:[{s,k}]}   the Entekhab Android app's phone guard: SHA-256 fingerprints of installed apps and
                                     files (never the files): MalwareBazaar's public list and VirusTotal, cached, within
                                     VirusTotal's free limits. Any origin (the app sends none).
+   POST /guard/seen  {h:[sha256]}  has this server itself scanned that very file lately? ok | bad, for the files under public posts of
+                                    /floor/ (v7). Only the fingerprint and the answer stay, in memory, for 30 days; no name, no sender, no file.
    GET  /guard/health
    GET  /guard/prefix, /guard/hit?p=xxxxxxxx   list data for the browser extension's guard (4-byte hash prefixes only)
    Nothing a visitor sends is written to disk or kept after the answer. Lists are public and free; they refresh every
@@ -284,6 +286,14 @@ function clamScan(buf) {
     });
   });
 }
+/* v7: what the scan of a file said, by its fingerprint alone */
+const SEEN = new Map(), SEEN_TTL = 30 * 864e5;
+function remember(h, v) { SEEN.delete(h); SEEN.set(h, { v, at: Date.now() }); if (SEEN.size > 50000) SEEN.delete(SEEN.keys().next().value); }
+function checkSeen(b) {
+  const list = Array.isArray(b && b.h) ? b.h.slice(0, 20) : null; if (!list) return [400, { error: 'h' }]; const r = {};
+  for (const x of list) { const s = String(x || '').toLowerCase(); if (!/^[0-9a-f]{64}$/.test(s)) continue; if (MB.has(s)) { r[s] = 'bad'; continue; } const c = SEEN.get(s); if (c && Date.now() - c.at < SEEN_TTL) r[s] = c.v; }
+  return [200, { r }];
+}
 const RISKY = /\.(exe|scr|com|pif|bat|cmd|msi|msix|appx|apk|xapk|dll|js|jse|vbs|vbe|wsf|wsh|hta|ps1|lnk|jar|iso|img|reg|cpl|apkm)$/i;
 async function checkFile(buf, name) {
   const R = { size: buf.length, sha256: crypto.createHash('sha256').update(buf).digest('hex'), items: [] }, add = (k, lv, v) => R.items.push({ k, lv, v }); let score = 0;
@@ -302,6 +312,7 @@ async function checkFile(buf, name) {
   if (head.startsWith('MZ') && !/\.(exe|dll|scr|com|msi|sys)$/i.test(name)) { score += 30; add('hidden', 'r', 'exe'); }
   if (head === 'PK\u0003\u0004' && buf.includes(Buffer.from('vbaProject.bin'))) { score += 25; add('macro', 'a', ''); }
   R.score = Math.min(100, score); R.level = R.score >= 60 ? 'bad' : R.score >= 30 ? 'warn' : 'ok';
+  if (R.level === 'bad') remember(R.sha256, 'bad'); else if (cv.ok && R.level === 'ok') remember(R.sha256, 'ok');   /* no antivirus, no word */
   return [200, R];
 }
 
@@ -343,15 +354,15 @@ async function vtStep() {
 }
 
 /* ---------- server ---------- */
-const LIM = { url: [60, 4000], addr: [60, 4000], text: [20, 1500], file: [10, 600], hashes: [120, 40000] };
+const LIM = { url: [60, 4000], addr: [60, 4000], text: [20, 1500], file: [30, 1500], hashes: [120, 40000], seen: [240, 60000] };
 const hits = new Map(), dayN = {}; let day = '';
 function cors(o) { return { 'access-control-allow-origin': o, 'access-control-allow-methods': 'GET, POST, OPTIONS', 'access-control-allow-headers': 'content-type, x-name', 'access-control-max-age': '86400', vary: 'Origin', 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' }; }
 export function handle(req, res) {
   const origin = String(req.headers.origin || ''), o = ORIGINS.includes(origin) ? origin : ORIGINS[0];
   const send = (code, body) => { if (res.headersSent) return; res.writeHead(code, cors(o)); res.end(JSON.stringify(body)); };
-  const path = (req.url || '').split('?')[0], kind = (/^\/guard\/(url|addr|text|file|hashes)$/.exec(path) || [])[1];
+  const path = (req.url || '').split('?')[0], kind = (/^\/guard\/(url|addr|text|file|hashes|seen)$/.exec(path) || [])[1];
   if (req.method === 'OPTIONS') { res.writeHead(204, cors(o)); return res.end(); }
-  if (path === '/guard/health' && req.method === 'GET') return send(200, { ok: true, v: 6, lists: L.n, mb: MB.size, hq: HQ.length, vtToday: vtN, src: L.src || {}, srcErr: SRCERR, listsAt: L.at ? new Date(L.at).toISOString() : null, ai: !!GEMINI, aiErr: AIERR || null, vt: !!VT });
+  if (path === '/guard/health' && req.method === 'GET') return send(200, { ok: true, v: 7, lists: L.n, mb: MB.size, hq: HQ.length, vtToday: vtN, src: L.src || {}, srcErr: SRCERR, listsAt: L.at ? new Date(L.at).toISOString() : null, ai: !!GEMINI, aiErr: AIERR || null, vt: !!VT });
   if (req.method === 'GET' && (path === '/guard/prefix' || path === '/guard/hit')) {   /* public list data for the extension: any origin */
     const pub = (code, body, age) => { res.writeHead(code, { 'access-control-allow-origin': '*', 'content-type': 'application/json', 'cache-control': `public, max-age=${age}`, 'x-content-type-options': 'nosniff' }); res.end(JSON.stringify(body)); };
     if (!L.pre) return pub(503, { error: 'lists not ready' }, 60);
@@ -376,12 +387,12 @@ export function handle(req, res) {
       let out;
       if (kind === 'file') { if (!buf.length) return send(400, { error: 'empty' }); out = await checkFile(buf, decodeURIComponent(String(req.headers['x-name'] || ''))); }
       else { let b; try { b = JSON.parse(buf.toString('utf8')); if (!b || typeof b !== 'object') throw 0; } catch { return send(400, { error: 'bad body' }); }
-        out = kind === 'url' ? await checkUrl(b.u) : kind === 'addr' ? await checkAddr(b.a) : kind === 'hashes' ? checkHashes(b) : await checkText(b); }
+        out = kind === 'url' ? await checkUrl(b.u) : kind === 'addr' ? await checkAddr(b.a) : kind === 'hashes' ? checkHashes(b) : kind === 'seen' ? checkSeen(b) : await checkText(b); }
       send(out[0], out[1]);
     } catch (e) { console.error(kind, String(e && e.message || e).slice(0, 200)); send(503, { error: 'check' }); }
   });
 }
-export const _t = { checkUrl, checkAddr, checkText, checkFile, regDomain, lev, L, loadLists, RULES, checkHashes, vtStep, HC, HQ, setMB: x => { MB = x; } };
+export const _t = { checkUrl, checkAddr, checkText, checkFile, regDomain, lev, L, loadLists, RULES, checkHashes, checkSeen, SEEN, vtStep, HC, HQ, setMB: x => { MB = x; } };
 
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop())) {
   const srv = http.createServer(handle);

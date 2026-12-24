@@ -288,6 +288,10 @@ The site's strategy (agreed with the owner, 2026-11-07):
   `tests/test_floor_page.mjs`. One visitor = one name on the whole site (`ek_chat_nick`: /me/, the chat, /floor/); who one is on the floor
   (`ek_floor_ids`, `_me`, `_mine`, `_fol`, `_block`, `_desk`) goes with the optional account, everything ending in `_cache` never leaves the device.
   «My space» shows all trading parts in one card (`renderDesk` in `me/mine.js`, `tests/test_me_desk.mjs`).
+  Files and links there go through `assets/floor/shield.js` (`tests/test_shield.js`), which asks the /safety/ checker (`server/guard`) and nobody else:
+  a file is clean only when the antivirus itself said so, is checked before it goes out and again at the reader before it opens, and travels in parts
+  over the relays; links outside `G.KNOWN` carry the checker's mark. Private messages are never sent to it. Do not loosen any of this. `server/guard`
+  v7 adds `/guard/seen` (`tests/test_guard_seen.mjs`): the site works without it, with it readers see our own server's word before they open a file.
 
 ## Backlog (top = next)
 - **The Observatory, next stages** (owner's request 2026-11-13: "everything Glassnode, CoinGlass and CryptoQuant
@@ -352,6 +356,14 @@ The site's strategy (agreed with the owner, 2026-11-07):
     repository's Branches page. Harmless meanwhile (it points at a commit already on main). Do not retry.
 
 ## Log (newest first)
+### 2026-12-24 · Shared space: removal by an admin, files checked for viruses, unknown links with a risk mark (owner's request in chat, not by the loop)
+- An admin named in `data/floor/site.json` has «حذف برای همه» under every post, with shutting the writer out as a choice, a list of what was removed
+  and a way back for each. The words say that a copy stays on the public relays, which only the writer can erase. Members can delete their own
+  question, answer or comment.
+- One photo or file up to 400 KB with a lesson, question, answer, comment or room line: programs, scripts, web pages and archives are refused; the
+  rest is scanned by ClamAV on the owner's server before publishing and again before it opens. No answer from the scanner is never "clean".
+- Links to sites that are not well known carry the scam mark (0 to 100) of the /safety/ checker; high-risk ones cannot be published or opened from here.
+- The journal, note pad, strategy lab and shared space no longer turn into their light copy by themselves on a slow line (`APPS` in `build_lite.py`).
 ### 2026-12-24 · The shared space is open, one name with «My space», every trading part in one card (owner's request in chat, not by the loop)
 - `/floor/`: published playbooks, plans, live rooms, questions, lessons; all in R, never an amount, balance or size; the exact text is shown before it
   goes out, and the page itself says that what is published is public and cannot be fully taken back. Invitations to channels, advertising and
