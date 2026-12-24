@@ -12,7 +12,7 @@ import { createRequire } from 'node:module';
 import { createPrivateKey, sign } from 'node:crypto';
 import { readFileSync, existsSync, writeFileSync, appendFileSync, renameSync } from 'node:fs';
 import path from 'node:path';
-import { report, checked } from './report.mjs';
+import { report, checked, agree } from './report.mjs';
 const APP = process.env.APP_DIR || '/app';
 const { chromium } = createRequire(APP + '/')('playwright-core');
 const MK = await import(APP + '/markets.mjs');
@@ -27,7 +27,7 @@ const SYMS = list(process.env.SYMS, 'BTC,ETH,SOL');
 const MAIN = list(process.env.MAIN_IDS, 'kurdistani-mokri,kurdistan-omid-d-mokri,kurdistan-eagle-v2,kurdistan-eagle-pro,kurdistan-eagle-pro-md3po,kurdistan-roj,kurdistan-roj-rsi');
 // timeframe: candles tested, and how many candles lie between two cuts
 const SPAN = JSON.parse(process.env.SPAN || '{"4h":[2000,100],"1h":[2000,100],"1d":[1000,100]}');
-const PROBES = +process.env.PROBES || 8, WINDOW = 1001;
+const PROBES = +process.env.PROBES || 8, WINDOW = 1000;   // 1000 candles, the open one among them, as the live runner gives
 const ID_RE = /^[a-z0-9][a-z0-9_-]{0,79}$/i, HOUR = 3600;
 const secOf = tf => MK.TFX[tf];
 const log = (...a) => console.log(new Date().toISOString().slice(0, 19).replace('T', ' '), ...a);
@@ -74,8 +74,8 @@ function others() {
 const nums = k => [+k[1], +k[2], +k[3], +k[4], +k[5]];
 async function getJ(u) {
   for (let i = 0; ; i++) {
-    try { const r = await fetch(u, { signal: AbortSignal.timeout(20000) }); if (r.status === 429 || r.status === 418) await sleep(60e3); if (!r.ok) throw new Error('http ' + r.status); return await r.json(); }
-    catch (e) { if (i >= 4) throw e; await sleep(1500 * (i + 1)); }
+    try { const r = await fetch(u, { signal: AbortSignal.timeout(20000) }); if (r.status === 429 || r.status === 418) await sleep(60e3); if (!r.ok) throw Object.assign(new Error('http ' + r.status), { no: r.status === 400 }); return await r.json(); }
+    catch (e) { if (i >= 4 || e.no) throw e; await sleep(1500 * (i + 1)); }
   }
 }
 const BN = process.env.BN_URL || 'https://data-api.binance.vision', NAT = new Set(['1m', '3m', '5m', '15m', '30m', '1h', '2h', '4h', '6h', '8h', '12h', '1d', '3d', '1w', '1M']);
@@ -96,34 +96,36 @@ const closeOf = (t, tf) => { if (tf !== '1M') return t + secOf(tf); const d = ne
 const oldest = Math.min(...TFL.map(tf => plan.end[tf] - (SP[tf][0] + WINDOW + 5) * secOf(tf)));
 const newest = Math.max(...TFL.map(tf => plan.end[tf])) + HOUR;
 const hours = pair => cached('h|' + pair, () => klines(pair, '1h', oldest, newest));
-const chart = (s, tf) => cached('c|' + s + tf, () => klines(MK.kindOf(s).base + 'USDT', tf, plan.end[tf] - (SP[tf][0] + WINDOW + 5) * secOf(tf), plan.end[tf]));
+const chart = (s, tf) => cached('c|' + s + tf, () => klines(MK.kindOf(s).base + 'USDT', tf, plan.end[tf] - (SP[tf][0] + WINDOW + 5) * secOf(tf), newest));
 const lower = (rows, t) => { let a = 0, b = rows.length; while (a < b) { const m = (a + b) >> 1; if (rows[m][0] < t) a = m + 1; else b = m; } return a; };
 // what a chart showed at the moment `cut`: closed bars, the bigger bar still being made (from its hours so far), and the
-// bar that has just opened, which holds only its opening price
+// bar that has just opened, which holds only its opening price. In the runner's own form, as markets.mjs marketRows gives
+// it: [open time in milliseconds, open, high, low, close, volume, close time in milliseconds]
 export async function rowsAt(s, tf, cut) {
   const k = MK.kindOf(s), sec = tf === '1M' ? 2592000 : secOf(tf);
   if (!k || !sec) return null;
-  if (k.kind !== 'usdt' || !NAT.has(tf)) {                          // other markets: the live source's own rows, cut
-    const all = await cached('m|' + s + tf, async () => (await MK.marketRows(s, tf, Math.floor(Date.now() / 1000), [])) || []);
-    return all.filter(r => closeOf(r[0], tf) <= cut);
+  const pair = k.kind === 'usdt' ? k.base + 'USDT' : k.kind === 'pair' ? k.pair : '';
+  if (pair && NAT.has(tf)) {
+    try { const r = await coinAt(k.kind === 'usdt' ? s : '', pair, tf, sec, cut); if (r.length) return r.map(x => [x[0] * 1000, x[1], x[2], x[3], x[4], x[5], closeOf(x[0], tf) * 1000]); }
+    catch (e) { if (!e.no) throw e; }                              // no such pair on Binance: the live source below may have it
   }
-  const pair = k.base + 'USDT';
-  let rows;
-  if (SP[tf] && plan.syms.includes(s)) rows = await chart(s, tf);
-  const from = cut - (WINDOW + 2) * sec;
-  if (!rows || !rows.length || (rows[0][0] > from && plan.end[tf] < cut)) rows = null;
-  if (rows && rows[0][0] > from && rows[0][0] - from > 5 * sec) { const full = await cached('f|' + pair + tf, () => klines(pair, tf, 1483228800, rows[0][0])); if (full.length) rows = full.concat(rows); }
-  if (!rows) rows = await cachedCut('w|' + pair + tf + cut, () => klines(pair, tf, from, cut));
+  const all = await cached('m|' + s + tf, async () => { const now = Math.floor(Date.now() / 1000);
+    return (await (MK.tfOk(k, tf) ? MK.marketRows(s, tf, now, []) : sec < 86400 && MK.tfOk(k, '1d') && MK.spreadRows ? MK.spreadRows(s, tf, now, []) : null)) || []; });
+  return all.filter(r => r[6] <= cut * 1000);                       // other markets: the live source's own rows, closed by then
+}
+async function coinAt(s, pair, tf, sec, cut) {
+  let rows = SP[tf] && plan.syms.includes(s) ? await chart(s, tf) : null;
+  if (!rows) rows = await cachedCut('w|' + pair + tf + cut, () => klines(pair, tf, cut - (WINDOW + 2) * sec, cut));
   const out = rows.slice(0, lower(rows, cut)).slice(-WINDOW);
   if (!out.length) return out;
-  const H = await hours(pair), last = out[out.length - 1];
-  if (closeOf(last[0], tf) > cut && sec > HOUR) {                          // still being made at that moment
-    const part = H.slice(lower(H, last[0]), lower(H, cut)); out.pop();
-    if (part.length) out.push([last[0], part[0][1], Math.max(...part.map(r => r[2])), Math.min(...part.map(r => r[3])), part[part.length - 1][4], part.reduce((a, r) => a + r[5], 0)]);
-  } else {
-    const i = lower(H, cut), o = H[i] && H[i][0] === cut ? H[i][1] : last[4];
-    out.push([cut, o, o, o, o, last[5] * 0.02]);
-  }
+  const H = await hours(pair), last = out[out.length - 1], made = t => {      // a bar from its hours so far, up to the moment
+    const part = H.slice(lower(H, t), lower(H, cut));
+    return part.length ? [t, part[0][1], Math.max(...part.map(r => r[2])), Math.min(...part.map(r => r[3])), part[part.length - 1][4], part.reduce((a, r) => a + r[5], 0)] : null;
+  };
+  const next = closeOf(last[0], tf);
+  if (next > cut) { if (sec > HOUR) { const m = made(last[0]); out.pop(); if (m) out.push(m); } }                     // still being made at that moment
+  else if (next === cut) { const i = lower(H, cut), o = H[i] && H[i][0] === cut ? H[i][1] : last[4]; out.push([cut, o, o, o, o, last[5] * 0.02]); }
+  else if (sec > HOUR) { const m = made(next); if (m) out.push(m); }
   return out.slice(-WINDOW);
 }
 
@@ -162,10 +164,13 @@ function patchRunner(js) {
     const j = slot.job, u = j && j.unit;
     if (u && u.bt) {
       const rec = m && m.rec, s = rec && Array.isArray(rec.s) ? rec.s.filter(q => Array.isArray(q) && Number.isInteger(q[0]) && 'bse'.includes(q[1])).map(q => [q[0], q[1]]) : [];
-      window.__btOut({ id: j.id, k: u.s, tf: u.tf, cut: u.cut, n: rec && Array.isArray(rec.x) ? rec.x.length - 1 : 0, s, e: err && err.kind !== 'empty' ? String(err.kind).slice(0, 12) : '', ms: Math.round(performance.now() - j.t0) });
+      window.__btOut({ id: j.id, k: u.s, tf: u.tf, cut: u.cut, n: rec && Array.isArray(rec.x) ? rec.x.length - 1 : 0, s, e: err && err.kind !== 'empty' ? String(err.kind).slice(0, 12) : rec && rec.a !== u.cut ? 'time' : '', ms: Math.round(performance.now() - j.t0) });
     }
     return fi(slot, err, m);
   };
+  // the helper that runs a script is told the moment first, so a script that asks the time gets that moment
+  const tag = slot => { const w = slot.w; if (!w || w.__tag) return; w.__tag = 1; const pm = w.postMessage; w.postMessage = function (m, t) { if (m && m.type === 'run') pm.call(w, { type: '__cut', cut: (slot.job && slot.job.unit && slot.job.unit.cut) || 0 }); return t === undefined ? pm.call(w, m) : pm.call(w, m, t); }; };
+  const sp = spawn; spawn = function (slot) { const r = sp(slot); tag(slot); return r; };
   const eu = endUnit; endUnit = function (u) { if (u.bt && !u.told) { u.told = 1; window.__btEnd(u.key, dataBad.has(u.s + ' ' + u.tf)); dataBad.delete(u.s + ' ' + u.tf); } return eu(u); };
   window.__btGo = function (u) {
     if (stopped) return 0;
@@ -174,9 +179,17 @@ function patchRunner(js) {
     return have.length;
   };
   window.__btReady = () => (stopped ? -1 : items.length && slots.some(x => x.w) ? 1 : 0);
-  window.__btQuiet = () => { const a = document.getElementById('auto'); if (a) a.checked = false; try { clearQueue(); } catch { } };
+  window.__btQuiet = () => { const a = document.getElementById('auto'); if (a) a.checked = false; slots.forEach(tag); try { clearQueue(); } catch { } };
 })();`;
 }
+const CLOCK_JS = `
+;(function () {
+  const R = Date; let off = 0; const now = () => R.now() + off;
+  self.addEventListener('message', e => { const m = e.data; if (m && m.type === '__cut') { off = m.cut ? m.cut * 1000 + 60000 - R.now() : 0; e.stopImmediatePropagation(); } });
+  const P = new Proxy(R, { construct: (T, a, N) => Reflect.construct(T, a.length ? a : [now()], N === P ? T : N), apply: () => new R(now()).toString(), get: (T, p) => (p === 'now' ? now : T[p]) });
+  self.Date = P;
+})();
+`;
 const json = (route, status, o) => route.fulfill({ status, contentType: 'application/json; charset=utf-8', body: JSON.stringify(o) });
 async function routes(ctx) {
   await ctx.route(new RegExp('^' + V + '/runner\\.js(\\?.*)?$'), async route => { const r = await route.fetch(); await route.fulfill({ response: r, body: patchRunner(await r.text()) }); });
@@ -204,6 +217,7 @@ async function routes(ctx) {
     if (px.missed.length) log('engine changed:', px.missed.length, 'engine fixes did not apply');
     await route.fulfill({ response: r, body });
   });
+  await ctx.route(new RegExp('^' + V + '/runner-worker\\.js(\\?.*)?$'), async route => { const r = await route.fetch(); await route.fulfill({ response: r, body: CLOCK_JS + await r.text() }); });
   await ctx.route(new RegExp('^' + V + '/api/(runcfg|runfit|candles|signals|pushmeta)(\\?.*)?$'), async route => {
     const q = route.request(), u = new URL(q.url()), p = u.pathname;
     try {
@@ -282,7 +296,7 @@ async function work(units, stage) {
     }
   }
 }
-const walk = ids => TFL.flatMap(tf => { const [n, st] = SP[tf], out = []; for (let i = Math.ceil(n / st) - 1; i >= 0; i--) for (const s of plan.syms) out.push({ s, tf, cut: plan.end[tf] - i * st * secOf(tf), ids }); return out; });
+const walk = ids => TFL.flatMap(tf => { const [n, st] = SP[tf], out = []; for (let i = 0; i < Math.ceil(n / st); i++) for (const s of plan.syms) out.push({ s, tf, cut: plan.end[tf] - i * st * secOf(tf), ids }); return out; });
 // the sample checked at its own moment: marks spread evenly over the tested candles
 function probes(ids) {
   const by = new Map();
@@ -317,6 +331,14 @@ async function main() {
   await routes(ctx);
   if (!plan.others) { const o = others(); plan.others = o.out; plan.twins = o.twins; writeAtomic(planF, JSON.stringify(plan)); }
   const main = plan.main.filter(id => !plan.twins[id]);
+  // first the newest moment, where the live indicators show what must come out; when it differs, nothing more runs
+  if (!plan.same) {
+    await work(TFL.flatMap(tf => plan.syms.map(s => ({ s, tf, cut: plan.end[tf], ids: main }))), 'compare');
+    const c = agree({ ids: main, plan, done, secOf, live: (s, tf) => { try { return JSON.parse(readFileSync(path.join(LIVE, encodeURIComponent(s) + '~' + tf + '.json'), 'utf8')); } catch { return {}; } } });
+    writeAtomic(path.join(OUT, 'compare.txt'), c.text); log('compared with the live signals:', c.same, 'same,', c.differ, 'different');
+    if (!(c.same >= (TEST ? 5 : 100) && c.same / (c.same + c.differ) >= 0.85)) { writeAtomic(progF, JSON.stringify({ stage: 'differs', at: Math.floor(Date.now() / 1000) })); log('stopped: the signals do not match the live ones'); await ctx.close(); process.exit(0); }
+    plan.same = c.same / (c.same + c.differ); writeAtomic(planF, JSON.stringify(plan));
+  }
   for (const [name, ids] of [['main', main], ['all', plan.others]]) {
     if (!ids.length || existsSync(path.join(OUT, name + '.txt'))) continue;
     log('stage', name + ':', ids.length, 'indicators');

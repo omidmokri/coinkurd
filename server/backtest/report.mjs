@@ -38,8 +38,11 @@ function lateBy({ id, tf, miss, done, sec }) {
 const avg = a => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0);
 const pc = (x, w = 6, d = 1) => (Number.isFinite(x) ? (x * 100).toFixed(d) : '-').padStart(w);
 
+// a script with a start date of its own gives no mark before it: its test, and the holding beside it, begin at its first mark
 function test({ marksBy, tf, plan, candles, secOf, lag }) {
-  const sec = secOf(tf), end = plan.end[tf], from = end - plan.span[tf][0] * sec, mid = from + Math.round(plan.span[tf][0] * 0.7) * sec, per = {};
+  const sec = secOf(tf), end = plan.end[tf], n0 = plan.span[tf][0], per = {}; let from = end - n0 * sec, since = 0;
+  const first = Math.min(...plan.syms.flatMap(s => [...marksBy[s].keys()])); if (first > from + 0.15 * n0 * sec) { from = first; since = first; }
+  const mid = from + Math.round((end - from) / sec * 0.7) * sec;
   let g = 0, b = 0, n = 0, wins = 0, n30 = 0;
   for (const s of plan.syms) {
     const rows = candles[s + tf], r = S.trades(rows, marksBy[s], sec, from, end, lag), a = S.sum(r), l = S.sum(S.trades(rows, marksBy[s], sec, mid, end, lag));
@@ -47,7 +50,24 @@ function test({ marksBy, tf, plan, candles, secOf, lag }) {
     g += a.g; b += a.b; n += a.n; wins += Math.round(a.win * a.n); n30 += l.n;
   }
   const P = Object.values(per), lk = P.map(x => x.luck).filter(x => x !== null);
-  return { n, win: n ? wins / n : 0, pf: b > 0 ? g / b : g > 0 ? Infinity : 0, net: avg(P.map(x => x.net)), hold: avg(P.map(x => x.hold)), dd: Math.max(...P.map(x => x.dd)), n30, net30: avg(P.map(x => x.net30)), hold30: avg(P.map(x => x.hold30)), luck: lk.length ? avg(lk) : null, up: P.filter(x => x.net > 0).length, inMkt: avg(P.map(x => x.inMkt)), per };
+  return { since, n, win: n ? wins / n : 0, pf: b > 0 ? g / b : g > 0 ? Infinity : 0, net: avg(P.map(x => x.net)), hold: avg(P.map(x => x.hold)), dd: Math.max(...P.map(x => x.dd)), n30, net30: avg(P.map(x => x.net30)), hold30: avg(P.map(x => x.hold30)), luck: lk.length ? avg(lk) : null, up: P.filter(x => x.net > 0).length, inMkt: avg(P.map(x => x.inMkt)), per };
+}
+// the newest run beside the live indicator's own newest result, over the last 900 candles
+export function agree({ ids, plan, done, secOf, live }) {
+  let same = 0, differ = 0; const T = ['indicator                          tf    same/only here/only live, per coin (' + plan.syms.join(' ') + ')'];
+  for (const id of ids) for (const tf of Object.keys(plan.span)) {
+    const sec = secOf(tf), hi = plan.end[tf], lo = hi - 900 * sec, c = [];
+    for (const s of plan.syms) {
+      const r = done.get([id, s, tf, hi].join('|')); if (!r || r.e) { c.push(r ? 'error:' + r.e : 'no run'); continue; }
+      let v; try { v = JSON.parse(live(s, tf)[id]); } catch { c.push('no live'); continue; }
+      const A = r.s.filter(q => q[0] >= lo && q[0] < hi).map(q => q[0] + q[1]), B = (v.s || []).filter(q => q[0] >= lo && q[0] < hi).map(q => q[0] + q[1]), b = new Set(B), n = A.filter(x => b.has(x)).length;
+      if (!(v.a >= hi - sec)) { c.push('live is old'); continue; }
+      same += n; differ += A.length - n + B.length - n; c.push(n + '/' + (A.length - n) + '/' + (B.length - n));
+    }
+    T.push(id.slice(0, 34).padEnd(35) + tf.padEnd(6) + c.join('  '));
+  }
+  T.push(`all together: ${same} same, ${differ} different`);
+  return { same, differ, text: T.join('\n') + '\n' };
 }
 export function report({ name, ids, plan, done, candles, secOf }) {
   const rows = [], usable = {};
@@ -82,10 +102,10 @@ export function report({ name, ids, plan, done, candles, secOf }) {
   const day = t => new Date(t * 1000).toISOString().slice(0, 10), T = [];
   T.push(`=== Entekhab backtest: ${name} · ${plan.syms.join(', ')} spot · costs ${((S.FEE + S.SLIP) * 100).toFixed(2)}% each side · buy only, stop -${S.STOP * 100}% ===`);
   for (const tf of Object.keys(plan.span)) {
-    const from = plan.end[tf] - plan.span[tf][0] * secOf(tf), R = rows.filter(r => r.tf === tf), t = R.filter(r => r.n !== undefined).sort((a, b) => b.net - a.net), h = t[0];
+    const from = plan.end[tf] - plan.span[tf][0] * secOf(tf), R = rows.filter(r => r.tf === tf), t = R.filter(r => r.n !== undefined).sort((a, b) => b.net - a.net), h = t.find(r => !r.since);
     T.push('', `[${tf}] ${day(from)} to ${day(plan.end[tf])}` + (h ? ` · just holding ${(h.hold * 100).toFixed(1)}% · last 30%: ${(h.hold30 * 100).toFixed(1)}%` : ''));
-    T.push('indicator                        trades  win%    PF   net%   DD% last30%  luck ontime stay  ' + plan.syms.join('/') + ' net%  flag');
-    for (const r of t) T.push(r.id.slice(0, 32).padEnd(32) + String(r.n).padStart(7) + pc(r.win, 6, 0) + (Number.isFinite(r.pf) ? r.pf.toFixed(2) : 'inf').padStart(6) + pc(r.net, 7) + pc(r.dd, 6, 0) + pc(r.net30, 8) + (r.luck === null ? '-' : (r.luck * 100).toFixed(0)).padStart(6) + pc(r.onTime === null ? NaN : r.onTime, 7, 0) + pc(r.stay === null ? NaN : r.stay, 5, 0) + '  ' + plan.syms.map(s => (r.per[s].net * 100).toFixed(0)).join('/') + '  ' + r.flag + (r.good ? ' GOOD' : ''));
+    T.push('indicator                        trades  win%    PF   net%  hold%   DD% last30%  luck ontime stay  ' + plan.syms.join('/') + ' net%  flag');
+    for (const r of t) T.push(r.id.slice(0, 32).padEnd(32) + String(r.n).padStart(7) + pc(r.win, 6, 0) + (Number.isFinite(r.pf) ? r.pf.toFixed(2) : 'inf').padStart(6) + pc(r.net, 7) + pc(r.hold, 7) + pc(r.dd, 6, 0) + pc(r.net30, 8) + (r.luck === null ? '-' : (r.luck * 100).toFixed(0)).padStart(6) + pc(r.onTime === null ? NaN : r.onTime, 7, 0) + pc(r.stay === null ? NaN : r.stay, 5, 0) + '  ' + plan.syms.map(s => (r.per[s].net * 100).toFixed(0)).join('/') + '  ' + r.flag + (r.since ? ' SINCE ' + day(r.since) : '') + (r.good ? ' GOOD' : ''));
     for (const [f, w] of [['REDRAW', 'signals not there on time, cannot be tested'], ['NOEXIT', 'only buy marks, no exit'], ['NOBUY', 'no buy marks'], ['NORUN', 'did not run']]) { const x = R.filter(r => r.flag === f); if (x.length) T.push(`${f} (${w}): ` + x.map(r => r.id + (f === 'REDRAW' ? `(${Math.round(r.onTime * 100)}%)` : '')).join(', ')); }
   }
   const tw = Object.entries(plan.twins || {}); if (tw.length) T.push('', 'copies, tested once: ' + tw.map(([a, b]) => a + ' = ' + b).join(', '));
