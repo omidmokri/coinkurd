@@ -619,6 +619,9 @@ const METAL_JS = `
 }
 ;window.__tfx = 1;
 `;
+// a bar closes on the whole second its next one opens, as time_close says on TradingView; Binance writes a thousandth less
+// (Omid Dabbaghchi Mokri)
+const whole = o => (o && Array.isArray(o.k) ? { ...o, k: o.k.map(r => (Array.isArray(r) && r[6] % 1000 === 999 ? [...r.slice(0, 6), r[6] + 1] : r)) } : o);
 const json = (route, status, o) => route.fulfill({ status, contentType: 'application/json; charset=utf-8', body: JSON.stringify(o) });
 // the smallest order step of each Binance spot pair in dollars-tether (public market rules): { BTCUSDT: 5 } is 0.00001
 let STEPS = { BTCUSDT: 5 }, stepsAt = 0;
@@ -677,7 +680,7 @@ async function routes(ctx, deep = false) {
           return json(route, 200, { cfg: { ...j.cfg, ids, syms: ['BTC'], cur: [], tfs: DEEP_TFS, only: {}, bars: 30000 } });
         }
         if (p === '/api/runcfg' || p === '/api/runfit') return json(route, 200, { ok: true });
-        if (p === '/api/candles') { const [st, o] = await deepCandles(u.searchParams.get('s') || '', u.searchParams.get('tf') || '', await deepChart(u.searchParams.get('s') || '', u.searchParams.get('tf') || '')); return json(route, st, o); }
+        if (p === '/api/candles') { const [st, o] = await deepCandles(u.searchParams.get('s') || '', u.searchParams.get('tf') || '', await deepChart(u.searchParams.get('s') || '', u.searchParams.get('tf') || '')); return json(route, st, whole(o)); }
       }
       if (p === '/api/runcfg' && m === 'GET') {
         const r = await route.fetch(); const j = await r.json();
@@ -691,7 +694,7 @@ async function routes(ctx, deep = false) {
       }
       if (p === '/api/runcfg' || p === '/api/runfit') return json(route, 200, ORIG ? { cfg: await serverCfg(ORIG) } : { ok: true });   // his saved settings stay as he left them
       if (p === '/api/universe') return json(route, 200, await universe());
-      if (p === '/api/candles') { const [st, o] = await candles(u.searchParams.get('s') || '', u.searchParams.get('tf') || ''); return json(route, st, o); }
+      if (p === '/api/candles') { const [st, o] = await candles(u.searchParams.get('s') || '', u.searchParams.get('tf') || ''); return json(route, st, whole(o)); }
       if (p === '/api/pushmeta' && m === 'POST') {                  // the outputs' look (no code): kept here too, then sent on as before
         try { const b = JSON.parse(q.postData() || 'null'); if (b && b.list && typeof b.list === 'object') await saveStyles(b.list); } catch { }
         return route.continue();
