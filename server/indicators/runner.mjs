@@ -368,6 +368,8 @@ if (!WARM_SYMS.includes('FX_XAGUSD')) WARM_SYMS.splice(WARM_SYMS.indexOf('FX_XAU
 MK.spotStart(DATA);                                                                   // the live bid of gold, silver and the currency pairs
 const WARM_TFS = envList(process.env.WARM_TFS, '15m,1h,4h,1d').filter(t => TFS.includes(t));
 const WARM_BACKLOG = +process.env.WARM_BACKLOG || 0;   // most asked runs waiting at once (0: 12 for each helper)
+const WARM_MIN = +process.env.WARM_MIN || 30;           // most runs asked in a minute: the rest of the minute goes to the vault's own round
+                                                       // (his other scripts, the trade bot's signals), which would otherwise never come up
 const WARM_IDS = envList(process.env.WARM_IDS, 'kurdistani-mokri-strategy,kurdistani-mokri,kurdistan-omid-d-mokri,kurdistan-eagle-v2,kurdistani-rsi-helper,kurdistan-roj,kurdistan-roj-rsi');
 const WARM_TOP = envList(process.env.WARM_TOP, 'kurdistan-eagle-pro,kurdistan-eagle-pro-md3po');   // kept ready on WARM_SYMS only
 const WARM = { rounds: 0, asked: 0, ids: [], at: 0, ms: 0, tfs: WARM_TFS, markets: 0, fresh: 0, freshSome: [], need: 0, left: 0, backlog: 0, tiers: [] };
@@ -429,7 +431,7 @@ async function warm() {
       tiers.push([name, ok, n]);
     }
     // only as many as the helpers can take: the rest is asked next minute, the most important market first
-    const room = Math.max(0, (WARM_BACKLOG || HELPERS * 12) - backlog), go = need.slice(0, room);
+    const room = Math.max(0, Math.min((WARM_BACKLOG || HELPERS * 12) - backlog, WARM_MIN)), go = need.slice(0, room);
     for (let i = go.length - 1; i >= 0; i--) if (want(...go[i])) {     // asked last goes first on the page
       WARM.asked++; const k = go[i].join('|'), t = TRY.get(k); TRY.set(k, [t ? t[0] + 1 : 1, Date.now()]);
     }
@@ -589,6 +591,7 @@ async function open() {
   await signIn(); signedAt = Date.now(); if (Date.now() - diagAt > DIAG_MS) diagAt = 0;   // the page is opened again every 3 hours, so a script Omid saves and ticks in the vault joins in by itself; the check of failing scripts runs once in 20 hours (Omid Dabbaghchi Mokri)
   await page.goto(VAULT + '/runner', { waitUntil: 'domcontentloaded', timeout: 60e3 });
   await page.waitForSelector('#state', { timeout: 60e3 });
+  await readNames();
   log('runner page open; automatic mode:', await page.$eval('#auto', e => e.checked ? 'on' : 'off'), '· helpers', HELPERS, 'of', CORES, 'cores ·', SYMS.length, 'markets ·', TFS.length, 'timeframes');
 }
 async function look() {
@@ -639,15 +642,35 @@ async function saveStyles(l) {
   for (const [id, st] of Object.entries(l)) if (ID_RE.test(id) && st && typeof st === 'object' && st.lines && typeof st.lines === 'object') { const { __in, ...rest } = st; STY[id] = rest; }
   await serial(path.join(DATA, 'styles.json'), () => writeAtomic(path.join(DATA, 'styles.json'), JSON.stringify(STY)));
 }
+// The names of the ticked scripts (id and name only, never code), read from the vault with the runner's own sign-in. The list
+// on sig.entekhab.net loses an entry when a script is unticked and gets it back only after its next run; on 2026-12-24 a
+// test left 3 of 100 there. The server keeps every script's look itself (styles.json), so its own list stays whole.
+// Omid Dabbaghchi Mokri
+let NAMES = {};
+try { NAMES = JSON.parse(readFileSync(path.join(DATA, 'names.json'), 'utf8')) || {}; } catch { }
+async function readNames() {
+  try {
+    const a = await page.evaluate(async () => {
+      const r = await fetch('/api/list', { credentials: 'same-origin' }); if (!r.ok) return null;
+      const j = await r.json(), l = Array.isArray(j) ? j : Object.values(j || {}).find(Array.isArray);
+      return (l || []).map(x => [String(x && x.id || ''), String(x && x.name || '').slice(0, 60)]);
+    });
+    if (!Array.isArray(a) || !a.length) return;
+    NAMES = Object.fromEntries(a.filter(x => ID_RE.test(x[0]) && x[1]));
+    await serial(path.join(DATA, 'names.json'), () => writeAtomic(path.join(DATA, 'names.json'), JSON.stringify(NAMES)));
+  } catch { }
+}
 async function baseList() {
   if (sigList && Date.now() - sigListAt < 600e3) return sigList;
   try { const r = await fetch(SIG + '/v1/list', { headers: { origin: ORIGINS[0] }, signal: AbortSignal.timeout(15000) }); if (r.ok) { sigList = await r.json(); sigListAt = Date.now(); } } catch { }
   return sigList;
 }
 async function list() {
-  const L = await baseList(); if (!L || !Array.isArray(L.list)) return null;
-  const ids = new Set((ORIG && ORIG.ids) || []);
-  const out = L.list.filter(x => x && (!ids.size || ids.has(x.id))).map(x => ({ ...x, tfs: (ORIG && ORIG.only && Array.isArray(ORIG.only[x.id]) && ORIG.only[x.id].length) ? ORIG.only[x.id].filter(t => PRE_TFS.includes(t)) : PRE_TFS })).filter(x => x.tfs.length);
+  const B = await baseList(), ids = new Set((ORIG && ORIG.ids) || []), L = B && Array.isArray(B.list) ? B : { list: [], symbols: [] };
+  const got = new Set(L.list.map(x => x && x.id));
+  const own = [...ids].filter(id => !got.has(id) && NAMES[id] && STY[id] && STY[id].lines).map(id => ({ id, name: { en: NAMES[id], fa: NAMES[id] }, style: STY[id] }));
+  if (!L.list.length && !own.length) return null;
+  const out = [...L.list, ...own].filter(x => x && (!ids.size || ids.has(x.id))).map(x => ({ ...x, tfs: (ORIG && ORIG.only && Array.isArray(ORIG.only[x.id]) && ORIG.only[x.id].length) ? ORIG.only[x.id].filter(t => PRE_TFS.includes(t)) : PRE_TFS })).filter(x => x.tfs.length);
   return { list: out, symbols: SYMS.length ? SYMS : L.symbols, tfs: PRE_TFS, server: 1 };
 }
 const hits = new Map();
@@ -677,7 +700,7 @@ const api = http.createServer(async (req, res) => {
     if (p[1] === 'state' && p.length === 2) {
       let pg = null; try { pg = page ? await page.evaluate(() => window.__wstate ? window.__wstate() : null) : null; } catch { pg = 'error'; }
       const nd = [...NODATA].filter(([, t]) => t > Date.now());
-      return send(res, req, 200, { now: Math.floor(Date.now() / 1000), lastStore: Math.floor(storeAt / 1000), signedAt: Math.floor(signedAt / 1000), want: WST, warm: { ...WARM, syms: WARM_SYMS }, noData: nd.length, noDataSome: nd.slice(0, 20).map(([k]) => [k, NOWHY.get(k) || '']), page: pg }, { 'cache-control': 'no-store' });
+      return send(res, req, 200, { now: Math.floor(Date.now() / 1000), lastStore: Math.floor(storeAt / 1000), signedAt: Math.floor(signedAt / 1000), want: WST, warm: { ...WARM, syms: WARM_SYMS }, listed: ((await list()) || { list: [] }).list.length, noData: nd.length, noDataSome: nd.slice(0, 20).map(([k]) => [k, NOWHY.get(k) || '']), page: pg }, { 'cache-control': 'no-store' });
     }
     if (p[1] === 'diag' && p.length === 2) {                        // why each script the vault marked as failing does not run
       let r = {}, libs = {}; try { r = page ? await page.evaluate(() => window.__dres || {}) : {}; } catch { }
