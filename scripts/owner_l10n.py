@@ -315,6 +315,7 @@ Items:
 {data}"""
 MEND_BATCH = 25
 MEND_ROUNDS = 4
+MAX_LEFT = 5
 
 
 def _near(a, b):
@@ -333,7 +334,7 @@ def mend_ok(old, new):
         return False
     foreign = ckb_words.foreign(old)
     x, y = old.split(), new.split()
-    if len(foreign) > 0.4 * len(x):                        # a sentence left in Persian: it is written anew
+    if len(foreign) > 0.25 * len(x):                        # a sentence left in Persian: it is written anew
         return True
     for tag, i, j, k, n in difflib.SequenceMatcher(None, x, y, autojunk=False).get_opcodes():
         if tag == "equal":
@@ -438,7 +439,9 @@ def translate_article(pool, key, path, lg, qfiles):
         tr = [str(got[str(i + 1)]).strip() if isinstance(got[str(i + 1)], str) else "" for i in range(len(held_src))] if got else None
         if tr and lg == "ckb":
             tr = [ckb_words.fix(sorani(x)) for x in tr]
-            tr = mend(pool, key, held_src, tr)[0]
+            tr, left, _ = mend(pool, key, held_src, tr)
+            if left > MAX_LEFT:                            # not a Sorani text with a slip, but one left in Persian
+                return f"{left} sentences are not Sorani"
     why = check_article(held_src, tr, lg) if not FAKE else None
     if why:
         return why
