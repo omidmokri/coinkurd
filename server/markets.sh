@@ -6,7 +6,7 @@
 # script saved there since the last start joins in. If the new version does not come up, the old one is put back.
 # Indicator code stays in the vault; nothing here reads or stores it.
 set -Eeuo pipefail
-COMMIT="de1a36f6a962627a0fb9ecbe9b1c3e4c0cdca0ad"
+COMMIT="840b775a42e1f85bf7371ac8160f2bdb7cb4bbd0"
 DIR=/opt/entekhab/indicators
 ok()  { echo "[OK] $*"; }
 say() { echo "[..] $*"; }
@@ -21,9 +21,9 @@ cd "$DIR"
 say "1/3 files"
 OLD="$DIR/old-$(date -u +%Y%m%d-%H%M%S)"; mkdir -p "$OLD"; cp -p runner.mjs markets.mjs corefix.mjs "$OLD/"
 get() { curl -fsSL "https://raw.githubusercontent.com/omidmokri/coinkurd/$COMMIT/server/indicators/$1" -o "$1.new" || die "$1 did not download"; echo "$2  $1.new" | sha256sum -c --quiet || { rm -f "$1.new"; die "$1 did not match its checksum"; }; }
-get runner.mjs 438866bab89b5dadb566586a95b021c3d924df4bdc9a7c39d7f19b482830d1bb
+get runner.mjs 8c916dee350cbaf3022e28e992fc70b4f5a2a26d4dde2d9e8582e3b612675794
 get markets.mjs 1f74a7a7aa50139a84f1fec0294767b256f4be6ff0d945bb9282efa8f6fe5c67
-get corefix.mjs a0c0758621ad9868c0c96b722d624a887c1e9bf825f846d9fd08979b167b632c
+get corefix.mjs 1286a4fc436284f14e444d56ca1959f05c4c304acc7bf6de647af18fb9433475
 mv runner.mjs.new runner.mjs; mv markets.mjs.new markets.mjs; mv corefix.mjs.new corefix.mjs
 ok "files checked (the old ones are in $OLD)"
 
@@ -54,10 +54,4 @@ for _ in $(seq 1 24); do
   [ "$(curl -fs -m 10 "$A/state" 2>/dev/null | jq -r '(.deep.last // []) | length' 2>/dev/null || echo 0)" -gt 0 ] 2>/dev/null && break; sleep 10
 done
 curl -fs -m 10 "$A/state" | jq -c '{main: .warm.ids, listed: .listed, memMB: .mem, strategy: {bars: .deep.min, last: .deep.last, why: .deep.why, ms: .deep.page.ms}}' || true
-say "Kurdistan Roj on the long history (up to 6 minutes)"
-for _ in $(seq 1 36); do
-  R=$(curl -fs --compressed -m 10 "$A/scene/kurdistan-roj?s=BTC&tf=1h" 2>/dev/null | jq -r '[.T[]?.cells[]?.tx // empty] | map(select(test("PF|سود خالص"))) | join(" | ")' 2>/dev/null || true)
-  case "$R" in *"PF —"*|"") sleep 10 ;; *) break ;; esac
-done
-echo "[..] Kurdistan Roj, BTCUSDT 1h: ${R:-no answer yet}"
 echo "=== DONE markets ==="
