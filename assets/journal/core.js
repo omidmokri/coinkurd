@@ -544,7 +544,8 @@
     if (wd.length > 2) cmp('weekday', wd[0].a, T.filter(function (r) { return wd[0].a.indexOf(r) < 0; }), { k: +wd[0].k });
     var ss = J.group(T, function (r) { return J.session(r.t.t0, 60); }).filter(function (g) { return g.k !== 'off' && g.a.length >= 4; }).sort(function (a, b) { return Math.abs(b.s.exp) - Math.abs(a.s.exp); });
     if (ss[0]) cmp('session', ss[0].a, T.filter(function (r) { return ss[0].a.indexOf(r) < 0; }), { k: ss[0].k });
-    cmp('side', X.filter(function (r) { return r.t.s > 0; }), X.filter(function (r) { return r.t.s < 0; }));
+    var lg = X.filter(function (r) { return r.t.s > 0; }), sh = X.filter(function (r) { return r.t.s < 0; }), nF = F.length; cmp('side', lg, sh);
+    if (F.length > nF && F[nF].d < 0) Object.assign(F[nF], { rows: sh, n: sh.length, a: F[nF].b, b: F[nF].a });      /* the side the sentence is about comes first */
     cmp('plan', X.filter(function (r) { return r.t.pl; }), X.filter(function (r) { return !r.t.pl; }));
     J.group(X, function (r) { return r.t.md; }).forEach(function (g, _, S) { if (S.length === 2 && g.s.exp > Math.min(S[0].s.exp, S[1].s.exp)) return; cmp('mood', g.a, X.filter(function (r) { return r.t.md && r.t.md !== g.k; }), { k: g.k }); });
     cmp('sure', X.filter(function (r) { return r.t.cv >= 4; }), X.filter(function (r) { return r.t.cv && r.t.cv <= 3; }));
