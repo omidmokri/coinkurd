@@ -12,7 +12,8 @@ from Dukascopy Bank's free historical data feed (datafeed.dukascopy.com, bid pri
   data/fxo/<PAIR>/<tf>/<chunk>.json    [[t, o, h, l, c, v], ...]  oldest first, t in seconds (UTC), v: the volume
                                        Dukascopy traded on the bid side in the candle, in millions of the first currency
                                        chunk: "YYYY-MM" for 1h, "YYYY" for 1d, the week's Monday "YYYY-MM-DD"
-                                       for 15m (gold and silver only, since 2025)
+                                       for 15m (gold and silver since 2025, the currencies since
+                                       September 2026)
 
 1h is read from Dukascopy's monthly hour candles since January 2019, the days of the running month from its daily
 minute candles, and today from its hourly tick files, so the newest candle is at most about an hour old. 1d is built
@@ -44,8 +45,11 @@ PAIRS = ["EURUSD", "USDJPY", "GBPUSD", "AUDUSD", "USDCAD", "USDCHF", "NZDUSD", "
 # Dukascopy quotes the metals in thousandths of a dollar (the reference rates have no ounce to check them against)
 POINT = {"XAUUSD": 1e3, "XAGUSD": 1e3}
 # the pairs that also keep 15-minute candles, from START15 on (stored by the week: data/fxo/<PAIR>/15m/<Monday>.json)
-M15 = ("XAUUSD", "XAGUSD")
-START15 = datetime.date(2025, 1, 1)
+# Every pair keeps them (owner 2026-12-24: his main indicators on 15 minutes, 1 hour, 4 hours and the day on every market):
+# gold and silver since 2025, the currencies since September 2026, about 7,000 candles and 0.4 MB each
+M15 = tuple(PAIRS)
+START15 = {"XAUUSD": datetime.date(2025, 1, 1), "XAGUSD": datetime.date(2025, 1, 1)}
+START15_FX = datetime.date(2026, 9, 1)
 FEED = "https://datafeed.dukascopy.com/datafeed/"
 START = (2019, 1)
 BUDGET = int(os.environ.get("FXO_BUDGET", "1200"))      # requests per run; the first fill takes about 3,300
@@ -275,7 +279,7 @@ def fill15(pair, f):
     last = datetime.date.fromisoformat(f["d"])
     one = datetime.timedelta(days=1)
     qr = f.get("qr") or [last.isoformat(), (last - one).isoformat()]
-    floor = datetime.date.fromisoformat(f["q"]) + one if f.get("q") else START15
+    floor = datetime.date.fromisoformat(f["q"]) + one if f.get("q") else START15.get(pair, START15_FX)
     changed = False
 
     def read(day):
@@ -459,12 +463,17 @@ def main():
         for pair in PAIRS:
             if run_pair(pair, F):
                 build_daily(pair)
-            fill15(pair, F.setdefault(pair, {}))
             for tf in ("15m", "1h", "1d"):
                 sp = span(pair, tf)
                 if sp:
                     Sx.setdefault(pair, {})[tf] = sp
             done += 1
+        # the quarters of past days last, gold and silver first, so their first fill never holds back anyone's newest hours
+        for pair in sorted(PAIRS, key=lambda p: p not in START15):
+            fill15(pair, F.setdefault(pair, {}))
+            sp = span(pair, "15m")
+            if sp:
+                Sx.setdefault(pair, {})["15m"] = sp
     except Spent:
         # the pair that was cut short keeps what it stored; its daily candles follow on the next run
         print(f"[fxo] request budget reached after {done} pairs; the next run carries on", file=sys.stderr)
