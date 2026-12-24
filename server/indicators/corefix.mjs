@@ -495,6 +495,9 @@ export function patchPinets(body, ext = 0, steps = null, ht = 0) {
     // o. color.new cuts a transparency of 89.9 down to 89; TradingView keeps the fraction (0x1a, not 0x1c)
     const ct = /\?100:([\w$]+)\(Math\.trunc\(([\w$]+)\),0,100\)/;
     if (ct.test(body)) body = body.replace(ct, '?100:$1($2,0,100)'); else missed.push('transparency');
+    //    and works the opacity out as 1 - transparency/100, so 90 gives 0x19 (25.4999), not 0x1a (seen on BTCUSDT 1h, 2026-12-24)
+    const al = /Math\.round\(255\*\(100-([\w$]+)\)\/100\)\.toString\(16\)/;
+    if (al.test(body)) body = body.replace(al, 'Math.round(255*(1-$1/100)).toString(16)'); else missed.push('opacity');
   }
   return { body, missed };
 }
