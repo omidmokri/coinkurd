@@ -291,6 +291,19 @@ FAQ = [
        "(dollar, euro, gold, coins, tether and bitcoin in toman) are there too. Everything is saved in your browser. In the Telegram bot, "
        "“Live market” opens it inside Telegram."),
      "/market/"),
+    (["سه‌بعدی", "سه بعدی", "نمودار سه‌بعدی", "چارت سه‌بعدی", "دیوار قلابی", "روزهای شبیه", "طبقه تایم‌فریم", "3d", "3d chart", "fake walls", "spoofing", "similar days", "سێ‌ڕەهەندی",
+      "چارتی سێ‌ڕەهەندی", "دیوارە ساختەکان", "ڕۆژە هاوشێوەکان"],
+     L("نمودار سه‌بعدی بازار چه دارد؟", "چارتی سێ‌ڕەهەندیی بازاڕ چی تێدایە؟", "What is in the 3D chart?"),
+     L("در صفحهٔ «بازار زنده» دکمهٔ 3D را بزنید. کندل‌ها یا «تار و پود»، خرید و فروش در هر قیمت، و «کردستانی مکری استراتژی» با راهروی هر معامله از ورود تا خروج را می‌بینید؛ برش و خط‌کش عدد دقیق هر نقطه را می‌دهند. "
+       "سه نمای دیگر هم هست: طبقه‌های تایم‌فریم (۱۵ دقیقه تا روزانه روی یک محور قیمت با سطح‌های مشترک)، دیوارهای قلابی (سفارش‌های بزرگی که قبل از رسیدن قیمت جمع می‌شوند؛ نشانه است، نه مدرک) و روزهای شبیه گذشته با شمارش "
+       "اتفاق بعدشان. هیچ‌کدام پیش‌بینی یا سیگنال نیست.",
+       "لە پەڕەی «بازاڕی زیندوو» دوگمەی 3D دابگرە. مۆمەکان یان «تان و پۆ»، کڕین و فرۆشتن لە هەر نرخێک، و Kurdistani Mokri Strategy لەگەڵ ڕاڕەوی هەر مامەڵەیەک لە چوونەژوورەوە تا دەرچوون دەبینیت؛ بڕین و ڕاستە ژمارەی وردی هەر "
+       "خاڵێک دەدەن. سێ دیمەنی تریش هەیە: نهۆمەکانی تایمفرەیم (١٥ خولەک تا ڕۆژانە لەسەر یەک تەوەری نرخ لەگەڵ ئاستە هاوبەشەکان)، دیوارە ساختەکان (داواکاریی گەورە کە پێش گەیشتنی نرخ لادەبرێن؛ نیشانەیە، نەک بەڵگە) و ڕۆژە "
+       "هاوشێوەکانی ڕابردوو لەگەڵ ژماردنی ئەوەی دواتر ڕوویدا. هیچیان پێشبینی یان سیگناڵ نییە.",
+       "On the Live market page, press the 3D button. You see candles or Warp and Weft, bought and sold volume at every price, and Kurdistani Mokri Strategy with a corridor for each trade from entry to exit; a cut and a ruler give the "
+       "exact number at any point. Three more views: timeframe floors (15 minutes to daily on one price axis with the levels they share), vanishing walls (big orders taken away before the price reaches them; a sign, not proof) and "
+       "similar past days with a count of what came next. None of it is a forecast or a signal."),
+     "/market/"),
     (["زبان", "زبان‌ها", "ارز کشور", "ارز من", "قیمت به یورو", "قیمت به لیر", "نرخ دلخواه", "نرخ خودم", "language", "languages",
       "my currency", "local currency", "euro", "lira", "rupee", "own rate", "زمان", "زمانەکان", "دراوی خۆم", "نرخی خۆم", "یۆرۆ",
       "deutsch", "türkçe", "русский", "español"],
