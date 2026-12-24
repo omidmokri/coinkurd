@@ -29,7 +29,10 @@
   function p2(n) { return (n < 10 ? '0' : '') + n; }
   function day(ms) { var d = D(ms); if (lang() === 'fa') { var j = J.g2j(d.y, d.m, d.d); return dg(j[0] + '/' + p2(j[1]) + '/' + p2(j[2])); } return dg(d.y + '-' + p2(d.m) + '-' + p2(d.d)); }
   function when(ms, only) { var d = D(ms); return '<bdi dir="ltr">' + day(ms) + (only ? '' : ' ' + dg(p2(d.h) + ':' + p2(d.n))) + '</bdi>'; }
-  function wday(i, len) { try { return new Intl.DateTimeFormat(lang() === 'fa' ? 'fa-IR' : lang() === 'ckb' ? 'ckb-IQ' : 'en-GB', { weekday: len || 'long', timeZone: 'UTC' }).format(Date.UTC(2026, 1, 1 + i)); } catch (x) { return String(i); } }
+  /* own names: most browsers have no Sorani of their own and would fall back to English */
+  var WD = { fa: ['یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه', 'شنبه'], ckb: ['یەکشەممە', 'دووشەممە', 'سێشەممە', 'چوارشەممە', 'پێنجشەممە', 'هەینی', 'شەممە'], en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] },
+    MN = { ckb: ['کانوونی دووەم', 'شوبات', 'ئازار', 'نیسان', 'ئایار', 'حوزەیران', 'تەممووز', 'ئاب', 'ئەیلوول', 'تشرینی یەکەم', 'تشرینی دووەم', 'کانوونی یەکەم'], en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] };
+  function wday(i, len) { var n = (WD[lang()] || WD.en)[i]; return n == null ? String(i) : len === 'narrow' ? (n === 'هەینی' ? 'هـ' : n.charAt(0)) : n; }
   function dur(ms) { var h = ms / HR; return h < 1 ? nf(ms / 6e4, 0) + t('d_mn') : h < 48 ? nf(h, 1) + t('d_hr') : nf(h / 24, 1) + t('d_dy'); }
   function dnum(v) { var n = J.num(v); return isFinite(n) ? n : null; }
   function uid(p) { return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
@@ -143,12 +146,12 @@
   }
   /* the month, in the solar calendar for Persian readers; weeks start on Saturday there and on Monday elsewhere */
   function calendar(A) {
-    var box = document.getElementById('jx-cal'); if (!box) return; var fa = lang() === 'fa', last = A[A.length - 1].at, d = D(V.cal || last), first, days, title;
+    var box = document.getElementById('jx-cal'); if (!box) return; var fa = lang() === 'fa', sat = lang() !== 'en', last = A[A.length - 1].at, d = D(V.cal || last), first, days, title;
     if (fa) { var j = J.g2j(d.y, d.m, d.d), a = J.j2g(j[0], j[1], 1), nx = J.j2g(j[1] === 12 ? j[0] + 1 : j[0], j[1] % 12 + 1, 1); first = new Date(a[0], a[1] - 1, a[2], 12); days = Math.round((new Date(nx[0], nx[1] - 1, nx[2], 12) - first) / DAY); title = ['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'][j[1] - 1] + ' ' + dg(j[0]); }
-    else { first = new Date(d.y, d.m - 1, 1, 12); days = new Date(d.y, d.m, 0).getDate(); title = dg(d.y + '-' + p2(d.m)); }
+    else { first = new Date(d.y, d.m - 1, 1, 12); days = new Date(d.y, d.m, 0).getDate(); title = (MN[lang()] || MN.en)[d.m - 1] + ' ' + dg(d.y); }
     var G = {}; A.forEach(function (r) { var z = D(r.at), k = z.y + '-' + z.m + '-' + z.d, o = G[k] = G[k] || { n: 0, R: null, m: null }; o.n++; if (r.R != null) o.R = (o.R || 0) + r.R; if (r.net != null) o.m = (o.m || 0) + r.net; });
-    var off = (first.getDay() + (fa ? 1 : 6)) % 7, cells = '', wk = 0, wn = 0, mx = 0, wm = 0, wmn = 0; Object.keys(G).forEach(function (k) { mx = Math.max(mx, Math.abs(G[k].R || 0)); });
-    for (var i = 0; i < 7; i++) cells += '<span class="h">' + e(wday((i + (fa ? 6 : 1)) % 7, 'narrow')) + '</span>'; cells += '<span class="h">Σ</span>';
+    var off = (first.getDay() + (sat ? 1 : 6)) % 7, cells = '', wk = 0, wn = 0, mx = 0, wm = 0, wmn = 0; Object.keys(G).forEach(function (k) { mx = Math.max(mx, Math.abs(G[k].R || 0)); });
+    for (var i = 0; i < 7; i++) cells += '<span class="h">' + e(wday((i + (sat ? 6 : 1)) % 7, 'narrow')) + '</span>'; cells += '<span class="h">Σ</span>';
     for (i = 0; i < Math.ceil((off + days) / 7) * 7; i++) {
       var n = i - off + 1; if (n < 1 || n > days) cells += '<span class="o"></span>'; else { var q = new Date(first.getTime() + (n - 1) * DAY), o = G[q.getFullYear() + '-' + (q.getMonth() + 1) + '-' + q.getDate()], v = o ? (o.R != null ? o.R : o.m) : null; if (o && o.R != null) { wk += o.R; wn++; } if (o && o.m != null) { wm += o.m; wmn++; } cells += '<span class="d' + (v > 0 ? ' g' : v < 0 ? ' r' : '') + '"' + (o ? ' style="--a:' + (0.12 + 0.4 * Math.min(1, Math.abs(o.R || 0) / (mx || 1))).toFixed(2) + '"' : '') + '><small>' + dg(n) + '</small>' + (o ? '<b dir="ltr">' + (o.R != null ? nf(o.R, 1, 1) : nf(o.m, 0, 1)) + '</b>' : '') + '</span>'; }
       if (i % 7 === 6) { cells += '<span class="w">' + (wn ? '<b dir="ltr" class="' + (wk > 0 ? 'up' : 'down') + '">' + nf(wk, 1, 1) + '</b>' : wmn ? '<b dir="ltr" class="' + (wm > 0 ? 'up' : 'down') + '">' + nf(wm, 0, 1) + '</b>' : '') + '</span>'; wk = wn = wm = wmn = 0; }
