@@ -799,7 +799,7 @@ class Scan:
 
     def __init__(self, desk):
         self.desk, self.due, self.live, self.n = desk, {}, {}, {"ok": 0, "old": 0, "none": 0}
-        self.keys = [(i, s, tf) for tf in ("1d", "4h", "1h", "15m") for i, tfs in SCAN.items() if tf in tfs for s in COINS]
+        self.keys = [(i, s, tf) for tf in ("1d", "4h", "1h", "15m") for i, tfs in SCAN.items() if tf in tfs for s in COINS if s != "TON"]   # Binance has no candles of TON to check against
 
     def round(self, now=None, many=8, get=None):
         now, get = now or time.time(), get or scene
