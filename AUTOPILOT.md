@@ -1779,10 +1779,11 @@ is untouched.
   8 minutes, and only for a chart that is still open. Test with a stand-in server that needs 8 s, on a quiet market: before,
   not shown in 35 s; now 1.1 s after it is ready. The app opens the same page, so it has the change too.
 
-### 2026-12-24 · /market/: Kurdistani Mokri Strategy is open to everyone on 4 hours and the day (asked for by the owner)
+### 2026-12-24 · /market/: Kurdistani Mokri Strategy is open to everyone on 15 minutes, 1 hour, 4 hours and the day (asked for by the owner)
 - **Check against TradingView (BTCUSDT):** 1d all 106 trades and 4h all 551 trades have the same entry, exit and name; the
   lines, boxes and labels are the same. In the table the profit figures can differ by a few hundredths, because TradingView
-  turns USDT into dollars with that day's rate. 1h and 15m stay off until the first weeks of their history match too.
+  turns USDT into dollars with that day's rate. After the server's newer version (11:10 UTC) 1h (193 trades) and 15m (36)
+  match the same way, so all four are open. A higher timeframe's history starts by TradingView's own rule there.
 - The strategy is read only from the owner's server, never from the shorter old run at sig.entekhab.net. No source text in
   any answer of the server (list, picture, values, state, notes).
 - The indicator search also finds the owner's indicators by their names in Persian and Kurdish letters («مکری استراتژی»,

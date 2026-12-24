@@ -40,11 +40,10 @@
   /* an indicator that is offered on some timeframes only (owner 2026-12-24: this strategy on 15 minutes, 1 hour, 4 hours and the
      day), and one that waits for its check against TradingView: it is not in the list until then, except in a browser with
      ek_ours_check set (Omid Dabbaghchi Mokri) */
-  var TFO = { 'kurdistani-mokri-strategy': ['4h', '1d'] }, HOLD = {}, CHECK = false;
+  var TFO = { 'kurdistani-mokri-strategy': ['15m', '1h', '4h', '1d'] }, HOLD = {}, CHECK = false;
   try { CHECK = localStorage.getItem('ek_ours_check') === '1'; } catch (e) {}
-  /* checked trade by trade against TradingView on 2026-12-24: the day (106 trades) and 4 hours (551) are the same, so they are
-     open to everyone; 1 hour and 15 minutes follow once their first weeks match too (Omid Dabbaghchi Mokri) */
-  if (CHECK) TFO['kurdistani-mokri-strategy'] = ['15m', '1h', '4h', '1d'];
+  /* checked against TradingView on BTCUSDT on 2026-12-24, trade by trade and with every line, box and label: 15 minutes (36 trades),
+     1 hour (193), 4 hours (551) and the day (106) are the same, so all four are open to everyone (Omid Dabbaghchi Mokri) */
   /* his indicators carry English names; people also look for them in Persian and Kurdish letters, so the search knows those
      spellings too. The name shown stays as it is (Omid Dabbaghchi Mokri) */
   var FA = { kurdistani: ['کردستانی', 'کوردستانی'], kurdistan: ['کردستان', 'کوردستان'], mokri: ['مکری'], strategy: ['استراتژی', 'ستراتیژی'], roj: ['روژ', 'رژ', 'ڕۆژ'], eagle: ['ایگل', 'عقاب'], omid: ['امید', 'ئومێد'], helper: ['هلپر'], rsi: ['آر اس آی'], pro: ['پرو'], d: ['دی'], volume: ['ولوم', 'حجم'], trend: ['ترند', 'روند'], line: ['لاین', 'خط'], signal: ['سیگنال'], bitcoin: ['بیت کوین'], scalp: ['اسکالپ'], jackpot: ['جکپات'], galaxy: ['گلکسی'], fibo: ['فیبو'], v1: ['۱'], v2: ['۲', '2'] };
