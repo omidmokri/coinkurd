@@ -474,7 +474,7 @@ def check():
 
 def status():
     st, pg = state(), pages()
-    print("automatic posting:", "ON" if switched_on() else "OFF")
+    print("service:", "ready; it posts only the reports Omid has approved" if switched_on() else "OFF")
     print("pages:", ", ".join(f"{k} «{pg[k]['name']}»" for k in PAGES if k in pg) or "none yet")
     for k in sorted(st["done"], reverse=True)[:6]:
         for kind, r in st["done"][k].items():
