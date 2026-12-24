@@ -19,7 +19,7 @@ export const CORE_VER = '2026-12-23a';   // a new one makes the server check the
 export const CORE_FIXES = [
   // 9: drawings made with force_overlay = true are read too when the script itself sits on the price chart
   ["  const live = (k, max) => { const row = ctx.plots && ctx.plots[k] && ctx.plots[k].data; const all = []; for (const r of Array.isArray(row) ? row : []) for (const z of Array.isArray(r && r.value) ? r.value : []) if (z && !z._deleted) all.push(z); return all.slice(-Math.max(1, Math.min(500, max | 0 || 50))); };",
-   "  const live = (k, max) => { const all = []; for (const kk of ind.overlay === false ? [k] : [k, k.replace(/__$/, '_overlay__')]) { const row = ctx.plots && ctx.plots[kk] && ctx.plots[kk].data; for (const r of Array.isArray(row) ? row : []) for (const z of Array.isArray(r && r.value) ? r.value : []) if (z && !z._deleted) all.push(z); } return all.slice(-Math.max(1, Math.min(500, max | 0 || 50))); };"],
+   "  const live = (k, max) => { { const sc = (ctx.strategy && ctx.strategy.config || {})['max_' + String(k).replace(/_/g, '') + '_count'] | 0; if (sc > 50) max = Math.max(max | 0, sc); } const all = []; for (const kk of ind.overlay === false ? [k] : [k, k.replace(/__$/, '_overlay__')]) { const row = ctx.plots && ctx.plots[kk] && ctx.plots[kk].data; for (const r of Array.isArray(row) ? row : []) for (const z of Array.isArray(r && r.value) ? r.value : []) if (z && !z._deleted) all.push(z); } return all.slice(-Math.max(1, Math.min(500, max | 0 || 50))); };"],
   // labels the chart does not show: how many the script made, deleted, or left without a place (a time or a price),
   // with a few of their texts, kept in the scene as LD so the reason can be read from the result alone
   ["  for (const z of live('__labels__', ind.max_labels_count)) {\n    const t = tOf(z.xloc, z.x); if (t === null || (z.yloc === 'pr' && !fin(z.y))) continue;",
@@ -457,9 +457,29 @@ export const PINETS_FIXES = [
   [/get\((\w+),(\w+)\)\{if\(\(\2==null\|\|Number\.isNaN\(\2\)\)&&\(\2=0\),typeof \2=="number"&&!Number\.isInteger\(\2\)&&\(\2=Math\.trunc\(\2\)\),\1 instanceof (\w+)\)return \1\.get\(\2\);if\(Array\.isArray\(\1\)\)\{const (\w+)=\1\.length-1-\2;return \4<0\|\|\4>=\1\.length\?NaN:\1\[\4\]\}return \1\}/,
    (m, e, i, Y, r) => m.slice(0, -('return ' + e + '}').length) + 'return ' + i + '>0&&' + e + '&&typeof ' + e + '=="object"&&typeof ' + e + '._createdAtBar=="number"&&' + e + '._createdAtBar>this.idx-' + i + '?NaN:' + e + '}'],
 ];
-export function patchPinets(body) {
+// l. a strategy's own max_lines_count, max_labels_count, max_boxes_count and max_polylines_count: the engine kept them with
+//    the strategy but counted with the indicator's, so every strategy lost all but its last 50 drawings (Kurdistani Mokri
+//    Strategy on BTCUSDT 4h, 2026-12-24: TradingView 501 lines and 502 boxes, here 50 and 50). Omid Dabbaghchi Mokri
+export function patchPinets(body, ext = 0, steps = null) {
   const missed = [];
   for (const [re, f] of PINETS_FIXES) { if (re.test(body)) body = body.replace(re, f); else missed.push(String(re).slice(1, 30)); }
+  let n = 0; body = body.replace(/this\.context\.indicator\?\.max_(labels|lines|boxes|polylines)_count\?\?50/g, (m, k) => { n++; return '(this.context.indicator?.max_' + k + '_count??((this.context.strategy?.config?.max_' + k + '_count|0)||50))'; });
+  if (!n) missed.push('strategy drawing limits');
+  // n. a strategy's order size is cut to the market's own smallest step, as on TradingView (0.00001 for BTCUSDT on Binance);
+  //    without it the engine cuts at 0.000001 and the money figures drift by a few cents (Omid Dabbaghchi Mokri)
+  if (steps) {
+    const re = /const ([\w$]+)=([\w$]+)\.pine\?\.syminfo\?\.mincontract;return typeof \1=="number"&&\1>0\?\1:1e-6/;
+    if (re.test(body)) body = body.replace(re, (m, e, t) => m.slice(0, -4) + '(__k=>__k>=0?+("1e-"+__k):1e-6)((' + JSON.stringify(steps) + ')[String(' + t + '.pine?.syminfo?.ticker||"")])');
+    else missed.push('order size step');
+  }
+  // m. (only for the scripts worked out on TradingView's depth) request.security on a higher timeframe reads its history from
+  //    30 days before the chart's first bar; TradingView has it from much earlier, so a daily or 4-hour level of the first
+  //    months was missing. With ext, that many more bars of the higher timeframe are read (Omid Dabbaghchi Mokri)
+  if (ext) {
+    const re = /([\w$]+)=Math\.max\(1e3\*60\*60\*24\*30,2\*([\w$]+)\*1e3\)/, q = /([\w$]+)=([\w$]+)\.sDate\|\|\(\2\.marketData\?\.length>0\?\2\.marketData\[0\]\.openTime:void 0\),[\w$]+=[\w$]+\?void 0:\1\?\1-/.exec(body);
+    if (re.test(body) && q) body = body.replace(re, (m, v, h) => v + '=Math.max(1e3*60*60*24*30,2*' + h + '*1e3,' + q[2] + '.marketData?.length>1&&' + h + '*1e3>' + q[2] + '.marketData[1].openTime-' + q[2] + '.marketData[0].openTime?' + (ext | 0) + '*' + h + '*1e3:0)');
+    else missed.push('higher timeframe history');
+  }
   return { body, missed };
 }
 export function patchCore(body) {
