@@ -6,7 +6,7 @@
 # script saved there since the last start joins in. If the new version does not come up, the old one is put back.
 # Indicator code stays in the vault; nothing here reads or stores it.
 set -Eeuo pipefail
-COMMIT="888d52125afc565f1f8eedf5172c7b906d82b3af"
+COMMIT="de1a36f6a962627a0fb9ecbe9b1c3e4c0cdca0ad"
 DIR=/opt/entekhab/indicators
 ok()  { echo "[OK] $*"; }
 say() { echo "[..] $*"; }
@@ -21,9 +21,9 @@ cd "$DIR"
 say "1/3 files"
 OLD="$DIR/old-$(date -u +%Y%m%d-%H%M%S)"; mkdir -p "$OLD"; cp -p runner.mjs markets.mjs corefix.mjs "$OLD/"
 get() { curl -fsSL "https://raw.githubusercontent.com/omidmokri/coinkurd/$COMMIT/server/indicators/$1" -o "$1.new" || die "$1 did not download"; echo "$2  $1.new" | sha256sum -c --quiet || { rm -f "$1.new"; die "$1 did not match its checksum"; }; }
-get runner.mjs d37f271f2fc37a0047da936d2e830a50d9703d7225a78757422d11d757ed1f57
+get runner.mjs 438866bab89b5dadb566586a95b021c3d924df4bdc9a7c39d7f19b482830d1bb
 get markets.mjs 1f74a7a7aa50139a84f1fec0294767b256f4be6ff0d945bb9282efa8f6fe5c67
-get corefix.mjs c28aa94464a581ec2f3a2e44a37800e889833b0fbf93f1840f6e6618a07c3be2
+get corefix.mjs a0c0758621ad9868c0c96b722d624a887c1e9bf825f846d9fd08979b167b632c
 mv runner.mjs.new runner.mjs; mv markets.mjs.new markets.mjs; mv corefix.mjs.new corefix.mjs
 ok "files checked (the old ones are in $OLD)"
 
