@@ -497,24 +497,31 @@
     }
     if (z.tt && hit) g.hits.push({ k: C.k, r: hit, tt: z.tt });
   }
-  function trades(C) {                          /* strategy entries and exits as TradingView marks them */
-    var g = C.g, ctx = C.ctx, font = fontOf('small');
+  /* strategy entries and exits as TradingView marks them: one order is one mark with its whole size (an entry closed in parts
+     comes as several trades of the same order), and orders on the same candle stand one after the other, away from the price
+     (Omid Dabbaghchi Mokri) */
+  function trades(C) {
+    var g = C.g, ctx = C.ctx, font = fontOf('small'), lh = fpx('small') * 1.25, s = 8, O = {}, L = [], at = {};
+    function ord(l, buy, nm, q) {
+      var k = Math.round(l) + '|' + (buy ? 1 : 0) + '|' + nm, o = O[k];
+      if (!o) { o = O[k] = { l: l, buy: buy, nm: nm, q: 0 }; L.push(o); }
+      o.q += Math.abs(q);
+    }
     g.sc.TR.forEach(function (tr) {
       var long = tr.q > 0, e = lOf(g, tr.et); if (e == null) return;
       var ex = tr.xt != null ? lOf(g, tr.xt) : null;
-      function mark(l, buy, txt, price) {
-        var x = C.X(l), b = g.bars[Math.max(0, Math.min(g.n - 1, Math.round(l)))]; if (x == null || !b) return null;
-        var c = buy ? 'rgba(41,98,255,1)' : 'rgba(255,82,82,1)', y = C.Y(buy ? b.l : b.h); if (y == null) return null;
-        var y0 = buy ? y + 4 : y - 4, s = 8;
-        ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x + s / 2, y0 + (buy ? s : -s)); ctx.lineTo(x - s / 2, y0 + (buy ? s : -s)); ctx.closePath(); ctx.fill();
-        if (txt) textBlock(ctx, txt, x, buy ? y0 + s + 2 : y0 - s - 2, font, c, 'center', buy ? 'top' : 'bottom');
-        var yp = num(price) ? C.Y(price) : null; return yp == null ? null : [x, yp];
-      }
-      var a = mark(e, long, (tr.ei || '') + '\n' + (long ? '+' : '') + tr.q, tr.ep);
-      if (ex != null) {
-        var b = mark(ex, !long, (tr.xi || '') + '\n' + (long ? '-' : '+') + Math.abs(tr.q), tr.xp);
-        if (a && b) { ctx.strokeStyle = 'rgba(120,123,134,.9)'; ctx.lineWidth = 1; ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); ctx.setLineDash([]); }
-      }
+      ord(e, long, tr.ei || '', tr.q); if (ex == null) return; ord(ex, !long, tr.xi || '', tr.q);
+      var x1 = C.X(e), x2 = C.X(ex), y1 = num(tr.ep) ? C.Y(tr.ep) : null, y2 = num(tr.xp) ? C.Y(tr.xp) : null;
+      if (x1 == null || x2 == null || y1 == null || y2 == null) return;
+      ctx.strokeStyle = 'rgba(120,123,134,.9)'; ctx.lineWidth = 1; ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.setLineDash([]);
+    });
+    L.forEach(function (o) {
+      var x = C.X(o.l), b = g.bars[Math.max(0, Math.min(g.n - 1, Math.round(o.l)))]; if (x == null || !b) return;
+      var y = C.Y(o.buy ? b.l : b.h); if (y == null) return;
+      var d = o.buy ? 1 : -1, k = Math.round(o.l) + '|' + d, c = o.buy ? 'rgba(41,98,255,1)' : 'rgba(255,82,82,1)', y0 = y + d * (4 + (at[k] || 0));
+      ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x + s / 2, y0 + d * s); ctx.lineTo(x - s / 2, y0 + d * s); ctx.closePath(); ctx.fill();
+      textBlock(ctx, o.nm + '\n' + (o.buy ? '+' : '-') + (+o.q.toPrecision(10)), x, y0 + d * (s + 2), font, c, 'center', o.buy ? 'top' : 'bottom');
+      at[k] = (at[k] || 0) + s + 2 + 2 * lh + 4;
     });
   }
   /* tables: real HTML on top of the pane, at the script's position, with merged cells, sizes and colours */
