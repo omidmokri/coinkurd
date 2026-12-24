@@ -218,8 +218,8 @@
     tk.forEach(function (t) { if (SYN[t]) ex[t] = SYN[t]; });
     (IDX.faq || []).forEach(function (f) {
       var s = score(f._h, tk, q, ex) + score(f._a || "", tk, "", {}) * .25;
-      if (name && f._n.indexOf(name) >= 0) s += 9;
-      if (s > 0) out.push({ s: s * (BOOST[f.g] || BOOST.faq), faq: f });
+      var own = !!name && f._n.indexOf(name) >= 0; if (own) s += 9;
+      if (s > 0) out.push({ s: s * (BOOST[f.g] || BOOST.faq), faq: f, own: own });
     });
     (IDX.docs || []).forEach(function (d) {
       var s = score(d._h, tk, q, ex); var own = name && d._n.indexOf(name) >= 0; if (own) s += d.g === "term" ? 30 : 9; if (s > 0) out.push({ s: s * (BOOST[d.g] || 1), doc: d, own: own });
@@ -353,7 +353,8 @@
       else if (!lv && (!hits.length || hits[0].weak)) html += tgBtn();
       wait.innerHTML = html; selfTr(wait);
       body.scrollTop = body.scrollHeight;
-      if (!lv) aiAnswer(qs, hits);
+      /* the site's own words for the very thing that was asked need no second answer under them (it was weak in Kurdish, and the free daily cap is kept for real questions) */
+      if (!lv && !(hits[0] && hits[0].faq && hits[0].own)) aiAnswer(qs, hits);
     });
   }
 
