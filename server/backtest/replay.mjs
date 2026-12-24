@@ -208,11 +208,20 @@ const CLOCK_JS = `
 })();
 `;
 // each market's smallest order step, as the live server gives it to a strategy
+let steps = null;
 async function lotSteps() {
-  const o = {};
+  if (steps) return steps; const o = {};
   for (const s of plan.syms) { try { const j = await getJ(`${BN}/api/v3/exchangeInfo?symbol=${s}USDT`), st = +j.symbols[0].filters.find(f => f.filterType === 'LOT_SIZE').stepSize, k = Math.round(-Math.log10(st)); if (k >= 0 && k <= 8) o[s + 'USDT'] = k; } catch { } }
-  return Object.keys(o).length ? o : null;
+  return steps = Object.keys(o).length ? o : null;
 }
+// The live server's engine fixes must really be in what the page gets. They are counted here when they go in, and the first
+// result is refused without them: a test on another engine than the live one would give numbers that mean nothing.
+const FIXED = { engine: 0, core: 0, fault: '' };
+function fixed(what, before, x, bad) {
+  if (x.body === before || !x.body || bad) FIXED.fault = 'the ' + what + ' fixes did not go in'; else FIXED[what]++;
+}
+function fixesIn() { if (!FIXED.fault && !(FIXED.engine && FIXED.core)) FIXED.fault = 'the page ran without the engine fixes'; return !FIXED.fault; }
+function stopForFixes() { writeAtomic(progF, JSON.stringify({ stage: 'stopped', why: FIXED.fault, at: Math.floor(Date.now() / 1000) })); log('stopped:', FIXED.fault); process.exit(0); }
 const json = (route, status, o) => route.fulfill({ status, contentType: 'application/json; charset=utf-8', body: JSON.stringify(o) });
 async function routes(ctx) {
   await ctx.route(new RegExp('^' + V + '/runner\\.js(\\?.*)?$'), async route => { const r = await route.fetch(); await route.fulfill({ response: r, body: patchRunner(await r.text()) }); });
@@ -229,7 +238,9 @@ async function routes(ctx) {
       ["    if (i1 !== undefined) raw.push({ i: i1,", "    if (i1 !== undefined) { const z = tr.status === 'closed' ? barOf(tr.exit_time, tr.exit_bar_index) : undefined; TRQ.push([sec(bars[i1].openTime), tr.size > 0 ? 1 : -1, +tr.entry_price || 0, Math.abs(tr.size), z === undefined ? 0 : sec(bars[z].openTime), +tr.exit_price || 0]); }\n    if (i1 !== undefined) raw.push({ i: i1,"],
       ["  const counts = { lines:", `  const counts = { q: TRQ.slice(-${DEEP ? 6000 : 400}), lines:`]];
     if (TQ.every(([a]) => body.split(a).length === 2)) for (const [a, b] of TQ) body = body.replace(a, () => b); else log('runner core changed: the strategy trades are not read');
-    const fx = patchCore(body); body = fx.body;
+    const fx = patchCore(body);
+    fixed('core', body, fx);
+    body = fx.body;
     if (fx.missed.length) log('runner core changed:', fx.missed.length, 'engine fixes did not apply');
     await route.fulfill({ response: r, body });
   });
@@ -241,7 +252,10 @@ async function routes(ctx) {
     const nd = (t, k) => '(' + t + '&&' + t + '.' + k + '?' + t + '.' + k + '.type+(' + t + '.' + k + '.type==="Identifier"?(/^\\$/.test(' + t + '.' + k + '.name)?":"+' + t + '.' + k + '.name.replace(/\\$/g,"S"):":own"):' + t + '.' + k + '.type==="MemberExpression"&&' + t + '.' + k + '.property&&' + t + '.' + k + '.property.type==="Identifier"?(/^(\\$|const|let|var|glb|params|_)/.test(' + t + '.' + k + '.property.name)?"."+' + t + '.' + k + '.property.name.replace(/\\$/g,"S").replace(/_[A-Za-z].*$/,"_x"):".own"):""):"-")';
     if (re.test(body)) body = body.replace(re, (m, t, f, E) => m.slice(0, -1) + '+" obj="+' + nd(t, 'object') + '+" prop="+' + nd(t, 'property') + ')');
     else log('engine changed: the member-access note did not apply');
-    const px = patchPinets(body, DEEP ? 20000 : 0, DEEP ? await lotSteps() : null, DEEP ? 1 : 0);   // the last: higher timeframes start where TradingView's do body = px.body;
+    // the last argument: a strategy's higher timeframes start where TradingView's do
+    const px = patchPinets(body, DEEP ? 20000 : 0, DEEP ? await lotSteps() : null, DEEP ? 1 : 0);
+    fixed('engine', body, px, DEEP && px.missed.includes('higher timeframe history'));
+    body = px.body;
     if (px.missed.length) log('engine changed:', px.missed.length, 'engine fixes did not apply');
     await route.fulfill({ response: r, body });
   });
@@ -278,6 +292,7 @@ async function signIn(page) {
 const again = new Map(); let ctx, page; const flying = new Map(); let lastOut = Date.now(), fresh = 0, freshAt = 0;
 function onOut(r) {
   if (!r || !ID_RE.test(r.id)) return;
+  if (!fixesIn()) stopForFixes();
   if (r.e === 'code' || r.e === 'engine') return;                   // not the script's fault: tried again
   const key = [r.id, r.k, r.tf, r.cut].join('|'); if (done.has(key)) return;
   if (r.e === 'data') { const n = (again.get(key) || 0) + 1; again.set(key, n); lastOut = Date.now(); if (n < 3) return; }   // no candles: asked again in the next pass, written down the third time
@@ -291,7 +306,7 @@ async function open() {
   await page.goto(VAULT + '/runner', { waitUntil: 'domcontentloaded', timeout: 60e3 });
   await signIn(page);
   await page.goto(VAULT + '/runner', { waitUntil: 'domcontentloaded', timeout: 60e3 });
-  for (let i = 0; i < 60; i++) { const r = await page.evaluate(() => (window.__btReady ? window.__btReady() : 0)).catch(() => 0); if (r === 1) { await page.evaluate(() => window.__btQuiet()); lastOut = Date.now(); log('runner page open'); return; } if (r < 0) break; await sleep(1000); }
+  for (let i = 0; i < 60; i++) { if (FIXED.fault) stopForFixes(); const r = await page.evaluate(() => (window.__btReady ? window.__btReady() : 0)).catch(() => 0); if (r === 1) { await page.evaluate(() => window.__btQuiet()); lastOut = Date.now(); log('runner page open'); return; } if (r < 0) break; await sleep(1000); }
   throw new Error('the runner page did not get ready');
 }
 // runs every unit of the list (skipping what is done), three times at most
@@ -301,6 +316,7 @@ async function work(units, stage) {
   for (let pass = 0; pass < 3; pass++) {
     const q = units.map(u => ({ ...u, ids: left(u) })).filter(u => u.ids.length); let fails = 0;
     while (q.length || flying.size) {
+      if (FIXED.fault) stopForFixes();
       try {
         // a long history leaves memory behind: the page is opened afresh after every few runs
         if (DEEP && page && !flying.size && fresh - freshAt >= 4) { try { await page.close(); } catch { } page = null; }
@@ -362,7 +378,7 @@ async function main() {
   await routes(ctx);
   if (DEEP) {
     const ids = plan.main, live = (s, tf) => { try { return JSON.parse(readFileSync(path.join(LIVE, encodeURIComponent(s) + '~' + tf + '.json'), 'utf8')); } catch { return {}; } };
-    log('strategy:', ids.join(', '));
+    await lotSteps(); log('strategy:', ids.join(', '), '· order steps', JSON.stringify(steps));
     await work(TFL.flatMap(tf => plan.syms.map(s => ({ s, tf, cut: plan.end[tf], ids }))), 'strategy');
     const say = async () => { const C = {}; for (const s of plan.syms) for (const tf of TFL) C[s + tf] = (await deepBars(s, tf)).filter(r => r[0] + secOf(tf) <= plan.end[tf]);
       const { text, data } = deepReport({ ids, plan, done, candles: C, secOf, live }); writeAtomic(path.join(OUT, 'strategy.json'), JSON.stringify(data)); writeAtomic(path.join(OUT, 'strategy.txt'), text); return text; };
