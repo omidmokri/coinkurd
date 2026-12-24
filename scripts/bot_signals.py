@@ -65,10 +65,13 @@ SHOWN = {"kurdistan-roj": ("روژ کردستان", "ڕۆژی کوردستان")
          "kurdistani-mokri-strategy": ("Kurdistani Mokri Strategy", "Kurdistani Mokri Strategy")}
 # what the engine's scan follows: his strategies with a clear way in and out, on the site's own timeframes
 RSI, MOKRI, OMID, ROJ = "kurdistan-roj-rsi", "kurdistani-mokri-strategy", "kurdistan-omid-d-mokri", "kurdistan-roj"
-SCAN = {ROJ: ("1d", "4h", "1h", "15m"), MOKRI: ("1d", "4h", "1h", "15m"), RSI: ("1d", "4h", "1h", "15m"), OMID: ("1d", "4h", "1h", "15m")}
+SCAN = {ROJ: ("1d", "4h", "1h", "15m"), MOKRI: ("1d", "4h", "1h", "15m"), RSI: ("1d", "4h", "1h", "15m")}
+# Kurdistan Omid D Mokri is left out: the engine runs it on 1000 candles, and each new run gave other trades (19:07 UTC, 2026-12-24),
+# so its signal could be one that TradingView, with its 20,000 candles, does not have. Back in when its run is as deep.
 CLOSED = {MOKRI}                                            # its run holds closed candles only
 AT_OPEN = {OMID}                                            # its orders fill at the open of the candle after the signal, the others' in or at the end of theirs
-WIDE = {MOKRI: 0.75, OMID: 0.6}                              # room for the indicator's own table, as a share of the candles shown
+HEAD = {OMID: 0.33}                                         # the part of the picture's height its table takes at the top
+WIDE = {MOKRI: 0.75, OMID: 0.45, ROJ: 0.52}                             # room for the indicator's own table, as a share of the candles shown
 REST = 610                                                  # the engine runs one market at most once in ten minutes
 CAP = {"day": 14, "15m": 5, "hour": 4}                      # new trades from the engine in 24 hours, of them on 15m, in one hour
 ECODE = re.compile(r"^(?:MK|R)?[LS](x|X|a|b|c|h|r)?$")
@@ -427,7 +430,11 @@ def words(x, tr=None, lv=None, entry=None, cur=None):
                 L.append(f"⚖️ سود تا هدف آخر {fa(f'{lv['rr']:.1f}')} برابر ضرر احتمالیه.")
             L.append(f"❌ اگه قیمت به {num(lv['stop'])} برسه، سیگنال باطله.")
         elif x["mk"]:
-            L.append("❌ اگه قیمت از لبه‌ی روبه‌روی الگو رد بشه، سیگنال باطله.")
+            L.append("🛑 حد ضرر: اندیکاتور براش عدد ننوشته؛ اگه قیمت از لبه‌ی روبه‌روی الگو رد بشه، سیگنال باطله.")
+            K.append("وەستاندنی زیان: ئیندیکاتۆرەکە ژمارەی بۆ نەنووسیوە؛ لێواری بەرامبەری نەخشەکە سنوورەکەیە.")
+        elif lv:
+            L.append("🛑 حد ضرر: اندیکاتور الان عددی براش روی چارت ننوشته.")
+            K.append("وەستاندنی زیان: ئیندیکاتۆرەکە ئێستا ژمارەی بۆ نەنووسیوە.")
         if lv and (lv["tps"] or lv["stop"]):
             K.append((f"ئامانج: {' · '.join(num(v) for v in lv['tps'])}" if lv["tps"] else "") +
                      (f" · وەستاندنی زیان: {num(lv['stop'])}" if lv["stop"] else ""))
@@ -463,10 +470,14 @@ def words(x, tr=None, lv=None, entry=None, cur=None):
 CSS_PAGE = """.pm-top,.pm-rtb,.pm-tools,.pm-bot,.pm-side,.pm-rail,.pm-tip,.pm-msg,.pm-toast,#toast,.pm-selbar,.pm-odhud,.pm-macro,header,footer,.ek-fab,#ek-ask,[class*=support],[class*=toast]{display:none!important}
 #pro{position:fixed!important;inset:0!important;height:auto!important;border:0!important;border-radius:0!important;z-index:2147483000!important}
 .pm-leg{display:none!important}"""
-JS_READY = """([id, sym, tf]) => { const P = window.PRO, a = P && P.app && P.app.active(); if (!a || !a.bars || !a.bars.length || a.cfg.sym !== sym || a.cfg.tf !== tf) return false;
-  if (!id) return true; const s = P.ind.OURS && P.ind.OURS.sceneOf('our_' + id.replace(/[^a-z0-9]/g, ''), sym, tf, null); return !!(s && s.st === 'ok' && a.cfg.inds.some(x => x.id === 'our_' + id.replace(/[^a-z0-9]/g, ''))); }"""
-JS_VIEW = """([from, to, pad]) => { const a = window.PRO.app.active(), b = a.bars; const at = t => { let j = 0; for (let i = 0; i < b.length; i++) if (b[i].t <= t) j = i; return j; };
-  const l = at(from), r = at(to); a.chart.timeScale().setVisibleLogicalRange({ from: l - 1, to: r + pad }); return [l, r, b.length, b[r].t, b[r].c]; }"""
+JS_READY = """([id, sym, tf, et, ei, xt]) => { const P = window.PRO, a = P && P.app && P.app.active(); if (!a || !a.bars || !a.bars.length || a.cfg.sym !== sym || a.cfg.tf !== tf) return false;
+  if (!id) return true; const s = P.ind.OURS && P.ind.OURS.sceneOf('our_' + id.replace(/[^a-z0-9]/g, ''), sym, tf, null); return !!(s && s.st === 'ok' && (s.sc.TR || []).some(t => t.et === et && t.ei === ei && (!xt || t.xt === xt)) && a.cfg.inds.some(x => x.id === 'our_' + id.replace(/[^a-z0-9]/g, ''))); }"""
+JS_VIEW = """([from, to, pad, lv, top]) => { const app = window.PRO.app.active(), b = app.bars, n = b.length - 1; const at = t => { let j = 0; for (let i = 0; i < b.length; i++) if (b[i].t <= t) j = i; return j; };
+  const r = at(to), end = n - r <= 12 ? n : r, l = Math.max(0, at(from) + (end - r)); app.chart.timeScale().setVisibleLogicalRange({ from: l - 1, to: end + pad });
+  if (lv) { let lo = Infinity, hi = -Infinity; for (let i = l; i <= Math.min(n, end + Math.floor(pad)); i++) { lo = Math.min(lo, b[i].l); hi = Math.max(hi, b[i].h); }
+    const R = hi - lo; lv.forEach(p => { if (p > lo - R * 0.8 && p < hi + R * 0.8) { lo = Math.min(lo, p); hi = Math.max(hi, p); } });
+    const H = (hi - lo) / (1 - top - 0.05); app.main.priceScale().setVisibleRange({ from: lo - 0.05 * H, to: hi + top * H }); }
+  return [l, end, b.length, b[r].t, b[r].c]; }"""
 JS_MARK = """([t, price, up, text]) => { const a = window.PRO.app.active(), b = a.bars; let j = 0; for (let i = 0; i < b.length; i++) if (b[i].t <= t) j = i;
   const x = a.chart.timeScale().logicalToCoordinate(j), y = a.main.priceToCoordinate(price); if (x == null || y == null) return false;
   const e = document.createElement('div'); e.textContent = (up ? '▲ ' : '▼ ') + text; e.dir = 'ltr';
@@ -559,17 +570,21 @@ def picture(x, tr=None, sc=None, lv=None):
             pg = cx.new_page()
             pg.goto(f"{SITE}/market/" + (f"#ours={x['ind']}&s={x['sym']}&tf={x['tf']}" if engine else ""), wait_until="domcontentloaded", timeout=45000)
             pg.add_style_tag(content=CSS_PAGE)
-            pg.wait_for_function(JS_READY, arg=[x["ind"] if engine else "", x["sym"], x["tf"]], timeout=60000, polling=400)
+            # the drawing on the page must hold this very trade, not an older run of the engine
+            pg.wait_for_function(JS_READY, arg=[x["ind"] if engine else "", x["sym"], x["tf"], *([tr["et"], tr["ei"], tr["xt"] if x["kind"] == "exit" else 0] if engine else [0, "", 0])], timeout=60000, polling=400)
             pg.evaluate("document.fonts.ready.then(() => true)")
             pg.wait_for_timeout(1500)
             a, b = view(x, tr, sc)
             # room on the right for the indicator's own table and for the names of its targets
             pad = round((WIDE.get(x["ind"], 0.42) if engine else 0.08) * (b - a) / SEC[x["tf"]])
-            got = pg.evaluate(JS_VIEW, [a, b, pad])
+            # the script's table lies at the top right: the candles and this trade's levels are shown below it, not under it
+            show = [v for v in [lv["entry"], lv["stop"], lv["now"], *lv["tps"]] if v] if engine and lv else None
+            args = [a, b, pad, show, HEAD.get(x["ind"], 0.06)]
+            got = pg.evaluate(JS_VIEW, args)
             if got[1] - got[0] < 40 or got[3] != b:
                 raise RuntimeError(f"the chart does not hold the candle of the signal ({got}, {b})")
             pg.wait_for_timeout(1500)
-            pg.evaluate(JS_VIEW, [a, b, pad])
+            pg.evaluate(JS_VIEW, args)
             pg.wait_for_timeout(700)
             if not engine:
                 pg.evaluate(JS_MARK, [b, x["price"], x["side"] == "buy", num(x["price"])])
@@ -677,6 +692,8 @@ class Desk:
                     continue                                # after its entry, on the next round
                 if not (e and e[1]):
                     continue                                # its entry is not in the group, so its exit says nothing there
+            elif x["ind"] not in SCAN:
+                continue
             elif now - x["at"] > min(LATEST, 2 * SEC[x["tf"]]):
                 self.done(i)
                 continue
@@ -802,7 +819,9 @@ class Scan:
 
     def __init__(self, desk):
         self.desk, self.due, self.live, self.n = desk, {}, {}, {"ok": 0, "old": 0, "none": 0}
-        self.keys = [(i, s, tf) for tf in ("1d", "4h", "1h", "15m") for i, tfs in SCAN.items() if tf in tfs for s in COINS if s != "TON"]   # Binance has no candles of TON to check against
+        # trades posted before their indicator left the list are followed to their end
+        old = {(q[4], q[1], q[2]) for q in desk.d["new"] if q[4] and q[4] not in SCAN}
+        self.keys = sorted(old) + [(i, s, tf) for tf in ("1d", "4h", "1h", "15m") for i, tfs in SCAN.items() if tf in tfs for s in COINS if s != "TON"]   # Binance has no candles of TON to check against
 
     def round(self, now=None, many=8, get=None):
         now, get = now or time.time(), get or scene

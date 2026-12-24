@@ -181,6 +181,8 @@ ok(len(sent) == k0 and not D3.jobs, "taken back by the engine before it went out
 W = B.written(47087.09, {"L": [{"x": 5, "y": 47087.09, "tx": "🚦 \u2066+4.93%\u2069"}, {"x": 5, "y": 46160.8, "tx": "🛑 \u206646,160.78\u2069"}]})
 ok(W["stop"] == 46160.8 and W["tps"] == [], "stop from the name beside its line")
 W = B.written(48042.6, {"L": [{"x": 5, "y": 48042.6, "tx": "📍"}, {"x": 5, "y": 49383.1, "tx": "💰1"}, {"x": 5, "y": 50723.7, "tx": "💯2"}, {"x": 1, "y": 49588, "tx": "💰"}]})
+n9 = len(D3.jobs); D3.offer(B.events(B.OMID, "ADA", "4h", sc_of([T(t1 + 28 * H)]), t1 + 28 * H + 9), t1 + 28 * H + 9)
+ok(len(D3.jobs) == n9 and B.OMID not in B.SCAN, "a strategy whose trades change from run to run gives no signal")
 ok(W["tps"] == [49383.1, 50723.7] and B.written(9, {"L": [{"x": 5, "y": 9, "tx": "▲ 9 +1R"}, {"x": 5, "y": 12, "tx": "💰 TP3 12"}]})["tps"] == [] and B.written(1, {"L": [{"x": 5, "y": 2, "tx": "📍"}]})["tps"] == [], "targets only of this very entry")
 lab = {"L": [{"x": 5, "y": 59.45, "tx": "📍"}, {"x": 5, "y": 63.1, "tx": "💰1"}], "G": [dict(flat(59.45, T0 - 14400))]}
 ok(B.written(59.791, lab, T0, 14400)["tps"] == [63.1] and B.written(59.791, lab, T0 + 90 * 14400, 14400)["tps"] == [], "a pattern's edge beside the fill: only when its line begins with this trade")

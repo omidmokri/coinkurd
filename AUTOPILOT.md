@@ -1941,6 +1941,8 @@ is untouched.
   `cloudflare/tv-webhook/worker.js` v2 waits for the owner's Deploy: until then the old plain line still comes beside each post. v2 sends the plain line only when the bot has not asked
   for 15 minutes, and keeps alerts that arrive in the same second (the old one could overwrite one with the other).
   Since the evening of the same day the signals come from the site's own engine («بذار از سایت خودمون دستور بره … اندیکاتورهایی که با تایم فریممون یکی هست»): class `Scan` asks the
-  engine for Kurdistan Roj, Kurdistani Mokri Strategy, Kurdistan Roj RSI and Kurdistan Omid D Mokri on 15m, 1h, 4h, 1D of nine coins right after each candle closes. Entries only from
+  engine for Kurdistan Roj, Kurdistani Mokri Strategy and Kurdistan Roj RSI on 15m, 1h, 4h, 1D of nine coins right after each candle closes. Entries only from
   settled candles, each price checked on Binance's own candle; exits only of trades that were posted. An alert of TradingView and the engine's trade share one id (`eid`), so one post.
   Limit of new trades (`CAP`): 14 a day, 4 an hour, 5 a day on 15m; Kurdistan Roj on 1h/4h/1D is outside it. Two indicators saying the same on one candle: one post.
+  Kurdistan Omid D Mokri was taken out the same evening: on the engine's 1000 candles two runs a few candles apart differed in 229 trades and agreed in 47 (Roj 20 of 20, Roj RSI 79 of 79).
+  It needs a run as deep as TradingView's (20,000 candles), like the Mokri Strategy's, before its signals can be trusted.
