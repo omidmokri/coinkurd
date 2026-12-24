@@ -507,6 +507,94 @@
      "مۆدێلی BLS بۆ مەزەندەکردنی دامەزراندنی کۆمپانیا تازە دامەزراو و داخراوەکان کە هێشتا لە نموونەکەدا نین."
     ]
    ]
+  },
+  "en": {
+   "title": "US Migration and Labor Force Supply: Impact on the Monthly Breakeven Employment Rate",
+   "dek": "Educational Guide to Quantifying the US Monthly Breakeven Employment Rate: Learn how declining net migration lowers labor force growth and why the Nonfarm Payrolls figure should be evaluated using this new metric rather than past years' benchmarks.",
+   "sections": [
+    {
+     "h": "Context: Negative November Employment and Downward Unemployment",
+     "t": [
+      "The US Bureau of Labor Statistics (BLS) report showed that nonfarm payroll employment was virtually unchanged in November 2026 (-6,000) and the unemployment rate was 4.0%. Concurrently, the September figure was revised from +60,000 to +3,000 and the October figure from +165,000 to +144,000; a cumulative 78,000 lower than previously estimated.",
+      "The LSEG analyst consensus for November was 90,000, and the actual result came in significantly lower; nevertheless, instead of rising, unemployment ticked down from 4.1% to 4.0% because the labor force shrank. Fortune described this situation as \"jobless growth\", writing that the number of out-migrants from the country exceeded in-migrants by 28,344.",
+      "In the markets, the 10-year US Treasury yield stood at 5.02% on December 21, the US Dollar Index at 106.16 with a 7.85% annual gain, and the S&P 500 at 7349.16; therefore, the correct interpretation of the employment figure holds direct significance for interest rate and dollar pricing."
+     ]
+    },
+    {
+     "h": "Concept: What is Breakeven Employment and What Comprises It?",
+     "t": [
+      "Breakeven Employment Growth is the number of new jobs required each month to keep the unemployment rate constant. This figure fundamentally stems from labor force growth: growth in the working-age population, multiplied by the participation rate, multiplied by the employed share of the labor force (i.e., one minus the unemployment rate).",
+      "In the US, net migration has supplied a large share of working-age population growth. Brookings estimates that breakeven employment has dropped from about 190,000 per month in 2024 to approximately 15,000 to 30,000 in 2026, and forecasts 2026 net migration between −890,000 and −340,000.",
+      "Direct Consequence: An employment figure that was called \"weak\" two years ago can today be sufficient to keep unemployment steady. This very November figure, if measured by the old benchmark, is recessionary; by the new benchmark, it is close to breakeven."
+     ]
+    },
+    {
+     "h": "Research Evidence: Migration, Unemployment, and Participation",
+     "t": [
+      "Furlanetto and Robstad (2019) in the Review of Economic Dynamics, using a sign-restricted SVAR model on Norwegian data from 1990 to 2014, demonstrated that an exogenous migration shock reduces unemployment, even among native workers, and has a small positive effect on prices.",
+      "Peri (2016) in the Journal of Economic Perspectives describes migration as a persistent force on countries' populations and employment, concluding that the general equilibrium effects of migration on relative and absolute wages have been small; hence, in analyzing breakeven employment, the primary channel of migration is the volume of the labor force.",
+      "Armenter et al. (2014) in Brookings Papers on Economic Activity showed that a significant portion of the decline in labor force participation stems from a drop in youth participation, and many of these trends began a decade or more prior to the financial crisis; meaning this decline is not merely cyclical, native labor force growth is also sluggish, and the burden of supporting growth has fallen on migration."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Evaluating the Employment Report Using the Breakeven Benchmark",
+     "t": [
+      "Step One: Calculate the three-month moving average of nonfarm payroll employment after revisions; a single month is volatile on its own.",
+      "Step Two: Compare this average with the current breakeven range (not the figure from past years). Fortune cites current breakeven at 20,000 per month and Brookings at 15,000 to 30,000.",
+      "Step Three: Read the unemployment rate alongside the labor force; a drop in unemployment driven by a shrinking labor force is not a sign of demand strength.",
+      "Step Four: Account for the BLS business birth-death model; the net birth-death forecast for November 2026 is -57k (unadjusted) and can magnify estimation error at turning points."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Constructing the Breakeven Figure from Scratch",
+     "t": [
+      "Step 1, Three-Month Average: September +3,000, October +144,000, and November -6,000. The sum is 141,000 and the average is 47,000 per month.",
+      "Step 2, Migration Share: The midpoint of the Brookings 2026 net migration range is −615,000 per year, which translates to -51,250 per month. Assuming a participation rate of 0.65 for migrants, the monthly change in the labor force from this channel is -33,312.5.",
+      "Step 3, Native Labor Force Share: Assumed native growth of 50,000 per month. With unemployment at 4.0%, the employed share is 0.96; thus the native share of breakeven is 48,000 and the migration share is -31,980, making total breakeven 16,020 per month, which falls within the Brookings range of 15,000 to 30,000.",
+      "Step 4, Comparison: The three-month average of 47,000 is about 30,980 above the calculated breakeven, but November itself is 22,020 below it.",
+      "Step 5, Unemployment Sensitivity: If the November shortfall of 22,020 is repeated for twelve months, a cumulative deficit of 264,240 accumulates. With an assumed labor force of 170,000,000, the unemployment rate rises by about 0.155 percentage points; a figure smaller than what the old 190,000 benchmark implied."
+     ]
+    },
+    {
+     "h": "Risk Execution and Pitfalls to Avoid",
+     "t": [
+      "Migration forecasts have a very wide range; the distance between the two ends of the Brookings range for 2026 is 550,000, so the breakeven figure must also be reported as a range.",
+      "Revisions can change the picture: in a single report, 78,000 was shaved off the previous two months. Reacting to the initial print without waiting for revisions elevates interpretation risk.",
+      "The Federal Reserve's median forecast for unemployment is 4.1% in 2026 and 4.2% in 2027; if the market reads employment figures using the old benchmark, it may misprice monetary policy expectations. This is educational material, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the three-month employment moving average after revisions.",
+    "Compare the employment figure to today's breakeven range, not past years' benchmarks.",
+    "Read labor force changes and the participation rate alongside the unemployment rate.",
+    "Obtain net migration forecasts from multiple sources and construct a range.",
+    "Examine the contribution of the business birth-death model in turning months."
+   ],
+   "mistakes": [
+    "Calling any figure below 100k weak without regard for declining labor force growth.",
+    "Interpreting a drop in unemployment as labor market strength when the labor force has shrunk.",
+    "Using a fixed number for breakeven instead of a range.",
+    "Assuming migration primarily shifts wages; evidence shows a small wage impact."
+   ],
+   "terms": [
+    [
+     "Breakeven Employment Growth",
+     "The number of monthly jobs that keeps the unemployment rate constant and depends on labor force growth."
+    ],
+    [
+     "Net Migration",
+     "The difference between the number of in-migrants and out-migrants of a country over a given period."
+    ],
+    [
+     "Labor Force Participation Rate",
+     "The share of the working-age population that is employed or actively looking for work."
+    ],
+    [
+     "Birth-Death Model",
+     "The BLS model for estimating employment from newly established and closed businesses not yet captured in the sample."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2243,6 +2331,11 @@
    "by": "gemini",
    "from": "fa",
    "at": "2026-12-23T21:05:56+00:00"
+  },
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-24T14:43:59+00:00"
   }
  }
 }
