@@ -965,7 +965,7 @@ _BANNER_ID = {}          # Telegram file_id of the uploaded banner, reused after
 def welcome(chat_id, lang):
     """banner (drawn by bot_art from the site logo) + welcome text, once per /start; the home screen stays short"""
     cap = MN.L(MN.T["welcome"], lang)
-    links = {"inline_keyboard": MN.links_rows(lang)}           # channel, group, guide/site, X, Instagram
+    links = {"inline_keyboard": MN.links_rows(lang)}           # channel, group, guide/site, X, Instagram, Facebook
     if _BANNER_ID.get("id"):
         r = tg("sendPhoto", chat_id=chat_id, photo=_BANNER_ID["id"], caption=cap, parse_mode="HTML", reply_markup=links)
     else:

@@ -20,7 +20,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VER = "55"  # bump to bust caches of chrome.css / chrome.js
+VER = "56"  # bump to bust caches of chrome.css / chrome.js
 LANGS = ("fa", "ckb", "en")
 # Arabic is a layer over the English page (assets/ar.js, scripts/i18n_ar.py). Its «ع» switch shows once the owner
 # turns it on (the file data/ar_on), after the dictionaries are filled and checked.
@@ -374,6 +374,8 @@ SOCIAL = [  # (key, url, icon file, label)  — links taken from the footer of e
     ("yt", "https://www.youtube.com/channel/UCUzxNwejhNtSGaOZaI2ku5w", "youtube", L("یوتیوب", "یوتیوب", "YouTube")),
     ("x", "https://x.com/omid_mokri", "x", L("ایکس (توییتر)", "ئێکس (تویتەر)", "X (Twitter)")),
     ("ig", "https://www.instagram.com/coin_kurd", "instagram", L("اینستاگرام", "ئینستاگرام", "Instagram")),
+    # the Page of the site (made 2026-12-24), never the owner's personal profile — Omid Dabbaghchi Mokri
+    ("fb", "https://www.facebook.com/profile.php?id=61598209371287", "facebook", L("فیسبوک", "فەیسبووک", "Facebook")),
     ("dc", "https://discord.gg/TtT2BHmZyJ", "discord", L("دیسکورد", "دیسکۆرد", "Discord")),
     ("tv", "https://www.tradingview.com/u/Coin_Kurd/", "tradingview", L("تریدینگ‌ویو", "تریدینگ ڤیو", "TradingView")),
 ]

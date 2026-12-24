@@ -10,7 +10,7 @@
 .ek-svg{width:20px;height:20px;flex:0 0 auto;display:block}
 .ek-si{display:inline-block;width:18px;height:18px;flex:0 0 auto;background:currentColor;-webkit-mask:var(--si) center/contain no-repeat;mask:var(--si) center/contain no-repeat}
 .b-telegram{--si:url(/assets/brands/telegram.svg)}.b-youtube{--si:url(/assets/brands/youtube.svg)}.b-x{--si:url(/assets/brands/x.svg)}
-.b-instagram{--si:url(/assets/brands/instagram.svg)}.b-discord{--si:url(/assets/brands/discord.svg)}.b-tradingview{--si:url(/assets/brands/tradingview.svg)}
+.b-instagram{--si:url(/assets/brands/instagram.svg)}.b-facebook{--si:url(/assets/brands/facebook.svg)}.b-discord{--si:url(/assets/brands/discord.svg)}.b-tradingview{--si:url(/assets/brands/tradingview.svg)}
 .b-android{--si:url(/assets/brands/android.svg)}
 .b-chrome{--si:url(/assets/brands/chrome.svg)}
 .b-firefox{--si:url(/assets/brands/firefox.svg)}
@@ -109,7 +109,7 @@
   color:var(--ek-ink)!important;font-size:.84rem;transition:transform .18s,border-color .18s,background .18s}
 .ek-soc .ek-si{width:21px;height:21px;color:var(--c)}
 .ek-soc:hover{transform:translateY(-2px);border-color:var(--c);background:rgba(255,255,255,.07)}
-.s-tg,.s-tgg{--c:#2aabee}.s-yt{--c:#ff2a2a}.s-x{--c:#f1f1f1}.s-ig{--c:#ff4f8b}.s-dc{--c:#7984ff}.s-tv{--c:#3d7bff}
+.s-tg,.s-tgg{--c:#2aabee}.s-yt{--c:#ff2a2a}.s-x{--c:#f1f1f1}.s-ig{--c:#ff4f8b}.s-fb{--c:#3b8bff}.s-dc{--c:#7984ff}.s-tv{--c:#3d7bff}
 .ek-gb{position:absolute;inset-inline-start:25px;top:22px;width:15px;height:15px;border-radius:50%;background:#0b0c0f;display:grid;place-items:center;color:#2aabee}
 .ek-gb .ek-svg{width:12px;height:12px;stroke-width:2.2}
 /* layer 2 — four short columns */
@@ -165,7 +165,7 @@ html.ek-deck #ekf .ek-w{padding-bottom:84px}
 #eks .ek-cur button{background:none;border:0;color:var(--ek-mute);font:700 .85rem var(--ek-font);padding:10px 14px;cursor:pointer;direction:ltr}
 #eks .ek-cur button.on{background:var(--ek-acc);color:#000}
 #eks .ekf-apps{display:flex;gap:8px;flex-wrap:wrap}
-@media (min-width:600px){#eks .ek-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}#eks .ek-socs{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media (min-width:600px){#eks .ek-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}#eks .ek-socs{grid-template-columns:repeat(8,minmax(0,1fr))}}
 
 /* ---------------- search ---------------- */
 #ekq{position:fixed;inset:0;z-index:320;visibility:hidden;font-family:var(--ek-font)}
@@ -404,3 +404,5 @@ html.ek-lite #ekm.closing .ekm-bg{opacity:0;transition-duration:.14s!important}
 html.ek-lite .ekm-in,html.ek-lite #ekm.open .ekm-in{transition:opacity .16s!important}
 html.ek-lite .ekm-cat,html.ek-lite #ekm.open .ekm-cat,html.ek-lite .ekm-pane{transition:none!important}
 html.ek-lite .hero .blob,html.ek-lite #ekf::before{animation:none!important}
+/* eight networks stay on one row on a phone (Facebook joined 2026-12-24) — Omid Dabbaghchi Mokri */
+@media (max-width:430px){#ekf .ekf-soc{gap:4px;flex-wrap:nowrap}#ekf .ekf-soc .ek-soc{width:37px;height:37px;flex:0 0 auto}}

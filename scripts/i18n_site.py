@@ -78,7 +78,7 @@ KEEP = ["entekhab.net", "Coin_Kurd", "Coin Kurd", "Entekhab", "Telegram", "Tradi
         "RSI", "MACD", "EMA", "SMA", "VWAP", "ATR", "ADX", "OHLC", "CSV", "PNG", "JSON", "QR", "UTC", "API",
         # product and platform names: a language written in another alphabet keeps them in Latin letters, and
         # without them here the script check turned the answer down and the string was re-sent run after run
-        "YouTube", "Instagram", "WhatsApp", "X (Twitter)", "Twitter", "Windows", "macOS", "iOS", "Android",
+        "YouTube", "Instagram", "Facebook", "WhatsApp", "X (Twitter)", "Twitter", "Windows", "macOS", "iOS", "Android",
         "Linux", "Chrome", "Firefox", "Safari", "Microsoft Edge", "Pine Script", "Pine Studio", "Gemini", "Hurst"]
 KEEP_RE = [(k, re.compile(r"(?<![A-Za-z0-9_.])" + re.escape(k) + r"(?![A-Za-z0-9_])")) for k in sorted(KEEP, key=len, reverse=True)]
 # In the translation a kept name may take the language's own ending: "Entekhabs", "Telegrami", "Entekhab'ın",

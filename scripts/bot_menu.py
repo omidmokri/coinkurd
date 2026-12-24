@@ -720,7 +720,9 @@ LINKS = [("📢", "https://t.me/Coin_Kurd", {"fa": "کانال", "ckb": "کەن�
                                               "ar": "الدليل والموقع", "en": "Guide & site"}),
          ("𝕏", "https://x.com/omid_mokri", {"fa": "X", "ckb": "X", "kmr": "X", "ar": "X", "en": "X"}),
          ("📷", "https://www.instagram.com/coin_kurd/", {"fa": "اینستاگرام", "ckb": "ئینستاگرام", "kmr": "Instagram", "ar": "إنستغرام",
-                                                         "en": "Instagram"})]
+                                                         "en": "Instagram"}),
+         # the site's Facebook Page (2026-12-24) — Omid Dabbaghchi Mokri
+         ("📘", "https://www.facebook.com/profile.php?id=61598209371287", {"fa": "فیسبوک", "ckb": "فەیسبووک", "kmr": "Facebook", "ar": "فيسبوك", "en": "Facebook"})]
 
 
 # the site's very light copy for a weak connection (scripts/build_lite.py), opened in the reader's language
@@ -732,4 +734,4 @@ LITE_HOME = {"fa": "/lite/", "ckb": "/lite/krd/", "kmr": "/lite/krd/kmr/", "ar":
 def links_rows(lang):
     b = [{"text": f"{ic} {L(nm, lang)}", "url": url} for ic, url, nm in LINKS]
     b.append({"text": f"🪶 {L(LITE, lang)}", "url": "https://entekhab.net" + LITE_HOME.get(lang, "/lite/") + "?lite=1"})
-    return [b[:3], b[3:]]
+    return [b[:3], b[3:6], b[6:]] if len(b) > 6 else [b[:3], b[3:]]

@@ -279,7 +279,7 @@ def letters(s):
     return len(LETTER.findall(t))
 
 
-NEUTRAL = re.compile(r"[A-Z0-9/_.\-+:%$€£#@&()\s·•|,×≈~<>=]{0,24}|(?:Binance|Bybit|OKX|TradingView|Telegram|Coin_Kurd|entekhab\.net|Entekhab|YouTube|GitHub|Discord|Instagram|X)")
+NEUTRAL = re.compile(r"[A-Z0-9/_.\-+:%$€£#@&()\s·•|,×≈~<>=]{0,24}|(?:Binance|Bybit|OKX|TradingView|Telegram|Coin_Kurd|entekhab\.net|Entekhab|YouTube|GitHub|Discord|Instagram|Facebook|X)")
 DOMAIN = re.compile(r"(?:https?://)?(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}(?:/\S*)?")
 
 
