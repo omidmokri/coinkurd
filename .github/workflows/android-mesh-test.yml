@@ -72,7 +72,7 @@ jobs:
           for v in a b; do
             rm -rf /tmp/src-$v && cp -r android /tmp/src-$v
             python3 - /tmp/src-$v $v "$(cat /tmp/pub.txt)" <<'PY'
-          import sys
+          import re, sys
           d, v, pub = sys.argv[1:]
           p = d + '/AndroidManifest.xml'; s = open(p).read()
           s = s.replace('android:usesCleartextTraffic="false"', 'android:usesCleartextTraffic="true"', 1); open(p, 'w').write(s)
@@ -85,7 +85,7 @@ jobs:
           s = s.replace('Uri.parse("https://entekhab.net"))', 'Uri.parse("http://10.0.2.2:8000"))', 1)
           assert s.count('10.0.2.2') == 3, s.count('10.0.2.2'); open(p, 'w').write(s)
           p = d + '/MeshUpdate.java'; s = open(p).read()
-          s = s.replace('static final String PUB = "";', 'static final String PUB = "%s";' % pub, 1)
+          s = re.sub(r'static final String PUB = "[0-9a-fA-F]*";', 'static final String PUB = "%s";' % pub, s, count=1)   # the site's own key stands there since the release
           s = s.replace('"https://entekhab.net/offline/mesh/"', '"http://10.0.2.2:%s/offline/mesh/"' % ('8000' if v == 'a' else '9'), 1)
           assert pub in s; open(p, 'w').write(s)
           p = d + '/MeshService.java'; s = open(p).read()
