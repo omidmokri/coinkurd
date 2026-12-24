@@ -1,0 +1,25 @@
+# The Instagram poster of the twice-daily picture report, on Omid's own server (Author: Omid Dabbaghchi Mokri).
+# One small Python file, no packages, no open port. It reads the bot's note and writes only its own small folder.
+services:
+  instagram:
+    image: python:3.13-alpine
+    container_name: entekhab-instagram
+    restart: unless-stopped
+    user: "10902:10902"
+    command: ["python", "-I", "-u", "/app/instagram.py", "run"]
+    environment:
+      IG_ACCOUNT: coin_kurd
+      IG_SAMPLE: ${IG_SAMPLE:-}
+    volumes:
+      - ./instagram.py:/app/instagram.py:ro
+      - /etc/entekhab/instagram:/config:ro
+      - /opt/entekhab/tgbot/data/instagram/bot:/shared/bot:ro
+      - /opt/entekhab/tgbot/data/instagram/poster:/shared/poster
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    pids_limit: 32
+    logging:
+      driver: json-file
+      options: { max-size: "2m", max-file: "2" }

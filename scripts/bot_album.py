@@ -21,6 +21,7 @@ from datetime import datetime, timedelta, timezone
 import requests
 
 import album as A
+import bot_instagram as IG
 
 log = logging.getLogger("album")
 
@@ -248,6 +249,8 @@ def run_slot(s, key, ed, t, extra=False):
     else:
         report_ok(ed, t, alb, link)
     site_record(st)
+    if not extra and not wrong:                    # the same report for Instagram, in its own thread
+        IG.hand_over(key, t.isoformat(), alb["pics"], alb["caption"], CFG.get("sig", ""))
     return True
 
 
@@ -357,6 +360,7 @@ def start(s, api, channel, admins, sig, persist, push=None, worktree=""):
                 log.exception("album loop error")
             time.sleep(20)
 
+    IG.start(tell_admins)
     th = threading.Thread(target=loop, name="album", daemon=True)
     th.start()
     return th
