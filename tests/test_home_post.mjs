@@ -59,6 +59,8 @@ for (const [lang, text, dir] of [['fa', OLD.text, '/p/'], ['ckb', OLD.tr.ckb.tex
   const s = norm(t.sheet().querySelector('.txt') && t.sheet().querySelector('.txt').textContent);
   const end = norm(text.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')).replace(/[^\p{L}\p{N}]/gu, '').slice(-40);
   ok(`${lang}: an old post opens whole`, t.open() && s.replace(/[^\p{L}\p{N}]/gu, '').endsWith(end), [end, s.slice(-80)]);
+  const start = norm(text.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')).replace(/[^\p{L}\p{N}]/gu, '').slice(0, 40);
+  ok(`${lang}: with its first line`, s.replace(/[^\p{L}\p{N}]/gu, '').startsWith(start), [start, s.slice(0, 80)]);
   ok(`${lang}: from its own page, not the 15 MB file`, t.asked.includes(dir + OLD.id + '/') && !t.asked.includes('/data/posts.json'), t.asked);
   ok(`${lang}: no hourglass left`, !waits(t));
   t.close();

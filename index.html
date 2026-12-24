@@ -657,13 +657,11 @@ function renderStats(r,out){const bc={},bk={};r.forEach(p=>{bc[p.category]=(bc[p
   requestAnimationFrame(()=>out.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%'))}
 
 /* the bare address of an image file: the picture itself is already shown, so the line is only noise */
-/* the sheet already shows the title in its heading; a Telegram post repeats it and underlines it with
-   a rule, so the reader met the title twice and a bar of box characters before the first real line.
-   The heading stays; the repeat and the rule under it go. A rule further down the post is left alone:
-   there it separates sections and is doing a job. */
-const noEcho=(t,title)=>{let x=(t||'').trim();const tt=(title||'').replace(/\u2026$/,'').trim();
-  if(tt&&x.startsWith(tt))x=x.slice(tt.length).trim();
-  return x.replace(/^[\s\u2500-\u257F]+/,'').trim();};
+/* the window has no heading of its own, so the post keeps its first line (taking the title out left a post without its
+   headline, and one with a shortened title began in the middle of a word). Only the rule of box characters that a
+   Telegram post draws under its title goes; a rule further down separates sections and stays. */
+const noEcho=(t,title)=>{const x=(t||'').trim().replace(/^[\s\u2500-\u257F]+/,''),tt=(title||'').trim();
+  if(!tt||!x.startsWith(tt))return x;const r=x.slice(tt.length),m=r.match(/^\s*[\u2500-\u257F][\s\u2500-\u257F]*/);return m?(tt+'\n\n'+r.slice(m[0].length)).trim():x};
 /* an address that points at an image file rather than at an article */
 const isImgUrl=u=>/\.(?:jpe?g|png|gif|webp|avif)(?:[?#]|$)/i.test(u||'');
 const noImgUrl=t=>(t||'').replace(/(^|\s)https?:\/\/[^\s<]+\.(?:jpe?g|png|gif|webp|avif)(?:\?[^\s<]*)?(?=$|\s)/gi,'$1').replace(/\n{3,}/g,'\n\n').trim();
