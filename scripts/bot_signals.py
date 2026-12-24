@@ -39,7 +39,7 @@ import requests
 log = logging.getLogger("signals")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FEED = os.environ.get("SIGNALS_FEED", "https://entekhab-tv.omid-mokri.workers.dev/alerts")
-ENGINE = "https://77-216-236-152.sslip.io/v1/"
+ENGINES = ("https://77-216-236-152.sslip.io/v1/", "https://sig.entekhab.net/v1/")
 SITE = "https://entekhab.net"
 BINANCE = ("https://data-api.binance.vision", "https://api.binance.com")
 TOPIC = int(os.environ.get("SIGNALS_TOPIC", "33983"))
@@ -141,11 +141,15 @@ def times(x):
 
 
 def scene(ind, sym, tf):
-    r = requests.get(ENGINE + "scene/" + ind, params={"s": sym, "tf": tf}, headers=dict(UA, origin=SITE), timeout=40)
-    if not r.ok:
-        return None
-    j = r.json()
-    return j if j.get("v") == 3 and isinstance(j.get("x"), list) and len(j["x"]) > 50 else None
+    for base in ENGINES:
+        try:
+            r = requests.get(base + "scene/" + ind, params={"s": sym, "tf": tf}, headers=dict(UA, origin=SITE), timeout=40)
+            j = r.json() if r.ok else {}
+            if j.get("v") == 3 and isinstance(j.get("x"), list) and len(j["x"]) > 50:
+                return j
+        except Exception as ex:
+            log.info("engine %s: %s", base[8:30], str(ex)[:120])
+    return None
 
 
 def near(a, b, tol=0.004):
@@ -441,7 +445,7 @@ def picture(x, tr=None, sc=None, lv=None):
             pg.wait_for_timeout(1500)
             a, b = view(x, tr, sc)
             # room on the right for the indicator's own table and for the names of its targets
-            pad = round(0.31 * (b - a) / SEC[x["tf"]])
+            pad = round(0.42 * (b - a) / SEC[x["tf"]])
             got = pg.evaluate(JS_VIEW, [a, b, pad])
             if got[1] - got[0] < 40 or got[3] != b:
                 raise RuntimeError(f"the chart does not hold the candle of the signal ({got}, {b})")
@@ -605,6 +609,28 @@ def home():
     return os.path.join(os.path.dirname(g.rstrip("/")), "signals") if g.startswith("/data/") else None
 
 
+def probe(folder):
+    """once a round, posting nothing: can this machine read the feed and the engine and make a picture? The answer (times
+    and yes or no, nothing private) goes into the bot's state branch as signals.json"""
+    o = {"at": int(time.time())}
+    try:
+        al = requests.get(FEED, params={"limit": 200, "by": "bot"}, headers=UA, timeout=20).json().get("alerts") or []
+        o["alerts"] = len(al)
+        x = next(filter(None, map(read, al)))
+        o["market"] = fits_market(x)
+        tr, sc, lv = understand(x)
+        o.update(signal=f"{x['sym']} {x['tf']} {x['code']}", engine=bool(sc), trade=bool(tr))
+        t = time.time()
+        o["picture_kb"] = len(picture(x, tr, sc if tr else None, lv)) // 1024
+        o["seconds"] = round(time.time() - t, 1)
+    except Exception as ex:
+        o["error"] = f"{type(ex).__name__}: {str(ex)[:160]}"
+    log.info("signals check: %s", o)
+    with open(os.path.join(folder, "signals.json"), "w", encoding="utf-8") as f:
+        json.dump(o, f)
+    return o
+
+
 def start(post, edit, tell):
     """post(text, jpeg or None, message to answer) -> ("ok" | "no" | "unknown", message id); edit(message id, text, jpeg) -> bool"""
     h = home()
@@ -614,6 +640,10 @@ def start(post, edit, tell):
 
     def loop():
         desk = Desk(h, post, edit, tell)
+        try:
+            probe(os.environ["STATE_GIT"])
+        except Exception:
+            log.exception("signals check failed")
         while not _STOP.is_set():
             _IDLE.clear()
             try:

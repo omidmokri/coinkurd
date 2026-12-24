@@ -18,8 +18,9 @@ for a in al:
     lv = B.levels(x, tr, sc) if tr else None
     rows.append((x, tr, sc, lv))
     print(time.strftime("%m-%d %H:%M", time.gmtime(x["at"])), x["sym"], x["tf"], x["side"], x["price"], x["code"], x["kind"], "| engine:", tr and (tr.get("ec"), tr.get("xc")), lv)
-want = [("LINK", "La"), ("LINK", "Lb"), ("ADA", "MKLx"), ("ADA", "MKL"), ("LINK", "L")]
+want = [("LINK", "L"), ("ADA", "MKLx"), ("SOL", "MKS"), ("AVAX", "Lh"), ("LINK", "Lb")]
 sel = [next((r for r in rows if r[0]["sym"] == s and r[0]["code"] == c), None) for s, c in want]
+sel[3] = (sel[3][0], None, None, None)
 def go(i):
     r = sel[i]
     if not r: return
