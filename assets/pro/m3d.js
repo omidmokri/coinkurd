@@ -27,7 +27,7 @@
   var LEV = /(UP|DOWN|BULL|BEAR)$/;
   var IV = { '1m': 60, '3m': 180, '5m': 300, '15m': 900, '30m': 1800, '1h': 3600, '2h': 7200, '4h': 14400, '6h': 21600, '8h': 28800, '12h': 43200, '1d': 86400, '3d': 259200, '1w': 604800 };
   var LADDER = [60, 180, 300, 900, 1800, 3600, 7200, 14400, 21600, 43200, 86400, 259200, 604800];
-  var CAMS = ['front', 'turned', 'tape', 'profile', 'above', 'whole', 'ride'];
+  var CAMS = ['front', 'turned', 'tape', 'profile', 'above', 'whole', 'ride'], MODES = ['floors', 'days'];   /* views with a scene of their own (m3m.js), opened from the same row */
   var STYLES = ['candles', 'weave', 'blocks', 'two', 'net', 'imb'];
   var TOGS = ['prof', 'relief', 'call', 'netf'];
   var FOC = ['style', 'prof', 'relief', 'call', 'netf'];   /* what the strategy layer keeps apart: its own look of the chart, and the one before it */
@@ -118,6 +118,20 @@
     wP = (P.m3w ? Promise.resolve() : new Promise(function (res, rej) { var s = d.createElement('script'); s.src = '/assets/pro/m3w.js?v=' + P.M3D_V; s.async = true; s.onload = res; s.onerror = function () { rej(new Error('m3w')); }; d.head.appendChild(s); }))
       .then(function () { return P.m3w ? P.m3w.init(K) : false; }).then(function (ok) { wP = null; return ok; }, function () { wP = null; return false; });
     return wP;
+  }
+  /* the timeframe floors and the similar days (m3m.js), fetched when one of them is opened */
+  var mP = null;
+  function inMode() { return !!V && MODES.indexOf(V.mode) >= 0; }
+  function loadMd() {
+    if (P.m3m) return Promise.resolve(true); if (mP) return mP;
+    return mP = new Promise(function (res) { var s = d.createElement('script'); s.src = '/assets/pro/m3m.js?v=' + P.M3D_V; s.async = true; s.onload = function () { if (P.m3m) P.m3m.init(K); mP = null; res(!!P.m3m); }; s.onerror = function () { mP = null; res(false); }; d.head.appendChild(s); });
+  }
+  function enterMode(k) {
+    var my = ++V.gen, go = function () { if (!V || V.gen !== my) return; loading(false); P.m3m.enter(k); };
+    if (P.m3m) P.m3m.leave(); if (V.cam_ === 'ride') V.cam_ = 'turned'; playOff(); hideTip(); msg(''); V.mode = k; V.tw = null; V.inert = null; paintUi();
+    if (P.m3m) return go();
+    clearRoot(); V.dirty = true; V.ui.leg.innerHTML = ''; loading(true, '', null);
+    loadMd().then(function (ok) { if (ok) go(); else if (V && V.gen === my) { loading(false); msg(T('m3_fail', { e: '3D' }), function () { msg(''); enterMode(k); }); } });
   }
   function needW() { if (C.style !== 'weave' || !V || !V.M || !V.M.fp || (P.m3w && P.m3w.ready())) return; loadW().then(function (ok) { if (ok && V && C.style === 'weave') { K.rebuild(); lodCheck(); } }); }
   function glOk() { try { var c = d.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl'))); } catch (e) { return false; } }
@@ -832,7 +846,7 @@
   }
   /* the playhead (bar index, may be fractional while playing): everything after it is hidden */
   function setPlay(j, force) {
-    if (!V) return;
+    if (!V || inMode()) return;
     var many = V.mode === 'many', Nn = many ? V.W.N : V.cols.length;
     j = clamp(j, 1, Nn); var ji = Math.floor(j) - 1;
     if (!force && V.play.shown === ji) { V.play.j = j; return; }
@@ -874,7 +888,8 @@
       it.push(sw(V.pal.sellHi, T('m3l_heavyS')), sw(V.pal.buyHi, T('m3l_heavyB')));
       it.push('<span class="m3d-li m3d-lt">' + esc(T('m3l_mk', { n: V.W.order.length, d: ffull(V.W.t0) })) + '</span>');
       it.push('<span class="m3d-li m3d-lt">' + esc(T('m3l_cone')) + '</span>');
-    } else {
+    } else if (inMode()) { if (P.m3m) P.m3m.legend(it, sw); }
+    else {
       if (weaving()) P.m3w.legend(it, sw);
       if (M.fp && C.style !== 'candles' && C.style !== 'weave') it.push(sw(V.pal.sell, T(C.style === 'net' ? 'm3l_soldMore' : 'm3l_sold')), sw(V.pal.buy, T(C.style === 'net' ? 'm3l_boughtMore' : 'm3l_bought')));
       if (M.fp && C.style === 'imb') it.push('<span class="m3d-li m3d-lt">' + esc(T('m3l_ratio', { r: RATIO })) + '</span>');
@@ -887,7 +902,7 @@
     }
     g.innerHTML = it.join(''); V.uiAt = (V.uiAt || 0) + 1;
   }
-  var ANC = { 'm3d-px': [-1, -0.5], 'm3d-day': [-0.5, 0], 'm3d-poc': [0, -1], 'm3d-call': [-0.5, -1], 'm3d-tag': [0, -0.5], 'm3d-mk': [0, -0.5], 'm3d-nf': [-0.5, 0], 'm3d-dr': [0, -0.5], 'm3d-cone': [0, -0.5] };
+  var ANC = { 'm3d-px': [-1, -0.5], 'm3d-day': [-0.5, 0], 'm3d-poc': [0, -1], 'm3d-call': [-0.5, -1], 'm3d-tag': [0, -0.5], 'm3d-mk': [0, -0.5], 'm3d-nf': [-0.5, 0], 'm3d-dr': [0, -0.5], 'm3d-cone': [0, -0.5], 'm3d-lvl': [0, -0.5], 'm3d-flr': [0, -1], 'm3d-dy': [0, -0.5] };
   var _p = null;
   /* labels never slide under the view's own toolbars, legend or play bar */
   function uiRects() {
@@ -899,7 +914,7 @@
   function placeLabels() {
     if (!V || !V.labels.length) return;
     if (!_p) _p = new THREE.Vector3();
-    var W = V.cv.clientWidth, H = V.cv.clientHeight, list = [], placed = uiRects(); if (P.m3x) placed = placed.concat(P.m3x.rects());
+    var W = V.cv.clientWidth, H = V.cv.clientHeight, list = [], placed = uiRects(); if (P.m3x && V.mode === 'one') placed = placed.concat(P.m3x.rects()); if (inMode() && P.m3m) placed = placed.concat(P.m3m.rects());
     V.labels.forEach(function (L) {
       if (L.hide || (V.cutX != null && L.p.x > V.cutX + 0.2)) { if (L.on) { L.el.style.display = 'none'; L.on = false; } return; }
       _p.copy(L.p).project(V.cam);
@@ -994,6 +1009,7 @@
   /* ---------------------------------------------------------------- the camera: presets, orbit, pan, zoom, ride */
   function bounds() { var E = V.ext; return { cx: (E.x0 + E.x1) / 2, S: Math.max(E.x1 - E.x0, HY * 1.6), E: E }; }
   function preset(name) {
+    if (inMode()) return V.ext && P.m3m ? P.m3m.preset(name) : null;
     var B = bounds(), cx = B.cx, S = B.S, E = B.E, v3 = function (x, y, z) { return new THREE.Vector3(x, y, z); };
     if (V.mode === 'many') {
       var zc = E.z0 * 0.42;
@@ -1019,7 +1035,7 @@
     /* a tall, narrow screen (a phone held upright) needs the camera further back to fit the same width */
     var asp = V.cam.aspect || 1.6, fit = name === 'ride' ? 1 : Math.pow(Math.max(1, 1.55 / asp), 0.62);
     if (fit > 1) pr[0] = pr[1].clone().add(pr[0].clone().sub(pr[1]).multiplyScalar(Math.min(fit, 2.6)));
-    if (V.mode === 'one' && name !== 'ride' && name !== 'tape') fitPose(pr);
+    if ((V.mode === 'one' || inMode()) && name !== 'ride' && name !== 'tape') fitPose(pr);
     if (instant) { V.cam.position.copy(pr[0]); V.tgt.copy(pr[1]); V.cam.lookAt(V.tgt); V.tw = null; V.dirty = true; return; }
     V.tw = { p0: V.cam.position.clone(), t0: V.tgt.clone(), p1: pr[0], t1: pr[1], s: performance.now(), dur: 700 };
   }
@@ -1173,7 +1189,7 @@
     u.play = $('.m3d-play', el); u.pb = $('.m3d-pb', el); u.prange = $('.m3d-pr', el); u.pdate = $('.m3d-pd', el); u.sp = $('.m3d-sp', el); u.leg = $('.m3d-leg', el);
     u.load = $('.m3d-load', el); u.msg = $('.m3d-msg', el); u.help = $('.m3d-help', el);
     u.cams.setAttribute('aria-label', T('m3_cams'));
-    u.cams.innerHTML = CAMS.map(function (k, i) { return chip(k, esc(T('m3c_' + k)), T('m3c_' + k) + ' (' + (i + 1) + ')'); }).join('');
+    u.cams.innerHTML = CAMS.map(function (k, i) { return chip(k, esc(T('m3c_' + k)), T('m3c_' + k) + ' (' + (i + 1) + ')'); }).join('') + '<span class="m3d-sep"></span>' + MODES.map(function (k, i) { return chip(k, esc(T('m3c_' + k)), T('m3c_' + k) + ' (' + (i + 8) + ')'); }).join('');
     u.tr.innerHTML = '<button type="button" class="m3d-tb" data-a="draws">' + svg(ICO.draws) + '<span></span></button><button type="button" class="m3d-tb" data-a="ahead">' + svg(ICO.ahead) + '<span></span></button>' +
       '<button type="button" class="m3d-ib" data-a="reset">' + svg(ICO.reset) + '</button><button type="button" class="m3d-ib" data-a="save">' + svg(ICO.save) + '</button><button type="button" class="m3d-ib" data-a="full">' + svg(ICO.full) + '</button>' +
       '<button type="button" class="m3d-ib" data-a="help">' + svg(ICO.help) + '</button><button type="button" class="m3d-tb m3d-close" data-a="close">' + svg(ICO.x) + '<span></span></button>';
@@ -1181,7 +1197,7 @@
     [['reset', 'm3_reset'], ['save', 'm3_save'], ['full', 'm3_full'], ['help', 'm3_help'], ['close', 'm3Close']].forEach(function (q) { var b = $('[data-a="' + q[0] + '"]', u.tr); b.title = T(q[1]); b.setAttribute('aria-label', T(q[1])); });
     u.pb.setAttribute('aria-label', T('m3_play')); u.prange.setAttribute('aria-label', T('m3_time')); u.sp.title = T('m3_speed');
     $('.m3d-help h3', el).textContent = T('m3_help');
-    $('.m3d-hb', el).innerHTML = ['m3_h1', 'm3_h2', 'm3_h3', 'm3_h4', 'm3_h5', 'm3_h6', 'm3_h7', 'm3w_h', 'm3x_h1', 'm3x_h2', 'm3_h8'].map(function (k) { return '<p>' + esc(T(k)) + '</p>'; }).join('') + '<p class="m3d-keys">' + esc(T('m3_keys')) + '</p>';
+    $('.m3d-hb', el).innerHTML = ['m3_h1', 'm3_h2', 'm3_h3', 'm3_h4', 'm3_h5', 'm3_h6', 'm3_h7', 'm3w_h', 'm3x_h1', 'm3x_h2', 'm3f_h', 'm3d_h', 'm3_h8'].map(function (k) { return '<p>' + esc(T(k)) + '</p>'; }).join('') + '<p class="m3d-keys">' + esc(T('m3_keys')) + '</p>';
     /* actions */
     u.cams.addEventListener('click', function (e) { var b = e.target.closest('.m3d-chip'); if (b) camClick(b.getAttribute('data-k')); });
     u.sub.addEventListener('click', function (e) { var b = e.target.closest('.m3d-chip'); if (b) subClick(b.getAttribute('data-k')); });
@@ -1195,12 +1211,13 @@
   }
   function paintUi() {
     var u = V.ui, many = V.mode === 'many'; V.uiAt = (V.uiAt || 0) + 1; V.dirty = true;
-    $$('.m3d-chip', u.cams).forEach(function (b) { var k = b.getAttribute('data-k'), on = k === V.cam_ || (k === 'whole' && many && V.cam_ !== 'ride'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+    $$('.m3d-chip', u.cams).forEach(function (b) { var k = b.getAttribute('data-k'), on = k === V.cam_ || k === V.mode || (k === 'whole' && many && V.cam_ !== 'ride'); if (k === 'ride') b.disabled = inMode(); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
     if (many) {
       u.sub.innerHTML = chip('like', esc(T('m3o_like', { s: V.M ? V.M.coin : 'BTC' }))) + chip('strong', esc(T('m3o_strong'))) +
         '<label class="m3d-nml"><span>' + esc(T('m3_nm')) + '</span><select class="m3d-nm">' + [40, 80, 150, 250].map(function (n) { return '<option value="' + n + '"' + (n === C.nmk ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></label>';
       $$('.m3d-chip', u.sub).forEach(function (b) { var on = b.getAttribute('data-k') === C.sort; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
-    } else {
+    } else if (inMode()) u.sub.innerHTML = P.m3m ? P.m3m.sub() : '';
+    else {
       var fp = V.M && V.M.fp, pk = V.days && V.days.kind === 'w' ? 'm3t_profW' : V.days && V.days.kind === 'm' ? 'm3t_profM' : 'm3t_prof';
       u.sub.innerHTML = '<span class="m3d-grp">' + STYLES.map(function (k) { return chip(k, esc(T('m3s_' + k))); }).join('') + '</span><span class="m3d-sep"></span><span class="m3d-grp">' +
         TOGS.map(function (k) { return chip(k, esc(T(k === 'prof' ? pk : 'm3t_' + k))); }).join('') + '</span>';
@@ -1211,7 +1228,7 @@
       });
     }
     var dr = $('[data-a="draws"]', u.tr), ah = $('[data-a="ahead"]', u.tr);
-    dr.hidden = many; dr.classList.toggle('on', C.draws); dr.setAttribute('aria-pressed', String(C.draws)); $('span', dr).textContent = T('m3_draws');
+    dr.hidden = many || inMode(); ah.hidden = inMode(); dr.classList.toggle('on', C.draws); dr.setAttribute('aria-pressed', String(C.draws)); $('span', dr).textContent = T('m3_draws');
     ah.classList.toggle('on', C.ahead); ah.setAttribute('aria-pressed', String(C.ahead));
     $('span', ah).textContent = T(V.M && aheadSec(V.M) < 86400 && !many ? 'm3_aheadH' : 'm3_ahead');
     u.play.hidden = !(many || V.cam_ === 'ride');
@@ -1229,7 +1246,9 @@
     var b = $('button', u.msg); if (b) b.onclick = retry;
   }
   function camClick(k) {
-    if (k === 'whole') { if (V.mode === 'many') { V.cam_ = C.cam; enterOne(C.cam); } else { V.cam_ = 'turned'; enterMany(); } return; }
+    if (MODES.indexOf(k) >= 0) { if (!THREE || !V.root) return; if (V.mode === k) { P.m3m && P.m3m.leave(); V.gen++; loading(false); msg(''); V.uiR = null; enterOne(C.cam); } else enterMode(k); return; }
+    if (inMode() && k === 'ride') return;
+    if (k === 'whole') { if (inMode() && P.m3m) { P.m3m.leave(); loading(false); msg(''); } if (V.mode === 'many') { V.cam_ = C.cam; enterOne(C.cam); } else { V.cam_ = 'turned'; enterMany(); } return; }
     if (k === 'ride') {
       V.cam_ = 'ride'; paintUi();
       var Nn = V.mode === 'many' ? V.W && V.W.N : V.cols && V.cols.length; if (!Nn) return;
@@ -1241,6 +1260,7 @@
     goCam(k); paintUi();
   }
   function subClick(k) {
+    if (inMode()) { if (P.m3m) P.m3m.click(k); return; }
     if (V.mode === 'many') { if (k !== C.sort) { C.sort = k; saveCfg(); shapeMany(V.W, V.M ? V.M.pair : null, C.sort); var j = V.play.j; buildMany(); setPlay(j, true); paintUi(); } return; }
     if (STYLES.indexOf(k) >= 0) C.style = k; else C[k] = !C[k];
     saveCfg(); var j2 = V.play.j; buildOne(); setPlay(j2, true); paintUi(); if (STYLES.indexOf(k) >= 0) V.settle = performance.now() - 261;
@@ -1332,7 +1352,7 @@
       var k = e.key;
       if (P.m3x && P.m3x.key(e)) { e.preventDefault(); e.stopPropagation(); return; }
       if (k === 'Escape') { if (!V.ui.help.hidden) { V.ui.help.hidden = true; } else if (!d.fullscreenElement) close(); e.preventDefault(); e.stopPropagation(); return; }
-      if (/^[1-7]$/.test(k)) { camClick(CAMS[+k - 1]); e.preventDefault(); return; }
+      if (/^[1-9]$/.test(k)) { camClick(CAMS.concat(MODES)[+k - 1]); e.preventDefault(); return; }
       if (k === ' ' && !V.ui.play.hidden) { if (V.play.on) playOff(); else playOn(); e.preventDefault(); return; }
       if (k === 'ArrowLeft' || k === 'ArrowRight') { orbit(k === 'ArrowLeft' ? -24 : 24, 0); V.settle = performance.now(); e.preventDefault(); return; }
       if (k === 'ArrowUp' || k === 'ArrowDown') { orbit(0, k === 'ArrowUp' ? -18 : 18); e.preventDefault(); return; }
@@ -1371,7 +1391,7 @@
       }
       if (C.ahead) coneOf();
       enterOne(camName);
-      if (V.wantMany) { V.wantMany = false; V.cam_ = 'turned'; enterMany(); }
+      if (V.wantMany) { var wm = V.wantMany; V.wantMany = false; V.cam_ = 'turned'; if (MODES.indexOf(wm) >= 0) enterMode(wm); else enterMany(); }
     }, function (e) {
       if (!V || V.gen !== my) return; loading(false);
       msg(String(e && e.message) === 'nodata' ? T('m3_noData') : T('m3_fail', { e: String(e && e.message || e) }), function () { msg(''); startOne(camName); });
@@ -1405,7 +1425,7 @@
     var grid = $('#pm-grid'); if (!grid) return;
     var el = h('<div class="m3d" role="region"></div>'); el.setAttribute('aria-label', T('m3Title')); el.dir = A.RTL() ? 'rtl' : 'ltr';
     grid.classList.add('m3d-host'); grid.appendChild(el);
-    V = { cell: cell, el: el, labels: [], pick: [], timed: [], play: { on: false, j: 2, shown: -2 }, gen: 0, cache: {}, mode: 'one', cam_: C.cam, wantMany: !!wantMany };
+    V = { cell: cell, el: el, labels: [], pick: [], timed: [], play: { on: false, j: 2, shown: -2 }, gen: 0, cache: {}, mode: 'one', cam_: C.cam, wantMany: wantMany || false };
     buildUi(); V.cv = V.ui.cv; V.lab = V.ui.lab; paintUi();
     var b3 = $('#pm-3d'); if (b3) { b3.classList.add('on'); b3.setAttribute('aria-pressed', 'true'); }
     if (!glOk()) { msg(T('m3_noGL')); return; }
@@ -1446,7 +1466,7 @@
   var K = {
     V: function () { return V; }, C: function () { return C; }, A: function () { return A; }, THREE: function () { return THREE; }, M: MOBILE, WX: WX, HY: HY, DZ: DZ, IV: IV, API: API,
     T: T, $: $, $$: $$, h: h, esc: esc, ltr: ltr, fp: fp, fv: fv, fsv: fsv, usd: usd, pct: pct, clamp: clamp, ffull: ffull, fday: fday, colName: colName, ivName: ivName, floorT: floorT, chip: chip, svg: svg, row: row,
-    boxes: boxes, put: put, done: done, lam: lam, basic: basic, lines: lines, col: col, mix: mix, label: label, full: full, clearRoot: clearRoot, clipSeg: clipSeg, pctile: pctile, niceStep: niceStep, spread: spread,
+    boxes: boxes, put: put, done: done, lam: lam, basic: basic, lines: lines, col: col, mix: mix, label: label, full: full, clearRoot: clearRoot, clipSeg: clipSeg, pctile: pctile, niceStep: niceStep, niceTicks: niceTicks, spread: spread,
     save: saveCfg, focus: focus, getJSON: getJSON, klines: klines, pickSrc: pickSrc, sock: sock, paintUi: paintUi, setPlay: setPlay, legend: legend, goCam: goCam, loading: loading, msg: msg, hideTip: hideTip, anc: ANC,
     rebuild: function () { if (!V || V.mode !== 'one' || !V.cols) return; var j = V.play.j, end = j >= V.cols.length - 0.5; buildOne(); setPlay(end ? V.cols.length : j, true); paintUi(); },
     tween: function (p1, t1, dur) { V.tw = { p0: V.cam.position.clone(), t0: V.tgt.clone(), p1: p1, t1: t1, s: performance.now(), dur: dur || 700 }; }
@@ -1466,8 +1486,8 @@
   /* the chart's coin or timeframe changes under an open view: follow it */
   function hook() {
     A = P.app; if (!A || !A.on) return;
-    A.on('sym', function (cell) { if (V && V.cell === cell && V.M && cell.cfg.sym !== V.M.sym) { var wm = V.mode === 'many'; close(); open(cell, wm); } });
-    A.on('tf', function (cell) { if (V && V.cell === cell && V.M && cell.tfSec && cell.tfSec() !== V.M.tfSec) { var wm = V.mode === 'many'; close(); open(cell, wm); } });
+    A.on('sym', function (cell) { if (V && V.cell === cell && V.M && cell.cfg.sym !== V.M.sym) { var wm = V.mode === 'one' ? false : V.mode; close(); open(cell, wm); } });
+    A.on('tf', function (cell) { if (V && V.cell === cell && V.M && cell.tfSec && cell.tfSec() !== V.M.tfSec) { var wm = V.mode === 'one' ? false : V.mode; close(); open(cell, wm); } });
   }
   hook();
 })();

@@ -2003,3 +2003,6 @@ is untouched.
   **Cut and ruler** (`C`, `M`, arrows, Enter, Esc): the exact numbers of one candle, snapped to O/H/L/C, and the distance between two points as on the 2D chart.
   **Warp and Weft («تار و پود») in 3D**, `assets/pro/m3w.js` + the engine `assets/pro/tarpod.js` (shared with the 2D chart, owned by its own task), fetched only when picked: the thread runs at its true times, bought
   rows come towards the reader, sold ones go away, and a candle opens as you zoom (`TarPod.LOD`). Needs the finer candles (`M.fp`), so candles stand in elsewhere. Candles stay the default.
+  **Two more views** (`m3m.js`, fetched when opened, keys 8 and 9; `MODES`/`inMode()` in `m3d.js`): *timeframe floors* (15m, 1h, 4h, 1D on one price axis; a level = at least two turns of eleven-candle extremes within a
+  quarter of that timeframe's ATR(14); shared = levels within half an ATR(14) of 1h) and *similar days* (the last 24 hourly closes against every past day at the same hour, about 320 days, in the usual move of their own
+  time; the nearest 8, their next 24 hours counted beside the count of all days). Sums tested in `tests/test_m3m.mjs`.
