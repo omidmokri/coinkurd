@@ -262,7 +262,11 @@ function forwardPart(b) {
   if (!ORIG) return null;
   const today = new Date().toISOString().slice(0, 10); if (stat.day !== today) { stat.day = today; stat.rowsToday = 0; }
   if (!runSyms(ORIG).includes(b.s)) return null;
-  const on = new Set((ORIG.ids || []).filter(id => tfsOf(ORIG, id).includes(b.tf)));
+  // Cloudflare's copy is only the site's spare, and its free database holds 500 MB: it was full on 2026-12-24 with the
+  // pictures of every script on every market. Only his main indicators are sent now, so it can't fill again; the rest are
+  // kept here on the server, which works them out anew whenever they are asked (Omid Dabbaghchi Mokri)
+  const spare = new Set([...WARM_IDS, ...WARM_TOP]), all = spare.has('all');
+  const on = new Set((ORIG.ids || []).filter(id => (all || spare.has(id)) && WARM_TFS.includes(b.tf) && tfsOf(ORIG, id).includes(b.tf)));
   if (!on.size) return null;
   const res = {}, scn = {};
   for (const [id, v] of Object.entries(b.res || {})) if (on.has(id)) res[id] = typeof v === 'string' ? closedOnly(v, b.tf) : v;   // marks on closed bars only
@@ -660,6 +664,9 @@ async function routes(ctx, deep = false) {
     if (px.missed.length) log('engine changed:', px.missed.length, 'engine fixes did not apply');
     await route.fulfill({ response: r, body });
   });
+  // a visitor's changed settings: the long-history browser asked for them too, took them and kept them behind its own runs of
+  // many minutes, so they never came back. Only the main browser takes them (Omid Dabbaghchi Mokri, 2026-12-24)
+  if (deep) await ctx.route(new RegExp('^' + V + '/api/jobs(\\?.*)?$'), route => json(route, 200, { ok: true, jobs: [] }));
   await ctx.route(new RegExp('^' + V + '/api/(runcfg|runfit|universe|candles|signals|pushmeta)(\\?.*)?$'), async route => {
     const q = route.request(), u = new URL(q.url()), p = u.pathname, m = q.method();
     try {
@@ -744,7 +751,7 @@ let deepCtx = null, deepPage = null, deepAt = 0, deepFail = 0, deepNext = 0;
 // what a stored result was made with: another depth, rule or revision means it is made again
 const deepKey = () => DEEP.min + DEEP.ext + DEEP.ht * 100000 + (DEEP.rev | 0);
 // a result of the second run made by an engine before the copies of request.security's arrays (corefix p) is not shown
-const alsoKey = () => deepKey() + 1e8;
+const alsoKey = () => deepKey() + 2e8;   // 2e8: worked out again with the engine of 2026-12-24 evening; the older one (1e8) is shown until then
 async function deepCfg() {
   if (Date.now() - DEEP.at < 600e3) return false; DEEP.at = Date.now();
   const n = (v, a, b, d) => (Number.isInteger(v) && v >= a && v <= b ? v : d), o = [DEEP.min, DEEP.helpers, DEEP.ext, DEEP.ht, DEEP.rev, DEEP.also, DEEP.live].join(), mx = DEEP.mext + '|' + DEEP.ht;
@@ -938,7 +945,7 @@ const api = http.createServer(async (req, res) => {
         // history gives other lines and other trades than TradingView; a newer one is asked at the next closed bar
         if (isAlso(id) && DEEP_TFS.includes(tf)) {
           let d = null; try { d = all && all[id + DSUF] ? JSON.parse(all[id + DSUF]) : null; } catch { }
-          const now = Date.now() / 1000, sec = secOf(tf), n = isLive(id) ? 1 : 2, lb = d ? lastBar(d) : 0, ok = d && (d.dm | 0) === alsoKey();
+          const now = Date.now() / 1000, sec = secOf(tf), n = isLive(id) ? 1 : 2, lb = d ? lastBar(d) : 0, ok = d && ((d.dm | 0) === alsoKey() || (d.dm | 0) === alsoKey() - 1e8);
           const hot = WARM_SYMS.slice(0, DEEP.atop).includes(s), k = isLive(id) || sec >= 3600 ? n : hot ? 3 : 8;   // 15 minutes: every bar on the two main markets, every two hours on the others
           if (!ok || lb + k * sec <= now || (isLive(id) && now - (d.r | 0) > Math.max(600, coolOf(tf) / 1000))) want(s, tf, id, hot ? 2 : 1, true);
           if (ok && lb + n * sec + (isLive(id) ? Math.max(1800, sec) : LATE[tf] || Math.max(7200, sec)) > now) { rec = d; use = id + DSUF; }

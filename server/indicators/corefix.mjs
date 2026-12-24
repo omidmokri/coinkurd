@@ -371,6 +371,39 @@ export const pinSnap = function pinSnap(o, seen) {
   else c[k] = o[k].map(x => pinSnap(x, seen));
   return c;
 };
+// which of a function's parameters its body reads with history: $.get(p, 1), $.get(p, n). The numbers of those, or 0
+// (written into the page as text: nothing from outside). Omid Dabbaghchi Mokri
+export const histParams = function histParams(f) {
+  try {
+    const t = Function.prototype.toString.call(f), m = /^(?:async\s*)?function\s*[\w$]*\s*\(([^)]*)\)/.exec(t); if (!m || !m[1].trim()) return 0;
+    const P = m[1].split(',').map(x => x.split('=')[0].trim()), o = [];
+    P.forEach((p, i) => { if (/^[\w$]+$/.test(p) && new RegExp('\\$\\.get\\(' + p.replace(/\$/g, '\\$') + ',\\s*(?!0\\s*\\))').test(t)) o.push(i); });
+    return o.length ? o : 0;
+  } catch { return 0; }
+};
+// a loop whose last value is kept at the top of a script (x = for i = 0 to 5): the engine looked for the loop's own counter
+// among the script's variables, found nothing, and read bar 0 every time (close[i] = close[0]). The counter's own name is
+// put back in the code it makes. (written into the page as text: nothing from outside) Omid Dabbaghchi Mokri
+export const loopNames = function loopNames(ast) {
+  const loop = new Set(), set = new Set(), use = [], seen = new Set();
+  const mem = n => n && n.type === 'MemberExpression' && !n.computed && n.object && n.object.type === 'MemberExpression' && !n.object.computed && n.object.object && n.object.object.type === 'Identifier' && n.object.object.name === '$' && n.object.property && n.object.property.name === 'let' && n.property && n.property.type === 'Identifier';
+  const ids = d => { for (const x of (d && d.declarations) || []) { if (x.id && x.id.type === 'Identifier') loop.add(x.id.name); if (x.id && x.id.type === 'ArrayPattern') for (const e of x.id.elements || []) if (e && e.name) loop.add(e.name); } };
+  const st = [ast];
+  while (st.length) {
+    const n = st.pop(); if (!n || typeof n !== 'object' || seen.has(n)) continue; seen.add(n);
+    if (n.type === 'ForStatement') ids(n.init); if (n.type === 'ForOfStatement') ids(n.left);
+    if (n.type === 'AssignmentExpression' && mem(n.left)) set.add(n.left.property.name);
+    // for x in list, in the same place: the list is walked as the engine's other loops walk it
+    if (n.type === 'ForOfStatement' && n.right && n.right.type === 'CallExpression' && n.right.callee && n.right.callee.type === 'MemberExpression' && n.right.callee.object && n.right.callee.object.name === '$' && n.right.callee.property && n.right.callee.property.name === 'get') {
+      const d = n.left && n.left.declarations && n.left.declarations[0];
+      n.right = { type: 'CallExpression', callee: { type: 'MemberExpression', object: { type: 'Identifier', name: '$' }, property: { type: 'Identifier', name: d && d.id && d.id.type === 'ArrayPattern' ? 'entries' : 'iter' }, computed: false, optional: false }, arguments: [n.right], optional: false };
+    }
+    if (mem(n)) use.push(n);
+    for (const k of Object.keys(n)) { const v = n[k]; if (Array.isArray(v)) for (const x of v) st.push(x); else if (v && typeof v === 'object') st.push(v); }
+  }
+  for (const n of use) { const k = n.property.name; if (!loop.has(k) || set.has(k)) continue; delete n.object; delete n.property; delete n.computed; delete n.optional; n.type = 'Identifier'; n.name = k; }
+};
+let SERIES = 'Series';   // the engine's own name for a series, read from its text below
 export const PINETS_FIXES = [
   // c. a loop variable named like a function or type (for pivot in …, for [i, ob] in …): its uses are renamed to
   //    pivot_var by the engine but the loop variable itself was not, so the script stopped with "pivot_var" undeclared
@@ -505,6 +538,27 @@ export const PINETS_FIXES = [
    }],
   // s. the two fields of every series value set plainly: the same object, made several times faster. Omid Dabbaghchi Mokri
   [/(this\.data=[\w$]+,this\.offset=[\w$]+,)[\w$]+\(this,"beforeStart",NaN\),[\w$]+\(this,"varip"\)/, (m, a) => a + 'this.beforeStart=NaN,this.varip=void 0'],
+  // t. a function's own parameter read with history (p[1]): on TradingView a bar without a call keeps the value of the last
+  //    call. The engine read the bar before, also when the call stands in an if, a ?: or after an and/or and
+  //    was not made on that bar (checked on BTCUSDT 1h, 2026-12-24). Only the functions that read such a history pay for it,
+  //    and a call made on every bar gives what it gave. Omid Dabbaghchi Mokri
+  [/call\(([\w$]+),([\w$]+),\.\.\.([\w$]+)\)\{this\.pushId\(\2\);try\{const ([\w$]+)=\1\(\.\.\.\3\);/,
+   (m, f, i, r, n) => 'call(' + f + ',' + i + ',...' + r + '){this.pushId(' + i + ');try{const __h=' + f + '.__hp===void 0?(' + f + '.__hp=(' + histParams + ')(' + f + ')):' + f + '.__hp;if(__h)for(const __k of __h)if(__k<' + r + '.length)' + r + '[__k]=this.__ch(this.peekId()+"|"+__k,' + r + '[__k],1);const ' + n + '=' + f + '(...' + r + ');'],
+  [/class ([\w$]+)\{constructor\(([\w$]+),([\w$]+)=0\)\{this\.data=\2,this\.offset=\3,this\.beforeStart=NaN/, (m, c) => { SERIES = c; return m; }],
+  [/loopError\(([\w$]+)\)\{throw new ([\w$]+)\(\1\)\}/, m => '__ch(k,v,c){const H=this.__chs||(this.__chs=new Map),S=v&&typeof v==="object"&&Array.isArray(v.data)&&typeof v.get==="function",x=S?v.get(0):v;let e=H.get(k);if(!e){e={b:-1,a:[]};H.set(k,e)}if(e.b===this.idx&&e.a.length)e.a[e.a.length-1]=x;else{if(c&&e.b>=0){let g=Math.min(this.idx-e.b-1,5e3);const l=e.a[e.a.length-1];for(;g>0;g--)e.a.push(l)}e.a.push(x);e.b=this.idx}const R=new ' + SERIES + '(e.a);if(typeof x==="boolean"&&this.pineVersion>=6)R.beforeStart=!1;return R}' + m],
+  [/([\w$]+)\.idx>([\w$]+)\.lastIdx&&\(\2\.lastIdx>=0&&\(\2\.prevLastTrueIndex=\2\.currentLastTrueIndex\),\2\.lastIdx=\1\.idx\);const ([\w$]+)=([^;]+);let ([\w$]+)=\2\.prevLastTrueIndex;return \3&&\(\5=\1\.idx\),\2\.currentLastTrueIndex=\5,\5===null\?NaN:\1\.idx-\5/,
+   (m, t, n, s, x, a) => t + '.idx>' + n + '.lastIdx&&(' + n + '.lastIdx>=0&&(' + n + '.prevLastTrueIndex=' + n + '.currentLastTrueIndex),' + n + '.lastIdx=' + t + '.idx,' + n + '.__c=(' + n + '.__c|0)+1);const ' + s + '=' + x + ';let ' + a + '=' + n + '.prevLastTrueIndex;return ' + s + '&&(' + a + '=' + n + '.__c),' + n + '.currentLastTrueIndex=' + a + ',' + a + '===null?NaN:' + n + '.__c-' + a],
+  // v. the counter of a loop whose value is kept (loopNames above)
+  [/([\w$]+)=([\w$]+)\(([\w$]+),(\{generator:[\w$]+,comments:[\w$]+\}\);)/, (m, p, ho, o, rest) => p + '=((' + loopNames + ')(' + o + '),' + ho + ')(' + o + ',' + rest],
+  // x. a function that ends with a loop: a break keeps the value of the round before it, as on TradingView; the engine
+  //    emptied it at the start of every round. Omid Dabbaghchi Mokri
+  [/this\._emitLastValue\(([\w$]+)\.body\.body,([\w$]+)\)\?\(\1\.body\.body\.unshift\(\2\([\w$]+\(\)\)\),/, (m, i, s) => 'this._emitLastValue(' + i + '.body.body,' + s + ')?('],
+  // w. time, time_close, year, hour and the like returned by a function in [a, b] were the live thing, not this bar's number,
+  //    so a[1] was empty. Omid Dabbaghchi Mokri
+  [/get\(([\w$]+),([\w$]+)\)\{(?=if\(\(\2==null\|\|Number\.isNaN\(\2\)\)&&\(\2=0\),typeof \2=="number"&&!Number\.isInteger\(\2\))/, (m, e, i) => m + 'if(' + e + '!==null&&(typeof ' + e + '=="function"||typeof ' + e + '=="object")&&!(' + e + ' instanceof ' + SERIES + ')&&!Array.isArray(' + e + ')&&"__value"in ' + e + '){const V=' + e + '.__value;if(V instanceof ' + SERIES + ')return V.get(' + i + ');if(typeof V=="number"&&!' + i + ')return V}'],
+  // u. ta.rising, ta.falling and ta.barssince count the bars on which they were called, the same way. Omid Dabbaghchi Mokri
+  [/(function [\w$]+\(([\w$]+)\)\{return\(([\w$]+),([\w$]+),([\w$]+)\)=>\{const [\w$]+=[\w$]+\.from\(\4\)\.get\(0\),([\w$]+)=)([\w$]+)\.from\(\3\)(;return [\w$]+\(\2,\5,\6,[\w$]+,!0\)\}\})/, (m, h, t, e, i, r, s, y, z) => h + '(' + r + '?' + t + '.__ch("rf|"+' + r + ',' + e + '):' + y + '.from(' + e + '))' + z],
+  [/(function [\w$]+\(([\w$]+)\)\{return\(([\w$]+),([\w$]+),([\w$]+)\)=>\{const [\w$]+=[\w$]+\.from\(\4\)\.get\(0\),([\w$]+)=)([\w$]+)\.from\(\3\)(;return [\w$]+\(\2,\5,\6,[\w$]+,!1\)\}\})/, (m, h, t, e, i, r, s, y, z) => h + '(' + r + '?' + t + '.__ch("rf|"+' + r + ',' + e + '):' + y + '.from(' + e + '))' + z],
 ];
 // l. a strategy's own max_lines_count, max_labels_count, max_boxes_count and max_polylines_count: the engine kept them with
 //    the strategy but counted with the indicator's, so every strategy lost all but its last 50 drawings (Kurdistani Mokri
