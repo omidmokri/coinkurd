@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Author: Omid Dabbaghchi Mokri
 # entekhab.net indicators on Omid's own server (Contabo): his main indicators on every market of the site, on 15 minutes,
-# 1 hour, 4 hours and the day. Replaces only the runner's own two files and starts the runner again; the trade bot, the
+# 1 hour, 4 hours and the day. Replaces only the runner's own three files and starts the runner again; the trade bot, the
 # backtest, the web door and the ODM helper are left as they are. Starting it again also reads the vault's list anew, so a
 # script saved there since the last start joins in. If the new version does not come up, the old one is put back.
 # Indicator code stays in the vault; nothing here reads or stores it.
 set -Eeuo pipefail
-COMMIT="3b5f1437eefdadb19ab4131f4de6b531f20c307f"
+COMMIT="131921e155508b79e14e9eb99d5d524801ff65f6"
 DIR=/opt/entekhab/indicators
 ok()  { echo "[OK] $*"; }
 say() { echo "[..] $*"; }
@@ -19,11 +19,12 @@ echo "=== Entekhab: main indicators on every market — $(date -u '+%F %H:%M UTC
 cd "$DIR"
 
 say "1/3 files"
-OLD="$DIR/old-$(date -u +%Y%m%d-%H%M%S)"; mkdir -p "$OLD"; cp -p runner.mjs markets.mjs "$OLD/"
+OLD="$DIR/old-$(date -u +%Y%m%d-%H%M%S)"; mkdir -p "$OLD"; cp -p runner.mjs markets.mjs corefix.mjs "$OLD/"
 get() { curl -fsSL "https://raw.githubusercontent.com/omidmokri/coinkurd/$COMMIT/server/indicators/$1" -o "$1.new" || die "$1 did not download"; echo "$2  $1.new" | sha256sum -c --quiet || { rm -f "$1.new"; die "$1 did not match its checksum"; }; }
-get runner.mjs d3cdf6bc77dd1d409aecc347f0b31fc97aa5740ec43981dacb29367acfbb1548
+get runner.mjs b4e4e8c8beeb7f23ced65734c0fad0ff971638dd5f4dc9a38d2d1082210bddb7
 get markets.mjs 1f74a7a7aa50139a84f1fec0294767b256f4be6ff0d945bb9282efa8f6fe5c67
-mv runner.mjs.new runner.mjs; mv markets.mjs.new markets.mjs
+get corefix.mjs 4a6b8f4a03c001b2fc7b6eff676a55c364a7042ac3633023720f1123582987af
+mv runner.mjs.new runner.mjs; mv markets.mjs.new markets.mjs; mv corefix.mjs.new corefix.mjs
 ok "files checked (the old ones are in $OLD)"
 
 SITE_HOST=$(grep -oP '^SITE_HOST=\K.*' .env)
@@ -37,7 +38,7 @@ say "2/3 start (about a minute; the site shows the last results meanwhile)"
 if up; then ok "$(docker logs entekhab-indicators 2>&1 | grep 'runner page open' | tail -1 | cut -c21-)"
 else
   echo "[!!] the new version did not start; putting the old one back"
-  cp -p "$OLD/runner.mjs" "$OLD/markets.mjs" .; up && die "the old version is running again; nothing changed" || die "the old version did not start either: send this output to Claude"
+  cp -p "$OLD/runner.mjs" "$OLD/markets.mjs" "$OLD/corefix.mjs" .; up && die "the old version is running again; nothing changed" || die "the old version did not start either: send this output to Claude"
 fi
 
 say "3/3 check (up to 3 minutes)"
