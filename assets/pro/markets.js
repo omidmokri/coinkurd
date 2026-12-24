@@ -171,7 +171,7 @@
     if (xq && xq[1] !== xq[2]) return { sym: sym, kind: 'xq', base: xq[1], quote: xq[2], logo: '/data/logos/' + xq[1] + '.png', coin: xq[1], src: 'Binance', minSec: 1 };
     var xm = /^FX_([A-Z]{3})([A-Z]{3})$/.exec(sym);   /* a world pair: USD here is the real dollar, so the US flag (Omid Dabbaghchi Mokri) */
     if (xm && METAL[xm[1]] && xm[2] === 'USD') return { sym: sym, kind: 'fx2', base: xm[1], quote: 'USD', name: METAL[xm[1]][0], logo: METAL[xm[1]][1], coin: null, src: 'Dukascopy', minSec: 900, metal: true };
-    if (xm && xm[1] !== xm[2]) return { sym: sym, kind: 'fx2', base: xm[1], quote: xm[2], logo: P.fx ? P.fx.flag(xm[1] === 'USD' ? 'USN' : xm[1]) : '', coin: null, src: 'fx', minSec: FXR && FXR.indexOf(xm[1] + xm[2]) >= 0 ? 3600 : 86400 };
+    if (xm && xm[1] !== xm[2]) return { sym: sym, kind: 'fx2', base: xm[1], quote: xm[2], logo: P.fx ? P.fx.flag(xm[1] === 'USD' ? 'USN' : xm[1]) : '', coin: null, src: 'fx', minSec: FXR && FXR.indexOf(xm[1] + xm[2]) >= 0 ? 900 : 86400 };
     var fm = /^([A-Z0-9]{1,12})_([A-Z]{3})$/.exec(sym);
     if (fm) {
       /* BTC_USD: the real dollar (USDT × the dollar value of one tether); plain USDT pairs are BTC, ETH … */
@@ -591,8 +591,8 @@
   /* ---------------------------------------------------------------- real forex candles (owner 2026-12-20: «کندل ها رو درست
      کن در کل بازار فارکس»). The pairs in FXR have their own open, high, low and close in the site's store, data/fxo
      (scripts/fx_ohlc.py, Dukascopy Bank's free bid-price feed, read every hour, with Dukascopy's own traded volume):
-     1-hour candles since 2019 and daily
-     candles built from them with the forex day (17:00 to 17:00 New York). Every timeframe from 1 hour up is built from
+     15-minute candles (gold and silver since 2025, the currencies since September 2026), 1-hour candles since 2019 and daily
+     candles built from them with the forex day (17:00 to 17:00 New York). Every timeframe from 15 minutes up is built from
      them (weeks start on Monday, as on TradingView). The yuan, rupee, real, won and rouble have no free candles, so those
      pairs keep the daily reference rates below, as does any pair the store has not got yet. */
   var FXR = ['EURUSD', 'USDJPY', 'GBPUSD', 'AUDUSD', 'USDCAD', 'USDCHF', 'NZDUSD', 'EURJPY', 'EURGBP', 'GBPJPY', 'EURCHF', 'AUDJPY',
@@ -603,7 +603,10 @@
      gold and silver in dollars is real spot now, as on TradingView's OANDA:XAUUSD: Dukascopy's bid candles from the store
      (15 minutes since 2025, hours since 2019, the forex day), and the bar still open from the site's own server, which
      reads Swissquote's public bid every few seconds (no free live gold price answers a browser directly). */
-  var M15 = { XAUUSD: 1, XAGUSD: 1 }, SPOT = 'https://77-216-236-152.sslip.io/v1/candles?s=FX_';
+  /* owner 2026-12-24 (Omid Dabbaghchi Mokri): his main indicators on 15 minutes, 1 hour, 4 hours and the day on every market.
+     The currency pairs of the store keep quarters too, since September 2026, and get their open bar from the same server. */
+  var M15 = {}, SPOT = 'https://77-216-236-152.sslip.io/v1/candles?s=FX_';
+  FXR.forEach(function (p) { M15[p] = 1; });
   /* intraday bars from 2 hours to 12 start with the forex day at 17:00 New York, as on TradingView and the brokers
      (a 4-hour chart: 17:00, 21:00, 01:00 … New York); New York's offset is read once per day, daylight saving included */
   var NYO = {}, NYF = null;
@@ -699,7 +702,7 @@
       if (!S.rows.length) throw new Error('empty');
       self.rows = S.rows; self.full = S.done; self.fxo = true;
       self.state = 'snap'; self.setBars(fxoBars(S.rows, tf, bsec)); self.tell('state'); self.poll(); if (M15[self.pair]) self.spot();
-    }).catch(function () { if (self.dead) return; if (M15[self.pair]) { self.state = 'error'; self.err = 'nodata'; self.tell('state'); return; } self.real = false; self.startRef(); });
+    }).catch(function () { if (self.dead) return; if (self.inst.metal || tf.sec < 86400) { self.state = 'error'; self.err = 'nodata'; self.tell('state'); return; } self.real = false; self.startRef(); });
   };
   /* gold and silver: the bars the store has not got yet (the last hour or two, and the bar still open) from the site's
      server every 5 seconds, built there from the same store and Swissquote's live bid; the server's answer for a bar

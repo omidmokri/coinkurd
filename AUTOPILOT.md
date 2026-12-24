@@ -335,6 +335,14 @@ The site's strategy (agreed with the owner, 2026-11-07):
     repository's Branches page. Harmless meanwhile (it points at a commit already on main). Do not retry.
 
 ## Log (newest first)
+### 2026-12-24 · Forex on 15 minutes; his main indicators on every market (owner's request in chat)
+- `scripts/fx_ohlc.py` keeps 15-minute candles for the 25 currency pairs too (since September 2026, about 0.4 MB a pair),
+  read after everyone's newest hours, so the first fill (about three hourly runs) delays nothing.
+- `/market/`: those pairs open from 15 minutes up, with the open bar from the owner's server, as gold and silver already do.
+  The yuan, rupee, real, won and rouble
+  have daily reference rates only, and so do Iran's gold and silver funds and tether in toman: no quarter or hour is made up.
+- Server (branch `server-all-markets`, `server/markets.sh`): forex on 1 and 4 hours was refused by the runner page, and the
+  bitcoin and ether quarterly futures lost their newest 100 bars on 15 minutes and 1 hour; both are fixed there.
 ### 2026-12-24 · The homepage shows the site's own work, not channel posts (owner's request in chat, not by the loop)
 - Owner: «جریان کانال، دسته‌به‌دسته» and «این هفته چه خوانده شد» must go; what matters most to a visitor takes their place, in a proper category.
 - Same frames, new content (`assets/nx-home.js`, reading floor): the newest published article of each market with its real chart, then three
