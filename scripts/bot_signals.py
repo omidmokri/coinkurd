@@ -44,7 +44,7 @@ SITE = "https://entekhab.net"
 BINANCE = ("https://data-api.binance.vision", "https://api.binance.com")
 TOPIC = int(os.environ.get("SIGNALS_TOPIC", "33983"))
 UA = {"User-Agent": "entekhab-bot/1.0 (+https://entekhab.net)"}
-EVERY, PIC_WAIT, PIC_GIVEUP, LATEST = 20, 75, 12 * 60, 6 * 3600
+EVERY, PIC_WAIT, PIC_GIVEUP, LATEST = 15, 75, 16 * 60, 6 * 3600
 TEHRAN, ERBIL = timezone(timedelta(hours=3, minutes=30)), timezone(timedelta(hours=3))
 
 COINS = {"BTC": ("بیت‌کوین", "بیتکۆین"), "ETH": ("اتریوم", "ئیتێریۆم"), "SOL": ("سولانا", "سۆلانا"), "BNB": ("بی‌ان‌بی", "بی ئێن بی"),
@@ -191,7 +191,10 @@ def levels(x, tr, sc):
             m = re.match(r"^(?:✓ )?TP(\d)\s+([\d.]+)", tx)
             if m and "مشروط" not in tx:
                 tps[int(m.group(1))] = float(m.group(2))
-        if base and near(base, e, 0.012):
+        # the ladder on the chart belongs to the newest pattern: it is this trade's only when its base line starts with it
+        own = base and any(near(g["y1"], base, 1e-3) and g["y1"] == g.get("y2") and 0 <= g["x1"] - tr["et"] <= 20 * SEC[x["tf"]]
+                           for g in sc.get("G") or [])
+        if own and near(base, e, 0.012):
             o["tps"] = [tps[i] for i in sorted(tps) if i <= top and (tps[i] > e) == up][:4]
     # the stop as it stands now, from the strip under the chart, only while this same position is open
     op = [t for t in sc.get("TR") or [] if not t.get("xt") and t["et"] == tr["et"] and t["ei"] == tr["ei"]]
@@ -270,6 +273,10 @@ def head(x):
     return (f"خروج از {d}", f"دەرچوون لە {k}") if x["kind"] == "exit" else (d, k)
 
 
+def live(x):
+    return f"#ours={x['ind']}&amp;s={x['sym']}&amp;tf={x['tf']}" if x["ind"] else ""
+
+
 def pct(x, entry):
     v = (x["price"] / entry - 1) * 100 * (1 if x["dir"] == "long" else -1)
     return v
@@ -324,7 +331,7 @@ def words(x, tr=None, lv=None, entry=None):
     m = code_means(x)
     if m:
         L.append("🔤 " + m)
-    L += ["", *[q for q in K if q], "", f"📊 {esc(n_fa)} · <a href=\"{SITE}/market/\">بازار زنده‌ی انتخاب</a>",
+    L += ["", *[q for q in K if q], "", f"📊 {esc(n_fa)} · <a href=\"{SITE}/market/{live(x)}\">چارت زنده روی سایت</a>",
           "🎓 آموزشیه، توصیه‌ی مالی نیست. · بۆ فێربوونە، ئامۆژگاری دارایی نییە."]
     return "\n".join(L)
 
@@ -362,7 +369,7 @@ def view(x, tr, sc):
             for g in sc.get("G") or []:
                 if g.get("w") == 2 and g.get("y1") != g.get("y2") and g["x1"] < tr["et"] <= g["x2"] + 60 * sec:
                     a = min(a, g["x1"] - 8 * sec)
-    return max(a, end - 190 * sec), end
+    return max(a, end - 150 * sec), end
 
 
 def frame(x, lv, chart_png, tr):
@@ -387,7 +394,7 @@ def frame(x, lv, chart_png, tr):
     logo = b64("assets/brand/coinkurd-logo.png")
     coin = ""
     try:
-        r = requests.get(f"{SITE}/assets/coins/{x['sym']}.png", headers=UA, timeout=10)
+        r = requests.get(f"{SITE}/data/logos/{x['sym']}.png", headers=UA, timeout=10)
         if r.ok and r.headers.get("content-type", "").startswith("image/"):
             coin = f'<img class=c src="data:image/png;base64,{base64.b64encode(r.content).decode()}">'
     except Exception:
@@ -433,11 +440,13 @@ def picture(x, tr=None, sc=None, lv=None):
             pg.evaluate("document.fonts.ready.then(() => true)")
             pg.wait_for_timeout(1500)
             a, b = view(x, tr, sc)
-            got = pg.evaluate(JS_VIEW, [a, b, 16])
+            # room on the right for the indicator's own table and for the names of its targets
+            pad = round(0.31 * (b - a) / SEC[x["tf"]])
+            got = pg.evaluate(JS_VIEW, [a, b, pad])
             if got[1] - got[0] < 40 or got[3] != b:
                 raise RuntimeError(f"the chart does not hold the candle of the signal ({got}, {b})")
             pg.wait_for_timeout(1500)
-            pg.evaluate(JS_VIEW, [a, b, 16])
+            pg.evaluate(JS_VIEW, [a, b, pad])
             pg.wait_for_timeout(700)
             if not engine:
                 pg.evaluate(JS_MARK, [b, x["price"], x["side"] == "buy", num(x["price"])])
@@ -462,3 +471,186 @@ def understand(x):
     sc = scene(x["ind"], x["sym"], x["tf"])
     tr = match(x, sc) if sc else None
     return (tr, sc, levels(x, tr, sc)) if tr else (None, sc, None)
+
+
+# --------------------------------------------------------------- the job
+class Desk:
+    """the alerts that wait, what was sent, and the first post of every open position; kept in one small file"""
+
+    def __init__(self, home, post, edit, tell=lambda text: None):
+        self.path, self.post, self.edit, self.tell = os.path.join(home, "ledger.json"), post, edit, tell
+        os.makedirs(home, exist_ok=True)
+        try:
+            with open(self.path, encoding="utf-8") as f:
+                self.d = json.load(f)
+        except FileNotFoundError:
+            self.d = {"since": time.time(), "sent": {}, "pos": {}, "later": {}}
+            self.save()
+        self.jobs, self.told = {}, 0
+
+    def save(self):
+        with open(self.path + ".new", "w", encoding="utf-8") as f:
+            json.dump(self.d, f, ensure_ascii=False)
+        os.replace(self.path + ".new", self.path)
+
+    def done(self, i, mid=0):
+        self.d["sent"][i] = [int(time.time()), mid]
+        for k in sorted(self.d["sent"], key=lambda k: self.d["sent"][k][0])[:-600]:
+            del self.d["sent"][k]
+        self.save()
+
+    def look(self, alerts, now=None):
+        """new alerts -> jobs, oldest first"""
+        now = now or time.time()
+        for a in sorted(alerts, key=lambda a: a.get("at") or 0):
+            i = key_of(a)
+            if i in self.d["sent"] or i in self.jobs or not isinstance(a.get("at"), (int, float)) or a["at"] / 1000 < self.d["since"]:
+                continue
+            x = read(a)
+            ok = fits_market(x) if x and now - x["at"] < LATEST else False
+            if ok is None and now - x["at"] < 600:
+                continue                                    # Binance did not answer: asked again on the next round
+            if not x or ok is False:
+                log.warning("alert not posted: %s", json.dumps(a, ensure_ascii=False)[:300])
+                self.done(i)
+                if str(a.get("symbol")) != "TEST" and now - self.told > 1800:    # at most one note in half an hour
+                    self.told = now
+                    self.tell("⚠️ یه هشدار تریدینگ‌ویو توی گروه گذاشته نشد، چون با بازار یا کدهای اندیکاتور جور نبود:\n" + esc(json.dumps(a, ensure_ascii=False)[:300]))
+                continue
+            self.jobs[i] = {"x": x, "seen": now, "entry": self.entry_of(x, alerts)}
+
+    @staticmethod
+    def entry_of(x, alerts):
+        """the entry this exit belongs to, from the alerts alone: the last one of the same kind with no same exit after it"""
+        if x["kind"] != "exit" or not x["code"]:
+            return None
+        e = None
+        for q in filter(None, (read(a) for a in sorted(alerts, key=lambda a: a.get("at") or 0) if (a.get("at") or 0) / 1000 < x["at"])):
+            if (q["sym"], q["tf"], q["ind"]) != (x["sym"], x["tf"], x["ind"]) or not q["code"]:
+                continue
+            if q["kind"] == "entry":
+                e = q["price"] if family(q) == family(x) else None
+            elif q["code"] == x["code"]:
+                e = None
+        return e
+
+    def place(self, x, tr):
+        fam = family(x)
+        if tr and tr.get("ei"):
+            fam = tr["ei"]
+        return f"{x['ind']}|{x['sym']}|{x['tf']}|{fam}"
+
+    def send(self, i, j, tr, sc, lv):
+        x, img = j["x"], None
+        text = words(x, tr, lv, j["entry"])
+        try:
+            img = picture(x, tr, sc if tr else None, lv)
+        except Exception as ex:
+            log.warning("no picture for %s %s %s: %s", x["sym"], x["tf"], x["code"], str(ex)[:200])
+            if tr and time.time() - j["seen"] < PIC_WAIT:
+                return                                      # once more on the next round
+        k = self.place(x, tr)
+        p = self.d["pos"].get(k)
+        root = p["mid"] if p and x["kind"] == "exit" and time.time() - p["at"] < 90 * 86400 else None
+        self.done(i)                                        # written before the call: a restart in between never sends it twice
+        state, mid = self.post(text, img, root)
+        if state == "no":                                   # surely not sent: it stays in the line
+            del self.d["sent"][i]
+            self.save()
+            return
+        self.done(i, mid)
+        if mid and (x["kind"] == "entry" or not root):
+            self.d["pos"][k] = {"mid": mid, "at": int(time.time())}
+        if mid and x["ind"] and not (tr and img):           # the indicator's own picture replaces this one when it is ready
+            self.d["later"][i] = {"x": x, "mid": mid, "entry": j["entry"], "until": time.time() + PIC_GIVEUP}
+        self.save()
+        del self.jobs[i]
+        log.info("signal posted: %s %s %s message %s, %s", x["sym"], x["tf"], x["code"], mid, "with the indicator" if tr else "plain chart" if img else "text")
+
+    def step(self, now=None):
+        now = now or time.time()
+        for i, j in list(self.jobs.items()):
+            x = j["x"]
+            try:
+                tr, sc, lv = understand(x)
+            except Exception as ex:
+                log.info("engine: %s", str(ex)[:160])
+                tr = sc = lv = None
+            if tr or not x["ind"] or now - j["seen"] >= PIC_WAIT:
+                self.send(i, j, tr, sc, lv)
+            if now - x["at"] > LATEST and i in self.jobs:
+                self.done(i)
+                del self.jobs[i]
+        for i, q in list(self.d["later"].items()):
+            x, out = q["x"], now > q["until"]
+            if not out:
+                try:
+                    tr, sc, lv = understand(x)
+                    if tr and self.edit(q["mid"], words(x, tr, lv, q["entry"]), picture(x, tr, sc, lv)):
+                        log.info("picture of the indicator put on message %s", q["mid"])
+                        out = True
+                except Exception as ex:
+                    log.info("later picture: %s", str(ex)[:160])
+            if out:
+                del self.d["later"][i]
+                self.save()
+
+
+_STOP, _IDLE = threading.Event(), threading.Event()
+_IDLE.set()
+
+
+def home():
+    g = os.environ.get("STATE_GIT") or ""
+    return os.path.join(os.path.dirname(g.rstrip("/")), "signals") if g.startswith("/data/") else None
+
+
+def start(post, edit, tell):
+    """post(text, jpeg or None, message to answer) -> ("ok" | "no" | "unknown", message id); edit(message id, text, jpeg) -> bool"""
+    h = home()
+    if not h:
+        log.info("signals: not on the server, nothing to do here")
+        return
+
+    def loop():
+        desk = Desk(h, post, edit, tell)
+        while not _STOP.is_set():
+            _IDLE.clear()
+            try:
+                r = requests.get(FEED, params={"limit": 200, "by": "bot"}, headers=UA, timeout=20)
+                if r.ok:
+                    desk.look(r.json().get("alerts") or [])
+                desk.step()
+            except Exception:
+                log.exception("signals round failed")
+            finally:
+                _IDLE.set()
+            _STOP.wait(EVERY)
+    threading.Thread(target=loop, name="signals", daemon=True).start()
+
+
+def wait_idle(seconds):
+    """the end of the bot's round: no new work, and a post on its way is allowed to finish"""
+    _STOP.set()
+    _IDLE.wait(seconds)
+
+
+def main():
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
+    out, n = sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 2
+    os.makedirs(out, exist_ok=True)
+    al = requests.get(FEED, params={"limit": 200}, headers=UA, timeout=20).json()["alerts"]
+    for a in al[:n]:
+        x = read(a)
+        if not x:
+            continue
+        tr, sc, lv = understand(x)
+        name = os.path.join(out, f"{x['sym']}-{x['tf']}-{x['code'] or 'x'}-{int(x['at'])}")
+        with open(name + ".txt", "w", encoding="utf-8") as f:
+            f.write(words(x, tr, lv, Desk.entry_of(x, al)))
+        with open(name + ".jpg", "wb") as f:
+            f.write(picture(x, tr, sc if tr else None, lv))
+
+
+if __name__ == "__main__":
+    main()
