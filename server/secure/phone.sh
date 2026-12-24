@@ -2,7 +2,8 @@
 # Author: Omid Dabbaghchi Mokri
 # Entekhab server: a second step at sign-in. After the key, a 6-digit code from the phone, asked once per place in 12 hours.
 # The picture to scan and the emergency codes show on a separate screen that is wiped afterwards; they are never printed
-# into the window's text. It takes itself back after 15 minutes unless  entekhab-ssh keep  comes from a new sign-in.
+# into the window's text. If the phone already holds this server's entry, it is used again: nothing new to scan
+# (phone.sh new  makes a new one). It takes itself back after 15 minutes unless  entekhab-ssh keep  comes from a new sign-in.
 set -Eeuo pipefail
 export LC_ALL=C.UTF-8
 C=/etc/ssh/sshd_config.d/10-entekhab.conf; P=/etc/pam.d/sshd; B=/var/lib/entekhab/ssh-before; U=entekhab-ssh-undo
@@ -37,7 +38,10 @@ ok "ready"
 T=$(mktemp -d /root/.phone.XXXXXX); alt=0
 end() { [ "$alt" = 0 ] || printf '\033[2J\033[3J\033[H\033[?1049l'; rm -rf "$T"; }
 trap end EXIT; trap 'exit 1' INT TERM HUP
+OLD=0
+if [ "${1:-}" != new ] && [ -s "$S" ] && head -1 "$S" | grep -qE '^[A-Z2-7]{16,}$' && [ "$(grep -cE '^[0-9]{8}$' "$S")" -ge 1 ]; then OLD=1; cat "$S" > "$T/s"; else
 google-authenticator -t -d -f -C -q -r 6 -R 60 -w 3 -e 6 -s "$T/s" >/dev/null 2>&1 || die "could not make the code"
+fi
 KEY=$(head -1 "$T/s")
 right() { python3 -I -c '
 import base64, hashlib, hmac, struct, sys, time
@@ -48,10 +52,14 @@ def code(i):
     return "%06d" % ((struct.unpack(">I", h[o:o + 4])[0] & 0x7fffffff) % 1000000)
 sys.exit(0 if c in [code(n + d) for d in (-1, 0, 1)] else 1)' "$T/s"; }
 
+GOOD=0
+if [ "$OLD" = 1 ]; then
+  echo "your phone already has this server's entry (Entekhab). Its code changes every 30 seconds; typing it shows here."
+  for _ in 1 2 3 4 5; do printf 'the 6 digits on your phone, in English digits: '; read -r X || break; if printf '%s' "$X" | right; then GOOD=1; break; fi; echo "not right; wait for the next number"; done
+else
 printf '\033[?1049h\033[2J\033[H'; alt=1
 printf 'otpauth://totp/Contabo:root?secret=%s&issuer=Entekhab' "$KEY" | qrencode -t UTF8 -m 1 -o - 
 printf '\nIn Google Authenticator:  +  >  Scan a QR code.   Or type this key by hand:\n%s\n\nDo NOT photograph or paste this screen. It wipes itself.\n' "$(sed 's/..../& /g' <<<"$KEY")"
-GOOD=0
 for _ in 1 2 3 4 5; do printf 'the 6 digits on your phone: '; read -r X || break; if printf '%s' "$X" | right; then GOOD=1; break; fi; echo "not right; wait for the next number"; done
 if [ "$GOOD" = 1 ]; then
   printf '\033[2J\033[3J\033[H'
@@ -62,6 +70,7 @@ if [ "$GOOD" = 1 ]; then
   [ "${X:-}" = "done" ] || GOOD=0
 fi
 printf '\033[2J\033[3J\033[H\033[?1049l'; alt=0
+fi
 [ "$GOOD" = 1 ] || die "not finished; nothing was changed"
 ok "your phone gives the right code"
 
@@ -69,9 +78,9 @@ mkdir -p "$B"; chmod 700 "$B"; cp -p "$C" "$B/conf"; cp -p "$P" "$B/pam"
 echo keyboard-interactive/pam > "$B/want"; awk '{print $2}' <<<"$SSH_CONNECTION" > "$B/port"
 back() { entekhab-ssh undo || true; die "$*"; }
 install -m 400 "$T/s" "$S"
-sed -i -E 's/^KbdInteractiveAuthentication .*/KbdInteractiveAuthentication yes/; s/^PermitRootLogin .*/PermitRootLogin yes/; /^(AuthenticationMethods|UsePAM) /d' "$C"
-printf 'UsePAM yes\nAuthenticationMethods publickey,keyboard-interactive:pam\n' >> "$C"
-sed -i -E 's/^(@include common-auth)$/#entekhab \1\nauth required pam_google_authenticator.so grace_period=43200/' "$P"
+sed -i -E 's/^KbdInteractiveAuthentication .*/KbdInteractiveAuthentication yes/; s/^PermitRootLogin .*/PermitRootLogin yes/; /^(AuthenticationMethods|UsePAM|LoginGraceTime) /d' "$C"
+printf 'LoginGraceTime 240\nUsePAM yes\nAuthenticationMethods publickey,keyboard-interactive:pam\n' >> "$C"
+sed -i -E 's/^(@include common-auth)$/#entekhab \1\nauth required pam_google_authenticator.so grace_period=43200 [authtok_prompt=The 6 digits on your phone (they do not show here), then Enter: ]/' "$P"
 [ "$(grep -cE '^auth required pam_google_authenticator\.so' "$P")" = 1 ] && ! grep -qE '^@include common-auth' "$P" || back "the sign-in file did not change as expected"
 sshd -t || back "sshd did not accept the settings"
 E=$(sshd -T -C user=root,host=x,addr=192.0.2.1,laddr=192.0.2.2,lport=22)
@@ -86,5 +95,6 @@ A=""; for _ in 1 2 3 4 5; do
 done
 grep -q 'Permission denied (publickey)' <<<"$A" || back "the server answers in an unexpected way: $A"
 ok "the server now wants the key first, then the code"
+echo "=== wait until the number on the phone changes, then"
 echo "=== NOW run:  ssh root@$(awk '{print $3}' <<<"$SSH_CONNECTION") entekhab-ssh keep      (the key's passphrase, then the 6 digits)"
 echo "=== if it does not come, everything goes back by itself at $(date -u -d '+15 min' '+%H:%M UTC') ==="
