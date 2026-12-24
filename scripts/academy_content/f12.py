@@ -11,7 +11,7 @@ k1…k3 جمع‌بندی (فصل ۱۳)، r1…r4 آزمایش روی دادهٔ
 دوره‌ای که همهٔ درس‌هایش آماده نیست اصلاً نشان داده نمی‌شود (درس «به‌زودی» نداریم). تا آن وقت PART جمله‌ای است که صفحهٔ
 دانشکده می‌گوید و آزمون جامع بسته می‌ماند.
 شناسهٔ دوره‌ها از c11 شروع می‌شود: f12-c1 تا f12-c8 شناسهٔ درس‌های دانشکده‌های ۱۲ قبلی بودند و دوباره به کار نمی‌روند
-(moves.py). جای هر درس در فهرست پایین ثابت است؛ درس تازه فقط ته دوره اضافه شود تا شناسه‌ها عوض نشوند.
+(moves.py). اطلس کتاب مرجع است: هیچ درسی پیش‌نیاز ندارد و آزمون همه باز است. جای هر درس در فهرست پایین ثابت است؛ درس تازه فقط ته دوره اضافه شود تا شناسه‌ها عوض نشوند.
 """
 import json
 import os
@@ -200,7 +200,6 @@ def _minutes(L):
 
 def _load():
     fa_ls, ckb_ls, cs = [], [], []
-    first = None
     for cid, fa, ckb, en, lv, keys in _PLAN:
         ps = [os.path.join(HERE, f"{k}.json") for k in keys]
         if not all(os.path.exists(p) for p in ps):
@@ -209,12 +208,11 @@ def _load():
         for i, (k, p) in enumerate(zip(keys, ps), 1):
             d, t = json.load(open(p, encoding="utf-8")), _T[k]
             lid = f"f12-{cid}-l{i}"
-            first = first or lid
             for lang, out, title in (("fa", fa_ls, t[0]), ("ckb", ckb_ls, t[1])):
                 L = dict(d[lang])
                 refs = [{"t": r} for r in L.pop("refs", [])]
                 L.update(id=lid, course=cid, key_=k, title=title, en=t[2], level=lv, minutes=_minutes(d["fa"]),
-                         prereq=[] if lid == first else [first], sources=[{"t": BOOK[lang], "u": ORCID}] + refs)
+                         prereq=[], sources=[{"t": BOOK[lang], "u": ORCID}] + refs)
                 L["exercise"] = dict(L["exercise"], tool="/market/")
                 out.append(L)
     return fa_ls, ckb_ls, cs
