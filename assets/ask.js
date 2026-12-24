@@ -166,8 +166,11 @@
   }
   var STOP = {};
   ("چیست چیه است را به از در که با این برای می چه چطور چگونه بدون دارید دارین داری هست هستید هستش کنم کنیم کرد کجا کجاست یک هم آیا شما ما من چی بگم بخوام میخواهم میخوام لطفا رو و یا " +
+   "یعنی چیا معنی معنای منظور توضیح بده بگو بهم درباره دربارهٔ چییە چین واتە واتای مانای بڵێ " +
    "بۆ لە و چۆن چی هەیە ئایا من ئێوە بە دەکرێت " +
-   "the is a an of how what to do does i my and you your can there have are for in on with be where which").split(" ").forEach(function (w) { if (w) STOP[w] = 1; });
+   "the is a an of how what to do does i my and you your can there have are for in on with be where which mean means meaning explain tell me about").split(" ").forEach(function (w) { if (w) STOP[w] = 1; });
+  /* the question without its question words, for "what is X": the whole of it must be the name of the thing, so one letter (R) is enough */
+  function core(s) { return norm(s).split(" ").filter(function (t) { return t && !STOP[t]; }).join(" "); }
   function toks(s) { return norm(s).split(" ").filter(function (t) { return t.length > 1 && !STOP[t]; }); }
 
   /* ---------- index ---------- */
@@ -175,9 +178,10 @@
     if (LOAD) return LOAD;
     LOAD = fetch("/data/assistant.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
       IDX = j; ADMIN = j.admin || ADMIN;
-      (j.docs || []).forEach(function (d) { d._h = norm([T(d.t), d.t && d.t.fa, d.t && d.t.en, d.k || "", d.d ? T(d.d) : ""].join(" ")); });
+      (j.docs || []).forEach(function (d) { d._h = norm([T(d.t), d.t && d.t.fa, d.t && d.t.en, d.k || "", d.d ? T(d.d) : ""].join(" ")); d._n = d.t ? [d.t.fa, d.t.ckb, d.t.en].map(core) : []; });
       (j.faq || []).forEach(function (f) {
         f._h = norm([(f.q || []).join(" "), T(f.t), f.t && f.t.fa, f.t && f.t.ckb, f.t && f.t.en].join(" "));
+        f._n = (f.q || []).concat(f.t ? [f.t.fa, f.t.ckb, f.t.en] : []).map(core);
         f._a = norm([f.a && f.a.fa, f.a && f.a.ckb, f.a && f.a.en].join(" "));
       });
       SYN = {};
@@ -210,18 +214,21 @@
   }
   function search(qs) {
     var tk = toks(qs), q = norm(qs), out = [], ex = {};
-    if (!tk.length || !IDX) return out;
+    var name = core(qs); if ((!tk.length && !name) || !IDX) return out;
     tk.forEach(function (t) { if (SYN[t]) ex[t] = SYN[t]; });
     (IDX.faq || []).forEach(function (f) {
       var s = score(f._h, tk, q, ex) + score(f._a || "", tk, "", {}) * .25;
+      if (name && f._n.indexOf(name) >= 0) s += 9;
       if (s > 0) out.push({ s: s * (BOOST[f.g] || BOOST.faq), faq: f });
     });
     (IDX.docs || []).forEach(function (d) {
-      var s = score(d._h, tk, q, ex); if (s > 0) out.push({ s: s * (BOOST[d.g] || 1), doc: d });
+      var s = score(d._h, tk, q, ex); var own = name && d._n.indexOf(name) >= 0; if (own) s += d.g === "term" ? 30 : 9; if (s > 0) out.push({ s: s * (BOOST[d.g] || 1), doc: d, own: own });
     });
     out.sort(function (a, b) { return b.s - a.s; });
     var min = tk.length >= 2 ? 4 : 2.5;
     var strong = out.filter(function (x) { return x.s >= min; }).slice(0, 5);
+    /* when the thing itself was named, what merely shares a word with it stays out */
+    if (strong.length && strong[0].s >= 25) strong = strong.filter(function (x) { return x.s >= strong[0].s * .3; });
     if (strong.length) return strong;
     var weak = out.filter(function (x) { return x.s >= 2.4; }).slice(0, 3);   // "did you mean" rather than a dead end
     weak.forEach(function (x) { x.weak = 1; });
@@ -334,7 +341,7 @@
         if (!lv) html += esc(hits[0].weak ? T(S.maybe) : T(S.found));
         var shown = 0;
         hits.forEach(function (h) {
-          if (h.faq && !shown && !h.weak) {
+          if (h.faq && !shown && !h.weak && !(hits[0].doc && hits[0].own)) {
             shown = 1;
             html += "<div style='margin-top:7px'>" + esc(T(h.faq.a)) + "</div>" + card(h.faq.u, T(h.faq.t), "", T(S.g[h.faq.g] || S.g.faq));
             if (h.faq.u2) html += card(h.faq.u2, T(S.inBot), "", T(S.g.bot));
