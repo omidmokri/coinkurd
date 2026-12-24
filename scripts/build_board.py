@@ -17,7 +17,7 @@ import build_reality as BR  # noqa: E402
 from reality_common import L  # noqa: E402
 
 e = BP.e
-VER = "3"          # the same number as BV in assets/pad/board.js
+VER = "4"          # the same number as BV in assets/pad/board.js
 T = {
     "title": L("تختهٔ طراحی آنلاین برای کلاس و تحلیل", "تەختەی وێنەکێشانی ئۆنلاین بۆ وانە و شیکاری", "Online drawing board for classes and charts"),
     "desc": L("تختهٔ بی‌نهایت و رایگان برای تدریس و تحلیل: قلم روان، شکل، متن فارسی و کوردی، صفحه‌بندی و ارائه، چارت واقعی با بازپخش، فیبوناچی، معامله با ریسک و پاداش و کندل دستی. بدون ثبت‌نام و بدون اینترنت هم کار می‌کند.",
