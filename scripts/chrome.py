@@ -541,7 +541,8 @@ UI2_TAG = ('<script id="ek-ui">(function(){var v=\'3\',g=\'\',m=/[?&]ui=([123])(
            "if(m)try{var u=new URL(location.href);u.searchParams.delete('ui');"
            "history.replaceState(history.state,'',u.pathname+u.search+u.hash)}catch(e){}"
            "if(v!=='2'&&v!=='3')return;try{var c=document.documentElement.classList,n=v==='3',"
-           "h=/^\\/(index\\.html)?$/.test(location.pathname);"
+           "h=/^\\/(index\\.html)?$/.test((window.EKLP&&EKLP.src)||location.pathname);"   # /krd/, /de/ … are copies of the homepage and
+           # say so (build_lang_pages.py, EKLP.src): they get the same first screen (Omid Dabbaghchi Mokri, 2026-12-24)
            "addEventListener('pagereveal',function(e){var t=e.viewTransition;if(t)['ready','finished'].forEach(function(k){if(t[k]&&t[k].catch)t[k].catch(function(){})})});"
            # phones get the light frame (chrome.css html.ek-lite) from the first paint (Omid Dabbaghchi Mokri, 2026-12-22:
            # «نوار رنگی روی گوشی میپره ... منو همچنان سنگینه»)

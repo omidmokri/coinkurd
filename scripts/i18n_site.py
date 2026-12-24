@@ -242,6 +242,30 @@ def corpus():
                     for v in o:
                         yield from labels(v)
             pages[hp] = pages[hp] | set(labels(json.loads(raw)))
+    # the homepage reads its picks at run time (data/home_picks.json, scripts/home_picks.py): their English goes into its
+    # dictionary too, so the names of the steps and the questions are read in the visitor's own language (owner 2026-12-24)
+    home = os.path.join(ROOT, "index.html")
+    try:
+        picks = json.load(open(os.path.join(ROOT, "data", "home_picks.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        picks = None
+    if home in pages and isinstance(picks, dict):
+        def english(o):
+            if isinstance(o, dict):
+                if isinstance(o.get("en"), str):
+                    yield o["en"]
+                elif isinstance(o.get("en"), list):
+                    for x in o["en"]:
+                        yield from (x.get("k"), x.get("t"), x.get("x"))
+                else:
+                    for v in o.values():
+                        yield from english(v)
+            elif isinstance(o, list):
+                for v in o:
+                    yield from english(v)
+        for t in english(picks):
+            if t and i18n_ar.worth(t) and not t.startswith("/"):
+                pages[home] = pages[home] | set(i18n_ar.variants(i18n_ar.numkey(t)))
     from collections import Counter
     cnt = Counter(k for ks in pages.values() for k in ks)
     common = {k for k, c in cnt.items() if c >= max(3, len(pages) * 0.6)}
