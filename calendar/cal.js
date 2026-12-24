@@ -550,7 +550,14 @@
     var t = Date.parse(CAL.updated_at) / 1000; if (!t) return;
     b.textContent = tr('data_age', { t: dateShort(t) + ' ' + hm(t) });
   }
-  function renderAll() { drawFilters(); drawHero(); drawList(); drawFed(); drawRems(); drawAge(); syncBot(); }
+  /* what calendar/days.js (month grid, next dates, five weeks, day types) reads and hooks into */
+  var OUT = w.EKCAL = {
+    LG: LG, hm: hm, dayKey: dayKey, dayName: dayName, dur: dur, intl: intl, title: title, tzLabel: tzLabel, toast: toast,
+    MON: function () { return MONS[LG()]; }, dow: function (dk) { return DAYS[LG()][new Date(dk * 864e5).getUTCDay()]; },
+    events: function () { return (CAL && CAL.events) || []; }, draw: [], tick: []
+  };
+  function call(k) { OUT[k].forEach(function (f) { try { f(); } catch (e) { if (w.console) console.error(e); } }); }
+  function renderAll() { drawFilters(); drawHero(); drawList(); drawFed(); drawRems(); drawAge(); syncBot(); call('draw'); }
   d.addEventListener('ek-tr-ready', function () { if (CAL) try { renderAll(); } catch (e) { } });
   function load() {
     return Promise.all([j('/data/ecocal.json' + V()), j('/data/econ_actual.json' + V()), j('/data/fed.json' + V())]).then(function (r) {
@@ -576,7 +583,7 @@
     load().then(function () {
       renderAll();
     });
-    setInterval(function () { drawHero(); checkRems(); }, 15000);
+    setInterval(function () { drawHero(); checkRems(); call('tick'); }, 15000);
     setInterval(function () { load().then(function () { drawList(); drawFed(); drawAge(); }); }, 5 * 60000);
     checkRems();
   }

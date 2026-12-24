@@ -17,7 +17,7 @@ import build_reality as BR  # noqa: E402
 from reality_common import L  # noqa: E402
 
 e = BP.e
-VER = "1"
+VER = "2"
 T = {
     "title": L("ژورنال معامله‌گر: معامله‌هایت را اندازه بگیر", "ژۆرناڵی بازرگان: مامەڵەکانت بپێوە", "Trade journal: measure your own trades"),
     "desc": L("ژورنال معاملهٔ رایگان: فایل صرافی یا بروکر را بیاور و ببین هر معامله نسبت به ریسکش چه کرد، کجا سود را پس دادی، کدام روش واقعاً لبه دارد و با قانون خروج دیگری چه می‌شد.",
@@ -63,12 +63,13 @@ def page():
     def meth(lg):
         return f"<details class='rc-meth'><summary>{T['method'][lg]}</summary><ul>{''.join(f'<li>{e(x)}</li>' for x in METH[lg])}</ul></details>"
 
-    js = "".join(f"<script src='/assets/journal/{f}.js?v={VER}' defer></script>" for f in ("words", "core", "candles", "app"))
+    js = "".join(f"<script src='/assets/journal/{f}.js?v={VER}' defer></script>" for f in ("words", "core", "candles", "model-core", "arc-core", "arc", "look", "model", "app"))
     body = BR.tri(intro) + "<div id='jx'><p class='mut'>…</p></div>" + BR.tri(meth) + f"<script>{BR.LANG_JS}</script>" + js
     ld = {"@context": "https://schema.org", "@type": "WebApplication", "name": T["title"]["en"], "description": T["desc"]["en"],
           "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "url": "https://entekhab.net/journal/",
           "inLanguage": ["fa", "ckb", "en"], "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
-    extra = f"<style>{BR.RCSS}</style><link rel='stylesheet' href='/assets/journal/journal.css?v={VER}'><script type='application/ld+json'>{BP.sj(ld)}</script>"
+    css = "".join(f"<link rel='stylesheet' href='/assets/journal/{f}.css?v={VER}'>" for f in ("journal", "arc", "look"))
+    extra = f"<style>{BR.RCSS}</style>{css}<script type='application/ld+json'>{BP.sj(ld)}</script>"
     return BP.page("journal/", T["title"]["fa"], T["desc"]["fa"], body, extra)
 
 

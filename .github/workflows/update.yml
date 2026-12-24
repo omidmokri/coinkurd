@@ -262,6 +262,11 @@ jobs:
         timeout-minutes: 2
         run: python scripts/econ_live.py
 
+      - name: Day types and calendar feeds for /calendar/ (BTC daily candles, Fed and BLS dates, moon)
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python scripts/build_daytypes.py
+
       - name: Lab (memory, Monte Carlo, volatility, options, exchanges, dev activity, macro)
         id: lab
         continue-on-error: true
@@ -523,7 +528,7 @@ jobs:
 
       - name: Build the quant pages (regime, truth lab, anomalies)
         continue-on-error: true
-        run: python scripts/build_quant.py && python scripts/build_strategy_lab.py && python scripts/build_studio.py && python scripts/build_dca.py && python scripts/build_journal.py && python scripts/build_games.py && python scripts/build_trader.py && python scripts/build_satoshi.py && python scripts/build_derivatives.py && python scripts/build_leaderboard.py
+        run: python scripts/build_quant.py && python scripts/build_strategy_lab.py && python scripts/build_studio.py && python scripts/build_dca.py && python scripts/build_journal.py && python scripts/build_notes.py && python scripts/build_games.py && python scripts/build_trader.py && python scripts/build_satoshi.py && python scripts/build_derivatives.py && python scripts/build_leaderboard.py
 
       - name: Build the Roundtable page
         continue-on-error: true
