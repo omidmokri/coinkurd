@@ -172,7 +172,25 @@
   function ovKey(ov) { if (!ov || typeof ov !== 'object') return ''; var k = Object.keys(ov).filter(function (q) { return /^in_\d{1,3}$/.test(q); }).sort(); return k.length ? JSON.stringify(k.map(function (q) { return [q, ov[q]]; })) : ''; }
   function sceneSet(k, r) {
     var old = SC[k]; if (r.st === 'none') r.since = old && old.since || Date.now(); SC[k] = r;
+    if (r.st === 'none') again(k); else if (r.st === 'ok') { var d = DATA[k.slice(0, k.lastIndexOf('|'))]; if (d && !d.d) d.at = 0; }   /* the picture is here: its values are read at once too */
     if (!old || old.st !== r.st || (old.sc && r.sc && old.sc.a !== r.sc.a) || !!old.sc !== !!r.sc) { if (P.redrawInds) P.redrawInds(true); }
+  }
+  /* A market the server is making right now is asked again every 3 seconds (every 8 after the first half minute), from the
+     server alone, so the picture shows as soon as it is ready. It waited up to 15 seconds more for the next look, and on a
+     quiet market (a fund, forex at night) for the next price. Omid Dabbaghchi Mokri, 2026-12-24 */
+  var AGAIN = {};
+  function again(k) {
+    var r = SC[k], a = k.split('|'); if (AGAIN[k] || !r || r.st !== 'none' || a[3] || IND !== SRV || !META[a[0]]) return;
+    var age = Date.now() - (r.since || Date.now()); if (age > 8 * 60e3) return;
+    AGAIN[k] = setTimeout(function () {
+      delete AGAIN[k]; if (SC[k] !== r) return;
+      var shown = false; try { shown = P.app.cells().some(function (c) { return c.cfg.sym === a[1] && c.cfg.tf === a[2] && c.cfg.inds.some(function (x) { return x.id === a[0] && !x.off; }); }); } catch (e) { shown = true; }
+      if (!shown) { r.at = 0; return; }                               /* another market is open now: asked when it is shown again */
+      if (document.hidden) return again(k);
+      P.getJSON(SRV + 'scene/' + META[a[0]].id + '?s=' + encodeURIComponent(src(a[1])) + '&tf=' + encodeURIComponent(a[2]), 20000).then(function (sc) {
+        if (SC[k] === r) sceneSet(k, okScene(sc) ? { at: Date.now(), st: 'ok', sc: sc } : { at: Date.now(), st: 'none' });
+      }, function () { if (SC[k] === r) { r.at = Date.now(); again(k); } });
+    }, age < 30e3 ? 3000 : 8000);
   }
   function sceneFetch(id, s, tf, ov, k) {
     var m = META[id], q = '?s=' + encodeURIComponent(src(s)) + '&tf=' + encodeURIComponent(tf), r0 = SC[k];

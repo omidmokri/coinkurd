@@ -1745,3 +1745,10 @@ is untouched.
   overlap left (before: up to 154 px in English). Arabic mode now also turns `<body dir="ltr">` to rtl.
 - «العربية» stays hidden for visitors until `data/ar_on` (owner's approval).
 - **2026-11-12:** owner approved → `data/ar_on` created; «العربية» is public in every switcher.
+
+### 2026-12-24 · /market/: a picture shows as soon as the server has made it (asked by the owner: why the indicators load late)
+- **Measured:** a ready picture opens in 0.2 to 0.4 s. One the server has to make first took 2 to 40 s, and then the page
+  looked again only every 15 s and only when a new price came: on a quiet market (daily rates, funds) it did not show at all.
+- **Fix (`ours.js` v18):** the page asks the server alone every 3 s for the first half minute, then every 8 s, for at most
+  8 minutes, and only for a chart that is still open. Test with a stand-in server that needs 8 s, on a quiet market: before,
+  not shown in 35 s; now 1.1 s after it is ready. The app opens the same page, so it has the change too.
