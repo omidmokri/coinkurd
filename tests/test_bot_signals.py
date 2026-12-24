@@ -133,6 +133,64 @@ ok(len(sent) == 6 and len(told) == 1, "a price the market never had is not poste
 eng["fits"] = None
 D2.look([A(T0 + 91000, "L", "buy", 0.1, sym="ADAUSDT")], T0 + 91001)
 ok(not D2.jobs, "Binance silent: asked again"); D2.look([A(T0 + 91000, "L", "buy", 0.1, sym="ADAUSDT")], T0 + 91700); ok(len(D2.jobs) == 1, "and after ten minutes it goes on")
+
+# ---- the engine's own trades: one signal, two roads
+eng.update(fits=True, sc=None); B.price_now = lambda s: 11.5; B.fits_candle = lambda x: eng.get("candle", True)
+H = 3600; t1 = (T0 + 20 * 86400) // H * H
+def sc_of(trs, last=t1, sec=H): return {"v": 3, "x": [last - sec * 200, 60] + [sec // 60] * 200, "TR": trs, "L": [], "G": [], "T": []}
+T = lambda et, ei="L", q=5, ep=10.0, **k: dict(et=et, ei=ei, q=q, ep=ep, ec="▲ style 8T", **k)
+n0, home3 = len(sent), tempfile.mkdtemp()
+D3 = B.Desk(home3, post, edit, told.append); D3.d.update(since=t1 - 9 * H, esince=t1 - 3 * H)
+run = lambda ind, sym, tf, sc, now: (eng.update(sc=sc), D3.offer(B.events(ind, sym, tf, sc, now), now), D3.step(now))
+import time as _t
+real = _t.time; clock = [t1 + 10]; B.time = type("T", (), {"time": staticmethod(lambda: clock[0]), "strftime": staticmethod(_t.strftime), "gmtime": staticmethod(_t.gmtime)})
+s1 = sc_of([T(t1 - 9 * H), T(t1 - H)])
+run(B.ROJ, "SOL", "1h", s1, t1 + 10); run(B.ROJ, "SOL", "1h", s1, t1 + 40)
+ok(len(sent) == n0 + 1, "a new trade of the engine once, the old one never")
+ok(not [x for x in B.events(B.ROJ, "SOL", "1h", sc_of([T(t1)]), t1 + 60) if x["kind"] == "entry"], "the open candle gives no entry")
+al = A(t1 + 2, "L", "buy", 10.001, sym="SOLUSDT", tf="60")
+D3.look([al], t1 + 50); D3.step(t1 + 50)
+ok(len(sent) == n0 + 1 and not D3.jobs, "its TradingView alert does not come a second time")
+al = A(t1 + 2, "S", "sell", 20.0, sym="ETHUSDT", tf="60"); eng["sc"] = None
+D3.look([al], t1 + 5); clock[0] = t1 + 90; D3.step(t1 + 90)
+ok(len(sent) == n0 + 2, "alert first, the engine silent: posted")
+run(B.ROJ, "ETH", "1h", sc_of([T(t1 - H, "S", -5, 20.0)]), t1 + 120)
+ok(len(sent) == n0 + 2 and len(edits) == 2, "the engine's trade comes later: only its picture is added")
+s2 = sc_of([T(t1 - H, xt=t1, xi="LX", xp=10.5, xc="TP 🎯"), T(t1 - 9 * H, xt=t1, xi="LX", xp=10.5, xc="TP 🎯")])
+run(B.ROJ, "SOL", "1h", s2, t1 + 300); run(B.ROJ, "SOL", "1h", s2, t1 + 330)
+ok(len(sent) == n0 + 3 and sent[-1][2] == 100 + n0 + 1 and "۵٫۰٪" in sent[-1][0], "its exit at once, under its own post; the exit of a trade nobody saw stays out")
+cl = lambda ind, xc: [x["at"] for x in B.events(ind, "SOL", "1h", sc_of([T(t1 - H, xt=t1, xi="Close entry(s) order L", xp=10.5, xc=xc)]), t1 + 60) if x["kind"] == "exit"]
+ok(cl(B.ROJ, "خروج زیر RF?") == [t1 + 60] and cl(B.ROJ, "◆ شکست ناموفق") == [] and cl(B.RSI, "RSI ↩ 70") == [] and cl(B.OMID, "◆ شکست ناموفق") == [t1], "an exit decided at a close waits for that close")
+ok([x["at"] for x in B.events(B.OMID, "SOL", "1h", sc_of([T(t1)]), t1 + 9)] == [t1] and [x["at"] for x in B.events(B.ROJ, "SOL", "1h", sc_of([T(t1 - H)]), t1 + 9)] == [t1], "both kinds of orders are out right after the candle closes")
+ok(B.events(B.MOKRI, "SOL", "1h", sc_of([T(t1 - H, "T84")]), t1 + 60) == [], "added steps are no signals")
+clock[0] = t1 + 5000
+run(B.MOKRI, "XRP", "1h", sc_of([T(t1)]), t1 + 5000); ok("الان: <b>11.5</b>" in sent[-1][0], "the price has moved on: the post says where it is now"); clock[0] = t1 + 90
+run(B.OMID, "SOL", "1h", sc_of([T(t1)]), t1 + 340)
+ok(len(sent) == n0 + 4, "two indicators, the same thing on the same candle: once")
+for c in list(B.COINS)[2:]: run(B.RSI, c, "15m", sc_of([T(t1 - 900, "RL")], sec=900), t1 + 345)
+ok(len(sent) == n0 + 3 + B.CAP["hour"], "at most so many in one hour")
+for h in range(2, 30, 2):
+    clock[0] = n = t1 + h * H + 5
+    for c in ("XRP", "ADA"): run(B.RSI, c, "15m", sc_of([T(t1 + h * H - 900, "RL")], sec=900), n)
+ok(sum(q[2] == "15m" for q in D3.d["new"] if t1 + 28 * H - q[0] < 86400) <= B.CAP["15m"], "and in one day")
+eng["candle"] = False; k0 = len(sent)
+run(B.ROJ, "BTC", "1h", sc_of([T(t1 + 27 * H)]), t1 + 28 * H + 9); ok(len(sent) == k0 and not D3.jobs, "a price Binance never had is not posted")
+eng["candle"] = True
+D3.offer(B.events(B.ROJ, "BTC", "1h", sc_of([T(t1 + 27 * H)]), t1 + 28 * H + 9), t1 + 28 * H + 9); eng["sc"] = sc_of([]); D3.step(t1 + 28 * H + 12); D3.step(t1 + 28 * H + 400)
+ok(len(sent) == k0 and not D3.jobs, "taken back by the engine before it went out: not posted")
+W = B.written(47087.09, {"L": [{"x": 5, "y": 47087.09, "tx": "🚦 \u2066+4.93%\u2069"}, {"x": 5, "y": 46160.8, "tx": "🛑 \u206646,160.78\u2069"}]})
+ok(W["stop"] == 46160.8 and W["tps"] == [], "stop from the name beside its line")
+W = B.written(48042.6, {"L": [{"x": 5, "y": 48042.6, "tx": "📍"}, {"x": 5, "y": 49383.1, "tx": "💰1"}, {"x": 5, "y": 50723.7, "tx": "💯2"}, {"x": 1, "y": 49588, "tx": "💰"}]})
+ok(W["tps"] == [49383.1, 50723.7] and B.written(9, {"L": [{"x": 5, "y": 9, "tx": "▲ 9 +1R"}, {"x": 5, "y": 12, "tx": "💰 TP3 12"}]})["tps"] == [] and B.written(1, {"L": [{"x": 5, "y": 2, "tx": "📍"}]})["tps"] == [], "targets only of this very entry")
+asked = []; S = B.Scan(D3); S.keys = [(B.ROJ, "BTC", "1h")]
+def get(*k): asked.append(k); return sc_of([], last=S.last)
+S.last = t1; S.round(t1 + 30 * H + 5, get=get); S.round(t1 + 30 * H + 10, get=get); S.last = t1 + 30 * H; S.round(t1 + 30 * H + 26, get=get); S.round(t1 + 30 * H + 60, get=get)
+ok(len(asked) == 2 and S.due[S.keys[0]][0] == t1 + 31 * H + 4, "asks again until the closed candle is there, then rests until the next one")
+for ind, ei, ec, xc in ((B.RSI, "RL", "▲ RSI 55", "RSI ↩ 70"), (B.RSI, "RS", "▼ RSI 45", "SL"), (B.MOKRI, "L", "🚦▲ 4h", "🔒 Lock"), (B.MOKRI, "S", "🚦▼ 1D", "💰 1.5R"), (B.OMID, "MKL", "🚦▲ ◭ Z4", "💯 TP2"), (B.OMID, "MKS", "🚦▼ ▱ tunnel", "❌ پایان عمر معامله")):
+    t = dict(T(t1, ei, 5 if ei[-1] == "L" else -5, xt=t1 + 2 * H, xi=ei + "x", xp=10.4, xc=xc), ec=ec); zz = sc_of([t])
+    for x in B.events(ind, "SOL", "1h", zz, t1 + 9 * H):
+        w = B.words(x, t, B.levels(x, t, zz)); ok("None" not in w and "{" not in w and "  " not in vis(w).replace("  🕐", "") and len(vis(w).encode("utf-16-le")) // 2 <= 1024, "words " + ei + xc); 
+        if "-v" in sys.argv: print(vis(w), "\n")
 os.environ.pop("STATE_GIT", None)
 ok(B.home() is None, "off away from the server")
 print(f"{N[0]} passed, {N[1]} failed")

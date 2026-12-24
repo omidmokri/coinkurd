@@ -1939,3 +1939,7 @@ is untouched.
   The meaning of the codes (from the strategy's own published trades): L/S trend line entry, MKL/MKS pattern entry, x the exit, a/b/c its three parts (4 h), h/r its two halves (1 h).
   `cloudflare/tv-webhook/worker.js` v2 waits for the owner's Deploy: until then the old plain line still comes beside each post. v2 sends the plain line only when the bot has not asked
   for 15 minutes, and keeps alerts that arrive in the same second (the old one could overwrite one with the other).
+  Since the evening of the same day the signals come from the site's own engine («بذار از سایت خودمون دستور بره … اندیکاتورهایی که با تایم فریممون یکی هست»): class `Scan` asks the
+  engine for Kurdistan Roj, Kurdistani Mokri Strategy, Kurdistan Roj RSI and Kurdistan Omid D Mokri on 15m, 1h, 4h, 1D of nine coins right after each candle closes. Entries only from
+  settled candles, each price checked on Binance's own candle; exits only of trades that were posted. An alert of TradingView and the engine's trade share one id (`eid`), so one post.
+  Limit of new trades (`CAP`): 14 a day, 4 an hour, 5 a day on 15m; Kurdistan Roj on 1h/4h/1D is outside it. Two indicators saying the same on one candle: one post.
