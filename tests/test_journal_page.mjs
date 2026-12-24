@@ -102,5 +102,7 @@ all.push((async () => {
   p = open('en', { ek_jx: head() }); p.press('imp'); Object.defineProperty(p.$('#jx-file'), 'files', { value: [{ name: 'my.csv', size: 90, arrayBuffer: () => Promise.resolve(new TextEncoder().encode('foo,bar,baz,qux,quux,corge\nBTCUSDT,long,1,100,110,2026-03-01 10:00').buffer) }] }); p.$('#jx-file').onchange({ target: p.$('#jx-file') });
   ok(await until(() => p.$('[data-c=sym]')), 'the mapper opens'); ['sym', 'side', 'qty', 'e', 'x', 't1'].forEach((c, i) => p.set('[data-c=' + c + ']', String(i))); p.look('own mapping'); ok(/1 trades? ready/.test(p.$('.jx-ok').textContent), p.$('.jx-ok').textContent); ok(!p.errs.length, 'review: ' + p.errs.join());
   for (const [l, h] of [['fa', 'اگر جور دیگری'], ['en', 'If you had']]) { const q = open(l); q.press('demo'); q.press('tab', 'rule'); ok(!/^\s*(h|ساعت)\s*$/.test(q.$('#jx h2').textContent) && q.$('#jx h2').textContent.length > 8, l + ' title of the rule page: ' + q.$('#jx h2').textContent + h.slice(0, 0)); }
+  /* an address that changes under the open page changes the tab, and an unknown one changes nothing */
+  p = open('en'); p.press('demo'); for (const k of ['plan', 'mc', 'nothing', 'arc']) { p.w.location.hash = '#' + k; await p.wait(30); ok(p.w.JXA.V.tab === (k === 'nothing' ? 'mc' : k), 'address ' + k + ' → ' + p.w.JXA.V.tab); p.look('address ' + k); }
 })());
 await Promise.all(all); console.log(bad ? `${bad} of ${n} failed` : `ok: ${n} checks`); process.exit(bad ? 1 : 0);
