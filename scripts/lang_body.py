@@ -302,6 +302,9 @@ def _js_table(htm, key):
     k = re.escape(key)
     vals = re.findall(r"(?:(?<![\w$.\"'])" + k + r"|\"" + k + r"\"|'" + k + r"')\s*:\s*(?:'((?:[^'\\\n]|\\.)*)'|\"((?:[^\"\\\n]|\\.)*)\")", htm)
     vals = [a if a else b for a, b in vals]
+    # the home page keeps some keys twice in each language's table (fa fa ckb ckb en en): one of each is enough
+    if len(vals) >= 6 and vals[0] == vals[1] and vals[2] == vals[3] and vals[4] == vals[5]:
+        vals = [vals[0], vals[2], vals[4]]
     if len(vals) < 3:
         return None
     fa, ckb, en = vals[0], vals[1], vals[2]

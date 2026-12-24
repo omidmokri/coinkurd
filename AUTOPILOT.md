@@ -1802,3 +1802,20 @@ is untouched.
   any answer of the server (list, picture, values, state, notes).
 - The indicator search also finds the owner's indicators by their names in Persian and Kurdish letters («مکری استراتژی»,
   «کردستان روژ», «ایگل ۲»); the names shown did not change.
+
+### 2026-12-24 · The live market and every article at their own address in the site's languages (SEO plan, items 2, 5, 9)
+- **Why:** `/market/en|ar|krd/` only sent to `/market/`, whose title is Persian, and an article held Persian, Sorani and
+  English on one Persian address. Nobody searching in those languages could find either.
+- **Market:** `scripts/build_market_l10n.py` makes real pages at `/market/en/`, `/market/ar/` and `/market/ckb/` (published at
+  `/market/krd/`): the built `/market/` itself with the hand-written text it already had, its own title, description and record,
+  hreflang both ways. The workspace, its look and `/market/?lang=` links are unchanged. If one cannot be built, its old forward stays.
+- **Articles:** `scripts/build_lang_pages.py` (`ART_CODES`) makes `/en/`, `/krd/`, `/ar/` and `/krd/kmr/learn/articles/…`, each with
+  its own language's text alone. Sorani and English only where the article has them; Arabic and Kurmanji where 80% is translated.
+  The first address keeps every language, because the globe translates the English block there for the other languages; the
+  language switch leads to the language's own address where there is one. They are listed in `sitemap-langs.xml`.
+- **Size:** about 43 KB compressed for each copy. The package was 824 MB before; at six articles a day the articles add about
+  1.4 MB a day, so look at it again before spring, and before adding a language to `ART_CODES`.
+- **Home page copies:** the latest post's title and the word for "posts" were still Persian in the HTML of every language.
+- **Item 4 rechecked:** the 124 article pairs with similar titles share a median of 3.5% of their wording (13.5% at most), so
+  they are different articles on neighbouring subjects, not copies. Nothing was removed.
+- Tests: `tests/test_market_l10n.py`, `tests/test_lang_pages.py`, `tests/test_lang_body.py`.

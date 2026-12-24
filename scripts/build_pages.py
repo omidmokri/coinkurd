@@ -1367,6 +1367,14 @@ def refill(s, placeholder, filled):
     return s[:h.end()] + inner + s[last:], True
 
 
+def next_title_tag(p):
+    """the opening tag of the latest post's title on the home page; its translations ride along (data-tl-*), so a
+    language copy of the page (scripts/lang_body.py) has the title in that language, not the Persian one"""
+    tl = "".join(f' data-tl-{lg}="{e(t["title"])}"' for lg, t in ((p or {}).get("tr") or {}).items()
+                 if lg in ("ckb", "en", "ar") and isinstance(t, dict) and t.get("title"))
+    return f'<b id="nextTitle" dir="auto"{tl}>'
+
+
 def prerender():
     good = [p for p in posts if p.get("q") != "low"]           # promos / repeats are not shown as "latest"
     idx = os.path.join(ROOT, "index.html")
@@ -1403,6 +1411,7 @@ def prerender():
             miss.append(k)
     if miss:
         print("prerender: placeholders not found:", [m[:40] for m in miss])
+    s = re.sub(r'<b id="nextTitle"[^>]*>', lambda m: next_title_tag(good[0] if good else None), s, count=1)
     s = s.replace("</small><b", "</small> <b").replace('</b></div><div class="kpi"', '</b></div> <div class="kpi"')
     open(idx, "w", encoding="utf-8").write(s)
     # /dashboard/
