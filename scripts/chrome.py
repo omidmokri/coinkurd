@@ -20,7 +20,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VER = "60"  # bump to bust caches of chrome.css / chrome.js
+VER = "61"  # bump to bust caches of chrome.css / chrome.js
 LANGS = ("fa", "ckb", "en")
 # Arabic is a layer over the English page (assets/ar.js, scripts/i18n_ar.py). Its «ع» switch shows once the owner
 # turns it on (the file data/ar_on), after the dictionaries are filled and checked.
@@ -449,6 +449,12 @@ def _social(key, url, ico, label, lang, cls="ek-soc"):
             f'{tri(label, lang, "ek-i ek-sl")}</a>')
 
 
+# The app download button's mark: a solid phone with the arrow cut out, picked by the owner from two previews (2026-12-24,
+# «گوشی پررنگ»). The full-screen menu's Android badge copies it from the header (stillApps in assets/ui2.js).
+APP_MARK = ('<svg class="ek-amk" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" '
+            'd="M7.6 1h8.8A2.6 2.6 0 0 1 19 3.6v16.8a2.6 2.6 0 0 1-2.6 2.6H7.6A2.6 2.6 0 0 1 5 20.4V3.6A2.6 2.6 0 0 1 7.6 1Zm3.1 4.6v5.7H7.4L12 16.4l4.6-5.1h-3.3V5.6h-2.6ZM9.4 18.6v1.7h5.2v-1.7H9.4Z"/></svg>')
+
+
 def header(lang="fa"):
     cats = {c["k"]: c for c in NAV}
     parts = []
@@ -470,7 +476,7 @@ def header(lang="fa"):
              f'<button type="button" data-l="fa" lang="fa">فارسی</button>'
              f'<button type="button" data-l="ar" lang="ar"{"" if AR_ON else " hidden"}>العربية</button>'
              f'<button type="button" data-l="en" lang="en">English</button></div>'
-             f'<a class="ek-appb" href="/app/"{aria(T["app"], lang)}>{icon("phone")}{tri(T["app"], lang)}</a>'
+             f'<a class="ek-appb" href="/app/"{aria(T["app"], lang)}>{APP_MARK}{tri(T["app"], lang)}</a>'
              f'<a class="ek-ib ek-meb" href="/me/"{aria(T["me"], lang)}>{icon("user")}</a>')
     return (f'<!--ek:header--><a class="ek-skip" href="#ek-main"' + "".join(f' data-{k}="{e(T["skip"][k])}"' for k in LANGS) + f'>{e(T["skip"][lang])}</a>'
             f'<div class="ekh" id="ekh" role="banner" data-lang="{lang}"><div class="ek-w">'
@@ -538,7 +544,7 @@ def footer(lang="fa"):
 # before it, so placed lower the interface's own stylesheet would start a second later.
 # The page-transition opt-in (@view-transition) is written inline too: Chrome reads it reliably only when it is
 # already known while <head> is parsed, not when it arrives with the stylesheet.
-UI2_VER = "19"
+UI2_VER = "20"
 NX_VER = "41"
 EARTH_VER = "1"   # assets/space/nx-earth.{js,css}: the homepage's real Earth in the place of the coin. Off since 2026-11-27 11:30: the owner asked for the old home back while he picks a new home concept; the files stay, unused
 # "Deep" — the depth layer of every page except the homepage (owner's request, 2026-11-13): a sky behind the page, surfaces

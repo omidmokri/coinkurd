@@ -348,6 +348,8 @@
     var c = box.cloneNode(true);
     [].forEach.call(c.querySelectorAll('.ek-ink,.br-neb'), function (x) { x.parentNode.removeChild(x); });
     [].forEach.call(c.querySelectorAll('.ek-badge'), function (a) { a.classList.remove('br', 'br-on'); a.removeAttribute('style'); a.removeAttribute('data-gl'); });
+    var mk = H.querySelector('.ek-appb .ek-amk'), an = c.querySelector('.b-android');   /* the same phone mark as the header's button */
+    if (mk && an) { var t = d.createElement('i'); t.className = 'ek-amt'; t.setAttribute('aria-hidden', 'true'); t.appendChild(mk.cloneNode(true)); an.parentNode.replaceChild(t, an); }
     return c.innerHTML;
   }
   function buildMenu() {

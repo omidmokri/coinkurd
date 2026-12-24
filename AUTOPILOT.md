@@ -374,6 +374,7 @@ The site's strategy (agreed with the owner, 2026-11-07):
 ### 2026-12-24 · The app download button stands still (owner's request in chat, not by the loop)
 - Header button `.ek-appb`: no shine, no pull toward the pointer. The app badges in the full-screen menu: no moving light, no lens. Hover and
   keyboard focus stay visible without movement. Do not add motion to them again. The footer's badges are unchanged.
+- New mark, the owner's own pick from a preview: a solid phone with the arrow cut out (`APP_MARK` in `scripts/chrome.py`); the menu's Android badge copies it.
 
 ### 2026-12-24 · The programs people download, brought up to the site (owner's request in chat, not by the loop)
 - **Extension 1.11.0:** the new menu had gone out three times under the same version, so installed copies were never told. Pages open at the
