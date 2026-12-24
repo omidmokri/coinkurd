@@ -59,7 +59,8 @@ SEO_FA = re.compile(r'(<div id="seo" class="disc"[^>]*>)(.*?)(</div>)', re.S)
 CORE = ["/", "/indicators/", "/fear-greed/", "/heatmap/", "/bubbles/", "/liquidity/", "/charts/liquidation-heatmap/",
         "/etf/", "/money-flow/", "/coins/", "/derivatives/", "/world/", "/onchain/", "/track-record/", "/reality/",
         "/today/", "/calendar/", "/dca/", "/trader/", "/compare/", "/swap/", "/bitcoin/", "/safety/", "/tools/", "/app/",
-        "/about/", "/podcast/", "/time/", "/games/", "/chat/", "/quotes/"]
+        "/about/", "/podcast/", "/time/", "/games/", "/chat/", "/quotes/", "/journal/", "/notes/",
+        "/strategy-lab/"]
 MARKET = "/market/"
 OWN = ("fa", "ckb", "ar", "en")               # the site's own four; fa is the original
 HOME_DESC = ("What is the real state of the market and where is money moving?",

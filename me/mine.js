@@ -143,7 +143,7 @@
   }
   function renderJournal() {
     var T3 = t(), a = jLoad(), box = $('#mnJb');
-    var head = '<div class="mn-h"><h3>📓 ' + e(T3.jT) + '</h3><a class="mn-lk" href="/tools/#journal">' + e(T3.jAll) + ' ' + T('hArr') + '</a></div><p class="lead mn-sub">' + e(T3.jL) + '</p>';
+    var head = '<div class="mn-h"><h3>📓 ' + e(T3.jT) + '</h3><a class="mn-lk" href="/journal/">' + e(T3.jAll) + ' ' + T('hArr') + '</a></div><p class="lead mn-sub">' + e(T3.jL) + '</p>';
     var body = '';
     if (!a.length) body = '<p class="disc">' + e(T3.jEmpty) + '</p>';
     else {

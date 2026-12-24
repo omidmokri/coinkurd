@@ -272,6 +272,15 @@ The site's strategy (agreed with the owner, 2026-11-07):
   About page are in `build_kids.py` (`UI`, `page_about`). Bot screen: `bot_learn.kids_screen` (links only). Nav entry:
   `chrome.py` (`/kids/`). Old addresses `/kids/start|money|chain|safe|chart|studio/` are small redirect pages.
 
+- **Trade journal and the trader's own tools** (owner, 2026-12-24; everything in the visitor's browser, no exchange key, no AI cost): `/journal/`
+  = `scripts/build_journal.py` (VER) + `assets/journal/` (`core.js` arithmetic and file readers, `candles.js` a trade's candles, `words.js`
+  every word, `app.js` the page; modules join through `window.JXMOD.push(function (X) {…})`: `arc.js` a plan's life, `look.js` the full chart of a
+  trade, `model.js` the scaled-entry model). `/notes/` = `scripts/build_notes.py` + `assets/pad/` (the handle and key N come from `chrome.js`).
+  Strategy lab in plain words = `assets/strategy-words.js`, `strategy-plus.js`. Levels with their own record on /market/ =
+  `assets/pro/levels-core.js`, `levels.js`. Calendar day types = `calendar/days.js`, `scripts/build_daytypes.py`, `data/day_types.json`.
+  Keys `ek_jx_*`, `ek_pad*`; pictures stay in IndexedDB. Tests: `tests/test_journal*`, `test_strategy_*`, `test_levels*`, `test_pad.mjs`,
+  `test_calendar_page.mjs`, `test_daytypes.py` (the .mjs ones take a folder with jsdom as argument).
+
 ## Backlog (top = next)
 - **The Observatory, next stages** (owner's request 2026-11-13: "everything Glassnode, CoinGlass and CryptoQuant
   offer"; see the Log entries of that day; one page per run is fine). Each is a page under `/charts/` built with
@@ -335,6 +344,13 @@ The site's strategy (agreed with the owner, 2026-11-07):
     repository's Branches page. Harmless meanwhile (it points at a commit already on main). Do not retry.
 
 ## Log (newest first)
+### 2026-12-24 · Trade journal, note pad, plain-words back-tests, levels, day types (owner's request in chat, not by the loop)
+- New pages `/journal/` and `/notes/`; the strategy lab reads a rule written in Persian, Sorani or English, checks it on unseen data and can follow
+  it forward on paper; /market/ can draw daily and weekly levels with how often each kind held; /calendar/ shows the month, the next date of each
+  release, subscribable .ics files, and how bitcoin moved on such days against all other days.
+- Every figure is computed from the visitor's own trades or public candles; small samples are marked, nothing is invented. Trades and notes stay in
+  the browser (or the visitor's own optional sign-in). The quick journal on /me/ and /tools/ stays and is read live by the new one.
+- Menu, assistant, bot's tools section and the language list know the new pages. Tests listed under Architecture.
 ### 2026-12-24 · «جهان انتخاب» (/station/) rebuilt from scratch (owner's request in chat, not by the loop)
 - Owner: the old one was useless, nothing happened in it and it was not tied to the games. New: a dark Entekhab base on the real Moon that the
   visitor lights: power, then six districts (mine, observatory, price bridge, meteor defence, knowledge dome, crater rally) and the beam to Earth.

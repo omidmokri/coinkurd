@@ -20,7 +20,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VER = "56"  # bump to bust caches of chrome.css / chrome.js
+VER = "57"  # bump to bust caches of chrome.css / chrome.js
 LANGS = ("fa", "ckb", "en")
 # Arabic is a layer over the English page (assets/ar.js, scripts/i18n_ar.py). Its «ع» switch shows once the owner
 # turns it on (the file data/ar_on), after the dictionaries are filled and checked.
@@ -264,6 +264,9 @@ NAV = [
         ("/trader/", "gauge", L("مسیر تریدر: چهار سطح", "ڕێڕەوی بازرگان: چوار ئاست", "The trader's path: four levels"),
          L("مبتدی تا فوق‌حرفه‌ای، هر کدام با زبان خودش: ورود، ریسک و تارگت", "سەرەتایی تا زۆر پرۆفیشناڵ، هەریەکە بە زمانی خۆی: چوونەژوورەوە، مەترسی و ئامانج",
            "Beginner to super-pro, each in its own words: entry, risk and target")),
+        ("/journal/", "archive", L("ژورنال معامله‌گر", "ژۆرناڵی مامەڵەکار", "Trade journal"),
+         L("فایل صرافی را بیاور؛ کارنامه، پلی‌بوک، پلن، بینش‌ها و آزمایش قانون خروج", "فایلی ئاڵوگۆڕگەکەت بهێنە؛ کارنامە، پلەیبووک، پلان، تێڕوانین و تاقیکردنەوەی یاسای دەرچوون",
+           "Bring your exchange's file: record, playbooks, plans, insights and exit-rule tests")),
         ("/tools/", "calc", L("ابزارهای معامله‌گر", "ئامرازەکانی بازرگان", "Trader tools"),
          L("حجم پوزیشن، ریسک، تبدیل و مقایسه", "قەبارەی پۆزیشن، ڕیسک، گۆڕین و بەراورد", "Position size, risk, converter, compare")),
         ("/dca/", "calc", L("DCA یا خرید یکجا؟", "DCA یان کڕینی یەکجار؟", "DCA or lump sum?"),
@@ -276,6 +279,8 @@ NAV = [
          L("شمسی، میلادی و قمری، تعطیلات، سن و ساعت جهانی", "هەتاوی، زایینی و کۆچی، پشووەکان، تەمەن و کاتژمێری جیهانی", "Solar, Gregorian and lunar dates, holidays, age, world clock")),
         ("/chat/", "chat", L("چت انتخاب", "چاتی ئەنتخاب", "Entekhab Chat"),
          L("گفت‌وگوی ناشناس بر اساس مکان؛ بدون حساب، شماره و سرور", "گفتوگۆی بێناو بەپێی شوێن؛ بێ هەژمار، ژمارە و سێرڤەر", "Anonymous chat by place; no account, no phone number, no server")),
+        ("/notes/", "file", L("یادداشت‌های من", "تێبینییەکانم", "My notes"),
+         L("دفترچه و تختهٔ طراحی که در همهٔ صفحه‌ها همراهت است", "دەفتەر و تەختەی وێنەکێشان کە لە هەموو پەڕەکان لەگەڵتە", "The note pad and whiteboard that follow you on every page")),
         ("/me/", "user", L("فضای من", "بۆشاییی من", "My space"),
          L("واچ‌لیست، هشدارها و معاملهٔ آزمایشی", "لیستی چاودێری، ئاگادارکەرەوە و مامەڵەی تاقیکاری", "Watchlist, alerts and paper trading")),
     ]},

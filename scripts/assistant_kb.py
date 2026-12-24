@@ -119,6 +119,8 @@ FEATURES = [
     ("/silent-exit/", ["silent"], "reality"),
     ("/iran-correlation/", ["corr"], "reality"),
     ("/trader/", [], None),
+    ("/journal/", ["tools"], None),
+    ("/notes/", ["tools"], None),
     ("/tools/", ["dca", "tools"], "calc"),
     ("/safety/", ["token"], None),
     ("/me/", ["center", "pf"], "alerts"),

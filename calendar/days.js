@@ -99,7 +99,12 @@
     if (S.sky) L.push({ k: 'new', t: nextOf('new') }, { k: 'full', t: nextOf('full') });
     return L;
   }
-  function count(x, est) { return ltr(esc((est ? '≈ ' : '') + dur(x - now()))); }
+  /* Persian and Sorani in whole words, the two biggest units, in reading order; other languages in short units */
+  function count(x, est) {
+    var i = li(), ms = Math.max(0, x - now()), U; if (i === 2) return '<bdi>' + esc((est ? '≈ ' : '') + dur(ms)) + '</bdi>';
+    U = [[Math.floor(ms / DAY), i ? 'ڕۆژ' : 'روز'], [Math.floor(ms % DAY / 36e5), i ? 'کاتژمێر' : 'ساعت'], [Math.floor(ms % 36e5 / 6e4), i ? 'خولەک' : 'دقیقه']].filter(function (u) { return u[0]; });
+    return '<bdi dir="rtl">' + (est ? '≈ ' : '') + (U.slice(0, ms > 60 * DAY ? 1 : 2).map(function (u) { return dg(u[0]) + ' ' + u[1]; }).join(' و ') || dg(0) + ' ' + (i ? 'خولەک' : 'دقیقه')) + '</bdi>';
+  }
   function drawNext() {
     var h = '<h2>' + te('dt_h') + '</h2><p class="ec-note">' + te('dt_p') + '</p><div class="ed-next">' + nextList().map(function (x) {
       var top = '<span class="nm">' + dot(x.k) + '<span>' + te(x.k) + '</span></span>';
