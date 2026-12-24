@@ -4,8 +4,10 @@
 Signals of the indicators in the group, with a picture and an explanation (owner's request, 2026-12-24).
 Author: Omid Dabbaghchi Mokri.
 
-A TradingView alert reaches the Cloudflare Worker entekhab-tv (cloudflare/tv-webhook). This job reads the stored alerts
-(GET /alerts), and each new one becomes one post in topic 33983 («تحلیل و ترید») of @Coin_Kurd_Group:
+The signals come from the site's own closed engine on Omid's server (class Scan): his strategies that run on the site's
+four timeframes (15m, 1h, 4h, 1d), on the ten coins. A TradingView alert (Cloudflare Worker entekhab-tv, GET /alerts) of
+the same trade is the second road for the same signal: both carry one identity, so it is posted once, whichever is first.
+Each new signal becomes one post in topic 33983 («تحلیل و ترید») of @Coin_Kurd_Group:
 
   * the picture is entekhab.net/market itself, opened in a headless browser with the indicator on it: exactly what the
     closed engine drew on Omid's own server, nothing added to the drawing. A strip above says which market and what
@@ -18,6 +20,7 @@ A TradingView alert reaches the Cloudflare Worker entekhab-tv (cloudflare/tv-web
 
 Only what the engine publishes is read (drawings and trades), never any code. Nothing old is sent: the first run writes
 down its time and starts from there. Every sent alert is written to the ledger before the next one, so none goes twice.
+New trades of the engine are limited (CAP), so the topic is never flooded; the exits of a posted trade always follow it.
 
 Look without posting:  python scripts/bot_signals.py OUT_DIR [how many]
 """
@@ -32,6 +35,7 @@ import re
 import sys
 import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
 import requests
@@ -56,7 +60,17 @@ TF_KU = {"15m": "١٥ خولەکی", "1h": "١ کاتژمێری", "4h": "٤ کا
 SEC = {"15m": 900, "1h": 3600, "4h": 14400, "1d": 86400}
 # the names an alert may carry -> the indicator's id on the engine
 NAMES = {"روژ کردستان": "kurdistan-roj", "kurdistan roj": "kurdistan-roj"}
-SHOWN = {"kurdistan-roj": ("روژ کردستان", "ڕۆژی کوردستان")}
+SHOWN = {"kurdistan-roj": ("روژ کردستان", "ڕۆژی کوردستان"), "kurdistan-roj-rsi": ("Kurdistan Roj RSI", "Kurdistan Roj RSI"),
+         "kurdistan-omid-d-mokri": ("Kurdistan Omid D Mokri", "Kurdistan Omid D Mokri"),
+         "kurdistani-mokri-strategy": ("Kurdistani Mokri Strategy", "Kurdistani Mokri Strategy")}
+# what the engine's scan follows: his strategies with a clear way in and out, on the site's own timeframes
+RSI, MOKRI, OMID, ROJ = "kurdistan-roj-rsi", "kurdistani-mokri-strategy", "kurdistan-omid-d-mokri", "kurdistan-roj"
+SCAN = {ROJ: ("1d", "4h", "1h", "15m"), MOKRI: ("1d", "4h", "1h", "15m"), RSI: ("1d", "4h", "1h", "15m"), OMID: ("1d", "4h", "1h", "15m")}
+CLOSED = {MOKRI}                                            # its run holds closed candles only
+CAP = {"day": 14, "15m": 5, "hour": 4}                      # new trades from the engine in 24 hours, of them on 15m, in one hour
+ECODE = re.compile(r"^(?:MK|R)?[LS](x|X|a|b|c|h|r)?$")
+# exits that happen the moment the price touches a level; every other exit waits for its candle to close
+TOUCH = re.compile(r"TP|SL|BE|Stop|stop|trail|Trail|Lock|RF|1\.5R")
 CODE = re.compile(r"^(MK)?([LS])(x|a|b|c|h|r)?$")
 
 
@@ -110,6 +124,46 @@ def read(a):
     return x
 
 
+def eid(ind, sym, tf, t, out=False):
+    """one name for one event of the engine, the same whoever saw it first"""
+    return f"{ind}|{sym}|{tf}|{t['ei']}|{t['et']}" + (f"|{t.get('xi')}|{t['xt']}" if out else "")
+
+
+def events(ind, sym, tf, sc, now):
+    """the engine's trades -> entries of closed candles and exits, in the shape of read()"""
+    sec, o = SEC[tf], {}
+    for t in sc.get("TR") or []:
+        up, ei = t.get("q", 0) > 0, str(t.get("ei") or "")
+        if not t.get("q") or not ECODE.match(ei) or (ei[-1] == "L") != up or not t.get("ep"):
+            continue                                        # the strategy's added steps (T1, T2 …) are not signals of their own
+        x = {"sym": sym, "quote": "USDT", "tf": tf, "ind": ind, "dir": "long" if up else "short", "mk": ei.startswith("MK"), "ent": eid(ind, sym, tf, t)}
+        if t["et"] + sec <= now:
+            o.setdefault(x["ent"], dict(x, id=x["ent"], at=t["et"] + sec, side="buy" if up else "sell", price=float(t["ep"]), code=ei, part="", kind="entry"))
+        if t.get("xt") and t.get("xp"):
+            shut, xi = t["xt"] + sec <= now, str(t.get("xi") or "")
+            if shut or TOUCH.search(str(t.get("xc") or "")):
+                m, i = ECODE.match(xi), eid(ind, sym, tf, t, True)
+                o.setdefault(i, dict(x, id=i, at=t["xt"] + sec if shut else now, side="sell" if up else "buy", price=float(t["xp"]), code=xi if m else "",
+                                     part=(m.group(1) or "x").lower() if m else "", kind="exit", bar=t["xt"]))
+    return sorted(o.values(), key=lambda x: (x["at"], x["kind"] == "exit", x["id"]))
+
+
+def fits_candle(x):
+    """a trade of the engine against Binance's own candle: the price was really there; None when Binance does not answer"""
+    t = x.get("bar") or x["at"] - SEC[x["tf"]]
+    for b in BINANCE:
+        try:
+            r = requests.get(b + "/api/v3/klines", params={"symbol": x["sym"] + "USDT", "interval": x["tf"], "startTime": int(t) * 1000, "limit": 1}, headers=UA, timeout=15)
+            if r.ok and r.json():
+                k = r.json()[0]
+                if x["kind"] == "entry":
+                    return int(k[0]) == int(t) * 1000 and near(float(k[4]), x["price"], 0.004)
+                return int(k[0]) == int(t) * 1000 and float(k[3]) * 0.998 <= x["price"] <= float(k[2]) * 1.002
+        except Exception as ex:
+            log.info("binance: %s", ex)
+    return None
+
+
 def family(x):
     return ("MK" if x["mk"] else "") + ("L" if x["dir"] == "long" else "S")
 
@@ -159,6 +213,9 @@ def near(a, b, tol=0.004):
 def match(x, sc):
     """the engine's own trade behind this alert: same code, same candle, same price"""
     sec, best = SEC[x["tf"]], None
+    if x.get("ent"):                                        # it came from the engine: the very same trade, or none
+        out = x["kind"] == "exit"
+        return next((t for t in sc.get("TR") or [] if t.get("q") and (t.get("xt") or not out) and eid(x["ind"], x["sym"], x["tf"], t, out) == x["id"]), None)
     for t in sc.get("TR") or []:
         if t.get("q", 0) > 0 and x["dir"] == "short" or t.get("q", 0) < 0 and x["dir"] == "long":
             continue
@@ -172,11 +229,39 @@ def match(x, sc):
     return best
 
 
+def written(e, sc):
+    """the names an indicator writes at the right of its levels, only when its entry line is this very trade's:
+    «📍 / 🚦 / ▲» at the entry, then «💰 TP3 …», «💯2», «🛑 …» on the same candle; the place of the name is the level"""
+    L = [(q.get("x"), q.get("y"), re.sub("[\u200e\u200f\u2066-\u2069]", "", str(q.get("tx") or "")).strip()) for q in sc.get("L") or []]
+    o = {"tps": [], "stop": None, "now": None}
+    at = next((x for x, y, tx in reversed(L) if y and near(y, e, 1e-4) and re.match(r"^(📍$|🚦 [+−-]|[▲▼] [\d,.]+)", tx)), None)
+    if at is None:
+        return o
+    up = None
+    tps = {}
+    for x, y, tx in L:
+        m = re.match(r"^(?:💰|💯|🎯) ?(?:TP)?(\d)?(?: |$)", tx)
+        if x == at and y and m:
+            tps[int(m.group(1) or 1)] = float(y)
+        if x == at and y and re.match(r"^(🛑|⛔)", tx):
+            o["stop"] = o["now"] = float(y)
+        if x == at and y and tx.startswith("💵 "):
+            o["now"] = float(y)
+    v = [tps[i] for i in sorted(tps)]
+    up = v[0] > e if v else None
+    if v and (any((q > e) != up for q in v) or v != sorted(v, reverse=not up)):
+        return {"tps": [], "stop": None, "now": None}
+    o["tps"] = v[:4]
+    return o
+
+
 def levels(x, tr, sc):
     """entry, stop and targets of that trade as the indicator drew and wrote them; what it did not write stays out"""
     up, e = x["dir"] == "long", tr["ep"]
     o = {"entry": e, "stop": None, "tps": [], "now": None}
-    if not x["mk"]:                                        # flat lines that start at the entry candle: stop and targets
+    if x["ind"] != ROJ:                                    # the others write the levels of the last trade beside the chart
+        o.update(written(e, sc))
+    elif not x["mk"]:                                        # flat lines that start at the entry candle: stop and targets
         ys = [g["y1"] for g in sc.get("G") or [] if g.get("x1") == tr["et"] and g.get("y1") == g.get("y2") and g.get("x2", 0) > tr["et"]]
         win = sorted({y for y in ys if (y > e) == up and not near(y, e, 1e-5)}, reverse=not up)
         lose = [y for y in ys if (y < e) == up and not near(y, e, 1e-5)]
@@ -202,7 +287,7 @@ def levels(x, tr, sc):
             o["tps"] = [tps[i] for i in sorted(tps) if i <= top and (tps[i] > e) == up][:4]
     # the stop as it stands now, from the strip under the chart, only while this same position is open
     op = [t for t in sc.get("TR") or [] if not t.get("xt") and t["et"] == tr["et"] and t["ei"] == tr["ei"]]
-    if op and not x["mk"]:
+    if op and x["ind"] == ROJ and not x["mk"]:
         for t in sc.get("T") or []:
             c = [str(q.get("tx") or "") for q in t.get("cells") or []]
             en = next((re.search(r"@ ([\d.]+)", q) for q in c if re.search(r"(خرید|فروش) @ ", q)), None)
@@ -215,6 +300,8 @@ def levels(x, tr, sc):
         o["share"] = round(100 * abs(tr["q"]) / total)
         o["left"] = round(100 * sum(abs(t["q"]) for t in legs if not t.get("xt") or t["xt"] > tr["xt"] or
                                     (t["xt"] == tr["xt"] and t is not tr and str(t.get("xi")) > str(tr.get("xi")))) / total)
+    if x["kind"] == "exit" and not o.get("left") or not op:
+        o["now"] = None
     o["rr"] = abs(o["tps"][-1] - e) / abs(e - o["stop"]) if o["tps"] and o["stop"] else None
     return o
 
@@ -223,6 +310,14 @@ def levels(x, tr, sc):
 def why_in(x, tr):
     """why the indicator went in, from the short note on its own trade («▲ style 13T», «▼ △ Z4», «▲ ▱ tunnel»)"""
     up, ec = x["dir"] == "long", str((tr or {}).get("ec") or "")
+    m = re.search(r"RSI (\d+)", ec)
+    if m:
+        return (f"RSI از سطح {fa(m.group(1))} به {'بالا' if up else 'پایین'} رد شد.", f"RSI لە ئاستی {ku(m.group(1))} بەرەو {'سەرەوە' if up else 'خوارەوە'} تێپەڕی.")
+    if x["ind"] == MOKRI:
+        m = re.search(r"(\d+)([mhDW])\b", ec)
+        t = {"15m": "15m", "1h": "1h", "4h": "4h", "1D": "1d"}.get(m.group(0)) if m else None
+        of, ok = (f" تایم‌فریم {TF_FA[t]}", f"ی تایمفرەیمی {TF_KU[t]}") if t else ("", "")
+        return (f"کندل {'بالای' if up else 'زیر'} سطح{of} بسته شد؛ یعنی {'سقف' if up else 'کف'} شکست.", f"مۆمەکە لە {'سەرووی' if up else 'خوارووی'} ئاست{ok} داخرا.")
     if not x["mk"]:
         m = re.search(r"(\d+)T\b", ec)
         n = int(m.group(1)) if m else 0
@@ -239,12 +334,18 @@ def why_in(x, tr):
 
 
 WHY_OUT = [  # the note on the engine's exit -> plain words (order matters)
-    (r"^TP2 · RF$", "قیمت به هدف دوم رسید؛ نصف معامله بسته شد و بقیه‌ش بی‌ریسک ادامه داره.", "نرخ گەیشتە ئامانجی دووەم؛ نیوەی مامەڵەکە داخرا."),
-    (r"^TP(\d)? ?🎯", "قیمت به هدف {n} رسید.", "نرخ گەیشتە ئامانجی {n}."),
-    (r"^hard SL$", "قیمت به حد ضرر رسید.", "نرخ گەیشتە وەستاندنی زیان."),
-    (r"^BE/trail$", "قیمت برگشت و به حد ضررِ جابه‌جاشده خورد.", "نرخ گەڕایەوە و بەر وەستاندنی زیانی گوێزراوە کەوت."),
-    (r"^runner trail$", "قیمت به حد ضرر متحرک خورد.", "نرخ بەر وەستاندنی زیانی جووڵاو کەوت."),
-    (r"^edge stop$", "قیمت از لبه‌ی روبه‌روی الگو رد شد و حد ضرر خورد.", "نرخ لە لێواری بەرامبەری نەخشەکە تێپەڕی و مامەڵەکە داخرا."),
+    (r"^(?:💵 )?TP2 · RF$", "قیمت به هدف دوم رسید؛ نصف معامله بسته شد و بقیه‌ش بی‌ریسک ادامه داره.", "نرخ گەیشتە ئامانجی دووەم؛ نیوەی مامەڵەکە داخرا."),
+    (r"^(?:(?:💯|💰|🎯) ?)?TP(\d)?(?: ?🎯)?$", "قیمت به هدف {n} رسید.", "نرخ گەیشتە ئامانجی {n}."),
+    (r"^(?:🛑 )?(?:hard SL|SL|Stop)$", "قیمت به حد ضرر رسید.", "نرخ گەیشتە وەستاندنی زیان."),
+    (r"^BE$", "قیمت به نقطه‌ی ورود برگشت و معامله سر‌به‌سر بسته شد.", "نرخ گەڕایەوە بۆ خاڵی چوونەژوورەوە."),
+    (r"BE/trail$", "قیمت برگشت و به حد ضررِ جابه‌جاشده خورد.", "نرخ گەڕایەوە و بەر وەستاندنی زیانی گوێزراوە کەوت."),
+    (r"RSI ↩ (\d+)", "RSI به سطح {v} برگشت.", "RSI گەڕایەوە بۆ ئاستی {w}."),
+    (r"trend line ✕", "خط روند شکست.", "هێڵی ڕەوت شکا."),
+    (r"پایان عمر معامله", "زمان معامله تموم شد.", "کاتی مامەڵەکە تەواو بوو."),
+    (r"🔒 Lock", "قیمت برگشت و به حد ضررِ قفل‌شده روی سود خورد.", "نرخ گەڕایەوە و بەر وەستاندنی زیانی قوفڵکراو لەسەر قازانج کەوت."),
+    (r"^💵 RF$", "قیمت برگشت و به حد ضررِ بی‌ریسک خورد.", "نرخ گەڕایەوە و بەر وەستاندنی زیانی بێ مەترسی کەوت."),
+    (r"runner trail$|💰 Trail$", "قیمت به حد ضرر متحرک خورد.", "نرخ بەر وەستاندنی زیانی جووڵاو کەوت."),
+    (r"edge stop$", "قیمت از لبه‌ی روبه‌روی الگو رد شد و حد ضرر خورد.", "نرخ لە لێواری بەرامبەری نەخشەکە تێپەڕی و مامەڵەکە داخرا."),
     (r"خروج زیر TP1", "قیمت بعد از هدف‌ها دوباره به پشت هدف اول برگشت.", "نرخ دوای ئامانجەکان گەڕایەوە پشت ئامانجی یەکەم."),
     (r"شکست ناموفق", "شکست ناموفق بود و قیمت برگشت.", "شکانەکە سەرکەوتوو نەبوو و نرخ گەڕایەوە."),
 ]
@@ -256,15 +357,15 @@ def why_out(tr):
     for rx, f, k in WHY_OUT:
         m = re.search(rx, xc)
         if m:
-            n = m.group(1) if m.groups() and m.group(1) else "1"
-            return f.format(n=ORD_FA.get(n, "")), k.format(n=ORD_KU.get(n, ""))
+            n = m.group(1) if m.groups() and m.group(1) else ""
+            return re.sub(" +", " ", f.format(n=ORD_FA.get(n, ""), v=fa(n))).replace(" .", "."), re.sub(" +", " ", k.format(n=ORD_KU.get(n, ""), w=ku(n))).replace(" .", ".")
     return "", ""
 
 
 def code_means(x):
     if not x["code"]:
         return ""
-    d, how = ("خرید" if x["dir"] == "long" else "فروش"), ("شکست الگو" if x["mk"] else "شکست خط روند")
+    d, how = ("خرید" if x["dir"] == "long" else "فروش"), ("شکست الگو" if x["mk"] else "RSI" if x["code"][0] == "R" else "شکست سطح" if x["ind"] == MOKRI else "شکست خط روند")
     if x["kind"] == "entry":
         return f"{x['code']} یعنی ورود به {d} با {how}."
     p = {"x": "خروج از", "a": "خروج بخش اول", "b": "خروج بخش دوم", "c": "خروج بخش آخر", "h": "خروج نصف اول", "r": "خروج نصف باقی‌مونده‌ی"}[x["part"]]
@@ -291,7 +392,7 @@ def words(x, tr=None, lv=None, entry=None):
     P = f"{x['sym']}/{x['quote']}"
     h, hk = head(x)
     t = datetime.fromtimestamp(x["at"], timezone.utc)
-    ico = ("🎯" if tr and "🎯" in str(tr.get("xc")) else "🏁") if x["kind"] == "exit" else "🟢" if x["dir"] == "long" or x["side"] == "buy" else "🔴"
+    ico = ("🎯" if tr and re.search("🎯|💯|💰", str(tr.get("xc"))) else "🏁") if x["kind"] == "exit" else "🟢" if x["dir"] == "long" or x["side"] == "buy" else "🔴"
     n_fa, n_ku = SHOWN.get(x["ind"], ("اندیکاتور کوین کورد", "ئیندیکاتۆری Coin_Kurd"))
     L = [f"{ico} <b>{h} {COINS[x['sym']][0]}</b> · <code>{P}</code> · {TF_FA[x['tf']]}",
          f"💵 قیمت: <b>{num(x['price'])}</b>  🕐 {fa(t.astimezone(TEHRAN).strftime('%H:%M'))} تهران · {fa(t.astimezone(ERBIL).strftime('%H:%M'))} هولیر", ""]
@@ -489,7 +590,10 @@ class Desk:
                 self.d = json.load(f)
         except FileNotFoundError:
             self.d = {"since": time.time(), "sent": {}, "pos": {}, "later": {}}
-            self.save()
+        self.d.setdefault("esince", time.time())            # the engine's trades from here on
+        self.d.setdefault("loose", [])                      # alerts posted before the engine showed their trade
+        self.d.setdefault("new", [])                        # new trades posted: [time, coin, timeframe, side, indicator, from the engine]
+        self.save()
         self.jobs, self.told = {}, 0
 
     def save(self):
@@ -499,7 +603,7 @@ class Desk:
 
     def done(self, i, mid=0):
         self.d["sent"][i] = [int(time.time()), mid]
-        for k in sorted(self.d["sent"], key=lambda k: self.d["sent"][k][0])[:-600]:
+        for k in sorted(self.d["sent"], key=lambda k: self.d["sent"][k][0])[:-4000]:
             del self.d["sent"][k]
         self.save()
 
@@ -538,6 +642,51 @@ class Desk:
                 e = None
         return e
 
+    def offer(self, xs, now=None):
+        """events of the engine -> jobs: once each, only new ones, within the limit; the exits of a posted trade always"""
+        now = now or time.time()
+        for x in xs:
+            i, sent = x["id"], self.d["sent"]
+            if i in sent or i in self.jobs or x["at"] < self.d["esince"]:
+                continue
+            q = self.said(x)
+            if q:                                           # the TradingView alert of this same event was posted already
+                self.done(i, q["mid"])
+                continue
+            if x["kind"] == "exit":
+                e = sent.get(x["ent"])
+                if x["ent"] in self.jobs:
+                    continue                                # after its entry, on the next round
+                if not (e and e[1]):
+                    continue                                # its entry is not in the group, so its exit says nothing there
+            elif now - x["at"] > min(LATEST, 2 * SEC[x["tf"]]):
+                self.done(i)
+                continue
+            elif self.full(x, now):
+                self.done(i)
+                log.info("signal left out, limit or already said: %s", i)
+                continue
+            ok = fits_candle(x)
+            if ok:
+                self.jobs[i] = {"x": x, "seen": now, "entry": None}
+            elif ok is False:
+                log.info("not on Binance's candle, asked again later: %s %s", i, x["price"])
+
+    def said(self, x):
+        """the alert of this same event, posted before the engine had shown its trade"""
+        return next((q for q in self.d["loose"] if (q["ind"], q["sym"], q["tf"], q["kind"], q["dir"]) == (x["ind"], x["sym"], x["tf"], x["kind"], x["dir"])
+                     and (not q["code"] or q["code"] == x["code"]) and near(q["price"], x["price"]) and -60 <= q["at"] - (x.get("bar") or x["at"]) <= 2.2 * SEC[x["tf"]]), None)
+
+    def full(self, x, now):
+        w = [[now, y["sym"], y["tf"], y["dir"], y["ind"], int(bool(y.get("ent"))), y["at"]] for y in (j["x"] for j in self.jobs.values()) if y["kind"] == "entry"]
+        w += [q for q in self.d["new"] if now - q[0] < 86400]
+        if any(q[1:4] == [x["sym"], x["tf"], x["dir"]] and q[4] != x["ind"] and abs(q[6] - x["at"]) <= SEC[x["tf"]] for q in w):
+            return True                                     # another of his indicators said the same thing on the same candle
+        if x["ind"] == ROJ and x["tf"] != "15m":
+            return False                                    # the ones his TradingView alerts carry too: always
+        e = [q for q in w if q[5] and not (q[4] == ROJ and q[2] != "15m")]
+        return len(e) >= CAP["day"] or sum(now - q[0] < 3600 for q in e) >= CAP["hour"] or x["tf"] == "15m" and sum(q[2] == "15m" for q in e) >= CAP["15m"]
+
     def place(self, x, tr):
         fam = family(x)
         if tr and tr.get("ei"):
@@ -546,6 +695,19 @@ class Desk:
 
     def send(self, i, j, tr, sc, lv):
         x, img = j["x"], None
+        # one signal, two roads: when the other one has posted it already, this one is only ticked off
+        ours = None if not tr else x["id"] if x.get("ent") else eid(x["ind"], x["sym"], x["tf"], tr, x["kind"] == "exit")
+        twin = self.said(x) if ours == i else None
+        if twin:
+            self.done(i, twin["mid"])
+            del self.jobs[i]
+            return
+        if ours and ours != i:
+            if ours in self.d["sent"] and self.d["sent"][ours][1]:
+                self.done(i, self.d["sent"][ours][1])
+                del self.jobs[i]
+                return
+            self.jobs.pop(ours, None)
         text = words(x, tr, lv, j["entry"])
         try:
             img = picture(x, tr, sc if tr else None, lv)
@@ -556,6 +718,8 @@ class Desk:
         k = self.place(x, tr)
         p = self.d["pos"].get(k)
         root = p["mid"] if p and x["kind"] == "exit" and time.time() - p["at"] < 90 * 86400 else None
+        if tr and x["kind"] == "exit":
+            root = (self.d["sent"].get(eid(x["ind"], x["sym"], x["tf"], tr)) or [0, 0])[1] or root
         self.done(i)                                        # written before the call: a restart in between never sends it twice
         state, mid = self.post(text, img, root)
         if state == "no":                                   # surely not sent: it stays in the line
@@ -563,6 +727,12 @@ class Desk:
             self.save()
             return
         self.done(i, mid)
+        if ours and ours != i:
+            self.done(ours, mid)
+        if x["kind"] == "entry":
+            self.d["new"] = [q for q in self.d["new"] if time.time() - q[0] < 2 * 86400] + [[time.time(), x["sym"], x["tf"], x["dir"], x["ind"], int(bool(x.get("ent"))), x["at"]]]
+        if not tr and x["ind"]:
+            self.d["loose"] = self.d["loose"][-60:] + [dict({k: x[k] for k in ("id", "ind", "sym", "tf", "kind", "dir", "code", "price", "at")}, mid=mid)]
         if mid and (x["kind"] == "entry" or not root):
             self.d["pos"][k] = {"mid": mid, "at": int(time.time())}
         if mid and x["ind"] and not (tr and img):           # the indicator's own picture replaces this one when it is ready
@@ -574,12 +744,19 @@ class Desk:
     def step(self, now=None):
         now = now or time.time()
         for i, j in list(self.jobs.items()):
+            if i not in self.jobs:
+                continue                                    # ticked off meanwhile: the other road posted it
             x = j["x"]
             try:
                 tr, sc, lv = understand(x)
             except Exception as ex:
                 log.info("engine: %s", str(ex)[:160])
                 tr = sc = lv = None
+            if x.get("ent") and not tr:                    # the engine's own trade must still stand there
+                if now - j["seen"] >= 4 * PIC_WAIT:
+                    log.info("the engine took it back or is silent: %s", i)
+                    del self.jobs[i]
+                continue
             if tr or not x["ind"] or now - j["seen"] >= PIC_WAIT:
                 self.send(i, j, tr, sc, lv)
             if now - x["at"] > LATEST and i in self.jobs:
@@ -592,12 +769,54 @@ class Desk:
                     tr, sc, lv = understand(x)
                     if tr and self.edit(q["mid"], words(x, tr, lv, q["entry"]), picture(x, tr, sc, lv)):
                         log.info("picture of the indicator put on message %s", q["mid"])
+                        self.done(eid(x["ind"], x["sym"], x["tf"], tr, x["kind"] == "exit"), q["mid"])
                         out = True
                 except Exception as ex:
                     log.info("later picture: %s", str(ex)[:160])
             if out:
                 del self.d["later"][i]
                 self.save()
+
+
+class Scan:
+    """asks the engine for a market soon after its candle closes, and in between only where a posted trade is open"""
+
+    def __init__(self, desk):
+        self.desk, self.due, self.live, self.n = desk, {}, {}, {"ok": 0, "old": 0, "none": 0}
+        self.keys = [(i, s, tf) for tf in ("1d", "4h", "1h", "15m") for i, tfs in SCAN.items() if tf in tfs for s in COINS]
+
+    def round(self, now=None, many=8, get=None):
+        now, get = now or time.time(), get or scene
+        ks = sorted((k for k in self.keys if self.due.get(k, (0, 0))[0] <= now), key=lambda k: self.due.get(k, (0, 0))[0])[:many]
+        if not ks:
+            return
+        with ThreadPoolExecutor(4) as ex:
+            got = list(ex.map(lambda k: get(*k), ks))
+        out = []
+        for k, sc in zip(ks, got):
+            sec, tries = SEC[k[2]], self.due.get(k, (0, 0))[1] + 1
+            bar = int(now // sec * sec)
+            fresh = bool(sc) and times(sc["x"])[-1] >= bar - (sec if k[0] in CLOSED else 0)
+            self.n["ok" if fresh else "old" if sc else "none"] += 1
+            if sc:
+                ev = events(*k, sc, now)
+                out += [x for x in ev if fresh or x["at"] <= times(sc["x"])[-1]]
+                last = {x["ent"]: x for x in ev if x["kind"] == "entry" and (self.desk.d["sent"].get(x["ent"]) or [0, 0])[1]}
+                self.live[k] = any(eid(*k, t) in last and not t.get("xt") for t in sc.get("TR") or [])
+            if fresh:                                       # next: just after the next close, or sooner to see an exit in time
+                nxt = bar + sec + 4
+                if self.live.get(k) and k[0] not in CLOSED:
+                    nxt = min(nxt, now + (180 if k[2] == "15m" else 420))
+                self.due[k] = (nxt, 0)
+            elif sc:
+                self.due[k] = (now + (20 if tries < 8 else 300), tries)
+            else:
+                self.due[k] = (now + (60 if tries < 4 else 3600), tries)
+        self.desk.offer(sorted(out, key=lambda x: (-SEC[x["tf"]], x["at"], x["kind"] == "exit")), now)
+        for x in (j["x"] for j in self.desk.jobs.values()):
+            k = (x["ind"], x["sym"], x["tf"])
+            if x.get("ent") and x["kind"] == "entry" and k[0] not in CLOSED and k in self.due:
+                self.live[k], self.due[k] = True, (min(self.due[k][0], now + 180), 0)
 
 
 _STOP, _IDLE = threading.Event(), threading.Event()
@@ -631,6 +850,20 @@ def probe(folder):
     return o
 
 
+def note(folder, desk, scan):
+    """how the scan is doing, into the same signals.json: counts only"""
+    p = os.path.join(folder, "signals.json")
+    try:
+        with open(p, encoding="utf-8") as f:
+            o = json.load(f)
+    except Exception:
+        o = {}
+    o["scan"] = dict(scan.n, at=int(time.time()), markets=sum(1 for q in scan.due.values() if not q[1]), waiting=len(desk.jobs),
+                     posted=[f"{time.strftime('%d %H:%M', time.gmtime(q[0]))} {q[1]} {q[2]} {q[3]} {q[4]}" for q in desk.d["new"][-12:]])
+    with open(p, "w", encoding="utf-8") as f:
+        json.dump(o, f)
+
+
 def start(post, edit, tell):
     """post(text, jpeg or None, message to answer) -> ("ok" | "no" | "unknown", message id); edit(message id, text, jpeg) -> bool"""
     h = home()
@@ -640,6 +873,7 @@ def start(post, edit, tell):
 
     def loop():
         desk = Desk(h, post, edit, tell)
+        scan, said = Scan(desk), 0
         try:
             probe(os.environ["STATE_GIT"])
         except Exception:
@@ -651,6 +885,11 @@ def start(post, edit, tell):
                 if r.ok:
                     desk.look(r.json().get("alerts") or [])
                 desk.step()
+                scan.round()
+                desk.step()
+                if time.time() - said > 600:
+                    said = time.time()
+                    note(os.environ["STATE_GIT"], desk, scan)
             except Exception:
                 log.exception("signals round failed")
             finally:
