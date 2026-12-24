@@ -2,6 +2,7 @@
    Pages, data and scripts: network first (always fresh when online), cached copy when offline.
    Images and fonts: cache first. Third-party requests (Binance, TradingView…) are never touched. */
 const V = 'ek-v1', STATIC = V + '-static', PAGES = V + '-pages', DATA = V + '-data';
+const DHOST = 'https://data.entekhab.net';   /* scripts/data_host.py */
 const CORE = ['/', '/offline.html', '/assets/ui.css', '/assets/ui.js', '/assets/logo-h.webp', '/assets/favicon-32.png', '/assets/icon-192.png',
   /* the text fonts, served from this domain since 2026-11-20: cached on install so an offline page reads in its own typeface */
   '/assets/fonts/Vazirmatn-Regular.woff2?v=1', '/assets/fonts/Vazirmatn-Bold.woff2?v=1'];
@@ -65,7 +66,7 @@ async function trim(name, max) { const c = await caches.open(name), ks = await c
 async function netFirst(req, name, key, max) {
   try {
     const res = await fetch(req);
-    if (res.ok && res.type === 'basic') { const c = await caches.open(name); await c.put(key, res.clone()); trim(name, max); if (name === DATA) meta({ t: Date.now() }); }
+    if (res.ok && (res.type === 'basic' || (res.type === 'cors' && new URL(req.url).origin === DHOST))) { const c = await caches.open(name); await c.put(key, res.clone()); trim(name, max); if (name === DATA) meta({ t: Date.now() }); }
     return res;
   } catch (err) {
     const hit = await caches.match(key);
@@ -76,7 +77,10 @@ async function netFirst(req, name, key, max) {
 }
 self.addEventListener('fetch', e => {
   const req = e.request; if (req.method !== 'GET') return;
-  const u = new URL(req.url); if (u.origin !== location.origin) return;
+  const u = new URL(req.url);
+  /* old price files from the site's second host: kept for reading without internet under this site's own address, like the rest of /data/ */
+  if (u.origin === DHOST && u.pathname.startsWith('/data/') && u.pathname.endsWith('.json')) { e.respondWith(netFirst(req, DATA, location.origin + u.pathname, 60)); return; }
+  if (u.origin !== location.origin) return;
   const key = u.origin + u.pathname;                       // ignore ?v= cache-busters so the store stays small
   if (req.mode === 'navigate') { e.respondWith(netFirst(req, PAGES, key, 160)); return; }
   if (u.pathname.startsWith('/data/') && u.pathname.endsWith('.json')) { e.respondWith(netFirst(req, DATA, key, 60)); return; }

@@ -263,7 +263,7 @@
     if (!R.list.length) h += '<p class="disc">' + e(T3.fNone) + '</p>';
     h += '<div class="mn-fd">' + R.list.map(function (p) {
       var k = (p._b && p._b.k) || (p.category ? 'g:' + p.category : ''), ph = Array.isArray(p.photos) && typeof p.photos[0] === 'string' && /^\/data\/deepimg\/[\w.-]+\.(jpe?g|png|webp)$/i.test(p.photos[0]) ? p.photos[0] : '';
-      return '<article class="mn-card' + (flash[p.id] ? ' fl' : '') + '">' + (ph ? '<a class="mn-im" href="/p/' + p.id + '/" tabindex="-1" aria-hidden="true"><img src="' + e(ph) + '" alt="" loading="lazy" decoding="async"></a>' : '') +
+      return '<article class="mn-card' + (flash[p.id] ? ' fl' : '') + '">' + (ph ? '<a class="mn-im" href="/p/' + p.id + '/" tabindex="-1" aria-hidden="true"><img src="' + e(ph.replace(/\.jpe?g$/i, '-540.webp')) + '" data-j="' + e(ph) + '" onerror="this.onerror=null;this.src=this.dataset.j" alt="" loading="lazy" decoding="async"></a>' : '') +
         '<div class="mn-cb"><small class="mn-why">' + e(why(p)) + '</small><a class="mn-tt" href="/p/' + p.id + '/">' + e(title(p)) + '</a><small class="mn-meta">' + e(ago(p.date)) + (p.category ? ' · ' + e(label('g:' + p.category)) : '') + (coins(p).length ? ' · <bdi dir="ltr">' + e(coins(p).slice(0, 3).join(' ')) + '</bdi>' : '') + '</small>' +
         (flash[p.id] ? '<small class="mn-ok">' + e(flash[p.id]) + '</small>' : '') +
         '<div class="mn-act"><button type="button" class="mn-ib' + (sv.indexOf(p.id) >= 0 ? ' on' : '') + '" data-sv="' + p.id + '" aria-pressed="' + (sv.indexOf(p.id) >= 0) + '" title="' + e(T3.fSave) + '" aria-label="' + e(T3.fSave) + '">' + (sv.indexOf(p.id) >= 0 ? '★' : '☆') + '</button>' +

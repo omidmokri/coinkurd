@@ -2640,7 +2640,7 @@ for code, mark, seo in (("de", "ᴰᴱ ", True), ("iw", "עב ", True), ("jp", "
     const a = await page.evaluate(L => { const c = PRO.app.cells()[0], d = c.disp; return { n: d.length, lastT: d[d.length - 1].t, stored: c.feed.stored, src: c.feed.src, gaps: d.slice(1).filter((b, i) => b.t - d[i].t !== 86400).length }; }, last);
     const k1 = asked.kl.filter(k => k.iv === '1d');
     ok(`${tag}: a daily BTC chart takes its history from the site's store and asks Binance only for the candles after the last stored one`,
-      up && a.stored && a.n >= 1000 && a.lastT > last && a.gaps === 0 && k1.length >= 1 && k1.every(k => k.s === (last + D) * 1000), JSON.stringify({ a, k1, chunks: asked.chunks }));
+      up && a.stored && a.n >= 1000 && a.lastT > last && a.gaps === 0 && k1.length >= 1 && k1.every(k => k.s === last * 1000)   /* fromStore() drops the newest stored candle and asks for it again, whole */, JSON.stringify({ a, k1, chunks: asked.chunks }));
     const c0 = asked.chunks.length, oldKl = () => asked.kl.filter(k => k.iv === '1d' && k.e > 0).length, kb = oldKl();   /* only a request that reaches back in time (an end time) is history; live catch-up and the volume indicator's 1h candles are not */
     const more = await page.evaluate(async () => { const F = PRO.app.cells()[0].feed, b = F.base.length; await F.more(); return { before: b, after: F.base.length, first: F.base[0].t }; });
     ok(`${tag}: scrolling back reads older years from the store, not from Binance`, more.after > more.before && asked.chunks.length > c0 && oldKl() === kb, JSON.stringify({ more, c0, c1: asked.chunks.length, kb, kl: asked.kl }));
@@ -2649,6 +2649,36 @@ for code, mark, seo in (("de", "ᴰᴱ ", True), ("iw", "עב ", True), ("jp", "
     const snap = await page.waitForFunction(() => { const c = PRO.app && PRO.app.cells()[0]; return c && c.feed && c.feed.stored && c.disp.length > 900 && c.feed.state !== 'load' ? { n: c.disp.length, src: c.feed.src, st: c.feed.state, err: c.feed.err, msg: c.el.querySelector('.pm-msg').hidden } : null; }, null, { timeout: 30000 }).then(h => h.jsonValue(), () => null);
     ok(`${tag}: with Binance and OKX both down the chart still shows its whole history from the store, with no error`, !!snap && !snap.err && snap.msg, JSON.stringify(snap));
     await shot(page, `90_store_${lang}_${vw}`);
+    await ctx.close();
+  }
+
+  /* the store on two hosts (scripts/data_host.py): old 1h files only on data.entekhab.net, recent ones only here. Scrolling
+     back goes on without a gap; with the second host silent the chart still opens and nothing breaks (Omid Dabbaghchi Mokri) */
+  if (!ONLY || ONLY === 'cd' || ONLY === 'dhost') for (const [vw, vh, lang] of [[1280, 860, 'en'], [390, 800, 'fa']]) for (const down of [false, true]) {
+    const { page, ctx } = await newPage(vw, vh, lang);
+    const tag = `two hosts ${lang} ${vw}${down ? ' (second down)' : ''}`, H = 3600, e0 = errors.length, now = Math.floor(Date.now() / 1000), last = Math.floor(now / H) * H - 3 * H, first = last - 500 * 86400;
+    const D = new Date(), lim = D.getUTCFullYear() * 12 + D.getUTCMonth() - 3, asked = { far: [], here: [] };
+    const row = t => { const b = bar('BTCUSDT', t, H); return [t, +b[1], +b[2], +b[3], +b[4], +b[5], +b[9]]; };
+    await page.route(/\/data\/ohlc\//, r => {
+      const u = new URL(r.request().url()), far = u.host === 'data.entekhab.net', m = /\/data\/ohlc\/(.+)$/.exec(u.pathname)[1], hd = { 'access-control-allow-origin': '*' };
+      if (m === 'index.json') return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ t: new Date().toISOString(), tf: ['1w', '1d', '4h', '1h'], s: { BTC: { '1h': [first, last, 12001] } } }) });
+      const c = /^BTC\/1h\/(\d{4})-(\d\d)\.json$/.exec(m); if (!c) return r.fulfill({ status: 404, headers: hd, body: '[]' });
+      asked[far ? 'far' : 'here'].push(c[1] + '-' + c[2]);
+      if (far && down) return r.abort();
+      const old = +c[1] * 12 + (+c[2]) - 1 < lim; if (old !== far) return r.fulfill({ status: 404, headers: hd, body: '[]' });
+      const y0 = Date.UTC(+c[1], +c[2] - 1, 1) / 1000, y1 = Date.UTC(+c[1], +c[2], 1) / 1000, rows = [];
+      for (let t = Math.max(first, y0); t < y1 && t <= last; t += H) rows.push(row(t));
+      r.fulfill({ status: 200, contentType: 'application/json', headers: hd, body: JSON.stringify(rows) });
+    });
+    await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('ek_pro') || '{}'); s.charts = [{ sym: 'BTC', tf: '1h', type: 'candle' }]; s.active = 0; s.layout = '1'; localStorage.setItem('ek_pro', JSON.stringify(s)); localStorage.removeItem('ek_reach'); });
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    const up = await page.waitForFunction(() => { const c = PRO.app && PRO.app.cells()[0]; return c && c.feed && c.feed.src === 'binance' && c.disp.length > 900; }, null, { timeout: 25000 }).then(() => true, () => false);
+    const before = asked.far.length;
+    const a = await page.evaluate(async () => { const F = PRO.app.cells()[0].feed, stored = F.stored; for (let i = 0; i < 6; i++) await F.more(); const b = F.base; return { stored, n: b.length, days: (b[b.length - 1].t - b[0].t) / 86400, gaps: b.slice(1).filter((x, i) => x.t - b[i].t !== 3600).length }; });
+    ok(`${tag}: the 1h chart opens from the recent files on this site`, up && a.stored && before === 0 && asked.here.length > 0, JSON.stringify({ up, a, before, here: asked.here }));
+    ok(`${tag}: scrolling back goes past the recent months with no gap`, a.days > 150 && a.gaps === 0 && asked.far.length > 0, JSON.stringify({ a, far: asked.far }));
+    ok(`${tag}: no JS errors`, errors.length === e0, errors.slice(e0).join(' || '));
+    await shot(page, `91_dhost_${lang}_${vw}${down ? '_down' : ''}`);
     await ctx.close();
   }
 

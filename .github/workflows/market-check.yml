@@ -27,20 +27,32 @@ jobs:
           set -e
           for t in tests/test_pro_phasecd.js tests/test_pro_plan.js tests/test_pro_calc.js tests/test_pro_mtf.js tests/test_pro_datalib.js tests/test_pro_salert.js tests/test_pro_kvol.js tests/test_pro_liqmap.js tests/test_pro_odhelp.js; do node "$t"; done
           python3 scripts/build_ind2.py && git diff --exit-code assets/pro/ind2.js assets/pro/ind2s.js && node tests/test_ind2.js
+          python3 tests/test_data_host.py
           python3 tests/test_pro_i18n.py
           pip install -q requests beautifulsoup4 pillow arabic-reshaper python-bidi fonttools
           python3 scripts/bot_pro.py && python3 tests/test_bot_pro.py | tail -3
       - name: Install Playwright (uses the runner's own Chrome)
+        if: always()     # a failing unit test above still fails the run, but no longer hides the browser check
         env:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
         run: |
           mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm install --no-audit --no-fund playwright@1.63.0
           /usr/bin/google-chrome --version
       - name: Browser check, Phase C/D and data library
+        if: always()
         env:
           PW: /tmp/pw/node_modules/playwright
           ONLY: cd
         run: node tests/pro_e2e.js /tmp/shots-cd
+      - name: Browser check, the price store on one host and on two (Omid Dabbaghchi Mokri)
+        if: always()
+        env:
+          PW: /tmp/pw/node_modules/playwright
+        run: |
+          ONLY=store node tests/pro_e2e.js /tmp/shots-store > /tmp/store.log 2>&1 & a=$!
+          ONLY=dhost node tests/pro_e2e.js /tmp/shots-dhost > /tmp/dhost.log 2>&1 & b=$!
+          x=0; wait $a || x=1; wait $b || x=1
+          cat /tmp/store.log /tmp/dhost.log; exit $x
       - name: Browser check, the whole page (older tour; it already stopped early on main before this branch)
         if: always()
         continue-on-error: true

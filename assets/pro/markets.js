@@ -641,7 +641,7 @@
       function next() {
         if (i <= 0 || got.length >= need) return { rows: got, done: i <= 0 };
         var k = keys[--i];
-        return P.getJSON('/data/fxo/' + pair + '/' + base + '/' + k + '.json' + (k === newest ? '?v=' + encodeURIComponent(ix.t || e[1]) : ''), 15000).then(function (a) {
+        return P.storeFile('/data/fxo/' + pair + '/' + base + '/' + k + '.json', k === newest ? '?v=' + encodeURIComponent(ix.t || e[1]) : '', 15000).then(function (a) {
           var r = (Array.isArray(a) ? a : []).filter(function (x) { return x && x[0] <= hi && x[4] > 0; }).map(function (x) { return { t: x[0], o: x[1], h: x[2], l: x[3], c: x[4], v: +x[5] || 0 }; });
           got = r.concat(got); return next();
         }, function () {

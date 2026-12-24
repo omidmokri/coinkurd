@@ -272,6 +272,26 @@
      1h, 4h, 1d and 1w, back to each coin's first day. A chart on one of those reads its history here first and asks
      the exchange only for the candles after the last stored one, so history never waits on an exchange answering. */
   var SBASE = { '1h': 1, '4h': 1, '1d': 1, '1w': 1 }, SIDX = null;
+  /* the old, closed files live on the site's second host, data.entekhab.net (scripts/data_host.py: the same rule as
+     far() there); the index, the daily and weekly candles and the recent months stay on this one. An old file is asked
+     there first and here second, any other file the other way round, so one missing host costs nothing the other has.
+     Author: Omid Dabbaghchi Mokri */
+  var DHOST = 'https://data.entekhab.net', DBAD = 0;
+  function far(path) {
+    var m = /^\/data\/(?:ohlc|fxo)\/[A-Z0-9_]+\/(1h|4h|15m)\/(\d{4})(?:-(\d\d))?(?:-\d\d)?\.json$/.exec(path); if (!m) return false;
+    var d = new Date(), y = d.getUTCFullYear();
+    if (m[1] === '1h') return !!m[3] && +m[2] * 12 + (+m[3]) - 1 < y * 12 + d.getUTCMonth() - 3;
+    if (m[1] === '4h') return +m[2] < y - 1;
+    return path.slice(-15, -5) < new Date(Date.now() - 100 * 864e5).toISOString().slice(0, 10);
+  }
+  function storeFile(path, tail, ms) {
+    var here = path + (tail || '');
+    if (!far(path)) return getJSON(here, ms).catch(function (e) { if (e && e.status === 404) return getJSON(DHOST + path, ms).catch(function () { throw e; }); throw e; });
+    /* a second host that did not answer at all is asked last for the next two minutes, so a chart never waits on it twice */
+    if (Date.now() - DBAD < 12e4) return getJSON(here, ms).catch(function () { return getJSON(DHOST + path, ms); });
+    return getJSON(DHOST + path, Math.min(ms || 15000, 8000)).catch(function (e) { if (!e || !e.status) DBAD = Date.now(); return getJSON(here, ms); });
+  }
+  P.storeFile = storeFile;
   function storeIndex() {
     if (!SIDX) SIDX = getJSON('/data/ohlc/index.json?v=' + Math.floor(Date.now() / 6e5), 8000).then(function (j) { return j && j.s ? j : null; }, function () { SIDX = null; return null; });
     return SIDX;
@@ -292,7 +312,7 @@
       function next() {
         if (i <= 0 || got.length >= need) return { rows: got, done: i <= 0, last: e[1] };
         var k = keys[--i];
-        return getJSON('/data/ohlc/' + sym + '/' + base + '/' + k + '.json' + (k === newest ? '?v=' + e[1] : ''), 15000).then(function (a) {
+        return storeFile('/data/ohlc/' + sym + '/' + base + '/' + k + '.json', k === newest ? '?v=' + e[1] : '', 15000).then(function (a) {
           var r = (Array.isArray(a) ? a : []).filter(function (x) { return x && x[0] <= hi && x[4] > 0; }).map(function (x) {
             var b = { t: x[0], o: x[1], h: x[2], l: x[3], c: x[4], v: x[5] }; if (x[6] != null) b.tb = x[6]; return b;
           });
