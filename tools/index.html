@@ -77,7 +77,7 @@ section.card[id]{scroll-margin-top:72px}.jmp{display:flex;gap:6px;overflow-x:aut
     <div class="out" id="uOut"></div><p class="disc" id="uNote"></p></section>
   <h2 class="grp" id="g3" data-t="g3T"></h2><p class="grp-l" data-t="g3L"></p>
 
-  <section class="card" id="journal"><h2 data-t="jlT"></h2><p class="lead" data-t="jlL"></p><p class="lead"><a href="/journal/" data-t="jlN"></a></p>
+  <section class="card" id="journal"><h2 data-t="jlT"></h2><p class="lead" data-t="jlL"></p><p class="lead"><a href="/journal/" data-t="jlGo"></a></p>
     <div class="f"><label><span data-t="jlDate"></span><input id="jDate" type="date"></label><label><span data-t="jlPair"></span><input id="jPair" type="text" maxlength="16" placeholder="BTC" dir="ltr" autocomplete="off" spellcheck="false"></label>
       <label><span data-t="side"></span><select id="jSide"></select></label><label><span data-t="jlQty"></span><input id="jQty" type="number" min="0" step="any"></label>
       <label><span data-t="entry"></span><input id="jEn" type="number" min="0" step="any"></label><label><span data-t="jlEx"></span><input id="jEx" type="number" min="0" step="any"></label>
@@ -435,7 +435,7 @@ function jCsv(){const a=jLoad();if(!a.length)return;
 $('#jAdd').addEventListener('click',jAdd);
 $('#jCsv').addEventListener('click',jCsv);
 $('#jWipe').addEventListener('click',()=>{if(!jLoad().length)return;if(window.confirm(T('jlSure'))){try{localStorage.removeItem(JK)}catch(e){}renderJn()}});
-Object.assign(I.fa,{jlT:'📓 دفترچهٔ معاملات',jlN:'ژورنال کامل: فایل صرافی، پلی‌بوک، پلن و بینش‌ها ←',jlL:'هر معامله را که بستید همین‌جا بنویسید تا کارنامهٔ خودتان را ببینید: درصد برد، میانگین سود و زیان، ضریب سود و مجموع R. همه‌چیز فقط در مرورگر خودتان می‌ماند.',
+Object.assign(I.fa,{jlT:'📓 دفترچهٔ معاملات',jlGo:'ژورنال کامل: فایل صرافی، پلی‌بوک، پلن و بینش‌ها ←',jlL:'هر معامله را که بستید همین‌جا بنویسید تا کارنامهٔ خودتان را ببینید: درصد برد، میانگین سود و زیان، ضریب سود و مجموع R. همه‌چیز فقط در مرورگر خودتان می‌ماند.',
  jlDate:'تاریخ',jlPair:'نماد',jlQty:'مقدار (واحد)',jlEx:'قیمت خروج',jlFee:'کارمزد (دلار)',jlNote:'یادداشت (اختیاری)',
  jlAdd:'افزودن معامله',jlCsv:'خروجی CSV',jlWipe:'پاک کردن همه',jlDel:'حذف',
  jlEmpty:'هنوز معامله‌ای ثبت نشده است. اولین معامله‌تان را بالا وارد کنید.',
@@ -444,7 +444,7 @@ Object.assign(I.fa,{jlT:'📓 دفترچهٔ معاملات',jlN:'ژورنال �
  jlN:'تعداد معامله',jlNet:'سود/زیان خالص',jlRate:'درصد برد',jlAvgW:'میانگین سود',jlAvgL:'میانگین زیان',
  jlPf:'ضریب سود',jlBest:'بهترین',jlWorst:'بدترین',jlR:'مجموع R',jlPnl:'سود/زیان',
  jlNoteFoot:'R وقتی حساب می‌شود که حد ضرر را هم نوشته باشید: سود یا زیان تقسیم بر همان چیزی که روی آن ریسک کرده بودید. این دفترچه روی سرور ذخیره نمی‌شود؛ اگر حافظهٔ مرورگر را پاک کنید از بین می‌رود، پس هر چند وقت یک بار خروجی CSV بگیرید.'});
-Object.assign(I.ckb,{jlT:'📓 دەفتەری مامەڵەکان',jlN:'ژۆرناڵی تەواو: فایلی ئاڵوگۆڕگە، پلەیبووک، پلان و تێڕوانین ←',jlL:'هەر مامەڵەیەک کە دایدەخەیت لێرە بینووسە تا کارنامەی خۆت ببینیت: ڕێژەی بردنەوە، تێکڕای قازانج و زیان، فاکتەری قازانج و کۆی R. هەمووی تەنها لە وێبگەڕی خۆتدا دەمێنێتەوە.',
+Object.assign(I.ckb,{jlT:'📓 دەفتەری مامەڵەکان',jlGo:'ژۆرناڵی تەواو: فایلی ئاڵوگۆڕگە، پلەیبووک، پلان و تێڕوانین ←',jlL:'هەر مامەڵەیەک کە دایدەخەیت لێرە بینووسە تا کارنامەی خۆت ببینیت: ڕێژەی بردنەوە، تێکڕای قازانج و زیان، فاکتەری قازانج و کۆی R. هەمووی تەنها لە وێبگەڕی خۆتدا دەمێنێتەوە.',
  jlDate:'بەروار',jlPair:'هێما',jlQty:'بڕ (یەکە)',jlEx:'نرخی دەرچوون',jlFee:'کرێ (دۆلار)',jlNote:'تێبینی (ئارەزوومەندانە)',
  jlAdd:'زیادکردنی مامەڵە',jlCsv:'دەرهاویشتەی CSV',jlWipe:'سڕینەوەی هەمووی',jlDel:'سڕینەوە',
  jlEmpty:'هێشتا هیچ مامەڵەیەک تۆمار نەکراوە. یەکەم مامەڵەت لە سەرەوە بنووسە.',
@@ -453,7 +453,7 @@ Object.assign(I.ckb,{jlT:'📓 دەفتەری مامەڵەکان',jlN:'ژۆرن�
  jlN:'ژمارەی مامەڵە',jlNet:'قازانج/زیانی ڕوون',jlRate:'ڕێژەی بردنەوە',jlAvgW:'تێکڕای قازانج',jlAvgL:'تێکڕای زیان',
  jlPf:'فاکتەری قازانج',jlBest:'باشترین',jlWorst:'خراپترین',jlR:'کۆی R',jlPnl:'قازانج/زیان',
  jlNoteFoot:'R کاتێک دەژمێردرێت کە سنووری زیانیشت نووسیبێت: قازانج یان زیان بەسەر ئەوەی لەسەری مەترسیت کردبوو. ئەم دەفتەرە لەسەر سێرڤەر هەڵناگیرێت؛ ئەگەر بیرگەی وێبگەڕ بسڕیتەوە لەناودەچێت، بۆیە هەر چەند جارێک دەرهاویشتەی CSV وەربگرە.'});
-Object.assign(I.en,{jlT:'📓 Trade journal',jlN:'The full journal: exchange files, playbooks, plans and insights →',jlL:'Write down each trade as you close it and see your own record: win rate, average win and loss, profit factor and total R. All of it stays in this browser and nowhere else.',
+Object.assign(I.en,{jlT:'📓 Trade journal',jlGo:'The full journal: exchange files, playbooks, plans and insights →',jlL:'Write down each trade as you close it and see your own record: win rate, average win and loss, profit factor and total R. All of it stays in this browser and nowhere else.',
  jlDate:'Date',jlPair:'Symbol',jlQty:'Quantity (units)',jlEx:'Exit price',jlFee:'Fees ($)',jlNote:'Note (optional)',
  jlAdd:'Add trade',jlCsv:'Export CSV',jlWipe:'Clear all',jlDel:'Delete',
  jlEmpty:'No trade written down yet. Enter your first one above.',
