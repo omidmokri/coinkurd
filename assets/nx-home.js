@@ -14,30 +14,39 @@
   var HOME = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M10 8h3.2a2 2 0 0 1 0 4H10m0 0h3.8a2 2 0 0 1 0 4H10M10 8v8M11.5 6.5V8M11.5 16v1.5"/></svg>';
   /* the swap page (/swap/): two arrows passing each other */
   var SWAP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14m0 0-3.5-3.5M18 8l-3.5 3.5M20 16H6m0 0 3.5 3.5M6 16l3.5-3.5"/></svg>';
-  var SWORDS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2M14.5 6.5 18 3h3v3l-3.5 3.5M5 14l4 4M7 17l-3 3M3 19l2 2"/></svg>';
   /* the morning panel: the sun over the horizon */
   var SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18M6.5 18a5.5 5.5 0 0 1 11 0M12 5v3M4.6 9.6l2 2M19.4 9.6l-2 2M7 22h10"/></svg>';
+  /* a chart line that goes up: trading from one's own wallet (/dex/) · a speech bubble · a gamepad */
+  var TRADE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M17 4v16"/><rect x="4.5" y="8" width="5" height="8" rx="1"/><rect x="14.5" y="6" width="5" height="7" rx="1"/></svg>';
+  var CHAT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4Z"/><path d="M8 9.5h8M8 12.5h5"/></svg>';
+  var PAD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 4.9 4.1l.9 4.7a2.6 2.6 0 0 1-4.5 2.2L16 15.500H8L5.700 18a2.6 2.6 0 0 1-4.5-2.200l.9-4.700A5 5 0 0 1 7 7Z"/><path d="M7.500 9.700v3.600M5.700 11.500h3.600M15.500 10.200h.01M18 12.700h.01"/></svg>';
   var DEF = [
-    /* owner 2026-11-24: the eight panels carry the best of the site. One side is the market as it moves, the other is
-       what a reader does here: swap, read, learn. Two pages of their own (the swap, the battle) took the places of
-       Categories and Library, which stay in the rail below and in the page (np: no panel). */
+    /* owner 2026-12-24: "the first page needs one logical view of everything, and one of each thing, not ten". One side is
+       the market and what is done in it: watch, understand, trade, swap. The other is the visitor: today, talk, learn,
+       play. The dashboard and the command room were two doors to one job and are one room now. My Battle has its own gold
+       button in the header (and the middle of the phone's bar), the coins are in the rail. Omid Dabbaghchi Mokri */
     { id: 'market', col: 'a', s: ['بازار', 'بازاڕ', 'Market'] },
     { id: 'command', col: 'a', s: ['اتاق فرمان', 'ژووری فەرمان', 'Command room'] },
-    { id: 'intel', col: 'a', s: ['داشبورد', 'داشبۆرد', 'Dashboard'] },
-    { id: 'battle', col: 'a', href: '/battle/', s: ['نبرد من', 'شەڕی من', 'My Battle'],
-      chips: [['اوردربوک', 'ئۆردەربووک', 'Order book'], ['معاملات زنده', 'مامەڵەی زیندوو', 'Live trades'], ['لیکوئیدها', 'لیکویدەکان', 'Liquidations']],
-      line: ['گاوها در برابر خرس‌ها · سه‌بعدی', 'گاکان بەرامبەر ورچەکان · سێ‌ڕەهەندی', 'Bulls against bears · in 3D'] },
+    { id: 'trade', col: 'a', href: '/dex/', wm: TRADE, s: ['ترید از کیف پول خودت', 'ترەید لە جزدانی خۆتەوە', 'Trade from your own wallet'],
+      chips: [['Hyperliquid', 'Hyperliquid', 'Hyperliquid'], ['CoW Swap', 'CoW Swap', 'CoW Swap']],
+      line: ['صرافی‌های غیرمتمرکز، بدون ثبت‌نام', 'ئاڵوگۆڕگەی نامەرکەزی، بەبێ خۆتۆمارکردن', 'Decentralised exchanges, no sign-up'] },
+    { id: 'swap', col: 'a', href: '/swap/', wm: SWAP, s: ['تبدیل رمزارز', 'گۆڕینەوەی دراو', 'Swap'],
+      chips: [['بیت‌کوین', 'بیتکۆین', 'Bitcoin'], ['ترون', 'ترۆن', 'Tron'], ['سولانا', 'سۆلانا', 'Solana'], ['اتریوم و BNB', 'ئیتریۆم و BNB', 'Ethereum & BNB']],
+      line: ['۴۶ شبکه · از کیف پول خودتان', '٤٦ تۆڕ · لە جزدانی خۆتەوە', '46 networks · from your own wallet'] },
     /* owner 2026-11-26: "what does a posts archive mean, the visitor has not even started yet". The first panel of this
        side is the visitor's morning instead: the next market-moving release, what the whales moved in a day, and the
        newest headline, with the whole day one tap away (/today/). The archive stays a room, reached from the wire. */
     { id: 'today', col: 'b', href: '/today/', live: 1, s: ['امروزِ تو، در یک نگاه', 'ئەمڕۆی تۆ، بە یەک نیگا', 'Your day at a glance'],
       line: ['همهٔ ۲۴ ساعت در یک صفحه', 'هەموو ٢٤ کاتژمێر لە یەک پەڕەدا', 'The whole 24 hours on one page'] },
-    { id: 'feed', np: 1, s: ['آرشیو', 'ئەرشیف', 'Archive'] },
-    { id: 'swap', col: 'b', href: '/swap/', s: ['تبدیل رمزارز', 'گۆڕینەوەی دراو', 'Swap'],
-      chips: [['بیت‌کوین', 'بیتکۆین', 'Bitcoin'], ['ترون', 'ترۆن', 'Tron'], ['سولانا', 'سۆلانا', 'Solana'], ['اتریوم و BNB', 'ئیتریۆم و BNB', 'Ethereum & BNB']],
-      line: ['۴۶ شبکه · از کیف پول خودتان', '٤٦ تۆڕ · لە جزدانی خۆتەوە', '46 networks · from your own wallet'] },
+    { id: 'chat', col: 'b', href: '/chat/', wm: CHAT, s: ['چت انتخاب', 'چاتی ئەنتخاب', 'Entekhab Chat'],
+      chips: [['ناشناس', 'بێناو', 'Anonymous'], ['بدون حساب و شماره', 'بێ هەژمار و ژمارە', 'No account, no number']],
+      line: ['گفت‌وگو با آدم‌های نزدیک خودت', 'گفتوگۆ لەگەڵ کەسانی نزیکت', 'Talk with people near you'] },
     { id: 'learnmap', col: 'b', s: ['یادگیری', 'فێربوون', 'Learning'] },
-    { id: 'coinswall', col: 'b', s: ['کوین‌ها', 'دراوەکان', 'Coins'] },
+    { id: 'games', col: 'b', href: '/games/', wm: PAD, s: ['بازی‌ها', 'یارییەکان', 'Games'],
+      chips: [['هفت بازی سه‌بعدی', 'حەوت یاریی سێ‌ڕەهەندی', 'Seven 3D games'], ['یادگیری ترید با بازی', 'فێربوونی ترەید بە یاری', 'Learn trading by playing']],
+      line: ['رایگان و بدون پول واقعی', 'بێبەرامبەر و بەبێ پارەی ڕاستەقینە', 'Free, with no real money'] },
+    { id: 'feed', np: 1, s: ['آرشیو', 'ئەرشیف', 'Archive'] },
+    { id: 'coinswall', np: 1, s: ['کوین‌ها', 'دراوەکان', 'Coins'] },
     { id: 'hall', np: 1, s: ['دسته‌ها', 'پۆلەکان', 'Categories'] },
     { id: 'library', np: 1, s: ['کتابخانه', 'کتێبخانە', 'Library'] }
   ];
@@ -49,17 +58,19 @@
      dock: the full titles live in the header menu (scripts/chrome.py NAV), and these follow its wording. The rooms of
      the homepage are reached from the panels themselves; the rail no longer carries data-d, which the room highlight
      and the arrow keys simply find nothing to mark, exactly as when no room is open. */
+  /* 2026-12-24: one or two doors from every group of the menu, none of which stands on a panel. Omid Dabbaghchi Mokri */
   var BEST = [
     ['/heatmap/', 'نقشهٔ حرارتی', 'نەخشەی گەرمی', 'Heatmap'],
+    ['/coins/', 'کوین‌ها', 'دراوەکان', 'Coins'],
     ['/calendar/', 'تقویم اقتصادی', 'ڕۆژژمێری ئابووری', 'Calendar'],
     ['/whales/', 'رادار نهنگ‌ها', 'ڕاداری نەهەنگەکان', 'Whale radar'],
+    ['/indicators/', 'اندیکاتورها', 'ئیندیکاتۆرەکان', 'Indicators'],
     ['/reality/', 'واقعیت‌سنج', 'ڕاستی‌پێو', 'Reality check'],
-    ['/track-record/', 'کارنامهٔ کانال', 'کارنامەی کەناڵ', 'Track record'],
+    ['/podcast/', 'پادکست', 'پۆدکاست', 'Podcast'],
     ['/academy/', 'آکادمی', 'ئەکادیمیا', 'Academy'],
     ['/encyclopedia/', 'دانشنامه', 'زانستنامە', 'Encyclopedia'],
-    ['/kids/', 'بیت‌کوین کودکان', 'بیتکۆین بۆ منداڵان', 'For juniors'],
     ['/tools/', 'ابزارها', 'ئامرازەکان', 'Tools'],
-    ['/podcast/', 'پادکست', 'پۆدکاست', 'Podcast'],
+    ['/safety/', 'امنیت', 'ئاسایش', 'Security'],
     ['/me/', 'فضای من', 'بۆشاییی من', 'My space'],
     ['/app/', 'اپلیکیشن‌ها', 'ئەپەکان', 'Apps']
   ];
@@ -82,7 +93,7 @@
     if (D.href) {                                   /* a page of its own: the panel is a plain link to it */
       var hb = ''; (D.chips || []).forEach(function (c) { hb += tri(c[0], c[1], c[2], 'span'); });
       cols[D.col] += '<a class="nx-p nx-pg' + (D.live ? ' nx-td' : '') + '" href="' + D.href + '" data-k="' + D.id + '"><span class="nx-pt">' + tri(D.s[0], D.s[1], D.s[2], 'b', 'ekd-t') + '<i class="nx-go" aria-hidden="true">' + GO + '</i></span>' +
-        '<i class="nx-wm" aria-hidden="true">' + (D.id === 'swap' ? SWAP : D.live ? SUN : SWORDS) + '</i><span class="nx-pb">' + (D.live ? '<ul class="nx-fl" data-c="' + D.id + '"></ul>' : '<span class="nx-chips">' + hb + '</span>') + tri(D.line[0], D.line[1], D.line[2], 'span', 'nx-s') + '</span></a>';
+        '<i class="nx-wm" aria-hidden="true">' + (D.wm || SUN) + '</i><span class="nx-pb">' + (D.live ? '<ul class="nx-fl" data-c="' + D.id + '"></ul>' : '<span class="nx-chips">' + hb + '</span>') + tri(D.line[0], D.line[1], D.line[2], 'span', 'nx-s') + '</span></a>';
         return;
     }
     var sec = d.getElementById(D.id); if (!sec) return;
@@ -91,8 +102,7 @@
     var lead = l ? '<span class="nx-l" data-i="' + esc(l.getAttribute('data-i')) + '">' + l.innerHTML + '</span>' : '';
     var body = '';
     if (D.id === 'market') body = '<span class="nx-mk"><b data-live="BTC">—</b><span data-livechg="BTC"></span></span><span class="nx-mc"></span><span class="nx-st" data-st="mini"><i></i><span></span></span>';
-    else if (D.id === 'command') body = '<span class="nx-chips" data-c="command"></span><span class="nx-s" data-s="command"></span>';
-    else if (D.id === 'intel') body = '<span class="nx-fg" data-fg></span><span class="nx-l" data-s="intel"></span>';
+    else if (D.id === 'command') body = '<span class="nx-fg" data-fg></span><span class="nx-l" data-s="intel"></span><span class="nx-s" data-s="command"></span>';   /* the dashboard's gauge and the room's tools */
     else if (D.id === 'coinswall') body = '<span class="nx-lg" data-c="coinswall"></span><span class="nx-s" data-s="coinswall"></span>';
     else if (D.id === 'feed') body = '<ul class="nx-fl" data-c="feed"></ul><span class="nx-s" data-s="feed"></span>';
     else if (D.id === 'hall') body = '<span class="nx-chips" data-c="hall"></span><span class="nx-s" data-s="hall"></span>';
@@ -114,8 +124,7 @@
     tri('آیندهٔ پول، انتخابِ توست', 'داهاتووی پارە، هەڵبژاردنی تۆیە', 'The future of money is your choice', 'h1', 'nx-h1').replace('<h1 ', '<h1 id="nx-h" ') +
     (role ? '<p class="nx-role" data-i="' + esc(role.getAttribute('data-i')) + '">' + role.innerHTML + '</p>' : '') +
     '<ul class="nx-net" data-net></ul>' +
-    '<div class="nx-cta"><a class="nx-btn p" href="#market" data-d="market">' + tri('ورود به بازار زنده', 'چوونە ناو بازاڕی زیندوو', 'Enter the live market') + '</a>' +
-    '<a class="nx-btn nx-swap" href="/swap/">' + SWAP + tri('تبدیل رمزارز', 'سواپ', 'Swap') + '</a>' +
+    '<div class="nx-cta"><a class="nx-btn p" href="/market/">' + tri('ورود به بازار زنده', 'چوونە ناو بازاڕی زیندوو', 'Enter the live market') + '</a>' +
     '<a class="nx-btn" href="/bitcoin/">' + HOME + tri('درک بیت‌کوین', 'تێگەیشتن لە بیتکۆین', 'Understanding Bitcoin') + '</a></div></div>' +
     '<div class="nx-ps"><div class="nx-col nx-a">' + cols.a + '</div><div class="nx-col nx-b">' + cols.b + '</div></div>';
   if (pre) { var t0 = d.createElement('div'); t0.innerHTML = tpl; if (h32(t0.innerHTML) !== nx.getAttribute('data-tpl')) { nx.classList.add('nx-re'); nx.innerHTML = tpl; } }
@@ -123,8 +132,7 @@
   if (main.firstElementChild !== nx) main.insertBefore(nx, main.firstChild);
   var mid = nx.querySelector('.nx-mid'), nxt = d.getElementById('next'); if (nxt) mid.appendChild(nxt);
   var R = d.createElement('div'); R.id = 'nxr'; R.setAttribute('role', 'navigation');   /* not <nav>: the homepage styles bare nav elements */
-  R.innerHTML = '<a class="nxr-home" href="#" data-home>' + HOME + tri('خانه', 'ماڵەوە', 'Home') + '</a>' + rail + '<i class="nxr-sep" aria-hidden="true"></i><a class="nxr-sat" href="/satoshi/">' + tri('ساتوشی', 'ساتۆشی', 'Satoshi') + '</a>' +
-    '<a class="nxr-sat" href="/station/">' + tri('جهان انتخاب', 'جیهانی Entekhab', 'Entekhab world') + '</a>';   /* the game world (/station/), owner 2026-11-27 */
+  R.innerHTML = '<a class="nxr-home" href="#" data-home>' + HOME + tri('خانه', 'ماڵەوە', 'Home') + '</a>' + rail + '<i class="nxr-sep" aria-hidden="true"></i><a class="nxr-sat" href="/satoshi/">' + tri('ساتوشی', 'ساتۆشی', 'Satoshi') + '</a>';   /* /station/ left the rail on 2026-12-24 until its new version is ready */
   d.body.appendChild(R);
   /* the same glass lens as the header, the footer and the menu: it rides the dock and rests on the section in view */
   (function lens(n) { if (w.ekGlass) w.ekGlass(R, { sel: 'a', on: 'a.on', r: 13, bead: 30 }); else if (n < 40) setTimeout(function () { lens(n + 1); }, 150); })(0);

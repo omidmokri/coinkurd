@@ -1,7 +1,7 @@
 """
 Write the homepage stage of interface v3 into index.html, so it is on screen before any script arrives.
 
-The stage (#nx: the coin, the headline, the two buttons and the eight panels) is built by assets/nx-home.js from a
+The stage (#nx: the coin, the headline, the buttons and the eight panels) is built by assets/nx-home.js from a
 template. On a slow connection that script can take seconds, and until then the first screen would be empty. This tool
 runs that same template once in a browser and writes its output between <!--nx:stage--> and <!--/nx:stage--> in
 index.html, with a hash of that output in data-tpl. assets/nx-home.js then finds the section already there: if its
@@ -66,7 +66,7 @@ def template_output():
             b.close()
     finally:
         srv.shutdown()
-    if not out or 'class="nx-mid"' not in out or out.count('class="nx-p"') < 4:
+    if not out or 'class="nx-mid"' not in out or out.count('class="nx-p') < 8:
         raise SystemExit("nx_prerender: the template gave an unexpected result; index.html was left alone")
     if not sig or not re.fullmatch(r"[0-9a-z]{1,8}", sig):
         raise SystemExit("nx_prerender: no template hash; index.html was left alone")

@@ -331,6 +331,14 @@ The site's strategy (agreed with the owner, 2026-11-07):
     repository's Branches page. Harmless meanwhile (it points at a commit already on main). Do not retry.
 
 ## Log (newest first)
+### 2026-12-24 · Menu and homepage in one logical order (owner's request in chat, not by the loop)
+- Owner: every group reviewed, a logical category for all, a «بازی‌ها» group; the first page shows everything once, not ten times.
+- **Menu:** ten groups, at most 12 pages each (the rule for a new page is written above `NAV` in `scripts/chrome.py`). New: Data, News, Games;
+  Archive went into News. No address changed. The header has two more fit steps (`ekh-c5`, `ekh-c6` in `assets/ui2.{js,css}`).
+- **Homepage:** panels are market, command room (the dashboard is inside it; `/#intel` still opens it), trade (`/dex/`), swap · today, chat,
+  learning, games. The rail has one or two doors per group. «باز کردن میز کامل بازار» stands beside the «بازار زنده» title.
+- `/station/` is out of the menu and the rail until its new version is approved; the page stays. The bot has `g_data` (in analysis) and `g_games` (in more).
+
 ### 2026-12-24 · Live chart draws his scripts exactly as TradingView does; indicator pages (owner's request in chat)
 - `assets/pro/pine.js`: numeric text sizes are pixels, a cell's text direction follows TradingView's rule, tables stand 10 px
   from the edge and keep a width or height given in per cent, broken and stepped lines are not joined across gaps, and a

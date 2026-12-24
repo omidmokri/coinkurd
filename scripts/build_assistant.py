@@ -137,7 +137,7 @@ def features():
         out.append({"q": q, "t": title, "a": ans, "u": href, "g": "feature",
                     **({"u2": KB.bot_url(keys[0])} if keys else {})})
     for k in [x for g in M.GROUPS.values() for x in g] + [x for x in M.HOME_ITEMS if not x.startswith("g_")]:
-        if k in used or k not in M.S:
+        if k in used or k not in M.S or k.startswith("g_"):      # a group of the bot is not a feature
             continue
         used.add(k)
         t = {lg: bot_label(k, lg)[0] for lg in langs}

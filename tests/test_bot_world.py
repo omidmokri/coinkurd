@@ -70,8 +70,8 @@ for i, lang in enumerate(LANGS):
     check(rows and rows[0][0].get("web_app", {}).get("url") == "https://entekhab.net/world/", "opens inside Telegram (Web App)")
     check(len(rows) > 1 and rows[1][0].get("url") == "https://entekhab.net/world/", "and in the browser")
     check(any(b.get("callback_data") == "m:world" for r in rows for b in r), "refresh button")
-    t_g, rows_g = R.render(S, uid, "g_analysis")
-    check('"m:world"' in json.dumps(rows_g), "analysis group lists it")
+    t_g, rows_g = R.render(S, uid, "g_data")
+    check('"m:world"' in json.dumps(rows_g), "data group lists it")
     D.load = lambda name: None
     n = len(SENT)
     R.handle_update(S, upd(uid, data="m:world", lang=lang))

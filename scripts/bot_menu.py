@@ -246,6 +246,18 @@ S = {
                     "kmr": "Amûrên pispor ji bo analîza teknîkî, bingehîn, on-chain û kûr.",
                     "ar": "أدوات متخصصة للتحليل الفني والأساسي وبيانات السلسلة والفحص العميق للسوق.",
                     "en": "Specialist tools for technical, fundamental and on-chain analysis."}),
+    "g_data": ("🔭", {"fa": "داده‌ها و آنچین", "ckb": "داتا و ئۆنچەین", "kmr": "Dane û on-chain", "ar": "البيانات والسلسلة", "en": "Data & on-chain"},
+               {"fa": "مشتقات، جریان پول، آنچین، چرخهٔ بیت‌کوین، نهنگ‌ها و عددهای زندهٔ جهان.",
+                "ckb": "دەرهاتەکان، ڕەوتی پارە، ئۆنچەین، خولی بیتکۆین، نەهەنگەکان و ژمارە زیندووەکانی جیهان.",
+                "kmr": "Derîvatîv, herikîna pereyan, on-chain, çerxa Bitcoinê, balîna û hejmarên zindî yên cîhanê.",
+                "ar": "المشتقات وتدفق الأموال والسلسلة ودورة البيتكوين والحيتان وأرقام العالم الحية.",
+                "en": "Derivatives, money flow, on-chain, the Bitcoin cycle, whales and the world's live numbers."}),
+    "g_games": ("🎮", {"fa": "بازی‌ها", "ckb": "یارییەکان", "kmr": "Lîstik", "ar": "الألعاب", "en": "Games"},
+                {"fa": "پیش‌بینی، معاملهٔ آزمایشی با جدول برترین‌ها و نبرد من؛ بدون پول واقعی.",
+                 "ckb": "پێشبینی، مامەڵەی تاقیکاری لەگەڵ خشتەی باشترینەکان و شەڕی من؛ بەبێ پارەی ڕاستەقینە.",
+                 "kmr": "Pêşbînî, bazirganiya ceribandinê û Şerê min; bê pereyê rastîn.",
+                 "ar": "التوقعات والتداول التجريبي مع المتصدرين ومعركتي؛ بلا مال حقيقي.",
+                 "en": "Predictions, paper trading with a leaderboard and My Battle; no real money."}),
     "g_opps": ("🎯", {"fa": "فرصت‌یابی", "ckb": "دۆزینەوەی دەرفەت", "kmr": "Dîtina derfetan", "ar": "اكتشاف الفرص", "en": "Opportunities"},
                {"fa": "شناسایی فرصت‌های احتمالی معاملاتی با اسکنرها و شاخص‌های بازار.",
                 "ckb": "دۆزینەوەی دەرفەتی ئەگەری بە سکانەر و پێوەرەکانی بازاڕ.",
@@ -433,11 +445,15 @@ LAB_ITEMS = ["mc", "mem", "vol", "opt", "xex", "dev", "macro", "dna"]
 
 HOME_ITEMS = ["dl", "token", "scam", "pf", "center", "mkt", "g_analysis", "g_reality", "g_opps", "g_news", "quote", "g_more"]
 GROUPS = {
-    "g_analysis": ["pro", "mmap", "obs", "world", "analysis", "coin", "tools", "cmp", "chain", "ind", "cycle", "deriv", "lab", "council", "brain", "flows", "battle", "studio"],
+    # the same groups as the site's menu (scripts/chrome.py NAV), owner 2026-12-24. Omid Dabbaghchi Mokri
+    # (data opens from analysis and games from «more», so the home screen stays at six rows)
+    "g_analysis": ["g_data", "pro", "mmap", "analysis", "coin", "cmp", "ind", "brain", "council", "lab", "studio", "tools"],
+    "g_data": ["obs", "deriv", "flows", "chain", "cycle", "whales", "world"],
+    "g_games": ["predict", "paper", "battle"],
     "g_opps": ["opps", "movers", "dca", "follow", "score"],
     "g_news": ["today", "podcast", "album", "class", "news", "narr", "events", "week", "posts", "track"],
-    "g_reality": ["truth", "stratlab", "regime", "anomaly", "friction", "oppcost", "trackrec", "ledger", "hype2", "silent", "corr", "sentim", "whales"],
-    "g_more": ["pages", "lang", "apps", "learn", "enc", "proxy", "outage", "ref", "predict", "paper"],
+    "g_reality": ["truth", "stratlab", "regime", "anomaly", "friction", "oppcost", "trackrec", "ledger", "hype2", "silent", "corr", "sentim"],
+    "g_more": ["g_games", "pages", "lang", "apps", "learn", "enc", "proxy", "outage", "ref"],
 }
 PARENT = {k: HOME for k in HOME_ITEMS}
 for g, items in GROUPS.items():

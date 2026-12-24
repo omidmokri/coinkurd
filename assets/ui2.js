@@ -80,8 +80,10 @@
     lg.addEventListener('click', function () { var A = w.PRO && w.PRO.app; if (A && A.langDialog && d.getElementById('pro')) { A.langDialog(); return; } openMenu(null, lg, true); });
     /* the header fits itself: each language's labels have their own length (and the switcher shows four full names),
        so instead of fixed breakpoints the parts give way in turn only while the menu and the tools actually collide:
-       1 the switcher becomes one «language» button · 2 the profile icon goes · 3 «more» goes · 4 the app button shrinks */
-    var FIT = ['ekh-c1', 'ekh-c2', 'ekh-c3', 'ekh-c4'], fitting = false, fq = 0;
+       1 the switcher becomes one «language» button · 2 the profile icon goes · 3 «more» goes · 4 the app button shrinks ·
+       5 «security» and «games» go · 6 «data» and «reality check» go (ten groups since 2026-12-24; whatever goes is one tap
+       away in the full menu. Omid Dabbaghchi Mokri) */
+    var FIT = ['ekh-c1', 'ekh-c2', 'ekh-c3', 'ekh-c4', 'ekh-c5', 'ekh-c6'], fitting = false, fq = 0;
     function clash() {
       var nav = H.querySelector('.ek-nav'); if (!nav || !nav.offsetParent) return false;
       var t = tools.getBoundingClientRect(), lo = 1e9, hi = -1e9;
@@ -528,7 +530,8 @@
     if (!de.classList.contains('ek-deck')) return;
     var main = d.getElementById('top'), hero = main && main.querySelector('.hero');
     if (!main || !hero) { de.classList.remove('ek-deck'); return; }
-    var DEF = ['command', 'intel', 'learnmap', 'market', 'hall', 'feed', 'coinswall', 'library'];
+    /* the smart dashboard is part of the command room since 2026-12-24 (owner: one of each); /#intel still leads to it. Omid Dabbaghchi Mokri */
+    var DEF = ['command', 'learnmap', 'market', 'hall', 'feed', 'coinswall', 'library'];
     var OWN = {
       feed: [['آرشیو پست‌های کانال', 'ئەرشیفی پۆستەکانی کەناڵ', 'Channel archive'],
         ['همهٔ پست‌های Coin_Kurd با فیلتر دسته، نوع، زمان و جستجو', 'هەموو پۆستەکانی Coin_Kurd بە فلتەری پۆل، جۆر، کات و گەڕان', 'Every Coin_Kurd post, filtered by category, kind, time or search']]
@@ -646,9 +649,13 @@
       try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { }
       hide();
     }
+    /* a part of a room with an address of its own: open the room, then bring that part to the top */
+    var IN = { intel: 'command' };
+    function toPart(id) { [60, 700].forEach(function (ms) { setTimeout(function () { var s = d.getElementById(id); if (s && body && body.contains(s) && (location.hash || '').slice(1) === id) body.scrollTop += s.getBoundingClientRect().top - body.getBoundingClientRect().top - 8; }, ms); }); }
     deckSync = function () {
       var id = (location.hash || '').slice(1);
       if (ids.indexOf(id) >= 0) show(id, rowOf(id));
+      else if (IN[id] && ids.indexOf(IN[id]) >= 0) { show(IN[id], rowOf(IN[id])); toPart(id); }
       else if (!/^p\d+$/.test(id)) { pushed = false; hide(); }
     };
     nav.addEventListener('click', function (e) {

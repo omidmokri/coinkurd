@@ -126,11 +126,11 @@ for i, lang in enumerate(LANGS):
     tx4 = (msgs_since(n)[-1] if msgs_since(n) else {}).get("text", "")
     check("$312.46B" in tx4 and "0.012%" not in tx4 and "📌" not in tx4, "a premium older than six hours is left out; the stablecoin line stands on its own")
     D.load = lambda name: None
-    check(any(b.get("callback_data") == "m:main" for b in rows[-1]) and any(b.get("callback_data") == "m:g_analysis" for b in rows[-1]),
-          "ends with ⬅️ analysis + 🏠")
+    check(any(b.get("callback_data") == "m:main" for b in rows[-1]) and any(b.get("callback_data") == "m:g_data" for b in rows[-1]),
+          "ends with ⬅️ data + 🏠")
     check(all(len((b.get("callback_data") or "").encode()) <= 64 for r in rows for b in r), "callback sizes")
-    t_g, rows_g = R.render(S, uid, "g_analysis")
-    check('"m:obs"' in json.dumps(rows_g), "analysis group lists it")
+    t_g, rows_g = R.render(S, uid, "g_data")
+    check('"m:obs"' in json.dumps(rows_g), "data group lists it")
     n = len(SENT)
     R.handle_update(S, upd(uid, "/start s_obs", lang=lang))
     out = msgs_since(n)
