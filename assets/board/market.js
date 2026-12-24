@@ -35,5 +35,8 @@
       return bn(sym, tf, last ? 1000 : n, last || 0, end).catch(function () { return okx(sym, tf, end); }).then(function (q) { if (last && q.length && q[0][0] - last > 2 * SEC[tf]) { if (R.length > q.length) throw new Error('gap'); R = []; } return { d: join(R, q).slice(-n), live: 1 }; }).catch(function (e) { if (R.length < 2) throw e; return { d: R.slice(-n), live: 0 }; });
     });
   };
+  /* what is new since a candle's time: a few numbers, for a chart that stays live. Coins from Binance or OKX, the rest from the site's store */
+  K.tail = function (sym, tf, from) { if (/_PERP$/.test(sym) || FX.indexOf(sym) >= 0) { IX = {}; return own(sym, tf, 60, null); } return bn(sym, tf, 1000, from, null).catch(function () { return okx(sym, tf, null).then(function (q) { if (q[0][0] > from) throw new Error('gap'); return q; }); }); };
+  K.quick = function (sym) { return !/_PERP$/.test(sym) && FX.indexOf(sym) < 0; };
   K.SEC = SEC; w.EKBK = K;
 })();

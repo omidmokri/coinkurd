@@ -376,7 +376,7 @@ The site's strategy (agreed with the owner, 2026-11-07):
   eraser, shapes that tidy themselves, arrows that stay tied, notes, tables, right-to-left text, pictures and PDF, groups, locks, alignment, 400 steps of undo.
 - For trading: real charts with replay, levels and Fibonacci that keep their price on a chart, long/short with R:R, candles by hand, channels, pitchfork, HH/HL,
   head and shoulders, harmonic and wave patterns, 16 ready lesson pages.
-- For classes: pages, presenting, laser, spotlight, timer, hidden tools. Saved by itself in the browser; PNG, PDF and a file that opens again.
+- For classes: pages, presenting, laser, spotlight, timer, hidden tools, a curtain over an answer, a chart that follows the running price, recording the lesson to a file. Saved by itself in the browser; PNG, PDF and a file that opens again.
 - Boards saved in notes before open in the new one. Menu, assistant, bot link list, light version and the list of kept pages know the new address.
 - Not tried on a real pen or a real phone; live drawing together with students is not built (it needs a free relay that is safe).
 ### 2026-12-24 · The full build fits its 30 minutes again (owner's request in chat, not by the loop)

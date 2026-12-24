@@ -17,7 +17,7 @@ import build_reality as BR  # noqa: E402
 from reality_common import L  # noqa: E402
 
 e = BP.e
-VER = "1"          # the same number as BV in assets/pad/board.js
+VER = "2"          # the same number as BV in assets/pad/board.js
 T = {
     "title": L("تختهٔ طراحی آنلاین برای کلاس و تحلیل", "تەختەی وێنەکێشانی ئۆنلاین بۆ وانە و شیکاری", "Online drawing board for classes and charts"),
     "desc": L("تختهٔ بی‌نهایت و رایگان برای تدریس و تحلیل: قلم روان، شکل، متن فارسی و کوردی، صفحه‌بندی و ارائه، چارت واقعی با بازپخش، فیبوناچی، معامله با ریسک و پاداش و کندل دستی. بدون ثبت‌نام و بدون اینترنت هم کار می‌کند.",
@@ -40,6 +40,8 @@ CAN = [
       "Levels, zones, channels, Fibonacci, pitchfork, trades with R:R, HH/HL, head and shoulders and waves; on a real chart they carry real prices"),
     L("صفحه‌بندی، حالت ارائهٔ تمام‌صفحه، لیزر، نورافکن و تایمر برای کلاس آنلاین", "پەڕەبەندی، دۆخی پێشکەشکردنی پڕ بە شاشە، لەیزەر، ڕووناککەرەوە و کاتژمێر بۆ وانەی ئۆنلاین",
       "Pages, full-screen presenting, laser pointer, spotlight and timer for online classes"),
+    L("قیمت لحظه‌ای روی چارت تخته، پرده برای پنهان کردن جواب، و ضبط درس با صدا در کامپیوتر خودت", "نرخی ساتەوەختی لەسەر چارتی تەختە، پەردە بۆ شاردنەوەی وەڵام، و تۆمارکردنی وانە بە دەنگەوە لە کۆمپیوتەری خۆت",
+      "The running price on the board's chart, a curtain that hides the answer, and recording the lesson with sound on your own computer"),
     L("عکس و PDF را روی تخته بیاور و رویش بنویس؛ خروجی PNG، PDF چندصفحه‌ای یا فایلی که دوباره باز می‌شود", "وێنە و PDF بهێنە سەر تەختە و لەسەری بنووسە؛ هەناردەی PNG، PDFی چەند پەڕەیی یان فایلێک کە دووبارە دەکرێتەوە",
       "Bring pictures and PDF onto the board and write on them; export PNG, a PDF of several pages, or a file that opens again"),
 ]

@@ -51,7 +51,7 @@
       o.k = s.k === 1 || s.k === 2 ? s.k : 0; if (o.k === 1) { if (!(o.m = nums(s.m, 2))) o.k = 0; } o.h0 = s.h0 >= 0 && s.h0 <= 4 ? s.h0 | 0 : 0; o.h1 = s.h1 >= 0 && s.h1 <= 4 ? s.h1 | 0 : 0; if (s.ex === 1 || s.ex === 2) o.ex = s.ex;
       ['b0', 'b1'].forEach(function (k) { var b = s[k]; if (b && typeof b === 'object' && idOk(b.i)) o[k] = { i: b.i, u: clamp(+b.u || 0, 0, 1), v: clamp(+b.v || 0, 0, 1) }; }); if (s.tx) o.tx = str(s.tx, 200);
     } else if (t === 'shape') {
-      if (C.SHAPES.indexOf(s.s) < 0) return null; o.s = s.s; o.sw = clamp(num(s.sw, 3), 0, 60); if (s.f) { v = col(s.f, 0); if (v) { o.f = v; o.fo = clamp(num(s.fo, 0.2), 0.05, 1); } } if (s.tx) o.tx = str(s.tx, 2000); o.fs = clamp(num(s.fs, 24), 6, 600);
+      if (C.SHAPES.indexOf(s.s) < 0) return null; o.s = s.s; o.sw = clamp(num(s.sw, 3), 0, 60); if (s.f) { v = col(s.f, 0); if (v) { o.f = v; o.fo = clamp(num(s.fo, 0.2), 0.05, 1); } } if (s.tx) o.tx = str(s.tx, 2000); o.fs = clamp(num(s.fs, 24), 6, 600); if ((s.cv === 1 || s.cv === 2) && o.s === 'round') { o.cv = s.cv; delete o.tx; }
     } else if (t === 'text' || t === 'note') {
       o.tx = str(s.tx, t === 'note' ? 2000 : 12000); if (t === 'text' && !o.tx.trim()) return null; o.fs = clamp(num(s.fs, 28), 4, 800); o.ff = s.ff >= 0 && s.ff <= 4 ? s.ff | 0 : 0; if (s.bo === 1) o.bo = 1; if (s.al === 'c' || s.al === 'e') o.al = s.al; if (s.wr === 1) o.wr = 1; if (s.hb) { v = col(s.hb, 0); if (v) o.hb = v; }
       if (t === 'note') { o.f = col(s.f, C.NOTES[0]); if (o.f === 'ink') o.f = C.NOTES[0]; }
@@ -172,7 +172,7 @@
     switch (e.t) {
       case 'pen': P = e.p; if (P.length === 3) return Math.hypot(x - P[0], y - P[1]) <= w + 2 ? 2 : 0; for (i = 3; i < P.length; i += 3) if (seg(x, y, P[i - 3], P[i - 2], P[i], P[i + 1]) <= w) return 2; return 0;
       case 'line': return near(C.linePts(e), x, y, w, true) ? 2 : 0;
-      case 'shape': P = C.outline(e); if (e.f || C.SOLID[e.s]) return inside(P, x, y) || near(P, x, y, e.sw / 2 + tol) ? 2 : 0; if (near(P, x, y, e.sw / 2 + tol)) return 2; return inside(P, x, y) ? (e.tx && Math.abs(y - e.y - e.h / 2) < e.fs * (0.7 * e.tx.split('\n').length) ? 2 : 1) : 0;
+      case 'shape': P = C.outline(e); if (e.cv === 2) return near(P, x, y, 6 + tol) ? 2 : 0; if (e.f || C.SOLID[e.s]) return inside(P, x, y) || near(P, x, y, e.sw / 2 + tol) ? 2 : 0; if (near(P, x, y, e.sw / 2 + tol)) return 2; return inside(P, x, y) ? (e.tx && Math.abs(y - e.y - e.h / 2) < e.fs * (0.7 * e.tx.split('\n').length) ? 2 : 1) : 0;
       case 'poly': P = C.points(e); if (near(P, x, y, w, !e.cl)) return 2; return e.cl && inside(P, x, y) ? (e.f ? 2 : 1) : 0;
       case 'frame': if (near([[e.x, e.y], [e.x + e.w, e.y], [e.x + e.w, e.y + e.h], [e.x, e.y + e.h]], x, y, tol + 2)) return 2; return 1;
       case 'zone': P = [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]]; return near(P, x, y, w) ? 2 : 1;
@@ -294,6 +294,11 @@
     return L.map(function (e) { return e.id === was.id ? now : e.ch === was.id ? (e.t === 'text' || e.t === 'note' || e.t === 'shape' || e.t === 'img' ? hung(e, f) : C.map(e, f)) : e; });
   };
   function hung(e, f) { var q = f(e.x + e.w / 2, e.y + e.h / 2); return C.with(e, { x: r2(q[0] - e.w / 2), y: r2(q[1] - e.h / 2) }); }
+  /* newer candles join a chart: the running one is replaced, new ones are added; the window goes along when its end was in sight */
+  C.grow = function (e, T) {
+    var D1 = e.d.slice(), l = D1[D1.length - 1], n0 = D1.length, ch = 0, o; T.forEach(function (q) { if (!q || !(q[4] > 0) || !(q[2] >= q[3])) return; if (q[0] === l[0]) { if (q[1] !== l[1] || q[2] !== l[2] || q[3] !== l[3] || q[4] !== l[4]) { l = D1[D1.length - 1] = q; ch = 1; } } else if (q[0] > l[0] && D1.length < 6000) { D1.push(l = q); ch = 1; } }); if (!ch) return e;
+    o = { d: D1 }; if (!e.sh && e.i0 + e.n >= n0) o.i0 = e.i0 + D1.length - n0; o = C.with(e, o); return e.sh ? o : C.fit(o);
+  };
   C.fit = function (e) { var r = C.range(e); return C.with(e, { lo: r[0], hi: r[1] }); };
   /* one candle on or back (or to a place); the window follows so the last one stays in sight, with some room after it */
   C.step = function (e, d, abs) { var m = clamp(abs != null ? abs : C.count(e) + d, 2, e.d.length), o = { sh: m >= e.d.length ? 0 : m }, room = Math.max(2, Math.round(e.n * 0.12)); if (m + room > e.i0 + e.n) o.i0 = m + room - e.n; else if (m <= e.i0 + 2) o.i0 = m - Math.round(e.n * 0.5); return C.fit(C.with(e, o)); };
