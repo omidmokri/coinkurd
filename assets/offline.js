@@ -66,7 +66,7 @@
       if (u.origin !== location.origin || !/^\/[a-z0-9\/_-]*\/$/i.test(u.pathname) || seen[u.pathname]) { return; }
       seen[u.pathname] = 1; out.push(u.pathname);
     });
-    return out.slice(0, 80);
+    return out.slice(0, 140);
   }
   function warm() { try { var c = nav.serviceWorker && nav.serviceWorker.controller; if (c) { c.postMessage({ t: 'warm', pages: sections() }); } } catch (e) { } }
   /* ask the browser to keep this site's storage (what the visitor wrote and sent first, then the saved site) instead of

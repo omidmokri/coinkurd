@@ -356,6 +356,15 @@ The site's strategy (agreed with the owner, 2026-11-07):
     repository's Branches page. Harmless meanwhile (it points at a commit already on main). Do not retry.
 
 ## Log (newest first)
+### 2026-12-24 · The programs people download, brought up to the site (owner's request in chat, not by the loop)
+- **Extension 1.11.0:** the new menu had gone out three times under the same version, so installed copies were never told. Pages open at the
+  reader's own language address (`l` in `pages.js`, from `build_lang_pages.CORE`), `ek` knows every page, and the site's translation script is out
+  of `popup.html`. After a menu change raise `version` in `chrome-extension/src/manifest.json`, or nobody hears of it.
+- **Windows app, no new installer needed:** Google and GitHub sign-in could never finish (it opens in the person's browser, the app kept the other
+  half). It now uses the Android app's one-time code, pasted back in the app (`isWin` in `account.js`).
+- **Without internet:** the menu has 86 pages, the saved list stopped at 80 and only 120 files were kept; both limits are raised (`offline.js`, `sw.js`).
+- Owner's rule: no app is rebuilt or released when nothing has changed for it.
+
 ### 2026-12-24 · Shared space: removal by an admin, files checked for viruses, unknown links with a risk mark (owner's request in chat, not by the loop)
 - An admin named in `data/floor/site.json` has «حذف برای همه» under every post, with shutting the writer out as a choice, a list of what was removed
   and a way back for each. The words say that a copy stays on the public relays, which only the writer can erase. Members can delete their own

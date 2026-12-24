@@ -41,7 +41,7 @@ async function warm(force, extra) {
   const sd = self.navigator && self.navigator.connection && self.navigator.connection.saveData;
   const m = await meta();
   if (sd || (!force && m.w && Date.now() - m.w < 30 * 60 * 1000)) return;
-  const list = WARM_PAGES.concat((extra || []).filter(u => typeof u === 'string' && /^\/[a-z0-9\/_-]{0,80}\/$/i.test(u) && !u.includes('//'))).filter((u, i, a) => a.indexOf(u) === i).slice(0, 90);
+  const list = WARM_PAGES.concat((extra || []).filter(u => typeof u === 'string' && /^\/[a-z0-9\/_-]{0,80}\/$/i.test(u) && !u.includes('//'))).filter((u, i, a) => a.indexOf(u) === i).slice(0, 150);
   warming = (async () => {
     const pages = await caches.open(PAGES), data = await caches.open(DATA), stat = await caches.open(STATIC), subs = new Set();
     for (const u of list) {
@@ -82,9 +82,9 @@ self.addEventListener('fetch', e => {
   if (u.origin === DHOST && u.pathname.startsWith('/data/') && u.pathname.endsWith('.json')) { e.respondWith(netFirst(req, DATA, location.origin + u.pathname, 60)); return; }
   if (u.origin !== location.origin) return;
   const key = u.origin + u.pathname;                       // ignore ?v= cache-busters so the store stays small
-  if (req.mode === 'navigate') { e.respondWith(netFirst(req, PAGES, key, 160)); return; }
+  if (req.mode === 'navigate') { e.respondWith(netFirst(req, PAGES, key, 240)); return; }
   if (u.pathname.startsWith('/data/') && u.pathname.endsWith('.json')) { e.respondWith(netFirst(req, DATA, key, 60)); return; }
-  if (/\.(js|css|webmanifest)$/.test(u.pathname)) { e.respondWith(netFirst(req, STATIC, key, 120)); return; }
+  if (/\.(js|css|webmanifest)$/.test(u.pathname)) { e.respondWith(netFirst(req, STATIC, key, 500)); return; }
   if (/\.(webp|png|jpg|jpeg|svg|ico|woff2?)$/.test(u.pathname)) {
     e.respondWith(caches.open(STATIC).then(c => c.match(key).then(m => m || fetch(req).then(res => { if (res.ok && res.type === 'basic') c.put(key, res.clone()); return res; }))));
   }

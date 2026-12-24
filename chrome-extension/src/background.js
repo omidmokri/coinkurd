@@ -126,6 +126,8 @@ chrome.runtime.onMessage.addListener((m, _s, reply) => { if (m && m.type === 're
 chrome.storage.onChanged.addListener((ch, area) => { if (area === 'local' && (ch.tip || ch.alerts)) tick(); });
 
 // omnibox:  "ek btc" → coin page,  "ek academy" / "ek lab" / … → section
+/* every page of the site's menu, from the same generated list as the popup (Chrome's worker loads it here, Firefox lists it in its manifest) */
+if (typeof importScripts === 'function') importScripts('pages.js');
 const PAGES = [
   ['encyclopedia', '/encyclopedia/', 'دانشنامهٔ بازارهای مالی · Encyclopedia of financial markets'],
   ['enc', '/encyclopedia/', 'دانشنامه · Encyclopedia'],
@@ -139,14 +141,18 @@ const PAGES = [
   ['dashboard', '/dashboard/', 'داشبورد بازار · Market dashboard'], ['tools', '/tools/', 'ابزارها · Tools'],
   ['safety', '/safety/', 'بررسی کلاهبرداری و امنیت · Scam & safety check'], ['terminal', '/terminal/', 'ترمینال · Terminal'], ['coins', '/coins/', 'همهٔ کوین‌ها · All coins']
 ];
+for (const c of (self.EK_PAGES || { cats: [] }).cats) for (const it of c.items) {
+  const k = it.h.replace(/^\/|\/$/g, '').split('/').pop();
+  if (/^[a-z0-9-]{2,40}$/.test(k) && !PAGES.some(p => p[0] === k)) PAGES.push([k, it.h, it.t.fa + ' · ' + it.t.en]);
+}
 function xml(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c])); }
-chrome.omnibox.setDefaultSuggestion({ description: 'Entekhab: نام کوین (btc, eth…) یا satoshi, map, battle, apps, encyclopedia, academy, dashboard' });
+chrome.omnibox.setDefaultSuggestion({ description: 'Entekhab: نام کوین (btc, eth…) یا market, journal, calendar, floor, satoshi, academy, apps' });
 chrome.omnibox.onInputChanged.addListener(async (text, suggest) => {
   const q = text.trim().toLowerCase(); const { market } = await chrome.storage.local.get('market');
   const coins = ((market && market.coins) || []).map(c => c.coin.toLowerCase());
   const out = [];
   coins.filter(c => c.startsWith(q)).slice(0, 5).forEach(c => out.push({ content: `${SITE}/coins/${c}/`, description: `<match>${xml(c.toUpperCase())}</match> — <url>entekhab.net/coins/${xml(c)}/</url>` }));
-  PAGES.filter(p => p[0].startsWith(q)).slice(0, 5).forEach(p => out.push({ content: SITE + p[1], description: `<match>${xml(p[0])}</match> — ${xml(p[2])}` }));
+  PAGES.filter(p => p[0].startsWith(q) || (q.length > 1 && p[2].toLowerCase().includes(q))).filter((p, i, a) => a.findIndex(x => x[1] === p[1]) === i).slice(0, 5).forEach(p => out.push({ content: SITE + p[1], description: `<match>${xml(p[0])}</match> — ${xml(p[2])}` }));
   suggest(out);
 });
 chrome.omnibox.onInputEntered.addListener(text => {
