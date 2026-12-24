@@ -2069,23 +2069,23 @@ def build_indicators():
     kind_ = load("kind.json", {})
     urls = []
     KFA = {"strategy": "استراتژی", "indicator": "اندیکاتور"}
-    AFA = {"invite-only": "دعوتی", "open-source": "متن‌باز"}
+    AFA = {"invite-only": "دعوتی", "open-source": "متن‌باز", "on-site": "رایگان روی سایت"}
 
     def seo_of(it):
         t = it["t"]["fa"]
         h = f'<h2>{e(it["name"])}</h2><p>{e(t["sum"])}</p><ul>' + "".join(f"<li>{e(x)}</li>" for x in t["how"]) + "</ul>"
         if it.get("bt"):
             b = it["bt"]
-            h += (f'<p>بک‌تست چارت انتشار ({e(it["chart"])}): سود کل {e(b["pnl"])}، بیشترین افت {e(b["dd"])}، معاملات سودده {e(b["win"])} ({e(b["trades"])})، '
+            h += (f'<p>بک‌تست {"" if it["access"] == "on-site" else "چارت انتشار "}({e(it["chart"])}): سود کل {e(b["pnl"])}، بیشترین افت {e(b["dd"])}، معاملات سودده {e(b["win"])} ({e(b["trades"])})، '
                   f'فاکتور سود {e(b["pf"])} — منبع: گزارش استراتژی TradingView.</p>')
-        h += f'<p>{KFA.get(it["kind"], "")} · {AFA.get(it["access"], "")} · <a href="{e(su(it["url"]))}" rel="noopener">TradingView</a></p>'
+        h += f'<p>{KFA.get(it["kind"], "")} · {AFA.get(it["access"], "")} · <a href="{e(su(it["url"]))}" rel="noopener">{"نمودار زنده" if it["access"] == "on-site" else "TradingView"}</a></p>'
         h += f'<p lang="en" dir="ltr">{e(it["t"]["en"]["sum"])}</p><p lang="ckb">{e(it["t"]["ckb"]["sum"])}</p>'
         return h
 
     for it in ind["items"]:
         t = it["t"]["fa"]
         url = f"{SITE}/indicators/{it['id']}/"
-        title = f"{it['name']} — {KFA.get(it['kind'], '')} اختصاصی Coin_Kurd در TradingView"
+        title = f"{it['name']} — {KFA.get(it['kind'], '')} اختصاصی Coin_Kurd {'روی نمودار زنده' if it['access'] == 'on-site' else 'در TradingView'}"
         desc = t["sum"][:300]
         extra = ""
         if it["id"] == "kurdistani-power-law" and kind_.get("power_law"):
@@ -2095,9 +2095,9 @@ def build_indicators():
             sc = kind_["style_cycle"]
             extra = f'<p>اکنون: فاز {e(sc["phase"])}، Bull-Bear {sc["bull_bear"]}، NUPL {sc["nupl"]}، MVRV {sc["mvrv"]} — {e(sc["date"])}</p>'
         ld = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": it["name"], "applicationCategory": "FinanceApplication",
-              "operatingSystem": "TradingView (Pine Script)", "description": it["t"]["en"]["sum"], "url": it["url"], "image": f"{SITE}/assets/tv-{it['tv']}.webp",
+              "operatingSystem": "Web" if it["access"] == "on-site" else "TradingView (Pine Script)", "description": it["t"]["en"]["sum"], "url": it["url"], "image": f"{SITE}/assets/tv-{it['tv']}.webp",
               "author": {"@type": "Person", "name": "Omid Dabbaghchi Mokri (Coin_Kurd)", "url": "https://www.tradingview.com/u/Coin_Kurd/"},
-              "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"} if it["access"] == "open-source" else None}
+              "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"} if it["access"] in ("open-source", "on-site") else None}
         ld = {k: v for k, v in ld.items() if v is not None}
         doc = (tpl.replace("<title>اندیکاتورهای اختصاصی Coin_Kurd و سیگنال‌های TradingView | entekhab.net</title>", f"<title>{e(seo_title(title))}</title>")
                .replace('<link rel="canonical" href="https://entekhab.net/indicators/">', f'<link rel="canonical" href="{url}"><script type="application/ld+json">{sj(ld)}</script>')

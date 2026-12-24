@@ -331,6 +331,15 @@ The site's strategy (agreed with the owner, 2026-11-07):
     repository's Branches page. Harmless meanwhile (it points at a commit already on main). Do not retry.
 
 ## Log (newest first)
+### 2026-12-24 · Live chart draws his scripts exactly as TradingView does; indicator pages (owner's request in chat)
+- `assets/pro/pine.js`: numeric text sizes are pixels, a cell's text direction follows TradingView's rule, tables stand 10 px
+  from the edge and keep a width or height given in per cent, broken and stepped lines are not joined across gaps, and a
+  plot that the script hides by default starts hidden (its Style box still switches it on).
+- `/market/#ours=<id>&s=<coin>&tf=<timeframe>` opens the live chart with one of his scripts already on it.
+- `/indicators/`: pictures on the 33 detail pages keep their proportions (they were stretched), the page fits a 390 px phone
+  again, and a new access type `on-site` is ready for a script that runs only on the site: its live window is the script's
+  own panel from the server's finished picture (output only, never code).
+- Tests: `ONLY=pine node tests/pro_e2e.js` with `tests/fixtures/pine_scene.json`.
 ### 2026-12-23 · Newroz Torch: Kurdish dress, halparke, tanbur, the sun of 21 rays and Shahmaran (owner's request in chat)
 - The torch bearer is remodelled in kewa u pantol, pshten, jamana, faqyane, dagger and klash. Five roofs hold a party: a
   halparke line of men and women with a kerchief leader, and tanbur and daf players. Sun (always exactly 21 rays) and

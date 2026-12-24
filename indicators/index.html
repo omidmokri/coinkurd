@@ -36,7 +36,7 @@
 .sd.long{background:rgba(34,197,94,.15);color:var(--g)}.sd.short{background:rgba(239,68,68,.15);color:var(--r)}.sd.info{background:#ffffff12;color:var(--mute)}
 .oc{font-family:var(--mono);font-size:.78rem;white-space:nowrap}.oc i{font-style:normal;color:var(--mute);font-size:.68rem;margin-inline-end:2px}
 .det{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px}@media(max-width:960px){.det{grid-template-columns:1fr}}
-.det .big img{width:100%;border-radius:14px;border:1px solid var(--line);display:block;cursor:zoom-in;background:#05070a}
+.det .big img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block;cursor:zoom-in;background:#05070a}
 .det ul{padding-inline-start:20px;margin:8px 0}.det li{margin:6px 0;color:#d8d8d2;font-size:.92rem;line-height:1.9}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:100;display:grid;place-items:center;padding:16px}.modal[hidden]{display:none}
 .mbox{background:var(--p);border:1px solid var(--line);border-radius:16px;max-width:min(1200px,96vw);max-height:94vh;overflow:auto;padding:16px;position:relative;width:100%}
@@ -49,6 +49,7 @@
 .lw .lh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}.lw .lh h3{font-size:1rem;margin:0}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--g);display:inline-block;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:pl 1.8s infinite}.dot.st{background:#6b6f76;animation:none;box-shadow:none}
 @keyframes pl{70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.swb{overflow:auto;direction:ltr;text-align:center;background:#060b16;border:1px solid var(--line);border-radius:12px;padding:12px}.swb .empty,.swb .disc{direction:rtl}html[dir=ltr] .swb .empty,html[dir=ltr] .swb .disc{direction:ltr}.swt{border-collapse:separate;border-spacing:0;margin:0 auto;border-radius:8px;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,Ubuntu,Vazirmatn,sans-serif;font-variant-numeric:tabular-nums}.swt td{border:0;vertical-align:middle}
 .chs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}.chs button{padding:5px 11px;border-radius:99px;border:1px solid var(--line);font-size:.78rem;color:var(--mute);font-family:var(--mono)}.chs button.on{background:var(--o);color:#000;border-color:var(--o)}
 .dec{display:inline-block;padding:4px 14px;border-radius:99px;font-weight:900;font-size:.95rem}.dec.long{background:rgba(34,197,94,.18);color:var(--g)}.dec.short{background:rgba(239,68,68,.18);color:var(--r)}.dec.flat{background:#ffffff14;color:#ddd}
 .lsum{font-size:.76rem;font-family:var(--mono);color:var(--mute);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
@@ -64,7 +65,7 @@
   <section id="libS"><h2><span data-t="libTag"></span><b data-t="libT"></b></h2><p class="lead" data-t="libL"></p>
     <div class="row flt" id="flt" style="margin-bottom:14px"></div><div class="igrid" id="lib"></div></section>
   <section id="sigS"><h2><span data-t="sigTag"></span><b data-t="sigT"></b></h2><p class="lead" data-t="sigL"></p>
-    <div class="row" style="margin-bottom:10px"><select id="sInd"></select><select id="sSide"><option value="">*</option><option value="long">▲</option><option value="short">▼</option></select></div>
+    <div class="row" style="margin-bottom:10px"><select id="sInd" style="max-width:100%"></select><select id="sSide"><option value="">*</option><option value="long">▲</option><option value="short">▼</option></select></div>
     <div id="stats" style="margin-bottom:12px"></div><div class="scroll" id="sigs"></div></section>
   <section id="howS"><h2><span>?</span><b data-t="howT"></b></h2>
     <div class="grid"><div class="card"><h3 data-t="h1T"></h3><p class="lead" style="margin:0" data-t="h1B"></p></div><div class="card"><h3 data-t="h2T"></h3><p class="lead" style="margin:0" data-t="h2B"></p></div></div>
@@ -89,8 +90,8 @@ Object.assign(I.fa,{h1:'اندیکاتورهای اختصاصی <em>Coin_Kurd</e
  plT:'قانون توان بیت‌کوین',scT:'چرخهٔ سبک (Style Cycle)',spT:'مارپیچ بیت‌کوین',spL:'هر دور = ۴ سال (یک چرخهٔ هاوینگ)، فاصله از مرکز = لگاریتم قیمت',
  when:'زمان',ind:'اندیکاتور',sym:'نماد',side:'جهت',what:'رویداد',at:'قیمت',res:'نتیجه',long:'صعودی',short:'نزولی',info:'اطلاع',
  entry:'ورود',exit:'خروج',partial:'خروج بخشی',state:'تغییر وضعیت',none:'هنوز سیگنالی ثبت نشده است.',relayOff:'سیگنال‌های لحظه‌ای استراتژی‌های دعوتی از طریق هشدارهای TradingView نویسنده در حال راه‌اندازی است و به‌محض فعال‌شدن، اینجا و در کانال سیگنال‌ها نمایش داده می‌شود. تا آن زمان سیگنال‌های اندیکاتورهای زنده (محاسبهٔ سرور) نمایش داده می‌شوند.',
- noAlarmYet:'این اندیکاتور هنوز هیچ آلارمی ثبت نکرده است. آلارم‌ها از لحظهٔ اتصال هشدار TradingView این اندیکاتور به کانال رله ثبت می‌شوند.',noAlarmLive:'این اندیکاتور وضعیت زندهٔ خود را می‌فرستد، اما از زمان اتصال هنوز جهتش عوض نشده است. هر بار که جهت یا تصمیمش تغییر کند، همان‌جا یک آلارم اینجا ثبت می‌شود.',fromState:'چرخش وضعیت',fromStateT:'این آلارم از تغییر جهت وضعیت زندهٔ اندیکاتور ثبت شده است، نه از یک سفارش استراتژی.',statN:'تعداد',statW:'درصد مثبت',statA:'میانگین',hz:'افق',back:'← همهٔ اندیکاتورها',how:'چطور کار می‌کند',acc:'دسترسی',accInv:'این اسکریپت دعوتی است؛ برای دسترسی به کانال تلگرام Coin_Kurd پیام دهید.',accOpen:'متن‌باز و رایگان؛ کد آن در TradingView قابل مشاهده است.',
- chart:'چارت تصویر',src:'منبع: گزارش استراتژی (Strategy report) همان چارت انتشار در TradingView، ۱۱ آبان ۱۴۰۵. نتیجهٔ گذشته تضمین آینده نیست.',sigsOf:'سیگنال‌های این اندیکاتور',open:'باز',done:'کامل',mfe:'بیشترین سود',mae:'بیشترین افت',
+ noAlarmYet:'این اندیکاتور هنوز هیچ آلارمی ثبت نکرده است. آلارم‌ها از لحظهٔ اتصال هشدار TradingView این اندیکاتور به کانال رله ثبت می‌شوند.',noAlarmLive:'این اندیکاتور وضعیت زندهٔ خود را می‌فرستد، اما از زمان اتصال هنوز جهتش عوض نشده است. هر بار که جهت یا تصمیمش تغییر کند، همان‌جا یک آلارم اینجا ثبت می‌شود.',fromState:'چرخش وضعیت',fromStateT:'این آلارم از تغییر جهت وضعیت زندهٔ اندیکاتور ثبت شده است، نه از یک سفارش استراتژی.',statN:'تعداد',statW:'درصد مثبت',statA:'میانگین',hz:'افق',back:'← همهٔ اندیکاتورها',how:'چطور کار می‌کند',acc:'دسترسی',accInv:'این اسکریپت دعوتی است؛ برای دسترسی به کانال تلگرام Coin_Kurd پیام دهید.',accOpen:'متن‌باز و رایگان؛ کد آن در TradingView قابل مشاهده است.','on-site':'رایگان روی سایت',accSite:'کد این استراتژی بسته است، ولی خروجی کامل آن برای همه رایگان روی نمودار زندهٔ entekhab.net اجرا می‌شود؛ برای هر ارز و از یک دقیقه تا یک هفته.',liveCh:'📈 نمودار زنده',swCalc:'سرور دارد این بازار را حساب می‌کند؛ چند ثانیه‌ی دیگر خودش می‌آید…',swFail:'سرور اندیکاتورها الان جواب نمی‌دهد؛ کمی بعد دوباره امتحان کنید.',swCan:'آخرین کندل',swNote:'این همان پنلی است که استراتژی روی نمودار می‌کشد، روی کندل‌های ۴ساعته. برای تایم‌فریم و ارز دیگر، نمودار زنده را باز کنید.',
+ chart:'چارت تصویر',src:'منبع: گزارش استراتژی (Strategy report) همان چارت انتشار در TradingView، ۱۱ آبان ۱۴۰۵. نتیجهٔ گذشته تضمین آینده نیست.',srcSite:'منبع: گزارش استراتژی (Strategy report) خود TradingView روی همین نمودار، ۳ دی ۱۴۰۵. نتیجهٔ گذشته تضمین آینده نیست.',sigsOf:'سیگنال‌های این اندیکاتور',open:'باز',done:'کامل',mfe:'بیشترین سود',mae:'بیشترین افت',
  zone_buy_zone:'منطقهٔ خرید عمیق',zone_below_lower:'زیر باند پایین',zone_lower_fair:'زیر ارزش منصفانه',zone_fair_upper:'بالای ارزش منصفانه',zone_above_upper:'بالای باند بالا (کشیده)',
  ph_0:'خرسی شدید',ph_1:'خرسی',ph_2:'گاوی اولیه',ph_3:'گاوی',ph_4:'گاوی داغ',chk:'راستی‌آزمایی',chkPL:'ارزش منصفانهٔ ۱۹ ژوئیه ۲۰۲۶ در این موتور: {v} دلار — روی چارت انتشار TradingView: ۶۰٬۲۱۴ دلار.',
  mini:'نمودار سیگنال روی کندل‌های واقعی Binance',more:'نمایش بیشتر',fut:'پیش‌بینی مدل',tch:'کف لمس سالانه'});
@@ -108,8 +109,8 @@ Object.assign(I.ckb,{h1:'ئیندیکاتۆرە تایبەتەکانی <em>Coin_
  plT:'یاسای توانی بیتکۆین',scT:'خولی ستایل (Style Cycle)',spT:'پێچی بیتکۆین',spL:'هەر خولێک = ٤ ساڵ (یەک خولی هاڵڤینگ)، دووری لە ناوەند = لۆگاریتمی نرخ',
  when:'کات',ind:'ئیندیکاتۆر',sym:'هێما',side:'ئاراستە',what:'ڕووداو',at:'نرخ',res:'ئەنجام',long:'بەرزبوونەوە',short:'دابەزین',info:'زانیاری',
  entry:'چوونەژوورەوە',exit:'دەرچوون',partial:'دەرچوونی بەشی',state:'گۆڕانی دۆخ',none:'هێشتا هیچ سیگناڵێک تۆمار نەکراوە.',relayOff:'سیگناڵە زیندووەکانی ستراتیژییە بانگهێشتییەکان لە ڕێگەی ئاگادارکردنەوەکانی TradingViewی نووسەرەوە ئامادە دەکرێن و هەر کە چالاک بوون لێرە دەردەکەون. تا ئەو کاتە سیگناڵی ئیندیکاتۆرە زیندووەکان (ژمێریاریی سێرڤەر) نیشان دەدرێن.',
- noAlarmYet:'ئەم ئیندیکاتۆرە تا ئێستا هیچ ئاگادارکردنەوەیەکی تۆمار نەکردووە. لە کاتی بەستنەوەی ئاگادارکردنەوەی TradingViewیەوە تۆمار دەکرێن.',noAlarmLive:'ئەم ئیندیکاتۆرە دۆخی زیندووی دەنێرێت، بەڵام لە کاتی بەستنەوەوە ئاراستەکەی نەگۆڕاوە. هەر جارێک ئاراستە یان بڕیارەکەی بگۆڕێت، ئاگادارکردنەوەیەک لێرە تۆمار دەبێت.',fromState:'گۆڕانی دۆخ',fromStateT:'ئەم ئاگادارکردنەوەیە لە گۆڕانی ئاراستەی دۆخی زیندووەوە تۆمار کراوە، نەک لە فەرمانی ستراتیژی.',statN:'ژمارە',statW:'ڕێژەی ئەرێنی',statA:'تێکڕا',hz:'ئاسۆ',back:'← هەموو ئیندیکاتۆرەکان',how:'چۆن کار دەکات',acc:'دەستگەیشتن',accInv:'ئەم سکریپتە بانگهێشتییە؛ بۆ دەستگەیشتن پەیام بنێرە بۆ کەناڵی تێلێگرامی Coin_Kurd.',accOpen:'سەرچاوە-کراوە و بەخۆڕایی؛ کۆدەکەی لە TradingView دەبینرێت.',
- chart:'چارتی وێنە',src:'سەرچاوە: ڕاپۆرتی ستراتیژی (Strategy report)ی هەمان چارتی بڵاوکردنەوە لە TradingView، ٢ی تشرینی دووەمی ٢٠٢٦. ئەنجامی ڕابردوو گەرەنتی داهاتوو نییە.',sigsOf:'سیگناڵەکانی ئەم ئیندیکاتۆرە',open:'کراوە',done:'تەواو',mfe:'زۆرترین قازانج',mae:'زۆرترین دابەزین',
+ noAlarmYet:'ئەم ئیندیکاتۆرە تا ئێستا هیچ ئاگادارکردنەوەیەکی تۆمار نەکردووە. لە کاتی بەستنەوەی ئاگادارکردنەوەی TradingViewیەوە تۆمار دەکرێن.',noAlarmLive:'ئەم ئیندیکاتۆرە دۆخی زیندووی دەنێرێت، بەڵام لە کاتی بەستنەوەوە ئاراستەکەی نەگۆڕاوە. هەر جارێک ئاراستە یان بڕیارەکەی بگۆڕێت، ئاگادارکردنەوەیەک لێرە تۆمار دەبێت.',fromState:'گۆڕانی دۆخ',fromStateT:'ئەم ئاگادارکردنەوەیە لە گۆڕانی ئاراستەی دۆخی زیندووەوە تۆمار کراوە، نەک لە فەرمانی ستراتیژی.',statN:'ژمارە',statW:'ڕێژەی ئەرێنی',statA:'تێکڕا',hz:'ئاسۆ',back:'← هەموو ئیندیکاتۆرەکان',how:'چۆن کار دەکات',acc:'دەستگەیشتن',accInv:'ئەم سکریپتە بانگهێشتییە؛ بۆ دەستگەیشتن پەیام بنێرە بۆ کەناڵی تێلێگرامی Coin_Kurd.',accOpen:'سەرچاوە-کراوە و بەخۆڕایی؛ کۆدەکەی لە TradingView دەبینرێت.','on-site':'بەخۆڕایی لەسەر ماڵپەڕ',accSite:'کۆدی ئەم ستراتیژییە داخراوە، بەڵام دەرچووی تەواوی بۆ هەمووان بەخۆڕایی لەسەر چارتی زیندووی entekhab.net کار دەکات؛ بۆ هەر دراوێک و لە یەک خولەکەوە تا یەک هەفتە.',liveCh:'📈 چارتی زیندوو',swCalc:'سێرڤەر خەریکی ژماردنی ئەم بازاڕەیە؛ دوای چەند چرکەیەک خۆی دێت…',swFail:'سێرڤەری ئیندیکاتۆرەکان ئێستا وەڵام ناداتەوە؛ کەمێکی تر دووبارە تاقی بکەرەوە.',swCan:'دوایین مۆم',swNote:'ئەمە هەمان ئەو پانێڵەیە کە ستراتیژییەکە لەسەر چارت دەیکێشێت، لەسەر مۆمی ٤ کاتژمێری. بۆ تایمفرەیم و دراوی تر، چارتی زیندوو بکەرەوە.',
+ chart:'چارتی وێنە',src:'سەرچاوە: ڕاپۆرتی ستراتیژی (Strategy report)ی هەمان چارتی بڵاوکردنەوە لە TradingView، ٢ی تشرینی دووەمی ٢٠٢٦. ئەنجامی ڕابردوو گەرەنتی داهاتوو نییە.',srcSite:'سەرچاوە: ڕاپۆرتی ستراتیژی (Strategy report)ی خودی TradingView لەسەر هەمان چارت، ٢٤ی کانوونی یەکەمی ٢٠٢٦. ئەنجامی ڕابردوو گەرەنتی داهاتوو نییە.',sigsOf:'سیگناڵەکانی ئەم ئیندیکاتۆرە',open:'کراوە',done:'تەواو',mfe:'زۆرترین قازانج',mae:'زۆرترین دابەزین',
  zone_buy_zone:'ناوچەی کڕینی قووڵ',zone_below_lower:'ژێر باندی خوارەوە',zone_lower_fair:'ژێر بەهای دادپەروەرانە',zone_fair_upper:'سەروو بەهای دادپەروەرانە',zone_above_upper:'سەروو باندی سەرەوە (کێشراو)',
  ph_0:'ورچی توند',ph_1:'ورچ',ph_2:'گای سەرەتایی',ph_3:'گا',ph_4:'گای گەرم',chk:'پشتڕاستکردنەوە',chkPL:'بەهای دادپەروەرانەی ١٩ی تەممووزی ٢٠٢٦ لەم بزوێنەرەدا: {v} دۆلار — لەسەر چارتی بڵاوکراوەی TradingView: ٦٠٬٢١٤ دۆلار.',
  mini:'چارتی سیگناڵ لەسەر مۆمی ڕاستەقینەی Binance',more:'زیاتر',fut:'پێشبینیی مۆدێل',tch:'بنی بەرکەوتنی ساڵانە'});
@@ -127,8 +128,8 @@ Object.assign(I.en,{h1:'Coin_Kurd’s <em>exclusive</em> indicators',lead:'Every
  plT:'Bitcoin Power Law',scT:'Style Cycle',spT:'Bitcoin Spiral',spL:'one turn = 4 years (a halving cycle), distance from centre = log of price',
  when:'Time',ind:'Indicator',sym:'Symbol',side:'Side',what:'Event',at:'Price',res:'Outcome',long:'Long',short:'Short',info:'Info',
  entry:'Entry',exit:'Exit',partial:'Partial exit',state:'State change',none:'No signal recorded yet.',relayOff:'Live signals of the invite-only strategies come from the author’s TradingView alerts and are being connected; as soon as the relay is on they appear here and in the signals channel. Until then the live (server-computed) indicators’ signals are shown.',
- noAlarmYet:'This indicator has raised no alarm yet. Alarms are recorded from the moment its TradingView alert is wired to the relay channel.',noAlarmLive:'This indicator does send its live state, but its direction has not changed since it was connected. Every time the direction or decision flips, that flip is recorded here as an alarm.',fromState:'state flip',fromStateT:'Raised by a change of the indicator\u2019s live direction, not by a strategy order.',statN:'Count',statW:'% positive',statA:'Average',hz:'Horizon',back:'← all indicators',how:'How it works',acc:'Access',accInv:'Invite-only script; message the Coin_Kurd Telegram channel for access.',accOpen:'Open-source and free; the code is visible on TradingView.',
- chart:'Image chart',src:'Source: the TradingView “Strategy report” of the same publication chart, 2 Nov 2026. Past results do not guarantee the future.',sigsOf:'Signals of this indicator',open:'open',done:'done',mfe:'max favourable',mae:'max adverse',
+ noAlarmYet:'This indicator has raised no alarm yet. Alarms are recorded from the moment its TradingView alert is wired to the relay channel.',noAlarmLive:'This indicator does send its live state, but its direction has not changed since it was connected. Every time the direction or decision flips, that flip is recorded here as an alarm.',fromState:'state flip',fromStateT:'Raised by a change of the indicator\u2019s live direction, not by a strategy order.',statN:'Count',statW:'% positive',statA:'Average',hz:'Horizon',back:'← all indicators',how:'How it works',acc:'Access',accInv:'Invite-only script; message the Coin_Kurd Telegram channel for access.',accOpen:'Open-source and free; the code is visible on TradingView.','on-site':'Free on the site',accSite:'The code is closed, but its full output runs free for everyone on entekhab.net’s live chart: any coin, from one minute to one week.',liveCh:'📈 Live chart',swCalc:'The server is working this market out; it will appear by itself in a few seconds…',swFail:'The indicators’ server is not answering right now; please try again a little later.',swCan:'Last candle',swNote:'This is the panel the strategy draws on the chart, on 4-hour candles. For another coin or timeframe, open the live chart.',
+ chart:'Image chart',src:'Source: the TradingView “Strategy report” of the same publication chart, 2 Nov 2026. Past results do not guarantee the future.',srcSite:'Source: TradingView’s own “Strategy report” on this chart, 24 Dec 2026. Past results do not guarantee the future.',sigsOf:'Signals of this indicator',open:'open',done:'done',mfe:'max favourable',mae:'max adverse',
  zone_buy_zone:'Deep-value buy zone',zone_below_lower:'Below lower band',zone_lower_fair:'Below fair value',zone_fair_upper:'Above fair value',zone_above_upper:'Above upper band (stretched)',
  ph_0:'Extreme Bear',ph_1:'Bear',ph_2:'Early Bull',ph_3:'Bull',ph_4:'Overheated Bull',chk:'Verification',chkPL:'Fair value on 19 Jul 2026 in this engine: ${v} — on the TradingView publication chart: $60,214.',
  mini:'Signal chart on real Binance candles',more:'Show more',fut:'Model projection',tch:'Yearly touch floor'});
@@ -227,16 +228,18 @@ function paintLive(root = document) { const pl = KIND && KIND.power_law, sc = KI
   const c = root.querySelector('#cSP'); if (c && sp) drawSpiral(c, sp, big ? 520 : 330); }
 
 /* ---------- library ---------- */
+/* the script's TradingView page, or the site's live chart with it on for one that runs only here (access: on-site) */
+const goBtn = (it, c) => it.access === 'on-site' ? `<a class="btn${c}" href="/market/#ours=${esc(it.id)}">${T('liveCh')}</a>` : `<a class="btn${c}" href="${esc(su(it.url))}" target="_blank" rel="noopener">${T('tv')}</a>`;
 function card(it) {
   const t = tl(it), st = (SIG && SIG.stats && SIG.stats[it.id]) || {};
   const thin = it.img.w / it.img.h > 2.2 || it.img.h > it.img.w;
   return `<div class="ic"><a class="im" data-zoom="${it.id}"><img src="${img(it)}" alt="${esc(it.name)}" loading="lazy" ${thin ? 'class="ct"' : ''}></a><div class="bd">
-   <div><span class="bdg s">${T(it.kind)}</span><span class="bdg ${it.access === 'open-source' ? 'o' : ''}">${T(it.access)}</span>${it.engine === 'server' ? `<span class="bdg l">● ${T('live')}</span>` : ''}</div>
+   <div><span class="bdg s">${T(it.kind)}</span><span class="bdg ${it.access === 'open-source' || it.access === 'on-site' ? 'o' : ''}">${T(it.access)}</span>${it.engine === 'server' ? `<span class="bdg l">● ${T('live')}</span>` : ''}</div>
    <h3>${esc(it.name)}</h3><p>${esc(t.sum)}</p>
    ${it.bt ? `<div class="bt"><span>${T('pnl')} <b class="pos">${it.bt.pnl}</b></span><span>${T('win')} <b>${it.bt.win}</b></span><span>PF <b>${it.bt.pf}</b></span><span>DD <b class="neg">${it.bt.dd}</b></span></div>` : ''}
    ${st.n ? `<div class="bt"><span>📡 ${st.n} · ${T('n30')} ${st.n30}</span>${st.win != null ? `<span>${T('statW')} ${st.h}: <b>${st.win}%</b></span>` : ''}</div>` : ''}
    ${liveSum(it)}
-   <div class="act"><button class="btn p" data-live="${it.id}">${T('lv')}</button><a class="btn" href="/indicators/${it.id}/">${T('det')}</a><a class="btn" href="${esc(su(it.url))}" target="_blank" rel="noopener">${T('tv')}</a></div></div></div>`;
+   <div class="act"><button class="btn p" data-live="${it.id}">${T('lv')}</button><a class="btn" href="/indicators/${it.id}/">${T('det')}</a>${goBtn(it, '')}</div></div></div>`;
 }
 function renderLib() {
   const g = IND.groups; $('#flt').innerHTML = `<button data-g="" class="${grp ? '' : 'on'}">${T('all')} · ${IND.items.length}</button>` + Object.keys(g).map(k => `<button data-g="${k}" class="${grp === k ? 'on' : ''}">${esc(g[k][lang] || g[k].en)} · ${IND.items.filter(i => i.group === k).length}</button>`).join('');
@@ -311,10 +314,52 @@ function liveSum(it) {
   const d = dirOf(s.f || {});
   return `<div class="lsum"><span class="dot ${stale(s) ? 'st' : ''}"></span>${esc(symOf(s))} · ${esc(s.tf)}${d ? ` · <span class="sd ${d === 'flat' ? 'info' : d}">${T('d_' + d)}</span>` : ''}${s.f && s.f.score != null ? ` · ${fm(s.f.score, 1)}` : ''} · ${ago(s.t)}</div>`;
 }
+/* a strategy that runs on Omid's own server (access: on-site): its live window is the panel the script itself draws, read from the
+   finished picture the server publishes (output only, never code), for ten coins and gold on 4-hour candles (Omid Dabbaghchi Mokri) */
+const SW_API = 'https://77-216-236-152.sslip.io/v1/', SW_SYM = ['BTC', 'ETH', 'SOL', 'BNB', 'XRP', 'DOGE', 'ADA', 'LINK', 'AVAX', 'LTC', 'FX_XAUUSD'], SW_HEX = /^#[0-9a-f]{8}$/i;
+/* right to left only when no left-to-right letter, mark or emoji stands before the first Arabic letter, as TradingView's tables */
+const SW_RTL = /^[^A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02B8\u0300-\u0590\u0900-\u1FFF\u200E\u2C00-\uD801\uD804-\uD839\uD83C-\uDBFF\uF900-\uFB1C\uFE00-\uFE6F\uFEFD-\uFFFF]*[\u0591-\u06EF\u06FA-\u08FF\u200F\uD802-\uD803\uD83A-\uD83B\uFB1D-\uFDFF\uFE70-\uFEFC]/;
+function swTable(t) {
+  const el = document.createElement('table'), by = {}, cover = {}, rows = {}, cols = {}; el.dir = 'ltr'; el.setAttribute('translate', 'no'); el.className = 'swt';
+  const cells = t.cells.filter(c => c.tx || !(c.w > 0)); let nr = 0, nc = 0;
+  cells.forEach(c => { by[c.r + ',' + c.c] = c; rows[c.r] = cols[c.c] = 1; const R = c.mr != null ? c.mr : c.r, C = c.mc != null ? c.mc : c.c; nr = Math.max(nr, R + 1); nc = Math.max(nc, C + 1); for (let r = c.r; r <= R; r++) for (let k = c.c; k <= C; k++) if (r !== c.r || k !== c.c) cover[r + ',' + k] = 1; });
+  for (let r = 0; r < nr; r++) {
+    if (!rows[r]) continue; const tr = el.insertRow();
+    for (let k = 0; k < nc; k++) {
+      if (!cols[k] || cover[r + ',' + k]) continue; const c = by[r + ',' + k], td = tr.insertCell(); if (!c) continue;
+      const n = +c.ts > 0 ? +c.ts : 13, p = Math.max(2, Math.round(n / 3)); td.textContent = c.tx || '\u200b'; td.dir = SW_RTL.test(c.tx || '') ? 'rtl' : 'ltr'; if (c.tt) td.title = c.tt;
+      if (c.mc != null && c.mc > k) td.colSpan = c.mc - k + 1; if (c.mr != null && c.mr > r) td.rowSpan = c.mr - r + 1;
+      td.style.cssText = `background:${SW_HEX.test(c.bg || '') ? c.bg : 'transparent'};color:${SW_HEX.test(c.tc || '') ? c.tc : '#e9eef8'};font-size:${n}px;line-height:${n * 1.25}px;padding:${p - n / 8}px ${p}px;font-weight:${/bold/.test(c.fm || '') ? 700 : 400};text-align:${/left/.test(c.ha || '') ? 'left' : /right/.test(c.ha || '') ? 'right' : 'center'};white-space:pre`;
+    }
+  }
+  return el;
+}
+const SWC = {};                                            /* the last picture of each market, shown at once when the window is drawn again */
+function siteWin(it, box) {
+  const s = SW_SYM[LW.k] || SW_SYM[0], ck = it.id + '|' + s, nmS = x => x === 'FX_XAUUSD' ? 'XAU' : x, my = LW;
+  box.innerHTML = `<div class="lw"><div class="lh"><span class="dot"></span><h3>${T('lvT')} · ${esc(it.name)}</h3><span class="bdg">${T('lvSrcEng')}</span></div>
+   <div class="chs">${SW_SYM.map((x, i) => `<button data-lk="${i}" class="${x === s ? 'on' : ''}">${nmS(x)} · 4h</button>`).join('')}</div>
+   <div class="swb"><div class="empty">${T('swCalc')}</div></div><p class="disc" style="margin:8px 0">${T('swNote')}</p>
+   <div class="row"><a class="btn p" href="/market/#ours=${esc(it.id)}&s=${s}&tf=4h">${T('liveCh')} · ${nmS(s)} 4h</a></div><p class="lock">${T('lvLock')}</p></div>`;
+  const put = html => { const b = box.querySelector('.swb'); if (b) b.innerHTML = html; }; let fails = 0;
+  const show = (t, a) => { const b = box.querySelector('.swb'); if (!b) return; b.innerHTML = ''; b.appendChild(swTable(t)); if (a > 0) { const q = document.createElement('p'); q.className = 'disc'; q.style.margin = '6px 0 0'; q.textContent = `${T('swCan')}: ${dt(new Date(a * 1000).toISOString())}`; b.appendChild(q); } };
+  if (SWC[ck]) show(...SWC[ck]);
+  const go = async () => {
+    if (LW !== my || !document.body.contains(box)) return;
+    try {
+      const r = await fetch(`${SW_API}scene/${encodeURIComponent(it.id)}?s=${s}&tf=4h`); if (LW !== my) return;
+      if (r.status === 404) { if (!SWC[ck]) put(`<div class="empty">${T('swCalc')}</div>`); return; }
+      if (!r.ok) throw 0; const d = await r.json(), t = (d.T || []).filter(x => x && Array.isArray(x.cells) && x.cells.length).sort((a, b) => b.cells.length - a.cells.length)[0]; if (LW !== my) return;
+      if (!t) throw 0; SWC[ck] = [t, d.a]; show(t, d.a); fails = 0;
+    } catch (e) { if (LW === my && ++fails >= 2 && !box.querySelector('.swt')) put(`<div class="empty">${T('swFail')}</div>`); }
+  };
+  go(); LW.tm.push(setInterval(go, 15000));
+}
 function liveWin(id, box) {
   LW.tm.forEach(clearInterval); LW = { id, k: LW.id === id ? LW.k : 0, box, tm: [] };
   const it = IND.items.find(x => x.id === id); if (!it || !box) return;
   if (it.engine === 'server') { box.innerHTML = `<div class="lw"><div class="lh"><span class="dot"></span><h3>${T('lvT')} · ${esc(it.name)}</h3></div><p class="disc" style="margin:0 0 8px">${T('lvSrv')}</p>${liveCards(it.id)}</div>`; paintLive(box); return; }
+  if (it.access === 'on-site') { siteWin(it, box); return; }
   const L = lvItem(id), st = (L && L.states) || [];
   if (!st.length) { box.innerHTML = `<div class="lw"><div class="lh"><span class="dot st"></span><h3>${T('lvT')} · ${esc(it.name)}</h3></div><div class="empty">📡 ${T('lvNone')}</div>${lastSig(L)}<p class="lock">${T('lvLock')}</p></div>`; return; }
   if (LW.k >= st.length) LW.k = 0;
@@ -354,14 +399,14 @@ async function lvReload() { const n = await j('/data/live.json' + V()); if (n) {
 function renderDetail() {
   const it = IND.items.find(x => x.id === IND_ID), D = $('#detail'); if (!it) { D.hidden = true; return; }
   const t = tl(it); D.hidden = false;
-  $('.hero h1').innerHTML = esc(it.name); $('.hero p').innerHTML = `${esc((IND.groups[it.group] || {})[lang] || '')} — ${T(it.kind)} · ${T(it.access)} · Coin_Kurd / TradingView`; $('#pulse').hidden = true;
+  $('.hero h1').innerHTML = esc(it.name); $('.hero p').innerHTML = `${esc((IND.groups[it.group] || {})[lang] || '')} — ${T(it.kind)} · ${T(it.access)} · Coin_Kurd${it.access === 'on-site' ? '' : ' / TradingView'}`; $('#pulse').hidden = true;
   D.innerHTML = `<p><a class="btn" href="/indicators/">${T('back')}</a></p>
-   <div style="margin:12px 0"><span class="bdg s">${T(it.kind)}</span><span class="bdg ${it.access === 'open-source' ? 'o' : ''}">${T(it.access)}</span>${it.engine === 'server' ? `<span class="bdg l">● ${T('live')}</span>` : ''}<span class="bdg">${T('chart')}: ${esc(it.chart)}</span></div>
+   <div style="margin:12px 0"><span class="bdg s">${T(it.kind)}</span><span class="bdg ${it.access === 'open-source' || it.access === 'on-site' ? 'o' : ''}">${T(it.access)}</span>${it.engine === 'server' ? `<span class="bdg l">● ${T('live')}</span>` : ''}<span class="bdg">${T('chart')}: ${esc(it.chart)}</span></div>
    <div class="det"><div class="big"><img src="${img(it, true)}" alt="${esc(it.name)} — TradingView chart by Coin_Kurd" data-zoom="${it.id}" width="${it.img.w}" height="${it.img.h}"></div>
    <div><p style="font-size:1rem;line-height:2">${esc(t.sum)}</p><h3 style="margin-top:14px">${T('how')}</h3><ul>${t.how.map(h => `<li>${esc(h)}</li>`).join('')}</ul>
-   ${it.bt ? `<div class="card" style="margin-top:12px"><h3>${T('bt')} · <span class="num" style="font-size:.85rem">${esc(it.chart)}</span></h3><div class="kv"><div><small>${T('pnl')}</small><b class="pos">${it.bt.pnl}</b></div><div><small>${T('dd')}</small><b class="neg">${it.bt.dd}</b></div><div><small>${T('win')}</small><b>${it.bt.win}</b><small>${it.bt.trades}</small></div><div><small>${T('pf')}</small><b>${it.bt.pf}</b></div></div><p class="disc">${T('src')}</p></div>` : ''}
-   <p class="disc" style="margin-top:10px"><b>${T('acc')}:</b> ${it.access === 'open-source' ? T('accOpen') : T('accInv')}</p>
-   <div class="row" style="margin-top:10px"><a class="btn p" href="${esc(su(it.url))}" target="_blank" rel="noopener">${T('tv')}</a><a class="btn" href="https://t.me/Coin_Kurd" target="_blank" rel="noopener">Telegram</a><button class="btn" id="shr">↗ share</button></div></div></div>
+   ${it.bt ? `<div class="card" style="margin-top:12px"><h3>${T('bt')} · <span class="num" style="font-size:.85rem">${esc(it.chart)}</span></h3><div class="kv"><div><small>${T('pnl')}</small><b class="pos">${it.bt.pnl}</b></div><div><small>${T('dd')}</small><b class="neg">${it.bt.dd}</b></div><div><small>${T('win')}</small><b>${it.bt.win}</b><small>${it.bt.trades}</small></div><div><small>${T('pf')}</small><b>${it.bt.pf}</b></div></div><p class="disc">${T(it.access === 'on-site' ? 'srcSite' : 'src')}</p></div>` : ''}
+   <p class="disc" style="margin-top:10px"><b>${T('acc')}:</b> ${it.access === 'open-source' ? T('accOpen') : it.access === 'on-site' ? T('accSite') : T('accInv')}</p>
+   <div class="row" style="margin-top:10px">${goBtn(it, ' p')}<a class="btn" href="https://t.me/Coin_Kurd" target="_blank" rel="noopener">Telegram</a><button class="btn" id="shr">↗ share</button></div></div></div>
    <div style="margin-top:16px" id="lvD"></div>`;
   liveWin(it.id, $('#lvD'));
   const b = $('#shr'); if (b) b.onclick = () => share(`${it.name} — ${t.sum.slice(0, 120)}…`, location.href);
@@ -376,7 +421,7 @@ function render() {
   renderLib(); renderSigs(); paintLive();
 }
 document.addEventListener('click', e => {
-  const z = e.target.closest('[data-zoom]'); if (z && IND) { e.preventDefault(); const it = IND.items.find(x => x.id === z.dataset.zoom); $('#mbody').innerHTML = `<h3 style="margin-bottom:8px">${esc(it.name)}</h3><img src="${img(it, true)}" alt="${esc(it.name)}"><p class="disc">${esc(it.chart)} · © Coin_Kurd / TradingView</p>`; $('#mod').hidden = false; return; }
+  const z = e.target.closest('[data-zoom]'); if (z && IND) { e.preventDefault(); const it = IND.items.find(x => x.id === z.dataset.zoom); $('#mbody').innerHTML = `<h3 style="margin-bottom:8px">${esc(it.name)}</h3><img src="${img(it, true)}" alt="${esc(it.name)}"><p class="disc">${esc(it.chart)} · © Coin_Kurd${it.access === 'on-site' ? ' · entekhab.net' : ' / TradingView'}</p>`; $('#mod').hidden = false; return; }
   const lv = e.target.closest('[data-live]'); if (lv && IND) { e.preventDefault(); $('#mbody').innerHTML = '<div id="lvM"></div>'; $('#mod').hidden = false; LW.id = null; liveWin(lv.dataset.live, $('#lvM')); return; }
   const lk = e.target.closest('[data-lk]'); if (lk && LW.id) { LW.k = +lk.dataset.lk; liveWin(LW.id, LW.box); return; }
   const g = e.target.closest('#flt button'); if (g) { grp = g.dataset.g; renderLib(); return; }
