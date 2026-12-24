@@ -20,7 +20,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VER = "61"  # bump to bust caches of chrome.css / chrome.js
+VER = "62"  # bump to bust caches of chrome.css / chrome.js
 LANGS = ("fa", "ckb", "en")
 # Arabic is a layer over the English page (assets/ar.js, scripts/i18n_ar.py). Its «ع» switch shows once the owner
 # turns it on (the file data/ar_on), after the dictionaries are filled and checked.
@@ -45,6 +45,7 @@ _P = {
     "archive": '<rect x="3" y="4" width="18" height="5" rx="1.2"/><path d="M5 9v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/>',
     "tag": '<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9Z"/><circle cx="7.5" cy="7.5" r="1.4"/>',
     "rss": '<circle cx="5.5" cy="18.5" r="1.4"/><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/>',
+    "board": '<path d="M3 4.500h18v12H3z"/><path d="M12 16.500V21M8.500 21h7"/><path d="M7 12.500c2-5 4 1 5.500-2S16 8 17 9.500"/>',
     "calc": '<rect x="5" y="3" width="14" height="18" rx="2.2"/><path d="M8 7h8"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/>',
     "shield": '<path d="M12 3 4.5 6v6c0 4.9 3.2 8.2 7.5 9 4.3-.8 7.5-4.1 7.5-9V6Z"/><path d="m9 12 2.2 2.2L15.5 10"/>',
     "user": '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
@@ -282,7 +283,9 @@ NAV = [
         ("/floor/", "chat", L("فضای مشترک تریدرها", "فەزای هاوبەشی بازرگانان", "Traders' shared space"),
          L("پلی‌بوک، پلن و اتاق زنده با همان نام «فضای من»؛ همه چیز به R و بدون مبلغ", "پلەیبووک، پلان و ژووری زیندوو بە هەمان ناوی «بۆشاییی من»؛ هەموو شتێک بە R و بێ بڕی پارە", "Playbooks, plans and live rooms under your My space name; all in R, no amounts")),
         ("/notes/", "file", L("یادداشت‌های من", "تێبینییەکانم", "My notes"),
-         L("دفترچه و تختهٔ طراحی که در همهٔ صفحه‌ها همراهت است", "دەفتەر و تەختەی وێنەکێشان کە لە هەموو پەڕەکان لەگەڵتە", "The note pad and whiteboard that follow you on every page")),
+         L("دفترچه‌ای که در همهٔ صفحه‌ها همراهت است", "دەفتەرێک کە لە هەموو پەڕەکان لەگەڵتە", "The note pad that follows you on every page")),
+        ("/board/", "board", L("تختهٔ طراحی کلاس", "تەختەی وێنەکێشانی وانە", "Class drawing board"),
+         L("تختهٔ بی‌نهایت برای تدریس: قلم، چارت واقعی، فیبوناچی، صفحه‌بندی و ارائه", "تەختەی بێسنوور بۆ وانەوتنەوە: پێنووس، چارتی ڕاستەقینە، فیبۆناچی، پەڕەبەندی و پێشکەشکردن", "An endless board for teaching: pen, real charts, Fibonacci, pages and presenting")),
         ("/me/", "user", L("فضای من", "بۆشاییی من", "My space"),
          L("واچ‌لیست، هشدارها و معاملهٔ آزمایشی", "لیستی چاودێری، ئاگادارکەرەوە و مامەڵەی تاقیکاری", "Watchlist, alerts and paper trading")),
     ]},

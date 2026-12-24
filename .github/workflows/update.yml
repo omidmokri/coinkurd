@@ -531,7 +531,7 @@ jobs:
         continue-on-error: true
         run: |
           # each builder on its own: one that stops does not take the others' pages off the site
-          for b in build_quant build_strategy_lab build_studio build_dca build_journal build_notes \
+          for b in build_quant build_strategy_lab build_studio build_dca build_journal build_notes build_board \
                    build_floor build_games build_trader build_satoshi build_derivatives build_leaderboard; do
             python "scripts/$b.py" || echo "::warning::scripts/$b.py stopped, its pages were not built"
           done

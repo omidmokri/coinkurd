@@ -347,13 +347,14 @@
     if (!b && mine >= PER) { say(t('bper')); return; } if (!b && all.length >= BOARDS) { say(t('bmax')); return; }
     boardJs(function () {
       var bid = b ? b.id : uid('b'), made = b ? b.c : Date.now(), E = ED;
-      w.EKBOARD.open({ shapes: b ? b.s : [], lang: L(), rtl: PAD.rtl(), host: host(), fs: !!d.querySelector('#pro.pm-fs'), save: function (s) {
+      var nt = E.x ? E.x.split('\n')[0].slice(0, 60) : '';
+      w.EKBOARD.open({ id: bid, name: b ? '' : nt, n: E.id || undefined, u: b ? b.u : 0, shapes: b ? b.s : [], lang: L(), rtl: PAD.rtl(), host: host(), fs: !!d.querySelector('#pro.pm-fs'), save: function (s, u) {
         if (!s.length) { S.del([bid]); changed(); return 'ok'; }
-        if (!E.id) { E.dirty = 1; if (!save(1)) return err; } var r = S.put({ id: bid, k: 'b', n: E.id, c: made, u: Date.now(), s: s }); changed(); return r;
-      }, done: function () { paintBoards(); paintList(); tools(); var x = B && B.querySelector('[data-a="board"]'); if (x) x.focus(); } });
+        if (!E.id) { E.dirty = 1; if (!save(1)) return err; } var r = S.put({ id: bid, k: 'b', n: E.id, c: made, u: u || Date.now(), s: s }); changed(); return { a: r, n: E.id };
+      }, done: function () { paintBoards(); paintList(); tools(); var x = B && B.querySelector('[data-a="board"]'); if (x) x.focus(); } }).catch(function () { say(t('bdown')); });
     }, function () { say(t('bdown')); });
   }
-  function dropBoard(id) { var b = S.boards().filter(function (x) { return x.id === id; })[0]; if (!b) return; S.del([id]); paintBoards(); changed(); say(t('bgone'), t('undo'), function () { S.put(b); paintBoards(); changed(); }); }
+  function dropBoard(id) { var b = S.boards().filter(function (x) { return x.id === id; })[0]; if (!b) return; S.del([id]); if (w.EKBOARD) w.EKBOARD.drop(id); paintBoards(); changed(); say(t('bgone'), t('undo'), function () { S.put(b); if (w.EKBOARD) w.EKBOARD.back(id); paintBoards(); changed(); }); }
 
   /* ---- buttons */
   function click(ev) {

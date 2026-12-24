@@ -281,6 +281,14 @@ The site's strategy (agreed with the owner, 2026-11-07):
   `assets/pro/levels-core.js`, `levels.js`. Calendar day types = `calendar/days.js`, `scripts/build_daytypes.py`, `data/day_types.json`.
   Keys `ek_jx_*`, `ek_pad*`; pictures stay in IndexedDB. Tests: `tests/test_journal*`, `test_strategy_*`, `test_levels*`, `test_pad.mjs`,
   `test_calendar_page.mjs`, `test_daytypes.py` (the .mjs ones take a folder with jsdom as argument).
+- **The drawing board** `/board/` (owner, 2026-12-24: for his classes, "stronger than Microsoft's") = `scripts/build_board.py` (VER, the same number as `BV` in
+  `assets/pad/board.js`) + `assets/board/`: `core.js` (arithmetic; every element from a file, a paste or an old version is read back field by field), `draw.js`
+  (its look), `app.js` (`EKB.open`: tools, pages, presenting, saving), `store.js` (IndexedDB `ek_board`: boards, pictures, own templates, earlier versions, a
+  bin of 30 days), `market.js` (real candles from `/data/ohlc` and `/data/fxo`, the newest from Binance's or OKX's public data), `templates.js` (16 lesson pages), `pdf.js`
+  (own PDF writer; reading uses Mozilla's pdf.js in `assets/vendor/pdfjs/`), `words.js` (fa, ckb, en), `page.js` (the list on /board/). One board on the
+  whole site: the note pad's button opens the same one through `assets/pad/board.js` and keeps a light copy (28 KB) in the note for the account's sync.
+  Heavy files come only when a board opens, then stay for use without internet. Tests: `node tests/test_board.mjs`, `tests/test_pad.mjs`, and in a real
+  browser `PW=… node tests/board_e2e.mjs <build>` (mouse, touch, three languages, 5000 strokes, files out and in, no internet).
 - **The shared space** `/floor/` (owner, 2026-12-24: "open it") = `scripts/build_floor.py` (VER) + `assets/floor/` (`floor-core.js` the protocol and
   every rule, `floor.js` the page) over the chat's own public relays (`data/chat/relays.json`, `dm`). **The switch is `data/floor/site.json`**: `"on": 0`
   closes it for everyone, `mods` = public keys that may hide a post or a writer for everyone from the page, `p`/`h`/`w` = hidden keys, posts, words.
@@ -363,6 +371,14 @@ The site's strategy (agreed with the owner, 2026-11-07):
     repository's Branches page. Harmless meanwhile (it points at a commit already on main). Do not retry.
 
 ## Log (newest first)
+### 2026-12-24 · A professional drawing board for his classes, /board/ (owner's request in chat, not by the loop)
+- The note pad's small board (8 tools, one page, 28 KB) became a full-screen board with its own address: endless canvas, three pens with pressure, highlighter, precise
+  eraser, shapes that tidy themselves, arrows that stay tied, notes, tables, right-to-left text, pictures and PDF, groups, locks, alignment, 400 steps of undo.
+- For trading: real charts with replay, levels and Fibonacci that keep their price on a chart, long/short with R:R, candles by hand, channels, pitchfork, HH/HL,
+  head and shoulders, harmonic and wave patterns, 16 ready lesson pages.
+- For classes: pages, presenting, laser, spotlight, timer, hidden tools. Saved by itself in the browser; PNG, PDF and a file that opens again.
+- Boards saved in notes before open in the new one. Menu, assistant, bot link list, light version and the list of kept pages know the new address.
+- Not tried on a real pen or a real phone; live drawing together with students is not built (it needs a free relay that is safe).
 ### 2026-12-24 · The full build fits its 30 minutes again (owner's request in chat, not by the loop)
 - Every full run since 06:11 UTC was cut off at `timeout-minutes: 30` before its deploy; only the light rebuild was publishing. A normal run already took
   28 to 30 minutes, and the day's new pages and languages added about five.

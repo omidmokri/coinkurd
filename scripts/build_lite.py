@@ -130,7 +130,7 @@ HEAD_JS = ("<script id=\"ek-lite\">(function(){try{var s=location.search,m=/[?&]
 HEAD_RE = re.compile(r'<script id="ek-lite">.*?</script>', re.S)
 # the apps a visitor opens on purpose keep working as apps on a slow line too (chat sends the visitor's own messages
 # first over whatever connection there is): their full pages are never switched; their lite twins link to them
-APPS = re.compile(r"^/(?:[a-z]{2,3}/|krd/(?:kmr/)?)?(?:chat|me|market|swap|dex|battle|games|studio|terminal|lab|survey|journal|notes|floor|strategy-lab)(?:/|$)")
+APPS = re.compile(r"^/(?:[a-z]{2,3}/|krd/(?:kmr/)?)?(?:chat|me|market|swap|dex|battle|games|studio|terminal|lab|survey|journal|notes|board|floor|strategy-lab)(?:/|$)")
 
 
 def w(key, lang):

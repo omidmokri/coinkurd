@@ -89,7 +89,7 @@ self.addEventListener('fetch', e => {
   const key = u.origin + u.pathname;                       // ignore ?v= cache-busters so the store stays small
   if (req.mode === 'navigate') { e.respondWith(netFirst(req, PAGES, key, 240, e)); return; }
   if (u.pathname.startsWith('/data/') && u.pathname.endsWith('.json')) { e.respondWith(netFirst(req, DATA, key, 60, e)); return; }
-  if (/\.(js|css|webmanifest)$/.test(u.pathname)) { e.respondWith(netFirst(req, STATIC, key, 500, e)); return; }
+  if (/\.(m?js|css|webmanifest)$/.test(u.pathname)) { e.respondWith(netFirst(req, STATIC, key, 500, e)); return; }
   if (/\.(webp|png|jpg|jpeg|svg|ico|woff2?)$/.test(u.pathname)) {
     e.respondWith(caches.open(STATIC).then(c => c.match(key).then(m => m || fetch(req).then(res => { if (res.ok && res.type === 'basic') c.put(key, res.clone()); return res; }))));
   }

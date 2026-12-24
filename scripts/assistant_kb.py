@@ -121,6 +121,7 @@ FEATURES = [
     ("/trader/", [], None),
     ("/journal/", ["tools"], None),
     ("/notes/", ["tools"], None),
+    ("/board/", ["tools"], None),
     ("/floor/", ["tools"], None),
     ("/tools/", ["dca", "tools"], "calc"),
     ("/safety/", ["token"], None),
