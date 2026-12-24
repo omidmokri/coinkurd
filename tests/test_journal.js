@@ -1,0 +1,106 @@
+/* Author: Omid Dabbaghchi Mokri. node tests/test_journal.js — the arithmetic of /journal/ against answers worked out by hand. */
+'use strict';
+const J = require('../assets/journal/core.js'), zlib = require('zlib');
+let n = 0, bad = 0;
+const eq = (a, b, m) => { n++; const ok = typeof b === 'number' && typeof a === 'number' ? Math.abs(a - b) < 1e-6 * Math.max(1, Math.abs(b)) : JSON.stringify(a) === JSON.stringify(b); if (!ok) { bad++; console.log('✗', m, 'got', JSON.stringify(a), 'want', JSON.stringify(b)); } };
+const near = (a, b, d, m) => { n++; if (!(Math.abs(a - b) <= d)) { bad++; console.log('✗', m, 'got', a, 'want', b); } };
+const U = (...a) => Date.UTC(...a);
+
+// numbers and dates
+[['1,234.56', 1234.56], ['1.234,56', 1234.56], ['0,25', 0.25], ['(12.3)', -12.3], ['-0.5 USDT', -0.5], ['$1,200', 1200], ['۱۲٬۳۴۵٫۶', 12345.6], ['60,000', 60000], ['0.00001234', 0.00001234], ['1e-5', 1e-5], ['+3', 3], ['1 234 567', 1234567], ['0.5BTC', 0.5], ['12 %', 12], ['−7', -7], ['0.001 1000PEPE', 0.001]].forEach(([a, b]) => eq(J.num(a), b, 'num ' + a));
+['', 'abc', '--', '1.2.x', 'BTC'].forEach(a => eq(isNaN(J.num(a)), true, 'not a number: ' + a));
+eq(J.num('1,234', ','), 1.234, 'comma decimals'); eq(J.j2g(1405, 10, 3), [2026, 12, 24], 'jalali'); eq(J.g2j(2026, 12, 24), [1405, 10, 3], 'to jalali'); eq(J.j2g(1403, 12, 30), [2025, 3, 20], 'leap year end'); eq(J.g2j(2025, 3, 21), [1404, 1, 1], 'nowruz');
+for (let d = U(2019, 0, 1); d < U(2032, 0, 1); d += 864e5) { const x = new Date(d), j = J.g2j(x.getUTCFullYear(), x.getUTCMonth() + 1, x.getUTCDate()), g = J.j2g(...j); if (g[0] !== x.getUTCFullYear() || g[1] !== x.getUTCMonth() + 1 || g[2] !== x.getUTCDate()) { eq(g, 'round trip', String(x)); break; } }
+const t0 = U(2026, 0, 2, 13, 4, 5);
+[['2026-01-02 13:04:05'], ['2026-01-02T13:04:05Z'], ['2026/01/02 13:04:05'], ['2026.01.02 13:04:05'], ['01/02/2026 01:04:05 PM'], ['02/01/2026 - 13:04:05', { dmy: true }], [String(t0)], [t0 / 1000], ['2026-01-02 16:34:05+03:30'], ['2026-01-02 16:34:05', { off: 210 }], ['Jan 2, 2026, 13:04:05'], ['2 Jan 2026 13:04:05'], ['1404/10/12 13:04:05'], ['۱۴۰۴/۱۰/۱۲ ۱۳:۰۴:۰۵'], ['2026-01-02 13:04:05 (UTC)'], ['26-01-02 13:04:05']].forEach(([a, o]) => eq(J.time(a, o), t0, 'time ' + a));
+eq(isNaN(J.time('hello')), true, 'no date'); eq(isNaN(J.time('2026-13-40')), true, 'bad date'); eq(J.time(46024.5), U(2026, 0, 2, 12), 'spreadsheet day'); eq(J.dayFirst(['03/04/2026', '25/04/2026']), true, 'day first'); eq(J.dayFirst(['04/25/2026']), false, 'month first'); eq(J.dayFirst(['03/04/2026']), null, 'undecided');
+
+// symbols
+[['BTCUSDT', 'BTC'], ['BTC-USDT-SWAP', 'BTC'], ['BINANCE:BTCUSDT.P', 'BTC'], ['ETH/USDT:USDT', 'ETH'], ['1000PEPEUSDT', '1000PEPE'], ['SOL', 'SOL'], ['SOLUSDC', 'SOL'], ['BTC-26DEC26', null], ['XBTUSDTM', 'BTC'], ['BTCUSDT_260327', 'BTC'], ['ETH_USDT', 'ETH'], ['BTCUSDT Perpetual', 'BTC'], ['XAUUSD.m', 'XAUUSD'], ['EURUSD', 'EURUSD'], ['TONUSDT', 'TON'], ['USDCUSDT', 'USDC']].forEach(([a, b]) => b && eq(J.sym(a).c, b, 'sym ' + a));
+eq(J.sym('BTCIRT'), { c: 'BTC', k: 'irt' }, 'toman market'); eq(J.sym('EURUSD').k, 'fx', 'forex');
+
+// files. Rows are made up; the header lines follow the exports' own
+function run(txt, o = {}) { const rows = J.csv(txt), s = J.sniff(rows, o.name); if (!s) return null; const r = J.read(s.body, Object.assign({ map: s.map, head: s.head, kind: s.kind, tv: s.tv, dmy: s.dmy, spot: s.spot, sym: s.sym, src: s.src }, o)); r.s = s; return r; }
+let r = run('Contracts,Closing Direction,Qty,Entry Price,Exit Price,Closed P&L,Exit Type,Filled/Settlement Time(UTC+0),Create Time\nBTCUSDT,Sell,0.1,60000,61000,93.4,Trade,2026-03-02 10:00:00,2026-03-01 09:00:00\nETHUSDT,Buy,2,3000,3100,-206,Trade,2026-03-03 10:00:00,2026-03-02 09:00:00');
+eq([r.s.src, r.s.kind, r.trades.length, r.trades[0].s, r.trades[1].s, r.trades[0].e, r.trades[0].x, r.trades[0].t0], ['Bybit', 'trades', 2, 1, -1, 60000, 61000, U(2026, 2, 1, 9)], 'closing direction'); eq(r.bad.length, 0, 'no rejects'); eq(r.agree, 1, 'results agree');
+r = run('Futures;Open Time;Close Time;Margin Mode;Avg Entry Price;Avg Close Price;Direction;Closing Qty (Cont.);Trading Fee;Realized PNL;Status\n' + 'X');
+r = run('Symbol,Position Side,Entry Price,Avg. Close Price,Max Open Interest,Closed Vol.,Closing PNL,Opened,Closed,Status\nBTCUSDT,Long,"60,000.5",61000,"0.5 BTC","0.5 BTC",499.75 USDT,2026-03-01 09:00:00,2026-03-02 09:00:00,Closed');
+eq([r.trades.length, r.trades[0].e, r.trades[0].q, r.trades[0].g, r.trades[0].t1], [1, 60000.5, 0.5, 499.75, U(2026, 2, 2, 9)], 'position history');
+// a file whose "Buy" is the closing side, without saying so
+r = run('Symbol,Side,Qty,Entry Price,Exit Price,PnL,Close Time\n' + [1, 2, 3, 4].map(i => `BTCUSDT,Sell,1,100,${100 + i},${i},2026-03-0${i} 10:00:00`).join('\n'));
+eq([r.flip, r.trades.every(t => t.s === 1), r.trades[0].t0], [true, true, null], 'side read from the results');
+// fills: add, partial close, flip
+r = run('Date(UTC),Symbol,Side,Price,Quantity,Amount,Fee,Fee Coin,Realized Profit,Quote Asset\n2026-03-01 10:00:00,BTCUSDT,BUY,100,1,100,0.04,USDT,0,USDT\n2026-03-01 11:00:00,BTCUSDT,BUY,110,1,110,0.04,USDT,0,USDT\n2026-03-01 12:00:00,BTCUSDT,SELL,120,1,120,0.05,USDT,15,USDT\n2026-03-01 13:00:00,BTCUSDT,SELL,130,2,260,0.10,USDT,25,USDT\n2026-03-01 14:00:00,BTCUSDT,BUY,125,1,125,0.05,USDT,5,USDT');
+eq([r.s.src, r.s.kind, r.trades.length], ['Binance', 'fills', 2], 'fills → positions');
+eq([r.trades[0].q, r.trades[0].e, r.trades[0].x, r.trades[0].g], [2, 105, 125, 27.5], 'average entry and exit'); eq(r.trades[0].f, 0.04 + 0.04 + 0.05 + 0.05, 'fees split at the crossing'); eq([r.trades[1].s, r.trades[1].e, r.trades[1].x], [-1, 130, 125], 'the other side after zero');
+// spot: a sale with nothing bought in the file is refused, never read as a short
+r = run('Date(UTC),Pair,Side,Price,Executed,Amount,Fee\n2026-03-01 10:00:00,ETHUSDT,SELL,3000,1ETH,3000USDT,3USDT\n2026-03-02 10:00:00,ETHUSDT,BUY,2900,2ETH,5800USDT,0.002ETH\n2026-03-03 10:00:00,ETHUSDT,SELL,3100,2ETH,6200USDT,6.2USDT');
+eq([r.s.spot, r.trades.length, r.trades[0].s, r.trades[0].e, r.bad[0][1]], [true, 1, 1, 2900, 'open'], 'spot');
+// Hyperliquid's file, day first
+r = run('time,coin,dir,px,sz,ntl,fee,closedPnl\n02/01/2026 - 13:04:05,SOL,Open Short,200,10,2000,0.7,0\n03/01/2026 - 13:04:05,SOL,Close Short,190,10,1900,0.66,100');
+eq([r.s.src, r.trades.length, r.trades[0].s, r.trades[0].g, r.trades[0].t0], ['Hyperliquid', 1, -1, 100, t0], 'hyperliquid csv');
+r = J.hyper([{ coin: 'BTC', px: '100', sz: '2', side: 'A', time: t0, dir: 'Close Long', closedPnl: '20', fee: '0.1', feeToken: 'USDC' }, { coin: 'kPEPE', px: '0.01', sz: '1000', side: 'B', time: t0 + 1, dir: 'Open Long', closedPnl: '0', fee: '0.01' }, { coin: 'kPEPE', px: '0.012', sz: '1000', side: 'A', time: t0 + 2, dir: 'Close Long', closedPnl: '2', fee: '0.01' }]);
+eq([r.trades.length, r.trades[0].e, r.trades[0].pt, r.trades[1].y, r.trades[1].g], [2, 90, 1, '1000PEPE', 2], 'wallet fills; an opening before the list is rebuilt from its result');
+// TradingView
+r = run('Trade #,Type,Date/Time,Signal,Price USDT,Contracts,Profit USDT\n1,Exit Long,2026-03-02 00:00,TP,110,2,20\n1,Entry Long,2026-03-01 00:00,Buy,100,2,\n2,Entry Short,2026-03-03 00:00,Sell,110,1,', { name: 'My_Strategy_BINANCE_ETHUSDT_2026-03-05.csv', k: 'b' });
+eq([r.s.tv, r.trades.length, r.trades[0].y, r.trades[0].e, r.trades[0].x, r.trades[0].g, r.trades[0].k], [true, 1, 'ETH', 100, 110, 20, 'b'], 'TradingView list of trades');
+// NinjaTrader, Tradovate
+r = run('Trade number;Instrument;Account;Strategy;Market pos.;Qty;Entry price;Exit price;Entry time;Exit time;Entry name;Exit name;Profit;Commission;MAE;MFE\n1;ES 03-26;Sim;S;Long;1;6000,25;6010,25;02/03/2026 15:30:00;02/03/2026 16:00:00;E;X;$500,00;$4,12;$50;$600', { dmy: true });
+eq([r.trades.length, r.trades[0].e, r.trades[0].g, r.trades[0].f], [1, 6000.25, 500, 4.12], 'ninjatrader with decimal commas'); eq(J.calc(Object.assign(r.trades[0], { sl: 5995.25 }), 0).risk, 250, 'contract size from the file (50 a point)');
+r = run('symbol,_priceFormat,buyFillId,sellFillId,qty,buyPrice,sellPrice,pnl,boughtTimestamp,soldTimestamp,duration\nMESH6,-2,1,2,1,6010,6000,$(50.00),03/02/2026 15:40:00,03/02/2026 15:30:00,10min');
+eq([r.trades[0].s, r.trades[0].e, r.trades[0].x], [-1, 6000, 6010], 'tradovate: sold first is a short');
+// MetaTrader html: time and price twice
+const mt = '<html><table><tr><td colspan=3>Trade History Report</td></tr><tr><th>Time</th><th>Position</th><th>Symbol</th><th>Type</th><th>Volume</th><th>Price</th><th>S / L</th><th>T / P</th><th>Time</th><th>Price</th><th>Commission</th><th>Swap</th><th>Profit</th></tr><tr><td>2026.03.02 10:00:00</td><td>1</td><td>XAUUSD</td><td>buy</td><td>0.10</td><td>4000.00</td><td>3990.00</td><td>4030.00</td><td>2026.03.02 12:00:00</td><td>4020.00</td><td>-0.70</td><td>0.00</td><td>200.00</td></tr></table></html>';
+let sn = J.sniff(J.html(mt)[0]), q = J.read(sn.body, { map: sn.map, head: sn.head, kind: sn.kind, off: 120 }); eq([sn.src, q.trades.length, q.trades[0].e, q.trades[0].x, q.trades[0].sl, q.trades[0].t0], ['MetaTrader', 1, 4000, 4020, 3990, U(2026, 2, 2, 8)], 'metatrader html, server clock +2');
+let c = J.calc(q.trades[0], 0); eq([c.m, c.risk, c.R], [100, 100, 1.993], 'gold: 100 ounces a lot, 1R = $100');
+// Persian headers and dates
+r = run('تاریخ,بازار,نوع معامله,قیمت,مقدار,کارمزد\n۱۴۰۴/۱۰/۱۲ ۱۳:۰۴:۰۵,BTCIRT,خرید,۹٬۰۰۰٬۰۰۰٬۰۰۰,۰٫۰۱,0\n۱۴۰۴/۱۰/۱۳ ۱۳:۰۴:۰۵,BTCIRT,فروش,۹٬۹۰۰٬۰۰۰٬۰۰۰,۰٫۰۱,0'); eq([r.trades.length, r.trades[0].e, J.calc(r.trades[0], 0).net, r.trades[0].mk], [1, 9e9, 9e6, 'irt'], 'an Iranian exchange');
+eq(J.sniff([['a', 'b'], ['1', '2']]), null, 'unknown table');
+eq(J.csv('a;"b;\n1";c\r\n1;2;3'), [['a', 'b;\n1', 'c'], ['1', '2', '3']], 'csv quotes');
+
+// one trade
+const T = o => J.clean(Object.assign({ id: 'a', j: '1', y: 'BTC', s: 1, q: 1, e: 100, x: 120, t0: t0, t1: t0 + 36e5, f: 0 }, o));
+c = J.calc(T({ sl: 90, f: 1, u: -1 }), 0); eq([c.net, c.risk, c.R], [18, 10, 1.8], 'net and R'); eq(J.calc(T({}), 0).R, null, 'no stop, no R'); c = J.calc(T({}), 40); eq([c.R, c.est], [0.5, true], 'own money unit');
+c = J.calc(T({ s: -1, sl: 110, x: 90 }), 0); eq(c.R, 1, 'short'); eq(J.calc(T({ sl: 101 }), 0).risk, null, 'a stop on the wrong side is no stop');
+const A = J.rows([1, -1, 2, -1, -1, 3].map((v, i) => T({ id: 'x' + i, rr: v, t1: t0 + i * 864e5, t0: t0 + i * 864e5 - 36e5 })), {}), st = J.stats(A);
+eq([st.sum, st.exp, st.win, st.pf, st.dd, st.sw, st.sl, st.now], [3, 0.5, 0.5, 2, 2, 1, 2, 1], 'stats by hand');
+near(J.tcdf(2.015, 5), 0.95, 1e-3, 't table'); near(J.tcdf(-1.812, 10), 0.05, 1e-3, 't table'); near(J.tinv(0.975, 30), 2.042, 2e-3, 't table'); near(J.kelly([1, 1, 1, 1, 1, 1, -1, -1, -1, -1]), 0.2, 1e-4, 'kelly of 60/40 at 1:1 is 20%'); eq(J.kelly([-1, -1, 1, -1, -1, 1, -1, -1, 1, -1]), 0, 'no edge, no bet');
+near(J.welch([1, 2, 3, 4], [2, 3, 4, 5]).p, 0.3153, 1e-3, 'welch');
+
+// heat and run on candles
+const B = (i, o, h, l, cl) => [t0 + i * 6e4, o, h, l, cl, 6e4], P = [B(0, 100, 101, 99, 100), B(1, 100, 104, 95, 103), B(2, 103, 125, 102, 121), B(3, 121, 130, 118, 129), B(4, 129, 140, 125, 126), B(5, 126, 127, 80, 82), B(6, 82, 200, 82, 190)];
+let t = T({ sl: 90, x: 121, t1: t0 + 3 * 6e4 }), h = J.heat(t, P); eq([h.lo, h.hi, h.af.b, h.af.x], [95, 125, 140, 1], 'heat, run and the watch that ends at the old stop'); Object.assign(t, h); let z = J.rows([t], {})[0]; eq([z.heat, z.run, z.R], [-0.5, 2.5, 2.1], 'in R');
+eq(J.heat(T({ e: 50, x: 60 }), P).hs, 'm', 'a price that is not on the candles');
+eq(J.replay(t, P, { sl: 'orig', ts: [[2, 100]] }), { R: 2, why: 'target', end: P[2][0] }, 'target 2R'); eq(J.replay(t, P, { sl: 'orig', ts: [[1, 50], [20, 50]], be: 1 }).R, 0.5, 'half at 1R, the rest at break-even'); eq(J.replay(t, P, { sl: 5, ts: [[3, 100]] }).why, 'stop', 'a tighter stop (95) is hit first'); eq(J.replay(t, P, { sl: 'orig', ts: [[50, 100]] }).R, -1, 'the gap-free stop costs 1R');
+eq(J.replay(t, [B(0, 100, 101, 99, 100), B(1, 80, 85, 70, 84)], { sl: 'orig', ts: [] }).R, -2, 'a gap through the stop fills at the open');
+const xr = J.xray(J.rows([T(Object.assign({ id: 'a1', sl: 90, x: 121, t1: t0 + 3 * 6e4 }, h)), T({ id: 'a2', sl: 90, x: 95, lo: 94, hi: 112, hs: 1, t1: t0 + 9e5 })], {})); eq([+xr.left.toFixed(9), xr.trips, xr.pts[1].pot], [2.1, 1, 3.7], 'x-ray');
+
+// sessions across the clock change
+eq(J.session(U(2026, 2, 6, 14, 30), 30), 'ny', 'New York before summer time'); eq(J.session(U(2026, 2, 10, 13, 30), 30), 'ny', '…and after'); eq(J.session(U(2026, 2, 10, 14, 30), 30), 'off', 'an hour later'); eq(J.session(U(2026, 6, 1, 7, 10), 30), 'london', 'London in summer'); eq(J.session(U(2026, 6, 1, 0, 0), 30), 'tokyo', 'Tokyo'); eq(J.session(U(2026, 2, 7, 14, 30), 30), 'off', 'no New York on a Saturday');
+
+// Monte Carlo: known answers
+let m = J.monte({ R: [1], n: 10, risk: 1, paths: 200 }); near(m.med, Math.pow(1.01, 10), 1e-9, 'always +1R'); eq(m.dd95, 0, 'no fall'); m = J.monte({ win: 0.5, aw: 1, al: 1, n: 1, risk: 10, paths: 20000 }); near(m.neg, 0.5, 0.015, 'a coin'); m = J.monte({ R: [-1], n: 80, risk: 1, paths: 50, ruin: 50 }); eq(m.ruin, 1, 'certain ruin');
+
+// planted habits are found, chance is not
+const day = i => t0 + i * 864e5 * 1.37, rnd = J.rng(3), mkT = (i, R, o) => J.clean(Object.assign({ id: 'p' + i, y: 'BTC', s: i % 2 ? 1 : -1, q: 1, e: 100, x: 101, rr: R, t0: day(i), t1: day(i) + 36e5 }, o));
+let L = []; for (let i = 0; i < 80; i++) L.push(mkT(i, (rnd() < .5 ? 1.2 : -1) + rnd() * .2, { md: i % 4 ? 'calm' : 'fomo' })); let ins = J.insights(J.rows(L, {})); eq(ins.some(x => x.lv === 3), false, 'no strong finding in noise');
+L = L.map(x => x.md === 'fomo' ? Object.assign({}, x, { rr: x.rr - 1.5 }) : x); ins = J.insights(J.rows(L, {})); eq(ins.some(x => x.id === 'mood' && x.k === 'fomo' && x.lv === 3 && x.d < 0), true, 'a planted cost of one mood');
+L = []; for (let i = 0; i < 60; i++) { L.push(mkT(2 * i, i % 2 ? 1 : -1, { t0: day(i), t1: day(i) + 36e5 })); if (!(i % 2)) L.push(mkT(2 * i + 1, i % 6 ? -1 : -0.6, { t0: day(i) + 36e5 + 5 * 6e4, t1: day(i) + 72e5 })); } eq(J.insights(J.rows(L, {})).some(x => x.id === 'revenge' && x.d < 0 && x.lv === 3), true, 'trades right after a loss');
+
+// plans
+eq(J.plan({ s: 'long', e: 100, sl: 95, lad: [[110, 50], [120, 50]], rk: 1 }, 1000), { d: .05, w: 100, rr: 3, risk: 10, q: 2, size: 200 }, 'plan'); eq(J.plan({ s: 'short', e: 100, sl: 95 }), null, 'stop on the wrong side');
+eq(J.link([{ id: 'P1', at: t0 - 36e5, c: 'BTC', s: 'long', e: 100.3, sl: 95 }], [T({ id: 'far', e: 130 }), T({ id: 'hit' })]), { hit: 'P1' }, 'a plan finds its trade');
+
+// storage, export, share
+function LS() { const m = new Map(); return { getItem: k => m.has(k) ? m.get(k) : null, setItem: (k, v) => m.set(k, String(v)), removeItem: k => m.delete(k), key: i => [...m.keys()][i], get length() { return m.size; }, m }; }
+const ls = LS(), S = J.Store(ls); ls.setItem('ek_journal', JSON.stringify([{ d: '2026-03-01', p: 'BTCUSDT', s: 'long', q: 1, e: 100, x: 110, f: 0, sl: 95, n: 'x' }]));
+let all = S.load(); eq([all.length, all[0].y, J.calc(all[0], 0).R, all[0].d0], [1, 'BTC', 2, 1], 'the quick journal is read'); all[0].md = 'calm'; all[0].x = 105; S.saveQuick(all[0]); all = S.load(); eq([all[0].md, all[0].x, JSON.parse(ls.getItem('ek_journal'))[0].x], ['calm', 105, 105], 'a change goes back to it');
+const big = []; for (let i = 0; i < 1500; i++) big.push(T({ id: 'b' + i, t1: t0 + i * 6e4, t0: t0 + i * 6e4 - 1e4, nt: 'n'.repeat(100), j: '1' })); let me = J.merge(all, big, '1'); eq(me.add, 1500, 'added'); S.save(all); eq([...ls.m].filter(x => /^ek_jx_t/.test(x[0])).every(x => x[1].length <= 1e5), true, 'every entry small enough for the account'); eq(S.load().length, 1501, 'all back'); me = J.merge(S.load(), big, '1'); eq([me.add, me.dup], [0, 1500], 'no doubles'); const M2 = require('../assets/account/merge.js'); eq([...ls.m.keys()].every(k => M2.syncable(k)), true, 'the account carries the keys');
+let one = S.load().filter(x => x.id !== 'b3'); S.save(one, { [S.month(big[3])]: 1 }); eq(S.load().length, 1500, 'deleting one'); 
+const src = [T({ id: 'c1', sl: 90, nt: '=cmd|"x"\nline, 2', tg: ['a', 'b'], md: 'fomo', cv: 4, lo: 95, hi: 125, hs: 1, af: { b: 130, w: 90, h: 3, x: 1 }, g: 20, src: 'Bybit' }), T({ id: 'c2', s: -1, x: 90, nt: '-dash' })], csv = J.toCsv(J.rows(src, {}), {}), back = J.fromCsv(J.csv(csv)); eq(back.map(x => JSON.stringify(Object.entries(x).filter(e => !['j', 'pbn'].includes(e[0])).sort())), src.map(x => JSON.stringify(Object.entries(x).filter(e => e[0] !== 'j').sort())), 'csv out and back without loss'); eq(/(^|,)"?=cmd/m.test(csv), false, 'no formula in the csv');
+const code = J.share({ n: 'شکست 4h', d: 'rule', c: ['a', 'b'], r: 1 }, st), un = J.unshare('x ' + code + ' y'); eq([un.n, un.c, un.o], ['شکست 4h', ['a', 'b'], [6, 50, 0.5, 2]], 'share code'); eq(J.unshare('EPB1.!!!!'), null, 'junk code'); eq(J.clean({ id: '<img>', q: 1, e: 1, x: 1, t1: t0 }), null, 'bad id refused');
+
+// zip and xlsx, made by hand here
+function zip(files) { const parts = [], cd = []; let off = 0; for (const [n, d] of files) { const nm = Buffer.from(n), raw = Buffer.from(d), z = zlib.deflateRawSync(raw), l = Buffer.alloc(30); l.writeUInt32LE(0x04034b50, 0); l.writeUInt16LE(20, 4); l.writeUInt16LE(8, 8); l.writeUInt32LE(z.length, 18); l.writeUInt32LE(raw.length, 22); l.writeUInt16LE(nm.length, 26); const e = Buffer.alloc(46); e.writeUInt32LE(0x02014b50, 0); e.writeUInt16LE(8, 10); e.writeUInt32LE(z.length, 20); e.writeUInt32LE(raw.length, 24); e.writeUInt16LE(nm.length, 28); e.writeUInt32LE(off, 42); parts.push(l, nm, z); cd.push(e, nm); off += 30 + nm.length + z.length; } const c = Buffer.concat(cd), t = Buffer.alloc(22); t.writeUInt32LE(0x06054b50, 0); t.writeUInt16LE(files.length, 8); t.writeUInt16LE(files.length, 10); t.writeUInt32LE(c.length, 12); t.writeUInt32LE(off, 16); return Buffer.concat([...parts, c, t]); }
+const xl = zip([['xl/sharedStrings.xml', '<sst><si><t>Symbol</t></si><si><r><t>Entry </t></r><r><t>Price</t></r></si><si><t>BTC &amp; co</t></si></sst>'], ['xl/worksheets/sheet1.xml', '<sheetData><row r="1"><c r="A1" t="s"><v>0</v></c><c r="C1" t="s"><v>1</v></c></row><row r="2"><c r="A2" t="s"><v>2</v></c><c r="C2"><v>60000.5</v></c></row></sheetData>']]);
+J.xlsx(xl).then(s => { eq(s, [[['Symbol', '', 'Entry Price'], ['BTC & co', '', '60000.5']]], 'xlsx'); return J.unzip(zip([['a.csv', 'x'.repeat(1e6)]]), () => true, 1e5).then(() => eq(1, 2, 'cap'), e => eq(e.message, 'big', 'a zip bomb is stopped')); }).then(() => { console.log(bad ? `${bad} of ${n} failed` : `ok: ${n} checks`); process.exit(bad ? 1 : 0); });
