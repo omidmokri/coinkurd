@@ -185,7 +185,15 @@
   var SC = {}, SCT = 60e3;
   function okScene(sc) { return sc && sc.v === 3 && Array.isArray(sc.x) && sc.x.length >= 2 && Array.isArray(sc.p) && sc.d && typeof sc.d === 'object'; }
   function ovKey(ov) { if (!ov || typeof ov !== 'object') return ''; var k = Object.keys(ov).filter(function (q) { return /^in_\d{1,3}$/.test(q); }).sort(); return k.length ? JSON.stringify(k.map(function (q) { return [q, ov[q]]; })) : ''; }
+  /* A number format of two parts («+0.0;-0.0») takes one part by the number's sign on TradingView; the server wrote the first
+     part and left the second in the text: «+0.3;-0.0%» is +0.3%, «-+2.6;-0.0%» is -2.6% (Omid Dabbaghchi Mokri, 2026-12-24) */
+  var TWO = /([-\u2212]?)(\+?)(\d[\d,]*(?:\.\d+)?);[-\u2212][#,]*0(?:\.[0#]+)?/g;
+  function twoPart(sc) {
+    function fix(o) { if (o && typeof o.tx === 'string' && o.tx.indexOf(';') > 0) o.tx = o.tx.replace(TWO, function (a, neg, plus, n) { return (neg ? '-' : plus) + n; }); }
+    (sc.L || []).forEach(fix); (sc.B || []).forEach(fix); (sc.T || []).forEach(function (t) { (t && t.cells || []).forEach(fix); });
+  }
   function sceneSet(k, r) {
+    if (r.sc) try { twoPart(r.sc); } catch (e) { }
     var old = SC[k]; if (r.st === 'none') r.since = old && old.since || Date.now(); SC[k] = r;
     if (r.st === 'none') again(k); else if (r.st === 'ok') { var d = DATA[k.slice(0, k.lastIndexOf('|'))]; if (d && !d.d) d.at = 0; }   /* the picture is here: its values are read at once too */
     if (!old || old.st !== r.st || (old.sc && r.sc && old.sc.a !== r.sc.a) || !!old.sc !== !!r.sc) { if (P.redrawInds) P.redrawInds(true); }
