@@ -71,7 +71,64 @@ def read(root, rel):
         return f.read()
 
 
+def art_page(blocks, cards=""):
+    b = "".join(f"<div data-rl='{lg}' lang='{lg}' dir='{'ltr' if lg == 'en' else 'rtl'}'{'' if lg == 'fa' else ' hidden'}><div class='meta'>x</div>{t}{cards}</div>"
+                for lg, t in blocks.items())
+    ld = json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": "طلا", "inLanguage": "fa"}, ensure_ascii=False)
+    return ('<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>طلا</title><meta name="description" content="دربارهٔ طلا">'
+            f"<link rel=\"canonical\" href=\"https://entekhab.net/x/\"><script type='application/ld+json'>{ld}</script></head>"
+            f'<body><main>{b}</main><script>go()</script></body></html>')
+
+
+def article_test():
+    """/learn/articles/: a copy per language that has the text, its own block alone, and the switch for the others"""
+    root = site()
+    w = lambda rel, t: (os.makedirs(os.path.dirname(os.path.join(root, rel)), exist_ok=True), open(os.path.join(root, rel), "w", encoding="utf-8").write(t))  # noqa: E731
+    en1, en2 = "Gold and real yields over the whole last decade of trading", "Silver has no English neighbour here at all, sorry"
+    card = "<a class='ar-card' href='/learn/articles/gold/'>g</a><a class='ar-card' href='/learn/articles/silver/'>s</a>"
+    w("learn/articles/index.html", art_page({"fa": "<h1>مقاله‌ها</h1>", "ckb": "<h1>وتارەکانی بازاڕ لە هەموو جیهان و کوردستان</h1>", "en": "<h1>Market articles about everything that moves money</h1>"}, card))
+    w("learn/articles/gold/index.html", art_page({"fa": "<h1>طلا و بازده</h1>", "ckb": "<h1>زێڕ و قازانجی ڕاستەقینە لە دە ساڵی ڕابردوودا</h1>", "en": f"<h1>{en1}</h1>"}))
+    w("learn/articles/silver/index.html", art_page({"fa": "<h1>نقره</h1>", "ckb": "<h1>زیو لە بازاڕەکانی ئەمڕۆدا و نرخەکەی</h1>", "en": f"<h1>{en2}</h1>"}))
+    T = lambda t, d: {"title": t, "dek": d, "sections": [{"h": "a", "t": ["b"]}]}  # noqa: E731
+    w("data/articles/gold.json", json.dumps({"slug": "gold", "text": {"fa": T("طلا", "د"), "ckb": T("زێڕ", "دەربارەی زێڕ"), "en": T(en1, "About gold")}}))
+    w("data/articles/silver.json", json.dumps({"slug": "silver", "text": {"fa": T("نقره", "د"), "ckb": T("زیو", "دەربارەی زیو")}}))
+    ar = {en1: "الذهب والعوائد الحقيقية خلال العقد الماضي من التداول", "About gold": "عن الذهب"}
+    w("data/i18n_ar.json", json.dumps({"s": ar}, ensure_ascii=False))
+    w("i18n/ar/page/learn_articles_gold.json", json.dumps(ar, ensure_ascii=False))
+    try:
+        B.main(root)
+        has = lambda rel: os.path.isfile(os.path.join(root, rel, "index.html"))  # noqa: E731
+        check("article: a copy in each language that has the text", all(has(f"{c}/learn/articles/gold") for c in ("ckb", "en", "ar")))
+        check("article: none where the text or its translation is missing", has("ckb/learn/articles/silver") and not has("en/learn/articles/silver")
+              and not has("ar/learn/articles/silver") and not has("kmr/learn/articles/gold") and not has("de/learn/articles/gold"))
+        en, ck, arh = (read(root, f"{c}/learn/articles/gold/index.html") for c in ("en", "ckb", "ar"))
+        check("article: only its own language in the page", en1 in en and "data-rl='fa'" not in en and "data-rl='ckb'" not in en and "زێڕ" in ck and en1 not in ck.split("<body>")[1])
+        check("article: Arabic is written from the translation", ar[en1] in arh.split("<body>")[1] and "<title>" + ar[en1][:20] in arh)
+        check("article: title, address and record in the language", f"<title>{en1}</title>" in en and 'canonical" href="https://entekhab.net/en/learn/articles/gold/"' in en
+              and '"inLanguage":"en"' in en and '"translationOfWork":{"@id":"https://entekhab.net/learn/articles/gold/"}' in en and "Market articles" in en)
+        alts = lambda h: dict(re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">', h))  # noqa: E731
+        o = read(root, "learn/articles/gold/index.html")
+        check("article: the original and the copies name each other and nothing else", set(alts(o)) == {"x-default", "fa", "ckb", "en", "ar"} and alts(o) == alts(en) == alts(ck) == alts(arh), str(alts(o)))
+        check("article: the original keeps every language for the globe", all(f"data-rl='{c}'" in o for c in ("fa", "ckb", "en")))
+        hub = read(root, "en/learn/articles/index.html")
+        check("article list: a card opens the copy where there is one", "href='/en/learn/articles/gold/'" in hub and "href='/learn/articles/silver/'" in hub)
+        sm = read(root, "sitemap-langs.xml")
+        check("article: copies are in the sitemap", "/en/learn/articles/gold/" in sm and "/en/learn/articles/silver/" not in sm)
+        f = run_boot(o, "/learn/articles/gold/", [{"box": "#langs", "data-l": "en"}, {"box": ".ekw-wrap", "data-code": "de"}])
+        check("article switch: English goes to its address, German stays for the globe", f["nav"][0][0] == "/en/learn/articles/gold/" and f["nav"][1][:2] == [None, False], str(f["nav"]))
+        g = run_boot(en, "/en/learn/articles/gold/", [{"box": ".ekw-wrap", "data-code": "de"}, {"box": "#langs", "data-l": "fa"}])
+        check("article switch: from a copy, German opens the first address in German", g["nav"][0][0] == "/learn/articles/gold/" and g["nav"][0][2].get("ek_l") == "de"
+              and g["nav"][1][0] == "/learn/articles/gold/" and g["nav"][1][2].get("ck_lang") == "fa")
+        check("article: a page cut wrong is left whole", B.only_block("<div data-rl='fa'><div>", "en") == "<div data-rl='fa'><div>")
+        snap = {r: read(root, r) for r in ("en/learn/articles/gold/index.html", "learn/articles/gold/index.html", "sitemap-langs.xml")}
+        B.main(root)
+        check("article: a second run gives the same files", all(read(root, r) == v for r, v in snap.items()))
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
 def main():
+    article_test()
     root = site()
     try:
         n = B.main(root)
@@ -104,7 +161,7 @@ def main():
         check("../ link resolved against the original", '<a href="/iw/today/">' in hm)
         check("form action absolute", 'action="/heatmap/go/"' in hm)
         check("market link goes to the language's market page", '<a href="/market/iw/">' in hm)
-        check("own-language market link", '<a href="/market/">' in read(root, "en/heatmap/index.html"))
+        check("own-language market link", '<a href="/market/en/">' in read(root, "en/heatmap/index.html"))
         check("home link stays in the language", '<a href="/iw/">' in hm)
         check("non-home page scripts untouched", "fetch('data/x.json')" in hm)
 

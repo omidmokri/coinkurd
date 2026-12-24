@@ -4,7 +4,7 @@
 Checks every page /market/<code>/ for the 47 languages: <html lang/dir/data-pro-lang>, its own title, description,
 canonical, heading and about text, hreflang links to the ready languages only, noindex until the page text is in,
 the string pack (only current translations, valid JS), no Arabic layer, the shared header in English; the forwards at
-/market/fa|ckb|ar|en/; hreflang on /market/ itself; the sitemap; and that a second run changes nothing.
+/market/fa/; the site's own pages at /market/ckb|ar|en/; hreflang on /market/ itself; the sitemap; and that a second run changes nothing.
 Run: python3 tests/test_market_l10n.py"""
 import json
 import os
@@ -92,14 +92,28 @@ def main():
         jpack = open(os.path.join(tmp, "assets", "pro", "l10n", "jp.js"), encoding="utf-8").read()
         ok("jp's pack has its strings even though its page text is missing", "«jp» Indicators" in jpack)
         ok("an untranslated language still gets an (empty) pack", os.path.exists(os.path.join(tmp, "assets", "pro", "l10n", "es.js")))
-        for c in ("fa", "ckb", "ar", "en"):
-            st = open(os.path.join(tmp, "market", c, "index.html"), encoding="utf-8").read()
-            if not ('url=/market/?lang=' + c in st and 'location.replace("/market/?lang=' + c + '"' in st and "noindex" in st and 'rel="canonical" href="https://entekhab.net/market/"' in st):
-                ok(f"/market/{c}/ forwards to /market/ in {c}", False, st[:300])
-                break
-        else:
-            ok("/market/fa|ckb|ar|en/ forward to /market/ in that language (noindex, canonical /market/)", True)
+        st = open(os.path.join(tmp, "market", "fa", "index.html"), encoding="utf-8").read()
+        ok("/market/fa/ forwards to /market/ (noindex, canonical /market/)", 'location.replace("/market/?lang=fa"' in st and "noindex" in st
+           and 'rel="canonical" href="https://entekhab.net/market/"' in st)
+        ok("the site's own other languages have a page each", r["own"] == ["ar", "ckb", "en"], r["own"])
+        for c, dirn, h1 in (("en", "ltr", "Live market"), ("ckb", "rtl", "بازاڕی زیندوو"), ("ar", "rtl", "السوق المباشر")):
+            pg = open(os.path.join(tmp, "market", c, "index.html"), encoding="utf-8").read()
+            u = f"https://entekhab.net/market/{c}/"
+            x = B.OWN_SEO[c]
+            ok(f"/market/{c}/: language, direction, title, description, canonical, og:url", f'<html lang="{c}" dir="{dirn}"' in pg
+               and f"<title>{x['title']} | entekhab.net</title>" in pg and x["desc"] in pg and f'<link rel="canonical" href="{u}">' in pg
+               and f'<meta property="og:url" content="{u}">' in pg and "noindex" not in pg, pg[:300])
+            ok(f"/market/{c}/: its heading and text visible, the others hidden", f'<span data-lang="{c}">{h1}</span>' in pg
+               and '<span data-lang="fa" hidden>' in pg and f'<section class="pm-about" data-lang="{c}">' in pg
+               and re.search(r'<section class="pm-about" data-lang="fa"[^>]*hidden', pg) is not None)
+            ok(f"/market/{c}/: not a globe page for the workspace, and opened in its language first", "data-pro-lang" not in pg.split("<head>")[0]
+               and pg.index('id="ek-lp"') < pg.index("/assets/pro/app.js") and 'id="pm-own"' in pg and 'id="pm-lang-go"' not in pg)
+            ok(f"/market/{c}/: hreflang both ways, once", f'hreflang="{c}" href="{u}"' in de and pg.count('hreflang="x-default"') == 1
+               and 'hreflang="de" href="https://entekhab.net/market/de/"' in pg)
+            ok(f"/market/{c}/: one record of the page, in its language", pg.count('"@type": "WebApplication"') == 1 and f'"inLanguage": "{c}"' in pg)
+            ok(f"/market/{c}/: titles fit a search result", len(x["title"]) + 15 <= 60 and len(x["desc"]) <= 160, (len(x["title"]) + 15, len(x["desc"])))
         mk = open(os.path.join(tmp, "market", "index.html"), encoding="utf-8").read()
+        ok("/market/ itself links the site's own languages", all(f'hreflang="{c}" href="https://entekhab.net/market/{c}/"' in mk for c in ("en", "ar", "ckb")))
         ok("/market/ itself links its ready languages", 'hreflang="de" href="https://entekhab.net/market/de/"' in mk and mk.count("<!--pm:alt-->") == 1)
         sm = open(os.path.join(tmp, "sitemap.xml"), encoding="utf-8").read()
         ok("the sitemap lists the ready languages only", "https://entekhab.net/market/de/" in sm and "https://entekhab.net/market/iw/" in sm and "/market/jp/" not in sm)

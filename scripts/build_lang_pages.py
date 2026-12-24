@@ -34,6 +34,12 @@ i18n/pages.json records the share of each page in each language.
 /market/ is not copied: it has its own pages per language (scripts/build_market_l10n.py, /market/<code>/), and the
 copies link to those.
 
+The articles (/learn/articles/ and each article under it) get their own address too, in the languages of ART_CODES
+(2026-12-24): one Persian address held the Persian, Sorani and English text, with a Persian title only, so nobody could
+find an article in the other languages. Their copy holds its own language's text alone. A copy is made only when the
+article has that text (Sorani, English) or enough of it is translated (Arabic, Kurmanji: READY, as above). Every other
+language still opens on the article's first address, where the globe translates it in place.
+
 Run after every other page builder and the SEO steps (search index, titles, structured data), so the copies are
 neither in the site search nor trimmed twice; before the leak guard. Built, never committed (.gitignore).
 Run: python3 scripts/build_lang_pages.py [root]      Test: python3 tests/test_lang_pages.py
@@ -62,6 +68,10 @@ CORE = ["/", "/indicators/", "/fear-greed/", "/heatmap/", "/bubbles/", "/liquidi
         "/about/", "/podcast/", "/time/", "/games/", "/chat/", "/quotes/", "/journal/", "/notes/", "/floor/",
         "/strategy-lab/"]
 MARKET = "/market/"
+ART = "/learn/articles/"
+ART_CODES = ("ckb", "en", "ar", "kmr")         # each is a page for every article, so languages are added with care
+ART_TRAIL = {"ckb": ("ماڵەوە", "فێربوون", "وتارەکانی بازاڕ"), "en": ("Home", "Learn", "Market articles"),
+             "ar": ("الرئيسية", "التعلم", "مقالات السوق"), "kmr": ("Destpêk", "Fêrbûn", "Gotarên bazarê")}
 OWN = ("fa", "ckb", "ar", "en")               # the site's own four; fa is the original
 HOME_DESC = ("What is the real state of the market and where is money moving?",
              "Channel posts and scanner patterns against random hours — even when the result does not flatter us.")
@@ -95,7 +105,7 @@ def lang_path(code, path):
     if code == "fa":
         return path
     if path == MARKET:
-        return MARKET if code in OWN else MARKET + code + "/"
+        return MARKET + code + "/"
     return "/" + code + path
 
 
@@ -254,10 +264,11 @@ def alt_links(path, ready, mready):
     return MARK + "".join(f'<link rel="alternate" hreflang="{esc(h)}" href="{esc(u)}">' for h, u in rows) + MARK.replace("ek:", "/ek:")
 
 
-def boot(code, path, ready):
+def boot(code, path, ready, have=None):
     """the first script of a copy (and of an original): open this language, and send a switch to the chosen
-       language's own address; the alt map holds every language, ready or not, so no choice ever lands back here"""
-    alt = {c: lang_path(c, path) for c in pro_langs.BY}
+       language's own address; the alt map holds every language, ready or not, so no choice ever lands back here.
+       have: the only languages with a copy (articles); any other opens on the original, which shows it in place"""
+    alt = {c: lang_path(c, path) if have is None or c in have else path for c in pro_langs.BY}
     cfg = {"c": code, "src": path, "alt": alt}
     keys = ""
     if code != "fa":
@@ -300,7 +311,8 @@ def relink(h, code, core):
         if p in core or p == MARKET:
             return m.group(1) + lang_path(code, p) + ("#" + frag if frag else "") + m.group(3)
         return m.group(0)
-    return re.sub(r'(<a\b[^>]*?\bhref=")(/[^"#?]*(?:#[^"]*)?)(")', fix, h)
+    h = re.sub(r'(<a\b[^>]*?\bhref=")(/[^"#?]*(?:#[^"]*)?)(")', fix, h)
+    return re.sub(r"(<a\b[^>]*?\bhref=')(/[^'#?]*(?:#[^']*)?)(')", fix, h)
 
 
 def root_names(root):
@@ -375,7 +387,8 @@ def put_alts(h, block):
     return h.replace("</head>", block + "</head>", 1)
 
 
-def copy_page(src_html, code, path, title, desc, ready, mready, core, names=(), D=None, pending=False):
+def copy_page(src_html, code, path, title, desc, ready, mready, core, names=(), D=None, pending=False,
+              have=None):
     """one copy; with pending=True its robots line and hreflang block are left as markers for finish() (the page's
        own readiness is only known once every language of it has been built). Returns (html, share in language)."""
     url = SITE + lang_path(code, path)
@@ -395,7 +408,7 @@ def copy_page(src_html, code, path, title, desc, ready, mready, core, names=(), 
         h = put_alts(h, PEND_ALT)
     else:
         h = put_alts(h, alt_links(path, ready, mready))
-    return put_head_start(h, boot(code, path, ready)), stats
+    return put_head_start(h, boot(code, path, ready, have)), stats
 
 
 def page_ready(code, stats, lang_ready):
@@ -415,11 +428,11 @@ def finish(h, index, alts):
     return h.replace(PEND_ALT, alts, 1)
 
 
-def mark_original(src_html, path, ready, mready):
+def mark_original(src_html, path, ready, mready, have=None):
     """the original carries the same hreflang links (they must point both ways) and the switch script"""
     h = re.sub(r'<script id="ek-lp">.*?</script>', "", src_html, flags=re.S)
     h = put_alts(h, alt_links(path, ready, mready))
-    return put_head_start(h, boot("fa", path, ready))
+    return put_head_start(h, boot("fa", path, ready, have))
 
 
 def sitemap(rows):
@@ -441,6 +454,137 @@ def body_dicts(root, code, srcs):
     return lang_body.Dict(merged)
 
 
+# ------------------------------------------------------------------ the articles
+DIV_RE = re.compile(r"<(/?)div\b[^>]*>", re.I)
+BLOCK_RE = re.compile(r"<div\b[^>]*\bdata-rl=[\"'](\w+)[\"'][^>]*>", re.I)
+LD_RE = re.compile(r"(<script type=[\"']application/ld\+json[\"']>)(.*?)(</script>)", re.S)
+
+
+def only_block(h, keep):
+    """the page with one of its language blocks (data-rl) and without the others"""
+    out, at = [], 0
+    for m in BLOCK_RE.finditer(h):
+        if m.start() < at or m.group(1) == keep:
+            continue
+        depth, end = 1, None
+        for d in DIV_RE.finditer(h, m.end()):
+            depth += -1 if d.group(1) else 1
+            if depth == 0:
+                end = d.end()
+                break
+        if end is None:                         # not closed: leave the page as it is rather than cut it wrong
+            return h
+        out.append(h[at:m.start()])
+        at = end
+    return "".join(out) + h[at:]
+
+
+def article_ld(h, code, path, title, desc, root_url):
+    """the Article record of a copy names the copy; the trail (dropped with the Persian one) comes back in the language"""
+    r = pro_langs.BY[code]
+
+    def fix(m):
+        try:
+            o = json.loads(m.group(2))
+        except ValueError:
+            return m.group(0)
+        if not isinstance(o, dict) or o.get("@type") != "Article":
+            return m.group(0)
+        o.update(headline=title, description=desc, inLanguage=r["hreflang"], mainEntityOfPage=root_url,
+                 translationOfWork={"@id": SITE + path})
+        return m.group(1) + sj(o) + m.group(3)
+    h = LD_RE.sub(fix, h)
+    a, b, c = ART_TRAIL[code]
+    trail = [(a, lang_path(code, "/")), (b, "/learn/"), (c, lang_path(code, ART))]
+    if path != ART:
+        trail.append((title, lang_path(code, path)))
+    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(trail)]}
+    return h.replace("</head>", '<script type="application/ld+json">' + sj(crumbs) + "</script></head>", 1)
+
+
+def articles(root):
+    """[(path, {language: (title, lead)})] of the built articles, the list of them first; only texts the article has"""
+    base = os.path.join(root, "learn", "articles")
+    out = []
+    for slug in sorted(os.listdir(base)) if os.path.isdir(base) else []:
+        if not os.path.isfile(os.path.join(base, slug, "index.html")):
+            continue
+        try:
+            with open(os.path.join(root, "data", "articles", slug + ".json"), encoding="utf-8") as f:
+                text = json.load(f)["text"]
+        except (OSError, ValueError, KeyError):
+            continue
+        out.append((ART + slug + "/", {c: (t.get("title", ""), t.get("dek", "")) for c, t in text.items()
+                                       if isinstance(t, dict) and t.get("title") and t.get("sections")}))
+    return out
+
+
+def page_dict(root, code, path):
+    try:
+        with open(os.path.join(root, "i18n", code, "page", lang_body.page_key(path) + ".json"), encoding="utf-8") as f:
+            return {k: v for k, v in json.load(f).items() if isinstance(v, str) and v}
+    except (OSError, ValueError, AttributeError):
+        return {}
+
+
+def article_copies(root, core, D, lang_ready, mready):
+    """/<code>/learn/articles/… in ART_CODES -> the addresses open to search engines. A copy below READY is not made"""
+    arts = articles(root)
+    if not arts:
+        return [], core_plus(core, {})
+    hub = src_file(root, ART)
+    srcs = {}
+    for path, _t in [(ART, None)] * os.path.isfile(hub) + arts:
+        with open(src_file(root, path), encoding="utf-8") as f:
+            srcs[path] = re.sub(r'<script id="ek-lp">.*?</script>', "", f.read(), flags=re.S)
+    made = {}                                   # path -> {code: (html, title)}
+    for code in [c for c in ART_CODES if c in lang_ready]:
+        own = "ckb" if code == "ckb" else "en"                # the block the copy is written from
+        have = {p for p, t in arts if own in t}
+        # the shared dictionaries are read once; each article adds its own page file
+        base = {} if code == own else lang_body.load(root, code, ART, srcs.get(ART, ""))
+        # which are translated far enough decides the links, so the text is written first and the links after it
+        body = {}
+        for path in srcs:
+            if path != ART and path not in have:
+                continue
+            src = only_block(srcs[path], own)
+            BD = None if code == own else lang_body.Dict({**base, **page_dict(root, code, path)})
+            h, st = lang_body.body(src, code, BD, rtl=pro_langs.BY[code]["dir"] == "rtl")
+            if page_ready(code, st, lang_ready):
+                body[path] = (src, BD)
+        links = set(core) | set(body)
+        for path, (src, BD) in body.items():
+            if path == ART:
+                nt = nav_texts().get(ART, ({}, {}))
+                title, desc = (x.get("ckb") or x.get("en", "") if code == "ckb" else tr(D, code, x.get("en", "")) for x in nt)
+            else:
+                t = dict(arts)[path][own]
+                title, desc = t if code == own else (tr(D, code, t[0]), tr(D, code, t[1]))
+            made.setdefault(path, {})[code] = (src, BD, title, desc, links)
+    urls = []
+    for path, by in made.items():
+        have = set(by)
+        for code, (src, BD, title, desc, links) in by.items():
+            url = SITE + lang_path(code, path)
+            h, _st = copy_page(src, code, path, title, desc, have, mready, links, D=BD, have=have)
+            h = article_ld(h, code, path, title, desc, url)
+            out = src_file(os.path.join(root, code), path)
+            os.makedirs(os.path.dirname(out), exist_ok=True)
+            with open(out, "w", encoding="utf-8") as f:
+                f.write(h)
+            urls.append(url)
+        with open(src_file(root, path), "w", encoding="utf-8") as f:
+            f.write(mark_original(srcs[path], path, have, mready, have))
+    return urls, core_plus(core, {c: {p for p, by in made.items() if c in by} for c in ART_CODES})
+
+
+def core_plus(core, extra):
+    """the addresses that have a copy, per language: the main pages everywhere, the articles where they exist"""
+    return {c: set(core) | extra.get(c, set()) for c in codes()}
+
+
 def main(root=ROOT):
     lang_ready, mready = ready_codes(root), market_ready(root)
     D, nav, home = load_dicts(root), nav_texts(), home_texts(root)
@@ -451,6 +595,7 @@ def main(root=ROOT):
     for path in core:
         with open(src_file(root, path), encoding="utf-8") as f:
             srcs[path] = re.sub(r'<script id="ek-lp">.*?</script>', "", f.read(), flags=re.S)
+    art_urls, linked = article_copies(root, core, D, lang_ready, mready)
     n = 0
     share = {p: {} for p in core}
     ready_of = {p: set() for p in core}
@@ -460,7 +605,7 @@ def main(root=ROOT):
             title, desc = texts_for(code, path, D, nav, home)
             out = src_file(os.path.join(root, code), path)
             os.makedirs(os.path.dirname(out), exist_ok=True)
-            h, st = copy_page(srcs[path], code, path, title, desc, lang_ready, mready, set(core), names, BD, pending=True)
+            h, st = copy_page(srcs[path], code, path, title, desc, lang_ready, mready, linked[code], names, BD, pending=True)
             with open(out, "w", encoding="utf-8") as f:
                 f.write(h)
             n += 1
@@ -481,6 +626,7 @@ def main(root=ROOT):
                 urls.append(SITE + lang_path(code, path))
         with open(src_file(root, path), "w", encoding="utf-8") as f:
             f.write(mark_original(srcs[path], path, ready_of[path], mready))
+    urls += art_urls
     os.makedirs(os.path.join(root, "i18n"), exist_ok=True)
     with open(os.path.join(root, "i18n", "pages.json"), "w", encoding="utf-8") as f:
         json.dump({"ready_at": READY, "pages": share, "ready": {p: sorted(v) for p, v in ready_of.items()}},
@@ -499,6 +645,7 @@ def main(root=ROOT):
     print(f"language pages: {n} copies of {len(core)} pages in {len(codes())} languages; "
           f"{len(ready)} languages with at least one page open to search engines; {len(urls)} copies in sitemap-langs.xml "
           f"(of {n}; a copy is listed once {int(READY * 100)}% of its text is in its language)"
+          + f"; {len(art_urls)} article copies in {len(ART_CODES)} languages"
           + (f"; not built yet, skipped: {', '.join(missing)}" if missing else ""))
     for (path, what), cs in sorted(untranslated(core, D, nav, home).items()):
         print(f"::warning::search {what} of {path} is still English in {len(cs)} language(s): {' '.join(cs)}")

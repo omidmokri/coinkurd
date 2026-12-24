@@ -647,7 +647,7 @@ def build(adir=ADIR, out=ROOT, now=None):
         a = dict(a, _pub=x["_pub"])
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": a["text"]["fa"]["title"],
               "description": a["text"]["fa"]["dek"], "datePublished": AS.publish_iso(x, a),
-              "dateCreated": a.get("created_at") or a["date"], "inLanguage": ["fa", "ckb", "en"],
+              "dateCreated": a.get("created_at") or a["date"], "inLanguage": "fa",      # the other languages have their own page (build_lang_pages.py)
               "author": BP.FOUNDER,
               "publisher": {"@type": "Organization", "name": "entekhab.net"},
               "citation": [r["url"] for r in a["refs"]]}
