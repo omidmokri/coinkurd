@@ -68,7 +68,8 @@ RSI, MOKRI, OMID, ROJ = "kurdistan-roj-rsi", "kurdistani-mokri-strategy", "kurdi
 SCAN = {ROJ: ("1d", "4h", "1h", "15m"), MOKRI: ("1d", "4h", "1h", "15m"), RSI: ("1d", "4h", "1h", "15m"), OMID: ("1d", "4h", "1h", "15m")}
 CLOSED = {MOKRI}                                            # its run holds closed candles only
 AT_OPEN = {OMID}                                            # its orders fill at the open of the candle after the signal, the others' in or at the end of theirs
-WIDE = {MOKRI: 0.75, OMID: 0.6}                              # room for the indicator's own table, as a share of the candles shown
+HEAD = {OMID: 0.33}                                         # the part of the picture's height its table takes at the top
+WIDE = {MOKRI: 0.75, OMID: 0.45}                             # room for the indicator's own table, as a share of the candles shown
 REST = 610                                                  # the engine runs one market at most once in ten minutes
 CAP = {"day": 14, "15m": 5, "hour": 4}                      # new trades from the engine in 24 hours, of them on 15m, in one hour
 ECODE = re.compile(r"^(?:MK|R)?[LS](x|X|a|b|c|h|r)?$")
@@ -427,7 +428,11 @@ def words(x, tr=None, lv=None, entry=None, cur=None):
                 L.append(f"⚖️ سود تا هدف آخر {fa(f'{lv['rr']:.1f}')} برابر ضرر احتمالیه.")
             L.append(f"❌ اگه قیمت به {num(lv['stop'])} برسه، سیگنال باطله.")
         elif x["mk"]:
-            L.append("❌ اگه قیمت از لبه‌ی روبه‌روی الگو رد بشه، سیگنال باطله.")
+            L.append("🛑 حد ضرر: اندیکاتور براش عدد ننوشته؛ اگه قیمت از لبه‌ی روبه‌روی الگو رد بشه، سیگنال باطله.")
+            K.append("وەستاندنی زیان: ئیندیکاتۆرەکە ژمارەی بۆ نەنووسیوە؛ لێواری بەرامبەری نەخشەکە سنوورەکەیە.")
+        elif lv:
+            L.append("🛑 حد ضرر: اندیکاتور الان عددی براش روی چارت ننوشته.")
+            K.append("وەستاندنی زیان: ئیندیکاتۆرەکە ئێستا ژمارەی بۆ نەنووسیوە.")
         if lv and (lv["tps"] or lv["stop"]):
             K.append((f"ئامانج: {' · '.join(num(v) for v in lv['tps'])}" if lv["tps"] else "") +
                      (f" · وەستاندنی زیان: {num(lv['stop'])}" if lv["stop"] else ""))
@@ -465,8 +470,12 @@ CSS_PAGE = """.pm-top,.pm-rtb,.pm-tools,.pm-bot,.pm-side,.pm-rail,.pm-tip,.pm-ms
 .pm-leg{display:none!important}"""
 JS_READY = """([id, sym, tf]) => { const P = window.PRO, a = P && P.app && P.app.active(); if (!a || !a.bars || !a.bars.length || a.cfg.sym !== sym || a.cfg.tf !== tf) return false;
   if (!id) return true; const s = P.ind.OURS && P.ind.OURS.sceneOf('our_' + id.replace(/[^a-z0-9]/g, ''), sym, tf, null); return !!(s && s.st === 'ok' && a.cfg.inds.some(x => x.id === 'our_' + id.replace(/[^a-z0-9]/g, ''))); }"""
-JS_VIEW = """([from, to, pad]) => { const a = window.PRO.app.active(), b = a.bars; const at = t => { let j = 0; for (let i = 0; i < b.length; i++) if (b[i].t <= t) j = i; return j; };
-  const l = at(from), r = at(to); a.chart.timeScale().setVisibleLogicalRange({ from: l - 1, to: r + pad }); return [l, r, b.length, b[r].t, b[r].c]; }"""
+JS_VIEW = """([from, to, pad, lv, top]) => { const app = window.PRO.app.active(), b = app.bars, n = b.length - 1; const at = t => { let j = 0; for (let i = 0; i < b.length; i++) if (b[i].t <= t) j = i; return j; };
+  const r = at(to), end = n - r <= 12 ? n : r, l = Math.max(0, at(from) + (end - r)); app.chart.timeScale().setVisibleLogicalRange({ from: l - 1, to: end + pad });
+  if (lv) { let lo = Infinity, hi = -Infinity; for (let i = l; i <= Math.min(n, end + Math.floor(pad)); i++) { lo = Math.min(lo, b[i].l); hi = Math.max(hi, b[i].h); }
+    const R = hi - lo; lv.forEach(p => { if (p > lo - R * 0.8 && p < hi + R * 0.8) { lo = Math.min(lo, p); hi = Math.max(hi, p); } });
+    const H = (hi - lo) / (1 - top - 0.05); app.main.priceScale().setVisibleRange({ from: lo - 0.05 * H, to: hi + top * H }); }
+  return [l, end, b.length, b[r].t, b[r].c]; }"""
 JS_MARK = """([t, price, up, text]) => { const a = window.PRO.app.active(), b = a.bars; let j = 0; for (let i = 0; i < b.length; i++) if (b[i].t <= t) j = i;
   const x = a.chart.timeScale().logicalToCoordinate(j), y = a.main.priceToCoordinate(price); if (x == null || y == null) return false;
   const e = document.createElement('div'); e.textContent = (up ? '▲ ' : '▼ ') + text; e.dir = 'ltr';
@@ -565,11 +574,14 @@ def picture(x, tr=None, sc=None, lv=None):
             a, b = view(x, tr, sc)
             # room on the right for the indicator's own table and for the names of its targets
             pad = round((WIDE.get(x["ind"], 0.42) if engine else 0.08) * (b - a) / SEC[x["tf"]])
-            got = pg.evaluate(JS_VIEW, [a, b, pad])
+            # the script's table lies at the top right: the candles and this trade's levels are shown below it, not under it
+            show = [v for v in [lv["entry"], lv["stop"], lv["now"], *lv["tps"]] if v] if engine and lv else None
+            args = [a, b, pad, show, HEAD.get(x["ind"], 0.06)]
+            got = pg.evaluate(JS_VIEW, args)
             if got[1] - got[0] < 40 or got[3] != b:
                 raise RuntimeError(f"the chart does not hold the candle of the signal ({got}, {b})")
             pg.wait_for_timeout(1500)
-            pg.evaluate(JS_VIEW, [a, b, pad])
+            pg.evaluate(JS_VIEW, args)
             pg.wait_for_timeout(700)
             if not engine:
                 pg.evaluate(JS_MARK, [b, x["price"], x["side"] == "buy", num(x["price"])])
@@ -878,7 +890,8 @@ def note(folder, desk, scan):
     except Exception:
         o = {}
     o["scan"] = dict(scan.n, at=int(time.time()), markets=sum(1 for q in scan.due.values() if not q[1]), waiting=len(desk.jobs),
-                     posted=[f"{time.strftime('%d %H:%M', time.gmtime(q[0]))} {q[1]} {q[2]} {q[3]} {q[4]}" for q in desk.d["new"][-12:]])
+                     posted=[f"{time.strftime('%d %H:%M', time.gmtime(q[0]))} {q[1]} {q[2]} {q[3]} {q[4]}" for q in desk.d["new"][-12:]],
+                     messages=[[time.strftime("%d %H:%M", time.gmtime(v[0])), v[1]] for v in sorted(desk.d["sent"].values()) if v[1]][-12:])
     with open(p, "w", encoding="utf-8") as f:
         json.dump(o, f)
 
