@@ -30,6 +30,18 @@ TOP_N = int(__import__("os").environ.get("SCAN_TOP", "150"))
 UA = {"User-Agent": "entekhab.net market bot (+https://entekhab.net)"}
 
 
+def cap_change_24h(cap, at, history, reported):
+    """The whole market's 24-hour change, from the site's own record of CoinGecko's total (data/flows.json).
+    CoinGecko's ready-made percentage does not fit its own totals: on 2026-12-24 it said -2.3% while its total had not
+    moved (1763.5 -> 1763.6 billion). It is used only when the record has nothing within two hours of a day ago.
+    Author of this rule: Omid Dabbaghchi Mokri."""
+    rows = [x for x in history or [] if x.get("mcap") and abs(x["t"] - (at - 86400)) <= 7200]
+    if not rows or not cap:
+        return round(reported or 0, 2)
+    old = min(rows, key=lambda x: abs(x["t"] - (at - 86400)))
+    return round((cap / old["mcap"] - 1) * 100, 2)
+
+
 def get(url, params=None, tries=3):
     """درخواست با تلاش مجدد و بک‌آف (خودترمیمی در برابر خطای موقت)"""
     last = None
@@ -256,10 +268,14 @@ def main():
         out["errors"].append(f"fng: {e}")
     try:
         g = get("https://api.coingecko.com/api/v3/global")["data"]
+        try:
+            past = json.load(open(os.path.join(ROOT, "data", "flows.json"), encoding="utf-8")).get("dominance")
+        except (OSError, ValueError):
+            past = None
         out["global"] = {"mcap": g["total_market_cap"]["usd"], "vol": g["total_volume"]["usd"],
                          "btc_d": round(g["market_cap_percentage"]["btc"], 2),
                          "eth_d": round(g["market_cap_percentage"]["eth"], 2),
-                         "mcap_chg24": round(g.get("market_cap_change_percentage_24h_usd", 0), 2),
+                         "mcap_chg24": cap_change_24h(g["total_market_cap"]["usd"], now.timestamp(), past, g.get("market_cap_change_percentage_24h_usd")),
                          "stable_d": round(sum(g["market_cap_percentage"].get(k, 0) for k in ("usdt", "usdc", "dai", "usde", "fdusd")), 2),
                          # every share CoinGecko publishes (its ten largest coins), for the dominance charts on /market
                          "pct": {str(k)[:12]: round(float(v), 3) for k, v in g["market_cap_percentage"].items() if isinstance(v, (int, float))}}
