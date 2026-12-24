@@ -1,25 +1,36 @@
-# Omid Dabbaghchi Mokri: do the engine's trades stand on Binance's candles? (outputs only)
-import sys, time, collections, requests
+# -*- coding: utf-8 -*-
+# Omid Dabbaghchi Mokri: the engine's trades against Binance, and the live scan with a stand-in for Telegram (nothing is sent)
+import sys, time, os, logging, threading, collections, requests
 sys.path.insert(0, "scripts"); import bot_signals as B
 from concurrent.futures import ThreadPoolExecutor
+out = sys.argv[1] if len(sys.argv) > 1 else "out"; os.makedirs(out, exist_ok=True)
+logging.basicConfig(level=logging.INFO, stream=sys.stdout, format="%(asctime)s %(message)s"); logging.getLogger("urllib3").setLevel(30)
 def one(k):
-    i, s, tf = k; sc = B.scene(i, s, tf); r = []
-    if not sc: return k, None
-    now = time.time(); ev = [x for x in B.events(i, s, tf, sc, now) if now - x["at"] < 900 * B.SEC[tf]]
+    i, s, tf = k; sc = B.scene(i, s, tf); g, bad = 0, []
+    if not sc: return k, None, []
+    now = time.time()
     kl = requests.get(B.BINANCE[0] + "/api/v3/klines", params={"symbol": s + "USDT", "interval": tf, "limit": 1000}, timeout=15).json()
     K = {int(q[0]) // 1000: q for q in kl}
-    for x in ev:
-        t = x.get("bar") or x["at"] - B.SEC[tf]; q = K.get(t)
-        if not q: r.append((x["kind"], "no candle", t)); continue
-        o, h, l, c = map(float, q[1:5])
-        ok = B.near(c, x["price"]) if x["kind"] == "entry" else l * .998 <= x["price"] <= h * 1.002
-        if not ok:
-            hit = [j for j in range(-6, 7) if K.get(t + j * B.SEC[tf]) and B.near(float(K[t + j * B.SEC[tf]][4]), x["price"], 1e-4)]
-            r.append((x["kind"], x["code"], time.strftime("%d %H:%M", time.gmtime(t)), x["price"], (o, h, l, c), "close of bar", hit))
-        else: r.append("ok")
-    return k, r
-K = [(i, s, tf) for i in B.SCAN for s in ("BTC", "XRP", "SOL", "ADA", "DOGE") for tf in ("15m", "1h", "4h")]
-with ThreadPoolExecutor(5) as ex: R = list(ex.map(one, K))
-for k, r in R:
-    if r is None: print(k, "none"); continue
-    print(k, "ok", r.count("ok"), "bad", [q for q in r if q != "ok"][:4])
+    for x in B.events(i, s, tf, sc, now):
+        q = K.get(x["bar"])
+        if not q: continue
+        ok = B.near(float(q[4 if i in B.AT_CLOSE else 1]), x["price"], .002) if x["kind"] == "entry" else float(q[3]) * .998 <= x["price"] <= float(q[2]) * 1.002
+        if ok: g += 1
+        else: bad.append((x["kind"], x["code"], x["price"], q[1:5]))
+    return k, g, bad
+def check():
+    K = [(i, s, tf) for i in B.SCAN for s in B.COINS for tf in ("1h", "4h")]
+    with ThreadPoolExecutor(3) as ex: R = list(ex.map(one, K))
+    print("CHECK ok", sum(g or 0 for k, g, b in R), "none", [k for k, g, b in R if g is None], "bad", [(k, b[:2]) for k, g, b in R if b])
+th = threading.Thread(target=check); th.start()
+n = [500]
+def post(text, img, root):
+    n[0] += 1; print("POST", n[0], "root", root, "img", len(img or b"") // 1024, text.replace("\n", " | ")); open(f"{out}/{n[0]}.jpg", "wb").write(img or b""); return "ok", n[0]
+D = B.Desk("/tmp/desk", post, lambda *a: print("EDIT", a[0]) or True, print); D.d["esince"] = time.time() - 3000; D.d["since"] = time.time() - 60
+S = B.Scan(D); T0 = time.time(); END = float(os.environ.get("LAB", "150"))
+while time.time() - T0 < END:
+    a = time.time(); S.round()
+    if D.jobs: print("jobs", list(D.jobs))
+    D.step(); print("round", round(time.time() - a, 1), S.n, "fresh", sum(1 for q in S.due.values() if not q[1]), "of", len(S.keys)); time.sleep(3)
+th.join()
+print("left", collections.Counter((k[0], k[2], q[1]) for k, q in S.due.items() if q[1]).most_common(40)); print(D.d["new"])
