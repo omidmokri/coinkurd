@@ -69,11 +69,11 @@
     if (!t.t0 || !t.t1 || t.t1 > now + HR) return Promise.reject(none()); if (t.mk !== 'c' && t.mk !== 'fx') return Promise.reject(none());
     return dget(key).then(function (h) {
       if (h && h.b && (h.end || now - h.at < 6 * HR)) return h.b;
-      var list = t.mk === 'fx' ? [['store', 15 * MIN], ['store', HR]] : C.STORE[t.y] ? [['ohlc', HR]] : C.HYPER[t.y] ? [['hyper', MIN], ['hyper', HR]] : [['binance', MIN], ['bybit', MIN]], miss = 0;
+      var list = t.mk === 'fx' ? [['store', 15 * MIN], ['store', HR]] : C.STORE[t.y] ? [['ohlc', HR]] : C.HYPER[t.y] ? [['hyper', MIN], ['hyper', HR]] : [['binance', MIN], ['bybit', MIN]], miss = 0, seen = null;      /* seen: where the price really was at the entry, for the message */
       return (function next(i) {
-        if (i >= list.length) { var e = none(); e.mis = miss; return Promise.reject(e); } var src = list[i][0], tag = src + t.y + list[i][1]; if (NOPE[tag]) return next(i + 1);
+        if (i >= list.length) { var e = none(); e.mis = miss; e.seen = seen; return Promise.reject(e); } var src = list[i][0], tag = src + t.y + list[i][1]; if (NOPE[tag]) return next(i + 1);
         return read(src, t.y, C.plan(t.t0, t.t1, now, list[i][1])).then(function (b) {
-          if (!b.length || b[0][0] > t.t0 + 2 * Math.max(list[i][1], b[0][5]) + (t.mk === 'fx' ? 3 * DAY : 0)) return next(i + 1); if (fits && !fits(b)) { miss = 1; return next(i + 1); }
+          if (!b.length || b[0][0] > t.t0 + 2 * Math.max(list[i][1], b[0][5]) + (t.mk === 'fx' ? 3 * DAY : 0)) return next(i + 1); if (fits && !fits(b)) { miss = 1; seen = seen || [b[0][3], b[0][2]]; return next(i + 1); }
           var v = { b: b, at: now, end: now > t.t1 + 30 * DAY }; return dput(key, v).then(function () { return b; });
         }, function (e) { if (e.none) { if (t.mk !== 'fx') NOPE[tag] = 1; return next(i + 1); } if (i + 1 < list.length && t.mk !== 'fx') return next(i + 1).catch(function (z) { throw z.none && !z.mis ? e : z; }); throw e; });
       })(0);

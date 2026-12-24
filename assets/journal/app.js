@@ -32,6 +32,7 @@
   /* own names: most browsers have no Sorani of their own and would fall back to English */
   var WD = { fa: ['یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه', 'شنبه'], ckb: ['یەکشەممە', 'دووشەممە', 'سێشەممە', 'چوارشەممە', 'پێنجشەممە', 'هەینی', 'شەممە'], en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] },
     MN = { ckb: ['کانوونی دووەم', 'شوبات', 'ئازار', 'نیسان', 'ئایار', 'حوزەیران', 'تەممووز', 'ئاب', 'ئەیلوول', 'تشرینی یەکەم', 'تشرینی دووەم', 'کانوونی یەکەم'], en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] };
+  function fresh() { try { window.dispatchEvent(new Event('resize')); } catch (x) { } }      /* the page's section list at the side reads the new tab's headings */
   function wday(i, len) { var n = (WD[lang()] || WD.en)[i]; return n == null ? String(i) : len === 'narrow' ? (n === 'هەینی' ? 'هـ' : n.charAt(0)) : n; }
   function dur(ms) { var h = ms / HR; return h < 1 ? nf(ms / 6e4, 0) + t('d_mn') : h < 48 ? nf(h, 1) + t('d_hr') : nf(h / 24, 1) + t('d_dy'); }
   function dnum(v) { var n = J.num(v); return isFinite(n) ? n : null; }
@@ -240,7 +241,7 @@
     (demo ? Promise.resolve(demo.paths[x.id]) : C.path(x, fits(x))).then(function (b) {
       if (!document.getElementById('jx-t')) return; if (!b) throw { none: 1 }; if (!demo && (!x.hs || stale(x))) { ['lo', 'hi', 'af', 'afs'].forEach(function (k) { delete x[k]; }); Object.assign(x, J.heat(x, b)); x.rd = Date.now(); saveT([x]); }
       candles(x, b, p); if (p) { var rp = J.replay(Object.assign({}, x, { sl: p.sl, cm: r.m }), b, { sl: 'orig', ts: ladR(p, x), be: p.be > 0 ? p.be : 0 }), el = document.querySelector('#jx-dr b'); if (el) el.innerHTML = rp ? RR(rp.R) : '—'; }
-    }, function (z) { if (!document.getElementById('jx-t')) return; document.getElementById('jx-t').hidden = true; note.textContent = t(z.none ? (z.mis ? 'd_mis' : 'd_no') : 'x_net'); if (z.none && !demo && !x.hs) { x.hs = z.mis ? 'm' : 'n'; saveT([x]); } });
+    }, function (z) { if (!document.getElementById('jx-t')) return; document.getElementById('jx-t').hidden = true; note.textContent = t(z.none ? (z.mis ? 'd_mis' : 'd_no') : 'x_net') + (z.mis && z.seen ? ' ' + t('d_seen').replace('{a}', px(z.seen[0])).replace('{b}', px(z.seen[1])) : ''); if (z.none && !demo && !x.hs) { x.hs = z.mis ? 'm' : 'n'; saveT([x]); } });
   }
   function ladR(p, x) { var d = Math.abs(x.e - p.sl), L = p.lad && p.lad.length ? p.lad : p.tp ? [[p.tp, 100]] : []; return L.map(function (l) { return [(l[0] - x.e) * x.s / d, l[1]]; }); }
   function candles(x, B, p) {
@@ -597,7 +598,7 @@
     if (pv.n) h += '<p class="jx-note"><b>' + e(t('k_prev')) + ':</b> ' + e(pv.n) + '</p>';
     if (!A.length) h += '<p class="jx-note">' + e(t('k_no')) + '</p>'; else {
       var cmp = function (v, f) { return q.n ? e(t('k_cmp')) + ' ' + f(v) : ''; }, un = A.filter(function (r) { return !r.t.pl; }).length;
-      h += '<section class="jx-c"><div class="jx-ks">' + kpi(t('s_n'), num(s.n, 0), cmp(q.n, function (v) { return num(v, 0); })) + kpi(t('s_sum'), RR(s.sum, 1), cmp(q.sum, function (v) { return RR(v, 1); })) + kpi(t('s_win'), pc(s.win), cmp(q.win, pc)) + kpi(t('s_net'), money(s.net)) + kpi(t('s_dd'), s.dd == null ? '—' : RR(-s.dd, 1)) + '</div>' + (un && ideas().some(function (i) { return i.jx; }) ? '<p class="jx-note">' + num(un, 0) + ' ' + e(t('k_unp')) + '</p>' : '') + '<div class="jx-g">' + [[X[X.length - 1], 'k_best'], [X[0], 'k_worst']].map(function (z) { var x = z[0].t; return '<button type="button" class="jx-c jx-pb" data-a="open" data-v="' + e(x.id) + '" data-j="' + e(x.j) + '"><small>' + e(t(z[1])) + '</small><b dir="ltr">' + e(x.y) + '</b> ' + (z[0].R != null ? RR(z[0].R) : money(z[0].net)) + '</button>'; }).join('') + '</div>' + (s.nR ? '<div class="jx-row">' + btn('kpic', t('k_pic'), 's') + btn('ktxt', t('k_txt'), 's') + btn('ktg', t('k_tg'), 's') + '</div>' : '') + '</section>';
+      h += '<section class="jx-c"><div class="jx-ks">' + kpi(t('s_n'), num(s.n, 0), cmp(q.n, function (v) { return num(v, 0); })) + kpi(t('s_sum'), RR(s.sum, 1), cmp(q.sum, function (v) { return RR(v, 1); })) + kpi(t('s_win'), pc(s.win), cmp(q.win, pc)) + kpi(t('s_net'), money(s.net)) + kpi(t('s_dd'), s.dd == null ? '—' : RR(-s.dd, 1)) + '</div>' + (un && ideas().some(function (i) { return i.jx; }) ? '<p class="jx-note">' + num(un, 0) + ' ' + e(t('k_unp')) + '</p>' : '') + '<div class="jx-g">' + [[X[X.length - 1], 'k_best'], [X[0], 'k_worst']].map(function (z) { var x = z[0].t; return '<button type="button" class="jx-c jx-pb" data-a="open" data-v="' + e(x.id) + '" data-j="' + e(x.j) + '"><small>' + e(t(z[1])) + '</small> <b dir="ltr">' + e(x.y) + '</b> ' + (z[0].R != null ? RR(z[0].R) : money(z[0].net)) + '</button>'; }).join('') + '</div>' + (s.nR ? '<div class="jx-row">' + btn('kpic', t('k_pic'), 's') + btn('ktxt', t('k_txt'), 's') + btn('ktg', t('k_tg'), 's') + '</div>' : '') + '</section>';
     }
     b.innerHTML = h + '<section class="jx-c jx-fm">' + fld(t('k_l1'), '<textarea data-w="w" rows="3" maxlength="600" dir="auto">' + e(n.w || '') + '</textarea>', 'w') + fld(t('k_l2'), '<input data-w="n" maxlength="200" dir="auto" value="' + e(n.n || '') + '">', 'w') + '</section>';
   }
@@ -655,7 +656,7 @@
   /* ================================================================ what a press does */
   function click(ev) {
     var b = ev.target.closest('[data-a]'); if (!b || b.disabled) return; var a = b.dataset.a, v = b.dataset.v, p;
-    if (a === 'tab') { V.tab = v; draw(); try { history.replaceState(null, '', '#' + v); } catch (x) { } } else if (a === 'jr') { H.act = v; saveH(); draw(); } else if (a === 'range') { V.r = v; draw(); } else if (a === 'kind') { V.k[v] = V.k[v] ? 0 : 1; if (!V.k.l && !V.k.p && !V.k.b) V.k[v] = 1; draw(); }
+    if (a === 'tab') { V.tab = v; draw(); fresh(); try { history.replaceState(null, '', '#' + v); } catch (x) { } } else if (a === 'jr') { H.act = v; saveH(); draw(); } else if (a === 'range') { V.r = v; draw(); } else if (a === 'kind') { V.k[v] = V.k[v] ? 0 : 1; if (!V.k.l && !V.k.p && !V.k.b) V.k[v] = 1; draw(); }
     else if (a === 'imp') { if (demo) demoOff(); dImport(); } else if (a === 'add') { if (demo) demoOff(); var m = modal(t('b_add'), '<form id="jx-af" class="jx-fm">' + tradeForm(null) + '<div class="jx-row w"><button class="jx-b p" type="submit">' + e(t('save')) + '</button></div></form>', 1); m.querySelector('#jx-af').onsubmit = function (z) { z.preventDefault(); if (putTrade(null, form(z.target), z.target)) { shut(); draw(); } }; m.querySelector('[name=y]').focus(); }
     else if (a === 'set') dSet(); else if (a === 'hl') { if (demo) demoOff(); dHyper(); } else if (a === 'demo') demoOn(); else if (a === 'demox') demoOff(); else if (a === 'bring') bring(); else if (a === 'paste') sniffed([J.csv(document.getElementById('jx-paste').value)], '');
     else if (a === 'jnew') { if (H.js.length >= 5) return toast(t('o_max')); var id = '2'; while (jr(id)) id = String(+id + 1); H.js.push({ id: id, n: t('j_new') + ' ' + id, cu: '$', bal: null, ru: null, pa: 0 }); H.act = id; saveH(); draw(); dSet(); }
@@ -696,7 +697,7 @@
     get H() { return H; }, get ALL() { return ALL; }, get demo() { return demo; }, get busy() { return !!DLG; } });
   (window.JXMOD || []).forEach(function (f) { f(X); });
   function arrive(h) { var m = /^([a-z]+)=(.*)$/.exec(h); if (m && X.arrive[m[1]]) { X.arrive[m[1]](decodeURIComponent(m[2])); return true; } return false; }
-  var hs = location.hash.slice(1); if (TABS.indexOf(hs) >= 0 || X.tabs[hs]) V.tab = hs; link(); draw(); arrive(hs); window.addEventListener('hashchange', function () { var h = location.hash.slice(1); if (h !== V.tab && (TABS.indexOf(h) >= 0 || X.tabs[h])) { V.tab = h; draw(); } else arrive(h); });
+  var hs = location.hash.slice(1); if (TABS.indexOf(hs) >= 0 || X.tabs[hs]) V.tab = hs; link(); draw(); arrive(hs); window.addEventListener('hashchange', function () { var h = location.hash.slice(1); if (h !== V.tab && (TABS.indexOf(h) >= 0 || X.tabs[h])) { V.tab = h; draw(); fresh(); } else arrive(h); });
   if (hs === 'import') dImport(); else if (hs === 'demo') demoOn(); else if (/^pb=/.test(hs)) { var u0 = J.unshare(hs.slice(3)); if (u0) dBookEdit(null, u0); }
   /* once the page rests: new fills of a followed address, and trades whose 30-day watch has moved on */
   function quiet() {
