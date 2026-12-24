@@ -482,7 +482,8 @@ html.nx-lite .hx-fr{-webkit-backdrop-filter:none;backdrop-filter:none;background
 html.nx-room #nxr .nxr-home{display:flex}
 #nxr .nxr-sep{flex:0 0 1px;align-self:stretch;margin:7px 4px;background:rgba(255,255,255,.14)}
 #nxr .nxr-sat{color:var(--nx-gold)}
-@media (min-width:1181px) and (max-width:1440px){#nxr a{padding:0 9px}#nxr{padding-left:92px}}   /* the support button stands on the left end of the rail there (2026-12-24, Omid Dabbaghchi Mokri) */
+@media (min-width:1181px) and (max-width:1600px){#nxr a{padding:0 9px}#nxr{padding-inline-end:92px}}   /* the support button stands on the far end of the rail there, left in right-to-left languages and right in the others (2026-12-24, Omid Dabbaghchi Mokri) */
+@media (min-width:1181px) and (max-width:1320px){#nxr a{padding:0 6px;font-size:.75rem}#nxr{padding-inline-end:112px}}
 html.ek-mopen #nxr{display:none}
 html.ek-v3 #ekpv{left:auto;right:12px;bottom:16px}
 html.ek-v3 #ekpv>div{white-space:nowrap}
