@@ -59,4 +59,5 @@ ok "the bot runs with the new token"
 OKS=0; for _ in 1 2 3; do if saves; then OKS=1; break; fi; sleep 10; done
 [ "$OKS" = 1 ] || { put "$T/old"; start || true; die "the bot could not save to GitHub with the new token; the old one is back"; }
 ok "the bot can save to GitHub with it"
-echo "=== DONE. Now the OLD tokens can be deleted on GitHub: Settings > Developer settings > Fine-grained tokens. Keep only the new one ==="
+echo "=== DONE. Now ONE token can be deleted on GitHub (Settings > Developer settings > Fine-grained tokens):"
+echo "===   entekhab-server-telegram-bot   . Leave every other token there as it is ==="
