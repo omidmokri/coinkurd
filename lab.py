@@ -1,7 +1,22 @@
-# Omid Dabbaghchi Mokri: what the live site serves, and the trade behind message 288703
-import sys, time, requests
+# Omid Dabbaghchi Mokri: every open trade: is the stop its own table states also in our levels (nothing is sent)
+import sys, time, os, re
 sys.path.insert(0, "scripts"); import bot_signals as B
-h = requests.get(B.SITE + "/market/").text; print("live", h.count("ours.js?v=23"), h.count("pine.js?v=18"))
-sc = B.scene(B.RSI, "DOGE", "1h"); print([t for t in sc["TR"] if t["et"] > time.time() - 86400])
-for t in sc["T"]: print([c.get("tx") for c in t["cells"]])
-k = requests.get(B.BINANCE[0] + "/api/v3/klines", params={"symbol": "DOGEUSDT", "interval": "1h", "limit": 4}).json(); print([(time.strftime("%H:%M", time.gmtime(q[0] / 1000)), q[1:5]) for q in k])
+from concurrent.futures import ThreadPoolExecutor
+os.makedirs("out", exist_ok=True)
+def one(k):
+    sc = B.scene(*k); r = []
+    if not sc: return k, None
+    for t in sc["TR"]:
+        if t.get("xt"): continue
+        for x in B.events(*k, dict(sc, TR=[t]), time.time()):
+            lv = B.levels(x, t, sc); r.append((x["code"], x["price"], {a: lv.get(a) for a in ("stop", "now", "rsi", "tps")}))
+    tb = [re.sub("[\u200e\u200f\u2066-\u2069]", "", str(c.get("tx"))) for q in sc["T"] for c in q["cells"] if re.search("@ |باز|TP · SL|RSI ↩ |⛔|💵|🛑", str(c.get("tx")))]
+    return k, (r, tb[:6]) if r else None
+K = [(i, s, tf) for i in (B.RSI, B.MOKRI, B.ROJ) for s in B.COINS if s != "TON" for tf in ("15m", "1h", "4h", "1d")]
+with ThreadPoolExecutor(4) as ex:
+    for k, v in ex.map(one, K):
+        if v: print(k, *v)
+x = None; sc = B.scene(B.RSI, "DOGE", "1h")
+for q in B.events(B.RSI, "DOGE", "1h", sc, time.time()):
+    if q["kind"] == "entry": x = q
+tr = B.match(x, sc); lv = B.levels(x, tr, sc); open("out/s.jpg", "wb").write(B.picture(x, tr, sc, lv)); print(B.words(x, tr, lv))
