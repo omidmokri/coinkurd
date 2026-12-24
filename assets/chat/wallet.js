@@ -83,6 +83,7 @@
     off_send: ['مینت در دسترس نیست. بدون اینترنت می‌شود توکن {1} را از پول خُرد همین کیف ساخت. بسازم؟', 'مینت بەردەست نییە. بێ ئینتەرنێت دەکرێت تۆکنی {1} لە وردەپارەی هەر ئەم جزدانە دروست بکرێت. دروستی بکەم؟', 'The mint cannot be reached. Without internet a token of {1} can be made from this wallet’s small change. Make it?'],
     off_near: ['بدون اینترنت این مبلغ دقیق ساخته نمی‌شود، چون پول خُرد لازم در کیف نیست. نزدیک‌ترین مبلغ {1} است. همان را بسازم؟', 'بێ ئینتەرنێت ئەم بڕە بە تەواوی دروست ناکرێت، چونکە وردەپارەی پێویست لە جزداندا نییە. نزیکترین بڕ {1}ە. هەر ئەوە دروست بکەم؟', 'Without internet this exact amount cannot be made, because the wallet lacks the right small change. The nearest amount is {1}. Make that instead?'],
     off_none: ['بدون اینترنت از پول خُرد این کیف توکنی با این مبلغ یا کمتر ساخته نمی‌شود.', 'بێ ئینتەرنێت لە وردەپارەی ئەم جزدانە تۆکنێک بەم بڕە یان کەمتر دروست ناکرێت.', 'Without internet no token of this amount or less can be made from this wallet’s small change.'],
+    fee_l: ['هر مینت می‌تواند برای جابه‌جایی کارمزد کوچکی بردارد؛ برای همین موجودی شما ممکن است یکی دو ساتوشی بیشتر از مبلغ توکن کم شود.', 'هەر مینتێک دەتوانێت بۆ گواستنەوە کرێیەکی بچووک وەربگرێت؛ بۆیە لەوانەیە باڵانسەکەت یەک دوو ساتۆشی زیاتر لە بڕی تۆکنەکە کەم بێتەوە.', 'A mint may take a small fee for moving money, so your balance can drop by a satoshi or two more than the amount of the token.'],
     send_l: ['قرار است جایی بدون اینترنت پول بدهید؟ توکن را از قبل، وقتی اینترنت دارید، همین‌جا بسازید. در فهرست پایین می‌ماند و با بلوتوث هم فرستاده می‌شود.', 'دەتەوێت لە شوێنێکی بێ ئینتەرنێت پارە بدەیت؟ تۆکنەکە پێشتر، کاتێک ئینتەرنێتت هەیە، هەر لێرە دروست بکە. لە لیستی خوارەوە دەمێنێتەوە و بە بلوتوسیش دەنێردرێت.', 'Paying somewhere without internet? Make the token here beforehand, while you are online. It stays in the list below and can be sent over Bluetooth too.'],
     ln_out_l: ['در کیف پول لایتنینگ خودتان «دریافت» را بزنید، مبلغ را بنویسید و صورتحساب lnbc… را اینجا بگذارید. نشانی لایتنینگ (مثل ایمیل) اینجا کار نمی‌کند.', 'لە جزدانی لایتنینگی خۆتدا «وەرگرتن» دابگرە، بڕەکە بنووسە و پسوڵەی lnbc… لێرە دابنێ. ناونیشانی لایتنینگ (وەک ئیمەیڵ) لێرە کار ناکات.', 'In your own Lightning wallet press “Receive”, write the amount and paste its lnbc… invoice here. A Lightning address (like an email) does not work here.'],
     pend_pay: ['پرداخت در راه است و هنوز نتیجه‌اش معلوم نیست. {1} کنار گذاشته شد؛ اگر پرداخت نشود خودش برمی‌گردد.', 'دانەکە لە ڕێگایە و هێشتا ئەنجامی دیار نییە. {1} خرایە لاوە؛ ئەگەر نەدرا خۆی دەگەڕێتەوە.', 'The payment is on its way and its result is not known yet. {1} is set aside; if it is not paid, it comes back by itself.'],
@@ -545,6 +546,7 @@
     var s = sec(T('send_tok')), sel = mintSelect(), a = amountIn(), row = el('div', 'ch-row'); row.appendChild(sel); row.appendChild(a); s.appendChild(row);
     var out = el('div', 'ch-wout');
     s.appendChild(el('p', 'ch-note', T('send_l')));
+    s.appendChild(el('p', 'ch-note', T('fee_l')));
     s.appendChild(btn('ch-pri', T('send_go'), function () {
       var n = Math.floor(+a.value), mint = sel.value; if (!(n > 0)) { a.focus(); return; }
       if (sum(S.mints[mint].proofs) < n) { note(T('not_enough'), true); return; }
@@ -569,7 +571,8 @@
         offline();
       });
     }));
-    s.appendChild(out); if (lastTok) { showToken(out, lastTok); }
+    /* a token taken back or already used must not stay on show: someone would send a dead text */
+    s.appendChild(out); if (lastTok && S.sent.some(function (x) { return x.token === lastTok; })) { showToken(out, lastTok); } else { lastTok = ''; }
     var l = sec(T('ln_out')); l.appendChild(el('p', 'ch-note', T('ln_out_l')));
     var inv = el('textarea', 'ch-win ch-wta'); inv.rows = 2; inv.dir = 'ltr'; inv.placeholder = T('inv_ph'); inv.setAttribute('aria-label', T('ln_out')); inv.spellcheck = false;
     var sel2 = mintSelect(true); if (mintList(true).length) { l.appendChild(sel2); l.appendChild(inv);
@@ -614,6 +617,7 @@
       var gone = S.sent.filter(function (x) { return x._spent; });
       S.sent.forEach(function (x) { if (x._st) { x._st.textContent = x._spent ? T('redeemed') : x._spent === false ? T('unspent') : ''; } });
       if (gone.length) { S.sent = S.sent.filter(function (x) { return !x._spent; }); save(); }
+      if (gone.some(function (x) { return x.token === lastTok; })) { lastTok = ''; var o = body.querySelector('.ch-wout'); if (o) { o.textContent = ''; } }
       note('');
     });
   }
