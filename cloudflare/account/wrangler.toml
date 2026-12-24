@@ -12,7 +12,8 @@ routes = [{ pattern = "api.entekhab.net", custom_domain = true }]
 SITE_ORIGIN = "https://entekhab.net"
 API_ORIGIN = "https://api.entekhab.net"
 RP_ID = "entekhab.net"
-EXTRA_ORIGINS = "https://www.entekhab.net"
+# the second one is the Android app itself (its passkeys): the SHA-256 of the signing certificate, public in app/app.json
+EXTRA_ORIGINS = "https://www.entekhab.net,android:apk-key-hash:ekI3rmKYEl7q6U-SoqB8v5JcWcijFRkq184V_BUJdT4"
 TG_BOT_NAME = ""
 EMAIL_FROM = ""
 EMAIL_DAILY = "90"

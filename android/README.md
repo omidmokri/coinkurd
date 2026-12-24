@@ -49,6 +49,16 @@ notification; `GuardActivity.java` lists it with Uninstall / Delete buttons. Ope
 Test on emulators (Android 7 and 13, EICAR test file, a clean file, an app from outside a store):
 `.github/workflows/android-guard-test.yml` with `guard-test.sh`.
 
+## Passkeys — version 1.5.0
+
+Author: Omid Dabbaghchi Mokri. `WebauthnSwitch.java` turns on the WebView's own passkeys (WebAuthn "for app" mode, Android 9
+and later with a recent WebView). When they are on, the user agent ends with `EntekhabPasskey/1` and the account page shows
+the passkey button; otherwise everything stays as before. Three things have to agree, or Android or the account service
+refuses: the APK's signing certificate, `get_login_creds` in `/.well-known/assetlinks.json`, and the app's origin
+(`android:apk-key-hash:…`, the base64url SHA-256 of that certificate) in `EXTRA_ORIGINS` of `cloudflare/account`.
+The same version opens the link that comes back from a sign-in also when Android had closed the app meanwhile.
+Test (emulator, throwaway key, stand-in account service): `.github/workflows/android-signin-test.yml`.
+
 ## Licence
 
 GNU GPL v3 or later, with the author attribution kept as an additional term: see [LICENSE](LICENSE).

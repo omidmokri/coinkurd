@@ -14,6 +14,7 @@
   var inApp = !isApp && /; wv\)|FBAN|FBAV|Instagram|Line\/|Telegram|MicroMessenger/i.test(UA);
   var android = /Android/i.test(UA), ios = /iPhone|iPad|iPod/i.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
   var mobile = android || ios || isApp;
+  var appNoPk = isApp && !/EntekhabPasskey\//.test(UA);      // app 1.5.0 and later says when passkeys work in it
   var hasPasskey = !!(window.PublicKeyCredential && navigator.credentials && navigator.credentials.create);
   var handBack = null, extHand = null, walletPick = false, googleOut = false, pasteOpen = false, pkPick = false, away = false;
   var me = null, msg = null, busy = false, pend = null, entered = false, msgShown = null, confirmDel = false, emailOpen = false, pendingEmail = null, lastResult = null, open = false;
@@ -371,7 +372,7 @@
     var P = (me && me.providers) || {}, grid = el('div', { class: 'ek-ac-grid' + (linked ? ' sm' : '') }), i = 0;
     ['google', 'github', 'telegram', 'wallet', 'passkey', 'email'].forEach(function (p) {
       if (!P[p]) return;
-      if (p === 'passkey' && (!hasPasskey || extHand || isApp)) return;   // the app's WebView has no passkeys (said under the tiles)
+      if (p === 'passkey' && (!hasPasskey || extHand || appNoPk)) return;   // an older app's WebView has no passkeys (said under the tiles)
       if (linked && linked[p] && p !== 'passkey' && p !== 'wallet') return;
       grid.appendChild(tile(p, p === 'passkey' && me && me.signedIn ? passkeyCreate : START[p], i++));
     });
@@ -464,10 +465,10 @@
         card.appendChild(el('div', { class: 'ek-ac-box ek-ac-hint' }, [el('b', { text: L.walletPickT }), el('p', { text: L.walletPickB }),
           el('div', { class: 'ek-ac-row' }, [wb('mm', 'MetaMask'), wb('tw', 'Trust Wallet')])]));
       }
-      if (pkPick && !isApp) card.appendChild(el('div', { class: 'ek-ac-box ek-ac-hint' }, [el('b', { text: L.pkT }), el('p', { text: L.pkB }),
+      if (pkPick && !appNoPk) card.appendChild(el('div', { class: 'ek-ac-box ek-ac-hint' }, [el('b', { text: L.pkT }), el('p', { text: L.pkB }),
         el('div', { class: 'ek-ac-row' }, [btn(L.pkNew, function () { msg = null; pend = 'passkey'; passkeyCreate(); }, 'p', 'passkey'), btn(L.pkHave, function () { msg = null; pend = 'passkey'; passkeyLogin(); })])]));
-      if (isApp && me.providers && me.providers.passkey) card.appendChild(el('p', { class: 'ek-ac-mute', text: L.pkApp }));
-      if (me.providers && me.providers.passkey && hasPasskey && !isApp && !pkPick)
+      if (appNoPk && me.providers && me.providers.passkey) card.appendChild(el('p', { class: 'ek-ac-mute', text: L.pkApp }));
+      if (me.providers && me.providers.passkey && hasPasskey && !appNoPk && !pkPick)
         card.appendChild(el('button', { type: 'button', class: 'ek-ac-new', disabled: busy, on: { click: function () { if (preview) { say('info', L.preview); return; } msg = null; passkeyCreate(); } } },
           [el('span', { class: 'ek-ac-plus', 'aria-hidden': 'true', text: '+' }), el('span', { text: L.passkeyNew })]));
       card.appendChild(el('p', { class: 'ek-ac-lead', text: L.lead }));

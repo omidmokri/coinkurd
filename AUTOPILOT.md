@@ -1849,3 +1849,8 @@ is untouched.
   A rewrite may change only the foreign words and their neighbours (`mend_ok`): the first run was free to touch the whole sentence and
   mixed up basis points and percentage points, times and minus; those were put back. Terms with one meaning are in `_TERMS`/`_PHRASES`.
 - The Sorani of every article published by Dec 24 was put right by hand and rule; test: `tests/test_ckb_words.py`.
+
+- 2026-12-24 · Android app 1.5.0 (source only, not released yet): passkeys inside the app (`android/WebauthnSwitch.java`),
+  and the link back from a sign-in is kept when Android had closed the app. The account page shows the passkey button only
+  when the app says it has it (`EntekhabPasskey/1`). `assetlinks.json` lets the released app use entekhab.net passkeys.
+  Before the release: `EXTRA_ORIGINS` of the account Worker must hold the app's origin (see `cloudflare/account/wrangler.toml`).

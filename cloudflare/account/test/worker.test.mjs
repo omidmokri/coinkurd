@@ -11,6 +11,8 @@ import { keccak_256 } from '@noble/hashes/sha3';
 const here = new URL('..', import.meta.url).pathname;
 execFileSync('npx', ['esbuild', 'src/index.js', '--bundle', '--format=esm', '--platform=neutral', '--main-fields=module,main', '--outfile=dist/worker.js', '--log-level=warning'], { cwd: here });
 
+// the Android app's own origin: the SHA-256 of its signing certificate (cert_sha256 in app/app.json)
+const APP = 'android:apk-key-hash:ekI3rmKYEl7q6U-SoqB8v5JcWcijFRkq184V_BUJdT4';
 const SITE = 'https://entekhab.net', API = 'https://api.entekhab.net';
 const TG = '123456:TEST-token-abc';
 const b64u = b => Buffer.from(b).toString('base64url');
@@ -24,7 +26,7 @@ before(async () => {
   mf = new Miniflare({
     modules: true, scriptPath: here + 'dist/worker.js', compatibilityDate: '2025-06-01',
     d1Databases: ['DB'],
-    bindings: { SITE_ORIGIN: SITE, API_ORIGIN: API, RP_ID: 'entekhab.net', EXTRA_ORIGINS: 'https://www.entekhab.net',
+    bindings: { SITE_ORIGIN: SITE, API_ORIGIN: API, RP_ID: 'entekhab.net', EXTRA_ORIGINS: 'https://www.entekhab.net,' + APP,
       DATA_KEY: b64u(randomBytes(32)), GITHUB_CLIENT_ID: 'gh-id', GITHUB_CLIENT_SECRET: 'gh-secret',
       GOOGLE_CLIENT_ID: 'go-id', GOOGLE_CLIENT_SECRET: 'go-secret', TG_BOT_TOKEN: TG, TG_BOT_NAME: 'test_bot',
       RESEND_KEY: 're_test', EMAIL_FROM: 'entekhab.net <login@entekhab.net>', EMAIL_DAILY: '90' },
@@ -266,6 +268,14 @@ async function pkLogin(b, pk, origin = SITE) {
   return b.post('/v1/auth/passkey/login/verify', { flow: s.flow, credential: { id: b64u(pk.id), rawId: b64u(pk.id), type: 'public-key',
     response: { clientDataJSON: b64u(cd), authenticatorData: b64u(ad), signature: b64u(rawToDer(raw)), userHandle: null } } });
 }
+
+test('passkey: made in the Android app works, another app is refused', async () => {
+  const pk = await makePasskey();
+  assert.equal((await pkRegister(new Browser(), pk, APP.slice(0, -2) + 'xx')).status, 400);
+  assert.equal((await (await pkRegister(new Browser(), pk, APP)).json()).result, 'new');
+  pk.counter = 0; assert.equal((await (await pkLogin(new Browser(), pk, APP)).json()).result, 'in');
+  assert.equal((await (await pkLogin(new Browser(), pk)).json()).result, 'in');        // the same passkey on the site
+});
 
 test('passkey: register makes an account, sign-in checks origin, signature and counter', async () => {
   const pk = await makePasskey(), b = new Browser();

@@ -25,7 +25,9 @@ class H(BaseHTTPRequestHandler):
     def do_POST(self):
         o = self.headers.get('Origin') or ''
         b = self.rfile.read(int(self.headers.get('Content-Length') or 0)).decode()
-        print(time.strftime('%X'), 'POST', o, self.path, b[:120], flush=True)
+        print(time.strftime('%X'), 'POST', o, self.path, b[:120] if self.path != '/report' else '', flush=True)
+        if self.path == '/reset': IN.clear(); return self.out(200, {})
+        if self.path == '/report': print('REPORT', json.dumps(json.loads(b)), flush=True); return self.out(200, {})
         if self.path == '/v1/auth/hand/redeem': IN.add(o); return self.out(200, {'result': 'in', 'ret': '/me/'})
         self.out(200, {'applied': [], 'stale': [], 'quota': [], 'rev': 0})
 
