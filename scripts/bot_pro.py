@@ -18,6 +18,8 @@ from bot_i18n import pick
 
 SITE = "https://entekhab.net"
 URL = SITE + "/market/"
+# each language's own page of the workspace (2026-12-24, Omid Dabbaghchi Mokri); Persian is /market/ itself
+PAGE = {"ckb": "krd/", "kmr": "krd/kmr/", "ar": "ar/", "en": "en/"}
 
 TXT = {
     "title": {"fa": "📈 <b>بازار زنده</b>", "ckb": "📈 <b>بازاڕی زیندوو</b>", "kmr": "📈 <b>Bazara zindî</b>", "ar": "📈 <b>السوق المباشر</b>",
@@ -326,7 +328,8 @@ def section(lang, load=None):
 def open_rows(lang):
     """the ways in, put above the standard navigation: inside Telegram, in the browser, and the language menu (the
     workspace in 47 languages, prices in the visitor's own currency: /market/#lang opens that menu)"""
-    return [[{"text": L("b_tg", lang), "web_app": {"url": URL}}], [{"text": L("b_web", lang), "url": URL}],
+    url = URL + PAGE.get(lang, "")
+    return [[{"text": L("b_tg", lang), "web_app": {"url": url}}], [{"text": L("b_web", lang), "url": url}],
             [{"text": L("b_lang", lang), "web_app": {"url": URL + "#lang"}}]]
 
 

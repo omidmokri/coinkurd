@@ -16,6 +16,14 @@ from bot_i18n import pick
 REG_CHECKED = "2026-11-04"
 
 
+# the articles have their own address in each language (2026-12-24, Omid Dabbaghchi Mokri); Persian is the first one
+ART_DIR = {"ckb": "/krd", "kmr": "/krd/kmr", "ar": "/ar", "en": "/en"}
+
+
+def art_path(lang):
+    return ART_DIR.get(lang, "") + "/learn/articles/"
+
+
 def L(d, lang, /, **kw):
     s = pick(d, lang)
     return s.format(**kw) if kw else s
@@ -310,7 +318,7 @@ M = {
 
 def menu(lang):
     b = lambda k, d: {"text": L(M[k], lang), "callback_data": d}
-    return L(M["head"], lang), [[{"text": L(AC["b_art"], lang), "url": SITE + "/learn/articles/"}],
+    return L(M["head"], lang), [[{"text": L(AC["b_art"], lang), "url": SITE + art_path(lang)}],
                                 [{"text": L(M["b_btc"], lang), "url": SITE + "/bitcoin/"}],
                                 [{"text": L(M["b_games"], lang), "url": SITE + "/games/"}],
                                 [b("b_map", "lm:0")], [b("b_kids", "lk:0")], [b("b_lib", "ll:0")],
@@ -456,7 +464,7 @@ def academy(lang):
             [u("b_enter", "/academy/")]]
     fac_btns = [{"text": f"{f['icon']} {fac_title(f, lang)}"[:64], "url": f"{SITE}/academy/{f['id']}/"} for f, _ in pub]
     rows += [fac_btns[i:i + 2] for i in range(0, len(fac_btns), 2)]
-    rows += [[u("b_art", "/learn/articles/")],
+    rows += [[u("b_art", art_path(lang))],
              [u("b_path", "/learn/"), u("b_lab", "/academy/lab/")],
              [u("b_place", "/academy/placement/"), u("b_gloss", "/glossary/")],
              [u("b_me", "/academy/me/"), u("b_sat", "/satoshi/")],

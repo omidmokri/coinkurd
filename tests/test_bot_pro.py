@@ -104,8 +104,9 @@ for i, lang in enumerate(LANGS):
     rows = kb.get("inline_keyboard", []) if isinstance(kb, dict) else []
     check(PRO.L("title", lang) in tx and "Traceback" not in tx and len(tx) <= 4096, "section text renders (title, under 4096)")
     check("CPI" in tx or "تورم" in tx or "هەڵئاوسان" in tx or "التضخم" in tx, "section shows the next high-impact event")
-    check(rows[:1] == [[{"text": PRO.L("b_tg", lang), "web_app": {"url": "https://entekhab.net/market/"}}]], "first row: open inside Telegram (Web App)")
-    check(len(rows) > 1 and rows[1] == [{"text": PRO.L("b_web", lang), "url": "https://entekhab.net/market/"}], "second row: open in the browser")
+    own = "https://entekhab.net/market/" + {"fa": "", "ckb": "krd/", "kmr": "krd/kmr/", "ar": "ar/", "en": "en/"}[lang]
+    check(rows[:1] == [[{"text": PRO.L("b_tg", lang), "web_app": {"url": own}}]], "first row: open inside Telegram (Web App)")
+    check(len(rows) > 1 and rows[1] == [{"text": PRO.L("b_web", lang), "url": own}], "second row: open in the browser")
     check(len(rows) > 2 and rows[2] == [{"text": PRO.L("b_lang", lang), "web_app": {"url": "https://entekhab.net/market/#lang"}}], "third row: the 47 languages and your currency (opens the language menu)")
     check(json.dumps(rows).count("entekhab.net/market/") == 3, "no duplicate site link")
     check(any(b.get("callback_data") == "m:main" for r in rows for b in r), "back button kept")
