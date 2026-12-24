@@ -1678,7 +1678,7 @@
     if (tk && tk.chg != null && !this.blind) out += '<span class="pm-lday ' + (tk.chg >= 0 ? 'up' : 'dn') + '" title="' + esc(T('sDayH')) + '">' + esc(T('sDayL')) + ' ' + (tk.chg >= 0 ? '+' : '') + tk.chg.toFixed(2) + '%</span>';
     leg.innerHTML = out;
   };
-  var PENDK = { err: 'oursFail', none: 'oursNoScene', calc: 'oursCalc' };   /* «our» indicator without a picture yet: what the legend says */
+  var PENDK = { err: 'oursFail', none: 'oursNoScene', calc: 'oursCalc', own: 'oursOwn' };   /* «our» indicator without a picture yet: what the legend says */
   /* the indicator rows on the price chart fold away behind one small arrow (TradingView's «hide indicator legend»),
      on computers as on phones; the choice is kept for next time */
   var LEGF = (function () { try { return localStorage.getItem('ek_legfold') === '1'; } catch (e) { return false; } })();

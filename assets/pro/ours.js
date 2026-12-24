@@ -40,8 +40,11 @@
   /* an indicator that is offered on some timeframes only (owner 2026-12-24: this strategy on 15 minutes, 1 hour, 4 hours and the
      day), and one that waits for its check against TradingView: it is not in the list until then, except in a browser with
      ek_ours_check set (Omid Dabbaghchi Mokri) */
-  var TFO = { 'kurdistani-mokri-strategy': ['15m', '1h', '4h', '1d'] }, HOLD = { 'kurdistani-mokri-strategy': 1 }, CHECK = false;
+  var TFO = { 'kurdistani-mokri-strategy': ['4h', '1d'] }, HOLD = {}, CHECK = false;
   try { CHECK = localStorage.getItem('ek_ours_check') === '1'; } catch (e) {}
+  /* checked trade by trade against TradingView on 2026-12-24: the day (106 trades) and 4 hours (551) are the same, so they are
+     open to everyone; 1 hour and 15 minutes follow once their first weeks match too (Omid Dabbaghchi Mokri) */
+  if (CHECK) TFO['kurdistani-mokri-strategy'] = ['15m', '1h', '4h', '1d'];
   function hide(o, k, v) { Object.defineProperty(o, k, { value: v, enumerable: false }); }   /* kept out of CSV export and loops over plots */
 
   function reg(L) {
@@ -104,7 +107,9 @@
   }
   /* from Omid's server first; what it has not made yet, from sig.entekhab.net, asked by this browser itself */
   function getInd(path, ms) {
-    var a = IND; return P.getJSON(a + path, ms).then(null, function (e) { if (a !== SRV) throw e; return P.getJSON(API + path, ms); });
+    /* a strategy worked out on TradingView's long history has its one right answer on the server: never the short one */
+    var a = IND, only = TFO[(/^(?:ind|scene)\/([a-z0-9-]+)/.exec(path) || [])[1]]; if (only) a = SRV;
+    return P.getJSON(a + path, ms).then(null, function (e) { if (a !== SRV || only) throw e; return P.getJSON(API + path, ms); });
   }
   function fetchOne(id, s, tf, k) {
     if (BUSY[k]) return; BUSY[k] = 1;
@@ -219,6 +224,8 @@
   function sceneOf(id, s, tf, ov) {
     if (!META[id]) return { st: 'none' };
     if (!avail(id, s, tf)) return st.srv === 'wait' && SYMOK.test(src(s)) && META[id].tfs.indexOf(tf) >= 0 ? { st: 'wait' } : { st: 'none' };
+    /* the run with other settings reads a short history, so its trades would not be TradingView's: said plainly, not drawn */
+    if (TFO[META[id].id] && ovKey(ov)) return { st: 'own' };
     var ok = ovKey(ov), k = id + '|' + s + '|' + tf + '|' + ok, r = SC[k];
     if (!r || (!r.busy && Date.now() - r.at > (r.st === 'err' ? 60e3 : ok ? 36e5 : r.st === 'none' ? 15e3 : Math.min(SCT, ttl(tf))))) sceneFetch(id, s, tf, ok ? ov : null, k);
     r = SC[k];
