@@ -1,5 +1,7 @@
-"""The Instagram copy of the picture report, against a stand-in for Instagram: nothing leaves this machine.
+"""The Instagram and Facebook copy of the picture report, against a stand-in for Buffer: nothing leaves this machine.
+Every question the poster asks is also checked against Buffer's published types (needs graphql-core; skipped without it).
 Author: Omid Dabbaghchi Mokri.   Run:  python tests/test_instagram.py"""
+import base64
 import contextlib
 import hashlib
 import importlib.util
@@ -11,21 +13,80 @@ import sys
 import tempfile
 import threading
 import time
-import urllib.parse
 from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
-TOKEN = "EAAtest" + "x" * 90
+TOKEN = "buf_test" + "x" * 50
 SHA = "a" * 40
 G = {}                                            # the stand-in's memory
 PICS = [b"\xff\xd8\xff" + bytes([i]) * 500 for i in range(10)]
+# the part of Buffer's schema the poster uses, from developers.buffer.com/reference.html (24 Dec 2026)
+SDL = """
+scalar DateTime
+enum Service { instagram facebook linkedin twitter }
+enum ShareMode { addToQueue customScheduled shareNext shareNow }
+enum SchedulingType { automatic notification }
+enum PostStatus { draft error needs_approval scheduled sending sent }
+enum PostType { post story reel carousel thread }
+enum PostTypeFacebook { post story reel }
+enum AssetStatus { ready processing failed }
+type Organization { id: ID! name: String! }
+type Account { organizations: [Organization!]! }
+type Channel { id: ID! name: String! displayName: String service: Service! isDisconnected: Boolean! isLocked: Boolean! }
+type PostPublishingError { message: String! }
+type Asset { id: ID }
+type Post { id: ID! status: PostStatus! text: String! externalLink: String channelId: ID! error: PostPublishingError assets: [Asset!]! createdAt: DateTime! }
+type PostsEdge { node: Post! }
+type PostsResults { edges: [PostsEdge!] }
+type AssetNode { id: ID! status: AssetStatus! }
+type AssetEdge { node: AssetNode! }
+type AssetsResults { edges: [AssetEdge!] }
+input ChannelsInput { organizationId: ID! }
+input PostInput { id: ID! }
+input DeletePostInput { id: ID! }
+input AssetsInput { organizationId: ID! ids: [ID!] }
+input PostsFiltersInput { channelIds: [ID!] startDate: DateTime endDate: DateTime status: [PostStatus!] }
+input PostsInput { organizationId: ID! filter: PostsFiltersInput }
+input ImageAssetInput { id: ID }
+input AssetInput { image: ImageAssetInput }
+input InstagramPostMetadataInput { type: PostType! shouldShareToFeed: Boolean! firstComment: String }
+input FacebookPostMetadataInput { type: PostTypeFacebook! firstComment: String }
+input PostInputMetaData { instagram: InstagramPostMetadataInput facebook: FacebookPostMetadataInput }
+input CreatePostInput { assets: [AssetInput!]! channelId: ID! dueAt: DateTime metadata: PostInputMetaData mode: ShareMode!
+  needsApproval: Boolean! saveToDraft: Boolean schedulingType: SchedulingType! text: String }
+interface MutationError { message: String! }
+type PostActionSuccess { post: Post! }
+type InvalidInputError implements MutationError { message: String! }
+type LimitReachedError implements MutationError { message: String! }
+type UnexpectedError implements MutationError { message: String! }
+type VoidMutationError implements MutationError { message: String! }
+type DeletePostSuccess { id: ID! }
+union PostActionPayload = PostActionSuccess | InvalidInputError | LimitReachedError | UnexpectedError
+union DeletePostPayload = DeletePostSuccess | VoidMutationError
+type Query { account: Account! channels(input: ChannelsInput!): [Channel!]! post(input: PostInput!): Post!
+  posts(first: Int, after: String, input: PostsInput!): PostsResults! assets(input: AssetsInput!): AssetsResults! }
+type Mutation { createPost(input: CreatePostInput!): PostActionPayload! deletePost(input: DeletePostInput!): DeletePostPayload! }
+"""
+try:
+    import graphql
+    SCHEMA = graphql.build_schema(SDL)
+except ImportError:
+    graphql = None
+
+
+def ch(i, service, name, **kw):
+    return {"id": i, "name": name, "displayName": name, "service": service, "isDisconnected": False, "isLocked": False, **kw}
+
+
+IG, FB = ch("ch-ig", "instagram", "coin_kurd"), ch("ch-fb", "facebook", "انتخاب")
 
 
 def reset(**kw):
     G.clear()
-    G.update(containers={}, posts=[], calls=[], lose=None, bad=None, err=None, user="coin_kurd", slow=0, tamper=False, noself=False)
+    G.update(channels=[ch("ch-x", "linkedin", "someone"), dict(IG), dict(FB)], posts=[], created=[], uploads=[], asked=0, lose=None, http=None,
+             typed={}, end={}, slow=0, tamper=False, processing=False, up_fail=None, gone=False)
     G.update(kw)
 
 
@@ -33,80 +94,97 @@ class H(BaseHTTPRequestHandler):
     def log_message(self, *a):
         pass
 
-    def out(self, code, doc=None, raw=None, kind="application/json"):
+    def out(self, code, doc=None, raw=None, kind="application/json", **head):
         b = raw if raw is not None else json.dumps(doc).encode()
         self.send_response(code)
         self.send_header("Content-Type", kind)
         self.send_header("Content-Length", str(len(b)))
+        for k, v in head.items():
+            self.send_header(k.replace("_", "-"), v)
         self.end_headers()
         self.wfile.write(b)
 
-    def fail(self, code, msg="no", http=400):
-        self.out(http, {"error": {"message": msg + " " + TOKEN, "code": code}})
-
     def do_GET(self):
-        u = urllib.parse.urlparse(self.path)
-        q = dict(urllib.parse.parse_qsl(u.query))
-        p = u.path
-        if p.startswith("/raw/"):
-            n = p.rsplit("/", 1)[1]
-            if n == "edition.json":
-                return self.out(200, G["sample"])
-            b = PICS[int(n[:2]) - 1]
-            return self.out(200, raw=b + b"!" if G["tamper"] else b, kind="image/jpeg")
-        assert self.headers["Authorization"] == "Bearer " + TOKEN
-        p = p[len("/api/"):]
-        if G["err"]:
-            return self.fail(G["err"])
-        if p == "me/assigned_instagram_accounts":
-            return self.out(200, {"data": [{"id": "1", "username": "someone_else"}, {"id": "17", "username": G["user"]}]})
-        if p == "debug_token":
-            if G["noself"]:
-                return self.fail(100)
-            return self.out(200, {"data": {"is_valid": True, "expires_at": G.get("ends", 0), "scopes": G.get("scopes", ["instagram_basic", "instagram_content_publish"])}})
-        if p == "17/media":
-            return self.out(200, {"data": G["posts"]})
-        if p == "17/content_publishing_limit":
-            return self.out(200, {"data": [{"quota_usage": 1, "config": {"quota_total": 100}}]})
-        if p.startswith("post"):
-            return self.out(200, {"permalink": "https://www.instagram.com/p/" + p + "/"})
-        c = G["containers"][p]
-        c["seen"] = c.get("seen", 0) + 1
-        s = "IN_PROGRESS" if c["seen"] <= G["slow"] and c["s"] == "FINISHED" else c["s"]
-        return self.out(200, {"status_code": s, "status": s})
+        assert "Authorization" not in self.headers, "the key was sent to the picture address"
+        n = self.path.rsplit("/", 1)[1]
+        if n == "edition.json":
+            return self.out(200, G["sample"])
+        b = PICS[int(n[:2]) - 1]
+        return self.out(200, raw=b + b"!" if G["tamper"] else b, kind="image/jpeg")
 
     def do_POST(self):
-        assert "access_token" not in self.path
-        f = dict(urllib.parse.parse_qsl(self.rfile.read(int(self.headers["Content-Length"])).decode()))
-        p = self.path[len("/api/"):]
-        G["calls"].append((p, f))
-        assert p.startswith("17/"), "a call on another account"
-        if p == "17/media":
-            cid = "c%d" % (len(G["containers"]) + 1)
-            G["containers"][cid] = {"s": "ERROR" if G["bad"] == len(G["containers"]) + 1 else "FINISHED", **f}
-            return self.out(200, {"id": cid})
-        if p == "17/media_publish":
-            c = G["containers"][f["creation_id"]]
+        assert self.headers["Authorization"] == "Bearer " + TOKEN
+        body = self.rfile.read(int(self.headers["Content-Length"]))
+        G["asked"] += 1
+        if G["http"]:
+            return self.out(G["http"], {"message": "no " + TOKEN}, Retry_After="7")
+        if self.path == "/uploads":
+            meta = dict(x.split(" ") for x in self.headers["Upload-Metadata"].split(","))
+            name = base64.b64decode(meta["filename"]).decode()
+            assert base64.b64decode(meta["organizationId"]).decode() == "org1" and int(self.headers["Upload-Length"]) == len(body)
+            assert self.headers["Tus-Resumable"] == "1.0.0" and body == PICS[int(name[:2]) - 1]
+            if G["up_fail"] == len(G["uploads"]) + 1:
+                G["up_fail"] = None
+                return self.out(503, {})
+            G["uploads"].append(name)
+            return self.out(201, {"id": f"as{len(G['uploads'])}", "type": "image", "status": "processing" if G["processing"] else "ready"})
+        q = json.loads(body)
+        i = q["variables"].get("i") or {}
+        if graphql:
+            r = graphql.graphql_sync(SCHEMA, q["query"], variable_values=q["variables"], root_value=None)
+            bad = graphql.validate(SCHEMA, graphql.parse(q["query"])) or [e for e in r.errors or [] if "$i" in e.message]
+            assert not bad, bad
+        self.answer(q["query"], i)
+
+    def answer(self, q, i):
+        data = lambda **d: self.out(200, {"data": d})
+        if "organizations" in q:
+            return data(account={"organizations": [{"id": "org0", "name": "empty"}, {"id": "org1", "name": "Omid"}]})
+        if "channels(" in q:
+            return data(channels=G["channels"] if i["organizationId"] == "org1" else [])
+        if "assets(input" in q:
+            return data(assets={"edges": [{"node": {"id": i["ids"][0], "status": "ready"}}]})
+        if "createPost" in q:
+            G["created"].append(i)
+            kind = "instagram" if i["channelId"] == "ch-ig" else "facebook"
+            assert i["channelId"] in ("ch-ig", "ch-fb") and list(i["metadata"]) == [kind], "a post for another page"
             if G["lose"] == "before":
                 G["lose"] = None
                 return self.connection.close()
-            if c["s"] == "PUBLISHED":
-                return self.fail(9007, "already published")
-            assert c["media_type"] == "CAROUSEL" and len(c["children"].split(",")) == 10
-            c["s"] = "PUBLISHED"
-            G["posts"].insert(0, {"id": "post%d" % (len(G["posts"]) + 1), "caption": c["caption"], "permalink": "https://www.instagram.com/p/x/",
-                                  "timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S+0000")})
+            t = G["typed"].pop(kind, None)
+            if t:
+                return data(createPost={"__typename": t, "message": "no"})
+            p = {"id": f"p{len(G['posts']) + 1}", "status": "draft" if i["saveToDraft"] else "sending", "text": i["text"], "channelId": i["channelId"],
+                 "assets": [{"id": a["image"]["id"]} for a in i["assets"]], "externalLink": None, "error": None, "looks": 0,
+                 "createdAt": datetime.now(timezone.utc).isoformat()}
+            G["posts"].append(p)
             if G["lose"] == "after":
                 G["lose"] = None
                 return self.connection.close()
-            return self.out(200, {"id": G["posts"][0]["id"]})
+            return data(createPost={"__typename": "PostActionSuccess", "post": {"id": p["id"], "status": p["status"]}})
+        if "deletePost" in q:
+            G["posts"] = [p for p in G["posts"] if p["id"] != i["id"]]
+            return data(deletePost={"__typename": "DeletePostSuccess"})
+        if "posts(" in q:
+            f = i["filter"]
+            assert f["startDate"].endswith("Z")
+            return data(posts={"edges": [{"node": p} for p in G["posts"] if p["channelId"] in f["channelIds"] and p["status"] in f["status"]]})
+        p = next(p for p in G["posts"] if p["id"] == i["id"])
+        p["looks"] += 1
+        if p["status"] == "sending" and p["looks"] > G["slow"]:
+            p["status"] = G["end"].get(p["channelId"], "sent")
+            p["error"] = {"message": "Instagram said no"} if p["status"] == "error" else None
+            p["externalLink"] = "https://example.org/" + p["id"]
+        return data(post=p)
 
 
 srv = ThreadingHTTPServer(("127.0.0.1", 0), H)
+srv.handle_error = lambda *a: G.setdefault("crash", []).append(repr(sys.exc_info()[1]))
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 URL = f"http://127.0.0.1:{srv.server_port}"
 T = tempfile.mkdtemp()
-os.environ.update(IG_API=URL + "/api", IG_RAW=URL + "/raw/", IG_CONFIG=T + "/config", IG_SHARED=T + "/ig", IG_POLL="0.01", IG_RETRY="0", IG_SAMPLE=SHA)
+os.environ.update(IG_API=URL + "/", IG_UPLOADS=URL + "/uploads", IG_RAW=URL + "/raw/", IG_CONFIG=T + "/config", IG_SHARED=T + "/ig",
+                  IG_RETRY="0", IG_POLL="0.01", IG_SAMPLE=SHA)
 for d in ("config", "ig/bot", "ig/poster"):
     os.makedirs(os.path.join(T, d))
 open(T + "/config/token", "w").write(TOKEN + "\n")
@@ -121,6 +199,7 @@ n_ok = 0
 
 def ok(cond, what):
     global n_ok
+    assert not G.get("crash"), G.get("crash")
     assert cond, what
     n_ok += 1
     print("  ok ", what)
@@ -133,14 +212,19 @@ def edition(age=0, saved=0, key="2026-12-24:m", cap="متن گزارش\n\n#بی�
             "files": [{"name": f"{i:02d}.jpg", "sha256": hashlib.sha256(b).hexdigest()} for i, b in enumerate(PICS, 1)]}
 
 
-def fresh(on=True, ed=None, **kw):
+BOTH = {"org": "org1", "instagram": {"id": "ch-ig", "name": "coin_kurd"}, "facebook": {"id": "ch-fb", "name": "انتخاب"}}
+
+
+def fresh(on=True, ed=None, pages=BOTH, **kw):
     reset(**kw)
-    for f in ("ig/poster/state.json", "ig/poster/notice.json", "config/on", "ig/bot/edition.json"):
+    for f in ("ig/poster/state.json", "ig/poster/notice.json", "ig/poster/pages.json", "config/on", "ig/bot/edition.json"):
         with contextlib.suppress(FileNotFoundError):
             os.remove(os.path.join(T, f))
     if on:
         open(T + "/config/on", "w").close()
         os.utime(T + "/config/on", (time.time() - 60,) * 2)
+    if pages:
+        P.write(T + "/ig/poster/pages.json", pages)
     if ed is not False:
         P.write(T + "/ig/bot/edition.json", ed or edition())
 
@@ -151,56 +235,75 @@ def tick(n=1):
             P.tick()
 
 
-def rec(key="2026-12-24:m"):
-    return P.state()["done"].get(key) or {}
+def rec(kind="instagram", key="2026-12-24:m"):
+    return (P.state()["done"].get(key) or {}).get(kind) or {}
 
 
 def notes():
     return [x["text"] for x in (P.read(T + "/ig/poster/notice.json") or {}).get("items", [])]
 
 
-published = lambda: [c for c in G["calls"] if c[0].endswith("media_publish")]
+on = lambda c: [p for p in G["posts"] if p["channelId"] == c and p["status"] == "sent"]
+made = lambda c: [i for i in G["created"] if i["channelId"] == c]
 
-print("poster")
-fresh(); tick(3)
-ok(len(G["posts"]) == 1 and rec()["state"] == "ok" and len(published()) == 1, "a report is posted once, also after more ticks")
-ok(G["posts"][0]["caption"] == edition()["caption"], "the text arrives letter for letter")
-kids = [f for p, f in G["calls"] if f.get("image_url")]
-ok([k["image_url"][-6:] for k in kids] == [f"{i:02d}.jpg" for i in range(1, 11)], "ten pictures in order")
+print("poster" + ("" if graphql else "  (graphql-core is not installed: the questions are not checked against Buffer's types)"))
+fresh(); tick(5)
+ok(len(on("ch-ig")) == len(on("ch-fb")) == 1 and len(G["created"]) == 2, "a report is posted once on each page, also after more ticks")
+ok(rec()["state"] == rec("facebook")["state"] == "ok" and rec()["link"], "both are written down with their link")
+ok(all(i["mode"] == "shareNow" and i["schedulingType"] == "automatic" and not i["saveToDraft"] for i in G["created"]), "published at once, by Buffer itself")
+ok(all(p["text"] == edition()["caption"] and len(p["assets"]) == 10 for p in G["posts"]), "the text letter for letter, ten pictures")
+ok(G["uploads"] == [f"{i:02d}.jpg" for i in range(1, 11)] * 2, "the pictures in order")
 ok(not notes(), "a post that went well sends no message")
-fresh(on=False); tick(2); ok(not G["calls"], "switch off: Instagram is not even asked")
-fresh(ed=edition(saved=-600)); tick(2); ok(not G["calls"], "a report made before the switch was turned on is not posted")
-fresh(ed=edition(key="2026-12-24:xadmin1")); tick(); ok(not G["calls"], "an extra edition is not posted")
-fresh(ed=edition(age=200)); tick(2); ok(not published() and rec()["state"] == "failed" and notes(), "a report older than three hours is dropped, the admins hear why")
-fresh(); G["lose"] = "after"; tick(4)
-ok(len(G["posts"]) == 1 and len(published()) == 1 and rec()["state"] == "ok", "answer lost after publishing: looked up, not posted twice")
-fresh(); G["lose"] = "before"; tick(4)
-ok(len(G["posts"]) == 1 and rec()["state"] == "ok", "request lost before publishing: published on the next try, once")
-fresh(); G["posts"].append({"id": "post1", "caption": edition()["caption"], "permalink": "https://www.instagram.com/p/hand/", "timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S+0000")}); tick(2)
-ok(not published() and rec()["link"].endswith("/hand/"), "already on the page: not posted again")
-fresh(); G["bad"] = 4; tick(1); G["bad"] = None; tick(2)
-ok(len(G["posts"]) == 1, "one picture refused by Instagram: made again, then posted")
-fresh(); G["bad"] = 11; tick(1); tick(2)
-ok(len(G["posts"]) == 1, "a spoiled carousel is replaced")
-fresh(); G["slow"] = 3; tick(); ok(len(G["posts"]) == 1, "waits until Instagram has taken the pictures in")
-fresh(); G["tamper"] = True; tick(2); ok(not any(f.get("image_url") for _, f in G["calls"]) and rec()["state"] == "failed", "a changed picture never reaches Instagram")
-fresh(user="other_page"); tick(2); ok(not G["calls"] and rec()["state"] == "failed", "a key for another page posts nothing")
-fresh(); G["err"] = 190; tick(3); ok(rec()["state"] == "failed" and rec()["tries"] == 1 and "تلگرام سر جایش" in notes()[0], "a dead key stops at once and says so")
-fresh(); G["err"] = 4; tick(20); ok(rec()["state"] == "failed" and rec()["tries"] == 8 and len(notes()) == 1, "a busy Instagram: eight tries, then one message")
-e = edition(); e["base"] = "http://evil.example/" + SHA + "/"; fresh(ed=e); tick(); ok(not G["calls"] and rec()["state"] == "failed", "pictures from any other address are refused")
-fresh(ends=int(time.time()) + 5 * 86400); P.watch_key(P.state()); P.watch_key(P.state()); ok(len(notes()) == 1 and "کلید" in notes()[0], "a key about to end is reported once a day")
+ok(G["asked"] - 20 <= 14, f"few questions to Buffer: {G['asked'] - 20} for two pages")
+fresh(on=False); tick(3); ok(not G["asked"], "switch off: Buffer is not even asked")
+fresh(pages=None); tick(3); ok(not G["asked"], "before the test has written the pages down: nothing")
+fresh(pages={k: BOTH[k] for k in ("org", "instagram")}); tick(4); ok(len(on("ch-ig")) == 1 and not made("ch-fb"), "no Facebook Page yet: Instagram alone")
+fresh(ed=edition(saved=-600)); tick(2); ok(not G["asked"], "a report made before the switch was turned on is not posted")
+fresh(ed=edition(key="2026-12-24:xadmin1")); tick(); ok(not G["asked"], "an extra edition is not posted")
+fresh(ed=edition(age=200)); tick(2); ok(not G["created"] and rec()["state"] == "failed" and len(notes()) == 2, "a report older than three hours is dropped, the admins hear why")
+fresh(lose="after"); tick(6)
+ok(len(made("ch-ig")) == 1 and len(on("ch-ig")) == 1 and len(on("ch-fb")) == 1, "answer lost after sending: looked up, not posted twice")
+fresh(lose="before"); tick(6)
+ok(len(on("ch-ig")) == 1 and len(on("ch-fb")) == 1 and len(G["uploads"]) == 20, "request lost before Buffer had it: sent on the next try, once, with the same pictures")
+fresh(typed={"instagram": "UnexpectedError"}); tick(6); ok(len(on("ch-ig")) == 1, "an unexpected error at Buffer: looked up, then sent")
+fresh(end={"ch-ig": "error"}); tick(6)
+ok(len(made("ch-ig")) == 1 and rec()["state"] == "failed" and len(on("ch-fb")) == 1 and len(notes()) == 1 and "اینستاگرام" in notes()[0], "Instagram refuses: told once, not repeated, Facebook unharmed")
+fresh(typed={"facebook": "InvalidInputError"}); tick(6)
+ok(rec("facebook")["state"] == "failed" and len(made("ch-fb")) == 1 and rec()["state"] == "ok" and "فیسبوک" in notes()[0], "Facebook refuses: Instagram unharmed")
+fresh(typed={"instagram": "LimitReachedError"}); tick(6); ok(len(on("ch-ig")) == 1, "a full queue: tried again")
+fresh(); G["channels"][1]["isDisconnected"] = True; tick(4)
+ok(not made("ch-ig") and rec()["state"] == "failed" and "دوباره وصل" in notes()[0] and len(on("ch-fb")) == 1, "Instagram's connection ended: said so, Facebook goes on")
+fresh(); G["channels"].pop(1); tick(3); ok(not made("ch-ig") and rec()["state"] == "failed", "the page is no longer at Buffer: nothing goes anywhere else")
+fresh(up_fail=4); tick(6); ok(len(on("ch-ig")) == 1 and len(G["uploads"]) == 20, "an upload that broke goes on where it stopped")
+fresh(processing=True); tick(4); ok(len(on("ch-ig")) == 1, "waits until Buffer has taken a picture in")
+fresh(slow=30); tick(3); ok(rec()["state"] == "pending" and rec()["looks"] and len(G["created"]) == 2, "still on its way: only looked at"); tick(40); ok(rec()["state"] == "ok" and len(G["created"]) == 2, "and written down when it is there")
+fresh(tamper=True); tick(2); ok(not G["uploads"] and rec()["state"] == "failed", "a changed picture never reaches Buffer")
+fresh(ed=edition(cap="a #b #c #d #e #f #g")); tick(); ok(not G["uploads"] and rec()["state"] == "failed", "a text Instagram would refuse is not sent")
+fresh(http=401); tick(3); ok(rec()["state"] == "failed" and rec()["tries"] == 1 and "تلگرام سر جایش" in notes()[0], "a dead key stops at once and says so")
+fresh(http=503); tick(20); ok(rec()["state"] == "failed" and rec()["tries"] == 8 and len(notes()) == 2, "Buffer down: eight tries, then one message for each page")
+fresh(http=429); tick(5); ok(rec()["tries"] == 1 and rec()["next"] > time.time() + 5, "too many requests: waits as long as Buffer says")
+e = edition(); e["base"] = "http://evil.example/" + SHA + "/"; fresh(ed=e); tick(); ok(not G["uploads"] and rec()["state"] == "failed", "pictures from any other address are refused")
+fresh(); G["channels"][2]["isLocked"] = True; P.watch(P.state()); P.watch(P.state()); ok(len(notes()) == 1 and "فیسبوک" in notes()[0], "a lost connection is reported once a day")
 buf = io.StringIO()
-for noself in (False, True):
-    fresh(on=False, ed=False, sample=edition()); G["noself"] = noself
+
+
+def check():
     with contextlib.redirect_stdout(buf):
         P.check()
-    ok(not published() and not G["posts"] and len(G["containers"]) == 11, "check goes up to the last step and publishes nothing" + (" (key that cannot ask about itself)" if noself else ""))
-fresh(on=False, scopes=["instagram_basic"])
-try:
-    P.check(); bad = True
-except P.Refused:
-    bad = False
-ok(not bad and not G["calls"], "check refuses a key without the publishing permission")
+
+
+fresh(on=False, ed=False, pages=None, sample=edition()); check()
+ok(not G["posts"] and len(G["created"]) == 2 and all(i["saveToDraft"] and i["mode"] == "addToQueue" for i in G["created"]), "check makes a draft on each page, deletes it and publishes nothing")
+ok(P.pages() == BOTH, "and writes the two pages down")
+fresh(on=False, pages=None); G["channels"].pop(2); check(); ok("facebook" not in P.pages() and P.pages()["instagram"]["id"] == "ch-ig", "check without a Facebook Page: Instagram alone")
+for what, chans in (("another Instagram account", [ch("ch-z", "instagram", "other_page"), FB]), ("two Facebook Pages", [IG, FB, ch("ch-f2", "facebook", "b")]),
+                    ("a connection that ended", [dict(IG, isDisconnected=True)])):
+    fresh(on=False, pages=None, channels=chans)
+    try:
+        check(); bad = True
+    except P.Refused:
+        bad = False
+    ok(not bad and not G["uploads"] and not P.pages(), "check refuses " + what)
 allout = LOG.getvalue() + buf.getvalue() + json.dumps(P.state()) + "".join(notes())
 for root, _, fs in os.walk(T + "/ig"):
     allout += "".join(open(os.path.join(root, f), encoding="utf-8").read() for f in fs)

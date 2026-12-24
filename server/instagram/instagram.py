@@ -1,22 +1,25 @@
 #!/usr/bin/env python3
 """
-Posts the twice-daily picture report of @Coin_Kurd on instagram.com/coin_kurd — Author: Omid Dabbaghchi Mokri.
+Posts the twice-daily picture report of @Coin_Kurd on instagram.com/coin_kurd and on Entekhab's Facebook Page
+— Author: Omid Dabbaghchi Mokri.
 
-Instagram's own free publishing API (graph.facebook.com), Python's standard library only, no open port.
+Through Buffer's free plan and its own API (api.buffer.com), Python's standard library only, no open port.
 The Telegram bot leaves a note (/shared/bot/edition.json) after a report is in the channel; this service, the only place
-that holds the Instagram key, then makes one carousel of the ten pictures with the text and publishes it.
+that holds the Buffer key, then makes one post of the ten pictures with the text on each connected page.
 
 What it guarantees
   • it posts only while the switch /config/on exists, only morning/evening reports made after the switch was turned on,
-    each report once, and only on the account named in ACCOUNT
-  • before Instagram gets an address, the ten pictures are fetched from it and compared with the bot's checksums
-  • publishing works on a container, and Instagram publishes a container once: when an answer is lost, the container and
-    the page's newest posts are read first, so a report is never posted twice
+    and only on the pages «check» has written down: the Instagram account ACCOUNT and the one Facebook Page
+  • each page has its own record: one that fails neither stops nor repeats the other
+  • the ten pictures are compared with the bot's checksums before Buffer gets them
+  • a report is never posted twice: when an answer is lost, the page's posts at Buffer are read before anything is sent
+    again, and a post Buffer could not publish is reported, not repeated
   • a report older than MAX_AGE is dropped, never posted late with old prices
-  • the key goes to Instagram's own API only, over HTTPS, and is cut out of every message and log line
+  • the key goes to Buffer only, over HTTPS, and is cut out of every message and log line
 
 instagram.py run | check (everything except publishing) | status
 """
+import base64
 import hashlib
 import json
 import os
@@ -28,27 +31,29 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
-API = os.environ.get("IG_API", "https://graph.facebook.com/v26.0")
+API = os.environ.get("IG_API", "https://api.buffer.com")
+UPLOADS = os.environ.get("IG_UPLOADS", "https://uploads.buffer.com/uploads")
 ACCOUNT = os.environ.get("IG_ACCOUNT", "coin_kurd")
 CONFIG = os.environ.get("IG_CONFIG", "/config")
 SHARED = os.environ.get("IG_SHARED", "/shared")
 RAW = os.environ.get("IG_RAW", "https://raw.githubusercontent.com/omidmokri/coinkurd/")
 SAMPLE = os.environ.get("IG_SAMPLE", "")      # commit of the edition «check» uses until the bot has left one
 TICK = float(os.environ.get("IG_TICK", "20"))
-POLL = float(os.environ.get("IG_POLL", "10"))
+POLL = float(os.environ.get("IG_POLL", "6"))
 MAX_AGE = timedelta(hours=3)
 RETRY = float(os.environ.get("IG_RETRY", "300"))
 MAX_TRIES = 8
 KEEP = 60
-NEED = ("instagram_basic", "instagram_content_publish")
+MAX_TAGS = 5                                  # what Buffer lets through on Instagram
 KEY_RE = re.compile(r"^\d{4}-\d{2}-\d{2}:[me]$")
+PAGES = {"instagram": "اینستاگرام", "facebook": "فیسبوک"}
 
 
 class Refused(Exception):
-    """an answer from Instagram that says no; .final when trying again cannot help"""
-    def __init__(self, msg, final=False, code=None):
+    """an answer from Buffer that says no; .final when trying again cannot help, .wait seconds when it says how long"""
+    def __init__(self, msg, final=False, wait=0):
         super().__init__(msg)
-        self.final, self.code = final, code
+        self.final, self.wait = final, wait
 
 
 class Lost(Exception):
@@ -72,7 +77,7 @@ def clean(s):
             s = s.replace(t, "***").replace(urllib.parse.quote(t, safe=""), "***")
     except OSError:
         pass
-    return re.sub(r"(access_token|input_token)=[^&\s\"']+", r"\1=***", s)[:400]
+    return re.sub(r"(?i)(bearer)\s+\S+", r"\1 ***", s)[:400]
 
 
 def log(*a):
@@ -87,57 +92,94 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 OPEN = urllib.request.build_opener(NoRedirect)
 
 
-def call(method, path, **params):
-    data = urllib.parse.urlencode(params)
-    url = f"{API}/{path}" + (f"?{data}" if method == "GET" and data else "")
-    rq = urllib.request.Request(url, method=method, data=data.encode() if method == "POST" else None,
-                                headers={"Authorization": "Bearer " + token(), "User-Agent": "entekhab-instagram/1"})
+def send(url, body, headers):
+    """one POST to Buffer with the key → the JSON answer"""
+    rq = urllib.request.Request(url, method="POST", data=body, headers={
+        "Authorization": "Bearer " + token(), "User-Agent": "entekhab-instagram/2", **headers})
     try:
         with OPEN.open(rq, timeout=90) as r:
-            body = r.read(2_000_000)
+            raw = r.read(2_000_000)
     except urllib.error.HTTPError as ex:
-        body = ex.read(200_000)
-        try:
-            e = json.loads(body)["error"]
-        except Exception:
-            raise (Lost if ex.code >= 500 else Refused)(f"HTTP {ex.code}")
-        code = e.get("code")
-        msg = f"{e.get('error_user_msg') or e.get('message')} (code {code}/{e.get('error_subcode')})"
-        # 10, 190, 200-299: the key or its permissions; nothing changes until a person acts
-        raise Refused(clean(msg), final=code in (10, 190) or (isinstance(code, int) and 200 <= code < 300), code=code)
+        text = clean(ex.read(20_000).decode("utf-8", "replace"))
+        if ex.code == 429:
+            w = ex.headers.get("Retry-After") or ""
+            raise Refused("Buffer asks to wait (too many requests)", wait=min(int(w), 86400) if w.isdigit() else 900)
+        if ex.code >= 500:
+            raise Lost(f"HTTP {ex.code}")
+        raise Refused(f"HTTP {ex.code} {text}", final=ex.code in (401, 403))
     except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as ex:
         raise Lost(clean(ex))
     try:
-        return json.loads(body)
+        return json.loads(raw)
     except ValueError:
         raise Lost("an answer that is not JSON")
 
 
-def account():
-    """the id of ACCOUNT, and of no other account the key may also open"""
-    rows = call("GET", "me/assigned_instagram_accounts", fields="id,username").get("data") or []
-    for r in rows:
-        if str(r.get("username", "")).lower() == ACCOUNT.lower():
-            return str(r["id"])
-    names = ", ".join(str(r.get("username")) for r in rows) or "none"
-    raise Refused(f"this key does not open @{ACCOUNT} (it opens: {names})", final=True)
+def ask(query, **variables):
+    """a GraphQL question → its data"""
+    r = send(API, json.dumps({"query": query, "variables": variables}).encode(), {"Content-Type": "application/json"})
+    if r.get("errors"):
+        e = r["errors"][0]
+        code = (e.get("extensions") or {}).get("code")
+        msg = f"{e.get('message')} ({code})"
+        if code == "UNEXPECTED":
+            raise Lost(clean(msg))
+        raise Refused(clean(msg), final=code in ("UNAUTHORIZED", "FORBIDDEN", "GRAPHQL_VALIDATION_FAILED", "BAD_USER_INPUT"),
+                      wait=900 if code == "RATE_LIMIT_EXCEEDED" else 0)
+    if not isinstance(r.get("data"), dict):
+        raise Lost("an answer without data")
+    return r["data"]
 
 
-def key_info():
-    """→ (expiry: a datetime, None for never, "unknown" when Instagram does not say; missing permissions)"""
-    try:
-        d = call("GET", "debug_token", input_token=token()).get("data")
-    except Refused as ex:
-        if ex.code == 190:
-            raise
-        d = None                                   # some keys may not ask about themselves; the posting test decides
-    if not d:
-        return "unknown", []
-    if d.get("is_valid") is False:
-        raise Refused("the key is not valid any more", final=True)
-    have = set(d.get("scopes") or [])
-    ends = [int(d[k]) for k in ("expires_at", "data_access_expires_at") if d.get(k)]
-    return (datetime.fromtimestamp(min(ends), timezone.utc) if ends else None), [s for s in NEED if have and s not in have]
+Q_ORGS = "query { account { organizations { id name } } }"
+Q_CHANNELS = """query($i: ChannelsInput!) { channels(input: $i) { id name displayName service isDisconnected isLocked } }"""
+Q_POST = """query($i: PostInput!) { post(input: $i) { id status text externalLink channelId error { message } assets { id } } }"""
+Q_POSTS = """query($i: PostsInput!) { posts(first: 50, input: $i) { edges { node { id status text channelId createdAt } } } }"""
+Q_ASSETS = """query($i: AssetsInput!) { assets(input: $i) { edges { node { id status } } } }"""
+M_CREATE = """mutation($i: CreatePostInput!) { createPost(input: $i) { __typename ... on PostActionSuccess { post { id status } }
+  ... on MutationError { message } } }"""
+M_DELETE = """mutation($i: DeletePostInput!) { deletePost(input: $i) { __typename ... on MutationError { message } } }"""
+
+
+# ------------------------------------------------------------------ the pages
+def channels(org):
+    return ask(Q_CHANNELS, i={"organizationId": org})["channels"]
+
+
+def named(ch):
+    return str(ch.get("name") or "").lstrip("@")
+
+
+def find_pages():
+    """→ {"org", "instagram", "facebook" or no key}: ACCOUNT on Instagram and the one Facebook Page of the same Buffer
+    organization; nothing else that may be connected there"""
+    seen = []
+    for o in ask(Q_ORGS)["account"]["organizations"]:
+        rows = channels(o["id"])
+        seen += [f"{c['service']} {named(c)}" for c in rows]
+        ig = [c for c in rows if c["service"] == "instagram" and ACCOUNT.lower() in (named(c).lower(), str(c.get("displayName") or "").lstrip("@").lower())]
+        if len(ig) != 1:
+            continue
+        fb = [c for c in rows if c["service"] == "facebook"]
+        if len(fb) > 1:
+            raise Refused("more than one Facebook Page is connected to Buffer; leave only the one for the reports: " + ", ".join(map(named, fb)), final=True)
+        out = {"org": o["id"]}
+        for kind, c in [("instagram", ig[0])] + [("facebook", c) for c in fb]:
+            usable(c)
+            out[kind] = {"id": c["id"], "name": str(c.get("displayName") or named(c))}
+        return out
+    raise Refused(f"@{ACCOUNT} is not connected to this Buffer account (connected: {', '.join(seen) or 'nothing'})", final=True)
+
+
+def usable(c):
+    if c.get("isDisconnected") or c.get("isLocked"):
+        raise Refused(f"{PAGES.get(c['service'], c['service'])} در Buffer قطع شده و باید همان‌جا دوباره وصل شود", final=True)
+    return c
+
+
+def pages():
+    """what «check» wrote down; the service posts nowhere else"""
+    return read(os.path.join(SHARED, "poster", "pages.json")) or {}
 
 
 # ------------------------------------------------------------------ files
@@ -173,13 +215,13 @@ def notice(nid, text):
 
 
 def fetch(url, limit=8_000_000):
-    rq = urllib.request.Request(url, headers={"User-Agent": "entekhab-instagram/1"})
+    rq = urllib.request.Request(url, headers={"User-Agent": "entekhab-instagram/2"})
     with OPEN.open(rq, timeout=60) as r:
         return r.read(limit + 1), r.headers.get_content_type()
 
 
 def verify(ed):
-    """→ the ten addresses, after fetching each one the way Instagram will and comparing it with the bot's checksum"""
+    """→ the ten pictures, each one compared with the bot's checksum"""
     base = str(ed.get("base") or "")
     if not re.fullmatch(re.escape(RAW) + r"[0-9a-f]{40}/", base):
         raise Refused("the pictures' address is not the outbox", final=True)
@@ -187,9 +229,9 @@ def verify(ed):
     if len(files) != 10:
         raise Refused(f"{len(files)} pictures instead of 10", final=True)
     cap = ed.get("caption") or ""
-    if not cap.strip() or len(cap.encode("utf-16-le")) // 2 > 2200 or cap.count("#") > 30:
+    if not cap.strip() or len(cap.encode("utf-16-le")) // 2 > 2200 or len(re.findall(r"#\w", cap)) > MAX_TAGS:
         raise Refused("the text does not fit Instagram", final=True)
-    urls = []
+    pics = []
     for i, f in enumerate(files, 1):
         if f.get("name") != f"{i:02d}.jpg":
             raise Refused("unexpected picture name", final=True)
@@ -200,70 +242,58 @@ def verify(ed):
             raise Lost(f"picture {i} is not reachable yet: {clean(ex)}")
         if kind != "image/jpeg" or b[:3] != b"\xff\xd8\xff" or hashlib.sha256(b).hexdigest() != f.get("sha256"):
             raise Refused(f"picture {i} is not the one the bot made", final=True)
-        urls.append(url)
-    return urls
+        pics.append(b)
+    return pics
 
 
-# ------------------------------------------------------------------ Instagram
-def finished(cid, limit=300):
-    """waits until Instagram has taken the container in"""
-    t = time.time()
-    while True:
-        r = call("GET", cid, fields="status_code,status")
-        s = r.get("status_code")
-        if s in ("FINISHED", "PUBLISHED"):
-            return s
-        if s in ("ERROR", "EXPIRED"):
-            raise Refused(f"Instagram could not use it: {r.get('status') or s}")
-        if time.time() - t > limit:
-            raise Refused("Instagram is still working on the pictures after five minutes")
+# ------------------------------------------------------------------ Buffer
+def upload(org, name, b):
+    """one picture into Buffer's storage → its id"""
+    enc = lambda v: base64.b64encode(v.encode()).decode()
+    r = send(UPLOADS, b, {"Tus-Resumable": "1.0.0", "Content-Type": "application/offset+octet-stream", "Upload-Length": str(len(b)),
+                          "Upload-Metadata": f"filename {enc(name)},organizationId {enc(org)}"})
+    if not r.get("id") or r.get("status") == "failed":
+        raise Refused(f"Buffer could not take picture {name}")
+    for _ in range(10):
+        if r.get("status") in (None, "ready"):
+            return str(r["id"])
         time.sleep(POLL)
+        e = ask(Q_ASSETS, i={"organizationId": org, "ids": [r["id"]]})["assets"]["edges"]
+        r = e[0]["node"] if e else r
+        if r.get("status") == "failed":
+            raise Refused(f"Buffer could not take picture {name}")
+    raise Refused(f"Buffer is still working on picture {name}")
 
 
-def carousel(ig, urls, cap):
-    """ten picture containers and the carousel around them, ready to publish; nothing is on the page yet"""
-    kids = [call("POST", f"{ig}/media", image_url=u, is_carousel_item="true")["id"] for u in urls]
-    for k in kids:
-        finished(k)
-    cid = call("POST", f"{ig}/media", media_type="CAROUSEL", children=",".join(kids), caption=cap)["id"]
-    finished(cid)
-    return cid
+def post_input(kind, channel, text, assets, draft):
+    meta = {"instagram": {"type": "post", "shouldShareToFeed": True}} if kind == "instagram" else {"facebook": {"type": "post"}}
+    return {"channelId": channel, "text": text, "schedulingType": "automatic", "mode": "addToQueue" if draft else "shareNow",
+            "saveToDraft": draft, "needsApproval": False, "assets": [{"image": {"id": a}} for a in assets], "metadata": meta}
 
 
-def on_page(ig, cap, since):
-    """the page's own newest posts: is this text there already?"""
-    for m in call("GET", f"{ig}/media", fields="id,caption,permalink,timestamp", limit="10").get("data") or []:
-        at = datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z")
-        if at >= since and " ".join((m.get("caption") or "").split()) == " ".join(cap.split()):
-            return m
+def create(kind, channel, text, assets, draft):
+    r = ask(M_CREATE, i=post_input(kind, channel, text, assets, draft))["createPost"]
+    if r.get("__typename") != "PostActionSuccess":
+        t = r.get("__typename")
+        if t in ("UnexpectedError", "RestProxyError"):           # it may have gone through all the same
+            raise Lost(f"{t}: {r.get('message')}")
+        raise Refused(f"{t}: {r.get('message')}", final=t in ("InvalidInputError", "UnauthorizedError", "NotFoundError"))
+    return str(r["post"]["id"])
+
+
+def same(a, b):
+    return " ".join(str(a or "").split()) == " ".join(str(b or "").split())
+
+
+def already(org, channel, text, since):
+    """a post with this text on this page at Buffer since the report was made (a draft is not one)"""
+    r = ask(Q_POSTS, i={"organizationId": org, "filter": {"channelIds": [channel], "startDate": since.strftime("%Y-%m-%dT%H:%M:%S.000Z"),
+                                                          "status": ["scheduled", "sending", "sent", "error", "needs_approval"]}})
+    for e in r["posts"]["edges"]:
+        n = e["node"]
+        if n.get("channelId") == channel and same(n.get("text"), text):
+            return str(n["id"])
     return None
-
-
-def publish(ed, rec, persist):
-    """→ permalink. rec keeps the container between tries, so a lost answer is looked up and never repeated blindly"""
-    ig = account()
-    since = datetime.fromisoformat(ed["saved_at"]) - timedelta(minutes=5)
-    if rec.get("container"):
-        if finished(rec["container"]) == "PUBLISHED":
-            m = on_page(ig, ed["caption"], since)
-            return (m or {}).get("permalink") or f"https://www.instagram.com/{ACCOUNT}/"
-    else:
-        cid = carousel(ig, verify(ed), ed["caption"])
-        rec["container"] = cid
-        persist()                                  # before publishing: a restart from here on knows the container
-    m = on_page(ig, ed["caption"], since)
-    if m:
-        return m["permalink"]
-    if datetime.now(timezone.utc) - datetime.fromisoformat(ed["slot"]) > MAX_AGE or not switched_on(ed):
-        raise Refused("no longer due", final=True)
-    r = call("POST", f"{ig}/media_publish", creation_id=rec["container"])
-    if r.get("config_issue"):
-        log("Instagram published with a remark:", r["config_issue"])
-        notice(ed["key"] + ":remark", f"گزارش {ed['key']} روی اینستاگرام رفت، ولی اینستاگرام نوشته: {r['config_issue']}. یه نگاه به پست بنداز.")
-    try:
-        return call("GET", r["id"], fields="permalink")["permalink"]
-    except (Refused, Lost, KeyError):              # it is on the page; only its link is missing
-        return f"https://www.instagram.com/{ACCOUNT}/"
 
 
 def switched_on(ed=None):
@@ -274,74 +304,108 @@ def switched_on(ed=None):
     return ed is None or datetime.fromisoformat(ed["saved_at"]) >= t
 
 
+def late(ed):
+    return now() - datetime.fromisoformat(ed["slot"]) > MAX_AGE
+
+
+def step(kind, pg, ed, rec, persist):
+    """one step for one page: look, send, or read how the post is doing. Never waits, so no page holds up the other"""
+    ch, org = pg[kind]["id"], pg["org"]
+    if not rec.get("post"):
+        usable(next((c for c in channels(org) if c["id"] == ch), None) or {"service": kind, "isDisconnected": True})
+        since = datetime.fromisoformat(ed["saved_at"]) - timedelta(minutes=5)
+        rec["post"] = already(org, ch, ed["caption"], since)
+        if not rec["post"]:
+            pics = None if len(rec.get("assets") or []) == 10 else verify(ed)
+            for i in range(len(rec.setdefault("assets", [])), 10):
+                rec["assets"].append(upload(org, f"{i + 1:02d}.jpg", pics[i]))
+                persist()
+            if late(ed) or not switched_on(ed):
+                raise Refused("no longer due", final=True)
+            rec["post"] = create(kind, ch, ed["caption"], rec["assets"], draft=False)
+        rec["looks"] = 0
+        persist()                                  # from here on nothing is ever sent again for this page
+        return
+    p = ask(Q_POST, i={"id": rec["post"]})["post"]
+    s = p.get("status")
+    if s == "sent":
+        rec.update(state="ok", link=p.get("externalLink") or "", at=now().isoformat())
+        rec.pop("why", None)
+        log("report", ed["key"], "is on", kind, rec["link"])
+    elif s in ("error", "needs_approval", "draft"):
+        raise Refused(f"Buffer: {(p.get('error') or {}).get('message') or s}", final=True)
+    else:
+        rec["looks"] = rec.get("looks", 0) + 1
+
+
+def failed(ed, kind, rec, why):
+    rec.update(state="failed", why=clean(why), at=now().isoformat())
+    log("report", ed["key"], "given up on", kind + ":", rec["why"])
+    notice(f"{ed['key']}:{kind}", f"گزارش {ed['key']} روی {PAGES[kind]} نرفت (تلگرام سر جایش است). علت: {rec['why']}")
+
+
 def tick():
     ed = read(os.path.join(SHARED, "bot", "edition.json"))
     if not ed or not KEY_RE.match(str(ed.get("key"))) or not switched_on(ed):
         return
-    st = state()
-    rec = st["done"].setdefault(ed["key"], {"state": "pending", "tries": 0})
-    if rec["state"] != "pending" or time.time() < rec.get("next", 0):
-        return
+    st, pg = state(), pages()
     persist = lambda: save(st)
-    late = now() - datetime.fromisoformat(ed["slot"]) > MAX_AGE
-    if (late or rec["tries"] >= MAX_TRIES) and rec.get("container"):
-        try:                                       # the last answer may have been lost after a post that did appear
-            if call("GET", rec["container"], fields="status_code").get("status_code") == "PUBLISHED":
-                rec.update(state="ok", link=f"https://www.instagram.com/{ACCOUNT}/", at=now().isoformat())
-                persist()
-                return
-        except (Refused, Lost):
-            pass
-    if late or rec["tries"] >= MAX_TRIES:
-        rec.update(state="failed", at=now().isoformat())
+    for kind in PAGES:
+        if kind not in pg:
+            continue
+        rec = st["done"].setdefault(ed["key"], {}).setdefault(kind, {"state": "pending", "tries": 0})
+        if rec["state"] != "pending" or time.time() < rec.get("next", 0):
+            continue
+        sending = bool(rec.get("post"))
+        if late(ed) or (rec["tries"] >= MAX_TRIES and not sending):
+            failed(ed, kind, rec, rec.get("why") or ("Buffer هنوز نتیجه را نگفته؛ یک نگاه به صفحه بینداز" if sending else "وقتش گذشت"))
+            persist()
+            continue
+        if not sending:
+            rec["tries"] += 1
+            rec["next"] = time.time() + RETRY      # a restart in the middle waits, then looks before it sends
         persist()
-        log("report", ed["key"], "given up:", rec.get("why"))
-        notice(ed["key"], f"گزارش {ed['key']} روی اینستاگرام نرفت (تلگرام سر جایش است). علت: {rec.get('why') or 'وقتش گذشت'}")
-        return
-    rec["tries"] += 1
-    rec["next"] = time.time() + RETRY
-    persist()
-    try:
-        link = publish(ed, rec, persist)
-        rec.update(state="ok", link=link, at=now().isoformat())
-        rec.pop("why", None)
-        log("report", ed["key"], "is on Instagram:", link)
-    except Lost as ex:
-        rec["why"] = clean(ex)
-        log("report", ed["key"], "no answer, trying again:", ex)
-    except Refused as ex:
-        rec["why"] = clean(ex)
-        log("report", ed["key"], "refused:", ex)
-        if ex.final:
-            rec.update(state="failed", at=now().isoformat())
-            notice(ed["key"], f"گزارش {ed['key']} روی اینستاگرام نرفت (تلگرام سر جایش است). علت: {ex}")
-        elif rec.get("container"):
-            try:                                   # a container Instagram spoiled is replaced; a published one never is
-                if call("GET", rec["container"], fields="status_code").get("status_code") in ("ERROR", "EXPIRED"):
-                    rec.pop("container")
-            except (Refused, Lost):
-                pass
-    persist()
+        try:
+            step(kind, pg, ed, rec, persist)
+            rec["next"] = 0 if rec.get("looks", 0) < 12 else time.time() + RETRY
+        except Lost as ex:
+            rec["why"], rec["next"] = clean(ex), time.time() + RETRY
+            log("report", ed["key"], kind, "no answer, looking again:", ex)
+        except Refused as ex:
+            if ex.final:
+                failed(ed, kind, rec, ex)
+            else:
+                rec["why"], rec["next"] = clean(ex), time.time() + (ex.wait or RETRY)
+                log("report", ed["key"], kind, "refused:", ex)
+        except Exception as ex:                    # an answer of another shape: this page waits, the other goes on
+            rec["why"], rec["next"] = clean(f"{type(ex).__name__} {ex}"), time.time() + RETRY
+            log("report", ed["key"], kind, "error:", type(ex).__name__, ex)
+        persist()
 
 
-def watch_key(st):
-    """once a day: tell the admins in good time when the key is about to end or has stopped working"""
-    if time.time() - st.get("key_checked", 0) < 86400:
+def watch(st):
+    """once a day: tell the admins when the key or a page's connection has stopped working"""
+    if time.time() - st.get("checked", 0) < 86400:
         return
-    st["key_checked"] = time.time()
+    pg = pages()
+    if not pg:
+        return
+    st["checked"] = time.time()
     save(st)
     try:
-        ends, missing = key_info()
-        account()
-        if missing:
-            notice(f"key-scope-{now():%F}", "کلید اینستاگرام اجازه‌ی انتشار ندارد؛ باید دوباره ساخته شود.")
-        elif isinstance(ends, datetime) and ends - now() < timedelta(days=10):
-            notice(f"key-ends-{now():%F}", f"کلید اینستاگرام {max(0, (ends - now()).days)} روز دیگر تمام می‌شود و باید یک کلید تازه ساخته شود.")
+        rows = {c["id"]: c for c in channels(pg["org"])}
+        for kind in PAGES:
+            if kind in pg:
+                try:
+                    usable(rows.get(pg[kind]["id"]) or {"service": kind, "isDisconnected": True})
+                except Refused as ex:
+                    notice(f"page-{kind}-{now():%F}", str(ex))
     except Refused as ex:
         if ex.final:
-            notice(f"key-dead-{now():%F}", f"کلید اینستاگرام دیگر کار نمی‌کند و باید دوباره ساخته شود: {ex}")
+            notice(f"key-dead-{now():%F}", f"کلید Buffer دیگر کار نمی‌کند و باید دوباره ساخته شود: {ex}")
     except Lost:
-        st["key_checked"] = time.time() - 86400 + 3600
+        st["checked"] = time.time() - 86400 + 3600
+        save(st)
 
 
 def run():
@@ -350,19 +414,19 @@ def run():
         try:
             if switched_on():
                 tick()
-                watch_key(state())
+                watch(state())
         except Exception as ex:
             log("error:", type(ex).__name__, ex)
         time.sleep(TICK)
 
 
 def check():
-    """the whole way up to the last step, with a real report: nothing appears on the page"""
-    ends, missing = key_info()
-    if missing:
-        raise Refused("the key lacks the permission " + " and ".join(missing), final=True)
-    ig = account()
-    print(f"[OK] the key opens @{ACCOUNT} and may publish; it ends: {ends.strftime('%F') if isinstance(ends, datetime) else ends or 'never'}")
+    """the whole way up to the last step, with a real report: a draft on each page's Buffer desk, read back and deleted.
+    Nothing appears on Instagram or Facebook"""
+    pg = find_pages()
+    print(f"[OK] the key works; the reports go to: " + ", ".join(f"{k} «{pg[k]['name']}»" for k in PAGES if k in pg))
+    if "facebook" not in pg:
+        print("[--] no Facebook Page is connected to Buffer yet; connect it there and run this test again to add it")
     ed = read(os.path.join(SHARED, "bot", "edition.json"))
     if not ed:
         ref = SAMPLE if re.fullmatch(r"[0-9a-f]{40}", SAMPLE) else None
@@ -370,21 +434,32 @@ def check():
             raise Refused("no report to test with yet", final=True)
         ed = json.loads(fetch(RAW + ref + "/edition.json")[0])
         ed["base"] = RAW + ref + "/"
-    urls = verify(ed)
+    pics = verify(ed)
     print("[OK] ten pictures are reachable and are the ones the bot made")
-    cid = carousel(ig, urls, ed["caption"])
-    q = (call("GET", f"{ig}/content_publishing_limit", fields="quota_usage,config").get("data") or [{}])[0]
-    print(f"[OK] Instagram accepted all ten pictures and the text as one post (report {ed['key']}); it was NOT published")
-    print(f"[OK] posts through this way in the last 24 hours: {q.get('quota_usage', '?')} of {(q.get('config') or {}).get('quota_total', '?')}")
-    return cid
+    for kind in PAGES:
+        if kind not in pg:
+            continue
+        ids = [upload(pg["org"], f"{i:02d}.jpg", b) for i, b in enumerate(pics, 1)]
+        pid = create(kind, pg[kind]["id"], ed["caption"], ids, draft=True)
+        try:
+            p = ask(Q_POST, i={"id": pid})["post"]
+        finally:
+            r = ask(M_DELETE, i={"id": pid})["deletePost"]
+        if r.get("__typename") != "DeletePostSuccess":
+            raise Refused(f"the test draft on {kind} could not be deleted; delete it in Buffer by hand ({r.get('message')})", final=True)
+        if p.get("status") != "draft" or len(p.get("assets") or []) != 10 or not same(p.get("text"), ed["caption"]):
+            raise Refused(f"Buffer kept the {kind} post differently: {p.get('status')}, {len(p.get('assets') or [])} pictures", final=True)
+        print(f"[OK] Buffer took all ten pictures and the text for {kind} as one draft (report {ed['key']}); the draft is deleted, nothing was published")
+    write(os.path.join(SHARED, "poster", "pages.json"), pg)
 
 
 def status():
-    st = state()
+    st, pg = state(), pages()
     print("automatic posting:", "ON" if switched_on() else "OFF")
+    print("pages:", ", ".join(f"{k} «{pg[k]['name']}»" for k in PAGES if k in pg) or "none yet")
     for k in sorted(st["done"], reverse=True)[:6]:
-        r = st["done"][k]
-        print(f"  {k}  {r['state']}  {r.get('link') or clean(r.get('why') or '')}")
+        for kind, r in st["done"][k].items():
+            print(f"  {k}  {kind:9}  {r['state']}  {r.get('link') or clean(r.get('why') or '')}")
 
 
 if __name__ == "__main__":
