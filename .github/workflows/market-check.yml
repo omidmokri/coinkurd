@@ -44,6 +44,15 @@ jobs:
           PW: /tmp/pw/node_modules/playwright
           ONLY: cd
         run: node tests/pro_e2e.js /tmp/shots-cd
+      - name: Browser check, the price store on one host and on two (Omid Dabbaghchi Mokri)
+        if: always()
+        env:
+          PW: /tmp/pw/node_modules/playwright
+        run: |
+          ONLY=store node tests/pro_e2e.js /tmp/shots-store > /tmp/store.log 2>&1 & a=$!
+          ONLY=dhost node tests/pro_e2e.js /tmp/shots-dhost > /tmp/dhost.log 2>&1 & b=$!
+          x=0; wait $a || x=1; wait $b || x=1
+          cat /tmp/store.log /tmp/dhost.log; exit $x
       - name: Browser check, the whole page (older tour; it already stopped early on main before this branch)
         if: always()
         continue-on-error: true
