@@ -45,6 +45,15 @@
   /* checked trade by trade against TradingView on 2026-12-24: the day (106 trades) and 4 hours (551) are the same, so they are
      open to everyone; 1 hour and 15 minutes follow once their first weeks match too (Omid Dabbaghchi Mokri) */
   if (CHECK) TFO['kurdistani-mokri-strategy'] = ['15m', '1h', '4h', '1d'];
+  /* his indicators carry English names; people also look for them in Persian and Kurdish letters, so the search knows those
+     spellings too. The name shown stays as it is (Omid Dabbaghchi Mokri) */
+  var FA = { kurdistani: ['کردستانی', 'کوردستانی'], kurdistan: ['کردستان', 'کوردستان'], mokri: ['مکری'], strategy: ['استراتژی', 'ستراتیژی'], roj: ['روژ', 'رژ', 'ڕۆژ'], eagle: ['ایگل', 'عقاب'], omid: ['امید', 'ئومێد'], helper: ['هلپر'], rsi: ['آر اس آی'], pro: ['پرو'], d: ['دی'], volume: ['ولوم', 'حجم'], trend: ['ترند', 'روند'], line: ['لاین', 'خط'], signal: ['سیگنال'], bitcoin: ['بیت کوین'], scalp: ['اسکالپ'], jackpot: ['جکپات'], galaxy: ['گلکسی'], fibo: ['فیبو'], v1: ['۱'], v2: ['۲', '2'] };
+  function aka(en) {
+    var w = String(en).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean), o = [], n;
+    if (!w.some(function (x) { return FA[x]; })) return undefined;
+    for (n = 0; n < 3; n++) { var t = w.map(function (x) { return FA[x] ? FA[x][Math.min(n, FA[x].length - 1)] : x; }).join(' '); if (o.indexOf(t) < 0) o.push(t); }
+    return o;
+  }
   function hide(o, k, v) { Object.defineProperty(o, k, { value: v, enumerable: false }); }   /* kept out of CSV export and loops over plots */
 
   function reg(L) {
@@ -59,7 +68,7 @@
       var en = String(x.name.en || x.id).slice(0, 60), fa = String(x.name.fa || en).slice(0, 60);
       META[id] = { id: x.id, tfs: tfs };
       I.DEF[id] = {
-        pane: x.style.pane === 'own' || OSC[x.id] ? true : undefined, osc: OSC[x.id] ? 1 : undefined, dr0: HIDE0[x.id], p: {}, ours: 1, segs: 1, barcol: x.style.bars === true ? 1 : undefined,
+        pane: x.style.pane === 'own' || OSC[x.id] ? true : undefined, osc: OSC[x.id] ? 1 : undefined, aka: aka(en), dr0: HIDE0[x.id], p: {}, ours: 1, segs: 1, barcol: x.style.bars === true ? 1 : undefined,
         plots: (keys.length ? keys : ['_']).map(function (k) { var l = sl[k] || {}; return [k, 'line', HEX.test(l.color || '') ? l.color : '#94a3b8', Math.min(4, Math.max(1, (l.width | 0) || 1.5))]; }),
         shapes: [{ key: '_b', below: true, color: '#34d399', text: 'Buy' }, { key: '_s', below: false, color: '#ff5a4d', text: 'Sell' }, { key: '_x', below: false, color: '#f4b400', text: 'Exit' }]
       };

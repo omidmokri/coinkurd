@@ -1769,3 +1769,5 @@ is untouched.
   turns USDT into dollars with that day's rate. 1h and 15m stay off until the first weeks of their history match too.
 - The strategy is read only from the owner's server, never from the shorter old run at sig.entekhab.net. No source text in
   any answer of the server (list, picture, values, state, notes).
+- The indicator search also finds the owner's indicators by their names in Persian and Kurdish letters («مکری استراتژی»,
+  «کردستان روژ», «ایگل ۲»); the names shown did not change.

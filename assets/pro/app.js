@@ -2895,6 +2895,7 @@
       nm.push(T(k + id), id.replace(/_/g, ' '), typeof D.short === 'string' ? D.short : '', typeof D.name === 'string' ? D.name : '');
       if (CKS[id]) nm.push('Coin_Kurd', 'Kurdistani');
       if (IND_FULL[id]) nm.push(IND_FULL[id]);
+      if (D.aka) nm = nm.concat(D.aka);         /* the same name in Persian and Kurdish letters (ours.js) */
       return (IIX[id] = fsIndex(nm, [T('ind_' + id), P.tr('en', 'ind_' + id)]));
     }
     var a = active(), box = h('<div class="pm-id"><div class="pm-idhead"><input class="pm-in" type="search" autocomplete="off"><div class="pm-idm" role="tablist"></div><div class="pm-idt"></div><div class="pm-idt pm-idt2"></div></div><div class="pm-idl"></div><h4 class="pm-h4"></h4><div class="pm-ida"></div><div class="pm-tplrow"></div></div>');
