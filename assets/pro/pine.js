@@ -854,6 +854,17 @@
 
   P.Pine = {
     build: build, sane: sane, settings: settings,
+    /* lent to the 3D view (m3x.js), so what stands there is drawn by the very same code: a picture without a chart pane of its own,
+       on the chart's candles (Omid Dabbaghchi Mokri) */
+    kit: {
+      lite: function (cell, id, sc, ps, bars) {
+        var g = { cell: cell, x: { id: id }, sc: sc, pi: 0, dk: 0, ts: times(sc.x), out: [], panes: {}, ps: ps || {}, hits: [], tbl: {}, bars: bars, n: bars.length, sec: cell.tfSec(), last: bars.length ? bars[bars.length - 1].t : 0 };
+        (sc.p || []).forEach(function (p, j) { g.out.push({ p: p, j: j, k: p.k, pane: 0, e: eff(g, p, j) }); });
+        var idx = {}; bars.forEach(function (b, i) { idx[b.t] = i; }); g.L = g.ts.map(function (t) { return idx[t] != null ? idx[t] : null; });
+        return g;
+      },
+      lOf: lOf, rgba: rgba, dash: dash, label: label, box: box, trades: trades, shapes: shapes, colAt: colAt, hid: hid, tableEl: tableEl, halo: haloData, onPane: onPane, BLUE: BLUE
+    },
     render: function (rec, bars) { return render(rec.pine, bars); },
     legend: function (rec, i) { return legend(rec.pine, i); },
     title: function (rec, bare) { return title(rec.pine, bare); },
