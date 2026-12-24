@@ -41,7 +41,7 @@ _RULES = [(re.compile(a), b) for a, b in [
     ("ث", "س"),                                       # what is left with ث is a name: «ڤیسواناث» → «ڤیسواناس»
 ]]
 
-_COMPARE = re.compile(f"[{L}]*[ەێۆڵڕڤ][{L}]*\u200cتر(?=ین|ی?{E})")       # «تەنک‌تر» → «تەنکتر»
+_COMPARE = re.compile(f"[{L}]*[ەێۆڵڕڤ][{L}]*\u200cتر(?=ین|[یەن]?{E})")       # «تەنک‌تر» → «تەنکتر»
 
 # Persian words that are not Sorani. Only words no Sorani sentence or name uses belong here.
 PERSIAN = set("""
@@ -60,15 +60,74 @@ _SUFFIX = re.compile("(یی|ی|ە|ێک|دا|ن|ەکە|ەکان|ییەکان|یە
 _HALF = re.compile("^ن?می\u200c|\u200c(ها|های|هایی|ای|تر|ترین|اند|شده|گذاری)$")
 
 
+# Finance terms the translator left in Persian. In these articles each has one meaning, so one Sorani term; the suffix
+# after it is kept, and adjusted when the Sorani term ends in a vowel (ضریبەکانی → هاوکۆلکەکانی, ضریبێک → هاوکۆلکەیەک).
+_PHRASES = [(re.compile(a), b) for a, b in [
+    (f"{B}(یەکەی|یەکەدی|یەکە|واحد|خاڵی|خاڵ) درصد(ی|یی)?{E}", "خاڵی سەدی"), (f"{B}(یەکەی|یەکەدی|یەکە|واحد|خاڵی|خاڵ) درصدی?ە{E}", "خاڵی سەدییە"),
+    (f"{B}(یەکەی|یەکەدی|یەکە|واحد|خاڵی|خاڵ) درصددا", "خاڵی سەدیدا"),
+    (f"{B}حد ?ضرر", "سنووری زیان"), (f"{B}حد سوود", "ئامانجی سوود"), (f"{B}صرف (مدت|مدی){E}", "پریمیۆمی ماوە"), (f"{B}صرف مدتە?(وە|دا){E}", r"پریمیۆمی ماوە\1"),
+    (f"{B}صرف ریسکی?{E}", "پریمیۆمی مەترسی"), (f"{B}تسهیلی? کمّی{E}", "نەرمکاریی چەندایەتی"), ("شیر و خط", "شێر و خەت"),
+    (f"{B}آسنی ئاسن", "بەردی ئاسن"), (f"{B}بە ترتیب{E}", "بە ڕیزبەندی"), (f"{B}بە معمول{E}", "بەزۆری"),
+    (f"{B}ضربدر{E}|{B}ضرب لە{E}", "×"), (r"(?<=[0-9%]) منهای (?=[0-9])", " − "), (f"{B}منهای?{E}", "پاش لێدەرکردنی"),
+    (r"لێڤەرێج \(اهرم\)", "لێڤەرێج"), (f"{B}معاملاتیی?{E}", "مامەڵەکاری"), (f"{B}بهای{E}", "بەهای"), (f"{B}برآورد کرا", "خەمڵێنرا"), (f"{B}برآورد بکەن{E}", "بخەمڵێنن"),
+    (f"{B}صرافی(?= [A-Za-z])", "ئاڵوگۆڕگەی"), (f"{B}تەقاطعی?{E}", "یەکتربڕینی"), (f"{B}سیاسەتی پولیی?{E}", "سیاسەتی دراوی"),
+    (f"{B}ژانوی[ەه]ی?(?= 20)", "کانوونی دووەمی"), (f"{B}ژانوی[ەه]", "کانوونی دووەم"), (f"{B}(پڕ|پر)-?\u200c?(نوسان|تەلاطم)", "پڕهەڵبەزودابەز"),
+]]
+_TERMS = {
+    "نوسان": "هەڵبەزودابەز", "تەلاطم": "هەڵبەزودابەز", "تلاطم": "هەڵبەزودابەز", "ضریب": "هاوکۆلکە", "تورم": "هەڵاوسان",
+    "ناخالص": "ناپوخت", "خالص": "پوخت", "متقابل": "دوولایەنە", "ضمنی": "شاراوە", "انرژی": "وزە", "نقدینگی": "نەقدینە",
+    "نقدشوندگی": "نەقدینە", "دیرش": "دیوراسیۆن", "تحدب": "قۆقزی", "بازگشت": "گەڕانەوە", "جریان": "ڕەوت", "سفارش": "فەرمان",
+    "خرد": "وردە", "سازوکار": "میکانیزم", "پاداش": "پاداشت", "پویا": "داینامیک", "عامل": "فاکتەر", "بازتوازن": "هاوسەنگکردنەوە",
+    "صرافی": "ئاڵوگۆڕگە", "صۆرافی": "ئاڵوگۆڕگە", "صرافە": "ئاڵوگۆڕگە", "تسویە": "یەکلاکردنەوە", "معاملە": "مامەڵە", "ضرر": "زیان",
+    "مصرف": "بەکاربردن", "برآوردگەر": "خەمڵێنەر", "برآورد": "خەمڵاندن", "توالی": "زنجیرە", "کلان": "ماکرۆ", "شرط": "مەرج",
+    "سطح": "ئاست", "رشد": "گەشە", "فرض": "گریمانە", "یوآن": "یوان", "کاغذ": "کاغەز", "مالی": "دارایی", "پولی": "دراوی",
+    "ارز": "دراو", "جووتارز": "جووتدراو", "فلزات": "کانزاکان", "حساب": "هەژمار", "میانگین": "تێکڕا", "اهرم": "لێڤەرێج",
+    "معاملات": "مامەڵەکان", "قیمت": "نرخ", "هزینە": "تێچوو", "آزمون": "تاقیکردنەوە", "مفهوم": "چەمک", "دوبارە": "دووبارە",
+    "فروش": "فرۆشتن", "خرید": "کڕین", "سەرمایەگذار": "وەبەرهێنەر", "تصمیم": "بڕیار", "پشیمانی": "پەشیمانی", "فقط": "تەنها",
+    "روزانە": "ڕۆژانە", "مقایسە": "بەراورد", "آفتاب": "خۆر", "نقدی": "نەقدی", "پول": "پارە",
+}
+_TAIL = "(?:ی?ی|ە|ن|م|یان|دا|یدا|ییە|یە|ەوە|یەوە|ەکە\\w*|ەکان\\w*|یەکان\\w*|ییەکان\\w*|یەکە\\w*|ێک\\w*|یەک\\w*|انە\\w*|ترین|تر)?"
+_TERM = re.compile(f"{B}({'|'.join(sorted(_TERMS, key=len, reverse=True))})({_TAIL}){E}")
+
+
+def _term(m):
+    old, tail = m.group(1), m.group(2)
+    new = _TERMS[old]
+    if old == "کلان" and tail == "ی":
+        tail = ""
+    after = m.string[m.end():m.end() + 1]
+    if new.endswith("ە"):                                  # after a vowel: ە falls, ێک is یەک
+        if old.endswith("ی") and re.match("ی(ەکان|ەکە|ە$|ەوە|دا$|یە$)", tail):
+            tail = tail[1:]                                # صرافییەکان: its own ی
+        elif old.endswith("ی") and tail == "" and old in ("توالی",):
+            tail = "ی"
+        if tail.startswith("ێک"):
+            tail = "یەک" + tail[2:]
+        elif tail in ("ە", "یە", "ییە"):
+            tail = "یە" if after in ("", ".", "،", "؛", ":", "؟", ";", ",") else ""    # "is", or the ە of «ضریبە گرنگەکان»
+        elif tail.startswith("ە"):
+            tail = tail[1:]
+    elif new[-1] in "یۆ" and tail.startswith("ە"):
+        tail = "ی" + tail
+    elif new == "دارایی" and tail.startswith("ی") or new.endswith("ی") and tail.startswith("یی"):
+        tail = tail[1:]
+    elif new.endswith("ی") and tail == "ی":
+        tail = ""
+    return new + tail
+
+
 # the same rules in words, for a translator's prompt
 GUIDE = """
 - Sorani has its own words: never copy a Persian or Arabic word over, and never use the letters ص ض ط ظ ذ ث آ أ ؤ.
-  Percent is always % right after the number. Use: index = پێوەر, percentage point = خاڵی سەدی, coefficient = هاوکۆلکە,
-  multiple = چەندجارە, exchange (a venue) = ئاڵوگۆڕگە or بۆرسە, volatility = هەڵبەزودابەز, implied = شاراوە, loss = زیان,
-  profit or interest = سوود or قازانج, gold = زێڕ, silver = زیو, price = نرخ, trade = مامەڵە, buy and sell = کڕین و فرۆشتن,
-  inflation = هەڵاوسان, liquidity = نەقدینە, return = گەڕانەوە, average = تێکڕا, settlement = یەکلاکردنەوە, energy = وزە,
-  net = پوخت, gross = ناپوخت, investor = وەبەرهێنەر, test = تاقیکردنەوە, macro = ماکرۆ, metals = کانزاکان,
-  "A minus B" in words = A پاش لێدەرکردنی B, January = کانوونی دووەم, December = کانوونی یەکەم."""
+  Percent is always % right after the number. The Sorani for the usual terms: index = پێوەر, percentage point = خاڵی سەدی,
+  basis point = خاڵی بنەڕەتی (never mix the two), coefficient = هاوکۆلکە, factor = فاکتەر, multiple = چەندجارە, times (×) = ×,
+  minus = پاش لێدەرکردنی, exchange (a venue) = ئاڵوگۆڕگە, volatility = هەڵبەزودابەز, implied = شاراوە, loss = زیان,
+  profit = قازانج, interest = سوود, return = گەڕانەوە, bond yield = قازانج, gold = زێڕ, silver = زیو, iron ore = بەردی ئاسن,
+  price = نرخ, trade = مامەڵە, order = فەرمان, buy and sell = کڕین و فرۆشتن, inflation = هەڵاوسان, liquidity = نەقدینە,
+  average = تێکڕا, estimate = خەمڵاندن, settlement = یەکلاکردنەوە, rebalancing = هاوسەنگکردنەوە, term premium = پریمیۆمی ماوە,
+  reward = پاداشت, line = هێڵ, flow = ڕەوت, retail trader = مامەڵەکاری وردە, energy = وزە, net = پوخت, gross = ناپوخت,
+  investor = وەبەرهێنەر, metals = کانزاکان, unstable = ناجێگیر, temporary = کاتی, usually = بەزۆری, such a = لەم جۆرە.
+  Months: January = کانوونی دووەم, December = کانوونی یەکەم."""
 
 
 def fix(text):
@@ -77,6 +136,9 @@ def fix(text):
         return text
     for rx, to in _RULES:
         text = rx.sub(to, text)
+    for rx, to in _PHRASES:
+        text = rx.sub(to, text)
+    text = _TERM.sub(_term, text)
     text = _COMPARE.sub(lambda m: m.group().replace("\u200c", ""), text)
     return text
 

@@ -31,6 +31,7 @@ CLI:  python3 scripts/owner_l10n.py [--seconds 1200] [--articles N] [--quote-bat
       FAKE=1 … translates nothing: each string comes back unchanged (structure test, no Gemini)
 """
 import argparse
+import difflib
 import glob
 import json
 import os
@@ -316,13 +317,34 @@ MEND_BATCH = 25
 MEND_ROUNDS = 4
 
 
+def _near(a, b):
+    return difflib.SequenceMatcher(None, a, b, autojunk=False).ratio() >= 0.7
+
+
 def mend_ok(old, new):
-    """a corrected sentence may stand in for the old one: clean, and the same numbers, markers, Latin words and size"""
-    return (isinstance(new, str) and new.strip() and not ckb_words.foreign(new)
+    """a corrected sentence may stand in for the old one: clean, the same numbers, markers, Latin words and size, and
+    changed only where the foreign words are. (The first run, on Dec 24, let Gemini touch the whole sentence, and it
+    turned basis points into percentage points and "times" into "minus" here and there.)"""
+    if not (isinstance(new, str) and new.strip() and not ckb_words.foreign(new)
             and sorted(NUM.findall(west(old))) == sorted(NUM.findall(west(new)))
             and sorted(re.findall(r"\{Q\d+\}|[A-Za-z][A-Za-z&.-]*", old)) == sorted(re.findall(r"\{Q\d+\}|[A-Za-z][A-Za-z&.-]*", new))
             and not any(c not in old for c in STRAY.findall(new)) and "\n" not in new.strip()
-            and 0.7 * len(old) - 5 <= len(new) <= 1.5 * len(old) + 20)
+            and 0.7 * len(old) - 5 <= len(new) <= 1.5 * len(old) + 20):
+        return False
+    foreign = ckb_words.foreign(old)
+    x, y = old.split(), new.split()
+    if len(foreign) > 0.4 * len(x):                        # a sentence left in Persian: it is written anew
+        return True
+    for tag, i, j, k, n in difflib.SequenceMatcher(None, x, y, autojunk=False).get_opcodes():
+        if tag == "equal":
+            continue
+        was, now = " ".join(x[i:j]), " ".join(y[k:n])
+        bad = sum(1 for w in x[i:j] if ckb_words.foreign(w))
+        around = any(ckb_words.foreign(w) for w in x[max(0, i - 1):j + 1])
+        if bad and j - i <= 2 * bad + 2 and n - k <= 4 * bad + 2 or was and now and _near(was, now) or around and j - i <= 1 and n - k <= 1:
+            continue
+        return False
+    return True
 
 
 def mend(pool, key, fa, ckb):

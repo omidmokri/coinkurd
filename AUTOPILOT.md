@@ -1846,4 +1846,6 @@ is untouched.
   `foreign()` lists what is still Persian or Arabic. A word whose Sorani depends on the sentence goes on the PERSIAN list, never in `fix()`.
 - `scripts/owner_l10n.py` runs both on every new translation and has Gemini rewrite, beside the Persian source, only the
   sentences that still have such a word (numbers, tickers, quotes checked; four rounds at most). Omid's own quotes are never touched.
+  A rewrite may change only the foreign words and their neighbours (`mend_ok`): the first run was free to touch the whole sentence and
+  mixed up basis points and percentage points, times and minus; those were put back. Terms with one meaning are in `_TERMS`/`_PHRASES`.
 - The Sorani of every article published by Dec 24 was put right by hand and rule; test: `tests/test_ckb_words.py`.
