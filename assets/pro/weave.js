@@ -26,14 +26,14 @@
   /* the loom for what the chart shows now; the finer candles start loading the first time they are wanted */
   View.prototype.sync = function (bars, want) {
     var c = this.cell, f = c.cfg, sec = c.tfSec(), key = f.sym + '|' + f.tf + '|' + (f.ex || '') + '|' + (c.blind ? 1 : 0), self = this;
-    if (key !== this.key || !this.loom) { this.key = key; if (this.sub) { this.sub.off(); this.sub = null; } this.asked = false; this.extra = null; clearTimeout(this.wait); this.loom = new TP.Loom(sec); }
+    if (key !== this.key || !this.loom) { this.key = key; if (this.sub) { this.sub.off(); this.sub = null; } this.asked = false; this.pend = 0; this.extra = null; clearTimeout(this.wait); this.loom = new TP.Loom(sec); }
     this.loom.set(bars);
     if (want && !this.asked && !c.blind && bars.length) {
       this.asked = true;
       var I = P.inst ? P.inst(f.sym) : null, fs = TP.fineSec(sec, I && I.minSec); if (!fs) return;
       var L = this.loom, got = function (F, tick) { if (self.loom !== L || self.dead) return; self.feed = F; if (tick && !tick.isNew && L.fine.length) { L.fine[L.fine.length - 1] = tick.bar; L.ver++; } else self.weft(); self.paint(); if (!tick) c.legendLast(); };
       try {
-        this.sub = P.feed(f.sym, ID[fs], function (what, F, x) { if (what !== 'state') got(F, what === 'tick' ? x : null); }, I && I.kind === 'usdt' ? f.ex : null);
+        this.sub = P.feed(f.sym, ID[fs], function (what, F, x) { if (what !== 'state') got(F, what === 'tick' ? x : null); else if (!F.bars.length && !self.dead && self.loom === L) c.legendLast(); }, I && I.kind === 'usdt' ? f.ex : null);
       } catch (e) { this.sub = null; }
       this.feed = this.sub && this.sub.feed;
     }
@@ -44,14 +44,15 @@
     var F = this.feed, self = this; if (!F || !this.sub || !F.bars.length || P.saver || this.cell.replay) return;
     var X = this.extra || (this.extra = []), first = F.bars[0].t, hi = Math.min(t1, first); if (t0 >= first) return;
     for (var i = 0; i < X.length; i++) if (X[i].a <= t0 && X[i].b >= hi) return;          /* read before (or refused before) */
-    clearTimeout(this.wait);
+    clearTimeout(this.wait); this.pend = first;
     this.wait = setTimeout(function () {
+      self.pend = 0;
       if (self.dead || self.feed !== F) return;
       if (F.stored && F.more && !F.full) { if (!F.busy) F.more().then(function () { self.paint(); }, function () { }); return; }
       var sec = F.tf.sec, w = (hi - t0) * .5, a = Math.max(t0 - w, 0), b = Math.min(hi + w, first); if ((b - a) / sec > 6000) { a = t0; b = hi; } if ((b - a) / sec > 8000) a = b - 8000 * sec;
       var got = { a: a <= t0 ? a : t0, b: b, rows: [] }; X.push(got); if (X.length > 8) X.shift();
-      if (!P.history) return;
-      P.history(self.cell.cfg.sym, F.tf.id, a * 1000, b * 1000 - 1).then(function (rows) { got.rows = rows || []; if (!self.dead && self.feed === F) { self.weft(); self.paint(); } }, function () { });
+      if (!P.history) return; self.pend = first;
+      P.history(self.cell.cfg.sym, F.tf.id, a * 1000, b * 1000 - 1).then(function (rows) { self.pend = 0; got.rows = rows || []; if (!self.dead && self.feed === F) { self.weft(); self.paint(); } }, function () { self.pend = 0; });
     }, 350);
   };
   /* everything finer that has been read, oldest first, one row per time */
@@ -63,9 +64,10 @@
   };
   View.prototype.draw = function (target, pc) {
     var d = this._d, self = this, c = this.cell; if (this.dead || !d || !d.bars || !d.bars.length || !d.visibleRange) return;
-    var bars = c.disp, B = d.bars, s = d.barSpacing, a = Math.max(0, Math.floor(d.visibleRange.from) - 1), z = Math.min(B.length - 1, Math.ceil(d.visibleRange.to) + 1), near = s >= TP.LOD.far;
+    var bars = c.disp, B = d.bars, s = d.barSpacing, a = Math.max(0, Math.floor(d.visibleRange.from) - 1), z = Math.min(B.length - 1, Math.ceil(d.visibleRange.to) + 1), near = s >= TP.LOD.far, was = this.near;
     if (!bars || bars.length !== B.length) return;
-    this.sync(bars, near); var L = P.app ? P.app.look() : {}, v0 = Math.max(0, d.visibleRange.from), x0 = B[v0].x;   /* only the bars on the screen carry a place; the one before and the one after are counted from them */
+    this.near = near; this.sync(bars, near); if (near !== was) requestAnimationFrame(function () { if (!self.dead) c.legendLast(); });   /* the words follow the zoom */
+    var L = P.app ? P.app.look() : {}, v0 = Math.max(0, d.visibleRange.from), x0 = B[v0].x;   /* only the bars on the screen carry a place; the one before and the one after are counted from them */
     target.useMediaCoordinateSpace(function (sc) {
       TP.draw(sc.context, self.loom, { x: function (i) { return x0 + (i - v0) * s; }, y: function (p) { return pc(p) || 0; }, s: s, from: a, to: z,
         up: L.up, dn: L.dn, ink: L.text, mute: L.text, bg: L.bg, knot: '#f7931a', body: .42, col: function (i) { var o = B[i] && B[i].originalData; return o && o.kc || null; } });
@@ -78,7 +80,8 @@
     var lo = 0, hi = L.length - 1, i = -1; while (lo <= hi) { var m = (lo + hi) >> 1; if (L.bars[m].t === bar.t) { i = m; break; } if (L.bars[m].t < bar.t) lo = m + 1; else hi = m - 1; }
     if (i < 0) return null; var A = P.app, T = A.T, p = L.period(i), long = p.sec > 90000, out = [];
     if (p.order) out.push(T(p.order > 0 ? 'wv_lo' : 'wv_hi', { a: hm(p.order > 0 ? p.tl : p.th, long), b: hm(p.order > 0 ? p.th : p.tl, long) }));
-    else if (this.sub && this.feed && !this.feed.bars.length && this.feed.state !== 'error') out.push(T('loading'));
+    else if (!this.asked || !this.near) { }   /* far out nothing finer is asked for: not a word about it, rather than "no data" */
+    else if (this.sub && this.feed && !this.feed.bars.length && this.feed.state !== 'error' || this.pend && bar.t < this.pend) out.push(T('loading'));
     else out.push(T('wv_unk'));
     if (p.imb != null) { var q = 50 + p.imb * 50; out.push(T(q >= 50 ? 'wv_buy' : 'wv_sell', { p: Math.max(q, 100 - q).toFixed(1) })); }
     if (p.knot) out.push(T('wv_knot')); if (p.tear != null) out.push(T('wv_tear'));
