@@ -1,0 +1,70 @@
+name: Android app sign-in test (real WebView, emulator)
+
+# Author: Omid Dabbaghchi Mokri.
+# The way back from Google or GitHub into the Android app: Android brings the open app to the front with /me/#ek_hand=…
+# and the page must take the code although the browser does not load it again. A stand-in account service on this runner
+# writes down what the page asks. The same steps run on the version before the fix (port 8001), where nothing is asked.
+# The test APK uses a throwaway key and only loads the runner's address; no real account is used. Manual only.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: new, sparse-checkout: "me\nassets\nandroid" }
+      - uses: actions/checkout@v4
+        with: { path: old, ref: f458487, sparse-checkout: "me\nassets" }
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Serve both versions and the stand-in account service
+        run: |
+          python3 - <<'PY'
+          import re
+          for d in ('new', 'old'):
+              p = d + '/me/index.html'; s = open(p, encoding='utf-8').read()
+              s, n = re.subn(r'<meta http-equiv="Content-Security-Policy"[^>]*>', '', s); assert n
+              s = s.replace('<head>', '<head><script>localStorage.setItem("ek_acct_hand",JSON.stringify({v:"v".repeat(43),c:"c".repeat(43),t:Date.now()}))</script>', 1)
+              open(p, 'w', encoding='utf-8').write(s)
+              open(d + '/assets/account/config.js', 'w').write("self.EK_ACCT={api:'http://10.0.2.2:8002',v:1};")
+          PY
+          (cd new && nohup python3 -m http.server 8000 --bind 0.0.0.0 >/tmp/new.log 2>&1 &)
+          (cd old && nohup python3 -m http.server 8001 --bind 0.0.0.0 >/tmp/old.log 2>&1 &)
+          nohup python3 new/android/signin-api.py >/tmp/api.log 2>&1 &
+          sleep 2; curl -s http://127.0.0.1:8002/v1/me
+      - name: Build a test APK that loads the runner's site
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q aapt apksigner zipalign dalvik-exchange android-sdk-platform-23 android-framework-res
+          cd new/android
+          python3 - <<'PY'
+          p = 'AndroidManifest.xml'; s = open(p).read()
+          s = s.replace('android:usesCleartextTraffic="false"', 'android:usesCleartextTraffic="true"', 1); open(p, 'w').write(s)
+          p = 'MainActivity.java'; s = open(p).read()
+          s = s.replace('HOME = "https://entekhab.net/"', 'HOME = "http://10.0.2.2:8000/me/"', 1)
+          s = s.replace('return h.equals("entekhab.net") ||', 'return h.equals("10.0.2.2") || h.equals("entekhab.net") ||', 1)
+          s = s.replace('!"https".equalsIgnoreCase(u.getScheme())', '!("https".equalsIgnoreCase(u.getScheme()) || "http".equalsIgnoreCase(u.getScheme()))', 1)
+          s = s.replace('if (sc.equals("https") && inApp(u)) return false;', 'if ((sc.equals("https") || sc.equals("http")) && inApp(u)) return false;', 1)
+          assert s.count('10.0.2.2') == 2 and '"http".equalsIgnoreCase' in s and 'sc.equals("http")) && inApp' in s
+          open(p, 'w').write(s)
+          PY
+          keytool -genkeypair -keystore /tmp/test.p12 -storetype PKCS12 -storepass testpass -keypass testpass -alias entekhab \
+            -keyalg RSA -keysize 2048 -validity 2 -dname "CN=entekhab test"
+          KEYSTORE=/tmp/test.p12 KS_PASS=testpass OUT=/tmp/b bash build.sh
+          cp /tmp/b/entekhab-v*.apk /tmp/test.apk
+      - name: Sign-in comes back to the open app
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash new/android/signin-test.sh /tmp/test.apk

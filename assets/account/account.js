@@ -1,4 +1,4 @@
-/* entekhab.net — the optional sign-in panel of «فضای من» (/me/).
+/* entekhab.net — the optional sign-in panel of «فضای من» (/me/). Author: Omid Dabbaghchi Mokri.
    Signed out, the site is untouched; this panel only offers the choice. Built with DOM calls only (no innerHTML with
    data), every answer of the account service is shown as text. */
 (function () {
@@ -15,7 +15,7 @@
   var android = /Android/i.test(UA), ios = /iPhone|iPad|iPod/i.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
   var mobile = android || ios || isApp;
   var hasPasskey = !!(window.PublicKeyCredential && navigator.credentials && navigator.credentials.create);
-  var handBack = null, extHand = null, walletPick = false, googleOut = false, pasteOpen = false;
+  var handBack = null, extHand = null, walletPick = false, googleOut = false, pasteOpen = false, pkPick = false, away = false;
   var me = null, msg = null, busy = false, pend = null, entered = false, msgShown = null, confirmDel = false, emailOpen = false, pendingEmail = null, lastResult = null, open = false;
 
   function lang() {
@@ -78,6 +78,7 @@
     if (preview) { me = { signedIn: false, providers: { google: true, github: true, telegram: true, wallet: true, passkey: true, email: true } }; render(); return Promise.resolve(); }
     return call('GET', '/v1/me').then(function (j) {
       me = j;
+      if (away) { away = false; if (!j.signedIn) msg = { kind: 'info', text: mt('away') }; }
       var S = self.EKSync;
       if (!j.signedIn && S && S.state()) S.stop();
       if (j.signedIn && S) {
@@ -117,6 +118,7 @@
   // remember that this tab started a sign-in, so a result in the address is only trusted when it was asked for
   function leaving(url) { try { sessionStorage.setItem('ek_acct_wait', String(Date.now())); } catch (e) { } location.href = url; }
   function oauth(p) {
+    pkPick = false;
     if (isApp) {                    // the phone's browser does the sign-in; the code comes back to this app
       busy = true; render();
       newHand().then(function (c) { return call('POST', '/v1/auth/' + p + '/start', { mode: mode(), ret: '/me/', hand: c }); }).then(function (j) {
@@ -149,7 +151,7 @@
     wallet: function () {
       var eth = window.ethereum;
       if (!eth || !eth.request) {
-        if (mobile && !extHand && mode() === 'login') { walletPick = !walletPick; googleOut = false; msg = null; render(); showOut(); return; }
+        if (mobile && !extHand && mode() === 'login') { walletPick = !walletPick; googleOut = pkPick = false; msg = null; render(); showOut(); return; }
         say('info', t().noWallet); return;
       }
       busy = true; say('info', t().walletNote);
@@ -171,7 +173,12 @@
         return done(r.result);
       }).catch(function (e) { fail(e && e.code ? e : { code: 'cancelled' }); });
     },
-    passkey: function () { passkeyLogin(); },
+    // someone who has not used a passkey here yet is asked first whether to make one: the device's own window only
+    // says that none was found, which looked like a sign-in that fails
+    passkey: function () {
+      if (pkKnown()) { passkeyLogin(); return; }
+      pkPick = !pkPick; googleOut = walletPick = false; msg = null; render(); showOut();
+    },
     email: function () { emailOpen = !emailOpen; render(); var i = root.querySelector('input[type=email]'); if (i) i.focus(); },
   };
 
@@ -221,6 +228,14 @@
     else { var ta = el('textarea', { readonly: true }); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); ok(); } catch (e) { } ta.remove(); }
   }
 
+  var PK = 'ek_acct_pk';          // this browser has used a passkey here (ek_acct_*: stays on the device)
+  function pkKnown() { try { return localStorage.getItem(PK) === '1'; } catch (e) { return false; } }
+  function pkDone(r) { try { localStorage.setItem(PK, '1'); } catch (e) { } pkPick = false; return done(r.result); }
+  function pkErr(e, making) {
+    var n = e && e.name;
+    var c = n === 'InvalidStateError' ? 'exists' : n === 'NotSupportedError' || n === 'SecurityError' ? 'pk_off' : making ? 'pk_make' : 'pk_none';
+    return Object.assign(new Error('x'), { code: c });
+  }
   function passkeyCreate() {
     busy = true; render();
     call('POST', '/v1/auth/passkey/register/start', { ret: '/me/' }).then(function (j) {
@@ -230,8 +245,8 @@
       return navigator.credentials.create({ publicKey: o }).then(function (c) {
         return call('POST', '/v1/auth/passkey/register/verify', { flow: j.flow, credential: { id: c.id, rawId: bufToB64u(c.rawId), type: c.type,
           response: { clientDataJSON: bufToB64u(c.response.clientDataJSON), attestationObject: bufToB64u(c.response.attestationObject) } } });
-      }, function (e) { throw Object.assign(new Error('x'), { code: e && e.name === 'InvalidStateError' ? 'exists' : 'cancelled' }); });
-    }).then(function (r) { return done(r.result); }).catch(fail);
+      }, function (e) { throw pkErr(e, true); });
+    }).then(pkDone).catch(fail);
   }
   function passkeyLogin() {
     busy = true; render();
@@ -241,8 +256,11 @@
         return call('POST', '/v1/auth/passkey/login/verify', { flow: j.flow, credential: { id: c.id, rawId: bufToB64u(c.rawId), type: c.type,
           response: { clientDataJSON: bufToB64u(c.response.clientDataJSON), authenticatorData: bufToB64u(c.response.authenticatorData),
             signature: bufToB64u(c.response.signature), userHandle: c.response.userHandle ? bufToB64u(c.response.userHandle) : null } } });
-      }, function () { throw Object.assign(new Error('x'), { code: 'cancelled' }); });
-    }).then(function (r) { return done(r.result); }).catch(fail);
+      }, function (e) { throw pkErr(e, false); });
+    }).then(pkDone).catch(function (e) {
+      if (e && (e.code === 'pk_none' || e.code === 'unknown_passkey')) pkPick = true;      // offer to make one, right there
+      fail(e);
+    });
   }
 
   function sendEmail(input) {
@@ -262,7 +280,9 @@
     if (m) {
       clean = true;
       if (m[1].indexOf('err_') === 0) msg = { kind: 'err', text: et(m[1].slice(4)) };
-      else if (asked) { lastResult = m[1]; if (T.fa.m[m[1]]) msg = { kind: 'ok', text: mt(m[1]) }; }   // a result nobody asked for changes nothing
+      else if (asked) { lastResult = m[1]; if (T.fa.m[m[1]]) msg = { kind: 'ok', text: mt(m[1]) }; }
+      else if (isApp) away = true;      // the phone opened the app with a result that belongs to its browser: say so
+      // any other result nobody asked for changes nothing
     }
     var tg = /[#&]tgAuthResult=([A-Za-z0-9_\-+/=%]+)/.exec(h), tgf = q.get('tgf');
     if (tg && tgf) {
@@ -279,6 +299,7 @@
     if (hd || hq) clean = true;
     if (code) {
       if (myHand() && (isApp || !hd)) job = function () { return redeem(code); };   // Google/GitHub hand-offs only ever start in the app
+      else if (isApp) msg = { kind: 'err', text: et('expired') };      // the app's own half of this sign-in is gone
       else handBack = { code: code, to: 'app' };      // finished here in the phone's browser for the app
     }
     var ec = q.get('ekc');
@@ -350,7 +371,7 @@
     var P = (me && me.providers) || {}, grid = el('div', { class: 'ek-ac-grid' + (linked ? ' sm' : '') }), i = 0;
     ['google', 'github', 'telegram', 'wallet', 'passkey', 'email'].forEach(function (p) {
       if (!P[p]) return;
-      if (p === 'passkey' && (!hasPasskey || extHand || isApp)) return;   // the app's WebView needs an app update for passkeys
+      if (p === 'passkey' && (!hasPasskey || extHand || isApp)) return;   // the app's WebView has no passkeys (said under the tiles)
       if (linked && linked[p] && p !== 'passkey' && p !== 'wallet') return;
       grid.appendChild(tile(p, p === 'passkey' && me && me.signedIn ? passkeyCreate : START[p], i++));
     });
@@ -365,6 +386,12 @@
     return el('div', { class: 'ek-ac-hero' }, [orb, el('div', { class: 'ek-ac-ht' }, [el('span', { class: 'ek-ac-kick', text: L.title }), el('h3', { text: L.hero }),
       el('ul', { class: 'ek-ac-chips' }, (L.chips || []).map(function (c) { return el('li', { text: c }); }))])]);
   }
+  // "signed in · Google, GitHub": the folded button says it in words
+  function whoText(L) {
+    var seen = {}, n = [];
+    ((me && me.methods) || []).forEach(function (x) { if (!seen[x.provider]) { seen[x.provider] = 1; n.push(L.n[x.provider] || x.provider); } });
+    return n.length ? ' · ' + n.join(lang() === 'en' ? ', ' : '، ') : '';
+  }
   function render() {
     var L = t(), dir = lang() === 'en' ? 'ltr' : 'rtl';
     root.hidden = false; root.setAttribute('dir', dir);
@@ -378,7 +405,8 @@
       gs.appendChild(gp);
       var bar = el('div', { class: 'ek-ac-bar' }, [el('button', { type: 'button', class: 'ek-ac-mng', 'aria-expanded': 'false', title: L.manageHint,
         on: { click: function () { open = true; render(); var c = root.querySelector('.ek-ac-x'); if (c) c.focus(); } } },
-        [el('span', { class: 'ek-ac-mi' }, [gs, el('i', { class: 'ek-ac-dotok', 'aria-hidden': 'true' })]), el('span', { text: L.manage })])]);
+        [el('span', { class: 'ek-ac-mi' }, [gs, el('i', { class: 'ek-ac-dotok', 'aria-hidden': 'true' })]),
+         el('span', { class: 'ek-ac-mt' }, [el('span', { text: L.manage }), el('small', { text: L.signedIn + whoText(L) })])])]);
       if (msg) bar.appendChild(el('p', { class: 'ek-ac-msg ek-ac-' + msg.kind + (msgShown !== msg ? ' pop' : ''), role: msg.kind === 'err' ? 'alert' : 'status', text: typeof msg.text === 'function' ? msg.text() : msg.text }));
       msgShown = msg; entered = true;
       root.appendChild(bar); return;
@@ -436,7 +464,10 @@
         card.appendChild(el('div', { class: 'ek-ac-box ek-ac-hint' }, [el('b', { text: L.walletPickT }), el('p', { text: L.walletPickB }),
           el('div', { class: 'ek-ac-row' }, [wb('mm', 'MetaMask'), wb('tw', 'Trust Wallet')])]));
       }
-      if (me.providers && me.providers.passkey && hasPasskey)
+      if (pkPick && !isApp) card.appendChild(el('div', { class: 'ek-ac-box ek-ac-hint' }, [el('b', { text: L.pkT }), el('p', { text: L.pkB }),
+        el('div', { class: 'ek-ac-row' }, [btn(L.pkNew, function () { msg = null; pend = 'passkey'; passkeyCreate(); }, 'p', 'passkey'), btn(L.pkHave, function () { msg = null; pend = 'passkey'; passkeyLogin(); })])]));
+      if (isApp && me.providers && me.providers.passkey) card.appendChild(el('p', { class: 'ek-ac-mute', text: L.pkApp }));
+      if (me.providers && me.providers.passkey && hasPasskey && !isApp && !pkPick)
         card.appendChild(el('button', { type: 'button', class: 'ek-ac-new', disabled: busy, on: { click: function () { if (preview) { say('info', L.preview); return; } msg = null; passkeyCreate(); } } },
           [el('span', { class: 'ek-ac-plus', 'aria-hidden': 'true', text: '+' }), el('span', { text: L.passkeyNew })]));
       card.appendChild(el('p', { class: 'ek-ac-lead', text: L.lead }));
@@ -504,7 +535,20 @@
   window.addEventListener('ek:sync', function () { if (me && me.signedIn && !busy) render(); });
   window.addEventListener('ek:signedout', function () { open = false; load(); });
 
-  var job = arrivals();
-  render();
-  (job ? job().catch(function (e) { msg = { kind: 'err', text: et(e && e.code) }; }) : Promise.resolve()).then(load);
+  function arrive() {
+    var job = arrivals();
+    render();
+    return (job ? job().catch(function (e) { busy = false; pend = null; msg = { kind: 'err', text: et(e && e.code) }; }) : Promise.resolve()).then(load);
+  }
+  // A sign-in that comes back while this page is already open (the Android app is brought to the front with the new
+  // address): only the part after # changes, so the browser does not load the page again and the result must be read here.
+  window.addEventListener('hashchange', function () {
+    if (/[#&](ek_auth|ek_hand|ek_email|tgAuthResult)=/.test(location.hash)) arrive();
+  });
+  // signed in meanwhile in another tab: notice it when this one is looked at again
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'visible' || preview || busy || handBack || !me || me.signedIn) return;
+    call('GET', '/v1/me').then(function (j) { if (j.signedIn && !busy && me && !me.signedIn) load(); }, function () { });
+  });
+  arrive();
 })();

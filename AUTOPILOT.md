@@ -1824,3 +1824,18 @@ is untouched.
   `/market/`, `/dyor/`, `/optimism/`, the wallet articles …). Old subjects with no page today keep their 404. The rest needs the
   full list from Search Console.
 - `/market/<code>/` in the other languages: the menu and footer are in the language too, and lead to that language's pages.
+
+### 2026-12-24 · /me/: sign-in from the phone, the app and with a passkey (asked for by the owner: «با گوگل و گیت‌هاب و پسکی نشد»)
+- **Android app, Google and GitHub:** after the sign-in in the phone's browser Android brings the open app back with
+  `/me/#ek_hand=…`. Only the part after # changes, so the WebView does not load the page again and the code was never read.
+  `account.js` now also reads a result on `hashchange`. The button «برگشت به اپ» (another address) worked before too.
+- **Phone browser with the app installed:** Android can open the app with a result that belongs to the browser; the app now
+  says so and asks for one press there. An expired code no longer leaves every button locked. A tab left open notices a
+  sign-in made in another one.
+- **Passkey:** the tile went straight to the device's window, which only says that none was found («ورود لغو شد»). The first
+  time it now asks: make one, or sign in. In the app a line says that passkeys do not work there yet (WebView).
+- **Seen as signed in:** the folded button says «وارد شده‌ای» with the methods; the question about joining data starts with it.
+- The service (Worker) did not change. Tests: 21 checks of the panel against the real Worker code; the way back into the app
+  on an emulator (`android-signin-test.yml`, before and after).
+- **Open:** if Android closed the app while the browser was in front, `MainActivity.onCreate` prefers the saved state and
+  drops the link; that and passkeys in the app need a new app build. The bot has no sign-in.
