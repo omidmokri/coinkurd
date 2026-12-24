@@ -5,7 +5,7 @@
    for the small picture, and so another device of the same account has something to open. Bump BV together with VER in scripts/build_board.py. */
 (function () {
   'use strict';
-  var w = window, d = document, C = w.EKPADC, BV = '5', LOAD = null; if (!C || w.EKBOARD) return;
+  var w = window, d = document, C = w.EKPADC, BV = '6', LOAD = null; if (!C || w.EKBOARD) return;
   var INK = ['#f4f4f2', '#f7931a', '#22c55e', '#ef4444', '#38bdf8', '#facc15'], BG = '#0d0d0c', FONT = 'Vazirmatn, system-ui, sans-serif', NUM = '"Space Grotesk", Vazirmatn, system-ui, sans-serif', WD = [0, 2, 4, 7], SZ = [0, 18, 26, 38];
   function rtlText(s) { var m = /[A-Za-z\u0590-\u08ff\ufb1d-\ufefc]/.exec(s); return !!m && m[0] > 'z'; }
 

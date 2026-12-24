@@ -1,0 +1,29 @@
+# entekhab.net drawing board on Omid's own server (Author: Omid Dabbaghchi Mokri): classes drawing together (in memory only) and the encrypted
+# boards visitors keep for their other computers, in /var/lib/entekhab/board. One small Node service, no packages.
+services:
+  board:
+    image: node:22-alpine
+    container_name: entekhab-board
+    restart: unless-stopped
+    user: "10900:10900"
+    command: ["node", "--max-old-space-size=512", "/app/board.mjs"]
+    environment:
+      PORT: "8097"
+      DATA: /data
+      MEM_MB: "320"
+      BOX_GB: "6"
+    volumes:
+      - ./board.mjs:/app/board.mjs:ro
+      - /var/lib/entekhab/board:/data
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 900m
+    pids_limit: 64
+    networks: [entekhab]
+    logging:
+      driver: json-file
+      options: { max-size: "2m", max-file: "2" }
+networks:
+  entekhab:
+    external: true

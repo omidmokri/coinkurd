@@ -20,7 +20,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VER = "66"  # bump to bust caches of chrome.css / chrome.js
+VER = "67"  # bump to bust caches of chrome.css / chrome.js
 LANGS = ("fa", "ckb", "en")
 # Arabic is a layer over the English page (assets/ar.js, scripts/i18n_ar.py). Its «ع» switch shows once the owner
 # turns it on (the file data/ar_on), after the dictionaries are filled and checked.
@@ -636,6 +636,7 @@ CSP = ("default-src 'self'; "
        "https://data.entekhab.net "     # the site's second host: old price files and pictures (scripts/data_host.py)
        "https://sig.entekhab.net "     # /market/ «Our indicators»: the published outputs of Coin_Kurd's private indicators (assets/pro/ours.js)
        "https://77-216-236-152.sslip.io "     # …and the same outputs from Omid's own server, every market and timeframe (server/indicators, read-only)
+       "https://board.77-216-236-152.sslip.io wss://board.77-216-236-152.sslip.io "     # /board/: a class drawing together and boards on other computers, encrypted in the browser (server/board)
        "https://guard.77-216-236-152.sslip.io "     # /safety/: the scam checker on Omid's own server (server/guard): links, addresses, messages, files
        
        "https://dashboard-api.tgju.org https://api.tgju.org https://call2.tgju.org https://call3.tgju.org https://call4.tgju.org; "

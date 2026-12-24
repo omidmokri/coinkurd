@@ -291,6 +291,10 @@ The site's strategy (agreed with the owner, 2026-11-07):
   bin of 30 days), `market.js` (real candles from `/data/ohlc` and `/data/fxo`, the newest from Binance's or OKX's public data), `templates.js` (46 ready pages by subject, a function plotter), `pdf.js`
   (own PDF writer; reading uses Mozilla's pdf.js in `assets/vendor/pdfjs/`), `words.js` (fa, ckb, en), `page.js` (the list on /board/). One board on the
   whole site: the note pad's button opens the same one through `assets/pad/board.js` and keeps a light copy (28 KB) in the note for the account's sync.
+  Drawing together (`live.js`) and boards on other computers (`cloud.js`) need our own service `server/board/` (installer `server/board.sh`, helper
+  `entekhab-board` on Contabo): both buttons show only while it answers `/health`. Everything is sealed in the browser: the class code travels behind «#»,
+  the box key `ek_board_box` with the account of /me/; the service sees names of nothing. Who may draw is the service's word; a student changes only
+  that student's own. A missing board in the box never removes one here, only a «gone» mark does. Tests: `node tests/test_live.mjs`, parts `class` and `cloud` below.
   Heavy files come only when a board opens, then stay for use without internet. Tests: `node tests/test_board.mjs`, `tests/test_pad.mjs`, and in a real
   browser `PW=… node tests/board_e2e.mjs <build>` (mouse, touch, three languages, 5000 strokes, files out and in, no internet).
 - **The shared space** `/floor/` (owner, 2026-12-24: "open it") = `scripts/build_floor.py` (VER) + `assets/floor/` (`floor-core.js` the protocol and
@@ -375,6 +379,11 @@ The site's strategy (agreed with the owner, 2026-11-07):
     repository's Branches page. Harmless meanwhile (it points at a commit already on main). Do not retry.
 
 ## Log (newest first)
+### 2026-12-24 · Drawing together with students, and boards on every computer of one account (owner's request in chat, not by the loop)
+- A class: the teacher starts it on any board and sends a link or a 12-letter code. Students watch at first; the teacher gives the pen to one or all, locks, closes the
+  door, wipes a student's drawings, removes someone, ends it. Strokes are seen while they are drawn, the view follows the teacher, hands go up, everyone's undo is one's own.
+- Boards on other computers: one press on /board/, then they travel encrypted with the account of /me/. The newest counts; changed on two computers, both stay.
+- `server/board/`: one Node service without packages, classes in memory only, boxes of 80 MB. Tested with three browsers, broken lines and a restarted server; not with a real class yet.
 ### 2026-12-24 · The board for every subject, with the hand of a charting tool (owner's request in chat, not by the loop)
 - Shapes, lines and arrows (13 kinds of line, seven new shapes) are placed by two clicks or by one drag, then picked up again by a click: a small floating bar beside
   the drawing (colour, width, dash, ends, fill, lock, copy, delete), a settings window by double click, Shift for 45 degrees, Ctrl+drag for a copy, Ctrl+click for more

@@ -1,0 +1,9 @@
+# entekhab.net drawing board (Author: Omid Dabbaghchi Mokri): its own name under the server's sslip.io name, with a free Let's Encrypt
+# certificate. WebSocket lines of a class pass through as they are; one encrypted board or picture is at most 9 MB.
+board.{$SITE_HOST} {
+	header -Server
+	request_body {
+		max_size 10MB
+	}
+	reverse_proxy board:8097
+}

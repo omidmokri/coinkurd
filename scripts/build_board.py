@@ -17,7 +17,7 @@ import build_reality as BR  # noqa: E402
 from reality_common import L  # noqa: E402
 
 e = BP.e
-VER = "5"          # the same number as BV in assets/pad/board.js
+VER = "6"          # the same number as BV in assets/pad/board.js
 T = {
     "title": L("تختهٔ طراحی آنلاین برای کلاس، ایده و تحلیل", "تەختەی وێنەکێشانی ئۆنلاین بۆ وانە، بیرۆکە و شیکاری", "Online whiteboard for classes, ideas and charts"),
     "desc": L("وایت‌برد بی‌نهایت و رایگان برای هر کاری: ریاضی، زبان، علوم، برنامه‌ریزی، جلسه، نقشهٔ ذهنی و تحلیل بازار. ده جور قلم از روان‌نویس تا قلمو، شکل و فلش، متن فارسی و کوردی، هر رنگ زمینه، صفحه‌بندی و ارائه. بدون ثبت‌نام و بدون اینترنت هم کار می‌کند.",
@@ -26,9 +26,9 @@ T = {
     "home": L("خانه", "ماڵەوە", "Home"),
     "h_tpl": L("تخته‌های آماده", "تەختە ئامادەکان", "Ready boards"),
     "h_can": L("چه کارهایی می‌کند؟", "چی دەکات؟", "What it does"),
-    "local": L("تخته‌ها فقط در مرورگر خودت می‌مانند و خودکار ذخیره می‌شوند. برای کامپیوتر دیگر یا نسخهٔ پشتیبان، فایل تخته بگیر و آنجا بازش کن.",
-               "تەختەکان تەنها لە وێبگەڕی خۆتدا دەمێننەوە و خۆکار پاشەکەوت دەکرێن. بۆ کۆمپیوتەرێکی تر یان پاڵپشت، فایلی تەختە دابگرە و لەوێ بیکەرەوە.",
-               "Boards stay in your own browser and save themselves. For another computer or a backup, download the board file and open it there."),
+    "local": L("تخته‌ها خودکار در مرورگر خودت ذخیره می‌شوند و بدون خواست خودت جایی نمی‌روند. برای نسخهٔ پشتیبان، فایل تخته بگیر.",
+               "تەختەکان خۆکار لە وێبگەڕی خۆتدا پاشەکەوت دەکرێن و بەبێ خواستی خۆت ناچنە هیچ شوێنێک. بۆ پاڵپشت، فایلی تەختە دابگرە.",
+               "Boards save themselves in your own browser and go nowhere unless you ask for it. For a backup, take the board as a file."),
     "nojs": L("این صفحه به جاوااسکریپت نیاز دارد.", "ئەم پەڕەیە پێویستی بە جاڤاسکریپتە.", "This page needs JavaScript."),
 }
 CAN = [
