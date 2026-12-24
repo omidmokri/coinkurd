@@ -576,7 +576,7 @@
   var w = window, d = document, de = d.documentElement;
   try { if (!(w.CSS && (CSS.supports('mask-composite', 'exclude') || CSS.supports('-webkit-mask-composite', 'xor')))) return; } catch (e) { return; }
   var SITE = ['#ekh .ek-nav', '#ekh .ek-tools', '#ekb', '#ekf .ekf-quick', '#ekf .ekf-col', '#ekf .ekf-apps .ek-badge',
-    '#ekm .ekm-q', '#ekm .ekm-pane>.ekm-pi', '#ekm .ekm-lang', '#ekm .ekm-apps .ek-badge'];
+    '#ekm .ekm-q', '#ekm .ekm-pane>.ekm-pi', '#ekm .ekm-lang'];   /* not the app download badges: they stand still (owner 2026-12-24) */
   var EVERY = ['#ob', '.ob-ac', '.ob-hubf'];
   var io = 'IntersectionObserver' in w ? new IntersectionObserver(function (es) {
     es.forEach(function (e) { e.target.classList.toggle('br-on', e.isIntersecting); });

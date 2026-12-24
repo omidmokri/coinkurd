@@ -356,6 +356,10 @@ The site's strategy (agreed with the owner, 2026-11-07):
     repository's Branches page. Harmless meanwhile (it points at a commit already on main). Do not retry.
 
 ## Log (newest first)
+### 2026-12-24 · The app download button stands still (owner's request in chat, not by the loop)
+- Header button `.ek-appb`: no shine, no pull toward the pointer. The app badges in the full-screen menu: no moving light, no lens. Hover and
+  keyboard focus stay visible without movement. Do not add motion to them again. The footer's badges are unchanged.
+
 ### 2026-12-24 · Shared space: removal by an admin, files checked for viruses, unknown links with a risk mark (owner's request in chat, not by the loop)
 - An admin named in `data/floor/site.json` has «حذف برای همه» under every post, with shutting the writer out as a choice, a list of what was removed
   and a way back for each. The words say that a copy stays on the public relays, which only the writer can erase. Members can delete their own

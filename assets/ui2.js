@@ -316,7 +316,6 @@
   function menuGlass() {
     [].forEach.call(M.querySelectorAll('.ekm-pane>.ekm-pi'), function (p) { glass(p, { sel: '.ek-it,.ekm-sq', on: p.parentNode.id === 'ekm-res' ? 'a[href]' : '.ek-it.on', r: 17, px: 1, py: 1, bead: 52 }); });
     glass(M.querySelector('.ekm-lang'), { sel: 'button', on: 'button.on', r: 11 });
-    glass(M.querySelector('.ekm-apps'), { sel: '.ek-badge', r: 15, px: 3, py: 3 });
     glass(M.querySelector('.ekm-soc'), { sel: '.ek-soc', r: 16, px: 3, py: 3 });
   }
 
@@ -344,6 +343,13 @@
     M.style.setProperty('--ox', ((rtl ? r.right - pad - 11 : r.left + pad + 11)).toFixed(1) + 'px'); M.style.setProperty('--oy', (r.top + ay).toFixed(1) + 'px');
     M.style.setProperty('--ok', on.style.getPropertyValue('--k') || MK[0]); M.classList.add('orb');
   }
+  /* the menu's app download buttons stand still (owner 2026-12-24): copied from the footer without its lens and moving light */
+  function stillApps(box) {
+    var c = box.cloneNode(true);
+    [].forEach.call(c.querySelectorAll('.ek-ink,.br-neb'), function (x) { x.parentNode.removeChild(x); });
+    [].forEach.call(c.querySelectorAll('.ek-badge'), function (a) { a.classList.remove('br', 'br-on'); a.removeAttribute('style'); a.removeAttribute('data-gl'); });
+    return c.innerHTML;
+  }
   function buildMenu() {
     M = d.createElement('div'); M.id = 'ekm'; M.setAttribute('role', 'dialog'); M.setAttribute('aria-modal', 'true');
     var groups = [].slice.call(H.querySelectorAll('.ek-mi')), cl = '', pl = '', i = 0;
@@ -369,7 +375,7 @@
       '<button type="button" data-l="fa" lang="fa">فارسی</button>' + (arOn() ? '<button type="button" data-l="ar" lang="ar">العربية</button>' : '') +
       '<button type="button" data-l="en" lang="en">English</button></div>' +
       '<div class="ekm-cur" role="group" translate="no"><button type="button" data-u="USD">$ USD</button><button type="button" data-u="USDT">₮ USDT</button></div>' +
-      (apps ? '<div class="ekm-apps">' + apps.innerHTML + '</div>' : '') + (soc ? '<div class="ekm-soc">' + soc.innerHTML + '</div>' : '') + '</div></div>';
+      (apps ? '<div class="ekm-apps">' + stillApps(apps) + '</div>' : '') + (soc ? '<div class="ekm-soc">' + soc.innerHTML + '</div>' : '') + '</div></div>';
     d.body.appendChild(M);
     cats = [].slice.call(M.querySelectorAll('.ekm-cat[data-k]'));
     [].forEach.call(M.querySelectorAll('.ekm-pane[data-k]'), function (p) {

@@ -47,8 +47,7 @@ html.ek-v2 #ekh .ek-lang{border-color:transparent;background:rgba(255,255,255,.0
 html.ek-v2 #ekh .ek-lang button{border-radius:9px;min-width:32px;padding:0 8px}
 html.ek-v2 #ekh .ek-lang button.on{background:#ecebe6;color:#0b0c0f}
 html.ek-v2 #ekh .ek-appb{position:relative;overflow:hidden;border-radius:12px;background:var(--u-foil);box-shadow:0 6px 20px rgba(247,147,26,.26)}
-html.ek-v2 #ekh .ek-appb::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.55) 50%,transparent 62%);transform:translateX(-120%);animation:u-shine 6s 2s infinite}
-@keyframes u-shine{0%{transform:translateX(-120%)}16%,100%{transform:translateX(120%)}}
+/* the app download button stands still: no shine, no pull toward the pointer (owner 2026-12-24). Omid Dabbaghchi Mokri */
 html.ek-v2 #ekh .ek-lg1{display:none;font:800 .74rem var(--ek-font);color:var(--ek-ink);width:auto;min-width:38px;padding:0 10px}
 #ekh .ek-menu{display:flex;align-items:center;gap:9px;height:38px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.04);color:var(--ek-ink);
   font:800 .82rem var(--ek-font);cursor:pointer;white-space:nowrap;transition:border-color .2s,background .2s}
@@ -159,7 +158,7 @@ html[lang=en] .ekm-cat{font-family:'Archivo Black','Space Grotesk',sans-serif;fo
 .ekm-cur button:hover{color:var(--ek-ink)}
 .ekm-cur button.on{background:#ecebe6;color:#0b0c0f}
 .ekm-apps{display:flex;gap:8px;flex-wrap:wrap}
-#ekm .ek-badge{min-width:0;padding:7px 14px}
+#ekm .ek-badge{min-width:0;padding:7px 14px;transition:border-color .15s}#ekm .ek-badge:hover{transform:none}
 .ekm-soc{display:flex;gap:6px;flex-wrap:wrap;margin-inline-start:auto}
 #ekm .ek-soc{width:42px;height:42px;padding:0;justify-content:center;border-radius:13px}
 #ekm .ek-soc .ek-sl{display:none}
@@ -244,7 +243,7 @@ html.ek-deck #ekp .ekp-body>section{display:block}
 @media (prefers-reduced-motion:reduce){
   @view-transition{navigation:none}
   html.ek-v2 #ekh .ek-w,html.ek-v2 #ekh .ek-brand img,.ek-ink,.ekm-bg,.ekm-in,.ekm-cat,#ekm.open .ekm-cat,.ekm-pane,.ekd-row,.ekd-row::before,#ekp,#ekp.open{transition:none!important}
-  .ekm-bg::before,html.ek-v2 #ekh .ek-appb::after,.ekm-cat.on .ekm-ct,.ekm-pane.on .ek-it,.ekm-pane.on .ekm-sq{animation:none!important}
+  .ekm-bg::before,.ekm-cat.on .ekm-ct,.ekm-pane.on .ek-it,.ekm-pane.on .ekm-sq{animation:none!important}
   .ekm-bg{clip-path:none;opacity:0}#ekm.open .ekm-bg{clip-path:none;opacity:1}
   #ekp{clip-path:none}
 }

@@ -178,6 +178,6 @@
     });
   }
   w.nxUI = { seed: seed, esc: esc, lang: lang, pick: pick, tri: tri, dg: dg, magnet: magnet, ticker: ticker, live: live, fmtUsd: fmtUsd, hhmm: hhmm, RM: RM, FINE: FINE };
-  function init() { chip(); magnet(d.querySelector('#ekh .ek-appb'), .18); }
+  function init() { chip(); }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', init); else init();
 })();
