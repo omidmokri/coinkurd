@@ -41,7 +41,9 @@
 
   /* ---------------- language (the same contract as the other tool pages) ---------------- */
   var lang = 'fa';
-  var l0 = EMBED ? de.getAttribute('lang') : ls.get('ck_lang'); if (l0 === 'ckb' || l0 === 'en') { lang = l0; }
+  var l0 = EMBED ? de.getAttribute('lang') : ls.get('ck_lang'); if (l0 === 'ckb' || l0 === 'en') { lang = l0; } else if (EMBED) { lang = base(l0); }
+  /* inside «فضای من» the page may be in any of the site's languages: those are translated from the English, never from the Persian */
+  function base(l) { return !l || l === 'fa' || l === 'ckb' ? l || 'fa' : 'en'; }
   function ap(l) {
     if (l !== 'fa' && l !== 'ckb' && l !== 'en') { return; }
     lang = l;
@@ -54,7 +56,7 @@
     relabel();
   }
   if (EMBED) {
-    try { new win.MutationObserver(function () { var l = de.getAttribute('lang'); ap(l === 'ckb' || l === 'en' ? l : 'fa'); }).observe(de, { attributes: true, attributeFilter: ['lang'] }); } catch (e) { }
+    try { new win.MutationObserver(function () { var l = de.getAttribute('lang'); ap(base(l)); }).observe(de, { attributes: true, attributeFilter: ['lang'] }); } catch (e) { }
   } else {
     win.I18N = 1; win.EKSET = ap; win.EKL = function () { return lang; };
     doc.addEventListener('click', function (ev) { var b = ev.target.closest && ev.target.closest('#langs button[data-l],.ek-lang button[data-l]'); if (b) { ev.preventDefault(); ev.stopPropagation(); ap(b.getAttribute('data-l')); } }, true);
