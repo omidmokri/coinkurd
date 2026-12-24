@@ -164,14 +164,35 @@
     return { now: L.record(C, p, i, C.n, o), back: L.record(C, p, 1, i, o), i: i };
   };
 
-  /* ---- entry, stop and target of a tested setup, from the price its alert fired at. st: {side, sl %, tp %} */
+  /* ---- entry, stop and target of a tested setup, from the price its alert fired at. st: {side, sl %, tp %}. A rule tested
+     without a stop (0 or nothing) has an entry and perhaps a target; a stop that is there but makes no sense spoils it */
   L.setup = function (st, price) {
     if (!st || typeof st !== 'object' || (st.side !== 'long' && st.side !== 'short') || !(price > 0) || !isFinite(price)) return null;
-    var s = st.side === 'long' ? 1 : -1, sl = +st.sl, tp = +st.tp, has = function (v) { return isFinite(v) && v > 0; };
-    if (!has(sl) || sl > 1000 || (s > 0 && sl >= 100)) return null;
-    var o = { side: st.side, e: price, sl: price * (1 - s * sl / 100), tp: null, slp: sl, tpp: null };
+    var s = st.side === 'long' ? 1 : -1, sl = +st.sl, tp = +st.tp, has = function (v) { return isFinite(v) && v > 0; }, bare = st.sl == null || st.sl === '' || sl === 0;
+    if (!bare && (!has(sl) || sl > 1000 || (s > 0 && sl >= 100))) return null;
+    var o = { side: st.side, e: price, sl: bare ? null : price * (1 - s * sl / 100), tp: null, slp: bare ? null : sl, tpp: null };
     if (has(tp) && tp <= 10000 && !(s < 0 && tp >= 100)) { o.tp = price * (1 + s * tp / 100); o.tpp = tp; }
     return o;
+  };
+
+  /* ---- a plan that came in the address: "entry,stop,target 1,target 2 …". The stop may be left empty. Every part is a plain
+     positive number, at most 1000 times away from the entry; anything else is left out. The stop says the direction, else
+     the word in `side`, else the first target. A stop at the entry, or on the wrong side for `side`, spoils the plan.
+     → {side ('' when nothing says it), e, sl, tps} or null */
+  L.PLAN_TP = 8;
+  L.planLine = function (txt, side) {
+    var a = String(txt == null ? '' : txt).slice(0, 400).split(','), e, n = function (v) { v = String(v == null ? '' : v).trim(); if (!/^\d{1,15}(\.\d{1,20})?(e[-+]?\d{1,2})?$/i.test(v)) return null; v = +v; return isFinite(v) && v > 0 && (!e || (v / e <= 1000 && e / v <= 1000)) ? v : null; };
+    e = n(a[0]); if (!e) return null; side = side === 'long' || side === 'short' ? side : ''; var raw = String(a[1] == null ? '' : a[1]).trim(), sl = raw ? n(raw) : null; if (raw && (!sl || sl === e)) return null;
+    if (sl) { var d = sl < e ? 'long' : 'short'; if (side && side !== d) return null; side = d; }
+    var t = a.slice(2).map(n).filter(function (v, i, A) { return v && v !== e && A.indexOf(v) === i; }); if (!side && t.length) side = t[0] > e ? 'long' : 'short';
+    return { side: side, e: e, sl: sl, tps: t.filter(function (v) { return (v - e) * (side === 'long' ? 1 : -1) > 0; }).slice(0, L.PLAN_TP) };
+  };
+  /* a market's name in the address → this page's own name for it, or null. list: the names the page has. The page's own names
+     come first (BTC, FX_EURUSD, BTC_IRT), then the way exchanges and journals write them: BTCUSDT, BTC-USD, EURUSD, XAUUSD */
+  L.symOf = function (txt, list) {
+    var s = String(txt == null ? '' : txt).toUpperCase().replace(/[\/\-:\s]/g, ''), m, T; if (!/^[A-Z0-9_]{1,40}$/.test(s)) return null;
+    T = [s, 'FX_' + s]; if ((m = /^([A-Z0-9]+)(USDT|USDC|USD)$/.exec(s))) T.push(m[1]); if ((m = /^([A-Z0-9]+)(IRT|BTC|ETH|BNB)$/.exec(s))) T.push(m[1] + '_' + m[2], m[2] === 'IRT' ? 'IR_' + m[1] : '');
+    return T.filter(function (x) { return list.indexOf(x) >= 0; })[0] || null;
   };
 
   /* ---- the way to the trade plan. The coin as the journal writes it, or null when the chart's price is not in dollars */

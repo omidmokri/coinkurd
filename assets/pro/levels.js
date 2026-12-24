@@ -1,10 +1,11 @@
 /* Author: Omid Dabbaghchi Mokri. entekhab.net — /market/: automatic support and resistance levels that carry their own
    record (touched, held, broken), the same record for a horizontal line the visitor drew, the way from a position or from
-   the levels to the trade plan of /journal/, and the entry, stop and target lines of a tested setup when its alert fires.
+   the levels to the trade plan of /journal/, the entry, stop and target lines of a tested setup when its alert fires (kept
+   until its market is opened), and a plan that comes in the address: /market/?s=BTCUSDT&tf=4h&plan=entry,stop,target,target
    The rules and all arithmetic are in levels-core.js (LVC). Off until switched on in Tools; drawn through P.ovHooks, under
    the alert lines. Worked out once per closed candle (and once when older candles load), never on a price tick.
    Kept in this browser: ek_pro_lv (switch and settings), ek_pro_lvt (when each horizontal line was drawn or last moved),
-   ek_pro_setups (the lines of fired setups). In replay only the candles already shown are read. */
+   ek_pro_setups (the lines of fired setups and of plans). In replay only the candles already shown are read. */
 (function () {
   'use strict';
   var P = window.PRO = window.PRO || {}, K = window.LVC;
@@ -52,6 +53,11 @@
     lr_setup: ['ستاپ آزموده‌شده: هشدارش فعال شد', 'سێتەپی تاقیکراوە: ئاگادارکەرەوەکەی کار کرد', 'Tested setup: its alert fired'], lr_fired: ['قیمت لحظهٔ هشدار، {d}', 'نرخی کاتی ئاگادارکەرەوە، {d}', 'price when it fired, {d}'],
     lr_test: ['کارنامهٔ آزمون', 'کارنامەی تاقیکردنەوە', 'Record of the test'], lr_testn: ['این نتیجهٔ آزمون روی گذشته است، نه پیش‌بینی این معامله.', 'ئەمە ئەنجامی تاقیکردنەوەیە لەسەر ڕابردوو، نەک پێشبینیی ئەم مامەڵەیە.', 'This is the result of a test on the past, not a forecast of this trade.'],
     lr_rm: ['این خط‌ها را از چارت بردار', 'ئەم هێڵانە لە چارت لاببە', 'Take these lines off the chart'], lr_rmd: ['خط‌ها برداشته شد', 'هێڵەکان لابران', 'The lines were taken off'],
+    lr_plan: ['پلن معامله روی چارت', 'پلانی مامەڵە لەسەر چارت', 'Trade plan on the chart'],
+    lr_pon: ['خط‌های پلن روی چارت است. برای دیدن یا برداشتنش روی برچسبش بزن.', 'هێڵەکانی پلانەکە لەسەر چارتن. بۆ بینین یان لابردنیان پەنجە بە نیشانەکەیاندا بنێ.', 'The plan’s lines are on the chart. Press a label to see them or take them off.'],
+    lr_pbad: ['عددهای این پلن درست نیست و چیزی کشیده نشد.', 'ژمارەکانی ئەم پلانە دروست نین و هیچ نەکێشرا.', 'The numbers of this plan are not right, so nothing was drawn.'],
+    lr_nosym: ['این بازار در فهرست این صفحه نیست.', 'ئەم بازاڕە لە لیستی ئەم پەڕەیەدا نییە.', 'This market is not in this page’s list.'],
+    lr_cov: ['این صفحه الان {n} بازار دارد. سطح‌ها روی هر کدام که کندل کافی داشته باشد کار می‌کند.', 'ئەم پەڕەیە ئێستا {n} بازاڕی هەیە. ئاستەکان لەسەر هەر کامیان کە مۆمی پێویستی هەبێت کار دەکەن.', 'This page has {n} markets right now. The levels work on every one that has enough candles.'],
     lr_atr: ['{v} برابر ATR', '{v} هێندەی ATR', '{v} × ATR']
   };
   /* the workspace speaks a fourth language by hand, Arabic; the others fall back to English until the pipeline translates them */
@@ -72,7 +78,8 @@
     lr_h3: 'رد الفعل: أبعد مسافة عن المستوى في {l} شموع بعد الملامسة. السعر العشوائي: لكل مستوى سعر يُسحب بين أدنى وأعلى {w} شمعة قبله، ويُعد بالطريقة نفسها.',
     lr_h4: 'تُختار مستويات الرسم بحسب قربها من السعر فقط، لا بحسب سجل أفضل. الماضي ليس وعدًا.', lr_all: 'كل المستويات', lr_alert: 'تنبيه عند هذا السعر', lr_use: 'استخدمه في الخطة:', lr_e: 'الدخول', lr_sl: 'وقف الخسارة', lr_tp: 'الهدف',
     lr_pick: 'خطة من المستويات', lr_pickn: 'اختر الدخول ووقف الخسارة من المستويات.', lr_pickb: 'يجب أن يكون الهدف في الجهة الأخرى من الدخول مقابل الوقف.', lr_send: 'أرسل إلى خطة الصفقة', lr_clear: 'مسح', lr_bad: 'الخطة غير مكتملة: راجع الدخول والوقف واتجاههما.',
-    lr_setup: 'إعداد مختبَر: انطلق تنبيهه', lr_fired: 'السعر عند التنبيه، {d}', lr_test: 'سجل الاختبار', lr_testn: 'هذه نتيجة اختبار على الماضي، وليست توقعًا لهذه الصفقة.', lr_rm: 'أزل هذه الخطوط من الرسم', lr_rmd: 'أُزيلت الخطوط', lr_atr: '{v} × ATR'
+    lr_setup: 'إعداد مختبَر: انطلق تنبيهه', lr_fired: 'السعر عند التنبيه، {d}', lr_test: 'سجل الاختبار', lr_testn: 'هذه نتيجة اختبار على الماضي، وليست توقعًا لهذه الصفقة.', lr_rm: 'أزل هذه الخطوط من الرسم', lr_rmd: 'أُزيلت الخطوط',
+    lr_plan: 'خطة الصفقة على الرسم', lr_pon: 'خطوط الخطة على الرسم. اضغط على علامتها لرؤيتها أو إزالتها.', lr_pbad: 'أرقام هذه الخطة غير صحيحة فلم يُرسم شيء.', lr_nosym: 'هذا السوق ليس في قائمة هذه الصفحة.', lr_cov: 'في هذه الصفحة الآن {n} سوقًا. تعمل المستويات على كل سوق له شموع كافية.', lr_atr: '{v} × ATR'
   };
   /* texts join the workspace's own dictionary, so its language switch applies */
   var STR = P.STR = P.STR || {};
@@ -82,7 +89,7 @@
   var A = P.app, T = A.T, esc = A.esc, h = A.h, $ = A.$, $$ = A.$$, S = P.store;
 
   /* ---------------------------------------------------------------- what is kept, read back field by field */
-  var MANY = [4, 6, 8, 12], KEY = 'ek_pro_lv', KT = 'ek_pro_lvt', KS = 'ek_pro_setups';
+  var MANY = [4, 6, 8, 12], KEY = 'ek_pro_lv', KT = 'ek_pro_lvt', KS = 'ek_pro_setups', SMAX = 24, SONE = 3;
   function num(v) { v = v == null || v === '' ? NaN : +v; return isFinite(v) ? v : null; }
   function readCfg() { var o = S.get(KEY, null); o = o && typeof o === 'object' ? o : {}; return { on: o.on === true, s: Object.prototype.hasOwnProperty.call(K.SENS, o.s) ? o.s : 'mid', n: MANY.indexOf(o.n) >= 0 ? o.n : 6 }; }
   function readT() {
@@ -90,9 +97,12 @@
     Object.keys(o).slice(0, 300).forEach(function (k) { var x = o[k]; if (k.length < 80 && Array.isArray(x) && x[0] > 0 && x[1] > 0 && isFinite(x[0]) && isFinite(x[1])) r[k] = [+x[0], +x[1], x[2] ? 1 : 0]; }); return r;
   }
   function readS() {
-    var a = S.get(KS, []); return (Array.isArray(a) ? a : []).filter(function (x) { return x && typeof x === 'object' && typeof x.id === 'string' && x.id.length <= 40 && A.SYM_RE.test(x.sym || '') && (x.side === 'long' || x.side === 'short') && num(x.e) > 0 && num(x.sl) > 0 && num(x.t) > 0; }).slice(0, 12)
-      .map(function (x) { return { id: x.id, aid: String(x.aid || '').slice(0, 40), sym: x.sym, side: x.side, e: +x.e, sl: +x.sl, tp: num(x.tp) > 0 ? +x.tp : null, t: +x.t, m: typeof x.m === 'string' ? x.m.slice(0, 600) : '' }; });
+    var a = S.get(KS, []); return (Array.isArray(a) ? a : []).filter(function (x) { return x && typeof x === 'object' && typeof x.id === 'string' && x.id.length <= 40 && A.SYM_RE.test(x.sym || '') && (x.side === 'long' || x.side === 'short' || (x.k === 'plan' && x.side === '')) && num(x.e) > 0 && (x.sl == null || num(x.sl) > 0) && num(x.t) > 0; }).slice(0, SMAX)
+      .map(function (x) { var o = { id: x.id, aid: String(x.aid || '').slice(0, 40), sym: x.sym, tf: tfOf(x.tf), side: x.side, e: +x.e, sl: x.sl == null ? null : +x.sl, tp: num(x.tp) > 0 ? +x.tp : null, t: +x.t, m: typeof x.m === 'string' ? x.m.slice(0, 600) : '' }; if (x.k === 'plan') { o.k = 'plan'; o.tps = (Array.isArray(x.tps) ? x.tps : []).filter(function (v) { return num(v) > 0; }).slice(0, K.PLAN_TP).map(Number); } return o; });
   }
+  function tfOf(v) { return typeof v === 'string' && /^\d{1,3}[a-zA-Z]$/.test(v) ? v : ''; }
+  /* newest first; at most SMAX in all and SONE for one market and timeframe, the oldest go */
+  function addS(s) { var n = 0; SU = [s].concat(SU).filter(function (x) { return x.sym !== s.sym || x.tf !== s.tf || x.k !== s.k || ++n <= SONE; }).slice(0, SMAX); saveS(); redraw(); return s; }
   var CF = readCfg(), LT = readT(), SU = readS(), PK = null;          /* PK: the plan being put together from levels {sym, e, sl, tp} */
   function saveCfg() { S.set(KEY, CF); }
   function saveT() { var k = Object.keys(LT); if (k.length > 200) k.sort(function (a, b) { return LT[a][0] - LT[b][0]; }).slice(0, k.length - 200).forEach(function (x) { delete LT[x]; }); S.set(KT, LT); }
@@ -144,6 +154,7 @@
   /* ---------------------------------------------------------------- on the chart */
   function tag(r) { return r.done ? T('lr_tag', { h: D(r.held), n: D(r.done) }) : T(r.touches ? 'lr_open' : 'lr_tag0'); }
   function xOf(cell, t) { var Q = cell.disp, ts = cell.chart.timeScale(), lg = Q && Q.length && P.t2l ? P.t2l(Q, t, cell.tfSec()) : null; if (lg == null || !isFinite(lg)) return null; return ts.logicalToCoordinate(Math.round(lg)); }
+  function aims(s) { var L = s.k === 'plan' ? s.tps : s.tp ? [s.tp] : []; return L.map(function (p, i) { return [p, T('lr_tp') + (L.length > 1 ? ' ' + D(i + 1) : '')]; }); }      /* its targets: [price, name] */
   function paint(ctx, W0, H, cell) {
     cell._lrH = []; if (cell.blind || !cell.main || !cell.bars || !cell.bars.length) return;
     var used = [], rtl = A.RTL(), hits = cell._lrH;
@@ -157,10 +168,10 @@
     ctx.save();
     /* fired setups first: they matter most, so their labels are never dropped */
     if (!cell.replay) SU.forEach(function (s) {
-      if (s.sym !== cell.cfg.sym) return; var x0 = xOf(cell, s.t / 1000); x0 = x0 == null || x0 < 0 ? 0 : x0; if (x0 > W0) return;
-      [['e', s.e, '#e5e7eb', 'lr_e'], ['sl', s.sl, '#ef4444', 'lr_sl'], ['tp', s.tp, '#22c55e', 'lr_tp']].forEach(function (q) {
+      if (s.sym !== cell.cfg.sym) return; var x0 = s.k === 'plan' ? 0 : xOf(cell, s.t / 1000); x0 = x0 == null || x0 < 0 ? 0 : x0; if (x0 > W0) return;
+      [['e', s.e, '#e5e7eb', T('lr_e')], ['sl', s.sl, '#ef4444', T('lr_sl')]].concat(aims(s).map(function (q) { return ['tp', q[0], '#22c55e', q[1]]; })).forEach(function (q) {
         if (!(q[1] > 0)) return; var y = cell.main.priceToCoordinate(q[1]); if (y == null || y < 0 || y > H) return;
-        line(y, x0, q[2], 1.5, q[0] === 'e' ? [] : [6, 4]); var b = pill(T(q[3]) + ' ' + px(cell, q[1]), y, q[2], { left: 1, must: 1 }); hits.push({ y: y, x: x0, b: b, open: function () { setupBox(cell, s.id); } });
+        line(y, x0, q[2], 1.5, q[0] === 'e' ? [] : [6, 4]); var b = pill(q[3] + ' ' + px(cell, q[1]), y, q[2], { left: 1, must: 1 }); hits.push({ y: y, x: x0, b: b, open: function () { setupBox(cell, s.id); } });
       });
     });
     var r = CF.on ? ready(cell) : null;
@@ -223,7 +234,7 @@
   P.levels = function (cell0) {
     var cell = cell0 && cell0.cfg ? cell0 : A.active(); if (!cell) return; var r = calc(cell), s = r && r.sum, V = { more: '#22c55e', same: '#f7931a', less: '#ef4444', few: '#8b8b85' };
     function sel(name, label, L, cur) { return '<label><span>' + esc(T(label)) + '</span><select class="pm-in" data-n="' + name + '">' + L.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === cur ? ' selected' : '') + '>' + esc(x[1]) + '</option>'; }).join('') + '</select></label>'; }
-    var t = '<label class="pm-lrs"><input type="checkbox" data-n="on"' + (CF.on ? ' checked' : '') + '><span>' + esc(T('lr_sw')) + '</span></label><div class="pm-lrf">' + sel('s', 'lr_sens', ['low', 'mid', 'high'].map(function (x) { return [x, T('lr_s_' + x)]; }), CF.s) + sel('n', 'lr_many', MANY.map(function (x) { return [x, D(x)]; }), CF.n) + '</div>';
+    var t = '<label class="pm-lrs"><input type="checkbox" data-n="on"' + (CF.on ? ' checked' : '') + '><span>' + esc(T('lr_sw')) + '</span></label><div class="pm-lrf">' + sel('s', 'lr_sens', ['low', 'mid', 'high'].map(function (x) { return [x, T('lr_s_' + x)]; }), CF.s) + sel('n', 'lr_many', MANY.map(function (x) { return [x, D(x)]; }), CF.n) + '</div><small class="pm-lrn" hidden></small>';
     if (!r) t += '<p>' + esc(T('lr_wait')) + '</p>';
     else {
       t += '<section class="pm-lrc"><h4>' + esc(T('lr_over')) + '</h4><p class="m">' + say('lr_base', { m: P.pair ? P.pair(cell.cfg.sym) : cell.cfg.sym, tf: A.tfLabel ? A.tfLabel(cell.cfg.tf) : cell.cfg.tf, n: D(r.n), a: when(cell, r.from), b: when(cell, r.to), k: D(s.n) }) + '</p>' +
@@ -233,7 +244,7 @@
       if (M.length) t += '<section><h4>' + esc(T('lr_mine')) + '</h4><ul class="pm-lrl">' + M.map(function (m) { return row(cell, 'ln', m.d.id, m.p, lineRec(r, m).now, r.price, 1); }).join('') + '</ul></section>';
       t += '<details><summary>' + esc(T('lr_how')) + '</summary><p>' + say('lr_h1', { b: D(r.opt.band), k: D(r.side) }) + '</p><p>' + say('lr_h2', { z: D(r.opt.zone), x: D(r.opt.away), y: D(r.opt.beyond) }) + '</p><p>' + say('lr_h3', { l: D(r.opt.look), w: D(K.WIN) }) + '</p><p>' + esc(T('lr_h4')) + '</p></details>';
     }
-    var b = box(T('lr_t'), t, cell);
+    var b = box(T('lr_t'), t, cell); cover(b);
     $('[data-n=on]', b).onchange = function () { CF.on = this.checked; saveCfg(); redraw(); };
     $('[data-n=s]', b).onchange = function () { if (Object.prototype.hasOwnProperty.call(K.SENS, this.value)) CF.s = this.value; saveCfg(); redraw(); P.levels(cell); back('s'); };
     $('[data-n=n]', b).onchange = function () { var n = +this.value; if (MANY.indexOf(n) >= 0) CF.n = n; saveCfg(); if (cell._lr) cell._lr.k = ''; redraw(); P.levels(cell); back('n'); };
@@ -250,8 +261,8 @@
   }
   function setupBox(cell, id) {
     var s = SU.filter(function (x) { return x.id === id; })[0]; if (!s) return; var c = K.coin(P.inst ? P.inst(s.sym) : null), f = function (p) { return pct(Math.abs(p / s.e - 1), 2); };
-    box(T('lr_setup'), '<p>' + esc(T(s.side === 'long' ? 'rcLong' : 'rcShort2')) + ' · ' + say('lr_fired', { d: when(cell, s.t / 1000) }) + '</p><div class="pm-lrk">' + kpi(T('lr_e'), px(cell, s.e)) + kpi(T('lr_sl') + ' ' + f(s.sl), px(cell, s.sl), 'dn') + (s.tp ? kpi(T('lr_tp') + ' ' + f(s.tp), px(cell, s.tp), 'up') : '') + '</div>' +
-      (s.m ? '<section class="pm-lrc"><h4>' + esc(T('lr_test')) + '</h4><p class="pm-lrm" dir="auto">' + esc(s.m) + '</p><small>' + esc(T('lr_testn')) + '</small></section>' : '') + '<div class="pm-lrp">' + (c ? btn('ssend', T('lr_send'), s.id, 'pri') : '') + btn('srm', T('lr_rm'), s.id) + '</div>', cell);
+    box(T(s.k === 'plan' ? 'lr_plan' : 'lr_setup'), '<p>' + [s.side ? esc(T(s.side === 'long' ? 'rcLong' : 'rcShort2')) : '', s.tf ? bdi(A.tfLabel ? A.tfLabel(s.tf) : s.tf) : '', s.k === 'plan' ? '' : say('lr_fired', { d: when(cell, s.t / 1000) })].filter(Boolean).join(' · ') + '</p><div class="pm-lrk">' + kpi(T('lr_e'), px(cell, s.e)) + (s.sl ? kpi(T('lr_sl') + ' ' + f(s.sl), px(cell, s.sl), 'dn') : '') + aims(s).map(function (q) { return kpi(q[1] + ' ' + f(q[0]), px(cell, q[0]), 'up'); }).join('') + '</div>' +
+      (s.m ? '<section class="pm-lrc"><h4>' + esc(T('lr_test')) + '</h4><p class="pm-lrm" dir="auto">' + esc(s.m) + '</p><small>' + esc(T('lr_testn')) + '</small></section>' : '') + '<div class="pm-lrp">' + (c && s.sl && s.k !== 'plan' ? btn('ssend', T('lr_send'), s.id, 'pri') : '') + btn('srm', T('lr_rm'), s.id) + '</div>', cell);
   }
   function go(o) { var u = K.planHash(o); if (!u) { A.toast(T('lr_bad')); return; } window.open('/journal/' + u, '_blank', 'noopener'); }
   var ACT = {
@@ -282,13 +293,40 @@
   };
 
   /* ---------------------------------------------------------------- a tested setup's alert fired: a.st = {side, sl %, tp %}, price = the close
-     that fired it, a.msg = the test's record. Its lines are drawn only when a chart shows that market now */
+     that fired it, a.msg = the test's record. Its lines are kept for its market and timeframe, whether a chart shows it now or
+     not, and drawn as soon as that market is on a chart. The same alert again replaces its own lines */
   P.lvFire = function (a, price) {
-    if (!a || !a.st || !A.cells().some(function (c) { return c.cfg.sym === a.sym && !c.replay; })) return null; var o = K.setup(a.st, +price); if (!o || !A.SYM_RE.test(a.sym || '')) return null;
-    var s = { id: P.uid(), aid: String(a.id || '').slice(0, 40), sym: a.sym, side: o.side, e: o.e, sl: o.sl, tp: o.tp, t: Date.now(), m: typeof a.msg === 'string' ? a.msg.slice(0, 600) : '' };
-    SU = [s].concat(SU.filter(function (x) { return !(x.aid && x.aid === s.aid); })).slice(0, 12); saveS(); redraw(); return s;
+    if (!a || !a.st || !A.SYM_RE.test(a.sym || '')) return null; var o = K.setup(a.st, +price); if (!o) return null; var aid = String(a.id || '').slice(0, 40);
+    if (aid) SU = SU.filter(function (x) { return x.aid !== aid; });
+    return addS({ id: P.uid(), aid: aid, sym: a.sym, tf: tfOf(a.tf), side: o.side, e: o.e, sl: o.sl, tp: o.tp, t: Date.now(), m: typeof a.msg === 'string' ? a.msg.slice(0, 600) : '' });
   };
   A.on('setupfire', P.lvFire);
+
+  /* ---------------------------------------------------------------- every market this page offers the visitor, as the symbol search
+     has it: Iran's own markets only where the toman is the currency or the reader is Persian or Kurdish */
+  function offered() {
+    return P.markets ? P.markets().then(function (M) {
+      var irc = !P.fx || !P.fx.cur || P.fx.cur() === 'IRT' || /^(fa|ckb)$/.test(A.LANG()), have = {}, out = [];
+      [P.metals ? P.metals() : [], M.usdt, M.xq, M.bs, M.fut, M.fx2, M.gm, M.dom, M.loc, irc ? M.ir : [], irc ? M.irt : []].forEach(function (L) { (L || []).forEach(function (x) { if (!Object.prototype.hasOwnProperty.call(have, x)) { have[x] = 1; out.push(x); } }); }); return out;
+    }) : Promise.reject();
+  }
+  function cover(b) { offered().then(function (L) { var x = $('.pm-lrn', b); if (x && L.length) { x.innerHTML = say('lr_cov', { n: D(L.length.toLocaleString('en-US')) }); x.hidden = false; } }).catch(function () { }); }
+
+  /* ---------------------------------------------------------------- the address: /market/?s=BTCUSDT opens a market, &tf=4h its timeframe,
+     &plan=entry,stop,target 1,target 2… draws a plan there (the stop may be empty; &side=long|short then says the direction).
+     The names s and tf are those of the page's other addresses. One plan a market is kept: a new one takes the place of the old */
+  P.lvArrive = function () {
+    var Q; try { Q = new URLSearchParams(location.search); } catch (e) { return null; } if (!Q.has('s') || Q.get('tv') === '1') return null; var s = Q.get('s'), tf = Q.get('tf'), pl = Q.get('plan'), sd = Q.get('side');
+    ['s', 'tf', 'plan', 'side'].forEach(function (k) { Q.delete(k); }); var rest = Q.toString(); try { history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash); } catch (e) { }
+    return (P.markets ? P.markets() : Promise.reject()).then(function (M) {
+      var all = P.metals ? P.metals() : []; ['usdt', 'fx2', 'irt', 'ir', 'xq', 'fut', 'bs', 'gm', 'dom', 'loc'].forEach(function (k) { all = all.concat(M[k] || []); });
+      var sym = K.symOf(s, all), c = A.active(), o = pl == null ? null : K.planLine(pl, sd); if (!sym || !c || c.blind) { A.toast(T('lr_nosym')); return null; }
+      if (c.cfg.sym !== sym) A.applySym(sym); if (tfOf(tf) && P.parseTF && P.parseTF(tf) && c.cfg.tf !== tf) { (A.st().sync.tf ? A.cells() : [c]).forEach(function (x) { if (!x.blind) x.setTF(tf); }); A.paintTop(); }
+      if (pl == null) return sym; if (!o) { A.toast(T('lr_pbad')); return sym; }
+      SU = SU.filter(function (x) { return x.k !== 'plan' || x.sym !== sym; }); addS({ id: P.uid(), aid: '', k: 'plan', sym: sym, tf: tfOf(tf), side: o.side, e: o.e, sl: o.sl, tp: o.tps[0] || null, tps: o.tps, t: Date.now(), m: '' }); A.toast(T('lr_pon')); return sym;
+    }).catch(function () { return null; });
+  };
+  A.on('ready', P.lvArrive);
   A.on('storage', function (k) { if (k === KEY) CF = readCfg(); else if (k === KT) LT = readT(); else if (k === KS) SU = readS(); else return; redraw(); });
   P.lvState = function (cell) { return { cfg: CF, setups: SU, stamps: LT, run: cell ? calc(cell) : null, hits: cell ? cell._lrH : null, hitAt: hitAt }; };      /* for the tests */
 })();

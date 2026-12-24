@@ -14,7 +14,7 @@ function open(lang, store = {}, hash = '') {
   w.HTMLCanvasElement.prototype.toBlob = cb => cb(new w.Blob(['x'])); w.URL.createObjectURL = () => 'blob:x'; w.URL.revokeObjectURL = () => 0; w.HTMLAnchorElement.prototype.click = function () { w.saved = this.download; };
   Object.defineProperty(w.HTMLElement.prototype, 'clientWidth', { get: () => 360 }); w.TextEncoder = TextEncoder; w.TextDecoder = TextDecoder; w.DecompressionStream = DecompressionStream;
   w.fetch = (u, o) => { w.asked = (w.asked || []).concat(u); const q = new URL(u).searchParams, j = x => Promise.resolve({ ok: true, json: () => Promise.resolve(x) }); if (u.includes('hyperliquid')) { const b = JSON.parse(o.body); return j(b.type === 'userFillsByTime' ? w.fills : []); } if (!u.includes('binance')) return Promise.resolve({ ok: false, status: 404 }); const L = q.get('interval') === '1m' ? M : H, out = []; for (let t = Math.ceil(+q.get('startTime') / L) * L; t <= +q.get('endTime') && out.length < 1000; t += L) out.push([t, px(t), Math.max(px(t), px(t + L)) + 60, Math.min(px(t), px(t + L)) - 60, px(t + L)]); return j(out); };
-  ['words', 'core', 'candles', 'model-core', 'arc-core', 'arc', 'look', 'model', 'app'].forEach(f => w.eval(F(f))); const $ = s => w.document.querySelector(s), $$ = s => [...w.document.querySelectorAll(s)];
+  ['words', 'core', 'candles', 'view', 'model-core', 'arc-core', 'arc', 'look', 'model', 'app'].forEach(f => w.eval(F(f))); const $ = s => w.document.querySelector(s), $$ = s => [...w.document.querySelectorAll(s)];
   const press = (a, v, x) => { const b = $$(`[data-a="${a}"]`).find(z => v == null || z.dataset.v === String(v)); if (!b) { ok(false, `${lang}: no button ${a} ${v ?? ''} ${x || ''}`); return; } b.click(); };
   const look = m => { const t = w.document.body.textContent, h = w.document.body.innerHTML; ok(!/NaN|undefined|\[object|null/.test(t), `${lang} ${m}: ${(t.match(/.{30}(NaN|undefined|\[object|null).{20}/) || [''])[0]}`); ok(!$('img,script[src]:not([src="/assets/daytypes.js?v=1"])') && !/onerror=/.test(h.replace(/&lt;[^>]*/g, '')), lang + ' ' + m + ': markup leaked'); ok(!/\b[a-z]_[a-z0-9]+\b/.test(t.replace(/entekhab_id|\S*\.csv|x_y/g, '')), `${lang} ${m}: a word is missing: ${(t.match(/\b[a-z]_[a-z0-9]+\b/) || [''])[0]}`); };
   const set = (s, v) => { const e = typeof s === 'string' ? $(s) : s; if (e.type === 'checkbox') e.checked = v; else e.value = v; e.dispatchEvent(new w.Event('input', { bubbles: true })); e.dispatchEvent(new w.Event('change', { bubbles: true })); };
@@ -73,5 +73,34 @@ function full(lang, hash) {
 all.push((async () => {
   let p = full('en', '#plan=' + encodeURIComponent(JSON.stringify({ c: 'BINANCE:BTCUSDT', s: 'short', e: 60000, sl: 61000, lad: [[59000, 50], [58000, 50], ['<img src=x>', 1]], why: '<img src=x>' }))); await p.wait(20); p.look('from the chart'); ok(p.$('#jx-nf [name=c]').value === 'BTC' && p.$('#jx-nf [name=s]').value === 'short' && p.$('#jx-nf [name=lp1]').value === '58000' && !p.$('#jx-nf [name=lp2]') && !p.$('#jx-nf [name=why]').value, 'levels from the chart, nothing else'); ok(p.store('ek_ideas').length === 10, 'nothing saved by it');
   p = open('en', {}, '#plan=%7Bbad'); await p.wait(10); p.look('a broken address'); ok(!p.errs.length, p.errs.join()); p = open('en', {}, '#plan=' + encodeURIComponent('{"c":"<b>","e":"x","sl":-1}')); await p.wait(10); p.look('junk levels'); ok(p.$('#jx-nf [name=e]').value === '', 'junk stays out');
+})());
+/* found by the line-by-line review of 24 Dec 2026 */
+all.push((async () => {
+  const T = Math.floor(now / H) * H - 60 * H, A1 = '0x' + '1'.repeat(40), A2 = '0x' + '2'.repeat(40), tr = (id, o) => Object.assign({ id, y: 'BTC', yr: 'BTCUSDT', mk: 'c', s: 1, q: 1, e: px(T), x: px(T + 5 * H), t0: T, t1: T + 5 * H, f: 0, k: 'l' }, o), key = (j, z, n) => 'ek_jx_t_' + j + '_' + new Date(z).toISOString().slice(0, 7).replace('-', '') + (n ? '_' + n : '');
+  const head = o => Object.assign({ js: [{ id: '1', n: '', cu: '$', bal: null, ru: null, pa: 0 }, { id: '2', n: 'Practice', cu: '$', bal: null, ru: null, pa: 1 }], act: '*', pb: [{ id: 'pa', n: 'Break', d: '', c: [], r: 1, er: [[T - 90 * 864e5, 1], [T - 60 * 864e5, 2], [T - 30 * 864e5, 1]] }], wk: {}, hl: [], rl: [] }, o);
+  /* both followed addresses are asked, and funding goes on past 500 lines */
+  let p = open('en', { ek_jx: head({ hl: [{ a: A1, k: 1, j: '1' }, { a: A2, k: 1, j: '1' }] }) }); const F = [], t0 = T - 700 * H, hl = p.w.fetch; for (let i = 1; i <= 700; i++) F.push({ time: t0 + i * H, delta: { coin: 'BTC', usdc: '-0.01' } });
+  p.w.fetch = (u, o) => {
+    if (!u.includes('hyperliquid')) return hl(u, o); const b = JSON.parse(o.body), j = x => Promise.resolve({ ok: true, json: () => Promise.resolve(x) }), c = b.user === A1 ? 'BTC' : 'ETH';
+    if (b.type === 'userFunding') return j(b.user === A1 ? F.filter(z => z.time >= b.startTime).slice(0, 500) : []);
+    return j([{ coin: c, px: '100', sz: '1', side: 'B', time: t0, dir: 'Open Long', closedPnl: '0', fee: '0', tid: 1, oid: 1 }, { coin: c, px: '120', sz: '1', side: 'A', time: t0 + 700 * H, dir: 'Close Long', closedPnl: '20', fee: '0', tid: 2, oid: 2 }]);
+  };
+  const S = p.w.JX.Store(p.w.localStorage); ok(await until(() => S.load().length === 2, 6000), 'both addresses: ' + S.load().length); const b = S.load().find(x => x.y === 'BTC'); ok(b && Math.abs(b.u + 7) < 1e-9, 'all 700 funding lines: ' + (b && b.u)); ok(!p.errs.length, 'addresses ' + p.errs.join());
+  /* money in the weekly column when nothing has a stop; practice trades stay out of the week */
+  p = open('en', { ek_jx: head(), [key('1', T + 5 * H)]: [tr('m1', { q: 0.1, x: px(T) + 500, pb: 'pa' })], [key('2', T + 5 * H)]: [tr('m2', { q: 0.1 })] }); const wk = p.$$('.jx-cal .w').map(x => x.textContent).join('|'); ok(/50/.test(wk), 'the week adds up money: ' + wk);
+  p.press('tab', 'week'); if (!p.$('.jx-ks')) p.press('wk', 1); ok(p.$('.jx-ks') && /Trades1/.test(p.$('.jx-ks').textContent), 'one real trade in the week');
+  /* three risk periods stay three rows, also when two of them had the same risk */
+  const E = {}; [85, 45, 5].forEach((d, i) => { const z = T - d * 864e5; E[key('1', z + H, i + 1)] = [tr('e' + i, { pb: 'pa', t0: z, t1: z + H, e: 100, x: 110, sl: 95 })]; });
+  p = open('en', Object.assign({ ek_jx: head() }, E)); p.press('tab', 'book'); p.press('popen', 'pa'); const rowsE = p.$$('#jx-bo tr').map(r => r.textContent).filter(x => /^[12]\.00% · /.test(x)); ok(rowsE.length === 3, 'three periods, three rows: ' + p.$$('#jx-bo tr').map(r => r.textContent).join('/'));
+  /* an entry model with half the stop is kept so, and filled once however often it is pressed */
+  p = open('en', { ek_jx: head() }); p.w.JXFM.save([p.w.JXF.ofRule({ sl: 'orig', k: 0.5, ts: [[2, 100]], be: 1, h: 48 }, 'mhalf', 'half')]); p.press('tab', 'plan');
+  for (const [k, v] of [['c', 'BTC'], ['s', 'long'], ['e', 100], ['sl', 90], ['mdl', 'mhalf']]) p.set('#jx-nf [name=' + k + ']', v); const v = () => [p.$('#jx-nf [name=sl]').value, p.$('#jx-nf [name=lp0]').value].join();
+  p.press('nmdl'); ok(v() === '95,110', 'half the stop, twice that as target: ' + v()); p.press('nmdl'); ok(v() === '95,110', 'pressed again: ' + v());
+  /* from a plan to the live market's chart */
+  p.send('#jx-nf'); if (p.$('.jx-m [data-x]')) p.$('.jx-m [data-x]').click(); p.press('tab', 'plan'); const a = p.$('a[href^="/market/"]'); ok(a && a.getAttribute('href') === '/market/?s=BTC&plan=100%2C95%2C110&side=long', 'to the market: ' + (a && a.getAttribute('href')));
+  /* a table in unknown words opens the mapper */
+  p = open('en', { ek_jx: head() }); p.press('imp'); Object.defineProperty(p.$('#jx-file'), 'files', { value: [{ name: 'my.csv', size: 90, arrayBuffer: () => Promise.resolve(new TextEncoder().encode('foo,bar,baz,qux,quux,corge\nBTCUSDT,long,1,100,110,2026-03-01 10:00').buffer) }] }); p.$('#jx-file').onchange({ target: p.$('#jx-file') });
+  ok(await until(() => p.$('[data-c=sym]')), 'the mapper opens'); ['sym', 'side', 'qty', 'e', 'x', 't1'].forEach((c, i) => p.set('[data-c=' + c + ']', String(i))); p.look('own mapping'); ok(/1 trades? ready/.test(p.$('.jx-ok').textContent), p.$('.jx-ok').textContent); ok(!p.errs.length, 'review: ' + p.errs.join());
+  for (const [l, h] of [['fa', 'اگر جور دیگری'], ['en', 'If you had']]) { const q = open(l); q.press('demo'); q.press('tab', 'rule'); ok(!/^\s*(h|ساعت)\s*$/.test(q.$('#jx h2').textContent) && q.$('#jx h2').textContent.length > 8, l + ' title of the rule page: ' + q.$('#jx h2').textContent + h.slice(0, 0)); }
 })());
 await Promise.all(all); console.log(bad ? `${bad} of ${n} failed` : `ok: ${n} checks`); process.exit(bad ? 1 : 0);

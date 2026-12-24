@@ -1,0 +1,23 @@
+/* Author: Omid Dabbaghchi Mokri. /journal/: the looks of view.js (dark or light, five accents, two densities). Loaded after every other journal style sheet.
+   Variables first; below them only what a turned-over colour alone would get wrong. All of it hangs on data-jv-…, which only #jx and its dialogs carry. */
+[data-jv-acc=gold]{--acc:#eab308}[data-jv-acc=blue]{--acc:#38bdf8}[data-jv-acc=violet]{--acc:#a78bfa}[data-jv-acc=pink]{--acc:#f472b6}
+[data-jv-tone=light]{--ink:#1c1916;--mute:#544f47;--line:rgba(40,32,20,.2);--card:#fffdf9;--bg:#f7f4ed;--acc:#944400;color:var(--ink);color-scheme:light}
+[data-jv-tone=light][data-jv-acc=gold]{--acc:#6b5000}[data-jv-tone=light][data-jv-acc=blue]{--acc:#075985}[data-jv-tone=light][data-jv-acc=violet]{--acc:#5b21b6}[data-jv-tone=light][data-jv-acc=pink]{--acc:#9d174d}
+#jx[data-jv-tone=light]{background:#f7f4ed;border-radius:24px;padding:16px}
+[data-jv-tone=light] .jx-c{background:#fffdf9;box-shadow:0 1px 2px rgba(60,45,20,.06),0 8px 24px rgba(60,45,20,.05)}[data-jv-tone=light] .jx-k{background:#f7f4ed}
+.jx-m[data-jv-tone=light]{background:rgba(30,24,16,.55)}[data-jv-tone=light] .jx-mb{background:#fbf9f4;box-shadow:0 30px 90px rgba(30,20,5,.45)}.jx-toast[data-jv-tone=light]{background:#fffdf9;box-shadow:0 12px 40px rgba(30,20,5,.35)}
+[data-jv-tone=light] .jx-tip{background:#fffdf9;box-shadow:0 8px 24px rgba(30,20,5,.18)}
+/* figures on their own green and red */
+[data-jv-tone=light] .jx-rail .g{background:#1c6b3a}[data-jv-tone=light] .jx-rail .r{background:#a32626}[data-jv-tone=light] .jx-cal .d b,[data-jv-tone=light] .jx-cal .d small{color:var(--ink)}
+[data-jv-tone=light] .jx-seg button small{opacity:1}[data-jv-tone=light] .lk-lg button{opacity:.9}
+/* the page's own rule for its header (a dark sticky bar) also meets the header of a life line */
+#jx header{position:static;background:none;backdrop-filter:none;border-bottom:0}
+/* the trade chart keeps its dark plate, and what lies on it keeps its light text */
+[data-jv-tone=light] .lk-bx{--ink:#f4f4f2;--mute:#a8a8a0;--line:rgba(255,255,255,.14);background:radial-gradient(120% 90% at 80% 0,rgba(247,147,26,.07),transparent 60%),#0b0a09;color:#cfcfc8}[data-jv-tone=light] .lk-bx .lk-o,[data-jv-tone=light] .lk-bx .lk-st{color:#dcdcd5;text-shadow:none}[data-jv-tone=light] .lk-bx .lk-o b{color:#f7b45f}[data-jv-tone=light] .lk-bx .lk-st{background:rgba(11,10,9,.86)}
+/* compact: less air, the same 40 px under a finger */
+[data-jv-dens=tight] .jx-c{padding:11px 12px;margin:8px 0;border-radius:14px}[data-jv-dens=tight] .jx-ks{gap:6px;margin:7px 0}[data-jv-dens=tight] .jx-k{padding:6px 9px;border-radius:11px}[data-jv-dens=tight] .jx-ls{gap:5px}[data-jv-dens=tight] .jx-li{padding:6px 0}[data-jv-dens=tight] .jx-tb td,[data-jv-dens=tight] .jx-tb th{padding:6px 9px}[data-jv-dens=tight] .jx-in li{padding:8px 0}
+[data-jv-dens=tight] .jx-p,[data-jv-dens=tight] .jx-note{line-height:1.65;margin-block:4px}[data-jv-dens=tight] .jx-row{margin:6px 0}[data-jv-dens=tight] .jx-fm{gap:8px}[data-jv-dens=tight] .jx-mc{padding:12px}[data-jv-dens=tight] .jr-i{margin-bottom:12px}[data-jv-dens=tight] .jx-tabs{margin:8px 0 6px}[data-jv-dens=tight] .jx-flt{margin:4px 0 8px}
+/* the block itself */
+.jv-set{border-top:1px solid var(--line);margin-top:14px;padding-top:2px}.jv-r{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:8px 0}.jv-r>span{flex:0 0 96px;color:var(--mute);font-size:.84rem}.jv-r .jx-seg button{min-height:40px;display:inline-flex;align-items:center;gap:7px}
+.jv-dot{width:12px;height:12px;border-radius:50%;flex:none;background:#f7931a;box-shadow:0 0 0 1px rgba(128,128,128,.5)}.jv-dot[data-c=gold]{background:#eab308}.jv-dot[data-c=blue]{background:#38bdf8}.jv-dot[data-c=violet]{background:#a78bfa}.jv-dot[data-c=pink]{background:#f472b6}
+@media(max-width:640px){#jx[data-jv-tone=light]{padding:12px 10px;border-radius:18px}.jv-r>span{flex-basis:100%}}

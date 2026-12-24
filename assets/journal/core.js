@@ -34,7 +34,7 @@
   /* 1,234.56 · 1.234,56 · 0,25 · (12.3) · -0.5 USDT · $1 200 → a number, or NaN. dec: ',' when the file's decimals are commas */
   J.num = function (v, dec) {
     if (typeof v === 'number') return isFinite(v) ? v : NaN;
-    var s = latin(v), neg = /^\(.*\)$/.test(s); if (neg) s = s.slice(1, -1);
+    var s = latin(v).replace(/^([$€£])\s*\((.*)\)$/, '($1$2)'), neg = /^\(.*\)$/.test(s); if (neg) s = s.slice(1, -1);
     s = s.replace(/^([-+]?)\s*[$€£]\s*/, '$1'); if (!/^[-+]?[\d.,]+e[-+]?\d+$/i.test(s)) s = s.replace(/(\d)(\s*(%|[A-Za-z$€£][\w$€£./-]*|تومان|ریال|تتر)|\s+\d+[A-Z][A-Z0-9]*)$/, '$1');
     s = s.replace(/(\d)\s+(?=\d{3}(\D|$))/g, '$1');
     if (!/^[-+]?[\d.,]*\d[\d.,]*(e[-+]?\d+)?$/i.test(s)) return NaN;
@@ -178,13 +178,13 @@
   var W = {
     sym: /^(symbol|contracts?|futures|market|pair|trading ?pair|instrument|ticker|coin|asset|item|product|underlying asset|currency ?pair|نماد|جفت ?ارز|بازار|ارز|رمزارز|دراو|هێما)( name)?$/,
     side: /^(side|direction|dir|position ?side|pos\.? ?side|market ?pos\.?|closing ?direction|trade ?side|transaction ?type|order ?side|type|b\/s|buy\/sell|long\/short|جهت|سمت|نوع|نوع معامله|خرید\/فروش|ئاراستە|جۆر)$/,
-    qty: /^(qty|quantity|size|volume|lots?|amount|contracts ?qty|closed ?(vol(ume)?|size|qty|quantity|amount)|filled(?: ?(qty|quantity|size|amount|vol(ume)?))?|exec(uted)? ?(qty|quantity|amount)|sz|position ?size|units|size \(qty\)|quantity \(contracts\)|max(imum)? open interest|مقدار|حجم|تعداد|بڕ|قەبارە)$/,
+    qty: /^(qty|quantity|size|volume|lots?|amount|contracts ?qty|clos(ed|ing) ?(vol(ume)?|size|qty|quantity|amount|position)|(trans)?action ?amount|filled(?: ?(qty|quantity|size|amount|vol(ume)?))?|exec(uted)? ?(qty|quantity|amount)|sz|position ?size|units|size \(qty\)|quantity \(contracts\)|max(imum)? open interest|مقدار|حجم|تعداد|بڕ|قەبارە)$/,
     e: /^((avg\.?|average|mean)? ?(entry|open|opening) ?(price|px|rate)( ?\(?avg\.?\)?)?|entry|entry ?avg\.? ?price|open avg\.? ?price|قیمت ?ورود|میانگین ?ورود|نرخی ?چوونەژوورەوە)$/,
     x: /^((avg\.?|average|mean)? ?(exit|close|closing|closed) ?(price|px|rate)( ?\(?avg\.?\)?)?|exit|close avg\.? ?price|قیمت ?خروج|میانگین ?خروج|نرخی ?دەرچوون)$/,
-    p: /^(price|avg\.? ?(filled? ?)?price|average ?price|(filled?|exec(uted)?|execution|trade|deal|order) ?price|px|avgfillprice|قیمت|نرخ|نرخی)$/,
+    p: /^(price|avg\.? ?fill|avg\.? ?(filled? ?)?price|average ?price|(filled?|exec(uted)?|execution|trade|deal|order) ?price|px|avgfillprice|قیمت|نرخ|نرخی)$/,
     t0: /^((open(ed|ing)?|entry|create[d]?|start|bought) ?(time|date|at|on|timestamp|date ?\/ ?time|date\/time)?|time ?opened|date ?opened|زمان ?(ورود|باز ?شدن)|تاریخ ?(ورود|باز ?شدن))$/,
     t1: /^((clos(ed|e|ing)|exit|settlement|filled?\/settlement|end|sold) ?(time|date|at|on|timestamp|date ?\/ ?time|date\/time)|closed|time ?closed|date ?closed|زمان ?(خروج|بسته ?شدن)|تاریخ ?(خروج|بسته ?شدن))$/,
-    t: /^(time|date|date ?\/? ?time|date and time|datetime|timestamp|(filled?|exec(uted)?|execution|trade|transaction|deal|order|update[d]?|placing) ?(time|date)|تاریخ|زمان|ساعت|تاریخ و زمان|تاریخ و ساعت|ڕێکەوت|بەروار|کات)$/,
+    t: /^(trade ?created ?at|time|date|date ?\/? ?time|date and time|datetime|timestamp|(filled?|exec(uted)?|execution|trade|transaction|deal|order|update[d]?|placing) ?(time|date)|تاریخ|زمان|ساعت|تاریخ و زمان|تاریخ و ساعت|ڕێکەوت|بەروار|کات)$/,
     g: /^((closed|closing|realized|realised|net|gross|total|position)? ?(p ?& ?l|pnl|p\/l|profit( ?(and|\/) ?loss)?|profit|realized ?profit|gain|return)( ?\(?(usd|usdt|usdc|usd₮)\)?)?|closedpnl|سود|سود ?و ?زیان|سود\/زیان|قازانج)$/,
     f: /^((trading|total|transaction|taker|maker|exec(ution)?|open|opening|closing|close)? ?(fees?|commissions?)( ?paid)?( ?\(?(usd|usdt|usdc)\)?)?|comm\.?|کارمزد|کرێ)$/,
     fc: /^(fee ?(coin|currency|token|asset|ccy)|commission ?(asset|currency)|ارز ?کارمزد)$/,
@@ -199,7 +199,7 @@
     rr: /^(r|r ?multiple|result ?\(?r\)?|net ?r|r-multiple)$/
   };
   J.FIELDS = Object.keys(W);
-  function head(h) { return latin(h).toLowerCase().replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/_/g, ' ').replace(/\s*\((utc|gmt)[^)]*\)|\((?:local|server)[^)]*\)/g, '').replace(/\s*\b(usdt|usdc|usd)$/, '').replace(/([a-z])\.(?=\s|$)/g, '$1.').replace(/\s+/g, ' ').trim(); }
+  function head(h) { return latin(h).toLowerCase().replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/_/g, ' ').replace(/\s*\(cont\.?\)/g, '').replace(/\s*\((utc|gmt)[^)]*\)|\((?:local|server)[^)]*\)/g, '').replace(/\s*\b(usdt|usdc|usd)$/, '').replace(/([a-z])\.(?=\s|$)/g, '$1.').replace(/\s+/g, ' ').trim(); }
   function camel(h) { return String(h).replace(/([a-z])([A-Z])/g, '$1 $2'); }
   /* {field: column}. A word met twice is the MetaTrader way: the first time and price are the entry's, the second the exit's */
   J.columns = function (H) {
@@ -209,6 +209,8 @@
       if (tv && /^(contracts|position size \(qty\)|size \(qty\)|quantity)$/.test(a)) { if (M.qty == null) M.qty = i; return; }
       for (var k in W) if (W[k].test(a) || W[k].test(b)) {
         if (k === 'g' && M.g != null) { if (/net|closed|closing|reali/.test(a) && !/net|closed|closing|reali/.test(head(H[M.g]))) M.g = i; return; }
+        /* both an order side and a position side: the first says what was done, the second on which side of the book */
+        if (k === 'side' && M.side != null && M.ps == null) { var o1 = head(camel(H[M.side])), pz = /^(position|pos\.?) ?side$/; if (pz.test(b) && /^(order )?side$/.test(o1)) { M.ps = i; return; } if (pz.test(o1) && /^(order )?side$/.test(b)) { M.ps = M.side; M.side = i; return; } }
         if (k === 'side' && M.side != null) { if (/^type$|نوع/.test(head(H[M.side])) || /pos|dir|closing/.test(a)) M.side = i; return; }
         if (k === 'qty' && M.qty != null) { if (/closed|filled|exec/.test(a) && !/closed|filled|exec/.test(head(H[M.qty]))) M.qty = i; return; }
         if (k === 'f' && M.f != null) { M.f2 = i; return; }
@@ -242,7 +244,7 @@
   };
 
   /* files of platforms whose columns are plain words carry the platform only in their own name: that name is believed, nothing else */
-  var NAMED = [['GMX', /(^|[^a-z])gmx([^a-z]|$)/], ['Variational', /variational/], ['Breakout', /breakout[ _-]?prop|(^|[^a-z])breakout([^a-z]|$)/], ['Crypto Fund Trader', /crypto[ _-]?fund[ _-]?trader|(^|[^a-z])cft([^a-z]|$)/], ['NinjaTrader', /ninja[ _-]?trader/]];
+  var NAMED = [['GMX', /(^|[^a-z])gmx([^a-z]|$)/], ['Variational', /variational/], ['Breakout', /breakout[ _-]?prop|(^|[^a-z])breakout([^a-z]|$)/], ['KCEX', /kcex/], ['Blofin', /blofin/], ['Bitunix', /bitunix/], ['Lighter', /(^|[^a-z])lighter([^a-z]|$)/], ['Crypto Fund Trader', /crypto[ _-]?fund[ _-]?trader|(^|[^a-z])cft([^a-z]|$)/], ['NinjaTrader', /ninja[ _-]?trader/]];
   J.named = function (f) { f = latin(f).toLowerCase(); for (var i = 0; i < NAMED.length; i++) if (NAMED[i][1].test(f)) return NAMED[i][0]; return ''; };
 
   /* BTCUSDT, BTC-USDT-SWAP, BINANCE:BTCUSDT.P, BTC/USDT:USDT, tBTCUSD, XAUUSD.m → {c: coin, m: instrument, k} */
@@ -278,6 +280,8 @@
     var M = o.map, bad = [], out = [], H = o.head || [], closing = M.side != null && /closing/.test(head(H[M.side] || '')), C = function (r, k) { return M[k] == null ? '' : r[M[k]]; };
     var dec = null; if (M.p != null || M.e != null) { var col = rows.slice(0, 200).map(function (r) { return latin(C(r, M.p != null ? 'p' : 'e')); }); if (col.some(function (x) { return /^\d+,\d+$/.test(x) && !/^[1-9]\d{0,2},\d{3}$/.test(x); }) && !col.some(function (x) { return /\./.test(x); })) dec = ','; }
     var N = function (r, k) { var v = C(r, k); return v === '' || v == null ? NaN : J.num(v, dec); }, TM = function (r, k) { return J.time(C(r, k), { off: o.off, dmy: o.dmy }); };
+    /* a cell that holds something, but not a number: the row is not guessed at */
+    var odd = function (v) { v = latin(v).trim(); return v !== '' && !/^([-–—]+|n\/?a|null|none|nan|open|market|ندارد)$/i.test(v) && !isFinite(J.num(v, dec)); }, broke = function (r, K) { return K.some(function (k) { return M[k] != null && odd(r[M[k]] == null ? '' : r[M[k]]); }); };
     var fee = function (r) { var a = N(r, 'f'), b = M.f2 != null ? J.num(r[M.f2], dec) : 0; return (isFinite(a) ? a : 0) + (isFinite(b) ? b : 0); };
     if (o.tv) return tvList(rows, o, M, N, TM, C, bad);
     if (o.kind === 'fills') {
@@ -287,14 +291,15 @@
         var sy = C(r, 'sym') || o.sym || '', d = C(r, 'side'), b = side(d), p = N(r, 'p'), q = Math.abs(N(r, 'qty')), t = TM(r, M.t != null ? 't' : M.t1 != null ? 't1' : 't0');
         var ds = latin(d).toLowerCase(), op = /open/.test(ds) ? 1 : /close/.test(ds) ? -1 : 0, ls = /long/.test(ds) ? 1 : /short/.test(ds) ? -1 : 0;
         if (op) b = ls * op;                                                   /* "Close Short" buys back */
-        if (!sy) return bad.push([i, 'sym']); if (!b) return bad.push([i, 'side']); if (!(p > 0)) return bad.push([i, 'price']); if (!(q > 0)) return bad.push([i, 'qty']); if (!isFinite(t)) return bad.push([i, 'time']);
+        else if (M.ps != null && b) { ls = side(C(r, 'ps')); if (/^(long|short)$/i.test(latin(C(r, 'ps')).trim()) && ls) op = b === ls ? 1 : -1; else ls = 0; }
+        if (!sy) return bad.push([i, 'sym']); if (!b) return bad.push([i, 'side']); if (!(p > 0)) return bad.push([i, 'price']); if (!(q > 0)) return bad.push([i, 'qty']); if (!isFinite(t)) return bad.push([i, 'time']); if (broke(r, ['f', 'f2', 'g'])) return bad.push([i, 'cell']);
         F.push({ i: i, y: sy, b: b, p: p, q: q, t: t, f: fee(r), fc: latin(C(r, 'fc')).toUpperCase(), g: N(r, 'g'), book: op ? ls : 0, op: op });
       });
       return J.fills(F, { spot: o.spot, src: o.src, k: o.k, bad: bad });
     }
     var agree = 0, seen = 0;
     rows.forEach(function (r, i) {
-      var sy = C(r, 'sym') || o.sym || '', sd = side(C(r, 'side'), closing), e = N(r, 'e'), x = N(r, 'x'), q = Math.abs(N(r, 'qty')), g = N(r, 'g'), t0 = TM(r, 't0'), t1 = TM(r, M.t1 != null ? 't1' : 't');
+      var sy = C(r, 'sym') || o.sym || '', sd = M.ps != null && side(C(r, 'ps')) || side(C(r, 'side'), closing), e = N(r, 'e'), x = N(r, 'x'), q = Math.abs(N(r, 'qty')), g = N(r, 'g'), t0 = TM(r, 't0'), t1 = TM(r, M.t1 != null ? 't1' : 't');
       if (!sy && r.filter(Boolean).length < 4) return;                          /* totals and empty lines under a table */
       if (!sy) return bad.push([i, 'sym']);
       if (!(e > 0) || !(x > 0)) return bad.push([i, 'price']);
@@ -302,6 +307,8 @@
       if (!sd) return bad.push([i, 'side']);
       if (!(q > 0)) return bad.push([i, 'qty']);
       if (!isFinite(t1) && !isFinite(t0)) return bad.push([i, 'time']);
+      if (!isFinite(t0) && M.t0 != null && /\d/.test(latin(C(r, 't0'))) || !isFinite(t0) && M.t0 != null && /[a-z#?]{2}/i.test(latin(C(r, 't0'))) && !/^(n\/?a|null|none|nan)$/i.test(latin(C(r, 't0')).trim())) return bad.push([i, 'time']);
+      if (broke(r, ['g', 'f', 'f2', 'u', 'sl', 'tp'])) return bad.push([i, 'cell']);
       if (isFinite(g) && g !== 0 && x !== e) { seen++; if ((x - e) * sd * g > 0) agree++; }
       var f = fee(r), u = N(r, 'u'), t = mk(sy, sd, q, e, x, isFinite(t0) ? t0 : null, isFinite(t1) ? t1 : t0, o);
       if (isFinite(g)) t.g = g; t.f = Math.abs(f) || 0; if (isFinite(u) && u) t.u = u;
@@ -356,10 +363,13 @@
   /* the closes of one position: same prices together, [[price, share of the position in %]…], the first dozen */
   function parts(L) { var o = [], q = sum(L.map(function (x) { return x[1]; })); L.forEach(function (x) { var l = o[o.length - 1]; if (l && Math.abs(l[0] / x[0] - 1) < 2e-4) { l[0] = (l[0] * l[1] + x[0] * x[1]) / (l[1] + x[1]); l[1] += x[1]; } else o.push([x[0], x[1]]); }); return o.slice(0, 12).map(function (x) { return [+x[0].toPrecision(10), +(100 * x[1] / q).toFixed(2)]; }); }
   /* one call for a table: header, mapping and kind, ready for the preview */
-  J.sniff = function (rows, name) {
-    var h = J.findHeader(rows); if (h.at < 0) return null;
+  J.sniff = function (rows, name, loose) {
+    var h = J.findHeader(rows);
+    /* no known words: the first line with three and more filled cells and no plain numbers is taken for the header, and the visitor says what is what */
+    if (h.at < 0 && loose) h.at = rows.slice(0, 60).findIndex(function (r, i) { var z = r.filter(Boolean); return z.length >= 3 && i < rows.length - 1 && !z.some(function (c) { return isFinite(J.num(c)); }); });
+    if (h.at < 0) return null;
     var H = rows[h.at], map = J.columns(H), body = rows.slice(h.at + 1), src = J.looksLike(H), nm = src ? '' : J.named(name), tv = map.id != null && /trade ?#|trade number/i.test(H[map.id] || '') && body.slice(0, 6).some(function (r) { return /entry|exit/i.test(r[map.side] || ''); });
-    var kind = tv || (map.e != null && map.x != null) ? 'trades' : 'fills', tcol = map.t != null ? map.t : map.t1 != null ? map.t1 : map.t0, dmy = tcol == null ? null : J.dayFirst(body.slice(0, 400).map(function (r) { return r[tcol]; }));
+    var kind = tv || (map.e != null && map.x != null) || (loose && map.p == null) ? 'trades' : 'fills', tcol = map.t != null ? map.t : map.t1 != null ? map.t1 : map.t0, dmy = tcol == null ? null : J.dayFirst(body.slice(0, 400).map(function (r) { return r[tcol]; }));
     if (src === 'Hyperliquid') dmy = true;
     var sy = ''; if (map.sym == null) { var m = /(?:^|[_ -])([A-Z0-9]{2,12}(?:USDT|USDC|USD|EUR)(?:\.P)?)(?=[_ .-]|$)/.exec(String(name || '').toUpperCase()); if (m) sy = m[1]; }
     /* two-times tables of a buyer and a seller (Tradovate): the earlier side opened the trade */
@@ -470,6 +480,14 @@
     if (sl && (t.x - t.e) * t.s < 0 && Math.abs(t.x - t.e) >= Math.abs(t.e - sl) * 0.8) { var w8 = t.t1 + Math.max(4 * HR, Math.min(7 * DAY, 2 * (t.t1 - t.t0))), bs = null; P.forEach(function (b) { if (b[0] < t.t1 || b[0] >= w8) return; var v = t.s > 0 ? b[2] : b[3]; if (bs == null || (v - bs) * t.s > 0) bs = v; }); if (bs) o.afs = bs; }
     return o;
   };
+  /* is there more to read by now? A trade read before the candles after its exit existed; one whose 30-day watch moved on; a stop-out whose own
+     watch (afs) was not over when it was read. rd = when it was read; without it, a stop-out is read once more */
+  J.stale = function (t, now) {
+    if (t.hs !== 1 || !t.t0 || t.t1 > now - 2 * HR) return false; var rd = t.rd || 0; if (rd > now - 3 * HR) return false;
+    if (!t.af) return !rd || rd < t.t1 + 2 * HR;
+    if (t.sl > 0 && (t.x - t.e) * t.s < 0 && Math.abs(t.x - t.e) >= Math.abs(t.e - t.sl) * 0.8 && rd < t.t1 + Math.max(4 * HR, Math.min(7 * DAY, 2 * (t.t1 - t.t0)))) return !rd || now - rd > DAY || now > t.t1 + Math.max(4 * HR, Math.min(7 * DAY, 2 * (t.t1 - t.t0)));
+    return !t.af.x && t.af.h < 24 * 30 - 1 && now - t.t1 > (t.af.h + 24) * HR;
+  };
   /* one rule on one trade. rule: {sl: 'orig' (k: how many times your own distance, 1 if not said) or a % of price, ts: [[R, share %]…] targets, be: move the stop to the entry after this R, h: longest hold in hours}.
      The stop comes first when a candle holds both; a gap through a level fills at the candle's open; costs are the trade's own, in R. */
   J.replay = function (t, P, rule) {
@@ -510,6 +528,8 @@
 
   /* ---------------------------------------------------------------- what the journal says about its owner. Each finding: {id, n, d (R), p, lv}.
      lv 3: at least 20 trades and a difference chance alone makes in fewer than 5 of 100 tries · 2: at least 10 trades · 1: fewer, only a hint */
+  /* findings that are counts, not two groups: 3 from 20 trades looked at with at least 5 of the kind, 2 from 10, else a hint */
+  function weight(m, k) { return m >= 20 && k >= 5 ? 3 : m >= 10 ? 2 : 1; }
   function grade(n, p) { return n >= 20 && p != null && p < 0.05 ? 3 : n >= 10 ? 2 : 1; }
   J.insights = function (A, o) {
     o = o || {}; var F = [], X = A.filter(function (r) { return r.R != null; }), Rs = function (a) { return a.map(function (r) { return r.R; }); };
@@ -529,22 +549,23 @@
     J.group(X, function (r) { return r.t.md; }).forEach(function (g, _, S) { if (S.length === 2 && g.s.exp > Math.min(S[0].s.exp, S[1].s.exp)) return; cmp('mood', g.a, X.filter(function (r) { return r.t.md && r.t.md !== g.k; }), { k: g.k }); });
     cmp('sure', X.filter(function (r) { return r.t.cv >= 4; }), X.filter(function (r) { return r.t.cv && r.t.cv <= 3; }));
     var H = X.filter(function (r) { return r.run != null; }), W = H.filter(function (r) { return r.R > 0; });
-    if (W.length >= 5) { var give = mean(W.map(function (r) { return Math.max(0, r.run - r.R); })); if (give > 0.3) F.push({ id: 'give', rows: W, n: W.length, d: -give, v: sum(W.map(function (r) { return r.R; })) / sum(W.map(function (r) { return Math.max(r.run, r.R); })), p: null, lv: W.length >= 20 ? 3 : grade(W.length, null) }); }
-    var tr = H.filter(function (r) { return r.run >= 1 && r.R <= 0; }); if (H.length >= 8 && tr.length / H.length >= 0.1) F.push({ id: 'trips', rows: tr, n: tr.length, m: H.length, d: sum(tr.map(function (r) { return r.R; })), p: null, lv: tr.length >= 10 ? 3 : 2 });
+    if (W.length >= 5) { var give = mean(W.map(function (r) { return Math.max(0, r.run - r.R); })); if (give > 0.3) F.push({ id: 'give', rows: W, n: W.length, d: -give, v: sum(W.map(function (r) { return r.R; })) / sum(W.map(function (r) { return Math.max(r.run, r.R); })), p: null, lv: weight(W.length, W.length) }); }
+    var tr = H.filter(function (r) { return r.run >= 1 && r.R <= 0; }); if (H.length >= 8 && tr.length / H.length >= 0.1) F.push({ id: 'trips', rows: tr, n: tr.length, m: H.length, d: sum(tr.map(function (r) { return r.R; })), p: null, lv: weight(H.length, tr.length) });
     var sto = X.filter(function (r) { return r.t.af && r.R <= -0.8 && r.t.sl > 0; }), tight = sto.filter(function (r) { return inR(r.t, r, r.t.af.b) >= 1; });
     /* after a stop-out, how often the price went on to at least +1R (the price has already crossed the stop, so the watch runs without it: afs) */
     var so2 = X.filter(function (r) { return r.t.afs > 0 && r.R <= -0.8 && r.risk > 0; }), ti2 = so2.filter(function (r) { return inR(r.t, r, r.t.afs) >= 1; }); if (so2.length >= 5) { sto = so2; tight = ti2; }
-    if (sto.length >= 5 && tight.length / sto.length >= 0.4) F.push({ id: 'tight', rows: tight, n: tight.length, m: sto.length, d: -tight.length, p: null, lv: sto.length >= 20 ? 3 : 2 });
+    if (sto.length >= 5 && tight.length / sto.length >= 0.4) F.push({ id: 'tight', rows: tight, n: tight.length, m: sto.length, d: -tight.length, p: null, lv: weight(sto.length, tight.length) });
     var early = X.filter(function (r) { return r.R > 0 && r.t.af; }), more = early.filter(function (r) { return inR(r.t, r, r.t.af.b) - r.R >= 2; });
-    if (early.length >= 5 && more.length / early.length >= 0.3) F.push({ id: 'early', rows: more, n: more.length, m: early.length, d: -mean(more.map(function (r) { return inR(r.t, r, r.t.af.b) - r.R; })), p: null, lv: early.length >= 20 ? 3 : 2 });
+    if (early.length >= 5 && more.length / early.length >= 0.3) F.push({ id: 'early', rows: more, n: more.length, m: early.length, d: -mean(more.map(function (r) { return inR(r.t, r, r.t.af.b) - r.R; })), p: null, lv: weight(early.length, more.length) });
     var dy = J.group(T, function (r) { return Math.floor((r.t.t0 - (o.off || 0) * MIN) / DAY); }); if (dy.length >= 8) { var mdn = quant(dy.map(function (g) { return g.a.length; }), 0.5), big = []; dy.forEach(function (g) { if (g.a.length > Math.max(2, mdn * 2)) big = big.concat(g.a); }); cmp('many', big, T.filter(function (r) { return big.indexOf(r) < 0; }), { k: mdn }); }
     var hw = quant(T.filter(function (r) { return r.R > 0; }).map(function (r) { return r.t.t1 - r.t.t0; }), 0.5), hl = quant(T.filter(function (r) { return r.R <= 0; }).map(function (r) { return r.t.t1 - r.t.t0; }), 0.5);
-    if (hw && hl > hw * 1.5 && T.length >= 10) F.push({ id: 'hold', rows: T.filter(function (r) { return r.R <= 0 && r.t.t1 - r.t.t0 > hw; }), n: T.length, a: hw, b: hl, d: -1, p: null, lv: T.length >= 40 ? 3 : 2 });
-    var st = J.stats(A); if (st.gross > 0 && st.fee > st.gross * 0.2) F.push({ id: 'fees', rows: A.filter(function (r) { return r.t.f > 0; }), n: st.n, v: st.fee / st.gross, d: -1, p: null, lv: 3 });
-    var ns = A.filter(function (r) { return r.t.rr == null && !(r.t.sl > 0); }); if (ns.length >= 3) F.push({ id: 'nosl', rows: ns, n: ns.length, m: A.length, d: -1, p: null, lv: 2 });
+    if (hw && hl > hw * 1.5 && T.length >= 10) F.push({ id: 'hold', rows: T.filter(function (r) { return r.R <= 0 && r.t.t1 - r.t.t0 > hw; }), n: T.length, a: hw, b: hl, d: -1, p: null, lv: weight(T.length, T.length) });
+    var st = J.stats(A); if (st.gross > 0 && st.fee > st.gross * 0.2) F.push({ id: 'fees', rows: A.filter(function (r) { return r.t.f > 0; }), n: st.n, v: st.fee / st.gross, d: -1, p: null, lv: weight(st.n, st.n) });
+    var ns = A.filter(function (r) { return r.t.rr == null && !(r.t.sl > 0); }); if (ns.length >= 3) F.push({ id: 'nosl', rows: ns, n: ns.length, m: A.length, d: -1, p: null, lv: weight(A.length, ns.length) });
     var ut = X.filter(function (r) { return r.R >= 2 && !r.t.pb && !(r.t.tg || []).length; }); if (ut.length >= 3) F.push({ id: 'untag', rows: ut, n: ut.length, d: 0, p: null, lv: 1 });
     var rn = J.runners(X); if (rn.length >= 3) F.push({ id: 'runner', rows: rn, n: rn.length, d: 0, v: quant(rn.map(function (r) { return r.full; }), 0.5), p: null, lv: rn.length >= 10 ? 2 : 1 });
-    var dc = J.disc(o.pairs || []); if (dc && dc.n >= 5 && Math.abs(dc.d) >= 0.1) F.push({ id: 'disc', rows: o.pairs.map(function (z) { return z.r; }), n: dc.n, a: dc.me, b: dc.pl, d: dc.d, p: dc.p, lv: grade(dc.n, dc.p) });
+    var pw = (o.pairs || []).filter(function (z) { return !z.rb; }), dc = J.disc(pw);      /* a plan written down after the trade proves nothing here */
+    if (dc && dc.n >= 5 && Math.abs(dc.d) >= 0.1) F.push({ id: 'disc', rows: pw.map(function (z) { return z.r; }), n: dc.n, a: dc.me, b: dc.pl, d: dc.d, p: dc.p, lv: grade(dc.n, dc.p) });
     return F.sort(function (a, b) { return b.lv - a.lv || Math.abs(b.d) * b.n - Math.abs(a.d) * a.n; });
   };
 
@@ -565,21 +586,22 @@
   };
 
   /* ---------------------------------------------------------------- out and back in, without loss */
-  var COLS = ['entekhab_id', 'journal', 'symbol', 'raw_symbol', 'market', 'side', 'qty', 'entry', 'exit', 'open_time_utc', 'close_time_utc', 'stop', 'target', 'fees', 'funding', 'gross', 'net', 'result_R', 'heat_R', 'run_R', 'kind', 'source', 'playbook', 'tags', 'style', 'mood', 'sureness', 'plan', 'reviewed', 'note', 'extra'];
+  var COLS = ['entekhab_id', 'journal', 'symbol', 'raw_symbol', 'market', 'side', 'qty', 'entry', 'exit', 'open_time_utc', 'close_time_utc', 'stop', 'target', 'fees', 'funding', 'gross', 'net', 'result_R', 'heat_R', 'run_R', 'kind', 'source', 'playbook', 'tags', 'style', 'mood', 'sureness', 'plan', 'reviewed', 'note', 'extra', 'journal_info'];
   function cell(c) { c = c == null ? '' : String(c); if (/^[=+@\t\r]|^-(?![\d.])/.test(c)) c = "'" + c; return /[",\n\r]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }
-  J.toCsv = function (A, names) {
+  J.toCsv = function (A, names, jr) {
     var iso = function (ms) { return ms ? new Date(ms).toISOString() : ''; };
     return [COLS.join(',')].concat(A.map(function (r) {
-      var t = r.t, ex = {}; ['lo', 'hi', 'hs', 'af', 'afs', 'rk', 'n', 'pt', 'd0', 'rr', 'im', 'xs'].forEach(function (k) { if (t[k] != null) ex[k] = t[k]; });
-      return [t.id, t.j, t.y, t.yr, t.mk, t.s > 0 ? 'long' : 'short', t.q, t.e, t.x, iso(t.t0), iso(t.t1), t.sl, t.tp, t.f, t.u, t.g, r.net, r.R, r.heat, r.run, { l: 'live', p: 'paper', b: 'backtest' }[t.k] || 'live', t.src, t.pb ? (names[t.pb] || t.pb) : '', (t.tg || []).join('|'), t.st, t.md, t.cv, t.pl, t.rv ? 1 : '', t.nt, Object.keys(ex).length ? JSON.stringify(ex) : ''].map(cell).join(',');
+      var t = r.t, ex = {}; ['lo', 'hi', 'hs', 'af', 'afs', 'rd', 'rk', 'n', 'pt', 'd0', 'rr', 'im', 'xs'].forEach(function (k) { if (t[k] != null) ex[k] = t[k]; });
+      var z = jr && jr[t.j], kd = t.k === 'l' && z && z.pa ? 'p' : t.k;       /* a trade of a paper journal says paper in the file too */
+      return [t.id, t.j, t.y, t.yr, t.mk, t.s > 0 ? 'long' : 'short', t.q, t.e, t.x, iso(t.t0), iso(t.t1), t.sl, t.tp, t.f, t.u, t.g, r.net, r.R, r.heat, r.run, { l: 'live', p: 'paper', b: 'backtest' }[kd] || 'live', t.src, t.pb ? (names[t.pb] || t.pb) : '', (t.tg || []).join('|'), t.st, t.md, t.cv, t.pl, t.rv ? 1 : '', t.nt, Object.keys(ex).length ? JSON.stringify(ex) : '', z && (z.n || z.pa || z.cu === 'T' || z.ru) ? JSON.stringify({ n: z.n || '', cu: z.cu, ru: z.ru, pa: z.pa }) : ''].map(cell).join(',');
     })).join('\n') + '\n';
   };
   J.fromCsv = function (rows) {
     var H = rows[0].map(function (x) { return x.toLowerCase(); }); if (H[0] !== 'entekhab_id') return null; var out = [];
     rows.slice(1).forEach(function (r) {
-      var o = {}; H.forEach(function (k, i) { var v = r[i]; o[k] = v && v[0] === "'" && /^'[=+@\t\r-]/.test(v) ? v.slice(1) : v || ''; }); var n = function (k) { var v = parseFloat(o[k]); return isFinite(v) ? v : null; }, ex = {}; try { ex = JSON.parse(o.extra || '{}') || {}; } catch (e) { ex = {}; }
-      out.push(J.clean(Object.assign({}, ex, { id: o.entekhab_id, j: o.journal, y: o.symbol, yr: o.raw_symbol, mk: o.market, s: o.side === 'short' ? -1 : 1, q: n('qty'), e: n('entry'), x: n('exit'), t0: o.open_time_utc ? Date.parse(o.open_time_utc) : null, t1: Date.parse(o.close_time_utc) || null,
-        sl: n('stop'), tp: n('target'), f: n('fees') || 0, u: n('funding'), g: n('gross'), k: { paper: 'p', backtest: 'b' }[o.kind] || 'l', src: o.source, pbn: o.playbook, tg: o.tags ? o.tags.split('|') : [], st: o.style, md: o.mood, cv: n('sureness'), pl: o.plan, rv: o.reviewed ? 1 : 0, nt: o.note })));
+      var o = {}; H.forEach(function (k, i) { var v = r[i]; o[k] = v && v[0] === "'" && /^'[=+@\t\r-]/.test(v) ? v.slice(1) : v || ''; }); var n = function (k) { var v = parseFloat(o[k]); return isFinite(v) ? v : null; }, ex = {}, ji = null; try { ex = JSON.parse(o.extra || '{}') || {}; } catch (e) { ex = {}; } try { ji = o.journal_info ? JSON.parse(o.journal_info) : null; } catch (e) { ji = null; }
+      var T1 = J.clean(Object.assign({}, ex, { id: o.entekhab_id, j: o.journal, y: o.symbol, yr: o.raw_symbol, mk: o.market, s: o.side === 'short' ? -1 : 1, q: n('qty'), e: n('entry'), x: n('exit'), t0: o.open_time_utc ? Date.parse(o.open_time_utc) : null, t1: Date.parse(o.close_time_utc) || null,
+        sl: n('stop'), tp: n('target'), f: n('fees') || 0, u: n('funding'), g: n('gross'), k: { paper: 'p', backtest: 'b' }[o.kind] || 'l', src: o.source, pbn: o.playbook, tg: o.tags ? o.tags.split('|') : [], st: o.style, md: o.mood, cv: n('sureness'), pl: o.plan, rv: o.reviewed ? 1 : 0, nt: o.note })); if (T1 && ji && typeof ji === 'object') T1.ji = { n: String(ji.n || '').slice(0, 40), cu: ji.cu === 'T' ? 'T' : '$', ru: ji.ru > 0 ? +ji.ru : null, pa: ji.pa ? 1 : 0 }; out.push(T1);
     });
     return out.filter(Boolean);
   };
@@ -590,7 +612,7 @@
     if (typeof t.id !== 'string' || !/^[\w-]{1,40}$/.test(t.id)) return null; o.id = t.id;
     o.s = t.s === -1 ? -1 : 1; o.k = t.k === 'p' || t.k === 'b' ? t.k : 'l'; o.y = String(t.y || '?').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 20) || '?';
     ['q', 'e', 'x'].forEach(function (k) { N(k, 1e-15, 1e15); }); N('rr', -1e4, 1e4); if (o.rr == null && !(o.q && o.e && o.x)) return null; o.q = o.q || 0; o.e = o.e || 0; o.x = o.x || 0;
-    N('t0', 9e11, 4.2e12); N('t1', 9e11, 4.2e12); if (!o.t0) o.t0 = null; if (!o.t1) o.t1 = o.t0; if (!o.t1) return null;
+    N('rd', 9e11, 4.2e12); N('t0', 9e11, 4.2e12); N('t1', 9e11, 4.2e12); if (!o.t0) o.t0 = null; if (!o.t1) o.t1 = o.t0; if (!o.t1) return null;
     ['sl', 'tp', 'lo', 'hi', 'afs'].forEach(function (k) { N(k, 1e-15, 1e15); }); N('f', -1e12, 1e12); N('u', -1e12, 1e12); N('g', -1e15, 1e15); N('cv', 1, 5); N('rk', 0, 100); N('n', 1, 1e6); if (!o.f) o.f = 0;
     if (t.hs === 1 || t.hs === 'm' || t.hs === 'n') o.hs = t.hs; if (t.af && typeof t.af === 'object' && t.af.b > 0) o.af = { b: +t.af.b, w: +t.af.w || 0, h: +t.af.h || 0, x: t.af.x ? 1 : 0 };
     if (Array.isArray(t.xs)) { var xs = t.xs.filter(function (x) { return Array.isArray(x) && x[0] > 0 && x[0] < 1e15 && x[1] > 0 && x[1] <= 100; }).slice(0, 12).map(function (x) { return [+x[0], +x[1]]; }); if (xs.length > 1) o.xs = xs; }
@@ -647,7 +669,7 @@
       var a = get('ek_journal', []), ov = get(OV, {}); if (!a[t.qi]) return; delete ov[t.id]; if (del) a.splice(t.qi, 1);
       else {
         var r = a[t.qi]; r.d = new Date(t.t1).toISOString().slice(0, 10); r.s = t.s > 0 ? 'long' : 'short'; r.q = t.q; r.e = t.e; r.x = t.x; r.f = Math.max(0, t.f || 0); r.sl = t.sl || null; r.n = String(t.nt || '').slice(0, 120); if (t.yr) r.p = t.yr.toUpperCase().replace(/[^A-Z0-9/.-]/g, '').slice(0, 16) || r.p;
-        var b = hash([r.d, r.p, r.s, r.q, r.e, r.x].join('|')), n = 1; a.forEach(function (z, i) { if (i < t.qi && z && hash([z.d, z.p, z.s, z.q, z.e, z.x].join('|')) === b) n++; }); var id = 'q' + b + (n > 1 ? '-' + n : ''), c = {}; ['t0', 'tp', 'u', 'k', 'pb', 'tg', 'st', 'md', 'cv', 'nt', 'pl', 'rk', 'lo', 'hi', 'hs', 'af', 'afs', 'rv', 'src'].forEach(function (k) { if (t[k] != null && t[k] !== '' && !(k === 'k' && t.k === 'l')) c[k] = t[k]; }); if (t.t0) c.t1 = t.t1; if (Object.keys(c).length) ov[id] = c; t.id = id;
+        var b = hash([r.d, r.p, r.s, r.q, r.e, r.x].join('|')), n = 1; a.forEach(function (z, i) { if (i < t.qi && z && hash([z.d, z.p, z.s, z.q, z.e, z.x].join('|')) === b) n++; }); var id = 'q' + b + (n > 1 ? '-' + n : ''), c = {}; ['t0', 'tp', 'u', 'k', 'pb', 'tg', 'st', 'md', 'cv', 'nt', 'pl', 'rk', 'lo', 'hi', 'hs', 'af', 'afs', 'rd', 'rv', 'src'].forEach(function (k) { if (t[k] != null && t[k] !== '' && !(k === 'k' && t.k === 'l')) c[k] = t[k]; }); if (t.t0) c.t1 = t.t1; if (Object.keys(c).length) ov[id] = c; t.id = id;
       }
       put('ek_journal', a); put(OV, ov);
     };
@@ -663,8 +685,24 @@
   };
   /* new trades into a list: what is already there is skipped, or refreshed (prices, times and results) keeping everything the visitor wrote */
   J.merge = function (L, N, jid, refresh) {
-    var by = {}, add = 0, upd = 0, dup = 0, near = 0, B = {}, hit = {}; L.forEach(function (t) { if (t.j === jid) { by[t.id] = t; by[J.key(t)] = t; (B[t.y + t.s] = B[t.y + t.s] || []).push(t); } });
-    N.forEach(function (t) { t = J.clean(t); if (!t) return; t.j = jid; var o = by[t.id] || by[J.key(t)]; if (!o) { var w = (B[t.y + t.s] || []).filter(function (z) { return !hit[z.id] && J.twin(z, t); })[0]; if (w) { hit[w.id] = 1; dup++; near++; return; } by[t.id] = by[J.key(t)] = t; L.push(t); add++; return; } dup++; if (refresh && o.qi == null) { ['q', 'e', 'x', 't0', 't1', 'f', 'u', 'g', 'n', 'xs'].forEach(function (k) { if (t[k] != null) o[k] = t[k]; }); ['lo', 'hi', 'hs', 'af', 'afs'].forEach(function (k) { delete o[k]; }); ['sl', 'tp'].forEach(function (k) { if (o[k] == null && t[k] != null) o[k] = t[k]; }); upd++; } });
+    var by = {}, add = 0, upd = 0, dup = 0, near = 0, B = {}, hit = {}, left = []; L.forEach(function (t) { if (t.j === jid) { by[t.id] = t; by[J.key(t)] = t; (B[t.y + t.s] = B[t.y + t.s] || []).push(t); } });
+    function fresh(o, t) { ['q', 'e', 'x', 't0', 't1', 'f', 'u', 'g', 'n', 'xs'].forEach(function (k) { if (t[k] != null) o[k] = t[k]; }); ['lo', 'hi', 'hs', 'af', 'afs', 'rd'].forEach(function (k) { delete o[k]; }); ['sl', 'tp'].forEach(function (k) { if (o[k] == null && t[k] != null) o[k] = t[k]; }); by[J.key(o)] = o; upd++; }
+    N = N.map(function (t) { t = J.clean(t); if (t) t.j = jid; return t; }).filter(Boolean);
+    N.forEach(function (t) {
+      var o = by[t.id] || by[J.key(t)]; if (o) { hit[o.id] = 1; dup++; if (refresh && o.qi == null) fresh(o, t); return; }
+      var w = (B[t.y + t.s] || []).filter(function (z) { return !hit[z.id] && J.twin(z, t); })[0]; if (w) { hit[w.id] = 1; dup++; near++; return; }
+      if (refresh && t.rr == null) left.push(t); else plus(t);
+    });
+    /* the same file with its clock, a price or a size put right: of size, entry, exit, opening and closing time all but one still agree, or
+       only the clock moved, by the same step for both times. What the visitor wrote on the old trade stays */
+    left.forEach(function (t) {
+      var best = null, bd = Infinity; (B[t.y + t.s] || []).forEach(function (z) {
+        if (hit[z.id] || z.qi != null || z.rr != null || (z.src || '') !== (t.src || '')) return; var sm = function (a, b) { return Math.abs(a - b) <= 1e-9 * Math.max(Math.abs(a), Math.abs(b)); }, P = [sm(z.q, t.q), sm(z.e, t.e), sm(z.x, t.x)], k = P.filter(Boolean).length, d1 = t.t1 - z.t1, d0 = t.t0 && z.t0 ? t.t0 - z.t0 : d1, tm = Math.abs(d1) < 1000 && Math.abs(d0) < 1000;
+        if (!(tm ? k >= 2 : k === 3 && Math.abs(d1 - d0) < 1000 && Math.abs(d1) <= 26 * HR && Math.abs(d1) % (15 * MIN) === 0)) return; if (Math.abs(d1) < bd) { bd = Math.abs(d1); best = z; }
+      });
+      if (best) { hit[best.id] = 1; dup++; fresh(best, t); } else plus(t);
+    });
+    function plus(t) { by[t.id] = by[J.key(t)] = t; L.push(t); add++; }
     return { add: add, dup: dup, upd: upd, near: near };
   };
   /* the whole file in one line: the net of all its trades and how many of them had no result of their own, so prices gave it */
