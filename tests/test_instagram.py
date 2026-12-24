@@ -345,19 +345,19 @@ ok(g("ls-tree", "--name-only", B.BRANCH).split() == [f"{i:02d}.jpg" for i in ran
 ok(not B.deliver(T + "/ig"), "nothing left to push")
 day = lambda h, m: datetime(2026, 12, 25, h, m, tzinfo=timezone.utc)
 made_at = []
-ok(not B.daily(T + "/ig", day(17, 30)), "no daily report before its design is there")
+ok(not B.daily(T + "/ig", day(5, 30)), "no daily report before its design is there")
 B.CFG["daily"] = lambda t: (made_at.append(t), (PICS[:2], "متن روز\n\n#بیت_کوین"))[1]
-ok(not B.daily(T + "/ig", day(17, 19)) and not B.daily(T + "/ig", day(18, 31)) and not made_at, "outside its hour nothing is made")
-ok(B.daily(T + "/ig", day(17, 21)) and not B.daily(T + "/ig", day(17, 40)) and len(made_at) == 1, "once a day")
+ok(not B.daily(T + "/ig", day(5, 19)) and not B.daily(T + "/ig", day(6, 31)) and not made_at, "outside its hour nothing is made")
+ok(B.daily(T + "/ig", day(5, 21)) and not B.daily(T + "/ig", day(5, 40)) and len(made_at) == 1, "once a day")
 ok(B.deliver(T + "/ig", "daily"), "pushed")
 dd, ee = P.read(T + "/ig/bot/daily.json"), P.read(T + "/ig/bot/edition.json")
-ok(dd["key"] == "2026-12-25:d" and dd["slot"] == day(17, 30).isoformat() and len(dd["files"]) == 2 and ee["key"] == "2026-12-25:e", "a note of its own, due at 17:30 UTC; Facebook's note untouched")
+ok(dd["key"] == "2026-12-25:d" and dd["slot"] == day(5, 30).isoformat() and len(dd["files"]) == 2 and ee["key"] == "2026-12-25:e", "a note of its own, due at 05:30 UTC; Facebook's note untouched")
 ok(g("rev-list", "--count", "instagram-daily").strip() == "1" and ee["base"].split("/")[-2] == g("rev-parse", B.BRANCH).strip(), "a branch of its own")
 said.clear(); real_time = B.time.time
 B.CFG["daily"] = lambda t: 1 / 0
 for i in range(7):
     B.time.time = lambda i=i: real_time() + i * 700
-    B.daily(T + "/ig", datetime(2026, 12, 26, 17, 25, tzinfo=timezone.utc))
+    B.daily(T + "/ig", datetime(2026, 12, 26, 5, 25, tzinfo=timezone.utc))
 B.time.time = real_time
 ok(len(said) == 1 and "2026-12-26" in said[0], "a daily report that cannot be made: tried again, told once")
 B.CFG["daily"] = None

@@ -36,6 +36,10 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           COIN_KURD_API_KEY: ${{ secrets.COIN_KURD_API_KEY }}
         run: python scripts/album.py --render out/album --slot "${{ inputs.slot }}" ${{ inputs.ai == '0' && '--no-ai' || '' }}
+      - name: Render the daily report for Instagram (nothing is posted)
+        continue-on-error: true
+        env: { ALBUM_RECORD: out/replay }
+        run: python scripts/daily_report.py out/daily
       # one throw-away commit on the album-preview branch (force-pushed, so old previews leave no trace):
       # the pictures and the recorded Binance answers can then be fetched and checked before anything is posted
       - name: Publish the preview to the album-preview branch

@@ -5,8 +5,8 @@ Author: Omid Dabbaghchi Mokri.
 Two feeds, because Omid wants one compact report a day on Instagram (24 Dec 2026) and not the ten pictures twice:
   report  after a morning/evening report is in the Telegram channel, and only then, bot_album.py hands the same ten
           pictures and the same text to this module. For the Facebook Page.
-  daily   once a day at DAILY_AT, the pictures and text that CFG["daily"] makes. For Instagram. Until that maker is set
-          (its design waits for Omid's yes) nothing at all goes to Instagram.
+  daily   once a day at DAILY_AT, the three pictures and the text of daily_report.py. For Instagram. While DAILY_APPROVED
+          is False (the design waits for Omid's yes) nothing at all goes to Instagram.
 Each feed has a branch of its own (one commit, replaced every time) and a note beside the bot for the poster
 (server/instagram on Omid's server), which holds the key and does the posting. The bot never sees that key. Everything
 here runs in its own thread: nothing in it can delay, stop or repeat the Telegram report.
@@ -31,7 +31,8 @@ log = logging.getLogger("instagram")
 REPO = os.environ.get("GITHUB_REPOSITORY", "omidmokri/coinkurd")
 BRANCH = "instagram-outbox"
 FEEDS = {"report": ("pending", "edition.json", BRANCH), "daily": ("pending-daily", "daily.json", "instagram-daily")}
-DAILY_AT = (17, 30)                           # UTC: nine in the evening in Tehran, when the page's followers are there
+DAILY_AT = (5, 30)                            # UTC: nine in the morning in Tehran; the evening (17:30) is for the reels
+DAILY_APPROVED = False                        # True only after Omid has said yes to the design of daily_report.py
 MAX_AGE = timedelta(hours=2)                  # a report older than this is not handed over: its prices are stale
 CAP_MAX = 2200                                # Instagram's caption limit
 CFG = {"home": None, "tell": None, "daily": None}   # daily: a function of the time → (one to ten JPEGs, plain text)
@@ -202,6 +203,9 @@ def relay_notice(h):
 
 def start(tell):
     CFG["tell"] = tell
+    if DAILY_APPROVED:
+        import daily_report
+        CFG["daily"] = daily_report.make
 
     def loop():
         wait = 30

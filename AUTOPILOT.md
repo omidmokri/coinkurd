@@ -74,10 +74,10 @@ The site's strategy (agreed with the owner, 2026-11-07):
   (the night its last day ends) and the Jalali year (the eve of Nowruz). Keep them running; don't change their schedule,
   content, captions or checks without the owner. Ledger: `data/world_posts.json` (never post a period twice).
   **The market report on Instagram and Facebook (owner's request, 2026-12-24).** Facebook's Page gets the ten pictures and
-  text of the 07:30/19:30 report after it is in the channel; Instagram gets one compact report a day at 17:30 UTC (his
-  choice), and nothing until its design has his yes and is set as `CFG["daily"]` in `scripts/bot_instagram.py`. `server/instagram`
-  on his server posts both through Buffer's free plan. It is off until he turns it on, never touches the Telegram report,
-  and sends no "Instagram package" messages. Test: `python tests/test_instagram.py`.
+  text of the 07:30/19:30 report after it is in the channel; Instagram gets one compact report a day at 05:30 UTC (three
+  pictures, `scripts/daily_report.py`), and nothing while `DAILY_APPROVED` in `scripts/bot_instagram.py` is False: that waits
+  for his yes to the design. `server/instagram` on his server posts both through Buffer's free plan. It is off until he
+  turns it on, never touches the Telegram report, and sends no "Instagram package" messages. Tests: `python tests/test_instagram.py` and `python tests/test_daily_report.py`.
 - **Nothing destructive.** Don't delete pages, data or history; no force-push or history rewriting; don't touch secrets,
   the `refbot-state` branch or existing page URLs; don't change the visual identity.
 - **Channel posts are sent once and never deleted (owner, 2026-12-04).** No job may delete a post the bot published in
