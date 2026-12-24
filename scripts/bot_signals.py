@@ -341,7 +341,7 @@ def words(x, tr=None, lv=None, entry=None):
 
 
 # --------------------------------------------------------------- the picture
-CSS_PAGE = """.pm-top,.pm-tools,.pm-bot,.pm-side,.pm-rail,.pm-tip,.pm-msg,.pm-toast,#toast,.pm-selbar,.pm-odhud,.pm-macro,header,footer,.ek-fab,#ek-ask,[class*=support],[class*=toast]{display:none!important}
+CSS_PAGE = """.pm-top,.pm-rtb,.pm-tools,.pm-bot,.pm-side,.pm-rail,.pm-tip,.pm-msg,.pm-toast,#toast,.pm-selbar,.pm-odhud,.pm-macro,header,footer,.ek-fab,#ek-ask,[class*=support],[class*=toast]{display:none!important}
 #pro{position:fixed!important;inset:0!important;height:auto!important;border:0!important;border-radius:0!important;z-index:2147483000!important}
 .pm-leg{display:none!important}"""
 JS_READY = """([id, sym, tf]) => { const P = window.PRO, a = P && P.app && P.app.active(); if (!a || !a.bars || !a.bars.length || a.cfg.sym !== sym || a.cfg.tf !== tf) return false;
@@ -445,7 +445,7 @@ def picture(x, tr=None, sc=None, lv=None):
             pg.wait_for_timeout(1500)
             a, b = view(x, tr, sc)
             # room on the right for the indicator's own table and for the names of its targets
-            pad = round(0.42 * (b - a) / SEC[x["tf"]])
+            pad = round((0.42 if engine else 0.08) * (b - a) / SEC[x["tf"]])
             got = pg.evaluate(JS_VIEW, [a, b, pad])
             if got[1] - got[0] < 40 or got[3] != b:
                 raise RuntimeError(f"the chart does not hold the candle of the signal ({got}, {b})")
