@@ -1,0 +1,2316 @@
+{
+ "slug": "2026-12-24-volatility-managed-portfolios-rescaling-exposure-when-volatility",
+ "date": "2026-12-24",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-24T17:54:57+00:00",
+ "cat": "risk",
+ "level": "advanced",
+ "markets": [
+  "VIX",
+  "SPX",
+  "US10Y",
+  "NDX"
+ ],
+ "snapshot": [
+  {
+   "id": "SPX",
+   "name": "S&P 500",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-23",
+   "close": 7378.44,
+   "chg_1d": 0.82,
+   "chg_1w": 5.8,
+   "chg_1m": 1.95,
+   "chg_1y": 7.27,
+   "source": "S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  {
+   "id": "NDX",
+   "name": "Nasdaq 100",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-23",
+   "close": 27865.04,
+   "chg_1d": 1.22,
+   "chg_1w": 6.14,
+   "chg_1m": 4.18,
+   "chg_1y": 9.44,
+   "source": "Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/"
+  },
+  {
+   "id": "VIX",
+   "name": "Volatility index (VIX)",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-23",
+   "close": 15.68,
+   "chg_1d": -9.63,
+   "chg_1w": -34.03,
+   "chg_1m": -40.52,
+   "chg_1y": 15.29,
+   "source": "Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-23",
+   "close": 5.028,
+   "chg_1d": 0.34,
+   "chg_1w": 2.72,
+   "chg_1m": 2.24,
+   "chg_1y": 20.6,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-22",
+   "close": 5.02,
+   "chg_1m": 0.1,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8
+    ]
+   ],
+   [
+    [],
+    [
+     9
+    ],
+    []
+   ],
+   [
+    [
+     10
+    ],
+    [
+     11
+    ],
+    [
+     12,
+     13
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     3
+    ],
+    [
+     3
+    ],
+    [],
+    [
+     5
+    ]
+   ],
+   [
+    [
+     14
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     8
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "warn",
+    "p",
+    "p"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [
+    3
+   ],
+   [],
+   [],
+   [
+    5
+   ],
+   [
+    7
+   ]
+  ],
+  "mistakes": [
+   [
+    3,
+    14
+   ],
+   [
+    4
+   ],
+   [
+    3,
+    8
+   ]
+  ],
+  "terms": [
+   [
+    3
+   ],
+   [
+    12
+   ],
+   [
+    9
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [
+     {
+      "expr": "12 ÷ 15.68",
+      "result": "0.7653",
+      "given": {
+       "hypothetical target volatility (%)": 12.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "100000 × 12 ÷ 15.68",
+      "result": "76530.61",
+      "given": {
+       "hypothetical account capital (USD)": 100000.0,
+       "hypothetical target volatility (%)": 12.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "100000 - 76530.61",
+      "result": "23469.39",
+      "given": {
+       "hypothetical account capital (USD)": 100000.0
+      }
+     }
+    ],
+    [
+     {
+      "expr": "23469.39 × 4.863 ÷ 100",
+      "result": "1141.32",
+      "given": {}
+     }
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Volatility Managed Portfolios Rescaling Exposure When Volatility Drops",
+   "dek": "Learn how systematic volatility targeting adjusts portfolio leverage as market uncertainty declines, while navigating high interest rate regimes and managing tail risk.",
+   "sections": [
+    {
+     "h": "The Year-End Volatility Crush Meets Elevated Yields",
+     "t": [
+      "Equity indexes advanced into late December 2026, with the S&P 500 reaching 7378.44 points and the Nasdaq 100 climbing to 27865.04 points. Concurrent with this equity performance, the CBOE Volatility Index (VIX) experienced a sharp decline of 34.03% over the past week, falling to 15.68. This contraction in implied volatility creates an environment where systematic volatility-targeted strategies automatically rescale exposure.",
+      "Fixed income markets present a contrasting macroeconomic regime. The US 10-year Treasury yield remains pinned at 5.028%, reflecting ongoing inflation pressures. November personal consumption expenditures (PCE) inflation registered at 3.8% year-over-year, coming in higher than the Dow Jones consensus estimate of 3.7%. Core PCE inflation jumped 3.4% year-over-year, reaching its highest level since November 2023.",
+      "Market expectations for central bank policy reflect persistent inflation risks. Futures data from Kalshi indicates an 85.4% probability of a 25 basis point rate hike at the January 27, 2027 meeting, alongside a 12.2% probability of a rate hold. Furthermore, research from Goldman Sachs notes that excluding Federal Reserve decision days, the S&P 500 would be 55% lower, demonstrating how equity performance concentrates around monetary announcements.",
+      "In addition, a record $64 billion flowed into derivative-income exchange-traded funds this year."
+     ]
+    },
+    {
+     "h": "The Mechanism of Volatility-Targeted Positioning",
+     "t": [
+      "Volatility targeting is a systematic risk management framework that adjusts portfolio asset allocations inversely to market volatility. Instead of maintaining a fixed dollar commitment or fixed nominal weight in equities, a volatility-managed strategy scales position sizes upward during low-volatility regimes and reduces exposure when volatility expands.",
+      "Traditional portfolio frameworks like the Capital Asset Pricing Model (CAPM) define asset pricing through sensitivity to market risk, represented by beta, relative to expected market returns and a theoretical risk-free rate.",
+      "When implied market volatility crashes, a static equity allocation experiences reduced variance. To maintain a constant targeted annualized portfolio variance, systematic models automatically scale up equity exposure. When market panics occur, the framework rapidly scales down notional exposure, mitigating downside tail risk."
+     ]
+    },
+    {
+     "h": "Academic Evidence on Risk Scaling and Alpha Generation",
+     "t": [
+      "The structural advantages of volatility-managed strategies are documented in academic research. Volatility-managed portfolios produce substantial risk-adjusted excess returns (alpha) and significantly increase Sharpe ratios relative to buy-and-hold strategies. Research shows that volatility timing adds value across equity market factors, value, momentum, profitability, and currency carry trades, because changes in volatility are not offset by proportional changes in expected returns.",
+      "Expanding on these results across multiple asset classes, research showed that volatility targeting reduces the severity of extreme left-tail events. Severe market crashes typically happen during periods of elevated volatility; because volatility-managed portfolios hold smaller notional exposures during high-variance periods, tail risk is substantially lower across equity and credit portfolios.",
+      "Predictive dynamics between option implied volatility and realized variance also play a crucial role. Research established that the variance risk premium—the difference between model-free implied volatility and realized variation—explains a significant portion of future stock market return variation. In fixed income markets, research showed that shorting Treasury variance swaps delivers large returns, confirming that the term structure of implied Treasury variances slopes downward across maturities."
+     ]
+    },
+    {
+     "h": "Mathematical Framework and Scaling Formulas",
+     "t": [
+      "To implement volatility scaling, a trader establishes a target annualized portfolio volatility and measures current asset volatility using short-term realized standard deviation or option implied indexes like the VIX. The exposure target weight is defined mathematically as:",
+      "Target Weight = Target Volatility / Current Market Volatility",
+      "Cash buffers created during partial allocations earn risk-free income, which becomes a significant performance driver when benchmark Treasury yields remain high."
+     ]
+    },
+    {
+     "h": "Worked Example: Rescaling Equity Position Sizing",
+     "t": [
+      "The trader wishes to calculate the scaled equity allocation following the recent decline in market volatility.",
+      "The CBOE Volatility Index (VIX) currently reads 15.68. Dividing the target annual volatility of 12% by the VIX reading of 15.68 yields a calculated position weight of 0.7653.",
+      "Multiplying the calculated weight of 0.7653 by total portfolio capital of 100000 USD establishes an equity allocation of 76530.61 USD.",
+      "Subtracting the equity allocation of 76530.61 USD from total capital of 100000 USD leaves an unallocated cash balance of 23469.39 USD.",
+      "Allocating this cash balance of 23469.39 USD into short-term Treasury instruments at the current 2-year yield of 4.863% generates 1141.32 USD in annualized risk-free interest income."
+     ]
+    },
+    {
+     "h": "Holiday Liquidity Traps and Yield Cost Mismatches",
+     "t": [
+      "The Santa Claus rally starts on December 24.",
+      "High benchmark interest rates impose severe costs on leverage. With the 10-year Treasury yield pinned at 5.028% and short-term rates near 4.863%, leverage borrowing costs are high. Expanding exposure through leveraged derivatives or margin financing requires asset appreciation to exceed these elevated hurdle rates.",
+      "Investors in the record $64 billion derivative-income ETF segment face a reality check."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate current market volatility using VIX or short-term realized standard deviation.",
+    "Determine target allocation weight by dividing target volatility by current volatility metric.",
+    "Apply strict leverage caps to prevent over-allocation during extreme low-volatility regimes.",
+    "Short-term Treasury instruments yield near 4.863%.",
+    "Monitor macro event risk calendars around Federal Reserve announcement dates."
+   ],
+   "mistakes": [
+    "Increasing leverage purely based on low VIX without accounting for holiday execution slippage.",
+    "Ignoring leverage borrowing costs when benchmark Treasury yields remain pinned above 5.028%.",
+    "Assuming option-income strategies retain high distributions when VIX compresses to 15.68."
+   ],
+   "terms": [
+    [
+     "Volatility Index (VIX)",
+     "Volatility Index (VIX)"
+    ],
+    [
+     "Variance Risk Premium",
+     "The difference between option-implied variance and expected realized variance over a specific horizon."
+    ],
+    [
+     "Capital Asset Pricing Model",
+     "A financial model calculating expected asset returns based on systematic risk relative to the market and risk-free rate."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "پرتفوهای مدیریت‌شده با نوسان: تنظیم مجدد ریسک با کاهش نوسانات بازار",
+   "dek": "بیاموزید چگونه هدف‌گذاری سیستماتیک نوسان با کاهش عدم قطعیت بازار، ضریب اهرم پرتفو را تنظیم می‌کند و هم‌زمان با رژیم‌های نرخ بهره بالا و مدیریت ریسک دم (Tail Risk) مواجه می‌شود.",
+   "sections": [
+    {
+     "h": "افت نوسانات پایان سال در کنار بازدهی‌های بالا",
+     "t": [
+      "شاخص‌های سهام در اواخر دسامبر 2026 رشد کردند؛ به طوری که S&P 500 به 7378.44 واحد رسید و Nasdaq 100 تا 27865.04 واحد بالا رفت. هم‌زمان با این عملکرد بازار سهام، شاخص نوسان CBOE (VIX) طی هفته گذشته افت شدید 34.03 درصدی را تجربه کرد و به 15.68 کاهش یافت. این انقباض در نوسان ضمنی (Implied Volatility)، محیطی را ایجاد می‌کند که در آن استراتژی‌های سیستماتیک مبتنی بر هدف‌گذاری نوسان به طور خودکار میزان مواجهه با ریسک را افزایش می‌دهند.",
+      "بازارهای درآمد ثابت رژیم کلان اقتصادی متفاوتی را نشان می‌دهند. بازدهی اوراق ۱۰ ساله خزانه داری آمریکا در 5.028% باقی مانده است که منعکس‌کننده فشارهای تورمی مداوم است. تورم هزینه‌های مصرف شخصی (PCE) در ماه نوامبر به صورت سالانه 3.8% ثبت شد که بالاتر از برآورد اجماعی Dow Jones یعنی 3.7% بود. تورم Core PCE نیز با جهش سالانه 3.4% به بالاترین سطح خود از نوامبر 2023 رسید.",
+      "انتظارات بازار از سیاست‌های بانک مرکزی نشان‌دهنده تداوم ریسک‌های تورمی است. داده‌های معاملات آتی در Kalshi نشان‌دهنده احتمال 85.4 درصدی افزایش 25 نقطه پایه‌ای نرخ بهره در جلسه 27 ژانویه 2027، در کنار احتمال 12.2 درصدی عدم تغییر نرخ است. علاوه بر این، تحقیقات Goldman Sachs نشان می‌دهد که با حذف روزهای تصمیم‌گیری فدرال رزرو، شاخص S&P 500 به میزان 55% پایین‌تر می‌بود؛ امری که نشان می‌دهد عملکرد بازار سهام تا چه حد حول اعلامیه‌های پولی تمرکز یافته است.",
+      "علاوه بر این، رکورد 64 میلیارد دلار سرمایه طی امسال وارد صندوق‌های قابل معامله (ETF) درآمد مبتنی بر مشتقات شده است."
+     ]
+    },
+    {
+     "h": "مکانیسم موقعیت‌گیری مبتنی بر هدف‌گذاری نوسان",
+     "t": [
+      "هدف‌گذاری نوسان (Volatility Targeting) یک چارچوب سیستماتیک مدیریت ریسک است که تخصیص دارایی‌های پرتفو را به صورت معکوس با نوسانات بازار تنظیم می‌کند. یک استراتژی مدیریت‌شده با نوسان، به جای حفظ یک تعهد دلاری ثابت یا وزن اسمی ثابت در سهام، حجم موقعیت‌ها را در رژیم‌های نوسان پایین افزایش داده و هنگام گسترش نوسانات، میزان مواجهه را کاهش می‌دهد.",
+      "چارچوب‌های سنتی پرتفو مانند مدل قیمت‌گذاری دارایی‌های سرمایه‌ای (CAPM)، قیمت‌گذاری دارایی را از طریق حساسیت به ریسک سیستماتیک بازار که با بتا (Beta) نشان داده می‌شود، نسبت به بازده مورد انتظار بازار و نرخ نظری بدون ریسک تعریف می‌کنند.",
+      "هنگامی که نوسان ضمنی بازار سقوط می‌کند، یک تخصیص ایستا در سهام، واریانس کمتری را تجربه می‌کند. برای حفظ یک واریانس سالانه هدف‌گذاری‌شده و ثابت در پرتفو، مدل‌های سیستماتیک به طور خودکار میزان مواجهه با سهام را افزایش می‌دهند. اما هنگام بروز هراس در بازار، این چارچوب به سرعت مواجهه اسمی را کاهش داده و ریسک دم ناشی از افت قیمت‌ها را تعدیل می‌کند."
+     ]
+    },
+    {
+     "h": "شواهد آکادمیک در مورد مقیاس‌پذیری ریسک و تولید آلفا",
+     "t": [
+      "مزایای ساختاری استراتژی‌های مدیریت‌شده با نوسان در تحقیقات آکادمیک ثبت شده است. پرتفوهای مدیریت‌شده با نوسان، بازده‌های اضافی تعدیل‌شده با ریسک (آلفا) قابل توجهی ایجاد کرده و نسبت شارپ (Sharpe Ratio) را در مقایسه با استراتژی‌های خرید و نگهداری (Buy-and-Hold) به طور چشمگیری افزایش می‌دهند. تحقیقات نشان می‌دهد که زمان‌بندی نوسان (Volatility Timing) در فاکتورهای مختلف بازار سهام، ارزش (Value)، مومنتوم (Momentum)، سودآوری و معاملات کری ترید ارز ارزش افزوده ایجاد می‌کند، زیرا تغییرات نوسان با تغییرات متناسب در بازده‌های مورد انتظار جبران نمی‌شوند.",
+      "با بسط این نتایج در میان کلاس‌های دارایی متعدد، تحقیقات نشان داد که هدف‌گذاری نوسان از شدت رویدادهای شدید دم چپ (Left-tail) می‌کاهد. سقوط‌های شدید بازار معمولاً در دوره‌های نوسان بالا رخ می‌دهند؛ از آنجا که پرتفوهای مدیریت‌شده با نوسان در دوره‌های واریانس بالا مواجهه اسمی کمتری دارند، ریسک دم در پرتفوهای سهام و اعتبار به طور قابل توجهی پایین‌تر است.",
+      "دینامیک‌های پیش‌بینانه بین نوسان ضمنی اختیار معامله و واریانس تحقق‌یافته نیز نقش حیاتی ایفا می‌کنند. تحقیقات ثابت کرده است که پاداش ریسک واریانس (Variance Risk Premium) — تفاوت بین نوسان ضمنی بدون مدل و واریانس تحقق‌یافته — بخش عمده‌ای از تغییرات بازده آتی بازار سهام را توضیح می‌دهد. در بازارهای درآمد ثابت، تحقیقات نشان داد که فروش استقراضی (Shorting) سواپ‌های واریانس اوراق خزانه داری بازده‌های بزرگی به همراه دارد، که تایید می‌کند ساختار زمانی نوسانات ضمنی اوراق خزانه داری در سررسیدهای مختلف شیب نزولی دارد."
+     ]
+    },
+    {
+     "h": "چارچوب ریاضی و فرمول‌های مقیاس‌گذاری",
+     "t": [
+      "برای اجرای مقیاس‌گذاری نوسان، معامله‌گر یک نوسان سالانه هدف برای پرتفو تعیین می‌کند و نوسان فعلی دارایی را با استفاده از انحراف معیار تحقق‌یافته کوتاه‌مدت یا شاخص‌های نوسان ضمنی مانند VIX اندازه‌گیری می‌نماید. وزن هدف برای میزان مواجهه به صورت ریاضی به این صورت تعریف می‌شود:",
+      "وزن هدف = نوسان هدف / نوسان فعلی بازار",
+      "سپرده‌های نقدی ایجادشده در طول تخصیص‌های جزئی، درآمد بدون ریسک کسب می‌کنند که در صورت بالا ماندن بازده اوراق قرضه خزانه داری پایه، به یک محرک عملکردی مهم تبدیل می‌شود."
+     ]
+    },
+    {
+     "h": "مثال کاربردی: تنظیم مجدد حجم موقعیت سهام",
+     "t": [
+      "معامله‌گر قصد دارد تخصیص تعدیل‌شده سهام را پس از کاهش اخیر نوسانات بازار محاسبه کند.",
+      "شاخص نوسان CBOE (VIX) در حال حاضر 15.68 را نشان می‌دهد. تقسیم نوسان سالانه هدف 12% بر عدد 15.68 شاخص VIX، وزن موقعیت محاسبه‌شده 0.7653 را به دست می‌دهد.",
+      "ضرب وزن محاسبه‌شده 0.7653 در کل سرمایه پرتفو به میزان 100000 USD، تخصیص سهام را روی 76530.61 USD تعیین می‌کند.",
+      "کسر تخصیص سهام به میزان 76530.61 USD از کل سرمایه 100000 USD، مانده نقدی تخصیص‌نیافته 23469.39 USD را باقی می‌گذارد.",
+      "تخصیص این مانده نقدی 23469.39 USD به اوراق کوتاه‌مدت خزانه داری با بازده فعلی 2 ساله 4.863%، مقدار 1141.32 USD درآمد سالانه از محل سود بدون ریسک ایجاد می‌کند."
+     ]
+    },
+    {
+     "h": "تله‌های نقدشوندگی تعطیلات و عدم تطابق هزینه بازدهی",
+     "t": [
+      "رالی بابانوئل (Santa Claus rally) از 24 دسامبر آغاز می‌شود.",
+      "نرخ‌های بهره پایه بالا هزینه‌های سنگینی را بر اهرم (Leverage) تحمیل می‌کنند. با ماندن بازده اوراق ۱۰ ساله خزانه داری در 5.028% و نرخ‌های کوتاه‌مدت نزدیک به 4.863%، هزینه‌های وام‌گیری اهرمی بالا است. افزایش مواجهه از طریق مشتقات اهرمی یا اعتبارات کارگزاری (Margin) مستلزم آن است که رشد دارایی از این نرخ‌های آستانه‌ای بالا پیشی بگیرد.",
+      "سرمایه‌گذارانی که در بخش رکوردزنی‌شده 64 میلیارد دلاری ETFهای درآمد مشتقات حضور دارند، با یک واقعیت سخت روبه‌رو می‌شوند."
+     ]
+    }
+   ],
+   "checklist": [
+    "محاسبه نوسان فعلی بازار با استفاده از VIX یا انحراف معیار تحقق‌یافته کوتاه‌مدت.",
+    "تعیین وزن تخصیص هدف از طریق تقسیم نوسان هدف بر معیار نوسان فعلی.",
+    "اعمال سقف‌های اهرمی سخت‌گیرانه برای جلوگیری از تخصیص بیش از حد در رژیم‌های نوسان بسیار پایین.",
+    "بازده اوراق کوتاه‌مدت خزانه داری نزدیک به 4.863% است.",
+    "پایش تقویم ریسک رویدادهای کلان حول تاریخ‌های اعلام سیاست‌های فدرال رزرو."
+   ],
+   "mistakes": [
+    "افزایش اهرم صرفاً بر اساس VIX پایین بدون در نظر گرفتن لغزش قیمت (Slippage) در اجرا طی ایام تعطیلات.",
+    "نادیده گرفتن هزینه‌های وام‌گیری اهرمی زمانی که بازده اوراق پایه خزانه داری بالای 5.028% باقی مانده است.",
+    "فرض بر این که استراتژی‌های درآمد حاصل از اختیار معامله هنگام فشرده شدن VIX به 15.68، سودآوری بالای خود را حفظ می‌کنند."
+   ],
+   "terms": [
+    [
+     "Volatility Index (VIX)",
+     "Volatility Index (VIX)"
+    ],
+    [
+     "Variance Risk Premium",
+     "تفاوت بین واریانس ضمنی اختیار معامله و واریانس تحقق‌یافته مورد انتظار در یک افق زمانی مشخص."
+    ],
+    [
+     "Capital Asset Pricing Model",
+     "یک مدل مالی که بازده مورد انتظار دارایی را بر اساس ریسک سیستماتیک نسبت به بازار و نرخ بدون ریسک محاسبه می‌کند."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پۆرتفۆلیۆکانی بەڕێوەبراو بە هەڵبەزودابەز: دووبارە بەرزکردنەوەی ئاستی بەرکەوتن کاتێک هەڵبەزودابەز دادەبەزێت",
+   "dek": "فێربە چۆن ئامانجگرتنی سیستماتیکی هەڵبەزودابەز لەگەڵ کەمبوونەوەی نادڵنیایی بازاڕدا لیڤریجی پۆرتفۆلیۆ ڕێکدەخاتەوە، لە هەمان کاتدا ئاراستەکردنی ڕژێمەکانی ڕێژەی سوودی بەرز و بەڕێوەبردنی مەترسیی کەمئەگەر.",
+   "sections": [
+    {
+     "h": "داڕمانی هەڵبەزودابەزی کۆتایی ساڵ و پێشوازی لە قازانجی بەرز",
+     "t": [
+      "پێوەرەکانی پشک لە کۆتایی کانوونی یەکەمی 2026 بەرەو پێشەوە چوون، بە شێوەیەک S&P 500 گەیشتە 7378.44 خاڵ و Nasdaq 100 گەیشتە 27865.04 خاڵ. هاوکات لەگەڵ ئەم ئەنجامەی پشکەکان، پێوەری هەڵبەزودابەزی CBOE (VIX) دابەزینێکی توندی %34.03 لە هەفتەی ڕابردوودا بەخۆیەوە بینی و بۆ 15.68 دابەزی. ئەم داڕمانە لە هەڵبەزودابەزی شاراوەدا ژینگەیەک دروست دەکات کە تێیدا ستراتیژییە سیستماتیکییەکانی ئامانجگرتنی هەڵبەزودابەز بە شێوەیەکی ئۆتۆماتیکی ئاستی بەرکەوتن بەرز دەکەنەوە.",
+      "بازاڕەکانی داهاتی جێگیر ڕژێمێکی ئابووری ماکرۆ ئاڵۆزتر نیشان دەدەن. قازانجی سندۆقی 10 ساڵەی گەنجینەی ئەمریکا لە %5.028 مایەوە، کە ڕەنگدانەوەی گوشارە بەردەوامەکانی هەڵاوسانە. هەڵاوسانی خەرجییەکانی بەکاربردنی کەسیی (PCE) کانوونی دووەم لە %3.8 لەسەر بنەمای ساڵانە تۆمارکرا، کە بەرزتر بوو لە خەمڵاندنی تێکڕای Dow Jones کە %3.7 بوو. هەڵاوسانی سەرەکی PCE بە ڕێژەی %3.4 لەسەر بنەمای ساڵانە بەرزبووەوە، کە بەرزترین ئاستییەتی لە دوای کانوونی دووەمی 2023ەوە.",
+      "چاوەڕوانییەکانی بازاڕ بۆ سیاسەتی بانکی ناوەندی ڕەنگدانەوەی مەترسییە بەردەوامەکانی هەڵاوسانن. داتاکانی داهاتووی Kalshi ئاماژە بە ئەگەری %85.4 دەکەن بۆ بەرزکردنەوەی ڕێژەی سوود بە بڕی 25 خاڵی بنەڕەتی لە کۆبوونەوەی 27ی کانوونی دووەمی 2027، لەگەڵ ئەگەری %12.2 بۆ نەگۆڕینی ڕێژەکە. سەرباری ئەمەش، توێژینەوەیەکی Goldman Sachs ئاماژە بەوە دەکات کە بەبێ ڕەچاوکردنی ڕۆژانی بڕیاری بەنکی فیدراڵی، S&P 500 بە ڕێژەی %55 نزمتر دەبوو، کە ئەمەش نیشانی دەدات چۆن ئەنجامی پشکەکان لە دەوری ڕاگەیەندراوە نەقدییەکاندا چڕ دەبنەوە.",
+      "جگە لەوەش، ڕەوتێکی ڕیکۆردیی 64 ملیار دۆلاری ڕووی لە سندوقەکانی ئاڵۆگۆڕگەیی داهاتی-داڕێژراو (ETF) کردووە لەم ساڵەدا."
+     ]
+    },
+    {
+     "h": "میوانزمی شوێنپێگرتنی ئامانجگراوی هەڵبەزودابەز",
+     "t": [
+      "ئامانجگرتنی هەڵبەزودابەز چوارچێوەیەکی سیستماتیکی بەڕێوەبردنی مەترسییە کە دابەشکردنی سەرمایەی پۆرتفۆلیۆ بە پێچەوانەی هەڵبەزودابەزی بازاڕ ڕێکدەخات. لەبری پاراستنی پابەندبوونێکی جێگیری دۆلاری یان کێشێکی ڕووکاری جێگیر لە پشکەکاندا، ستراتیژیی بەڕێوەبراو بە هەڵبەزودابەز قەبارەی شوێنپێیەکان بەرەو بەرزبوونەوە دەبات لە کاتی ڕژێمەکانی هەڵبەزودابەزی نزمدا و بەرکەوتن کەم دەکاتەوە کاتێک هەڵبەزودابەز فراوان دەبێت.",
+      "چوارچێوە دێرینەکانی پۆرتفۆلیۆ وەک مودێلی بەهادانی دارایی سەرمایەیی (CAPM) نرخاندنی دارایی لە ڕێگەی هەستیاری بۆ مەترسیی بازاڕ فۆرمولە دەکەن، کە بە بێتا دەنوێنرێت، بە بەراورد بە گەڕانەوەی چاوەڕوانکراوی بازاڕ و ڕێژەی بێ‌مەترسیی تیۆری.",
+      "کاتێک هەڵبەزودابەزی شاراوەی بازاڕ دادەبەزێت، دابەشکردنی جێگیری پشکەکان تووشی گۆڕانی کەمکراوە دەبێت. بۆ پاراستنی گۆڕانی ئامانجکراوی ساڵانەی نەگۆڕ لە پۆرتفۆلیۆدا، مودێلە سیستماتیکییەکان بە ئۆتۆماتیکی بەرکەوتنی پشکەکان بەرز دەکەنەوە. کاتێک تۆقینی بازاڕ ڕوودەدات، چوارچێوەکە بە خێرایی بەرکەوتنی داواکراو کەم دەکاتەوە، کە مەترسیی زیانی توند کەم دەکاتەوە."
+     ]
+    },
+    {
+     "h": "بەڵگەی ئاکادیمی لەسەر پێوەرکردنی مەترسی و دروستکردنی ئاڵفا",
+     "t": [
+      "قازانجە پێکهاتەیییەکانی ستراتیژییە بەڕێوەبراوەکان بە هەڵبەزودابەز لە توێژینەوە ئاکادیمییەکاندا بەڵگەدار کراون. پۆرتفۆلیۆکانی بەڕێوەبراو بە هەڵبەزودابەز گەڕانەوەی زۆری دەستکاریکراوی مەترسی (ئاڵفا) دروست دەکەن و بە شێوەیەکی بەرچاو ڕێژەی شارف بە بەراورد بە ستراتیژییەکانی کڕین و هێشتنەوە بەرز دەکەنەوە. توێژینەوەکان نیشان دەدەن کە کاتبەندیی هەڵبەزودابەز بەهای زیادە بۆ فاکتەرەکانی بازاڕی پشک، بەها، مۆمێنتۆم، قازانج بەخشین، و مامەڵەکانی کارری دراو زیاد دەکات، چونکە گۆڕانکاری لە هەڵبەزودابەزدا بە گۆڕانکاریی هاوڕێژە لە گەڕانەوە چاوەڕوانکراوەکاندا قەرەبوو ناکرێتەوە.",
+      "لە درێژەی ئەم ئەنجامانەدا لەسەر پۆلێنە جیاوازەکانی دارایی، توێژینەوەکان نیشانیاندا کە ئامانجگرتنی هەڵبەزودابەز توندیی ڕووداوە ئەوپەڕییەکانی زیان کەم دەکاتەوە. داڕمانی توندی بازاڕ بەزۆری لە کاتی سەردەمەکانی هەڵبەزودابەزی بەرزدا ڕوودەدات؛ چونکە پۆرتفۆلیۆکانی بەڕێوەبراو بە هەڵبەزودابەز بەرکەوتنی کەمتری داواکراو دەپارێزن لە سەردەمەکانی گۆڕانی بەرزدا، مەترسیی کەمئەگەر بە شێوەیەکی بەرچاو لە پۆرتفۆلیۆکانی پشک و قەرزدا نزمترە.",
+      "دیانامیکی پێشبینیکاری نێوان هەڵبەزودابەزی شاراوەی ئۆپشن و گۆڕانی بەدیهاتوو هەروەها ڕۆڵێکی گرنگ دەگێڕێت. توێژینەوەکان سەللماندیان کە پریمیۆمی مەترسیی گۆڕان—جیاوازی نێوان هەڵبەزودابەزی شاراوەی بێ‌مودێل و گۆڕانی بەدیهاتوو—بەشێکی بەرچاو لە گۆڕانی گەڕانەوەی داهاتووی بازاڕی پشک ڕوون دەکاتەوە. لە بازاڕەکانی داهاتی جێگێردا، توێژینەوەکان نیشانیاندا کە شۆرتکردنی سوپەکانی گۆڕانی گەنجینە گەڕانەوەی گەورە بەدەست دەهێنێت، کە ئەمەش پشتڕاستی دەکاتەوە کە پێکهاتەی ماوەیی گۆڕانی شاراوەی گەنجینە بەرەو خوارەوە لێژ دەبێتەوە لە سەرتاسەری کاتەکانی پێگەیشتندا."
+     ]
+    },
+    {
+     "h": "چوارچێوەی ماتماتیکی و فۆرمولەکانی پێوەرکردن",
+     "t": [
+      "بۆ جێبەجێکردنی پێوەرکردنی هەڵبەزودابەز، مامەڵەکار هەڵبەزودابەزێکی ساڵانەی ئامانجکراو بۆ پۆرتفۆلیۆ دیاری دەکات و هەڵبەزودابەزی بەردەست بەکار دەهێنێت بە بەکارهێنانی لاڕێبوونی ستانداری بەدیهاتووی کورتخایەن یان پێوەرەکانی هەڵبەزودابەزی شاراوەی ئۆپشن وەک VIX. کێشی ئامانجکراوی بەرکەوتن بەم شێوەیە ماتماتیکییە دەستنیشان دەکرێت:",
+      "کێشی ئامانجکراو = هەڵبەزودابەزی ئامانجکراو / هەڵبەزودابەزی ئێستای بازاڕ",
+      "یەدەگی نەقدینەی دروستکراو لە کاتی دابەشکارییە بەشەکییەکاندا سوودی بێ‌مەترسی بەدەست دەهێنێت، کە دەبێتە بزوێنەرێکی گرنگی ئەنجامەکان کاتێک قازانجی بەڵگەییی گەنجینە بە بەرزی دەمێنێتەوە."
+     ]
+    },
+    {
+     "h": "نموونەی کارپێکراو: دووبارە دیاریکردنی قەبارەی شوێنپێ لە پشکدا",
+     "t": [
+      "مامەڵەکار دەیەوێت دابەشکردنی پێوەرکراوی پشک بژمێرێت دوای دابەزینی دوایی لە هەڵبەزودابەزی بازاڕدا.",
+      "پێوەری هەڵبەزودابەزی CBOE (VIX) ئێستا لە 15.68دا دەخوێنرێتەوە. دابەشکردنی هەڵبەزودابەزی ساڵانەی ئامانجکراوی %12 بەسەر خوێندنەوەی VIX لە 15.68 کێشی ئەژمارکراوی شوێنپێی 0.7653 بەدەست دەهێنێت.",
+      "کۆپێکردنی کێشی ئەژمارکراوی 0.7653 لەگەڵ تەواوی سەرمایەی پۆرتفۆلیۆ لە 100000 USD دابەشکردنی پشکی 76530.61 USD دەستنیشان دەکات.",
+      "پاش لێدەرکردنی دابەشکردنی پشکی 76530.61 USD لە تەواوی سەرمایەی 100000 USD، باڵانسی نەقدینەی دابەشنەکراوی 23469.39 USD دەمێنێتەوە.",
+      "دابەشکردنی ئەم باڵانسە نەقدینەیە لە 23469.39 USD بۆ ئامرازەکانی کورتخایەنی گەنجینە لە قازانجی 2 ساڵەی ئێستادا لە %4.863 بڕی 1141.32 USD دروست دەکات وەک داهاتی سوودی بێ‌مەترسیی ساڵانە."
+     ]
+    },
+    {
+     "h": "تەڵەکانی نەقدینەی پشووەکان و ناڕێکی تێچووی قازانج",
+     "t": [
+      "بەرزبوونەوەی کاتی بابانوئێل لە 24ی کانوونی یەکەم دەست پێدەکات.",
+      "ڕێژەکانی سوودی بەرز تێچووی توند دەخەنە سەر لیڤریج. لەگەڵ مانەوەی قازانجی 10 ساڵەی گەنجینە لە %5.028 و ڕێژە کورتخایەنەکان لە نزیک %4.863، تێچووی قەرزکردنی لیڤریج بەرزە. فراوانکردنی بەرکەوتن لە ڕێگەی داڕێژراوە لیڤریجکراوەکان یان دارایی مارجین پێویستی بە بەرزبوونەوەی بەهای دارایی هەیە تا لەم ڕێژە سەختانە تێپەڕێت.",
+      "وەبەرهێنەران لە بەشی ڕیکۆردیی 64 ملیار دۆلاری ETFی داهاتی-داڕێژراودا ڕووبەڕووی پشکنینی ڕاستی دەبنەوە."
+     ]
+    }
+   ],
+   "checklist": [
+    "ئەژمارکردنی هەڵبەزودابەزی ئێستای بازاڕ بە بەکارهێنانی VIX یان لاڕێبوونی ستانداری بەدیهاتووی کورتخایەن.",
+    "دیاریکردنی کێشی دابەشکردنی ئامانجکراو بە دابەشکردنی هەڵبەزودابەزی ئامانجکراو بەسەر پێوەری هەڵبەزودابەزی ئێستادا.",
+    "پەیڕەوکردنی سەقفێکی توندی لیڤریج بۆ ڕێگریکردن لە دابەشکردنی زیادە لە کاتی ڕژێمەکانی هەڵبەزودابەزی زۆر نزمدا.",
+    "ئامرازەکانی کورتخایەنی گەنجینە قازانجیان لە نزیک %4.863یە.",
+    "چودێریکردنی ڕۆژژمێری مەترسیی ڕووداوە ئابوورییە ماکرۆیەکان لە دەوری بەروارەکانی ڕاگەیەندراوی بەنکی فیدراڵیدا."
+   ],
+   "mistakes": [
+    "بەرزکردنەوەی لیڤریج تەنها لەسەر بنەمای VIXی نزم بەبێ ڕەچاوکردنی خلیسقانی جێبەجێکردن لە کاتی پشووەکاندا.",
+    "پشتگوێخستنی تێچووی قەرزکردنی لیڤریج کاتێک قازانجی بەڵگەییی گەنجینە لە سەرووی %5.028 دەمێنێتەوە.",
+    "پێشبینیکردنی ئەوەی ستراتیژییەکان داهاتی ئۆپشن دابەشکاریی بەرز دەپارێزن کاتێک VIX داپۆشراو دەبێت بۆ 15.68."
+   ],
+   "terms": [
+    [
+     "Volatility Index (VIX)",
+     "Volatility Index (VIX)"
+    ],
+    [
+     "Variance Risk Premium",
+     "جیاوازی نێوان گۆڕانی شاراوەی ئۆپشن و گۆڕانی بەدیهاتووی چاوەڕوانکراو لە سەرتاسەری ئاسۆیەکی دیاریکراودا."
+    ],
+    [
+     "Capital Asset Pricing Model",
+     "مودێلێکی داراییە کە گەڕانەوەی چاوەڕوانکراوی دارایی ئەژمار دەکات لەسەر بنەمای مەترسیی سیستماتیکی بە بەراورد بە بازاڕ و ڕێژەی بێ‌مەترسی."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "data",
+   "title": "S&P 500 — S&P 500 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-23",
+   "excerpt": "S&P 500 (pts), source S&P 500 · Yahoo Finance: daily close 7378.44 on 2026-12-23; change over 1 day: 0.82%; change over 1 week: 5.8%; change over 1 month: 1.95%; change over 1 year: 7.27%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-24T17:44:28+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "data",
+   "title": "Nasdaq 100 — Nasdaq 100 · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ENDX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-23",
+   "excerpt": "Nasdaq 100 (pts), source Nasdaq 100 · Yahoo Finance: daily close 27865.04 on 2026-12-23; change over 1 day: 1.22%; change over 1 week: 6.14%; change over 1 month: 4.18%; change over 1 year: 9.44%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-24T17:44:28+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "data",
+   "title": "Volatility index (VIX) — Volatility index (VIX) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5EVIX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-23",
+   "excerpt": "Volatility index (VIX) (pts), source Volatility index (VIX) · Yahoo Finance: daily close 15.68 on 2026-12-23; change over 1 day: -9.63%; change over 1 week: -34.03%; change over 1 month: -40.52%; change over 1 year: 15.29%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-24T17:44:28+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-23",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 5.028 on 2026-12-23; change over 1 day: 0.34%; change over 1 week: 2.72%; change over 1 month: 2.24%; change over 1 year: 20.6%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-24T17:44:28+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "news",
+   "title": "Treasury yields are little changed ahead of PCE inflation data",
+   "url": "https://www.cnbc.com/2026/12/23/treasury-yields-bonds-fed.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-23",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-23T10:06: Treasury yields are little changed ahead of PCE inflation data. The article's own text: Investors assessed the Federal Reserve's preferred inflation gauge that came in hotter than expected. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Treasury yields ticked higher Wednesday after the Federal Reserve's preferred inflation gauge came in hotter than expected, adding to the view that the central bank's next move is higher. The yield on the 10-year Treasury note — the benchmark for mortgages, auto loans and credit card debt — rose less than 1 basis point to 5.02%. The yield on the 2-year Treasury note, which typically reflects short-term Federal Reserve interest rate expectations, inched higher by 2 basis points to 4.863%. The longer-dated 30-year Treasury bond yield was up less than 1 basis point at 5.415%. One basis point is equal to 0.01%, and yields and prices move in opposite directions. November's personal consumption expenditures price index showed a 3.8% rise on a year over year basis, hotter than the Dow Jones consensus estimate of a 3.7% gain. Core inflation accelerated to a three-year high, the inflation measure showed. The measure, which strips out volatile food and energy prices, jumped 3.4% on a year over year basis, the biggest such increase since November 2023.…",
+   "checked": {
+    "at": "2026-12-24T17:44:49+00:00",
+    "status": 200
+   },
+   "n": 5
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-24",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 85.4, \"hold\": 12.2, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 60.0, \"hold\": 34.6, \"cut 25bp\": 3.4}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-24T17:44:48+00:00",
+    "status": 429
+   },
+   "n": 6
+  },
+  {
+   "kind": "news",
+   "title": "Excluding Fed decision days, the S&P 500 would be 55% lower — and that’s just one of Goldman Sachs’s wildest market stats",
+   "url": "https://www.marketwatch.com/story/the-s-p-500-would-be-trading-at-3-290-if-you-take-out-all-fed-decision-days-e3fc11cc?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-23",
+   "excerpt": "Headline published by MarketWatch on 2026-12-23T11:16: Excluding Fed decision days, the S&P 500 would be 55% lower — and that’s just one of Goldman Sachs’s wildest market stats",
+   "checked": {
+    "at": "2026-12-24T17:44:49+00:00",
+    "status": 401
+   },
+   "n": 7
+  },
+  {
+   "kind": "news",
+   "title": "A record $64 billion flowed into derivative-income ETFs this year. Now investors are getting a reality check.",
+   "url": "https://www.marketwatch.com/story/a-record-64-billion-flowed-into-derivative-income-etfs-this-year-now-investors-are-getting-a-reality-check-8923e604?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-24",
+   "excerpt": "Headline published by MarketWatch on 2026-12-24T12:00: A record $64 billion flowed into derivative-income ETFs this year. Now investors are getting a reality check.",
+   "checked": {
+    "at": "2026-12-24T17:44:48+00:00",
+    "status": 401
+   },
+   "n": 8
+  },
+  {
+   "kind": "ref",
+   "title": "Capital asset pricing model",
+   "publisher": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Capital_asset_pricing_model",
+   "date": "2026-11-26",
+   "excerpt": "In finance, the capital asset pricing model (CAPM) is a model used to determine a theoretically appropriate required rate of return of an asset, to make decisions about adding assets to a well-diversified portfolio. The model takes into account the asset's sensitivity to non-diversifiable risk, often represented by the quantity beta (β) in the financial industry, as well as the expected return of the market and the expected return of a theoretical risk-free asset.",
+   "checked": {
+    "at": "2026-12-24T17:44:49+00:00",
+    "status": 200
+   },
+   "n": 9
+  },
+  {
+   "kind": "paper",
+   "title": "Volatility‐Managed Portfolios",
+   "url": "https://doi.org/10.1111/jofi.12513",
+   "publisher": "The Journal of Finance",
+   "authors": [
+    "Alan Moreira",
+    "Tyler Muir"
+   ],
+   "date": "2017",
+   "cited_by": 778,
+   "excerpt": "Managed portfolios that take less risk when volatility is high produce large alphas, increase Sharpe ratios, and produce large utility gains for mean‐variance investors. We document this for the market, value, momentum, profitability, return on equity, investment, and betting‐against‐beta factors, as well as the currency carry trade. Volatility timing increases Sharpe ratios because changes in volatility are not offset by proportional changes in expected returns. Our strategy is contrary to conventional wisdom because it takes relatively less risk in recessions. This rules out typical risk‐based explanations and is a challenge to structural models of time‐varying expected returns.",
+   "checked": {
+    "at": "2026-12-24T17:44:49+00:00",
+    "status": 302
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "The Impact of Volatility Targeting",
+   "url": "https://doi.org/10.3905/jpm.2018.45.1.014",
+   "publisher": "The Journal of Portfolio Management",
+   "authors": [
+    "Campbell R. Harvey",
+    "Edward Hoyle",
+    "Russell Korgaonkar"
+   ],
+   "date": "2018",
+   "cited_by": 147,
+   "excerpt": "Recent studies show that volatility-managed equity portfolios realize higher Sharpe ratios than portfolios with a constant notional exposure. The authors show that this result only holds for risk assets, such as equity and credit, and they link this finding to the so-called leverage effect for those assets. In contrast, for bonds, currencies, and commodities, the impact of volatility targeting on the Sharpe ratio is negligible. However, the impact of volatility targeting goes beyond the Sharpe ratio: It reduces the likelihood of extreme returns across all asset classes. Particularly relevant for investors, left-tail events tend to be less severe because they typically occur at times of elevated volatility, when a target-volatility portfolio has a relatively small notional exposure. We also consider the popular 60–40 equity–bond balanced portfolio and an equity–bond–credit–commodity risk parity portfolio. Volatility scaling at both the asset and portfolio level improves Sharpe ratios and reduces the likelihood of tail events. TOPICS:Portfolio construction, tail risks, volatility measures",
+   "checked": {
+    "at": "2026-12-24T17:44:49+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Expected Stock Returns and Variance Risk Premia",
+   "url": "https://doi.org/10.1093/rfs/hhp008",
+   "publisher": "Review of Financial Studies",
+   "authors": [
+    "Tim Bollerslev",
+    "George E. Tauchen",
+    "Hao Zhou"
+   ],
+   "date": "2009",
+   "cited_by": 1924,
+   "excerpt": "Motivated by the implications from a stylized self-contained general equilibrium model incorporating the effects of time-varying economic uncertainty, we show that the difference between implied and realized variation, or the variance risk premium, is able to explain a nontrivial fraction of the time-series variation in post-1990 aggregate stock market returns, with high (low) premia predicting high (low) future returns. Our empirical results depend crucially on the use of “model-free,” as opposed to Black–Scholes, options implied volatilities, along with accurate realized variation measures constructed from high-frequency intraday as opposed to daily data. The magnitude of the predictability is particularly strong at the intermediate quarterly return horizon, where it dominates that afforded by other popular predictor variables, such as the P/E ratio, the default spread, and the consumption–wealth ratio.",
+   "checked": {
+    "at": "2026-12-24T17:44:49+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "Bond Variance Risk Premiums",
+   "url": "https://doi.org/10.1093/rof/rfw072",
+   "publisher": "European Finance Review",
+   "authors": [
+    "Hoyong Choi",
+    "Philippe Mueller",
+    "Andrea Vedolin"
+   ],
+   "date": "2017",
+   "cited_by": 145,
+   "excerpt": "This paper studies variance risk premiums in the Treasury market. We first develop a theory to price variance swaps and show that the realized variance can be perfectly replicated by a static position in Treasury futures options and a dynamic position in the underlying. Pricing and hedging is robust even in the underlying jumps. Using a large options panel data set on Treasury futures with different tenors, we report the following findings: First, the term structure of implied variances is downward sloping across maturities and increases in tenors. Moreover, the slope of the term structure is strongly linked to economic activity. Second, returns to the Treasury variance swap are negative and economically large. Shorting a variance swap produces an annualized Sharpe ratio of almost two and the associated returns cannot be explained by standard risk factors. Finally, the returns remain highly statistically significant even when accounting for transaction costs and margin requirements.",
+   "checked": {
+    "at": "2026-12-24T17:44:50+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "news",
+   "title": "The Santa Claus rally starts today. Can it snap a historic S&P 500 holiday losing streak?",
+   "url": "https://www.marketwatch.com/story/the-santa-claus-rally-starts-today-can-it-snap-a-historic-s-p-500-holiday-losing-streak-38235367?mod=mw_rss_topstories",
+   "publisher": "MarketWatch",
+   "date": "2026-12-24",
+   "excerpt": "Headline published by MarketWatch on 2026-12-24T12:06: The Santa Claus rally starts today. Can it snap a historic S&P 500 holiday losing streak?",
+   "checked": {
+    "at": "2026-12-24T17:44:48+00:00",
+    "status": 401
+   },
+   "n": 14
+  }
+ ],
+ "words": 860,
+ "read_min": 4,
+ "check": {
+  "supported": 24,
+  "partial": 9,
+  "unsupported": 0,
+  "unchecked": 0,
+  "numbers": 3
+ },
+ "models": {
+  "gemini-3.6-flash": 5,
+  "gemini-3.5-flash": 1
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "VIX",
+    "name": "Volatility index (VIX)",
+    "unit": "pts",
+    "source": "Volatility index (VIX) · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EVIX/",
+    "pts": [
+     [
+      "2026-06-30",
+      16.45
+     ],
+     [
+      "2026-07-01",
+      16.59
+     ],
+     [
+      "2026-07-02",
+      16.15
+     ],
+     [
+      "2026-07-06",
+      15.57
+     ],
+     [
+      "2026-07-07",
+      16.13
+     ],
+     [
+      "2026-07-08",
+      16.9
+     ],
+     [
+      "2026-07-09",
+      15.84
+     ],
+     [
+      "2026-07-10",
+      15.03
+     ],
+     [
+      "2026-07-13",
+      17.16
+     ],
+     [
+      "2026-07-14",
+      16.5
+     ],
+     [
+      "2026-07-15",
+      15.67
+     ],
+     [
+      "2026-07-16",
+      16.73
+     ],
+     [
+      "2026-07-17",
+      18.77
+     ],
+     [
+      "2026-07-20",
+      18.65
+     ],
+     [
+      "2026-07-21",
+      17.05
+     ],
+     [
+      "2026-07-22",
+      16.64
+     ],
+     [
+      "2026-07-23",
+      18.7
+     ],
+     [
+      "2026-07-24",
+      18.58
+     ],
+     [
+      "2026-07-27",
+      18.67
+     ],
+     [
+      "2026-07-28",
+      18.21
+     ],
+     [
+      "2026-07-29",
+      20.66
+     ],
+     [
+      "2026-07-30",
+      17.09
+     ],
+     [
+      "2026-07-31",
+      15.99
+     ],
+     [
+      "2026-08-03",
+      15.86
+     ],
+     [
+      "2026-08-04",
+      16.5
+     ],
+     [
+      "2026-08-05",
+      15.81
+     ],
+     [
+      "2026-08-06",
+      15.15
+     ],
+     [
+      "2026-08-07",
+      14.9
+     ],
+     [
+      "2026-08-10",
+      15.46
+     ],
+     [
+      "2026-08-11",
+      15.28
+     ],
+     [
+      "2026-08-12",
+      14.55
+     ],
+     [
+      "2026-08-13",
+      14.63
+     ],
+     [
+      "2026-08-14",
+      14.25
+     ],
+     [
+      "2026-08-17",
+      15.19
+     ],
+     [
+      "2026-08-18",
+      15.84
+     ],
+     [
+      "2026-08-19",
+      14.89
+     ],
+     [
+      "2026-08-20",
+      16.01
+     ],
+     [
+      "2026-08-21",
+      15.13
+     ],
+     [
+      "2026-08-24",
+      15.85
+     ],
+     [
+      "2026-08-25",
+      15.45
+     ],
+     [
+      "2026-08-26",
+      15.21
+     ],
+     [
+      "2026-08-27",
+      14.51
+     ],
+     [
+      "2026-08-28",
+      14.43
+     ],
+     [
+      "2026-08-31",
+      14.92
+     ],
+     [
+      "2026-09-01",
+      16.34
+     ],
+     [
+      "2026-09-02",
+      15.2
+     ],
+     [
+      "2026-09-03",
+      14.32
+     ],
+     [
+      "2026-09-04",
+      14.53
+     ],
+     [
+      "2026-09-07",
+      15.3
+     ],
+     [
+      "2026-09-08",
+      15.72
+     ],
+     [
+      "2026-09-09",
+      16.46
+     ],
+     [
+      "2026-09-10",
+      17.84
+     ],
+     [
+      "2026-09-11",
+      15.84
+     ],
+     [
+      "2026-09-14",
+      17.1
+     ],
+     [
+      "2026-09-15",
+      17.2
+     ],
+     [
+      "2026-09-16",
+      17.71
+     ],
+     [
+      "2026-09-17",
+      15.44
+     ],
+     [
+      "2026-09-18",
+      14.81
+     ],
+     [
+      "2026-09-21",
+      14.87
+     ],
+     [
+      "2026-09-22",
+      14.21
+     ],
+     [
+      "2026-09-23",
+      15.18
+     ],
+     [
+      "2026-09-24",
+      15.67
+     ],
+     [
+      "2026-09-25",
+      14.87
+     ],
+     [
+      "2026-09-28",
+      16.07
+     ],
+     [
+      "2026-09-29",
+      16.04
+     ],
+     [
+      "2026-09-30",
+      16.34
+     ],
+     [
+      "2026-10-01",
+      16.39
+     ],
+     [
+      "2026-10-02",
+      15.31
+     ],
+     [
+      "2026-10-05",
+      15.52
+     ],
+     [
+      "2026-10-06",
+      15.01
+     ],
+     [
+      "2026-10-07",
+      15.08
+     ],
+     [
+      "2026-10-08",
+      15.41
+     ],
+     [
+      "2026-10-09",
+      14.84
+     ],
+     [
+      "2026-10-12",
+      15.21
+     ],
+     [
+      "2026-10-13",
+      15.27
+     ],
+     [
+      "2026-10-14",
+      16.87
+     ],
+     [
+      "2026-10-15",
+      16.46
+     ],
+     [
+      "2026-10-16",
+      19.99
+     ],
+     [
+      "2026-10-19",
+      18.44
+     ],
+     [
+      "2026-10-20",
+      17.31
+     ],
+     [
+      "2026-10-21",
+      16.68
+     ],
+     [
+      "2026-10-22",
+      19.03
+     ],
+     [
+      "2026-10-23",
+      19.45
+     ],
+     [
+      "2026-10-26",
+      18.39
+     ],
+     [
+      "2026-10-27",
+      17.52
+     ],
+     [
+      "2026-10-28",
+      16.91
+     ],
+     [
+      "2026-10-29",
+      17.2
+     ],
+     [
+      "2026-10-30",
+      19.42
+     ],
+     [
+      "2026-11-02",
+      21.15
+     ],
+     [
+      "2026-11-03",
+      20.83
+     ],
+     [
+      "2026-11-04",
+      16.61
+     ],
+     [
+      "2026-11-05",
+      28.18
+     ],
+     [
+      "2026-11-06",
+      25.64
+     ],
+     [
+      "2026-11-09",
+      19.92
+     ],
+     [
+      "2026-11-10",
+      19.46
+     ],
+     [
+      "2026-11-11",
+      17.49
+     ],
+     [
+      "2026-11-12",
+      18.7
+     ],
+     [
+      "2026-11-13",
+      19.3
+     ],
+     [
+      "2026-11-16",
+      22.91
+     ],
+     [
+      "2026-11-17",
+      25.46
+     ],
+     [
+      "2026-11-18",
+      24.56
+     ],
+     [
+      "2026-11-19",
+      28.44
+     ],
+     [
+      "2026-11-20",
+      35.89
+     ],
+     [
+      "2026-11-23",
+      26.62
+     ],
+     [
+      "2026-11-24",
+      26.36
+     ],
+     [
+      "2026-11-25",
+      28.29
+     ],
+     [
+      "2026-11-26",
+      26.8
+     ],
+     [
+      "2026-11-27",
+      23.81
+     ],
+     [
+      "2026-11-30",
+      21.96
+     ],
+     [
+      "2026-12-01",
+      19.26
+     ],
+     [
+      "2026-12-02",
+      18.38
+     ],
+     [
+      "2026-12-03",
+      18.46
+     ],
+     [
+      "2026-12-04",
+      21.67
+     ],
+     [
+      "2026-12-07",
+      23.26
+     ],
+     [
+      "2026-12-08",
+      21.83
+     ],
+     [
+      "2026-12-09",
+      20.73
+     ],
+     [
+      "2026-12-10",
+      26.23
+     ],
+     [
+      "2026-12-11",
+      23.25
+     ],
+     [
+      "2026-12-14",
+      24.61
+     ],
+     [
+      "2026-12-15",
+      25.4
+     ],
+     [
+      "2026-12-16",
+      23.77
+     ],
+     [
+      "2026-12-17",
+      20.38
+     ],
+     [
+      "2026-12-18",
+      17.39
+     ],
+     [
+      "2026-12-21",
+      17.0
+     ],
+     [
+      "2026-12-22",
+      17.35
+     ],
+     [
+      "2026-12-23",
+      15.68
+     ]
+    ]
+   },
+   {
+    "id": "SPX",
+    "name": "S&P 500",
+    "unit": "pts",
+    "source": "S&P 500 · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+    "pts": [
+     [
+      "2026-06-26",
+      7354.02
+     ],
+     [
+      "2026-06-29",
+      7440.43
+     ],
+     [
+      "2026-06-30",
+      7499.36
+     ],
+     [
+      "2026-07-01",
+      7483.23
+     ],
+     [
+      "2026-07-02",
+      7483.24
+     ],
+     [
+      "2026-07-06",
+      7537.43
+     ],
+     [
+      "2026-07-07",
+      7503.85
+     ],
+     [
+      "2026-07-08",
+      7482.71
+     ],
+     [
+      "2026-07-09",
+      7543.64
+     ],
+     [
+      "2026-07-10",
+      7575.39
+     ],
+     [
+      "2026-07-13",
+      7515.34
+     ],
+     [
+      "2026-07-14",
+      7543.59
+     ],
+     [
+      "2026-07-15",
+      7572.4
+     ],
+     [
+      "2026-07-16",
+      7533.77
+     ],
+     [
+      "2026-07-17",
+      7457.69
+     ],
+     [
+      "2026-07-20",
+      7443.28
+     ],
+     [
+      "2026-07-21",
+      7509.2
+     ],
+     [
+      "2026-07-22",
+      7498.96
+     ],
+     [
+      "2026-07-23",
+      7408.3
+     ],
+     [
+      "2026-07-24",
+      7411.98
+     ],
+     [
+      "2026-07-27",
+      7413.18
+     ],
+     [
+      "2026-07-28",
+      7428.78
+     ],
+     [
+      "2026-07-29",
+      7316.15
+     ],
+     [
+      "2026-07-30",
+      7437.63
+     ],
+     [
+      "2026-07-31",
+      7489.72
+     ],
+     [
+      "2026-08-03",
+      7600.5
+     ],
+     [
+      "2026-08-04",
+      7736.52
+     ],
+     [
+      "2026-08-05",
+      7723.55
+     ],
+     [
+      "2026-08-06",
+      7709.96
+     ],
+     [
+      "2026-08-07",
+      7757.64
+     ],
+     [
+      "2026-08-10",
+      7753.11
+     ],
+     [
+      "2026-08-11",
+      7728.2
+     ],
+     [
+      "2026-08-12",
+      7748.5
+     ],
+     [
+      "2026-08-13",
+      7798.99
+     ],
+     [
+      "2026-08-14",
+      7785.76
+     ],
+     [
+      "2026-08-17",
+      7745.06
+     ],
+     [
+      "2026-08-18",
+      7691.76
+     ],
+     [
+      "2026-08-19",
+      7707.98
+     ],
+     [
+      "2026-08-20",
+      7641.16
+     ],
+     [
+      "2026-08-21",
+      7674.37
+     ],
+     [
+      "2026-08-24",
+      7652.86
+     ],
+     [
+      "2026-08-25",
+      7677.28
+     ],
+     [
+      "2026-08-26",
+      7675.7
+     ],
+     [
+      "2026-08-27",
+      7730.99
+     ],
+     [
+      "2026-08-28",
+      7711.76
+     ],
+     [
+      "2026-08-31",
+      7686.14
+     ],
+     [
+      "2026-09-01",
+      7631.47
+     ],
+     [
+      "2026-09-02",
+      7666.6
+     ],
+     [
+      "2026-09-03",
+      7747.71
+     ],
+     [
+      "2026-09-04",
+      7718.6
+     ],
+     [
+      "2026-09-08",
+      7673.52
+     ],
+     [
+      "2026-09-09",
+      7636.36
+     ],
+     [
+      "2026-09-10",
+      7591.7
+     ],
+     [
+      "2026-09-11",
+      7656.98
+     ],
+     [
+      "2026-09-14",
+      7619.98
+     ],
+     [
+      "2026-09-15",
+      7585.73
+     ],
+     [
+      "2026-09-16",
+      7551.81
+     ],
+     [
+      "2026-09-17",
+      7637.76
+     ],
+     [
+      "2026-09-18",
+      7650.5
+     ],
+     [
+      "2026-09-21",
+      7764.7
+     ],
+     [
+      "2026-09-22",
+      7764.64
+     ],
+     [
+      "2026-09-23",
+      7706.03
+     ],
+     [
+      "2026-09-24",
+      7704.13
+     ],
+     [
+      "2026-09-25",
+      7743.41
+     ],
+     [
+      "2026-09-28",
+      7683.69
+     ],
+     [
+      "2026-09-29",
+      7670.84
+     ],
+     [
+      "2026-09-30",
+      7651.54
+     ],
+     [
+      "2026-10-01",
+      7666.45
+     ],
+     [
+      "2026-10-02",
+      7722.72
+     ],
+     [
+      "2026-10-05",
+      7773.95
+     ],
+     [
+      "2026-10-06",
+      7818.93
+     ],
+     [
+      "2026-10-07",
+      7801.77
+     ],
+     [
+      "2026-10-08",
+      7765.36
+     ],
+     [
+      "2026-10-09",
+      7811.54
+     ],
+     [
+      "2026-10-12",
+      7807.24
+     ],
+     [
+      "2026-10-13",
+      7805.45
+     ],
+     [
+      "2026-10-14",
+      7718.94
+     ],
+     [
+      "2026-10-15",
+      7744.06
+     ],
+     [
+      "2026-10-16",
+      7659.44
+     ],
+     [
+      "2026-10-19",
+      7690.73
+     ],
+     [
+      "2026-10-20",
+      7712.57
+     ],
+     [
+      "2026-10-21",
+      7757.17
+     ],
+     [
+      "2026-10-22",
+      7663.43
+     ],
+     [
+      "2026-10-23",
+      7623.68
+     ],
+     [
+      "2026-10-26",
+      7676.77
+     ],
+     [
+      "2026-10-27",
+      7722.6
+     ],
+     [
+      "2026-10-28",
+      7743.98
+     ],
+     [
+      "2026-10-29",
+      7720.39
+     ],
+     [
+      "2026-10-30",
+      7580.07
+     ],
+     [
+      "2026-11-02",
+      7541.4
+     ],
+     [
+      "2026-11-03",
+      7568.92
+     ],
+     [
+      "2026-11-04",
+      7688.62
+     ],
+     [
+      "2026-11-05",
+      7353.73
+     ],
+     [
+      "2026-11-06",
+      7376.86
+     ],
+     [
+      "2026-11-09",
+      7549.94
+     ],
+     [
+      "2026-11-10",
+      7520.93
+     ],
+     [
+      "2026-11-11",
+      7619.38
+     ],
+     [
+      "2026-11-12",
+      7592.4
+     ],
+     [
+      "2026-11-13",
+      7561.67
+     ],
+     [
+      "2026-11-16",
+      7416.59
+     ],
+     [
+      "2026-11-17",
+      7340.53
+     ],
+     [
+      "2026-11-18",
+      7323.63
+     ],
+     [
+      "2026-11-19",
+      7175.83
+     ],
+     [
+      "2026-11-20",
+      6910.39
+     ],
+     [
+      "2026-11-23",
+      7237.17
+     ],
+     [
+      "2026-11-24",
+      7201.09
+     ],
+     [
+      "2026-11-25",
+      7182.78
+     ],
+     [
+      "2026-11-27",
+      7297.49
+     ],
+     [
+      "2026-11-30",
+      7344.73
+     ],
+     [
+      "2026-12-01",
+      7404.2
+     ],
+     [
+      "2026-12-02",
+      7401.26
+     ],
+     [
+      "2026-12-03",
+      7405.98
+     ],
+     [
+      "2026-12-04",
+      7297.07
+     ],
+     [
+      "2026-12-07",
+      7222.54
+     ],
+     [
+      "2026-12-08",
+      7257.08
+     ],
+     [
+      "2026-12-09",
+      7258.07
+     ],
+     [
+      "2026-12-10",
+      7046.57
+     ],
+     [
+      "2026-12-11",
+      7066.17
+     ],
+     [
+      "2026-12-14",
+      6984.58
+     ],
+     [
+      "2026-12-15",
+      6893.46
+     ],
+     [
+      "2026-12-16",
+      6974.08
+     ],
+     [
+      "2026-12-17",
+      7196.6
+     ],
+     [
+      "2026-12-18",
+      7301.33
+     ],
+     [
+      "2026-12-21",
+      7349.16
+     ],
+     [
+      "2026-12-22",
+      7318.07
+     ],
+     [
+      "2026-12-23",
+      7378.44
+     ]
+    ]
+   },
+   {
+    "id": "US10Y",
+    "name": "US 10y yield",
+    "unit": "%",
+    "source": "FRED DGS10",
+    "url": "https://fred.stlouisfed.org/series/DGS10",
+    "pts": [
+     [
+      "2026-06-26",
+      4.372
+     ],
+     [
+      "2026-06-29",
+      4.374
+     ],
+     [
+      "2026-06-30",
+      4.418
+     ],
+     [
+      "2026-07-01",
+      4.475
+     ],
+     [
+      "2026-07-02",
+      4.485
+     ],
+     [
+      "2026-07-06",
+      4.479
+     ],
+     [
+      "2026-07-07",
+      4.529
+     ],
+     [
+      "2026-07-08",
+      4.569
+     ],
+     [
+      "2026-07-09",
+      4.539
+     ],
+     [
+      "2026-07-10",
+      4.569
+     ],
+     [
+      "2026-07-13",
+      4.609
+     ],
+     [
+      "2026-07-14",
+      4.585
+     ],
+     [
+      "2026-07-15",
+      4.545
+     ],
+     [
+      "2026-07-16",
+      4.569
+     ],
+     [
+      "2026-07-17",
+      4.541
+     ],
+     [
+      "2026-07-20",
+      4.598
+     ],
+     [
+      "2026-07-21",
+      4.628
+     ],
+     [
+      "2026-07-22",
+      4.657
+     ],
+     [
+      "2026-07-23",
+      4.703
+     ],
+     [
+      "2026-07-24",
+      4.679
+     ],
+     [
+      "2026-07-27",
+      4.641
+     ],
+     [
+      "2026-07-28",
+      4.604
+     ],
+     [
+      "2026-07-29",
+      4.622
+     ],
+     [
+      "2026-07-30",
+      4.663
+     ],
+     [
+      "2026-07-31",
+      4.745
+     ],
+     [
+      "2026-08-03",
+      4.686
+     ],
+     [
+      "2026-08-04",
+      4.627
+     ],
+     [
+      "2026-08-05",
+      4.617
+     ],
+     [
+      "2026-08-06",
+      4.67
+     ],
+     [
+      "2026-08-07",
+      4.66
+     ],
+     [
+      "2026-08-10",
+      4.699
+     ],
+     [
+      "2026-08-11",
+      4.684
+     ],
+     [
+      "2026-08-12",
+      4.682
+     ],
+     [
+      "2026-08-13",
+      4.641
+     ],
+     [
+      "2026-08-14",
+      4.696
+     ],
+     [
+      "2026-08-17",
+      4.724
+     ],
+     [
+      "2026-08-18",
+      4.706
+     ],
+     [
+      "2026-08-19",
+      4.653
+     ],
+     [
+      "2026-08-20",
+      4.696
+     ],
+     [
+      "2026-08-21",
+      4.738
+     ],
+     [
+      "2026-08-24",
+      4.704
+     ],
+     [
+      "2026-08-25",
+      4.639
+     ],
+     [
+      "2026-08-26",
+      4.664
+     ],
+     [
+      "2026-08-27",
+      4.672
+     ],
+     [
+      "2026-08-28",
+      4.72
+     ],
+     [
+      "2026-08-31",
+      4.758
+     ],
+     [
+      "2026-09-01",
+      4.796
+     ],
+     [
+      "2026-09-02",
+      4.796
+     ],
+     [
+      "2026-09-03",
+      4.762
+     ],
+     [
+      "2026-09-04",
+      4.784
+     ],
+     [
+      "2026-09-08",
+      4.806
+     ],
+     [
+      "2026-09-09",
+      4.837
+     ],
+     [
+      "2026-09-10",
+      4.944
+     ],
+     [
+      "2026-09-11",
+      4.975
+     ],
+     [
+      "2026-09-14",
+      4.961
+     ],
+     [
+      "2026-09-15",
+      4.996
+     ],
+     [
+      "2026-09-16",
+      5.006
+     ],
+     [
+      "2026-09-17",
+      4.947
+     ],
+     [
+      "2026-09-18",
+      4.998
+     ],
+     [
+      "2026-09-21",
+      4.963
+     ],
+     [
+      "2026-09-22",
+      4.968
+     ],
+     [
+      "2026-09-23",
+      5.114
+     ],
+     [
+      "2026-09-24",
+      5.162
+     ],
+     [
+      "2026-09-25",
+      5.184
+     ],
+     [
+      "2026-09-28",
+      5.24
+     ],
+     [
+      "2026-09-29",
+      5.255
+     ],
+     [
+      "2026-09-30",
+      5.293
+     ],
+     [
+      "2026-10-01",
+      5.237
+     ],
+     [
+      "2026-10-02",
+      5.277
+     ],
+     [
+      "2026-10-05",
+      5.311
+     ],
+     [
+      "2026-10-06",
+      5.269
+     ],
+     [
+      "2026-10-07",
+      5.277
+     ],
+     [
+      "2026-10-08",
+      5.231
+     ],
+     [
+      "2026-10-09",
+      5.244
+     ],
+     [
+      "2026-10-12",
+      5.24
+     ],
+     [
+      "2026-10-13",
+      5.217
+     ],
+     [
+      "2026-10-14",
+      5.19
+     ],
+     [
+      "2026-10-15",
+      5.089
+     ],
+     [
+      "2026-10-16",
+      5.098
+     ],
+     [
+      "2026-10-19",
+      5.136
+     ],
+     [
+      "2026-10-20",
+      5.117
+     ],
+     [
+      "2026-10-21",
+      5.146
+     ],
+     [
+      "2026-10-22",
+      4.953
+     ],
+     [
+      "2026-10-23",
+      4.988
+     ],
+     [
+      "2026-10-26",
+      4.986
+     ],
+     [
+      "2026-10-27",
+      4.993
+     ],
+     [
+      "2026-10-28",
+      5.045
+     ],
+     [
+      "2026-10-29",
+      4.989
+     ],
+     [
+      "2026-10-30",
+      4.929
+     ],
+     [
+      "2026-11-02",
+      4.894
+     ],
+     [
+      "2026-11-03",
+      4.952
+     ],
+     [
+      "2026-11-04",
+      4.894
+     ],
+     [
+      "2026-11-05",
+      4.837
+     ],
+     [
+      "2026-11-06",
+      4.859
+     ],
+     [
+      "2026-11-09",
+      4.864
+     ],
+     [
+      "2026-11-10",
+      4.983
+     ],
+     [
+      "2026-11-11",
+      4.998
+     ],
+     [
+      "2026-11-12",
+      5.103
+     ],
+     [
+      "2026-11-13",
+      5.154
+     ],
+     [
+      "2026-11-16",
+      5.121
+     ],
+     [
+      "2026-11-17",
+      5.103
+     ],
+     [
+      "2026-11-18",
+      5.066
+     ],
+     [
+      "2026-11-19",
+      5.052
+     ],
+     [
+      "2026-11-20",
+      4.912
+     ],
+     [
+      "2026-11-23",
+      4.918
+     ],
+     [
+      "2026-11-24",
+      4.904
+     ],
+     [
+      "2026-11-25",
+      4.848
+     ],
+     [
+      "2026-11-27",
+      4.936
+     ],
+     [
+      "2026-11-30",
+      4.923
+     ],
+     [
+      "2026-12-01",
+      5.054
+     ],
+     [
+      "2026-12-02",
+      5.076
+     ],
+     [
+      "2026-12-03",
+      5.076
+     ],
+     [
+      "2026-12-04",
+      5.022
+     ],
+     [
+      "2026-12-07",
+      5.004
+     ],
+     [
+      "2026-12-08",
+      5.004
+     ],
+     [
+      "2026-12-09",
+      4.937
+     ],
+     [
+      "2026-12-10",
+      4.929
+     ],
+     [
+      "2026-12-11",
+      4.883
+     ],
+     [
+      "2026-12-14",
+      4.859
+     ],
+     [
+      "2026-12-15",
+      4.839
+     ],
+     [
+      "2026-12-16",
+      4.895
+     ],
+     [
+      "2026-12-17",
+      4.971
+     ],
+     [
+      "2026-12-18",
+      4.979
+     ],
+     [
+      "2026-12-21",
+      5.01
+     ],
+     [
+      "2026-12-22",
+      5.011
+     ],
+     [
+      "2026-12-23",
+      5.028
+     ]
+    ]
+   }
+  ]
+ }
+}
