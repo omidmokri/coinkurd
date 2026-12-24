@@ -476,6 +476,93 @@
      "قازانجی ئاسوودەیی: سوودی شاراوەی هەڵگرتنی دارایی فیزیکی کە نرخی ئاتی لە بڕە تیۆرییەکەی جیا دەکاتەوە."
     ]
    ]
+  },
+  "en": {
+   "title": "Bitcoin Cash-and-Carry Basis Trade on CME vs. 5% Treasury Yield",
+   "dek": "Learn how the annualized basis of Bitcoin futures on CME is calculated, why it should be compared to a maturity-matched funding rate rather than the 10-year yield, and where this trade stood against risk-free rates in December 2026.",
+   "sections": [
+    {
+     "h": "Context: Near-zero basis in a market where the risk-free rate is above 4%",
+     "t": [
+      "The December Bitcoin futures contract on CME settled at $60,515 on December 1, 2026, while the spot reference rate at 4:00 PM New York time was $60,490.65; this represents a premium of only $24.35. This premium equates to a simple annualized basis of 0.64% for the 23 days remaining until the December 24 maturity, lower than the SOFR rate of 4.03% on November 30.",
+      "In the same interval, the Federal Reserve raised the federal funds rate range to 4% to 4-1/4% on December 9, and the U.S. 10-year Treasury yield is at 5.02% in the latest site update. Bitcoin is at $48,033.77 at the last close, with a change of -21.6% in one month and -45.8% in one year."
+     ]
+    },
+    {
+     "h": "Concept: Cash-and-Carry Trade and Annualized Basis",
+     "t": [
+      "In a cash-and-carry trade, the trader buys the asset in the spot market (or via a spot ETF) and simultaneously sells the futures contract. If convergence occurs by maturity, the profit is the initial basis, and the directional price risk is largely neutralized. The standard CME contract is equivalent to 5 Bitcoin and is cash-settled based on the CME CF Bitcoin Reference Rate (BRR).",
+      "The simple annualized basis is derived from the formula (F/S − 1) × 365 / days remaining. For the December 1 data: the ratio of the premium to the spot price is 0.0403%, and multiplying by 365 divided by 23 results in 0.639%, which is identical to the reported 0.64%.",
+      "The theoretical cost-of-carry rule states that the fair futures price equals the spot price multiplied by one plus the duration-matched funding rate. A basis higher than the funding rate represents a potential arbitrage opportunity, while a lower basis indicates a lack of leveraged long demand."
+     ]
+    },
+    {
+     "h": "Research Evidence: Volatile Basis, Arbitrage Constraints, and the Role of Price Discovery",
+     "t": [
+      "Schmal, Schrimpf, and Todorov in the paper \"Crypto Carry\" show that the carry (the difference between futures and spot prices) in the crypto market sometimes exceeds 40% per annum and is highly volatile over time. They attribute this phenomenon to the interaction of two forces: the leveraged demand of trend-following investors and structural arbitrage constraints.",
+      "Kapar and Olmo (2019), by calculating Hasbrouck's information share, showed that the Bitcoin futures market dominates price discovery and that deviations from the equilibrium condition between the logarithms of futures and spot prices have predictive power for spot returns; meaning the basis is not merely the cost of carry, but carries information.",
+      "Hattori and Ishida (2021), using high-frequency data, concluded that futures trading did not have a significant relationship with future spot returns and that the entry of futures was not the cause of the late 2017 crash; therefore, a negative or negligible basis should not automatically be attributed to short-selling pressure.",
+      "Historical comparison of the same year: The August 2026 contract had a gross annualized basis of 7.89%, against a 4.19% yield on two-year notes; a surplus of 3.7 percentage points. In December, this surplus turned into a deficit of 3.39 percentage points against SOFR."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Choosing the Right Benchmark for \"5%\"",
+     "t": [
+      "The 5.02% yield is the 10-year Treasury yield, not short-term Treasury bills. A basis trade that matures in a few weeks has no duration risk; therefore, the correct comparison benchmark is a short-term maturity-matched rate such as SOFR at 4.03% or the midpoint of the Fed range at 4.125%. Comparing it to the 10-year yield makes the basis deficit appear larger than it is.",
+      "1) Calculate the annualized basis using the calendar days until maturity.",
+      "2) Deduct the maturity-matched funding rate to arrive at the \"net carry.\"",
+      "3) Separately deduct commissions, slippage, ETF tracking error, and the opportunity cost of margin; reported basis figures are usually gross."
+     ]
+    },
+    {
+     "h": "Example using today's data: Futures price threshold to compete with the risk-free rate",
+     "t": [
+      "1) Nominal value of one standard CME contract at today's spot price: 5 multiplied by 48,033.77 equals $240,168.85.",
+      "2) For a hypothetical 30-day horizon, if the basis is to equal the 5.02% yield, the required premium per Bitcoin is $198.19 and the fair futures price is $48,231.96.",
+      "3) Using the more accurate SOFR benchmark (4.03%), the required premium for the same 30 days is $159.1 per Bitcoin; the difference between the two benchmarks is $39.09 per Bitcoin.",
+      "4) Review of the December 1 trade: The gross basis profit for one contract was $121.75 on a nominal value of $302,453.25; the same capital at the SOFR rate in 23 days would have earned approximately $768.07. This means the basis was $646.32 behind even before deducting costs."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "Margin Risk: The short leg of the futures trade receives margin calls during extreme rallies, and if there is insufficient liquidity, the position is closed before convergence; the Crypto Carry research identifies this capital constraint on arbitrage as the primary driver of carry volatility.",
+      "Basis Risk: Settlement is based on the BRR reference rate, not your exchange or ETF price; the difference at the moment of settlement can wipe out a small profit.",
+      "Comparison with the wrong benchmark: Comparing a multi-week basis with the 10-year yield ignores bond duration risk. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Annualize the basis and count the days remaining until maturity precisely.",
+    "Use the maturity-matched funding rate (SOFR or short-term bills) as the basis, not the 10-year yield.",
+    "Subtract transaction costs, margin, and ETF tracking from the gross basis.",
+    "Simulate the scenario of an extreme rally and margin calls before entering.",
+    "Compare the cash settlement mechanism based on BRR with the price source of the spot leg."
+   ],
+   "mistakes": [
+    "Treating gross basis as net risk-free profit.",
+    "Comparing short-term returns with long-term bonds that carry duration risk.",
+    "Ignoring the liquidity risk of the short futures leg during price spikes.",
+    "Automatically attributing a low basis to speculative short selling."
+   ],
+   "terms": [
+    [
+     "Basis",
+     "Basis: The difference between the futures and spot price of an asset; in this article, it is expressed as a simple annualized rate."
+    ],
+    [
+     "Cash-and-Carry",
+     "Cash-and-Carry Trade: Buying spot and simultaneously selling futures to capture the basis until maturity."
+    ],
+    [
+     "SOFR",
+     "Secured Overnight Financing Rate; the common benchmark for the cost of short-term dollar funding."
+    ],
+    [
+     "Convenience Yield",
+     "Convenience Yield: The implicit benefit of holding the physical asset that separates the futures price from the theoretical value."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1657,6 +1744,11 @@
    "by": "gemini",
    "from": "fa",
    "at": "2026-12-23T19:13:08+00:00"
+  },
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-24T17:24:06+00:00"
   }
  }
 }
