@@ -68,6 +68,7 @@ RSI, MOKRI, OMID, ROJ = "kurdistan-roj-rsi", "kurdistani-mokri-strategy", "kurdi
 SCAN = {ROJ: ("1d", "4h", "1h", "15m"), MOKRI: ("1d", "4h", "1h", "15m"), RSI: ("1d", "4h", "1h", "15m"), OMID: ("1d", "4h", "1h", "15m")}
 CLOSED = {MOKRI}                                            # its run holds closed candles only
 AT_OPEN = {OMID}                                            # its orders fill at the open of the candle after the signal, the others' in or at the end of theirs
+REST = 610                                                  # the engine runs one market at most once in ten minutes
 CAP = {"day": 14, "15m": 5, "hour": 4}                      # new trades from the engine in 24 hours, of them on 15m, in one hour
 ECODE = re.compile(r"^(?:MK|R)?[LS](x|X|a|b|c|h|r)?$")
 # exits that happen the moment the price touches a level; every other exit waits for its candle to close
@@ -820,18 +821,18 @@ class Scan:
                 self.live[k] = any(eid(*k, t) in last and not t.get("xt") for t in sc.get("TR") or [])
             if fresh:                                       # next: just after the next close, or sooner to see an exit in time
                 nxt = bar + sec + 4
-                if self.live.get(k) and k[0] not in CLOSED:
-                    nxt = min(nxt, now + (180 if k[2] == "15m" else 420))
+                if self.live.get(k) and k[0] not in CLOSED and now + 2 * REST < nxt:
+                    nxt = now + REST                        # never so late that the run after the close would have to wait
                 self.due[k] = (nxt, 0)
             elif sc:
-                self.due[k] = (now + (20 if tries < 8 else 300), tries)
+                self.due[k] = (now + (20 if tries < 9 else 60 if tries < 20 else 600), tries)
             else:
                 self.due[k] = (now + (60 if tries < 4 else 3600), tries)
         self.desk.offer(sorted(out, key=lambda x: (-SEC[x["tf"]], x["at"], x["kind"] == "exit")), now)
         for x in (j["x"] for j in self.desk.jobs.values()):
             k = (x["ind"], x["sym"], x["tf"])
             if x.get("ent") and x["kind"] == "entry" and k[0] not in CLOSED and k in self.due:
-                self.live[k], self.due[k] = True, (min(self.due[k][0], now + 180), 0)
+                self.live[k], self.due[k] = True, (min(self.due[k][0], now + REST if now + 2 * REST < self.due[k][0] else self.due[k][0]), 0)
 
 
 _STOP, _IDLE = threading.Event(), threading.Event()

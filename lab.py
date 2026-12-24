@@ -1,30 +1,21 @@
 # -*- coding: utf-8 -*-
-# Omid Dabbaghchi Mokri: the engine's trades against Binance, and how soon a closed candle is in its answer (nothing is sent)
-import sys, time, os, collections, requests
+# Omid Dabbaghchi Mokri: the live scan with a stand-in for Telegram (nothing is sent)
+import sys, time, os, logging, collections
 sys.path.insert(0, "scripts"); import bot_signals as B
-from concurrent.futures import ThreadPoolExecutor
-f = lambda t: time.strftime("%d %H:%M", time.gmtime(t))
-def one(k):
-    i, s, tf = k; sc = B.scene(i, s, tf); g, bad = 0, []
-    if not sc: return k, None, []
-    kl = requests.get(B.BINANCE[0] + "/api/v3/klines", params={"symbol": s + "USDT", "interval": tf, "limit": 1000}, timeout=15).json()
-    K = {int(q[0]) // 1000: q for q in kl}
-    for x in B.events(i, s, tf, sc, time.time()):
-        if x["bar"] not in K: continue
-        real = B.requests.get
-        class R: ok = True; json = staticmethod(lambda: [K[x["bar"]]])
-        o = B.fits_candle.__globals__["requests"]
-        B.fits_candle.__globals__["requests"] = type("Q", (), {"get": staticmethod(lambda *a, **k: R)})
-        try: ok = B.fits_candle(x)
-        finally: B.fits_candle.__globals__["requests"] = o
-        if ok: g += 1
-        else: bad.append((x["kind"], x["code"], x["price"], K[x["bar"]][1:5]))
-    return k, g, bad
-R = [one((i, s, tf)) for i in B.SCAN for s in ("BTC", "ETH", "SOL", "XRP") for tf in ("15m", "1h", "4h")]
-print("CHECK ok", sum(g or 0 for k, g, b in R), "none", [k for k, g, b in R if g is None], "bad", [(k, b[:2]) for k, g, b in R if b])
-W = [(B.MOKRI, "BTC", "4h"), (B.MOKRI, "SOL", "1h"), (B.MOKRI, "BNB", "1h"), (B.OMID, "SOL", "4h"), (B.RSI, "DOGE", "1h"), (B.OMID, "XRP", "15m"), (B.ROJ, "DOGE", "15m")]
-for n in range(5):
-    for k in W:
-        r = requests.get(B.ENGINES[0] + "scene/" + k[0], params={"s": k[1], "tf": k[2]}, headers=dict(B.UA, origin=B.SITE), timeout=30); j = r.json()
-        print(n, time.strftime("%H:%M:%S", time.gmtime()), k, r.status_code, f(B.times(j["x"])[-1]) if "x" in j else j, {a: (b if len(str(b)) < 60 else "…") for a, b in j.items() if a not in "xLGBT" and a != "TR"}, dict(r.headers).get("age"))
-    time.sleep(20)
+out = "out"; os.makedirs(out, exist_ok=True)
+logging.basicConfig(level=logging.INFO, stream=sys.stdout, format="%(asctime)s %(message)s"); logging.getLogger("urllib3").setLevel(30)
+n = [500]
+def post(text, img, root):
+    n[0] += 1; print("POST", n[0], "root", root, "img", len(img or b"") // 1024, text.replace("\n", " | ")); open(f"{out}/{n[0]}.jpg", "wb").write(img or b""); return "ok", n[0]
+B.LATEST = 86400; SEC = dict(B.SEC)
+D = B.Desk("/tmp/desk", post, lambda *a: True, print); D.d["esince"] = time.time() - 9 * 3600; D.d["since"] = time.time()
+S = B.Scan(D); T0 = time.time(); END = float(os.environ.get("LAB", "75"))
+full = D.offer
+def offer(xs, now=None):
+    for x in xs:
+        if x["at"] > D.d["esince"] and x["id"] not in D.d["sent"]: print("EVENT", x["id"], x["kind"], x["price"], time.strftime("%H:%M", time.gmtime(x["at"])), B.fits_candle(x))
+    full(xs, now)
+D.offer = offer
+while time.time() - T0 < END:
+    a = time.time(); S.round(many=12); D.step(); print("round", round(time.time() - a, 1), S.n, "fresh", sum(1 for q in S.due.values() if not q[1])); time.sleep(2)
+print("left", collections.Counter((k[0], k[2], q[1]) for k, q in S.due.items() if q[1]).most_common(40)); print(D.d["new"])
