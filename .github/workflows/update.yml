@@ -75,7 +75,7 @@ env:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40      # a run takes 25 to 27 (2026-12-24); one that is cut off publishes nothing, so there is room to grow
     steps:
       - id: t0
         run: echo "at=$(date +%s)" >> "$GITHUB_OUTPUT"

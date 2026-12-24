@@ -372,7 +372,7 @@ The site's strategy (agreed with the owner, 2026-11-07):
 - `scripts/webp.py` compressed all 370 pictures on every run: with `WEBP_CACHE` (update.yml only) unchanged ones come from the cache (100 s). Same bytes.
 - `i18n_site.py` and `build_lang_pages.py` do four languages at once where `BUILD_JOBS` is set (update.yml only; the light rebuild is unchanged).
   Compared file by file with one at a time: identical; 127 s became 26 s and 63 s became 29 s here.
-- The limit itself is unchanged. When a run passes 28 minutes again, look at the language steps (`i18n_site.py`, `build_lang_pages.py`) first.
+- Four runs in a row then finished and deployed, in 25 to 27 minutes. The limit is now 40, only as room for new pages. When a run passes 30, look at the language steps (`i18n_site.py`, `build_lang_pages.py`) first.
 ### 2026-12-24 · The chat's wallet in plain words, and every step of it made to work (owner's request on a call, not by the loop)
 - Guide in the chat, six folds from zero: satoshi, mint, token, Cashu; practice; money in, moving, out; Bluetooth; other wallets with official links
   (Cashu.me, Minibits, Wallet of Satoshi, Phoenix, Alby); the risks. fa, ckb, en by hand, kmr by hand in `data/i18n_fixes.json`, the rest by the usual run.
