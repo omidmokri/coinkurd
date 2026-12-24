@@ -1900,4 +1900,4 @@ is untouched.
 - 2026-12-24 · `android/release.sh`: one command for an Android release (same key only, newer version only, writes `app/app.json`).
   Emulator, Android 16, WebView 133: 1.5.0 turns passkeys on, the button shows, and Android answers the page's passkey request;
   over 1.4.1 it installs with the data kept. Order of the release: `EXTRA_ORIGINS` on the account Worker first, then the APK.
-- "Floating" is never «مەلەوان» (a swimmer; Omid, 2026-12-24): a floating rate, currency or debt is «گۆڕاو», a floating profit or loss «بەدینەهاتوو» (`_floating` in `scripts/ckb_words.py`).
+- "Floating" is never «مەلەوان» (a swimmer; Omid, 2026-12-24): a floating rate, currency or debt is «گۆڕاو», a floating profit or loss «بەدینەهاتوو» (`floating` in `scripts/ckb_words.py`; the channel posts pass it on every sync, `scripts/translate.py`).

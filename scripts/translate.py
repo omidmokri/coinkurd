@@ -20,6 +20,7 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ai  # noqa: E402
+from ckb_words import floating  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 POSTS_FILE = os.path.join(ROOT, "data", "posts.json")
@@ -135,7 +136,8 @@ GLOSSARY = """Crypto glossary (Persian → Sorani / English) — use these consi
 حد ضرر → سنووری زیان / stop loss; حد سود / تارگت → ئامانج / take profit, target; لیکوییدیشن → لیکویدەیشن / liquidation;
 نرخ تأمین مالی (فاندینگ) → Funding Rate (keep English term); اوپن اینترست → Open Interest (keep); ETF → ETF (keep);
 صندوق → سندووق / fund; خزانه‌داری → گەنجینە / treasury; هک → هاک / hack; استیبل‌کوین → ستەیبڵکۆین / stablecoin;
-اندیکاتور → ئیندیکاتۆر / indicator; واگرایی → لادان / divergence; اشباع خرید → زیادە کڕین / overbought; اشباع فروش → زیادە فرۆشتن / oversold."""
+اندیکاتور → ئیندیکاتۆر / indicator; واگرایی → لادان / divergence; اشباع خرید → زیادە کڕین / overbought; اشباع فروش → زیادە فرۆشتن / oversold;
+نرخ شناور → نرخی گۆڕاو (never مەلەوان, a swimmer) / floating rate."""
 
 
 def gemini_translate(p):
@@ -159,6 +161,17 @@ def gemini_translate(p):
     if len(re.findall(r"[\u0600-\u06FF]", en_body)) > max(10, len(en_body) * 0.03):
         raise RuntimeError("en output contains Persian")
     return {"engine": "gemini", "ckb": r["ckb"], "en": r["en"]}
+
+
+def sorani_floats(posts, store):
+    """a "floating" rate in the Sorani of every post is «گۆڕاو», not a swimmer (scripts/ckb_words.py). Checked on each
+    run, because a sync that began before a correction puts its own older copy of these files back."""
+    for tr in [p.get("tr") for p in posts] + list(store.values()):
+        t = (tr or {}).get("ckb")
+        if isinstance(t, dict):
+            for k in ("title", "text"):
+                if isinstance(t.get(k), str):
+                    t[k] = floating(t[k])
 
 
 def main():
@@ -223,6 +236,7 @@ def main():
                 break
         if done and done % 10 == 0:
             _save(posts)
+    sorani_floats(posts, store)
     _save(posts)
     json.dump(store, open(TR_FILE, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(f"translated {done}")

@@ -128,15 +128,17 @@ _SWIM_TAIL = f"(ی?یان|یشیان|یشەوە|یش|ی|دا|بوونی?)?{E}"
 _REGIME = re.compile(f"{B}(ڕژێم|سیستەم|سیستم)(ی|ەکانی) {_SWIM}{_SWIM_TAIL}")
 _UNREAL = re.compile(f"{B}(قازانج|زیان)ی {_SWIM}(ی)?{E}")
 _FLOAT = re.compile(f"{B}((?:نرخ|ڕێژە|سوود|دراو|قەرز|ئاڵوگۆڕ)[{L}]*(?: (?!وەک{E}|لە{E}|و{E})[{L}]+){{0,3}}) {_SWIM}{_SWIM_TAIL}")
+_FLOAT_WAY = re.compile(f"{B}((?:نرخ|ڕێژە|سوود)[{L}]*) بە شێوەیەکی {_SWIM}ی?{E}")
 _FLOAT_BE = re.compile(f"{B}{_SWIM}(بوونی) (?=نرخ|ڕێژە)")
 
 
-def _floating(text):
-    if "مەلە" not in text:
+def floating(text):
+    if "مەلە" not in (text or ""):
         return text
     tail = lambda t: (t or "").replace("ییان", "یان")
     text = _REGIME.sub(lambda m: f"{m[1]}{m[2]} نرخی گۆڕاو{tail(m[3])}", text)
     text = _UNREAL.sub(lambda m: f"{m[1]}ی بەدینەهاتوو{m[2] or ''}", text)
+    text = _FLOAT_WAY.sub(r"\1 بە شێوەیەکی گۆڕاو", text)
     text = _FLOAT.sub(lambda m: f"{m[1]} گۆڕاو{tail(m[2])}", text)
     return _FLOAT_BE.sub(r"گۆڕاو\1 ", text)
 
@@ -165,7 +167,7 @@ def fix(text):
         text = rx.sub(to, text)
     for rx, to in _PHRASES:
         text = rx.sub(to, text)
-    text = _floating(_TERM.sub(_term, text))
+    text = floating(_TERM.sub(_term, text))
     text = _COMPARE.sub(lambda m: m.group().replace("\u200c", ""), text)
     return text
 
