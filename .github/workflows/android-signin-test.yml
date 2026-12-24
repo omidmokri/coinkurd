@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
         with: { path: new, sparse-checkout: "me\nassets\nandroid" }
       - uses: actions/checkout@v4
-        with: { path: old, ref: f458487, sparse-checkout: "me\nassets" }
+        with: { path: old, ref: f4584872be763d7698d55ae333f7d10fe61d3dce, sparse-checkout: "me\nassets" }
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
