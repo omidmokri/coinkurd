@@ -241,13 +241,20 @@
     var h = H.map(function (x) { return latin(x).toLowerCase(); }); for (var i = 0; i < SIGN.length; i++) if (SIGN[i][1].every(function (w) { return h.some(function (x) { return x === w || x.indexOf(w) === 0; }); })) return SIGN[i][0]; return '';
   };
 
+  /* files of platforms whose columns are plain words carry the platform only in their own name: that name is believed, nothing else */
+  var NAMED = [['GMX', /(^|[^a-z])gmx([^a-z]|$)/], ['Variational', /variational/], ['Breakout', /breakout[ _-]?prop|(^|[^a-z])breakout([^a-z]|$)/], ['Crypto Fund Trader', /crypto[ _-]?fund[ _-]?trader|(^|[^a-z])cft([^a-z]|$)/], ['NinjaTrader', /ninja[ _-]?trader/]];
+  J.named = function (f) { f = latin(f).toLowerCase(); for (var i = 0; i < NAMED.length; i++) if (NAMED[i][1].test(f)) return NAMED[i][0]; return ''; };
+
   /* BTCUSDT, BTC-USDT-SWAP, BINANCE:BTCUSDT.P, BTC/USDT:USDT, tBTCUSD, XAUUSD.m → {c: coin, m: instrument, k} */
   var FX = 'EUR|USD|GBP|JPY|AUD|NZD|CAD|CHF|SEK|NOK|PLN|TRY|ZAR|MXN';
+  /* indices, oil and silver go by many names; one name each here. "SPX" alone is also a coin, so only the clear forms count */
+  var ALIAS = [['US100', /^(US|NAS|NDX|NQ|USTECH|USTEC|NASDAQ)100$|^(NDX|USTEC|USTECH)$/], ['US500', /^(US|SP|SPX)500$/], ['US30', /^(US|DJ|DJI)30$|^DJIA?$/], ['GER40', /^(GER|DE|DAX)(30|40)$|^DAX$/], ['USOIL', /^(US|WTI)OIL$|^X?WTI$|^XTI$|^WTICO$|^SPOTCRUDE$/], ['UKOIL', /^UKOIL$|^BRENT$|^XBR$|^BCO$|^SPOTBRENT$/]];
+  function alias(z) { z = z.replace(/(USDT|USDC|USD|CASH|SPOT)$/, ''); for (var i = 0; i < ALIAS.length; i++) if (ALIAS[i][1].test(z)) return ALIAS[i][0]; return ''; }
   J.sym = function (raw) {
     var s = latin(raw).toUpperCase().replace(/:(USDT|USDC|USD)$/, '').replace(/^.*:(?=[A-Z0-9]{3})/, '');
     var t = s.replace(/\s+/g, '').replace(/(\.P|[-_ ]?(PERP(ETUAL)?|SWAP|UMCBL|DMCBL|SPBL|SUSDT))$/, '').replace(/[-_]?\d{6}$/, '');
     var z = t.replace(/[^A-Z0-9]/g, ''), m;
-    if ((m = new RegExp('^(XAU|XAG)USD').exec(z))) return { c: m[1] + 'USD', k: 'fx' }; if (z === 'GOLD') return { c: 'XAUUSD', k: 'fx' };
+    if ((m = new RegExp('^(XAU|XAG)USD').exec(z))) return { c: m[1] + 'USD', k: 'fx' }; if (z === 'GOLD') return { c: 'XAUUSD', k: 'fx' }; if (z === 'SILVER') return { c: 'XAGUSD', k: 'fx' }; if ((m = alias(z))) return { c: m, k: 'c' };
     if ((m = new RegExp('^((' + FX + ')(' + FX + '))[A-Z]{0,3}$').exec(z)) && m[2] !== m[3]) return { c: m[1], k: 'fx' };
     if ((m = /^([A-Z0-9]{2,20}?)[-_/]?(IRT|TMN|IRR)$/.exec(t))) return { c: m[1], k: 'irt' };
     z = z.replace(/M$/, function (x) { return /USDTM$|USDCM$|USDM$/.test(z) ? '' : x; }); if (z === 'XBT') z = 'BTC'; z = z.replace(/^XBT(?=USD)/, 'BTC');
@@ -329,7 +336,7 @@
       if (f.fc && fee) { if (f.fc === z.c) fee = fee * f.p; else if (!/USD|^IRT$|^TMN$/.test(f.fc)) { other++; fee = 0; } }
       var left = f.q, tiny = f.q * 1e-9;
       if (p && p.s !== f.b) {
-        var c = Math.min(left, p.o), sh = c / f.q; p.xv += c * f.p; p.xq += c; p.o -= c; p.f += fee * sh; if (isFinite(f.g)) { p.g += f.g * sh; p.gs++; } p.t1 = f.t; p.n++; left -= c; fee *= 1 - sh;
+        var c = Math.min(left, p.o), sh = c / f.q; p.xv += c * f.p; p.xq += c; p.xs.push([f.p, c]); p.o -= c; p.f += fee * sh; if (isFinite(f.g)) { p.g += f.g * sh; p.gs++; } p.t1 = f.t; p.n++; left -= c; fee *= 1 - sh;
         if (p.o <= p.q * 1e-7) { done(p, f.y); delete P[K]; p = null; }
       } else if (!p && (f.op < 0 || (isFinite(f.g) && f.g !== 0) || (o.spot && f.b < 0))) {
         if (isFinite(f.g) && f.g !== 0) {                                       /* opened before the file starts */
@@ -338,25 +345,27 @@
         left = 0;
       }
       if (left > tiny) {
-        if (!p) p = P[K] = { s: f.b, q: 0, o: 0, ev: 0, xv: 0, xq: 0, f: 0, g: 0, gs: 0, t0: f.t, n: 0 };
+        if (!p) p = P[K] = { s: f.b, q: 0, o: 0, ev: 0, xv: 0, xq: 0, f: 0, g: 0, gs: 0, t0: f.t, n: 0, xs: [] };
         p.ev += left * f.p; p.q += left; p.o += left; p.f += fee; p.n++;
       }
     });
-    function done(p, y) { var t = mk(y, p.s, p.q, p.ev / p.q, p.xv / p.xq, p.t0, p.t1, o); t.f = p.f; if (p.gs) t.g = p.g; if (p.n > 2) t.n = p.n; out.push(t); }
+    function done(p, y) { var t = mk(y, p.s, p.q, p.ev / p.q, p.xv / p.xq, p.t0, p.t1, o); t.f = p.f; if (p.gs) t.g = p.g; if (p.n > 2) t.n = p.n; var z = parts(p.xs); if (z.length > 1) t.xs = z; out.push(t); }
     Object.keys(P).forEach(function () { open++; });
     return { trades: out.sort(function (a, b) { return a.t1 - b.t1; }), bad: bad, flip: false, agree: null, open: open, other: other };
   };
+  /* the closes of one position: same prices together, [[price, share of the position in %]…], the first dozen */
+  function parts(L) { var o = [], q = sum(L.map(function (x) { return x[1]; })); L.forEach(function (x) { var l = o[o.length - 1]; if (l && Math.abs(l[0] / x[0] - 1) < 2e-4) { l[0] = (l[0] * l[1] + x[0] * x[1]) / (l[1] + x[1]); l[1] += x[1]; } else o.push([x[0], x[1]]); }); return o.slice(0, 12).map(function (x) { return [+x[0].toPrecision(10), +(100 * x[1] / q).toFixed(2)]; }); }
   /* one call for a table: header, mapping and kind, ready for the preview */
   J.sniff = function (rows, name) {
     var h = J.findHeader(rows); if (h.at < 0) return null;
-    var H = rows[h.at], map = J.columns(H), body = rows.slice(h.at + 1), src = J.looksLike(H), tv = map.id != null && /trade ?#|trade number/i.test(H[map.id] || '') && body.slice(0, 6).some(function (r) { return /entry|exit/i.test(r[map.side] || ''); });
+    var H = rows[h.at], map = J.columns(H), body = rows.slice(h.at + 1), src = J.looksLike(H), nm = src ? '' : J.named(name), tv = map.id != null && /trade ?#|trade number/i.test(H[map.id] || '') && body.slice(0, 6).some(function (r) { return /entry|exit/i.test(r[map.side] || ''); });
     var kind = tv || (map.e != null && map.x != null) ? 'trades' : 'fills', tcol = map.t != null ? map.t : map.t1 != null ? map.t1 : map.t0, dmy = tcol == null ? null : J.dayFirst(body.slice(0, 400).map(function (r) { return r[tcol]; }));
     if (src === 'Hyperliquid') dmy = true;
     var sy = ''; if (map.sym == null) { var m = /(?:^|[_ -])([A-Z0-9]{2,12}(?:USDT|USDC|USD|EUR)(?:\.P)?)(?=[_ .-]|$)/.exec(String(name || '').toUpperCase()); if (m) sy = m[1]; }
     /* two-times tables of a buyer and a seller (Tradovate): the earlier side opened the trade */
     var hh = H.map(function (x) { return latin(x).toLowerCase(); }), bp = hh.indexOf('buyprice'), sp = hh.indexOf('sellprice'), bt = hh.indexOf('boughttimestamp'), stt = hh.indexOf('soldtimestamp');
     if (bp >= 0 && sp >= 0 && bt >= 0 && stt >= 0) { body = body.map(function (r) { var long = J.time(r[bt]) <= J.time(r[stt]); return [r[map.sym], long ? 'long' : 'short', r[hh.indexOf('qty')], long ? r[bp] : r[sp], long ? r[sp] : r[bp], long ? r[bt] : r[stt], long ? r[stt] : r[bt], r[hh.indexOf('pnl')]]; }); H = ['Symbol', 'Side', 'Qty', 'Entry price', 'Exit price', 'Open time', 'Close time', 'PnL']; map = J.columns(H); kind = 'trades'; }
-    return { head: H, body: body, map: map, kind: kind, src: src, tv: tv, dmy: dmy, sym: sy, utc: H.some(function (x) { return /utc/i.test(x); }), spot: kind === 'fills' && map.g == null && !body.slice(0, 50).some(function (r) { return /open|close|long|short/i.test(map.side == null ? '' : r[map.side]); }) };
+    return { head: H, body: body, map: map, kind: kind, src: src || nm, nm: nm, tv: tv, dmy: dmy, sym: sy, utc: H.some(function (x) { return /utc/i.test(x); }), spot: kind === 'fills' && map.g == null && !body.slice(0, 50).some(function (r) { return /open|close|long|short/i.test(map.side == null ? '' : r[map.side]); }) };
   };
   /* Hyperliquid's own list of an address's fills (public, read-only) */
   J.hyper = function (A) {
@@ -384,7 +393,7 @@
   };
   /* prepare a list once: every view reads the same figures */
   J.rows = function (L, jr) {
-    return L.map(function (t) { var ru = jr && jr[t.j] ? jr[t.j].ru : 0, c = J.calc(t, ru), h = J.hr(t, c); return { t: t, net: c.net, gross: c.gross, risk: c.risk, R: c.R, est: c.est, m: c.m, heat: h ? h.heat : null, run: h ? h.run : null, at: t.t1 || t.t0 || 0 }; }).sort(function (a, b) { return a.at - b.at || (a.t.id < b.t.id ? -1 : 1); });
+    return L.map(function (t) { var ru = jr && jr[t.j] ? jr[t.j].ru : 0, c = J.calc(t, ru), h = J.hr(t, c); var af = h && t.af ? inR(t, c, t.af.b) : null; return { t: t, net: c.net, gross: c.gross, risk: c.risk, R: c.R, est: c.est, m: c.m, heat: h ? h.heat : null, run: h ? h.run : null, full: h ? Math.max(h.run, af == null ? 0 : af) : null, at: t.t1 || t.t0 || 0 }; }).sort(function (a, b) { return a.at - b.at || (a.t.id < b.t.id ? -1 : 1); });
   };
 
   /* ---------------------------------------------------------------- statistics */
@@ -461,10 +470,10 @@
     if (sl && (t.x - t.e) * t.s < 0 && Math.abs(t.x - t.e) >= Math.abs(t.e - sl) * 0.8) { var w8 = t.t1 + Math.max(4 * HR, Math.min(7 * DAY, 2 * (t.t1 - t.t0))), bs = null; P.forEach(function (b) { if (b[0] < t.t1 || b[0] >= w8) return; var v = t.s > 0 ? b[2] : b[3]; if (bs == null || (v - bs) * t.s > 0) bs = v; }); if (bs) o.afs = bs; }
     return o;
   };
-  /* one rule on one trade. rule: {sl: 'orig' or a % of price, ts: [[R, share %]…] targets, be: move the stop to the entry after this R, h: longest hold in hours}.
+  /* one rule on one trade. rule: {sl: 'orig' (k: how many times your own distance, 1 if not said) or a % of price, ts: [[R, share %]…] targets, be: move the stop to the entry after this R, h: longest hold in hours}.
      The stop comes first when a candle holds both; a gap through a level fills at the candle's open; costs are the trade's own, in R. */
   J.replay = function (t, P, rule) {
-    var d = rule.sl === 'orig' ? (t.sl > 0 ? Math.abs(t.e - t.sl) : 0) : t.e * rule.sl / 100; if (!(d > 0) || !P.length) return null;
+    var d = rule.sl === 'orig' ? (t.sl > 0 ? Math.abs(t.e - t.sl) * (rule.k > 0 ? rule.k : 1) : 0) : t.e * rule.sl / 100; if (!(d > 0) || !P.length) return null;
     var stop = t.e - t.s * d, left = 1, R = 0, be = false, ts = (rule.ts || []).filter(function (x) { return x[0] > 0 && x[1] > 0; }).map(function (x) { return [x[0], x[1] / 100]; }).sort(function (a, b) { return a[0] - b[0]; }), k = 0, last = t.e, why = 'open', start = P[0][0], end = null;
     var cost = t.q > 0 ? ((t.f || 0) - (t.u || 0)) / (t.q * (t.cm || 1) * d) : 0;
     for (var i = 0; i < P.length && left > 1e-9; i++) {
@@ -481,24 +490,30 @@
 
   /* ---------------------------------------------------------------- a thousand futures drawn from the visitor's own results */
   J.rng = function (seed) { var s = seed >>> 0; return function () { s += 0x6D2B79F5; var x = s; x = Math.imul(x ^ x >>> 15, x | 1); x ^= x + Math.imul(x ^ x >>> 7, x | 61); return ((x ^ x >>> 14) >>> 0) / 4294967296; }; };
-  /* o: {R: [..] or win (0–1), aw, al (average win and loss in R); n trades, risk % per trade, paths, seed, ruin: the fall in % that counts as ruin} */
+  /* o: {R: [..] (f: [..] the risk % of each of them, when they differ) or win (0–1), aw, al (average win and loss in R); n trades, risk % per trade, paths, seed, ruin: the fall in % that counts as ruin} */
   J.monte = function (o) {
     var r = J.rng(o.seed || 7), N = o.paths || 1000, n = o.n, f = o.risk / 100, fin = [], dds = [], ruin = 0, neg = 0, S = [], step = Math.max(1, Math.floor(n / 60));
     for (var p = 0; p < N; p++) {
       var c = 1, top = 1, dd = 0, line = [1], hit = false;
-      for (var i = 0; i < n; i++) { var x = o.R && o.R.length ? o.R[Math.floor(r() * o.R.length)] : r() < o.win ? o.aw : -o.al; c = Math.max(0, c * (1 + f * x)); if (c > top) top = c; var q = 1 - c / top; if (q > dd) dd = q; if (o.ruin && c <= 1 - o.ruin / 100) hit = true; if ((i + 1) % step === 0 || i === n - 1) line.push(c); }
+      for (var i = 0; i < n; i++) { var k = o.R && o.R.length ? Math.floor(r() * o.R.length) : -1, x = k >= 0 ? o.R[k] : r() < o.win ? o.aw : -o.al; c = Math.max(0, c * (1 + (k >= 0 && o.f ? o.f[k] / 100 : f) * x)); if (c > top) top = c; var q = 1 - c / top; if (q > dd) dd = q; if (o.ruin && c <= 1 - o.ruin / 100) hit = true; if (!o.lite && ((i + 1) % step === 0 || i === n - 1)) line.push(c); }
       fin.push(c); dds.push(dd); S.push(line); if (hit) ruin++; if (c < 1) neg++;
     }
-    var bands = [0.05, 0.25, 0.5, 0.75, 0.95].map(function (z) { return S[0].map(function (_, i) { return quant(S.map(function (l) { return l[i]; }), z); }); });
+    if (o.lite) return { neg: neg / N };                                       /* only the chance of ending below the start */
+    var cols = S[0].map(function (_, i) { return Float64Array.from(S, function (l) { return l[i]; }).sort(); }), bands = [0.05, 0.25, 0.5, 0.75, 0.95].map(function (z) { return cols.map(function (c) { var i = (N - 1) * z, l = Math.floor(i); return c[l] + (c[Math.min(l + 1, N - 1)] - c[l]) * (i - l); }); });
     return { bands: bands, step: step, med: quant(fin, 0.5), lo: quant(fin, 0.05), hi: quant(fin, 0.95), dd50: quant(dds, 0.5), dd95: quant(dds, 0.95), ruin: ruin / N, neg: neg / N, some: S.slice(0, 24) };
   };
+
+  /* trades a week in the visitor's own record; null under 5 trades or a week */
+  J.perWeek = function (A) { if (A.length < 5) return null; var w = (A[A.length - 1].at - A[0].at) / (7 * DAY); return w >= 1 ? A.length / w : null; };
+  /* the chance that a month and a quarter end below their start, at so many trades a week */
+  J.odds = function (o, pw) { if (!(pw > 0)) return null; var n = Math.max(1, Math.round(pw * 52 / 12)), g = function (k) { return J.monte(Object.assign({}, o, { n: Math.min(3000, k), paths: k > 400 ? 600 : 2000, ruin: 0, lite: 1 })).neg; }; return { n: n, m: g(n), q: g(3 * n) }; };
 
   /* ---------------------------------------------------------------- what the journal says about its owner. Each finding: {id, n, d (R), p, lv}.
      lv 3: at least 20 trades and a difference chance alone makes in fewer than 5 of 100 tries · 2: at least 10 trades · 1: fewer, only a hint */
   function grade(n, p) { return n >= 20 && p != null && p < 0.05 ? 3 : n >= 10 ? 2 : 1; }
   J.insights = function (A, o) {
     o = o || {}; var F = [], X = A.filter(function (r) { return r.R != null; }), Rs = function (a) { return a.map(function (r) { return r.R; }); };
-    function cmp(id, a, b, x) { if (a.length < 4 || b.length < 4) return; var w = J.welch(Rs(a), Rs(b)), d = mean(Rs(a)) - mean(Rs(b)); if (Math.abs(d) < 0.1) return; F.push(Object.assign({ id: id, n: a.length, a: mean(Rs(a)), b: mean(Rs(b)), d: d, p: w ? w.p : null, lv: grade(Math.min(a.length, b.length), w && w.p) }, x || {})); }
+    function cmp(id, a, b, x) { if (a.length < 4 || b.length < 4) return; var w = J.welch(Rs(a), Rs(b)), d = mean(Rs(a)) - mean(Rs(b)); if (Math.abs(d) < 0.1) return; F.push(Object.assign({ id: id, n: a.length, a: mean(Rs(a)), b: mean(Rs(b)), d: d, p: w ? w.p : null, lv: grade(Math.min(a.length, b.length), w && w.p), rows: a }, x || {})); }
     if (X.length < 5) return F;
     var rk = X.filter(function (r) { return r.risk > 0 && !r.est; }), md = quant(rk.map(function (r) { return r.risk; }), 0.5);
     if (md) cmp('size', rk.filter(function (r) { return r.risk > md * 1.5; }), rk.filter(function (r) { return r.risk <= md * 1.5; }));
@@ -514,20 +529,22 @@
     J.group(X, function (r) { return r.t.md; }).forEach(function (g, _, S) { if (S.length === 2 && g.s.exp > Math.min(S[0].s.exp, S[1].s.exp)) return; cmp('mood', g.a, X.filter(function (r) { return r.t.md && r.t.md !== g.k; }), { k: g.k }); });
     cmp('sure', X.filter(function (r) { return r.t.cv >= 4; }), X.filter(function (r) { return r.t.cv && r.t.cv <= 3; }));
     var H = X.filter(function (r) { return r.run != null; }), W = H.filter(function (r) { return r.R > 0; });
-    if (W.length >= 5) { var give = mean(W.map(function (r) { return Math.max(0, r.run - r.R); })); if (give > 0.3) F.push({ id: 'give', n: W.length, d: -give, v: sum(W.map(function (r) { return r.R; })) / sum(W.map(function (r) { return Math.max(r.run, r.R); })), p: null, lv: W.length >= 20 ? 3 : grade(W.length, null) }); }
-    var tr = H.filter(function (r) { return r.run >= 1 && r.R <= 0; }); if (H.length >= 8 && tr.length / H.length >= 0.1) F.push({ id: 'trips', n: tr.length, m: H.length, d: sum(tr.map(function (r) { return r.R; })), p: null, lv: tr.length >= 10 ? 3 : 2 });
+    if (W.length >= 5) { var give = mean(W.map(function (r) { return Math.max(0, r.run - r.R); })); if (give > 0.3) F.push({ id: 'give', rows: W, n: W.length, d: -give, v: sum(W.map(function (r) { return r.R; })) / sum(W.map(function (r) { return Math.max(r.run, r.R); })), p: null, lv: W.length >= 20 ? 3 : grade(W.length, null) }); }
+    var tr = H.filter(function (r) { return r.run >= 1 && r.R <= 0; }); if (H.length >= 8 && tr.length / H.length >= 0.1) F.push({ id: 'trips', rows: tr, n: tr.length, m: H.length, d: sum(tr.map(function (r) { return r.R; })), p: null, lv: tr.length >= 10 ? 3 : 2 });
     var sto = X.filter(function (r) { return r.t.af && r.R <= -0.8 && r.t.sl > 0; }), tight = sto.filter(function (r) { return inR(r.t, r, r.t.af.b) >= 1; });
     /* after a stop-out, how often the price went on to at least +1R (the price has already crossed the stop, so the watch runs without it: afs) */
     var so2 = X.filter(function (r) { return r.t.afs > 0 && r.R <= -0.8 && r.risk > 0; }), ti2 = so2.filter(function (r) { return inR(r.t, r, r.t.afs) >= 1; }); if (so2.length >= 5) { sto = so2; tight = ti2; }
-    if (sto.length >= 5 && tight.length / sto.length >= 0.4) F.push({ id: 'tight', n: tight.length, m: sto.length, d: -tight.length, p: null, lv: sto.length >= 20 ? 3 : 2 });
+    if (sto.length >= 5 && tight.length / sto.length >= 0.4) F.push({ id: 'tight', rows: tight, n: tight.length, m: sto.length, d: -tight.length, p: null, lv: sto.length >= 20 ? 3 : 2 });
     var early = X.filter(function (r) { return r.R > 0 && r.t.af; }), more = early.filter(function (r) { return inR(r.t, r, r.t.af.b) - r.R >= 2; });
-    if (early.length >= 5 && more.length / early.length >= 0.3) F.push({ id: 'early', n: more.length, m: early.length, d: -mean(more.map(function (r) { return inR(r.t, r, r.t.af.b) - r.R; })), p: null, lv: early.length >= 20 ? 3 : 2 });
+    if (early.length >= 5 && more.length / early.length >= 0.3) F.push({ id: 'early', rows: more, n: more.length, m: early.length, d: -mean(more.map(function (r) { return inR(r.t, r, r.t.af.b) - r.R; })), p: null, lv: early.length >= 20 ? 3 : 2 });
     var dy = J.group(T, function (r) { return Math.floor((r.t.t0 - (o.off || 0) * MIN) / DAY); }); if (dy.length >= 8) { var mdn = quant(dy.map(function (g) { return g.a.length; }), 0.5), big = []; dy.forEach(function (g) { if (g.a.length > Math.max(2, mdn * 2)) big = big.concat(g.a); }); cmp('many', big, T.filter(function (r) { return big.indexOf(r) < 0; }), { k: mdn }); }
     var hw = quant(T.filter(function (r) { return r.R > 0; }).map(function (r) { return r.t.t1 - r.t.t0; }), 0.5), hl = quant(T.filter(function (r) { return r.R <= 0; }).map(function (r) { return r.t.t1 - r.t.t0; }), 0.5);
-    if (hw && hl > hw * 1.5 && T.length >= 10) F.push({ id: 'hold', n: T.length, a: hw, b: hl, d: -1, p: null, lv: T.length >= 40 ? 3 : 2 });
-    var st = J.stats(A); if (st.gross > 0 && st.fee > st.gross * 0.2) F.push({ id: 'fees', n: st.n, v: st.fee / st.gross, d: -1, p: null, lv: 3 });
-    var ns = A.filter(function (r) { return r.t.rr == null && !(r.t.sl > 0); }); if (ns.length >= 3) F.push({ id: 'nosl', n: ns.length, m: A.length, d: -1, p: null, lv: 2 });
-    var ut = X.filter(function (r) { return r.R >= 2 && !r.t.pb && !(r.t.tg || []).length; }); if (ut.length >= 3) F.push({ id: 'untag', n: ut.length, d: 0, p: null, lv: 1 });
+    if (hw && hl > hw * 1.5 && T.length >= 10) F.push({ id: 'hold', rows: T.filter(function (r) { return r.R <= 0 && r.t.t1 - r.t.t0 > hw; }), n: T.length, a: hw, b: hl, d: -1, p: null, lv: T.length >= 40 ? 3 : 2 });
+    var st = J.stats(A); if (st.gross > 0 && st.fee > st.gross * 0.2) F.push({ id: 'fees', rows: A.filter(function (r) { return r.t.f > 0; }), n: st.n, v: st.fee / st.gross, d: -1, p: null, lv: 3 });
+    var ns = A.filter(function (r) { return r.t.rr == null && !(r.t.sl > 0); }); if (ns.length >= 3) F.push({ id: 'nosl', rows: ns, n: ns.length, m: A.length, d: -1, p: null, lv: 2 });
+    var ut = X.filter(function (r) { return r.R >= 2 && !r.t.pb && !(r.t.tg || []).length; }); if (ut.length >= 3) F.push({ id: 'untag', rows: ut, n: ut.length, d: 0, p: null, lv: 1 });
+    var rn = J.runners(X); if (rn.length >= 3) F.push({ id: 'runner', rows: rn, n: rn.length, d: 0, v: quant(rn.map(function (r) { return r.full; }), 0.5), p: null, lv: rn.length >= 10 ? 2 : 1 });
+    var dc = J.disc(o.pairs || []); if (dc && dc.n >= 5 && Math.abs(dc.d) >= 0.1) F.push({ id: 'disc', rows: o.pairs.map(function (z) { return z.r; }), n: dc.n, a: dc.me, b: dc.pl, d: dc.d, p: dc.p, lv: grade(dc.n, dc.p) });
     return F.sort(function (a, b) { return b.lv - a.lv || Math.abs(b.d) * b.n - Math.abs(a.d) * a.n; });
   };
 
@@ -553,7 +570,7 @@
   J.toCsv = function (A, names) {
     var iso = function (ms) { return ms ? new Date(ms).toISOString() : ''; };
     return [COLS.join(',')].concat(A.map(function (r) {
-      var t = r.t, ex = {}; ['lo', 'hi', 'hs', 'af', 'afs', 'rk', 'n', 'pt', 'd0', 'rr', 'im'].forEach(function (k) { if (t[k] != null) ex[k] = t[k]; });
+      var t = r.t, ex = {}; ['lo', 'hi', 'hs', 'af', 'afs', 'rk', 'n', 'pt', 'd0', 'rr', 'im', 'xs'].forEach(function (k) { if (t[k] != null) ex[k] = t[k]; });
       return [t.id, t.j, t.y, t.yr, t.mk, t.s > 0 ? 'long' : 'short', t.q, t.e, t.x, iso(t.t0), iso(t.t1), t.sl, t.tp, t.f, t.u, t.g, r.net, r.R, r.heat, r.run, { l: 'live', p: 'paper', b: 'backtest' }[t.k] || 'live', t.src, t.pb ? (names[t.pb] || t.pb) : '', (t.tg || []).join('|'), t.st, t.md, t.cv, t.pl, t.rv ? 1 : '', t.nt, Object.keys(ex).length ? JSON.stringify(ex) : ''].map(cell).join(',');
     })).join('\n') + '\n';
   };
@@ -576,6 +593,7 @@
     N('t0', 9e11, 4.2e12); N('t1', 9e11, 4.2e12); if (!o.t0) o.t0 = null; if (!o.t1) o.t1 = o.t0; if (!o.t1) return null;
     ['sl', 'tp', 'lo', 'hi', 'afs'].forEach(function (k) { N(k, 1e-15, 1e15); }); N('f', -1e12, 1e12); N('u', -1e12, 1e12); N('g', -1e15, 1e15); N('cv', 1, 5); N('rk', 0, 100); N('n', 1, 1e6); if (!o.f) o.f = 0;
     if (t.hs === 1 || t.hs === 'm' || t.hs === 'n') o.hs = t.hs; if (t.af && typeof t.af === 'object' && t.af.b > 0) o.af = { b: +t.af.b, w: +t.af.w || 0, h: +t.af.h || 0, x: t.af.x ? 1 : 0 };
+    if (Array.isArray(t.xs)) { var xs = t.xs.filter(function (x) { return Array.isArray(x) && x[0] > 0 && x[0] < 1e15 && x[1] > 0 && x[1] <= 100; }).slice(0, 12).map(function (x) { return [+x[0], +x[1]]; }); if (xs.length > 1) o.xs = xs; }
     S('yr', 40); S('mk', 4); S('src', 24); S('nt', 1200); S('md', 16); S('st', 8); S('pb', 24); S('pbn', 60); S('pl', 40); S('j', 8); S('im', 24); if (t.rv) o.rv = 1; if (t.pt) o.pt = 1; if (t.d0) o.d0 = 1;
     if (Array.isArray(t.tg)) { var g = t.tg.filter(function (x) { return typeof x === 'string' && x.trim(); }).map(function (x) { return x.trim().slice(0, 40); }).slice(0, 8); if (g.length) o.tg = g; }
     return o;
@@ -601,7 +619,7 @@
     me.head = function () {
       var h = get(HEAD, null); if (!h || typeof h !== 'object') h = {}; var js = (Array.isArray(h.js) ? h.js : []).filter(function (x) { return x && /^[a-z0-9]{1,6}$/.test(x.id); }).slice(0, 5).map(function (x) { return { id: x.id, n: String(x.n || '').slice(0, 40), cu: x.cu === 'T' ? 'T' : '$', bal: x.bal > 0 ? +x.bal : null, ru: x.ru > 0 ? +x.ru : null, pa: x.pa ? 1 : 0 }; });
       if (!js.some(function (x) { return x.id === '1'; })) js.unshift({ id: '1', n: '', cu: '$', bal: null, ru: null, pa: 0 });
-      return { js: js, act: h.act === '*' || js.some(function (x) { return x.id === h.act; }) ? h.act : '1', pb: (Array.isArray(h.pb) ? h.pb : []).map(J.book).filter(Boolean).slice(0, 40), wk: h.wk && typeof h.wk === 'object' ? h.wk : {}, hl: Array.isArray(h.hl) ? h.hl.filter(function (x) { return x && /^0x[0-9a-fA-F]{40}$/.test(x.a); }).slice(0, 5) : [], rl: Array.isArray(h.rl) ? h.rl.slice(0, 12) : [] };
+      return { js: js, act: h.act === '*' || js.some(function (x) { return x.id === h.act; }) ? h.act : '1', pb: (Array.isArray(h.pb) ? h.pb : []).map(J.book).filter(Boolean).slice(0, 40), wk: h.wk && typeof h.wk === 'object' ? h.wk : {}, hl: Array.isArray(h.hl) ? h.hl.filter(function (x) { return x && /^0x[0-9a-fA-F]{40}$/.test(x.a); }).slice(0, 5) : [], rl: (Array.isArray(h.rl) ? h.rl : []).map(J.rule).filter(Boolean).slice(0, 12) };
     };
     me.saveHead = function (h) { put(HEAD, h); };
     function keys() { var o = []; for (var i = 0; i < ls.length; i++) { var k = ls.key(i); if (k.indexOf(T) === 0) o.push(k); } return o; }
@@ -636,11 +654,100 @@
     me.size = function () { var n = 0; keys().forEach(function (k) { n += ls.getItem(k).length; }); return n; };
     return me;
   };
+  /* the same trade from two places (an address and a file, two exports): same coin and side, closed (and opened, when both say) within two
+     minutes, size within 1%, prices within 0.1%. Never within one source: there two such trades are two trades. */
+  function origin(t) { return (t.im || '') + '|' + (t.src || ''); }
+  J.twin = function (a, b) {
+    var n = function (x, y, d) { return Math.abs(x - y) <= d * Math.max(Math.abs(x), Math.abs(y)); }; if (a.y !== b.y || a.s !== b.s || a.rr != null || b.rr != null || a.d0 || b.d0 || origin(a) === origin(b)) return false;
+    return Math.abs(a.t1 - b.t1) <= 2 * MIN && (!a.t0 || !b.t0 || Math.abs(a.t0 - b.t0) <= 2 * MIN) && n(a.q, b.q, 0.01) && n(a.e, b.e, 0.001) && n(a.x, b.x, 0.001);
+  };
   /* new trades into a list: what is already there is skipped, or refreshed (prices, times and results) keeping everything the visitor wrote */
   J.merge = function (L, N, jid, refresh) {
-    var by = {}, add = 0, upd = 0, dup = 0; L.forEach(function (t) { if (t.j === jid) { by[t.id] = t; by[J.key(t)] = t; } });
-    N.forEach(function (t) { t = J.clean(t); if (!t) return; t.j = jid; var o = by[t.id] || by[J.key(t)]; if (!o) { by[t.id] = by[J.key(t)] = t; L.push(t); add++; return; } dup++; if (refresh && o.qi == null) { ['q', 'e', 'x', 't0', 't1', 'f', 'u', 'g', 'n'].forEach(function (k) { if (t[k] != null) o[k] = t[k]; }); ['lo', 'hi', 'hs', 'af', 'afs'].forEach(function (k) { delete o[k]; }); ['sl', 'tp'].forEach(function (k) { if (o[k] == null && t[k] != null) o[k] = t[k]; }); upd++; } });
-    return { add: add, dup: dup, upd: upd };
+    var by = {}, add = 0, upd = 0, dup = 0, near = 0, B = {}, hit = {}; L.forEach(function (t) { if (t.j === jid) { by[t.id] = t; by[J.key(t)] = t; (B[t.y + t.s] = B[t.y + t.s] || []).push(t); } });
+    N.forEach(function (t) { t = J.clean(t); if (!t) return; t.j = jid; var o = by[t.id] || by[J.key(t)]; if (!o) { var w = (B[t.y + t.s] || []).filter(function (z) { return !hit[z.id] && J.twin(z, t); })[0]; if (w) { hit[w.id] = 1; dup++; near++; return; } by[t.id] = by[J.key(t)] = t; L.push(t); add++; return; } dup++; if (refresh && o.qi == null) { ['q', 'e', 'x', 't0', 't1', 'f', 'u', 'g', 'n', 'xs'].forEach(function (k) { if (t[k] != null) o[k] = t[k]; }); ['lo', 'hi', 'hs', 'af', 'afs'].forEach(function (k) { delete o[k]; }); ['sl', 'tp'].forEach(function (k) { if (o[k] == null && t[k] != null) o[k] = t[k]; }); upd++; } });
+    return { add: add, dup: dup, upd: upd, near: near };
+  };
+  /* the whole file in one line: the net of all its trades and how many of them had no result of their own, so prices gave it */
+  J.total = function (L) { var n = 0, d = 0; L.forEach(function (t) { var c = J.calc(t, 0); if (c.net != null) n += c.net; if (t.g == null && t.rr == null) d++; }); return { n: L.length, net: n, der: d }; };
+
+  /* ---------------------------------------------------------------- more questions to one's own record */
+  /* wins and losses in a row, in order: [[1 or −1, how many]…] */
+  J.streaks = function (A) { var o = []; A.forEach(function (r) { var v = r.R != null ? r.R : r.net; if (v == null) return; var s = v > 0 ? 1 : -1, l = o[o.length - 1]; if (l && l[0] === s) l[1]++; else o.push([s, 1]); }); return o; };
+  /* the style of trades nobody has named yet. Winners by how long they were held: under 1 hour, under 24, longer. Losers were cut short, so the
+     distance of the stop says it: up to 0.5% of the price, 0.75 to 2%, from 3%; what lies between, or has no stop or time, stays open */
+  J.sorter = function (A) {
+    var o = { list: [], un: 0, scalp: 0, day: 0, swing: 0 }; A.forEach(function (r) {
+      var t = r.t, v = r.R != null ? r.R : r.net, st = null; if (t.st) return;
+      if (v > 0) { if (t.t0 && !t.d0) { var h = (t.t1 - t.t0) / HR; st = h < 1 ? 'scalp' : h < 24 ? 'day' : 'swing'; } }
+      else if (t.sl > 0 && t.e > 0) { var d = 100 * Math.abs(t.e - t.sl) / t.e; st = d <= 0.5 ? 'scalp' : d >= 0.75 && d <= 2 ? 'day' : d >= 3 ? 'swing' : null; }
+      if (st) { o[st]++; o.list.push({ t: t, st: st }); } else o.un++;
+    }); return o;
+  };
+  /* own exits beside the plan left alone. Z: [{r, me, pl}] in R. d = the mean difference; lo … hi hold it with 90% confidence; p two-sided */
+  J.disc = function (Z) { if (!Z.length) return null; var D = Z.map(function (z) { return z.me - z.pl; }), g = J.edge(D); return { n: Z.length, me: mean(Z.map(function (z) { return z.me; })), pl: mean(Z.map(function (z) { return z.pl; })), d: mean(D), up: D.filter(function (x) { return x > 0; }).length / D.length, lo: g ? g.lo : null, hi: g ? g.hi : null, p: g ? 2 * Math.min(g.p, 1 - g.p) : null }; };
+  /* does sureness mean anything? The slope of R over sureness 1–5: a step of 0.1R and more either way is a verdict, less is flat */
+  J.calib = function (A) {
+    var X = A.filter(function (r) { return r.R != null && r.t.cv; }), by = J.group(X, function (r) { return r.t.cv; }).map(function (g) { return { k: +g.k, n: g.a.length, win: g.s.win, exp: g.s.exp }; }).sort(function (a, b) { return a.k - b.k; }), n = X.length; if (n < 10 || by.length < 2) return { n: n, by: by, v: null };
+    var mx = mean(X.map(function (r) { return r.t.cv; })), my = mean(X.map(function (r) { return r.R; })), xy = 0, xx = 0, yy = 0; X.forEach(function (r) { var a = r.t.cv - mx, b = r.R - my; xy += a * b; xx += a * a; yy += b * b; });
+    var b = xy / xx, c = yy > 0 ? xy / Math.sqrt(xx * yy) : 0, p = n > 2 && Math.abs(c) < 1 ? 2 * (1 - J.tcdf(Math.abs(c) * Math.sqrt((n - 2) / (1 - c * c)), n - 2)) : yy > 0 ? 0 : 1; return { n: n, by: by, b: b, p: p, v: b >= 0.1 ? 'up' : b <= -0.1 ? 'down' : 'flat' };
+  };
+  /* three habits at the exit, each with its trades and what the market offered beyond the result, in R:
+     trips: was at +1R or more and closed at nothing or less · tight: stopped out, then the price went to +1R or more · early: closed in profit, and 2R or more came after */
+  J.BIAS = ['trips', 'tight', 'early'];
+  J.bias = function (A) {
+    var o = { trips: { of: 0, L: [] }, tight: { of: 0, L: [] }, early: { of: 0, L: [] } }; A.forEach(function (r) {
+      if (r.R == null || !(r.risk > 0)) return; var v;
+      if (r.run != null) { o.trips.of++; if (r.run >= 1 && r.R <= 0) o.trips.L.push({ r: r, v: r.run - r.R }); }
+      if (r.t.afs > 0 && r.R <= -0.8) { o.tight.of++; v = inR(r.t, r, r.t.afs); if (v >= 1) o.tight.L.push({ r: r, v: v - r.R }); }
+      if (r.R > 0 && r.t.af) { o.early.of++; v = inR(r.t, r, r.t.af.b) - r.R; if (v >= 2) o.early.L.push({ r: r, v: v }); }
+    }); J.BIAS.forEach(function (k) { var b = o[k]; b.sum = sum(b.L.map(function (x) { return x.v; })); b.L.sort(function (a, c) { return c.v - a.v; }); b.share = b.of ? b.L.length / b.of : null; }); return o;
+  };
+  /* each mood's usual exit habit: the most frequent of the three, when it had at least 5 chances and came in 3 of 10 */
+  J.moodBias = function (A) { return J.group(A, function (r) { return r.t.md; }).map(function (g) { var b = J.bias(g.a), k = J.BIAS.filter(function (x) { return b[x].of >= 5 && b[x].share >= 0.3; }).sort(function (x, y) { return b[y].share - b[x].share; })[0]; return { k: g.k, n: g.a.length, exp: g.s.exp, b: k || null, share: k ? b[k].share : null, of: k ? b[k].of : null }; }); };
+  /* winning scalps whose move went on to 3R and more, counting what came after the exit */
+  J.runners = function (A) { return A.filter(function (r) { return r.R > 0 && r.t.t0 && !r.t.d0 && r.t.t1 - r.t.t0 < HR && r.t.af && r.full >= 3; }); };
+  /* what winners kept of their best moment, per playbook */
+  J.eff = function (A) { return J.group(A.filter(function (r) { return r.R > 0 && r.run != null; }), function (r) { return r.t.pb || '-'; }).filter(function (g) { return g.a.length >= 3; }).map(function (g) { return { k: g.k, n: g.a.length, v: sum(g.a.map(function (r) { return r.R; })) / sum(g.a.map(function (r) { return Math.max(r.run, r.R); })) }; }).sort(function (a, b) { return a.v - b.v; }); };
+  /* several filters at once. F {name: row → value or values}, sel {name: {value: 1}}: any of a filter's values, all of the filters.
+     The count on a value is what the other filters leave of it */
+  J.cohort = function (A, F, sel) {
+    var K = Object.keys(F), vals = A.map(function (r) { var o = {}; K.forEach(function (k) { var v = F[k](r); o[k] = (Array.isArray(v) ? v : [v]).filter(function (x) { return x != null && x !== ''; }).map(String); }); return o; }), on = K.filter(function (k) { return sel[k] && Object.keys(sel[k]).length; }), n = {}, rows = []; K.forEach(function (k) { n[k] = {}; });
+    A.forEach(function (r, i) { var out = on.filter(function (k) { return !vals[i][k].some(function (v) { return sel[k][v]; }); }); if (!out.length) rows.push(r); K.forEach(function (k) { var ok = !out.length || (out.length === 1 && out[0] === k); vals[i][k].forEach(function (v) { n[k][v] = (n[k][v] || 0) + (ok ? 1 : 0); }); }); }); return { rows: rows, n: n };
+  };
+  /* an account after these results, in this order, at one risk % a trade */
+  J.grow = function (R, risk) { return R.reduce(function (c, x) { return Math.max(0, c * (1 + risk / 100 * x)); }, 1); };
+  /* the same trade twice: sold in parts at each target, and held whole for the last one; null without a stop or a second target */
+  J.ladder = function (t, P, ts) { ts = ts.filter(function (x) { return x[0] > 0 && x[1] > 0; }); if (ts.length < 2) return null; var far = Math.max.apply(null, ts.map(function (x) { return x[0]; })), a = J.replay(t, P, { sl: 'orig', ts: ts }), b = J.replay(t, P, { sl: 'orig', ts: [[far, 100]] }); return a && b ? { a: a.R, b: b.R } : null; };
+  J.partials = function (L) { if (!L.length) return null; var D = L.map(function (x) { return x.a - x.b; }); return { n: L.length, a: mean(L.map(function (x) { return x.a; })), b: mean(L.map(function (x) { return x.b; })), up: D.filter(function (d) { return d > 1e-9; }).length / L.length, eq: D.filter(function (d) { return Math.abs(d) <= 1e-9; }).length }; };
+  /* a rule from storage: known fields, sane values, or null */
+  J.rule = function (o) {
+    if (!o || typeof o !== 'object') return null; var g = function (v, lo, hi) { return typeof v === 'number' && isFinite(v) && v >= lo && v <= hi ? v : 0; }, r = { sl: o.sl === 'orig' ? 'orig' : g(o.sl, 0.01, 90), ts: (Array.isArray(o.ts) ? o.ts : []).filter(function (x) { return Array.isArray(x) && g(x[0], 0.01, 1000) && g(x[1], 0.01, 100); }).map(function (x) { return [x[0], x[1]]; }).slice(0, 5), be: g(o.be, 0.01, 1000), h: g(o.h, 0.01, 9000) }; if (!r.sl) return null;
+    if (r.sl === 'orig' && g(o.k, 0.05, 20) && o.k !== 1) r.k = o.k; if (typeof o.n === 'string' && o.n.trim()) r.n = o.n.replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 40); return r;
+  };
+
+  /* ---------------------------------------------------------------- more on plans */
+  /* a level as people type it: 61200, or 2R = twice the stop's distance beyond the entry */
+  J.level = function (v, e, sl, s) { var m = /^\s*([\d.,٫٬۰-۹٠-٩]+)\s*[rR]\s*$/.exec(String(v == null ? '' : v)), n; if (m) { n = J.num(m[1]); return n > 0 && e > 0 && sl > 0 && (e - sl) * s > 0 ? +(e + n * (e - sl)).toPrecision(10) : null; } n = J.num(v); return isFinite(n) ? n : null; };
+  /* several entries: [[price, share]…] → the average price */
+  J.mid = function (L) { L = L.filter(function (l) { return l[0] > 0 && l[1] > 0; }); var w = sum(L.map(function (l) { return l[1]; })); return w > 0 ? +(sum(L.map(function (l) { return l[0] * l[1]; })) / w).toPrecision(12) : null; };
+  J.wasLate = function (p, t) { return !!(p && p.xp > 0 && t.t0 && !t.d0 && t.t0 > p.at + p.xp * HR); };
+  /* trades that took a plan's entry in the week after the plan had run out, for plans nobody joined: {trade: plan} */
+  J.late = function (P, L) {
+    var used = {}, out = {}; L.forEach(function (t) { if (t.pl) used[t.pl] = 1; }); P.slice().sort(function (a, b) { return b.at - a.at; }).forEach(function (p) {
+      if (used[p.id] || p.cx || !(p.xp > 0) || !(p.e > 0)) return; var s = p.s === 'short' ? -1 : 1, near = Math.max(p.e * 0.005, p.sl > 0 ? Math.abs(p.e - p.sl) * 0.35 : 0), end = p.at + p.xp * HR;
+      L.forEach(function (t) { if (!t.pl && !out[t.id] && t.y === p.c && t.s === s && J.wasLate(p, t) && t.t0 <= end + 7 * DAY && Math.abs(t.e - p.e) <= near) out[t.id] = p.id; });
+    }); return out;
+  };
+  /* every close beside the plan's levels: a level is met within a tenth of the stop's distance (or 0.1% of the price) */
+  J.hits = function (p, t) {
+    var T = p.lad && p.lad.length ? p.lad : p.tp > 0 ? [[p.tp, 100]] : [], tol = Math.max(t.e * 0.001, Math.abs(p.e - p.sl) * 0.1); return (t.xs && t.xs.length ? t.xs : [[t.x, 100]]).map(function (x) {
+      var o = { p: x[0], w: x[1], k: 'own', n: 0 }, best = tol; T.forEach(function (l, i) { var d = Math.abs(l[0] - x[0]); if (d <= best) { best = d; o.k = 'tp'; o.n = i + 1; o.pw = l[1]; } }); if (Math.abs(p.sl - x[0]) <= Math.min(best, tol)) { o.k = 'sl'; o.n = 0; delete o.pw; } if (o.k === 'own' && Math.abs(t.e - x[0]) <= tol) o.k = 'be'; return o;
+    });
+  };
+  /* plans whose every rule was ticked against plans with a rule skipped, by what their trades brought; by: {plan id: row} */
+  J.kept = function (P, by) {
+    var a = [], b = [], per = {}; P.forEach(function (p) { var r = by[p.id]; if (!r || r.R == null || !Array.isArray(p.ck) || !p.ck.length) return; (p.ck.every(function (x) { return x; }) ? a : b).push(r); p.ck.forEach(function (x, i) { if (!x) { var k = (p.pb || '') + '|' + i; (per[k] = per[k] || []).push(r); } }); });
+    return { a: a, b: b, ea: mean(a.map(function (r) { return r.R; })), eb: mean(b.map(function (r) { return r.R; })), per: Object.keys(per).map(function (k) { return { pb: k.split('|')[0], i: +k.split('|')[1], n: per[k].length, e: mean(per[k].map(function (r) { return r.R; })) }; }).sort(function (x, y) { return y.n - x.n; }) };
   };
   return J;
 });

@@ -682,7 +682,7 @@
       }
       if (a.on && a.k === 'multi' && a.sym === sym && a.tf === tf && !(a.exp && Date.now() > a.exp)) {
         var lt = bars[bars.length - 1].t; if (a.bar === lt) return;
-        if (evalMulti(a, bars)) { a.bar = lt; fire(a, P.pair(sym) + ' · ' + condText(a) + (a.msg ? ' · ' + a.msg : '')); }
+        if (evalMulti(a, bars)) { a.bar = lt; fire(a, P.pair(sym) + ' · ' + condText(a) + (a.msg ? ' · ' + a.msg : '')); if (a.st) A.emit('setupfire', a, bars[bars.length - 1].c); }
         return;
       }
       if (!a.on || a.k !== 'ind' || a.sym !== sym || a.tf !== tf || (a.exp && Date.now() > a.exp)) return;

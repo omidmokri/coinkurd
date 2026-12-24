@@ -94,13 +94,16 @@
       if (tf === '4h') return ASK.store(x, '1h', a, b).then(function (r) { return group(r, 4 * HR); }); var f = [], d = new Date(fl(a, DAY)); if (tf === '1d') for (var y = d.getUTCFullYear(); y <= new Date(b - 1).getUTCFullYear(); y++) f.push('1d/' + y); else if (tf === '1h') { d.setUTCDate(1); for (; d.getTime() < b; d.setUTCMonth(d.getUTCMonth() + 1)) f.push('1h/' + d.toISOString().slice(0, 7)); } else { d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7); for (; d.getTime() < b; d = new Date(d.getTime() + 7 * DAY)) f.push('15m/' + d.toISOString().slice(0, 10)); }
       return Promise.all(f.map(function (n) { var p = '/data/fxo/' + x.y + '/' + n + '.json'; if (FILES[p]) return FILES[p]; return FILES[p] = C.get(p).catch(function (z) { return C.get('https://data.entekhab.net' + p).catch(function (q) { if (z.status === 404 || q.status === 404) return []; delete FILES[p]; throw z; }); }); })).then(function (A) { var o = []; A.forEach(function (r) { (Array.isArray(r) ? r : []).forEach(function (k) { var v = k[0] * 1000; if (v >= a && v < b) o.push([v, k[1], k[2], k[3], k[4]]); }); }); return o; });
     },
+    /* shares, oil and copper from the site's own hourly candles; the two US indices from Hyperliquid's public ones */
+    ohlc: function (x, tf, a, b) { return C.SRC.ohlc(x.y, HR, a, b).then(function (r) { return group(r, len(tf)); }); },
+    hyper: function (x, tf, a, b) { var s = len(tf) < 15 * MIN ? MIN : len(tf) < HR ? 15 * MIN : HR; return C.SRC.hyper(x.y, s, a, b).then(function (r) { return group(r, len(tf)); }); },
     demo: function (x, tf, a, b) { return Promise.resolve(group((X.demo && X.demo.paths[x.id]) || [], len(tf)).filter(function (k) { return k[0] >= a && k[0] < b; })); }
   };
-  function sources(x) { return X.demo ? ['demo'] : x.mk === 'fx' ? ['store'] : x.mk === 'c' ? (SAID[x.y] === 'bybit' ? ['bybit', 'binance'] : ['binance', 'bybit']) : []; }
-  function hasTf(x, tf) { return !((X.demo || x.mk === 'fx') && len(tf) < 15 * MIN); }
+  function sources(x) { return X.demo ? ['demo'] : x.mk === 'fx' ? ['store'] : x.mk === 'c' && C.STORE[x.y] ? ['ohlc'] : x.mk === 'c' && C.HYPER[x.y] ? ['hyper'] : x.mk === 'c' ? (SAID[x.y] === 'bybit' ? ['bybit', 'binance'] : ['binance', 'bybit']) : []; }
+  function hasTf(x, tf) { return !((X.demo || x.mk === 'fx') && len(tf) < 15 * MIN) && !(!X.demo && x.mk === 'c' && C.STORE[x.y] && len(tf) < HR); }
   function firstTf(x) { var h = x.t1 - x.t0, L = TF.filter(function (q) { return hasTf(x, q[0]); }); for (var i = 0; i < L.length; i++) if (h / L[i][1] <= 90) return L[i][0]; return '1d'; }
   /* how much one request brings: 1000 candles from an exchange, about as many from the store's files */
-  function page(x, tf) { return x.mk === 'fx' ? { '15m': 14, '1h': 61, '4h': 184, '1d': 730 }[tf] * DAY : 1000 * len(tf); }
+  function page(x, tf) { return x.mk === 'c' && C.STORE[x.y] ? 61 * DAY : x.mk === 'fx' ? { '15m': 14, '1h': 61, '4h': 184, '1d': 730 }[tf] * DAY : 1000 * len(tf); }
   function sits(x, B, L) { for (var i = B.length - 1; i >= 0; i--) if (B[i][0] <= x.t0) return B[i][0] + L > x.t0 - 4 * DAY && x.e <= B[i][2] * 1.004 && x.e >= B[i][3] * 0.996; return false; }
 
   /* ================================================================ the page */

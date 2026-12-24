@@ -425,6 +425,7 @@
       /* owner 2026-12-13: the timeframe matrix and the risk centre live in Tools */
       { sep: 1 }, { label: T('mtfTitle'), icon: 'grid', act: function () { if (P.mtf) P.mtf(); } }, { label: T('rcTitle'), icon: 'scale', act: function () { if (P.riskCentre) P.riskCentre(); } },
       /* owner 2026-12-14: the keyboard shortcuts, each one changeable (keys.js) */
-      { sep: 1 }, { label: T('kbMenu'), icon: 'gear', act: function () { if (P.keysDialog) P.keysDialog(); } }]);
+      { sep: 1 }, { label: T('kbMenu'), icon: 'gear', act: function () { if (P.keysDialog) P.keysDialog(); } }].concat(
+        [{ label: ({ fa: 'دفترچه و تخته', ckb: 'دەفتەر و تەختە', ar: 'المفكرة واللوح' })[A.LANG()] || 'Notes and whiteboard', icon: 'code', act: function () { if (window.ekPad) window.ekPad.open({ key: 1 }); } }], P.lvMenu ? P.lvMenu() : []));
   };
 })();

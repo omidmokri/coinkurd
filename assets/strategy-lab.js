@@ -1,4 +1,5 @@
-/* Strategy lab — write a trading rule, back-test it after costs, then check whether the edge is real.
+/* Author: Omid Dabbaghchi Mokri.
+   Strategy lab — write a trading rule, back-test it after costs, then check whether the edge is real.
    Everything runs in the visitor's browser: prices from Binance spot (data-api.binance.vision), market
    context (Fear & Greed, BTC regime, funding) from /data/lab_context.json.
 
@@ -42,6 +43,8 @@
     vr: ['حجم ÷ میانگین حجم n', 'قەبارە ÷ ناوەندی قەبارە n', 'volume ÷ avg volume n'], atr: ['ATR ٪', 'ATR ٪', 'ATR %'],
     hh: ['بالاترین سقف n کندل قبل', 'بەرزترین لوتکەی n مۆمی پێشوو', 'highest high of prior n'],
     ll: ['پایین‌ترین کف n کندل قبل', 'نزمترین بنی n مۆمی پێشوو', 'lowest low of prior n'],
+    macd: ['MACD (۱۲، ۲۶)', 'MACD (١٢، ٢٦)', 'MACD (12, 26)'], macds: ['خط سیگنال MACD (۹)', 'هێڵی سیگناڵی MACD (٩)', 'MACD signal line (9)'],
+    bbu: ['باند بالای بولینگر', 'باندی سەرەوەی بۆلینگەر', 'upper Bollinger band'], bbl: ['باند پایین بولینگر', 'باندی خوارەوەی بۆلینگەر', 'lower Bollinger band'],
     fng: ['ترس و طمع', 'ترس و تەماح', 'Fear & Greed'], hmm: ['رژیم BTC (مدل احتمالی)', 'دۆخی BTC (مۆدێلی ئەگەری)', 'BTC regime (HMM)'],
     rule: ['رژیم BTC (قاعده‌محور)', 'دۆخی BTC (یاسایی)', 'BTC regime (rules)'], fund: ['فاندینگ ٪', 'فاندینگ ٪', 'funding %'],
     xa: ['از پایین قطع کند', 'لە خوارەوە ببڕێت', 'crosses above'], xb: ['از بالا قطع کند', 'لە سەرەوە ببڕێت', 'crosses below'],
@@ -143,10 +146,11 @@
   // k: kind; p: needs a period; ctx: daily context series; cat: categorical (regime)
   var KINDS = {
     num: {}, close: {}, open: {}, sma: { p: 50 }, ema: { p: 20 }, rsi: { p: 14 }, ret: { p: 10 }, dist: { p: 200 }, vr: { p: 20 },
-    atr: { p: 14 }, hh: { p: 20 }, ll: { p: 20 }, fng: { ctx: 1 }, fund: { ctx: 1 }, hmm: { ctx: 1, cat: 1 }, rule: { ctx: 1, cat: 1 }
+    atr: { p: 14 }, hh: { p: 20 }, ll: { p: 20 },
+    macd: {}, macds: {}, bbu: { p: 20 }, bbl: { p: 20 }, fng: { ctx: 1 }, fund: { ctx: 1 }, hmm: { ctx: 1, cat: 1 }, rule: { ctx: 1, cat: 1 }
   };
-  var LEFT = ['close', 'open', 'sma', 'ema', 'rsi', 'ret', 'dist', 'vr', 'atr', 'fng', 'fund', 'hmm', 'rule'];
-  var RIGHT = ['num', 'close', 'open', 'sma', 'ema', 'rsi', 'ret', 'dist', 'vr', 'atr', 'hh', 'll', 'fng', 'fund'];
+  var LEFT = ['close', 'open', 'sma', 'ema', 'rsi', 'macd', 'macds', 'bbu', 'bbl', 'hh', 'll', 'ret', 'dist', 'vr', 'atr', 'fng', 'fund', 'hmm', 'rule'];
+  var RIGHT = ['num', 'close', 'open', 'sma', 'ema', 'rsi', 'macd', 'macds', 'bbu', 'bbl', 'ret', 'dist', 'vr', 'atr', 'hh', 'll', 'fng', 'fund'];
 
   /* ------------------------------------------------------------------ indicators */
   function sma(a, p) { var o = new Array(a.length).fill(NaN), s = 0; for (var i = 0; i < a.length; i++) { s += a[i]; if (i >= p) s -= a[i - p]; if (i >= p - 1) o[i] = s / p; } return o; }
@@ -160,6 +164,10 @@
     }
     return o;
   }
+  /* the same figures as the live market's alerts (assets/pro/salert.js): averages that skip the empty start, bands of 2 standard deviations */
+  function emaN(a, p) { var i0 = 0; while (i0 < a.length && !isFinite(a[i0])) i0++; return new Array(i0).fill(NaN).concat(ema(a.slice(i0), p)); }
+  function macd(c) { var a = ema(c, 12), b = ema(c, 26); return a.map(function (x, i) { return x - b[i]; }); }
+  function band(c, p, k) { var m = sma(c, p); return m.map(function (x, i) { if (!isFinite(x)) return NaN; var s = 0, mm = 0, j; for (j = i - p + 1; j <= i; j++) mm += c[j]; mm /= p; for (j = i - p + 1; j <= i; j++) s += (c[j] - mm) * (c[j] - mm); return mm + k * Math.sqrt(s / p); }); }
   function atrp(D, p) {
     var n = D.c.length, o = new Array(n).fill(NaN), a = 0;
     for (var i = 1; i < n; i++) {
@@ -183,6 +191,10 @@
       case 'dist': var m = sma(D.c, p); o = D.c.map(function (x, j) { return (x / m[j] - 1) * 100; }); break;
       case 'vr': var mv = sma(D.v, p); o = D.v.map(function (x, j) { return j >= p ? x / mv[j - 1] : NaN; }); break;
       case 'atr': o = atrp(D, p); break;
+      case 'macd': o = macd(D.c); break;
+      case 'macds': o = emaN(macd(D.c), 9); break;
+      case 'bbu': o = band(D.c, p, 2); break;
+      case 'bbl': o = band(D.c, p, -2); break;
       case 'hh': o = new Array(n).fill(NaN); for (i = p; i < n; i++) { var mx = -Infinity; for (var j = i - p; j < i; j++) if (D.h[j] > mx) mx = D.h[j]; o[i] = mx; } break;
       case 'll': o = new Array(n).fill(NaN); for (i = p; i < n; i++) { var mn = Infinity; for (var j2 = i - p; j2 < i; j2++) if (D.l[j2] < mn) mn = D.l[j2]; o[i] = mn; } break;
       default: o = D.ctx[op.k] || new Array(n).fill(NaN);
@@ -341,9 +353,10 @@
       s: { coin: 'BTC', tf: '4h', from: '2022-01-01', side: 'short', entryMode: 'all', exitMode: 'any', sl: 4, tp: 6, hold: 30,
         entry: [{ a: { k: 'rsi', p: 14 }, op: '>', b: { k: 'num', v: 78 } }], exit: [{ a: { k: 'rsi', p: 14 }, op: '<', b: { k: 'num', v: 50 } }] } }
   ];
+  var PLUS = window.SLP || null;                          // assets/strategy-plus.js: plain words, R, unseen data, forward tests, alerts
   function clone(x) { return JSON.parse(JSON.stringify(x)); }
   var ST = clone(PRESETS[0].s); ST.fee = 0.1; ST.slip = 0.05;
-  try { if (location.hash.length > 3) { var hs = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(1))))); if (hs && hs.entry) ST = Object.assign(ST, hs); } } catch (e) { }
+  try { if (location.hash.length > 3) { var hs = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(1))))); if (hs && hs.entry) { hs = PLUS ? PLUS.clean(Object.assign({}, ST, hs)) : null; if (hs) ST = hs; } } } catch (e) { }
   var OPT = { par: '', min: 20, max: 40, step: 5 };
   var LAST = null, BUSY = false;
 
@@ -387,7 +400,7 @@
   }
   function render() {
     var L = lang(); root.dir = L === 'en' ? 'ltr' : 'rtl'; root.lang = L;
-    var h = '<div class="rc-card sl-form">';
+    var h = (PLUS ? PLUS.top() : '') + '<div class="rc-card sl-form">';
     h += '<div class="sl-pre"><b>' + t('presets') + ':</b> ' + PRESETS.map(function (p) { return '<button type="button" class="rc-btn2" data-pre="' + p.id + '">' + esc(p.n[{ fa: 0, ckb: 1, en: 2 }[L]]) + '</button>'; }).join(' ') + '</div>';
     h += '<div class="sl-row">' +
       '<label>' + t('coin') + '<input class="sl-coin" list="sl-coins" value="' + esc(ST.coin) + '" style="width:96px" dir="ltr"><datalist id="sl-coins">' + COINS.map(function (c) { return '<option value="' + c + '">'; }).join('') + '</datalist></label>' +
@@ -431,8 +444,8 @@
     else if (x.classList.contains('wf-n')) { OPT[x.getAttribute('data-o')] = +x.value; }
   });
   root.addEventListener('click', function (e) {
-    var b = e.target.closest('button'); if (!b) return;
-    if (b.hasAttribute('data-pre')) { var pr = PRESETS.filter(function (p) { return p.id === b.getAttribute('data-pre'); })[0]; ST = Object.assign(clone(pr.s), { fee: ST.fee, slip: ST.slip }); LAST = null; OPT.par = ''; render(); return; }
+    var b = e.target.closest('button'); if (!b || b.hasAttribute('data-slp')) return;
+    if (b.hasAttribute('data-pre')) { var pr = PRESETS.filter(function (p) { return p.id === b.getAttribute('data-pre'); })[0]; ST = Object.assign(clone(pr.s), { fee: ST.fee, slip: ST.slip }); LAST = null; OPT.par = ''; if (PLUS) PLUS.forget(); render(); return; }
     if (b.hasAttribute('data-add')) { ST[b.getAttribute('data-add')].push({ a: { k: 'rsi', p: 14 }, op: '<', b: { k: 'num', v: 30 } }); render(); return; }
     if (b.hasAttribute('data-del')) { var ps = b.getAttribute('data-del').split('.'); ST[ps[0]].splice(+ps[1], 1); render(); return; }
     if (b.classList.contains('pm-run')) { runPerm(+root.querySelector('.pm-n').value || 200); return; }
@@ -452,7 +465,7 @@
 
   /* ------------------------------------------------------------------ run */
   function load() {
-    var from = Date.parse((ST.from || '2018-01-01') + 'T00:00:00Z'), warm = 250 * { '1d': 86400000, '4h': 14400000, '1w': 604800000 }[ST.tf];
+    var from = Date.parse((ST.from || '2018-01-01') + 'T00:00:00Z'), warm = (PLUS ? PLUS.warm(ST) : 250) * { '1d': 86400000, '4h': 14400000, '1w': 604800000 }[ST.tf];
     return Promise.all([klines(ST.coin, ST.tf, Math.max(Date.parse('2017-08-01T00:00:00Z'), from - warm)), context()]).then(function (r) {
       var D = attachCtx(r[0], ST.coin), a = 0; while (a < D.t.length && D.t[a] < from) a++;
       return { D: D, a: a };
@@ -489,6 +502,7 @@
       h += '<h3>' + t('trades') + '</h3><div class="rc-tbl"><table><thead><tr>' + cols.map(function (c) { return '<th>' + c + '</th>'; }).join('') + '</tr></thead><tbody>' + rows.join('') + '</tbody></table></div>';
     }
     h += '</section>';
+    if (PLUS) h += PLUS.result(X);
     h += mcHTML(R.trades);
     // permutation
     h += '<section class="rc-sec"><h2>' + t('perm') + '</h2><p class="rc-lead">' + t('perm_lead') + '</p><div class="sl-row"><label>' + t('perm_n') +
@@ -667,7 +681,9 @@
     }, 20);
   }
 
+  if (PLUS) PLUS.join({ root: root, lang: lang, t: t, esc: esc, nf: nf, pc: pc, loc: loc, fdate: fdate, backtest: backtest, last: function () { return LAST; }, st: function () { return ST; }, redraw: render,
+    set: function (s) { ST = clone(s); LAST = null; OPT.par = ''; render(); }, data: function (st, from) { return Promise.all([klines(st.coin, st.tf, Math.max(Date.parse('2017-08-01T00:00:00Z'), from)), context()]).then(function (r) { return attachCtx(r[0], st.coin); }); } });
   // test hook (used by the site's own checks; harmless for visitors)
-  window.__slab = { backtest: backtest, stats: stats, permute: permute, rng: rng, rsi: rsi, sma: sma, overfit: overfit, ncdf: ncdf, ninv: ninv };
-  render();
+  window.__slab = { backtest: backtest, stats: stats, permute: permute, rng: rng, rsi: rsi, sma: sma, overfit: overfit, ncdf: ncdf, ninv: ninv, series: series, run: run, PRESETS: PRESETS };
+  render(); if (PLUS) PLUS.work();
 })();
