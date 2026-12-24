@@ -1,10 +1,7 @@
-# -*- coding: utf-8 -*-
-# Omid Dabbaghchi Mokri: pictures from the live site as the bot makes them (nothing is sent)
-import sys, time, os, requests
+# Omid Dabbaghchi Mokri: what the live site serves, and the trade behind message 288703
+import sys, time, requests
 sys.path.insert(0, "scripts"); import bot_signals as B
-os.makedirs("out", exist_ok=True); h = requests.get(B.SITE + "/market/").text; print("live", h.count("ours.js?v=23"), h.count("pine.js?v=18"))
-for ind, s, tf, kind in ((B.ROJ, "LINK", "4h", "entry"), (B.ROJ, "LINK", "4h", "exit"), (B.RSI, "BTC", "1h", "exit"), (B.RSI, "BTC", "4h", "entry"), (B.MOKRI, "XRP", "4h", "exit"), (B.ROJ, "SOL", "15m", "entry")):
-    try:
-        sc = B.scene(ind, s, tf); x = [q for q in B.events(ind, s, tf, sc, time.time()) if q["kind"] == kind][-1]
-        tr = B.match(x, sc); lv = B.levels(x, tr, sc); t = time.time(); open(f"out/{ind}.{s}.{kind}.jpg", "wb").write(B.picture(x, tr, sc, lv)); print(ind, s, x["code"], round(time.time() - t), lv); open(f"out/{ind}.{s}.{kind}.txt", "w").write(B.words(x, tr, lv))
-    except Exception as e: print("FAILED", ind, repr(e)[:400])
+h = requests.get(B.SITE + "/market/").text; print("live", h.count("ours.js?v=23"), h.count("pine.js?v=18"))
+sc = B.scene(B.RSI, "DOGE", "1h"); print([t for t in sc["TR"] if t["et"] > time.time() - 86400])
+for t in sc["T"]: print([c.get("tx") for c in t["cells"]])
+k = requests.get(B.BINANCE[0] + "/api/v3/klines", params={"symbol": "DOGEUSDT", "interval": "1h", "limit": 4}).json(); print([(time.strftime("%H:%M", time.gmtime(q[0] / 1000)), q[1:5]) for q in k])
