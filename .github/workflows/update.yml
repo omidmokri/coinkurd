@@ -651,12 +651,19 @@ jobs:
       - name: Keep the articles not due yet out of the published site
         continue-on-error: true
         run: python scripts/seo_hold_articles.py --hold "$RUNNER_TEMP/held-articles"
+      # GitHub Pages takes 1 GB; build caches nothing on the site opens stay in the repository only (scripts/pages_exclude.txt)
+      - name: Leave the build caches out of the package
+        continue-on-error: true
+        run: python scripts/pages_trim.py --hold "$RUNNER_TEMP/held-build"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: "." }
       - name: Put the held articles back (the steps below read the queue)
         if: always()
         run: python scripts/seo_hold_articles.py --restore "$RUNNER_TEMP/held-articles"
+      - name: Put the build caches back
+        if: always()
+        run: python scripts/pages_trim.py --restore "$RUNNER_TEMP/held-build"
 
       # GitHub drops most of our scheduled runs: a "every 15 minutes" cron fired about once every
       # three hours, so prices, the friction score, the correlation matrix, the hype half-life, the

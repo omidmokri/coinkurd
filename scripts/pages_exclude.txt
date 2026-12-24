@@ -1,0 +1,18 @@
+# Author: Omid Dabbaghchi Mokri
+# Left out of the package that goes to GitHub Pages (scripts/pages_trim.py). They stay in the repository.
+# One path per line, from the site's root. Only what the site is BUILT from and nothing opens from the live site belongs
+# here. Before a line is added, look for readers on every side: pages and their scripts (paths put together in code
+# too), sw.js and the offline / Bluetooth copy, the Android and Windows apps, the extension, the bots, server/, the
+# IPFS copy. Not for this list, although they look like it: tests/ (the Windows app opens tests/mesh-emu/),
+# entekhab-bot/ (its pages link its documents), scripts/ (the steps after the upload run from it).
+
+# translation caches: the built pages and /i18n/, /assets/pro/l10n/ already carry their text
+data/i18n
+data/i18n_ar.json
+data/translations.json
+data/pro_l10n
+
+# the YouTube booklet, its Word files and the subtitles: made by yt-*.yml, linked from no page
+data/yt-book
+data/yt-docs
+data/yt-subs
