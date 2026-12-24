@@ -1,18 +1,19 @@
 #!/usr/bin/env bash
-# The twice-daily picture report on instagram.com/coin_kurd, from Omid's own server (Contabo) — Author: Omid Dabbaghchi Mokri.
-# Installs server/instagram: one small Python service with no open port. It asks for one thing, the Instagram key; the key
+# The twice-daily picture report on instagram.com/coin_kurd and Entekhab's Facebook Page, from Omid's own server (Contabo),
+# through his free Buffer account — Author: Omid Dabbaghchi Mokri.
+# Installs server/instagram: one small Python service with no open port. It asks for one thing, the Buffer key; the key
 # is not shown while you paste it and is kept only in /etc/entekhab/instagram/token (root and this service).
-# Then it tries everything with a real report except the last step: nothing appears on the page.
+# Then it tries everything with a real report except the last step: nothing appears on Instagram or Facebook.
 #   bash instagram.sh        install and test; automatic posting stays off
 #   bash instagram.sh on     the same, and turn automatic posting on if every test passed
-# Run again any time: Enter keeps the saved key.
+# Run again any time: Enter keeps the saved key. A Facebook Page connected later is added by:  entekhab-instagram check
 set -euo pipefail
-COMMIT="670a8c7c2348e182e59a1bc99e7f570859a4988f"; SAMPLE="24b41b644211733ebe414303fb668e05380f0295"
+COMMIT="7021bc44213a780047a4247a5a8bbd3471582652"; SAMPLE="24b41b644211733ebe414303fb668e05380f0295"
 DIR=/opt/entekhab/instagram; BOT=/opt/entekhab/tgbot/data; CFG=/etc/entekhab/instagram; IGID=10902; BUID=10901
 say(){ echo; echo "== $*"; }; ok(){ echo "[ok] $*"; }; die(){ echo "[!!] $*"; exit 1; }
 [ "$(id -u)" = 0 ] || die "run as root"
 exec 9>/run/entekhab-instagram.lock; flock -n 9 || die "another install is running"
-echo "=== Entekhab Instagram poster — $(date -u '+%F %H:%M UTC') — $(hostname) ==="
+echo "=== Entekhab picture report → Instagram and Facebook — $(date -u '+%F %H:%M UTC') — $(hostname) ==="
 
 say "1/5 what this needs"
 command -v docker >/dev/null || die "Docker is missing"
@@ -20,7 +21,7 @@ command -v docker >/dev/null || die "Docker is missing"
 docker inspect -f '{{.State.Running}}' entekhab-tgbot 2>/dev/null | grep -q true || die "the Telegram bot is not running (entekhab-tgbot status)"
 ok "the Telegram bot runs here"
 
-say "2/5 the Instagram key"
+say "2/5 the Buffer key"
 install -d -m 711 /etc/entekhab
 getent passwd "$IGID" >/dev/null || useradd -r -u "$IGID" -U -M -d /nonexistent -s /usr/sbin/nologin entekhab-instagram
 install -d -m 750 -o root -g "$IGID" "$CFG"
@@ -28,7 +29,7 @@ install -d -m 750 -o root -g "$IGID" "$CFG"
 echo "paste the key and press Enter (nothing shows while you paste)$([ -s "$CFG/token" ] && echo '; only Enter keeps the saved one')"
 KEY=""; read -rs KEY <&3 || true; KEY=$(printf '%s' "$KEY" | tr -d '[:space:]')
 if [ -n "$KEY" ]; then
-  [[ "$KEY" =~ ^[A-Za-z0-9_-]{60,600}$ ]] || die "that is not an Instagram key"
+  [[ "$KEY" =~ ^[A-Za-z0-9._~+/=-]{20,600}$ ]] || die "that is not a Buffer key"
   (umask 077; printf '%s' "$KEY" > "$CFG/token.new"); chown "root:$IGID" "$CFG/token.new"; chmod 640 "$CFG/token.new"; mv "$CFG/token.new" "$CFG/token"
 fi
 unset KEY; [ -s "$CFG/token" ] || die "no key yet"
@@ -39,8 +40,8 @@ install -d -m 755 -o "$BUID" -g "$BUID" "$BOT/instagram" "$BOT/instagram/bot"
 install -d -m 755 -o "$IGID" -g "$IGID" "$BOT/instagram/poster"
 mkdir -p "$DIR"; cd "$DIR"
 get(){ curl -fsSL "https://raw.githubusercontent.com/omidmokri/coinkurd/$COMMIT/server/instagram/$1" -o "$1.new"; echo "$2  $1.new" | sha256sum -c --quiet || die "$1 did not match its checksum"; mv "$1.new" "$1"; chmod 644 "$1"; }
-get instagram.py aab32b8542ad192db2b53a41fbd590b10429b60a128268ab110f58205f2ae5dd
-get docker-compose.yml c48f9675fb8e34e56a6384bbaddc10c94137512d2e90864bb9043dc78998e3b4
+get instagram.py 74d6091accacad29787eac755e1a3ddbd3ba35b02525e6444264d52c38092471
+get docker-compose.yml 72af57b1914d34e1787197470194ca94670c3f644c8c0ba1ac06c5cedf28f391
 echo "IG_SAMPLE=$SAMPLE" > .env
 cat > /usr/local/bin/entekhab-instagram <<'HLP'
 #!/usr/bin/env bash
