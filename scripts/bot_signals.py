@@ -1,0 +1,686 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Signals of the indicators in the group, with a picture and an explanation (owner's request, 2026-12-24).
+Author: Omid Dabbaghchi Mokri.
+
+A TradingView alert reaches the Cloudflare Worker entekhab-tv (cloudflare/tv-webhook). This job reads the stored alerts
+(GET /alerts), and each new one becomes one post in topic 33983 («تحلیل و ترید») of @Coin_Kurd_Group:
+
+  * the picture is entekhab.net/market itself, opened in a headless browser with the indicator on it: exactly what the
+    closed engine drew on Omid's own server, nothing added to the drawing. A strip above says which market and what
+    happened, a strip below repeats the levels the indicator wrote on the chart.
+  * the text says in plain Persian and Sorani what the short code of the alert means.
+  * levels (entry, stop, targets) are read from the engine's drawing, and only when its own trade fits the alert (same
+    code, same candle, same price). When it does not fit, the picture is the plain chart and no level is written.
+  * parts of one position answer the first post of that position.
+  * when the picture is not ready in PIC_WAIT seconds the text goes out alone and the picture is put on it later.
+
+Only what the engine publishes is read (drawings and trades), never any code. Nothing old is sent: the first run writes
+down its time and starts from there. Every sent alert is written to the ledger before the next one, so none goes twice.
+
+Look without posting:  python scripts/bot_signals.py OUT_DIR [how many]
+"""
+import base64
+import hashlib
+import html
+import io
+import json
+import logging
+import os
+import re
+import sys
+import threading
+import time
+from datetime import datetime, timedelta, timezone
+
+import requests
+
+log = logging.getLogger("signals")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FEED = os.environ.get("SIGNALS_FEED", "https://entekhab-tv.omid-mokri.workers.dev/alerts")
+ENGINES = ("https://77-216-236-152.sslip.io/v1/", "https://sig.entekhab.net/v1/")
+SITE = "https://entekhab.net"
+BINANCE = ("https://data-api.binance.vision", "https://api.binance.com")
+TOPIC = int(os.environ.get("SIGNALS_TOPIC", "33983"))
+UA = {"User-Agent": "entekhab-bot/1.0 (+https://entekhab.net)"}
+EVERY, PIC_WAIT, PIC_GIVEUP, LATEST = 15, 75, 16 * 60, 6 * 3600
+TEHRAN, ERBIL = timezone(timedelta(hours=3, minutes=30)), timezone(timedelta(hours=3))
+
+COINS = {"BTC": ("بیت‌کوین", "بیتکۆین"), "ETH": ("اتریوم", "ئیتێریۆم"), "SOL": ("سولانا", "سۆلانا"), "BNB": ("بی‌ان‌بی", "بی ئێن بی"),
+         "XRP": ("ریپل", "ڕیپڵ"), "ADA": ("کاردانو", "کاردانۆ"), "DOGE": ("دوج‌کوین", "دۆجکۆین"), "AVAX": ("آوالانچ", "ئاڤالانچ"),
+         "LINK": ("چین‌لینک", "چەینلینک"), "TON": ("تون‌کوین", "تۆنکۆین")}
+TFS = {"60": "1h", "240": "4h", "1D": "1d", "D": "1d", "15": "15m", "1h": "1h", "4h": "4h", "1d": "1d"}
+TF_FA = {"15m": "۱۵ دقیقه", "1h": "۱ ساعته", "4h": "۴ ساعته", "1d": "روزانه"}
+TF_KU = {"15m": "١٥ خولەکی", "1h": "١ کاتژمێری", "4h": "٤ کاتژمێری", "1d": "ڕۆژانە"}
+SEC = {"15m": 900, "1h": 3600, "4h": 14400, "1d": 86400}
+# the names an alert may carry -> the indicator's id on the engine
+NAMES = {"روژ کردستان": "kurdistan-roj", "kurdistan roj": "kurdistan-roj"}
+SHOWN = {"kurdistan-roj": ("روژ کردستان", "ڕۆژی کوردستان")}
+CODE = re.compile(r"^(MK)?([LS])(x|a|b|c|h|r)?$")
+
+
+def esc(x):
+    return html.escape(str(x), quote=False)
+
+
+def fa(x):
+    return str(x).translate(str.maketrans("0123456789.%", "۰۱۲۳۴۵۶۷۸۹٫٪"))
+
+
+def ku(x):
+    return str(x).translate(str.maketrans("0123456789.", "٠١٢٣٤٥٦٧٨٩."))
+
+
+def num(v):
+    """a price as the exchange writes it: about five significant digits, no needless zeros"""
+    v = float(v)
+    d = 2 if v >= 1000 else 3 if v >= 10 else 4 if v >= 0.1 else 6
+    s = f"{v:.{d}f}"
+    s = s.rstrip("0").rstrip(".") if "." in s and v < 1000 else s
+    return f"{v:,.2f}" if v >= 1000 else s
+
+
+def key_of(a):
+    return hashlib.sha1("|".join(str(a.get(k)) for k in ("at", "symbol", "tf", "side", "price", "text")).encode()).hexdigest()[:16]
+
+
+# --------------------------------------------------------------- the alert
+def read(a):
+    """one stored alert -> what it says, or None when it is not a signal we can stand behind"""
+    m = re.match(r"^([A-Z0-9]{2,12}?)(USDT|USD)(\.P)?$", str(a.get("symbol") or ""))
+    tf, side, price = TFS.get(str(a.get("tf"))), str(a.get("side") or "").lower(), a.get("price")
+    if not m or m.group(1) not in COINS or tf not in TF_FA or side not in ("buy", "sell"):
+        return None
+    if not isinstance(price, (int, float)) or not price > 0 or not isinstance(a.get("at"), (int, float)):
+        return None
+    name, _, code = (str(a.get("text") or "")).partition("|")
+    name, code = name.strip(), code.strip()
+    ind = NAMES.get(name) or NAMES.get(name.lower())
+    c = CODE.match(code)
+    x = {"id": key_of(a), "at": a["at"] / 1000, "sym": m.group(1), "quote": m.group(2), "tf": tf, "side": side, "price": float(price),
+         "ind": ind, "code": code if c else "", "part": "", "kind": "", "dir": "", "mk": False}
+    if c:
+        x["mk"], x["dir"], x["part"] = bool(c.group(1)), "long" if c.group(2) == "L" else "short", c.group(3) or ""
+        x["kind"] = "exit" if x["part"] else "entry"
+        if (x["kind"] == "entry") != ((x["dir"] == "long") == (side == "buy")):
+            return None                                   # the code and the side contradict each other
+    elif code.startswith("Close "):                        # TradingView's own name for an exit without a code
+        x["kind"], x["dir"] = "exit", "long" if side == "sell" else "short"
+    return x
+
+
+def family(x):
+    return ("MK" if x["mk"] else "") + ("L" if x["dir"] == "long" else "S")
+
+
+def fits_market(x):
+    """the alert's price against Binance's own candles of that minute; None when Binance does not answer"""
+    if x["quote"] != "USDT":
+        return True
+    t = int(x["at"] // 60 * 60)
+    for b in BINANCE:
+        try:
+            r = requests.get(b + "/api/v3/klines", params={"symbol": x["sym"] + "USDT", "interval": "5m", "startTime": (t - 900) * 1000,
+                                                            "limit": 5}, headers=UA, timeout=15)
+            if r.ok and r.json():
+                k = r.json()
+                lo, hi = min(float(q[3]) for q in k), max(float(q[2]) for q in k)
+                return lo * 0.985 <= x["price"] <= hi * 1.015
+        except Exception as ex:
+            log.info("binance: %s", ex)
+    return None
+
+
+# --------------------------------------------------------------- the engine's drawing
+def times(x):
+    t = [x[0]]
+    for d in x[2:]:
+        t.append(t[-1] + d * x[1])
+    return t
+
+
+def scene(ind, sym, tf):
+    for base in ENGINES:
+        try:
+            r = requests.get(base + "scene/" + ind, params={"s": sym, "tf": tf}, headers=dict(UA, origin=SITE), timeout=40)
+            j = r.json() if r.ok else {}
+            if j.get("v") == 3 and isinstance(j.get("x"), list) and len(j["x"]) > 50:
+                return j
+        except Exception as ex:
+            log.info("engine %s: %s", base[8:30], str(ex)[:120])
+    return None
+
+
+def near(a, b, tol=0.004):
+    return bool(a) and bool(b) and abs(a / b - 1) <= tol
+
+
+def match(x, sc):
+    """the engine's own trade behind this alert: same code, same candle, same price"""
+    sec, best = SEC[x["tf"]], None
+    for t in sc.get("TR") or []:
+        if t.get("q", 0) > 0 and x["dir"] == "short" or t.get("q", 0) < 0 and x["dir"] == "long":
+            continue
+        if x["kind"] == "entry":                           # filled at the close of its candle, so one candle later
+            if t.get("ei") == x["code"] and -sec <= x["at"] - (t["et"] + sec) <= 1.5 * sec and near(t.get("ep"), x["price"]):
+                best = t
+        elif t.get("xt"):
+            same = t.get("xi") == x["code"] if x["code"] else str(t.get("xi") or "").startswith("Close ")
+            if same and -60 <= x["at"] - t["xt"] <= 2.2 * sec and near(t.get("xp"), x["price"]):
+                best = t
+    return best
+
+
+def levels(x, tr, sc):
+    """entry, stop and targets of that trade as the indicator drew and wrote them; what it did not write stays out"""
+    up, e = x["dir"] == "long", tr["ep"]
+    o = {"entry": e, "stop": None, "tps": [], "now": None}
+    if not x["mk"]:                                        # flat lines that start at the entry candle: stop and targets
+        ys = [g["y1"] for g in sc.get("G") or [] if g.get("x1") == tr["et"] and g.get("y1") == g.get("y2") and g.get("x2", 0) > tr["et"]]
+        win = sorted({y for y in ys if (y > e) == up and not near(y, e, 1e-5)}, reverse=not up)
+        lose = [y for y in ys if (y < e) == up and not near(y, e, 1e-5)]
+        o["tps"], o["stop"] = win[:2], lose[0] if len(set(lose)) == 1 else None
+    else:                                                  # the pattern engine writes its ladder: «پایه», TP1, TP2 …
+        base, tps, top = None, {}, 9
+        for t in sc.get("T") or []:
+            c = [str(q.get("tx") or "") for q in t.get("cells") or []]
+            if "حداکثر هدف" in c:
+                m = re.search(r"TP(\d)", c[c.index("حداکثر هدف") + 1] if c.index("حداکثر هدف") + 1 < len(c) else "")
+                top = int(m.group(1)) if m else 9
+        for q in sc.get("L") or []:
+            tx = str(q.get("tx") or "")
+            m = re.match(r"^پایه\s+([\d.]+)$", tx)
+            base = float(m.group(1)) if m else base
+            m = re.match(r"^(?:✓ )?TP(\d)\s+([\d.]+)", tx)
+            if m and "مشروط" not in tx:
+                tps[int(m.group(1))] = float(m.group(2))
+        # the ladder on the chart belongs to the newest pattern: it is this trade's only when its base line starts with it
+        own = base and any(near(g["y1"], base, 1e-3) and g["y1"] == g.get("y2") and 0 <= g["x1"] - tr["et"] <= 20 * SEC[x["tf"]]
+                           for g in sc.get("G") or [])
+        if own and near(base, e, 0.012):
+            o["tps"] = [tps[i] for i in sorted(tps) if i <= top and (tps[i] > e) == up][:4]
+    # the stop as it stands now, from the strip under the chart, only while this same position is open
+    op = [t for t in sc.get("TR") or [] if not t.get("xt") and t["et"] == tr["et"] and t["ei"] == tr["ei"]]
+    if op and not x["mk"]:
+        for t in sc.get("T") or []:
+            c = [str(q.get("tx") or "") for q in t.get("cells") or []]
+            en = next((re.search(r"@ ([\d.]+)", q) for q in c if re.search(r"(خرید|فروش) @ ", q)), None)
+            st = next((re.match(r"^⛔ ([\d.]+)$", q) for q in c if q.startswith("⛔")), None)
+            if en and st and near(float(en.group(1)), e, 0.001):
+                o["now"] = float(st.group(1))
+    legs = [t for t in sc.get("TR") or [] if t["et"] == tr["et"] and t["ei"] == tr["ei"]]
+    total = sum(abs(t["q"]) for t in legs)
+    if x["kind"] == "exit" and total:
+        o["share"] = round(100 * abs(tr["q"]) / total)
+        o["left"] = round(100 * sum(abs(t["q"]) for t in legs if not t.get("xt") or t["xt"] > tr["xt"] or
+                                    (t["xt"] == tr["xt"] and t is not tr and str(t.get("xi")) > str(tr.get("xi")))) / total)
+    o["rr"] = abs(o["tps"][-1] - e) / abs(e - o["stop"]) if o["tps"] and o["stop"] else None
+    return o
+
+
+# --------------------------------------------------------------- the words
+def why_in(x, tr):
+    """why the indicator went in, from the short note on its own trade («▲ style 13T», «▼ △ Z4», «▲ ▱ tunnel»)"""
+    up, ec = x["dir"] == "long", str((tr or {}).get("ec") or "")
+    if not x["mk"]:
+        m = re.search(r"(\d+)T\b", ec)
+        n = int(m.group(1)) if m else 0
+        f = (f"قیمت {fa(n)} بار به یه خط روند خورده بود و این بار کندل " if n else "کندل ") + \
+            ("بالای خط بسته شد؛ یعنی سقف شکست." if up else "زیر خط بسته شد؛ یعنی کف شکست.")
+        k = (f"نرخ {ku(n)} جار بەر هێڵی ڕەوت کەوتبوو و ئەم جارە مۆمەکە " if n else "مۆمەکە ") + \
+            ("لە سەرووی هێڵەکە داخرا." if up else "لە خوارووی هێڵەکە داخرا.")
+        return f, k
+    shape = ("تونل", "تونێل") if "▱" in ec or "tunnel" in ec else ("مثلث", "سێگۆشە") if "△" in ec else ("کنج", "گوێزە") if "◭" in ec else ("الگو", "نەخشە")
+    z = re.search(r"Z(\d)", ec)
+    f = f"قیمت از {'بالای' if up else 'پایین'} {shape[0]} بیرون زد" + (f"، توی ناحیه‌ی {fa(z.group(1))} الگو." if z else ".")
+    k = f"نرخ لە {'سەرەوەی' if up else 'خوارەوەی'} {shape[1]} هاتە دەرەوە" + (f"، لە ناوچەی {ku(z.group(1))}." if z else ".")
+    return f, k
+
+
+WHY_OUT = [  # the note on the engine's exit -> plain words (order matters)
+    (r"^TP2 · RF$", "قیمت به هدف دوم رسید؛ نصف معامله بسته شد و بقیه‌ش بی‌ریسک ادامه داره.", "نرخ گەیشتە ئامانجی دووەم؛ نیوەی مامەڵەکە داخرا."),
+    (r"^TP(\d)? ?🎯", "قیمت به هدف {n} رسید.", "نرخ گەیشتە ئامانجی {n}."),
+    (r"^hard SL$", "قیمت به حد ضرر رسید.", "نرخ گەیشتە وەستاندنی زیان."),
+    (r"^BE/trail$", "قیمت برگشت و به حد ضررِ جابه‌جاشده خورد.", "نرخ گەڕایەوە و بەر وەستاندنی زیانی گوێزراوە کەوت."),
+    (r"^runner trail$", "قیمت به حد ضرر متحرک خورد.", "نرخ بەر وەستاندنی زیانی جووڵاو کەوت."),
+    (r"^edge stop$", "قیمت از لبه‌ی روبه‌روی الگو رد شد و حد ضرر خورد.", "نرخ لە لێواری بەرامبەری نەخشەکە تێپەڕی و مامەڵەکە داخرا."),
+    (r"خروج زیر TP1", "قیمت بعد از هدف‌ها دوباره به پشت هدف اول برگشت.", "نرخ دوای ئامانجەکان گەڕایەوە پشت ئامانجی یەکەم."),
+    (r"شکست ناموفق", "شکست ناموفق بود و قیمت برگشت.", "شکانەکە سەرکەوتوو نەبوو و نرخ گەڕایەوە."),
+]
+ORD_FA, ORD_KU = {"1": "اول", "2": "دوم", "3": "سوم", "4": "چهارم"}, {"1": "یەکەم", "2": "دووەم", "3": "سێیەم", "4": "چوارەم"}
+
+
+def why_out(tr):
+    xc = str((tr or {}).get("xc") or "")
+    for rx, f, k in WHY_OUT:
+        m = re.search(rx, xc)
+        if m:
+            n = m.group(1) if m.groups() and m.group(1) else "1"
+            return f.format(n=ORD_FA.get(n, "")), k.format(n=ORD_KU.get(n, ""))
+    return "", ""
+
+
+def code_means(x):
+    if not x["code"]:
+        return ""
+    d, how = ("خرید" if x["dir"] == "long" else "فروش"), ("شکست الگو" if x["mk"] else "شکست خط روند")
+    if x["kind"] == "entry":
+        return f"{x['code']} یعنی ورود به {d} با {how}."
+    p = {"x": "خروج از", "a": "خروج بخش اول", "b": "خروج بخش دوم", "c": "خروج بخش آخر", "h": "خروج نصف اول", "r": "خروج نصف باقی‌مونده‌ی"}[x["part"]]
+    return f"{x['code']} یعنی {p} {d}ی که با {how} باز شده بود." if x["part"] in "xr" else f"{x['code']} یعنی {p} از {d}ی که با {how} باز شده بود."
+
+
+def head(x):
+    d = "خرید" if x["dir"] == "long" else "فروش" if x["dir"] else ("خرید" if x["side"] == "buy" else "فروش")
+    k = "کڕین" if d == "خرید" else "فرۆشتن"
+    return (f"خروج از {d}", f"دەرچوون لە {k}") if x["kind"] == "exit" else (d, k)
+
+
+def live(x):
+    return f"#ours={x['ind']}&amp;s={x['sym']}&amp;tf={x['tf']}" if x["ind"] else ""
+
+
+def pct(x, entry):
+    v = (x["price"] / entry - 1) * 100 * (1 if x["dir"] == "long" else -1)
+    return v
+
+
+def words(x, tr=None, lv=None, entry=None):
+    """the caption (Persian, then a short Sorani part); every line rests on the alert or on the engine's own trade"""
+    P = f"{x['sym']}/{x['quote']}"
+    h, hk = head(x)
+    t = datetime.fromtimestamp(x["at"], timezone.utc)
+    ico = ("🎯" if tr and "🎯" in str(tr.get("xc")) else "🏁") if x["kind"] == "exit" else "🟢" if x["dir"] == "long" or x["side"] == "buy" else "🔴"
+    n_fa, n_ku = SHOWN.get(x["ind"], ("اندیکاتور کوین کورد", "ئیندیکاتۆری Coin_Kurd"))
+    L = [f"{ico} <b>{h} {COINS[x['sym']][0]}</b> · <code>{P}</code> · {TF_FA[x['tf']]}",
+         f"💵 قیمت: <b>{num(x['price'])}</b>  🕐 {fa(t.astimezone(TEHRAN).strftime('%H:%M'))} تهران · {fa(t.astimezone(ERBIL).strftime('%H:%M'))} هولیر", ""]
+    K = [f"☀️ <b>{hk}ی {COINS[x['sym']][1]}</b> · {TF_KU[x['tf']]} · نرخ {num(x['price'])}"]
+    if x["kind"] == "entry":
+        f, k = why_in(x, tr)
+        L.append(f"📈 <b>چرا؟</b> {f}" if x["dir"] == "long" else f"📉 <b>چرا؟</b> {f}")
+        K.append(k)
+        if lv and lv["tps"]:
+            L.append("🎯 هدف‌ها: " + " · ".join(f"<b>{num(v)}</b>" for v in lv["tps"]))
+        if lv and lv["stop"]:
+            L.append(f"🛑 حد ضرر: <b>{num(lv['stop'])}</b>")
+            if lv["rr"]:
+                L.append(f"⚖️ سود تا هدف آخر {fa(f'{lv['rr']:.1f}')} برابر ضرر احتمالیه.")
+            L.append(f"❌ اگه قیمت به {num(lv['stop'])} برسه، سیگنال باطله.")
+        elif x["mk"]:
+            L.append("❌ اگه قیمت از لبه‌ی روبه‌روی الگو رد بشه، سیگنال باطله.")
+        if lv and (lv["tps"] or lv["stop"]):
+            K.append((f"ئامانج: {' · '.join(num(v) for v in lv['tps'])}" if lv["tps"] else "") +
+                     (f" · وەستاندنی زیان: {num(lv['stop'])}" if lv["stop"] else ""))
+    elif x["kind"] == "exit":
+        L.append(f"ℹ️ این «{'فروش' if x['side'] == 'sell' else 'خرید'}» بستن همون {'خرید' if x['dir'] == 'long' else 'فروش'} قبلیه، نه معامله‌ی تازه.")
+        f, k = why_out(tr)
+        if f:
+            L.append(f"📍 <b>چرا؟</b> {f}")
+            K.append(k)
+        e = (lv or {}).get("entry") or entry
+        if e:
+            v = pct(x, e)
+            L.append(f"{'✅' if v >= 0 else '🩸'} ورود {num(e)}، خروج {num(x['price'])}: {fa(f'{abs(v):.1f}%')} {'سود' if v >= 0 else 'ضرر'}، بدون کارمزد.")
+            K.append(f"چوونەژوورەوە {num(e)}، دەرچوون {num(x['price'])}: {ku(f'{abs(v):.1f}')}٪ {'قازانج' if v >= 0 else 'زیان'}.")
+        if lv and lv.get("share") and lv["share"] < 99:
+            s = f"📦 {fa(lv['share'])}٪ معامله بسته شد"
+            if lv.get("left"):
+                s += f" و {fa(lv['left'])}٪ مونده"
+                if lv.get("now"):
+                    s += f"؛ حد ضررش الان <b>{num(lv['now'])}</b>"
+            L.append(s + ".")
+    else:
+        L.append("📍 این هشدار رو خود اندیکاتور روی تریدینگ‌ویو فرستاده.")
+    m = code_means(x)
+    if m:
+        L.append("🔤 " + m)
+    L += ["", *[q for q in K if q], "", f"📊 {esc(n_fa)} · <a href=\"{SITE}/market/{live(x)}\">چارت زنده روی سایت</a>",
+          "🎓 آموزشیه، توصیه‌ی مالی نیست. · بۆ فێربوونە، ئامۆژگاری دارایی نییە."]
+    return "\n".join(L)
+
+
+# --------------------------------------------------------------- the picture
+CSS_PAGE = """.pm-top,.pm-rtb,.pm-tools,.pm-bot,.pm-side,.pm-rail,.pm-tip,.pm-msg,.pm-toast,#toast,.pm-selbar,.pm-odhud,.pm-macro,header,footer,.ek-fab,#ek-ask,[class*=support],[class*=toast]{display:none!important}
+#pro{position:fixed!important;inset:0!important;height:auto!important;border:0!important;border-radius:0!important;z-index:2147483000!important}
+.pm-leg{display:none!important}"""
+JS_READY = """([id, sym, tf]) => { const P = window.PRO, a = P && P.app && P.app.active(); if (!a || !a.bars || !a.bars.length || a.cfg.sym !== sym || a.cfg.tf !== tf) return false;
+  if (!id) return true; const s = P.ind.OURS && P.ind.OURS.sceneOf('our_' + id.replace(/[^a-z0-9]/g, ''), sym, tf, null); return !!(s && s.st === 'ok' && a.cfg.inds.some(x => x.id === 'our_' + id.replace(/[^a-z0-9]/g, ''))); }"""
+JS_VIEW = """([from, to, pad]) => { const a = window.PRO.app.active(), b = a.bars; const at = t => { let j = 0; for (let i = 0; i < b.length; i++) if (b[i].t <= t) j = i; return j; };
+  const l = at(from), r = at(to); a.chart.timeScale().setVisibleLogicalRange({ from: l - 1, to: r + pad }); return [l, r, b.length, b[r].t, b[r].c]; }"""
+JS_MARK = """([t, price, up, text]) => { const a = window.PRO.app.active(), b = a.bars; let j = 0; for (let i = 0; i < b.length; i++) if (b[i].t <= t) j = i;
+  const x = a.chart.timeScale().logicalToCoordinate(j), y = a.main.priceToCoordinate(price); if (x == null || y == null) return false;
+  const e = document.createElement('div'); e.textContent = (up ? '▲ ' : '▼ ') + text; e.dir = 'ltr';
+  e.style.cssText = 'position:absolute;z-index:50;transform:translate(-50%,' + (up ? '14px' : '-140%') + ');left:' + x + 'px;top:' + y + 'px;background:' + (up ? '#00e5a8' : '#ff4d9a') + ';color:#0b0f17;font:700 14px Vazirmatn;padding:4px 9px;border-radius:7px'; a.box.appendChild(e); return true; }"""
+
+
+def b64(path):
+    with open(os.path.join(ROOT, path), "rb") as f:
+        return base64.b64encode(f.read()).decode()
+
+
+def view(x, tr, sc):
+    """from which candle to which: the whole story of the trade (its line or pattern, the entry, now)"""
+    sec = SEC[x["tf"]]
+    end = int(x["at"] // sec * sec)
+    a = end - 95 * sec
+    if tr:
+        a = min(a, tr["et"] - 30 * sec)
+        for g in sc.get("G") or []:
+            if g.get("x2") == tr["et"] and g.get("y1") != g.get("y2"):       # the trend line this trade broke
+                a = min(a, g["x1"] - 8 * sec)
+        if x["mk"]:
+            for g in sc.get("G") or []:
+                if g.get("w") == 2 and g.get("y1") != g.get("y2") and g["x1"] < tr["et"] <= g["x2"] + 60 * sec:
+                    a = min(a, g["x1"] - 8 * sec)
+    return max(a, end - 150 * sec), end
+
+
+def frame(x, lv, chart_png, tr):
+    """the chart between a strip with the market and what happened and a strip with the levels"""
+    h, _ = head(x)
+    up = x["dir"] == "long" if x["kind"] != "exit" else None
+    col = "#ffd54f" if x["kind"] == "exit" else "#00e5a8" if (up or (not x["dir"] and x["side"] == "buy")) else "#ff4d9a"
+    t = datetime.fromtimestamp(x["at"], timezone.utc)
+    cells = [("قیمت سیگنال", num(x["price"]), col)]
+    if x["kind"] == "exit" and lv:
+        cells.insert(0, ("ورود", num(lv["entry"]), "#e6edf7"))
+        v = pct(x, lv["entry"])
+        cells.append(("نتیجه", f"{'+' if v >= 0 else '−'}{abs(v):.1f}%", "#00e5a8" if v >= 0 else "#ff4d9a"))
+        if lv.get("now") and lv.get("left"):
+            cells.append(("حد ضرر الان", num(lv["now"]), "#ff8a80"))
+    elif lv:
+        cells += [(f"هدف {fa(i + 1)}", num(v), "#ffd54f") for i, v in enumerate(lv["tps"])]
+        if lv["stop"]:
+            cells.append(("حد ضرر", num(lv["stop"]), "#ff8a80"))
+        if lv["rr"]:
+            cells.append(("سود به ضرر", f"{lv['rr']:.1f}", "#e6edf7"))
+    logo = b64("assets/brand/coinkurd-logo.png")
+    coin = ""
+    try:
+        r = requests.get(f"{SITE}/data/logos/{x['sym']}.png", headers=UA, timeout=10)
+        if r.ok and r.headers.get("content-type", "").startswith("image/"):
+            coin = f'<img class=c src="data:image/png;base64,{base64.b64encode(r.content).decode()}">'
+    except Exception:
+        pass
+    n_fa = SHOWN.get(x["ind"], ("", ""))[0]
+    return f"""<!doctype html><html lang=fa dir=rtl><meta charset=utf-8><style>
+@font-face{{font-family:V;font-weight:400;src:url(data:font/ttf;base64,{b64('assets/fonts/Vazirmatn-Regular.ttf')})}}
+@font-face{{font-family:V;font-weight:700;src:url(data:font/ttf;base64,{b64('assets/fonts/Vazirmatn-Bold.ttf')})}}
+*{{box-sizing:border-box;margin:0}}body{{width:1000px;background:#07080c;color:#e6edf7;font-family:V}}
+.top{{height:104px;display:flex;align-items:center;gap:16px;padding:0 24px;border-bottom:1px solid #1c2230}}
+.c{{width:52px;height:52px;border-radius:50%}}.m b{{font-size:32px;line-height:1.1;display:block}}.m span{{font-size:18px;color:#9aa6bb}}
+.tag{{margin-inline-start:auto;text-align:left}}.tag b{{display:inline-block;background:{col};color:#0b0f17;font-size:27px;padding:5px 20px 7px;border-radius:12px}}
+.tag span{{display:block;font-size:16px;color:#9aa6bb;margin-top:5px}}
+.ch{{display:block;width:1000px}}
+.lv{{display:flex;border-top:1px solid #1c2230;height:92px}}.lv div{{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-inline-start:1px solid #1c2230}}
+.lv div:first-child{{border:0}}.lv span{{font-size:16px;color:#9aa6bb}}.lv b{{font-size:27px;direction:ltr}}
+.ft{{display:flex;align-items:center;justify-content:space-between;height:58px;padding:0 24px;border-top:1px solid #1c2230;font-size:18px;color:#c9b27a}}.ft img{{height:46px}}
+</style><body><div class=top>{coin}<div class=m><b><bdi dir=ltr>{x['sym']}/{x['quote']}</bdi></b><span>{TF_FA[x['tf']]} · {n_fa}</span></div>
+<div class=tag><b>{h}</b><span>{fa(t.astimezone(TEHRAN).strftime('%H:%M'))} تهران · {fa(t.astimezone(ERBIL).strftime('%H:%M'))} هولیر</span></div></div>
+<img class=ch src="data:image/png;base64,{base64.b64encode(chart_png).decode()}">
+<div class=lv>{''.join(f'<div><span>{a}</span><b style="color:{c}">{b}</b></div>' for a, b, c in cells)}</div>
+<div class=ft><bdi dir=ltr>entekhab.net/market</bdi><img src="data:image/png;base64,{logo}"><bdi dir=ltr>@Coin_Kurd</bdi></div></body></html>"""
+
+
+def picture(x, tr=None, sc=None, lv=None):
+    """JPEG bytes of the finished card; raises when anything on it would not be right"""
+    from PIL import Image
+    from playwright.sync_api import sync_playwright
+    engine = bool(tr and sc)
+    st = {"v": 1, "layout": "1", "active": 0, "charts": [{"sym": x["sym"], "tf": x["tf"], "type": "candle", "inds": [], "scale": {"mode": 0, "auto": 1}}],
+          "tz": "Asia/Tehran", "side": None, "ev": {"on": 0, "imp": [], "cur": []}}
+    with sync_playwright() as pw:
+        br = pw.chromium.launch(executable_path=os.environ.get("CHROME") or "/usr/bin/google-chrome",
+                                args=["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu", "--font-render-hinting=none"])
+        try:
+            cx = br.new_context(viewport={"width": 1000, "height": 760}, device_scale_factor=2, locale="fa-IR", timezone_id="Asia/Tehran",
+                                service_workers="block")
+            cx.add_init_script("if(!localStorage.getItem('ek_pro')){localStorage.setItem('ck_lang','fa');localStorage.setItem('ek_pro'," + json.dumps(json.dumps(st)) + ")}")
+            pg = cx.new_page()
+            pg.goto(f"{SITE}/market/" + (f"#ours={x['ind']}&s={x['sym']}&tf={x['tf']}" if engine else ""), wait_until="domcontentloaded", timeout=45000)
+            pg.add_style_tag(content=CSS_PAGE)
+            pg.wait_for_function(JS_READY, arg=[x["ind"] if engine else "", x["sym"], x["tf"]], timeout=60000, polling=400)
+            pg.evaluate("document.fonts.ready.then(() => true)")
+            pg.wait_for_timeout(1500)
+            a, b = view(x, tr, sc)
+            # room on the right for the indicator's own table and for the names of its targets
+            pad = round((0.42 if engine else 0.08) * (b - a) / SEC[x["tf"]])
+            got = pg.evaluate(JS_VIEW, [a, b, pad])
+            if got[1] - got[0] < 40 or got[3] != b:
+                raise RuntimeError(f"the chart does not hold the candle of the signal ({got}, {b})")
+            pg.wait_for_timeout(1500)
+            pg.evaluate(JS_VIEW, [a, b, pad])
+            pg.wait_for_timeout(700)
+            if not engine:
+                pg.evaluate(JS_MARK, [b, x["price"], x["side"] == "buy", num(x["price"])])
+            shot = pg.screenshot(type="png")
+            if len(Image.open(io.BytesIO(shot)).convert("RGB").resize((200, 150)).getcolors(40000) or []) < 60:
+                raise RuntimeError("the chart came out empty")
+            q = br.new_page(viewport={"width": 1000, "height": 1014}, device_scale_factor=2)
+            q.set_content(frame(x, lv, shot, tr), wait_until="load")
+            q.evaluate("document.fonts.ready.then(() => true)")
+            png = q.screenshot(type="png", full_page=True)
+        finally:
+            br.close()
+    out = io.BytesIO()
+    Image.open(io.BytesIO(png)).convert("RGB").save(out, "JPEG", quality=92)
+    return out.getvalue()
+
+
+def understand(x):
+    """(trade, scene, levels) from the engine, each None when it has nothing that fits this alert (yet)"""
+    if not x["ind"]:
+        return None, None, None
+    sc = scene(x["ind"], x["sym"], x["tf"])
+    tr = match(x, sc) if sc else None
+    return (tr, sc, levels(x, tr, sc)) if tr else (None, sc, None)
+
+
+# --------------------------------------------------------------- the job
+class Desk:
+    """the alerts that wait, what was sent, and the first post of every open position; kept in one small file"""
+
+    def __init__(self, home, post, edit, tell=lambda text: None):
+        self.path, self.post, self.edit, self.tell = os.path.join(home, "ledger.json"), post, edit, tell
+        os.makedirs(home, exist_ok=True)
+        try:
+            with open(self.path, encoding="utf-8") as f:
+                self.d = json.load(f)
+        except FileNotFoundError:
+            self.d = {"since": time.time(), "sent": {}, "pos": {}, "later": {}}
+            self.save()
+        self.jobs, self.told = {}, 0
+
+    def save(self):
+        with open(self.path + ".new", "w", encoding="utf-8") as f:
+            json.dump(self.d, f, ensure_ascii=False)
+        os.replace(self.path + ".new", self.path)
+
+    def done(self, i, mid=0):
+        self.d["sent"][i] = [int(time.time()), mid]
+        for k in sorted(self.d["sent"], key=lambda k: self.d["sent"][k][0])[:-600]:
+            del self.d["sent"][k]
+        self.save()
+
+    def look(self, alerts, now=None):
+        """new alerts -> jobs, oldest first"""
+        now = now or time.time()
+        for a in sorted(alerts, key=lambda a: a.get("at") or 0):
+            i = key_of(a)
+            if i in self.d["sent"] or i in self.jobs or not isinstance(a.get("at"), (int, float)) or a["at"] / 1000 < self.d["since"]:
+                continue
+            x = read(a)
+            ok = fits_market(x) if x and now - x["at"] < LATEST else False
+            if ok is None and now - x["at"] < 600:
+                continue                                    # Binance did not answer: asked again on the next round
+            if not x or ok is False:
+                log.warning("alert not posted: %s", json.dumps(a, ensure_ascii=False)[:300])
+                self.done(i)
+                if str(a.get("symbol")) != "TEST" and now - self.told > 1800:    # at most one note in half an hour
+                    self.told = now
+                    self.tell("⚠️ یه هشدار تریدینگ‌ویو توی گروه گذاشته نشد، چون با بازار یا کدهای اندیکاتور جور نبود:\n" + esc(json.dumps(a, ensure_ascii=False)[:300]))
+                continue
+            self.jobs[i] = {"x": x, "seen": now, "entry": self.entry_of(x, alerts)}
+
+    @staticmethod
+    def entry_of(x, alerts):
+        """the entry this exit belongs to, from the alerts alone: the last one of the same kind with no same exit after it"""
+        if x["kind"] != "exit" or not x["code"]:
+            return None
+        e = None
+        for q in filter(None, (read(a) for a in sorted(alerts, key=lambda a: a.get("at") or 0) if (a.get("at") or 0) / 1000 < x["at"])):
+            if (q["sym"], q["tf"], q["ind"]) != (x["sym"], x["tf"], x["ind"]) or not q["code"]:
+                continue
+            if q["kind"] == "entry":
+                e = q["price"] if family(q) == family(x) else None
+            elif q["code"] == x["code"]:
+                e = None
+        return e
+
+    def place(self, x, tr):
+        fam = family(x)
+        if tr and tr.get("ei"):
+            fam = tr["ei"]
+        return f"{x['ind']}|{x['sym']}|{x['tf']}|{fam}"
+
+    def send(self, i, j, tr, sc, lv):
+        x, img = j["x"], None
+        text = words(x, tr, lv, j["entry"])
+        try:
+            img = picture(x, tr, sc if tr else None, lv)
+        except Exception as ex:
+            log.warning("no picture for %s %s %s: %s", x["sym"], x["tf"], x["code"], str(ex)[:200])
+            if tr and time.time() - j["seen"] < PIC_WAIT:
+                return                                      # once more on the next round
+        k = self.place(x, tr)
+        p = self.d["pos"].get(k)
+        root = p["mid"] if p and x["kind"] == "exit" and time.time() - p["at"] < 90 * 86400 else None
+        self.done(i)                                        # written before the call: a restart in between never sends it twice
+        state, mid = self.post(text, img, root)
+        if state == "no":                                   # surely not sent: it stays in the line
+            del self.d["sent"][i]
+            self.save()
+            return
+        self.done(i, mid)
+        if mid and (x["kind"] == "entry" or not root):
+            self.d["pos"][k] = {"mid": mid, "at": int(time.time())}
+        if mid and x["ind"] and not (tr and img):           # the indicator's own picture replaces this one when it is ready
+            self.d["later"][i] = {"x": x, "mid": mid, "entry": j["entry"], "until": time.time() + PIC_GIVEUP}
+        self.save()
+        del self.jobs[i]
+        log.info("signal posted: %s %s %s message %s, %s", x["sym"], x["tf"], x["code"], mid, "with the indicator" if tr else "plain chart" if img else "text")
+
+    def step(self, now=None):
+        now = now or time.time()
+        for i, j in list(self.jobs.items()):
+            x = j["x"]
+            try:
+                tr, sc, lv = understand(x)
+            except Exception as ex:
+                log.info("engine: %s", str(ex)[:160])
+                tr = sc = lv = None
+            if tr or not x["ind"] or now - j["seen"] >= PIC_WAIT:
+                self.send(i, j, tr, sc, lv)
+            if now - x["at"] > LATEST and i in self.jobs:
+                self.done(i)
+                del self.jobs[i]
+        for i, q in list(self.d["later"].items()):
+            x, out = q["x"], now > q["until"]
+            if not out:
+                try:
+                    tr, sc, lv = understand(x)
+                    if tr and self.edit(q["mid"], words(x, tr, lv, q["entry"]), picture(x, tr, sc, lv)):
+                        log.info("picture of the indicator put on message %s", q["mid"])
+                        out = True
+                except Exception as ex:
+                    log.info("later picture: %s", str(ex)[:160])
+            if out:
+                del self.d["later"][i]
+                self.save()
+
+
+_STOP, _IDLE = threading.Event(), threading.Event()
+_IDLE.set()
+
+
+def home():
+    g = os.environ.get("STATE_GIT") or ""
+    return os.path.join(os.path.dirname(g.rstrip("/")), "signals") if g.startswith("/data/") else None
+
+
+def probe(folder):
+    """once a round, posting nothing: can this machine read the feed and the engine and make a picture? The answer (times
+    and yes or no, nothing private) goes into the bot's state branch as signals.json"""
+    o = {"at": int(time.time())}
+    try:
+        al = requests.get(FEED, params={"limit": 200, "by": "bot"}, headers=UA, timeout=20).json().get("alerts") or []
+        o["alerts"] = len(al)
+        x = next(filter(None, map(read, al)))
+        o["market"] = fits_market(x)
+        tr, sc, lv = understand(x)
+        o.update(signal=f"{x['sym']} {x['tf']} {x['code']}", engine=bool(sc), trade=bool(tr))
+        t = time.time()
+        o["picture_kb"] = len(picture(x, tr, sc if tr else None, lv)) // 1024
+        o["seconds"] = round(time.time() - t, 1)
+    except Exception as ex:
+        o["error"] = f"{type(ex).__name__}: {str(ex)[:160]}"
+    log.info("signals check: %s", o)
+    with open(os.path.join(folder, "signals.json"), "w", encoding="utf-8") as f:
+        json.dump(o, f)
+    return o
+
+
+def start(post, edit, tell):
+    """post(text, jpeg or None, message to answer) -> ("ok" | "no" | "unknown", message id); edit(message id, text, jpeg) -> bool"""
+    h = home()
+    if not h:
+        log.info("signals: not on the server, nothing to do here")
+        return
+
+    def loop():
+        desk = Desk(h, post, edit, tell)
+        try:
+            probe(os.environ["STATE_GIT"])
+        except Exception:
+            log.exception("signals check failed")
+        while not _STOP.is_set():
+            _IDLE.clear()
+            try:
+                r = requests.get(FEED, params={"limit": 200, "by": "bot"}, headers=UA, timeout=20)
+                if r.ok:
+                    desk.look(r.json().get("alerts") or [])
+                desk.step()
+            except Exception:
+                log.exception("signals round failed")
+            finally:
+                _IDLE.set()
+            _STOP.wait(EVERY)
+    threading.Thread(target=loop, name="signals", daemon=True).start()
+
+
+def wait_idle(seconds):
+    """the end of the bot's round: no new work, and a post on its way is allowed to finish"""
+    _STOP.set()
+    _IDLE.wait(seconds)
+
+
+def main():
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
+    out, n = sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 2
+    os.makedirs(out, exist_ok=True)
+    al = requests.get(FEED, params={"limit": 200}, headers=UA, timeout=20).json()["alerts"]
+    for a in al[:n]:
+        x = read(a)
+        if not x:
+            continue
+        tr, sc, lv = understand(x)
+        name = os.path.join(out, f"{x['sym']}-{x['tf']}-{x['code'] or 'x'}-{int(x['at'])}")
+        with open(name + ".txt", "w", encoding="utf-8") as f:
+            f.write(words(x, tr, lv, Desk.entry_of(x, al)))
+        with open(name + ".jpg", "wb") as f:
+            f.write(picture(x, tr, sc if tr else None, lv))
+
+
+if __name__ == "__main__":
+    main()

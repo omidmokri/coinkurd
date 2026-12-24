@@ -73,6 +73,7 @@ import bot_psych as PY_  # noqa: E402
 import bot_quotes as QT  # noqa: E402  (quote of the day: Omid's 1000 quotes, data/quotes/)
 import bot_menu as MN  # noqa: E402
 import bot_art as ART  # noqa: E402
+import bot_signals as SG  # noqa: E402  (every TradingView signal in topic 33983 with the indicator's picture and an explanation)
 from bot_i18n import AR, KMR, LANG_NAMES, LANGS, pick, t  # noqa: E402
 
 TOKEN = os.environ.get("REF_BOT_TOKEN") or os.environ.get("TG_BOT_TOKEN") or ""
@@ -1308,6 +1309,31 @@ def group_edit_media(chat_id, mid, img, caption):
                             files={"p": ("coin_kurd.jpg", img, "image/jpeg")}, tries=2)
 
 
+def signal_post(text, img, root):
+    """one signal in its topic, as an answer to the first post of the same position → (state, message id). A call that
+    Telegram may have carried out although its answer never came is "unknown": it is not repeated."""
+    kw = {"chat_id": GROUP, "message_thread_id": SG.TOPIC}
+    if root:
+        kw["reply_parameters"] = {"message_id": root, "allow_sending_without_reply": True}
+    r = {"ok": False}
+    if img:
+        d = dict(kw, caption=fix_amp(text), parse_mode="HTML")
+        if root:
+            d["reply_parameters"] = json.dumps(d["reply_parameters"])
+        r = _with_emoji(GROUP, "caption", d, lambda q: _post_with_retry("sendPhoto", q, files={"photo": ("signal.jpg", img, "image/jpeg")}))
+    if not img or r.get("error_code") == 400:              # no picture, or Telegram refused this one: the text alone
+        d = dict(kw, text=fix_amp(text), parse_mode="HTML", link_preview_options={"is_disabled": True})
+        r = _with_emoji(GROUP, "text", d, lambda q: _post_with_retry("sendMessage", q))
+    if r.get("ok"):
+        return "ok", (r.get("result") or {}).get("message_id") or 0
+    why = str(r.get("description") or "")
+    return ("no" if r.get("error_code") or re.search(r"NewConnection|ConnectTimeout|NameResolution|Max retries", why) else "unknown"), 0
+
+
+def signal_edit(mid, text, img):
+    return bool(group_edit_media(GROUP, mid, img, text).get("ok"))
+
+
 def group_delete(chat_id, mid):
     return tg("deleteMessage", chat_id=chat_id, message_id=mid)
 
@@ -2320,6 +2346,7 @@ def main():
                  lambda p: DP.ai.generate(p, temperature=0.2, max_tokens=3500))   # 07:00 news list, 08:00 calendar
     AL.start(s, API, CHANNEL, sorted(ADMIN_IDS), V.SIG, lambda: (save_state(s), push_state()),
              DP.push_files, MAIN_WT)          # picture report: 07:30 and 19:30 Tehran
+    SG.start(signal_post, signal_edit, lambda text: [send(a, text) for a in sorted(ADMIN_IDS)])
     # Owner's rule (Dec 4): a channel post is sent once, complete, and is never deleted or deleted-and-sent-again.
     # The old one-time picture repair (bot_fixmedia) kept re-sending every new dossier and deleting the original,
     # so it is gone for good.
@@ -2365,6 +2392,7 @@ def main():
             push_state()
             last_push = time.time()
     AL.wait_idle(150)                       # an album being sent is allowed to finish and be recorded
+    SG.wait_idle(120)                       # and so is a signal
     save_state(s)
     push_state()                            # saved here, with a retry on top of other jobs' pushes
     log.info("done: %d updates handled", handled)

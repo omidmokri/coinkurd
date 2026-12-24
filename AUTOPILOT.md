@@ -1930,3 +1930,12 @@ is untouched.
   there; until the book is whole the faculty's exam stays closed. The book itself is in press and never goes into this repository.
 - `/tv/academy.json` is made by `scripts/tv_academy.py`; run it after lessons change.
 - Tests: `python3 tests/test_academy_moves.py`, `node tests/test_academy_progress.mjs` (needs jsdom, after `build_academy.py`).
+- 2026-12-24 · Signals in the group with a picture and an explanation (asked for by the owner: «میخوام وقتی سیگنال به این تاپیک میرسه با عکس اندیکاتور و توضیحات کافی باشه»):
+  `scripts/bot_signals.py`, a thread of the Telegram bot on the server. It reads the TradingView alerts kept by the Worker `entekhab-tv` (GET /alerts) and posts each new one in topic 33983
+  as entekhab.net/market itself with Kurdistan Roj on it, a caption in Persian and Sorani, and the parts of one position as answers to its first post. Levels come only from what the
+  indicator drew for that very trade (`match`, `levels`); no trade that fits: plain chart and no level. No picture in 75 s: plain chart first, the indicator's picture replaces it on the
+  same message within 16 minutes. Ledger: /data/signals/ledger.json on the server (never twice, nothing older than the first start). `signals.json` in the refbot-state branch is the
+  server's own check at the start of every round. Look without posting: `python scripts/bot_signals.py OUT 3`. Tests: `tests/test_bot_signals.py`, `tests/test_tv_webhook.mjs`.
+  The meaning of the codes (from the strategy's own published trades): L/S trend line entry, MKL/MKS pattern entry, x the exit, a/b/c its three parts (4 h), h/r its two halves (1 h).
+  `cloudflare/tv-webhook/worker.js` v2 waits for the owner's Deploy: until then the old plain line still comes beside each post. v2 sends the plain line only when the bot has not asked
+  for 15 minutes, and keeps alerts that arrive in the same second (the old one could overwrite one with the other).
