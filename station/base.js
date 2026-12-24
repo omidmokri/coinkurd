@@ -1,8 +1,8 @@
 /* entekhab.net · the Entekhab world (/station/) — the base: where everything stands, what is solid, what lights up.
    Author: Omid Dabbaghchi Mokri */
-import { T, E, GU, V, col, clamp, lerp, sstep, rng, TAU, hook, unpack, loadTex } from '../assets/arcade/core.js';
+import { T, E, GU, V, col, clamp, lerp, sstep, rng, TAU, hook, unpack } from '../assets/arcade/core.js';
 import { fuse, partMat, nature, leafMat, coinKit } from '../assets/arcade/kit.js';
-import { H, slope, land, lit, HALF } from './land.js';
+import { H, slope, land, lit, HALF, late, lateGo, lateTex } from './land.js';
 
 /* ------------------------------------------------------------------ the plan */
 export const D = {      /* the six districts */
@@ -64,7 +64,7 @@ function cable(pts, c, scene) {
   const u = { uP: { value: 0 }, uL: { value: len }, uC: { value: col(c) }, uTime: GU.uTime }, m = new T.Mesh(g, new T.ShaderMaterial({ uniforms: u, side: T.DoubleSide, vertexShader: 'varying vec2 q;void main(){q=uv;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec2 q;uniform float uP,uL,uTime;uniform vec3 uC;void main(){float e=1.-abs(q.x);float on=step(q.y,uP*uL);float pu=pow(.5+.5*sin(q.y*.35-uTime*5.),10.);float hd=smoothstep(6.,0.,abs(q.y-uP*uL))*step(.001,uP)*step(uP,.999);vec3 c=vec3(.035,.036,.04)*(.6+e);c+=uC*on*(1.1+3.2*pu)*smoothstep(0.,.7,e);c+=vec3(1.,.9,.7)*hd*9.;gl_FragColor=vec4(c,1.);}', polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 })); m.renderOrder = 2; scene.add(m); return { u, len, cv, m, at: k => cv.getPointAt(clamp(k)) };
 }
 export async function buildBase(scene, step) {
-  const M = base.M = await import('../assets/arcade/m-world.js').then(x => unpack(x.default)), r = rng(5); await step(48);
+  const M = base.M = await import('../assets/arcade/m-world.js').then(x => unpack(x.default)), r = rng(5); lateGo(); await step(48);
   const parts = {}, lamps = {}, add = (k, ...g) => { (parts[k] = parts[k] || []).push(...g); }, lamp = (k, x, z, rr, c = '#ffd9a0', p = .30) => { (lamps[k] = lamps[k] || []).push([x, z, rr, c, p]); }, S = addSolid;
   const post = (k, x, z, a) => { add(k, put(M.post, x, H(x, z), z, a)); lamp(k, x + Math.sin(a) * .95, z + Math.cos(a) * .95, 7.5); S({ x, z, r: .14, y0: -50, y1: 90 }); };
   /* the middle */
@@ -106,26 +106,36 @@ export async function buildBase(scene, step) {
 }
 /* under the dome: soil, grass and the oak that grows with every right answer */
 async function gardens(scene) {
-  const nat = await nature(), { x, z, y, r } = base.dome, R = rng(8);
+  const { x, z, y, r } = base.dome, R = rng(8);
   const soil = new T.Mesh(new T.CircleGeometry(r * .985, 64), new T.MeshStandardMaterial({ color: '#4a4a2c', roughness: 1, map: land.grain.map })); soil.geometry.rotateX(-Math.PI / 2); soil.position.set(x, y + .06, z); soil.receiveShadow = true; const uv = soil.geometry.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 7, uv.getY(i) * 7); scene.add(soil);
   /* grass: crossed blades, one draw call */
   const n = [2600, 6000, 11000][E.q], P = [], C = [], I = []; for (let i = 0; i < n; i++) { const a = R() * TAU, q = Math.sqrt(R()) * (r - .7), X = Math.cos(a) * q, Z = Math.sin(a) * q; if (Z > 0 && Math.abs(X) < 1.2) continue; let skip = false; for (let k = 0; k < 3; k++) { const p = base.padAt(k); if (Math.hypot(p[0] - x - X, p[1] - z - Z) < 1.65) skip = true; } if (skip) continue; const h = .07 + R() * R() * .30, b = R() * TAU, w = .008 + R() * .012, s = P.length / 3, g = .35 + R() * .6; P.push(X - Math.cos(b) * w, 0, Z - Math.sin(b) * w, X + Math.cos(b) * w, 0, Z + Math.sin(b) * w, X + Math.sin(b) * h * .5, h, Z - Math.cos(b) * h * .5); C.push(.030 * g, .045 * g, .014 * g, .030 * g, .045 * g, .014 * g, .11 * g, .155 * g, .045 * g); I.push(s, s + 1, s + 2); }
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('color', new T.Float32BufferAttribute(C, 3)); g.setIndex(I); const nn = new Float32Array(P.length); for (let i = 1; i < nn.length; i += 3) nn[i] = 1; g.setAttribute('normal', new T.BufferAttribute(nn, 3)); const gm = new T.Mesh(g, new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide })); gm.position.set(x, y + .07, z); gm.receiveShadow = true; scene.add(gm);
-  const bark = hook(new T.MeshStandardMaterial({ map: nat.bark.map, normalMap: nat.bark.normalMap, roughness: 1, vertexColors: true, color: '#6a5a4c' }), {}), lf = leafMat(nat, { a: '#0d1a0a', b: '#38471c', sway: .012, trans: .14, snow: { value: 0 } }), lw = lf.onBeforeCompile; lf.onBeforeCompile = q => { lw(q); q.fragmentShader = '#ifndef USE_FOG\nuniform vec3 uFSun,uFSunC;\n#endif\n' + q.fragmentShader; };
-  const oak = base.oak = new T.Mesh(nat.oak, [bark, lf]); oak.castShadow = true; oak.position.set(x, y, z - 1.5); oak.scale.setScalar(.001); scene.add(oak); base.oakS = base.oakT = 0;
+  base.oak = new T.Object3D(); base.oakS = base.oakT = 0;
+  late(async () => {
+    const nat = await nature(), bark = hook(new T.MeshStandardMaterial({ map: nat.bark.map, normalMap: nat.bark.normalMap, roughness: 1, vertexColors: true, color: '#6a5a4c' }), {}), lf = leafMat(nat, { a: '#0d1a0a', b: '#38471c', sway: .012, trans: .14, snow: { value: 0 } }), lw = lf.onBeforeCompile; lf.onBeforeCompile = q => { lw(q); q.fragmentShader = '#ifndef USE_FOG\nuniform vec3 uFSun,uFSunC;\n#endif\n' + q.fragmentShader; };
+    const oak = base.oak = new T.Mesh(nat.oak, [bark, lf]); oak.castShadow = true; oak.position.set(x, y, z - 1.5); oak.scale.setScalar(.001); scene.add(oak);
+  });
   const b2 = new T.Group(); base.pads = []; for (let k = 0; k < 3; k++) { const p = base.padAt(k), u = { c: { value: col(['#ffb454', '#7cc4ff', '#7be0a0'][k]) }, on: { value: 0 }, uTime: GU.uTime }, m = new T.Mesh(new T.CylinderGeometry(1.45, 1.55, .16, 48), [new T.MeshStandardMaterial({ color: '#85888e', metalness: .7, roughness: .4 }), new T.ShaderMaterial({ uniforms: u, vertexShader: 'varying vec2 q;void main(){q=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec2 q;uniform vec3 c;uniform float on,uTime;void main(){float r=length(q),a=atan(q.y,q.x)/6.2831853+.5;float k=smoothstep(.93,.90,r)*smoothstep(.80,.83,r);float f=step(a,on)*k;vec3 o=vec3(.03)+c*(k*.35+f*3.2)+c*.10*smoothstep(.8,0.,r)*(1.+on*4.);gl_FragColor=vec4(o,1.);}' }), new T.MeshStandardMaterial({ color: '#444' })]); m.position.set(p[0], y + .12, p[1]); m.receiveShadow = true; scene.add(m); base.pads.push({ x: p[0], z: p[1], u, m }); }
 }
 base.padAt = k => [D.aca.x + (k - 1) * 4.3, D.aca.z + 4.4 + (k === 1 ? 1.0 : 0)];
 /* the seven pictures of the hall, each with its three coin sockets */
 export async function buildHall(scene, posters) {
-  const kit = await coinKit(); base.sock = []; const g = new T.PlaneGeometry(4.86, 3.42), cr = kit.small, mOn = new T.MeshStandardMaterial({ map: kit.map, normalMap: kit.nm, metalness: .95, roughness: .28, emissive: '#5a3a10', envMapIntensity: 1.6 }), mOff = new T.MeshStandardMaterial({ color: '#23252a', metalness: .6, roughness: .6 }); base.shots = [];
-  await Promise.all(FR.map(async f => {
-    const t = await loadTex(posters(f.id), { fallback: '#223' }), y = H(f.x, f.z), c = Math.cos(f.a), s = Math.sin(f.a), u = { t: { value: t }, k: base.gl.hub, h: { value: 0 }, uTime: GU.uTime }, w = t.image && t.image.width ? t.image.width / t.image.height : 1.42;
-    const m = new T.Mesh(g, new T.ShaderMaterial({ uniforms: Object.assign(u, { a: { value: w / (4.86 / 3.42) } }), vertexShader: 'varying vec2 q;void main(){q=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: `uniform sampler2D t;uniform float k,h,uTime,a;varying vec2 q;void main(){vec2 p=q-.5;if(a>1.)p.x/=a;else p.y*=a;p*=1.-.05*h;vec3 c=texture2D(t,p+.5).rgb;float n=fract(sin(dot(floor(q*vec2(150.,105.)),vec2(12.9,78.2))+floor(uTime*14.))*4375.5);float b=smoothstep(.0,1.,k);vec3 off=vec3(.006,.008,.011)+n*.012;vec2 e=smoothstep(vec2(0.),vec2(.02),q)*smoothstep(vec2(0.),vec2(.02),1.-q);gl_FragColor=vec4(mix(off,c*c*(1.15+.35*h),b)*e.x*e.y+vec3(1.,.55,.15)*h*b*(1.-e.x*e.y)*2.,1.);}` })); m.position.set(f.x + s * .055, y + 2.45, f.z + c * .055); m.rotation.y = f.a; scene.add(m); base.shots[f.i] = u;
+  base.sock = []; base.shots = []; base.big = new T.Object3D(); const g = new T.PlaneGeometry(4.86, 3.42);
+  FR.forEach(f => {
+    const y = H(f.x, f.z), c = Math.cos(f.a), s = Math.sin(f.a), asp = { value: 1 }, u = { t: { value: lateTex(posters(f.id), { fallback: '#223', srgb: 1, done: i => { asp.value = i.width / i.height / (4.86 / 3.42); } }) }, k: base.gl.hub, h: { value: 0 }, uTime: GU.uTime };
+    const m = new T.Mesh(g, new T.ShaderMaterial({ uniforms: Object.assign(u, { a: asp }), vertexShader: 'varying vec2 q;void main(){q=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: `uniform sampler2D t;uniform float k,h,uTime,a;varying vec2 q;void main(){vec2 p=q-.5;if(a>1.)p.x/=a;else p.y*=a;p*=1.-.05*h;vec3 c=texture2D(t,p+.5).rgb;float n=fract(sin(dot(floor(q*vec2(150.,105.)),vec2(12.9,78.2))+floor(uTime*14.))*4375.5);float b=smoothstep(.0,1.,k);vec3 off=vec3(.006,.008,.011)+n*.012;vec2 e=smoothstep(vec2(0.),vec2(.02),q)*smoothstep(vec2(0.),vec2(.02),1.-q);gl_FragColor=vec4(mix(off,c*c*(1.15+.35*h),b)*e.x*e.y+vec3(1.,.55,.15)*h*b*(1.-e.x*e.y)*2.,1.);}` })); m.position.set(f.x + s * .055, y + 2.45, f.z + c * .055); m.rotation.y = f.a; scene.add(m); base.shots[f.i] = u;
+  });
+  /* the coins of the sockets and the big one come with their own pictures */
+  late(async () => {
+  const kit = await coinKit(), cr = kit.small, mOn = new T.MeshStandardMaterial({ map: kit.map, normalMap: kit.nm, metalness: .95, roughness: .28, emissive: '#5a3a10', envMapIntensity: 1.6 }), mOff = new T.MeshStandardMaterial({ color: '#23252a', metalness: .6, roughness: .6 }); 
+  FR.forEach(f => { const y = H(f.x, f.z), c = Math.cos(f.a), s = Math.sin(f.a);
     for (let i = 0; i < 3; i++) { const q = new T.Mesh(cr, mOff); q.scale.setScalar(.30); q.position.set(f.x + c * (i - 1) * .95 + s * .1, y + 5.02, f.z - s * (i - 1) * .95 + c * .1); q.rotation.y = f.a; q.castShadow = true; scene.add(q); base.sock.push({ m: q, g: f.id, k: i + 1, on: false, ry: f.a }); }
-  })); base.mOn = mOn; base.mOff = mOff;
+  }); base.mOn = mOn; base.mOff = mOff;
   /* the big coin in front of the hall */
-  const big = new T.Mesh(kit.hero, kit.heroMat); big.scale.setScalar(2.1); big.position.set(PLACE.coin[0], 3.5, PLACE.coin[1]); big.castShadow = true; scene.add(big); base.big = big; const ped = new T.Mesh(new T.CylinderGeometry(1.5, 1.9, .9, 48), new T.MeshStandardMaterial({ color: '#33363c', metalness: .7, roughness: .35 })); ped.position.set(PLACE.coin[0], .45, PLACE.coin[1]); ped.castShadow = ped.receiveShadow = true; scene.add(ped); addSolid({ x: PLACE.coin[0], z: PLACE.coin[1], r: 1.9, y0: -2, y1: .9 }); return kit;
+  const big = new T.Mesh(kit.hero, kit.heroMat); big.scale.setScalar(2.1); big.position.set(PLACE.coin[0], 3.5, PLACE.coin[1]); big.castShadow = true; scene.add(big); base.big = big; const ped = new T.Mesh(new T.CylinderGeometry(1.5, 1.9, .9, 48), new T.MeshStandardMaterial({ color: '#33363c', metalness: .7, roughness: .35 })); ped.position.set(PLACE.coin[0], .45, PLACE.coin[1]); ped.castShadow = ped.receiveShadow = true; scene.add(ped); if (base.onCoins) base.onCoins();
+  });
+  addSolid({ x: PLACE.coin[0], z: PLACE.coin[1], r: 1.9, y0: -2, y1: .9 });
 }
 /* light a district: k = key, now = no waiting */
 export function power(k, v) { if (base.gl[k]) base.gl[k].value = v; }

@@ -4,7 +4,7 @@
    once for the low sun, a nested grid that is fine near the player and coarse far away, and soil that behaves like regolith
    (no gloss, brighter when the sun is behind you). The sky is the real one: catalogued stars, the Milky Way, and the Earth
    from NASA pictures with day, night lights and clouds. */
-import { T, E, GU, V, col, clamp, lerp, sstep, rng, noise2, fbm, TAU, hook, bake, loadTex } from '../assets/arcade/core.js';
+import { T, E, GU, V, col, clamp, lerp, sstep, rng, noise2, fbm, TAU, hook, bake } from '../assets/arcade/core.js';
 
 export const N = 1024, HALF = 512, LIMIT = 415;
 export const SUN = V(.80, .30, .52).normalize(), EARTH = V(-.10, .335, -.94).normalize();
@@ -100,15 +100,27 @@ function stars(txt) {
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('color', new T.Float32BufferAttribute(C, 3)); g.setAttribute('aS', new T.Float32BufferAttribute(S, 1)); return g;
 }
 const SKYV = 'gl_Position=projectionMatrix*mat4(mat3(viewMatrix))*vec4(W,1.);gl_Position.z=gl_Position.w*.99999;';
+/* pictures that may come late: the world opens on its own code, then these arrive one by one, the most visible first. On a weak line the
+   game used to wait more than a minute for the Earth's clouds. lateGo() starts them; lateDone resolves when all are in. */
+const queue = []; let running = 0, open = false, allIn; export const lateDone = new Promise(r => { allIn = r; });
+export function late(job) { queue.push(job); if (open) pump(); }
+function pump() { while (running < 3 && queue.length) { const j = queue.shift(); running++; Promise.resolve().then(j).catch(e => console.warn('late:', e && e.message)).then(() => { running--; if (!queue.length && !running) allIn(); else pump(); }); } }
+export function lateGo() { open = true; pump(); }
+const picture = u => new Promise((r, x) => { const i = new Image(); i.onload = () => r(i); i.onerror = x; i.src = u; }), again = async u => { for (let k = 0; ; k++) try { return await picture(u); } catch (e) { if (k > 2) throw new Error('no ' + u.split('/').pop()); await new Promise(r => setTimeout(r, 2500 * (k + 1))); } };
+export function lateTex(u, o = {}) {
+  const c = document.createElement('canvas'); c.width = c.height = 2; const x = c.getContext('2d'); x.fillStyle = o.fallback || '#000'; x.fillRect(0, 0, 2, 2); const t = new T.CanvasTexture(c); t.anisotropy = 8; if (o.srgb) t.colorSpace = T.SRGBColorSpace; if (o.wrap) t.wrapS = T.RepeatWrapping;
+  late(async () => { const i = await again(u); t.dispose(); t.image = i; t.needsUpdate = true; if (o.done) o.done(i); }); return t;
+}
 export async function makeSky(scene, base) {
   const g = new T.Group(); scene.add(g); const S = '../assets/space/', big = E.q === 2, sky = { g, ex: { value: 1 } };
-  const f = await fetch(new URL(S + 'stars.b64.txt', import.meta.url)).then(r => r.ok ? r.text() : '').catch(async () => { try { const r = await caches.match(new URL(S + 'stars.b64.txt', import.meta.url).href); return r ? await r.text() : ''; } catch (e) { return ''; } });
-  const url = n => new URL(S + n, import.meta.url).href, [day, night, cloud, mask, milky] = await Promise.all([big ? 'earth-day-4k.webp' : 'earth-day-2k.webp', big ? 'earth-night-4k.webp' : 'earth-night-2k.webp', 'earth-clouds.webp', 'earth-mask.webp', 'milkyway.webp'].map(n => loadTex(url(n), { srgb: false, fallback: '#000' }))); cloud.wrapS = T.RepeatWrapping;
+  const nc = navigator.connection, fast = !(nc && (nc.saveData || nc.downlink < 3)), url = n => new URL(S + n, import.meta.url).href, starFile = async () => { const u = url('stars.b64.txt'); try { const r = await fetch(u); if (r.ok) return await r.text(); } catch (e) { } try { const r = await caches.match(u); return r ? await r.text() : ''; } catch (e) { return ''; } };
+  const hi = n => big && fast ? url(n) : '', day = lateTex(url('earth-day-2k.webp'), { fallback: '#1d3d5c' }), milky = lateTex(url('milkyway.webp')); late(async () => { const f = await starFile(); if (f) addStars(f); });
+  const night = lateTex(url('earth-night-2k.webp')), mask = lateTex(url('earth-mask.webp')), cloud = lateTex(url('earth-clouds.webp'), { wrap: 1 }); if (hi('x')) late(async () => { for (const [t, n] of [[day, 'earth-day-4k.webp'], [night, 'earth-night-4k.webp']]) { const i = await again(url(n)); t.dispose(); t.image = i; t.needsUpdate = true; } });
   const rot = new T.Matrix3().setFromMatrix4(new T.Matrix4().makeRotationFromEuler(new T.Euler(.62, 2.2, .35)));
-  if (f) {
+  const addStars = f => {
     const m = new T.ShaderMaterial({ uniforms: { uR: { value: rot }, uD: { value: 1 }, uTime: GU.uTime, uX: sky.ex }, vertexShader: `attribute float aS;attribute vec3 color;uniform mat3 uR;uniform float uD;varying vec3 c;void main(){vec3 W=uR*position*900.;${SKYV}float s=pow(aS,.33);gl_PointSize=clamp(1.15+1.7*s,1.3,5.)*uD;c=color*clamp(.16+.95*s,.12,2.6);}`, fragmentShader: 'uniform float uX;varying vec3 c;void main(){float r=length(gl_PointCoord-.5)*2.;float a=max(0.,1.-r);gl_FragColor=vec4(c*a*a*uX,1.);}', blending: T.AdditiveBlending, depthWrite: false, transparent: true });
     const p = new T.Points(stars(f), m); p.frustumCulled = false; p.renderOrder = -900; g.add(p); sky.star = m;
-  }
+  };
   const mw = new T.Mesh(new T.SphereGeometry(900, 40, 24), new T.ShaderMaterial({ uniforms: { t: { value: milky }, uR: { value: rot.clone().transpose() }, uX: sky.ex }, vertexShader: `varying vec3 d;void main(){vec3 W=position;d=position;${SKYV}}`, fragmentShader: 'uniform sampler2D t;uniform mat3 uR;uniform float uX;varying vec3 d;void main(){vec3 q=normalize(uR*d);vec2 u=vec2(fract(atan(-q.z,q.x)/6.2831853+1.),.5+asin(clamp(q.y,-1.,1.))/3.1415927);gl_FragColor=vec4(pow(texture2D(t,u).rgb,vec3(2.2))*.16*uX,1.);}', side: T.BackSide, depthWrite: false, blending: T.AdditiveBlending, transparent: true })); mw.frustumCulled = false; mw.renderOrder = -1000; g.add(mw);
   /* the Earth, about eight times as wide as it really looks from there, so its weather can be read */
   const R = 118, D = 860, eu = { dayT: { value: day }, nightT: { value: night }, cloudT: { value: cloud }, maskT: { value: mask }, sunO: { value: V(1, 0, 0) }, camO: { value: V() }, cs: { value: 0 }, li: { value: 1 } };
