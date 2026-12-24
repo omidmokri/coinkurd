@@ -1927,7 +1927,8 @@ is untouched.
 - **Lighter pages:** the academy's map is one file, `/academy/data/map.js` (and `-ckb`), instead of a copy in every page; a big faculty has
   its question bank and tutor index in files of its own (`bank-f12.json`, `index-f12.json`).
 - **The Atlas** (`f12.py`, lessons in `academy_content/atlas/<key>.json`, both languages): a course shows only when all its lessons are
-  there; until the book is whole the faculty's exam stays closed. The book itself is in press and never goes into this repository.
+  there; until the book is whole the faculty's exam stays closed. The book itself is in press and never goes into this repository. Whole since
+  2026-12-24: 110 lessons in 14 courses. The real-data results in both languages are the Persian edition's (the Sorani edition prints an earlier run).
 - `/tv/academy.json` is made by `scripts/tv_academy.py`; run it after lessons change.
 - Tests: `python3 tests/test_academy_moves.py`, `node tests/test_academy_progress.mjs` (needs jsdom, after `build_academy.py`).
 - 2026-12-24 · Signals in the group with a picture and an explanation (asked for by the owner: «میخوام وقتی سیگنال به این تاپیک میرسه با عکس اندیکاتور و توضیحات کافی باشه»):
