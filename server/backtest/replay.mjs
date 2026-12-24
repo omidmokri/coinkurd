@@ -13,7 +13,7 @@ import { createPrivateKey, sign } from 'node:crypto';
 import { readFileSync, existsSync, writeFileSync, appendFileSync, renameSync } from 'node:fs';
 import path from 'node:path';
 import { report, checked, agree } from './report.mjs';
-import { strategyReport, probesOf } from './strategy.mjs';
+import { deepReport, deepProbes } from './strategy.mjs';
 const APP = process.env.APP_DIR || '/app';
 const { chromium } = createRequire(APP + '/')('playwright-core');
 const MK = await import(APP + '/markets.mjs');
@@ -23,6 +23,8 @@ const TEST = process.env.RUNNER_TEST === '1', VAULT = (process.env.VAULT_URL || 
 if (!(/^https:\/\/[a-z0-9.-]+$/i.test(VAULT) || (TEST && /^http:\/\/127\.0\.0\.1:\d+$/.test(VAULT)))) { console.error('VAULT_URL must be https://host'); process.exit(2); }
 const KEY = createPrivateKey(readFileSync(process.env.KEY_FILE || '/run/secrets/runner.key'));
 const OUT = process.env.OUT_DIR || '/out', LIVE = process.env.LIVE_DIR || '/live', HELPERS = Math.max(1, +process.env.HELPERS || 3);
+// DEEP=1: only a strategy, worked out as the live server and TradingView do: some 20,000 bars, closed bars only (its own OUT_DIR)
+const DEEP = process.env.DEEP === '1', DEEP_MIN = +process.env.DEEP_MIN || 20000;
 const list = (v, d) => String(v || d).split(',').map(x => x.trim()).filter(Boolean);
 const SYMS = list(process.env.SYMS, 'BTC,ETH,SOL');
 const MAIN = list(process.env.MAIN_IDS, 'kurdistani-mokri,kurdistan-omid-d-mokri,kurdistan-eagle-v2,kurdistan-eagle-pro,kurdistan-eagle-pro-md3po,kurdistan-roj,kurdistan-roj-rsi');
@@ -44,9 +46,6 @@ else {
   plan = { at: now, end, span: SPAN, syms: SYMS, main: MAIN, others: null, twins: {} };
   writeAtomic(planF, JSON.stringify(plan));
 }
-// strategies are measured on their own trades (strategy.mjs); one saved in the vault later is added here
-const EXTRA = list(process.env.EXTRA_IDS, '');
-if (EXTRA.length && String(plan.extra || '') !== String(EXTRA)) { plan.extra = EXTRA; writeAtomic(planF, JSON.stringify(plan)); }
 const SP = plan.span, TFL = Object.keys(SP);
 const done = new Map();                                             // id|s|tf|cut -> the run
 if (existsSync(runsF)) for (const l of readFileSync(runsF, 'utf8').split('\n')) { if (!l) continue; try { const r = JSON.parse(l); if (r.e === 'data' && r.w === undefined) continue; /* from before the retries: asked again */ done.set([r.id, r.k, r.tf, r.cut].join('|'), r); } catch { } }
@@ -117,10 +116,10 @@ export async function rowsAt(s, tf, cut) {
     return (await (MK.tfOk(k, tf) ? MK.marketRows(s, tf, now, []) : sec < 86400 && MK.tfOk(k, '1d') && MK.spreadRows ? MK.spreadRows(s, tf, now, []) : null)) || []; });
   return all.filter(r => r[6] <= cut * 1000);                       // other markets: the live source's own rows, closed by then
 }
-async function coinAt(s, pair, tf, sec, cut) {
-  let rows = SP[tf] && plan.syms.includes(s) ? await chart(s, tf) : null;
+async function coinAt(s, pair, tf, sec, cut, whole) {
+  let rows = whole || (SP[tf] && plan.syms.includes(s) ? await chart(s, tf) : null);
   if (!rows) rows = await cachedCut('w|' + pair + tf + cut, () => klines(pair, tf, cut - (WINDOW + 2) * sec, cut));
-  const out = rows.slice(0, lower(rows, cut)).slice(-WINDOW);
+  const W = whole ? whole.length + 2 : WINDOW, out = rows.slice(0, lower(rows, cut)).slice(-W);
   if (!out.length) return out;
   const H = await hours(pair), last = out[out.length - 1], made = t => {      // a bar from its hours so far, up to the moment
     const part = H.slice(lower(H, t), lower(H, cut));
@@ -130,7 +129,21 @@ async function coinAt(s, pair, tf, sec, cut) {
   if (next > cut) { if (sec > HOUR) { const m = made(last[0]); out.pop(); if (m) out.push(m); } }                     // still being made at that moment
   else if (next === cut) { const i = lower(H, cut), o = H[i] && H[i][0] === cut ? H[i][1] : last[4]; out.push([cut, o, o, o, o, last[5] * 0.02]); }
   else if (sec > HOUR) { const m = made(next); if (m) out.push(m); }
-  return out.slice(-WINDOW);
+  return out.slice(-W);
+}
+// the history TradingView works a script out on (as deepBars in markets.mjs): the chart's bars end at the last closed one, a
+// higher timeframe the script reads reaches back further and keeps the bar still being made. The first bar stays the same
+// for every past moment, so two moments differ only in what came after
+const deepFrom = tf => { const d = new Date((plan.end[tf] - DEEP_MIN * secOf(tf)) * 1000); return DEEP_MIN < 20000 ? d.getTime() / 1000 : Math.max(Date.UTC(2010, 0, 1), Date.UTC(d.getUTCFullYear(), secOf(tf) < 3600 ? d.getUTCMonth() : 0, 1)) / 1000; };
+const deepHist = (pair, tf, from) => cached('d|' + pair + tf + from, () => klines(pair, tf, from, newest));
+const deepBars = (s, tf) => deepHist(MK.kindOf(s).base + 'USDT', tf, deepFrom(tf));
+export async function deepAt(s, tf, cut, unit) {
+  const k = MK.kindOf(s), sec = tf === '1M' ? 2592000 : secOf(tf);
+  if (!k || !sec || !SP[unit] || k.kind !== 'usdt' || !NAT.has(tf)) return rowsAt(s, tf, cut);
+  const form = r => r.map(x => [x[0] * 1000, x[1], x[2], x[3], x[4], x[5], closeOf(x[0], tf) * 1000]);
+  if (tf === unit) { const a = await deepBars(s, tf); return form(a.slice(0, lower(a, cut)).filter(x => closeOf(x[0], tf) <= cut)); }
+  const pair = k.base + 'USDT', a = await deepHist(pair, tf, Math.max(Date.UTC(2010, 0, 1) / 1000, deepFrom(unit) - (sec > secOf(unit) ? DEEP_MIN * sec : 0)));
+  return form(await coinAt('', pair, tf, sec, cut, a));
 }
 
 // ---------------------------------------------------------------- the runner page
@@ -139,7 +152,7 @@ function patchRunner(js) {
   const P = [
     [/const POOL = \d+, UNITS = \d+,/, () => `const POOL = ${HELPERS}, UNITS = 1,`, 1],
     ['BUDGET = 60000', 'BUDGET = 1e15'],
-    ['RUN_MS = 180e3', 'RUN_MS = 420e3'],
+    ['RUN_MS = 180e3', DEEP ? 'RUN_MS = 2400e3' : 'RUN_MS = 420e3'],
     // a library saved with its version in the name (enhanced_ta_14) is taken first for that version
     ['  const it = items.find(x => want.includes(norm(x.name)));',
       '  const ver = String(path || \'\').split(\'/\')[2] || \'\', au = norm(String(path || \'\').split(\'/\')[0] || \'\'), aw = au ? want.map(w => au + w) : [];\n'
@@ -153,22 +166,22 @@ function patchRunner(js) {
   return js + `
 ;(function () {
   // candles are asked for the run's own moment: the run that asks is known when its helper's message arrives
-  let cutNow = 0; const kept = new Map(), first = getBars;
+  let cutNow = 0, unitNow = ''; const kept = new Map(), first = getBars;
   getBars = function (s, tf) {
     if (!cutNow) return first(s, tf);
-    const cut = cutNow, k = s + '|' + tf + '|' + cut, hit = kept.get(k); if (hit) return hit;
-    const p = fetch('/api/candles?s=' + encodeURIComponent(s) + '&tf=' + encodeURIComponent(tf) + '&cut=' + cut, { credentials: 'same-origin' })
+    const cut = cutNow, u = unitNow, k = s + '|' + tf + '|' + cut + '|' + u, hit = kept.get(k); if (hit) return hit;
+    const p = fetch('/api/candles?s=' + encodeURIComponent(s) + '&tf=' + encodeURIComponent(tf) + '&cut=' + cut + '&u=' + u, { credentials: 'same-origin' })
       .then(async r => { const j = await r.json().catch(() => ({})); if (!r.ok || !Array.isArray(j.k) || !j.k.length) throw { why: r.status === 422 ? 'tf' : 'nodata', sym: s, tf }; return flatRows(j.k); });
-    p.catch(() => { if (kept.get(k) === p) kept.delete(k); }); kept.set(k, p); while (kept.size > 60) kept.delete(kept.keys().next().value);
+    p.catch(() => { if (kept.get(k) === p) kept.delete(k); }); kept.set(k, p); while (kept.size > ${DEEP ? 12 : 60}) kept.delete(kept.keys().next().value);
     return p;
   };
-  const om = onMsg; onMsg = function (slot, m) { cutNow = (slot.job && slot.job.unit && slot.job.unit.cut) || 0; try { return om(slot, m); } finally { cutNow = 0; } };
-  const su = startUnit; startUnit = function (u) { cutNow = u.cut || 0; try { return su(u); } finally { cutNow = 0; } };
+  const om = onMsg; onMsg = function (slot, m) { cutNow = (slot.job && slot.job.unit && slot.job.unit.cut) || 0; unitNow = (slot.job && slot.job.unit && slot.job.unit.tf) || ''; try { return om(slot, m); } finally { cutNow = 0; } };
+  const su = startUnit; startUnit = function (u) { cutNow = u.cut || 0; unitNow = u.tf; try { return su(u); } finally { cutNow = 0; } };
   const fi = finish; finish = function (slot, err, m) {
     const j = slot.job, u = j && j.unit;
     if (u && u.bt) {
       const rec = m && m.rec, s = rec && Array.isArray(rec.s) ? rec.s.filter(q => Array.isArray(q) && Number.isInteger(q[0]) && 'bse'.includes(q[1])).map(q => [q[0], q[1]]) : [];
-      window.__btOut({ id: j.id, k: u.s, tf: u.tf, cut: u.cut, n: rec && Array.isArray(rec.x) ? rec.x.length - 1 : 0, s, e: err && err.kind !== 'empty' ? String(err.kind).slice(0, 12) : rec && rec.a !== u.cut ? 'time' : '', w: err && err.kind === 'data' ? String(err.why || '').slice(0, 10) : undefined, q: m && m.counts && Array.isArray(m.counts.q) && m.counts.q.length ? m.counts.q : undefined, ms: Math.round(performance.now() - j.t0) });
+      window.__btOut({ id: j.id, k: u.s, tf: u.tf, cut: u.cut, n: rec && Array.isArray(rec.x) ? rec.x.length - 1 : 0, s, e: err && err.kind !== 'empty' ? String(err.kind).slice(0, 12) : rec && rec.a !== u.cut - ${DEEP ? 'TFS[u.tf][1]' : 0} ? 'time' : '', w: err && err.kind === 'data' ? String(err.why || '').slice(0, 10) : undefined, q: m && m.counts && Array.isArray(m.counts.q) && m.counts.q.length ? m.counts.q : undefined, ms: Math.round(performance.now() - j.t0) });
     }
     return fi(slot, err, m);
   };
@@ -194,6 +207,12 @@ const CLOCK_JS = `
   self.Date = P;
 })();
 `;
+// each market's smallest order step, as the live server gives it to a strategy
+async function lotSteps() {
+  const o = {};
+  for (const s of plan.syms) { try { const j = await getJ(`${BN}/api/v3/exchangeInfo?symbol=${s}USDT`), st = +j.symbols[0].filters.find(f => f.filterType === 'LOT_SIZE').stepSize, k = Math.round(-Math.log10(st)); if (k >= 0 && k <= 8) o[s + 'USDT'] = k; } catch { } }
+  return Object.keys(o).length ? o : null;
+}
 const json = (route, status, o) => route.fulfill({ status, contentType: 'application/json; charset=utf-8', body: JSON.stringify(o) });
 async function routes(ctx) {
   await ctx.route(new RegExp('^' + V + '/runner\\.js(\\?.*)?$'), async route => { const r = await route.fetch(); await route.fulfill({ response: r, body: patchRunner(await r.text()) }); });
@@ -208,7 +227,7 @@ async function routes(ctx) {
     // a strategy's own trades beside its marks: when, side, price and size of each part, nothing else
     const TQ = [["  const barOf = (t, bi) =>", "  const TRQ = [], barOf = (t, bi) =>"],
       ["    if (i1 !== undefined) raw.push({ i: i1,", "    if (i1 !== undefined) { const z = tr.status === 'closed' ? barOf(tr.exit_time, tr.exit_bar_index) : undefined; TRQ.push([sec(bars[i1].openTime), tr.size > 0 ? 1 : -1, +tr.entry_price || 0, Math.abs(tr.size), z === undefined ? 0 : sec(bars[z].openTime), +tr.exit_price || 0]); }\n    if (i1 !== undefined) raw.push({ i: i1,"],
-      ["  const counts = { lines:", "  const counts = { q: TRQ.slice(-400), lines:"]];
+      ["  const counts = { lines:", `  const counts = { q: TRQ.slice(-${DEEP ? 6000 : 400}), lines:`]];
     if (TQ.every(([a]) => body.split(a).length === 2)) for (const [a, b] of TQ) body = body.replace(a, () => b); else log('runner core changed: the strategy trades are not read');
     const fx = patchCore(body); body = fx.body;
     if (fx.missed.length) log('runner core changed:', fx.missed.length, 'engine fixes did not apply');
@@ -222,7 +241,7 @@ async function routes(ctx) {
     const nd = (t, k) => '(' + t + '&&' + t + '.' + k + '?' + t + '.' + k + '.type+(' + t + '.' + k + '.type==="Identifier"?(/^\\$/.test(' + t + '.' + k + '.name)?":"+' + t + '.' + k + '.name.replace(/\\$/g,"S"):":own"):' + t + '.' + k + '.type==="MemberExpression"&&' + t + '.' + k + '.property&&' + t + '.' + k + '.property.type==="Identifier"?(/^(\\$|const|let|var|glb|params|_)/.test(' + t + '.' + k + '.property.name)?"."+' + t + '.' + k + '.property.name.replace(/\\$/g,"S").replace(/_[A-Za-z].*$/,"_x"):".own"):""):"-")';
     if (re.test(body)) body = body.replace(re, (m, t, f, E) => m.slice(0, -1) + '+" obj="+' + nd(t, 'object') + '+" prop="+' + nd(t, 'property') + ')');
     else log('engine changed: the member-access note did not apply');
-    const px = patchPinets(body); body = px.body;
+    const px = patchPinets(body, DEEP ? 20000 : 0, DEEP ? await lotSteps() : null); body = px.body;
     if (px.missed.length) log('engine changed:', px.missed.length, 'engine fixes did not apply');
     await route.fulfill({ response: r, body });
   });
@@ -233,11 +252,11 @@ async function routes(ctx) {
       if (p === '/api/runcfg' && q.method() === 'GET') {            // his settings, read only; nothing runs by itself here
         const r = await route.fetch(); const j = await r.json(); if (!r.ok() || !j.cfg) return route.fulfill({ response: r });
         const fit = {}; for (const [id, f] of Object.entries(j.cfg.fit || {})) fit[id] = { ...f, at: Date.now() + 864e5 };
-        return json(route, 200, { cfg: { ...j.cfg, fit, syms: ['BTC'], cur: [], tfs: ['1w'], ids: [] } });
+        return json(route, 200, { cfg: { ...j.cfg, fit, syms: ['BTC'], cur: [], tfs: ['1w'], ids: [], ...(DEEP ? { bars: 30000 } : {}) } });
       }
       if (p === '/api/candles') {
         const cut = +u.searchParams.get('cut'); if (!cut) return json(route, 502, { error: 'no data' });
-        const rows = await rowsAt(u.searchParams.get('s') || '', u.searchParams.get('tf') || '', cut);
+        const a = [u.searchParams.get('s') || '', u.searchParams.get('tf') || '', cut], rows = DEEP ? await deepAt(...a, u.searchParams.get('u') || '') : await rowsAt(...a);
         return rows && rows.length ? json(route, 200, { k: rows }) : json(route, 502, { error: 'no data' });
       }
       return json(route, 200, { ok: true, n: 0 });                  // nothing is sent on and no setting is changed
@@ -284,14 +303,14 @@ async function work(units, stage) {
     while (q.length || flying.size) {
       try {
         if (!page || page.isClosed()) await open();
-        while (q.length && [...flying.values()].reduce((a, f) => a + f.u.ids.length, 0) < HELPERS * 4) {
+        while (q.length && [...flying.values()].reduce((a, f) => a + f.u.ids.length, 0) < HELPERS * (DEEP ? 1 : 4)) {
           const u = q.shift(), key = 'bt|' + u.s + '|' + u.tf + '|' + u.cut + '|' + pass + '|' + Math.random().toString(36).slice(2, 7);
           flying.set(key, { u, at: Date.now() });
           const r = await page.evaluate(x => window.__btGo(x), { ...u, key });
           if (r === 0) throw new Error('signed out');
           if (r < 0) flying.delete(key);
         }
-        if (Date.now() - lastOut > 15 * 60e3) throw new Error('no result for 15 minutes');
+        if (Date.now() - lastOut > (DEEP ? 45 : 15) * 60e3) throw new Error('no result for a long time');
         fails = 0;
       } catch (e) {
         log('problem:', String(e && e.message || e).slice(0, 160)); for (const f of flying.values()) q.push({ ...f.u, ids: left(f.u) }); flying.clear(); page = null;
@@ -337,8 +356,19 @@ async function finishStage(name, ids) {
   log('results ready:', name); if (TEST) console.log(text);
 }
 async function main() {
-  ctx = await chromium.launchPersistentContext(process.env.PROFILE_DIR || '/tmp/profile', { headless: true, executablePath: process.env.CHROME || undefined, args: ['--disable-dev-shm-usage', '--js-flags=--max-old-space-size=2048', ...(TEST ? ['--no-sandbox', '--headless=shell'] : [])], viewport: { width: 1100, height: 800 }, locale: 'fa-IR' });
+  ctx = await chromium.launchPersistentContext(process.env.PROFILE_DIR || '/tmp/profile', { headless: true, executablePath: process.env.CHROME || undefined, args: ['--disable-dev-shm-usage', '--js-flags=--max-old-space-size=' + (DEEP ? 4096 : 2048), ...(TEST ? ['--no-sandbox', '--headless=shell'] : [])], viewport: { width: 1100, height: 800 }, locale: 'fa-IR' });
   await routes(ctx);
+  if (DEEP) {
+    const ids = plan.main, live = (s, tf) => { try { return JSON.parse(readFileSync(path.join(LIVE, encodeURIComponent(s) + '~' + tf + '.json'), 'utf8')); } catch { return {}; } };
+    log('strategy:', ids.join(', '));
+    await work(TFL.flatMap(tf => plan.syms.map(s => ({ s, tf, cut: plan.end[tf], ids }))), 'strategy');
+    const say = async () => { const C = {}; for (const s of plan.syms) for (const tf of TFL) C[s + tf] = (await deepBars(s, tf)).filter(r => r[0] + secOf(tf) <= plan.end[tf]);
+      const { text, data } = deepReport({ ids, plan, done, candles: C, secOf, live }); writeAtomic(path.join(OUT, 'strategy.json'), JSON.stringify(data)); writeAtomic(path.join(OUT, 'strategy.txt'), text); return text; };
+    await say(); log('results ready; now a sample of the trades is looked at again at its own moment');
+    await work(deepProbes({ ids, plan, done, secOf, n: +process.env.DEEP_PROBES || 4 }), 'strategy-check');
+    const t = await say(); if (TEST) console.log(t);
+    writeAtomic(progF, JSON.stringify({ stage: 'done', at: Math.floor(Date.now() / 1000) })); await ctx.close(); log('finished'); process.exit(0);
+  }
   if (!plan.others) { const o = others(); plan.others = o.out; plan.twins = o.twins; writeAtomic(planF, JSON.stringify(plan)); }
   const main = plan.main.filter(id => !plan.twins[id]);
   // first the newest moment, where the live indicators show what must come out; when it differs, nothing more runs
@@ -348,13 +378,6 @@ async function main() {
     writeAtomic(path.join(OUT, 'compare.txt'), c.text); log('compared with the live signals:', c.same, 'same,', c.differ, 'different');
     if (!(c.same >= (TEST ? 5 : 100) && c.same / (c.same + c.differ) >= 0.85)) { writeAtomic(progF, JSON.stringify({ stage: 'differs', at: Math.floor(Date.now() / 1000) })); log('stopped: the signals do not match the live ones'); await ctx.close(); process.exit(0); }
     plan.same = c.same / (c.same + c.differ); writeAtomic(planF, JSON.stringify(plan));
-  }
-  if (plan.extra && plan.extra.length && !existsSync(path.join(OUT, 'strategy.txt'))) {
-    const ids = plan.extra; log('stage strategy:', ids.join(', '));
-    await work(walk(ids), 'strategy'); await work(probesOf({ ids, plan, done, secOf }), 'strategy-check');
-    const C = {}; for (const s of plan.syms) for (const tf of TFL) C[s + tf] = (await chart(s, tf)).filter(r => r[0] + secOf(tf) <= plan.end[tf]);
-    const { text, data } = strategyReport({ ids, plan, done, candles: C, secOf, live: (s, tf) => { try { return JSON.parse(readFileSync(path.join(LIVE, encodeURIComponent(s) + '~' + tf + '.json'), 'utf8')); } catch { return {}; } } });
-    writeAtomic(path.join(OUT, 'strategy.json'), JSON.stringify(data)); writeAtomic(path.join(OUT, 'strategy.txt'), text); log('results ready: strategy'); if (TEST) console.log(text);
   }
   for (const [name, ids] of [['main', main], ['all', plan.others]]) {
     if (!ids.length || existsSync(path.join(OUT, name + '.txt'))) continue;
