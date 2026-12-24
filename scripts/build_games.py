@@ -50,6 +50,11 @@ T = {
     "f4d": L("هاوینگ، ترس بازار، زنجیرهٔ بلوک‌ها، شبکهٔ بی‌مرکز، نقدینگی، نود و کلید خصوصی؛ آخر هر دور یک نکتهٔ کوتاه و درست دربارهٔ بیت‌کوین می‌خوانی.",
              "هاڤینگ، ترسی بازاڕ، زنجیرەی بلۆکەکان، تۆڕی بێ ناوەند، نەختینەیی، نۆد و کلیلی تایبەت؛ لە کۆتایی هەر گەڕێکدا خاڵێکی کورت و ڕاست دەربارەی بیتکۆین دەخوێنیتەوە.",
              "The halving, market fear, the chain of blocks, a network without a centre, liquidity, nodes and private keys: every run ends with one short, true fact about bitcoin."),
+    "w": L("جهان انتخاب", "جیهانی ئینتیخاب", "The Entekhab world"),
+    "wk": L("کاوش روی ماه", "گەڕان لەسەر مانگ", "Exploring on the Moon"),
+    "wd": L("پایگاهی خاموش روی ماه که با شش مأموریت روشنش می‌کنی. بلوک‌های واقعی بیت‌کوین آن‌جا فرود می‌آیند و درِ همین هفت بازی هم داخلش است.",
+            "بنکەیەکی کوژاوە لەسەر مانگ کە بە شەش ئەرک دایدەگیرسێنیت. بلۆکی ڕاستەقینەی بیتکۆین لەوێ دەنیشنەوە و دەرگای هەر حەوت یارییەکەش لەناویدایە.",
+            "A dark base on the Moon that you light with six missions. Real Bitcoin blocks land there, and the doors of these seven games are inside it."),
     "edu_h": L("و یک بازی آموزشی ترید", "و یارییەکی فێرکاریی ترەید", "And one trading learning game"),
     "home": L("خانه", "ماڵەوە", "Home"),
     "local": L("همه‌چیز در مرورگر خودت اجرا می‌شود. نه حسابی لازم است، نه کیف پولی، و هیچ پول یا داده‌ای از تو جایی فرستاده نمی‌شود.",
@@ -103,6 +108,7 @@ html[dir=ltr] .ag-hero::after{background:linear-gradient(0deg,rgba(5,5,6,.96) 0%
 .ag-n{position:absolute;top:14px;inset-inline-start:16px;font:800 .8rem/1 'Space Grotesk',Vazirmatn,sans-serif;padding:8px 11px;border-radius:99px;background:rgba(5,5,6,.62);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
 .ag-f{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 34px}.ag-f div{border:1px solid var(--line);border-radius:18px;padding:16px 16px 14px;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.012))}.ag-f h3{margin:0 0 6px;font-size:1rem;color:var(--g2)}.ag-f p{margin:0;font-size:.85rem;line-height:1.95;color:#d3d1c9}
 .ag-h2{margin:6px 0 10px;font-size:clamp(1.25rem,2.6vw,1.7rem)}
+.ag-w{min-height:420px;margin:0 0 22px}.ag-w img{height:100%}.ag-w .ag-t{max-width:660px}
 @media(max-width:980px){.ag-grid li,.ag-grid li:nth-child(-n+2),.ag-grid li:nth-child(n+6){grid-column:span 3}.ag-grid li:last-child{grid-column:span 6}.ag-f{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.ag-hero{border-radius:22px;min-height:78vh}.ag-hero::after,html[dir=ltr] .ag-hero::after{background:linear-gradient(0deg,rgba(5,5,6,.97) 0%,rgba(5,5,6,.86) 46%,rgba(5,5,6,.44) 64%,rgba(5,5,6,.06) 82%,rgba(5,5,6,.22) 100%)}.ag-hero>img{object-position:26% 40%}.ag-grid{gap:12px}.ag-grid li,.ag-grid li:nth-child(-n+2),.ag-grid li:nth-child(n+6),.ag-grid li:last-child{grid-column:1/-1}.ag-c,.ag-grid li:nth-child(-n+2) .ag-c,.ag-grid li:nth-child(n+6) .ag-c{min-height:min(104vw,430px)}.ag-f{grid-template-columns:1fr}.ag-v{gap:8px 12px}.ag-act .ag-btn{width:100%}}
 @media(prefers-reduced-motion:reduce){.ag-hero>img{animation:none}.ag-c,.ag-c img,.ag-btn{transition:none}}
@@ -155,6 +161,8 @@ def page():
                     f"<span class='ag-n'>{str(i).translate(DIG[lg])}</span><div class='ag-t'><small>{e(g['k'][lg])}</small><h3>{e(g['t'][lg])}</h3><p>{e(g['d'][lg])}</p>"
                     f"<div class='ag-m'>{coins(g['id'])}<span class='b' data-g='{g['id']}' data-l='{lg}' hidden>{e(T['best'][lg])} <b dir='ltr'></b></span></div></div></a></li>"
                     for i, g in enumerate(AR.GAMES, 1)) + "</ul>"
+                f"<a class='ag-c ag-w' href='/station/'><img src='{POST}world-s.webp' srcset='{POST}world-s.webp 800w, {POST}world.webp 1600w' sizes='(max-width:1100px) 100vw, 1100px' "
+                f"alt='{e(T['w'][lg])}' width='1600' height='900' loading='lazy' decoding='async'><div class='ag-t'><small>{e(T['wk'][lg])}</small><h3>{e(T['w'][lg])}</h3><p>{e(T['wd'][lg])}</p></div></a>"
                 "<section class='ag-f'>" + "".join(f"<div><h3>{e(T[f'f{i}'][lg])}</h3><p>{e(T[f'f{i}d'][lg])}</p></div>" for i in (1, 2, 3, 4)) + "</section>"
                 f"<h2 class='ag-h2'>{e(T['edu_h'][lg])}</h2></div>")
 
@@ -177,6 +185,8 @@ def page():
           "hasPart": [{"@type": "VideoGame", "name": g["t"]["en"], "alternateName": [g["t"]["fa"], g["t"]["ckb"], g["t"]["kmr"], g["t"]["ar"]], "description": g["d"]["en"],
                        "url": f"https://entekhab.net/games/{g['id']}/", "image": f"https://entekhab.net{POST}{g.get('img', g['id'])}.webp", "genre": g["k"]["en"],
                        "author": {"@type": "Person", "name": "Omid Dabbaghchi Mokri"}, "gamePlatform": "Web browser", "isAccessibleForFree": True} for g in AR.GAMES] + [
+                      {"@type": "VideoGame", "name": "The Entekhab World", "alternateName": [T["w"]["fa"], T["w"]["ckb"]], "description": T["wd"]["en"], "url": "https://entekhab.net/station/",
+                       "image": f"https://entekhab.net{POST}world.webp", "author": {"@type": "Person", "name": "Omid Dabbaghchi Mokri"}, "gamePlatform": "Web browser", "isAccessibleForFree": True},
                       {"@type": "VideoGame", "name": "The Trading Game", "url": "https://entekhab.net/games/trading-game/",
                        "author": {"@type": "Person", "name": "Michael Schwartz"}, "license": "https://opensource.org/licenses/MIT",
                        "isBasedOn": SRC_URL, "gamePlatform": "Web browser", "isAccessibleForFree": True}]}

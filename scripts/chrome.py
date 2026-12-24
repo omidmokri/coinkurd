@@ -133,7 +133,7 @@ def L(fa, ckb, en):
 #   mkt: what is the market doing now · data: order books, derivatives, on-chain and institutions behind the price ·
 #   ana: indicators, back-tests and scanners · reality: what is true of what is said · news: everything to read or hear ·
 #   tools: what the visitor does with their own money and time · learn: courses, books, reference · games: play and compete ·
-#   sec: safety · more: the site itself. /station/ is out of the menu and off the homepage until its new version is ready.
+#   sec: safety · more: the site itself. /station/ came back on 2026-12-24, rebuilt from scratch: in Games and on the homepage rail.
 # Omid Dabbaghchi Mokri.
 NAV = [
     {"k": "mkt", "t": L("بازار", "بازاڕ", "Markets"), "items": [
@@ -317,6 +317,9 @@ NAV = [
          L("هفت بازی سه‌بعدی با گاوصندوق ۲۱ بیت‌کوین، و یک بازی آموزشی ترید؛ رایگان و بدون پول واقعی",
            "حەوت یاریی سێ‌ڕەهەندی بە گەنجینەی ٢١ بیتکۆین، و یارییەکی فێرکاریی ترەید؛ بێبەرامبەر و بەبێ پارەی ڕاستەقینە",
            "Seven 3D games with a 21-bitcoin vault, and a trading learning game; free, with no real money")),
+        ("/station/", "globe", L("جهان انتخاب", "جیهانی ئینتیخاب", "Entekhab world"),
+         L("پایگاهی روی ماه که خودت روشنش می‌کنی: شش مأموریت، ماه‌نورد و بلوک‌های واقعی بیت‌کوین", "بنکەیەک لەسەر مانگ کە خۆت دایدەگیرسێنیت: شەش ئەرک، مانگڕەو و بلۆکی ڕاستەقینەی بیتکۆین",
+           "A base on the Moon that you light up: six missions, a rover and real Bitcoin blocks")),
         ("/predict/", "rewind", L("بازی پیش‌بینی", "یاری پێشبینی", "Prediction game"),
          L("پیش‌بینی کن، امتیاز بگیر", "پێشبینی بکە، خاڵ وەربگرە", "Predict and earn points")),
         ("/leaderboard/", "users", L("جدول برترین‌های معاملهٔ آزمایشی", "خشتەی باشترینەکانی مامەڵەی تاقیکاری", "Paper-trading leaderboard"),
@@ -529,7 +532,7 @@ def footer(lang="fa"):
 # The page-transition opt-in (@view-transition) is written inline too: Chrome reads it reliably only when it is
 # already known while <head> is parsed, not when it arrives with the stylesheet.
 UI2_VER = "18"
-NX_VER = "38"
+NX_VER = "39"
 EARTH_VER = "1"   # assets/space/nx-earth.{js,css}: the homepage's real Earth in the place of the coin. Off since 2026-11-27 11:30: the owner asked for the old home back while he picks a new home concept; the files stay, unused
 # "Deep" — the depth layer of every page except the homepage (owner's request, 2026-11-13): a sky behind the page, surfaces
 # that catch the light, a reading-progress line, a rail of sections and search-as-you-type (assets/deep.{css,js}). It rides

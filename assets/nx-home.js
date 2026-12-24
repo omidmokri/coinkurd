@@ -132,7 +132,8 @@
   if (main.firstElementChild !== nx) main.insertBefore(nx, main.firstChild);
   var mid = nx.querySelector('.nx-mid'), nxt = d.getElementById('next'); if (nxt) mid.appendChild(nxt);
   var R = d.createElement('div'); R.id = 'nxr'; R.setAttribute('role', 'navigation');   /* not <nav>: the homepage styles bare nav elements */
-  R.innerHTML = '<a class="nxr-home" href="#" data-home>' + HOME + tri('خانه', 'ماڵەوە', 'Home') + '</a>' + rail + '<i class="nxr-sep" aria-hidden="true"></i><a class="nxr-sat" href="/satoshi/">' + tri('ساتوشی', 'ساتۆشی', 'Satoshi') + '</a>';   /* /station/ left the rail on 2026-12-24 until its new version is ready */
+  R.innerHTML = '<a class="nxr-home" href="#" data-home>' + HOME + tri('خانه', 'ماڵەوە', 'Home') + '</a>' + rail + '<i class="nxr-sep" aria-hidden="true"></i><a class="nxr-sat" href="/satoshi/">' + tri('ساتوشی', 'ساتۆشی', 'Satoshi') + '</a>' +
+    '<a class="nxr-sat" href="/station/">' + tri('جهان انتخاب', 'جیهانی ئینتیخاب', 'Entekhab world') + '</a>';   /* the base on the Moon (/station/), rebuilt 2026-12-24 */
   d.body.appendChild(R);
   /* the same glass lens as the header, the footer and the menu: it rides the dock and rests on the section in view */
   (function lens(n) { if (w.ekGlass) w.ekGlass(R, { sel: 'a', on: 'a.on', r: 13, bead: 30 }); else if (n < 40) setTimeout(function () { lens(n + 1); }, 150); })(0);

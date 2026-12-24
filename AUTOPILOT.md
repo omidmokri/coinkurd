@@ -335,6 +335,16 @@ The site's strategy (agreed with the owner, 2026-11-07):
     repository's Branches page. Harmless meanwhile (it points at a commit already on main). Do not retry.
 
 ## Log (newest first)
+### 2026-12-24 · «جهان انتخاب» (/station/) rebuilt from scratch (owner's request in chat, not by the loop)
+- Owner: the old one was useless, nothing happened in it and it was not tied to the games. New: a dark Entekhab base on the real Moon that the
+  visitor lights: power, then six districts (mine, observatory, price bridge, meteor defence, knowledge dome, crater rally) and the beam to Earth.
+- `station/{land,base,actors,missions,text,game}.js` on the arcade engine (`assets/arcade/core.js`, `kit.js`, unchanged); models are our own
+  (`scripts/arcade/world.py` writes `assets/arcade/m-world.js`). Five languages. Save: localStorage `ek_world`; it only reads `ek_arcade`.
+- Events come from `/data/` only: a new Bitcoin block lands, fear and greed at 35 or lower is a storm, a day up 1% or more is helium rain, a move
+  of 1.5% or more brings meteors, the waiting line gives lights. No data, no event. Helium and coins are game points.
+- Works without internet after one visit (`keepOffline()` puts what it loaded into the stores `sw.js` reads).
+- Links: Games group (`NAV`), `/games/` (a wide card), the homepage rail. Restore the old one: `git checkout 104cb67 -- station/index.html`.
+
 ### 2026-12-24 · Forex on 15 minutes; his main indicators on every market (owner's request in chat)
 - `scripts/fx_ohlc.py` keeps 15-minute candles for the 25 currency pairs too (since September 2026, about 0.4 MB a pair),
   read after everyone's newest hours, so the first fill (about three hourly runs) delays nothing.
@@ -357,7 +367,7 @@ The site's strategy (agreed with the owner, 2026-11-07):
   Archive went into News. No address changed. The header has two more fit steps (`ekh-c5`, `ekh-c6` in `assets/ui2.{js,css}`).
 - **Homepage:** panels are market, command room (the dashboard is inside it; `/#intel` still opens it), trade (`/dex/`), swap · today, chat,
   learning, games. The rail has one or two doors per group. «باز کردن میز کامل بازار» stands beside the «بازار زنده» title.
-- `/station/` is out of the menu and the rail until its new version is approved; the page stays. The bot has `g_data` (in analysis) and `g_games` (in more).
+- `/station/` left the menu and the rail that day until its new version was ready (back since, see above). The bot has `g_data` (in analysis) and `g_games` (in more).
 
 ### 2026-12-24 · Live chart draws his scripts exactly as TradingView does; indicator pages (owner's request in chat)
 - `assets/pro/pine.js`: numeric text sizes are pixels, a cell's text direction follows TradingView's rule, tables stand 10 px
