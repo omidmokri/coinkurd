@@ -1,3 +1,4 @@
+# Author: Omid Dabbaghchi Mokri.
 name: Sync Telegram → Site
 
 on:
@@ -630,6 +631,14 @@ jobs:
       - name: Kurdish addresses at /krd/ (old /ckb/ and /kmr/ addresses forward there)
         timeout-minutes: 5
         run: python scripts/krd_paths.py
+      - name: Language codes Google reads beside ckb, kmr and fil (ku-Arab, ku-Latn, tl)
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python scripts/seo_hreflang.py
+      - name: Sitemap dates (the day each page's own text last changed, never the build's)
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python scripts/seo_lastmod.py
       # the very light copy of every page for a weak connection, at /lite/… (owner, 2026-12-22); last, on the finished
       # site, so every page and language is in it. A failure here never holds up the deploy of the full site.
       - name: Lite version of the whole site (/lite/)
@@ -638,9 +647,16 @@ jobs:
         run: python scripts/build_lite.py
       - name: Leak guard (no indicator source may ever reach the public repo or site)
         run: python scripts/leak_guard.py
+      # articles whose time has not come: their text and the queue stay out of the upload (never out of the repository)
+      - name: Keep the articles not due yet out of the published site
+        continue-on-error: true
+        run: python scripts/seo_hold_articles.py --hold "$RUNNER_TEMP/held-articles"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: "." }
+      - name: Put the held articles back (the steps below read the queue)
+        if: always()
+        run: python scripts/seo_hold_articles.py --restore "$RUNNER_TEMP/held-articles"
 
       # GitHub drops most of our scheduled runs: a "every 15 minutes" cron fired about once every
       # three hours, so prices, the friction score, the correlation matrix, the hype half-life, the

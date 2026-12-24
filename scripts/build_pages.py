@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# Author: Omid Dabbaghchi Mokri
 """
 ساخت صفحات ثابت و قابل‌ایندکس برای موتورهای جستجو (SSG)
 
@@ -962,7 +963,7 @@ def main():
         f'<a href="/coins/{c.lower()}/">{c} <small style="color:#9a9a94">{len(by_coin.get(c, []))}</small></a>' for c in order) + "</div>"
     urls.append((page("coins/", "قیمت و تحلیل ارزهای دیجیتال — پروفایل کوین‌ها", f"قیمت زنده و تحلیل تکنیکال {len(order)} ارز دیجیتال، از بیت‌کوین و اتریوم تا آلت‌کوین‌ها، با امتیاز شفاف و آرشیو مطالب", body), market.get("updated_at")))
     for pth in ("market/", "heatmap/", "bubbles/", "money-flow/", "liquidity/", "etf/", *OBS_PATHS, "bot/", "lab/", "dna/", "terminal/", "developers/", "status/", "weekly/", "battle/", "tools/", "safety/", "about/", "indicators/", "app/", "privacy/", "terms/", "methodology/", "bitcoin/", "calendar/", "swap/", "station/", "dex/"):  # /me/ is personal → noindex (crawlable so the noindex is seen), so not in the sitemap; scripts/sitemap_all.py adds every other indexable page
-        urls.append((f"{SITE}/{pth}", market.get("updated_at")))
+        urls.append((f"{SITE}/{pth}", None))      # not the market data's time: scripts/seo_lastmod.py gives the day its text changed
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u, d in urls:
         lm = f"<lastmod>{lastmod(d)}</lastmod>" if d else ""
