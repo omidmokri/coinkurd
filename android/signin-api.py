@@ -1,5 +1,5 @@
 # Author: Omid Dabbaghchi Mokri. Stand-in account service for .github/workflows/android-signin-test.yml (no real account).
-import json
+import json, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 IN = set()
 
@@ -17,7 +17,7 @@ class H(BaseHTTPRequestHandler):
 
     def do_GET(self):
         o = self.headers.get('Origin') or ''
-        print('GET', o, self.path, flush=True)
+        print(time.strftime('%X'), 'GET', o, self.path, flush=True)
         if self.path.startswith('/v1/data'): return self.out(200, {'rev': 0, 'items': []})
         base = {'providers': {'google': True, 'github': True, 'passkey': True, 'wallet': True}}
         self.out(200, {'signedIn': True, 'account': 'test01', 'created': 1, 'methods': [{'provider': 'google', 'label': 'test', 'ref': 'r'}], **base} if o in IN else {'signedIn': False, **base})
@@ -25,7 +25,7 @@ class H(BaseHTTPRequestHandler):
     def do_POST(self):
         o = self.headers.get('Origin') or ''
         b = self.rfile.read(int(self.headers.get('Content-Length') or 0)).decode()
-        print('POST', o, self.path, b[:120], flush=True)
+        print(time.strftime('%X'), 'POST', o, self.path, b[:120], flush=True)
         if self.path == '/v1/auth/hand/redeem': IN.add(o); return self.out(200, {'result': 'in', 'ret': '/me/'})
         self.out(200, {'applied': [], 'stale': [], 'quota': [], 'rev': 0})
 
