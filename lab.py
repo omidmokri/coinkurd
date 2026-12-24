@@ -6,11 +6,11 @@ os.makedirs("out", exist_ok=True)
 def one(k):
     sc = B.scene(*k); r = []
     if not sc: return k, None
-    for t in sc["TR"]:
+    for t in (sc.get("TR") or []):
         if t.get("xt"): continue
         for x in B.events(*k, dict(sc, TR=[t]), time.time()):
             lv = B.levels(x, t, sc); r.append((x["code"], x["price"], {a: lv.get(a) for a in ("stop", "now", "rsi", "tps")}))
-    tb = [re.sub("[\u200e\u200f\u2066-\u2069]", "", str(c.get("tx"))) for q in sc["T"] for c in q["cells"] if re.search("@ |باز|TP · SL|RSI ↩ |⛔|💵|🛑", str(c.get("tx")))]
+    tb = [re.sub("[\u200e\u200f\u2066-\u2069]", "", str(c.get("tx"))) for q in (sc.get("T") or []) for c in q["cells"] if re.search("@ |باز|TP · SL|RSI ↩ |⛔|💵|🛑", str(c.get("tx")))]
     return k, (r, tb[:6]) if r else None
 K = [(i, s, tf) for i in (B.RSI, B.MOKRI, B.ROJ) for s in B.COINS if s != "TON" for tf in ("15m", "1h", "4h", "1d")]
 with ThreadPoolExecutor(4) as ex:
