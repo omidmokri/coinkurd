@@ -1819,3 +1819,8 @@ is untouched.
 - **Item 4 rechecked:** the 124 article pairs with similar titles share a median of 3.5% of their wording (13.5% at most), so
   they are different articles on neighbouring subjects, not copies. Nothing was removed.
 - Tests: `tests/test_market_l10n.py`, `tests/test_lang_pages.py`, `tests/test_lang_body.py`.
+- **Item 1, the part that can be done without Search Console:** `scripts/seo_old_addresses.py` (last steps of pages.yml and
+  update.yml) opens today's page on the subject from 13 addresses of the 1402 site that a search still lists (`/chart/` →
+  `/market/`, `/dyor/`, `/optimism/`, the wallet articles …). Old subjects with no page today keep their 404. The rest needs the
+  full list from Search Console.
+- `/market/<code>/` in the other languages: the menu and footer are in the language too, and lead to that language's pages.

@@ -636,6 +636,10 @@ jobs:
       - name: Kurdish addresses at /krd/ (old /ckb/ and /kmr/ addresses forward there)
         timeout-minutes: 5
         run: python scripts/krd_paths.py
+      - name: Addresses of the earlier site that searches still list (they open today's page on the subject)
+        continue-on-error: true
+        timeout-minutes: 1
+        run: python scripts/seo_old_addresses.py
       - name: Language codes Google reads beside ckb, kmr and fil (ku-Arab, ku-Latn, tl)
         continue-on-error: true
         timeout-minutes: 3

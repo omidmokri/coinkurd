@@ -164,6 +164,23 @@ def articles(tmp):
     check("it does not run on a working copy by accident", p.returncode != 0 and not os.path.exists(os.path.join(tmp, "k3")))
 
 
+def old_addresses(tmp):
+    """scripts/seo_old_addresses.py: a forward where today's page is there, nothing written over the site's own"""
+    import seo_old_addresses as OA
+    page = '<html lang="fa" dir="rtl"><head><title>امروز</title></head></html>'
+    w(tmp, "market/index.html", page)
+    w(tmp, "encyclopedia/t/fa/nft.html", page)
+    w(tmp, "about/index.html", page)
+    w(tmp, "contact/index.html", "<html><head><title>own</title></head></html>")
+    old = {"chart": "/market/", "mint": "/encyclopedia/t/fa/nft.html", "contact": "/about/", "gone": "/coins/none/"}
+    done, left = OA.main(tmp, old)
+    check("old address: opens today's page", done == ["chart", "mint"] and 'url=/market/"' in rd(tmp, "chart/index.html")
+          and 'canonical" href="https://entekhab.net/encyclopedia/t/fa/nft.html"' in rd(tmp, "mint/index.html"))
+    check("old address: a page of the site and a missing target are left alone", left == ["contact", "gone"] and "own" in rd(tmp, "contact/index.html")
+          and not os.path.exists(os.path.join(tmp, "gone")))
+    check("old address: a second run changes nothing", OA.main(tmp, old) == (done, left))
+
+
 def main():
     tmp = tempfile.mkdtemp(prefix="seo_")
     try:
@@ -172,6 +189,7 @@ def main():
         codes()
         dates(tmp)
         articles(tmp)
+        old_addresses(os.path.join(tmp, "old"))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     print("\nall passed" if not FAILS else f"\n{len(FAILS)} failed")

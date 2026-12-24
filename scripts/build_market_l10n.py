@@ -11,8 +11,8 @@ data/pro_l10n/<code>.json (scripts/pro_l10n.py):
                               since they were translated (P.tr shows English for the rest);
   market/<code>/index.html    the same workspace, opened in that language: <html lang/dir data-pro-lang>, its own
                               title, description, heading and "what this workspace has" text, canonical address and
-                              hreflang links to every language that is ready; the shared header in English (the site's
-                              menus exist in its four languages); no Arabic layer (ar.js) on these pages;
+                              hreflang links to every language that is ready; the shared header and footer in the
+                              language too (own_chrome), in English where a label has no translation; no Arabic layer (ar.js) on these pages;
   market/ckb|ar|en/index.html the same workspace in the site's own languages, each at an address of its own with its own
                               title and description (2026-12-24; until then they only sent to /market/, whose title is
                               Persian, so nobody searching in English, Arabic or Kurdish could find it). The hand-written
@@ -81,6 +81,23 @@ def english_chrome(doc):
         doc = re.sub(r'(id="' + i + r'"[^>]*?)data-lang="fa"', r'\1data-lang="en"', doc)
     doc = doc.replace('class="ek-skip" href="#ek-main">پرش به محتوا<', 'class="ek-skip" href="#ek-main">Skip to content<')
     return doc
+
+
+CHROME_RE = re.compile(r"(<!--ek:(header|footer|bottom)-->)(.*?)(<!--/ek:\2-->)", re.S)
+
+
+def own_chrome(doc, code, root):
+    """the shared menu and footer in the page's language, with its links to the pages of that language: the site's own
+    dictionary (built by scripts/i18n_site.py), as on the other pages (scripts/lang_body.py). What has no translation
+    stays English"""
+    import build_lang_pages as LP
+    m = LP.lang_body.load(root, code, LP.MARKET)
+    if not m:
+        return doc
+    D = LP.lang_body.Dict(m)
+    core = {p for p in LP.CORE if os.path.isfile(LP.src_file(root, p))}
+    rtl = pro_langs.BY[code]["dir"] == "rtl"
+    return CHROME_RE.sub(lambda x: x.group(1) + LP.relink(LP.lang_body.body(x.group(3), code, D, rtl=rtl)[0], code, core) + x.group(4), doc)
 
 
 def about_html(code, tr, en_section):
@@ -244,6 +261,10 @@ def build(root=ROOT, cache_dir=None):
             f.write(js)
         ver = hashlib.sha1(js.encode("utf-8")).hexdigest()[:8]
         doc = page(tpl, code, tr, src, ready, "/assets/pro/l10n/" + code + ".js?v=" + ver, own)
+        try:
+            doc = own_chrome(doc, code, root)
+        except Exception as x:  # noqa: BLE001
+            print(f"::warning::/market/{code}/ keeps the English menu: {x!r}")
         d = os.path.join(root, "market", code)
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
