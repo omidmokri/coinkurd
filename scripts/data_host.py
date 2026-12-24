@@ -12,7 +12,11 @@ the old, closed price files out of its own upload:
   data/ohlc/<SYM>/4h/YYYY.json             older than last year
   data/fxo/<PAIR>/15m/YYYY-MM-DD.json      older than KEEP_D days
 
-Everything a page needs at once stays here: both index files, all daily and weekly candles, and the recent months.
+  data/deepimg/YYYYMMDD….jpg               the full-size JPEG of a picture older than PIC_D days that has its WebP here
+
+Everything a page needs at once stays here: both index files, all daily and weekly candles, the recent months, and the
+WebP copy of every picture (what browsers load, and what the offline and the IPFS copies keep). The built pages that
+name a moved JPEG (link previews, the fallback of an old browser) get its address on the second host.
 assets/pro/data.js (P.storeFile) reads an old file from the second host and falls back to this one, and the other way
 round; far() there and far() here say the same thing.
 
@@ -20,7 +24,8 @@ A file is left out only when the second host's manifest lists it with the same c
 different file: it stays in the upload, so the site is never missing a candle.
 
   --hold DIR      moves those files out of data/ into DIR; run just before the upload, on a CI run's own copy
-  --restore DIR   puts everything back exactly as it was
+  --restore DIR   puts everything back exactly as it was (the built pages keep the new picture addresses; they are not
+                  committed)
   --plan          only says what would be left out
 
 Run: python3 scripts/data_host.py --hold DIR | --restore DIR | --plan [--root DIR] [--manifest FILE]
@@ -41,6 +46,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HOST = "https://data.entekhab.net"
 KEEP_M = 3                                      # the homepage's 1-hour chart reads the running month and the two before it
 KEEP_D = 100
+PIC_D = 30
 STALE = 4 * 86400                               # a manifest older than this: the second host has stopped, hold nothing
 PAT = re.compile(r"^data/(ohlc|fxo)/([A-Z0-9_]+)/(1h|4h|15m)/(\d{4}(?:-\d\d(?:-\d\d)?)?)\.json$")
 
@@ -108,6 +114,49 @@ def plan(root, there, now=None):
     return sorted(out), size, kept
 
 
+PIC = re.compile(r"^(\d{8})[0-9A-Za-z_-]*\.jpg$")
+
+
+def pictures(root, there, now=None):
+    """-> (old JPEGs to leave out, their bytes)"""
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    lim = (now - datetime.timedelta(days=PIC_D)).strftime("%Y%m%d")
+    folder, out, size = os.path.join(root, "data", "deepimg"), [], 0
+    for n in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
+        m = PIC.match(n)
+        p, rel = os.path.join(folder, n), "data/deepimg/" + n
+        if not m or m.group(1) >= lim or not os.path.isfile(p[:-4] + ".webp") or not os.path.isfile(p[:-4] + "-540.webp"):
+            continue
+        blob = open(p, "rb").read()
+        if there.get(rel) == hashlib.sha256(blob).hexdigest()[:16] and rel[:-4] + ".webp" in there:
+            out.append(rel)
+            size += len(blob)
+    return out, size
+
+
+def readdress(root, rels):
+    """every built page and feed that names a moved JPEG -> its address on the second host; returns the files changed"""
+    names = {os.path.basename(r) for r in rels}
+    pat = re.compile(r"(?:https://entekhab\.net|(?<![\w.-]))/data/deepimg/([0-9A-Za-z_-]+\.jpg)")
+    n = 0
+    for folder, dirs, files in os.walk(root):
+        # offline/: the signed copy phones pass on, never touched; data/ and the code hold no built page
+        dirs[:] = [d for d in dirs if not d.startswith(".") and not (folder == root and d in ("offline", "data", "scripts", "tests", "node_modules"))]
+        for f in files:
+            if not f.endswith((".html", ".xml")):
+                continue
+            p = os.path.join(folder, f)
+            s = open(p, encoding="utf-8", newline="").read()
+            if "/data/deepimg/" not in s:
+                continue
+            t = pat.sub(lambda m: f"{HOST}/data/deepimg/{m.group(1)}" if m.group(1) in names else m.group(0), s)
+            if t != s:
+                with open(p, "w", encoding="utf-8", newline="") as o:
+                    o.write(t)
+                n += 1
+    return n
+
+
 def move(files, a, b):
     for rel in files:
         dst = os.path.join(b, rel)
@@ -136,12 +185,18 @@ def main():
     if a.restore:
         print(f"data_host: {restore(root, a.restore)} files put back")
         return
-    files, size, kept = plan(root, manifest(a.manifest))
+    there = manifest(a.manifest)
+    files, size, kept = plan(root, there)
+    pics, psize = pictures(root, there)
     if a.hold:
         if os.path.isdir(a.hold) and os.listdir(a.hold):
             sys.exit(f"{a.hold} is not empty: something is held there already")
-        move(files, root, a.hold)
+        pages = readdress(root, pics) if pics else 0
+        move(files + pics, root, a.hold)
+        print(f"data_host: {len(pics)} old full-size JPEGs ({psize / 1e6:.0f} MB) are read from {HOST}; {pages} pages name them there")
     print(f"data_host: {len(files)} old price files ({size / 1e6:.0f} MB) are read from {HOST}; {kept} old ones stay here")
+    if a.plan:
+        print(f"data_host: and {len(pics)} old full-size JPEGs ({psize / 1e6:.0f} MB)")
 
 
 if __name__ == "__main__":

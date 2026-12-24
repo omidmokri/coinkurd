@@ -58,6 +58,31 @@ with tempfile.TemporaryDirectory() as tmp:
     open(mf, "w").write("<html>")
     ok(H.manifest(mf, now) == {}, "a page in place of the manifest is not trusted")
 
+# the pictures: old full-size JPEGs move, their WebP copies stay, and the built pages name the moved ones on the second host
+with tempfile.TemporaryDirectory() as tmp:
+    root = os.path.join(tmp, "r")
+    old, new, bare = "20261101120000-1.jpg", "20261220120000-2.jpg", "20261102120000-3.jpg"
+    pg = ('<meta property="og:image" content="https://entekhab.net/data/deepimg/%s"><picture><source srcset="/data/deepimg/%s.webp">'
+          '<img src="/data/deepimg/%s"></picture><img src="/data/deepimg/%s"><a href="https://raw.githubusercontent.com/o/c/main/data/deepimg/%s">')
+    files = {"data/deepimg/" + old: "J1", "data/deepimg/" + old[:-4] + ".webp": "W", "data/deepimg/" + old[:-4] + "-540.webp": "w",
+             "data/deepimg/" + new: "J2", "data/deepimg/" + new[:-4] + ".webp": "W", "data/deepimg/" + new[:-4] + "-540.webp": "w",
+             "data/deepimg/" + bare: "J3", "p/1/index.html": pg % (old, old[:-4], old, new, old), "p/2/index.html": "<p>x</p>",
+             "rss.xml": "<url>https://entekhab.net/data/deepimg/%s</url>" % old, "offline/mesh/a.html": "/data/deepimg/" + old, "data/posts.json": '"/data/deepimg/%s"' % old}
+    for p, s in files.items():
+        os.makedirs(os.path.dirname(os.path.join(root, p)), exist_ok=True)
+        open(os.path.join(root, p), "w").write(s)
+    there = {p: sha(s) for p, s in files.items()}
+    pics, size = H.pictures(root, there, now)
+    ok(pics == ["data/deepimg/" + old], "only an old JPEG with both WebP copies moves", pics)
+    ok(H.pictures(root, {}, now)[0] == [], "no manifest: no picture moves")
+    n, rd = H.readdress(root, pics), lambda p: open(os.path.join(root, p)).read()
+    D = H.HOST + "/data/deepimg/"
+    ok(n == 2 and rd("p/1/index.html") == ('<meta property="og:image" content="' + D + old + '"><picture><source srcset="/data/deepimg/' + old[:-4] + '.webp"><img src="' + D + old +
+       '"></picture><img src="/data/deepimg/' + new + '"><a href="https://raw.githubusercontent.com/o/c/main/data/deepimg/' + old + '">') and rd("rss.xml") == "<url>" + D + old + "</url>",
+       "previews and fallbacks name the second host; WebP, recent pictures and other sites' links do not change", (n, rd("p/1/index.html"), rd("rss.xml")))
+    ok(all(rd(p) == files[p] for p in ("offline/mesh/a.html", "data/posts.json", "p/2/index.html")), "the signed offline copy and the data files are not touched")
+    ok(H.readdress(root, pics) == 0, "a second pass changes nothing")
+
 # the page's own rule, run from the real file, against the same paths and days
 JS = r"""
 const fs=require('fs'),src=fs.readFileSync(process.argv[2],'utf8');

@@ -32,12 +32,14 @@ jobs:
           pip install -q requests beautifulsoup4 pillow arabic-reshaper python-bidi fonttools
           python3 scripts/bot_pro.py && python3 tests/test_bot_pro.py | tail -3
       - name: Install Playwright (uses the runner's own Chrome)
+        if: always()     # a failing unit test above still fails the run, but no longer hides the browser check
         env:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
         run: |
           mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm install --no-audit --no-fund playwright@1.63.0
           /usr/bin/google-chrome --version
       - name: Browser check, Phase C/D and data library
+        if: always()
         env:
           PW: /tmp/pw/node_modules/playwright
           ONLY: cd
