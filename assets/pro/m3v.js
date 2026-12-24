@@ -11,13 +11,13 @@
 (function () {
   'use strict';
   var P = window.PRO; if (!P || P.m3v) return;
-  var K = null, B = null, SRV = 'https://walls.77-216-236-152.sslip.io/walls?s=', SRVP = { BTCUSDT: 1, ETHUSDT: 1, SOLUSDT: 1 }, LS = 'ek_m3walls', KEEP = 86400, SHOW = 3600, MINLIFE = 5, GONE = 0.3, onlyGone = false;
+  var K = null, B = null, SRV = 'https://walls.77-216-236-152.sslip.io/walls?s=', SRVP = { BTCUSDT: 1, ETHUSDT: 1, SOLUSDT: 1 }, LS = 'ek_m3walls', KEEP = 86400, SHOW = 3600, MINLIFE = 5, GONE = 0.3, REACH = 0.02, onlyGone = false;
   function T(k, a) { return K.T(k, a); }
   function ltr(s) { return K.ltr(K.esc(s)); }
   function now() { return Date.now() / 1000; }
 
   /* ================================================================ the book and what stands in it (no drawing here; tested on its own) */
-  /* min: how many dollars make an order big. The start is the site's own size (Bitcoin $1M, Ether $500K, others $100K); where fewer than 6 stand, half of it, down to a tenth. */
+  /* min: how many dollars make an order big. The start is the site's own size (Bitcoin $1M, Ether $500K, others $100K); where fewer than 6 stand within 2 % of the price, half of it, down to a tenth. */
   function minOf(c) { return c === 'BTC' ? 1e6 : c === 'ETH' ? 5e5 : 1e5; }
   function Book(coin) { this.coin = coin; this.b = new Map(); this.a = new Map(); this.id = 0; this.ready = false; this.walls = new Map(); this.done = []; this.path = []; this.min = minOf(coin); this.t0 = 0; this.bid = 0; this.ask = 0; }
   Book.prototype.snap = function (j, t) {
@@ -26,7 +26,7 @@
     if (!me.t0) { me.t0 = t; if (me.fix) me.min = me.fix; var base = me.min, k = base; while (!me.fix && k > base / 10 * 1.01 && me.count(k) < 6) k = Math.max(base / 10, k / 2); me.min = k; }
     me.step(t);
   };
-  Book.prototype.count = function (min) { var n = 0, mid = (this.bid + this.ask) / 2; [this.b, this.a].forEach(function (m) { m.forEach(function (q, p) { if (p * q >= min && Math.abs(p / mid - 1) < 0.05) n++; }); }); return n; };
+  Book.prototype.count = function (min) { var n = 0, mid = (this.bid + this.ask) / 2; [this.b, this.a].forEach(function (m) { m.forEach(function (q, p) { if (p * q >= min && Math.abs(p / mid - 1) < REACH) n++; }); }); return n; };
   Book.prototype.top = function () { var b = 0, a = Infinity; this.b.forEach(function (q, p) { if (p > b) b = p; }); this.a.forEach(function (q, p) { if (p < a) a = p; }); this.bid = b; this.ask = a; };
   /* one second of changes. false: a piece is missing, the book must be read again */
   Book.prototype.diff = function (j, t) {
@@ -39,7 +39,7 @@
     var me = this, mid = (me.bid + me.ask) / 2; if (!(mid > 0) || !isFinite(mid)) return;
     var last = me.path[me.path.length - 1]; if (!last || t - last[0] >= 0.9) me.path.push([t, me.bid, me.ask]);
     [['b', me.b], ['a', me.a]].forEach(function (s) { s[1].forEach(function (q, p) {
-      var u = p * q, k = s[0] + p; if (u < me.min || Math.abs(p / mid - 1) > 0.05) return; var w = me.walls.get(k);
+      var u = p * q, k = s[0] + p; if (u < me.min || Math.abs(p / mid - 1) > REACH) return; var w = me.walls.get(k);
       if (!w) me.walls.set(k, w = { s: s[0], p: p, t: t, q: q, max: q, met: false, from: t <= me.t0 + 1 }); w.q = q; if (q > w.max) w.max = q;
     }); });
     me.walls.forEach(function (w, k) {
