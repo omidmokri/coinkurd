@@ -15,6 +15,7 @@ import { chromium } from 'playwright-core';
 import { createPrivateKey, sign } from 'node:crypto';
 import { readFileSync, promises as fsp, mkdirSync, statSync, readdirSync } from 'node:fs';
 import { availableParallelism, totalmem, loadavg } from 'node:os';
+import { gzipSync, gunzipSync } from 'node:zlib';
 import http from 'node:http';
 import path from 'node:path';
 import * as MK from './markets.mjs';
@@ -31,6 +32,18 @@ const LIMIT_MB = Math.round((+String(process.env.RUNNER_MEM || '').replace(/m$/i
 // a helper with a big script and 5000 bars uses about 250 MB; keep one core for the page, the API and the system
 const HELPERS = Math.max(1, +process.env.HELPERS || Math.min(Math.max(1, CORES - 1), Math.floor((LIMIT_MB - 600) / 250)));
 const UNITS = Math.max(3, Math.ceil(HELPERS / 2));
+// ---- Kurdistani Mokri Strategy as TradingView works it out (owner 2026-12-24: the site shows it once it is the same).
+// A strategy remembers every trade since its first bar, and TradingView starts it some 20,000 bars back and works out closed
+// bars only. The other scripts keep 1000 bars and the open bar. So these scripts run in a browser of their own beside the
+// main one: long history, closed bars, few helpers, their own queue. The main page no longer runs them, and a problem in
+// one browser leaves the other alone. The sizes (three numbers, checked and kept
+// within bounds) are read from deep.json in the same public repo folder, so they can be tuned without a new install.
+// Omid Dabbaghchi Mokri
+const DEEP_IDS = String(process.env.DEEP_IDS || 'kurdistani-mokri-strategy').split(',').map(x => x.trim()).filter(Boolean), DEEP_TFS = ['15m', '1h', '4h', '1d'];
+const DEEP = { on: process.env.DEEP !== '0' && HELPERS > 1, min: 5000, helpers: 1, top: 12, at: 0, last: [], why: '' };
+const DEEP_URL = process.env.DEEP_URL || 'https://raw.githubusercontent.com/omidmokri/coinkurd/server-all-markets/server/indicators/deep.json';
+const isDeep = id => DEEP.on && DEEP_IDS.includes(id);
+const MAIN_HELPERS = DEEP.on ? Math.max(1, HELPERS - 1) : HELPERS;
 const ALL_TFS = MK.TF_IDS;
 const TFS = (process.env.TFS || 'all') === 'all' ? ALL_TFS : process.env.TFS.split(',').filter(t => ALL_TFS.includes(t));
 // the timeframes worked out ahead and listed on the site (Omid, Dec 14): 1, 5 and 15 minutes, 1, 2 and 4 hours, day, week
@@ -80,7 +93,7 @@ function perMin(min) { if (RATE.length < 2) return null; const b = RATE[RATE.len
 async function serverCfg(orig) {
   SYMS = await allSyms();
   // every market and timeframe; an indicator Omid pinned to its own timeframes keeps them (his choice)
-  return { ...orig, syms: SYMS, cur: [], tfs: PRE_TFS, fit: mergedFit(orig), only: orig.only || {} };   // the vault's own check: scripts that cannot run here are skipped
+  return { ...orig, ids: Array.isArray(orig.ids) ? orig.ids.filter(id => !isDeep(id)) : orig.ids, syms: SYMS, cur: [], tfs: PRE_TFS, fit: mergedFit(orig), only: orig.only || {} };   // the vault's own check: scripts that cannot run here are skipped
 }
 // a script the vault's own check (on his PC) could not run is checked again here, with this server's engine fixes
 // (corefix.mjs): the page checks it on BTC as it checks any new script, and what it finds is kept on this server only
@@ -124,6 +137,39 @@ async function candles(s, tf) {
     while (bars.size > BARS_MAX) bars.delete(bars.keys().next().value);
   }
   try { return [200, { k: await e }]; } catch { return [502, { error: 'no data' }]; }
+}
+
+// the long history for the strategies: kept in memory, only its newest part is asked again. The chart's own bars end at the
+// last closed one (c=1, see DEEP_JS); the higher timeframes the script asks keep the bar still open (Omid Dabbaghchi Mokri)
+const deepBarsC = new Map();
+async function deepCandles(s, tf, closed) {
+  const k = MK.kindOf(s);
+  if (!k || !Object.prototype.hasOwnProperty.call(MK.TFX, tf) || !MK.tfOk(k, tf)) return candles(s, tf);
+  const now = Math.floor(Date.now() / 1000), key = s + '|' + tf + '|' + DEEP.min;
+  let e = deepBarsC.get(key);
+  try {
+    if (!e || now - e.full > 12 * 3600) { const r = await MK.deepRows(s, tf, now, DEEP.min); if (!r || !r.length) return [502, { error: 'no data' }]; e = { full: now, at: now, r }; }
+    else if (now - e.at >= 20) {
+      const r = await MK.marketRows(s, tf, now, []);
+      if (r && r.length && r[0][0] <= e.r[e.r.length - 1][0]) e = { ...e, at: now, r: e.r.filter(x => x[0] < r[0][0]).concat(r) };
+      else { const f = await MK.deepRows(s, tf, now, DEEP.min); if (f && f.length) e = { full: now, at: now, r: f }; }
+    }
+  } catch (er) { if (!e) return [502, { error: 'no data' }]; }
+  deepBarsC.delete(key); deepBarsC.set(key, e); while (deepBarsC.size > 24) deepBarsC.delete(deepBarsC.keys().next().value);
+  return [200, { k: closed ? e.r.filter(x => x[6] <= Date.now()) : e.r }];
+}
+// a picture of 26,000 bars is cut to the newest 1000, the bars the site's chart holds: only the values that go bar by bar.
+// Every line, label, box, table and trade stays as the script drew it (Omid Dabbaghchi Mokri)
+function cutX(x, n) { if (!Array.isArray(x) || x.length - 1 <= n) return null; const N = x.length - 1; let t = x[0]; for (let i = 2; i < 2 + N - n; i++) t += (x[i] | 0) * x[1]; return [t, x[1], ...x.slice(2 + N - n)]; }
+function cutArr(o, N, n) { if (Array.isArray(o)) return o.length === N ? o.slice(-n) : o.map(v => (v && typeof v === 'object' ? cutArr(v, N, n) : v)); const q = {}; for (const [k, v] of Object.entries(o)) q[k] = v && typeof v === 'object' ? cutArr(v, N, n) : v; return q; }
+function cutRes(v, n = 1000) {                                     // dm: worked out with this many bars
+  try { const j = JSON.parse(v), N = j.x.length - 1, o = { ...j, x: cutX(j.x, n) || j.x, dm: DEEP.min }; if (o.l) o.l = cutArr(o.l, N, n); if (o.k) o.k = cutArr(o.k, N, n); return JSON.stringify(o); } catch { return v; }
+}
+function cutScn(z, n = 1000) {
+  try {
+    const i = z.indexOf(':'), j = JSON.parse(gunzipSync(Buffer.from(z.slice(i + 1), 'base64')).toString('utf8')), N = j.x.length - 1, x = cutX(j.x, n);
+    if (!x) return z; return z.slice(0, i + 1) + gzipSync(Buffer.from(JSON.stringify({ ...j, x, p: cutArr(j.p || [], N, n) }))).toString('base64');
+  } catch { return z; }
 }
 
 // a perpetual contract's latest candles for /market, for visitors whose own network reaches no exchange (Iran, mostly):
@@ -177,7 +223,7 @@ async function store(b) {
       for (const id of rk) cur[id] = res[id];
       await writeAtomic(f, JSON.stringify(cur));
       const e = await recIdx(s, tf);
-      for (const id of rk) { try { const j = JSON.parse(res[id]); e[id] = [lastBar(j), j.r | 0]; TRY.delete(s + '|' + tf + '|' + id); } catch { } }
+      for (const id of rk) { try { const j = JSON.parse(res[id]); e[id] = [lastBar(j), j.r | 0, j.dm | 0]; TRY.delete(s + '|' + tf + '|' + id); } catch { } }
     });
   }
   for (const [id, z] of Object.entries(scn)) {
@@ -200,7 +246,7 @@ function forwardPart(b) {
   const on = new Set((ORIG.ids || []).filter(id => tfsOf(ORIG, id).includes(b.tf)));
   if (!on.size) return null;
   const res = {}, scn = {};
-  for (const [id, v] of Object.entries(b.res || {})) if (on.has(id)) res[id] = typeof v === 'string' ? closedOnly(v, b.tf) : v;   // marks on closed bars only
+  for (const [id, v] of Object.entries(b.res || {})) if (on.has(id)) res[id] = typeof v === 'string' ? closedOnly(v, b.tf).replace(/,"dm":\d+/, '') : v;   // marks on closed bars only
   for (const [id, v] of Object.entries(b.scn || {})) if (on.has(id)) scn[id] = v;
   const rows = (Object.keys(res).length ? 1 : 0) + Object.keys(scn).length;
   if (!rows || stat.rowsToday + rows > D1_ROWS) return null;
@@ -211,7 +257,7 @@ function forwardPart(b) {
 // ---------------------------------------------------------------- the runner page, patched from outside
 const WANT_JS = `
 ;window.__ids = function () { try { return liveIds(); } catch (e) { return []; } };
-;window.__want = function (s, tf, only) {
+;window.__want = function (s, tf, only, pri) {
   if (stopped) return -1;
   if (!TFS[tf]) return -2;
   if (!tfOk(s, tf)) return -3;
@@ -222,7 +268,7 @@ const WANT_JS = `
   const a = active.find(u => u.key === key);
   if (a) {                                   // already running for the automatic queue: only the asked scripts' waiting runs go first
     const mine = jobs.filter(j => j.unit === a && ids.includes(j.id));
-    if (mine.length) { jobs = jobs.filter(j => !mine.includes(j)); jobs.unshift(...mine); }
+    if (mine.length) { jobs = jobs.filter(j => !mine.includes(j)); for (const j of mine) j.pr = pri || 1; const n = jobs.findIndex(j => (j.pr || 0) < (pri || 1) + (pri === 2 ? 1 : 0)); jobs.splice(n < 0 ? jobs.length : n, 0, ...mine); }
     pump(); return 3;
   }
   const i = units.findIndex(u => u.key === key);
@@ -230,7 +276,7 @@ const WANT_JS = `
     const q = units[i];
     if (q && Array.isArray(q.ids)) { q.ids = q.ids.filter(id => !ids.includes(id)); if (!q.ids.length) units.splice(i, 1); } else units.splice(i, 1);
   } else inQ.add(key);
-  startUnit({ key, s, tf, send: true, ids, left: 0, res: {}, scn: {}, styles: {}, prio: 1 });
+  startUnit({ key, s, tf, send: true, ids, left: 0, res: {}, scn: {}, styles: {}, prio: pri || 1 });
   return 1;
 };
 // a run that never ends would hold its helper, and a market whose candles never come would hold a whole unit, for good:
@@ -301,7 +347,7 @@ const DIAG_JS = `
   window.__lerrOf = function (s, tf) { const out = {}, pre = s + '|' + tf + '|'; for (const [k, v] of window.__lerr) if (k.startsWith(pre)) out[k.slice(pre.length)] = v; return out; };
   window.__diag = function (ids, tfs) {
     ids = ids.filter(id => items.some(x => x.id === id)); if (!ids.length || stopped) return 0;
-    for (const tf of tfs) if (TFS[tf]) startUnit({ key: 'diag|' + tf, s: 'BTC', tf, send: false, diag: true, ids, left: 0, res: null, scn: null, styles: null, prio: 1 });
+    for (const tf of tfs) if (TFS[tf]) startUnit({ key: 'diag|' + tf, s: 'BTC', tf, send: false, diag: true, ids, left: 0, res: null, scn: null, styles: null, prio: 0 });
     return ids.length;
   };
   // whether each library a script imports is in the vault now (found by its name or its library("…") line); yes or no only
@@ -328,25 +374,25 @@ const wantAt = new Map(), pend = new Map(); let wantWin = 0, wantN = 0;
 const WST = { asked: 0, noPage: 0, notWantable: 0, cool: 0, capped: 0, queued: 0, r: {}, last: [] };
 const coolOf = tf => Math.min(10 * 60e3, Math.max(40e3, secOf(tf) * 1000));
 function wantable(s, tf) { const k = MK.kindOf(s); return !!k && MK.tfOk(k, tf) && TFS.includes(tf) && !((NODATA.get(s + '|' + tf) || 0) > Date.now()); }
-function want(s, tf, id) {
-  const key = s + '|' + tf, now = Date.now(), wk = key + '|' + (id || '*');
+function want(s, tf, id, pri = 2) {                                  // pri 2: a chart open on the site · 1: kept ready
+  const deep = !!id && isDeep(id), key = s + '|' + tf + (deep ? '|deep' : ''), now = Date.now(), wk = s + '|' + tf + '|' + (id || '*');
   WST.asked++;
-  if (!page) { WST.noPage++; return false; }
+  if (!(deep ? deepPage : page) || (deep && !DEEP_TFS.includes(tf))) { WST.noPage++; return false; }
   if (!wantable(s, tf)) { WST.notWantable++; return false; }
-  if ((wantAt.get(wk) || 0) > now - coolOf(tf)) { WST.cool++; return false; }
+  if ((wantAt.get(wk) || 0) > now - (deep ? Math.max(coolOf(tf), 600e3) : coolOf(tf))) { WST.cool++; return false; }
   if (now - wantWin > 10 * 60e3) { wantWin = now; wantN = 0; }
   if (wantN >= WANT_CAP) { WST.capped++; return false; }
   wantAt.set(wk, now); wantN++; WST.queued++;
   if (wantAt.size > 20000) for (const [q, t] of wantAt) if (t < now - 10 * 60e3) wantAt.delete(q);
   let p = pend.get(key);
-  if (!p) { p = { s, tf, ids: new Set(), all: false, tries: 0 }; pend.set(key, p); setTimeout(() => flushWant(key), 400); }
-  if (id) p.ids.add(id); else p.all = true;
+  if (!p) { p = { s, tf, ids: new Set(), all: false, tries: 0, deep, pri: 1 }; pend.set(key, p); setTimeout(() => flushWant(key), 400); }
+  p.pri = Math.max(p.pri, pri); if (id) p.ids.add(id); else p.all = true;
   return true;
 }
 async function flushWant(key) {
   const p = pend.get(key); if (!p) return;
   let r = 0;
-  try { r = await page.evaluate(([a, b, c]) => window.__want ? window.__want(a, b, c) : 0, [p.s, p.tf, p.all ? null : [...p.ids]]); } catch { r = -9; }
+  try { r = await (p.deep ? deepPage : page).evaluate(([a, b, c, d]) => window.__want ? window.__want(a, b, c, d) : 0, [p.s, p.tf, p.all ? null : [...p.ids], p.pri]); } catch { r = -9; }
   WST.r[r] = (WST.r[r] || 0) + 1; WST.last.push([Math.floor(Date.now() / 1000), p.s, p.tf, r]); if (WST.last.length > 15) WST.last.shift();
   if (r === 2 && ++p.tries < 60) { setTimeout(() => flushWant(key), 4000); return; }   // this chart is running now: its next run starts when it ends
   pend.delete(key);
@@ -378,7 +424,7 @@ const RIDX = new Map();                                            // 's|tf' -> 
 async function recIdx(s, tf) {
   const k = s + '|' + tf; let e = RIDX.get(k); if (e) return e;
   e = {}; const all = await readRes(s, tf);
-  for (const [id, v] of Object.entries(all || {})) { try { const j = JSON.parse(v); e[id] = [lastBar(j), j.r | 0]; } catch { } }
+  for (const [id, v] of Object.entries(all || {})) { try { const j = JSON.parse(v); e[id] = [lastBar(j), j.r | 0, j.dm | 0]; } catch { } }
   const c = RIDX.get(k); if (c) return c;
   RIDX.set(k, e); return e;
 }
@@ -408,7 +454,7 @@ async function warm() {
     let live = [];
     try { live = await page.evaluate(() => (window.__ids ? window.__ids() : [])); } catch { return; }
     if (!Array.isArray(live) || !live.length) return;
-    const ids = WARM_IDS.includes('all') ? live : WARM_IDS.filter(id => live.includes(id)), extra = WARM_TOP.filter(id => live.includes(id) && !ids.includes(id));
+    const ids = WARM_IDS.includes('all') ? live : WARM_IDS.filter(id => live.includes(id) && !isDeep(id)), extra = WARM_TOP.filter(id => live.includes(id) && !ids.includes(id));
     WARM.ids = [...ids, ...extra]; if (!WARM.ids.length) return;
     let backlog = 0; try { const w = await page.evaluate(() => window.__wstate ? window.__wstate().prioJobs : 0); backlog = +w || 0; } catch { }
     const syms = [...new Set([...WARM_SYMS, ...SYMS])], top = WARM_SYMS.slice(), need = [], fresh = [], tiers = [];
@@ -432,12 +478,32 @@ async function warm() {
     }
     // only as many as the helpers can take: the rest is asked next minute, the most important market first
     const room = Math.max(0, Math.min((WARM_BACKLOG || HELPERS * 12) - backlog, WARM_MIN)), go = need.slice(0, room);
-    for (let i = go.length - 1; i >= 0; i--) if (want(...go[i])) {     // asked last goes first on the page
+    for (let i = 0; i < go.length; i++) if (want(...go[i], 1)) {     // in this order, behind the charts open on the site
       WARM.asked++; const k = go[i].join('|'), t = TRY.get(k); TRY.set(k, [t ? t[0] + 1 : 1, Date.now()]);
     }
     Object.assign(WARM, { markets: syms.length, fresh: fresh.length, freshSome: fresh.slice(0, 30), need: need.length, left: need.length - go.length, backlog, tiers });
     WARM.rounds++; WARM.at = Date.now(); WARM.ms = Date.now() - t0;
   } finally { warming = false; }
+}
+// the strategies' own round: the most open markets on the four timeframes, then every market on the day and on 4 hours,
+// a few at a time; any other market runs when someone opens it (Omid Dabbaghchi Mokri)
+async function warmDeep() {
+  if (!deepPage || Date.now() - deepAt < 45e3) return;
+  let w = null; try { w = await deepPage.evaluate(() => window.__wstate ? window.__wstate() : null); } catch { }
+  if (!w) return;
+  const room = DEEP.helpers * 3 - (w.jobs + w.active.length + w.slots.filter(x => !x.idle).length); if (room <= 0) return;
+  const now = Date.now() / 1000, plan = [], top = WARM_SYMS.slice(0, DEEP.top), rest = [...new Set([...WARM_SYMS, ...SYMS])].filter(s => !top.includes(s));
+  for (const tf of ['1h', '4h', '1d', '15m']) for (const s of top) plan.push([s, tf]);
+  for (const tf of ['1d', '4h']) for (const s of rest) plan.push([s, tf]);
+  let n = 0, ok = 0, need = 0;
+  for (const [s, tf] of plan) for (const id of DEEP_IDS) {
+    if (!wantable(s, tf)) continue;
+    const e = (await recIdx(s, tf))[id], old = !e || !e[0] || (e[0] + 2 * secOf(tf) <= now && now - e[1] >= Math.max(1800, Math.min(secOf(tf), 6 * 3600))) || e[2] !== DEEP.min;
+    if (!old) { ok++; continue; }
+    need++; const k = s + '|' + tf + '|' + id; if (n >= room || !rested(k)) continue;
+    if (want(s, tf, id, 1)) { n++; const t = TRY.get(k); TRY.set(k, [t ? t[0] + 1 : 1, Date.now()]); }
+  }
+  DEEP.ok = ok; DEEP.need = need;
 }
 // a result made before the newest closed candle of its timeframe
 function lastBar(j) {
@@ -455,15 +521,15 @@ function closedOnly(v, tf) {
   try { const j = JSON.parse(v), ob = openBar(tf); if (Array.isArray(j.s)) j.s = j.s.filter(q => !(Array.isArray(q) && isT(q[0]) && q[0] >= ob)); if (isT(j.a) && j.a >= ob) j.a = ob - secOf(tf); return JSON.stringify(j); } catch { return v; }
 }
 const maxAge = tf => Math.max(5, Math.min(30, Math.floor(secOf(tf) / 6)));
-function patchRunner(js) {
+function patchRunner(js, deep = false) {
   const P = [
-    ['const POOL = 8, UNITS = 3,', `const POOL = ${HELPERS}, UNITS = ${UNITS},`],
+    ['const POOL = 8, UNITS = 3,', `const POOL = ${deep ? DEEP.helpers : MAIN_HELPERS}, UNITS = ${deep ? 1 : UNITS},`],
     ['BUDGET = 60000', 'BUDGET = 1e15'],
     // on the server many markets run at once, so one script may take longer than the vault's own 3 minutes
-    ['RUN_MS = 180e3', 'RUN_MS = 600e3'],
+    ['RUN_MS = 180e3', deep ? 'RUN_MS = 2400e3' : 'RUN_MS = 600e3'],
     // the page keeps candles a minute, not a whole bar: the bar still open is drawn as it stands (Omid Dabbaghchi Mokri)
     ['function slotOf(tf, now) { return tf === \'1M\' ? new Date(now).toISOString().slice(0, 7) : Math.floor(now / 1000 / TFS[tf][1]); }',
-      'function slotOf(tf, now) { return Math.floor(now / 60e3); }'],
+      deep ? 'function slotOf(tf, now) { return Math.floor(now / 1e3); }' : 'function slotOf(tf, now) { return Math.floor(now / 60e3); }'],
     ['active.push(u); u.running = true;', 'active.push(u); u.running = true; u.t0 = Date.now();'],
     // a library saved with its version in the name (enhanced_ta_14) is taken first for that version
     ['  const it = items.find(x => want.includes(norm(x.name)));',
@@ -484,7 +550,9 @@ function patchRunner(js) {
     // a market split by __want (asked scripts first, the rest still queued) keeps its place in the queue's list of markets
     ['u.ended = true; inQ.delete(u.key);', 'u.ended = true; if (!units.some(x => x.key === u.key)) inQ.delete(u.key);'],
     ['for (const id of u.ids) { jobs.push({ rid: ++rid, id, unit: u }); u.left++; }',
-      'for (const id of u.ids) { jobs[u.prio ? \'unshift\' : \'push\']({ rid: ++rid, id, unit: u }); u.left++; }'],
+      // a chart open on the site goes first (2, the newest ask at the very front), then the main indicators kept ready (1), then
+      // the automatic round (0): what is kept ready stood before a visitor's chart whenever it was asked later (Omid Dabbaghchi Mokri)
+      '{ const pr = u.prio | 0, add = u.ids.map(id => ({ rid: ++rid, id, unit: u, pr })); u.left += add.length; const n = pr ? jobs.findIndex(j => (j.pr || 0) < pr + (pr === 2 ? 1 : 0)) : -1; jobs.splice(n < 0 ? jobs.length : n, 0, ...add); }'],
   ];
   for (const [a, b] of P) { if (js.includes(a)) js = js.replace(a, b); else log('runner page changed: one server-mode change did not apply (' + a.slice(0, 30) + ')'); }
   // the store has quarters and hours of gold, silver and 25 currency pairs (markets.mjs M15): the page's own check ran FX_
@@ -494,8 +562,23 @@ function patchRunner(js) {
   if (/function\s+tfOk\s*\(/.test(js)) js = js.replace(/function\s+tfOk\s*\(/, 'function tfOk0(') + METAL_JS;
   else if (/\b(const|let|var)\s+tfOk\s*=/.test(js)) js = js.replace(/\b(const|let|var)\s+tfOk\s*=/, '$1 tfOk0 =') + METAL_JS;
   else log('runner page changed: forex, gold and silver stay on days (its timeframe check was not found)');
-  return js + WANT_JS + DIAG_JS;
+  return js + (deep ? WANT_JS.replace('RUN_MS + 120e3', '2520e3') : WANT_JS) + DIAG_JS + (deep ? DEEP_JS : '');
 }
+// says which candles are the chart's own (a unit still loading its bars), so only those end at the last closed bar
+const DEEP_JS = `
+;(function () {
+  const f0 = window.fetch;
+  window.fetch = function (u, o) {
+    try {
+      if (typeof u === 'string' && u.includes('/api/candles?')) {
+        const q = new URL(u, location.href).searchParams;
+        if (active.some(a => a.running && a.s === q.get('s') && a.tf === q.get('tf'))) u += '&c=1';
+      }
+    } catch (e) { }
+    return f0.call(this, u, o);
+  };
+  window.__deep = 1;
+})();`;
 const METAL_JS = `
 ;var __M15 = ${JSON.stringify([...MK.M15])}, __IR = ${JSON.stringify(Object.fromEntries(Object.entries(MK.IRCAT).map(([k, v]) => [k, v[3] ? 86400 : 300])))};
 ;function tfOk(s, tf) {
@@ -508,10 +591,10 @@ const METAL_JS = `
 ;window.__tfx = 1;
 `;
 const json = (route, status, o) => route.fulfill({ status, contentType: 'application/json; charset=utf-8', body: JSON.stringify(o) });
-async function routes(ctx) {
+async function routes(ctx, deep = false) {
   const V = VAULT.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   await ctx.route(new RegExp('^' + V + '/runner\\.js(\\?.*)?$'), async route => {
-    const r = await route.fetch(); const body = patchRunner(await r.text());
+    const r = await route.fetch(); const body = patchRunner(await r.text(), deep);
     await route.fulfill({ response: r, body });
   });
   // the error notes for the check above: a runtime or name error also gets the shape of its message (Pine's own words
@@ -541,6 +624,15 @@ async function routes(ctx) {
   await ctx.route(new RegExp('^' + V + '/api/(runcfg|runfit|universe|candles|signals|pushmeta)(\\?.*)?$'), async route => {
     const q = route.request(), u = new URL(q.url()), p = u.pathname, m = q.method();
     try {
+      if (deep) {
+        if (p === '/api/runcfg' && m === 'GET') {
+          const r = await route.fetch(), j = await r.json(); if (!r.ok() || !j.cfg) return route.fulfill({ response: r });
+          const ids = (j.cfg.ids || []).filter(isDeep);
+          return json(route, 200, { cfg: { ...j.cfg, ids, syms: ['BTC'], cur: [], tfs: DEEP_TFS, only: {}, bars: MK.deepBars('1h', Date.now() / 1000, DEEP.min) } });
+        }
+        if (p === '/api/runcfg' || p === '/api/runfit') return json(route, 200, { ok: true });
+        if (p === '/api/candles') { const [st, o] = await deepCandles(u.searchParams.get('s') || '', u.searchParams.get('tf') || '', u.searchParams.get('c') === '1'); return json(route, st, o); }
+      }
       if (p === '/api/runcfg' && m === 'GET') {
         const r = await route.fetch(); const j = await r.json();
         if (!r.ok() || !j.cfg) return route.fulfill({ response: r });
@@ -561,6 +653,12 @@ async function routes(ctx) {
       if (p === '/api/signals' && m === 'POST') {
         let b = null; try { b = JSON.parse(q.postData() || 'null'); } catch { }
         if (!b || typeof b !== 'object') return json(route, 400, { error: 'bad' });
+        if (deep) {
+          const z = Object.values(b.scn || {})[0], v = Object.values(b.res || {})[0]; let nb = 0, a = 0; try { const j = JSON.parse(v); nb = j.x.length - 1; a = lastBar(j); } catch { }
+          DEEP.last.push([Math.floor(Date.now() / 1000), String(b.s || '').slice(0, 20), String(b.tf || ''), nb, a, typeof z === 'string' ? z.length : 0]); if (DEEP.last.length > 12) DEEP.last.shift();
+          for (const id of Object.keys(b.res || {})) if (typeof b.res[id] === 'string') b.res[id] = cutRes(b.res[id]);
+          for (const id of Object.keys(b.scn || {})) if (typeof b.scn[id] === 'string') b.scn[id] = cutScn(b.scn[id]);
+        }
         const n = await store(b), fw = forwardPart(b);
         if (fw) { stat.sent++; stat.sentRows += (Object.keys(fw.res).length ? 1 : 0) + Object.keys(fw.scn).length; return route.continue({ postData: JSON.stringify(fw) }); }
         return json(route, 200, { ok: true, n });
@@ -574,8 +672,8 @@ function signature() {
   const ts = Date.now();
   return { ts, sig: sign(null, Buffer.from('entekhab-runner-login|' + ts), KEY).toString('base64') };
 }
-async function signIn() {
-  const st = await page.evaluate(async b => {
+async function signIn(pg = page) {
+  const st = await pg.evaluate(async b => {
     const r = await fetch('/auth/machine', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) });
     return r.status;
   }, signature());
@@ -592,13 +690,51 @@ async function open() {
   await page.goto(VAULT + '/runner', { waitUntil: 'domcontentloaded', timeout: 60e3 });
   await page.waitForSelector('#state', { timeout: 60e3 });
   await readNames();
-  log('runner page open; automatic mode:', await page.$eval('#auto', e => e.checked ? 'on' : 'off'), '· helpers', HELPERS, 'of', CORES, 'cores ·', SYMS.length, 'markets ·', TFS.length, 'timeframes');
+  log('runner page open; automatic mode:', await page.$eval('#auto', e => e.checked ? 'on' : 'off'), '· helpers', MAIN_HELPERS, 'of', CORES, 'cores ·', SYMS.length, 'markets ·', TFS.length, 'timeframes');
 }
 async function look() {
   const st = await page.$eval('#state', e => e.textContent.trim().slice(0, 200)).catch(() => null);
   if (st === null) throw new Error('runner page is not showing');
   if (/ورودت تموم شده/.test(st)) throw new Error('signed out');
   if (st !== lastState) { lastState = st; }
+}
+// the strategies' own browser. Whatever goes wrong here is noted and tried again later; the main page is not touched
+let deepCtx = null, deepPage = null, deepAt = 0, deepFail = 0, deepNext = 0;
+async function deepCfg() {
+  if (Date.now() - DEEP.at < 600e3) return false; DEEP.at = Date.now();
+  const n = (v, a, b, d) => (Number.isInteger(v) && v >= a && v <= b ? v : d), o = [DEEP.min, DEEP.helpers].join();
+  try {
+    const r = await fetch(DEEP_URL, { signal: AbortSignal.timeout(10000) }); if (!r.ok) return false;
+    const j = await r.json(); DEEP.min = n(j.min, 1000, 20000, DEEP.min); DEEP.helpers = n(j.helpers, 1, Math.max(1, HELPERS - 2), DEEP.helpers); DEEP.top = n(j.top, 1, 60, DEEP.top);
+  } catch { }
+  return o !== [DEEP.min, DEEP.helpers].join();
+}
+// the memory really in use (without the disk cache) and the container's limit, in MB
+const memNow = () => { try { return Math.round(+/^anon (\d+)/m.exec(readFileSync('/sys/fs/cgroup/memory.stat', 'utf8'))[1] / 1048576); } catch { return 0; } };
+const memMax = () => { try { const v = readFileSync('/sys/fs/cgroup/memory.max', 'utf8').trim(); return v === 'max' ? 0 : Math.round(+v / 1048576); } catch { return 0; } };
+async function deepStep() {
+  if (!DEEP.on) return;
+  // both browsers share the container's memory: when it runs short, the strategies' browser is the one that closes
+  const m = memNow(), M = memMax(); DEEP.peak = Math.max(DEEP.peak || 0, m);
+  if (deepCtx && M && m > M * 0.85) { log('memory is short (' + m + ' of ' + M + ' MB): the strategy page rests half an hour'); DEEP.why = 'memory ' + m + '/' + M; deepPage = null; try { await deepCtx.close(); } catch { } deepCtx = null; deepNext = Date.now() + 30 * 60e3; }
+  if (Date.now() < deepNext) return;
+  try {
+    const changed = await deepCfg();
+    if (deepPage && (changed || deepPage.isClosed() || Date.now() - deepAt > 12 * 3600e3)) { deepPage = null; try { await deepCtx.close(); } catch { } deepCtx = null; }
+    if (!deepPage) {
+      deepCtx = await chromium.launchPersistentContext((process.env.PROFILE_DIR || '/tmp/profile') + '-deep', { headless: true, args: ['--disable-dev-shm-usage', '--js-flags=--max-old-space-size=4096'], viewport: { width: 1280, height: 900 }, locale: 'fa-IR' });
+      await routes(deepCtx, true);
+      const pg = await deepCtx.newPage(); pg.on('crash', () => { log('strategy page crashed; opening it again'); DEEP.why = 'crash'; deepPage = null; });
+      await pg.goto(VAULT + '/runner', { waitUntil: 'domcontentloaded', timeout: 60e3 }); await signIn(pg);
+      await pg.goto(VAULT + '/runner', { waitUntil: 'domcontentloaded', timeout: 60e3 }); await pg.waitForSelector('#state', { timeout: 60e3 });
+      deepPage = pg; deepAt = Date.now(); deepFail = 0;
+      log('strategy page open:', DEEP.min, 'bars or more ·', DEEP.helpers, 'helpers');
+    }
+    await warmDeep();
+  } catch (e) {
+    DEEP.why = String(e && e.message || e).replace(/https?:\/\/\S+/g, '(url)').slice(0, 120); log('strategy page problem:', DEEP.why);
+    deepPage = null; try { await deepCtx?.close(); } catch { } deepCtx = null; deepNext = Date.now() + Math.min(30 * 60e3, 60e3 * 2 ** ++deepFail);
+  }
 }
 function report() {
   const mins = (Date.now() - stat.since) / 60e3;
@@ -699,8 +835,9 @@ const api = http.createServer(async (req, res) => {
     if (p[1] === 'health') { let m15 = 0; try { m15 = page ? await page.evaluate(() => window.__tfx || 0) : 0; } catch { } return send(res, req, 200, { ok: true, metal15: m15, cores: CORES, memMB: MEM_MB, helpers: HELPERS, markets: SYMS.length, tfs: TFS, preTfs: PRE_TFS, load: loadavg().map(x => +x.toFixed(2)), perMin10: perMin(10), perMin60: perMin(60), results: stat.runs, units: stat.units, cloudflareRowsToday: stat.rowsToday, picturesGB: +(scnBytes / 1073741824).toFixed(2), state: lastState }, { 'cache-control': 'no-store' }); }
     if (p[1] === 'state' && p.length === 2) {
       let pg = null; try { pg = page ? await page.evaluate(() => window.__wstate ? window.__wstate() : null) : null; } catch { pg = 'error'; }
+      let dp = null; try { dp = deepPage ? await deepPage.evaluate(() => { const w = window.__wstate ? window.__wstate() : null; return w && { jobs: w.jobs, active: w.active, slots: w.slots, ms: w.ms, done: w.done, fails: w.sendFails, errs: [...(window.__lerr || [])].slice(-6) }; }) : null; } catch { dp = 'error'; }
       const nd = [...NODATA].filter(([, t]) => t > Date.now());
-      return send(res, req, 200, { now: Math.floor(Date.now() / 1000), lastStore: Math.floor(storeAt / 1000), signedAt: Math.floor(signedAt / 1000), want: WST, warm: { ...WARM, syms: WARM_SYMS }, listed: ((await list()) || { list: [] }).list.length, noData: nd.length, noDataSome: nd.slice(0, 20).map(([k]) => [k, NOWHY.get(k) || '']), page: pg }, { 'cache-control': 'no-store' });
+      return send(res, req, 200, { now: Math.floor(Date.now() / 1000), lastStore: Math.floor(storeAt / 1000), signedAt: Math.floor(signedAt / 1000), want: WST, warm: { ...WARM, syms: WARM_SYMS }, listed: ((await list()) || { list: [] }).list.length, mem: [memNow(), memMax()], deep: { ...DEEP, ids: DEEP_IDS, open: Math.floor(deepAt / 1000), page: dp }, noData: nd.length, noDataSome: nd.slice(0, 20).map(([k]) => [k, NOWHY.get(k) || '']), page: pg }, { 'cache-control': 'no-store' });
     }
     if (p[1] === 'diag' && p.length === 2) {                        // why each script the vault marked as failing does not run
       let r = {}, libs = {}; try { r = page ? await page.evaluate(() => window.__dres || {}) : {}; } catch { }
@@ -739,7 +876,8 @@ const api = http.createServer(async (req, res) => {
         const all = await readRes(s, tf);
         let rec = null; try { rec = all && all[id] ? JSON.parse(all[id]) : null; } catch { }
         // a newer bar has opened, or the open bar's values are older than the timeframe's cool-down: run it again for this chart
-        if (rec && (isOld(lastBar(rec), tf) || Date.now() - (rec.r | 0) * 1000 > coolOf(tf))) want(s, tf, id);
+        // (a strategy worked out on closed bars has a new result only when a bar closes)
+        if (rec && (isDeep(id) ? lastBar(rec) + 2 * secOf(tf) <= Date.now() / 1000 : isOld(lastBar(rec), tf) || Date.now() - (rec.r | 0) * 1000 > coolOf(tf))) want(s, tf, id);
         const cc = { 'cache-control': 'public, max-age=' + maxAge(tf) };
         if (p[1] === 'ind') {
           const L = await baseList(), def = (L && L.list && L.list.find(x => x.id === id)) || (STY[id] && { id, style: STY[id] });
@@ -758,7 +896,7 @@ const api = http.createServer(async (req, res) => {
         }
       }
       if (!other && MK.SYM_RE.test(s) && ALL_TFS.includes(tf)) {        // not made here yet: run it now
-        const q = wantable(s, tf) && (want(s, tf, id) || pend.has(s + '|' + tf) || (wantAt.get(s + '|' + tf + '|' + id) || 0) > Date.now() - coolOf(tf));
+        const q = wantable(s, tf) && (want(s, tf, id) || pend.has(s + '|' + tf + (isDeep(id) ? '|deep' : '')) || (wantAt.get(s + '|' + tf + '|' + id) || 0) > Date.now() - (isDeep(id) ? 1800e3 : coolOf(tf)));
         return send(res, req, 404, q ? { error: 'not_ready', queued: 1 } : { error: 'not_ready' });
       }
       return proxySig(req, res, u.pathname, u.search);
@@ -777,7 +915,7 @@ async function main() {
     headless: true, args: ['--disable-dev-shm-usage', '--js-flags=--max-old-space-size=4096'], viewport: { width: 1280, height: 900 }, locale: 'fa-IR',
   });
   await routes(ctx);
-  setInterval(report, 10 * 60e3); setTimeout(() => setInterval(() => { if (Date.now() - signedAt > 60e3) warm().catch(() => { }); }, 60e3), 30e3); setInterval(() => trimScenes().catch(() => { }), 3600e3);
+  setInterval(report, 10 * 60e3); let deepBusy = false; setTimeout(() => setInterval(async () => { if (deepBusy) return; deepBusy = true; try { await deepStep(); } finally { deepBusy = false; } }, 15e3), 60e3); setTimeout(() => setInterval(() => { if (Date.now() - signedAt > 60e3) warm().catch(() => { }); }, 60e3), 30e3); setInterval(() => trimScenes().catch(() => { }), 3600e3);
   let fails = 0;
   for (;;) {
     try {
@@ -798,5 +936,5 @@ async function main() {
     await sleep(LOOK_MS);
   }
 }
-process.on('SIGTERM', async () => { try { await ctx?.close(); } catch { } process.exit(0); });
+process.on('SIGTERM', async () => { try { await ctx?.close(); } catch { } try { await deepCtx?.close(); } catch { } process.exit(0); });
 main().catch(e => { log('stopped:', String(e && e.message || e).slice(0, 200)); process.exit(1); });

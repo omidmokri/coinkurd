@@ -22,6 +22,7 @@
 //   E_TOTAL …    TradingView names outside the exchanges, only for request.security: the whole crypto market's value and
 //                dominance (CoinMarketCap's free chart data, hourly and daily), MVRV (Coin Metrics' free community data,
 //                daily) and US indices, ETFs and stocks (Yahoo Finance's free charts). Close to TradingView's, not the same feed.
+import { AsyncLocalStorage } from 'node:async_hooks';
 const DAY = 86400;
 const TFX = { '1m': 60, '3m': 180, '5m': 300, '15m': 900, '30m': 1800, '45m': 2700, '1h': 3600, '2h': 7200, '3h': 10800, '4h': 14400,
   '6h': 21600, '8h': 28800, '12h': 43200, '1d': 86400, '3d': 259200, '1w': 604800, '1M': 2592000 };
@@ -167,6 +168,9 @@ function planTf(tf, natives) {
 
 // which source answered what, for the runner's "no data" note: only host names and status codes, nothing else
 const tr = (T, u, v) => { if (T && T.length < 16) { try { T.push(new URL(u).hostname.split('.').slice(-2, -1)[0] + ':' + v); } catch { } } };
+// How many bars a market gives. 1000 for every script, as before; a script worked out from TradingView's own depth (deepRows)
+// asks for more through the same sources, and only that call sees it (Omid Dabbaghchi Mokri, 2026-12-24)
+const SPAN = new AsyncLocalStorage(), barsN = () => (SPAN.getStore() || { n: 1000 }).n, pagesOf = (want, page) => (SPAN.getStore() ? Math.ceil(want / page) + 1 : 5);
 async function getJ(u, ms = 8000, cacheTtl = 0, T = null) {
   const ac = new AbortController(), tm = setTimeout(() => ac.abort(), ms);
   try {
@@ -191,7 +195,7 @@ async function binanceRows(pair, iv, want, T, hosts = ['https://data-api.binance
   for (const h of hosts) {
     try {
       let rows = [], end = '';
-      for (let p = 0; p < 5 && rows.length < want; p++) {
+      for (let p = 0; p < pagesOf(want, 1000) && rows.length < want; p++) {
         const j = await getJ(`${h}/api/v3/klines?symbol=${pair}&interval=${iv}&limit=1000${end}`, 6000, 0, T);
         if (!Array.isArray(j)) throw new Error('src');
         if (!j.length) break;
@@ -245,7 +249,7 @@ async function okxRows(inst, bar, want, T) {
   return rows;
 }
 async function cryptoRows(pair, tf, onlyBinance, T) {
-  const srcs = [async () => { const p = planTf(tf, BN_NAT); return p ? { p, rows: await binanceRows(pair, p.base, 1000 * p.n + p.n, T) } : null; }];
+  const srcs = [async () => { const p = planTf(tf, BN_NAT); return p ? { p, rows: await binanceRows(pair, p.base, barsN() * p.n + p.n, T) } : null; }];
   if (!onlyBinance && /USDT$/.test(pair)) srcs.push(
     async () => { const p = planTf(tf, Object.keys(BY_NAT)); return p ? { p, rows: await bybitRows('spot', pair, BY_NAT[p.base], 1000 * p.n + p.n, 0, T) } : null; },
     async () => { const p = planTf(tf, Object.keys(OK_NAT)); return p ? { p, rows: await okxRows(pair.replace(/USDT$/, '-USDT'), OK_NAT[p.base], 1000 * p.n + p.n, T) } : null; });
@@ -289,7 +293,7 @@ async function bsRows(base, tf, T) {
 // linear perpetuals, then OKX's USDT swaps (OKX lists 1000PEPE as PEPE: its prices are scaled to the contract's unit)
 async function fapiRows(pair, iv, want, T) {
   let rows = [], end = '';
-  for (let p = 0; p < 5 && rows.length < want; p++) {
+  for (let p = 0; p < pagesOf(want, 1500) && rows.length < want; p++) {
     const j = await getJ(`https://fapi.binance.com/fapi/v1/klines?symbol=${pair}&interval=${iv}&limit=1500${end}`, 8000, 0, T);
     if (!Array.isArray(j)) throw new Error('src');
     if (!j.length) break;
@@ -302,7 +306,7 @@ async function fapiRows(pair, iv, want, T) {
 async function perpRows(base, tf, T) {
   const pair = base + 'USDT', m = /^1000000/.test(base) ? 1e6 : /^1000/.test(base) ? 1e3 : 1, coin = base.replace(/^1000000|^1000/, '');
   const srcs = [
-    async () => { const p = planTf(tf, BN_NAT); return p ? { p, rows: await fapiRows(pair, p.base, 1000 * p.n + p.n, T) } : null; },
+    async () => { const p = planTf(tf, BN_NAT); return p ? { p, rows: await fapiRows(pair, p.base, barsN() * p.n + p.n, T) } : null; },
     async () => { const p = planTf(tf, Object.keys(BY_NAT)); return p ? { p, rows: await bybitRows('linear', pair, BY_NAT[p.base], 1000 * p.n + p.n, 0, T) } : null; },
     async () => { const p = planTf(tf, Object.keys(OK_NAT)); return p ? { p, rows: (await okxRows(coin + '-USDT-SWAP', OK_NAT[p.base], 1000 * p.n + p.n, T)).map(r => [r[0], r[1] * m, r[2] * m, r[3] * m, r[4] * m, r[5]]) } : null; },
   ];
@@ -587,7 +591,7 @@ async function fxoRows(pair, tf, now, T) {
   const base = sec >= DAY ? '1d' : M15.has(pair) && (sec < 3600 || sec % 3600) ? '15m' : '1h';
   const e = ix && ix.s && ix.s[pair] && ix.s[pair][base];
   if (!Array.isArray(e) || !(e[0] > 0) || !(e[1] >= e[0]) || e[1] < now - 5 * DAY) return null;      // not filled in yet
-  const bsec = base === '1d' ? DAY : base === '15m' ? 900 : 3600, need = Math.min(60000, 1100 * Math.ceil(TFX[tf] / bsec));
+  const bsec = base === '1d' ? DAY : base === '15m' ? 900 : 3600, need = Math.min(120000, Math.ceil(barsN() * 1.1) * Math.ceil(TFX[tf] / bsec));
   const keys = fxoChunks(base, e[0], e[1]), newest = keys[keys.length - 1];
   let got = [];
   for (let i = keys.length - 1; i >= 0 && got.length < need; i--) {
@@ -708,11 +712,11 @@ async function spreadRows(sym, tf, now, T = null) {
   if (!k || !(sec > 0 && sec < DAY) || DAY % sec || !tfOk(k, '1d')) return null;
   const d = await marketRows(sym, '1d', now, T); if (!d || !d.length) return d;
   const n = DAY / sec, out = [];
-  for (const r of d.slice(-Math.ceil(1100 / n) - 1)) {
+  for (const r of d.slice(-Math.ceil(barsN() * 1.1 / n) - 1)) {
     const t0 = Math.floor(r[0] / 1000);
     for (let i = 0; i < n; i++) { const t = t0 + i * sec; if (t > now) break; out.push([t * 1000, r[1], r[2], r[3], r[4], r[5] / n, (t + sec) * 1000]); }
   }
-  return out.slice(-1000);
+  return out.slice(-barsN());
 }
 async function marketRows(sym, tf, now, T = null) {
   const k = kindOf(sym);
@@ -758,7 +762,7 @@ async function marketRows(sym, tf, now, T = null) {
     if (t > now || (out.length && t * 1000 <= out[out.length - 1][0])) continue;        // a bar not opened yet; today's open bar is kept
     out.push([t * 1000, o, Math.max(h, o, c), Math.min(l, o, c), c, Number.isFinite(v) ? v : 0, ct * 1000]);
   }
-  return out.slice(-1000);
+  return out.slice(-barsN());
 }
 
 // the markets to pick from: coins by market cap (CoinGecko), only those the site has a logo for and Binance trades
@@ -793,4 +797,15 @@ async function universe() {
 // the newest bid of gold and silver and when it was read, for the site's price chip in every page's header (Omid Dabbaghchi Mokri, 2026-12-23)
 function spotNow() { const o = {}; for (const [k, e] of SPOT) { if (!METAL.has(k)) continue; const b = e.bars[e.bars.length - 1]; if (b && e.last > 0 && b[4] > 0) o[k] = { p: b[4], t: e.last }; } return o; }
 
-export { marketRows, spreadRows, universe, kindOf, tfOk, TFX, TF_IDS, SYM_RE, spotStart, spotNow, M15, FXR, METAL, IRCAT };
+// The history TradingView works a script out on: at least `min` bars (20,000 on Omid's own plan), from the first day of
+// that month on timeframes under an hour and of that year from an hour up (read on his chart on 2026-12-24: BTCUSDT 15m from
+// May 1, 1h from Jan 1, 2024, 4h and 1d from the first bar the exchange has). Omid Dabbaghchi Mokri
+function deepBars(tf, now, min = 20000) {
+  const sec = tf === '1M' ? 2592000 : TFX[tf], d = new Date((now - min * sec) * 1000);
+  if (min < 20000) return Math.max(1000, min);
+  if (d.getUTCFullYear() < 2010) return Math.ceil((now - Date.UTC(2010, 0, 1) / 1000) / sec) + 1;
+  const from = Date.UTC(d.getUTCFullYear(), sec < 3600 ? d.getUTCMonth() : 0, 1) / 1000;
+  return Math.max(1000, Math.min(30000, Math.floor(now / sec) - Math.ceil(from / sec) + 1));
+}
+const deepRows = (sym, tf, now, min) => SPAN.run({ n: deepBars(tf, now, min) }, () => marketRows(sym, tf, now, []));
+export { marketRows, deepRows, deepBars, spreadRows, universe, kindOf, tfOk, TFX, TF_IDS, SYM_RE, spotStart, spotNow, M15, FXR, METAL, IRCAT };
