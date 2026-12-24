@@ -153,6 +153,8 @@ def faculty_rows(f):
     seen, src, nsrc = set(), [], 0
     for L in f["lessons"]:
         for s in L.get("sources") or []:
+            if not s.get("u"):   # a book or paper cited without an address has no row here
+                continue
             url = BP.su(s["u"])
             if url == "#" or url in seen:
                 continue

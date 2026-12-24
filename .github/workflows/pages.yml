@@ -35,32 +35,36 @@ jobs:
       - name: Build reality-check pages
         continue-on-error: true
         run: python scripts/build_reality.py
+      # every builder on its own (Omid Dabbaghchi Mokri, 2026-12-24): one that stops leaves a warning and never takes
+      # the pages after it off the site
       - name: Build the Roundtable and the opportunity calculator
         continue-on-error: true
         run: |
-          python scripts/build_roundtable.py
-          python scripts/build_opportunity.py
-          python scripts/build_trackrecord.py
-          python scripts/build_today.py
-          python scripts/build_podcast.py
-          python scripts/build_articles.py || echo "::warning::articles pages did not build"
-          python scripts/build_class.py
-          python scripts/build_autopilot.py
-          python scripts/build_map.py
-          python scripts/build_kids.py
-          python scripts/build_quant.py
-          python scripts/build_strategy_lab.py
-          python scripts/build_studio.py
-          python scripts/build_dca.py
-          python scripts/build_journal.py
-          python scripts/build_notes.py
-          python scripts/build_floor.py
-          python scripts/build_games.py
-          python scripts/build_trader.py
-          python scripts/build_satoshi.py
-          python scripts/build_derivatives.py
-          python scripts/build_leaderboard.py
-          python scripts/build_daytypes.py --offline
+          set +e
+          one() { python "scripts/$1.py" "${@:2}" || echo "::warning::scripts/$1.py stopped, its pages were not built"; }
+          one build_roundtable
+          one build_opportunity
+          one build_trackrecord
+          one build_today
+          one build_podcast
+          one build_articles
+          one build_class
+          one build_autopilot
+          one build_map
+          one build_kids
+          one build_quant
+          one build_strategy_lab
+          one build_studio
+          one build_dca
+          one build_journal
+          one build_notes
+          one build_floor
+          one build_games
+          one build_trader
+          one build_satoshi
+          one build_derivatives
+          one build_leaderboard
+          one build_daytypes --offline
       - name: Cache the read-aloud voices
         id: ttscache
         uses: actions/cache@v4
