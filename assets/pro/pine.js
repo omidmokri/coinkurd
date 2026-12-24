@@ -245,21 +245,23 @@
       if (!g.osc && !ov) tables(g, k);
     }
   }
-  /* which drawings of an own-pane script belong to the price chart. The server marks them (fo); a result made before that has no
-     mark, so there a drawing goes by its levels: near the price's range and far from everything its own pane plots */
+  /* which drawings of an own-pane script belong to the price chart. The server lists them by their levels (FO); a result made before that has
+     no list, so there a drawing goes by where it lies: near the price's range and far from everything its own pane plots */
   function split(g) {
     if (g.spl && g.spl.n === g.n) return g.spl.v;
-    var sc = g.sc, lo = Infinity, hi = -Infinity, a = Infinity, z = -Infinity, own = {}, up = {}, mk = !!sc.FO;
+    var sc = g.sc, lo = Infinity, hi = -Infinity, a = Infinity, z = -Infinity, own = {}, up = {}, FO = sc.FO;
     g.bars.forEach(function (b) { if (b.l < lo) lo = b.l; if (b.h > hi) hi = b.h; });
     g.out.forEach(function (o) { if (o.pane === 0 || !/^(p|h)$/.test(o.p.k)) return; (o.p.k === 'h' ? [o.p.y] : o.p.v || []).forEach(function (v) { if (num(v)) { if (v < a) a = v; if (v > z) z = v; } }); });
     var sp = z > a ? z - a : 0;
-    function onPrice(q, ys, yl) {
-      if (mk) return !!q.fo; if (yl === 'ab' || yl === 'bl') return true; if (!(z >= a)) return false;
+    function near(p, q) { return p === q || (num(p) && num(q) && Math.abs(p - q) <= Math.max(Math.abs(p), Math.abs(q)) * 2e-5); }
+    function onPrice(k, ys, yl) {
+      if (FO) return (FO[k] || []).some(function (r) { return yl && yl !== 'pr' ? r[1] === yl : ys.every(function (y, i) { return near(y, r[i]); }); });
+      if (yl === 'ab' || yl === 'bl') return true; if (!(z >= a)) return false;
       ys = ys.filter(num); return !!ys.length && ys.every(function (y) { return y >= lo * 0.5 && y <= hi * 2 && (y < a - sp || y > z + sp); });
     }
     Object.keys(sc).forEach(function (k) { own[k] = sc[k]; }); up.TR = sc.TR; own.TR = null;
-    [['L', function (q) { return onPrice(q, [q.y], q.yl); }], ['G', function (q) { return onPrice(q, [q.y1, q.y2]); }], ['B', function (q) { return onPrice(q, [q.t, q.b]); }],
-      ['LF', function (q) { return onPrice(q, [q.a.y1, q.a.y2, q.b.y1, q.b.y2]); }], ['PL', function (q) { return onPrice(q, q.p.map(function (r) { return r[1]; })); }]].forEach(function (e) {
+    [['L', function (q) { return onPrice('L', [q.y], q.yl); }], ['G', function (q) { return onPrice('G', [q.y1, q.y2]); }], ['B', function (q) { return onPrice('B', [q.t, q.b]); }],
+      ['LF', function (q) { return onPrice('LF', [q.a.y1, q.a.y2, q.b.y1, q.b.y2]); }], ['PL', function (q) { return onPrice('PL', q.p.map(function (r) { return r[1]; })); }]].forEach(function (e) {
       var A = sc[e[0]]; if (!A) return; up[e[0]] = []; own[e[0]] = []; A.forEach(function (q) { (e[1](q) ? up : own)[e[0]].push(q); });
     });
     g.spl = { n: g.n, v: [own, up] }; return g.spl.v;
