@@ -29,8 +29,11 @@
   C.FIB = [0, 0.236, 0.382, 0.5, 0.618, 0.786, 1, 1.272, 1.618]; C.FIBC = ['#94a3b8', '#ef4444', '#f7931a', '#22c55e', '#facc15', '#38bdf8', '#94a3b8', '#a78bfa', '#f472b6'];
   C.FIBX = [0, 0.618, 1, 1.272, 1.618, 2, 2.618];
   C.PATS = { abcd: ['A', 'B', 'C', 'D'], xabcd: ['X', 'A', 'B', 'C', 'D'], ew5: ['0', '1', '2', '3', '4', '5'], abc: ['0', 'A', 'B', 'C'], hs: ['', '1', '', '2', '', '3', ''], dow: ['', 'HH', 'HL', 'HH', 'HL', 'HH'] };
-  var BOX = { shape: 1, text: 1, note: 1, img: 1, table: 1, frame: 1, cnd: 1, chart: 1 }, AR = { line: 4, lvl: 4, zone: 4, chan: 6, fib: 4, fibx: 6, pos: 5, rng: 4, pfork: 6 };
-  C.isBox = function (e) { return BOX[e.t] === 1; }; C.turns = function (e) { return e.t === 'shape' || e.t === 'text' || e.t === 'note' || e.t === 'img'; };
+  var BOX = { shape: 1, text: 1, note: 1, img: 1, table: 1, frame: 1, cnd: 1, chart: 1, re: 1, cm: 1, vid: 1 }, AR = { line: 4, lvl: 4, zone: 4, chan: 6, fib: 4, fibx: 6, pos: 5, rng: 4, pfork: 6 };
+  C.isBox = function (e) { return BOX[e.t] === 1; }; C.turns = function (e) { return e.t === 'shape' || e.t === 'text' || e.t === 'note' || e.t === 'img' || e.t === 're'; };
+  /* reactions: small pictures the class votes with; a video of YouTube by its address, with the second it starts at */
+  C.REACTS = ['👍', '❤️', '😊', '👏', '✅', '❌', '⭐', '❓'];
+  C.yt = function (u) { var m = /^https?:\/\/(?:(?:www\.|m\.|music\.)?youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#\s]*&)?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([\w-]{11})(?![\w-])([^\s]*)$/.exec(String(u || '').trim()), s; if (!m) return null; s = /[?&#](?:t|start)=(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?/.exec(m[0]); s = s ? (+s[1] || 0) * 3600 + (+s[2] || 0) * 60 + (+s[3] || 0) : 0; return { v: m[1], st: Math.min(s, 86400) }; };
   C.id = function () { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); };
 
   /* ================================================================ reading an element back, field by field: a file from someone else, an old record */
@@ -63,6 +66,9 @@
       o.tx = str(s.tx, t === 'note' ? 2000 : 12000); if (t === 'text' && !o.tx.trim()) return null; o.fs = clamp(num(s.fs, 28), 4, 800); o.ff = s.ff >= 0 && s.ff <= 4 ? s.ff | 0 : 0; if (s.bo === 1) o.bo = 1; if (s.al === 'c' || s.al === 'e') o.al = s.al; if (s.wr === 1) o.wr = 1; if (s.hb) { v = col(s.hb, 0); if (v) o.hb = v; }
       if (t === 'note') { o.f = col(s.f, C.NOTES[0]); if (o.f === 'ink') o.f = C.NOTES[0]; }
     } else if (t === 'img') { if (!idOk(s.i)) return null; o.i = s.i; if (s.al_) o.al_ = str(s.al_, 300); }
+    else if (t === 're') { o.k = s.k >= 0 && s.k < C.REACTS.length ? s.k | 0 : 0; }
+    else if (t === 'cm') { o.tx = str(s.tx, 2000); if (!o.tx.trim()) return null; v = num(s.at, 0); if (s.at > 1e12 && s.at < 1e13) o.at = Math.round(s.at); delete o.r; }
+    else if (t === 'vid') { if (typeof s.v !== 'string' || !/^[\w-]{11}$/.test(s.v)) return null; o.v = s.v; v = Math.round(clamp(num(s.st, 0), 0, 86400)); if (v) o.st = v; }
     else if (t === 'table') {
       if (!Array.isArray(s.rows) || !s.rows.length || s.rows.length > 60) return null; var nc = Math.min(20, Math.max(1, (s.rows[0] || []).length)); o.rows = s.rows.map(function (r) { var q = []; for (var j = 0; j < nc; j++) q.push(str((Array.isArray(r) ? r : [])[j], 1000)); return q; });
       o.cw = parts(s.cw, nc); o.rh = parts(s.rh, o.rows.length); if (s.hd === 1) o.hd = 1; o.fs = clamp(num(s.fs, 20), 6, 200);
@@ -300,7 +306,7 @@
   /* a changed chart and the drawings on it: prices and candles keep their place under the lines */
   C.rechart = function (L, was, now) {
     var A = C.scaleOf(was), B = C.scaleOf(now); function f(x, y) { return [B.x(A.i(x)), clamp(B.y(Math.max(1e-12, A.p(y))), -MAXN, MAXN)]; }
-    return L.map(function (e) { return e.id === was.id ? now : e.ch === was.id ? (e.t === 'text' || e.t === 'note' || e.t === 'shape' || e.t === 'img' ? hung(e, f) : C.map(e, f)) : e; });
+    return L.map(function (e) { return e.id === was.id ? now : e.ch === was.id ? (e.t === 'text' || e.t === 'note' || e.t === 'shape' || e.t === 'img' || e.t === 're' || e.t === 'cm' ? hung(e, f) : C.map(e, f)) : e; });
   };
   function hung(e, f) { var q = f(e.x + e.w / 2, e.y + e.h / 2); return C.with(e, { x: r2(q[0] - e.w / 2), y: r2(q[1] - e.h / 2) }); }
   /* newer candles join a chart: the running one is replaced, new ones are added; the window goes along when its end was in sight */

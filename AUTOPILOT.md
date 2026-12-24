@@ -379,6 +379,12 @@ The site's strategy (agreed with the owner, 2026-11-07):
     repository's Branches page. Harmless meanwhile (it points at a commit already on main). Do not retry.
 
 ## Log (newest first)
+### 2026-12-24 · What Microsoft's whiteboard had and ours lacked (owner's request in chat, not by the loop)
+- Read against Microsoft's own help pages. Added to /board/: votes with eight emoji and their running count (`re`, key I), comments that lie on a thing and go along with it
+  (`cm`, key U; no picture, PDF or presentation shows them), YouTube videos that play in their place (`vid`, only a video's 11 letters are kept; youtube-nocookie.com, loaded at a press),
+  a ruler (Alt R, turned by the wheel, a pen that starts at its edge stays on it), six sticky notes at once.
+- Not there: AI that suggests or sorts notes (needs a paid model), PowerPoint files (save them as PDF first), Loop, Forms and Teams.
+
 ### 2026-12-24 · /market/: Warp and Weft («تار و پود»), a price form beside the candles (owner's request in chat, not by the loop)
 - One more entry in the chart types; **candles stay the default** (owner's word: never make it the default). `assets/pro/weave.js` is the chart's view, `assets/pro/tarpod.js` the engine shared with 3D (`m3w.js`).
 - One thread per period: open, first extreme, second extreme, close, at their true times; thickness = volume. Zoomed in: rows of volume at price (sold left, bought right), then the real road through the

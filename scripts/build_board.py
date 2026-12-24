@@ -17,7 +17,7 @@ import build_reality as BR  # noqa: E402
 from reality_common import L  # noqa: E402
 
 e = BP.e
-VER = "6"          # the same number as BV in assets/pad/board.js
+VER = "7"          # the same number as BV in assets/pad/board.js
 T = {
     "title": L("تختهٔ طراحی آنلاین برای کلاس، ایده و تحلیل", "تەختەی وێنەکێشانی ئۆنلاین بۆ وانە، بیرۆکە و شیکاری", "Online whiteboard for classes, ideas and charts"),
     "desc": L("وایت‌برد بی‌نهایت و رایگان برای هر کاری: ریاضی، زبان، علوم، برنامه‌ریزی، جلسه، نقشهٔ ذهنی و تحلیل بازار. ده جور قلم از روان‌نویس تا قلمو، شکل و فلش، متن فارسی و کوردی، هر رنگ زمینه، صفحه‌بندی و ارائه. بدون ثبت‌نام و بدون اینترنت هم کار می‌کند.",
@@ -51,6 +51,8 @@ CAN = [
       "The running price on the board's chart, a curtain that hides the answer, and recording the lesson with sound on your own computer"),
     L("عکس و PDF را روی تخته بیاور و رویش بنویس؛ خروجی PNG، PDF چندصفحه‌ای یا فایلی که دوباره باز می‌شود", "وێنە و PDF بهێنە سەر تەختە و لەسەری بنووسە؛ هەناردەی PNG، PDFی چەند پەڕەیی یان فایلێک کە دووبارە دەکرێتەوە",
       "Bring pictures and PDF onto the board and write on them; export PNG, a PDF of several pages, or a file that opens again"),
+    L("رأی دادن با شکلک و شمردنش، نظر روی هر چیز تخته، ویدیوی یوتیوب داخل تخته، خط‌کش و دستهٔ برگه‌های یادداشت", "دەنگدان بە ئیمۆجی و ژماردنی، سەرنج لەسەر هەر شتێکی تەختە، ڤیدیۆی یوتیوب لەناو تەختە، ڕاستە و کۆمەڵێک پەڕەی تێبینی",
+      "Votes with emoji and their count, comments on anything on the board, YouTube videos inside the board, a ruler and sets of sticky notes"),
 ]
 # the ready boards by subject: (words, [(key in assets/board/templates.js, name)])
 BOARDS = [
