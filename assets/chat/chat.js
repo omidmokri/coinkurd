@@ -98,18 +98,18 @@
     dm_empty: ['شروع گفت‌وگوی خصوصی. فقط شما دو نفر این پیام‌ها را می‌توانید بخوانید.', 'دەستپێکی گفتوگۆی تایبەت. تەنها ئێوە دووان دەتوانن ئەم نامانە بخوێننەوە.', 'Start of a private conversation. Only the two of you can read these messages.'],
     dm_with: ['گفت‌وگوی خصوصی با', 'گفتوگۆی تایبەت لەگەڵ', 'Private conversation with'],
     from_far: ['از دور', 'لە دوورەوە', 'from afar'],
-    w_tok: ['توکن ecash', 'تۆکنی ecash', 'Ecash token'], w_fail: ['کیف پول بار نشد؛ دوباره امتحان کنید.', 'جزدانەکە بار نەبوو؛ دووبارە هەوڵ بدە.', 'The wallet did not load; try again.'],
+    w_tok: ['پول (توکن Cashu)', 'پارە (تۆکنی Cashu)', 'Money (Cashu token)'], w_pay: ['فرستادن پول در پیام', 'ناردنی پارە لە نامەدا', 'Send money in the message'], w_fail: ['کیف پول بار نشد؛ دوباره امتحان کنید.', 'جزدانەکە بار نەبوو؛ دووبارە هەوڵ بدە.', 'The wallet did not load; try again.'],
     you: ['شما', 'تۆ', 'you'],
     near: ['نزدیک من · بلوتوث', 'نزیکی من · بلوتوس', 'Nearby · Bluetooth'],
     near_note: ['بدون اینترنت؛ فقط گوشی‌ها و لپ‌تاپ‌های نزدیک (و هر کدام به نزدیکان خودش) می‌بینند', 'بێ ئینتەرنێت؛ تەنها مۆبایل و لاپتۆپەکانی نزیک (و هەریەکە بۆ نزیکەکانی خۆی) دەیبینن', 'No internet; only phones and laptops nearby (each passing it to its own neighbours) see it'],
     near_ok: ['به گوشی‌های نزدیک رسید', 'گەیشتە مۆبایلەکانی نزیک', 'reached nearby phones'],
     near_n: ['📶 بلوتوث: {1} دستگاه', '📶 بلوتوس: {1} ئامێر', '📶 Bluetooth: {1} devices'],
     near_off: ['📶 بلوتوث خاموش', '📶 بلوتوس کوژاوە', '📶 Bluetooth off'],
-    near_app: ['چت بلوتوثی (بدون اینترنت) در اپ انتخاب کار می‌کند: اندروید و ویندوز.', 'چاتی بلوتوسی (بێ ئینتەرنێت) لە ئەپی هەڵبژاردن کار دەکات: ئەندرۆید و ویندۆز.', 'Bluetooth chat (no internet) works in the Entekhab app: Android and Windows.'],
+    near_app: ['چت بلوتوثی (بدون اینترنت) در اپ انتخاب کار می‌کند: اندروید و ویندوز.', 'چاتی بلوتوسی (بێ ئینتەرنێت) لە ئەپی ئەنتخاب کار دەکات: ئەندرۆید و ویندۆز.', 'Bluetooth chat (no internet) works in the Entekhab app: Android and Windows.'],
     near_get: ['دریافت اپ', 'وەرگرتنی ئەپ', 'Get the app'],
     near_on: ['روشن کردن چت بلوتوثی', 'هەڵکردنی چاتی بلوتوسی', 'Turn on Bluetooth chat'],
     near_stop: ['خاموش کردن چت بلوتوثی', 'کوژاندنەوەی چاتی بلوتوسی', 'Turn off Bluetooth chat'],
-    near_why: ['گوشی‌ها و لپ‌تاپ‌هایی که اپ انتخاب دارند، پیام‌ها را بدون اینترنت به هم می‌رسانند؛ هر دستگاه پیام را به نزدیکان خودش هم می‌دهد، پس پیام تا چند دستگاه آن‌طرف‌تر هم می‌رود. پیام خصوصی و گروه همان رمزنگاری سرتاسری را دارند.', 'مۆبایل و لاپتۆپەکانی خاوەن ئەپی هەڵبژاردن نامەکان بێ ئینتەرنێت بە یەک دەگەیەنن؛ هەر ئامێرێک نامەکە دەداتە نزیکەکانی خۆیشی، کەواتە نامەکە بۆ چەند ئامێر ئەولاتریش دەچێت. نامەی تایبەت و گرووپ هەمان نهێنیکاریی سەرتاسەرییان هەیە.', 'Phones and laptops with the Entekhab app pass messages to each other with no internet; each one hands them to its own neighbours, so a message travels several devices further. Private messages and groups keep the same end-to-end encryption.'],
+    near_why: ['گوشی‌ها و لپ‌تاپ‌هایی که اپ انتخاب دارند، پیام‌ها را بدون اینترنت به هم می‌رسانند؛ هر دستگاه پیام را به نزدیکان خودش هم می‌دهد، پس پیام تا چند دستگاه آن‌طرف‌تر هم می‌رود. پیام خصوصی و گروه همان رمزنگاری سرتاسری را دارند.', 'مۆبایل و لاپتۆپەکانی خاوەن ئەپی ئەنتخاب نامەکان بێ ئینتەرنێت بە یەک دەگەیەنن؛ هەر ئامێرێک نامەکە دەداتە نزیکەکانی خۆیشی، کەواتە نامەکە بۆ چەند ئامێر ئەولاتریش دەچێت. نامەی تایبەت و گرووپ هەمان نهێنیکاریی سەرتاسەرییان هەیە.', 'Phones and laptops with the Entekhab app pass messages to each other with no internet; each one hands them to its own neighbours, so a message travels several devices further. Private messages and groups keep the same end-to-end encryption.'],
     near_nohw: ['این دستگاه بلوتوث کم‌مصرف (BLE) ندارد.', 'ئەم ئامێرە بلوتوسی کەمخەرج (BLE)ی نییە.', 'This device has no Bluetooth Low Energy.'],
     near_denied: ['اجازهٔ دستگاه‌های نزدیک داده نشد. از تنظیمات اپ اجازه بدهید.', 'ڕێگەی ئامێرە نزیکەکان نەدرا. لە ڕێکخستنەکانی ئەپەوە ڕێگە بدە.', 'Nearby-devices permission was not given. Allow it in the app settings.'],
     near_set: ['تنظیمات اپ', 'ڕێکخستنەکانی ئەپ', 'App settings'],
@@ -1019,6 +1019,7 @@
     $('ch-back').hidden = view === 'chan';
     $('ch-gbar').hidden = view !== 'grp';
     $('ch-att').hidden = $('ch-mic').hidden = view === 'chan';
+    $('ch-pay').hidden = view !== 'dm' && view !== 'grp';
     if (view === 'chan') { recStop(true); }
     if (view !== 'grp') { $('ch-ginv').hidden = true; }
     $('ch-levels').hidden = view !== 'chan' || !cur;
@@ -1250,6 +1251,12 @@
 
   /* ---------------- the guide (Help button, welcome screen, first-visit tip) ---------------- */
   var helpFrom = null;
+  /* the guide opened at one of its topics (the wallet's "what does this mean?", the address /chat/#wallet) */
+  function guideAt(id) {
+    openHelp(); var g = $('ch-g-' + id); if (!g) { return; }
+    Array.prototype.forEach.call($('ch-help').querySelectorAll('details.ch-g'), function (d) { d.open = d === g; });
+    g.scrollIntoView({ block: 'start' }); var s = g.querySelector('summary'); if (s) { s.focus({ preventScroll: true }); }
+  }
   function openHelp() {
     var h = $('ch-help'); if (!h.hidden) { return; }
     helpFrom = doc.activeElement; closeMenu(); closeSide();
@@ -1294,9 +1301,10 @@
     lang: function () { return lang; }, num: num, toast: toast, clean: function (s, n) { return cleanNick(String(s || '')).slice(0, n || 60); },
     inDm: function () { return view === 'dm' || view === 'grp'; },
     insert: function (t) { var b = $('ch-in'); b.value = (b.value ? b.value.replace(/\s+$/, '') + ' ' : '') + t; grow(); counter(); b.focus({ preventScroll: true }); },
-    refresh: function () { schedule(renderList); },
+    refresh: function () { schedule(renderList); }, guide: guideAt,
     ready: function () { var w = wWait; wWait = []; w.forEach(function (f) { try { f(); } catch (e) { } }); schedule(renderList); }
   };
+  $('ch-wguide-btn').addEventListener('click', function () { guideAt('wallet'); });
   $('ch-wallet-btn').addEventListener('click', function () { closeSide(); loadWallet(function () { win.EKWALLET.open(); }); });
 
   function relabel() {
@@ -1304,7 +1312,7 @@
     $('ch-nick').value = nick;
     $('ch-gnew-n').placeholder = T('g_name_ph'); $('ch-gnew-p').placeholder = T('g_pw_ph');
     $('ch-gjoin-n').placeholder = T('g_code_ph'); $('ch-gjoin-p').placeholder = T('g_pw2_ph');
-    $('ch-att').setAttribute('aria-label', T('m_att')); $('ch-att').title = T('m_att'); $('ch-mic').setAttribute('aria-label', T('m_mic')); $('ch-mic').title = T('m_mic');
+    $('ch-att').setAttribute('aria-label', T('m_att')); $('ch-att').title = T('m_att'); $('ch-mic').setAttribute('aria-label', T('m_mic')); $('ch-mic').title = T('m_mic'); $('ch-pay').setAttribute('aria-label', T('w_pay')); $('ch-pay').title = T('w_pay');
   }
 
   /* ---------------- wiring ---------------- */
@@ -1318,7 +1326,12 @@
   $('ch-help-btn').addEventListener('click', openHelp);
   $('ch-help-x').addEventListener('click', closeHelp);
   $('ch-help-ok').addEventListener('click', closeHelp);
-  $('ch-help').addEventListener('click', function (e) { if (e.target === this) { closeHelp(); } });
+  $('ch-help').addEventListener('click', function (e) {
+    if (e.target === this) { closeHelp(); return; }
+    var b = e.target.closest && e.target.closest('[data-gact]'); if (!b) { return; }
+    var a = b.getAttribute('data-gact'); closeHelp();
+    if (a === 'wallet') { loadWallet(function () { win.EKWALLET.open(); }); } else if (a === 'near') { joinNear(false); }
+  });
   wireWelcome($('ch-tip'));
   $('ch-tip-x').addEventListener('click', function () { $('ch-tip').hidden = true; ls.set('ek_chat_help', '1'); });
   $('ch-m-dm').addEventListener('click', function () { var p = menuFor; closeMenu(); openDm(p, view === 'grp' && grpId ? 'g:' + grpId : view === 'feed' ? 'f:me' : undefined); });
@@ -1360,6 +1373,8 @@
     setTimeout(function () { win.location.reload(); }, 600);
   });
   /* photos, files, voice */
+  /* money in a private message: the wallet opens on its sending page, and puts the token in this message */
+  $('ch-pay').addEventListener('click', function () { loadWallet(function () { win.EKWALLET.open(win.EKWALLET.on() ? 'send' : ''); }); });
   $('ch-att').addEventListener('click', function () { $('ch-file').value = ''; $('ch-file').click(); });
   $('ch-file').addEventListener('change', function () { var f = this.files && this.files[0]; this.value = ''; pickFile(f); });
   var mic = $('ch-mic'), micDown = false;
@@ -1417,6 +1432,9 @@
   app.hidden = false;
   if (!ls.get('ek_chat_help')) { $('ch-tip').hidden = false; }
   if (lang !== 'fa') { ap(lang); } else { relabel(); }
+  /* something of the wallet still waits for the internet (a paid invoice, a kept token): let it finish by itself */
+  try { var ws = JSON.parse(ls.get('ek_cashu_v1') || 'null'); if (ws && ws.on && ['pend', 'hold', 'work', 'quotes'].some(function (k) { return ws[k] && ws[k].length; })) { setTimeout(function () { loadWallet(); }, 4000); } } catch (e) { }
+  if (!EMBED && /^#wallet$/i.test(win.location.hash || '')) { guideAt('wallet'); }
   loadRelays().then(function () {
     subInbox(); subGroups(); obxFlush();
     var lastC = null;

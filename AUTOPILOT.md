@@ -292,6 +292,13 @@ The site's strategy (agreed with the owner, 2026-11-07):
   a file is clean only when the antivirus itself said so, is checked before it goes out and again at the reader before it opens, and travels in parts
   over the relays; links outside `G.KNOWN` carry the checker's mark. Private messages are never sent to it. Do not loosen any of this. `server/guard`
   v7 adds `/guard/seen` (`tests/test_guard_seen.mjs`): the site works without it, with it readers see our own server's word before they open a file.
+- **The chat's wallet** (`/chat/#wallet` opens its guide) = `assets/chat/wallet.js` + `cashu.js` (cashu-ts) + `assets/vendor/qrcode.js`, loaded on first
+  use from `#ch-wassets`; the guide's texts, the other wallets and their links are in `scripts/build_chat.py` (`GUIDE`, `WALLETS_CASHU`, `WALLETS_LN`).
+  A link there comes only from the maker's own site or README, never from a search result. No mint is suggested for real money; the one offered is
+  the Cashu project's practice mint (`testnut.*`), shown apart and never in the balance. Money rules: one operation at a time (`lock`), every secret
+  written down before it leaves (`S.work`) and asked for again when an answer is lost (`recover`), offline tokens wait in `pend` and are not money
+  yet, payments without a result wait in `hold`. Test: `PW=<folder with playwright-core and @sparticuz/chromium> node tests/wallet/e2e.mjs`
+  (`ONLY=basics|lost|fees|nearby|looks`), against a mint in memory: never test with real money.
 
 ## Backlog (top = next)
 - **The Observatory, next stages** (owner's request 2026-11-13: "everything Glassnode, CoinGlass and CryptoQuant
@@ -356,6 +363,14 @@ The site's strategy (agreed with the owner, 2026-11-07):
     repository's Branches page. Harmless meanwhile (it points at a commit already on main). Do not retry.
 
 ## Log (newest first)
+### 2026-12-24 · The chat's wallet in plain words, and every step of it made to work (owner's request on a call, not by the loop)
+- Guide in the chat, six folds from zero: satoshi, mint, token, Cashu; practice; money in, moving, out; Bluetooth; other wallets with official links
+  (Cashu.me, Minibits, Wallet of Satoshi, Phoenix, Alby); the risks. fa, ckb, en by hand, kmr by hand in `data/i18n_fixes.json`, the rest by the usual run.
+- Wallet: 100 practice sat with one press, QR codes, a ₿ button in private messages and groups, a token made or taken with no internet, "put in message"
+  for a token made earlier. Repaired: a lost answer or a slow Lightning payment no longer loses money; a spent token no longer reads "received"; an
+  invoice paid after the page was closed is still collected; two tabs no longer overwrite each other.
+- The wallet's files were missing from the offline copy (`sw.js`, `mesh_bundle.py`) and its words from every dictionary (`i18n_ar.late_strings`).
+- Verified: `tests/wallet/e2e.mjs`, 58 checks. Not tested: a real Lightning payment, and a token between two real phones over Bluetooth.
 ### 2026-12-24 · The app download button stands still (owner's request in chat, not by the loop)
 - Header button `.ek-appb`: no shine, no pull toward the pointer. The app badges in the full-screen menu: no moving light, no lens. Hover and
   keyboard focus stay visible without movement. Do not add motion to them again. The footer's badges are unchanged.

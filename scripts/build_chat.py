@@ -206,7 +206,7 @@ GUIDE = [
     ]),
     ("📶", ("چت بلوتوثی بدون اینترنت", "چاتی بلوتوسی بێ ئینتەرنێت", "Bluetooth chat with no internet"), [
         ("در اپ انتخاب (اندروید و ویندوز)، کانال «نزدیک من» بدون اینترنت و بدون هیچ سروری کار می‌کند: گوشی‌ها و لپ‌تاپ‌ها با بلوتوث پیام‌ها را به هم می‌رسانند و هر دستگاه پیام را به نزدیکان خودش هم می‌دهد، پس پیام تا چند دستگاه آن‌طرف‌تر هم می‌رود.",
-         "لە ئەپی هەڵبژاردن (ئەندرۆید و ویندۆز)، کەناڵی «نزیکی من» بێ ئینتەرنێت و بێ هیچ سێرڤەرێک کار دەکات: مۆبایل و لاپتۆپەکان بە بلوتوس نامەکان بە یەک دەگەیەنن و هەر ئامێرێک نامەکە دەداتە نزیکەکانی خۆیشی، کەواتە نامەکە بۆ چەند ئامێر ئەولاتریش دەچێت.",
+         "لە ئەپی ئەنتخاب (ئەندرۆید و ویندۆز)، کەناڵی «نزیکی من» بێ ئینتەرنێت و بێ هیچ سێرڤەرێک کار دەکات: مۆبایل و لاپتۆپەکان بە بلوتوس نامەکان بە یەک دەگەیەنن و هەر ئامێرێک نامەکە دەداتە نزیکەکانی خۆیشی، کەواتە نامەکە بۆ چەند ئامێر ئەولاتریش دەچێت.",
          "In the Entekhab app (Android and Windows), the Nearby channel works with no internet and no server: phones and laptops pass messages to each other over Bluetooth, and each one hands them to its own neighbours, so a message travels several devices further."),
         ("گفت‌وگوی خصوصی، گروه، عکس، فایل و پیام صوتی هم از همین راه می‌روند و همان رمزنگاری سرتاسری را دارند؛ دستگاه‌هایی که پیام را دست‌به‌دست می‌کنند نمی‌توانند آن را بخوانند یا تغییر دهند.",
          "گفتوگۆی تایبەت، گرووپ، وێنە، فایل و نامەی دەنگیش بەم ڕێگەیەدا دەچن و هەمان نهێنیکاریی سەرتاسەرییان هەیە؛ ئەو ئامێرانەی نامەکە دەستاودەست دەکەن ناتوانن بیخوێننەوە یان بیگۆڕن.",
@@ -240,19 +240,91 @@ GUIDE = [
          "لەسەر ناوی هەر کەسێک دابگرە بۆ ئاماژەپێکردن یان بێدەنگکردنی؛ نامەکانی کەسی بێدەنگکراو ئیتر بۆت نایەن.",
          "Tap anyone's name to mention or mute them; a muted person's messages stop reaching you."),
     ]),
-    ("💰", ("کیف پول ecash (اختیاری)", "جزدانی ecash (ئارەزوومەندانە)", "The ecash wallet (optional)"), [
-        ("با کیف پول Cashu می‌توانید پول دیجیتال بر پایهٔ بیت‌کوین بگیرید، بفرستید و حتی داخل پیام بگذارید. تا خودتان روشنش نکنید خاموش است.",
-         "بە جزدانی Cashu دەتوانیت پارەی دیجیتاڵی لەسەر بنەمای بیتکۆین وەربگریت، بینێریت و تەنانەت لە ناو نامەدا دایبنێیت. تا خۆت هەڵی نەکەیت کوژاوەیە.",
-         "With the Cashu wallet you can receive and send bitcoin-backed digital cash, and even put it inside a message. It stays off until you switch it on."),
-        ("ارزش توکن نزد «mint» است و mint را خودتان انتخاب می‌کنید؛ اگر mint از کار بیفتد توکن‌ها بی‌ارزش می‌شوند. فقط مبلغ کم نگه دارید. انتخاب به پول شما دسترسی ندارد.",
-         "نرخی تۆکن لای «mint»ە و mint خۆت هەڵیدەبژێریت؛ ئەگەر mint لەکار بکەوێت تۆکنەکان بێنرخ دەبن. تەنها بڕی کەم هەڵبگرە. ئەنتخاب دەستی بە پارەکەت ناگات.",
-         "A token's value sits with its “mint”, which you choose yourself; if the mint fails, the tokens are worthless. Keep small amounts only. Entekhab has no access to your money."),
-        ("توکن مثل اسکناس است: هر کس متنش را داشته باشد صاحبش است. توکن را در پیام خصوصی بفرستید، نه در کانال عمومی. توکنی که هنوز دریافت نشده، در بخش «ارسال» پس گرفتنی است.",
-         "تۆکن وەک پارەی کاغەزییە: هەر کەسێک دەقەکەی هەبێت خاوەنیەتی. تۆکن لە نامەی تایبەتدا بنێرە، نەک لە کەناڵی گشتی. تۆکنێک کە هێشتا وەرنەگیراوە، لە بەشی «ناردن» دەگەڕێنرێتەوە.",
-         "A token is like a banknote: whoever has its text owns it. Send tokens in private messages, not public channels. A token nobody has received yet can be taken back under “Send”."),
-        ("ecash انتقال بیت‌کوین روی بلاک‌چین نیست؛ تبدیل با لایتنینگ و از راه mint انجام می‌شود. کیف فقط در همین مرورگر است، پس از بخش «پشتیبان» فایل پشتیبان بگیرید.",
-         "ecash گواستنەوەی بیتکۆین لەسەر بلاکچەین نییە؛ گۆڕین بە لایتنینگ و بە ڕێگەی mint دەکرێت. جزدانەکە تەنها لەم وێبگەڕەدایە، بۆیە لە بەشی «یەدەگ» فایلی یەدەگ وەربگرە.",
-         "Ecash is not an on-chain bitcoin transfer; conversion goes over Lightning through the mint. The wallet lives only in this browser, so download a backup under “Backup”."),
+    ("💰", ("کیف پول چت از صفر: ساتوشی، Cashu و مینت یعنی چه؟", "جزدانی چات لە سفرەوە: ساتۆشی، Cashu و مینت واتای چین؟", "The chat wallet from zero: what are a satoshi, Cashu and a mint?"), [
+        ("ساتوشی: کوچک‌ترین تکهٔ بیت‌کوین. هر یک بیت‌کوین صد میلیون ساتوشی است. کیف پول چت با ساتوشی کار می‌کند.",
+         "ساتۆشی: بچووکترین پارچەی بیتکۆین. هەر یەک بیتکۆین سەد ملیۆن ساتۆشییە. جزدانی چات بە ساتۆشی کار دەکات.",
+         "Satoshi: the smallest piece of bitcoin. One bitcoin is a hundred million satoshi. The chat wallet counts in satoshi (sat)."),
+        ("مینت: شرکت یا شخصی که بیت‌کوین شما را نگه می‌دارد و به جایش ژتون می‌دهد؛ مثل شهربازی که پول می‌گیرد و ژتون می‌دهد. ژتون را که پس بدهید، پول را برمی‌گرداند.",
+         "مینت: کۆمپانیایەک یان کەسێک کە بیتکۆینەکەت هەڵدەگرێت و لە جیاتی ژیتۆن دەدات؛ وەک شاری یاری کە پارە وەردەگرێت و ژیتۆن دەدات. کە ژیتۆنەکە بدەیتەوە، پارەکە دەگەڕێنێتەوە.",
+         "Mint: a company or person that keeps your bitcoin and gives you chips for it, like a fairground that takes money and hands out chips. Give the chips back and it returns the money."),
+        ("توکن: همان ژتون است، ولی به شکل یک متن بلند که با cashu شروع می‌شود. می‌شود آن را در پیام فرستاد. هر کس متن را داشته باشد می‌تواند خرجش کند.",
+         "تۆکن: هەر ئەو ژیتۆنەیە، بەڵام وەک دەقێکی درێژ کە بە cashu دەست پێ دەکات. دەکرێت لە نامەدا بنێردرێت. هەر کەسێک دەقەکەی هەبێت دەتوانێت خەرجی بکات.",
+         "Token: that same chip, but as a long piece of text that starts with cashu. You can send it in a message. Whoever has the text can spend it."),
+        ("Cashu: نام همین روش است؛ رایگان و متن‌باز. پول واقعی نزد مینت می‌ماند، نه نزد شما و نه نزد سایت انتخاب.",
+         "Cashu: ناوی هەر ئەم ڕێگایەیە؛ بێبەرامبەر و سەرچاوە کراوە. پارەی ڕاستەقینە لای مینت دەمێنێتەوە، نە لای تۆ و نە لای ماڵپەڕی ئەنتخاب.",
+         "Cashu: the name of this method; free and open source. The real money stays with the mint, not with you and not with Entekhab."),
+        ("کیف پول چت همین‌جا داخل چت است و دانلود نمی‌خواهد: «کانال‌ها» را باز کنید، پایین فهرست «باز کردن کیف پول» را بزنید. تا خودتان روشنش نکنید خاموش است.",
+         "جزدانی چات هەر لێرە لە ناو چاتەکەدایە و داگرتنی ناوێت: «کەناڵەکان» بکەرەوە، لە خوارەوەی لیستەکە «کردنەوەی جزدان» دابگرە. تا خۆت هەڵی نەکەیت کوژاوەیە.",
+         "The chat wallet is right here inside the chat, with nothing to download: open “Channels” and press “Open the wallet” at the bottom of the list. It stays off until you switch it on."),
+    ], {"id": "wallet", "draw": True, "act": ["wallet"]}),
+    ("🧪", ("اول با پول آزمایشی تمرین کنید", "سەرەتا بە پارەی تاقیکاری ڕابێ", "Practise with test money first"), [
+        ("کیف پول را باز کنید، چهار نکته‌اش را بخوانید و روشنش کنید.",
+         "جزدانەکە بکەرەوە، چوار خاڵەکەی بخوێنەوە و هەڵی بکە.",
+         "Open the wallet, read its four points and switch it on."),
+        ("«گرفتن ۱۰۰ ساتوشی آزمایشی» را بزنید. این پول هیچ ارزشی ندارد و فقط برای یاد گرفتن است.",
+         "«وەرگرتنی ١٠٠ ساتۆشیی تاقیکاری» دابگرە. ئەم پارەیە هیچ نرخێکی نییە و تەنها بۆ فێربوونە.",
+         "Press “Get 100 test sat”. This money is worth nothing; it is only for learning."),
+        ("در بخش «ارسال» یک مبلغ کوچک بنویسید، مثلاً ۲۱، و «ساخت توکن» را بزنید.",
+         "لە بەشی «ناردن» بڕێکی بچووک بنووسە، بۆ نموونە ٢١، و «دروستکردنی تۆکن» دابگرە.",
+         "Under “Send”, write a small amount such as 21 and press “Make token”."),
+        ("«گذاشتن در پیام» را بزنید و در پیام خصوصی برای دوستتان بفرستید؛ او «دریافت در کیف» را می‌زند. اگر تنها هستید، در فهرست پایین همان صفحه «پس گرفتن» را بزنید.",
+         "«دانان لە نامە» دابگرە و لە نامەی تایبەتدا بۆ هاوڕێکەت بنێرە؛ ئەو «وەرگرتن لە جزدان» دادەگرێت. ئەگەر بە تەنیایت، لە لیستی خوارەوەی هەمان پەڕە «وەرگرتنەوە» دابگرە.",
+         "Press “Put in message” and send it to a friend in a private message; they press “Receive to wallet”. If you are alone, press “Take back” in the list at the bottom of the same page."),
+    ], {"num": True, "act": ["wallet"]}),
+    ("🔁", ("پول چطور وارد، جابه‌جا و خارج می‌شود؟", "پارە چۆن دێتە ناوەوە، دەگوازرێتەوە و دەچێتە دەرەوە؟", "How does money get in, move, and get out?"), [
+        ("وارد کردن: یک کیف پول لایتنینگ لازم است، مثل Wallet of Satoshi. در کیف پول چت «دریافت» را باز کنید، مبلغ را بنویسید، «ساخت صورتحساب» را بزنید و کد QR یا متنش را با کیف پول لایتنینگ بپردازید.",
+         "هێنانە ناوەوە: جزدانێکی لایتنینگ پێویستە، وەک Wallet of Satoshi. لە جزدانی چاتدا «وەرگرتن» بکەرەوە، بڕەکە بنووسە، «دروستکردنی پسوڵە» دابگرە و کۆدی QR یان دەقەکەی بە جزدانی لایتنینگ بدە.",
+         "Getting in: you need a Lightning wallet, such as Wallet of Satoshi. In the chat wallet open “Receive”, write the amount, press “Create invoice”, and pay its QR code or text from the Lightning wallet."),
+        ("لایتنینگ راه پرداخت سریع بیت‌کوین است. صورتحساب هم یک متن است که با lnbc شروع می‌شود و می‌گوید چقدر به چه کسی پرداخت شود.",
+         "لایتنینگ ڕێگای خێرای پارەدانی بیتکۆینە. پسوڵەش دەقێکە کە بە lnbc دەست پێ دەکات و دەڵێت چەند بە کێ بدرێت.",
+         "Lightning is the fast way of paying in bitcoin. An invoice is a piece of text that starts with lnbc and says how much goes to whom."),
+        ("فرستادن در چت: در گفت‌وگوی خصوصی یا گروه، دکمهٔ ₿ کنار پیام را بزنید، مبلغ را بنویسید، توکن بسازید، «گذاشتن در پیام» را بزنید و پیام را بفرستید. گیرنده روی «دریافت در کیف» می‌زند.",
+         "ناردن لە چاتدا: لە گفتوگۆی تایبەت یان گرووپدا، دوگمەی ₿ لە تەنیشت نامە دابگرە، بڕەکە بنووسە، تۆکن دروست بکە، «دانان لە نامە» دابگرە و نامەکە بنێرە. وەرگر «وەرگرتن لە جزدان» دادەگرێت.",
+         "Sending in the chat: in a private conversation or group, press the ₿ button beside the message, write the amount, make the token, press “Put in message” and send. The other person presses “Receive to wallet”."),
+        ("پشیمان شدید؟ تا وقتی گیرنده توکن را برنداشته، در بخش «ارسال» کنار همان توکن «پس گرفتن» را بزنید.",
+         "پەشیمان بوویتەوە؟ تا وەرگر تۆکنەکەی هەڵنەگرتبێت، لە بەشی «ناردن» لە تەنیشت هەمان تۆکن «وەرگرتنەوە» دابگرە.",
+         "Changed your mind? Until the other person has taken the token, press “Take back” beside it under “Send”."),
+        ("بیرون بردن: در کیف پول لایتنینگ خودتان «دریافت» را بزنید، مبلغ را بنویسید و صورتحسابش را کپی کنید. بعد در کیف پول چت، بخش «ارسال»، آن را بگذارید. پیش از پرداخت، کارمزد مینت و شبکه را می‌بینید. بار اول با مبلغ خیلی کم امتحان کنید.",
+         "بردنە دەرەوە: لە جزدانی لایتنینگی خۆتدا «وەرگرتن» دابگرە، بڕەکە بنووسە و پسوڵەکەی کۆپی بکە. پاشان لە جزدانی چات، بەشی «ناردن»، دایبنێ. پێش دان، کرێی مینت و تۆڕ دەبینیت. جاری یەکەم بە بڕێکی زۆر کەم تاقی بکەرەوە.",
+         "Getting out: in your own Lightning wallet press “Receive”, write the amount and copy its invoice. Then paste it in the chat wallet under “Send”. You see the fee of the mint and the network before paying. Try it with a very small amount the first time."),
+    ]),
+    ("🛰️", ("فرستادن پول با بلوتوث، بدون اینترنت", "ناردنی پارە بە بلوتوس، بێ ئینتەرنێت", "Sending money over Bluetooth, with no internet"), [
+        ("چه لازم است: هر دو نفر اپ انتخاب را روی گوشی اندروید یا کامپیوتر ویندوز داشته باشند. در مرورگر و روی آیفون شدنی نیست، و کیف‌های لایتنینگ مثل Wallet of Satoshi هم این راه را ندارند.",
+         "چی پێویستە: هەردوو کەس ئەپی ئەنتخاب لەسەر مۆبایلی ئەندرۆید یان کۆمپیوتەری ویندۆز هەبێت. لە وێبگەڕ و لەسەر ئایفۆن ناکرێت، و جزدانە لایتنینگەکان وەک Wallet of Satoshiش ئەم ڕێگایەیان نییە.",
+         "What you need: both people have the Entekhab app on an Android phone or a Windows computer. It does not work in a browser or on an iPhone, and Lightning wallets such as Wallet of Satoshi cannot do it either."),
+        ("از قبل، وقتی اینترنت دارید: هر دو نفر یک بار کیف پول را در اپ باز و روشن کنند، و فرستنده توکن را با همان مبلغ بسازد. توکن در فهرست «توکن‌های فرستاده‌شده» می‌ماند.",
+         "پێشتر، کاتێک ئینتەرنێتتان هەیە: هەردوو کەس جارێک جزدانەکە لە ئەپەکەدا بکەنەوە و هەڵی بکەن، و نێرەر تۆکنەکە بە هەمان بڕ دروست بکات. تۆکنەکە لە لیستی «تۆکنە نێردراوەکان» دەمێنێتەوە.",
+         "Beforehand, while you are online: both people open the wallet in the app once and switch it on, and the sender makes a token of the right amount. It stays in the “Tokens sent” list."),
+        ("نزدیک هم که هستید: هر دو «نزدیک من» را باز کنید و «روشن کردن چت بلوتوثی» را بزنید. گیرنده یک سلام بنویسد تا نامش را ببینید؛ روی نامش بزنید و «پیام خصوصی» را انتخاب کنید.",
+         "کە لە نزیک یەکترن: هەردووکتان «نزیکی من» بکەنەوە و «هەڵکردنی چاتی بلوتوسی» دابگرن. وەرگر سڵاوێک بنووسێت تا ناوەکەی ببینیت؛ لەسەر ناوەکەی دابگرە و «نامەی تایبەت» هەڵبژێرە.",
+         "When you are near each other: both open “Nearby” and press “Turn on Bluetooth chat”. The receiver writes a hello so you see their name; tap the name and choose “Private message”."),
+        ("در آن گفت‌وگو دکمهٔ ₿ را بزنید، کنار توکن «گذاشتن در پیام» را بزنید و پیام را بفرستید. علامت 📶 یعنی به دستگاه نزدیک رسید.",
+         "لەو گفتوگۆیەدا دوگمەی ₿ دابگرە، لە تەنیشت تۆکنەکە «دانان لە نامە» دابگرە و نامەکە بنێرە. نیشانەی 📶 واتە گەیشتە ئامێرە نزیکەکە.",
+         "In that conversation press the ₿ button, press “Put in message” beside the token and send. A 📶 mark means it reached the nearby device."),
+        ("گیرنده «دریافت در کیف» را می‌زند. بدون اینترنت، توکن «نگه داشته شد؛ هنوز تأیید نشده» می‌ماند و وقتی اینترنت بیاید، مینت آن را تأیید می‌کند.",
+         "وەرگر «وەرگرتن لە جزدان» دادەگرێت. بێ ئینتەرنێت، تۆکنەکە وەک «هەڵگیرا؛ هێشتا پشتڕاست نەکراوە» دەمێنێتەوە و کە ئینتەرنێت هات، مینت پشتڕاستی دەکاتەوە.",
+         "The receiver presses “Receive to wallet”. Without internet the token stays “Kept; not confirmed yet”, and the mint confirms it when the internet is back."),
+        ("مهم: بدون اینترنت هیچ‌کس نمی‌تواند بفهمد توکن قبلاً خرج شده یا نه. پس این راه فقط بین کسانی است که به هم اعتماد دارند. در خود کانال «نزدیک من» هم توکن نگذارید؛ هر کس نزدیک باشد می‌تواند برش دارد.",
+         "گرنگ: بێ ئینتەرنێت کەس ناتوانێت بزانێت تۆکنەکە پێشتر خەرج کراوە یان نا. کەواتە ئەم ڕێگایە تەنها بۆ ئەوانەیە کە متمانەیان بە یەکتر هەیە. لە خودی کەناڵی «نزیکی من»یشدا تۆکن دامەنێ؛ هەر کەسێک لە نزیک بێت دەتوانێت هەڵیبگرێت.",
+         "Important: without internet nobody can tell whether a token was already spent. So this is only for people who trust each other. Do not post a token in the Nearby channel itself either; anyone near you can take it."),
+    ], {"act": ["near", "app"]}),
+    ("📲", ("کیف پول‌های دیگر و لینک رسمی دانلود", "جزدانەکانی تر و بەستەری فەرمیی داگرتن", "Other wallets, with their official download links"), [], {"wallets": True}),
+    ("⚠️", ("پیش از پول واقعی این‌ها را بدانید", "پێش پارەی ڕاستەقینە ئەمانە بزانە", "Know this before using real money"), [
+        ("فقط مبلغی نگه دارید که اگر از دست برود ناراحتتان نکند. مینت ممکن است بسته شود یا پول را ندهد و کسی نمی‌تواند آن را برگرداند.",
+         "تەنها بڕێک هەڵبگرە کە ئەگەر لەدەست بچێت خەمبارت نەکات. لەوانەیە مینت دابخرێت یان پارەکە نەدات و کەس ناتوانێت بیگەڕێنێتەوە.",
+         "Keep only an amount you can afford to lose. A mint can close or refuse to pay, and nobody can get the money back."),
+        ("مینت را خودتان انتخاب می‌کنید. ببینید گرداننده‌اش کیست، چند وقت است کار می‌کند و دیگران چه گفته‌اند. ما هیچ مینتی را پیشنهاد نمی‌کنیم.",
+         "مینت خۆت هەڵیدەبژێریت. سەیر بکە بەڕێوەبەرەکەی کێیە، چەند کاتە کار دەکات و کەسانی تر چییان وتووە. ئێمە هیچ مینتێک پێشنیار ناکەین.",
+         "You choose the mint yourself. Look at who runs it, how long it has worked and what others say. We recommend no mint."),
+        ("پیش از پاک کردن مرورگر یا عوض کردن گوشی، از بخش «پشتیبان» فایل بگیرید. آن فایل خودِ پول است؛ به کسی ندهید. دکمهٔ «پاک کردن همه‌چیز» چت، کیف پول را پاک نمی‌کند؛ کیف دکمهٔ خودش را دارد.",
+         "پێش سڕینەوەی وێبگەڕ یان گۆڕینی مۆبایل، لە بەشی «یەدەگ» فایل وەربگرە. ئەو فایلە خودی پارەکەیە؛ بە کەسی مەدە. دوگمەی «سڕینەوەی هەموو شتێک»ی چات جزدانەکە ناسڕێتەوە؛ جزدان دوگمەی خۆی هەیە.",
+         "Before clearing the browser or changing phones, download a file under “Backup”. That file is the money itself; give it to nobody. The chat's “Erase everything” button does not erase the wallet; the wallet has its own button."),
+        ("توکنی که «آزمایشی» نوشته پول نیست. اگر کسی با آن خرید کرد، چیزی نگرفته‌اید.",
+         "تۆکنێک کە «تاقیکاری»ی لەسەر نووسراوە پارە نییە. ئەگەر کەسێک پێی شتێکی کڕی، هیچت وەرنەگرتووە.",
+         "A token marked “test money” is not money. If someone pays you with it, you have received nothing."),
+        ("این راهنما برای یاد گرفتن است و توصیهٔ خرید یا سرمایه‌گذاری نیست.",
+         "ئەم ڕێنماییە بۆ فێربوونە و ئامۆژگاریی کڕین یان وەبەرهێنان نییە.",
+         "This guide is for learning; it is not advice to buy or invest."),
     ]),
     ("👁️", ("چه چیزی خصوصی است و چه چیزی نه؟", "چی تایبەتە و چی نا؟", "What is private and what is not?"), [
         ("پیام‌های کانال عمومی‌اند: هر کسی که همان موقع در کانال باشد آن‌ها را می‌بیند. چیزی ننویسید که نمی‌خواهید غریبه‌ها بخوانند.",
@@ -273,9 +345,9 @@ GUIDE = [
          "On a shared computer or in an internet café, use it when you are done."),
     ]),
     ("📡", ("بدون اینترنت و حریم خصوصی بیشتر", "بێ ئینتەرنێت و تایبەتمەندیی زیاتر", "Without internet, and more privacy"), [
-        ("این نسخهٔ سایت به اینترنت نیاز دارد. چت بدون اینترنت از راه بلوتوث گوشی‌های نزدیک، فقط در اپ انتخاب شدنی است و بعداً به اپ اضافه می‌شود.",
-         "ئەم وەشانەی ماڵپەڕ پێویستی بە ئینتەرنێتە. چاتی بێ ئینتەرنێت بە بلوتووسی مۆبایلە نزیکەکان، تەنها لە ئەپی ئەنتخابدا دەکرێت و دواتر زیاد دەکرێت بۆ ئەپەکە.",
-         "This website version needs the internet. Chat without internet, over Bluetooth between nearby phones, is only possible in the Entekhab app and will be added there later."),
+        ("چت در مرورگر به اینترنت نیاز دارد. چت بدون اینترنت، با بلوتوث، در اپ انتخاب برای اندروید و ویندوز کار می‌کند.",
+         "چات لە وێبگەڕدا پێویستی بە ئینتەرنێتە. چاتی بێ ئینتەرنێت، بە بلوتوس، لە ئەپی ئەنتخاب بۆ ئەندرۆید و ویندۆز کار دەکات.",
+         "In a browser the chat needs the internet. Chat with no internet, over Bluetooth, works in the Entekhab app for Android and Windows."),
         ("برای پنهان‌تر ماندن نشانی اینترنتی‌تان از رله‌ها، می‌توانید چت را در مرورگر Tor باز کنید.",
          "بۆ شاردنەوەی زیاتری ناونیشانی ئینتەرنێتەکەت لە ڕیلەکان، دەتوانیت چاتەکە لە وێبگەڕی Tor بکەیتەوە.",
          "To hide your internet address from the relays, you can open the chat in Tor Browser."),
@@ -294,13 +366,91 @@ GUIDE = [
 ]
 
 
+# Wallets named in the guide. Every address was taken on 2026-12-24 from the maker's own site or official README (named
+# in the comment), never from a search result; check them again the same way before changing one. No paid or referral links.
+WALLETS_CASHU = [
+    ("Cashu.me", (       # links: cashu.me
+        "ساختهٔ خود پروژهٔ Cashu. روی کامپیوتر، کروم یا هر مرورگری بدون نصب باز می‌شود. در فروشگاه‌ها نام منتشرکننده‌اش Floating Point Systems است.",
+        "دروستکراوی خودی پڕۆژەی Cashu. لەسەر کۆمپیوتەر، کرۆم یان هەر وێبگەڕێک بێ دامەزراندن دەکرێتەوە. لە فرۆشگاکاندا ناوی بڵاوکەرەوەکەی Floating Point Systemsە.",
+        "Made by the Cashu project itself. On a computer, in Chrome or any browser, it opens without installing. In the app stores its publisher is called Floating Point Systems."), [
+        ("web", "https://wallet.cashu.me"), ("ios", "https://apps.apple.com/app/cashu-me/id6787133197"),
+        ("android", "https://play.google.com/store/apps/details?id=com.cashu.me")]),
+    ("Minibits", (       # links: www.minibits.cash
+        "کیف پول Cashu برای گوشی. سازنده‌اش می‌گوید هنوز آزمایشی است؛ مبلغ زیاد در آن نگذارید.",
+        "جزدانی Cashu بۆ مۆبایل. دروستکەرەکەی دەڵێت هێشتا تاقیکارییە؛ بڕی زۆری تێدا دامەنێ.",
+        "A Cashu wallet for phones. Its maker says it is still experimental; do not keep much in it."), [
+        ("ios", "https://apps.apple.com/us/app/minibits/id6744454479"),
+        ("android", "https://play.google.com/store/apps/details?id=com.minibits_wallet")]),
+]
+WALLETS_LN = [
+    ("Wallet of Satoshi", (       # links: www.walletofsatoshi.com
+        "ساده‌ترین برای شروع. دو حالت دارد: یا کلید دست خودتان است (۱۲ کلمه)، یا در بعضی منطقه‌ها شرکت پول را نگه می‌دارد؛ خود اپ هنگام شروع بر اساس منطقه تعیین می‌کند. فقط برای گوشی است؛ نسخهٔ کامپیوتر یا کروم ندارد.",
+        "سادەترین بۆ دەستپێکردن. دوو دۆخی هەیە: یان کلیل لای خۆتە (١٢ وشە)، یان لە هەندێک ناوچە کۆمپانیاکە پارەکە هەڵدەگرێت؛ خودی ئەپەکە لە دەستپێکدا بەپێی ناوچە دیاری دەکات. تەنها بۆ مۆبایلە؛ وەشانی کۆمپیوتەر یان کرۆمی نییە.",
+        "The simplest to start with. It has two modes: either you hold the key (12 words) or, in some regions, the company holds the money; the app picks one by region when you start. Phones only; there is no computer or Chrome version."), [
+        ("ios", "https://apps.apple.com/app/wallet-of-satoshi/id1438599608"),
+        ("android", "https://play.google.com/store/apps/details?id=com.livingroomofsatoshi.wallet")]),
+    ("Phoenix", (       # links: README of github.com/ACINQ/phoenix
+        "کیف پول لایتنینگ شرکت ACINQ. کلید و پول دست خودتان است.",
+        "جزدانی لایتنینگی کۆمپانیای ACINQ. کلیل و پارە لای خۆتە.",
+        "A Lightning wallet by the company ACINQ. You hold the key and the money yourself."), [
+        ("ios", "https://apps.apple.com/us/app/phoenix-wallet/id1544097028"),
+        ("android", "https://play.google.com/store/apps/details?id=fr.acinq.phoenix.mainnet")]),
+    ("Alby", (       # links: README of github.com/getAlby/lightning-browser-extension
+        "افزونهٔ کروم برای لایتنینگ. به تنهایی کیف پول نیست و باید به یک کیف پول دیگر وصل شود؛ برای تازه‌کارها سخت است.",
+        "زیادکراوی کرۆم بۆ لایتنینگ. بە تەنیا جزدان نییە و دەبێت بە جزدانێکی ترەوە ببەسترێت؛ بۆ تازەکاران سەختە.",
+        "A Chrome extension for Lightning. It is not a wallet by itself and must be connected to another one; hard for beginners."), [
+        ("chrome", "https://chromewebstore.google.com/detail/alby-bitcoin-wallet-for-l/iokeahhehimjnekafflcihljlcjccdbe")]),
+]
+WLINK = {"web": ("کامپیوتر و کروم", "کۆمپیوتەر و کرۆم", "Computer and Chrome"), "ios": ("آیفون", "ئایفۆن", "iPhone"),
+         "android": ("اندروید", "ئەندرۆید", "Android"), "chrome": ("افزونهٔ کروم", "زیادکراوی کرۆم", "Chrome extension")}
+
+
+def wallets():
+    """other wallets and their official links, inside the guide"""
+    def block(title, rows):
+        out = [f'<p class="ch-gw-h">{tri(*title)}</p>']
+        for name, text, links in rows:
+            ls = "".join(f'<a class="ch-btn" href="{u}" target="_blank" rel="noopener noreferrer">{tri(*WLINK[k])}</a>' for k, u in links)
+            out.append(f'<div class="ch-gw"><b translate="no" dir="ltr">{name}</b><p>{tri(*text)}</p><div class="ch-gwl">{ls}</div></div>')
+        return "".join(out)
+    return ('<div class="ch-gws">'
+            + f'<p>{tri("برای شروع هیچ‌کدام لازم نیست؛ کیف پول چت همین‌جاست. این‌ها وقتی به کار می‌آیند که کیف جدا بخواهید یا بخواهید پول را با لایتنینگ بیاورید و ببرید.", "بۆ دەستپێکردن هیچیان پێویست نین؛ جزدانی چات هەر لێرەیە. ئەمانە کاتێک بەکار دێن کە جزدانێکی جیات بوێت یان بتەوێت پارە بە لایتنینگ بهێنیت و ببەیت.", "You need none of these to start; the chat wallet is right here. They help when you want a separate wallet, or to bring money in and out over Lightning.")}</p>'
+            + f'<p>{tri("کیف پول جعلی زیاد است. این لینک‌ها را روز ۲۴ دسامبر ۲۰۲۶ از صفحهٔ خود سازنده‌ها برداشته‌ایم؛ از لینک تبلیغ و پیام نصب نکنید.", "جزدانی ساختە زۆرە. ئەم بەستەرانەمان ڕۆژی ٢٤ی دیسەمبەری ٢٠٢٦ لە پەڕەی خودی دروستکەرەکانەوە وەرگرتووە؛ لە بەستەری ڕیکلام و نامەوە دایمەمەزرێنە.", "Fake wallets are common. We took these links from the makers’ own pages on 24 December 2026; never install from an advert or a message.")}</p>'
+            + block(("کیف پول‌های Cashu (همین توکن‌ها را می‌خوانند)", "جزدانەکانی Cashu (هەر ئەم تۆکنانە دەخوێننەوە)", "Cashu wallets (they read these same tokens)"), WALLETS_CASHU)
+            + f'<p>{tri("برای کروم افزونهٔ رسمی Cashu پیدا نکردیم؛ همان نسخهٔ «کامپیوتر و کروم» را باز کنید. در کیف Cashu هم پول نزد مینت است.", "بۆ کرۆم زیادکراوێکی فەرمیی Cashumان نەدۆزییەوە؛ هەر وەشانی «کۆمپیوتەر و کرۆم» بکەرەوە. لە جزدانی Cashuشدا پارەکە لای مینتە.", "We found no official Cashu extension for Chrome; open the “Computer and Chrome” version instead. In a Cashu wallet, too, the money sits with the mint.")}</p>'
+            + block(("کیف پول‌های لایتنینگ (برای آوردن و بردن پول؛ توکن Cashu را نمی‌خوانند)", "جزدانەکانی لایتنینگ (بۆ هێنان و بردنی پارە؛ تۆکنی Cashu ناخوێننەوە)", "Lightning wallets (to bring money in and out; they do not read Cashu tokens)"), WALLETS_LN)
+            + f'<p>{tri("کشور شما: بعضی‌ها شاید در فروشگاه کشور شما نباشند. سازندهٔ Wallet of Satoshi می‌گوید ساکنان منطقه‌های محدودشده اجازهٔ استفاده ندارند، ولی نام کشوری را نیاورده است. پیش از نصب شرایط خود سازنده را بخوانید.", "وڵاتەکەت: هەندێکیان لەوانەیە لە فرۆشگای وڵاتەکەتدا نەبن. دروستکەری Wallet of Satoshi دەڵێت دانیشتووانی ناوچە سنووردارکراوەکان ڕێگەی بەکارهێنانیان نییە، بەڵام ناوی هیچ وڵاتێکی نەهێناوە. پێش دامەزراندن مەرجەکانی خودی دروستکەر بخوێنەوە.", "Your country: some may be missing from your country’s app store. The maker of Wallet of Satoshi says people living in restricted regions may not use it, but names no country. Read the maker’s own terms before installing.")}</p></div>')
+
+
+def drawing():
+    """the way money goes, as a small row of boxes that turns into a column on a phone"""
+    box = lambda ic, t: f'<span class="ch-gd-b"><i aria-hidden="true">{ic}</i>{tri(*t)}</span>'
+    ar = lambda g: f'<span class="ch-gd-a" aria-hidden="true">{g}</span>'
+    return ('<div class="ch-gd">' + box("⚡", ("کیف پول لایتنینگ", "جزدانی لایتنینگ", "Lightning wallet")) + ar("⇄")
+            + box("🏦", ("مینت (پول اینجاست)", "مینت (پارەکە لێرەیە)", "Mint (the money is here)")) + ar("⇄")
+            + box("💰", ("کیف پول چت", "جزدانی چات", "Chat wallet")) + ar("⇄") + box("💬", ("پیام یا بلوتوث", "نامە یان بلوتوس", "Message or Bluetooth")) + '</div>')
+
+
+GACT = {"wallet": ("باز کردن کیف پول", "کردنەوەی جزدان", "Open the wallet"),
+        "near": ("📶 نزدیک من (بلوتوث)", "📶 نزیکی من (بلوتوس)", "📶 Nearby (Bluetooth)"),
+        "app": ("دریافت اپ", "وەرگرتنی ئەپ", "Get the app")}
+
+
 def guide():
     """the guide: short, one topic per fold, opened from the Help button, the welcome screen and the first-visit tip"""
     items = []
-    for i, (ic, h, lines) in enumerate(GUIDE):
+    for i, row in enumerate(GUIDE):
+        ic, h, lines = row[:3]
+        o = row[3] if len(row) > 3 else {}
         op = " open" if i == 0 else ""
+        gid = f' id="ch-g-{o["id"]}"' if o.get("id") else ""
         lis = "".join(f"<li>{tri(*ln)}</li>" for ln in lines)
-        items.append(f'<details class="ch-g"{op}><summary><span class="ch-gi" aria-hidden="true">{ic}</span>{tri(*h)}</summary><ul>{lis}</ul></details>')
+        tg = "ol" if o.get("num") else "ul"
+        acts = "".join(f'<a class="ch-btn" href="/app/">{tri(*GACT[a])}</a>' if a == "app" else
+                       f'<button type="button" class="ch-btn ch-pri" data-gact="{a}">{tri(*GACT[a])}</button>' for a in o.get("act", []))
+        body = (drawing() if o.get("draw") else "") + (f"<{tg}>{lis}</{tg}>" if lis else "") + (wallets() if o.get("wallets") else "") \
+            + (f'<div class="ch-gacts">{acts}</div>' if acts else "")
+        items.append(f'<details class="ch-g"{gid}{op}><summary><span class="ch-gi" aria-hidden="true">{ic}</span>{tri(*h)}</summary>{body}</details>')
     return (f'<div class="ch-help" id="ch-help" role="dialog" aria-modal="true" aria-labelledby="ch-help-h" hidden>'
             f'<div class="ch-hbox"><div class="ch-hhead"><p class="ch-hh" id="ch-help-h">{tri("راهنمای چت انتخاب", "ڕێنمایی چاتی ئەنتخاب", "Entekhab Chat guide")}</p>'
             f'<button type="button" class="ch-x" id="ch-help-x" aria-label="close">×</button></div>'
@@ -341,7 +491,7 @@ def parts():
 <section class="ch-sec"><h3>{tri("ناحیهٔ من", "ناوچەکەم", "My area")}</h3>
 <button type="button" class="ch-btn ch-pri ch-wide" id="ch-locate">{tri("پیدا کردن کانال ناحیهٔ من", "دۆزینەوەی کەناڵی ناوچەکەم", "Find my area's channel")}</button>
 <p class="ch-note" id="ch-locst" role="status" aria-live="polite"></p></section>
-<section class="ch-sec"><h3>{tri("نزدیک من · بدون اینترنت", "نزیکی من · بێ ئینتەرنێت", "Nearby · no internet")}</h3><p class="ch-note">{tri("با بلوتوث، بین گوشی‌ها و لپ‌تاپ‌هایی که اپ انتخاب دارند.", "بە بلوتوس، لە نێوان ئەو مۆبایل و لاپتۆپانەی ئەپی هەڵبژاردنیان هەیە.", "Over Bluetooth, between phones and laptops with the Entekhab app.")}</p><button type="button" class="ch-btn ch-wide" id="ch-near-btn">{tri("📶 ورود به کانال نزدیک", "📶 چوونە ناو کەناڵی نزیک", "📶 Open the Nearby channel")}</button></section>
+<section class="ch-sec"><h3>{tri("نزدیک من · بدون اینترنت", "نزیکی من · بێ ئینتەرنێت", "Nearby · no internet")}</h3><p class="ch-note">{tri("با بلوتوث، بین گوشی‌ها و لپ‌تاپ‌هایی که اپ انتخاب دارند.", "بە بلوتوس، لە نێوان ئەو مۆبایل و لاپتۆپانەی ئەپی ئەنتخابیان هەیە.", "Over Bluetooth, between phones and laptops with the Entekhab app.")}</p><button type="button" class="ch-btn ch-wide" id="ch-near-btn">{tri("📶 ورود به کانال نزدیک", "📶 چوونە ناو کەناڵی نزیک", "📶 Open the Nearby channel")}</button></section>
 <section class="ch-sec"><h3>{tri("اتاق‌های بازار", "ژوورەکانی بازاڕ", "Market rooms")}</h3><div class="ch-cities" id="ch-rooms"></div></section>
 <section class="ch-sec"><h3>{tri("فید تحلیل", "فیدی شیکاری", "Analysis feed")}</h3><p class="ch-note">{tri("تحلیل بنویس، دنبال کن، بپسند و بازنشر کن؛ در همهٔ اپ‌های Nostr هم دیده می‌شود.", "شیکاری بنووسە، بەدوادا بچۆ، پەسەند بکە و دووبارە بڵاوی بکەرەوە؛ لە هەموو ئەپەکانی Nostrیش دەبینرێت.", "Write analyses, follow, like and repost; they show in every Nostr app too.")}</p><button type="button" class="ch-btn ch-wide" id="ch-feed-btn">{tri("باز کردن فید تحلیل", "کردنەوەی فیدی شیکاری", "Open the analysis feed")}</button></section>
 <section class="ch-sec"><h3>{tri("شهرها", "شارەکان", "Cities")}</h3><div class="ch-cities" id="ch-cities"></div></section>
@@ -372,7 +522,7 @@ def parts():
 <p class="ch-note">{tri("در هر کانال یک کلید جدا دارید، پس کسی نمی‌تواند پیام‌های شما را در کانال‌های مختلف به هم ربط بدهد.",
                         "لە هەر کەناڵێکدا کلیلێکی جیات هەیە، بۆیە کەس ناتوانێت نامەکانت لە کەناڵە جیاوازەکاندا پێکەوە گرێ بدات.",
                         "You have a separate key in every channel, so nobody can link what you write in different channels.")}</p></section>
-<section class="ch-sec"><h3>{tri("کیف پول ecash (اختیاری)", "جزدانی ecash (ئارەزوومەندانە)", "Ecash wallet (optional)")}</h3><p class="ch-note">{tri("توکن Cashu بگیرید و بفرستید، حتی داخل پیام‌ها. فقط در همین مرورگر.", "تۆکنی Cashu وەربگرە و بینێرە، تەنانەت لە ناو نامەکاندا. تەنها لەم وێبگەڕەدا.", "Receive and send Cashu tokens, even inside messages. Only in this browser.")}</p><button type="button" class="ch-btn ch-wide" id="ch-wallet-btn">{tri("باز کردن کیف پول", "کردنەوەی جزدان", "Open the wallet")}</button></section>
+<section class="ch-sec"><h3>{tri("کیف پول چت (اختیاری)", "جزدانی چات (ئارەزوومەندانە)", "Chat wallet (optional)")}</h3><p class="ch-note">{tri("مبلغ‌های کوچک بیت‌کوین را بگیرید و در پیام بفرستید. تازه‌کار هستید؟ اول راهنما را ببینید.", "بڕی بچووکی بیتکۆین وەربگرە و لە نامەدا بینێرە. تازەکاریت؟ سەرەتا ڕێنماییەکە ببینە.", "Receive small amounts of bitcoin and send them in messages. New to this? See the guide first.")}</p><button type="button" class="ch-btn ch-wide" id="ch-wguide-btn">{tri("راهنمای کیف پول از صفر", "ڕێنمایی جزدان لە سفرەوە", "Wallet guide from zero")}</button><button type="button" class="ch-btn ch-wide" id="ch-wallet-btn">{tri("باز کردن کیف پول", "کردنەوەی جزدان", "Open the wallet")}</button></section>
 <section class="ch-sec ch-danger"><p class="ch-note" id="ch-mutes"></p>
 <button type="button" class="ch-link" id="ch-unmute">{tri("برداشتن همهٔ بی‌صداها", "لابردنی هەموو بێدەنگەکان", "Unmute everyone")}</button>
 <button type="button" class="ch-btn ch-warn ch-wide" id="ch-wipe">{tri("پاک کردن همه‌چیز در این مرورگر", "سڕینەوەی هەموو شتێک لەم وێبگەڕەدا", "Erase everything in this browser")}</button></section>
@@ -396,6 +546,7 @@ def parts():
 <div class="ch-rec" id="ch-rec" role="status" hidden></div>
 <form class="ch-form" id="ch-form" autocomplete="off">
 <button type="button" class="ch-tool" id="ch-att" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 6.5 8.4 14.6a2 2 0 0 0 2.8 2.8l8.1-8.1a4 4 0 0 0-5.7-5.7L5.5 11.7a6 6 0 0 0 8.5 8.5l6.5-6.5"/></svg></button>
+<button type="button" class="ch-tool ch-pay" id="ch-pay" hidden><span aria-hidden="true">₿</span></button>
 <input type="file" id="ch-file" hidden tabindex="-1">
 <textarea id="ch-in" rows="1" maxlength="4000" dir="auto" aria-label="message" enterkeyhint="send"></textarea>
 <span class="ch-count" id="ch-count" aria-live="polite"></span>
@@ -410,7 +561,7 @@ def parts():
     return {"cfg": cfg, "chat": chat, "side": side, "welcome": welcome, "menu": menu + "\n" + help_}
 
 
-WALLET = ("assets/chat/cashu.js", "assets/chat/wallet.js")
+WALLET = ("assets/vendor/qrcode.js", "assets/chat/cashu.js", "assets/chat/wallet.js")
 
 
 def wallet_assets():

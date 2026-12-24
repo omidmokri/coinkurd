@@ -181,7 +181,7 @@ def corpus():
         except Exception as e:  # noqa: BLE001
             print("skip", path, e, file=sys.stderr)
             continue
-        keys = set(p.out)
+        keys = set(p.out) | i18n_ar.late_strings(doc)
         for code in p.inline:
             keys |= i18n_ar.js_strings(code)
         if p.title and p.base and i18n_ar.worth(p.title):

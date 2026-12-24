@@ -230,7 +230,7 @@ body.ch-noscroll{overflow:hidden}
 .ch-meta .ch-note{margin:0!important;font-size:.74rem}
 /* the site's round help button sits over the bottom corner on phones and tablets: the composer leaves it room,
    so the send button is never under it */
-@media (max-width:1180px){body:has(#ask-fab) .ch-form{padding-inline-end:68px}}
+@media (max-width:1180px){body:has(#ask-fab) .ch-form{padding-inline-end:68px}html.ch-live body:has(#ask-fab) .ch-form{padding-inline-end:10px}}   /* the button is faded out then */
 .ch-room.on{border-color:rgba(247,147,26,.7);background:rgba(247,147,26,.14);color:#fff}
 /* analysis feed (Omid Dabbaghchi Mokri) */
 .ch-fbar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;position:sticky;top:0;z-index:2;padding:6px 0;background:linear-gradient(var(--c-bg,#0f1115) 70%,transparent)}
@@ -407,3 +407,31 @@ html.ch-live #ask-fab{opacity:0;pointer-events:none;transform:scale(.85)}
 .ch-near-st.on{color:#93c5fd}
 .ch-near .ch-btn{justify-content:center;text-align:center;text-decoration:none}
 .ch-near a.ch-btn{color:var(--c-ink)}.ch-near a.ch-pri,.ch-near a.ch-pri:visited,.ch-near a.ch-pri:hover{color:#1a1206}
+
+/* the wallet for people who never used one: guide folds, practice money, QR codes - Omid Dabbaghchi Mokri */
+.ch-g ol{margin:0;padding:0 14px 12px;padding-inline-start:30px;font-size:.9rem;color:#d3d5da}
+.ch-gacts{display:flex;gap:8px;flex-wrap:wrap;padding:0 14px 14px}
+.ch-gacts .ch-btn,.ch-gwl .ch-btn{text-decoration:none}
+.ch-gd{display:flex;align-items:center;justify-content:center;gap:6px;margin:2px 14px 10px;padding:10px;border-radius:14px;border:1px solid var(--c-line,rgba(255,255,255,.09));background:rgba(255,255,255,.025)}
+.ch-gd-b{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1 1 0;min-width:0;text-align:center;font-size:.78rem;line-height:1.5;color:#e7e2d6}
+.ch-gd-b i{font-style:normal;font-size:1.35rem;line-height:1.2}
+.ch-gd-a{color:#ffb347;font-weight:800}
+.ch-gws{padding:0 14px 12px;font-size:.9rem;color:#d3d5da}
+.ch-gws>p{margin:6px 0}
+.ch-gws .ch-gw-h{margin:14px 0 6px;font-weight:800;color:#ffb347}
+.ch-gw{border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:10px 12px;margin:8px 0;background:rgba(255,255,255,.02)}
+.ch-gw b{display:block;text-align:start;color:#f4f3ef}
+.ch-gw p{margin:4px 0 8px}
+.ch-gwl{display:flex;gap:8px;flex-wrap:wrap}
+.ch-pay{color:var(--c-o2);font-weight:800;font-size:1.05rem}
+.ch-wguide{display:inline-block;margin:0 2px 8px}
+.ch-wtest{color:#93c5fd!important;font-style:normal;font-size:.78rem}
+.ch-wbal{flex-wrap:wrap}.ch-wbal .ch-wtest{flex-basis:100%}
+.ch-wsub{margin:12px 0 4px;font-weight:700;color:#d9dade;font-size:.9rem}
+.ch-wbody .ch-note{line-height:1.75}
+.ch-wqr{display:block;width:min(240px,100%);height:auto;margin:8px auto;border-radius:12px;background:#fff}
+.ch-wqrd summary{cursor:pointer;color:var(--c-o2);font-size:.86rem;padding:6px 0}
+.ch-wbody a.ch-btn{text-decoration:none;color:var(--c-ink)}
+.ch-tok small.ch-tok-bad{color:var(--c-r);direction:inherit}.ch-tok small.ch-tok-wait{color:#ffd79a;direction:inherit}
+@media (max-width:480px){.ch-gd{gap:3px;padding:10px 6px;margin-inline:8px}.ch-gd-b{font-size:.68rem}.ch-gd-a{font-size:.8rem}.ch-wsec .ch-row .ch-wsel{flex-basis:100%}.ch-count:empty{display:none}}
+.ch-help a:not(.ch-btn){color:var(--c-o2,#ffb347)}

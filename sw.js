@@ -51,7 +51,7 @@ async function warm(force, extra) {
         if (!res.ok || res.type !== 'basic') continue;
         const html = await res.clone().text();
         await pages.put(location.origin + u, res);
-        for (const x of html.matchAll(/(?:src|href)="(\/assets\/[^"#?]+\.(?:js|css))(?:\?[^"]*)?"/g)) subs.add(x[1]);
+        for (const x of html.matchAll(/(?:(?:src|href)=|"u":)"(\/assets\/[^"#?]+\.(?:js|css))(?:\?[^"]*)?"/g)) subs.add(x[1]);
       } catch (e) { }
     }
     for (const u of subs) { try { if (!(await stat.match(location.origin + u))) { const r = await fetch(u); if (r.ok && r.type === 'basic') await stat.put(location.origin + u, r); } } catch (e) { } }

@@ -358,6 +358,25 @@ class Page(HTMLParser):
             self.own_out.add(k)
 
 
+LATE = re.compile(r'"u":"(/assets/(?!vendor/)[A-Za-z0-9_./-]+\.js)')
+
+
+def late_strings(doc):
+    """the English of the scripts a page loads only when they are needed (the chat's wallet, the chat tab of
+    «My space»): they stand in a JSON list ("u":"/assets/chat/wallet.js"), not in a <script src>, so their words were
+    in no dictionary and the wallet stayed in English in every other language (Omid Dabbaghchi Mokri, 2026-12-24)"""
+    out = set()
+    for src in sorted(set(LATE.findall(doc))):
+        fp = os.path.join(ROOT, src.lstrip("/"))
+        if ".." in src or not os.path.isfile(fp) or os.path.getsize(fp) > 250000:      # bigger ones are libraries
+            continue
+        try:
+            out |= js_strings(open(fp, encoding="utf-8").read())
+        except Exception as e:  # noqa: BLE001
+            print("skip js", src, e, file=sys.stderr)
+    return out
+
+
 def walk():
     for dp, dns, fns in os.walk(ROOT):
         rel = os.path.relpath(dp, ROOT)
@@ -542,16 +561,17 @@ def main():
             continue
         p = Page()
         try:
-            p.feed(open(path, encoding="utf-8").read())
+            doc = open(path, encoding="utf-8").read()
+            p.feed(doc)
         except Exception as e:  # noqa: BLE001
             print("skip", path, e, file=sys.stderr)
             continue
-        keys = set(p.out)
+        keys = set(p.out) | late_strings(doc)
         for code in p.inline:
             keys |= js_strings(code)
         # a page's own scripts outside /assets/ (/me/mine.js, /me/trade.js): their strings go in the page's dictionary
         for src in p.scripts:
-            if src.startswith("/") and not src.startswith(("//", "/assets/")) and src.endswith(".js"):
+            if src.startswith("/") and (not src.startswith(("//", "/assets/")) or src == "/assets/chat/chat.js") and src.endswith(".js"):
                 fp = os.path.join(ROOT, src.lstrip("/"))
                 if os.path.isfile(fp):
                     try:

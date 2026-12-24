@@ -41,7 +41,7 @@ def collect(root):
         if not os.path.isfile(f):
             continue
         html = open(f, encoding='utf-8', errors='ignore').read()
-        for m in re.finditer(r'(?:src|href)="(/assets/[^"#?]+\.(?:js|css))(?:\?[^"]*)?"', html):
+        for m in re.finditer(r'(?:(?:src|href)=|"u":)"(/assets/[^"#?]+\.(?:js|css))(?:\?[^"]*)?"', html):
             add(m.group(1))
     for p in DATA:
         add(p)
