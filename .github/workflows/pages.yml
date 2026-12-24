@@ -150,6 +150,10 @@ jobs:
       - name: Leave out the old files that data.entekhab.net serves
         continue-on-error: true
         run: python scripts/data_host.py --hold "$RUNNER_TEMP/held-data"
+      # a page that is live and missing from this build keeps its last good copy; without one nothing is deployed
+      - name: No live page falls off the site
+        timeout-minutes: 6
+        run: python scripts/pages_keep.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: "." }

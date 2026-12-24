@@ -529,7 +529,12 @@ jobs:
 
       - name: Build the quant pages (regime, truth lab, anomalies)
         continue-on-error: true
-        run: python scripts/build_quant.py && python scripts/build_strategy_lab.py && python scripts/build_studio.py && python scripts/build_dca.py && python scripts/build_journal.py && python scripts/build_notes.py && python scripts/build_floor.py && python scripts/build_games.py && python scripts/build_trader.py && python scripts/build_satoshi.py && python scripts/build_derivatives.py && python scripts/build_leaderboard.py
+        run: |
+          # each builder on its own: one that stops does not take the others' pages off the site
+          for b in build_quant build_strategy_lab build_studio build_dca build_journal build_notes \
+                   build_floor build_games build_trader build_satoshi build_derivatives build_leaderboard; do
+            python "scripts/$b.py" || echo "::warning::scripts/$b.py stopped, its pages were not built"
+          done
 
       - name: Build the Roundtable page
         continue-on-error: true
@@ -689,8 +694,16 @@ jobs:
       - name: Leave out the old files that data.entekhab.net serves
         continue-on-error: true
         run: python scripts/data_host.py --hold "$RUNNER_TEMP/held-data"
+      # a page that is live and missing from this build keeps its last good copy; without one nothing is deployed
+      # (the steps after it still run: they commit data and start the next run)
+      - name: No live page falls off the site
+        id: keep
+        continue-on-error: true
+        timeout-minutes: 6
+        run: python scripts/pages_keep.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
+        if: steps.keep.outcome == 'success'
         with: { path: "." }
       - name: Put the held articles back (the steps below read the queue)
         if: always()
