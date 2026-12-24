@@ -1988,3 +1988,5 @@ is untouched.
   read, asked for or kept. "Trade corridors" are the 3D view's own layer (floor at the entry price, depth = result, 5 % = full depth) and can be switched off alone. Only 15m, 1h, 4h, 1d. While the strategy
   is on the look is plain candles and a column is never longer than a candle of the chart (`focus`, `lodCheck`); switching it off brings the old look back.
   **Cut and ruler** (`C`, `M`, arrows, Enter, Esc): the exact numbers of one candle, snapped to O/H/L/C, and the distance between two points as on the 2D chart.
+  **Warp and Weft («تار و پود») in 3D**, `assets/pro/m3w.js` + the engine `assets/pro/tarpod.js` (shared with the 2D chart, owned by its own task), fetched only when picked: the thread runs at its true times, bought
+  rows come towards the reader, sold ones go away, and a candle opens as you zoom (`TarPod.LOD`). Needs the finer candles (`M.fp`), so candles stand in elsewhere. Candles stay the default.

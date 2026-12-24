@@ -28,7 +28,7 @@
   var IV = { '1m': 60, '3m': 180, '5m': 300, '15m': 900, '30m': 1800, '1h': 3600, '2h': 7200, '4h': 14400, '6h': 21600, '8h': 28800, '12h': 43200, '1d': 86400, '3d': 259200, '1w': 604800 };
   var LADDER = [60, 180, 300, 900, 1800, 3600, 7200, 14400, 21600, 43200, 86400, 259200, 604800];
   var CAMS = ['front', 'turned', 'tape', 'profile', 'above', 'whole', 'ride'];
-  var STYLES = ['candles', 'blocks', 'two', 'net', 'imb'];
+  var STYLES = ['candles', 'weave', 'blocks', 'two', 'net', 'imb'];
   var TOGS = ['prof', 'relief', 'call', 'netf'];
   var FOC = ['style', 'prof', 'relief', 'call', 'netf'];   /* what the strategy layer keeps apart: its own look of the chart, and the one before it */
   var RATIO = 4;                       /* an imbalance: one side traded at least 4 times the other at one price */
@@ -110,6 +110,16 @@
     xP = new Promise(function (res) { var s = d.createElement('script'); s.src = '/assets/pro/m3x.js?v=' + P.M3D_V; s.async = true; s.onload = function () { if (P.m3x) P.m3x.init(K); res(); }; s.onerror = function () { xP = null; res(); }; d.head.appendChild(s); });
     return xP;
   }
+  /* the price form Warp and Weft (m3w.js + tarpod.js) comes only when it is picked; until then, and where the finer candles are missing, plain candles stand in */
+  var wP = null;
+  function weaving() { return C.style === 'weave' && V && V.M && V.M.fp && P.m3w && P.m3w.ready(); }
+  function loadW() {
+    if (P.m3w && P.m3w.ready()) return Promise.resolve(true); if (wP) return wP;
+    wP = (P.m3w ? Promise.resolve() : new Promise(function (res, rej) { var s = d.createElement('script'); s.src = '/assets/pro/m3w.js?v=' + P.M3D_V; s.async = true; s.onload = res; s.onerror = function () { rej(new Error('m3w')); }; d.head.appendChild(s); }))
+      .then(function () { return P.m3w ? P.m3w.init(K) : false; }).then(function (ok) { wP = null; return ok; }, function () { wP = null; return false; });
+    return wP;
+  }
+  function needW() { if (C.style !== 'weave' || !V || !V.M || !V.M.fp || (P.m3w && P.m3w.ready())) return; loadW().then(function (ok) { if (ok && V && C.style === 'weave') { K.rebuild(); lodCheck(); } }); }
   function glOk() { try { var c = d.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl'))); } catch (e) { return false; } }
 
   /* ---------------------------------------------------------------- data: candles with the bought volume */
@@ -454,10 +464,12 @@
     cols.forEach(function (c) { colV.push(c.v); for (var j = 0; j < c.ks.length; j++) { rowV.push(c.bs[j] + c.ss[j]); netV.push(Math.abs(c.bs[j] - c.ss[j])); } });
     var vmax = pctile(rowV, 0.98), nmax = pctile(netV, 0.98), cmax = pctile(colV, 0.99);
     V.vmax = vmax;
-    var fpOn = M.fp && C.style !== 'candles', slim = fpOn;
+    var wv = weaving(), fpOn = M.fp && C.style !== 'candles' && C.style !== 'weave', slim = fpOn; V.wlv = null;
+    if (!wv) needW();
     /* candles: full in Candles, a slim body and wick under the footprint styles */
+    if (wv) P.m3w.build();
     var body = boxes(cols.length, lam()), wick = boxes(cols.length, basic());
-    cols.forEach(function (c, ci) {
+    if (!wv) cols.forEach(function (c, ci) {
       var x = X(c.t + cs / 2), up = c.c >= c.o, cc = up ? cUp : cDn, info = { k: 'c', i: ci };
       var bw = slim ? Math.min(cw * 0.22, 0.5) : cw * 0.66, bd = slim ? bw : Math.min(cw * 0.66, 1.6);
       var y0 = Y(Math.min(c.o, c.c)), y1 = Y(Math.max(c.o, c.c));
@@ -863,7 +875,8 @@
       it.push('<span class="m3d-li m3d-lt">' + esc(T('m3l_mk', { n: V.W.order.length, d: ffull(V.W.t0) })) + '</span>');
       it.push('<span class="m3d-li m3d-lt">' + esc(T('m3l_cone')) + '</span>');
     } else {
-      if (M.fp && C.style !== 'candles') it.push(sw(V.pal.sell, T(C.style === 'net' ? 'm3l_soldMore' : 'm3l_sold')), sw(V.pal.buy, T(C.style === 'net' ? 'm3l_boughtMore' : 'm3l_bought')));
+      if (weaving()) P.m3w.legend(it, sw);
+      if (M.fp && C.style !== 'candles' && C.style !== 'weave') it.push(sw(V.pal.sell, T(C.style === 'net' ? 'm3l_soldMore' : 'm3l_sold')), sw(V.pal.buy, T(C.style === 'net' ? 'm3l_boughtMore' : 'm3l_bought')));
       if (M.fp && C.style === 'imb') it.push('<span class="m3d-li m3d-lt">' + esc(T('m3l_ratio', { r: RATIO })) + '</span>');
       it.push('<span class="m3d-li m3d-lt">' + esc(T('m3l_cols', { c: colName(V.colSec) })) + '</span>');
       if (V.liqN) it.push(sw(V.pal.liq, T('m3l_liq')));
@@ -1055,10 +1068,10 @@
   function lodCheck() {
     if (!V || V.mode !== 'one' || !V.M.fp) return;
     var M = V.M, span = M.t1 - M.t0, dist = V.cam.position.distanceTo(V.tgt), ppu = V.cv.clientHeight / (2 * dist * Math.tan(V.cam.fov * Math.PI / 360));
-    var maxCols = MOBILE ? 600 : 1400, best = null;
+    var maxCols = MOBILE ? 600 : 1400, best = null, wv = weaving(), minPx = wv ? 9 : 8, minS = wv ? P.m3w.minSec(M, LADDER) : 0;
     for (var i = 0; i < LADDER.length; i++) {
-      var s = LADDER[i]; if (s < M.baseSec || s % M.baseSec || span / s > maxCols) continue;
-      if (s / span * WX * ppu >= 8) { best = s; break; }
+      var s = LADDER[i]; if (s < M.baseSec || s % M.baseSec || span / s > maxCols || s < minS) continue;
+      if (s / span * WX * ppu >= minPx) { best = s; break; }
     }
     if (!best) best = LADDER.filter(function (s) { return s >= M.baseSec && s % M.baseSec === 0 && span / s >= 12; }).pop() || M.baseSec;
     /* with the strategy on, a candle here is never longer than a candle of the chart: its marks belong to that candle */
@@ -1066,7 +1079,7 @@
     if (best !== V.colSec) {
       var n0 = V.cols ? V.cols.length : 0, ji = Math.floor(V.play.j) - 1, keep = ji < n0 - 1 && V.cols[ji] ? V.cols[ji].t : null;
       V.colSec = best; buildOne(); setPlay(keep != null ? idxOfT(keep) : V.cols.length, true);
-    }
+    } else if (wv && P.m3w.stale()) { var jw = V.play.j; buildOne(); setPlay(jw, true); }
   }
   function idxOfT(t) { var c = V.cols; for (var i = 0; i < c.length; i++) if (c[i].t > t) return Math.max(1, i); return c.length; }
 
@@ -1168,7 +1181,7 @@
     [['reset', 'm3_reset'], ['save', 'm3_save'], ['full', 'm3_full'], ['help', 'm3_help'], ['close', 'm3Close']].forEach(function (q) { var b = $('[data-a="' + q[0] + '"]', u.tr); b.title = T(q[1]); b.setAttribute('aria-label', T(q[1])); });
     u.pb.setAttribute('aria-label', T('m3_play')); u.prange.setAttribute('aria-label', T('m3_time')); u.sp.title = T('m3_speed');
     $('.m3d-help h3', el).textContent = T('m3_help');
-    $('.m3d-hb', el).innerHTML = ['m3_h1', 'm3_h2', 'm3_h3', 'm3_h4', 'm3_h5', 'm3_h6', 'm3_h7', 'm3x_h1', 'm3x_h2', 'm3_h8'].map(function (k) { return '<p>' + esc(T(k)) + '</p>'; }).join('') + '<p class="m3d-keys">' + esc(T('m3_keys')) + '</p>';
+    $('.m3d-hb', el).innerHTML = ['m3_h1', 'm3_h2', 'm3_h3', 'm3_h4', 'm3_h5', 'm3_h6', 'm3_h7', 'm3w_h', 'm3x_h1', 'm3x_h2', 'm3_h8'].map(function (k) { return '<p>' + esc(T(k)) + '</p>'; }).join('') + '<p class="m3d-keys">' + esc(T('m3_keys')) + '</p>';
     /* actions */
     u.cams.addEventListener('click', function (e) { var b = e.target.closest('.m3d-chip'); if (b) camClick(b.getAttribute('data-k')); });
     u.sub.addEventListener('click', function (e) { var b = e.target.closest('.m3d-chip'); if (b) subClick(b.getAttribute('data-k')); });
@@ -1230,7 +1243,8 @@
   function subClick(k) {
     if (V.mode === 'many') { if (k !== C.sort) { C.sort = k; saveCfg(); shapeMany(V.W, V.M ? V.M.pair : null, C.sort); var j = V.play.j; buildMany(); setPlay(j, true); paintUi(); } return; }
     if (STYLES.indexOf(k) >= 0) C.style = k; else C[k] = !C[k];
-    saveCfg(); var j2 = V.play.j; buildOne(); setPlay(j2, true); paintUi();
+    saveCfg(); var j2 = V.play.j; buildOne(); setPlay(j2, true); paintUi(); if (STYLES.indexOf(k) >= 0) V.settle = performance.now() - 261;
+    V.dirty = true;
   }
   function act(a) {
     if (a === 'close') return close();
