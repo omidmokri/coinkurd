@@ -53,6 +53,7 @@
 | پوشه/فایل | محتوا | منبع |
 | --- | --- | --- |
 | `data/ohlc/` | کندل‌های گذشتهٔ کوین‌ها و قراردادهای دائمی، روی ۱h/۴h/۱d/۱w | آرشیو عمومی Binance (`data.binance.vision`) |
+| `data.entekhab.net` | هاست دوم سایت (مخزن `omidmokri/coinkurd-data`): کندل‌های قدیمی ۱h/۴h/۱۵m و JPEGهای قدیمی `data/deepimg`؛ `scripts/data_host.py` موقع انتشار کنارشان می‌گذارد و `P.storeFile` از آنجا می‌خواندشان | همین مخزن، روزی دو بار |
 | `data/markets/` | بازارهای جهانی (شاخص‌ها، کالاها، سهام) و سری‌های دامیننس و ارزش بازار | Yahoo Finance، bitcoin-data.com، Coin Metrics Community، DefiLlama |
 | `data/fx/` | نرخ مرجع روزانهٔ ۱۴۷ ارز | بانک مرکزی اروپا و exchange-api |
 | `data/posts.json`، `data/p/` | پست‌های کانال و کارنامهٔ واقعی هر پست (حرکت قیمت ۱، ۴ و ۲۴ ساعت بعد) | `t.me/s/Coin_Kurd` + Binance |
