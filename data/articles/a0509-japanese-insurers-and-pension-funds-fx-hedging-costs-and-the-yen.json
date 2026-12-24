@@ -430,6 +430,89 @@
      "رێژەی پۆشش؛ بەشێک لە دارایی دراوی کە ریسکی نرخی دراوی ئەو پۆشش دراوە."
     ]
    ]
+  },
+  "en": {
+   "title": "Japanese Insurers and Pension Funds: FX Hedging Costs and Yen Sensitivity to Foreign Bond Flows",
+   "dek": "Understand how the cost of FX hedging shapes the choice of Japanese life insurers and pension funds between foreign bonds and Japanese Government Bonds (JGBs), and why changes in their hedging ratios can move the yen; with a step-by-step calculation using this week's rates.",
+   "sections": [
+    {
+     "h": "Context: Two rate hikes in ten days and the yen near 162",
+     "t": [
+      "On December 18, the Bank of Japan raised the policy rate from 1.25% to 1.50%, the highest level in approximately 31 years, with a 7-2 vote effective December 21. Consumer inflation through November was 2.5%, and 2.6% excluding fresh food. Nine days earlier, the Federal Reserve had raised the federal funds rate range to 4% to 4-1/4%.",
+      "However, the USD/JPY rate was recorded at 161.684 yen on December 22, which is 1.64% higher over one month and 3.41% higher over one year. This means the Japanese rate hike alone did not strengthen the yen, and to understand why, one must look at the capital flows of major Japanese institutions.",
+      "Data from Japan's Ministry of Finance shows that Japanese investors were net sellers of 459 billion yen in long-term foreign bonds in November; life insurers accounted for 133 billion yen (about 29.0%) and depository institutions for 439 billion yen. Simultaneously, the average yield at the 30-year JGB auction reached 3.93%, and nine out of the 10 largest insurers expect the long-term rate to reach 3% or more by the end of March."
+     ]
+    },
+    {
+     "h": "Concept: Hedged yield and the three options for institutional investors",
+     "t": [
+      "A Japanese insurer buying U.S. Treasuries and hedging currency risk with forward contracts or short-term FX swaps pays approximately the difference between short-term dollar and yen interest rates plus the cross-currency basis as the hedging cost. The hedged yield is equal to the foreign bond yield minus this cost.",
+      "Therefore, the investor faces three options: hedged foreign bonds, unhedged foreign bonds (accepting yen risk), and Japanese Government Bonds (JGBs). Each option has a different effect on the currency market: unhedged buying means net dollar buying in the spot market and downward pressure on the yen; hedged buying is roughly neutral; and increasing the hedging ratio on existing assets means selling dollars forward, which exerts upward pressure on the yen.",
+      "The important point is that the policy rate of both countries rose in the same month; thus, the short-term rate differential, and consequently the hedging cost, remained almost unchanged. This explains why the Japanese rate hike did not reverse flows overnight."
+     ]
+    },
+    {
+     "h": "Research Evidence: Interest rate parity deviation and the FX hedging channel",
+     "t": [
+      "Du, Tepper, and Verdelhan (2018) in the Journal of Finance showed that deviations from Covered Interest Parity (CIP) for major currencies are persistent and systematic, and are not explained by credit risk or transaction costs. This deviation is particularly severe for forward contracts that sit on bank balance sheets at the end of the quarter and is significantly correlated with the level of nominal rates. The direct implication: the actual hedging cost for a Japanese investor is higher than the simple rate differential and becomes more expensive at the end of the quarter.",
+      "Liao and Zhang (2025) in the Review of Financial Studies introduced the \"FX hedging channel\": investors increase their FX hedging in proportion to their country's net foreign assets during periods of financial stress, and this behavior, combined with financial intermediation constraints, explains the volatility of spot and forward rates. For Japan, with its large net foreign assets, this means that during stress, increased hedging leads to forward dollar selling and yen strengthening.",
+      "Combining these two findings: the yen's sensitivity to foreign bond flows depends not only on the volume of buying and selling but also on the hedging ratio and its cost; and this cost is itself a function of bank balance sheet constraints."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Monitoring three yield gaps",
+     "t": [
+      "First gap, hedged yield minus JGB yield: If negative, the incentive to repatriate capital or move toward unhedged assets is strengthened.",
+      "Second gap, unhedged yield minus JGB yield: This number is the threshold for annual yen appreciation that eliminates the excess return.",
+      "Third gap, change in policy rate differential: If both central banks change rates by the same amount, the hedging cost remains constant and one should not expect a rapid change in flows.",
+      "Read the weekly and ten-day data from Japan's Ministry of Finance alongside the calendar of insurers' semi-annual plans (April and October) and quarter-ends."
+     ]
+    },
+    {
+     "h": "Example using today's data: Hedging cost and net yield",
+     "t": [
+      "Step 1, short rates: The Fed's range ceiling is 4.25% and the midpoint is 4.125%. With the Bank of Japan rate at 1.50%, the short-term rate differential, i.e., the initial approximation of the annual hedging cost, is 2.625 percentage points.",
+      "Step 2, hedged yield: The U.S. 10-year yield is 5.02%; thus, the yield after hedging becomes approximately 2.395%, which is 1.535 percentage points lower than the 3.93% yield of the 30-year JGB auction. If the cross-currency basis adds 0.30 percentage points (assumed) to the cost, the hedged yield drops to 2.095%.",
+      "Step 3, unhedged: The excess unhedged yield relative to the 30-year JGB is 1.09 percentage points. This means if the yen appreciates by more than about 1.09% over a year, this excess is wiped out; from the level of 161.684, the breakeven point is about 159.92 yen per dollar.",
+      "Step 4, effect of simultaneous rate hikes: Before the two December decisions, the Fed's midpoint was 3.875% and the Bank of Japan rate was 1.25%; the 2.625 percentage point differential is exactly the same as today. Therefore, the calculation shows that the hedging cost has not changed and the JGB's superiority comes from the increase in long-term Japanese yields, not from cheaper hedging."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Comparing U.S. 10-year bonds with 30-year JGBs involves different durations and is only an approximation; the hedging cost also depends on the contract maturity and the cross-currency basis, which jumps at quarter-ends.",
+      "Ministry of Finance flow data does not break down all institutions, and hedging decisions are not visible in it; inferring the yen's direction from a single period of flow data has a high statistical error.",
+      "Potential intervention by currency authorities, changes in rate expectations, and the behavior of pension funds can break the above relationships. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you updated the short-term dollar and yen rate differential after the latest decision by both central banks?",
+    "Have you added the cross-currency basis to the hedging cost?",
+    "Have you compared the hedged yield with the duration-matched JGB yield?",
+    "Have you calculated the breakeven point for yen appreciation for the unhedged option?",
+    "Have you considered the quarter-end calendar and the insurers' semi-annual plans?"
+   ],
+   "mistakes": [
+    "Expecting automatic yen appreciation after every Bank of Japan rate hike.",
+    "Ignoring the cross-currency basis and calculating the hedging cost using only the policy rate differential.",
+    "Equating the effect of hedged and unhedged buying on the spot yen rate.",
+    "Drawing conclusions from one week or one decade of flow data."
+   ],
+   "terms": [
+    [
+     "FX Hedging Cost",
+     "FX hedging cost; approximately the difference between the short-term interest rates of two currencies plus the cross-currency basis in a forward contract or swap."
+    ],
+    [
+     "Covered Interest Parity",
+     "Covered Interest Parity; a condition under which the forward rate must exactly reflect the interest rate differential."
+    ],
+    [
+     "Hedge Ratio",
+     "Hedging ratio; the portion of foreign assets whose exchange rate risk has been hedged."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1595,6 +1678,11 @@
    "by": "gemini",
    "from": "fa",
    "at": "2026-12-23T19:19:18+00:00"
+  },
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-24T00:32:29+00:00"
   }
  }
 }

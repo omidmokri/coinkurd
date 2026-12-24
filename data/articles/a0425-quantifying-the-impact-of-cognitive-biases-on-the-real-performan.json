@@ -470,6 +470,91 @@
      "هەڵبژاردنی زیاد لە پێویست لە بک‌تێستدا؛ هەڵبژاردنی پێکهاتەیەک کە لەسەر داتای ڕابردوو باشترین بووە بەڵام بەشێک لە نایاببوونی بەرهەمی بەختە."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the impact of cognitive biases on the actual performance of strategies",
+   "dek": "An educational guide on quantifying the gap between backtest returns and the actual returns of a strategy; by converting four cognitive biases (overconfidence, disposition effect, overfitting selection, and intraday loss aversion) into a numerical \"Bias Budget\" and testing it on December 2026 data.",
+   "sections": [
+    {
+     "h": "Context: A market characterized by extreme fear and consecutive loss-making sell-offs",
+     "t": [
+      "Bitcoin closed at $48,033.77 on 2026-12-22; despite an 8.41% gain over the week, the one-month change is -21.6% and the one-year change is -45.8%. Simultaneously, the S&P 500 index has risen by 5.22% over the week. Such divergence between markets provides a suitable environment for emotional decisions.",
+      "On-chain data indicates the intensity of this psychological climate: short-term Bitcoin holders realized a total of $14.48 billion in net losses during the three peak days of selling, and the market has been selling at a loss for 45 consecutive days; the third-longest streak in history after the 58-day record.",
+      "The Crypto Fear & Greed Index also fell to 6; only about 7 days out of 3,225 recorded days have been at or below this level. On such days, the main question is not what return the strategy has on paper, but how much of it the trader loses due to their own biases."
+     ]
+    },
+    {
+     "h": "Concept: Bias Budget and execution gap",
+     "t": [
+      "The actual return of a strategy can be written as \"gross backtest return minus execution cost minus behavioral cost.\" The behavioral cost is the Bias Budget: the sum of return units lost due to the decision-maker's deviation from the rules.",
+      "Four biases account for the largest share: Overconfidence, which increases trading turnover; the Disposition Effect, which closes profits early and holds onto losses; selection bias in backtesting, which chooses the best configuration from dozens of tests; and intraday loss aversion, which increases afternoon risk after a morning loss.",
+      "The key point is that these costs are additive but are not visible in backtest reports; for this reason, they must be estimated separately and deducted from the expected return."
+     ]
+    },
+    {
+     "h": "Research evidence: Biases systematically reduce net returns",
+     "t": [
+      "Odean (1999), by examining 97,483 trades in 10,000 brokerage accounts, showed that securities investors buy underperform the securities they sell by an average of 3.3%; meaning that even before commissions, trading reduces value.",
+      "Barber and Odean (2001), using data from over 35,000 households, showed that men trade 45% more than women and that trading reduces the annual net return of men by 2.65 percentage points and women by 1.72 percentage points; this is the quantitative footprint of overconfidence.",
+      "Odean (1998), using data from 10,000 accounts, recorded a strong preference for realizing gains over losses and showed that this behavior is not justified by subsequent portfolio performance. Coval and Shumway (2005) also found in the futures market that traders accept higher-than-average risk in the afternoon after a morning loss, and the prices they set revert faster.",
+      "At the strategy design level, Bailey et al. emphasize that if a researcher tests more than one configuration, overfitting is always present, and the 5% false positive error probability is only valid for a single test."
+     ]
+    },
+    {
+     "h": "Analytical framework: Building the Bias Budget in four steps",
+     "t": [
+      "Step one, selection adjustment: Count the number of configurations you tested before choosing the strategy and calculate the probability of at least one false result. If this probability is high, consider a portion of the backtest return to be the result of luck.",
+      "Step two, trading turnover cost: Compare the net return with the cost reported in overconfidence evidence; the figure of 2.65 percentage points per year is a conservative benchmark for a high-turnover trader.",
+      "Step three, manual intervention cost: Extract the share of trades made outside the rules from your journal and multiply it by the 3.3% buy-sell gap.",
+      "Step four, daily stop rule: To neutralize compensatory behavior after a morning loss, pre-define a daily loss limit and a prohibition on increasing volume in the afternoon."
+     ]
+    },
+    {
+     "h": "Example using today's data: From backtest return to expected return",
+     "t": [
+      "Step 1, false error probability: With a 5% threshold, the probability of each test being correct is 0.95. If 10 configurations are tested, the probability that at least one becomes \"significant\" by chance is 0.4013, or 40.13%.",
+      "Step 2, deducting overconfidence cost: Assume a strategy's backtest on Bitcoin shows a (hypothetical) 18% annual gross return. By deducting 2.65 percentage points, the return reaches 15.35%.",
+      "Step 3, manual intervention: If 30% (hypothetical) of trades are outside the rules and Odean's 3.3% gap is applied to this share, another 0.99 percentage points are deducted, and the expected return will be 14.36%.",
+      "Step 4, translation to dollars: On a $10,000 (hypothetical) account, the backtest promises $1,800 in profit, but the realistic estimate is $1,436; meaning $364 or 20.22% of the paper profit is consumed by biases.",
+      "Step 5, today's context: Bitcoin has changed by -21.6% in one month; in such a decline, the disposition effect drives the trader to hold a losing position and close the recent week's 8.41% recovery early, and the actual Bias Budget could be larger than the estimate above."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Research figures are derived from specific samples (US brokerage accounts, futures market), and transferring them directly to crypto is only an initial approximation; the Bias Budget must be re-estimated with your own personal journal.",
+      "Simply summing the costs may ignore their overlap; for example, part of the trading turnover cost is the same as the manual intervention cost. Therefore, view the result as a range, not a precise number.",
+      "In periods of extreme fear when the index has reached 6, pre-written rules are the most important shield against emotional decisions. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "The total number of configurations tested before strategy selection is recorded.",
+    "Backtest return is reported after deducting trading turnover cost.",
+    "The share of trades outside the rules is extracted from the journal each month.",
+    "Daily loss limit and prohibition on increasing volume after a loss are defined.",
+    "The ratio of realized gains to realized losses is monitored."
+   ],
+   "mistakes": [
+    "Comparing actual return with the best backtest result instead of the average of configurations.",
+    "Attributing performance decline to \"market change\" without reviewing one's own trading turnover.",
+    "Closing profits quickly and holding losses in the hope of returning to the entry point.",
+    "Increasing position size to compensate for that day's loss."
+   ],
+   "terms": [
+    [
+     "Bias Budget",
+     "Bias Budget; the sum of return units lost due to the decision-maker's behavioral deviation from strategy rules."
+    ],
+    [
+     "Disposition Effect",
+     "Disposition Effect; the tendency to sell profitable assets early and hold losing assets for a long time."
+    ],
+    [
+     "Backtest Overfitting",
+     "Backtest overfitting; selecting a configuration that was best on past data but where part of its superiority is the result of luck."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1659,6 +1744,11 @@
    "by": "gemini",
    "from": "fa",
    "at": "2026-12-23T20:38:51+00:00"
+  },
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-24T00:32:38+00:00"
   }
  }
 }

@@ -392,6 +392,84 @@
      "کەمبوونەوەی پوختی ژمارەی پشکەکان دوای لێدەرکردنی پشکە تازە دەرکراوەکان بۆ پاداشت و بژاردەی کڕینی کارمەندان."
     ]
    ]
+  },
+  "en": {
+   "title": "Quantifying the impact of share buybacks on excess return relative to the index",
+   "dek": "Educational guide to quantifying the impact of share buybacks: Learn how to isolate the mechanical impact of net buybacks on earnings per share (EPS) and factor-adjusted abnormal returns, using 2026 S&P 500 buyback record data.",
+   "sections": [
+    {
+     "h": "Context: The buyback record in the year AI investment surpassed it",
+     "t": [
+      "Completed buybacks by S&P 500 companies reached $825.4 billion in the first three quarters of 2026, and U.S. companies announced a record $1.59 trillion in buybacks through November 30, which is 22% higher than the previous year. However, in the third quarter, for the first time since 2021, capital expenditure exceeded the sum of cash dividends and buybacks.",
+      "The three-quarter figure, according to another report, is 15% higher than the 2025 record. Simultaneously, analysts estimate S&P 500 EPS growth in 2027 at 16.4%, and a bank has estimated the share of net buybacks in this growth at 0.5 percentage points. The Shiller CAPE ratio was also around 38.3 on December 11; meaning a large portion of these buybacks are executed at high valuations."
+     ]
+    },
+    {
+     "h": "Concept: Where does buyback excess return come from and how is it measured",
+     "t": [
+      "Open Market Repurchase has two mechanical effects: a reduction in share count that mechanically increases EPS, and management signaling regarding the stock's value. Excess Return must be isolated from both; the main question is whether, after the announcement, the stock has returned more than its risk justifies.",
+      "The simplest metric is stock return minus index return. A more precise metric is Abnormal Return: stock return minus the expected return from a factor model. The Fama and French (2015) five-factor model adds profitability and investment factors to market, size, and value, and performs better than the three-factor model; this is important because the repurchasing company is usually a low-investment, high-profitability firm, and part of its apparent excess return is explained by these very factors."
+     ]
+    },
+    {
+     "h": "Research evidence: Insufficient market reaction and the persistence of the anomaly",
+     "t": [
+      "Ikenberry, Lakonishok, and Vermaelen (1995) showed for announcements in the 1980–1990 period that the average four-year buy-and-hold abnormal return after the announcement is 12.1%, reaching 45.3% for value stocks; their conclusion was that, at least in value stocks, the market errs in its initial reaction.",
+      "Peyer and Vermaelen (2009) rejected the hypothesis that this anomaly disappears and attributed it to a response to the market's overreaction to bad news, including analyst downgrades and overly pessimistic long-term earnings forecasts. Conversely, Kahle (2002) showed that companies announce buybacks when managers have many options, and part of the buyback is used to fund employee option exercises; the market also reacts less positively to such announcements."
+     ]
+    },
+    {
+     "h": "Analytical framework: From gross buybacks to abnormal returns",
+     "t": [
+      "Calculate net buybacks: The actual reduction in share count after deducting shares issued for employee compensation and options, not the announced amount. The sustainability index is also important; for example, a common screen selects companies that have reduced their share count by at least 1% in at least 9 of the last 10 years.",
+      "Adjust returns relative to the index using beta and factors, and take a horizon of at least several years, as classic evidence is based on four-year buy-and-hold returns. Then, assess valuation: the stronger effect has been observed in value stocks, not expensive ones.",
+      "Also consider the calendar: By December 1, 93% of the S&P 500 weight was outside the earnings report quiet period; meaning companies were more regulatorily free to execute buybacks, and the flow of buyback demand is more prominent in these intervals."
+     ]
+    },
+    {
+     "h": "Example using today's data: S&P 500, Apple, and a hypothetical company",
+     "t": [
+      "Annualized buyback rate: If we extrapolate the $825.4 billion of the three quarters to four quarters, 825.4 ÷ 3 × 4 becomes approximately $1100.53 billion; this is a simple extrapolation, not a forecast. The share of net buybacks in 2027 earnings growth is also 0.5 ÷ 16.4 × 100, meaning about 3.05% of the total expected growth.",
+      "Mechanical effect: A hypothetical company buys back 3% of its shares and total earnings remain constant. EPS increases by a factor of 1 ÷ (1 − 0.03), meaning about 3.09% growth without any operational improvement.",
+      "Simple excess return: Apple's one-year return was 25.65% and the S&P 500 was 8.48%; the difference is 17.17 percentage points. If the stock's hypothetical beta is 1.2, the expected return is 1.2 × 8.48 = 10.176% and the approximate abnormal return is 15.474% (the risk-free rate has been omitted for simplicity).",
+      "Comparison with evidence: The four-year abnormal return of 12.1% in the classic study is linearly about 3.025% per year, and for value stocks, 45.3 ÷ 4 is about 11.325%. Thus, even a high one-year abnormal return cannot be directly attributed to buybacks; a large part of it may come from the company's profitability and growth narrative."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Buybacks at high valuations may spend shareholder capital at an expensive price; when the CAPE is more than double the historical average of 17.8, the value signal becomes weaker. Also, shifting the budget toward capital expenditure can slow down the pace of buybacks.",
+      "Selection bias and factor overlap are the biggest measurement errors: repurchasing companies are usually profitable and low-investment, and without factor adjustment, excess return is overestimated. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Have you calculated net buybacks (after deducting compensation and employee option shares) separately from the announced amount?",
+    "Have you separated the mechanical effect of share reduction on EPS from operational growth?",
+    "Have you adjusted the excess return with beta and profitability and investment factors?",
+    "Have you taken a multi-year measurement horizon, rather than just the reaction on the day of the announcement?",
+    "Have you considered the stock and market valuation when interpreting the buyback signal?"
+   ],
+   "mistakes": [
+    "Equating the announced buyback amount with the actual reduction in share count.",
+    "Attributing the entire return above the index to buybacks, without a factor model.",
+    "Generalizing value stock results to high-valuation growth stocks.",
+    "Ignoring the competition of the buyback budget with capital expenditure."
+   ],
+   "terms": [
+    [
+     "Open Market Repurchase",
+     "Gradual share buybacks from the secondary market based on board authorization, without a commitment to fully execute the announced amount."
+    ],
+    [
+     "Abnormal Return",
+     "Stock return minus the expected return from a risk model, such as the market model or factor models."
+    ],
+    [
+     "Net Buyback",
+     "Net reduction in share count after deducting newly issued shares for employee compensation and stock options."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1579,6 +1657,11 @@
    "by": "gemini",
    "from": "fa",
    "at": "2026-12-23T21:07:17+00:00"
+  },
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-24T00:33:04+00:00"
   }
  }
 }

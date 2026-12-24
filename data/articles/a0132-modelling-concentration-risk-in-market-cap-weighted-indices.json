@@ -486,6 +486,89 @@
      "مەترسییەک کە لە شۆکە تایبەتەکانی چەند یەکەیەکی زۆر گەورەوە بۆ کۆی کۆمەڵەکە دەگوازرێتەوە."
     ]
    ]
+  },
+  "en": {
+   "title": "Modeling concentration risk in market-cap-weighted indices",
+   "dek": "A tutorial on quantifying concentration risk in market-capitalization-weighted indices using the Herfindahl index, the \"effective number of stocks,\" and a top-ten-stock stress test, applied to actual S&P 500 weights and this week's data.",
+   "sections": [
+    {
+     "h": "Context: Ten companies, 41 percent of S&P 500 value",
+     "t": [
+      "The ten largest companies now account for 41 percent of the total market capitalization of the S&P 500; a record that is 14 percentage points higher than the peak of the dot-com bubble. Simply put, for every dollar invested in this index, about 41 cents goes to ten companies and about 35 cents goes to the \"Magnificent Seven.\"",
+      "Flows have reinforced this trend: in 2026, for every $1 of inflow into small-cap funds, $41 went into large-cap funds. The S&P 500 closed the week ending December 19 with a 3.33 percent gain at 7,301.33, and site data recorded the 2026-12-21 close at 7349.16, with a one-week gain of 5.22 percent.",
+      "Nasdaq also implemented the annual rebalancing of the Nasdaq 100 prior to the December 21, 2026, reopening, and the entry of Anthropic was conducted based on the \"fast entry\" rule; an example of how a large name can quickly gain significant weight in an index. The Nasdaq 100 also grew by 7.5 percent in one week based on site data and closed at 27897.92."
+     ]
+    },
+    {
+     "h": "Concept: Herfindahl, effective number of stocks, and granular risk",
+     "t": [
+      "In a market-cap-weighted index, the weight of each stock is equal to its market capitalization divided by the total value; therefore, a stock that rises automatically gains more weight. The Herfindahl-Hirschman Index (HHI) is the sum of the squares of the weights, and its inverse gives the \"Effective Number of Stocks\": an index with 500 members may behave in terms of risk like a portfolio with a few dozen equally weighted stocks.",
+      "Gabaix showed that when the distribution of firm sizes is fat-tailed, the argument that \"idiosyncratic shocks cancel out in the aggregate\" fails; the idiosyncratic movements of the 100 largest US firms explain about one-third of the volatility in GDP growth. This same \"granular\" logic applies to stock indices: the idiosyncratic risk of a few firms becomes the systematic risk of the index.",
+      "In the words of Omid Dabbaghchi Mokri, “Don't measure decentralization by the number of nodes; measure whether the network still stands if a few key people walk away.” in a stock index, the right question is not the number of members; it is what happens to the index when a few key members decline."
+     ]
+    },
+    {
+     "h": "Research evidence: Return skewness and the concentration of wealth creation",
+     "t": [
+      "Bessembinder showed that most common stocks in the CRSP database since 1926 have had buy-and-hold returns lower than one-month Treasury bills, and only the top 4 percent of firms explain all the net wealth created in the US stock market. This positive skewness is the structural explanation for concentration in weighted indices.",
+      "DeMiguel et al. found that out of 14 allocation models across seven datasets, none consistently outperformed the 1/N equal-weight rule; meaning the equal-weight portfolio is a serious and simple benchmark for comparison with a concentrated index, although turnover and its costs must also be considered.",
+      "Earnings expectations also complicate the picture: the 2027 earnings growth forecast for the \"Magnificent Seven\" is 14.0 percent and for the other 493 companies is 17.3 percent. If this forecast is realized, concentration will not necessarily continue; the risk model must cover both scenarios."
+     ]
+    },
+    {
+     "h": "Analytical framework: Three layers of concentration risk measurement",
+     "t": [
+      "First layer, weight concentration: Calculate HHI and the effective number of stocks from the official index weights and track the trend monthly. If only the weights of the largest members are available, assume the remaining weight is distributed uniformly and consider the result the lower bound of concentration.",
+      "Second layer, contribution to return: Each member's contribution to the period's return is equal to its weight multiplied by its return; compare these contributions with the index return to see how much the index's movement depended on a few names.",
+      "Third layer, stress test: Simulate the simultaneous decline of the top ten stocks with several hypothetical intensities and measure the direct effect on the index. Based on Gabaix's findings, these shocks are not independent of each other, and their correlation increases during a downturn."
+     ]
+    },
+    {
+     "h": "Example using today's data: S&P 500 effective number of stocks",
+     "t": [
+      "Step 1: Nvidia's weight is 7.17 percent, Alphabet's 6.39 percent, and Apple's 5.86 percent; the sum of these three is 19.42 percent. With the 41 percent share of the top ten companies, the other seven members have 21.58 percent, which, assuming uniform distribution, is 3.083 percent each. (Weights are as of December 31, 2025.)",
+      "Step 2, contribution to HHI (with weights in percent): The first three members contribute 126.58 units, the next seven members 66.53 units. The remaining 59 percent, if distributed uniformly among 490 hypothetical stocks, adds only 7.10 units.",
+      "Step 3: The total HHI is 200.21 units and the effective number of stocks is 49.9; meaning an index with about 500 members behaves in terms of diversification like a portfolio with approximately 49.9 equally weighted stocks.",
+      "Step 4, stress test: If the top ten stocks decline by 20 percent (hypothetical) and the rest remain constant, the direct effect on the index is an 8.2 percent decline.",
+      "Step 5, contribution to return: Nvidia grew by 14.42 percent last week; with a weight of 7.17 percent, its contribution to the index return is about 1.03 percentage points, meaning approximately 19.81 percent of the S&P 500's 5.22 percent weekly gain. Since the actual weight today is lower after Nvidia's -18.78 percent one-year change, this figure is an approximation."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "Stale data risk: Weights change with price; calculate HHI with daily weights. The total value of the S&P 500 at the end of 2025 was over $61.1 trillion, and a few percentage points of movement in the large names changes the entire picture.",
+      "Interpretation risk: High concentration is not necessarily a bubble or a forecast of a decline; Bessembinder showed that wealth creation is inherently concentrated. The error is to assume an index portfolio is \"diversified\" when its effective number of stocks is ten times lower than the number of members.",
+      "Alternative risk: An equal-weight portfolio has higher turnover and costs and lags during periods when large companies are leading; weigh both risks together. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Obtain the official and updated index weights.",
+    "Record the HHI and the effective number of stocks monthly.",
+    "Calculate the contribution of each large name to the period's return separately.",
+    "Execute a stress test for the decline of the top ten stocks with several hypothetical intensities.",
+    "Compare the concentrated index with an equal-weight benchmark."
+   ],
+   "mistakes": [
+    "Equating the number of index members with the actual level of diversification.",
+    "Using old weights to measure today's risk.",
+    "Interpreting high concentration as a definitive forecast of a market decline.",
+    "Assuming the independence of large-firm shocks in a stress test."
+   ],
+   "terms": [
+    [
+     "Herfindahl-Hirschman Index",
+     "The sum of the squares of the members' weights; the larger it is, the more concentrated the portfolio."
+    ],
+    [
+     "Effective Number of Stocks",
+     "The inverse of HHI; the number of equally weighted stocks that create the same concentration."
+    ],
+    [
+     "Granular Risk",
+     "The risk that is transmitted from the idiosyncratic shocks of a few very large units to the entire aggregate."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2216,6 +2299,11 @@
    "by": "gemini",
    "from": "fa",
    "at": "2026-12-23T21:03:54+00:00"
+  },
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-24T00:32:58+00:00"
   }
  }
 }

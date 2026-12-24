@@ -349,6 +349,178 @@
      "بخشی از موجودی انبارهای LME که رسید فعال دارد و برای تحویل در دسترس است."
     ]
    ]
+  },
+  "en": {
+   "title": "LME Stocks and Shortage Events: Copper Cash-to-3M and Tom-Next Spreads",
+   "dek": "Learn how copper Cash-to-3M and Tom-Next spreads on the LME signal inventory status, and how to quantify the implied convenience yield and the cost of rolling positions using this week's data.",
+   "sections": [
+    {
+     "h": "Context: Thin Copper Contango on the LME with 332k Tonnes of Inventory",
+     "t": [
+      "The LME cash settlement price for copper on December 18 was $11,866 per tonne, and the three-month contract traded at approximately $11,965 that same morning. In the week ending December 11, the three-month contract averaged about $54.7 above cash; meaning the near-curve structure was in mild contango, and LME inventory fell by 11,000 tonnes to 332.9 thousand tonnes.",
+      "Simultaneously, the picture in Shanghai was the opposite: the spread between the December and January contracts on the Shanghai Futures Exchange reached over 6,000 yuan per tonne in backwardation, and the Yangshan premium, a proxy for Chinese import demand, remained high at $420 per tonne. This divergence between the two markets makes reading LME spreads correctly a key skill."
+     ]
+    },
+    {
+     "h": "Concept: Cash-to-3M, Tom-Next, and the Theory of Storage",
+     "t": [
+      "On the LME, contracts are defined for daily prompt dates, and the Cash-to-3M spread is the price difference between cash delivery (two business days forward) and delivery three months later. The Tom-Next spread is the shortest link in this chain: rolling a position from tomorrow to the next business day. A short position holder who does not wish to deliver the metal must roll the position daily using Tom-Next, and in backwardation, this incurs a daily cost.",
+      "According to the theory of storage, the basis (the difference between futures and cash) is explained by interest rates, storage costs, and the convenience yield. When inventory is abundant, contango approaches the full cost of carry; when inventory is low, the convenience yield spikes and the cash price sits above the futures price.",
+      "On the LME, the total inventory figure is not the same as the \"On-warrant\" inventory; Cancelled Warrants are metal that is in the queue for exit and is not available for delivery. To measure the risk of shortage, one must look at On-warrant, not total inventory."
+     ]
+    },
+    {
+     "h": "Research Evidence: Convenience Yield is a Non-linear Function of Inventory",
+     "t": [
+      "Gorton, Hayashi, and Rouwenhorst (2013), using data from 31 commodity futures contracts and physical inventory between 1971 and 2010, showed that the convenience yield is a decreasing and non-linear function of inventory, and that the futures basis reflects the state of warehouses. Practical takeaway: when inventory approaches zero, every additional tonne withdrawn moves the spread much more than under normal conditions.",
+      "Fama and French (1987), in a study of 21 commodities, found that the basis reacts to interest rates and the seasonality of the convenience yield, finding predictive power for 10 commodities and variable risk premiums for five. This means the spread contains fundamental information but is not always a price predictor.",
+      "The October 2021 event is a perfect example of non-linearity: On-warrant copper inventory fell by 87.6% to 14,150 tonnes, the lowest level since 1974, and the Cash-to-3M spread jumped to a backwardation of $1,053.50 on October 18. The LME limited the Tom-Next rate to 0.5% of the previous day's cash price one day later and required holders of 90% or more of On-warrant inventory to lend the metal at a rate of 0.25%."
+     ]
+    },
+    {
+     "h": "Analytical Framework: Three Layers of Reading the Near-Curve Structure",
+     "t": [
+      "Layer one, full cost of carry pricing: Calculate the three-month financing cost using the USD interest rate and compare it with the actual contango. The lower the contango is below this ceiling, the higher the implied convenience yield.",
+      "Layer two, inventory quality: Instead of the total number, look at the share of On-warrant and the concentration of warrant ownership; in 2021, it was this concentration that triggered the lending rule.",
+      "Layer three, parallel markets: The COMEX and LME spread, the Yangshan premium, and the Shanghai structure show which way the metal is being pulled; the weekly average of the COMEX and LME spread last week was $74.61 per tonne, and it fell as low as negative $50.95 for one day.",
+      "Calculate the cash-to-three-month spread only using simultaneous prices; combining a settlement price with a price from another hour of the day creates a synthetic figure."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Implied Convenience Yield and Tom-Next Cost",
+     "t": [
+      "Step 1, unit standardization: LME data reports a cash price of $11,866 per tonne, equivalent to $5.3823 per pound; thus, each tonne is equal to 2204.63 pounds. The copper futures price in the site data ($5.3885 per pound on December 22) equals $11,879.65 per tonne.",
+      "Step 2, actual contango: $54.7 relative to $11,866 is 0.46% for three months; multiplied by four, approximately 1.84% per annum.",
+      "Step 3, full cost of financing: With the upper bound of the federal funds rate (4.25%), holding one tonne worth $11,866 for a quarter costs $126.08 in interest. The actual contango is only 43.39% of this figure, even before adding warehouse rent.",
+      "Step 4, implied convenience yield: 4.25 minus 1.84 means at least 2.41% per annum. So, despite the contango, the market places a positive reward on holding physical metal.",
+      "Step 5, comparison with 2021: A $1,053.50 backwardation against a three-month price of $10,727.50 means a 9.82% cash premium in one quarter. Today's Tom-Next ceiling, if measured by the same 0.5% rule, is $59.33 per tonne per day; for a hypothetical 100-tonne short position, $5,933 per day to roll."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "The main risk for a copper futures or CFD trader is the sudden conversion of contango to backwardation: in 2021, the spread went from a $6 to $10 backwardation to over a thousand dollars in less than three weeks. The cost of rolling a short position on such days can be larger than the directional price move.",
+      "Exchange emergency rules (backwardation caps, lending requirements, trading halts) are part of the risk; a cost model that ignores them is incomplete. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Calculate the spread only with simultaneous prices (e.g., both official LME prices).",
+    "Evaluate contango against the full cost of financing to clarify the implied convenience yield.",
+    "Track On-warrant inventory and Cancelled Warrants separately from total inventory.",
+    "Look at the Shanghai structure, the Yangshan premium, and the COMEX and LME spread together.",
+    "Read LME notices regarding backwardation caps and lending rules before holding a short position."
+   ],
+   "mistakes": [
+    "Reading mild contango as an \"oversupplied market\" without comparing it to the full cost of carry.",
+    "Relying on total LME inventory instead of deliverable On-warrant inventory.",
+    "Ignoring the daily Tom-Next cost on a short position during a shortage.",
+    "Generalizing the structure of one exchange (e.g., Shanghai) to the LME without checking the physical flow between them."
+   ],
+   "terms": [
+    [
+     "Cash-to-3M Spread",
+     "The price difference between cash delivery and three-month delivery on the LME; a positive three-month price means contango, and a negative one means backwardation."
+    ],
+    [
+     "Tom-Next",
+     "The spread for rolling a position from tomorrow's prompt date to the next business day; the primary tool for rolling positions daily on the LME."
+    ],
+    [
+     "Convenience Yield",
+     "The implied yield of holding physical commodity, which rises non-linearly as inventory decreases."
+    ],
+    [
+     "On-warrant Stock",
+     "The portion of LME warehouse inventory that has an active warrant and is available for delivery."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "کۆگاکانی LME و ڕووداوەکانی کەمی: جیاوازی نرخی Cash-to-3M و Tom-Next لە مسدا",
+   "dek": "فێرببن کە چۆن جیاوازی نرخی نقد بۆ سێ مانگ و تام-نێکستی مس لە LME هەواڵ لە دۆخی کۆگاکان دەدەن و چۆن بە داتاکانی ئەم هەفتەیە، قازانجی بەدەستهێنانی فیزیکی و تێچووی گواستنەوەی پۆزیسیۆنەکان بە ژمارە دەستنیشان بکەن.",
+   "sections": [
+    {
+     "h": "بنەمای بابەت: کانتانگۆی لاوازی مس لە LME بە کۆگای ٣٣٢ هەزار تەن",
+     "t": [
+      "نرخی یەکلاکردنەوەی نەقدی (Cash) مس لە بۆرسەی کانزاکانی لەندەن (LME) لە ١٨ی کانوونی یەکەم ١١,٨٦٦ دۆلار بوو بۆ هەر تەنێک و گرێبەستی سێ مانگە لە هەمان بەیانیدا بە نزیکەی ١١,٩٦٥ دۆلار مامەڵەی پێوە دەکرا. لە هەفتەی کۆتایی ١١ی کانوونی یەکەمدا، تێکڕای گرێبەستی سێ مانگە نزیکەی ٥٤.٧ دۆلار بەرزتر بوو لە نرخی نەقد؛ واتە پێکهاتەی نزیکی چەماوەکە لە کانتانگۆی (Contango) نەرمدا بوو و کۆگاکانی LME بە کەمبوونەوەی ١١ هەزار تەن گەیشتە ٣٣٢.٩ هەزار تەن.",
+      "هاوکات لە شەنگهای وێنەکە پێچەوانە بوو: جیاوازی نرخی نێوان گرێبەستی کانوونی یەکەم و کانوونی دووەم لە بۆرسەی داهاتووی شەنگهای گەیشتە زیاتر لە ٦,٠٠٠ یوان بۆ هەر تەنێک لە دۆخی بەک‌وارداسیۆن (Backwardation) و پرێمیۆمی یانگشان، کە پێوەرێکی داواکاری هاوردەکردنی چینە، لە ٤٢٠ دۆلار بۆ هەر تەنێک بە بەرزی مایەوە. هەر ئەم جیاوازییەی نێوان دوو بازاڕەکە، خوێندنەوەی دروستی جیاوازی نرخەکانی LME دەکاتە شارەزاییەکی سەرەکی."
+     ]
+    },
+    {
+     "h": "چەمک: Cash-to-3M، تام-نێکست و تیۆری کۆگاکردن",
+     "t": [
+      "لە LME گرێبەستەکان بۆ «بەرواری گەیشتنی ڕۆژانە» پێناسە دەکرێن و جیاوازی نرخی Cash-to-3M بریتییە لە جیاوازی نرخی ڕادەستکردنی نەقد (دوو ڕۆژی کاری دواتر) لەگەڵ ڕادەستکردن لە سێ مانگی داهاتوودا. جیاوازی نرخی تام-نێکست (Tom-Next) کورتترین ئەڵقەی ئەم زنجیرەیەیە: گواستنەوەی پۆزیسیۆن لە «سبەی» بۆ «ڕۆژی کاری دواتر». خاوەنی پۆزیسیۆنی فرۆشتن کە نایەوێت کانزاکە ڕادەست بکات، دەبێت هەموو ڕۆژێک پۆزیسیۆنەکە بە تام-نێکست بگوازێتەوە و لە دۆخی بەک‌وارداسیۆندا ئەم کارە تێچووی ڕۆژانەی بۆ دەبێت.",
+      "بەپێی تیۆری کۆگاکردن، مەودای داهاتوو و نەقد (Basis) بە ڕێژەی سوود، تێچووی کۆگاکردن و قازانجی بەدەستهێنانی فیزیکی (Convenience Yield) ڕووندەکرێتەوە. کاتێک کۆگا پڕە، کانتانگو نزیک دەبێتەوە لە تێچووی تەواوی هەڵگرتن (Full Carry)؛ کاتێک کۆگا کەمە، قازانجی بەدەستهێنانی فیزیکی بەرز دەبێتەوە و نرخی نەقد لە نرخی داهاتوو بەرزتر دەبێت.",
+      "لە LME ژمارەی کۆی کۆگاکان لەگەڵ «کۆگای سەر وەرسەری کۆگا» (On-warrant) یەک نییە؛ وەرسەرە هەڵوەشاوەکان (Cancelled Warrants) ئەو کانزایەن کە لە ڕیزی دەرچووندان و بۆ ڕادەستکردن بەردەست نین. بۆ پێوانی مەترسی کەمی، دەبێت On-warrant ببینرێت، نەک کۆی کۆگاکان."
+     ]
+    },
+    {
+     "h": "بەڵگەی توێژینەوە: قازانجی بەدەستهێنانی فیزیکی کارپێکەرێکی ناڕێکی کۆگاکانە",
+     "t": [
+      "گۆرتۆن، هایاشی و ڕۆڤنۆهۆرس (٢٠١٣) بە داتای ٣١ گرێبەستی داهاتووی کاڵاکان و کۆگای فیزیکی لە ماوەی ١٩٧١ تا ٢٠١٠ نیشانیاندا کە قازانجی بەدەستهێنانی فیزیکی کارپێکەرێکی دابەزیو و ناڕێکی کۆگاکانە و بنەمای داهاتوو، دۆخی کۆگاکان نیشان دەدات. پەیامی کردەیی: کاتێک کۆگا نزیک دەبێتەوە لە سفر، هەر تەنێک کەمکردنەوە، جیاوازی نرخەکە زۆر زیاتر لە دۆخی ئاسایی دەگۆڕێت.",
+      "فاما و فرێنچ (١٩٨٧) لە توێژینەوەی ٢١ کاڵادا بۆیان دەرکەوت کە بنەماکە کاردانەوەی دەبێت بۆ ڕێژەی سوود و وەرزیبوونی قازانجی بەدەستهێنانی فیزیکی و بۆ ١٠ کاڵا توانای پێشبینیکردن و بۆ پێنج کاڵا قازانجی مەترسی گۆڕاویان دۆزییەوە. ئەمە واتە جیاوازی نرخەکە، زانیاری بنەڕەتی هەیە بەڵام هەمیشە پێشبینیکەری نرخ نییە.",
+      "ڕووداوی تشرینی یەکەمی ٢٠٢١ نموونەیەکی تەواوی ناڕێکییە: کۆگای On-warrantـی مس بە دابەزینی ٨٧.٦ لەسەدی گەیشتە ١٤,١٥٠ تەن، کە نزمترین ئاست بوو لە ١٩٧٤، و جیاوازی نرخی Cash-to-3M لە ١٨ی تشرینی یەکەمدا بۆ بەک‌وارداسیۆنی ١,٠٥٣.٥٠ دۆلار بەرزبووەوە. LME ڕۆژێک دواتر سەقفی تام-نێکستی بۆ ٠.٥ لەسەدی نرخی نەقدی ڕۆژی پێشوو سنووردار کرد و خاوەنانی ٩٠ لەسەد یان زیاتری کۆگای On-warrantـی ناچار کرد کانزاکە بە ڕێژەی ٠.٢٥ لەسەد بە قەرز بدەن."
+     ]
+    },
+    {
+     "h": "چوارچێوەی شیکاری: سێ چینی خوێندنەوەی پێکهاتەی نزیکی چەماوەکە",
+     "t": [
+      "چینی یەکەم، نرخاندنی تەواوی هەڵگرتن: تێچووی دابینکردنی دارایی سێ مانگە بە ڕێژەی سوودی دۆلاری هەژمار بکەن و بە کانتانگۆی ڕاستەقینە بیپێون. هەرچەند کانتانگو لەم سەقفە کەمتر بێت، قازانجی بەدەستهێنانی فیزیکی زیاترە.",
+      "چینی دووەم، کوالێتی کۆگا: لە جیاتی ژمارەی کۆ، پشکی On-warrant و چڕی خاوەندارێتی وەرسەرەکان ببینن؛ لە ٢٠٢١ هەر ئەم چڕییە بوو کە یاسای قەرزدانی چالاک کرد.",
+      "چینی سێیەم، بازاڕە هاوتەریبەکان: جیاوازی نرخی COMEX و LME، پرێمیۆمی یانگشان و پێکهاتەی شەنگهای نیشان دەدەن کانزاکە بەرەو کوێ دەڕوات؛ تێکڕای هەفتانەی جیاوازی نرخی COMEX و LME هەفتەی ڕابردوو ٧٤.٦١ دۆلار بۆ هەر تەنێک بوو و ڕۆژێک تا نێگەتیڤ ٥٠.٩٥ دۆلاریش دابەزی.",
+      "جیاوازی نرخی نەقد و سێ مانگە تەنها بە نرخە هاوکاتەکان هەژمار بکەن؛ تێکەڵکردنی نرخی یەکلاکردنەوە لەگەڵ نرخی کاتژمێرێکی تری ڕۆژ، ژمارەیەکی ساختە دروست دەکات."
+     ]
+    },
+    {
+     "h": "نموونە لەسەر داتای ئەمڕۆ: قازانجی بەدەستهێنانی فیزیکی و تێچووی تام-نێکست",
+     "t": [
+      "هەنگاوی ١، یەکخستنی یەکە: داتاکانی LME نرخی نەقدی ١١,٨٦٦ دۆلار بۆ هەر تەنێک بە یەکسان بە ٥.٣٨٢٣ دۆلار بۆ هەر پاوەندێک ڕادەگەیەنن؛ کەواتە هەر تەنێک بەرامبەرە بە ٢٢٠٤.٦٣ پاوەند. نرخی داهاتووی مس لە داتای ماڵپەڕەکەدا (٥.٣٨٨٥ دۆلار بۆ هەر پاوەندێک لە ٢٢ی کانوونی یەکەم) بەرامبەر دەبێت بە ١١٨٧٩.٦٥ دۆلار بۆ هەر تەنێک.",
+      "هەنگاوی ٢، کانتانگۆی ڕاستەقینە: ٥٤.٧ دۆلار بەرامبەر ١١,٨٦٦ دۆلار دەکاتە ٠.٤٦ لەسەد بۆ سێ مانگ؛ بە لێکدانی لە چوار، بە نزیکەیی ١.٨٤ لەسەد ساڵانە.",
+      "هەنگاوی ٣، تێچووی تەواوی دابینکردنی دارایی: بە سەقفی مەودای ڕێژەی فیدراڵی (٤.٢٥ لەسەد)، هەڵگرتنی یەک تەن بە بەهای ١١,٨٦٦ دۆلار بۆ وەرزێک ١٢٦.٠٨ دۆلار تێچووی سوودی هەیە. کانتانگۆی ڕاستەقینە تەنها ٤٣.٣٩ لەسەدی ئەم ژمارەیەیە، تەنانەت پێش زیادکردنی کرێی کۆگا.",
+      "هەنگاوی ٤، قازانجی بەدەستهێنانی فیزیکی: ٤.٢٥ کەمکردنەوەی ١.٨٤ واتە بەلایەنی کەمەوە ٢.٤١ لەسەد ساڵانە. کەواتە سەرەڕای کانتانگو، بازاڕ بۆ خاوەندارێتی کانزای فیزیکی پاداشتێکی ئەرێنی داناوە.",
+      "هەنگاوی ٥، بەراورد لەگەڵ ٢٠٢١: بەک‌وارداسیۆنی ١,٠٥٣.٥٠ دۆلاری بەرامبەر نرخی سێ مانگەی ١٠,٧٢٧.٥٠ دۆلاری واتە ٩.٨٢ لەسەد قازانجی نەقد لە وەرزێکدا. سەقفی ئەمڕۆی تام-نێکست ئەگەر بە هەمان یاسای ٠.٥ لەسەد بپێورێت، ٥٩.٣٣ دۆلارە بۆ هەر تەنێک لە ڕۆژێکدا؛ بۆ پۆزیسیۆنی فرۆشتنی خەیاڵی ١٠٠ تەن، ٥,٩٣٣ دۆلار بۆ هەر ڕۆژێک گواستنەوە."
+     ]
+    },
+    {
+     "h": "جێبەجێکردنی مەترسی و ئەو هەڵانەی کە دەبێت لێیان دوور بکەویتەوە",
+     "t": [
+      "مەترسی سەرەکی بۆ مامەڵەکاری گرێبەستی داهاتوو یان CFDـی مس، گۆڕانی لەناکاوی کانتانگو بۆ بەک‌وارداسیۆنە: لە ٢٠٢١ جیاوازی نرخەکە لە کەمتر لە سێ هەفتەدا لە بەک‌وارداسیۆنی ٦ بۆ ١٠ دۆلارەوە گەیشتە زیاتر لە هەزار دۆلار. تێچووی گواستنەوەی پۆزیسیۆنی فرۆشتن لەو ڕۆژانەدا دەکرێت لە جووڵەی ئاراستەی نرخی گەورەتر بێت.",
+      "یاساکانی فریاگوزاری بۆرسە (سەقفی بەک‌وارداسیۆن، ناچاری قەرزدان، ڕاگرتنی مامەڵەکان) بەشێکن لە مەترسییەکە؛ مۆدێلی تێچوویەک کە ئەوانە پشتگوێ بخات ناتەواوە. ئەم بابەتە پەروەردەییە، ئامۆژگاری دارایی نییە."
+     ]
+    }
+   ],
+   "checklist": [
+    "جیاوازی نرخەکە تەنها بە نرخە هاوکاتەکان (بۆ نموونە هەردوو نرخی فەرمی LME) هەژمار بکەن.",
+    "کانتانگو بە تێچووی تەواوی دابینکردنی دارایی بپێون تا قازانجی بەدەستهێنانی فیزیکی ڕوون ببێتەوە.",
+    "کۆگای On-warrant و وەرسەرە هەڵوەشاوەکان بە جیا لە کۆی کۆگاکان بەدواداچوون بکەن.",
+    "پێکهاتەی شەنگهای، پرێمیۆمی یانگشان و جیاوازی نرخی COMEX و LME پێکەوە ببینن.",
+    "ئاگادارییەکانی LME سەبارەت بە سەقفی بەک‌وارداسیۆن و یاساکانی قەرزدان پێش هەڵگرتنی پۆزیسیۆنی فرۆشتن بخوێننەوە."
+   ],
+   "mistakes": [
+    "خوێندنەوەی کانتانگۆی نەرم وەک «بازاڕی پڕ لە کاڵا» بەبێ بەراوردکردن لەگەڵ تێچووی تەواوی هەڵگرتن.",
+    "پشت بەستن بە کۆی کۆگاکانی LME لە جیاتی کۆگای بەردەستی On-warrant.",
+    "پشتگوێخستنی تێچووی ڕۆژانەی تام-نێکست لە پۆزیسیۆنی فرۆشتن لە کاتی کەمی کاڵادا.",
+    "گشتاندنی پێکهاتەی بۆرسەیەک (بۆ نموونە شەنگهای) بۆ LME بەبێ پشکنینی ڕۆیشتنی فیزیکی لە نێوانیاندا."
+   ],
+   "terms": [
+    [
+     "Cash-to-3M Spread",
+     "جیاوازی نرخی ڕادەستکردنی نەقد و ڕادەستکردنی سێ مانگ دواتر لە LME؛ ئەرێنیبوونی سێ مانگە واتە کانتانگو و نێگەتیڤبوونی واتە بەک‌وارداسیۆن."
+    ],
+    [
+     "Tom-Next",
+     "جیاوازی نرخی گواستنەوەی پۆزیسیۆن لە بەرواری گەیشتنی سبەی بۆ ڕۆژی کاری دواتر؛ ئامرازی سەرەکی گواستنەوەی ڕۆژانەی پۆزیسیۆنەکان لە LME."
+    ],
+    [
+     "Convenience Yield",
+     "قازانجی بەدەستهێنانی فیزیکی کاڵا کە بە کەمبوونەوەی کۆگا بە شێوەیەکی ناڕێک بەرز دەبێتەوە."
+    ],
+    [
+     "On-warrant Stock",
+     "بەشێک لە کۆگای کۆگاکانی LME کە وەرسەری چالاکی هەیە و بۆ ڕادەستکردن بەردەستە."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1022,5 +1194,17 @@
     ]
    }
   ]
+ },
+ "l10n": {
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-24T00:33:09+00:00"
+  },
+  "ckb": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-24T00:33:17+00:00"
+  }
  }
 }

@@ -444,6 +444,90 @@
      "مەودای نرخی نەخت و نرخی داهاتووی کاڵایەک کە مەترسی سەرەکی پۆشینی مەترسییە بە گرێبەستی داهاتوو."
     ]
    ]
+  },
+  "en": {
+   "title": "Lumber and Timber: Price Volatility in the U.S. Housing Construction Cycle",
+   "dek": "Understand why lumber prices are among the most volatile commodities, how they are tied to U.S. housing starts and mortgage rates, and calculate the contract value, daily price limit, and the basis (cash-futures spread) step-by-step using December 2026 data.",
+   "sections": [
+    {
+     "h": "Context: The Weakest Single-Family Housing Starts in Six Years",
+     "t": [
+      "Data from December 17 showed that U.S. housing starts fell 7.1% in November, reaching an annual rate of 1.191 million units, down from 1.282 million in October. Single-family housing starts declined 6.5% to 786,000 units, and building permits were 15.8% lower than the previous year.",
+      "On the same day, Freddie Mac reported the average 30-year fixed mortgage rate at 7.15%, compared to 6.21% a year ago. Existing home sales in November fell 6.2% month-over-month and 14.7% year-over-year, with the supply of unsold homes reaching 5.2 months. The 10-year Treasury yield, which serves as the benchmark for mortgage pricing, stands at 5.02%.",
+      "In this environment, the lumber futures price reached $528.50 per thousand board feet on December 18, the lowest level since November; this price has fallen 0.75% in 4 weeks and 5.02% in 12 months. For comparison, copper, another construction input, closed at $5.3885 per pound on December 22, with a one-year change of -0.94%; this indicates that the weakness in lumber is tied to the housing cycle rather than being a general phenomenon in industrial commodities."
+     ]
+    },
+    {
+     "h": "Concept: Derived Demand and Inelastic Supply, the Two Engines of Lumber Volatility",
+     "t": [
+      "Lumber is a commodity with \"Derived Demand\": a large portion of its consumption is tied to the framing of single-family wooden homes in North America and is therefore a direct function of the number of housing starts. It is estimated that approximately 15,000 board feet of lumber are required for each new single-family home. On the other hand, the capacity of sawmills and the transportation chain cannot be changed easily in the short term; thus, supply is inelastic, and any small change in demand translates into a large change in price.",
+      "The second layer of volatility comes from the futures market structure. The lumber futures contract at the CME is equivalent to 27,500 board feet, involves physical delivery, and has a daily price limit of 10% of the previous day's settlement price. The cash-futures spread, or the basis, can also change drastically in a few weeks; this spread reached $97.05 on December 11, compared to $76.85 on November 13.",
+      "“Textbooks measure a recession by two quarters of negative growth. In people's lives it begins with a single moment: the moment no one spends for tomorrow anymore.” — Omid Dabbaghchi Mokri"
+     ]
+    },
+    {
+     "h": "Research Evidence: Housing as a Leading Indicator and the Impact of Reports on Volatility",
+     "t": [
+      "Leamer demonstrated at the Jackson Hole Symposium that among GDP components, residential investment is the best leading indicator of recession, and since World War II, eight recessions have occurred following serious problems in housing and durable goods. From this perspective, lumber is a commodity that sits at the forefront of the construction cycle.",
+      "Ismailova, Etienne, Shakya, and Mattos, in the Journal of Forest Economics, used GARCH models to measure the impact of two housing market reports on the U.S. lumber futures market during the 2000-2017 period. The conference version of the same research shows that the housing starts report truly changes lumber volatility, and its impact depends on the level of inventory: when inventory is low, higher-than-expected housing starts have the greatest impact, and when inventory is abundant, lower-than-expected housing starts increase volatility more significantly.",
+      "The combined message of these two sets of evidence is that housing statistics both indicate the medium-term direction of lumber demand and act as a volatility event on the day of release; however, the intensity of the reaction depends on the inventory situation, not just the raw report figure."
+     ]
+    },
+    {
+     "h": "Analytical Framework: The Chain of Rates, Construction, Inventory, and Price",
+     "t": [
+      "Rate Loop: The 10-year Treasury yield and the 30-year mortgage rate determine the purchasing power of buyers and the profitability of builders.",
+      "Construction Loop: Permits move ahead of housing starts, and single-family housing starts are the statistic closest to lumber consumption.",
+      "Inventory Loop: The inventory of unsold homes and lumber stocks at mills and warehouses determine how much a statistical surprise translates into price volatility.",
+      "Market Loop: The cash-futures basis, daily price limit, and the low depth of the futures market determine the intensity of price movements on the days when statistics are released.",
+      "Always read housing statistics alongside inventory levels; the same housing starts figure in two different inventory situations creates two different reactions in lumber volatility."
+     ]
+    },
+    {
+     "h": "Example Using Today's Data: Contract Value, Daily Price Limit, and Lumber per House",
+     "t": [
+      "Step 1: With a price of $528.50 per thousand board feet and a contract size of 27,500 board feet, the nominal value of each contract is $14,533.75.",
+      "Step 2: A 10% daily price limit means the price can move by approximately $52.85 per thousand board feet in one day; equivalent to $1,453.38 per contract. Each $0.50 tick is also worth $13.75.",
+      "Step 3: A hypothetical builder who bought a contract on December 11 at $553.50 to hedge risk faced a loss of $687.5 on the futures contract by December 18 at the $528.50 price; this loss should be offset by cheaper cash purchases, but the $97.05 cash-futures spread shows that this offset is not complete.",
+      "Step 4: With a cash price of $456.45, the lumber for an average single-family home costs $6,846.75. With 786,000 single-family housing starts at an annual rate, the implied demand is about 11.79 billion board feet per year. The 7.10% drop in total housing starts in November shows how sensitive the demand for this commodity is to a monthly statistic."
+     ]
+    },
+    {
+     "h": "Risk Execution and Mistakes to Avoid",
+     "t": [
+      "The lumber futures contract has low depth, and the 10% daily price limit may postpone exiting a position to the next day during news-heavy days. Basis risk is also real: hedging with a futures contract does not precisely track the local cash price.",
+      "Do not base your judgment of the entire cycle on a single monthly housing starts figure; its impact on lumber volatility depends on inventory, and housing data are revised later.",
+      "Assess position size based on the daily limit move, not on the volatility of quiet days. This is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Check the release calendar for housing starts, permits, and home sales before taking any position in lumber.",
+    "Calculate the nominal value of each contract and the loss of a daily limit move in dollars.",
+    "Record the cash-futures price spread week-by-week.",
+    "Follow mortgage rates and 10-year Treasury yields as the first link in the chain.",
+    "Assess the inventory situation before interpreting a housing statistics surprise."
+   ],
+   "mistakes": [
+    "Equating the Chicago futures price with the local cash price of lumber.",
+    "Ignoring the daily price limit and the possibility of price locking.",
+    "Interpreting every drop in housing starts as a definitive sign of recession.",
+    "Using high leverage in a commodity with inelastic supply and a shallow market."
+   ],
+   "terms": [
+    [
+     "Board Feet",
+     "The unit of lumber volume in North America; the futures price is quoted per thousand board feet."
+    ],
+    [
+     "Derived Demand",
+     "Demand that arises from the demand for another good; lumber demand arises from the demand for housing construction."
+    ],
+    [
+     "Basis",
+     "The gap between the cash price and the futures price of a commodity, which is the primary risk of hedging with a futures contract."
+    ]
+   ]
   }
  },
  "refs": [
@@ -1652,6 +1736,11 @@
    "by": "gemini",
    "from": "fa",
    "at": "2026-12-23T21:12:05+00:00"
+  },
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-24T00:33:26+00:00"
   }
  }
 }

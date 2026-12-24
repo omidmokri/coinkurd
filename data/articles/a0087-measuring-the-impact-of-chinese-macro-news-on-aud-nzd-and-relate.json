@@ -455,6 +455,86 @@
      "گۆڕان لە ڕەوتی کرێدیتی نوێ بەرامبەر بە بەرهەمی ناوخۆیی؛ پێوانەی خێرایی سیاسەتی کرێدیتی."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring the impact of China's macro news on AUD, NZD, and related currencies",
+   "dek": "Training on quantifying news impact: Learn how to standardize China's macro data surprises, measure the sensitivity of AUD and NZD within an event window, and isolate the common effect from the specific effect of each currency using cross-rates and the commodity channel, based on December 2026 data.",
+   "sections": [
+    {
+     "h": "Context: China's dense data calendar in mid-December",
+     "t": [
+      "In mid-December 2026, several key Chinese data points were released in succession. November loan data showed banks extended 220 billion yuan in new loans; M2 growth remained at 7.1%, growth in total social financing slowed to 7.0%, and the balance of yuan loans grew by only 4.6%, a new low. The following day, annual retail sales growth was reported at 0.5% against a 0.7% forecast, and industrial production growth of 4.6% fell below both the 4.9% consensus and the previous figure of 4.8%.",
+      "The reaction of related currencies was in the same direction: NZD/USD fell for the second consecutive day, trading near 2009 lows around 0.5350; AUD/USD also reached a 17-month low at 0.6400, and in the daily table, AUD weakened by approximately 0.51% and NZD by about 0.52% against the dollar, while the dollar index reached a 21-month high at 106.25. On December 21, China also kept its one-year and five-year benchmark interest rates unchanged for the nineteenth month at 3.00% and 3.50%, and the daily yuan fixing has remained stable in the 6.7050-90 range since the beginning of December."
+     ]
+    },
+    {
+     "h": "Concept: Standardized surprise and currency sensitivity",
+     "t": [
+      "The impact of a macro news item on a currency is measured by the \"surprise,\" which is the difference between the actual figure and the consensus forecast, not by the level of the figure itself. Since the typical range of surprises varies across different indicators, the surprise is divided by its historical standard deviation to obtain the \"standardized surprise\"; currency sensitivity is then the percentage change in the currency during the event window divided by the standardized surprise.",
+      "For AUD and NZD, there are two main channels: the direct trade channel, as China is a major destination for commodity exports from both countries, and the commodity price channel, which transmits from China's demand to global prices of iron ore, copper, and dairy, and subsequently to the terms of trade. \"Related currencies\" include the offshore yuan, other commodity currencies, and even the AUD/NZD cross-rate, which isolates the relative exposure of the two economies."
+     ]
+    },
+    {
+     "h": "Research evidence: Price jumps at announcement and long-term link to commodities",
+     "t": [
+      "Andersen, Bollerslev, Diebold, and Vega, using six years of tick data, showed that news surprises—the gap between expectations and actual figures—create jumps in the conditional mean of exchange rates, and the reaction is asymmetric: bad news has a larger effect than good news.",
+      "Chen and Rogoff showed that the global price of Australian and New Zealand commodity exports has a strong and persistent effect on their floating real exchange rates. Cashin, Céspedes, and Sahay found a long-term relationship between the real exchange rate and real commodity prices for about two-fifths of commodity-exporting countries across 58 nations, estimating the half-life of adjustment at about eight months. Chen's research for the Bank of Canada reports the contemporaneous elasticity of the exchange rate to commodity prices mainly in the 0.2 to 1 range.",
+      "Federal Reserve experts showed that a policy-driven increase in China's credit impulse equivalent to 1% of GDP raises commodity prices by 2.2% and global trade excluding China by 1%; therefore, China's credit news, even without surprises in activity data, reaches commodity currencies through the commodity channel."
+     ]
+    },
+    {
+     "h": "Analytical framework: Four steps to measure the impact of Chinese data",
+     "t": [
+      "Step one: For each data point, calculate the surprise and divide it by its historical standard deviation; data that came in as expected, such as unchanged benchmark interest rates, have a zero surprise and should not be attributed any effect.",
+      "Step two: Keep the event window short and exclude the dollar factor; on a day when the dollar index hits a new high, part of the decline in AUD and NZD is unrelated to China.",
+      "Step three: Measure the AUD/NZD cross-rate; if both currencies fall by the same amount, the news has moved the regional common factor, not the specific exposure of one of the two countries.",
+      "Step four: Compare the short-term impact with the slower commodity channel; copper prices, Australian and Hong Kong stock indices, and yuan fixings are auxiliary indicators."
+     ]
+    },
+    {
+     "h": "Example on today's data: Sensitivity of AUD and NZD to December 15 data",
+     "t": [
+      "Step 1, raw surprise: Retail sales 0.5 minus 0.7 equals -0.2 percentage points, and industrial production 4.6 minus 4.9 equals -0.3 percentage points. With a hypothetical standard deviation of 0.8 for retail sales and 0.5 for industrial production, the standardized surprises are -0.25 and -0.6, and their combined average is -0.425.",
+      "Step 2, raw sensitivity: The 0.51% decline in AUD divided by 0.425 gives a sensitivity of 1.2% per unit of standardized surprise, and for NZD with a 0.52% decline, the figure is 1.22. These figures are the upper bound of the impact, as the dollar index hit a 21-month high in the same session, and part of the decline is due to the dollar factor.",
+      "Step 3, cross-rate: With AUD/USD at 0.6400 and NZD/USD at 0.5350, the AUD/NZD rate is about 1.1963, and the difference in the decline of the two currencies was only 0.01 percentage points; meaning China's data in this event moved the common exposure of both currencies and did not create a divergence between them.",
+      "Step 4, commodity channel: If China's credit impulse decreases by a hypothetical 0.5% of GDP, with a coefficient of 2.2, commodity prices fall by about 1.1%; with a hypothetical elasticity of 0.5, which is in the 0.2 to 1 range, the impact on AUD is about 0.55%. With an eight-month half-life, after 16 months, about 0.25 of the deviation from equilibrium remains. In the same week, copper rose 2.77%, while the ASX 200 index rose only 0.11% and the Hang Seng fell 0.53%."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "China's data are often released during Asian trading hours, but the next day's movement in the European session is mixed with other factors, especially the dollar; a long event window overestimates sensitivity. The standard deviations used in this hypothetical example are illustrative, and the result is sensitive to them.",
+      "The relationship between currency and commodities has been confirmed in the long term for only about two-fifths of commodity-exporting countries, and elasticities change over different periods; a single event is not sufficient for a stable estimate. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Record the actual figure, consensus forecast, and previous figure for each Chinese data point.",
+    "Divide the surprise by the historical standard deviation of that same indicator.",
+    "Examine the movement of the dollar index in the same window and isolate it from the currency's movement.",
+    "Measure the AUD/NZD cross-rate to separate the common effect from the specific effect.",
+    "Follow copper prices and regional stocks as confirmation of the commodity channel."
+   ],
+   "mistakes": [
+    "Measuring the impact based on the data level instead of the surprise.",
+    "Attributing the entire decline of AUD to China news on a day when the dollar has hit a new high.",
+    "Ignoring data that came in as expected and contains no new information.",
+    "Generalizing the sensitivity of one event to all future releases."
+   ],
+   "terms": [
+    [
+     "Standardized Surprise",
+     "The difference between the actual figure and the consensus forecast, divided by the historical standard deviation of surprises for that same indicator."
+    ],
+    [
+     "Commodity Currency",
+     "The currency of a country where commodity exports account for a large share of its trade and whose rate moves in tandem with the global price of its commodities."
+    ],
+    [
+     "Credit Impulse",
+     "The change in the flow of new credit relative to GDP; a measure of the acceleration of credit policy. Omid Dabbaghchi Mokri"
+    ]
+   ]
   }
  },
  "refs": [
@@ -2207,6 +2287,11 @@
    "by": "gemini",
    "from": "fa",
    "at": "2026-12-23T21:16:40+00:00"
+  },
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-24T00:33:50+00:00"
   }
  }
 }

@@ -490,6 +490,88 @@
      "پشکی شوکەکانی بازاڕێک لە هەڵەی پێشبینیکردنی گۆڕانکاریی بازاڕەکانی تردا، بە دیاریکردنی ئاراستەی گواستنەوە."
     ]
    ]
+  },
+  "en": {
+   "title": "Measuring volatility contagion to hedge against systemic asset contagion",
+   "dek": "A tutorial on quantifying volatility contagion: Understand why crisis-period correlation is misleading without volatility adjustment, and step-by-step calculate adjusted correlation, diversification cost, and hedge size using VIX data, the December 10, 2026 sell-off, and several clear assumptions.",
+   "sections": [
+    {
+     "h": "Context: From the December 10 simultaneous sell-off to the VIX cooling",
+     "t": [
+      "On Thursday, December 10, 2026, uncertainty regarding AI infrastructure financing dampened risk appetite: Nasdaq fell 3.03% to 23334.34, the Philadelphia Semiconductor Index dropped 4.69%, and Nvidia fell 5.46%. HDFC Sky identified this sell-off as a sign of the pervasive nature of the retreat across the entire sector.",
+      "A week later, the reversal: The S&P 500 rose 3.33% the following week, and the Nasdaq Composite grew 5.51% to 24888.18. According to the site's data, the VIX closed at 17.0 on December 21, with a weekly change of -30.92% and a monthly change of -52.63%.",
+      "Asset co-movement was not uniform. In the week leading up to December 21 and 22, the S&P 500 rose 5.22%, Bitcoin rose 8.41%, and gold changed by -3.5%; however, over a one-month horizon, the S&P 500 was up 2.42% and Bitcoin was down -21.6%."
+     ]
+    },
+    {
+     "h": "Concept: Contagion or interdependence?",
+     "t": [
+      "Volatility contagion is usually defined as a significant increase in market co-movement following a shock. The problem is that the correlation coefficient itself is dependent on the level of volatility: when the volatility of the source market rises, the observed correlation becomes mechanically larger even without a change in the transmission mechanism.",
+      "To correct for this bias, Forbes and Rigobon adjusted the observed correlation by the ratio of the increase in source market variance (δ): the adjusted correlation equals the observed correlation divided by the square root of the expression one plus δ multiplied by one minus the square of the correlation. To avoid the square root, the same relationship can be written for the square of the correlation, i.e., the share of common variance.",
+      "In contrast, volatility spillover is directional: the share of shocks from one market in the forecast error of other markets' volatility. For systemic hedging, both are necessary: the magnitude of adjusted co-movement and the direction of transmission."
+     ]
+    },
+    {
+     "h": "Research evidence: Conditional correlation, tails, and directional spillover",
+     "t": [
+      "Forbes and Rigobon showed that by adjusting for heteroskedasticity, there was almost no increase in unconditional correlation during the 1997 Asian crisis, the 1994 Mexican peso devaluation, and the 1987 crash; however, a high level of co-movement existed in all periods, which they termed 'interdependence'.",
+      "Longin and Solnik, using extreme value theory, showed that multivariate normality is rejected in the negative tail but not in the positive tail; correlation is linked not to volatility per se, but to the market trend, and it increases in a bear market, not in a bull market.",
+      "Diebold and Yilmaz, in daily data for stocks, bonds, currencies, and commodities from 1999 to 2010, found that volatility spillover between markets was limited until the 2007 financial crisis and increased as the crisis intensified; the most significant spillovers occurred after the collapse of Lehman Brothers in September 2008 from the stock market to other markets."
+     ]
+    },
+    {
+     "h": "Analytical framework: Hedging based on adjusted correlation",
+     "t": [
+      "Adjust the crisis-period correlation by the two-period variance ratio to determine whether the increase in co-movement is actual contagion or a mechanical effect of volatility.",
+      "Separate the trend from volatility: According to Longin and Solnik, correlation rises in a downward trend; therefore, build the hedging scenario for the negative tail, not for the mean.",
+      "Measure the direction of spillover: If the shock moves from stocks to other markets, the hedging instrument must be on the source of the shock.",
+      "Adjust the hedge size using the loss of a real contagion day, such as December 10, and a predetermined loss ceiling."
+     ]
+    },
+    {
+     "h": "Example using today's data: Adjusting correlation with VIX and hedge size",
+     "t": [
+      "Step 1, variance ratio: With the current VIX at 17.0 and a one-month change of -52.63%, the VIX level a month ago was approximately 35.89. The ratio of the crisis-period implied variance to the calm-period variance is 4.46, and the relative increase in variance, δ, is 3.46.",
+      "Step 2, Forbes and Rigobon adjustment: Assume the hypothetical observed correlation between stocks and another risky asset during the crisis period is 0.8; the common variance share is 64%. With a denominator of 2.25, the adjusted common variance share becomes 0.28, or 28%; more than half of the apparent co-movement was a mechanical effect of high volatility.",
+      "Step 3, diversification cost: For two assets with equal weight and volatility, portfolio variance is proportional to one plus correlation. If the calm-period correlation is assumed to be 0.3 and the crisis-period 0.8, the variance ratio is 1.38, meaning portfolio variance is 38% higher; this is the 'interdependence' that must be budgeted for in all periods.",
+      "Step 4, hedge size: For a hypothetical $100,000 portfolio aligned with the Nasdaq, a day like December 10 creates a $3030 loss. If the hypothetical daily loss ceiling is $1500, the hedge must cover approximately 50.50% of the nominal value. Nvidia's sensitivity on that day was 1.80 times the Nasdaq; therefore, for a portfolio concentrated on semiconductors, the hedge ratio must increase proportionally to this higher coefficient."
+     ]
+    },
+    {
+     "h": "Risk execution and mistakes to avoid",
+     "t": [
+      "The VIX is the short-term implied volatility of the US stock market and is not an exact substitute for the realized volatility of every source market; the Forbes and Rigobon adjustment also assumes that the shock starts from a specific market and that there are no omitted variables or two-way feedback. The correlations used in the example are hypothetical.",
+      "Correlation in the negative tail is larger than the mean estimate, and a calm week, such as the -30.92% weekly drop in the VIX, is no reason to reduce contagion risk; the cost of the hedging instrument and basis risk must also be measured separately. This content is educational, not financial advice."
+     ]
+    }
+   ],
+   "checklist": [
+    "Adjust the crisis-period correlation by the two-period variance ratio.",
+    "Examine correlation behavior separately in downward and upward trends.",
+    "Determine the direction of volatility spillover between stocks, bonds, currencies, and commodities.",
+    "Calculate the loss of a real contagion day for your portfolio.",
+    "Derive the hedge size from the daily loss ceiling."
+   ],
+   "mistakes": [
+    "Interpreting an increase in correlation on a volatile day as contagion, without adjusting for heteroskedasticity.",
+    "Building a hedge based on mean correlation instead of negative tail correlation.",
+    "Assuming that a cooling VIX means the end of contagion risk.",
+    "Hedging the destination market instead of the primary source of the shock."
+   ],
+   "terms": [
+    [
+     "Interdependence",
+     "Persistent and high market co-movement in all periods, which is different from contagion caused by a shock."
+    ],
+    [
+     "Heteroskedasticity Bias",
+     "Upward bias of the correlation coefficient in periods where source market volatility has increased."
+    ],
+    [
+     "Directional Volatility Spillover",
+     "The share of shocks from one market in the forecast error of other markets' volatility, by determining the direction of transmission."
+    ]
+   ]
   }
  },
  "refs": [
@@ -2184,6 +2266,11 @@
    "by": "gemini",
    "from": "fa",
    "at": "2026-12-23T19:16:50+00:00"
+  },
+  "en": {
+   "by": "gemini",
+   "from": "fa",
+   "at": "2026-12-24T00:32:24+00:00"
   }
  }
 }
