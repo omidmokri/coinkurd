@@ -68,6 +68,7 @@ RSI, MOKRI, OMID, ROJ = "kurdistan-roj-rsi", "kurdistani-mokri-strategy", "kurdi
 SCAN = {ROJ: ("1d", "4h", "1h", "15m"), MOKRI: ("1d", "4h", "1h", "15m"), RSI: ("1d", "4h", "1h", "15m"), OMID: ("1d", "4h", "1h", "15m")}
 CLOSED = {MOKRI}                                            # its run holds closed candles only
 AT_OPEN = {OMID}                                            # its orders fill at the open of the candle after the signal, the others' in or at the end of theirs
+WIDE = {MOKRI: 0.75, OMID: 0.6}                              # room for the indicator's own table, as a share of the candles shown
 REST = 610                                                  # the engine runs one market at most once in ten minutes
 CAP = {"day": 14, "15m": 5, "hour": 4}                      # new trades from the engine in 24 hours, of them on 15m, in one hour
 ECODE = re.compile(r"^(?:MK|R)?[LS](x|X|a|b|c|h|r)?$")
@@ -561,7 +562,7 @@ def picture(x, tr=None, sc=None, lv=None):
             pg.wait_for_timeout(1500)
             a, b = view(x, tr, sc)
             # room on the right for the indicator's own table and for the names of its targets
-            pad = round((0.42 if engine else 0.08) * (b - a) / SEC[x["tf"]])
+            pad = round((WIDE.get(x["ind"], 0.42) if engine else 0.08) * (b - a) / SEC[x["tf"]])
             got = pg.evaluate(JS_VIEW, [a, b, pad])
             if got[1] - got[0] < 40 or got[3] != b:
                 raise RuntimeError(f"the chart does not hold the candle of the signal ({got}, {b})")
