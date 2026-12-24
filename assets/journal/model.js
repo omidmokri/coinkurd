@@ -41,7 +41,7 @@
   function save(L) { if (X.demo) { DL = L.map(F.clean).filter(Boolean); return true; } return X.write(function () { F.save(window.localStorage, L); }); }
   function saved() { var L = list(); return L.filter(function (m) { return m.id === S.id; })[0] || L[0] || null; }
   function shape() { if (S.sh) return S.sh; var m = saved(); return m ? F.copy(m) : F.clean({ id: 'x', n: '', k: 's', legs: [[0, 40], [0.3, 35], [0.6, 25]], ts: [[1, 50], [2.5, 50]], be: 1, h: 0 }); }
-  function off(v, k) { return k === 's' ? X.num(v, 2) + 'R' : k === 'p' ? X.num(v, 2) + '%' : '<bdi dir="ltr" class="jx-n">' + X.px(v) + '</bdi>'; }
+  function off(v, k) { return k === 's' ? X.unit(v, 2, 'R') : k === 'p' ? X.unit(v, 2, '%') : '<bdi dir="ltr" class="jx-n">' + X.px(v) + '</bdi>'; }
   function hist(m) { var W = J.sum(m.legs.map(function (l) { return l[1]; })); return '<span class="fm-hb" aria-hidden="true">' + m.legs.map(function (l) { return '<i style="flex:' + (l[1] / W).toFixed(4) + '"></i>'; }).join('') + '</span>'; }
   function slOf(x) { if (x.sl > 0) return x.sl; var r = window.JXL && window.JXL.rebuilt(x.id); return r && r.sl > 0 ? r.sl : null; }
   function can(x, m) { return x.rr == null && x.t0 && !x.d0 && x.t1 && x.t1 <= Date.now() && (x.mk === 'c' || x.mk === 'fx') && x.hs !== 'm' && x.hs !== 'n' && x.e > 0 && (m.k !== 's' || slOf(x) > 0); }
@@ -80,15 +80,15 @@
   function skew(m) { var n = m.legs.length; return n < 2 ? 0 : Math.max(-1, Math.min(1, Math.log(m.legs[n - 1][1] / m.legs[0][1]) / 3)); }
   function sld(k, lab, v, lo, hi, st, out) { return '<label class="fm-sl"><span>' + lab + '</span><output id="fm-o-' + k + '">' + out + '</output><input type="range" data-fs="' + k + '" min="' + lo + '" max="' + hi + '" step="' + st + '" value="' + v + '"></label>'; }
   function skT(v) { return e(t(v < -0.05 ? 'fm_near' : v > 0.05 ? 'fm_deep' : 'fm_even')); }
-  function beT(v) { return v > 0 ? X.num(v, 2) + 'R' : e(t('fm_off0')); }
+  function beT(v) { return v > 0 ? X.unit(v, 2, 'R') : e(t('fm_off0')); }
   function sliders(m) {
     var D = F.depth(m), n = m.legs.length, a = m.legs[0][0] / D, z = m.legs[n - 1][0] / D, sk = skew(m); S.pos = { n: n, a: +a.toFixed(2), z: +z.toFixed(2), sk: +sk.toFixed(1) };
-    return sld('n', e(t('fm_sn')), n, 1, 10, 1, X.num(n, 0)) + sld('a', e(t('fm_sa')), S.pos.a, 0, 0.9, 0.05, off(a * D, m.k)) + sld('z', e(t('fm_sz')), S.pos.z, 0, 0.95, 0.05, off(z * D, m.k)) + sld('sk', e(t('fm_ss')), S.pos.sk, -1, 1, 0.1, skT(sk)) + m.ts.map(function (x, i) { return sld('t' + i, e(t('fm_tg')) + ' ' + X.num(i + 1, 0) + ' <small>(' + X.num(x[1], 0) + '%)</small>', Math.min(10, x[0]), 0.25, 10, 0.25, X.num(x[0], 2) + 'R'); }).join('') + sld('be', e(t('fm_be')), m.be, 0, 5, 0.25, beT(m.be));
+    return sld('n', e(t('fm_sn')), n, 1, 10, 1, X.num(n, 0)) + sld('a', e(t('fm_sa')), S.pos.a, 0, 0.9, 0.05, off(a * D, m.k)) + sld('z', e(t('fm_sz')), S.pos.z, 0, 0.95, 0.05, off(z * D, m.k)) + sld('sk', e(t('fm_ss')), S.pos.sk, -1, 1, 0.1, skT(sk)) + m.ts.map(function (x, i) { return sld('t' + i, e(t('fm_tg')) + ' ' + X.num(i + 1, 0) + ' <small>(' + X.unit(x[1], 0, '%') + ')</small>', Math.min(10, x[0]), 0.25, 10, 0.25, X.unit(x[0], 2, 'R')); }).join('') + sld('be', e(t('fm_be')), m.be, 0, 5, 0.25, beT(m.be));
   }
   var later = null;
   function slide(ev) {
     var k = ev.target.dataset.fs; if (!k) return; var v = +ev.target.value, m = F.copy(shape()), D = F.depth(m), o = function (id, h) { var q = document.getElementById('fm-o-' + id); if (q) q.innerHTML = h; }; if (!isFinite(v)) return;
-    if (k === 'be') { m.be = v; o('be', beT(v)); } else if (/^t\d$/.test(k)) { m.ts[+k[1]] = [v, m.ts[+k[1]][1]]; o(k, X.num(v, 2) + 'R'); }
+    if (k === 'be') { m.be = v; o('be', beT(v)); } else if (/^t\d$/.test(k)) { m.ts[+k[1]] = [v, m.ts[+k[1]][1]]; o(k, X.unit(v, 2, 'R')); }
     else { var p = S.pos; p[k] = v; if (k === 'a' && p.z < v) { p.z = v; back('z', v); } if (k === 'z' && p.a > v) { p.a = v; back('a', v); } m.legs = F.shape(p.n, p.a * D, (p.n > 1 ? p.z : p.a) * D, p.sk); o('n', X.num(p.n, 0)); o('a', off(p.a * D, m.k)); o('z', off(p.z * D, m.k)); o('sk', skT(p.sk)); }
     S.sh = m; S.G = null; RUN++; if (S.row) res(S.row); var sb = document.getElementById('fm-sb'); if (sb) sb.innerHTML = sbar(); clearTimeout(later); later = setTimeout(function () { lib(); every(); grid(); }, 160);
     function back(id, val) { var q = document.querySelector('[data-fs=' + id + ']'); if (q) q.value = val; }
@@ -97,8 +97,8 @@
   function res(r) {
     var el = document.getElementById('fm-res'), x = r.t, p = S.P[key(x)]; if (!el || !p) return; var m0 = shape(), m = F.clean(Object.assign({}, m0, { ts: m0.ts.slice() })), f = m && F.fill(m, { entry: x.e, stop: slOf(x), side: x.s }), u = f && F.run(f, p, { cost: F.cost(r) }); if (!u) { el.innerHTML = '<p class="jx-note w">' + e(t('fm_bad')) + '</p>'; return; }
     var end = F.ended(u);
-    el.innerHTML = '<div class="fm-bar" role="img" aria-label="' + e(t('fm_f')) + ' ' + X.pc(u.filled) + '">' + u.legs.map(function (l) { return '<i class="' + (l.fill != null ? 'f' : 'h') + '" style="flex:' + l.w.toFixed(4) + '"><b>' + (l.w >= 0.12 ? X.num(l.w * 100, 0) + '%' : '') + '</b></i>'; }).join('') + '</div><p class="jx-note">' + e(t('fm_bar')) + '</p><div class="jx-ks">' + X.kpi(t('fm_f'), X.pc(u.filled)) + X.kpi(t('fm_o'), u.filled ? X.pc(u.out) : '—') + X.kpi(t('fm_mR'), X.RR(u.R)) + X.kpi(t('fm_rR'), X.RR(r.R)) + X.kpi(t('fm_avg'), '<bdi dir="ltr">' + X.px(u.avg) + '</bdi>') + X.kpi(t('fm_end'), '<span class="fm-w">' + e(t('en_' + end)) + '</span>') + '</div><canvas id="fm-c" class="jx-cv" role="img" aria-label="' + e(t('fm_1h')) + '"></canvas>' +
-      X.table([t('fm_leg'), t('fm_off'), t('c_p'), t('fm_w'), '', 'R'].map(e), u.legs.map(function (l, i) { return [X.num(i + 1, 0), off(l.off, m.k), '<bdi dir="ltr">' + X.px(l.p) + '</bdi>', X.num(l.w * 100, 0) + '%', l.fill != null ? '<span class="up">' + e(t('fm_f')) + '</span> ' + X.when(l.at) : '<span class="mut">' + e(t('fm_nf')) + '</span>', l.fill != null ? X.RR(l.R) : '<span class="mut">—</span>']; }));
+    el.innerHTML = '<div class="fm-bar" role="img" aria-label="' + e(t('fm_f')) + ' ' + X.pc(u.filled) + '">' + u.legs.map(function (l) { return '<i class="' + (l.fill != null ? 'f' : 'h') + '" style="flex:' + l.w.toFixed(4) + '"><b>' + (l.w >= 0.12 ? X.unit(l.w * 100, 0, '%') : '') + '</b></i>'; }).join('') + '</div><p class="jx-note">' + e(t('fm_bar')) + '</p><div class="jx-ks">' + X.kpi(t('fm_f'), X.pc(u.filled)) + X.kpi(t('fm_o'), u.filled ? X.pc(u.out) : '—') + X.kpi(t('fm_mR'), X.RR(u.R)) + X.kpi(t('fm_rR'), X.RR(r.R)) + X.kpi(t('fm_avg'), '<bdi dir="ltr">' + X.px(u.avg) + '</bdi>') + X.kpi(t('fm_end'), '<span class="fm-w">' + e(t('en_' + end)) + '</span>') + '</div><canvas id="fm-c" class="jx-cv" role="img" aria-label="' + e(t('fm_1h')) + '"></canvas>' +
+      X.table([t('fm_leg'), t('fm_off'), t('c_p'), t('fm_w'), '', 'R'].map(e), u.legs.map(function (l, i) { return [X.num(i + 1, 0), off(l.off, m.k), '<bdi dir="ltr">' + X.px(l.p) + '</bdi>', X.unit(l.w * 100, 0, '%'), l.fill != null ? '<span class="up">' + e(t('fm_f')) + '</span> ' + X.when(l.at) : '<span class="mut">' + e(t('fm_nf')) + '</span>', l.fill != null ? X.RR(l.R) : '<span class="mut">—</span>']; }));
     pic(x, p, f, u);
   }
   function pic(x, B, f, u) {
@@ -127,7 +127,7 @@
     h += (gone > 0 && !q.cut ? '<p class="jx-note">' + X.num(gone, 0) + ' ' + e(t('fm_left')) + '</p>' : '') + (q.cut ? '<p class="jx-note">' + e(t('fm_cut')) + '</p>' : '') + (E.n < 30 ? '<p class="jx-note w">' + e(t('fm_hint')) + '</p>' : '') + '<div class="jx-ks">' + X.kpi(t('fm_af'), X.pc(E.fill)) + X.kpi(t('fm_ao'), E.out == null ? '—' : X.pc(E.out), e(t('fm_aos'))) + X.kpi(t('fm_an'), X.pc(E.none)) + '</div>' +
       X.table(['', e(t('fm_me')), e(t('fm_mo'))], [row(t('s_n'), function (s) { return X.num(s.nR, 0); }), row(t('s_exp'), function (s) { return X.RR(s.exp); }), row(t('s_sum'), function (s) { return X.RR(s.sum, 1); }), row(t('s_win'), function (s) { return X.pc(s.win); }), row(t('s_pf'), function (s) { return X.num(s.pf, 2); }), row(t('s_dd'), function (s) { return s.dd == null ? '—' : X.RR(-s.dd, 1); }), row(t('s_sqn'), function (s) { return X.num(s.sqn, 2); }), row(t('p_edge'), function (s) { return s.edge ? X.pc(s.edge.p) : '—'; })]) +
       '<h4>' + e(t('fm_eh')) + '</h4><div class="fm-ends">' + F.END.filter(function (k) { return E.ends[k]; }).map(function (k) { return '<div><span>' + e(t('en_' + k)) + '</span><i><u class="' + k + '" style="width:' + (E.ends[k] / E.n * 100).toFixed(1) + '%"></u></i><b>' + X.num(E.ends[k], 0) + '</b></div>'; }).join('') + '</div>' +
-      '<h4>' + e(t('fm_lh')) + '</h4>' + X.table([t('fm_leg'), t('fm_off'), t('fm_w'), t('fm_lr'), t('fm_ls'), t('fm_la')].map(e), E.legs.map(function (l, i) { return [X.num(i + 1, 0) + (l.rare ? ' <em class="fm-rare">' + e(t('fm_rare')) + '</em>' : ''), off(l.off, m.k), X.num(l.w * 100, 0) + '%', X.pc(l.rate) + ' <small class="mut">(' + X.num(l.n, 0) + ')</small>', X.RR(l.R), X.RR(l.avg)]; }));
+      '<h4>' + e(t('fm_lh')) + '</h4>' + X.table([t('fm_leg'), t('fm_off'), t('fm_w'), t('fm_lr'), t('fm_ls'), t('fm_la')].map(e), E.legs.map(function (l, i) { return [X.num(i + 1, 0) + (l.rare ? ' <em class="fm-rare">' + e(t('fm_rare')) + '</em>' : ''), off(l.off, m.k), X.unit(l.w * 100, 0, '%'), X.pc(l.rate) + ' <small class="mut">(' + X.num(l.n, 0) + ')</small>', X.RR(l.R), X.RR(l.avg)]; }));
     el.innerHTML = h;
   }
   function read(cb) {
