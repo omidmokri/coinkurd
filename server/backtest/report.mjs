@@ -105,11 +105,12 @@ export function report({ name, ids, plan, done, candles, secOf }) {
     const from = plan.end[tf] - plan.span[tf][0] * secOf(tf), R = rows.filter(r => r.tf === tf), t = R.filter(r => r.n !== undefined).sort((a, b) => b.net - a.net), h = t.find(r => !r.since);
     T.push('', `[${tf}] ${day(from)} to ${day(plan.end[tf])}` + (h ? ` · just holding ${(h.hold * 100).toFixed(1)}% · last 30%: ${(h.hold30 * 100).toFixed(1)}%` : ''));
     T.push('indicator                        trades  win%    PF   net%  hold%   DD% last30%  luck ontime stay  ' + plan.syms.join('/') + ' net%  flag');
-    for (const r of t) T.push(r.id.slice(0, 32).padEnd(32) + String(r.n).padStart(7) + pc(r.win, 6, 0) + (Number.isFinite(r.pf) ? r.pf.toFixed(2) : 'inf').padStart(6) + pc(r.net, 7) + pc(r.hold, 7) + pc(r.dd, 6, 0) + pc(r.net30, 8) + (r.luck === null ? '-' : (r.luck * 100).toFixed(0)).padStart(6) + pc(r.onTime === null ? NaN : r.onTime, 7, 0) + pc(r.stay === null ? NaN : r.stay, 5, 0) + '  ' + plan.syms.map(s => (r.per[s].net * 100).toFixed(0)).join('/') + '  ' + r.flag + (r.since ? ' SINCE ' + day(r.since) : '') + (r.good ? ' GOOD' : ''));
+    for (const r of t) T.push(r.id.slice(0, 32).padEnd(32) + String(r.n).padStart(7) + pc(r.win, 6, 0) + (Number.isFinite(r.pf) ? r.pf.toFixed(2) : 'inf').padStart(6) + pc(r.net, 7) + pc(r.hold, 7) + pc(r.dd, 6, 0) + pc(r.net30, 8) + (r.luck === null ? '-' : (r.luck * 100).toFixed(0)).padStart(6) + pc(r.onTime === null ? NaN : r.onTime, 7, 0) + pc(r.stay === null ? NaN : r.stay, 5, 0) + '  ' + plan.syms.map(s => (r.per[s].net * 100).toFixed(0)).join('/') + '  ' + r.flag + (r.since ? ' SINCE ' + day(r.since) : '') + (r.good ? ' GOOD' : '') + (r.bad ? ` GAP${r.bad}/${r.runs + r.bad}` : ''));
     for (const [f, w] of [['REDRAW', 'signals not there on time, cannot be tested'], ['NOEXIT', 'only buy marks, no exit'], ['NOBUY', 'no buy marks'], ['NORUN', 'did not run']]) { const x = R.filter(r => r.flag === f); if (x.length) T.push(`${f} (${w}): ` + x.map(r => r.id + (f === 'REDRAW' ? `(${Math.round(r.onTime * 100)}%)` : '')).join(', ')); }
   }
   const tw = Object.entries(plan.twins || {}); if (tw.length) T.push('', 'copies, tested once: ' + tw.map(([a, b]) => a + ' = ' + b).join(', '));
-  const err = {}; for (const r of done.values()) if (r.e) err[r.e] = (err[r.e] || 0) + 1;
+  const err = {}, gap = {}; for (const r of done.values()) if (r.e) { err[r.e] = (err[r.e] || 0) + 1; if (r.e === 'data') { const k = r.id + ' ' + r.tf + ' (' + (r.w || '?') + ')'; gap[k] = (gap[k] || 0) + 1; } }
+  if (Object.keys(gap).length) T.push('', 'runs without candles: ' + Object.entries(gap).map(([k, n]) => k + ' ' + n).join(', '));
   T.push('', `runs ${done.size}, with an error ${Object.values(err).reduce((a, b) => a + b, 0)} ${JSON.stringify(err)}`, '=== END ===');
   return { text: T.join('\n') + '\n', data: { name, plan, rows } };
 }

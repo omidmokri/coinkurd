@@ -13,6 +13,7 @@ import { createPrivateKey, sign } from 'node:crypto';
 import { readFileSync, existsSync, writeFileSync, appendFileSync, renameSync } from 'node:fs';
 import path from 'node:path';
 import { report, checked, agree } from './report.mjs';
+import { strategyReport, probesOf } from './strategy.mjs';
 const APP = process.env.APP_DIR || '/app';
 const { chromium } = createRequire(APP + '/')('playwright-core');
 const MK = await import(APP + '/markets.mjs');
@@ -43,9 +44,12 @@ else {
   plan = { at: now, end, span: SPAN, syms: SYMS, main: MAIN, others: null, twins: {} };
   writeAtomic(planF, JSON.stringify(plan));
 }
+// strategies are measured on their own trades (strategy.mjs); one saved in the vault later is added here
+const EXTRA = list(process.env.EXTRA_IDS, '');
+if (EXTRA.length && String(plan.extra || '') !== String(EXTRA)) { plan.extra = EXTRA; writeAtomic(planF, JSON.stringify(plan)); }
 const SP = plan.span, TFL = Object.keys(SP);
 const done = new Map();                                             // id|s|tf|cut -> the run
-if (existsSync(runsF)) for (const l of readFileSync(runsF, 'utf8').split('\n')) { if (!l) continue; try { const r = JSON.parse(l); done.set([r.id, r.k, r.tf, r.cut].join('|'), r); } catch { } }
+if (existsSync(runsF)) for (const l of readFileSync(runsF, 'utf8').split('\n')) { if (!l) continue; try { const r = JSON.parse(l); if (r.e === 'data' && r.w === undefined) continue; /* from before the retries: asked again */ done.set([r.id, r.k, r.tf, r.cut].join('|'), r); } catch { } }
 
 // the other indicators worth testing: those whose newest live result on these markets holds at least one buy mark; an
 // indicator whose marks are all the same as another's (a copy of one script) is tested once
@@ -155,7 +159,7 @@ function patchRunner(js) {
     const cut = cutNow, k = s + '|' + tf + '|' + cut, hit = kept.get(k); if (hit) return hit;
     const p = fetch('/api/candles?s=' + encodeURIComponent(s) + '&tf=' + encodeURIComponent(tf) + '&cut=' + cut, { credentials: 'same-origin' })
       .then(async r => { const j = await r.json().catch(() => ({})); if (!r.ok || !Array.isArray(j.k) || !j.k.length) throw { why: r.status === 422 ? 'tf' : 'nodata', sym: s, tf }; return flatRows(j.k); });
-    p.catch(() => { }); kept.set(k, p); while (kept.size > 60) kept.delete(kept.keys().next().value);
+    p.catch(() => { if (kept.get(k) === p) kept.delete(k); }); kept.set(k, p); while (kept.size > 60) kept.delete(kept.keys().next().value);
     return p;
   };
   const om = onMsg; onMsg = function (slot, m) { cutNow = (slot.job && slot.job.unit && slot.job.unit.cut) || 0; try { return om(slot, m); } finally { cutNow = 0; } };
@@ -164,7 +168,7 @@ function patchRunner(js) {
     const j = slot.job, u = j && j.unit;
     if (u && u.bt) {
       const rec = m && m.rec, s = rec && Array.isArray(rec.s) ? rec.s.filter(q => Array.isArray(q) && Number.isInteger(q[0]) && 'bse'.includes(q[1])).map(q => [q[0], q[1]]) : [];
-      window.__btOut({ id: j.id, k: u.s, tf: u.tf, cut: u.cut, n: rec && Array.isArray(rec.x) ? rec.x.length - 1 : 0, s, e: err && err.kind !== 'empty' ? String(err.kind).slice(0, 12) : rec && rec.a !== u.cut ? 'time' : '', ms: Math.round(performance.now() - j.t0) });
+      window.__btOut({ id: j.id, k: u.s, tf: u.tf, cut: u.cut, n: rec && Array.isArray(rec.x) ? rec.x.length - 1 : 0, s, e: err && err.kind !== 'empty' ? String(err.kind).slice(0, 12) : rec && rec.a !== u.cut ? 'time' : '', w: err && err.kind === 'data' ? String(err.why || '').slice(0, 10) : undefined, q: m && m.counts && Array.isArray(m.counts.q) && m.counts.q.length ? m.counts.q : undefined, ms: Math.round(performance.now() - j.t0) });
     }
     return fi(slot, err, m);
   };
@@ -201,6 +205,11 @@ async function routes(ctx) {
       ["id: q && (FEAT_NS.test(q[1]) || FEAT_WORDS.has(q[1])) ? q[1] : undefined };", "id: q && (FEAT_NS.test(q[1]) || FEAT_WORDS.has(q[1])) ? q[1] : undefined, msg: msgShape(msg) };"]]) {
       if (body.includes(a)) body = body.replace(a, b); else log('runner core changed: an error-note change did not apply');
     }
+    // a strategy's own trades beside its marks: when, side, price and size of each part, nothing else
+    const TQ = [["  const barOf = (t, bi) =>", "  const TRQ = [], barOf = (t, bi) =>"],
+      ["    if (i1 !== undefined) raw.push({ i: i1,", "    if (i1 !== undefined) { const z = tr.status === 'closed' ? barOf(tr.exit_time, tr.exit_bar_index) : undefined; TRQ.push([sec(bars[i1].openTime), tr.size > 0 ? 1 : -1, +tr.entry_price || 0, Math.abs(tr.size), z === undefined ? 0 : sec(bars[z].openTime), +tr.exit_price || 0]); }\n    if (i1 !== undefined) raw.push({ i: i1,"],
+      ["  const counts = { lines:", "  const counts = { q: TRQ.slice(-400), lines:"]];
+    if (TQ.every(([a]) => body.split(a).length === 2)) for (const [a, b] of TQ) body = body.replace(a, () => b); else log('runner core changed: the strategy trades are not read');
     const fx = patchCore(body); body = fx.body;
     if (fx.missed.length) log('runner core changed:', fx.missed.length, 'engine fixes did not apply');
     await route.fulfill({ response: r, body });
@@ -247,18 +256,19 @@ async function signIn(page) {
   if (st !== 200) throw new Error('sign-in refused (' + st + ')');
 }
 
-let ctx, page; const flying = new Map(); let lastOut = Date.now(), fresh = 0;
+const again = new Map(); let ctx, page; const flying = new Map(); let lastOut = Date.now(), fresh = 0;
 function onOut(r) {
   if (!r || !ID_RE.test(r.id)) return;
   if (r.e === 'code' || r.e === 'engine') return;                   // not the script's fault: tried again
   const key = [r.id, r.k, r.tf, r.cut].join('|'); if (done.has(key)) return;
+  if (r.e === 'data') { const n = (again.get(key) || 0) + 1; again.set(key, n); lastOut = Date.now(); if (n < 3) return; }   // no candles: asked again in the next pass, written down the third time
   done.set(key, r); appendFileSync(runsF, JSON.stringify(r) + '\n'); lastOut = Date.now(); fresh++;
 }
 async function open() {
   if (page) { try { await page.close(); } catch { } }
   flying.clear();
   page = await ctx.newPage(); page.on('crash', () => { log('page crashed'); page = null; });
-  await page.exposeFunction('__btOut', onOut); await page.exposeFunction('__btEnd', (k, bad) => { const f = flying.get(k); if (f) { f.bad = bad; flying.delete(k); if (bad) for (const id of f.u.ids) onOut({ id, k: f.u.s, tf: f.u.tf, cut: f.u.cut, n: 0, s: [], e: 'data', ms: 0 }); } });
+  await page.exposeFunction('__btOut', onOut); await page.exposeFunction('__btEnd', (k, bad) => { const f = flying.get(k); if (f) { f.bad = bad; flying.delete(k); if (bad) for (const id of f.u.ids) onOut({ id, k: f.u.s, tf: f.u.tf, cut: f.u.cut, n: 0, s: [], e: 'data', w: 'chart', ms: 0 }); } });
   await page.goto(VAULT + '/runner', { waitUntil: 'domcontentloaded', timeout: 60e3 });
   await signIn(page);
   await page.goto(VAULT + '/runner', { waitUntil: 'domcontentloaded', timeout: 60e3 });
@@ -338,6 +348,13 @@ async function main() {
     writeAtomic(path.join(OUT, 'compare.txt'), c.text); log('compared with the live signals:', c.same, 'same,', c.differ, 'different');
     if (!(c.same >= (TEST ? 5 : 100) && c.same / (c.same + c.differ) >= 0.85)) { writeAtomic(progF, JSON.stringify({ stage: 'differs', at: Math.floor(Date.now() / 1000) })); log('stopped: the signals do not match the live ones'); await ctx.close(); process.exit(0); }
     plan.same = c.same / (c.same + c.differ); writeAtomic(planF, JSON.stringify(plan));
+  }
+  if (plan.extra && plan.extra.length && !existsSync(path.join(OUT, 'strategy.txt'))) {
+    const ids = plan.extra; log('stage strategy:', ids.join(', '));
+    await work(walk(ids), 'strategy'); await work(probesOf({ ids, plan, done, secOf }), 'strategy-check');
+    const C = {}; for (const s of plan.syms) for (const tf of TFL) C[s + tf] = (await chart(s, tf)).filter(r => r[0] + secOf(tf) <= plan.end[tf]);
+    const { text, data } = strategyReport({ ids, plan, done, candles: C, secOf, live: (s, tf) => { try { return JSON.parse(readFileSync(path.join(LIVE, encodeURIComponent(s) + '~' + tf + '.json'), 'utf8')); } catch { return {}; } } });
+    writeAtomic(path.join(OUT, 'strategy.json'), JSON.stringify(data)); writeAtomic(path.join(OUT, 'strategy.txt'), text); log('results ready: strategy'); if (TEST) console.log(text);
   }
   for (const [name, ids] of [['main', main], ['all', plan.others]]) {
     if (!ids.length || existsSync(path.join(OUT, name + '.txt'))) continue;
