@@ -1912,3 +1912,21 @@ is untouched.
   over 1.4.1 it installs with the data kept. Order of the release: `EXTRA_ORIGINS` on the account Worker first, then the APK.
 - "Floating" is never «مەلەوان» (a swimmer; Omid, 2026-12-24): a floating rate, currency or debt is «گۆڕاو», a floating profit or loss «بەدینەهاتوو» (`floating` in `scripts/ckb_words.py`; the channel posts pass it on every sync, `scripts/translate.py`).
 - 2026-12-24 · Home page, the post window (`/#p<id>`): it took the whole `data/posts.json` (15 MB) for one post and stayed on the hourglass for good when that did not arrive. Now the text comes from the post's own page (`/p/<id>/`, `/krd/p/…`, `/en/p/…`), the saved archive file serves without internet, and a failure says so and links that page. `sw.js` answers the page before it saves the copy. Tests: `tests/test_home_post.mjs`, `tests/test_sw_net.mjs`.
+
+### 2026-12-24 · Academy: ODM is faculty 11, the Atlas is faculty 12, old faculty 11 spread by subject (asked for by the owner in chat)
+- **Where a lesson went:** `scripts/academy_content/moves.py` is the only table of old id -> id today (tracks of the first faculty 12,
+  the twelve DeFi/Web3 lessons, ODM). The same table is `MOVED` in `assets/academy.js`; `tests/test_academy_moves.py` compares them.
+  An id is never used again: faculty 11 starts at course c6, faculty 12 at c11. The old lessons' text stays in `web3.py` and `tracks.py`;
+  `f2.py … f10.py` take theirs with `moves.taken("fN")`.
+- **Nothing a learner earned is lost:** results, review cards and the last lesson follow the lesson (site, map, bot). ODM and the Atlas keep
+  their exam and project under `S.F.odm` / `S.F.atlas`; `S.F.f11` stays the old DeFi faculty, whose certificate is made on /academy/me/
+  and whose project is the second box of faculty 7. `build_academy.forwards()` leaves a forward at every old address, Kurdish too.
+- **Extra courses** (`"opt": True`): advanced lessons in an early faculty; the faculty's exam does not wait for them. A prerequisite
+  must be in the same or an earlier faculty (`academy_check.py`): since Dec 14 two of them were not, and the exams of faculties 2 and 6
+  could not be opened by anyone who went in order.
+- **Lighter pages:** the academy's map is one file, `/academy/data/map.js` (and `-ckb`), instead of a copy in every page; a big faculty has
+  its question bank and tutor index in files of its own (`bank-f12.json`, `index-f12.json`).
+- **The Atlas** (`f12.py`, lessons in `academy_content/atlas/<key>.json`, both languages): a course shows only when all its lessons are
+  there; until the book is whole the faculty's exam stays closed. The book itself is in press and never goes into this repository.
+- `/tv/academy.json` is made by `scripts/tv_academy.py`; run it after lessons change.
+- Tests: `python3 tests/test_academy_moves.py`, `node tests/test_academy_progress.mjs` (needs jsdom, after `build_academy.py`).

@@ -12,6 +12,7 @@ a link that does not resolve is dropped and reported, so the map never ships a
 dead row.
 """
 import hashlib
+import json
 import os
 import re
 import sys
@@ -109,6 +110,17 @@ def section(key, inner, n):
             f'<small><b>0/{n}</b></small></h2>{inner}</section>')
 
 
+def les_ckb(L):
+    """a lesson's Kurdish title: from map_data, or from its own Kurdish edition (ODM, the Atlas)"""
+    if not KU_T:
+        for m in BA.AD.load_content().values():
+            KU_T.update({x["id"]: x["title"] for x in getattr(m, "CKB", None) or []})
+    return MD.LES_CKB.get(L["id"]) or KU_T.get(L["id"]) or L["title"]
+
+
+KU_T = {}
+
+
 def faculty_rows(f):
     """(sections html, [resource ids]) for one faculty"""
     out, ids = [], []
@@ -121,7 +133,7 @@ def faculty_rows(f):
             continue
         ck = f"{fid}-{c['id']}"
         les.append(f'<p class="mp-sub" id="{e(c["id"])}">'
-                   + tri(e(c["title"]), e(MD.CRS_CKB.get(ck) or c["title"]), e(c["en"])) + "</p>")
+                   + tri(e(c["title"]), e(MD.CRS_CKB.get(ck) or c.get("ckb") or c["title"]), e(c["en"])) + "</p>")
         for L in c["lessons"]:
             url = f"/academy/{fid}/{L['id']}/"
             if not exists(url):
@@ -132,7 +144,7 @@ def faculty_rows(f):
                      f'{mn[1]} {t3("min")[1]} · {t3("lv")[1]} {lv[1]}',
                      f'{mn[2]} {t3("min")[2]} · {t3("lv")[2]} {lv[2]}')
             les.append(row("les", L["id"], url,
-                           (L["title"], MD.LES_CKB.get(L["id"]) or L["title"], L["en"]), metas))
+                           (L["title"], les_ckb(L), L["en"]), metas))
             ids.append(L["id"])
             nles += 1
     out.append(section("s_les", "".join(les), nles))
@@ -202,7 +214,8 @@ def ring():
 
 
 HEAD = f'<link rel="stylesheet" href="/assets/map.css?v={VER}">'
-FOOT = f'<script src="/assets/map.js?v={VER}" defer></script>'
+# lessons that changed faculty (academy_content/moves.py): a tick on the map follows its lesson
+FOOT = f'<script>window.EKMV={json.dumps(BA.MV.MOVED, separators=(",", ":"))}</script><script src="/assets/map.js?v={VER}" defer></script>'
 
 
 def topic_page(f, prev_f, next_f):
@@ -269,13 +282,13 @@ def hub_page(F, per):
             if not c["lessons"]:
                 continue
             ck = f"{fid}-{c['id']}"
-            cckb = MD.CRS_CKB.get(ck) or c["title"]
+            cckb = MD.CRS_CKB.get(ck) or c.get("ckb") or c["title"]
             nodes.append({"id": ck, "k": "c", "g": MD.CLUSTER.get(fid, "base"),
                           "t": [c["title"], cckb, c["en"]], "u": f"/map/{fid}/#{c['id']}",
                           "live": True, "rs": [L["id"] for L in c["lessons"]]})
             links.append([fid, ck, 86])
             for L in c["lessons"]:
-                lckb = MD.LES_CKB.get(L["id"]) or L["title"]
+                lckb = les_ckb(L)
                 find.append({"t": [L["title"], lckb, L["en"]], "u": f"/academy/{fid}/{L['id']}/",
                              "w": [f["title"], ckb, f["en"]]})
     for slug, grp, fat, _fd, kt, _kd, et, _ed, _kw in LD.GLOSSARY:
@@ -284,8 +297,8 @@ def hub_page(F, per):
                      "w": [g.get("fa", ""), g.get("ckb", ""), g.get("en", "")]})
     # a ring of faculty-to-faculty edges so the clusters do not fly apart
     chain = [("f1", "f2"), ("f2", "f3"), ("f3", "f4"), ("f4", "f5"), ("f5", "f6"), ("f6", "f13"),
-             ("f6", "f9"), ("f9", "f10"), ("f3", "f7"), ("f2", "f8"), ("f8", "f7"), ("f2", "f11"),
-             ("f9", "f12"), ("f10", "f12"), ("f10", "f5"), ("f11", "f3"), ("f13", "f9")]
+             ("f6", "f9"), ("f9", "f10"), ("f3", "f7"), ("f2", "f8"), ("f8", "f7"),
+             ("f9", "f11"), ("f10", "f11"), ("f10", "f5"), ("f6", "f12"), ("f12", "f13"), ("f13", "f9")]
     have = {n["id"] for n in nodes}
     links += [[a, b, 230] for a, b in chain if a in have and b in have]
 

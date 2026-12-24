@@ -2,9 +2,9 @@
 """
 مسیرهای تخصصی و پروژهٔ پژوهشی — تا ۱۴ دسامبر ۲۰۲۶ دانشکدهٔ ۱۲ بود.
 از آن روز دانشکدهٔ ۱۲ «ODM» است (scripts/academy_content/f12.py) و این یازده درس در دانشکده‌های مرتبط نشسته‌اند:
-هر مسیر در دانشکدهٔ هم‌موضوع خودش، و سه مرحلهٔ پروژهٔ پژوهشی در دانشکدهٔ ۹ (معامله‌گری حرفه‌ای). جای هر درس در MOVE
-پایین همین فایل است؛ assets/academy.js پیشرفت ذخیره‌شدهٔ دانشجو را با همین نقشه به شناسهٔ تازه می‌برد.
-این فایل دانشکده نیست (در academy_data.FACULTIES نیامده)؛ هر دانشکدهٔ مقصد سهم خودش را با moved() برمی‌دارد.
+هر مسیر در دانشکدهٔ هم‌موضوع خودش، و سه مرحلهٔ پروژهٔ پژوهشی در دانشکدهٔ ۹ (معامله‌گری حرفه‌ای). جای هر درس در
+academy_content/moves.py است؛ assets/academy.js پیشرفت ذخیره‌شدهٔ دانشجو را با همین نقشه به شناسهٔ تازه می‌برد.
+این فایل دانشکده نیست (در academy_data.FACULTIES نیامده)؛ هر دانشکدهٔ مقصد سهم خودش را با moves.taken() برمی‌دارد.
 
 متن اصلی دانشکدهٔ ۱۲ قدیم:
 Faculty 12 — Specialization & capstone.
@@ -1236,40 +1236,3 @@ def _spread(lessons):
 
 
 _spread(LESSONS)
-
-
-# old id -> (faculty, course number in that faculty). Lessons keep their order.
-MOVE = {
-    "f12-c1-l1": ("f6", 5), "f12-c1-l2": ("f7", 4), "f12-c1-l3": ("f8", 4), "f12-c1-l4": ("f9", 4),
-    "f12-c1-l5": ("f2", 5), "f12-c1-l6": ("f11", 5), "f12-c1-l7": ("f11", 5), "f12-c1-l8": ("f10", 4),
-    "f12-c2-l1": ("f9", 4), "f12-c2-l2": ("f9", 4), "f12-c2-l3": ("f9", 4),
-}
-COURSE_TITLE = {
-    "f9": ("مسیر تخصصی و پروژهٔ پژوهشی", "Specialization track & research project"),
-}
-
-
-def new_ids():
-    """old lesson id -> new lesson id"""
-    out, n = {}, {}
-    for old, (fid, c) in MOVE.items():
-        n[(fid, c)] = n.get((fid, c), 0) + 1
-        out[old] = f"{fid}-c{c}-l{n[(fid, c)]}"
-    return out
-
-
-def moved(fid):
-    """(courses, lessons) that faculty fid takes from the old faculty 12"""
-    ids = new_ids()
-    ls = []
-    for L in LESSONS:
-        f, c = MOVE[L["id"]]
-        if f != fid:
-            continue
-        x = dict(L)
-        x["id"], x["course"] = ids[L["id"]], f"c{c}"
-        x["prereq"] = [ids.get(p, p) for p in L.get("prereq", [])]
-        ls.append(x)
-    cs = sorted({x["course"] for x in ls})
-    t, en = COURSE_TITLE.get(fid, ("مسیر تخصصی", "Specialization track"))
-    return [{"id": c, "title": t, "en": en} for c in cs], ls

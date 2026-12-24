@@ -982,3 +982,9 @@ LESSONS = [
         "mastery": "می‌توانید با ابزار امنیت توکن و مرورگر بلاک‌چین قرارداد یک توکن را بررسی کنید، نشانه‌های رگ‌پول، هانی‌پات، پامپ‌ودامپ و پانزی را با شواهد مستند کنید و از تراکنش‌های پرخطر پرهیز کنید.",
     },
 ]  # end LESSONS
+
+# درس‌هایی که از دانشکدهٔ ۱۱ و ۱۲ قدیم به این دانشکده آمده‌اند — academy_content/moves.py
+from academy_content.moves import taken as _taken  # noqa: E402
+_c, _l = _taken("f3")
+COURSES += _c
+LESSONS += _l

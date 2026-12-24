@@ -6,6 +6,11 @@
   var LS = "ck_map", ST = {};
   try { ST = JSON.parse(localStorage.getItem(LS) || "{}") || {}; } catch (e) { ST = {}; }
   function save() { try { localStorage.setItem(LS, JSON.stringify(ST)); } catch (e) {} }
+  (function () {
+    var m = window.EKMV || {}, ch = false;
+    Object.keys(m).forEach(function (o) { if (o in ST) { if (!ST[m[o]]) ST[m[o]] = ST[o]; delete ST[o]; ch = true; } });
+    if (ch) save();
+  })();
   function lang() { return (window.EKL && window.EKL()) || "fa"; }
   function li() { var l = lang(); return l === "ckb" ? 1 : l === "en" ? 2 : 0; }
   function txt(a) { return (a && (a[li()] || a[0])) || ""; }

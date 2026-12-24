@@ -14,7 +14,7 @@
   function fdate(t) { try { return new Date(t).toLocaleDateString(CKB ? 'ckb-IQ' : 'fa-IR', { year: 'numeric', month: 'long', day: 'numeric' }); } catch (e) { return today(t); } }
   function json(id) { var el = document.getElementById(id); if (!el) return null; try { return JSON.parse(el.textContent); } catch (e) { return null; } }
 
-  // ------------------------------------------------------------ Kurdish (Sorani) layer: pages built with lang="ckb" (the ODM faculty).
+  // ------------------------------------------------------------ Kurdish (Sorani) layer: pages built with lang="ckb" (ODM and the Atlas).
   // Strings this script writes are Persian; on Kurdish pages they are swapped here, longest first, plus Kurdish digits.
   var KUP = CKB ? [
     ['سلام! من دستیار همین درس هستم. سؤالتان را بپرسید تا پاسخ را از متن درس‌های آکادمی پیدا کنم و منبعش را نشان دهم. یا از دکمه‌های زیر استفاده کنید.', 'سڵاو! من یاریدەدەری ئەم وانەیەم. پرسیارەکەت بکە تا وەڵامەکە لە دەقی وانەکانی ئەکادیمیا بدۆزمەوە و سەرچاوەکەی نیشان بدەم. یان دوگمەکانی خوارەوە بەکار بهێنە.'],
@@ -38,6 +38,8 @@
     ['این درس را با موفقیت گذراندید و در مرور هوشمند ثبت شد.', 'ئەم وانەیەت بە سەرکەوتوویی تەواو کرد و لە پێداچوونەوەی زیرەکدا تۆمار کرا.'],
     ['برای تسلط کامل این بخش‌ها را مرور کنید: ', 'بۆ شارەزایی تەواو، پێداچوونەوە بەم بەشانەدا بکە: '],
     ['تبریک! دانشکدهٔ بعد باز شد. برای گواهی، پروژهٔ عملی را هم ثبت کنید.', 'پیرۆزە! کۆلێژی دواتر کرایەوە. بۆ بڕوانامە، پڕۆژەی کرداریش تۆمار بکە.'],
+    ['آزمون جامع: ', 'تاقیکردنەوەی گشتگیر: '], ['آزمون جامع بعد از انتشار همهٔ فصل‌های کتاب باز می‌شود.', 'تاقیکردنەوەی گشتگیر دوای بڵاوبوونەوەی هەموو بەشەکانی کتێبەکە دەکرێتەوە.'],
+    ['بانک سؤال بارگذاری نشد.', 'بانکی پرسیارەکان بار نەبوو.'],
     ['درس‌هایی که باید مرور شوند:', 'ئەو وانانەی پێویستە پێیاندا بچیتەوە:'],
     ['🔒 ابتدا دانشکدهٔ قبلی را بگذرانید.', '🔒 سەرەتا کۆلێژی پێشوو تەواو بکە.'],
     ['🔒 آزمون جامع بعد از تسلط بر همهٔ ', '🔒 تاقیکردنەوەی گشتگیر دوای شارەزابوون لە هەموو '],
@@ -91,40 +93,68 @@
   }
   function save() { try { localStorage.setItem(K, JSON.stringify(S)); } catch (e) { } }
   load();
-  // 2026-12-14: faculty 12 became ODM (the book); its old lessons moved to related faculties under new ids.
-  // Progress follows them; the old faculty-12 exam and project stay kept as f12old. Safe to run on every load.
-  (function () {
-    var MV = { 'f12-c1-l1': 'f6-c5-l1', 'f12-c1-l2': 'f7-c4-l1', 'f12-c1-l3': 'f8-c4-l1', 'f12-c1-l4': 'f9-c4-l1', 'f12-c1-l5': 'f2-c5-l1',
-      'f12-c1-l6': 'f11-c5-l1', 'f12-c1-l7': 'f11-c5-l2', 'f12-c1-l8': 'f10-c4-l1', 'f12-c2-l1': 'f9-c4-l2', 'f12-c2-l2': 'f9-c4-l3', 'f12-c2-l3': 'f9-c4-l4' };
+  // Lessons that changed faculty: old id -> id now (the same table as scripts/academy_content/moves.py; tests/test_academy_moves.py
+  // compares the two). 2026-12-14: faculty 12 became ODM. 2026-12-24: ODM became faculty 11 and the Atlas faculty 12.
+  // Progress follows the lesson. A number that now names another faculty never carries the old one's exam or project:
+  //   S.F.odm = ODM · S.F.atlas = the Atlas · S.F.f11 = the old faculty 11 (DeFi) · S.F.f12old = the first faculty 12.
+  // Runs on every load and may run again on data that another device wrote with the old numbers.
+  var MOVED = {
+      'f12-c1-l1': 'f6-c5-l1', 'f12-c1-l2': 'f7-c4-l1', 'f12-c1-l3': 'f8-c4-l1', 'f12-c1-l4': 'f9-c4-l1', 'f12-c1-l5': 'f2-c5-l1',
+      'f12-c1-l6': 'f7-c6-l1', 'f12-c1-l7': 'f4-c5-l1', 'f12-c1-l8': 'f10-c4-l1', 'f12-c2-l1': 'f9-c4-l2', 'f12-c2-l2': 'f9-c4-l3',
+      'f12-c2-l3': 'f9-c4-l4', 'f11-c1-l1': 'f7-c5-l1', 'f11-c1-l2': 'f5-c4-l1', 'f11-c1-l3': 'f7-c5-l2', 'f11-c2-l1': 'f7-c5-l3',
+      'f11-c2-l2': 'f3-c5-l1', 'f11-c2-l3': 'f7-c5-l4', 'f11-c3-l1': 'f2-c6-l1', 'f11-c3-l2': 'f8-c5-l1', 'f11-c3-l3': 'f4-c4-l1',
+      'f11-c4-l1': 'f5-c4-l2', 'f11-c4-l2': 'f5-c4-l3', 'f11-c4-l3': 'f9-c5-l1', 'f11-c5-l1': 'f7-c6-l1', 'f11-c5-l2': 'f4-c5-l1',
+      'f12-c3-l1': 'f11-c6-l1', 'f12-c3-l2': 'f11-c6-l2', 'f12-c3-l3': 'f11-c6-l3', 'f12-c4-l1': 'f11-c7-l1', 'f12-c4-l2': 'f11-c7-l2',
+      'f12-c5-l1': 'f11-c8-l1', 'f12-c5-l2': 'f11-c8-l2', 'f12-c5-l3': 'f11-c8-l3', 'f12-c6-l1': 'f11-c9-l1', 'f12-c6-l2': 'f11-c9-l2',
+      'f12-c7-l1': 'f11-c10-l1', 'f12-c7-l2': 'f11-c10-l2', 'f12-c8-l1': 'f11-c11-l1', 'f12-c8-l2': 'f11-c11-l2', 'f12-c8-l3': 'f11-c11-l3'
+    };
+  var FKEY = { f11: 'odm', f12: 'atlas' };
+  function join(a, b) {   // two records of one lesson or one faculty: nothing earned is lost
+    if (!a) return b; if (!b) return a;
+    var o = {}, k; for (k in b) o[k] = b[k]; for (k in a) if (a[k] != null && a[k] !== '' && a[k] !== false) o[k] = a[k];
+    ['best', 'exam', 'att', 'examAtt', 't'].forEach(function (n) { if (a[n] || b[n]) o[n] = Math.max(a[n] || 0, b[n] || 0); });
+    if (a.proj && b.proj) o.proj = a.proj.done || !b.proj.done ? a.proj : b.proj;
+    return o;
+  }
+  function migrate() {
     var ch = false;
-    Object.keys(MV).forEach(function (o) {
-      var n = MV[o];
-      if (S.L[o]) { if (!S.L[n]) S.L[n] = S.L[o]; delete S.L[o]; ch = true; }
-      [S.srs, S.wrong].forEach(function (T) {
-        Object.keys(T).forEach(function (k) { if (k.indexOf(o + ':') === 0) { var nk = n + k.slice(o.length); if (!(nk in T)) T[nk] = T[k]; delete T[k]; ch = true; } });
+    Object.keys(MOVED).forEach(function (o) {
+      var n = MOVED[o];
+      if (S.L[o]) { S.L[n] = join(S.L[n], S.L[o]); delete S.L[o]; ch = true; }
+    });
+    [S.srs, S.wrong].forEach(function (T) {
+      Object.keys(T).forEach(function (k) {
+        var c = k.indexOf(':'), n = MOVED[k.slice(0, c)]; if (!n) return;
+        var nk = n + k.slice(c); if (!(nk in T)) T[nk] = T[k]; delete T[k]; ch = true;
       });
     });
-    if (S.F.f12 && !S.F.f12.odm) { S.F.f12old = S.F.f12; S.F.f12 = { odm: 1 }; ch = true; }
+    if (S.last && MOVED[S.last.lid]) { S.last.lid = MOVED[S.last.lid]; ch = true; }
+    if (S.F.f12) { var d = S.F.f12.odm ? 'odm' : 'f12old'; S.F[d] = join(S.F[d], S.F.f12); delete S.F.f12; ch = true; }
     if (ch) save();
-  })();
-  var M = json('acMap') || { facs: [], lessons: [], pass: 0.8, levels: [] };
+  }
+  migrate();
+  var M = window.EKACMAP || json('acMap') || { facs: [], lessons: [], pass: 0.8, levels: [] };
   var PASS = M.pass || 0.8;
   var LS = {}; M.lessons.forEach(function (l, i) { l.ix = i; LS[l.id] = l; });
   var FS = {}; M.facs.forEach(function (f) { FS[f.id] = f; });
 
   function lst(lid) { return S.L[lid] || (S.L[lid] = {}); }
-  function fst(fid) { return S.F[fid] || (S.F[fid] = fid === 'f12' ? { odm: 1 } : {}); }
+  function fget(fid) { return S.F[FKEY[fid] || fid]; }
+  function fst(fid) { var k = FKEY[fid] || fid; return S.F[k] || (S.F[k] = {}); }
+  function need(f) { return f.ls.filter(function (id) { return !(LS[id] && LS[id].o); }); }   // lessons the exam waits for: extra courses are not among them
   function act(kind, extra) {
     var d = today(); S.days[d] = (S.days[d] || 0) + 1;
     S.log.push({ t: Date.now(), k: kind, x: extra || '' }); if (S.log.length > 400) S.log = S.log.slice(-400);
   }
   function addXP(n) { S.xp = (S.xp || 0) + n; }
   function mastered(lid) { return !!(S.L[lid] && S.L[lid].pass); }
-  function facPassed(fid) { return !!(S.F[fid] && S.F[fid].pass); }
-  function facDone(fid) { return facPassed(fid) || !!(S.F[fid] && S.F[fid].credit); }
-  function facComplete(fid) { var f = S.F[fid]; return !!(f && f.pass && f.proj && f.proj.done); }
+  function facPassed(fid) { var f = fget(fid); return !!(f && f.pass); }
+  function facDone(fid) { var f = fget(fid); return !!(f && (f.pass || f.credit)); }
+  function stDone(f) { return !!(f && f.pass && f.proj && f.proj.done); }
+  function facComplete(fid) { return stDone(fget(fid)); }
   function facOpen(fid) {
-    var f = FS[fid]; if (!f) return false; if (f.n === 1 || f.free || (S.F[fid] && S.F[fid].credit)) return true;
+    var f = FS[fid]; if (!f) return false; if (f.n === 1 || f.free || (fget(fid) && fget(fid).credit)) return true;
+    if (f.was && S.F[f.was] && (S.F[f.was].pass || S.F[f.was].credit)) return true;   // opened by an exam passed before the faculties moved
     var prev = prevFac(f);
     return !!prev && facDone(prev.id);
   }
@@ -134,13 +164,23 @@
     return (l.pre || []).filter(function (p) { var pl = LS[p]; return !(mastered(p) || (pl && facDone(pl.f))); });
   }
   function lessonOpen(lid) { var l = LS[lid]; return !!l && facOpen(l.f) && missingPre(lid).length === 0; }
-  function nextLesson() {
-    for (var i = 0; i < M.lessons.length; i++) { var l = M.lessons[i]; if (!mastered(l.id) && !facDone(l.f) && lessonOpen(l.id)) return l; }
+  // the lesson to go on with: first in the faculty of lesson `lid` (the one being read), then along the whole path
+  function nextLesson(lid) {
+    var c = LS[lid], i, l, f;
+    if (c) for (i = 0; i < M.lessons.length; i++) { l = M.lessons[i]; if (l.f === c.f && l.ix > c.ix && !mastered(l.id) && lessonOpen(l.id)) return l; }
+    for (i = 0; i < M.facs.length; i++) {
+      f = M.facs[i]; if (!f.live || facDone(f.id) || !facOpen(f.id)) continue;
+      var r = need(f), left = r.filter(function (id) { return !mastered(id); });
+      for (var j = 0; j < left.length; j++) if (lessonOpen(left[j])) return LS[left[j]];
+      if (!left.length && !f.part) return { id: '', f: f.id, t: 'آزمون جامع: ' + f.t, u: (LS[r[0]].u.replace(/[^/]+\/$/, '')) + '#exam' };
+    }
     for (i = 0; i < M.lessons.length; i++) { l = M.lessons[i]; if (!mastered(l.id) && lessonOpen(l.id)) return l; }
     return null;
   }
   function evidenceLevel() {
-    var p = M.facs.filter(function (f) { return facPassed(f.id); }).length, c = M.facs.filter(function (f) { return facComplete(f.id); }).length;
+    var old = [S.F.f11, S.F.f12old];   // faculties that no longer exist under their number still count for whoever finished them
+    var p = M.facs.filter(function (f) { return facPassed(f.id); }).length + old.filter(function (f) { return f && f.pass; }).length;
+    var c = M.facs.filter(function (f) { return facComplete(f.id); }).length + old.filter(stDone).length;
     if (c >= 12) return 6; if (p >= 8) return 5; if (p >= 5) return 4; if (p >= 3) return 3; if (p >= 1) return 2; return 1;
   }
   function level() {
@@ -232,8 +272,10 @@
 
   // ------------------------------------------------------------ certificate
   function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return ('0000000' + (h >>> 0).toString(16)).slice(-8).toUpperCase(); }
-  function certificate(box, fid) {
-    var f = FS[fid], st = S.F[fid];
+  // cid: the name a faculty had in the certificate code; ODM keeps f12, so a certificate made before the move keeps its code
+  function certificate(box, fid, f, st) {
+    f = f || FS[fid]; st = st || fget(fid);
+    var cid = f.cid || (fid === 'f11' ? 'f12' : fid === 'f12' ? 'atlas' : fid);
     box.innerHTML = '<p><input class="ac-in" id="acCn" maxlength="40" placeholder="نام شما روی گواهی" value="' + esc(S.name || '') + '" style="max-width:320px"> ' +
       '<button class="ac-btn" type="button" id="acCm">🏅 ساخت گواهی</button></p><div id="acCo"></div>';
     $('#acCm').onclick = function () {
@@ -243,7 +285,7 @@
       var g = x.createLinearGradient(0, 0, 1600, 1130); g.addColorStop(0, '#1a1006'); g.addColorStop(.5, '#0b0c0f'); g.addColorStop(1, '#071018');
       x.fillStyle = g; x.fillRect(0, 0, 1600, 1130); x.strokeStyle = '#f7931a'; x.lineWidth = 6; x.strokeRect(40, 40, 1520, 1050);
       x.strokeStyle = 'rgba(247,147,26,.35)'; x.lineWidth = 2; x.strokeRect(62, 62, 1476, 1006);
-      var d = st.passAt || Date.now(), code = hash(n + '|' + fid + '|' + today(d) + '|' + Math.round((st.exam || 0) * 100));
+      var d = st.passAt || Date.now(), code = hash(n + '|' + cid + '|' + today(d) + '|' + Math.round((st.exam || 0) * 100));
       var img = new Image(); img.onload = function () { var h = 200, w = img.width * h / img.height; x.drawImage(img, 800 - w / 2, 95, w, h); fin(); }; img.onerror = fin; img.src = '/assets/logo-hero.webp';
       function fin() {
         var ft = x.fillText.bind(x); x.fillText = function (t, a, b) { ft(T(t), a, b); };
@@ -258,7 +300,7 @@
         x.fillStyle = '#f7931a'; x.font = '700 40px "Space Grotesk",sans-serif'; x.direction = 'ltr'; x.fillText('entekhab.net/academy', 800, 950);
         x.fillStyle = '#777'; x.font = '400 22px Vazirmatn,Tahoma,sans-serif'; x.direction = 'rtl'; x.fillText('گواهی آموزشی درون‌سامانه‌ای entekhab.net — مدرک رسمی نیست', 800, 1010);
         var o = $('#acCo'); o.innerHTML = ''; cv.style.cssText = 'width:100%;height:auto;border-radius:12px;margin-top:8px'; o.appendChild(cv);
-        var a = document.createElement('a'); a.className = 'ac-btn'; a.style.marginTop = '10px'; a.download = 'entekhab-academy-' + fid + '.png'; a.href = cv.toDataURL('image/png'); a.textContent = '⬇ دانلود گواهی'; o.appendChild(a);
+        var a = document.createElement('a'); a.className = 'ac-btn'; a.style.marginTop = '10px'; a.download = 'entekhab-academy-' + cid + '.png'; a.href = cv.toDataURL('image/png'); a.textContent = '⬇ دانلود گواهی'; o.appendChild(a);
       }
     };
   }
@@ -271,9 +313,11 @@
   function norm(t) { return String(t || '').replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/[ۀة]/g, 'ه').replace(/[ً-ٰٟ]/g, '').replace(/‌/g, ' ').toLowerCase(); }
   function toks(t) { return norm(t).split(/[^a-z0-9؀-ۿ]+/).filter(function (w) { return w.length > 1 && !STOPS[w]; }); }
   var IDX = null, DF = {}, AVG = 1;
+  // a large faculty has an index of its own, read only on its own lessons
   function loadIdx() {
     if (IDX) return Promise.resolve(IDX);
-    return fetch('/academy/data/index' + (CKB ? '-ckb' : '') + '.json').then(function (r) { return r.json(); }).then(function (d) {
+    var rt = $('#ac'), own = FS[rt && rt.dataset.fid], big = own && own.big ? '-' + own.id : '';
+    return fetch('/academy/data/index' + big + (CKB ? '-ckb' : '') + '.json').then(function (r) { return r.json(); }).then(function (d) {
       var tot = 0; d.forEach(function (x) { x.tk = toks(x.x + ' ' + x.t); tot += x.tk.length; var seen = {}; x.tk.forEach(function (w) { if (!seen[w]) { seen[w] = 1; DF[w] = (DF[w] || 0) + 1; } }); });
       AVG = tot / Math.max(1, d.length); IDX = d; return d;
     });
@@ -441,7 +485,7 @@
           var secs = Object.keys(wrongSec);
           var html = '';
           if (passed) {
-            var nx = nextLesson();
+            var nx = nextLesson(lid);
             html = '<p>این درس را با موفقیت گذراندید و در مرور هوشمند ثبت شد.</p>' + (nx ? '<p><a class="ac-btn" href="' + nx.u + '">درس بعد: ' + esc(nx.t) + '</a></p>' : '');
             if (secs.length) html += '<p class="note">برای تسلط کامل این بخش‌ها را مرور کنید: ' + secs.map(function (s) { return '<a href="#' + s + '">' + SECN[s] + '</a>'; }).join(' · ') + '</p>';
           } else {
@@ -492,19 +536,26 @@
       $('.ac-sc', li).textContent = s.pass ? '✅ ' + pct(s.best) : (s.att ? pct(s.best || 0) : (lessonOpen(id) ? '' : '🔒'));
       if (s.pass) done++;
     });
-    var tot = f.ls.length;
+    var req = need(f), tot = req.length;
+    done = req.filter(mastered).length;
     $('#acFacBar').style.width = Math.round(done * 100 / tot) + '%';
     $('#acFacTxt').textContent = fa(done) + ' از ' + fa(tot) + ' درس با تسلط گذرانده شده' + (fs.pass ? ' · ✅ آزمون جامع قبول (' + pct(fs.exam) + ')' : '') + (fs.proj && fs.proj.done ? ' · ✅ پروژه ثبت شد' : '');
     // exam
-    var bank = json('acBank') || [], eb = $('#acExam');
+    var bank = json('acBank'), eb = $('#acExam');
     function exam() {
       if (!facOpen(fid)) { eb.innerHTML = '<div class="ac-lock">🔒 ابتدا دانشکدهٔ قبلی را بگذرانید.</div>'; return; }
+      if (f.part) { eb.innerHTML = '<div class="ac-lock">🔒 آزمون جامع بعد از انتشار همهٔ فصل‌های کتاب باز می‌شود.</div>'; return; }
       if (done < tot && !fs.credit) { eb.innerHTML = '<div class="ac-lock">🔒 آزمون جامع بعد از تسلط بر همهٔ ' + fa(tot) + ' درس باز می‌شود (' + fa(done) + ' از ' + fa(tot) + ').</div>'; return; }
+      if (!bank) {   // a large faculty keeps its questions in a file of its own
+        fetch('/academy/data/bank-' + fid + (CKB ? '-ckb' : '') + '.json').then(function (r) { return r.json(); }).then(function (b) { bank = b; exam(); })
+          .catch(function () { eb.innerHTML = '<p class="lab-msg err">بانک سؤال بارگذاری نشد.</p>'; });
+        return;
+      }
       var by = {}; bank.forEach(function (q) { (by[q.l] = by[q.l] || []).push(q); });
       var pickd = [], ks = Object.keys(by);
       ks.forEach(function (k) { pickd.push(shuffle(by[k])[0]); });
       var rest = shuffle(bank.filter(function (q) { return pickd.indexOf(q) < 0; }));
-      pickd = shuffle(pickd.concat(rest).slice(0, 15)).map(function (q) { return Object.assign({ u: BASE + '/' + fid + '/' + q.l + '/#' + q.sec }, q); });
+      pickd = shuffle(shuffle(pickd).concat(rest).slice(0, 15)).map(function (q) { return Object.assign({ u: BASE + '/' + fid + '/' + q.l + '/#' + q.sec }, q); });
       quiz(eb, pickd, {
         showLesson: true, retry: exam, onDone: function (sc, det, extra, passed) {
           var r = sc / pickd.length; fs.exam = Math.max(fs.exam || 0, r); fs.examAtt = (fs.examAtt || 0) + 1;
@@ -520,9 +571,11 @@
     }
     exam();
     // project
-    var pt = $('#acProj'), pb = $('#acProjBtn'), po = $('#acProjOut'), pr = $$('.acPR');
-    fs.proj = fs.proj || {}; fs.proj.checks = fs.proj.checks || {};
-    if (pt) {
+    project('', fs, fid); if ($('#acProj2')) project('2', S.F.f11 || (S.F.f11 = {}), 'f11');   // the second box: the project of the old faculty 11
+    function project(x, fs, key) {
+      var pt = $('#acProj' + x), pb = $('#acProjBtn' + x), po = $('#acProjOut' + x), pr = $$('.acPR' + x);
+      fs.proj = fs.proj || {}; fs.proj.checks = fs.proj.checks || {};
+      if (!pt) return;
       pt.value = fs.proj.text || '';
       pr.forEach(function (c) { c.checked = !!fs.proj.checks[c.dataset.i]; c.onchange = function () { fs.proj.checks[c.dataset.i] = c.checked; save(); }; });
       pt.oninput = function () { fs.proj.text = pt.value.slice(0, 20000); save(); };
@@ -532,7 +585,7 @@
         if (/(\b[a-z]{3,8}\b[\s,]+){11,}\b[a-z]{3,8}\b/.test(txt)) { po.style.color = 'var(--no)'; po.textContent = 'به نظر می‌رسد متن شامل عبارت بازیابی است. هرگز آن را جایی ننویسید؛ پاک کنید.'; return; }
         if (txt.length < 150 && !/^https?:\/\//.test(txt)) { po.style.color = 'var(--warn)'; po.textContent = 'گزارش پروژه کوتاه است: دست‌کم ۱۵۰ نویسه بنویسید یا لینک سند پروژه را بگذارید.'; return; }
         if (!all) { po.style.color = 'var(--warn)'; po.textContent = 'همهٔ معیارهای ارزیابی باید برقرار باشند؛ موارد ناقص را کامل کنید.'; return; }
-        if (!fs.proj.done) { addXP(400); act('project', fid); }
+        if (!fs.proj.done) { addXP(400); act('project', key); }
         fs.proj.done = true; fs.proj.t = Date.now(); fs.proj.text = txt; po.style.color = ''; po.textContent = '✅ پروژه ثبت شد.'; commit(); certBox();
       };
     }
@@ -557,13 +610,13 @@
     M.facs.forEach(function (f) {
       var ls = f.ls.map(function (id) { return LS[id]; }).filter(Boolean), head = '<span class="tr-n">' + fa(f.n) + '</span><span class="tr-i">' + f.i + '</span><span class="tr-t">' + esc(f.t) + '</span>';
       if (!f.live || !ls.length) { rows += '<div class="tr-row wip" data-k="wip"><a class="tr-h" href="/academy/' + f.id + '/">' + head + '</a><span class="tr-wip">در حال تولید</span></div>'; return; }
-      var d = 0, o = 0, svg = '';
+      var d = 0, o = 0, svg = '', PER = 26, RH = 2 * H + D + 6, cols = Math.min(PER, ls.length), rn = Math.ceil(ls.length / PER);   // a long faculty goes on in further rows
       var rtl = document.documentElement.dir !== 'ltr';
-      ls.forEach(function (l, i) { var st = mastered(l.id) ? 'done' : lessonOpen(l.id) ? 'open' : 'lock'; if (st === 'done') d++; else if (st === 'open') o++; svg += cube((rtl ? ls.length - 1 - i : i) * (W + G) + 2, l, st); });   /* the first lesson stands next to its faculty's name */
+      ls.forEach(function (l, i) { var st = mastered(l.id) ? 'done' : lessonOpen(l.id) ? 'open' : 'lock'; if (st === 'done') d++; else if (st === 'open') o++; var c = i % PER, y = Math.floor(i / PER) * RH; svg += '<g transform="translate(0,' + y + ')">' + cube((rtl ? cols - 1 - c : c) * (W + G) + 2, l, st) + '</g>'; });   /* the first lesson stands next to its faculty's name */
       tot += ls.length; got += d; open += o;
-      var w = ls.length * (W + G) + 4;
+      var w = cols * (W + G) + 4, hh = (rn - 1) * RH + 2 * H + D + 8;
       rows += '<div class="tr-row" data-d="' + d + '" data-o="' + o + '"><a class="tr-h" href="/academy/' + f.id + '/">' + head + '</a>'
-        + '<svg class="tr-c" viewBox="0 ' + (-H - 4) + ' ' + w + ' ' + (2 * H + D + 8) + '" width="' + w + '" height="' + (2 * H + D + 8) + '" role="group" aria-label="' + esc(f.t) + '">' + svg + '</svg>'
+        + '<svg class="tr-c" viewBox="0 ' + (-H - 4) + ' ' + w + ' ' + hh + '" width="' + w + '" height="' + hh + '" role="group" aria-label="' + esc(f.t) + '">' + svg + '</svg>'
         + '<span class="tr-k">' + fa(d) + ' / ' + fa(ls.length) + '</span></div>';
     });
     box.innerHTML = rows;
@@ -588,13 +641,13 @@
   if (page === 'home') (function () {
     $$('.ac-fac').forEach(function (a) {
       var fid = a.dataset.fid, f = FS[fid]; if (!f) return;
-      var done = f.ls.filter(mastered).length, st = S.F[fid] || {};
-      if (f.live) $('.pbar i', a).style.width = Math.round(done * 100 / Math.max(1, f.ls.length)) + '%';
+      var rq = need(f), done = rq.filter(mastered).length, st = fget(fid) || {};
+      if (f.live) $('.pbar i', a).style.width = Math.round(done * 100 / Math.max(1, rq.length)) + '%';
       a.classList.toggle('locked', !facOpen(fid));
-      $('.ac-fs', a).textContent = facComplete(fid) ? '🏅 تکمیل' : st.pass ? '✅ آزمون جامع' : st.credit ? '🧭 معاف' : (done ? fa(done) + ' از ' + fa(f.ls.length) : '');
+      $('.ac-fs', a).textContent = facComplete(fid) ? '🏅 تکمیل' : st.pass ? '✅ آزمون جامع' : st.credit ? '🧭 معاف' : (done ? fa(done) + ' از ' + fa(rq.length) : '');
     });
     skillTree();
-    var nx = nextLesson(), go = $('#acGo'), hi = $('#acHello'), lv = level();
+    var nx = nextLesson(S.last && S.last.lid), go = $('#acGo'), hi = $('#acHello'), lv = level();
     if (nx && Object.keys(S.L).length) { go.href = nx.u; go.textContent = 'ادامهٔ مسیر: ' + nx.t; }
     if (Object.keys(S.L).length) hi.textContent = (S.name ? S.name + ' عزیز، ' : '') + 'سطح فعلی شما: ' + lv.fa + ' · ' + fa(S.xp) + ' امتیاز تجربه' + (dueCount() ? ' · ' + fa(dueCount()) + ' سؤال آمادهٔ مرور' : '');
     $$('#acLevels li').forEach(function (li) { li.classList.toggle('on', +li.dataset.lv === lv.n); });
@@ -624,8 +677,9 @@
 
   if (page === 'review') (function () {
     var box = $('#acRev');
-    fetch('/academy/data/bank.json').then(function (r) { return r.json(); }).then(function (bank) {
-      var map = {}; bank.forEach(function (q) { map[srsKey(q.l, q.i)] = q; });
+    var srs = Object.keys(S.srs), big = M.facs.filter(function (f) { return f.big && srs.some(function (k) { return k.indexOf(f.id + '-') === 0; }); }).map(function (f) { return 'bank-' + f.id; });
+    Promise.all(['bank'].concat(big).map(function (n) { return fetch('/academy/data/' + n + '.json').then(function (r) { return r.json(); }); })).then(function (all) {
+      var bank = [].concat.apply([], all), map = {}; bank.forEach(function (q) { map[srsKey(q.l, q.i)] = q; });
       function run() {
         var t = Date.now(), due = Object.keys(S.srs).filter(function (k) { return S.srs[k].d <= t && map[k]; });
         due.sort(function (a, b) { return S.srs[a].b - S.srs[b].b || S.srs[a].d - S.srs[b].d; });
@@ -654,7 +708,7 @@
       function run() {
         var qs = [];
         M.facs.filter(function (f) { return f.live; }).forEach(function (f) {
-          var fb = bank.filter(function (q) { return q.f === f.id; });
+          var fb = bank.filter(function (q) { return q.f === f.id && !(LS[q.l] && LS[q.l].o); });
           var pref = shuffle(fb.filter(function (q) { return q.k !== 'mcq'; })), other = shuffle(fb.filter(function (q) { return q.k === 'mcq'; }));
           var by = {}, pick = [];
           pref.concat(other).forEach(function (q) { if (pick.length < 6 && !by[q.l]) { by[q.l] = 1; pick.push(q); } });
@@ -665,7 +719,7 @@
           pass: 0, btn: 'پایان آزمون و تعیین سطح', retry: run, onDone: function (sc, det, extra) {
             var per = {}; det.forEach(function (d) { var p = per[d.q.fac] = per[d.q.fac] || [0, 0]; p[1]++; if (d.ok) p[0]++; });
             var rows = Object.keys(per).map(function (fid) {
-              var p = per[fid], ok = p[0] >= 5; if (ok && !fst(fid).credit) { S.F[fid].credit = true; S.F[fid].creditAt = Date.now(); addXP(50); }
+              var p = per[fid], ok = p[0] >= 5; if (ok && !fst(fid).credit) { fst(fid).credit = true; fst(fid).creditAt = Date.now(); addXP(50); }
               return '<tr><td>' + FS[fid].i + ' ' + esc(FS[fid].t) + '</td><td>' + fa(p[0]) + ' از ' + fa(p[1]) + '</td><td>' + (ok ? '🧭 معاف شد' : 'از درس اول این دانشکده شروع کنید') + '</td></tr>';
             }).join('');
             S.placed = Date.now(); act('placement', sc + '');
@@ -688,8 +742,8 @@
       var avg = att.length ? att.reduce(function (s, l) { return s + (S.L[l.id].best || 0); }, 0) / att.length : 0;
       var exs = live.filter(function (l) { return S.L[l.id] && S.L[l.id].ex; }).length;
       var units = live.length + M.facs.filter(function (f) { return f.live; }).length * 2;
-      var got = ms + M.facs.filter(function (f) { return f.live && facPassed(f.id); }).length + M.facs.filter(function (f) { return f.live && S.F[f.id] && S.F[f.id].proj && S.F[f.id].proj.done; }).length;
-      var nxl = (M.levels || [])[lv.n], nx = nextLesson(), last = S.last && LS[S.last.lid];
+      var got = ms + M.facs.filter(function (f) { return f.live && facPassed(f.id); }).length + M.facs.filter(function (f) { return f.live && fget(f.id) && fget(f.id).proj && fget(f.id).proj.done; }).length;
+      var nxl = (M.levels || [])[lv.n], last = S.last && LS[S.last.lid], nx = nextLesson(last && last.id);
       var h = '<div class="ac-box"><div class="ac-row"><label style="flex:1;min-width:220px">نام نمایشی (فقط روی همین دستگاه): <input class="ac-in" id="acName" maxlength="40" value="' + esc(S.name || '') + '"></label></div>' +
         '<p class="note">عضو از ' + fdate(S.created) + ' · پیشرفت فقط در همین مرورگر ذخیره می‌شود؛ برای انتقال به دستگاه دیگر از «خروجی پیشرفت» استفاده کنید.</p></div>';
       h += '<div class="ac-grid">' +
@@ -701,7 +755,7 @@
         (last ? '<a class="ac-btn ghost" href="' + last.u + '">آخرین درس: ' + esc(last.t) + '</a>' : '') + (dueCount() ? '<a class="ac-btn ghost" href="/academy/review/">🔁 مرور (' + fa(dueCount()) + ')</a>' : '') + '</div>';
       // faculties
       h += '<h2>🏛 پیشرفت دانشکده‌ها</h2><div class="ac-bars">' + M.facs.map(function (f) {
-        var d = f.ls.filter(mastered).length, p = f.live ? d / f.ls.length : 0, st = S.F[f.id] || {};
+        var rq = need(f), d = rq.filter(mastered).length, p = f.live ? d / rq.length : 0, st = fget(f.id) || {};
         var tag = facComplete(f.id) ? '🏅' : st.pass ? '✅' : st.credit ? '🧭' : (!f.live ? '🛠' : facOpen(f.id) ? '' : '🔒');
         return '<div><a href="/academy/' + f.id + '/">' + f.i + ' ' + esc(f.t) + '</a><span class="pbar"><i style="width:' + Math.round(p * 100) + '%"></i></span><span>' + (f.live ? pct(p) : '') + ' ' + tag + '</span></div>';
       }).join('') + '</div><p class="note">🏅 تکمیل با گواهی · ✅ آزمون جامع قبول · 🧭 معاف با تعیین سطح · 🔒 قفل · 🛠 در حال تولید</p>';
@@ -728,10 +782,13 @@
       h += '<h2>📝 نمرات آزمون‌ها</h2>' + (att.length ? '<div class="lab-scroll"><table class="ac-tbl"><tr><th>درس</th><th>بهترین</th><th>آخرین</th><th>تلاش</th><th>تمرین</th><th>تشریحی</th></tr>' + att.map(function (l) {
         var s = S.L[l.id]; return '<tr><td><a href="' + l.u + '">' + esc(l.t) + '</a></td><td>' + (s.pass ? '✅ ' : '') + pct(s.best || 0) + '</td><td>' + pct(s.last || 0) + '</td><td>' + fa(s.att) + '</td><td>' + (s.ex ? '✅' : '—') + '</td><td>' + (s.essayDone ? '✅' : '—') + '</td></tr>';
       }).join('') + '</table></div>' : '<p class="note">هنوز آزمونی نداده‌اید.</p>');
-      var fx = M.facs.filter(function (f) { return S.F[f.id] && (S.F[f.id].exam || S.F[f.id].proj && S.F[f.id].proj.done); });
-      if (fx.length) h += '<h3>آزمون‌های جامع و پروژه‌ها</h3><table class="ac-tbl"><tr><th>دانشکده</th><th>آزمون جامع</th><th>پروژه</th><th>گواهی</th></tr>' + fx.map(function (f) {
-        var s = S.F[f.id]; return '<tr><td>' + esc(f.t) + '</td><td>' + (s.exam ? pct(s.exam) + (s.pass ? ' ✅' : '') : '—') + '</td><td>' + (s.proj && s.proj.done ? '✅' : '—') + '</td><td>' + (facComplete(f.id) ? '<a href="/academy/' + f.id + '/#cert">🏅 دریافت</a>' : '—') + '</td></tr>';
-      }).join('') + '</table>';
+      var OLD = [[S.F.f11, 'f11', 11, 'دیفای، وب ۳ و فناوری‌های پیشرفته'], [S.F.f12old, 'f12old', 12, 'مسیر تخصصی و پروژهٔ پژوهشی']];
+      function any(s) { return s && (s.exam || (s.proj && s.proj.done)); }
+      var fx = M.facs.filter(function (f) { return any(fget(f.id)); }).map(function (f) { return [fget(f.id), f.t, '<a href="/academy/' + f.id + '/#cert">🏅 دریافت</a>']; })
+        .concat(OLD.filter(function (o) { return any(o[0]); }).map(function (o) { return [o[0], o[3] + ' (دانشکدهٔ ' + fa(o[2]) + ' پیش از دسامبر ۲۰۲۶)', '<button class="ac-btn ghost" type="button" data-oldcert="' + o[1] + '">🏅 دریافت</button>']; }));
+      if (fx.length) h += '<h3>آزمون‌های جامع و پروژه‌ها</h3><table class="ac-tbl"><tr><th>دانشکده</th><th>آزمون جامع</th><th>پروژه</th><th>گواهی</th></tr>' + fx.map(function (r) {
+        var s = r[0]; return '<tr><td>' + esc(r[1]) + '</td><td>' + (s.exam ? pct(s.exam) + (s.pass ? ' ✅' : '') : '—') + '</td><td>' + (s.proj && s.proj.done ? '✅' : '—') + '</td><td>' + (stDone(s) ? r[2] : '—') + '</td></tr>';
+      }).join('') + '</table><div id="acOldCert"></div>';
       // badges
       h += '<h2>🏆 نشان‌ها</h2><div class="ac-badges">' + BADGES.map(function (b) { return '<span class="ac-badge' + (S.badges[b[0]] ? '' : ' off') + '" title="' + esc(b[2]) + '">' + b[1] + '<br><small>' + esc(b[2]) + '</small></span>'; }).join('') + '</div>';
       // calendar
@@ -750,6 +807,9 @@
         '<label class="ac-btn ghost" style="cursor:pointer">⬆ بازگردانی از فایل<input type="file" id="acImp" accept="application/json,.json" hidden></label>' +
         '<button class="ac-btn ghost" id="acRst" type="button">🗑 شروع از صفر</button></div><p class="lab-msg" id="acBk"></p>';
       box.innerHTML = h;
+      $$('[data-oldcert]', box).forEach(function (b) {
+        b.onclick = function () { var o = OLD.filter(function (x) { return x[1] === b.dataset.oldcert; })[0]; certificate($('#acOldCert'), o[1], { n: o[2], t: o[3], cid: o[1] === 'f12old' ? 'f12' : 'f11' }, o[0]); };
+      });
       $('#acName').onchange = function () { S.name = this.value.trim().slice(0, 40); save(); };
       $('#acExp').onclick = function () {
         var data = { academy: S }; try { data.lab = JSON.parse(localStorage.getItem('ek_acad_lab') || '{}'); } catch (e) { }
@@ -760,7 +820,7 @@
         r.onload = function () {
           try {
             var d = JSON.parse(r.result); if (!d.academy || typeof d.academy !== 'object' || !d.academy.L) throw 0;
-            localStorage.setItem(K, JSON.stringify(d.academy)); if (d.lab) localStorage.setItem('ek_acad_lab', JSON.stringify(d.lab)); load(); render(); $('#acBk').textContent = '✅ پیشرفت بازگردانی شد.';
+            localStorage.setItem(K, JSON.stringify(d.academy)); if (d.lab) localStorage.setItem('ek_acad_lab', JSON.stringify(d.lab)); load(); migrate(); render(); $('#acBk').textContent = '✅ پیشرفت بازگردانی شد.';
           } catch (e) { $('#acBk').textContent = 'فایل معتبر نیست.'; }
         }; r.readAsText(f);
       };

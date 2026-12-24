@@ -1026,8 +1026,9 @@ def _spread(lessons):
 
 _spread(LESSONS)
 
-# مسیر تخصصی (و در دانشکدهٔ ۹ پروژهٔ پژوهشی) که تا ۱۴ دسامبر ۲۰۲۶ در دانشکدهٔ ۱۲ بود — scripts/academy_content/tracks.py
-from academy_content.tracks import moved as _moved  # noqa: E402
-_c, _l = _moved("f7")
+# درس‌هایی که از دانشکدهٔ ۱۱ و ۱۲ قدیم به این دانشکده آمده‌اند — academy_content/moves.py
+from academy_content.moves import taken as _taken  # noqa: E402
+_c, _l = _taken("f7")
 COURSES += _c
 LESSONS += _l
+from academy_content.web3 import PROJECT as PROJECT2  # noqa: E402,F401  (پروژهٔ تکمیلی دیفای)

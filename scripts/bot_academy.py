@@ -8,7 +8,7 @@
 
 فضای نام کال‌بک‌ها  ak:<کار>:<آرگومان‌ها>  (سقف ۶۴ بایت تلگرام رعایت شده است):
     ak:f                      فهرست دانشکده‌ها
-    ak:c:<fid>                دوره‌ها و درس‌های یک دانشکده
+    ak:c:<fid>[:<cid>]        دوره‌ها و درس‌های یک دانشکده (دانشکدهٔ بزرگ: اول دوره‌ها، بعد درس‌های یک دوره)
     ak:l:<lid>:<sec>:<page>   یک بخش از درس، صفحه‌بندی‌شده
     ak:q:<lid>:<qi>           سؤال آزمون
     ak:a:<lid>:<qi>:<choice>  پاسخ کاربر
@@ -53,6 +53,7 @@ T = {
     "progress": {"fa": "پیشرفت شما: {d} از {t} درس خوانده‌شده · {q} آزمون قبول",
                  "ckb": "پێشکەوتنت: {d} لە {t} وانە خوێندراوە · {q} تاقیکردنەوە سەرکەوتوو",
                  "en": "Your progress: {d} of {t} lessons read · {q} quizzes passed"},
+    "pick_course": {"fa": "یک فصل را انتخاب کنید.", "ckb": "بەشێک هەڵبژێرە.", "en": "Choose a chapter."},
     "pick_fac": {"fa": "یک دانشکده را انتخاب کنید. هر درس را همین‌جا در ربات می‌خوانید و آزمونش را می‌دهید.",
                  "ckb": "کۆلێژێک هەڵبژێرە. هەر وانەیەک لێرە لە بۆتدا دەخوێنیتەوە و تاقیکردنەوەکەی دەدەیت.",
                  "en": "Pick a faculty. You read every lesson and take its quiz right here in the bot."},
@@ -99,9 +100,11 @@ def data():
     return _CACHE["f"], _CACHE["c"]
 
 
-def lessons_of(fid):
+def lessons_of(fid, lang="fa"):
+    """درس‌های یک دانشکده؛ دانشکده‌ای که نسخهٔ سورانی دارد (ODM و اطلس) برای کاربر کورد سورانی می‌آید."""
     _, content = data()
-    return list(getattr(content.get(fid), "LESSONS", []) or [])
+    m = content.get(fid)
+    return list((getattr(m, "CKB", None) if lang == "ckb" else None) or getattr(m, "LESSONS", []) or [])
 
 
 def courses_of(fid):
@@ -109,9 +112,25 @@ def courses_of(fid):
     return list(getattr(content.get(fid), "COURSES", []) or [])
 
 
-def find_lesson(lid):
+def moved(lid):
+    """شناسهٔ امروز درسی که دانشکده‌اش عوض شده (academy_content/moves.py)؛ دکمه‌های پیام‌های قدیمی هم با آن کار می‌کنند"""
+    try:
+        from academy_content.moves import now
+        return now(lid)
+    except Exception:
+        return lid
+
+
+def ftitle(f, lang):
+    if lang == "fa":
+        return f["title"]
+    return (f.get("ckb") or {}).get("title") if lang == "ckb" and f.get("ckb") else f.get("en", f["title"])
+
+
+def find_lesson(lid, lang="fa"):
+    lid = moved(lid)
     fid = lid.split("-")[0]
-    for L in lessons_of(fid):
+    for L in lessons_of(fid, lang):
         if L["id"] == lid:
             return fid, L
     return fid, None
@@ -137,6 +156,13 @@ def prog(x):
     p.setdefault("pass", [])      # درس‌هایی که آزمونشان قبول شده
     p.setdefault("last", "")      # آخرین درس باز‌شده
     p.setdefault("qi", {})        # وضعیت آزمون جاری: lid -> [درست‌ها, شمارهٔ سؤال]
+    # درسی که به دانشکدهٔ دیگری رفته، پیشرفتش را با خودش می‌برد
+    for k in ("read", "pass"):
+        if any(moved(i) != i for i in p[k]):
+            p[k] = list(dict.fromkeys(moved(i) for i in p[k]))
+    p["last"] = moved(p["last"])
+    if any(moved(i) != i for i in p["qi"]):
+        p["qi"] = {moved(i): v for i, v in p["qi"].items()}
     return p
 
 
@@ -172,7 +198,7 @@ def faculties_view(x, lang):
             continue
         mine = sum(1 for L in lessons_of(f["id"]) if L["id"] in p["read"])
         tag = f" {num(mine, lang)}/{num(n, lang)}" if mine else ""
-        pair.append(btn(f'{f["icon"]} {f["title"] if lang == "fa" else f.get("en", f["title"])}{tag}', f'ak:c:{f["id"]}'))
+        pair.append(btn(f'{f["icon"]} {ftitle(f, lang)}{tag}', f'ak:c:{f["id"]}'))
         if len(pair) == 1:
             rows.append(pair)
             pair = []
@@ -182,25 +208,40 @@ def faculties_view(x, lang):
     return "\n".join(out), rows
 
 
-def courses_view(x, fid, lang):
+BIG = 30      # دانشکده‌ای با درس بیشتر از این، اول فهرست دوره‌ها را نشان می‌دهد (سقف پیام و دکمه‌های تلگرام)
+
+
+def courses_view(x, fid, lang, cid=None):
     f = fac_of(fid)
-    ls = lessons_of(fid)
+    ls = lessons_of(fid, lang)
     if not f or not ls:
         return t("no_data", lang), [[btn(t("faclist", lang), "ak:f")]]
     p = prog(x)
     cs = {c["id"]: c for c in courses_of(fid)}
-    out = [f'<b>{f["icon"]} {e(f["title"] if lang == "fa" else f.get("en", f["title"]))}</b>', ""]
+    out = [f'<b>{f["icon"]} {e(ftitle(f, lang))}</b>', ""]
     rows, cur = [], None
+    ctitle = lambda c: c.get({"fa": "title", "ckb": "ckb"}.get(lang, "en")) or c.get("title") or c["id"]
+    if len(ls) > BIG and cid is None:
+        out.append(t("pick_course", lang))
+        for c in courses_of(fid):
+            mine = [L["id"] for L in ls if L["course"] == c["id"]]
+            got = sum(1 for i in mine if i in p["read"])
+            rows.append([btn(f'{ctitle(c)} {num(got, lang)}/{num(len(mine), lang)}', f'ak:c:{fid}:{c["id"]}')])
+        out += ["", t("nfa", lang)]
+        rows.append([btn(t("faclist", lang), "ak:f"), btn(t("home", lang), "m:main")])
+        return "\n".join(out), rows
+    if len(ls) > BIG:
+        ls = [L for L in ls if L["course"] == cid]
     for L in ls:
         if L["course"] != cur:
             cur = L["course"]
             c = cs.get(cur, {})
-            out.append(f'\n<b>{e(c.get("title") or cur)}</b>')
+            out.append(f'\n<b>{e(ctitle(c) if c else cur)}</b>')
         mark = "🏅" if L["id"] in p["pass"] else "✅" if L["id"] in p["read"] else "▫️"
         out.append(f'{mark} {e(L["title"])} · {num(L["minutes"], lang)}′')
         rows.append([btn(f'{mark} {L["title"]}', f'ak:l:{L["id"]}:b:0')])
     out += ["", t("nfa", lang)]
-    rows.append([btn(t("faclist", lang), "ak:f"), btn(t("home", lang), "m:main")])
+    rows.append([btn(t("back_fac", lang), f"ak:c:{fid}") if cid and len(lessons_of(fid)) > BIG else btn(t("faclist", lang), "ak:f"), btn(t("home", lang), "m:main")])
     return "\n".join(out), rows
 
 
@@ -240,9 +281,10 @@ def _body(L, sec, lang):
 
 
 def lesson_view(x, lid, sec, page, lang):
-    fid, L = find_lesson(lid)
+    fid, L = find_lesson(lid, lang)
     if not L:
         return t("no_data", lang), [[btn(t("faclist", lang), "ak:f")]]
+    lid = L["id"]
     mark_read(x, lid)
     pages = _pages(_body(L, sec, lang))
     page = max(0, min(page, len(pages) - 1))
@@ -252,6 +294,10 @@ def lesson_view(x, lid, sec, page, lang):
     head.append(f'<i>{t("sec_" + sec, lang)}</i>'
                 + (f'  ({num(page + 1, lang)}/{num(len(pages), lang)})' if len(pages) > 1 else ""))
     out = head + ["", pages[page]]
+    if sec == "b" and page == 0 and L.get("card"):             # کارت سبک اطلس: اصل طلایی و درجهٔ شواهد
+        c = L["card"]
+        grade = next((f"{e(a)}: {e(b)}" for a, b in c["rows"] if a in ("درجهٔ شواهد", "پلەی بەڵگە")), "")
+        out[len(head):len(head) + 1] = ["", f'✨ <b>{e(c["golden"])}</b>'] + ([f"<i>{grade}</i>"] if grade else []) + [""]
     if sec == "x" and page == len(pages) - 1:
         out += ["", f'<i>{t("mastery", lang)}:</i> {e(L.get("mastery"))}']
 
@@ -285,16 +331,18 @@ def lesson_view(x, lid, sec, page, lang):
         jump.append(btn(t("nlesson", lang), f"ak:l:{ls[i + 1]}:b:0"))
     if jump:
         rows.append(jump)
-    rows.append([{"text": t("onsite", lang), "url": f"{SITE}/academy/{fid}/{lid}/"}])
+    ku = "/krd" if lang == "ckb" and fac_of(fid).get("ckb") else ""
+    rows.append([{"text": t("onsite", lang), "url": f"{SITE}{ku}/academy/{fid}/{lid}/"}])
     rows.append([btn(t("back_fac", lang), f"ak:c:{fid}"), btn(t("home", lang), "m:main")])
     return "\n".join(out), rows
 
 
 def quiz_view(x, lid, qi, lang, picked=None):
-    fid, L = find_lesson(lid)
+    fid, L = find_lesson(lid, lang)
     q = (L or {}).get("quiz") or []
     if not q:
         return t("no_data", lang), [[btn(t("faclist", lang), "ak:f")]]
+    lid = L["id"]
     p = prog(x)
     if qi == 0 and picked is None:
         p["qi"][lid] = [0, 0]
@@ -350,7 +398,7 @@ def route(x, val, lang):
     kind = parts[0] or "f"
     try:
         if kind == "c":
-            return courses_view(x, parts[1], lang)
+            return courses_view(x, parts[1], lang, parts[2] if len(parts) > 2 else None)
         if kind == "l":
             return lesson_view(x, parts[1], parts[2] if len(parts) > 2 else "b",
                                int(parts[3]) if len(parts) > 3 else 0, lang)

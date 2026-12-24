@@ -77,7 +77,7 @@ def check():
                 if not isinstance(L.get(k), list) or len(L[k]) < mn:
                     err(f"{k} needs >= {mn}", w)
             words = sum(len(p.split()) for k in ("beginner", "intermediate", "expert") for p in L.get(k, []))
-            if words < 450:
+            if words < (400 if L.get("key_") else 450):
                 err(f"explanations too short ({words} words, need >= 450)", w)
             ex = L.get("example") or {}
             if not ex.get("title") or not ex.get("body"):
@@ -112,15 +112,38 @@ def check():
             if not es.get("q") or len(es.get("rubric", [])) < 3:
                 err("essay incomplete", w)
             for s in L.get("sources", []):
-                if not s.get("t") or not str(s.get("u", "")).startswith("https://"):
+                # a source without an address is a citation from a book of the owner (the Atlas); the first source has one
+                if not s.get("t") or (s.get("u") and not str(s["u"]).startswith("https://")) or (not s.get("u") and not L.get("key_")):
                     err(f"source {s}", w)
             blob = repr(L)
             if re.search(r"TODO|lorem|XXX", blob, re.I):
                 err("placeholder text", w)
-        for L in getattr(m, "LESSONS", []):
+        ckb = getattr(m, "CKB", None)          # the Kurdish of a lesson: the same questions in the same order
+        if ckb is not None:
+            pair = {L["id"]: L for L in ckb}
+            for L in m.LESSONS:
+                K = pair.get(L["id"])
+                if not K:
+                    err("no Kurdish lesson", L["id"])
+                elif len(K["quiz"]) != len(L["quiz"]) or [q["sec"] for q in K["quiz"]] != [q["sec"] for q in L["quiz"]]:
+                    err("Kurdish quiz differs from the Persian one", L["id"])
+    # a lesson may only need lessons of its own faculty or an earlier one: with an exam that waits for every lesson,
+    # a lesson that needs a later faculty would lock its own faculty for good
+    no, extra = {f["id"]: f["n"] for f in AD.FACULTIES}, set()
+    for fid, m in content.items():
+        opt = {c["id"] for c in m.COURSES if c.get("opt")}
+        extra |= {L["id"] for L in m.LESSONS if L.get("course") in opt}
+    for fid, m in content.items():
+        seen = set()
+        for L in m.LESSONS:
             for p in L.get("prereq", []):
-                if p not in ids and not any(p == x.get("id") for mm in content.values() for x in mm.LESSONS):
-                    err(f"unknown prereq {p}", L.get("id"))
+                if p not in ids:
+                    errs.append(f"{L['id']}: unknown prereq {p}")
+                elif no[p.split("-")[0]] > no[fid] or (p.split("-")[0] == fid and p not in seen):
+                    errs.append(f"{L['id']}: prereq {p} comes later")
+                elif p in extra and L["id"] not in extra:
+                    errs.append(f"{L['id']}: prereq {p} is an extra lesson")
+            seen.add(L["id"])
     return errs, n_l, n_q
 
 

@@ -55,7 +55,7 @@ UI = {
 CLUSTER = {
     "f1": "base", "f2": "tech", "f3": "asset", "f4": "sec", "f5": "trade",
     "f6": "ta", "f7": "fa", "f8": "chain", "f9": "trade", "f10": "risk",
-    "f11": "tech", "f12": "trade", "f13": "ta",
+    "f11": "trade", "f12": "ta", "f13": "ta",
 }
 CLUSTERS = {
     "base":     (("بنیان‌ها", "بنەڕەتەکان", "Foundations"), "#f7931a"),
@@ -82,8 +82,8 @@ FAC_CKB = {
     "f8": "شیکاریی ئۆن‌چەین",
     "f9": "مامەڵەکردنی پیشەیی",
     "f10": "بەڕێوەبردنی سەرمایە و مەترسی",
-    "f11": "دیفای، وێب ٣ و تەکنەلۆژیای پێشکەوتوو",
-    "f12": "ODM؛ زەینیەت و ئامرازی پۆزیشن گرتن (کتێبی ئەندازیار ئومێد دەباغچی مکری)",
+    "f12": "ئەتڵەسی شێوازەکانی مامەڵە و خاڵە زێڕینەکان (کتێبی ئەندازیار ئومێد دەباغچی مکری)",
+    "f11": "ODM؛ زەینیەت و ئامرازی پۆزیشن گرتن (کتێبی ئەندازیار ئومێد دەباغچی مکری)",
     "f13": "ستراتیژی سێگۆشە و تونێل (ڕێبازی ئەندازیار ئومێد دەباغچی مکری)",
 }
 
@@ -91,7 +91,8 @@ FAC_CKB = {
 # a node on the map is a few words wide; a faculty whose title carries an attribution is drawn
 # by the method's name alone. The full title is still the page's heading and its card.
 FAC_SHORT = {
-    "f12": ("ODM؛ ذهنیت و ابزار پوزیشن", "ODM؛ زەینیەت و ئامرازی پۆزیشن", "ODM: position mindset & tools"),
+    "f12": ("اطلس سبک‌های معاملاتی", "ئەتڵەسی شێوازەکانی مامەڵە", "Atlas of trading styles"),
+    "f11": ("ODM؛ ذهنیت و ابزار پوزیشن", "ODM؛ زەینیەت و ئامرازی پۆزیشن", "ODM: position mindset & tools"),
     "f13": ("استراتژی مثلثات و تونل", "ستراتیژی سێگۆشە و تونێل", "The Triangles & Tunnel method"),
 }
 
@@ -139,11 +140,11 @@ FAC_SUM = {
             " دراوی بەردەست و لای بەرامبەر، لیڤەرج، پەیوەندی، جیاوازکردن و پلانی قەیران.",
             "Risk capital and fixed risk, position sizing, drawdown control, liquidity and counterparty"
             " risk, leverage, correlation, diversification and crisis plans."),
-    "f11": ("قەرزدانی نائاوەندی، حەوزی دراوی بەردەست و زەرەری ناجێگیر، یێلد فارمینگ، ستەیکینگ و"
-            " ڕیستەیکینگ، DAO، NFT، RWA، بەڵگەی ZK، ڕۆڵئاپ، MEV و ئاسایشی گرێبەست.",
-            "Decentralised lending, liquidity pools and impermanent loss, yield farming, staking and"
-            " restaking, DAOs, NFTs, RWAs, ZK proofs, rollups, MEV and contract security."),
-    "f12": ("کتێبی ODM بەش بە بەش، هەر بەشێک بە فیلمێکی فێرکاری: نەخشەی مامەڵە، تێچووی ڕاستەقینە و قەبارە بە پێی مەترسی،"
+    "f12": ("کتێبی ئەتڵەس شێواز بە شێواز: یاسا، بنەمای زێڕین، ڕژێم، چوونەژوورەوە و هەڵوەشانەوە، تێچوو و پلەی بەڵگەی"
+            " هەر شێوازێک، لەگەڵ ئەنجامی تاقیکردنەوەکان، تەنانەت کاتێک نەرێنین.",
+            "The Atlas, style by style: the rule, the golden principle, the regime, entry and invalidation, the cost and the"
+            " grade of evidence of each trading style, with the test results, negative ones included."),
+    "f11": ("کتێبی ODM بەش بە بەش، هەر بەشێک بە فیلمێکی فێرکاری: نەخشەی مامەڵە، تێچووی ڕاستەقینە و قەبارە بە پێی مەترسی،"
             " کوالیتیی داتا، ئاماری پلان، شەش فلتەر، ستۆپ و دەرچوون، دۆخی بازاڕ، دروستکردنی پۆزیشن، دەروونناسی و ژۆرناڵ.",
             "The ODM book chapter by chapter, each with a teaching film: the trade plan, real costs and risk-based sizing,"
             " data quality, plan statistics, six filters, stops and exits, market context, building a position, psychology and the journal."),
@@ -250,14 +251,14 @@ LES_CKB = {
 # keys are the group ids in learn_data.GROUPS
 GLOS = {
     "f1": ["basics", "macro"], "f2": ["basics"], "f3": ["basics"], "f4": ["defi"],
-    "f5": ["risk", "deriv"], "f6": ["ta"], "f7": ["basics", "macro"], "f8": ["deriv"],
-    "f9": ["risk", "ta"], "f10": ["risk"], "f11": ["defi", "deriv"], "f12": ["risk", "ta"],
+    "f5": ["risk", "deriv"], "f6": ["ta"], "f7": ["basics", "macro", "defi"], "f8": ["deriv"],
+    "f9": ["risk", "ta"], "f10": ["risk"], "f11": ["risk", "ta"], "f12": ["ta", "risk"],
     "f13": ["mokri", "ta"],
 }
 # learn-path level per faculty (ids in learn_data.LEVELS)
 PATH = {"f1": "l1", "f2": "l1", "f3": "l1", "f4": "l1", "f5": "l1",
         "f6": "l2", "f7": "l3", "f8": "l3", "f9": "l3", "f10": "l3",
-        "f11": "l3", "f12": "l3", "f13": "l2"}
+        "f11": "l3", "f12": "l2", "f13": "l2"}
 
 # ---------------------------------------------------------------- site tools per faculty
 # (url, fa, ckb, en) — every url is checked against the built site before it is written
@@ -292,9 +293,10 @@ TOOLS = {
     "f10": [(LAB + "#calc-size", "حجم پوزیشن", "قەبارەی پۆزیشن", "Position size"),
             (LAB + "#calc-rr", "ریسک به بازده", "مەترسی بۆ قازانج", "Risk/reward"),
             (LAB + "#calc-pnl", "سود و زیان", "قازانج و زەرەر", "Profit & loss")],
-    "f11": [("/encyclopedia/", "دانشنامهٔ بازارهای مالی", "زانستنامەی بازاڕە داراییەکان", "Encyclopedia of financial markets"),
-            ("/sectors/", "بخش‌های بازار", "بەشەکانی بازاڕ", "Market sectors")],
-    "f12": [("/market/", "بازار زنده و اندیکاتور ODM", "بازاڕی زیندوو و ئیندیکاتۆری ODM", "Live market & the ODM indicator"),
+    "f12": [("/market/", "بازار زنده و شبیه‌ساز استراتژی", "بازاڕی زیندوو و تاقیکەرەوەی ستراتیژی", "Live market & strategy tester"),
+            (LAB + "#backtest", "بک‌تست", "بەکتێست", "Backtest"),
+            (LAB + "#journal", "ژورنال معاملاتی", "ژۆرناڵی مامەڵە", "Trading journal")],
+    "f11": [("/market/", "بازار زنده و اندیکاتور ODM", "بازاڕی زیندوو و ئیندیکاتۆری ODM", "Live market & the ODM indicator"),
             (LAB + "#calc-size", "حجم پوزیشن", "قەبارەی پۆزیشن", "Position size"),
             (LAB + "#journal", "ژورنال معاملاتی", "ژۆرناڵی مامەڵە", "Trading journal")],
     "f13": [("/academy/f13/", "دانشکدهٔ روش مهندس امید دباغچی مکری", "کۆلێژی ڕێبازی ئەندازیار ئومێد دەباغچی مکری", "The Mokri-method faculty"),
