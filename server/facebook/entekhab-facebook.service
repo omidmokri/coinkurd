@@ -1,0 +1,26 @@
+# Author: Omid Dabbaghchi Mokri
+[Unit]
+Description=Entekhab TV on the Facebook Page
+After=docker.service network-online.target
+Wants=network-online.target
+[Service]
+ExecStart=/usr/bin/python3 -I /opt/entekhab/facebook/live.py run
+Restart=always
+RestartSec=30
+Nice=10
+MemoryMax=150M
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+StateDirectory=entekhab-facebook
+StateDirectoryMode=0700
+ReadWritePaths=/etc/entekhab/facebook
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# entekhab-facebook: Entekhab TV on the Facebook Page.   Author: Omid Dabbaghchi Mokri
+# status | setup | on | off | check | logs | remove
+set -u
+S=/etc/entekhab/facebook/on; P=(python3 -I /opt/entekhab/facebook/live.py)
+[ "$(id -u)" = 0 ] || { echo "run as root"; exit 1; }
+on() { install -m 600 /dev/null "$S" && systemctl enable --now entekhab-facebook >/dev/null 2>&1 && echo "[OK] ON: it waits for 100 followers and then goes live by itself (off again: entekhab-facebook off)"; }
+case "${1:-status}" in
+  status) echo "service: $(systemctl is-active entekhab-facebook)"; "${P[@]}" status ;;
+  setup)  "${P[@]}" setup && on ;;
+  on)     [ -s /etc/entekhab/facebook/page.json ] || { echo "no Page key yet; run: entekhab-facebook setup"; exit 1; }; on ;;
+  off)    rm -f "$S"; echo "[OK] OFF: a running Facebook live ends within half a minute. YouTube and Instagram are not touched" ;;
+  check)  "${P[@]}" probe || exit 1; echo "processor: $(nproc) cores, load $(cut -d' ' -f1-3 /proc/loadavg)"
+          docker logs --tail 400 entekhab-stream 2>&1 | grep '#state' | tail -2 | sed 's/^/YouTube: /' ;;
+  logs)   journalctl -u entekhab-facebook -n 40 --no-pager -o cat ;;
+  remove) rm -f "$S"; sleep 25; systemctl disable --now entekhab-facebook >/dev/null 2>&1
+          rm -f /etc/systemd/system/entekhab-facebook.service /etc/entekhab/facebook/page.json /opt/entekhab/facebook/live.py /var/lib/entekhab-facebook/state.json /usr/local/bin/entekhab-facebook
+          systemctl daemon-reload; echo "[OK] removed, the Page key too" ;;
+  *)      echo "entekhab-facebook status | setup | on | off | check | logs | remove" ;;
+esac
