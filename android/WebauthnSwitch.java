@@ -9,6 +9,7 @@
 package org.chromium.support_lib_boundary;
 
 import android.os.Build;
+import android.util.Log;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 
@@ -32,6 +33,7 @@ interface WebSettingsBoundaryInterface {
 }
 
 public final class WebauthnSwitch {
+    private static final String TAG = "EntekhabPasskey";
     private static final int FOR_APP = 1;      // 0 off · 1 for the app's own site · 2 for browsers
 
     private WebauthnSwitch() { }
@@ -45,12 +47,17 @@ public final class WebauthnSwitch {
                 .getDeclaredMethod("createWebViewProviderFactory");
             WebViewProviderFactoryBoundaryInterface f =
                 as(WebViewProviderFactoryBoundaryInterface.class, (InvocationHandler) make.invoke(null));
-            if (!Arrays.asList(f.getSupportedFeatures()).contains("WEB_AUTHENTICATION")) return false;
+            if (!Arrays.asList(f.getSupportedFeatures()).contains("WEB_AUTHENTICATION")) {
+                Log.i(TAG, "this WebView has no passkeys for apps");
+                return false;
+            }
             WebSettingsBoundaryInterface s = as(WebSettingsBoundaryInterface.class,
                 as(WebkitToCompatConverterBoundaryInterface.class, f.getWebkitToCompatConverter()).convertSettings(settings));
             s.setWebauthnSupport(FOR_APP);
+            Log.i(TAG, "mode " + s.getWebauthnSupport());
             return s.getWebauthnSupport() == FOR_APP;
         } catch (Throwable t) {                // an older or a different WebView: the app works as before, without passkeys
+            Log.i(TAG, "not available: " + t);
             return false;
         }
     }

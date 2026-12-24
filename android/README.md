@@ -56,7 +56,6 @@ and later with a recent WebView). When they are on, the user agent ends with `En
 the passkey button; otherwise everything stays as before. Three things have to agree, or Android or the account service
 refuses: the APK's signing certificate, `get_login_creds` in `/.well-known/assetlinks.json`, and the app's origin
 (`android:apk-key-hash:…`, the base64url SHA-256 of that certificate) in `EXTRA_ORIGINS` of `cloudflare/account`.
-The same version opens the link that comes back from a sign-in also when Android had closed the app meanwhile.
 Test (emulator, throwaway key, stand-in account service): `.github/workflows/android-signin-test.yml`.
 
 ## Licence

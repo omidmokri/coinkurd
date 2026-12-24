@@ -1854,3 +1854,5 @@ is untouched.
   and the link back from a sign-in is kept when Android had closed the app. The account page shows the passkey button only
   when the app says it has it (`EntekhabPasskey/1`). `assetlinks.json` lets the released app use entekhab.net passkeys.
   Before the release: `EXTRA_ORIGINS` of the account Worker must hold the app's origin (see `cloudflare/account/wrangler.toml`).
+- 2026-12-24 · correction to the entries above: the emulator test shows that the link back from a sign-in was not lost when
+  Android had closed the app (Android hands it to `onNewIntent` after the page is restored), so `onCreate` stays as it was.

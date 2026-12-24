@@ -18,13 +18,14 @@ closed() {   # $1 step number, $2 name, $3 must it work: the phone closes the ap
   if seen "hand/redeem.*$code" 30; then say "$2: the app took the code"; else say "$2: the app did NOT take the code"; [ "$3" = no ] || bad=1; fi
 }
 adb install -r "$1"; go "$S/me/?s=0"; seen "REPORT .*s=0&" 60 || sleep 20
-closed 1 "before, app closed by Android" no
+closed 1 "before, app closed by Android" yes
 echo "--- update over the older version"; adb install -r "$2" || bad=1
 adb shell dumpsys package $P | grep -E "versionName|firstInstallTime|lastUpdateTime"
 closed 2 "after, app closed by Android" yes
 a=$(grep "REPORT .*s=0&" $L | grep -o '"mark": "[0-9]*"' | tail -1); b=$(grep "REPORT .*s=2&" $L | grep -o '"mark": "[0-9]*"' | tail -1)
 if [ -n "$a" ] && [ "$a" = "$b" ]; then say "update: installed over the older version, the data is kept"; else say "update: data NOT kept ($a / $b)"; bad=1; fi
 grep "REPORT .*s=1&" $L | grep -q '"tile": false' && say "before: no passkey button in the app"
+adb logcat -d -s EntekhabPasskey | tail -2
 curl -s -X POST -d '{}' http://127.0.0.1:8002/reset >/dev/null; go "$S/me/?s=3"; seen "REPORT .*s=3&" 40
 if grep "REPORT .*s=3&" $L | grep -q '"tile": true'; then say "after: passkey button is in the app"; else say "after: NO passkey button in the app"; bad=1; fi
 # this throwaway app is not in anybody's assetlinks.json, so Android must refuse the passkey itself: that it answers shows the way is open

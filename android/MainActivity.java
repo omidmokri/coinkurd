@@ -79,7 +79,6 @@ import java.util.Locale;
 public class MainActivity extends Activity implements MeshService.Listener {
 
     private static final String HOME = "https://entekhab.net/";
-    private static final String KEPT_LINK = "ek_link";
     private static final int REQ_FILE = 41;
     private static final int REQ_SAVE = 42;
     private static final int REQ_BT = 43;
@@ -152,18 +151,12 @@ public class MainActivity extends Activity implements MeshService.Listener {
         splash.setClickable(true);
         root.addView(splash, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
-        // A link that opens the app again after Android closed it (the way back from a sign-in) wins over the kept page;
-        // the link the app was first opened with is not opened a second time, nor is a spent sign-in link (Omid Dabbaghchi Mokri)
-        String deep = linkFrom(getIntent());
-        boolean seen = deep != null && ((getIntent().getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0
-            || saved != null && deep.equals(saved.getString(KEPT_LINK)));
-        if (seen && deep.contains("#ek_")) deep = null;
         boolean restored = saved != null && web.restoreState(saved) != null;
-        if (!restored || deep != null && !seen) {
-            boolean guard = guardLink(deep);
-            if (guard) { startActivity(new Intent(this, screenFor(deep))); deep = null; }
-            if (!restored || !guard) web.loadUrl(deep != null ? deep : HOME);
-        }
+        if (!restored) {
+            String deep = linkFrom(getIntent());
+            if (guardLink(deep)) { startActivity(new Intent(this, screenFor(deep))); deep = null; }
+            web.loadUrl(deep != null ? deep : HOME);
+        }                                                 // a new link on a restored page comes through onNewIntent
         ui.postDelayed(revealTask, 8000);                 // never keep the splash forever
         if (MeshService.wanted(this) && meshPerms()) MeshService.start(this);   // the user left the nearby chat on
     }
@@ -197,7 +190,6 @@ public class MainActivity extends Activity implements MeshService.Listener {
     protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
         if (web != null) web.saveState(out);
-        out.putString(KEPT_LINK, linkFrom(getIntent()));
     }
 
     @Override
