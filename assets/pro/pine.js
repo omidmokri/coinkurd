@@ -24,10 +24,17 @@
   var FONT = { tiny: 9, small: 11, normal: 13, large: 17, huge: 23, auto: 13 };
   var SHP = { tiny: 7, small: 11, normal: 15, large: 22, huge: 30 };
   function fontOf(sz, ff, fm) {
-    var px = FONT[String(sz || 'normal').replace(/^size_/, '')] || 13, f = String(fm || '');
+    var px = fpx(sz), f = String(fm || '');
     return (/italic/.test(f) ? 'italic ' : '') + (/bold/.test(f) ? 'bold ' : '') + px + 'px ' + (/mono/.test(ff || '') ? 'monospace' : '-apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,Ubuntu,sans-serif');
   }
-  function fpx(sz) { return FONT[String(sz || 'normal').replace(/^size_/, '')] || 13; }
+  /* a size given as a number (Pine v6: text_size = 14) is that many pixels, as TradingView draws it (measured there: a table
+     cell of 14 is 14 px Trebuchet MS); it was drawn at 13 whatever the number (Omid Dabbaghchi Mokri) */
+  function fpx(sz) { var k = String(sz == null || sz === '' ? 'normal' : sz).replace(/^size_/, ''); return FONT[k] || (/^\d{1,3}(\.\d+)?$/.test(k) && +k > 0 ? Math.max(1, Math.min(96, Math.round(+k))) : 13); }
+  /* the direction of a table cell's text, by the rule TradingView's own tables use (read there from the canvas): right to
+     left only when no left-to-right letter, mark or emoji stands before the first Arabic or Hebrew letter: «⚡ قدرت» is, «🧭 رژیم» is
+     not. Labels and shapes are always drawn left to right there (Omid Dabbaghchi Mokri) */
+  var RTL1 = /^[^A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02B8\u0300-\u0590\u0900-\u1FFF\u200E\u2C00-\uD801\uD804-\uD839\uD83C-\uDBFF\uF900-\uFB1C\uFE00-\uFE6F\uFEFD-\uFFFF]*[\u0591-\u06EF\u06FA-\u08FF\u200F\uD802-\uD803\uD83A-\uD83B\uFB1D-\uFDFF\uFE70-\uFEFC]/;
+  function dirOf(tx) { return RTL1.test(String(tx || '')) ? 'rtl' : 'ltr'; }
   function dash(st, w) { st = String(st || ''); return /dot/.test(st) ? [Math.max(1, w), Math.max(2, w * 2)] : /dash/.test(st) ? [Math.max(4, w * 4), Math.max(3, w * 3)] : []; }
 
   /* ---- the visitor's own changes on the Style tab, kept with the chart (x.pn.ps): per output, shown or not, colours
@@ -43,6 +50,10 @@
     if (cc) { var k = cc[1][i]; c = k == null ? null : cc[0][k] || null; }
     return c ? o.e.mc(c) : null;
   }
+
+  /* the drawings that are hidden: the visitor's own choice on the Style tab, else what the script's owner keeps hidden on
+     TradingView (ours.js, HIDE0: the order marks of a strategy that draws its own) (Omid Dabbaghchi Mokri) */
+  function hid(g) { return g.ps.dr || (I.DEF[g.x.id] || {}).dr0 || {}; }
 
   /* ---- building: the series of each output on its pane, an invisible anchor on each pane that holds the drawings */
   function build(cell, x, pi0, sc) {
@@ -154,14 +165,19 @@
     var area = e.s === 'area' || e.s === 'areabr', col = e.s === 'columns';
     for (i = 0; i < pts.length; i++) {
       var q = pts[i]; if (q.value == null) continue;
-      /* a line's piece from one bar to the next takes the colour of the bar it ends on, as on TradingView */
-      var nx = pts[i + 1] && pts[i + 1].value != null ? pts[i + 1]._c : q._c;
+      /* a line's piece from one bar to the next takes the colour of the bar it ends on, as on TradingView; after the last bar
+         before a gap (style_linebr, style_steplinebr, style_areabr) there is no piece at all: the chart library joins the two
+         sides of a gap, so that piece is drawn in no colour (Omid Dabbaghchi Mokri) */
+      var gap = brk && i + 1 < pts.length && pts[i + 1].value == null, nx = gap ? CLEAR : pts[i + 1] && pts[i + 1].value != null ? pts[i + 1]._c : q._c;
       if (col || e.s === 'histogram' || e.s === 'cross' || e.s === 'circles') q.color = q._c;
-      else if (area) { q.topLineColor = nx; q.bottomLineColor = nx; }
+      else if (area) { q.topLineColor = nx; q.bottomLineColor = nx; if (gap) q.topFillColor1 = q.topFillColor2 = q.bottomFillColor1 = q.bottomFillColor2 = CLEAR; }
       else q.color = nx;
-      if (!p.cc) delete q.color;
+      if (!p.cc && !gap) delete q.color;
       delete q._c;
     }
+    /* a stepped line would still climb from the old level to the new one on the first bar after a gap, in that bar's colour:
+       the empty bar before it takes the new level unseen, so nothing is left to climb */
+    if (brk && /^step/.test(e.s)) for (i = pts.length - 2; i > 0; i--) if (pts[i].value == null && pts[i + 1].value != null) { pts[i] = { time: pts[i].time, value: pts[i + 1].value, color: CLEAR }; i--; }
     return pts;
   }
   function candleData(g, o) {
@@ -213,7 +229,7 @@
     });
     if (g.osc && k === 0 && z === 'top') tables(g, 0);
     if (k !== g.dk) return;
-    var sc = g.sc, ds = g.ps.dr || {};
+    var sc = g.sc, ds = hid(g);
     if (z === 'bottom') { if (sc.LF && !ds.lf) sc.LF.forEach(function (f) { linefill(C, f); }); if (sc.B && !ds.b) sc.B.forEach(function (b) { box(C, b, 1); }); }
     if (z === 'top') {
       if (sc.PL && !ds.pl) sc.PL.forEach(function (p) { poly(C, p); });
@@ -295,7 +311,7 @@
   }
   function textBlock(ctx, txt, x, y, font, color, align, base) {
     var ln = String(txt).split('\n'), lh = parseFloat(/(\d+(?:\.\d+)?)px/.exec(font)[1]) * 1.25;
-    ctx.font = font; ctx.fillStyle = color; ctx.textAlign = align || 'center'; ctx.textBaseline = 'middle';
+    ctx.font = font; ctx.fillStyle = color; ctx.textAlign = align || 'center'; ctx.textBaseline = 'middle'; ctx.direction = 'ltr';
     var y0 = base === 'top' ? y + lh / 2 : base === 'bottom' ? y - lh * (ln.length - 0.5) : y - lh * (ln.length - 1) / 2;
     ln.forEach(function (s, i) { ctx.fillText(s, x, y0 + i * lh); });
     return lh * ln.length;
@@ -471,7 +487,7 @@
     g.tblRaf = requestAnimationFrame(function () { g.tblRaf = 0; if (!g.dead) placeTables(g, k); });
   }
   function placeTables(g, k) {
-    var sc = g.sc, ds = g.ps.dr || {}, host = g.cell.box, pn = g.cell.chart.panes()[k], pe = pn && pn.getHTMLElement && pn.getHTMLElement();
+    var sc = g.sc, ds = hid(g), host = g.cell.box, pn = g.cell.chart.panes()[k], pe = pn && pn.getHTMLElement && pn.getHTMLElement();
     var wrap = g.tbl[k];
     if (!sc.T || ds.t || !pe || !host) { if (wrap) wrap.hidden = true; return; }
     if (!wrap) {
@@ -484,6 +500,9 @@
     wrap.hidden = false;
     var hr = host.getBoundingClientRect(), cw = plotRect(pe);
     wrap.style.left = (cw.left - hr.left) + 'px'; wrap.style.top = (cw.top - hr.top) + 'px'; wrap.style.width = cw.width + 'px'; wrap.style.height = cw.height + 'px';
+    /* table.cell(width=, height=) are per cent of the pane, not of the table (Omid Dabbaghchi Mokri) */
+    var ws = Math.round(cw.width) + 'x' + Math.round(cw.height);
+    if (wrap._ws !== ws) { wrap._ws = ws; Array.prototype.forEach.call(wrap.querySelectorAll('td[data-w],td[data-h]'), function (e) { var w = +e.getAttribute('data-w'), h = +e.getAttribute('data-h'); e.style.boxSizing = 'border-box'; if (w > 0) { e.style.width = e.style.minWidth = Math.round(w * cw.width / 100) + 'px'; } if (h > 0) e.style.height = Math.round(h * cw.height / 100) + 'px'; }); }
   }
   /* Omid's rule (2026-12-20): with several of his scripts on one chart, their signature (Digital Gold ❤ ₿itcoin ❤,
      In Crypto We Trust, «symbol | Coin_Kurd | timeframe») shows once, from the first of them on the chart; every other
@@ -495,7 +514,7 @@
   }
   function brandSync(cell) {
     var all = cell && cell.series ? Object.keys(cell.series).map(function (u) { return cell.series[u] && cell.series[u].pine; }) : [], owner = null;
-    all.forEach(function (g) { if (!owner && g && !g.dead && !(g.ps.dr || {}).t && hasBrand(g)) owner = g; });
+    all.forEach(function (g) { if (!owner && g && !g.dead && !hid(g).t && hasBrand(g)) owner = g; });
     var seen = {};                                       /* the same words twice from the one shown are shown once too */
     all.forEach(function (g) {
       if (!g || g.dead) return;
@@ -519,7 +538,7 @@
     var el = document.createElement('table'); el.className = 'pm-ptb'; el.setAttribute('dir', 'ltr');
     el.style.cssText = 'position:absolute;border-collapse:separate;border-spacing:' + (t.bw ? t.bw : 0) + 'px;' + (t.bg ? 'background:' + rgba(t.bg) + ';' : '') + (t.fw ? 'outline:' + t.fw + 'px solid ' + (rgba(t.fc || '#00000000') || 'transparent') + ';outline-offset:-' + t.fw + 'px;' : '') +
       (t.bw ? 'background-color:' + (rgba(t.bc || '#00000000') || 'transparent') + ';' : '') +
-      (p[0] === 0 ? 'left:6px;' : p[0] === 2 ? 'right:6px;' : 'left:50%;') + (p[1] === 0 ? 'top:6px;' : p[1] === 2 ? 'bottom:6px;' : 'top:50%;') + (p[0] === 1 || p[1] === 1 ? 'transform:translate(' + (p[0] === 1 ? '-50%' : '0') + ',' + (p[1] === 1 ? '-50%' : '0') + ');' : '');
+      (p[0] === 0 ? 'left:10px;' : p[0] === 2 ? 'right:10px;' : 'left:50%;') + (p[1] === 0 ? 'top:10px;' : p[1] === 2 ? 'bottom:10px;' : 'top:50%;') + (p[0] === 1 || p[1] === 1 ? 'transform:translate(' + (p[0] === 1 ? '-50%' : '0') + ',' + (p[1] === 1 ? '-50%' : '0') + ');' : '');
     var by = {}, mx = { r: (t.nr | 0) || 1, c: (t.nc | 0) || 1 }, cover = {};
     t.cells.forEach(function (c) { by[c.r + ',' + c.c] = c; mx.r = Math.max(mx.r, c.r + 1); mx.c = Math.max(mx.c, c.c + 1); if (c.mc != null || c.mr != null) for (var rr = c.r; rr <= (c.mr != null ? c.mr : c.r); rr++) for (var cc = c.c; cc <= (c.mc != null ? c.mc : c.c); cc++) if (rr !== c.r || cc !== c.c) cover[rr + ',' + cc] = 1; });
     /* rows and columns with no cell at all take no room, as on TradingView */
@@ -539,8 +558,14 @@
           if (z.mc != null && z.mc > c) td.colSpan = z.mc - c + 1;
           if (z.mr != null && z.mr > r) td.rowSpan = z.mr - r + 1;
           var bg = z.bg ? rgba(z.bg) : t.bg ? rgba(t.bg) : 'transparent';
+          td.setAttribute('dir', dirOf(z.tx));
+          /* a size given as a number: TradingView's cell is the text's own height with a third of it (2 px at least) around it
+             (measured there: 1 → 5 px, 12 → 20, 14 → 24, 20 → 34 high) (Omid Dabbaghchi Mokri) */
+          var nts = /^\d{1,3}(\.\d+)?$/.test(String(z.ts)) && +z.ts > 0 ? fpx(z.ts) : 0, pd = nts ? Math.max(2, Math.round(nts / 3)) : 0;
+          if (nts && !z.tx) td.textContent = '\u200b';
           td.style.cssText = 'background:' + bg + ';color:' + (rgba(z.tc || '#000000ff') || '#000') + ';font:' + fontOf(z.ts === 'auto' || !z.ts ? 'normal' : z.ts, z.ff, z.fm) + ';text-align:' + (/left/.test(z.ha || '') ? 'left' : /right/.test(z.ha || '') ? 'right' : 'center') +
-            ';vertical-align:' + (/top/.test(z.va || '') ? 'top' : /bottom/.test(z.va || '') ? 'bottom' : 'middle') + ';padding:2px 6px;white-space:pre;line-height:1.25;' + (num(z.w) ? 'width:' + z.w + '%;' : '') + (num(z.h) ? 'height:' + z.h + '%;' : '');
+            ';vertical-align:' + (/top/.test(z.va || '') ? 'top' : /bottom/.test(z.va || '') ? 'bottom' : 'middle') + ';padding:' + (nts ? (pd - nts / 8) + 'px ' + pd + 'px' : num(z.w) && z.w > 0 && !z.tx ? '2px 0' : '2px 6px') + ';white-space:pre;line-height:' + (nts ? nts * 1.25 + 'px' : '1.25') + ';';
+          if (num(z.w) && z.w > 0) td.setAttribute('data-w', z.w); if (num(z.h) && z.h > 0) td.setAttribute('data-h', z.h);
           if (z.tt) td.title = z.tt;
         } else td.style.cssText = 'padding:0';
         tr.appendChild(td);
@@ -712,8 +737,8 @@
     DR.forEach(function (z) {
       if (!sc[z[0]] || !sc[z[0]].length) return;
       var row = h('<label class="pm-sr pm-psr"></label>'), ch = h('<input type="checkbox">'), nm = h('<b></b>');
-      W.ps.dr = W.ps.dr || {}; ch.checked = !W.ps.dr[z[1]]; nm.textContent = T(z[2]);
-      ch.onchange = function () { W.ps.dr = W.ps.dr || {}; if (ch.checked) delete W.ps.dr[z[1]]; else W.ps.dr[z[1]] = 1; apply(); };
+      var dr0 = (I.DEF[x.id] || {}).dr0 || {}, cur0 = W.ps.dr || dr0; ch.checked = !cur0[z[1]]; nm.textContent = T(z[2]);
+      ch.onchange = function () { W.ps.dr = W.ps.dr || Object.assign({}, dr0); if (ch.checked) delete W.ps.dr[z[1]]; else W.ps.dr[z[1]] = 1; apply(); };
       row.appendChild(ch); row.appendChild(nm); fst.appendChild(row);
     });
     var oh = h('<h4 class="pm-h4"></h4>'); oh.textContent = T('pn_output'); fst.appendChild(oh);

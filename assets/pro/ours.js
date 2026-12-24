@@ -33,6 +33,10 @@
     'kurdistani-ai-enter': { fa: 'بخشی که جدول داخلیش روی سرور خالی می‌مونه خاموشه؛ بقیه کامل کار می‌کنه.', en: 'The part whose internal table stays empty on the server is off; the rest runs in full.' },
     'kurdistani-all-in-one': { fa: 'ATR از تابع داخلی خود پاین گرفته میشه، نه از کتابخونهٔ Trendoscope.', en: 'ATR comes from Pine\'s built-in function, not from the Trendoscope library.' }
   };
+  /* parts he keeps hidden on TradingView start hidden here too (pine.js, hid): the Mokri strategy writes its own entry, exit and
+     step labels, so the tester's order marks on top of them only cover the candles; the Style tab shows them
+     (Omid Dabbaghchi Mokri) */
+  var HIDE0 = { 'kurdistani-mokri-strategy': { tr: 1 } };
   function hide(o, k, v) { Object.defineProperty(o, k, { value: v, enumerable: false }); }   /* kept out of CSV export and loops over plots */
 
   function reg(L) {
@@ -46,7 +50,7 @@
       var en = String(x.name.en || x.id).slice(0, 60), fa = String(x.name.fa || en).slice(0, 60);
       META[id] = { id: x.id, tfs: tfs };
       I.DEF[id] = {
-        pane: x.style.pane === 'own' || OSC[x.id] ? true : undefined, osc: OSC[x.id] ? 1 : undefined, p: {}, ours: 1, segs: 1, barcol: x.style.bars === true ? 1 : undefined,
+        pane: x.style.pane === 'own' || OSC[x.id] ? true : undefined, osc: OSC[x.id] ? 1 : undefined, dr0: HIDE0[x.id], p: {}, ours: 1, segs: 1, barcol: x.style.bars === true ? 1 : undefined,
         plots: (keys.length ? keys : ['_']).map(function (k) { var l = sl[k] || {}; return [k, 'line', HEX.test(l.color || '') ? l.color : '#94a3b8', Math.min(4, Math.max(1, (l.width | 0) || 1.5))]; }),
         shapes: [{ key: '_b', below: true, color: '#34d399', text: 'Buy' }, { key: '_s', below: false, color: '#ff5a4d', text: 'Sell' }, { key: '_x', below: false, color: '#f4b400', text: 'Exit' }]
       };

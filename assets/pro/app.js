@@ -6222,6 +6222,21 @@
     de.style.setProperty('--pm-bg', st.look.bg); root.classList.toggle('pm-light', isLight()); cells.forEach(setWatermark);
     /* /market/#lang and /market/#cur open the language or currency menu (the bot's «50 languages» button) */
     if (/^#(lang|cur)$/.test(location.hash)) { var mh = location.hash.slice(1); history.replaceState(null, '', location.pathname + location.search); setTimeout(mh === 'lang' ? langDialog : curDialog, 300); }
+    /* /market/#ours=<id> (the «live chart» button on /indicators/) puts one of Coin_Kurd's own indicators on the open chart,
+       or shows it again when it is there but hidden; &s=BTC&tf=4h also picks the market and the timeframe. Nothing else on the
+       chart changes (Omid Dabbaghchi Mokri) */
+    var om = /^#ours=([a-z0-9][a-z0-9-]{1,40})(?:&s=([A-Z0-9_]{1,24}))?(?:&tf=(\d{1,3}[mhdwM]))?$/.exec(location.hash);
+    if (om) {
+      history.replaceState(null, '', location.pathname + location.search);
+      var oid = 'our_' + om[1].replace(/[^a-z0-9]/g, ''), otr = 0;
+      (function owait() {
+        if (!I.DEF[oid] || !active() || !active().bars || !active().bars.length) { if (otr++ < 60) setTimeout(owait, 500); return; }
+        var oc = active(), has = oc.cfg.inds.filter(function (x) { return x.id === oid; })[0];
+        if (om[2] && SYM_RE.test(om[2]) && oc.cfg.sym !== om[2]) applySym(om[2]);
+        if (om[3] && P.parseTF(om[3]) && oc.cfg.tf !== om[3]) applyTF(om[3]);
+        if (!has) addInd(oc, oid); else if (has.off) { has.off = false; oc.indsChanged(); }
+      })();
+    }
     /* a chart restored from storage, a file or a link on a coin the site has no logo for moves to BTC (the rule above,
        once the logo index is known). Its drawings stay saved (owner 2026-12-13: drawings are never deleted for him) */
     P.logos().then(function (L) {

@@ -3000,6 +3000,65 @@ for code, mark, seo in (("de", "ᴰᴱ ", True), ("iw", "עב ", True), ("jp", "
     await ctx.close();
   }
 
+  /* ---------- a script's full picture (scene v3, pine.js) with what Pine v6 scripts use: text sizes given as numbers, per cent
+     widths, right-to-left cells, lines with gaps, parts hidden by default. The sizes are the ones measured on TradingView's own
+     canvas (a cell of 14 is 24 px high, of 12 is 20, of 20 is 34, a separator of 1 is 5). (Omid Dabbaghchi Mokri) */
+  if (!ONLY || ONLY === 'pine') for (const [vw, vh, lang, sh] of [[1280, 860, 'fa', 0], [1280, 860, 'en', 0], [390, 844, 'fa', 1]]) {
+    const tag = `pine ${lang} ${vw}${sh ? ' shell' : ''}`, e0 = errors.length;
+    const ctx = await browser.newContext(Object.assign({ viewport: { width: vw, height: vh }, deviceScaleFactor: sh ? 2 : 1, locale: 'en-US', timezoneId: 'Asia/Tehran', serviceWorkers: 'block' },
+      sh ? { isMobile: true, hasTouch: true, userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36' } : {}));
+    const page = await ctx.newPage();
+    page.on('pageerror', e => errors.push(`[${tag}] pageerror: ${e.message}\n${(e.stack || '').split('\n').slice(0, 4).join('\n')}`));
+    page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|ERR_FAILED|net::|has been blocked by CORS policy/.test(m.text())) errors.push(`[${tag}] console: ${m.text()}`); });
+    await mockNet(page, { rest: 0, ws: 0, msgs: 0 });
+    const FX = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/fixtures/pine_scene.json'), 'utf8'));
+    await page.goto(`${base}/market/?lang=${lang}${sh ? '&mshell=1' : ''}`, { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => window.PRO && PRO.app && PRO.app.cells().length && PRO.app.cells()[0].disp.length > 100, null, { timeout: 25000 });
+    await page.waitForTimeout(1200);
+    const r = await page.evaluate(async FX => {
+      const P = PRO, I = P.ind, c = P.app.active(), id = 'our_pinetest', wait = ms => new Promise(z => setTimeout(z, ms));
+      c.cfg.inds = []; c.indsChanged(); c.setTF('4h'); await wait(1500);
+      const b = c.bars.slice(-300), n = b.length, u = 14400, v = b.map((q, i) => (i % 60 < 20 ? +(q.c * 1.01).toFixed(2) : null)), last = b[n - 1];
+      const at = k => b[n - 1 - k];
+      const sc = Object.assign(JSON.parse(JSON.stringify(FX)), { v: 3, a: last.t, x: [b[0].t, u].concat(b.slice(1).map((q, i) => Math.round((q.t - b[i].t) / u))),
+        p: [{ t: 'Entry', k: 'p', s: 'linebr', w: 1, c: '#8593b0ff', d: 'panedata_window', v }, { t: 'Stop', k: 'p', s: 'steplinebr', w: 2, c: '#ff4f72ff', d: 'panedata_window', v: v.map(q => q && +(q * 0.98).toFixed(2)), cc: [['#ff4f72ff', '#22e3a5ff'], v.map((q, i) => (q ? i % 2 : null))] }],
+        G: [{ x1: at(90).t, y1: at(90).h, x2: at(5).t, y2: at(5).h, c: '#f23645ff', st: 'style_solid', w: 2 }], B: [{ l: at(40).t, t: at(40).h * 1.01, r: at(20).t, b: at(40).l * 0.99, bc: '#ffc857ff', bs: 'style_solid', bw: 1, bg: '#ffc85720' }],
+        L: FX.L.map((z, i) => Object.assign({}, z, { x: at(12 + i * 14).t, y: at(12 + i * 14).h })),
+        TR: [{ et: at(60).t, ep: at(60).c, q: 0.5, ei: 'KM', ec: 'KM', xt: at(30).t, xp: at(30).c, xi: 'TP', xc: 'TP', pl: 1 }] });
+      I.DEF[id] = { p: {}, ours: 1, segs: 1, dr0: { tr: 1 }, plots: [['_', 'line', '#94a3b8', 1.5]], shapes: [] }; I.USER[id] = () => ({});
+      Object.keys(P.STR).forEach(l => { if (P.STR[l]) P.STR[l]['in_' + id] = 'Pine test'; });
+      const o0 = I.OURS.sceneOf; I.OURS.sceneOf = (i, s, tf, ov) => (i === id ? { st: 'ok', sc, at: Date.now() } : o0(i, s, tf, ov));
+      /* what the canvas is asked to write */
+      const F = CanvasRenderingContext2D.prototype.fillText, wr = []; CanvasRenderingContext2D.prototype.fillText = function (t) { if (wr.length < 4000) wr.push([String(t), this.direction, this.font]); return F.apply(this, arguments); };
+      c.cfg.inds.push({ id, p: {}, u: P.uid() }); c.indsChanged(); await wait(1500);
+      CanvasRenderingContext2D.prototype.fillText = F;
+      const g = Object.values(c.series).filter(x => x && x.pine)[0].pine, tb = [...document.querySelectorAll('.pm-ptb')], T = tb.map(t => ({ w: t.offsetWidth, h: t.offsetHeight, rows: [...t.rows].map(q => q.offsetHeight), r: t.getBoundingClientRect(), dirs: [...t.querySelectorAll('td')].filter(q => q.textContent.trim() && q.textContent !== '\u200b').map(q => [q.textContent.slice(0, 6), q.dir, getComputedStyle(q).fontSize]) }));
+      const pw = document.querySelector('.pm-ptbl').getBoundingClientRect(), sp = document.querySelector('.pm-ptb td[data-w]');
+      /* the library keeps only the points with a value: a gap is a jump of more than one candle */
+      const brk = g.out.map(o => { const d = o.s.data(); let gaps = 0, clear = 0; for (let i = 0; i + 1 < d.length; i++) if (d[i].value != null && (d[i + 1].value == null || d[i + 1].time - d[i].time > u)) { gaps++; if (d[i].color === 'rgba(0,0,0,0)' && (!/^step/.test(o.e.s) || d[i + 1].color === 'rgba(0,0,0,0)' && d[i + 2] && d[i + 2].value === d[i + 1].value)) clear++; } return [gaps, clear]; });
+      return { T, pw: { l: pw.left, t: pw.top, w: pw.width, h: pw.height, r: pw.right, b: pw.bottom }, sp: sp ? sp.offsetWidth : null, brk, wr: wr.filter(q => /^\u200e[−+][\d.]+R$|^▼ |^4h ×|TP|KM/.test(q[0])), scene: { trades: sc.TR.length } };
+    }, FX);
+    const A = r.T[0], B2 = r.T[1];
+    ok(`[${tag}] numeric text sizes: rows 24, 24, 5, 34, 24, 24, 24, 20, 24 px high as on TradingView`, JSON.stringify(A.rows.slice(0, 9)) === '[24,24,5,34,24,24,24,20,24]', JSON.stringify(A.rows));
+    ok(`[${tag}] the second table's rows are 20 px (size 12)`, B2.rows.slice(0, 4).every(h => h === 20), JSON.stringify(B2.rows));
+    ok(`[${tag}] both tables sit 10 px from the pane's edges`, Math.abs(r.pw.r - A.r.right - 10) < 1 && Math.abs(A.r.top - r.pw.t - 10) < 1 && Math.abs(B2.r.left - r.pw.l - 10) < 1 && Math.abs(r.pw.b - B2.r.bottom - 10) < 1, JSON.stringify([r.pw, A.r, B2.r]));
+    ok(`[${tag}] a cell of width 3 is 3% of the pane`, Math.abs(r.sp - r.pw.w * 0.03) <= 1, r.sp + ' of ' + r.pw.w);
+    const dir = t => (A.dirs.concat(B2.dirs).find(q => q[0].indexOf(t) === 0) || [])[1];
+    ok(`[${tag}] text direction by TradingView's rule`, dir('⚡') === 'rtl' && dir('🧭') === 'ltr' && dir('RSI 17') === 'ltr' && dir('فعلاً') === 'rtl' && dir('➕') === 'rtl' && dir('🩸') === 'ltr' && dir('KURDIS') === 'ltr', JSON.stringify(A.dirs.concat(B2.dirs).slice(0, 12)));
+    ok(`[${tag}] a line with gaps is not joined across them`, r.brk.length === 2 && r.brk.every(q => q[0] >= 4 && q[0] === q[1]), JSON.stringify(r.brk));
+    ok(`[${tag}] labels are written left to right at their own size (13 px)`, r.wr.length > 0 && r.wr.every(q => q[1] === 'ltr' && /(^| )13px/.test(q[2])), JSON.stringify(r.wr.slice(0, 4)));
+    ok(`[${tag}] the order marks its owner keeps hidden start hidden`, !r.wr.some(q => /TP|KM/.test(q[0])), JSON.stringify(r.wr.map(q => q[0]).slice(0, 8)));
+    const st = await page.evaluate(async () => {
+      const c = PRO.app.active(), x = c.cfg.inds[0], wait = ms => new Promise(z => setTimeout(z, ms)); PRO.app.indSettings(c, x); await wait(300);
+      document.querySelector('.pm-pset [data-tab=st]').click(); const lab = PRO.app.T('pn_trades'), row = [...document.querySelectorAll('.pm-pset .pm-psr')].find(q => q.textContent.trim() === lab), ch = row && row.querySelector('input'), was = ch && ch.checked;
+      ch.click(); await wait(400); const on = JSON.stringify(x.pn); document.querySelector('.pm-pset [data-ok]').click(); await wait(400); return { was, on, after: JSON.stringify(c.cfg.inds[0].pn) };
+    });
+    ok(`[${tag}] and the visitor can show them on the Style tab`, st.was === false && /"dr":\{\}/.test(st.on) && /"dr":\{\}/.test(st.after), JSON.stringify(st));
+    await page.waitForTimeout(500); await shot(page, `pine_${lang}_${vw}`);
+    ok(`[${tag}] no JS errors`, errors.length === e0, errors.slice(e0).join(' | '));
+    await ctx.close();
+  }
+
   await browser.close(); srv.close();
   console.log(results.filter(r => r[0] === 'PASS').length + ' passed, ' + results.filter(r => r[0] === 'FAIL').length + ' failed');
   console.log(errors.length ? 'JS ERRORS:\n' + errors.join('\n') : 'no JS errors');
