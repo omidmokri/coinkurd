@@ -451,7 +451,7 @@ DCA_T = {"fa": "شبیه‌ساز DCA در برابر خرید یکجا (قیم�
 # the trader's own pages, above the calculators. Omid Dabbaghchi Mokri
 OWN = [("/journal/", {"fa": "ژورنال معامله‌گر: فایل صرافی، کارنامه، پلی‌بوک و پلن", "ckb": "ژۆرناڵی مامەڵەکار: فایلی ئاڵوگۆڕگە، کارنامە، پلەیبووک و پلان", "en": "Trade journal: exchange file, record, playbooks and plans"}),
        ("/strategy-lab/", {"fa": "بک‌تست قانون خودت با زبان ساده", "ckb": "باکتێستی یاسای خۆت بە زمانی سادە", "en": "Back-test your own rule in plain words"}),
-       ("/board/", {"fa": "تختهٔ طراحی کلاس: قلم، چارت واقعی، صفحه‌بندی و ارائه", "ckb": "تەختەی وێنەکێشانی وانە: پێنووس، چارتی ڕاستەقینە، پەڕەبەندی و پێشکەشکردن", "en": "Class drawing board: pen, real charts, pages, presenting"}),
+       ("/board/", {"fa": "تختهٔ طراحی برای هر درسی: ده جور قلم، شکل، صفحهٔ آماده و چارت واقعی", "ckb": "تەختەی وێنەکێشان بۆ هەموو وانەیەک: دە جۆر پێنووس، شێوە، پەڕەی ئامادە و چارتی ڕاستەقینە", "en": "Drawing board for any subject: ten pens, shapes, ready pages, real charts"}),
        ("/notes/", {"fa": "دفترچهٔ یادداشت", "ckb": "دەفتەری تێبینی", "en": "Note pad"}),
        ("/floor/", {"fa": "فضای مشترک تریدرها: پلی‌بوک، پلن و اتاق زنده", "ckb": "فەزای هاوبەشی بازرگانان: پلەیبووک، پلان و ژووری زیندوو", "en": "Traders' shared space: playbooks, plans, live rooms"})]
 TOOLS_T = {"fa": "ماشین‌حساب‌های معامله‌گر", "ckb": "ژمێرەرەکانی بازرگان", "en": "Trader calculators"}

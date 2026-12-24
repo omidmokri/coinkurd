@@ -23,7 +23,7 @@
   S.del = function (id) { return tx('boards', 'readwrite', function (s) { s.delete(id); }).then(function () { return S.olds(id); }).then(function (L) { return tx('old', 'readwrite', function (s) { L.forEach(function (r) { s.delete(r.k); }); }); }).then(S.sweep); };
   /* earlier states of a board: one when it is opened, then one every quarter of an hour of work; the last ten stay */
   S.olds = function (id) { return tx('old', 'readonly', function (s) { return s.getAll(w.IDBKeyRange.bound(id + '|', id + '|\uffff')); }).then(function (L) { return (L || []).sort(function (a, b) { return b.at - a.at; }); }); };
-  S.mark = function (b) { var at = Date.now(); if (!b.els.length) return Promise.resolve(); return S.olds(b.id).then(function (L) { if (L[0] && L[0].b.u === b.u) return; return tx('old', 'readwrite', function (s) { s.put({ k: b.id + '|' + at, at: at, b: { id: b.id, name: b.name, bg: b.bg, pat: b.pat, els: b.els, u: b.u, c: b.c, th: b.th } }); L.slice(KEEP - 1).forEach(function (r) { s.delete(r.k); }); }); }); };
+  S.mark = function (b) { var at = Date.now(); if (!b.els.length) return Promise.resolve(); return S.olds(b.id).then(function (L) { if (L[0] && L[0].b.u === b.u) return; return tx('old', 'readwrite', function (s) { s.put({ k: b.id + '|' + at, at: at, b: { id: b.id, name: b.name, bg: b.bg, vs: b.vs, pat: b.pat, els: b.els, u: b.u, c: b.c, th: b.th } }); L.slice(KEEP - 1).forEach(function (r) { s.delete(r.k); }); }); }); };
   S.file = function (id) { return tx('files', 'readonly', function (s) { return s.get(id); }); };
   S.putFile = function (f) { return tx('files', 'readwrite', function (s) { s.put(f); }); };
   /* pictures no board, earlier state or template needs any more; boards a month in the bin */

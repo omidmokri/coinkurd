@@ -288,7 +288,7 @@ The site's strategy (agreed with the owner, 2026-11-07):
 - **The drawing board** `/board/` (owner, 2026-12-24: for his classes, "stronger than Microsoft's") = `scripts/build_board.py` (VER, the same number as `BV` in
   `assets/pad/board.js`) + `assets/board/`: `core.js` (arithmetic; every element from a file, a paste or an old version is read back field by field), `draw.js`
   (its look), `app.js` (`EKB.open`: tools, pages, presenting, saving), `store.js` (IndexedDB `ek_board`: boards, pictures, own templates, earlier versions, a
-  bin of 30 days), `market.js` (real candles from `/data/ohlc` and `/data/fxo`, the newest from Binance's or OKX's public data), `templates.js` (16 lesson pages), `pdf.js`
+  bin of 30 days), `market.js` (real candles from `/data/ohlc` and `/data/fxo`, the newest from Binance's or OKX's public data), `templates.js` (46 ready pages by subject, a function plotter), `pdf.js`
   (own PDF writer; reading uses Mozilla's pdf.js in `assets/vendor/pdfjs/`), `words.js` (fa, ckb, en), `page.js` (the list on /board/). One board on the
   whole site: the note pad's button opens the same one through `assets/pad/board.js` and keeps a light copy (28 KB) in the note for the account's sync.
   Heavy files come only when a board opens, then stay for use without internet. Tests: `node tests/test_board.mjs`, `tests/test_pad.mjs`, and in a real
@@ -375,6 +375,14 @@ The site's strategy (agreed with the owner, 2026-11-07):
     repository's Branches page. Harmless meanwhile (it points at a commit already on main). Do not retry.
 
 ## Log (newest first)
+### 2026-12-24 · The board for every subject, with the hand of a charting tool (owner's request in chat, not by the loop)
+- Shapes, lines and arrows (13 kinds of line, seven new shapes) are placed by two clicks or by one drag, then picked up again by a click: a small floating bar beside
+  the drawing (colour, width, dash, ends, fill, lock, copy, delete), a settings window by double click, Shift for 45 degrees, Ctrl+drag for a copy, Ctrl+click for more
+  than one, Alt+T / H / V / F, a magnet, and "keep drawing". Each tool remembers its last look.
+- Ten pens, each its own mark (rollerball, ballpoint, felt, brush, fountain, calligraphy, pencil, chalk, watercolour, highlighter), five sizes and a free one, each remembered.
+- Any background colour: 16 ready ones and a free picker, kept with the board and in PNG and PDF. On a colour of one's own, ink that would drown is moved lighter or darker.
+- For people who don't trade: 46 ready pages by subject (maths, languages and science, planning, ideas and meetings, paper, market), a function plotter, and one switch that puts the trading tools away.
+- Boards saved before open with the look they had. Not tried on a real pen or a real phone.
 ### 2026-12-24 · A professional drawing board for his classes, /board/ (owner's request in chat, not by the loop)
 - The note pad's small board (8 tools, one page, 28 KB) became a full-screen board with its own address: endless canvas, three pens with pressure, highlighter, precise
   eraser, shapes that tidy themselves, arrows that stay tied, notes, tables, right-to-left text, pictures and PDF, groups, locks, alignment, 400 steps of undo.

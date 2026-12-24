@@ -2,11 +2,11 @@
    A board: {id, name, bg, pat, els: [element …], view, u changed, c made, n note id}. An element never changes in place: every
    edit puts a new object in its place, so going back is putting the old list back and a drawing cache can hang on the object.
    Kinds (t):
-     pen   {p: [x, y, pressure 0-1 …], w, c, hl 1 highlighter, ar 1 arrow at the end}
+     pen   {p: [x, y, pressure 0-1 …], w, c, hl 1 highlighter, ar 1 arrow at the end, b kind of pen (C.PENS; none: the first pen), fl 1 nib cut for the left}
      line  {a: [x1, y1, x2, y2], m: [x, y] a point the line bends through, k 0 straight 1 bent 2 elbow, h0, h1 heads, b0, b1 {i, u, v} what it is tied to, tx}
      shape {s name, x, y, w, h, r turn, f fill, fo its strength, tx, fs}
      text  {x, y, w, h, r, tx, fs, ff, al, bo, wr 1 = own width}      note {x, y, w, h, r, f, tx}      img {x, y, w, h, r, i file}
-     table {x, y, w, h, rows, cw, rh, hd, fs}      frame {x, y, w, h, tx} a page      poly {p: [x, y …], cl, f, lb [labels]}
+     table {x, y, w, h, rows, cw, rh, hd, fs}      frame {x, y, w, h, tx, f, pt ruling} a page      poly {p: [x, y …], cl, f, lb [labels], h1 head}
      cnd   {x, y, w, h, d: [[o, h, l, c] …] 0 top to 1 bottom, cu, cd}   candles drawn by hand
      chart {x, y, w, h, sy, nm, tf, d: [[t, o, h, l, c] …], i0, n, sh, lo, hi, lg}   real candles
      lvl {a, inf, tx} · zone {a, tx} · chan {a: 6} · fib {a} · fibx {a: 6} · pos {a: [x1, entry, x2, stop, target]} · rng {a} · pfork {a: 6}
@@ -17,8 +17,15 @@
   C.INK = ['ink', '#f7931a', '#22c55e', '#ef4444', '#38bdf8', '#facc15', '#a78bfa', '#f472b6', '#94a3b8'];
   C.NOTES = ['#ffe08a', '#ffc48a', '#ffb3c1', '#b9e6a3', '#a9dcf5', '#d3c1f7', '#f4f4f2'];
   C.BGS = { dark: '#0d0d0c', night: '#111827', green: '#12352b', paper: '#fbfaf6', white: '#ffffff' };
-  C.light = function (bg) { return bg === 'paper' || bg === 'white'; };
-  C.SHAPES = ['rect', 'round', 'ellipse', 'tri', 'rtri', 'diamond', 'para', 'trap', 'pent', 'hex', 'star', 'arrow', 'arrow2', 'callout', 'cyl', 'cloud', 'check', 'cross', 'quest', 'excl', 'bull', 'bear', 'heart', 'brace'];
+  /* a background: one of the five names above or any colour; light when dark ink reads better on it than white ink */
+  C.bgOk = function (v) { return C.BGS.hasOwnProperty(v) || (typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v)); };
+  C.bg = function (v) { return C.BGS.hasOwnProperty(v) ? C.BGS[v] : C.bgOk(v) ? v.toLowerCase() : C.BGS.dark; };
+  function lum(c) { var a = [1, 3, 5].map(function (i) { var v = parseInt(c.substr(i, 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2]; }
+  C.contrast = function (a, b) { a = lum(a); b = lum(b); return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05); };
+  C.light = function (v) { return lum(C.bg(v)) > 0.2; };
+  C.PENS = ['roll', 'ball', 'felt', 'brush', 'fount', 'calli', 'pencil', 'chalk', 'water'];
+  C.RULES = ['lines', 'grid', 'dots', 'music', 'four'];
+  C.SHAPES = ['rect', 'round', 'ellipse', 'tri', 'rtri', 'diamond', 'para', 'trap', 'pent', 'hex', 'star', 'arrow', 'arrow2', 'callout', 'cyl', 'cloud', 'check', 'cross', 'quest', 'excl', 'bull', 'bear', 'heart', 'brace', 'oct', 'plus', 'semi', 'cube', 'cone', 'pyr', 'sphere'];
   C.FIB = [0, 0.236, 0.382, 0.5, 0.618, 0.786, 1, 1.272, 1.618]; C.FIBC = ['#94a3b8', '#ef4444', '#f7931a', '#22c55e', '#facc15', '#38bdf8', '#94a3b8', '#a78bfa', '#f472b6'];
   C.FIBX = [0, 0.618, 1, 1.272, 1.618, 2, 2.618];
   C.PATS = { abcd: ['A', 'B', 'C', 'D'], xabcd: ['X', 'A', 'B', 'C', 'D'], ew5: ['0', '1', '2', '3', '4', '5'], abc: ['0', 'A', 'B', 'C'], hs: ['', '1', '', '2', '', '3', ''], dow: ['', 'HH', 'HL', 'HH', 'HL', 'HH'] };
@@ -46,7 +53,7 @@
       if (C.turns(o)) { v = typeof s.r === 'number' && isFinite(s.r) ? s.r % (2 * PI) : 0; if (v) o.r = Math.round(v * 1e4) / 1e4; }
     } else if (AR[t]) { if (!(o.a = nums(s.a, AR[t]))) return null; }
     if (t === 'pen') {
-      if (!(o.p = nums(s.p, 3, 60000)) || o.p.length % 3) return null; for (i = 2; i < o.p.length; i += 3) o.p[i] = clamp(o.p[i], 0, 1); if (s.hl === 1) o.hl = 1; if (s.ar === 1) o.ar = 1; if (s.fx === 1) o.fx = 1;
+      if (!(o.p = nums(s.p, 3, 60000)) || o.p.length % 3) return null; for (i = 2; i < o.p.length; i += 3) o.p[i] = clamp(o.p[i], 0, 1); if (s.hl === 1) o.hl = 1; if (s.ar === 1) o.ar = 1; if (s.fx === 1) o.fx = 1; if (!o.hl && C.PENS.indexOf(s.b) >= 0) { o.b = s.b; if (s.fl === 1) o.fl = 1; }
     } else if (t === 'line') {
       o.k = s.k === 1 || s.k === 2 ? s.k : 0; if (o.k === 1) { if (!(o.m = nums(s.m, 2))) o.k = 0; } o.h0 = s.h0 >= 0 && s.h0 <= 4 ? s.h0 | 0 : 0; o.h1 = s.h1 >= 0 && s.h1 <= 4 ? s.h1 | 0 : 0; if (s.ex === 1 || s.ex === 2) o.ex = s.ex;
       ['b0', 'b1'].forEach(function (k) { var b = s[k]; if (b && typeof b === 'object' && idOk(b.i)) o[k] = { i: b.i, u: clamp(+b.u || 0, 0, 1), v: clamp(+b.v || 0, 0, 1) }; }); if (s.tx) o.tx = str(s.tx, 200);
@@ -59,8 +66,8 @@
     else if (t === 'table') {
       if (!Array.isArray(s.rows) || !s.rows.length || s.rows.length > 60) return null; var nc = Math.min(20, Math.max(1, (s.rows[0] || []).length)); o.rows = s.rows.map(function (r) { var q = []; for (var j = 0; j < nc; j++) q.push(str((Array.isArray(r) ? r : [])[j], 1000)); return q; });
       o.cw = parts(s.cw, nc); o.rh = parts(s.rh, o.rows.length); if (s.hd === 1) o.hd = 1; o.fs = clamp(num(s.fs, 20), 6, 200);
-    } else if (t === 'frame') { o.tx = str(s.tx, 120); if (s.f) { v = col(s.f, 0); if (v && v !== 'ink') o.f = v; } }
-    else if (t === 'poly') { if (!(o.p = nums(s.p, 4, 4000)) || o.p.length % 2) return null; if (s.cl === 1) o.cl = 1; if (s.sm === 1) o.sm = 1; if (s.f) { v = col(s.f, 0); if (v) { o.f = v; o.fo = clamp(num(s.fo, 0.2), 0.05, 1); } } if (Array.isArray(s.lb)) o.lb = s.lb.slice(0, o.p.length / 2).map(function (x) { return str(x, 24); }); }
+    } else if (t === 'frame') { o.tx = str(s.tx, 120); if (s.f) { v = col(s.f, 0); if (v && v !== 'ink') o.f = v; } if (C.RULES.indexOf(s.pt) >= 0) o.pt = s.pt; }
+    else if (t === 'poly') { if (!(o.p = nums(s.p, 4, 4000)) || o.p.length % 2) return null; if (s.cl === 1) o.cl = 1; else if (s.h1 >= 1 && s.h1 <= 4) o.h1 = s.h1 | 0; if (s.sm === 1) o.sm = 1; if (s.f) { v = col(s.f, 0); if (v) { o.f = v; o.fo = clamp(num(s.fo, 0.2), 0.05, 1); } } if (Array.isArray(s.lb)) o.lb = s.lb.slice(0, o.p.length / 2).map(function (x) { return str(x, 24); }); }
     else if (t === 'cnd') {
       if (!Array.isArray(s.d) || !s.d.length || s.d.length > 2000) return null; o.d = []; for (i = 0; i < s.d.length; i++) { v = s.d[i]; if (!Array.isArray(v) || v.length !== 4) return null; v = v.map(function (q) { return typeof q === 'number' && isFinite(q) ? Math.round(clamp(q, 0, 1) * 1e4) / 1e4 : 0.5; }); o.d.push([v[0], Math.min(v[0], v[1], v[2], v[3]), Math.max(v[0], v[1], v[2], v[3]), v[3]]); }
       o.cu = col(s.cu, '#22c55e'); o.cd = col(s.cd, '#ef4444');
@@ -144,12 +151,12 @@
   /* ================================================================ shapes as points (0-1 of their box) */
   var PTS = { rect: [0, 0, 1, 0, 1, 1, 0, 1], tri: [0.5, 0, 1, 1, 0, 1], rtri: [0, 0, 1, 1, 0, 1], diamond: [0.5, 0, 1, 0.5, 0.5, 1, 0, 0.5], para: [0.22, 0, 1, 0, 0.78, 1, 0, 1], trap: [0.2, 0, 0.8, 0, 1, 1, 0, 1], pent: [0.5, 0, 1, 0.38, 0.81, 1, 0.19, 1, 0, 0.38], hex: [0.25, 0, 0.75, 0, 1, 0.5, 0.75, 1, 0.25, 1, 0, 0.5],
     star: [0.5, 0, 0.62, 0.36, 1, 0.38, 0.7, 0.61, 0.81, 1, 0.5, 0.77, 0.19, 1, 0.3, 0.61, 0, 0.38, 0.38, 0.36], arrow: [0, 0.28, 0.62, 0.28, 0.62, 0, 1, 0.5, 0.62, 1, 0.62, 0.72, 0, 0.72], arrow2: [0, 0.5, 0.25, 0, 0.25, 0.28, 0.75, 0.28, 0.75, 0, 1, 0.5, 0.75, 1, 0.75, 0.72, 0.25, 0.72, 0.25, 1],
-    check: [0, 0.55, 0.16, 0.38, 0.38, 0.62, 0.84, 0.08, 1, 0.24, 0.4, 0.94], cross: [0, 0.16, 0.16, 0, 0.5, 0.34, 0.84, 0, 1, 0.16, 0.66, 0.5, 1, 0.84, 0.84, 1, 0.5, 0.66, 0.16, 1, 0, 0.84, 0.34, 0.5], bull: [0.5, 0, 1, 0.5, 0.7, 0.5, 0.7, 1, 0.3, 1, 0.3, 0.5, 0, 0.5], bear: [0.5, 1, 0, 0.5, 0.3, 0.5, 0.3, 0, 0.7, 0, 0.7, 0.5, 1, 0.5] };
-  C.PTS = PTS;
+    check: [0, 0.55, 0.16, 0.38, 0.38, 0.62, 0.84, 0.08, 1, 0.24, 0.4, 0.94], cross: [0, 0.16, 0.16, 0, 0.5, 0.34, 0.84, 0, 1, 0.16, 0.66, 0.5, 1, 0.84, 0.84, 1, 0.5, 0.66, 0.16, 1, 0, 0.84, 0.34, 0.5], bull: [0.5, 0, 1, 0.5, 0.7, 0.5, 0.7, 1, 0.3, 1, 0.3, 0.5, 0, 0.5], oct: [0.29, 0, 0.71, 0, 1, 0.29, 1, 0.71, 0.71, 1, 0.29, 1, 0, 0.71, 0, 0.29], plus: [0.34, 0, 0.66, 0, 0.66, 0.34, 1, 0.34, 1, 0.66, 0.66, 0.66, 0.66, 1, 0.34, 1, 0.34, 0.66, 0, 0.66, 0, 0.34, 0.34, 0.34], cube: [0.28, 0, 1, 0, 1, 0.72, 0.72, 1, 0, 1, 0, 0.28], cone: [0.5, 0, 1, 0.86, 0.86, 0.95, 0.5, 1, 0.14, 0.95, 0, 0.86], pyr: [0.46, 0, 1, 0.72, 0.62, 1, 0, 0.78], semi: [], bear: [0.5, 1, 0, 0.5, 0.3, 0.5, 0.3, 0, 0.7, 0, 0.7, 0.5, 1, 0.5] };
+  (function () { for (var i = 0; i <= 20; i++) PTS.semi.push(0.5 - 0.5 * Math.cos(i * PI / 20), 1 - Math.sin(i * PI / 20)); })(); C.PTS = PTS;
   /* shapes that are drawn full without asking */
   C.SOLID = { check: 1, cross: 1, bull: 1, bear: 1, quest: 1, excl: 1, heart: 1 };
   var RING = []; (function () { for (var i = 0; i < 40; i++) RING.push(0.5 + 0.5 * Math.cos(i * PI / 20), 0.5 + 0.5 * Math.sin(i * PI / 20)); })();
-  C.outline = function (e) { var P = PTS[e.s] || (e.s === 'ellipse' || e.s === 'cloud' || e.s === 'heart' ? RING : PTS.rect), r = [], i; for (i = 0; i < P.length; i += 2) r.push([e.x + P[i] * e.w, e.y + P[i + 1] * e.h]); return r; };
+  C.outline = function (e) { var P = PTS[e.s] || (e.s === 'ellipse' || e.s === 'cloud' || e.s === 'heart' || e.s === 'sphere' ? RING : PTS.rect), r = [], i; for (i = 0; i < P.length; i += 2) r.push([e.x + P[i] * e.w, e.y + P[i + 1] * e.h]); return r; };
   function inside(P, x, y) { var c = false, i, j; for (i = 0, j = P.length - 1; i < P.length; j = i++) if ((P[i][1] > y) !== (P[j][1] > y) && x < (P[j][0] - P[i][0]) * (y - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]) c = !c; return c; }
   C.inside = inside;
   function near(P, x, y, tol, open) { for (var i = open ? 1 : 0, j = open ? 0 : P.length - 1; i < P.length; j = i++) if (seg(x, y, P[j][0], P[j][1], P[i][0], P[i][1]) <= tol) return true; return false; }
@@ -217,14 +224,16 @@
     while (st.length) { var r = st.pop(), m = 0, at = -1, i, a = r[0] * 3, b = r[1] * 3; for (i = r[0] + 1; i < r[1]; i++) { var j = i * 3, v = seg(P[j], P[j + 1], P[a], P[a + 1], P[b], P[b + 1]) + Math.abs(P[j + 2] - P[a + 2] - (P[b + 2] - P[a + 2]) * (i - r[0]) / (r[1] - r[0])) * eps * 2; if (v > m) { m = v; at = i; } } if (m > eps) { keep[at] = 1; st.push([r[0], at], [at, r[1]]); } }
     var o = []; for (i = 0; i < n; i++) if (keep[i]) o.push(P[i * 3], P[i * 3 + 1], P[i * 3 + 2]); return o;
   };
-  /* the two sides of a stroke whose width follows the hand: a closed ring of points */
-  C.ribbon = function (P, w) {
+  /* the two sides of a stroke whose width follows the hand: a closed ring of points. half(point, i, dx, dy, S, A) gives another kind of pen its
+     half width: S all points, A the way to each of them */
+  C.ribbon = function (P, w, half) {
     var n = P.length / 3, L = [], R = [], i, S = []; if (n < 2) return null;
     /* points in between, on the curve through the kept ones, so the edge is round and the width changes slowly */
     for (i = 0; i < n - 1; i++) { var a = Math.max(0, i - 1) * 3, b = i * 3, c = b + 3, e = Math.min(n - 1, i + 2) * 3, len = Math.hypot(P[c] - P[b], P[c + 1] - P[b + 1]), k = Math.max(1, Math.min(12, Math.round(len / Math.max(3, w)))), j; for (j = 0; j < k; j++) { var t = j / k, t2 = t * t, t3 = t2 * t, z = [0, 0, 0], q; for (q = 0; q < 2; q++) z[q] = 0.5 * (2 * P[b + q] + (P[c + q] - P[a + q]) * t + (2 * P[a + q] - 5 * P[b + q] + 4 * P[c + q] - P[e + q]) * t2 + (3 * P[b + q] - P[a + q] - 3 * P[c + q] + P[e + q]) * t3); z[2] = P[b + 2] + (P[c + 2] - P[b + 2]) * t; S.push(z); } }
     S.push([P[n * 3 - 3], P[n * 3 - 2], P[n * 3 - 1]]);
-    for (i = 0; i < S.length; i++) { var p = S[Math.max(0, i - 1)], s = S[Math.min(S.length - 1, i + 1)], dx = s[0] - p[0], dy = s[1] - p[1], l = Math.hypot(dx, dy) || 1, h = w * (0.35 + 1.3 * S[i][2]) / 2; dx /= l; dy /= l; L.push([S[i][0] - dy * h, S[i][1] + dx * h]); R.push([S[i][0] + dy * h, S[i][1] - dx * h]); }
-    return { l: L, r: R, s: S };
+    var A = [0], H = []; if (half) { for (i = 1; i < S.length; i++) A.push(A[i - 1] + Math.hypot(S[i][0] - S[i - 1][0], S[i][1] - S[i - 1][1])); for (i = 0; i < S.length; i++) { var u = S[Math.max(0, i - 1)], v = S[Math.min(S.length - 1, i + 1)], m = Math.hypot(v[0] - u[0], v[1] - u[1]) || 1; H.push(half(S[i], i, (v[0] - u[0]) / m, (v[1] - u[1]) / m, S, A)); } for (q = 0; q < 2; q++) H = H.map(function (x, i) { return (H[Math.max(0, i - 1)] + 2 * x + H[Math.min(H.length - 1, i + 1)]) / 4; }); }
+    for (i = 0; i < S.length; i++) { var p = S[Math.max(0, i - 1)], s = S[Math.min(S.length - 1, i + 1)], dx = s[0] - p[0], dy = s[1] - p[1], l = Math.hypot(dx, dy) || 1, h = half ? H[i] : w * (0.35 + 1.3 * S[i][2]) / 2; dx /= l; dy /= l; L.push([S[i][0] - dy * h, S[i][1] + dx * h]); R.push([S[i][0] + dy * h, S[i][1] - dx * h]); }
+    return { l: L, r: R, s: S, a: A, h: H };
   };
   /* parts of a stroke left after a round rubber went over it: null = not touched */
   C.rub = function (e, x, y, r) {
@@ -370,8 +379,8 @@
 
   /* ================================================================ a board as a file */
   C.board = function (r) {
-    if (!r || typeof r !== 'object' || !idOk(r.id)) return null; var now = Date.now(), v = r.view, o = { id: r.id, name: str(r.name, 120).replace(/\s+/g, ' ').trim(), bg: C.BGS[r.bg] ? r.bg : 'dark', pat: /^(dots|grid|lines|none)$/.test(r.pat) ? r.pat : 'none', els: C.els(r.els), c: +r.c > 0 && +r.c < now + 864e5 ? +r.c : now, u: +r.u > 0 && +r.u < now + 864e5 ? +r.u : now };
-    if (v && isFinite(+v.x) && isFinite(+v.y) && +v.z > 0) o.view = { x: +v.x, y: +v.y, z: clamp(+v.z, 0.02, 40) }; if (idOk(r.n)) o.n = r.n; if (+r.lu > 0) o.lu = +r.lu; if (+r.del > 0) o.del = +r.del; if (typeof r.th === 'string' && /^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(r.th) && r.th.length < 2e5) o.th = r.th; return o;
+    if (!r || typeof r !== 'object' || !idOk(r.id)) return null; var now = Date.now(), v = r.view, o = { id: r.id, name: str(r.name, 120).replace(/\s+/g, ' ').trim(), bg: C.bgOk(r.bg) ? r.bg : 'dark', pat: /^(dots|grid|lines|none)$/.test(r.pat) ? r.pat : 'none', els: C.els(r.els), c: +r.c > 0 && +r.c < now + 864e5 ? +r.c : now, u: +r.u > 0 && +r.u < now + 864e5 ? +r.u : now };
+    if (v && isFinite(+v.x) && isFinite(+v.y) && +v.z > 0) o.view = { x: +v.x, y: +v.y, z: clamp(+v.z, 0.02, 40) }; if (r.vs) o.vs = 1; if (idOk(r.n)) o.n = r.n; if (+r.lu > 0) o.lu = +r.lu; if (+r.del > 0) o.del = +r.del; if (typeof r.th === 'string' && /^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(r.th) && r.th.length < 2e5) o.th = r.th; return o;
   };
   C.files = function (els) { var m = {}; els.forEach(function (e) { if (e.t === 'img') m[e.i] = 1; }); return Object.keys(m); };
   return C;

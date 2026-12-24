@@ -20,7 +20,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VER = "65"  # bump to bust caches of chrome.css / chrome.js
+VER = "66"  # bump to bust caches of chrome.css / chrome.js
 LANGS = ("fa", "ckb", "en")
 # Arabic is a layer over the English page (assets/ar.js, scripts/i18n_ar.py). Its «ع» switch shows once the owner
 # turns it on (the file data/ar_on), after the dictionaries are filled and checked.
@@ -285,7 +285,7 @@ NAV = [
         ("/notes/", "file", L("یادداشت‌های من", "تێبینییەکانم", "My notes"),
          L("دفترچه‌ای که در همهٔ صفحه‌ها همراهت است", "دەفتەرێک کە لە هەموو پەڕەکان لەگەڵتە", "The note pad that follows you on every page")),
         ("/board/", "board", L("تختهٔ طراحی کلاس", "تەختەی وێنەکێشانی وانە", "Class drawing board"),
-         L("تختهٔ بی‌نهایت برای تدریس: قلم، چارت واقعی، فیبوناچی، صفحه‌بندی و ارائه", "تەختەی بێسنوور بۆ وانەوتنەوە: پێنووس، چارتی ڕاستەقینە، فیبۆناچی، پەڕەبەندی و پێشکەشکردن", "An endless board for teaching: pen, real charts, Fibonacci, pages and presenting")),
+         L("تختهٔ بی‌نهایت برای هر درس و هر کاری: ده جور قلم، شکل، صفحهٔ آماده و چارت واقعی", "تەختەی بێسنوور بۆ هەموو وانە و کارێک: دە جۆر پێنووس، شێوە، پەڕەی ئامادە و چارتی ڕاستەقینە", "An endless board for any subject: ten pens, shapes, ready pages and real charts")),
         ("/me/", "user", L("فضای من", "بۆشاییی من", "My space"),
          L("واچ‌لیست، هشدارها و معاملهٔ آزمایشی", "لیستی چاودێری، ئاگادارکەرەوە و مامەڵەی تاقیکاری", "Watchlist, alerts and paper trading")),
     ]},

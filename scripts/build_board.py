@@ -17,14 +17,14 @@ import build_reality as BR  # noqa: E402
 from reality_common import L  # noqa: E402
 
 e = BP.e
-VER = "4"          # the same number as BV in assets/pad/board.js
+VER = "5"          # the same number as BV in assets/pad/board.js
 T = {
-    "title": L("تختهٔ طراحی آنلاین برای کلاس و تحلیل", "تەختەی وێنەکێشانی ئۆنلاین بۆ وانە و شیکاری", "Online drawing board for classes and charts"),
-    "desc": L("تختهٔ بی‌نهایت و رایگان برای تدریس و تحلیل: قلم روان، شکل، متن فارسی و کوردی، صفحه‌بندی و ارائه، چارت واقعی با بازپخش، فیبوناچی، معامله با ریسک و پاداش و کندل دستی. بدون ثبت‌نام و بدون اینترنت هم کار می‌کند.",
-              "تەختەیەکی بێسنوور و بێبەرامبەر بۆ وانە و شیکاری: پێنووسی نەرم، شێوە، دەقی کوردی و فارسی، پەڕە و پێشکەشکردن، چارتی ڕاستەقینە لەگەڵ لێدانەوە، فیبۆناچی، مامەڵە بە مەترسی و پاداشت و مۆمی دەستی. بێ خۆتۆمارکردن، بێ ئینتەرنێتیش کار دەکات.",
-              "A free, endless board for teaching and chart analysis: smooth pen, shapes, Persian and Kurdish text, pages and presenting, real charts with replay, Fibonacci, trades with risk and reward, candles by hand. No sign-up, and it works offline."),
+    "title": L("تختهٔ طراحی آنلاین برای کلاس، ایده و تحلیل", "تەختەی وێنەکێشانی ئۆنلاین بۆ وانە، بیرۆکە و شیکاری", "Online whiteboard for classes, ideas and charts"),
+    "desc": L("وایت‌برد بی‌نهایت و رایگان برای هر کاری: ریاضی، زبان، علوم، برنامه‌ریزی، جلسه، نقشهٔ ذهنی و تحلیل بازار. ده جور قلم از روان‌نویس تا قلمو، شکل و فلش، متن فارسی و کوردی، هر رنگ زمینه، صفحه‌بندی و ارائه. بدون ثبت‌نام و بدون اینترنت هم کار می‌کند.",
+              "تەختەیەکی سپی بێسنوور و بێبەرامبەر بۆ هەموو کارێک: بیرکاری، زمان، زانست، پلاندانان، کۆبوونەوە، نەخشەی مێشک و شیکاریی بازاڕ. دە جۆر پێنووس لە نەرمنووسەوە تا فڵچە، شێوە و تیر، دەقی کوردی و فارسی، هەر ڕەنگێکی پاشبنەما، پەڕە و پێشکەشکردن. بێ خۆتۆمارکردن، بێ ئینتەرنێتیش کار دەکات.",
+              "A free, endless whiteboard for anything: maths, languages, science, planning, meetings, mind maps and market analysis. Ten kinds of pen from rollerball to brush, shapes and arrows, Persian and Kurdish text, any background colour, pages and presenting. No sign-up, and it works offline."),
     "home": L("خانه", "ماڵەوە", "Home"),
-    "h_tpl": L("درس‌های آماده", "وانە ئامادەکان", "Ready lessons"),
+    "h_tpl": L("تخته‌های آماده", "تەختە ئامادەکان", "Ready boards"),
     "h_can": L("چه کارهایی می‌کند؟", "چی دەکات؟", "What it does"),
     "local": L("تخته‌ها فقط در مرورگر خودت می‌مانند و خودکار ذخیره می‌شوند. برای کامپیوتر دیگر یا نسخهٔ پشتیبان، فایل تخته بگیر و آنجا بازش کن.",
                "تەختەکان تەنها لە وێبگەڕی خۆتدا دەمێننەوە و خۆکار پاشەکەوت دەکرێن. بۆ کۆمپیوتەرێکی تر یان پاڵپشت، فایلی تەختە دابگرە و لەوێ بیکەرەوە.",
@@ -32,22 +32,35 @@ T = {
     "nojs": L("این صفحه به جاوااسکریپت نیاز دارد.", "ئەم پەڕەیە پێویستی بە جاڤاسکریپتە.", "This page needs JavaScript."),
 }
 CAN = [
-    L("قلم با حساسیت فشار، ماژیک، پاک‌کن دقیق، خط و فلش که به شکل‌ها وصل می‌ماند و شکل دستی که خودش مرتب می‌شود", "پێنووس بە هەستیاریی فشار، هایلایتەر، سڕەوەی ورد، هێڵ و تیر کە بە شێوەکانەوە بەستراو دەمێننەوە و شێوەی دەستی کە خۆی ڕێک دەبێت",
-      "Pressure-sensitive pen, highlighter, precise eraser, lines and arrows that stay attached to shapes, hand-drawn shapes that tidy themselves"),
+    L("ده جور قلم با هر اندازه‌ای: روان‌نویس، قلمو، خودکار، ماژیک، خودنویس، قلم خوشنویسی، مداد، گچ، آبرنگ و هایلایتر؛ با قلم نوری حساس به فشار است", "دە جۆر پێنووس بە هەر قەبارەیەک: نەرمنووس، فڵچە، جاف، ماجیک، مەرەکەب، خۆشنووسی، ڕەساس، تەباشیر، ئاوڕەنگ و هایلایتەر؛ بە پێنووسی دیجیتاڵی هەستیارە بە فشار",
+      "Ten kinds of pen in any size: rollerball, brush, ballpoint, felt marker, fountain pen, calligraphy pen, pencil, chalk, watercolour and highlighter; pressure-sensitive with a stylus"),
+    L("خط، فلش و شکل با دو کلیک یا یک کشیدن؛ نوار کوچک کنار هر شکل برای رنگ، پر کردن، ضخامت، نوع خط و قفل؛ با دو بار زدن، همهٔ تنظیمات", "هێڵ، تیر و شێوە بە دوو کلیک یان ڕاکێشانێک؛ شریتێکی بچووک لای هەر شێوەیەک بۆ ڕەنگ، پڕکردنەوە، ئەستووری، جۆری هێڵ و قفڵ؛ بە دوو جار لێدان، هەموو ڕێکخستنەکان",
+      "Lines, arrows and shapes by two clicks or one drag; a small bar beside each for colour, fill, thickness, line style and lock; double press for every setting"),
+    L("صفحه‌های آماده برای ریاضی، زبان، علوم، برنامه‌ریزی، بارش فکری و جلسه؛ کاغذ خط‌دار، شطرنجی و نت؛ نمودار هر تابعی که بنویسی", "پەڕەی ئامادە بۆ بیرکاری، زمان، زانست، پلاندانان، بارانی بیر و کۆبوونەوە؛ کاغەزی هێڵدار، چوارخانە و نۆتە؛ هێڵکاریی هەر نەخشەیەک کە بینووسیت",
+      "Ready pages for maths, languages, science, planning, brainstorming and meetings; lined, squared and music paper; the graph of any function you type"),
+    L("زمینهٔ تخته هر رنگی که دوست داری؛ نوشته‌ها و خط‌ها روی زمینهٔ روشن و تیره خوانا می‌مانند", "پاشبنەمای تەختە بە هەر ڕەنگێک حەزت لێیە؛ نووسین و هێڵەکان لەسەر پاشبنەمای ڕوون و تۆخ خوێندراو دەمێننەوە",
+      "Any background colour you like; words and lines stay readable on light and dark"),
     L("چارت واقعی کوین‌ها، طلا، ارزها و سهام بزرگ روی تخته؛ آینده را پنهان کن و کندل به کندل جلو برو", "چارتی ڕاستەقینەی دراوەکان، زێڕ، دراوە بیانییەکان و پشکی گەورە لەسەر تەختە؛ داهاتوو بشارەوە و مۆم بە مۆم بڕۆ پێشەوە",
       "Real charts of coins, gold, currencies and big shares on the board; hide the future and go forward candle by candle"),
     L("سطح، محدوده، کانال، فیبوناچی، چنگال، معامله با R:R، الگوهای HH/HL، سر و شانه و موج‌ها؛ روی چارت واقعی با قیمت واقعی", "ئاست، ناوچە، کەناڵ، فیبۆناچی، چنگاڵ، مامەڵە بە R:R، شێوازەکانی HH/HL، سەر و شان و شەپۆلەکان؛ لەسەر چارتی ڕاستەقینە بە نرخی ڕاستەقینە",
       "Levels, zones, channels, Fibonacci, pitchfork, trades with R:R, HH/HL, head and shoulders and waves; on a real chart they carry real prices"),
     L("صفحه‌بندی، حالت ارائهٔ تمام‌صفحه، لیزر، نورافکن و تایمر برای کلاس آنلاین", "پەڕەبەندی، دۆخی پێشکەشکردنی پڕ بە شاشە، لەیزەر، ڕووناککەرەوە و کاتژمێر بۆ وانەی ئۆنلاین",
       "Pages, full-screen presenting, laser pointer, spotlight and timer for online classes"),
+    L("اگر اهل بازار نیستی، ابزارهای ترید با یک کلیک کنار می‌روند", "ئەگەر کارت بە بازاڕ نییە، ئامرازەکانی ترەید بە یەک کلیک لادەچن", "Not into markets? The trading tools step aside with one click"),
     L("قیمت لحظه‌ای روی چارت تخته، پرده برای پنهان کردن جواب، و ضبط درس با صدا در کامپیوتر خودت", "نرخی ساتەوەختی لەسەر چارتی تەختە، پەردە بۆ شاردنەوەی وەڵام، و تۆمارکردنی وانە بە دەنگەوە لە کۆمپیوتەری خۆت",
       "The running price on the board's chart, a curtain that hides the answer, and recording the lesson with sound on your own computer"),
     L("عکس و PDF را روی تخته بیاور و رویش بنویس؛ خروجی PNG، PDF چندصفحه‌ای یا فایلی که دوباره باز می‌شود", "وێنە و PDF بهێنە سەر تەختە و لەسەری بنووسە؛ هەناردەی PNG، PDFی چەند پەڕەیی یان فایلێک کە دووبارە دەکرێتەوە",
       "Bring pictures and PDF onto the board and write on them; export PNG, a PDF of several pages, or a file that opens again"),
 ]
-LESSONS = [("candle", L("ساختمان کندل", "پێکهاتەی مۆم", "Anatomy of a candle")), ("patterns", L("الگوهای کندلی", "شێوازەکانی مۆم", "Candle patterns")), ("trend", L("روند صعودی، نزولی و رنج", "ڕەوتی سەرکەوتوو، دابەزیو و تەخت", "Uptrend, downtrend and range")),
-           ("levels", L("حمایت و مقاومت", "پاڵپشت و بەرگری", "Support and resistance")), ("fibo", L("اصلاح فیبوناچی", "گەڕانەوەی فیبۆناچی", "Fibonacci retracement")), ("risk", L("ریسک و پاداش", "مەترسی و پاداشت", "Risk and reward")),
-           ("classic", L("الگوهای کلاسیک", "شێوازە کلاسیکەکان", "Classic patterns")), ("plan", L("پلن معامله", "پلانی مامەڵە", "Trade plan"))]
+# the ready boards by subject: (words, [(key in assets/board/templates.js, name)])
+BOARDS = [
+    (L("ریاضی", "بیرکاری", "Maths"), [("axes", L("دستگاه مختصات", "سیستەمی پۆتانەکان", "Coordinate plane")), ("numline", L("محور اعداد", "هێڵی ژمارەکان", "Number line")), ("fracwall", L("دیوار کسرها", "دیواری کەرتەکان", "Fraction wall")), ("times", L("جدول ضرب", "خشتەی لێکدان", "Times table")), ("solids", L("حجم‌ها", "تەنەکان", "Solids"))]),
+    (L("زبان و علوم", "زمان و زانست", "Languages and science"), [("vocab", L("واژه‌های تازه", "وشە نوێیەکان", "New words")), ("tense", L("زمان فعل‌ها", "کاتی کردارەکان", "Verb tenses")), ("elements", L("جدول تناوبی", "خشتەی خولی", "Periodic table")), ("watercycle", L("چرخهٔ آب", "سووڕی ئاو", "Water cycle")), ("solar", L("منظومهٔ شمسی", "کۆمەڵەی خۆر", "Solar system"))]),
+    (L("برنامه، ایده و جلسه", "پلان، بیرۆکە و کۆبوونەوە", "Plans, ideas and meetings"), [("week", L("برنامهٔ هفته", "پلانی هەفتە", "Weekly plan")), ("timeline", L("خط زمان", "هێڵی کات", "Timeline")), ("matrix", L("فوری و مهم", "بەپەلە و گرنگ", "Urgent and important")), ("mind", L("نقشهٔ ذهنی", "نەخشەی مێشک", "Mind map")), ("brain", L("بارش فکری", "بارانی بیر", "Brainstorm")), ("meet", L("صورت‌جلسه", "کۆنووسی کۆبوونەوە", "Meeting notes"))]),
+    (L("کاغذ", "کاغەز", "Papers"), [("blank", L("سفید", "سادە", "Blank")), ("plines", L("خط‌دار", "هێڵدار", "Lined")), ("pgrid", L("شطرنجی", "چوارخانە", "Squared")), ("pmusic", L("نت موسیقی", "نۆتەی مۆسیقا", "Music"))]),
+    (L("تحلیل بازار", "شیکاریی بازاڕ", "Market analysis"), [("candle", L("ساختمان کندل", "پێکهاتەی مۆم", "Anatomy of a candle")), ("patterns", L("الگوهای کندلی", "شێوازەکانی مۆم", "Candle patterns")), ("trend", L("روند صعودی، نزولی و رنج", "ڕەوتی سەرکەوتوو، دابەزیو و تەخت", "Uptrend, downtrend and range")),
+     ("levels", L("حمایت و مقاومت", "پاڵپشت و بەرگری", "Support and resistance")), ("fibo", L("اصلاح فیبوناچی", "گەڕانەوەی فیبۆناچی", "Fibonacci retracement")), ("risk", L("ریسک و پاداش", "مەترسی و پاداشت", "Risk and reward")), ("classic", L("الگوهای کلاسیک", "شێوازە کلاسیکەکان", "Classic patterns")), ("plan", L("پلن معامله", "پلانی مامەڵە", "Trade plan"))]),
+]
 
 
 def page():
@@ -56,9 +69,9 @@ def page():
                 f"<h1>{e(T['title'][lg])}</h1><p class='rc-lead'>{e(T['desc'][lg])}</p><noscript><p class='note'>{e(T['nojs'][lg])}</p></noscript>")
 
     def foot(lg):
-        les = "".join(f"<a class='bt' href='#t={k}' data-board='{k}'>{e(n[lg])}</a>" for k, n in LESSONS)
+        les = "".join(f"<h3>{e(g[lg])}</h3><div class='ls'>" + "".join(f"<a class='bt' href='#t={k}' data-board='{k}'>{e(n[lg])}</a>" for k, n in q) + "</div>" for g, q in BOARDS)
         can = "".join(f"<li>{e(x[lg])}</li>" for x in CAN)
-        return (f"<p class='note'>🔒 {e(T['local'][lg])}</p><section class='ekwl'><h2>{e(T['h_tpl'][lg])}</h2><div class='ls'>{les}</div>"
+        return (f"<p class='note'>🔒 {e(T['local'][lg])}</p><section class='ekwl'><h2>{e(T['h_tpl'][lg])}</h2>{les}"
                 f"<h2>{e(T['h_can'][lg])}</h2><ul>{can}</ul></section>")
 
     js = "".join(f"<script src='/assets/board/{f}.js?v={VER}' defer></script>" for f in ("core", "store", "page"))
