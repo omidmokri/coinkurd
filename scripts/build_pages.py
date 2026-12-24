@@ -2218,7 +2218,9 @@ LIB_JS = ("(function(){var q=document.getElementById('lbq'),C='';"
           "var el=document.getElementById('lbn');if(el)el.textContent=n;}"
           "if(q)q.addEventListener('input',f);"
           "var ch=document.getElementById('lbch');if(ch)ch.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;"
-          "C=b.dataset.c;ch.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});f()});f()})();")
+          "C=b.dataset.c;ch.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});f()});f();"
+          "function o(){var t=/^#lb-[\\w-]+$/.test(location.hash)&&document.getElementById(location.hash.slice(1));"      # one item's own address
+          "if(t){t.open=true;setTimeout(function(){t.scrollIntoView({block:'center'})},60)}}addEventListener('hashchange',o);o()})();")
 
 
 def build_library():
@@ -2286,7 +2288,7 @@ def build_library():
                       + t3(it["l"]) + "</p>")
         note = '<p class="wrn">⚠ ' + t3(it["note"]) + "</p>" if it.get("note") else ""
         cards.append(
-            f'<details class="lbc" data-c="{e(k)}" data-s="{e(hay)}" style="--c:{col}">'
+            f'<details class="lbc" id="lb-{e(it.get("id", ""))}" data-c="{e(k)}" data-s="{e(hay)}" style="--c:{col}">'
             f'<summary><span class="lbcov">{IC.get(k, "•")}</span><span><b>{t3(it.get("t"))}</b>'
             f'<small>{tri(sub(it, "fa", " · "), sub(it, "ckb", " — "), sub(it, "en", " · "))}</small>'
             f'<span class="lbm">{tags}</span></span></summary>'

@@ -15,13 +15,13 @@ function ok(what, cond, got) {
 var js = fs.readFileSync(__dirname + '/../assets/nx-home.js', 'utf8');
 var css = fs.readFileSync(__dirname + '/../assets/nx.css', 'utf8');
 
-/* the line that builds the tile: the one carrying the "last update" label */
-var line = js.split('\n').filter(function (l) { return l.indexOf('#sUpd') >= 0 && l.indexOf('<li>') >= 0; })[0];
+/* the line that builds the tile: the one carrying the "updated" label (since 2026-12-24 it counts the site's own work, not posts) */
+var line = js.split('\n').filter(function (l) { return l.indexOf('HP.at') >= 0 && l.indexOf('<li>') >= 0; })[0];
 ok('the date tile is still built in nx-home.js', !!line, null);
 ok('the date tile is marked nxw-dt', /<b class="nxw-dt">/.test(line || ''), line);
 
 /* the three number tiles must NOT carry it: they want the left-to-right number layout */
-var numLine = js.split('\n').filter(function (l) { return l.indexOf("'#sPosts'") >= 0; })[0];
+var numLine = js.split('\n').filter(function (l) { return l.indexOf("nfmt(n[x[0]])") >= 0; })[0];
 ok('the number tiles are still built alongside it', !!numLine, null);
 ok('the number tiles keep the plain left-to-right layout', (numLine || '').indexOf('nxw-dt') < 0, numLine);
 

@@ -331,6 +331,14 @@ The site's strategy (agreed with the owner, 2026-11-07):
     repository's Branches page. Harmless meanwhile (it points at a commit already on main). Do not retry.
 
 ## Log (newest first)
+### 2026-12-24 · The homepage shows the site's own work, not channel posts (owner's request in chat, not by the loop)
+- Owner: «جریان کانال، دسته‌به‌دسته» and «این هفته چه خوانده شد» must go; what matters most to a visitor takes their place, in a proper category.
+- Same frames, new content (`assets/nx-home.js`, reading floor): the newest published article of each market with its real chart, then three
+  columns: four steps to learn, four market questions answered with the site's numbers, one new thing a day.
+- `scripts/home_picks.py` makes `data/home_picks.json` on every build (called by `build_articles.py`; never committed). Old numbers and
+  unpublished articles are left out. No channel post goes back into these two blocks. The archive (`/#feed`) and `/dossier/` are in the menu.
+- `/library/#lb-<id>` opens one item. Test: `tests/test_home_picks.py`.
+
 ### 2026-12-24 · Menu and homepage in one logical order (owner's request in chat, not by the loop)
 - Owner: every group reviewed, a logical category for all, a «بازی‌ها» group; the first page shows everything once, not ten times.
 - **Menu:** ten groups, at most 12 pages each (the rule for a new page is written above `NAV` in `scripts/chrome.py`). New: Data, News, Games;

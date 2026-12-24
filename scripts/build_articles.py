@@ -670,6 +670,11 @@ def main():
     urls, waiting = build(args.data, args.out, now)
     if os.path.abspath(args.out) == os.path.abspath(ROOT):
         BR.add_to_sitemap(urls)
+        try:                                       # the homepage's own selection, made from what was just published
+            import home_picks
+            home_picks.build(now)
+        except Exception as x:                     # the articles must not wait for it: without the file the homepage hides that part
+            print("::warning::home picks:", x)
     print("article pages:", len(urls), "· scheduled for later:", waiting)
 
 

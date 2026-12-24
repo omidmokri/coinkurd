@@ -374,19 +374,16 @@
     if (j.g && j.g.btc_d != null && !nx.querySelector('[data-s=intel]').textContent) dom(j.g.btc_d);
   }
   /* ------------------------------------------------------------------ under the stage: the reading floor
-     owner 2026-11-27: "from here down to the footer needs a fundamental rethink: the harmony has to come back, one
-     professional design that goes with the coloured header menu and the footer". Two things were wrong. The cards were
-     grey boxes with a gold tint while the header and the footer wear the site's aurora edge (.br in chrome.css), so the
-     middle of the page looked like another site. And six link tiles repeated names that already stand on the first
-     screen or in its dock (Understanding Bitcoin, Learning map, Academy, Encyclopedia, Track record), against the rule
-     written above BEST. So: no link tiles. What is here is what the first screen cannot hold, the reading.
-       1. the week's dossiers: the most-read deep analysis as a lead with its own three-second summary, the next four
-          as a numbered list. Ranked by the channel's real view counts, nothing else.
-       2. the channel, stream by stream: one frame, a bar with the archive's real figures, three streams side by side
-          (tabs on a phone, so the page stays short).
-     Both wear the same frame as the footer's boxes: the aurora edge and the drifting clouds, lit only while on screen. */
+     Author: Omid Dabbaghchi Mokri
+     owner 2026-11-27: the same frames as the header and the footer (the aurora edge), and no link tiles that repeat a
+     name of the first screen. owner 2026-12-24: "the channel stream" and "what was read this week" leave the homepage;
+     what the site itself has made takes their place, in a proper order. So:
+       1. the newest article of each market, one per market: crypto as the lead with its own summary and real chart,
+          the next four as a list.
+       2. three streams side by side (tabs on a phone, so the page stays short): four steps to learn, four questions about
+          today's market answered with the site's numbers, and one new thing a day.
+     The selection is made at build time (scripts/home_picks.py) and read from one small file; nothing is typed here. */
   var HXA = '<svg class="hx-ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg>';
-  var HXS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>';
   var HXK = ['#5ef2d6', '#9b7bff', '#ff6fb5', '#ffcf6b', '#7cc8ff'];   /* the aurora of the header and the footer, one colour at a time */
   var hxIO = 'IntersectionObserver' in w ? new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('br-on', e.isIntersecting); }); }, { rootMargin: '60px' }) : null;
   function breathe(root) {
@@ -414,30 +411,26 @@
       : h < 36 ? pick(dg(h) + ' ساعت پیش', dg(h) + ' کاتژمێر لەمەوپێش', h + ' h ago')
         : pick(dg(dd) + ' روز پیش', dg(dd) + ' ڕۆژ لەمەوپێش', dd + ' days ago');
   }
-  /* a title as words: the channel opens many titles with a pictograph, which reads as noise in a list of headlines */
-  var HXL; try { HXL = new RegExp('^[^\\p{L}\\p{N}«"(\\[]+', 'u'); } catch (e) { HXL = /^[\s -⯿️‌-‏\uD83C-􏰀-\uDFFF]+/; }
-  function ttlOf(t) { return String(t.title || '').replace(HXL, '').replace(/\s+/g, ' ').trim(); }
-  /* the post's own short summary: the line the channel writes under "in 3 seconds"; else the body after the title */
-  function gist(t) {
-    var raw = String(t.text || ''), L = raw.split('\n').map(function (x) { return x.replace(/[─-╿_=~*]{2,}/g, '').trim(); }).filter(Boolean), i;
-    for (i = 0; i < L.length - 1; i++) if (L[i].indexOf('⚡') >= 0 && L[i].length < 40) return L[i + 1];
-    var ttl = String(t.title || '').trim(), body = L.join(' ').replace(/\s+/g, ' '); if (body.indexOf(ttl) === 0) body = body.slice(ttl.length).trim();
-    return body.replace(HXL, '');
+  function P3(o) { return o && typeof o === 'object' ? pick(o.fa, o.ckb, o.en) || o.en || '' : o || ''; }
+  /* the article's own first chart line: the same points and the same percentage its page shows */
+  function hxLine(ch, col, big) {
+    var p = ch && ch.p; if (!p || p.length < 2) return '';
+    var lo = Math.min.apply(null, p), hi = Math.max.apply(null, p), k = hi - lo || 1, L = p.map(function (v, i) { return (i / (p.length - 1) * 100).toFixed(1) + ' ' + (56 - (v - lo) / k * 50).toFixed(1); }).join('L');
+    var svg = '<svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M' + L + 'L100 60L0 60Z" fill="' + col + '" opacity=".16"/><path d="M' + L + '" fill="none" stroke="' + col + '" stroke-width="' + (big ? 2.4 : 1.8) + '" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>';
+    if (!big) return svg;
+    var c = Math.abs(ch.c).toFixed(1); c = (ch.c < 0 ? '−' : '+') + (pick(1, 1, 0) ? dg(c).replace('.', '٫') + '٪' : c + '%');
+    return '<span class="hx-cq"><small>' + esc(P3(ch.n)) + '</small><b dir="ltr" class="' + (ch.c < 0 ? 'dn' : 'up') + '">' + c + '</b><small>' + esc(hxDay(ch.a) + ' – ' + hxDay(ch.b)) + '</small></span>' + svg;
   }
-  function catChip(p) {
-    var cn = '', cc = ''; try { var co = catOf(p.category); cn = cname(co); cc = co.color || ''; } catch (e) { }
-    return { n: cn, c: /^#[0-9a-f]{3,8}$/i.test(cc) ? cc : '' };
-  }
-  function meta(p) { return '<time>' + esc(when(p.date)) + '</time>'; }   /* the order is the channel's view count; the count itself is not printed */
+  function hxDay(iso) { try { return new Date(iso + 'T12:00:00Z').toLocaleDateString(pick('fa-IR', 'fa-IR', 'en-GB'), { day: 'numeric', month: 'short', timeZone: 'UTC' }); } catch (e) { return iso; } }
 
   var imp = d.createElement('section'); imp.className = 'hx nxi'; imp.id = 'nxi'; imp.setAttribute('aria-labelledby', 'nxi-h');
-  imp.innerHTML = hxTop('nxi-h', HXK[3], ['پرونده‌های تحلیلی', 'دۆسیە شیکارییەکان', 'Analysis dossiers'],
-    ['این هفته چه خوانده شد', 'ئەم هەفتەیە چی خوێندرایەوە', 'What was read this week'],
-    ['پنج تحلیل عمیقِ هفته، به ترتیب بازدید در کانال. خلاصهٔ هر کدام همین‌جاست؛ متن کامل با یک لمس باز می‌شود.',
-      'پێنج شیکاریی قووڵی هەفتە، بەپێی ژمارەی بینین لە کەناڵ. پوختەی هەر یەکێکیان هەر لێرەیە؛ دەقی تەواو بە یەک دەستلێدان دەکرێتەوە.',
-      "The week's five deep analyses, ranked by views on the channel. Each summary is right here; one tap opens the full text."],
+  imp.innerHTML = hxTop('nxi-h', HXK[3], ['مقاله‌های امید دباغچی مکری', 'وتارەکانی ئومێد دەباغچی مکری', 'Articles by Omid Dabbaghchi Mokri'],
+    ['از هر بازار، تازه‌ترین تحلیل', 'لە هەر بازاڕێک، نوێترین شیکاری', 'The newest analysis from every market'],
+    ['کریپتو، کالا، سهام، فارکس و اقتصاد کلان؛ از هر کدام یکی، با نمودار و منبع. خلاصه همین‌جاست؛ متن کامل با یک لمس باز می‌شود.',
+      'کریپتۆ، کاڵا، پشک، فۆرێکس و ئابووریی گشتی؛ لە هەر یەکێک دانەیەک، بە هێڵکاری و سەرچاوەوە. پوختە هەر لێرەیە؛ دەقی تەواو بە یەک دەستلێدان دەکرێتەوە.',
+      'Crypto, commodities, stocks, forex and macro: one of each, with its chart and sources. The summary is right here; one tap opens the full text.'],
     '<div class="hx-as" aria-hidden="true"><div class="hx-as-t"><img src="/assets/home/astro.webp" srcset="/assets/home/astro-s.webp 322w, /assets/home/astro.webp 470w" sizes="(max-width:820px) 130px, 270px" alt="" width="470" height="760" decoding="async"><i class="hx-gl a"></i><i class="hx-gl b"></i></div></div>',
-    '<a class="hx-act" href="/dossier/">' + tri('همهٔ پرونده‌ها', 'هەموو دۆسیەکان', 'All dossiers') + HXA + '</a>') +
+    '<a class="hx-act" href="/learn/articles/">' + tri('همهٔ مقاله‌ها', 'هەموو وتارەکان', 'All articles') + HXA + '</a>') +
     '<div class="hx-wk"><div class="hx-fr hx-lead"><div class="hx-in" data-lead></div></div><div class="hx-fr hx-rank"><ol class="hx-in" data-rank></ol></div></div>';
   /* owner 2026-11-27: "set the background to something like this [a neon nebula over an alien plain], and the
      astronauts, without a background, watching the mouse move". The nebula is the sky of the whole reading floor: the
@@ -469,91 +462,60 @@
     if ('IntersectionObserver' in w) new IntersectionObserver(function (es) { on = es[0].isIntersecting; box.classList.toggle('on', on); }, { rootMargin: '80px' }).observe(box);
     else box.classList.add('on');
   })();
-  function pic(p, wd, ht) {
-    var src = p.photos[0]; try { src = wp(src, true); } catch (e) { }
-    return '<img src="' + esc(src) + '" alt="" loading="lazy" decoding="async" width="' + wd + '" height="' + ht + '" onerror="this.parentNode.classList.add(\'no\');this.remove()">';
-  }
+  var HP = null;                                                                 /* data/home_picks.json */
   function featFill() {
-    var lead = imp.querySelector('[data-lead]'), rank = imp.querySelector('[data-rank]'); if (!lead) return;
-    var ps; try { ps = VP(); } catch (e) { return; }
-    var lim = Date.now() - 7 * 864e5;
-    var cand = ps.filter(function (p) { return p.photos && p.photos[0] && /\/deepimg\//.test(p.photos[0]) && Date.parse(p.date) > lim && p.q !== 'low'; })
-      .map(function (p) { var t = {}; try { t = PT(p) || {}; } catch (e) { } return { p: p, t: t, ttl: ttlOf(t) }; }).filter(function (x) { return x.ttl; });
-    cand.sort(function (a, b) { return (+b.p.views || 0) - (+a.p.views || 0) || (a.p.date < b.p.date ? 1 : -1); });
-    imp.hidden = cand.length < 3;                                               /* a ranking of one or two is not a ranking */
-    if (cand.length < 3) return;
-    var a = cand[0], c = catChip(a.p), g = gist(a.t);
-    var h = '<button type="button" class="hx-lb" data-post="' + esc(a.p.id) + '"><span class="hx-po">' + pic(a.p, 540, 675) + '</span>' +
-      '<span class="hx-bd"><span class="hx-hx"><span class="hx-r1"><span class="hx-no" aria-hidden="true">' + dg(1) + '</span>' + (c.n ? '<span class="hx-cat"' + (c.c ? ' style="--cc:' + c.c + '"' : '') + '>' + esc(c.n) + '</span>' : '') + meta(a.p) + '</span>' +
-      '<b dir="auto">' + esc(a.ttl) + '</b></span>' +
-      (g ? '<span class="hx-g"><em>' + esc(pick('در ۳ ثانیه', 'لە ٣ چرکەدا', 'In 3 seconds')) + '</em><span dir="auto">' + esc(g.slice(0, 300)) + '</span></span>' : '') +
-      '<span class="hx-cta">' + esc(pick('خواندن پرونده', 'خوێندنەوەی دۆسیە', 'Read the dossier')) + HXA + '</span></span></button>';
-    put(lead, h);
-    h = '';
-    cand.slice(1, 5).forEach(function (x, i) {
-      var cc = catChip(x.p);
-      h += '<li><button type="button" data-post="' + esc(x.p.id) + '" style="--k:' + HXK[(i + 1) % HXK.length] + '"><span class="hx-n" aria-hidden="true">' + dg(i + 2) + '</span>' +
-        '<span class="hx-rt"><span class="hx-m">' + (cc.n ? '<i' + (cc.c ? ' style="--cc:' + cc.c + '"' : '') + '>' + esc(cc.n) + '</i>' : '') + meta(x.p) + '</span><b dir="auto">' + esc(x.ttl) + '</b></span>' +
-        '<span class="hx-po sm">' + pic(x.p, 120, 150) + '</span></button></li>';
-    });
-    put(rank, h);
+    var A = (HP && HP.art) || []; imp.hidden = A.length < 3; if (imp.hidden) return;
+    function chip(x) { return '<i style="--cc:' + x.c + '">' + esc(P3(x.k)) + '</i>'; }
+    function mins(x) { return x.m ? '<span>' + pick(dg(x.m) + ' دقیقه مطالعه', dg(x.m) + ' خولەک خوێندنەوە', x.m + ' min read') + '</span>' : ''; }
+    var a = A[0];
+    put(imp.querySelector('[data-lead]'), '<a class="hx-lb" href="' + esc(a.u) + '">' + (a.ch ? '<span class="hx-po hx-ch">' + hxLine(a.ch, a.c, true) + '</span>' : '') +
+      '<span class="hx-bd"><span class="hx-hx"><span class="hx-r1"><span class="hx-cat" style="--cc:' + a.c + '">' + esc(P3(a.k)) + '</span><time>' + esc(when(a.at)) + '</time>' + mins(a) + '</span>' +
+      '<b dir="auto">' + esc(P3(a.t)) + '</b></span><span class="hx-g"><em>' + esc(pick('در این مقاله', 'لەم وتارەدا', 'In this article')) + '</em><span dir="auto">' + esc(P3(a.x)) + '</span></span>' +
+      '<span class="hx-cta">' + esc(pick('خواندن مقاله', 'خوێندنەوەی وتار', 'Read the article')) + HXA + '</span></span></a>');
+    put(imp.querySelector('[data-rank]'), A.slice(1, 5).map(function (x) {
+      return '<li><a href="' + esc(x.u) + '"><span class="hx-rt"><span class="hx-m">' + chip(x) + '<time>' + esc(when(x.at)) + '</time>' + mins(x) + '</span><b dir="auto">' + esc(P3(x.t)) + '</b></span>' +
+        (x.ch ? '<span class="hx-po sm hx-ch">' + hxLine(x.ch, x.c) + '</span>' : '') + '</a></li>';
+    }).join(''));
   }
-  imp.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-post]'); if (b) { try { openPost(b.getAttribute('data-post')); } catch (x) { } } });
 
-  var WG = [['news,etf_institutional,regulation', 'خبر و نهادها', 'هەواڵ و دامەزراوەکان', 'News and institutions'], ['technical,onchain,signal', 'تحلیل و آن‌چین', 'شیکاری و ئۆن‌چەین', 'Analysis and on-chain'], ['education,security,products,community', 'آموزش و امنیت', 'فێرکاری و ئاسایش', 'Learning and security']];
+  var WG = [['learn', 'اول یاد بگیر', 'یەکەم فێربە', 'Learn first', 'یاد بگیر', 'فێربە', 'Learn'], ['mkt', 'حال بازار، با عدد', 'دۆخی بازاڕ، بە ژمارە', 'The market, in numbers', 'حال بازار', 'بازاڕ', 'Market'], ['day', 'هر روز یک چیز تازه', 'هەر ڕۆژ شتێکی نوێ', 'One new thing a day', 'هر روز', 'هەر ڕۆژ', 'Daily']];   /* the last three: the short names on a phone's tabs */
   var wire = d.createElement('section'); wire.className = 'hx nxw'; wire.id = 'nxw'; wire.setAttribute('aria-labelledby', 'nxw-h');
-  wire.innerHTML = hxTop('nxw-h', HXK[0], ['کانال Coin_Kurd', 'کەناڵی Coin_Kurd', 'The Coin_Kurd channel'],
-    ['جریان کانال، دسته‌به‌دسته', 'ڕەوتی کەناڵ، پۆل بە پۆل', 'The channel, stream by stream'],
-    ['هر پست حداکثر ۱۵ دقیقه بعد از انتشار این‌جاست؛ با موضوع، کوین و زمانش، و قابل جستجو.',
-      'هەر پۆستێک لە ماوەی ١٥ خولەکدا دوای بڵاوبوونەوە لێرەیە؛ بە بابەت، دراو و کاتەکەیەوە، و دەتوانیت بەدوایدا بگەڕێیت.',
-      'Every post lands here within 15 minutes of being published, filed by topic, coin and time, and searchable.']) +
-    '<div class="hx-fr hx-wire"><div class="hx-in"><div class="hx-bar"><ul class="nxw-k" data-wk></ul>' +
-    '<button type="button" class="hx-act sm" data-wall="all">' + HXS + tri('جستجو در آرشیو', 'گەڕان لە ئەرشیف', 'Search the archive') + '</button></div>' +
-    '<div class="hx-tabs" role="tablist">' + WG.map(function (g, i) { return '<button type="button" role="tab" id="hx-t' + i + '" aria-controls="hx-c' + i + '" aria-selected="' + (i ? 'false' : 'true') + '" data-tab="' + i + '" style="--k:' + HXK[i] + '">' + tri(g[1], g[2], g[3]) + '</button>'; }).join('') + '</div>' +
+  wire.innerHTML = hxTop('nxw-h', HXK[0], ['بهترین‌های سایت', 'باشترینەکانی ماڵپەڕ', 'The best of the site'],
+    ['یاد بگیر، بسنج، هر روز یک قدم', 'فێربە، بپێوە، هەر ڕۆژ هەنگاوێک', 'Learn, measure, one step a day'],
+    ['چهار قدم برای شروع درست، چهار سؤال مهم بازار با عددهای خود سایت، و هر روز یک واژه، یک جمله، یک فیلم یا کتاب و یک اندیکاتور.',
+      'چوار هەنگاو بۆ دەستپێکی دروست، چوار پرسیاری گرنگی بازاڕ بە ژمارەکانی خودی ماڵپەڕ، و هەر ڕۆژ وشەیەک، ڕستەیەک، فیلمێک یان کتێبێک و ئیندیکەیتەرێک.',
+      "Four steps for a sound start, four big market questions answered with the site's own numbers, and every day a term, a line, a film or book and an indicator."]) +
+    '<div class="hx-fr hx-wire"><div class="hx-in"><div class="hx-bar"><ul class="nxw-k" data-wk></ul></div>' +
+    '<div class="hx-tabs" role="tablist">' + WG.map(function (g, i) { return '<button type="button" role="tab" id="hx-t' + i + '" aria-controls="hx-c' + i + '" aria-selected="' + (i ? 'false' : 'true') + '" data-tab="' + i + '" style="--k:' + HXK[i] + '">' + tri(g[4], g[5], g[6]) + '</button>'; }).join('') + '</div>' +
     '<div class="hx-cols">' + WG.map(function (g, i) {
-      return '<div class="hx-col' + (i ? '' : ' on') + '" id="hx-c' + i + '" role="tabpanel" aria-labelledby="hx-t' + i + '" data-cat="' + g[0] + '" style="--k:' + HXK[i] + '"><div class="hx-hd"><h3>' + tri(g[1], g[2], g[3]) + '</h3><span class="hx-cn" data-wn></span>' +
-        '<button type="button" class="hx-all" data-wall="' + g[0].split(',')[0] + '">' + tri('همه', 'هەموو', 'All') + HXA + '</button></div><ol class="hx-list" data-wl></ol></div>';
+      return '<div class="hx-col' + (i ? '' : ' on') + '" id="hx-c' + i + '" role="tabpanel" aria-labelledby="hx-t' + i + '" data-g="' + g[0] + '" style="--k:' + HXK[i] + '"><div class="hx-hd"><h3>' + tri(g[1], g[2], g[3]) + '</h3><span data-wa></span></div><ol class="hx-list" data-wl></ol></div>';
     }).join('') + '</div></div></div>';
-  sky.appendChild(wire);
+  sky.appendChild(wire); imp.hidden = wire.hidden = true;
   breathe(imp); breathe(wire);
-  var HXJ = /^(فارسی|کوردی|English|العربية|عربي)(\s|\(|$)/;                   /* a language label left over as a "title": not a headline */
   function wireFill() {
-    var ps; try { ps = VP().slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; }); } catch (e) { return; }
+    if (!HP) return; var some = 0;
     [].forEach.call(wire.querySelectorAll('.hx-col'), function (col) {
-      var cats = col.getAttribute('data-cat').split(','), h = '', k = 0;
-      ps.some(function (p) {
-        if (cats.indexOf(p.category) < 0) return false;
-        var t = {}; try { t = PT(p) || {}; } catch (e) { }
-        var ttl = ttlOf(t); if (ttl.length < 12 || HXJ.test(ttl)) return false;
-        var body = gist(t), coins = Array.isArray(p.coins) ? p.coins.slice(0, 3) : [], lg = '';
-        coins.forEach(function (c) { if (/^[A-Z0-9]{2,10}$/.test(c)) lg += '<img src="/data/logos/' + c + '.png" alt="' + c + '" title="' + c + '" width="20" height="20" loading="lazy" decoding="async" onerror="this.remove()">'; });
-        var cc = catChip(p);
-        h += '<li><button type="button" data-post="' + esc(p.id) + '"' + (cc.c ? ' style="--cc:' + cc.c + '"' : '') + '><span class="hx-m">' + (cc.n ? '<i>' + esc(cc.n) + '</i>' : '') + '<time>' + esc(when(p.date)) + '</time>' + (lg ? '<span class="hx-lg">' + lg + '</span>' : '') + '</span><b dir="auto">' + esc(ttl) + '</b>' + (body ? '<span class="hx-x" dir="auto">' + esc(body.slice(0, 150)) + '</span>' : '') + '</button></li>';
-        return ++k >= 4;
-      });
-      var ol = col.querySelector('[data-wl]'); if (h) put(ol, h);
-      var n = 0; try { cats.forEach(function (c) { n += S.meta.by_category[c] || 0; }); } catch (e) { }
-      col.querySelector('[data-wn]').textContent = n ? nfmt(n) + ' ' + pick('پست', 'پۆست', 'posts') : '';
+      var g = col.getAttribute('data-g'), X = g === 'learn' ? P3(HP.learn) || [] : HP[g] || [], k = getComputedStyle(col).getPropertyValue('--k');
+      some += X.length;
+      put(col.querySelector('[data-wl]'), X.map(function (x) {
+        return '<li><a href="' + esc(P3(x.u)) + '" style="--cc:' + k + '"><span class="hx-m"><i>' + esc(P3(x.k)) + '</i>' + (x.d ? '<time>' + esc(hxDay(x.d)) + '</time>' : '') + '</span><b><bdi>' + esc(P3(x.t)) + '</bdi></b>' + (P3(x.x) ? '<span class="hx-x">' + esc(P3(x.x)) + '</span>' : '') + '</a></li>';
+      }).join(''));
+      var all = g === 'learn' ? pick('/academy/', '/encyclopedia/#/krd/', '/encyclopedia/#/en/') : g === 'mkt' ? '/charts/' : '';
+      put(col.querySelector('[data-wa]'), all ? '<a class="hx-all" href="' + all + '">' + esc(pick('همه', 'هەموو', 'All')) + HXA + '</a>' : '');
     });
-    var k = wire.querySelector('[data-wk]'), kh = '';
-    [['#sPosts', 'پست', 'پۆست', 'posts'], ['#sCats', 'دسته', 'پۆل', 'categories'], ['#sCoins', 'کوین', 'دراو', 'coins']].forEach(function (x) { var e = d.querySelector(x[0]), v = e && e.textContent.trim(); if (v) kh += '<li><b>' + esc(v) + '</b>' + pick(x[1], x[2], x[3]) + '</li>'; });
-    /* the three figures above hold a bare number, so .nxw-k b lays them out left-to-right. This one holds a date,
-       which is a number AND words: left-to-right would throw the day to the far end, printing "آذر ۱۴۰۵ ۱".
-       nxw-dt gives it back the direction of the page it sits on. */
-    var up = d.querySelector('#sUpd'), uv = up && up.textContent.trim(); if (uv) kh += '<li><i class="hx-dot" aria-hidden="true"></i>' + pick('آخرین به‌روزرسانی', 'دوایین نوێکردنەوە', 'last update') + '<b class="nxw-dt">' + esc(uv.replace(/^\d{4}-\d{2}-\d{2}\s*/, '')) + '</b></li>';
-    put(k, kh);
+    wire.hidden = some < 6;
+    var n = HP.n || {};
+    put(wire.querySelector('[data-wk]'), [['art', 'مقاله', 'وتار', 'articles'], ['terms', 'واژه در دانشنامه', 'وشە لە زانستنامە', 'encyclopedia terms'], ['quotes', 'جمله از امید', 'ڕستە لە ئومێد', 'lines by Omid'], ['inds', 'اندیکاتور', 'ئیندیکەیتەر', 'indicators']]
+      .map(function (x) { return n[x[0]] ? '<li><b>' + nfmt(n[x[0]]) + '</b>' + pick(x[1], x[2], x[3]) + '</li>' : ''; }).join('') +
+      (HP.at ? '<li><i class="hx-dot" aria-hidden="true"></i>' + pick('به‌روز شده', 'نوێکراوەتەوە', 'updated') + '<b class="nxw-dt">' + esc(when(HP.at)) + '</b></li>' : ''));
   }
   wire.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('[data-post]'); if (b) { try { openPost(b.getAttribute('data-post')); } catch (x) { } return; }
-    var tb = e.target.closest && e.target.closest('[data-tab]');
-    if (tb) {
-      var n = tb.getAttribute('data-tab');
-      [].forEach.call(wire.querySelectorAll('[data-tab]'), function (x) { x.setAttribute('aria-selected', x === tb ? 'true' : 'false'); });
-      [].forEach.call(wire.querySelectorAll('.hx-col'), function (x) { x.classList.toggle('on', x.id === 'hx-c' + n); });
-      return;
-    }
-    var a = e.target.closest && e.target.closest('[data-wall]'); if (a) { open('feed'); }
+    var tb = e.target.closest && e.target.closest('[data-tab]'); if (!tb) return;
+    var n = tb.getAttribute('data-tab');
+    [].forEach.call(wire.querySelectorAll('[data-tab]'), function (x) { x.setAttribute('aria-selected', x === tb ? 'true' : 'false'); });
+    [].forEach.call(wire.querySelectorAll('.hx-col'), function (x) { x.classList.toggle('on', x.id === 'hx-c' + n); });
   });
+  fetch('/data/home_picks.json?v=' + Math.floor(Date.now() / 6e5)).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j) { HP = j; featFill(); wireFill(); } }).catch(function () { });
 
   var tk = null;
   U.ticker().then(function (j) { tk = j; net(j); U.seed(); }, function () { });
