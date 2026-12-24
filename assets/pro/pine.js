@@ -194,9 +194,10 @@
   }
 
   /* ---- the canvas: everything LW has no series for, drawn per pane under, among and over the series */
+  /* its letters are drawn with the font of an English page, as on TradingView (see tableEl) (Omid Dabbaghchi Mokri) */
   function Prim(g, k) {
     var self = this; this.req = function () { };
-    function view(z) { return { zOrder: function () { return z; }, renderer: function () { return { draw: function (tg) { tg.useMediaCoordinateSpace(function (s) { if (g.dead || !g.bars) return; try { paint(g, k, z, s.context, s.mediaSize.width, s.mediaSize.height); } catch (e) { } }); } }; } }; }
+    function view(z) { return { zOrder: function () { return z; }, renderer: function () { return { draw: function (tg) { tg.useMediaCoordinateSpace(function (s) { if (g.dead || !g.bars) return; var cx = s.context, l0 = cx.lang; if (l0 != null) cx.lang = 'en'; try { paint(g, k, z, cx, s.mediaSize.width, s.mediaSize.height); } catch (e) { } if (l0 != null) cx.lang = l0; }); } }; } }; }
     var V = [view('bottom'), view('normal'), view('top')];
     this.attached = function (prm) { self.req = prm.requestUpdate || function () { }; };
     this.detached = function () { };
@@ -536,6 +537,9 @@
   function tableEl(t, sym) {
     var p = POS[String(t.pos || 'top_right').replace(/^position_/, '')] || POS.top_right;
     var el = document.createElement('table'); el.className = 'pm-ptb'; el.setAttribute('dir', 'ltr');
+    /* TradingView's page is English, so its Persian and Kurdish letters come from the browser's font for English pages; on our
+       Persian page the browser took another, wider font (339 px against 328 there) (Omid Dabbaghchi Mokri) */
+    el.setAttribute('lang', 'en');
     el.style.cssText = 'position:absolute;border-collapse:separate;border-spacing:' + (t.bw ? t.bw : 0) + 'px;' + (t.bg ? 'background:' + rgba(t.bg) + ';' : '') + (t.fw ? 'outline:' + t.fw + 'px solid ' + (rgba(t.fc || '#00000000') || 'transparent') + ';outline-offset:-' + t.fw + 'px;' : '') +
       (t.bw ? 'background-color:' + (rgba(t.bc || '#00000000') || 'transparent') + ';' : '') +
       (p[0] === 0 ? 'left:10px;' : p[0] === 2 ? 'right:10px;' : 'left:50%;') + (p[1] === 0 ? 'top:10px;' : p[1] === 2 ? 'bottom:10px;' : 'top:50%;') + (p[0] === 1 || p[1] === 1 ? 'transform:translate(' + (p[0] === 1 ? '-50%' : '0') + ',' + (p[1] === 1 ? '-50%' : '0') + ');' : '');
