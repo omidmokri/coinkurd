@@ -71,7 +71,7 @@ SCAN = {ROJ: ("1d", "4h", "1h", "15m"), MOKRI: ("1d", "4h", "1h", "15m"), RSI: (
 CLOSED = {MOKRI}                                            # its run holds closed candles only
 AT_OPEN = {OMID}                                            # its orders fill at the open of the candle after the signal, the others' in or at the end of theirs
 HEAD = {OMID: 0.33}                                         # the part of the picture's height its table takes at the top
-WIDE = {MOKRI: 0.75, OMID: 0.45, ROJ: 0.52}                             # room for the indicator's own table, as a share of the candles shown
+WIDE = {MOKRI: 0.75, OMID: 0.45, ROJ: 0.52, RSI: 0.6}                             # room for the indicator's own table, as a share of the candles shown
 REST = 610                                                  # the engine runs one market at most once in ten minutes
 CAP = {"day": 14, "15m": 5, "hour": 4}                      # new trades from the engine in 24 hours, of them on 15m, in one hour
 ECODE = re.compile(r"^(?:MK|R)?[LS](x|X|a|b|c|h|r)?$")
@@ -244,7 +244,7 @@ def written(e, sc, et=0, sec=0):
     L = [(q.get("x"), q.get("y"), re.sub("[\u200e\u200f\u2066-\u2069]", "", str(q.get("tx") or "")).strip()) for q in sc.get("L") or []]
     o = {"tps": [], "stop": None, "now": None}
     own = lambda y: near(y, e, 0.012) and any(g["y1"] == g.get("y2") and near(g["y1"], y, 1e-5) and -2 * sec <= g["x1"] - et <= 2 * sec for g in sc.get("G") or [])
-    at = next((x for x, y, tx in reversed(L) if y and (near(y, e, 1e-4) or sec and tx == "📍" and own(y)) and re.match(r"^(📍$|🚦 [+−-]|[▲▼] [\d,.]+)", tx)), None)
+    at = next((x for x, y, tx in reversed(L) if y and (near(y, e, 4e-4) or sec and tx == "📍" and own(y)) and re.match(r"^(📍$|🚦 [+−-]|[▲▼] [\d,.]+)", tx)), None)
     if at is None:
         return o
     up = None
@@ -265,12 +265,41 @@ def written(e, sc, et=0, sec=0):
     return o
 
 
+def from_table(e, up, sc):
+    """stop and way out of the open position from the strategy's own table, only when the table speaks of this very trade:
+    «▼ @ 0.04930» with «RSI ↩ 45 · 0.05037» (Roj RSI), or «▼ فروش باز …» with «🛑 1.23 · 💰 TP1 …» (Mokri Strategy)"""
+    o = {"stop": None, "now": None, "rsi": None}
+    num_ = lambda q: float(q.replace(",", ""))
+    for t in sc.get("T") or []:
+        c = [re.sub("[\u200e\u200f\u2066-\u2069]", "", str(q.get("tx") or "")).strip() for q in t.get("cells") or []]
+        en = next((m for m in (re.match(r"^([▲▼]) @ ([\d.,]+)$", q) for q in c) if m), None)
+        if en and (en.group(1) == "▲") == up and near(num_(en.group(2)), e, 0.001) and "TP · SL" in c:
+            cell = c[c.index("TP · SL") - 1]
+            m = re.search(r"· ([\d.,]*\d)$", cell)
+            v = num_(m.group(1)) if m else None
+            if v and abs(v / e - 1) < 0.5:
+                o["now"] = v
+                o["stop"] = v if (v < e) == up else None
+            m = re.match(r"^RSI ↩ (\d+)", cell)
+            o["rsi"] = int(m.group(1)) if m else None
+        i = next((i for i, q in enumerate(c) if re.match(r"^%s (خرید|فروش) باز" % ("▲" if up else "▼"), q)), None)
+        if i is not None and i + 1 < len(c):
+            m = re.match(r"^(🛑|⛔|💵|🔒) ?([\d.,]*\d)", c[i + 1])
+            v = num_(m.group(2)) if m else None
+            if v and abs(v / e - 1) < 0.5:
+                o["now"] = v
+                o["stop"] = v if m.group(1) in "🛑⛔" and (v < e) == up else None
+    return o
+
+
 def levels(x, tr, sc):
     """entry, stop and targets of that trade as the indicator drew and wrote them; what it did not write stays out"""
     up, e = x["dir"] == "long", tr["ep"]
     o = {"entry": e, "stop": None, "tps": [], "now": None}
     if x["ind"] != ROJ:                                    # the others write the levels of the last trade beside the chart
         o.update(written(e, sc, tr["et"], SEC[x["tf"]]))
+        tab = from_table(e, up, sc)                         # its own table says the stop in words, also where a label is missing
+        o.update({k: v for k, v in tab.items() if v})
     elif not x["mk"]:                                        # flat lines that start at the entry candle: stop and targets
         ys = [g["y1"] for g in sc.get("G") or [] if g.get("x1") == tr["et"] and g.get("y1") == g.get("y2") and g.get("x2", 0) > tr["et"]]
         win = sorted({y for y in ys if (y > e) == up and not near(y, e, 1e-5)}, reverse=not up)
@@ -424,6 +453,9 @@ def words(x, tr=None, lv=None, entry=None, cur=None):
         K.append(k)
         if lv and lv["tps"]:
             L.append("🎯 هدف‌ها: " + " · ".join(f"<b>{num(v)}</b>" for v in lv["tps"]))
+        if lv and lv.get("rsi"):
+            L.append(f"🎯 خروج: وقتی RSI به {fa(lv['rsi'])} برگرده." if not lv["tps"] else f"🎯 یا وقتی RSI به {fa(lv['rsi'])} برگرده.")
+            K.append(f"دەرچوون: کاتێک RSI دەگەڕێتەوە بۆ {ku(lv['rsi'])}.")
         if lv and lv["stop"]:
             L.append(f"🛑 حد ضرر: <b>{num(lv['stop'])}</b>")
             if lv["rr"]:
@@ -433,11 +465,11 @@ def words(x, tr=None, lv=None, entry=None, cur=None):
             L.append("🛑 حد ضرر: اندیکاتور براش عدد ننوشته؛ اگه قیمت از لبه‌ی روبه‌روی الگو رد بشه، سیگنال باطله.")
             K.append("وەستاندنی زیان: ئیندیکاتۆرەکە ژمارەی بۆ نەنووسیوە؛ لێواری بەرامبەری نەخشەکە سنوورەکەیە.")
         elif lv:
-            L.append("🛑 حد ضرر: اندیکاتور الان عددی براش روی چارت ننوشته.")
-            K.append("وەستاندنی زیان: ئیندیکاتۆرەکە ئێستا ژمارەی بۆ نەنووسیوە.")
+            L.append("🛑 حد ضرر: عددی نبود که با اطمینان بنویسم؛ روی خود چارت نگاه کن.")
+            K.append("وەستاندنی زیان: ژمارەیەکی دڵنیا نەبوو؛ لەسەر چارتەکە سەیری بکە.")
         if lv and (lv["tps"] or lv["stop"]):
-            K.append((f"ئامانج: {' · '.join(num(v) for v in lv['tps'])}" if lv["tps"] else "") +
-                     (f" · وەستاندنی زیان: {num(lv['stop'])}" if lv["stop"] else ""))
+            K.append(" · ".join([f"ئامانج: {' · '.join(num(v) for v in lv['tps'])}"] * bool(lv["tps"]) +
+                                [f"وەستاندنی زیان: {num(lv['stop'])}"] * bool(lv["stop"])))
     elif x["kind"] == "exit":
         L.append(f"ℹ️ این «{'فروش' if x['side'] == 'sell' else 'خرید'}» بستن همون {'خرید' if x['dir'] == 'long' else 'فروش'} قبلیه، نه معامله‌ی تازه.")
         f, k = why_out(tr)

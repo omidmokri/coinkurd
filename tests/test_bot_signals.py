@@ -186,6 +186,14 @@ ok(len(D3.jobs) == n9 and B.OMID not in B.SCAN, "a strategy whose trades change 
 ok(W["tps"] == [49383.1, 50723.7] and B.written(9, {"L": [{"x": 5, "y": 9, "tx": "▲ 9 +1R"}, {"x": 5, "y": 12, "tx": "💰 TP3 12"}]})["tps"] == [] and B.written(1, {"L": [{"x": 5, "y": 2, "tx": "📍"}]})["tps"] == [], "targets only of this very entry")
 lab = {"L": [{"x": 5, "y": 59.45, "tx": "📍"}, {"x": 5, "y": 63.1, "tx": "💰1"}], "G": [dict(flat(59.45, T0 - 14400))]}
 ok(B.written(59.791, lab, T0, 14400)["tps"] == [63.1] and B.written(59.791, lab, T0 + 90 * 14400, 14400)["tps"] == [], "a pattern's edge beside the fill: only when its line begins with this trade")
+cells = lambda *q: {"T": [{"cells": [{"tx": c} for c in q]}]}
+F = B.from_table(0.0493, False, cells("پوزیشن", "▼ @ \u20660.04930\u2069", "وضعیت", "RSI ↩ 45 · \u20660.05037\u2069", "TP · SL"))
+ok(F == {"stop": 0.05037, "now": 0.05037, "rsi": 45}, "stop and way out from Roj RSI's own table")
+ok(B.from_table(0.0493, True, cells("▼ @ 0.04930", "وضعیت", "RSI ↩ 45 · 0.05037", "TP · SL"))["stop"] is None and B.from_table(0.052, False, cells("▼ @ 0.04930", "x", "RSI ↩ 45 · 0.05037", "TP · SL"))["stop"] is None, "the table of another trade is not read")
+ok(B.from_table(63088.7, False, cells("▼ فروش باز  +2.04R", "💵 57,881.65  ·  💰 TP3 39,539.53")) == {"stop": None, "now": 57881.65, "rsi": None}, "a stop already moved into profit is not the first stop")
+rt = dict(T(t1, "RS", -5, ep=0.0493), ec="▼ RSI 45"); rs = dict(sc_of([rt]), **cells("▼ @ 0.04930", "x", "RSI ↩ 45 · 0.05037", "TP · SL"))
+rx = B.events(B.RSI, "DOGE", "1h", rs, t1 + 2 * H)[0]; rw = B.words(rx, rt, B.levels(rx, rt, rs))
+ok("0.05037" in rw and "RSI به ۴۵" in rw and "با اطمینان" not in rw and "None" not in rw and "\nوەستاندنی زیان: 0.05037" in rw, "and both stand in the post")
 asked = []; S = B.Scan(D3); S.keys = [(B.ROJ, "BTC", "1h")]
 def get(*k): asked.append(k); return sc_of([], last=S.last)
 S.last = t1; S.round(t1 + 30 * H + 5, get=get); S.round(t1 + 30 * H + 10, get=get); S.last = t1 + 30 * H; S.round(t1 + 30 * H + 26, get=get); S.round(t1 + 30 * H + 60, get=get)
