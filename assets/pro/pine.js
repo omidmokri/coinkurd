@@ -229,8 +229,11 @@
       else if ((onPane(p.d) || o.e.f)) { if (p.k === 's' || p.k === 'c') shapes(C, o); else if (p.k === 'a') arrows(C, o); }
     });
     if (g.osc && k === 0 && z === 'top') tables(g, 0);
-    if (k !== g.dk) return;
-    var sc = g.sc, ds = hid(g);
+    /* an indicator with its own pane: what its code puts on the price chart (force_overlay) and a strategy's order marks go to
+       the price's pane, the rest stays in its own, as on TradingView (Omid Dabbaghchi Mokri) */
+    var ov = g.dk !== 0 && k === 0;
+    if (k !== g.dk && !ov) return;
+    var sc = g.dk !== 0 ? split(g)[ov ? 1 : 0] : g.sc, ds = hid(g);
     if (z === 'bottom' && k === 0 && (I.DEF[g.x.id] || {}).halo) halo(C);
     if (z === 'bottom') { if (sc.LF && !ds.lf) sc.LF.forEach(function (f) { linefill(C, f); }); if (sc.B && !ds.b) sc.B.forEach(function (b) { box(C, b, 1); }); }
     if (z === 'top') {
@@ -239,8 +242,27 @@
       if (sc.G && !ds.g) sc.G.forEach(function (l) { line(C, l); });
       if (sc.TR && !ds.tr) trades(C);
       if (sc.L && !ds.l) sc.L.forEach(function (l) { label(C, l); });
-      if (!g.osc) tables(g, k);
+      if (!g.osc && !ov) tables(g, k);
     }
+  }
+  /* which drawings of an own-pane script belong to the price chart. The server marks them (fo); a result made before that has no
+     mark, so there a drawing goes by its levels: near the price's range and far from everything its own pane plots */
+  function split(g) {
+    if (g.spl && g.spl.n === g.n) return g.spl.v;
+    var sc = g.sc, lo = Infinity, hi = -Infinity, a = Infinity, z = -Infinity, own = {}, up = {}, mk = !!sc.FO;
+    g.bars.forEach(function (b) { if (b.l < lo) lo = b.l; if (b.h > hi) hi = b.h; });
+    g.out.forEach(function (o) { if (o.pane === 0 || !/^(p|h)$/.test(o.p.k)) return; (o.p.k === 'h' ? [o.p.y] : o.p.v || []).forEach(function (v) { if (num(v)) { if (v < a) a = v; if (v > z) z = v; } }); });
+    var sp = z > a ? z - a : 0;
+    function onPrice(q, ys, yl) {
+      if (mk) return !!q.fo; if (yl === 'ab' || yl === 'bl') return true; if (!(z >= a)) return false;
+      ys = ys.filter(num); return !!ys.length && ys.every(function (y) { return y >= lo * 0.5 && y <= hi * 2 && (y < a - sp || y > z + sp); });
+    }
+    Object.keys(sc).forEach(function (k) { own[k] = sc[k]; }); up.TR = sc.TR; own.TR = null;
+    [['L', function (q) { return onPrice(q, [q.y], q.yl); }], ['G', function (q) { return onPrice(q, [q.y1, q.y2]); }], ['B', function (q) { return onPrice(q, [q.t, q.b]); }],
+      ['LF', function (q) { return onPrice(q, [q.a.y1, q.a.y2, q.b.y1, q.b.y2]); }], ['PL', function (q) { return onPrice(q, q.p.map(function (r) { return r[1]; })); }]].forEach(function (e) {
+      var A = sc[e[0]]; if (!A) return; up[e[0]] = []; own[e[0]] = []; A.forEach(function (q) { (e[1](q) ? up : own)[e[0]].push(q); });
+    });
+    g.spl = { n: g.n, v: [own, up] }; return g.spl.v;
   }
   /* the soft glow along the price that Omid asked for on the Mokri strategy (2026-12-24, with a picture of his own chart). Its
      shape and colours are the ones his chart draws, read there from its numbers: from the 3-bar mean of (high + low) / 2 it
@@ -282,8 +304,15 @@
     for (var i = from; i < N; i++) { var li = g.L[i]; if (li == null) continue; li += off; if (li < C.lo || li > C.hi) continue; var x = C.X(li); if (x == null) continue; fn(i, li, x); }
   }
   function bgcolor(C, o) {
-    var ctx = C.ctx, w = C.bs;
-    each(C, o, function (i, li, x) { var c = colAt(C.g, o, o.p.cc, i, null); if (!c) return; ctx.fillStyle = rgba(c); ctx.fillRect(Math.floor(x - w / 2), 0, Math.ceil(w) + 1, C.H); });
+    var ctx = C.ctx, w = C.bs, dpr = window.devicePixelRatio || 1, run = null;
+    /* neighbours of one colour are one rectangle, on whole screen pixels: see-through colours showed a stripe where two met (Omid Dabbaghchi Mokri) */
+    function end() { if (run) { var a = Math.round(run.a * dpr) / dpr, z = Math.round(run.z * dpr) / dpr; ctx.fillStyle = rgba(run.c); ctx.fillRect(a, 0, Math.max(1 / dpr, z - a), C.H); } run = null; }
+    each(C, o, function (i, li, x) {
+      var c = colAt(C.g, o, o.p.cc, i, null); if (!c) { end(); return; }
+      if (run && run.c === c && Math.abs(run.z - (x - w / 2)) < 0.6) { run.z = x + w / 2; return; }
+      end(); run = { c: c, a: x - w / 2, z: x + w / 2 };
+    });
+    end();
   }
   function valOf(C, o, i) { var p = o.p; return p.k === 'h' ? p.y : p.v ? p.v[i] : null; }
   function fill(C, o) {
@@ -497,37 +526,44 @@
     }
     if (z.tt && hit) g.hits.push({ k: C.k, r: hit, tt: z.tt });
   }
-  /* strategy entries and exits as TradingView marks them: one order is one mark with its whole size (an entry closed in parts
-     comes as several trades of the same order), and orders on the same candle stand one after the other, away from the price.
-     The words are the order's own comment when the script gives one («💯 TP2», «edge stop»), else its id; entries are blue and
-     red arrows, exits magenta ones with a bar, and a small triangle beside the candle shows the price of the fill, all read
-     from the picture TradingView made of his script (Omid Dabbaghchi Mokri) */
+  /* strategy orders as TradingView draws them (shapes, sizes and colours measured there on its own canvas, 2026-12-24): an arrow
+     with a shaft, buys below the candle and sells above it; a long entry is blue, a short entry red, an exit magenta with a
+     small bar at the arrow's tip. Beside it stand the order's comment (its name when it has none) and its size, in the chart's
+     grey. A small triangle marks the price: at the candle's left for a buy, at its right for a sell. One order is one mark
+     with its whole size, and orders on the same candle stand one after the other, away from the price
+     (Omid Dabbaghchi Mokri) */
   function trades(C) {
-    var g = C.g, ctx = C.ctx, font = fontOf('small'), lh = fpx('small') * 1.25, s = 14, O = {}, L = [], at = {}, tc = '#b2b5be';
-    try { tc = g.cell.chart.options().layout.textColor || tc; } catch (e) { }
-    function ord(l, buy, nm, q, out, p) {
+    var g = C.g, ctx = C.ctx, font = '12px -apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,Ubuntu,sans-serif', O = {}, L = [], P = {}, at = {};
+    var dpr = window.devicePixelRatio || 1, half = Math.max(1, C.bs * 0.4), ink = document.querySelector('.pm-light') ? '#4a4a4a' : '#b8b8b8';
+    function px(v) { return Math.round(v * dpr) / dpr; }
+    function ord(l, buy, out, nm, q, pr) {
+      if (l < C.lo || l > C.hi) return;
       var k = Math.round(l) + '|' + (buy ? 1 : 0) + '|' + (out ? 1 : 0) + '|' + nm, o = O[k];
-      if (!o) { o = O[k] = { l: l, buy: buy, nm: nm, q: 0, out: out, p: [] }; L.push(o); }
-      o.q += Math.abs(q); if (num(p) && o.p.indexOf(p) < 0) o.p.push(p);
+      if (!o) { o = O[k] = { l: l, buy: buy, nm: nm, q: 0, out: out, c: out ? '#d500f9' : buy ? '#2962ff' : '#ff1744' }; L.push(o); }
+      o.q += Math.abs(q);
+      if (num(pr)) P[Math.round(l) + '|' + (buy ? 1 : 0) + '|' + pr] = [l, !buy, pr, o.c];
     }
     g.sc.TR.forEach(function (tr) {
       var long = tr.q > 0, e = lOf(g, tr.et); if (e == null) return;
-      var ex = tr.xt != null ? lOf(g, tr.xt) : null;
-      ord(e, long, tr.ec || tr.ei || '', tr.q, false, tr.ep); if (ex == null) return; ord(ex, !long, tr.xc || tr.xi || '', tr.q, true, tr.xp);
-      var x1 = C.X(e), x2 = C.X(ex), y1 = num(tr.ep) ? C.Y(tr.ep) : null, y2 = num(tr.xp) ? C.Y(tr.xp) : null;
-      if (x1 == null || x2 == null || y1 == null || y2 == null) return;
-      ctx.strokeStyle = 'rgba(120,123,134,.9)'; ctx.lineWidth = 1; ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.setLineDash([]);
+      ord(e, long, false, String(tr.ec || tr.ei || ''), tr.q, tr.ep);
+      var ex = tr.xt != null ? lOf(g, tr.xt) : null; if (ex != null) ord(ex, !long, true, String(tr.xc || tr.xi || ''), tr.q, tr.xp);
+    });
+    Object.keys(P).forEach(function (k) {
+      var a = P[k], x = C.X(a[0]), y = C.Y(a[2]); if (x == null || y == null) return;
+      var d = a[1] ? 1 : -1, x0 = px(x + d * half), y0 = px(y); ctx.fillStyle = a[3];
+      ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + d * 5.5, y0 - 5); ctx.lineTo(x0 + d * 5.5, y0 + 5); ctx.closePath(); ctx.fill();
     });
     L.forEach(function (o) {
       var x = C.X(o.l), b = g.bars[Math.max(0, Math.min(g.n - 1, Math.round(o.l)))]; if (x == null || !b) return;
       var y = C.Y(o.buy ? b.l : b.h); if (y == null) return;
-      var d = o.buy ? 1 : -1, k = Math.round(o.l) + '|' + d, c = o.out ? 'rgba(213,0,249,1)' : o.buy ? 'rgba(41,98,255,1)' : 'rgba(255,48,64,1)', y0 = y + d * (5 + (at[k] || 0));
-      ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(x, y0 + d); ctx.lineTo(x + 5, y0 + d * 7); ctx.lineTo(x - 5, y0 + d * 7); ctx.closePath(); ctx.fill();
-      ctx.fillRect(x - 1.5, Math.min(y0 + d * 6, y0 + d * s), 3, s - 6); if (o.out) ctx.fillRect(x - 5, y0 - 1, 10, 2);
-      var qt = (o.buy ? '+' : '-') + (+o.q.toPrecision(10));
-      textBlock(ctx, !o.nm ? qt : o.buy ? o.nm + '\n' + qt : qt + '\n' + o.nm, x, y0 + d * (s + 2), font, tc, 'center', o.buy ? 'top' : 'bottom');
-      ctx.fillStyle = c; o.p.forEach(function (p) { var yp = C.Y(p), z = o.buy ? -1 : 1; if (yp == null) return; ctx.beginPath(); ctx.moveTo(x + z * 1.5, yp); ctx.lineTo(x + z * 7.5, yp - 4); ctx.lineTo(x + z * 7.5, yp + 4); ctx.closePath(); ctx.fill(); });
-      at[k] = (at[k] || 0) + s + 2 + (o.nm ? 2 : 1) * lh + 5;
+      var d = o.buy ? 1 : -1, k = Math.round(o.l) + '|' + d; x = px(x); y = px(y + d * (15 + (at[k] || 0)));
+      ctx.fillStyle = o.c;
+      if (o.out) { ctx.fillRect(x - 6, d > 0 ? y : y - 2, 12, 2); y += d * 3; }
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 5, y + d * 5.5); ctx.lineTo(x - 5, y + d * 5.5); ctx.closePath(); ctx.fill();
+      ctx.fillRect(x - 1.5, d > 0 ? y + 4.5 : y - 16, 3, 11.5);
+      if (o.nm) textBlock(ctx, o.nm, x, y + d * 30, font, ink, 'center', 'mid');
+      textBlock(ctx, (o.buy ? '+' : '-') + (+o.q.toPrecision(10)), x, y + d * (o.nm ? 45.6 : 30), font, ink, 'center', 'mid');
+      at[k] = (at[k] || 0) + (o.nm ? 58 : 42);
     });
   }
   /* tables: real HTML on top of the pane, at the script's position, with merged cells, sizes and colours */
@@ -824,7 +860,7 @@
        (Omid Dabbaghchi Mokri) */
     swap: function (rec, sc) {
       var g = rec.pine; if (!g || g.dead || !sc) return;
-      g.sc = sc; g.ts = times(sc.x); g.sig = null; g.vals = null; g.brand = null;
+      g.sc = sc; g.spl = null; g.ts = times(sc.x); g.sig = null; g.vals = null; g.brand = null;
       (sc.p || []).forEach(function (p, j) { if (g.out[j]) g.out[j].p = p; });
       Object.keys(g.tbl).forEach(function (k) { if (g.tbl[k]) g.tbl[k].remove(); delete g.tbl[k]; });
     }

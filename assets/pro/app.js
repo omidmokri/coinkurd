@@ -1143,10 +1143,12 @@
   };
   Cell.prototype.point = function (b, prev, i) {
     var t = this.dType(), L = st.look, UP = L.up, DN = L.dn;
-    if (i != null && this._kvc && this._kvc[i] && (t === 'candle' || t === 'heikin' || t === 'bars' || t === 'hollow')) { var kc = this._kvc[i]; return { time: b.t, open: b.o, high: b.h, low: b.l, close: b.c, color: kc, borderColor: kc, wickColor: kc }; }
+    /* barcolor() as TradingView draws it: on candles it paints the body only, the border and the wick keep the chart's own colours */
+    var kc = i != null && this._kvc && this._kvc[i] || null;
+    if (kc && (t === 'bars' || t === 'hollow')) return { time: b.t, open: b.o, high: b.h, low: b.l, close: b.c, color: kc, borderColor: kc, wickColor: kc };
     if (i != null && L.cmode !== 'std' && (t === 'candle' || t === 'heikin' || t === 'bars')) {
       var cc = this.cmCol(i, b);
-      if (cc) { var q = { time: b.t, open: b.o, high: b.h, low: b.l, close: b.c, color: cc }; if (t !== 'bars') { q.color = L.hollow && b.c >= b.o ? 'rgba(0,0,0,0)' : cc; q.borderColor = cc; q.wickColor = cc; } return q; }
+      if (cc) { var q = { time: b.t, open: b.o, high: b.h, low: b.l, close: b.c, color: cc }; if (t !== 'bars') { q.color = L.hollow && b.c >= b.o ? 'rgba(0,0,0,0)' : cc; q.borderColor = cc; q.wickColor = cc; if (kc && !(L.hollow && b.c >= b.o)) q.color = kc; } return q; }
     }
     if (t === 'line' || t === 'linemk' || t === 'step' || t === 'area' || t === 'baseline') return { time: b.t, value: b.c };
     if (t === 'columns') return { time: b.t, value: b.c, color: b.c >= (prev ? prev.c : b.o) ? rgba(UP, 0.75) : rgba(DN, 0.75) };
@@ -1165,6 +1167,7 @@
       if (t === 'bars') p.color = pu ? UP : DN;
       else { if (!(L.hollow && b.c >= b.o)) p.color = L.body ? (pu ? UP : DN) : 'rgba(0,0,0,0)'; p.borderColor = pu ? L.bu || UP : L.bd || DN; p.wickColor = pu ? L.wu || UP : L.wd || DN; }
     }
+    if (kc && L.body && (t === 'candle' || t === 'heikin') && !(L.hollow && b.c >= b.o)) p.color = kc;
     return p;
   };
   Cell.prototype.render = function (upto) {
