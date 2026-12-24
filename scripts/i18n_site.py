@@ -706,6 +706,29 @@ def write_dicts(code, pages, scripts, common, need):
     return cov
 
 
+# BUILD_JOBS (update.yml sets it): that many languages at once. Each language writes only its own folder, so the files
+# are the same as one after the other, sooner. Without it everything runs in one process, as before.
+JOBS = int(os.environ.get("BUILD_JOBS") or 1)
+_SHARED = None
+
+
+def _one(code):
+    """one language, in a process of its own: (code, coverage or None, strings done, strings of the gate done)"""
+    pages, scripts, common, need, gate = _SHARED
+    cov = write_dicts(code, pages, scripts, common, need) if os.path.exists(cache_path(code)) else None
+    s = load(code)
+    return code, cov, sum(1 for k in need if k in s), sum(1 for k in gate if k in s)
+
+
+def write_all(pages, scripts, common, need):
+    """write_dicts for every language, JOBS at a time; also what write_langs and status would count afterwards"""
+    global _SHARED
+    import multiprocessing
+    _SHARED = (pages, scripts, common, need, CORE if CORE else need)
+    with multiprocessing.get_context("fork").Pool(JOBS) as pool:
+        return pool.map(_one, LANGS, chunksize=1)
+
+
 READY = int(os.environ.get("I18N_SITE_READY", "70"))   # a language is offered once this much of it is translated
 # How much of one run may go to the language nearest that gate. Shared evenly between the thirty-odd unfinished
 # languages, none of them ever arrived: each gained a few strings a day while the site itself grew. The eighth
@@ -740,7 +763,7 @@ def inject(path):
     return True
 
 
-def write_langs(need):
+def write_langs(need, counted=None):
     """i18n/langs.json — what the globe in the site menu offers: the languages that read well enough to pick.
 
     The site's own four (Kurdish, Persian, Arabic, English) stay in the menu itself and are not listed here. A
@@ -750,8 +773,11 @@ def write_langs(need):
     out = []
     gate = CORE if CORE else need
     for code in [r[0] for r in pro_langs.LANGS if r[0] in set(LANGS)]:
-        s = load(code)
-        done = sum(1 for k in gate if k in s)
+        if counted is not None:
+            done = counted[code]
+        else:
+            s = load(code)
+            done = sum(1 for k in gate if k in s)
         pct = round(done / len(gate) * 100) if gate else 0
         if pct >= READY:
             r = pro_langs.BY[code]
@@ -882,17 +908,20 @@ def main():
     elif not a.no_translate:
         print("i18n_site: no Gemini key — nothing translated this run (the pages use what the cache has)")
 
-    ready = []
-    for code in LANGS:
-        if not os.path.exists(cache_path(code)):
-            continue                      # nothing translated into it yet: no folder to write, and much less work
-        cov = write_dicts(code, pages, scripts, common, need)
-        if cov:
-            ready.append(f"{code} {cov:.0f}%")
-    offered = write_langs(need)
+    ready, rows = [], write_all(pages, scripts, common, need) if JOBS > 1 else None
+    if rows is None:
+        for code in LANGS:
+            if not os.path.exists(cache_path(code)):
+                continue                      # nothing translated into it yet: no folder to write, and much less work
+            cov = write_dicts(code, pages, scripts, common, need)
+            if cov:
+                ready.append(f"{code} {cov:.0f}%")
+    else:
+        ready = [f"{code} {cov:.0f}%" for code, cov, _d, _g in rows if cov]
+    offered = write_langs(need, {c: g for c, _v, _d, g in rows} if rows else None)
     print(f"i18n_site: the globe offers {len(offered)} language(s) "
           f"({', '.join(x['code'] for x in offered) if offered else 'none yet'}; a language appears at {READY}%)")
-    st = status(need)
+    st = {c: {"done": d, "total": len(need)} for c, _v, d, _g in rows} if rows else status(need)
     print(f"i18n_site: {sum(v['done'] for v in st.values()):,} of {len(need) * len(st):,} strings in {len(st)} languages")
     print("i18n_site: " + (", ".join(ready) if ready else "no language has any strings yet"))
 

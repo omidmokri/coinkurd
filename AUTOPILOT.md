@@ -370,6 +370,8 @@ The site's strategy (agreed with the owner, 2026-11-07):
 - `scripts/logos.py` read CoinGecko's whole list for five coins that no source has a logo for: asked again after a week (80 s a run).
 - `scripts/hype.py` is daily, but the chain's own runs forced it: only a run started by hand does now (75 s).
 - `scripts/webp.py` compressed all 370 pictures on every run: with `WEBP_CACHE` (update.yml only) unchanged ones come from the cache (100 s). Same bytes.
+- `i18n_site.py` and `build_lang_pages.py` do four languages at once where `BUILD_JOBS` is set (update.yml only; the light rebuild is unchanged).
+  Compared file by file with one at a time: identical; 127 s became 26 s and 63 s became 29 s here.
 - The limit itself is unchanged. When a run passes 28 minutes again, look at the language steps (`i18n_site.py`, `build_lang_pages.py`) first.
 ### 2026-12-24 · The chat's wallet in plain words, and every step of it made to work (owner's request on a call, not by the loop)
 - Guide in the chat, six folds from zero: satoshi, mint, token, Cashu; practice; money in, moving, out; Bluetooth; other wallets with official links

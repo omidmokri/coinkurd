@@ -46,6 +46,7 @@ Run: python3 scripts/build_lang_pages.py [root]      Test: python3 tests/test_la
 """
 import html
 import json
+import multiprocessing
 import os
 import re
 import sys
@@ -585,7 +586,28 @@ def core_plus(core, extra):
     return {c: set(core) | extra.get(c, set()) for c in codes()}
 
 
+JOBS = int(os.environ.get("BUILD_JOBS") or 1)     # update.yml: that many languages at once, each in its own folder
+_SHARED = None
+
+
+def _language(code):
+    """every main page in one language; [(path, share in the language, open to search engines)] in the pages' order"""
+    root, core, srcs, D, nav, home, lang_ready, mready, linked, names = _SHARED
+    BD, rows = body_dicts(root, code, srcs), []
+    for path in core:
+        title, desc = texts_for(code, path, D, nav, home)
+        out = src_file(os.path.join(root, code), path)
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        h, st = copy_page(srcs[path], code, path, title, desc, lang_ready, mready, linked[code], names, BD, pending=True)
+        with open(out, "w", encoding="utf-8") as f:
+            f.write(h)
+        tot = st.get("ok", 0) + st.get("miss", 0)
+        rows.append((path, round(st.get("ok", 0) / tot, 3) if tot else None, page_ready(code, st, lang_ready)))
+    return code, rows
+
+
 def main(root=ROOT):
+    global _SHARED
     lang_ready, mready = ready_codes(root), market_ready(root)
     D, nav, home = load_dicts(root), nav_texts(), home_texts(root)
     core = [p for p in CORE if os.path.isfile(src_file(root, p))]
@@ -599,19 +621,17 @@ def main(root=ROOT):
     n = 0
     share = {p: {} for p in core}
     ready_of = {p: set() for p in core}
-    for code in codes():
-        BD = body_dicts(root, code, srcs)
-        for path in core:
-            title, desc = texts_for(code, path, D, nav, home)
-            out = src_file(os.path.join(root, code), path)
-            os.makedirs(os.path.dirname(out), exist_ok=True)
-            h, st = copy_page(srcs[path], code, path, title, desc, lang_ready, mready, linked[code], names, BD, pending=True)
-            with open(out, "w", encoding="utf-8") as f:
-                f.write(h)
+    _SHARED = (root, core, srcs, D, nav, home, lang_ready, mready, linked, names)
+    if JOBS > 1:
+        with multiprocessing.get_context("fork").Pool(JOBS) as pool:
+            built = pool.map(_language, codes(), chunksize=1)
+    else:
+        built = map(_language, codes())
+    for code, rows in built:
+        for path, part, is_open in rows:
             n += 1
-            tot = st.get("ok", 0) + st.get("miss", 0)
-            share[path][code] = round(st.get("ok", 0) / tot, 3) if tot else None
-            if page_ready(code, st, lang_ready):
+            share[path][code] = part
+            if is_open:
                 ready_of[path].add(code)
     urls = []
     for path in core:

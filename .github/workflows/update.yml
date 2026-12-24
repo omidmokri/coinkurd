@@ -629,6 +629,7 @@ jobs:
       - name: Site languages (from the cache; no new translations here)
         continue-on-error: true
         timeout-minutes: 6
+        env: { BUILD_JOBS: "4" }      # four languages at once; the files are the same as one by one
         run: python scripts/i18n_site.py --no-translate
       - name: Build the /market/ language pages and their string packs
         continue-on-error: true
@@ -645,6 +646,7 @@ jobs:
       - name: Main pages at their own address in every language (/de/, /kmr/heatmap/ …, hreflang, sitemap-langs.xml)
         continue-on-error: true
         timeout-minutes: 10
+        env: { BUILD_JOBS: "4" }      # four languages at once; the files are the same as one by one
         run: python scripts/build_lang_pages.py
       - name: Site-wide sitemap (every indexable page and tool, sitemap index, robots lines)
         continue-on-error: true
