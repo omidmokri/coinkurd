@@ -1032,6 +1032,7 @@
     }
   }
   function goCam(name, instant) {
+    if (!V.ext) return;      /* nothing is built yet: the scene's own arrival sets the camera */
     var pr = name === 'ride' ? ridePose() : preset(name); if (!pr) return; if (REDUCE && REDUCE.matches) instant = true;
     /* a tall, narrow screen (a phone held upright) needs the camera further back to fit the same width */
     var asp = V.cam.aspect || 1.6, fit = name === 'ride' ? 1 : Math.pow(Math.max(1, 1.55 / asp), 0.62);
