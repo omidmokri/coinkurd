@@ -6229,12 +6229,17 @@
     var om = /^#ours=([a-z0-9][a-z0-9-]{1,40})(?:&s=([A-Z0-9_]{1,24}))?(?:&tf=(\d{1,3}[mhdwM]))?$/.exec(location.hash);
     if (om) {
       history.replaceState(null, '', location.pathname + location.search);
-      var oid = 'our_' + om[1].replace(/[^a-z0-9]/g, ''), otr = 0;
+      var oid = 'our_' + om[1].replace(/[^a-z0-9]/g, ''), otr = 0, osw = false;
       (function owait() {
-        if (!I.DEF[oid] || !active() || !active().bars || !active().bars.length) { if (otr++ < 60) setTimeout(owait, 500); return; }
+        /* the chart left open last time may have no candles just now: after 3 seconds the link's own market is opened
+           without waiting for them (Omid Dabbaghchi Mokri) */
+        if (!osw && I.DEF[oid] && active() && ((active().bars && active().bars.length) || otr >= 6)) {
+          osw = true;
+          if (om[2] && SYM_RE.test(om[2]) && active().cfg.sym !== om[2]) applySym(om[2]);
+          if (om[3] && P.parseTF(om[3]) && active().cfg.tf !== om[3]) applyTF(om[3]);
+        }
+        if (!osw || !active() || !active().bars || !active().bars.length) { if (otr++ < 60) setTimeout(owait, 500); return; }
         var oc = active(), has = oc.cfg.inds.filter(function (x) { return x.id === oid; })[0];
-        if (om[2] && SYM_RE.test(om[2]) && oc.cfg.sym !== om[2]) applySym(om[2]);
-        if (om[3] && P.parseTF(om[3]) && oc.cfg.tf !== om[3]) applyTF(om[3]);
         if (!has) addInd(oc, oid); else if (has.off) { has.off = false; oc.indsChanged(); }
       })();
     }
