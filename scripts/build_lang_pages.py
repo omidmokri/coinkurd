@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# Author: Omid Dabbaghchi Mokri
 """
 The site's main pages at their own address in every one of its languages: /<code>/<page>/.
 
@@ -45,6 +46,7 @@ import sys
 from urllib.parse import urljoin
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import i18n_ar  # noqa: E402
 import lang_body  # noqa: E402
 import pro_langs  # noqa: E402
 
@@ -134,6 +136,15 @@ def load_dicts(root):
             D[c] = j.get("s", j) if isinstance(j, dict) else {}
         except (OSError, ValueError):
             D[c] = {}
+    # the translations corrected by hand go over the caches, as in scripts/i18n_site.py
+    try:
+        with open(os.path.join(root, "data", "i18n_fixes.json"), encoding="utf-8") as fh:
+            fx = json.load(fh)
+    except (OSError, ValueError):
+        fx = {}
+    for c, m in fx.items():
+        if c in D and isinstance(m, dict):
+            D[c] = {**D[c], **{k: v for k, v in m.items() if isinstance(v, str) and v}}
     return D
 
 
@@ -167,13 +178,45 @@ def home_texts(root):
     return title, desc
 
 
+def find(D, code, en):
+    """the translation of one English string, or None. The dictionaries keep numbers as {1}, {2} … (i18n_ar.numkey), so
+    a sentence with a number in it is looked up that way and gets its numbers back; until 2026-12-24 it was looked up
+    as written, and six pages (heatmap, today, bitcoin …) had an English description in all 64 languages"""
+    m = D.get(code, {})
+    if m.get(en):
+        return m[en]
+    v = m.get(i18n_ar.numkey(en))
+    return lang_body.Dict.fill(v, i18n_ar.NUM.findall(en)) if v else None
+
+
 def tr(D, code, en):
     """one English string in a language: the site's own Kurdish/English as given, others from the dictionary"""
     if not en:
         return ""
     if code == "en":
         return en
-    return D.get(code, {}).get(en) or en
+    return find(D, code, en) or en
+
+
+def untranslated(paths, D, nav, home):
+    """{(page, "title" | "description"): [languages]} — head texts a search result would show in English although the
+    page is in another language; main() prints them as build warnings"""
+    out = {}
+    for path in paths:
+        ti, de = nav.get(path, ({}, {}))
+        rows = ([("title", home[0].get("en", ""))] + [("description", s) for s in HOME_DESC] if path == "/" else
+                [("title", ti.get("en", "")), ("description", de.get("en", ""))])
+        for what, en in rows:
+            for code in codes():
+                if code == "en":
+                    continue
+                if code == "ckb":
+                    ok = (home[1 if what == "description" else 0] if path == "/" else (ti if what == "title" else de)).get("ckb")
+                else:
+                    ok = find(D, code, en) if en else None
+                if not ok and code not in out.setdefault((path, what), []):
+                    out[(path, what)].append(code)
+    return {k: v for k, v in out.items() if v}
 
 
 def texts_for(code, path, D, nav, home):
@@ -456,6 +499,8 @@ def main(root=ROOT):
           f"{len(ready)} languages with at least one page open to search engines; {len(urls)} copies in sitemap-langs.xml "
           f"(of {n}; a copy is listed once {int(READY * 100)}% of its text is in its language)"
           + (f"; not built yet, skipped: {', '.join(missing)}" if missing else ""))
+    for (path, what), cs in sorted(untranslated(core, D, nav, home).items()):
+        print(f"::warning::search {what} of {path} is still English in {len(cs)} language(s): {' '.join(cs)}")
     return n
 
 
