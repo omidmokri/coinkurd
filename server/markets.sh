@@ -6,7 +6,7 @@
 # script saved there since the last start joins in. If the new version does not come up, the old one is put back.
 # Indicator code stays in the vault; nothing here reads or stores it.
 set -Eeuo pipefail
-COMMIT="122d811b705c145383461327e271873ccc91844e"
+COMMIT="97da3f7b95f63f23448f5384b459c3b95e90d29e"
 DIR=/opt/entekhab/indicators
 ok()  { echo "[OK] $*"; }
 say() { echo "[..] $*"; }
@@ -21,7 +21,7 @@ cd "$DIR"
 say "1/3 files"
 OLD="$DIR/old-$(date -u +%Y%m%d-%H%M%S)"; mkdir -p "$OLD"; cp -p runner.mjs markets.mjs "$OLD/"
 get() { curl -fsSL "https://raw.githubusercontent.com/omidmokri/coinkurd/$COMMIT/server/indicators/$1" -o "$1.new" || die "$1 did not download"; echo "$2  $1.new" | sha256sum -c --quiet || { rm -f "$1.new"; die "$1 did not match its checksum"; }; }
-get runner.mjs 9514067b84de608b3c78c14f1793b0072ff2a56a6f0d724482f4542d6de4cf8b
+get runner.mjs aa68d6f5e652c58f9318f5fc627b05d0eb1b873c434ce3b1958dbba0794ed7b5
 get markets.mjs 9f2e77aef5753347992502fd41c22e326020bb1aeacbbc415904512b3bdfba9d
 mv runner.mjs.new runner.mjs; mv markets.mjs.new markets.mjs
 ok "files checked (the old ones are in $OLD)"
@@ -48,5 +48,5 @@ for _ in $(seq 1 18); do
   [ "$N" = 4 ] && break; sleep 10
 done
 [ "$N" = 4 ] && ok "EURUSD 1h and 4h, the bitcoin future 1h and a silver fund 1d answer" || echo "[!!] $N of 4 checks answered so far; the rest may still be in the queue"
-curl -fs -m 10 "$A/state" | jq -c '{main: .warm.ids, ready: .warm.tiers}' || true
+curl -fs -m 10 "$A/state" | jq -c '{main: .warm.ids, listed: .listed}' || true
 echo "=== DONE markets ==="
