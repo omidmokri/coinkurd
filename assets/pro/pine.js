@@ -231,6 +231,7 @@
     if (g.osc && k === 0 && z === 'top') tables(g, 0);
     if (k !== g.dk) return;
     var sc = g.sc, ds = hid(g);
+    if (z === 'bottom' && k === 0 && (I.DEF[g.x.id] || {}).halo) halo(C);
     if (z === 'bottom') { if (sc.LF && !ds.lf) sc.LF.forEach(function (f) { linefill(C, f); }); if (sc.B && !ds.b) sc.B.forEach(function (b) { box(C, b, 1); }); }
     if (z === 'top') {
       if (sc.PL && !ds.pl) sc.PL.forEach(function (p) { poly(C, p); });
@@ -239,6 +240,40 @@
       if (sc.TR && !ds.tr) trades(C);
       if (sc.L && !ds.l) sc.L.forEach(function (l) { label(C, l); });
       if (!g.osc) tables(g, k);
+    }
+  }
+  /* the soft glow along the price that Omid asked for on the Mokri strategy (2026-12-24, with a picture of his own chart). Its
+     shape and colours are the ones his chart draws, read there from its numbers: from the 3-bar mean of (high + low) / 2 it
+     fades out over 2.6 times the 20-bar mean true range, red above the price in a fall, green below it in a rise. The side
+     turns when a candle closes outside the range of the 200 candles before it. A picture only: trades and numbers do not
+     read it (Omid Dabbaghchi Mokri) */
+  function haloData(g) {
+    var b = (g.cell && g.cell.bars && g.cell.bars.length ? g.cell.bars : g.bars), n = b.length, key = n + '|' + (n ? b[0].t + '|' + b[n - 1].t : ''), H = g.halo;
+    if (!H || H.key !== key) { H = g.halo = { key: key, m: new Float64Array(n), w: new Float64Array(n), d: new Int8Array(n), n: n }; run(0); } else run(n - 1);
+    return H;
+    function tr(i) { var c = b[i], q = i ? b[i - 1].c : c.c; return Math.max(c.h - c.l, Math.abs(c.h - q), Math.abs(c.l - q)); }
+    function run(from) {
+      for (var i = Math.max(0, from); i < n; i++) {
+        var j, s = 0, c0 = 0; for (j = Math.max(0, i - 2); j <= i; j++) { s += (b[j].h + b[j].l) / 2; c0++; } H.m[i] = s / c0;
+        s = 0; c0 = 0; for (j = Math.max(0, i - 19); j <= i; j++) { s += tr(j); c0++; } H.w[i] = 2.6 * s / c0;
+        var hi = -Infinity, lo = Infinity; for (j = Math.max(0, i - 200); j < i; j++) { if (b[j].h > hi) hi = b[j].h; if (b[j].l < lo) lo = b[j].l; }
+        H.d[i] = i && b[i].c > hi ? 1 : i && b[i].c < lo ? -1 : i ? H.d[i - 1] : 0;
+      }
+    }
+  }
+  function halo(C) {
+    var ctx = C.ctx, H = haloData(C.g), n = H.n, prev = null, dpr = window.devicePixelRatio || 1;
+    var st = Math.max(1, Math.round(2 / Math.max(0.05, C.bs))), a = Math.max(0, Math.floor(C.lo / st) * st), z = Math.min(n - 1, C.hi);
+    for (var i = a; ; i += st) {
+      if (i > n - 1 && prev && prev.i < n - 1) i = n - 1; if (i > n - 1) break;
+      var d = H.d[i], x = C.X(i), y = C.Y(H.m[i]), e = C.Y(H.m[i] - d * H.w[i]);
+      if (!d || x == null || y == null || e == null) { prev = null; if (i >= z) break; continue; }
+      x = Math.round(x * dpr) / dpr;
+      if (prev && prev.d === d && x > prev.x) {
+        var gr = ctx.createLinearGradient(0, y, 0, e), c = d > 0 ? '34,227,165' : '255,79,114'; gr.addColorStop(0, 'rgba(' + c + ',.22)'); gr.addColorStop(1, 'rgba(' + c + ',0)');
+        ctx.fillStyle = gr; ctx.beginPath(); ctx.moveTo(prev.x, prev.y); ctx.lineTo(x, y); ctx.lineTo(x, e); ctx.lineTo(prev.x, prev.e); ctx.closePath(); ctx.fill();
+      }
+      prev = { x: x, y: y, e: e, d: d, i: i }; if (i >= z) break;
     }
   }
   function each(C, o, fn) {                    /* every scene bar that falls on the visible chart, with its x */
@@ -362,6 +397,7 @@
   function line(C, l) {
     var a = pt(C, l.x1, l.y1), b = pt(C, l.x2, l.y2); if (!a || !b) return;
     var e = extend(a, b, l.ex, C.W, C.H), ctx = C.ctx, w = l.w || 1, c = rgba(C.g.ps.dc && C.g.ps.dc[l.c] || l.c || BLUE), st = l.st || '';
+    if (w === 2 && (I.DEF[C.g.x.id] || {}).halo && !/^#ffffff/i.test(l.c || '')) w = 1;      /* its trend lines are fine ones, as in his picture; the white entry levels stay */
     ctx.strokeStyle = c; ctx.fillStyle = c; ctx.lineWidth = w; ctx.setLineDash(dash(st, w));
     ctx.beginPath(); ctx.moveTo(e[0][0], e[0][1]); ctx.lineTo(e[1][0], e[1][1]); ctx.stroke(); ctx.setLineDash([]);
     if (/arrow_right|arrow_both/.test(st)) arrowHead(ctx, a, b, w);
