@@ -2652,6 +2652,36 @@ for code, mark, seo in (("de", "ᴰᴱ ", True), ("iw", "עב ", True), ("jp", "
     await ctx.close();
   }
 
+  /* the store on two hosts (scripts/data_host.py): old 1h files only on data.entekhab.net, recent ones only here. Scrolling
+     back goes on without a gap; with the second host silent the chart still opens and nothing breaks (Omid Dabbaghchi Mokri) */
+  if (!ONLY || ONLY === 'cd' || ONLY === 'dhost') for (const [vw, vh, lang] of [[1280, 860, 'en'], [390, 800, 'fa']]) for (const down of [false, true]) {
+    const { page, ctx } = await newPage(vw, vh, lang);
+    const tag = `two hosts ${lang} ${vw}${down ? ' (second down)' : ''}`, H = 3600, e0 = errors.length, now = Math.floor(Date.now() / 1000), last = Math.floor(now / H) * H - 3 * H, first = last - 500 * 86400;
+    const D = new Date(), lim = D.getUTCFullYear() * 12 + D.getUTCMonth() - 3, asked = { far: [], here: [] };
+    const row = t => { const b = bar('BTCUSDT', t, H); return [t, +b[1], +b[2], +b[3], +b[4], +b[5], +b[9]]; };
+    await page.route(/\/data\/ohlc\//, r => {
+      const u = new URL(r.request().url()), far = u.host === 'data.entekhab.net', m = /\/data\/ohlc\/(.+)$/.exec(u.pathname)[1], hd = { 'access-control-allow-origin': '*' };
+      if (m === 'index.json') return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ t: new Date().toISOString(), tf: ['1w', '1d', '4h', '1h'], s: { BTC: { '1h': [first, last, 12001] } } }) });
+      const c = /^BTC\/1h\/(\d{4})-(\d\d)\.json$/.exec(m); if (!c) return r.fulfill({ status: 404, headers: hd, body: '[]' });
+      asked[far ? 'far' : 'here'].push(c[1] + '-' + c[2]);
+      if (far && down) return r.abort();
+      const old = +c[1] * 12 + (+c[2]) - 1 < lim; if (old !== far) return r.fulfill({ status: 404, headers: hd, body: '[]' });
+      const y0 = Date.UTC(+c[1], +c[2] - 1, 1) / 1000, y1 = Date.UTC(+c[1], +c[2], 1) / 1000, rows = [];
+      for (let t = Math.max(first, y0); t < y1 && t <= last; t += H) rows.push(row(t));
+      r.fulfill({ status: 200, contentType: 'application/json', headers: hd, body: JSON.stringify(rows) });
+    });
+    await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('ek_pro') || '{}'); s.charts = [{ sym: 'BTC', tf: '1h', type: 'candle' }]; s.active = 0; s.layout = '1'; localStorage.setItem('ek_pro', JSON.stringify(s)); localStorage.removeItem('ek_reach'); });
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    const up = await page.waitForFunction(() => { const c = PRO.app && PRO.app.cells()[0]; return c && c.feed && c.feed.src === 'binance' && c.disp.length > 900; }, null, { timeout: 25000 }).then(() => true, () => false);
+    const before = asked.far.length;
+    const a = await page.evaluate(async () => { const F = PRO.app.cells()[0].feed, stored = F.stored; for (let i = 0; i < 6; i++) await F.more(); const b = F.base; return { stored, n: b.length, days: (b[b.length - 1].t - b[0].t) / 86400, gaps: b.slice(1).filter((x, i) => x.t - b[i].t !== 3600).length }; });
+    ok(`${tag}: the 1h chart opens from the recent files on this site`, up && a.stored && before === 0 && asked.here.length > 0, JSON.stringify({ up, a, before, here: asked.here }));
+    ok(`${tag}: scrolling back goes past the recent months with no gap`, a.days > 150 && a.gaps === 0 && asked.far.length > 0, JSON.stringify({ a, far: asked.far }));
+    ok(`${tag}: no JS errors`, errors.length === e0, errors.slice(e0).join(' || '));
+    await shot(page, `91_dhost_${lang}_${vw}${down ? '_down' : ''}`);
+    await ctx.close();
+  }
+
   /* Kurdistani Volume: the default indicator of a new chart (in place of the cycle), drawn in its own pane, its typed
      settings opened from the legend gear with real clicks, an old untouched default moved over once, its alert presets */
   if (!ONLY || ONLY === 'cd' || ONLY === 'kvol') for (const [vw, vh, lang, sh] of [[1280, 860, 'en', 0], [1280, 860, 'fa', 0], [390, 844, 'fa', 1], [390, 844, 'en', 1]]) {

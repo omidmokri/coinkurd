@@ -130,6 +130,10 @@ jobs:
       - name: Keep the articles not due yet out of the published site
         continue-on-error: true
         run: python scripts/seo_hold_articles.py --hold "$RUNNER_TEMP/held-articles"
+      # old price files the second host (data.entekhab.net) already has: read from there, so not uploaded here again
+      - name: Leave out the old price files that data.entekhab.net serves
+        continue-on-error: true
+        run: python scripts/data_host.py --hold "$RUNNER_TEMP/held-data"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: "." }

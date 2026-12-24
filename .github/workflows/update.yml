@@ -651,12 +651,19 @@ jobs:
       - name: Keep the articles not due yet out of the published site
         continue-on-error: true
         run: python scripts/seo_hold_articles.py --hold "$RUNNER_TEMP/held-articles"
+      # old price files the second host (data.entekhab.net) already has: read from there, so not uploaded here again
+      - name: Leave out the old price files that data.entekhab.net serves
+        continue-on-error: true
+        run: python scripts/data_host.py --hold "$RUNNER_TEMP/held-data"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: "." }
       - name: Put the held articles back (the steps below read the queue)
         if: always()
         run: python scripts/seo_hold_articles.py --restore "$RUNNER_TEMP/held-articles"
+      - name: Put the old price files back
+        if: always()
+        run: python scripts/data_host.py --restore "$RUNNER_TEMP/held-data"
 
       # GitHub drops most of our scheduled runs: a "every 15 minutes" cron fired about once every
       # three hours, so prices, the friction score, the correlation matrix, the hype half-life, the
