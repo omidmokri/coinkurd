@@ -668,24 +668,56 @@ const noEcho=(t,title)=>{let x=(t||'').trim();const tt=(title||'').replace(/\u20
 const isImgUrl=u=>/\.(?:jpe?g|png|gif|webp|avif)(?:[?#]|$)/i.test(u||'');
 const noImgUrl=t=>(t||'').replace(/(^|\s)https?:\/\/[^\s<]+\.(?:jpe?g|png|gif|webp|avif)(?:\?[^\s<]*)?(?=$|\s)/gi,'$1').replace(/\n{3,}/g,'\n\n').trim();
 
-async function openPost(id){if(!S.full){$('#sheet').innerHTML=`<button class="close" id="close">✕</button><div class="in"><p class="count">⏳ …</p></div>`;$('#modal').classList.add('open');document.body.style.overflow='hidden';$('#close').onclick=closeModal;await loadFull()}
-  const p=S.posts.find(x=>x.id===id);if(!p)return;const c=catOf(p.category);
-  const linkify=t=>esc(t).replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/(^|[^"=])(https?:\/\/[^\s<]+)/g,'$1<a href="$2" target="_blank" rel="noopener">$2</a>').replace(/(^|[^&\w])#([\w؀-ۿ‌]+)/g,'$1<a href="#" data-h="$2">#$2</a>');
+/* A post opens at once with what the page already has (a short text), then its whole text comes from the post's own
+   small page (/p/<id>/, 20 KB), not from the 15 MB archive file, which took minutes on a slow connection and left the
+   window on the hourglass for good when it failed. If the text cannot be had, the window says so and links that page. */
+let postSeq=0;const POSTS_FULL=new Map();
+const postURL=(id,l)=>(l==='ckb'?'/krd/p/':l==='en'?'/en/p/':'/p/')+id+'/';
+const postLang=p=>lang!=='fa'&&(!p||(p.tr&&p.tr[lang]))?lang:'fa';
+function rawText(el){let o='';el.childNodes.forEach(n=>{if(n.nodeType===3)o+=n.data;else if(n.nodeName==='BR')o+='\n';else if(n.nodeName==='IMG')o+=n.alt||'';
+  else if(n.nodeName==='A'&&/^https?:/.test(n.getAttribute('href')||'')&&n.textContent!==n.getAttribute('href'))o+='['+n.textContent+']('+n.getAttribute('href')+')';else if(n.nodeType===1)o+=rawText(n)});return o}
+async function postPage(id,l){const k=l+id;if(POSTS_FULL.has(k))return POSTS_FULL.get(k);const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);
+  try{const r=await fetch(postURL(id,l),{signal:c.signal});if(!r.ok)return null;const d=new DOMParser().parseFromString(await r.text(),'text/html'),x=d.querySelector('main .txt'),q=s=>d.querySelector('main '+s);if(!x)return null;
+    const im=q('img[src*="/postimg/"],img[src*="/deepimg/"]'),tg=q('a[href^="https://t.me/Coin_Kurd/"]'),o={l,title:(q('h1')||x).textContent.trim(),text:rawText(x).trim(),date:(q('time')||{dateTime:''}).dateTime,img:im?im.getAttribute('src'):'',url:tg?tg.getAttribute('href'):'https://t.me/Coin_Kurd/'+id,
+      coins:[...d.querySelectorAll('main .meta a[href*="/coins/"]')].map(a=>a.textContent.trim()),footer:[...d.querySelectorAll('main .social a')].map(a=>({url:a.getAttribute('href'),label:a.textContent.replace(/^(?:👾|🎥|📸|💬)\s*/u,'')}))};
+    POSTS_FULL.set(k,o);return o}catch(e){return null}finally{clearTimeout(t)}}
+const postWith=(p,o)=>{const x=Object.assign({},p);if(o.l==='fa')x.text=o.text;else x.tr=Object.assign({},p.tr,{[o.l]:{title:(p.tr&&p.tr[o.l]||o).title,text:o.text}});if(o.footer.length)x.footer=o.footer;return x};
+const PW={fa:['متن کامل این پست باز نشد؛ شاید اینترنت ضعیف باشد.','صفحهٔ خود پست','دوباره'],ckb:['دەقی تەواوی ئەم پۆستە نەکرایەوە؛ لەوانەیە ئینتەرنێت لاواز بێت.','پەڕەی خودی پۆستەکە','دووبارە'],en:['The full text of this post did not open; the connection may be weak.','the post’s own page','try again']};
+const postFail=(id,l)=>`<p class="count" role="status">⚠ ${PW[lang][0]}</p><div class="actions"><a class="btn p" href="${postURL(id,l)}">🔗 ${PW[lang][1]}</a><button class="btn" id="pagain">↻ ${PW[lang][2]}</button></div>`;
+function postShell(inner){$('#sheet').innerHTML=`<button class="close" id="close">✕</button><div class="in">${inner}</div>`;$('#modal').classList.add('open');document.body.style.overflow='hidden';$('#close').onclick=closeModal}
+async function openPost(id){
+  const my=++postSeq,on=()=>my===postSeq,find=()=>S.posts.find(x=>x.id===id);let p=find();
+  if(p&&S.full)return showPost(p);
+  const l=postLang(p),cut=p&&/…$/.test(PT(p).text||'');   /* a short post is whole already: only its channel links are added */
+  if(p)showPost(p,cut);else postShell(`<p class="count">⏳ …</p><p class="count"><a href="${postURL(id,l)}">🔗 ${PW[lang][1]}</a></p>`);
+  const t0=Date.now();let o=await postPage(id,l);if(!o&&!p&&l!=='fa'&&on())o=await postPage(id,'fa');
+  if(!o&&p&&!cut)return;
+  if(!o&&on()&&Date.now()-t0<4000){await Promise.race([loadFull(),new Promise(r=>setTimeout(r,20000))]);const f=S.full&&find();if(f&&on())return showPost(f)}   /* no such page, or no internet: the saved archive file */
+  if(!on())return;
+  if(!o){const m=$('#pmore');if(m)m.innerHTML=postFail(id,l);else postShell(postFail(id,l));$('#pagain').onclick=()=>openPost(id);return}
+  if(p){const m=$('#sheet .txt');if(m){const x=postWith(p,o);m.innerHTML=postText(x);const w=$('#pmore');if(w)w.remove();if(!$('#sheet .social'))$('#sheet .actions').insertAdjacentHTML('beforebegin',postSocial(x));postLinks();emojify($('#sheet'))}return}
+  await Promise.race([loadArchive().then(()=>render()),new Promise(r=>setTimeout(r,2500))]);if(!on())return;
+  p=find()||{id,date:o.date,title:o.title,category:'',tags:[],coins:o.coins,photos:o.img?[o.img]:[],url:o.url,ents:[]};showPost(postWith(p,o))}
+const linkify=t=>esc(t).replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/(^|[^"=])(https?:\/\/[^\s<]+)/g,'$1<a href="$2" target="_blank" rel="noopener">$2</a>').replace(/(^|[^&\w])#([\w؀-ۿ‌]+)/g,'$1<a href="#" data-h="$2">#$2</a>');
+const postText=p=>linkify(noEcho(noImgUrl(PT(p).text),PT(p).title));
+const postSocial=p=>p.footer&&p.footer.length?`<div class="social">${p.footer.map(f=>{const ic=/discord/.test(f.url)?'👾 ':/youtu/.test(f.url)?'🎥 ':/instagram/.test(f.url)?'📸 ':/twitter|x\.com/.test(f.url)?'💬 ':'';return `<a href="${esc(su(f.url))}" target="_blank" rel="noopener">${ic}${esc(f.label)}</a>`}).join('')}</div>`:'';
+function showPost(p,more){const id=p.id,c=catOf(p.category);
   const rel=VP().filter(x=>x.id!==p.id&&(x.category===p.category||x.coins.some(k=>p.coins.includes(k)))).slice(0,4);
   $('#sheet').innerHTML=`<button class="close" id="close">✕</button>${p.photos&&p.photos[0]?`<img src="${esc(wp(p.photos[0],false))}" alt="">`:''}<div class="in">
-    <div class="meta"><span class="cat" style="--c:${c.color}">${CI(c)}${esc(cname(c))}</span>${p.tags.map(t=>{const x=catOf(t);return `<span class="cat" style="--c:${x.color}">${CI(x)}${esc(cname(x))}</span>`}).join('')}<span>·</span><time>${p.date?fmtDate(p.date,{dateStyle:'full',timeStyle:'short'}):''}</time><span>· 👁 ${esc(p.views||'—')}</span></div>
-    <div class="txt" dir="auto">${linkify(noEcho(noImgUrl(PT(p).text),PT(p).title))}</div>${(lang!=='fa'&&!(p.tr&&p.tr[lang]))?`<p class="count">${T('noTr')}</p>`:''}
+    <div class="meta">${p.category?`<span class="cat" style="--c:${c.color}">${CI(c)}${esc(cname(c))}</span>`:''}${p.tags.map(t=>{const x=catOf(t);return `<span class="cat" style="--c:${x.color}">${CI(x)}${esc(cname(x))}</span>`}).join('')}<span>·</span><time>${p.date?fmtDate(p.date,{dateStyle:'full',timeStyle:'short'}):''}</time><span>· 👁 ${esc(p.views||'—')}</span></div>
+    <div class="txt" dir="auto">${postText(p)}</div>${more?'<div id="pmore"><p class="count">⏳ …</p></div>':''}${(lang!=='fa'&&!(p.tr&&p.tr[lang]))?`<p class="count">${T('noTr')}</p>`:''}
     ${p.link&&p.link.url&&!isImgUrl(p.link.url)?`<a class="lp" href="${esc(su(p.link.url))}" target="_blank" rel="noopener"><small>${esc(p.link.site||'')}</small> <br><b>${esc(p.link.title||p.link.url)}</b><br><small>${esc(p.link.description||'')}</small></a>`:''}
     <div class="coins">${p.kind?`<span class="kd" style="--k:${KC[p.kind]||'#888'}">${T('k_'+p.kind)}</span>`:''}${p.coins.map(k=>`<span class="coin">${k}</span>`).join('')}${(p.ents||[]).map(x=>`<a href="#" class="ent" data-ent="${esc(x)}">${esc(x)}</a>`).join('')}</div>
     ${p.dupn>1?`<p class="count">🔁 ${T('repeated').replace('{n}',fmtN(p.dupn))}</p>`:''}${p.dup?`<p class="count">🔁 ${T('dupOf')} <a href="#p${p.dup}" data-open="${p.dup}">#${p.dup}</a></p>`:''}
-    ${p.footer&&p.footer.length?`<div class="social">${p.footer.map(f=>{const ic=/discord/.test(f.url)?'👾 ':/youtu/.test(f.url)?'🎥 ':/instagram/.test(f.url)?'📸 ':/twitter|x\.com/.test(f.url)?'💬 ':'';return `<a href="${esc(su(f.url))}" target="_blank" rel="noopener">${ic}${esc(f.label)}</a>`}).join('')}</div>`:''}
+    ${postSocial(p)}
     <div class="actions"><a class="btn p" href="${esc(su(p.url))}" target="_blank" rel="noopener">✈ ${T('open')}</a><a class="btn" href="p/${p.id}/">🔗 ${lang==='en'?'page':lang==='ckb'?'پەڕە':'صفحهٔ مطلب'}</a><button class="btn" id="copy">🔗 ${T('share')}</button><button class="btn" data-sv="${p.id}">${SV.get().includes(p.id)?'★':'☆'} ${T('save')}</button></div>
     ${rel.length?`<h3 style="margin-top:26px;font-weight:800">${T('related')}</h3><div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr));margin:10px 0 0">${rel.map((x,i)=>cardHTML(x,i)).join('')}</div>`:''}</div>`;
   emojify($('#sheet'));$('#modal').classList.add('open');document.body.style.overflow='hidden';history.replaceState(null,'','#p'+p.id);
   $('#close').onclick=closeModal;$('#copy').onclick=e=>{navigator.clipboard&&navigator.clipboard.writeText(location.href.split('#')[0]+'#p'+p.id);e.target.textContent='✓ '+T('copied')};
-  $('#sheet').querySelectorAll('[data-h]').forEach(a=>a.onclick=ev=>{ev.preventDefault();closeModal();S.q='#'+a.dataset.h;$('#q').value=S.q;render();scrollFeed()});
+  postLinks();
   $('#sheet').querySelectorAll('[data-ent]').forEach(a=>a.onclick=ev=>{ev.preventDefault();closeModal();S.q=a.dataset.ent;$('#q').value=S.q;render();scrollFeed()});
   $('#sheet').querySelectorAll('[data-open]').forEach(a=>a.onclick=ev=>{ev.preventDefault();openPost(+a.dataset.open)})}
+function postLinks(){$('#sheet').querySelectorAll('[data-h]').forEach(a=>a.onclick=ev=>{ev.preventDefault();closeModal();S.q='#'+a.dataset.h;$('#q').value=S.q;render();scrollFeed()});}
 document.addEventListener('click',function(ev){const b=ev.target.closest('.shim');if(!b)return;
   ev.preventDefault();ev.stopPropagation();const u=b.dataset.img;const d=document.createElement('div');d.className='media';
   d.innerHTML='<img alt="" decoding="async" src="'+wp(u,true).replace(/"/g,'&quot;')+'">';b.replaceWith(d)},true);
@@ -696,7 +728,7 @@ function lazyBg(){
     if(el.dataset.lazybg){el.style.backgroundImage=`url('${el.dataset.lazybg}')`;el.removeAttribute('data-lazybg')}_bgo.unobserve(el)}),{rootMargin:'200px'});
   document.querySelectorAll('[data-lazybg]').forEach(el=>_bgo.observe(el));
 }
-function closeModal(){$('#modal').classList.remove('open');document.body.style.overflow='';history.replaceState(null,'',location.pathname)}
+function closeModal(){postSeq++;$('#modal').classList.remove('open');document.body.style.overflow='';history.replaceState(null,'',location.pathname)}
 /* The feed keeps growing for a few seconds after load, which pushes the sections below it down the page, so the
    browser's own jump to an anchor (/#feed, /#hall from the menu) lands short. Hold the anchor in place until the
    page stops moving, and give up the moment the reader scrolls. (In the v2 preview a section opens as a panel instead.) */

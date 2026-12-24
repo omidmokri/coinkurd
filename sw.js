@@ -63,10 +63,15 @@ async function warm(force, extra) {
 }
 self.addEventListener('message', e => { if (e.data && e.data.t === 'warm') e.waitUntil(warm(false, Array.isArray(e.data.pages) ? e.data.pages : [])); });
 async function trim(name, max) { const c = await caches.open(name), ks = await c.keys(); for (let i = 0; i < ks.length - max; i++) await c.delete(ks[i]); }
-async function netFirst(req, name, key, max) {
+/* the answer goes to the page at once and is saved beside it: saving first held a big file (the 15 MB archive) back until
+   the last byte, and a full disk turned a good answer into an error */
+async function netFirst(req, name, key, max, e) {
   try {
     const res = await fetch(req);
-    if (res.ok && (res.type === 'basic' || (res.type === 'cors' && new URL(req.url).origin === DHOST))) { const c = await caches.open(name); await c.put(key, res.clone()); trim(name, max); if (name === DATA) meta({ t: Date.now() }); }
+    if (res.ok && (res.type === 'basic' || (res.type === 'cors' && new URL(req.url).origin === DHOST))) {
+      const copy = res.clone();
+      e.waitUntil((async () => { try { const c = await caches.open(name); await c.put(key, copy); await trim(name, max); if (name === DATA) await meta({ t: Date.now() }); } catch (x) { } })());
+    }
     return res;
   } catch (err) {
     const hit = await caches.match(key);
@@ -79,12 +84,12 @@ self.addEventListener('fetch', e => {
   const req = e.request; if (req.method !== 'GET') return;
   const u = new URL(req.url);
   /* old price files from the site's second host: kept for reading without internet under this site's own address, like the rest of /data/ */
-  if (u.origin === DHOST && u.pathname.startsWith('/data/') && u.pathname.endsWith('.json')) { e.respondWith(netFirst(req, DATA, location.origin + u.pathname, 60)); return; }
+  if (u.origin === DHOST && u.pathname.startsWith('/data/') && u.pathname.endsWith('.json')) { e.respondWith(netFirst(req, DATA, location.origin + u.pathname, 60, e)); return; }
   if (u.origin !== location.origin) return;
   const key = u.origin + u.pathname;                       // ignore ?v= cache-busters so the store stays small
-  if (req.mode === 'navigate') { e.respondWith(netFirst(req, PAGES, key, 240)); return; }
-  if (u.pathname.startsWith('/data/') && u.pathname.endsWith('.json')) { e.respondWith(netFirst(req, DATA, key, 60)); return; }
-  if (/\.(js|css|webmanifest)$/.test(u.pathname)) { e.respondWith(netFirst(req, STATIC, key, 500)); return; }
+  if (req.mode === 'navigate') { e.respondWith(netFirst(req, PAGES, key, 240, e)); return; }
+  if (u.pathname.startsWith('/data/') && u.pathname.endsWith('.json')) { e.respondWith(netFirst(req, DATA, key, 60, e)); return; }
+  if (/\.(js|css|webmanifest)$/.test(u.pathname)) { e.respondWith(netFirst(req, STATIC, key, 500, e)); return; }
   if (/\.(webp|png|jpg|jpeg|svg|ico|woff2?)$/.test(u.pathname)) {
     e.respondWith(caches.open(STATIC).then(c => c.match(key).then(m => m || fetch(req).then(res => { if (res.ok && res.type === 'basic') c.put(key, res.clone()); return res; }))));
   }
