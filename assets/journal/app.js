@@ -331,7 +331,7 @@
 
   /* ================================================================ playbooks */
   function dBook(b) {
-    var A = view({}), h = '<div class="jx-row">' + btn('pnew', t('p_new'), 'p') + btn('pget', t('p_get')) + '</div>'; if (!H.pb.length) h += '<p class="jx-note">' + e(t('p_e')) + '</p>';
+    var A = view({}), h = '<div class="jx-row">' + btn('pnew', t('p_new'), 'p') + btn('pget', t('p_get')) + '<a class="jx-b" href="/floor/">' + e(t('p_flr')) + '</a></div>'; if (!H.pb.length) h += '<p class="jx-note">' + e(t('p_e')) + '</p>';
     h += '<div class="jx-g">' + H.pb.map(function (p) { var s = J.stats(A.filter(function (r) { return r.t.pb === p.id; })); return '<button type="button" class="jx-c jx-pb" data-a="popen" data-v="' + e(p.id) + '"><b>' + e(p.n) + '</b><span class="jx-ks">' + kpi(t('s_n'), num(s.n, 0)) + kpi(t('s_win'), s.n ? pc(s.win) : '—') + kpi(t('s_exp'), RR(s.exp)) + kpi(t('p_edge'), s.edge ? pc(s.edge.p) : '—') + '</span></button>'; }).join('') + '</div>'; b.innerHTML = h;
   }
   function split(A, fn, lab, by) { var G = J.group(A, fn), all = A.filter(function (r) { return r.R != null; }); return table([e(by || ''), e(t('s_n')), e(t('s_win')), e(t('s_exp')), e(t('s_sum')), e(t('s_pf'))], G.slice(0, 24).map(function (g) { var rest = all.filter(function (r) { return g.a.indexOf(r) < 0; }).map(function (r) { return r.R; }), w = J.welch(g.a.filter(function (r) { return r.R != null; }).map(function (r) { return r.R; }), rest), star = w && w.p < 0.05 && g.a.length >= 10 ? ' ★' : ''; return [e(lab ? lab(g.k) : g.k) + star, num(g.s.n, 0), pc(g.s.win), RR(g.s.exp), RR(g.s.sum, 1), num(g.s.pf, 2)]; })); }

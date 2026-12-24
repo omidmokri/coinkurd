@@ -280,6 +280,13 @@ The site's strategy (agreed with the owner, 2026-11-07):
   `assets/pro/levels-core.js`, `levels.js`. Calendar day types = `calendar/days.js`, `scripts/build_daytypes.py`, `data/day_types.json`.
   Keys `ek_jx_*`, `ek_pad*`; pictures stay in IndexedDB. Tests: `tests/test_journal*`, `test_strategy_*`, `test_levels*`, `test_pad.mjs`,
   `test_calendar_page.mjs`, `test_daytypes.py` (the .mjs ones take a folder with jsdom as argument).
+- **The shared space** `/floor/` (owner, 2026-12-24: "open it") = `scripts/build_floor.py` (VER) + `assets/floor/` (`floor-core.js` the protocol and
+  every rule, `floor.js` the page) over the chat's own public relays (`data/chat/relays.json`, `dm`). **The switch is `data/floor/site.json`**: `"on": 0`
+  closes it for everyone, `mods` = public keys that may hide a post or a writer for everyone from the page, `p`/`h`/`w` = hidden keys, posts, words.
+  Only the owner changes that file. Never publish a test post on the real relays; tests run on a pretend one: `tests/test_floor.js`,
+  `tests/test_floor_page.mjs`. One visitor = one name on the whole site (`ek_chat_nick`: /me/, the chat, /floor/); who one is on the floor
+  (`ek_floor_ids`, `_me`, `_mine`, `_fol`, `_block`, `_desk`) goes with the optional account, everything ending in `_cache` never leaves the device.
+  «My space» shows all trading parts in one card (`renderDesk` in `me/mine.js`, `tests/test_me_desk.mjs`).
 
 ## Backlog (top = next)
 - **The Observatory, next stages** (owner's request 2026-11-13: "everything Glassnode, CoinGlass and CryptoQuant
@@ -344,6 +351,13 @@ The site's strategy (agreed with the owner, 2026-11-07):
     repository's Branches page. Harmless meanwhile (it points at a commit already on main). Do not retry.
 
 ## Log (newest first)
+### 2026-12-24 · The shared space is open, one name with «My space», every trading part in one card (owner's request in chat, not by the loop)
+- `/floor/`: published playbooks, plans, live rooms, questions, lessons; all in R, never an amount, balance or size; the exact text is shown before it
+  goes out, and the page itself says that what is published is public and cannot be fully taken back. Invitations to channels, advertising and
+  signal sales are refused before publishing and hidden when they come from elsewhere; an admin key can hide a post or a writer for everyone.
+- One name for /me/, the chat and /floor/, with no second sign-up; the identity goes with the optional account to the visitor's other devices.
+- `/me/` has «میز کار من»: journal, plans, playbooks, notes, shared space, strategy lab, levels and calendar with what this browser holds of each;
+  its win rate now counts the full journal too.
 ### 2026-12-24 · Trade journal, note pad, plain-words back-tests, levels, day types (owner's request in chat, not by the loop)
 - New pages `/journal/` and `/notes/`; the strategy lab reads a rule written in Persian, Sorani or English, checks it on unseen data and can follow
   it forward on paper; /market/ can draw daily and weekly levels with how often each kind held; /calendar/ shows the month, the next date of each

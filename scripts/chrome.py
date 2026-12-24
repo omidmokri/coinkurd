@@ -279,6 +279,8 @@ NAV = [
          L("شمسی، میلادی و قمری، تعطیلات، سن و ساعت جهانی", "هەتاوی، زایینی و کۆچی، پشووەکان، تەمەن و کاتژمێری جیهانی", "Solar, Gregorian and lunar dates, holidays, age, world clock")),
         ("/chat/", "chat", L("چت انتخاب", "چاتی ئەنتخاب", "Entekhab Chat"),
          L("گفت‌وگوی ناشناس بر اساس مکان؛ بدون حساب، شماره و سرور", "گفتوگۆی بێناو بەپێی شوێن؛ بێ هەژمار، ژمارە و سێرڤەر", "Anonymous chat by place; no account, no phone number, no server")),
+        ("/floor/", "chat", L("فضای مشترک تریدرها", "فەزای هاوبەشی بازرگانان", "Traders' shared space"),
+         L("پلی‌بوک، پلن و اتاق زنده زیر یک نام ساختگی؛ همه چیز به R و بدون مبلغ", "پلەیبووک، پلان و ژووری زیندوو بە ناوێکی دروستکراو؛ هەموو شتێک بە R و بێ بڕی پارە", "Playbooks, plans and live rooms under a made-up name; all in R, no amounts")),
         ("/notes/", "file", L("یادداشت‌های من", "تێبینییەکانم", "My notes"),
          L("دفترچه و تختهٔ طراحی که در همهٔ صفحه‌ها همراهت است", "دەفتەر و تەختەی وێنەکێشان کە لە هەموو پەڕەکان لەگەڵتە", "The note pad and whiteboard that follow you on every page")),
         ("/me/", "user", L("فضای من", "بۆشاییی من", "My space"),

@@ -176,6 +176,11 @@
     var s = null; try { s = sessionStorage.getItem('ek_me_tab'); } catch (x) { }
     show(s || 'today');
   }
+  /* the trades kept by the full journal (/journal/), in the shape of the quick one; paper and back-test ones are not a record of money */
+  function fullJ() {
+    var o = []; try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (/^ek_jx_t_/.test(k)) o = o.concat(arr(k)); } } catch (x) { return []; }
+    return o.filter(function (r) { return r && typeof r === 'object' && r.k !== 'p' && r.k !== 'b'; }).map(function (r) { var g = typeof r.rr === 'number' ? r.rr : (typeof r.g === 'number' ? r.g : (r.s === -1 ? -1 : 1) * (r.x - r.e) * r.q) - (r.f || 0) + (r.u || 0); return { s: 'long', e: 0, x: g, q: 1, f: 0 }; }).filter(function (r) { return isFinite(r.x); });
+  }
   function renderTop() {
     var T3 = t(), dt = $('#mxDate'); if (dt) { try { dt.textContent = L3() === 'ckb' ? kd(Date.now(), { weekday: 1, year: 1 }) : new Date().toLocaleDateString(loc(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); } catch (x) { } }
     $('#mxTabs').innerHTML = TABS.map(function (k) { return '<button type="button" role="tab" data-tab="' + k + '">' + e(T3.tabs[k]) + '</button>'; }).join('');
@@ -188,7 +193,7 @@
       };
       b.onkeydown = function (ev) { var i = TABS.indexOf(b.dataset.tab), d = ev.key === 'ArrowLeft' ? 1 : ev.key === 'ArrowRight' ? -1 : 0; if (L3() === 'en') d = -d; if (!d) return; ev.preventDefault(); var n = TABS[(i + d + TABS.length) % TABS.length]; show(n); var nb = $('#mxTabs [data-tab="' + n + '"]'); if (nb) nb.focus(); };
     });
-    var IDs = ideas(), P = paper(), LP = livePos(), PL = plans().filter(function (p) { return p.status === 'active'; }), J = arr('ek_journal');
+    var IDs = ideas(), P = paper(), LP = livePos(), PL = plans().filter(function (p) { return p.status === 'active'; }), J = arr('ek_journal').concat(fullJ());
     var cnt = [IDs.filter(function (x) { return x.st === 'idea'; }).length, (P ? P.pos.length : 0) + LP.length + PL.length, J.length, arr('ek_port').length];
     var go = ['ideasS', 'posS', 'journalS', 'pfS'];
     $('#mxFlow').innerHTML = T3.flow.map(function (f, i) { return '<a class="mx-st" href="#' + go[i] + '"><span class="mx-si" aria-hidden="true">' + f[0] + '</span><span><b>' + e(f[1]) + '</b><small>' + e(f[2]) + '</small></span><em>' + hN(cnt[i]) + '</em></a>' + (i < 3 ? '<i class="mx-ar" aria-hidden="true">' + T('hArr') + '</i>' : ''); }).join('');
@@ -645,6 +650,7 @@
 
   function renderAllTrade() {
     try { renderTop(); } catch (x) { console.error(x); }
+    try { if (window.renderDesk) window.renderDesk(); } catch (x) { console.error(x); }
     try { renderIdeas(); } catch (x) { console.error(x); }
     try { renderPos(); } catch (x) { console.error(x); }
     try { renderAlertC(); } catch (x) { console.error(x); }

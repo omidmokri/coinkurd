@@ -8,6 +8,7 @@
   var L3 = function () { return lang === 'ckb' || lang === 'en' ? lang : 'fa'; };
   var D = {
     fa: {
+      dkT: 'میز کار من', dkL: 'همهٔ بخش‌های معامله‌گری‌ات از یک جا. هر چه اینجاست مال خودت است؛ فقط چیزی که خودت منتشر کنی در فضای مشترک دیده می‌شود.', dkN: 'نام تو در سایت', dkNs: 'یک نام برای چت و فضای مشترک', dkNe: 'نامی ۲ تا ۲۴ حرفی بنویس؛ ایمیل و شماره نه.', dkNo: 'ذخیره شد. در چت و فضای مشترک هم همین نامی.', u: ['معامله', 'پلن', 'پلی‌بوک', 'یادداشت', 'نوشته از تو'], rows: ['ژورنال معامله‌ها', 'پلن‌ها', 'پلی‌بوک‌ها', 'یادداشت‌ها', 'فضای مشترک', 'آزمایشگاه استراتژی', 'سطح‌های مهم', 'تقویم اقتصادی'], subs: ['ثبت و آمار', 'پیش از ورود', 'قانون‌های خودت', 'و تختهٔ رسم', 'پلن و اتاق زنده', 'بک‌تست با زبان ساده', 'روی چارت بازار', 'رویدادهای پیش رو'],
       qT: 'جملهٔ امروز برای ذهن معامله‌گر', qNext: 'یکی دیگر',
       jT: 'ژورنال معاملاتی من', jL: 'هر معامله را بنویس تا الگوی خودت را ببینی.', jN: 'معامله', jW: 'برد', jNet: 'سود و زیان', jR: 'میانگین R',
       jAdd: '+ ثبت معامله', jSave: 'ذخیره', jUpd: 'به‌روزرسانی', jCancel: 'انصراف', jAll: 'همهٔ ابزار ژورنال', jEmpty: 'هنوز معامله‌ای ننوشته‌ای. اولین معامله‌ات را ثبت کن؛ از سومی به بعد الگوهایت پیدا می‌شود.',
@@ -21,6 +22,7 @@
       cat: { news: 'خبر', etf_institutional: 'ETF و نهادها', regulation: 'قانون‌گذاری', onchain: 'آنچین', community: 'جامعه', security: 'امنیت', education: 'آموزش', products: 'محصول', technical: 'تحلیل تکنیکال', signal: 'سیگنال' }
     },
     ckb: {
+      dkT: 'مێزی کاری من', dkL: 'هەموو بەشەکانی مامەڵەکردنت لە یەک شوێن. هەرچی لێرەیە هی خۆتە؛ تەنها ئەوەی خۆت بڵاوی بکەیتەوە لە فەزای هاوبەشدا دەبینرێت.', dkN: 'ناوی تۆ لە ماڵپەڕەکەدا', dkNs: 'یەک ناو بۆ چات و فەزای هاوبەش', dkNe: 'ناوێکی ٢ تا ٢٤ پیتی بنووسە؛ ئیمەیڵ و ژمارە نا.', dkNo: 'پاشەکەوت کرا. لە چات و فەزای هاوبەشیشدا هەمان ناوت هەیە.', u: ['مامەڵە', 'پلان', 'پلەیبووک', 'تێبینی', 'نووسینی تۆ'], rows: ['ژورناڵی مامەڵەکان', 'پلانەکان', 'پلەیبووکەکان', 'تێبینییەکان', 'فەزای هاوبەش', 'تاقیگەی ستراتیژ', 'ئاستە گرنگەکان', 'ڕۆژژمێری ئابووری'], subs: ['تۆمار و ئامار', 'پێش چوونەژوورەوە', 'یاساکانی خۆت', 'و تەختەی کێشان', 'پلان و ژووری زیندوو', 'باکتێست بە زمانی سادە', 'لەسەر چارتی بازاڕ', 'ڕووداوەکانی داهاتوو'],
       qT: 'ڕستەی ئەمڕۆ بۆ مێشکی مامەڵەکار', qNext: 'یەکێکی تر',
       jT: 'ژورناڵی مامەڵەکانم', jL: 'هەر مامەڵەیەک بنووسە تا شێوازی خۆت ببینیت.', jN: 'مامەڵە', jW: 'بردنەوە', jNet: 'قازانج و زیان', jR: 'تێکڕای R',
       jAdd: '+ تۆمارکردنی مامەڵە', jSave: 'پاشەکەوت', jUpd: 'نوێکردنەوە', jCancel: 'هەڵوەشاندنەوە', jAll: 'هەموو ئامرازەکانی ژورناڵ', jEmpty: 'هێشتا هیچ مامەڵەیەکت نەنووسیوە. یەکەمیان تۆمار بکە؛ لە سێیەمەوە شێوازەکانت دەردەکەون.',
@@ -34,6 +36,7 @@
       cat: { news: 'هەواڵ', etf_institutional: 'ETF و دامەزراوەکان', regulation: 'یاسادانان', onchain: 'ئانچەین', community: 'کۆمەڵگا', security: 'ئاسایش', education: 'فێرکاری', products: 'بەرهەم', technical: 'شیکاری تەکنیکی', signal: 'سیگناڵ' }
     },
     en: {
+      dkT: 'My desk', dkL: 'Every part of your trading in one place. What is here is yours; only what you publish yourself is seen in the shared space.', dkN: 'Your name on the site', dkNs: 'One name for the chat and the shared space', dkNe: 'Write a name of 2 to 24 letters, not a mail address or a number.', dkNo: 'Saved. It is your name in the chat and the shared space too.', u: ['trades', 'plans', 'playbooks', 'notes', 'posts by you'], rows: ['Trade journal', 'Plans', 'Playbooks', 'Notes', 'Shared space', 'Strategy lab', 'Key levels', 'Economic calendar'], subs: ['Log and figures', 'Before the entry', 'Your own rules', 'And a drawing board', 'Plans and live rooms', 'Back-test in plain words', 'On the market chart', 'What comes next'],
       qT: "Today's line for a trader's mind", qNext: 'Another one',
       jT: 'My trading journal', jL: 'Write down every trade to see your own patterns.', jN: 'Trades', jW: 'Win rate', jNet: 'Net P&L', jR: 'Avg R',
       jAdd: '+ Log a trade', jSave: 'Save', jUpd: 'Update', jCancel: 'Cancel', jAll: 'All journal tools', jEmpty: "You haven't logged a trade yet. Log your first; from the third on, your patterns show up.",
@@ -278,6 +281,29 @@
     var m = $('#mnFm'); if (m) m.onclick = function () { fN += 8; renderMine(); };
   }
 
+  /* ---------------------------------------------------------------- my desk: every trading part of the site from here, with
+     what this browser holds of each; and the one name of the visitor (ek_chat_nick: the chat and /floor/ read the same) */
+  function kArr(k) { var a = ls.get(k, []); return Array.isArray(a) ? a : []; }
+  function kAll(re) { var o = []; try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (re.test(k)) o = o.concat(kArr(k)); } } catch (x) { /* no storage */ } return o.filter(function (x) { return x && typeof x === 'object'; }); }
+  function myName() { var n = ls.get('ek_chat_nick', ''); n = typeof n === 'string' ? cl(n).trim().slice(0, 24) : ''; return /^anon\d{4}$/.test(n) ? '' : n; }
+  var nMsg = '';
+  function renderDesk() {
+    var box = $('#mnD'); if (!box) return; var T3 = t(), H = ls.get('ek_jx', null), bk = H && Array.isArray(H.pb) ? H.pb.length : 0, own = {};
+    kAll(/^ek_floor_own\d_cache$/).forEach(function (x) { if ((x.kind === 30078 || x.kind === 30023) && typeof x.id === 'string') own[(x.tags && x.tags[0] || [])[1] || x.id] = 1; });
+    var n = [jLoad().length + kAll(/^ek_jx_t_/).length, kArr('ek_ideas').length, bk, kAll(/^ek_pad_\d+$/).filter(function (x) { return x.k === 'n'; }).length, Object.keys(own).length];
+    var to = ['/journal/', '/journal/#plan', '/journal/#book', '/notes/', '/floor/', '/strategy-lab/', '/market/', '/calendar/'], ic = ['📓', '🎯', '📘', '📝', '👥', '🧪', '📈', '📅'], nm = myName();
+    var h = '<div class="mn-h"><h3>🗂 ' + e(T3.dkT) + '</h3></div><p class="lead mn-sub">' + e(T3.dkL) + '</p>' +
+      '<form class="mn-nm" id="mnNf" autocomplete="off"><label for="mnNi"><b>' + e(T3.dkN) + '</b><small>' + e(T3.dkNs) + '</small></label><input id="mnNi" name="n" maxlength="24" dir="auto" spellcheck="false" value="' + e(nm) + '"><button class="btn' + (nm ? '' : ' p') + '" type="submit">' + e(T3.jSave) + '</button><p class="mn-nmm" role="status">' + e(nMsg) + '</p></form>' +
+      '<div class="mn-dk">' + to.map(function (u, i) { return '<a class="hb-row" href="' + u + '"><span class="hb-ic" aria-hidden="true">' + ic[i] + '</span><span><b>' + e(T3.rows[i]) + '</b><small>' + (n[i] ? hN(n[i]) + ' ' + e(T3.u[i]) : e(T3.subs[i])) + '</small></span></a>'; }).join('') + '</div>';
+    box.innerHTML = h;
+    $('#mnNf').onsubmit = function (ev) {
+      ev.preventDefault(); var v = cl($('#mnNi').value).replace(/\s+/g, ' ').trim().replace(/^[@#\s]+/, ''), num = v.replace(/[۰-۹٠-٩\s+()-]/g, '1');
+      if (Array.from(v).length < 2 || /\S@\S/.test(v) || /^[\d]+$/.test(num) || /https?:|www\./i.test(v)) { nMsg = T3.dkNe; $('.mn-nmm').textContent = nMsg; $('#mnNi').focus(); return; }
+      ls.set('ek_chat_nick', v); var c = $('#ch-nick'); if (c) { c.value = v; c.form.dispatchEvent(new Event('submit', { cancelable: true })); }   /* the open chat takes it too */
+nMsg = T3.dkNo; renderDesk(); nMsg = '';
+    };
+  }
+
   var rTab = 'c', rCat = '';
   function renderReading(byId) {
     var T3 = t(), h = '<div class="mn-h"><h3>📚 ' + e(T3.rT) + '</h3></div><div class="mn-tabs" role="tablist">' +
@@ -309,6 +335,7 @@
   function renderMine() {
     if (!$('#mnF')) return;
     try { renderQuote(); } catch (x) { console.error(x); }
+    try { window.renderDesk(); } catch (x) { console.error(x); }
     try { renderJournal(); } catch (x) { console.error(x); }
     posts().then(function (all) {
       var byId = {}; all.forEach(function (p) { byId[p.id] = p; });
@@ -317,6 +344,7 @@
     });
   }
   window.renderMine = renderMine;
+  window.renderDesk = function () { if (!(document.activeElement && document.activeElement.id === 'mnNi')) renderDesk(); };
   window.addEventListener('ek:sync', function () { if (!jOpen) renderMine(); });
   renderMine();
 })();
