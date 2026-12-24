@@ -1,4 +1,4 @@
-/* The sums behind the 3D chart's timeframe floors and similar days (assets/pro/m3m.js). Author: Omid Dabbaghchi Mokri
+/* The sums behind the 3D chart's timeframe floors, similar days (assets/pro/m3m.js) and vanishing walls (assets/pro/m3v.js). Author: Omid Dabbaghchi Mokri
    Usage: node tests/test_m3m.mjs */
 import fs from 'fs'; import path from 'path'; import vm from 'vm'; import { fileURLToPath } from 'url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), sb = { window: { PRO: {} } }; sb.document = {}; vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'assets/pro/m3m.js'), 'utf8'), sb);
@@ -19,4 +19,18 @@ ok('what came after is the real next 24 hours', D.near.every(x => Math.abs(x.pos
 let up = 0, n = 0; for (let d = 1; T - d * 86400 - 86400 >= 0; d++) { const t = T - d * 86400; let u = 0; for (let i = 0; i < 720; i++) if (by[t - (i + 1) * 3600]) u++; if (u <= 240) continue; n++; if (end(t) > 0) up++; }
 ok('the baseline counts every day', D.all === n && Math.abs(D.allUp - up / n * 100) < 1e-9, [D.all, n, D.allUp, up / n * 100]);
 const gap = { ...by }; delete gap[T - 5 * 3600]; let threw = false; try { C.shape(gap, T, 0, 'X'); } catch (e) { threw = true; } ok('a missing hour is said, never filled in', threw);
+/* a made-up order book: one wall pulled early, one reached by the price, one moved, one that flickers, one too small */
+vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'assets/pro/m3v.js'), 'utf8'), sb); const Bk = sb.window.PRO.m3v.Book, B1 = new Bk('BTC'); let u = 10;
+const small = (s, a) => Array.from({ length: 50 }, (_, i) => [String(100000 + s * (i + 1) * 10), a]);
+B1.snap({ lastUpdateId: 10, bids: [...small(-1, '0.1'), ['99700', '20'], ['99600', '15'], ['99955', '12'], ['99500', '11'], ['99400', '12'], ['99300', '13']], asks: [...small(1, '0.1'), ['100300', '20']] }, 1000);
+ok('the size stays at $1M when six stand', B1.min === 1e6 && B1.walls.size === 7, [B1.min, B1.walls.size]);
+const step = (t, b, a) => B1.diff({ U: u + 1, u: ++u, b: b || [], a: a || [] }, t);
+for (let t = 1001; t < 1010; t++) step(t); step(1010, [['99700', '0']]);                       /* pulled, price at 100000 */
+step(1011, null, [['100300', '0'], ['100350', '20']]);                                          /* moved */
+step(1012, [['99800', '30']]); step(1014, [['99800', '0']]);                                   /* two seconds only */
+step(1015, [['99990', '0'], ['99980', '0'], ['99970', '0'], ['99960', '0']]); step(1017, [['99955', '3']]);   /* the price comes down to 99955 and eats it */
+const by2 = p => B1.done.find(x => x.p === p);
+ok('pulled before the price', by2(99700) && !by2(99700).met && Math.abs(by2(99700).d - 0.3) < 0.01 && by2(99700).e === 1010, by2(99700)); ok('moved is said', by2(100300) && by2(100300).mv === 100350, by2(100300));
+ok('a flicker is no wall', !by2(99800)); ok('met by the price', by2(99955) && by2(99955).met, by2(99955)); ok('the others still stand', B1.stand().length === 5, B1.stand().map(x => x.p));
+ok('a missing piece asks for the book again', B1.diff({ U: u + 5, u: u + 6, b: [], a: [] }, 1020) === false);
 console.log(bad ? bad + ' failed' : 'all passed'); process.exit(bad ? 1 : 0);
