@@ -29,7 +29,8 @@ function lateBy({ id, tf, miss, done, sec }) {
   const L = []; let followed = 0;
   for (const [s, t, k] of miss) {
     const rs = (IDX(done).get(id + '|' + tf) || []).filter(r => !r.e && r.k === s && r.cut > t + sec && r.cut <= t + 21 * sec).sort((a, b) => a.cut - b.cut);
-    if (rs.length < 4) continue; followed++;
+    if (![2, 3, 4, 6].every(d => rs.some(r => r.cut === t + d * sec))) continue;   // only the marks followed candle by candle
+    followed++;
     const f = rs.find(r => r.s.some(q => q[0] === t && side(q[1]) === k)); if (f) L.push((f.cut - t) / sec - 1);
   }
   return followed >= 3 && L.length === followed ? Math.max(...L) : null;
