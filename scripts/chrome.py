@@ -383,7 +383,7 @@ SOCIAL = [  # (key, url, icon file, label)  — links taken from the footer of e
     ("x", "https://x.com/omid_mokri", "x", L("ایکس (توییتر)", "ئێکس (تویتەر)", "X (Twitter)")),
     ("ig", "https://www.instagram.com/coin_kurd", "instagram", L("اینستاگرام", "ئینستاگرام", "Instagram")),
     # the Page of the site (made 2026-12-24), never the owner's personal profile — Omid Dabbaghchi Mokri
-    ("fb", "https://www.facebook.com/profile.php?id=61598209371287", "facebook", L("فیسبوک", "فەیسبووک", "Facebook")),
+    ("fb", "https://www.facebook.com/entekhabnet", "facebook", L("فیسبوک", "فەیسبووک", "Facebook")),
     ("dc", "https://discord.gg/TtT2BHmZyJ", "discord", L("دیسکورد", "دیسکۆرد", "Discord")),
     ("tv", "https://www.tradingview.com/u/Coin_Kurd/", "tradingview", L("تریدینگ‌ویو", "تریدینگ ڤیو", "TradingView")),
 ]

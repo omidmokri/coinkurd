@@ -722,7 +722,7 @@ LINKS = [("📢", "https://t.me/Coin_Kurd", {"fa": "کانال", "ckb": "کەن�
          ("📷", "https://www.instagram.com/coin_kurd/", {"fa": "اینستاگرام", "ckb": "ئینستاگرام", "kmr": "Instagram", "ar": "إنستغرام",
                                                          "en": "Instagram"}),
          # the site's Facebook Page (2026-12-24) — Omid Dabbaghchi Mokri
-         ("📘", "https://www.facebook.com/profile.php?id=61598209371287", {"fa": "فیسبوک", "ckb": "فەیسبووک", "kmr": "Facebook", "ar": "فيسبوك", "en": "Facebook"})]
+         ("📘", "https://www.facebook.com/entekhabnet", {"fa": "فیسبوک", "ckb": "فەیسبووک", "kmr": "Facebook", "ar": "فيسبوك", "en": "Facebook"})]
 
 
 # the site's very light copy for a weak connection (scripts/build_lite.py), opened in the reader's language
