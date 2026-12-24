@@ -7,7 +7,8 @@ os.makedirs("out", exist_ok=True)
 nc = Browser.new_context
 def new_context(self, **k):
     c = nc(self, **k)
-    for f in ("pine", "ours"): c.route(f"**/assets/pro/{f}.js*", lambda r, f=f: r.fulfill(path=f"assets/pro/{f}.js", content_type="text/javascript"))
+    c.route("**/assets/pro/pine.js*", lambda r: r.fulfill(path="assets/pro/pine.js", content_type="text/javascript"))
+    c.route("**/assets/pro/ours.js*", lambda r: r.fulfill(path="assets/pro/ours.js", content_type="text/javascript"))
     return c
 Browser.new_context = new_context
 for ind, s, tf, kind in ((B.OMID, "SOL", "4h", "entry"), (B.OMID, "BTC", "1h", "entry"), (B.ROJ, "LINK", "4h", "exit"), (B.ROJ, "ADA", "1h", "entry"), (B.RSI, "DOGE", "15m", "exit"), (B.OMID, "XRP", "15m", "exit")):
