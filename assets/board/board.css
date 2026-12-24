@@ -63,10 +63,6 @@ html.ekwb-on{overflow:hidden}html.ekwb-on body>:is(#ekpd,#ekh,.ekh,.ekf){visibil
 @media(prefers-reduced-motion:reduce){.ekwb *{animation:none!important;transition:none!important}}
 @media print{.ekwb{display:none!important}}
 
-.ekwb .lv[aria-pressed=true]::before{content:"";display:inline-block;width:8px;height:8px;margin-inline-end:6px;border-radius:50%;background:#d00;vertical-align:1px}
-.ekwb .rc{position:absolute;z-index:6;bottom:calc(14px + env(safe-area-inset-bottom));inset-inline-start:12px;display:flex;align-items:center;gap:8px;min-height:38px;padding:4px 14px;border:1px solid rgba(239,68,68,.7);border-radius:99px;background:rgba(17,16,15,.92);font:700 14px/1 'Space Grotesk',Vazirmatn,sans-serif;cursor:pointer}.ekwb .rc i{width:12px;height:12px;border-radius:3px;background:#ef4444}
-@media(max-width:760px){.ekwb .rc{bottom:auto;top:calc(62px + env(safe-area-inset-top))}}
-
 /* the list of boards */
 .ekwl{margin:18px 0 26px}.ekwl .hd{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}.ekwl .hd .gap{flex:1}
 .ekwl button,.ekwl .bt{font-family:inherit;cursor:pointer}.ekwl .bt{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 18px;border:1px solid var(--pl);border-radius:99px;background:rgba(255,255,255,.05);color:var(--pi);font:700 14.5px/1.5 var(--pf)}.ekwl .bt:hover{border-color:var(--pa)}.ekwl .bt.p{background:var(--pa);border-color:var(--pa);color:#000}.ekwl .bt svg{width:19px;height:19px}
