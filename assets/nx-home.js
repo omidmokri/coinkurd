@@ -575,19 +575,14 @@
       '<p class="nxm-note">' + tri('کندل‌ها مستقیم از دادهٔ عمومی بایننس (جفت‌ارز با تتر) خوانده می‌شوند؛ اگر اتصال برقرار نشود، نمودار همین را می‌گوید و عددی ساخته نمی‌شود. با کشیدن جابه‌جا کنید؛ برای بزرگ‌نمایی با چرخ ماوس، اول روی نمودار کلیک کنید.',
         'مۆمەکان ڕاستەوخۆ لە داتای گشتیی بایننس (جووت لەگەڵ تەتەر) دەخوێنرێنەوە؛ ئەگەر پەیوەندی نەکرێت، هێڵکاری هەمان شت دەڵێت و هیچ ژمارەیەک دروست ناکرێت. بە ڕاکێشان بیجووڵێنە؛ بۆ گەورەکردن بە چەرخی ماوس، سەرەتا کرتە لە هێڵکاری بکە.',
         'Candles are read straight from Binance public market data (USDT pairs); if the connection fails the chart says so and no number is made up. Drag to pan; click the chart first to zoom with the wheel.') + '</p>';
-    var pro = d.createElement('a'); pro.className = 'nxm-pro'; pro.href = '/market/';
-    pro.innerHTML = '<b>' + tri('بازار زندهٔ کامل', 'بازاڕی زیندووی تەواو', 'The full live market') + '</b><span>' +
-      tri('همهٔ کوین‌های بایننس و دلار، طلا و سکه به تومان · تا ۱۶ نمودار · ۱۷ نوع نمودار و ۷۰ اندیکاتور · بازپخش · هشدار قیمت · تقویم اقتصادی با هشدار',
-        'هەموو کۆینەکانی بایننس و دۆلار، زێڕ و سکە بە تمەن · تا ١٦ چارت · ١٧ جۆری چارت و ٧٠ ئیندیکاتۆر · دووبارە پەخش · ئاگادارکەرەوەی نرخ · ڕۆژژمێری ئابووری بە ئاگادارکردنەوە',
-        'Every Binance coin, plus the dollar, gold and coins in toman · up to 16 charts · 17 chart types and 70 indicators · replay · price alerts · economic calendar with alerts') + '</span><i aria-hidden="true">→</i>';
-    box.insertBefore(pro, box.firstChild);
+    /* the way to /market/ stands beside the title now (index.html .mkhd), once; owner 2026-12-24. Omid Dabbaghchi Mokri */
     var map = d.createElement('a'); map.className = 'nxm-pro'; map.href = '/heatmap/';      /* the market map, next to the live market */
     map.innerHTML = '<b>' + tri('نقشهٔ بازار', 'نەخشەی بازاڕ', 'The market map') + '</b><span>' +
       tri('نقشهٔ حرارتی و حباب‌های ۲۵۰ ارز در ۹ تایم‌فریم، دوبعدی و سه‌بعدی · جریان پول · نقدینگی و دفتر سفارش · ETFها',
         'نەخشەی گەرمی و بڵقی ٢٥٠ دراو لە ٩ تایمفرەیمدا، دوو و سێ ڕەهەندی · ڕەوتی پارە · نەختینەیی و دەفتەری داواکاری · ETFەکان',
         'Heatmap and bubbles of 250 coins on nine timeframes, in 2D and 3D · money flow · liquidity and order books · ETFs') + '</span><i aria-hidden="true">→</i>';
-    box.insertBefore(map, pro.nextSibling);
-    var h2 = sec.querySelector('h2'), before = (h2 && h2.nextSibling) || sec.querySelector('#mini'); if (before) sec.insertBefore(box, before); else sec.appendChild(box);   /* right under the title; the section's own TradingView widgets follow */
+    box.insertBefore(map, box.firstChild);
+    var h2 = sec.querySelector('.mkhd') || sec.querySelector('h2'), before = (h2 && h2.nextSibling) || sec.querySelector('#mini'); if (before) sec.insertBefore(box, before); else sec.appendChild(box);   /* right under the title; the section's own TradingView widgets follow */
     var leg = box.querySelector('.nxm-leg'), st = box.querySelector('.nxm-st'), F = w.nxChart.fmtP;
     function q(a) { return leg.querySelector(a); }
     mk = w.nxChart(box.querySelector('.nxm-cv'), {
