@@ -241,7 +241,7 @@ async function routes(ctx) {
     const nd = (t, k) => '(' + t + '&&' + t + '.' + k + '?' + t + '.' + k + '.type+(' + t + '.' + k + '.type==="Identifier"?(/^\\$/.test(' + t + '.' + k + '.name)?":"+' + t + '.' + k + '.name.replace(/\\$/g,"S"):":own"):' + t + '.' + k + '.type==="MemberExpression"&&' + t + '.' + k + '.property&&' + t + '.' + k + '.property.type==="Identifier"?(/^(\\$|const|let|var|glb|params|_)/.test(' + t + '.' + k + '.property.name)?"."+' + t + '.' + k + '.property.name.replace(/\\$/g,"S").replace(/_[A-Za-z].*$/,"_x"):".own"):""):"-")';
     if (re.test(body)) body = body.replace(re, (m, t, f, E) => m.slice(0, -1) + '+" obj="+' + nd(t, 'object') + '+" prop="+' + nd(t, 'property') + ')');
     else log('engine changed: the member-access note did not apply');
-    const px = patchPinets(body, DEEP ? 20000 : 0, DEEP ? await lotSteps() : null); body = px.body;
+    const px = patchPinets(body, DEEP ? 20000 : 0, DEEP ? await lotSteps() : null, DEEP ? 1 : 0);   // the last: higher timeframes start where TradingView's do body = px.body;
     if (px.missed.length) log('engine changed:', px.missed.length, 'engine fixes did not apply');
     await route.fulfill({ response: r, body });
   });
@@ -275,7 +275,7 @@ async function signIn(page) {
   if (st !== 200) throw new Error('sign-in refused (' + st + ')');
 }
 
-const again = new Map(); let ctx, page; const flying = new Map(); let lastOut = Date.now(), fresh = 0;
+const again = new Map(); let ctx, page; const flying = new Map(); let lastOut = Date.now(), fresh = 0, freshAt = 0;
 function onOut(r) {
   if (!r || !ID_RE.test(r.id)) return;
   if (r.e === 'code' || r.e === 'engine') return;                   // not the script's fault: tried again
@@ -302,7 +302,9 @@ async function work(units, stage) {
     const q = units.map(u => ({ ...u, ids: left(u) })).filter(u => u.ids.length); let fails = 0;
     while (q.length || flying.size) {
       try {
-        if (!page || page.isClosed()) await open();
+        // a long history leaves memory behind: the page is opened afresh after every few runs
+        if (DEEP && page && !flying.size && fresh - freshAt >= 4) { try { await page.close(); } catch { } page = null; }
+        if (!page || page.isClosed()) { await open(); freshAt = fresh; }
         while (q.length && [...flying.values()].reduce((a, f) => a + f.u.ids.length, 0) < HELPERS * (DEEP ? 1 : 4)) {
           const u = q.shift(), key = 'bt|' + u.s + '|' + u.tf + '|' + u.cut + '|' + pass + '|' + Math.random().toString(36).slice(2, 7);
           flying.set(key, { u, at: Date.now() });
