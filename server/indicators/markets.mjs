@@ -71,8 +71,10 @@ const FXP = ['XAUUSD', 'XAGUSD', 'EURUSD', 'USDJPY', 'GBPUSD', 'AUDUSD', 'USDCAD
 const FXR = new Set(['EURUSD', 'USDJPY', 'GBPUSD', 'AUDUSD', 'USDCAD', 'USDCHF', 'NZDUSD', 'EURJPY', 'EURGBP', 'GBPJPY', 'EURCHF', 'AUDJPY',
   'CADJPY', 'CHFJPY', 'EURAUD', 'EURCAD', 'AUDNZD', 'GBPAUD', 'GBPCAD', 'USDTRY', 'USDMXN', 'USDZAR', 'USDSEK', 'USDNOK', 'USDPLN',
   'XAUUSD', 'XAGUSD']);
-// gold and silver keep 15-minute candles in the store too, and a live bar from Swissquote (see spotRows)
-const M15 = new Set(['XAUUSD', 'XAGUSD']);
+// gold and silver keep 15-minute candles in the store since 2025, the currency pairs since September 2026 (owner 2026-12-24:
+// his main indicators on 15 minutes, 1 hour, 4 hours and the day on every market), and all of them get a live bar from
+// Swissquote (see spotRows). Omid Dabbaghchi Mokri
+const M15 = new Set(FXR), METAL = new Set(['XAUUSD', 'XAGUSD']);
 const FUTC = ['BTC', 'ETH'];
 const SITE = 'https://entekhab.net';
 // E_ keys: [source, what]
@@ -108,8 +110,7 @@ function tfOk(k, tf) {
   if (!k || !TFX[tf]) return false;
   if (k.kind === 'ir') return TFX[tf] >= (IRCAT[k.key][3] ? DAY : 300);
   if (k.kind === 'gm') return TFX[tf] >= DAY || (TFX[tf] >= 3600 && TFX[tf] % 3600 === 0);   // days; hours where the site's file carries them
-  if (k.kind === 'fx2' && M15.has(k.a + k.b)) return TFX[tf] >= DAY || (TFX[tf] >= 900 && TFX[tf] % 900 === 0);      // its quarters
-  if (k.kind === 'fx2' && FXR.has(k.a + k.b)) return TFX[tf] >= DAY || (TFX[tf] >= 3600 && TFX[tf] % 3600 === 0);   // the store's hours
+  if (k.kind === 'fx2' && M15.has(k.a + k.b)) return TFX[tf] >= DAY || (TFX[tf] >= 900 && TFX[tf] % 900 === 0);      // the store's quarters and hours
   if (k.kind === 'fx2' || k.kind === 'fxr') return TFX[tf] >= DAY;
   if (k.kind === 'ext' && k.src === 'cmc') return TFX[tf] >= 3600;
   if (k.kind === 'ext' && k.src === 'oi') return TFX[tf] >= 300;
@@ -178,6 +179,7 @@ const nums = k => [+k[1], +k[2], +k[3], +k[4], +k[5]];
 // ---- crypto: Binance, then Bybit, then OKX, then MEXC (Binance's own format; it lists most of what Binance does)
 const BN_NAT = ['1m', '3m', '5m', '15m', '30m', '1h', '2h', '4h', '6h', '8h', '12h', '1d', '3d', '1w', '1M'];
 const BY_NAT = { '1m': '1', '3m': '3', '5m': '5', '15m': '15', '30m': '30', '1h': '60', '2h': '120', '4h': '240', '6h': '360', '12h': '720', '1d': 'D', '1w': 'W', '1M': 'M' };
+const BY_SEC = { '1': 60, '3': 180, '5': 300, '15': 900, '30': 1800, '60': 3600, '120': 7200, '240': 14400, '360': 21600, '720': 43200, D: 86400, W: 604800, M: 2678400 };
 const OK_NAT = { '1m': '1m', '3m': '3m', '5m': '5m', '15m': '15m', '30m': '30m', '1h': '1H', '2h': '2H', '4h': '4H', '6h': '6Hutc', '12h': '12Hutc', '1d': '1Dutc', '3d': '3Dutc', '1w': '1Wutc', '1M': '1Mutc' };
 const MX_NAT = { '1m': '1m', '5m': '5m', '15m': '15m', '30m': '30m', '1h': '60m', '4h': '4h', '1d': '1d', '1w': '1W', '1M': '1M' };
 async function binanceRows(pair, iv, want, T, hosts = ['https://data-api.binance.vision', 'https://api.binance.com']) {
@@ -197,10 +199,26 @@ async function binanceRows(pair, iv, want, T, hosts = ['https://data-api.binance
   }
   return [];
 }
-async function bybitRows(cat, sym, iv, want, start, T) {
+async function bybitRows(cat, sym, iv, want, start, T, stop = 0) {
   let rows = [], end = '';
+  // with a start and no end Bybit answers the FIRST 1000 candles after it, not the newest: a quarterly future asked for more
+  // than 1000 bars lost its last ones (4 days on 1 hour, a day on 15 minutes). So the span is asked window by window, each
+  // with its own start and end, from the newest back (Omid Dabbaghchi Mokri, 2026-12-24)
+  if (start) {
+    const step = BY_SEC[iv] * 1000, a = start * 1000; let z = (stop || Math.floor(Date.now() / 1000)) * 1000;
+    for (let p = 0; p < 12 && z >= a; p++) {
+      const s0 = Math.max(a, z - 999 * step);
+      const j = await getJ(`https://api.bybit.com/v5/market/kline?category=${cat}&symbol=${sym}&interval=${iv}&limit=1000&start=${s0}&end=${z}`, 8000, 0, T);
+      const d = j && j.retCode === 0 && j.result && Array.isArray(j.result.list) ? j.result.list : null;
+      if (!d) throw new Error('src');
+      rows = d.slice().reverse().map(k => [+k[0] / 1000, ...nums(k)]).concat(rows);
+      if (!d.length || s0 === a) break;
+      z = s0 - 1;
+    }
+    return rows;
+  }
   for (let p = 0; p < 10 && rows.length < want; p++) {
-    const j = await getJ(`https://api.bybit.com/v5/market/kline?category=${cat}&symbol=${sym}&interval=${iv}&limit=1000${start ? '&start=' + start * 1000 : ''}${end}`, 8000, 0, T);
+    const j = await getJ(`https://api.bybit.com/v5/market/kline?category=${cat}&symbol=${sym}&interval=${iv}&limit=1000${end}`, 8000, 0, T);
     const d = j && j.retCode === 0 && j.result && Array.isArray(j.result.list) ? j.result.list : null;
     if (!d) throw new Error('src');
     if (!d.length) break;
@@ -307,7 +325,7 @@ async function futRows(base, tf, now) {
   const bs = TFX[p.base], want = Math.min(1100 * p.n, bs >= DAY ? 1500 : 6000);
   const from = Math.max(now - want * bs, Date.UTC(2021, 0, 1) / 1000), ex = expiries(from, now + bs);
   const segs = ex.map((x, k) => ({ c: base + 'USD' + x.code, s: Math.max(from, k ? ex[k - 1].e - bs + 1 : from), z: Math.min(now, x.e - bs) })).filter(g => g.z >= g.s - bs).slice(-30);
-  const got = await Promise.all(segs.map(g => bybitRows('inverse', g.c, BY_NAT[p.base], Math.ceil((g.z - g.s) / bs) + 2, g.s - bs).catch(() => [])));
+  const got = await Promise.all(segs.map(g => bybitRows('inverse', g.c, BY_NAT[p.base], Math.ceil((g.z - g.s) / bs) + 2, g.s - bs, null, g.z).catch(() => [])));
   let out = [];
   for (let k = segs.length - 1; k >= 0; k--) {
     const g = segs[k], b = got[k].filter(r => r[0] >= g.s && r[0] <= g.z);
@@ -515,9 +533,13 @@ function fxRoll(rows, tf) {
   return out;
 }
 // ---- the live bid of gold and silver: Swissquote's public quote feed, every 5 seconds, kept as 1-minute bars (three
-// days, written to disk every minute so a restart keeps them). Only a quote whose own time moved counts: the market's
+// days, written to disk every two minutes so a restart keeps them). Only a quote whose own time moved counts: the market's
 // weekend and daily break add no bar.
-const SQI = { XAUUSD: 'XAU/USD', XAGUSD: 'XAG/USD' }, SPOT = new Map(), SPOT_KEEP = 3 * DAY;
+// The currency pairs of the store too (owner 2026-12-24), each about every 20 seconds, kept for a day: the store is
+// one to several hours behind. (Omid Dabbaghchi Mokri)
+const SQI = {}; for (const p of ['XAUUSD', 'XAGUSD', ...FXR]) SQI[p] = p.slice(0, 3) + '/' + p.slice(3);
+const SPOT = new Map(), SPOT_KEEP = 3 * DAY, keepOf = p => (METAL.has(p) ? SPOT_KEEP : DAY);
+const SPOT_FX = Object.keys(SQI).filter(p => !METAL.has(p)); let spotI = 0;
 let spotDir = null, spotTimer = null, spotSaved = 0;
 async function spotRead(pair) {
   const j = await getJ('https://forex-data-feed.swissquote.com/public-quotes/bboquotes/instrument/' + SQI[pair], 6000);
@@ -534,18 +556,19 @@ function spotPut(pair, t, px) {
   if (!(t > e.last)) return; e.last = t;
   const m = t - t % 60, b = e.bars[e.bars.length - 1];
   if (b && b[0] === m) { if (px > b[2]) b[2] = px; if (px < b[3]) b[3] = px; b[4] = px; b[5]++; }
-  else if (!b || m > b[0]) { e.bars.push([m, px, px, px, px, 1]); while (e.bars.length && e.bars[0][0] < t - SPOT_KEEP) e.bars.shift(); }
+  else if (!b || m > b[0]) { e.bars.push([m, px, px, px, px, 1]); while (e.bars.length && e.bars[0][0] < t - keepOf(pair)) e.bars.shift(); }
 }
 async function spotTick() {
-  for (const pair of Object.keys(SQI)) { try { const q = await spotRead(pair); if (q && q.t <= Date.now() / 1000 + 60) spotPut(pair, q.t, q.bid); } catch { } }
-  if (spotDir && Date.now() - spotSaved > 60e3) {
+  const now = [...METAL]; for (let i = 0; i < Math.ceil(SPOT_FX.length / 4); i++) now.push(SPOT_FX[spotI++ % SPOT_FX.length]);
+  await Promise.all(now.map(async pair => { try { const q = await spotRead(pair); if (q && q.t <= Date.now() / 1000 + 60) spotPut(pair, q.t, q.bid); } catch { } }));
+  if (spotDir && Date.now() - spotSaved > 120e3) {
     spotSaved = Date.now();
     try { const fs = await import('node:fs/promises'); const o = {}; for (const [k, v] of SPOT) o[k] = v; await fs.writeFile(spotDir + '/spot.json.tmp', JSON.stringify(o)); await fs.rename(spotDir + '/spot.json.tmp', spotDir + '/spot.json'); } catch { }
   }
 }
 async function spotStart(dir) {
   if (spotTimer) return; spotDir = dir || null;
-  if (spotDir) { try { const fs = await import('node:fs/promises'); const o = JSON.parse(await fs.readFile(spotDir + '/spot.json', 'utf8')); for (const k of Object.keys(SQI)) if (o[k] && Array.isArray(o[k].bars)) SPOT.set(k, { bars: o[k].bars.filter(b => Array.isArray(b) && b.length === 6 && b[0] > Date.now() / 1000 - SPOT_KEEP), last: +o[k].last || 0 }); } catch { } }
+  if (spotDir) { try { const fs = await import('node:fs/promises'); const o = JSON.parse(await fs.readFile(spotDir + '/spot.json', 'utf8')); for (const k of Object.keys(SQI)) if (o[k] && Array.isArray(o[k].bars)) SPOT.set(k, { bars: o[k].bars.filter(b => Array.isArray(b) && b.length === 6 && b[0] > Date.now() / 1000 - keepOf(k)), last: +o[k].last || 0 }); } catch { } }
   spotTimer = setInterval(() => { spotTick().catch(() => { }); }, 5000);
   spotTick().catch(() => { });
 }
@@ -763,6 +786,6 @@ async function universe() {
 }
 
 // the newest bid of gold and silver and when it was read, for the site's price chip in every page's header (Omid Dabbaghchi Mokri, 2026-12-23)
-function spotNow() { const o = {}; for (const [k, e] of SPOT) { const b = e.bars[e.bars.length - 1]; if (b && e.last > 0 && b[4] > 0) o[k] = { p: b[4], t: e.last }; } return o; }
+function spotNow() { const o = {}; for (const [k, e] of SPOT) { if (!METAL.has(k)) continue; const b = e.bars[e.bars.length - 1]; if (b && e.last > 0 && b[4] > 0) o[k] = { p: b[4], t: e.last }; } return o; }
 
-export { marketRows, spreadRows, universe, kindOf, tfOk, TFX, TF_IDS, SYM_RE, spotStart, spotNow, M15 };
+export { marketRows, spreadRows, universe, kindOf, tfOk, TFX, TF_IDS, SYM_RE, spotStart, spotNow, M15, FXR, METAL };

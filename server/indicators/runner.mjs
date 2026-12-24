@@ -176,6 +176,8 @@ async function store(b) {
       let cur = {}; try { cur = JSON.parse(await fsp.readFile(f, 'utf8')); } catch { }
       for (const id of rk) cur[id] = res[id];
       await writeAtomic(f, JSON.stringify(cur));
+      const e = await recIdx(s, tf);
+      for (const id of rk) { try { const j = JSON.parse(res[id]); e[id] = [lastBar(j), j.r | 0]; TRY.delete(s + '|' + tf + '|' + id); } catch { } }
     });
   }
   for (const [id, z] of Object.entries(scn)) {
@@ -350,47 +352,90 @@ async function flushWant(key) {
   pend.delete(key);
   if (r === 1 || r === 3) log(r === 3 ? 'moved first (open on the site):' : 'run now (open on the site):', p.s, p.tf, p.all ? 'all' : [...p.ids].join(' '));
 }
-// ---- the important markets are kept ready on every timeframe: every minute, each result of Omid's main indicators that a
-// newer candle has made old (or that is missing) is asked first, as a chart open on the site would ask it
+// ---- his main indicators are kept ready on every market of the site, on 15 minutes, 1 hour, 4 hours and the day (owner
+// 2026-12-24: «همه بازارهایی که اینجا هستن ... ۱۵ دقیقه، ۱ ساعت، ۴ ساعت، روزانه»). Every minute the results that a newer
+// candle has made old, or that are missing, are asked, as a chart open on the site would ask them, in this order:
+//   1. the markets people open most (WARM_SYMS), on all four timeframes
+//   2. every market on the day, then every market on 4 hours
+//   3. every market on 1 hour, then on 15 minutes, as far as the helpers keep up
+// A market and timeframe the queue has not reached is run the moment someone opens it (want), before all of these.
+// Omid Dabbaghchi Mokri
 const envList = (v, d) => String(v || d).split(',').map(x => x.trim()).filter(Boolean);
-const WARM_SYMS = envList(process.env.WARM_SYMS, 'BTC,ETH,FX_XAUUSD,FX_XAGUSD,XAU_PERP,XAG_PERP,SOL,BNB,XRP,DOGE,BTC_PERP,ETH_PERP').filter(x => MK.SYM_RE.test(x));
+const WARM_SYMS = envList(process.env.WARM_SYMS, 'BTC,ETH,FX_XAUUSD,FX_XAGUSD,XAU_PERP,XAG_PERP,SOL,BNB,XRP,DOGE,BTC_PERP,ETH_PERP,'
+  + 'BTC_F1,ETH_F1,IR_USD,IR_USDT,IR_GERAM18,IR_ABSHODE,IR_SEKEE,IR_GFAYAR,FX_EURUSD,FX_GBPUSD,FX_USDJPY').filter(x => MK.SYM_RE.test(x));
 if (!WARM_SYMS.includes('FX_XAUUSD')) WARM_SYMS.splice(2, 0, 'FX_XAUUSD');          // spot gold is always kept warm (owner 2026-12-23)
 if (!WARM_SYMS.includes('FX_XAGUSD')) WARM_SYMS.splice(WARM_SYMS.indexOf('FX_XAUUSD') + 1, 0, 'FX_XAGUSD');   // and spot silver
-MK.spotStart(DATA);                                                                   // the live bid of gold and silver
-const WARM_FAST = new Set(envList(process.env.WARM_FAST, 'BTC,ETH,XAU_PERP'));          // also on 1 minute
-const WARM_MAX = +process.env.WARM_MAX || 80;          // after his list, the biggest markets, as far as the helpers keep up
+MK.spotStart(DATA);                                                                   // the live bid of gold, silver and the currency pairs
+const WARM_TFS = envList(process.env.WARM_TFS, '15m,1h,4h,1d').filter(t => TFS.includes(t));
 const WARM_BACKLOG = +process.env.WARM_BACKLOG || 0;   // most asked runs waiting at once (0: 12 for each helper)
-const WARM_IDS = envList(process.env.WARM_IDS, 'kurdistani-mokri,kurdistan-omid-d-mokri,kurdistan-eagle-v2,kurdistan-eagle-pro,kurdistan-eagle-pro-md3po,kurdistan-roj,kurdistan-roj-rsi');
-const WARM = { rounds: 0, asked: 0, ids: [], at: 0, ms: 0, tfs: PRE_TFS, markets: 0, fresh: 0, freshSome: [], need: 0, left: 0, backlog: 0 };
+const WARM_IDS = envList(process.env.WARM_IDS, 'kurdistani-mokri-strategy,kurdistani-mokri,kurdistan-omid-d-mokri,kurdistan-eagle-v2,kurdistani-rsi-helper,kurdistan-roj,kurdistan-roj-rsi');
+const WARM_TOP = envList(process.env.WARM_TOP, 'kurdistan-eagle-pro,kurdistan-eagle-pro-md3po');   // kept ready on WARM_SYMS only
+const WARM = { rounds: 0, asked: 0, ids: [], at: 0, ms: 0, tfs: WARM_TFS, markets: 0, fresh: 0, freshSome: [], need: 0, left: 0, backlog: 0, tiers: [] };
+// the last bar and the time of each result, kept in memory: reading 651 markets' files every minute would cost more than it brings
+const RIDX = new Map();                                            // 's|tf' -> { id: [last bar, ran] }
+async function recIdx(s, tf) {
+  const k = s + '|' + tf; let e = RIDX.get(k); if (e) return e;
+  e = {}; const all = await readRes(s, tf);
+  for (const [id, v] of Object.entries(all || {})) { try { const j = JSON.parse(v); e[id] = [lastBar(j), j.r | 0]; } catch { } }
+  const c = RIDX.get(k); if (c) return c;
+  RIDX.set(k, e); return e;
+}
+// a result is due when a newer candle has opened since its last bar. A market that was already shut when it ran (Iran at
+// night, forex at the weekend, a fund on a holiday) is looked at again now and then, not every minute
+const SHUT = tf => (secOf(tf) >= 86400 ? 6 * 3600 : secOf(tf) >= 14400 ? 2 * 3600 : 3600);
+function due(e, tf, now = Date.now() / 1000) {
+  if (!e || !e[0]) return true;
+  if (e[0] + secOf(tf) > now) return false;
+  const shut = e[1] >= e[0] + secOf(tf) + Math.min(secOf(tf), 1800);
+  return shut ? now - e[1] >= SHUT(tf) : true;
+}
+// a run that was asked and brought nothing (too few candles, a script that stops itself) is asked again later and later
+const TRY = new Map();                                             // 's|tf|id' -> [times, last asked]
+function rested(k, now = Date.now()) { const t = TRY.get(k); return !t || now - t[1] >= Math.min(86400e3, 15 * 60e3 * 2 ** (t[0] - 1)); }
+function warmPlan(syms, top) {                                     // [markets, timeframes, tier] in the order they are asked
+  const has = t => WARM_TFS.includes(t), rest = syms.filter(s => !top.includes(s)), out = [[top, WARM_TFS, 'top']];
+  for (const t of ['1d', '4h', '1h', '15m']) if (has(t)) out.push([rest, [t], t]);
+  return out;
+}
+let warming = false;
 async function warm() {
-  if (!page || process.env.WARM === '0') return;
-  const t0 = Date.now();
-  let live = [];
-  try { live = await page.evaluate(() => (window.__ids ? window.__ids() : [])); } catch { return; }
-  if (!Array.isArray(live) || !live.length) return;
-  const ids = WARM_IDS.includes('all') ? live : WARM_IDS.filter(id => live.includes(id));
-  WARM.ids = ids; if (!ids.length) return;
-  let backlog = 0; try { const w = await page.evaluate(() => window.__wstate ? window.__wstate().prioJobs : 0); backlog = +w || 0; } catch { }
-  const syms = [...new Set([...WARM_SYMS, ...SYMS])].slice(0, Math.max(WARM_SYMS.length, WARM_MAX));
-  const need = [], fresh = [];
-  for (const s of syms) {
-    let ok = true;
-    for (const tf of PRE_TFS) {
-      if (tf === '1m' && !WARM_FAST.has(s)) continue;
-      if (!wantable(s, tf)) continue;
-      const all = await readRes(s, tf);
-      for (const id of ids) {
-        let rec = null; try { rec = all && all[id] ? JSON.parse(all[id]) : null; } catch { }
-        if (!rec || isOld(lastBar(rec), tf)) { need.push([s, tf, id]); ok = false; }
+  if (!page || warming || process.env.WARM === '0') return;
+  warming = true;
+  try {
+    const t0 = Date.now();
+    let live = [];
+    try { live = await page.evaluate(() => (window.__ids ? window.__ids() : [])); } catch { return; }
+    if (!Array.isArray(live) || !live.length) return;
+    const ids = WARM_IDS.includes('all') ? live : WARM_IDS.filter(id => live.includes(id)), extra = WARM_TOP.filter(id => live.includes(id) && !ids.includes(id));
+    WARM.ids = [...ids, ...extra]; if (!WARM.ids.length) return;
+    let backlog = 0; try { const w = await page.evaluate(() => window.__wstate ? window.__wstate().prioJobs : 0); backlog = +w || 0; } catch { }
+    const syms = [...new Set([...WARM_SYMS, ...SYMS])], top = WARM_SYMS.slice(), need = [], fresh = [], tiers = [];
+    for (const [list, tfs, name] of warmPlan(syms, top)) {
+      let n = 0, ok = 0;
+      for (const s of list) {
+        let good = true;
+        for (const tf of tfs) {
+          if (!wantable(s, tf)) continue;
+          const e = await recIdx(s, tf);
+          for (const id of name === 'top' ? WARM.ids : ids) {
+            n++;
+            if (!due(e[id], tf)) { ok++; continue; }
+            good = false;
+            if (rested(s + '|' + tf + '|' + id)) need.push([s, tf, id]);
+          }
+        }
+        if (good && name === 'top') fresh.push(s);
       }
+      tiers.push([name, ok, n]);
     }
-    if (ok) fresh.push(s);
-  }
-  // only as many as the helpers can take: the rest is asked next minute, the most important market first
-  const room = Math.max(0, (WARM_BACKLOG || HELPERS * 12) - backlog), go = need.slice(0, room);
-  for (let i = go.length - 1; i >= 0; i--) if (want(...go[i])) WARM.asked++;      // asked last goes first on the page
-  Object.assign(WARM, { markets: syms.length, fresh: fresh.length, freshSome: fresh.slice(0, 30), need: need.length, left: need.length - go.length, backlog });
-  WARM.rounds++; WARM.at = Date.now(); WARM.ms = Date.now() - t0;
+    // only as many as the helpers can take: the rest is asked next minute, the most important market first
+    const room = Math.max(0, (WARM_BACKLOG || HELPERS * 12) - backlog), go = need.slice(0, room);
+    for (let i = go.length - 1; i >= 0; i--) if (want(...go[i])) {     // asked last goes first on the page
+      WARM.asked++; const k = go[i].join('|'), t = TRY.get(k); TRY.set(k, [t ? t[0] + 1 : 1, Date.now()]);
+    }
+    Object.assign(WARM, { markets: syms.length, fresh: fresh.length, freshSome: fresh.slice(0, 30), need: need.length, left: need.length - go.length, backlog, tiers });
+    WARM.rounds++; WARM.at = Date.now(); WARM.ms = Date.now() - t0;
+  } finally { warming = false; }
 }
 // a result made before the newest closed candle of its timeframe
 function lastBar(j) {
@@ -440,11 +485,12 @@ function patchRunner(js) {
       'for (const id of u.ids) { jobs[u.prio ? \'unshift\' : \'push\']({ rid: ++rid, id, unit: u }); u.left++; }'],
   ];
   for (const [a, b] of P) { if (js.includes(a)) js = js.replace(a, b); else log('runner page changed: one server-mode change did not apply (' + a.slice(0, 30) + ')'); }
-  // spot gold and silver have quarter-hour candles here (markets.mjs M15): the page's own check ran FX_ pairs on days
-  // only, so their 15m, 1h and 4h never ran. Its check is kept for every other market (Omid Dabbaghchi Mokri, 2026-12-23)
+  // the store has quarters and hours of gold, silver and 25 currency pairs (markets.mjs M15): the page's own check ran FX_
+  // pairs on days only, so EURUSD on 1h and 4h never ran, whoever opened it. Its check is kept for every other market
+  // (Omid Dabbaghchi Mokri, 2026-12-24)
   if (/function\s+tfOk\s*\(/.test(js)) js = js.replace(/function\s+tfOk\s*\(/, 'function tfOk0(') + METAL_JS;
   else if (/\b(const|let|var)\s+tfOk\s*=/.test(js)) js = js.replace(/\b(const|let|var)\s+tfOk\s*=/, '$1 tfOk0 =') + METAL_JS;
-  else log('runner page changed: spot gold and silver stay on days (its timeframe check was not found)');
+  else log('runner page changed: forex, gold and silver stay on days (its timeframe check was not found)');
   return js + WANT_JS + DIAG_JS;
 }
 const METAL_JS = `
