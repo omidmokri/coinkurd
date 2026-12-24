@@ -18,7 +18,10 @@ Nothing is kept that fails its check:
   articles  the same number of strings back; every number of a Persian string (Persian digits read as Western)
             still in its translation; Omid's quotes inside an article are not retranslated: they are held out of the
             request and put back in his own approved wording of that language (data/quotes/<lg>.json, by number);
-            his name as he writes it in that language; English with no Arabic letters, Sorani in its own alphabet.
+            his name as he writes it in that language; English with no Arabic letters, Sorani in its own alphabet;
+            Persian or Arabic words left in the Sorani (scripts/ckb_words.py) are put right, and a sentence that still
+            has one is written again by Gemini beside its Persian source, now and in every later run until it is clean
+            (four rounds at most).
   quotes    pro_l10n.check(): the language's own alphabet, no stray Arabic/Persian letters, not the English handed
             back; every number of the English still there; the numbering untouched.
 
@@ -40,6 +43,7 @@ from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ai  # noqa: E402
+import ckb_words  # noqa: E402
 import owner_name  # noqa: E402
 import pro_l10n  # noqa: E402
 import pro_langs  # noqa: E402
@@ -51,7 +55,7 @@ FAKE = os.environ.get("FAKE", "") == "1"
 AUTHOR = {"fa": "امید دباغچی مکری", "ckb": "ئومێد دەباغچی مکری", "en": "Omid Dabbaghchi Mokri"}
 ART_EXTRA = {"en": "", "ckb": """
 - Write standard Unicode Sorani as published in Iraqi Kurdistan today: the letters ە ێ ۆ ڵ ڕ ڤ ی ک, never ه followed
-  by a zero-width non-joiner for ە, never Arabic ي or ك. Use Sorani words and grammar, not Persian ones."""}
+  by a zero-width non-joiner for ە, never Arabic ي or ك. Use Sorani words and grammar, not Persian ones.""" + ckb_words.GUIDE}
 ART_LANGS = {"en": "English", "ckb": "Central Kurdish (Sorani), in the Arabic-based Sorani alphabet as written in Iraqi Kurdistan"}
 QBATCH = 50
 _lock = threading.Lock()
@@ -299,6 +303,89 @@ def check_article(src, tr, lg):
     return None
 
 
+MEND_PROMPT = """You are a Sorani Kurdish editor of a financial-markets publication. Each item below holds "ckb", a sentence
+in Central Kurdish (Sorani), "fa", the Persian it was translated from, and "bad", the words in "ckb" that are Persian or
+Arabic and not Sorani. Rewrite each "ckb" so that every bad word becomes the right Sorani word for that sentence, and
+its grammar fits around the new word. Change nothing else: the same meaning, the same order, every number, sign,
+ticker, Latin word and {{Q12}}-style marker exactly as it is.{extra}
+Return ONLY a JSON object with exactly the same {n} keys, each holding the corrected Sorani sentence as a string.
+
+Items:
+{data}"""
+MEND_BATCH = 25
+MEND_ROUNDS = 4
+
+
+def mend_ok(old, new):
+    """a corrected sentence may stand in for the old one: clean, and the same numbers, markers, Latin words and size"""
+    return (isinstance(new, str) and new.strip() and not ckb_words.foreign(new)
+            and sorted(NUM.findall(west(old))) == sorted(NUM.findall(west(new)))
+            and sorted(re.findall(r"\{Q\d+\}|[A-Za-z][A-Za-z&.-]*", old)) == sorted(re.findall(r"\{Q\d+\}|[A-Za-z][A-Za-z&.-]*", new))
+            and not any(c not in old for c in STRAY.findall(new)) and "\n" not in new.strip()
+            and 0.7 * len(old) - 5 <= len(new) <= 1.5 * len(old) + 20)
+
+
+def mend(pool, key, fa, ckb):
+    """Sorani strings beside their Persian → (the strings with the foreign words replaced, how many still have one,
+    whether Gemini answered at all: a day without quota is not a failed round)"""
+    out = list(ckb)
+    todo = [i for i, x in enumerate(out) if ckb_words.foreign(x)]
+    if FAKE or not todo:
+        return out, len(todo), False
+    heard = False
+    for k in range(0, len(todo), MEND_BATCH):
+        part = todo[k:k + MEND_BATCH]
+        for _ in range(2):
+            part = [i for i in part if ckb_words.foreign(out[i])]
+            if not part:
+                break
+            items = {str(i + 1): {"fa": fa[i], "ckb": out[i], "bad": ckb_words.foreign(out[i])} for i in part}
+            r = unwrap(pool.ask(key, MEND_PROMPT.format(n=len(items), extra=ckb_words.GUIDE,
+                                                        data=json.dumps(items, ensure_ascii=False)), 16384)) or {}
+            heard = heard or bool(r)
+            for i in part:
+                v = r.get(str(i + 1))
+                v = v.get("ckb") if isinstance(v, dict) else v
+                v = ckb_words.fix(sorani(v)).strip() if isinstance(v, str) else None
+                if v and mend_ok(out[i], v):
+                    out[i] = v
+    return out, sum(1 for x in out if ckb_words.foreign(x)), heard
+
+
+def held_strings(text, quotes):
+    """an article's strings with Omid's own quotes held as {Qn}, and the function that rebuilds the text"""
+    src, rebuild = strings_of(text)
+    return hold_quotes(src, quotes)[0], rebuild
+
+
+def needs_mend(a, qfiles):
+    t = (a.get("text") or {}).get("ckb")
+    if not t or ((a.get("l10n") or {}).get("ckb") or {}).get("mend", 0) >= MEND_ROUNDS:
+        return False
+    return any(ckb_words.fix(x) != x or ckb_words.foreign(x) for x in held_strings(t, qfiles.get("ckb") or {})[0])
+
+
+def mend_article(pool, key, path, qfiles):
+    """the Persian and Arabic words left in an article's Sorani, put right in place"""
+    a = load(path, {})
+    q = qfiles.get("ckb") or {}
+    old, rebuild = held_strings(a["text"]["ckb"], q)
+    fa = hold_quotes(strings_of(a["text"]["fa"])[0], qfiles.get("fa") or {})[0]
+    if len(fa) != len(old):
+        return "the Sorani and the Persian differ in shape"
+    new, left, heard = mend(pool, key, fa, [ckb_words.fix(x) for x in old])
+    with _lock:
+        a = load(path, {})
+        a["text"]["ckb"] = rebuild(put_quotes(new, "ckb", q))
+        rec = a.setdefault("l10n", {}).setdefault("ckb", {})
+        if left and heard:
+            rec["mend"] = rec.get("mend", 0) + 1
+        elif not left:
+            rec.pop("mend", None)
+        dump(path, a)
+    return f"{left} sentences still have a foreign word" if left else None
+
+
 def owner_articles():
     """(publish time, path, article) of the owner's queue articles, soonest first"""
     out = []
@@ -328,7 +415,8 @@ def translate_article(pool, key, path, lg, qfiles):
         got = ask_map(pool, key, mk, items, 32768)
         tr = [str(got[str(i + 1)]).strip() if isinstance(got[str(i + 1)], str) else "" for i in range(len(held_src))] if got else None
         if tr and lg == "ckb":
-            tr = [sorani(x) for x in tr]
+            tr = [ckb_words.fix(sorani(x)) for x in tr]
+            tr = mend(pool, key, held_src, tr)[0]
     why = check_article(held_src, tr, lg) if not FAKE else None
     if why:
         return why
@@ -445,6 +533,7 @@ def main(argv=None):
             if not (a.get("text") or {}).get(lg):
                 jobs.append(("a", p, lg))
     jobs = jobs[:o.articles]
+    mends = [("m", p) for _, p, a in owner_articles() if needs_mend(a, qfiles)][:o.articles]
     enq, qtodo = quote_todo()
     qtodo = qtodo[:o.quote_batches]
     mixed, ai_, qi = [], 0, 0                               # two article jobs, then one quote batch, and so on
@@ -454,7 +543,8 @@ def main(argv=None):
                 mixed.append(jobs[ai_]); ai_ += 1
         if qi < len(qtodo):
             mixed.append(("q",) + qtodo[qi]); qi += 1
-    print(f"{len(jobs)} article translations and {len(qtodo)} quote batches waiting; {len(pool.keys) or 1} workers")
+    mixed = mends + mixed                                  # first the Sorani that is there already, soonest to publish first
+    print(f"{len(mends)} Sorani texts to put right; {len(jobs)} article translations and {len(qtodo)} quote batches waiting; {len(pool.keys) or 1} workers")
     stop = time.time() + o.seconds
     it = iter(mixed)
     stats = {"ok": 0, "fail": 0}
@@ -468,6 +558,9 @@ def main(argv=None):
             if job[0] == "a":
                 why = translate_article(pool, key, job[1], job[2], qfiles)
                 label = f"{os.path.basename(job[1])[:5]} {job[2]}"
+            elif job[0] == "m":
+                why = mend_article(pool, key, job[1], qfiles)
+                label = f"{os.path.basename(job[1])[:5]} ckb words"
             else:
                 why = translate_quotes(pool, key, job[1], job[2], enq)
                 label = f"quotes {job[1]} {job[2][0]}-{job[2][-1]}"
@@ -480,6 +573,7 @@ def main(argv=None):
 
     with ThreadPoolExecutor(max_workers=max(1, len(pool.keys))) as ex:
         list(ex.map(worker, pool.keys or [""]))
+    print(f"Sorani texts with a foreign word left: {sum(1 for _, _, a in owner_articles() if needs_mend(a, qfiles))}")
     print(f"done: {stats['ok']} ok, {stats['fail']} not kept, {pool.calls} Gemini calls")
     status()
     # GitHub starts a schedule late or not at all; while work waits and a key still has quota today, the workflow

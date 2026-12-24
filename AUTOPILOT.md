@@ -1840,3 +1840,10 @@ is untouched.
   on an emulator (`android-signin-test.yml`, before and after).
 - **Open:** if Android closed the app while the browser was in front, `MainActivity.onCreate` prefers the saved state and
   drops the link; that and passkeys in the app need a new app build. The bot has no sign-in.
+
+## Persian and Arabic words in the Sorani (2026-12-24)
+- `scripts/ckb_words.py`: `fix()` puts right the words with one Sorani form (درصد → %, شاخص → پێوەر, هر → هەر, old ه‌/ك letters);
+  `foreign()` lists what is still Persian or Arabic. A word whose Sorani depends on the sentence goes on the PERSIAN list, never in `fix()`.
+- `scripts/owner_l10n.py` runs both on every new translation and has Gemini rewrite, beside the Persian source, only the
+  sentences that still have such a word (numbers, tickers, quotes checked; four rounds at most). Omid's own quotes are never touched.
+- The Sorani of every article published by Dec 24 was put right by hand and rule; test: `tests/test_ckb_words.py`.

@@ -51,6 +51,7 @@ import requests
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ai  # noqa: E402
+import ckb_words  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
@@ -1054,9 +1055,17 @@ def translate(a, lang):
 - Do not add or remove anything.
 
 {json.dumps(src, ensure_ascii=False)}"""
-    for _ in range(2):
+    if lang == "ckb":
+        prompt = prompt.replace("- Do not add or remove anything.", "- Do not add or remove anything." + ckb_words.GUIDE)
+    for last in (False, True):
         t, _ = gem(prompt, think="low", temperature=0.2, max_tokens=32000)
         if same_shape(src, t):
+            if lang == "ckb":                    # Persian and Arabic words the model copied over
+                t = ckb_words.walk(t, ckb_words.fix)
+                bad = ckb_words.foreign(json.dumps(t, ensure_ascii=False))
+                if bad and not last:
+                    prompt += "\n\nYour last answer used these words, which are not Sorani; use the Sorani word for each: " + "، ".join(bad[:60])
+                    continue
             for k in ("title", "dek"):
                 if not re.search(r"[؀-ۿ]", t[k]):
                     break
