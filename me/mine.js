@@ -294,7 +294,7 @@
     var to = ['/journal/', '/journal/#plan', '/journal/#book', '/notes/', '/floor/', '/strategy-lab/', '/market/', '/calendar/'], ic = ['📓', '🎯', '📘', '📝', '👥', '🧪', '📈', '📅'], nm = myName();
     var h = '<div class="mn-h"><h3>🗂 ' + e(T3.dkT) + '</h3></div><p class="lead mn-sub">' + e(T3.dkL) + '</p>' +
       '<form class="mn-nm" id="mnNf" autocomplete="off"><label for="mnNi"><b>' + e(T3.dkN) + '</b><small>' + e(T3.dkNs) + '</small></label><input id="mnNi" name="n" maxlength="24" dir="auto" spellcheck="false" value="' + e(nm) + '"><button class="btn' + (nm ? '' : ' p') + '" type="submit">' + e(T3.jSave) + '</button><p class="mn-nmm" role="status">' + e(nMsg) + '</p></form>' +
-      '<div class="mn-dk">' + to.map(function (u, i) { return '<a class="hb-row" href="' + u + '"><span class="hb-ic" aria-hidden="true">' + ic[i] + '</span><span><b>' + e(T3.rows[i]) + '</b><small>' + (n[i] ? hN(n[i]) + ' ' + e(T3.u[i]) : e(T3.subs[i])) + '</small></span></a>'; }).join('') + '</div>';
+      '<div class="mn-dk">' + to.map(function (u, i) { return '<a class="hb-row" href="' + u + '"><span class="hb-ic" aria-hidden="true">' + ic[i] + '</span><span><b>' + e(T3.rows[i]) + '</b><small>' + (n[i] ? hN(n[i]) + ' ' + e(n[i] === 1 && L3() === 'en' ? T3.u[i].replace(/s( |$)/, '$1') : T3.u[i]) : e(T3.subs[i])) + '</small></span></a>'; }).join('') + '</div>';
     box.innerHTML = h;
     $('#mnNf').onsubmit = function (ev) {
       ev.preventDefault(); var v = cl($('#mnNi').value).replace(/\s+/g, ' ').trim().replace(/^[@#\s]+/, ''), num = v.replace(/[۰-۹٠-٩\s+()-]/g, '1');

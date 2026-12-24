@@ -16,6 +16,7 @@
   var W = {
     t_pb: ['پلی‌بوک‌ها', 'پلەیبووکەکان', 'Playbooks'], t_feed: ['پلن‌ها', 'پلانەکان', 'Plans'], t_live: ['اتاق زنده', 'ژووری زیندوو', 'Live rooms'], t_desk: ['میز کاغذی', 'مێزی کاغەزی', 'Paper desk'], t_lib: ['کتابخانه', 'کتێبخانە', 'Library'], t_me: ['من', 'من', 'Me'],
     rec: ['نوشتهٔ یک عضو دربارهٔ خودش است؛ کسی تأییدش نکرده و سیگنال نیست.', 'تۆماری ئەندامێکە لەسەر خۆی؛ کەس پشتڕاستی نەکردووەتەوە و سیگناڵ نییە.', 'One member’s record, self-reported, not a signal.'],
+    wait_l: ['در حال وصل شدن…', 'خەریکی پەیوەستبوونە…', 'Connecting…'],
     closed_h: ['هنوز باز نشده', 'هێشتا نەکراوەتەوە', 'Not open yet'], closed: ['این بخش به هیچ شبکه‌ای وصل نیست. هر چه اینجا منتشر کنی فقط در همین مرورگر می‌ماند و کس دیگری آن را نمی‌بیند.', 'ئەم بەشە بە هیچ تۆڕێکەوە نەبەستراوە. هەرچی لێرە بڵاوی بکەیتەوە تەنها لەم وێبگەڕەدا دەمێنێتەوە و کەسی تر نایبینێت.', 'This part is not connected to any network. Whatever you publish here stays in this browser and nobody else sees it.'],
     net: ['{1} از {2} رله وصل است', '{1} لە {2} ڕیلە پەیوەستە', '{1} of {2} relays connected'], nolib: ['این مرورگر چیزهایی را که این صفحه لازم دارد ندارد. نسخهٔ تازه‌تری را امتحان کن.', 'ئەم وێبگەڕە ئەو شتانەی نییە کە ئەم پەڕەیە پێویستییەتی. وەشانێکی نوێتر تاقی بکەرەوە.', 'This browser lacks what this page needs. Please try a newer one.'],
     smp: ['دیدن نمونه', 'بینینی نموونە', 'See a sample'], smp_h: ['نمونه', 'نموونە', 'Sample'], smp_p: ['آدم‌ها، عددها و قیمت‌های این صفحه ساختگی‌اند و فقط نشان می‌دهند هر بخش چه کار می‌کند.', 'کەسەکان، ژمارەکان و نرخەکانی ئەم پەڕەیە دروستکراون و تەنها پیشانی دەدەن هەر بەشێک چی دەکات.', 'The people, figures and prices here are made up. They only show what each part does.'], smp_x: ['بستن نمونه', 'داخستنی نموونە', 'Close the sample'], smp_no: ['در نمونه نمی‌شود چیزی منتشر کرد.', 'لە نموونەدا ناتوانرێت هیچ بڵاو بکرێتەوە.', 'Nothing can be published from the sample.'],
@@ -194,7 +195,8 @@
   function unq(id) { var n = OUT.length; OUT = OUT.filter(function (x) { return x.id !== id; }); if (OUT.length !== n) put('out', OUT); }
 
   /* ================================================================ coming in */
-  var SITE = { mods: [], p: [], h: [], w: [] }, URLS = [], POOL = null, EOSE = {}, ASK = '', askT = 0, DM = {}, DMX = 0, NET = '';
+  /* ASKING: the owner's switch has not been read yet, so nothing is said about open or closed */
+  var ASKING = (root.getAttribute('data-relays') || '').trim() === 'site', SITE = { mods: [], p: [], h: [], w: [] }, URLS = [], POOL = null, EOSE = {}, ASK = '', askT = 0, DM = {}, DMX = 0, NET = '';
   function live(sub, u) { return EOSE[sub + u] ? now() : 0; }
   function sub(id, filters, fn) { if (!POOL || !filters.length) return; Object.keys(EOSE).forEach(function (k) { if (k.indexOf(id) === 0) delete EOSE[k]; }); POOL.sub(id, URLS, filters.slice(0, 8), fn || function (ev, u) { if (S.add(ev, live(id, u), now())) { later(); more(); } }, function (u) { EOSE[id + u] = 1; }); }
   function chunk(a, n) { var o = []; for (var i = 0; i < a.length; i += n) o.push(a.slice(i, i + n)); return o; }
@@ -273,7 +275,7 @@
     var fb = !foc && a && root.contains(a) && a.getAttribute('data-a') ? ['a', 'v', 'g'].map(function (k) { return a.dataset[k] == null ? '' : '[data-' + k + '="' + a.dataset[k].replace(/["\\]/g, '') + '"]'; }).join('') : '', roll = {}, wl = (root.querySelector('.fl-wall') || {}).scrollLeft; Array.prototype.forEach.call(root.querySelectorAll('.fl-tl.live,.fl-dm'), function (x) { roll[x.id] = x.scrollTop; });
     var s = st(), nb = s.news(ME.pub, FOL, SET.news, hidP).filter(function (x) { return x.r.at > SET.seen; }).length, dn = Object.keys(DM).filter(function (p) { return DM[p].new && dmOk(p); }).length, on = { who: 'pb', plan: 'feed', les: 'lib', dm: 'me', bell: '' }[V.tab]; if (on == null) on = V.tab;
     root.lang = lang(); root.innerHTML = '<div class="jx-top"><div class="fl-id">' + (ME.sk ? who(ME.pub, ME.n) : btn('name', site() || t('id_b'), 's')) + (URLS.length ? '<small id="fl-net" class="mut" role="status">' + e(NET) + '</small>' : '') + '</div><div class="jx-act">' + (DEMO ? '' : btn('smp', t('smp'), 's g')) + '<button type="button" class="jx-b s" data-a="go" data-v="bell">🔔 ' + e(t('i_bell')) + (nb ? ' <b class="fl-n">' + nf(nb, 0) + '</b>' : '') + '</button></div></div>' +
-      (DEMO ? '<div class="fl-smp" role="note"><b>' + e(t('smp_h')) + '</b><span>' + e(t('smp_p')) + '</span>' + btn('smpx', t('smp_x'), 's') + '</div>' : !URLS.length ? '<div class="fl-smp" role="note"><b>' + e(t('closed_h')) + '</b><span>' + e(t('closed')) + '</span></div>' : '') +
+      (DEMO ? '<div class="fl-smp" role="note"><b>' + e(t('smp_h')) + '</b><span>' + e(t('smp_p')) + '</span>' + btn('smpx', t('smp_x'), 's') + '</div>' : ASKING ? '<p class="jx-p mut" role="status">' + e(t('wait_l')) + '</p>' : !URLS.length ? '<div class="fl-smp" role="note"><b>' + e(t('closed_h')) + '</b><span>' + e(t('closed')) + '</span></div>' : '') +
       '<nav class="jx-tabs">' + TABS.map(function (k) { return '<button type="button" data-a="go" data-v="' + k + '" class="' + (on === k ? 'on' : '') + '"' + (on === k ? ' aria-current="page"' : '') + '>' + e(t('t_' + k)) + (k === 'me' && dn ? ' <b class="fl-n">' + nf(dn, 0) + '</b>' : '') + '</button>'; }).join('') + '</nav><div class="fl-v v-' + V.tab + '">' + (VIEW[V.tab] || VIEW.pb)() + '</div>' + dock() + '<p class="jx-ft">' + e(t('rec')) + '</p>';
     Array.prototype.forEach.call(root.querySelectorAll('[data-k]'), function (x) { var k = x.getAttribute('data-k'), v = keep[k]; if (v == null || x.type === 'range') return; if (x.type === 'checkbox') x.checked = v; else if (v !== '' || !x.value) x.value = v; if (k === foc) { x.focus({ preventScroll: true }); try { x.setSelectionRange(sel, sel); } catch (z) { /* a number box has no caret to set */ } } });
     if (fb) try { var q = root.querySelector(fb); if (q) q.focus({ preventScroll: true }); } catch (z) { /* the button is gone with its view */ } if (V.tab === 'live') wallPaint(); Object.keys(roll).forEach(function (k) { var x = document.getElementById(k); if (x) x.scrollTop = roll[k]; }); if (wl && root.querySelector('.fl-wall')) root.querySelector('.fl-wall').scrollLeft = wl;
@@ -589,13 +591,13 @@
   /* data/floor/site.json is the owner's switch: {"on": 1, "mods": [keys], "p": [keys], "h": [posts], "w": [words]}. Without it, or with on: 0, nothing
      is connected and the page says that it is closed. A page left open asks again every ten minutes */
   (function () {
-    var w = (root.getAttribute('data-relays') || '').trim(); if (!w) return; var on = function (L) { URLS = L.map(C.relayUrl).filter(Boolean).slice(0, 8); if (URLS.length) { start(); draw(); } }, get1 = function (u) { return fetch(u, { credentials: 'omit', cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }); };
-    function off() { URLS = []; if (POOL) { POOL.close(); POOL = null; } draw(1); } if (w !== 'site') return on(w.split(/\s+/));
+    var w = (root.getAttribute('data-relays') || '').trim(); if (!w) return; var on = function (L) { ASKING = false; URLS = L.map(C.relayUrl).filter(Boolean).slice(0, 8); if (URLS.length) start(); draw(); }, get1 = function (u) { return fetch(u, { credentials: 'omit', cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }); };
+    function off() { ASKING = false; URLS = []; if (POOL) { POOL.close(); POOL = null; } draw(1); } if (w !== 'site') return on(w.split(/\s+/));
     function look() {
       return get1('/data/floor/site.json').then(function (j) {
         if (!j && URLS.length) return; if (!j || j.on !== 1) return off(); var n = JSON.stringify(j); if (n !== SITE.raw) { SITE = { raw: n, mods: Array.isArray(j.mods) ? j.mods : [], p: j.p, h: j.h, w: Array.isArray(j.w) ? j.w : [] }; S.setSite(SITE); draw(); }
         if (!URLS.length) return get1('/data/chat/relays.json').then(function (k) { on(k && Array.isArray(k.dm) ? k.dm : []); });
-      }).catch(function () { /* no answer: what is closed stays closed, what is open stays as it was */ });
+      }).catch(function () { if (ASKING) off(); /* no answer: what is closed stays closed, what is open stays as it was */ });
     } look(); setInterval(function () { if (!document.hidden) look(); }, 6e5);
   })();
 })();

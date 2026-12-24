@@ -186,7 +186,7 @@
     for (var i = 0; i < L.length; i++) if (spanSec / IV[L[i]] <= (MOBILE ? 9000 : 16000)) return L[i];
     return '1d';
   }
-  /* how many of the chart's candles the view spans (Myrisklab's default is about ten days of hours) */
+  /* how many of the chart's candles the view spans (the usual default is about ten days of hours) */
   function spanBars(sec) { return sec <= 60 ? 360 : sec <= 300 ? 288 : sec <= 900 ? 288 : sec <= 3600 ? 264 : sec <= 14400 ? 240 : sec <= 86400 ? 240 : 156; }
 
   /* ---------------------------------------------------------------- live: trades, liquidations, the book */
