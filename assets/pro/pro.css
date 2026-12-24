@@ -1714,3 +1714,11 @@ html[dir=rtl] #pro .pm-tfh.fold .pm-tfch,#pro [dir=rtl] .pm-tfh.fold .pm-tfch{tr
 #pro .pm-tyi .pm-ic{width:20px;height:20px;flex:0 0 auto}
 #pro .pm-tyi.on .pm-ic{color:var(--acc)}
 @media (hover:none){#pro .pm-tfi .pm-fav{opacity:.45;padding:6px 8px;font-size:15px}#pro .pm-tfi .pm-fav.on{opacity:1}}
+
+/* «تار و پود» (Warp and Weft): the legend's line and the guide. Omid Dabbaghchi Mokri, 2026-12-24 */
+.pm-wv{color:var(--mute);font-family:Vazirmatn,"Space Grotesk",sans-serif}
+.pm-wvk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin:14px 0}
+.pm-wvr{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center}
+.pm-wvr canvas{width:120px;height:92px;border-radius:10px;background:var(--pm-bg,#0b0b0c)}
+.pm-wvr b{display:block;font-size:14.5px}.pm-wvr span{font-size:13px;line-height:1.75;color:var(--mute)}
+@media(max-width:700px){.pm-wvk{grid-template-columns:minmax(0,1fr)}.pm-wvr{grid-template-columns:96px minmax(0,1fr)}.pm-wvr canvas{width:96px;height:74px}}

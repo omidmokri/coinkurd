@@ -188,13 +188,15 @@
   /* ---------------------------------------------------------------- state (saved automatically) */
   var ROT = ['BTC', 'ETH', 'SOL', 'BNB', 'XRP', 'DOGE', 'XAUT', 'ADA', 'LINK', 'AVAX', 'TRX', 'LTC', 'DOT', 'NEAR', 'SUI', 'UNI'];
   var LAYOUTS = { '1': 1, '2v': 2, '2h': 2, '3': 3, '3v': 3, '4': 4, '6': 6, '8': 8, '9': 9, '12': 12, '16': 16 };
-  var TYPES = ['candle', 'hollow', 'volcandle', 'heikin', 'bars', 'highlow', 'line', 'linemk', 'step', 'area', 'hlcarea', 'baseline', 'columns', 'renko', 'lbreak', 'kagi', 'pnf', 'range'];
+  var TYPES = ['candle', 'hollow', 'volcandle', 'weave', 'heikin', 'bars', 'highlow', 'line', 'linemk', 'step', 'area', 'hlcarea', 'baseline', 'columns', 'renko', 'lbreak', 'kagi', 'pnf', 'range'];
   /* owner 2026-12-21 (Omid Dabbaghchi Mokri): each chart type has its own icon, shown in the type list and on the
      toolbar buttons of the starred types, as TradingView shows them */
   var TYIC = {
     candle: IC.candle,
     hollow: '<path d="M7 3v4M7 16v5M17 3v3M17 13v8"/><rect x="4.5" y="7" width="5" height="9" rx="1"/><rect x="14.5" y="6" width="5" height="7" rx="1" fill="currentColor" fill-opacity=".85"/>',
     volcandle: '<path d="M6 4v16M17 3v18"/><rect x="4.5" y="8" width="3" height="8" rx=".8"/><rect x="13" y="6" width="8" height="9" rx="1"/>',
+    /* «تار و پود» (tarpod.js, weave.js): the thread over the woven rows (Omid Dabbaghchi Mokri, 2026-12-24) */
+    weave: '<path d="M10 8h4M8 11h8M6.5 14h11M9 17h6" stroke-opacity=".55"/><path d="m2.5 15 4-9 5 13 5-12 5 5"/>',
     heikin: '<path d="M7 4v16M17 3v16"/><rect x="4.5" y="9" width="5" height="8" rx="1"/><rect x="14.5" y="5" width="5" height="9" rx="1"/><path d="M9.5 9 14.5 5" stroke-dasharray="1.5 2"/>',
     bars: '<path d="M8 3v18M5 7h3M8 16h3M16 5v14M13 9h3M16 13h3"/>',
     highlow: '<rect x="4.5" y="5" width="5" height="12" rx="1"/><rect x="14.5" y="8" width="5" height="11" rx="1"/>',
@@ -931,19 +933,20 @@
   Cell.prototype.fmt = function (p) { return P.fmt(p, this.prec()); };
   /* a series that carries only closing prices (the rebuilt dominance history, an index kept as daily closes) has no
      body and no wick to draw: it is shown as a line whatever candle type is chosen, and the choice itself is kept */
-  var SOLID = { candle: 1, bars: 1, heikin: 1, volcandle: 1, highlow: 1, renko: 1, kagi: 1, pnf: 1, lbreak: 1, hlcarea: 1, range: 1 };
+  var SOLID = { candle: 1, bars: 1, heikin: 1, volcandle: 1, weave: 1, highlow: 1, renko: 1, kagi: 1, pnf: 1, lbreak: 1, hlcarea: 1, range: 1 };
   Cell.prototype.closeOnly = function () {
     var b = this.bars, n = b.length; if (n < 6) return false;
     for (var i = Math.max(0, n - 60); i < n; i++) { var x = b[i]; if (x.o !== x.c || x.h !== x.c || x.l !== x.c) return false; }
     return true;
   };
   /* the type the chart actually draws: the chosen one, or a line where the data carries closing prices alone */
-  Cell.prototype.dType = function () { return this._flat && SOLID[this.cfg.type] ? 'line' : this.cfg.type; };
+  Cell.prototype.dType = function () { return this._flat && SOLID[this.cfg.type] ? 'line' : this.cfg.type === 'weave' && !P.WeaveView ? 'candle' : this.cfg.type; };
   Cell.prototype.makeMain = function () {
     var c = this.cfg, ch = this.chart, t = c.type, L = st.look, UP = L.up, DN = L.dn, BU = L.bcol || UP, BD = L.bcol || DN, WU = L.wcol || UP, WD = L.wcol || DN, s;
     if (this.drawer) { this.drawer.destroy(); this.drawer = null; }
     if (this.mk) { try { this.mk.detach(); } catch (e) { } this.mk = null; }
     if (this.main) { try { ch.removeSeries(this.main); } catch (e) { } }
+    if (this._wv) { this._wv.off(); this._wv = null; }
     this._flat = this.closeOnly(); t = this.dType();
     if (t === 'bars') s = ch.addSeries(LW.BarSeries, { upColor: UP, downColor: DN, thinBars: false });
     else if (t === 'line' || t === 'linemk' || t === 'step') s = ch.addSeries(LW.LineSeries, { color: L.line, lineWidth: L.lw, pointMarkersVisible: t === 'linemk', pointMarkersRadius: 2.5, lineType: t === 'step' ? 1 : 0 });
@@ -951,6 +954,7 @@
     else if (t === 'baseline') s = ch.addSeries(LW.BaselineSeries, { topLineColor: UP, topFillColor1: rgba(UP, .28), topFillColor2: rgba(UP, .04), bottomLineColor: DN, bottomFillColor1: rgba(DN, .04), bottomFillColor2: rgba(DN, .28), lineWidth: 2 });
     else if (t === 'columns') s = ch.addSeries(LW.HistogramSeries, { color: UP });
     else if (t === 'volcandle' || t === 'hlcarea' || t === 'kagi' || t === 'pnf') s = ch.addCustomSeries(new ProView(t), {});
+    else if (t === 'weave') s = ch.addCustomSeries(this._wv = new P.WeaveView(this), {});
     else if (t === 'highlow') s = ch.addSeries(LW.CandlestickSeries, { upColor: 'rgba(91,141,239,.75)', downColor: 'rgba(91,141,239,.75)', borderVisible: false, wickVisible: false });
     else if (t === 'renko' || t === 'lbreak') s = ch.addSeries(LW.CandlestickSeries, { upColor: UP, downColor: DN, borderUpColor: BU, borderDownColor: BD, wickVisible: false });
     else s = ch.addSeries(LW.CandlestickSeries, { upColor: L.body ? UP : 'rgba(0,0,0,0)', downColor: L.body ? DN : 'rgba(0,0,0,0)', borderVisible: !!L.border, borderUpColor: BU, borderDownColor: BD, wickVisible: !!L.wick, wickUpColor: WU, wickDownColor: WD });
@@ -1155,6 +1159,7 @@
     if (t === 'highlow') return { time: b.t, open: b.h, high: b.h, low: b.l, close: b.l };
     var p = { time: b.t, open: b.o, high: b.h, low: b.l, close: b.c };
     if (t === 'volcandle' || t === 'hlcarea') p.v = b.v || 0;
+    if (t === 'weave') { if (kc) p.kc = kc; return p; }
     if (t === 'kagi') { p.y0 = b.y0; p.y1 = b.y1; p.sw = b.sw; }
     if (t === 'pnf') { p.x = b.x; p.bs = b.bs; }
     if (t === 'hollow') {                    /* TradingView's hollow candles: hollow when close > open, colour from the previous close */
@@ -1679,6 +1684,8 @@
     if (LS.sChg) out += '<span class="' + (ch >= 0 ? 'up' : 'dn') + '">' + (dc >= 0 ? '+' : '−') + f(Math.abs(dc)) + ' (' + (ch >= 0 ? '+' : '') + ch.toFixed(2) + '%)</span>';
     if (LS.sVol && b.v) out += '<span>V <b>' + P.fmtV(b.v) + '</b></span>';
     if (tk && tk.chg != null && !this.blind) out += '<span class="pm-lday ' + (tk.chg >= 0 ? 'up' : 'dn') + '" title="' + esc(T('sDayH')) + '">' + esc(T('sDayL')) + ' ' + (tk.chg >= 0 ? '+' : '') + tk.chg.toFixed(2) + '%</span>';
+    var wv = this._wv && !this.blind ? this._wv.facts(b) : null;
+    if (wv) out += '<span class="pm-wv" dir="' + (RTL() ? 'rtl' : 'ltr') + '">' + wv.map(esc).join(' · ') + '</span>';
     leg.innerHTML = out;
   };
   var PENDK = { err: 'oursFail', none: 'oursNoScene', calc: 'oursCalc', own: 'oursOwn' };   /* «our» indicator without a picture yet: what the legend says */
@@ -1948,7 +1955,7 @@
     this.chart.timeScale().setVisibleRange({ from: Math.max(D[0].t, from), to: to });
   };
   Cell.prototype.destroy = function () {
-    if (this.sub) this.sub.off(); if (this.replay && P.replayStop) P.replayStop(this, true);
+    if (this.sub) this.sub.off(); if (this._wv) { this._wv.off(); this._wv = null; } if (this.replay && P.replayStop) P.replayStop(this, true);
     if (this.ro) this.ro.disconnect(); if (this.drawer) this.drawer.destroy(); try { this.chart.remove(); } catch (e) { } this.el.remove();
   };
   Cell.prototype.setSym = function (sym) { if (P.redir) sym = P.redir(sym); if (!SYM_RE.test(sym) || !hasLogo(sym) || sym === this.cfg.sym) return; this.cfg.sym = sym; if (this.replay && P.replayStop) P.replayStop(this, true); this.load(); this.drawer.select(null); try { this.scw(); } catch (e) { } save(); emit('sym', this); };
@@ -2588,6 +2595,7 @@
       b.onclick = function () { closeMenu(); applyType(t); };
       items.push({ html: b });
     });
+    if (a.cfg.type === 'weave' && P.weaveGuide) items.push({ sep: 1 }, { label: T('wv_guide'), icon: 'ty_weave', act: function () { P.weaveGuide(); } });
     if (a.xform()) items.push({ sep: 1 }, { label: a.cfg.type === 'range' ? T('tp_range') + '…' : T('tyOpts'), icon: 'gear', act: function () { typeSettings(a); } });
     var m = menu(anchor, items, { cls: 'pm-tvm' }); m.classList.add('pm-tymenu');
     var cur = $('.pm-tyi.on', m); if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: 'nearest' });

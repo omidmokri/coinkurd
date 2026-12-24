@@ -379,6 +379,13 @@ The site's strategy (agreed with the owner, 2026-11-07):
     repository's Branches page. Harmless meanwhile (it points at a commit already on main). Do not retry.
 
 ## Log (newest first)
+### 2026-12-24 · /market/: Warp and Weft («تار و پود»), a price form beside the candles (owner's request in chat, not by the loop)
+- One more entry in the chart types; **candles stay the default** (owner's word: never make it the default). `assets/pro/weave.js` is the chart's view, `assets/pro/tarpod.js` the engine shared with 3D (`m3w.js`).
+- One thread per period: open, first extreme, second extreme, close, at their true times; thickness = volume. Zoomed in: rows of volume at price (sold left, bought right), then the real road through the
+  finer candles. Diamond = much volume, little movement; a frame only = the stronger taker side stood against the direction; dashed = the order is not known. Nothing is guessed: finer candles count only when
+  their open and extremes match the chart's own candle, and the numbers are always the chart's own.
+- Measured on about 880,000 periods (4h, 12h, 1d): it shows more than a candle, and does **not** tell the next direction better. Never sell it as a signal.
+- `tests/weave_e2e.mjs` (PART=main|langs|dead). Finer candles are read only while the form is picked.
 ### 2026-12-24 · Drawing together with students, and boards on every computer of one account (owner's request in chat, not by the loop)
 - A class: the teacher starts it on any board and sends a link or a 12-letter code. Students watch at first; the teacher gives the pen to one or all, locks, closes the
   door, wipes a student's drawings, removes someone, ends it. Strokes are seen while they are drawn, the view follows the teacher, hands go up, everyone's undo is one's own.
