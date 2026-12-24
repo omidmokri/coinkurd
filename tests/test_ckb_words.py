@@ -80,6 +80,12 @@ with tempfile.TemporaryDirectory() as d:
         O.mend_article(Pool(), "", p, q)
     ok("a word that never comes right stops after its rounds", not O.needs_mend(json.load(open(p)), q))
 
+for a, b in [("وڵاتانی خاوەن نرخی دراوی مەلەوکەریش", "وڵاتانی خاوەن نرخی دراوی گۆڕاویش"),
+             ("ڕێژەی دراوی مەلەوانییان هەیە", "ڕێژەی دراوی گۆڕاویان هەیە"), ("لە ڕژێمی مەلەواندا", "لە ڕژێمی نرخی گۆڕاودا"),
+             ("قازانجی مەلەنی پێگەکە", "قازانجی بەدینەهاتووی پێگەکە"), ("قەرزەکان بە نرخی مەلەوان کە", "قەرزەکان بە نرخی گۆڕاو کە"),
+             ("ئەو مەلەوانێکی باشە", "ئەو مەلەوانێکی باشە"), ("چوو بۆ مەلەوانی", "چوو بۆ مەلەوانی"), ("مەلەوانگەی قەرز", "مەلەوانگەی قەرز")]:
+    ok(f"floating: {a}", K.fix(a) == b, K.fix(a))
+
 now = datetime.datetime.now(datetime.timezone.utc).isoformat()
 quotes = O.quote_files().get("ckb") or {}
 left = {}

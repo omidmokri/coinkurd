@@ -116,6 +116,27 @@ def _term(m):
     return new + tail
 
 
+# "Floating", which a translator takes for a swimmer: a floating rate, currency or debt is «گۆڕاو» (Omid, 2026-12-24:
+# «مەلەوان» is wrong), a floating profit or loss is one not realised yet, «بەدینەهاتوو». Only after a word that says
+# which of the two it is, so a real swimmer stays one.
+_SWIM = f"(?:مەلەوان|مەلەوکەر|مەلەکەر|مەلەکردن|مەلەون(?=یش)|مەلەو|مەلەن|مەلە(?=دا{E}))"
+_SWIM_TAIL = f"(ی?یان|یشیان|یشەوە|یش|ی|دا|بوونی?)?{E}"
+_REGIME = re.compile(f"{B}(ڕژێم|سیستەم|سیستم)(ی|ەکانی) {_SWIM}{_SWIM_TAIL}")
+_UNREAL = re.compile(f"{B}(قازانج|زیان)ی {_SWIM}(ی)?{E}")
+_FLOAT = re.compile(f"{B}((?:نرخ|ڕێژە|سوود|دراو|قەرز|ئاڵوگۆڕ)[{L}]*(?: (?!وەک{E}|لە{E}|و{E})[{L}]+){{0,3}}) {_SWIM}{_SWIM_TAIL}")
+_FLOAT_BE = re.compile(f"{B}{_SWIM}(بوونی) (?=نرخ|ڕێژە)")
+
+
+def _floating(text):
+    if "مەلە" not in text:
+        return text
+    tail = lambda t: (t or "").replace("ییان", "یان")
+    text = _REGIME.sub(lambda m: f"{m[1]}{m[2]} نرخی گۆڕاو{tail(m[3])}", text)
+    text = _UNREAL.sub(lambda m: f"{m[1]}ی بەدینەهاتوو{m[2] or ''}", text)
+    text = _FLOAT.sub(lambda m: f"{m[1]} گۆڕاو{tail(m[2])}", text)
+    return _FLOAT_BE.sub(r"گۆڕاو\1 ", text)
+
+
 # the same rules in words, for a translator's prompt
 GUIDE = """
 - Sorani has its own words: never copy a Persian or Arabic word over, and never use the letters ص ض ط ظ ذ ث آ أ ؤ.
@@ -126,7 +147,9 @@ GUIDE = """
   price = نرخ, trade = مامەڵە, order = فەرمان, buy and sell = کڕین و فرۆشتن, inflation = هەڵاوسان, liquidity = نەقدینە,
   average = تێکڕا, estimate = خەمڵاندن, settlement = یەکلاکردنەوە, rebalancing = هاوسەنگکردنەوە, term premium = پریمیۆمی ماوە,
   reward = پاداشت, line = هێڵ, flow = ڕەوت, retail trader = مامەڵەکاری وردە, energy = وزە, net = پوخت, gross = ناپوخت,
-  investor = وەبەرهێنەر, metals = کانزاکان, unstable = ناجێگیر, temporary = کاتی, usually = بەزۆری, such a = لەم جۆرە.
+  investor = وەبەرهێنەر, metals = کانزاکان, unstable = ناجێگیر, temporary = کاتی, usually = بەزۆری, such a = لەم جۆرە,
+  floating or variable rate = نرخی گۆڕاو / ڕێژەی گۆڕاو (never مەلەوان, which is a swimmer), floating profit or loss =
+  قازانجی / زیانی بەدینەهاتوو.
   Months: January = کانوونی دووەم, December = کانوونی یەکەم."""
 
 
@@ -138,7 +161,7 @@ def fix(text):
         text = rx.sub(to, text)
     for rx, to in _PHRASES:
         text = rx.sub(to, text)
-    text = _TERM.sub(_term, text)
+    text = _floating(_TERM.sub(_term, text))
     text = _COMPARE.sub(lambda m: m.group().replace("\u200c", ""), text)
     return text
 
