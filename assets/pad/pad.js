@@ -2,7 +2,7 @@
    first open. ekPad.open() opens it. On /market/ a letter searches a symbol: no handle there, the key is Alt+N. */
 (function () {
   'use strict';
-  var w = window, d = document, de = d.documentElement, V = '1', PATH = location.pathname, at = (w.EKLP && w.EKLP.src) || PATH;
+  var w = window, d = document, de = d.documentElement, V = '2', PATH = location.pathname, at = (w.EKLP && w.EKLP.src) || PATH;
   if (w.ekPad) return;
   try { if (w.top !== w.self) return; } catch (e) { return; }
   if (/^\/(lite|tv|embed)(\/|$)/.test(at) || /[?&]embed=1/.test(location.search)) return;

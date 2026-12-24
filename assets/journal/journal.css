@@ -44,3 +44,5 @@
 @media(max-width:640px){.jx-c{padding:14px 12px;border-radius:16px}.jx-act{width:100%}.jx-act .jx-b{flex:1 1 auto;padding:9px 10px;font-size:.82rem}.jx-ks{grid-template-columns:repeat(2,minmax(0,1fr))}.jx-pb .jx-ks{grid-template-columns:repeat(4,minmax(0,1fr))}.jx-sc{grid-template-columns:1fr}.jx-cal{gap:3px;font-size:.66rem}.jx-cal .d,.jx-cal .w,.jx-cal .o{min-height:42px;border-radius:8px}.jx-cal b{font-size:.62rem}.jx-m{padding:0;place-items:end stretch}.jx-mb,.jx-mb.w{width:100%;max-height:94dvh;border-radius:22px 22px 0 0}.jx-fm{grid-template-columns:1fr 1fr}.jx-tabs{border-radius:18px}}
 @media(prefers-reduced-motion:reduce){.jx-pr i{transition:none}}
 @media(max-width:640px){.jx-sta{grid-template-columns:repeat(5,minmax(104px,1fr));overflow-x:auto;scrollbar-width:none}.jx-fac{grid-template-columns:1fr;gap:2px}.jx-fac>span{padding:0}.jx-g3 .jx-pb{padding:10px 8px}.jx-g3 b{font-size:1.25rem}.jx-seg button,.jx-b.s{min-height:40px}}
+/* an empty box shows its example in the page's own direction */
+[dir=rtl] textarea[dir=auto]:placeholder-shown,[dir=rtl] input[dir=auto]:placeholder-shown{direction:rtl;unicode-bidi:isolate;text-align:right}

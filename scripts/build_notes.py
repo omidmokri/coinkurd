@@ -16,7 +16,7 @@ import build_reality as BR  # noqa: E402
 from reality_common import L  # noqa: E402
 
 e = BP.e
-VER = "1"          # the same number as V in assets/pad/pad.js
+VER = "2"          # the same number as V in assets/pad/pad.js
 T = {
     "title": L("یادداشت‌های من: دفترچه و تختهٔ طراحی", "تێبینییەکانم: دەفتەر و تەختەی وێنەکێشان", "My notes: note pad and whiteboard"),
     "desc": L("دفترچه‌ای که در همهٔ صفحه‌های سایت همراهت است: بنویس، برچسب بزن، روی تخته بکش و بعد همه را اینجا پیدا کن. هر یادداشت می‌داند در کدام صفحه و دربارهٔ کدام ارز یا معامله نوشته شده است.",

@@ -11,7 +11,7 @@ import build_reality as BR  # noqa: E402
 from reality_common import L  # noqa: E402
 
 e = BP.e
-VER = "5"
+VER = "6"
 T = {
     "title": L("آزمایشگاه استراتژی", "تاقیگەی ستراتیژ", "Strategy lab"),
     "desc": L("قانون معاملهٔ خودت را بنویس، پس از کارمزد بک‌تست کن، با آزمون جایگشت ببین لبه واقعی است یا شانس، با واک-فوروارد روی دادهٔ دیده‌نشده بسنج و از امروز روی کاغذ تستش کن. می‌توانی قانون را به زبان ساده بنویسی.",
@@ -49,6 +49,7 @@ METH = L([
     "Only coins listed on Binance today can be tested (survivorship bias), and the past does not guarantee the future. An educational tool, not financial advice."])
 
 CSS = """
+[dir=rtl] textarea[dir=auto]:placeholder-shown{direction:rtl;unicode-bidi:isolate;text-align:right}
 #slab{margin:14px 0}.sl-form h3{margin:16px 0 6px;font-size:.98rem;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .sl-row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin:8px 0}
 .sl-row label{display:flex;flex-direction:column;gap:4px;font-size:.78rem;color:var(--mute)}

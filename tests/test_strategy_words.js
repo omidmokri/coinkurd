@@ -5,6 +5,11 @@ const o = x => x.k === 'num' ? String(x.v) : x.k === 'reg' ? x.v : x.k + (x.p ||
 let n = 0, bad = 0; const eq = (a, b, m) => { n++; if (a !== b) { bad++; console.log('✗', m, '\n   got :', a, '\n   want:', b); } };
 const C = [
   // Persian
+  ['سقف ۲۰ روزه را با حجم ۱٫۵ برابر میانگین شکست، اتریوم بخر. زیر میانگین ۲۰ بفروش. حد ضرر ۸٪', 'close > hh20 & vr20 > 1.5', 'close < sma20', { coin: 'ETH', sl: 8 }],
+  ['وقتی کف ۱۰ روزه رو با حجم بالا بشکنه شورت', 'close < ll10 & vr20 > 1.5', '', { side: 'short' }],
+  ['کاتێک لوتکەی ٢٠ ڕۆژە بە قەبارەی دوو هێندەی ناوەندی بشکێنێت بکڕە', 'close > hh20 & vr20 > 2', ''],
+  ['Buy when RSI is below 30 and price is above the 200-day average, sell when RSI is above 60, stop 8%', 'rsi14 < 30 & close > sma200', 'rsi14 > 60', { sl: 8 }],
+  ['buy when price crosses above the 50 day average, sell when it closes below the 20-day exponential average', 'close xa sma50', 'close < ema20'],
   ['وقتی RSI زیر ۳۰ رفت بخر و وقتی بالای ۶۰ رفت بفروش، حد ضرر ۵ درصد', 'rsi14 < 30', 'rsi14 > 60', { sl: 5, side: 'long' }],
   ['بخر وقتی قیمت بالای میانگین ۲۰۰ روزه است و RSI زیر ۴۰. بفروش وقتی RSI بالای ۶۰', 'close > sma200 & rsi14 < 40', 'rsi14 > 60'],
   ['روی اتریوم ۴ ساعته، اگه میانگین ۵۰ میانگین ۲۰۰ رو از پایین قطع کرد بخر، استاپ ۴٪ تارگت ۲ برابر ریسک', 'sma50 xa sma200', '', { coin: 'ETH', tf: '4h', sl: 4, tp: 8 }],
@@ -81,6 +86,8 @@ eq(has(P('buy when rsi < 30'), 'n_noexit'), true, 'no way out is said'); eq(has(
 eq(P('x'.repeat(9000)).ok, false, 'very long text'); eq(P(null).ok, false, 'null'); for (const j of ['(((', '%%% 5% 5%', 'rsi rsi rsi < < <', '<img src=x onerror=1>', '۹۹۹۹۹۹۹۹۹۹ زیر']) { let ok = true; try { P(j); } catch (e) { ok = false; } eq(ok, true, 'does not break: ' + j); }
 eq(P('buy eth when rsi < 30', { coin: 'SOL', tf: '4h' }).st.tf, '4h', 'what is not said stays as the form had it');
 eq(P('میانگین ۵۰ میانگین ۲۰۰ رو قطع کرد بخر').ok, false, 'a cross without a direction is not guessed'); eq(P('میانگین ۵۰ میانگین ۲۰۰ رو قطع کرد بخر').miss.length, 1, 'and is shown');
+// the page's own example sentences are read whole, in every language
+{ const T = require('fs').readFileSync(require('path').join(__dirname, '../assets/strategy-plus.js'), 'utf8').split('\n').slice(38, 56).join('\n').split(/\n  function /)[0], L = [...T.matchAll(/'([^'\n]{25,})'/g)].map(m => m[1]).filter(t => !/[{}]/.test(t)); eq(L.length, 9, 'nine examples'); L.forEach(t => { const r = P(t); eq(r.ok && !r.left.length && !r.miss.length && r.st.entry.length > 0, true, 'example read whole: ' + t); }); }
 // every number typed in another way
 ['rsi < ۳۰', 'rsi < ٣٠', 'rsi زیر ۳۰'].forEach(t => eq(f(P('buy ' + t).st.entry), 'rsi14 < 30', t));
 console.log(bad ? `${bad} of ${n} failed` : `ok: ${n} checks (${C.length} sentences)`); process.exit(bad ? 1 : 0);

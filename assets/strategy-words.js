@@ -37,7 +37,7 @@
   }
 
   /* ---- the token list: each rule reads one kind of phrase; the first rule that matches at the earliest place wins */
-  var MAK = '(?:میانگین(?: متحرک)?(?: ساده| نمایی)?|مووینگ(?: اوریج)?(?: ساده| نمایی)?|موینگ(?: اوریج)?|ناوەندی(?: جووڵاو| گەڕۆک)?(?: سادەی?| هێڵکاری)?|ناوەند|تێکڕای(?: جووڵاو)?|(?:simple |exponential )?moving average|sma|ema|ma|navînî)';
+  var MAK = '(?:میانگین(?: متحرک)?(?: ساده| نمایی)?|مووینگ(?: اوریج)?(?: ساده| نمایی)?|موینگ(?: اوریج)?|ناوەندی(?: جووڵاو| گەڕۆک)?(?: سادەی?| هێڵکاری)?|ناوەند|تێکڕای(?: جووڵاو)?|(?:simple |exponential )?(?:moving )?average|avg|sma|ema|ma|navînî)';
   var isE = /نمایی|هێڵکاری|exponential|ema/;
   var T = [
     ['fixed', B + '(?:تقاطع طلایی|یەکتربڕینی زێڕین|کراسی زێڕین|golden cross)' + E, function () { return [{ a: { k: 'sma', p: 50 }, op: 'xa', b: { k: 'sma', p: 200 } }]; }],
@@ -54,6 +54,9 @@
     ['fixed', B + '(?:کندل قرمز|کندل نزولی|مۆمی سوور|red (?:candle|bar)|bearish (?:candle|bar))' + E, function () { return [{ a: { k: 'close' }, op: '<', b: { k: 'open' } }]; }],
     ['fixed', B + '(?:فاندینگ(?: ریت)? منفی|فاندینگی (?:نێگەتیڤ|نەرێنی)|negative funding(?: rate)?|funding(?: rate)? (?:is )?negative)' + E, function () { return [{ a: { k: 'fund' }, op: '<', b: { k: 'num', v: 0 } }]; }],
     ['fixed', B + '(?:فاندینگ(?: ریت)? مثبت|فاندینگی (?:پۆزەتیڤ|ئەرێنی)|positive funding(?: rate)?|funding(?: rate)? (?:is )?positive)' + E, function () { return [{ a: { k: 'fund' }, op: '>', b: { k: 'num', v: 0 } }]; }],
+    // a breakout with its volume in the middle: "سقف ۲۰ روزه را با حجم ۱٫۵ برابر میانگین شکست"
+    ['fixed', B + '(سقف|بالاترین قیمت|بالاترین|مقاومت|لوتکەی?|بەرزترین|کف|پایین ترین قیمت|پایین ترین|حمایت|بنی|نزمترین)\\s*(\\d+)?' + OPT_UNIT + '(?: گذشته| اخیر| قبل| قبلی| ڕابردوو| پێشوو)?(?: را| رو)?\\s+(?:با|به|همراه با|بە|لەگەڵ)\\s+(?:حجم|قەبارەی?)\\s+(?:(?:بیشتر از|بیش از|بالای|زیاتر لە)\\s+)?(?:(\\d+(?:\\.\\d+)?)\\s*(?:برابر|هێندەی?|جار)|(دو برابر|سه برابر|دوو هێندەی?|سێ هێندەی?)|بالا|زیاد|بەرز|زۆر)(?:\\s*(?:میانگین(?:ش)?|ناوەندی?|معمول|ئاسایی)(?:\\s*(\\d+)' + OPT_UNIT + ')?)?\\s*(?:بشکنه|بشکند|بشکنن|شکست|شکسته شد|شکسته شود|بشکێنێت|بشکێنێ|شکاند|شکا)' + E,
+      function (m, C) { var lo = /^(?:کف|پایین|حمایت|بنی|نزم)/.test(m[1]), w = m[4] || ''; return brk(m[2], lo ? 'll' : 'hh', C).concat([{ a: { k: 'vr', p: +m[5] || 20 }, op: '>', b: { k: 'num', v: m[3] ? +m[3] : /سه|سێ/.test(w) ? 3 : w ? 2 : 1.5 } }]); }],
     // breakouts: "سقف ۲۰ روزه را بشکند", "breaks the 20-day high"
     ['fixed', B + '(?:بالاترین قیمت|بالاترین|سقف|مقاومت|لوتکەی?|بەرزترین(?: نرخی?)?|highest high|resistance|high)(?: of| در| لە)?(?: the)?(?: last| prior| اخیر| گذشته)?\\s*(\\d+)?' + OPT_UNIT + '(?: گذشته| اخیر| قبل| قبلی| ڕابردوو| پێشوو)?(?: را| رو)?\\s*(?:بشکنه|بشکند|بشکنن|شکست|شکسته شد|شکسته شود|بشکێنێت|بشکێنێ|شکاند|شکا|is broken|breaks?|broken)' + E, function (m, C) { return brk(m[1], 'hh', C); }],
     ['fixed', B + '(?:شکستن?|شکاندنی|عبور از|new|breaks?(?: out)?(?: above| of| over)?|breakout(?: above| of| over)?|closes? above)(?: the| a)?(?: سقف| بالاترین| مقاومت| لوتکەی?)?\\s*(\\d+)' + OPT_UNIT + '\\s*(?:سقف|لوتکە|highs?|highest high)' + E, function (m, C) { return brk(m[1], 'hh', C); }],

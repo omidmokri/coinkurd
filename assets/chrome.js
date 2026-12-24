@@ -547,7 +547,7 @@
 
   /* the note pad's handle and key N on every page (assets/pad/); the pad itself is fetched on the first open. Omid Dabbaghchi Mokri */
   if (!window.ekPad && !/^\/kids(\/|$)/.test(location.pathname) && !d.querySelector('script[src*="/assets/pad/pad.js"]')) {
-    var nj = d.createElement('script'); nj.src = '/assets/pad/pad.js?v=1'; nj.defer = true; d.body.appendChild(nj);
+    var nj = d.createElement('script'); nj.src = '/assets/pad/pad.js?v=2'; nj.defer = true; d.body.appendChild(nj);
   }
 
   /* price and indicator alerts (ek_pro_alerts, also set by hand in «فضای من») are checked on every page, not only on

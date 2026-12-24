@@ -88,3 +88,5 @@ html.ekbd-on{overflow:hidden}
 @media(max-height:480px){#ekpn{height:auto!important;top:0!important;border-radius:0!important}}
 @media(prefers-reduced-motion:reduce){#ekpn{animation:none}}
 @media print{#ekpn,.ekbd,.ekpn-t{display:none!important}}
+/* an empty box shows its example in the page's own direction */
+[dir=rtl] textarea[dir=auto]:placeholder-shown,[dir=rtl] input[dir=auto]:placeholder-shown{direction:rtl;unicode-bidi:isolate;text-align:right}
