@@ -39,13 +39,17 @@
     try { pn = c.main.getPane().getHTMLElement(); } catch (e) { } try { lw = c.chart.priceScale('left').width(); } catch (e) { }
     pr = pn ? pn.getBoundingClientRect() : { bottom: cr.bottom - 28, height: H - 28 };
     var foot = this.view.foot(), h = pr.height, room = h - foot - 34, b = Math.round(cr.bottom - pr.bottom + foot + 30), right = 64; try { right = c.chart.priceScale('right').width() + 8; } catch (e) { }
-    r.style.left = Math.round(lw + 8) + 'px'; r.style.bottom = b + 'px'; r.style.maxWidth = Math.max(120, Math.round(W - lw - right - 8)) + 'px';
+    var x = lw + 8, end = W - right, wide = 150, y1 = cr.bottom - b, y0 = y1 - 32;
+    if (!this.open) this.tables().forEach(function (t) { if (t.bottom > y0 && t.top < y1 && t.left < cr.left + x + wide && t.right > cr.left + x && t.right - cr.left + 8 + wide < end) x = t.right - cr.left + 8; });   /* never over a table of an indicator: beside it */
+    r.style.left = Math.round(x) + 'px'; r.style.bottom = b + 'px'; r.style.maxWidth = Math.max(120, Math.round(W - x - right)) + 'px';
     this.box.style.maxHeight = Math.round(Math.max(Math.min(200, room - 8), Math.min(430, room - 64))) + 'px';
     this.more(); r.classList.toggle('mini', W < 520); r.style.display = h < 150 || W < 240 ? 'none' : '';
     if (this.first == null) {                                    /* the first time ever, on a wide chart, it opens by itself; from then on it stays as the reader left it */
-      this.first = 1; var k = kept(), mine = A.active() === c; if (mine && (k === '1' || k == null && W >= 900 && h >= 420)) this.toggle(true, k == null);
+      this.first = 1; var k = kept(), mine = A.active() === c; if (mine && (k === '1' || k == null && W >= 900 && h >= 420 && !this.tables().some(function (t) { return t.bottom > y1 - 430 && t.top < y1 && t.left < cr.left + lw + 372; }))) this.toggle(true, k == null);
     }
   };
+  /* where the indicators' own tables stand, from left to right */
+  Help.prototype.tables = function () { return Array.prototype.filter.call(this.cell.el.querySelectorAll('table'), function (t) { return !t.querySelector('canvas') && !t.closest('.pm-lh'); }).map(function (t) { return t.getBoundingClientRect(); }).filter(function (q) { return q.width > 4 && q.height > 4; }).sort(function (p, q) { return p.left - q.left; }); };
   Help.prototype.later = function () { var s = this; if (this.wait || this.dead) return; this.wait = setTimeout(function () { s.wait = 0; s.place(); }, this.root ? 160 : 0); };
 
   Help.prototype.fill = function () {
