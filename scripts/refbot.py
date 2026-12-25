@@ -55,6 +55,7 @@ import bot_econ as EC  # noqa: E402  (economic calendar: group heads-up/result i
 import econ_src as ES  # noqa: E402
 import bot_mm as MMB  # noqa: E402
 import bot_pages as PGB  # noqa: E402  (every page of the site, from the site menu)
+import bot_syncwatch as SY  # noqa: E402  (is the site's data still being saved?)
 import bot_world as WLB  # noqa: E402  (/world/: live world counters and the post studio)  (the market map: /heatmap/, /bubbles/, /money-flow/, /liquidity/, /etf/)
 import bot_obs as OBS  # noqa: E402  (the Observatory: /charts/ — liquidation heatmap and map)
 import bot_clips as CL  # noqa: E402
@@ -2345,6 +2346,7 @@ def main():
         DP.start(s, group_send, CHANNEL, sorted(ADMIN_IDS), MAIN_WT)
         OA.start(s, group_send, CHANNEL, sorted(ADMIN_IDS), MAIN_WT, DP.push_files, V.SIG)
     HB.start(s, group_send, edit_in_place, CHANNEL, MAIN_WT, DP.push_files, group=GROUP)
+    SY.start(s, lambda text: [send(a, text) for a in sorted(ADMIN_IDS)])      # one word when the site's data stops being saved
     # the @bitcoin video clips need Gemini for their captions too, so since 2026-12-20 they go with the channel-ai
     # workflow as well (it also copies the "too big" videos the server never saw); here only with AI_CHANNEL_POSTS=bot
     if os.environ.get("AI_CHANNEL_POSTS", "actions") == "bot":

@@ -91,4 +91,10 @@ ok(sent[-1] == "post", "renewed within the hour: the analysis goes")
 # the ten pictures without the figures that are not known
 f = {"global": {"mcap": 1.8e12, "mcap_chg24": None}, "fng": {"v": None, "cls": None}, "btc": {"trend_s": "down"}}
 ok(A.mood(f) == "نزولی" and A.fng_fa(f) == "", "no Fear & Greed: the trend of Bitcoin says the mood")
+# the bot tells once when the data stops being saved, and once when it moves again
+import bot_syncwatch as SY  # noqa: E402
+told, st = [], {}
+for h in (.5, 1.9, 2.1, None, .6, 2.1, 2.3, 9.0, 17.0, .4, .5, .6):
+    SY.look(st, told.append, lambda: h)
+ok(len(told) == 2 and told[0].startswith("⚠️") and told[1].startswith("✅"), "one word at the stop, one at the return")
 print(n, "checks passed")

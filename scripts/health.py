@@ -71,7 +71,7 @@ def main():
         add("market_sources", len(m.get("errors", [])) <= max(2, len(m.get("coins", [])) // 10), "; ".join(m.get("errors", [])[:3]) or "همهٔ منابع پاسخ دادند", "warn")
     try:
         hs = saved_age_h()
-        add("market_saved", hs < 3, f"دادهٔ بازار ذخیره‌شده در مخزن {hs:.1f} ساعت پیش")
+        add("market_saved", hs < 2, f"دادهٔ بازار ذخیره‌شده در مخزن {hs:.1f} ساعت پیش")
     except Exception as e:  # noqa: BLE001
         add("market_saved", False, f"دادهٔ ذخیره‌شده خوانده نشد: {type(e).__name__}", "warn")
     nw = load("news.json")
