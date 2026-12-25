@@ -19,3 +19,12 @@ for (i, tf), v in c.items():
 
 try: print(requests.get("https://77-216-236-152.sslip.io/v1/health", timeout=10).text[:900])
 except Exception as e: print(e)
+
+def ev(k):
+    try:
+        sc = B.scene(*k); return [(x["id"], x["kind"], time.strftime("%d %H:%M", time.gmtime(x["at"])), x["price"], "age when looked at", round((now - x["at"]) / 60)) for x in B.events(*k, sc, now) if x["at"] > 1798172000] if sc else []
+    except Exception as e: return [(k, str(e)[:80])]
+with ThreadPoolExecutor(6) as ex:
+    for r in ex.map(ev, K): [print("EVENT", q) for q in r]
+sc = B.scene(B.RSI, "ETH", "4h"); print("ETH", [t for t in sc["TR"] if t.get("et", 0) >= 1798142400])
+al = requests.get(B.FEED, params={"limit": 200}, headers=B.UA, timeout=20).json()["alerts"]; print("alerts", len(al), time.strftime("%d %H:%M", time.gmtime(max(a["at"] for a in al) / 1000)))
