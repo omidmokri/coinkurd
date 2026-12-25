@@ -15,12 +15,7 @@ with ThreadPoolExecutor(6) as ex:
 for (i, tf), v in c.items():
     sec = B.SEC[tf]; bar = now // sec * sec
     ok = [s for s, a in v if a and a >= bar - sec]
-    print(i, tf, "fresh", len(ok), "of", len(v), ok, "newest of the stale", time.strftime("%d %H:%M", time.gmtime(max([a for s, a in v if a and s not in ok] or [0]))))
-sc = B.scene(B.RSI, "ETH", "4h"); print("ETH newest", time.strftime("%d %H:%M", time.gmtime(B.times(sc["x"])[-1])), [t for t in sc["TR"] if t.get("et", 0) >= 1798142400 - 86400])
-# entries and exits the engine shows since the broken install
-def ev(k):
-    try:
-        sc = B.scene(*k); return [(x["id"], x["kind"], time.strftime("%d %H:%M", time.gmtime(x["at"])), x["price"]) for x in B.events(*k, sc, now) if x["at"] > 1798172000] if sc else []
-    except Exception as e: return [(k, str(e)[:80])]
-with ThreadPoolExecutor(6) as ex:
-    for r in ex.map(ev, K): [print(q) for q in r]
+    print(i, tf, "fresh", len(ok), "of", len(v), ok, [(q, time.strftime("%H:%M", time.gmtime(a))) for q, a in v if a and q not in ok], "newest of the stale", time.strftime("%d %H:%M", time.gmtime(max([a for s, a in v if a and s not in ok] or [0]))))
+
+try: print(requests.get("https://77-216-236-152.sslip.io/v1/health", timeout=10).text[:900])
+except Exception as e: print(e)
