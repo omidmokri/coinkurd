@@ -16,7 +16,8 @@
   /* ---------- what the channel shows ---------- */
   /* Coin_Kurd's own indicators: ONE at a time, on a flat chart, each on the timeframes it is made for (Omid, Dec 14):
      Eagle v2 on 4h and daily, Roj or Omid D Mokri on 1h and 2h, Mokri on 1m, 5m and 15m */
-  var TFMAP = { '1d': ['kurdistan-eagle-v2'], '4h': ['kurdistan-eagle-v2'], '2h': ['kurdistan-omid-d-mokri', 'kurdistan-roj'], '1h': ['kurdistan-roj', 'kurdistan-omid-d-mokri'],
+  /* Kurdistani Mokri Strategy is open on 15m, 1h, 4h and the day as well since Dec 24 (Omid Dabbaghchi Mokri) */
+  var TFMAP = { '1d': ['kurdistan-eagle-v2', 'kurdistani-mokri'], '4h': ['kurdistan-eagle-v2', 'kurdistani-mokri'], '2h': ['kurdistan-omid-d-mokri', 'kurdistan-roj'], '1h': ['kurdistan-roj', 'kurdistan-omid-d-mokri', 'kurdistani-mokri'],
     '15m': ['kurdistani-mokri'], '5m': ['kurdistani-mokri'], '1m': ['kurdistani-mokri'] };
   var IDS = ['kurdistan-eagle-v2', 'kurdistan-roj', 'kurdistan-omid-d-mokri', 'kurdistani-mokri'];
   var TFS = ['1m', '5m', '15m', '1h', '2h', '4h', '1d'];
@@ -87,7 +88,7 @@
     ['/unlocks/', 'آنلاک توکن‌ها', 'توکن‌هایی که به‌زودی آزاد می‌شوند و فشار فروش می‌آورند.', 'tool'],
     ['/dex/', 'معامله در صرافی غیرمتمرکز', 'معامله با کیف‌پول خودت، بدون سپردن دارایی.', 'tool'],
     ['/time/', 'تبدیل تاریخ و تقویم', 'تبدیل شمسی، میلادی و ساعت بازارها.', 'tool'],
-    ['/safety/', 'بررسی امنیت توکن', 'قبل از خرید یک توکن، امنیت قراردادش را بسنج.', 'tool'],
+    ['/safety/', 'ضدکلاهبرداری و امنیت', 'لینک، سایت، توکن، کیف‌پول و پیام مشکوک را قبل از هر کاری بسنج؛ با محافظ مرورگر و بررسی فایل.', 'tool'],
     ['/me/', 'فضای من', 'ژورنال معاملات، خوانده‌ها، ذخیره‌ها و جملهٔ روز تو.', 'tool'],
     ['/developers/', 'API توسعه‌دهندگان', 'داده‌های سایت برای برنامه‌نویس‌ها، رایگان.', 'tool'],
     ['/trade-bot/', 'ربات معامله‌گر انتخاب', 'ربات معامله‌گر انتخاب و نتیجه‌های واقعی‌اش.', 'tool'],
@@ -485,6 +486,7 @@
   frame.addEventListener('load', function () {
     FL++; cleanFrame();
     if (cur && cur.fcss) try { var fd = frame.contentDocument, fs = fd.createElement('style'); fs.textContent = cur.fcss; fd.head.appendChild(fs); frame.contentWindow.scrollTo(0, 0); } catch (e) { }
+    if (cur && cur.fjs) try { cur.fjs(frame.contentWindow, false, cur); } catch (e) { }
     if (!toChart() && cur && cur.scroll) autoScroll(cur.dur);
   });
   /* the next page loads hidden, behind the title card; it goes on air only once it has drawn (Omid, Dec 15: never a blank screen) */
@@ -569,6 +571,7 @@
     cleanFrame(f);
     if (cur && cur.fcss) try { var fd = f.contentDocument, fs = fd.createElement('style'); fs.textContent = cur.fcss; fd.head.appendChild(fs); f.contentWindow.scrollTo(0, 0); } catch (e) { }
     toChart(f);
+    if (cur && cur.fjs) try { cur.fjs(f.contentWindow, true, cur); } catch (e) { }
   }
   function pnScroll(dur) {
     clearInterval(pnScr); var n = 0, f = $('pnFrame');
@@ -750,7 +753,7 @@
     for (var i = 0; i < L.length; i++) if (vis(L[i], w) && (L[i].textContent || '').trim()) return 'el:' + (L[i].className || L[i].id);
     var tx = '', vh = w.innerHeight, E = d.body.querySelectorAll('h1,h2,h3,h4,p,b,strong,span,div,button,td,li');
     for (var j = 0; j < E.length && j < 3000; j++) {
-      var e = E[j]; if (e.children.length > 2) continue; var r = e.getBoundingClientRect();
+      var e = E[j]; if (e.children.length > 2 || (e.children.length && e.querySelector('.pm-msg'))) continue; var r = e.getBoundingClientRect();   /* /market's hidden loading line sits inside a short legend: the line itself is judged on its own */
       if (r.bottom < 0 || r.top > vh || r.width < 2) continue; var t = e.textContent || ''; if (t.length < 200) tx += ' ' + t;
     }
     var m = tx.match(BADTX); return m ? 'tx:' + m[0] : '';
@@ -790,6 +793,7 @@
       if (sc.bad) return false;
       if (!sc.url) return true;
       return preload(sc.url).then(function () { return sc.hold ? waitReady(sc, 20000) : 1; }).then(function (r) { return r ? frameOk(sc, sc.hold ? 6000 : 15000) : false; })
+        .then(function (ok) { return ok && sc.ready ? Promise.resolve(sc.ready(sc)).catch(function () { return false; }) : ok; })
         .then(function (ok) {
           if (!ok || !sc.hold || !sc.id) return ok;
           return new Promise(function (r) { setTimeout(r, 1200); }).then(function () { if (chartLoud()) { loud(sc.id); return false; } return true; });
@@ -1301,6 +1305,106 @@
   var TK = Math.floor(Math.random() * TALK.length);
   function talkScene() { var t = TALK[TK++ % TALK.length]; return { title: t[0], kicker: 'درک بازار', desc: '', dur: 32, set: function () { G.warp({ color: 0xa78bfa, speed: 12 }); }, card: function () { return cardTalk(t); } }; }
 
+
+  /* ---------- what is new on the site, on air (owner 2026-12-25, Omid Dabbaghchi Mokri): «همهٔ آپدیت‌های سایت برای این چند روزه
+     در یوتیوب و لایو اینستا نیست». The list lives in /tv/new.json, so a new feature reaches the channel by adding one entry there:
+       show  the site's own views that get the most airtime and care: 3D, Warp and Weft, Trend Life, ODM and his indicators
+             (two every chapter, in turn)
+       iran  short turns for Iranian viewers: gold and silver funds and the dollar in toman (one short scene a chapter)
+       more  the rest of what is new, one a chapter
+     An entry is either a page (p: '/journal/') or a live view of /market (v: { s, tf, type, ind, d3, cam, style, wdir, ev }).
+     Pages and views are the real thing working with live data, in the channel's own frame; nothing of an indicator's code is
+     shown, the chart draws it exactly as /market does. ---------- */
+  var NEWJ = null, NEWI = (function () { try { return JSON.parse(ls.get('tv_new') || '{}') || {}; } catch (e) { return {}; } })();
+  function newLoad() { return J('/tv/new.json?t=' + Math.floor(Date.now() / 600e3), 12000).then(function (j) { if (j && typeof j === 'object') { NEWJ = j; (j.more || []).forEach(function (x) { if (x.p && !PG[x.p]) PG[x.p] = [x.p, x.t, x.d, 'more']; }); } }, function () { }); }
+  newLoad(); setInterval(newLoad, 3600e3);
+  function newNext(k) {
+    var L = (NEWJ && NEWJ[k] || []).filter(function (x) { return x && (!x.until || Date.parse(x.until) > Date.now()); }); if (!L.length) return null;
+    var i = (NEWI[k] | 0) % L.length; NEWI[k] = i + 1; ls.set('tv_new', JSON.stringify(NEWI)); return L[i];
+  }
+  function viewState(v) {
+    var c = { sym: v.s, tf: v.tf, type: v.type || 'candle', inds: v.ind ? [{ id: pid(v.ind), p: {}, u: 'tv0' }] : [], scale: { mode: 0, auto: 1 } };
+    var st = { layout: '1', sync: { sym: false, tf: false, cross: true, time: false, ind: false }, active: 0, charts: [c], look: chartLook() };
+    if (v.ev) st.ev = { on: 1, imp: ['H', 'M'] };
+    return st;
+  }
+  function viewCell(w) { try { var c = w.__ekTV && w.__ekTV.cells()[0]; return c && c.bars && c.bars.length > 30 ? c : null; } catch (e) { return null; } }
+  function d3Open(w, v, sc) {   /* the 3D view of the same chart, opened inside the page as its own button does */
+    var n = 0, t = setInterval(function () {
+      if (cur !== sc || ++n > 80) { clearInterval(t); return; }
+      var P = w.PRO, c = viewCell(w); if (!P || !c || c.bars.length < 60) return;
+      clearInterval(t);
+      function go() {
+        if (!P.m3d || cur !== sc) return; P.m3d.open(c, v.mode || false);
+        var doc = w.document, k = 0, CAMS = v.cams || ['turned', 'profile', 'front'];   /* the angles that read well on a TV frame (from above flattens it) */
+        function chip(key) { var b = doc.querySelector('.m3d-chip[data-k="' + key + '"]'); if (b && !b.classList.contains('on')) b.click(); return !!b; }
+        var sty = v.style || 'candles', k2 = 0, st = setInterval(function () { if (cur !== sc) return clearInterval(st); var s0 = null; try { s0 = P.m3d.state(); } catch (e) { } if ((s0 && s0.style === sty) || ++k2 > 40) { clearInterval(st); return; } chip(sty); }, 900); SCI.push(st);   /* every view names its look, so one scene's look never carries into the next */
+        /* a slow tour of the angles: the scene draws only while the camera moves, so the stream server stays light */
+        var cm = setInterval(function () { if (cur !== sc) return clearInterval(cm); chip(CAMS[k++ % CAMS.length]); }, v.every || 13000); SCI.push(cm);
+      }
+      if (P.m3d) go(); else { var s = w.document.createElement('script'); s.src = '/assets/pro/m3d.js?v=' + (P.M3D_V || 21); s.onload = go; w.document.head.appendChild(s); }
+    }, 500);
+  }
+  function d3Ready(sc) {
+    return new Promise(function (res) {
+      var t0 = Date.now(), okAt = 0;
+      (function poll() {
+        if (cur !== sc) return res(false);
+        var w = tvWin(), st = null; try { st = w && w.PRO && w.PRO.m3d && w.PRO.m3d.state(); } catch (e) { }
+        var busy = true; try { var ld = w.document.querySelector('.m3d-load'); busy = !!(ld && ld.classList.contains('on')); } catch (e) { }
+        var want = sc.d3mode === true ? 'many' : sc.d3mode || 'one';   /* the view asked for, drawn, and no loading bar or message over it */
+        var good = st && !st.err && !busy && st.mode === want && ((st.q && st.q.build > 0) || st.labels > 0);
+        if (!good) okAt = 0; else if (!okAt) okAt = Date.now(); else if (Date.now() - okAt > 4000) return setTimeout(function () { res(cur === sc); }, 1200);   /* calm for 4 s: a mode's own reading has started and ended */
+        if (Date.now() - t0 > 45000) return res(false); setTimeout(poll, 600);
+      })();
+    });
+  }
+  var MONF = new Intl.DateTimeFormat('fa-IR', { day: 'numeric', month: 'long', year: 'numeric' });
+  function lastClose(sc) {   /* Iranian markets: the price and its day, so a closed market is never taken for a live price */
+    return new Promise(function (res) {
+      var t0 = Date.now();
+      (function poll() {
+        if (cur !== sc) return res(false);
+        var c = viewCell(tvWin());
+        if (c) { var b = c.bars[c.bars.length - 1] || {}, t = b.t || b.time, cl = b.c != null ? b.c : b.close; if (cl > 0 && t && Date.now() - (t > 1e12 ? t : t * 1000) > 12 * 864e5) return res(false);   /* a price older than 12 days is not news: the scene is skipped */
+        if (cl > 0 && t) { var dd = MONF.format(new Date((t > 1e12 ? t : t * 1000))); sc.desc = 'آخرین قیمت: ' + px(cl) + ' تومان، ' + dd; sc.kicker = 'به تومان، قیمت ' + dd; return res(true);   /* the day shows on the phone too */ } }
+        if (Date.now() - t0 > 20000) return res(false); setTimeout(poll, 600);
+      })();
+    });
+  }
+  function newScene(x, k) {
+    if (!x) return null;
+    if (x.p) return pageScene(x.p, x.k || 'تازه در انتخاب', { title: x.t, desc: x.d, dur: x.dur || 44 });
+    var v = x.v || {}, iran = k === 'iran';
+    return { title: x.t, kicker: x.k || (iran ? 'بازار ایران، به تومان' : 'بازار زنده'), sting: x.sting || x.t, desc: x.d || '', dur: x.dur || (iran ? 26 : v.d3 ? 64 : 56), mode: 'front',
+      url: '/market/?mshell=0&lang=fa&tv=1&k=' + (++VIEW % 9), qr: 'https://' + SITE + '/market/', qrl: SITE + '/market', nopn: !!v.d3 && !v.pn,
+      set: function () { warp(x.halo ? parseInt(x.halo, 16) : 0x8b5cf6, 10); },
+      prep: function () { if (v.wdir != null) ls.set('ek_wdir', v.wdir ? '1' : '0'); window.__ekTVState = viewState(v); },
+      d3mode: v.d3 ? v.mode || '' : null, fjs: v.d3 ? function (w, pn, sc) { if (!pn) d3Open(w, v, sc); } : null,
+      ready: v.d3 ? d3Ready : iran ? lastClose : function (sc) { return new Promise(function (r) { setTimeout(function () { r(cur === sc && !!viewCell(tvWin())); }, 2500); }); } };
+  }
+  function showScenes(n) { var a = []; for (var i = 0; i < n; i++) a.push(newScene(newNext('show'), 'show')); return a; }
+  function iranScene() { return newScene(newNext('iran'), 'iran'); }
+  function moreScene() { return newScene(newNext('more'), 'more'); }
+
+  /* ---------- Omid Dabbaghchi Mokri's own sayings, now and then over a page that is on air: quietly, never counted, never a
+     scene of their own (owner 2026-12-25: «نقل قولها رو عددی نگو بلکه لا به لای لایو بدون اینکه اذیت کنه قرار بده») ---------- */
+  var OQ = [], OQI = +ls.get('tv_q') || 0, oqAt = Date.now() - 4 * 60e3, OQGAP = 7 * 60e3, OQON = 14000;
+  J('/data/quotes/fa.json', 20000).then(function (j) { OQ = (j && j.quotes || []).map(function (q) { return q && q.t; }).filter(function (t) { return t && t.length <= 170; }); if (!OQI) OQI = Math.floor(Math.random() * 997); }, function () { });
+  function oqTick() {
+    if (!OQ.length || !cur || !cur.url || cur.brk || Date.now() - oqAt < OQGAP || Date.now() - lastChange < 16000 || cur.dur * 1000 - (Date.now() - lastChange) < OQON + 6000) return;
+    if ($('tvTC') && $('tvTC').classList.contains('on')) return;
+    oqAt = Date.now(); var t = OQ[(OQI = OQI + 37) % OQ.length]; ls.set('tv_q', String(OQI));
+    [$('tvQ'), $('pnQ')].forEach(function (el) { if (!el) return; el.querySelector('p').textContent = t; el.classList.add('on'); });
+    var sc = cur; setTimeout(function () { [$('tvQ'), $('pnQ')].forEach(function (el) { if (el) el.classList.remove('on'); }); }, sc ? OQON : 0);
+  }
+  function oqInit() {
+    var Q1 = d.createElement('div'); Q1.id = 'tvQ'; Q1.className = 'tv-q'; Q1.setAttribute('aria-hidden', 'true'); Q1.innerHTML = '<p></p><span>امید دباغچی مکری</span>';
+    var tv = $('tv'); if (tv) tv.appendChild(Q1);
+    var pb = $('pnBody'); if (pb) { var Q2 = d.createElement('div'); Q2.id = 'pnQ'; Q2.className = 'pn-q'; Q2.innerHTML = '<p></p><span>امید دباغچی مکری</span>'; pb.appendChild(Q2); }
+    setInterval(oqTick, 5000);
+  }
+
   /* ---------- the director: one chapter per market; rules choose the story ---------- */
   var CH = +ls.get('tv_ch') || 0, TOUR = +ls.get('tv_tour') || 0, PROMOI = +ls.get('tv_promo') || 0, SEEN = {}, OBSI = +ls.get('tv_obs') || 0, OCI = 0, EI = 0, FI = 0, WI = 0;
   var TOURL = PAGES.filter(function (p) { return !/^\/(market|battle|fear-greed)\/$/.test(p[0]); }).map(function (p) { return p[0]; });
@@ -1395,9 +1499,11 @@
     A.push(whaleScene()); if (n % 2 === 0) A.push(pageScene('/whales/', 'نهنگ‌ها', { dur: 40 }));
     A.push(chartScene(sym, T[2]));
     A.push(countScene());
-    A = A.concat(tours(1));
+    A = A.concat(showScenes(1));
+    A.push(iranScene());
     A = A.concat(n % 2 ? etfScenes() : flowScenes());
     A.push(talkScene());
+    A.push(moreScene());
     A = A.concat(n % 2 ? [filmScene()] : lessonScenes());
     A.push(chartScene(sym, T[3]));
     A.push({ title: '۲۴ ساعت گذشته', kicker: 'خبرها به تفکیک موضوع', sting: '۲۴ ساعت در یک نگاه', desc: 'منابع خبری بین‌المللی، دسته‌بندی‌شده', dur: 34, set: function () { warp(0xf472b6, 12); }, card: function () { return cardDigest(DIG[n % DIG.length]); }, qr: 'https://' + SITE + '/crypto-news/', qrl: SITE + '/crypto-news' });
@@ -1406,7 +1512,7 @@
     A = A.concat(n % 2 ? worldScenes() : onchainScenes());
     A.push(chartScene(sym, T[4]));
     A.push({ title: 'سناریوهای ' + sym.n, kicker: 'اگر این شود، آن می‌شود', sting: 'سناریوها', desc: 'تصویر صعودی و نزولی بر پایهٔ داده‌های همین لحظه', dur: 40, set: function () { warp(0x8b5cf6, 10); }, card: function () { return cardScenario(sym); } });
-    A.push(quoteScene());
+    A = A.concat(showScenes(1));
     A = A.concat(tours(1));
     A = A.concat(n % 3 === 2 ? [pageScene('/battle/', 'میدان نبرد', { desc: 'خریدارها در برابر فروشنده‌ها، زنده' })] : promo());
     A = A.concat(n % 2 ? flowScenes() : etfScenes());
@@ -1483,7 +1589,7 @@
     SND.speak(T.join(' '));
   }
 
-  pnInit(); fit();
+  pnInit(); fit(); oqInit();
 
   /* ---------- start ---------- */
   (d.fonts && d.fonts.load ? Promise.all([d.fonts.load('900 40px Vazirmatn'), d.fonts.load('700 40px Vazirmatn')]).catch(function () { }) : Promise.resolve()).then(function () {
@@ -1514,7 +1620,7 @@
     }).catch(function () { });
   }
   verCheck(); setInterval(verCheck, 10 * 60e3);
-  window.TVDBG = { next: next, queue: function () { return QUEUE; }, digest: digest, cur: function () { return cur; }, push: function (k) {
-    var M = { chart: function () { return [chartScene(SYMS[0], '4h')] }, obs: obsScenes, net: function () { return [netScene()]; }, world: worldScenes, onchain: onchainScenes, whale: function () { return [whaleScene()]; }, flow: flowScenes, etf: etfScenes, count: function () { return [countScene()]; }, head: function () { return [{ title: 'سرخط', dur: 34, set: setGlobe, card: cardHead }]; }, lesson: lessonScenes, talk: function () { return [talkScene()]; }, quote: function () { return [quoteScene()]; } };
+  window.TVDBG = { newj: function () { return NEWJ; }, newi: function () { return NEWI; }, oq: function () { oqAt = 0; oqTick(); }, next: next, queue: function () { return QUEUE; }, digest: digest, cur: function () { return cur; }, push: function (k) {
+    var M = { show: function () { return showScenes(1); }, iran: function () { return [iranScene()]; }, more: function () { return [moreScene()]; }, chart: function () { return [chartScene(SYMS[0], '4h')] }, obs: obsScenes, net: function () { return [netScene()]; }, world: worldScenes, onchain: onchainScenes, whale: function () { return [whaleScene()]; }, flow: flowScenes, etf: etfScenes, count: function () { return [countScene()]; }, head: function () { return [{ title: 'سرخط', dur: 34, set: setGlobe, card: cardHead }]; }, lesson: lessonScenes, talk: function () { return [talkScene()]; }, quote: function () { return [quoteScene()]; } };
     QUEUE = (M[k] ? M[k]() : []).filter(Boolean).concat(QUEUE); next(); }, bulletin: function () { lastHour = -1; bulletin(); } };
 })();
