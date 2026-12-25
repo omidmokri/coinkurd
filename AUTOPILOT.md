@@ -2030,7 +2030,7 @@ is untouched.
   Speed: the chart's own candles are shown at once and the rest is read behind them; boxes are poured into one mesh (the instanced one stays on layer 1 for the pointer), only the sides that can be seen are drawn, and the picture gets
   coarser by itself only while it moves (`ek_m3q`). `… speed` measures it; compare several rounds of live and new, one round says nothing.
   Liquidations: `server/walls/liqs.mjs` inside the walls service (GET /liqs); without it the page counts from its opening, as before, and says so.
-  New face: `assets/pro/m3u.js` + the block «the face» in `m3d.css`, behind `nu()` (`localStorage ek_m3u`, or `#new3d=1` in the address). Do not switch it on for everybody before the owner said yes.
+  New face: `assets/pro/m3u.js` + the block «the face» in `m3d.css`, live for everybody since Dec 25, 2026 by the owner's word (15:17 UTC). `localStorage ek_m3u = '0'` brings the old face back for tests only.
 - 2026-12-25 · Trend Life («جان روند») in the 3D view, `assets/pro/m3j.js` (loaded by `m3d.js` when the style is picked; version `P.M3D_V`), asked for by the owner («جان روند رو سه‌بعدی کن»). It has no rules
   of its own: every number, colour and price comes from the 2D chart type (`P.LifeView`, `TrendLife`), so change the rule only there. Depth of the leaf at the close = how clear the chance is; the floor rows are this
   timeframe and the bigger ones. Candles stay the default. `tests/m3j_live.mjs OUT TF [LANG] [COIN] [THEME]` compares every candle with the flat chart; it must say 0 mismatches.

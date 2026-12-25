@@ -215,7 +215,7 @@
       default: return [v(cx + S * 0.62, S * 0.34, E.z1 + S * 0.7), v(cx, -2, zc)];
     }
   }
-  P.m3m = { init: function (k) { K = k; }, enter: enter, leave: leave, sub: sub, click: click, legend: legend, preset: preset, card: card,
+  P.m3m = { init: function (k) { K = k; }, shared: function (sym) { return loadF(sym, function () { }).then(function (f) { return meet(f.X, f.tol).filter(function (m) { return m.n >= 2; }); }); }, enter: enter, leave: leave, sub: sub, click: click, legend: legend, preset: preset, card: card,
     rects: function () { var V = K.V(), q = V.ui.mcard; if (!q || q.hidden) return []; var o = V.el.getBoundingClientRect(), b = q.getBoundingClientRect(); return [[b.left - o.left, b.top - o.top, b.right - o.left, b.bottom - o.top]]; },
     /* for the tests */
     calc: { turns: turns, levels: levels, meet: meet, shape: shapeD, pack: pack }, state: function () { return { F: F && { on: F.on, shared: (F.shared || []).map(function (m) { return { p: m.p, n: m.n, ks: m.ks }; }), single: F.single, tol: F.tol }, D: D && { near: D.near.map(function (x) { return [x.t, +x.d.toFixed(3), +x.post[H].toFixed(2)]; }), up: D.up, down: D.down, all: D.all, allUp: D.allUp } }; } };

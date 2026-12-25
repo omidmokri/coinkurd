@@ -27,7 +27,7 @@
   var LEV = /(UP|DOWN|BULL|BEAR)$/;
   var IV = { '1m': 60, '3m': 180, '5m': 300, '15m': 900, '30m': 1800, '1h': 3600, '2h': 7200, '4h': 14400, '6h': 21600, '8h': 28800, '12h': 43200, '1d': 86400, '3d': 259200, '1w': 604800 };
   var LADDER = [60, 180, 300, 900, 1800, 3600, 7200, 14400, 21600, 43200, 86400, 259200, 604800];
-  var CAMS = ['front', 'turned', 'tape', 'profile', 'above', 'whole', 'ride'], MODES = ['floors', 'walls', 'days'], MFILE = { floors: 'm3m', walls: 'm3v', days: 'm3m' };   /* views with a scene of their own, opened from the same row, and their files */
+  var CAMS = ['front', 'turned', 'tape', 'profile', 'above', 'whole', 'ride'], MODES = ['floors', 'walls', 'days'], MFILE = { floors: 'm3m', walls: 'm3v', days: 'm3m', fan: 'm3t', plan: 'm3t' };   /* views with a scene of their own, opened from the same row, and their files */
   var STYLES = ['candles', 'life', 'weave', 'blocks', 'two', 'net', 'imb'];
   var TOGS = ['prof', 'relief', 'call', 'netf'];
   var FOC = ['style', 'prof', 'relief', 'call', 'netf'];   /* what the strategy layer keeps apart: its own look of the chart, and the one before it */
@@ -45,7 +45,9 @@
   function floorT(t, sec) { var off = sec % 604800 === 0 ? 345600 : 0; return Math.floor((t - off) / sec) * sec + off; }
   /* the new face (m3u.js): shown to the owner first; until his word it is only on where ek_m3u is set */
   var NU = null;
-  function nu() { if (NU == null) { try { NU = localStorage.getItem('ek_m3u') === '1'; } catch (e) { NU = false; } } return NU; }
+  /* two pictures the owner has not seen yet: in this browser alone, until he says yes */
+  try { if (localStorage.getItem('ek_m3p') === '1') MODES.push('fan', 'plan'); } catch (e) { }
+  function nu() { if (NU == null) { try { NU = localStorage.getItem('ek_m3u') !== '0'; } catch (e) { NU = true; } } return NU; }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function num(v) { v = +v; return isFinite(v) ? v : NaN; }
   function fp(p) { return P.fmt ? P.fmt(p) : (+p).toFixed(2); }
@@ -953,7 +955,7 @@
       var W = V.W, X = V.X;
       V.mLab.forEach(function (L) {
         var m = L.opt.m, k = L.opt.k, jj = Math.max(m.first, ji), ch = m.c[jj] > 0 && m.c[m.first] > 0 ? (m.c[jj] / m.c[m.first] - 1) * 100 : 0;
-        L.p.set(X(jj) + 0.5, k ? V.Yr(m, jj) : V.Yp(m.c[jj]), k ? V.Z(k) : 3);
+        L.p.set(X(jj) + 0.5, k ? Math.max(V.Yr(m, jj), nu() ? -HR * 0.4 : -1e9) : V.Yp(m.c[jj]), k ? V.Z(k) : 3);
         L.el.innerHTML = '<b>' + esc(m.coin) + '</b> <span class="' + (ch >= 0 ? 'b' : 's') + '">' + ltr(pct(ch)) + '</span>';
         L.pri = k ? 1 + Math.abs(ch) / 30 + (V.W.order.length - k) / V.W.order.length * 0.5 : 20; L.hide = ji < m.first;
       });
@@ -1688,7 +1690,7 @@
     trim: trim, boxes: boxes, put: put, done: done, lam: lam, basic: basic, lines: lines, col: col, mix: mix, label: label, full: full, clearRoot: clearRoot, clipSeg: clipSeg, pctile: pctile, niceStep: niceStep, niceTicks: niceTicks, spread: spread,
     save: saveCfg, focus: focus, getJSON: getJSON, klines: klines, pickSrc: pickSrc, sock: sock, paintUi: paintUi, setPlay: setPlay, legend: legend, goCam: goCam, loading: loading, msg: msg, hideTip: hideTip, anc: ANC,
     rebuild: function () { if (!V || V.mode !== 'one' || !V.cols) return; var j = V.play.j, end = j >= V.cols.length - 0.5; buildOne(); setPlay(end ? V.cols.length : j, true); paintUi(); },
-    build: buildOne, columns: columns, close: close, coneOf: coneOf, floor: floorT,
+    load: loadMd, build: buildOne, columns: columns, close: close, coneOf: coneOf, floor: floorT,
     follow: function () { var q = ridePose(); if (q) { V.cam.position.copy(q[0]); V.tgt.copy(q[1]); V.cam.lookAt(V.tgt); V.dirty = true; } },
     restart: function () { startOne(V.cam_ === 'whole' ? 'turned' : V.cam_); },
     leaveMode: function () { if (mv()) mv().leave(); if (V.mode === 'many') V.cam_ = C.cam; V.gen++; loading(false); msg(''); V.uiR = null; enterOne(C.cam); },

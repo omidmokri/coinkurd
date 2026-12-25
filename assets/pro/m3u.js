@@ -9,6 +9,7 @@
   var P = window.PRO; if (!P || P.m3u) return;
   var d = document, K = null, U = null;
   function T(k, a) { return K.T(k, a); }
+  function more() { try { return localStorage.getItem('ek_m3p') === '1'; } catch (e) { return false; } }
   function phone() { return window.matchMedia && (matchMedia('(max-width:760px)').matches || matchMedia('(max-height:520px) and (pointer:coarse)').matches || matchMedia('(max-height:460px)').matches); }
   function lying() { return phone() && innerWidth > innerHeight; }
 
@@ -27,6 +28,8 @@
     floors: p('M8 23 30 26l8-5-22-3z', L) + p('M8 15l22 3 8-5-22-3z', L) + p('M8 7l22 3 8-5-22-3z', L) + p('M22 4v21', 'stroke="var(--mu-acc)" stroke-width="1.6"'),
     walls: r(6, 5, 32, 4, S, 0.9) + r(6, 12, 22, 4, 'fill="none" stroke="currentColor" stroke-opacity=".5" stroke-dasharray="2 2"') + r(6, 19, 27, 4, B, 0.9) + p('M33 11l5 5m0-5-5 5', 'stroke="var(--mu-acc)" stroke-width="1.5"'),
     days: p('M3 18c5-8 8 2 12-4s5 2 7-2', 'stroke="var(--mu-acc)" stroke-width="1.6" fill="none"') + p('M3 22c5-9 8 0 12-5s5 2 7-1 8-9 19-8', L) + p('M3 14c5-6 8 4 12-3s5 3 7-2 8 6 19 9', L) + p('M22 3v22', L + ' stroke-dasharray="2 2"'),
+    fan: p('M4 15c6-1 8-8 14-9s12-1 22-3M4 15c7 0 9-5 16-5s12 1 20-1', 'stroke="var(--mu-up)" stroke-width="1.4" fill="none"') + p('M4 15c5 1 8 5 13 6M4 15c6 0 10 8 17 9', 'stroke="var(--mu-dn)" stroke-width="1.4" fill="none"') + r(2.5, 13.5, 3, 3, 'fill="var(--mu-acc)"'),
+    plan: r(20, 4, 18, 11, UP, 0.35) + r(20, 15, 18, 7, DN, 0.4) + p('M20 15h18', 'stroke="var(--mu-acc)" stroke-width="1.8"') + r(18, 8, 22, 2, DN) + r(6, 12, 3, 6, DN) + r(11, 10, 3, 7, UP),
     candles: p('M9 5v18M18 4v15M27 8v17M36 3v14', L) + r(7, 9, 4, 9, DN) + r(16, 7, 4, 8, UP) + r(25, 12, 4, 9, DN) + r(34, 6, 4, 8, UP),
     life: p('M4 21h10v-5h12v-4h14', 'stroke="var(--mu-up)" stroke-width="1.6" fill="none"') + r(7, 12, 4, 7, UP, 0.55) + r(15, 8, 4, 7, UP) + r(23, 5, 4, 6, UP) + r(38, 4, 3, 8, UP) + r(38, 12, 3, 4, 'fill="currentColor"', 0.4) + r(38, 16, 3, 8, DN),
     weave: p('M7 22V8h7v12h7V6h7v14h7V9', 'stroke="currentColor" stroke-opacity=".7" stroke-width="1.6" fill="none"') + r(6, 11, 9, 2, UP) + r(13, 15, 9, 2, DN) + r(20, 9, 9, 2, UP) + r(27, 16, 9, 2, DN),
@@ -48,7 +51,7 @@
   function ic(k) { return '<svg class="mu-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[k] + '</svg>'; }
 
   /* ---------------------------------------------------------------- the buttons that do the work */
-  var ANG = ['front', 'turned', 'tape', 'profile', 'above', 'ride'], OTH = ['one', 'whole', 'floors', 'walls', 'days'], STY = ['candles', 'life', 'weave', 'blocks', 'two', 'net', 'imb'], VOL = ['prof', 'relief', 'netf', 'call'];
+  var ANG = ['front', 'turned', 'tape', 'profile', 'above', 'ride'], OTH = ['one', 'whole', 'floors', 'walls', 'days'].concat(more() ? ['fan', 'plan'] : []), STY = ['candles', 'life', 'weave', 'blocks', 'two', 'net', 'imb'], VOL = ['prof', 'relief', 'netf', 'call'];
   function src(k) {
     var u = K.V().ui; if (ANG.indexOf(k) >= 0 || OTH.indexOf(k) >= 0) return u.cams.querySelector('[data-k="' + k + '"]'); if (STY.indexOf(k) >= 0 || VOL.indexOf(k) >= 0) return u.sub.querySelector('[data-k="' + k + '"]');
     if (['ours', 'corr', 'otab', 'cut', 'rule'].indexOf(k) >= 0) return K.V().el.querySelector('.m3d-xrow [data-x="' + k + '"]'); return u.tr.querySelector('[data-a="' + k + '"]');
@@ -90,9 +93,9 @@
   /* the free room between the bars, for the camera and the labels: pixels at the top, the right, the bottom and the left */
   function room() {
     if (!U) return null; var V = U.V, o = V.el.getBoundingClientRect(), h = function (e, m) { return e && !e.hidden && e.offsetHeight ? e.getBoundingClientRect()[m] - o[m === 'bottom' ? 'top' : m] : 0; }, t = 8, b = 8, r = 0, l = 0;
-    if (U.ph) { if (U.ly) { var w = U.bar.offsetWidth + 6; if (V.el.dir === 'rtl') l = w; else r = w; } else { b = U.bar.offsetHeight + 6; } t = 34; if (!one() && V.ui.sub.offsetHeight) t += V.ui.sub.offsetHeight + 12; }
+    if (U.ph) { if (U.ly) { var w = U.bar.offsetWidth + 6; if (V.el.dir === 'rtl') l = w; else r = w; } else { b = U.bar.offsetHeight + 6; } t = Math.max(34, U.ly ? 0 : V.ui.leg.offsetHeight + 12); V.el.style.setProperty('--mu-lg', t + 'px'); if (!one() && V.ui.sub.offsetHeight) t += V.ui.sub.offsetHeight + 12; }
     else { t = U.bar.offsetHeight + 16; if (!one() && V.ui.sub.offsetHeight) t += V.ui.sub.offsetHeight + 6; b = (V.ui.leg.offsetHeight || 0) + 14; }
-    if (!V.ui.play.hidden || V.el.querySelector('.pm-repbar')) b += U.ph ? 54 : 46; var mc = [].slice.call(V.el.querySelectorAll('.m3d-mcard')).filter(function (e) { return !e.hidden && e.offsetHeight; })[0]; if (mc) { if (!U.ph || U.ly) { if (V.el.dir === 'rtl') l += mc.offsetWidth + 12; else r += mc.offsetWidth + 12; } else b += mc.offsetHeight + 8; } V.room = { t: t, r: r, b: b, l: l }; return V.room;
+    var rb = V.el.querySelector('.pm-repbar'); if (!V.ui.play.hidden || rb) b += Math.max(U.ph ? 54 : 46, rb ? rb.offsetHeight + 8 : 0); var mc = [].slice.call(V.el.querySelectorAll('.m3d-mcard')).filter(function (e) { return !e.hidden && e.offsetHeight; })[0]; if (mc) { if (!U.ph || U.ly) { if (V.el.dir === 'rtl') l += mc.offsetWidth + 12; else r += mc.offsetWidth + 12; } else b += mc.offsetHeight + 8; } V.room = { t: t, r: r, b: b, l: l }; return V.room;
   }
 
   /* ---------------------------------------------------------------- drawing it */
