@@ -162,26 +162,70 @@ def to_hours(mins):
     return [tuple(by[k]) for k in sorted(by)]
 
 
-def ref_rate(pair):
-    """the site's own daily reference rate for the pair, to find where Dukascopy's integer prices put the point"""
-    def last(code):
+REFS = {}
+
+
+def ref_rate(pair, t):
+    """the site's own daily reference rate for the pair on the day of t, to find where Dukascopy's integer prices put the
+    point. The rate of that same day, never today's: the lira of 2019 read against today's rate put the point one place
+    off, and the whole USDTRY store was ten times too high until 2026-12-25"""
+    def rate(code):
+        if code == "USD":
+            return 1.0
+        if code not in REFS:
+            REFS[code] = load(os.path.join(REF, code + ".json"), {})
+        v = REFS[code].get("v") or []
         try:
-            j = json.load(open(os.path.join(REF, ("USDT" if code == "USD" else code) + ".json"), encoding="utf-8"))
-            v = [x for x in j.get("v") or [] if x]
-            return float(v[-1]) if v else None
+            i = (datetime.datetime.fromtimestamp(t, UTC).date() - datetime.date.fromisoformat(REFS[code]["from"])).days
         except Exception:  # noqa: BLE001
             return None
-    b, q = last(pair[:3]), last(pair[3:])
+        near = [x for x in v[max(0, min(i, len(v) - 1) - 7):max(0, i) + 1] if x]
+        return float(near[-1]) if near and i >= 0 else None
+    b, q = rate(pair[:3]), rate(pair[3:])
     return q / b if b and q else None
 
 
-def scale(pair, sample):
+def off(pair, price, t):
+    """how many places the point of a stored price is off against that day's reference rate (0: right, or no reference)"""
+    r = None if pair in POINT else ref_rate(pair, t)
+    return round(math.log10(price / r)) if r and price > 0 else 0
+
+
+def repair(pair, f):
+    """a store whose point is off is put right in place, row by row; True when something changed"""
+    def tail(tf):
+        d = os.path.join(OUT, pair, tf)
+        fs = sorted(n for n in os.listdir(d) if n.endswith(".json")) if os.path.isdir(d) else []
+        return (load(os.path.join(d, fs[-1]), []) or [None])[-1] if fs else None
+    if not any(r and off(pair, r[4], r[0]) for r in map(tail, ("15m", "1h", "1d"))):
+        return False
+    n = 0
+    for tf in ("15m", "1h", "1d"):
+        d = os.path.join(OUT, pair, tf)
+        for fn in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+            p = os.path.join(d, fn)
+            rows, hit = load(p, []), 0
+            for r in rows:
+                k = off(pair, r[4], r[0])
+                if k:
+                    r[1:5] = [num(x / 10 ** k) for x in r[1:5]]
+                    hit += 1
+            if hit:
+                n += hit
+                with open(p, "w", encoding="utf-8") as g:
+                    json.dump(rows, g, separators=(",", ":"))
+    f.pop("pt", None)                                   # read again from the next prices
+    print(f"[fxo] {pair}: the point of {n} stored candles put right")
+    return n > 0
+
+
+def scale(pair, sample, t):
     """Dukascopy's prices are integers in points: 1e-3 for yen pairs, 1e-5 for the rest; checked against the
-    reference rate, so a pair quoted with other decimals is still read right"""
+    reference rate of the same day, so a pair quoted with other decimals is still read right"""
     if pair in POINT:
         return POINT[pair]
     d = 1e3 if pair.endswith("JPY") else 1e5
-    r = ref_rate(pair)
+    r = ref_rate(pair, t)
     if r and sample:
         k = round(math.log10(sample / d / r))
         if k:
@@ -349,7 +393,7 @@ def run_pair(pair, F):
     for iso in sorted(f.get("miss") or {}):
         rows = read_day(pair, datetime.date.fromisoformat(iso), f)
         if rows and d is None:
-            d = f["pt"] = scale(pair, rows[-1][4])
+            d = f["pt"] = scale(pair, rows[-1][4], rows[-1][0])
         if rows:
             store(pair, rows, d)
             changed = True
@@ -380,7 +424,7 @@ def run_pair(pair, F):
             t0 = int(datetime.datetime(y, m, 1, tzinfo=UTC).timestamp())
             rows = candles(raw, t0, 0)
         if rows and d is None:
-            d = f["pt"] = scale(pair, rows[-1][4])
+            d = f["pt"] = scale(pair, rows[-1][4], rows[-1][0])
         if rows:
             store(pair, rows, d)
             changed = True
@@ -408,7 +452,7 @@ def run_pair(pair, F):
         else:
             rows = read_day(pair, day, f)
         if rows and d is None:
-            d = f["pt"] = scale(pair, rows[-1][4])
+            d = f["pt"] = scale(pair, rows[-1][4], rows[-1][0])
         if rows:
             store(pair, rows, d)
             changed = True
@@ -438,7 +482,7 @@ def run_pair(pair, F):
             if raw:
                 rows = ticks_hour(raw, t)
                 if rows and d is None:
-                    d = f["pt"] = scale(pair, rows[-1][4])
+                    d = f["pt"] = scale(pair, rows[-1][4], rows[-1][0])
                 if rows:
                     store(pair, rows, d)
                     changed = True
@@ -461,7 +505,8 @@ def main():
     done = 0
     try:
         for pair in PAIRS:
-            if run_pair(pair, F):
+            fixed = repair(pair, F.setdefault(pair, {}))
+            if run_pair(pair, F) or fixed:
                 build_daily(pair)
             for tf in ("15m", "1h", "1d"):
                 sp = span(pair, tf)

@@ -216,12 +216,49 @@ def _at(col, i):
     return float(x) if isinstance(x, (int, float)) and x == x and x > 0 else None
 
 
+def second(key):
+    """{day: value} of the same figure from another source the site already keeps, for the days the first one does not
+    have (blockchain.com's charts stood still on 2026-12-08). Difficulty: mempool.space's retargets, data/btcinfo.json;
+    hash rate: Coin Metrics, data/obs/chain_btc.json. Miner revenue has none: the other source counts it 8% lower"""
+    out = {}
+    if key == "DIFF":
+        steps = sorted((int(r[0]), float(r[2]) / 1e12) for r in (load(os.path.join(ROOT, "data", "btcinfo.json"), {}) or {}).get("diff") or [] if r[0] and r[2])
+        day = steps[0][0] - steps[0][0] % 86400 + 86400 if steps else 0
+        made = (load(os.path.join(ROOT, "data", "btcinfo.json"), {}) or {}).get("t") or ""
+        end = datetime.fromisoformat(made.replace("Z", "+00:00")).timestamp() if made else 0
+        while steps and day + 86400 <= end:
+            out[day] = [d for t, d in steps if t <= day + 86400][-1]
+            day += 86400
+    elif key == "HRATE":
+        c = load(os.path.join(ROOT, "data", "obs", "chain_btc.json"), {}) or {}
+        col = (c.get("cols") or {}).get("hash")
+        if c.get("t0") and col:
+            base = int(datetime.strptime(c["t0"], "%Y-%m-%d").replace(tzinfo=timezone.utc).timestamp())
+            for i in range(max(0, int(c.get("n") or 0) - 200), int(c.get("n") or 0)):
+                v = _at(col, i)
+                if v:
+                    out[base + i * 86400] = v / 1e6
+    return out
+
+
+def fill_gap(key, got):
+    """the days after the last one of `got`, from second(); only when both agree within 3% on the days they share"""
+    if key not in ("DIFF", "HRATE") or not got:
+        return got
+    a, b = {t - t % 86400: v for t, v in got}, second(key)
+    both = sorted(t for t in b if t in a)[-10:]
+    if len(both) < 5 or sum(abs(b[t] / a[t] - 1) < 0.03 for t in both) < len(both) - 2:
+        return got
+    return got + [(t, b[t]) for t in sorted(b) if t > max(a)]
+
+
 def daily_values(key):
     """[(day, value)] oldest first, from the index's own free source"""
     if key in BC_CHART:
         chart, div = BC_CHART[key]
         # blockchain.com gives difficulty plain, the hash rate in TH/s (shown here in EH/s) and revenue in dollars
         got = [(_ts(r["x"]), float(r["y"]) / div) for r in _json(BC_URL % chart)["values"]]
+        got = fill_gap(key, got)
     elif key == "RCAP":
         # the realised value is not in Coin Metrics' free tier, but the site already keeps the daily price, supply and
         # MVRV of the same source in data/obs/chain_btc.json, and realised = price x supply / MVRV

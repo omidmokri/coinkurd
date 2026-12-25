@@ -161,7 +161,7 @@
   function fxPrices() {
     if (!FXW.length || document.hidden) return;
     last().catch(function () { }).then(function () {
-      FXW.forEach(function (s) { var v = SITE[s], t = D[s]; if (v && t && t.t >= v[5] * 1000) return; if (v) P._tkPut(s, { c: v[0], o: v[1], h: v[2], l: v[3], q: 0, src: 'fx2', t: v[5] * 1000 }); else fill(s); });
+      FXW.forEach(function (s) { var v = SITE[s], t = D[s]; if (v && t && (t.t > v[5] * 1000 || (!t.kept && t.t === v[5] * 1000))) return; if (v) P._tkPut(s, { c: v[0], o: v[1], h: v[2], l: v[3], q: 0, src: 'fx2', t: v[5] * 1000 }); else fill(s); });
       ((P.app && P.app.cells && P.app.cells()) || []).forEach(function (c) {      /* a chart of it that is open knows best */
         var s = c.cfg && c.cfg.sym, b = c.bars && c.bars[c.bars.length - 1], tf = c.cfg && P.parseTF(c.cfg.tf);
         if (b && tf && tf.sec < 86400 && FXW.indexOf(s) >= 0) fxPut(s, b.c, Math.min(Date.now(), (b.t + tf.sec) * 1000));

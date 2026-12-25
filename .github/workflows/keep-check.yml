@@ -16,7 +16,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - run: python3 tests/test_last_prices.py && python3 tests/test_data_keep.py
+      - run: python3 tests/test_last_prices.py && python3 tests/test_fx_point.py && python3 tests/test_data_keep.py
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 15

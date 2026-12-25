@@ -137,6 +137,18 @@ def closes(by, now):
     return [min(int(by[-1][0]) + 86400, now), c, p, max(c, p), min(c, p)]
 
 
+def sane(pair, v):
+    """a pair's price only when it is near the reference rate of the two currencies (a second, separate source): a
+    price with its point in the wrong place never reaches the list. No reference (gold, silver): as it is"""
+    def rate(code):
+        w = [x for x in (load("fx", code + ".json") or {}).get("v") or [] if ok(x)] if code != "USD" else [1.0]
+        return w[-1] if w else None
+    a, b = rate(pair[:3]), rate(pair[3:])
+    if v and a and b and not 0.6 < v[1] * a / b < 1.7:
+        raise ValueError("%s is far from the reference rate %.6g" % (v[1], b / a))
+    return v
+
+
 def collect(now):
     out = {}
 
@@ -150,7 +162,7 @@ def collect(now):
             out[sym] = v
 
     for pair in sorted((load("fxo", "index.json") or {}).get("s") or {}):
-        put("FX_" + pair, lambda: newest(("fxo", pair), (("15m", 900), ("1h", 3600)), fx_day))
+        put("FX_" + pair, lambda: sane(pair, newest(("fxo", pair), (("15m", 900), ("1h", 3600)), fx_day)))
     latest, usdt = load("fx", "latest.json"), load("fx", "USDT.json")
     for pair in REF:
         put("FX_" + pair, lambda: reference(pair[3:], latest, usdt, stamp((latest or {}).get("at"), now)))
