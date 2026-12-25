@@ -7,8 +7,8 @@
                    volume is spread over the prices that minute traded at, in proportion: a price row is exact to the
                    minute, not to the trade. From the moment the view is open, every public trade (Binance's trade
                    stream; Bybit's where Binance does not answer) is added at its own price instead.
-     liquidations  Binance futures' and Bybit's public liquidation streams, from the moment the view is open: no free
-                   source keeps old ones.
+     liquidations  Binance futures' and Bybit's public liquidation streams, from the moment the view is open; for BTC, ETH and SOL
+                   also the biggest of the last day, which the site's own server listens to (no free source keeps old ones).
      the book      Binance's public order book (5000 levels a side), read when "ahead" is switched on.
      the cone      the coin's own realised volatility: ±1 and ±2 standard deviations of its recent moves, widening with the
                    square root of time. A range of usual moves, not a forecast.
@@ -32,7 +32,7 @@
   var TOGS = ['prof', 'relief', 'call', 'netf'];
   var FOC = ['style', 'prof', 'relief', 'call', 'netf'];   /* what the strategy layer keeps apart: its own look of the chart, and the one before it */
   var RATIO = 4;                       /* an imbalance: one side traded at least 4 times the other at one price */
-  var WX = 120, HY = 56, DZ = 13;      /* scene units: the span's width, the price range's height, the longest volume bar */
+  var WX = 120, HY0 = 56, HY = HY0, DZ = 13;      /* scene units: the span's width, the price range's height, the longest volume bar */
   var REDUCE = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)');
   var MOBILE = window.matchMedia && matchMedia('(max-width: 760px), (pointer: coarse)').matches;
 
@@ -43,6 +43,9 @@
   function $$(s, r) { return Array.prototype.slice.call((r || d).querySelectorAll(s)); }
   /* the start of the bar that holds time t: weeks start on Monday 00:00 UTC, as on the chart and at Binance (the epoch was a Thursday) */
   function floorT(t, sec) { var off = sec % 604800 === 0 ? 345600 : 0; return Math.floor((t - off) / sec) * sec + off; }
+  /* the new face (m3u.js): shown to the owner first; until his word it is only on where ek_m3u is set */
+  var NU = null;
+  function nu() { if (NU == null) { try { NU = localStorage.getItem('ek_m3u') === '1'; } catch (e) { NU = false; } } return NU; }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function num(v) { v = +v; return isFinite(v) ? v : NaN; }
   function fp(p) { return P.fmt ? P.fmt(p) : (+p).toFixed(2); }
@@ -108,6 +111,7 @@
   function loadX() {
     if (P.m3x) return Promise.resolve(); if (xP) return xP;
     xP = new Promise(function (res) { var s = d.createElement('script'); s.src = '/assets/pro/m3x.js?v=' + P.M3D_V; s.async = true; s.onload = function () { if (P.m3x) P.m3x.init(K); res(); }; s.onerror = function () { xP = null; res(); }; d.head.appendChild(s); });
+    xP = Promise.all([xP, loadMd('m3r'), nu() ? loadMd('m3u') : 0]).then(function () { });      /* and the bar replay */
     return xP;
   }
   /* the price form Warp and Weft (m3w.js + tarpod.js) comes only when it is picked; until then, and where the finer candles are missing, plain candles stand in */
@@ -145,11 +149,11 @@
   function krow(k) { return { t: Math.floor(k[0] / 1000), o: +k[1], h: +k[2], l: +k[3], c: +k[4], v: +k[5], tb: +k[9], n: +k[8] }; }
   function kOk(b) { return b.t > 0 && b.h >= b.l && b.l > 0 && isFinite(b.o + b.c + b.v) && b.v >= 0 && isFinite(b.tb) && b.tb >= 0 && b.tb <= b.v * 1.0001 + 1e-12; }
   var KC = {};   /* finished candles are kept for the session: reopening the view does not read them again */
-  function klines(pair, iv, startS, endS, onProg, src) {
+  function klines(pair, iv, startS, endS, onProg, src, nk) {      /* nk: a past stretch, not kept (it would push out what the live view reads) */
     var sec = IV[iv], out = [], from = startS, pages = Math.max(1, Math.ceil((endS - startS) / sec / 1000)), page = 0;
     var base = src === 'f' ? FAPI + 'klines?symbol=' : API + 'klines?symbol=', lim = 1000;
     var key = src + '|' + pair + '|' + iv;
-    var have = KC[key] || [];
+    var have = nk ? [] : KC[key] || [];
     /* reuse what was read before for the same span */
     if (have.length && have[0].t <= startS) {
       out = have.filter(function (b) { return b.t >= startS; });
@@ -158,21 +162,19 @@
       from = out.length ? out[out.length - 1].t + sec : startS;
       pages = Math.max(1, Math.ceil((endS - from) / sec / 1000));
     }
-    function next() {
-      if (from >= endS) return Promise.resolve(out);
-      var u = base + pair + '&interval=' + iv + '&limit=' + lim + '&startTime=' + from * 1000 + '&endTime=' + (endS * 1000 - 1);
-      return getJSON(u, 15000).then(function (a) {
-        if (!Array.isArray(a)) throw new Error('bad answer');
-        var r = a.map(krow).filter(kOk);
-        page++; if (onProg) onProg(page, pages);
-        if (!r.length) return out;
-        r.forEach(function (b) { if (!out.length || b.t > out[out.length - 1].t) out.push(b); });
-        from = r[r.length - 1].t + sec;
-        if (r.length < lim) return out;
-        return next();
+    /* the pages are read side by side, five at a time, and put together in their order */
+    var parts = [], q = [], todo = 0; for (var f = from; f < endS; f += sec * lim) q.push(f); pages = q.length;
+    function one() {
+      if (todo >= q.length) return Promise.resolve(); var k = todo++, a0 = q[k];
+      return getJSON(base + pair + '&interval=' + iv + '&limit=' + lim + '&startTime=' + a0 * 1000 + '&endTime=' + (Math.min(endS, a0 + sec * lim) * 1000 - 1), 15000).then(function (a) {
+        if (!Array.isArray(a)) throw new Error('bad answer'); parts[k] = a.map(krow).filter(kOk); page++; if (onProg) onProg(page, pages); return one();
       });
     }
-    return next().then(function (r) { KC[key] = r.slice(); return r; });
+    var run = []; for (var w = 0; w < 5; w++) run.push(one());
+    return Promise.all(run).then(function () {
+      parts.forEach(function (r) { r.forEach(function (b) { if (!out.length || b.t > out[out.length - 1].t) out.push(b); }); });
+      if (!nk) KC[key] = out.slice(); return out;
+    });
   }
   /* which host answers: Binance spot first (it carries the bought volume), then Binance futures */
   var HOSTP = {};
@@ -235,7 +237,8 @@
   function spanBars(sec) { return sec <= 60 ? 360 : sec <= 300 ? 288 : sec <= 900 ? 288 : sec <= 3600 ? 264 : sec <= 14400 ? 240 : sec <= 86400 ? 240 : 156; }
 
   /* ---------------------------------------------------------------- live: trades, liquidations, the book */
-  var LIVE = { sym: null, ws: [], liq: [], timers: [] };
+  var LIVE = { sym: null, ws: [], liq: [], timers: [], old: [], since: 0 };
+  var LQ_SRV = 'https://walls.77-216-236-152.sslip.io/liqs?s=', LQ_P = { BTCUSDT: 1, ETHUSDT: 1, SOLUSDT: 1 };      /* the last day of liquidations, kept on the owner's server (server/walls/liqs.mjs); without it the view knows those since it was opened */
   function closeLive() {
     LIVE.ws.forEach(function (w) { try { w.onclose = null; w.close(); } catch (e) { } }); LIVE.ws = [];
     LIVE.timers.forEach(clearInterval); LIVE.timers = []; LIVE.sym = null;
@@ -268,6 +271,11 @@
   }
   /* liquidations: Binance futures (at most one per coin per second) and Bybit (all of them) */
   function openLiq(pair, onChange) {
+    LIVE.old = []; LIVE.since = 0; var at0 = Date.now() / 1000;
+    if (LQ_P[pair]) getJSON(LQ_SRV + pair, 9000).then(function (j) {
+      if (!j || j.s !== pair || !Array.isArray(j.big) || LIVE.sym !== pair) return;
+      LIVE.old = j.big.filter(function (x) { return Array.isArray(x) && x[0] > 0 && x[0] <= at0 && x[1] > 0 && x[2] > 0; }).map(function (x) { return { t: +x[0], p: +x[1], usd: +x[2], side: x[3] ? 'short' : 'long', v: x[4] ? 'by' : 'bn' }; }); LIVE.since = +j.since || 0; if (LIVE.old.length) onChange();
+    }, function () { });
     function push(x) { LIVE.liq.push(x); if (LIVE.liq.length > 600) LIVE.liq.shift(); onChange(); }
     sock(WS_BNF + pair.toLowerCase() + '@forceOrder', null, function (j) {
       var o = j && j.o; if (!o) return; var p = +o.ap || +o.p, q = +o.z || +o.q;
@@ -289,13 +297,27 @@
   }
 
   /* ---------------------------------------------------------------- one market: everything the scene needs */
-  function loadOne(cell, prog) {
+  function head(cell) {
     var sym = cell.cfg.sym, inst = P.inst ? P.inst(sym) : null, sec = cell.tfSec ? cell.tfSec() : 3600;
     var pair = inst && (inst.kind === 'usdt' || inst.kind === 'xq') && P.bsym ? P.bsym(sym) : (/^[A-Z0-9]{1,12}$/.test(sym) ? sym + 'USDT' : null);
     if (inst && inst.kind && inst.kind !== 'usdt' && inst.kind !== 'xq') pair = null;
     var tfSec = IV[ivName(sec)] ? sec : Object.keys(IV).map(function (k) { return IV[k]; }).filter(function (x) { return x <= sec; }).pop() || 60;
-    var nb = spanBars(tfSec), now = Math.floor(Date.now() / 1000), end = floorT(now, tfSec) + tfSec, start = end - nb * tfSec;
+    var nb = spanBars(tfSec); if (nu() && P.m3u && P.m3u.phone() && innerWidth < innerHeight) nb = Math.round(nb * 0.5);      /* held upright: half as many candles, each wide enough to be seen */
+    var now = Math.floor(Date.now() / 1000), end = floorT(now, tfSec) + tfSec, start = end - nb * tfSec;
     var M = { sym: sym, pair: pair, coin: inst && inst.base ? inst.base : sym, tfSec: tfSec, t0: start, t1: end, trades: {}, src: null, fp: false, live: null };
+    if (!pair || !SYM_OK.test(pair)) M.pair = null;
+    return { M: M, nb: nb, start: start, end: end, iv: baseIv };
+  }
+  function bounds1(M) { var lo = Infinity, hi = -Infinity; M.base.forEach(function (b) { if (b.l < lo) lo = b.l; if (b.h > hi) hi = b.h; }); M.lo = lo; M.hi = hi; M.step = niceStep((hi - lo) / (MOBILE ? 70 : 110)); return M; }
+  /* the candles the flat chart already has, at once: they stand there while the finer ones are read */
+  function quick(cell) {
+    if (cell.blind || !cell.tfSec) return null; var h = head(cell), M = h.M; if (cell.replay) return P.m3r ? P.m3r.quick(cell, h) : null; if (!M.pair || M.tfSec !== cell.tfSec()) return null;
+    var B = (cell.bars || []).filter(function (b) { return b.t >= h.start && b.h >= b.l && b.l > 0; }); if (B.length < 24) return null;
+    M.base = B.map(function (b) { return { t: b.t, o: b.o, h: b.h, l: b.l, c: b.c, v: b.v || 0, tb: NaN, n: 0 }; }); M.baseSec = M.tfSec; M.t0 = B[0].t; M.src = 'chart'; M.soon = true; return bounds1(M);
+  }
+  function loadOne(cell, prog) {
+    var H = head(cell), M = H.M, start = H.start, end = H.end, nb = H.nb, tfSec = M.tfSec, pair = M.pair;
+    if (cell.replay && P.m3r) return P.m3r.load(cell, H, prog);
     function fromChart() {
       var bars = (cell.bars || []).filter(function (b) { return b.t >= start; });
       if (bars.length < 3) bars = (cell.bars || []).slice(-nb);
@@ -304,7 +326,7 @@
       M.baseSec = tfSec; M.t0 = M.base[0].t; M.t1 = M.base[M.base.length - 1].t + tfSec; M.fp = M.base.every(function (b) { return isFinite(b.tb); }) && false; M.src = 'chart';
       return M;
     }
-    if (!pair || !SYM_OK.test(pair)) return Promise.resolve(fromChart());
+    if (!pair) return Promise.resolve(bounds1(fromChart()));
     return pickSrc().then(function (src) {
       if (!src) return fromChart();
       var biv = baseIv(end - start); M.baseSec = IV[biv]; M.src = src;
@@ -313,11 +335,7 @@
         if (rows.length < 3) return fromChart();
         M.base = rows; M.fp = true; M.t0 = rows[0].t; return M;
       }, function () { return fromChart(); });
-    }).then(function (M) {
-      var lo = Infinity, hi = -Infinity; M.base.forEach(function (b) { if (b.l < lo) lo = b.l; if (b.h > hi) hi = b.h; });
-      M.lo = lo; M.hi = hi; M.step = niceStep((hi - lo) / (MOBILE ? 70 : 110));
-      return M;
-    });
+    }).then(bounds1);
   }
 
   /* ---------------------------------------------------------------- the whole market */
@@ -403,6 +421,14 @@
   /* ---------------------------------------------------------------- the scene */
   var V = null;   /* the open view */
   function palette() {
+    var q = palette0(); if (!nu()) return q;
+    /* one meaning for each colour, in every view: see m3d.css */
+    return Object.assign(q, q.light ? { buy: '#0b6bcb', sell: '#c8371f', buyHi: '#0a5cb0', sellHi: '#ad2c17', liq: '#a87400', poc: '#6b46d6', mid: '#a9afb9', gridA: 0.055, wick: '#6b7078' } : { buy: '#38a8ff', sell: '#ff6a55', buyHi: '#6cc0ff', sellHi: '#ff8c7a', liq: '#ffd24a', poc: '#b9a2ff', mid: '#5a6474', gridA: 0.042, wick: '#8b94a4' });
+  }
+  /* who was stronger at a price: not a mixture of the two colours (half and half would be purple, which is neither) but from grey to the stronger side's own.
+     Most prices are traded nearly half and half, so a share of 60 % already carries the full colour */
+  function sided(share, vol, B, S, N) { var k = clamp((share - 0.5) / 0.1, -1, 1), a = Math.pow(Math.abs(k), 0.75); return N.clone().lerp(k > 0 ? B : S, 0.15 + 0.85 * a).multiplyScalar(0.78 + 0.42 * clamp(vol, 0, 1)); }
+  function palette0() {
     var lk = A.st().look || {}, light = false, m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(lk.bg || '');
     if (m) light = (parseInt(m[1], 16) * 299 + parseInt(m[2], 16) * 587 + parseInt(m[3], 16) * 114) / 1000 > 140;
     var bg = m ? '#' + m[1] + m[2] + m[3] : '#0b0b0d';
@@ -413,9 +439,43 @@
   }
   function col(hex) { return new THREE.Color(hex); }
   function mix(a, b, t) { return a.clone().lerp(b, clamp(t, 0, 1)); }
-  var BOX = null, SPH = null;
+  var BOX = null, SPH = null, BOXS = [];
+  /* the same box with only the sides the eye can meet: a side turned away from the camera in every one of a mesh's boxes is not sent to the graphics card.
+     The picture is the same to the pixel, and a view has about a third less to work through. Bits: +x 1, −x 2, +y 4, −y 8, +z 16, −z 32 */
+  function boxOf(k) {
+    if (BOXS[k]) return BOXS[k]; var g = new THREE.BufferGeometry(), a = BOX.index.array, ix = []; ['position', 'normal', 'uv'].forEach(function (n) { g.setAttribute(n, BOX.attributes[n]); });
+    for (var f = 0; f < 6; f++) if (k >> f & 1) for (var i = 0; i < 6; i++) ix.push(a[f * 6 + i]); g.setIndex(ix); g.userData.keep = true; return BOXS[k] = g;
+  }
+  /* some graphics drivers, and every machine without a graphics card, take each box of an instanced mesh as a draw of its own (measured: 5 to 6 times slower): the boxes are poured into one piece, drawn at once. The instanced one stays, unseen, for the pointer */
+  function pour(m) {
+    var n = m.userData.n, P0 = BOX.attributes.position.array, N0 = BOX.attributes.normal.array, I0 = BOX.index.array, M = m.instanceMatrix.array, C0 = m.instanceColor.array;
+    var p = new Float32Array(n * 72), q = new Int8Array(n * 72), c = new Uint8Array(n * 72), ix = new Uint32Array(n * 36), U = [], i, k, a, o;
+    for (i = 0; i < n; i++) {
+      o = i * 72; a = i * 16; var r = C0[i * 3] * 255, g = C0[i * 3 + 1] * 255, b = C0[i * 3 + 2] * 255;
+      for (var f = 0; f < 3; f++) { var x = M[a + f * 4], y = M[a + f * 4 + 1], z = M[a + f * 4 + 2], L = Math.sqrt(x * x + y * y + z * z) || 1; U[f * 3] = x / L * 127; U[f * 3 + 1] = y / L * 127; U[f * 3 + 2] = z / L * 127; }
+      for (k = 0; k < 24; k++) {
+        var j = o + k * 3, X = P0[k * 3], Y = P0[k * 3 + 1], Z = P0[k * 3 + 2], ax = N0[k * 3] ? 0 : N0[k * 3 + 1] ? 3 : 6, sg = N0[k * 3] + N0[k * 3 + 1] + N0[k * 3 + 2];
+        for (f = 0; f < 3; f++) { p[j + f] = X * M[a + f] + Y * M[a + 4 + f] + Z * M[a + 8 + f] + M[a + 12 + f]; q[j + f] = U[ax + f] * sg; }
+        c[j] = Math.min(255, r); c[j + 1] = Math.min(255, g); c[j + 2] = Math.min(255, b);
+      }
+      for (k = 0; k < 36; k++) ix[i * 36 + k] = I0[k] + i * 24;
+    }
+    var G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.BufferAttribute(p, 3)); G.setAttribute('normal', new THREE.BufferAttribute(q, 3, true)); G.setAttribute('color', new THREE.BufferAttribute(c, 3, true)); G.setIndex(new THREE.BufferAttribute(ix, 1));
+    var mt = m.material.clone(); mt.vertexColors = true; var t = new THREE.Mesh(G, mt); t.frustumCulled = false; t.renderOrder = m.renderOrder; m.userData.twin = t; m.layers.set(1); return t;
+  }
+  function trim() {
+    var c = V.cam.position, add = null; V.root.children.forEach(function (m) {
+      if (m.isInstancedMesh) {
+        var tw = m.userData.twin; if (!tw && m.visible && m.userData.n > 60 && m.userData.n <= 15000 && m.geometry !== SPH && (m.geometry === BOX || m.geometry.userData.keep)) { tw = pour(m); (add || (add = [])).push(tw); }
+        if (tw) { tw.visible = m.visible; tw.geometry.setDrawRange(0, m.count * 36); return; }
+      }
+      var b = m.userData.b; if (!b || !m.count || !m.visible || !(m.geometry === BOX || m.geometry.userData.keep)) return;
+      var k = (c.x > b[0] ? 1 : 0) | (c.x < b[1] ? 2 : 0) | (c.y > b[2] ? 4 : 0) | (c.y < b[3] ? 8 : 0) | (c.z > b[4] ? 16 : 0) | (c.z < b[5] ? 32 : 0); m.geometry = boxOf(k || 63);
+    });
+    if (add) add.forEach(function (t) { V.root.add(t); });
+  }
   function boxes(n, mat) {
-    if (!BOX) BOX = new THREE.BoxGeometry(1, 1, 1);
+    if (!BOX) { BOX = new THREE.BoxGeometry(1, 1, 1); BOXS[63] = BOX; }
     var m = new THREE.InstancedMesh(BOX, mat, Math.max(1, n)); m.count = 0;
     m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     m.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(Math.max(1, n) * 3), 3);
@@ -428,8 +488,10 @@
     var i = m.count; if (i >= m.instanceMatrix.count) return;
     _v.set(x, y, z); _s.set(Math.max(sx, 1e-4), Math.max(sy, 1e-4), Math.max(sz, 1e-4)); _m4.compose(_v, _q, _s);
     m.setMatrixAt(i, _m4); m.setColorAt(i, c); m.userData.t[i] = t; m.userData.info[i] = info; m.count = i + 1;
+    var b = m.userData.b, hx = _s.x / 2, hy = _s.y / 2, hz = _s.z / 2; if (!b) { if (m.material.side) return; b = m.userData.b = [Infinity, -Infinity, Infinity, -Infinity, Infinity, -Infinity]; }
+    if (x + hx < b[0]) b[0] = x + hx; if (x - hx > b[1]) b[1] = x - hx; if (y + hy < b[2]) b[2] = y + hy; if (y - hy > b[3]) b[3] = y - hy; if (z + hz < b[4]) b[4] = z + hz; if (z - hz > b[5]) b[5] = z - hz;
   }
-  function done(m) { m.userData.n = m.count; m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; return m; }
+  function done(m) { var w = m.userData.twin; if (w) { if (w.parent) w.parent.remove(w); w.geometry.dispose(); w.material.dispose(); m.userData.twin = null; m.layers.set(0); } m.userData.n = m.count; m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; return m; }
   function lam(o) { return new THREE.MeshLambertMaterial(Object.assign({ color: 0xffffff }, o || {})); }
   function basic(o) { return new THREE.MeshBasicMaterial(Object.assign({ color: 0xffffff }, o || {})); }
   function lines(pos, colors, o) {
@@ -441,7 +503,7 @@
   function clearRoot() {
     if (!V || !V.root) return;
     V.root.traverse(function (o) {
-      if (o.geometry && o.geometry !== BOX && o.geometry !== SPH) o.geometry.dispose();
+      if (o.geometry && !o.geometry.userData.keep && o.geometry !== BOX && o.geometry !== SPH) o.geometry.dispose();
       if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(function (m) { if (m.map) m.map.dispose(); m.dispose(); });
     });
     V.scene.remove(V.root); V.root = new THREE.Group(); V.scene.add(V.root);
@@ -460,7 +522,14 @@
   /* ---------------------------------------------------------------- one market in 3D */
   function pctile(arr, q) { if (!arr.length) return 1; var a = arr.slice().sort(function (x, y) { return x - y; }); return a[Math.min(a.length - 1, Math.floor(q * (a.length - 1)))] || 1; }
   function aheadSec(M) { var span = M.t1 - M.t0, s = Math.max(M.tfSec * 12, span * 0.22); return s >= 86400 ? Math.round(s / 86400) * 86400 : Math.ceil(s / 3600) * 3600; }
+  /* a phone held upright gets a narrower scene, so that everything in it stands larger */
+  function setWX() { WX = nu() && P.m3u && P.m3u.phone() && innerWidth < innerHeight ? 68 : 120; K.WX = WX; DZ = wantDZ(); K.DZ = DZ; }
+  /* from above and from the side the amounts are what one looks at: there they are drawn longer */
+  function wantDZ() { return !nu() ? 13 : WX < 100 ? 19 : V.mode === 'one' && (V.cam_ === 'above' || V.cam_ === 'profile') ? 26 : 13; }
   function mapOne() {
+    setWX();
+    /* a phone held upright: the picture grows tall instead of shrinking to the width */
+    if (nu() && P.m3u) { var rm = P.m3u.room() || { t: 0, r: 0, b: 0, l: 0 }, fw = V.cv.clientWidth - rm.l - rm.r, fh = V.cv.clientHeight - rm.t - rm.b; HY = clamp(WX * 1.16 * fh / Math.max(1, fw) * (P.m3u.phone() ? 0.92 : 0.76), 46, 205); K.HY = HY; }
     var M = V.M, span = M.t1 - M.t0, ah = C.ahead ? aheadSec(M) : 0;
     var lo = M.lo, hi = M.hi, pad = (hi - lo) * 0.04 || hi * 0.01;
     if (ah && V.cone) { lo = Math.min(lo, V.cone.lo2); hi = Math.max(hi, V.cone.hi2); }
@@ -472,11 +541,11 @@
     V.ext = { x0: -WX / 2, x1: WX / 2 + ah / span * WX + Math.max(P.m3x ? P.m3x.margin() : 0, living() ? WX * 0.05 : 0), y0: -HY / 2, y1: HY / 2, z0: -DZ - 6, z1: DZ + 2, floor: -HY / 2 - 3, ah: ah, lo: lo, hi: hi };
   }
   function buildOne() {
-    clearRoot();
-    var M = V.M, pal = V.pal, cs = V.colSec, cols = V.cache[cs] || (V.cache[cs] = columns(M, cs)), now = Date.now() / 1000;
+    var tb0 = performance.now(); clearRoot();
+    var M = V.M, pal = V.pal, cs = V.colSec, cols = M.rp ? P.m3r.cols(M, cs) : V.cache[cs] || (V.cache[cs] = columns(M, cs)), now = M.rp ? M.now : Date.now() / 1000;
     V.cols = cols; mapOne();
     var X = V.X, Y = V.Y, E = V.ext, span = M.t1 - M.t0, cw = cs / span * WX, rowH = M.step / (E.hi - E.lo) * HY, root = V.root, k, i, c;
-    var cBuy = col(pal.buy), cSell = col(pal.sell), cBuyHi = col(pal.buyHi), cSellHi = col(pal.sellHi), cUp = col(pal.up), cDn = col(pal.dn), cMid = mix(cBuy, cSell, 0.5), cW = col(pal.wick);
+    var cBuy = col(pal.buy), cSell = col(pal.sell), cBuyHi = col(pal.buyHi), cSellHi = col(pal.sellHi), cUp = col(pal.up), cDn = col(pal.dn), cMid = nu() ? col(pal.mid) : mix(cBuy, cSell, 0.5), cW = col(pal.wick), cN = col(pal.mid || '#777777');
     /* scale: the 98th percentile of a price row's volume is a full-length bar (one huge print must not flatten the rest) */
     var rowV = [], netV = [], colV = [];
     cols.forEach(function (c) { colV.push(c.v); for (var j = 0; j < c.ks.length; j++) { rowV.push(c.bs[j] + c.ss[j]); netV.push(Math.abs(c.bs[j] - c.ss[j])); } });
@@ -510,7 +579,7 @@
           var hgt = rowH * 0.86, share = b / v;
           if (C.style === 'blocks') {
             var L = clamp(v / vmax, 0.02, 1.15) * DZ;
-            put(fpm, x, y, -L / 2 + 0.3, bw, hgt, L, mix(cSell, cBuy, share).multiplyScalar(0.6 + 0.5 * clamp(v / vmax, 0, 1)), c.t, info);
+            put(fpm, x, y, -L / 2 + 0.3, bw, hgt, L, nu() ? sided(share, v / vmax, cBuy, cSell, cN) : mix(cSell, cBuy, share).multiplyScalar(0.6 + 0.5 * clamp(v / vmax, 0, 1)), c.t, info);
           } else if (two) {
             var lb = clamp(b / vmax, 0, 1.15) * DZ * 0.62, lsd = clamp(s / vmax, 0, 1.15) * DZ * 0.62;
             if (lb > 0.01) put(fpm, x, y, lb / 2 + 0.05, bw, hgt, lb, cBuy, c.t, info);
@@ -549,9 +618,10 @@
     if (M.fp && C.call) callouts();
     if (C.netf) netFigures();
     if (P.m3x) P.m3x.build();
+    if (M.rp) P.m3r.deco();
     priceTag();
     legend();
-    V.dirty = true;
+    V.dirty = true; V.built = true; V.buildMs = performance.now() - tb0;
   }
   /* prices and days: a back wall of price lines, floor lines at each day, labels in the page's own font */
   function niceTicks(lo, hi, n) { var st = niceStep((hi - lo) / n), out = []; for (var p = Math.ceil(lo / st) * st; p <= hi + 1e-9; p += st) out.push(+p.toPrecision(10)); return out; }
@@ -568,11 +638,12 @@
   }
   function gridOne() {
     var E = V.ext, M = V.M, pal = V.pal, pos = [], ticks = niceTicks(E.lo, E.hi, MOBILE ? 6 : 9), zb = E.z0, X = V.X, Y = V.Y;
-    ticks.forEach(function (p) { var y = Y(p); pos.push(E.x0, y, zb, E.x1, y, zb); label(E.x0 - 0.8, y, zb, ltr(esc(fp(p).replace(/\.0+$/, ''))), 'm3d-px', 2); });
+    ticks.forEach(function (p) { var y = Y(p); pos.push(E.x0, y, zb, E.x1, y, zb); if (nu()) pos.push(E.x0, y, zb, E.x0, y, E.z1); label(E.x0 - 0.8, y, nu() ? E.z1 : zb, ltr(esc(fp(p).replace(/\.0+$/, ''))), 'm3d-px', nu() ? 12 : 2, null, nu() ? { ax: [zb, E.z1] } : null); });
     var ds = dayStarts(M.t0, M.t1 + E.ah);
     V.days = ds;
-    ds.list.forEach(function (t) {
-      var x = X(t); pos.push(x, E.floor, E.z1, x, E.floor, zb, x, E.floor, zb, x, E.y1, zb);
+    var gn = nu() ? Math.max(1, Math.ceil(ds.list.length / 9)) : 1;
+    ds.list.forEach(function (t, gi) {
+      var x = X(t); if (gi % gn) return; pos.push(x, E.floor, E.z1, x, E.floor, zb, x, E.floor, zb, x, E.y1, zb);
       label(x, E.floor, E.z1 + 0.6, esc(ds.kind === 'm' ? fmon(t) : fday(t)), 'm3d-day', 3, t);
     });
     pos.push(E.x0, E.floor, zb, E.x1, E.floor, zb, E.x0, E.floor, E.z1, E.x1, E.floor, E.z1);
@@ -608,11 +679,12 @@
         if (lb > 0.01) put(pm, x0 + ls + lb / 2, y, z, lb, rowH * 0.8, 0.08, cB, tShow, { k: 'p', g: G, kk: +kk });
       });
       var py = Y((bk + 0.5) * M.step), x1 = X(G.b); pocPos.push(x0, py, z + 0.05, x1, py, z + 0.05);
-      var cur = G.b >= M.t1 && Date.now() / 1000 < M.t1, name = V.days.kind === 'm' ? fmon(G.a) : fday(G.a);
+      var cur = G.b >= M.t1 && (M.rp || Date.now() / 1000 < M.t1), name = V.days.kind === 'm' ? fmon(G.a) : fday(G.a);
+      if (nu()) { label((x0 + x1) / 2, py, z, '◆ <b>' + ltr(esc(fp((bk + 0.5) * M.step).replace(/\.0+$/, ''))) + '</b>', 'm3d-poc', 2 + best / vmax, tShow, { wide: x1 - x0, info: { k: 'p', g: G, kk: bk } }); return; }
       label(x0 + 0.2, py + rowH * 1.2, z, esc(T(cur ? 'm3p_sofar' : 'm3p_busiest', { d: name, p: '' })) + '<b>' + ltr(esc(fp((bk + 0.5) * M.step))) + '</b>', 'm3d-poc', 4, tShow);
     });
     V.root.add(done(pm)); V.timed.push(pm);
-    full(lines(pocPos, null, { color: pal.light ? 0x111111 : 0xffffff, opacity: 0.55 }));
+    full(lines(pocPos, null, { color: nu() ? pal.poc : pal.light ? 0x111111 : 0xffffff, opacity: nu() ? 0.9 : 0.55 }));
   }
   /* the relief: volume at every price and time as a landscape behind the candles (height = volume, colour = who won) */
   function relief() {
@@ -638,7 +710,7 @@
   }
   /* liquidations seen since the view opened, at their time and price; size by dollars */
   function liqs() {
-    var L = LIVE.liq.filter(function (x) { return x.t >= V.M.t0 && x.p >= V.ext.lo && x.p <= V.ext.hi; });
+    var L = LIVE.old.concat(LIVE.liq).filter(function (x) { return x.t >= V.M.t0 && (!V.M.rp || x.t < V.M.now) && x.p >= V.ext.lo && x.p <= V.ext.hi; });
     V.liqN = L.length; if (!L.length) return;
     if (!SPH) SPH = new THREE.IcosahedronGeometry(1, 1);
     var m = new THREE.InstancedMesh(SPH, lam({ color: 0xffffff, emissive: V.pal.liq, emissiveIntensity: 0.35 }), L.length); m.count = 0;
@@ -748,10 +820,19 @@
     /* the busiest price of the whole view (its point of control) */
     var tot = {}; cols.forEach(function (c) { for (var j = 0; j < c.ks.length; j++) tot[c.ks[j]] = (tot[c.ks[j]] || 0) + c.bs[j] + c.ss[j]; });
     var pk = null, pv = -1; Object.keys(tot).forEach(function (k) { if (tot[k] > pv) { pv = tot[k]; pk = +k; } });
-    var poc = null; if (pk != null) { poc = (pk + 0.5) * M.step; var pos = [V.ext.x0, Y(poc), 0.03, V.ext.x1, Y(poc), 0.03]; full(lines(pos, null, { color: V.pal.acc, opacity: 0.7 })); }
+    var poc = null; if (pk != null) { poc = (pk + 0.5) * M.step; var pos = [V.ext.x0, Y(poc), 0.03, V.ext.x1, Y(poc), 0.03]; full(lines(pos, null, { color: nu() ? V.pal.poc : V.pal.acc, opacity: 0.7 })); }
     if (poc != null) label(V.ext.x0 + 1, Y(poc), 0.03, T('m3k_poc') + ' <b>' + ltr(esc(fp(poc))) + '</b>', 'm3d-call m3d-pocall', 6, M.t1);
-    var big = LIVE.liq.filter(function (x) { return x.t >= M.t0; }).sort(function (a, b) { return b.usd - a.usd; })[0];
+    var big = LIVE.old.concat(LIVE.liq).filter(function (x) { return x.t >= M.t0 && (!M.rp || x.t < M.now); }).sort(function (a, b) { return b.usd - a.usd; })[0];
     if (big) out.push({ t: big.t, y: big.p, txt: T('m3k_liq') + ' <b>' + ltr(esc(usd(big.usd))) + '</b>', sub: ffull(big.t), cls: 'l' });
+    if (nu()) {
+      /* the first four say what most want to know; several about one candle become one after the other, never on top of each other */
+      var rank = { hi: 9, lo: 8.9 }; out.forEach(function (o, i) {
+        var pr = o.c === hi && o.y === hi.h && !o.cls && /m3d|<b>/.test(o.txt) && o.txt.indexOf(T('m3k_hi')) === 0 ? rank.hi : o.txt.indexOf(T('m3k_lo')) === 0 ? rank.lo : 7 - i * 0.2, cl = o.cls || (o.c === mb && o.txt.indexOf(T('m3k_buy')) === 0 ? 'b' : o.c === ms && o.txt.indexOf(T('m3k_sell')) === 0 ? 's' : '');
+        if (C.style !== 'imb' && (o.c === (bestB && bestB.c) && o.cls === 'b' || o.c === (bestS && bestS.c) && o.cls === 's')) return;
+        label(o.c ? X(o.c.t + cs / 2) : X(o.t), Y(o.y), 0, '<span>' + o.txt + '</span>', 'm3d-call ' + cl, pr, o.c ? o.c.t : o.t, { side: o.below ? 'b' : 't', sub: o.sub });
+      });
+      return;
+    }
     var stem = [];
     out.forEach(function (o, i) {
       var x = o.c ? X(o.c.t + cs / 2) : X(o.t), y = Y(o.y), dy = (o.below ? -1 : 1) * (2.2 + (i % 3) * 1.4);
@@ -763,11 +844,16 @@
   /* the net (bought − sold) of every column, written on the floor in front of it */
   function netFigures() {
     var M = V.M, X = V.X, E = V.ext, cs = V.colSec;
+    if (nu()) {
+      if (!M.fp) return; var k = V.nfK = netK(), cc = V.cols, g, i, mx = 0, out = []; for (i = 0; i < cc.length; i += k) { g = cc.slice(i, i + k); var nn = g.reduce(function (a, c) { return a + c.buy - c.sell; }, 0); mx = Math.max(mx, Math.abs(nn)); out.push([(X(g[0].t) + X(g[g.length - 1].t + cs)) / 2, nn, g[g.length - 1].t]); }
+      out.forEach(function (q) { label(q[0], E.floor, DZ * 0.5 + 1.4, ltr(esc(fsv(q[1]))), 'm3d-nf ' + (q[1] >= 0 ? 'b' : 's'), 1 + Math.abs(q[1]) / (mx || 1), q[2]); }); return;
+    }
     V.cols.forEach(function (c) {
       var n = c.buy - c.sell; if (!M.fp || !isFinite(n)) return;
       label(X(c.t + cs / 2), E.floor, DZ * 0.5 + 1.2, ltr(esc(fsv(n))), 'm3d-nf ' + (n >= 0 ? 'b' : 's'), 1 + Math.min(1, Math.abs(n) / (V.vmax * 8 || 1)), c.t, { rot: true });
     });
   }
+  function netK() { var ppu = V.cv.clientHeight / (2 * V.cam.position.distanceTo(V.tgt) * Math.tan(V.cam.fov * Math.PI / 360)) || 6, w = V.colSec / (V.M.t1 - V.M.t0) * WX * ppu, k = 1; while (w * k < 50 && k < 64) k *= 2; return k; }
   function priceTag() {
     var M = V.M, last = V.cols[V.cols.length - 1], first = V.cols[0]; if (!last) return;
     var p = M.lastTrade && M.lastTrade.p ? M.lastTrade.p : last.c, ch = first.o > 0 ? (p / first.o - 1) * 100 : 0, y = V.Y(p), x = V.X(last.t + V.colSec);
@@ -783,10 +869,10 @@
     r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.25, 'rgba(255,255,255,.65)'); r.addColorStop(1, 'rgba(255,255,255,0)');
     g.fillStyle = r; g.fillRect(0, 0, 64, 64); GLOW = new THREE.CanvasTexture(c); return GLOW;
   }
-  var HR = 3.4;   /* the height of one "usual move" in scene units */
+  var HR = 3.4, HR0 = HR;   /* the height of one "usual move" in scene units */
   function buildMany() {
-    clearRoot();
-    var W = V.W, N = W.N, mk = W.order, Mn = mk.length, pal = V.pal, gap = Math.min(MOBILE ? 2.2 : 1.8, 280 / Math.max(1, Mn)), yb = -HR * 3.6;
+    clearRoot(); setWX(); HR = WX < 100 ? HR0 * 1.9 : nu() ? HR0 * 1.25 : HR0;
+    var W = V.W, N = W.N, mk = W.order, Mn = mk.length, pal = V.pal, gap = Math.min(MOBILE ? (WX < 100 ? 3.2 : 2.2) : 1.8, 280 / Math.max(1, Mn)), yb = -HR * 3.6;
     var X = function (j) { return j / (N - 1) * WX - WX / 2; }, Yr = function (m, j) { return clamp(m.r[j] / m.norm, -3.2, 3.2) * HR; };
     var Z = function (k) { return -(k + 1) * gap - 2; };
     V.X = X; V.Z = Z; V.Yr = Yr;
@@ -898,11 +984,11 @@
       if (M.fp && C.style !== 'candles' && C.style !== 'weave' && C.style !== 'life') it.push(sw(V.pal.sell, T(C.style === 'net' ? 'm3l_soldMore' : 'm3l_sold')), sw(V.pal.buy, T(C.style === 'net' ? 'm3l_boughtMore' : 'm3l_bought')));
       if (M.fp && C.style === 'imb') it.push('<span class="m3d-li m3d-lt">' + esc(T('m3l_ratio', { r: RATIO })) + '</span>');
       if (!living()) it.push('<span class="m3d-li m3d-lt">' + esc(T('m3l_cols', { c: colName(V.colSec) })) + '</span>');
-      if (V.liqN) it.push(sw(V.pal.liq, T('m3l_liq')));
+      if (V.liqN) it.push(sw(V.pal.liq, LIVE.since ? T('m3l_liqD', { d: ffull(LIVE.since) }) : T('m3l_liq')));
       if (C.draws && V.drawOut) it.push('<span class="m3d-li m3d-lt">' + esc(T(V.drawOut === 1 ? 'm3l_out1' : 'm3l_out', { n: V.drawOut })) + '</span>');
       if (P.m3x) P.m3x.legend(it, sw);
       if (V.ext.ah) it.push('<span class="m3d-li m3d-lt">' + esc(T('m3l_cone')) + (V.book ? ' · ' + esc(T('m3l_walls')) : '') + '</span>');
-      it.push('<span class="m3d-li m3d-src">' + esc(M.fp ? T('m3l_src', { b: colName(M.baseSec) }) + (M.live && M.baseSec === 60 ? ' ' + T('m3l_srcLive') : '') : T(M.pair ? 'm3l_noFp' : 'm3l_kind')) + '</span>');
+      it.push('<span class="m3d-li m3d-src">' + esc(M.fp ? T('m3l_src', { b: colName(M.baseSec) }) + (M.live && M.baseSec === 60 ? ' ' + T('m3l_srcLive') : '') : T(M.soon ? 'm3_soon' : M.pair ? 'm3l_noFp' : 'm3l_kind')) + '</span>');
     }
     g.innerHTML = it.join(''); V.uiAt = (V.uiAt || 0) + 1;
   }
@@ -912,11 +998,51 @@
   function uiRects() {
     if (V.uiR && V.uiR.at === V.uiAt) return V.uiR.r.slice();
     var o = V.el.getBoundingClientRect(), r = [];
-    $$('.m3d-row, .m3d-tr, .m3d-leg, .m3d-play, .m3d-brand', V.el).forEach(function (e) { if (e.hidden || !e.offsetWidth) return; var b = e.getBoundingClientRect(); r.push([b.left - o.left - 2, b.top - o.top - 2, b.right - o.left + 2, b.bottom - o.top + 2]); });
+    $$('.m3d-row, .m3d-tr, .m3d-leg, .m3d-play, .m3d-brand, .pm-repbar, .mu-bar, .mu-end', V.el).forEach(function (e) { if (e.hidden || !e.offsetWidth) return; var b = e.getBoundingClientRect(); r.push([b.left - o.left - 2, b.top - o.top - 2, b.right - o.left + 2, b.bottom - o.top + 2]); });
     V.uiR = { at: V.uiAt, r: r }; return r.slice();
   }
+  /* where the candles are on the screen, in strips of 10 pixels: the labels keep off them where they can */
+  function strips(W, H) {
+    if (V.mode !== 'one' || !V.cols) return null; var n = Math.ceil(W / 10), a = new Float32Array(n).fill(1e9), z = new Float32Array(n).fill(-1e9), top = V.play.on || V.play.j < V.cols.length ? Math.floor(V.play.j) : V.cols.length, w = V.colSec / (V.M.t1 - V.M.t0) * WX / 2;
+    var deep = V.M.fp && C.style !== 'candles' && C.style !== 'life' && C.style !== 'weave' && V.cam.position.y - V.tgt.y > V.cam.position.distanceTo(V.tgt) * 0.5 ? DZ * 0.8 : 0;
+    for (var i = 0; i < top; i++) { var c = V.cols[i], x = V.X(c.t) + w; _p.set(x, V.Y(c.h), -deep).project(V.cam); if (_p.z > 1 || _p.x < -1.1 || _p.x > 1.1) continue; var sx = (_p.x + 1) / 2 * W, y0 = (1 - _p.y) / 2 * H; _p.set(x, V.Y(c.l), 0).project(V.cam); var y1 = (1 - _p.y) / 2 * H, k = Math.floor(sx / 10); if (k < 0 || k >= n) continue; if (y0 < a[k]) a[k] = y0; if (y1 > z[k]) z[k] = y1; }
+    return { a: a, z: z, n: n, hit: function (r) { var s = 0; for (var q = Math.max(0, Math.floor(r[0] / 10)); q <= Math.min(n - 1, Math.floor(r[2] / 10)); q++) { var o = Math.min(r[3], z[q]) - Math.max(r[1], a[q]); if (o > 0) s += o; } return s; } };
+  }
+  /* the new face: every label has a rank and a few places it may stand at. The first that is free of the others, of the bars and of the candles is taken, a short
+     line leads back to its point; one that finds none waits for more room (a closer look, or the pointer) */
+  function placeNu() {
+    if (!_p) _p = new THREE.Vector3(); var W = V.cv.clientWidth, H = V.cv.clientHeight, list = [], placed = uiRects(), ctx = null, dpr = V.renderer.getPixelRatio(), ov = P.m3x && $('.m3d-ov', V.el), ppu = null, rm = V.room || { t: 0, r: 0, b: 0, l: 0 };
+    if (P.m3x && V.mode === 'one') placed = placed.concat(P.m3x.rects()); if (mv()) placed = placed.concat(mv().rects());
+    function off(L) { if (L.on) { L.el.style.display = 'none'; L.on = false; } }
+    var dr = V.cam.getWorldDirection(new THREE.Vector3()), high = Math.abs(dr.y) > 0.72, side = Math.abs(dr.x) > 0.9;
+    V.labels.forEach(function (L) {
+      if (L.opt.ax) L.p.z = high ? L.opt.ax[0] : L.opt.ax[1];
+      /* along the time axis every candle stands behind the other: there only prices mean something */
+      if (side && V.mode === 'one' && (L.el.classList.contains('m3d-nf') || L.el.classList.contains('m3d-call') && L.pri < 8)) return off(L);
+      if (L.hide || (V.cutX != null && L.p.x > V.cutX + 0.2)) return off(L); _p.copy(L.p).project(V.cam); if (_p.z > 1 || _p.z < -1 || _p.x < -1.2 || _p.x > 1.2 || _p.y < -1.2 || _p.y > 1.2) return off(L);
+      L.sx = (_p.x + 1) / 2 * W; L.sy = (1 - _p.y) / 2 * H; if (L.opt.wide) { _p.copy(L.p); _p.x += L.opt.wide / 2; _p.project(V.cam); L.px = Math.abs((_p.x + 1) / 2 * W - L.sx) * 2; } list.push(L);
+    });
+    var S = strips(W, H), few = 0; list.sort(function (a, b) { return b.pri - a.pri; });
+    list.forEach(function (L) {
+      var cls = L.el.className.split(' ')[1], a = ANC[cls] || [-0.5, -0.5], call = cls === 'm3d-call', poc = cls === 'm3d-poc';
+      if (poc && L.px < 74 && ++few > (MOBILE ? 2 : 4)) return off(L);
+      if (!L.on) { L.el.style.display = ''; L.on = true; } if (!L.w || L.dirtyW) { L.w = L.el.offsetWidth; L.hgt = L.el.offsetHeight; L.dirtyW = false; }
+      if (L.el.classList.contains('dn')) a = [-0.5, 0]; var w = L.w, h = L.hgt, C2 = [[L.sx + a[0] * w + (a[2] || 0), L.sy + a[1] * h]];
+      if (call) { var u = L.opt.side === 'b' ? 1 : -1; C2 = []; [12, 30, 52, 78].forEach(function (q) { [-0.5, 0.08, -1.08].forEach(function (f) { C2.push([L.sx + f * w, u < 0 ? L.sy - q - h : L.sy + q]); }); }); C2.push([L.sx + 14, L.sy - h / 2], [L.sx - 14 - w, L.sy - h / 2]); }
+      if (poc) C2 = [[L.sx - w / 2, L.sy - h - 7], [L.sx - w / 2, L.sy + 7], [L.sx - w / 2, L.sy - h - 30], [L.sx - w / 2, L.sy + 30], [L.sx - w / 2, L.sy - h - 54], [L.sx - w / 2, L.sy + 54]];
+      var best = null, cost = 1e9; for (var i = 0; i < C2.length && cost > 0; i++) {
+        var x = Math.round(C2[i][0]), y = Math.round(C2[i][1]); if (L.sx >= 0 && L.sx <= W && w < W - 8) x = clamp(x, 4 + rm.l, W - rm.r - w - 4); var r = [x - 3, y - 2, x + w + 3, y + h + 2];
+        if (r[2] < 0 || r[0] > W || r[3] < 0 || r[1] < 0 || r[1] > H || placed.some(function (q) { return r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1]; })) continue;
+        var c = (call || poc) && S ? S.hit(r) : 0; if (c < cost) { cost = c; best = r; }
+      }
+      if (!best || (cost > 0 && (poc || call && L.pri < 8 && cost > h * 3))) return off(L);
+      placed.push(best); L.el.style.transform = 'translate(' + (best[0] + 3) + 'px,' + (best[1] + 2) + 'px)';
+      if ((call || poc) && ov) { var bx = clamp(L.sx, best[0] + 8, best[2] - 8), by = best[1] > L.sy ? best[1] + 2 : best[3] - 2; if (Math.abs(by - L.sy) > 5) { if (!ctx) { ctx = ov.getContext('2d'); ctx.save(); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.lineWidth = 1; } ctx.strokeStyle = poc ? V.pal.poc : V.pal.light ? 'rgba(0,0,0,.45)' : 'rgba(255,255,255,.5)'; ctx.globalAlpha = poc ? 0.7 : 1; ctx.beginPath(); ctx.moveTo(L.sx, L.sy); ctx.lineTo(bx, by); ctx.stroke(); } }
+    });
+    if (ctx) ctx.restore();
+  }
   function placeLabels() {
-    if (!V || !V.labels.length) return;
+    if (!V || !V.labels.length) return; if (nu()) return placeNu();
     if (!_p) _p = new THREE.Vector3();
     var W = V.cv.clientWidth, H = V.cv.clientHeight, list = [], placed = uiRects(); if (P.m3x && V.mode === 'one') placed = placed.concat(P.m3x.rects()); if (mv()) placed = placed.concat(mv().rects());
     V.labels.forEach(function (L) {
@@ -941,10 +1067,11 @@
   function tipAt(ev) {
     if (!V || V.drag) return hideTip();
     var r = V.cv.getBoundingClientRect(), mx = ev.clientX - r.left, my = ev.clientY - r.top, html = null;
-    if (P.m3x) { html = P.m3x.point(mx, my, ev); if (html === true) return hideTip(); }
+    if (P.m3r) { html = P.m3r.point(mx, my); if (html === true) return hideTip(); }
+    if (!html && P.m3x) { html = P.m3x.point(mx, my, ev); if (html === true) return hideTip(); }
     if (!html && V.mode === 'many') html = ridgeAt(mx, my, r.width, r.height);
     if (!html) {
-      if (!ray) { ray = new THREE.Raycaster(); mouse = new THREE.Vector2(); }
+      if (!ray) { ray = new THREE.Raycaster(); ray.layers.enable(1); mouse = new THREE.Vector2(); }
       mouse.set(mx / r.width * 2 - 1, -my / r.height * 2 + 1); ray.setFromCamera(mouse, V.cam);
       var hits = ray.intersectObjects(V.pick, false).filter(function (x) { return x.instanceId != null && x.instanceId < x.object.count; });
       var nf = hits.length ? hits[0].object.userData.info[hits[0].instanceId] : null; if (nf) html = infoHtml(nf);
@@ -956,6 +1083,7 @@
     if (x + w > r.width - 6) x = mx - w - 16; if (y + hh > r.height - 6) y = my - hh - 14;
     tp.style.transform = 'translate(' + Math.max(6, x) + 'px,' + Math.max(6, y) + 'px)';
   }
+  function pickAt(e) { var r = V.cv.getBoundingClientRect(); return P.m3r.click(e.clientX - r.left, e.clientY - r.top); }
   function hideTip() { if (V && V.ui.tip) V.ui.tip.hidden = true; }
   function row(k, v, cls) { return '<div class="m3d-trw"><span>' + esc(k) + '</span><b' + (cls ? ' class="' + cls + '"' : '') + '>' + v + '</b></div>'; }
   function infoHtml(f) {
@@ -996,7 +1124,7 @@
     for (var k = 1; k < mk.length; k++) {
       var m = mk[k], z = V.Z(k);
       /* where the pointer's ray crosses this line's plane gives its time */
-      if (!ray) { ray = new THREE.Raycaster(); mouse = new THREE.Vector2(); }
+      if (!ray) { ray = new THREE.Raycaster(); ray.layers.enable(1); mouse = new THREE.Vector2(); }
       mouse.set(mx / w * 2 - 1, -my / hh * 2 + 1); ray.setFromCamera(mouse, V.cam);
       var o = ray.ray.origin, dd = ray.ray.direction; if (Math.abs(dd.z) < 1e-6) continue;
       var s = (z - o.z) / dd.z; if (s <= 0) continue;
@@ -1029,24 +1157,27 @@
     var yl = V.cols.length ? V.Y(V.cols[V.cols.length - 1].c) : 0;
     switch (name) {
       case 'front': return [v3(cx, 0, S * 1.02), v3(cx, 0, 0)];
-      case 'tape': return [v3(E.x1 + S * 0.05, yl + S * 0.06, S * 0.16), v3(E.x0 + (E.x1 - E.x0) * 0.3, yl * 0.5, -2)];
+      case 'tape': if (WX < 100) return [v3(E.x1 + S * 0.24, yl + S * 0.2, S * 0.3), v3(E.x0 + (E.x1 - E.x0) * 0.42, yl * 0.4, -2)];
+        return [v3(E.x1 + S * 0.05, yl + S * 0.06, S * 0.16), v3(E.x0 + (E.x1 - E.x0) * 0.3, yl * 0.5, -2)];
       case 'profile': return [v3(E.x1 + S * 1.05, 0, 0.01), v3(cx, 0, 0)];
-      case 'above': return [v3(cx, S * 0.86, (E.z0 + E.z1) / 2 + S * 0.05), v3(cx, 0, (E.z0 + E.z1) / 2)];
-      default: return [v3(cx + S * 0.58, S * 0.27, S * 0.78), v3(cx, 0, -2)];
+      case 'above': if (WX < 100) return [v3(cx - S * 0.34, S * 0.86, (E.z0 + E.z1) / 2), v3(cx, 0, (E.z0 + E.z1) / 2)];      /* upright: the time runs up the screen, the newest on top */
+        return [v3(cx, S * 0.86, (E.z0 + E.z1) / 2 + S * 0.05), v3(cx, 0, (E.z0 + E.z1) / 2)];
+      default: return nu() ? [v3(cx + S * 0.46, S * 0.24, S * 0.88), v3(cx, 0, -2)] : [v3(cx + S * 0.58, S * 0.27, S * 0.78), v3(cx, 0, -2)];
     }
   }
   function goCam(name, instant) {
     if (!V.ext) return;      /* nothing is built yet: the scene's own arrival sets the camera */
-    var pr = name === 'ride' ? ridePose() : preset(name); if (!pr) return; if (REDUCE && REDUCE.matches) instant = true;
+    var pr = name === 'ride' ? ridePose() : preset(name); if (!pr) return; if (nu() && P.m3u) V.fitAt = P.m3u.room(); if (REDUCE && REDUCE.matches) instant = true;
     /* a tall, narrow screen (a phone held upright) needs the camera further back to fit the same width */
     var asp = V.cam.aspect || 1.6, fit = name === 'ride' ? 1 : Math.pow(Math.max(1, 1.55 / asp), 0.62);
-    if (fit > 1) pr[0] = pr[1].clone().add(pr[0].clone().sub(pr[1]).multiplyScalar(Math.min(fit, 2.6)));
-    if ((V.mode === 'one' || inMode()) && name !== 'ride' && name !== 'tape') fitPose(pr);
+    if (fit > 1 && !(nu() && V.room && name !== 'tape')) pr[0] = pr[1].clone().add(pr[0].clone().sub(pr[1]).multiplyScalar(Math.min(fit, 2.6)));
+    if ((V.mode === 'one' || inMode() || nu()) && name !== 'ride' && name !== 'tape') fitPose(pr);
     if (instant) { V.cam.position.copy(pr[0]); V.tgt.copy(pr[1]); V.cam.lookAt(V.tgt); V.tw = null; V.dirty = true; return; }
     V.tw = { p0: V.cam.position.clone(), t0: V.tgt.clone(), p1: pr[0], t1: pr[1], s: performance.now(), dur: 700 };
   }
   /* move the camera along its line of sight until the whole scene fits the screen, below the toolbars and above the legend */
   function fitPose(pr) {
+    if (nu() && V.room) return fitRoom(pr);
     var E = V.ext, cam = V.cam.clone(), dir = pr[0].clone().sub(pr[1]), base = dir.length(), v = new THREE.Vector3();
     var wx = E.x1 - E.x0, xa = E.x0 - wx * 0.09, xb = E.x1 + wx * (V.padR ? 0.08 : 0.13), ys = [E.floor != null ? Math.min(E.floor, E.y0) : E.y0, E.y1], top = MOBILE ? 0.6 : 0.68, bot = -0.86, side = 0.94, sideR = 0.94 - 2 * (V.padR || 0) / Math.max(1, V.cv.clientWidth);
     var over = function (k) {
@@ -1063,6 +1194,25 @@
     if (over(1) > 1) { lo = 1; for (var i = 0; i < 18; i++) { k = (lo + hi) / 2; if (over(k) > 1) lo = k; else hi = k; } k = hi; }
     else if (over(1) < 0.8) { hi = 1; for (var j = 0; j < 18; j++) { k = (lo + hi) / 2; if (over(k) > 0.92) lo = k; else hi = k; } k = hi; }
     pr[0] = pr[1].clone().add(dir.setLength(base * k));
+  }
+  /* the same with the new face: the picture's centre stands in the middle of the free room (setViewOffset), and it fills that room */
+  function fitRoom(pr) {
+    var E = V.ext, cam = V.cam.clone(), dir = pr[0].clone().sub(pr[1]), base = dir.length(), v = new THREE.Vector3(), W = V.cv.clientWidth, H = V.cv.clientHeight, m = V.room, pr0 = V.padR || 0;
+    if (P.m3u.room) m = P.m3u.room() || m; V.fitAt = m;
+    var hw = Math.max(0.2, 1 - (m.l + m.r + pr0) / W), hh = Math.max(0.2, 1 - (m.t + m.b) / H), pt = [], ph = P.m3u.phone(), lx = (ph ? 46 : 58) / W * 2, rx = (ph ? 40 : 122) / W * 2, dy = 34 / H * 2, tgt = pr[1].clone();
+    var ys = [E.floor != null ? Math.min(E.floor, E.y0) : E.y0, E.y1]; cam.clearViewOffset(); cam.updateProjectionMatrix();
+    [E.x0, E.x1].forEach(function (x) { ys.forEach(function (y) { [E.z0, E.z1].forEach(function (z) { pt.push([x, y, z]); }); }); });
+    function box(k) {
+      cam.position.copy(tgt).add(dir.clone().setLength(base * k)); cam.lookAt(tgt); cam.updateMatrixWorld(true); cam.matrixWorldInverse.copy(cam.matrixWorld).invert(); var b = [9, -9, 9, -9];
+      for (var i = 0; i < pt.length; i++) { v.set(pt[i][0], pt[i][1], pt[i][2]).project(cam); if (v.z > 1 || v.z < -1) return null; b[0] = Math.min(b[0], v.x); b[1] = Math.max(b[1], v.x); b[2] = Math.min(b[2], v.y); b[3] = Math.max(b[3], v.y); } return b;
+    }
+    for (var r = 0; r < 4; r++) {
+      var lo = 0.25, hi = 4; for (var i = 0; i < 18; i++) { var k = (lo + hi) / 2, b = box(k); if (!b || b[1] - b[0] + lx + rx > hw * 2 || b[3] - b[2] + dy > hh * 2) lo = k; else hi = k; }
+      b = box(hi); if (!b) break; /* then the middle of what is seen goes to the middle of the room */
+      var cx = (b[0] - lx + b[1] + rx) / 2, cy = (b[2] - dy + b[3]) / 2, d0 = cam.position.distanceTo(tgt), h = Math.tan(cam.fov * Math.PI / 360) * d0, ux = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), uy = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1);
+      tgt.add(ux.multiplyScalar(cx * h * cam.aspect)).add(uy.multiplyScalar(cy * h));
+    }
+    pr[1].copy(tgt); pr[0].copy(tgt).add(dir.setLength(base * hi)); K.view();
   }
   function ridePose() {
     var j = Math.floor(V.play.j) - 1, v3 = function (x, y, z) { return new THREE.Vector3(x, y, z); };
@@ -1099,19 +1249,37 @@
       if (s / span * WX * ppu >= minPx) { best = s; break; }
     }
     if (!best) best = LADDER.filter(function (s) { return s >= M.baseSec && s % M.baseSec === 0 && span / s >= 12; }).pop() || M.baseSec;
-    /* with the strategy on, a candle here is never longer than a candle of the chart: its marks belong to that candle */
-    if (P.m3x && P.m3x.lock() && best > M.tfSec && M.tfSec >= M.baseSec && M.tfSec % M.baseSec === 0) best = M.tfSec;
+    /* with the strategy on, and in a replay, a candle here is never longer than a candle of the chart: its marks belong to that candle */
+    if ((M.rp || P.m3x && P.m3x.lock()) && best > M.tfSec && M.tfSec >= M.baseSec && M.tfSec % M.baseSec === 0) best = M.tfSec;
     if (best !== V.colSec) {
       var n0 = V.cols ? V.cols.length : 0, ji = Math.floor(V.play.j) - 1, keep = ji < n0 - 1 && V.cols[ji] ? V.cols[ji].t : null;
       V.colSec = best; buildOne(); setPlay(keep != null ? idxOfT(keep) : V.cols.length, true);
-    } else if (wv && P.m3w.stale()) { var jw = V.play.j; buildOne(); setPlay(jw, true); }
+    } else if (nu() && C.netf && !wv && V.nfK && netK() !== V.nfK) { var jn = V.play.j; buildOne(); setPlay(jn, true); }
+    else if (wv && P.m3w.stale()) { var jw = V.play.j; buildOne(); setPlay(jw, true); }
   }
   function idxOfT(t) { var c = V.cols; for (var i = 0; i < c.length; i++) if (c[i].t > t) return Math.max(1, i); return c.length; }
 
   /* ---------------------------------------------------------------- the frame loop (draws only when something moved) */
+  /* a slow graphics card must not make the view heavy: the time between frames is measured while the picture moves, and a level of lightness follows from it.
+     0 everything · 1 fewer pixels while moving · 2 fewer still, no edge smoothing from the next opening on · 3 the least. At rest the picture is
+     always drawn again in full, so a lighter level is only seen in motion. The level is kept for the next visit and goes back up when frames are quick. */
+  var QMV = [1, 0.75, 0.6, 0.45], QS = { l: 0, bad: 9, n: 0, s: 0, ok: 0, at: 0, ms: 0, aa: true };
+  function qInit() { var q = P.store ? P.store.get('ek_m3q', null) : null; QS.l = q && q.l >= 1 && q.l <= 3 && Date.now() - q.t < 30 * 864e5 ? q.l | 0 : 0; QS.bad = 9; QS.n = QS.s = QS.ok = QS.at = 0; QS.ms = 0; QS.aa = QS.l < 2 && (!MOBILE || (window.devicePixelRatio || 1) < 2); }
+  function qSet(l) { QS.l = l; if (V) V.el.classList.toggle('lite', l > 0); QS.n = QS.s = QS.ok = 0; if (P.store) P.store.set('ek_m3q', { l: l, t: Date.now() }); }
+  function moves() { return !!(V.tw || V.drag || V.inert || V.settle || V.play.on || (P.m3r && P.m3r.playing())); }
+  function ratio(mv) { var b = Math.min(window.devicePixelRatio || 1, MOBILE ? 1.5 : 2); return mv ? Math.min(b, 1.5) * QMV[QS.l] + (QS.l ? 0 : b - Math.min(b, 1.5)) : QS.aa ? b : Math.min(2, b * 1.5); }
+  function setRatio(mv) { var r = +ratio(mv).toFixed(2); if (V.pr !== r) { V.pr = r; V.renderer.setPixelRatio(r); V.dirty = true; } }
+  function qFrame(now) {
+    var dt = now - QS.at, seq = V.seq; QS.at = now; V.seq = true; if (!seq || V.built || dt > 1500) { V.built = false; return; }
+    QS.ms = QS.ms ? QS.ms * 0.85 + dt * 0.15 : dt; QS.n++; QS.s += dt;
+    if (dt < 19) QS.ok++; else if (dt > 28) QS.ok = 0;
+    if (QS.n >= 8 && QS.s > 320) { var a = QS.s / QS.n; if (a > 40 && QS.l < 3) { QS.bad = Math.min(QS.bad, QS.l); qSet(QS.l + 1); } else { QS.n = QS.s = 0; } }
+    else if (QS.ok > 120 && QS.l > 0 && QS.l - 1 < QS.bad) qSet(QS.l - 1);
+  }
   function loop(now) {
     if (!V) return;
     V.raf = requestAnimationFrame(loop);
+    if (P.m3r) { P.m3r.tick(now); if (!V) return; }
     if (V.tw) {
       var k = clamp((now - V.tw.s) / V.tw.dur, 0, 1), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
       V.cam.position.lerpVectors(V.tw.p0, V.tw.p1, e); V.tgt.lerpVectors(V.tw.t0, V.tw.t1, e); V.cam.lookAt(V.tgt); V.dirty = true;
@@ -1128,24 +1296,34 @@
       V.dirty = true;
     }
     if (V.settle && now - V.settle > 260 && !V.drag && !V.tw) { V.settle = 0; lodCheck(); }
-    if (!V.dirty) return;
-    V.dirty = false;
+    if (now - (V.refAt || 0) > 450) { V.refAt = now; refit(); }
+    var mvs = moves(); setRatio(mvs);
+    if (!V.dirty) { V.seq = false; return; }
+    V.dirty = false; if (mvs) qFrame(now); else V.seq = false;
     /* the haze keeps the far end soft at any zoom, never the near part */
-    if (V.scene.fog && V.mode === 'one') { var fd = V.cam.position.distanceTo(V.tgt); V.scene.fog.near = Math.max(60, fd * 1.3); V.scene.fog.far = Math.max(220, fd * 3.4); }
-    V.renderer.render(V.scene, V.cam);
-    if (P.m3x) P.m3x.paint();
-    placeLabels();
+    if (V.scene.fog && (V.mode === 'one' || nu())) { var fd = V.cam.position.distanceTo(V.tgt); V.scene.fog.near = Math.max(60, fd * 1.3); V.scene.fog.far = Math.max(220, fd * 3.4); }
+    trim(); var ta = performance.now(); V.renderer.render(V.scene, V.cam); var tb = performance.now();
+    if (P.m3x) P.m3x.paint(); var tc = performance.now();
+    placeLabels(); V.js = [tb - ta, tc - tb, performance.now() - tc];
+  }
+  /* the phone was turned, or the window changed its shape: the scene is built again for the new one */
+  function reshape() {
+    if (!V || !V.root || !V.ext || V.play.on) return; if (V.drag) { V.rz = setTimeout(reshape, 300); return; } var own = V.own;
+    if (V.mode === 'one' && V.cols && V.M) { var j = V.play.j, all = j >= V.cols.length; V.colSec = defaultCol(V.M); buildOne(); setPlay(all ? V.cols.length : Math.min(j, V.cols.length), true); }
+    else if (V.mode === 'many' && V.W) { var j2 = V.play.j; buildMany(); setPlay(j2, true); } else if (inMode()) { enterMode(V.mode); return; } else return;
+    if (!own) goCam(V.cam_ || 'turned', true); paintUi();
   }
   function resize() {
-    if (!V) return; var w = V.el.clientWidth, hh = V.el.clientHeight; if (!w || !hh) return;
-    V.renderer.setSize(w, hh, false); V.cam.aspect = w / hh; if (P.m3x) P.m3x.resize(w, hh); V.uiAt = (V.uiAt || 0) + 1; V.el.style.setProperty('--m3d-trw', (V.ui.tr.offsetWidth + 16) + 'px'); V.cam.updateProjectionMatrix(); V.labels.forEach(function (L) { L.dirtyW = true; }); V.dirty = true;
+    if (!V) return; if (nu()) { var ra = V.el.clientWidth / Math.max(1, V.el.clientHeight); if (V.ra && Math.abs(ra / V.ra - 1) > 0.12) { V.ra = ra; clearTimeout(V.rz); V.rz = setTimeout(reshape, 220); } else if (!V.ra) V.ra = ra; }
+    var w = V.el.clientWidth, hh = V.el.clientHeight; if (!w || !hh) return;
+    V.renderer.setSize(w, hh, false); V.cam.aspect = w / hh; if (P.m3u) { P.m3u.resize(); P.m3u.room(); } if (P.m3x) P.m3x.resize(w, hh); V.uiAt = (V.uiAt || 0) + 1; V.el.style.setProperty('--m3d-trw', (V.ui.tr.offsetWidth + 16) + 'px'); V.cam.updateProjectionMatrix(); V.labels.forEach(function (L) { L.dirtyW = true; }); V.dirty = true;
   }
   function playOn() { if (!V) return; var Nn = V.mode === 'many' ? V.W.N : V.cols.length; if (V.play.j >= Nn - 0.5) setPlay(1, true); V.play.on = true; V.play.last = 0; paintUi(); }
   function playOff() { if (!V) return; V.play.on = false; paintUi(); }
 
   /* ---------------------------------------------------------------- live: keep the newest minutes fresh while the view is open */
   function tickLive() {
-    if (!V || V.mode !== 'one' || !V.M.fp || d.hidden) return;
+    if (!V || V.mode !== 'one' || !V.M || !V.M.fp || V.M.rp || d.hidden) return;
     var M = V.M, last = M.base[M.base.length - 1]; if (!last) return;
     var iv = ivName(M.baseSec), now = Math.floor(Date.now() / 1000);
     getJSON((M.src === 'f' ? FAPI : API) + 'klines?symbol=' + M.pair + '&interval=' + iv + '&limit=' + Math.min(1000, Math.ceil((now - last.t) / M.baseSec) + 2) + '&startTime=' + last.t * 1000, 12000).then(function (a) {
@@ -1170,7 +1348,7 @@
   }
   var refT = 0;
   function refreshOne() {
-    if (!V || V.mode !== 'one') return;
+    if (!V || V.mode !== 'one' || !V.M || V.M.rp) return;
     var now = Date.now(); if (now - refT < (MOBILE ? 8000 : 4000)) { if (!V.refQ) V.refQ = setTimeout(function () { V && (V.refQ = 0); refreshOne(); }, MOBILE ? 8000 : 4000); return; }
     refT = now; tradeMinutes(); V.cache = {};
     var ji = Math.floor(V.play.j) - 1, atEnd = !V.cols || ji >= V.cols.length - 1;
@@ -1206,7 +1384,7 @@
     [['reset', 'm3_reset'], ['save', 'm3_save'], ['full', 'm3_full'], ['help', 'm3_help'], ['close', 'm3Close']].forEach(function (q) { var b = $('[data-a="' + q[0] + '"]', u.tr); b.title = T(q[1]); b.setAttribute('aria-label', T(q[1])); });
     u.pb.setAttribute('aria-label', T('m3_play')); u.prange.setAttribute('aria-label', T('m3_time')); u.sp.title = T('m3_speed');
     $('.m3d-help h3', el).textContent = T('m3_help');
-    $('.m3d-hb', el).innerHTML = ['m3_h1', 'm3_h2', 'm3_h3', 'm3_h4', 'm3_h5', 'm3_h6', 'm3_h7', 'm3j_h', 'm3w_h', 'm3x_h1', 'm3x_h2', 'm3f_h', 'm3v_h', 'm3d_h', 'm3_h8'].map(function (k) { return '<p>' + esc(T(k)) + '</p>'; }).join('') + '<p class="m3d-keys">' + esc(T('m3_keys')) + '</p>';
+    $('.m3d-hb', el).innerHTML = ['m3_h1', 'm3_h2', 'm3_h3', 'm3_h4', 'm3_h5', 'm3_h6', 'm3_h7', 'm3j_h', 'm3w_h', 'm3r_h', 'm3x_h1', 'm3x_h2', 'm3f_h', 'm3v_h', 'm3d_h', 'm3_h8'].map(function (k) { return '<p>' + esc(T(k)) + '</p>'; }).join('') + '<p class="m3d-keys">' + esc(T('m3_keys')) + '</p>';
     /* actions */
     u.cams.addEventListener('click', function (e) { var b = e.target.closest('.m3d-chip'); if (b) camClick(b.getAttribute('data-k')); });
     u.sub.addEventListener('click', function (e) { var b = e.target.closest('.m3d-chip'); if (b) subClick(b.getAttribute('data-k')); });
@@ -1220,7 +1398,7 @@
   }
   function paintUi() {
     var u = V.ui, many = V.mode === 'many'; V.uiAt = (V.uiAt || 0) + 1; V.dirty = true;
-    $$('.m3d-chip', u.cams).forEach(function (b) { var k = b.getAttribute('data-k'), on = k === V.cam_ || k === V.mode || (k === 'whole' && many && V.cam_ !== 'ride'); if (k === 'ride') b.disabled = inMode(); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+    $$('.m3d-chip', u.cams).forEach(function (b) { var k = b.getAttribute('data-k'), on = k === V.cam_ || k === V.mode || (k === 'whole' && many && V.cam_ !== 'ride'); var rpOff = V.M && V.M.rp && (k === 'whole' || MODES.indexOf(k) >= 0); if (k === 'ride' || k === 'whole' || MODES.indexOf(k) >= 0) b.disabled = k === 'ride' ? inMode() : !!rpOff; if (rpOff) { if (!b._ti) b._ti = b.title; b.title = T('m3r_off'); } else if (b._ti) { b.title = b._ti; b._ti = ''; } b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
     if (many) {
       u.sub.innerHTML = chip('like', esc(T('m3o_like', { s: V.M ? V.M.coin : 'BTC' }))) + chip('strong', esc(T('m3o_strong'))) +
         '<label class="m3d-nml"><span>' + esc(T('m3_nm')) + '</span><select class="m3d-nm">' + [40, 80, 150, 250].map(function (n) { return '<option value="' + n + '"' + (n === C.nmk ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></label>';
@@ -1233,18 +1411,18 @@
       $$('.m3d-chip', u.sub).forEach(function (b) {
         var k = b.getAttribute('data-k'), on = STYLES.indexOf(k) >= 0 ? C.style === k : !!C[k];
         b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
-        if (!fp && k !== 'candles' && !(k === 'life' && P.LifeView) && k !== 'netf' && k !== 'call') { b.disabled = true; b.title = T(V.M && V.M.pair ? 'm3l_noFp' : 'm3l_kind'); }
+        if (!fp && k !== 'candles' && !(k === 'life' && P.LifeView) && k !== 'netf' && k !== 'call') { b.disabled = true; b.title = T(V.M && V.M.soon ? 'm3_soon' : V.M && V.M.pair ? 'm3l_noFp' : 'm3l_kind'); }
       });
     }
     var dr = $('[data-a="draws"]', u.tr), ah = $('[data-a="ahead"]', u.tr);
     dr.hidden = many || inMode(); ah.hidden = inMode(); dr.classList.toggle('on', C.draws); dr.setAttribute('aria-pressed', String(C.draws)); $('span', dr).textContent = T('m3_draws');
     ah.classList.toggle('on', C.ahead); ah.setAttribute('aria-pressed', String(C.ahead));
     $('span', ah).textContent = T(V.M && aheadSec(V.M) < 86400 && !many ? 'm3_aheadH' : 'm3_ahead');
-    u.play.hidden = !(many || V.cam_ === 'ride');
-    var Nn = many ? (V.W ? V.W.N : 2) : (V.cols ? V.cols.length : 2); u.prange.max = String(Math.max(2, Nn));
+    u.play.hidden = !(many || V.cam_ === 'ride') || !!(V.M && V.M.rp);
+    var Nn = many ? (V.W ? V.W.N : 2) : (V.cols ? V.cols.length : 2); u.prange.max = String(Math.max(2, Nn)); if (!u.prange._drag) u.prange.value = String(Math.round(V.play.j));
     u.pb.innerHTML = svg(V.play.on ? ICO.pause : ICO.play); u.pb.setAttribute('aria-label', T(V.play.on ? 'm3_pause' : 'm3_play'));
     u.sp.textContent = C.speed + '×';
-    if (P.m3x) P.m3x.ui();
+    if (P.m3x) P.m3x.ui(); V.el.classList.toggle('mu-ctx', V.mode !== 'one'); if (P.m3u) P.m3u.paint();
   }
   function loading(on, txt, frac) {
     var u = V.ui; u.load.classList.toggle('on', !!on); $('span', u.load).textContent = txt || ''; $('.m3d-bar b', u.load).style.width = (frac == null ? 0 : clamp(frac, 0, 1) * 100) + '%';
@@ -1255,18 +1433,25 @@
     var b = $('button', u.msg); if (b) b.onclick = retry;
   }
   function camClick(k) {
-    if (MODES.indexOf(k) >= 0) { if (!THREE || !V.root) return; if (V.mode === k) { mv() && mv().leave(); V.gen++; loading(false); msg(''); V.uiR = null; enterOne(C.cam); } else enterMode(k); return; }
+    if (V.M && V.M.rp && (k === 'whole' || MODES.indexOf(k) >= 0)) return; V.own = false;
+    if (MODES.indexOf(k) >= 0) { if (!THREE || !V.root) return; if (V.mode === k) { mv() && mv().leave(); V.gen++; loading(false); msg(''); V.uiR = null; enterOne(C.cam); } else { if (nu()) V.cam_ = 'turned'; enterMode(k); } return; }
     if (inMode() && k === 'ride') return;
     if (k === 'whole') { if (mv()) { mv().leave(); loading(false); msg(''); } if (V.mode === 'many') { V.cam_ = C.cam; enterOne(C.cam); } else { V.cam_ = 'turned'; enterMany(); } return; }
     if (k === 'ride') {
       V.cam_ = 'ride'; paintUi();
       var Nn = V.mode === 'many' ? V.W && V.W.N : V.cols && V.cols.length; if (!Nn) return;
-      setPlay(Math.max(2, Math.round(Nn * 0.04)), true); goCam('ride'); playOn(); return;
+      if (V.M && V.M.rp) { goCam('ride'); return; } setPlay(Math.max(2, Math.round(Nn * 0.04)), true); goCam('ride'); playOn(); return;
     }
     var wasRide = V.cam_ === 'ride';
     V.cam_ = k; if (V.mode === 'one') { C.cam = k; saveCfg(); }
     if (wasRide) { playOff(); setPlay(V.mode === 'many' ? V.W.N : V.cols.length, true); }
+    if (nu() && V.mode === 'one' && V.cols && wantDZ() !== DZ) { var j3 = V.play.j; buildOne(); setPlay(j3, true); }
     goCam(k); paintUi();
+  }
+  /* a card or a row came or went after the picture was set: it takes its place again, unless the reader has moved it himself */
+  function refit() {
+    if (!nu() || !P.m3u || V.own || V.tw || !V.ext || V.play.on || V.cam_ === 'ride' || V.loading) return; var a = V.fitAt, b = P.m3u.room(); if (!a || !b) return;
+    if (['t', 'r', 'b', 'l'].some(function (k) { return Math.abs(a[k] - b[k]) > 14; })) goCam(V.cam_ || 'turned');
   }
   function subClick(k) {
     if (inMode()) { if (mv()) mv().click(k); return; }
@@ -1286,7 +1471,7 @@
       C.ahead = !C.ahead; saveCfg();
       if (V.mode === 'many') { var jm = V.play.j; buildMany(); setPlay(jm, true); goCam(V.cam_ === 'ride' ? 'turned' : V.cam_); paintUi(); return; }
       var go = function () { var j3 = V.play.j; buildOne(); setPlay(j3, true); goCam(V.cam_ === 'ride' ? 'turned' : V.cam_); paintUi(); };
-      if (C.ahead && V.M.pair && V.M.fp) { coneOf(); readBook(V.M.pair, V.bookStep = V.M.step).then(function (B) { if (V) { V.book = B; go(); } }, function () { if (V) { V.book = null; go(); } }); }
+      if (C.ahead && V.M.rp) coneOf(); else if (C.ahead && V.M.pair && V.M.fp) { coneOf(); readBook(V.M.pair, V.bookStep = V.M.step).then(function (B) { if (V) { V.book = B; go(); } }, function () { if (V) { V.book = null; go(); } }); }
       go(); return;
     }
   }
@@ -1343,7 +1528,7 @@
       pts[e.pointerId] = { x: e.clientX, y: e.clientY }; V.tw = null; V.inert = null; moved = 0;
       V.drag = { pan: e.button === 2 || e.button === 1 || e.shiftKey || e.ctrlKey || e.metaKey };
       if (n() === 2) { var a = Object.keys(pts).map(function (k) { return pts[k]; }); pinch = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y); mid = { x: (a[0].x + a[1].x) / 2, y: (a[0].y + a[1].y) / 2 }; }
-      last = { x: e.clientX, y: e.clientY, t: performance.now() }; hideTip();
+      last = { x: e.clientX, y: e.clientY, t: performance.now() }; V.own = true; hideTip();
     });
     cv.addEventListener('pointermove', function (e) {
       if (!pts[e.pointerId]) { if (e.pointerType === 'mouse') { if (!V.hoverQ) { V.hoverQ = requestAnimationFrame(function () { V && (V.hoverQ = 0); tipAt(e); }); } } return; }
@@ -1358,14 +1543,14 @@
     });
     function up(e) {
       delete pts[e.pointerId]; if (n() < 2) { pinch = 0; mid = null; }
-      if (!n()) { V.drag = null; if (V.inert && performance.now() - (last ? last.t : 0) > 80) V.inert = null; if (moved < 4 && !(P.m3x && P.m3x.click(e)) && e.pointerType !== 'mouse') tipAt(e); }
+      if (!n()) { V.drag = null; if (V.inert && performance.now() - (last ? last.t : 0) > 80) V.inert = null; if (moved < 4 && !(P.m3r && pickAt(e)) && !(P.m3x && P.m3x.click(e)) && e.pointerType !== 'mouse') tipAt(e); }
       else { var k = Object.keys(pts)[0]; last = { x: pts[k].x, y: pts[k].y, t: performance.now() }; }
     }
     cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
     cv.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hideTip(); });
-    cv.addEventListener('wheel', function (e) { e.preventDefault(); V.tw = null; dolly(Math.exp((e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY) * 0.0012)); V.settle = performance.now(); hideTip(); }, { passive: false });
+    cv.addEventListener('wheel', function (e) { e.preventDefault(); V.tw = null; V.own = true; dolly(Math.exp((e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY) * 0.0012)); V.settle = performance.now(); hideTip(); }, { passive: false });
     cv.addEventListener('dblclick', function (e) {
-      if (!ray) { ray = new THREE.Raycaster(); mouse = new THREE.Vector2(); }
+      if (!ray) { ray = new THREE.Raycaster(); ray.layers.enable(1); mouse = new THREE.Vector2(); }
       var r = cv.getBoundingClientRect(); mouse.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(mouse, V.cam);
       var hit = ray.intersectObjects(V.pick, false).filter(function (x) { return x.instanceId == null || x.instanceId < x.object.count; })[0];
       if (!hit) return;
@@ -1375,7 +1560,9 @@
     V.el.addEventListener('keydown', function (e) {
       if (e.target && /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName) && e.key !== 'Escape') return;
       var k = e.key;
+      if (P.m3r && P.m3r.key(e)) { e.stopPropagation(); return; }
       if (P.m3x && P.m3x.key(e)) { e.preventDefault(); e.stopPropagation(); return; }
+      if (P.m3u && P.m3u.key(e)) { e.preventDefault(); e.stopPropagation(); return; }
       if (k === 'Escape') { if (!V.ui.help.hidden) { V.ui.help.hidden = true; } else if (!d.fullscreenElement) close(); e.preventDefault(); e.stopPropagation(); return; }
       if (/^[0-9]$/.test(k)) { camClick(CAMS.concat(MODES)[+k ? +k - 1 : 9]); e.preventDefault(); return; }
       if (k === ' ' && !V.ui.play.hidden) { if (V.play.on) playOff(); else playOn(); e.preventDefault(); return; }
@@ -1394,7 +1581,7 @@
     V.mode = 'one'; msg(''); hideTip();
     if (!V.M) return startOne(camName);
     V.colSec = V.colSec || defaultCol(V.M); V.cache = {}; if (P.m3x) P.m3x.enter();
-    buildOne(); setPlay(V.cols.length, true); V.cam_ = camName || C.cam; goCam(V.cam_ === 'ride' ? 'turned' : V.cam_, !V.shown); V.shown = true; paintUi();
+    V.cam_ = camName || C.cam; buildOne(); setPlay(V.cols.length, true); goCam(V.cam_ === 'ride' ? 'turned' : V.cam_, !V.shown); V.shown = true; paintUi();
   }
   function defaultCol(M) {
     var span = M.t1 - M.t0, s = M.tfSec;
@@ -1404,21 +1591,25 @@
   }
   function startOne(camName) {
     var cell = V.cell, my = ++V.gen;
+    var Q = V.shown && V.M && !V.M.soon && !V.M.rp && !cell.replay ? null : quick(cell); V.own = false;
+    if (Q) { if (Q.rp) closeLive(); V.M = Q; V.book = null; V.colSec = defaultCol(Q); V.cache = {}; if (V.shown && V.mode === 'one' && V.cols) { buildOne(); setPlay(V.cols.length, true); goCam(V.cam_ === 'ride' && !Q.rp ? 'turned' : V.cam_); paintUi(); } else enterOne(camName); }
+    V.ui.load.classList.toggle('mini', !!(V.M && V.cols)); V.ui.load.classList.toggle('hold', !Q);
     loading(true, T('m3_loadFp', { i: 0, n: '…' }), 0);
     loadOne(cell, function (i, n) { if (V && V.gen === my) loading(true, T('m3_loadFp', { i: i, n: n }), n ? i / n : null); }).then(function (M) {
       if (!V || V.gen !== my) return;
-      loading(false); V.M = M; V.colSec = defaultCol(M); V.cache = {}; V.bookStep = M.step;
-      if (M.pair && M.fp) {
+      loading(false); V.ui.load.classList.remove('mini', 'hold'); var seen = !!V.cols && V.mode === 'one', was = V.colSec; V.M = M; V.colSec = defaultCol(M); V.cache = {}; V.bookStep = M.step; if (M.rp) { closeLive(); V.book = null; }
+      if (M.pair && M.fp && !M.rp) {
         if (LIVE.sym !== M.pair) { closeLive(); LIVE.liq = []; LIVE.sym = M.pair; openLiq(M.pair, function () { if (V && V.mode === 'one') refreshOne(); }); }
         if (M.baseSec === 60) openTrades(M, function () { if (V && V.mode === 'one' && V.M === M) refreshOne(); });
         LIVE.timers.push(setInterval(tickLive, MOBILE ? 30000 : 20000));
         if (C.ahead) { coneOf(); readBook(M.pair, M.step).then(function (B) { if (V && V.M === M) { V.book = B; buildOne(); setPlay(V.cols.length, true); } }, function () { }); }
       }
       if (C.ahead) coneOf();
-      enterOne(camName);
+      if (seen) { var own = V.own; if (own && was >= M.baseSec) V.colSec = was; if (V.play.on) playOff(); buildOne(); setPlay(V.cols.length, true); if (!own) goCam(V.cam_ === 'ride' && !M.rp ? 'turned' : V.cam_); else V.settle = performance.now(); paintUi(); if (P.m3x) P.m3x.enter(); }
+      else enterOne(camName);
       if (V.wantMany) { var wm = V.wantMany; V.wantMany = false; V.cam_ = 'turned'; if (MODES.indexOf(wm) >= 0) enterMode(wm); else enterMany(); }
     }, function (e) {
-      if (!V || V.gen !== my) return; loading(false);
+      if (!V || V.gen !== my) return; loading(false); V.ui.load.classList.remove('mini', 'hold'); if (String(e && e.message) === 'replay') return;
       msg(String(e && e.message) === 'nodata' ? T('m3_noData') : T('m3_fail', { e: String(e && e.message || e) }), function () { msg(''); startOne(camName); });
     });
   }
@@ -1446,6 +1637,7 @@
   function open(cell, wantMany) {
     A = P.app; if (!A || !cell) return;
     if (V) { if (V.cell === cell && V.cell.cfg.sym === (V.M && V.M.sym)) return close(); close(); }
+    if (cell.blind) { if (A.toast) A.toast(T('m3r_blind')); return; }
     C = cfg(); css();
     var grid = $('#pm-grid'); if (!grid) return;
     var el = h('<div class="m3d" role="region"></div>'); el.setAttribute('aria-label', T('m3Title')); el.dir = A.RTL() ? 'rtl' : 'ltr';
@@ -1457,9 +1649,11 @@
     loading(true, T('m3_load3'), null);
     Promise.all([loadThree(), loadX()]).then(function () {
       if (!V || V.el !== el) return;
+      if (P.m3r) P.m3r.host(V);
+      if (nu() && P.m3u) P.m3u.mount(V);
       V.pal = palette(); el.style.setProperty('--m3d-bg', V.pal.bg); el.classList.toggle('light', V.pal.light);
-      var r = V.renderer = new THREE.WebGLRenderer({ canvas: V.cv, antialias: !MOBILE || (window.devicePixelRatio || 1) < 2, alpha: false, powerPreference: 'high-performance' });
-      r.setPixelRatio(Math.min(window.devicePixelRatio || 1, MOBILE ? 1.5 : 2)); r.setClearColor(V.pal.bg, 1);
+      qInit(); el.classList.toggle('lite', QS.l > 0); var r = V.renderer = new THREE.WebGLRenderer({ canvas: V.cv, antialias: QS.aa, alpha: false, powerPreference: 'high-performance' });
+      V.pr = +ratio(false).toFixed(2); r.setPixelRatio(V.pr); r.setClearColor(V.pal.bg, 1);
       V.scene = new THREE.Scene(); V.scene.fog = new THREE.Fog(V.pal.bg, 160, 420);
       V.scene.add(new THREE.AmbientLight(0xffffff, V.pal.light ? 0.82 : 0.72));
       var dl = new THREE.DirectionalLight(0xffffff, 0.55); dl.position.set(40, 80, 60); V.scene.add(dl);
@@ -1479,8 +1673,8 @@
     var v = V; V = null;
     if (v.raf) cancelAnimationFrame(v.raf); if (v.ro) v.ro.disconnect(); else removeEventListener('resize', resize);
     if (v.refQ) clearTimeout(v.refQ);
-    closeLive(); if (P.m3x) P.m3x.close(); if (P.m3v) P.m3v.leave(); if (P.m3j) P.m3j.close();
-    try { if (v.root) v.root.traverse(function (o) { if (o.geometry && o.geometry !== BOX && o.geometry !== SPH) o.geometry.dispose(); if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(function (m) { m.dispose(); }); }); } catch (e) { }
+    closeLive(); if (P.m3x) P.m3x.close(); if (P.m3v) P.m3v.leave(); if (P.m3j) P.m3j.close(); if (P.m3r) P.m3r.close(v); if (P.m3u) P.m3u.close();
+    try { if (v.root) v.root.traverse(function (o) { if (o.geometry && !o.geometry.userData.keep && o.geometry !== BOX && o.geometry !== SPH) o.geometry.dispose(); if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(function (m) { m.dispose(); }); }); } catch (e) { }
     if (v.renderer) { v.renderer.dispose(); try { v.renderer.forceContextLoss(); } catch (e) { } }
     if (d.fullscreenElement === v.el) d.exitFullscreen().catch(function () { });
     if (v.el.parentNode) v.el.parentNode.removeChild(v.el);
@@ -1489,11 +1683,15 @@
   }
   /* what m3x.js works with */
   var K = {
-    V: function () { return V; }, C: function () { return C; }, A: function () { return A; }, THREE: function () { return THREE; }, M: MOBILE, WX: WX, HY: HY, DZ: DZ, IV: IV, API: API, WS: WS_BN,
+    V: function () { return V; }, C: function () { return C; }, A: function () { return A; }, THREE: function () { return THREE; }, M: MOBILE, nu: nu, view: function () { if (V && V.cam && P.m3x && P.m3x.view) P.m3x.view(); }, WX: WX, HY: HY, DZ: DZ, IV: IV, API: API, WS: WS_BN,
     T: T, $: $, $$: $$, h: h, esc: esc, ltr: ltr, fp: fp, fv: fv, fsv: fsv, usd: usd, pct: pct, clamp: clamp, ffull: ffull, fday: fday, colName: colName, ivName: ivName, floorT: floorT, chip: chip, svg: svg, row: row,
-    boxes: boxes, put: put, done: done, lam: lam, basic: basic, lines: lines, col: col, mix: mix, label: label, full: full, clearRoot: clearRoot, clipSeg: clipSeg, pctile: pctile, niceStep: niceStep, niceTicks: niceTicks, spread: spread,
+    trim: trim, boxes: boxes, put: put, done: done, lam: lam, basic: basic, lines: lines, col: col, mix: mix, label: label, full: full, clearRoot: clearRoot, clipSeg: clipSeg, pctile: pctile, niceStep: niceStep, niceTicks: niceTicks, spread: spread,
     save: saveCfg, focus: focus, getJSON: getJSON, klines: klines, pickSrc: pickSrc, sock: sock, paintUi: paintUi, setPlay: setPlay, legend: legend, goCam: goCam, loading: loading, msg: msg, hideTip: hideTip, anc: ANC,
     rebuild: function () { if (!V || V.mode !== 'one' || !V.cols) return; var j = V.play.j, end = j >= V.cols.length - 0.5; buildOne(); setPlay(end ? V.cols.length : j, true); paintUi(); },
+    build: buildOne, columns: columns, close: close, coneOf: coneOf, floor: floorT,
+    follow: function () { var q = ridePose(); if (q) { V.cam.position.copy(q[0]); V.tgt.copy(q[1]); V.cam.lookAt(V.tgt); V.dirty = true; } },
+    restart: function () { startOne(V.cam_ === 'whole' ? 'turned' : V.cam_); },
+    leaveMode: function () { if (mv()) mv().leave(); if (V.mode === 'many') V.cam_ = C.cam; V.gen++; loading(false); msg(''); V.uiR = null; enterOne(C.cam); },
     tween: function (p1, t1, dur) { V.tw = { p0: V.cam.position.clone(), t0: V.tgt.clone(), p1: p1, t1: t1, s: performance.now(), dur: dur || 700 }; }
   };
   P.m3d = {
@@ -1504,8 +1702,9 @@
       return { mode: V.mode, cam: V.cam_, style: C.style, colSec: V.colSec, cols: V.cols ? V.cols.length : 0, fp: !!(V.M && V.M.fp), src: V.M && V.M.src, base: V.M && V.M.baseSec,
         step: V.M && V.M.step, pair: V.M && V.M.pair, markets: V.W ? V.W.order.length : 0, labels: V.labels.filter(function (l) { return l.on; }).length, play: V.play.j,
         inst: V.timed.map(function (m) { return m.count; }), drawOut: V.drawOut || 0, liq: V.liqN || 0, book: !!V.book, ahead: V.ext ? V.ext.ah : 0, live: V.M && V.M.live,
-        moving: !!V.tw || !!V.settle, x: P.m3x ? P.m3x.state() : null, err: V.ui && !V.ui.msg.hidden ? V.ui.msg.textContent : '', loading: V.ui && V.ui.load.classList.contains('on') };
+        moving: !!V.tw || !!V.settle, q: { l: QS.l, ms: +QS.ms.toFixed(1), aa: QS.aa, pr: V.pr, build: Math.round(V.buildMs || 0), js: (V.js || []).map(function (x) { return +x.toFixed(1); }) }, replay: P.m3r ? P.m3r.state() : null, x: P.m3x ? P.m3x.state() : null, err: V.ui && !V.ui.msg.hidden ? V.ui.msg.textContent : '', loading: V.ui && V.ui.load.classList.contains('on') };
     },
+    kit: K,
     cols: function (M, s) { return columns(M, s); }, spread: spread, shape: shapeMany
   };
   /* the chart's coin or timeframe changes under an open view: follow it */

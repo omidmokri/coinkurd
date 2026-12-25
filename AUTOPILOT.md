@@ -2019,6 +2019,13 @@ is untouched.
   Limit of new trades (`CAP`): 14 a day, 4 an hour, 5 a day on 15m; Kurdistan Roj on 1h/4h/1D is outside it. Two indicators saying the same on one candle: one post.
   Kurdistan Omid D Mokri was taken out the same evening: on the engine's 1000 candles two runs a few candles apart differed in 229 trades and agreed in 47 (Roj 20 of 20, Roj RSI 79 of 79).
   It needs a run as deep as TradingView's (20,000 candles), like the Mokri Strategy's, before its signals can be trusted.
+- 2026-12-25 · **Bar replay inside the 3D view** (`assets/pro/m3r.js`), **the 3D view on a weak computer**, **a day's liquidations**, and the owner's **new face of the 3D view, not live yet**.
+  Replay: the flat chart's own replay and state (`replay.js`, `backtest.js`); its bar moves into the 3D view (`cell.repHost`). Nothing later than the replay's clock may be in the scene; the strategy is hidden and says so, since its
+  scene knows the whole past. Floors, walls, similar days and the whole market are off meanwhile. `tests/m3r_live.mjs OUT TF [LANG] [COIN] replay` steps through and compares every last candle with the flat chart: 0 late, 0 wrong.
+  Speed: the chart's own candles are shown at once and the rest is read behind them; boxes are poured into one mesh (the instanced one stays on layer 1 for the pointer), only the sides that can be seen are drawn, and the picture gets
+  coarser by itself only while it moves (`ek_m3q`). `… speed` measures it; compare several rounds of live and new, one round says nothing.
+  Liquidations: `server/walls/liqs.mjs` inside the walls service (GET /liqs); without it the page counts from its opening, as before, and says so.
+  New face: `assets/pro/m3u.js` + the block «the face» in `m3d.css`, behind `nu()` (`localStorage ek_m3u`, or `#new3d=1` in the address). Do not switch it on for everybody before the owner said yes.
 - 2026-12-25 · Trend Life («جان روند») in the 3D view, `assets/pro/m3j.js` (loaded by `m3d.js` when the style is picked; version `P.M3D_V`), asked for by the owner («جان روند رو سه‌بعدی کن»). It has no rules
   of its own: every number, colour and price comes from the 2D chart type (`P.LifeView`, `TrendLife`), so change the rule only there. Depth of the leaf at the close = how clear the chance is; the floor rows are this
   timeframe and the bigger ones. Candles stay the default. `tests/m3j_live.mjs OUT TF [LANG] [COIN] [THEME]` compares every candle with the flat chart; it must say 0 mismatches.

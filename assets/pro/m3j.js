@@ -26,7 +26,7 @@
   function drop() { clearTimeout(tm); if (W) { W.dead = true; W.drop(); } W = null; S = null; at0 = hov = cutT = null; }
   function init(kit) { K = kit; TL = window.TrendLife; return Promise.resolve(ready()); }
   /* it needs the chart's own candles in the very timeframe the 3D view shows */
-  function ready() { var V = K && K.V(), c = V && V.cell; return !!(TL && P.LifeView && P.lifeSane && c && V.M && c.tfSec && c.tfSec() === V.M.tfSec && !c.blind && c.bars && c.bars.length > 24); }
+  function ready() { var V = K && K.V(), c = V && V.cell; return !!(TL && P.LifeView && P.lifeSane && c && V.M && c.tfSec && c.tfSec() === V.M.tfSec && !c.blind && c.bars && (V.M.rp ? P.m3r.bars() : c.bars).length > 24); }
 
   function ppu() { var V = K.V(); return V.cv.clientHeight / (2 * V.cam.position.distanceTo(V.tgt) * Math.tan(V.cam.fov * Math.PI / 360)) || 5; }
   function numbers() { var V = K.V(); return V.M.tfSec / (V.M.t1 - V.M.t0) * K.WX * ppu() >= (K.M ? 25 : 27); }
@@ -36,7 +36,7 @@
   function hex(c) { return '#' + c.getHexString(); }
 
   function build() {
-    var V = K.V(), G = V.M, THREE = K.THREE(), X = V.X, Y = V.Y, E = V.ext, o = opts(), v = reader(V.cell), bars = V.cell.bars, M = v.sync(bars), L = K.A().look(), n = M.length, sec = G.tfSec, cw = sec / (G.t1 - G.t0) * K.WX, root = V.root, i, a = 0;
+    var V = K.V(), G = V.M, THREE = K.THREE(), X = V.X, Y = V.Y, E = V.ext, o = opts(), v = reader(V.cell), bars = G.rp ? P.m3r.bars() : V.cell.bars, M = v.sync(bars), L = K.A().look(), n = M.length, sec = G.tfSec, cw = sec / (G.t1 - G.t0) * K.WX, root = V.root, i, a = 0;
     while (a < n && bars[a].t < G.t0) a++; v.older(bars[Math.min(a, n - 1)].t);
     var pal = TL.palette(L.up, L.dn, L.text, L.bg), R = M.main, B = o.big && M.rows[0] || null, one = 1 / ppu(), dz = K.DZ * 0.46;
     var key = L.up + L.dn + L.text + L.bg, cc = S && S.key === key ? S.cc : { f: pal.full.map(K.col), e: pal.edge.map(K.col), U: K.col('rgb(' + pal.U.map(Math.round) + ')'), D: K.col('rgb(' + pal.D.map(Math.round) + ')'), hu: K.col(pal.hu), hd: K.col(pal.hd) };
@@ -58,7 +58,7 @@
       }
       K.put(hit, x, (Y(b.h) + Y(b.l)) / 2, zm, cw * 0.96, Math.max(Y(b.h) - Y(b.l), 6 * one), zd, c, t, inf);
     }
-    [body, edge, wick, cap, leaf, halo, hit].forEach(function (m) { root.add(K.done(m)); V.timed.push(m); }); hit.renderOrder = -1; V.pick.push(hit);
+    [body, edge, wick, cap, leaf, halo, hit].forEach(function (m) { root.add(K.done(m)); V.timed.push(m); }); hit.visible = false;   /* only for the pointer: not drawn */ V.pick.push(hit);
     if (o.river) river(R, bars, a, n, cx);
     if (o.strip) floor(M, a, n, cx);
     if (o.waves) swings(M, a, cx);

@@ -347,7 +347,7 @@
     A.modal(T('slTp'), f);
   }
   /* the replay's clock as a bar of the chart's timeframe */
-  function nowBar(cell) { var R = cell.replay; return R.sub && R.k >= 0 ? P.bucket(R.sub[R.k].t, P.parseTF(cell.cfg.tf)) : cell.bars[R.i].t; }
+  function nowBar(cell) { var R = cell.replay, B = cell.bars, i = R.i; if (R.sub && R.k >= 0) while (i + 1 < B.length && B[i + 1].t <= R.sub[R.k].t) i++; return B[i].t; }
   function nowPrice(cell) { var R = cell.replay; return R.sub && R.k >= 0 && R.part ? R.part.c : cell.bars[R.i].c; }
 
   /* ================================================================ strategies */

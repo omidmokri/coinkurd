@@ -25,7 +25,9 @@
 
   /* ================================================================ the strategy: which picture, and is it there */
   function ours() { return P.ind && P.ind.OURS; }
-  function can() { var O = ours(); return !!(O && kit() && V && V.cell && O.avail(SID, V.cell.cfg.sym, V.cell.cfg.tf)); }
+  /* a replay stands in the past, the strategy's picture is today's: its lines, marks and results know what came after. So it steps aside until the replay ends */
+  function past() { return !!(V && V.M && V.M.rp || V && V.cell && V.cell.replay); }
+  function can() { if (past()) return false; var O = ours(); return !!(O && kit() && V && V.cell && O.avail(SID, V.cell.cfg.sym, V.cell.cfg.tf)); }
   function tfOk() { return ['15m', '1h', '4h', '1d'].indexOf(V.cell.cfg.tf) >= 0; }
   /* the reader's own Style choices for the strategy on the flat chart count here too */
   function styleOf() { var x = (V.cell.cfg.inds || []).filter(function (q) { return q.id === SID; })[0]; return x && x.pn && x.pn.ps || {}; }
@@ -33,14 +35,14 @@
     if (!sync() || !X || V.mode !== 'one') return;
     var on = C.ours, st0 = X.st, sc0 = X.sc;
     if (!on) { X.st = 'off'; X.sc = null; X.g = null; }
-    else if (!can()) { var O = ours(); X.st = O && O.state() === 'wait' && tfOk() ? 'wait' : 'no'; X.sc = null; X.g = null; }
+    else if (!can()) { var O = ours(); X.st = past() ? 'no' : O && O.state() === 'wait' && tfOk() ? 'wait' : 'no'; X.sc = null; X.g = null; }
     else {
       var r = ours().sceneOf(SID, V.cell.cfg.sym, V.cell.cfg.tf, null);
       X.st = r.st === 'ok' && r.sc ? 'ok' : r.sc ? 'ok' : r.st;
       X.sc = X.st === 'ok' ? r.sc : null;
     }
     if (X.sc !== sc0 || X.st !== st0) {
-      K.focus(X.st !== 'off' && X.st !== 'no');
+      if (!past()) K.focus(X.st !== 'off' && X.st !== 'no');
       if (V.M && V.cols) K.rebuild(); else K.paintUi();
       if ((!!X.sc) !== (!!sc0) && V.cam_ !== 'ride' && !X.cut) K.goCam(V.cam_ || 'turned');
     }
@@ -101,7 +103,7 @@
   function quad(Q, a, b, c, e, ca, cb, cc, ce) { [[a, ca], [b, cb], [c, cc], [a, ca], [c, cc], [e, ce]].forEach(function (v) { Q.p.push(v[0][0], v[0][1], v[0][2] || 0); Q.c.push(v[1][0], v[1][1], v[1][2], v[1][3]); }); }
   function yr() { var a = V.Y(V.ext.lo), b = V.Y(V.ext.hi); return [Math.min(a, b), Math.max(a, b)]; }
   function build() {
-    if (!sync() || !X) return; X.meshes = []; X.corN = 0;
+    if (!sync() || !X) return; X.meshes = []; X.corN = 0; if (past() && X.sc) { X.sc = null; X.g = null; X.tr = []; X.cor = []; X.st = 'no'; }
     if (V.cutX != null || X.cut) cutAgain();
     if (!X.sc) return; make(); if (!X.g) return;
     var g = X.g, sc = g.sc, k = kit(), ds = k.hid(g), E = V.ext, R = yr(), Q = { p: [], c: [] };
@@ -280,7 +282,7 @@
   }
   /* the tables get their own room: the scene moves aside by half their width */
   function pad(px) { px = Math.round(px); if ((V.padR || 0) === px) return; V.padR = px; view(); if (V.cam_ !== 'ride' && !X.open) K.goCam(V.cam_ || 'turned', true); }
-  function view() { var w = V.cv.clientWidth, h = V.cv.clientHeight; if (!w || !h) return; if (V.padR) V.cam.setViewOffset(w, h, V.padR / 2, 0, w, h); else V.cam.clearViewOffset(); V.cam.updateProjectionMatrix(); V.dirty = true; }
+  function view() { var w = V.cv.clientWidth, h = V.cv.clientHeight; if (!w || !h) return; var m = K.nu() && P.m3u && (V.room || P.m3u.room()); if (m) V.cam.setViewOffset(w, h, (m.r + (V.padR || 0) - m.l) / 2, (m.b - m.t) / 2, w, h); else if (V.padR) V.cam.setViewOffset(w, h, V.padR / 2, 0, w, h); else V.cam.clearViewOffset(); V.cam.updateProjectionMatrix(); V.dirty = true; }
 
   /* ================================================================ the cut and the ruler */
   var _ray = null, _pt = null;
@@ -420,7 +422,7 @@
     u.hidden = V.mode !== 'one' || !V.M; if (u.hidden) { tables(); card(); return; }
     var no = X.st === 'no', st = X.st === 'wait' || X.st === 'calc' || X.st === 'none' || X.st === 'err';
     function b(k, tx, on, ic, dis, ti) { return '<button type="button" class="m3d-chip' + (on ? ' on' : '') + '" data-x="' + k + '" aria-pressed="' + !!on + '"' + (dis ? ' disabled' : '') + (ti ? ' title="' + K.esc(ti) + '"' : '') + '>' + (ic ? K.svg(IC[ic]) : '') + K.esc(tx) + '</button>'; }
-    var nt = T(!tfOk() ? 'm3x_tf' : 'm3x_noMk');
+    var nt = T(past() ? 'm3r_strat' : !tfOk() ? 'm3x_tf' : 'm3x_noMk');
     var s = '<span class="m3d-grp">' + b('ours', name(), C.ours && !no, 'strat', no, no ? nt : T('m3x_nameH'));
     if (C.ours && !no) s += X.sc ? b('corr', T('m3x_corr'), C.corr, null, false, T('m3x_corrH')) + b('otab', T('m3x_tab'), C.otab) : '<span class="m3d-wt"><i></i>' + K.esc(T(X.st === 'err' ? 'm3x_err' : 'm3x_calc')) + '</span>';
     s += '</span><span class="m3d-sep"></span><span class="m3d-grp">' + b('cut', T('m3x_cut'), X.tool === 'cut', 'cut', false, T('m3x_cutH')) + b('rule', T('m3x_rule'), X.tool === 'rule', 'rule', false, T('m3x_ruleH')) + '</span>';
@@ -434,6 +436,7 @@
     if (a === 'otab') { C.otab = !C.otab; K.save(); ui(); }
   }
   function legend(it, sw) {
+    if (sync() && X && past() && C.ours) it.push('<span class="m3d-li m3d-lt">' + K.esc(T('m3r_strat')) + '</span>');
     if (!sync() || !X || !X.sc) return;
     if (C.corr && X.corN) { it.push(sw(GREEN, T('m3x_lgP')), sw(RED, T('m3x_lgL'))); it.push('<span class="m3d-li m3d-lt">' + K.esc(T('m3x_lgD', { p: K.ltr((+X.corRef.toPrecision(3)) + '%') })) + '</span>'); }
     var sp = ours().spot && ours().spot(V.cell.cfg.sym); if (sp) it.push('<span class="m3d-li m3d-lt">' + K.esc(T('oursSpotH', { s: sp })) + '</span>');
@@ -446,7 +449,7 @@
     rects: function () { return X && X.tags || []; },
     lock: function () { return !!(sync() && X && X.sc); },
     margin: function () { return sync() && X && X.sc ? K.WX * 0.05 : 0; },
-    legend: legend, paint: paint, ui: ui, point: point, click: click, key: key,
+    legend: legend, paint: paint, view: function () { if (sync()) view(); }, ui: ui, point: point, click: click, key: key,
     resize: function () { if (sync() && X) { view(); setTimeout(function () { if (sync() && X && V.mode === 'one') { tables(); card(); } }, 0); } },
     snap: function (g, w, h, k) {
       if (!sync() || !X) return; if (X.ov) g.drawImage(X.ov, 0, 0, w, h); var t = X.tbl; if (!t || t.hidden) return; var o = V.cv.getBoundingClientRect();

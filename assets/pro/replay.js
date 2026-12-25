@@ -9,7 +9,7 @@
   var SPEEDS = [[3000, '0.3×'], [2000, '0.5×'], [1000, '1×'], [500, '2×'], [300, '3×'], [200, '5×'], [100, '10×'], [50, '20×'], [20, '50×']];
 
   var SYNC = P.store.get('ek_pro_rsync', true) !== false;          /* replay every chart of the layout together */
-  function bar(cell) { return $('.pm-repbar', cell.el); }
+  function bar(cell) { return $('.pm-repbar', cell.repHost || cell.el); }      /* repHost: the 3D view, while it covers the chart (m3r.js) */
   function others(cell) { return A.cells().filter(function (c) { return c !== cell; }); }
   function nowOf(cell) {                                             /* the replay's clock: the close of what is shown */
     var R = cell.replay; if (!R) return null;
@@ -146,9 +146,10 @@
     R.k++; if (P.bt && !R.follower) P.bt.onBar(cell, R.sub[R.k]); showSub(cell, false);
   }
   function showSub(cell, back) {
-    var R = cell.replay, S = R.sub, ts = S[R.k].t, tf = P.parseTF(cell.cfg.tf), bt = P.bucket(ts, tf), B = cell.bars;
-    var i = -1, lo = 0, hi = B.length - 1; while (lo <= hi) { var m = (lo + hi) >> 1; if (B[m].t <= bt) { i = m; lo = m + 1; } else hi = m - 1; }
-    if (i < 0) return;
+    var R = cell.replay, S = R.sub, ts = S[R.k].t, B = cell.bars;
+    /* the chart's bar this finer one belongs to is the one that is open at its time (P.bucket leaves the exchange's own timeframes as they are, so it cannot tell) */
+    var i = -1, lo = 0, hi = B.length - 1; while (lo <= hi) { var m = (lo + hi) >> 1; if (B[m].t <= ts) { i = m; lo = m + 1; } else hi = m - 1; }
+    if (i < 0) return; var bt = B[i].t;
     var part = null;
     for (var j = R.k; j >= 0 && S[j].t >= bt; j--) { var x = S[j]; if (!part) part = { t: bt, o: x.o, h: x.h, l: x.l, c: x.c, v: x.v }; else { part.o = x.o; if (x.h > part.h) part.h = x.h; if (x.l < part.l) part.l = x.l; part.v += x.v; } }
     if (!part) return;
@@ -201,7 +202,7 @@
   function close(cell) { if (P.bt) { P.bt.market(cell, 0); paint(cell); } }
   function showBar(cell) {
     var b = bar(cell); if (b) b.remove();
-    b = h('<div class="pm-repbar" dir="ltr"></div>'); cell.el.appendChild(b);
+    b = h('<div class="pm-repbar" dir="ltr"></div>'); (cell.repHost || cell.el).appendChild(b);
     paint(cell);
   }
   function paint(cell) {
