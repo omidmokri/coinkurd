@@ -160,6 +160,10 @@ const TG = [...fs.readFileSync(path.join(ROOT, 'assets/pro/markets.js'), 'utf8')
     ok('a price nine times the last one known is another coin: left out, the site’s last one stays', s[0] && s[0][0] === REAL.BTC && s[0][2] === true, JSON.stringify(s)); await ctx.close();
   }
   if (run('bybit')) {
+    const { page: q, ctx: c2 } = await open({}); await q.waitForTimeout(1500);
+    const r = await q.evaluate(() => { const T = PRO.tickers.d, n = Date.now(), put = (c, t, kept) => { PRO._tkPut('IR_TESTX', { c, o: c, h: c, l: c, q: 0, src: 'tgju', t, kept }); return T.IR_TESTX && T.IR_TESTX.c; };
+      return [put(253, n - 36e5, 1), put(251, n - 1728e5), put(254, n - 6e5), put(250, n - 864e5, 1), put(255, n)]; });
+    ok('an older price never takes a newer one’s place, read or kept', r.join() === '253,253,254,254,255', r.join()); await c2.close();
     const { page, ctx } = await open({ bybit: 'cut' }); await page.waitForTimeout(2500); await page.evaluate(() => { PRO.want('t', ['BTC_F1', 'ETH_F1']); PRO.app.applySym('BTC_F1'); }); await page.waitForTimeout(6000);
     const s = await page.evaluate(() => { const c = PRO.app.cells()[0], F = c.feed.feed || c.feed; return [PRO.tickers.d.BTC_F1, PRO.tickers.d.ETH_F1].map(x => x && x.c > 0).concat(c.cfg.sym, F.state, c.bars.length); });
     ok('Bybit cut: the futures keep a price and a chart, from the site’s server', s[0] && s[1] && s[2] === 'BTC_F1' && s[3] === 'snap' && s[4] > 100, JSON.stringify(s)); await ctx.close();
