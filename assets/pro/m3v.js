@@ -68,7 +68,7 @@
     }
     /* the last day as the server saw it: missing, late or odd, the view simply starts from now */
     function past() {
-      if (!SRVP[pair]) return Promise.resolve(); return K.getJSON((P.WALLS_API || SRV) + pair, 5000).then(function (j) {
+      if (!SRVP[pair]) return Promise.resolve(); return K.getJSON((P.WALLS_API || SRV) + pair, 4000).then(function (j) {
         if (S.dead || !j || j.v !== 1 || !Array.isArray(j.done) || !(j.min > 0)) return; var o = now() - KEEP, ok = function (x) { return x && (x.s === 'b' || x.s === 'a') && x.p > 0 && x.u > 0 && x.t > o - KEEP; };
         S.book.fix = j.min; var have = {}; j.done = j.done.filter(function (x) { return ok(x) && x.e > o && x.e >= x.t; }); j.done.forEach(function (x) { have[x.s + x.p + '|' + Math.round(x.e / 10)] = 1; });
         S.old = S.old.filter(function (x) { var k = x.s + x.p + '|', e = Math.round(x.e / 10); return x.e < j.since && !have[k + e] && !have[k + (e - 1)] && !have[k + (e + 1)]; }).concat(j.done).sort(function (a, b) { return a.e - b.e; });
