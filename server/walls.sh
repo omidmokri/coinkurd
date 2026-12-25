@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # entekhab.net vanishing walls on Omid's own server (Contabo). Author: Omid Dabbaghchi Mokri.
 # Installs server/walls (one small Node service, no packages) next to the indicators stack and gives it its own HTTPS
-# name walls.<server>.sslip.io through the indicators' Caddy: the last day of big orders in Binance's public book, for the 3D chart.
+# name walls.<server>.sslip.io through the indicators' Caddy: the last day of big orders in Binance's public book and of the public
+# liquidations (Binance and Bybit) of BTC, ETH and SOL, for the 3D chart.
 # If the new service does not come up, the one that ran before (or nothing) is put back. Run again any time.
 set -euo pipefail
-COMMIT="8ae56d0737a8c76f41d2cf263416db155df152e0"
+COMMIT="4dc87db0400c2c09e9326c6cbed23515efde1e07"
 DIR=/opt/entekhab/walls; IND=/opt/entekhab/indicators; DATA=/var/lib/entekhab/walls; RUID=10900
 say(){ echo; echo "== $*"; }; ok(){ echo "[ok] $*"; }; die(){ echo "[!!] $*"; exit 1; }
 exec 9>/run/entekhab-walls.lock; flock -n 9 || { echo "[..] another install is running; waiting"; flock 9; }
@@ -21,18 +22,19 @@ say "2/4 files"
 getent passwd "$RUID" >/dev/null || useradd -r -u "$RUID" -U -M -d /nonexistent -s /usr/sbin/nologin entekhab-runner
 mkdir -p "$DIR" "$DATA"; chown "$RUID:$RUID" "$DATA"; chmod 700 "$DATA"; cd "$DIR"
 get(){ curl -fsSL "https://raw.githubusercontent.com/omidmokri/coinkurd/$COMMIT/$1" -o "$2.new"; echo "$3  $2.new" | sha256sum -c --quiet || die "$2 did not match its checksum; nothing was changed"; }
-get server/walls/walls.mjs walls.mjs fabcf838bcc22bd927dd6896807fb435a7fb5a0b9491b5ad8d27b4f696d148a6
-get server/walls/docker-compose.yml docker-compose.yml 3a40b070d55f5053d47959dfef7c8635eb8f8cd3f0bef802819e58f9f77aa9fe
+get server/walls/walls.mjs walls.mjs 9e21708b36fa9cfc737bae9480b8ba8940faa63b6ca45d64588699b404951aa8
+get server/walls/liqs.mjs liqs.mjs b9ff44a68ba318cf49c220985dd4f5e7bd4a6a374e6a0e1fed8a3759b91c576b
+get server/walls/docker-compose.yml docker-compose.yml 51e7def74676e2aead58441764c8ea80b385022a49caf2a69d601b10520873a3
 get server/walls/walls.caddy walls.caddy 5ccba188bffb1b01dca694b8bb7a3cd085c85a11522988b6126ca4a0b6d9074b
 get assets/pro/m3v.js m3v.js 6fd8bf354b0d80a3f105bc219779125d221dbcb81fa2ef7a1ea7b739c0c51415
-rm -rf old; mkdir old; for f in walls.mjs docker-compose.yml walls.caddy m3v.js; do [ -f "$f" ] && cp -p "$f" old/; mv "$f.new" "$f"; done
+rm -rf old; mkdir old; for f in walls.mjs liqs.mjs docker-compose.yml walls.caddy m3v.js; do [ -f "$f" ] && cp -p "$f" old/; mv "$f.new" "$f"; done
 back(){
   echo "[!!] $*"; docker logs --tail 15 entekhab-walls 2>/dev/null || true
   docker rm -f entekhab-walls >/dev/null 2>&1 || true
   if [ -f old/walls.mjs ]; then cp -p old/* .; docker compose up -d --force-recreate >/dev/null 2>&1 || true; cp walls.caddy "$IND/sites/walls.caddy"; echo "[..] the version from before runs again"; else rm -f "$IND/sites/walls.caddy"; echo "[..] taken out again; everything else on the server is as it was"; fi
   docker exec entekhab-indicators-web caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile >/dev/null 2>&1 || true; exit 1
 }
-chmod 644 walls.mjs docker-compose.yml walls.caddy m3v.js
+chmod 644 walls.mjs liqs.mjs docker-compose.yml walls.caddy m3v.js
 ok "files checked"
 
 say "3/4 start the service"
@@ -59,4 +61,6 @@ chmod 755 /usr/local/bin/entekhab-walls
 O=""; for _ in $(seq 1 24); do O=$(curl -fs -m 10 "https://walls.$SITE_HOST/health" || true); [ -n "$O" ] && break; sleep 5; done
 [ -n "$O" ] || back "https://walls.$SITE_HOST/health does not answer"
 ok "vanishing walls service answers: $O"
+L=""; for _ in $(seq 1 12); do L=$(curl -fs -m 10 "https://walls.$SITE_HOST/liqs?s=BTCUSDT" | head -c 160 || true); echo "$L" | grep -q '"bn":true,"by":true' && break; sleep 5; done
+echo "$L" | grep -q '"bn":true,"by":true' && ok "liquidations are being recorded: both exchanges connected" || echo "[..] walls run, but one of the two liquidation streams is not connected yet; it keeps trying by itself: $L"
 echo; echo "=== done ==="
