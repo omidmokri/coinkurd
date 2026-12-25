@@ -1,0 +1,82 @@
+# Author: Omid Dabbaghchi Mokri.
+name: Reel post
+
+# The reels of entekhab.net (3D market, ODM, the Atlas) in @Coin_Kurd, each at its own time with its approved text
+# (scripts/reel_post.py). The videos and the list are on the branch «reels-media», the state is reel_post.json on
+# refbot-state. GitHub starts this repository's schedules late, so the run also follows every finished site build;
+# when no reel is due it ends at once with nothing installed.
+on:
+  schedule:
+    - cron: "22,37,52 17 * * *"
+    - cron: "13,43 18-21 * * *"
+  workflow_run:
+    workflows: ["Site pages (light rebuild)"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: "1 = only check the videos and the texts; nothing is sent"
+        default: "1"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: reel-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/reel_post.py
+          sparse-checkout-cone-mode: false
+      - name: Load the list and the state
+        run: |
+          git config --global user.name  "Omid Dabbaghchi Mokri"
+          git config --global user.email "omidmokri@users.noreply.github.com"
+          git fetch --depth 1 origin refbot-state:refbot-state
+          git worktree add state refbot-state
+          mkdir -p media
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/reels-media/reels.json" -o media/reels.json
+      - name: Is a reel due?
+        id: due
+        env:
+          EV: ${{ github.event_name }}
+        run: |
+          n=$(python3 scripts/reel_post.py --due)
+          if [ "$n" = "1" ] || [ "$EV" = "workflow_dispatch" ]; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "go=0" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-python@v5
+        if: steps.due.outputs.go == '1'
+        with: { python-version: "3.12" }
+      - if: steps.due.outputs.go == '1'
+        run: |
+          pip install requests beautifulsoup4
+          git clone -q --depth 1 -b reels-media "https://github.com/${GITHUB_REPOSITORY}.git" /tmp/reels
+      - name: Post
+        if: steps.due.outputs.go == '1'
+        env:
+          PYTHONUNBUFFERED: "1"
+          DRY: ${{ inputs.dry }}
+          REF_BOT_TOKEN: ${{ secrets.REF_BOT_TOKEN }}
+          CHANNEL: "@Coin_Kurd"
+          RP_MEDIA: /tmp/reels
+        run: python scripts/reel_post.py
+      - name: Save state
+        if: always() && steps.due.outputs.go == '1'
+        run: |
+          cd state
+          [ -f reel_post.json ] || exit 0
+          git add reel_post.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "reel post state $(date -u +'%Y-%m-%d %H:%M UTC')"
+          for i in 1 2 3 4 5; do
+            git push -q origin HEAD:refbot-state && exit 0
+            git pull -q --rebase -X theirs origin refbot-state
+            sleep 10
+          done
+          exit 1
