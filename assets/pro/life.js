@@ -2,7 +2,7 @@
    Author: Omid Dabbaghchi Mokri
    One file, no dependencies. TrendLife.Model works the numbers out, TrendLife.draw() paints them on a 2D canvas.
 
-   The rule (one rule for every market and every timeframe, nothing is fitted):
+   The rule (one rule for every market and every timeframe, none of them tuned on its own):
      a leg        runs from one extreme to the next. It ends when the price comes back from its extreme by SIZE = 4 usual ranges
                   (usual range: the mean of the last 100 true ranges, freak ones left out). SIZE is worked out again at every
                   candle that sets an extreme, so quiet and wild markets, a minute and a week, all get their own measure.
