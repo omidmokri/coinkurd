@@ -379,6 +379,16 @@ The site's strategy (agreed with the owner, 2026-11-07):
     repository's Branches page. Harmless meanwhile (it points at a commit already on main). Do not retry.
 
 ## Log (newest first)
+### 2026-12-25 · /market/: Trend Life («جان روند»), a price form that tells how alive the trend is (owner's request in chat, not by the loop)
+- One more entry in the chart types, second in the list; candles stay the default. `assets/pro/life.js` is the rule and the picture (no dependencies), `assets/pro/lifeview.js` the page's side: bigger timeframes
+  through `P.feed`, its row in the legend, guide, settings (`st.life`), opened candles borrowed from `weave.js`.
+- The rule: a leg runs from one extreme to the next and ends when the price comes back by 4 usual ranges (mean of the last 100 true ranges, freak ones left out, taken again at every new extreme). The number is the
+  place of the close between the leg's two prices, which is the chance of meeting the upper one first. Open, high, low and close are never touched; a closed candle never changes; a replay knows nothing early.
+- Measured on 3.2 million stored candles of 48 markets, 2017 to 2026: said 75, was 74; said 85, was 84; mean error 1.1 points, worst group (forex 15m) 2.8. Reaches 2.5, 4 and 7 all hold. Rows of 1w on smaller charts
+  are off by 8 points (few weeks), so months are not shown. Trend told right on 71.5 % of 4h candles against 58 for plain candles, 66 for Heikin Ashi, 69 for EMA 20, with true swings of the same 4 ranges; with a centred
+  average as the truth EMA 20 is ahead (70 to 75 against 65). **It is a chance, not a profit: never sell it as a signal.**
+- Fixed on the way, for every chart type: changing the type dropped the pane for a moment, and with it the panes' heights, the event flags and the alert lines (`makeMain` now adds the new series before it removes the old one).
+- `tests/life_e2e.mjs` (PART=main|langs|dead|gold).
 ### 2026-12-25 · Warp and Weft: the chance of up or down for 4 hours (owner's request in chat, not by the loop)
 - Off by default; chart type menu, under «تار و پود», only while that type is on. `assets/pro/wdir.js` draws two fields right of the last bar and a triangle under each past period that had a view (filled = right, hollow = wrong), plus a line in the legend and its record in a dialog. Never an arrow, never a signal.
 - `scripts/weave_dir.py` + `weave-dir.yml` work it out after each 4-hour close for 20 coins, from the price store and Binance's public candles; `data/weave_dir/<year>.csv` keeps every forecast, written before its outcome. The model is fitted again in January and July by the same workflow.
