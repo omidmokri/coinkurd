@@ -13,7 +13,7 @@
 // His saved runner settings in the vault are never changed from here.
 import { chromium } from 'playwright-core';
 import { createPrivateKey, sign } from 'node:crypto';
-import { readFileSync, promises as fsp, mkdirSync, statSync, readdirSync } from 'node:fs';
+import { readFileSync, promises as fsp, mkdirSync, statSync, readdirSync, unlinkSync } from 'node:fs';
 import { availableParallelism, totalmem, loadavg } from 'node:os';
 import { gzipSync, gunzipSync } from 'node:zlib';
 import http from 'node:http';
@@ -203,8 +203,9 @@ const live = new Map();
 async function liveCandles(s, tf) {
   const k = MK.kindOf(s);
   // gold and silver spot too (FX_XAUUSD, FX_XAGUSD): the store's bars and the live bid (owner 2026-12-23, Omid Dabbaghchi Mokri)
+  // and the quarterly futures (BTC_F1, ETH_F1), for a visitor whose country Bybit refuses (2026-12-25)
   const spot = !!k && k.kind === 'fx2' && MK.M15.has(k.a + k.b);
-  if (!k || (k.kind !== 'perp' && !spot) || !Object.prototype.hasOwnProperty.call(MK.TFX, tf) || !MK.tfOk(k, tf)) return [400, { error: 'bad' }];
+  if (!k || (k.kind !== 'perp' && k.kind !== 'fut' && !spot) || !Object.prototype.hasOwnProperty.call(MK.TFX, tf) || !MK.tfOk(k, tf)) return [400, { error: 'bad' }];
   const key = s + '|' + tf + '|' + Math.floor(Date.now() / (spot ? 4e3 : 10e3));
   let e = live.get(key);
   if (!e) {
@@ -221,6 +222,13 @@ const fileKey = (...a) => a.map(x => encodeURIComponent(x)).join('~');
 const lane = new Map();                                            // one write at a time per file
 function serial(f, fn) { const p = (lane.get(f) || Promise.resolve()).then(fn, fn), tail = p.catch(() => { }); lane.set(f, tail); tail.then(() => { if (lane.get(f) === tail) lane.delete(f); }); return p; }
 async function writeAtomic(f, body) { const t = f + '.tmp' + process.pid; await fsp.writeFile(t, body); await fsp.rename(t, f); }
+// results worked out on prices that were wrong at the source are taken away once, and made again: the lira's candles were ten
+// times too high until 2026-12-25 21:00 UTC (Omid Dabbaghchi Mokri)
+const REDO = [['FX_USDTRY', Date.UTC(2026, 11, 25, 21)]];
+for (const d of ['res', 'scn']) for (const n of readdirSync(path.join(DATA, d))) for (const [s, t] of REDO) {
+  if (!n.startsWith(fileKey(s) + '~')) continue;
+  const f = path.join(DATA, d, n); try { if (statSync(f).mtimeMs < t) unlinkSync(f); } catch { }
+}
 const scnIdx = new Map(); let scnBytes = 0;
 function scanScenes() {
   for (const n of readdirSync(path.join(DATA, 'scn'))) {
