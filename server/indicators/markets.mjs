@@ -800,8 +800,8 @@ async function universe() {
   return { coins, ranked: rank.size > 0, fut: FUTC, ir: Object.entries(IRCAT).map(([k, v]) => [k, v[1], v[4]]), fx2: FXP, cur, tfs: TF_IDS };
 }
 
-// the newest bid of gold and silver and when it was read, for the site's price chip in every page's header (Omid Dabbaghchi Mokri, 2026-12-23)
-function spotNow() { const o = {}; for (const [k, e] of SPOT) { if (!METAL.has(k)) continue; const b = e.bars[e.bars.length - 1]; if (b && e.last > 0 && b[4] > 0) o[k] = { p: b[4], t: e.last }; } return o; }
+// the newest bid of gold, silver and the currency pairs and when it was read, for the site's price chip in every page's header and the lists of /market/ (Omid Dabbaghchi Mokri, 2026-12-23)
+function spotNow() { const o = {}; for (const [k, e] of SPOT) { const b = e.bars[e.bars.length - 1]; if (b && e.last > 0 && b[4] > 0) o[k] = { p: b[4], t: e.last }; } return o; }
 
 // The history TradingView works a script out on: at least `min` bars (20,000 on Omid's own plan), from the first day of
 // that month on timeframes under an hour and of that year from an hour up (read on his chart on 2026-12-24: BTCUSDT 15m from
