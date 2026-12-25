@@ -12,6 +12,7 @@
 """
 import json
 import os
+import subprocess
 from datetime import datetime, timezone
 
 import requests
@@ -30,6 +31,13 @@ def load(name):
 
 def age_h(iso):
     return (datetime.now(timezone.utc) - datetime.fromisoformat(iso)).total_seconds() / 3600
+
+
+def saved_age_h():
+    """how old the market data was in the repository when this run began. The bot, the reports and the channel
+    read that copy; a run that builds the site and cannot save its data leaves it standing (2026-12-25, 16 hours)"""
+    r = subprocess.run(["git", "show", "HEAD:data/market.json"], cwd=ROOT, capture_output=True, timeout=60, check=True)
+    return age_h(json.loads(r.stdout)["updated_at"])
 
 
 def main():
@@ -60,6 +68,11 @@ def main():
         h = age_h(m["updated_at"])
         add("market_fresh", h < 1.5 and not m.get("stale"), f"بازار {h*60:.0f} دقیقه پیش، {len(m.get('coins', []))} کوین", "warn")
         add("market_sources", len(m.get("errors", [])) <= max(2, len(m.get("coins", [])) // 10), "; ".join(m.get("errors", [])[:3]) or "همهٔ منابع پاسخ دادند", "warn")
+    try:
+        hs = saved_age_h()
+        add("market_saved", hs < 3, f"دادهٔ بازار ذخیره‌شده در مخزن {hs:.1f} ساعت پیش")
+    except Exception as e:  # noqa: BLE001
+        add("market_saved", False, f"دادهٔ ذخیره‌شده خوانده نشد: {type(e).__name__}", "warn")
     nw = load("news.json")
     if isinstance(nw, dict):
         okf = sum(1 for f in nw.get("feeds", {}).values() if f.get("ok"))

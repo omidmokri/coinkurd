@@ -75,7 +75,7 @@ env:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 40      # a run takes 25 to 27 (2026-12-24); one that is cut off publishes nothing, so there is room to grow
+    timeout-minutes: 55      # a run takes 25 to 27 (2026-12-24), up to 40 when many caches are cold; one that is cut off publishes nothing
     steps:
       - id: t0
         run: echo "at=$(date +%s)" >> "$GITHUB_OUTPUT"
@@ -513,12 +513,18 @@ jobs:
         run: |
           git config user.name  "Omid Dabbaghchi Mokri"
           git config user.email "omidmokri@users.noreply.github.com"
-          git add data/ assets/tv-*.webp
+          git add data/ assets/tv-*.webp calendar/*.ics assets/world/facts.json
           git diff --cached --quiet || git commit -m "chore: sync data $(date -u +'%Y-%m-%d %H:%M UTC')"
-          for i in 1 2 3; do
-            git pull --rebase -X theirs origin main && git push && break
+          # A tracked file that a step rewrote outside data/ made every pull stop here, without a word, from
+          # 2026-12-25 00:09 to 16:00 (the calendar feeds, new each day), and market.json stood still for 16 hours.
+          # --autostash carries such a file over; it is named in the log, and a run that could not push says so.
+          git diff --name-only | sed 's/^/not committed by this step: /'
+          pushed=0
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash -X theirs origin main && git push && { pushed=1; break; }
             sleep 5
           done
+          [ "$pushed" = 1 ] || echo "::error title=Data not saved::the data of this run did not reach the repository"
 
       - name: Build static SEO pages (posts, coins, sitemap)
         run: python scripts/build_pages.py
