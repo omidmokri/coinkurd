@@ -1,0 +1,29 @@
+name: check-wdir
+# Warp and Weft's direction forecast, tried on a throw-away machine: a forecast from live candles, then the page in Chrome. (Omid Dabbaghchi Mokri)
+on:
+  push:
+    branches: ["check-wdir"]
+permissions:
+  contents: write
+jobs:
+  try:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait until the new page is on the site
+        run: |
+          mkdir -p /tmp/o; exec > >(tee /tmp/o/live.log) 2>&1
+          for i in $(seq 1 110); do
+            v=$(curl -s "https://entekhab.net/market/?x=$i" | grep -o 'wdir.js?v=[0-9]*' | head -1); [ -n "$v" ] && break; sleep 40
+          done
+          date -u; echo "live: $v"; curl -s https://entekhab.net/data/weave_dir.json | head -c 120; test -n "$v"
+      - if: always()
+        run: |
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-audit --no-fund playwright@1.63.0 >/dev/null
+          cd "$GITHUB_WORKSPACE"; SITE=https://entekhab.net PW=/tmp/pw/node_modules/playwright timeout 420 node tests/wdir_e2e.mjs /tmp/o 2>&1 | tee /tmp/o/e2e.log
+      - if: always()
+        run: |
+          cd /tmp/o && git init -q && git checkout -q -b shots-wdir && git add -A
+          git -c user.name="market-check" -c user.email="actions@users.noreply.github.com" commit -q -m "check of ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" shots-wdir
