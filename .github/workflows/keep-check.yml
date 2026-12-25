@@ -6,32 +6,36 @@ on:
     branches: ["keep-*"]
   workflow_dispatch:
 permissions:
-  contents: write   # only to keep the screenshots on the side branch shots-keep (never main)
+  contents: read
 concurrency:
   group: keep-check-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  test:
+  python:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tests/test_last_prices.py && python3 tests/test_data_keep.py
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [ok, cut, empty, half, slow, "dead,wrong,old,alert,phone", lists, chart, files]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: "20" }
       - name: The site's last prices
-        run: python3 tests/test_last_prices.py && python3 tests/test_data_keep.py && python3 scripts/last_prices.py
+        run: python3 scripts/last_prices.py
       - name: Install Playwright (uses the runner's own Chrome)
         env: { PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1" }
         run: mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm install --no-audit --no-fund playwright@1.63.0
-      - name: Browser checks, side by side
-        env: { PW: /tmp/pw/node_modules/playwright }
-        run: |
-          for o in ok cut empty half slow "dead,wrong,old,alert,phone" lists chart files; do n=${o%%,*}; (ONLY=$o timeout 900 node tests/pro_keep.js /tmp/shots-keep > /tmp/$n.log 2>&1; echo $? > /tmp/$n.rc) & done; wait
-          x=0; for n in ok cut empty half slow dead lists chart files; do echo "== $n"; cat /tmp/$n.log; [ "$(cat /tmp/$n.rc)" = 0 ] || x=1; done; exit $x
-      - name: Keep the screenshots on the side branch shots-keep
+      - name: Browser check
+        env: { PW: /tmp/pw/node_modules/playwright, ONLY: "${{ matrix.part }}" }
+        run: node tests/pro_keep.js /tmp/shots-keep
+      - uses: actions/upload-artifact@v4
         if: always()
-        run: |
-          [ -d /tmp/shots-keep ] || exit 0
-          cd /tmp/shots-keep && git init -q && git checkout -q -b shots-keep && git add -A
-          git -c user.name="keep-check" -c user.email="actions@users.noreply.github.com" commit -q -m "screenshots of ${GITHUB_SHA::7}"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" shots-keep
+        with: { name: "shots-${{ strategy.job-index }}", path: /tmp/shots-keep, retention-days: 3 }
