@@ -394,6 +394,7 @@ async function gmRows(key, tf) {
   const d = dedupRows(mp(j && j.bars));
   return tf === '1d' ? d : rollUp(d, tf, true);
 }
+const FUND_FILE = new Set('GFAYAR GFMESGHAL GFLOTUSS GFALTON GFZAR GFZARFAM GFGANJ GFGOHAR GFNAAB GFNAFIS GFNAHAL GFROSGOLD GFKAHROBA'.split(' '));
 async function irRows(key, tf, now) {
   const [grade, , div] = IRCAT[key], sec = TFX[tf];
   let res, nat;
@@ -405,6 +406,11 @@ async function irRows(key, tf, now) {
   let rows = [];
   for (let i = 0; i < j.t.length; i++) if (+j.c[i] > 0) rows.push([+j.t[i], j.o[i] / div, j.h[i] / div, j.l[i] / div, j.c[i] / div, 0]);
   rows = dedupRows(rows);
+  if (FUND_FILE.has(key)) {                  // the days before tgju's page of the fund begins, as the site joins them (markets.js fundJoin)
+    const f = await getJ(`${SITE}/data/funds/${key}.json?v=2`, 15000, 3600).catch(e => { if (key === 'GFLOTUSS') throw e; return null; });
+    const b = (f && Array.isArray(f.bars) ? f.bars : []).filter(r => r && r[0] > 0 && r[4] > 0).map(r => [r[0] * DAY, +r[1], +r[2], +r[3], +r[4], 0]);
+    if (b.length) rows = b.concat(key === 'GFLOTUSS' ? [] : rows.filter(r => r[0] > b[b.length - 1][0]));
+  }
   if (rows.length > 8) {                     // tgju answers W and M with days: the step the series really has decides
     const g = []; for (let i = Math.max(1, rows.length - 60); i < rows.length; i++) g.push(rows[i][0] - rows[i - 1][0]);
     g.sort((a, b) => a - b); const med = g[g.length >> 1]; if (med > 0 && med < nat) nat = med;
