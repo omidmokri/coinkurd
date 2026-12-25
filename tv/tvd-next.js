@@ -1336,7 +1336,7 @@
       clearInterval(t);
       function go() {
         if (!P.m3d || cur !== sc) return; P.m3d.open(c, v.mode || false);
-        var doc = w.document, k = 0, CAMS = v.cams || ['turned', 'front', 'above', 'profile'];
+        var doc = w.document, k = 0, CAMS = v.cams || ['turned', 'profile', 'front'];   /* the angles that read well on a TV frame (from above flattens it) */
         function chip(key) { var b = doc.querySelector('.m3d-chip[data-k="' + key + '"]'); if (b && !b.classList.contains('on')) b.click(); return !!b; }
         var sty = v.style || 'candles', st = setInterval(function () { if (cur !== sc) return clearInterval(st); if (chip(sty) || ++k > 40) clearInterval(st); }, 500); SCI.push(st);   /* every view names its look, so one scene's look never carries into the next */
         /* a slow tour of the angles: the scene draws only while the camera moves, so the stream server stays light */
