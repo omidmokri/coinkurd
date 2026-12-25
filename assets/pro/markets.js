@@ -1015,8 +1015,11 @@
     return next().then(function (j) { if (!j || !j.current) throw new Error('bad'); ALL = j.current; return ALL; });
   }
   /* price and change from the last two real daily closes (tgju's fill-in number left out) */
-  function histPx(s, I) {
-    tgHist(I.grade, '1D').then(function (j) {
+  var HPX = {}, HQ = [], HN = 0;                            /* three at a time, a fund at most every 5 minutes */
+  function histPx(s, I) { if (HPX[s] > Date.now() - 300e3) return; HPX[s] = Date.now(); HQ.push([s, I]); histNext(); }
+  function histNext() { while (HN < 3 && HQ.length) { var q = HQ.shift(); HN++; histOne(q[0], q[1]).then(function () { HN--; histNext(); }); } }
+  function histOne(s, I) {
+    return tgHist(I.grade, '1D').then(function (j) {
       var K = BOGUS[I.grade], by = {};                     /* one close per day, tgju's fill-in number left out */
       j.t.forEach(function (t, i) { if (j.c[i] > 0 && +j.c[i] !== +K) by[Math.floor(t / 86400)] = j.c[i]; });
       var ds = Object.keys(by).map(Number).sort(function (a, b) { return a - b; }), m = ds.length; if (m < 2) return;
@@ -1032,7 +1035,7 @@
         var c = num(x.p) / I.div, ch = (+x.dp || 0) * (x.dt === 'low' ? -1 : 1);
         /* an IME fund whose table shows tgju's fill-in number (or a jump no fund makes in a day): its price and change
            come from the last two real daily closes instead */
-        if (I.daily && (I.grp === 'goldfund' || I.grp === 'silverfund') && (FUNDEND[I.grade] || Math.abs(ch) > 15 || BOGUS[I.grade] === num(x.p))) {
+        if (I.daily && (I.grp === 'goldfund' || I.grp === 'silverfund') && (FUNDEND[I.grade] || Math.abs(ch) > 15 || !ch || BOGUS[I.grade] === num(x.p))) {
           histPx(s, I);
           return;
         }

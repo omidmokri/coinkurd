@@ -1593,6 +1593,8 @@
       var kp = this._keepV, ts1 = this.chart.timeScale(), sh = 0; this._keepV = null;
       try { if (kp.i0 != null) { var i1 = ts1.timeToIndex(kp.t0, true); if (i1 != null && isFinite(i1)) sh = i1 - kp.i0; } } catch (e) { sh = 0; }
       try { if (kp.lr) ts1.setVisibleLogicalRange({ from: kp.lr.from + sh, to: kp.lr.to + sh }); } catch (e) { }
+      /* never past the last candle: a picture that reaches beyond it (a fund whose prices end earlier) moved the chart into empty space (Omid Dabbaghchi Mokri) */
+      try { var vr = ts1.getVisibleLogicalRange(), nD = this.disp.length; if (nD > 10 && vr && vr.from > nD - 10) this.fit(); } catch (e) { }
     }
     kvBars(this, full || isNew);
     if (this.legInds) this.legendInds();
