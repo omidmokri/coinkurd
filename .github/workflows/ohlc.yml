@@ -1,6 +1,7 @@
 name: Price store (past candles)
 
 # The site's own copy of closed candles (scripts/ohlc_store.py), so chart history never waits on an exchange.
+# Forex, gold and silver have their own, forex.yml (Omid Dabbaghchi Mokri, 2026-12-25).
 # Hourly, a few minutes after each hour closes; the first runs fill the whole history and then only new candles are added.
 on:
   schedule:
@@ -35,16 +36,13 @@ jobs:
         env:
           OHLC_BUDGET: ${{ github.event.inputs.budget || '400' }}
         run: python scripts/ohlc_store.py
-      - name: Forex candles (Omid Dabbaghchi Mokri, 2026-12-20)
-        continue-on-error: true
-        run: python scripts/fx_ohlc.py
       - name: No bad data file is saved (each against its last good copy; Omid Dabbaghchi Mokri)
         run: python scripts/data_keep.py --commit
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/ohlc data/fxo
+          git add data/ohlc data/keep.json 2>/dev/null || git add data/ohlc
           git diff --cached --quiet && exit 0
           git commit -m "chore: price store $(date -u +'%Y-%m-%d %H:%M UTC')"
           for i in 1 2 3 4 5; do

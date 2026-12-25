@@ -1,0 +1,48 @@
+# Author: Omid Dabbaghchi Mokri
+name: Forex, gold and silver store (every hour)
+
+# The site's own candles of the 27 pairs (scripts/fx_ohlc.py: 15 minutes, 1 hour, 1 day) and with them the last price of
+# each in the lists of /market/ (scripts/last_prices.py, at every site build). It ran inside the coins' store, whose clock
+# GitHub really starts only four to six times a day, so gold's candles were 10 to 24 hours old (measured 2026-12-25).
+# Now the site's own chain (update.yml) asks for it whenever the store is more than 50 minutes old; the clock is the reserve.
+on:
+  schedule:
+    - cron: "9 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: forex-store
+  cancel-in-progress: false
+
+jobs:
+  store:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: New candles
+        run: python scripts/fx_ohlc.py
+      - name: No bad data file is saved (each against its last good copy)
+        run: python scripts/data_keep.py --commit
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/fxo data/keep.json 2>/dev/null || git add data/fxo
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: forex store $(date -u +'%Y-%m-%d %H:%M UTC')"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -X theirs origin main && git push && exit 0
+            sleep $((i * 7))
+          done
+          echo "::error title=Forex not saved::the candles of this run did not reach the repository"; exit 1
