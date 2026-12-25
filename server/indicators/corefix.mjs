@@ -541,9 +541,15 @@ export const PINETS_FIXES = [
   // t. a function's own parameter read with history (p[1]): on TradingView a bar without a call keeps the value of the last
   //    call. The engine read the bar before, also when the call stands in an if, a ?: or after an and/or and
   //    was not made on that bar (checked on BTCUSDT 1h, 2026-12-24). Only the functions that read such a history pay for it,
-  //    and a call made on every bar gives what it gave. Omid Dabbaghchi Mokri
+  //    and a call made on every bar gives what it gave. A script's functions are made anew on every bar, so what a function reads
+  //    is looked up once for each place it is called from: asked anew each time, it took half of a long run (2026-12-25).
+  //    Omid Dabbaghchi Mokri
   [/call\(([\w$]+),([\w$]+),\.\.\.([\w$]+)\)\{this\.pushId\(\2\);try\{const ([\w$]+)=\1\(\.\.\.\3\);/,
-   (m, f, i, r, n) => 'call(' + f + ',' + i + ',...' + r + '){this.pushId(' + i + ');try{const __h=' + f + '.__hp===void 0?(' + f + '.__hp=(' + histParams + ')(' + f + ')):' + f + '.__hp;if(__h)for(const __k of __h)if(__k<' + r + '.length)' + r + '[__k]=this.__ch(this.peekId()+"|"+__k,' + r + '[__k],1);const ' + n + '=' + f + '(...' + r + ');'],
+   (m, f, i, r, n) => 'call(' + f + ',' + i + ',...' + r + '){this.pushId(' + i + ');try{const __hm=this.__hpm||(this.__hpm=new Map);let __he=__hm.get(' + i + ');if(!__he||__he.n!==' + f + '.name){__he={n:' + f + '.name,h:(' + histParams + ')(' + f + ')};__hm.set(' + i + ',__he)}const __h=__he.h;if(__h)for(const __k of __h)if(__k<' + r + '.length)' + r + '[__k]=this.__ch(this.__ik(this.peekId(),__k),' + r + '[__k],1);const ' + n + '=' + f + '(...' + r + ');'],
+  // z. every call of a function wrote its whole path anew as a text ("_fn3|_fn7|…") and looked its values up by it, on every bar.
+  //    Each path is now written once and the same text is used again: the same values, found much faster. Omid Dabbaghchi Mokri
+  [/pushId\(([\w$]+)\)\{const ([\w$]+)=this\._pathStack\.length>0\?this\._pathStack\[this\._pathStack\.length-1\]:"",([\w$]+)=\2\?\2\+"\|"\+\1:\1;/,
+   (m, e, i, r) => '__ik(p,e){const T=this.__pt||(this.__pt=new Map);let c=T.get(p);c||T.set(p,c=new Map);let r=c.get(e);r===void 0&&(r=p?p+"|"+e:""+e,c.set(e,r));return r}pushId(' + e + '){const ' + i + '=this._pathStack.length>0?this._pathStack[this._pathStack.length-1]:"",' + r + '=this.__ik(' + i + ',' + e + ');'],
   [/class ([\w$]+)\{constructor\(([\w$]+),([\w$]+)=0\)\{this\.data=\2,this\.offset=\3,this\.beforeStart=NaN/, (m, c) => { SERIES = c; return m; }],
   [/loopError\(([\w$]+)\)\{throw new ([\w$]+)\(\1\)\}/, m => '__ch(k,v,c){const H=this.__chs||(this.__chs=new Map),S=v&&typeof v==="object"&&Array.isArray(v.data)&&typeof v.get==="function",x=S?v.get(0):v;let e=H.get(k);if(!e){e={b:-1,a:[]};H.set(k,e)}if(e.b===this.idx&&e.a.length)e.a[e.a.length-1]=x;else{if(c&&e.b>=0){let g=Math.min(this.idx-e.b-1,5e3);const l=e.a[e.a.length-1];for(;g>0;g--)e.a.push(l)}e.a.push(x);e.b=this.idx}const R=new ' + SERIES + '(e.a);if(typeof x==="boolean"&&this.pineVersion>=6)R.beforeStart=!1;return R}' + m],
   [/([\w$]+)\.idx>([\w$]+)\.lastIdx&&\(\2\.lastIdx>=0&&\(\2\.prevLastTrueIndex=\2\.currentLastTrueIndex\),\2\.lastIdx=\1\.idx\);const ([\w$]+)=([^;]+);let ([\w$]+)=\2\.prevLastTrueIndex;return \3&&\(\5=\1\.idx\),\2\.currentLastTrueIndex=\5,\5===null\?NaN:\1\.idx-\5/,

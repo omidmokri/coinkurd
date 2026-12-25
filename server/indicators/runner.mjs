@@ -54,7 +54,7 @@ const DSUF = '--d', ALSO_OK = ['kurdistan-roj', 'kurdistan-omid-d-mokri', 'kurdi
 Object.assign(DEEP, { also: ['kurdistan-roj', 'kurdistan-omid-d-mokri', 'kurdistan-roj-rsi'], live: [], atop: 2, mext: 1000, drain: false, reopen: false });
 const LATE = { '15m': 3 * 3600, '1h': 4 * 3600, '4h': 8 * 3600, '1d': 86400 };   // how long after its next bar a long-history result is still shown
 const isAlso = id => DEEP.on && (DEEP.also.includes(id) || DEEP.live.includes(id)), isLive = id => DEEP.on && DEEP.live.includes(id);
-const MAIN_HELPERS = DEEP.on ? Math.max(1, HELPERS - 1) : HELPERS;
+const MAIN_HELPERS = DEEP.on ? Math.max(1, HELPERS - 2) : HELPERS;   // three long runs at once need the other cores (2026-12-25)
 const ALL_TFS = MK.TF_IDS;
 const TFS = (process.env.TFS || 'all') === 'all' ? ALL_TFS : process.env.TFS.split(',').filter(t => ALL_TFS.includes(t));
 // the timeframes worked out ahead and listed on the site (Omid, Dec 14): 1, 5 and 15 minutes, 1, 2 and 4 hours, day, week
@@ -166,14 +166,17 @@ async function deepCandles(s, tf, closed) {
       else { const f = await MK.deepRows(s, tf, now, DEEP.min); if (f && f.length) e = { full: now, at: now, r: f }; }
     }
   } catch (er) { if (!e) return [502, { error: 'no data' }]; }
-  deepBarsC.delete(key); deepBarsC.set(key, e); while (deepBarsC.size > 24) deepBarsC.delete(deepBarsC.keys().next().value);
+  deepBarsC.delete(key); deepBarsC.set(key, e); while (deepBarsC.size > 48) deepBarsC.delete(deepBarsC.keys().next().value);
   return [200, { k: closed ? e.r.filter(x => x[6] <= Date.now()) : e.r }];
 }
 // are these the bars of a chart (they end at the last closed one), or a higher timeframe that a running script reads?
 // A chart asked from here starts at once; otherwise a run in progress on a lower timeframe is the one that asks
-let deepRaw = null; const deepAsked = new Map(), deepLive = new Map(), deepMode = new Map();   // deepLive: asked with the bar still open
+let deepRaw = null; const deepAsked = new Map(), deepMode = new Map();   // deepAsked: a chart just asked { t, live (with the bar still open), used }
 async function deepChart(s, tf) {
-  if ((deepAsked.get(s + '|' + tf) || 0) > Date.now() - 4000) return !((deepLive.get(s + '|' + tf) || 0) > Date.now() - 4000);
+  // the first request after a chart was asked is that chart's, however long the busy page took to send it: after 4 seconds it
+  // was taken for a higher timeframe and got the open bar, and the finished long run was thrown away (2026-12-25)
+  const a = deepAsked.get(s + '|' + tf), now = Date.now();
+  if (a && (a.used ? now - a.used < 4000 : now - a.t < 120e3)) { a.used = a.used || now; return !a.live; }
   let run = []; try { run = await deepRaw.evaluate(() => window.__running ? window.__running() : []); } catch { }
   return !run.some(b => secOf(tf) > secOf(b));
 }
@@ -291,7 +294,7 @@ const WANT_JS = `
   const a = active.find(u => u.key === key);
   if (a) {                                   // already running for the automatic queue: only the asked scripts' waiting runs go first
     const mine = jobs.filter(j => j.unit === a && ids.includes(j.id));
-    if (mine.length) { jobs = jobs.filter(j => !mine.includes(j)); for (const j of mine) j.pr = pri || 1; const n = jobs.findIndex(j => (j.pr || 0) < (pri || 1) + (pri === 2 ? 1 : 0)); jobs.splice(n < 0 ? jobs.length : n, 0, ...mine); }
+    if (mine.length) { jobs = jobs.filter(j => !mine.includes(j)); for (const j of mine) j.pr = pri || 1; const n = jobs.findIndex(j => (j.pr || 0) < (pri || 1) + (pri === 2 && !window.__deep ? 1 : 0)); jobs.splice(n < 0 ? jobs.length : n, 0, ...mine); }
     if (!mine.length && window.__deep) return 2;                    // the long-history page: other scripts of this market run now, these start after them
     pump(); return 3;
   }
@@ -344,7 +347,13 @@ const JOBS_JS = `
   const front = L => { let n = 0; for (let i = 0; i < L.length; i++) if (vis(L[i])) { if (i > n) { const [q] = L.splice(i, 1); L.splice(n, 0, q); } n++; } return n; };
   try {
     const p0 = pump;
-    pump = function () { try { const a = front(units), b = front(jobs); if (a) V.units++; if (b) V.runs++; } catch { } return p0.apply(this, arguments); };
+    pump = function () {
+      // it starts at once, also when as many markets as allowed are open: at the front of the list it still waited for one of them
+      // to end, with a hundred scripts each (2026-12-25). The same way a chart opened on the site starts (__want)
+      try { for (let i = units.length - 1; i >= 0; i--) if (vis(units[i])) { const [u] = units.splice(i, 1); u.prio = 3; V.units++; startUnit(u); } } catch { }
+      try { if (front(jobs)) V.runs++; } catch { }
+      return p0.apply(this, arguments);
+    };
   } catch { }
 })();`;
 // the scripts the vault's own check could not run: each is tried on BTC and what stopped it is noted (the kind of error
@@ -416,10 +425,10 @@ function wantable(s, tf) { const k = MK.kindOf(s); return !!k && MK.tfOk(k, tf) 
 function want(s, tf, id, pri = 2, again = false) {                   // pri 2: a chart open on the site · 1: kept ready · again: the second, long-history run
   const deep = !!id && (isDeep(id) || again), lv = again && isLive(id), key = s + '|' + tf + (deep ? '|deep' + (lv ? 'L' : again ? 'A' : '') : ''), now = Date.now(), wk = s + '|' + tf + '|' + (id || '*') + (again ? DSUF : '');
   WST.asked++;
-  if (deep && DEEP.drain) return false;                              // that browser finishes what it has and opens afresh
-  if (!(deep ? deepPage : page) || (deep && !DEEP_TFS.includes(tf))) { WST.noPage++; return false; }
+  if (deep) return wantDeep(s, tf, id, pri, again, lv, wk, now);
+  if (!page) { WST.noPage++; return false; }
   if (!wantable(s, tf)) { WST.notWantable++; return false; }
-  if ((wantAt.get(wk) || 0) > now - (deep ? Math.max(coolOf(tf), 600e3) : coolOf(tf))) { WST.cool++; return false; }
+  if ((wantAt.get(wk) || 0) > now - coolOf(tf)) { WST.cool++; return false; }
   if (now - wantWin > 10 * 60e3) { wantWin = now; wantN = 0; }
   if (wantN >= WANT_CAP) { WST.capped++; return false; }
   wantAt.set(wk, now); wantN++; WST.queued++;
@@ -429,14 +438,54 @@ function want(s, tf, id, pri = 2, again = false) {                   // pri 2: a
   p.pri = Math.max(p.pri, pri); if (id) p.ids.add(id); else p.all = true;
   return true;
 }
+// the long runs wait here, not in the browser: each is asked by itself when a helper is free, so its candles are new, its
+// result is stored as it ends, and what waits is still there when the browser is opened afresh. First (3) his own strategy on
+// the coins of the group's signals and his other scripts on bitcoin and ether, then (2) a chart open on the site, every fourth
+// place at the least, then (1) the rest. Among equals the one that has waited longest for its timeframe: five minutes count
+// four times as much on 15 minutes as on an hour (Omid Dabbaghchi Mokri, 2026-12-25)
+const DQ = new Map(); let dqBusy = false, dqN = 0;
+const SIG_SYMS = String(process.env.SIG_SYMS || 'BTC,ETH,SOL,BNB,XRP,DOGE,ADA,AVAX,LINK').split(',').map(x => x.trim()).filter(x => MK.SYM_RE.test(x));
+const isFirst = (s, id) => (isDeep(id) && SIG_SYMS.includes(s)) || WARM_SYMS.slice(0, DEEP.atop).includes(s);
+function wantDeep(s, tf, id, pri, again, lv, wk, now) {
+  if (!DEEP_TFS.includes(tf)) { WST.noPage++; return false; }
+  if (!wantable(s, tf)) { WST.notWantable++; return false; }
+  if (isFirst(s, id)) pri = 3;
+  const key = s + '|' + tf + '|' + id + (again ? DSUF : ''), q = DQ.get(key);
+  if (q) { q.pri = Math.max(q.pri, pri); q.live = lv; return true; }
+  if ((wantAt.get(wk) || 0) > now - Math.max(coolOf(tf), 600e3)) { WST.cool++; return false; }
+  if (DQ.size >= 400 && pri < 3) { WST.capped++; return false; }
+  wantAt.set(wk, now); WST.queued++; DQ.set(key, { s, tf, id, pri, live: lv, at: now, tries: 0 });
+  return true;
+}
+async function dqStep() {
+  if (dqBusy || !DQ.size || !deepPage || DEEP.drain) return; dqBusy = true;
+  try {
+    let w = null; try { w = await deepPage.evaluate(() => window.__wstate ? window.__wstate() : null); } catch { }
+    if (!w || w.stopped) return;
+    const on = new Set(w.active.map(a => a.k)); let free = DEEP.helpers - w.active.length;
+    while (free-- > 0 && deepPage && !DEEP.drain) {
+      const now = Date.now(), wait = q => (now - q.at) / 1000 / secOf(q.tf);
+      // one run on closed bars and one with the open bar of the same chart never start together
+      const l = [...DQ.entries()].filter(([, q]) => { if (on.has(q.s + '|' + q.tf + '|1')) return false; const m = deepMode.get(q.s + '|' + q.tf); return !(m && m[0] !== !!q.live && m[1] > now - 4500); });
+      if (!l.length) return;
+      l.sort((a, b) => b[1].pri - a[1].pri || wait(b[1]) - wait(a[1]));
+      const [key, q] = (++dqN % 4 === 0 && l.find(x => x[1].pri === 2)) || l[0], k = q.s + '|' + q.tf;
+      deepMode.set(k, [!!q.live, now]); if (deepMode.size > 5000) deepMode.clear();
+      deepAsked.set(k, { t: now, live: !!q.live, used: 0 }); if (deepAsked.size > 5000) deepAsked.clear();
+      let r = 0; try { r = await deepPage.evaluate(([a, b, c, d]) => window.__want ? window.__want(a, b, c, d) : 0, [q.s, q.tf, [q.id], q.pri]); } catch { r = -9; }
+      WST.r[r] = (WST.r[r] || 0) + 1; WST.last.push([Math.floor(Date.now() / 1000), q.s, q.tf, r]); if (WST.last.length > 15) WST.last.shift();
+      on.add(k + '|1'); if (r === 1 || r === 3 || (r !== 2 && ++q.tries > 5)) DQ.delete(key); if (r !== 1) deepAsked.delete(k);
+      if (r === 1) log('long run:', q.s, q.tf, q.id, 'after', Math.round((now - q.at) / 1000), 's ·', DQ.size, 'waiting');
+    }
+  } finally { dqBusy = false; }
+}
+setInterval(() => { dqStep().catch(() => { dqBusy = false; }); }, 2000);
 async function flushWant(key) {
   const p = pend.get(key); if (!p) return;
-  // a chart's candles are asked right after it starts: one run on closed bars and one with the open bar never start together
-  if (p.deep) { const k = p.s + '|' + p.tf, m = deepMode.get(k); if (m && m[0] !== !!p.live && m[1] > Date.now() - 4500) { setTimeout(() => flushWant(key), 1500); return; } deepMode.set(k, [!!p.live, Date.now()]); if (deepMode.size > 5000) deepMode.clear(); }
-  let r = 0; if (p.deep) { deepAsked.set(p.s + '|' + p.tf, Date.now()); if (p.live) deepLive.set(p.s + '|' + p.tf, Date.now()); else deepLive.delete(p.s + '|' + p.tf); }
-  try { r = await (p.deep ? deepPage : page).evaluate(([a, b, c, d]) => window.__want ? window.__want(a, b, c, d) : 0, [p.s, p.tf, p.all ? null : [...p.ids], p.pri]); } catch { r = -9; }
+  let r = 0;
+  try { r = await page.evaluate(([a, b, c, d]) => window.__want ? window.__want(a, b, c, d) : 0, [p.s, p.tf, p.all ? null : [...p.ids], p.pri]); } catch { r = -9; }
   WST.r[r] = (WST.r[r] || 0) + 1; WST.last.push([Math.floor(Date.now() / 1000), p.s, p.tf, r]); if (WST.last.length > 15) WST.last.shift();
-  if (r === 2 && ++p.tries < (p.deep ? 400 : 60)) { setTimeout(() => flushWant(key), 4000); return; }   // this chart is running now: its next run starts when it ends
+  if (r === 2 && ++p.tries < 60) { setTimeout(() => flushWant(key), 4000); return; }   // this chart is running now: its next run starts when it ends
   pend.delete(key);
   if (r === 1 || r === 3) log(r === 3 ? 'moved first (open on the site):' : 'run now (open on the site):', p.s, p.tf, p.all ? 'all' : [...p.ids].join(' '));
 }
@@ -530,20 +579,28 @@ async function warm() {
 // the strategies' own round: the most open markets on the four timeframes, then every market on the day and on 4 hours,
 // a few at a time; any other market runs when someone opens it (Omid Dabbaghchi Mokri)
 async function warmDeep() {
-  if (!deepPage || DEEP.drain || Date.now() - deepAt < 45e3) return;
-  let w = null; try { w = await deepPage.evaluate(() => window.__wstate ? window.__wstate() : null); } catch { }
-  if (!w) return;
-  const room = DEEP.helpers * 3 - (w.jobs + w.active.length + w.slots.filter(x => !x.idle).length); if (room <= 0) return;
-  const now = Date.now() / 1000, plan = [], top = WARM_SYMS.slice(0, DEEP.top), rest = [...new Set([...WARM_SYMS, ...SYMS])].filter(s => !top.includes(s));
-  for (const tf of ['1h', '4h', '1d', '15m']) for (const s of top) plan.push([s, tf, DEEP_IDS]);
+  if (!deepPage || Date.now() - deepAt < 45e3) return;
+  const now = Date.now() / 1000, plan = [], top = WARM_SYMS.slice(0, DEEP.top), rest = [...new Set([...WARM_SYMS, ...SYMS])].filter(s => !top.includes(s) && !SIG_SYMS.includes(s));
+  // the coins of the group's signals, after every closed candle of each timeframe, before everything else
+  const sig = {}, late = [];
+  for (const tf of DEEP_TFS) for (const s of SIG_SYMS) for (const id of DEEP_IDS) {
+    if (!wantable(s, tf)) continue; const e = (await recIdx(s, tf))[id], g = sig[tf] || (sig[tf] = [0, 0]); g[1]++;
+    if (e && e[0] && e[2] === deepKey() && e[0] + 2 * secOf(tf) > now) { g[0]++; continue; }
+    if (e && e[2] === deepKey() && now - e[1] < 0.6 * secOf(tf)) continue;
+    want(s, tf, id, 3);
+    if (e && e[0]) late.push(Math.round(now - e[0] - 2 * secOf(tf)));
+  }
+  DEEP.sig = sig; DEEP.sigLate = late.length ? Math.max(...late) : 0;
+  const room = DEEP.helpers * 3 - DQ.size;
   for (const tf of ['1h', '4h', '1d', '15m']) for (const s of WARM_SYMS.slice(0, DEEP.atop)) plan.push([s, tf, [...DEEP.also, ...DEEP.live].filter(id => !DEEP_IDS.includes(id)), DSUF]);
+  for (const tf of ['1h', '4h', '1d', '15m']) for (const s of top) if (!SIG_SYMS.includes(s)) plan.push([s, tf, DEEP_IDS]);
   for (const tf of ['1d', '4h']) for (const s of rest) plan.push([s, tf, DEEP_IDS]);
   let n = 0, ok = 0, need = 0;
   for (const [s, tf, ids, suf = ''] of plan) for (const id of ids) {
     if (!wantable(s, tf)) continue;
     const e = (await recIdx(s, tf))[id + suf], old = !e || !e[0] || (e[0] + 2 * secOf(tf) <= now && now - e[1] >= Math.max(1800, Math.min(secOf(tf), 6 * 3600))) || e[2] !== (suf ? alsoKey() : deepKey());
     if (!old) { ok++; continue; }
-    need++; const k = s + '|' + tf + '|' + id + suf; if (n >= room || !rested(k)) continue;
+    need++; const k = s + '|' + tf + '|' + id + suf; if ((n >= room && !suf) || !rested(k)) continue;
     if (want(s, tf, id, 1, !!suf)) { n++; const t = TRY.get(k); TRY.set(k, [t ? t[0] + 1 : 1, Date.now()]); }
   }
   DEEP.ok = ok; DEEP.need = need;
@@ -595,7 +652,7 @@ function patchRunner(js, deep = false) {
     ['for (const id of u.ids) { jobs.push({ rid: ++rid, id, unit: u }); u.left++; }',
       // a chart open on the site goes first (2, the newest ask at the very front), then the main indicators kept ready (1), then
       // the automatic round (0): what is kept ready stood before a visitor's chart whenever it was asked later (Omid Dabbaghchi Mokri)
-      '{ const pr = u.prio | 0, add = u.ids.map(id => ({ rid: ++rid, id, unit: u, pr })); u.left += add.length; const n = pr ? jobs.findIndex(j => (j.pr || 0) < pr + (pr === 2 ? 1 : 0)) : -1; jobs.splice(n < 0 ? jobs.length : n, 0, ...add); }'],
+      '{ const pr = u.prio | 0, add = u.ids.map(id => ({ rid: ++rid, id, unit: u, pr })); u.left += add.length; const n = pr ? jobs.findIndex(j => (j.pr || 0) < pr + (pr === 2 && !window.__deep ? 1 : 0)) : -1; jobs.splice(n < 0 ? jobs.length : n, 0, ...add); }'],
   ];
   for (const [a, b] of P) { if (js.includes(a)) js = js.replace(a, b); else log('runner page changed: one server-mode change did not apply (' + a.slice(0, 30) + ')'); }
   // the store has quarters and hours of gold, silver and 25 currency pairs (markets.mjs M15): the page's own check ran FX_
@@ -822,6 +879,10 @@ async function deepStep() {
       await pg.goto(VAULT + '/runner', { waitUntil: 'domcontentloaded', timeout: 60e3 }); await signIn(pg);
       await pg.goto(VAULT + '/runner', { waitUntil: 'domcontentloaded', timeout: 60e3 }); await pg.waitForSelector('#state', { timeout: 60e3 });
       deepPage = pg; deepAt = Date.now(); deepFail = 0;
+      // what the closed browser still had waiting is gone with it: it may be asked again at once, not after a quarter of an hour
+      // or more (Kurdistani Mokri Strategy on BTC 1h had no new result for that long, 2026-12-25). Omid Dabbaghchi Mokri
+      const mine = k => { const id = k.split('|')[2] || ''; return id.endsWith(DSUF) || isDeep(id); };
+      for (const m of [TRY, wantAt]) for (const k of [...m.keys()]) if (mine(k)) m.delete(k);
       log('strategy page open:', DEEP.min, 'bars or more ·', DEEP.helpers, 'helpers');
     }
     await warmDeep();
@@ -931,7 +992,7 @@ const api = http.createServer(async (req, res) => {
       let pg = null; try { pg = page ? await page.evaluate(() => window.__wstate ? window.__wstate() : null) : null; } catch { pg = 'error'; }
       let dp = null; try { dp = deepPage ? await deepPage.evaluate(() => { const w = window.__wstate ? window.__wstate() : null; return w && { jobs: w.jobs, active: w.active, slots: w.slots, ms: w.ms, done: w.done, fails: w.sendFails, errs: [...(window.__lerr || [])].slice(-6) }; }) : null; } catch { dp = 'error'; }
       const nd = [...NODATA].filter(([, t]) => t > Date.now());
-      return send(res, req, 200, { now: Math.floor(Date.now() / 1000), lastStore: Math.floor(storeAt / 1000), signedAt: Math.floor(signedAt / 1000), want: WST, warm: { ...WARM, syms: WARM_SYMS }, listed: ((await list()) || { list: [] }).list.length, mem: [memNow(), memMax()], asks: ASKS, visitor: VIS, deep: { ...DEEP, ids: DEEP_IDS, steps: Object.keys(STEPS).length, opened: Math.floor(deepAt / 1000), page: dp }, noData: nd.length, noDataSome: nd.slice(0, 20).map(([k]) => [k, NOWHY.get(k) || '']), page: pg }, { 'cache-control': 'no-store' });
+      return send(res, req, 200, { now: Math.floor(Date.now() / 1000), lastStore: Math.floor(storeAt / 1000), signedAt: Math.floor(signedAt / 1000), want: WST, warm: { ...WARM, syms: WARM_SYMS }, listed: ((await list()) || { list: [] }).list.length, mem: [memNow(), memMax()], asks: ASKS, visitor: VIS, deep: { ...DEEP, wait: (() => { const o = { 1: 0, 2: 0, 3: 0 }; for (const q of DQ.values()) o[q.pri] = (o[q.pri] || 0) + 1; return o; })(), ids: DEEP_IDS, steps: Object.keys(STEPS).length, opened: Math.floor(deepAt / 1000), page: dp }, noData: nd.length, noDataSome: nd.slice(0, 20).map(([k]) => [k, NOWHY.get(k) || '']), page: pg }, { 'cache-control': 'no-store' });
     }
     if (p[1] === 'diag' && p.length === 2) {                        // why each script the vault marked as failing does not run
       let r = {}, libs = {}; try { r = page ? await page.evaluate(() => window.__dres || {}) : {}; } catch { }

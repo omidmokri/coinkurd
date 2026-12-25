@@ -58,10 +58,13 @@ for _ in $(seq 1 48); do
   [ -z "$L" ] && break; sleep 15
 done
 for id in $MAIN; do case " $L " in *" $id "*) echo "[!!] $id: no new result yet";; *) ok "$id: new result";; esac; done
-if [ "$(wc -w <<<"$L")" -ge 3 ]; then             # it does not work out his scripts: the version of 2026-12-24 20:32, which did, comes back
-  G=""; for d in "$DIR"/old-*; do [ -s "$d/corefix.mjs" ] && echo "a0c0758621ad9868c0c96b722d624a887c1e9bf825f846d9fd08979b167b632c  $d/corefix.mjs" | sha256sum -c --quiet 2>/dev/null && G=$d; done
-  if [ -n "$G" ]; then echo "[!!] putting back $G"; cp -p "$G/runner.mjs" "$G/markets.mjs" "$G/corefix.mjs" .; up && echo "[!!] the older version is running again" || echo "[!!] the older version did not start"
-  else echo "[!!] the older version was not found; this one stays"; fi
+if [ "$(wc -w <<<"$L")" -ge 3 ]; then             # it does not work out his scripts: the version before this one comes back
+  echo "[!!] putting back $OLD"; cp -p "$OLD/runner.mjs" "$OLD/markets.mjs" "$OLD/corefix.mjs" .; up && echo "[!!] the older version is running again" || echo "[!!] the older version did not start"
+else
+  say "Kurdistani Mokri Strategy on the 9 coins of the group's signals, 15 minutes and 1 hour (up to 12 minutes)"
+  F='[(.deep.sig["15m"] // [0,9])[0], (.deep.sig["1h"] // [0,9])[0]] | add'
+  for _ in $(seq 1 48); do [ "$(curl -fs -m 10 "$A/state" 2>/dev/null | jq -r "$F" 2>/dev/null || echo 0)" -ge 18 ] 2>/dev/null && break; sleep 15; done
+  curl -fs -m 10 "$A/state" | jq -r '.deep.sig // {} | to_entries[] | (if .value[0] == .value[1] then "[OK] " else "[..] " end) + .key + ": " + (.value[0]|tostring) + " of " + (.value[1]|tostring) + " are fresh"' || true
 fi
-curl -fs -m 10 "$A/state" | jq -c '{main: .warm.ids, listed: .listed, memMB: .mem, strategy: {bars: .deep.min, last: .deep.last[-3:], why: .deep.why, ms: .deep.page.ms, notRun: [(.deep.page.errs // [])[] | [.[0], .[1].k]]}}' || true
+curl -fs -m 10 "$A/state" | jq -c '{main: .warm.ids, listed: .listed, memMB: .mem, strategy: {helpers: .deep.helpers, waiting: .deep.wait, openBar: .deep.open, bars: .deep.min, last: .deep.last[-3:], why: .deep.why, ms: .deep.page.ms, notRun: [(.deep.page.errs // [])[] | [.[0], .[1].k]]}}' || true
 echo "=== DONE markets ==="
