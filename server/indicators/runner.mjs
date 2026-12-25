@@ -463,17 +463,17 @@ async function dqStep() {
   try {
     let w = null; try { w = await deepPage.evaluate(() => window.__wstate ? window.__wstate() : null); } catch { }
     if (!w || w.stopped) return;
-    const on = new Set(w.active.map(a => a.k)); let free = DEEP.helpers - w.active.length;
+    const on = new Set(w.active.map(a => a.k)); let free = DEEP.helpers - (w.jobs + w.slots.filter(x => !x.idle).length + w.active.filter(a => a.run && !a.probe).length);   // what really runs or waits in the page
     while (free-- > 0 && deepPage && !DEEP.drain) {
       const now = Date.now(), wait = q => (now - q.at) / 1000 / secOf(q.tf);
       // one run on closed bars and one with the open bar of the same chart never start together
       const l = [...DQ.entries()].filter(([, q]) => { if (on.has(q.s + '|' + q.tf + '|1')) return false; const m = deepMode.get(q.s + '|' + q.tf); return !(m && m[0] !== !!q.live && m[1] > now - 4500); });
       if (!l.length) return;
-      l.sort((a, b) => b[1].pri - a[1].pri || wait(b[1]) - wait(a[1]));
+      l.sort((a, b) => (b[1].boot | 0) - (a[1].boot | 0) || b[1].pri - a[1].pri || wait(b[1]) - wait(a[1]));
       const [key, q] = (++dqN % 4 === 0 && l.find(x => x[1].pri === 2)) || l[0], k = q.s + '|' + q.tf;
       deepMode.set(k, [!!q.live, now]); if (deepMode.size > 5000) deepMode.clear();
       deepAsked.set(k, { t: now, live: !!q.live, used: 0 }); if (deepAsked.size > 5000) deepAsked.clear();
-      let r = 0; try { r = await deepPage.evaluate(([a, b, c, d]) => window.__want ? window.__want(a, b, c, d) : 0, [q.s, q.tf, [q.id], q.pri]); } catch { r = -9; }
+      let r = 0; try { r = await deepPage.evaluate(([a, b, c, d]) => window.__want ? window.__want(a, b, c, d) : 0, [q.s, q.tf, q.ids || [q.id], q.pri]); } catch { r = -9; }
       WST.r[r] = (WST.r[r] || 0) + 1; WST.last.push([Math.floor(Date.now() / 1000), q.s, q.tf, r]); if (WST.last.length > 15) WST.last.shift();
       on.add(k + '|1'); if (r === 1 || r === 3 || (r !== 2 && ++q.tries > 5)) DQ.delete(key); if (r !== 1) deepAsked.delete(k);
       if (r === 1) log('long run:', q.s, q.tf, q.id, 'after', Math.round((now - q.at) / 1000), 's ·', DQ.size, 'waiting');
@@ -582,6 +582,12 @@ async function warm() {
 async function warmDeep() {
   if (!deepPage || Date.now() - deepAt < 45e3) return;
   const now = Date.now() / 1000, plan = [], top = WARM_SYMS.slice(0, DEEP.top), rest = [...new Set([...WARM_SYMS, ...SYMS])].filter(s => !top.includes(s) && !SIG_SYMS.includes(s));
+  // after a start his scripts with trades run on bitcoin's hour before anything else, together and new or not: the install
+  // looks at these. Once is enough when it brought results
+  if (DEEP.boot !== deepAt && (!DEEP.boot || !DEEP.good)) {
+    DEEP.boot = deepAt; const ids = [...DEEP_IDS, ...DEEP.also], at = Date.now(); for (const id of ids) wantAt.set('BTC|1h|' + id + (isDeep(id) ? '' : DSUF), at);
+    DQ.set('BTC|1h|first', { s: 'BTC', tf: '1h', id: 'first', ids, pri: 3, live: false, at, tries: 0, boot: 1 });
+  }
   // the coins of the group's signals, after every closed candle of each timeframe, before everything else
   const sig = {}, late = [];
   for (const tf of DEEP_TFS) for (const s of SIG_SYMS) for (const id of DEEP_IDS) {
@@ -682,6 +688,9 @@ const DEEP_JS = `
   try {
     const p0 = pump;
     pump = function () {
+      // the page's own round put bitcoin's four timeframes in here again and again, all scripts in one go: they held every place,
+      // so nothing of the server's own queue ever started (install of 2026-12-25 11:12). Only what is asked runs here
+      for (let i = units.length - 1; i >= 0; i--) if (!units[i].prio) { units.splice(i, 1); window.__dropped = (window.__dropped | 0) + 1; }
       if (window.__hold) return;
       if (window.__new) for (const x of slots) if (!x.job && x.__used && x.w) { x.__used = 0; try { spawn(x); } catch { } }
       const r = p0.apply(this, arguments); for (const x of slots) if (x.job) x.__used = 1; return r;
@@ -794,6 +803,7 @@ async function routes(ctx, deep = false) {
           const z = Object.values(b.scn || {})[0], v = Object.values(b.res || {})[0]; let nb = 0, a = 0; try { const j = JSON.parse(v); nb = j.x.length - 1; a = lastBar(j); } catch { }
           const live = a && a + secOf(b.tf) > Date.now() / 1000 + 2; if (live) DEEP.open++;                     // a bar still open got in: shown, and run again
           DEEP.last.push([Math.floor(Date.now() / 1000), String(b.s || '').slice(0, 20), String(b.tf || ''), nb, a, typeof z === 'string' ? z.length : 0, live ? 1 : 0]); if (DEEP.last.length > 12) DEEP.last.shift();
+          if (a && !live) for (const id of Object.keys(b.res || {})) { const g = DEEP.good || (DEEP.good = {}), x = g[id] || (g[id] = [0, 0, '']); x[0]++; x[1] = Math.floor(Date.now() / 1000); x[2] = b.s + ' ' + b.tf; }   // finished and kept
           for (const id of Object.keys(b.res || {})) if (typeof b.res[id] === 'string') b.res[id] = cutRes(b.res[id], 1000, live && !isLive(id) ? 1 : isDeep(id) ? deepKey() : alsoKey());
           for (const id of Object.keys(b.scn || {})) if (typeof b.scn[id] === 'string') b.scn[id] = cutScn(b.scn[id]);
           for (const o of [b.res, b.scn]) for (const id of Object.keys(o || {})) if (!isDeep(id)) { if (isAlso(id)) o[id + DSUF] = o[id]; delete o[id]; }
