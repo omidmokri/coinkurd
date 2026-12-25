@@ -3,6 +3,7 @@
 # «My space», 4. Google and GitHub open the phone's browser, 5. the passkey button opens Android's own sheet.
 # Nothing is signed in and no account is made: each step stops at the provider's page or at Android's sheet.
 import re, subprocess, sys, time
+BTN = r'(?i)^(?:continue with|ادامه با)?\s*(?:%s)$'      # the app opens in Persian
 P = 'net.entekhab.app'; OLD, NEW = sys.argv[1:3]; bad = []
 
 def adb(*a, t=60):
@@ -27,7 +28,7 @@ def find(rx, tries=14, scroll=True):
             if re.search(rx, t) and b[2] - b[0] > 40 and b[3] - b[1] > 30 and b[1] > 250 and b[3] < 2150: return t, b
         if scroll: sh('input swipe 540 1500 540 1050 400')
         time.sleep(2)
-    print('not found:', rx, '| on the screen:', [t for t, b in last if t][:40], flush=True)
+    print('not found:', rx, '| on the screen:', [t for t, b in last if t][-60:], flush=True)
 def tap(hit): b = hit[1]; sh(f'input tap {(b[0]+b[2])//2} {(b[1]+b[3])//2}')
 def me(): sh(f"am start -n {P}/.MainActivity -a android.intent.action.VIEW -d 'https://entekhab.net/me/'"); time.sleep(22); alive('with the site open')
 def ver(): return (re.search(r'versionName=(\S+)', sh(f'dumpsys package {P}')) or [0, '-'])[1]
@@ -40,22 +41,22 @@ print(adb('install', OLD, t=120).strip()); v, f = ver(), first(); say(v == '1.4.
 sh('svc power stayon true'); me()
 u = find(r'installs over this one|App update|1\.5\.0', 2, False); say(bool(u), f'the site offers the update inside {v}: {u and u[0]}')
 if u and (x := find(r'^close$', 1, False)): tap(x)
-o = find(r'Google', 14); say(bool(o), f'before, sign-in buttons show: {o and o[0]}')
+o = find(BTN % 'Google|گوگل'); say(bool(o), f'before, sign-in buttons show: {o and o[0]}')
 n = [t for t, b in nodes() if re.search('passkey', t, re.I)]; print('before, words about passkeys:', n[:4])
 
 r = adb('install', '-r', NEW, t=120).strip(); say('Success' in r and ver() == '1.5.0' and first() == f, f'update over it: {r.splitlines()[-1:]} now {ver()}, first installed {first()}')
 time.sleep(3); print('App Links:', sh(f'pm verify-app-links --re-verify {P}'), end=''); time.sleep(15); print(sh(f'pm get-app-links {P}'))
 me()
-for name, want in (('Google', 'google'), ('GitHub', 'github')):
-    h = find(rf'(?i)with\s*{name}|^{name}$')
+for name, want in (('Google|گوگل', 'google'), ('GitHub|گیت.?هاب', 'github')):
+    h = find(BTN % name)
     if not h: say(False, f'{name} button'); me(); continue
     adb('logcat', '-c'); tap(h); time.sleep(12); w = front(); lg = adb('logcat', '-d')
     urls = [x[:90] for x in re.findall(r'dat=(https://[^\s}]+)', lg) if 'entekhab' in x or want in x]
     say(P not in w and w != '?', f'{name}: in front is {w}, opened {urls[:1]}')
     sh('input keyevent KEYCODE_HOME'); time.sleep(2); me()
-h = find(r'(?i)with\s*passkey|^passkey$'); say(bool(h), f'passkey button in the released app: {h and h[0]}')
+h = find(BTN % 'passkey'); say(bool(h), f'passkey button in the released app: {h and h[0]}')
 if h:
-    tap(h); time.sleep(4); m = find(r'(?i)not yet, make one', 6)
+    tap(h); time.sleep(4); m = find(r'(?i)not yet, make one|هنوز نه، یکی بساز', 6)
     say(bool(m), 'it asks: make one, or sign in')
     if m:
         adb('logcat', '-c'); tap(m); time.sleep(14); w = front(); s = [t for t, b in nodes() if t][:12]

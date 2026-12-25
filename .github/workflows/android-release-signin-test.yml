@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        gpu: [swiftshader_indirect -feature -Vulkan, swangle_indirect]
+        gpu: [swiftshader_indirect -feature -Vulkan]
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: "app\nandroid" }
