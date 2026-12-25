@@ -354,7 +354,9 @@ for i in range(2):
     ok(B.deliver(T + "/ig"), "pushed")
 ed = P.read(T + "/ig/bot/edition.json")
 g = lambda *a: subprocess.run(["git", "-C", bare, *a], capture_output=True, text=True, check=True).stdout
-ok(ed["approved"] is False and not B.PAGE_APPROVED, "the ten pictures are not marked approved before Omid's yes")
+ok(ed["approved"] is B.PAGE_APPROVED, "the ten pictures carry the Page's switch")
+B.PAGE_APPROVED = False
+B.save(T + "/off", "2026-12-25:e", "s", PICS, "x", B.PAGE_APPROVED); ok(P.read(T + "/off/edition.json")["approved"] is False, "switched off: not marked")
 ok(g("rev-list", "--count", B.BRANCH).strip() == "1" and ed["base"].split("/")[-2] == g("rev-parse", B.BRANCH).strip(), "one commit on the outbox, its id in the note")
 ok(g("ls-tree", "--name-only", B.BRANCH).split() == [f"{i:02d}.jpg" for i in range(1, 11)] + ["edition.json"], "only the ten pictures and the note are public")
 ok(not B.deliver(T + "/ig"), "nothing left to push")
