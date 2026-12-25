@@ -638,7 +638,7 @@ CSP = ("default-src 'self'; "
        "https://77-216-236-152.sslip.io "     # …and the same outputs from Omid's own server, every market and timeframe (server/indicators, read-only)
        "https://board.77-216-236-152.sslip.io wss://board.77-216-236-152.sslip.io "     # /board/: a class drawing together and boards on other computers, encrypted in the browser (server/board)
        "https://guard.77-216-236-152.sslip.io "     # /safety/: the scam checker on Omid's own server (server/guard): links, addresses, messages, files
-       
+       "https://walls.77-216-236-152.sslip.io "     # /market/ 3D: the last day of big orders in Binance's public book, from Omid's own server (server/walls, read-only)
        "https://dashboard-api.tgju.org https://api.tgju.org https://call2.tgju.org https://call3.tgju.org https://call4.tgju.org; "
        "frame-src 'self' https://*.tradingview.com https://*.tradingview-widget.com https://www.youtube-nocookie.com https://www.youtube.com; "   # 'self': the games on /games/ (games/<name>/)
        "worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; "
