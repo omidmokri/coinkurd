@@ -153,12 +153,15 @@
   function mix(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
   function css(c, a) { return a == null || a >= 1 ? 'rgb(' + (c[0] + .5 | 0) + ',' + (c[1] + .5 | 0) + ',' + (c[2] + .5 | 0) + ')' : 'rgba(' + (c[0] + .5 | 0) + ',' + (c[1] + .5 | 0) + ',' + (c[2] + .5 | 0) + ',' + Math.max(0, a) + ')'; }
   function lum(c) { return (c[0] * 299 + c[1] * 587 + c[2] * 114) / 255000; }
+  function blue(c) { var m = Math.max(c[0], c[1], c[2]); return c[2] === m && m - Math.min(c[0], c[1], c[2]) > 60; }
   /* the ramp: one colour for every odds. Unsure is grey, sure is the full colour; between them it climbs fast, so three kinds are told apart at a glance */
   function ease(q) { q = clamp((q - .12) / .5, 0, 1); return q * q * (3 - 2 * q); }
   var PAL = {}, PALN = 0;
   function palette(up, dn, ink, bg) {
     var k = up + dn + ink + bg, P = PAL[k]; if (P) return P; if (PALN++ > 12) { PAL = {}; PALN = 0; }
-    var U = rgb(up), D = rgb(dn), I = rgb(ink), B = rgb(bg), dark = lum(B) < .5, N = mix(mix(B, I, dark ? .36 : .34), [96, 112, 140], .35), i, q, c; P = PAL[k] = { U: U, D: D, I: I, B: B, N: N, dark: dark, c: [], full: [], edge: [], hu: css(mix(U, dark ? [255, 255, 255] : [0, 0, 0], dark ? .5 : .22)), hd: css(mix(D, dark ? [255, 255, 255] : [0, 0, 0], dark ? .46 : .22)) };
+    var U = rgb(up), D = rgb(dn), I = rgb(ink), B = rgb(bg), dark = lum(B) < .5, g = lum(I) * 255,
+      /* unsure is grey in every theme: only the brightness of the theme's text goes in, never its colour, and beside a blue candle colour the grey keeps no blue of its own */
+      N = mix(mix(B, [g, g, g], dark ? .36 : .34), blue(U) || blue(D) ? [118, 116, 114] : [96, 112, 140], .35), i, q, c; P = PAL[k] = { U: U, D: D, I: I, B: B, N: N, dark: dark, c: [], full: [], edge: [], hu: css(mix(U, dark ? [255, 255, 255] : [0, 0, 0], dark ? .5 : .22)), hd: css(mix(D, dark ? [255, 255, 255] : [0, 0, 0], dark ? .46 : .22)) };
     for (i = 0; i <= 100; i++) { q = i / 50 - 1; c = mix(N, q >= 0 ? U : D, ease(Math.abs(q))); P.c[i] = c; P.full[i] = css(c); P.edge[i] = css(mix(c, dark ? [255, 255, 255] : [0, 0, 0], dark ? .62 : .34)); }
     return P;
   }
