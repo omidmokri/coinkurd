@@ -2016,6 +2016,9 @@ is untouched.
   Limit of new trades (`CAP`): 14 a day, 4 an hour, 5 a day on 15m; Kurdistan Roj on 1h/4h/1D is outside it. Two indicators saying the same on one candle: one post.
   Kurdistan Omid D Mokri was taken out the same evening: on the engine's 1000 candles two runs a few candles apart differed in 229 trades and agreed in 47 (Roj 20 of 20, Roj RSI 79 of 79).
   It needs a run as deep as TradingView's (20,000 candles), like the Mokri Strategy's, before its signals can be trusted.
+- 2026-12-25 · Trend Life («جان روند») in the 3D view, `assets/pro/m3j.js` (loaded by `m3d.js` when the style is picked; version `P.M3D_V`), asked for by the owner («جان روند رو سه‌بعدی کن»). It has no rules
+  of its own: every number, colour and price comes from the 2D chart type (`P.LifeView`, `TrendLife`), so change the rule only there. Depth of the leaf at the close = how clear the chance is; the floor rows are this
+  timeframe and the bigger ones. Candles stay the default. `tests/m3j_live.mjs OUT TF [LANG] [COIN] [THEME]` compares every candle with the flat chart; it must say 0 mismatches.
 - 2026-12-24 · The 3D view of /market/ gets a second part, `assets/pro/m3x.js` (loaded with `m3d.js`, one version: `P.M3D_V` in `app.js`), asked for by the owner («میخوام اندیکاتور مکری استراتژی هم روش اجرا بشه»):
   **Kurdistani Mokri Strategy in 3D.** The scene is the very object the 2D chart got from the engine (`P.ind.OURS.sceneOf`), drawn by `pine.js`' own functions (`P.Pine.kit`), only projected. Nothing of the script is
   read, asked for or kept. "Trade corridors" are the 3D view's own layer (floor at the entry price, depth = result, 5 % = full depth) and can be switched off alone. Only 15m, 1h, 4h, 1d. While the strategy

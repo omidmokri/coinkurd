@@ -334,6 +334,7 @@
     g.out.forEach(function (o) { if (o.k === 'p' && !o.e.h && (kit().onPane(o.p.d) || o.e.f) && num(o.p.v[i])) out.push([o.p.t || '', o.p.v[i], kit().rgba(kit().colAt(g, o, o.p.cc, i, o.p.c || kit().BLUE) || '#787b86ff')]); }); return out; }
   /* the card beside the cut: everything exact, in one place */
   function card() {
+    var J = P.m3j && K.C().style === 'life' && P.m3j.ready() ? P.m3j : null; if (J) J.cut(X.tool === 'cut' && X.cut && V.mode === 'one' ? X.cut.c.t : null);
     var q = X.card; if (X.tool !== 'cut' || !X.cut || V.mode !== 'one') { if (q) q.hidden = true; return; }
     if (!q) {
       q = X.card = K.h('<div class="m3d-card"><div class="m3d-cb"></div><div class="m3d-cf"><button type="button" class="m3d-ib" data-c="-1"></button><button type="button" class="m3d-ib" data-c="1"></button><button type="button" class="m3d-chip" data-c="open"></button></div></div>');
@@ -343,6 +344,7 @@
     q.hidden = false; var u = X.cut, c = u.c, M = V.M, r = K.row, o = V.el.getBoundingClientRect(), tb = 0; K.$$('.m3d-top, .m3d-tr', V.el).forEach(function (e) { if (e.offsetWidth) tb = Math.max(tb, e.getBoundingClientRect().bottom - o.top); }); q.style.top = (tb + 6) + 'px';
     var s = '<div class="m3d-th">' + K.esc(K.ffull(c.t)) + ' · ' + K.esc(K.colName(V.colSec)) + '</div><div class="m3d-big">' + K.ltr(K.esc(K.fp(u.p))) + (u.on ? '<small>' + K.esc(T('m3x_p_' + u.on)) + '</small>' : '') + '</div>';
     s += '<div class="m3d-ohlc" dir="ltr">' + [['O', c.o], ['H', c.h], ['L', c.l], ['C', c.c]].map(function (a) { return '<span>' + a[0] + '</span><b>' + K.esc(K.fp(a[1])) + '</b>'; }).join('') + '</div>';
+    if (J) s += '<div class="m3d-th2">' + K.esc(T('m3s_life')) + '</div>' + J.words(c.t);
     var w = rowAt(c, u.p); if (w) { s += '<div class="m3d-th2">' + K.esc(T('m3x_row')) + ' ' + K.ltr(K.esc(K.fp(w[0]) + ' – ' + K.fp(w[1]))) + '</div>' + r(T('m3l_bought'), K.ltr(K.esc(K.fv(w[2]) + ' ' + M.coin)), 'b') + r(T('m3l_sold'), K.ltr(K.esc(K.fv(w[3]) + ' ' + M.coin)), 's'); }
     s += r(T('m3x_colvol'), K.ltr(K.esc(K.fv(c.v) + ' ' + (M.fp ? M.coin : ''))));
     var L = stratAt(c); if (L.length) s += '<div class="m3d-th2">' + K.esc(name()) + '</div>' + L.map(function (a) { return '<div class="m3d-trw"><span dir="auto">' + K.esc(a[0]) + '</span><b style="color:' + a[2] + '">' + K.ltr(K.esc(K.fp(a[1]))) + '</b></div>'; }).join('');

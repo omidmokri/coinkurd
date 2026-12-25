@@ -28,7 +28,7 @@
   var IV = { '1m': 60, '3m': 180, '5m': 300, '15m': 900, '30m': 1800, '1h': 3600, '2h': 7200, '4h': 14400, '6h': 21600, '8h': 28800, '12h': 43200, '1d': 86400, '3d': 259200, '1w': 604800 };
   var LADDER = [60, 180, 300, 900, 1800, 3600, 7200, 14400, 21600, 43200, 86400, 259200, 604800];
   var CAMS = ['front', 'turned', 'tape', 'profile', 'above', 'whole', 'ride'], MODES = ['floors', 'walls', 'days'], MFILE = { floors: 'm3m', walls: 'm3v', days: 'm3m' };   /* views with a scene of their own, opened from the same row, and their files */
-  var STYLES = ['candles', 'weave', 'blocks', 'two', 'net', 'imb'];
+  var STYLES = ['candles', 'life', 'weave', 'blocks', 'two', 'net', 'imb'];
   var TOGS = ['prof', 'relief', 'call', 'netf'];
   var FOC = ['style', 'prof', 'relief', 'call', 'netf'];   /* what the strategy layer keeps apart: its own look of the chart, and the one before it */
   var RATIO = 4;                       /* an imbalance: one side traded at least 4 times the other at one price */
@@ -119,6 +119,9 @@
       .then(function () { return P.m3w ? P.m3w.init(K) : false; }).then(function (ok) { wP = null; return ok; }, function () { wP = null; return false; });
     return wP;
   }
+  /* Trend Life (m3j.js on life.js and lifeview.js, which the page already has): fetched when it is picked, plain candles until then */
+  function living() { return C.style === 'life' && !!V && !!V.M && !!P.m3j && P.m3j.ready(); }
+  function needJ() { if (C.style !== 'life' || !V || !V.M || P.m3j || !P.LifeView) return; loadMd('m3j').then(function (ok) { if (ok && V && V.mode === 'one' && C.style === 'life') { K.rebuild(); lodCheck(); } }); }
   /* the timeframe floors and the similar days (m3m.js), fetched when one of them is opened */
   var mP = {};
   function inMode() { return !!V && MODES.indexOf(V.mode) >= 0; }
@@ -466,7 +469,7 @@
     V.X = function (t) { return (t - M.t0) / span * WX - WX / 2; };
     V.Y = function (p) { return (p - mid) / rng * HY; };
     V.P = function (y) { return mid + y / HY * rng; };
-    V.ext = { x0: -WX / 2, x1: WX / 2 + ah / span * WX + (P.m3x ? P.m3x.margin() : 0), y0: -HY / 2, y1: HY / 2, z0: -DZ - 6, z1: DZ + 2, floor: -HY / 2 - 3, ah: ah, lo: lo, hi: hi };
+    V.ext = { x0: -WX / 2, x1: WX / 2 + ah / span * WX + Math.max(P.m3x ? P.m3x.margin() : 0, living() ? WX * 0.05 : 0), y0: -HY / 2, y1: HY / 2, z0: -DZ - 6, z1: DZ + 2, floor: -HY / 2 - 3, ah: ah, lo: lo, hi: hi };
   }
   function buildOne() {
     clearRoot();
@@ -479,12 +482,12 @@
     cols.forEach(function (c) { colV.push(c.v); for (var j = 0; j < c.ks.length; j++) { rowV.push(c.bs[j] + c.ss[j]); netV.push(Math.abs(c.bs[j] - c.ss[j])); } });
     var vmax = pctile(rowV, 0.98), nmax = pctile(netV, 0.98), cmax = pctile(colV, 0.99);
     V.vmax = vmax;
-    var wv = weaving(), fpOn = M.fp && C.style !== 'candles' && C.style !== 'weave', slim = fpOn; V.wlv = null;
-    if (!wv) needW();
+    var lf = living(), wv = weaving(), fpOn = M.fp && C.style !== 'candles' && C.style !== 'weave' && C.style !== 'life', slim = fpOn; V.wlv = null;
+    if (!wv) needW(); if (!lf) needJ();
     /* candles: full in Candles, a slim body and wick under the footprint styles */
-    if (wv) P.m3w.build();
+    if (wv) P.m3w.build(); if (lf) P.m3j.build();
     var body = boxes(cols.length, lam()), wick = boxes(cols.length, basic());
-    if (!wv) cols.forEach(function (c, ci) {
+    if (!wv && !lf) cols.forEach(function (c, ci) {
       var x = X(c.t + cs / 2), up = c.c >= c.o, cc = up ? cUp : cDn, info = { k: 'c', i: ci };
       var bw = slim ? Math.min(cw * 0.22, 0.5) : cw * 0.66, bd = slim ? bw : Math.min(cw * 0.66, 1.6);
       var y0 = Y(Math.min(c.o, c.c)), y1 = Y(Math.max(c.o, c.c));
@@ -530,7 +533,7 @@
     }
     /* the floor strip: bought toward you, sold away from you, per column */
     var fl = boxes(cols.length * 2, lam({ transparent: true, opacity: 0.78 }));
-    cols.forEach(function (c, ci) {
+    if (!lf || !P.m3j.rows()) cols.forEach(function (c, ci) {
       var x = X(c.t + cs / 2), lb = clamp(c.buy / cmax, 0, 1.1) * DZ * 0.45, lsd = clamp(c.sell / cmax, 0, 1.1) * DZ * 0.45, info = { k: 'c', i: ci };
       if (!M.fp) { var lv = clamp(c.v / cmax, 0, 1.1) * DZ * 0.45; put(fl, x, E.floor, lv / 2, cw * 0.8, 0.22, lv, cMid, c.t, info); return; }
       if (lb > 0.005) put(fl, x, E.floor, lb / 2 + 0.03, cw * 0.8, 0.22, lb, cBuy, c.t, info);
@@ -769,7 +772,7 @@
     var M = V.M, last = V.cols[V.cols.length - 1], first = V.cols[0]; if (!last) return;
     var p = M.lastTrade && M.lastTrade.p ? M.lastTrade.p : last.c, ch = first.o > 0 ? (p / first.o - 1) * 100 : 0, y = V.Y(p), x = V.X(last.t + V.colSec);
     full(lines([x, y, 0, V.ext.x1, y, 0], null, { color: V.pal.acc, opacity: 0.9 }));
-    V.tag = label(x + 0.4, y, 0, '<b>' + esc(M.coin) + '</b> ' + ltr(esc(fp(p))) + ' <span class="' + (ch >= 0 ? 'b' : 's') + '">' + ltr(pct(ch)) + '</span>', 'm3d-tag', 9, last.t);
+    V.tag = label(x + 0.4, y, 0, '<b>' + esc(M.coin) + '</b> ' + ltr(esc(fp(p))) + ' <span class="' + (ch >= 0 ? 'b' : 's') + '">' + ltr(pct(ch)) + '</span>', living() ? 'm3d-tagj m3d-tag' : 'm3d-tag', 9, last.t); if (living()) V.tag.p.x += 1.2;
   }
 
   /* ---------------------------------------------------------------- the whole market in 3D */
@@ -855,7 +858,7 @@
     var tp = many ? ji : (V.cols[ji] ? V.cols[ji].t : Infinity);
     V.timed.forEach(function (m) { var ts = m.userData.t, n = m.userData.n, lo = 0, hi = n; while (lo < hi) { var mid = (lo + hi) >> 1; if (ts[mid] <= tp) lo = mid + 1; else hi = mid; } m.count = lo; });
     V.labels.forEach(function (L) { L.hide = L.t > tp; });
-    var atEnd = ji >= Nn - 1; V.root.children.forEach(function (o) { if (o.userData.full) o.visible = atEnd; });
+    var atEnd = ji >= Nn - 1; if (!many && living()) P.m3j.follow(atEnd ? null : tp); V.root.children.forEach(function (o) { if (o.userData.full) o.visible = atEnd; });
     if (many) {
       var per = V.mSeg.per, seg = Math.max(0, ji) * per;
       V.mSeg.line.geometry.setDrawRange(0, seg * 2); V.mSeg.fill.geometry.setDrawRange(0, seg * 6);
@@ -891,10 +894,10 @@
       it.push('<span class="m3d-li m3d-lt">' + esc(T('m3l_cone')) + '</span>');
     } else if (inMode()) { if (mv()) mv().legend(it, sw); }
     else {
-      if (weaving()) P.m3w.legend(it, sw);
-      if (M.fp && C.style !== 'candles' && C.style !== 'weave') it.push(sw(V.pal.sell, T(C.style === 'net' ? 'm3l_soldMore' : 'm3l_sold')), sw(V.pal.buy, T(C.style === 'net' ? 'm3l_boughtMore' : 'm3l_bought')));
+      if (weaving()) P.m3w.legend(it, sw); if (living()) P.m3j.legend(it, sw);
+      if (M.fp && C.style !== 'candles' && C.style !== 'weave' && C.style !== 'life') it.push(sw(V.pal.sell, T(C.style === 'net' ? 'm3l_soldMore' : 'm3l_sold')), sw(V.pal.buy, T(C.style === 'net' ? 'm3l_boughtMore' : 'm3l_bought')));
       if (M.fp && C.style === 'imb') it.push('<span class="m3d-li m3d-lt">' + esc(T('m3l_ratio', { r: RATIO })) + '</span>');
-      it.push('<span class="m3d-li m3d-lt">' + esc(T('m3l_cols', { c: colName(V.colSec) })) + '</span>');
+      if (!living()) it.push('<span class="m3d-li m3d-lt">' + esc(T('m3l_cols', { c: colName(V.colSec) })) + '</span>');
       if (V.liqN) it.push(sw(V.pal.liq, T('m3l_liq')));
       if (C.draws && V.drawOut) it.push('<span class="m3d-li m3d-lt">' + esc(T(V.drawOut === 1 ? 'm3l_out1' : 'm3l_out', { n: V.drawOut })) + '</span>');
       if (P.m3x) P.m3x.legend(it, sw);
@@ -928,7 +931,7 @@
       if (!L.w || L.dirtyW) { L.w = L.el.offsetWidth; L.hgt = L.el.offsetHeight; L.dirtyW = false; }
       var cls = L.el.className.split(' ')[1], a = ANC[cls] || [-0.5, -0.5];
       if (L.el.classList.contains('dn')) a = [-0.5, 0];
-      var x = Math.round(L.sx + a[0] * L.w); if (L.sx >= 0 && L.sx <= W && L.w < W - 8) x = clamp(x, 4, W - L.w - 4); var y = Math.round(L.sy + a[1] * L.hgt), r = [x - 2, y - 1, x + L.w + 2, y + L.hgt + 1];
+      var x = Math.round(L.sx + a[0] * L.w + (a[2] || 0)); if (L.sx >= 0 && L.sx <= W && L.w < W - 8) x = clamp(x, 4, W - L.w - 4); var y = Math.round(L.sy + a[1] * L.hgt), r = [x - 2, y - 1, x + L.w + 2, y + L.hgt + 1];
       var hit = r[2] < 0 || r[0] > W || r[3] < 0 || r[1] > H || placed.some(function (q) { return r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1]; });
       if (hit) { L.el.style.display = 'none'; L.on = false; return; }
       placed.push(r); L.el.style.transform = 'translate(' + x + 'px,' + y + 'px)';
@@ -944,7 +947,8 @@
       if (!ray) { ray = new THREE.Raycaster(); mouse = new THREE.Vector2(); }
       mouse.set(mx / r.width * 2 - 1, -my / r.height * 2 + 1); ray.setFromCamera(mouse, V.cam);
       var hits = ray.intersectObjects(V.pick, false).filter(function (x) { return x.instanceId != null && x.instanceId < x.object.count; });
-      if (hits.length) html = infoHtml(hits[0].object.userData.info[hits[0].instanceId]);
+      var nf = hits.length ? hits[0].object.userData.info[hits[0].instanceId] : null; if (nf) html = infoHtml(nf);
+      if (V.mode === 'one' && living()) P.m3j.hover(nf && nf.j != null && nf.k === 'x' ? nf.j : null);
     }
     if (!html) return hideTip();
     var tp = V.ui.tip; tp.innerHTML = html; tp.hidden = false;
@@ -1084,7 +1088,10 @@
   }
   /* finer or coarser columns as you zoom: a column is never thinner than about 8 pixels on screen */
   function lodCheck() {
-    if (!V || V.mode !== 'one' || !V.M.fp) return;
+    if (!V || V.mode !== 'one') return;
+    /* Trend Life: a number belongs to one candle of the chart, so the columns are always those candles */
+    if (living()) { if (V.colSec !== V.M.tfSec && V.M.tfSec >= V.M.baseSec) { V.colSec = V.M.tfSec; buildOne(); setPlay(V.cols.length, true); paintUi(); } else if (P.m3j.stale()) { var jl = V.play.j; buildOne(); setPlay(jl, true); } return; }
+    if (!V.M.fp) return;
     var M = V.M, span = M.t1 - M.t0, dist = V.cam.position.distanceTo(V.tgt), ppu = V.cv.clientHeight / (2 * dist * Math.tan(V.cam.fov * Math.PI / 360));
     var maxCols = MOBILE ? 600 : 1400, best = null, wv = weaving(), minPx = wv ? 9 : 8, minS = wv ? P.m3w.minSec(M, LADDER) : 0;
     for (var i = 0; i < LADDER.length; i++) {
@@ -1199,7 +1206,7 @@
     [['reset', 'm3_reset'], ['save', 'm3_save'], ['full', 'm3_full'], ['help', 'm3_help'], ['close', 'm3Close']].forEach(function (q) { var b = $('[data-a="' + q[0] + '"]', u.tr); b.title = T(q[1]); b.setAttribute('aria-label', T(q[1])); });
     u.pb.setAttribute('aria-label', T('m3_play')); u.prange.setAttribute('aria-label', T('m3_time')); u.sp.title = T('m3_speed');
     $('.m3d-help h3', el).textContent = T('m3_help');
-    $('.m3d-hb', el).innerHTML = ['m3_h1', 'm3_h2', 'm3_h3', 'm3_h4', 'm3_h5', 'm3_h6', 'm3_h7', 'm3w_h', 'm3x_h1', 'm3x_h2', 'm3f_h', 'm3v_h', 'm3d_h', 'm3_h8'].map(function (k) { return '<p>' + esc(T(k)) + '</p>'; }).join('') + '<p class="m3d-keys">' + esc(T('m3_keys')) + '</p>';
+    $('.m3d-hb', el).innerHTML = ['m3_h1', 'm3_h2', 'm3_h3', 'm3_h4', 'm3_h5', 'm3_h6', 'm3_h7', 'm3j_h', 'm3w_h', 'm3x_h1', 'm3x_h2', 'm3f_h', 'm3v_h', 'm3d_h', 'm3_h8'].map(function (k) { return '<p>' + esc(T(k)) + '</p>'; }).join('') + '<p class="m3d-keys">' + esc(T('m3_keys')) + '</p>';
     /* actions */
     u.cams.addEventListener('click', function (e) { var b = e.target.closest('.m3d-chip'); if (b) camClick(b.getAttribute('data-k')); });
     u.sub.addEventListener('click', function (e) { var b = e.target.closest('.m3d-chip'); if (b) subClick(b.getAttribute('data-k')); });
@@ -1226,7 +1233,7 @@
       $$('.m3d-chip', u.sub).forEach(function (b) {
         var k = b.getAttribute('data-k'), on = STYLES.indexOf(k) >= 0 ? C.style === k : !!C[k];
         b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
-        if (!fp && k !== 'candles' && k !== 'netf' && k !== 'call') { b.disabled = true; b.title = T(V.M && V.M.pair ? 'm3l_noFp' : 'm3l_kind'); }
+        if (!fp && k !== 'candles' && !(k === 'life' && P.LifeView) && k !== 'netf' && k !== 'call') { b.disabled = true; b.title = T(V.M && V.M.pair ? 'm3l_noFp' : 'm3l_kind'); }
       });
     }
     var dr = $('[data-a="draws"]', u.tr), ah = $('[data-a="ahead"]', u.tr);
@@ -1472,7 +1479,7 @@
     var v = V; V = null;
     if (v.raf) cancelAnimationFrame(v.raf); if (v.ro) v.ro.disconnect(); else removeEventListener('resize', resize);
     if (v.refQ) clearTimeout(v.refQ);
-    closeLive(); if (P.m3x) P.m3x.close(); if (P.m3v) P.m3v.leave();
+    closeLive(); if (P.m3x) P.m3x.close(); if (P.m3v) P.m3v.leave(); if (P.m3j) P.m3j.close();
     try { if (v.root) v.root.traverse(function (o) { if (o.geometry && o.geometry !== BOX && o.geometry !== SPH) o.geometry.dispose(); if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(function (m) { m.dispose(); }); }); } catch (e) { }
     if (v.renderer) { v.renderer.dispose(); try { v.renderer.forceContextLoss(); } catch (e) { } }
     if (d.fullscreenElement === v.el) d.exitFullscreen().catch(function () { });
