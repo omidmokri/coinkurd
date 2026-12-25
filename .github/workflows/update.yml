@@ -256,6 +256,10 @@ jobs:
         timeout-minutes: 7
         run: python scripts/fx_rates.py
 
+      - name: The last price of every market the site keeps, for the lists of /market/ (Omid Dabbaghchi Mokri)
+        continue-on-error: true
+        run: python scripts/last_prices.py
+
       - name: Calendar actuals (BLS, the Fed) and FOMC odds (Kalshi) for /calendar/ and the bot
         id: econ_live
         continue-on-error: true
@@ -509,6 +513,8 @@ jobs:
       - name: Leak guard (no indicator source may ever reach the public repo or site)
         run: python scripts/leak_guard.py
 
+      - name: No bad data file is saved (each against its last good copy; Omid Dabbaghchi Mokri)
+        run: python scripts/data_keep.py --commit
       - name: Commit data
         run: |
           git config user.name  "Omid Dabbaghchi Mokri"
@@ -525,6 +531,18 @@ jobs:
             sleep 5
           done
           [ "$pushed" = 1 ] || echo "::error title=Data not saved::the data of this run did not reach the repository"
+
+      # the forex store is asked for from here: GitHub's own clock starts it only a few times a day (Omid Dabbaghchi Mokri)
+      - name: Ask for new forex, gold and silver candles when the store is 50 minutes old
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY' || gh workflow run forex.yml --repo "${{ github.repository }}" --ref main
+          import datetime as d, json, sys
+          t = d.datetime.fromisoformat(json.load(open("data/fxo/index.json"))["t"].replace("Z", "+00:00"))
+          sys.exit((d.datetime.now(d.timezone.utc) - t).total_seconds() > 3000)
+          PY
 
       - name: Build static SEO pages (posts, coins, sitemap)
         run: python scripts/build_pages.py
@@ -705,6 +723,10 @@ jobs:
         continue-on-error: true
         timeout-minutes: 2
         run: python scripts/sitemap_check.py
+      # a data file or a script /market/ cannot do without is broken: its last good copy, else nothing is deployed
+      - name: No bad data file is published
+        timeout-minutes: 4
+        run: python scripts/data_keep.py --publish
       # a page that is live and missing from this build keeps its last good copy; without one nothing is deployed
       # (the steps after it still run: they commit data and start the next run)
       - name: No live page falls off the site

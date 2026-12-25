@@ -98,7 +98,9 @@
   function label(s) {                                   /* BTC · BTC تومان · BTC EUR · دلار آمریکا */
     var I = P.inst ? P.inst(s) : null; if (!I || I.kind === 'usdt') return esc(s);
     if (I.kind === 'fiat' || I.kind === 'fxr') return esc(I.base) + ' <small class="pm-tmn">' + esc(I.quote) + '</small>';
-    return I.kind === 'ir' ? esc(P.pair(s)) : esc(I.base) + ' <small class="pm-tmn">' + esc(T('toman')) + '</small>';
+    /* only a coin priced in toman is called so: forex, futures, perpetuals, indices and Bitstamp read «toman» too (Omid Dabbaghchi Mokri) */
+    if (I.kind === 'xq' || (I.kind === 'fx2' && !I.metal)) return esc(I.base) + ' <small class="pm-tmn">/' + esc(I.quote) + '</small>';
+    return I.kind !== 'irt' ? esc(P.pair(s)) : esc(I.base) + ' <small class="pm-tmn">' + esc(T('toman')) + '</small>';
   }
   function fmtP(s, v) { return P.fmt(v, P.precFor ? P.precFor(s, v) : null); }
   function addTo(sym) {
@@ -160,7 +162,7 @@
   var SCOLS = ['s', 'c', 'p', 'q', 'r', 'rsi', 'tr'];
   function scrRow(s, site) {
     var I = P.inst ? P.inst(s) : null, t = P.tickers.d[s] || (P.locTicker && P.locTicker(s)) || {}, m = site[s] || (I && site[I.base]) || {}, r = t.h > t.l ? (t.c - t.l) / (t.h - t.l) : null;
-    return { s: s, c: t.c, p: t.chg, q: t.q > 0 ? t.q : null, r: r, rsi: m.rsi != null ? m.rsi : null, tr: m.trend || null };
+    return { s: s, c: t.c, tk: t, p: t.chg, q: t.q > 0 ? t.q : null, r: r, rsi: m.rsi != null ? m.rsi : null, tr: m.trend || null };
   }
   function scrFilter(rows, f) {
     var ok2 = function (v) { return v != null && isFinite(v); };
@@ -232,7 +234,7 @@
       $('thead', f).innerHTML = '<tr><th>#</th>' + SCOLS.map(function (k) { return '<th data-k="' + k + '" class="' + (SCR.k === k ? 'on' : '') + '">' + esc(T('sc_' + k)) + (SCR.k === k ? (SCR.d > 0 ? ' ▲' : ' ▼') : '') + '</th>'; }).join('') + '<th></th></tr>';
       $('tbody', f).innerHTML = rows.slice(0, 600).map(function (x, i) {
         var rg = x.r == null ? '—' : '<i class="pm-rg"><b style="left:' + (x.r * 100).toFixed(1) + '%"></b></i>';
-        return '<tr data-s="' + esc(x.s) + '"><td>' + (i + 1) + '</td><td><span class="pm-scs"><img src="' + esc(P.logo(x.s)) + '" alt="" width="16" height="16" loading="lazy">' + label(x.s) + '</span></td><td class="pm-num">' + fmtP(x.s, x.c) +
+        return '<tr data-s="' + esc(x.s) + '"><td>' + (i + 1) + '</td><td><span class="pm-scs"><img src="' + esc(P.logo(x.s)) + '" alt="" width="16" height="16" loading="lazy">' + label(x.s) + '</span></td><td class="pm-num">' + fmtP(x.s, x.c) + ageOf(x.tk) +
           '</td><td class="pm-num ' + (x.p >= 0 ? 'up' : 'dn') + '">' + (x.p == null ? '—' : (x.p >= 0 ? '+' : '') + x.p.toFixed(2) + '%') + '</td><td class="pm-num">' + (x.q == null ? '—' : P.fmtV(x.q)) + '</td><td>' + rg +
           '</td><td class="pm-num' + (x.rsi == null ? '' : x.rsi < 30 ? ' up' : x.rsi > 70 ? ' dn' : '') + '">' + (x.rsi == null ? '—' : x.rsi.toFixed(1)) + '</td><td>' + (x.tr ? esc(T('tr_' + x.tr)) : '—') +
           '</td><td><button type="button" class="pm-ib pm-star' + (star.indexOf(x.s) >= 0 ? ' on' : '') + '" data-star="' + esc(x.s) + '" aria-label="' + esc(T('addSym')) + '">' + (star.indexOf(x.s) >= 0 ? '★' : '☆') + '</button></td></tr>';
@@ -402,17 +404,20 @@
     var t = P.tickers.d[s]; if (!t) return;
     var c = $('.pm-wc', r), p = $('.pm-wp', r);
     c.textContent = fmtP(s, t.c); p.textContent = (t.chg >= 0 ? '+' : '') + (t.chg == null ? '—' : t.chg.toFixed(2) + '%'); p.className = 'pm-num pm-wp ' + (t.chg >= 0 ? 'up' : 'dn');
+    var age = P.pxAge ? P.pxAge(t) : ''; if (age) { var o = d.createElement('small'); o.className = 'pm-old'; o.dir = 'auto'; o.textContent = age; p.appendChild(o); }      /* keep.js: how old a price that is not live is */
     if (flash && t.prev != null && t.prev !== t.c) { c.classList.remove('fu', 'fd'); void c.offsetWidth; c.classList.add(t.c > t.prev ? 'fu' : 'fd'); }
     fitW(r);
-    r.title = t.src === 'site' ? T('fromSnapshot') : t.src === 'irt' || t.src === 'fiat' ? T('computed') : t.src === 'fxr' ? T('refRate') : t.src === 'tgju' ? 'tgju.org' : '';
+    r.title = t.src === 'site' ? T('fromSnapshot') : t.src === 'irt' || t.src === 'fiat' ? T('computed') : t.src === 'fxr' ? T('refRate') : t.src === 'tgju' ? 'tgju.org' : t.src === 'okx' ? 'OKX' : t.src === 'bybit' ? 'Bybit' : t.src === 'gate' ? 'Gate' : '';
+    if (age) r.title = (r.title ? r.title + ' · ' : '') + P.pxWhen(t);
   }
+  function ageOf(t) { var a = P.pxAge ? P.pxAge(t) : ''; return a ? '<small class="pm-old" dir="auto" title="' + esc(P.pxWhen(t)) + '">' + esc(a) + '</small>' : ''; }
   function summary(box) {
     var e = $('.pm-wsum', box), a = A.active(); if (!e || !a) return;
     var s = a.cfg.sym, t = P.tickers.d[s];
     if (!t) { e.innerHTML = ''; want('sum', [s]); return; }
     var pos = t.h > t.l ? (t.c - t.l) / (t.h - t.l) * 100 : 50;
     var In = P.inst ? P.inst(s) : {}, qv = In && In.kind === 'usdt' ? '$' + P.fmtV(t.q) : In && In.kind === 'irt' ? P.fmtV(t.q) + ' ' + T('toman') : In && (In.kind === 'fiat' || In.kind === 'xq') ? P.fmtV(t.q) + ' ' + In.quote : '';
-    e.innerHTML = '<div class="pm-sumh"><img src="' + esc(P.logo(s)) + '" alt="" width="22" height="22"><b>' + esc(P.pair(s)) + '</b><span class="pm-num ' + (t.chg >= 0 ? 'up' : 'dn') + '">' + fmtP(s, t.c) + '</span></div>' + det(s) +
+    e.innerHTML = '<div class="pm-sumh"><img src="' + esc(P.logo(s)) + '" alt="" width="22" height="22"><b>' + esc(P.pair(s)) + '</b><span class="pm-num ' + (t.chg >= 0 ? 'up' : 'dn') + '">' + fmtP(s, t.c) + ageOf(t) + '</span></div>' + det(s) +
       '<div class="pm-range"><span class="pm-num">' + fmtP(s, t.l) + '</span><i><b style="inset-inline-start:' + pos.toFixed(1) + '%"></b></i><span class="pm-num">' + fmtP(s, t.h) + '</span></div>' +
       '<div class="pm-sumf">' + (qv ? '<span>' + esc(T('vol24')) + ' <b class="pm-num">' + qv + '</b></span>' : '<span></span>') + '<span>' + esc(T('chg24')) + ' <b class="pm-num ' + (t.chg >= 0 ? 'up' : 'dn') + '">' + (t.chg >= 0 ? '+' : '') + (t.chg || 0).toFixed(2) + '%</b></span></div>' + perf(s, t.c);
   }
@@ -616,7 +621,7 @@
   }
   /* price alerts: checked on every live price of the coin («Once per bar close» waits for the bar to close) */
   function checkPrice(sym) {
-    var t = P.tickers.d[sym]; if (!t) return;
+    var t = P.tickers.d[sym]; if (!t || t.kept) return;             /* a kept price never sets off an alert */
     var p = t.c, q = lastPx[sym], now = Date.now(); lastPx[sym] = p;
     AL.forEach(function (a) {
       if (!a.on || a.sym !== sym || (a.k !== 'price' && a.k !== 'draw') || a.mode === 'close') return;

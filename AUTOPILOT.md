@@ -2056,3 +2056,12 @@ is untouched.
   `scripts/sitemap_check.py` (both deploy workflows, only warns) compares menu, pages, sitemaps, canonical, hreflang both ways and the
   Search Console ownership file `googleaad3c5472542e14e.html` (one line, no script may be added to it: `i18n_ar.walk_all`).
   Tests: `python3 tests/test_sitemap_check.py`, `python3 tests/test_lang_body.py`.
+- No list, price or chart of /market/ goes empty, and no broken data file is published (owner, 2026-12-25). In the browser,
+  `assets/pro/keep.js`: each row's own source, then the same pair on OKX, Bybit or Gate, then the last real price with its age
+  (`P.pxAge`); a chart whose sources all fail shows its last candles from this browser (IndexedDB `ek-bars`) with their time;
+  `getJSON` in `data.js` asks a broken site file again and then uses its last good copy (cache `ek-v1-keep`). A new kind of
+  market needs a branch in `P.tickers.watch` and, if the site stores it, a line in `scripts/last_prices.py` (`data/last.json`, made
+  at every build, not committed). On the server side, `scripts/data_keep.py`: `--commit` before every data commit, `--publish` before
+  every upload; what it put back is in `data/keep.json`, and `scripts/health.py` reports it with the age of each market group.
+  Forex, gold and silver have their own hourly job, `forex.yml`, asked for by `update.yml`. Tests: `python3 tests/test_data_keep.py`,
+  `python3 tests/test_last_prices.py`, and `tests/pro_keep.js` (sources cut, slow, empty, half, old) in CI on a `keep-*` branch.

@@ -2885,8 +2885,8 @@
         cat === 'fxc' ? (sub === 'fx' ? T('irNote') : sub === 'forex' ? T('fx2Note') : '') : cat === 'idx' ? (sub === 'dom' ? T('domNote') : sub === 'gm' ? T('gmNote') : '') :
         cat === 'gold' && IRC ? T('irNote') : cat === 'fut' ? T('perpNote') + ' ' + T('futNote') : cat === 'watch' ? T('ssWlNote') : '';
       $$('[data-s]', list).forEach(function (b) { b.onclick = function () { closeModal(); pick(b.getAttribute('data-s')); }; });
-      /* prices for the first rows come live while the search is open, then the demand is dropped */
-      if (P.want) P.want('ss', r.slice(0, 40));
+      /* the rows in view get their prices live while the search is open (keep.js), then the demand is dropped */
+      if (P.want) { if (P.rowsOn) P.rowsOn(list, r, 'ss'); else P.want('ss', r.slice(0, 40)); }
     }
     function starSay(on, nm) { var t = T(on ? 'ssWlDel' : 'ssWlPut'); return ' aria-pressed="' + (on ? 'true' : 'false') + '" title="' + esc(t) + '" aria-label="' + esc(t + ' · ' + nm) + '"'; }
     function orderDone() { P.watchOrder($$('.pm-ssr', list).map(function (x) { return x.getAttribute('data-r'); })); }
@@ -2897,7 +2897,9 @@
       b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.title = t; b.setAttribute('aria-label', t + ' · ' + P.pair(x));
       if (on) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
     }
-    function pxCell(x) { var tk = P.tickers.d[x]; return tk ? '<span class="pm-num">' + P.fmt(tk.c, P.precFor(x, tk.c)) + '</span><span class="pm-num ' + (tk.chg >= 0 ? 'up' : 'dn') + '">' + (tk.chg >= 0 ? '+' : '') + (tk.chg || 0).toFixed(2) + '%</span>' : ''; }
+    function pxCell(x) { var tk = P.tickers.d[x]; return tk ? '<span class="pm-num">' + P.fmt(tk.c, P.precFor(x, tk.c)) + '</span><span class="pm-num ' + (tk.chg >= 0 ? 'up' : 'dn') + '">' + (tk.chg >= 0 ? '+' : '') + (tk.chg || 0).toFixed(2) + '%</span>' + (pxOld(tk)) : '<span class="pm-num pm-old">—</span>'; }
+    /* a price that is not of the last quarter of an hour says how old it is (Omid Dabbaghchi Mokri) */
+    function pxOld(tk) { var a = P.pxAge ? P.pxAge(tk) || P.pxFrom(tk) : ''; return a ? '<small class="pm-old" dir="auto" title="' + esc(P.pxWhen(tk)) + '">' + esc(a) + '</small>' : ''; }
     var offTk = P.tickers.on(function (x) {
       if (!box.isConnected) { if (offTk) offTk(); if (P.want) P.want('ss', []); return; }
       var row = list.querySelector('[data-s="' + x + '"] .pm-ssp'); if (row) row.innerHTML = pxCell(x);

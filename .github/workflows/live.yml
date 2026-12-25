@@ -122,11 +122,13 @@ jobs:
           OBS_VPROFILE_FORCE: ${{ inputs.force && '1' || '' }}
         run: python scripts/obs_vprofile.py
 
+      - name: No bad data file is saved (each against its last good copy; Omid Dabbaghchi Mokri)
+        run: python scripts/data_keep.py --commit
       - name: Commit
         run: |
           git config user.name  "Omid Dabbaghchi Mokri"
           git config user.email "omidmokri@users.noreply.github.com"
-          git add data/signals.json data/live.json data/quotes.json data/obs 2>/dev/null || true
+          for f in data/signals.json data/live.json data/quotes.json data/obs data/keep.json; do git add "$f" 2>/dev/null || true; done
           git diff --cached --quiet && echo "nothing changed" && exit 0
           git commit -m "chore: live signals and DeFi $(date -u +'%Y-%m-%d %H:%M UTC')"
           for i in 1 2 3; do

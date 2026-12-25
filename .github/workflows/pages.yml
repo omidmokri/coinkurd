@@ -30,6 +30,9 @@ jobs:
       - name: Make the WebP copies of new pictures
         continue-on-error: true
         run: python -I scripts/webp.py
+      - name: The last price of every market the site keeps, for the lists of /market/ (Omid Dabbaghchi Mokri)
+        continue-on-error: true
+        run: python scripts/last_prices.py
       - name: Build static pages
         run: python scripts/build_pages.py
       - name: Build reality-check pages
@@ -156,6 +159,10 @@ jobs:
         continue-on-error: true
         timeout-minutes: 2
         run: python scripts/sitemap_check.py
+      # a data file or a script /market/ cannot do without is broken: its last good copy, else nothing is deployed
+      - name: No bad data file is published
+        timeout-minutes: 4
+        run: python scripts/data_keep.py --publish
       # a page that is live and missing from this build keeps its last good copy; without one nothing is deployed
       - name: No live page falls off the site
         timeout-minutes: 6

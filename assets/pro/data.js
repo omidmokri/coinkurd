@@ -77,7 +77,25 @@
   }
 
   /* ---------------------------------------------------------------- net */
+  /* the site's own files the page cannot do without: an answer that failed, does not open or is empty is asked for once
+     more, and then the last good copy this browser kept is used. A file that is really not there (404) says so when no
+     copy was ever kept (Omid Dabbaghchi Mokri) */
+  var COREF = /^\/data\/(?:last|market|mm|quotes|iran_daily|logos\/index|markets\/[A-Za-z0-9]+|fx\/[A-Za-z]+|funds\/[A-Z0-9]+|ohlc\/index|fxo\/index)\.json/, KEPT = {};
+  function copies() { try { return window.caches ? caches.open('ek-v1-keep') : Promise.reject(new Error('none')); } catch (e) { return Promise.reject(e); } }
   function getJSON(url, ms) {
+    var m = COREF.exec(url), p; if (!m) return getRaw(url, ms); p = m[0];
+    function good(j) { if (!j || typeof j !== 'object' || !(Array.isArray(j) ? j.length : Object.keys(j).length)) throw new Error('empty'); return j; }
+    return getRaw(url, ms).then(good).catch(function (e) {
+      if (e && e.status === 404) throw e;
+      return new Promise(function (ok) { setTimeout(ok, 1200); }).then(function () { return getRaw(url + (url.indexOf('?') < 0 ? '?' : '&') + 'again=1', ms); }).then(good);
+    }).then(function (j) {
+      if (!(KEPT[p] > Date.now() - 18e5)) { KEPT[p] = Date.now(); copies().then(function (c) { return c.put(p, new Response(JSON.stringify(j), { headers: { 'content-type': 'application/json' } })); }).catch(function () { }); }
+      return j;
+    }, function (e) {
+      return copies().then(function (c) { return c.match(p); }).then(function (r) { return r ? r.json() : null; }).catch(function () { return null; }).then(function (j) { if (!j) throw e; return j; });
+    });
+  }
+  function getRaw(url, ms) {
     var c = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (c) c.abort(); }, ms || 9000);
     return fetch(url, c ? { signal: c.signal } : {}).then(function (r) { clearTimeout(t); if (!r.ok) { var e = new Error('http ' + r.status); e.status = r.status; throw e; } return r.json(); },
       function (e) { clearTimeout(t); throw e; });
@@ -650,34 +668,49 @@
     DAYT = setTimeout(function () { var l = Object.keys(DAYQ); DAYQ = {}; DAYT = null; tkRest(l.slice(0, 100)); }, 1500);
   }
   function tkTell(sym) { TK.subs.slice().forEach(function (f) { try { f(sym, TK.d[sym]); } catch (e) { } }); }
+  /* t: when the price was made (ms; now when the source does not say), kept: a stored price, not one just read. An older
+     price never takes the place of a newer one (Omid Dabbaghchi Mokri) */
   function tkPut(sym, o) {
-    var c = +o.c, op = +o.o;
+    var c = +o.c, op = +o.o, now = Date.now(), t = o.t > 0 ? Math.min(+o.t, now) : now, was = TK.d[sym];
     if (!(c > 0)) return;
+    if (was && was.t > t + 1000 && was.t <= now) return;
     if (!o.src) {
       var D = DAY[sym];
       if (D && D.t === dayStart()) { op = D.o; D.h = Math.max(D.h, c); D.l = Math.min(D.l, c); o = { c: c, o: op, h: D.h, l: D.l, q: o.q }; }
       else if (!D || !D.ask || Date.now() - D.ask > 6e4) { DAY[sym] = D = D || {}; D.ask = Date.now(); dayAsk(sym); }
     }
     var prev = TK.d[sym];
-    TK.d[sym] = { c: c, o: op, h: +o.h, l: +o.l, q: +o.q, chg: op > 0 ? (c / op - 1) * 100 : null, at: Date.now(), prev: prev ? prev.c : null, src: o.src || 'binance' };
+    TK.d[sym] = { c: c, o: op, h: +o.h, l: +o.l, q: +o.q, chg: op > 0 ? (c / op - 1) * 100 : null, at: Date.now(), prev: prev ? prev.c : null, src: o.src || 'binance', t: t, kept: !!o.kept, fall: !!o.fall };
     tkTell(sym);
   }
-  function tkRest(syms) {
-    if (!syms.length) return Promise.resolve();
-    var back = {}; syms.forEach(function (s) { back[bsym(s)] = s; });
+  /* one name Binance no longer trades makes it refuse the whole list (400): the list is halved until that name is alone,
+     and it is left out for an hour, so one dead coin never empties every row (Omid Dabbaghchi Mokri) */
+  var TKBAD = {};
+  function tkAsk(syms) {
     var q = encodeURIComponent(JSON.stringify(syms.map(bsym))), u = API + 'ticker/tradingDay?type=MINI&timeZone=0&symbols=' + q;
-    return ifUp('binance', function () {
-      return getJSON(u).then(function (a) {
-        (a || []).forEach(function (x) { var s = back[x.symbol] || x.symbol.replace(/USDT$/, ''); if (+x.openPrice > 0) DAY[s] = { t: +x.openTime, o: +x.openPrice, h: +x.highPrice, l: +x.lowPrice }; });
-        return a;
-      }, function () { return getJSON(API + 'ticker/24hr?type=MINI&symbols=' + q); });
-    }).then(function (a) {
-      (a || []).forEach(function (x) { tkPut(back[x.symbol] || x.symbol.replace(/USDT$/, ''), { c: x.lastPrice, o: x.openPrice, h: x.highPrice, l: x.lowPrice, q: x.quoteVolume }); });
-    }, function () {
-      return getJSON('/data/market.json?v=' + Math.floor(Date.now() / 3e5)).then(function (m) {
-        (m.coins || []).forEach(function (x) { if (TK.want[x.coin] && x.price) tkPut(x.coin, { c: x.price, o: x.price / (1 + (x.chg24 || 0) / 100), h: x.price, l: x.price, q: x.qvol || 0, src: 'site' }); });
-      });
+    return getJSON(u).then(function (a) {
+      (a || []).forEach(function (x) { var s = TKBACK[x.symbol]; if (s && +x.openPrice > 0) DAY[s] = { t: +x.openTime, o: +x.openPrice, h: +x.highPrice, l: +x.lowPrice }; });
+      return a;
+    }).catch(function (e) {
+      if (e && e.status === 400) {
+        if (syms.length < 2) { TKBAD[syms[0]] = Date.now(); return []; }
+        var m = syms.length >> 1; return Promise.all([tkAsk(syms.slice(0, m)), tkAsk(syms.slice(m))]).then(function (r) { return r[0].concat(r[1]); });
+      }
+      return getJSON(API + 'ticker/24hr?type=MINI&symbols=' + q);
     });
+  }
+  var TKBACK = {};
+  function tkRest(syms) {
+    var all = syms; syms = syms.filter(function (s) { return !(TKBAD[s] > Date.now() - 36e5); });
+    if (all.length > syms.length && P._tkFall) P._tkFall(all.filter(function (s) { return TKBAD[s]; }));
+    if (!syms.length) return Promise.resolve();
+    syms.forEach(function (s) { TKBACK[bsym(s)] = s; });
+    return ifUp('binance', function () { return tkAsk(syms); }).then(function (a) {
+      if (!Array.isArray(a)) throw new Error('bad');
+      var got = {}; a.forEach(function (x) { got[x.symbol] = 1; });
+      var left = syms.filter(function (s) { return !got[bsym(s)]; }); if (left.length && P._tkFall) P._tkFall(left);      /* an answer with holes in it, or an empty one */
+      a.forEach(function (x) { tkPut(TKBACK[x.symbol] || x.symbol.replace(/USDT$/, ''), { c: x.lastPrice, o: x.openPrice, h: x.highPrice, l: x.lowPrice, q: x.quoteVolume }); });
+    }).catch(function () { if (P._tkFall) P._tkFall(syms); });       /* keep.js: another exchange, else the last price known */
   }
   P._tkPut = tkPut; P._tkRest = tkRest;           /* markets.js feeds toman prices through the same table */
   P.tickers = {
