@@ -1,0 +1,27 @@
+# Author: Omid Dabbaghchi Mokri.
+name: check-life
+# «جان روند» on /market/: how right its number is on 1, 5, 15 and 30 minute candles of 21 coins (tests/life_minutes.py, closed months from
+# Binance's public archive). The marks go into the log. Publishes nothing, writes nothing.
+on:
+  push:
+    branches: ["check-life"]
+permissions:
+  contents: read
+concurrency:
+  group: check-life
+  cancel-in-progress: true
+jobs:
+  marks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tests
+          filter: blob:none
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q numpy numba
+      - run: python tests/life_minutes.py
