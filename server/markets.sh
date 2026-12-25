@@ -6,7 +6,7 @@
 # script saved there since the last start joins in. If the new version does not come up, the old one is put back.
 # Indicator code stays in the vault; nothing here reads or stores it.
 set -Eeuo pipefail
-COMMIT="840b775a42e1f85bf7371ac8160f2bdb7cb4bbd0"
+COMMIT="d6704d2c4c90dff03e0a567859372462c893f77d"
 DIR=/opt/entekhab/indicators
 ok()  { echo "[OK] $*"; }
 say() { echo "[..] $*"; }
@@ -21,9 +21,9 @@ cd "$DIR"
 say "1/3 files"
 OLD="$DIR/old-$(date -u +%Y%m%d-%H%M%S)"; mkdir -p "$OLD"; cp -p runner.mjs markets.mjs corefix.mjs "$OLD/"
 get() { curl -fsSL "https://raw.githubusercontent.com/omidmokri/coinkurd/$COMMIT/server/indicators/$1" -o "$1.new" || die "$1 did not download"; echo "$2  $1.new" | sha256sum -c --quiet || { rm -f "$1.new"; die "$1 did not match its checksum"; }; }
-get runner.mjs 8c916dee350cbaf3022e28e992fc70b4f5a2a26d4dde2d9e8582e3b612675794
+get runner.mjs 2b7f6d2cea5c09276c7752c15580156ceab51719debbfe496d59f61403f2c69e
 get markets.mjs 1f74a7a7aa50139a84f1fec0294767b256f4be6ff0d945bb9282efa8f6fe5c67
-get corefix.mjs 1286a4fc436284f14e444d56ca1959f05c4c304acc7bf6de647af18fb9433475
+get corefix.mjs 207c094e14ab36b6bf2b7e23fa7eebfae265239e98346b0438c7c24df4cf3de1
 mv runner.mjs.new runner.mjs; mv markets.mjs.new markets.mjs; mv corefix.mjs.new corefix.mjs
 ok "files checked (the old ones are in $OLD)"
 
@@ -34,6 +34,7 @@ up() {                                             # build, start, and wait unti
   for _ in $(seq 1 36); do [ -n "$(docker logs entekhab-indicators 2>&1 | grep 'runner page open' || true)" ] && return 0; sleep 5; done
   docker logs --tail 15 entekhab-indicators 2>&1; return 1
 }
+T0=$(date +%s)
 say "2/3 start (about a minute; the site shows the last results meanwhile)"
 if up; then ok "$(docker logs entekhab-indicators 2>&1 | grep 'runner page open' | tail -1 | cut -c21-)"
 else
@@ -49,9 +50,18 @@ for _ in $(seq 1 18); do
   [ "$N" = 4 ] && break; sleep 10
 done
 [ "$N" = 4 ] && ok "EURUSD 1h and 4h, the bitcoin future 1h and a silver fund 1d answer" || echo "[!!] $N of 4 checks answered so far; the rest may still be in the queue"
-say "Kurdistani Mokri Strategy on its long history (up to 4 minutes)"
-for _ in $(seq 1 24); do
-  [ "$(curl -fs -m 10 "$A/state" 2>/dev/null | jq -r '(.deep.last // []) | length' 2>/dev/null || echo 0)" -gt 0 ] 2>/dev/null && break; sleep 10
+say "Omid's four scripts with trades: a new result of each on BTC 1h (up to 12 minutes)"
+MAIN="kurdistani-mokri-strategy kurdistan-roj kurdistan-omid-d-mokri kurdistan-roj-rsi"
+ran() { curl -fs -m 10 "$A/ind/$1?s=BTC&tf=1h" 2>/dev/null | jq -r '.ran // 0' 2>/dev/null || echo 0; }
+for _ in $(seq 1 48); do
+  L=""; for id in $MAIN; do r=$(ran "$id"); [ "${r:-0}" -gt "$T0" ] 2>/dev/null || L="$L $id"; done
+  [ -z "$L" ] && break; sleep 15
 done
-curl -fs -m 10 "$A/state" | jq -c '{main: .warm.ids, listed: .listed, memMB: .mem, strategy: {bars: .deep.min, last: .deep.last, why: .deep.why, ms: .deep.page.ms}}' || true
+for id in $MAIN; do case " $L " in *" $id "*) echo "[!!] $id: no new result yet";; *) ok "$id: new result";; esac; done
+if [ "$(wc -w <<<"$L")" -ge 3 ]; then             # it does not work out his scripts: the version of 2026-12-24 20:32, which did, comes back
+  G=""; for d in "$DIR"/old-*; do [ -s "$d/corefix.mjs" ] && echo "a0c0758621ad9868c0c96b722d624a887c1e9bf825f846d9fd08979b167b632c  $d/corefix.mjs" | sha256sum -c --quiet 2>/dev/null && G=$d; done
+  if [ -n "$G" ]; then echo "[!!] putting back $G"; cp -p "$G/runner.mjs" "$G/markets.mjs" "$G/corefix.mjs" .; up && echo "[!!] the older version is running again" || echo "[!!] the older version did not start"
+  else echo "[!!] the older version was not found; this one stays"; fi
+fi
+curl -fs -m 10 "$A/state" | jq -c '{main: .warm.ids, listed: .listed, memMB: .mem, strategy: {bars: .deep.min, last: .deep.last[-3:], why: .deep.why, ms: .deep.page.ms, notRun: [(.deep.page.errs // [])[] | [.[0], .[1].k]]}}' || true
 echo "=== DONE markets ==="
