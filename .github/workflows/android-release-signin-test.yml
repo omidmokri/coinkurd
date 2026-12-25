@@ -1,0 +1,36 @@
+name: Android released app, sign-in test (emulator)
+
+# Author: Omid Dabbaghchi Mokri.
+# The two published APKs of app/ (real signing key) with the real site: the update, the sign-in buttons of /me/, the way
+# to Google and GitHub, and Android's own passkey sheet. No account is used or made. Manual only.
+on:
+  workflow_dispatch:
+    inputs:
+      old: { description: "previous APK in app/", default: "entekhab-v1.4.1.apk" }
+      new: { description: "new APK in app/", default: "entekhab-v1.5.0.apk" }
+
+permissions:
+  contents: read
+
+jobs:
+  emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "app\nandroid" }
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Update, buttons, browser and passkey sheet
+        env: { OLD: "app/${{ inputs.old }}", NEW: "app/${{ inputs.new }}" }
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: python3 android/release-signin-test.py "$OLD" "$NEW"
