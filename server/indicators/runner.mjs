@@ -53,6 +53,11 @@ const isDeep = id => DEEP.on && DEEP_IDS.includes(id);
 const DSUF = '--d', ALSO_OK = ['kurdistan-roj', 'kurdistan-omid-d-mokri', 'kurdistan-roj-rsi', 'kurdistani-mokri', 'kurdistan-eagle-v2', 'kurdistani-rsi-helper'];
 Object.assign(DEEP, { also: ['kurdistan-roj', 'kurdistan-omid-d-mokri', 'kurdistan-roj-rsi'], live: [], atop: 2, mext: 1000, drain: false, reopen: false });
 const LATE = { '15m': 3 * 3600, '1h': 4 * 3600, '4h': 8 * 3600, '1d': 86400 };   // how long after its next bar a long-history result is still shown
+// feed: scripts the Telegram group's signals read on a few more markets and timeframes (Kurdistan Eagle 2 on the day and the week
+// for fifteen big coins, owner 2026-12-25). They run in the long-history browsers on closed bars only, once a bar closes, and are
+// kept under the name with DSUF. The site goes on showing its own result; this one is read with &c=1 (Omid Dabbaghchi Mokri)
+DEEP.feed = { ids: [], tfs: [], syms: [] };
+const isFeedId = id => DEEP.on && DEEP.feed.ids.includes(id), isFeed = (id, s, tf) => isFeedId(id) && DEEP.feed.tfs.includes(tf) && DEEP.feed.syms.includes(s);
 const isAlso = id => DEEP.on && (DEEP.also.includes(id) || DEEP.live.includes(id)), isLive = id => DEEP.on && DEEP.live.includes(id);
 const MAIN_HELPERS = DEEP.on ? Math.max(1, HELPERS - 2) : HELPERS;   // three long runs at once need the other cores (2026-12-25)
 const ALL_TFS = MK.TF_IDS;
@@ -446,9 +451,9 @@ const SIG_IDS = ['kurdistan-roj', 'kurdistan-roj-rsi'];           // the group's
 const isFirst = (s, id, tf) => SIG_SYMS.includes(s) && (isDeep(id) || (SIG_IDS.includes(id) && tf !== '15m'));
 const isNear = s => WARM_SYMS.slice(0, DEEP.atop).includes(s);     // bitcoin and ether: among the rest they wait a quarter as long
 function wantDeep(s, tf, id, pri, again, lv, wk, now) {
-  if (!DEEP_TFS.includes(tf)) { WST.noPage++; return false; }
+  if (!DEEP_TFS.includes(tf) && !isFeed(id, s, tf)) { WST.noPage++; return false; }
   if (!wantable(s, tf)) { WST.notWantable++; return false; }
-  if (isFirst(s, id, tf)) pri = 3;
+  if (isFirst(s, id, tf) || isFeed(id, s, tf)) pri = 3;
   const key = s + '|' + tf + '|' + id + (again ? DSUF : ''), q = DQ.get(key);
   if (q) { q.pri = Math.max(q.pri, pri); q.live = lv; return true; }
   if ((wantAt.get(wk) || 0) > now - Math.max(coolOf(tf), 600e3)) { WST.cool++; return false; }
@@ -478,7 +483,7 @@ async function dqStep() {
       if (l.cur) { l.cur = null; l.runs++; }
       const busy = LN.filter(x => x.cur), full = memFull();
       if (full > 0.68 && (busy.length || full > 0.8)) { if (l.runs) await closeLane(l); continue; }   // a run adds up to 2 GB: not now; an idle browser gives its memory back
-      const now = Date.now(), wait = q => (now - q.at) / 1000 / secOf(q.tf) * (isNear(q.s) ? 4 : 1), hv = busy.some(x => HEAVY.has(x.cur.q.id));
+      const now = Date.now(), wait = q => (now - q.at) / 1000 / Math.min(secOf(q.tf), 7200) * (isNear(q.s) ? 4 : 1), hv = busy.some(x => HEAVY.has(x.cur.q.id));
       const l2 = [...DQ.entries()].filter(([, q]) => !(hv && HEAVY.has(q.id))); if (!l2.length) return;
       l2.sort((a, b) => (b[1].boot | 0) - (a[1].boot | 0) || b[1].pri - a[1].pri || wait(b[1]) - wait(a[1]));
       const [key, q] = (++dqN % 4 === 0 && l2.find(x => x[1].pri === 2)) || l2[0];
@@ -615,6 +620,15 @@ async function warmDeep() {
     if (e && e[2] === alsoKey() && now - e[1] < 0.6 * secOf(tf)) continue;
     want(s, tf, id, 3, true);
   }
+  // the feed's rows
+  const feed = {};
+  for (const tf of DEEP.feed.tfs) for (const s of DEEP.feed.syms) for (const id of DEEP.feed.ids) {
+    if (!wantable(s, tf)) continue; const e = (await recIdx(s, tf))[id + DSUF], g = feed[tf] || (feed[tf] = [0, 0]), k = s + '|' + tf + '|' + id + DSUF; g[1]++;
+    if (e && e[0] && e[2] === alsoKey() && e[0] + 2 * secOf(tf) > now) { g[0]++; continue; }
+    if (!rested(k)) continue;
+    if (want(s, tf, id, 3, true)) { const t = TRY.get(k); TRY.set(k, [t ? t[0] + 1 : 1, Date.now()]); }
+  }
+  DEEP.fed = feed;
   const room = DEEP.helpers * 3 - DQ.size;
   for (const tf of ['1h', '4h', '1d', '15m']) for (const s of WARM_SYMS.slice(0, DEEP.atop)) plan.push([s, tf, [...DEEP.also, ...DEEP.live].filter(id => !DEEP_IDS.includes(id)), DSUF]);
   for (const tf of ['1h', '4h', '1d', '15m']) for (const s of top) if (!SIG_SYMS.includes(s)) plan.push([s, tf, DEEP_IDS]);
@@ -785,8 +799,8 @@ async function routes(ctx, deep = false) {
       if (deep) {
         if (p === '/api/runcfg' && m === 'GET') {
           const r = await route.fetch(), j = await r.json(); if (!r.ok() || !j.cfg) return route.fulfill({ response: r });
-          const ids = (j.cfg.ids || []).filter(id => isDeep(id) || isAlso(id));
-          return json(route, 200, { cfg: { ...j.cfg, ids, syms: ['BTC'], cur: [], tfs: DEEP_TFS, only: {}, bars: 30000 } });
+          const ids = (j.cfg.ids || []).filter(id => isDeep(id) || isAlso(id) || isFeedId(id));
+          return json(route, 200, { cfg: { ...j.cfg, ids, syms: ['BTC'], cur: [], tfs: [...new Set([...DEEP_TFS, ...DEEP.feed.tfs])], only: {}, bars: 30000 } });
         }
         if (p === '/api/runcfg' || p === '/api/runfit') return json(route, 200, { ok: true });
         if (p === '/api/candles') { const [st, o] = await deepCandles(u.searchParams.get('s') || '', u.searchParams.get('tf') || '', deepChart(u.searchParams.get('s') || '', u.searchParams.get('tf') || '', deep)); return json(route, st, whole(o)); }
@@ -819,7 +833,7 @@ async function routes(ctx, deep = false) {
           if (a && !live) for (const id of Object.keys(b.res || {})) { const g = DEEP.good || (DEEP.good = {}), x = g[id] || (g[id] = [0, 0, '']); x[0]++; x[1] = Math.floor(Date.now() / 1000); x[2] = b.s + ' ' + b.tf; }   // finished and kept
           for (const id of Object.keys(b.res || {})) if (typeof b.res[id] === 'string') b.res[id] = cutRes(b.res[id], 1000, live && !isLive(id) ? 1 : isDeep(id) ? deepKey() : alsoKey());
           for (const id of Object.keys(b.scn || {})) if (typeof b.scn[id] === 'string') b.scn[id] = cutScn(b.scn[id]);
-          for (const o of [b.res, b.scn]) for (const id of Object.keys(o || {})) if (!isDeep(id)) { if (isAlso(id)) o[id + DSUF] = o[id]; delete o[id]; }
+          for (const o of [b.res, b.scn]) for (const id of Object.keys(o || {})) if (!isDeep(id)) { if (isAlso(id) || isFeedId(id)) o[id + DSUF] = o[id]; delete o[id]; }
         }
         const n = await store(b), fw = deep ? null : forwardPart(b);                       // the strategies' results stay on this server
         if (fw) { stat.sent++; stat.sentRows += (Object.keys(fw.res).length ? 1 : 0) + Object.keys(fw.scn).length; return route.continue({ postData: JSON.stringify(fw) }); }
@@ -868,15 +882,17 @@ const deepKey = () => DEEP.min + DEEP.ext + DEEP.ht * 100000 + (DEEP.rev | 0);
 const alsoKey = () => deepKey() + 2e8;   // 2e8: worked out again with the engine of 2026-12-24 evening; the older one (1e8) is shown until then
 async function deepCfg() {
   if (Date.now() - DEEP.at < 600e3) return false; DEEP.at = Date.now();
-  const n = (v, a, b, d) => (Number.isInteger(v) && v >= a && v <= b ? v : d), o = [DEEP.min, DEEP.helpers, DEEP.ext, DEEP.ht, DEEP.rev, DEEP.also, DEEP.live].join(), mx = DEEP.mext + '|' + DEEP.ht;
+  const n = (v, a, b, d) => (Number.isInteger(v) && v >= a && v <= b ? v : d), o = [DEEP.min, DEEP.helpers, DEEP.ext, DEEP.ht, DEEP.rev, DEEP.also, DEEP.live, JSON.stringify(DEEP.feed)].join(), mx = DEEP.mext + '|' + DEEP.ht;
   const ls = (v, d) => (Array.isArray(v) ? v.filter(x => ALSO_OK.includes(x)) : d);
   try {
     const r = await fetch(DEEP_URL, { signal: AbortSignal.timeout(10000) }); if (!r.ok) return false;
     const j = await r.json(); DEEP.min = n(j.min, 1000, 20000, DEEP.min); DEEP.helpers = n(j.lanes === undefined ? j.helpers : j.lanes, 1, Math.max(1, HELPERS - 2), DEEP.helpers); DEEP.top = n(j.top, 0, 60, DEEP.top); DEEP.ext = n(j.ext, 0, 30000, DEEP.ext); DEEP.ht = n(j.ht, 0, 30000, DEEP.ht); DEEP.rev = n(j.rev, 0, 9999, 0);
     DEEP.live = ls(j.live, DEEP.live); DEEP.also = ls(j.also, DEEP.also).filter(x => !DEEP.live.includes(x)); DEEP.atop = n(j.atop, 0, 30, DEEP.atop); DEEP.mext = n(j.mext, 0, 5000, DEEP.mext); DEEP.renew = j.renew === true;
+    const f = j.feed && typeof j.feed === 'object' ? j.feed : {}, L = (v, ok, m) => (Array.isArray(v) ? [...new Set(v.map(String))].filter(ok).slice(0, m) : []);
+    DEEP.feed = { ids: L(f.ids, x => ID_RE.test(x) && !DEEP_IDS.includes(x), 3), tfs: L(f.tfs, x => TFS.includes(x) && secOf(x) >= 14400, 3), syms: L(f.syms, x => MK.SYM_RE.test(x), 40) };
   } catch { }
   if (mx !== DEEP.mext + '|' + DEEP.ht) DEEP.reopen = true;            // the main page reads its engine again
-  return o !== [DEEP.min, DEEP.helpers, DEEP.ext, DEEP.ht, DEEP.rev, DEEP.also, DEEP.live].join();
+  return o !== [DEEP.min, DEEP.helpers, DEEP.ext, DEEP.ht, DEEP.rev, DEEP.also, DEEP.live, JSON.stringify(DEEP.feed)].join();
 }
 // the memory really in use (without the disk cache) and the container's limit, in MB
 const memNow = () => { try { return Math.round(+/^anon (\d+)/m.exec(readFileSync('/sys/fs/cgroup/memory.stat', 'utf8'))[1] / 1048576); } catch { return 0; } };
@@ -1060,13 +1076,17 @@ const api = http.createServer(async (req, res) => {
     }
     const id = p[2] || '';
     if ((p[1] === 'ind' || p[1] === 'scene') && p.length === 3 && ID_RE.test(id)) {
-      const other = [...u.searchParams.keys()].some(k => k !== 's' && k !== 'tf');
+      const other = [...u.searchParams.keys()].some(k => k !== 's' && k !== 'tf' && k !== 'c'), closed = u.searchParams.get('c') === '1';
       if (!other && MK.SYM_RE.test(s) && ALL_TFS.includes(tf)) {
         const all = await readRes(s, tf);
+        if (closed && !(isDeep(id) || isAlso(id) || isFeed(id, s, tf))) return send(res, req, 404, { error: 'not_ready' });
         let rec = null, use = id; try { rec = all && all[id] ? JSON.parse(all[id]) : null; } catch { }
         // the second, long-history result of his other main scripts: shown while it is not too old (LATE), because the short
         // history gives other lines and other trades than TradingView; a newer one is asked at the next closed bar
-        if (isAlso(id) && DEEP_TFS.includes(tf) && !(tf === '15m' && SIG_IDS.includes(id) && SIG_SYMS.includes(s) && !WARM_SYMS.slice(0, DEEP.atop).includes(s))) {
+        if (closed && isFeed(id, s, tf)) {          // the feed's own result, closed bars only, or none
+          let d = null; try { d = all && all[id + DSUF] ? JSON.parse(all[id + DSUF]) : null; } catch { }
+          if (!d || (d.dm | 0) !== alsoKey()) return send(res, req, 404, { error: 'not_ready' }); rec = d; use = id + DSUF;
+        } else if (isAlso(id) && DEEP_TFS.includes(tf) && !(tf === '15m' && SIG_IDS.includes(id) && SIG_SYMS.includes(s) && !WARM_SYMS.slice(0, DEEP.atop).includes(s))) {
           let d = null; try { d = all && all[id + DSUF] ? JSON.parse(all[id + DSUF]) : null; } catch { }
           const now = Date.now() / 1000, sec = secOf(tf), n = isLive(id) ? 1 : 2, lb = d ? lastBar(d) : 0, ok = d && ((d.dm | 0) === alsoKey() || (d.dm | 0) === alsoKey() - 1e8);
           const hot = WARM_SYMS.slice(0, DEEP.atop).includes(s), k = isLive(id) || sec >= 3600 ? n : hot ? 3 : 8;   // 15 minutes: every bar on the two main markets, every two hours on the others

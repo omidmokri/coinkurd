@@ -69,6 +69,7 @@ else
   F='(.deep.sig["15m"] // [0,9])[0]'
   for _ in $(seq 1 48); do [ "$(curl -fs -m 10 "$A/state" 2>/dev/null | jq -r "$F" 2>/dev/null || echo 0)" -ge 9 ] 2>/dev/null && break; sleep 15; done
   curl -fs -m 10 "$A/state" | jq -r '.deep.sig // {} | to_entries[] | (if .value[0] == .value[1] then "[OK] " else "[..] " end) + .key + ": " + (.value[0]|tostring) + " of " + (.value[1]|tostring) + " are fresh"' || true
+  curl -fs -m 10 "$A/state" | jq -r '.deep.fed // {} | to_entries[] | (if .value[0] == .value[1] then "[OK] " else "[..] " end) + "Kurdistan Eagle 2 " + .key + ": " + (.value[0]|tostring) + " of " + (.value[1]|tostring) + " coins are ready"' || true
 fi
 curl -fs -m 10 "$A/state" | jq -c '{main: .warm.ids, listed: .listed, memMB: .mem, strategy: {helpers: .deep.helpers, waiting: .deep.wait, openBar: .deep.open, bars: .deep.min, last: .deep.last[-3:], why: .deep.why, crash: .deep.crash, peak: .deep.peak, ms: .deep.page.ms, lanes: .deep.page.lanes, notRun: [(.deep.page.errs // [])[] | [.[0], .[1].k]]}}' || true
 echo "=== DONE markets ==="
