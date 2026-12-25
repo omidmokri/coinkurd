@@ -62,13 +62,13 @@ done
 for id in $MAIN; do case " $L " in *" $id "*) echo "[!!] $id: no finished long run yet";; *) ok "$id: finished a new long run";; esac; done
 G=$(wc -w <<<"$H")
 if [ "$G" = 0 ]; then                             # not one long run finished: the version before this one comes back. A slow one that works stays
-  state | jq -c '{mem, deep: (.deep | {good, wait, why, drain, last, active: [.page.active[]? | [.k, .left, .run]], slots: .page.slots, ms: .page.ms, notRun: [(.page.errs // [])[] | [.[0], .[1].k]]}), want: .want.r}' || true
+  state | jq -c '{mem, deep: (.deep | {good, wait, why, crash, last, active: [.page.active[]? | [.k, .left, .run]], slots: .page.slots, ms: .page.ms, notRun: [(.page.errs // [])[] | [.[0], .[1].k]]}), want: .want.r}' || true
   echo "[!!] putting back $OLD"; cp -p "$OLD/runner.mjs" "$OLD/markets.mjs" "$OLD/corefix.mjs" .; up && echo "[!!] the older version is running again" || echo "[!!] the older version did not start"
 else
-  say "Kurdistani Mokri Strategy on the 9 coins of the group's signals, 15 minutes (up to 6 minutes)"
+  say "Kurdistani Mokri Strategy on the 9 coins of the group's signals, 15 minutes (up to 12 minutes)"
   F='(.deep.sig["15m"] // [0,9])[0]'
-  for _ in $(seq 1 24); do [ "$(curl -fs -m 10 "$A/state" 2>/dev/null | jq -r "$F" 2>/dev/null || echo 0)" -ge 9 ] 2>/dev/null && break; sleep 15; done
+  for _ in $(seq 1 48); do [ "$(curl -fs -m 10 "$A/state" 2>/dev/null | jq -r "$F" 2>/dev/null || echo 0)" -ge 9 ] 2>/dev/null && break; sleep 15; done
   curl -fs -m 10 "$A/state" | jq -r '.deep.sig // {} | to_entries[] | (if .value[0] == .value[1] then "[OK] " else "[..] " end) + .key + ": " + (.value[0]|tostring) + " of " + (.value[1]|tostring) + " are fresh"' || true
 fi
-curl -fs -m 10 "$A/state" | jq -c '{main: .warm.ids, listed: .listed, memMB: .mem, strategy: {helpers: .deep.helpers, waiting: .deep.wait, openBar: .deep.open, bars: .deep.min, last: .deep.last[-3:], why: .deep.why, ms: .deep.page.ms, notRun: [(.deep.page.errs // [])[] | [.[0], .[1].k]]}}' || true
+curl -fs -m 10 "$A/state" | jq -c '{main: .warm.ids, listed: .listed, memMB: .mem, strategy: {helpers: .deep.helpers, waiting: .deep.wait, openBar: .deep.open, bars: .deep.min, last: .deep.last[-3:], why: .deep.why, crash: .deep.crash, peak: .deep.peak, ms: .deep.page.ms, lanes: .deep.page.lanes, notRun: [(.deep.page.errs // [])[] | [.[0], .[1].k]]}}' || true
 echo "=== DONE markets ==="
