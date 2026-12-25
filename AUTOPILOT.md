@@ -2031,6 +2031,8 @@ is untouched.
   coarser by itself only while it moves (`ek_m3q`). `… speed` measures it; compare several rounds of live and new, one round says nothing.
   Liquidations: `server/walls/liqs.mjs` inside the walls service (GET /liqs); without it the page counts from its opening, as before, and says so.
   New face: `assets/pro/m3u.js` + the block «the face» in `m3d.css`, live for everybody since Dec 25, 2026 by the owner's word (15:17 UTC). `localStorage ek_m3u = '0'` brings the old face back for tests only.
+  Two more pictures, `assets/pro/m3t.js`, live by the owner's word of Dec 25, 2026 (16:36 UTC): `fan` lays every closed trade of Kurdistani Mokri Strategy over the others from one entry (one entry = one trade; TradingView counts each
+  partial exit, so 303 here is 551 there), `plan` stands the reader's ODM plan in front of the price with the walls and shared levels on its way. `tests/m3t_live.mjs OUT TF [COIN]` counts the trades a second time.
 - 2026-12-25 · Trend Life («جان روند») in the 3D view, `assets/pro/m3j.js` (loaded by `m3d.js` when the style is picked; version `P.M3D_V`), asked for by the owner («جان روند رو سه‌بعدی کن»). It has no rules
   of its own: every number, colour and price comes from the 2D chart type (`P.LifeView`, `TrendLife`), so change the rule only there. Depth of the leaf at the close = how clear the chance is; the floor rows are this
   timeframe and the bigger ones. Candles stay the default. `tests/m3j_live.mjs OUT TF [LANG] [COIN] [THEME]` compares every candle with the flat chart; it must say 0 mismatches.

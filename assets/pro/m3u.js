@@ -9,7 +9,6 @@
   var P = window.PRO; if (!P || P.m3u) return;
   var d = document, K = null, U = null;
   function T(k, a) { return K.T(k, a); }
-  function more() { try { return localStorage.getItem('ek_m3p') === '1'; } catch (e) { return false; } }
   function phone() { return window.matchMedia && (matchMedia('(max-width:760px)').matches || matchMedia('(max-height:520px) and (pointer:coarse)').matches || matchMedia('(max-height:460px)').matches); }
   function lying() { return phone() && innerWidth > innerHeight; }
 
@@ -51,7 +50,7 @@
   function ic(k) { return '<svg class="mu-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[k] + '</svg>'; }
 
   /* ---------------------------------------------------------------- the buttons that do the work */
-  var ANG = ['front', 'turned', 'tape', 'profile', 'above', 'ride'], OTH = ['one', 'whole', 'floors', 'walls', 'days'].concat(more() ? ['fan', 'plan'] : []), STY = ['candles', 'life', 'weave', 'blocks', 'two', 'net', 'imb'], VOL = ['prof', 'relief', 'netf', 'call'];
+  var ANG = ['front', 'turned', 'tape', 'profile', 'above', 'ride'], OTH = ['one', 'whole', 'floors', 'walls', 'days', 'fan', 'plan'], STY = ['candles', 'life', 'weave', 'blocks', 'two', 'net', 'imb'], VOL = ['prof', 'relief', 'netf', 'call'];
   function src(k) {
     var u = K.V().ui; if (ANG.indexOf(k) >= 0 || OTH.indexOf(k) >= 0) return u.cams.querySelector('[data-k="' + k + '"]'); if (STY.indexOf(k) >= 0 || VOL.indexOf(k) >= 0) return u.sub.querySelector('[data-k="' + k + '"]');
     if (['ours', 'corr', 'otab', 'cut', 'rule'].indexOf(k) >= 0) return K.V().el.querySelector('.m3d-xrow [data-x="' + k + '"]'); return u.tr.querySelector('[data-a="' + k + '"]');

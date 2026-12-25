@@ -27,7 +27,7 @@
   var LEV = /(UP|DOWN|BULL|BEAR)$/;
   var IV = { '1m': 60, '3m': 180, '5m': 300, '15m': 900, '30m': 1800, '1h': 3600, '2h': 7200, '4h': 14400, '6h': 21600, '8h': 28800, '12h': 43200, '1d': 86400, '3d': 259200, '1w': 604800 };
   var LADDER = [60, 180, 300, 900, 1800, 3600, 7200, 14400, 21600, 43200, 86400, 259200, 604800];
-  var CAMS = ['front', 'turned', 'tape', 'profile', 'above', 'whole', 'ride'], MODES = ['floors', 'walls', 'days'], MFILE = { floors: 'm3m', walls: 'm3v', days: 'm3m', fan: 'm3t', plan: 'm3t' };   /* views with a scene of their own, opened from the same row, and their files */
+  var CAMS = ['front', 'turned', 'tape', 'profile', 'above', 'whole', 'ride'], MODES = ['floors', 'walls', 'days', 'fan', 'plan'], MFILE = { floors: 'm3m', walls: 'm3v', days: 'm3m', fan: 'm3t', plan: 'm3t' };   /* views with a scene of their own, opened from the same row, and their files */
   var STYLES = ['candles', 'life', 'weave', 'blocks', 'two', 'net', 'imb'];
   var TOGS = ['prof', 'relief', 'call', 'netf'];
   var FOC = ['style', 'prof', 'relief', 'call', 'netf'];   /* what the strategy layer keeps apart: its own look of the chart, and the one before it */
@@ -46,7 +46,6 @@
   /* the new face (m3u.js): shown to the owner first; until his word it is only on where ek_m3u is set */
   var NU = null;
   /* two pictures the owner has not seen yet: in this browser alone, until he says yes */
-  try { if (localStorage.getItem('ek_m3p') === '1') MODES.push('fan', 'plan'); } catch (e) { }
   function nu() { if (NU == null) { try { NU = localStorage.getItem('ek_m3u') !== '0'; } catch (e) { NU = true; } } return NU; }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function num(v) { v = +v; return isFinite(v) ? v : NaN; }
@@ -1173,7 +1172,7 @@
     /* a tall, narrow screen (a phone held upright) needs the camera further back to fit the same width */
     var asp = V.cam.aspect || 1.6, fit = name === 'ride' ? 1 : Math.pow(Math.max(1, 1.55 / asp), 0.62);
     if (fit > 1 && !(nu() && V.room && name !== 'tape')) pr[0] = pr[1].clone().add(pr[0].clone().sub(pr[1]).multiplyScalar(Math.min(fit, 2.6)));
-    if ((V.mode === 'one' || inMode() || nu()) && name !== 'ride' && name !== 'tape') fitPose(pr);
+    if ((V.mode === 'one' || inMode() || nu()) && name !== 'ride' && (name !== 'tape' || V.mode === 'fan' || V.mode === 'plan')) fitPose(pr);
     if (instant) { V.cam.position.copy(pr[0]); V.tgt.copy(pr[1]); V.cam.lookAt(V.tgt); V.tw = null; V.dirty = true; return; }
     V.tw = { p0: V.cam.position.clone(), t0: V.tgt.clone(), p1: pr[0], t1: pr[1], s: performance.now(), dur: 700 };
   }
@@ -1386,7 +1385,7 @@
     [['reset', 'm3_reset'], ['save', 'm3_save'], ['full', 'm3_full'], ['help', 'm3_help'], ['close', 'm3Close']].forEach(function (q) { var b = $('[data-a="' + q[0] + '"]', u.tr); b.title = T(q[1]); b.setAttribute('aria-label', T(q[1])); });
     u.pb.setAttribute('aria-label', T('m3_play')); u.prange.setAttribute('aria-label', T('m3_time')); u.sp.title = T('m3_speed');
     $('.m3d-help h3', el).textContent = T('m3_help');
-    $('.m3d-hb', el).innerHTML = ['m3_h1', 'm3_h2', 'm3_h3', 'm3_h4', 'm3_h5', 'm3_h6', 'm3_h7', 'm3j_h', 'm3w_h', 'm3r_h', 'm3x_h1', 'm3x_h2', 'm3f_h', 'm3v_h', 'm3d_h', 'm3_h8'].map(function (k) { return '<p>' + esc(T(k)) + '</p>'; }).join('') + '<p class="m3d-keys">' + esc(T('m3_keys')) + '</p>';
+    $('.m3d-hb', el).innerHTML = ['m3_h1', 'm3_h2', 'm3_h3', 'm3_h4', 'm3_h5', 'm3_h6', 'm3_h7', 'm3j_h', 'm3w_h', 'm3r_h', 'm3x_h1', 'm3x_h2', 'm3f_h', 'm3v_h', 'm3d_h', 'm3t_hF', 'm3t_hP', 'm3_h8'].map(function (k) { return '<p>' + esc(T(k)) + '</p>'; }).join('') + '<p class="m3d-keys">' + esc(T('m3_keys')) + '</p>';
     /* actions */
     u.cams.addEventListener('click', function (e) { var b = e.target.closest('.m3d-chip'); if (b) camClick(b.getAttribute('data-k')); });
     u.sub.addEventListener('click', function (e) { var b = e.target.closest('.m3d-chip'); if (b) subClick(b.getAttribute('data-k')); });

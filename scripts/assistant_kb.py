@@ -295,14 +295,14 @@ FAQ = [
       "چارتی سێ‌ڕەهەندی", "دیوارە ساختەکان", "ڕۆژە هاوشێوەکان"],
      L("نمودار سه‌بعدی بازار چه دارد؟", "چارتی سێ‌ڕەهەندیی بازاڕ چی تێدایە؟", "What is in the 3D chart?"),
      L("در صفحهٔ «بازار زنده» دکمهٔ 3D را بزنید. کندل‌ها، «جان روند» یا «تار و پود»، خرید و فروش در هر قیمت، و «کردستانی مکری استراتژی» با راهروی هر معامله از ورود تا خروج را می‌بینید؛ برش و خط‌کش عدد دقیق هر نقطه را می‌دهند. بازپخش کندل‌به‌کندل هم داخل 3D کار می‌کند. "
-       "سه نمای دیگر هم هست: طبقه‌های تایم‌فریم (۱۵ دقیقه تا روزانه روی یک محور قیمت با سطح‌های مشترک)، دیوارهای قلابی (سفارش‌های بزرگی که قبل از رسیدن قیمت جمع می‌شوند؛ نشانه است، نه مدرک) و روزهای شبیه گذشته با شمارش "
-       "اتفاق بعدشان. هیچ‌کدام پیش‌بینی یا سیگنال نیست.",
+       "پنج نمای دیگر هم هست: طبقه‌های تایم‌فریم (۱۵ دقیقه تا روزانه روی یک محور قیمت با سطح‌های مشترک)، دیوارهای قلابی (سفارش‌های بزرگی که قبل از رسیدن قیمت جمع می‌شوند؛ نشانه است، نه مدرک)، روزهای شبیه گذشته با شمارش "
+       "اتفاق بعدشان، همه‌ی معامله‌های گذشته‌ی «کردستانی مکری استراتژی» از یک نقطه‌ی ورود، و نقشه‌ی معامله‌ای که خودتان در ODM ساخته‌اید با سفارش‌های بزرگ سر راهش. هیچ‌کدام پیش‌بینی یا سیگنال نیست.",
        "لە پەڕەی «بازاڕی زیندوو» دوگمەی 3D دابگرە. مۆمەکان، «گیانی ڕەوت» یان «تان و پۆ»، کڕین و فرۆشتن لە هەر نرخێک، و Kurdistani Mokri Strategy لەگەڵ ڕاڕەوی هەر مامەڵەیەک لە چوونەژوورەوە تا دەرچوون دەبینیت؛ بڕین و ڕاستە ژمارەی وردی هەر "
-       "خاڵێک دەدەن. دووبارە پەخشی مۆم بە مۆم لەناو 3Dیش کار دەکات. سێ دیمەنی تریش هەیە: نهۆمەکانی تایمفرەیم (١٥ خولەک تا ڕۆژانە لەسەر یەک تەوەری نرخ لەگەڵ ئاستە هاوبەشەکان)، دیوارە ساختەکان (داواکاریی گەورە کە پێش گەیشتنی نرخ لادەبرێن؛ نیشانەیە، نەک بەڵگە) و ڕۆژە "
-       "هاوشێوەکانی ڕابردوو لەگەڵ ژماردنی ئەوەی دواتر ڕوویدا. هیچیان پێشبینی یان سیگناڵ نییە.",
+       "خاڵێک دەدەن. دووبارە پەخشی مۆم بە مۆم لەناو 3Dیش کار دەکات. پێنج دیمەنی تریش هەیە: نهۆمەکانی تایمفرەیم (١٥ خولەک تا ڕۆژانە لەسەر یەک تەوەری نرخ لەگەڵ ئاستە هاوبەشەکان)، دیوارە ساختەکان (داواکاریی گەورە کە پێش گەیشتنی نرخ لادەبرێن؛ نیشانەیە، نەک بەڵگە)، ڕۆژە "
+       "هاوشێوەکانی ڕابردوو لەگەڵ ژماردنی ئەوەی دواتر ڕوویدا، هەموو مامەڵەکانی ڕابردووی Kurdistani Mokri Strategy لە یەک خاڵی چوونەژوورەوە، و ئەو نەخشەی مامەڵەیەی خۆت لە ODM دروستت کردووە لەگەڵ داواکارییە گەورەکانی سەر ڕێگای. هیچیان پێشبینی یان سیگناڵ نییە.",
        "On the Live market page, press the 3D button. You see candles, Trend Life or Warp and Weft, bought and sold volume at every price, and Kurdistani Mokri Strategy with a corridor for each trade from entry to exit; a cut and a ruler give the "
-       "exact number at any point. Bar replay works inside 3D too. Three more views: timeframe floors (15 minutes to daily on one price axis with the levels they share), vanishing walls (big orders taken away before the price reaches them; a sign, not proof) and "
-       "similar past days with a count of what came next. None of it is a forecast or a signal."),
+       "exact number at any point. Bar replay works inside 3D too. Five more views: timeframe floors (15 minutes to daily on one price axis with the levels they share), vanishing walls (big orders taken away before the price reaches them; a sign, not proof), "
+       "similar past days with a count of what came next, all past trades of Kurdistani Mokri Strategy from one entry point, and the trade plan you built in ODM with the big orders on its way. None of it is a forecast or a signal."),
      "/market/"),
     (["زبان", "زبان‌ها", "ارز کشور", "ارز من", "قیمت به یورو", "قیمت به لیر", "نرخ دلخواه", "نرخ خودم", "language", "languages",
       "my currency", "local currency", "euro", "lira", "rupee", "own rate", "زمان", "زمانەکان", "دراوی خۆم", "نرخی خۆم", "یۆرۆ",
