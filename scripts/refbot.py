@@ -1331,7 +1331,10 @@ def signal_post(text, img, root):
 
 
 def signal_edit(mid, text, img):
-    return bool(group_edit_media(GROUP, mid, img, text).get("ok"))
+    """the indicator's own picture and words onto a posted signal, whole and with our emoji (Telegram counts the letters, not the tags)"""
+    media = lambda q: json.dumps({"type": "photo", "media": "attach://p", "caption": q["caption"], "parse_mode": "HTML"})
+    return bool(_with_emoji(GROUP, "caption", {"caption": fix_amp(text)}, lambda q: _post_with_retry(
+        "editMessageMedia", {"chat_id": GROUP, "message_id": mid, "media": media(q)}, files={"p": ("coin_kurd.jpg", img, "image/jpeg")}, tries=2)).get("ok"))
 
 
 def signal_caption(mid, text):

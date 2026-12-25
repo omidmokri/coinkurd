@@ -2005,8 +2005,11 @@ is untouched.
   `scripts/bot_signals.py`, a thread of the Telegram bot on the server. It reads the TradingView alerts kept by the Worker `entekhab-tv` (GET /alerts) and posts each new one in topic 33983
   as entekhab.net/market itself with Kurdistan Roj on it, a caption in Persian and Sorani, and the parts of one position as answers to its first post. Levels come only from what the
   indicator drew for that very trade (`match`, `levels`); no trade that fits: plain chart and no level. No picture in 75 s: plain chart first, the indicator's picture replaces it on the
-  same message within 16 minutes. Ledger: /data/signals/ledger.json on the server (never twice, nothing older than the first start). `signals.json` in the refbot-state branch is the
+  same message as soon as the server has it, within 6 hours. Ledger: /data/signals/ledger.json on the server (never twice, nothing older than the first start). `signals.json` in the refbot-state branch is the
   server's own check at the start of every round. Look without posting: `python scripts/bot_signals.py OUT 3`. Tests: `tests/test_bot_signals.py`, `tests/test_tv_webhook.mjs`.
+  Since Dec 25, 2026: every line of a caption is laid out from the right (`rtl`: U+200F at each line's start and around every Latin run; check with `unicode-bidi: plaintext`). Kurdistan Roj and
+  Kurdistani Mokri Strategy go out always, its added steps too (once across timeframes); the hourly cap holds back only Roj RSI. Kurdistan Eagle v2: 1d and 1w, fifteen coins (`FIFTEEN`), its
+  marks on closed candles only, no stop and no exit because it gives none; nothing older than the day it was switched on (`eagle` in the ledger).
   The meaning of the codes (from the strategy's own published trades): L/S trend line entry, MKL/MKS pattern entry, x the exit, a/b/c its three parts (4 h), h/r its two halves (1 h).
   `cloudflare/tv-webhook/worker.js` v2 waits for the owner's Deploy: until then the old plain line still comes beside each post. v2 sends the plain line only when the bot has not asked
   for 15 minutes, and keeps alerts that arrive in the same second (the old one could overwrite one with the other).

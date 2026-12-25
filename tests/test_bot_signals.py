@@ -162,13 +162,19 @@ ok(len(sent) == n0 + 3 and sent[-1][2] == 100 + n0 + 1 and "۵٫۰٪" in sent[-1
 cl = lambda ind, xc: [x["at"] for x in B.events(ind, "SOL", "1h", sc_of([T(t1 - H, xt=t1, xi="Close entry(s) order L", xp=10.5, xc=xc)]), t1 + 60) if x["kind"] == "exit"]
 ok(cl(B.ROJ, "خروج زیر RF?") == [t1 + 60] and cl(B.ROJ, "◆ شکست ناموفق") == [] and cl(B.RSI, "RSI ↩ 70") == [] and cl(B.OMID, "◆ شکست ناموفق") == [t1], "an exit decided at a close waits for that close")
 ok([x["at"] for x in B.events(B.OMID, "SOL", "1h", sc_of([T(t1)]), t1 + 9)] == [t1] and [x["at"] for x in B.events(B.ROJ, "SOL", "1h", sc_of([T(t1 - H)]), t1 + 9)] == [t1], "both kinds of orders are out right after the candle closes")
-ok(B.events(B.MOKRI, "SOL", "1h", sc_of([T(t1 - H, "T84")]), t1 + 60) == [], "added steps are no signals")
+st = lambda n, tf="1D", **k: dict(T(t1 - H, n, **k), ec="➕1 " + tf)
+a, b = B.events(B.MOKRI, "SOL", "1h", sc_of([st("T84")]), t1 + 60), B.events(B.MOKRI, "SOL", "1h", sc_of([st("T83")]), t1 + 60)
+ok(len(a) == 1 and a[0]["id"] == b[0]["id"] and B.events(B.ROJ, "SOL", "1h", sc_of([st("T84")]), t1 + 60) == [], "a step of Mokri Strategy is a signal, with one name whatever its number in the run")
+two = sc_of([st("T84", xt=t1, xi="PT84", xp=10.5, xc="🔒 Lock"), st("T84", xt=t1, xi="XT84", xp=10.5, xc="🔒 Lock", q=15)])
+b = [x for x in B.events(B.MOKRI, "SOL", "1h", two, t1 + 60) if x["kind"] == "exit"]
+ok(len(b) == 1 and B.levels(b[0], B.match(b[0], two), two)["share"] == 100 and not B.levels(b[0], B.match(b[0], two), two)["left"], "two parts that leave together are one exit of the whole")
+w = B.words(a[0], st("T84"), B.levels(a[0], st("T84"), sc_of([]))); ok("پله‌ی ۱ خرید" in w and "سطح روزانه" in w and "T84" not in w, "and its words say which step")
 clock[0] = t1 + 5000
 run(B.MOKRI, "XRP", "1h", sc_of([T(t1)]), t1 + 5000); ok("الان: <b>11.5</b>" in sent[-1][0], "the price has moved on: the post says where it is now"); clock[0] = t1 + 90
 run(B.OMID, "SOL", "1h", sc_of([T(t1)]), t1 + 340)
 ok(len(sent) == n0 + 4, "two indicators, the same thing on the same candle: once")
 for c in list(B.COINS)[2:]: run(B.RSI, c, "15m", sc_of([T(t1 - 900, "RL")], sec=900), t1 + 345)
-ok(len(sent) == n0 + 3 + B.CAP["hour"], "at most so many in one hour")
+ok(len(sent) == n0 + 4 + B.CAP["hour"], "at most so many in one hour")
 for h in range(2, 30, 2):
     clock[0] = n = t1 + h * H + 5
     for c in ("XRP", "ADA"): run(B.RSI, c, "15m", sc_of([T(t1 + h * H - 900, "RL")], sec=900), n)
@@ -192,7 +198,7 @@ ok(F == {"stop": 0.05037, "now": 0.05037, "rsi": 45}, "stop and way out from Roj
 ok(B.from_table(0.0493, True, cells("▼ @ 0.04930", "وضعیت", "RSI ↩ 45 · 0.05037", "TP · SL"))["stop"] is None and B.from_table(0.052, False, cells("▼ @ 0.04930", "x", "RSI ↩ 45 · 0.05037", "TP · SL"))["stop"] is None, "the table of another trade is not read")
 ok(B.from_table(63088.7, False, cells("▼ فروش باز  +2.04R", "💵 57,881.65  ·  💰 TP3 39,539.53")) == {"stop": None, "now": 57881.65, "rsi": None}, "a stop already moved into profit is not the first stop")
 rt = dict(T(t1, "RS", -5, ep=0.0493), ec="▼ RSI 45"); rs = dict(sc_of([rt]), **cells("▼ @ 0.04930", "x", "RSI ↩ 45 · 0.05037", "TP · SL"))
-rx = B.events(B.RSI, "DOGE", "1h", rs, t1 + 2 * H)[0]; rw = B.words(rx, rt, B.levels(rx, rt, rs))
+rx = B.events(B.RSI, "DOGE", "1h", rs, t1 + 2 * H)[0]; rw = B.words(rx, rt, B.levels(rx, rt, rs)).replace("\u200f", "")
 ok("0.05037" in rw and "RSI به ۴۵" in rw and "با اطمینان" not in rw and "None" not in rw and "\nوەستاندنی زیان: 0.05037" in rw, "and both stand in the post")
 import types
 fx, fd = [], types.SimpleNamespace(d={}, save=lambda: None)
@@ -208,6 +214,27 @@ for ind, ei, ec, xc in ((B.RSI, "RL", "▲ RSI 55", "RSI ↩ 70"), (B.RSI, "RS",
     for x in B.events(ind, "SOL", "1h", zz, t1 + 9 * H):
         w = B.words(x, t, B.levels(x, t, zz)); ok("None" not in w and "{" not in w and "  " not in vis(w).replace("  🕐", "") and len(vis(w).encode("utf-16-le")) // 2 <= 1024, "words " + ei + xc); 
         if "-v" in sys.argv: print(vis(w), "\n")
+# ---- Eagle: marks on closed candles, the day and the week
+DAY, W0 = 86400, 345600 + 604800 * 2970                                       # a Monday
+eag = lambda last, sec, **m: {"v": 3, "x": [last - sec * 100, 60] + [sec // 60] * 100, "p": [{"k": "p", "v": [1.0] * 101}] + [{"k": "s", **({"tx": n} if n in ("Buy", "Sell") else {"t": n}), "v": [None] * (101 - 1 - i) + [1] + [None] * i} for n, i in m.items()]}
+ok(B.start_of(W0 + 5 * DAY, "1w") == W0 and _t.gmtime(W0).tm_wday == 0 and B.start_of(W0 + 5 * DAY + 7, "1d") == W0 + 5 * DAY, "weeks begin on Monday")
+ev = B.events(B.EAGLE, "TRX", "1d", eag(W0, DAY, Buy=1, **{"BK Buy": 1, "Sell": 0}), W0 + 60)
+ok(len(ev) == 1 and ev[0]["marks"] == ["Buy", "BK Buy"] and ev[0]["at"] == W0 and ev[0]["bar"] == W0 - DAY, "two marks of one side on one candle: one signal; the open candle gives none")
+ok(B.events(B.EAGLE, "TRX", "1d", eag(W0, DAY, Buy=0), W0 + 9 * DAY) == [], "a run from before the close says nothing about that candle")
+home4 = tempfile.mkdtemp(); clock[0] = W0 + 60; D4 = B.Desk(home4, post, edit, told.append); D4.d.update(eagle=W0 - 60, esince=W0 - 60)
+def candle(x): x["price"] = 0.29; return True
+fc, B.fits_candle = B.fits_candle, candle
+for sc, tf in ((eag(W0, DAY, Buy=1), "1d"), (eag(W0, 7 * DAY, **{"BK Sell": 1}), "1w"), (eag(W0, DAY, Buy=4), "1d")):
+    k0 = len(sent); eng["sc"] = sc
+    for q in (0, 30): D4.offer(B.events(B.EAGLE, "TRX", tf, sc, W0 + 60 + q), W0 + 60 + q); D4.step(W0 + 60 + q)
+    if sc["p"][1]["v"][-5]: ok(len(sent) == k0, "an old mark is never posted"); continue
+    w = sent[-1][0]; ok(len(sent) == k0 + 1 and "0.29" in w and "عددی نمیده" in w and ("هفتگی" in w) == (tf == "1w") and "None" not in w and "حد ضرر: <b>" not in w, "Eagle " + tf + " once, and it says there is no stop and no exit")
+B.fits_candle = fc
+ok(len(B.FIFTEEN) == 15 and all(c in B.COINS for c in B.FIFTEEN + B.NINE) and [k for k in B.Scan(D4).keys if k[0] == B.EAGLE] == [(B.EAGLE, c, tf) for tf in ("1w", "1d") for c in B.FIFTEEN], "fifteen coins, the week and the day")
+# ---- the direction of every line
+for w in (q[0] for q in sent):
+    for q in vis(w).split("\n"):
+        ok(not q or q[0] == "\u200f" and not re.search("(?<![\u200fA-Za-z0-9./%_+-])(?<![A-Za-z] )[A-Za-z]|[A-Za-z][A-Za-z0-9./%_+-]*(?=[^\u200fA-Za-z0-9./%_+ -])", q), "reads from the right: " + q[:60])
 os.environ.pop("STATE_GIT", None)
 ok(B.home() is None, "off away from the server")
 print(f"{N[0]} passed, {N[1]} failed")
