@@ -4,7 +4,7 @@
 # name walls.<server>.sslip.io through the indicators' Caddy: the last day of big orders in Binance's public book, for the 3D chart.
 # If the new service does not come up, the one that ran before (or nothing) is put back. Run again any time.
 set -euo pipefail
-COMMIT="128e9bcec16cdb255944ddb3c2f476ee8ea2c607"
+COMMIT="ddadd3c530e1320feb68f6d995ee96f2a27f68b5"
 DIR=/opt/entekhab/walls; IND=/opt/entekhab/indicators; DATA=/var/lib/entekhab/walls; RUID=10900
 say(){ echo; echo "== $*"; }; ok(){ echo "[ok] $*"; }; die(){ echo "[!!] $*"; exit 1; }
 exec 9>/run/entekhab-walls.lock; flock -n 9 || { echo "[..] another install is running; waiting"; flock 9; }
@@ -21,10 +21,10 @@ say "2/4 files"
 getent passwd "$RUID" >/dev/null || useradd -r -u "$RUID" -U -M -d /nonexistent -s /usr/sbin/nologin entekhab-runner
 mkdir -p "$DIR" "$DATA"; chown "$RUID:$RUID" "$DATA"; chmod 700 "$DATA"; cd "$DIR"
 get(){ curl -fsSL "https://raw.githubusercontent.com/omidmokri/coinkurd/$COMMIT/$1" -o "$2.new"; echo "$3  $2.new" | sha256sum -c --quiet || die "$2 did not match its checksum; nothing was changed"; }
-get server/walls/walls.mjs walls.mjs @@walls.mjs@@
-get server/walls/docker-compose.yml docker-compose.yml @@docker-compose.yml@@
-get server/walls/walls.caddy walls.caddy @@walls.caddy@@
-get assets/pro/m3v.js m3v.js @@m3v.js@@
+get server/walls/walls.mjs walls.mjs 40b3f21d1e4cca7585ae0f610e9f0a6a8a74560c79a334eaf8e0b66c7702d821
+get server/walls/docker-compose.yml docker-compose.yml 9e85cafe1695f1565de182f2e35fdeb39712aa06251aa7c9b502bd8ca9825055
+get server/walls/walls.caddy walls.caddy 5ccba188bffb1b01dca694b8bb7a3cd085c85a11522988b6126ca4a0b6d9074b
+get assets/pro/m3v.js m3v.js 9f2caee7da6b853e383f78b4e185f0c4682b1ccdf60c56a5d7e1246c46b73098
 rm -rf old; mkdir old; for f in walls.mjs docker-compose.yml walls.caddy m3v.js; do [ -f "$f" ] && cp -p "$f" old/; mv "$f.new" "$f"; done
 back(){
   echo "[!!] $*"; docker logs --tail 15 entekhab-walls 2>/dev/null || true
