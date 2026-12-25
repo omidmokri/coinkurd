@@ -445,11 +445,12 @@ function want(s, tf, id, pri = 2, again = false) {                   // pri 2: a
 // four times as much on 15 minutes as on an hour (Omid Dabbaghchi Mokri, 2026-12-25)
 const DQ = new Map(); let dqBusy = false, dqN = 0;
 const SIG_SYMS = String(process.env.SIG_SYMS || 'BTC,ETH,SOL,BNB,XRP,DOGE,ADA,AVAX,LINK').split(',').map(x => x.trim()).filter(x => MK.SYM_RE.test(x));
-const isFirst = (s, id) => (isDeep(id) && SIG_SYMS.includes(s)) || WARM_SYMS.slice(0, DEEP.atop).includes(s);
+const SIG_IDS = ['kurdistan-roj', 'kurdistan-roj-rsi'];           // the group's other two scripts: long runs from an hour up; on 15 minutes the short run is as good for a signal and always new
+const isFirst = (s, id, tf) => (SIG_SYMS.includes(s) && (isDeep(id) || (SIG_IDS.includes(id) && tf !== '15m'))) || WARM_SYMS.slice(0, DEEP.atop).includes(s);
 function wantDeep(s, tf, id, pri, again, lv, wk, now) {
   if (!DEEP_TFS.includes(tf)) { WST.noPage++; return false; }
   if (!wantable(s, tf)) { WST.notWantable++; return false; }
-  if (isFirst(s, id)) pri = 3;
+  if (isFirst(s, id, tf)) pri = 3;
   const key = s + '|' + tf + '|' + id + (again ? DSUF : ''), q = DQ.get(key);
   if (q) { q.pri = Math.max(q.pri, pri); q.live = lv; return true; }
   if ((wantAt.get(wk) || 0) > now - Math.max(coolOf(tf), 600e3)) { WST.cool++; return false; }
@@ -591,6 +592,13 @@ async function warmDeep() {
     if (e && e[0]) late.push(Math.round(now - e[0] - 2 * secOf(tf)));
   }
   DEEP.sig = sig; DEEP.sigLate = late.length ? Math.max(...late) : 0;
+  // the group's other two scripts on the same coins, on 1 hour, 4 hours and the day
+  for (const tf of ['1h', '4h', '1d']) for (const s of SIG_SYMS) for (const id of SIG_IDS) {
+    if (!isAlso(id) || !wantable(s, tf)) continue; const e = (await recIdx(s, tf))[id + DSUF], g = sig[tf + ' roj'] || (sig[tf + ' roj'] = [0, 0]); g[1]++;
+    if (e && e[0] && e[2] === alsoKey() && e[0] + 2 * secOf(tf) > now) { g[0]++; continue; }
+    if (e && e[2] === alsoKey() && now - e[1] < 0.6 * secOf(tf)) continue;
+    want(s, tf, id, 3, true);
+  }
   const room = DEEP.helpers * 3 - DQ.size;
   for (const tf of ['1h', '4h', '1d', '15m']) for (const s of WARM_SYMS.slice(0, DEEP.atop)) plan.push([s, tf, [...DEEP.also, ...DEEP.live].filter(id => !DEEP_IDS.includes(id)), DSUF]);
   for (const tf of ['1h', '4h', '1d', '15m']) for (const s of top) if (!SIG_SYMS.includes(s)) plan.push([s, tf, DEEP_IDS]);
@@ -1032,7 +1040,7 @@ const api = http.createServer(async (req, res) => {
         let rec = null, use = id; try { rec = all && all[id] ? JSON.parse(all[id]) : null; } catch { }
         // the second, long-history result of his other main scripts: shown while it is not too old (LATE), because the short
         // history gives other lines and other trades than TradingView; a newer one is asked at the next closed bar
-        if (isAlso(id) && DEEP_TFS.includes(tf)) {
+        if (isAlso(id) && DEEP_TFS.includes(tf) && !(tf === '15m' && SIG_IDS.includes(id) && SIG_SYMS.includes(s) && !WARM_SYMS.slice(0, DEEP.atop).includes(s))) {
           let d = null; try { d = all && all[id + DSUF] ? JSON.parse(all[id + DSUF]) : null; } catch { }
           const now = Date.now() / 1000, sec = secOf(tf), n = isLive(id) ? 1 : 2, lb = d ? lastBar(d) : 0, ok = d && ((d.dm | 0) === alsoKey() || (d.dm | 0) === alsoKey() - 1e8);
           const hot = WARM_SYMS.slice(0, DEEP.atop).includes(s), k = isLive(id) || sec >= 3600 ? n : hot ? 3 : 8;   // 15 minutes: every bar on the two main markets, every two hours on the others
