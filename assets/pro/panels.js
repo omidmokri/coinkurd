@@ -1022,22 +1022,25 @@
   function evTitle(e) { var L = A.LANG(), tr = e.tr || {}; return (L !== 'en' && tr[L]) || e.n; }
   var CURS = ['USD', 'EUR', 'GBP', 'JPY', 'CNY', 'CAD', 'AUD', 'NZD', 'CHF'];
   var IMPC = { H: '#ff5a4d', M: '#f7931a', L: '#facc15', X: '#9ca3af' };
-  /* a small round flag per currency, drawn (no images, no emoji fonts needed) */
-  P.flag = function (ctx, x, y, r, c, imp) {
+  /* a small round flag per currency, drawn (no images, no emoji fonts needed), with no ring around it: the impact of an event
+     is told by its tip and in the calendar (owner's request, 2026-12-25; Omid Dabbaghchi Mokri) */
+  P.flag = function (ctx, x, y, r, c, light) {
+    var WH = light ? '#dfe3e9' : '#ffffff';                              /* on a white chart the white of a flag is a soft grey, or Japan's would be a dot */
     ctx.save(); ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.clip();
     var R = function (col, x0, y0, w, h0) { ctx.fillStyle = col; ctx.fillRect(x0, y0, w, h0); };
     var L = x - r, Tp = y - r, D = r * 2;
-    if (c === 'USD') { for (var k = 0; k < 7; k++) R(k % 2 ? '#fff' : '#b22234', L, Tp + k * D / 7, D, D / 7 + 0.5); R('#3c3b6e', L, Tp, D * 0.5, D * 0.54); }
+    if (c === 'USD') { for (var k = 0; k < 7; k++) R(k % 2 ? WH : '#b22234', L, Tp + k * D / 7, D, D / 7 + 0.5); R('#3c3b6e', L, Tp, D * 0.5, D * 0.54); }
     else if (c === 'EUR') { R('#003399', L, Tp, D, D); ctx.fillStyle = '#ffcc00'; for (var s = 0; s < 12; s++) { var a = s / 12 * Math.PI * 2; ctx.beginPath(); ctx.arc(x + Math.cos(a) * r * 0.58, y + Math.sin(a) * r * 0.58, r * 0.1, 0, 7); ctx.fill(); } }
-    else if (c === 'GBP') { R('#012169', L, Tp, D, D); ctx.strokeStyle = '#fff'; ctx.lineWidth = r * 0.5; ctx.beginPath(); ctx.moveTo(L, Tp); ctx.lineTo(L + D, Tp + D); ctx.moveTo(L + D, Tp); ctx.lineTo(L, Tp + D); ctx.stroke(); R('#fff', x - r * 0.3, Tp, r * 0.6, D); R('#fff', L, y - r * 0.3, D, r * 0.6); R('#c8102e', x - r * 0.17, Tp, r * 0.34, D); R('#c8102e', L, y - r * 0.17, D, r * 0.34); }
-    else if (c === 'JPY') { R('#fff', L, Tp, D, D); ctx.fillStyle = '#bc002d'; ctx.beginPath(); ctx.arc(x, y, r * 0.45, 0, 7); ctx.fill(); }
+    else if (c === 'GBP') { R('#012169', L, Tp, D, D); ctx.strokeStyle = WH; ctx.lineWidth = r * 0.5; ctx.beginPath(); ctx.moveTo(L, Tp); ctx.lineTo(L + D, Tp + D); ctx.moveTo(L + D, Tp); ctx.lineTo(L, Tp + D); ctx.stroke(); R(WH, x - r * 0.3, Tp, r * 0.6, D); R(WH, L, y - r * 0.3, D, r * 0.6); R('#c8102e', x - r * 0.17, Tp, r * 0.34, D); R('#c8102e', L, y - r * 0.17, D, r * 0.34); }
+    else if (c === 'JPY') { R(WH, L, Tp, D, D); ctx.fillStyle = '#bc002d'; ctx.beginPath(); ctx.arc(x, y, r * 0.45, 0, 7); ctx.fill(); }
     else if (c === 'CNY') { R('#de2910', L, Tp, D, D); ctx.fillStyle = '#ffde00'; ctx.beginPath(); ctx.arc(x - r * 0.35, y - r * 0.3, r * 0.28, 0, 7); ctx.fill(); }
-    else if (c === 'CAD') { R('#fff', L, Tp, D, D); R('#d52b1e', L, Tp, D * 0.28, D); R('#d52b1e', L + D * 0.72, Tp, D * 0.28, D); ctx.fillStyle = '#d52b1e'; ctx.beginPath(); ctx.arc(x, y, r * 0.22, 0, 7); ctx.fill(); }
-    else if (c === 'AUD' || c === 'NZD') { R('#012169', L, Tp, D, D); R('#fff', L, Tp, D * 0.5, D * 0.5); R('#c8102e', L + D * 0.2, Tp, D * 0.1, D * 0.5); R('#c8102e', L, Tp + D * 0.2, D * 0.5, D * 0.1); ctx.fillStyle = c === 'NZD' ? '#c8102e' : '#fff'; ctx.beginPath(); ctx.arc(x + r * 0.4, y + r * 0.35, r * 0.18, 0, 7); ctx.fill(); }
-    else if (c === 'CHF') { R('#d52b1e', L, Tp, D, D); R('#fff', x - r * 0.14, y - r * 0.5, r * 0.28, r); R('#fff', x - r * 0.5, y - r * 0.14, r, r * 0.28); }
+    else if (c === 'CAD') { R(WH, L, Tp, D, D); R('#d52b1e', L, Tp, D * 0.28, D); R('#d52b1e', L + D * 0.72, Tp, D * 0.28, D); ctx.fillStyle = '#d52b1e'; ctx.beginPath(); ctx.arc(x, y, r * 0.22, 0, 7); ctx.fill(); }
+    else if (c === 'AUD' || c === 'NZD') { R('#012169', L, Tp, D, D); R(WH, L, Tp, D * 0.5, D * 0.5); R('#c8102e', L + D * 0.2, Tp, D * 0.1, D * 0.5); R('#c8102e', L, Tp + D * 0.2, D * 0.5, D * 0.1); var N = c === 'NZD', dot = function (dx, dy, q, col) { ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x + r * dx, y + r * dy, r * q, 0, 7); ctx.fill(); };
+      /* told apart at a glance: Australia's large white star under its corner, New Zealand's four red ones */
+      if (!N) dot(-0.32, 0.45, 0.24, WH); (N ? [[0.42, -0.5], [0.16, 0.02], [0.68, -0.08], [0.42, 0.55]] : [[0.45, -0.5], [0.7, 0], [0.45, 0.5]]).forEach(function (q) { dot(q[0], q[1], N ? 0.22 : 0.12, WH); if (N) dot(q[0], q[1], 0.15, '#e0203a'); }); }
+    else if (c === 'CHF') { R('#d52b1e', L, Tp, D, D); R(WH, x - r * 0.14, y - r * 0.5, r * 0.28, r); R(WH, x - r * 0.5, y - r * 0.14, r, r * 0.28); }
     else { R('#374151', L, Tp, D, D); ctx.fillStyle = '#e5e7eb'; ctx.font = '700 ' + Math.round(r * 0.75) + 'px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText((c || '?').slice(0, 2), x, y + 0.5); }
     ctx.restore();
-    ctx.lineWidth = 2; ctx.strokeStyle = IMPC[imp] || '#9ca3af'; ctx.beginPath(); ctx.arc(x, y, r + 0.5, 0, Math.PI * 2); ctx.stroke();
   };
   function moveTxt(v) { return v == null ? '—' : '<b class="' + (v >= 0 ? 'up' : 'dn') + '">' + (v >= 0 ? '+' : '') + (+v).toFixed(2) + '%</b>'; }
   P.evTipHtml = function (e) {
@@ -1047,7 +1050,20 @@
       (past && (e.b1 != null || e.b4 != null) ? '<br>' + esc(T('btcAfter')) + ' 1h ' + moveTxt(e.b1) + ' · 4h ' + moveTxt(e.b4) : '') +
       (A.LANG() !== 'en' && evTitle(e) !== e.n ? '<br><small dir="ltr">' + esc(e.n) + '</small>' : '');
   };
-  var calBox = null, calQ = '';
+  /* the tip of a flag that stands for several events: every one of them with its impact, under the moment it comes at */
+  P.evTipList = function (L) {
+    if (L.length === 1) return P.evTipHtml(L[0]);
+    var one = L.every(function (e) { return e.c === L[0].c; }), last = null, now = Date.now(), o = one ? '<b>' + esc(L[0].c) + '</b>' : '';
+    L.forEach(function (e) {
+      if (e.t !== last) {
+        var past = e.t * 1000 < now; o += '<div class="pm-evh">' + esc(A.fmtD(e.t)) + (past && (e.b1 != null || e.b4 != null) ? ' · ' + esc(T('btcAfter')) + ' 1h ' + moveTxt(e.b1) + ' · 4h ' + moveTxt(e.b4) : '') + '</div>'; last = e.t;
+      }
+      o += '<div class="pm-evl" data-i="' + e.i + '"><span class="pm-imp i' + e.i + '">' + esc(T('imp_' + e.i)) + '</span> ' + (one ? '' : '<b>' + esc(e.c) + '</b> · ') + esc(evTitle(e)) +
+        (e.f || e.p ? ' <small>' + esc(T('forecast')) + ': <b>' + esc(e.f || '—') + '</b> · ' + esc(T('previous')) + ': <b>' + esc(e.p || '—') + '</b></small>' : '') + '</div>';
+    });
+    return o;
+  };
+  var calBox = null, calQ = '', calHL = null;                       /* calHL: the events of the flag that was pressed on the chart */
   /* ---- alerts before economic events (Faraz: «an alarm before the news, on the chart») */
   var calR = 'all', EVA = S.get('ek_pro_evalerts', null);
   if (!EVA || typeof EVA !== 'object') EVA = { all: false, min: 15, ev: {}, done: {} };
@@ -1091,7 +1107,7 @@
   setTimeout(function () { if (EVA.all || Object.keys(EVA.ev).length) loadCal(); }, 3000);
   P._evCheck = evCheck; P._eva = EVA;
   function drawCal(box) {
-    calBox = box; var st = A.st();
+    calBox = box; var st = A.st(); if (calHL && !calHL.now) calHL = null; else if (calHL) calHL.now = 0;
     box.innerHTML = '<div class="pm-ph"><b>' + esc(T('ecoCal')) + '</b><span class="pm-grow"></span><label class="pm-swt"><input type="checkbox"' + (st.ev.on ? ' checked' : '') + '> <span>' + esc(T('onChart')) + '</span></label></div>' +
       '<div class="pm-next"></div><div class="pm-flags pm-imps">' + ['H', 'M', 'L', 'X'].map(function (k) { return '<button type="button" class="pm-chip' + (st.ev.imp.indexOf(k) >= 0 ? ' on' : '') + '" data-i="' + k + '"><i class="pm-dotc" style="background:' + IMPC[k] + '"></i>' + esc(T('imp_' + k)) + '</button>'; }).join('') + '</div>' +
       '<div class="pm-flags pm-curs">' + CURS.map(function (c) { return '<button type="button" class="pm-chip sm' + (st.ev.cur.indexOf(c) >= 0 ? ' on' : '') + '" data-c="' + c + '">' + c + '</button>'; }).join('') + '</div>' +
@@ -1113,7 +1129,7 @@
     var st = A.st(), list = $('.pm-cl', box); if (!list || !CAL) return;
     var q = calQ.trim().toLowerCase(), now = Date.now() / 1000;
     var ev = CAL.filter(function (e) { return st.ev.imp.indexOf(e.i) >= 0 && (!st.ev.cur.length || st.ev.cur.indexOf(e.c) >= 0) && (!q || (evTitle(e) + ' ' + e.n + ' ' + e.c).toLowerCase().indexOf(q) >= 0); });
-    var from = now - 14 * 86400; ev = ev.filter(function (e) { return e.t >= from; });
+    var from = now - 14 * 86400; if (calHL) from = Math.min(from, calHL.from); ev = ev.filter(function (e) { return e.t >= from; });
     if (calR !== 'all') { var R = rangeOf(calR); ev = ev.filter(function (e) { return e.t >= R[0] && e.t < R[1]; }); }
     var html = '', day = null, nowDone = false;
     ev.forEach(function (e) {
@@ -1123,7 +1139,7 @@
       var past = e.t <= now;
       var eid = evId(e), auto = EVA.all && e.i === 'H' && (!st.ev.cur.length || st.ev.cur.indexOf(e.c) >= 0);
       var bell = !past ? '<i class="pm-cb' + (EVA.ev[eid] != null ? ' on' : auto ? ' auto' : '') + '" data-ev="' + eid + '" title="' + esc(T('evAlert')) + '">🔔</i>' : '';
-      html += '<button type="button" class="pm-cr' + (past ? ' past' : '') + '" data-t="' + e.t + '"><span class="pm-ct">' + esc(A.fmtT(e.t, 'hm')) + '</span><span class="pm-cc"><i class="pm-imp i' + e.i + '"></i>' + esc(e.c) + '</span>' +
+      html += '<button type="button" class="pm-cr' + (past ? ' past' : '') + (calHL && calHL.ids[eid] ? ' hl' : '') + '" data-t="' + e.t + '"><span class="pm-ct">' + esc(A.fmtT(e.t, 'hm')) + '</span><span class="pm-cc"><i class="pm-imp i' + e.i + '"></i>' + esc(e.c) + '</span>' +
         '<span class="pm-cn">' + esc(evTitle(e)) + '<small>' + (e.f ? esc(T('forecast')) + ' ' + esc(e.f) + ' · ' : '') + (e.p ? esc(T('previous')) + ' ' + esc(e.p) : '') + (past && e.b1 != null ? ' · BTC 1h ' + ((e.b1 >= 0 ? '+' : '') + (+e.b1).toFixed(2)) + '%' : '') + '</small></span>' + bell + '</button>';
     });
     list.innerHTML = html || '<p class="pm-empty">' + esc(T('noEvents')) + '</p>';
@@ -1137,7 +1153,11 @@
     var cn = $('#pm-cnow', list); if (cn && !box._scrolled) { box._scrolled = true; setTimeout(function () { list.scrollTop = Math.max(0, cn.offsetTop - list.offsetTop - 60); }, 0); }
   }
   A.panels.cal = drawCal;
-  A.on('openEvent', function (e) { A.setSide('cal'); setTimeout(function () { var b = calBox && calBox.querySelector('.pm-cr[data-t="' + e.t + '"]'); if (b) { b.scrollIntoView({ block: 'center' }); b.classList.add('hl'); } }, 60); });
+  /* a flag pressed on the chart: the calendar opens with every event behind that flag marked, also one older than the two weeks it lists */
+  A.on('openEvent', function (L) {
+    calHL = { ids: {}, from: L[0].t, now: 1 }; L.forEach(function (e) { calHL.ids[evId(e)] = 1; }); calR = 'all'; calQ = ''; A.setSide('cal');
+    setTimeout(function () { var b = calBox && calBox.querySelector('.pm-cr.hl'); if (!b) return; var l = calBox.closest('.pm-spanel'); calBox._scrolled = true; if (l) l.scrollTop += b.getBoundingClientRect().top - l.getBoundingClientRect().top - 34;   /* only the panel moves, not the page */ }, 60);
+  });
   A.on('tz', function () { if (calBox && calBox.isConnected) calList(calBox); });
   A.on('ready', function () { if (A.st().ev.on) loadCal(); });
   setInterval(function () { if (calBox && calBox.isConnected) { var ne = $('.pm-next', calBox); if (ne && CAL) calList(calBox); } }, 30000);

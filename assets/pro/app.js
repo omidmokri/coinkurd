@@ -1910,7 +1910,20 @@
   };
   Cell.prototype.tip = function (html, pt) {
     var t = $('.pm-tip', this.el); if (!html) { t.hidden = true; return; }
-    t.innerHTML = html; t.hidden = false; t.dir = RTL() ? 'rtl' : 'ltr';
+    t.innerHTML = html; t.hidden = false; t.dir = RTL() ? 'rtl' : 'ltr'; t.classList.toggle('pm-evs', html.indexOf('pm-evl') > 0); t.classList.remove('wide');
+    /* a long list of events gets a wider tip; only when it still does not fit, the least important ones give way to «+n» (all of them are in the calendar, a press away) */
+    var room = this.el.clientHeight - 40, li = $$('.pm-evl', t);
+    if (li.length > 1) {
+      t.style.left = t.style.top = '0'; if (t.offsetHeight > room) t.classList.add('wide');
+      if (t.offsetHeight > room) {
+        var cut = 0, mo = h('<div class="pm-evh"></div>'); t.appendChild(mo);
+        li.map(function (q, i) { return [q, 'HMLX'.indexOf(q.getAttribute('data-i')), i]; }).sort(function (a, b) { return b[1] - a[1] || b[2] - a[2]; }).some(function (q) {
+          q[0].hidden = true; cut++; mo.textContent = '+' + loc(cut) + ' · ' + T('ecoCal');
+          $$('.pm-evh', t).forEach(function (x) { if (x === mo) return; var n = x.nextElementSibling, any = false; while (n && n.className === 'pm-evl') { if (!n.hidden) any = true; n = n.nextElementSibling; } x.hidden = !any; });
+          return t.offsetHeight <= room;
+        });
+      }
+    }
     var W = this.el.clientWidth, x = Math.min(W - t.offsetWidth - 6, Math.max(6, pt.x + 14)), y = Math.max(28, pt.y - t.offsetHeight - 12);
     t.style.left = x + 'px'; t.style.top = y + 'px';
   };
@@ -2249,24 +2262,39 @@
     /* economic events */
     if (!st.ev.on || !P.calEvents || !D.length) return;
     var evs = P.calEvents(), r = ts.getVisibleLogicalRange(); if (!evs || !r) return;
-    var t0 = P.l2t(D, r.from - 1, sec), t1 = P.l2t(D, r.to + 1, sec), slots = {}, R = 7;
+    /* one flag per currency in a column, with every event of that currency behind it. A column starts at the candle of its first
+       event and takes in the next ones that would touch it, counted from the oldest event on, so that moving the chart never
+       regroups them. The most important currency stands lowest; when a column would climb too high, its last mark is «+n» (Omid Dabbaghchi Mokri) */
+    var R = 7, G = R * 2 + 2, x0 = ts.logicalToCoordinate(0), bs = ts.logicalToCoordinate(1) - x0, now = Date.now(), cols = [], col = null, brk = {}; if (x0 == null || !(bs > 0)) return;
     evs.forEach(function (e) {
-      if (e.t < t0 || e.t > t1 || st.ev.imp.indexOf(e.i) < 0 || (st.ev.cur.length && st.ev.cur.indexOf(e.c) < 0)) return;
-      if (st.look.evFut && e.t * 1000 < Date.now()) return;                 /* «Only future events» */
-      var lg = P.t2l(D, e.t, sec), x = ts.logicalToCoordinate(Math.floor(lg + 1e-9) + (lg > D.length - 1 ? lg - Math.floor(lg) : 0));
-      if (x == null || x < -R || x > W + R) return;
-      if (st.look.evBrk) { ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = rgba(st.look.evBc, 0.8); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); ctx.restore(); }   /* «Events breaks» */
-      var key = Math.round(x / (R * 2)), k = slots[key] = (slots[key] || 0) + 1; if (k > 3) return;
-      var y = H - R - 3 - (k - 1) * (R * 2 + 2) - (cell._wv && cell._wv.foot ? cell._wv.foot() : 0);   /* above the timeframe rows of «جان روند» */
-      P.flag(ctx, x, y, R, e.c, e.i);
-      self.flags.push({ x: x, y: y, r: R, e: e });
+      if (st.ev.imp.indexOf(e.i) < 0 || (st.ev.cur.length && st.ev.cur.indexOf(e.c) < 0)) return;
+      if (st.look.evFut && e.t * 1000 < now) return;                        /* «Only future events» */
+      var lg = P.t2l(D, e.t, sec), l = lg > D.length - 1 ? lg : Math.floor(lg + 1e-9), x = x0 + l * bs;
+      if (st.look.evBrk && x >= -R && x <= W + R) brk[x.toFixed(1)] = x;
+      if (!col || (l - col.l) * bs >= G - 1e-6) cols.push(col = { l: l, m: {}, g: [] });
+      var g = col.m[e.c]; if (!g) col.g.push(g = col.m[e.c] = { c: e.c, n: col.g.length, w: 9, L: [] });
+      g.L.push(e); g.w = Math.min(g.w, 'HMLX'.indexOf(e.i));
+    });
+    Object.keys(brk).forEach(function (q) { var x = brk[q]; ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = rgba(st.look.evBc, 0.8); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); ctx.restore(); });   /* «Events breaks» */
+    var foot = cell._wv && cell._wv.foot ? cell._wv.foot() : 0, top = H < 260 ? 3 : 4;   /* above the timeframe rows of «جان روند» */
+    cols.forEach(function (o) {
+      var x = x0 + o.l * bs, g = o.g; if (x < -R || x > W + R) return;
+      g.sort(function (a, b) { return a.w - b.w || a.n - b.n; });
+      var rest = g.length > top ? g.slice(top - 1) : null; if (rest) g = g.slice(0, top - 1);
+      g.forEach(function (q, k) { var y = H - R - 3 - k * G - foot; P.flag(ctx, x, y, R, q.c, isLight()); self.flags.push({ x: x, y: y, r: R, e: q.L }); });
+      if (rest) {
+        var y = H - R - 3 - g.length * G - foot, L = []; rest.forEach(function (q) { L = L.concat(q.L); }); L.sort(function (a, b) { return a.t - b.t; });
+        ctx.save(); ctx.fillStyle = isLight() ? '#d6d9df' : '#3a3d45'; ctx.beginPath(); ctx.arc(x, y, R, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = isLight() ? '#20201e' : '#f1f1f1'; ctx.font = '700 8px Vazirmatn, Tahoma, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('+' + loc(rest.length), x, y + 0.5); ctx.restore();
+        self.flags.push({ x: x, y: y, r: R, e: L });
+      }
     });
   };
+  /* the events behind the flag at a point (a list), or null */
   Overlay.prototype.hitEvent = function (x, y) {
-    for (var i = this.flags.length - 1; i >= 0; i--) { var f = this.flags[i]; if (Math.hypot(x - f.x, y - f.y) <= f.r + 3) return f.e; }
-    return null;
+    var b = null, m = 1e9; this.flags.forEach(function (f) { var q = Math.hypot(x - f.x, y - f.y); if (q <= f.r + 3 && q < m) { m = q; b = f.e; } });
+    return b;
   };
-  function evTip(e) { return P.evTipHtml ? P.evTipHtml(e) : ''; }
+  function evTip(L) { return P.evTipList ? P.evTipList(L) : ''; }
   function markTip(m, cell) {
     if (m.kind === 'news') {
       return m.items.slice(0, 4).map(function (it) { return '<b>' + esc(newsTitle(it)) + '</b><br><small>' + esc(it.source || '') + ' · ' + esc(fmtD(Math.floor(Date.parse(it.date) / 1000))) + '</small>'; }).join('<br>') +

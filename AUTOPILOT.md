@@ -379,6 +379,11 @@ The site's strategy (agreed with the owner, 2026-11-07):
     repository's Branches page. Harmless meanwhile (it points at a commit already on main). Do not retry.
 
 ## Log (newest first)
+### 2026-12-25 · /market/: the economic events' flags, tidy (owner's request in chat, not by the loop)
+- No ring round a flag, and one flag per currency in a column with every event of that currency behind it. Columns are counted from the oldest event, so moving the chart never regroups them and no two flags touch;
+  at most four marks in a column, the last one «+n» when more currencies share it. Pointing at a flag lists its events, each with its impact (`P.evTipList`); a press opens the calendar with all of them marked.
+- On a light chart the white of a flag is a soft grey. Test: `tests/evflags_e2e.mjs` (PART=laptop|phone|tips|rest; SITE= for the live page).
+
 ### 2026-12-25 · /market/: Trend Life («جان روند»), a price form that tells how alive the trend is (owner's request in chat, not by the loop)
 - One more entry in the chart types, second in the list; candles stay the default. `assets/pro/life.js` is the rule and the picture (no dependencies), `assets/pro/lifeview.js` the page's side: bigger timeframes
   through `P.feed`, its row in the legend, guide, settings (`st.life`), opened candles borrowed from `weave.js`.
