@@ -1,0 +1,2466 @@
+{
+ "slug": "2026-12-25-commodity-futures-term-structure-and-roll-yields-under-supply-di",
+ "date": "2026-12-25",
+ "author": "Omid Dabbaghchi Mokri",
+ "created_at": "2026-12-25T15:25:58+00:00",
+ "cat": "commodities",
+ "level": "advanced",
+ "markets": [
+  "OIL",
+  "BRENT",
+  "US10Y",
+  "DXY",
+  "GOLD"
+ ],
+ "snapshot": [
+  {
+   "id": "GOLD",
+   "name": "Gold (ounce)",
+   "group": "metal",
+   "unit": "USD/oz",
+   "date": "2026-12-23",
+   "close": 3618.6,
+   "chg_1d": 0.31,
+   "chg_1w": -0.56,
+   "chg_1m": -0.9,
+   "chg_1y": -19.04,
+   "source": "COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/"
+  },
+  {
+   "id": "DXY",
+   "name": "US dollar index",
+   "group": "index",
+   "unit": "pts",
+   "date": "2026-12-23",
+   "close": 106.37,
+   "chg_1d": 0.25,
+   "chg_1w": -0.23,
+   "chg_1m": 1.97,
+   "chg_1y": 8.22,
+   "source": "US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10-year yield",
+   "group": "rate",
+   "unit": "%",
+   "date": "2026-12-23",
+   "close": 5.028,
+   "chg_1d": 0.34,
+   "chg_1w": 2.72,
+   "chg_1m": 2.24,
+   "chg_1y": 20.6,
+   "source": "US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  {
+   "id": "OIL",
+   "name": "WTI crude oil",
+   "group": "commodity",
+   "unit": "USD/bbl",
+   "date": "2026-12-23",
+   "close": 81.29,
+   "chg_1d": -3.62,
+   "chg_1w": 3.77,
+   "chg_1m": 1.4,
+   "chg_1y": 40.13,
+   "source": "WTI crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/CL%3DF/"
+  },
+  {
+   "id": "BRENT",
+   "name": "Brent crude oil",
+   "group": "commodity",
+   "unit": "USD/bbl",
+   "date": "2026-12-23",
+   "close": 90.65,
+   "chg_1d": -3.46,
+   "chg_1w": 5.19,
+   "chg_1m": 1.43,
+   "chg_1y": 46.04,
+   "source": "Brent crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/BZ%3DF/"
+  },
+  {
+   "id": "US10Y",
+   "name": "US 10y yield",
+   "group": "rates",
+   "unit": "%",
+   "date": "2026-12-22",
+   "close": 5.02,
+   "chg_1m": 0.1,
+   "source": "FRED DGS10",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  }
+ ],
+ "cites": {
+  "sections": [
+   [
+    [
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     4,
+     5,
+     6
+    ],
+    [
+     7,
+     8,
+     9,
+     10
+    ]
+   ],
+   [
+    [
+     11
+    ],
+    [],
+    [
+     4
+    ],
+    []
+   ],
+   [
+    [
+     12
+    ],
+    [
+     13
+    ],
+    [
+     14,
+     15
+    ],
+    [
+     16,
+     17,
+     18
+    ],
+    [
+     19
+    ]
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [
+     10
+    ],
+    [
+     10
+    ],
+    [
+     4,
+     10
+    ],
+    [
+     4,
+     10
+    ],
+    [
+     10
+    ],
+    []
+   ],
+   [
+    [
+     1
+    ],
+    [
+     18
+    ],
+    [
+     4
+    ]
+   ]
+  ],
+  "types": [
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "p",
+    "p",
+    "p",
+    "tip"
+   ],
+   [
+    "p",
+    "p",
+    "warn"
+   ]
+  ],
+  "kinds": [
+   "context",
+   "concept",
+   "evidence",
+   "practice",
+   "example",
+   "risks"
+  ],
+  "checklist": [
+   [],
+   [
+    4
+   ],
+   [],
+   [
+    1
+   ],
+   [
+    17
+   ]
+  ],
+  "mistakes": [
+   [
+    18
+   ],
+   [
+    4
+   ],
+   [],
+   [
+    12
+   ]
+  ],
+  "terms": [
+   [],
+   [],
+   [],
+   [
+    11
+   ]
+  ],
+  "calcs": [
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     {
+      "expr": "1.50 ÷ 90.65 × 100",
+      "result": "1.65",
+      "given": {
+       "hypothetical annual storage cost per barrel (USD)": 1.5
+      }
+     }
+    ],
+    [],
+    [
+     {
+      "expr": "90.65 × 1000",
+      "result": "90650",
+      "given": {
+       "hypothetical contract size in barrels": 1000.0
+      }
+     }
+    ],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "Commodity Futures Term Structure and Roll Yields Under Supply Disruption",
+   "dek": "A technical analysis of convenience yields, financing costs, and curve dynamics for energy traders operating under severe physical market disruptions and high interest rates.",
+   "sections": [
+    {
+     "h": "Context: Middle East Tanker Strikes and the 2026 Oil Futures Curve",
+     "t": [
+      "Severe physical supply disruptions occurred in critical Middle Eastern shipping corridors in late December 2026. On December 23, 2026, drone attacks targeted three oil tankers near the port of Basra, forcing Iraq to halt oil exports. Iraqi Prime Minister Ali al-Zaidi established an investigative committee that confirmed the strikes did not originate from within Iraqi territory, while directing officials to travel to Iran to investigate the causes.",
+      "Escalation continued on December 24, 2026, as four tankers were reported ablaze in the Strait of Hormuz. Simultaneously, Houthi forces claimed attacks on three energy sites in Saudi Arabia, including the capital city of Riyadh and the Red Sea port of Yanbu. Saudi Arabia reported that its forces intercepted a ballistic missile aimed at the eastern part of the kingdom and shot down four drones targeted at Riyadh.",
+      "These physical shipping bottlenecks interacted with elevated monetary interest rates. On December 23, 2026, the 10-year US Treasury yield closed at 5.028%, having moved above 5.02% after the Personal Consumption Expenditures price index showed November annual inflation at 3.8% (above the 3.7% consensus estimate) and core PCE at a three-year high of 3.4%. Following the inflation data, Kalshi Fed decision markets reflected an 85.4% market-implied probability of a 25 basis point rate hike at the January 27, 2027 meeting, with the current target range sitting at 4.0–4.25%.",
+      "Amid these supply and macroeconomic conditions, energy and commodity market closing prices on December 23, 2026 reflected substantial volatility. Brent crude oil closed at 90.65 USD per barrel, WTI crude oil closed at 81.29 USD per barrel, COMEX gold futures closed at 3618.6 USD per ounce, and the US dollar index stood at 106.37."
+     ]
+    },
+    {
+     "h": "Theory of Storage: Dissecting Interest Rates, Storage Costs, and Convenience Yield",
+     "t": [
+      "The relationship between spot prices and futures prices across different contract expirations forms the commodity term structure. The theory of storage explains the commodity basis—defined as the difference between futures prices and spot prices—in terms of interest changes, warehousing costs, and convenience yields, finding evidence of variation in response to interest rates and seasonals in convenience yields.",
+      "Under the classic theory of storage, holding physical inventory yields a non-monetary benefit known as the convenience yield. This yield represents the operational value of holding physical stock to prevent production halts or meet immediate localized shortages during unexpected supply shocks.",
+      "The cost of carrying inventory to a future date includes two primary cash components: financial carrying charges (governed by prevailing short-term risk-free interest rates) and physical storage fees (warehousing, insurance, and handling). When the financing rate is elevated—such as the 10-year yield reaching 5.028%—the interest cost to fund inventory increases significantly.",
+      "When convenience yields are low, high interest rates push futures prices above spot prices, creating a upward-sloping curve known as contango. However, when physical disruptions like maritime tanker strikes create acute localized shortages, the convenience yield of immediate physical delivery surges. When convenience yield exceeds the combined financial interest rate and storage costs, the term structure flips into an inverted curve known as backwardation, where spot and front-month prices trade at a premium to longer-dated futures."
+     ]
+    },
+    {
+     "h": "What the Research Says: Empirical Evidence on Roll Yield as a Key Return Driver",
+     "t": [
+      "A study examined an equally weighted index of monthly commodity futures returns from July 1959 through December 2004, establishing that fully collateralized commodity futures historically offered the same return and Sharpe ratio as U.S. equities while exhibiting negative correlation with equity and bond returns and positive correlation with inflation.",
+      "A study showed that while the historical average annualized excess return of the average individual commodity futures contract was approximately zero, a rebalanced portfolio of commodity futures can achieve equity-like performance.",
+      "Regarding physical market fundamentals, a study showed that historical convenience yields for crude oil averaged about 18 percent of the oil price from March 1989 to November 2014, decreasing at a diminishing rate as inventory levels rise. Supporting this transmission mechanism, a study identified inventory level as the transmission channel of climate policy risk under the theory of storage.",
+      "Market structure also alters return dynamics during volatile shocks. A study in 2015/2016 analyzing commodity futures revealed that normal (inverted) commodity futures markets entail a negative (positive) return-volatility relation. Furthermore, research indicated that spot prices mean-revert to futures prices primarily when backwardation is severe, while another study demonstrated that strong coupling with the futures market can destabilize spot price volatility.",
+      "To capture these structural inefficiencies, a study in 2014 proposed a triple-screen quantitative strategy. By simultaneously filtering contracts based on momentum, roll yields, and low idiosyncratic volatility, the strategy generated a Sharpe ratio five times that of the S&P-GSCI benchmark over the 1985 to 2011 sample period."
+     ]
+    },
+    {
+     "h": "Navigating Term Structure Regimes: Identifying Contango-to-Backwardation Transitions",
+     "t": [
+      "To manage positions in energy futures, traders must continuously monitor transitions between contango and backwardation. The roll yield is the implied return generated from rolling an expiring front-month contract into a second-month contract.",
+      "When the market is in backwardation, longer-dated contracts trade at a discount to shorter-dated contracts. A trader holding a long futures position rolls forward by selling the expiring higher-priced contract and purchasing the cheaper second-month contract, locking in a positive roll return.",
+      "Conversely, in contango, the second-month contract trades at a premium to the front month. Rolling a long position forward requires selling low and buying high, creating a negative roll return (roll drag) that steadily erodes capital over time.",
+      "To calculate the implied annualized convenience yield from observed market prices, traders extract the net difference between the risk-free rate, physical storage costs, and the annualized roll yield derived from the contract calendar spread.",
+      "Track the difference between front-month and second-month futures daily. A rapid widening of the front-month premium relative to deferred months signals expanding physical convenience yields before official inventory statistics are published."
+     ]
+    },
+    {
+     "h": "Worked Example: Calculating Implied Convenience Yield and Roll Returns on Brent Futures",
+     "t": [
+      "Consider a market scenario using today's closing price for Brent crude oil of 90.65 USD per barrel.",
+      "To evaluate the one-month un-annualized roll return from rolling a long position into the second-month contract, divide the spread by the second-month purchase price.",
+      "Next, incorporate financing and storage parameters. Using the 10-year US Treasury yield of 5.028% as the annual risk-free rate benchmark and assuming a hypothetical physical storage cost of 1.50 USD per barrel per year (which equals 1.65% of the spot price), calculate total carrying costs.",
+      "This high convenience yield confirms that physical scarcity severely dominates interest rate financing costs.",
+      "For risk accounting on a standard 1000-barrel contract, the total contract nominal value at current spot prices is 90650 USD.",
+      "When evaluating forward roll returns, always separate pure price action from roll yield components to prevent misinterpreting contract decay as spot price appreciation."
+     ]
+    },
+    {
+     "h": "Execution Risks and Pitfalls: Front-Month Liquidity Squeezes and Spurious Signals",
+     "t": [
+      "Drone attacks near ports like Basra can halt oil exports.",
+      "A study found that spot prices revert to futures price levels only when backwardation is severe.",
+      "In elevated interest rate regimes, maintaining non-interest-bearing cash margin accounts creates substantial capital drag. With 10-year Treasury yields at 5.028%, uncollateralized futures positions incur a high opportunity cost compared to risk-free cash yields."
+     ]
+    }
+   ],
+   "checklist": [
+    "Monitor daily calendar spreads between front-month and second-month contracts to track term structure shifts.",
+    "Benchmark short-term carrying costs against current interest rate indicators like the 5.028% US 10-year Treasury yield.",
+    "Calculate the implied annualized convenience yield to determine whether physical scarcity exceeds financing costs.",
+    "Verify physical export disruption reports from region-specific ports prior to entering backwardation spread trades.",
+    "A study suggests that inverted commodity futures markets entail a positive return-volatility relation during periods of high volatility driven by market-wide shocks."
+   ],
+   "mistakes": [
+    "Confusing short-term price movements with durable, inventory-driven backwardation.",
+    "Ignoring risk-free interest rates (5.028% yield benchmark) when calculating the net cost of carrying long futures positions.",
+    "Delaying position rolls until expiration day, incurring extreme execution slippage as front-month liquidity evaporates during supply bottlenecks.",
+    "Assuming historical equity-commodity return correlations remain static during periods of high macroeconomic inflation pressure."
+   ],
+   "terms": [
+    [
+     "Backwardation",
+     "A market term structure state where spot or prompt futures contracts trade at higher prices than deferred futures contracts."
+    ],
+    [
+     "Roll Yield",
+     "The return generated by selling an expiring futures contract and purchasing a lower-priced deferred contract in a backwardated market."
+    ],
+    [
+     "Convenience Yield",
+     "The non-monetary benefit accrued by physical commodity inventory holders during supply shortages."
+    ],
+    [
+     "Theory of Storage",
+     "An economic theory explaining the spread between spot and futures prices through interest rates, warehousing costs, and convenience yield."
+    ]
+   ]
+  },
+  "fa": {
+   "title": "ساختار زمانی قراردادهای آتی کالا و بازدهی چرخشی (Roll Yield) در شرایط اختلال عرضه",
+   "dek": "تحلیل تکنیکال بازدهی رفاهی (Convenience Yield)، هزینه‌های تامین مالی و دینامیک منحنی برای معامله‌گران انرژی در شرایط اختلال شدید بازار فیزیکی و نرخ‌های بهره بالا.",
+   "sections": [
+    {
+     "h": "زمینه: حملات به نفت‌کش‌ها در خاورمیانه و منحنی آتی نفت در سال 2026",
+     "t": [
+      "در اواخر دسامبر 2026 اختلالات شدیدی در عرضه فیزیکی در کریدورهای حیاتی کشتیرانی خاورمیانه رخ داد. در 23 دسامبر 2026، حملات پهپادی سه نفت‌کش را در نزدیکی بندر بصره هدف قرار داد و عراق را مجبور به توقف صادرات نفت کرد. Ali al-Zaidi، نخست‌وزیر عراق، یک کمیته حقیقت‌یاب تشکیل داد که تایید کرد این حملات از داخل خاک عراق منشا نگرفته است و در عین حال به مقامات دستور داد تا برای بررسی علل آن به ایران سفر کنند.",
+      "تنش‌ها در 24 دسامبر 2026 ادامه یافت و گزارش شد که چهار نفت‌کش در تنگه هرمز آتش گرفته‌اند. هم‌زمان، نیروهای حوثی مسئولیت حمله به سه سایت انرژی در عربستان سعودی، از جمله پایتخت آن ریاض و بندر ینبع در البحر الاحمر را بر عهده گرفتند. عربستان سعودی گزارش داد که نیروهایش یک موشک بالستیک را به مقصد شرق کشور رهگیری و چهار پهپاد را که ریاض را هدف قرار داده بودند، سرنگون کردند.",
+      "این گلوگاه‌های حمل‌ونقل فیزیکی با نرخ‌های بهره پولی بالا برهم‌کنش داشتند. در 23 دسامبر 2026، بازدهی اوراق ۱۰ ساله خزانه‌داری آمریکا در 5.028% بسته شد، پس از آنکه شاخص قیمت هزینه‌های مصرف شخصی (PCE) تورم سالانه نوامبر را 3.8% (بالاتر از پیش‌بینی 3.7% اجماع بازار) و PCE هسته را در بالاترین سطح سه ساله یعنی 3.4% نشان داد، بازدهی به بالای 5.02% حرکت کرده بود. پس از داده‌های تورمی، بازارهای تصمیم‌گیری پیش‌بینی فدرال رزرو در Kalshi احتمال 85.4 درصدی افزایش 25 واحد پایه‌ای نرخ بهره را در نشست 27 ژانویه 2027 منعکس کردند، در حالی که محدوده هدف فعلی 4.0–4.25% بود.",
+      "در میان این شرایط عرضه‌ای و کلان اقتصادی، قیمت‌های پایانی بازار انرژی و کالا در 23 دسامبر 2026 نوسانات قابل توجهی را نشان دادند. نفت خام Brent در 90.65 USD به ازای هر بشکه، نفت خام WTI در 81.29 USD به ازای هر بشکه، آتی طلا در COMEX در 3618.6 USD به ازای هر اونس و شاخص دلار آمریکا در 106.37 قرار گرفتند."
+     ]
+    },
+    {
+     "h": "نظریه نگهداری (Theory of Storage): کالبدشکافی نرخ‌های بهره، هزینه‌های انبارداری و بازدهی رفاهی",
+     "t": [
+      "رابطه بین قیمت‌های نقدی (Spot) و قیمت‌های آتی (Futures) در سررسیدهای مختلف قرارداد، ساختار زمانی (Term Structure) کالا را تشکیل می‌دهد. نظریه نگهداری، مبنای کالا (Basis)—که به عنوان مابه‌التفاوت قیمت آتی و قیمت نقدی تعریف می‌شود—را بر اساس تغییرات نرخ بهره، هزینه‌های انبارداری و بازدهی رفاهی توضیح می‌دهد و شواهدی از تغییرات در پاسخ به نرخ‌های بهره و عوامل فصلی در بازدهی رفاهی ارائه می‌دهد.",
+      "طبق نظریه کلاسیک نگهداری، داشتن موجودی فیزیکی مزایای غیرنقدینه‌ای به همراه دارد که به عنوان بازدهی رفاهی شناخته می‌شود. این بازده نمایانگر ارزش عملیاتی نگهداری کالای فیزیکی برای جلوگیری از توقف تولید یا رفع کمبودهای فوری منطقه‌ای در طول شوک‌های غیرمنتظره عرضه است.",
+      "هزینه نگهداری (Cost of Carry) موجودی تا یک تاریخ در آینده شامل دو بخش نقدی اصلی است: هزینه‌های مالی نگهداری (که توسط نرخ‌های بهره بدون ریسک کوتاه‌مدت حاکم تعیین می‌شود) و هزینه‌های انبارداری فیزیکی (انبارداری، بیمه و جابه‌جایی). هنگامی که نرخ تامین مالی بالاست—مانند رسیدن بازدهی اوراق ۱۰ ساله به 5.028%—هزینه فائده‌ای برای تامین مالی موجودی به میزان قابل توجهی افزایش می‌یابد.",
+      "هنگامی که بازدهی رفاهی پایین است، نرخ‌های بهره بالا قیمت‌های آتی را به بالای قیمت‌های نقدی سوق می‌دهند و منحنی صعودی ایجاد می‌کنند که به عنوان کانتاگو (Contango) شناخته می‌شود. با این حال، زمانی که اختلالات فیزیکی مانند حملات به نفت‌کش‌ها کمبودهای شدید منطقه‌ای ایجاد می‌کند، بازدهی رفاهی تحویل فیزیکی فوری جهش می‌یابد. زمانی که بازدهی رفاهی از مجموع نرخ بهره مالی و هزینه‌های انبارداری پیشی می‌گیرد، ساختار زمانی به یک منحنی معکوس به نام بک‌واردیشن (Backwardation) تبدیل می‌شود، جایی که قیمت‌های نقدی و ماه اول با پریمیوم نسبت به آتی‌های با سررسید طولانی‌تر معامله می‌شوند."
+     ]
+    },
+    {
+     "h": "نتایج تحقیقات: شواهد تجربی درباره بازدهی چرخشی به عنوان محرک اصلی بازدهی",
+     "t": [
+      "یک مطالعه، شاخصی با وزن برابر از بازده ماهانه قراردادهای آتی کالا را از ژوئیه 1959 تا دسامبر 2004 مورد بررسی قرار داد و ثابت کرد که قراردادهای آتی کالا با وثیقه کامل تاریخی همان بازده و نسبت شارپ (Sharpe Ratio) سهام آمریکا را ارائه داده‌اند، در حالی که همبستگی منفی با بازده سهام و اوراق قرضه و همبستگی مثبت با تورم داشته‌اند.",
+      "مطالعه‌ای نشان داد که اگرچه متوسط بازده مازاد سالانه تاریخی یک قرارداد آتی کالای فردی تقریباً صفر بوده است، اما یک سبد متعادل‌شده از آتی‌های کالا می‌تواند به عملکردی مشابه سهام دست یابد.",
+      "در رابطه با بنیادهای بازار فیزیکی، مطالعه‌ای نشان داد که بازدهی رفاهی تاریخی برای نفت خام به طور متوسط حدود 18 درصد از قیمت نفت از مارس 1989 تا نوامبر 2014 بوده است که با نرخ نزولی همزمان با افزایش سطح موجودی کاهش می‌یابد. در تایید این مکانیسم انتقال، مطالعه‌ای سطح موجودی را به عنوان کانال انتقال ریسک سیاست‌های اقلیمی تحت نظریه نگهداری شناسایی کرد.",
+      "ساختار بازار نیز دینامیک بازدهی را در طول شوک‌های نوسانی تغییر می‌دهد. در یک مطالعه در سال 2015/2016 که به تحلیل آتی‌های کالا پرداخت، مشخص شد که بازارهای آتی کالای عادی (معکوس) دارای رابطه بازدهی-نوسان منفی (مثبت) هستند. علاوه بر این، تحقیقات نشان داد که قیمت‌های نقدی عمدتاً زمانی به قیمت‌های آتی بازگشت به میانگین (Mean-Revert) می‌کنند که بک‌واردیشن شدید باشد، در حالی که مطالعه دیگری نشان داد که پیوند قوی با بازار آتی می‌تواند نوسانات قیمت نقدی را بی‌ثبات کند.",
+      "برای ثبت این ناکارآمدی‌های ساختاری، مطالعه‌ای در سال 2014 یک استراتژی کمی با غربالگری سه‌گانه پیشنهاد کرد. این استراتژی با فیلتر کردن هم‌زمان قراردادها بر اساس مومنتوم، بازدهی چرخشی و نوسانات اختصاصی پایین، نسبت شارپی پنج برابر شاخص بنچمارک S&P-GSCI در دوره نمونه 1985 تا 2011 ایجاد کرد."
+     ]
+    },
+    {
+     "h": "مدیریت رژیم‌های ساختار زمانی: شناسایی گذار از کانتاگو به بک‌واردیشن",
+     "t": [
+      "برای مدیریت موقعیت‌ها در آتی‌های انرژی، معامله‌گران باید به طور پیوسته گذار بین کانتاگو و بک‌واردیشن را زیر نظر داشته باشند. بازدهی چرخشی (Roll Yield) بازدهی ضمنی حاصل از چرخاندن (Roll) یک قرارداد در حال انقضای ماه اول به یک قرارداد ماه دوم است.",
+      "هنگامی که بازار در حالت بک‌واردیشن قرار دارد، قراردادهای با سررسید طولانی‌تر با دیسکانت نسبت به قراردادهای نزدیک‌تر معامله می‌شوند. معامله‌گری که موقعیت خرید (Long) آتی دارد، با فروش قرارداد گرون‌تر در حال انقضا و خرید قرارداد ارزان‌تر ماه دوم، موقعیت خود را می‌چرخاند و بازدهی چرخشی مثبتی را تثبیت می‌کند.",
+      "برعکس، در حالت کانتاگو، قرارداد ماه دوم با پریمیوم نسبت به ماه اول معامله می‌شود. چرخاندن یک موقعیت Long به جلو مستلزم ارزان فروختن و گران خریدن است که بازدهی چرخشی منفی (Roll Drag) ایجاد می‌کند و به مرور زمان سرمایه را فرسایش می‌دهد.",
+      "برای محاسبه بازدهی رفاهی سالانه ضنفی از قیمت‌های مشاهده‌شده بازار، معامله‌گران مابه‌التفاوت خالص بین نرخ بدون ریسک، هزینه‌های انبارداری فیزیکی و بازدهی چرخشی سالانه به دست آمده از اسپرد تقویمی قرارداد را استخراج می‌کنند.",
+      "تفاوت بین آتی ماه اول و ماه دوم را به صورت روزانه دنبال کنید. تعریض سریع پریمیوم ماه اول نسبت به ماه‌های آتی، سیگنالی از گسترش بازدهی رفاهی فیزیکی، پیش از انتشار آمار رسمی موجودی‌ها است."
+     ]
+    },
+    {
+     "h": "مثال کاربردی: محاسبه بازدهی رفاهی ضمنی و بازدهی چرخشی در آتی نفت Brent",
+     "t": [
+      "یک سناریوی بازار را با استفاده از قیمت پایانی امروز نفت خام Brent در 90.65 USD به ازای هر بشکه در نظر بگیرید.",
+      "برای ارزیابی بازدهی چرخشی سالانه نشده یک ماهه از چرخاندن یک موقعیت Long به قرارداد ماه دوم، اسپرد را بر قیمت خرید ماه دوم تقسیم کنید.",
+      "سپس، پارامترهای تامین مالی و انبارداری را لحاظ کنید. با استفاده از بازدهی اوراق ۱۰ ساله خزانه‌داری آمریکا در 5.028% به عنوان بنچمارک نرخ بدون ریسک سالانه و با فرض هزینه انبارداری فیزیکی فرضی 1.50 USD به ازای هر بشکه در سال (که معادل 1.65% قیمت نقدی است)، مجموع هزینه‌های نگهداری را محاسبه کنید.",
+      "این بازدهی رفاهی بالا تایید می‌کند که کمیابی فیزیکی به شدت بر هزینه‌های تامین مالی نرخ بهره غلبه دارد.",
+      "برای حسابداری ریسک روی یک قرارداد استاندارد 1000 بشکه‌ای، ارزش اسمی کل قرارداد در قیمت‌های نقدی فعلی 90650 USD است.",
+      "هنگام ارزیابی بازدهی چرخشی آتی، همیشه حرکت خالص قیمت را از اجزای بازدهی چرخشی تفکیک کنید تا از تفسیر نادرست افت ارزش قرارداد به عنوان افزایش قیمت نقدی جلوگیری شود."
+     ]
+    },
+    {
+     "h": "ریسک‌ها و دام‌های اجرایی: فشار نقدینگی ماه اول و سیگنال‌های کاذب",
+     "t": [
+      "حملات پهپادی در نزدیکی بنادری مانند بصره می‌تواند صادرات نفت را متوقف کند.",
+      "مطالعه‌ای نشان داد که قیمت‌های نقدی تنها زمانی به سطح قیمت‌های آتی بازمی‌گردند که بک‌واردیشن شدید باشد.",
+      "در رژیم‌های نرخ بهره بالا، نگهداری حساب‌های مارجین نقدی بدون بهره، افت سرمایه‌ای ایجاد می‌کند. با قرار داشتن بازدهی اوراق ۱۰ ساله خزانه‌داری در 5.028%، موقعیت‌های آتی بدون وثیقه هزینه فرصت بالایی در مقایسه با بازدهی نقدینگی بدون ریسک متحمل می‌شوند."
+     ]
+    }
+   ],
+   "checklist": [
+    "اسپردهای تقویمی روزانه بین قراردادهای ماه اول و ماه دوم را برای رصد تغییرات ساختار زمانی دنبال کنید.",
+    "هزینه‌های نگهداری کوتاه‌مدت را در برابر شاخص‌های نرخ بهره فعلی مانند بازدهی 5.028% اوراق ۱۰ ساله خزانه‌داری آمریکا بنچمارک کنید.",
+    "بازدهی رفاهی سالانه ضمنی را محاسبه کنید تا مشخص شود آیا کمیابی فیزیکی از هزینه‌های تامین مالی فراتر رفته است یا خیر.",
+    "گزارش‌های اختلال در صادرات فیزیکی از بنادر منطقه‌ای را قبل از ورود به معاملات اسپرد بک‌واردیشن تایید کنید.",
+    "یک مطالعه نشان می‌دهد که بازارهای آتی کالای معکوس (بک‌واردیشن) در طول دوره‌های نوسان بالا که توسط شوک‌های سراسری بازار هدایت می‌شوند، دارای رابطه مثبت بازدهی-نوسان هستند."
+   ],
+   "mistakes": [
+    "اشتباه گرفتن تحرکات قیمتی کوتاه‌مدت با بک‌واردیشن پایدار و مبتنی بر موجودی.",
+    "نادیده گرفتن نرخ‌های بهره بدون ریسک (بنچمارک بازدهی 5.028%) هنگام محاسبه هزینه خالص نگهداری موقعیت‌های خرید (Long) آتی.",
+    "به تاخیر انداختن چرخاندن موقعیت‌ها تا روز انقضا، که منجر به لغزش قیمتی (Slippage) شدید در اجرای معامله با تبخیر نقدینگی ماه اول در طول گلوگاه‌های عرضه می‌شود.",
+    "فرض اینکه همبستگی تاریخی بازده سهام و کالا در طول دوره‌های فشار تورم بالای کلان اقتصادی ثابت می‌ماند."
+   ],
+   "terms": [
+    [
+     "Backwardation",
+     "حالت ساختار زمانی بازار که در آن قراردادهای نقدی یا آتی نزدیک با قیمت‌های بالاتری نسبت به قراردادهای آتی دورتر معامله می‌شوند."
+    ],
+    [
+     "Roll Yield",
+     "بازدهی حاصل از فروش یک قرارداد آتی در حال انقضا و خرید یک قرارداد ارزان‌تر دورتر در یک بازار بک‌واردیشن."
+    ],
+    [
+     "Convenience Yield",
+     "مزیت غیرنقدی حاصل شده برای دارندگان موجودی کالای فیزیکی در طول کمبودهای عرضه."
+    ],
+    [
+     "Theory of Storage",
+     "یک نظریه اقتصادی که اسپرد بین قیمت‌های نقدی و آتی را از طریق نرخ‌های بهره، هزینه‌های انبارداری و بازدهی رفاهی توضیح می‌دهد."
+    ]
+   ]
+  },
+  "ckb": {
+   "title": "پێکهاتەی ماوەیی گرێبەستەکانی داهاتووی کاڵاکان و قازانجی ڕول لە کاتی پچڕانی خستنەڕوودا",
+   "dek": "شیکارییەکی تەکنیکی بۆ قازانجی ئاسانکاری، تێچووەکانی دابینکردنی دارایی، و دینامیکی کەوانە بۆ مامەڵەکارانی وزە کە لە ژێر پچڕانی توندی بازاڕی فیزیایی و ڕێژەی بەرزی سووددا کار دەکەن.",
+   "sections": [
+    {
+     "h": "زەمینە: هێرشەکان بۆ سەر کەشتییە نەوتهەڵگرەکانی ڕۆژهەڵاتی ناوەڕاست و کەوانەی گرێبەستەکانی داهاتووی نەوت بۆ ساڵی 2026",
+     "t": [
+      "پچڕانی توندی خستنەڕووی فیزیایی لە ڕێڕەوە گرنگەکانی کەشتیوانی لە ڕۆژهەڵاتی ناوەڕاست لە کۆتایی کانوونی یەکەمی 2026دا ڕووی دا. لە 23ی کانوونی یەکەمی 2026، هێرشی فڕۆکەی بێفڕۆکەوان سێ کەشتی نەوتهەڵگری لە نزیک بەندەری بەسرە کردە ئامانج، کە عێراقی ناچار کرد هەناردەکردنی نەوت بوەستێنێت. سەرۆک وەزیرانی عێراق Ali al-Zaidi لیژنەیەکی لێکۆڵینەوەی پێکهێنا کە پشتڕاستی کردەوە هێرشەکان لە ناو خاکی عێراقەوە دەستیان پێ نەکردووە، هاوکات ڕێنمایی بەرپرسانی کرد سەردانی ئێران بکەن بۆ لێکۆڵینەوە لە هۆکارەکان.",
+      "ئاڵۆزییەکان لە 24ی کانوونی یەکەمی 2026دا بەردەوام بوون، کاتێک ڕاپۆرت درا کە چوار کەشتی نەوتهەڵگر لە تەنگەی هورمزدا ئاگریان گرتووە. لە هەمان کاتدا، هێزەکانی حوسی بەرپرسیارێتی هێرشکردنە سەر سێ شوێنی وزەیان لە عەرەبستانی سعودیە لە ئەستۆ گرت، لەوانە ڕیاز-ی پایتەخت و بەندەری یەنبووع لە دەریاکەی سوور. عەرەبستانی سعودیە ڕایگەیاند کە هێزەکانی مووشەکێکی بالیستییان تەقاندووەتەوە کە بەرەو بەشی ڕۆژهەڵاتی شانشینەکە ئاڕاستە کرابوو و چوار فڕۆکەی بێفڕۆکەوانیان خستووەتە خوارەوە کە ڕیازیان کردبووە ئامانج.",
+      "ئەم ئاستەنگانەی کەشتیوانی فیزیایی کارلێکیان لەگەڵ ڕێژە بەرزەکانی سوودی دراودا کرد. لە 23ی کانوونی یەکەمی 2026، قازانجی 10 ساڵەی گەنجینەی ئەمریکا لە سەر 5.028% داخرابوو، دوای ئەوەی چوو بووە سەرووی 5.02% کاتێک پێوەری نرخی خەرجییەکانی بەکاربردنی کەسی نیشانی دا کە هەڵاوسانی ساڵانەی کانوونی دووەم لە سەر 3.8% بووە (لە سەرووی خەمڵاندنی تێکڕای 3.7%) و PCEی سەرەکی لە بەرزترین ئاستی سێ ساڵەی خۆیدا بوو لە 3.4%. دوابەدوای داتاکانی هەڵاوسان، بازاڕەکانی بڕیاری Kalshi Fed ئەگەری شاراوەی بازاڕیان بە ڕێژەی 85.4% بۆ بەرزکردنەوەی ڕێژەی سوود بە بڕی 25 خاڵی بنەڕەتی لە کۆبوونەوەی 27ی کانوونی دووەمی 2027دا نیشان دا، کە مەودای ئامانجی ئێستا لە نێوان 4.0–4.25%دایە.",
+      "لە ناو ئەم دۆخانەی خستنەڕوو و ماکرۆئابوورییەدا، نرخەکانی داخرانی بازاڕی وزە و کاڵاکان لە 23ی کانوونی یەکەمی 2026دا هەڵبەزودابەزێکی بەرچاویان نیشان دا. نەوتی خاوی Brent لە سەر 90.65 USD بۆ هەر بەرمیلێک داخرابوو، نەوتی خاوی WTI لە سەر 81.29 USD بۆ هەر بەرمیلێک داخرابوو، گرێبەستەکانی داهاتووی زێڕی COMEX لە سەر 3618.6 USD بۆ هەر ئۆنسەیەک داخرابوو، و پێوەری دۆلاری ئەمریکی لە 106.37دا بوو."
+     ]
+    },
+    {
+     "h": "تیۆری کۆگا: شیکردنەوەی ڕێژەکانی سوود، تێچووی کۆگا، و قازانجی ئاسانکاری",
+     "t": [
+      "پەیوەندی نێوان نرخەکانی نەقد و نرخەکانی داهاتوو لە ماوە جیاوازەکانی بەسەرچوونی گرێبەستەکاندا پێکهاتەی ماوەیی کاڵا دەستنیشان دەکات. تیۆری کۆگا ڕوونکردنەوە دەدات بۆ بنەمای کاڵا—کە پێناسە دەکرێت وەکو جیاوازی نێوان نرخەکانی داهاتوو و نرخەکانی نەقد—لە ڕووی گۆڕانکارییەکانی سوود، تێچووی کۆگاکردن، و قازانجی ئاسانکاری، و بەڵگەی گۆڕانکاری دەدۆزێتەوە لە وەڵامی ڕێژەکانی سوود و وەرزیبوون لە قازانجی ئاسانکاریدا.",
+      "لە ژێر تیۆری کلاسیکی کۆگادا، هێشتنەوەی کۆگای فیزیایی سوودێکی نادارایی دەبەخشێت کە بە قازانجی ئاسانکاری ناسراوە. ئەم قازانجە نوێنەرایەتی بەهای کارگێڕی هێشتنەوەی کۆگای فیزیایی دەکات بۆ ڕێگریکردن لە وەستانی بەرهەمهێنان یان دابینکردنی کەمیی دەستبەجێی ناوچەیی لە کاتی شۆکە نەچاوانەکانی خستنەڕوودا.",
+      "تێچووی هەڵگرتنی کۆگا بۆ بەروارێکی داهاتوو دوو پێکهاتەی نەقدی سەرەکی لەخۆ دەگرێت: تێچووی هەڵگرتنی دارایی (کە لەلایەن ڕێژەکانی دیاریکراوی سوودی کورتخایەنی بێ مەترسییەوە بەڕێوە دەبرێت) و کرێی کۆگاکردنی فیزیایی (کۆگا، دڵنیایی، و مامەڵەکردن). کاتێک ڕێژەی دابینکردنی دارایی بەرز دەبێتەوە—وەکو گەیشتنی قازانجی 10 ساڵە بە 5.028%—تێچووی سوود بۆ دابینکردنی دارایی کۆگا بە شێوەیەکی بەرچاو بەرز دەبێتەوە.",
+      "کاتێک قازانجی ئاسانکاری نزم دەبێتەوە، ڕێژە بەرزەکانی سوود نرخەکانی داهاتوو دەپڵێشێننە سەرووی نرخەکانی نەقد، و کەوانەیەکی ڕووەو سەر دروست دەکەن کە بە کنتانگۆ ناسراوە. بەڵام، کاتێک پچڕانی فیزیایی وەکو هێرشی کەشتییە نەوتهەڵگرە دەریاییەکان کەمیی توندی ناوچەیی دروست دەکات، قازانجی ئاسانکاری ڕادەستکردنی فیزیایی دەستبەجێ زۆر بەرز دەبێتەوە. کاتێک قازانجی ئاسانکاری لە کۆی ڕێژەی سوودی دارایی و تێچووی کۆگاکردن زیاتر دەبێت، پێکهاتەی ماوەیی دەگۆڕێت بۆ کەوانەیەکی پێچەوانە کە بە باکواردەیشن ناسراوە، کە تێیدا نرخەکانی نەقد و مانگی یەکەم بە پریمیۆمێک مامەڵەیان پێوە دەکرێت بەراورد بە گرێبەستە داهاتووە درێژخایەنەکان."
+     ]
+    },
+    {
+     "h": "توێژینەوەکان چی دەڵێن: بەڵگەی ئەزموونی لەسەر قازانجی ڕول وەکو لێخوڕێکی سەرەکیی گەڕانەوە",
+     "t": [
+      "توێژینەوەیەک پێوەرێکی بەکێشی یەکسانی گەڕانەوەی مانگانەی گرێبەستەکانی داهاتووی کاڵاکانی لە تەممووزی 1959 تا کانوونی یەکەمی 2004 پشکنی، و دەریخست کە گرێبەستەکانی داهاتووی کاڵاکان بە تەواوی زامەنکراو لە مێژوودا هەمان گەڕانەوە و ڕێژەی Sharpeیان پێشکەش کردووە وەکو پشکەکانی ئەمریکا لە کاتێکدا پەیوەندی نەرێنییان لەگەڵ گەڕانەوەی پشک و بەڵگەنامەکانی قەرز و پەیوەندی ئەرێنییان لەگەڵ هەڵاوساندا نیشان داوە.",
+      "توێژینەوەیەک نیشانی دا کە لە کاتێکدا تێکڕای مێژوویی گەڕانەوەی زیادەی ساڵانەی گرێبەستی داهاتووی کاڵای تاکەکەسی نزیکەی سفر بووە، کۆرتفۆلیۆیەکی هاوسەنگکراوەی گرێبەستەکانی داهاتووی کاڵاکان دەتوانێت ئەنجامدانی هاوشێوەی پشک بەدەست بهێنێت.",
+      "سەبارەت بە بنەماکانی بازاڕی فیزیایی، توێژینەوەیەک نیشانی دا کە قازانجی ئاسانکاری مێژوویی بۆ نەوتی خاو تێکڕا نزیکەی 18%ی نرخی نەوت بووە لە ئاداری 1989 تا تشرینی دووەمی 2014، کە بە ڕێژەیەکی کەمبووەوە کەمی کردووە کاتێک ئاستی کۆگا دەچێتە سەرەوە. بۆ پشگیری ئەم میکانیزمەی گواستنەوە، توێژینەوەیەک ئاستی کۆگای وەکو کەناڵی گواستنەوەی مەترسی سیاسەتی کەشوهەوا لە ژێر تیۆری کۆگادا دەستنیشان کرد.",
+      "پێکهاتەی بازاڕیش دینامیکی گەڕانەوە دەگۆڕێت لە کاتی شۆکە هەڵبەزودابەزدارەکاندا. توێژینەوەیەک لە ساڵی 2015/2016دا کە شیکاری بۆ گرێبەستەکانی داهاتووی کاڵاکان کرد دەریخست کە بازاڕەکانی گرێبەستەکانی داهاتووی کاڵای ئاسایی (پێچەوانە) پەیوەندییەکی گەڕانەوە-هەڵبەزودابەزی نەرێنی (ئەرێنی)یان لەخۆگرتووە. سەرەڕای ئەوەش، توێژینەوە ئاماژەی بەوە دا کە نرخەکانی نەقد بە پلەی یەکەم دەگەڕێنەوە بۆ تێکڕای نرخەکانی داهاتوو کاتێک باکواردەیشن توند دەبێت، لە کاتێکدا توێژینەوەیەکی تر سەلماندی کە بەستنەوەی بەهێز لەگەڵ بازاڕی داهاتوودا دەتوانێت هەڵبەزودابەزی نرخی نەقد ناجێگیر بکات.",
+      "بۆ دەستبەسەرداگرتنی ئەم ناکارامەیییە پێکهاتەییانە، توێژینەوەیەک لە ساڵی 2014دا ستراتیژییەکی چەندایەتی سێ فلتەری پێشنیاز کرد. بە فلتەرکردنی هاوئاستی گرێبەستەکان لەسەر بنەمای مۆمێنتۆم، قازانجی ڕول، و هەڵبەزودابەزی تایبەتی نزم، ستراتیژییەکە ڕێژەی Sharpeی پێنج ئەوەندەی پێوەری S&P-GSCI لە ماوەی نموونەیی 1985 تا 2011 بەدەست هێنا."
+     ]
+    },
+    {
+     "h": "ئاراستەکردنی ڕژێمەکانی پێکهاتەی ماوەیی: دەستنیشانکردنی گواستنەوەکان لە کنتانگۆوە بۆ باکواردەیشن",
+     "t": [
+      "بۆ بەڕێوەبردنی پۆزیشنەکان لە گرێبەستەکانی داهاتووی وزەدا، مامەڵەکاران دەبێت بە بەردەوامی چاودێری گواستنەوەکانی نێوان کنتانگۆ و باکواردەیشن بکەن. قازانجی ڕول بریتییە لە گەڕانەوەی شاراوە کە دروست دەبێت لە ڕولکردنی گرێبەستێکی بەسەرچووی مانگی یەکەم بۆ ناو گرێبەستێکی مانگی دووەم.",
+      "کاتێک بازاڕ لە دۆخی باکواردەیشندایە، گرێبەستە درێژخایەنەکان بە داشکاندنەوە مامەڵەیان پێوە دەکرێت بەراورد بە گرێبەستە کورتخایەنەکان. مامەڵەکارێک کە پۆزیشنێکی درێژی گرێبەستەکانی داهاتووی هەیە بە فرۆشتنی گرێبەستە بەسەرچووە بەرزترەکەی نرخ و کڕینی گرێبەستی هەرزانتری مانگی دووەم ڕول بەرەو پێشەوە دەکات، کە گەڕانەوەیەکی ئەرێنی ڕول دەستەبەر دەکات.",
+      "بە پێچەوانەوە، لە کنتانگۆدا، گرێبەستی مانگی دووەم بە پریمیۆمێک مامەڵەی پێوە دەکرێت بەرامبەر مانگی یەکەم. ڕولکردنی پۆزیشنێکی درێژ بەرەو پێشەوە پێویستی بە فرۆشتن بە نزمی و کڕین بە بەرزییە، کە گەڕانەوەیەکی نەرێنی ڕول دروست دەکات کە بە بەردەوامی سەرمایە بە تێپەڕبوونی کات دادەڕووشێنێت.",
+      "بۆ هەژمارکردنی قازانجی ئاسانکاری ساڵانەی شاراوە لە نرخەکانی بینراوی بازاڕ، مامەڵەکاران جیاوازی پوختەی نێوان ڕێژەی بێ مەترسی، تێچووی کۆگاکردنی فیزیایی، و قازانجی ساڵانەی ڕول کە لە سپڕێدی ڕۆژژمێری گرێبەستەکەوە بەدەست هاتبوو دەردەهێنن.",
+      "ڕۆژانە چاودێری جیاوازی نێوان گرێبەستەکانی داهاتووی مانگی یەکەم و مانگی دووەم بکە. فراوانبوونی خێرای پریمیۆمی مانگی یەکەم بەراورد بە مانگە پاشخراوەکان ئاماژەیە بۆ فراوانبوونی قازانجی ئاسانکاری فیزیایی پێش بڵاوبوونەوەی ئامارە فەرمییەکانی کۆگا."
+     ]
+    },
+    {
+     "h": "نموونەی کارپێکراو: هەژمارکردنی قازانجی ئاسانکاری شاراوە و گەڕانەوەی ڕول لەسەر گرێبەستەکانی داهاتووی Brent",
+     "t": [
+      "سەیری سیناریۆیەکی بازاڕ بکە بە بەکارهێنانی نرخی داخرانی ئامادەی ئەمڕۆی نەوتی خاوی Brent بە 90.65 USD بۆ هەر بەرمیلێک.",
+      "بۆ هەڵسەنگاندنی گەڕانەوەی ڕولی ساڵانەنەکراوی یەک مانگی لە ڕولکردنی پۆزیشنێکی درێژ بۆ ناو گرێبەستی مانگی دووەم، سپڕێدەکە دابەشی نرخی کڕینی مانگی دووەم بکە.",
+      "دوای ئەوە، پارامیتەرەکانی دابینکردنی دارایی و کۆگاکردن تێکەڵ بکە. بە بەکارهێنانی قازانجی 10 ساڵەی گەنجینەی ئەمریکا بە 5.028% وەکو پێوەری ڕێژەی بێ مەترسی ساڵانە و بە فەرزی تێچووی خەمڵێنراوی کۆگاکردنی فیزیایی بە 1.50 USD بۆ هەر بەرمیلێک لە ساڵێکدا (کە یەکسانە بە 1.65%ی نرخی نەقد)، کۆی تێچووەکانی هەڵگرتن هەژمار بکە.",
+      "ئەم قازانجە بەرزەی ئاسانکاری پشتڕاستی دەکاتەوە کە کەمیی فیزیایی بە توندی زاڵە بە سەر تێچووەکانی دابینکردنی دارایی ڕێژەی سووددا.",
+      "بۆ ئەژمارکردنی مەترسی لە سەر گرێبەستێکی ستانداردی 1000 بەرمیلی، کۆی بەهای ناوی گرێبەستەکە لە نرخەکانی نەقدی ئێستادا 90650 USDە.",
+      "کاتێک هەڵسەنگاندن بۆ گەڕانەوەکانی ڕولی داهاتوو دەکەیت، هەمیشە جوڵەی تاقانەی نرخ لە پێکهاتەکانی قازانجی ڕول جیا بکەرەوە بۆ ڕێگریکردن لە لێکدانەوەی هەڵە بۆ داخورانی گرێبەست وەکو بەرزبوونەوەی نرخی نەقد."
+     ]
+    },
+    {
+     "h": "مەترسییەکانی جێبەجێکردن و کەموکوڕییەکان: کەمبوونەوەی نەقدینەی مانگی یەکەم و ئاماژە ساختەکان",
+     "t": [
+      "هێرشەکانی فڕۆکەی بێفڕۆکەوان لە نزیک بەندەرەکانی وەکو بەسرە دەتوانن هەناردەکردنی نەوت بوەستێنن.",
+      "توێژینەوەیەک دۆزییەوە کە نرخەکانی نەقد تەنها کاتێک دەگەڕێنەوە بۆ ئاستەکانی نرخی داهاتوو کە باکواردەیشن توند بێت.",
+      "لە ڕژێمەکانی ڕێژەی بەرزی سووددا، هێشتنەوەی هەژمارەکانی مارجینی نەقدی بێ سوود تێچوویەکی سەرمایەی بەرچاو دروست دەکات. لەگەڵ قازانجی 10 ساڵەی گەنجینە لە 5.028%دا، پۆزیشنە زامەننەکراوەکانی گرێبەستەکانی داهاتوو تێچووی دەرفەتی بەرزیان لەسەرە بەراورد بە قازانجەکانی نەقدی بێ مەترسی."
+     ]
+    }
+   ],
+   "checklist": [
+    "ڕۆژانە چاودێری سپڕێدەکانی ڕۆژژمێری نێوان گرێبەستەکانی مانگی یەکەم و مانگی دووەم بکە بۆ شوێنکەوتنی گۆڕانکارییەکانی پێکهاتەی ماوەیی.",
+    "تێچووەکانی هەڵگرتنی کورتخایەن بەراورد بکە بە ئاماژەدەرەکانی ئێستای ڕێژەی سوود وەکو قازانجی 10 ساڵەی گەنجینەی ئەمریکا بە 5.028%.",
+    "قازانجی ئاسانکاری ساڵانەی شاراوە هەژمار بکە بۆ دیاریکردنی ئەوەی ئایا کەمیی فیزیایی لە تێچووەکانی دابینکردنی دارایی زیاترە.",
+    "پشتڕاستی ڕاپۆرتەکانی پچڕانی هەناردەکردنی فیزیایی لە بەندەرە دیاریکراوەکانی ناوچەکە بکەرەوە پێش چوونە ناو مامەڵەکانی سپڕێدی باکواردەیشن.",
+    "توێژینەوەیەک پێشنیازی ئەوە دەکات کە بازاڕەکانی گرێبەستەکانی داهاتووی کاڵای پێچەوانە پەیوەندییەکی گەڕانەوە-هەڵبەزودابەزی ئەرێنییان لەخۆگرتووە لە ماوەکانی هەڵبەزودابەزی بەرزدا کە لەلایەن شۆکە سەراپۆشەکانی بازاڕەوە لێخوڕدراون."
+   ],
+   "mistakes": [
+    "تێکەڵکردنی جوڵەکانی کورتخایەنی نرخ لەگەڵ باکواردەیشنی بەردەوام و سەرچاوەگرتوو لە کۆگاوە.",
+    "پشتگوێخستنی ڕێژەکانی سوودی بێ مەترسی (پێوەری قازانجی 5.028%) کاتێک تێچووی پوختەی هەڵگرتنی پۆزیشنە درێژەکانی گرێبەستەکانی داهاتوو هەژمار دەکەیت.",
+    "دواخستنی ڕولکردنی پۆزیشنەکان تا ڕۆژی بەسەرچوون، کە دەبێتە هۆی خلیسقانی زۆری جێبەجێکردن کاتێک نەقدینەی مانگی یەکەم هەڵدەفڕێت لە کاتی ئاستەنگەکانی خستنەڕوودا.",
+    "فەرزی ئەوەی کە پەیوەندییەکانی مێژوویی گەڕانەوەی پشک-کاڵا بە جێگیری دەمێننەوە لە ماوەکانی پەستانی بەرزی هەڵاوسانی ماکرۆئابووریدا."
+   ],
+   "terms": [
+    [
+     "Backwardation",
+     "دۆخێکی پێکهاتەی ماوەیی بازاڕە کە تێیدا نرخەکانی نەقد یان گرێبەستەکانی داهاتووی دەستبەجێ بە نرخەکانی بەرزتر مامەڵەیان پێوە دەکرێت بەراورد بە گرێبەستەکانی داهاتووی پاشخراو."
+    ],
+    [
+     "Roll Yield",
+     "ئەو گەڕانەوەیەی دروست دەبێت لە فرۆشتنی گرێبەستێکی داهاتووی بەسەرچوو و کڕینی گرێبەستێکی پاشخراوی هەرزانتر لە بازاڕێکی باکواردەیشندا."
+    ],
+    [
+     "Convenience Yield",
+     "ئەو سوودە ناداراییەی وەردەگیرێت لەلایەن هەڵگرانی کۆگای فیزیایی کاڵاوە لە کاتی کەمیی خستنەڕوودا."
+    ],
+    [
+     "Theory of Storage",
+     "تیۆرییەکی ئابوورییە کە ڕوونکردنەوە دەدات بۆ سپڕێدی نێوان نرخەکانی نەقد و داهاتوو لە ڕێگەی ڕێژەکانی سوود، تێچووی کۆگاکردن، و قازانجی ئاسانکارییەوە."
+    ]
+   ]
+  }
+ },
+ "refs": [
+  {
+   "kind": "news",
+   "title": "Drone attacks target three oil tankers near Basra, Iraq halts oil exports",
+   "url": "https://www.aljazeera.com/news/2026/12/23/drone-attacks-target-three-oil-tankers-near-basra-iraq-halts-oil-exports?traffic_source=rss",
+   "publisher": "Al Jazeera Economy",
+   "date": "2026-12-23",
+   "excerpt": "Headline published by Al Jazeera Economy on 2026-12-23T19:50: Drone attacks target three oil tankers near Basra, Iraq halts oil exports. The article's own text: A security official tells Al Jazeera Iraq is unable to export oil as drone attacks escalate near the port of Basra. x whatsapp-stroke copylink google Add Al Jazeera on Google info A drone view shows oil tankers loading crude oil at the Basra Oil Terminal in Iraqi territorial waters, off the coast of Basra, Iraq [File: Mohammed Aty/Reuters] By Al Jazeera Staff Published On 23 Dec 2026 23 Dec 2026 Three oil tankers have been attacked by drones near the Basra port in southern Iraq, an Iraqi security official told Al Jazeera. The security source said Iraq was unable to export oil on Wednesday due to the escalating attacks on oil tankers. The Basra Provincial Council said that an investigative committee established by Iraqi Prime Minister Ali al-Zaidi confirmed the attacks did not originate from within Iraqi territory. Al-Zaidi has also ordered officials to travel to Iran to investigate “causes and motives”. Wednesday’s attacks came shortly after the prime minister had directed the formation of two committees to follow up on similar incidents on Tuesday, when at least two oil tankers were attacked in the port of Basra and territorial waters. The intensified shipping attacks over the past two days have followed Monday’s killing in Iraq of members of Iran’s Islamic Revolutionary Guard Corps. ‌⁠Tehran blamed the United States for the killings, and al-Zaidi condemned them as a…",
+   "checked": {
+    "at": "2026-12-25T15:20:30+00:00",
+    "status": 200
+   },
+   "n": 1
+  },
+  {
+   "kind": "news",
+   "title": "Saudi forces down missile, drones as Houthis claim hits on energy sites",
+   "url": "https://www.aljazeera.com/news/2026/12/24/saudi-forces-down-missile-drones-as-houthis-claim-hits-on-energy-sites?traffic_source=rss",
+   "publisher": "Al Jazeera Economy",
+   "date": "2026-12-24",
+   "excerpt": "Headline published by Al Jazeera Economy on 2026-12-24T04:36: Saudi forces down missile, drones as Houthis claim hits on energy sites. The article's own text: Houthis claim attacks on 3 energy sites in Saudi Arabia after strikes hit Sanaa, al-Jawf, Taiz, Saada, Ibb, Dhale, Lahj. x whatsapp-stroke copylink google Add Al Jazeera on Google info Firefighters and civilians put out a fire following an airstrike on the Noor Al-Asimah market, a clothing and fabric market, in the Bani Al-Harith district of Sanaa, Yemen, Wednesday, Dec. 23, 2026 [Osamah Abdulrahman/AP] By Al Jazeera Staff Published On 24 Dec 2026 24 Dec 2026 Saudi Arabia has said its forces have shot down a Houthi missile and several drones, as the Iran-backed group claimed attacks on three energy sites in the kingdom, including the capital, Riyadh, and the Red Sea port of Yanbu. The claims on Thursday came as fighting raged in Yemen, with air strikes reported in the Houthi-held capital, Sanaa, and rebel fighters battling Yemeni government forces aligned with the internationally recognised government for control of the city of Taiz. Saudi Arabia backs the Yemeni government and is supporting its ground offensive with an air campaign. Turki al-Maliki, the spokesperson for the Saudi-led coalition, said Saudi forces intercepted a ballistic missile fired by the Houthis towards the eastern part of the kingdom. “Debris from the interception fell without causing any injuries,” he wrote on X. Hours earlier, he said Saudi forces had intercepted four Houthi drones fired at Riyadh.…",
+   "checked": {
+    "at": "2026-12-25T15:20:29+00:00",
+    "status": 200
+   },
+   "n": 2
+  },
+  {
+   "kind": "news",
+   "title": "Iran war live: Houthi drones target Riyadh; 4 tankers ablaze in Hormuz",
+   "url": "https://www.aljazeera.com/news/liveblog/2026/12/24/iran-war-live-houthi-drones-target-riyadh-four-tankers-ablaze-in-hormuz?traffic_source=rss",
+   "publisher": "Al Jazeera Economy",
+   "date": "2026-12-24",
+   "excerpt": "Headline published by Al Jazeera Economy on 2026-12-24T00:00: Iran war live: Houthi drones target Riyadh; 4 tankers ablaze in Hormuz. The article's own text: These were the updates on the US-Israel war on Iran from Thursday, December 24, 2026. play video Video Duration 01 minutes 33 seconds play-arrow 01:33 International Stabilisation Force to deploy in Gaza by February, official says x whatsapp-stroke copylink google Add Al Jazeera on Google info This live page is now closed. You can continue to follow our coverage here .",
+   "checked": {
+    "at": "2026-12-25T15:20:29+00:00",
+    "status": 200
+   },
+   "n": 3
+  },
+  {
+   "kind": "data",
+   "title": "US 10-year yield — US 10-year yield · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/%5ETNX/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-23",
+   "excerpt": "US 10-year yield (%), source US 10-year yield · Yahoo Finance: daily close 5.028 on 2026-12-23; change over 1 day: 0.34%; change over 1 week: 2.72%; change over 1 month: 2.24%; change over 1 year: 20.6%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-25T15:19:48+00:00",
+    "status": 200
+   },
+   "n": 4
+  },
+  {
+   "kind": "data",
+   "title": "Fed decision markets — Kalshi",
+   "url": "https://kalshi.com/markets/kxfeddecision",
+   "publisher": "kalshi.com",
+   "date": "2026-12-25",
+   "excerpt": "Fed funds target range 4.0–4.25%. Market-implied odds for the next meetings: [{\"date\": \"2027-01-27\", \"odds\": {\"hike 25bp\": 85.4, \"hold\": 12.2, \"hike more than 25bp\": 1.5}}, {\"date\": \"2027-03-17\", \"odds\": {\"hike 25bp\": 60.0, \"hold\": 34.6, \"cut 25bp\": 3.4}}] (values are market-implied probabilities in % on Kalshi).",
+   "checked": {
+    "at": "2026-12-25T15:20:29+00:00",
+    "status": 429
+   },
+   "n": 5
+  },
+  {
+   "kind": "news",
+   "title": "Fed's preferred inflation gauge was 3.8% in November, higher than expected, adding to pressure on Fed",
+   "url": "https://www.cnbc.com/2026/12/23/pce-inflation-november.html",
+   "publisher": "CNBC Markets",
+   "date": "2026-12-23",
+   "excerpt": "Headline published by CNBC Markets on 2026-12-23T13:37: Fed's preferred inflation gauge was 3.8% in November, higher than expected, adding to pressure on Fed. The article's own text: Economists polled by Dow Jones expected November PCE inflation to be flat month over month but rise 3.7% year over year. Livestream Menu Make It select USA INTL Livestream Search quotes, news & videos Livestream Watchlist SIGN IN Create free account Markets Business Investing Tech Politics & Policy Video Watchlist Investing Club PRO Livestream Menu Inflation remained elevated in November as core inflation hit a multiyear high, placing more pressure on the Federal Reserve to keep raising rates in the new year. The personal consumption expenditures price index , the Fed's preferred inflation gauge, showed a seasonally adjusted annual inflation rate of 3.8%, higher than the 3.7% that economists polled by Dow Jones had expected. October's inflation figure was revised higher to 3.9%. Excluding food and energy, the core PCE rose to a three-year high of 3.4%, the Commerce Department reported Wednesday. The Dow Jones consensus estimate for core inflation was also 3.3%. The core reading is viewed as a more dependable indicator of longer-term trends. U.S. equity futures took a hit after the release of the hotter-than-expected inflation data, while Treasury yields moved higher. The 10-year Treasury note yield rose above 5.02%. Concerns about sticky inflation have weighed on the market this month, with investors fearing that more interest rate hikes from the Fed would spur a slowdown in…",
+   "checked": {
+    "at": "2026-12-25T15:20:30+00:00",
+    "status": 200
+   },
+   "n": 6
+  },
+  {
+   "kind": "data",
+   "title": "Gold (ounce) — COMEX gold futures · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/GC%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-23",
+   "excerpt": "Gold (ounce) (USD/oz), source COMEX gold futures · Yahoo Finance: daily close 3618.6 on 2026-12-23; change over 1 day: 0.31%; change over 1 week: -0.56%; change over 1 month: -0.9%; change over 1 year: -19.04%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-25T15:19:48+00:00",
+    "status": 200
+   },
+   "n": 7
+  },
+  {
+   "kind": "data",
+   "title": "US dollar index — US dollar index (ICE) · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/DX-Y.NYB/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-23",
+   "excerpt": "US dollar index (pts), source US dollar index (ICE) · Yahoo Finance: daily close 106.37 on 2026-12-23; change over 1 day: 0.25%; change over 1 week: -0.23%; change over 1 month: 1.97%; change over 1 year: 8.22%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-25T15:19:48+00:00",
+    "status": 200
+   },
+   "n": 8
+  },
+  {
+   "kind": "data",
+   "title": "WTI crude oil — WTI crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/CL%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-23",
+   "excerpt": "WTI crude oil (USD/bbl), source WTI crude oil · Yahoo Finance: daily close 81.29 on 2026-12-23; change over 1 day: -3.62%; change over 1 week: 3.77%; change over 1 month: 1.4%; change over 1 year: 40.13%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-25T15:19:48+00:00",
+    "status": 200
+   },
+   "n": 9
+  },
+  {
+   "kind": "data",
+   "title": "Brent crude oil — Brent crude oil · Yahoo Finance",
+   "url": "https://finance.yahoo.com/quote/BZ%3DF/",
+   "publisher": "finance.yahoo.com",
+   "date": "2026-12-23",
+   "excerpt": "Brent crude oil (USD/bbl), source Brent crude oil · Yahoo Finance: daily close 90.65 on 2026-12-23; change over 1 day: -3.46%; change over 1 week: 5.19%; change over 1 month: 1.43%; change over 1 year: 46.04%. Figures as recorded by entekhab.net from this source.",
+   "checked": {
+    "at": "2026-12-25T15:19:49+00:00",
+    "status": 200
+   },
+   "n": 10
+  },
+  {
+   "kind": "paper",
+   "title": "Commodity Futures Prices: Some Evidence on Forecast Power, Premiums, and the Theory of Storage",
+   "url": "https://doi.org/10.1086/296385",
+   "publisher": "The Journal of Business",
+   "authors": [
+    "Eugene F. Fama",
+    "Kenneth R. French"
+   ],
+   "date": "1987",
+   "cited_by": 1317,
+   "excerpt": "We examine two models of commodity futures prices. The theory of storage explains the difference between contemporaneous futures and spot prices (the basis) in terms of interest changes, warehousing costs, and convenience yields. We find evidence of variation in the basis in response to both interest rates and seasonals in convenience yields. The second model splits a futures price into an expected premium and a forecast of the maturity spot price. We find evidence of forecast power for 10 of 21 commodities and time-varying expected premiums for five commodities.",
+   "checked": {
+    "at": "2026-12-25T15:20:30+00:00",
+    "status": 302
+   },
+   "n": 11
+  },
+  {
+   "kind": "paper",
+   "title": "Facts and Fantasies about Commodity Futures",
+   "url": "https://doi.org/10.2469/faj.v62.n2.4083",
+   "publisher": "Financial Analysts Journal",
+   "authors": [
+    "Gary Gorton",
+    "K. Geert Rouwenhorst"
+   ],
+   "date": "2006",
+   "cited_by": 1552,
+   "excerpt": "For this study of the simple properties of commodity futures as an asset class, an equally weighted index of monthly returns of commodity futures was constructed for the July 1959 through December 2004 period. Fully collateralized commodity futures historically have offered the same return and Sharpe ratio as U.S. equities. Although the risk premium on commodity futures is essentially the same as that on equities for the study period, commodity futures returns are negatively correlated with equity returns and bond returns. The negative correlation is the result, primarily, of commodity futures' different behavior over a business cycle. Commodity futures are positively correlated with inflation, unexpected inflation, and changes in expected inflation.",
+   "checked": {
+    "at": "2026-12-25T15:20:30+00:00",
+    "status": 302
+   },
+   "n": 12
+  },
+  {
+   "kind": "paper",
+   "title": "The Strategic and Tactical Value of Commodity Futures",
+   "url": "https://doi.org/10.2469/faj.v62.n2.4084",
+   "publisher": "Financial Analysts Journal",
+   "authors": [
+    "Claude B. Erb",
+    "Campbell R. Harvey"
+   ],
+   "date": "2006",
+   "cited_by": 1229,
+   "excerpt": "Investors face numerous challenges when seeking to estimate the prospective performance of a longonly investment in commodity futures. For instance, historically, the average annualized excess return of the average individual commodity futures has been approximately zero and commodity futures returns have been largely uncorrelated with one another. The prospective annualized excess return of a rebalanced portfolio of commodity futures, however, can be \"equity-like.\" Some security characteristics (such as the term structure of futures prices) and some portfolio strategies have historically been rewarded with above-average returns. It is important to avoid naive extrapolation of historical returns and to strike a balance between dependable sources of return and possible sources of return.",
+   "checked": {
+    "at": "2026-12-25T15:20:30+00:00",
+    "status": 302
+   },
+   "n": 13
+  },
+  {
+   "kind": "paper",
+   "title": "Speculation in Commodity Futures Markets, Inventories and the Price of Crude Oil",
+   "url": "https://doi.org/10.5547/01956574.38.5.sbyu",
+   "publisher": "The Energy Journal",
+   "authors": [
+    "Sung Je Byun"
+   ],
+   "date": "2017",
+   "cited_by": 20,
+   "excerpt": "This paper examines the role of inventories in refiners’ gasoline production and develops a structural model of the relationship between crude oil prices and inventories. Using data on inventories and prices of oil futures, I show that convenience yields decrease at a diminishing rate as inventories increase, consistent with the theory of storage. In addition to exhibiting seasonal and procyclical behaviors, I show that the historical convenience yield averages about 18 percent of the oil price from March 1989 to November 2014. Although some have argued that a breakdown of the relationship between crude oil inventories and prices following increased financial investors’ participation after 2004 was evidence of a speculative effect, I find that the proposed price-inventory relationship is stable over time. The empirical evidence indicates that crude oil prices remained tied to oil-market fundamentals such as inventories, suggesting that the contribution of financial investors’ activities was weak.",
+   "checked": {
+    "at": "2026-12-25T15:20:30+00:00",
+    "status": 302
+   },
+   "n": 14
+  },
+  {
+   "kind": "paper",
+   "title": "Commodity Futures Market Conditions and Climate Policy Risk: Evidence From Energy and Metals Markets",
+   "url": "https://doi.org/10.1002/fut.22544",
+   "publisher": "Journal of Futures Markets",
+   "authors": [
+    "Kingsley Etornam Dogah",
+    "Yingying Wu",
+    "Lavinia Rognone"
+   ],
+   "date": "2024",
+   "cited_by": 18,
+   "excerpt": "This study investigates the impact of climate policy uncertainty (CPU) on energy and metal commodity futures markets by employing quantile regression, which accounts for various (bearish, normal, and bullish) markets. Our results reveal that the impact of CPU shocks is heterogeneous and market condition‐specific. Particularly, CPU exerts a significantly negative effect on all commodities, except natural gas, in a bearish market. Under a normal market, the impact of CPU on energy returns varies across commodities whereas for a bullish market, the CPU effect is mixed. The results also reveal natural gas to be a good hedge instrument for climate policy risk. We further conducted channel analysis using the theory of storage and hedging pressure hypothesis. The key finding reveals inventory level as the transmission channel of climate policy risk. Our findings have implications for the inventory management strategies of producers and suggest that regulators should consider market‐based policies in their decarbonization efforts.",
+   "checked": {
+    "at": "2026-12-25T15:20:31+00:00",
+    "status": 302
+   },
+   "n": 15
+  },
+  {
+   "kind": "paper",
+   "title": "The effect of futures markets on the stability of commodity prices",
+   "url": "https://doi.org/10.1016/j.jebo.2022.03.025",
+   "publisher": "Journal of Economic Behavior & Organization",
+   "authors": [
+    "Johan de Jong",
+    "Joep Sonnemans",
+    "Jan Tuinstra"
+   ],
+   "date": "2022",
+   "cited_by": 20,
+   "excerpt": "Do futures markets have a stabilizing or destabilizing effect on commodity prices? The empirical evidence is inconclusive. We try to resolve this question by means of a learning-to-forecast experiment in which a futures market and a spot market are coupled. The strength of the coupling depends positively on the number of speculators on the futures market and negatively on storage costs and speculator risk aversion. We find that the spot price volatility changes non-monotonically with the strength of the coupling, resulting in a stabilizing effect on spot prices for weakly coupled markets and a destabilizing effect when the coupling with the futures market is strong.",
+   "checked": {
+    "at": "2026-12-25T15:20:30+00:00",
+    "status": 302
+   },
+   "n": 16
+  },
+  {
+   "kind": "paper",
+   "title": "The Return–Volatility Relation in Commodity Futures Markets",
+   "url": "https://doi.org/10.1002/fut.21717",
+   "publisher": "Journal of Futures Markets",
+   "authors": [
+    "Carl Chiarella",
+    "Boda Kang",
+    "Christina Sklibosios Nikitopoulos"
+   ],
+   "date": "2015",
+   "cited_by": 70,
+   "excerpt": "By employing a continuous time multi‐factor stochastic volatility model, the dynamic relation between returns and volatility in the commodity futures markets is analyzed. The model is estimated by using an extensive database of gold and crude oil futures and futures options. A positive relation in the gold futures market and a negative relation in the crude oil futures market subsist, especially over periods of high volatility principally driven by market‐wide shocks. The opposite relation holds over quiet periods typically driven by commodity‐specific effects. According to the proposed convenience yield effect, normal (inverted) commodity futures markets entail a negative (positive) relation. © 2015 Wiley Periodicals, Inc. Jrl Fut Mark 36:127–152, 2016",
+   "checked": {
+    "at": "2026-12-25T15:20:31+00:00",
+    "status": 302
+   },
+   "n": 17
+  },
+  {
+   "kind": "paper",
+   "title": "Why and When do Spot Prices of Crude Oil Revert to Futures Price Levels?",
+   "url": "https://doi.org/10.17016/feds.2005.30",
+   "publisher": "Finance and Economics Discussion Series",
+   "authors": [
+    "Mark W. French"
+   ],
+   "date": "2005",
+   "cited_by": 19,
+   "excerpt": "Recent studies of crude oil price formation emphasize the role of interest rates and convenience yield (the adjusted spot-futures spread), confirming that spot prices mean-revert and normally exceed discounted futures. However, these studies don't explain why such \"backwardation\" is normal. Also, models derived in these studies typically explain only about 1 percent of daily returns, suggesting other factors are important, too. In this paper, I specify a structural oil-market model that links returns to convenience yield, inventory news, and revisions of expected production cost (growth of which is related to backwardation). Although its predictive power is only a marginal improvement, the model fits the data far better. In addition, I find reversion of spot to futures prices only when backwardation is severe. Convenience yield behaves nonlinearly, but price response to convenience yield is also nonlinear. Equivalently, futures are informative about future spot prices only when spot prices substantially exceed futures.",
+   "checked": {
+    "at": "2026-12-25T15:20:31+00:00",
+    "status": 302
+   },
+   "n": 18
+  },
+  {
+   "kind": "paper",
+   "title": "Commodity Strategies Based on Momentum, Term Structure, and Idiosyncratic Volatility",
+   "url": "https://doi.org/10.1002/fut.21656",
+   "publisher": "Journal of Futures Markets",
+   "authors": [
+    "Ana-María Fuertes",
+    "Joëlle Miffre",
+    "Adrián Fernández-Pérez"
+   ],
+   "date": "2014",
+   "cited_by": 89,
+   "excerpt": "This article demonstrates that momentum, term structure, and idiosyncratic volatility signals in commodity futures markets are not overlapping, which inspires a novel triple‐screen strategy. We show that simultaneously buying contracts with high past performance, high roll‐yields, and low idiosyncratic volatility, and shorting contracts with poor past performance, low roll‐yields, and high idiosyncratic volatility yields a Sharpe ratio over the 1985 to 2011 period that is five times that of the S&P‐GSCI. The triple‐screen strategy dominates the double‐screen and individual strategies and this outcome cannot be attributed to overreaction, liquidity risk, transaction costs, or the financialization of commodity futures markets. © 2014 Wiley Periodicals, Inc. Jrl Fut Mark 35:274–297, 2015",
+   "checked": {
+    "at": "2026-12-25T15:20:31+00:00",
+    "status": 302
+   },
+   "n": 19
+  }
+ ],
+ "words": 1340,
+ "read_min": 6,
+ "check": {
+  "supported": 33,
+  "partial": 9,
+  "unsupported": 0,
+  "unchecked": 0,
+  "numbers": 5
+ },
+ "models": {
+  "gemini-3.6-flash": 7
+ },
+ "method": "machine-written from checked sources; every block verified against the sources it cites",
+ "series": {
+  "days": 126,
+  "lines": [
+   {
+    "id": "OIL",
+    "name": "WTI oil",
+    "unit": "USD/bbl",
+    "source": "FRED DCOILWTICO",
+    "url": "https://fred.stlouisfed.org/series/DCOILWTICO",
+    "pts": [
+     [
+      "2026-06-25",
+      69.23
+     ],
+     [
+      "2026-06-28",
+      70.75
+     ],
+     [
+      "2026-06-29",
+      69.5
+     ],
+     [
+      "2026-06-30",
+      68.58
+     ],
+     [
+      "2026-07-01",
+      68.69
+     ],
+     [
+      "2026-07-05",
+      68.55
+     ],
+     [
+      "2026-07-06",
+      70.44
+     ],
+     [
+      "2026-07-07",
+      73.52
+     ],
+     [
+      "2026-07-08",
+      72.08
+     ],
+     [
+      "2026-07-09",
+      71.41
+     ],
+     [
+      "2026-07-12",
+      78.14
+     ],
+     [
+      "2026-07-13",
+      79.34
+     ],
+     [
+      "2026-07-14",
+      79.6
+     ],
+     [
+      "2026-07-15",
+      78.95
+     ],
+     [
+      "2026-07-16",
+      82.49
+     ],
+     [
+      "2026-07-19",
+      83.23
+     ],
+     [
+      "2026-07-20",
+      84.91
+     ],
+     [
+      "2026-07-21",
+      86.83
+     ],
+     [
+      "2026-07-22",
+      92.19
+     ],
+     [
+      "2026-07-23",
+      89.31
+     ],
+     [
+      "2026-07-26",
+      82.61
+     ],
+     [
+      "2026-07-27",
+      79.26
+     ],
+     [
+      "2026-07-28",
+      84.46
+     ],
+     [
+      "2026-07-29",
+      83.59
+     ],
+     [
+      "2026-07-30",
+      84.67
+     ],
+     [
+      "2026-08-02",
+      80.34
+     ],
+     [
+      "2026-08-03",
+      75.77
+     ],
+     [
+      "2026-08-04",
+      75.22
+     ],
+     [
+      "2026-08-05",
+      77.29
+     ],
+     [
+      "2026-08-06",
+      78.18
+     ],
+     [
+      "2026-08-09",
+      82.13
+     ],
+     [
+      "2026-08-10",
+      83.2
+     ],
+     [
+      "2026-08-11",
+      83.27
+     ],
+     [
+      "2026-08-12",
+      81.25
+     ],
+     [
+      "2026-08-13",
+      82.4
+     ],
+     [
+      "2026-08-16",
+      84.5
+     ],
+     [
+      "2026-08-17",
+      84.94
+     ],
+     [
+      "2026-08-18",
+      85.83
+     ],
+     [
+      "2026-08-19",
+      87.83
+     ],
+     [
+      "2026-08-20",
+      87.06
+     ],
+     [
+      "2026-08-23",
+      85.01
+     ],
+     [
+      "2026-08-24",
+      82.36
+     ],
+     [
+      "2026-08-25",
+      82.23
+     ],
+     [
+      "2026-08-26",
+      83.53
+     ],
+     [
+      "2026-08-27",
+      83.4
+     ],
+     [
+      "2026-08-30",
+      85.76
+     ],
+     [
+      "2026-08-31",
+      90.22
+     ],
+     [
+      "2026-09-01",
+      91.01
+     ],
+     [
+      "2026-09-02",
+      91.3
+     ],
+     [
+      "2026-09-03",
+      91.48
+     ],
+     [
+      "2026-09-07",
+      93.03
+     ],
+     [
+      "2026-09-08",
+      96.05
+     ],
+     [
+      "2026-09-09",
+      102.48
+     ],
+     [
+      "2026-09-10",
+      100.05
+     ],
+     [
+      "2026-09-13",
+      101.39
+     ],
+     [
+      "2026-09-14",
+      105.83
+     ],
+     [
+      "2026-09-15",
+      102.43
+     ],
+     [
+      "2026-09-16",
+      101.91
+     ],
+     [
+      "2026-09-17",
+      100.3
+     ],
+     [
+      "2026-09-20",
+      95.78
+     ],
+     [
+      "2026-09-21",
+      94.59
+     ],
+     [
+      "2026-09-22",
+      92.16
+     ],
+     [
+      "2026-09-23",
+      94.61
+     ],
+     [
+      "2026-09-24",
+      92.41
+     ],
+     [
+      "2026-09-27",
+      92.6
+     ],
+     [
+      "2026-09-28",
+      89.38
+     ],
+     [
+      "2026-09-29",
+      90.42
+     ],
+     [
+      "2026-09-30",
+      92.87
+     ],
+     [
+      "2026-10-01",
+      91.11
+     ],
+     [
+      "2026-10-04",
+      89.43
+     ],
+     [
+      "2026-10-05",
+      89.44
+     ],
+     [
+      "2026-10-06",
+      88.28
+     ],
+     [
+      "2026-10-07",
+      91.49
+     ],
+     [
+      "2026-10-08",
+      91.85
+     ],
+     [
+      "2026-10-11",
+      93.74
+     ],
+     [
+      "2026-10-12",
+      94.14
+     ],
+     [
+      "2026-10-13",
+      95.09
+     ],
+     [
+      "2026-10-14",
+      97.97
+     ],
+     [
+      "2026-10-15",
+      101.41
+     ],
+     [
+      "2026-10-18",
+      103.66
+     ],
+     [
+      "2026-10-19",
+      101.79
+     ],
+     [
+      "2026-10-20",
+      97.15
+     ],
+     [
+      "2026-10-21",
+      99.47
+     ],
+     [
+      "2026-10-22",
+      103.27
+     ],
+     [
+      "2026-10-25",
+      101.76
+     ],
+     [
+      "2026-10-26",
+      99.9
+     ],
+     [
+      "2026-10-27",
+      102.78
+     ],
+     [
+      "2026-10-28",
+      102.0
+     ],
+     [
+      "2026-10-29",
+      104.12
+     ],
+     [
+      "2026-11-02",
+      96.46
+     ],
+     [
+      "2026-11-03",
+      96.09
+     ],
+     [
+      "2026-11-04",
+      88.12
+     ],
+     [
+      "2026-11-05",
+      90.52
+     ],
+     [
+      "2026-11-06",
+      90.83
+     ],
+     [
+      "2026-11-09",
+      86.85
+     ],
+     [
+      "2026-11-10",
+      86.04
+     ],
+     [
+      "2026-11-11",
+      86.53
+     ],
+     [
+      "2026-11-12",
+      88.74
+     ],
+     [
+      "2026-11-13",
+      88.56
+     ],
+     [
+      "2026-11-16",
+      85.72
+     ],
+     [
+      "2026-11-17",
+      86.01
+     ],
+     [
+      "2026-11-18",
+      83.26
+     ],
+     [
+      "2026-11-19",
+      83.21
+     ],
+     [
+      "2026-11-20",
+      83.98
+     ],
+     [
+      "2026-11-23",
+      80.17
+     ],
+     [
+      "2026-11-24",
+      82.05
+     ],
+     [
+      "2026-11-25",
+      83.68
+     ],
+     [
+      "2026-11-27",
+      83.08
+     ],
+     [
+      "2026-11-30",
+      82.4
+     ],
+     [
+      "2026-12-01",
+      86.41
+     ],
+     [
+      "2026-12-02",
+      86.99
+     ],
+     [
+      "2026-12-03",
+      84.36
+     ],
+     [
+      "2026-12-04",
+      83.15
+     ],
+     [
+      "2026-12-07",
+      81.59
+     ],
+     [
+      "2026-12-08",
+      82.29
+     ],
+     [
+      "2026-12-09",
+      82.01
+     ],
+     [
+      "2026-12-10",
+      81.91
+     ],
+     [
+      "2026-12-11",
+      77.2
+     ],
+     [
+      "2026-12-14",
+      77.52
+     ],
+     [
+      "2026-12-15",
+      76.08
+     ],
+     [
+      "2026-12-16",
+      78.34
+     ],
+     [
+      "2026-12-17",
+      81.51
+     ],
+     [
+      "2026-12-18",
+      81.25
+     ],
+     [
+      "2026-12-21",
+      81.94
+     ],
+     [
+      "2026-12-22",
+      84.34
+     ],
+     [
+      "2026-12-23",
+      81.29
+     ]
+    ]
+   },
+   {
+    "id": "BRENT",
+    "name": "Brent crude oil",
+    "unit": "USD/bbl",
+    "source": "Brent crude oil · Yahoo Finance",
+    "url": "https://finance.yahoo.com/quote/BZ%3DF/",
+    "pts": [
+     [
+      "2026-06-25",
+      71.99
+     ],
+     [
+      "2026-06-28",
+      73.15
+     ],
+     [
+      "2026-06-29",
+      72.92
+     ],
+     [
+      "2026-06-30",
+      71.57
+     ],
+     [
+      "2026-07-01",
+      71.8
+     ],
+     [
+      "2026-07-05",
+      71.99
+     ],
+     [
+      "2026-07-06",
+      74.16
+     ],
+     [
+      "2026-07-07",
+      78.02
+     ],
+     [
+      "2026-07-08",
+      76.3
+     ],
+     [
+      "2026-07-09",
+      76.01
+     ],
+     [
+      "2026-07-12",
+      83.3
+     ],
+     [
+      "2026-07-13",
+      84.73
+     ],
+     [
+      "2026-07-14",
+      84.95
+     ],
+     [
+      "2026-07-15",
+      84.23
+     ],
+     [
+      "2026-07-16",
+      88.1
+     ],
+     [
+      "2026-07-19",
+      89.22
+     ],
+     [
+      "2026-07-20",
+      91.01
+     ],
+     [
+      "2026-07-21",
+      94.07
+     ],
+     [
+      "2026-07-22",
+      100.69
+     ],
+     [
+      "2026-07-23",
+      96.78
+     ],
+     [
+      "2026-07-26",
+      88.36
+     ],
+     [
+      "2026-07-27",
+      84.09
+     ],
+     [
+      "2026-07-28",
+      90.74
+     ],
+     [
+      "2026-07-29",
+      89.03
+     ],
+     [
+      "2026-07-30",
+      90.12
+     ],
+     [
+      "2026-08-02",
+      83.77
+     ],
+     [
+      "2026-08-03",
+      79.36
+     ],
+     [
+      "2026-08-04",
+      79.45
+     ],
+     [
+      "2026-08-05",
+      82.49
+     ],
+     [
+      "2026-08-06",
+      83.55
+     ],
+     [
+      "2026-08-09",
+      87.72
+     ],
+     [
+      "2026-08-10",
+      88.91
+     ],
+     [
+      "2026-08-11",
+      88.98
+     ],
+     [
+      "2026-08-12",
+      87.07
+     ],
+     [
+      "2026-08-13",
+      88.52
+     ],
+     [
+      "2026-08-16",
+      90.87
+     ],
+     [
+      "2026-08-17",
+      91.02
+     ],
+     [
+      "2026-08-18",
+      91.62
+     ],
+     [
+      "2026-08-19",
+      93.78
+     ],
+     [
+      "2026-08-20",
+      94.39
+     ],
+     [
+      "2026-08-23",
+      92.17
+     ],
+     [
+      "2026-08-24",
+      88.58
+     ],
+     [
+      "2026-08-25",
+      87.84
+     ],
+     [
+      "2026-08-26",
+      89.7
+     ],
+     [
+      "2026-08-27",
+      89.31
+     ],
+     [
+      "2026-08-30",
+      90.49
+     ],
+     [
+      "2026-08-31",
+      94.65
+     ],
+     [
+      "2026-09-01",
+      95.63
+     ],
+     [
+      "2026-09-02",
+      95.52
+     ],
+     [
+      "2026-09-03",
+      96.28
+     ],
+     [
+      "2026-09-07",
+      97.92
+     ],
+     [
+      "2026-09-08",
+      101.21
+     ],
+     [
+      "2026-09-09",
+      107.63
+     ],
+     [
+      "2026-09-10",
+      104.61
+     ],
+     [
+      "2026-09-13",
+      105.68
+     ],
+     [
+      "2026-09-14",
+      108.75
+     ],
+     [
+      "2026-09-15",
+      105.83
+     ],
+     [
+      "2026-09-16",
+      104.82
+     ],
+     [
+      "2026-09-17",
+      103.87
+     ],
+     [
+      "2026-09-20",
+      100.34
+     ],
+     [
+      "2026-09-21",
+      99.25
+     ],
+     [
+      "2026-09-22",
+      103.08
+     ],
+     [
+      "2026-09-23",
+      106.6
+     ],
+     [
+      "2026-09-24",
+      104.32
+     ],
+     [
+      "2026-09-27",
+      105.28
+     ],
+     [
+      "2026-09-28",
+      102.59
+     ],
+     [
+      "2026-09-29",
+      103.53
+     ],
+     [
+      "2026-09-30",
+      102.31
+     ],
+     [
+      "2026-10-01",
+      102.25
+     ],
+     [
+      "2026-10-04",
+      100.32
+     ],
+     [
+      "2026-10-05",
+      100.58
+     ],
+     [
+      "2026-10-06",
+      100.2
+     ],
+     [
+      "2026-10-07",
+      104.28
+     ],
+     [
+      "2026-10-08",
+      104.72
+     ],
+     [
+      "2026-10-11",
+      106.65
+     ],
+     [
+      "2026-10-12",
+      105.69
+     ],
+     [
+      "2026-10-13",
+      106.06
+     ],
+     [
+      "2026-10-14",
+      105.92
+     ],
+     [
+      "2026-10-15",
+      109.86
+     ],
+     [
+      "2026-10-18",
+      109.55
+     ],
+     [
+      "2026-10-19",
+      108.79
+     ],
+     [
+      "2026-10-20",
+      108.82
+     ],
+     [
+      "2026-10-21",
+      113.17
+     ],
+     [
+      "2026-10-22",
+      116.72
+     ],
+     [
+      "2026-10-25",
+      115.81
+     ],
+     [
+      "2026-10-26",
+      113.88
+     ],
+     [
+      "2026-10-27",
+      115.32
+     ],
+     [
+      "2026-10-28",
+      114.88
+     ],
+     [
+      "2026-10-29",
+      117.64
+     ],
+     [
+      "2026-11-02",
+      104.77
+     ],
+     [
+      "2026-11-03",
+      103.6
+     ],
+     [
+      "2026-11-04",
+      94.62
+     ],
+     [
+      "2026-11-05",
+      98.29
+     ],
+     [
+      "2026-11-06",
+      98.32
+     ],
+     [
+      "2026-11-09",
+      92.57
+     ],
+     [
+      "2026-11-10",
+      91.49
+     ],
+     [
+      "2026-11-11",
+      92.76
+     ],
+     [
+      "2026-11-12",
+      95.82
+     ],
+     [
+      "2026-11-13",
+      95.84
+     ],
+     [
+      "2026-11-16",
+      92.44
+     ],
+     [
+      "2026-11-17",
+      93.14
+     ],
+     [
+      "2026-11-18",
+      91.95
+     ],
+     [
+      "2026-11-19",
+      91.98
+     ],
+     [
+      "2026-11-20",
+      92.57
+     ],
+     [
+      "2026-11-23",
+      89.37
+     ],
+     [
+      "2026-11-24",
+      91.4
+     ],
+     [
+      "2026-11-25",
+      94.61
+     ],
+     [
+      "2026-11-27",
+      95.44
+     ],
+     [
+      "2026-11-30",
+      95.66
+     ],
+     [
+      "2026-12-01",
+      94.79
+     ],
+     [
+      "2026-12-02",
+      95.33
+     ],
+     [
+      "2026-12-03",
+      92.94
+     ],
+     [
+      "2026-12-04",
+      91.63
+     ],
+     [
+      "2026-12-07",
+      89.89
+     ],
+     [
+      "2026-12-08",
+      90.75
+     ],
+     [
+      "2026-12-09",
+      89.7
+     ],
+     [
+      "2026-12-10",
+      90.18
+     ],
+     [
+      "2026-12-11",
+      84.77
+     ],
+     [
+      "2026-12-14",
+      84.78
+     ],
+     [
+      "2026-12-15",
+      83.17
+     ],
+     [
+      "2026-12-16",
+      86.18
+     ],
+     [
+      "2026-12-17",
+      89.66
+     ],
+     [
+      "2026-12-18",
+      90.02
+     ],
+     [
+      "2026-12-21",
+      90.61
+     ],
+     [
+      "2026-12-22",
+      93.9
+     ],
+     [
+      "2026-12-23",
+      90.65
+     ]
+    ]
+   },
+   {
+    "id": "US10Y",
+    "name": "US 10y yield",
+    "unit": "%",
+    "source": "FRED DGS10",
+    "url": "https://fred.stlouisfed.org/series/DGS10",
+    "pts": [
+     [
+      "2026-06-26",
+      4.372
+     ],
+     [
+      "2026-06-29",
+      4.374
+     ],
+     [
+      "2026-06-30",
+      4.418
+     ],
+     [
+      "2026-07-01",
+      4.475
+     ],
+     [
+      "2026-07-02",
+      4.485
+     ],
+     [
+      "2026-07-06",
+      4.479
+     ],
+     [
+      "2026-07-07",
+      4.529
+     ],
+     [
+      "2026-07-08",
+      4.569
+     ],
+     [
+      "2026-07-09",
+      4.539
+     ],
+     [
+      "2026-07-10",
+      4.569
+     ],
+     [
+      "2026-07-13",
+      4.609
+     ],
+     [
+      "2026-07-14",
+      4.585
+     ],
+     [
+      "2026-07-15",
+      4.545
+     ],
+     [
+      "2026-07-16",
+      4.569
+     ],
+     [
+      "2026-07-17",
+      4.541
+     ],
+     [
+      "2026-07-20",
+      4.598
+     ],
+     [
+      "2026-07-21",
+      4.628
+     ],
+     [
+      "2026-07-22",
+      4.657
+     ],
+     [
+      "2026-07-23",
+      4.703
+     ],
+     [
+      "2026-07-24",
+      4.679
+     ],
+     [
+      "2026-07-27",
+      4.641
+     ],
+     [
+      "2026-07-28",
+      4.604
+     ],
+     [
+      "2026-07-29",
+      4.622
+     ],
+     [
+      "2026-07-30",
+      4.663
+     ],
+     [
+      "2026-07-31",
+      4.745
+     ],
+     [
+      "2026-08-03",
+      4.686
+     ],
+     [
+      "2026-08-04",
+      4.627
+     ],
+     [
+      "2026-08-05",
+      4.617
+     ],
+     [
+      "2026-08-06",
+      4.67
+     ],
+     [
+      "2026-08-07",
+      4.66
+     ],
+     [
+      "2026-08-10",
+      4.699
+     ],
+     [
+      "2026-08-11",
+      4.684
+     ],
+     [
+      "2026-08-12",
+      4.682
+     ],
+     [
+      "2026-08-13",
+      4.641
+     ],
+     [
+      "2026-08-14",
+      4.696
+     ],
+     [
+      "2026-08-17",
+      4.724
+     ],
+     [
+      "2026-08-18",
+      4.706
+     ],
+     [
+      "2026-08-19",
+      4.653
+     ],
+     [
+      "2026-08-20",
+      4.696
+     ],
+     [
+      "2026-08-21",
+      4.738
+     ],
+     [
+      "2026-08-24",
+      4.704
+     ],
+     [
+      "2026-08-25",
+      4.639
+     ],
+     [
+      "2026-08-26",
+      4.664
+     ],
+     [
+      "2026-08-27",
+      4.672
+     ],
+     [
+      "2026-08-28",
+      4.72
+     ],
+     [
+      "2026-08-31",
+      4.758
+     ],
+     [
+      "2026-09-01",
+      4.796
+     ],
+     [
+      "2026-09-02",
+      4.796
+     ],
+     [
+      "2026-09-03",
+      4.762
+     ],
+     [
+      "2026-09-04",
+      4.784
+     ],
+     [
+      "2026-09-08",
+      4.806
+     ],
+     [
+      "2026-09-09",
+      4.837
+     ],
+     [
+      "2026-09-10",
+      4.944
+     ],
+     [
+      "2026-09-11",
+      4.975
+     ],
+     [
+      "2026-09-14",
+      4.961
+     ],
+     [
+      "2026-09-15",
+      4.996
+     ],
+     [
+      "2026-09-16",
+      5.006
+     ],
+     [
+      "2026-09-17",
+      4.947
+     ],
+     [
+      "2026-09-18",
+      4.998
+     ],
+     [
+      "2026-09-21",
+      4.963
+     ],
+     [
+      "2026-09-22",
+      4.968
+     ],
+     [
+      "2026-09-23",
+      5.114
+     ],
+     [
+      "2026-09-24",
+      5.162
+     ],
+     [
+      "2026-09-25",
+      5.184
+     ],
+     [
+      "2026-09-28",
+      5.24
+     ],
+     [
+      "2026-09-29",
+      5.255
+     ],
+     [
+      "2026-09-30",
+      5.293
+     ],
+     [
+      "2026-10-01",
+      5.237
+     ],
+     [
+      "2026-10-02",
+      5.277
+     ],
+     [
+      "2026-10-05",
+      5.311
+     ],
+     [
+      "2026-10-06",
+      5.269
+     ],
+     [
+      "2026-10-07",
+      5.277
+     ],
+     [
+      "2026-10-08",
+      5.231
+     ],
+     [
+      "2026-10-09",
+      5.244
+     ],
+     [
+      "2026-10-12",
+      5.24
+     ],
+     [
+      "2026-10-13",
+      5.217
+     ],
+     [
+      "2026-10-14",
+      5.19
+     ],
+     [
+      "2026-10-15",
+      5.089
+     ],
+     [
+      "2026-10-16",
+      5.098
+     ],
+     [
+      "2026-10-19",
+      5.136
+     ],
+     [
+      "2026-10-20",
+      5.117
+     ],
+     [
+      "2026-10-21",
+      5.146
+     ],
+     [
+      "2026-10-22",
+      4.953
+     ],
+     [
+      "2026-10-23",
+      4.988
+     ],
+     [
+      "2026-10-26",
+      4.986
+     ],
+     [
+      "2026-10-27",
+      4.993
+     ],
+     [
+      "2026-10-28",
+      5.045
+     ],
+     [
+      "2026-10-29",
+      4.989
+     ],
+     [
+      "2026-10-30",
+      4.929
+     ],
+     [
+      "2026-11-02",
+      4.894
+     ],
+     [
+      "2026-11-03",
+      4.952
+     ],
+     [
+      "2026-11-04",
+      4.894
+     ],
+     [
+      "2026-11-05",
+      4.837
+     ],
+     [
+      "2026-11-06",
+      4.859
+     ],
+     [
+      "2026-11-09",
+      4.864
+     ],
+     [
+      "2026-11-10",
+      4.983
+     ],
+     [
+      "2026-11-11",
+      4.998
+     ],
+     [
+      "2026-11-12",
+      5.103
+     ],
+     [
+      "2026-11-13",
+      5.154
+     ],
+     [
+      "2026-11-16",
+      5.121
+     ],
+     [
+      "2026-11-17",
+      5.103
+     ],
+     [
+      "2026-11-18",
+      5.066
+     ],
+     [
+      "2026-11-19",
+      5.052
+     ],
+     [
+      "2026-11-20",
+      4.912
+     ],
+     [
+      "2026-11-23",
+      4.918
+     ],
+     [
+      "2026-11-24",
+      4.904
+     ],
+     [
+      "2026-11-25",
+      4.848
+     ],
+     [
+      "2026-11-27",
+      4.936
+     ],
+     [
+      "2026-11-30",
+      4.923
+     ],
+     [
+      "2026-12-01",
+      5.054
+     ],
+     [
+      "2026-12-02",
+      5.076
+     ],
+     [
+      "2026-12-03",
+      5.076
+     ],
+     [
+      "2026-12-04",
+      5.022
+     ],
+     [
+      "2026-12-07",
+      5.004
+     ],
+     [
+      "2026-12-08",
+      5.004
+     ],
+     [
+      "2026-12-09",
+      4.937
+     ],
+     [
+      "2026-12-10",
+      4.929
+     ],
+     [
+      "2026-12-11",
+      4.883
+     ],
+     [
+      "2026-12-14",
+      4.859
+     ],
+     [
+      "2026-12-15",
+      4.839
+     ],
+     [
+      "2026-12-16",
+      4.895
+     ],
+     [
+      "2026-12-17",
+      4.971
+     ],
+     [
+      "2026-12-18",
+      4.979
+     ],
+     [
+      "2026-12-21",
+      5.01
+     ],
+     [
+      "2026-12-22",
+      5.011
+     ],
+     [
+      "2026-12-23",
+      5.028
+     ]
+    ]
+   }
+  ]
+ }
+}
