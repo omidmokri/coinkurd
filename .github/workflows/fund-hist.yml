@@ -1,0 +1,45 @@
+# Author: Omid Dabbaghchi Mokri.
+name: Gold and silver funds, whole history
+
+# data/funds/<KEY>.json for /market/ (scripts/fund_hist.py): the days before tgju's own fund pages begin. Old days do not
+# change, so it runs only by hand or when the script changes.
+on:
+  push:
+    branches: [main]
+    paths: ["scripts/fund_hist.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fund-hist
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/fund_hist.py
+            /data/funds/
+      - run: python3 scripts/fund_hist.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ -d data/funds ] || exit 0
+          git add --sparse data/funds
+          git diff --cached --quiet && exit 0
+          git commit -m "Gold and silver funds: whole daily history from tgju"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main && git push && break
+            sleep $((i * 5))
+          done
