@@ -329,9 +329,23 @@ const WANT_JS = `
       jobs: jobs.length, prioJobs: jobs.filter(j => j.unit && j.unit.prio).length,
       ms: (function () { const W = window.__ms; if (!W || !W.n) return null; const tf = {}; for (const k in W.tf) tf[k] = [W.tf[k][0], Math.round(W.tf[k][1] / W.tf[k][0])]; return { n: W.n, avg: Math.round(W.sum / W.n), tf }; })(),
       slots: slots.map(x => x.job ? { k: String(x.job.unit.key).slice(0, 40), age: Math.round((now - (x.job.t0 || now)) / 1000), w: !!x.w } : { idle: 1, w: !!x.w }),
-      done: doneJobs, sendFails: sendFail, noData: dataBad.size, noDataSome: [...dataBad.keys()].slice(0, 12), wd,
+      done: doneJobs, vis: window.__vis || null, sendFails: sendFail, noData: dataBad.size, noDataSome: [...dataBad.keys()].slice(0, 12), wd,
     };
   };
+})();`;
+// a visitor who changed a setting waits in front of the chart, so that run goes before everything else; it stood at the end
+// of a queue of thousands (2026-12-25). Such a run carries the job's own number, 24 letters and digits, in its unit
+// (Omid Dabbaghchi Mokri)
+const JOBS_JS = `
+;(function () {
+  const X = /^[0-9a-f]{24}$/, has = o => { if (!o || typeof o !== 'object') return false; for (const k of Object.keys(o)) { const v = o[k]; if (typeof v === 'string' && X.test(v)) return true; } return false; };
+  const vis = o => { if (!o || typeof o !== 'object') return false; if (has(o)) return true; for (const k of ['job', 'req', 'run', 'x']) if (has(o[k])) return true; return o.unit && o.unit !== o ? vis(o.unit) : false; };
+  const V = window.__vis = { units: 0, runs: 0 };
+  const front = L => { let n = 0; for (let i = 0; i < L.length; i++) if (vis(L[i])) { if (i > n) { const [q] = L.splice(i, 1); L.splice(n, 0, q); } n++; } return n; };
+  try {
+    const p0 = pump;
+    pump = function () { try { const a = front(units), b = front(jobs); if (a) V.units++; if (b) V.runs++; } catch { } return p0.apply(this, arguments); };
+  } catch { }
 })();`;
 // the scripts the vault's own check could not run: each is tried on BTC and what stopped it is noted (the kind of error
 // and the names of Pine's own functions on that line, from the engine's fixed list). Only that is kept; no code, no output.
@@ -394,6 +408,7 @@ async function diag() {
 // a market and timeframe someone has open on the site runs first, for the indicators on that chart only, on any market
 // the sources have (not only the listed ones), and again after every closed candle while the chart stays open
 const WANT_CAP = +process.env.WANT_CAP || 1200;                     // most runs asked from the site in 10 minutes
+const ASKS = {}, VIS = { got: 0, at: 0 };
 const wantAt = new Map(), pend = new Map(); let wantWin = 0, wantN = 0;
 const WST = { asked: 0, noPage: 0, notWantable: 0, cool: 0, capped: 0, queued: 0, r: {}, last: [] };
 const coolOf = tf => Math.min(10 * 60e3, Math.max(40e3, secOf(tf) * 1000));
@@ -590,7 +605,7 @@ function patchRunner(js, deep = false) {
   if (/function\s+tfOk\s*\(/.test(js)) js = js.replace(/function\s+tfOk\s*\(/, 'function tfOk0(') + METAL_JS;
   else if (/\b(const|let|var)\s+tfOk\s*=/.test(js)) js = js.replace(/\b(const|let|var)\s+tfOk\s*=/, '$1 tfOk0 =') + METAL_JS;
   else log('runner page changed: forex, gold and silver stay on days (its timeframe check was not found)');
-  return js + (deep ? WANT_JS.replace('RUN_MS + 120e3', '2520e3') : WANT_JS) + DIAG_JS + (deep ? DEEP_JS : '');
+  return js + (deep ? WANT_JS.replace('RUN_MS + 120e3', '2520e3') : WANT_JS) + DIAG_JS + (deep ? DEEP_JS : JOBS_JS);
 }
 // the timeframes running now, so the candles a run asks can be told from a chart's own
 const DEEP_JS = `
@@ -670,6 +685,14 @@ async function routes(ctx, deep = false) {
   // a visitor's changed settings: the long-history browser asked for them too, took them and kept them behind its own runs of
   // many minutes, so they never came back. Only the main browser takes them (Omid Dabbaghchi Mokri, 2026-12-24)
   if (deep) await ctx.route(new RegExp('^' + V + '/api/jobs(\\?.*)?$'), route => json(route, 200, { ok: true, jobs: [] }));
+  // how often the main browser asks for them, how many it got, and how many answers of any kind it sent back (numbers only)
+  else ctx.on('response', async r => {
+    try {
+      const u = new URL(r.url()); if (u.origin !== new URL(VAULT).origin || !u.pathname.startsWith('/api/')) return;
+      const k = r.request().method()[0] + ' ' + u.pathname.split('/').slice(1, 3).join('/').slice(0, 24), q = ASKS[k] || (ASKS[k] = [0, 0, 0]); q[0]++; q[1] = r.status(); q[2] = Math.floor(Date.now() / 1000);
+      if (u.pathname === '/api/jobs' && r.ok()) { const j = await r.json(), l = Array.isArray(j) ? j : Array.isArray(j.jobs) ? j.jobs : j.job ? [j.job] : []; if (l.length) { VIS.got += l.length; VIS.at = Math.floor(Date.now() / 1000); } }
+    } catch { }
+  });
   await ctx.route(new RegExp('^' + V + '/api/(runcfg|runfit|universe|candles|signals|pushmeta)(\\?.*)?$'), async route => {
     const q = route.request(), u = new URL(q.url()), p = u.pathname, m = q.method();
     try {
@@ -908,7 +931,7 @@ const api = http.createServer(async (req, res) => {
       let pg = null; try { pg = page ? await page.evaluate(() => window.__wstate ? window.__wstate() : null) : null; } catch { pg = 'error'; }
       let dp = null; try { dp = deepPage ? await deepPage.evaluate(() => { const w = window.__wstate ? window.__wstate() : null; return w && { jobs: w.jobs, active: w.active, slots: w.slots, ms: w.ms, done: w.done, fails: w.sendFails, errs: [...(window.__lerr || [])].slice(-6) }; }) : null; } catch { dp = 'error'; }
       const nd = [...NODATA].filter(([, t]) => t > Date.now());
-      return send(res, req, 200, { now: Math.floor(Date.now() / 1000), lastStore: Math.floor(storeAt / 1000), signedAt: Math.floor(signedAt / 1000), want: WST, warm: { ...WARM, syms: WARM_SYMS }, listed: ((await list()) || { list: [] }).list.length, mem: [memNow(), memMax()], deep: { ...DEEP, ids: DEEP_IDS, steps: Object.keys(STEPS).length, opened: Math.floor(deepAt / 1000), page: dp }, noData: nd.length, noDataSome: nd.slice(0, 20).map(([k]) => [k, NOWHY.get(k) || '']), page: pg }, { 'cache-control': 'no-store' });
+      return send(res, req, 200, { now: Math.floor(Date.now() / 1000), lastStore: Math.floor(storeAt / 1000), signedAt: Math.floor(signedAt / 1000), want: WST, warm: { ...WARM, syms: WARM_SYMS }, listed: ((await list()) || { list: [] }).list.length, mem: [memNow(), memMax()], asks: ASKS, visitor: VIS, deep: { ...DEEP, ids: DEEP_IDS, steps: Object.keys(STEPS).length, opened: Math.floor(deepAt / 1000), page: dp }, noData: nd.length, noDataSome: nd.slice(0, 20).map(([k]) => [k, NOWHY.get(k) || '']), page: pg }, { 'cache-control': 'no-store' });
     }
     if (p[1] === 'diag' && p.length === 2) {                        // why each script the vault marked as failing does not run
       let r = {}, libs = {}; try { r = page ? await page.evaluate(() => window.__dres || {}) : {}; } catch { }
