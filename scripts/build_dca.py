@@ -47,8 +47,9 @@ METH = L([
     "Only coins listed on Binance today can be tested (survivorship bias), and the past does not guarantee the future. An educational tool, not financial advice."])
 
 CSS = """
-#dca{margin:14px 0}#dca select,#dca input{background:#000;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:6px 9px;font:inherit;font-size:.86rem;max-width:100%}
+#dca{margin:14px 0;min-height:148px}@media(max-width:700px){#dca{min-height:380px}}#dca select,#dca input{background:#000;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:6px 9px;font:inherit;font-size:.86rem;max-width:100%}
 #dca input[type=number]{font-family:'Space Grotesk',Vazirmatn,monospace;direction:ltr}
+@media(max-width:700px){#dca .sl-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#dca .sl-row :is(input,select){width:100%!important;min-width:0;min-height:42px;box-sizing:border-box}#dca .sl-row>button{grid-column:1/-1}}
 .dc-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}.dc-cols h3{margin:10px 0 4px}
 """
 

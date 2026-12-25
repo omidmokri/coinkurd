@@ -25,9 +25,8 @@
   }
   /* a browser that draws without a graphics chip (hardware acceleration off, remote desktop, no driver) pays ~20 ms a frame
      for blurred glass and ~7 ms for the 3D wall — measured on such a machine. It gets the same layout with flat, solid glass. */
+  function known() { var v = null, m; try { v = localStorage.getItem('ek_gpu'); } catch (e) { } m = /^(sw|hw):(\d+)$/.exec(v || ''); return m && Date.now() - (+m[2]) < 864e5 ? m[1] : null; }
   function gpu() {
-    var v = null, m; try { v = localStorage.getItem('ek_gpu'); } catch (e) { }
-    m = /^(sw|hw):(\d+)$/.exec(v || ''); if (m && Date.now() - (+m[2]) < 864e5) return m[1];
     var r = 'hw';
     try {
       var c = d.createElement('canvas'), g = c.getContext('webgl') || c.getContext('experimental-webgl');
@@ -40,10 +39,18 @@
     try { localStorage.setItem('ek_gpu', r + ':' + Date.now()); } catch (e) { }
     return r;
   }
-  de.classList.toggle('nx-lite', gpu() === 'sw');
+  /* asking the graphics chip its name takes from a tenth of a second to a few seconds, and the page stood still for it before
+     its first paint. Only the homepage needs the answer at once (its 3D coin); everywhere else it is asked in a quiet moment
+     after the page has loaded, once a day (Omid Dabbaghchi Mokri, 2026-12-25) */
+  (function () {
+    var k = known(), set = function (r) { de.classList.toggle('nx-lite', r === 'sw'); };
+    if (k || de.classList.contains('ek-deck')) { set(k || gpu()); return; }
+    var ask = function () { (w.requestIdleCallback || function (f) { return setTimeout(f, 1); })(function () { set(gpu()); }, { timeout: 8000 }); };
+    if (d.readyState === 'complete') setTimeout(ask, 1500); else w.addEventListener('load', function () { setTimeout(ask, 1500); });
+  })();
   var tick = null, tickP = null;
   function ticker() { return tickP || (tickP = fetch('/data/ticker.json?v=' + Math.floor(Date.now() / 3e5)).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) { tick = j; return j; })); }
-  function live() { if (w.liveRefresh) { w.liveRefresh(); return; } if (d.querySelector('script[data-nx-live]')) return; var s = d.createElement('script'); s.src = '/assets/live.js'; s.setAttribute('data-nx-live', '1'); d.body.appendChild(s); }
+  function live() { if (w.liveRefresh) { w.liveRefresh(); return; } if (d.querySelector('script[data-nx-live]')) return; var s = d.createElement('script'); s.src = '/assets/live.js?v=2'; s.setAttribute('data-nx-live', '1'); d.body.appendChild(s); }
   /* a coin price recorded in tether, shown in the visitor's unit: the US dollar by default, or tether (window.ekUnit, assets/chrome.js) */
   function fmtUsd(p) { var dgt = p >= 1000 ? 0 : p >= 1 ? 2 : p >= .01 ? 5 : 8; return w.ekUnit ? w.ekUnit.fmt(p, dgt) : '$' + p.toLocaleString('en-US', { maximumFractionDigits: dgt }); }
   /* the unit changed: numbers that still show a recorded price follow it (live ones are redrawn by assets/live.js) */
@@ -84,11 +91,11 @@
   ];
   function chip() {
     var H = d.getElementById('ekh'), tools = H && H.querySelector('.ek-tools'); if (!tools) return;
-    var a = d.createElement('a'); a.className = 'nx-tick'; a.href = '/#market';
+    var a = tools.querySelector('.nx-tick'), had = !!a; if (!a) { a = d.createElement('a'); a.className = 'nx-tick'; a.href = '/#market'; }   /* in the markup since 2026-12-25 (scripts/chrome.py), so the header does not grow after it is drawn */
     var probes = '';
     Q.forEach(function (q) { if (q[1] === 'c') probes += '<b hidden data-live="' + q[0] + '"></b><s hidden data-livechg="' + q[0] + '"></s>'; });
     a.innerHTML = tri('قیمت‌های زنده، باز کردن بازار:', 'نرخە زیندووەکان، کردنەوەی بازاڕ:', 'Live prices, open the market:', 'span', 'nx-vh') + '<i aria-hidden="true"></i><span class="nx-tv" aria-hidden="true"><span class="nx-sym">BTC</span><b>—</b><span class="nx-chg"></span></span><span class="nx-vh nx-now"></span>' + probes;
-    tools.insertBefore(a, tools.firstChild);
+    if (!had) tools.insertBefore(a, tools.firstChild);
     a.addEventListener('click', function (e) {
       if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !w.ekDeck) return;
       e.preventDefault(); w.ekDeck.open('market', (w.ekNX && w.ekNX.door && w.ekNX.door('market')) || a);
@@ -145,7 +152,7 @@
     var SPOTU = 'https://77-216-236-152.sslip.io/v1/spot', SPOTK = { XAUUSD: 'GOLD', XAGUSD: 'SILVER' };
     function spotLive() {
       clearTimeout(spotT); spotT = setTimeout(spotLive, 10000);
-      if (d.hidden || !w.fetch) return;
+      if (d.hidden || !w.fetch || de.getAttribute('data-csp') === 'own') return;   /* a page with its own strict rule asks no outside host for a chip */
       fetch(SPOTU).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
         if (!j || !j.q || typeof j.q !== 'object') return;
         var now = Date.now() / 1000, ch = false;

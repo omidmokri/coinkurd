@@ -157,6 +157,8 @@ def build(lg="fa"):
            "#ulTbl table{width:100%;border-collapse:collapse}#ulTbl th,#ulTbl td{padding:7px 10px;border-bottom:1px solid var(--line);"
            "text-align:start;font-size:.86rem;white-space:nowrap}#ulTbl th{color:var(--mute);font-weight:600;font-size:.78rem}"
            "#ulTbl tbody tr:hover{background:rgba(255,255,255,.03)}.tscroll{overflow-x:auto}")
+    # the table's place is held until its script has written it, so nothing jumps under the reader
+    css += "#ulSum:empty{min-height:24px}#ulTbl:not(:has(table)){min-height:100svh}"
     extra = f"<style>{BR.RCSS}{css}</style>"
     html = "".join(body) + f"<script>window.__UL={json.dumps(words, ensure_ascii=False)};</script><script>{JS}</script>"
     return BP.page("unlocks/", s("title", lg) + " — entekhab", s("desc", lg), html, extra, lang=lg)

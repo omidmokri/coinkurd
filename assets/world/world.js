@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   var w = window, d = document, WL = w.WL = w.WL || {}, M = WL.M, I = WL.I18N;
-  var V = '3';
+  var V = '4';
   WL.V = V;
 
   /* ================================================================ language */
@@ -262,7 +262,7 @@
       '<button type="button" class="wl-sh" data-share="' + c.id + '" aria-label="' + esc(T('share')) + '" title="' + esc(T('share')) + '">' + ic('share') + '</button></div>' +
       '<div class="wl-big"><b class="wl-num" dir="ltr">—</b><span class="wl-u"></span></div>' +
       '<div class="wl-l2"></div><div class="wl-rate"></div>' +
-      '<button type="button" class="wl-src" data-src="' + c.id + '">' + ic('info', 'wl-svg sm') + '<span></span></button></article>';
+      '<button type="button" class="wl-src" data-src="' + c.id + '" aria-label="' + esc(T('src') + ': ' + lab) + '">' + ic('info', 'wl-svg sm') + '<span></span></button></article>';
   }
   function build() {
     root = d.getElementById('wl'); if (!root) return;

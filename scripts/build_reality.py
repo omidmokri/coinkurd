@@ -510,7 +510,7 @@ a.rc-card{display:block;color:var(--ink);transition:border-color .15s,transform 
 .rc-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.rc-tabs button{background:none;border:1px solid var(--line);color:var(--mute);border-radius:99px;padding:5px 12px;font:inherit;font-size:.82rem;cursor:pointer}
 .rc-tabs button.on{background:var(--acc);border-color:var(--acc);color:#000;font-weight:800}
 .rc-heat{border-collapse:separate;border-spacing:3px;min-width:640px}.rc-heat th{font-size:.72rem;color:var(--mute);font-weight:600;padding:4px;white-space:normal;max-width:96px;text-align:center}
-.rc-heat td{border-radius:8px;text-align:center;font-family:'Space Grotesk',monospace;font-size:.82rem;padding:8px 4px;border:0}
+.rc-heat td{border-radius:8px;text-align:center;font-family:'Space Grotesk',Vazirmatn,monospace;font-size:.82rem;padding:8px 4px;border:0}
 .rc-meth{margin:16px 0}.rc-meth ul{margin:8px 0 0;padding-inline-start:20px}.rc-meth li{margin:6px 0;line-height:1.9;color:#d6d6d0;font-size:.9rem}
 .rc-bar{height:8px;border-radius:5px;background:#ffffff14;overflow:hidden;margin-top:6px}.rc-bar i{display:block;height:100%;border-radius:5px}
 .rc-gauge{position:relative;height:14px;border-radius:8px;margin:14px 0 6px;background:linear-gradient(90deg,#22c55e 0 33%,#eab308 33% 60%,#ef4444 60%)}
@@ -518,7 +518,7 @@ a.rc-card{display:block;color:var(--ink);transition:border-color .15s,transform 
 .rc-sig{display:flex;gap:10px;align-items:flex-start;border-top:1px solid var(--line);padding:9px 0}.rc-sig:first-of-type{border-top:0}
 .rc-dot{flex:none;width:12px;height:12px;border-radius:50%;margin-top:7px;background:#3a3a36}.rc-dot.on{background:#f97316;box-shadow:0 0 10px #f97316}
 .rc-pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:1px 9px;font-size:.75rem;color:var(--mute);margin:2px}
-.rc-hash{font-family:'Space Grotesk',monospace;font-size:.72rem;word-break:break-all;color:#cfcfc8;direction:ltr;unicode-bidi:isolate}
+.rc-hash{font-family:'Space Grotesk',Vazirmatn,monospace;font-size:.72rem;word-break:break-all;color:#cfcfc8;direction:ltr;unicode-bidi:isolate}
 .rc-ok{color:#4ade80}.rc-bad{color:#f87171}
 .rc-btn2{display:inline-flex;gap:6px;align-items:center;background:none;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:6px 13px;font:inherit;cursor:pointer;font-size:.85rem}
 .rc-btn2:hover{border-color:var(--acc)}
@@ -570,7 +570,48 @@ def pts(rows, key="time"):
 # ================================================================== 1. ledger
 def src_name(led, src, lg):
     meta = (led.get("sources") or {}).get(src) or {}
-    return (meta.get("name") or {}).get(lg) or (meta.get("name") or {}).get("fa") or src
+    name = (meta.get("name") or {}).get(lg) or (meta.get("name") or {}).get("fa")
+    if name or not src.startswith("ind."):
+        return name or src
+    # an indicator that the ledger's own table does not name: its published name, never the code («ind.kurdistani-ciya»)
+    if not hasattr(src_name, "names"):
+        src_name.names = {x.get("id"): x.get("name") for x in R.load("indicators.json", {}).get("items", [])}
+    own = src_name.names.get(src[4:]) or src[4:].replace("-", " ").title()
+    return {"fa": f"اندیکاتور {own}", "ckb": f"ئیندیکاتۆری {own}"}.get(lg, own)
+
+
+ST_WORDS = {"bull": L("صعودی", "بەرزبوونەوە", "bullish"), "bear": L("نزولی", "دابەزین", "bearish"),
+            "extreme bull": L("صعودی شدید", "بەرزبوونەوەی زۆر", "extremely bullish"), "extreme bear": L("نزولی شدید", "دابەزینی زۆر", "extremely bearish"),
+            "neutral": L("خنثی", "بێلایەن", "neutral"), "buy_zone": L("ناحیهٔ خرید", "ناوچەی کڕین", "buy zone"),
+            "below_lower": L("زیر باند پایینی", "خوار باندی خوارەوە", "below the lower band"),
+            "lower_fair": L("بین باند پایینی و ارزش منصفانه", "نێوان باندی خوارەوە و بەهای دادپەروەرانە", "between the lower band and fair value"),
+            "fair_upper": L("بین ارزش منصفانه و باند بالایی", "نێوان بەهای دادپەروەرانە و باندی سەرەوە", "between fair value and the upper band"),
+            "above_upper": L("بالای باند بالایی", "سەروو باندی سەرەوە", "above the upper band")}
+
+
+def note_words(note, lg):
+    """the reader's words for a note of the ledger. The stored text belongs to the hash chain and never changes, so its codes
+    (rsi_oversold, confidence 3/5, below_lower → buy_zone, a lone arrow) are put into words here, on the page"""
+    n = (note or "").strip()
+    if not re.search(r"\w", n):
+        return ""
+    kinds = BP.OPP_FA if lg == "fa" else BP.OPP_L.get(lg) or BP.OPP_L["en"]
+    if n in kinds:
+        return kinds[n]
+    m = re.fullmatch(r"confidence (\d+)/(\d+)", n)
+    if m:
+        return {"fa": "اطمینان {} از {}", "ckb": "دڵنیایی {} لە {}"}.get(lg, "confidence {} of {}").format(nf(int(m[1]), lg), nf(int(m[2]), lg))
+    m = re.fullmatch(r"(\d+)/(\d+) votes(?: · strict)?", n)
+    if m:
+        a, b = int(m[1]), int(m[2])
+        return {"fa": "{} رأی از {}", "ckb": "{} دەنگ لە {}"}.get(lg, "{} of {} votes").format(nf(max(a, b), lg), nf(a + b, lg))
+    m = re.fullmatch(r"(.*?) → (.*)", n)
+    if m:
+        w = [(ST_WORDS.get(x.strip().lower()) or {}).get(lg, x.strip()) for x in m.groups()]
+        return (" → " if lg not in ("fa", "ckb") else " ← ").join(x for x in w if x)
+    if re.fullmatch(r"[\d↑↓→ ]+", n):
+        return re.sub(r"\d+", lambda k: nf(int(k[0]), lg), n)
+    return n
 
 
 def chart_id(src):
@@ -594,7 +635,8 @@ def ledger_row(x, led, res, live, lg):
     lv_txt = " · ".join(t for t in (
         f"{s('lg.target', lg)} {money(x['target'], lg)}" if x.get("target") else "",
         f"{s('lg.stop', lg)} {money(x['stop'], lg)}" if x.get("stop") else "") if t)
-    note = f"<br><small class='mut'>{e(x['note'])}</small>" if x.get("note") else ""
+    kind = note_words(x.get("note"), lg)
+    note = f"<br><small class='mut'>{e(kind)}</small>" if kind else ""
     ref = BP.su(x.get("ref"))
     ref_a = f"<a href='{e(ref)}'>↗</a> " if ref != "#" else ""
     lvs = f"<br><small class='mut'>{lv_txt}</small>" if lv_txt else ""
@@ -659,8 +701,8 @@ def build_ledger():
         h += sec(s("lg.profiles", lg), f"<div class='rc-grid'>{''.join(prof)}</div>" if prof else f"<p class='note'>{s('nodata', lg)}</p>", "profiles")
         o_src = "".join(f"<option value='{e(x)}'>{e(src_name(led, x, lg))}</option>" for x in srcs)
         o_coin = "".join(f"<option value='{e(x)}'>{e(x)}</option>" for x in coins)
-        flt = (f"<div class='rc-flt'><select class='rc-fs'><option value=''>{s('all', lg)} — {s('source', lg)}</option>{o_src}</select>"
-               f"<select class='rc-fc'><option value=''>{s('all', lg)} — {s('coin', lg)}</option>{o_coin}</select></div>")
+        flt = (f"<div class='rc-flt'><select class='rc-fs' aria-label='{s('source', lg)}'><option value=''>{s('all', lg)} — {s('source', lg)}</option>{o_src}</select>"
+               f"<select class='rc-fc' aria-label='{s('coin', lg)}'><option value=''>{s('all', lg)} — {s('coin', lg)}</option>{o_coin}</select></div>")
         trs = [ledger_row(x, led, res, live, lg) for x in reversed(entries[-300:])]
         recent = flt + table(cols("lg.th2", lg), trs, "rc-sigs") if trs else f"<p class='note'>{s('nodata', lg)}</p>"
         recent += f"<p class='note'><a href='/data/ledger.json'>ledger.json</a> — {s('lg.json', lg)}</p>"

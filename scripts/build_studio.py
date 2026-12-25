@@ -50,7 +50,7 @@ HOW = L([
 
 CSS = """
 main.w:has(#studio){max-width:1600px}
-#studio{margin:12px 0;--pb:#0b111b;--pl:#1f2937}
+#studio{margin:12px 0;min-height:100svh;--pb:#0b111b;--pl:#1f2937}
 .ps-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
 .ps-coin{width:92px;background:#000;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:6px 9px;font:inherit;font-weight:800;text-transform:uppercase;direction:ltr}
 .ps-seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;direction:ltr}
@@ -65,7 +65,7 @@ main.w:has(#studio){max-width:1600px}
 .ps-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,38%);gap:10px;min-height:560px}
 [dir=rtl] .ps-main{direction:ltr}[dir=rtl] .ps-main>*{direction:rtl}
 .ps-chart{position:relative;background:var(--pb);border:1px solid var(--pl);border-radius:14px;overflow:hidden;min-height:560px}
-.ps-chart-in{position:absolute;inset:0}.ps-ovl{position:absolute;left:0;top:0;pointer-events:none;z-index:3}
+.ps-chart-in{position:absolute;inset:0}.ps-ovl{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:3}
 .ps-status{position:absolute;inset-inline:12px;bottom:40px;z-index:4;font-size:.82rem;background:rgba(0,0,0,.75);border-radius:10px;padding:6px 10px;display:none}
 .ps-status.on{display:block}.ps-status.err{color:#fca5a5;border:1px solid #7f1d1d}
 .ps-legend{position:absolute;left:10px;top:8px;z-index:4;font-size:.78rem;color:var(--mute);direction:ltr;pointer-events:none;text-shadow:0 1px 2px #000}

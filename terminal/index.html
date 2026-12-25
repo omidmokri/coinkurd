@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="/assets/ui.css">
 <style>
 .tgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.pan{background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:16px 18px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06);position:relative;min-width:0}
+.pan{scroll-margin-top:92px;background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:16px 18px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06);position:relative;min-width:0}
 .pan.w2{grid-column:span 2}.pan.hide{display:none}
 .pan>header{position:static;background:none;border:0;backdrop-filter:none;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
 .pan>header h3{font-size:1rem;font-weight:800;margin:0}.pan>header .ctl button{color:var(--mute);font-size:.8rem;padding:2px 6px;border-radius:6px}.pan>header .ctl button:hover{background:#ffffff12;color:var(--ink)}
@@ -37,6 +37,8 @@
 .verdict{display:inline-block;padding:3px 10px;border-radius:99px;font-weight:800;font-size:.85rem}
 .ok{background:rgba(34,197,94,.18);color:#4ade80}.nd{background:rgba(148,163,184,.16);color:#cbd5e1}.no{background:rgba(239,68,68,.18);color:#f87171}.mix{background:rgba(245,158,11,.18);color:#fbbf24}.na{background:#ffffff14;color:var(--mute)}
 .evd{margin:6px 0;padding-inline-start:4px;font-size:.86rem}.evd span{font-family:var(--mono)}
+/* places held until their content arrives by script, so nothing jumps under the reader (Omid Dabbaghchi Mokri, 2026-12-25) */
+.modes:empty{min-height:37px}.ex:empty{min-height:30px}.wall:empty{min-height:560px}@media(max-width:640px){.ex:empty{min-height:102px}}
 </style>
 <link rel="stylesheet" href="/assets/chrome.css?v=55"><meta name="referrer" content="strict-origin-when-cross-origin"></head>
 <body>
@@ -54,7 +56,7 @@
     <div class="pan" data-p="globe"><header><h3 data-t="globeT"></h3><span class="ctl"></span></header><div class="row" id="gsw" style="margin-bottom:6px"></div><canvas id="globe"></canvas><div class="disc" id="ginfo"></div></div>
     <div class="pan" data-p="therm"><header><h3 data-t="thT"></h3><span class="ctl"></span></header><div id="therm"></div></div>
     <div class="pan" data-p="claim"><header><h3 data-t="clT"></h3><span class="ctl"></span></header><select id="claimSel" style="width:100%"></select><div id="claim" style="margin-top:10px"></div></div>
-    <div class="pan" data-p="acc"><header><h3 data-t="accT"></h3><span class="ctl"></span></header><div id="acc"></div></div>
+    <div class="pan" data-p="acc" id="council"><header><h3 data-t="accT"></h3><span class="ctl"></span></header><div id="acc"></div></div>
     <div class="pan w2" data-p="macro"><header><h3 data-t="mcT"></h3><span class="ctl"></span></header><div id="macro"></div></div>
     <div class="pan" data-p="liq"><header><h3 data-t="lqT"></h3><span class="ctl"></span></header><div id="liq"></div></div>
   </div>
@@ -87,6 +89,9 @@ const D={};let MODE=ls.get('ek_tmode','all'),ORDER=ls.get('ek_torder',null),HIDE
 const MODES={beginner:['ask','wall','therm','claim','globe'],trader:['ask','wall','deriv','liq','flow','claim','therm'],analyst:['ask','deriv','macro','liq','flow','globe','therm','claim','acc','wall'],all:null};
 const ago=t=>{const s=(Date.now()-t)/1e3;return s<3600?Math.round(s/60)+'m':s<86400?Math.round(s/3600)+'h':Math.round(s/86400)+'d'};
 const usd=v=>v==null?'—':Math.abs(v)>=1e9?'$'+fm(v/1e9,2)+'B':Math.abs(v)>=1e6?'$'+fm(v/1e6,1)+'M':'$'+fm(v,0);
+/* an address like /terminal/#council (the ledger's source links) shows that panel, also when the chosen mode hides it. Omid Dabbaghchi Mokri, 2026-12-25 */
+function toHash(){const h=location.hash.slice(1),p=h&&document.getElementById(h);if(!p||!p.classList.contains('pan'))return;if(p.classList.contains('hide')){HIDE=HIDE.filter(x=>x!==p.dataset.p);MODE='all';layout()}setTimeout(()=>p.scrollIntoView({block:'start'}),80)}
+addEventListener('hashchange',toHash);
 /* ---------- layout: modes, order, hide ---------- */
 function layout(){const g=$('#grid'),pans=[...g.querySelectorAll('.pan')];
  if(ORDER){ORDER.forEach(id=>{const p=g.querySelector(`[data-p="${id}"]`);if(p)g.append(p)})}
@@ -281,7 +286,7 @@ function liqInit(){if(LQ||!('WebSocket' in window))return liqDraw();try{LQ=new W
  LQFB=setTimeout(()=>{if(!LQS.n&&LQSRC!=='OKX')liqOkx()},20000);liqDraw()}
 async function load(){const v=V();[D.market,D.news,D.brain,D.deriv,D.flows,D.chain,D.dna,D.narr,D.events,D.score,D.lab,D.clog,D.logos]=await Promise.all(['market','news','brain','derivatives','flows','chain','dna','narratives','events','score','lab','council_log','logos/index'].map(n=>j(`/data/${n}.json${v}`)));D.macro=await j(`/data/macro.json${v}`);LOGO=new Set(D.logos||[]);render()}
 function render(){layout();$('#q').placeholder=T('ph');$('#ex').innerHTML=T('ex').map(x=>`<button>${esc(x)}</button>`).join('');wall();deriv();flow();therm();claim();acc();macro();liqInit();globeLayer()}
-uiLang(()=>{if(D.market!==undefined)render()});load().then(()=>{globeInit();const q=new URLSearchParams(location.search).get('q');if(q)ask(q)});setInterval(()=>{if(!document.hidden)load()},120000);
+uiLang(()=>{if(D.market!==undefined)render()});load().then(()=>{globeInit();toHash();const q=new URLSearchParams(location.search).get('q');if(q)ask(q)});setInterval(()=>{if(!document.hidden)load()},120000);
 </script>
 <script src="/assets/chrome.js?v=55" defer></script><script src="/assets/i18n.js?v=8" defer></script></body>
 </html>

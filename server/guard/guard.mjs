@@ -17,7 +17,9 @@
 import http from 'node:http';
 import net from 'node:net';
 import tls from 'node:tls';
-import dns from 'node:dns/promises';
+import https from 'node:https';
+import zlib from 'node:zlib';
+import { lookup as dnsLookup } from 'node:dns';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 
@@ -42,10 +44,24 @@ async function get(url, { ms = 8000, json = true, max = 40e6, headers = {} } = {
 const MULTI = new Set(['co.uk', 'org.uk', 'ac.uk', 'com.au', 'net.au', 'co.jp', 'com.br', 'com.tr', 'co.ir', 'ac.ir', 'org.ir', 'gov.ir', 'com.cn', 'co.in', 'co.kr', 'com.ru', 'co.za', 'com.mx', 'com.ar', 'com.sa', 'com.eg', 'com.iq', 'gov.iq', 'edu.iq']);
 function regDomain(host) { const p = host.split('.'); if (p.length <= 2) return host; const t2 = p.slice(-2).join('.'); return MULTI.has(t2) ? p.slice(-3).join('.') : t2; }
 function lev(a, b) { if (Math.abs(a.length - b.length) > 2) return 9; const d = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { let p = d[0]; d[0] = i; for (let j = 1; j <= b.length; j++) { const t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (a[i - 1] === b[j - 1] ? 0 : 1)); p = t; } } return d[b.length]; }
-function privateIP(ip) {
-  if (net.isIPv4(ip)) { const [a, b] = ip.split('.').map(Number); return a === 10 || a === 127 || a === 0 || (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) || (a === 100 && b >= 64 && b <= 127) || a >= 224; }
-  const x = ip.toLowerCase(); return x === '::1' || x === '::' || x.startsWith('fc') || x.startsWith('fd') || x.startsWith('fe80') || x.startsWith('::ffff:');
+/* Every address that is not on the open internet: this server itself, its containers, the provider's own network, test and
+   tunnel ranges. A visitor names the site to look at, so this list is what keeps the checker from being used to look inside. */
+const IN4 = new net.BlockList(), IN6 = new net.BlockList();   /* two lists: in one, the IPv4-in-IPv6 range would also match every plain IPv4 address */
+for (const [a, n] of [['0.0.0.0', 8], ['10.0.0.0', 8], ['100.64.0.0', 10], ['127.0.0.0', 8], ['169.254.0.0', 16], ['172.16.0.0', 12], ['192.0.0.0', 24], ['192.0.2.0', 24], ['192.88.99.0', 24],
+  ['192.168.0.0', 16], ['198.18.0.0', 15], ['198.51.100.0', 24], ['203.0.113.0', 24], ['224.0.0.0', 3]]) IN4.addSubnet(a, n, 'ipv4');
+for (const [a, n] of [['::', 128], ['::1', 128], ['::ffff:0:0', 96], ['::ffff:0:0:0', 96], ['64:ff9b::', 96], ['64:ff9b:1::', 48], ['100::', 64], ['2001::', 23], ['2001:db8::', 32], ['2002::', 16],
+  ['3fff::', 20], ['5f00::', 16], ['fc00::', 7], ['fe80::', 10], ['fec0::', 10], ['ff00::', 8]]) IN6.addSubnet(a, n, 'ipv6');
+let privateIP = ip => { const v = net.isIP(ip); return !v || (v === 4 ? IN4.check(ip, 'ipv4') : IN6.check(ip, 'ipv6')); }, resolve = dnsLookup;
+/* The name is looked up once, checked, and the connection goes to that very answer. Before 2026-12-25 it was looked up twice,
+   once for the check and once by the connection, and a name server that answers differently the second time could lead the
+   checker to an inside address (DNS rebinding). Used by every connection to an address a visitor named. */
+function publicLookup(host, o, cb) {
+  resolve(host, { all: true, family: o.family || 0 }, (e, L) => {
+    if (e) return cb(e); if (!L.length || L.some(x => privateIP(x.address))) return cb(Object.assign(new Error('not a public address'), { code: 'EPRIVATE' }));
+    if (o.all) cb(null, L); else cb(null, L[0].address, L[0].family);
+  });
 }
+const bareHost = h => h.replace(/^\[|\]$/g, ''), openHost = h => !net.isIP(bareHost(h)) || !privateIP(bareHost(h));   /* an address written as numbers is never looked up, so it is checked here */
 
 /* ---------- brands people are tricked with (official domains) ---------- */
 const BRANDS = {
@@ -120,29 +136,36 @@ async function rdapAge(dom) {
   const t = Date.parse(ev.eventDate); return isFinite(t) ? Math.floor((Date.now() - t) / 86400e3) : null;
 }
 function certOf(host) {
+  host = bareHost(host); if (!openHost(host)) return Promise.resolve({ none: true });
   return new Promise(res => {
     let done = false; const fin = v => { if (!done) { done = true; try { s.destroy(); } catch { } res(v); } };
-    const s = tls.connect({ host, port: 443, servername: host, rejectUnauthorized: false, timeout: 7000 }, () => {
+    const s = tls.connect({ host, port: 443, servername: net.isIP(host) ? '' : host, lookup: publicLookup, rejectUnauthorized: false, timeout: 7000 }, () => {
       const c = s.getPeerCertificate(); if (!c || !c.valid_from) return fin({ none: true });
       fin({ ok: s.authorized, issuer: (c.issuer && (c.issuer.O || c.issuer.CN)) || '', from: Date.parse(c.valid_from), to: Date.parse(c.valid_to), err: s.authorizationError || '' });
     });
     s.on('error', () => fin({ none: true })); s.on('timeout', () => fin({ none: true }));
   });
 }
+const PORTS = new Set(['', '80', '443', '8080', '8443']);
+function readPage(url) {   /* one request to a public address: { to } for a redirect, { html } for a page, null for anything else */
+  return new Promise(res => {
+    const x = new URL(url); if (!/^https?:$/.test(x.protocol) || !PORTS.has(x.port) || !openHost(x.hostname)) return res(null);
+    let done = false, q = null; const t = setTimeout(() => fin(null), 8000), fin = v => { if (done) return; done = true; clearTimeout(t); res(v); try { q && q.destroy(); } catch { } };
+    q = (x.protocol === 'https:' ? https : http).request(x, { lookup: publicLookup, agent: false, headers: { accept: 'text/html,*/*;q=0.8', 'accept-encoding': 'gzip, br',
+      'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131 Safari/537.36' } }, r => {
+      if (r.statusCode >= 300 && r.statusCode < 400 && r.headers.location) return fin({ to: r.headers.location });
+      const z = String(r.headers['content-encoding'] || '').toLowerCase(), b = /gzip/.test(z) ? r.pipe(zlib.createGunzip()) : /br/.test(z) ? r.pipe(zlib.createBrotliDecompress()) : /deflate/.test(z) ? r.pipe(zlib.createInflate()) : r;
+      let n = 0; const parts = [], end = () => fin({ html: Buffer.concat(parts).toString('utf8') });
+      b.on('data', d => { if (done) return; parts.push(d); n += d.length; if (n >= 1.5e6) end(); }); b.on('end', end); b.on('error', () => fin(null)); r.on('error', () => fin(null));
+    });
+    q.on('error', () => fin(null)); q.end();
+  });
+}
 async function pageLook(u) {   /* the page itself, read like a browser would but never run; public addresses only */
   let url = u, html = '';
   for (let hop = 0; hop < 4; hop++) {
-    const x = new URL(url); if (!/^https?:$/.test(x.protocol)) return null;
-    const ips = await dns.lookup(x.hostname, { all: true }).catch(() => []); if (!ips.length || ips.some(i => privateIP(i.address))) return null;
-    const c = new AbortController(), t = setTimeout(() => c.abort(), 8000);
-    try {
-      const r = await fetch(url, { signal: c.signal, redirect: 'manual', headers: { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131 Safari/537.36' } });
-      if (r.status >= 300 && r.status < 400 && r.headers.get('location')) { url = new URL(r.headers.get('location'), url).href; continue; }
-      const reader = r.body && r.body.getReader(); let n = 0; const parts = [];
-      if (reader) while (n < 1.5e6) { const { done, value } = await reader.read(); if (done) break; parts.push(value); n += value.length; }
-      try { reader && reader.cancel(); } catch { }
-      html = Buffer.concat(parts.map(p => Buffer.from(p))).toString('utf8'); break;
-    } catch { return null; } finally { clearTimeout(t); }
+    const r = await readPage(url); if (!r) return null; if (r.html != null) { html = r.html; break; }
+    try { url = new URL(r.to, url).href; } catch { return null; }
   }
   const h = html.toLowerCase(), f = [];
   if (/(seed|recovery|secret)[\s-]*phrase|mnemonic|private[\s-]*key|عبارت\s*بازیابی|کلمات\s*بازیابی|کلید\s*خصوصی|ڕستەی\s*گەڕاندنەوە/.test(h)) f.push('seed');
@@ -392,7 +415,8 @@ export function handle(req, res) {
     } catch (e) { console.error(kind, String(e && e.message || e).slice(0, 200)); send(503, { error: 'check' }); }
   });
 }
-export const _t = { checkUrl, checkAddr, checkText, checkFile, regDomain, lev, L, loadLists, RULES, checkHashes, checkSeen, SEEN, vtStep, HC, HQ, setMB: x => { MB = x; } };
+export const _t = { checkUrl, checkAddr, checkText, checkFile, regDomain, lev, L, loadLists, RULES, checkHashes, checkSeen, SEEN, vtStep, HC, HQ, setMB: x => { MB = x; },
+  pageLook, certOf, privateIP: x => privateIP(x), test: (ask, inside) => { if (ask) resolve = ask; if (inside) privateIP = inside; } };   /* the last ones are for tests/test_guard_net.mjs */
 
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop())) {
   const srv = http.createServer(handle);

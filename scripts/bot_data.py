@@ -618,6 +618,9 @@ def sec_cycle(lang):
         return t("no_data", lang)
     zone = {"above_upper": {"fa": "بالای باند بالایی (گران)", "ckb": "سەروو باندی سەرەوە (گران)", "en": "above upper band (rich)"},
             "below_lower": {"fa": "زیر باند پایینی (ارزان)", "ckb": "خوار باندی خوارەوە (هەرزان)", "en": "below lower band (cheap)"},
+            "buy_zone": {"fa": "ناحیهٔ خرید (زیر باند پایینی)", "ckb": "ناوچەی کڕین (خوار باندی خوارەوە)", "en": "buy zone (under the lower band)"},
+            "lower_fair": {"fa": "بین باند پایینی و ارزش منصفانه", "ckb": "نێوان باندی خوارەوە و بەهای دادپەروەرانە", "en": "between the lower band and fair value"},
+            "fair_upper": {"fa": "بین ارزش منصفانه و باند بالایی", "ckb": "نێوان بەهای دادپەروەرانە و باندی سەرەوە", "en": "between fair value and the upper band"},
             "fair": {"fa": "نزدیک ارزش منصفانه", "ckb": "نزیک بەهای دادپەروەرانە", "en": "near fair value"},
             "above_fair": {"fa": "بالای ارزش منصفانه", "ckb": "سەروو بەهای دادپەروەرانە", "en": "above fair"},
             "below_fair": {"fa": "زیر ارزش منصفانه", "ckb": "خوار بەهای دادپەروەرانە", "en": "below fair"}}
@@ -628,7 +631,7 @@ def sec_cycle(lang):
            f"→ {L(zone.get(pl.get('zone'), {'en': pl.get('zone')}), lang)} · R² {pl.get('r2')}"]
     if sc:
         out += ["", "<b>Kurdistani Style Cycle</b>",
-                f"phase: <b>{e(sc.get('phase'))}</b> · MVRV {sc.get('mvrv')} · NUPL {sc.get('nupl')} · SOPR {sc.get('sopr')}"]
+                f"{SF.lab('phase', lang)}: <b>{e(SF.phase(sc.get('phase'), lang))}</b> · MVRV {sc.get('mvrv')} · NUPL {sc.get('nupl')} · SOPR {sc.get('sopr')}"]
     out += ["", t("nfa", lang)]
     return "\n".join(out)
 

@@ -541,13 +541,13 @@
 
   /* the support assistant on every page — it used to live on the homepage alone */
   if (!window.__ekAsk && !d.querySelector('script[src*="/assets/ask.js"]')) {
-    var ac = d.createElement('link'); ac.rel = 'stylesheet'; ac.href = '/assets/ask.css?v=11'; d.head.appendChild(ac);
+    var ac = d.createElement('link'); ac.rel = 'stylesheet'; ac.href = '/assets/ask.css?v=12'; d.head.appendChild(ac);
     var as = d.createElement('script'); as.src = '/assets/ask.js?v=15'; as.defer = true; d.body.appendChild(as);
   }
 
   /* the note pad's handle and key N on every page (assets/pad/); the pad itself is fetched on the first open. Omid Dabbaghchi Mokri */
   if (!window.ekPad && !/^\/kids(\/|$)/.test(location.pathname) && !d.querySelector('script[src*="/assets/pad/pad.js"]')) {
-    var nj = d.createElement('script'); nj.src = '/assets/pad/pad.js?v=10'; nj.defer = true; d.body.appendChild(nj);
+    var nj = d.createElement('script'); nj.src = '/assets/pad/pad.js?v=11'; nj.defer = true; d.body.appendChild(nj);
   }
 
   /* price and indicator alerts (ek_pro_alerts, also set by hand in «فضای من») are checked on every page, not only on
@@ -612,6 +612,8 @@
   }
   w.ekBreath = scan;
 })();
+/* «نسخهٔ سبک»: the light copy of the page the reader is on (it was an inline handler; the strict pages refused it). Omid Dabbaghchi Mokri */
+(function () { var f = function () { var a = document.querySelector('a.ekf-lite'); if (a) a.href = '/lite' + location.pathname.replace(/^\/lite(?=\/)/, '') + '?lite=1'; }; if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); })();
 /* motion switched off on this device (the switch is on the Observatory pages, assets/obs/worlds.js) */
 (function () { try { if (localStorage.getItem('ek_motion') === 'off') document.documentElement.classList.add('ek-still'); } catch (e) { } })();
 /* offline mode: a bar when the connection drops, with the time of the last prices received, and the saved pages
@@ -749,3 +751,40 @@
 })();
 /* the light frame for phones (chrome.css html.ek-lite), for pages without the early tag. Omid Dabbaghchi Mokri. */
 (function () { try { var n = navigator; if (/EntekhabApp\//.test(n.userAgent) || matchMedia('(pointer:coarse)').matches || n.deviceMemory <= 4) document.documentElement.classList.add('ek-lite'); } catch (e) { } })();
+/* signs: a sign stays on the left of its number in a right-to-left line. "-0.938" in a Persian or Kurdish line is drawn "0.938-", because
+   the sign has no direction of its own; a left-to-right mark before it (nothing to see) keeps it in place. The built pages carry the
+   mark already (scripts/signs.py, the same rule); this does it for the numbers a page's script writes. A page that is being put
+   into another language keeps its sentences as they are until they are translated: there only bare numbers get the mark.
+   Not on the pages that redraw hundreds of numbers a second in left-to-right boxes. Author: Omid Dabbaghchi Mokri, 2026-12-25 */
+(function () {
+  'use strict';
+  var d = document, w = window, SIGN, DATE, ANY, BARE;
+  if (!w.MutationObserver || !d.createTreeWalker || /^\/(?:[a-z-]{2,3}\/)?(?:market|battle|floor|board|games)\//.test(location.pathname)) return;
+  try {
+    SIGN = new RegExp('(^|[^\\p{L}\\p{N}_.:/)\\]\u2013\u2014\\-+\u2212\u200e\u2066])([\u2212+\\-])(?=[$\u20ae]?\\p{Nd})', 'gu');
+    /* 2026-12-06 after Persian words is drawn 06-12-2026: the same mark keeps year, month and day in order */
+    DATE = new RegExp('(^|[^\\p{L}\\p{N}_.:/\\-\u200e\u2066])(?=[0-9۰-۹]{4}-(?:[0-9۰-۹]{2}-[0-9۰-۹]{2}|W[0-9]{2})(?!\\p{Nd}))', 'gu');
+    ANY = new RegExp('[\u2212+\\-][$\u20ae]?\\p{Nd}|\\p{Nd}-W\\d', 'u'); BARE = new RegExp('^[^\\p{L}]*$', 'u');
+  } catch (e) { return; }
+  var other = false; try { other = !!localStorage.getItem('ek_l') || localStorage.getItem('ek_ar') === '1'; } catch (e) { }
+  var OUT = /^(?:SCRIPT|STYLE|TEXTAREA|NOSCRIPT|CODE|PRE|TITLE)$/i;
+  function one(n) {
+    var t = n.data, p, v; if (!t || t.length > 6000 || !ANY.test(t) || (other && !BARE.test(t))) return;
+    p = n.parentElement; if (!p || OUT.test(p.tagName) || p.isContentEditable || getComputedStyle(p).direction !== 'rtl') return;
+    v = t.replace(SIGN, '$1\u200e$2').replace(DATE, '$1\u200e'); if (v === t) return;
+    if (v.charCodeAt(0) === 8206 && p.closest('[dir="auto"]')) v = '\u200f' + v;   /* a line whose first letter chooses its direction keeps it */
+    n.data = v;
+  }
+  function all(e) {
+    if (e.nodeType === 3) return one(e);
+    if (e.nodeType !== 1 || OUT.test(e.tagName)) return;
+    var k = d.createTreeWalker(e, 4, null), n; while ((n = k.nextNode())) one(n);
+  }
+  function go() {
+    all(d.body);
+    new MutationObserver(function (l) {
+      for (var i = 0; i < l.length; i++) { if (l[i].type === 'characterData') { one(l[i].target); continue; } for (var a = l[i].addedNodes, j = 0; j < a.length; j++) all(a[j]); }
+    }).observe(d.body, { subtree: true, childList: true, characterData: true });
+  }
+  if (d.body) go(); else d.addEventListener('DOMContentLoaded', go);
+})();

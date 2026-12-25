@@ -30,7 +30,7 @@ jobs:
           sudo udevadm trigger --name-match=kvm
       - name: Update, buttons, browser and passkey sheet
         env: { OLD: "app/${{ inputs.old }}", NEW: "app/${{ inputs.new }}" }
-        uses: reactivecircus/android-emulator-runner@v2
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d  # v2.38.0, by its commit: a moved tag cannot bring other code in
         with:
           api-level: 36
           arch: x86_64

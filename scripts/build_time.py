@@ -173,7 +173,7 @@ def page():
         "world": tri("ساعت جهانی", "کاتژمێری جیهانی", "World clock"),
     }
     panels = "\n".join(f'<section class="tm-panel" id="{k}" data-panel="{k}" role="tabpanel"{"" if k == "today" else " hidden"}><h2>{heads[k]}</h2>\n{sec[k]}\n</section>' for k, *_ in TABS)
-    doc = f"""<!doctype html><html lang="fa" dir="rtl" class="ek-v2 ek-v3 ek-deep"><head><meta charset="utf-8">
+    doc = f"""<!doctype html><html lang="fa" dir="rtl" class="ek-v2 ek-v3 ek-deep" data-csp="own"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="{CSP}">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">

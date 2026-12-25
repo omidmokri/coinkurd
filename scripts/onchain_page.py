@@ -60,7 +60,7 @@ def _an_scenarios(it):
     return out[:3]
 
 
-def analysis_block(load, e, fmt_date):
+def analysis_block(load, e, fmt_date, wh_attr=lambda src: ""):
     """the full block for the page; `load`, `e` and `fmt_date` come from build_pages"""
     d = load("onchain_analysis.json", {})
     items = d.get("items", [])
@@ -86,7 +86,7 @@ def analysis_block(load, e, fmt_date):
         img = it.get("img") or ""
         txt = e(it.get("fa", "")).replace("\n", "<br>")
         cards += ('<article class="txt" style="border:1px solid var(--acc);border-radius:14px;padding:16px;margin:14px 0">'
-                  + (f'<img class="img" src="{e(img)}" alt="" loading="lazy">' if img.startswith("/data/analysis/") else "")
+                  + (f'<img class="img" src="{e(img)}" alt=""{wh_attr(img)} loading="lazy">' if img.startswith("/data/analysis/") else "")
                   + f'<small class="note">تحلیل بازار · {fmt_date(it.get("at", ""))}</small>'
                   f'<div lang="fa" dir="rtl">{txt}</div></article>')
     if not cards:

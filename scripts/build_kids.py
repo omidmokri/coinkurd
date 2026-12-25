@@ -30,7 +30,7 @@ import build_reality as BR   # noqa: E402
 ROOT = BP.ROOT
 SITE = BP.SITE
 e = BP.e
-VER = "7"
+VER = "8"
 CONTENT = os.environ.get("B4J_CONTENT") or os.path.join(ROOT, "content", "b4j")      # the env var is for tests only
 LANGS = ("fa", "ckb", "en")
 HEAD = f'<link rel="stylesheet" href="/assets/kids.css?v={VER}">'

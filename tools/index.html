@@ -21,6 +21,8 @@ section.card[id]{scroll-margin-top:72px}.jmp{display:flex;gap:6px;overflow-x:aut
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}.seg button{padding:5px 12px;font-size:.82rem;color:var(--mute)}.seg button.on{background:var(--o);color:#000;font-weight:800}
 #cmpSvg{width:100%;height:300px;display:block;background:#000;border-radius:12px;border:1px solid var(--line);margin-top:10px}
 .tscroll{overflow-x:auto}.warn{color:#fbbf24;font-size:.82rem;margin-top:8px}.err{color:var(--r);font-size:.85rem}
+/* places held until their content arrives by script, so nothing jumps under the reader (Omid Dabbaghchi Mokri, 2026-12-25) */
+#tlinks:empty{min-height:80px}@media(max-width:640px){#tlinks:empty{min-height:434px}}
 </style>
 <link rel="stylesheet" href="/assets/chrome.css?v=55"><meta name="referrer" content="strict-origin-when-cross-origin"></head>
 <body>
@@ -99,7 +101,7 @@ section.card[id]{scroll-margin-top:72px}.jmp{display:flex;gap:6px;overflow-x:aut
   <h2 class="grp" id="g4" data-t="g4T"></h2><p class="grp-l" data-t="g4L"></p>
 
   <section class="card" id="compare"><h2 data-t="cmpT"></h2><p class="lead" data-t="cmpL"></p>
-    <div class="row"><select id="cmpAdd"></select><button class="btn p" id="cmpAddB">+</button><span class="seg" id="cmpP"><button data-d="7">7d</button><button data-d="30">30d</button><button data-d="90" class="on">90d</button><button data-d="365">1y</button></span></div>
+    <div class="row"><select id="cmpAdd" aria-label="ارز برای مقایسه" data-afa="ارز برای مقایسه" data-ackb="دراو بۆ بەراورد" data-aen="Coin to compare"></select><button class="btn p" id="cmpAddB" aria-label="افزودن" data-afa="افزودن" data-ackb="زیادکردن" data-aen="Add">+</button><span class="seg" id="cmpP"><button data-d="7">7d</button><button data-d="30">30d</button><button data-d="90" class="on">90d</button><button data-d="365">1y</button></span></div>
     <div id="cmpChips" style="margin-top:8px"></div><svg id="cmpSvg" viewBox="0 0 800 300" preserveAspectRatio="none" dir="ltr"></svg><p class="disc" id="cmpRange"></p><div class="tscroll"><table id="cmpTab" style="margin-top:10px"></table></div><p class="disc" data-t="cmpNote"></p></section>
   <section class="card" id="mcap"><h2 data-t="mkT"></h2><p class="lead" data-t="mkL"></p>
     <div class="f"><label><span data-t="mkP"></span><input id="mkP" type="number" min="0" step="any" value="0.00001"></label><label><span data-t="mkC"></span><input id="mkC" type="number" min="0" step="any" value="6000000000"></label><label><span data-t="mkTg"></span><input id="mkTg" type="number" min="0" step="any" value="1"></label></div>

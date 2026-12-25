@@ -304,7 +304,7 @@ LESSONS = [
             ],
         },
         "sources": [
-            {"t": "BIS — Central bank digital currencies", "u": "https://www.bis.org/topic/cbdc.htm"},
+            {"t": "BIS Innovation Hub — Central bank digital currency", "u": "https://www.bis.org/about/bisih/topics/cbdc.htm"},
             {"t": "Investopedia — Fiat Money", "u": "https://www.investopedia.com/terms/f/fiatmoney.asp"},
             {"t": "ethereum.org — Stablecoins", "u": "https://ethereum.org/en/stablecoins/"},
         ],

@@ -35,13 +35,13 @@ img.mm-lg{object-fit:contain;background:none}
 .mm-tfs{display:flex;gap:1px;background:#16171b;border:1px solid var(--line);border-radius:12px;padding:2px;flex:0 0 auto}
 .mm-tf{background:none;border:0;border-radius:9px;padding:5px 9px;cursor:pointer;color:#c9c9c4;font-family:"Space Grotesk",sans-serif!important;font-size:.84rem;font-weight:600;white-space:nowrap}
 .mm-tf:hover{background:#202126}
-.mm-tf.on{background:var(--acc);color:#16100a}
+#mm .mm-tf.on{background:var(--acc);color:#16100a}
 .mm-sel{display:flex;align-items:center;gap:6px;background:#16171b;border:1px solid var(--line);border-radius:12px;padding:3px 4px 3px 10px;flex:0 0 auto;white-space:nowrap;color:#9a9a94;font-size:.8rem}
 [dir=rtl] .mm-sel{padding:3px 10px 3px 4px}
 .mm-sel select{background:#1c1d22;border:0;border-radius:8px;padding:4px 6px;color:#ecebe6;font-size:.82rem;cursor:pointer;max-width:170px}
 .mm-btn{display:inline-flex;align-items:center;gap:6px;background:#16171b;border:1px solid var(--line);border-radius:12px;padding:6px 11px;cursor:pointer;white-space:nowrap;position:relative;color:#ecebe6;text-decoration:none;font-weight:600}
 .mm-btn:hover{border-color:rgba(247,147,26,.45)}
-.mm-btn.pri{background:var(--acc);color:#16100a;border-color:var(--acc)}
+#mm .mm-btn.pri{background:var(--acc);color:#16100a;border-color:var(--acc)}
 .mm-dot{position:absolute;top:4px;inset-inline-end:4px;width:7px;height:7px;border-radius:50%;background:var(--acc)}
 .mm-find{display:flex;align-items:center;gap:6px;background:#16171b;border:1px solid var(--line);border-radius:12px;padding:4px 10px;flex:0 0 auto;color:#9a9a94}
 .mm-find input{background:none;border:0;outline:0;width:150px;color:#ecebe6;font-size:.85rem}
@@ -357,7 +357,6 @@ section.mm-about a{color:#f7931a}
   .mm-dash{padding:8px;gap:10px}
   .mm-card{padding:11px;border-radius:14px}
   .mm-lgbar,.mm-lgt{width:160px}
-  .mm-lgt{margin-inline-start:-170px}
   .mm-lead li button{grid-template-columns:auto minmax(40px,max-content) 1fr auto;}
   .mm-lead li button small:nth-of-type(1){display:none}
   .mm-panel{top:auto;height:90svh;width:100vw;border-inline-start:0;border-top:1px solid rgba(255,255,255,.12);border-radius:20px 20px 0 0;transform:translateY(105%)!important;box-shadow:0 -20px 60px rgba(0,0,0,.6)}
@@ -380,3 +379,5 @@ section.mm-about a{color:#f7931a}
 .mm-btleg i{width:10px;height:10px;border-radius:3px;display:inline-block}
 .mm-btleg small{color:#8d8d87}
 .mm-ft tr.mm-hl td{background:rgba(247,147,26,.12)}
+/* places held until their content arrives by script, so nothing jumps under the reader (Omid Dabbaghchi Mokri, 2026-12-25) */
+#mm{min-height:calc(100svh - 140px)}

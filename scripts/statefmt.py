@@ -138,6 +138,16 @@ def lab(k, lang):
     return pick(LAB[k], lang) if k in LAB else k
 
 
+# the phases of Kurdistani Style Cycle, in the reader's words with the indicator's own name beside them
+PHASE = {"extreme_bear": ("خرسی شدید", "ورچی توند"), "bear": ("خرسی", "ورچ"), "early_bull": ("گاوی اولیه", "گای سەرەتایی"),
+         "bull": ("گاوی", "گا"), "overheated_bull": ("گاوی داغ", "گای گەرم"), "overheated": ("گاوی داغ", "گای گەرم")}   # the words of /indicators/
+
+
+def phase(v, lang):
+    w = PHASE.get(norm(v or ""))
+    return f"{pick((w[0], w[1], ''), lang)} ({v})" if w and lang in I else str(v or "—")
+
+
 def val(k, v, lang):
     if isinstance(v, (int, float)):
         n = f"{v:,.2f}".rstrip("0").rstrip(".")

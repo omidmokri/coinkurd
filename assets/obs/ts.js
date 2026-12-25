@@ -193,7 +193,7 @@
         if (bot > top) { ctx.fillStyle = z.color; ctx.fillRect(x0, top, pw, bot - top); }
       });
       /* grid and value axis */
-      ctx.strokeStyle = 'rgba(255,255,255,.055)'; ctx.lineWidth = 1; ctx.font = FONT; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#c3ccf2';
+      ctx.strokeStyle = 'rgba(255,255,255,.055)'; ctx.lineWidth = 1; ctx.font = FONT; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#c3ccf2'; ctx.direction = 'ltr';   /* -10.00, not 10.00- */
       var vals = [];
       if (p.log) { for (var e = Math.floor(dom[0]); e <= Math.ceil(dom[1]); e++) [1, 2, 5].forEach(function (mm) { var val = mm * Math.pow(10, e), q = Math.log10(val); if (q >= dom[0] && q <= dom[1]) vals.push(val); }); if (vals.length > ph / 22) vals = vals.filter(function (x) { return /^1/.test(x.toExponential()); }); }
       else { var st = nice(dom[1] - dom[0], Math.max(2, Math.floor(ph / 48))); for (var val = Math.ceil(dom[0] / st) * st; val <= dom[1] + st * 1e-9; val += st) vals.push(Math.abs(val) < st * 1e-9 ? 0 : val); }
@@ -207,7 +207,7 @@
       /* lines across the panes: a halving, say */
       (p.vlines || []).forEach(function (ln) {
         var xx = Math.round(X(ln.x)) + 0.5; if (xx < x0 || xx > x0 + pw) return;
-        ctx.save(); if (ln.dash) ctx.setLineDash(ln.dash);
+        ctx.save(); if (ln.dash) ctx.setLineDash(ln.dash === true ? [4, 4] : ln.dash);
         ctx.strokeStyle = ln.color || 'rgba(255,255,255,.3)'; ctx.lineWidth = ln.width || 1;
         ctx.beginPath(); ctx.moveTo(xx, py); ctx.lineTo(xx, py + ph); ctx.stroke(); ctx.restore();
       });
@@ -362,7 +362,7 @@
         var lw = ctx.measureText(r.value).width + 10, lx2 = clamp(px - lw / 2, G.L + 1, G.L + G.plotW - lw - 1), ly2 = clamp(py - 21, pp._y + 1, pp._y + pp._h - 18);
         ctx.fillStyle = 'rgba(10,10,12,.86)'; ctx.strokeStyle = r.color || '#8f9ac7'; ctx.lineWidth = 1;
         ctx.beginPath(); ctx.rect(lx2, ly2, lw, 16); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = r.color || '#eef1ff'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+        ctx.fillStyle = r.color || '#eef1ff'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.direction = 'ltr';
         ctx.fillText(r.value, lx2 + 5, ly2 + 8);
       });
     }

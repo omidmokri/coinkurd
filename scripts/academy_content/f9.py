@@ -786,7 +786,7 @@ LESSONS += [
             {"t": "Baron & Hershey (1988) — Outcome bias in decision evaluation, Journal of Personality and Social Psychology 54(4)", "u": "https://doi.org/10.1037/0022-3514.54.4.569"},
             {"t": "Fischhoff (1975) — Hindsight ≠ foresight, Journal of Experimental Psychology: Human Perception and Performance 1(3)", "u": "https://doi.org/10.1037/0096-1523.1.3.288"},
             {"t": "Klein (2007) — Performing a Project Premortem, Harvard Business Review", "u": "https://hbr.org/2007/09/performing-a-project-premortem"},
-            {"t": "NFL.com — Malcolm Butler Interception in Super Bowl XLIX", "u": "https://www.nfl.com/100/originals/100-greatest/plays-5"},
+            {"t": "NFL.com — NFL 100 Greatest, No. 5: Malcolm Butler's goal-line interception in Super Bowl XLIX", "u": "https://www.nfl.com/videos/nfl-100-greatest-no-5-malcolm-butler-s-goal-line-int-in-sblix"},
         ],
         "mastery": "بتوانید ژورنالی بسازید که امید هر ستاپ و هزینهٔ اشتباهات را محاسبه کند و کیفیت هر تصمیم را مستقل از نتیجه‌اش ارزیابی کنید.",
     },

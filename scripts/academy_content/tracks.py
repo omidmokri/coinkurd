@@ -1110,7 +1110,7 @@ LESSONS += [
             ],
         },
         "sources": [
-            {"t": "Cointelegraph — Bitwise tells US SEC that 95% of volume on unregulated crypto exchanges is suspect", "u": "https://cointelegraph.com/news/bitwise-tells-us-sec-that-95-of-volume-on-unregulated-crypto-exchanges-is-suspect"},
+            {"t": "Bitwise Asset Management — Presentation to the U.S. SEC, March 19, 2019 (95% of reported bitcoin volume)", "u": "https://www.sec.gov/comments/sr-nysearca-2019-01/srnysearca201901-5164833-183434.pdf"},
             {"t": "MIT Technology Review — Nearly all Bitcoin trades are fake, apparently (مارس ۲۰۱۹)", "u": "https://www.technologyreview.com/2019/03/26/1206/nearly-all-bitcoin-trades-are-fake-apparently/"},
         ],
         "mastery": "می‌توانید برای پژوهش خود دادهٔ معتبر و مستند فراهم کنید، خط تولید قابل تکرار بسازید، نگاه به آینده را کنترل کنید و نتیجه را با آزمون‌های استحکام و دفتر تصمیم پشتیبانی کنید.",

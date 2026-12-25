@@ -174,7 +174,7 @@
   var FA = new Intl.NumberFormat('fa-IR');
   function fn(x, dg) { if (x == null || !isFinite(x)) return '—'; return new Intl.NumberFormat('fa-IR', { maximumFractionDigits: dg == null ? 2 : dg, minimumFractionDigits: 0 }).format(x); }
   function px(x) { if (x == null || !isFinite(x)) return '—'; var a = Math.abs(x); return fn(x, a >= 1000 ? 0 : a >= 100 ? 1 : a >= 1 ? 2 : 4); }
-  function pct(x) { if (x == null || !isFinite(x)) return ''; return (x > 0 ? '+' : x < 0 ? '−' : '') + fn(Math.abs(x), 2) + '٪'; }
+  function pct(x) { if (x == null || !isFinite(x)) return ''; return (x > 0 ? '\u200e+' : x < 0 ? '\u200e−' : '') + fn(Math.abs(x), 2) + '٪'; }   /* the mark keeps the sign on the left of its number */
   function cls(x) { return x > 0 ? 'up' : x < 0 ? 'dn' : ''; }
   function big(x) { if (x == null || !isFinite(x)) return '—'; var a = Math.abs(x); return a >= 1e12 ? fn(x / 1e12, 2) + ' تریلیون' : a >= 1e9 ? fn(x / 1e9, 1) + ' میلیارد' : a >= 1e6 ? fn(x / 1e6, 1) + ' میلیون' : fn(x, 0); }
   function ago(t) { var s = Math.max(0, Date.now() / 1000 - t); return s < 90 ? 'همین الان' : s < 3600 ? fn(Math.round(s / 60), 0) + ' دقیقه پیش' : s < 86400 ? fn(Math.round(s / 3600), 0) + ' ساعت پیش' : fn(Math.round(s / 86400), 0) + ' روز پیش'; }
@@ -1193,7 +1193,7 @@
     if (g.btc_d) tiles.push(['دامیننس بیت‌کوین', fn(g.btc_d, 1) + '٪', '']);
     if (f) tiles.push(['ترس و طمع', fn(f.value, 0), FGN(f.value)]);   /* the only place on the channel that shows it (Omid, Dec 14) */
     var up = Date.parse((D.market || {}).updated_at); /* when the numbers were read, so nobody takes them for old ones (Omid, Dec 16) */
-    return '<div class="cd wide">' + K(up ? 'به‌روز ' + fT.format(new Date(Math.min(up, Date.now()))) : 'سرخط بازار') + '<h2>' + kin('بازار در این ساعت') + '</h2><div class="big">' + tiles.map(function (t, i) { return '<div class="gl" style="animation-delay:' + (.4 + i * .15) + 's"><small>' + esc(t[0]) + '</small><b>' + esc(t[1]) + '</b><em class="' + (/^\+/.test(t[2]) ? 'up' : /^−/.test(t[2]) ? 'dn' : '') + '">' + esc(t[2]) + '</em></div>'; }).join('') + '</div>' +
+    return '<div class="cd wide">' + K(up ? 'به‌روز ' + fT.format(new Date(Math.min(up, Date.now()))) : 'سرخط بازار') + '<h2>' + kin('بازار در این ساعت') + '</h2><div class="big">' + tiles.map(function (t, i) { return '<div class="gl" style="animation-delay:' + (.4 + i * .15) + 's"><small>' + esc(t[0]) + '</small><b>' + esc(t[1]) + '</b><em class="' + (/^\u200e?\+/.test(t[2]) ? 'up' : /^\u200e?−/.test(t[2]) ? 'dn' : '') + '">' + esc(t[2]) + '</em></div>'; }).join('') + '</div>' +
       '<div class="lst">' + N.map(function (n, i) { return '<div class="gl" style="animation-delay:' + (1 + i * .25) + 's"><span class="tag">' + esc(CATN[n.category] || 'خبر') + '</span><span>' + esc(n.tfa || n.title) + ' <small>· ' + esc(n.source || '') + '، ' + ago(Date.parse(n.date) / 1000) + '</small></span></div>'; }).join('') + '</div></div>';
   }
   /* the last 24 hours of news by subject (Omid, Dec 14): institutions, law & government, on-chain, security, macro, markets */

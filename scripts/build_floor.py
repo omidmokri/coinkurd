@@ -20,7 +20,7 @@ import chrome  # noqa: E402
 from reality_common import L  # noqa: E402
 
 e = BP.e
-VER = "4"
+VER = "5"
 T = {
     "title": L("فضای مشترک: پلی‌بوک، پلن و اجرای زنده", "فەزای هاوبەش: پلەیبووک، پلان و جێبەجێکردنی زیندوو", "The shared space: playbooks, plans and live execution"),
     "desc": L("پلی‌بوک، پلن و معاملهٔ زنده‌ات را با نامی که در سایت داری ثبت کن و ثبت‌های دیگران را ببین. همه چیز به R است؛ مبلغ، موجودی و حجم هیچ‌وقت منتشر نمی‌شود.",

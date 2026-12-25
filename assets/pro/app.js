@@ -2563,7 +2563,7 @@
       eb.hidden = !usdt;
       if (usdt) { eb.textContent = P.exName(c.ex || 'binance'); eb.classList.toggle('on', !!c.ex); }
     }
-    if (ty) ty.innerHTML = ic('ty_' + c.type) + '<span>' + esc(typeLabel(c.type)) + '</span>';
+    if (ty) { ty.innerHTML = ic('ty_' + c.type) + '<span>' + esc(typeLabel(c.type)) + '</span>'; ty.setAttribute('aria-label', typeLabel(c.type)); }   /* on a phone the word is hidden: the name stays */
     var tyb = $('#pm-tyfav');
     if (tyb) {
       tyb.innerHTML = (st.tyf || []).map(function (t) { return '<button type="button" class="pm-tb pm-tyf' + (t === c.type ? ' on' : '') + '" data-ty="' + t + '" aria-pressed="' + (t === c.type) + '">' + ic('ty_' + t) + '</button>'; }).join('');
@@ -4794,7 +4794,7 @@
         '<div class="pm-tfs" id="pm-tfs"></div>' +
         '<button type="button" class="pm-tb" id="pm-type"></button>' +
         '<div class="pm-tyfav" id="pm-tyfav" role="group"></div>' +
-        '<button type="button" class="pm-tb" id="pm-ind">' + ic('fx') + '<span>' + esc(T('indicators')) + '</span></button>' +
+        '<button type="button" class="pm-tb" id="pm-ind" aria-label="' + esc(T('indicators')) + '">' + ic('fx') + '<span>' + esc(T('indicators')) + '</span></button>' +
         /* owner 2026-12-13: ODM sits right after the indicators, in Bitcoin orange */
         '<button type="button" class="pm-tb pm-odtb" id="pm-odm" title="' + esc(T('odTitle')) + '">' + ic('layers') + '<span>' + esc(T('odBtn')) + '</span></button>' +
         '<button type="button" class="pm-tb" id="pm-tpl" title="' + esc(T('templates')) + '">' + ic('tpl') + '<span class="pm-hide-s">' + esc(T('templates')) + '</span></button>' +
@@ -4824,8 +4824,8 @@
       '<div class="pm-bot"><div class="pm-ranges" id="pm-ranges"></div><button type="button" class="pm-ib" id="pm-go" title="' + esc(T('goTo')) + '">' + ic('cal') + '</button>' +
         '<button type="button" class="pm-ib pm-penb" id="pm-pen" title="' + esc(T('drawing')) + '">' + ic('pen') + '</button><button type="button" class="pm-ib pm-thb" id="pm-theme"></button>' +
         /* TradingView's bottom tabs: the screener, the script editor and the strategy tester open from the same row */
-        '<span class="pm-btabs" role="tablist"><button type="button" class="pm-tb" id="pm-bt-scr">' + ic('tpl') + '<span class="pm-hide-s">' + esc(T('screenerBtn')) + '</span></button>' +
-        (P.pedit ? '<button type="button" class="pm-tb" id="pm-bt-ed">' + ic('code') + '<span class="pm-hide-s">' + esc(T('scriptEd')) + '</span></button>' : '') +
+        '<span class="pm-btabs" role="group"><button type="button" class="pm-tb" id="pm-bt-scr" aria-label="' + esc(T('screenerBtn')) + '">' + ic('tpl') + '<span class="pm-hide-s">' + esc(T('screenerBtn')) + '</span></button>' +
+        (P.pedit ? '<button type="button" class="pm-tb" id="pm-bt-ed" aria-label="' + esc(T('scriptEd')) + '">' + ic('code') + '<span class="pm-hide-s">' + esc(T('scriptEd')) + '</span></button>' : '') +
         '<button type="button" class="pm-tb" id="pm-bt-st">' + ic('long') + '<span class="pm-hide-s">' + esc(T('tester')) + '</span></button></span><span class="pm-grow"></span>' +
         /* language and currency sit with the clock (the visitor's own settings); first in the row on phones */
         '<button type="button" class="pm-tb pm-lgb" id="pm-lang" title="' + esc(T('langTitle')) + '" aria-label="' + esc(T('langTitle')) + '">' + ic('globe') + '<span class="pm-hide-s"></span></button>' +

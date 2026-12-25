@@ -16,7 +16,7 @@ import chrome   # the shared @font-face block (fonts served from this domain)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://entekhab.net"
-V = "55"           # asset version (bump with any change to assets/obs/*)
+V = "57"           # asset version (bump with any change to assets/obs/*)
 LANGS = ("fa", "ckb", "ar", "en")
 HUB_PATH = "charts"
 
@@ -2374,6 +2374,14 @@ def alternates(folder):
                    (("fa", fa), ("ckb", krd), ("ar", fa + "?lang=ar"), ("en", fa + "?lang=en"), ("x-default", fa)))
 
 
+def still_button(lang):
+    """the switch that stops the moving background: in the page from the start, so the head does not grow when
+    assets/obs/worlds.js, which runs it and renames it in the visitor's language, arrives"""
+    t = "وەستاندنی جوڵە" if lang == "ckb" else "توقف حرکت"
+    return (f'<button type="button" class="ek-mo" aria-pressed="false" aria-label="{t}" title="{t}"><svg viewBox="0 0 16 16" width="14" height="14" '
+            f'aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg><span>{t}</span></button>')
+
+
 def page(view, folder, scripts, lang="fa"):
     t = T[view]
     krd = lang == "ckb"
@@ -2393,6 +2401,7 @@ def page(view, folder, scripts, lang="fa"):
   <div class="ob-head">
     <h1>{spans(t["h1"])}</h1>
     <p>{spans(t["p"])}</p>
+    {still_button(lang)}
   </div>
 {stage(view)}  <div id="ob" class="ob" translate="no"><div class="ob-wait">…</div></div>
   <noscript><p class="ob-about">این صفحه با جاوااسکریپت کار می‌کند. / This page needs JavaScript.</p></noscript>
@@ -2435,6 +2444,7 @@ def hub():
   <div class="ob-head">
     <h1>{spans(HUB["h1"])}</h1>
     <p>{spans(HUB["p"])}</p>
+    {still_button("fa")}
   </div>
 {stage("hub")}{chr(10).join(out)}
 </main>

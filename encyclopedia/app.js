@@ -202,10 +202,20 @@ function dice(a,b){
   let hit=0; for(const g of A){const c=B.get(g); if(c){hit++;B.set(g,c-1)}}
   return 2*hit/(A.length+bigrams(b).length);
 }
+/* the formula engine comes from this site, once, and only when an entry with a formula is opened (it used to come from
+   cdnjs on every visit, 270 KB, and a wrong checksum there kept every formula as raw TeX). Omid Dabbaghchi Mokri, 2026-12-25 */
+let KX=null;
+function kxLoad(){
+  return KX||(KX=new Promise((ok,no)=>{
+    const V='0.19.2',B='/assets/vendor/katex/katex.min.',l=document.createElement('link'),s=document.createElement('script');
+    l.rel='stylesheet';l.href=B+'css?v='+V;s.src=B+'js?v='+V;s.onload=ok;s.onerror=()=>{KX=null;s.remove();no()};
+    document.head.append(l,s);
+  }));
+}
 function katex(el,tex,display){
-  if(!window.katex)  {el.textContent=tex;return}
-  try{window.katex.render(tex,el,{displayMode:!!display,throwOnError:false,strict:false})}
-  catch(e){el.textContent=tex}
+  const draw=()=>{try{window.katex.render(tex,el,{displayMode:!!display,throwOnError:false,strict:false})}catch(e){el.textContent=tex}};
+  if(window.katex){draw();return}
+  el.textContent=tex;kxLoad().then(draw,()=>{});
 }
 function renderMathIn(root){
   root.querySelectorAll('[data-tex]').forEach(el=>katex(el,el.getAttribute('data-tex'),el.hasAttribute('data-display')));
@@ -274,7 +284,7 @@ function applyLang(){
   $('#disclaimer').textContent=L.disclaimer;
   $('#footTitle').textContent=L.footTitle;
   $('#footBody').textContent=L.footBody;
-  $('#footMeta').innerHTML='<span class="mono xs">'+esc(L.updated)+': '+esc(S.meta?S.meta.built:'')+'</span><br><a class="xs" href="'+REPO+'">'+esc(REPO.replace('https://',''))+'</a>';
+  $('#footMeta').innerHTML='<span class="mono xs">'+esc(L.updated)+': <bdi dir="ltr">'+esc(S.meta?S.meta.built:'')+'</bdi></span><br><a class="xs" href="'+REPO+'">'+esc(REPO.replace('https://',''))+'</a>';
   document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===S.lang)));
   const pages=['home','dict','cats','academy','calc','map','editorial','about'];
   $('#nav').innerHTML=pages.map(p=>'<a href="'+href(p)+'" data-page="'+p+'">'+esc(L.nav[p])+'</a>').join('');

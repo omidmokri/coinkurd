@@ -235,7 +235,9 @@ html[lang=en] .nx-h1{font-family:'Archivo Black','Space Grotesk',sans-serif;font
 .nx-net{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin:8px 0 0;padding:0;list-style:none;font-size:.78rem;color:rgba(255,255,255,.5)}
 .nx-net b{font:700 .84rem 'Space Grotesk',var(--ek-font);color:var(--nx-gold);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;display:inline-block}
 .nx-net:empty{min-height:1.7em}   /* the line is filled by script: its room is kept so the buttons below do not move */
-@media (max-width:480px){.nx-net:empty{min-height:calc(3.4em + 4px)}}
+@media (max-width:480px){.nx-net:empty{min-height:calc(3.4em + 4px)}}   /* two lines on a phone, measured: one from 385 px in Persian, from 415 px in Sorani */
+@media (min-width:385px) and (max-width:480px){html[lang=fa] .nx-net:empty{min-height:1.7em}}
+@media (min-width:415px) and (max-width:480px){html[lang=ckb] .nx-net:empty{min-height:1.7em}}
 .nx-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px}
 .nx-btn{position:relative;display:inline-flex;align-items:center;gap:9px;height:46px;padding:0 20px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#fff;
   font:800 .9rem var(--ek-font);text-decoration:none;cursor:pointer;transition:border-color .2s,background .2s,transform .2s var(--nx-e);will-change:transform}
@@ -624,7 +626,10 @@ html.nx-lite #ekb{background:#08080a}
    "an attractive menu in harmony with the site, original in every respect". Same sky as the homepage's reading floor
    (the nebula), same frame as the footer (the aurora edge), and one idea of its own: the categories are nodes on a
    large ring, each in one aurora colour, and the open one sits at the ring's near point (ui2.js wheel()). */
-html.ek-v3 #ekm .ekm-bg{background:linear-gradient(180deg,rgba(3,2,12,.86),rgba(4,3,16,.74) 38%,rgba(5,4,14,.93)),url(/assets/home/nebula.webp) 50% 30%/cover no-repeat,#05040f}
+/* the picture is asked for when the menu opens, not on every page a visitor passes through (171 KB on a phone, 2026-12-25); phones get the small one */
+html.ek-v3 #ekm .ekm-bg{--nb:none;background:linear-gradient(180deg,rgba(3,2,12,.86),rgba(4,3,16,.74) 38%,rgba(5,4,14,.93)),var(--nb) 50% 30%/cover no-repeat,#05040f}
+html.ek-v3 #ekm:is(.open,.closing) .ekm-bg{--nb:url(/assets/home/nebula.webp)}
+@media (max-width:760px){html.ek-v3 #ekm:is(.open,.closing) .ekm-bg{--nb:url(/assets/home/nebula-s.webp)}}
 html.ek-v3 #ekm .ekm-bg::before{inset:0;animation:none;background:radial-gradient(40% 46% at 82% 30%,color-mix(in srgb,var(--ok,#5ef2d6) 16%,transparent),transparent 72%),radial-gradient(36% 40% at 12% 84%,rgba(155,123,255,.14),transparent 72%);transition:background .6s}
 html.ek-v3 #ekm .ekm-bg::after{background:radial-gradient(1px 1px at 9% 22%,rgba(255,255,255,.8),transparent),radial-gradient(1px 1px at 27% 64%,rgba(255,255,255,.55),transparent),radial-gradient(1.4px 1.4px at 46% 38%,rgba(190,220,255,.8),transparent),radial-gradient(1px 1px at 63% 81%,rgba(255,255,255,.55),transparent),radial-gradient(1px 1px at 84% 17%,rgba(255,200,235,.7),transparent),radial-gradient(1.2px 1.2px at 71% 55%,rgba(255,255,255,.5),transparent);
   background-size:560px 480px;-webkit-mask-image:none;mask-image:none}

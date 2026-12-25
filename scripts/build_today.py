@@ -243,7 +243,23 @@ def render(now, brain, fr, finds, todays, audit, path, day=None, n_finds=None, n
            ".td-ai{margin-top:8px}.td-ai summary{cursor:pointer;color:var(--acc)}.td-po li{margin:6px 0}.td-cd b{color:var(--acc)}")
     extra = f"<style>{BR.RCSS}{TR.CSS}{css}</style>"
     ttl = s("ar_t", "fa", d=day) if day else s("title", "fa") + " — " + s("desc", "fa")
-    return BP.page(path, ttl, s("desc", "fa"), body, extra)
+    return BP.page(path, ttl, day_desc(now, brain) if day else s("desc", "fa"), body, extra)
+
+
+def day_desc(now, brain):
+    """a past day's line in the search results says what happened that day; every day had the same sentence before 2026-12-25"""
+    rg, rf = brain.get("regime") or {}, brain.get("report_facts") or {}
+    bits = []
+    if rg.get("btc_chg24") is not None:
+        v = float(rg["btc_chg24"])
+        bits.append(f"بیت‌کوین {BR.nf(abs(v), 'fa', 1)}٪ {'بالاتر' if v >= 0 else 'پایین‌تر'} از روز قبل")
+    if rf.get("fng") is not None:
+        bits.append(f"شاخص ترس و طمع {BR.nf(rf['fng'], 'fa')}")
+    mv = [m for m in (brain.get("movers") or []) if m.get("coin") and m.get("chg24") is not None][:3]
+    if mv:
+        bits.append("پرحرکت‌ترین‌ها " + "، ".join(str(m["coin"]) for m in mv))
+    day = BR.fdate(now.isoformat(), "fa")
+    return f"گزارش بازار کریپتو در {day}: " + "؛ ".join(bits) + "." if bits else f"گزارش بازار کریپتو در {day} — {s('desc', 'fa')}"
 
 
 def build(now=None):

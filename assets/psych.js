@@ -559,6 +559,7 @@
       $$('.ps-tab').forEach(function (x) { x.classList.toggle('on', x === b); });
       $$('.ps-pane').forEach(function (x) { x.classList.toggle('on', x.dataset.p === b.dataset.p); });
       if (b.dataset.p === 'twin') buildTwin(state());
+      if (ev.isTrusted) { try { history.replaceState(null, '', '#' + b.dataset.p); } catch (e) { } }   /* the open tab has its own address */
       return;
     }
     var lk = b.closest('.ps-lk');
@@ -695,4 +696,7 @@
     });
   });
   renderAll();
+  /* /academy/psychology/#jr (the lab's «psychology of this journal» button) opens that tab. Omid Dabbaghchi Mokri, 2026-12-25 */
+  function toTab() { var h = location.hash.slice(1), b = /^[a-z]{2,6}$/.test(h) && $('.ps-tab[data-p="' + h + '"]'); if (b && !b.classList.contains('on')) { b.click(); b.scrollIntoView({ block: 'center', inline: 'center' }); } }
+  toTab(); window.addEventListener('hashchange', toTab);
 })();

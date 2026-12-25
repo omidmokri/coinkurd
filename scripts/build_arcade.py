@@ -98,7 +98,7 @@ def shell(g, i, wasm=False):
 <meta charset="utf-8">
 <!-- entekhab.net · Bitcoin Arcade {i}/7. Author: Omid Dabbaghchi Mokri. Written by scripts/build_arcade.py -->
 <meta http-equiv="Content-Security-Policy" content="{csp}">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{e(t)} | بازی بیت‌کوین انتخاب</title>
 <meta name="description" content="{e(d)}">
 <meta name="author" content="Omid Dabbaghchi Mokri">

@@ -470,7 +470,7 @@ LESSONS += [
             {"t": "DefiLlama — DeFi TVL dashboard", "u": "https://defillama.com/"},
             {"t": "The Block (May 2022) — Terra's dominant DeFi protocol may need another bailout soon", "u": "https://www.theblock.co/article/145450/terras-dominant-defi-protocol-may-need-another-bailout-soon"},
             {"t": "Cointelegraph (Feb 18, 2022) — Terra injects 450M UST into Anchor reserve", "u": "https://cointelegraph.com/news/terra-injects-450m-ust-into-anchor-reserve-days-before-protocol-depletion"},
-            {"t": "DefiLlama Wiki — Anchor", "u": "https://wiki.defillama.com/wiki/Anchor"},
+            {"t": "DefiLlama — Anchor (TVL history)", "u": "https://defillama.com/protocol/anchor"},
         ],
         "mastery": "بتوانید TVL و کاربران فعال را با تفکیک اثر قیمت، دوبار شمارش و فعالیت ساختگی تفسیر کنید و پایداری بازده را بسنجید.",
     },

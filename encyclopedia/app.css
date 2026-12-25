@@ -154,7 +154,7 @@ body[dir="rtl"] .notice{border-radius:var(--r) 0 0 var(--r)}
 .catcard .n{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.08em}
 .catcard h3{margin:4px 0 5px;font-size:16px}
 .catcard p{font-size:12.8px;color:var(--muted);margin:0}
-.catcard .c{font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:8px;display:block}
+.catcard .c{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:8px;display:block}
 
 /* ---------- term page ---------- */
 .termhead{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:20px}
@@ -290,3 +290,7 @@ body[data-lang="fa"] .t3 i[lang="fa"],body[data-lang="ckb"] .t3 i[lang="ckb"],bo
 .sitemapbar .sitelinks a{color:var(--muted);text-decoration:none;font-size:13px}
 .sitemapbar .sitelinks a:hover{color:var(--navy);text-decoration:underline}
 @media(max-width:640px){.sitemapbar{gap:12px}.sitemapbar .sitelinks{gap:10px}}
+/* places held until their content arrives by script, so nothing jumps under the reader (Omid Dabbaghchi Mokri, 2026-12-25) */
+#main{min-height:100svh}
+/* the skip link shows itself when the keyboard reaches it (it used two inline handlers for that) */
+.skip-l{position:absolute;inset-inline-start:-9999px;z-index:99}.skip-l:focus{inset-inline-start:10px;top:10px}

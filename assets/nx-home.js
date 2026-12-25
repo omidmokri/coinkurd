@@ -354,7 +354,8 @@
       if (sum) h += '<li class="wh"><span>' + esc(pick('جابه‌جایی نهنگ‌ها در ۲۴ ساعت', 'گواستنەوەی نەهەنگەکان لە ٢٤ کاتژمێردا', 'Whales moved in 24 hours')) + '</span><small>' + esc(usd(sum)) + '</small></li>';
     }
     try {
-      var p = VP().slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; })[0];
+      /* the week's posts arrive when a room opens; until then the newest titles come from their own small file (index.html load()) */
+      var p = VP().slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; })[0] || (S.head || []).filter(function (x) { return L === 'fa' || (x.tr && x.tr[L]); })[0];
       if (p) h += '<li class="nw"><span dir="auto">' + esc(PT(p).title || '') + '</span><small>' + esc(when(p.date)) + '</small></li>';
     } catch (x) { }
     return h;

@@ -257,3 +257,20 @@ html.ekh-c3 #ekh .ek-mi[data-k=more]{display:none!important}
 html.ekh-c5 #ekh .ek-mi[data-k=sec],html.ekh-c5 #ekh .ek-mi[data-k=games]{display:none!important}
 html.ekh-c6 #ekh .ek-mi[data-k=data],html.ekh-c6 #ekh .ek-mi[data-k=reality]{display:none!important}
 html.ekh-c4 #ekh .ek-appb{width:38px!important;padding:0!important;justify-content:center}html.ekh-c4 #ekh .ek-appb .ek-i{display:none!important}
+/* the same steps for the first paint, before fit() has measured (html.ekh-f): widths read from fit() itself for Persian, Kurdish and English, the longest
+   labels standing in for every other language, so the header is drawn once instead of folding in front of the reader. Omid Dabbaghchi Mokri, 2026-12-25 */
+@media (min-width:1181px) and (max-width:1504px){html[lang=fa]:not(.ekh-f) #ekh .ek-lang{display:none!important}html[lang=fa]:not(.ekh-f) #ekh .ek-lg1{display:grid!important}}
+@media (min-width:1181px) and (max-width:1204px),(min-width:1241px) and (max-width:1264px),(min-width:1337px) and (max-width:1348px){html[lang=fa]:not(.ekh-f) #ekh .ek-meb{display:none!important}}
+@media (min-width:1181px) and (max-width:1204px),(min-width:1241px) and (max-width:1264px),(min-width:1337px) and (max-width:1348px){html[lang=fa]:not(.ekh-f) #ekh .ek-mi[data-k=more]{display:none!important}}
+@media (min-width:1181px) and (max-width:1204px),(min-width:1241px) and (max-width:1264px){html[lang=fa]:not(.ekh-f) #ekh .ek-appb{width:38px!important;padding:0!important;justify-content:center}html[lang=fa]:not(.ekh-f) #ekh .ek-appb .ek-i{display:none!important}}
+@media (min-width:1181px) and (max-width:1204px){html[lang=fa]:not(.ekh-f) #ekh .ek-mi:is([data-k=sec],[data-k=games]){display:none!important}}
+@media (min-width:1181px) and (max-width:1648px){html[lang=ckb]:not(.ekh-f) #ekh .ek-lang{display:none!important}html[lang=ckb]:not(.ekh-f) #ekh .ek-lg1{display:grid!important}}
+@media (min-width:1181px) and (max-width:1324px),(min-width:1337px) and (max-width:1408px),(min-width:1421px) and (max-width:1456px){html[lang=ckb]:not(.ekh-f) #ekh .ek-meb{display:none!important}}
+@media (min-width:1181px) and (max-width:1324px),(min-width:1337px) and (max-width:1408px){html[lang=ckb]:not(.ekh-f) #ekh .ek-mi[data-k=more]{display:none!important}}
+@media (min-width:1181px) and (max-width:1324px),(min-width:1337px) and (max-width:1372px){html[lang=ckb]:not(.ekh-f) #ekh .ek-appb{width:38px!important;padding:0!important;justify-content:center}html[lang=ckb]:not(.ekh-f) #ekh .ek-appb .ek-i{display:none!important}}
+@media (min-width:1181px) and (max-width:1240px){html[lang=ckb]:not(.ekh-f) #ekh .ek-mi:is([data-k=sec],[data-k=games]){display:none!important}}
+@media (min-width:1181px) and (max-width:1768px){html:not([lang=fa],[lang=ckb],.ekh-f) #ekh .ek-lang{display:none!important}html:not([lang=fa],[lang=ckb],.ekh-f) #ekh .ek-lg1{display:grid!important}}
+@media (min-width:1181px) and (max-width:1660px){html:not([lang=fa],[lang=ckb],.ekh-f) #ekh .ek-meb{display:none!important}}
+@media (min-width:1181px) and (max-width:1540px),(min-width:1565px) and (max-width:1612px){html:not([lang=fa],[lang=ckb],.ekh-f) #ekh .ek-mi[data-k=more]{display:none!important}}
+@media (min-width:1181px) and (max-width:1480px){html:not([lang=fa],[lang=ckb],.ekh-f) #ekh .ek-appb{width:38px!important;padding:0!important;justify-content:center}html:not([lang=fa],[lang=ckb],.ekh-f) #ekh .ek-appb .ek-i{display:none!important}}
+@media (min-width:1181px) and (max-width:1384px){html:not([lang=fa],[lang=ckb],.ekh-f) #ekh .ek-mi:is([data-k=sec],[data-k=games]){display:none!important}}

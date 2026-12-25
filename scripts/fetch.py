@@ -160,9 +160,33 @@ def drop_label(text: str) -> str:
     return "\n".join(lines).lstrip("\n")
 
 
+# A first line can also say nothing about its post: a greeting ("سلام دوستان عزیز و همراهان گرامی"), the mark of the language
+# that follows ("🟢 فارسی"), or "a new article on the site". 150 posts carried one of these as their title: on their own pages,
+# in search results, in the archive and as the "last post" of the home page. Such a line is passed over, in every language it
+# was translated to, when the text goes on with a real one. Omid Dabbaghchi Mokri, 2026-12-25
+_OPEN = [re.compile(x, re.I) for x in (
+    r"(?:با )?سلام\b.*(?:دوستان|همراهان)", r"س[ڵل]او\b.*(?:هاوڕێ|هاورێ|د[وۆ]ست)",
+    r"(?:hello|hi|greetings)\b.*\bfriends?\b", r"(?:[أا]هل[اًا]*|مرحب[اًا]*|السلام عليكم)\b.*[أا]صدقا",
+    r"(?:فارسی|کوردی|کوردی سۆرانی|english|persian|farsi|kurdish|kurdish sorani|ئینگلیزی|عەرەبی|فارسية|الفارسية|العربية"
+    r"|الإنجليزية|الكردية|الكوردية|الكردية السورانية|الكوردية السورانية|الكوردية sorani)$",
+    r"مقاله ?[ٔی]? ?تازه در سایت انتخاب$", r"وتار(?:ێکی|ی) نوێ لە (?:ماڵپەڕی|سایتی) \S+$", r"(?:a )?new article (?:on|in) (?:the )?entekhab(?: web)?(?: ?site)?$",
+    r"مقال[ةه]? جديد[ةه]? (?:على|في) موقع \S+$")]
+
+
+# the daily podcast's posts open with the language, the episode's number and the date; its headline comes after them
+_SHOW = re.compile(r"^\W*((?:نبض کریپتو|نەبزی کریپتۆ|crypto pulse|نبض الكريبتو) ?: ?.{15,})$", re.I | re.M)
+
+
+def is_opening(line: str) -> bool:
+    """a line that opens a post and says nothing about it"""
+    s = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r"\1", _MARKS.sub("", line or ""))
+    s = re.sub(r"\s+", " ", re.sub(r"[^\w\s\u0600-\u06FF]", " ", s)).strip()
+    return 0 < len(s) <= 90 and len(s.split()) <= 12 and any(r.match(s) for r in _OPEN)
+
+
 def post_title(text: str, fallback: str = "") -> str:
-    """the first line with real words that is not the channel's label, trimmed to 120 characters"""
-    title = ""
+    """the first line with real words that is neither the channel's label nor an empty opening, trimmed to 120 characters"""
+    title = first = ""
     for ln in (text or "").split("\n"):
         if is_label(ln):
             continue
@@ -170,9 +194,13 @@ def post_title(text: str, fallback: str = "") -> str:
         cand = re.sub(r"</?b>|\*\*", "", cand)
         cand = re.sub(r"#\S+", "", cand).strip(" :–-—|•\t")
         if len(re.findall(r"[\w\u0600-\u06FF]", cand)) >= 3:
-            title = cand
+            if is_opening(cand):
+                first = first or cand
+                continue
+            show = _SHOW.search(text) if first else None
+            title = show.group(1).strip() if show else cand
             break
-    title = title or fallback
+    title = title or first or fallback
     if len(title) > 120:
         title = title[:117].rstrip() + "…"
     return title

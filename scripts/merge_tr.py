@@ -4,7 +4,7 @@ import json, re, glob, sys, os
 POSTS = sys.argv[1] if len(sys.argv) > 1 else "data/posts.json"
 FOOT = re.compile(r"^[\s🅲🅾️🅸🅽🅺🆄🆁🅳👾🎥📸💬]*(Discord|Youtube|YouTube|Instagram|X|[\s🅲🅾️🅸🅽🅺🆄🆁🅳👾🎥📸💬]+)?[\s]*$")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from fetch import drop_label, is_label  # noqa: E402  — a stored translation must not bring the channel's label back
+from fetch import drop_label, is_label, is_opening, post_title  # noqa: E402  — a stored translation must not bring the channel's label back
 def clean(t):
     t = drop_label(t)
     lines = t.split("\n")
@@ -34,6 +34,8 @@ for p in posts:
     if t and isinstance(p.get("tr"), dict) and isinstance(t.get("ar"), dict) and not p["tr"].get("ar"):
         p["tr"]["ar"] = t["ar"]                     # Arabic (recent posts): kept when the post is fetched again
 def good_title(tt, text):
+    if is_opening(tt or ""):                         # a greeting or a language mark: the translation's own first real line
+        return post_title(text, tt)
     if not is_label(tt or "") and len(re.findall(r"[\w\u0600-\u06FF]", re.sub(r"\d", "", tt or ""))) >= 3:
         return tt.strip()
     for ln in (text or "").split("\n"):

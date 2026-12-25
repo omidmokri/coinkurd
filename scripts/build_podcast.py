@@ -59,7 +59,7 @@ border-radius:99px;padding:7px 15px;font:inherit;cursor:pointer}.pc-tabs button.
 .pc-meta{color:var(--mute);font-size:.85rem}.pc-dl{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
 .pc-dl a{border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:.85rem}
 .pc-ch{list-style:none;padding:0;margin:6px 0}.pc-ch li{margin:4px 0}.pc-ch button{background:none;border:0;color:var(--acc);font:inherit;cursor:pointer;padding:0}
-.pc-ch .t{font-family:'Space Grotesk',monospace;color:var(--mute);margin-inline-end:8px;direction:ltr;display:inline-block}
+.pc-ch .t{font-family:'Space Grotesk',Vazirmatn,monospace;color:var(--mute);margin-inline-end:8px;direction:ltr;display:inline-block}
 .pc-tr h3{font-size:1rem;margin:16px 0 6px}.pc-tr p{line-height:2;color:#d6d6d0}
 .pc-list a{display:block;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0;color:var(--ink)}
 .pc-list a:hover{border-color:var(--acc);text-decoration:none}.pc-list small{color:var(--mute)}

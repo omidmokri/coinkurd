@@ -24,8 +24,12 @@
     });
     document.documentElement.classList.add('live-on');
   }
+  /* a page that keeps every connection to itself (/time/, /swap/, /dex/: a policy of their own) shows the site's saved price; asking
+     the exchange there only filled the console with refusals, seven times on every visit */
+  const POL = (document.querySelector('meta[http-equiv="Content-Security-Policy"]') || {}).content || '';
+  const shut = /connect-src/.test(POL) && !/data-stream\.binance\.vision/.test(POL);
   function connect() {
-    const s = want(); if (!s.length || !('WebSocket' in window)) return;
+    const s = want(); if (shut || !s.length || !('WebSocket' in window)) return;
     if (ws && s.join() === syms) return;
     if (ws) { try { ws.onclose = null; ws.close(); } catch (e) { } }
     syms = s.join();

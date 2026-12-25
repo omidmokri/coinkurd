@@ -284,7 +284,7 @@ CSS = """
 .cv-c{background:rgba(255,255,255,.02)}
 .cv-x{position:relative}.cv-x::before{content:"";position:absolute;top:12px;bottom:12px;left:50%;width:1px;background:var(--line)}
 .cv-x::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:var(--mute);background:var(--card);padding:4px 0;font-size:.9rem}
-.cv-n{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.cv-n b{font-size:1.5rem;font-family:'Space Grotesk',monospace}.cv-n span{color:var(--mute);font-size:.8rem}
+.cv-n{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.cv-n b{font-size:1.5rem;font-family:'Space Grotesk',Vazirmatn,monospace}.cv-n span{color:var(--mute);font-size:.8rem}
 .cv-v{display:inline-block;margin-top:6px;padding:2px 10px;border-radius:99px;font-size:.78rem;font-weight:700}
 .cv-row.ok{border-color:rgba(34,197,94,.45)}.cv-row.ok .cv-v{background:rgba(34,197,94,.15);color:#4ade80}
 .cv-row.neg{border-color:rgba(239,68,68,.45)}.cv-row.neg .cv-v{background:rgba(239,68,68,.14);color:#f87171}
@@ -310,7 +310,7 @@ CSS = """
 .tr-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:7px}
 .tr-card h3{margin:0;font-size:.9rem;color:var(--mute);font-weight:600}
 .tr-row{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
-.tr-row .v{font-family:'Space Grotesk',monospace;font-size:1.25rem;font-weight:800}
+.tr-row .v{font-family:'Space Grotesk',Vazirmatn,monospace;font-size:1.25rem;font-weight:800}
 .tr-row .vs{color:var(--mute);font-size:.82rem}
 .tr-card p{margin:auto 0 0;padding-top:9px;border-top:1px solid var(--line);font-size:.84rem;line-height:1.8}
 .tr-svg{width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px}

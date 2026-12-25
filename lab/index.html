@@ -34,7 +34,7 @@ section>h2{font-size:clamp(1.4rem,3vw,2rem);font-weight:900;display:flex;align-i
 .card h3{font-size:1rem;font-weight:800;margin-bottom:10px}
 .disc{color:var(--mute);font-size:.78rem;margin-top:8px}
 .btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:10px;background:#ffffff10;border:1px solid var(--line);font-weight:700;font-size:.9rem;transition:.15s}.btn:hover{background:#ffffff1c}
-.btn.p{background:var(--o);color:#000;border-color:var(--o)}.btn.g{background:var(--g);color:#000}.btn.r{background:var(--r);color:#fff}
+.btn.p{background:var(--o);color:#000;border-color:var(--o)}.btn.g{background:var(--g);color:#000}.btn.r{background:#d62f2f;color:#fff}
 .pos{color:var(--g)}.neg{color:var(--r)}
 table{width:100%;border-collapse:collapse;font-size:.86rem}td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:start}th{color:var(--mute);font-weight:600;font-size:.75rem}
 select,input{background:#000;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:8px 10px;font-family:inherit;font-size:.9rem}
@@ -63,6 +63,8 @@ svg text{font-family:var(--mono)}
 .bar{height:6px;background:#ffffff12;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--o)}
 footer{padding:40px 0;color:var(--mute);font-size:.8rem;text-align:center;border-top:1px solid var(--line)}
 .honest{border:1px dashed rgba(247,147,26,.5);border-radius:14px;padding:16px;font-size:.88rem;color:#d6d6d0}
+/* places held until their content arrives by script, so nothing jumps under the reader (Omid Dabbaghchi Mokri, 2026-12-25) */
+.pulse:empty{min-height:81px}#hT:empty{min-height:77px}#hL:empty{min-height:54px}#pulseNote:empty{min-height:21px}.hero{min-height:542px}#unusual,#missions{min-height:440px}@media(max-width:640px){.pulse:empty{min-height:257px}#hT:empty{min-height:37px}#hL:empty{min-height:82px}.hero{min-height:706px}#unusual{min-height:761px}}
 </style>
 <link rel="stylesheet" href="/assets/chrome.css?v=55"><meta name="referrer" content="strict-origin-when-cross-origin"></head>
 <body>
@@ -90,10 +92,10 @@ footer{padding:40px 0;color:var(--mute);font-size:.8rem;text-align:center;border
 
   <section id="tmS"><h2><b data-t="tmT"></b></h2><p class="lead" data-t="tmL"></p>
     <div class="card"><div class="row">
-      <select id="tmCoin"></select>
-      <label class="disc" data-t="tmFrom"></label><input type="date" id="tmA" min="2017-09-01">
-      <label class="disc" data-t="tmTo"></label><input type="date" id="tmB" min="2017-09-01">
-      <input type="number" id="tmAmt" value="1000" min="1" style="width:110px"> <span class="mono">USDT</span>
+      <select id="tmCoin" aria-label="ارز" data-afa="ارز" data-ackb="دراو" data-aen="Coin"></select>
+      <label class="disc" data-t="tmFrom" for="tmA"></label><input type="date" id="tmA" min="2017-09-01">
+      <label class="disc" data-t="tmTo" for="tmB"></label><input type="date" id="tmB" min="2017-09-01">
+      <input type="number" id="tmAmt" value="1000" min="1" style="width:110px" aria-label="مبلغ به تتر" data-afa="مبلغ به تتر" data-ackb="بڕ بە تێثەر" data-aen="Amount in USDT"> <span class="mono">USDT</span>
       <input type="number" id="tmStop" placeholder="SL %" style="width:90px">
       <button class="btn p" id="tmGo" data-t="tmGo"></button></div>
       <div id="tmOut" style="margin-top:14px"></div></div></section>
@@ -303,12 +305,12 @@ function drawDNA(r){const [name,desc]=T('dnaTypes')[r.type],cv=document.createEl
  x.fillStyle='#f7931a';x.font='700 38px "Space Grotesk",sans-serif';x.fillText('TRADER DNA',540,90);
  x.fillStyle='#fff';x.font='900 92px Vazirmatn,sans-serif';x.direction=rtl?'rtl':'ltr';x.fillText(name,540,620);
  x.fillStyle='#bbb';x.font='400 38px Vazirmatn,sans-serif';wrap(x,desc,540,690,880,54);
- const bars=[[T('dnaQs')[4][0].replace('؟','').replace('?',''),r.risk],['Discipline / '+(lang==='en'?'stop-loss':'انضباط'),r.disc],['Patience',r.pat],['Data-driven',r.data]];
+ const bars=[[T('dnaQs')[4][0].replace('؟','').replace('?',''),r.risk],[{fa:'پایبندی به حد ضرر',ckb:'پابەندی بە وەستاندنی زیان'}[lang]||'Stop-loss discipline',r.disc],[{fa:'صبر',ckb:'ئارامگرتن'}[lang]||'Patience',r.pat],[{fa:'تصمیم با داده',ckb:'بڕیار بە داتا'}[lang]||'Data-driven',r.data]];
  bars.forEach(([l,v],i)=>{const y=880+i*95;x.textAlign=rtl?'right':'left';x.fillStyle='#ddd';x.font='600 32px Vazirmatn,sans-serif';x.fillText(l,rtl?960:120,y);x.fillStyle='rgba(255,255,255,.1)';x.fillRect(120,y+18,840,18);x.fillStyle='#f7931a';rtl?x.fillRect(960-840*v/100,y+18,840*v/100,18):x.fillRect(120,y+18,840*v/100,18)});
  x.textAlign='center';x.direction='ltr';x.fillStyle='#f7931a';x.font='700 44px "Space Grotesk",sans-serif';x.fillText('entekhab.net/lab',540,1290);
  const url=cv.toDataURL('image/png');$('#dnaOut').innerHTML='';$('#dnaOut').append(cv);
  const row=document.createElement('div');row.className='row';row.style.marginTop='10px';row.innerHTML=`<a class="btn p" download="entekhab-trader-dna.png" href="${url}">⬇ ${T('dl')}</a><button class="btn" id="dnaSh">📤 ${T('share')}</button>`;$('#dnaOut').append(row);
- $('#dnaSh').onclick=async()=>{try{const b=await (await fetch(url)).blob(),f=new File([b],'entekhab-dna.png',{type:'image/png'});if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f],text:`${name} — entekhab.net/lab`});return}}catch(e){}share(`My Trader DNA: ${name}`,'https://entekhab.net/lab/#dnaS')}}
+ $('#dnaSh').onclick=async()=>{try{const b=await new Promise(k=>cv.toBlob(k,'image/png')),f=new File([b],'entekhab-dna.png',{type:'image/png'});if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f],text:`${name} — entekhab.net/lab`});return}}catch(e){}share(`My Trader DNA: ${name}`,'https://entekhab.net/lab/#dnaS')}}
 function wrap(x,t,cx,y,w,lh){const ws=t.split(' ');let line='';for(const wd of ws){const tt=line?line+' '+wd:wd;if(x.measureText(tt).width>w){x.fillText(line,cx,y);y+=lh;line=wd}else line=tt}x.fillText(line,cx,y)}
 function share(text,url){const tg=`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`;if(navigator.share){navigator.share({text,url}).catch(()=>window.open(tg,'_blank'))}else window.open(tg,'_blank')}
 
@@ -655,7 +657,7 @@ async function studio(video){const c=$('#stC').value,days=+$('#stD').value,fmt=$
  const t0=performance.now(),dur=6000;rec.start();const lbl=document.createElement('p');lbl.className='disc';lbl.textContent=T('rec');o.append(lbl);
  (function f(){const p=Math.min(1,(performance.now()-t0)/(dur*.8));drawChart(x,W,H,k,c,p,fmt);if(performance.now()-t0<dur)requestAnimationFrame(f);else{rec.stop();lbl.remove()}})()}
 function renderStudio(){const el=$('#studio');if(!el||el.dataset.ok===lang)return;el.dataset.ok=lang;const cs=(D.market?.coins||[]).slice().sort((a,b)=>(b.qvol||0)-(a.qvol||0)).map(c=>c.coin);
- el.innerHTML=`<div class="row"><select id="stC">${cs.map(c=>`<option>${c}</option>`).join('')}</select><select id="stD"><option value="7">7d</option><option value="30" selected>30d</option><option value="90">90d</option></select><select id="stF"><option value="square">${T('sq')}</option><option value="story">${T('story')}</option></select><button class="btn p" id="stMk">🖼 ${T('mk')}</button><button class="btn" id="stV">🎬 ${T('vid')}</button></div><div id="stOut" style="margin-top:10px"></div>`;
+ el.innerHTML=`<div class="row"><select id="stC" aria-label="${lang==='fa'?'ارز':lang==='ckb'?'دراو':'Coin'}">${cs.map(c=>`<option>${c}</option>`).join('')}</select><select id="stD" aria-label="${lang==='fa'?'بازه':lang==='ckb'?'ماوە':'Period'}"><option value="7">7d</option><option value="30" selected>30d</option><option value="90">90d</option></select><select id="stF" aria-label="${lang==='fa'?'اندازه':lang==='ckb'?'قەبارە':'Size'}"><option value="square">${T('sq')}</option><option value="story">${T('story')}</option></select><button class="btn p" id="stMk">🖼 ${T('mk')}</button><button class="btn" id="stV">🎬 ${T('vid')}</button></div><div id="stOut" style="margin-top:10px"></div>`;
  $('#stMk').onclick=()=>studio(false);$('#stV').onclick=()=>studio(true)}
 /* ---- history calendar (#65) — curated, verifiable dates ---- */
 const HIST=[['2008-10-31','Bitcoin whitepaper published by Satoshi Nakamoto','انتشار وایت‌پیپر بیت‌کوین'],['2009-01-03','Bitcoin genesis block','بلاک پیدایش بیت‌کوین'],['2010-05-22','Bitcoin Pizza Day (10,000 BTC for two pizzas)','روز پیتزای بیت‌کوین'],
@@ -665,7 +667,7 @@ const HIST=[['2008-10-31','Bitcoin whitepaper published by Satoshi Nakamoto','ا
  ['2022-05-09','Terra/UST depeg and LUNA collapse','سقوط ترا و لونا'],['2022-09-15','Ethereum “Merge” to proof-of-stake','ادغام اتریوم (Merge)'],['2022-11-11','FTX files for bankruptcy','ورشکستگی FTX'],
  ['2024-01-10','US spot Bitcoin ETFs approved','تأیید ETFهای اسپات بیت‌کوین در آمریکا'],['2024-03-14','BTC all-time high near $73.8k','سقف تاریخی ۷۳٫۸ هزار دلاری'],['2024-04-20','Fourth Bitcoin halving','چهارمین هاوینگ بیت‌کوین'],
  ['2024-12-05','BTC crosses $100,000','عبور بیت‌کوین از ۱۰۰ هزار دلار'],['2025-10-06','BTC all-time high near $126k','سقف تاریخی حدود ۱۲۶ هزار دلار'],['2025-10-10','Largest liquidation day in crypto history (~$19B)','بزرگ‌ترین روز لیکوییدیشن تاریخ کریپتو (~۱۹ میلیارد دلار)']];
-async function renderHist(){const el=$('#hist');if(!el)return;if(!$('#hD')){const t=new Date();el.innerHTML=`<div class="row"><input type="date" id="hD" value="${t.toISOString().slice(0,10)}"><button class="btn p" id="hGo">↵</button></div><div id="hOut" style="margin-top:10px"></div>`;$('#hGo').onclick=renderHist}
+async function renderHist(){const el=$('#hist');if(!el)return;if(!$('#hD')){const t=new Date();el.innerHTML=`<div class="row"><input type="date" id="hD" aria-label="${lang==='fa'?'تاریخ':lang==='ckb'?'ڕێکەوت':'Date'}" value="${t.toISOString().slice(0,10)}"><button class="btn p" id="hGo">↵</button></div><div id="hOut" style="margin-top:10px"></div>`;$('#hGo').onclick=renderHist}
  const d=new Date($('#hD').value+'T00:00:00Z');if(isNaN(d))return;const md=$('#hD').value.slice(5),out=$('#hOut');out.innerHTML='…';const now=new Date();const yrs=[];for(let y=2017;y<=now.getUTCFullYear();y++){const t=Date.UTC(y,d.getUTCMonth(),d.getUTCDate());if(t>=Date.UTC(2017,7,17)&&t<=Date.now())yrs.push([y,t])}
  const rows=await Promise.all(yrs.map(async([y,t])=>{const k=await kl('BTCUSDT',t,null,1);return [y,k[0]?.c]}));const val=rows.filter(r=>r[1]);const mx=Math.max(...val.map(r=>r[1]),1);
  const near=HIST.filter(([ds])=>{const e=new Date(ds+'T00:00:00Z'),a=Date.UTC(2000,e.getUTCMonth(),e.getUTCDate()),b=Date.UTC(2000,d.getUTCMonth(),d.getUTCDate());const diff=Math.abs(a-b)/864e5;return Math.min(diff,366-diff)<=3});

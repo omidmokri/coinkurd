@@ -534,7 +534,7 @@
     var more = d.getElementById('bkMore'); if (more) more.onclick = function () { tableOpen = !tableOpen; drawTable(now()); };
     $a('.bk-film .tabs button').forEach(function (b) { b.onclick = function () { filmLang = b.dataset.f; drawFilm(); }; });
     var fs = d.getElementById('bkFilmShare'); if (fs) fs.onclick = function () { share(T('film_h'), 'https://entekhab.net/bitcoin/#film'); };
-    var tg = d.getElementById('bkTags'); if (tg) tg.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; try { navigator.clipboard.writeText(b.textContent); } catch (x) { } b.classList.add('on'); setTimeout(function () { b.classList.remove('on'); }, 900); });
+    var tg = d.getElementById('bkTags'); if (tg) tg.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; try { navigator.clipboard.writeText(b.textContent).catch(function () { }); } catch (x) { } b.classList.add('on'); setTimeout(function () { b.classList.remove('on'); }, 900); });
     d.getElementById('bkFunnel') && d.getElementById('bkFunnel').addEventListener('click', function (e) {
       var r = e.target.closest('.bk-fr'); if (!r) return; var n = +r.dataset.n, s = subN(n), p = S.price;
       set('bkFunTip', esc(loc(eraYear(n)) + '–' + loc(eraYear(n + 1)) + ' · ' + (s >= 1e6 ? loc(btcStr(s)) + ' BTC' : nl(s) + ' sat')) + (p && s ? ' · ≈ ' + esc(LG() === 'en' ? '$' + nf(s / COIN * p, s / COIN * p < 10 ? 2 : 0) : nl(s / COIN * p, s / COIN * p < 10 ? 2 : 0) + (LG() === 'ckb' ? ' دۆلار' : ' دلار')) : ''));

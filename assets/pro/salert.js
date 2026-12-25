@@ -290,7 +290,7 @@
       if (tf === cell.cfg.tf && cell.bars && cell.bars.length) { bars = cell.bars.slice(); run(); }
     }
     TF.onchange = function () { tf = TF.value; listen(); };
-    $('.pm-sacopy', box).onclick = function () { var t = $('.pm-saexp code', box).textContent; try { navigator.clipboard.writeText(t); A.toast(T('copied')); } catch (e) { } };
+    $('.pm-sacopy', box).onclick = function () { var t = $('.pm-saexp code', box).textContent; try { navigator.clipboard.writeText(t).then(function () { A.toast(T('copied')); }, function () { }); } catch (e) { } };
     $('.pm-sascript', box).onclick = function () {
       var t = $('.pm-saexp code', box).textContent; A.closeModal(); P.multiAlert(cell);
       setTimeout(function () { var ta = document.querySelector('.pm-mexp'); if (ta) ta.value = t; var tsel = document.querySelector('.pm-iset [name=tf]'); if (tsel) tsel.value = tf; }, 0);

@@ -79,7 +79,7 @@ FAMILIES = {
     "ls_": ["bn_all", "by_all", "bn_top_acc", "bn_top_pos", "gt_all", "gt_top_acc", "gt_top_pos"],
     # stage 3 (chain.js, opt.js): measures, ranges, NUPL bands, the pages' notes, the options views and DVOL ranges
     "cm_": ["mvrv", "z", "nupl", "caps", "reserve", "net", "inout", "adr", "tx", "hash", "rev", "puell", "s2f", "mayer", "w200", "pi", "y2", "gold", "dd"],
-    "cr_": ["1y", "2y", "4y", "8y", "all"],
+    "cr_": ["1y", "2y", "3y", "4y", "8y", "all"],
     "nz": ["0", "1", "2", "3", "4"],
     "note_": ["mvrv", "flows", "network", "cycle"],
     "ov_": ["strike", "expiry", "dvol", "smile", "term"],
@@ -106,6 +106,14 @@ FAMILIES = {
     "ep_al_": ["top", "bottom", "halving"],
     "ep_ov_x_": ["top", "bottom", "halving"],
 }
+# a row of buttons built from a list, LIST.map(function (k) { return [k, T('cr_' + k)]; }): every item of the list needs its word
+# (the three-year button of two pages stood there as «cr_3y», 2026-12-25)
+for path, src in JS.items():
+    for m in re.finditer(r"\b([A-Z][A-Z_]*)\.map\(function \((\w+)\) \{ return \[\2, T\('(\w+)' \+ \2\)\]", src):
+        for d in re.finditer(r"\b" + m[1] + r" = (\[[^\]]*\])", src):
+            for t in re.findall(r"'([^']+)'", d[1]):
+                if m[3] + t not in EN:
+                    FAIL.append(f"{os.path.basename(path)}: button {m[3] + t} has no word")
 for q, f in sorted(used):
     if q not in EN:
         FAIL.append(f"{f}: T('{q}') has no string")

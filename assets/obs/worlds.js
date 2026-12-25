@@ -1885,8 +1885,9 @@
   };
   function lg() { if (de.classList.contains('ek-ar')) return 'ar'; var l = (de.getAttribute('lang') || 'fa').toLowerCase(); return l.indexOf('ckb') === 0 || l === 'ku' ? 'ckb' : l.indexOf('ar') === 0 ? 'ar' : l.indexOf('fa') === 0 ? 'fa' : 'en'; }
   function sw() {
-    var head = d.querySelector('#ob-main .ob-head'); if (!head || d.querySelector('.ek-mo')) return;
-    var b = d.createElement('button'); b.type = 'button'; b.className = 'ek-mo';
+    var head = d.querySelector('#ob-main .ob-head'), b = d.querySelector('.ek-mo'); if (!head || (b && b._on)) return;
+    if (!b) { b = d.createElement('button'); b.type = 'button'; b.className = 'ek-mo'; head.appendChild(b); }   /* the page brings it (scripts/build_obs.py) */
+    b._on = 1;
     var last = '';
     function lab() {
       var off = still(), t = LBL[lg()][off ? 1 : 0];
@@ -1898,7 +1899,6 @@
     lab();
     b.addEventListener('click', function () { setStill(!still()); lab(); });
     try { new MutationObserver(lab).observe(de, { attributes: true, attributeFilter: ['lang', 'class'] }); } catch (e) { }
-    head.appendChild(b);
   }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', sw); else sw();
 })();

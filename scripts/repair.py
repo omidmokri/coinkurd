@@ -3,6 +3,7 @@
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fetch import split_footer, post_title, drop_label, classify  # noqa: E402
+import site_name  # noqa: E402
 P = sys.argv[1] if len(sys.argv) > 1 else "data/posts.json"
 # Discord invites in older posts have expired; this permanent invite of the COIN_KURD server still works (checked 2026-11-02)
 DISCORD = "https://discord.gg/TtT2BHmZyJ"
@@ -72,6 +73,7 @@ for p in ps:
             for k in ("text", "title"):
                 if lg.get(k) and "موکری" in lg[k]:
                     lg[k] = fix_name(lg[k])
+    n += bool(site_name.fix_post(p.get("tr")))       # «انتخاب» is the site's name, not "choice" or "election"
 json.dump(ps, open(P, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
 # the per-category counts in meta.json follow the categories just set
 MP = os.path.join(os.path.dirname(os.path.abspath(P)), "meta.json")

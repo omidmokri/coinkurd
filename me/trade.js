@@ -182,7 +182,7 @@
     return o.filter(function (r) { return r && typeof r === 'object' && r.k !== 'p' && r.k !== 'b'; }).map(function (r) { var g = typeof r.rr === 'number' ? r.rr : (typeof r.g === 'number' ? r.g : (r.s === -1 ? -1 : 1) * (r.x - r.e) * r.q) - (r.f || 0) + (r.u || 0); return { s: 'long', e: 0, x: g, q: 1, f: 0 }; }).filter(function (r) { return isFinite(r.x); });
   }
   function renderTop() {
-    var T3 = t(), dt = $('#mxDate'); if (dt) { try { dt.textContent = L3() === 'ckb' ? kd(Date.now(), { weekday: 1, year: 1 }) : new Date().toLocaleDateString(loc(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); } catch (x) { } }
+    var T3 = t(), dt = $('#mxDate'); if (dt) { try { dt.textContent = L3() === 'ckb' ? kd(Date.now(), { weekday: 1, year: 1 }) : (function (D) { return L3() === 'fa' ? D({ weekday: 'long' }) + ' ' + D({ day: 'numeric', month: 'long', year: 'numeric' }) : D({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); })(function (o) { return new Date().toLocaleDateString(loc(), o); }); } catch (x) { } }
     $('#mxTabs').innerHTML = TABS.map(function (k) { return '<button type="button" role="tab" data-tab="' + k + '">' + e(T3.tabs[k]) + '</button>'; }).join('');
     $('#mxTabs').querySelectorAll('[data-tab]').forEach(function (b) {
       b.onclick = function () {

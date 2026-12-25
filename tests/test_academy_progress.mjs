@@ -76,9 +76,9 @@ const moves = Object.fromEntries([...rd('assets/academy.js').match(/var MOVED = 
 }
 // 4. pages: Kurdish ones, review of an Atlas question, going on with the next lesson of the same book, the old project box
 {
-  let p = await open('/ckb/academy/f12/f12-c11-l2/', { L: { 'f12-c11-l1': pass(1) }, F: {} }, true); ok(p.$$('#acQuiz .ac-q').length === 5 && !/[۰-۹]/.test(p.$('#acQuiz').textContent), 'Kurdish Atlas lesson');
-  for (const l of ['', '/ckb']) { const f = path.join(ROOT, l, 'academy/f12/f12-c12-l5/index.html'); if (fs.existsSync(f)) ok(/id="card"[\s\S]*?<table/.test(fs.readFileSync(f, 'utf8')), 'a style lesson has no card'); }
-  p = await open('/ckb/academy/f11/f11-c6-l1/', {}, true); ok(p.$$('#acQuiz .ac-q').length === 5, 'Kurdish ODM lesson');
+  let p = await open('/krd/academy/f12/f12-c11-l2/', { L: { 'f12-c11-l1': pass(1) }, F: {} }, true); ok(p.$$('#acQuiz .ac-q').length === 5 && !/[۰-۹]/.test(p.$('#acQuiz').textContent), 'Kurdish Atlas lesson');
+  for (const l of ['', '/krd']) { const f = path.join(ROOT, l, 'academy/f12/f12-c12-l5/index.html'); if (fs.existsSync(f)) ok(/id="card"[\s\S]*?<table/.test(fs.readFileSync(f, 'utf8')), 'a style lesson has no card'); }
+  p = await open('/krd/academy/f11/f11-c6-l1/', {}, true); ok(p.$$('#acQuiz .ac-q').length === 5, 'Kurdish ODM lesson');
   p = await open('/academy/review/', { L: {}, F: {}, srs: { 'f12-c11-l2:0': { b: 0, d: 1 }, 'f7-c5-l1:0': { b: 0, d: 1 }, 'f12-c3-l1:0': { b: 0, d: 1 } } }); await wait(60); ok(p.$$('#acRev .ac-q').length === 3, 'review shows ' + p.$$('#acRev .ac-q').length);
   p = await open('/academy/f12/f12-c11-l2/', { L: { 'f12-c11-l1': pass(1) }, F: {} });
   p.$$('#acQuiz .ac-q').forEach(q => { q.querySelector('input').checked = true; }); p.$('#acQuiz [data-sub]').click(); await wait(10);

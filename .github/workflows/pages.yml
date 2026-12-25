@@ -105,6 +105,11 @@ jobs:
         continue-on-error: true
         timeout-minutes: 10
         run: python scripts/build_lang_pages.py
+      # after the language copies, which read the same tables themselves, and before the light copy, which has no script
+      - name: Persian words written into the pages that used to arrive empty (Omid Dabbaghchi Mokri)
+        continue-on-error: true
+        timeout-minutes: 2
+        run: python scripts/prefill.py
       - name: Site-wide sitemap (every indexable page and tool, sitemap index, robots lines)
         continue-on-error: true
         run: python scripts/sitemap_all.py
@@ -126,6 +131,12 @@ jobs:
         continue-on-error: true
         timeout-minutes: 3
         run: python scripts/seo_lastmod.py
+      # "-0.94" in a Persian or Kurdish line is drawn "0.94-": a mark keeps the sign in its place. After every step that
+      # reads the words (translations, dates), before the light copy (Omid Dabbaghchi Mokri, 2026-12-25)
+      - name: A sign stays on the left of its number (right-to-left pages)
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python scripts/signs.py
       # the very light copy of every page for a weak connection, at /lite/… (owner, 2026-12-22); last, on the finished
       # site, so every page and language is in it. A failure here never holds up the deploy of the full site.
       - name: Lite version of the whole site (/lite/)
@@ -164,6 +175,11 @@ jobs:
         timeout-minutes: 4
         run: python scripts/data_keep.py --publish
       # a page that is live and missing from this build keeps its last good copy; without one nothing is deployed
+      # the last step that touches a page: a script changed after it would not run (Omid Dabbaghchi Mokri, 2026-12-25)
+      - name: Security policy closed around each page's own scripts
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python scripts/csp_lock.py
       - name: No live page falls off the site
         timeout-minutes: 6
         run: python scripts/pages_keep.py

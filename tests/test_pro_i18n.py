@@ -12,13 +12,22 @@ PRO = os.path.join(ROOT, "assets", "pro")
 LANGS = ("ckb", "fa", "ar", "en")
 
 
+# the files that bring words of their own, in the order /market/ loads them; a stand-in for the page is enough for the tables
+WORDS = ("i18n.js", "ind2s.js", "langs.js", "ind.js", "ind2.js", "script.js", "keys.js", "draw.js", "ours.js", "pubpine.js", "lworders.js", "lwgex.js", "levels-core.js", "levels.js")
+PAGE = """
+const any=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>'':k==='length'?0:k==='then'?undefined:any(),apply:()=>any(),construct:()=>any(),set:()=>true});
+const put=(k,v)=>Object.defineProperty(globalThis,k,{value:v,configurable:true,writable:true});
+put('window',globalThis);put('document',new Proxy({},{get:(t,k)=>k==='addEventListener'?()=>{}:any()}));put('navigator',{});put('addEventListener',()=>{});
+put('localStorage',{getItem:()=>null,setItem(){},removeItem(){}});put('location',{search:'',hash:'',pathname:'/market/',href:''});put('matchMedia',()=>({matches:false,addEventListener(){}}));
+for(const f of process.argv.slice(1)){try{require(f)}catch(e){console.error(f+': '+e)}}
+const own=Object.values(PRO.ind.DEF).filter(d=>!d.ui&&!d.tv);
+process.stdout.write(JSON.stringify({S:PRO.STR,DEF:Object.keys(PRO.ind.DEF),P:[...new Set(own.flatMap(d=>Object.keys(d.p||{})))],
+  U:[...new Set(Object.values(PRO.ind.DEF).filter(d=>d.ui).flatMap(d=>Object.keys(d.p||{})))]}),()=>process.exit(0));
+"""
+
+
 def strings():
-    code = ("global.window=globalThis;require(process.argv[1]);require(process.argv[2]);require(process.argv[3]);require(process.argv[4]);require(process.argv[5]);"
-            "process.stdout.write(JSON.stringify({S:PRO.STR,DEF:Object.keys(PRO.ind.DEF),P:[...new Set(Object.values(PRO.ind.DEF).filter(d=>!d.ui).flatMap(d=>Object.keys(d.p)))],U:[...new Set(Object.values(PRO.ind.DEF).filter(d=>d.ui).flatMap(d=>Object.keys(d.p)))]}))")
-    js = "global.document={addEventListener(){}};global.navigator={};"
-    p = subprocess.run(["node", "-e", js + code, os.path.join(PRO, "i18n.js"), os.path.join(PRO, "ind.js"), os.path.join(PRO, "draw.js"),
-                        os.path.join(PRO, "ind2s.js"), os.path.join(PRO, "ind2.js")],
-                       capture_output=True, text=True, check=True)
+    p = subprocess.run(["node", "-e", PAGE] + [os.path.join(PRO, f) for f in WORDS], capture_output=True, text=True, check=True, timeout=60)
     return json.loads(p.stdout)
 
 
@@ -30,10 +39,11 @@ def used_keys(defs, params):
         arg = m.group(1)
         if re.match(r"\s*'[A-Za-z]+_'\s*\+", arg):                                # a family prefix: listed below
             continue
+        arg = re.sub(r"[!=]==?\s*'[^']*'|\?\s*'[A-Z][a-z]+'\s*:\s*P\.", "", arg)            # a value that is compared, or a name passed on, is not a key
         for lit in re.findall(r"'([A-Za-z][A-Za-z0-9_]*)'", arg):
             if not lit.endswith("_"):
                 keys.add(lit)
-    keys |= set(re.findall(r"data-t=\"([A-Za-z]+)\"", src))
+    keys |= set(re.findall(r"data-t=\"([A-Za-z]+)\"", src)) - {"tree"}                      # "tree" names a tab, not a word
     keys |= set(re.findall(r"\bcard\('([A-Za-z][A-Za-z0-9_]*)'", src))                  # report cards in backtest.js
     tools = set(re.findall(r"^\s+(\w+): \{ n: -?\d \}", open(os.path.join(PRO, "draw.js"), encoding="utf-8").read(), re.M))
     tools |= set(re.findall(r"(\w+): \{ n: -?\d \}", open(os.path.join(PRO, "draw.js"), encoding="utf-8").read()))
@@ -75,7 +85,7 @@ def main():
                 fails += 1
     for lg in LANGS:
         extra = set(S[lg]) - set(S["en"])
-        for k in sorted(extra):
+        for k in sorted(k for k in extra if not k.startswith("tv_")):      # tv_…: TradingView's own label is the English
             print(f"EXTRA {lg}.{k} (not in English: a typo?)")
             fails += 1
     unused = set(S["en"]) - keys

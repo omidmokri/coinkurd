@@ -193,10 +193,10 @@ void main(){
   }
   function labelSprite(b) {
     const c = document.createElement('canvas'); c.width = 1024; c.height = 200; const g = c.getContext('2d');
-    g.textAlign = 'center'; g.fillStyle = 'rgba(247,147,26,.95)'; g.font = '700 70px "Space Grotesk",monospace';
+    g.textAlign = 'center'; g.fillStyle = 'rgba(247,147,26,.95)'; g.font = '700 70px "Space Grotesk",Vazirmatn,monospace';
     g.fillText('BLOCK #' + fmtN(b.height), 512, 80);
     const ago = Math.max(0, Math.round(Date.now() / 1000 - b.timestamp)), pool = (b.extras && b.extras.pool && b.extras.pool.name) || '';
-    g.fillStyle = 'rgba(255,255,255,.86)'; g.font = '500 44px "Space Grotesk",monospace';
+    g.fillStyle = 'rgba(255,255,255,.86)'; g.font = '500 44px "Space Grotesk",Vazirmatn,monospace';
     g.fillText(`${fmtN(b.tx_count || 0)} tx · ${((b.size || 0) / 1e6).toFixed(2)} MB${pool ? ' · ' + pool : ''} · ${ago < 3600 ? Math.round(ago / 60) + 'm' : Math.round(ago / 3600) + 'h'} ago`, 512, 160);
     const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false }));
     s.scale.set(5.6, 1.1, 1); return s;

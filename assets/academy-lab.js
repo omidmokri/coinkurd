@@ -12,7 +12,7 @@
   function used(k) { try { if (window.ACAD) window.ACAD.act('lab:' + k); } catch (e) { } }
   var FAD = { '۰': 0, '۱': 1, '۲': 2, '۳': 3, '۴': 4, '۵': 5, '۶': 6, '۷': 7, '۸': 8, '۹': 9, '٠': 0, '١': 1, '٢': 2, '٣': 3, '٤': 4, '٥': 5, '٦': 6, '٧': 7, '٨': 8, '٩': 9 };
   function num(id) { var el = document.getElementById(id); if (!el) return NaN; var v = String(el.value).replace(/[۰-۹٠-٩]/g, function (d) { return FAD[d]; }).replace(/[,٬\s]/g, '').replace('٫', '.'); return v === '' ? NaN : parseFloat(v); }
-  function f(n, d) { if (n == null || !isFinite(n)) return '—'; d = d == null ? (Math.abs(n) >= 100 ? 2 : Math.abs(n) >= 1 ? 4 : 8) : d; return n.toLocaleString('en-US', { maximumFractionDigits: d, minimumFractionDigits: 0 }); }
+  function f(n, d) { if (n == null || !isFinite(n)) return '—'; d = d == null ? (Math.abs(n) >= 100 ? 2 : Math.abs(n) >= 1 ? 4 : 8) : d; return n.toLocaleString('en-US', { maximumFractionDigits: d, minimumFractionDigits: 0 }).replace(/^-(0(?:\.0+)?)$/, '$1'); }
   function usd(n) { return isFinite(n) ? (n < 0 ? '-$' : '$') + f(Math.abs(n), 2) : '—'; }
   function pc(n, d) { return isFinite(n) ? f(n, d == null ? 2 : d) + '%' : '—'; }
   function cls(n) { return n > 0 ? 'up' : n < 0 ? 'down' : ''; }
@@ -20,7 +20,8 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function on(ids, fn) { ids.forEach(function (id) { var el = document.getElementById(id); if (el) { el.addEventListener('input', fn); el.addEventListener('change', fn); } }); fn(); }
 
-  // ------------------------------------------------------------ candles (Binance live → entekhab.net fallback)
+  // ------------------------------------------------------------ candles: Binance, then OKX, then this site's own copy (BTC and ETH, 150
+  // candles, written every 15 minutes). The third used to be a file that no longer exists, so where Binance is closed nothing opened.
   var CACHE = {};
   function getK(sym, iv) {
     var key = sym + iv; if (CACHE[key]) return Promise.resolve(CACHE[key]);
@@ -30,9 +31,20 @@
         .then(function (r) { clearTimeout(tm); if (!r.ok) throw 0; return r.json(); })
         .then(function (d) { return d.map(function (x) { return [+x[0], +x[1], +x[2], +x[3], +x[4], +x[5]]; }); });
     }
-    function local() { return fetch('/academy/data/k_' + sym + '_' + iv + '.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }); }
-    return live().catch(local).then(function (d) {
-      if (!d || d.length < 200) throw new Error('short');
+    var coin = sym.replace(/USDT$/, ''), OKX = { '15m': '15m', '1h': '1H', '4h': '4H', '1d': '1Dutc', '1w': '1Wutc' };
+    function okx() {
+      if (!OKX[iv]) return Promise.reject(0);
+      var ctl = window.AbortController ? new AbortController() : null, tm = setTimeout(function () { if (ctl) ctl.abort(); }, 8000);
+      return fetch('https://www.okx.com/api/v5/market/candles?instId=' + coin + '-USDT&bar=' + OKX[iv] + '&limit=300', ctl ? { signal: ctl.signal } : {})
+        .then(function (r) { clearTimeout(tm); if (!r.ok) throw 0; return r.json(); })
+        .then(function (j) { return j.data.map(function (x) { return [+x[0], +x[1], +x[2], +x[3], +x[4], +x[5]]; }).reverse(); });
+    }
+    function local() {
+      return fetch('/data/candles/' + coin + '_' + iv + '.json').then(function (r) { if (!r.ok) throw 0; return r.json(); })
+        .then(function (j) { return j.s[coin][iv].map(function (x) { return [x[0] * 1000, x[1], x[2], x[3], x[4], x[5]]; }); });
+    }
+    function enough(n) { return function (d) { if (!d || d.length < n) throw new Error('short'); return d; }; }
+    return live().then(enough(200)).catch(function () { return okx().then(enough(200)); }).catch(function () { return local().then(enough(140)); }).then(function (d) {
       var k = d.map(function (x) { return { t: x[0], o: x[1], h: x[2], l: x[3], c: x[4], v: x[5] }; });
       CACHE[key] = k; return k;
     });
@@ -94,14 +106,14 @@
     stopPlay(); simMsg('در حال بارگذاری کندل‌ها…');
     var sym = $('#sSym').value, iv = $('#sIv').value, mode = $('#sMode').value;
     getK(sym, iv).then(function (k) {
-      var start = 150 + Math.floor(Math.random() * Math.max(1, k.length - 150 - 120));
+      var pre = Math.min(150, Math.floor(k.length / 2)), start = pre + Math.floor(Math.random() * Math.max(1, k.length - pre - 120));
       var cl = k.map(function (c) { return c.c; });
       SIM = { k: k, sym: sym, iv: iv, mode: mode, start: start, i: start, cash: START, pos: null, ord: null, trades: [], peak: START, mdd: 0, levels: [], e20: ema(cl, 20), e50: ema(cl, 50) };
       $('#oSide').querySelector('[value=short]').disabled = mode !== 'fut';
       if (mode !== 'fut') $('#oSide').value = 'long';
       $('#oLev').disabled = mode !== 'fut';
       simMsg('دورهٔ تازه شروع شد. تاریخ‌ها پنهان‌اند تا حافظهٔ شما از گذشته به تحلیل کمک نکند.'); render(); used('sim');
-    }).catch(function () { simMsg('دادهٔ کندل در دسترس نیست (نه از Binance و نه از نسخهٔ پشتیبان سایت). بعداً دوباره امتحان کنید.', true); });
+    }).catch(function () { simMsg('دادهٔ کندل در دسترس نیست (نه از Binance، نه از OKX و نه از نسخهٔ خود سایت). بعداً دوباره امتحان کنید.', true); });
   }
   function px() { return SIM.k[SIM.i].c; }
   function unreal(p) { var s = SIM.pos; if (!s) return 0; return (p - s.en) * s.q * (s.side === 'long' ? 1 : -1); }

@@ -31,7 +31,10 @@ def site():
     os.makedirs(os.path.join(root, "data"))
     os.makedirs(os.path.join(root, "scripts"))
     long = "<p>" + "متن خواندنی " * 60 + "</p>"
-    for rel, t, extra in (("index.html", "خانه", long), ("about/index.html", "درباره", long), ("market/index.html", "بازار", "")):
+    jump = ('<p><a href="#t2">فهرست</a> <a href="#none">هیچ</a> <a href="/market/#box">جعبه</a> <a href="/market/#live">زنده</a></p>'
+            '<h2 id="t2">دوم</h2><p id="unused">متن</p>')
+    for rel, t, extra in (("index.html", "خانه", long), ("about/index.html", "درباره", long + jump),
+                          ("market/index.html", "بازار", '<div><section id="box"><h2>جعبه</h2></section></div><div id="live"></div>')):
         with open(os.path.join(root, rel), "w", encoding="utf-8") as f:
             f.write(PAGE.format(lang="fa", dir="rtl", title=t, extra=extra))
     with open(os.path.join(root, "old/index.html"), "w", encoding="utf-8") as f:
@@ -68,7 +71,11 @@ def main():
         ok('content="noindex,follow"' in a, "lite pages not indexed")
         ok("/about/?lite=0" in a, "link back to the full page")
         ok("$۴۵,۰۰۰" in a and 'data-k="BTC"' in a, "prices at build time, in the page's digits")
+        ok('<h2 id="t2">' in a and '<a href="#t2">' in a and 'id="unused"' not in a, "a jump inside the page lands, other ids are left out")
+        ok('href="#none"' not in a and "هیچ" in a, "a jump to nothing keeps its words only")
         m = read("lite/market/index.html")
+        ok('id="box"' in m and 'href="/lite/market/#box"' in a, "a jump to another page lands")
+        ok('href="/lite/market/"' in a and "#live" not in a, "a jump to a live part opens the page itself")
         ok("/market/?full=1" in m, "a live page links to its full version")
         h = read("lite/index.html")
         ok('<h2 id="s">' in h, "the lite home lists the sections")

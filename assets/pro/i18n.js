@@ -7,7 +7,7 @@
   'use strict';
   var P = window.PRO = window.PRO || {};
   var S = {};
-  S.en = {
+  S.en = { resize: 'Drag to change the width', c2Colour: 'Choose a colour',
     scReset: 'Reset price scale', scAutoFit: 'Auto (fits data to screen)', scIdx: 'Indexed to 100', scToLeft: 'Move scale to left', scToRight: 'Move scale to right', scMore: 'More settings…',
     ul11_s: 'seconds', ul11_m: 'minutes', ul11_h: 'hours', ul11_d: 'days', ul11_w: 'weeks', ul11_mo: 'months',
     ul1_T: 'tick', uln_T: 'ticks', ul1_s: 'second', uln_s: 'seconds', ul1_m: 'minute', uln_m: 'minutes', ul1_h: 'hour', uln_h: 'hours', ul1_d: 'day', uln_d: 'days', ul1_w: 'week', uln_w: 'weeks', ul1_mo: 'month', uln_mo: 'months',
@@ -205,7 +205,7 @@
     alertOnDraw: 'Alert on this drawing', ctxAlert: 'Add an alert here', ctxHline: 'Horizontal line here', ctxCopyPrice: 'Copy this price', ctxFit: 'Fit every candle', ctxReset: 'Reset chart view', ctxCopyP: 'Copy price {p}', ctxPaste: 'Paste', ctxVLock: 'Lock vertical cursor line by time', ctxVUnlock: 'Unlock vertical cursor line', ctxTable: 'Table view', ctxTpl: 'Chart template', ctxRmDraw: 'Remove {n} drawings', ctxRmDraw1: 'Remove {n} drawing', ctxRmInd: 'Remove {n} indicators', ctxRmInd1: 'Remove {n} indicator', tvDate: 'Date', tvOpen: 'Open', tvHigh: 'High', tvLow: 'Low', tvClose: 'Close', tvChg: 'Change', tvVol: 'Volume', cloned: 'Copied next to it', exitFull: 'Leave full screen',
     exTitle: 'Exchange', exAuto: 'live, with OKX as the fallback', exNote: 'Binance streams live; the others are read from their own public endpoint every ten seconds, with their own history.'
   };
-  S.fa = {
+  S.fa = { resize: 'تغییر پهنا', c2Colour: 'انتخاب رنگ',
     scReset: 'بازنشانی مقیاس قیمت', scAutoFit: 'خودکار (داده در صفحه جا شود)', scIdx: 'شاخص‌شده به ۱۰۰', scToLeft: 'انتقال مقیاس به چپ', scToRight: 'انتقال مقیاس به راست', scMore: 'تنظیمات بیشتر…',
     ul1_T: 'تیک', uln_T: 'تیک', ul1_s: 'ثانیه', uln_s: 'ثانیه', ul1_m: 'دقیقه', uln_m: 'دقیقه', ul1_h: 'ساعت', uln_h: 'ساعت', ul1_d: 'روز', uln_d: 'روز', ul1_w: 'هفته', uln_w: 'هفته', ul1_mo: 'ماه', uln_mo: 'ماه',
     tpRangeNote: 'خالی یا ۰ = خودکار: ATR(14) آخرین کندل‌ها، گرد شده. هر کندلِ بسته‌شده از کف تا سقف همین اندازه است.',
@@ -398,7 +398,7 @@
     alertOnDraw: 'هشدار روی این ترسیم', ctxAlert: 'افزودن هشدار در این قیمت', ctxHline: 'خط افقی در این قیمت', ctxCopyPrice: 'کپی این قیمت', ctxFit: 'جا دادن همهٔ کندل‌ها', ctxReset: 'بازنشانی نمای چارت', ctxCopyP: 'کپی قیمت {p}', ctxPaste: 'چسباندن', ctxVLock: 'قفل خط عمودی مکان‌نما بر اساس زمان', ctxVUnlock: 'باز کردن قفل خط عمودی مکان‌نما', ctxTable: 'نمای جدولی', ctxTpl: 'تمپلیت چارت', ctxRmDraw: 'حذف {n} ترسیم', ctxRmDraw1: 'حذف {n} ترسیم', ctxRmInd: 'حذف {n} اندیکاتور', ctxRmInd1: 'حذف {n} اندیکاتور', tvDate: 'تاریخ', tvOpen: 'باز', tvHigh: 'سقف', tvLow: 'کف', tvClose: 'بسته', tvChg: 'تغییر', tvVol: 'حجم', cloned: 'یک کپی کنارش گذاشته شد', exitFull: 'خروج از تمام‌صفحه',
     exTitle: 'صرافی', exAuto: 'زنده، با OKX به‌عنوان پشتیبان', exNote: 'بایننس زنده است؛ بقیه هر ده ثانیه از نشانی عمومی خودشان خوانده می‌شوند، با تاریخچهٔ خودشان.'
   };
-  S.ckb = {
+  S.ckb = { resize: 'گۆڕینی پانی', c2Colour: 'هەڵبژاردنی ڕەنگ',
     scReset: 'ڕێکخستنەوەی پێوەری نرخ', scAutoFit: 'خۆکار (داتا لە شاشەدا جێ ببێتەوە)', scIdx: 'پێوانەکراو بە ١٠٠', scToLeft: 'گواستنەوەی پێوەر بۆ چەپ', scToRight: 'گواستنەوەی پێوەر بۆ ڕاست', scMore: 'ڕێکخستنی زیاتر…',
     ul1_T: 'تیک', uln_T: 'تیک', ul1_s: 'چرکە', uln_s: 'چرکە', ul1_m: 'خولەک', uln_m: 'خولەک', ul1_h: 'کاتژمێر', uln_h: 'کاتژمێر', ul1_d: 'ڕۆژ', uln_d: 'ڕۆژ', ul1_w: 'هەفتە', uln_w: 'هەفتە', ul1_mo: 'مانگ', uln_mo: 'مانگ',
     tpRangeNote: 'بەتاڵ یان ٠ = خۆکار: ATR(14)ی دوایین مۆمەکان، خڕکراوە. هەر مۆمێکی تەواوبوو لە نزمەوە تا بەرزی ئەم مەودایەیە.',
@@ -601,7 +601,7 @@
     alertOnDraw: 'ئاگاداری لەسەر ئەم کێشانە', ctxAlert: 'زیادکردنی ئاگاداری لێرە', ctxHline: 'هێڵی ئاسۆیی لێرە', ctxCopyPrice: 'لەبەرگرتنەوەی ئەم نرخە', ctxFit: 'هەموو مۆمەکان بگونجێنە', ctxReset: 'ڕێکخستنەوەی دیمەنی چارت', ctxCopyP: 'لەبەرگرتنەوەی نرخ {p}', ctxPaste: 'لکاندن', ctxVLock: 'قوفڵکردنی هێڵی ستوونیی نیشاندەر بەپێی کات', ctxVUnlock: 'کردنەوەی قوفڵی هێڵی ستوونیی نیشاندەر', ctxTable: 'دیمەنی خشتە', ctxTpl: 'قاڵبی چارت', ctxRmDraw: 'سڕینەوەی {n} وێنەکێشان', ctxRmDraw1: 'سڕینەوەی {n} وێنەکێشان', ctxRmInd: 'سڕینەوەی {n} ئیندیکاتۆر', ctxRmInd1: 'سڕینەوەی {n} ئیندیکاتۆر', tvDate: 'بەروار', tvOpen: 'کرانەوە', tvHigh: 'بەرزترین', tvLow: 'نزمترین', tvClose: 'داخستن', tvChg: 'گۆڕان', tvVol: 'قەبارە', cloned: 'کۆپییەک لەتەنیشتی دانرا', exitFull: 'دەرچوون لە پڕ شاشە',
     exTitle: 'ئاڵوگۆڕ', exAuto: 'زیندوو، لەگەڵ OKX وەک پشتیوان', exNote: 'بایننس زیندووە؛ ئەوانی تر هەر دە چرکە لە ناونیشانی گشتیی خۆیانەوە دەخوێنرێنەوە.'
   };
-  S.ar = {
+  S.ar = { resize: 'تغيير العرض', c2Colour: 'اختيار اللون',
     scReset: 'إعادة ضبط مقياس السعر', scAutoFit: 'تلقائي (ملاءمة البيانات للشاشة)', scIdx: 'مفهرس إلى 100', scToLeft: 'نقل المقياس إلى اليسار', scToRight: 'نقل المقياس إلى اليمين', scMore: 'إعدادات أخرى…',
     ul1_T: 'تكة', uln_T: 'تكات', ul1_s: 'ثانية', uln_s: 'ثوانٍ', ul11_s: 'ثانية', ul1_m: 'دقيقة', uln_m: 'دقائق', ul11_m: 'دقيقة', ul1_h: 'ساعة', uln_h: 'ساعات', ul11_h: 'ساعة', ul1_d: 'يوم', uln_d: 'أيام', ul11_d: 'يومًا', ul1_w: 'أسبوع', uln_w: 'أسابيع', ul11_w: 'أسبوعًا', ul1_mo: 'شهر', uln_mo: 'أشهر', ul11_mo: 'شهرًا',
     tpRangeNote: 'فارغ أو 0 = تلقائي: ATR(14) لآخر الشموع، مقرَّب. كل شمعة مكتملة تمتد بهذا النطاق من قاعها إلى قمتها.',

@@ -72,7 +72,7 @@ def parse(md):
 
 
 CSS = """.ap-e{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
-.ap-e h2{font-size:1.05rem;margin:0 0 4px}.ap-e time{color:var(--acc);font-family:'Space Grotesk',monospace;font-size:.8rem}
+.ap-e h2{font-size:1.05rem;margin:0 0 4px}.ap-e time{color:var(--acc);font-family:'Space Grotesk',Vazirmatn,monospace;font-size:.8rem}
 .ap-e ul{margin:8px 0 0;padding-inline-start:20px}.ap-e li{margin:6px 0;line-height:1.85;color:#d6d6d0;font-size:.9rem;overflow-wrap:anywhere}
 .ap-e code{background:#000;border:1px solid var(--line);border-radius:6px;padding:0 5px;font-size:.82rem;unicode-bidi:isolate}
 .ap-links{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}"""

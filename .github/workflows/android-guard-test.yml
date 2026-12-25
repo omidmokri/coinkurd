@@ -44,7 +44,7 @@ jobs:
           cp /tmp/b/entekhab-v*.apk /tmp/test.apk
           curl -fsSL -o /tmp/fdroid.apk https://f-droid.org/F-Droid.apk
       - name: Run on the emulator
-        uses: reactivecircus/android-emulator-runner@v2
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d  # v2.38.0, by its commit: a moved tag cannot bring other code in
         with:
           api-level: ${{ matrix.api }}
           arch: x86_64

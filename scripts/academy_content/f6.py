@@ -141,7 +141,7 @@ LESSONS = [
         },
         "sources": [
             {"t": "Investopedia — Candlestick", "u": "https://www.investopedia.com/terms/c/candlestick.asp"},
-            {"t": "TradingView — Chart types (Help Center)", "u": "https://www.tradingview.com/support/solutions/43000746475-chart-types/"},
+            {"t": "TradingView — Chart types available on TradingView (Help Center)", "u": "https://www.tradingview.com/support/solutions/43000703407/"},
             {"t": "CME Group Education — Introduction to Technical Analysis", "u": "https://www.cmegroup.com/education/courses/technical-analysis.html"},
         ],
         "mastery": "بتوانید OHLC هر شمع را بخوانید، بی‌تصمیمی را از غلبهٔ یک طرف تشخیص دهید و یک حرکت را در سه تایم‌فریم درست تفسیر کنید.",
@@ -1428,7 +1428,7 @@ LESSONS += [
         },
         "sources": [
             {"t": "Almgren & Chriss (2000) — Optimal execution of portfolio transactions, Journal of Risk", "u": "https://www.smallake.kr/wp-content/uploads/2016/03/optliq.pdf"},
-            {"t": "U.S. CFTC — Spoofing and disruptive trading", "u": "https://www.cftc.gov/LawRegulation/DoddFrankAct/Rulemakings/DF_25_DisruptiveTrading/index.htm"},
+            {"t": "U.S. CFTC — Antidisruptive Practices Authority: guidance on spoofing (78 FR 31890, 2013)", "u": "https://www.govinfo.gov/content/pkg/FR-2013-05-28/pdf/2013-12365.pdf"},
             {"t": "Investopedia — Supply and Demand", "u": "https://www.investopedia.com/terms/l/law-of-supply-demand.asp"},
         ],
         "mastery": "بتوانید نواحی عرضه و تقاضا را با قاعدهٔ مکتوب رسم کنید، معامله را با حد ضرر بیرون ناحیه برنامه‌ریزی کنید و اعتبار رویکرد را با داده بسنجید.",
@@ -1535,7 +1535,7 @@ LESSONS += [
         "sources": [
             {"t": "Reuters — Japan's Nikkei suffers worst day since 1987 (Aug 5, 2024)", "u": "https://www.reuters.com/markets/asia/japans-nikkei-plunges-more-than-5-yen-surges-2024-08-05/"},
             {"t": "CoinGlass — Liquidation data", "u": "https://www.coinglass.com/LiquidationData"},
-            {"t": "U.S. CFTC — Spoofing and disruptive trading", "u": "https://www.cftc.gov/LawRegulation/DoddFrankAct/Rulemakings/DF_25_DisruptiveTrading/index.htm"},
+            {"t": "U.S. CFTC — Antidisruptive Practices Authority: guidance on spoofing (78 FR 31890, 2013)", "u": "https://www.govinfo.gov/content/pkg/FR-2013-05-28/pdf/2013-12365.pdf"},
         ],
         "mastery": "بتوانید نواحی تجمع نقدینگی را تشخیص دهید، حد ضرر و اهرم را طوری تنظیم کنید که در برابر جارو شدن مقاوم باشد و تفاوت شکست واقعی و جارو را با تأیید تشخیص دهید.",
     },

@@ -160,7 +160,7 @@
       var body = '', cnt = 0;
       for (i = td + q * 7; i < td + q * 7 + 7; i++) {
         var L = (M[i] || []).filter(function (e) { return on(e.g); }), cm = on('x') ? cmeOn(i) : null; if (cm) L.push(cm); L.sort(function (x, y) { return x.t - y.t; }); cnt += L.length;
-        body += '<div class="ed-r' + (L.length ? '' : ' no') + '"><h4>' + esc(full(i)) + (jal() ? '<small>' + esc(dayOnly(i)) + '</small>' : '') + '</h4>' + (L.length ? '<div>' + ['m', 'x', 's'].map(function (g) { var A = L.filter(function (e) { return e.g === g; }); return A.length ? '<div class="gr"><span class="tag g-' + g + '">' + te('g_' + g) + '</span><ul class="ed-l">' + A.map(line).join('') + '</ul></div>' : ''; }).join('') + '</div>' : '<p>' + te('none') + '</p>') + '</div>';
+        body += '<div class="ed-r' + (L.length ? '' : ' no') + '"><h4 aria-level="3">' + esc(full(i)) + (jal() ? '<small>' + esc(dayOnly(i)) + '</small>' : '') + '</h4>' + (L.length ? '<div>' + ['m', 'x', 's'].map(function (g) { var A = L.filter(function (e) { return e.g === g; }); return A.length ? '<div class="gr"><span class="tag g-' + g + '">' + te('g_' + g) + '</span><ul class="ed-l">' + A.map(line).join('') + '</ul></div>' : ''; }).join('') + '</div>' : '<p>' + te('none') + '</p>') + '</div>';
       }
       h += '<details class="ed-w" data-w="' + q + '"' + (OPEN[q] ? ' open' : '') + '><summary data-f="wk' + q + '"><b>' + esc(full(td + q * 7)) + ' … ' + esc(full(td + q * 7 + 6)) + '</b><span>' + dg(cnt) + ' <span>' + te('events') + '</span></span></summary>' + body + '</details>';
     }

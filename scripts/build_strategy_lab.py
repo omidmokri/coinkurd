@@ -50,7 +50,7 @@ METH = L([
 
 CSS = """
 [dir=rtl] textarea[dir=auto]:placeholder-shown{direction:rtl;unicode-bidi:isolate;text-align:right}
-#slab{margin:14px 0}.sl-form h3{margin:16px 0 6px;font-size:.98rem;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#slab{margin:14px 0;min-height:100svh}.sl-form h3{margin:16px 0 6px;font-size:.98rem;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .sl-row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin:8px 0}
 .sl-row label{display:flex;flex-direction:column;gap:4px;font-size:.78rem;color:var(--mute)}
 #slab select,#slab input{background:#000;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:6px 9px;font:inherit;font-size:.86rem;max-width:100%}

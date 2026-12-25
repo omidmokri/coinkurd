@@ -2,7 +2,7 @@
    first open. ekPad.open() opens it. On /market/ a letter searches a symbol: no handle there, the key is Alt+N. */
 (function () {
   'use strict';
-  var w = window, d = document, de = d.documentElement, V = '10', PATH = location.pathname, at = (w.EKLP && w.EKLP.src) || PATH;
+  var w = window, d = document, de = d.documentElement, V = '11', PATH = location.pathname, at = (w.EKLP && w.EKLP.src) || PATH;
   if (w.ekPad) return;
   try { if (w.top !== w.self) return; } catch (e) { return; }
   if (/^\/(lite|tv|embed)(\/|$)/.test(at) || /[?&]embed=1/.test(location.search)) return;
@@ -20,12 +20,12 @@
   function rtl() { return lang() !== 'en' || de.classList.contains('ek-ar') || de.dir === 'rtl'; }
   function head() { try { var h = JSON.parse(get('ek_pad_h')); return h && typeof h === 'object' ? h : {}; } catch (e) { return {}; } }
 
-  var H = null, CSS = '#ekpd{all:initial;position:fixed;z-index:120;top:46%;width:40px;height:72px;display:flex;align-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
+  var H = null, CSS = '#ekpd{all:initial;direction:ltr;position:fixed;z-index:120;top:46%;width:40px;height:72px;display:flex;align-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
     '#ekpd.t{top:22%}#ekpd.b{top:66%}#ekpd.r{right:0;justify-content:flex-end}#ekpd.l{left:0}' +
     '#ekpd i{box-sizing:border-box;position:relative;display:grid;place-items:center;width:18px;height:62px;background:rgba(13,13,12,.94);border:1px solid rgba(247,147,26,.6);color:#f7931a;transition:width .15s}' +
     '#ekpd.r i{border-right:0;border-radius:12px 0 0 12px}#ekpd.l i{border-left:0;border-radius:0 12px 12px 0}#ekpd svg{width:14px;height:14px}' +
     '#ekpd.has i::after{content:"";position:absolute;top:7px;width:6px;height:6px;border-radius:50%;background:#f7931a}' +
-    '#ekpd:hover i,#ekpd:focus-visible i{width:32px}#ekpd:focus-visible i{outline:2px solid #f7931a;outline-offset:2px}@media(hover:hover){#ekpd{width:24px}}' +
+    '#ekpd:hover i,#ekpd:focus-visible i{width:32px}#ekpd:focus-visible i{outline:2px solid #f7931a;outline-offset:2px}@media(hover:hover){#ekpd{width:24px}}@media(max-width:700px){#ekpd i{width:15px}}' +
     'html.ek-mopen #ekpd,html.ek-mko #ekpd,html.ekpn-on #ekpd{display:none}@media print{#ekpd,#ekpt{display:none!important}}' +
     '#ekpt{position:fixed;z-index:2147483000;inset-inline:14px;bottom:96px;margin:auto;width:fit-content;padding:12px 16px;border-radius:14px;background:#1a1613;border:1px solid #f7931a;color:#f4f4f2;font:600 15px/1.7 Vazirmatn,system-ui,sans-serif}';
   function css() { if (d.getElementById('ekpc')) return; var s = d.createElement('style'); s.id = 'ekpc'; s.textContent = CSS; d.head.appendChild(s); }

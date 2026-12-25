@@ -20,7 +20,9 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ai  # noqa: E402
+import site_name  # noqa: E402
 from ckb_words import floating  # noqa: E402
+from fetch import is_opening, post_title  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 POSTS_FILE = os.path.join(ROOT, "data", "posts.json")
@@ -137,7 +139,8 @@ GLOSSARY = """Crypto glossary (Persian → Sorani / English) — use these consi
 نرخ تأمین مالی (فاندینگ) → Funding Rate (keep English term); اوپن اینترست → Open Interest (keep); ETF → ETF (keep);
 صندوق → سندووق / fund; خزانه‌داری → گەنجینە / treasury; هک → هاک / hack; استیبل‌کوین → ستەیبڵکۆین / stablecoin;
 اندیکاتور → ئیندیکاتۆر / indicator; واگرایی → لادان / divergence; اشباع خرید → زیادە کڕین / overbought; اشباع فروش → زیادە فرۆشتن / oversold;
-نرخ شناور → نرخی گۆڕاو (never مەلەوان, a swimmer) / floating rate."""
+نرخ شناور → نرخی گۆڕاو (never مەلەوان, a swimmer) / floating rate.
+""" + site_name.RULE
 
 
 def gemini_translate(p):
@@ -165,8 +168,13 @@ def gemini_translate(p):
 
 def sorani_floats(posts, store):
     """a "floating" rate in the Sorani of every post is «گۆڕاو», not a swimmer (scripts/ckb_words.py). Checked on each
-    run, because a sync that began before a correction puts its own older copy of these files back."""
+    run, because a sync that began before a correction puts its own older copy of these files back. The same goes for the
+    site's own name (scripts/site_name.py) and for a title that is only a greeting or a language mark (fetch.post_title)."""
     for tr in [p.get("tr") for p in posts] + list(store.values()):
+        site_name.fix_post(tr)
+        for t in (tr or {}).values():
+            if isinstance(t, dict) and t.get("text") and (is_opening(t.get("title") or "") or len(re.findall(r"[^\W\d_]", t.get("title") or "")) < 3):
+                t["title"] = post_title(t["text"], t["title"])
         t = (tr or {}).get("ckb")
         if isinstance(t, dict):
             for k in ("title", "text"):
@@ -266,8 +274,8 @@ AR_DAYS = 30            # the owner's choice (2026-11-12): posts of the last mon
 AR_PROMPT = ("Translate the following Persian (Farsi) crypto-channel post into Modern Standard Arabic (فصحى). "
              "Keep the meaning exact; keep numbers, tickers (BTC, ETH…), hashtags, emojis, URLs, markdown links and line "
              "breaks unchanged. Use standard Arabic crypto terms. The output must be Arabic, never Persian: no Persian words or "
-             "letters (پ چ ژ گ ی ک), Arabic spelling (ي ك ة), Persian digits written as Western digits (۱۲ → 12). Translate the "
-             "title too. Return JSON exactly: {\"title\":\"…\",\"text\":\"…\"}\n\n")
+             "letters (پ چ ژ گ ی ک), Arabic spelling (ي ك ة), Persian digits written as Western digits (۱۲ → 12). "
+             + site_name.RULE + " Translate the title too. Return JSON exactly: {\"title\":\"…\",\"text\":\"…\"}\n\n")
 
 
 def arabic(posts, store, engine, api_key):

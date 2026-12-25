@@ -593,7 +593,7 @@ def page(cfg, data):
         tri("غیرامانی: دارایی در کیف پول خودتان", "نائەمانەتی: دارایی لە جزدانی خۆت", "Non-custodial: funds stay in your wallet"),
         tri(f'<b translate="no">{_n(n_chain, "fa")}</b> شبکه', f'<b translate="no">{_n(n_chain, "ckb")}</b> تۆڕ', f'<b translate="no">{n_chain}</b> networks'),
         tri("کارمزد شفاف، پیش از امضا", "کرێی ڕوون، پێش واژۆ", "Fees shown before you sign")))
-    doc = f"""<!doctype html><html lang="fa" dir="rtl" class="ek-v2 ek-v3 ek-deep"><head><meta charset="utf-8">
+    doc = f"""<!doctype html><html lang="fa" dir="rtl" class="ek-v2 ek-v3 ek-deep" data-csp="own"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="{csp(data, bool(watch), bool(cfg.get('enabled')))}">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">

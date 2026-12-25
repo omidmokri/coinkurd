@@ -26,6 +26,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_pages as BP  # noqa: E402
 import build_reality as BR  # noqa: E402
 import article_sched as AS  # noqa: E402
+import moved_links  # noqa: E402  addresses that moved or died, and what stands in for them
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ADIR = os.path.join(ROOT, "data", "articles")
@@ -218,11 +219,13 @@ def ref_card(r, lg, art_date):
     bits = [x for x in (who, r.get("publisher"), str(r.get("date") or "")[:10]) if x]
     meta = " · ".join(e(x) for x in bits)
     chk = (r.get("checked") or {}).get("at", "")[:10] or art_date
+    u = moved_links.good(r["url"])   # a source whose address died leads to the same paper at its publisher; without one the reference stays, unlinked
+    ti = e(r.get("title") or r["url"])
     return (f"<span class='ar-rk ar-k-{e(kind)}'>{e(RTYPE.get(kind, RTYPE['web'])[lg])}</span>"
-            f"<a class='ar-rt' href='{e(r['url'])}' target='_blank' rel='noopener nofollow' dir='auto'>{e(r.get('title') or r['url'])}</a>"
-            f"<span class='ar-rm' dir='auto'>{meta}</span>"
-            f"<span class='ar-rd' dir='ltr'>{e(BP_dom(r['url']))}</span>"
-            f"<span class='ar-ck'>✓ {e(s('checked', lg))} {fdate(chk, lg)}</span>")
+            + (f"<a class='ar-rt' href='{e(u)}' target='_blank' rel='noopener nofollow' dir='auto'>{ti}</a>" if u else f"<span class='ar-rt' dir='auto'>{ti}</span>")
+            + f"<span class='ar-rm' dir='auto'>{meta}</span>"
+            + (f"<span class='ar-rd' dir='ltr'>{e(BP_dom(u))}</span>" if u else "")
+            + f"<span class='ar-ck'>✓ {e(s('checked', lg))} {fdate(chk, lg)}</span>")
 
 
 def BP_dom(u):
@@ -466,7 +469,7 @@ def card(x, lg, names):
 
 def hub_body(items, lg, names):
     cats = [c for c in CAT if any(x.get("cat") == c for x in items)]
-    flt = (f"<div class='ar-flt' role='tablist'><button type='button' class='on' data-f=''>{e(s('all', lg))}</button>"
+    flt = (f"<div class='ar-flt' role='group'><button type='button' class='on' data-f=''>{e(s('all', lg))}</button>"
            + "".join(f"<button type='button' data-f='{c}'>{e(CAT[c][lg])}</button>" for c in cats) + "</div>") if len(cats) > 1 else ""
     grid = "".join(card(x, lg, names) for x in items) if items else f"<p class='note'>{e(s('none', lg))}</p>"
     return (f"<div class='meta'><a href='/'>{e(s('home', lg))}</a> / <a href='/learn/'>{e(s('learn', lg))}</a> / {e(s('hub', lg))}</div>"
@@ -515,7 +518,7 @@ transition:background .15s;outline:none}
 [lang=en] .ar-b{line-height:1.85}
 .ar-calc{display:block;margin:6px 0 2px;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.035);border:1px dashed var(--line);font-size:.86rem;line-height:1.7}
 .ar-calc i{display:block;font-style:normal;color:var(--mute);font-size:.78rem}
-.ar-cx{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);text-align:left;overflow-wrap:anywhere}
+.ar-cx{display:block;font-family:'Space Grotesk',Vazirmatn,ui-monospace,monospace;font-variant-numeric:tabular-nums;color:var(--ink);text-align:left;overflow-wrap:anywhere}
 .ar-cx b{color:var(--acc)}
 [id^=rf-],[id^=s-],[id^=p-],[id^=r-]{scroll-margin-top:110px}
 .ar-pop{scroll-margin:110px 0 96px}
@@ -542,7 +545,7 @@ animation:arIn .18s ease-out}
 .ar-k-paper{border-color:#a78bfa;color:#c4b5fd}.ar-k-ref{border-color:#94a3b8;color:#cbd5e1}.ar-k-news{border-color:#38bdf8;color:#7dd3fc}
 .ar-k-data{border-color:#34d399;color:#6ee7b7}.ar-k-web{border-color:#ffd27a;color:#ffd27a}
 .ar-rt{color:var(--ink);font-weight:700;line-height:1.7;overflow-wrap:anywhere}.ar-rt:hover{color:var(--acc)}
-.ar-rm{color:var(--mute);font-size:.82rem;overflow-wrap:anywhere}.ar-rd{color:var(--acc);font-size:.78rem;text-align:start;font-family:'Space Grotesk',monospace}
+.ar-rm{color:var(--mute);font-size:.82rem;overflow-wrap:anywhere}.ar-rd{color:var(--acc);font-size:.78rem;text-align:start;font-family:'Space Grotesk',Vazirmatn,monospace}
 .ar-ck{color:#34d399;font-size:.74rem}
 .ar-refs ol{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .ar-refs li{display:flex;gap:12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card);scroll-margin-top:90px}
@@ -581,10 +584,10 @@ function open(b){var was=b.classList.contains('on');close();if(was)return;
  if(!ids.length){pop.innerHTML='<p class="ar-pn"></p>';pop.firstChild.textContent=tp?tp.getAttribute('data-none'):'';}
  ids.forEach(function(n){var li=root.querySelector('#rf-'+lg+'-'+n);if(!li)return;var d=document.createElement('div');d.className='ar-pi';
   d.innerHTML=li.querySelector('.ar-rc').innerHTML;var a=d.querySelector('.ar-rt'),g=document.createElement('div');g.className='ar-go';
-  var o=document.createElement('a');o.href=a.href;o.target='_blank';o.rel='noopener nofollow';o.textContent=(tp?tp.getAttribute('data-open'):'')+' ↗';
+  var o=document.createElement('a');o.href=(a&&a.href)||'#';o.target='_blank';o.rel='noopener nofollow';o.textContent=(tp?tp.getAttribute('data-open'):'')+' ↗';
   var l=document.createElement('a');l.href='#rf-'+lg+'-'+n;l.textContent=(tp?tp.getAttribute('data-list'):'')+' ('+li.querySelector('.ar-rn').textContent+')';
   l.addEventListener('click',function(){root.querySelectorAll('.ar-refs li.hit').forEach(function(x){x.classList.remove('hit')});li.classList.add('hit')});
-  g.appendChild(o);g.appendChild(l);d.appendChild(g);pop.appendChild(d)});
+  if(a&&a.href)g.appendChild(o);g.appendChild(l);d.appendChild(g);pop.appendChild(d)});
  b.classList.add('on');var host=b.closest('ul,ol,dl');(host&&b.tagName!=='P'?host:b).insertAdjacentElement('afterend',pop);
  var pr=pop.getBoundingClientRect();if(pr.bottom>innerHeight-80)pop.scrollIntoView({block:pr.height>innerHeight-220?'start':'nearest',behavior:'smooth'});}
 document.addEventListener('click',function(ev){if(ev.target.closest('.ar-pop'))return;var b=ev.target.closest('.ar-b');
@@ -650,7 +653,7 @@ def build(adir=ADIR, out=ROOT, now=None):
               "dateCreated": a.get("created_at") or a["date"], "inLanguage": "fa",      # the other languages have their own page (build_lang_pages.py)
               "author": BP.FOUNDER,
               "publisher": {"@type": "Organization", "name": "entekhab.net"},
-              "citation": [r["url"] for r in a["refs"]]}
+              "citation": [moved_links.good(r["url"]) or r["title"] for r in a["refs"]]}
         body = BR.finish("", BR.tri(lambda lg, a=a: article_body(a, lg, names))) + f"<script>{JS}</script>"
         urls.append(_write(out, f"learn/articles/{a['slug']}/", a["text"]["fa"]["title"], a["text"]["fa"]["dek"], body,
                            extra + f"<script type='application/ld+json'>{BP.sj(ld)}</script>"))

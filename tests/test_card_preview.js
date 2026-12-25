@@ -89,7 +89,7 @@ ok('text with no address at all is returned as it was',
 ok('nothing in, nothing out', noImgUrl('') === '' && noImgUrl(null) === '');
 
 
-/* the sheet's own body: the title must not appear twice, and no bar of box characters before the first line */
+/* the sheet's own body: the title stands once, and no bar of box characters before the first line */
 var ei = html.indexOf('const noEcho=');
 ok('the sheet-body rule is in index.html', ei >= 0, ei);
 var noEcho = eval('(' + html.slice(html.indexOf('=', ei) + 1, html.indexOf('};', ei) + 2).replace(/;$/, '') + ')');
@@ -97,10 +97,10 @@ var noEcho = eval('(' + html.slice(html.indexOf('=', ei) + 1, html.indexOf('};',
 var T2 = 'راز ریزش بیت\u200cکوین به ۵۹ هزار دلار و تله بزرگ دسامبر';
 var BODY = T2 + '\n━━━━━━━━━━\n⚡️ در ۳ ثانیه\nخروج سنگین سرمایه نهادی.';
 var b = noEcho(BODY, T2);
-ok('the sheet body does not repeat the title', b.indexOf(T2) < 0, b.slice(0, 50));
+/* the window has no heading of its own: the post's first line opens it, once (c8684ab0) */
+ok('the sheet body opens with the title, once', b.indexOf(T2) === 0 && b.lastIndexOf(T2) === 0, b.slice(0, 50));
 ok('and does not open with a bar of box characters', !/^[\s\u2500-\u257F]/.test(b), b.slice(0, 30));
-ok('it opens with the first real line of the post', b.indexOf('در ۳ ثانیه') >= 0 && b.indexOf('در ۳ ثانیه') < 4,
-   b.slice(0, 30));
+ok('the first real line follows it, with no rule between', /^\s*⚡/.test(b.slice(T2.length)) && !/[\u2500-\u257F]/.test(b), b.slice(0, 80));
 ok('the body of the post is kept whole', b.indexOf('خروج سنگین سرمایه نهادی.') > 0, b);
 
 var mid = noEcho('T\nfirst\n━━━━━━\nsecond', 'T');

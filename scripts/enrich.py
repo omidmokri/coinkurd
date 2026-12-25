@@ -87,6 +87,24 @@ FEED_DAYS = 7      # how much of the archive the home page opens with
 FEED_MIN = 40      # ...but never a nearly empty page
 
 
+def newest_titles(week, n=3):
+    """The titles of the newest posts, for the "last post" door of the home page: the first screen shows it without the week's
+    file (80 KB). Only titles, only posts the page shows (not the ones marked low), and enough of them that each language finds
+    its own: a post can still be waiting for its translation. Omid Dabbaghchi Mokri, 2026-12-25"""
+    out, have = [], set()
+    langs = {lg for p in week for lg in (p.get("tr") or {})}
+    for p in week:
+        if p.get("q") == "low":
+            continue
+        tr = {lg: {"title": v["title"]} for lg, v in (p.get("tr") or {}).items() if v.get("title")}
+        if len(out) < n or set(tr) - have:
+            out.append({k: v for k, v in (("id", p.get("id")), ("date", p.get("date")), ("title", p.get("title")), ("tr", tr)) if v})
+            have |= set(tr)
+        if len(out) >= n and have >= langs:
+            break
+    return out
+
+
 def main():
     posts = json.load(open(P, encoding="utf-8"))
     by_new = sorted(posts, key=lambda p: p.get("date") or "", reverse=True)
@@ -183,6 +201,7 @@ def main():
     if len(week) < FEED_MIN:
         week = sorted(lite, key=lambda x: x.get("date") or "", reverse=True)[:FEED_MIN]
     json.dump(week, open(os.path.join(D, "posts_week.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    json.dump(newest_titles(week), open(os.path.join(D, "post_new.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(f"posts_week.json: {len(week)} of {len(lite)} posts")
     print(f"enriched {len(posts)} posts at {datetime.now(timezone.utc):%H:%M} | " + ", ".join(f"{k}: {v}" for k, v in sorted(stats.items())))
 

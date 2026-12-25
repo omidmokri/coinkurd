@@ -63,6 +63,8 @@
   function status(html, cls) { var s = $('#ob-status', V.el); if (s) { s.innerHTML = html || ''; s.className = 'ob-status' + (cls ? ' ' + cls : ''); s.hidden = !html; } }
   function usd(v) { return v == null || !isFinite(v) ? '—' : '$' + OB.fmtP(v); }
   function fx(v, dp) { return v == null || !isFinite(v) ? '—' : v.toFixed(dp == null ? 2 : dp); }
+  /* a ratio near its turning point needs the third decimal: with the price 0.5% under the realized price, two decimals said MVRV 1.00 and NUPL -0.00 */
+  function fine(v) { return fx(v, v != null && (Math.abs(v) < .1 || Math.abs(v - 1) < .05) ? 3 : 2).replace(/^-(0\.0+)$/, '$1'); }
   function sgn(v, f) { return v == null || !isFinite(v) ? '—' : (v > 0 ? '+' : v < 0 ? '-' : '') + f(Math.abs(v)); }
   function qty(v) { return v == null || !isFinite(v) ? '—' : OB.compact(v); }
   function pctTxt(v, dp) { return v == null || !isFinite(v) ? '—' : (v > 0 ? '+' : v < 0 ? '-' : '') + Math.abs(v).toFixed(dp == null ? 1 : dp) + '%'; }
@@ -118,10 +120,10 @@
   function tiles(D, s) {
     var c = coin(), h = '';
     if (V.kind === 'mvrv') {
-      h += tile(T('cm_mvrv'), fx(s.mvrv), rankTxt(s.mvrv_pct));
+      h += tile(T('cm_mvrv'), fine(s.mvrv), rankTxt(s.mvrv_pct));
       h += tile(T('s_rprice'), esc(usd(s.rprice)), s.rprice ? esc(T('t_vs', { p: OB.ltr(pctTxt((s.price / s.rprice - 1) * 100)) })) : '');
-      h += tile(T('cm_nupl'), fx(s.nupl), s.nupl == null ? '' : esc(T('nz' + CM.nuplZone(s.nupl))));
-      h += tile(T('cm_z'), fx(s.mvrvz), rankTxt(s.mvrvz_pct));
+      h += tile(T('cm_nupl'), fine(s.nupl), s.nupl == null ? '' : esc(T('nz' + CM.nuplZone(s.nupl))));
+      h += tile(T('cm_z'), fine(s.mvrvz), rankTxt(s.mvrvz_pct));
     } else if (V.kind === 'flows') {
       h += tile(T('cm_reserve'), esc(qty(s.sex) + ' ' + c), s.sex == null ? '' : esc(T('t_res_s', { usd: OB.ltr(OB.fmtUsd(s.sex_usd)), p: OB.ltr(fx(s.sex_share, 1) + '%') })));
       h += tile(T('t_chg30'), esc(sgn(s.sex_chg30, qty) + ' ' + c), s.sex_chg30 == null || !s.sex ? '' : esc(OB.ltr(pctTxt(s.sex_chg30 / (s.sex - s.sex_chg30) * 100, 2))));
@@ -146,10 +148,10 @@
       ['mvrv', 'cm_mvrv', s.mvrv, s.mvrv_pct, 2], ['mvrvz', 'cm_z', s.mvrvz, s.mvrvz_pct, 2], ['puell', 'cm_puell', s.puell, s.puell_pct, 2]];
     var body = rows.filter(function (r) { return r[2] != null; }).map(function (r) {
       var z = CM.zoneOf(r[0], r[2]);
-      return '<tr><td>' + esc(T(r[1])) + '</td><td class="ob-n">' + fx(r[2], r[4]) + '</td><td>' + esc(bandTxt(r[0])) + '</td><td' + (z > 0 ? ' class="dn"' : z < 0 ? ' class="up"' : '') + '>' + esc(zoneTxt(r[0], r[2])) +
+      return '<tr><td>' + esc(T(r[1])) + '</td><td class="ob-n">' + (r[4] === 2 ? fine(r[2]) : fx(r[2], r[4])) + '</td><td>' + esc(bandTxt(r[0])) + '</td><td' + (z > 0 ? ' class="dn"' : z < 0 ? ' class="up"' : '') + '>' + esc(zoneTxt(r[0], r[2])) +
         '</td><td class="ob-barc"><span class="ob-bar"><i style="width:' + (r[3] == null ? 0 : r[3]).toFixed(1) + '%;background:' + ACC + '"></i></span><span class="ob-n">' + (r[3] == null ? '—' : r[3].toFixed(r[3] < 10 ? 1 : 0) + '%') + '</span></td></tr>';
     }).join('');
-    if (s.nupl != null) body += '<tr><td>' + esc(T('cm_nupl')) + '</td><td class="ob-n">' + fx(s.nupl) + '</td><td>—</td><td>' + esc(T('nz' + CM.nuplZone(s.nupl))) + '</td><td class="ob-barc">—</td></tr>';
+    if (s.nupl != null) body += '<tr><td>' + esc(T('cm_nupl')) + '</td><td class="ob-n">' + fine(s.nupl) + '</td><td>—</td><td>' + esc(T('nz' + CM.nuplZone(s.nupl))) + '</td><td class="ob-barc">—</td></tr>';
     if (s.dd != null) body += '<tr><td>' + esc(T('cm_dd')) + '</td><td class="ob-n">' + esc(pctTxt(s.dd)) + '</td><td>—</td><td>—</td><td class="ob-barc"><span class="ob-bar"><i style="width:' + (s.dd_pct || 0).toFixed(1) + '%;background:' + ACC +
       '"></i></span><span class="ob-n">' + (s.dd_pct == null ? '—' : s.dd_pct.toFixed(s.dd_pct < 10 ? 1 : 0) + '%') + '</span></td></tr>';
     return '<h3>' + esc(T('tbl_cycle', { d: dateTxt(s.date) })) + '</h3><p class="ob-note ob-small">' + esc(T('tbl_cycle_n')) + '</p><div class="ob-tblw"><table class="ob-grid" id="ob-ctbl"><thead><tr><th>' + esc(T('th_ind')) + '</th><th>' +

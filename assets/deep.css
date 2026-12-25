@@ -50,6 +50,8 @@ html.ek-deep main.w>h2:not([class])::before{content:"";position:absolute;inset-i
 /* the trail: where am I */
 html.ek-deep main.w .meta:first-child:not(:has(.pill,time)){display:inline-flex;max-width:100%;padding:5px 14px;border-radius:99px;border:1px solid var(--ds-edge);
   background:var(--ds-glass),rgba(12,12,15,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+/* on a phone it stays on one line: the page's name stands in full in the heading right under it */
+@media(max-width:700px){html.ek-deep main.w .meta:first-child:not(:has(.pill,time)){display:block;width:fit-content;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 
 /* ------------------------------------------------------------------ surfaces: glass that catches the light on its upper edge */
 html.ek-deep :is(.kpi,.rc-kpi,.card,.pulse>div,.faq,.gt,.lv,.ic,.mbox,.tr-hero,.tr-card,.tr-two>div,.oc-card,.oc-learn,.dv-c,.lbc,.ap-sec,.ap-b,.pc-ep,
@@ -121,7 +123,7 @@ html[dir=rtl] #ds-prog i{transform-origin:100% 50%;background:linear-gradient(27
   max-height:70vh;padding:8px 6px;border-radius:16px;border:1px solid transparent;font:500 .74rem/1.5 var(--ek-font);transition:background-color .3s,border-color .3s,box-shadow .3s;opacity:0;animation:ds-fade .6s .5s forwards}
 @keyframes ds-fade{to{opacity:1}}
 #ds-rail.off{visibility:hidden}
-#ds-rail a{display:flex;align-items:center;justify-content:flex-end;gap:10px;min-height:18px;padding:1px 2px;color:rgba(255,255,255,.62);text-decoration:none;white-space:nowrap;outline-offset:2px}
+#ds-rail a{display:flex;align-items:center;justify-content:flex-end;gap:10px;min-height:24px;min-width:24px;padding:1px 2px;color:rgba(255,255,255,.62);text-decoration:none;white-space:nowrap;outline-offset:2px}
 #ds-rail a span{max-width:0;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:max-width .4s var(--ds-e),opacity .25s}
 #ds-rail a i{flex:0 0 auto;width:14px;height:2px;border-radius:2px;background:rgba(255,255,255,.26);transition:width .3s var(--ds-e),background-color .3s,box-shadow .3s}
 #ds-rail a.on{color:#fff}
@@ -138,7 +140,7 @@ html[dir=rtl] #ds-prog i{transform-origin:100% 50%;background:linear-gradient(27
 #ekq .ds-qr a{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:12px;color:var(--ek-ink);text-decoration:none}
 #ekq .ds-qr a b{font-weight:700;font-size:.92rem;flex:0 0 auto;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #ekq .ds-qr a small{flex:1;min-width:0;color:var(--ek-mute);font-size:.76rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#ekq .ds-qr a kbd{flex:0 0 auto;font:500 .68rem 'Space Grotesk',monospace;color:var(--ek-mute);border:1px solid rgba(255,255,255,.16);border-radius:6px;padding:1px 6px;opacity:0}
+#ekq .ds-qr a kbd{flex:0 0 auto;font:500 .68rem 'Space Grotesk',Vazirmatn,monospace;color:var(--ek-mute);border:1px solid rgba(255,255,255,.16);border-radius:6px;padding:1px 6px;opacity:0}
 #ekq .ds-qr li.on a,#ekq .ds-qr a:hover{background:rgba(247,147,26,.13);box-shadow:inset 0 0 0 1px rgba(247,147,26,.32)}
 #ekq .ds-qr li.on a kbd{opacity:1}
 #ekq .ds-qr .ds-qa b{color:var(--ek-acc)}
@@ -150,7 +152,7 @@ html.ek-deep #ekq .ek-bd{background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur
 html.ek-deep.nx-lite #ekq .ek-bd{-webkit-backdrop-filter:none;backdrop-filter:none}
 
 /* ------------------------------------------------------------------ lost in space: the page that is not there */
-html.ek-deep .nf{position:relative;isolation:isolate;padding-block:5vh 2vh}
+html.ek-deep .nf{position:relative;isolation:isolate;padding-block:5vh 2vh;overflow-x:clip}   /* the corners of the turning rings made a phone page wider than the phone */
 html.ek-deep .nf::before,html.ek-deep .nf::after{content:"";position:absolute;left:50%;top:clamp(70px,13vw,120px);z-index:-1;border-radius:50%;pointer-events:none;
   width:min(86vw,560px);aspect-ratio:1;border:1px solid rgba(247,147,26,.2);transform:translate(-50%,-50%) rotateX(72deg);animation:ds-orbit 26s linear infinite}
 html.ek-deep .nf::after{width:min(64vw,400px);border-color:rgba(255,210,122,.16);border-style:dashed;animation-duration:38s;animation-direction:reverse}

@@ -221,6 +221,13 @@ def _num(x):
     return isinstance(x, (int, float)) and not isinstance(x, bool) and x == x and abs(x) != float("inf")
 
 
+def fine(v):
+    """two decimals, three near a ratio's turning point (0 or 1), as on the site (assets/obs/chain.js): the price half a per
+    cent under the realized price is MVRV 0.995 and NUPL -0.005, not 1.00 and -0.00"""
+    t = f"{v:.3f}" if abs(v) < 0.1 or abs(v - 1) < 0.05 else f"{v:.2f}"
+    return t[1:] if t.startswith("-") and not t.strip("-0.") else t
+
+
 def _qty(v, signed=False):
     a = abs(v)
     t = f"{a / 1e6:.2f}M" if a >= 1e6 else f"{a / 1e3:.1f}K" if a >= 1e4 else f"{a:,.0f}"
@@ -254,7 +261,7 @@ def summary(lang, load, now=None):
     f = lambda x: ltr(x, lang)                             # noqa: E731
     chain = []
     if _num(b.get("mvrv")) and _num(b.get("nupl")) and _num(b.get("rprice")):
-        chain.append(L("l_mvrv", lang, m=f(f"{b['mvrv']:.2f}"), n=f(f"{b['nupl']:.2f}"), r=f(f"${b['rprice']:,.0f}")))
+        chain.append(L("l_mvrv", lang, m=f(fine(b["mvrv"])), n=f(fine(b["nupl"])), r=f(f"${b['rprice']:,.0f}")))
     if _num(b.get("sex")) and _num(b.get("net7")):
         chain.append(L("l_flow", lang, s=f(_qty(b["sex"]) + " BTC"), n=f(_qty(b["net7"], True) + " BTC")))
     if _num(b.get("mayer")) and _num(b.get("puell")) and _num(b.get("dd")):

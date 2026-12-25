@@ -67,15 +67,15 @@
   function island() {
     var nav = H.querySelector('.ek-nav'), tools = H.querySelector('.ek-tools');
     if (!tools) return;
-    var mb = d.createElement('button'); mb.type = 'button'; mb.className = 'ek-menu';
+    /* both buttons are in the page's own markup since 2026-12-25 (scripts/chrome.py), so nothing moves when they come alive; an older saved page gets them here */
+    var mb = tools.querySelector('.ek-menu'), hadM = !!mb; if (!mb) { mb = d.createElement('button'); mb.type = 'button'; mb.className = 'ek-menu'; }
     mb.setAttribute('aria-haspopup', 'dialog'); mb.setAttribute('aria-expanded', 'false'); mb.setAttribute('aria-controls', 'ekm');
     mb.setAttribute('data-afa', 'منو'); mb.setAttribute('data-ackb', 'مێنیو'); mb.setAttribute('data-aen', 'Menu');   /* on phones the word is hidden: the name stays */
-    mb.innerHTML = tri('منو', 'مێنیو', 'Menu') + '<i class="ek-bars" aria-hidden="true"><b></b><b></b></i>';
-    tools.appendChild(mb);
+    if (!hadM) { mb.innerHTML = tri('منو', 'مێنیو', 'Menu') + '<i class="ek-bars" aria-hidden="true"><b></b><b></b></i>'; tools.appendChild(mb); }
     mb.addEventListener('click', function () { openMenu(null, mb); });
-    var lg = d.createElement('button'); lg.type = 'button'; lg.className = 'ek-ib ek-lg1';
+    var lg = tools.querySelector('.ek-lg1'), hadL = !!lg; if (!lg) { lg = d.createElement('button'); lg.type = 'button'; lg.className = 'ek-ib ek-lg1'; }
     lg.setAttribute('data-afa', 'زبان'); lg.setAttribute('data-ackb', 'زمان'); lg.setAttribute('data-aen', 'Language');
-    tools.insertBefore(lg, tools.firstChild);
+    if (!hadL) tools.insertBefore(lg, tools.firstChild);
     /* on the live market (/market/ and its 43 language pages) the button opens the workspace's own list of 47 languages */
     lg.addEventListener('click', function () { var A = w.PRO && w.PRO.app; if (A && A.langDialog && d.getElementById('pro')) { A.langDialog(); return; } openMenu(null, lg, true); });
     /* the header fits itself: each language's labels have their own length (and the switcher shows four full names),
@@ -92,6 +92,7 @@
     }
     function fit() {
       if (fitting) return; fitting = true;
+      de.classList.add('ekh-f');   /* measured: the style sheet's own guess for the first paint (ui2.css, html:not(.ekh-f)) steps back */
       FIT.forEach(function (c) { de.classList.remove(c); });
       for (var i = 0; i < FIT.length && clash(); i++) de.classList.add(FIT[i]);
       fitting = false;
@@ -110,6 +111,7 @@
     /* one highlight that slides to the item under the pointer and rests on the current section.
        In v3 it is a glass lens (owner's reference clip, 2026-11-14): it narrows to a bead while it travels and opens again
        on the word it lands on; it can be dragged along the track, and ← → walk it from word to word. */
+    if (nav && !(FINE && de.classList.contains('ek-v3'))) nav.classList.remove('ek-lens');   /* the lens needs a pointer that hovers */
     if (nav && FINE) {
       var ink = d.createElement('i'); ink.className = 'ek-ink'; ink.setAttribute('aria-hidden', 'true'); nav.insertBefore(ink, nav.firstChild);
       var V3 = de.classList.contains('ek-v3'), LENS = V3 && !RM, BEAD = 44;
@@ -290,12 +292,20 @@
     box.addEventListener('focusin', function (e) { var t = pick(e); if (t) move(t); });
     box.addEventListener('focusout', function () { setTimeout(function () { if (!box.contains(d.activeElement)) rest(); }, 0); });
     var relay = function () { if (shown && at && at.offsetParent && box.contains(at)) move(at, true); else rest(true); };
-    if (w.ResizeObserver) new ResizeObserver(relay).observe(box);
-    /* the current choice changes from outside (a category opens, a language is picked, search results are written): follow it */
-    if (w.MutationObserver) new MutationObserver(function () { seat(); rest(); }).observe(box, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
-    seat(); rest(true);
-    if (d.fonts && d.fonts.ready) d.fonts.ready.then(relay);
     box._glRelay = relay;
+    var start = function () {
+      if (box._gl === 2) return; box._gl = 2;
+      if (w.ResizeObserver) new ResizeObserver(relay).observe(box);
+      /* the current choice changes from outside (a category opens, a language is picked, search results are written): follow it */
+      if (w.MutationObserver) new MutationObserver(function () { seat(); rest(); }).observe(box, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
+      seat(); rest(true);
+      if (d.fonts && d.fonts.ready) d.fonts.ready.then(relay);
+    };
+    /* the lens is seated when its group first comes into view. The menu's ten groups and the footer's seven were all measured
+       on every page, open or not: about half of this file's work on a phone (Omid Dabbaghchi Mokri, 2026-12-25) */
+    if (!w.IntersectionObserver) { start(); return; }
+    var see = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { see.disconnect(); start(); } }, { rootMargin: '120px' });
+    see.observe(box);
   }
   w.ekGlass = glass;   /* also used by assets/nx-home.js for the homepage's section dock */
   function footGlass() {
@@ -698,7 +708,9 @@
     try {
       if (!(w.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules'))) return;
       var s = d.createElement('script'); s.type = 'speculationrules';
-      s.textContent = JSON.stringify({ prefetch: [{ where: { and: [{ href_matches: '/*' }, { not: { selector_matches: '[target=_blank],[download]' } }] }, eagerness: 'conservative' }] });
+      /* one fixed text: the page's security policy allows it by its hash (scripts/csp_lock.py reads it from this line) */
+      var RULES = '{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[target=_blank],[download]"}}]},"eagerness":"conservative"}]}';
+      s.textContent = RULES;
       d.head.appendChild(s);
     } catch (e) { }
   }

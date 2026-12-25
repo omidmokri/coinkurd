@@ -137,7 +137,7 @@ def block(data, e, fmt_date, onchain=False):
         return ('<article class="nrs-i">'
                 f'<span class="s"><span class="nrs-mono" aria-hidden="true">{_mono(x.get("source"))}</span>'
                 f'<b>{e(x.get("source") or "")}</b></span>'
-                f'<h3>{_fl(t4)}</h3>'
+                f'<h3 aria-level="2">{_fl(t4)}</h3>'
                 f'<span class="m"><time data-at="{at}" datetime="{at}">{e(fmt_date(x.get("at") or ""))}</time>'
                 + (f'<span class="nrs-chip">{e(chip)}</span>' if chip else "")
                 + "</span></article>")

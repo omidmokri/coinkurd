@@ -158,11 +158,11 @@ def page():
                 "<ul class='ag-grid'>" + "".join(
                     f"<li><a class='ag-c' href='/games/{g['id']}/'><img src='{POST}{g.get('img', g['id'])}-s.webp' srcset='{POST}{g.get('img', g['id'])}-s.webp 800w, {POST}{g.get('img', g['id'])}.webp 1600w' "
                     f"sizes='(max-width:640px) 100vw, 550px' alt='{e(g['t'][lg])}' width='800' height='450' loading='lazy' decoding='async'>"
-                    f"<span class='ag-n'>{str(i).translate(DIG[lg])}</span><div class='ag-t'><small>{e(g['k'][lg])}</small><h3>{e(g['t'][lg])}</h3><p>{e(g['d'][lg])}</p>"
+                    f"<span class='ag-n'>{str(i).translate(DIG[lg])}</span><div class='ag-t'><small>{e(g['k'][lg])}</small><h3 aria-level='2'>{e(g['t'][lg])}</h3><p>{e(g['d'][lg])}</p>"
                     f"<div class='ag-m'>{coins(g['id'])}<span class='b' data-g='{g['id']}' data-l='{lg}' hidden>{e(T['best'][lg])} <b dir='ltr'></b></span></div></div></a></li>"
                     for i, g in enumerate(AR.GAMES, 1)) + "</ul>"
                 f"<a class='ag-c ag-w' href='/station/'><img src='{POST}world-s.webp' srcset='{POST}world-s.webp 800w, {POST}world.webp 1600w' sizes='(max-width:1100px) 100vw, 1100px' "
-                f"alt='{e(T['w'][lg])}' width='1600' height='900' loading='lazy' decoding='async'><div class='ag-t'><small>{e(T['wk'][lg])}</small><h3>{e(T['w'][lg])}</h3><p>{e(T['wd'][lg])}</p></div></a>"
+                f"alt='{e(T['w'][lg])}' width='1600' height='900' loading='lazy' decoding='async'><div class='ag-t'><small>{e(T['wk'][lg])}</small><h3 aria-level='2'>{e(T['w'][lg])}</h3><p>{e(T['wd'][lg])}</p></div></a>"
                 "<section class='ag-f'>" + "".join(f"<div><h3>{e(T[f'f{i}'][lg])}</h3><p>{e(T[f'f{i}d'][lg])}</p></div>" for i in (1, 2, 3, 4)) + "</section>"
                 f"<h2 class='ag-h2'>{e(T['edu_h'][lg])}</h2></div>")
 

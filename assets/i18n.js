@@ -42,7 +42,7 @@
       }
     };
   } catch (e) { }
-  var LANGS = null, ME = null, FLAGS = {}, KURD = {}, TOTAL = 0, FONTS = {}, LABELS = '', MODS = {};
+  var LANGS = null, ME = null, FLAGS = {}, KURD = {}, TOTAL = 0, FONTS = {}, LABELS = '', MODS = {}, TOP = null;
   /* the site's own apps wrap their page in translate="no" to keep the Arabic layer out (they have their own Arabic);
      they have no text in these languages, so this layer does go into them -- scripts/i18n_ar.py OWN_IDS, the same list */
   var OWN_ID = { 'ob-main': 1, ob: 1, 'mm-main': 1, mm: 1, 'wl-main': 1, wl: 1 }, OWN_CL = /(^|\s)(mm-toast|mm-tip|mm-modal|mm-menu|wl-mbox)(\s|$)/;
@@ -366,6 +366,7 @@
     KURD = (j && j.kurd) || {}; TOTAL = +(j && j.total) || 0;
     FONTS = (j && j.fonts) || {}; LABELS = (j && j.labels) || '';
     ((j && j.js) || []).forEach(function (n) { MODS[n] = 1; });
+    if (j && j.top) { TOP = {}; j.top.forEach(function (n) { TOP[n] = 1; }); }   /* the scripts of /assets/ that have words of their own */
     for (var i = 0; i < LANGS.length; i++) if (LANGS[i].code === CODE) ME = LANGS[i];
     if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', boot); else boot();
     if (ON && ME) translate();
@@ -393,7 +394,7 @@
     var urls = [base + 'common.json', base + 'page/' + key(page) + '.json'];
     [].forEach.call(d.querySelectorAll('script[src^="/"]'), function (s) {
       var src = s.getAttribute('src').split('?')[0], m = src.match(/^\/assets\/([\w.-]+)\.js$/);
-      if (m) { if (m[1] !== 'i18n' && m[1] !== 'ar') urls.push(base + 'js/' + m[1] + '.json'); return; }
+      if (m) { if (m[1] !== 'i18n' && m[1] !== 'ar' && (!TOP || TOP[m[1]])) urls.push(base + 'js/' + m[1] + '.json'); return; }
       /* a script in a folder (/assets/obs/i18n.js, /battle/i18n.js): "assets.obs.i18n", when it has a dictionary */
       m = src.match(/^\/((?:[\w-]+\/)+[\w.-]+)\.js$/);
       if (m && MODS[m[1].replace(/\//g, '.')]) urls.push(base + 'js/' + m[1].replace(/\//g, '.') + '.json');

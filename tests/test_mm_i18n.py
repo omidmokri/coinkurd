@@ -30,6 +30,20 @@ def strings(lang):
 
 
 L = {lg: strings(lg) for lg in ("en", "fa", "ckb", "ar")}
+# a script loaded later brings its own words (walls.js, gex.js): the same four languages and the same rules
+for f in ("walls.js", "gex.js"):
+    own = open(os.path.join(ROOT, "assets", "mm", f), encoding="utf-8").read()
+    own = own[own.index("var STR = {"):]
+    own = own[:own.index("\n  };")]
+    for lg in L:
+        m = re.search(rf"\n    {lg}: \{{(.*?)\n    \}}", own, re.S)
+        if not m:
+            FAIL.append(f"{f}: no {lg} table")
+            continue
+        for k, v in re.findall(r"(\w+): '((?:[^'\\]|\\.)*)'", m.group(1)):
+            if k in L[lg]:
+                FAIL.append(f"{f}: {lg} key {k} is already in i18n.js")
+            L[lg][k] = v
 EN = L["en"]
 ph = lambda s: sorted(re.findall(r"\{(\w+)\}", s))
 for lg in ("fa", "ckb", "ar"):

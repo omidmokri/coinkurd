@@ -408,7 +408,7 @@ def page(d, conf=None):
         tri("سایت پولی نگه نمی‌دارد", "ماڵپەڕ هیچ پارەیەک ڕاناگرێت", "The site holds no funds"),
         tri("کارمزد پیش از امضا نشان داده می‌شود", "کرێ پێش واژوو نیشان دەدرێت", "Fees shown before you sign")))
     cards = "\n".join(card(v) for v in vs)
-    doc = f"""<!doctype html><html lang="fa" dir="rtl" class="ek-v2 ek-v3 ek-deep"><head><meta charset="utf-8">
+    doc = f"""<!doctype html><html lang="fa" dir="rtl" class="ek-v2 ek-v3 ek-deep" data-csp="own"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="{CSP}">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">

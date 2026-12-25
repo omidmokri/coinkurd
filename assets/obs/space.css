@@ -104,7 +104,7 @@ html.ob-space[data-world]:not([data-world=deep]) #ob{background:linear-gradient(
 /* ---------- the door of the craft, opening as each page of the Observatory arrives (scripts/build_obs.py DOOR).
    Metal panels lit by the page's own colour, a light that turns from red to green, the name of the world behind it.
    Transforms only; gone after about a second and a half; never takes a click. */
-.ob-door{position:fixed;inset:0;z-index:2147483000;pointer-events:none;overflow:hidden;contain:strict;animation:obd-gone 0s linear 1.55s forwards}
+.ob-door{font-family:Vazirmatn,system-ui,sans-serif;position:fixed;inset:0;z-index:2147483000;pointer-events:none;overflow:hidden;contain:strict;animation:obd-gone 0s linear 1.55s forwards}
 @keyframes obd-gone{to{visibility:hidden}}
 .ob-door i{position:absolute;display:block;will-change:transform;
   background:radial-gradient(120% 90% at 50% 0%,rgba(255,255,255,.08),rgba(255,255,255,0) 60%),linear-gradient(150deg,#2c3448 0%,#151b2c 55%,#1e2538 100%);
@@ -136,8 +136,9 @@ html.ob-space[data-world]:not([data-world=deep]) #ob{background:linear-gradient(
 .ob-door[data-d=diag] .p3{inset:0;background:linear-gradient(to top right,transparent calc(50% - 2px),var(--dc) 50%,transparent calc(50% + 2px));box-shadow:none;animation:obd-fade .2s linear .55s forwards}
 .ob-door[data-d=diag] i::after{display:none}
 /* an iris that opens from the middle */
-.ob-door[data-d=iris] .p1{left:50%;top:50%;width:0;height:0;border-radius:50%;transform:translate(-50%,-50%);background:none;
-  box-shadow:0 0 0 160vmax #171d2e,0 0 0 calc(160vmax + 0px) #171d2e,inset 0 0 0 3px var(--dc),0 0 30px 6px var(--dc);animation:obd-iris .85s cubic-bezier(.6,0,.3,1) .5s forwards}
+@property --ir{syntax:'<length>';inherits:false;initial-value:0px}
+.ob-door[data-d=iris] .p1{inset:0;box-shadow:none;will-change:auto;animation:obd-iris .85s cubic-bezier(.6,0,.3,1) .5s forwards;
+  background:radial-gradient(circle at 50% 50%,transparent calc(var(--ir) - 3px),var(--dc) calc(var(--ir) - 2px),var(--dc) calc(var(--ir) + 1px),color-mix(in srgb,var(--dc) 40%,#171d2e) calc(var(--ir) + 3px),#171d2e calc(var(--ir) + 36px))}
 .ob-door[data-d=iris] .p1::after{display:none}
 /* a round hatch: the wheel turns, then the whole hatch swings past us */
 .ob-door[data-d=hatch] .p1{inset:0;animation:obd-sw .7s cubic-bezier(.6,0,.4,1) .62s forwards;transform-origin:0 50%}
@@ -153,7 +154,7 @@ html.ob-space[data-world]:not([data-world=deep]) #ob{background:linear-gradient(
 @keyframes obd-q1{to{transform:translate(-102%,-102%)}}@keyframes obd-q2{to{transform:translate(102%,-102%)}}
 @keyframes obd-q3{to{transform:translate(-102%,102%)}}@keyframes obd-q4{to{transform:translate(102%,102%)}}
 @keyframes obd-dg1{to{transform:translate(-80%,-80%)}}@keyframes obd-dg2{to{transform:translate(80%,80%)}}
-@keyframes obd-iris{to{width:300vmax;height:300vmax;box-shadow:0 0 0 160vmax rgba(23,29,46,0),inset 0 0 0 3px transparent,0 0 30px 6px transparent}}
+@keyframes obd-iris{to{--ir:80vmax;opacity:0}}
 @keyframes obd-sw{to{transform:perspective(900px) rotateY(-100deg);opacity:0}}
 @keyframes obd-wh{to{transform:translate(-50%,-50%) rotate(100deg)}}
 @keyframes obd-fade{to{opacity:0}}

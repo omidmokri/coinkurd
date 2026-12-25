@@ -4,11 +4,11 @@
   Copied from commit c7fcbf60084be6ae43ec09f3a8c727436dec7017 (2026-11-26). Changes for entekhab.net: no Workbox/service worker,
   no manifest, png icon, strict CSP, noindex, outside links in a new tab, ek.js (a back bar when opened on its own).
 -->
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-noar>
   <head>
     <title>The Trading Game — Test Your Strategy</title>
     <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
     <meta name="robots" content="noindex,follow">
     <link rel="canonical" href="https://entekhab.net/games/">
 
@@ -29,10 +29,12 @@
     <meta property="og:description" content="An open-source Monte Carlo educational tool for understanding trading expectancy, risk and possible long-term outcomes." />
         <link rel="icon" type="image/png" href="imgs/logo-192x192.png">
     <link rel="stylesheet" href="dist/bundle.css?v=1">
-    <link rel="stylesheet" href="ek.css?v=1">
+    <link rel="stylesheet" href="ek.css?v=2">
+    <script src="ek.js?v=2"></script>
     
   </head>
   <body>
+    <div class="ek-bar"><a href="/games/">← entekhab.net</a><small>The Trading Game · MIT · Michael Schwartz</small></div>
     
 <main>
   <header>
@@ -291,7 +293,6 @@
 
 
     <script src="dist/script.js?v=1"></script>
-    <script src="ek.js?v=1"></script>
 
   </body>
 </html>

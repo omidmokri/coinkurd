@@ -327,7 +327,10 @@ def main():
 
     # ---------------------------------------------------------------- the deploy passes: what they add must be the site's own
     import i18n_ar, i18n_site, seo_tidy, seo_struct, chrome  # noqa: E401
-    ok("swap" not in chrome.STATIC, "the generic header injection (which would also swap in the site-wide policy) does not touch /swap/")
+    own = open(os.path.join(ROOT, "swap", "index.html"), encoding="utf-8").read()
+    pol = re.findall(r'<meta http-equiv="Content-Security-Policy" content="[^"]*">', own)
+    ok(chrome.own_csp(own) and len(pol) == 1 and re.findall(r'<meta http-equiv="Content-Security-Policy" content="[^"]*">', chrome.inject_doc(own)) == pol,
+       "the header pass refreshes the menu of /swap/ and leaves its own policy as it is")
     for name, cfg in (("off", {"enabled": False}), ("on", B.check(copy.deepcopy(GOOD)))):
         tmp = tempfile.mkdtemp()
         try:

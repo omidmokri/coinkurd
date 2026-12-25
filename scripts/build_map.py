@@ -260,8 +260,8 @@ def topic_page(f, prev_f, next_f):
             + tri(e(t3("fac")[0]), e(t3("fac")[1]), e(t3("fac")[2]))
             + f'</a> · {tri(*[e(x) for x in t3("note")])}</p>')
 
-    title = f"{f['title']} — نقشهٔ یادگیری entekhab"
-    desc = f["summary"][:155]
+    title = f"نقشهٔ یادگیری: {f['title']}"          # the map first: cut from the end, it had the same title as the faculty itself (/academy/f…/)
+    desc = f"درس‌ها، اصطلاح‌ها و ابزارهای این موضوع روی یک نقشه — {f['summary']}"[:155]
     return BP.page(f"map/{fid}/", title, desc, body,
                    HEAD + FOOT + f"<style>{BP.LEARN_CSS}</style>"
                    f"<script>document.addEventListener('DOMContentLoaded',function(){{{BP.LANG_JS}}})</script>"), ids

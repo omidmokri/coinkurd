@@ -177,12 +177,12 @@ CSS = """
   font-variant-numeric:tabular-nums;display:inline-block;line-height:1.25}
 .oc-card .unit{font-size:.78rem;color:var(--mute);margin-inline-start:6px}
 .oc-card .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:9px}
-.oc-chg{font-family:'Space Grotesk',monospace;font-size:.92rem;font-weight:700;direction:ltr;unicode-bidi:isolate;
+.oc-chg{font-family:'Space Grotesk',Vazirmatn,monospace;font-size:.92rem;font-weight:700;direction:ltr;unicode-bidi:isolate;
   border-radius:99px;padding:3px 10px;display:inline-block}
 .oc-chg.up{color:#4ade80;background:rgba(34,197,94,.13)}
 .oc-chg.down{color:#f87171;background:rgba(239,68,68,.13)}
 .oc-vs{font-size:.78rem;color:var(--mute)}
-.oc-vs b{font-weight:700;font-family:'Space Grotesk',monospace;direction:ltr;unicode-bidi:isolate}
+.oc-vs b{font-weight:700;font-family:'Space Grotesk',Vazirmatn,monospace;direction:ltr;unicode-bidi:isolate}
 .oc-vs.up b{color:#4ade80}.oc-vs.down b{color:#f87171}
 .oc-card .ini{margin:11px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:.76rem;color:var(--mute)}
 .oc-tag{font-size:.69rem;font-weight:800;padding:3px 10px;border-radius:99px;white-space:nowrap;flex:none}

@@ -26,7 +26,9 @@
     var h = Math.round(m / 60); return L(h + ' ساعت پیش', h + ' کاتژمێر لەمەوبەر', h + 'h ago');
   }
   function clock(ts) { var s = Math.max(0, Math.floor(Date.now() / 1000 - ts)), m = Math.floor(s / 60); return (m < 10 ? '0' : '') + m + ':' + ('0' + s % 60).slice(-2); }
-  function dateOf(ms) { try { return new Date(ms).toLocaleDateString(lang() === 'en' ? 'en-GB' : lang() === 'ckb' ? 'ckb-IQ' : 'fa-IR-u-ca-gregory-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return new Date(ms).toISOString().slice(0, 10); } }
+  /* a browser has no Sorani month names and wrote these dates in English */
+  function ckDay(x) { return x.getUTCDate() + 'ی ' + ['کانوونی دووەم', 'شوبات', 'ئازار', 'نیسان', 'ئایار', 'حوزەیران', 'تەممووز', 'ئاب', 'ئەیلوول', 'تشرینی یەکەم', 'تشرینی دووەم', 'کانوونی یەکەم'][x.getUTCMonth()] + ' ' + x.getUTCFullYear(); }
+  function dateOf(ms) { try { return lang() === 'ckb' ? ckDay(new Date(ms)) : new Date(ms).toLocaleDateString(lang() === 'en' ? 'en-GB' : 'fa-IR-u-ca-gregory-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return new Date(ms).toISOString().slice(0, 10); } }
   function hhmm(iso) { try { var t = new Date(iso); return ('0' + t.getHours()).slice(-2) + ':' + ('0' + t.getMinutes()).slice(-2); } catch (e) { return ''; } }
 
   function btcLive(root) {
@@ -80,7 +82,7 @@
     function norm(b) { var x = b.extras || {}, fr = x.feeRange || []; return { id: b.id, height: b.height, timestamp: b.timestamp, tx_count: b.tx_count, size: b.size, weight: b.weight, reward: x.reward, totalFees: x.totalFees, medianFee: x.medianFee, feeRange: fr.length ? [fr[0], fr[fr.length - 1]] : null, pool: (x.pool || {}).name }; }
     function nb(m) { var rg = m.feeRange || []; return { nTx: m.nTx, vsize: m.blockVSize != null ? m.blockVSize : m.vsize, size: m.blockSize != null ? m.blockSize : m.size, totalFees: m.totalFees, medianFee: m.medianFee, feeRange: rg.length ? [rg[0], rg[rg.length - 1]] : null }; }
     function sz(n) { return n >= 1e6 ? (n / 1e6).toFixed(2) + ' MB' : n >= 1e3 ? (n / 1e3).toFixed(1) + ' kB' : N(n) + ' B'; }
-    function day(ts) { try { return new Date(ts * 1000).toLocaleDateString(lang() === 'en' ? 'en-GB' : lang() === 'ckb' ? 'ckb-IQ' : 'fa-IR-u-ca-gregory-nu-latn', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }); } catch (e) { return new Date(ts * 1000).toISOString().slice(0, 10); } }
+    function day(ts) { try { return lang() === 'ckb' ? ckDay(new Date(ts * 1000)) : new Date(ts * 1000).toLocaleDateString(lang() === 'en' ? 'en-GB' : 'fa-IR-u-ca-gregory-nu-latn', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }); } catch (e) { return new Date(ts * 1000).toISOString().slice(0, 10); } }
     function stamp(ts) { return new Date(ts * 1000).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' }); }
     function shown() { return view ? view.list : (D.blocks || []).slice(0, 8); }
     function faces(inner) { return '<span class="bx-c"><i class="tp"></i><i class="sd"></i><span class="ft">' + inner + '</span></span>'; }

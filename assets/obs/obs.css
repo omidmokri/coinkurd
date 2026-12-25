@@ -18,6 +18,7 @@ html.ob-nofs-scroll{overflow:hidden}
 .ob-grow{flex:1 1 auto}
 .ob-mut{color:var(--mute)}
 .ob-wait{display:grid;place-items:center;min-height:120px;color:#a3aed8;text-align:center;padding:20px}
+#ob>.ob-wait:only-child{min-height:100svh;place-items:start center;padding-top:150px}   /* the chart's place is held from the start, so what follows it does not jump when it arrives */
 .ob-err{color:#ffb4ab}
 .ob-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:6px;vertical-align:1px}
 
@@ -166,10 +167,10 @@ html.ob-nofs-scroll{overflow:hidden}
 .ob-tb td{padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.045)}
 .ob-tb tr:last-child td{border-bottom:0}
 .ob-tb tbody tr:hover{background:rgba(255,255,255,.03)}
-.ob-tb .ob-rk{color:#6f6f69;font-family:var(--mono,ui-monospace,monospace);width:1%}
+.ob-tb .ob-rk{color:#6f6f69;font-family:var(--mono,"Space Grotesk",Vazirmatn,ui-monospace,monospace);width:1%}
 .ob-tb .ob-co b{display:block;font-weight:600;color:#e9e9e4}
 .ob-tb .ob-co span{display:block;color:#8d8d86;font-size:.76rem;white-space:normal;max-width:30ch}
-.ob-tb .ob-n{font-family:var(--mono,ui-monospace,monospace);text-align:end;direction:ltr}
+.ob-tb .ob-n{font-family:var(--mono,"Space Grotesk",Vazirmatn,ui-monospace,monospace);font-variant-numeric:tabular-nums;text-align:end;direction:ltr}
 .ob-tb .up{color:#22c55e}.ob-tb .dn{color:#ef4444}
 .ob-wait{display:grid;place-items:center;height:100%;min-height:170px;margin:0;padding:18px;color:#8d8d86;font-size:.86rem;text-align:center}
 .ob-wvbox{display:flex;align-items:stretch;gap:0}
@@ -281,7 +282,7 @@ a.ob-hc:hover{border-color:rgba(255,207,107,.55);transform:translateY(-1px)}
 .ob-grid tr.ob-inc td{opacity:.62}
 .ob-grid td small.ob-incm{color:#fcd34d}
 .ob-gear.ob-off{display:none!important}
-.ob-seg.ob-coins{flex-wrap:wrap;max-width:100%}.ob-seg.ob-coins button{display:inline-flex;align-items:center;gap:5px}.ob-seg.ob-coins .ob-lg{width:16px;height:16px;border-radius:50%}
+.ob-seg.ob-coins{flex-wrap:wrap;max-width:100%;height:auto;min-height:34px}.ob-seg.ob-coins button{min-height:28px}.ob-seg.ob-coins button{display:inline-flex;align-items:center;gap:5px}.ob-seg.ob-coins .ob-lg{width:16px;height:16px;border-radius:50%}
 .ob-cpick{max-width:100%}.ob-skew{margin-top:8px}
 
 /* ---- /charts/defi/ : the two side-by-side tables, the bar behind a row's name, and the risk tags ---- */
@@ -323,6 +324,8 @@ a.ob-hc:hover{border-color:rgba(255,207,107,.55);transform:translateY(-1px)}
 .ob-grid td.ob-dim{opacity:.6}
 
 /* ---- /charts/scanner/ : the condition form, the sortable head and the 48-hour band ---- */
+#ob-view:has(>.ob-scform){padding:6px 14px 12px}
+.ob-b{height:34px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:#131a40;color:#cbd3f5;font:inherit;font-weight:700;font-size:.82rem;cursor:pointer}.ob-b:hover{border-color:rgba(255,207,107,.55);color:#fff}
 .ob-scform{display:grid;gap:10px 14px;grid-template-columns:1fr;margin:6px 0 10px}
 @media (min-width:700px){.ob-scform{grid-template-columns:repeat(3,1fr)}}
 .ob-scform label{display:flex;flex-direction:column;gap:5px;font-size:13px}
@@ -401,3 +404,8 @@ a.ob-hc:hover{border-color:rgba(255,207,107,.55);transform:translateY(-1px)}
 @media (max-width:900px){.x-two{grid-template-columns:1fr}}
 #x-btbl td small{display:block;margin:3px 0 0;white-space:nowrap}
 #x-btbl td:first-child{white-space:nowrap}
+/* places held until their content arrives by script, so nothing jumps under the reader (Omid Dabbaghchi Mokri, 2026-12-25) */
+#ob-view:has(>.ob-status){position:relative}#ob-view>.ob-status{align-content:start;padding-top:150px}
+#ob{min-height:calc(100svh + 2px)}#ob-tiles:empty{min-height:91px}#ob-vp:empty{min-height:1349px}
+@media(max-width:700px){#ob-tiles:empty{min-height:188px}#ob-vp:empty{min-height:1259px}}
+@media (scripting:none){.ek-mo{display:none}#ob{min-height:0}}

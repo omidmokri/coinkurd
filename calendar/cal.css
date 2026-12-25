@@ -58,7 +58,7 @@
 .ec-row .ev{color:var(--soft);display:flex;align-items:center;gap:8px;min-width:0}
 .ec-row .dot{flex:0 0 auto;width:9px;height:9px;border-radius:50%}
 .ec-row .fc,.ec-row .pv{color:var(--soft)}
-.ec-row .bt{font-size:.8rem;color:var(--mute)}
+.ec-row .bt{font-size:.8rem;color:var(--mute)}.ec-row .dn{color:#ff7369}
 .ec .bell{font-size:1.05rem;background:none;border:1px solid transparent;border-radius:10px;cursor:pointer;padding:3px 6px;filter:grayscale(.6);opacity:.75}
 .ec .bell:hover,.ec .bell.on{opacity:1;filter:none;border-color:rgba(247,147,26,.45)}
 .ec-now{position:relative;height:0;border-top:2px dashed var(--o);margin:6px 0}
@@ -91,6 +91,8 @@
 .ec-cards>div{border-radius:16px;padding:12px 14px;background:rgba(255,255,255,.04);border:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
 .ec-cards .k{font-size:.78rem;color:var(--mute)}.ec-cards .v{font-size:1.25rem;font-family:var(--mono)}.ec-cards .s{font-size:.8rem;color:var(--soft)}
 .ec-bars{display:grid;gap:8px;margin:10px 0}
+/* the site's ring of light has the same name (.br in chrome.css): sixteen of them stood around the whole screen */
+.ec-bars .br::after{content:none}
 .ec-bars .br{display:grid;grid-template-columns:110px minmax(0,1fr) 58px;gap:10px;align-items:center}
 .ec-bars .l{font-size:.86rem;color:var(--soft)}
 .ec-bars .t{height:16px;border-radius:999px;background:rgba(255,255,255,.06);overflow:hidden;direction:ltr}
@@ -136,3 +138,6 @@
 .ec-pop .lb,#ecRem .lb{font-size:.78rem;color:var(--mute,#9a9a94);margin-top:2px}
 #ecRem .ec-auto{margin:4px 0 10px}
 #ecRem h3+.ec-note{margin-top:0}
+/* places held until their content arrives by script, so nothing jumps under the reader (Omid Dabbaghchi Mokri, 2026-12-25) */
+#ecNext:is(:empty,:has(>.ec-note:only-child)){min-height:100px}#edNext:is(:empty,:has(>.ec-note:only-child)){min-height:466px}#ecList:is(:empty,:has(>.ec-note:only-child)){min-height:100svh}
+@media (max-width:760px){#ecNext:is(:empty,:has(>.ec-note:only-child)){min-height:86px}#edNext:is(:empty,:has(>.ec-note:only-child)){min-height:723px}}

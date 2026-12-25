@@ -20,7 +20,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VER = "69"  # bump to bust caches of chrome.css / chrome.js
+VER = "70"  # bump to bust caches of chrome.css / chrome.js
 LANGS = ("fa", "ckb", "en")
 # Arabic is a layer over the English page (assets/ar.js, scripts/i18n_ar.py). Its «ع» switch shows once the owner
 # turns it on (the file data/ar_on), after the dictionaries are filled and checked.
@@ -406,6 +406,8 @@ T = {
     "all": L("همه", "هەموو", "All"),
     "allsec": L("همهٔ بخش‌ها", "هەموو بەشەکان", "All sections"),
     "lang": L("زبان", "زمان", "Language"),
+    "menu": L("منو", "مێنیو", "Menu"),
+    "tick": L("قیمت‌های زنده، باز کردن بازار:", "نرخە زیندووەکان، کردنەوەی بازاڕ:", "Live prices, open the market:"),
     "tagline": L("بازار را بفهم، نه فقط دنبال کن.", "لە بازاڕ تێبگە، تەنها دوای مەکەوە.", "Understand the market, don't just follow it."),
     "about": L("تحلیل، داده و آموزش بازار کریپتو به فارسی، کوردی و انگلیسی؛ به‌روزرسانی خودکار از کانال Coin_Kurd و منابع باز داده.",
                "شیکاری، داتا و فێرکاریی بازاڕی کریپتۆ بە فارسی، کوردی و ئینگلیزی؛ نوێکردنەوەی ئۆتۆماتیکی لە کەناڵی Coin_Kurd و سەرچاوە کراوەکانی داتا.",
@@ -472,7 +474,15 @@ def header(lang="fa"):
         mt = "ek-mt"
         parts.append(f'<div class="ek-mi{end}" data-k="{k}"><button class="{mt}" type="button" aria-expanded="false" aria-haspopup="true">'
                      f'{tri(c["t"], lang)}{icon("chev", "ek-svg ek-chev")}</button><div class="ek-mp"><div class="ek-mg">{items}</div></div></div>')
-    tools = (f'<button class="ek-ib ek-sb" type="button"{aria(T["search"], lang)}>{icon("search")}</button>'
+    # The price chip, the one-button language switch and the menu button used to be added by the scripts after the page was
+    # drawn, so on every page the header rearranged itself in front of the reader (a third of the layout jump measured on
+    # laptops, 2026-12-25). They are in the markup now; assets/nx.js and assets/ui2.js bring them to life where they are.
+    # In the older designs (?ui=1, ?ui=2) and without scripts assets/chrome.css keeps them out. Omid Dabbaghchi Mokri
+    own = {"fa": "فارسی", "ckb": "کوردی", "en": "English"}[lang]
+    tools = (f'<a class="nx-tick" href="/#market">{tri(T["tick"], lang, "ek-i nx-vh")}<i aria-hidden="true"></i><span class="nx-tv" aria-hidden="true">'
+             f'<span class="nx-sym" translate="no">BTC</span><b>—</b><span class="nx-chg"></span></span></a>'
+             f'<button class="ek-ib ek-lg1" type="button"{aria(T["lang"], lang)}><span translate="no">{own}</span></button>'
+             f'<button class="ek-ib ek-sb" type="button"{aria(T["search"], lang)}>{icon("search")}</button>'
              f'<button class="ek-ib ek-rdb" type="button" aria-haspopup="menu"{aria(T["read"], lang)}>{icon("speaker")}</button>'
              f'<a class="ek-ib ek-tgb" href="https://t.me/Coin_Kurd" target="_blank" rel="noopener noreferrer"{aria(T["tg"], lang)}><i class="ek-si b-telegram"></i></a>'
              f'<div class="ek-lang" id="langs" role="group" aria-label="language"><button type="button" data-l="ckb" lang="ckb">کوردی</button>'
@@ -480,11 +490,13 @@ def header(lang="fa"):
              f'<button type="button" data-l="ar" lang="ar"{"" if AR_ON else " hidden"}>العربية</button>'
              f'<button type="button" data-l="en" lang="en">English</button></div>'
              f'<a class="ek-appb" href="/app/"{aria(T["app"], lang)}>{APP_MARK}{tri(T["app"], lang)}</a>'
-             f'<a class="ek-ib ek-meb" href="/me/"{aria(T["me"], lang)}>{icon("user")}</a>')
+             f'<a class="ek-ib ek-meb" href="/me/"{aria(T["me"], lang)}>{icon("user")}</a>'
+             f'<button class="ek-menu" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="ekm"{aria(T["menu"], lang)}>'
+             f'{tri(T["menu"], lang)}<i class="ek-bars" aria-hidden="true"><b></b><b></b></i></button>')
     return (f'<!--ek:header--><a class="ek-skip" href="#ek-main"' + "".join(f' data-{k}="{e(T["skip"][k])}"' for k in LANGS) + f'>{e(T["skip"][lang])}</a>'
             f'<div class="ekh" id="ekh" role="banner" data-lang="{lang}"><div class="ek-w">'
             f'<a class="ek-brand" href="/" aria-label="entekhab.net"><img src="/assets/logo-h.webp" alt="" width="64" height="40"><span>entekhab<b>.net</b></span></a>'
-            f'<div class="ek-nav" role="navigation" aria-label="main">{"".join(parts)}</div>'
+            f'<div class="ek-nav ek-lens" role="navigation" aria-label="main">{"".join(parts)}</div>'
             f'<div class="ek-tools">{tools}</div></div></div><span id="ek-main"></span><!--/ek:header-->')
 
 
@@ -517,10 +529,10 @@ def footer(lang="fa"):
         cols.append(f'<details class="ekf-col" open><summary>{tri(cats[k]["t"], lang)}{icon("chev", "ek-svg ek-chev")}</summary><ul>{lis}</ul></details>')
     soc = "".join(_social(k, u, i, lab, lang) for k, u, i, lab in SOCIAL)
     apps = (f'<a class="ek-badge" href="/app/"><i class="ek-si b-android"></i><span>{tri(T["dl"], lang, "ek-i", "small")}{tri(T["andr"], lang, "ek-i", "b")}</span></a>'
-            f'<a class="ek-badge" href="/app/#web">{icon("globe")}<span>{tri(T["anyd"], lang, "ek-i", "small")}{tri(T["pwa"], lang, "ek-i", "b")}</span></a>')
+            f'<a class="ek-badge" href="/app/#desktop">{icon("globe")}<span>{tri(T["anyd"], lang, "ek-i", "small")}{tri(T["pwa"], lang, "ek-i", "b")}</span></a>')
     legal = (f'<a class="ekf-all" href="#ekh">{icon("grid")}{tri(T["allsec"], lang)}</a><a href="/privacy/">{tri(by["/privacy/"][1], lang)}</a><a href="/terms/">{tri(by["/terms/"][1], lang)}</a>'
              f'<a href="/autopilot/">{tri(T["autopilot"], lang)}</a><a href="/sitemap.xml">{tri(T["sitemap"], lang)}</a><a href="/feed.xml">RSS</a>'
-             f'<a class="ekf-lite" href="/lite/?lite=1" onclick="this.href=\'/lite\'+location.pathname+\'?lite=1\'">{tri(T["lite"], lang)}</a>')
+             f'<a class="ekf-lite" href="/lite/?lite=1">{tri(T["lite"], lang)}</a>')
     return (f'<!--ek:footer--><div class="ekf" id="ekf" role="contentinfo" data-lang="{lang}"><div class="ek-w">'
             f'<div class="ekf-quick">{quick}</div>'
             f'<div class="ekf-cols">{"".join(cols)}</div>'
@@ -547,14 +559,14 @@ def footer(lang="fa"):
 # before it, so placed lower the interface's own stylesheet would start a second later.
 # The page-transition opt-in (@view-transition) is written inline too: Chrome reads it reliably only when it is
 # already known while <head> is parsed, not when it arrives with the stylesheet.
-UI2_VER = "20"
-NX_VER = "41"
+UI2_VER = "21"
+NX_VER = "42"
 EARTH_VER = "1"   # assets/space/nx-earth.{js,css}: the homepage's real Earth in the place of the coin. Off since 2026-11-27 11:30: the owner asked for the old home back while he picks a new home concept; the files stay, unused
 # "Deep" — the depth layer of every page except the homepage (owner's request, 2026-11-13): a sky behind the page, surfaces
 # that catch the light, a reading-progress line, a rail of sections and search-as-you-type (assets/deep.{css,js}). It rides
 # with interface v3 only. DEEP_OFF lists the first path segment of the full-screen apps that keep their own stage; the
 # homepage never gets it. To switch the whole layer off, empty the two lines that mention `dp` in UI2_TAG.
-DEEP_VER = "3"
+DEEP_VER = "4"
 DEEP_OFF = "battle|market|kids"
 UI2_TAG = ('<script id="ek-ui">(function(){var v=\'3\',g=\'\',m=/[?&]ui=([123])(?:&|$)/.exec(location.search);'
            "try{var L=localStorage;if(m){if(m[1]==='3')L.removeItem('ek_uic');else L.setItem('ek_uic',m[1])}"
@@ -650,8 +662,28 @@ CSP_RELAYS = CSP.replace("connect-src 'self'", "connect-src 'self' wss: https:",
 CSP_META_RELAYS = f'<meta http-equiv="Content-Security-Policy" content="{CSP_RELAYS}">' + UI2_TAG
 
 
+# Pages that deal with a wallet or need nothing from outside bring a stricter policy of their own (no inline script, only
+# the hosts they need) and link the shared files themselves: scripts/build_swap.py, build_dex.py, build_time.py, marked with
+# data-csp="own" on <html>. Until 2026-12-25 /dex/ and /time/ were given the general policy on every build, and with it a second,
+# older copy of the menu and its scripts: two menu buttons, and a page wider than a phone (Omid Dabbaghchi Mokri).
+_OWN = re.compile(r'<html[^>]*\sdata-csp="own"')
+_SHARED = re.compile(r"/assets/(chrome|ui2|nx|deep)\.(css|js)\?v=[\w-]+")
+
+
+def own_csp(doc):
+    return bool(_OWN.search(doc[:600]))
+
+
+def shared_versions(doc):
+    """today's version on every shared file a page links by hand; an old number would keep a returning visitor's old copy alive"""
+    v = {"chrome": VER, "ui2": UI2_VER, "nx": NX_VER, "deep": DEEP_VER}
+    return _SHARED.sub(lambda m: f"/assets/{m.group(1)}.{m.group(2)}?v={v[m.group(1)]}", doc)
+
+
 def with_csp(doc):
     """Put (or refresh) the CSP meta right after <meta charset>, before any script or stylesheet."""
+    if own_csp(doc):
+        return shared_versions(re.sub(r'<script id="ek-ui">.*?</script>', "", doc, flags=re.S))
     doc = re.sub(r'<meta http-equiv="Content-Security-Policy" content="[^"]*">', "", doc)
     doc = re.sub(r'<script id="ek-ui">.*?</script>', "", doc, flags=re.S)       # the preview switch travels with it
     meta = CSP_META_RELAYS if re.search(r'<html[^>]*\sdata-csp="relays"', doc[:600]) else CSP_META
@@ -746,7 +778,7 @@ def inject_doc(doc, lang="fa", credits_from_footer=True):
 
 STATIC = ["about", "battle", "chat", "developers", "dna", "indicators", "lab", "me", "safety", "status", "terminal", "tools", "unlocks",
           "privacy", "terms", "trade-bot", "market", "heatmap", "bubbles", "money-flow", "liquidity", "etf", "bitcoin", "calendar",
-          "world", "dex", "time", "quotes"]   # /time/: scripts/build_time.py   # /dex/: scripts/build_dex.py   # /world/: scripts/build_world.py   # the market map: scripts/build_mm.py          # /app/ is built by scripts/build_apps.py
+          "world", "dex", "time", "swap", "quotes"]   # /time/: scripts/build_time.py   # /dex/: scripts/build_dex.py   # /swap/: scripts/build_swap.py   # /world/: scripts/build_world.py   # the market map: scripts/build_mm.py          # /app/ is built by scripts/build_apps.py
 
 
 # the Observatory (/charts/ and one folder per chart): scripts/build_obs.py names its own folders

@@ -17,7 +17,9 @@ const META = V + '-meta', META_KEY = '/__ek/meta';
 const WARM_PAGES = ['/', '/today/', '/me/', '/indicators/', '/encyclopedia/', '/glossary/', '/coins/', '/chat/'];
 const WARM_DATA = ['/data/quotes.json', '/data/ticker.json', '/data/indicators.json', '/data/kind.json', '/data/live.json', '/data/signals.json', '/data/fx/latest.json',
   /* Omid's quotes: the line of the day on /me/ and the list on /quotes/ (a language whose file is not there yet is skipped) */
-  '/data/quotes/fa.json', '/data/quotes/ckb.json', '/data/quotes/en.json'];
+  '/data/quotes/fa.json', '/data/quotes/ckb.json', '/data/quotes/en.json',
+  /* the home page asks for the week's posts only when a room opens (index.html beforeRoom): kept here so the archive opens offline too */
+  '/data/meta.json', '/data/post_new.json', '/data/posts_week.json'];
 async function meta(patch) {
   const c = await caches.open(META), r = await c.match(META_KEY);
   let m = {}; try { m = r ? await r.json() : {}; } catch (e) { m = {}; }

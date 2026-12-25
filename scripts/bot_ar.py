@@ -138,6 +138,8 @@ AR = {
     "3-month correlation with BTC:": "الارتباط مع البيتكوين لثلاثة أشهر:",
     "Historical twins": "التوائم التاريخية",
     "above upper band (rich)": "فوق النطاق العلوي (مرتفع)", "below lower band (cheap)": "تحت النطاق السفلي (رخيص)",
+    "buy zone (under the lower band)": "منطقة شراء (تحت النطاق السفلي)", "between the lower band and fair value": "بين النطاق السفلي والقيمة العادلة",
+    "between fair value and the upper band": "بين القيمة العادلة والنطاق العلوي",
     "near fair value": "قرب القيمة العادلة", "above fair": "فوق العادلة", "below fair": "تحت العادلة",
     "Real outcome of scanner signals (24h / 72h later):": "النتيجة الفعلية لإشارات الماسح (بعد 24/72 ساعة):",
     "Kurdistani indicators:": "مؤشرات كردستانية:",

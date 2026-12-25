@@ -18,7 +18,7 @@ import build_pages as BP  # noqa: E402
 import psych_data as PD  # noqa: E402
 
 e = BP.e
-VER = "1"
+VER = "2"
 OUT = "academy/psychology/"
 
 TABS = [

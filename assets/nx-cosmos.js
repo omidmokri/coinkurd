@@ -116,7 +116,7 @@
     var cv = d.createElement('canvas'), g = null;
     try { g = cv.getContext('2d'); } catch (e) { }
     if (!g) return null;
-    cv.className = 'nx-gx'; cv.setAttribute('aria-hidden', 'true');
+    cv.className = 'nx-gx'; cv.setAttribute('aria-hidden', 'true'); cv.style.display = 'none';   /* shown once layout() has placed it, so it never crosses the stage */
     box.insertBefore(cv, box.firstChild);
     var LT = lite(), PH = w.innerWidth < 821;
     /* what a machine without a graphics chip can afford was measured on one (2026-11-14): a high-quality scaled picture
@@ -144,7 +144,7 @@
       var narrow = w.innerWidth < 821, wide = narrow ? 1.04 : 1.12;
       cw = b.width * wide; chh = b.height * .72;
       cv.style.left = ((b.width - cw) / 2).toFixed(1) + 'px'; cv.style.top = (b.height * .14).toFixed(1) + 'px';
-      cv.style.width = cw.toFixed(1) + 'px'; cv.style.height = chh.toFixed(1) + 'px';
+      cv.style.width = cw.toFixed(1) + 'px'; cv.style.height = chh.toFixed(1) + 'px'; cv.style.display = '';
       dpr = Math.min(w.devicePixelRatio || 1, Q.dpr) * Q.sc;
       var nw = Math.max(2, Math.round(cw * dpr)), nh = Math.max(2, Math.round(chh * dpr));
       if (cv.width !== nw || cv.height !== nh) { cv.width = nw; cv.height = nh; }

@@ -212,11 +212,18 @@ def prefix_of(path):
     return best
 
 
+MARK = '<i id="{}"></i>'         # a place some link jumps to, whose own box is not kept
+JUMP_RE = re.compile(r"""\shref=(["'])([^"'#\s]*)#([^"'\s]+)\1""")
+IN_RE = re.compile(r'<a href="#([^"]+)">(.*?)</a>', re.S)
+OUT_RE = re.compile(r'(<a href="/lite(/[^"#]*))#([^"]+)"')
+
+
 # ---------------------------------------------------------------- the reader's copy of a page
 class Lite(HTMLParser):
-    def __init__(self, lang, base, link):
+    def __init__(self, lang, base, link, jumps=frozenset()):
         super().__init__(convert_charrefs=True)
         self.lang, self.base, self.link = lang, base, link
+        self.jumps = jumps       # the ids some link jumps to: only these are kept (Omid Dabbaghchi Mokri, 2026-12-25)
         self.out = []            # pieces of the result
         self.stack = []          # (tag, emitted, out index)
         self.drop = 0            # depth inside a left-out element
@@ -259,8 +266,11 @@ class Lite(HTMLParser):
         if self._skip(tag, a):
             self.drop = 1
             return
+        jid = a.get("id") if a.get("id") in self.jumps else ""
         if tag in BLOCK and self._last_open_div():
             self.stack.append((tag, False, len(self.out)))      # a box straight inside a box: one is enough
+            if jid:
+                self.out.append(MARK.format(esc(jid)))
             return
         if tag in KEEP or tag in BLOCK:
             name = tag if tag in KEEP else "div"
@@ -279,14 +289,20 @@ class Lite(HTMLParser):
             if tag == "a":
                 if "href" not in at:
                     self.stack.append((tag, False, len(self.out)))
+                    if jid:
+                        self.out.append(MARK.format(esc(jid)))
                     return
                 if (a.get("href") or "").startswith(("http://", "https://")) and "entekhab.net" not in a.get("href", "")[:30]:
                     at += ' rel="noopener"'
                 self.in_a += 1
+            if jid:
+                at += f' id="{esc(jid)}"'
             self.stack.append((tag, True, len(self.out)))
             self.out.append(f"<{name}{at}>")
         else:
             self.stack.append((tag, False, len(self.out)))
+            if jid:
+                self.out.append(MARK.format(esc(jid)))
 
     def _last_open_div(self):
         for x in reversed(self.out):
@@ -316,7 +332,7 @@ class Lite(HTMLParser):
                         self.out.append(" ")
                 continue
             # an element with nothing readable in it is left out
-            if all(not x.strip() or x in ("<br>",) for x in self.out[at + 1:]):
+            if all(not x.strip() or x in ("<br>",) or x.startswith("<i id=") for x in self.out[at + 1:]):
                 del self.out[at:]
                 continue
             name = t if t in KEEP else "div"
@@ -385,6 +401,51 @@ class Site:
         self.ticker = self._json("data/ticker.json")
         self.made = 0
         self.bytes = 0
+        self.jumps = {}          # path -> the ids other pages jump to there
+        self.crossing = []       # the lite pages that carry such a jump
+
+    def find_jumps(self):
+        """which ids are jumped to on each page: read once from every page before the copies are made"""
+        from urllib.parse import urljoin
+        for path, rel in self.pages.items():
+            try:
+                with open(os.path.join(self.root, rel), encoding="utf-8", errors="replace") as f:
+                    doc = f.read()
+            except OSError:
+                continue
+            for _q, u, h in JUMP_RE.findall(doc):
+                if u.startswith(SITE):
+                    u = u[len(SITE):]
+                if not u or u.startswith(("http:", "https:", "//")):
+                    continue
+                p = urljoin(path, u).partition("?")[0]
+                self.jumps.setdefault(p if p.endswith(("/", ".html")) else p + "/", set()).add(html.unescape(h))
+
+    def land(self):
+        """a jump whose place did not make it into the light copy (a live tool, say) opens the page itself"""
+        ids = {}
+        for path in self.crossing:
+            fp = os.path.join(self.root, OUT, path.lstrip("/"), "index.html")
+            if not os.path.isfile(fp):
+                continue
+            with open(fp, encoding="utf-8") as f:
+                doc = f.read()
+
+            def sub(m):
+                t = m.group(2)
+                if t not in ids:
+                    tp = os.path.join(self.root, OUT, t.lstrip("/"), "index.html" if t.endswith("/") else "")
+                    try:
+                        with open(tp.rstrip("/"), encoding="utf-8") as g:
+                            ids[t] = set(re.findall(r'\bid="([^"]+)"', g.read()))
+                    except OSError:
+                        ids[t] = set()
+                return m.group(0) if m.group(3) in ids[t] else m.group(1) + '"'
+
+            new = OUT_RE.sub(sub, doc)
+            if new != doc:
+                with open(fp, "w", encoding="utf-8") as f:
+                    f.write(new)
 
     def _json(self, rel):
         try:
@@ -477,13 +538,19 @@ class Site:
         title = html.unescape(re.sub(r"\s+", " ", tm.group(1))).strip() if tm else "entekhab.net"
         dm = META_RE["desc"].search(doc[:20000])
         desc = html.unescape(dm.group(1)).strip() if dm else ""
-        p = Lite(lang, path, self.link)
+        part = content_of(doc)
+        p = Lite(lang, path, self.link, {html.unescape(h) for _q, u, h in JUMP_RE.findall(part) if not u} | self.jumps.get(path, set()))
         try:
-            p.feed(content_of(doc))
+            p.feed(part)
             p.close()
             body = p.result()
         except Exception:  # noqa: BLE001
             body = ""
+        if 'href="#' in body:
+            here = set(re.findall(r'\bid="([^"]+)"', body))
+            body = IN_RE.sub(lambda m: m.group(0) if m.group(1) in here else m.group(2), body)
+        if OUT_RE.search(body):
+            self.crossing.append(path)
         if not re.search(r"<h1\b", body):
             body = f"<h1>{esc(re.sub(r'\s*[|—]\s*entekhab\.net\s*$', '', title))}</h1>" + body
         if p.text < 300 and desc and esc(desc) not in body:
@@ -567,7 +634,7 @@ class Site:
         au = re.match(r'<p class="n" id="au" hidden>.*?</p>', inner, re.S)
         au = au.group(0) if au else ""
         rest = inner[len(au):]
-        h1 = re.search(r"<h1>.*?</h1>", rest, re.S)
+        h1 = re.search(r"<h1\b[^>]*>.*?</h1>", rest, re.S)
         paras = [x for x in re.findall(r"<p>(?:(?!</p>).){40,600}</p>", rest, re.S) if 'href="#' not in x][:3]
         body = (au + (h1.group(0) if h1 else "") + "".join(paras) + self.prices_block(lang)
                 + f'<h2 id="s">{w("secs", ui_lang(lang))}</h2>' + self.nav_list(lang, prefix))
@@ -626,6 +693,7 @@ class Site:
 
     def build(self):
         self.static_files()
+        self.find_jumps()
         homes = {"/"} | {p for p in PREFIXES if p in self.pages}
         for path, rel in sorted(self.pages.items()):
             doc = self.make_home(path, rel) if path in homes else self.make(path, rel)
@@ -634,6 +702,7 @@ class Site:
                 if not APPS.match(path):
                     self.mark_full(rel)
         self.write("/langs/", self.make_langs())
+        self.land()
 
     # ------------------------------------------------------------ the script, the worker, the offline page
     def static_files(self):

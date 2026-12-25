@@ -65,7 +65,7 @@ html[dir=rtl] .ch-back span{display:inline-block;transform:scaleX(-1)}
 .ch-who:disabled{cursor:default}
 .ch-who:hover:not(:disabled){text-decoration:underline}
 .ch-who:focus-visible{outline:2px solid var(--c-o);outline-offset:2px;border-radius:6px}
-.ch-tag{color:var(--c-mute);font-weight:500;font-family:'Space Grotesk',monospace;margin-inline-start:1px;direction:ltr;unicode-bidi:isolate}
+.ch-tag{color:var(--c-mute);font-weight:500;font-family:'Space Grotesk',Vazirmatn,monospace;margin-inline-start:1px;direction:ltr;unicode-bidi:isolate}
 .ch-time{font-size:.72rem}
 .ch-ok{color:var(--c-g)}
 .ch-bad{color:var(--c-r)}
@@ -435,3 +435,9 @@ html.ch-live #ask-fab{opacity:0;pointer-events:none;transform:scale(.85)}
 .ch-tok small.ch-tok-bad{color:var(--c-r);direction:inherit}.ch-tok small.ch-tok-wait{color:#ffd79a;direction:inherit}
 @media (max-width:480px){.ch-gd{gap:3px;padding:10px 6px;margin-inline:8px}.ch-gd-b{font-size:.68rem}.ch-gd-a{font-size:.8rem}.ch-wsec .ch-row .ch-wsel{flex-basis:100%}.ch-count:empty{display:none}}
 .ch-help a:not(.ch-btn){color:var(--c-o2,#ffb347)}
+/* places held until their content arrives by script, so nothing jumps under the reader (Omid Dabbaghchi Mokri, 2026-12-25) */
+@media (scripting:enabled){
+  /* the "needs JavaScript" line is for readers without it, and the chat keeps its box from the first paint */
+  #ch-nojs-t{display:none!important}
+  #ch-nojs[hidden]+#ch-app[hidden]{display:grid!important;visibility:hidden}
+}

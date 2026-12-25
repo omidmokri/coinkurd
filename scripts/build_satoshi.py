@@ -14,7 +14,7 @@ import build_reality as BR  # noqa: E402
 from reality_common import L  # noqa: E402
 
 e = BP.e
-VER = "5"
+VER = "6"
 GENESIS_MSG = "The Times 03/Jan/2009 Chancellor on brink of second bailout for banks"
 GENESIS_HASH = "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f"
 MON = {
@@ -235,7 +235,7 @@ html[lang=en] .sx-b h3{font-family:'Space Grotesk',Vazirmatn,sans-serif;font-wei
 .sx-tx>p{max-width:58ch;margin:0;font-size:1.02rem;line-height:2.05;color:rgba(255,255,255,.84)}
 .sx-art{margin-top:14px}
 .sx-hex{padding:12px 14px;border-radius:14px;border:1px solid rgba(247,147,26,.3);background:rgba(0,0,0,.55)}
-.sx-msg{display:block;min-height:3.4em;font:500 .84rem/1.8 'Space Grotesk',ui-monospace,monospace;color:var(--gold);word-break:break-word;white-space:pre-wrap;background:none;padding:0;border:0}
+.sx-msg{display:block;min-height:3.4em;font:500 .84rem/1.8 'Space Grotesk',Vazirmatn,ui-monospace,monospace;color:var(--gold);word-break:break-word;white-space:pre-wrap;background:none;padding:0;border:0}
 .sx-msg.hex{color:rgba(255,255,255,.62);word-break:break-all}
 .sx-src{margin:8px 0 0;font-size:.76rem;line-height:1.8;color:rgba(255,255,255,.5)}
 .sx-btn{margin-top:10px;height:40px;padding:0 16px;border-radius:12px;border:0;background:linear-gradient(100deg,#fff1c9,#ffd27a 24%,#f7931a 60%,#a65a07);color:#000;font:800 .84rem Vazirmatn,sans-serif;cursor:pointer}
@@ -245,7 +245,7 @@ html[lang=en] .sx-b h3{font-family:'Space Grotesk',Vazirmatn,sans-serif;font-wei
 .sx-kp b{display:block;margin-top:3px;font:700 1.2rem 'Space Grotesk',Vazirmatn,sans-serif;color:var(--gold);font-variant-numeric:tabular-nums;text-align:start}
 /* exhibits */
 .ex{position:relative;display:grid;place-content:center;justify-items:center;gap:10px;min-height:300px;padding:26px;border-radius:18px;overflow:hidden;direction:ltr;text-align:center;color:#fff;
-  font-family:'Space Grotesk',ui-monospace,monospace;border:1px solid rgba(255,210,122,.2);
+  font-family:'Space Grotesk',Vazirmatn,ui-monospace,monospace;border:1px solid rgba(255,210,122,.2);
   background:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/100% 25%,linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/25% 100%,radial-gradient(110% 80% at 50% 0%,rgba(247,147,26,.13),transparent 62%),#030304}
 .ex b{font-weight:700}.ex em{font-style:normal;color:rgba(255,255,255,.55);font-size:.82rem}.ex span{color:rgba(255,255,255,.6);font-size:.82rem}
 .ex-bar{display:flex;align-items:center;gap:6px;width:100%;padding:9px 12px;border-radius:12px 12px 0 0;background:rgba(255,255,255,.07)}
@@ -268,7 +268,7 @@ html[lang=en] .sx-b h3{font-family:'Space Grotesk',Vazirmatn,sans-serif;font-wei
 .ex-paper u{display:block;width:100%;height:5px;border-radius:2px;background:#cbbf9f;text-decoration:none}.ex-paper u:nth-of-type(3){width:86%}.ex-paper u:nth-of-type(5){width:62%}
 .ex-paper em{grid-area:2/1}
 .ex-gen b{font-size:clamp(2rem,4.6vw,3.4rem);color:var(--gold);line-height:1}
-.ex-gen code{max-width:26ch;font:500 .74rem/1.7 'Space Grotesk',ui-monospace,monospace;color:rgba(255,255,255,.7);word-break:break-all;background:none;border:0;padding:0}
+.ex-gen code{max-width:26ch;font:500 .74rem/1.7 'Space Grotesk',Vazirmatn,ui-monospace,monospace;color:rgba(255,255,255,.7);word-break:break-all;background:none;border:0;padding:0}
 .ex-term p{margin:0;padding:12px 16px;text-align:start;font-size:.86rem;color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.1);border-top:0}
 .ex-term p.tw{border-radius:0 0 12px 12px;color:rgba(255,255,255,.6)}.ex-term p.tw b{color:var(--gold)}
 .ex-term q{display:block;margin-top:4px;font-size:1.5rem;font-weight:700;color:#fff;quotes:none}
@@ -434,7 +434,7 @@ html[lang=en] .sx h3.sx-h3{font-family:'Space Grotesk',Vazirmatn,sans-serif;font
 @keyframes bx-new{from{translate:-140px 0;opacity:0}}
 .bx-det{margin-top:6px;padding:14px 16px;border-radius:18px;border:1px solid rgba(255,210,122,.25);background:rgba(255,255,255,.03)}
 .bx-det h4{margin:0 0 10px;font:800 1rem Vazirmatn,sans-serif;color:#fff}
-.bx-det a{color:var(--gold);word-break:break-all;font:500 .78rem 'Space Grotesk',ui-monospace,monospace}
+.bx-det a{color:var(--gold);word-break:break-all;font:500 .78rem 'Space Grotesk',Vazirmatn,ui-monospace,monospace}
 .bx-dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:10px 0 0}
 .bx-dl div{padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.04)}
 .bx-dl small,.bx-row small{display:block;font-size:.72rem;color:rgba(255,255,255,.55)}

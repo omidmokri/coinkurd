@@ -127,7 +127,7 @@ if (inApp || onAndroid) {
 /* firewall in every app (owner 2026-12-22, Omid Dabbaghchi Mokri): where each one lives; a site cannot firewall a device */
 const appV = (/EntekhabApp\/(\d+)\.(\d+)/.exec(UAg) || []).slice(1).map(Number), fwInApp = inApp && (appV[0] > 1 || (appV[0] === 1 && appV[1] >= 2));
 const fw = document.createElement('section'); fw.className = 'card gd-fw'; fw.id = 'fw';
-fw.innerHTML = `<h3 data-t="fwH"></h3><ul><li><p data-t="fwA"></p><a class="btn${onAndroid ? ' p' : ''}" href="${fwInApp ? '/app/firewall/' : '/app/'}" data-t="${fwInApp ? 'fwOpenA' : 'fwGetA'}"></a></li>` +
+fw.innerHTML = `<h3 data-t="fwH" aria-level="2"></h3><ul><li><p data-t="fwA"></p><a class="btn${onAndroid ? ' p' : ''}" href="${fwInApp ? '/app/firewall/' : '/app/'}" data-t="${fwInApp ? 'fwOpenA' : 'fwGetA'}"></a></li>` +
   `<li><p data-t="fwW"></p><a class="btn" href="/app/" data-t="fwGetW"></a></li><li><p data-t="fwE"></p><a class="btn" href="/extension/" data-t="fwGetE"></a></li></ul><p class="gd-src" data-t="fwNote"></p>`;
 const mk = (k, html) => { const s = document.createElement('section'); s.className = 'card gd-pane'; s.dataset.k = k; s.innerHTML = html; return s; };
 const P = {

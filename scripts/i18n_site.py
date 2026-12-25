@@ -37,6 +37,7 @@ CLI:  python3 scripts/i18n_site.py [--requests N] [--seconds S] [--lang de,tr] [
 Test: python3 tests/test_i18n_site.py
 """
 import argparse
+import glob
 import json
 import os
 import queue
@@ -734,7 +735,7 @@ READY = int(os.environ.get("I18N_SITE_READY", "70"))   # a language is offered o
 # languages, none of them ever arrived: each gained a few strings a day while the site itself grew. The eighth
 # language reaches readers only if one of them is carried over the line at a time.
 SOONEST = float(os.environ.get("I18N_SITE_SOONEST", "0.7"))
-VER = "28"      # bump when assets/i18n.js changes, so readers get the new one
+VER = "29"      # bump when assets/i18n.js changes, so readers get the new one
 
 # the globe and the chosen language live in assets/i18n.js; this snippet only keeps a reader who has chosen a
 # language from seeing the English for a moment while it loads (the same trick the Arabic layer uses)
@@ -799,6 +800,10 @@ def write_langs(need, counted=None):
                    "labels": pro_langs.FONT_DIR + "labels.css",
                    # the apps' scripts in folders that have a dictionary of their own: js/<name>.json
                    "js": sorted(MODS),
+                   # the scripts of /assets/ itself that have a dictionary: assets/i18n.js asks for these only. Before
+                   # 2026-12-25 it asked for every script of the page, and each one without words (live.js, ui.js, the coin
+                   # of the home page) was answered with the whole «not found» page, up to four times on every visit
+                   "top": sorted({os.path.basename(f)[:-5] for c in LANGS for f in glob.glob(os.path.join(OUT, c, "js", "*.json"))} - set(MODS)),
                    "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())},
                   f, ensure_ascii=False, separators=(",", ":"))
     return out

@@ -14,6 +14,8 @@
 import chrome  # shared header/footer (scripts/chrome.py)
 import onchain_page as OP  # /onchain/ analysis block and its compact form
 import newsreel_ui as NR  # the four-language news reel on /crypto-news/
+import statefmt as SF  # words for an indicator's state
+import moved_links  # addresses that moved or died, and what stands in for them
 import build_obs  # the Observatory (/charts/…): its pages go into the sitemap as they are added there
 import html
 import json
@@ -111,6 +113,19 @@ NAMES = {"BTC": "Bitcoin · بیت‌کوین", "ETH": "Ethereum · اتریوم
          "AVAX": "Avalanche · آوالانچ", "LINK": "Chainlink · چین‌لینک", "DOT": "Polkadot · پولکادات",
          "TRX": "TRON · ترون", "LTC": "Litecoin · لایت‌کوین", "USDT": "Tether · تتر", "USDC": "USD Coin",
          "GOLD": "Gold · طلا", "SUI": "Sui", "NEAR": "NEAR", "PEPE": "Pepe", "SHIB": "Shiba Inu", "HYPE": "Hyperliquid"}
+# every other coin under its name from the market map («LayerZero (ZRO)», it was «ZRO (ZRO)»); only when both prices agree, since
+# two coins can share one symbol (Omid Dabbaghchi Mokri, 2026-12-25)
+_LAST = {x["coin"]: x.get("price") for x in market.get("coins", [])}
+for _x in load("mm.json", {}).get("c", []):
+    if _x.get("s") in _LAST and _x["s"] not in NAMES and _x.get("n") and _x.get("p") and _LAST[_x["s"]] and abs(_x["p"] / _LAST[_x["s"]] - 1) < .1:
+        NAMES[_x["s"]] = _x["n"]
+
+
+def with_symbol(name, c):
+    """«LayerZero (ZRO)», and just «ZRO» for a coin whose name is not known"""
+    return name if name == c or name.startswith(c + " (") else f"{name} ({c})"
+
+
 OPP_FA = {"rsi_oversold": "RSI اشباع فروش", "rsi_overbought": "RSI اشباع خرید", "ema_golden_cross": "تقاطع طلایی EMA20/50",
           "ema_death_cross": "تقاطع مرگ EMA20/50", "breakout_up": "شکست سقف ۴۸ ساعته", "breakdown": "شکست کف ۴۸ ساعته",
           "volume_spike": "جهش حجم معاملات", "bull_divergence": "واگرایی مثبت RSI", "bear_divergence": "واگرایی منفی RSI"}
@@ -131,15 +146,43 @@ def su(u):
 MD = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
 
 
+def out_link(u, text, rel="noopener nofollow"):
+    """a link of a post; `u` and `text` are escaped already. Dead and moved addresses are put right here (moved_links.py)."""
+    u = e(moved_links.good(html.unescape(u)))
+    if not u:
+        return text
+    return f'<a href="{u}">{text}</a>' if u.startswith("/") else f'<a href="{u}" rel="{rel}" target="_blank">{text}</a>'
+
+
+def marks(t):
+    """the channel's own text marks: **bold**, a ### heading and a > quoted line. They used to reach the reader as bare signs
+    (in 388 texts of 120 posts, counted 2026-12-25). `t` is escaped and its links are made."""
+    part = t.split("**")
+    out, i = part[0], 1
+    while i < len(part):
+        x = part[i]
+        if i + 1 < len(part) and x.strip() and x.count("<a ") == x.count("</a>"):
+            k = len(x) - len(x.lstrip())
+            j = len(x.rstrip())
+            out += f"{x[:k]}<b>{x[k:j]}</b>{x[j:]}{part[i + 1]}"
+            i += 2
+        else:
+            out += x          # a mark without its pair is only a sign
+            i += 1
+    out = re.sub(r"^#{1,6}[ \t]+(.+)$", lambda m: "<b>" + re.sub(r"</?b>", "", m.group(1)) + "</b>", out, flags=re.M)
+    return re.sub(r"^&gt;[ \t]?", "", out, flags=re.M)
+
+
 def rich(t):
     t = e(t or "")
-    t = MD.sub(lambda m: f'<a href="{m.group(2)}" rel="noopener nofollow" target="_blank">{m.group(1)}</a>', t)
-    t = re.sub(r'(^|[\s(])(https?://[^\s<]+)', r'\1<a href="\2" rel="noopener nofollow" target="_blank">\2</a>', t)
-    return t.replace("\n", "<br>")
+    t = MD.sub(lambda m: out_link(m.group(2), m.group(1)), t)
+    t = re.sub(r'(^|[\s(])(https?://[^\s<]+)', lambda m: m.group(1) + out_link(m.group(2), m.group(2)), t)
+    return marks(t).replace("\n", "<br>")
 
 
 def plain(t, n=160):
     t = MD.sub(r"\1", t or "")
+    t = re.sub(r"^#{1,6}[ \t]+|^>[ \t]?", "", t.replace("**", ""), flags=re.M)
     t = re.sub(r"#\S+|https?://\S+", "", t)
     t = re.sub(r"\s+", " ", t).strip()
     return t[:n] + ("…" if len(t) > n else "")
@@ -173,19 +216,20 @@ CSS = """:root{--bg:#0a0a0a;--ink:#f4f4f2;--mute:#9a9a94;--acc:#f7931a;--line:rg
 *{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--ink);font-family:Vazirmatn,system-ui,sans-serif,'Apple Color Emoji','Noto Color Emoji';line-height:1.9}
 a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
 .w{max-width:960px;margin:0 auto;padding:0 16px}header{border-bottom:1px solid var(--line);padding:16px 0;position:sticky;top:0;background:rgba(10,10,10,.9);backdrop-filter:blur(10px);z-index:5}
-header .w{display:flex;justify-content:space-between;align-items:center;gap:12px}.logo{font-family:'Space Grotesk',monospace;font-weight:700;color:var(--ink)}.lv-up{animation:lvu 1.2s ease-out}.lv-dn{animation:lvd 1.2s ease-out}@keyframes lvu{from{color:#22c55e}}@keyframes lvd{from{color:#ef4444}}.lvl{display:none;color:#22c55e;font-size:.7rem}html.live-on .lvl{display:inline}.acts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}.wbtn{display:inline-flex;gap:6px;align-items:center;background:#ffffff10;border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:7px 14px;font:inherit;font-size:.85rem;cursor:pointer}.wbtn.on{border-color:var(--acc);color:var(--acc)}.faq{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}.faq summary{cursor:pointer;font-weight:700}.faq p{margin:8px 0 0}:focus-visible{outline:2px solid var(--acc);outline-offset:2px}.bnav{display:none}@media(max-width:700px){.bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:95;background:rgba(10,10,10,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 0 calc(6px + env(safe-area-inset-bottom))}.bnav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.62rem;color:var(--mute)}.bnav a span{font-size:1.15rem;line-height:1}body{padding-bottom:62px}}.logo{display:flex;align-items:center;gap:8px}.logo img{height:40px;width:auto;display:block}@media(max-width:640px){.logo span{display:none}}.logo b{color:var(--acc)}
+header .w{display:flex;justify-content:space-between;align-items:center;gap:12px}.logo{font-family:'Space Grotesk',Vazirmatn,monospace;font-weight:700;color:var(--ink)}.lv-up{animation:lvu 1.2s ease-out}.lv-dn{animation:lvd 1.2s ease-out}@keyframes lvu{from{color:#22c55e}}@keyframes lvd{from{color:#ef4444}}.lvl{display:none;color:#22c55e;font-size:.7rem}html.live-on .lvl{display:inline}.acts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}.wbtn{display:inline-flex;gap:6px;align-items:center;background:#ffffff10;border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:7px 14px;font:inherit;font-size:.85rem;cursor:pointer}.wbtn.on{border-color:var(--acc);color:var(--acc)}.faq{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}.faq summary{cursor:pointer;font-weight:700}.faq p{margin:8px 0 0}:focus-visible{outline:2px solid var(--acc);outline-offset:2px}.bnav{display:none}@media(max-width:700px){.bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:95;background:rgba(10,10,10,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 0 calc(6px + env(safe-area-inset-bottom))}.bnav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.62rem;color:var(--mute)}.bnav a span{font-size:1.15rem;line-height:1}body{padding-bottom:62px}}.logo{display:flex;align-items:center;gap:8px}.logo img{height:40px;width:auto;display:block}@media(max-width:640px){.logo span{display:none}}.logo b{color:var(--acc)}
 nav a{color:var(--mute);margin-inline-start:16px;font-size:.9rem}header nav{min-width:0}@media(max-width:760px){header .w{gap:10px}header nav{display:flex;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent)}header nav::-webkit-scrollbar{display:none}nav a{margin-inline-start:12px;flex:none}}main{padding:32px 0 60px}
 h1{font-size:clamp(1.5rem,4vw,2.3rem);line-height:1.45;margin:10px 0 12px}h2{font-size:1.15rem;margin:34px 0 12px;color:var(--acc)}
 .meta{color:var(--mute);font-size:.85rem;display:flex;gap:10px;flex-wrap:wrap;align-items:center}.meta .by a{color:var(--ink);border-bottom:1px solid var(--line)}.pager{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:26px 0}.pager a,.pager b{border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:.9rem}.pager b{background:var(--line);color:var(--ink)}.pill{border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.8rem;color:var(--ink)}
 .img{width:100%;height:auto;border-radius:10px;margin:18px 0;display:block}.note a:not(.pill):not(.btn),.txt p a,.txt>a{text-decoration:underline;text-underline-offset:3px}.txt{font-size:1.02rem;margin:18px 0}
 details{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0;background:var(--card)}summary{cursor:pointer;font-weight:700}
 .social{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;padding:12px 0;border-top:1px solid var(--line);margin-top:16px}.social a{border:1px solid var(--line);border-radius:999px;padding:4px 12px;white-space:nowrap;color:var(--ink);font-size:.85rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}.kpi small{color:var(--mute);display:block;font-size:.75rem}.kpi b{font-family:'Space Grotesk',monospace;font-size:1.2rem;direction:ltr;unicode-bidi:isolate;display:inline-block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}.kpi small{color:var(--mute);display:block;font-size:.75rem}.kpi b{font-family:'Space Grotesk',Vazirmatn,monospace;font-size:1.2rem;direction:ltr;unicode-bidi:isolate;display:inline-block}
 .up{color:#22c55e}.down{color:#ef4444}ul.list{list-style:none}ul.list li{border-bottom:1px solid var(--line);padding:10px 0}ul.list li small{color:var(--mute);display:block}
 table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:start}th{color:var(--mute);font-weight:500}
 .tv{height:420px;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:12px 0;position:relative}.tvoff{display:none}.tv.off .tradingview-widget-container{display:none}.tv.off .tvoff{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;height:100%;padding:18px;text-align:center}.tvoff p{color:var(--mute);font-size:.9rem;margin:0;max-width:34em;line-height:1.9}.note{color:var(--mute);font-size:.8rem;margin-top:8px}
 footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-size:.85rem}
-.coins a{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:4px;color:var(--ink);font-family:'Space Grotesk',monospace}"""
+.coins{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}.coins a{direction:ltr;display:flex;align-items:center;gap:8px;min-width:0;border:1px solid var(--line);border-radius:10px;padding:9px 10px;color:var(--ink);font-family:'Space Grotesk',var(--ek-font,sans-serif)}
+.coins b{font-weight:600;overflow:hidden;text-overflow:ellipsis}.coins small{margin-left:auto;color:#9a9a94}.coins img,.coins i{flex:0 0 20px;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.08)}.coins i{display:grid;place-items:center;font:700 .7rem/1 'Space Grotesk',sans-serif;color:#cfcfc8}"""
 
 
 NAVFA = '<a href="/#feed">آرشیو</a><a href="/coins/">کوین‌ها</a><a href="/dashboard/">داشبورد بازار</a><a href="/replay/">بازپخش</a><a href="/lab/">🧪 آزمایشگاه</a><a href="/indicators/">📡 اندیکاتورها</a><a href="/dna/">🧬 DNA</a><a href="/status/">📊 شفافیت</a><a href="/academy/">🏛 آکادمی</a><a href="/learn/">🎓 آموزش</a><a href="/terminal/">🖥 ترمینال</a><a href="https://t.me/Coin_Kurd" rel="noopener">تلگرام</a>'
@@ -225,6 +269,14 @@ CREDIT = {"fa": 'داده‌ها به‌صورت خودکار از کانال <a
 CREDIT_JS = ("try{(function(){function s(l){if(['fa','ckb','en'].indexOf(l)<0)l='fa';document.querySelectorAll('.ek-credit>[data-lang],[data-tri]>[data-lang]')"
              ".forEach(function(e){e.hidden=e.dataset.lang!==l})}var l;try{l=localStorage.getItem('ck_lang')}catch(e){}s(l);"
              "addEventListener('ek-lang',function(ev){s(ev.detail)})})()}catch(e){}")
+
+
+def coin_chip(c, n):
+    """one asset on /coins/: its logo, its symbol, and how many archive posts cover it when any does. The buttons stand in even
+    columns: laid out by their words, every row broke anew when the page's font arrived (Omid Dabbaghchi Mokri, 2026-12-25)"""
+    pic = (f'<img src="/data/logos/{c}.png" alt="" width="20" height="20" loading="lazy" decoding="async">'
+           if os.path.exists(os.path.join(ROOT, "data", "logos", c + ".png")) else f'<i aria-hidden="true">{c[0]}</i>')
+    return f'<a href="/coins/{c.lower()}/">{pic}<b>{c}</b>{f"<small>{n}</small>" if n else ""}</a>'
 
 
 def tri3(fa, ckb, en, tag="div"):
@@ -314,6 +366,12 @@ def img_dims(src):
     return wh
 
 
+def wh_attr(src):
+    """width and height of a site picture for its tag, so its place is kept while it loads"""
+    wh = img_dims(src)
+    return f' width="{wh[0]}" height="{wh[1]}"' if wh else ""
+
+
 def hero_img(src, alt):
     """The post's lead image: above the fold, so it loads first (LCP), and its box is reserved (no layout shift)."""
     wh = img_dims(src)
@@ -376,6 +434,8 @@ FEED_LINK = {lg: f'<link rel="alternate" type="application/rss+xml" title="{t}" 
 
 
 def page(path, title, desc, body, extra_head="", lang="fa"):
+    if path and "." not in path.rstrip("/").rsplit("/", 1)[-1]:
+        path = path.strip("/") + "/"   # a folder's address ends in a slash: without it the canonical, the preview and the sitemap named an address that only redirects (42 children's pages, 2026-12-25)
     url = f"{SITE}/{path}"
     dirn = "ltr" if lang == "en" else "rtl"
     cl = "en" if lang == "ar" else lang          # Arabic pages: the menus are built in English and assets/ar.js translates them
@@ -527,6 +587,24 @@ for _q in posts:
             _LDCOUNT[(_lg, _st, (_q.get("date") or "")[:10])] = _LDCOUNT.get((_lg, _st, (_q.get("date") or "")[:10]), 0) + 1
 
 
+_DESC = {}   # the opening of a post's text, per language: an invitation or a lesson posted again and again gave up to 75 pages one description
+for _q in posts:
+    for _lg, _x in [("fa", _q.get("text"))] + [(_a, _b.get("text")) for _a, _b in (_q.get("tr") or {}).items() if isinstance(_b, dict)]:
+        if _x:
+            _k = (_lg, seo_desc(plain(_x)))
+            _DESC[_k] = _DESC.get(_k, 0) + 1
+
+
+def post_desc(p, lg, text, title):
+    """what the search results show under the title; when other posts open with the same words, this one's day goes first"""
+    d = plain(text) or title
+    if _DESC.get((lg, seo_desc(d)), 0) < 2:
+        return d
+    day = fa_date(p.get("date", "")) if lg == "fa" else (p.get("date") or "")[:10]
+    head = "" if title and d.startswith(title[:40]) else (title or "")[:70] + " — "
+    return f"{day} · {head}{d}" if day else d
+
+
 def lang_title(p, lg, t):
     """a translated post's title made unique the way page_title() does it for Persian: the day first (then the hour,
     then the post number) when the channel used the same translated title more than once"""
@@ -543,7 +621,7 @@ def build_post(p):
     cat = CATS.get(p["category"], {"name": {"fa": p["category"]}, "icon": ""})
     tr = p.get("tr") or {}
     title = p["title"]
-    desc = plain(p["text"]) or title
+    desc = post_desc(p, "fa", p["text"], title)
     img = post_img(p)
     coins = "".join(f'<a class="pill" href="/coins/{c.lower()}/">{c}</a>' for c in p.get("coins", []))
     body = f'<div class="meta"><a class="pill" href="/categories/{e(p["category"])}/">{cat.get("icon","")} {e(cat["name"].get("fa",""))}</a>{coins}<time datetime="{p.get("date","")}">{fmt_date(p.get("date",""))}</time><span>👁 {e(p.get("views") or "—")}</span>{BYLINE["fa"]}</div>'
@@ -558,7 +636,7 @@ def build_post(p):
             f'<a href="/{lg}/p/{p["id"]}/" lang="{lg}" hreflang="{lg}"{" dir=ltr" if lg == "en" else ""}>{lbl}: {e(tr[lg].get("title") or "")}</a>' for lg, lbl in langs) + "</p>"
     if p.get("footer"):
         ic = lambda u: "👾 " if "discord" in u else "🎥 " if "youtu" in u else "📸 " if "instagram" in u else "💬 " if "twitter" in u or "x.com" in u else ""  # noqa: E731
-        body += '<div class="social">' + "".join(f'<a href="{e(su(f["url"]))}" rel="noopener" target="_blank">{ic(f["url"])}{e(f["label"])}</a>' for f in p["footer"]) + "</div>"
+        body += '<div class="social">' + "".join(out_link(e(su(f["url"])), ic(f["url"]) + e(f["label"]), "noopener") for f in p["footer"]) + "</div>"
     body += impact_html(impact.get(str(p["id"])))
     if p.get("q") != "low":
         body += cat_line(p.get("category"))
@@ -608,7 +686,7 @@ def build_post_lang(p, lg):
         return None
     L = LBL_L[lg]
     title = t.get("title") or p["title"]
-    desc = plain(t["text"]) or title
+    desc = post_desc(p, lg, t["text"], title)
     img = post_img(p)
     coins = "".join(f'<a class="pill" href="/coins/{c.lower()}/">{c}</a>' for c in p.get("coins", []))
     body = f'<div class="meta">{coins}<time datetime="{p.get("date", "")}">{fmt_date(p.get("date", ""))}</time>{BYLINE.get(lg, BYLINE["en"])}</div><h1>{e(title)}</h1>'
@@ -821,7 +899,7 @@ def intel_profile(c, m):
     if c == "BTC" and KIND.get("power_law"):
         pl, sc = KIND["power_law"], KIND.get("style_cycle") or {}
         out.append(f'<h2>اندیکاتورهای Coin_Kurd</h2><p class="txt">قانون توان: ارزش منصفانه {pl["fair"]:,.0f} دلار ({pl["dev_pct"]:+.1f}٪) · '
-                   f'چرخهٔ سبک: {e(sc.get("phase", "—"))} (Bull-Bear {sc.get("bull_bear", "—")}) — <a href="/indicators/">همهٔ اندیکاتورها و سیگنال‌ها</a></p>')
+                   f'چرخهٔ سبک: {e(SF.phase(sc.get("phase"), "fa"))} (Bull-Bear {sc.get("bull_bear", "—")}) — <a href="/indicators/">همهٔ اندیکاتورها و سیگنال‌ها</a></p>')
     return "".join(out)
 
 
@@ -844,13 +922,13 @@ def build_coin(c, cposts):
         except Exception:  # noqa: BLE001
             return False
     n24, n7, n30 = (sum(1 for p in cposts if within(p, d)) for d in (1, 7, 30))
-    body = (f'<div class="meta"><a href="/coins/">کوین‌ها</a> / {c}</div><h1>{e(name)} ({c})</h1>'
+    body = (f'<div class="meta"><a href="/coins/">کوین‌ها</a> / {c}</div><h1>{e(with_symbol(name, c))}</h1>'
             f'<p class="acts"><button class="wbtn" data-watch="{c}" type="button">⭐ <span>افزودن به لیست مراقبت</span></button> '
             f'<a class="wbtn" href="/tools/?cmp={",".join([c] + [x for x in ("BTC", "ETH", "SOL") if x != c][:2])}#compare">⚖️ مقایسه با کوین‌های اصلی</a> <a class="wbtn" href="/me/?paper={c}#paper">📝 معاملهٔ آزمایشی</a></p>')
     tv = TV.get(c, f"BINANCE:{c}USDT")
     # The TradingView widget comes from s3.tradingview.com. Where that host cannot be reached the box used to stay
     # empty for good; now the reader is told why and sent to the site's own chart, which needs no foreign host.
-    body += f'''<div class="tv" id="tv"><div class="tvoff"><p>نمودار TradingView روی این شبکه باز نشد. نمودار خود سایت از داده‌های انتخاب خوانده می‌شود و به میزبان بیرونی نیازی ندارد.</p><a class="wbtn" href="/market/">نمودار پیشرفتهٔ انتخاب ↗</a></div><div class="tradingview-widget-container" style="height:100%"><div class="tradingview-widget-container__widget" style="height:100%"></div>
+    body += f'''<div class="tv" id="tv"><div class="tvoff"><p>نمودار TradingView روی این شبکه باز نشد. نمودار خود سایت از داده‌های انتخاب خوانده می‌شود و به میزبان بیرونی نیازی ندارد.</p><a class="wbtn" href="/market/{f"?s={c}USDT" if c in _LAST and c not in ("TON", "GOLD") else ""}">نمودار پیشرفتهٔ انتخاب ↗</a></div><div class="tradingview-widget-container" style="height:100%"><div class="tradingview-widget-container__widget" style="height:100%"></div>
 <script src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>{sj({"autosize": True, "symbol": tv, "interval": "60", "theme": "dark", "style": "1", "locale": "en", "backgroundColor": "rgba(18,18,18,1)", "allow_symbol_change": False, "save_image": False, "support_host": "https://www.tradingview.com"})}</script></div>
 <script>setTimeout(function(){{var b=document.getElementById('tv');if(b&&!b.querySelector('iframe'))b.classList.add('off');}},7000);</script></div>'''
     body += '<h2>وضعیت تکنیکال (۱ ساعته)</h2>'
@@ -896,15 +974,15 @@ def build_coin(c, cposts):
     body += "<h2>پرسش‌های متداول</h2>" + "".join(f'<details class="faq"><summary>{e(q)}</summary><p class="txt">{e(a)}</p></details>' for q, a in faq)
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
     fn = fa_name(c)
-    desc = (f"قیمت لحظه‌ای {fn} ({c}) به تومان و دلار، تغییرات ۲۴ ساعته، RSI و روند EMA، امتیاز Entekhab با فرمول شفاف"
+    desc = (f"قیمت لحظه‌ای {with_symbol(fn, c)} به تومان و دلار، تغییرات ۲۴ ساعته، RSI و روند EMA، امتیاز Entekhab با فرمول شفاف"
             + (f" و {len(cposts)} تحلیل و خبر دربارهٔ {fn}" if cposts else "") + " — به‌روزرسانی هر ۱۵ دقیقه.")
     head_x = ""
     if not cposts and VOL_RANK.get(c, 999) >= 60:
         THIN.add(c)
         head_x = '<meta name="robots" content="noindex,follow">'
         body = body.replace('<h2>وضعیت تکنیکال', '<p class="note">⚠️ دربارهٔ این دارایی هنوز مطلبی در آرشیو نیست و حجم معاملاتش کم است؛ اعداد این صفحه فقط توصیف خودکار بازارند و ریسک نقدشوندگی بالاست.</p><h2>وضعیت تکنیکال', 1)
-    ld = {"@context": "https://schema.org", "@type": "WebPage", "name": f"{name} ({c})", "about": {"@type": "Thing", "name": name}, "url": f"{SITE}/coins/{c.lower()}/"}
-    return page(f"coins/{c.lower()}/", f"قیمت {fn} ({c}) امروز به تومان و دلار — تحلیل و اخبار", desc, body,
+    ld = {"@context": "https://schema.org", "@type": "WebPage", "name": with_symbol(name, c), "about": {"@type": "Thing", "name": name}, "url": f"{SITE}/coins/{c.lower()}/"}
+    return page(f"coins/{c.lower()}/", f"قیمت {with_symbol(fn, c)} امروز به تومان و دلار — تحلیل و اخبار", desc, body,
                 head_x + f'<script type="application/ld+json">{sj(ld)}</script><script type="application/ld+json">{sj(faq_ld)}</script><script src="/assets/live.js?v=2" defer></script>')
 
 
@@ -960,7 +1038,7 @@ def main():
     body = tri3("<h1>قیمت و تحلیل ارزهای دیجیتال</h1><p class=txt>پروفایل هر دارایی با قیمت زنده، وضعیت تکنیکال، فرصت‌های اسکنر، امتیاز Entekhab و مطالب مرتبط. عدد کنار هر نماد تعداد مطالب آرشیو دربارهٔ آن است. <a href=\"/methodology/\">روش محاسبه و منابع داده</a></p>",
                 "<h1>نرخ و شیکاریی دراوە دیجیتاڵییەکان</h1><p class=txt>پرۆفایلی هەر سامانێک لەگەڵ نرخی ڕاستەوخۆ، دۆخی تەکنیکی، دەرفەتەکانی سکانەر، خاڵی Entekhab و بابەتە پەیوەندیدارەکان. ژمارەی تەنیشت هەر هێمایەک ژمارەی بابەتەکانی ئەرشیفە کە باسی دەکەن. <a href=\"/methodology/\">ڕێبازی ژماردن و سەرچاوەکانی داتا</a></p>",
                 "<h1>Crypto prices and analysis</h1><p class=txt>A profile for every asset with its live price, technical state, scanner opportunities, Entekhab score and related posts. The number next to each symbol is how many archive posts cover it. <a href=\"/methodology/\">Methodology and data sources</a></p>") + "<div class=coins>" + "".join(
-        f'<a href="/coins/{c.lower()}/">{c} <small style="color:#9a9a94">{len(by_coin.get(c, []))}</small></a>' for c in order) + "</div>"
+        coin_chip(c, len(by_coin.get(c, []))) for c in order) + "</div>"
     urls.append((page("coins/", "قیمت و تحلیل ارزهای دیجیتال — پروفایل کوین‌ها", f"قیمت زنده و تحلیل تکنیکال {len(order)} ارز دیجیتال، از بیت‌کوین و اتریوم تا آلت‌کوین‌ها، با امتیاز شفاف و آرشیو مطالب", body), market.get("updated_at")))
     for pth in ("market/", "heatmap/", "bubbles/", "money-flow/", "liquidity/", "etf/", *OBS_PATHS, "bot/", "lab/", "dna/", "terminal/", "developers/", "status/", "weekly/", "battle/", "tools/", "safety/", "about/", "indicators/", "app/", "privacy/", "terms/", "methodology/", "bitcoin/", "calendar/", "swap/", "station/", "dex/"):  # /me/ is personal → noindex (crawlable so the noindex is seen), so not in the sitemap; scripts/sitemap_all.py adds every other indexable page
         urls.append((f"{SITE}/{pth}", None))      # not the market data's time: scripts/seo_lastmod.py gives the day its text changed
@@ -1134,7 +1212,7 @@ RH_CSS = (".rh{position:relative;margin:14px 0 22px;padding:22px;border:1px soli
            ".rh-v i{font-style:normal;font-size:.7rem}.rh-v.up i{color:#34d399}.rh-v.down i{color:#ff5a4d}.rh-v.flat i{color:#8d8f93}.rh-v b{font-weight:600;font-size:.78rem}"
            ".rh-ps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:20px 0 16px}"
            ".rh-p{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.025)}"
-           ".rh-p>span{display:block;color:var(--mute);font-size:.76rem;margin-bottom:4px}.rh-p b{font-family:'Space Grotesk',monospace;font-size:1.5rem}"
+           ".rh-p>span{display:block;color:var(--mute);font-size:.76rem;margin-bottom:4px}.rh-p b{font-family:'Space Grotesk',Vazirmatn,monospace;font-size:1.5rem}"
            ".rh-p small{display:block;color:var(--mute);font-size:.72rem;line-height:1.6;margin-top:4px}"
            ".rh-br{display:flex;width:100%;height:10px;border-radius:5px;overflow:hidden;margin:8px 0 2px;direction:ltr}.rh-br i{display:block;height:100%}"
            ".rh-t{direction:ltr}.rh-t .rh-lg{direction:rtl}.rh-t svg{display:block;width:100%;height:16px;border-radius:5px;margin:6px 0}.rh-th{display:flex;justify-content:space-between;gap:10px;color:var(--mute);font-size:.72rem;flex-wrap:wrap}"
@@ -1415,7 +1493,7 @@ def prerender():
     s = s.replace("</small><b", "</small> <b").replace('</b></div><div class="kpi"', '</b></div> <div class="kpi"')
     open(idx, "w", encoding="utf-8").write(s)
     # /dashboard/
-    css_x = ".big{font-size:2.4rem;font-weight:700;font-family:'Space Grotesk',monospace}.tsc,.ibox{overflow-x:auto;-webkit-overflow-scrolling:touch}.otab{width:100%;border-collapse:collapse}.otab td,.otab th{padding:8px;border-bottom:1px solid var(--line);text-align:start}.num{direction:ltr;unicode-bidi:isolate}.disc{color:var(--mute);font-size:.8rem}.fresh span{border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin:3px;display:inline-block;font-size:.8rem;color:var(--mute)}.ibox{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin:10px 0}"
+    css_x = ".big{font-size:2.4rem;font-weight:700;font-family:'Space Grotesk',Vazirmatn,monospace}.tsc,.ibox{overflow-x:auto;-webkit-overflow-scrolling:touch}.otab{width:100%;border-collapse:collapse}.otab td,.otab th{padding:8px;border-bottom:1px solid var(--line);text-align:start}.num{direction:ltr;unicode-bidi:isolate}.disc{color:var(--mute);font-size:.8rem}.fresh span{border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin:3px;display:inline-block;font-size:.8rem;color:var(--mute)}.ibox{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin:10px 0}"
     css_x += "#fresh>[data-lang],.fresh>[data-lang]{display:contents}.fresh>[data-lang][hidden],.ibox>[data-lang][hidden]{display:none!important}"
     h1 = ('<h1><span data-lang="fa">داشبورد هوشمند بازار</span><span data-lang="ckb" hidden>داشبۆردی زیرەکی بازاڕ</span>'
           '<span data-lang="en" lang="en" dir="ltr" hidden>Smart market dashboard</span></h1>')
@@ -1442,7 +1520,8 @@ def prerender():
                 head += f'<p class="txt">{e(CAT_INTRO.get(c["id"], ""))}</p>'
             head += f'<p class="note">{e(c["name"].get("ckb", ""))} · {e(c["name"].get("en", ""))} — {len(ps)} مطلب{f" · صفحهٔ {i + 1} از {pages_n}" if pages_n > 1 else ""} · <a href="/methodology/">دسته‌ها چطور تعیین می‌شوند</a></p>'
             body = head + '<ul class="list">' + "".join(post_li(q) for q in part) + "</ul>" + pager(f"/categories/{c['id']}/", i, pages_n)
-            ttl = name + " — آرشیو " + c["name"]["fa"] + (f" (صفحهٔ {i + 1})" if i else "")
+            # the page number first: at the end it was cut off, and up to eight pages of a category had one title (2026-12-25)
+            ttl = f'صفحهٔ {i + 1} آرشیو {c["name"]["fa"]}' if i else name + " — آرشیو " + c["name"]["fa"]
             dsc = (CAT_INTRO.get(c["id"]) or f'آرشیو مطالب دستهٔ {c["name"]["fa"]}')
             dsc = (f'صفحهٔ {i + 1} از آرشیو {c["name"]["fa"]} — {dsc}' if i else dsc)[:155]
             extra = f'<link rel="prev" href="{SITE}/categories/{c["id"]}/{"" if i == 1 else str(i) + "/"}">' if i else ""
@@ -1469,6 +1548,7 @@ def prerender():
 REPLAY_JS = r"""
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const RG={bull:'صعودی',bear:'نزولی',sideways:'رنج / خنثی',high_volatility:'نوسان بالا'};
+const OP=/*OPP*/{};
 let IDX=[];
 async function init(){IDX=(await fetch('/data/history/index.json?'+Date.now()).then(r=>r.json())).slots;
   const days=[...new Set(IDX.map(s=>s.slot.slice(0,10)))];const sel=$('#day');sel.innerHTML=days.map(d=>`<option>${d}</option>`).join('');
@@ -1488,7 +1568,7 @@ async function show(slot){document.querySelectorAll('#slots button').forEach(b=>
   ${Object.entries(s.prices).slice(0,6).map(([c,p])=>`<div class="kpi"><small>${c}</small><b>${p.price>=1?p.price.toLocaleString('en-US',{maximumFractionDigits:2}):p.price}</b><small class="${p.chg24>=0?'up':'down'}">${p.chg24>=0?'+':''}${p.chg24}% · RSI ${p.rsi}</small></div>`).join('')}</div>
   <h2>بعداً چه شد؟</h2><div class="grid">${later}</div>
   ${rp?`<h2>گزارش هوش مصنوعی در آن لحظه</h2><details open><summary>${esc(big(rp.headline))}</summary><div class="txt" style="white-space:pre-wrap">${esc(big(rp.body))}</div></details>`:''}
-  ${s.opportunities&&s.opportunities.length?`<h2>یافته‌های اسکنر (اطمینان بالا)</h2><ul class="list">${s.opportunities.map(o=>`<li><a href="/coins/${o.coin.toLowerCase()}/">${o.coin}</a> — ${esc(o.type)}<small>قیمت ${o.price}</small></li>`).join('')}</ul>`:''}
+  ${s.opportunities&&s.opportunities.length?`<h2>یافته‌های اسکنر (اطمینان بالا)</h2><ul class="list">${s.opportunities.map(o=>`<li><a href="/coins/${o.coin.toLowerCase()}/">${o.coin}</a> — ${esc(OP[o.type]||o.type)}<small>قیمت ${o.price}</small></li>`).join('')}</ul>`:''}
   ${s.narratives&&s.narratives.length?`<h2>روایت‌های داغ</h2><ul class="list">${s.narratives.map(n=>`<li>${esc(n.name.fa)}<small>${n.mentions_24h} تیتر · عملکرد ${n.perf_24h??'—'}%</small></li>`).join('')}</ul>`:''}
   ${s.headlines&&s.headlines.length?`<h2>تیترهای آن لحظه</h2><ul class="list">${s.headlines.map(h=>`<li dir="ltr"><a href="${esc(h.url)}" target="_blank" rel="noopener nofollow">${esc(h.title)}</a><small>${esc(h.source)}</small></li>`).join('')}</ul>`:''}
   ${s.channel&&s.channel.length?`<h2>آخرین پست‌های کانال</h2><ul class="list">${s.channel.map(p=>`<li><a href="/p/${p.id}/">${esc(p.title)}</a></li>`).join('')}</ul>`:''}`}
@@ -1496,6 +1576,11 @@ init().catch(e=>$('#out').innerHTML='<p class=note>هنوز هیچ عکس فور
 """
 
 
+DAYS_CSS = (".dys{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px;margin-top:16px}"
+            ".dys a{--c:#8d8f93;display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;border:1px solid var(--line);border-inline-start:3px solid var(--c);border-radius:12px;padding:11px 12px;color:var(--ink);background:rgba(255,255,255,.02)}"
+            ".dys a:hover{border-color:var(--c)}.dys b{font-size:.92rem;grid-column:1/-1}.dys span{color:var(--c);font-weight:700;font-size:.8rem;grid-column:1/-1}.dys small{color:var(--mute);font-size:.76rem;white-space:nowrap}"
+            ".dys .dy-bull{--c:#22c55e}.dys .dy-bear{--c:#f87171}.dys .dy-high_volatility{--c:#fbbf24}")
+REG_AR = {"bull": "صاعد", "bear": "هابط", "sideways": "عرضي / محايد", "high_volatility": "تقلب مرتفع"}
 REG_FA = {"bull": "صعودی", "bear": "نزولی", "sideways": "رنج / خنثی", "high_volatility": "نوسان بالا"}
 
 
@@ -1540,21 +1625,25 @@ def build_daily():
     by_day = {}
     for sl in slots:
         by_day[sl[:10]] = sl                       # last slot of each day
-    urls, days = [], sorted(by_day)
+    urls, days, cards = [], sorted(by_day), []
     for i, day in enumerate(days):
         try:
             sn = json.load(open(os.path.join(hd, f"{by_day[day]}.json"), encoding="utf-8"))
         except Exception:  # noqa: BLE001
             continue
+        rg, bt, fg = (sn.get("regime") or {}).get("regime"), (sn.get("prices") or {}).get("BTC") or {}, sn.get("fng")
+        cards.append(f'<a class="dy-{rg or "x"}" href="/daily/{day}/"><b class="num">{day}</b>'
+                     + (f'<span{tl_attrs({"ckb": IL["ckb"]["RG"].get(rg), "ar": REG_AR.get(rg), "en": IL["en"]["RG"].get(rg)})}>{e(REG_FA[rg])}</span>' if rg in REG_FA else "")
+                     + (f'<small class="num">BTC ${bt["price"]:,.0f}</small>' if bt.get("price") else "")
+                     + (f'<small{tl_attrs({"ckb": f"ترس و تەماع {fg}", "ar": f"الخوف والطمع {fg}", "en": f"Fear & greed {fg}"})}>ترس و طمع {fg}</small>' if fg is not None else "") + "</a>")
         nav = " · ".join(x for x in ((f'<a href="/daily/{days[i - 1]}/">← {days[i - 1]}</a>' if i else ""), '<a href="/daily/">همهٔ روزها</a>', (f'<a href="/daily/{days[i + 1]}/">{days[i + 1]} →</a>' if i + 1 < len(days) else "")) if x)
         body = (f'<div class="meta"><a href="/">خانه</a> / <a href="/daily/">گزارش روزانه</a> / {day}</div><h1>گزارش روزانهٔ بازار کریپتو — {day}</h1>'
                 f'<p class="note">عکس فوری {e(by_day[day])} UTC از «بازپخش بازار»؛ اعداد مربوط به همان لحظه است. <a href="/replay/">بازپخش تعاملی ←</a></p>'
                 + snap_html(sn) + f'<p class="note">{nav}</p><p class="note">آموزشی است، توصیهٔ مالی نیست.</p>')
         rp = ((sn.get("report") or {}).get("fa") or {})
         urls.append(page(f"daily/{day}/", f"گزارش روزانهٔ بازار کریپتو {day}", (rp.get("headline") or f"وضعیت بازار کریپتو در {day}")[:200], body))
-    hub = "<h1>گزارش روزانهٔ بازار کریپتو</h1><p class=\"txt\">آرشیو وضعیت روزانهٔ بازار: رژیم، ترس و طمع، قیمت‌ها، گزارش هوش مصنوعی و تیترها — از ۱ نوامبر ۲۰۲۶.</p><ul class=list>" + "".join(
-        f'<li><a href="/daily/{d}/">{d}</a></li>' for d in reversed(days)) + "</ul>"
-    urls.append(page("daily/", "گزارش روزانهٔ بازار کریپتو — آرشیو", "آرشیو گزارش روزانهٔ بازار کریپتو با داده‌های واقعی", hub))
+    hub = "<h1>گزارش روزانهٔ بازار کریپتو</h1><p class=\"txt\">آرشیو وضعیت روزانهٔ بازار: رژیم، ترس و طمع، قیمت‌ها، گزارش هوش مصنوعی و تیترها — از ۱ نوامبر ۲۰۲۶.</p><div class='dys'>" + "".join(reversed(cards)) + "</div>"
+    urls.append(page("daily/", "گزارش روزانهٔ بازار کریپتو — آرشیو", "آرشیو گزارش روزانهٔ بازار کریپتو با داده‌های واقعی", hub, f"<style>{DAYS_CSS}</style>"))
     print(f"daily pages: {len(urls)}")
     return urls
 
@@ -1611,6 +1700,8 @@ def build_feeds():
             when = fmt_date(it.get("at") or it.get("made") or "")
             block = f'<article class="txt" style="border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0">'
             ph = it.get("img") or it.get("photo") or ""
+            if ph.startswith("/data/feedimg/") and not img_dims(ph):
+                ph = ""                                      # the picture is not in the store (any more): no broken frame
             if ph.startswith(("https://", "/data/feedimg/")):
                 wh = img_dims(ph)
                 block += f'<img class="img" src="{e(ph)}" alt=""' + (f' width="{wh[0]}" height="{wh[1]}"' if wh else '') + ' loading="lazy" decoding="async" referrerpolicy="no-referrer">'
@@ -1619,7 +1710,7 @@ def build_feeds():
                 block += f'<details class="fd-ck" style="margin-top:10px"><summary>کوردی سۆرانی</summary><div lang="ckb" dir="rtl">{ckb}</div></details>'
             block += "</article>"
             cards.append(block)
-        head = OP.analysis_block(load, e, fmt_date) if path == "onchain/" else ""
+        head = OP.analysis_block(load, e, fmt_date, wh_attr) if path == "onchain/" else ""
         def fl(fa_, ckb_, en_, tag="span", cls="", ar_=None):
             c = f' class="{cls}"' if cls else ""
             return (f'<{tag}{c} data-fl="fa" lang="fa">{fa_}</{tag}><{tag}{c} data-fl="ckb" lang="ckb" hidden>{ckb_}</{tag}>'
@@ -1653,13 +1744,14 @@ def build_feeds():
         cards.append(f'<article class="txt dsr{"" if n < lim else " more"}"{"" if n < lim else " hidden"} '
                      'style="border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0">'
                      + (f'<picture><source srcset="{e(img[:-4])}.webp" type="image/webp">'
-                        f'<img class="img" src="{e(img)}" alt="" loading="lazy" decoding="async"></picture>'
+                        f'<img class="img" src="{e(img)}" alt=""{wh_attr(img)} loading="lazy" decoding="async"></picture>'
                         if img.startswith("/data/deepimg/") and img.endswith(".jpg") else "")
                      + f'<small class="note">{fmt_date(it.get("at", ""))}</small><div lang="fa" dir="rtl">{body}</div></article>')
     vt, vd = "پرونده‌های تحلیلی", "تحلیل عمیق مهم‌ترین رویدادهای روز کریپتو از دل گزارش معتبرترین رسانه‌های جهان، به پارسی"
     urls.append(page("dossier/", vt, vd, f'<div class="meta"><a href="/">خانه</a> / {vt}</div><h1>{vt}</h1><p class="note">{vd}</p>'
                      + ("".join(cards) or '<p class="note">هنوز پرونده‌ای منتشر نشده است.</p>')
-                     + ('<p><button class="btn2" id="dsrMore">نمایش پرونده‌های قدیمی‌تر</button></p>'
+                     + ('<style>#dsrMore{display:block;margin:18px auto;background:var(--acc);color:#000;border:0;border-radius:99px;padding:10px 22px;font:inherit;font-weight:800;cursor:pointer}</style>'
+                        '<p><button class="btn2" id="dsrMore">نمایش پرونده‌های قدیمی‌تر</button></p>'
                         '<script>(function(){var b=document.getElementById("dsrMore");if(!b)return;'
                         'b.onclick=function(){document.querySelectorAll(".dsr.more").forEach(function(x){x.hidden=false});b.remove()}})();</script>'
                         if len(cards) > lim else "") + '<p class="note">آموزشی است، توصیهٔ مالی نیست.</p>'))
@@ -2029,6 +2121,9 @@ def build_compare():
         return []
     top = [c for c, _ in sorted(dna.items(), key=lambda kv: -(kv[1]["raw"].get("qvol30") or 0))][:12]
     css = ".cmp{width:100%;border-collapse:collapse}.cmp td,.cmp th{padding:8px;border-bottom:1px solid var(--line);text-align:start}.num{direction:ltr;unicode-bidi:isolate}.win{color:#22c55e;font-weight:700}"
+    css_hub = (".cps{display:grid;grid-template-columns:repeat(auto-fill,minmax(164px,1fr));gap:8px;margin-top:14px}.cps a{display:flex;align-items:center;gap:6px;min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px 11px;color:var(--ink);background:rgba(255,255,255,.02)}"
+               ".cps a:hover{border-color:var(--acc)}.cps span{display:flex;margin-inline-end:4px}.cps img,.cps s{width:22px;height:22px;border-radius:50%;background:#111;flex:0 0 auto}.cps span>*+*{margin-inline-start:-7px;box-shadow:0 0 0 2px #0b0b0d}"
+               ".cps s{display:grid;place-items:center;text-decoration:none;font-size:.7rem;color:var(--mute)}.cps b{font-family:'Space Grotesk',Vazirmatn,sans-serif;font-size:.88rem}.cps i{font-style:normal;color:var(--mute);font-size:.76rem}")
     rows = [("price", "قیمت (دلار)", 0), ("ret7", "بازده ۷ روز ٪", 1), ("ret30", "بازده ۳۰ روز ٪", 1), ("ret90", "بازده ۹۰ روز ٪", 1), ("vol30", "نوسان ۳۰ روزه ٪ (کمتر = آرام‌تر)", -1),
             ("taker7", "سهم خریداران ٪", 1), ("funding_ann", "فاندینگ سالانه ٪", 0), ("commits30", "کامیت‌های ۳۰ روز", 1), ("corr_btc", "همبستگی با BTC", 0), ("from_high", "فاصله از سقف ۱۰۰۰ روزه ٪", 1)]
     urls = []
@@ -2057,10 +2152,16 @@ def build_compare():
                     '<p class="note">برنده در هر ردیف فقط بر اساس همان معیار مشخص شده است؛ این مقایسه آموزشی است و توصیهٔ مالی نیست.</p>')
             urls.append(page(f"compare/{a.lower()}-vs-{b.lower()}/", f"{a} یا {b}؟ مقایسهٔ {NAMES.get(a, a)} و {NAMES.get(b, b)}",
                              f"مقایسهٔ داده‌محور {a} و {b}: بازده، نوسان، سهم خریداران، فاندینگ، فعالیت توسعه، همبستگی و DNA بازار", body, f"<style>{css}</style>"))
+    def _pic(c):
+        return (f'<img src="/data/logos/{c}.png" alt="" width="22" height="22" loading="lazy" decoding="async">'
+                if os.path.exists(os.path.join(ROOT, "data", "logos", c + ".png")) else f'<s aria-hidden="true">{e(c[0])}</s>')
+
     def _hub(h1, sep):
-        return f"<h1>{h1}</h1><ul>" + "".join(f'<li><a href="{u}">{e(u.rsplit("/", 2)[-2].upper().replace("-VS-", sep))}</a></li>' for u in urls) + "</ul>"
+        pairs = [u.rsplit("/", 2)[-2].upper().split("-VS-") for u in urls]
+        return f'<h1>{h1}</h1><div class="cps">' + "".join(
+            f'<a href="{u}"><span>{_pic(a)}{_pic(b)}</span><b>{e(a)}</b> <i>{sep.strip()}</i> <b>{e(b)}</b></a>' for u, (a, b) in zip(urls, pairs)) + "</div>"
     hub = tri3(_hub("مقایسهٔ ارزها", " یا "), _hub("بەراوردی دراوەکان", " یان "), _hub("Compare coins", " vs "))
-    urls.append(page("compare/", "مقایسهٔ ارزهای دیجیتال", "مقایسهٔ داده‌محور ارزهای پرحجم با DNA بازار", hub, f"<style>{css}</style>"))
+    urls.append(page("compare/", "مقایسهٔ ارزهای دیجیتال", "مقایسهٔ داده‌محور ارزهای پرحجم با DNA بازار", hub, f"<style>{css_hub}</style>"))
     print(f"compare pages: {len(urls)}")
     return urls
 
@@ -2102,7 +2203,7 @@ def build_indicators():
             extra = f'<p>اکنون: ارزش منصفانه {pl["fair"]:,.0f} دلار، قیمت {pl["price"]:,.0f} دلار ({pl["dev_pct"]:+.1f}٪) — به‌روزرسانی {e(kind_.get("updated_at", "")[:16])} UTC</p>'
         if it["id"] == "kurdistani-style-cycle" and kind_.get("style_cycle"):
             sc = kind_["style_cycle"]
-            extra = f'<p>اکنون: فاز {e(sc["phase"])}، Bull-Bear {sc["bull_bear"]}، NUPL {sc["nupl"]}، MVRV {sc["mvrv"]} — {e(sc["date"])}</p>'
+            extra = f'<p>اکنون: فاز {e(SF.phase(sc["phase"], "fa"))}، Bull-Bear {sc["bull_bear"]}، NUPL {sc["nupl"]}، MVRV {sc["mvrv"]} — {e(sc["date"])}</p>'
         ld = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": it["name"], "applicationCategory": "FinanceApplication",
               "operatingSystem": "Web" if it["access"] == "on-site" else "TradingView (Pine Script)", "description": it["t"]["en"]["sum"], "url": it["url"], "image": f"{SITE}/assets/tv-{it['tv']}.webp",
               "author": {"@type": "Person", "name": "Omid Dabbaghchi Mokri (Coin_Kurd)", "url": "https://www.tradingview.com/u/Coin_Kurd/"},
@@ -2150,8 +2251,9 @@ LANG_JS = ("(function(){var L;try{L=localStorage.getItem('ck_lang')}catch(e){}if
            "document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('#langs button[data-l],.ek-lang button[data-l]');if(b){ev.preventDefault();ev.stopPropagation();ap(b.getAttribute('data-l'))}},true);"
            "window.EKSET=ap;ap(L)})();")
 LSW = '<div class="lsw"><button data-l="ckb">کوردی</button><button data-l="fa">فارسی</button><button data-l="en">English</button></div>'
-LEARN_CSS = (".lsw{display:flex;gap:6px;margin:6px 0 14px}.lsw button{background:none;border:1px solid var(--line);color:var(--mute);border-radius:99px;padding:5px 12px;cursor:pointer;font:inherit;font-size:.82rem}"
-             ".lsw button.on{background:var(--acc);border-color:var(--acc);color:#000;font-weight:800}"
+LSW_CSS = (".lsw{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}.lsw button{background:none;border:1px solid var(--line);color:var(--mute);border-radius:99px;padding:5px 12px;cursor:pointer;font:inherit;font-size:.82rem}"
+           ".lsw button.on{background:var(--acc);border-color:var(--acc);color:#000;font-weight:800}")
+LEARN_CSS = (LSW_CSS +
              ".gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;margin-top:12px}.gt{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card)}"
              ".gt h3{margin:0 0 6px;font-size:1rem}.gt p{margin:0;color:#d6d6d0;font-size:.88rem;line-height:1.85}.gt a.more{font-size:.78rem}.gch{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}"
              ".gch button{background:none;border:1px solid var(--line);color:var(--mute);border-radius:99px;padding:4px 11px;cursor:pointer;font:inherit;font-size:.8rem}.gch button.on{border-color:var(--acc);color:var(--ink);background:rgba(247,147,26,.14)}"
@@ -2196,7 +2298,7 @@ def channel_examples(kws, n=5):
     return out
 
 
-LIB_CSS = """
+LIB_CSS = LSW_CSS + """
 .lbbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0 6px}
 .lbbar input{flex:1 1 220px;min-width:0;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:99px;padding:9px 14px;color:inherit;font:inherit}
 .lbch{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 16px}

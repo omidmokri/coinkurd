@@ -25,7 +25,7 @@
 .fp{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:center}
 .fp-fig svg{width:100%;max-width:520px;height:auto;display:block;margin:0 auto}
 .fp-fig .ax{stroke:rgba(255,255,255,.1)}.fp-fig .ring{fill:none;stroke:rgba(255,255,255,.08)}.fp-fig .ring.mid{stroke:rgba(247,147,26,.22);stroke-dasharray:3 4}
-.fp-fig .lb{fill:#cfcfc8;font:600 11px Vazirmatn,sans-serif}.fp-fig .lv{fill:#8d8f93;font:500 10px 'Space Grotesk',monospace}
+.fp-fig .lb{fill:#cfcfc8;font:600 11px Vazirmatn,sans-serif}.fp-fig .lv{fill:#8d8f93;font:500 10px 'Space Grotesk',Vazirmatn,monospace}
 .fp-fig .sh{transition:d .5s,opacity .3s}.fp-fig .dot{transition:cx .5s,cy .5s}
 .fp-leg{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}.fp-leg i{width:22px;height:4px;border-radius:2px;flex:0 0 auto}
 .fp-leg b{font-family:var(--mono)}.fp-leg small{color:var(--mute);margin-inline-start:auto}
@@ -33,6 +33,8 @@
 .fp-pick button.on{border-color:var(--c2,#2dd4bf);color:#fff;background:rgba(45,212,191,.12)}
 @media(max-width:760px){.fp{grid-template-columns:1fr}.fp-fig .lb{font-size:14px}.fp-fig .lv{font-size:12px}}
 @media(max-width:600px){.gene{grid-template-columns:110px 1fr 44px}#helix{height:340px}}
+/* places held until their content arrives by script, so nothing jumps under the reader (Omid Dabbaghchi Mokri, 2026-12-25) */
+.pick:empty{min-height:46px}#who:empty{min-height:35px}#code:empty{min-height:29px}#genes:empty{min-height:570px}#similar:empty{min-height:309px}#card:empty{min-height:554px}@media(max-width:760px){#genes:empty{min-height:604px}#similar:empty{min-height:490px}}
 </style>
 <link rel="stylesheet" href="/assets/chrome.css?v=55"><meta name="referrer" content="strict-origin-when-cross-origin"></head>
 <body>

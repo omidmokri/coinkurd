@@ -341,7 +341,7 @@
       return '<a class="ob-tab' + (p.k === key || (p.k === 'rare' && /^r_/.test(key)) ? ' on' : '') + '" href="' + p.path + '"' + (p.k === key ? ' aria-current="page"' : '') + '>' + OB.icon(p.ic) + '<span>' + esc(T('tab_' + p.k)) + '</span></a>';
     }).join('');
     root.innerHTML = '<div class="ob-top"><nav class="ob-tabs" aria-label="' + esc(T('nav')) + '">' + tabs + '</nav>' +
-      '<a class="ob-all" href="/charts/">' + OB.icon('grid') + '<span>' + esc(T('all')) + '</span></a></div><div class="ob-view" id="ob-view"></div>';
+      '<a class="ob-all" href="/charts/" aria-label="' + esc(T('all')) + '">' + OB.icon('grid') + '<span>' + esc(T('all')) + '</span></a></div><div class="ob-view" id="ob-view"></div>';
     root.setAttribute('dir', OB.rtl() ? 'rtl' : 'ltr');
     /* on a phone the row still scrolls sideways: bring the page's own tab to the middle */
     var nav = $('.ob-tabs', root), on = $('.ob-tab.on', root);

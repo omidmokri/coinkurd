@@ -68,7 +68,7 @@ jobs:
           for d in old new; do (cd $d/android; KEYSTORE=/tmp/test.p12 KS_PASS=testpass OUT=/tmp/b-$d bash build.sh | tail -4; cp /tmp/b-$d/entekhab-v*.apk /tmp/$d.apk); done
           ls -l /tmp/old.apk /tmp/new.apk
       - name: Sign-in, update and passkeys on the emulator
-        uses: reactivecircus/android-emulator-runner@v2
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d  # v2.38.0, by its commit: a moved tag cannot bring other code in
         with:
           api-level: 36
           arch: x86_64

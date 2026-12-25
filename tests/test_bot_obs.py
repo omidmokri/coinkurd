@@ -146,10 +146,11 @@ check(all(f in chrome.STATIC for f in BO.folders()), "chrome.STATIC refreshes th
 feat = {h: k for h, k, x in KB.FEATURES}
 check(feat.get("/charts/") == ["obs"] and "obs" in feat.get("/charts/liquidation-heatmap/", []), "the assistant knows the section and its bot door")
 check(all(h in chrome.CSP for h in ("fapi.binance.com", "api.bybit.com", "www.okx.com", "api.bitget.com", "api.hyperliquid.xyz", "api.gateio.ws")), "the CSP allows the six exchanges the charts read")
-check(all(("/" + f + "/") in feat for f in BO.folders()), "the assistant's feature list has every page of the section")
+own = [f for f in BO.folders() if not f.startswith("krd/")]   # /krd/charts/… is the Sorani copy of a page already listed
+check(all(("/" + f + "/") in feat for f in own), "the assistant's feature list has every page of the section")
 import build_assistant as BA  # noqa: E402
 known = {h for h, t, d, k in BA.EXTRA_PAGES} | nav
-check(all(("/" + f + "/") in known for f in BO.folders()), "every page of the section has a title the assistant can show (menu or its own list)")
+check(all(("/" + f + "/") in known for f in own), "every page of the section has a title the assistant can show (menu or its own list)")
 check(all(len(k) >= 4 for h, t, d, k in BO.catalog()), "every chart has search words in more than one language")
 print(f"\nbot_obs: {len(FAILS)} failures")
 sys.exit(1 if FAILS else 0)

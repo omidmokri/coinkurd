@@ -121,7 +121,7 @@
       if (!price && j.c && j.c.BTC) { price = j.c.BTC.p; values(); }
       if (j.h && j.h.n) [].forEach.call(d.querySelectorAll('[data-height]'), function (b) { b.textContent = j.h.n.toLocaleString('en-US'); });
     }).catch(function () { });
-    if (w.liveRefresh) w.liveRefresh(); else { var s = d.createElement('script'); s.src = '/assets/live.js'; d.body.appendChild(s); }
+    if (w.liveRefresh) w.liveRefresh(); else { var s = d.createElement('script'); s.src = '/assets/live.js?v=2'; d.body.appendChild(s); }
     setInterval(function () { var v = +probe.dataset.v; if (v > 0 && v !== price) { price = v; values(); } }, 2000);
     values();
   }
