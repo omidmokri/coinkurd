@@ -1722,3 +1722,32 @@ html[dir=rtl] #pro .pm-tfh.fold .pm-tfch,#pro [dir=rtl] .pm-tfh.fold .pm-tfch{tr
 .pm-wvr canvas{width:120px;height:92px;border-radius:10px;background:var(--pm-bg,#0b0b0c)}
 .pm-wvr b{display:block;font-size:14.5px}.pm-wvr span{font-size:13px;line-height:1.75;color:var(--mute)}
 @media(max-width:700px){.pm-wvk{grid-template-columns:minmax(0,1fr)}.pm-wvr{grid-template-columns:96px minmax(0,1fr)}.pm-wvr canvas{width:96px;height:74px}}
+
+/* «جان روند» (Trend Life): its line in the legend. Omid Dabbaghchi Mokri, 2026-12-25 */
+.pm-lf{display:flex;margin:1px 0 2px -4px}
+.pm-lf>div{display:flex;flex-wrap:wrap;align-items:center;gap:3px 10px;max-width:100%;box-sizing:border-box;padding:3px 9px 3px 4px;border-radius:8px;background:color-mix(in srgb,var(--pm-bg,#000) 76%,transparent);font-family:Vazirmatn,"Space Grotesk",sans-serif;font-size:12.5px;line-height:1.5;color:#c9ccd3}
+.pm-lf>div[dir=rtl]{padding:3px 4px 3px 9px}
+#pro.pm-light .pm-lf>div{color:#3a3d45}
+#pro .pm-leg .pm-lf b{font-weight:700;font-size:12.5px;padding:1px 7px;border-radius:5px;font-variant-numeric:tabular-nums}
+.pm-lf em{font-style:normal}.pm-lf bdi{font-variant-numeric:tabular-nums}
+.pm-lf .g{display:inline-flex;align-items:center;gap:4px}
+.pm-lf .g i{width:7px;height:13px;border-radius:2px}
+.pm-lf .s{display:none}.pm-lf .n{opacity:.72}
+@media(max-width:900px){.pm-lf .w,.pm-lf .n{display:none}.pm-lf .s{display:inline}}
+@media(max-width:700px){.pm-lf .t{display:none}.pm-lf>div{font-size:11.5px;gap:2px 8px}#pro .pm-leg .pm-lf b{font-size:11.5px;padding:0 6px}}
+.pm-small .pm-lf .w,.pm-small .pm-lf .n{display:none}.pm-small .pm-lf .s{display:inline}.pm-tiny .pm-lf{display:none}
+/* «جان روند» (Trend Life): the record table in its guide, and its settings. Omid Dabbaghchi Mokri, 2026-12-25 */
+.pm-lfr{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:4px 0 12px}
+.pm-lfr b{display:block;font-size:14px;margin-bottom:6px}
+.pm-lfr table{width:100%;border-collapse:collapse;font-size:13px}
+.pm-lfr th{font-weight:500;color:var(--mute);text-align:start;padding:3px 0}
+.pm-lfr td{padding:5px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.pm-lfr i{display:inline-block;width:9px;height:16px;border-radius:2px;margin-inline-end:3px;vertical-align:-3px}
+.pm-lfr td span{margin-inline-start:6px}
+.pm-lfs{display:flex;flex-direction:column;gap:16px}
+.pm-lfz>span{display:block;font-size:13px;margin-bottom:6px}
+.pm-lfz small{display:block;margin-top:7px;font-size:12.5px;line-height:1.7;color:var(--mute)}
+#pro:not(.pm-light) .pm-lfs{color-scheme:dark}
+.pm-lfs .pm-checks{gap:11px;font-size:13.5px}
+.pm-lfs .pm-checks label{align-items:center;gap:9px;cursor:pointer}
+.pm-lfs .pm-checks input{width:17px;height:17px;accent-color:var(--acc);flex:0 0 auto}
