@@ -1347,14 +1347,15 @@
   }
   function d3Ready(sc) {
     return new Promise(function (res) {
-      var t0 = Date.now();
+      var t0 = Date.now(), okAt = 0;
       (function poll() {
         if (cur !== sc) return res(false);
         var w = tvWin(), st = null; try { st = w && w.PRO && w.PRO.m3d && w.PRO.m3d.state(); } catch (e) { }
         var busy = true; try { var ld = w.document.querySelector('.m3d-load'); busy = !!(ld && ld.classList.contains('on')); } catch (e) { }
         var want = sc.d3mode === true ? 'many' : sc.d3mode || 'one';   /* the view asked for, drawn, and no loading bar or message over it */
-        if (st && !st.err && !busy && st.mode === want && ((st.q && st.q.build > 0) || st.labels > 0)) return setTimeout(function () { res(cur === sc); }, 2500);
-        if (Date.now() - t0 > 40000) return res(false); setTimeout(poll, 600);
+        var good = st && !st.err && !busy && st.mode === want && ((st.q && st.q.build > 0) || st.labels > 0);
+        if (!good) okAt = 0; else if (!okAt) okAt = Date.now(); else if (Date.now() - okAt > 4000) return setTimeout(function () { res(cur === sc); }, 1200);   /* calm for 4 s: a mode's own reading has started and ended */
+        if (Date.now() - t0 > 45000) return res(false); setTimeout(poll, 600);
       })();
     });
   }
