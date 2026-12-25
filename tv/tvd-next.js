@@ -1366,7 +1366,8 @@
       (function poll() {
         if (cur !== sc) return res(false);
         var c = viewCell(tvWin());
-        if (c) { var b = c.bars[c.bars.length - 1] || {}, t = b.t || b.time, cl = b.c != null ? b.c : b.close; if (cl > 0 && t) { var dd = MONF.format(new Date((t > 1e12 ? t : t * 1000))); sc.desc = 'آخرین قیمت: ' + px(cl) + ' تومان، ' + dd; sc.kicker = 'به تومان، قیمت ' + dd; return res(true);   /* the day shows on the phone too */ } }
+        if (c) { var b = c.bars[c.bars.length - 1] || {}, t = b.t || b.time, cl = b.c != null ? b.c : b.close; if (cl > 0 && t && Date.now() - (t > 1e12 ? t : t * 1000) > 12 * 864e5) return res(false);   /* a price older than 12 days is not news: the scene is skipped */
+        if (cl > 0 && t) { var dd = MONF.format(new Date((t > 1e12 ? t : t * 1000))); sc.desc = 'آخرین قیمت: ' + px(cl) + ' تومان، ' + dd; sc.kicker = 'به تومان، قیمت ' + dd; return res(true);   /* the day shows on the phone too */ } }
         if (Date.now() - t0 > 20000) return res(false); setTimeout(poll, 600);
       })();
     });
