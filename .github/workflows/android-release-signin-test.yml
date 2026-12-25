@@ -16,6 +16,10 @@ jobs:
   emulator:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        gpu: [swiftshader_indirect -feature -Vulkan, swangle_indirect]
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: "app\nandroid" }
@@ -32,5 +36,7 @@ jobs:
           arch: x86_64
           target: google_apis
           profile: pixel_6
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          ram-size: 4096M
+          disable-animations: true
+          emulator-options: -no-window -gpu ${{ matrix.gpu }} -noaudio -no-boot-anim -camera-back none
           script: python3 android/release-signin-test.py "$OLD" "$NEW"

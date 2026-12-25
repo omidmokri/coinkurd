@@ -9,6 +9,8 @@ def adb(*a, t=60):
     try: return subprocess.run(['adb', *a], capture_output=True, timeout=t).stdout.decode('utf-8', 'replace')
     except subprocess.TimeoutExpired: return ''
 def sh(c, t=60): return adb('shell', c, t=t)
+def alive(when):
+    if adb('get-state', t=20).strip() != 'device': print('STOP: the emulator itself died', when, '(not measured)', flush=True); sys.exit(3)
 def say(ok, m): print('RESULT', 'ok  ' if ok else 'FAIL', m, flush=True); ok or bad.append(m)
 def front(): return (re.search(r'topResumedActivity=\S+ \S+ (\S+)', sh('dumpsys activity activities')) or [0, '?'])[1]
 def nodes():
@@ -27,10 +29,12 @@ def find(rx, tries=14, scroll=True):
         time.sleep(2)
     print('not found:', rx, '| on the screen:', [t for t, b in last if t][:40], flush=True)
 def tap(hit): b = hit[1]; sh(f'input tap {(b[0]+b[2])//2} {(b[1]+b[3])//2}')
-def me(): sh(f"am start -n {P}/.MainActivity -a android.intent.action.VIEW -d 'https://entekhab.net/me/'"); time.sleep(22)
+def me(): sh(f"am start -n {P}/.MainActivity -a android.intent.action.VIEW -d 'https://entekhab.net/me/'"); time.sleep(22); alive('with the site open')
 def ver(): return (re.search(r'versionName=(\S+)', sh(f'dumpsys package {P}')) or [0, '-'])[1]
 def first(): return (re.search(r'firstInstallTime=(.*)', sh(f'dumpsys package {P}')) or [0, '-'])[1].strip()
 
+# the runner has no graphics card and the emulator dies on the site's 3D background: 3D off in the WebView, all else as on a phone
+sh("echo '_ --disable-webgl --disable-3d-apis --disable-gpu-rasterization' > /data/local/tmp/webview-command-line")
 print(adb('shell', 'dumpsys webviewupdate').split('Current WebView package')[-1].splitlines()[0])
 print(adb('install', OLD, t=120).strip()); v, f = ver(), first(); say(v == '1.4.1', f'older version installed: {v}')
 sh('svc power stayon true'); me()
