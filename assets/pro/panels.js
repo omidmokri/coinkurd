@@ -78,17 +78,19 @@
      symbols only, and its headers live in W.lay.site, matched against it every time it is drawn. */
   function isSec(x) { return typeof x === 'string' && x.charAt(0) === '§'; }
   function layout() {
-    if (W.cur === 'site') {
-      var syms = siteList(), lay = (W.lay && Array.isArray(W.lay.site)) ? W.lay.site : [], seen = {}, out = [];
-      lay.forEach(function (x) { if (isSec(x)) out.push(x); else if (syms.indexOf(x) >= 0 && !seen[x]) { seen[x] = 1; out.push(x); } });
-      syms.forEach(function (x) { if (!seen[x]) { seen[x] = 1; out.push(x); } });
-      return out;
-    }
+    if (W.cur === 'site') return siteLayout();
     if (editable()) return ((W.lists[W.cur | 0] || {}).s || []).slice();
     return listSyms();
   }
+  function siteLayout() {
+    var syms = siteList(), lay = (W.lay && Array.isArray(W.lay.site)) ? W.lay.site : [], seen = {}, out = [];
+    lay.forEach(function (x) { if (isSec(x)) out.push(x); else if (syms.indexOf(x) >= 0 && !seen[x]) { seen[x] = 1; out.push(x); } });
+    syms.forEach(function (x) { if (!seen[x]) { seen[x] = 1; out.push(x); } });
+    return out;
+  }
+  function setSiteLayout(a) { W.lay = W.lay || {}; W.lay.site = a; var syms = a.filter(function (x) { return !isSec(x); }); if (syms.join() !== siteList().join()) setSiteList(syms); else saveW(); }
   function setLayout(a) {
-    if (W.cur === 'site') { W.lay = W.lay || {}; W.lay.site = a; var syms = a.filter(function (x) { return !isSec(x); }); if (syms.join() !== siteList().join()) setSiteList(syms); else saveW(); }
+    if (W.cur === 'site') setSiteLayout(a);
     else if (editable()) { var L = W.lists[W.cur | 0]; if (L) { L.s = a; saveW(); } }
   }
   function sections() { return layout().filter(isSec); }
@@ -108,7 +110,16 @@
     if (W.cur === 'site') setSiteList(siteList().filter(function (x) { return x !== sym; }));
     else if (editable()) { var L = W.lists[W.cur | 0]; if (L) L.s = L.s.filter(function (x) { return x !== sym; }); saveW(); }
   }
-  P.watchSyms = function () { return siteList(); };
+  P.watchSyms = function () { return siteLayout().filter(function (x) { return !isSec(x) && (!P.hasLogo || P.hasLogo(x)); }); };
+  /* «My watchlist» changed from the symbol search (Omid Dabbaghchi Mokri): one press adds or removes a market, and the rows
+     can be put in another order; the panel beside the chart shows the same list at once */
+  P.watchHas = function (s) { return siteList().indexOf(s) >= 0; };
+  P.watchToggle = function (s) {
+    if (!A.SYM_RE.test(s)) return false;
+    var a = siteList(), i = a.indexOf(s); if (i >= 0) a.splice(i, 1); else a.push(s);
+    setSiteList(a); if (curBox && curBox.isConnected) drawWatch(curBox); return i < 0;
+  };
+  P.watchOrder = function (dom) { setSiteLayout(mergeOrder(siteLayout(), dom)); if (W.cur === 'site' && W.sort) { W.sort = null; saveW(); } if (curBox && curBox.isConnected) drawWatch(curBox); };
   /* Alt+W, as on TradingView (Omid Dabbaghchi Mokri): the chart's symbol goes into the watchlist that is open */
   P.watchAddCur = function (s) { if (!A.SYM_RE.test(s)) return; if (!editable()) { var mine = siteList(); if (mine.indexOf(s) < 0) { mine.push(s); setSiteList(mine); } A.toast(T('added', { n: P.pair(s) }) + ' · ' + T('myList')); return; }   /* an automatic list takes no coin: it goes into My watchlist */ if (layout().indexOf(s) < 0) { addTo(s); W.ff = null; saveW(); if (curBox) drawWatch(curBox); } A.toast(T('added', { n: P.pair(s) })); };
   var curBox = null;
@@ -173,7 +184,7 @@
   }
   P._scr = { row: scrRow, filter: scrFilter, sort: scrSort };          /* for the tests */
   /* the screener (screener.js) works from these */
-  P._wlh = { want: want, label: label, fmtP: fmtP, siteList: siteList, setSiteList: setSiteList, curQ: curQ, isLocalQ: isLocalQ, irCtx: irCtx, isSec: isSec, siteMarket: siteMarket,
+  P._wlh = { press: function (e, row, wl, o) { rowPress(e, row, wl, null, o); }, grip: function () { return GRIP; }, dragging: function () { return dragOn; }, want: want, label: label, fmtP: fmtP, siteList: siteList, setSiteList: setSiteList, curQ: curQ, isLocalQ: isLocalQ, irCtx: irCtx, isSec: isSec, siteMarket: siteMarket,
     allb: function () { return ALLB; }, setAllb: function (u) { ALLB = u || []; }, redraw: function () { if (curBox && curBox.isConnected) drawWatch(curBox); } };
   P.screener = function () {
     var Q = curQ(), LOC = isLocalQ(Q), IRC = irCtx();
@@ -299,18 +310,20 @@
   /* ---- reorder by hand (owner 2026-12-13): drag a row by its grip, on a phone too; «move up / down» in its menu.
      A user list keeps the new order in its layout (headers included); a built-in list keeps it in W.ord. */
   var GRIP = '<svg viewBox="0 0 10 16" width="8" height="14" fill="currentColor"><circle cx="2.5" cy="3" r="1.4"/><circle cx="7.5" cy="3" r="1.4"/><circle cx="2.5" cy="8" r="1.4"/><circle cx="7.5" cy="8" r="1.4"/><circle cx="2.5" cy="13" r="1.4"/><circle cx="7.5" cy="13" r="1.4"/></svg>';
+  /* rows not on screen (a folded section, a coin without its logo) stay right after what came before them */
+  function mergeOrder(old, dom) {
+    var out = dom.slice(), inOut = {}; out.forEach(function (x) { inOut[x] = 1; });
+    old.forEach(function (x, i) {
+      if (inOut[x]) return;
+      var j = i - 1; while (j >= 0 && !inOut[old[j]]) j--;
+      var at = j < 0 ? 0 : out.indexOf(old[j]) + 1; out.splice(at, 0, x); inOut[x] = 1;
+    });
+    return out;
+  }
   function commitOrder(wl, box) {
     var dom = $$('.pm-wr, .pm-wsec', wl).map(function (e) { return e.getAttribute('data-s') || e.getAttribute('data-sec'); });
     if (editable()) {
-      var old = layout(), out = dom.slice(), inOut = {};
-      out.forEach(function (x) { inOut[x] = 1; });
-      /* rows not on screen (a folded section, a coin without its logo) stay right after what came before them */
-      old.forEach(function (x, i) {
-        if (inOut[x]) return;
-        var j = i - 1; while (j >= 0 && !inOut[old[j]]) j--;
-        var at = j < 0 ? 0 : out.indexOf(old[j]) + 1; out.splice(at, 0, x); inOut[x] = 1;
-      });
-      setLayout(out);
+      setLayout(mergeOrder(layout(), dom));
     } else {
       W.ord = W.ord || {}; var k = String(W.cur), base = listSyms(), on = {};
       dom.forEach(function (x) { on[x] = 1; });
@@ -319,23 +332,24 @@
     rows(box);
   }
   var dragOn = false, dragEnd = 0;
-  function rowPress(e, row, wl, box) {
+  /* o: the same drag for another list of rows ({ items: their selector, sc: what scrolls, done: called with the new order }) */
+  function rowPress(e, row, wl, box, o) {
     if (e.button > 0 || dragOn) return;
-    var t = e.target; if (t.closest && t.closest('.pm-wf, .pm-wx')) return;
+    var t = e.target; if (t.closest && t.closest('.pm-wf, .pm-wx, .pm-star')) return;
     var grip = t.closest && t.closest('.pm-wg'), touch = e.pointerType === 'touch' || e.pointerType === 'pen';
-    if (grip) { dragRow(e, row, wl, box); return; }
+    if (grip) { dragRow(e, row, wl, box, o); return; }
     var pid = e.pointerId, x0 = e.clientX, y0 = e.clientY, D = document, tm = null;
     function off() { clearTimeout(tm); D.removeEventListener('pointermove', mv); D.removeEventListener('pointerup', off); D.removeEventListener('pointercancel', off); }
     function mv(ev) {
       if (ev.pointerId !== pid) return;
       var d = Math.max(Math.abs(ev.clientX - x0), Math.abs(ev.clientY - y0));
       if (touch) { if (d > 8) off(); return; }                 /* a swipe on a phone scrolls the list */
-      if (d > 5) { off(); dragRow(ev, row, wl, box); }
+      if (d > 5) { off(); dragRow(ev, row, wl, box, o); }
     }
-    if (touch) tm = setTimeout(function () { off(); try { navigator.vibrate && navigator.vibrate(12); } catch (er) { } dragRow({ clientY: y0, pointerId: pid, button: 0, preventDefault: function () { } }, row, wl, box); }, 320);
+    if (touch) tm = setTimeout(function () { off(); try { navigator.vibrate && navigator.vibrate(12); } catch (er) { } dragRow({ clientY: y0, pointerId: pid, button: 0, preventDefault: function () { } }, row, wl, box, o); }, 320);
     D.addEventListener('pointermove', mv); D.addEventListener('pointerup', off); D.addEventListener('pointercancel', off);
   }
-  function dragRow(e, row, wl, box) {
+  function dragRow(e, row, wl, box, o) {
     if (e.button > 0 || !row) return;
     e.preventDefault();
     var moved = false, y0 = e.clientY, timer = null, lastY = e.clientY;
@@ -343,14 +357,14 @@
     var pid = e.pointerId, D = document;
     dragOn = true; row.classList.add('pm-drag'); wl.classList.add('pm-dragging');
     function place(y) {
-      var items = $$('.pm-wr, .pm-wsec', wl).filter(function (x) { return x !== row; }), before = null;
+      var items = $$(o ? o.items : '.pm-wr, .pm-wsec', wl).filter(function (x) { return x !== row; }), before = null;
       for (var i = 0; i < items.length; i++) { var r = items[i].getBoundingClientRect(); if (y < r.top + r.height / 2) { before = items[i]; break; } }
       if (before) { if (row.nextElementSibling !== before) { wl.insertBefore(row, before); moved = true; } }
-      else if (wl.lastElementChild !== row) { wl.appendChild(row); moved = true; }
+      else if (items.length && items[items.length - 1].nextElementSibling !== row) { wl.insertBefore(row, items[items.length - 1].nextElementSibling); moved = true; }
     }
     function edge() {                                   /* near the top or bottom edge the list scrolls by itself */
-      var r = wl.getBoundingClientRect(), d = lastY < r.top + 28 ? -8 : lastY > r.bottom - 28 ? 8 : 0;
-      if (d) { wl.scrollTop += d; place(lastY); }
+      var sc = o ? o.sc : wl, r = sc.getBoundingClientRect(), d = lastY < r.top + 28 ? -8 : lastY > r.bottom - 28 ? 8 : 0;
+      if (d) { sc.scrollTop += d; place(lastY); }
     }
     function mv(ev) { if (ev.pointerId !== pid) return; ev.preventDefault(); lastY = ev.clientY; if (Math.abs(ev.clientY - y0) > 3) place(ev.clientY); }
     function tmv(ev) { if (ev.cancelable) ev.preventDefault(); }   /* a finger that drags a row does not scroll the page */
@@ -361,6 +375,7 @@
       clearInterval(timer); D.removeEventListener('pointermove', mv); D.removeEventListener('pointerup', end); D.removeEventListener('pointercancel', end); D.removeEventListener('touchmove', tmv, { passive: false });
       row.classList.remove('pm-drag'); wl.classList.remove('pm-dragging'); dragOn = false; dragEnd = Date.now();
       D.addEventListener('click', clk, true); setTimeout(function () { D.removeEventListener('click', clk, true); }, 60);
+      if (moved && o) return void o.done();
       if (moved) { if (W.sort) { W.sort = null; saveW(); } commitOrder(wl, box); }
     }
     D.addEventListener('pointermove', mv, { passive: false }); D.addEventListener('pointerup', end); D.addEventListener('pointercancel', end); D.addEventListener('touchmove', tmv, { passive: false });

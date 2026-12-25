@@ -2702,7 +2702,7 @@
     var ty = k === 'perp' ? 'sk_perp' : k === 'fut' ? 'sk_fut' : k === 'fx2' || k === 'fxr' ? 'sk_fx' : k === 'ir' ? (g === 'goldfund' || g === 'silverfund' ? 'sk_ifund' : g === 'silver' ? 'sk_silver' : g === 'gold' || g === 'coin' ? 'sk_metal' : g === 'fx' ? 'sk_cur' : 'sk_spot') :
       k === 'gm' ? (g === 'stock' ? 'sk_stock' : g === 'commodity' ? 'sk_cmd' : I.dom ? 'sk_dom' : 'sk_idx') : 'sk_spot';
     var ex = k === 'usdt' || k === 'xq' ? 'Binance' : k === 'bs' ? 'Bitstamp' : k === 'perp' ? 'Binance Futures' : k === 'fut' ? 'Bybit' : k === 'irt' ? 'Binance × tgju' :
-      k === 'fiat' ? 'Binance × ' + T('refRate') : k === 'fxr' ? T('refRate') : k === 'fx2' ? (P.fx2Source ? P.fx2Source(x) : T('refRate')) : k === 'ir' ? 'tgju' : k === 'gm' ? (I.dom ? 'entekhab · CoinGecko' : 'entekhab') : I.src || '';
+      k === 'fiat' ? 'Binance × ' + T('refRate') : k === 'fxr' ? T('refRate') : k === 'fx2' ? (P.fx2Source ? P.fx2Source(x) : T('refRate')) : k === 'ir' ? 'tgju' : k === 'gm' ? (I.dom ? 'CoinGecko' : 'entekhab') : I.src || '';
     return { d: d, ty: T(ty), ex: ex, I: I };
   }
   /* ---- search (owner 2026-12-15, a standing rule): the market and indicator searches find what is meant however it is typed.
@@ -2815,6 +2815,7 @@
     function names(x) { var I = P.inst(x); return I && I.name && typeof I.name === 'object' ? [I.name.fa, I.name.ckb, I.name.ar, I.name.en].join(' ').toLowerCase() : ''; }
     function source() { return listOf(cat, sub); }
     function listOf(cat, sub) {
+      if (cat === 'watch') return P.watchSyms ? P.watchSyms() : [];
       if (!M) return [];
       var SPOTM = P.metals ? P.metals() : [], loc = M.loc || [], xq = M.xq || [], goldC = function (x) { return /^(XAUT|PAXG)(_|$)/.test(x); };
       /* gold and silver: the world ounce in dollars (tgju) for every reader, Iran's own gold and coin markets as well
@@ -2822,7 +2823,6 @@
       var metal = M.ir.filter(function (x) { var g = P.irGroup(x); return IRC ? /gold|coin|silver/.test(g) : /gold|silver/.test(g) && (P.inst(x) || {}).quote === 'USD'; });
       var irfx = IRC ? M.ir.filter(function (x) { return P.irGroup(x) === 'fx'; }) : [];
       var byQ = function (qq) { return xq.filter(function (x) { return x.slice(-4) === '_' + qq; }); };
-      if (cat === 'watch') return P.watchSyms ? P.watchSyms() : [];
       if (cat === 'crypto') return sub === 'usdt' ? M.usdt : sub === 'btc' ? byQ('BTC') : sub === 'eth' ? byQ('ETH') : sub === 'bnb' ? byQ('BNB') : sub === 'bs' ? (M.bs || []) :
         sub === 'irt' ? M.irt : sub === 'loc' ? loc : M.usdt.concat(xq, M.bs || [], IRC ? M.irt : [], loc);
       if (cat === 'fut') return M.fut || [];
@@ -2841,7 +2841,9 @@
     }
     function draw() {
       var raw = inp.value.trim();
-      var seen = {}, r = [], all = source();
+      /* in «My watchlist» what is typed looks through every market, to add from it; with nothing typed it is the list itself */
+      var mine = cat === 'watch' && !raw, seen = {}, r = [], all = cat === 'watch' && raw ? listOf('all', 'all') : source();
+      inp.placeholder = cat === 'watch' ? T('ssWlFind') : T('searchSym');
       paintSrc(all);
       /* with nothing typed, the «all» tab opens on the markets the trader looked at last */
       if (!raw && cat === 'all' && M) { var have = {}; all.forEach(function (x) { have[x] = 1; }); all = (st.rsym || []).filter(function (x) { return have[x]; }).concat(all); }
@@ -2861,17 +2863,39 @@
       r = r.slice(0, 150).map(function (a) { return a[2]; }); sel = 0;
       list.innerHTML = r.length ? r.map(function (x, i) {
         var f = symInfo(x);
-        return '<button type="button" role="option" class="pm-ssi' + (i === 0 ? ' on' : '') + '" data-s="' + x + '"><img src="' + esc(P.logo(x)) + '" alt="" width="24" height="24" loading="lazy">' +
+        var on = P.watchHas && P.watchHas(x), nm = P.pair(x);
+        return '<div class="pm-ssr" role="presentation" data-r="' + x + '">' + (mine ? '<button type="button" class="pm-wg" data-g="' + x + '" title="' + esc(T('dragRow')) + '" aria-label="' + esc(T('dragRow') + ' · ' + nm) + '">' + P._wlh.grip() + '</button>' : '') +
+          '<button type="button" role="option" class="pm-ssi' + (i === 0 ? ' on' : '') + '" data-s="' + x + '"><img src="' + esc(P.logo(x)) + '" alt="" width="24" height="24" loading="lazy">' +
           '<span class="pm-ssm"><b dir="ltr">' + esc(P.pair(x)) + '</b><small>' + esc(f.d) + '</small></span>' +
           '<span class="pm-sst"><i>' + esc(f.ty) + '</i><small dir="ltr">' + esc(f.ex) + '</small></span>' +
-          '<span class="pm-ssp">' + pxCell(x) + '</span></button>';
-      }).join('') : '<p class="pm-empty">' + esc(M ? T('noMatch') : T('loading')) + '</p>';
+          '<span class="pm-ssp">' + pxCell(x) + '</span></button>' +
+          (P.watchHas ? '<button type="button" class="pm-star' + (on ? ' on' : '') + (mine ? ' pm-ssx' : '') + '" data-w="' + x + '"' + starSay(on, nm) + '>' + ic(mine ? 'x' : 'star') + '</button>' : '') + '</div>';
+      }).join('') : '<p class="pm-empty">' + esc(mine ? T('ssWlEmpty') : M ? T('noMatch') : T('loading')) + '</p>';
+      if (mine) { var ad = h('<button type="button" class="pm-ssadd"></button>'); ad.innerHTML = ic('plus') + '<span>' + esc(T('ssWlAdd')) + '</span>'; ad.onclick = function () { inp.focus(); }; list.appendChild(ad); }
+      $$('[data-w]', list).forEach(function (b) { b.onclick = function () { starPress(b, mine); }; });
+      if (mine) $$('.pm-ssr', list).forEach(function (r) {
+        r.onpointerdown = function (e) { P._wlh.press(e, r, list, { items: '.pm-ssr', sc: list.closest('.pm-mbody') || list, done: orderDone }); };
+        /* the same with the keyboard: arrow up and down on the handle */
+        $('.pm-wg', r).onkeydown = function (e) {
+          var up = e.key === 'ArrowUp', o = up ? r.previousElementSibling : e.key === 'ArrowDown' ? r.nextElementSibling : null; if (!o || !o.classList.contains('pm-ssr')) return;
+          e.preventDefault(); if (up) list.insertBefore(r, o); else list.insertBefore(o, r); this.focus(); orderDone();
+        };
+      });
       note.textContent = cat === 'crypto' ? (sub === 'loc' ? T('locNote', { c: Q }) : sub === 'irt' ? T('irtNote') : sub === 'bs' ? T('bsNote') : /^(btc|eth|bnb)$/.test(sub) ? T('sk_xqNote') : '') :
         cat === 'fxc' ? (sub === 'fx' ? T('irNote') : sub === 'forex' ? T('fx2Note') : '') : cat === 'idx' ? (sub === 'dom' ? T('domNote') : sub === 'gm' ? T('gmNote') : '') :
-        cat === 'gold' && IRC ? T('irNote') : cat === 'fut' ? T('perpNote') + ' ' + T('futNote') : '';
+        cat === 'gold' && IRC ? T('irNote') : cat === 'fut' ? T('perpNote') + ' ' + T('futNote') : cat === 'watch' ? T('ssWlNote') : '';
       $$('[data-s]', list).forEach(function (b) { b.onclick = function () { closeModal(); pick(b.getAttribute('data-s')); }; });
       /* prices for the first rows come live while the search is open, then the demand is dropped */
       if (P.want) P.want('ss', r.slice(0, 40));
+    }
+    function starSay(on, nm) { var t = T(on ? 'ssWlDel' : 'ssWlPut'); return ' aria-pressed="' + (on ? 'true' : 'false') + '" title="' + esc(t) + '" aria-label="' + esc(t + ' · ' + nm) + '"'; }
+    function orderDone() { P.watchOrder($$('.pm-ssr', list).map(function (x) { return x.getAttribute('data-r'); })); }
+    /* one press puts the market into «My watchlist» or takes it out; the window stays open and the chart stays as it is */
+    function starPress(b, mine) {
+      var x = b.getAttribute('data-w'), i = $$('[data-w]', list).indexOf(b), on = P.watchToggle(x), t = T(on ? 'ssWlDel' : 'ssWlPut');
+      if (mine) { draw(); var nx = $$('[data-w]', list); if (nx.length) nx[Math.min(i, nx.length - 1)].focus({ preventScroll: true }); else inp.focus(); return; }
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.title = t; b.setAttribute('aria-label', t + ' · ' + P.pair(x));
+      if (on) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
     }
     function pxCell(x) { var tk = P.tickers.d[x]; return tk ? '<span class="pm-num">' + P.fmt(tk.c, P.precFor(x, tk.c)) + '</span><span class="pm-num ' + (tk.chg >= 0 ? 'up' : 'dn') + '">' + (tk.chg >= 0 ? '+' : '') + (tk.chg || 0).toFixed(2) + '%</span>' : ''; }
     var offTk = P.tickers.on(function (x) {
@@ -2887,7 +2911,7 @@
     modal(pick === applySym ? T('symbol') : T('addSym'), box, { wide: true });
     /* the lists again when a better one is in (P.onLists), with what was typed and the open tab kept */
     function lists() { return (P.markets ? P.markets() : P.universe().then(function (u) { return { usdt: u, irt: [], ir: [] }; })).then(function (m) { M = m; prune(); paintSubs(); draw(); }); }
-    var offLists = P.onLists(function () { if (!box.isConnected) return offLists(); lists(); });
+    var offLists = P.onLists(function () { if (!box.isConnected) return offLists(); if (P._wlh && P._wlh.dragging()) return; lists(); });
     lists(); draw();
     setTimeout(function () { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }, 40);
   }

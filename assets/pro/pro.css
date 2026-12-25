@@ -1785,3 +1785,15 @@ html[dir=rtl] #pro .pm-tfh.fold .pm-tfch,#pro [dir=rtl] .pm-tfh.fold .pm-tfch{tr
 .pm-lhc ul{margin:0;padding-inline-start:17px}.pm-lhc li{margin:0 0 4px}.pm-lhc ul .on{font-weight:700}
 .pm-lhc ol li{margin:0}
 #pro.pm-light .pm-lh,#pro.pm-light .pm-lhs b{color:#26262a}#pro.pm-light .pm-lhc dd{color:#4a4a46}#pro.pm-light .pm-lhp{border-color:rgba(0,0,0,.14);box-shadow:0 10px 30px rgba(0,0,0,.16)}
+/* symbol search: the star of every row, and «My watchlist» with its handle, × and add button (Omid Dabbaghchi Mokri) */
+#pro .pm-ssr{display:flex;align-items:center;gap:2px;border-bottom:1px solid var(--line);min-width:0;background:inherit}
+#pro .pm-ssr .pm-ssi{flex:1 1 auto;min-width:0;border-bottom:0}
+#pro .pm-ssr:hover,#pro .pm-ssr:has(.pm-ssi.on){background:#1c1c20}#pro.pm-light .pm-ssr:hover,#pro.pm-light .pm-ssr:has(.pm-ssi.on){background:#f1f1ee}
+#pro .pm-ssr .pm-star{background:none;border:0;padding:0;width:34px;height:34px;cursor:pointer;opacity:1;color:#77777e;margin-inline-end:4px}
+#pro .pm-ssr .pm-star .pm-ic{width:18px;height:18px}#pro .pm-ssr .pm-star:hover{background:#2a2a30;color:#e5e7eb}
+#pro .pm-ssr .pm-star.on{color:#facc15}#pro .pm-ssr .pm-star.on.pm-ssx{color:#9a9a94}#pro .pm-ssr .pm-star.pm-ssx:hover{color:#ff5a4d}#pro .pm-ssr .pm-star.pm-ssx .pm-ic{fill:none}
+#pro.pm-light .pm-ssr .pm-star:hover{background:#e4e4df;color:#20201e}#pro.pm-light .pm-ssr .pm-star.on{color:#d99a00}#pro.pm-light .pm-ssr .pm-star.on.pm-ssx{color:#6d6d66}
+#pro .pm-ssr .pm-wg{background:none;border:0;padding:0;width:26px;height:34px;opacity:.6;flex:0 0 auto}#pro .pm-ssr:hover .pm-wg,#pro .pm-ssr .pm-wg:focus-visible{opacity:1}
+#pro .pm-ssr.pm-drag{background:rgba(247,147,26,.16);box-shadow:0 0 0 1px rgba(247,147,26,.55);position:relative;z-index:2}#pro .pm-ssl.pm-dragging{user-select:none;-webkit-user-select:none}#pro .pm-ssl.pm-dragging .pm-wg{cursor:grabbing}
+#pro .pm-ssadd{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 0 2px;padding:10px;border:1px dashed rgba(247,147,26,.45);border-radius:10px;background:none;color:var(--acc);font:inherit;font-size:13.5px;cursor:pointer}#pro .pm-ssadd:hover{background:rgba(247,147,26,.1)}#pro .pm-ssadd .pm-ic{width:16px;height:16px}
+#pro .pm-ssr button:focus-visible,#pro .pm-ssadd:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
