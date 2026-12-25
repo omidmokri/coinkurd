@@ -1338,7 +1338,7 @@
         if (!P.m3d || cur !== sc) return; P.m3d.open(c, v.mode || false);
         var doc = w.document, k = 0, CAMS = v.cams || ['turned', 'front', 'above', 'profile'];
         function chip(key) { var b = doc.querySelector('.m3d-chip[data-k="' + key + '"]'); if (b && !b.classList.contains('on')) b.click(); return !!b; }
-        var st = setInterval(function () { if (cur !== sc) return clearInterval(st); if (!v.style || chip(v.style) || ++k > 40) clearInterval(st); }, 500); SCI.push(st);
+        var sty = v.style || 'candles', st = setInterval(function () { if (cur !== sc) return clearInterval(st); if (chip(sty) || ++k > 40) clearInterval(st); }, 500); SCI.push(st);   /* every view names its look, so one scene's look never carries into the next */
         /* a slow tour of the angles: the scene draws only while the camera moves, so the stream server stays light */
         var cm = setInterval(function () { if (cur !== sc) return clearInterval(cm); chip(CAMS[k++ % CAMS.length]); }, v.every || 13000); SCI.push(cm);
       }
@@ -1351,7 +1351,7 @@
       (function poll() {
         if (cur !== sc) return res(false);
         var w = tvWin(), st = null; try { st = w && w.PRO && w.PRO.m3d && w.PRO.m3d.state(); } catch (e) { }
-        if (st && !st.err && st.build > 0) return setTimeout(function () { res(cur === sc); }, 2500);
+        if (st && !st.err && ((st.q && st.q.build > 0) || st.labels > 0)) return setTimeout(function () { res(cur === sc); }, 2500);
         if (Date.now() - t0 > 40000) return res(false); setTimeout(poll, 600);
       })();
     });
