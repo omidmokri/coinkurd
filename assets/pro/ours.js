@@ -125,7 +125,7 @@
     if (BUSY[k]) return; BUSY[k] = 1;
     var old = DATA[k];
     getInd('ind/' + META[id].id + '?s=' + encodeURIComponent(src(s)) + '&tf=' + encodeURIComponent(tf), 12000).then(function (j) {
-      var d = clean(j); DATA[k] = { at: Date.now(), d: d };
+      var d = late(s, j && j.asOf) ? null : clean(j); DATA[k] = { at: Date.now(), d: d };
       if (!old || !old.d || !d || old.d.ran !== d.ran || old.d.asOf !== d.asOf) { delete MEMO[k]; if (P.redrawInds) P.redrawInds(); }
     }, function (e) {
       DATA[k] = { at: Date.now(), d: old && old.d || null };                         /* no new request for a minute, whatever went wrong */
@@ -192,6 +192,10 @@
      its own Inputs. With the script's own settings it is read as stored; with a visitor's own values the server runs the
      script once more and keeps the answer an hour. Nothing here is code, only what the code drew. */
   var SC = {}, SCT = 60e3;
+  /* Lotus Parsian's real prices end on 2026-11-14; a result that goes on after it was worked out on the other number tgju
+     shows since then (ten times higher), so it is not drawn. The server makes it anew (Omid Dabbaghchi Mokri, 2026-12-25) */
+  var ENDS = { IR_GFLOTUSS: 1794700800 };
+  function late(s, t) { return !!ENDS[s] && t > ENDS[s]; }
   function okScene(sc) { return sc && sc.v === 3 && Array.isArray(sc.x) && sc.x.length >= 2 && Array.isArray(sc.p) && sc.d && typeof sc.d === 'object'; }
   function ovKey(ov) { if (!ov || typeof ov !== 'object') return ''; var k = Object.keys(ov).filter(function (q) { return /^in_\d{1,3}$/.test(q); }).sort(); return k.length ? JSON.stringify(k.map(function (q) { return [q, ov[q]]; })) : ''; }
   /* A number format of two parts («+0.0;-0.0») takes one part by the number's sign on TradingView; the server wrote the first
@@ -220,7 +224,7 @@
       if (!shown) { r.at = 0; return; }                               /* another market is open now: asked when it is shown again */
       if (document.hidden) return again(k);
       P.getJSON(SRV + 'scene/' + META[a[0]].id + '?s=' + encodeURIComponent(src(a[1])) + '&tf=' + encodeURIComponent(a[2]), 20000).then(function (sc) {
-        if (SC[k] === r) sceneSet(k, okScene(sc) ? { at: Date.now(), st: 'ok', sc: sc } : { at: Date.now(), st: 'none' });
+        if (SC[k] === r) sceneSet(k, okScene(sc) && !late(a[1], sc.a) ? { at: Date.now(), st: 'ok', sc: sc } : { at: Date.now(), st: 'none' });
       }, function () { if (SC[k] === r) { r.at = Date.now(); again(k); } });
     }, age < 30e3 ? 3000 : 8000);
   }
@@ -229,7 +233,7 @@
     SC[k] = { at: Date.now(), st: r0 && r0.sc ? r0.st : r0 && r0.st === 'none' ? 'none' : 'wait', sc: r0 && r0.sc, busy: 1, since: r0 && r0.since };
     if (!ov) {
       getInd('scene/' + m.id + q, 20000).then(function (sc) {
-        sceneSet(k, okScene(sc) ? { at: Date.now(), st: 'ok', sc: sc } : { at: Date.now(), st: 'none' });
+        sceneSet(k, okScene(sc) && !late(s, sc.a) ? { at: Date.now(), st: 'ok', sc: sc } : { at: Date.now(), st: 'none' });
       }, function (e) { sceneSet(k, r0 && r0.sc ? { at: Date.now(), st: 'ok', sc: r0.sc } : { at: Date.now(), st: e && e.status === 404 || e && e.status === 400 ? 'none' : 'err' }); });
       return;
     }
