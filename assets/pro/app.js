@@ -1513,6 +1513,7 @@
     });
   };
   I.OURS_MISS = function (s, tf, items) { toast(T('oursNone', { s: s, tf: tf, n: items.map(function (x) { return T('in_' + x[0]) + ' (' + x[1] + ')'; }).join(RTL() ? '، ' : ', ') })); };
+  I.OURS_NOTE = function (k, s, n) { toast(T(k, { s: P.pair(s), n: n })); };
   function spiralNow(cell) {
     var b = cell.cfg.sym === 'BTC' && cell.bars.length ? cell.bars[cell.bars.length - 1] : null, sc = I.EXT.kind && I.EXT.kind.style_cycle, t, p;
     if (b) { t = b.t * 1000; p = b.c; } else if (sc && sc.price > 0) { t = Date.parse(sc.date + 'T00:00:00Z'); p = +sc.price; } else return null;

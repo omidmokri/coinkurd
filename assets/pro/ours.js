@@ -42,7 +42,7 @@
   /* an indicator that is offered on some timeframes only (owner 2026-12-24: this strategy on 15 minutes, 1 hour, 4 hours and the
      day), and one that waits for its check against TradingView: it is not in the list until then, except in a browser with
      ek_ours_check set (Omid Dabbaghchi Mokri) */
-  var TFO = { 'kurdistani-mokri-strategy': ['15m', '1h', '4h', '1d'] }, HOLD = {}, CHECK = false;
+  var TFO = { 'kurdistani-mokri-strategy': ['15m', '1h', '2h', '4h', '1d'] }, HOLD = {}, CHECK = false;
   try { CHECK = localStorage.getItem('ek_ours_check') === '1'; } catch (e) {}
   /* checked against TradingView on BTCUSDT on 2026-12-24, trade by trade and with every line, box and label: 15 minutes (36 trades),
      1 hour (193), 4 hours (551) and the day (106) are the same, so all four are open to everyone (Omid Dabbaghchi Mokri) */
@@ -134,11 +134,20 @@
     }).then(function () { delete BUSY[k]; });
   }
 
+  /* a gold or silver fund with few days at the source, or whose real prices end: said once, so an empty picture is not taken
+     for a fault (Omid Dabbaghchi Mokri, 2026-12-25) */
+  var FN = {};
+  function fundNote(s, bars) {
+    if (FN[s] || !/^IR_[GS]F/.test(s) || !I.OURS_NOTE || !I.cur || I.cur.cfg.tf !== '1d' || bars.length < 20) return;
+    var t = bars[bars.length - 1].t, d = '\u2066' + new Date(t * 1000).toISOString().slice(0, 10) + '\u2069'; FN[s] = 1;
+    if (Date.now() / 1000 - t > 20 * 86400) I.OURS_NOTE('fundEnd', s, d); else if (bars.length < 300) I.OURS_NOTE('fundShort', s, bars.length);
+  }
   /* the published points, put on the chart's own candles by time */
   function values(id, bars) {
     var c = I.cur, n = bars.length, out = {}; if (!c || !c.cfg || !n || !META[id]) return out;
     var s = c.cfg.sym, tf = c.cfg.tf, k = id + '|' + s + '|' + tf;
     if (!avail(id, s, tf)) { if (st.list === 'ok' && !(st.srv === 'wait' && SYMOK.test(src(s)))) miss(id, s, tf, k); return out; }
+    fundNote(s, bars);
     var rec = DATA[k]; if (!rec || Date.now() - rec.at > (rec.d ? ttl(tf) : 15e3)) fetchOne(id, s, tf, k);
     var d = rec && rec.d; if (!d) return out;
     var sig = n + ':' + bars[0].t + ':' + bars[n - 1].t + ':' + d.ran + ':' + d.asOf, m = MEMO[k];

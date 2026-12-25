@@ -81,7 +81,7 @@
     ['GFGOLDIS', 'ime_fund_goldis', 'goldfund', 'i:gold24', 10, 1, N('صندوق طلای گلدیس', 'سندووقی زێڕی گۆڵدیس', 'صندوق الذهب گلدیس', 'Goldis gold fund')],
     ['GFGANJ', 'ime_fund_ganj', 'goldfund', 'i:gold24', 10, 1, N('صندوق طلای گنج', 'سندووقی زێڕی گەنج', 'صندوق الذهب گنج', 'Ganj gold fund')],
     ['GFGOHAR', 'ime_fund_gohar', 'goldfund', 'i:gold24', 10, 1, N('صندوق طلای گوهر', 'سندووقی زێڕی گەوهەر', 'صندوق الذهب گوهر', 'Gohar gold fund')],
-    ['GFLOTUSS', 'ime_fund_lotuss', 'goldfund', 'i:gold24', 10, 1, N('صندوق طلای لوتوس', 'سندووقی زێڕی لۆتۆس', 'صندوق الذهب لوتوس', 'Lotus gold fund')],
+    ['GFLOTUSS', 'ime_fund_lotuss', 'goldfund', 'i:gold24', 10, 1, N('صندوق طلای لوتوس پارسیان', 'سندووقی زێڕی لۆتۆس پارسیان', 'صندوق الذهب لوتوس بارسیان', 'Lotus Parsian gold fund')],
     ['GFLIYAN', 'ime_fund_liyan', 'goldfund', 'i:gold24', 10, 1, N('صندوق طلای لیان', 'سندووقی زێڕی لیان', 'صندوق الذهب لیان', 'Liyan gold fund')],
     ['GFMESGHAL', 'ime_fund_mesghal', 'goldfund', 'i:gold24', 10, 1, N('صندوق طلای مثقال', 'سندووقی زێڕی مسقاڵ', 'صندوق الذهب مثقال', 'Mesghal gold fund')],
     ['GFNAAB', 'ime_fund_naab', 'goldfund', 'i:gold24', 10, 1, N('صندوق طلای ناب', 'سندووقی زێڕی ناب', 'صندوق الذهب ناب', 'Naab gold fund')],
@@ -214,7 +214,7 @@
   };
   /* funds whose tgju numbers can't be trusted (history stops weeks ago, the price stands still or moves against the metal
      the fund holds): left out of every list; a chart already saved on one still opens */
-  var IRHIDE = { GFLOTUSS: 1, GFNAHAL: 1, SFSILVER: 1, SFSIMIN: 1, SFNOGHRABI: 1, SFNOGHRAN: 1, SFNOGHRIN: 1 };
+  var IRHIDE = { GFNAHAL: 1, SFSILVER: 1, SFSIMIN: 1, SFNOGHRABI: 1, SFNOGHRAN: 1, SFNOGHRIN: 1 };
   /* tgju's ounce of gold and silver in dollars: its hours stop in July 2026 and its days are flat (owner 2026-12-23), so a
      chart on them opens the real spot ounce instead (FX_XAUUSD, FX_XAGUSD); their price still feeds the toman tables */
   var REDIR = { IR_ONS: 'FX_XAUUSD', IR_SILVER: 'FX_XAGUSD' };
@@ -233,10 +233,28 @@
     if (e && Date.now() - e.at < HIST_TTL) return e.p;
     var p = P.getJSON(TGH + encodeURIComponent(grade) + '&resolution=' + res + '&from=0&to=' + Math.floor(Date.now() / 1000), 30000).then(function (j) {
       if (!j || j.s !== 'ok' || !j.t || !j.t.length) throw new Error('empty');
-      return saneWicks(fixOpens(j, grade), grade);
+      return fundJoin(saneWicks(fixOpens(j, grade), grade), grade);
     }, function (err) { if (HIST[k] && HIST[k].p === p) delete HIST[k]; throw err; });
     HIST[k] = { at: Date.now(), p: p };
     return p;
+  }
+  /* The gold funds' pages at tgju begin on 2026-02-22: about 180 days, too few for the indicators. The days since each fund
+     was listed are in the site's own files (data/funds/<KEY>.json, made by scripts/fund_hist.py from the same source: real
+     open, high, low and close of each day). Those days stand as they are; tgju's page goes on after them. Lotus Parsian's
+     page shows another number since November 2026, so its candles end where the real ones do. Omid Dabbaghchi Mokri */
+  var FUNDF = { ime_fund_ayar: 'GFAYAR', ime_fund_mesghal: 'GFMESGHAL', ime_fund_lotuss: 'GFLOTUSS', ime_fund_alton: 'GFALTON', ime_fund_zar: 'GFZAR',
+    ime_fund_zarfam: 'GFZARFAM', ime_fund_ganj: 'GFGANJ', ime_fund_gohar: 'GFGOHAR', ime_fund_naab: 'GFNAAB', ime_fund_nafis: 'GFNAFIS', ime_fund_nahal: 'GFNAHAL',
+    ime_fund_rosgold: 'GFROSGOLD', ime_fund_kahroba: 'GFKAHROBA' }, FUNDEND = { ime_fund_lotuss: 1 };
+  function fundJoin(j, grade) {
+    var k = FUNDF[grade]; if (!k) return j;
+    return P.getJSON('/data/funds/' + k + '.json?v=2', 20000).then(function (f) {
+      var b = f && f.bars; if (!b || !b.length) return j;
+      var o = { s: 'ok', t: [], o: [], h: [], l: [], c: [], v: [], fixedOpens: j.fixedOpens, fund: 1 }, end = b[b.length - 1][0] * 86400;
+      b.forEach(function (r) { o.t.push(r[0] * 86400); o.o.push(r[1] * 10); o.h.push(r[2] * 10); o.l.push(r[3] * 10); o.c.push(r[4] * 10); o.v.push(0); });
+      if (!FUNDEND[grade]) j.t.forEach(function (t, i) { if (t > end) ['t', 'o', 'h', 'l', 'c'].forEach(function (q) { o[q].push(j[q][i]); }); });
+      while (o.v.length < o.t.length) o.v.push(0);
+      return o;
+    }, function () { if (FUNDEND[grade]) throw new Error('nodata'); return j; });
   }
   /* Some tgju series (the IME gold and silver funds) carry one fixed number as every day's open, so each candle was drawn
      from that one level instead of from the day before. When most opens are the same number, each day opens at the
@@ -403,6 +421,7 @@
       if (self.dead || document.hidden) return;
       tgLast(self.inst.grade).then(function (x) { if (BOGUS[self.inst.grade] === x.p) return; var c = x.p / self.inst.div; self.put({ t: x.t, o: c, h: c, l: c, c: c }); }, function () { });
     }
+    if (FUNDEND[this.inst.grade]) return;                             /* no real price after the last candle */
     once(); this.poller = setInterval(once, P.saver ? 120000 : 20000);
   };
   IrFeed.prototype.stop = function () { this.dead = true; clearInterval(this.poller); clearTimeout(this.retryT); delete FEEDS[this.key]; };
@@ -1013,7 +1032,7 @@
         var c = num(x.p) / I.div, ch = (+x.dp || 0) * (x.dt === 'low' ? -1 : 1);
         /* an IME fund whose table shows tgju's fill-in number (or a jump no fund makes in a day): its price and change
            come from the last two real daily closes instead */
-        if (I.daily && (I.grp === 'goldfund' || I.grp === 'silverfund') && (Math.abs(ch) > 15 || BOGUS[I.grade] === num(x.p))) {
+        if (I.daily && (I.grp === 'goldfund' || I.grp === 'silverfund') && (FUNDEND[I.grade] || Math.abs(ch) > 15 || BOGUS[I.grade] === num(x.p))) {
           histPx(s, I);
           return;
         }
