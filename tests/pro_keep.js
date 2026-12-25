@@ -63,7 +63,7 @@ const HOSTS = {
   server: [/sslip\.io/, (u, M) => /\/v1\/spot$/.test(u.pathname) ? { q: { XAUUSD: { p: M.oldspot ? 1 : LAST.FX_XAUUSD[1] * 1.001, t: M.oldspot ? 1700000000 : Math.floor(Date.now() / 1000) }, XAGUSD: { p: LAST.FX_XAGUSD[1], t: Math.floor(Date.now() / 1000) } } } : 404]
 };
 const LAST = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/last.json'), 'utf8')).p;
-const TG = [...fs.readFileSync(path.join(ROOT, 'assets/pro/markets.js'), 'utf8').matchAll(/^\s+\['[A-Z0-9]+', '([a-z0-9_-]+)'/gm)].map(m => m[1]);
+const TG = [...fs.readFileSync(path.join(ROOT, 'assets/pro/markets.js'), 'utf8').matchAll(/\['[A-Z0-9]+', '([a-z0-9_-]+)', '/g)].map(m => m[1]);
 
 (async () => {
   await new Promise(r => srv.listen(0, '127.0.0.1', r)); const base = 'http://127.0.0.1:' + srv.address().port;

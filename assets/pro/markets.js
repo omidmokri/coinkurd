@@ -1028,7 +1028,7 @@
       var ds = Object.keys(by).map(Number).sort(function (a, b) { return a - b; }), m = ds.length; if (m < 2) return;
       var c1 = by[ds[m - 1]] / I.div, c0 = by[ds[m - 2]] / I.div;
       P._tkPut(s, { c: c1, o: c0, h: Math.max(c0, c1), l: Math.min(c0, c1), q: 0, src: 'tgju', t: (ds[m - 1] + 1) * 864e5 });
-    }, function () { });
+    }, function () { HPX[s] = Date.now() - 280e3; });              /* no answer: asked again in 20 seconds, not in 5 minutes */
   }
   function irPrices() {
     if (!IRW.length || document.hidden) return;
