@@ -1151,7 +1151,7 @@
         case 'tape': return [v3(E.x1 + 10, 9, 16), v3(E.x0 * 0.4, 0, zc * 0.8)];
         case 'profile': return [v3(E.x1 + S * 0.9, 6, zc + 0.01), v3(cx, 0, zc)];
         case 'above': return [v3(cx, S * 1.25, zc + 10), v3(cx, 0, zc)];
-        default: return [v3(cx + 52, 58, 96), v3(cx + 4, -4, zc * 0.62)];
+        default: return nu() ? WX < 100 ? [v3(cx + 26, 104, 84), v3(cx, 0, zc)] : [v3(cx + 44, 76, 100), v3(cx, 0, zc)] : [v3(cx + 52, 58, 96), v3(cx + 4, -4, zc * 0.62)];
       }
     }
     var yl = V.cols.length ? V.Y(V.cols[V.cols.length - 1].c) : 0;
@@ -1200,13 +1200,13 @@
     var E = V.ext, cam = V.cam.clone(), dir = pr[0].clone().sub(pr[1]), base = dir.length(), v = new THREE.Vector3(), W = V.cv.clientWidth, H = V.cv.clientHeight, m = V.room, pr0 = V.padR || 0;
     if (P.m3u.room) m = P.m3u.room() || m; V.fitAt = m;
     var hw = Math.max(0.2, 1 - (m.l + m.r + pr0) / W), hh = Math.max(0.2, 1 - (m.t + m.b) / H), pt = [], ph = P.m3u.phone(), lx = (ph ? 46 : 58) / W * 2, rx = (ph ? 40 : 122) / W * 2, dy = 34 / H * 2, tgt = pr[1].clone();
-    var ys = [E.floor != null ? Math.min(E.floor, E.y0) : E.y0, E.y1]; cam.clearViewOffset(); cam.updateProjectionMatrix();
+    var ys = [E.floor != null ? Math.min(E.floor, E.y0) : E.y0, V.mode === 'many' ? HR : E.y1]; cam.clearViewOffset(); cam.updateProjectionMatrix();
     [E.x0, E.x1].forEach(function (x) { ys.forEach(function (y) { [E.z0, E.z1].forEach(function (z) { pt.push([x, y, z]); }); }); });
     function box(k) {
       cam.position.copy(tgt).add(dir.clone().setLength(base * k)); cam.lookAt(tgt); cam.updateMatrixWorld(true); cam.matrixWorldInverse.copy(cam.matrixWorld).invert(); var b = [9, -9, 9, -9];
       for (var i = 0; i < pt.length; i++) { v.set(pt[i][0], pt[i][1], pt[i][2]).project(cam); if (v.z > 1 || v.z < -1) return null; b[0] = Math.min(b[0], v.x); b[1] = Math.max(b[1], v.x); b[2] = Math.min(b[2], v.y); b[3] = Math.max(b[3], v.y); } return b;
     }
-    for (var r = 0; r < 4; r++) {
+    for (var r = 0; r < 9; r++) {
       var lo = 0.25, hi = 4; for (var i = 0; i < 18; i++) { var k = (lo + hi) / 2, b = box(k); if (!b || b[1] - b[0] + lx + rx > hw * 2 || b[3] - b[2] + dy > hh * 2) lo = k; else hi = k; }
       b = box(hi); if (!b) break; /* then the middle of what is seen goes to the middle of the room */
       var cx = (b[0] - lx + b[1] + rx) / 2, cy = (b[2] - dy + b[3]) / 2, d0 = cam.position.distanceTo(tgt), h = Math.tan(cam.fov * Math.PI / 360) * d0, ux = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), uy = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1);
