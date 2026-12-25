@@ -1,0 +1,47 @@
+name: check-flags
+# the event flags of /market/ in the runner's own Chrome, before it reaches main. Publishes nothing. (Omid Dabbaghchi Mokri)
+on:
+  push:
+    branches: ["check-flags"]
+permissions:
+  contents: write
+concurrency:
+  group: check-flags
+  cancel-in-progress: true
+jobs:
+  try:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        run: ["rest:PART=rest node tests/evflags_e2e.mjs", "tips:PART=tips node tests/evflags_e2e.mjs"]
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          RUN: ${{ matrix.run }}
+          PW: /tmp/pw/node_modules/playwright
+        run: |
+          case "$RUN" in before*) git fetch -q --depth 1 origin main && git worktree add -q /tmp/base FETCH_HEAD;; esac
+          mkdir -p /tmp/pw && (cd /tmp/pw && npm init -y >/dev/null && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-audit --no-fund playwright@1.63.0 >/dev/null)
+          N="${RUN%%:*}"; echo "N=$N" >> "$GITHUB_ENV"; mkdir -p "/tmp/o/$N"; set -o pipefail
+          timeout 700 env ${RUN#*:} "/tmp/o/$N" 2>&1 | tee "/tmp/o/$N/log.txt"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: o-${{ env.N }}
+          path: /tmp/o
+          retention-days: 3
+  keep:
+    needs: try
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/o
+          merge-multiple: true
+      - run: |
+          cd /tmp/o && git init -q && git checkout -q -b shots-flags && git add -A
+          git -c user.name="market-check" -c user.email="actions@users.noreply.github.com" commit -q -m "check of ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" shots-flags
