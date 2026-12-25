@@ -1,0 +1,10 @@
+FAIL the chart-type menu lists 17 types in Persian, with the price-only group 
+FAIL each of the 17 types draws (series = bars, times strictly increasing, volume indicator kept) — [["renko",{"n":1,"inc":true,"data":1,"ind":1}],["pnf",{"n":1,"inc":true,"data":1,"ind":1}]]
+FAIL price-only types rebuild the bars (fewer items than candles) — {"c":1000,"r":1,"k":2888,"p":1,"l":279}
+FAIL renko box setting: placeholder shows the automatic size; 3× box → far fewer bricks — {"ph":"خودکار: 5,000.00","before":{"n":1,"box":5000},"after":{"n":1,"tp":{"box":15000}}}
+FAIL renko stays consistent while live ticks arrive — {"n":1,"data":1,"last":75000}
+page.waitForFunction: Timeout 20000ms exceeded.
+    at /home/runner/work/coinkurd/coinkurd/tests/pro_e2e.js:514:16 {
+  log: [],
+  name: 'TimeoutError'
+}

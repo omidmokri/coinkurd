@@ -1,0 +1,11 @@
+PASS chart loads 1h history from Binance — {"n":1000,"st":"live","src":"binance","last":70213.36237789,"dir":"rtl","lang":"fa"}
+PASS page is Persian RTL 
+PASS live over the WebSocket — {"rest":7,"ws":1,"msgs":3,"other":1}
+page.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('[data-tf="5s"]')
+
+    at /home/runner/work/coinkurd/coinkurd/tests/pro_e2e.js:146:16 {
+  log: [ `  - waiting for locator('[data-tf="5s"]')` ],
+  name: 'TimeoutError'
+}
