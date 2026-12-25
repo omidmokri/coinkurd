@@ -134,17 +134,19 @@
       }, function () { });
     }));
   }
-  var BUSY = {}, ASK = { s: {}, p: {} }, TRY = {};
+  /* a market none of them has is asked for less and less often: after 20 seconds, 80 seconds, 5 minutes, 20 minutes */
+  var BUSY = {}, ASK = { s: {}, p: {} }, TRY = {}, MISS = {};
+  function rest(s) { return Math.min(12e5, HOLD() * Math.pow(4, MISS[s] || 0)); }
   function other(L, perp) {
     var k = perp ? 'p' : 's'; L.forEach(function (s) { ASK[k][s] = 1; });
     if (BUSY[k]) return BUSY[k];
-    var go = Object.keys(ASK[k]).filter(function (s) { return weak(s) && !(TRY[s] > Date.now() - HOLD()) && parts(s); }); ASK[k] = {};
+    var go = Object.keys(ASK[k]).filter(function (s) { return weak(s) && !(TRY[s] > Date.now() - rest(s)) && parts(s); }); ASK[k] = {};
     if (!go.length || document.hidden) return Promise.resolve();
     go.forEach(function (s) { TRY[s] = Date.now(); });
     function left() { return go.filter(weak); }
     /* the last prices the site knows first: they tell a coin from another one with the same letters */
     return (BUSY[k] = last().catch(function () { }).then(coins).then(function () { return okx(go, perp); }).then(function () { var l = left(); return l.length ? bybit(l, perp) : 0; }).then(function () { var l = left(); return l.length && !perp ? gate(l) : 0; })
-      .catch(function () { }).then(function () { BUSY[k] = null; left().forEach(fill); if (Object.keys(ASK[k]).length) other([], perp); }));
+      .catch(function () { }).then(function () { BUSY[k] = null; go.forEach(function (s) { if (weak(s)) { MISS[s] = (MISS[s] || 0) + 1; fill(s); } else delete MISS[s]; }); if (Object.keys(ASK[k]).length) other([], perp); }));
   }
   /* Binance's list did not answer (data.js) */
   P._tkFall = function (syms) { syms.forEach(fill); last().catch(function () { }).then(coins).then(function () { syms.forEach(fill); }); other(syms.filter(function (s) { var k = kind(s); return k === 'usdt' || k === 'xq'; }), false); };
@@ -152,7 +154,7 @@
   /* ---------------------------------------------------------------- forex, gold and silver in the lists */
   var FXW = [], FXT = null, SPOT = 'https://77-216-236-152.sslip.io/v1/spot';
   function fxPut(s, c, t) {                                            /* a live price (t in ms); the change counts from the forex day's start, as in the store */
-    var b = SITE[s]; if (!b || !num(c)) return;
+    var b = SITE[s] || K[s] || [c, c, c, c, 0, t / 1000]; if (!num(c)) return;
     var same = P._fxDay && P._fxDay(t / 1000) === P._fxDay(b[5] - 1), o = same ? b[1] : b[0];
     P._tkPut(s, { c: c, o: o, h: Math.max(c, same ? b[2] : o), l: Math.min(c, same ? b[3] : o), q: 0, src: 'fx2', t: t });
   }
@@ -172,7 +174,7 @@
   /* NEED: rows that were asked for and have no price yet, also those scrolled past before the answer came.
      BASE: coin → its rows in toman or another currency, worked out as soon as the coin has a price */
   var NEED = {}, BASE = {};
-  function need(s) { NEED[s] = 1; var I = P.inst(s); if (I && (I.kind === 'irt' || I.kind === 'fiat')) (BASE[I.base] = BASE[I.base] || {})[s] = 1; }
+  function need(s) { NEED[s] = Date.now(); var I = P.inst(s); if (I && (I.kind === 'irt' || I.kind === 'fiat')) (BASE[I.base] = BASE[I.base] || {})[s] = 1; }
   function conv(b) {
     Object.keys(BASE[b] || {}).forEach(function (s) { if (D[s] && !D[s].kept) { delete BASE[b][s]; return; } var t = P.locTicker && P.locTicker(s); if (t && num(t.c)) P._tkPut(s, t); });
   }
@@ -192,6 +194,8 @@
   /* what is still without a live price a moment later, and every half a minute: another exchange, then the kept price */
   function look() {
     if (document.hidden) return;
+    /* a row that is on no screen any more is looked for two minutes longer, then left */
+    Object.keys(NEED).forEach(function (s) { if (NEED[s] < Date.now() - 120000 && WANT.indexOf(s) < 0) delete NEED[s]; });
     var ask = {}; WANT.concat(Object.keys(NEED).slice(0, 300)).forEach(function (s) { ask[s] = 1; }); ask = Object.keys(ask);
     var none = ask.filter(function (s) { return !D[s] || D[s].kept; }), poor = ask.filter(weak);
     Object.keys(BASE).forEach(conv);
