@@ -858,6 +858,9 @@ def market(at=None):
         return {"rows": rows, "series": series, "at": at or datetime.now(timezone.utc), "src": "binance"}
     try:                                   # fallback: the dashboard file the site workflow writes from Binance
         m = json.load(open(os.path.join(ROOT, "data", "market.json")))
+        import fresh
+        if not fresh.ok(m):                # last night's prices are not today's: the card goes without its price strip
+            raise ValueError("market.json is old")
         by = {c["coin"]: c for c in m.get("coins", [])}
         rows = [{"sym": s, "fa": fa, "price": by[s]["price"], "chg": by[s].get("chg24") or 0} for s, fa in COINS if s in by]
         sp = (by.get("BTC") or {}).get("spark") or []

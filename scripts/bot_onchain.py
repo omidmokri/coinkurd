@@ -403,6 +403,14 @@ def tick(s, send_fn, channel, admins, worktree, push_files, sig=""):
         age = (now - now.replace(hour=h, minute=m, second=0, microsecond=0)).total_seconds()
         tag = f"{now:%Y-%m-%d}-{h:02d}{m:02d}"
         if 0 <= age <= 3600 and st.get("last") != tag:
+            late = OD.old()
+            if late:                                 # yesterday's prices are never analysed as today's (2026-12-25)
+                log.warning("analysis waits: %s not renewed", ", ".join(late))
+                if st.get("late") != tag:
+                    st["late"] = tag
+                    for a in admins:
+                        send_fn(a, "⏸ تحلیل بازار منتظر ماند: دادهٔ بازار سایت بیش از دو ساعت است تازه نشده")
+                return False
             st["last"] = tag                         # claimed before the attempt, so a failure is not retried in a loop
             return publish(s, send_fn, channel, admins, worktree, push_files, sig)
     return False

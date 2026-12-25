@@ -25,6 +25,7 @@ import ai
 import bot_data as D
 import bot_feeds as F
 import bot_reel as R
+import fresh as FR
 from bot_videos import SIG, SIG_LEN
 
 log = logging.getLogger("studio")
@@ -108,9 +109,10 @@ def snapshot():
     m = D.load("market") or {}
     dv = D.load("derivatives") or {}
     fl = D.load("flows") or {}
+    dv = dv if FR.ok(dv, 3) else {}                      # last night's funding and shares are not today's (scripts/fresh.py)
     coins = {c.get("coin"): c for c in m.get("coins", [])}
     g = m.get("global") or {}
-    dom = (fl.get("dominance") or [{}])[-1]
+    dom = (fl.get("dominance") or [{}])[-1] if FR.ok(fl, 3) else {}
     return {"btc": coins.get("BTC") or {}, "eth": coins.get("ETH") or {}, "g": g, "fng": m.get("fng") or {},
             "dv": dv, "dom": dom, "top": sorted([c for c in m.get("coins", []) if c.get("chg24") is not None],
                                                key=lambda c: -abs(c["chg24"]))[:5]}
@@ -143,9 +145,14 @@ def coin_lines(sym, sn):
 
 def market_lines(sn):
     g, d, f = sn["g"], sn["dom"], sn["fng"]
-    out = [f"ارزش کل بازار: {fmt((g.get('mcap') or 0) / 1e12, 2)} تریلیون دلار، تغییر ۲۴ ساعت {fmt(g.get('mcap_chg24'), 2)} درصد",
-           f"سلطهٔ بیت‌کوین {d.get('btc', g.get('btc_d'))} درصد، اتریوم {d.get('eth', g.get('eth_d'))} درصد، استیبل‌کوین‌ها {d.get('stable', g.get('stable_d'))} درصد",
-           f"شاخص ترس و طمع: {f.get('value')} ({FNG.get(f.get('class'), '')})"]
+    out = []                                     # a figure that is not known today has no line: the writer must not see it
+    if g.get("mcap"):
+        out.append(f"ارزش کل بازار: {fmt(g['mcap'] / 1e12, 2)} تریلیون دلار"
+                   + (f"، تغییر ۲۴ ساعت {fmt(g['mcap_chg24'], 2)} درصد" if g.get("mcap_chg24") is not None else ""))
+    if d.get("btc") or g.get("btc_d"):
+        out.append(f"سلطهٔ بیت‌کوین {d.get('btc', g.get('btc_d'))} درصد، اتریوم {d.get('eth', g.get('eth_d'))} درصد، استیبل‌کوین‌ها {d.get('stable', g.get('stable_d'))} درصد")
+    if f.get("value") is not None:
+        out.append(f"شاخص ترس و طمع: {f['value']} ({FNG.get(f.get('class'), '')})")
     if sn["dv"].get("total_oi_usd"):
         out.append(f"کل موقعیت‌های باز آتی بازار: {fmt(sn['dv']['total_oi_usd'] / 1e9, 2)} میلیارد دلار، میانگین نرخ تأمین مالی {sn['dv'].get('avg_funding')} درصد")
     return out

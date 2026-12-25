@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# Author: Omid Dabbaghchi Mokri
 """
 نگهبان سلامت (Watchdog) — بعد از هر اجرای ورک‌فلو
 

@@ -6,11 +6,16 @@ The evidence block for the channel's market analysis.
 Everything here comes from files this repo already collects and timestamps. Nothing is estimated and
 nothing is filled in from memory: an indicator the project cannot see is named in `missing` so the
 report can say so out loud instead of inventing it.
+Author: Omid Dabbaghchi Mokri.
 """
 import datetime
 import io
 import json
 import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import fresh as FR  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.environ.get("REALITY_DATA_DIR") or os.path.join(ROOT, "data")
@@ -32,14 +37,41 @@ def _load(name, default=None):
         return default if default is not None else {}
 
 
+RAW = "https://raw.githubusercontent.com/omidmokri/coinkurd/main/data/"
+
+
+def _now(name):
+    """the newest copy: the local file, or the repository's when the local one is over two hours old"""
+    d = _load(name)
+    if FR.ok(d) or os.environ.get("REALITY_DATA_DIR"):
+        return d
+    try:
+        import requests
+        r = requests.get(RAW + name, timeout=30)
+        r.raise_for_status()
+        new = r.json()
+        return new if FR.when(new) and (not FR.when(d) or FR.when(new) > FR.when(d)) else d
+    except Exception:
+        return d
+
+
+def old():
+    """the market or derivatives file is no longer of today's hours: names of those files, or []"""
+    return [n for n, h in (("market.json", 2.5), ("derivatives.json", 2.5)) if not FR.ok(_now(n), h)]
+
+
 def _pct(a, b):
     return None if not a or not b else (a / b - 1) * 100
 
 
 def snapshot():
     """every figure the report is allowed to use, each with the file it came from"""
-    mk, dv, mc, ch, ev, fl = (_load("market.json"), _load("derivatives.json"), _load("macro.json"),
-                              _load("chain.json"), _load("events.json"), _load("flows.json"))
+    mk, dv, mc, ch, ev, fl = (_now("market.json"), _now("derivatives.json"), _load("macro.json"),
+                              _now("chain.json"), _load("events.json"), _now("flows.json"))
+    if FR.ok(mk, 2.5):                                    # Fear & Greed of today, and a total that fits its coins
+        g = dict(mk.get("global") or {})
+        g["mcap_chg24"] = FR.change(g, {c.get("coin"): c.get("chg24") for c in mk.get("coins") or []}, False)
+        mk = dict(mk, **{"global": g, "fng": FR.fear(mk.get("fng"))})
     out = {"at": datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat(),
            "missing": list(UNSEEN), "stamps": {}, "gaps": []}
     for k, d in (("بازار", mk), ("مشتقات", dv), ("کلان", mc), ("زنجیره", ch), ("تقویم", ev), ("جریان", fl)):

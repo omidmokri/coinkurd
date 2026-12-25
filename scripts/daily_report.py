@@ -60,11 +60,11 @@ def gather(now):
     if own and at and now - at < timedelta(hours=3) and abs(own / btc - 1) > .08:
         raise ReportError("Binance and the site do not agree on Bitcoin")
 
-    f = mk.get("fng") or {}
+    f = A.FR.fear(mk.get("fng"), now)                    # an old file: read live from its publisher
     hist = [(int(t), int(v)) for t, v in f.get("history") or []][-30:]
     if len(hist) < 30 or not all(0 <= v <= 100 for _, v in hist):
         raise ReportError("Fear & Greed is not complete")
-    if now - datetime.fromtimestamp(hist[-1][0], timezone.utc) > timedelta(hours=36) or hist[-1][1] != f.get("value"):
+    if now - datetime.fromtimestamp(hist[-1][0], timezone.utc) > timedelta(hours=26) or hist[-1][1] != f.get("value"):
         raise ReportError("Fear & Greed is old")
 
     ec, events = A.site("ecocal") or {}, []

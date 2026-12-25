@@ -14,6 +14,7 @@ from datetime import datetime, timezone
 
 import requests
 
+import fresh as FR
 import statefmt as SF
 from bot_i18n import H, OPP, WHY, h, pick, t, v
 
@@ -49,6 +50,12 @@ def load(name):
                 data = json.load(f)
         except Exception:
             data = None
+    if name == "market":                        # old figures are read live or left out, never shown as today's
+        try:
+            data = FR.market(data, live_prices)
+        except Exception as ex:  # noqa: BLE001
+            print(f"market.json: {type(ex).__name__}: {ex}")
+            data = data if FR.ok(data) else None
     _cache[name] = (now, data)
     return data
 
@@ -179,10 +186,13 @@ def sec_market(lang):
         if px:
             lines.append(f"<b>{c}</b> {fp(px)}  {fpct(ch)}")
     lines.append("")
-    lines.append(f"💰 {h('mcap', lang)}: {fbig(g.get('mcap'))} ({fpct(g.get('mcap_chg24'))})")
-    lines.append(f"👑 {h('dom', lang)}: BTC {(g.get('btc_d') or 0):.1f}% · ETH {(g.get('eth_d') or 0):.1f}%")
+    if g.get("mcap"):
+        lines.append(f"💰 {h('mcap', lang)}: {fbig(g['mcap'])}" + (f" ({fpct(g['mcap_chg24'])})" if g.get("mcap_chg24") is not None else ""))
+    if g.get("btc_d"):
+        lines.append(f"👑 {h('dom', lang)}: BTC {(g.get('btc_d') or 0):.1f}% · ETH {(g.get('eth_d') or 0):.1f}%")
     fng_name = pick({"fa": "ترس و طمع", "ckb": "ترس و تەماع", "en": "Fear &amp; Greed"}, lang)
-    lines.append(f"😱 {fng_name}: <b>{f.get('value', '—')}</b> ({e(f.get('class', ''))})")
+    if f.get("value") is not None:
+        lines.append(f"😱 {fng_name}: <b>{f.get('value', '—')}</b> ({e(f.get('class', ''))})")
     al = load("altseason") or {}
     if al.get("value") is not None:
         nm = pick({"fa": "شاخص فصل آلت‌کوین", "ckb": "پێوەری وەرزی ئاڵتکۆین", "en": "Altcoin Season Index",
@@ -880,6 +890,8 @@ def coin_url(coin):
 def daily_brief(lang):
     b = load("brain") or {}
     m = load("market") or {}
+    if not FR.ok(b, 12):                        # yesterday's report is not today's news
+        b = {}
     rep = L(b.get("report", {}), lang) or {}
     lp = live_prices()
     btc = lp.get("BTC")
@@ -890,7 +902,8 @@ def daily_brief(lang):
         out.append(f"BTC {fp(btc[0])} {fpct(btc[1])}")
     if eth:
         out.append(f"ETH {fp(eth[0])} {fpct(eth[1])}")
-    out.append(f"😱 F&amp;G {f.get('value', '—')} ({e(f.get('class', ''))})")
+    if f.get("value") is not None:
+        out.append(f"😱 F&amp;G {f.get('value', '—')} ({e(f.get('class', ''))})")
     if b.get("regime"):
         out.append(f"🧭 {h('regime', lang)}: {v('regime', b['regime'].get('regime'), lang)}")
     if rep:

@@ -33,6 +33,7 @@ import requests
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import fresh as FR  # noqa: E402  (is a figure still today's figure?)
 import infocard as IC  # noqa: E402
 
 log = logging.getLogger("album")
@@ -640,12 +641,13 @@ def gather(now, edition, prev=None):
     tk = tickers()
     f["tk_at"] = datetime.now(timezone.utc)
     mk = site("market") or {}
-    f["market_at"] = parse_dt(mk.get("updated_at"))
+    old = f["market_old"] = not FR.ok(mk, now=now)   # an old file: its figures are read live or left out (scripts/fresh.py)
+    f["market_at"] = now if old else parse_dt(mk.get("updated_at"))
     g = mk.get("global") or {}
     if not g.get("mcap"):
         raise AlbumError("دادهٔ کل بازار در فایل بازار سایت نیست")
     f["global"] = dict(g)
-    fng = mk.get("fng") or {}
+    fng = FR.fear(mk.get("fng"), now)
     hist = fng.get("history") or []
     f["fng"] = {"v": fng.get("value"), "cls": fng.get("class"),
                 "yday": hist[-2][1] if len(hist) >= 2 else None, "week": hist[-8][1] if len(hist) >= 8 else None}
@@ -670,6 +672,14 @@ def gather(now, edition, prev=None):
         if g.get("mcap_chg24") is not None:
             f["global"]["mcap_chg24"] = g["mcap_chg24"] + mv * 100
         f["global"]["live"] = True
+        if old:                                         # hours have passed: the shares moved too, the volume is not today's
+            f["global"].update(vol=None, stable_d=(g.get("stable_d") or 0) / (1 + mv),
+                               btc_d=(g.get("btc_d") or 0) * btc["price"] / site_btc / (1 + mv) if site_btc else None)
+            site_eth = next((c.get("price") for c in mk.get("coins", []) if c.get("coin") == "ETH"), None)
+            f["global"]["eth_d"] = (g.get("eth_d") or 0) * eth["price"] / site_eth / (1 + mv) if site_eth and eth else None
+    # the 24-hour change of the total must fit the coins it is made of; otherwise it is not printed
+    f["global"]["mcap_chg24"] = FR.change(f["global"], {c["coin"]: tk[c["coin"]]["chg"] for c in mk.get("coins", [])
+                                                        if c.get("coin") in tk and is_crypto(c["coin"])}, old)
     # technicals from real candles
     f["btc"] = dict(btc, **coin_tech("BTC", btc["price"]))
     f["eth"] = dict(eth, **coin_tech("ETH", eth["price"])) if eth else None
@@ -694,6 +704,7 @@ def gather(now, edition, prev=None):
     f["altseason"] = {"v": al.get("value"), "label": al.get("label"), "date": al.get("date")}
     # derivatives, whales, flows
     dv = site("derivatives") or {}
+    dv = dv if FR.ok(dv, 3, now) else {}                 # open interest and funding of last night are not today's
     rr = (dv.get("regime_read") or {}).get("BTC") or {}
     f["deriv"] = {"oi": dv.get("total_oi_usd"), "funding": dv.get("avg_funding"), "btc_funding": rr.get("funding"),
                   "oi24": rr.get("oi_24h"), "ls": rr.get("ls"), "at": parse_dt(dv.get("updated_at"))}
@@ -702,6 +713,8 @@ def gather(now, edition, prev=None):
                    "at": parse_dt(wh.get("updated_at"))}
     fl = site("flows") or {}
     dom = fl.get("dominance") or []
+    if dom and now.timestamp() - dom[-1]["t"] > 3 * 3600:
+        dom, fl = [], {}
     st_now, st_then = None, None
     if dom:
         st_now = dom[-1]
@@ -709,7 +722,7 @@ def gather(now, edition, prev=None):
         st_then = min(dom, key=lambda r: abs(r["t"] - target))
         if abs(st_then["t"] - target) > 4 * 3600:
             st_then = None
-    f["stable"] = {"now": (st_now or {}).get("stable") or g.get("stable_d"), "then": (st_then or {}).get("stable")}
+    f["stable"] = {"now": (st_now or {}).get("stable") or f["global"].get("stable_d"), "then": (st_then or {}).get("stable")}
     f["sectors"] = [s for s in fl.get("sectors", []) if not s.get("suspect") and s.get("short") != "Stablecoins"
                     and (s.get("mcap") or 0) >= 1e9]
     f["etf"] = etf_story(now)
@@ -733,7 +746,7 @@ def gather(now, edition, prev=None):
     f["cal"] = calendar(now)
     # scanner and its honest record
     opps = []
-    for o in mk.get("opportunities", []):
+    for o in [] if old else mk.get("opportunities", []):
         if not is_crypto(o.get("coin", "")) or o.get("coin") not in tk or tk[o["coin"]]["qv"] < 5e6:
             continue
         if o.get("inval") is None or o.get("price") is None:
@@ -822,7 +835,9 @@ def fng_fa(f):
 
 
 def mood(f):
-    v = f["fng"]["v"] or 50
+    v = f["fng"]["v"]
+    if v is None:                                         # not known today: the trend of Bitcoin says it
+        return {"up": "صعودی", "down": "نزولی"}.get(f["btc"]["trend_s"], "خنثی")
     return "ترس شدید" if v <= 24 else "ترس" if v <= 44 else "تردید" if v <= 55 else "طمع" if v <= 74 else "طمع شدید"
 
 
@@ -963,7 +978,7 @@ def watchlist(f):
     p = long_share(f["deriv"].get("ls"))
     if p:
         out.append(f"نسبت لانگ به شورت ({fnum(p)}٪ لانگ) و نرخ تأمین مالی قراردادهای آتی")
-    out.append(f"شاخص ترس و طمع ({fnum(f['fng']['v'] or 0)}) و سهم استیبل‌کوین‌ها")
+    out.append("شاخص ترس و طمع" + (f" ({fnum(f['fng']['v'])})" if f["fng"]["v"] is not None else "") + " و سهم استیبل‌کوین‌ها")
     return out[:4]
 
 
@@ -972,8 +987,9 @@ def conclusion(f):
     L = lv(f)
     trend = {"down": "زیر میانگین‌های کوتاه‌مدت معامله می‌شود", "up": "بالای میانگین‌های کوتاه‌مدت مانده",
              "range": "در یک محدودهٔ نوسانی حرکت می‌کند"}[b["trend_s"]]
-    mc = f["global"].get("mcap_chg24") or 0
-    s = (f"بازار در فاز {mood(f)} است و بیت‌کوین {trend}؛ ارزش کل بازار در ۲۴ ساعت {fpct(mc)} {updown(mc)} داشته است. "
+    mc = f["global"].get("mcap_chg24")
+    s = (f"بازار در فاز {mood(f)} است و بیت‌کوین {trend}"
+         + (f"؛ ارزش کل بازار در ۲۴ ساعت {fpct(mc)} {updown(mc)} داشته است. " if mc is not None else ". ") +
          f"تا روشن شدن جهت، {L['s1']} و {L['r1']} دلار مهم‌ترین نقاط تصمیم‌اند.")
     return s
 
@@ -1181,8 +1197,10 @@ def facts_text(f):
              f"حمایت‌های بیت‌کوین: {L['s1']} و {L['s2']} دلار؛ مقاومت‌ها: {L['r1']} و {L['r2']} دلار"]
     if f["eth"]:
         lines.append(f"اتریوم: {fprice(f['eth']['price'])} دلار، {fpct(f['eth']['chg'])} {updown(f['eth']['chg'])} در ۲۴ ساعت")
-    lines.append(f"ارزش کل بازار: {fusd(g['mcap'])}، {fpct(g.get('mcap_chg24') or 0)} {updown(g.get('mcap_chg24') or 0)} در ۲۴ ساعت")
-    lines.append(f"شاخص ترس و طمع: {fnum(f['fng']['v'] or 0)} ({fng_fa(f)})")
+    mc = g.get("mcap_chg24")
+    lines.append(f"ارزش کل بازار: {fusd(g['mcap'])}" + (f"، {fpct(mc)} {updown(mc)} در ۲۴ ساعت" if mc is not None else ""))
+    if f["fng"]["v"] is not None:
+        lines.append(f"شاخص ترس و طمع: {fnum(f['fng']['v'])} ({fng_fa(f)})")
     br = f["breadth"]
     lines.append(f"پهنای بازار: {fnum(br['up'])}٪ ارزها صعودی و {fnum(br['down'])}٪ نزولی")
     for x in f["news"]:
@@ -1656,8 +1674,8 @@ def s_cover(base, f, tx):
     para(d, W - M - 30, y + 66, hl, hsize, W - 2 * M - 70, "b", INK, lead=1.5)
     y += box_h + 20
     tiles = [("بیت‌کوین", fprice(f["btc"]["price"]) + " $", f["btc"]["chg"]),
-             ("ارزش کل بازار", fusd(f["global"]["mcap"], unit=False), f["global"].get("mcap_chg24") or 0),
-             ("ترس و طمع", fnum(f["fng"]["v"] or 0), None)]
+             ("ارزش کل بازار", fusd(f["global"]["mcap"], unit=False), f["global"].get("mcap_chg24")),
+             ("ترس و طمع", fnum(f["fng"]["v"]) if f["fng"]["v"] is not None else "—", None)]
     gap = 18
     tw_ = (W - 2 * M - 2 * gap) / 3
     k = tile_h / 196
@@ -1674,7 +1692,8 @@ def s_cover(base, f, tx):
             v, unit = val.rsplit(" ", 1)
             wv = num(d, x1 - 22, y + 54 * k, v, 52, "k", INK)
             rt(d, x1 - 30 - wv, y + 68 * k, unit, 26, "b", MUTED)
-            change(d, x1 - 22, y + 128 * k, ch, 30)
+            if ch is not None:
+                change(d, x1 - 22, y + 128 * k, ch, 30)
         else:
             fv = f["fng"]["v"] or 50
             col = (234, 57, 67) if fv < 25 else (246, 133, 59) if fv < 45 else (230, 205, 70) if fv <= 55 else (22, 199, 132)
@@ -1751,9 +1770,9 @@ def s_market(base, f, tx):
     lt(d, M + 12, y + 20, f"منبع: کوین‌گکو از طریق سایت · ساعت {hm(f['market_at'] or f['now'])}", 20, "r", DIM)
     br = f["breadth"]
     cells = [("ارزش کل بازار", fusd(g["mcap"], unit=False), g.get("mcap_chg24")),
-             ("حجم معاملات ۲۴ ساعته", fusd(g.get("vol") or 0, unit=False), None),
-             ("سهم بیت‌کوین", fnum(g.get("btc_d") or 0, 1) + "٪", None),
-             ("سهم اتریوم", fnum(g.get("eth_d") or 0, 1) + "٪", None),
+             ("حجم معاملات ۲۴ ساعته", fusd(g["vol"], unit=False) if g.get("vol") else "—", None),
+             ("سهم بیت‌کوین", fnum(g["btc_d"], 1) + "٪" if g.get("btc_d") else "—", None),
+             ("سهم اتریوم", fnum(g["eth_d"], 1) + "٪" if g.get("eth_d") else "—", None),
              ("سهم استیبل‌کوین‌ها", fnum(f["stable"]["now"] or g.get("stable_d") or 0, 2) + "٪", None),
              ("ارزهای صعودی / نزولی", f"{fnum(br['up'])}٪ / {fnum(br['down'])}٪", None)]
     cw, chh = (W - 2 * M) / 3, 118
@@ -1957,7 +1976,8 @@ def s_btc(base, f, tx):
         fac.append(f"نرخ تأمین مالی {fnum(f['deriv']['btc_funding'], 4)}٪ ({funding_word(f['deriv']['btc_funding']).split('؛')[0]})")
     if p:
         fac.append(f"{fnum(p)}٪ حساب‌ها لانگ")
-    fac.append(f"ترس و طمع {fnum(f['fng']['v'] or 0)}")
+    if f["fng"]["v"] is not None:
+        fac.append(f"ترس و طمع {fnum(f['fng']['v'])}")
     yy += 8
     xr = tag(im, W - M - 16, yy, "داده")
     para(d, xr - 6, yy + 2, "عوامل مؤثر: " + "، ".join(fac), 22, xr - M - 20, "r", MUTED, lead=1.4, max_lines=2)
@@ -2124,8 +2144,8 @@ def s_flows(base, f, tx):
     g = f["global"]
     y = CT
     half = (W - 2 * M - 18) / 2
-    mc = g.get("mcap_chg24") or 0
-    delta = g["mcap"] - g["mcap"] / (1 + mc / 100)
+    mc = g.get("mcap_chg24")
+    delta = g["mcap"] - g["mcap"] / (1 + (mc or 0) / 100)
     dst, read = stable_read(f)
     for side in (0, 1):
         x1 = W - M + 8 - side * (half + 18)
@@ -2133,12 +2153,13 @@ def s_flows(base, f, tx):
         panel(im, (x0, y, x1, y + 156), ed)
         d = DR(im)
         if side == 0:
-            rt(d, x1 - 22, y + 14, "تغییر ارزش کل بازار در ۲۴ ساعت", 22, "m", MUTED)
-            s_ = fusd(delta, unit=False)
+            rt(d, x1 - 22, y + 14, "تغییر ارزش کل بازار در ۲۴ ساعت" if mc is not None else "ارزش کل بازار", 22, "m", MUTED)
+            s_ = fusd(delta if mc is not None else g["mcap"], unit=False)
             v, unit = s_.split(" ", 1) if " " in s_ else (s_, "")
-            wv = num(d, x1 - 22, y + 48, v, 46, "k", colour(mc))
+            wv = num(d, x1 - 22, y + 48, v, 46, "k", colour(mc) if mc is not None else INK)
             rt(d, x1 - 32 - wv, y + 62, unit + " دلار", 23, "b", MUTED)
-            rt(d, x1 - 22, y + 112, ("کاهش" if mc < 0 else "افزایش") + f" ({fpct(mc)})", 22, "b", colour(mc))
+            if mc is not None:
+                rt(d, x1 - 22, y + 112, ("کاهش" if mc < 0 else "افزایش") + f" ({fpct(mc)})", 22, "b", colour(mc))
         else:
             rt(d, x1 - 22, y + 14, "سهم استیبل‌کوین‌ها از کل بازار", 22, "m", MUTED)
             num(d, x1 - 22, y + 48, fnum(f["stable"]["now"] or 0, 2) + "٪", 46, "k", INK)
@@ -2608,8 +2629,8 @@ def caption(f, tx, sig=""):
     head = f"<b>📊 گزارش تصویری {EDITION[ed]['name']} بازار رمزارز</b>"
     when = f"🗓 {jdate(f['pub'])} · ⏰ {hm(f['pub'])} به وقت تهران"
     msg = "🧭 " + tx["headline"]
-    pts = [f"💰 بیت‌کوین {fprice(b['price'])} دلار؛ {fpct(b['chg'])} {updown(b['chg'])} در ۲۴ ساعت · شاخص ترس و طمع "
-           f"{fnum(f['fng']['v'] or 0)} ({fng_fa(f)})"]
+    pts = [f"💰 بیت‌کوین {fprice(b['price'])} دلار؛ {fpct(b['chg'])} {updown(b['chg'])} در ۲۴ ساعت"
+           + (f" · شاخص ترس و طمع {fnum(f['fng']['v'])} ({fng_fa(f)})" if f["fng"]["v"] is not None else "")]
     p = f.get("prev_delta")
     if p:
         pts.append(f"🔁 از {prev_label(f)} تاکنون: بیت‌کوین {fpct(p['btc'])} {updown(p['btc'])}")
@@ -2706,8 +2727,10 @@ def qc(album, cap, sig=""):
             p.append(f"تصویر {i} تقریباً خالی است")
     now = f["now"]
     notes = album.setdefault("notes", [])          # worth telling the owner, never worth losing the edition
-    if not f["market_at"] or now - f["market_at"] > timedelta(hours=6):
-        notes.append("دادهٔ بازار سایت کهنه بود؛ قیمت‌ها و ارزش بازار از بایننس گرفته شد")
+    if f["market_old"]:
+        notes.append("دادهٔ بازار سایت بیش از دو ساعت کهنه بود؛ عددها زنده گرفته شد و هرچه زنده نبود حذف شد")
+    if f["global"].get("mcap_chg24") is None:
+        notes.append("تغییر ۲۴ ساعتهٔ کل بازار با ارزهای بزرگ نمی‌خواند و چاپ نشد")
     if f["btc_gap"] is not None and f["btc_gap"] > 1:
         notes.append(f"قیمت بیت‌کوین سایت و بایننس {f['btc_gap']:.1f} درصد اختلاف داشت؛ قیمت بایننس ملاک قرار گرفت")
     newest = max((x["date"] for x in f["pool"]), default=None)
