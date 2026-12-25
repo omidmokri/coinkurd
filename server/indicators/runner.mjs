@@ -548,10 +548,17 @@ async function dqStep() {
       if (full > 0.68 && (busy.length || full > 0.8)) { if (l.runs) await closeLane(l); continue; }   // a run adds up to 2 GB: not now; an idle browser gives its memory back
       const now = Date.now(), wait = q => (now - q.at) / 1000 / Math.min(secOf(q.tf), 7200) * (isNear(q.s) ? 4 : 1), hv = busy.some(x => HEAVY.has(x.cur.q.id));
       const l2 = [...DQ.entries()].filter(([, q]) => !(hv && HEAVY.has(q.id))); if (!l2.length) return;
-      l2.sort((a, b) => (b[1].boot | 0) - (a[1].boot | 0) || b[1].pri - a[1].pri || wait(b[1]) - wait(a[1]));
-      let pick = (++dqN % 4 === 0 && l2.find(x => x[1].pri === 2)) || l2[0];
+      // among the group's coins the quick ones first (a look, a day's run), then the full runs. Among the site's charts the time
+      // waited is weighed against the time it takes, so that a day's chart of 20 seconds is not behind many of three minutes; a
+      // chart somebody opened and found empty counts five times (Omid Dabbaghchi Mokri, 2026-12-25)
+      const quick = q => q.pri >= 3 && runSec(q) <= 60 ? 1 : 0, rank = q => q.pri >= 3 ? wait(q) : (now - q.at) / 1000 / Math.max(10, runSec(q)) * (isNear(q.s) ? 2 : 1) * (q.none ? 5 : 1);
+      l2.sort((a, b) => (b[1].boot | 0) - (a[1].boot | 0) || b[1].pri - a[1].pri || quick(b[1]) - quick(a[1]) || rank(b[1]) - rank(a[1]));
+      // one browser takes every fourth run from the charts open on the site; the other one only when no coin of the group waits
+      let pick = ((LN.length === 1 || l.i > 0) && ++dqN % 4 === 0 && l2.find(x => x[1].pri === 2)) || l2[0];
       // the first browser is free again when a quarter of an hour ends, for the short looks of the group's coins
       if (l.i === 0 && LN.length > 1 && pick[1].pri < 3 && !pick[1].boot) { const left = 900 - (now / 1000) % 900; pick = l2.find(x => x[1].pri >= 3 || runSec(x[1]) * 1.2 < left); if (!pick) continue; }
+      // the other one takes what ends before the quarter if there is such a run
+      else if (pick[1].pri < 3 && !pick[1].boot) { const left = 900 - (now / 1000) % 900; pick = l2.find(x => x[1].pri >= 3 || runSec(x[1]) * 1.1 < left) || pick; }
       const [key, q] = pick;
       l.cur = { s: q.s, tf: q.tf, live: !!q.live, t: now, key, q };
       let r = 0; try { r = await pg.evaluate(([a, b, c, d]) => window.__want ? window.__want(a, b, c, d) : 0, [q.s, q.tf, [q.id], q.pri]); } catch { r = -9; }
@@ -684,7 +691,7 @@ async function warmDeep() {
     const e = (await recIdx(s, tf))[id + (again ? DSUF : '')], key = again ? alsoKey() : deepKey(), k = s + '|' + tf + '|' + id, need = sigNeed(e, key, k, tf, now); g[1]++;
     if (!need) { g[0]++; return; }
     if (e && e[0]) late.push(Math.round(now - Math.max(e[0], CHK[k] && CHK[k].a || 0) - 2 * secOf(tf)));
-    if (need === 's') { const lk = k + (again ? DSUF : ''); if (!DQ.has(lk) && !LN.some(l => l.cur && !l.cur.over && l.cur.key === lk)) wantShort(s, tf, id); return; }
+    if (need === 's') { const lk = k + (again ? DSUF : ''); const lq = DQ.get(lk); if (!(lq && lq.pri >= 3) && !LN.some(l => l.cur && !l.cur.over && l.cur.key === lk)) wantShort(s, tf, id); return; }   // a long run that waits behind the site's charts does not hold the look back
     if (e && e[2] === key && now - e[1] < 0.6 * secOf(tf)) return;
     want(s, tf, id, 3, again);
   };
@@ -1197,6 +1204,7 @@ const api = http.createServer(async (req, res) => {
       }
       if (!other && MK.SYM_RE.test(s) && ALL_TFS.includes(tf)) {        // not made here yet: run it now
         const q = wantable(s, tf) && (!mayAsk || want(s, tf, id) || pend.has(s + '|' + tf + (isDeep(id) ? '|deep' : '')) || (wantAt.get(s + '|' + tf + '|' + id) || 0) > Date.now() - (isDeep(id) ? 1800e3 : coolOf(tf)));
+        const wq = q && mayAsk && isDeep(id) && DQ.get(s + '|' + tf + '|' + id); if (wq) wq.none = 1;
         return send(res, req, 404, q ? { error: 'not_ready', queued: 1 } : { error: 'not_ready' });
       }
       return proxySig(req, res, u.pathname, u.search);
