@@ -684,7 +684,7 @@ async function warmDeep() {
     const e = (await recIdx(s, tf))[id + (again ? DSUF : '')], key = again ? alsoKey() : deepKey(), k = s + '|' + tf + '|' + id, need = sigNeed(e, key, k, tf, now); g[1]++;
     if (!need) { g[0]++; return; }
     if (e && e[0]) late.push(Math.round(now - Math.max(e[0], CHK[k] && CHK[k].a || 0) - 2 * secOf(tf)));
-    if (need === 's') { if (!DQ.has(k + (again ? DSUF : ''))) wantShort(s, tf, id); return; }
+    if (need === 's') { const lk = k + (again ? DSUF : ''); if (!DQ.has(lk) && !LN.some(l => l.cur && !l.cur.over && l.cur.key === lk)) wantShort(s, tf, id); return; }
     if (e && e[2] === key && now - e[1] < 0.6 * secOf(tf)) return;
     want(s, tf, id, 3, again);
   };
