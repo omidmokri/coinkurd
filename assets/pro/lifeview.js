@@ -59,6 +59,8 @@
       s.wait = setTimeout(function () { s.wait = 0; if (self.dead) return; var p = F.more(); if (p && p.then) p.then(function (ok) { if (!ok) s.no = Date.now() + 20000; }, function () { s.no = Date.now() + 20000; }); }, 400);
     });
   };
+  /* the opened candle shows two things only, the road of the price and the volume at each price; the other marks of «تار و پود» stay with it */
+  function bare(L) { if (!L || L.bare) return L; var f = L.period; L.bare = 1; L.period = function (i) { var p = f.call(this, i); if (p) { p.knot = false; p.against = false; p.tear = null; } return p; }; return L; }
   View.prototype.draw = function (target, pc) {
     var d = this._d, self = this, c = this.cell; if (this.dead || !d || !d.bars || !d.bars.length || !d.visibleRange) return;
     var bars = c.disp, B = d.bars, s = d.barSpacing; if (!bars || bars.length !== B.length) return;
@@ -68,7 +70,7 @@
     target.useBitmapCoordinateSpace(function (sc) {
       var r = sc.horizontalPixelRatio, q = sc.verticalPixelRatio;
       TL.draw(sc.context, M, { x: function (i) { return (x0 + (i - v0) * s) * r; }, y: function (p) { return (pc(p) || 0) * q; }, s: s * r, r: r, from: a, to: z, W: sc.bitmapSize.width, H: sc.bitmapSize.height,
-        up: L.up, dn: L.dn, ink: L.text, bg: L.bg, font: (c.chart.options().layout || {}).fontFamily || 'system-ui,sans-serif', hover: self.hover, on: o, loom: W ? W.loom : null, name: function (R, k) { return k ? R.id : c.cfg.tf; } });
+        up: L.up, dn: L.dn, ink: L.text, bg: L.bg, font: (c.chart.options().layout || {}).fontFamily || 'system-ui,sans-serif', hover: self.hover, on: o, loom: W ? bare(W.loom) : null, name: function (R, k) { return k ? R.id : c.cfg.tf; } });
     });
   };
   /* how high the timeframe rows stand at the foot of the pane: the event flags are drawn above them */

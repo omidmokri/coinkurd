@@ -8,7 +8,7 @@
                   candle that sets an extreme, so quiet and wild markets, a minute and a week, all get their own measure.
      the odds     a leg has two ends: its extreme, and the price that would end it. The number p is where the close stands between the
                   lower one (0) and the upper one (1). In a fair game that place is exactly the chance that the upper end is met
-                  first. Measured on 3.2 million candles of 48 markets (2017 to 2026): said 75, was 75; said 85, was 85.
+                  first. Measured on 3.2 million candles of 48 markets (2017 to 2026): said 75, was 74; said 85, was 84.
                   It is a measure of where the trend stands now, not a promise of profit.
    Every number of a closed candle comes from that candle and the ones before it, so a closed candle never changes. */
 (function (root) {
