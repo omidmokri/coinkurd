@@ -1,16 +1,8 @@
-# Omid Dabbaghchi Mokri: Eagle's marks an hour later (nothing is sent)
-import sys, os, json, requests
+# Omid Dabbaghchi Mokri: Eagle's thirty runs, how fresh they are (nothing is sent)
+import sys, os, json, time
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, "scripts"); import bot_signals as B
-os.makedirs("out", exist_ok=True)
-def sig(k):
-    try: d = requests.get(B.ENGINES[0] + "scene/" + B.EAGLE, params={"s": k[0], "tf": k[1]}, timeout=25, headers=dict(B.UA, origin=B.SITE)).json()
-    except Exception: return k, None
-    if "x" not in d: return k, None
-    t = B.times(d["x"]); o = {}
-    for p in d["p"]:
-        n = p.get("tx") if p.get("tx") in ("Buy", "Sell") else p.get("t") if p.get("t") in ("BK Buy", "BK Sell") else None
-        if n: o[n] = sorted(t[i] for i, v in enumerate(p.get("v") or []) if v is not None and v is not False)
-    return k, [t[0], t[-1], o]
-K = [(s, tf) for s in ("BTC", "ETH", "SOL", "XRP", "DOGE", "ADA", "LINK", "BNB", "AVAX") for tf in ("5m", "15m", "1h")]
-json.dump([[k, v] for k, v in ThreadPoolExecutor(5).map(sig, K) if v], open("out/snap.json", "w"))
+os.makedirs("out", exist_ok=True); now = time.time()
+def one(k):
+    sc = B.scene(B.EAGLE, *k); return k, sc and time.strftime("%m-%d %H:%M", time.gmtime(B.times(sc["x"])[-1])), [(x["side"], x["marks"], time.strftime("%m-%d", time.gmtime(x["at"]))) for x in B.marks(*k, sc, now)] if sc else None
+for r in ThreadPoolExecutor(5).map(one, [(s, tf) for tf in ("1d", "1w") for s in B.FIFTEEN]): print(*r)
