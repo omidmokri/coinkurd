@@ -3,6 +3,7 @@
    have seen: which big orders stood, for how long, and whether the price reached them. The rules are not written twice: the class Book comes out of
    the page's own file (assets/pro/m3v.js, same commit), so both always say the same.
    GET /walls?s=BTCUSDT   the newest 400 that vanished or were met, the whole day in numbers, what stands now, and the price of the last hour (every 10 seconds)
+   GET /liqs?s=BTCUSDT    the day's liquidations (liqs.mjs)
    GET /health            how it is doing
    Nothing about a visitor is read, kept or logged. */
 import http from 'node:http';
@@ -49,16 +50,19 @@ class Watch {
   json() { const B = this.bk; return { v: 1, s: this.pair, t: Math.round(now()), since: Math.round(this.begin()), day: this.day(), min: B.min, ok: B.ready, done: this.done(400), stand: B.stand().map(w => ({ s: w.s, p: w.p, t: Math.round(w.t), u: Math.round(w.u), ...(w.from ? { from: true } : {}) })), path: this.road() }; }
 }
 const W = new Map(PAIRS.map(p => [p, new Watch(p)]));
+/* the liquidations (liqs.mjs) ride along; without that file, or if it fails, the walls go on alone */
+let LQ = null; import('./liqs.mjs').then(m => { LQ = m.liqs(PAIRS); }).catch(e => log('liqs', e.message));
 setInterval(() => W.forEach(w => w.alive()), 15000);
 function save() { const o = {}; W.forEach((w, k) => { o[k] = { at: Math.round(now()), from: Math.round(w.begin()), min: w.bk.t0 ? w.bk.min : w.bk.fix, done: w.done(MAX), path: w.road() }; }); try { fs.writeFileSync(FILE + '.new', JSON.stringify(o)); fs.renameSync(FILE + '.new', FILE); } catch (e) { log('save', e.message); } }
-setInterval(save, 120000); for (const s of ['SIGTERM', 'SIGINT']) process.on(s, () => { save(); process.exit(0); });
+setInterval(save, 120000); for (const s of ['SIGTERM', 'SIGINT']) process.on(s, () => { save(); try { if (LQ) LQ.save(); } catch { } process.exit(0); });
 
 const C = new Map();
 http.createServer((q, r) => {
   const u = new URL(q.url, 'http://x'), H = { 'content-type': 'application/json', 'access-control-allow-origin': '*', 'cache-control': 'public, max-age=5', 'x-content-type-options': 'nosniff' };
   const say = (c, b) => { r.writeHead(c, H); r.end(q.method === 'HEAD' ? undefined : b); };
   if (q.method !== 'GET' && q.method !== 'HEAD') return say(405, '{}');
-  if (u.pathname === '/health') return say(200, JSON.stringify({ ok: [...W.values()].every(w => w.bk.ready), mb: Math.round(process.memoryUsage().rss / 1048576), up: Math.round(process.uptime()), pairs: [...W.values()].map(w => ({ s: w.pair, ready: w.bk.ready, min: w.bk.min, stand: w.bk.stand().length, since: w.day().since, gone: w.day().gone, met: w.day().met, reads: w.reads, breaks: w.breaks })) }));
+  if (u.pathname === '/health') return say(200, JSON.stringify({ ok: [...W.values()].every(w => w.bk.ready), mb: Math.round(process.memoryUsage().rss / 1048576), up: Math.round(process.uptime()), liqs: LQ ? LQ.health() : null, pairs: [...W.values()].map(w => ({ s: w.pair, ready: w.bk.ready, min: w.bk.min, stand: w.bk.stand().length, since: w.day().since, gone: w.day().gone, met: w.day().met, reads: w.reads, breaks: w.breaks })) }));
+  if (u.pathname === '/liqs') { const p = u.searchParams.get('s') || ''; let c = C.get('l' + p); if (!c || Date.now() - c.at > 3000) { const j = LQ && LQ.json(p); if (!j) return say(404, '{"error":"unknown"}'); C.set('l' + p, c = { at: Date.now(), b: JSON.stringify(j) }); } return say(200, c.b); }
   const w = u.pathname === '/walls' && W.get(u.searchParams.get('s') || ''); if (!w) return say(404, '{"error":"unknown"}');
   let c = C.get(w.pair); if (!c || Date.now() - c.at > 3000) C.set(w.pair, c = { at: Date.now(), b: JSON.stringify(w.json()) }); say(200, c.b);
 }).listen(PORT, () => log('walls on', PORT, PAIRS.join(' ')));
