@@ -1363,7 +1363,7 @@
       (function poll() {
         if (cur !== sc) return res(false);
         var c = viewCell(tvWin());
-        if (c) { var b = c.bars[c.bars.length - 1], t = b.time || b.t; if (b && b.close > 0 && t) { sc.desc = 'آخرین قیمت: ' + px(b.close) + ' تومان، ' + MONF.format(new Date((t > 1e12 ? t : t * 1000))); return res(true); } }
+        if (c) { var b = c.bars[c.bars.length - 1] || {}, t = b.t || b.time, cl = b.c != null ? b.c : b.close; if (cl > 0 && t) { sc.desc = 'آخرین قیمت: ' + px(cl) + ' تومان، ' + MONF.format(new Date((t > 1e12 ? t : t * 1000))); return res(true); } }
         if (Date.now() - t0 > 20000) return res(false); setTimeout(poll, 600);
       })();
     });
