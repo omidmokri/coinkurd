@@ -17,7 +17,7 @@ import build_reality as BR  # noqa: E402
 from reality_common import L  # noqa: E402
 
 e = BP.e
-VER = "7"          # the same number as BV in assets/pad/board.js
+VER = "8"          # the same number as BV in assets/pad/board.js
 T = {
     "title": L("تختهٔ طراحی آنلاین برای کلاس، ایده و تحلیل", "تەختەی وێنەکێشانی ئۆنلاین بۆ وانە، بیرۆکە و شیکاری", "Online whiteboard for classes, ideas and charts"),
     "desc": L("وایت‌برد بی‌نهایت و رایگان برای هر کاری: ریاضی، زبان، علوم، برنامه‌ریزی، جلسه، نقشهٔ ذهنی و تحلیل بازار. ده جور قلم از روان‌نویس تا قلمو، شکل و فلش، متن فارسی و کوردی، هر رنگ زمینه، صفحه‌بندی و ارائه. بدون ثبت‌نام و بدون اینترنت هم کار می‌کند.",
@@ -53,6 +53,10 @@ CAN = [
       "Bring pictures and PDF onto the board and write on them; export PNG, a PDF of several pages, or a file that opens again"),
     L("رأی دادن با شکلک و شمردنش، نظر روی هر چیز تخته، ویدیوی یوتیوب داخل تخته، خط‌کش و دستهٔ برگه‌های یادداشت", "دەنگدان بە ئیمۆجی و ژماردنی، سەرنج لەسەر هەر شتێکی تەختە، ڤیدیۆی یوتیوب لەناو تەختە، ڕاستە و کۆمەڵێک پەڕەی تێبینی",
       "Votes with emoji and their count, comments on anything on the board, YouTube videos inside the board, a ruler and sets of sticky notes"),
+    L("کلاس زنده: لینک یا کد را به شاگردها بده تا همان لحظه تخته را ببینند؛ خودت می‌گویی چه کسی بکشد، قفل می‌کنی و هر که را خواستی بیرون می‌کنی", "وانەی زیندوو: لینک یان کۆدەکە بدە بە قوتابییەکان تا هەمان ساتدا تەختەکە ببینن؛ خۆت دەڵێیت کێ بکێشێت، قفڵی دەکەیت و هەر کەسێکت ویست دەریدەکەیت",
+      "Live class: give students a link or a code and they see the board as you draw; you choose who may draw, lock it, and remove anyone"),
+    L("با ورود به «فضای من»، تخته‌ها روی کامپیوترهای دیگرت هم باز می‌شوند؛ رمزشده ذخیره می‌شوند و کسی جز خودت آنها را نمی‌خواند", "بە چوونەژوورەوەی «بۆشاییی من»، تەختەکان لە کۆمپیوتەرەکانی تریشتدا دەکرێنەوە؛ بە کۆدکراوی هەڵدەگیرێن و جگە لە خۆت کەس ناتوانێت بیانخوێنێتەوە",
+      "Signed in to My space, your boards open on your other computers too; they are stored encrypted and nobody but you can read them"),
 ]
 # the ready boards by subject: (words, [(key in assets/board/templates.js, name)])
 BOARDS = [

@@ -379,6 +379,10 @@ The site's strategy (agreed with the owner, 2026-11-07):
     repository's Branches page. Harmless meanwhile (it points at a commit already on main). Do not retry.
 
 ## Log (newest first)
+### 2026-12-25 · The board's live class, tried on the real site (owner's request in chat, not by the loop)
+- Two browsers on entekhab.net: join by link, strokes both ways, pen for all, lock, hand, wiping a student's drawings, removing, ending. The box of `server/board` answered save, list, read, an old copy (409), a wrong key (403) and delete.
+- Board 8: in the open class panel the "clear" buttons wake as soon as a student draws, a Latin name sits on the right side in fa and ckb. The page and the assistant now tell about the class and boards on other computers.
+- Not tried: a full class with real students, two computers of one real account.
 ### 2026-12-24 · What Microsoft's whiteboard had and ours lacked (owner's request in chat, not by the loop)
 - Read against Microsoft's own help pages. Added to /board/: votes with eight emoji and their running count (`re`, key I), comments that lie on a thing and go along with it
   (`cm`, key U; no picture, PDF or presentation shows them), YouTube videos that play in their place (`vid`, only a video's 11 letters are kept; youtube-nocookie.com, loaded at a press),
