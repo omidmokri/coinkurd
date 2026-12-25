@@ -1,0 +1,33 @@
+# Author: Omid Dabbaghchi Mokri. Reads the live site only (no secrets, no writes) and prints what is wrong into the log.
+name: check-audit
+on:
+  push:
+    branches: [check-audit]
+permissions:
+  contents: read
+jobs:
+  crawl:
+    if: contains(github.event.head_commit.message, '[crawl]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tests/audit }
+      - run: pip install -q aiohttp && ulimit -n 4096 && python tests/audit/live_crawl.py all
+  hosts:
+    if: contains(github.event.head_commit.message, '[hosts]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tests/audit }
+      - run: bash tests/audit/hosts.sh
+  lighthouse:
+    if: contains(github.event.head_commit.message, '[lh]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy: { fail-fast: false, matrix: { shard: [0, 1, 2, 3, 4] } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tests/audit }
+      - run: npm i -g --silent lighthouse@12 && node tests/audit/lh.mjs ${{ matrix.shard }} 5

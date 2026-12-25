@@ -1,0 +1,15 @@
+// Lighthouse on the live pages, one line of figures per run and what costs the most. Author: Omid Dabbaghchi Mokri
+// node tests/audit/lh.mjs <shard> <shards>
+import { execFileSync } from 'child_process'; import fs from 'fs';
+const S = +process.argv[2] || 0, N = +process.argv[3] || 1, B = process.env.BASE || 'https://entekhab.net', P = fs.readFileSync(new URL('./pages.txt', import.meta.url), 'utf8').split('\n').filter(x => x && x[0] !== '#');
+const runs = []; for (const p of P) for (const f of (process.env.FORMS || 'mobile,desktop').split(',')) runs.push([p, f]);
+for (const [i, [p, f]] of runs.entries()) {
+  if (i % N !== S) continue; let j;
+  try { execFileSync('lighthouse', [B + p, '--quiet', '--output=json', '--output-path=/tmp/lh.json', '--only-categories=performance,accessibility,best-practices,seo', '--max-wait-for-load=45000', '--chrome-flags=--headless=new --no-sandbox', ...(f === 'desktop' ? ['--preset=desktop'] : [])], { stdio: ['ignore', 'ignore', 'pipe'], timeout: 150000 }); j = JSON.parse(fs.readFileSync('/tmp/lh.json')); }
+  catch (e) { console.log(`LH ${f} ${p} FAILED ${String(e.stderr || e.message).slice(0, 200).replace(/\n/g, ' ')}`); continue; }
+  const a = j.audits, c = j.categories, v = k => a[k]?.numericValue ?? NaN, sc = k => Math.round((c[k]?.score ?? 0) * 100);
+  console.log(`LH ${f} ${p} perf=${sc('performance')} a11y=${sc('accessibility')} bp=${sc('best-practices')} seo=${sc('seo')} | FCP=${(v('first-contentful-paint') / 1000).toFixed(1)} LCP=${(v('largest-contentful-paint') / 1000).toFixed(1)} TBT=${Math.round(v('total-blocking-time'))} CLS=${v('cumulative-layout-shift').toFixed(3)} SI=${(v('speed-index') / 1000).toFixed(1)} KB=${Math.round(v('total-byte-weight') / 1024)} DOM=${Math.round(a['dom-size']?.numericValue ?? a['dom-size-insight']?.numericValue ?? 0)}`);
+  const bad = []; for (const cat of Object.values(c)) for (const r of cat.auditRefs) { const u = a[r.id]; if (!u || u.score == null || u.score >= .9 || ['first-contentful-paint', 'largest-contentful-paint', 'total-blocking-time', 'cumulative-layout-shift', 'speed-index', 'interactive', 'max-potential-fid'].includes(r.id) || !r.weight && !u.details?.overallSavingsMs && !u.details?.overallSavingsBytes) continue; const it = (u.details?.items || []).slice(0, 4).map(x => (x.node?.selector || x.node?.snippet || x.url || x.source?.url || x.sourceLocation?.url || x.description || x.label || '') + (x.wastedBytes ? ' -' + Math.round(x.wastedBytes / 1024) + 'KB' : '') + (x.wastedMs ? ' -' + Math.round(x.wastedMs) + 'ms' : '')).map(x => String(x).replace(B, '').slice(0, 130)); bad.push(`   ${cat.id.slice(0, 4)} ${r.id}${u.displayValue ? ' [' + u.displayValue + ']' : ''}: ${it.join(' ¦ ')}`); }
+  console.log([...new Set(bad)].slice(0, +process.env.TOP || 16).join('\n'));
+  const L = a['largest-contentful-paint-element']?.details?.items?.[0]?.items?.[0]?.node?.selector || a['lcp-breakdown-insight']?.details?.items?.find?.(x => x.selector)?.selector; if (L) console.log('   LCP is', L.slice(0, 160));
+}
