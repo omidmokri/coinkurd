@@ -6,7 +6,8 @@ its approved text as the caption, at its own time.
 
 The videos, their covers and the list are on the branch «reels-media» (never on main, so the site's package does not
 grow): reels.json = [{"k": id, "at": ISO UTC, "video": file, "cover": file, "sha256": of the video,
-                      "thumb": 180×320 JPEG, "caption": Telegram HTML, "mark": words of the caption's first line}, …]
+                      "thumb": 180×320 JPEG, "caption": Telegram HTML, "mark": words of the caption's first line,
+                      "duration": seconds (31 when left out)}, …]
 
 State: reel_post.json on the refbot-state branch = {"done": {k: message id}, "tried": {k: iso}}. A reel is sent once:
 it is also looked up in the channel's public page first, so an upload whose answer was lost is not sent twice.
@@ -159,7 +160,7 @@ def main():
     st["tried"][r["k"]] = utcnow().isoformat(timespec="seconds")
     save(st)
     data = {"chat_id": CHANNEL, "caption": r["caption"], "parse_mode": "HTML", "supports_streaming": "true",
-            "width": 1080, "height": 1920, "duration": 31, "cover": "attach://cover"}
+            "width": 1080, "height": 1920, "duration": int(r.get("duration", 31)), "cover": "attach://cover"}
     files = {"video": (r["video"], video, "video/mp4"), "cover": ("cover.jpg", cover, "image/jpeg"),
              "thumbnail": ("thumb.jpg", thumb, "image/jpeg")}
     a = api("sendVideo", data, files, timeout=360)
