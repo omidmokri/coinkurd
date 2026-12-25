@@ -753,7 +753,7 @@
     for (var i = 0; i < L.length; i++) if (vis(L[i], w) && (L[i].textContent || '').trim()) return 'el:' + (L[i].className || L[i].id);
     var tx = '', vh = w.innerHeight, E = d.body.querySelectorAll('h1,h2,h3,h4,p,b,strong,span,div,button,td,li');
     for (var j = 0; j < E.length && j < 3000; j++) {
-      var e = E[j]; if (e.children.length > 2) continue; var r = e.getBoundingClientRect();
+      var e = E[j]; if (e.children.length > 2 || (e.children.length && e.querySelector('.pm-msg'))) continue; var r = e.getBoundingClientRect();   /* /market's hidden loading line sits inside a short legend: the line itself is judged on its own */
       if (r.bottom < 0 || r.top > vh || r.width < 2) continue; var t = e.textContent || ''; if (t.length < 200) tx += ' ' + t;
     }
     var m = tx.match(BADTX); return m ? 'tx:' + m[0] : '';
