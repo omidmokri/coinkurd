@@ -872,7 +872,7 @@ async function deepCfg() {
   const ls = (v, d) => (Array.isArray(v) ? v.filter(x => ALSO_OK.includes(x)) : d);
   try {
     const r = await fetch(DEEP_URL, { signal: AbortSignal.timeout(10000) }); if (!r.ok) return false;
-    const j = await r.json(); DEEP.min = n(j.min, 1000, 20000, DEEP.min); DEEP.helpers = n(j.helpers, 1, Math.max(1, HELPERS - 2), DEEP.helpers); DEEP.top = n(j.top, 0, 60, DEEP.top); DEEP.ext = n(j.ext, 0, 30000, DEEP.ext); DEEP.ht = n(j.ht, 0, 30000, DEEP.ht); DEEP.rev = n(j.rev, 0, 9999, 0);
+    const j = await r.json(); DEEP.min = n(j.min, 1000, 20000, DEEP.min); DEEP.helpers = n(j.lanes === undefined ? j.helpers : j.lanes, 1, Math.max(1, HELPERS - 2), DEEP.helpers); DEEP.top = n(j.top, 0, 60, DEEP.top); DEEP.ext = n(j.ext, 0, 30000, DEEP.ext); DEEP.ht = n(j.ht, 0, 30000, DEEP.ht); DEEP.rev = n(j.rev, 0, 9999, 0);
     DEEP.live = ls(j.live, DEEP.live); DEEP.also = ls(j.also, DEEP.also).filter(x => !DEEP.live.includes(x)); DEEP.atop = n(j.atop, 0, 30, DEEP.atop); DEEP.mext = n(j.mext, 0, 5000, DEEP.mext); DEEP.renew = j.renew === true;
   } catch { }
   if (mx !== DEEP.mext + '|' + DEEP.ht) DEEP.reopen = true;            // the main page reads its engine again
