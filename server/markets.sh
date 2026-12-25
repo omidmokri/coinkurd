@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Author: Omid Dabbaghchi Mokri
-# entekhab.net indicators on Omid's own server (Contabo): his main indicators on every market of the site, on 15 minutes,
-# 1 hour, 4 hours and the day. Replaces only the runner's own three files and starts the runner again; the trade bot, the
+# entekhab.net indicators on Omid's own server (Contabo): his main indicators on every market of the site, the day and
+# 4 hours of every coin first, then 2 hours, 1 hour and 15 minutes. Replaces only the runner's own three files and starts the runner again; the trade bot, the
 # backtest, the web door and the ODM helper are left as they are. Starting it again also reads the vault's list anew, so a
 # script saved there since the last start joins in. If the new version does not come up, the old one is put back.
 # Indicator code stays in the vault; nothing here reads or stores it.
 set -Eeuo pipefail
-COMMIT="32488d7a5b9324da351c35432d1ac5e427ae4314"
+COMMIT="579723b889ef8acc988cf03693a3f1048286b55b"
 DIR=/opt/entekhab/indicators
 ok()  { echo "[OK] $*"; }
 say() { echo "[..] $*"; }
@@ -21,8 +21,8 @@ cd "$DIR"
 say "1/3 files"
 OLD="$DIR/old-$(date -u +%Y%m%d-%H%M%S)"; mkdir -p "$OLD"; cp -p runner.mjs markets.mjs corefix.mjs "$OLD/"
 get() { curl -fsSL "https://raw.githubusercontent.com/omidmokri/coinkurd/$COMMIT/server/indicators/$1" -o "$1.new" || die "$1 did not download"; echo "$2  $1.new" | sha256sum -c --quiet || { rm -f "$1.new"; die "$1 did not match its checksum"; }; }
-get runner.mjs 2c2527b9be4f8cbce8b0b7c6aab4e0013d6694af5bb9870c877b95ce480cfdd3
-get markets.mjs 1f74a7a7aa50139a84f1fec0294767b256f4be6ff0d945bb9282efa8f6fe5c67
+get runner.mjs c502a9a6d07cf9d6dcdc97004b7a51fb611ca720863cf1d6ec41e2e1ac4bfccf
+get markets.mjs f6869f5cedcf9bab9ad702c35be79742ecbe237d22405256f5cbaf0e20e3067f
 get corefix.mjs 0a3c40dda742bb9caeb1554e8d8b675466380647a51e5cff41ceb344b579966e
 mv runner.mjs.new runner.mjs; mv markets.mjs.new markets.mjs; mv corefix.mjs.new corefix.mjs
 ok "files checked (the old ones are in $OLD)"
@@ -69,7 +69,10 @@ else
   F='(.deep.sig["15m"] // [0,9])[0]'
   for _ in $(seq 1 48); do [ "$(curl -fs -m 10 "$A/state" 2>/dev/null | jq -r "$F" 2>/dev/null || echo 0)" -ge 9 ] 2>/dev/null && break; sleep 15; done
   curl -fs -m 10 "$A/state" | jq -r '.deep.sig // {} | to_entries[] | (if .value[0] == .value[1] then "[OK] " else "[..] " end) + .key + ": " + (.value[0]|tostring) + " of " + (.value[1]|tostring) + " are fresh"' || true
+  curl -fs -m 10 "$A/state" | jq -r '.deep.look // {} | to_entries[] | "[OK] short looks " + .key + ": " + (.value[0]|tostring) + ", " + (.value[1]|tostring) + " s after the close on average, " + (.value[3]|tostring) + " new trades, " + (.value[4]|tostring) + " differed"' || true
+  curl -fs -m 10 "$A/state" | jq -r '.warm.tiers // [] | .[] | "[..] " + .[0] + ": " + (.[1]|tostring) + " of " + (.[2]|tostring) + " results are new"' || true
+  for q in IR_GFAYAR IR_GFMESGHAL IR_GFLOTUSS; do n=$(curl -fs -m 15 --compressed "$A/scene/kurdistan-roj?s=$q&tf=1d" 2>/dev/null | jq -r '(.x|length)-1' 2>/dev/null || echo 0); [ "${n:-0}" -ge 900 ] 2>/dev/null && ok "gold fund $q: $n days" || echo "[..] gold fund $q: ${n:-0} days so far; the rest is in the queue"; done
   curl -fs -m 10 "$A/state" | jq -r '.deep.fed // {} | to_entries[] | (if .value[0] == .value[1] then "[OK] " else "[..] " end) + "Kurdistan Eagle 2 " + .key + ": " + (.value[0]|tostring) + " of " + (.value[1]|tostring) + " coins are ready"' || true
 fi
-curl -fs -m 10 "$A/state" | jq -c '{main: .warm.ids, listed: .listed, memMB: .mem, strategy: {helpers: .deep.helpers, waiting: .deep.wait, openBar: .deep.open, bars: .deep.min, last: .deep.last[-3:], why: .deep.why, crash: .deep.crash, peak: .deep.peak, ms: .deep.page.ms, lanes: .deep.page.lanes, notRun: [(.deep.page.errs // [])[] | [.[0], .[1].k]]}}' || true
+curl -fs -m 10 "$A/state" | jq -c '{main: .warm.ids, listed: .listed, memMB: .mem, checked: .deep.checked, strategy: {helpers: .deep.helpers, waiting: .deep.wait, openBar: .deep.open, bars: .deep.min, last: .deep.last[-3:], why: .deep.why, crash: .deep.crash, peak: .deep.peak, ms: .deep.page.ms, lanes: .deep.page.lanes, notRun: [(.deep.page.errs // [])[] | [.[0], .[1].k]]}}' || true
 echo "=== DONE markets ==="
