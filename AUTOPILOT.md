@@ -379,6 +379,17 @@ The site's strategy (agreed with the owner, 2026-11-07):
     repository's Branches page. Harmless meanwhile (it points at a commit already on main). Do not retry.
 
 ## Log (newest first)
+### 2026-12-25 · /market/: Trend Life («جان روند»), a price form that tells how alive the trend is (owner's request in chat, not by the loop)
+- One more entry in the chart types, second in the list; candles stay the default. `assets/pro/life.js` is the rule and the picture (no dependencies), `assets/pro/lifeview.js` the page's side: bigger timeframes
+  through `P.feed`, its row in the legend, guide, settings (`st.life`), opened candles borrowed from `weave.js`.
+- The rule: a leg runs from one extreme to the next and ends when the price comes back by 4 usual ranges (mean of the last 100 true ranges, freak ones left out, taken again at every new extreme). The number is the
+  place of the close between the leg's two prices, which is the chance of meeting the upper one first. Open, high, low and close are never touched; a closed candle never changes; a replay knows nothing early.
+- Measured by the owner on 37.4 million candles of 94 markets, 2017 to 2026 (`tests/trend_life.py` on branch `check-life`): the full colour said 90.4 and was 89.1, the medium 72.4 / 72.3, the pale 57.5 / 57.6. Best on forex
+  1h and 4h; weakest on crypto 1m and 1w. The 1w row on smaller charts is off by about 8 points (few weeks), so months are not shown. **It is a chance, not a profit: never sell it as a signal.**
+- The small guide: `assets/pro/lifehelp.js`, a button at the foot of the chart that opens a card with three pages (what it says, the sum of the candle under the pointer step by step, how right and where weak).
+  It opens by itself once on a wide chart, then stays as the reader left it (`ek_lifeg`). The guide with pictures is still in the menu of the chart types and behind a button of the card.
+- Fixed on the way, for every chart type: changing the type dropped the pane for a moment, and with it the panes' heights, the event flags and the alert lines (`makeMain` now adds the new series before it removes the old one).
+- Tests: `tests/test_life_rule.js` (the paper's worked example on the site's own candles), `tests/life_e2e.mjs` (PART=main|langs|dead|gold|help; SITE= for the live page).
 ### 2026-12-25 · Warp and Weft: the chance of up or down for 4 hours (owner's request in chat, not by the loop)
 - Off by default; chart type menu, under «تار و پود», only while that type is on. `assets/pro/wdir.js` draws two fields right of the last bar and a triangle under each past period that had a view (filled = right, hollow = wrong), plus a line in the legend and its record in a dialog. Never an arrow, never a signal.
 - `scripts/weave_dir.py` + `weave-dir.yml` work it out after each 4-hour close for 20 coins, from the price store and Binance's public candles; `data/weave_dir/<year>.csv` keeps every forecast, written before its outcome. The model is fitted again in January and July by the same workflow.
