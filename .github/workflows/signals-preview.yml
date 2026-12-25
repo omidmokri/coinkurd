@@ -14,7 +14,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: pip install -q requests pillow playwright==1.66.0 arabic-reshaper python-bidi fonttools
       - continue-on-error: true
-        run: mkdir -p out && CHROME=/usr/bin/google-chrome timeout 540 python lab.py 2>&1 | tee out/log.txt
+        run: mkdir -p out && CHROME=/usr/bin/google-chrome timeout 300 python lab.py 2>&1 | tee out/log.txt
       - run: |
           cd out
           git init -q -b signals-preview-out

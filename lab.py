@@ -1,30 +1,26 @@
-# Omid Dabbaghchi Mokri: how old is the engine's newest candle per strategy and timeframe; RSI 17 of ETH 4h (nothing is sent)
-import sys, time, os, requests, collections
-from concurrent.futures import ThreadPoolExecutor
+# Omid Dabbaghchi Mokri: what the engine gives for Eagle on the day and the week, and the newest trades of Mokri Strategy (nothing is sent)
+import sys, time, os, json, requests, collections
 sys.path.insert(0, "scripts"); import bot_signals as B
-os.makedirs("out", exist_ok=True)
-K = [(i, s, tf) for i in (B.RSI, B.MOKRI, B.ROJ) for s in B.COINS if s != "TON" for tf in ("15m", "1h", "4h")]
-def one(k):
-    try:
-        d = requests.get(B.ENGINES[0] + "scene/" + k[0], params={"s": k[1], "tf": k[2]}, timeout=15, headers=dict(B.UA, origin=B.SITE)).json()
-        return k, d.get("a")
-    except Exception: return k, None
-now = time.time(); c = collections.defaultdict(list)
-with ThreadPoolExecutor(6) as ex:
-    for k, a in ex.map(one, K): c[k[0], k[2]].append((k[1], a))
-for (i, tf), v in c.items():
-    sec = B.SEC[tf]; bar = now // sec * sec
-    ok = [s for s, a in v if a and a >= bar - sec]
-    print(i, tf, "fresh", len(ok), "of", len(v), ok, [(q, time.strftime("%H:%M", time.gmtime(a))) for q, a in v if a and q not in ok], "newest of the stale", time.strftime("%d %H:%M", time.gmtime(max([a for s, a in v if a and s not in ok] or [0]))))
-
-try: print(requests.get("https://77-216-236-152.sslip.io/v1/health", timeout=10).text[:900])
-except Exception as e: print(e)
-
-def ev(k):
-    try:
-        sc = B.scene(*k); return [(x["id"], x["kind"], time.strftime("%d %H:%M", time.gmtime(x["at"])), x["price"], "age when looked at", round((now - x["at"]) / 60)) for x in B.events(*k, sc, now) if x["at"] > 1798172000] if sc else []
-    except Exception as e: return [(k, str(e)[:80])]
-with ThreadPoolExecutor(6) as ex:
-    for r in ex.map(ev, K): [print("EVENT", q) for q in r]
-sc = B.scene(B.RSI, "ETH", "4h"); print("ETH", [t for t in sc["TR"] if t.get("et", 0) >= 1798142400])
-al = requests.get(B.FEED, params={"limit": 200}, headers=B.UA, timeout=20).json()["alerts"]; print("alerts", len(al), time.strftime("%d %H:%M", time.gmtime(max(a["at"] for a in al) / 1000)))
+os.makedirs("out", exist_ok=True); now = time.time()
+T = lambda t: time.strftime("%y-%m-%d %H:%M", time.gmtime(t))
+g = lambda i, s, tf: requests.get(B.ENGINES[0] + "scene/" + i, params={"s": s, "tf": tf}, timeout=25, headers=dict(B.UA, origin=B.SITE))
+for s, tf in (("BTC", "1d"), ("BTC", "1w"), ("ETH", "1d"), ("TRX", "1d"), ("TRX", "1w"), ("ETHUSDT", "1w")):
+    r = g("kurdistan-eagle-v2", s, tf); d = r.json()
+    print("==", s, tf, r.status_code, {k: (len(v) if isinstance(v, (list, dict)) else v) for k, v in d.items()})
+    if "x" in d:
+        print("  last candles", [T(t) for t in B.times(d["x"])[-3:]])
+        for k, v in d.items():
+            if isinstance(v, list) and v and k not in ("x",): print("  ", k, json.dumps(v[-1], ensure_ascii=False)[:260])
+            if isinstance(v, dict): print("  ", k, json.dumps(v, ensure_ascii=False)[:260])
+        if s == "BTC": json.dump(d, open(f"out/eagle-{tf}.json", "w"), ensure_ascii=False)
+r = requests.get("https://api.coingecko.com/api/v3/coins/markets", params={"vs_currency": "usd", "order": "market_cap_desc", "per_page": 45}, timeout=20, headers=B.UA)
+bi = {q["symbol"] for q in requests.get(B.BINANCE[0] + "/api/v3/exchangeInfo", params={"permissions": "SPOT"}, timeout=40).json()["symbols"] if q["status"] == "TRADING"}
+print("CAP", r.status_code, [(q["symbol"].upper(), q["name"], round(q["market_cap"] / 1e9, 1), q["symbol"].upper() + "USDT" in bi) for q in r.json()] if r.ok else r.text[:200])
+for i in (B.MOKRI, B.ROJ, B.RSI):
+    for s in B.COINS:
+        for tf in ("15m", "1h", "4h", "1d"):
+            if s == "TON": continue
+            try: d = g(i, s, tf).json()
+            except Exception as e: print(i, s, tf, str(e)[:60]); continue
+            tr = [t for t in d.get("TR") or [] if t["et"] > now - 40 * B.SEC[tf] or (t.get("xt") or 0) > now - 40 * B.SEC[tf]]
+            if tr: print("TR", i, s, tf, "run to", T(d["a"]), [(t["ei"], T(t["et"]), t["ep"], t.get("xi"), t.get("xc"), t.get("xt") and T(t["xt"])) for t in tr][-4:])
