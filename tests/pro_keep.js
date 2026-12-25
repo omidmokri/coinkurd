@@ -60,7 +60,7 @@ const HOSTS = {
     if (/history/.test(u.pathname)) { const b = bars('BTC', '1d', 200); return { s: 'ok', t: b.map(x => x[0]), o: b.map(x => 1e6), h: b.map(x => 1.1e6), l: b.map(x => 9e5), c: b.map((x, i) => 1e6 + i), v: b.map(x => 0) }; }
     return { data: [['1,000,000', '12:00:00', '1', '0.1%']] };
   }],
-  server: [/sslip\.io/, (u, M) => /\/v1\/spot$/.test(u.pathname) ? { q: { XAUUSD: { p: M.oldspot ? 1 : LAST.FX_XAUUSD[1] * 1.001, t: M.oldspot ? 1700000000 : Math.floor(Date.now() / 1000) }, XAGUSD: { p: LAST.FX_XAGUSD[1], t: Math.floor(Date.now() / 1000) } } } : 404]
+  server: [/sslip\.io/, (u, M) => /\/v1\/spot$/.test(u.pathname) ? { q: { XAUUSD: { p: M.oldspot ? 1 : LAST.FX_XAUUSD[1] * 1.001, t: M.oldspot ? 1700000000 : Math.floor(Date.now() / 1000) }, XAGUSD: { p: LAST.FX_XAGUSD[1], t: Math.floor(Date.now() / 1000) } } } : /candles/.test(u.pathname) && /_F1$/.test(u.searchParams.get('s')) ? { k: bars('BTC', u.searchParams.get('tf'), 300).map(b => [b[0] * 1000, ...b.slice(1)]) } : 404]
 };
 const LAST = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/last.json'), 'utf8')).p;
 const TG = [...fs.readFileSync(path.join(ROOT, 'assets/pro/markets.js'), 'utf8').matchAll(/\['[A-Z0-9]+', '([a-z0-9_-]+)', '/g)].map(m => m[1]);
@@ -158,6 +158,11 @@ const TG = [...fs.readFileSync(path.join(ROOT, 'assets/pro/markets.js'), 'utf8')
     const { page, ctx } = await open({ binance: 'cut', other: 1, bybit: 'cut' }); await page.waitForTimeout(3500);
     const s = await page.evaluate(() => { PRO.want('t', ['BTC', 'ETH']); return new Promise(r => setTimeout(() => r([PRO.tickers.d.BTC, PRO.tickers.d.ETH].map(x => x && [x.c, x.src, x.kept])), 6000)); });
     ok('a price nine times the last one known is another coin: left out, the site’s last one stays', s[0] && s[0][0] === REAL.BTC && s[0][2] === true, JSON.stringify(s)); await ctx.close();
+  }
+  if (run('bybit')) {
+    const { page, ctx } = await open({ bybit: 'cut' }); await page.waitForTimeout(2500); await page.evaluate(() => { PRO.want('t', ['BTC_F1', 'ETH_F1']); PRO.app.applySym('BTC_F1'); }); await page.waitForTimeout(6000);
+    const s = await page.evaluate(() => { const c = PRO.app.cells()[0], F = c.feed.feed || c.feed; return [PRO.tickers.d.BTC_F1, PRO.tickers.d.ETH_F1].map(x => x && x.c > 0).concat(c.cfg.sym, F.state, c.bars.length); });
+    ok('Bybit cut: the futures keep a price and a chart, from the site’s server', s[0] && s[1] && s[2] === 'BTC_F1' && s[3] === 'snap' && s[4] > 100, JSON.stringify(s)); await ctx.close();
   }
   if (run('old')) {
     const { page, ctx } = await open({ oldspot: 1 }); await page.evaluate(() => PRO.want('t', ['FX_XAUUSD'])); await page.waitForTimeout(4000);

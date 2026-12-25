@@ -673,7 +673,10 @@
   function tkPut(sym, o) {
     var c = +o.c, op = +o.o, now = Date.now(), t = o.t > 0 ? Math.min(+o.t, now) : now, was = TK.d[sym];
     if (!(c > 0)) return;
-    if (was && was.t > t + 1000 && was.t <= now) return;
+    /* a price read now from the market's own source takes a kept one's place whatever its time says; a kept price takes a
+       read one's place only when nothing has been read for ten minutes */
+    if (was && was.t > t + 1000 && was.t <= now && (o.kept || !was.kept)) return;
+    if (was && o.kept && !was.kept && now - was.at < 6e5) return;
     if (!o.src) {
       var D = DAY[sym];
       if (D && D.t === dayStart()) { op = D.o; D.h = Math.max(D.h, c); D.l = Math.min(D.l, c); o = { c: c, o: op, h: D.h, l: D.l, q: o.q }; }

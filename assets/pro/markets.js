@@ -892,6 +892,17 @@
   };
   function FutFeed(sym, tf, adj) { Base.call(this, sym, tf); this.inst = P.inst(sym); this.src = 'bybit'; this.adj = adj; this.key = sym + '|' + tf.id + (adj ? '|a' : ''); }
   FutFeed.prototype = Object.create(Base.prototype);
+  /* the same contracts read by the site's own server (server/indicators), for a network Bybit does not answer (Omid Dabbaghchi Mokri) */
+  function futSrv(sym, tf) {
+    return P.getJSON('https://77-216-236-152.sslip.io/v1/candles?s=' + sym + '&tf=' + encodeURIComponent(tf), 15000).then(function (j) {
+      return (j && Array.isArray(j.k) ? j.k : []).map(function (k) { return { t: Math.floor(+k[0] / 1000), o: +k[1], h: +k[2], l: +k[3], c: +k[4], v: +k[5] || 0 }; }).filter(function (b) { return b.t > 0 && b.o > 0 && b.h > 0 && b.l > 0 && b.c > 0; });
+    });
+  }
+  var FSRV = {};
+  function futLast(s) {
+    if (FSRV[s] > Date.now() - 300e3) return; FSRV[s] = Date.now();
+    futSrv(s, '1d').then(function (b) { var x = b[b.length - 1]; if (x) P._tkPut(s, { c: x.c, o: x.o, h: x.h, l: x.l, q: x.v, src: 'bybit', t: (x.t + 86400) * 1000 }); }).catch(function () { FSRV[s] = Date.now() - 240e3; });
+  }
   FutFeed.prototype.start = function () {
     var self = this, r = futRes(this.tf), now = Math.floor(Date.now() / 1000);
     this.state = 'load'; this.tell('state');
@@ -903,6 +914,13 @@
       if (!nat.length) throw new Error('empty');
       self.front = nat.front; self.gaps = nat.gaps;
       self.state = 'poll'; self.setBars(aggTo(nat, self.tf, r)); self.tell('state'); self.poll();
+    }).catch(function (e) {
+      if (self.dead || self.adj || self.bars.length) throw e;
+      return futSrv(self.sym, self.tf.id).then(function (b) {             /* Bybit does not answer here: its candles from the site's server */
+        if (self.dead) return; if (b.length < 2) throw e;
+        self.state = 'snap'; self.setBars(b); self.tell('state');
+        clearTimeout(self.retryT); self.retryT = setTimeout(function () { if (!self.dead && self.refs) self.start(); }, 300000);
+      });
     }).catch(function () {
       if (self.dead) return; self.state = 'error'; self.err = 'nodata'; self.tell('state');
       clearTimeout(self.retryT); self.retryT = setTimeout(function () { if (!self.dead && self.refs) self.start(); }, 30000);
@@ -954,10 +972,10 @@
           var k = j && j.result && j.result.list && j.result.list[0]; if (k && +k[0] === d0 * 1000 && +k[1] > 0) D.o = +k[1]; else delete FUTD[sym];
         }, function () { delete FUTD[sym]; }); }
       P.getJSON(BYB + 'tickers?category=inverse&symbol=' + sym, 10000).then(function (j) {
-        var x = j && j.result && j.result.list && j.result.list[0]; if (!x || !(+x.lastPrice > 0)) return;
+        var x = j && j.result && j.result.list && j.result.list[0]; if (!x || !(+x.lastPrice > 0)) throw new Error('empty');
         var c = +x.lastPrice, o = D.o > 0 ? D.o : +x.prevPrice24h || c;
         P._tkPut(s, { c: c, o: o, h: +x.highPrice24h || c, l: +x.lowPrice24h || c, q: +x.volume24h || 0, src: 'bybit' });
-      }, function () { });
+      }).catch(function () { futLast(s); });
     });
   }
   var FEEDS = {}, usdtFeed = P.feed;
