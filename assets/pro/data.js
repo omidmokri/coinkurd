@@ -77,7 +77,25 @@
   }
 
   /* ---------------------------------------------------------------- net */
+  /* the site's own files the page cannot do without: an answer that failed, does not open or is empty is asked for once
+     more, and then the last good copy this browser kept is used. A file that is really not there (404) says so when no
+     copy was ever kept (Omid Dabbaghchi Mokri) */
+  var COREF = /^\/data\/(?:last|market|mm|quotes|iran_daily|logos\/index|markets\/[A-Za-z0-9]+|fx\/[A-Za-z]+|funds\/[A-Z0-9]+|ohlc\/index|fxo\/index)\.json/, KEPT = {};
+  function copies() { try { return window.caches ? caches.open('ek-v1-keep') : Promise.reject(new Error('none')); } catch (e) { return Promise.reject(e); } }
   function getJSON(url, ms) {
+    var m = COREF.exec(url), p; if (!m) return getRaw(url, ms); p = m[0];
+    function good(j) { if (!j || typeof j !== 'object' || !(Array.isArray(j) ? j.length : Object.keys(j).length)) throw new Error('empty'); return j; }
+    return getRaw(url, ms).then(good).catch(function (e) {
+      if (e && e.status === 404) throw e;
+      return new Promise(function (ok) { setTimeout(ok, 1200); }).then(function () { return getRaw(url + (url.indexOf('?') < 0 ? '?' : '&') + 'again=1', ms); }).then(good);
+    }).then(function (j) {
+      if (!(KEPT[p] > Date.now() - 18e5)) { KEPT[p] = Date.now(); copies().then(function (c) { return c.put(p, new Response(JSON.stringify(j), { headers: { 'content-type': 'application/json' } })); }).catch(function () { }); }
+      return j;
+    }, function (e) {
+      return copies().then(function (c) { return c.match(p); }).then(function (r) { return r ? r.json() : null; }).catch(function () { return null; }).then(function (j) { if (!j) throw e; return j; });
+    });
+  }
+  function getRaw(url, ms) {
     var c = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (c) c.abort(); }, ms || 9000);
     return fetch(url, c ? { signal: c.signal } : {}).then(function (r) { clearTimeout(t); if (!r.ok) { var e = new Error('http ' + r.status); e.status = r.status; throw e; } return r.json(); },
       function (e) { clearTimeout(t); throw e; });

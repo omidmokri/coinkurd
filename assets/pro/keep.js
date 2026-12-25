@@ -209,5 +209,56 @@
     SEE.push(function () { clearTimeout(t); [sc, el].forEach(function (e) { e.removeEventListener('scroll', on); }); });
     set(syms.slice(0, 24)); on();
   };
+  /* ---------------------------------------------------------------- the charts */
+  /* the last candles of every chart that was open here stay in this browser (up to 1,200 of each, the last 80 charts).
+     When every source of a chart fails, or none has answered after three seconds, they are shown with the time they are
+     from; the live ones take their place as soon as one answers. A chart that has candles is never emptied by an error. */
+  var DB = null, SAVED = {};
+  function db() {
+    return DB || (DB = new Promise(function (ok, no) {
+      var r = indexedDB.open('ek-bars', 1); r.onupgradeneeded = function () { r.result.createObjectStore('b', { keyPath: 'k' }).createIndex('at', 'at'); };
+      r.onsuccess = function () { ok(r.result); }; r.onerror = r.onblocked = function () { no(r.error || new Error('blocked')); };
+    }));
+  }
+  function store(mode, fn) { return db().then(function (d) { return new Promise(function (ok, no) { var t = d.transaction('b', mode), q = fn(t.objectStore('b')); t.oncomplete = function () { ok(q && q.result); }; t.onerror = t.onabort = function () { no(t.error); }; }); }); }
+  function barsSave(F) {
+    var n = F.bars.length, z = F.bars[n - 1]; if (F._old || n < 20 || F.tf.sec < 60 || F.state === 'error' || !z) return;
+    var was = SAVED[F.key]; if (was && (was.t > z.t || (was.t === z.t && was.c === z.c))) return;
+    SAVED[F.key] = { t: z.t, c: z.c };
+    var L = F.bars.slice(-1200), a = new Float64Array(L.length * 6); L.forEach(function (b, i) { a.set([b.t, b.o, b.h, b.l, b.c, b.v || 0], i * 6); });
+    store('readwrite', function (o) { return o.put({ k: F.key, at: Date.now(), src: F.src, t: F.at || Date.now(), a: a }); }).then(trim, function () { });
+  }
+  var trims = 0;
+  function trim() {
+    if (trims++ % 10) return;
+    store('readonly', function (o) { return o.index('at').getAllKeys(); }).then(function (k) { if (k && k.length > 80) return store('readwrite', function (o) { k.slice(0, k.length - 80).forEach(function (x) { o.delete(x); }); }); }).catch(function () { });
+  }
+  function barsKept(F) {
+    return store('readonly', function (o) { return o.get(F.key); }).then(function (r) {
+      if (!r || !r.a || r.a.length < 6) return false; if (F.dead || F.bars.length) return true;
+      var b = []; for (var i = 0; i < r.a.length; i += 6) b.push({ t: r.a[i], o: r.a[i + 1], h: r.a[i + 2], l: r.a[i + 3], c: r.a[i + 4], v: r.a[i + 5] });
+      F._old = true; F.bars = b; if (F.base) F.base = b.slice(); if (r.src) F.src = r.src; F.state = 'snap'; F.at = r.t; F.err = null; return true;
+    }).catch(function () { return false; });
+  }
+  function guard(F) {
+    if (F._guard) return; F._guard = true;
+    var tell = F.tell, wait = 0;
+    F.tell = function (what, x) {
+      if (F.state === 'error' && F.err !== 'tf' && what === 'state') {
+        if (F.bars.length) { F.state = 'snap'; F.err = null; }
+        else return void barsKept(F).then(function (yes) { if (F.dead) return; if (yes && F._old) tell.call(F, 'reset'); tell.call(F, 'state'); });
+      }
+      if (what === 'reset' && F._old) F._old = false;               /* its own source has answered */
+      tell.call(F, what, x);
+      if ((what === 'reset' || what === 'tick') && !wait) wait = setTimeout(function () { wait = 0; if (!F.dead) barsSave(F); }, SAVED[F.key] ? 120000 : 4000);
+    };
+    setTimeout(function () {
+      if (F.dead || F.bars.length || F.state === 'error') return;
+      barsKept(F).then(function (yes) { if (yes && F._old && !F.dead) { tell.call(F, 'reset'); tell.call(F, 'state'); } });
+    }, 3000);
+  }
+  var feed0 = P.feed;
+  P.feed = function () { var h = feed0.apply(P, arguments); if (h && h.feed) guard(h.feed); return h; };
+
   P._keep = { K: K, SITE: SITE, look: look, save: save, fx: fxPrices, known: known };      /* for the tests */
 })();

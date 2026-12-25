@@ -19,15 +19,15 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: "20" }
       - name: The site's last prices
-        run: python3 tests/test_last_prices.py && python3 scripts/last_prices.py
+        run: python3 tests/test_last_prices.py && python3 tests/test_data_keep.py && python3 scripts/last_prices.py
       - name: Install Playwright (uses the runner's own Chrome)
         env: { PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1" }
         run: mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm install --no-audit --no-fund playwright@1.63.0
       - name: Browser checks, side by side
         env: { PW: /tmp/pw/node_modules/playwright }
         run: |
-          for o in ok okx slow "dead,wrong,old,alert,phone" lists; do n=${o%%,*}; (ONLY=$o node tests/pro_keep.js /tmp/shots-keep > /tmp/$n.log 2>&1; echo $? > /tmp/$n.rc) & done; wait
-          x=0; for n in ok okx slow dead lists; do echo "== $n"; cat /tmp/$n.log; [ "$(cat /tmp/$n.rc)" = 0 ] || x=1; done; exit $x
+          for o in ok cut empty half slow "dead,wrong,old,alert,phone" lists chart files; do n=${o%%,*}; (ONLY=$o timeout 900 node tests/pro_keep.js /tmp/shots-keep > /tmp/$n.log 2>&1; echo $? > /tmp/$n.rc) & done; wait
+          x=0; for n in ok cut empty half slow dead lists chart files; do echo "== $n"; cat /tmp/$n.log; [ "$(cat /tmp/$n.rc)" = 0 ] || x=1; done; exit $x
       - name: Keep the screenshots on the side branch shots-keep
         if: always()
         run: |

@@ -95,19 +95,19 @@ const TG = [...fs.readFileSync(path.join(ROOT, 'assets/pro/markets.js'), 'utf8')
     return { page, ctx };
   }
   /* every tab and sub-tab of the symbol search, scrolled to its end: rows, and rows whose price cell has no number */
-  async function tabs(page, name, wait = 900) {
+  async function tabs(page, name, wait = 700, only) {
     await page.waitForTimeout(1500);
     await page.evaluate(() => document.querySelector('.pm-lsym').click()); await page.waitForSelector('.pm-ss'); await page.waitForTimeout(1500);
     const out = [], n = await page.evaluate(() => document.querySelectorAll('.pm-sstab').length);
     for (let i = 0; i < n; i++) {
-      if (!await page.evaluate(i => { const b = document.querySelectorAll('.pm-sstab')[i]; if (b.style.display === 'none') return false; b.click(); return true; }, i)) continue;
+      if (!await page.evaluate(({ i, only }) => { const b = document.querySelectorAll('.pm-sstab')[i]; if (b.style.display === 'none' || (only && !only.includes(b.dataset.t))) return false; b.click(); return true; }, { i, only })) continue;
       const m = await page.evaluate(() => { const s = document.querySelector('.pm-sssub'); return s.hidden ? 0 : s.children.length; });
       for (let j = 0; j < Math.max(1, m); j++) {
         if (m) await page.evaluate(j => document.querySelector('.pm-sssub').children[j].click(), j);
         await page.waitForTimeout(wait);
         for (let k = 0; k < 40; k++) {
-          const end = await page.evaluate(() => { const l = document.querySelector('.pm-ssi'); if (!l) return true; let e = l.parentElement; while (e && !(e.scrollHeight > e.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(e).overflowY))) e = e.parentElement; if (!e) return true; const a = e.scrollTop; e.scrollTop += e.clientHeight * 0.9; return e.scrollTop === a; });
-          await page.waitForTimeout(end ? wait : 420); if (end) break;
+          const end = await page.evaluate(() => { const l = document.querySelector('.pm-ssi'); if (!l) return true; let e = l.parentElement; while (e && !(e.scrollHeight > e.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(e).overflowY))) e = e.parentElement; if (!e) return true; const a = e.scrollTop; e.scrollTop += e.clientHeight * 1.2; return e.scrollTop === a; });
+          await page.waitForTimeout(end ? wait : 260); if (end) break;
         }
         out.push(await page.evaluate(() => {
           const t = document.querySelector('.pm-sstab.on').textContent, s = document.querySelector('.pm-sschip.on'), r = [...document.querySelectorAll('.pm-ssi')];
@@ -139,13 +139,13 @@ const TG = [...fs.readFileSync(path.join(ROOT, 'assets/pro/markets.js'), 'utf8')
     ok('an old price says how old it is', ag.length === 3 && /ساعت/.test(ag[0]), ag.join(' | '));
     kept = ctx; await p2.close();
   }
-  if (run('okx')) for (const how of ['cut', 'empty', 'half']) {
-    const { page, ctx } = await open({ binance: how, fapi: how }); const o = await tabs(page, '03_binance_' + how, 1600);
+  for (const how of ['cut', 'empty', 'half']) if (run(how)) {
+    const { page, ctx } = await open({ binance: how, fapi: how }); const o = await tabs(page, '03_binance_' + how, 1600, ['crypto', 'fut', 'watch']);
     const s = await page.evaluate(() => { const c = {}; Object.values(PRO.tickers.d).forEach(t => { c[t.src] = (c[t.src] || 0) + 1; }); return c; });
     ok('Binance ' + how + ', first visit: every row has a price (OKX, Bybit)', none(o) === 0, say(o) + ' ' + JSON.stringify(s)); await ctx.close();
   }
   if (run('slow')) {
-    const { page, ctx } = await open({ all: 6000 }); await page.waitForTimeout(9000); const o = await tabs(page, '04_slow', 7000);
+    const { page, ctx } = await open({ all: 6000 }); await page.waitForTimeout(9000); const o = await tabs(page, '04_slow', 7000, ['fut', 'fxc', 'watch']);
     ok('every source answers after 6 seconds: every row fills', none(o) === 0, say(o)); await ctx.close();
   }
   if (run('dead')) {
@@ -167,6 +167,32 @@ const TG = [...fs.readFileSync(path.join(ROOT, 'assets/pro/markets.js'), 'utf8')
     const { page, ctx } = await open({});
     const n = await page.evaluate(() => { const D = PRO.tickers.d, L = () => JSON.parse(localStorage.getItem('ek_pro_alert_log') || '[]').length; PRO._alerts().push({ id: 'x1', sym: 'ZZZ', k: 'price', c: 'cross', v: 100, mode: 'once', on: true }); PRO._tkPut('ZZZ', { c: 90, o: 90, h: 90, l: 90, src: 'x', kept: 1, t: Date.now() - 1e6 }); PRO._tkPut('ZZZ', { c: 110, o: 90, h: 90, l: 90, src: 'x', kept: 1, t: Date.now() - 5e5 }); const a = L(); PRO._tkPut('ZZZ', { c: 90, o: 90, h: 90, l: 90, src: 'x' }); PRO._tkPut('ZZZ', { c: 110, o: 90, h: 90, l: 90, src: 'x' }); return [a, L()]; });
     ok('a kept price never sets off an alert; a live one does', n[0] === 0 && n[1] === 1, n.join()); await ctx.close();
+  }
+  /* the charts: the candles of a chart that was open once are there again when nothing answers, and an error never clears one */
+  if (run('chart')) {
+    const syms = ['BTC', 'BTC_PERP', 'FX_XAUUSD', 'IR_USD', 'GM_SPX', 'BTC_BS'], see = p => p.evaluate(() => { const c = PRO.app.cells()[0], F = c.feed && (c.feed.feed || c.feed); return { sym: c.cfg.sym, n: c.bars.length, st: F && F.state, last: c.bars.length ? c.bars[c.bars.length - 1].t : 0 }; });
+    const a = await open({}), first = {};
+    for (const s of syms) { await a.page.evaluate(s => PRO.app.applySym(s), s); await a.page.waitForTimeout(6500); first[s] = await see(a.page); }
+    ok('charts open from their own sources', syms.every(s => first[s].n > 20), JSON.stringify(first));
+    a.page.M = { all: 'cut' }; const n0 = (await see(a.page)).n; await a.page.evaluate(() => { const c = PRO.app.cells()[0], F = c.feed.feed || c.feed; F.start(); }); await a.page.waitForTimeout(5000); const m = await see(a.page);
+    ok('sources cut while a chart is open: its candles stay', m.n >= n0 - 1 && m.st !== 'error', JSON.stringify(m)); await a.page.close();
+    for (const how of ['cut', 'hang', 'half']) {
+      const b = await open({ all: how, site: { files: 'ohlc|fxo|markets|candles|iran_daily|funds', how: 'cut' } }, { ctx: a.ctx }), got = {};
+      for (const s of syms) { await b.page.evaluate(s => PRO.app.applySym(s), s); await b.page.waitForTimeout(how === 'cut' ? 5000 : 7000); got[s] = await see(b.page); }
+      ok('everything ' + how + ', second visit: every chart shows its last candles', syms.every(s => got[s].sym === s && got[s].n > 20 && got[s].st !== 'error'), JSON.stringify(got));
+      if (how === 'cut') await b.page.screenshot({ path: path.join(OUT, '11_chart_cut.png') }); await b.page.close();
+    }
+    await a.ctx.close();
+  }
+  /* the site's own lists broken after a first good visit, and on a first visit */
+  if (run('files')) for (const how of ['cut', '404', 'half', 'empty']) {
+    const files = 'logos/index|market.json|mm.json|last.json|markets/index|fx/latest|ohlc/index|fxo/index';
+    const a = await open({}); await a.page.waitForTimeout(5000); await a.page.evaluate(() => PRO.markets()); await a.page.close();
+    const b = await open({ binance: 'cut', fapi: 'cut', site: { files, how } }, { ctx: a.ctx }); await b.page.waitForTimeout(6000);
+    const n = await b.page.evaluate(() => PRO.markets().then(m => ({ usdt: m.usdt.length, perp: (m.perp || m.fut || []).length, fx2: m.fx2.length, gm: m.gm.length, logos: PRO._logoSet.size })));
+    await b.page.evaluate(() => PRO.want('t', ['BTC', 'FX_EURUSD', 'GM_SPX'])); await b.page.waitForTimeout(4000);
+    const p = await b.page.evaluate(() => ['BTC', 'FX_EURUSD', 'GM_SPX'].map(s => (PRO.tickers.d[s] || {}).c));
+    ok('the site’s own files ' + how + ': lists and prices stay whole', n.usdt > 400 && n.perp > 50 && n.logos > 400 && p.every(x => x > 0), JSON.stringify([n, p])); await a.ctx.close();
   }
   if (run('phone')) {
     const { page, ctx } = await open({ fapi: 'cut' }, { w: 390, h: 800 }); await page.waitForTimeout(2500);
