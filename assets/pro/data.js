@@ -701,38 +701,92 @@
 
   /* coins Omid asked to keep off /market: they are in no list, search or watchlist (Dec 16: XAI, mistaken for gold XAU) */
   var HIDE_COINS = { XAI: 1 };
+  /* ---------------------------------------------------------------- lists that come from the network
+     One failed or slow request must never empty a list for as long as the tab stays open (2026-12-25: the logo list failed
+     once and every Binance coin left the search). So: what was loaded last is used at once, the request is tried again
+     until it answers, and whoever shows the list is told when a better one is in (P.onLists). Omid Dabbaghchi Mokri */
+  var LWAIT = [2, 5, 15, 45, 120, 300], LON = [], LT = 0, LLATE = 0;
+  function within(p, ms) { return new Promise(function (ok, no) { var t = setTimeout(function () { no(new Error('slow')); }, ms); p.then(function (v) { clearTimeout(t); ok(v); }, function (e) { clearTimeout(t); no(e); }); }); }
+  function later(n, fn) { setTimeout(function go() { if (document.hidden) return void setTimeout(go, 5000); fn(); }, LWAIT[Math.min(n, LWAIT.length - 1)] * 1000); }
+  P.onLists = function (fn) { LON.push(fn); return function () { LON = LON.filter(function (f) { return f !== fn; }); }; };
+  function listsNew() { clearTimeout(LT); LT = setTimeout(function () { LON.slice().forEach(function (f) { try { f(); } catch (e) { } }); }, 60); }
+  P.listsLate = function () { return LLATE > 0 || !P._logoFresh; };      /* true while a list still waits for its source */
+  /* live(): the list from its source; fall(): what to show when it fails or takes more than 4 seconds; reset(): forget
+     the shown list, called once the source has answered after all */
+  P.listOr = function (live, fall, reset) {
+    return new Promise(function (ok) {
+      var done = false, n = 0;
+      function use() { if (done) return; done = true; LLATE++; Promise.resolve().then(fall).then(ok, function () { ok([]); }); }
+      var t = setTimeout(use, 4000);
+      (function go() {
+        var p; try { p = live(); } catch (e) { p = Promise.reject(e); }
+        within(p, 20000).then(function (l) { clearTimeout(t); if (!done) { done = true; ok(l); } else { LLATE--; reset(); listsNew(); } }, function () { clearTimeout(t); use(); later(n++, go); });
+      })();
+    });
+  };
+
   /* ---------------------------------------------------------------- the symbol universe: every coin with its own logo that Binance lists against USDT */
+  /* the biggest coins, for the one case that neither Binance nor the site's own market file answers */
+  var TOPC = 'BTC ETH SOL BNB XRP DOGE ADA AVAX LINK DOT TRX LTC NEAR SUI APT ARB OP PEPE SHIB UNI ATOM ZEC AAVE TAO XLM HBAR BCH ALGO FET INJ'.split(' ');
+  var PXM = null;                                       /* what Binance trades: { t, s: coins against USDT, x: pairs against BTC, ETH, BNB } */
+  function pxKept() { var c = PXM || P.store.get('ek_pro_px', null); return c && Array.isArray(c.s) && c.s.length && Array.isArray(c.x) ? c : null; }
+  function pxLive() {
+    return ifUp('binance', function () { return getJSON(API + 'ticker/price', 15000); }).then(function (a) {
+      var s = a.filter(function (x) { return /USDT$/.test(x.symbol); }).map(function (x) { return x.symbol.slice(0, -4); });
+      var xq = a.map(function (x) { var m = /^([A-Z0-9]{1,12})(BTC|ETH|BNB)$/.exec(x.symbol); return m && +x.price > 0 ? m[1] + '_' + m[2] : null; }).filter(Boolean);
+      if (!s.length) throw new Error('empty');
+      PXM = { t: Date.now(), s: s, x: xq }; P.store.set('ek_pro_px', PXM); return PXM;
+    });
+  }
   P.universe = function () {
     if (P._uni) return P._uni;
-    var ls = P.store, cached = ls.get('ek_pro_px', null);
-    var avail = (cached && cached.t > Date.now() - 864e5 && cached.s && cached.x) ? Promise.resolve(cached.s) :
-      ifUp('binance', function () { return getJSON(API + 'ticker/price', 15000); }).then(function (a) {
-        var s = a.filter(function (x) { return /USDT$/.test(x.symbol); }).map(function (x) { return x.symbol.slice(0, -4); });
-        var xq = a.map(function (x) { var m = /^([A-Z0-9]{1,12})(BTC|ETH|BNB)$/.exec(x.symbol); return m && +x.price > 0 ? m[1] + '_' + m[2] : null; }).filter(Boolean);
-        ls.set('ek_pro_px', { t: Date.now(), s: s, x: xq }); P._xq = xq; return s;
-      });
-    if (cached && cached.x) P._xq = cached.x;
-    P._uni = Promise.all([P.logos().then(function (L) { return L ? Array.from(L) : []; }), avail.catch(function () { return null; }),
-      getJSON('/data/market.json?v=' + Math.floor(Date.now() / 3e5)).catch(function () { return null; })]).then(function (r) {
-      var logos = r[0] || [], av = r[1], mk = r[2], rank = {};
+    var kept = pxKept();
+    var px = kept && kept.t > Date.now() - 864e5 ? Promise.resolve(kept) : P.listOr(pxLive, function () { return pxKept(); }, function () { P._uni = null; });
+    P._uni = Promise.all([P.logos(), px, within(getJSON('/data/market.json?v=' + Math.floor(Date.now() / 3e5)), 6000).catch(function () { return null; })]).then(function (r) {
+      var logos = Array.from(r[0]), av = r[1] && r[1].s ? r[1] : null, mk = r[2], rank = {};
       ((mk && mk.coins) || []).forEach(function (c, i) { rank[c.coin] = i; });
-      var set = av ? new Set(av) : new Set(Object.keys(rank));
+      if (!Object.keys(rank).length) TOPC.forEach(function (c, i) { rank[c] = i; });
+      var set = av ? new Set(av.s) : new Set(Object.keys(rank));
       var list = logos.filter(function (c) { return set.has(c); });
       list.sort(function (a, b) { return (rank[a] == null ? 999 : rank[a]) - (rank[b] == null ? 999 : rank[b]) || (a < b ? -1 : 1); });
       /* pairs against BTC, ETH and BNB that Binance trades now, for coins with a logo, in the same order as the coins */
       var pos = {}; list.forEach(function (c, i) { pos[c] = i; });
-      P.xqList = (P._xq || []).filter(function (x) { var b = x.split('_')[0]; return pos[b] != null; })
+      P.xqList = (av ? av.x : []).filter(function (x) { var b = x.split('_')[0]; return pos[b] != null; })
         .sort(function (a, b) { var A = a.split('_'), B = b.split('_'), qo = { BTC: 0, ETH: 1, BNB: 2 }; return pos[A[0]] - pos[B[0]] || qo[A[1]] - qo[B[1]]; });
       return list;
     });
     return P._uni;
   };
 
-  /* the coins the site has its own logo for: a coin is never shown without it (site rule). null when unknown */
+  /* the coins the site has its own logo for: a coin is never shown without it (site rule). P.logos() always has a list: the
+     site's own file, and until that answers (2.5 s) the list this browser kept last time, or the one written here.
+     P.logosFresh is settled only by the file itself: what clears charts and alerts of coins without a logo waits for it. */
+  var LOGO0 = '0G 1000CAT 1000CHEEMS 1000SATS 1INCH 1MBABYDOGE 2Z A A7A5 AAOIB AAPLB AAVE ACE ACH ACM ACT ADA ADBEB ADI ADX AERO AEVO AGLD AGPUB AI AIOZ AIXBT AKE AKT ALABB ALFW ALGO ALICE ALLO ALPINE ALT AMATB AMCB AMDB AMP AMZNB ANIME ANKR ANTB ANVL APE APEPE API3 APPB APT APXUSD APYUSD AR ARB ARK ARKM ARMB ARPA ARTYB ASMLB ASR ASTER ASTR ASTSB AT ATM ATOM AUCTION AUDIO AUSD AUTO AVA AVAX AVGOB AVNT AVUSD AWE AXL AXS AXTIB AXYC B BABAB BABY BANANA BANANAS31 BAND BANK BAR BARD BAT BB BBB BC BCH BDX BEAM BEAMX BEB BEL BERA BFUSD BGB BICO BIGTIME BIO BLUR BMNRB BMT BNB BNCB BNSOL BNT BOME BONK BORG BOTB BP BR BREV BRKBB BSPB BSV BTC BTSE BTT BTTC BTW BUIDL BYDB C C98 CAKE CAP CARDS CASH CASINO CATI CBRSB CC CELO CELR CETUS CFG CFX CGPT CHFAU CHIP CHR CHZ CITY CKB COCO COHRB COINB COMP COOKIE COSTB COTI COW CRCLB CRCLX CRDOB CRMB CRO CRV CRVUSD CRWDB CRWVB CRX CTK CTSI CVC CVX CYBER CYPHB DAI DASH DBR DCR DELLB DEXE DGAI DGB DIA DIEM DJTB DODO DOGE DOGS DOLO DOPE DOT DRAMB DRV DUSK DYDX DYM EDEN EDGE EDU EGLD EIGEN ENA ENJ ENS ENSO ERA ESP ETC ETH ETHFI EUL EUR EURC EURCV EURI EURSAFO EUTBL EVAA EWJB EWTB EWYB EWZB EWZSB F FARTCOIN FDUSD FET FF FIDA FIGHT FIL FLNCB FLOKI FLOW FLR FLUID FLUX FOGO FORM FRAX FRHCB FRXUSD FTT FUSD FWDIB G GAL GALA GAS GBPSAFO GEN GENIUS GEOD GEVB GHO GIGADEVB GIGGLE GLM GLMR GLWB GMEB GMT GMX GNO GOMINING GOOGLB GPROB GPS GRAM GRASS GRT GSB GT GTC GUN GUSD HAEDAL HASH HBAR HEI HEMI HIMSB HIVE HMSTR HNT HOLO HOME HOODB HOT HPEB HTX HUMA HYPE HYPER IBITB IBMB ICNT ICP ID IDOL IGVB ILV IMX INIT INJ INTCB INTWB IO IOST IOTA IOTX IQ IRENB IWMB JAAA JASMY JOE JPMB JPYC JPYSC JST JTO JUP JUV KAG KAIA KAITO KAS KAT KAU KAVA KCS KERNEL KGST KITE KMNO KNC KNTQ KOGE KORUB KSM KSTRB LA LAYER LAZIO LDO LEO LINEA LINK LISTA LIT LITEB LLYB LPT LQTY LSK LTC LUMIA LUNA LUNC M MAGIC MANA MANTA MANTRA MARSCOIN MASK MAV MBL MDBB ME MEGA MELIB MEME MET META METAB METIS MGLO MINA MINIMAXB MIRA MITO MMT MNT MON MORPHO MOVE MOVR MRNAB MRVLB MSFTB MSTRB MSTRX MTL MUB MUBARAK MUUB MVLLB MWC MX NBISB NEAR NEIRO NEO NES NEWT NEXO NFLXB NFT NIGHT NIL NMR NOKB NOM NOPAL NOT NPC NUB NVDAB NVDAX NXPC O OG OGN OHM OKB ONDO ONE ONG ONT ONYC OP OPEN OPG OPN ORCA ORCLB ORDI OSMO OUSD OUSG OZA OZO PARTI PAXG PC0000015 PC0000019 PC0000023 PC0000031 PC0000033 PC0000049 PC0000077 PC0000085 PC0000097 PDDB PEARL PENDLE PENGB PENGU PEOPLE PEPE PHA PI PIEVERSE PIXEL PLTRB PLUME PNUT POL POLYX PONS POPMARTB PORTAL PORTO POWR PREDICT PROM PROS PROVE PSG PUMP PUNDIX PYPLB PYTH PYUSD Q QCOMB QI QKC QNT QNTB QQQB QQQX QRL QTUM RAD RAIL RAIN RARE RAY RDDTB RE RED RENDER REQ RESOLV REUSD REZ RIF RITUAL RKLBB RLB RLC RLUSD ROBO RONIN ROSE RPL RSR RUNE RVN RWUSD S SAFO SAGA SAHARA SAND SANTOS SAPIEN SC SCR SECZB SEI SENT SFP SHAZB SHELL SHFL SHIB SIGN SKDDB SKHYB SKL SKUUB SKY SKYAI SLERF SLP SMCIB SMHB SN51 SNDKB SNX SNXXB SOFID SOL SOLV SOMI SOON SOPH SOSO SOXLB SOXSB SOXXB SPCXB SPCXX SPELL SPK SPX SPYB SPYX SQQQB SSV STABLE STAC STEEM STO STRAX STRCX STRK STX STXB SUI SUN SUPER SUSHI SXT SYN SYRUP T TAG TAO TEMO TENCENTB TFUEL THBILL THE THETA TIA TKO TLM TMFB TNSR TOWNS TQQQB TRAC TRB TREE TRUMP TRX TSLAB TSMB TST TTWOB TURBO TURTLE TUSD TUT TWT U UB ULTIMA UMA UNI USARB USAT USD0 USD1 USD3 USDA USDAI USDAT USDC USDD USDE USDEB USDF USDG USDGO USDS USDT USDY USELESS USTB USTBL USTC USUAL USX USYC UUSD UVXYB VANA VET VIRTUAL VSN VSTB VTHO VVV W WAL WAXP WBETH WBT WBTC WCT WDCB WEMIX WENB WIF WIN WLD WLFI WOO WTIC XAI XAUT XCN XDC XEC XIAOMIB XLM XMR XNO XPL XRP XTZ XUSD XVG XVS YB YELLOW YFI YGG YLDS YZY ZAMA ZBCN ZBT ZEC ZEN ZETA ZHIPUB ZHONGJIB ZIL ZK ZKC ZKP ZMB ZRO ZRX';
+  function logoSet(a) { return new Set((Array.isArray(a) ? a : []).filter(function (c) { return typeof c === 'string' && c && !HIDE_COINS[c.toUpperCase()]; })); }
+  var LGO = 0, LGR; P._logoFresh = false;
+  P.logosFresh = new Promise(function (ok) { LGR = ok; });
+  function logoTry(n) {
+    within(getJSON('/data/logos/index.json' + (n ? '?r=' + n : ''), 15000), 20000).then(function (a) {
+      var L = logoSet(a), old = P._logoSet; if (!L.size) throw new Error('empty');
+      P._logoSet = L; P._logoFresh = true; P.store.set('ek_pro_logos', Array.from(L)); LGR(L);
+      if (old && (old.size !== L.size || Array.from(L).some(function (c) { return !old.has(c); }))) { P._uni = null; listsNew(); }
+    }).catch(function () { later(n, function () { logoTry(n + 1); }); });
+  }
   P.logos = function () {
-    if (!P._logos) P._logos = getJSON('/data/logos/index.json', 15000).then(function (a) { var L = Array.isArray(a) && a.length ? new Set(a.filter(function (c) { return !HIDE_COINS[String(c).toUpperCase()]; })) : null; P._logoSet = L; return L; }, function () { return null; });
-    return P._logos;
+    if (!LGO) { LGO = 1; logoTry(0); }
+    if (P._logoSet) return Promise.resolve(P._logoSet);
+    return within(P.logosFresh, 2500).catch(function () {
+      if (!P._logoSet) { var k = logoSet(P.store.get('ek_pro_logos', null)); P._logoSet = k.size ? k : logoSet(LOGO0.split(' ')); }
+      return P._logoSet;
+    });
   };
+
+  /* a logo picture that did not load is asked for again, three times, instead of staying an empty place */
+  document.addEventListener('error', function (e) {
+    var m = e.target; if (!m || m.tagName !== 'IMG') return;
+    var u = m.getAttribute('src') || '', q = /^(\/data\/logos\/[^?#]+\.png)(?:\?r=(\d))?$/.exec(u), n = q ? +(q[2] || 0) : 3; if (n >= 3) return;
+    setTimeout(function () { if (m.isConnected && m.getAttribute('src') === u) m.src = q[1] + '?r=' + (n + 1); }, [1500, 5000, 15000][n]);
+  }, true);
 
   /* ---------------------------------------------------------------- data saver and the hidden tab */
   var nc = navigator.connection || {};

@@ -348,15 +348,16 @@
   function universe() {
     if (UNI) return UNI;
     var c = P.store ? P.store.get('ek_pro_bsx', null) : null;
-    UNI = (c && c.t > Date.now() - 216e5 && Array.isArray(c.s) ? Promise.resolve(c.s) :
-      P.ifUp(HOST, function () { return P.getJSON(API + 'trading-pairs-info/', 15000); }).then(function (a) {
+    UNI = (c && c.t > Date.now() - 216e5 && Array.isArray(c.s) && c.s.length ? Promise.resolve(c.s) : P.listOr(function () {
+      return P.ifUp(HOST, function () { return P.getJSON(API + 'trading-pairs-info/', 15000); }).then(function (a) {
         var s = (Array.isArray(a) ? a : []).map(function (x) {
           if (!x || x.trading !== 'Enabled') return null;
           var m = /^([a-z0-9]{1,12})usd$/.exec(String(x.url_symbol || '')); return m ? m[1].toUpperCase() : null;
         }).filter(Boolean);
         if (!s.length) throw new Error('empty');
         if (P.store) P.store.set('ek_pro_bsx', { t: Date.now(), s: s }); return s;
-      })).catch(function () { return MAJOR.slice(); }).then(function (s) {
+      });
+    }, function () { return c && Array.isArray(c.s) && c.s.length ? c.s : MAJOR.slice(); }, function () { UNI = null; })).then(function (s) {
         var has = {}; s.forEach(function (b) { has[b] = 1; });
         var rank = {}; MAJOR.forEach(function (b, i) { rank[b] = i; });
         return Object.keys(has).sort(function (a, b) { return (rank[a] == null ? 999 : rank[a]) - (rank[b] == null ? 999 : rank[b]) || (a < b ? -1 : 1); }).map(function (b) { return b + '_BS'; });

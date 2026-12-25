@@ -34,12 +34,14 @@
   function saveW() { S.set('ek_pro_watch', W); }
   var FLAGS = { r: '#ff5a4d', o: '#f7931a', y: '#facc15', g: '#34d399', b: '#38bdf8', p: '#a78bfa' };
   var TOP = [];
-  P.getJSON('/data/market.json?v=' + Math.floor(Date.now() / 3e5)).then(function (m) { TOP = (m.coins || []).map(function (c) { return c.coin; }); P.universe().then(function (u) { var set = new Set(u); TOP = TOP.filter(function (c) { return set.has(c); }).slice(0, 30); if (W.cur === 'top' && curBox) drawWatch(curBox); }); }, function () { });
   /* built-in lists: every Binance coin, and Iran's market in toman (currencies, gold, coins, silver, tether) */
-  var ALLB = []; P.universe().then(function (u) { ALLB = u || []; if (W.cur === 'all' && curBox) drawWatch(curBox); });
+  var ALLB = [];   /* the universe is already in the order of the site's market file: its first 30 are «top» (Omid Dabbaghchi Mokri) */
+  function loadU() { return P.universe().then(function (u) { ALLB = u || []; TOP = ALLB.slice(0, 30); if ((W.cur === 'all' || W.cur === 'top') && curBox) drawWatch(curBox); }); }
+  loadU();
   /* owner 2026-12-13: every market of the site can be a list here, futures too (the same lists as the symbol search) */
   var MK = null, MKL = ['xq', 'fut', 'irt', 'forex', 'gm', 'dom', 'bs'], MKE = { xq: '🔗 ', fut: '⚡ ', irt: '🪙 ', forex: '🌍 ', gm: '🏛️ ', dom: '📊 ', bs: '🏦 ' };
-  if (P.markets) P.markets().then(function (m) { MK = m || {}; if (MKL.indexOf(W.cur) >= 0 && curBox) drawWatch(curBox); }, function () { MK = {}; });
+  function loadM() { if (P.markets) P.markets().then(function (m) { MK = m || {}; if (MKL.indexOf(W.cur) >= 0 && curBox) drawWatch(curBox); }, function () { MK = MK || {}; }); }
+  loadM(); if (P.onLists) P.onLists(function () { loadU(); loadM(); });
   function mkList(k) { if (!MK) return []; var a = MK[k === 'forex' ? 'fx2' : k] || []; return Array.isArray(a) ? a : []; }
   function isMk(k) { return MKL.indexOf(k) >= 0; }
   /* a built-in list keeps the order the trader dragged it into; what is new comes after */
@@ -139,7 +141,7 @@
      its 24h range, and the site's 1-hour RSI and trend; sorted and filtered here, a click opens the chart */
   var MKT = null;
   function siteMarket() {
-    if (!MKT || MKT.t < Date.now() - 3e5) MKT = { t: Date.now(), p: P.getJSON('/data/market.json?v=' + Math.floor(Date.now() / 3e5)).then(function (m) { var o = {}; ((m && m.coins) || []).forEach(function (c) { o[c.coin] = c; }); return o; }, function () { return {}; }) };
+    if (!MKT || MKT.t < Date.now() - 3e5) MKT = { t: Date.now(), p: P.getJSON('/data/market.json?v=' + Math.floor(Date.now() / 3e5)).then(function (m) { var o = {}; ((m && m.coins) || []).forEach(function (c) { o[c.coin] = c; }); return o; }, function () { MKT = null; return {}; }) };
     return MKT.p;
   }
   var SCR = S.get('ek_pro_scr', null); if (!SCR || typeof SCR !== 'object') SCR = {};
@@ -513,8 +515,7 @@
   var MAXAL = Infinity;                                   /* price alerts kept here; indicator alerts stay at 12 (they each watch a feed) */
   AL = AL.filter(function (a) { return a && A.SYM_RE.test(a.sym) && (a.k === 'price' || a.k === 'ind' || a.k === 'draw' || (a.k === 'multi' && typeof a.expr === 'string' && a.expr.length <= 600)); }).slice(0, MAXAL);
   function saveAL() { S.set('ek_pro_alerts', AL); S.set('ek_pro_alert_log', LOG.slice(0, 100)); refreshAlertViews(); }
-  P.logos().then(function (L) {                        /* never a coin without its logo: alerts and lists follow the logo index */
-    if (!L) return;
+  P.logos(); P.logosFresh.then(function (L) {          /* never a coin without its logo: alerts and lists follow the logo index */
     /* by the coin of the symbol (BTC_IRT → BTC; IR_USD and USDT_EUR have their own icons): L.has(symbol) alone used to
        drop every toman alert each time the page opened */
     var n = AL.length; AL = AL.filter(function (a) { return P.hasLogo ? P.hasLogo(a.sym) : L.has(a.sym); }); if (AL.length !== n) { saveAL(); syncIndSubs(); }
@@ -1001,7 +1002,7 @@
   A.on('ready', syncIndSubs);
 
   /* ================================================================ ECONOMIC CALENDAR */
-  var CAL = null, calLoading = null, CALMETA = {};
+  var CAL = null, calLoading = null, calTry = 0, CALMETA = {};
   function loadCal() {
     if (CAL || calLoading) return calLoading;
     var v = '?v=' + Math.floor(Date.now() / 6e5);
@@ -1015,7 +1016,7 @@
       CAL = ev.filter(function (e) { return e && isFinite(e.t) && /^[A-Z]{3}$/.test(e.c || '') && /^[HMLX]$/.test(e.i || ''); }).sort(function (a, b) { return a.t - b.t; });
       A.cells().forEach(function (c) { c.ovl.update(); }); if (calBox && calBox.isConnected) drawCal(calBox);
       return CAL;
-    }).catch(function () { CAL = []; return CAL; });
+    }).catch(function () { CAL = []; setTimeout(function () { CAL = calLoading = null; loadCal(); }, Math.min(calTry++ * 60000 + 20000, 600000)); return CAL; });      /* empty for now, asked again */
     return calLoading;
   }
   P.calEvents = function () { if (!CAL) { if (A.st().ev.on) loadCal(); return null; } return CAL; };

@@ -218,7 +218,7 @@
   Object.keys(TYIC).forEach(function (k) { IC['ty_' + k] = TYIC[k]; });
   var XFORM = { renko: 1, lbreak: 1, kagi: 1, pnf: 1, range: 1 };          /* rebuilt from price alone (time only orders them) */
   var TFS = { T: ['1T', '10T', '100T', '1000T'], s: ['1s', '5s', '10s', '15s', '20s', '30s', '45s'], m: ['1m', '2m', '3m', '5m', '10m', '15m', '30m', '45m'], h: ['1h', '2h', '3h', '4h', '6h', '8h', '12h'], d: ['1d', '3d', '1w', '1M', '3M', '6M', '12M'] };   /* TradingView's list, plus the site's own extra ones */
-  function hasLogo(s) { return P.hasLogo ? P.hasLogo(s) : (!P._logoSet || P._logoSet.has(s)); }      /* site rule: no coin without its own logo */
+  function hasLogo(s) { return !P._logoFresh || (P.hasLogo ? P.hasLogo(s) : P._logoSet.has(s)); }      /* site rule: no coin without its own logo */
   function newChart(sym) { return { sym: sym || 'BTC', tf: '1d', type: 'candle', inds: [{ id: 'kvol', p: I.params('kvol', {}), u: P.uid() }], scale: { mode: 0, auto: 1 } }; }
   function homeSym() { var q = P.fx ? P.fx.cur() : 'IRT'; return q === 'IRT' || q === 'USD' ? 'BTC' : 'BTC_' + P.fx.sq(q); }
   function defaults() {
@@ -2885,7 +2885,10 @@
       if (e.key === 'Enter') { e.preventDefault(); closeModal(); pick(it[sel].getAttribute('data-s')); }
     };
     modal(pick === applySym ? T('symbol') : T('addSym'), box, { wide: true });
-    (P.markets ? P.markets() : P.universe().then(function (u) { return { usdt: u, irt: [], ir: [] }; })).then(function (m) { M = m; prune(); paintSubs(); draw(); }); draw();
+    /* the lists again when a better one is in (P.onLists), with what was typed and the open tab kept */
+    function lists() { return (P.markets ? P.markets() : P.universe().then(function (u) { return { usdt: u, irt: [], ir: [] }; })).then(function (m) { M = m; prune(); paintSubs(); draw(); }); }
+    var offLists = P.onLists(function () { if (!box.isConnected) return offLists(); lists(); });
+    lists(); draw();
     setTimeout(function () { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }, 40);
   }
 
@@ -6304,8 +6307,7 @@
     }
     /* a chart restored from storage, a file or a link on a coin the site has no logo for moves to BTC (the rule above,
        once the logo index is known). Its drawings stay saved (owner 2026-12-13: drawings are never deleted for him) */
-    P.logos().then(function (L) {
-      if (!L) return;
+    P.logos(); P.logosFresh.then(function (L) {
       /* P.hasLogo asks about the coin of a symbol (BTC_IRT, BTC_EUR → BTC; IR_USD, USDT_EUR → their own icons):
          L.has(symbol) alone sent every toman chart back to BTC on each visit */
       var has = function (s) { return P.hasLogo ? P.hasLogo(s) : L.has(s); };

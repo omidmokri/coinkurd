@@ -317,17 +317,20 @@
   function universe() {
     if (UNI) return UNI;
     var c = P.store ? P.store.get('ek_pro_fpx', null) : null;
-    var live = c && c.t > Date.now() - 216e5 && Array.isArray(c.s) ? Promise.resolve(c.s) :
-      P.ifUp(HOST, function () { return P.getJSON(FAPI + 'ticker/price', 15000); }).then(function (a) {
+    var ask = function () {
+      return P.ifUp(HOST, function () { return P.getJSON(FAPI + 'ticker/price', 15000); }).then(function (a) {
         var s = (Array.isArray(a) ? a : []).map(function (x) { var m = /^([A-Z0-9]{1,12})USDT$/.exec(x && x.symbol || ''); return m ? m[1] : null; }).filter(Boolean);
         if (!s.length) throw new Error('empty');
         if (P.store) P.store.set('ek_pro_fpx', { t: Date.now(), s: s }); return s;
       });
-    UNI = live.catch(function () {
+    };
+    /* no answer: the list kept last time, else the contracts the site stores, and asked again until it answers */
+    UNI = (c && c.t > Date.now() - 216e5 && Array.isArray(c.s) && c.s.length ? Promise.resolve(c.s) : P.listOr(ask, function () {
+      if (c && Array.isArray(c.s) && c.s.length) return c.s;
       return P.getJSON('/data/ohlc/index.json?v=' + Math.floor(Date.now() / 6e5), 8000).then(function (j) {
         return Object.keys(j && j.s || {}).map(function (k) { var m = RE.exec(k); return m ? m[1] : null; }).filter(Boolean);
       }, function () { return []; });
-    }).then(function (s) {
+    }, function () { UNI = null; })).then(function (s) {
       var has = {}; s.forEach(function (b) { has[b] = 1; });
       var rank = {}; MAJOR.forEach(function (b, i) { rank[b] = i; }); Object.keys(TRAD).forEach(function (b, i) { rank[b] = 100 + i; });
       return Object.keys(has).sort(function (a, b) { return (rank[a] == null ? 999 : rank[a]) - (rank[b] == null ? 999 : rank[b]) || (a < b ? -1 : 1); }).map(function (b) { return b + '_PERP'; });

@@ -318,9 +318,12 @@
   P.lvArrive = function () {
     var Q; try { Q = new URLSearchParams(location.search); } catch (e) { return null; } if (!Q.has('s') || Q.get('tv') === '1') return null; var s = Q.get('s'), tf = Q.get('tf'), pl = Q.get('plan'), sd = Q.get('side');
     ['s', 'tf', 'plan', 'side'].forEach(function (k) { Q.delete(k); }); var rest = Q.toString(); try { history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash); } catch (e) { }
-    return (P.markets ? P.markets() : Promise.reject()).then(function (M) {
+    return (P.markets ? P.markets() : Promise.reject()).then(function go(M) {
       var all = P.metals ? P.metals() : []; ['usdt', 'fx2', 'irt', 'ir', 'xq', 'fut', 'bs', 'gm', 'dom', 'loc'].forEach(function (k) { all = all.concat(M[k] || []); });
-      var sym = K.symOf(s, all), c = A.active(), o = pl == null ? null : K.planLine(pl, sd); if (!sym || !c || c.blind) { A.toast(T('lr_nosym')); return null; }
+      var sym = K.symOf(s, all), c = A.active(), o = pl == null ? null : K.planLine(pl, sd); 
+      /* not in the list yet while a list still waits for its source: look once more when it is in, for 25 seconds */
+      if (!sym && P.listsLate && P.listsLate()) return new Promise(function (ok) { var off, t = setTimeout(function () { off(); ok(null); }, 25000); off = P.onLists(function () { clearTimeout(t); off(); ok(P.markets()); }); }).then(function (m) { if (m) return go(m); A.toast(T('lr_nosym')); return null; });
+      if (!sym || !c || c.blind) { A.toast(T('lr_nosym')); return null; }
       if (c.cfg.sym !== sym) A.applySym(sym); if (tfOf(tf) && P.parseTF && P.parseTF(tf) && c.cfg.tf !== tf) { (A.st().sync.tf ? A.cells() : [c]).forEach(function (x) { if (!x.blind) x.setTF(tf); }); A.paintTop(); }
       if (pl == null) return sym; if (!o) { A.toast(T('lr_pbad')); return sym; }
       SU = SU.filter(function (x) { return x.k !== 'plan' || x.sym !== sym; }); addS({ id: P.uid(), aid: '', k: 'plan', sym: sym, tf: tfOf(tf), side: o.side, e: o.e, sl: o.sl, tp: o.tps[0] || null, tps: o.tps, t: Date.now(), m: '' }); A.toast(T('lr_pon')); return sym;
