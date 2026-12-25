@@ -135,7 +135,7 @@ def build(key, page, names, ayar):
         same = True
         if not both and rows:
             e = rows[-1][0]; q = ratio({x[0]: x[4] for x in rows}, ayar, e - 150, e + 1); w = ratio(ime, ayar, first, first + 40)
-            same = len(q) > 15 and len(w) > 5 and max(q) / min(q) < 1.25 and abs(sorted(w)[len(w) // 2] / sorted(q[-20:])[len(q[-20:]) // 2] - 1) < .08
+            same = len(q) > 15 and len(w) > 2 and max(q) / min(q) < 1.25 and abs(sorted(w)[len(w) // 2] / sorted(q[-20:])[len(q[-20:]) // 2] - 1) < .08
             print(f'   {key} against Ayar: {len(q)} days {min(q or [0]):.4f}..{max(q or [0]):.4f}, last {q and q[-1]:.4f}, page {w and sorted(w)[len(w) // 2]:.4f} -> {same}')
         if both and hit < .9 * len(both) or not same or len(rows) < 20:
             nx = min((d for d in ime if d > rows[-1][0]), default=None) if rows else None
