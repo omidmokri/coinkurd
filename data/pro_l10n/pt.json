@@ -3405,6 +3405,14 @@
 "d15f886d60",
 "Ecrã inteiro"
 ],
+"fundEnd": [
+"cf5d1ce2fe",
+"{s}: o último preço real na fonte é de {n}, pelo que as velas e os indicadores terminam nesse dia."
+],
+"fundShort": [
+"9fe82aac96",
+"{s}: a fonte tem apenas {n} velas diárias. Um indicador que precise de um histórico mais longo poderá desenhar pouco ou nada ainda."
+],
 "futNote": [
 "ddbcc9fb51",
 "O contrato trimestral à frente da Bybit (com margem em moeda) num único gráfico, revertido em cada vencimento (última sexta-feira de Mar, Jun, Set, Dez, às 08:00 UTC). Ative o B-ADJ junto ao timeframe para ajustar o histórico com base no intervalo de cada reversão."
@@ -6221,6 +6229,10 @@
 "ed440514b6",
 "Dias similares"
 ],
+"m3c_fan": [
+"0c3a802271",
+"Todas as negociações passadas"
+],
 "m3c_floors": [
 "840dc19af2",
 "Níveis de timeframe"
@@ -6228,6 +6240,10 @@
 "m3c_front": [
 "dd19f98875",
 "Frente"
+],
+"m3c_plan": [
+"3c9d10485d",
+"O seu plano de negociação"
 ],
 "m3c_profile": [
 "ff4fc0276e",
@@ -6581,13 +6597,137 @@
 "1e290c040d",
 "Urdume e Trama"
 ],
+"m3t_avg": [
+"19172e9e47",
+"Entrada"
+],
+"m3t_best": [
+"ee3fd318ae",
+"Todos os alvos, após taxas"
+],
+"m3t_c": [
+"a5703685d6",
+"velas"
+],
 "m3t_call": [
 "bdb81e7cc6",
 "Legendas"
 ],
+"m3t_cl": [
+"da38860cb8",
+"fecho"
+],
+"m3t_entry": [
+"19172e9e47",
+"Entrada"
+],
+"m3t_few": [
+"f48376fd8b",
+"Demasiado poucas negociações terminadas neste gráfico para comparar."
+],
+"m3t_free": [
+"72ecc1a0ce",
+"nada visto"
+],
+"m3t_hF": [
+"7e1d1343ed",
+"Todas as negociações passadas: cada negociação fechada da Kurdistani Mokri Strategy começa num ponto, percentagem na sua própria direção para cima e velas desde a entrada para a direita. A banda é a metade central dos vencedores ou perdedores, a linha grossa é a negociação do meio, e as linhas tracejadas mostram o quão longe os vencedores foram primeiro contra a negociação. Uma entrada é uma negociação, por muitas partes que tenha sido fechada. Conta o passado e não prevê nada."
+],
+"m3t_hP": [
+"0babf6edd5",
+"O seu plano de negociação: crie um plano no ODM e ele fica à frente do preço como um corpo, vermelho desde a entrada até ao stop, verde até aos alvos, e tão profundo quanto a parte da posição ainda aberta aí. Os blocos sólidos são grandes ordens à espera no livro agora (BTC, ETH e SOL), as vigas laranja são níveis que vários timeframes partilham."
+],
+"m3t_howF": [
+"61a3b3af83",
+"Percentagem na própria direção da negociação; as negociações mais recentes à frente"
+],
+"m3t_howP": [
+"49e2f147d1",
+"Profundidade = quanto da posição ainda está aberto aí"
+],
+"m3t_lBand": [
+"c683761ad5",
+"Banda: a metade central; linha grossa: a do meio"
+],
+"m3t_lD": [
+"9a30d528b9",
+"Blocos sólidos: grandes ordens presentes no livro agora"
+],
+"m3t_lL": [
+"f43a862c1e",
+"Fechado com prejuízo"
+],
+"m3t_lLev": [
+"0d3b6e5c2f",
+"Entrada, e níveis que vários timeframes partilham"
+],
+"m3t_lR": [
+"a2119a1893",
+"Entrada até aos alvos"
+],
+"m3t_lS": [
+"fb71bc2d89",
+"Entrada até ao stop"
+],
+"m3t_lW": [
+"e9cfe7a6f4",
+"Fechado com lucro"
+],
+"m3t_left": [
+"1a22ad8f29",
+"{n} negociações mais antigas não são contadas."
+],
+"m3t_len": [
+"fad29404d2",
+"Velas"
+],
+"m3t_lev": [
+"d526d60837",
+"Nível partilhado por {n} timeframes"
+],
+"m3t_load": [
+"f47f10e97d",
+"A ler as negociações passadas da estratégia…"
+],
+"m3t_loadP": [
+"f31041bd5b",
+"A ler o seu plano, as paredes e os níveis…"
+],
 "m3t_netf": [
 "bfca6965f7",
 "Valores líquidos"
+],
+"m3t_nl": [
+"5d8d2399cc",
+"níveis partilhados: {n}"
+],
+"m3t_none": [
+"b61c8451e1",
+"As negociações da estratégia não chegaram para este mercado."
+],
+"m3t_noplan": [
+"24f813099c",
+"Ainda sem plano. Crie um no ODM e abra isto novamente."
+],
+"m3t_note": [
+"4236722dd3",
+"Isto é histórico, não uma previsão. Dentro da vela de entrada e de saída nada se consegue ver, pelo que os valores reais podem ser um pouco mais profundos."
+],
+"m3t_nw": [
+"32ac5e364a",
+"paredes: {n}"
+],
+"m3t_other": [
+"c64d6398b4",
+"O seu plano ODM é para {s}. Abra esse mercado ou crie um plano para este."
+],
+"m3t_pnote": [
+"5f01c5d9a8",
+"O que está lá agora, não uma previsão. As ordens podem ser retiradas."
+],
+"m3t_pnoteN": [
+"02a360511f",
+"As paredes são conhecidas para BTC, ETH e SOL. Não é uma previsão."
 ],
 "m3t_prof": [
 "66c6caadfe",
@@ -6601,9 +6741,57 @@
 "381f9fecc3",
 "Perfis semanais"
 ],
+"m3t_r50": [
+"8afa27e68f",
+"Os vencedores foram primeiro contra em (metade deles)"
+],
+"m3t_r90": [
+"bc5bd1fb96",
+"9 de 10 vencedores mantiveram-se acima"
+],
 "m3t_relief": [
 "be53bb7449",
 "Relevo"
+],
+"m3t_rl": [
+"b2a09df570",
+"Os perdedores foram contra em (metade deles)"
+],
+"m3t_sl": [
+"89677cad37",
+"SL"
+],
+"m3t_tf": [
+"4f74f56e80",
+"A estratégia funciona em 15m, 1h, 4h e 1D. Escolha um deles."
+],
+"m3t_title": [
+"46bc76639f",
+"{n} negociações passadas a partir de um ponto de entrada"
+],
+"m3t_to": [
+"2c9c3a1461",
+"A caminho do TP{n}"
+],
+"m3t_tp": [
+"0dc27363f6",
+"TP{n}"
+],
+"m3t_w50": [
+"3f6094e513",
+"metade dos vencedores"
+],
+"m3t_w90": [
+"e13a957c68",
+"9 de 10 vencedores"
+],
+"m3t_wNote": [
+"ae753ba63f",
+"Pode ser retirado a qualquer momento."
+],
+"m3t_wall": [
+"a3f8958b1e",
+"Parede de ordens"
 ],
 "m3v_ask": [
 "eb1535fa95",
@@ -7209,6 +7397,10 @@
 "7ebde8d764",
 "Dias semelhantes a hoje e o que aconteceu a seguir"
 ],
+"mu_d_fan": [
+"d7aa464a05",
+"sobrepostas a partir de um ponto de entrada"
+],
 "mu_d_floors": [
 "2e92bc4f5d",
 "De 15 minutos ao diário, uns sobre os outros"
@@ -7228,6 +7420,10 @@
 "mu_d_one": [
 "1d4ae96a10",
 "as suas próprias velas, no estilo escolhido"
+],
+"mu_d_plan": [
+"7c6f431364",
+"o seu plano ODM e o que está no seu caminho"
 ],
 "mu_d_two": [
 "46465d07c1",

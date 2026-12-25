@@ -3401,6 +3401,14 @@
 "d15f886d60",
 "Volledig scherm"
 ],
+"fundEnd": [
+"cf5d1ce2fe",
+"{s}: de laatste reële prijs bij de bron is van {n}, dus de candles en indicators eindigen op die dag."
+],
+"fundShort": [
+"9fe82aac96",
+"{s}: de bron heeft slechts {n} dagelijkse candles. Een indicator die een langere historie nodig heeft, kan nog weinig of niets tekenen."
+],
 "futNote": [
 "ddbcc9fb51",
 "Het meest nabije kwartaalcontract van Bybit (coin-margined) als één chart, doorgerold bij elke afloop (laatste vrijdag van mrt, jun, sep, dec, 08:00 UTC). Schakel B-ADJ in naast de timeframe om de historie aan te passen voor het gat van elke roll."
@@ -6189,6 +6197,10 @@
 "ed440514b6",
 "Vergelijkbare dagen"
 ],
+"m3c_fan": [
+"0c3a802271",
+"Alle afgesloten trades"
+],
 "m3c_floors": [
 "840dc19af2",
 "Timeframe verdiepingen"
@@ -6196,6 +6208,10 @@
 "m3c_front": [
 "dd19f98875",
 "Voorkant"
+],
+"m3c_plan": [
+"3c9d10485d",
+"Je tradeplan"
 ],
 "m3c_profile": [
 "ff4fc0276e",
@@ -6549,13 +6565,137 @@
 "1e290c040d",
 "Ketting en inslag"
 ],
+"m3t_avg": [
+"19172e9e47",
+"Entry"
+],
+"m3t_best": [
+"ee3fd318ae",
+"Alle doelen, na kosten"
+],
+"m3t_c": [
+"a5703685d6",
+"candles"
+],
 "m3t_call": [
 "bdb81e7cc6",
 "Callouts"
 ],
+"m3t_cl": [
+"da38860cb8",
+"sluiten"
+],
+"m3t_entry": [
+"19172e9e47",
+"Entry"
+],
+"m3t_few": [
+"f48376fd8b",
+"Te weinig afgesloten trades op deze chart om te vergelijken."
+],
+"m3t_free": [
+"72ecc1a0ce",
+"niets te zien"
+],
+"m3t_hF": [
+"7e1d1343ed",
+"Alle afgesloten trades: elke gesloten trade van de Kurdistani Mokri Strategy begint op één punt, procent in de eigen richting naar boven en candles sinds de entry naar rechts. De band is de middelste helft van de winnaars of de verliezers, de dikke lijn is de middelste trade, en de gestreepte lijnen tonen hoe ver de winnaars aanvankelijk tegen de trade in gingen. Eén entry is één trade, ongeacht in hoeveel delen deze werd gesloten. Het telt het verleden en voorspelt niets."
+],
+"m3t_hP": [
+"0babf6edd5",
+"Je tradeplan: bouw een plan in ODM en dat staat voor de prijs als een lichaam, rood van de entry tot de stop, groen tot de doelen, en zo diep als het deel van de positie dat daar nog openstaat. De vaste blokken zijn grote orders die nu in het order book wachten (BTC, ETH en SOL), de oranje balken zijn levels die door meerdere timeframes worden gedeeld."
+],
+"m3t_howF": [
+"61a3b3af83",
+"Procent in de eigen richting van de trade; de nieuwste trades vooraan"
+],
+"m3t_howP": [
+"49e2f147d1",
+"Diepte = hoeveel van de positie daar nog openstaat"
+],
+"m3t_lBand": [
+"c683761ad5",
+"Band: de middelste helft; dikke lijn: de middelste"
+],
+"m3t_lD": [
+"9a30d528b9",
+"Vaste blokken: grote orders die nu in het order book staan"
+],
+"m3t_lL": [
+"f43a862c1e",
+"Gesloten met verlies"
+],
+"m3t_lLev": [
+"0d3b6e5c2f",
+"Entry, en levels gedeeld door meerdere timeframes"
+],
+"m3t_lR": [
+"a2119a1893",
+"Entry naar doelen"
+],
+"m3t_lS": [
+"fb71bc2d89",
+"Entry naar stop"
+],
+"m3t_lW": [
+"e9cfe7a6f4",
+"Gesloten met winst"
+],
+"m3t_left": [
+"1a22ad8f29",
+"{n} ouder trades worden niet meegeteld."
+],
+"m3t_len": [
+"fad29404d2",
+"Candles"
+],
+"m3t_lev": [
+"d526d60837",
+"Level gedeeld door {n} timeframes"
+],
+"m3t_load": [
+"f47f10e97d",
+"Bezig met inlezen van de past trades van de strategie…"
+],
+"m3t_loadP": [
+"f31041bd5b",
+"Bezig met inlezen van je plan, de muren en de levels…"
+],
 "m3t_netf": [
 "bfca6965f7",
 "Netto-cijfers"
+],
+"m3t_nl": [
+"5d8d2399cc",
+"gedeelde levels: {n}"
+],
+"m3t_none": [
+"b61c8451e1",
+"De trades van de strategie zijn niet aangekomen voor deze markt."
+],
+"m3t_noplan": [
+"24f813099c",
+"Nog geen plan. Bouw er een in ODM en open dit daarna opnieuw."
+],
+"m3t_note": [
+"4236722dd3",
+"Dit is historie, geen voorspelling. Binnen de candle van de entry en van de exit is niets te zien, dus de echte cijfers kunnen iets dieper zijn."
+],
+"m3t_nw": [
+"32ac5e364a",
+"muren: {n}"
+],
+"m3t_other": [
+"c64d6398b4",
+"Je ODM plan is voor {s}. Open die markt, of bouw een plan voor deze."
+],
+"m3t_pnote": [
+"5f01c5d9a8",
+"Wat er nu staat, geen voorspelling. Orders kunnen worden weggehaald."
+],
+"m3t_pnoteN": [
+"02a360511f",
+"Muren zijn bekend voor BTC, ETH en SOL. Geen voorspelling."
 ],
 "m3t_prof": [
 "66c6caadfe",
@@ -6569,9 +6709,57 @@
 "381f9fecc3",
 "Wekelijkse profielen"
 ],
+"m3t_r50": [
+"8afa27e68f",
+"Winnaars gingen aanvankelijk tegen in (de helft daarvan)"
+],
+"m3t_r90": [
+"bc5bd1fb96",
+"9 van de 10 winnaars bleven erboven"
+],
 "m3t_relief": [
 "be53bb7449",
 "Reliëf"
+],
+"m3t_rl": [
+"b2a09df570",
+"Verliezers gingen tegen in (de helft daarvan)"
+],
+"m3t_sl": [
+"89677cad37",
+"SL"
+],
+"m3t_tf": [
+"4f74f56e80",
+"De strategie werkt op 15m, 1h, 4h en 1D. Kies er één."
+],
+"m3t_title": [
+"46bc76639f",
+"{n} past trades vanaf één entrypunt"
+],
+"m3t_to": [
+"2c9c3a1461",
+"Op weg naar TP{n}"
+],
+"m3t_tp": [
+"0dc27363f6",
+"TP{n}"
+],
+"m3t_w50": [
+"3f6094e513",
+"de helft van de winnaars"
+],
+"m3t_w90": [
+"e13a957c68",
+"9 van de 10 winnaars"
+],
+"m3t_wNote": [
+"ae753ba63f",
+"Dit kan op elk moment worden weggehaald."
+],
+"m3t_wall": [
+"a3f8958b1e",
+"Order muur"
 ],
 "m3v_ask": [
 "eb1535fa95",
@@ -7177,6 +7365,10 @@
 "7ebde8d764",
 "Dagen die leken op vandaag, en wat er daarna kwam"
 ],
+"mu_d_fan": [
+"d7aa464a05",
+"over elkaar gelegd vanuit één entrypunt"
+],
 "mu_d_floors": [
 "2e92bc4f5d",
 "15 minuten tot dagelijks, de ene boven de andere"
@@ -7196,6 +7388,10 @@
 "mu_d_one": [
 "1d4ae96a10",
 "zijn eigen candles, in de stijl die je koos"
+],
+"mu_d_plan": [
+"7c6f431364",
+"je ODM plan, en wat de weg verspert"
 ],
 "mu_d_two": [
 "46465d07c1",
