@@ -1,0 +1,77 @@
+# Author: Omid Dabbaghchi Mokri.
+name: check-wfit
+
+# «تار و پود» on /market/: the chance of up or down for the running 4-hour period (scripts/weave_dir.py), 6 times a day.
+# GitHub starts this repository's schedules only a few times a day, so the run also follows every finished site build. A
+# step with nothing installed looks first: forecast already there and the next close far away = the run ends at once; the
+# next close within 25 minutes = it waits for it, so the forecast is there about a minute after the close.
+# Twice a year (January and July) the model of the new half-year is fitted first, from the whole price store.
+on:
+  push:
+    branches: ["check-wfit"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-wfit
+  cancel-in-progress: false
+
+jobs:
+  forecast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/weave_dir.py
+            /scripts/weave_dir/
+            /scripts/market.py
+            /data/weave_dir.json
+            /data/weave_dir/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q numpy
+      - run: |
+          cp scripts/weave_dir/model.json.gz /tmp/old.gz; rm scripts/weave_dir/model.json.gz
+          python - <<'P'
+          import json
+          d = json.load(open('data/weave_dir.json')); d['T'] -= 14400; d['log'].pop(); json.dump(d, open('data/weave_dir.json', 'w'))
+          P
+      - name: Is a forecast due?
+        id: due
+        run: |
+          d=$(python scripts/weave_dir.py --due); echo "$d"
+          case "$d" in
+            wait*) sleep "${d#wait }"; echo "go=1" >> "$GITHUB_OUTPUT" ;;
+            run) echo "go=1" >> "$GITHUB_OUTPUT" ;;
+          esac
+      - name: Candles of the last months, and the model
+        if: steps.due.outputs.go == '1'
+        id: prep
+        run: |
+          pip install -q pandas lightgbm requests
+          if [ "$(python scripts/weave_dir.py --model-due)" = fit ]; then
+            for s in $(python -c "import sys; sys.path.insert(0,'scripts'); import weave_dir as w; print(*w.SYMS)"); do echo "/data/ohlc/$s/1h/"; done | git sparse-checkout add --stdin
+            pip install -q numba && TH=4 python scripts/weave_dir.py --fit
+          else
+            for s in $(python -c "import sys; sys.path.insert(0,'scripts'); import weave_dir as w; print(*w.SYMS)"); do
+              for m in 0 1 2 3; do echo "/data/ohlc/$s/1h/$(date -u -d "$(date -u +%Y-%m-01) -$m month" +%Y-%m).json"; done
+            done | git sparse-checkout add --stdin
+          fi
+      - name: Forecast
+        if: steps.due.outputs.go == '1'
+        run: python scripts/weave_dir.py
+      - run: |
+          python - <<'P'
+          import gzip, json, numpy as np
+          a, b = [json.loads(gzip.open(f).read()) for f in ('/tmp/old.gz', 'scripts/weave_dir/model.json.gz')]
+          print('rows', a['rows'], b['rows'], 'q', a['q'], b['q'], 'ridge diff', max(np.abs(np.array(a['ridge'][i]) - np.array(b['ridge'][i])).max() for i in range(3)), 'trees same', a['gbm'] == b['gbm'], 'per', a['per'] == b['per'])
+          P
+          git status --short; tail -3 data/weave_dir/*.csv
