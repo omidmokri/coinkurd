@@ -135,7 +135,7 @@ const TG = [...fs.readFileSync(path.join(ROOT, 'assets/pro/markets.js'), 'utf8')
     const b = await open({ all: 'cut', site: { files: 'last|market|mm|fx/latest|markets/index', how: 'cut' } }, { ctx }), p2 = b.page;
     const o2 = await tabs(p2, '02_all_cut_second_visit', 600);
     ok('everything cut, second visit: every row that was seen keeps its last price', none(o2) === 0 && rows(o2) > 900, say(o2));
-    await p2.evaluate(() => { for (const k in PRO.tickers.d) PRO.tickers.d[k].t -= 36e5 * 5; document.querySelectorAll('.pm-sstab')[1].click(); }); await p2.waitForTimeout(500);
+    await p2.evaluate(() => { for (const k in PRO.tickers.d) PRO.tickers.d[k].t -= 36e5 * 5; for (const k in PRO._keep.K) PRO._keep.K[k][5] -= 18000; document.querySelectorAll('.pm-sstab')[1].click(); }); await p2.waitForTimeout(500);
     const ag = await p2.evaluate(() => [...document.querySelectorAll('.pm-ssp small')].slice(0, 3).map(x => x.textContent + ' / ' + x.title));
     ok('an old price says how old it is', ag.length === 3 && /ساعت/.test(ag[0]), ag.join(' | '));
     kept = ctx; await p2.close();

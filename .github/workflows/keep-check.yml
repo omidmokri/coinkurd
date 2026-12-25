@@ -6,7 +6,7 @@ on:
     branches: ["keep-*"]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write   # only for the screenshots' side branches
 concurrency:
   group: keep-check-${{ github.ref }}
   cancel-in-progress: true
@@ -36,6 +36,10 @@ jobs:
       - name: Browser check
         env: { PW: /tmp/pw/node_modules/playwright, ONLY: "${{ matrix.part }}" }
         run: node tests/pro_keep.js /tmp/shots-keep
-      - uses: actions/upload-artifact@v4
+      - name: Keep the screenshots on a side branch, shots-keep-… (never main)
         if: always()
-        with: { name: "shots-${{ strategy.job-index }}", path: /tmp/shots-keep, retention-days: 3 }
+        run: |
+          [ -d /tmp/shots-keep ] || exit 0
+          cd /tmp/shots-keep && git init -q && git checkout -q -b shots && git add -A
+          git -c user.name="keep-check" -c user.email="actions@users.noreply.github.com" commit -q -m "screenshots of ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "shots:shots-keep-${{ strategy.job-index }}"
