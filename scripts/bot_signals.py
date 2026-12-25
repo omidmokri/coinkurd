@@ -935,7 +935,32 @@ def note(folder, desk, scan):
         json.dump(o, f)
 
 
-def start(post, edit, tell):
+# a posted caption with a wrong line, put right once in place on the owner's word: message -> the whole caption, picture kept
+FIXES = {288703: """🔴 <b>فروش دوج‌کوین</b> · <code>DOGE/USDT</code> · ۱ ساعته
+💵 قیمت: <b>0.0493</b>  🕐 ۲۳:۳۰ تهران · ۲۳:۰۰ هولیر
+
+📉 <b>چرا؟</b> RSI از سطح ۴۵ به پایین رد شد.
+🛑 حد ضرر: <b>0.05037</b>
+🔤 RS یعنی ورود به فروش با RSI.
+
+☀️ <b>فرۆشتنی دۆجکۆین</b> · ١ کاتژمێری · نرخ 0.0493
+RSI لە ئاستی ٤٥ بەرەو خوارەوە تێپەڕی.
+وەستاندنی زیان: 0.05037
+
+📊 Kurdistan Roj RSI · <a href="https://entekhab.net/market/#ours=kurdistan-roj-rsi&amp;s=DOGE&amp;tf=1h">چارت زنده روی سایت</a>
+🎓 آموزشیه، توصیه‌ی مالی نیست. · بۆ فێربوونە، ئامۆژگاری دارایی نییە."""}      # Dec 24, 2026
+
+
+def put_right(desk, caption):
+    """caption(message id, text) -> bool; every correction once, a refused one is tried again only in the bot's next round"""
+    for mid, text in FIXES.items():
+        if mid not in desk.d.setdefault("fixed", []) and caption(mid, text):
+            desk.d["fixed"].append(mid)
+            desk.save()
+            log.info("caption of message %s put right", mid)
+
+
+def start(post, edit, tell, caption=None):
     """post(text, jpeg or None, message to answer) -> ("ok" | "no" | "unknown", message id); edit(message id, text, jpeg) -> bool"""
     h = home()
     if not h:
@@ -949,6 +974,11 @@ def start(post, edit, tell):
             probe(os.environ["STATE_GIT"])
         except Exception:
             log.exception("signals check failed")
+        try:
+            if caption:
+                put_right(desk, caption)
+        except Exception:
+            log.exception("signals correction failed")
         while not _STOP.is_set():
             _IDLE.clear()
             try:
