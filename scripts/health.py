@@ -14,7 +14,7 @@
 import json
 import os
 import subprocess
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import requests
 
@@ -43,6 +43,33 @@ def saved_age_h():
         ref = "FETCH_HEAD"
     r = subprocess.run(["git", "show", ref + ":data/market.json"], cwd=ROOT, capture_output=True, timeout=60, check=True)
     return age_h(json.loads(r.stdout)["updated_at"])
+
+
+def forex_open(t):
+    """is the currency market open at a moment: Sunday 22:00 to Friday 22:00 UTC, without Christmas and New Year"""
+    w, h = t.weekday(), t.hour
+    if (t.month, t.day) in ((12, 25), (1, 1)) or w == 5:
+        return False
+    return h < 21 if w == 4 else h >= 23 if w == 6 else True
+
+
+def markets(add):
+    last = load("last.json")
+    p, now = last["p"], datetime.now(timezone.utc)
+    want = ["FX_" + x for x in load("fxo/index.json")["s"]] + ["FX_USDCNY", "FX_USDINR", "FX_USDBRL", "FX_USDKRW", "FX_USDRUB"] + list(load("ohlc/index.json")["s"]) + ["IR_USD", "IR_USDT"]
+    none = [s for s in want if s not in p]
+    add("markets_price", not none, f"{len(p)} بازار آخرین قیمت دارند" + (f"؛ بی‌قیمت: {', '.join(none[:6])}" if none else ""), "warn")
+
+    def age(f):
+        a = [now.timestamp() - v[0] for s, v in p.items() if f(s)]
+        return min(a) / 3600 if a else 1e9
+    fx, co = age(lambda s: s.startswith("FX_") and s[3:] in load("fxo/index.json")["s"]), age(lambda s: "_" not in s or s.endswith("_PERP"))
+    long_open = all(forex_open(now - timedelta(hours=h)) for h in range(0, 11))
+    add("markets_forex", fx < 10 or not long_open, f"تازه‌ترین کندل فارکس {fx:.1f} ساعت پیش", "warn")
+    add("markets_store", co < 14, f"تازه‌ترین کندل انبار کوین‌ها {co:.1f} ساعت پیش", "warn")
+    k = load("keep.json")
+    rec = [x for x in (k.get("log", []) if isinstance(k, dict) else []) if age_h(x["t"].replace("Z", "+00:00")) < 6]
+    add("data_keep", not rec, "؛ ".join(f"{x['f']}: {x['why']}" for x in rec[:3]) or "هیچ فایل خرابی کنار گذاشته نشده", "warn")
 
 
 def main():
@@ -89,6 +116,11 @@ def main():
     sgn = load("signals.json")
     if isinstance(sgn, dict):
         add("signals", True, f"{len(sgn.get('signals', []))} سیگنال؛ رله: {(sgn.get('relay') or {}).get('channel') or 'خاموش'}")
+    # the markets of /market/ (owner, 2026-12-25): every one has a last price, none has stood still, nothing was thrown away
+    try:
+        markets(add)
+    except Exception as e:  # noqa: BLE001
+        add("markets_price", False, f"قیمت‌های آخر بازارها خوانده نشد: {type(e).__name__}", "warn")
     for k, v in os.environ.items():
         if k.startswith("STEP_") and v:
             add(k[5:].lower(), v in ("success", "skipped"), f"مرحلهٔ {k[5:].lower()}: {v}")

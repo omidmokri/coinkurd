@@ -159,6 +159,10 @@ jobs:
         continue-on-error: true
         timeout-minutes: 2
         run: python scripts/sitemap_check.py
+      # a data file or a script /market/ cannot do without is broken: its last good copy, else nothing is deployed
+      - name: No bad data file is published
+        timeout-minutes: 4
+        run: python scripts/data_keep.py --publish
       # a page that is live and missing from this build keeps its last good copy; without one nothing is deployed
       - name: No live page falls off the site
         timeout-minutes: 6

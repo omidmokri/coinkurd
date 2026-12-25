@@ -38,6 +38,8 @@ jobs:
       - name: Forex candles (Omid Dabbaghchi Mokri, 2026-12-20)
         continue-on-error: true
         run: python scripts/fx_ohlc.py
+      - name: No bad data file is saved (each against its last good copy; Omid Dabbaghchi Mokri)
+        run: python scripts/data_keep.py --commit
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"

@@ -513,6 +513,8 @@ jobs:
       - name: Leak guard (no indicator source may ever reach the public repo or site)
         run: python scripts/leak_guard.py
 
+      - name: No bad data file is saved (each against its last good copy; Omid Dabbaghchi Mokri)
+        run: python scripts/data_keep.py --commit
       - name: Commit data
         run: |
           git config user.name  "Omid Dabbaghchi Mokri"
@@ -709,6 +711,10 @@ jobs:
         continue-on-error: true
         timeout-minutes: 2
         run: python scripts/sitemap_check.py
+      # a data file or a script /market/ cannot do without is broken: its last good copy, else nothing is deployed
+      - name: No bad data file is published
+        timeout-minutes: 4
+        run: python scripts/data_keep.py --publish
       # a page that is live and missing from this build keeps its last good copy; without one nothing is deployed
       # (the steps after it still run: they commit data and start the next run)
       - name: No live page falls off the site

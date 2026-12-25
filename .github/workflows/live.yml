@@ -122,6 +122,8 @@ jobs:
           OBS_VPROFILE_FORCE: ${{ inputs.force && '1' || '' }}
         run: python scripts/obs_vprofile.py
 
+      - name: No bad data file is saved (each against its last good copy; Omid Dabbaghchi Mokri)
+        run: python scripts/data_keep.py --commit
       - name: Commit
         run: |
           git config user.name  "Omid Dabbaghchi Mokri"
