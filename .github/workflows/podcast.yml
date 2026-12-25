@@ -137,6 +137,12 @@ jobs:
           path: ${{ env.PODCAST_MODELS }}
           key: podcast-models-v1
       - run: python scripts/podcast/models.py
+      # the saved figures can be old when the site's run could not save them (2026-12-25): read them again, for this episode
+      - name: Market figures of this hour, when the saved ones are over two hours old
+        run: |
+          if ! python -c "import json,sys; sys.path.insert(0,'scripts'); import fresh; sys.exit(not fresh.ok(json.load(open('data/market.json'))))"; then
+            python scripts/market.py && python scripts/candles.py && python scripts/derivatives.py
+          fi
       - name: Make the episode
         run: python scripts/podcast/run.py --out "$EP"
       - name: Keep the episode files for review (14 days)

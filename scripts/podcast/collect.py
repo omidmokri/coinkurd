@@ -5,6 +5,7 @@ the upstream source and the time it was measured. The writer (human or model) ma
 numbers; qc.py checks every number in every script against this file.
 
 Run: python3 collect.py <repo_root> <out_dir>
+Author: Omid Dabbaghchi Mokri
 """
 import json
 import os
@@ -12,6 +13,8 @@ import sys
 from datetime import datetime, timezone, timedelta
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(1, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import fresh as FR  # noqa: E402  (is a figure still today's figure?)
 import ta  # noqa: E402
 
 TEHRAN = timezone(timedelta(hours=3, minutes=30))  # Iran has kept UTC+3:30 all year since 2023
@@ -43,6 +46,11 @@ def collect(root):
     ev, al, se = L("events.json"), L("altseason.json"), L("sentiment.json")
     rg, lv, ss = L("regime.json"), L("live.json"), L("scanstats.json")
     at = tk["t"]
+    # prices of last night are not read out as today's (2026-12-25): no episode is better than a wrong one
+    if not FR.ok(tk, 3, key="t") or not FR.ok(mk, 3):
+        raise RuntimeError(f"the market data is old (ticker {at}, market {mk.get('updated_at')}); no episode is made from it")
+    br = br if FR.ok(br, 6) else {}
+    de = de if FR.ok(de, 6) else {}
     coins = {c["coin"]: c for c in mk.get("coins", [])}
     F = {}
     now = datetime.fromisoformat(at)
@@ -57,7 +65,8 @@ def collect(root):
             F[f"{s}.lo48"] = fact(coins[s]["lo48"], "/#intel", "Binance 1h candles, 48h low", mk["updated_at"], "USD")
         g = mk["global"]
         F["mcap"] = fact(round(g["mcap"] / 1e12, 2), "/#market", "CoinGecko global", mk["sources"]["coingecko"], "USD trillion")
-        F["mcap.chg24"] = fact(g["mcap_chg24"], "/#market", "CoinGecko global", mk["sources"]["coingecko"], "%")
+        if FR.change(g, {k: c.get("chg24") for k, c in coins.items()}, False) is not None:      # it must fit its coins
+            F["mcap.chg24"] = fact(g["mcap_chg24"], "/#market", "CoinGecko global", mk["sources"]["coingecko"], "%")
         F["vol24"] = fact(round(g["vol"] / 1e9, 1), "/#market", "CoinGecko global", mk["sources"]["coingecko"], "USD billion")
         F["btc.dom"] = fact(g["btc_d"], "/#market", "CoinGecko global", mk["sources"]["coingecko"], "%")
         F["eth.dom"] = fact(g["eth_d"], "/#market", "CoinGecko global", mk["sources"]["coingecko"], "%")
@@ -65,14 +74,14 @@ def collect(root):
         F["fng"] = fact(mk["fng"]["value"], "/fear-greed/", "alternative.me Fear & Greed", mk["sources"]["fng"])
         F["fng.hist8"] = fact([[datetime.fromtimestamp(t, timezone.utc).strftime("%Y-%m-%d"), v] for t, v in mk["fng"]["history"][-8:]],
                               "/fear-greed/", "alternative.me", mk["sources"]["fng"])
+        F["altseason"] = fact(al["value"], "/sectors/", "CoinGecko caps + Binance closes, 90 days", al["updated_at"])
+        F["sentiment.news"] = fact(se["now"], "/sentiment/", "entekhab.net headline sentiment (24h)", se["updated_at"])
+        F["sentiment.btc"] = fact(se["coins"]["BTC"]["v"], "/sentiment/", "entekhab.net headline sentiment (24h)", se["updated_at"])
         b = br["regime"]["breadth"]
         for k in ("up_pct", "down_pct", "range_pct", "avg_chg24", "n", "rsi_lt30", "rsi_gt70"):
             F[f"breadth.{k}"] = fact(b[k], "/#command", "entekhab.net scanner, Binance 1h", br["updated_at"])
         F["gainers"] = fact(br["gainers"][:4], "/#command", "entekhab.net scanner", br["updated_at"])
         F["losers"] = fact(br["losers"][:5], "/#command", "entekhab.net scanner", br["updated_at"])
-        F["altseason"] = fact(al["value"], "/sectors/", "CoinGecko caps + Binance closes, 90 days", al["updated_at"])
-        F["sentiment.news"] = fact(se["now"], "/sentiment/", "entekhab.net headline sentiment (24h)", se["updated_at"])
-        F["sentiment.btc"] = fact(se["coins"]["BTC"]["v"], "/sentiment/", "entekhab.net headline sentiment (24h)", se["updated_at"])
     try:
         part0()
     except Exception as ex:  # noqa: BLE001
