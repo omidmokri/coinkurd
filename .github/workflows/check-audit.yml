@@ -1,4 +1,4 @@
-# Author: Omid Dabbaghchi Mokri. Reads the live site only (no secrets, no writes) and prints what is wrong into the log.
+# Author: Omid Dabbaghchi Mokri. Reads the live site and asks once for the public pages it links to, under our own name (no secrets, no writes); what is wrong goes into the log.
 name: check-audit
 on:
   push:
@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: tests/audit }
-      - run: pip install -q aiohttp && ulimit -n 4096 && python tests/audit/live_crawl.py all
+      - run: pip install -q aiohttp && ulimit -n 4096 && python tests/audit/live_crawl.py ${{ contains(github.event.head_commit.message, '[in]') && 'site' || 'all' }}
   hosts:
     if: contains(github.event.head_commit.message, '[hosts]')
     runs-on: ubuntu-latest
@@ -22,6 +22,23 @@ jobs:
       - uses: actions/checkout@v4
         with: { sparse-checkout: tests/audit }
       - run: bash tests/audit/hosts.sh
+  links:
+    if: contains(github.event.head_commit.message, '[links]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tests/audit }
+      - run: pip install -q aiohttp && python tests/audit/links2.py
+  pages:
+    if: contains(github.event.head_commit.message, '[pages]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy: { fail-fast: false, matrix: { shard: [0, 1, 2, 3], form: [phone, laptop] } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tests/audit }
+      - run: npm i --silent --no-save playwright-core && node tests/audit/live_pages.mjs ${{ matrix.shard }} 4 ${{ matrix.form }}
   lighthouse:
     if: contains(github.event.head_commit.message, '[lh]')
     runs-on: ubuntu-latest

@@ -7,7 +7,7 @@ import asyncio, collections, gzip, html, json, re, sys, time, urllib.parse as U
 import aiohttp
 
 BASE, HOST = "https://entekhab.net", "entekhab.net"
-UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+UA = "entekhab-link-check/1 (+https://entekhab.net/)"
 MODE = sys.argv[1] if len(sys.argv) > 1 else "all"
 A = re.compile(r'<(a|link|script|img|source|iframe|video|audio|form|use|image|track|meta)\b([^>]*)>', re.I)
 AT = re.compile(r'\b(href|src|srcset|poster|action|data-src|data-href|content)\s*=\s*("([^"]*)"|\'([^\']*)\')', re.I)
