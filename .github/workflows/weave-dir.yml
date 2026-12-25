@@ -1,0 +1,81 @@
+# Author: Omid Dabbaghchi Mokri.
+name: Weave direction (4 hours)
+
+# «تار و پود» on /market/: the chance of up or down for the running 4-hour period (scripts/weave_dir.py), 6 times a day.
+# GitHub starts this repository's schedules only a few times a day, so the run also follows every finished site build. A
+# step with nothing installed looks first: forecast already there and the next close far away = the run ends at once; the
+# next close within 25 minutes = it waits for it, so the forecast is there about a minute after the close.
+# Twice a year (January and July) the model of the new half-year is fitted first, from the whole price store.
+on:
+  schedule:
+    - cron: "40 3,7,11,15,19,23 * * *"
+    - cron: "1,16 0,4,8,12,16,20 * * *"
+  workflow_run:
+    workflows: ["Site pages (light rebuild)", "Site and market languages"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weave-dir
+  cancel-in-progress: false
+
+jobs:
+  forecast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/weave_dir.py
+            /scripts/weave_dir/
+            /scripts/market.py
+            /data/weave_dir.json
+            /data/weave_dir/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q numpy
+      - name: Is a forecast due?
+        id: due
+        run: |
+          d=$(python scripts/weave_dir.py --due); echo "$d"
+          case "$d" in
+            wait*) sleep "${d#wait }"; echo "go=1" >> "$GITHUB_OUTPUT" ;;
+            run) echo "go=1" >> "$GITHUB_OUTPUT" ;;
+          esac
+      - name: Candles of the last months, and the model
+        if: steps.due.outputs.go == '1'
+        id: prep
+        run: |
+          pip install -q pandas lightgbm requests
+          if [ "$(python scripts/weave_dir.py --model-due)" = fit ]; then
+            for s in $(python -c "import sys; sys.path.insert(0,'scripts'); import weave_dir as w; print(*w.SYMS)"); do echo "/data/ohlc/$s/1h/"; done | git sparse-checkout add --stdin
+            pip install -q numba && TH=4 python scripts/weave_dir.py --fit
+          else
+            for s in $(python -c "import sys; sys.path.insert(0,'scripts'); import weave_dir as w; print(*w.SYMS)"); do
+              for m in 0 1 2 3; do echo "/data/ohlc/$s/1h/$(date -u -d "$(date -u +%Y-%m-01) -$m month" +%Y-%m).json"; done
+            done | git sparse-checkout add --stdin
+          fi
+      - name: Forecast
+        if: steps.due.outputs.go == '1'
+        run: python scripts/weave_dir.py
+      - name: Commit
+        if: steps.due.outputs.go == '1'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --sparse data/weave_dir.json data/weave_dir scripts/weave_dir
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: weave direction $(date -u +'%Y-%m-%d %H:%M UTC')"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -X theirs origin main && git push && break
+            sleep $((i * 5))
+          done

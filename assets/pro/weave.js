@@ -71,6 +71,7 @@
     target.useMediaCoordinateSpace(function (sc) {
       TP.draw(sc.context, self.loom, { x: function (i) { return x0 + (i - v0) * s; }, y: function (p) { return pc(p) || 0; }, s: s, from: a, to: z,
         up: L.up, dn: L.dn, ink: L.text, mute: L.text, bg: L.bg, knot: '#f7931a', body: .42, col: function (i) { var o = B[i] && B[i].originalData; return o && o.kc || null; } });
+      if (P.wdir && P.wdir.on()) P.wdir.draw(sc.context, { cell: c, x: function (i) { return x0 + (i - v0) * s; }, y: function (p) { return pc(p) || 0; }, s: s, from: a, to: z, w: sc.mediaSize.width, h: sc.mediaSize.height, up: L.up, dn: L.dn, ink: L.text, bg: L.bg });   /* the chance of up or down (wdir.js) */
     });
     if (near && bars[a]) this.older(bars[a].t, bars[z].t + this.loom.sec);
   };
@@ -85,6 +86,7 @@
     else out.push(T('wv_unk'));
     if (p.imb != null) { var q = 50 + p.imb * 50; out.push(T(q >= 50 ? 'wv_buy' : 'wv_sell', { p: Math.max(q, 100 - q).toFixed(1) })); }
     if (p.knot) out.push(T('wv_knot')); if (p.tear != null) out.push(T('wv_tear'));
+    var wd = P.wdir && P.wdir.on() ? P.wdir.fact(this.cell, bar) : null; if (wd) out.unshift(wd);
     return out;
   };
   var FM = {};

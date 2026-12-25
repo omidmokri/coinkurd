@@ -379,6 +379,11 @@ The site's strategy (agreed with the owner, 2026-11-07):
     repository's Branches page. Harmless meanwhile (it points at a commit already on main). Do not retry.
 
 ## Log (newest first)
+### 2026-12-25 · Warp and Weft: the chance of up or down for 4 hours (owner's request in chat, not by the loop)
+- Off by default; chart type menu, under «تار و پود», only while that type is on. `assets/pro/wdir.js` draws two fields right of the last bar and a triangle under each past period that had a view (filled = right, hollow = wrong), plus a line in the legend and its record in a dialog. Never an arrow, never a signal.
+- `scripts/weave_dir.py` + `weave-dir.yml` work it out after each 4-hour close for 20 coins, from the price store and Binance's public candles; `data/weave_dir/<year>.csv` keeps every forecast, written before its outcome. The model is fitted again in January and July by the same workflow.
+- Test with rules written first, 2025 and 2026: 54.3 % right of 15,287 views, best simple rule 51.1 %; a view in 18 % of the cases; no proven profit after fees; no edge on Bitcoin itself (49.5 %), and the page says so. 12 hours failed with the data the site has at that moment, so it is not there.
+- Not tested: 15 minutes, the order book, delisted coins. Checks: `tests/test_weave_dir.py`, `tests/wdir_e2e.mjs` (`SITE=https://entekhab.net` for the live site).
 ### 2026-12-25 · The board's live class, tried on the real site (owner's request in chat, not by the loop)
 - Two browsers on entekhab.net: join by link, strokes both ways, pen for all, lock, hand, wiping a student's drawings, removing, ending. The box of `server/board` answered save, list, read, an old copy (409), a wrong key (403) and delete.
 - Board 8: in the open class panel the "clear" buttons wake as soon as a student draws, a Latin name sits on the right side in fa and ckb. The page and the assistant now tell about the class and boards on other computers.

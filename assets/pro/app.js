@@ -2595,7 +2595,7 @@
       b.onclick = function () { closeMenu(); applyType(t); };
       items.push({ html: b });
     });
-    if (a.cfg.type === 'weave' && P.weaveGuide) items.push({ sep: 1 }, { label: T('wv_guide'), icon: 'ty_weave', act: function () { P.weaveGuide(); } });
+    if (a.cfg.type === 'weave' && P.weaveGuide) items.push({ sep: 1 }, { label: T('wv_guide'), icon: 'ty_weave', act: function () { P.weaveGuide(); } }); if (a.cfg.type === 'weave' && P.wdir) [].splice.apply(items, [TYPES.indexOf('weave') + 1, 0].concat(P.wdir.menu()));
     if (a.xform()) items.push({ sep: 1 }, { label: a.cfg.type === 'range' ? T('tp_range') + '…' : T('tyOpts'), icon: 'gear', act: function () { typeSettings(a); } });
     var m = menu(anchor, items, { cls: 'pm-tvm' }); m.classList.add('pm-tymenu');
     var cur = $('.pm-tyi.on', m); if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: 'nearest' });
