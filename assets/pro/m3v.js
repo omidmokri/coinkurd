@@ -112,7 +112,7 @@
     root.add(K.lines(pos, null, { color: pal.grid, opacity: pal.gridA * 1.5 }));
     var flr = new THREE.Mesh(new THREE.PlaneGeometry(WX + 4, DZ * 0.7 - zb), K.basic({ color: pal.grid, transparent: true, opacity: pal.gridA * 0.35, depthWrite: false, side: THREE.DoubleSide })); flr.rotation.x = -Math.PI / 2; flr.position.set(0, fl - 0.13, (DZ * 0.7 + zb) / 2); root.add(flr);
     var umax = 1; see.forEach(function (x) { umax = Math.max(umax, x.u); }); var hS = Math.max(0.45, HY / 90), depth = function (u) { return Math.max(1.2, Math.sqrt(u / umax) * DZ * 0.62); };
-    var inR = function (x) { return x.p > lo && x.p < hi; }, solid = onlyGone ? [] : st.filter(inR), met = onlyGone ? [] : L.filter(function (x) { return x.met && inR(x); }), gone = L.filter(function (x) { return !x.met && inR(x); });
+    var inR = function (x) { return x.p > lo && x.p < hi; }, solid = onlyGone ? [] : st.filter(inR), met = onlyGone ? [] : big(L.filter(function (x) { return x.met && inR(x); }), 40), gone0 = L.filter(function (x) { return !x.met && inR(x); }), gone = big(gone0, K.M ? 24 : 40); S.few = gone0.length > gone.length ? gone.length : 0;
     function slabs(A, mat, col, hh) { if (!A.length) return; var m = K.boxes(A.length, mat); A.forEach(function (x) { var a = X(x.t), e = Math.max(X(x.e), a + 0.35), z = depth(x.u); K.put(m, (a + e) / 2, Y(x.p), z / 2, e - a, hh, z, K.col(col(x)), 0, { k: 'x', x: x, html: tip }); }); root.add(K.done(m)); V.pick.push(m); }
     var side = function (x) { return x.s === 'b' ? up : dn; };
     slabs(solid, K.lam({ transparent: true, opacity: 0.8 }), side, hS); slabs(met, K.lam({ transparent: true, opacity: 0.3, depthWrite: false }), side, hS);
@@ -131,6 +131,8 @@
     solid.concat(gone).sort(function (a, b) { return b.u - a.u; }).slice(0, K.M ? 5 : 12).forEach(function (x, k) { if (x.now) K.label(WX / 2 + 0.8, Y(x.p), depth(x.u), '<b class="' + (x.s === 'b' ? 'up' : 'dn') + '">' + ltr(K.usd(x.u)) + '</b>', 'm3d-dy', 10 - k * 0.1); else K.label(X(x.e) + 0.5, Y(x.p), depth(x.u), '<b>' + ltr(K.usd(x.u)) + '</b> <small>' + K.esc(T('m3v_gone')) + '</small>', 'm3d-lvl', 12 - k * 0.1); });
     S.last = { solid: solid.length, met: met.length, gone: gone.length, path: path.length, win: win, lo: lo, hi: hi }; V.dirty = true; card();
   }
+  /* a busy book leaves hundreds of frames in an hour: the biggest are drawn, those that only moved come last, and the card says how many */
+  function big(A, n) { return A.length <= n ? A : A.slice().sort(function (a, b) { return (a.mv ? 1 : 0) - (b.mv ? 1 : 0) || b.u - a.u; }).slice(0, n); }
   function clock(t) { var z = P.app && P.app.st().tz; try { return new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: z && z !== 'local' ? z : undefined }).format(new Date(t * 1000)); } catch (e) { return new Date(t * 1000).toISOString().slice(11, 16); } }
   function life(s) { s = Math.round(s); return s < 90 ? s + 's' : s < 5400 ? Math.round(s / 60) + 'm' : (s / 3600).toFixed(1) + 'h'; }
   function tip() {
@@ -147,6 +149,7 @@
     var last = g.slice().sort(function (a, b) { return b.e - a.e; }).slice(0, K.M ? 1 : 4);
     if (last.length) s += last.map(function (x) { return '<div class="m3d-trw"><span>' + ltr(clock(x.e)) + ' <i class="' + (x.s === 'b' ? 'up' : 'dn') + '">' + K.esc(T(x.s === 'b' ? 'm3v_buy' : 'm3v_sell')) + '</i></span><b>' + ltr(K.usd(x.u) + ' @ ' + K.fp(x.p)) + '</b></div>'; }).join('');
     if (mv) s += '<div class="m3d-tn">' + K.esc(T('m3v_mvN', { n: mv })) + '</div>';
+    if (B.few) s += '<div class="m3d-tn">' + K.esc(T('m3v_top', { n: B.few })) + '</div>';
     s += '<div class="m3d-tn">' + K.esc(T('m3v_note')) + '</div>'; if (q._s !== s) { q._s = s; q.innerHTML = s; V.uiAt = (V.uiAt || 0) + 1; } q.hidden = false;
   }
 

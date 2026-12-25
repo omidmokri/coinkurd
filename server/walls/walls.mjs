@@ -11,14 +11,14 @@ import path from 'node:path';
 import vm from 'node:vm';
 
 const E = process.env, PORT = +(E.PORT || 8098), DIR = E.DATA || '/data', FILE = path.join(DIR, 'walls.json'), PAIRS = (E.PAIRS || 'BTCUSDT,ETHUSDT,SOLUSDT').split(',');
-const API = E.API || 'https://data-api.binance.vision/api/v3/', WSS = E.WSS || 'wss://data-stream.binance.vision/ws/', DAY = 86400, now = () => Date.now() / 1000;
+const API = E.API || 'https://data-api.binance.vision/api/v3/', WSS = E.WSS || 'wss://data-stream.binance.vision/ws/', DAY = 86400, MAX = 30000, now = () => Date.now() / 1000;
 const box = { window: { PRO: {} }, document: {} }; vm.runInNewContext(fs.readFileSync(E.M3V || new URL('./m3v.js', import.meta.url), 'utf8'), box); const Book = box.window.PRO.m3v.Book;
 const log = (...a) => console.log(new Date().toISOString().slice(0, 19), ...a);
 let KEPT = {}; try { KEPT = JSON.parse(fs.readFileSync(FILE, 'utf8')); } catch { }
 const good = x => x && x.e > now() - DAY && x.p > 0 && x.u > 0 && x.t <= x.e;
 
 class Watch {
-  constructor(pair) { this.pair = pair; this.bk = new Book(pair.replace(/USDT$/, '')); this.bk.cap = 12000; this.buf = []; this.tries = 0; this.reads = 0; this.breaks = 0; this.at = 0; const k = KEPT[pair]; this.old = k && Array.isArray(k.done) ? k.done.filter(good) : []; this.path = k && Array.isArray(k.path) ? k.path.filter(q => q[0] > now() - 3600) : []; this.line(); this.keep(k); }
+  constructor(pair) { this.pair = pair; this.bk = new Book(pair.replace(/USDT$/, '')); this.bk.cap = MAX; this.buf = []; this.tries = 0; this.reads = 0; this.breaks = 0; this.at = 0; const k = KEPT[pair]; this.old = k && Array.isArray(k.done) ? k.done.filter(good) : []; this.path = k && Array.isArray(k.path) ? k.path.filter(q => q[0] > now() - 3600) : []; this.line(); this.keep(k); }
   /* what an earlier run left: go on with the same size and the same beginning, unless it stood still for more than half an hour */
   keep(k) {
     if (!this.old.length) return; const u = Math.min(...this.old.map(x => x.u)); let m = +k.min || 0;
@@ -43,14 +43,14 @@ class Watch {
   done(n) { return this.all().slice(-n).map(x => ({ s: x.s, p: x.p, t: Math.round(x.t), e: Math.round(x.e), u: Math.round(x.u), met: !!x.met, d: +(+x.d).toFixed(3), ...(x.mv ? { mv: x.mv } : {}), ...(x.from ? { from: true } : {}) })); }
   road() { let last = 0; const P = this.path.concat(this.bk.path.map(q => [Math.round(q[0]), +((q[1] + q[2]) / 2).toPrecision(8)])), o = []; for (const q of P) if (q[0] > now() - 3600 && q[0] - last >= 10) { o.push(q); last = q[0]; } return o; }
   /* from when on the list is whole: a day ago, or the start of the recording */
-  begin() { return Math.max(now() - DAY, this.from || this.bk.t0 || now()); }
+  begin() { const B = this.bk; return Math.max(now() - DAY, B.done.length >= MAX ? B.done[0].e : this.from || B.t0 || now()); }
   /* the whole day in numbers; the page gets only the newest 400 one by one */
   day() { const s = this.begin(), L = this.all().filter(x => x.e >= s), g = L.filter(x => !x.met); return { since: Math.round(s), gone: g.length, mv: g.filter(x => x.mv).length, met: L.length - g.length }; }
   json() { const B = this.bk; return { v: 1, s: this.pair, t: Math.round(now()), since: Math.round(this.begin()), day: this.day(), min: B.min, ok: B.ready, done: this.done(400), stand: B.stand().map(w => ({ s: w.s, p: w.p, t: Math.round(w.t), u: Math.round(w.u), ...(w.from ? { from: true } : {}) })), path: this.road() }; }
 }
 const W = new Map(PAIRS.map(p => [p, new Watch(p)]));
 setInterval(() => W.forEach(w => w.alive()), 15000);
-function save() { const o = {}; W.forEach((w, k) => { o[k] = { at: Math.round(now()), from: Math.round(w.begin()), min: w.bk.t0 ? w.bk.min : w.bk.fix, done: w.done(12000), path: w.road() }; }); try { fs.writeFileSync(FILE + '.new', JSON.stringify(o)); fs.renameSync(FILE + '.new', FILE); } catch (e) { log('save', e.message); } }
+function save() { const o = {}; W.forEach((w, k) => { o[k] = { at: Math.round(now()), from: Math.round(w.begin()), min: w.bk.t0 ? w.bk.min : w.bk.fix, done: w.done(MAX), path: w.road() }; }); try { fs.writeFileSync(FILE + '.new', JSON.stringify(o)); fs.renameSync(FILE + '.new', FILE); } catch (e) { log('save', e.message); } }
 setInterval(save, 120000); for (const s of ['SIGTERM', 'SIGINT']) process.on(s, () => { save(); process.exit(0); });
 
 const C = new Map();
