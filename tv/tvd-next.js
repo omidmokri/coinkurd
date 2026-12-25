@@ -1351,7 +1351,9 @@
       (function poll() {
         if (cur !== sc) return res(false);
         var w = tvWin(), st = null; try { st = w && w.PRO && w.PRO.m3d && w.PRO.m3d.state(); } catch (e) { }
-        if (st && !st.err && ((st.q && st.q.build > 0) || st.labels > 0)) return setTimeout(function () { res(cur === sc); }, 2500);
+        var busy = true; try { var ld = w.document.querySelector('.m3d-load'); busy = !!(ld && ld.classList.contains('on')); } catch (e) { }
+        var want = sc.d3mode === true ? 'many' : sc.d3mode || 'one';   /* the view asked for, drawn, and no loading bar or message over it */
+        if (st && !st.err && !busy && st.mode === want && ((st.q && st.q.build > 0) || st.labels > 0)) return setTimeout(function () { res(cur === sc); }, 2500);
         if (Date.now() - t0 > 40000) return res(false); setTimeout(poll, 600);
       })();
     });
@@ -1376,7 +1378,7 @@
       url: '/market/?mshell=0&lang=fa&tv=1&k=' + (++VIEW % 9), qr: 'https://' + SITE + '/market/', qrl: SITE + '/market', nopn: !!v.d3 && !v.pn,
       set: function () { warp(x.halo ? parseInt(x.halo, 16) : 0x8b5cf6, 10); },
       prep: function () { if (v.wdir != null) ls.set('ek_wdir', v.wdir ? '1' : '0'); window.__ekTVState = viewState(v); },
-      fjs: v.d3 ? function (w, pn, sc) { if (!pn) d3Open(w, v, sc); } : null,
+      d3mode: v.d3 ? v.mode || '' : null, fjs: v.d3 ? function (w, pn, sc) { if (!pn) d3Open(w, v, sc); } : null,
       ready: v.d3 ? d3Ready : iran ? lastClose : function (sc) { return new Promise(function (r) { setTimeout(function () { r(cur === sc && !!viewCell(tvWin())); }, 2500); }); } };
   }
   function showScenes(n) { var a = []; for (var i = 0; i < n; i++) a.push(newScene(newNext('show'), 'show')); return a; }
