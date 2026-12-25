@@ -554,8 +554,10 @@ export const PINETS_FIXES = [
   //    emptied it at the start of every round. Omid Dabbaghchi Mokri
   [/this\._emitLastValue\(([\w$]+)\.body\.body,([\w$]+)\)\?\(\1\.body\.body\.unshift\(\2\([\w$]+\(\)\)\),/, (m, i, s) => 'this._emitLastValue(' + i + '.body.body,' + s + ')?('],
   // w. time, time_close, year, hour and the like returned by a function in [a, b] were the live thing, not this bar's number,
-  //    so a[1] was empty. Omid Dabbaghchi Mokri
-  [/get\(([\w$]+),([\w$]+)\)\{(?=if\(\(\2==null\|\|Number\.isNaN\(\2\)\)&&\(\2=0\),typeof \2=="number"&&!Number\.isInteger\(\2\))/, (m, e, i) => m + 'if(' + e + '!==null&&(typeof ' + e + '=="function"||typeof ' + e + '=="object")&&!(' + e + ' instanceof ' + SERIES + ')&&!Array.isArray(' + e + ')&&"__value"in ' + e + '){const V=' + e + '.__value;if(V instanceof ' + SERIES + ')return V.get(' + i + ');if(typeof V=="number"&&!' + i + ')return V}'],
+  //    so a[1] was empty. Only those: strategy.closedtrades and strategy.opentrades are a number with functions of their own
+  //    (strategy.closedtrades.profit(i) in a loop), and reading them as a plain number stopped every script with a trade
+  //    table (2026-12-25). Omid Dabbaghchi Mokri
+  [/get\(([\w$]+),([\w$]+)\)\{(?=if\(\(\2==null\|\|Number\.isNaN\(\2\)\)&&\(\2=0\),typeof \2=="number"&&!Number\.isInteger\(\2\))/, (m, e, i) => m + 'if(' + e + '!==null&&(typeof ' + e + '=="function"||typeof ' + e + '=="object")&&!(' + e + ' instanceof ' + SERIES + ')&&!Array.isArray(' + e + ')&&"__value"in ' + e + '){const V=' + e + '.__value;if(V instanceof ' + SERIES + ')return V.get(' + i + ')}'],
   // y. time_close("240") gave the start of the 4-hour bar; it is its end, as on TradingView (checked on BTCUSDT 1h, 2026-12-24).
   //    Omid Dabbaghchi Mokri
   [/([\w$]+)=this\.context\.data\[this\.dataField\],([\w$]+)=([\w$]+)\.from\(\1\)\.get\(([\w$]+)\);if\(isNaN\(\2\)\|\|\2==null\)return NaN;let ([\w$]+);if\(!([\w$]+)\|\|([^{]+?)\)\5=\2;else\{const ([\w$]+)=([\w$]+)\(\6\);(if\(!\8\)throw[^;]+;const ([\w$]+)=[^;]+;)\5=([\w$]+)\(\2,(\8,[^;]+)\)\}/,

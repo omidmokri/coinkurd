@@ -777,7 +777,9 @@ async function deepStep() {
   // a long history leaves memory behind in the page: once more than 60% is in use and nothing is being worked out, it is
   // opened afresh at once, so it never comes to the half-hour rest below (Omid Dabbaghchi Mokri)
   // (with work always waiting it was never idle: from here on it takes no new work until it has been opened afresh)
-  if (deepCtx && deepPage && M && m > M * 0.72 && Date.now() - deepAt > 120e3) {
+  // (once it takes no new work it is opened afresh as soon as it is idle, also when the memory has come down a little by then:
+  // on 2026-12-25 it stood between the two marks, idle and closed to new work, for good)
+  if (deepCtx && deepPage && M && (DEEP.drain || (m > M * 0.72 && Date.now() - deepAt > 120e3))) {
     if (!DEEP.drain) { DEEP.drain = true; DEEP.drainAt = Date.now(); try { await deepPage.evaluate(() => { window.__hold = 1; }); } catch { } }
     let w = null; try { w = await deepPage.evaluate(() => window.__wstate ? window.__wstate() : null); } catch { }
     if (!w || !w.slots.some(x => !x.idle)) { log('strategy page opened afresh at', m, 'of', M, 'MB'); DEEP.fresh = (DEEP.fresh | 0) + 1; deepPage = null; try { await deepCtx.close(); } catch { } deepCtx = null; }
