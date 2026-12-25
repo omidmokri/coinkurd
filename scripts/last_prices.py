@@ -12,6 +12,7 @@ Nothing is downloaded here: the numbers are read from the files the site already
   forex, gold, silver   data/fxo (Dukascopy's bid candles): the newest quarter or hour, the forex day before it
   yuan, rupee, real, won, rouble   data/fx (ECB and exchange-api reference rates): the last day the rate really changed
   coins and perpetuals  data/ohlc: the newest hour, the UTC day before it
+  indices, stocks       data/markets/index.json: the last closed day (the crypto indices: the last hour)
   toman markets         data/iran_daily.json, and data/funds for the gold funds
 
 A price is never taken from another instrument, and a market with no file has no row. Made at every site build, not
@@ -155,6 +156,12 @@ def collect(now):
         put("FX_" + pair, lambda: reference(pair[3:], latest, usdt, stamp((latest or {}).get("at"), now)))
     for sym in sorted((load("ohlc", "index.json") or {}).get("s") or {}):
         put(sym, lambda: newest(("ohlc", sym), (("1h", 3600),), utc_day))
+    gm = (load("markets", "index.json") or {}).get("items") or []
+    for x in gm if isinstance(gm, list) else []:
+        a = x.get("last") if isinstance(x, dict) else None
+        if x.get("id") and isinstance(a, list) and len(a) >= 2 and ok(a[1]):
+            c, q = a[1], x["prev"] if ok(x.get("prev")) else a[1]
+            put("GM_" + x["id"], lambda: [min(now, int(a[0]) + (3600 if a[0] % 86400 else 86400)), c, q, max(c, q), min(c, q)])
     iran = load("iran_daily.json") or {}
     series, made = iran.get("series") or {}, stamp(iran.get("updated_at"), now)
     for k, sym in IRAN.items():

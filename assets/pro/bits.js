@@ -328,8 +328,11 @@
   var Q = [], BUSY = 0, ASKED = {};
   function prices() {
     if (!WATCH.length || document.hidden) return;
-    Q = WATCH.filter(function (s) { return !(ASKED[s] > Date.now() - 30000); }); pump();
+    var now = WATCH.filter(function (s) { return !(ASKED[s] > Date.now() - 30000); });
+    /* rows scrolled past before their answer came still get one, after the ones on screen */
+    Q = now.concat(Q.filter(function (s) { return !P.tickers.d[s] && now.indexOf(s) < 0; })); pump();
   }
+  P._bsAsk = function (l) { l.forEach(function (s) { if (RE.test(s) && Q.indexOf(s) < 0 && !(ASKED[s] > Date.now() - 30000)) Q.push(s); }); pump(); };      /* keep.js */
   function pump() {
     while (BUSY < 4 && Q.length) (function (s) {
       var b = P.inst(s).base; BUSY++; ASKED[s] = Date.now();

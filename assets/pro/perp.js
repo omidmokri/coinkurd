@@ -293,11 +293,14 @@
   }
   function put(x) {
     var m = /^([A-Z0-9]{1,12})USDT$/.exec(x && x.symbol || ''); if (!m) return;
-    var s = m[1] + '_PERP'; if (WATCH.indexOf(s) < 0) return;
-    var c = +x.lastPrice, D = dayOf(s, m[1]);
+    var s = m[1] + '_PERP', on = WATCH.indexOf(s) >= 0; if (!on && !MORE[s]) return; delete MORE[s];
+    var c = +x.lastPrice, D = on ? dayOf(s, m[1]) : null;
     if (D && c > 0) { D.h = Math.max(D.h, c); D.l = Math.min(D.l, c); return void P._tkPut(s, { c: c, o: D.o, h: D.h, l: D.l, q: +x.quoteVolume || 0, src: HOST }); }
     P._tkPut(s, { c: c, o: +x.openPrice, h: +x.highPrice, l: +x.lowPrice, q: +x.quoteVolume || 0, src: HOST });
   }
+  /* rows of a list that are not on screen: one price each from the same table (keep.js) */
+  var MORE = {};
+  P._perpAsk = function (l) { l.forEach(function (s) { MORE[s] = 1; }); return P.ifUp(HOST, table).then(function (a) { (Array.isArray(a) ? a : []).forEach(put); }, function () { }); };
   P._perpTrad = TRAD; P._perpCoin = coinOf;                      /* for keep.js */
   /* the whole table is one large answer: it is asked for at most every 25 seconds, however often the list is scrolled */
   var ALL = null;

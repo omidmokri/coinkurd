@@ -109,6 +109,7 @@ const TG = [...fs.readFileSync(path.join(ROOT, 'assets/pro/markets.js'), 'utf8')
           const end = await page.evaluate(() => { const l = document.querySelector('.pm-ssi'); if (!l) return true; let e = l.parentElement; while (e && !(e.scrollHeight > e.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(e).overflowY))) e = e.parentElement; if (!e) return true; const a = e.scrollTop; e.scrollTop += e.clientHeight * 1.2; return e.scrollTop === a; });
           await page.waitForTimeout(end ? wait : 260); if (end) break;
         }
+        for (let k = 0; k < 16 && await page.evaluate(() => [...document.querySelectorAll('.pm-ssi .pm-ssp')].some(b => !/[\d۰-۹]/.test(b.textContent))); k++) await page.waitForTimeout(500);      /* what is still on its way */
         out.push(await page.evaluate(() => {
           const t = document.querySelector('.pm-sstab.on').textContent, s = document.querySelector('.pm-sschip.on'), r = [...document.querySelectorAll('.pm-ssi')];
           return { t: t + (s && !document.querySelector('.pm-sssub').hidden ? ' › ' + s.textContent : ''), n: r.length, none: r.filter(b => !/\d|[۰-۹]/.test((b.querySelector('.pm-ssp .pm-num') || {}).textContent || '')).map(b => b.dataset.s), old: r.filter(b => b.querySelector('.pm-ssp small')).length, was: (r.map(b => b.querySelector('.pm-ssp small')).find(Boolean) || {}).textContent };
@@ -206,6 +207,7 @@ const TG = [...fs.readFileSync(path.join(ROOT, 'assets/pro/markets.js'), 'utf8')
     const { page, ctx } = await open({}); await page.waitForTimeout(2000);
     for (const l of ['forex', 'gm', 'dom', 'bs', 'fut', 'all']) {
       await page.evaluate(l => { const w = PRO.store.get('ek_pro_watch', {}); w.cur = l; w.lists = w.lists || []; PRO.store.set('ek_pro_watch', w); }, l); await page.reload({ waitUntil: 'domcontentloaded' }); await page.waitForTimeout(6000);
+      if (!await page.$('.pm-wl')) { await page.evaluate(() => { const b = document.querySelector('.pm-stab[data-p="watch"]'); if (b) b.click(); }); await page.waitForTimeout(3500); }
       const r = await page.evaluate(() => { const box = document.querySelector('.pm-wl'), b = box.getBoundingClientRect(), a = [...document.querySelectorAll('.pm-wr')].filter(x => { const q = x.getBoundingClientRect(); return q.height && q.top < Math.min(innerHeight, b.bottom || 1e9) && q.bottom > b.top; }); return { n: a.length, none: a.filter(x => !/\d/.test(x.querySelector('.pm-wc').textContent)).map(x => x.dataset.s), old: a.filter(x => x.querySelector('.pm-old')).length }; });
       ok('watchlist «' + l + '»: every row in view has a price', r.n > 3 && !r.none.length, JSON.stringify(r)); if (l === 'forex') await page.screenshot({ path: path.join(OUT, '10_watch_forex.png') });
     }

@@ -140,7 +140,8 @@
     if (!go.length || document.hidden) return Promise.resolve();
     go.forEach(function (s) { TRY[s] = Date.now(); });
     function left() { return go.filter(weak); }
-    return (BUSY[k] = okx(go, perp).then(function () { var l = left(); return l.length ? bybit(l, perp) : 0; }).then(function () { var l = left(); return l.length && !perp ? gate(l) : 0; })
+    /* the last prices the site knows first: they tell a coin from another one with the same letters */
+    return (BUSY[k] = last().catch(function () { }).then(coins).then(function () { return okx(go, perp); }).then(function () { var l = left(); return l.length ? bybit(l, perp) : 0; }).then(function () { var l = left(); return l.length && !perp ? gate(l) : 0; })
       .catch(function () { }).then(function () { BUSY[k] = null; left().forEach(fill); if (Object.keys(ASK[k]).length) other([], perp); }));
   }
   /* Binance's list did not answer (data.js) */
@@ -166,28 +167,40 @@
   }
 
   /* ---------------------------------------------------------------- every list's demand passes here */
+  /* NEED: rows that were asked for and have no price yet, also those scrolled past before the answer came.
+     BASE: coin → its rows in toman or another currency, worked out as soon as the coin has a price */
+  var NEED = {}, BASE = {};
+  function need(s) { NEED[s] = 1; var I = P.inst(s); if (I && (I.kind === 'irt' || I.kind === 'fiat')) (BASE[I.base] = BASE[I.base] || {})[s] = 1; }
+  function conv(b) {
+    Object.keys(BASE[b] || {}).forEach(function (s) { if (D[s] && !D[s].kept) { delete BASE[b][s]; return; } var t = P.locTicker && P.locTicker(s); if (t && num(t.c)) P._tkPut(s, t); });
+  }
+  P.tickers.on(function (s) { if (NEED[s] && !D[s].kept) delete NEED[s]; if (BASE[s]) conv(s); });
   var WANT = [], T1 = 0, T2 = 0, watch0 = P.tickers.watch;
   P.tickers.watch = function (syms) {
     syms = syms || []; WANT = [];
     var seen = {}; syms.forEach(function (s) { needs(s).forEach(function (x) { if (!seen[x]) { seen[x] = 1; WANT.push(x); } }); });
+    WANT.forEach(function (s) { if (!D[s]) { need(s); fill(s); } });      /* at once, with its age, until the live one is in */
     watch0(syms);
-    WANT.forEach(function (s) { if (!D[s]) fill(s); });                /* at once, with its age, until the live one is in */
     var fx = syms.filter(function (s) { return kind(s) === 'fx2'; }), was = FXW.join(); FXW = fx;
     if (!fx.length) { clearInterval(FXT); FXT = null; }
     else { if (fx.join() !== was) fxPrices(); if (!FXT) FXT = setInterval(fxPrices, P.saver ? 120000 : 20000); }
-    clearTimeout(T1); clearInterval(T2);
-    if (WANT.length) { T1 = setTimeout(look, 2500); T2 = setInterval(look, 30000); }
+    if (!WANT.length) { clearTimeout(T1); clearInterval(T2); T1 = T2 = 0; NEED = {}; BASE = {}; return; }
+    if (!T1) T1 = setTimeout(function () { T1 = 0; look(); }, 1800); if (!T2) T2 = setInterval(look, 30000);
   };
   /* what is still without a live price a moment later, and every half a minute: another exchange, then the kept price */
   function look() {
     if (document.hidden) return;
-    var none = WANT.filter(function (s) { return !D[s] || D[s].kept; }), poor = WANT.filter(weak);
+    var ask = {}; WANT.concat(Object.keys(NEED).slice(0, 300)).forEach(function (s) { ask[s] = 1; }); ask = Object.keys(ask);
+    var none = ask.filter(function (s) { return !D[s] || D[s].kept; }), poor = ask.filter(weak);
+    Object.keys(BASE).forEach(conv);
     if (none.length) last().catch(function () { }).then(coins).then(function () {
       none.forEach(fill); if (none.some(function (s) { return !D[s] && kind(s) === 'usdt'; })) return more().then(function () { none.forEach(fill); });
     });
     var coin = poor.filter(function (s) { var k = kind(s); return k === 'usdt' || k === 'xq'; });      /* Binance once more first: a quiet coin sends no tick for minutes */
-    if (coin.length) P._tkRest(coin.slice(0, 100)).then(function () { other(coin.filter(weak), false); }, function () { });
-    other(poor.filter(function (s) { return kind(s) === 'perp'; }), true);
+    for (var i = 0; i < coin.length; i += 100) (function (L) { P._tkRest(L).then(function () { other(L.filter(weak), false); }, function () { }); })(coin.slice(i, i + 100));
+    var perp = poor.filter(function (s) { return kind(s) === 'perp'; });
+    if (perp.length) (P._perpAsk ? P._perpAsk(perp) : Promise.resolve()).then(function () { other(perp.filter(weak), true); });
+    if (P._bsAsk && !P.saver) P._bsAsk(none.filter(function (s) { return kind(s) === 'bs'; }));
   }
 
   /* ---------------------------------------------------------------- the rows of a long list that are on screen */
@@ -207,6 +220,8 @@
     function on() { if (!t) t = setTimeout(look2, 180); }
     [sc, el].forEach(function (e) { e.addEventListener('scroll', on, { passive: true }); });
     SEE.push(function () { clearTimeout(t); [sc, el].forEach(function (e) { e.removeEventListener('scroll', on); }); });
+    /* the other rows of the list get one price each in a request or two, so none is met empty on the way down */
+    syms.forEach(function (s) { if (!D[s]) { needs(s).forEach(function (x) { if (!D[x]) { need(x); fill(x); } }); } });
     set(syms.slice(0, 24)); on();
   };
   /* ---------------------------------------------------------------- the charts */
@@ -260,5 +275,6 @@
   var feed0 = P.feed;
   P.feed = function () { var h = feed0.apply(P, arguments); if (h && h.feed) guard(h.feed); return h; };
 
+  setTimeout(function () { last().catch(function () { }); }, 4000);      /* small; kept in the browser for a day the site itself does not answer */
   P._keep = { K: K, SITE: SITE, look: look, save: save, fx: fxPrices, known: known };      /* for the tests */
 })();

@@ -701,11 +701,14 @@
   }
   var TKBACK = {};
   function tkRest(syms) {
-    syms = syms.filter(function (s) { return !(TKBAD[s] > Date.now() - 36e5); });
+    var all = syms; syms = syms.filter(function (s) { return !(TKBAD[s] > Date.now() - 36e5); });
+    if (all.length > syms.length && P._tkFall) P._tkFall(all.filter(function (s) { return TKBAD[s]; }));
     if (!syms.length) return Promise.resolve();
     syms.forEach(function (s) { TKBACK[bsym(s)] = s; });
     return ifUp('binance', function () { return tkAsk(syms); }).then(function (a) {
       if (!Array.isArray(a)) throw new Error('bad');
+      var got = {}; a.forEach(function (x) { got[x.symbol] = 1; });
+      var left = syms.filter(function (s) { return !got[bsym(s)]; }); if (left.length && P._tkFall) P._tkFall(left);      /* an answer with holes in it, or an empty one */
       a.forEach(function (x) { tkPut(TKBACK[x.symbol] || x.symbol.replace(/USDT$/, ''), { c: x.lastPrice, o: x.openPrice, h: x.highPrice, l: x.lowPrice, q: x.quoteVolume }); });
     }).catch(function () { if (P._tkFall) P._tkFall(syms); });       /* keep.js: another exchange, else the last price known */
   }
