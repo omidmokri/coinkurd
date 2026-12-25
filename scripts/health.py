@@ -35,9 +35,13 @@ def age_h(iso):
 
 
 def saved_age_h():
-    """how old the market data was in the repository when this run began. The bot, the reports and the channel
+    """how old the market data in the repository is, before this run saves its own. The bot, the reports and the channel
     read that copy; a run that builds the site and cannot save its data leaves it standing (2026-12-25, 16 hours)"""
-    r = subprocess.run(["git", "show", "HEAD:data/market.json"], cwd=ROOT, capture_output=True, timeout=60, check=True)
+    # main as it is now, not the commit this run was started for: that one can be older than the last save
+    ref = "HEAD"
+    if subprocess.run(["git", "fetch", "-q", "--depth", "1", "origin", "main"], cwd=ROOT, capture_output=True, timeout=120).returncode == 0:
+        ref = "FETCH_HEAD"
+    r = subprocess.run(["git", "show", ref + ":data/market.json"], cwd=ROOT, capture_output=True, timeout=60, check=True)
     return age_h(json.loads(r.stdout)["updated_at"])
 
 
