@@ -690,11 +690,13 @@ const DEEP_JS = `
     pump = function () {
       // the page's own round put bitcoin's four timeframes in here again and again, all scripts in one go: they held every place,
       // so nothing of the server's own queue ever started (install of 2026-12-25 11:12). Only what is asked runs here
-      for (let i = units.length - 1; i >= 0; i--) if (!units[i].prio) { units.splice(i, 1); window.__dropped = (window.__dropped | 0) + 1; }
+      for (let i = units.length - 1; i >= 0; i--) if (!units[i].prio && !units[i].probe && !units[i].diag) { units.splice(i, 1); window.__dropped = (window.__dropped | 0) + 1; }
       if (window.__hold) return;
       if (window.__new) for (const x of slots) if (!x.job && x.__used && x.w) { x.__used = 0; try { spawn(x); } catch { } }
       const r = p0.apply(this, arguments); for (const x of slots) if (x.job) x.__used = 1; return r;
     };
+    const s0 = startUnit;
+    startUnit = function (u) { if (u && !u.prio && !u.probe && !u.diag) { window.__dropped = (window.__dropped | 0) + 1; return; } return s0.apply(this, arguments); };
   } catch { }
 })();`;
 const METAL_JS = `
