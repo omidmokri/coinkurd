@@ -1767,7 +1767,7 @@ def s_market(base, f, tx):
     d = DR(im)
     tag(im, W - M - 16, y + 16, "داده")
     rt(d, W - M - 110, y + 17, "کل بازار", 26, "b", INK)
-    lt(d, M + 12, y + 20, f"منبع: کوین‌گکو از طریق سایت · ساعت {hm(f['market_at'] or f['now'])}", 20, "r", DIM)
+    lt(d, M + 12, y + 20, f"{'محاسبه از قیمت‌های زندهٔ بایننس' if f['market_old'] else 'منبع: کوین‌گکو از طریق سایت'} · ساعت {hm(f['market_at'] or f['now'])}", 20, "r", DIM)
     br = f["breadth"]
     cells = [("ارزش کل بازار", fusd(g["mcap"], unit=False), g.get("mcap_chg24")),
              ("حجم معاملات ۲۴ ساعته", fusd(g["vol"], unit=False) if g.get("vol") else "—", None),

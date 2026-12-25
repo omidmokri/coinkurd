@@ -239,6 +239,7 @@ def job(kind, s, st, send_fn, channel, poll_fn):
         return r.get("ok")
     if kind == "morning":
         st["morning_snap"] = market_lines(sn) + coin_lines("BTC", sn)[:1]
+        st["morning_day"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
         data = "\n".join(market_lines(sn) + coin_lines("BTC", sn)[:3] + ["", "خبرهای ۲۴ ساعت گذشته:"]
                          + feed_titles(s, "news", 12) + ["", "آنچین:"] + feed_titles(s, "onchain", 5))
         text = write(kind, data, limit)
@@ -263,7 +264,8 @@ def job(kind, s, st, send_fn, channel, poll_fn):
         data = "\n".join(market_lines(sn) + coin_lines("BTC", sn) + coin_lines("ETH", sn) + feed_titles(s, "onchain", 4))
         text = write(kind, data, limit)
     elif kind == "night":
-        data = "\n".join(["عکس فوری صبح:"] + (st.get("morning_snap") or ["(ندارد)"]) + ["", "الان:"]
+        same = st.get("morning_day") == datetime.now(timezone.utc).strftime("%Y-%m-%d")     # this morning's, not an older one
+        data = "\n".join(["عکس فوری صبح:"] + (same and st.get("morning_snap") or ["(ندارد؛ با صبح مقایسه نکن)"]) + ["", "الان:"]
                          + market_lines(sn) + coin_lines("BTC", sn)[:1] + ["", "خبرهای امروز:"]
                          + feed_titles(s, "news", 10, 16) + ["", "تقویم ۳۶ ساعت آینده:"] + (events_lines() or ["(رویداد مهمی نیست)"]))
         text = write(kind, data, limit)
