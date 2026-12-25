@@ -97,16 +97,18 @@ def test_sitemap():
         write(root, "old/index.html", '<html><head><meta http-equiv="refresh" content="0;url=/"></head></html>')
         write(root, "dup/index.html", pg("/world/"))
         write(root, "de/heatmap/index.html", pg("/de/heatmap/"))
+        write(root, "sitemap-langs.xml", f"<urlset><url><loc>{SM.SITE}/de/heatmap/</loc></url></urlset>")
         write(root, "en/p/5/index.html", pg("/en/p/5/"))
+        write(root, "ckb/academy/f1/index.html", pg("/ckb/academy/f1/"))      # a language page sitemap-langs.xml has not
         write(root, "404.html", pg("/404.html"))
         write(root, "robots.txt", "User-agent: *\nAllow: /\nDisallow: /hidden/\nSitemap: https://entekhab.net/sitemap.xml\n")
         write(root, "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
               f'<url><loc>{SM.SITE}/</loc><lastmod>2026-11-01</lastmod></url>\n'
-              f'<url><loc>{SM.SITE}/gone/</loc></url>\n</urlset>\n')
+              f'<url><loc>{SM.SITE}/gone/</loc></url>\n<url><loc>{SM.SITE}/</loc></url>\n</urlset>\n')
         write(root, "news-sitemap.xml", "<urlset/>")
         r = SM.main(root)
         sm = open(os.path.join(root, "sitemap.xml"), encoding="utf-8").read()
-        for u in ("/world/", "/time/", "/en/p/5/"):
+        for u in ("/world/", "/time/", "/en/p/5/", "/ckb/academy/f1/"):
             check(f"{u} added", f"<loc>{SM.SITE}{u}</loc>" in sm)
         for u in ("/me/", "/hidden/", "/old/", "/dup/", "/de/heatmap/", "/gone/", "/404.html"):
             check(f"{u} left out", f"<loc>{SM.SITE}{u}</loc>" not in sm)
@@ -115,7 +117,8 @@ def test_sitemap():
         check("dropped reported", r["dropped"] == [SM.SITE + "/gone/"], str(r["dropped"]))
         idx = open(os.path.join(root, "sitemap-index.xml"), encoding="utf-8").read()
         check("index lists the sitemaps that exist", "/sitemap.xml</loc>" in idx and "/news-sitemap.xml</loc>" in idx
-              and "sitemap-langs.xml" not in idx)
+              and "/sitemap-langs.xml</loc>" in idx and "encyclopedia" not in idx)
+        check("an address two builders listed stays once", sm.count(f"<loc>{SM.SITE}/</loc>") == 1)
         rb = open(os.path.join(root, "robots.txt"), encoding="utf-8").read()
         check("robots points to the index", "Sitemap: https://entekhab.net/sitemap-index.xml" in rb)
         check("robots lines not doubled", rb.count("Sitemap: https://entekhab.net/sitemap.xml") == 1)

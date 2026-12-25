@@ -397,7 +397,8 @@ def walk_all():
             dns[:] = []
             continue
         for f in fns:
-            if f.endswith(".html"):
+            # never the ownership file of Google Search Console: Google asks for exactly the one line in it
+            if f.endswith(".html") and not re.match(r"google[0-9a-f]+\.html$", f):
                 yield os.path.join(dp, f)
 
 

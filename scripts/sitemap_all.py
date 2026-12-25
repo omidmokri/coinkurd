@@ -11,8 +11,8 @@ This step runs last, on the built site, and walks every HTML page:
 
   * it is listed when it can be indexed: no robots noindex, no redirect, its canonical is its own address, and robots.txt
     does not keep crawlers out of it;
-  * the language copies (/de/heatmap/ …) are left to sitemap-langs.xml (scripts/build_lang_pages.py) and the
-    encyclopedia to encyclopedia/sitemap.xml: each URL sits in one sitemap only;
+  * the language copies that sitemap-langs.xml lists (/de/heatmap/ …, scripts/build_lang_pages.py) are left to it and
+    the encyclopedia to encyclopedia/sitemap.xml: each URL sits in one sitemap only;
   * what sitemap.xml already lists keeps its place and its <lastmod>; a page added here gets the date its own head
     gives (article:modified_time / published_time), or none;
   * /sitemap-index.xml lists every sitemap of the site, and robots.txt names it and each sitemap.
@@ -27,7 +27,6 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
-import pro_langs  # noqa: E402
 
 SITE = "https://entekhab.net"
 # folders that hold no reader's page: code, data, downloads, the apps' sources and caches
@@ -35,7 +34,6 @@ SKIP_TOP = {".git", ".github", "node_modules", "data", "scripts", "tests", "i18n
             "img", "postimg", "android", "windows", "chrome-extension", "cloudflare", "entekhab-bot", "content", "api",
             "encyclopedia", "__pycache__"}
 SKIP_FILES = {"404.html", "offline.html"}
-OWN_POST_LANGS = ("en", "ckb", "ar")          # /<lang>/p/<id>/: the translated posts belong in sitemap.xml
 SITEMAPS = ("sitemap.xml", "news-sitemap.xml", "sitemap-langs.xml", "encyclopedia/sitemap.xml")
 ROBOTS_META = re.compile(r"<meta\s+name=[\"']robots[\"']\s+content=[\"']([^\"']*)[\"']", re.I)
 REFRESH = re.compile(r"<meta\s+http-equiv=[\"']refresh[\"']", re.I)
@@ -70,21 +68,17 @@ def url_of(rel):
 
 def pages(root):
     """(url, lastmod or None) of every indexable page, in a stable order"""
-    langs = set(pro_langs.BY) - {"fa"}
     block = disallowed(root)
+    # a language copy that sitemap-langs.xml has stays there; one it does not know (the translated posts, the Sorani
+    # lessons of the academy, whatever comes next) belongs in sitemap.xml. Omid Dabbaghchi Mokri, 2026-12-25: 127
+    # Sorani lessons were in no sitemap, because their folder was passed over.
+    elsewhere = {u.rstrip("/") for u, _ in read_sitemap(os.path.join(root, "sitemap-langs.xml"))}
     out = []
     for dp, dns, fns in os.walk(root):
         rel = os.path.relpath(dp, root)
         parts = [] if rel == "." else rel.split(os.sep)
         if parts and (parts[0] in SKIP_TOP or parts[0].startswith(".")):
             dns[:] = []
-            continue
-        # a language copy of the main pages: sitemap-langs.xml has it; only the translated posts are kept here
-        if parts and parts[0] in langs and not (parts[0] in OWN_POST_LANGS and len(parts) > 1 and parts[1] == "p"):
-            if len(parts) == 1:
-                dns[:] = [d for d in dns if d == "p" and parts[0] in OWN_POST_LANGS]
-            else:
-                dns[:] = []
             continue
         dns.sort()
         for fn in sorted(fns):
@@ -113,6 +107,8 @@ def pages(root):
                 if cu.rstrip("/") != u.rstrip("/"):
                     continue
                 u = cu      # the page's own form of its address (a few builders write it without the last slash)
+            if u.rstrip("/") in elsewhere:
+                continue
             md = MOD.search(head)
             out.append((u, md.group(1) if md else None))
     return out
@@ -137,8 +133,12 @@ def main(root=ROOT):
     have = {u for u, _ in old}
     found = pages(root)
     found_set = {u for u, _ in found}
-    # a listed page that is no longer indexable (now noindex, gone, or a copy) leaves the sitemap
-    keep = [(u, rest) for u, rest in old if u in found_set or not u.startswith(SITE)]
+    # a listed page that is no longer indexable (now noindex, gone, or a copy) leaves the sitemap; one that two builders
+    # added stays once, with the date either of them gave
+    once = {}
+    for u, rest in old:
+        once[u] = once.get(u, "").strip() or rest
+    keep = [(u, rest) for u, rest in once.items() if u in found_set or not u.startswith(SITE)]
     added = [(u, (f"<lastmod>{esc(d)}</lastmod>" if d else "")) for u, d in found if u not in have]
     rows = keep + added
     xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -166,7 +166,7 @@ def main(root=ROOT):
         with open(rb, "w", encoding="utf-8") as f:
             f.write("\n".join(lines) + "\n")
     print(f"sitemap: {len(rows)} pages in sitemap.xml ({len(added)} added by the site walk, "
-          f"{len(old) - len(keep)} no longer indexable left out); index lists {len(maps)} sitemaps")
+          f"{len(old) - len(keep)} no longer indexable or listed twice left out); index lists {len(maps)} sitemaps")
     return {"rows": len(rows), "added": [u for u, _r in added], "dropped": [u for u, _r in old if u not in found_set and u.startswith(SITE)]}
 
 

@@ -5,9 +5,10 @@
 The addresses of the site's earlier version that search engines still list, sent to today's page on the same subject.
 
 entekhab.net was a WordPress site in 1402; its pages are gone, so a reader who came from a search landed on a 404. OLD
-holds the addresses found in a search index on 2026-12-24 whose subject has a page today. An old page with no such page
+holds the addresses found in a search index on 2026-12-24, and in Search Console's list of missing pages on
+2026-12-25, whose subject has a page today. An old page with no such page
 (a game's guide, a coin that is not on the site) keeps its 404: sending everything to the home page counts as an error
-for search engines too. More can be added here once Search Console gives the full list; they should stay a year at least.
+for search engines too. They should stay a year at least.
 
 GitHub Pages has no server redirects, so each is a small page that opens the new one at once (scripts/krd_paths.py
 stub(): canonical + refresh 0), which search engines read as a permanent move. Nothing is written over a page of today's
@@ -33,6 +34,11 @@ OLD = {
     # کیف پول‌های ارز دیجیتال …
     "icp": T + "crypto-wallet.html", "knc": T + "crypto-wallet.html", "zrx": T + "crypto-wallet.html",
     "dgb": T + "crypto-wallet.html", "cel": T + "crypto-wallet.html", "chz": T + "crypto-wallet.html",
+    # from Search Console's "Not found (404)" list, 2026-12-25
+    "what-is-hashgraph": "/coins/hbar/",                                        # هش‌گراف، شبکهٔ هدرا
+    "5-alarming-reasons-ripple-might-not-be-what-you-think": "/coins/xrp/",
+    "a-primer-on-how-to-identify-fake-icos": T + "initial-coin-offering.html",
+    "news/افزایش-قیمت-کاردانو-در-آستانه-ارتقای-چ": "/coins/ada/",
 }
 
 

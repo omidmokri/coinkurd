@@ -694,6 +694,11 @@ jobs:
       - name: Leave out the old files that data.entekhab.net serves
         continue-on-error: true
         run: python scripts/data_host.py --hold "$RUNNER_TEMP/held-data"
+      # menu, pages and sitemaps against each other (owner, 2026-12-25); it warns and never holds up the publishing
+      - name: Sitemap check (every menu link and sitemap address opens a page, every page is listed once)
+        continue-on-error: true
+        timeout-minutes: 2
+        run: python scripts/sitemap_check.py
       # a page that is live and missing from this build keeps its last good copy; without one nothing is deployed
       # (the steps after it still run: they commit data and start the next run)
       - name: No live page falls off the site

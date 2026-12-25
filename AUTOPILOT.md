@@ -2049,3 +2049,8 @@ is untouched.
   localStorage `ek_m3walls`. The words must keep saying: a sign, not proof.
   `server/walls` (installer `server/walls.sh`, service `entekhab-walls` on Contabo, walls.<server>.sslip.io) keeps the last day for BTC, ETH and SOL by the very same class `Book` out of `m3v.js`; without it the view starts from now. The page gets the newest 400 one by one and the day in numbers (`day`), and draws the 40 biggest that vanished. A new host for the page goes into `CSP` of `scripts/chrome.py`: the build writes it over the one in market/index.html. Check on the live site: `tests/m3v_live.mjs OUT COIN LANG`.
   Real-data check of all of this: push a commit with `tests/m3d_live.mjs` and a workflow to the branch `check-3d`; pictures and numbers come back on `shots-3d` (first run Dec 24: trades equal to the 2D chart on 15m, 1h, 4h, 1D).
+- Sitemap (owner, 2026-12-25: the menu and the site's changes must not break it, nor it them): nothing is kept by hand.
+  `scripts/sitemap_all.py` lists every indexable page that `sitemap-langs.xml` and the encyclopedia's own sitemap do not have;
+  `scripts/sitemap_check.py` (both deploy workflows, only warns) compares menu, pages, sitemaps, canonical, hreflang both ways and the
+  Search Console ownership file `googleaad3c5472542e14e.html` (one line, no script may be added to it: `i18n_ar.walk_all`).
+  Tests: `python3 tests/test_sitemap_check.py`, `python3 tests/test_lang_body.py`.
