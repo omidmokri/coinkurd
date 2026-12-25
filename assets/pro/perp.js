@@ -298,9 +298,16 @@
     if (D && c > 0) { D.h = Math.max(D.h, c); D.l = Math.min(D.l, c); return void P._tkPut(s, { c: c, o: D.o, h: D.h, l: D.l, q: +x.quoteVolume || 0, src: HOST }); }
     P._tkPut(s, { c: c, o: +x.openPrice, h: +x.highPrice, l: +x.lowPrice, q: +x.quoteVolume || 0, src: HOST });
   }
+  P._perpTrad = TRAD; P._perpCoin = coinOf;                      /* for keep.js */
+  /* the whole table is one large answer: it is asked for at most every 25 seconds, however often the list is scrolled */
+  var ALL = null;
+  function table() {
+    if (!ALL || Date.now() - ALL.t > 25000) { ALL = { t: Date.now(), p: P.getJSON(FAPI + 'ticker/24hr', 15000) }; ALL.p.catch(function () { ALL = null; }); }
+    return ALL.p;
+  }
   function prices() {
     if (!WATCH.length || document.hidden) return;
-    if (WATCH.length > 6) return void P.ifUp(HOST, function () { return P.getJSON(FAPI + 'ticker/24hr', 15000); }).then(function (a) { (Array.isArray(a) ? a : []).forEach(put); }, function () { });
+    if (WATCH.length > 6) return void P.ifUp(HOST, table).then(function (a) { (Array.isArray(a) ? a : []).forEach(put); }, function () { });
     WATCH.forEach(function (s) { P.ifUp(HOST, function () { return P.getJSON(FAPI + 'ticker/24hr?symbol=' + P.inst(s).base + 'USDT', 10000); }).then(put, function () { }); });
   }
   P.tickers.watch = function (syms) {

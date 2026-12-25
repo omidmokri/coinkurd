@@ -701,6 +701,7 @@
     return P.aggregate(rows, { id: tf.id, u: tf.u, sec: tf.sec, ratio: 2, mon: tf.u === 'M' ? (tf.mon || tf.n) : 0 });
   }
   P.fxoIndex = fxoIndex;
+  P._fxDay = function (t) { return Math.floor((t - nyOff(t) + 25200) / 86400); };      /* the forex day a moment (seconds) belongs to, for keep.js */
 
   function Fx2Feed(sym, tf) {
     Base.call(this, sym, tf); this.inst = P.inst(sym);
@@ -1014,6 +1015,8 @@
     function next() { if (i >= TGA.length) return Promise.reject(new Error('tgju')); return P.getJSON(TGA[i++] + '?v=' + Math.floor(Date.now() / 30000), 15000).catch(next); }
     return next().then(function (j) { if (!j || !j.current) throw new Error('bad'); ALL = j.current; return ALL; });
   }
+  /* when tgju last changed a price (its table says it in Tehran's time), so a closed market shows the age of its price */
+  function tehMs(ts) { var m = /^(20\d\d-\d\d-\d\d)[ T](\d\d:\d\d:\d\d)$/.exec(String(ts || '')), t = m ? Date.parse(m[1] + 'T' + m[2] + 'Z') - TEH * 1000 : 0; return t > 0 ? t : 0; }
   /* price and change from the last two real daily closes (tgju's fill-in number left out) */
   var HPX = {}, HQ = [], HN = 0;                            /* three at a time, a fund at most every 5 minutes */
   function histPx(s, I) { if (HPX[s] > Date.now() - 300e3) return; HPX[s] = Date.now(); HQ.push([s, I]); histNext(); }
@@ -1024,7 +1027,7 @@
       j.t.forEach(function (t, i) { if (j.c[i] > 0 && +j.c[i] !== +K) by[Math.floor(t / 86400)] = j.c[i]; });
       var ds = Object.keys(by).map(Number).sort(function (a, b) { return a - b; }), m = ds.length; if (m < 2) return;
       var c1 = by[ds[m - 1]] / I.div, c0 = by[ds[m - 2]] / I.div;
-      P._tkPut(s, { c: c1, o: c0, h: Math.max(c0, c1), l: Math.min(c0, c1), q: 0, src: 'tgju' });
+      P._tkPut(s, { c: c1, o: c0, h: Math.max(c0, c1), l: Math.min(c0, c1), q: 0, src: 'tgju', t: (ds[m - 1] + 1) * 864e5 });
     }, function () { });
   }
   function irPrices() {
@@ -1041,7 +1044,7 @@
         }
         /* the day's high and low from the table only where they hold the open and the price (the bubble's never do) */
         var o = c / (1 + ch / 100), hi = Math.max(o, c), lo = Math.min(o, c), th = num(x.h) / I.div, tl = num(x.l) / I.div;
-        P._tkPut(s, { c: c, o: o, h: !BODY_ONLY[I.grade] && th >= hi ? th : hi, l: !BODY_ONLY[I.grade] && tl > 0 && tl <= lo ? tl : lo, q: 0, src: 'tgju' });
+        P._tkPut(s, { c: c, o: o, h: !BODY_ONLY[I.grade] && th >= hi ? th : hi, l: !BODY_ONLY[I.grade] && tl > 0 && tl <= lo ? tl : lo, q: 0, src: 'tgju', t: tehMs(x.ts) });
       });
     }, function () { });
   }
@@ -1053,7 +1056,7 @@
     if (I.kind === 'fxr') { var f = R.ref(now), f0 = R.ref(now - 86400); if (f && f0) P._tkPut(s, { c: f, o: f0, h: Math.max(f, f0), l: Math.min(f, f0), q: 0, src: 'fxr' }); return; }
     var b = P.tickers.d[I.base];
     if (!b || !r || !r0) return;
-    P._tkPut(s, { c: b.c * r, o: b.o * r0, h: b.h * r, l: b.l * r, q: b.q * r, src: I.kind === 'irt' ? 'irt' : 'fiat' });
+    P._tkPut(s, { c: b.c * r, o: b.o * r0, h: b.h * r, l: b.l * r, q: b.q * r, src: I.kind === 'irt' ? 'irt' : 'fiat', t: b.t, kept: b.kept });
   }
   P.tickers.on(function (sym) { if (!IRTW.length || P.inst(sym) && P.inst(sym).kind !== 'usdt') return; IRTW.forEach(function (s) { if (P.inst(s).base === sym) irtPrice(s); }); });
   /* the same, worked out on demand and not kept (the market-watch table shows 600 coins: only the ones on screen stream) */
@@ -1062,7 +1065,7 @@
     var b = P.tickers.d[I.base], R = quoteRate(I.quote), now = Date.now() / 1000, r = R.at(now), r0 = R.at(now - 86400);
     if (!b || !r || !r0 || !(b.o > 0)) return null;
     var c = b.c * r, o = b.o * r0;
-    return { c: c, o: o, h: b.h * r, l: b.l * r, q: b.q * r, chg: (c / o - 1) * 100, src: I.kind === 'irt' ? 'irt' : 'fiat' };
+    return { c: c, o: o, h: b.h * r, l: b.l * r, q: b.q * r, chg: (c / o - 1) * 100, src: I.kind === 'irt' ? 'irt' : 'fiat', t: b.t, kept: b.kept };
   };
   var LOCQ = {};                                                       /* quote currencies in use by the lists, and their rate listeners */
   function locQuotes(list) {
@@ -1081,13 +1084,13 @@
   function gmPrices() {
     if (!GMW.length) return;
     P.getJSON('/data/markets/index.json?v=' + Math.floor(Date.now() / 6e5), 15000).then(function (j) {
-      var it = {}, L = j && j.items || []; (Array.isArray(L) ? L : Object.keys(L).map(function (k) { var v = L[k]; v.id = v.id || k; return v; })).forEach(function (x) { if (x && x.id) it[x.id] = x; }); GMW.forEach(function (s) { var x = it[P.inst(s).base]; if (!x || !x.last || !(x.last[1] > 0)) return; var c = x.last[1], o = x.prev > 0 ? x.prev : c; P._tkPut(s, { c: c, o: o, h: Math.max(c, o), l: Math.min(c, o), q: 0, src: 'site' }); });
+      var it = {}, L = j && j.items || []; (Array.isArray(L) ? L : Object.keys(L).map(function (k) { var v = L[k]; v.id = v.id || k; return v; })).forEach(function (x) { if (x && x.id) it[x.id] = x; }); GMW.forEach(function (s) { var x = it[P.inst(s).base]; if (!x || !x.last || !(x.last[1] > 0)) return; var c = x.last[1], o = x.prev > 0 ? x.prev : c; P._tkPut(s, { c: c, o: o, h: Math.max(c, o), l: Math.min(c, o), q: 0, src: 'site', t: (x.last[0] + (x.last[0] % 86400 ? 3600 : 86400)) * 1000 }); });
     }, function () { });
   }
   var watchUsdt = P.tickers.watch;
   P.tickers.watch = function (syms) {
     var c = {}, ir = [], irt = [], fut = [], gm = [];
-    syms.forEach(function (s) { var I = P.inst(s); if (!I) return; if (I.kind === 'gm') gm.push(s); else if (I.kind === 'ir') ir.push(s); else if (I.kind === 'fut') fut.push(s); else if (I.kind === 'fxr') irt.push(s); else if (I.kind === 'xq') c[s] = 1; else { c[I.base] = 1; if (I.kind === 'irt' || I.kind === 'fiat') irt.push(s); } });
+    syms.forEach(function (s) { var I = P.inst(s); if (!I) return; if (I.kind === 'gm') gm.push(s); else if (I.kind === 'ir') ir.push(s); else if (I.kind === 'fut') fut.push(s); else if (I.kind === 'fxr') irt.push(s); else if (I.kind === 'xq') c[s] = 1; else if (I.kind === 'fx2') return; /* keep.js */ else { c[I.base] = 1; if (I.kind === 'irt' || I.kind === 'fiat') irt.push(s); } });
     GMW = gm; clearInterval(GMP); GMP = null; if (gm.length) { gmPrices(); GMP = setInterval(function () { if (!document.hidden) gmPrices(); }, 600000); }
     FUTW = fut; clearInterval(FUTP); FUTP = null; if (fut.length) { futPrices(); FUTP = setInterval(futPrices, P.saver ? 120000 : 15000); }
     watchUsdt(Object.keys(c));

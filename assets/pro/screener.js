@@ -165,7 +165,7 @@
   function row(s, site) {
     var I = P.inst ? P.inst(s) : null, t = P.tickers.d[s] || (P.locTicker && P.locTicker(s)) || {}, m = site[s] || (I && site[I.base]) || {}, e = TK[s] && TK[s].x, o = { s: s };
     if (!(t.c > 0) && m.price > 0 && (!I || I.kind === 'usdt')) t = { c: m.price, chg: m.chg24, o: m.chg24 != null ? m.price / (1 + m.chg24 / 100) : null, q: m.qvol || m.vol24 };   /* Binance out of reach: the site's snapshot */
-    o.c = t.c > 0 ? t.c : null; o.p = t.chg != null && isFinite(t.chg) ? t.chg : null; o.ch = o.c != null && t.o > 0 ? o.c - t.o : null;
+    o.tk = t; o.c = t.c > 0 ? t.c : null; o.p = t.chg != null && isFinite(t.chg) ? t.chg : null; o.ch = o.c != null && t.o > 0 ? o.c - t.o : null;
     o.q = t.q > 0 ? t.q : null; o.hi = t.h > 0 ? t.h : null; o.lo = t.l > 0 ? t.l : null;
     o.r = t.h > t.l ? Math.max(0, Math.min(1, (t.c - t.l) / (t.h - t.l))) : null; o.vr = t.l > 0 && t.h >= t.l ? (t.h - t.l) / t.l * 100 : null;
     o.rsih = m.rsi != null ? m.rsi : null; o.tr = m.trend || null;
@@ -210,7 +210,7 @@
     if (t === 'pc') return '<td class="pm-num ' + (v > 0 ? 'up' : v < 0 ? 'dn' : '') + '">' + (v > 0 ? '+' : '') + n2(v, 2) + '%</td>';
     if (t === 'pn') return '<td class="pm-num">' + n2(v, 2) + '%</td>';
     if (t === 'vo') return '<td class="pm-num">' + P.fmtV(v) + '</td>';
-    if (t === 'pr') return '<td class="pm-num">' + H.fmtP(o.s, v) + '</td>';
+    if (t === 'pr') { var ag = k === 'c' && P.pxAge ? P.pxAge(o.tk) : ''; return '<td class="pm-num">' + H.fmtP(o.s, v) + (ag ? '<small class="pm-old" title="' + esc(P.pxWhen(o.tk)) + '">' + esc(ag) + '</small>' : '') + '</td>'; }
     if (t === 'prc') return '<td class="pm-num ' + (v > 0 ? 'up' : v < 0 ? 'dn' : '') + '">' + (v > 0 ? '+' : '') + H.fmtP(o.s, v) + '</td>';
     if (t === 'ma') return '<td class="pm-num ' + (o.c > v ? 'up' : o.c < v ? 'dn' : '') + '">' + H.fmtP(o.s, v) + '</td>';
     var cls = '';

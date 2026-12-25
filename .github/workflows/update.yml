@@ -256,6 +256,10 @@ jobs:
         timeout-minutes: 7
         run: python scripts/fx_rates.py
 
+      - name: The last price of every market the site keeps, for the lists of /market/ (Omid Dabbaghchi Mokri)
+        continue-on-error: true
+        run: python scripts/last_prices.py
+
       - name: Calendar actuals (BLS, the Fed) and FOMC odds (Kalshi) for /calendar/ and the bot
         id: econ_live
         continue-on-error: true

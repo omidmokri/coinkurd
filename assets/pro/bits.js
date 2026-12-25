@@ -323,16 +323,23 @@
      Bitstamp's ticker endpoint does not allow a browser to read it, so the day's candle is used instead: it carries
      the open, high, low, last and volume this needs, from the same source as the chart. */
   var WATCH = [], WP = null, watch0 = P.tickers.watch;
+  /* every market on screen, four requests at a time; one that has a price less than 30 seconds old is not asked again
+     while the list is scrolled (the first 12 only were asked, so the rows after them stayed empty; Omid Dabbaghchi Mokri) */
+  var Q = [], BUSY = 0, ASKED = {};
   function prices() {
     if (!WATCH.length || document.hidden) return;
-    WATCH.slice(0, 12).forEach(function (s) {
-      var b = P.inst(s).base;
+    Q = WATCH.filter(function (s) { return !(ASKED[s] > Date.now() - 30000); }); pump();
+  }
+  function pump() {
+    while (BUSY < 4 && Q.length) (function (s) {
+      var b = P.inst(s).base; BUSY++; ASKED[s] = Date.now();
+      function next() { BUSY--; pump(); }
       P.ifUp(HOST, function () { return P.getJSON(API + 'ohlc/' + pairOf(b) + '/?step=86400&limit=1', 10000); }).then(function (j) {
         var a = j && j.data && j.data.ohlc, k = a && a[a.length - 1]; if (!k) return;
         var r = row(k); if (!ok(r)) return;
-        P._tkPut(s, { c: r.c, o: r.o, h: r.h, l: r.l, q: r.v * r.c, src: HOST });
-      }, function () { });
-    });
+        P._tkPut(s, { c: r.c, o: r.o, h: r.h, l: r.l, q: r.v * r.c, src: HOST, t: (r.t + 86400) * 1000 });
+      }).catch(function () { delete ASKED[s]; }).then(next);
+    })(Q.shift());
   }
   P.tickers.watch = function (syms) {
     var mine = [], rest = [];

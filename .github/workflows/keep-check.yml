@@ -1,0 +1,37 @@
+name: keep-check
+# /market/ with its sources cut, slow, empty, broken off half way or old (tests/pro_keep.js): no row without a price, no
+# list and no chart left empty. Runs on a work branch before anything reaches main. Publishes nothing. Omid Dabbaghchi Mokri
+on:
+  push:
+    branches: ["keep-*"]
+  workflow_dispatch:
+permissions:
+  contents: write   # only to keep the screenshots on the side branch shots-keep (never main)
+concurrency:
+  group: keep-check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - name: The site's last prices
+        run: python3 tests/test_last_prices.py && python3 scripts/last_prices.py
+      - name: Install Playwright (uses the runner's own Chrome)
+        env: { PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1" }
+        run: mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm install --no-audit --no-fund playwright@1.63.0
+      - name: Browser checks, side by side
+        env: { PW: /tmp/pw/node_modules/playwright }
+        run: |
+          for o in ok okx slow "dead,wrong,old,alert,phone" lists; do n=${o%%,*}; (ONLY=$o node tests/pro_keep.js /tmp/shots-keep > /tmp/$n.log 2>&1; echo $? > /tmp/$n.rc) & done; wait
+          x=0; for n in ok okx slow dead lists; do echo "== $n"; cat /tmp/$n.log; [ "$(cat /tmp/$n.rc)" = 0 ] || x=1; done; exit $x
+      - name: Keep the screenshots on the side branch shots-keep
+        if: always()
+        run: |
+          [ -d /tmp/shots-keep ] || exit 0
+          cd /tmp/shots-keep && git init -q && git checkout -q -b shots-keep && git add -A
+          git -c user.name="keep-check" -c user.email="actions@users.noreply.github.com" commit -q -m "screenshots of ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" shots-keep
