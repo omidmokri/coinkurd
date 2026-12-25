@@ -1906,21 +1906,25 @@
     var hit = this.ovl.hitEvent(p.point.x, p.point.y), mk = p.hoveredObjectId && this.markInfo && this.markInfo[p.hoveredObjectId];
     if (hit) this.tip(evTip(hit), p.point); else if (mk) this.tip(markTip(mk, this), p.point); else this.tip(null);
   };
+  /* a long list of events gets a wider tip; only when it still does not fit, the least important ones give way to «+n» (all of them are in the calendar, a press away) */
+  function tipFit(t, room) {
+    var li = $$('.pm-evl', t); t.style.left = t.style.top = '0'; if (t.offsetHeight <= room) return; t.classList.add('wide'); if (t.offsetHeight <= room) return;
+    var mo = h('<div class="pm-evh"></div>'), hd = $$('.pm-evh', t), lo = 1, hi = li.length - 1; t.appendChild(mo);
+    var by = li.map(function (q, i) { return [q, 'HMLX'.indexOf(q.getAttribute('data-i')), i]; }).sort(function (a, b) { return b[1] - a[1] || b[2] - a[2]; });
+    function cut(n) {
+      by.forEach(function (q, i) { q[0].hidden = i < n; }); mo.textContent = '+' + loc(n) + ' · ' + T('ecoCal');
+      hd.forEach(function (x) { var q = x.nextElementSibling, any = false; while (q && q.className === 'pm-evl') { if (!q.hidden) any = true; q = q.nextElementSibling; } x.hidden = !any; });
+      return t.offsetHeight <= room;
+    }
+    while (lo < hi) { var m = (lo + hi) >> 1; if (cut(m)) hi = m; else lo = m + 1; }
+    cut(lo);
+  }
   Cell.prototype.tip = function (html, pt) {
     var t = $('.pm-tip', this.el); if (!html) { t.hidden = true; return; }
-    t.innerHTML = html; t.hidden = false; t.dir = RTL() ? 'rtl' : 'ltr'; t.classList.toggle('pm-evs', html.indexOf('pm-evl') > 0); t.classList.remove('wide');
-    /* a long list of events gets a wider tip; only when it still does not fit, the least important ones give way to «+n» (all of them are in the calendar, a press away) */
-    var room = this.el.clientHeight - 40, li = $$('.pm-evl', t);
-    if (li.length > 1) {
-      t.style.left = t.style.top = '0'; if (t.offsetHeight > room) t.classList.add('wide');
-      if (t.offsetHeight > room) {
-        var cut = 0, mo = h('<div class="pm-evh"></div>'); t.appendChild(mo);
-        li.map(function (q, i) { return [q, 'HMLX'.indexOf(q.getAttribute('data-i')), i]; }).sort(function (a, b) { return b[1] - a[1] || b[2] - a[2]; }).some(function (q) {
-          q[0].hidden = true; cut++; mo.textContent = '+' + loc(cut) + ' · ' + T('ecoCal');
-          $$('.pm-evh', t).forEach(function (x) { if (x === mo) return; var n = x.nextElementSibling, any = false; while (n && n.className === 'pm-evl') { if (!n.hidden) any = true; n = n.nextElementSibling; } x.hidden = !any; });
-          return t.offsetHeight <= room;
-        });
-      }
+    var room = this.el.clientHeight - 40, key = room + '|' + this.el.clientWidth + '|' + html;
+    if (t.hidden || t._key !== key) {                               /* each live price asks for the tip again: the same tip is only moved */
+      t._key = key; t.innerHTML = html; t.hidden = false; t.dir = RTL() ? 'rtl' : 'ltr'; t.classList.toggle('pm-evs', html.indexOf('pm-evl') > 0); t.classList.remove('wide');
+      if (t.classList.contains('pm-evs')) tipFit(t, room);
     }
     var W = this.el.clientWidth, x = Math.min(W - t.offsetWidth - 6, Math.max(6, pt.x + 14)), y = Math.max(28, pt.y - t.offsetHeight - 12);
     t.style.left = x + 'px'; t.style.top = y + 'px';
