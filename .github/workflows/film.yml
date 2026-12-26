@@ -58,7 +58,7 @@ jobs:
     if: contains(needs.plan.outputs.what, 'app')
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    strategy: { fail-fast: false, matrix: { v: [ { n: a, api: 35, gpu: lavapipe }, { n: b, api: 34, gpu: lavapipe }, { n: c, api: 35, gpu: lavapipe } ] } }
+    strategy: { fail-fast: false, matrix: { v: [ { n: a, api: 35, gpu: lavapipe }, { n: b, api: 34, gpu: lavapipe }, { n: c, api: 34, gpu: lavapipe } ] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4

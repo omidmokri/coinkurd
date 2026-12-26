@@ -39,10 +39,15 @@ const touch = (d, r) => sh(d, `input tap ${Math.round(r[0] + r[2] / 2)} ${Math.r
 const tapIn = async (d, r) => { const o = origin(d), k = await ev(d, 'devicePixelRatio'); await send(d, 'Input.synthesizeTapGesture', { x: (r[0] + r[2] / 2 - o[0]) / k, y: (r[1] + r[3] / 2 - o[1]) / k, duration: 40, tapCount: 1, gestureSourceType: 'touch' }); };
 /* keep the screen with the place marked, then press it */
 async function press(d, name, e, o = {}) { let r = await rect(d, e, o.scroll); if (r) { const w = origin(d); if (r[1] < w[1] + 170 && !/ch-side-btn|ch-x/.test(e) || r[1] + r[3] > w[1] + w[3] - 40 || r[1] < w[1]) r = await rect(d, e, 'center'); } if (!r) { await shot(d, 'ERR-' + name); throw new Error('not found: ' + name); } if (name) await shot(d, name, { tap: r }); await tapIn(d, r); await sleep(o.wait || 1200); return r; }
-async function type(d, e, t) { await ev(d, `(()=>{const e=${e};e.focus({preventScroll:true});})()`); await sleep(300); await send(d, 'Input.insertText', { text: t }); await sleep(700); if (/mInputShown=true/.test(sh(d, 'dumpsys input_method'))) { sh(d, 'input keyevent 4'); await sleep(900); } }
+async function type(d, e, t) { await ev(d, `(()=>{const e=${e};e.focus({preventScroll:true});})()`); await sleep(300); await send(d, 'Input.insertText', { text: t }); await sleep(700); if (/mInputShown=true/.test(sh(d, 'dumpsys input_method'))) { await ev(d, `document.activeElement&&document.activeElement.blur()`); await sleep(900); } }
 const store = d => ev(d, `JSON.parse(localStorage.getItem('ek_cashu_v1')||'null')`);
 const bal = async d => { const s = await store(d); let n = 0; for (const u in s.mints) for (const p of s.mints[u].proofs) n += +p.amount; return n; };
-const net = async (d, on) => { sh(d, `svc wifi ${on ? 'enable' : 'disable'}; svc data ${on ? 'enable' : 'disable'}`); await until(() => ev(d, `navigator.onLine===${on}`), 60000, d + ' net ' + on); await sleep(on ? 3000 : 2500); };
+/* flight mode with Bluetooth left on: no Wi-Fi, no mobile data */
+const net = async (d, on) => {
+  if (!on) sh(d, 'settings put global airplane_mode_radios cell,wifi,nfc,wimax; svc wifi disable; svc data disable; cmd connectivity airplane-mode enable'); else sh(d, 'cmd connectivity airplane-mode disable; svc wifi enable; svc data enable');
+  await until(() => ev(d, `navigator.onLine===${on}`), 60000, d + ' net ' + on); await sleep(on ? 3000 : 2500);
+  log(d, 'net', on, '| a real request:', await ev(d, `Promise.race([fetch('https://testnut.cashu.space/v1/info',{cache:'no-store'}).then(r=>'answered '+r.status),new Promise(r=>setTimeout(()=>r('no answer'),8000))]).catch(e=>'failed')`), '| bluetooth', sh(d, 'settings get global bluetooth_on'));
+};
 async function native(d, name, re, ms = 15000) { let n; await until(() => { n = dump(d).split('<node').find(x => re.test(x)); return !!n; }, ms, 'dialog ' + name); const r = nb(n); await sleep(500); await shot(d, name, { tap: r }); touch(d, r); await sleep(1500); }
 const W = '#ch-wallet ', wbtn = (t, last) => find(W + 'button', t, last);
 const side = async (d, name) => { if (!await ev(d, `document.getElementById('ch-app').classList.contains('side-open')`)) await press(d, name, find('#ch-side-btn')); };
