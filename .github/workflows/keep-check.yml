@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write   # only for the screenshots' side branches
+# The Tools menu has its own jobs (tests/pro_tools.js): one part per tool, so a fault cannot come back unseen.
 concurrency:
   group: keep-check-${{ github.ref }}
   cancel-in-progress: true
@@ -43,3 +44,17 @@ jobs:
           cd /tmp/shots-keep && git init -q && git checkout -q -b shots && git add -A
           git -c user.name="keep-check" -c user.email="actions@users.noreply.github.com" commit -q -m "screenshots of ${GITHUB_SHA::7}" || exit 0
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "shots:shots-keep-${{ strategy.job-index }}"
+  tools:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - run: python3 tests/test_pro_i18n.py && python3 tests/test_pro_l10n.py
+      - name: Install Playwright (uses the runner's own Chrome)
+        env: { PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1" }
+        run: mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm install --no-audit --no-fund playwright@1.63.0
+      - name: The Tools menu, every tool
+        env: { PW: /tmp/pw/node_modules/playwright }
+        run: node tests/pro_tools.js /tmp/shots-tools

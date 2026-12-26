@@ -138,8 +138,11 @@ def ui_strings():
     # names and descriptions stay in English (author names, licences and method names), so they cost no quota
     code = ("global.window=globalThis;require(process.argv[1]);var o=Object.assign({},PRO.STR.en);"
             "try{require(process.argv[2]);var e=PRO.STR.en;for(var k in e)if(!(k in o)&&/^(ccat_|p_)/.test(k))o[k]=e[k]}catch(x){}"
+            # the words of the Tools menu, one file per tool (w_*.js, Omid Dabbaghchi Mokri)
+            "process.argv.slice(3).forEach(function(f){var b=PRO.STR.en;PRO.STR.en={};require(f);Object.assign(o,PRO.STR.en);PRO.STR.en=Object.assign(b,PRO.STR.en)});"
             "process.stdout.write(JSON.stringify(o))")
-    p = subprocess.run(["node", "-e", code, os.path.join(PRO, "i18n.js"), os.path.join(PRO, "ind2s.js")],
+    words = sorted(os.path.join(PRO, f) for f in os.listdir(PRO) if re.match(r"w_[a-z0-9]+\.js$", f))
+    p = subprocess.run(["node", "-e", code, os.path.join(PRO, "i18n.js"), os.path.join(PRO, "ind2s.js")] + words,
                        capture_output=True, text=True, check=True)
     return json.loads(p.stdout)
 

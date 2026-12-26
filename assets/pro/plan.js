@@ -277,7 +277,7 @@
   function pfOpen(L) { return L.filter(function (p) { return P.planStatus(p) !== 'closed' && p.qty > 0 && p.entry > 0; }); }
   function pfIdle(box, L) {
     var op = pfOpen(L); box.innerHTML = '<div class="pm-pfh"><b></b><button type="button" class="pm-btn pri" data-a="go"></button></div><p class="pm-enote"></p>';
-    $('b', box).textContent = T('pfTitle'); $('p', box).textContent = op.length ? T('pfIntro', { n: op.length }) : T('pfNone');
+    $('b', box).textContent = T('pcTitle'); $('p', box).textContent = op.length ? T('pfIntro', { n: op.length }) : T('pfNone');
     var go = $('[data-a="go"]', box); go.textContent = T('pfRun'); go.disabled = !op.length;
     go.onclick = function () { pfRun(box, op); };
   }
@@ -335,7 +335,7 @@
       body2(st).appendChild(tr);
     });
     box.appendChild(st);
-    var fn = h('<p class="pm-enote"></p>'); fn.textContent = T('pfNote'); box.appendChild(fn);
+    var fn = h('<p class="pm-enote"></p>'); fn.textContent = T('pcNote'); box.appendChild(fn);
   }
   function body2(t) { return $('tbody', t); }
 })();

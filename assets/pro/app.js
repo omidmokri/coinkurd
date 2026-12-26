@@ -60,6 +60,9 @@
 
   /* ---------------------------------------------------------------- icons (24×24 line glyphs) */
   var IC = {
+    /* the Tools menu: each tool its own picture (Omid Dabbaghchi Mokri) */
+    ratio: '<circle cx="12" cy="5.5" r="1.6"/><path d="M4 12h16"/><circle cx="12" cy="18.5" r="1.6"/>', matrix: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.3h18M3 14.7h18M9 4v16M15 4v16"/>', shield: '<path d="M12 3l7.5 2.8v5.4c0 4.6-3.1 8-7.5 9.8-4.4-1.8-7.5-5.2-7.5-9.8V5.8z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/>',
+    keyb: '<rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6.5 10h.01M10 10h.01M14 10h.01M17.5 10h.01M8 14h8"/>', record: '<path d="M4 20h16"/><path d="M6.5 16v-4M11 16V6M15.5 16V9M20 16v-6"/>', deriv: '<path d="M3 17l5-6 4 3 8-9"/><path d="M3 21h18"/><path d="M16 5h4v4"/>',
     scale: '<path d="M4 20V4"/><path d="M4 8h5M4 12h8M4 16h5"/><path d="M20 4v16"/>', fit: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', expand: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
     wallet: '<path d="M3 7h15a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z"/><path d="M3 7V6a2 2 0 0 1 2-2h11"/><path d="M16 13.5h2"/>',
     more: '<circle cx="5.5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.4" fill="currentColor" stroke="none"/>',
@@ -3036,7 +3039,7 @@
       list.innerHTML = ids.map(function (id, j) { return (split && (j === 0 || j === ovr.length) ? '<h5 class="pm-idh">' + esc(T(j ? 'cat_pane' : 'cat_over')) + ' <small>' + (j ? osc.length : ovr.length) + '</small></h5>' : '') + '<button type="button" class="pm-idi' + (I.DEF[id] && I.DEF[id].user ? ' pm-usr' : '') + '" data-id="' + id + '"><b>' + esc(LAYERS[id] ? T('ly_' + id) : T('in_' + id)) + '</b><small>' + esc(T('ind_' + id)) + '</small>' + ic('plus') + '</button>'; }).join('') +
         sids.map(function (id) { return '<button type="button" class="pm-idi" data-st="' + id + '"><b>' + esc(T('sg_' + id)) + '</b><small>' + esc(T('stratRun')) + '</small>' + ic('bt') + '</button>'; }).join('');
       if (main === 'opt' && !q) {
-        var on = h('<p class="pm-p pm-mute"></p>'); on.textContent = T('optNote'); list.appendChild(on);
+        var on = h('<p class="pm-p pm-mute"></p>'); on.textContent = T('optChainNote'); list.appendChild(on);
         ['BTC', 'ETH'].forEach(function (cc) { var ob = h('<button type="button" class="pm-idi"><b></b><small></small>' + ic('layers') + '</button>'); $('b', ob).textContent = T('optChain', { c: cc }); $('small', ob).textContent = 'Deribit'; ob.onclick = function () { closeModal(); if (P.options) P.options(cc); }; list.appendChild(ob); });
       }
       if (main === 'mine' && !q) {

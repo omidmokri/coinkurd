@@ -14,6 +14,7 @@ LANGS = ("ckb", "fa", "ar", "en")
 
 # the files that bring words of their own, in the order /market/ loads them; a stand-in for the page is enough for the tables
 WORDS = ("i18n.js", "ind2s.js", "langs.js", "ind.js", "ind2.js", "script.js", "keys.js", "draw.js", "ours.js", "pubpine.js", "lworders.js", "lwgex.js", "levels-core.js", "levels.js")
+WORDS += tuple(sorted(f for f in os.listdir(PRO) if re.match(r"w_[a-z0-9]+\.js$", f)))       # the words of the Tools menu, one file per tool (Omid Dabbaghchi Mokri)
 PAGE = """
 const any=()=>new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>'':k==='length'?0:k==='then'?undefined:any(),apply:()=>any(),construct:()=>any(),set:()=>true});
 const put=(k,v)=>Object.defineProperty(globalThis,k,{value:v,configurable:true,writable:true});
@@ -69,6 +70,48 @@ def used_keys(defs, params):
     return keys
 
 
+# a word given twice with different texts: the later one wins everywhere, so a tool shows another tool's title (the portfolio did,
+# until Dec 26, 2026). These few older ones say the same thing in newer words. Omid Dabbaghchi Mokri
+TWICE_OK = {"odShown", "odDragHint", "m3_keys", "m3t_left", "m3t_howF", "m3t_howP", "m3w_lThread"}
+TOK = re.compile(r"""S\.(\w+) = \{|Object\.assign\(S\.(\w+),|(?:^\s*|[{,]\s*|(?<=\{))"?([A-Za-z_]\w*)"?\s*:\s*('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*")""")
+
+
+def once():
+    seen, bad = {}, set()
+    for f in (f for f in WORDS if f == "i18n.js" or f.startswith("w_")):
+        lang = None
+        for line in open(os.path.join(PRO, f), encoding="utf-8"):
+            for m in TOK.finditer(line):                    # one line can hold the words of several languages
+                if m.group(1) or m.group(2):
+                    lang = m.group(1) or m.group(2)
+                    continue
+                k, v = m.group(3), m.group(4)[1:-1].replace("\\'", "'").replace('\\"', '"')
+                if lang in LANGS and seen.setdefault((lang, k), v) != v and k not in TWICE_OK:
+                    bad.add(f"{lang}.{k}")
+    for k in sorted(bad):
+        print(f"TWICE {k}: given twice with different words, the later one wins everywhere")
+    return len(bad)
+
+
+def own(S, ph):
+    """a tool's own words file (w_*.js): every key in all four languages with the English placeholders"""
+    bad = 0
+    for f in (f for f in WORDS if f.startswith("w_")):
+        src = open(os.path.join(PRO, f), encoding="utf-8").read()
+        p = subprocess.run(["node", "-e", "global.window=globalThis;window.PRO={STR:{ckb:{},fa:{},ar:{},en:{}}};require(process.argv[1]);process.stdout.write(JSON.stringify(PRO.STR))", os.path.join(PRO, f)], capture_output=True, text=True, check=True)
+        W = json.loads(p.stdout)
+        if "Omid Dabbaghchi Mokri" not in src:
+            print(f"AUTHOR {f}: no author line")
+            bad += 1
+        for k in sorted(set().union(*[set(W[lg]) for lg in LANGS])):
+            for lg in LANGS:
+                v = W[lg].get(k)
+                if v is None or not str(v).strip() or ph(v) != ph(W["en"].get(k, "")):
+                    print(f"WORDS {f} {lg}.{k}: {v!r}")
+                    bad += 1
+    return bad
+
+
 def main():
     data = strings()
     S, fails = data["S"], 0
@@ -88,6 +131,7 @@ def main():
         for k in sorted(k for k in extra if not k.startswith("tv_")):      # tv_…: TradingView's own label is the English
             print(f"EXTRA {lg}.{k} (not in English: a typo?)")
             fails += 1
+    fails += once() + own(S, ph)
     unused = set(S["en"]) - keys
     print(f"{len(keys)} keys used × {len(LANGS)} languages checked; {len(unused)} defined but not referenced statically: {sorted(unused)[:12]}")
     print("OK" if not fails else f"{fails} problems")

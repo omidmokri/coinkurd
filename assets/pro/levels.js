@@ -277,7 +277,7 @@
   };
   /* two rows for the Tools menu: the switch, and the window with the record and the settings */
   P.lvMenu = function () {
-    return [{ sep: 1 }, { label: T('lr_sw'), icon: 'hline', on: CF.on, hint: CF.on ? '✓' : '', act: function () { CF.on = !CF.on; saveCfg(); redraw(); var c = A.active(); if (CF.on && c && closedN(c) < 60) A.toast(T('lr_wait')); } }, { label: T('lr_rec'), icon: 'gear', act: function () { P.levels(); } }];
+    return [{ sep: 1 }, { label: T('lr_sw'), icon: 'hline', on: CF.on, act: function () { CF.on = !CF.on; saveCfg(); redraw(); var c = A.active(); if (CF.on && c && closedN(c) < 60) A.toast(T('lr_wait')); } }, { label: T('lr_rec'), icon: 'record', act: function () { P.levels(); } }];
   };
 
   /* ---------------------------------------------------------------- the position tool → the trade plan. plan.js opens its card on the
