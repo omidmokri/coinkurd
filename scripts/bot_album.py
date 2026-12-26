@@ -3,6 +3,9 @@
 
 At 07:30 and 19:30 Tehran time (04:00 and 16:00 UTC — Iran keeps no daylight saving) album.build() reads the
 site's data and Binance, writes, draws ten 1080×1350 pictures and the caption, and runs the owner's checklist.
+Since 26 Dec 2026 the pictures that go out are the eight pages of report_deck.py (the design Omid approved), made from
+the same checked facts. If they cannot be drawn, the ten old pictures stand in on Telegram, the admins are told why,
+and nothing goes to the social pages.
 Only a report that passes every check is posted: ONE album, the caption on its first picture. The message link
 is recorded (bot state, and data/album.json for the site); the admins get the link with the check results — or
 the plain reason it was not posted. A send that ended without Telegram's answer (a timeout) is never repeated
@@ -22,6 +25,7 @@ import requests
 
 import album as A
 import bot_instagram as IG
+import report_deck as DK
 
 log = logging.getLogger("album")
 
@@ -127,6 +131,8 @@ def make(ed, t, st):
     try:
         alb = A.build(now=datetime.now(timezone.utc), edition=ed, prev=st.get("last"), use_ai=True,
                       sig=CFG.get("sig", ""), pub=max(t, datetime.now(timezone.utc)))
+        if not alb["problems"]:
+            new_design(alb, st)
         return alb, alb["problems"]
     except A.AlbumError as ex:
         return None, [str(ex)]
@@ -135,11 +141,26 @@ def make(ed, t, st):
         return None, [f"internal error: {type(ex).__name__}: {ex}"]
 
 
+def new_design(alb, st):
+    """the eight pages in place of the ten pictures; whatever goes wrong here leaves the album as it was"""
+    try:
+        d = DK.make(alb, (st.get("last") or {}).get("deck"))
+        bad = A.check_caption(d["caption"], CFG.get("sig", ""), len(d["pics"]))
+        if bad:
+            raise DK.DeckError("؛ ".join(bad[:3]))
+        alb.update(pics=d["pics"], caption=d["caption"], deck=d["memo"])
+        alb["notes"] = (alb.get("notes") or []) + ["این صفحه ساخته نشد: " + x for x in d["notes"]]
+    except Exception as ex:
+        log.exception("the new pages were not drawn; the old pictures stand in")
+        why = str(ex) if isinstance(ex, DK.DeckError) else f"{type(ex).__name__}: {ex}"
+        alb["notes"] = ["طرح نو ساخته نشد و گزارش با عکس‌های قبلی رفت؛ فیسبوک این نوبت پست نگرفت: " + why[:150]] + (alb.get("notes") or [])
+
+
 def report_ok(ed, t, alb, link):
     f, tx = alb["f"], alb["tx"]
     lines = [f"✅ <b>گزارش تصویری {edition_name(ed)} منتشر شد</b>",
              f"🔗 {link}",
-             f"🕢 نوبت {fa_time(t)} · انتشار {fa_time(datetime.now(timezone.utc))} · ۱۰ تصویر · کپشن "
+             f"🕢 نوبت {fa_time(t)} · انتشار {fa_time(datetime.now(timezone.utc))} · {A.fnum(len(alb['pics']))} تصویر · کپشن "
              f"{A.fnum(A.utf16(A.visible(alb['caption'])))} نویسه · ۴ هشتگ",
              "☑️ کنترل کیفیت: همهٔ موارد فهرست کنترل گذرانده شد",
              "🤖 متن‌های هوش مصنوعی (پس از بررسی اعداد): " + ("، ".join(tx["ai"]) if tx["ai"] else "استفاده نشد؛ قالب‌های ثابت")]
@@ -227,8 +248,8 @@ def run_slot(s, key, ed, t, extra=False):
         user = chat.get("username") or CFG["channel"].lstrip("@")
         link = f"https://t.me/{user}/{msgs[0]['message_id']}" if msgs else ""
         wrong = []
-        if len(msgs) != 10:
-            wrong.append(f"تلگرام {len(msgs)} پیام برگرداند، نه ۱۰")
+        if len(msgs) != len(alb["pics"]):
+            wrong.append(f"تلگرام {len(msgs)} پیام برگرداند، نه {len(alb['pics'])}")
         if user.lower() != CFG["channel"].lstrip("@").lower():
             wrong.append(f"آلبوم در کانال دیگری ثبت شد: {user}")
         if len({m.get("media_group_id") for m in msgs}) > 1:
@@ -238,7 +259,7 @@ def run_slot(s, key, ed, t, extra=False):
                    check=wrong or ["passed"])
         rec.pop("next", None)
         rec.pop("problems", None)
-        st["last"] = A.snapshot(alb, key)
+        st["last"] = dict(A.snapshot(alb, key), deck=alb.get("deck") or (st.get("last") or {}).get("deck"))
         st["latest"] = {"key": key, "link": link, "ids": rec["ids"], "chat": rec["chat"], "at": rec["at"]}
         for k in sorted(st["done"])[:-KEEP]:
             del st["done"][k]
@@ -249,7 +270,7 @@ def run_slot(s, key, ed, t, extra=False):
     else:
         report_ok(ed, t, alb, link)
     site_record(st)
-    if not extra and not wrong:                    # the same report for Instagram, in its own thread
+    if not extra and not wrong and alb.get("deck"):   # the same pages for Facebook, in a thread of its own: only the new design
         IG.hand_over(key, t.isoformat(), alb["pics"], alb["caption"], CFG.get("sig", ""))
     return True
 
@@ -374,7 +395,7 @@ def preview_to(chat_id, first=False):
             nxt = next((t for t in sorted(datetime(d.year, d.month, d.day, h, m, tzinfo=timezone.utc)
                                           for d in (datetime.now(timezone.utc).date(), datetime.now(timezone.utc).date() + timedelta(days=1))
                                           for _, h, m in SLOTS) if t >= max(START, datetime.now(timezone.utc))), None)
-            say(chat_id, "📸 <b>گزارش تصویری روزانه راه‌اندازی شد</b>\nهر روز ساعت ۷:۳۰ و ۱۹:۳۰ به وقت تهران، ده تصویر و یک کپشن، "
+            say(chat_id, "📸 <b>گزارش تصویری روزانه راه‌اندازی شد</b>\nهر روز ساعت ۷:۳۰ و ۱۹:۳۰ به وقت تهران، هشت تصویر و یک کپشن، "
                 "پس از کنترل کیفیت، خودکار در کانال منتشر می‌شود و نتیجه و لینک آن همین‌جا گزارش می‌شود."
                 + (f"\nنخستین انتشار: {A.jdate(nxt)} ساعت {A.hm(nxt)}" if nxt else "")
                 + "\nپیش‌نمایش با داده‌های همین لحظه در پیام بعدی می‌آید. فرمان /album هر وقت پیش‌نمایش تازه می‌سازد.")
