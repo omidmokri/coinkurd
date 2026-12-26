@@ -43,9 +43,9 @@ async function type(d, e, t) { await ev(d, `(()=>{const e=${e};e.focus({preventS
 const store = d => ev(d, `JSON.parse(localStorage.getItem('ek_cashu_v1')||'null')`);
 const bal = async d => { const s = await store(d); let n = 0; for (const u in s.mints) for (const p of s.mints[u].proofs) n += +p.amount; return n; };
 const ask = d => ev(d, `Promise.race([fetch('https://testnut.cashu.space/v1/info',{cache:'no-store'}).then(r=>'answered '+r.status),new Promise(r=>setTimeout(()=>r('no answer'),6000))]).catch(e=>'failed')`);
-/* flight mode with Bluetooth left on: no Wi-Fi, no mobile data */
+/* no Wi-Fi, no mobile data; Bluetooth stays on */
 const net = async (d, on) => {
-  if (!on) sh(d, 'settings put global airplane_mode_radios cell,wifi,nfc,wimax; svc wifi disable; svc data disable; cmd connectivity airplane-mode enable'); else sh(d, 'cmd connectivity airplane-mode disable; svc wifi enable; svc data enable');
+  if (!on) sh(d, 'svc wifi disable; svc data disable'); else sh(d, 'svc wifi enable; svc data enable');
   /* the app has no network-state permission, so navigator.onLine never changes in it: ask for a real page instead */
   await until(async () => (await ask(d)).startsWith('answered') === on, 90000, d + ' net ' + on); await sleep(on ? 2500 : 2000);
   log(d, 'net', on, '| a real request:', await ask(d), '| onLine', await ev(d, 'navigator.onLine'), '| bluetooth', sh(d, 'settings get global bluetooth_on'));
@@ -81,7 +81,7 @@ async function make(d, n, pre) {
 }
 async function near(d) {
   await side(d, null); await press(d, d + '-side-near', find('#ch-near-btn'), { scroll: 'center', wait: 1500 });
-  for (let i = 0; i < 3; i++) { try { await native(d, `${d}-perm${i + 1}`, /permission_allow_button"/, 9000); } catch { break; } }
+  for (let i = 0, k = 0; i < 4; i++) { try { await native(d, `${d}-perm${++k}`, /permission_allow_button"|android:id\/button1"/, 12000); } catch { break; } }
   await until(async () => /بلوتوث: /.test(await ev(d, `document.getElementById('ch-status').textContent`)), 40000, 'mesh on ' + d); await shot(d, d + '-near-on');
 }
 const count = d => ev(d, `document.getElementById('ch-status').textContent`);
