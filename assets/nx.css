@@ -1,4 +1,4 @@
-/* entekhab.net — interface v3 "Nexus". Loaded after ui2.css and only when <html> carries .ek-v3
+/* Author: Omid Dabbaghchi Mokri · entekhab.net — interface v3 "Nexus". Loaded after ui2.css and only when <html> carries .ek-v3
    (the switch is in scripts/chrome.py). It keeps the v2 engine — the full-screen menu and the homepage rooms with their
    history — and replaces what is seen:
 
@@ -127,8 +127,14 @@ html.live-on .nx-tick i::after,.nx-st.live i::after,.nxm-st.live i::after{conten
 .nx-tick .nx-sym{color:var(--nx-or);font-weight:700}
 .nx-tick b{font-weight:700;min-width:5.4ch}
 .nx-tick .nx-chg{font-size:.74rem;color:rgba(255,255,255,.6)}
-.nx-tick{min-width:178px;overflow:hidden}
-.nx-tv{display:inline-flex;align-items:center;gap:8px;will-change:transform}
+/* its place has one width, wide enough for the longest name, price and change it takes turns through (in Persian, Kurdish and Arabic the site's own letters,
+   elsewhere the system's, which are wider): only what is inside changes, and nothing else in the header moves with it. The change of the day stands
+   at the end of the place; a name longer than all of them ends in dots, a price never does. tests/test_header_still.mjs measures it
+   (owner 2026-12-26: «اندازه این منو باید ثابت باشه»). Omid Dabbaghchi Mokri */
+.nx-tick{flex:0 0 auto;width:212px;overflow:hidden}
+html:is([lang=fa],[lang=ckb],[lang=ar]) .nx-tick{width:200px}
+.nx-tv{display:flex;flex:1 1 auto;min-width:0;align-items:center;gap:8px;will-change:transform}
+.nx-tv .nx-sym{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}.nx-tv b,.nx-tv .nx-chg{flex:0 0 auto}.nx-tv .nx-chg{margin-left:auto;text-align:right}
 .nx-tv[data-k=m] .nx-sym{color:#f3c64b}.nx-tv[data-k=f] .nx-sym{color:#7cc4ff}.nx-tv[data-k=i] .nx-sym{color:#b7a6ff}.nx-tv[data-k=s] .nx-sym{color:#e8e8ee}
 .nx-tick .up,.nx .up,.nxm .up{color:var(--nx-up)}.nx-tick .down,.nx .down,.nxm .down{color:var(--nx-dn)}
 .lv-up{animation:nx-fu .7s}.lv-dn{animation:nx-fd .7s}
@@ -151,9 +157,11 @@ html.live-on .nx-tick i::after,.nx-st.live i::after,.nxm-st.live i::after{conten
 }
 @media (max-width:560px){
   html.ek-v3 #ekh .ek-appb,html.ek-v3 #ekh .ek-lg1,html.ek-v3 #ekh .ek-rdb{display:none}
-  .nx-tick{padding:0 9px;gap:6px;min-width:150px}.nx-tv{gap:6px}
+  .nx-tick,html:is([lang=fa],[lang=ckb],[lang=ar]) .nx-tick{padding:0 7px;gap:6px;width:184px;font-size:.81rem}.nx-tv{gap:6px}
+  html:not([lang=fa],[lang=ckb],[lang=ar]) .nx-tick{font-size:.74rem}html:not([lang=fa],[lang=ckb],[lang=ar]) .nx-tick .nx-chg{font-size:.655rem}
 }
-@media (max-width:380px){.nx-tick .nx-chg{display:none}.nx-tick{min-width:112px}}
+@media (max-width:380px){.nx-tick .nx-chg{display:none}.nx-tick,html:is([lang=fa],[lang=ckb],[lang=ar]) .nx-tick{width:140px}}
+@media (max-width:350px){.nx-tick,html:is([lang=fa],[lang=ckb],[lang=ar]) .nx-tick{width:122px;font-size:.67rem}html:not([lang=fa],[lang=ckb],[lang=ar]) .nx-tick{font-size:.67rem}}
 
 /* ------------------------------------------------------------------ full-screen menu, re-lit */
 html.ek-v3 .ekm-bg{background:#000;clip-path:inset(0 0 100% 0);transition:clip-path .6s var(--nx-io)}

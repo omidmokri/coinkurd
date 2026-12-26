@@ -6542,6 +6542,15 @@
     de.style.setProperty('--pm-bg', st.look.bg); root.classList.toggle('pm-light', isLight()); cells.forEach(setWatermark);
     /* /market/#lang and /market/#cur open the language or currency menu (the bot's «50 languages» button) */
     if (/^#(lang|cur)$/.test(location.hash)) { var mh = location.hash.slice(1); history.replaceState(null, '', location.pathname + location.search); setTimeout(mh === 'lang' ? langDialog : curDialog, 300); }
+    /* /market/#chart=BTC&tf=4h: the chart a fired alert is about (the inbox in «فضای من», the alert e-mail). Omid Dabbaghchi Mokri */
+    var cm = /^#chart=([A-Z0-9_]{1,24})(?:&tf=(\d{1,3}[mhdwM]))?$/.exec(location.hash);
+    if (cm) {
+      history.replaceState(null, '', location.pathname + location.search); var ctr = 0;
+      (function cwait() {
+        if (!active()) { if (ctr++ < 60) setTimeout(cwait, 300); return; }
+        if (SYM_RE.test(cm[1]) && P.inst(cm[1]) && active().cfg.sym !== cm[1]) applySym(cm[1]); if (cm[2] && P.parseTF(cm[2]) && active().cfg.tf !== cm[2]) applyTF(cm[2]);
+      })();
+    }
     /* /market/#ours=<id> (the «live chart» button on /indicators/) puts one of Coin_Kurd's own indicators on the open chart,
        or shows it again when it is there but hidden; &s=BTC&tf=4h also picks the market and the timeframe. Nothing else on the
        chart changes (Omid Dabbaghchi Mokri) */

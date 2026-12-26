@@ -901,7 +901,7 @@
   var FSRV = {};
   function futLast(s) {
     if (FSRV[s] > Date.now() - 300e3) return; FSRV[s] = Date.now();
-    futSrv(s, '1d').then(function (b) { var x = b[b.length - 1]; if (x) P._tkPut(s, { c: x.c, o: x.o, h: x.h, l: x.l, q: x.v, src: 'bybit', t: (x.t + 86400) * 1000 }); }).catch(function () { FSRV[s] = Date.now() - 240e3; });
+    futSrv(s, '1d').then(function (b) { var x = b[b.length - 1]; if (x) P._tkPut(s, { c: x.c, o: x.o, h: x.h, l: x.l, q: 0, src: 'bybit', day: 1, t: (x.t + 86400) * 1000 }); }).catch(function () { FSRV[s] = Date.now() - 240e3; });
   }
   FutFeed.prototype.start = function () {
     var self = this, r = futRes(this.tf), now = Math.floor(Date.now() / 1000);
@@ -974,7 +974,7 @@
       P.getJSON(BYB + 'tickers?category=inverse&symbol=' + sym, 10000).then(function (j) {
         var x = j && j.result && j.result.list && j.result.list[0]; if (!x || !(+x.lastPrice > 0)) throw new Error('empty');
         var c = +x.lastPrice, o = D.o > 0 ? D.o : +x.prevPrice24h || c;
-        P._tkPut(s, { c: c, o: o, h: +x.highPrice24h || c, l: +x.lowPrice24h || c, q: +x.volume24h || 0, src: 'bybit' });
+        P._tkPut(s, { c: c, o: o, h: +x.highPrice24h || c, l: +x.lowPrice24h || c, q: +x.volume24h || 0, src: 'bybit', day: D.o > 0 });
       }).catch(function () { futLast(s); });
     });
   }

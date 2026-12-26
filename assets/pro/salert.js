@@ -168,9 +168,9 @@
     var f = h(K.shell); $('[data-p=set]', f).appendChild(box); $('[data-x]', f).textContent = T('cancel'); $('[data-x]', f).onclick = A.closeModal;
     var SAVE = $('[type=submit]', f); SAVE.classList.add('pm-sasave'); SAVE.textContent = T(E0 ? 'al_save' : 'saSave');
     function draft() { var r = expr(sp); return r.err ? null : { id: E0 ? E0.id : P.uid(), sym: sym, k: 'multi', expr: r.expr, spec: r.spec, tf: tf, on: true, at: E0 ? E0.at : Date.now(), msg: '' }; }
-    var pT = K.trig({}, E0), pE = K.exp({}, E0), pM = K.msg({ draft: draft, live: function () { var t = P.tickers.d[sym]; return t ? t.c : null; } }, E0), pN = K.ntf({}, E0);
+    var pT = K.trig({}, E0), pE = K.exp({}, E0), pM = K.msg({ draft: draft, live: function () { var t = P.tickers.d[sym]; return t ? t.c : null; } }, E0), pN = K.ntf({ draft: draft }, E0);
     pT.modes(['once', 'close'], 'al_onClose'); $('.pm-saopt', box).appendChild(pT.el); $('.pm-saopt', box).appendChild(pE.el); $('[data-p=msg]', f).appendChild(pM.el); $('[data-p=ntf]', f).appendChild(pN.el);
-    f._tab = function (k) { if (k === 'msg') pM.say(); }; var go = K.tabs(f, K.TABS);
+    f._tab = function (k) { if (k === 'msg') pM.say(); if (k === 'ntf') pN.places(); }; var go = K.tabs(f, K.TABS);
     var why = $$('.pm-odwhy p', box); $('.pm-odwhy summary', box).textContent = T('saWhyT'); why[0].textContent = T('saWhy1'); why[1].textContent = T('saWhy2'); why[2].textContent = T('saWhy3');
     var FL = $$('.pm-field > span', box); FL[0].textContent = T('mTf'); FL[1].textContent = T('saTop');
     var TF = $('.pm-satf', box); tfs.forEach(function (x) { var o = new Option(A.tfLabel(x), x); if (x === tf) o.selected = true; TF.appendChild(o); });

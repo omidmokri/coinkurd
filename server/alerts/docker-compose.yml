@@ -1,0 +1,31 @@
+# entekhab.net alerts while the site is closed, on Omid's own server (Author: Omid Dabbaghchi Mokri). One small Node service, no
+# packages, no door of its own to the outside. Its data folder holds the conditions it follows, without anybody's name.
+services:
+  alerts:
+    image: node:22-alpine
+    container_name: entekhab-alerts
+    restart: unless-stopped
+    user: "10900:10900"
+    command: ["node", "--max-old-space-size=160", "/app/alerts.mjs"]
+    environment:
+      DATA: /data
+      VAPID: /vapid/vapid.json
+      SITE_FILES: /app/site
+    volumes:
+      - ./alerts.mjs:/app/alerts.mjs:ro
+      - ./site:/app/site:ro
+      - /var/lib/entekhab/alerts:/data
+      - /var/lib/entekhab/push/vapid.json:/vapid/vapid.json:ro
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    cpus: 0.5
+    pids_limit: 64
+    networks: [entekhab]
+    logging:
+      driver: json-file
+      options: { max-size: "2m", max-file: "2" }
+networks:
+  entekhab:
+    external: true

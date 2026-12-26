@@ -129,6 +129,7 @@ async function start(opt = {}) {
     });
     /* the page's own storage: empty at the first load, then kept over reloads; ls: what a returning visitor already has */
     if (!o.ctx) await page.addInitScript(({ ls, shell }) => { try { if (sessionStorage.getItem('kept')) return; localStorage.clear(); Object.keys(ls).forEach(k => localStorage.setItem(k, ls[k])); if (!shell) localStorage.setItem('ek_mshell', '0'); sessionStorage.setItem('kept', '1'); } catch (e) { } }, { ls: o.ls || {}, shell: w < 600 });
+    if (o.before) await o.before(page);                                        /* a host of the test's own that answers from the first request on */
     await page.goto(url + '/market/?lang=' + lang + (o.hash || ''), { waitUntil: 'domcontentloaded' });
     if (o.wait !== false) { await page.waitForFunction(() => window.PRO && PRO.app && PRO.app.cells().length && PRO.app.cells()[0].bars.length > 100, null, { timeout: 30000 }); await page.waitForTimeout(600); if (!o.lazy) await page.evaluate(() => PRO.toolsAll()); }   /* lazy: as a visitor gets it, each tool with its first press (assets/pro/tools.js) */
     return { page, ctx };

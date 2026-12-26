@@ -13,11 +13,16 @@ const env = (base, o) => Object.assign({ base, rate, quote: s => Q[s] || 'USDT',
 let id = 0; const tx = (k, s, q, p, day, f) => k === 'b' || k === 's' ? { id: 'x' + ++id, k, s, q, p, f: f || 0, t: T0 + day * D, u: 1 } : { id: 'x' + ++id, k, c: s, q, t: T0 + day * D, u: 1 };
 const now = (T0 + 100 * D) * 1000 + 36e5, px = o => s => o[s] ? { c: o[s][0], o: o[s][1], t: o[s][2] || now } : null;
 
+/* first in, first out, as TradingView counts: 1 at 100 (+1), 3 at 200 (+3); selling 2 at 250 (−2) takes the 1 (101) and one of the 3 (201)
+   → 498 − 302 = 196; the 2 left had cost 402 */
+{ const X = [tx('b', 'BTC', 1, 100, 0, 1), tx('b', 'BTC', 3, 200, 1, 3), tx('s', 'BTC', 2, 250, 2, 2)], g = M.holdings(X, env('USDT'), px({ BTC: [300, 290] }), now), o = g.rows[0], a = M.holdings(X, env('USDT', { how: 'avg' }), px({ BTC: [300, 290] }), now);
+  near(o.real, 196, 'FIFO realised'); near(o.avg, 201, 'FIFO average of what is left'); near(o.un, 198, 'FIFO unrealised'); near(g.T.gain, a.T.gain, 'both ways of counting give the same profit in all');
+  const lost = M.holdings([tx('b', 'BTC', 1, 100, 0), tx('b', 'BTC', 1, 200, 5), tx('s', 'BTC', 1, 300, 6)], { base: 'EUR', rate: (c, t) => c === 'EUR' ? (t === T0 ? null : 1) : 1, quote: () => 'USDT', now: T0 + 100 * D }, px({ BTC: [300, 290] }), now); near(lost.rows[0].un, 100, 'the first purchase had no rate that day: once sold, what is left counts again'); }
 /* average cost with fees: 1 at 100 (+1), 3 at 200 (+3) → cost 704, average 176; sell 2 at 250 (−2) → 498 − 352 = 146 */
-let L = [tx('b', 'BTC', 1, 100, 0, 1), tx('b', 'BTC', 3, 200, 1, 3), tx('s', 'BTC', 2, 250, 2, 2)], h = M.holdings(L, env('USDT'), px({ BTC: [300, 290] }), now), r = h.rows[0];
+let L = [tx('b', 'BTC', 1, 100, 0, 1), tx('b', 'BTC', 3, 200, 1, 3), tx('s', 'BTC', 2, 250, 2, 2)], h = M.holdings(L, env('USDT', { how: 'avg' }), px({ BTC: [300, 290] }), now), r = h.rows[0];
 near(r.avg, 176, 'average price with fees'); near(r.q, 2, 'held'); near(r.real, 146, 'realised'); near(r.val, 600, 'value'); near(r.un, 600 - 352, 'unrealised'); near(h.T.gain, 146 + 248, 'total'); near(r.day, 20, 'the day: 2 × 10'); near(h.T.bought, 704, 'bought in all');
 /* order of entry does not matter, only the dates */
-near(M.holdings([L[2], L[1], L[0]], env('USDT'), px({ BTC: [300, 290] }), now).rows[0].real, 146, 'typed in another order');
+near(M.holdings([L[2], L[1], L[0]], env('USDT'), px({ BTC: [300, 290] }), now).rows[0].real, 196, 'typed in another order');
 /* selling more than held, also when a later purchase would cover it; exactly all is fine and leaves nothing */
 is(M.check([tx('b', 'BTC', 1, 100, 5), tx('s', 'BTC', 1.01, 100, 6)], env('USDT')).why, 'over', 'more than held'); is(M.check([tx('s', 'BTC', 1, 100, 1), tx('b', 'BTC', 1, 100, 2)], env('USDT')).why, 'over', 'sold before bought'); near(M.check([tx('b', 'BTC', 1, 100, 5), tx('s', 'BTC', 2, 100, 6)], env('USDT')).held, 1, 'says what was held');
 is(M.check([tx('b', 'BTC', 0.1, 100, 1), tx('b', 'BTC', 0.2, 100, 2), tx('s', 'BTC', 0.3, 100, 3)], env('USDT')), null, '0.1 + 0.2 can all be sold'); near(M.holdings([tx('b', 'BTC', 0.1, 100, 1), tx('b', 'BTC', 0.2, 100, 2), tx('s', 'BTC', 0.3, 100, 3)], env('USDT'), px({}), now).rows[0].q, 0, 'nothing left');
@@ -41,10 +46,10 @@ let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 214748364
 for (let k = 0; k < 300; k++) {
   const X = [], S = ['BTC', 'IR_GERAM18']; const held = { BTC: 0, IR_GERAM18: 0 };
   for (let i = 0; i < 25; i++) { const s = S[+(rnd() > 0.5)], sell = held[s] > 0 && rnd() > 0.55, q = sell ? held[s] * (rnd() > 0.8 ? 1 : rnd()) : 0.01 + rnd() * 5, p = (s === 'BTC' ? 100 : 5e6) * (0.5 + rnd()), f = rnd() > 0.5 ? q * p * 0.002 : 0; held[s] += sell ? -q : q; if (held[s] < 1e-9) held[s] = 0; X.push(tx(sell ? 's' : 'b', s, q, p, i, f)); }
-  const base = rnd() > 0.5 ? 'IRT' : 'USDT', P2 = { BTC: 130, IR_GERAM18: 7e6 }, H = M.holdings(X, env(base), px({ BTC: [130, 128], IR_GERAM18: [7e6, 6.9e6] }), now);
+  const base = rnd() > 0.5 ? 'IRT' : 'USDT', P2 = { BTC: 130, IR_GERAM18: 7e6 }, avg = k % 2 > 0, H = M.holdings(X, env(base, { how: avg ? 'avg' : '' }), px({ BTC: [130, 128], IR_GERAM18: [7e6, 6.9e6] }), now);
   const usd = (v, s, t) => s === 'BTC' ? v : v / toman(t), out = (u, t) => base === 'IRT' ? u * toman(t) : u;
   let val = 0, un = 0, re = 0, inn = 0, got = 0;
-  S.forEach(s => { let q = 0, c = 0; X.filter(x => x.s === s).forEach(x => { if (x.k === 'b') { const a = out(usd(x.q * x.p + x.f, s, x.t), x.t); q += x.q; c += a; inn += a; } else { const a = out(usd(x.q * x.p - x.f, s, x.t), x.t), part = c * x.q / q; got += a; re += a - part; c -= part; q -= x.q; if (q < 1e-9) q = c = 0; } }); const v = out(usd(q * P2[s], s, 0), 0); val += v; un += v - c; });
+  S.forEach(s => { let q = 0, c = 0, sold = 0; const buys = []; X.filter(x => x.s === s).forEach(x => { if (x.k === 'b') { const a = out(usd(x.q * x.p + x.f, s, x.t), x.t); buys.push([q + sold, q + sold + x.q, a / x.q]); q += x.q; c += a; inn += a; } else { const a = out(usd(x.q * x.p - x.f, s, x.t), x.t), part = avg ? c * x.q / q : buys.reduce((z, b) => z + Math.max(0, Math.min(b[1], sold + x.q) - Math.max(b[0], sold)) * b[2], 0); sold += x.q; got += a; re += a - part; c -= part; q -= x.q; if (q < 1e-9) q = c = 0; } }); const v = out(usd(q * P2[s], s, 0), 0); val += v; un += v - c; });
   near(H.T.val, val, 'random ' + k + ' value', 1e-6); near(H.T.un, un, 'random ' + k + ' unrealised', 1e-6); near(H.T.real, re, 'random ' + k + ' realised', 1e-6);
   near(H.T.gain, val + got - inn, 'random ' + k + ': profit = value + money back − money in', 1e-6);
 }

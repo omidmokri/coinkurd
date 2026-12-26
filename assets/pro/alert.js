@@ -69,7 +69,7 @@
   function fresh() { if (UNSAVED) return; var L = read(KA), G = read(KL); if (L) adopt(L); if (G) LOG = G; }
   function save() {
     var ok1 = S.set(KA, AL), ok2 = S.set(KL, LOG.slice(0, MAXLOG)); UNSAVED = !(ok1 && ok2);
-    LOG = LOG.slice(0, MAXLOG); paintViews();
+    LOG = LOG.slice(0, MAXLOG); paintViews(); if (window.ekAlerts) ekAlerts.sync();
   }
   function redraw() { A.cells().forEach(function (c) { if (c.ovl) c.ovl.update(); }); }
   function after() { syncSubs(); redraw(); }
@@ -223,9 +223,27 @@
     if (PCT[a.c] && a.mode !== 'once' && o.p > 0) a.base = o.p;     /* every n%: the next move counts from here */
     if (o.p > 0) a.px = o.p;
     var e = { t: now, id: a.id, sym: a.sym, msg: msg }; if (a.nm) e.nm = a.nm; if (o.p != null) e.p = o.p;
-    LOG.unshift(e); save(); after();
+    LOG.unshift(e); save(); after(); sendOut(a, o, now);
     ring(a, msg); if (a.st) A.emit('setupfire', a, o.p);
     return true;
+  }
+  /* «فضای من» and e-mail (assets/account/alerts.js). The firing gets the same name the server gives it (server/alerts/alerts.mjs, fire):
+     once: o · a candle: t + its time · otherwise the minute: e. So the two never make two of one */
+  function sendOut(a, o, now) {
+    var X = window.ekAlerts; if (!X || !(a.ib || a.em)) return; var t = Math.round(Math.min(o.at || now, now)), sec = secOf(barTF(a));
+    X.report(a, { t: t, p: o.p, s: !a.mode || a.mode === 'once' ? 'o' : o.bar != null ? 't' + o.bar : a.mode === 'bar' ? 't' + Math.floor(t / 1000 / sec) * sec : 'e' + Math.floor(t / 60000) });
+  }
+  function bare(s) { return String(s || '').replace(/[\u200e\u200f\u2060\u2066-\u2069]/g, '').replace(/\u00a0/g, ' ').trim(); }
+  if (window.ekAlerts) {
+    ekAlerts.words = function (a) {                          /* what the account needs of an alert: the condition, and how it reads */
+      var z = JSON.parse(JSON.stringify(a)); ['tx', 'spec', 'nm', 'msg', 'snd', 'sd', 'ts', 'nt'].forEach(function (k) { delete z[k]; }); z.from = a.from || a.at;
+      if (a.k === 'draw') { var q = drawingOf(a); if (!q || !LINES[q.k]) return null; z.d = { k: q.k, pts: q.pts.map(function (p) { return { t: p.t, p: p.p }; }), s: { l: q.s && q.s.l ? 1 : 0, r: q.s && q.s.r ? 1 : 0 } }; }
+      return { a: z, ct: bare(condText(a)), sn: bare(P.pair(a.sym)) };
+    };
+    ekAlerts.on(function (w) {
+      if (w && w.refused) w.refused.forEach(function (x) { var a = byId(x[0]); if (a) A.toast(T(x[1] === 'full' ? 'al_nFull' : 'al_nBad', { c: name(a.sym) + ' ' + condText(a), n: A.loc((ekAlerts.now() || {}).max || 50) })); });
+      if (w === 'info') paintViews();
+    });
   }
   /* a crossing nobody could be told of in time: into the log, quietly, and the alert goes on waiting */
   var MISSN = 0, MISST = 0;
@@ -490,6 +508,9 @@
     });
   }
   function keepSg(a, t) { if (!LEAD) return; fresh(); var z = byId(a.id); if (z) { z.sg = t; save(); } }
+
+  /* the same rules for the checking service on Omid's server (server/alerts/alerts.mjs loads this very file) */
+  P._alertCore = { hit: hitOf, bars: hitBars, late: lateOK, gap: gapTF, barTF: barTF, sec: secOf, ticking: ticking, STATE: STATE, PCT: PCT, KOK: KOK };
 
   /* expiry: an alert with an end date switches itself off */
   function sweep() {

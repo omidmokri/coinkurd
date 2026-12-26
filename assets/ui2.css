@@ -1,4 +1,4 @@
-/* entekhab.net — interface v2, the engine under interface v3. Loaded only when <html> carries .ek-v2 (the switch is in scripts/chrome.py, UI2).
+/* Author: Omid Dabbaghchi Mokri · entekhab.net — interface v2, the engine under interface v3. Loaded only when <html> carries .ek-v2 (the switch is in scripts/chrome.py, UI2).
    It restyles the shared chrome (#ekh header, #ekb tab bar) and adds the full-screen menu (#ekm) and, on the homepage,
    the section index (.ekd) with its full-screen panel (#ekp). Nothing here removes content: every link and section stays in the page.
 
@@ -261,36 +261,37 @@ html.ekh-c5 #ekh .ek-mi[data-k=sec],html.ekh-c5 #ekh .ek-mi[data-k=games]{displa
 html.ekh-c6 #ekh .ek-mi[data-k=data],html.ekh-c6 #ekh .ek-mi[data-k=reality]{display:none!important}
 html.ekh-c4 #ekh .ek-appb{width:38px!important;padding:0!important;justify-content:center}html.ekh-c4 #ekh .ek-appb .ek-i{display:none!important}
 /* the same steps for the first paint, before fit() has measured (html.ekh-f): widths read from fit() itself for Persian, Kurdish and English, the longest
-   labels standing in for every other language, so the header is drawn once instead of folding in front of the reader. Omid Dabbaghchi Mokri, 2026-12-25 */
+   labels standing in for every other language, so the header is drawn once instead of folding in front of the reader
+   (read again 2026-12-26, when the price got its fixed place in nx.css). Omid Dabbaghchi Mokri, 2026-12-25 */
 /* …and the language row as it will stand: two of its four names live inside the globe, which comes with the list of languages (assets/i18n.js); its place is kept */
 html.ek-v2:is(:not(.ekh-f),.ekh-s) #ekh .ek-lang>[data-l=fa],html.ek-v2:is(:not(.ekh-f),.ekh-s) #ekh .ek-lang>[data-l=ar]{display:none}
 html.ek-v2:is(:not(.ekh-f),.ekh-s):not(.ekh-g) #ekh .ek-lang::before{content:"";flex:none;width:50px}
-@media (min-width:1181px) and (max-width:1504px){html[lang=fa]:not(.ekh-f) #ekh .ek-lang{display:none!important}html[lang=fa]:not(.ekh-f) #ekh .ek-lg1{display:grid!important}}
-@media (min-width:1181px) and (max-width:1204px),(min-width:1241px) and (max-width:1264px),(min-width:1337px) and (max-width:1348px){html[lang=fa]:not(.ekh-f) #ekh .ek-meb{display:none!important}}
-@media (min-width:1181px) and (max-width:1204px),(min-width:1241px) and (max-width:1264px),(min-width:1337px) and (max-width:1348px){html[lang=fa]:not(.ekh-f) #ekh .ek-mi[data-k=more]{display:none!important}}
-@media (min-width:1181px) and (max-width:1204px),(min-width:1241px) and (max-width:1264px){html[lang=fa]:not(.ekh-f) #ekh .ek-appb{width:38px!important;padding:0!important;justify-content:center}html[lang=fa]:not(.ekh-f) #ekh .ek-appb .ek-i{display:none!important}}
-@media (min-width:1181px) and (max-width:1204px){html[lang=fa]:not(.ekh-f) #ekh .ek-mi:is([data-k=sec],[data-k=games]){display:none!important}}
-@media (min-width:1181px) and (max-width:1648px){html[lang=ckb]:not(.ekh-f) #ekh .ek-lang{display:none!important}html[lang=ckb]:not(.ekh-f) #ekh .ek-lg1{display:grid!important}}
-@media (min-width:1181px) and (max-width:1324px),(min-width:1337px) and (max-width:1408px),(min-width:1421px) and (max-width:1456px){html[lang=ckb]:not(.ekh-f) #ekh .ek-meb{display:none!important}}
-@media (min-width:1181px) and (max-width:1324px),(min-width:1337px) and (max-width:1408px){html[lang=ckb]:not(.ekh-f) #ekh .ek-mi[data-k=more]{display:none!important}}
-@media (min-width:1181px) and (max-width:1324px),(min-width:1337px) and (max-width:1372px){html[lang=ckb]:not(.ekh-f) #ekh .ek-appb{width:38px!important;padding:0!important;justify-content:center}html[lang=ckb]:not(.ekh-f) #ekh .ek-appb .ek-i{display:none!important}}
-@media (min-width:1181px) and (max-width:1240px){html[lang=ckb]:not(.ekh-f) #ekh .ek-mi:is([data-k=sec],[data-k=games]){display:none!important}}
-@media (min-width:1181px) and (max-width:1656px){html[lang=ar]:not(.ekh-f) #ekh .ek-lang{display:none!important}html[lang=ar]:not(.ekh-f) #ekh .ek-lg1{display:grid!important}}
-@media (min-width:1181px) and (max-width:1200px),(min-width:1241px) and (max-width:1472px){html[lang=ar]:not(.ekh-f) #ekh .ek-meb{display:none!important}}
-@media (min-width:1181px) and (max-width:1200px),(min-width:1241px) and (max-width:1428px){html[lang=ar]:not(.ekh-f) #ekh .ek-mi[data-k=more]{display:none!important}}
-@media (min-width:1181px) and (max-width:1200px),(min-width:1241px) and (max-width:1376px){html[lang=ar]:not(.ekh-f) #ekh .ek-appb{width:38px!important;padding:0!important;justify-content:center}html[lang=ar]:not(.ekh-f) #ekh .ek-appb .ek-i{display:none!important}}
-@media (min-width:1181px) and (max-width:1200px){html[lang=ar]:not(.ekh-f) #ekh .ek-mi:is([data-k=sec],[data-k=games]){display:none!important}}
-@media (min-width:1181px) and (max-width:1768px){html:not([lang=fa],[lang=ckb],[lang=ar],.ekh-f) #ekh .ek-lang{display:none!important}html:not([lang=fa],[lang=ckb],[lang=ar],.ekh-f) #ekh .ek-lg1{display:grid!important}}
-@media (min-width:1181px) and (max-width:1660px){html:not([lang=fa],[lang=ckb],[lang=ar],.ekh-f) #ekh .ek-meb{display:none!important}}
-@media (min-width:1181px) and (max-width:1540px),(min-width:1565px) and (max-width:1612px){html:not([lang=fa],[lang=ckb],[lang=ar],.ekh-f) #ekh .ek-mi[data-k=more]{display:none!important}}
-@media (min-width:1181px) and (max-width:1480px){html:not([lang=fa],[lang=ckb],[lang=ar],.ekh-f) #ekh .ek-appb{width:38px!important;padding:0!important;justify-content:center}html:not([lang=fa],[lang=ckb],[lang=ar],.ekh-f) #ekh .ek-appb .ek-i{display:none!important}}
-@media (min-width:1181px) and (max-width:1384px){html:not([lang=fa],[lang=ckb],[lang=ar],.ekh-f) #ekh .ek-mi:is([data-k=sec],[data-k=games]){display:none!important}}
+@media (min-width:1181px) and (max-width:1532px),(min-width:1561px) and (max-width:1584px){html[lang=fa]:not(.ekh-f) #ekh .ek-lang{display:none!important}html[lang=fa]:not(.ekh-f) #ekh .ek-lg1{display:grid!important}}
+@media (min-width:1181px) and (max-width:1228px),(min-width:1241px) and (max-width:1292px),(min-width:1331px) and (max-width:1380px){html[lang=fa]:not(.ekh-f) #ekh .ek-meb{display:none!important}}
+@media (min-width:1181px) and (max-width:1228px),(min-width:1241px) and (max-width:1292px),(min-width:1331px) and (max-width:1380px){html[lang=fa]:not(.ekh-f) #ekh .ek-mi[data-k=more]{display:none!important}}
+@media (min-width:1181px) and (max-width:1228px),(min-width:1241px) and (max-width:1292px){html[lang=fa]:not(.ekh-f) #ekh .ek-appb{width:38px!important;padding:0!important;justify-content:center}html[lang=fa]:not(.ekh-f) #ekh .ek-appb .ek-i{display:none!important}}
+@media (min-width:1181px) and (max-width:1228px){html[lang=fa]:not(.ekh-f) #ekh .ek-mi:is([data-k=sec],[data-k=games]){display:none!important}}
+@media (min-width:1181px) and (max-width:1672px){html[lang=ckb]:not(.ekh-f) #ekh .ek-lang{display:none!important}html[lang=ckb]:not(.ekh-f) #ekh .ek-lg1{display:grid!important}}
+@media (min-width:1181px) and (max-width:1480px){html[lang=ckb]:not(.ekh-f) #ekh .ek-meb{display:none!important}}
+@media (min-width:1181px) and (max-width:1432px){html[lang=ckb]:not(.ekh-f) #ekh .ek-mi[data-k=more]{display:none!important}}
+@media (min-width:1181px) and (max-width:1396px){html[lang=ckb]:not(.ekh-f) #ekh .ek-appb{width:38px!important;padding:0!important;justify-content:center}html[lang=ckb]:not(.ekh-f) #ekh .ek-appb .ek-i{display:none!important}}
+@media (min-width:1181px) and (max-width:1264px){html[lang=ckb]:not(.ekh-f) #ekh .ek-mi:is([data-k=sec],[data-k=games]){display:none!important}}
+@media (min-width:1181px) and (max-width:1680px){html[lang=ar]:not(.ekh-f) #ekh .ek-lang{display:none!important}html[lang=ar]:not(.ekh-f) #ekh .ek-lg1{display:grid!important}}
+@media (min-width:1181px) and (max-width:1224px),(min-width:1241px) and (max-width:1504px){html[lang=ar]:not(.ekh-f) #ekh .ek-meb{display:none!important}}
+@media (min-width:1181px) and (max-width:1224px),(min-width:1241px) and (max-width:1460px){html[lang=ar]:not(.ekh-f) #ekh .ek-mi[data-k=more]{display:none!important}}
+@media (min-width:1181px) and (max-width:1224px),(min-width:1241px) and (max-width:1408px){html[lang=ar]:not(.ekh-f) #ekh .ek-appb{width:38px!important;padding:0!important;justify-content:center}html[lang=ar]:not(.ekh-f) #ekh .ek-appb .ek-i{display:none!important}}
+@media (min-width:1181px) and (max-width:1224px){html[lang=ar]:not(.ekh-f) #ekh .ek-mi:is([data-k=sec],[data-k=games]){display:none!important}}
+@media (min-width:1181px) and (max-width:1804px){html:not([lang=fa],[lang=ckb],[lang=ar],.ekh-f) #ekh .ek-lang{display:none!important}html:not([lang=fa],[lang=ckb],[lang=ar],.ekh-f) #ekh .ek-lg1{display:grid!important}}
+@media (min-width:1181px) and (max-width:1696px){html:not([lang=fa],[lang=ckb],[lang=ar],.ekh-f) #ekh .ek-meb{display:none!important}}
+@media (min-width:1181px) and (max-width:1648px){html:not([lang=fa],[lang=ckb],[lang=ar],.ekh-f) #ekh .ek-mi[data-k=more]{display:none!important}}
+@media (min-width:1181px) and (max-width:1516px){html:not([lang=fa],[lang=ckb],[lang=ar],.ekh-f) #ekh .ek-appb{width:38px!important;padding:0!important;justify-content:center}html:not([lang=fa],[lang=ckb],[lang=ar],.ekh-f) #ekh .ek-appb .ek-i{display:none!important}}
+@media (min-width:1181px) and (max-width:1420px){html:not([lang=fa],[lang=ckb],[lang=ar],.ekh-f) #ekh .ek-mi:is([data-k=sec],[data-k=games]){display:none!important}}
+@media (min-width:1181px) and (max-width:1208px){html:not([lang=fa],[lang=ckb],[lang=ar],.ekh-f) #ekh .ek-mi:is([data-k=data],[data-k=reality]){display:none!important}}
 /* the live market's app button is small already (assets/pro/pro.css), so its header needs fewer steps (measured 2026-12-26, Omid Dabbaghchi Mokri) */
-@media (min-width:1437px) and (max-width:1504px){html:has(#pro)[lang=fa]:not(.ekh-f) #ekh .ek-lang{display:flex!important}html:has(#pro)[lang=fa]:not(.ekh-f) #ekh .ek-lg1{display:none!important}}
-@media (min-width:1331px) and (max-width:1348px){html:has(#pro)[lang=fa]:not(.ekh-f) #ekh .ek-mi[data-k=more]{display:block!important}}
-@media (min-width:1501px) and (max-width:1648px){html:has(#pro)[lang=ckb]:not(.ekh-f) #ekh .ek-lang{display:flex!important}html:has(#pro)[lang=ckb]:not(.ekh-f) #ekh .ek-lg1{display:none!important}}
-@media (min-width:1331px) and (max-width:1456px){html:has(#pro)[lang=ckb]:not(.ekh-f) #ekh .ek-mi[data-k=more]{display:block!important}}
-@media (min-width:1421px) and (max-width:1456px){html:has(#pro)[lang=ckb]:not(.ekh-f) #ekh .ek-meb{display:grid!important}}
-@media (min-width:1493px) and (max-width:1660px){html:has(#pro):not([lang=fa],[lang=ckb],[lang=ar],.ekh-f) #ekh .ek-meb{display:grid!important}}
-@media (min-width:1665px) and (max-width:1700px){html:has(#pro):not([lang=fa],[lang=ckb],[lang=ar],.ekh-f) #ekh .ek-lang{display:flex!important}html:has(#pro):not([lang=fa],[lang=ckb],[lang=ar],.ekh-f) #ekh .ek-lg1{display:none!important}}
-@media (min-width:1453px) and (max-width:1612px){html:has(#pro):not([lang=fa],[lang=ckb],[lang=ar],.ekh-f) #ekh .ek-mi[data-k=more]{display:block!important}}
+@media (min-width:1465px) and (max-width:1532px),(min-width:1561px) and (max-width:1584px){html:has(#pro)[lang=fa]:not(.ekh-f) #ekh .ek-lang{display:flex!important}html:has(#pro)[lang=fa]:not(.ekh-f) #ekh .ek-lg1{display:none!important}}
+@media (min-width:1331px) and (max-width:1380px){html:has(#pro)[lang=fa]:not(.ekh-f) #ekh .ek-mi[data-k=more]{display:block!important}}
+@media (min-width:1513px) and (max-width:1560px),(min-width:1573px) and (max-width:1672px){html:has(#pro)[lang=ckb]:not(.ekh-f) #ekh .ek-lang{display:flex!important}html:has(#pro)[lang=ckb]:not(.ekh-f) #ekh .ek-lg1{display:none!important}}
+@media (min-width:1349px) and (max-width:1432px){html:has(#pro)[lang=ckb]:not(.ekh-f) #ekh .ek-mi[data-k=more]{display:block!important}}
+@media (min-width:1421px) and (max-width:1480px){html:has(#pro)[lang=ckb]:not(.ekh-f) #ekh .ek-meb{display:grid!important}}
+@media (min-width:1533px) and (max-width:1560px),(min-width:1597px) and (max-width:1696px){html:has(#pro):not([lang=fa],[lang=ckb],[lang=ar],.ekh-f) #ekh .ek-meb{display:grid!important}}
+@media (min-width:1489px) and (max-width:1648px){html:has(#pro):not([lang=fa],[lang=ckb],[lang=ar],.ekh-f) #ekh .ek-mi[data-k=more]{display:block!important}}

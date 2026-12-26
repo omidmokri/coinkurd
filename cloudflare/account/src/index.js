@@ -20,6 +20,7 @@ import * as S from './store.js';
 import { verifyRegistration, verifyAssertion } from './webauthn.js';
 import { message as siweMessage, recover, checksum } from './siwe.js';
 import { checkLogin } from './telegram.js';
+import { alerts, sweep as sweepAlerts } from './alerts.js';
 import Merge from '../../../assets/account/merge.js';
 
 const SID = '__Host-eks', FID = '__Host-ekf';
@@ -253,6 +254,13 @@ async function api(req, env, ctx, url) {
   let m = path.match(/^\/v1\/auth\/(github|google)\/(start|callback)$/);
   if (m && method === 'GET') return m[2] === 'start' ? oauthStart(req, env, m[1], url) : oauthCallback(req, env, ctx, m[1], url);
 
+  // the chart's alerts to «فضای من» and to e-mail: their own file, with its own checks of who is calling
+  if (path === '/v1/alerts' || path.startsWith('/v1/alerts/')) {
+    const p = alerts(S, req, env, url, { reply, body, mustWho, ipOf, Fail, origins: c.origins });
+    ctx.waitUntil(p.catch(() => null));               // a page that is closed at that moment does not leave a firing half written
+    return p;
+  }
+
   // everything else is fetch() from the site
   if (method === 'POST') {
     const o = req.headers.get('origin');
@@ -479,7 +487,7 @@ async function sendMail(env, to, link, lang) {
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
-    if (Math.random() < 0.02) ctx.waitUntil(S.sweep(env).catch(() => null));
+    if (Math.random() < 0.02) ctx.waitUntil(S.sweep(env).then(() => sweepAlerts(env)).catch(() => null));
     if (url.pathname === '/' || url.pathname === '/health')
       return new Response('entekhab.net account service\n', { headers: { 'content-type': 'text/plain; charset=utf-8', ...SEC } });
     try {

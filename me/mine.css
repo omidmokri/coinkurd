@@ -207,3 +207,9 @@
 .mx-q>[hidden]{display:none}   /* the day's line stands in the page in three languages, one is shown (scripts/prefill.py) */
 /* a reader who is signed in has only the small button there (html.ek-in is set in the page, before the first picture) */
 .ek-in .mx-hr:not(.mx-none):not(:has(.ek-ac-out,.ek-ac-top)){min-height:46px}
+/* the chart alerts' inbox (inbox.js, Omid Dabbaghchi Mokri) */
+#ekInbox:empty{display:none}#ekInbox{margin-bottom:14px}.ib-stop{margin-bottom:12px}.ib-n{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;margin-inline-start:6px;border-radius:99px;background:var(--o);color:#1b0d00;font-size:.74rem;font-weight:800}
+.mx-tabs button.on .ib-n{background:#1b0d00;color:#ffc46b}.ib-l{list-style:none;margin:10px 0 0;padding:0;max-height:560px;overflow:auto}.ib-i{display:flex;gap:10px;align-items:flex-start;padding:12px 8px;border-bottom:1px solid var(--line);border-radius:12px}.ib-i:last-child{border-bottom:0}
+.ib-i.nw{background:rgba(247,147,26,.07)}.ib-i>img{flex:none;border-radius:50%;margin-top:2px}.ib-b{flex:1;min-width:0}.ib-h{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ib-h small,.ib-f{color:var(--mute);font-size:.76rem}.ib-b p{margin:3px 0;font-size:.9rem;line-height:1.7;overflow-wrap:anywhere}.ib-b .ib-m{color:var(--mute)}
+.ib-a{flex:none;display:flex;gap:6px;align-items:center}.ib-a .mn-lk{padding:8px 4px}.ib-mail{margin-top:14px;padding-top:4px;border-top:1px solid var(--line)}.ib-mf{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.ib-mf input{flex:1 1 200px;min-width:0;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#000;color:var(--ink);font:inherit}
+@media(max-width:560px){.ib-i{flex-wrap:wrap}.ib-b{flex:1 1 calc(100% - 40px)}.ib-a{width:100%;justify-content:flex-end}}

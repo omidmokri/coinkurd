@@ -230,7 +230,40 @@ for sc, tf in ((eag(W0, DAY, Buy=1), "1d"), (eag(W0, 7 * DAY, **{"BK Sell": 1}),
     if sc["p"][1]["v"][-5]: ok(len(sent) == k0, "an old mark is never posted"); continue
     w = sent[-1][0]; ok(len(sent) == k0 + 1 and "0.29" in w and "عددی نمیده" in w and ("هفتگی" in w) == (tf == "1w") and "None" not in w and "حد ضرر: <b>" not in w, "Eagle " + tf + " once, and it says there is no stop and no exit")
 B.fits_candle = fc
-ok(len(B.FIFTEEN) == 15 and all(c in B.COINS for c in B.FIFTEEN + B.NINE) and [k for k in B.Scan(D4).keys if k[0] == B.EAGLE] == [(B.EAGLE, c, tf) for tf in ("1w", "1d") for c in B.FIFTEEN], "fifteen coins, the week and the day")
+ek = B.Scan(D4).keys
+ok(len(B.FIFTEEN) == 15 and all(c in B.COINS for c in B.FIFTEEN + B.NINE + B.MORE) and {k for k in ek if k[0] == B.EAGLE} == {(B.EAGLE, c, tf) for tf in ("1w", "1d") for c in B.FIFTEEN + B.MORE if c != B.GOLD} and len(ek) == len(set(ek)), "Eagle: the fifteen and the added markets, the week and the day, each once")
+ok(all((i, s_, tf) in ek for i in (B.ROJ, B.RSI, B.MOKRI) for s_ in B.NINE + B.MORE for tf in ("15m", "1h", "4h", "1d") if (i, s_, tf) not in B.OFF), "every strategy on every market and timeframe")
+# ---- added markets: from their own day on; the server is asked cheaply; gold's own candles
+home5 = tempfile.mkdtemp(); json.dump({"since": 1, "sent": {}, "pos": {}, "later": {}, "esince": 1, "eagle": 1}, open(os.path.join(home5, "ledger.json"), "w")); D5 = B.Desk(home5, post, edit, told.append)
+D5.d["on"]["UNI"] = D5.d["on"]["NEAR"] = 5000.0
+ok([D5.since({"ind": i, "sym": c}) for i, c in ((B.ROJ, "UNI"), (B.ROJ, "BTC"), (B.EAGLE, "UNI"), (B.EAGLE, "NEAR"), (B.RSI, "NEAR"))] == [5000.0, 1, 5000.0, 1, 5000.0], "an added market begins the moment it is switched on")
+tags = []; S5 = B.Scan(D5); S5.keys = [(B.ROJ, "UNI", "1h")]
+S5.round(t1 + 2 * H, get=lambda *k: tags.append("too soon")); ok(tags == [], "an added market is not read on 1 hour before the engine has it on its list")
+class St:
+    def json(self): return {"deep": {"more": {"syms": ["UNI", B.GOLD], "m15": False}}}
+rq, B.requests.get = B.requests.get, lambda *a, **k: St(); S5.ask(t1); B.requests.get = rq
+ok(D5.d["on"].get(f"{B.ROJ}|UNI|1h") == t1 and D5.since({"ind": B.ROJ, "sym": "UNI", "tf": "1h"}) == t1 and D5.since({"ind": B.ROJ, "sym": "UNI", "tf": "4h"}) == 5000.0, "and begins there the moment it is")
+ok(S5.open((B.RSI, B.GOLD, "15m")) and not S5.open((B.MOKRI, "UNI", "15m")) and S5.open((B.MOKRI, "UNI", "4h")) and S5.open((B.MOKRI, "BTC", "15m")) and not S5.open((B.RSI, "INJ", "1h")), "each market and timeframe by the engine's own list")
+ok(not [k for k in ek if k[1] == B.GOLD and (k[0] in (B.MOKRI, B.EAGLE) or k[2] == "1d" or k[0] == B.RSI and k[2] == "4h")] and (B.ROJ, B.GOLD, "4h") in ek, "gold only where its trades are TradingView's"); pic = dict(sc_of([], last=t1), etag="a")
+def get5(i, s_, tf, tag): tags.append(tag); return True if tag == "a" else pic
+S5.round(t1 + 2 * H + 5, get=get5); n1 = S5.due[S5.keys[0]][0]; S5.round(n1, get=get5); n2 = S5.due[S5.keys[0]][0]; S5.round(t1 + 3 * H - 5, get=get5)
+ok(tags == [None, "a", "a"] and n1 == t1 + 2 * H + 35 and n2 == n1 + 30 and S5.due[S5.keys[0]][0] == t1 + 3 * H + 4, "an unchanged picture is asked for with its tag, often after the close and again at the next one")
+# a run on closed candles: a trade on its last candle goes out at once, one of a run with the candle still open waits
+for made, want in ((t1 + H + 60, True), (t1 + 60, False)):
+    got = []; S6 = B.Scan(D5); S6.desk = types.SimpleNamespace(d=D5.d, jobs={}, offer=lambda xs, now: got.extend(xs)); S6.keys = [(B.RSI, "XRP", "1h")]
+    S6.round(t1 + H + 90, get=lambda *k: dict(sc_of([T(t1, "RL", 5)], last=t1), etag=f'"s{int(made)}-9"'))
+    ok(bool(got) == want and B.shut_run(dict(sc_of([], last=t1), etag=f'"s{int(made)}-9"'), "1h") == want, "a trade on the last candle: " + ("settled, sent at once" if want else "that candle was open, not sent"))
+gx = W0 - 2 * 3600; g4 = {"x": [gx - 14400 * 60, 60] + [240] * 60}
+ok(B.bar_of(gx + 100, "4h", g4) == gx and B.bar_of(gx + 14400 * 2 + 5, "4h", g4) == gx + 14400 * 2 and B.bar_of(gx - 14399, "4h", g4) == gx - 14400, "gold's four hours begin at 22:00")
+class R5:
+    ok = True
+    def json(self): return {"k": [[(gx) * 1000, "10", "10", "10", "10", "0", 1], [(gx + 14400) * 1000, "10", "12", "9", "11", "0", 1]]}
+rg, B.requests.get = B.requests.get, lambda *a, **k: R5()
+gd = lambda bar, p, **k: dict({"sym": B.GOLD, "tf": "4h", "bar": bar, "price": p, "kind": "entry", "ind": B.ROJ}, **k)
+ok([B.fits_gold(gd(gx, 10)), B.fits_gold(gd(gx + 14400, 11)), B.fits_gold(gd(gx + 14400, 13, ind=B.RSI)), B.fits_gold(gd(gx + 28800, 11))] == [False, True, False, None], "gold: a candle that never moved carries no signal, a price must lie on its candle")
+B.requests.get = rg
+w = B.words(dict(B.events(B.ROJ, B.GOLD, "4h", {"x": [t1, 60, 240], "TR": [T(t1, "MKL", 5)]}, t1 + 9 * H)[0]), None, None)
+ok("طلا" in w and "XAU/USD" in w and "Dukascopy" in w and "USDT" not in w and "s=FX_XAUUSD" in w, "gold's words name the ounce and the source")
 # ---- the direction of every line
 for w in (q[0] for q in sent):
     for q in vis(w).split("\n"):
