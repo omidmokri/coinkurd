@@ -13277,6 +13277,10 @@
 "e2ae932cb9",
 "Från {p}: utlöses vid {t}."
 ],
+"pe_acc": [
+"8f28343e9c",
+"Dina skript lagras på ditt eget konto och öppnas på vilken dator som helst som du loggar in på"
+],
 "pe_add": [
 "4af853adfa",
 "Lägg till i diagram"
@@ -13284,6 +13288,10 @@
 "pe_added": [
 "dc3277d644",
 "Tillagd i diagrammet"
+],
+"pe_clearLog": [
+"233a4a9313",
+"Rensa konsolen"
 ],
 "pe_compiled": [
 "4c8cfe717c",
@@ -13305,9 +13313,25 @@
 "355d7012e6",
 "Ta bort skriptet"
 ],
+"pe_delAcc": [
+"5149b06b7f",
+"Det tas bort från ditt konto och från dina andra enheter också."
+],
+"pe_delQ": [
+"81b37b15f7",
+"Ta bort “{n}”? Detta kan inte ångras."
+],
+"pe_delY": [
+"f6fdbe48dc",
+"Ta bort"
+],
 "pe_deleted": [
 "5063129b21",
 "Skriptet borttaget"
+],
+"pe_deletedN": [
+"7679e6d695",
+"Borttaget: {n}"
 ],
 "pe_discard": [
 "2630168381",
@@ -13317,9 +13341,41 @@
 "29267269c0",
 "Osparade ändringar"
 ],
+"pe_dl": [
+"b5b0284a0d",
+"Ladda ner som fil"
+],
 "pe_ex": [
 "eb01bf04c9",
 "Exempel"
+],
+"pe_f_full": [
+"21bd2f72a8",
+"Det finns inget utrymme kvar för fler skript. Ta bort några gamla först."
+],
+"pe_f_long": [
+"d5ec607bdb",
+"Skriptet är för långt för att sparas"
+],
+"pe_f_many": [
+"ce3ca33d6a",
+"Du har {n} skript, vilket är det maximala antalet som kan behållas. Ta bort ett först."
+],
+"pe_f_store": [
+"f1f278e432",
+"Webbläsaren tillät inte sparande (lagringsutrymmet är fullt eller blockerat)"
+],
+"pe_fullT": [
+"3e215c00fa",
+"Ditt konto har inget utrymme kvar. Ta bort gamla skript och spara sedan igen."
+],
+"pe_guest": [
+"bff431137e",
+"Sparar endast i denna webbläsare."
+],
+"pe_guestL": [
+"bed61ceb65",
+"Du är inte inloggad, så dessa skript finns endast i den här webbläsaren. När du loggar in under Mitt utrymme flyttas alla till ditt konto."
 ],
 "pe_local": [
 "27fb7f06c0",
@@ -13333,6 +13389,10 @@
 "4bab2d8fe1",
 "Mer"
 ],
+"pe_nameT": [
+"a3be21fc84",
+"Skriptets namn"
+],
 "pe_newInd": [
 "937416e462",
 "Ny indikator"
@@ -13341,25 +13401,97 @@
 "2639c877fd",
 "Ny strategi"
 ],
+"pe_newer": [
+"470ea14315",
+"“{n}” ändrades på en annan enhet; den nyare texten är öppen"
+],
 "pe_none": [
 "cd09458643",
 "Inga sparade skript än"
+],
+"pe_off": [
+"46f66d1653",
+"Ta bort från diagrammet"
+],
+"pe_offT": [
+"c31e576c58",
+"Ingen anslutning. Skriptet är säkert i denna webbläsare och laddas upp automatiskt senare."
+],
+"pe_open": [
+"1f1da6ab0f",
+"Öppna skript"
+],
+"pe_pos": [
+"3cce2f295b",
+"Rad {l}, Kol {c}"
+],
+"pe_recent": [
+"cc5bc923e8",
+"Senast använda"
 ],
 "pe_ref": [
 "055bbbb91a",
 "Språkreferens"
 ],
+"pe_rename": [
+"d3f4cb898f",
+"Byt namn"
+],
+"pe_sAcc": [
+"01dbc43e4b",
+"Sparat på ditt konto"
+],
+"pe_sFull": [
+"2c80d8ccf6",
+"Sparat endast här: kontot är fullt"
+],
+"pe_sGoing": [
+"b73be7c812",
+"Sparar till ditt konto..."
+],
+"pe_sHere": [
+"87222e82bf",
+"Sparat på den här enheten"
+],
+"pe_sOff": [
+"9b6a78bbb4",
+"Sparat här, skickas till ditt konto när du är online"
+],
 "pe_save": [
 "0b80b10455",
 "Spara (Ctrl+S)"
+],
+"pe_saveAs": [
+"f313a0b181",
+"Spara som"
+],
+"pe_saveB": [
+"efc007a393",
+"Spara"
+],
+"pe_savedN": [
+"acde9d4def",
+"Sparat: {n}"
+],
+"pe_signin": [
+"43e6e2f6f4",
+"Logga in för att spara dem på ditt konto"
 ],
 "pe_strat": [
 "892ec00247",
 "Strategin körs i strategitestaren under diagrammet"
 ],
+"pe_twin": [
+"00469575fe",
+"andra kopian: den redigerades på två enheter"
+],
 "pe_unsaved": [
 "29267269c0",
 "Osparade ändringar"
+],
+"pe_unsaved1": [
+"2ab06e252c",
+"Osparad"
 ],
 "pe_untitled": [
 "4f44533ab9",
@@ -14032,6 +14164,198 @@
 "ps_volat": [
 "d43573e430",
 "Mest volatil"
+],
+"px_arg": [
+"6d457f9a4d",
+"{0}: ingen parameter med namnet “{1}”"
+],
+"px_argn": [
+"fcf7d47b46",
+"{0}: för många argument"
+],
+"px_arrmax": [
+"750d8170bc",
+"En matris kan inte innehålla fler än 100 000 värden"
+],
+"px_assign": [
+"2e17ec8ca7",
+"“{0}” är inte deklarerad: använd “=” första gången och “:=” därefter"
+],
+"px_big": [
+"d0240e5b91",
+"Skriptet är för stort för att köras"
+],
+"px_block": [
+"2e88e8913f",
+"Ett indenterat block (4 mellanslag) förväntas efter denna rad"
+],
+"px_brk": [
+"d28dec0167",
+"“{0}” kan endast användas inne i en loop"
+],
+"px_char": [
+"f74d991277",
+"Oväntat tecken “{0}”"
+],
+"px_eol": [
+"2b09e53a81",
+"Raden tar slut för tidigt"
+],
+"px_every": [
+"101cd4cfbf",
+"{0} körs endast på vissa ljusstakar här, så den räknar bara dem. Beräkna detta på en egen rad, utanför “if”, och använd resultatet"
+],
+"px_expect": [
+"abe9c04456",
+"Förväntade “{0}” men hittade “{1}”"
+],
+"px_expr": [
+"d441c0d1f1",
+"Ett värde förväntas här, hittade “{0}”"
+],
+"px_field": [
+"f840ddc8b1",
+"Inget fält med namnet “{0}”"
+],
+"px_fn": [
+"234fad5b3f",
+"Kunde inte hitta funktionen eller funktionsreferensen “{0}”"
+],
+"px_funds": [
+"79ce19b621",
+"Inte tillräckligt med pengar för vissa ordrar: de hoppades över eftersom strategins eget kapital inte täckte dem"
+],
+"px_idx": [
+"52aaaede6d",
+"Index {0} är utanför gränserna, storleken är {1}"
+],
+"px_indent": [
+"389ef87478",
+"Felaktig indentering: ett block indenteras med 4 mellanslag eller ett tabustecken"
+],
+"px_inp": [
+"20e7de1cbe",
+"indata: standardvärdet saknas"
+],
+"px_intern": [
+"11462d088c",
+"Skriptet kunde inte köras: {0}"
+],
+"px_len": [
+"74e7eec4ae",
+"{0}: längden måste vara 1 eller mer"
+],
+"px_lib": [
+"bf16aa2ee7",
+"import är inte tillgängligt här: lägg bibliotekets funktioner direkt i skriptet"
+],
+"px_load": [
+"1bdf537d8d",
+"Skriptmotorn kunde inte laddas. Ladda om sidan."
+],
+"px_long": [
+"cfaf74f148",
+"Skriptet är för långt"
+],
+"px_loop": [
+"de5ed98885",
+"En loop tar för lång tid (över 500 ms på en stapel)"
+],
+"px_matdim": [
+"f465c67e67",
+"Matrisernas storlekar matchar inte"
+],
+"px_mem": [
+"6a77c8b6cc",
+"Skriptet behöver för mycket minne"
+],
+"px_miss": [
+"fc98f21fd3",
+"{0}: värdet för “{1}” saknas"
+],
+"px_nahist": [
+"c078f154a3",
+"Historikindexet kan inte vara negativt eller na"
+],
+"px_name": [
+"da7d024ca7",
+"Odeklarerad identifierare “{0}”"
+],
+"px_naobj": [
+"2999b6693d",
+"Objektet är na, “{0}” kan inte läsas"
+],
+"px_no": [
+"816c52fd2b",
+"Nej"
+],
+"px_nodecl": [
+"5dae5568a1",
+"Skriptet behöver en indikator()- eller strategy()-rad"
+],
+"px_nodraw": [
+"ac48ff5a11",
+"Skriptet ritar inget: det behöver minst ett plot(), plotshape(), line, label, box, table eller strategy order"
+],
+"px_notobj": [
+"64fc61f6d2",
+"“{0}” kan inte användas på detta värde"
+],
+"px_opt": [
+"5cad890bf8",
+"indata: standardvärdet finns inte i listan över alternativ"
+],
+"px_plots": [
+"c7d13886b0",
+"För många grafer: ett skript kan ha {0}"
+],
+"px_recur": [
+"fae9a41c46",
+"En funktion kan inte anropa sig själv"
+],
+"px_redecl": [
+"8ea2b35e34",
+"“{0}” är redan definierad"
+],
+"px_ret": [
+"19838e75ac",
+"Antalet namn matchar inte antalet värden"
+],
+"px_slow": [
+"4f23465322",
+"Skriptet tar för lång tid att köra (över {0} sekunder), så det stoppades"
+],
+"px_step": [
+"aa01d9bfd6",
+"Loopens steg kan inte vara 0"
+],
+"px_str": [
+"9f3f0339a0",
+"Texten är inte avslutad: en “{0}” saknas"
+],
+"px_sym": [
+"39304e66a0",
+"Marknaden “{0}” är inte tillgänglig här"
+],
+"px_tf": [
+"c1669fd517",
+"Tidsramen “{0}” är inte giltig"
+],
+"px_unexp": [
+"d9353b89f1",
+"Oväntat “{0}”"
+],
+"px_unsup": [
+"734385e297",
+"“{0}” är inte tillgängligt här än"
+],
+"px_user": [
+"0b0c6f90d1",
+"{0}"
+],
+"px_yes": [
+"5397e0583f",
+"Ja"
 ],
 "qrNote": [
 "bcd49f2e1c",
@@ -16501,13 +16825,33 @@
 "bbfa773e5a",
 "Stäng"
 ],
+"st_com": [
+"4bfc46bc92",
+"Provision"
+],
 "st_comm": [
 "8b950d2274",
 "Betald courtage"
 ],
+"st_comu": [
+"89313da919",
+"Provisionenhet"
+],
+"st_cperC": [
+"4dc028a9f9",
+"per kontrakt"
+],
+"st_cperO": [
+"8a5fc65cb1",
+"per order"
+],
 "st_csv": [
 "f1521bbdca",
 "Exportera trades (CSV)"
+],
+"st_ct": [
+"80cff89574",
+"kontrakt"
 ],
 "st_ctype": [
 "25590b02d9",
@@ -16697,6 +17041,10 @@
 "f5dd984b6c",
 "Orderstorlek"
 ],
+"st_osu": [
+"c43a992878",
+"Orderstorleksenhet"
+],
 "st_osv": [
 "1232994d80",
 "{v}% av kapital"
@@ -16709,6 +17057,10 @@
 "c4519ac7cc",
 "Procent"
 ],
+"st_pe": [
+"be8e887225",
+"% av eget kapital"
+],
 "st_perf": [
 "63c9045599",
 "Resultat"
@@ -16720,6 +17072,10 @@
 "st_pnl": [
 "db5938d075",
 "Totalt P&L"
+],
+"st_poc": [
+"d20d310c78",
+"Fyll ordrar vid stapelns stängning"
 ],
 "st_poll": [
 "52d0ef4ee0",
@@ -16812,6 +17168,10 @@
 "st_size": [
 "d0f5a2cffb",
 "Positionsstorlek"
+],
+"st_slipT": [
+"a7683fd960",
+"Glidning (slippage), ticks"
 ],
 "st_snap": [
 "dd679a8380",
