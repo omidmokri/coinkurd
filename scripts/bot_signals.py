@@ -308,6 +308,13 @@ def scene(ind, sym, tf, tag=None):
     return None
 
 
+def shut_run(sc, tf):
+    """was this picture worked out on closed candles only? Its tag begins with the second it was made («s1798318925-49244»): the
+    last candle had closed by then. Since 2026-12-25 Roj and Roj RSI are too, from 1 hour up, so a trade on its last candle is settled"""
+    m = re.match(r'(?:W/)?"?s(\d{9,11})-', str(sc.get("etag") or ""))
+    return bool(m) and int(m.group(1)) >= times(sc["x"])[-1] + SEC[tf]
+
+
 def near(a, b, tol=0.004):
     return bool(a) and bool(b) and abs(a / b - 1) <= tol
 
@@ -1005,7 +1012,7 @@ class Scan:
         self.keys = list(dict.fromkeys(sorted(old) + [(EAGLE, s, tf) for tf in ("1w", "1d") for s in (*FIFTEEN, *(m for m in MORE if m not in FIFTEEN)) if (EAGLE, s, tf) not in OFF] +
                                        [(i, s, tf) for tf in ("1d", "4h", "1h", "15m") for i, tfs in SCAN.items() if tf in tfs for s in (*NINE, *MORE) if (i, s, tf) not in OFF]))
         self.more, self.asked = {}, 0                       # what the engine says of the added markets, and when it was asked
-        self.held = {}                                      # key -> (tag of its picture, its events, its last candle)
+        self.held = {}                                      # key -> (tag of its picture, its events, its last candle, on closed candles only)
 
     def open(self, k):
         """an added market on 15 minutes and 1 hour only while the engine keeps it ready there, and from that moment on"""
@@ -1045,20 +1052,21 @@ class Scan:
                 sc = None
             last = was[2] if same else times(sc["x"])[-1] if sc else None
             bar = start_of(now, k[2]) if k[1] != GOLD or last is None else int(last + max(0, now - last) // sec * sec)
-            fresh = last is not None and last >= bar - (sec if k[0] in CLOSED else 0)
+            shut = k[0] in CLOSED or (was[3] if same else bool(sc) and shut_run(sc, k[2]))
+            fresh = last is not None and last >= bar - (sec if shut else 0)
             self.n["ok" if fresh else "old" if last is not None else "none"] += 1
             if sc:
                 ev = events(*k, sc, now)
-                ev = [x for x in ev if fresh or x["at"] <= last]
+                ev = [x for x in ev if fresh or shut or x["at"] <= last]
                 sent = {x["ent"]: x for x in ev if x["kind"] == "entry" and (self.desk.d["sent"].get(x["ent"]) or [0, 0])[1]}
                 self.live[k] = any(eid(*k, t) in sent and not t.get("xt") for t in sc.get("TR") or [])
-                self.held[k] = (sc.get("etag"), [x for x in ev if now - x["at"] < 3 * 86400], last)
+                self.held[k] = (sc.get("etag"), [x for x in ev if now - x["at"] < 3 * 86400], last, shut)
                 out += ev
             elif same:
                 out += was[1]
             if fresh:                                       # next: just after the next close, or sooner to see an exit in time
                 nxt = bar + sec + 4
-                if self.live.get(k) and k[0] not in CLOSED and now + 2 * REST < nxt:
+                if self.live.get(k) and not shut and now + 2 * REST < nxt:
                     nxt = now + REST                        # never so late that the run after the close would have to wait
                 self.due[k] = (nxt, 0)
             elif last is not None:

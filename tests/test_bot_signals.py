@@ -248,6 +248,11 @@ ok(not [k for k in ek if k[1] == B.GOLD and (k[0] in (B.MOKRI, B.EAGLE) or k[2] 
 def get5(i, s_, tf, tag): tags.append(tag); return True if tag == "a" else pic
 S5.round(t1 + 2 * H + 5, get=get5); n1 = S5.due[S5.keys[0]][0]; S5.round(n1, get=get5); n2 = S5.due[S5.keys[0]][0]; S5.round(t1 + 3 * H - 5, get=get5)
 ok(tags == [None, "a", "a"] and n1 == t1 + 2 * H + 35 and n2 == n1 + 30 and S5.due[S5.keys[0]][0] == t1 + 3 * H + 4, "an unchanged picture is asked for with its tag, often after the close and again at the next one")
+# a run on closed candles: a trade on its last candle goes out at once, one of a run with the candle still open waits
+for made, want in ((t1 + H + 60, True), (t1 + 60, False)):
+    got = []; S6 = B.Scan(D5); S6.desk = types.SimpleNamespace(d=D5.d, jobs={}, offer=lambda xs, now: got.extend(xs)); S6.keys = [(B.RSI, "XRP", "1h")]
+    S6.round(t1 + H + 90, get=lambda *k: dict(sc_of([T(t1, "RL", 5)], last=t1), etag=f'"s{int(made)}-9"'))
+    ok(bool(got) == want and B.shut_run(dict(sc_of([], last=t1), etag=f'"s{int(made)}-9"'), "1h") == want, "a trade on the last candle: " + ("settled, sent at once" if want else "that candle was open, not sent"))
 gx = W0 - 2 * 3600; g4 = {"x": [gx - 14400 * 60, 60] + [240] * 60}
 ok(B.bar_of(gx + 100, "4h", g4) == gx and B.bar_of(gx + 14400 * 2 + 5, "4h", g4) == gx + 14400 * 2 and B.bar_of(gx - 14399, "4h", g4) == gx - 14400, "gold's four hours begin at 22:00")
 class R5:
