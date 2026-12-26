@@ -42,9 +42,10 @@
   function prec(sym, v) { var p = P.precFor ? P.precFor(sym, v) : P.prec(v); return p == null ? P.prec(v) : p; }
   function fmtP(s, v) { return P.fmt(v, prec(s, v)); }
   /* a price as it goes into the box: the market's own number of decimals, no commas */
-  function boxP(sym, v) { if (!isFinite(v)) return ''; var s = v.toFixed(Math.min(18, prec(sym, v))); return dec(+s || v); }
+  function boxP(sym, v) { if (typeof v !== 'number' || !isFinite(v)) return ''; var s = v.toFixed(Math.min(18, prec(sym, v))); return dec(+s || v); }
   function lri(s) { return '\u2066' + s + '\u2069'; }           /* a number or a Latin name keeps its own order inside a right-to-left line */
   function fsi(s) { return '\u2068' + s + '\u2069'; }
+  function span(a, b) { return lri(a + '\u00a0\u2060–\u2060\u00a0' + b); }          /* low – high, always in that order and on one line */
   function px(sym, v) { return lri(fmtP(sym, v)); }
   function name(sym) { return fsi(P.pair(sym)); }
   function kind(sym) { var I = P.inst(sym); return I ? I.kind : ''; }
@@ -160,16 +161,16 @@
   function condText(a) {
     var s = a.sym, tf = lri(A.tfLabel(a.k === 'price' || a.k === 'draw' || a.k === 'range' || a.k === 'move' ? barTF(a) : a.tf));
     if (a.k === 'price') return PCT[a.c] ? T('c_' + a.c) + ' ' + lri(a.v + '%') + ' (' + targets(a).map(function (v) { return px(s, v); }).join(' / ') + ')' : T('c_' + a.c) + ' ' + px(s, a.v);
-    if (a.k === 'range') return T('al_c_' + a.c) + ' ' + px(s, Math.min(a.v, a.v2)) + ' – ' + px(s, Math.max(a.v, a.v2));
+    if (a.k === 'range') return T('al_c_' + a.c) + ' ' + span(fmtP(s, Math.min(a.v, a.v2)), fmtP(s, Math.max(a.v, a.v2)));
     if (a.k === 'move') return T('al_c_' + a.c, { v: /p$/.test(a.c) ? lri(a.v + '%') : numT(s, a.v), n: a.nb, tf: tf });
     if (a.k === 'multi') return (a.spec && P.saText ? P.saText(a.spec) : T('multiAl') + ': ' + lri(a.expr)) + ' · ' + tf;
     if (a.k === 'draw') return T(/^(gt|lt|in|ins)$/.test(a.c) ? 'al_d_' + a.c : 'dc_' + a.c) + ' · ' + T('t_' + a.dk) + (drawingOf(a) ? '' : ' (' + T('lineGone') + ')');
     var x = a.ind;
     if (a.k === 'our') return fsi(x.nm || x.def) + ' · ' + T('al_s_' + a.c) + ' · ' + tf;
-    if (x.id === 'pubc') return fsi(x.nm || x.def) + ' · ' + fsi(x.kn || '') + ' · ' + tf;
+    if (x.id === 'pubc') return fsi((x.nm || x.def) + ' · ' + (x.kn || '')) + ' · ' + tf;
     if (x.id === 'gen') {
-      var who = fsi(x.nm || x.def) + (x.kn && x.kn !== x.nm ? ' · ' + fsi(x.kn) : ''), op = /^(in|ex|ins|outs)$/.test(a.c);
-      return who + ' ' + T((op ? 'al_c_' : 'c_') + a.c) + ' ' + (op ? gv(Math.min(a.v, a.v2)) + ' – ' + gv(Math.max(a.v, a.v2)) : x.k2 ? fsi(x.k2n || x.k2) : gv(a.v)) + ' · ' + tf;
+      var who = fsi((x.nm || x.def) + (x.kn && x.kn !== x.nm ? ' · ' + x.kn : '')), op = /^(in|ex|ins|outs)$/.test(a.c);
+      return who + ' ' + T((op ? 'al_c_' : 'c_') + a.c) + ' ' + (op ? span(gv(Math.min(a.v, a.v2)), gv(Math.max(a.v, a.v2))) : x.k2 ? fsi(x.k2n || x.k2) : gv(a.v)) + ' · ' + tf;
     }
     var nm = fsi(T('ai_' + x.id) + (x.len ? ' (' + x.len + (x.len2 ? '/' + x.len2 : '') + ')' : ''));
     return nm + ' · ' + T('ac_' + x.id + '_' + a.c, { v: a.v }) + ' · ' + tf;
@@ -193,7 +194,7 @@
   P._alertExpand = expand;
 
   /* ================================================================ one tab does the work */
-  var LEAD = !(navigator.locks && navigator.locks.request), QUEUED = false, ALIVE0 = Math.min(Date.now(), (S.get(KS, null) || {}).t || Date.now());
+  var LEAD = !(navigator.locks && navigator.locks.request), QUEUED = false, KEPT = S.get(KS, null) || {}, ALIVE0 = Math.min(Date.now(), KEPT.t || Date.now());
   function hold(steal) {
     if (LEAD || (!steal && QUEUED)) return; if (!steal) QUEUED = true;
     navigator.locks.request('ek-alerts', steal ? { steal: true } : {}, function () { if (!steal) QUEUED = false; LEAD = true; tookOver(); return new Promise(function () { }); })
@@ -203,7 +204,8 @@
     fresh(); var seen = (S.get(KS, null) || {}).t || 0;
     if (Date.now() - seen < 30000) { var m = Math.floor(Date.now() / 60000) * 60; for (var s in CHK) CHK[s] = Math.max(CHK[s], m); }
   }
-  function alive() { if (LEAD) S.set(KS, { t: Date.now() }); }
+  /* the moment, and the prices of it: a price that jumps while the page is being loaded again is still a crossing */
+  function alive() { if (!LEAD) return; var p = {}; AL.forEach(function (a) { var t = a.on && ticking(a) && livePx(a.sym); if (t && Date.now() - t.at < 60000) p[a.sym] = t.c; }); S.set(KS, { t: Date.now(), p: p }); }
   P._alertLead = function () { return LEAD; };
 
   /* ================================================================ ringing */
@@ -266,7 +268,7 @@
     try { var n = new Notification(head, o); n.onclick = function () { try { window.focus(); } catch (e) { } if (A.active().cfg.sym !== a.sym) A.applySym(a.sym); n.close(); }; }
     catch (e) { if (navigator.serviceWorker) navigator.serviceWorker.getRegistration().then(function (r) { if (r) r.showNotification(head, o); }).catch(function () { }); }   /* Chrome on Android takes notices only this way */
   }
-  /* the notice on the page: a small card, up to four of them */
+  /* the notice on the page: a small card, up to three of them */
   function card(a, msg) {
     var host = $('#pro .al-pops') || (function () { var x = h('<div class="al-pops" role="status" aria-live="assertive"></div>'); ($('#pro') || d.body).appendChild(x); return x; })();
     var c = h('<div class="al-pop"><img alt="" width="22" height="22"><div class="al-popb"><b></b><p></p><small></small></div><button type="button" class="pm-ib al-px">' + ic('x') + '</button><div class="al-popa"><button type="button" class="pm-link" data-p="open"></button><button type="button" class="pm-link" data-p="edit"></button><button type="button" class="pm-link" data-p="mute" hidden></button></div></div>');
@@ -276,7 +278,7 @@
     function shut() { c.remove(); if (!mu.hidden) quiet(); }
     $('.al-px', c).setAttribute('aria-label', T('close')); $('.al-px', c).onclick = shut; mu.onclick = function () { quiet(); mu.hidden = true; };
     $('[data-p=open]', c).onclick = function () { shut(); A.applySym(a.sym); }; $('[data-p=edit]', c).onclick = function () { shut(); edit(byId(a.id) || a); };
-    host.insertBefore(c, host.firstChild); while (host.children.length > 4) host.lastChild.remove();
+    host.insertBefore(c, host.firstChild); while (host.children.length > 3) host.lastChild.remove();
     if (A.look().aHide) setTimeout(function () { c.remove(); }, 9000);            /* «Automatically hide toasts» */
   }
 
@@ -299,6 +301,7 @@
   function tick(a, p) {
     var r = rt(a), now = Date.now() / 1000, q = r.p, t0 = r.t;
     r.p = p; r.t = now;
+    if (q == null && KEPT.p && Date.now() - ALIVE0 < 150000 && since(a) * 1000 <= ALIVE0 && KEPT.p[a.sym]) { q = +KEPT.p[a.sym]; t0 = ALIVE0 / 1000; }
     if (q == null) { if (!STATE[a.c]) return; q = p; t0 = now; }
     var lv = hitOf(a, q, p, t0, now); if (lv != null) fire(a.id, { p: p, lv: lv });
   }
@@ -368,7 +371,7 @@
     }
     return Promise.all([one(), one(), one(), one()]).then(function () { BUSY = false; }, function () { BUSY = false; });
   }
-  P._alertRound = round; P._alertChk = CHK;
+  P._alertRound = round; P._alertChk = CHK; P._alertStart = START; P._alertRT = RT;
 
   /* ================================================================ checking: candles */
   var SUBS = {}, PXF = {};
@@ -495,7 +498,7 @@
     save(); after();
   }
   P._alerts = function () { return AL; }; P._alertSweep = sweep; P._alertTick = function (sym) { var t = P.tickers.d[sym]; if (t && !t.kept) onPx(sym, t.c); };
-  P._alertBarClose = function (sym, tf, bars) { onBars({ sym: sym, tf: tf, sec: secOf(tf) }, { bars: bars }, { closed: true }); };     /* for the tests */
+  P._alertBarClose = function (sym, tf, bars, x) { onBars({ sym: sym, tf: tf, sec: secOf(tf) }, { bars: bars }, x || { closed: true }); };     /* for the tests */
 
   /* in the background the charts' socket sleeps: candles are asked for when one should have closed (once a minute for an
      indicator read on the open candle) */
@@ -598,9 +601,11 @@
   /* ================================================================ the window, the panel and the dragging, loaded when needed */
   function put(a, old) {                                    /* a new alert, or an edited one in its old place */
     a.from = Date.now(); if (!old) return addAlert(a);
-    fresh(); var i = AL.map(function (z) { return z.id; }).indexOf(a.id); if (i < 0) AL.unshift(a); else AL[i] = a; START[a.id] = Date.now(); arm(a); save(); after();
+    var z = JSON.parse(JSON.stringify(a)); fresh(); var was = byId(z.id);      /* a copy: reading the saved list again puts the old values back into a */
+    if (!was) AL.unshift(was = z); else { Object.keys(was).forEach(function (k) { if (!(k in z)) delete was[k]; }); Object.assign(was, z); }
+    START[was.id] = Date.now(); arm(was); save(); after();
   }
-  var E = P._al = { numIn: numIn, dec: dec, prec: prec, fmtP: fmtP, boxP: boxP, lri: lri, fsi: fsi, px: px, name: name, kind: kind, minSec: minSec, PCT: PCT, STATE: STATE, MODES: MODES, MODE_T: MODE_T, LINES: LINES, HOLD: HOLD, SND: SND, SDUR: SDUR,
+  var E = P._al = { numIn: numIn, dec: dec, prec: prec, fmtP: fmtP, boxP: boxP, lri: lri, fsi: fsi, span: span, px: px, name: name, kind: kind, minSec: minSec, PCT: PCT, STATE: STATE, MODES: MODES, MODE_T: MODE_T, LINES: LINES, HOLD: HOLD, SND: SND, SDUR: SDUR,
     list: function () { return AL; }, log: function () { return LOG; }, setLog: function (L) { fresh(); LOG = L; save(); }, byId: byId, fresh: fresh, put: put, toggle: toggle, edit: edit, copyOf: copyOf, delOne: delOne, targets: targets, secOf: secOf, levelsAt: levelsAt, drawingOf: drawingOf,
     hitOf: hitOf, gv: gv, condText: condText, modeText: modeText, saying: saying, expand: expand, livePx: livePx, indSeries: indSeries, ourSig: ourSig, lined: lined, botOK: botOK, sendToBot: sendToBot, tone: tone, perm: perm, redraw: redraw, paint: null, PV: null, DRAG: null };
   function paintViews() { if (E.paint) E.paint(); }

@@ -83,7 +83,7 @@
     if (known && window.ekPush && ekPush.state && ekPush.state().live) return 'al_wPush'; return known ? 'al_wSite' : 'al_wMarket';
   }
   function freshText(sym) {                                 /* the source of the price and how fresh it is */
-    var I = P.inst(sym) || {}, k = I.kind, t = P.tickers.d[sym], age = t && P.pxAge ? P.pxAge(t) : '', from = P.pxFrom && P.pxFrom(t) || { usdt: 'Binance', xq: 'Binance', perp: 'Binance Futures', irt: 'Binance × tgju', fiat: 'Binance', ir: 'tgju', fut: 'Bybit', bs: 'Bitstamp', ratio: 'Entekhab', fx2: I.metal ? 'Swissquote' : 'Dukascopy' }[k] || I.src || '';
+    var I = P.inst(sym) || {}, k = I.kind, t = P.tickers.d[sym], age = t && P.pxAge ? P.pxAge(t) : '', from = P.pxFrom && P.pxFrom(t) || { usdt: 'Binance', xq: 'Binance', perp: 'Binance Futures', irt: 'Binance × tgju', fiat: 'Binance', ir: 'tgju', fut: 'Bybit', bs: 'Bitstamp', ratio: 'Entekhab', fx2: I.metal ? 'Swissquote' : 'Dukascopy' }[k] || (I.src === 'site' ? 'Entekhab' : I.src) || '';
     var how = k === 'usdt' || k === 'xq' || k === 'irt' || k === 'fiat' || k === 'ratio' ? (P.saver ? 'al_fMin' : 'al_fLive') : k === 'perp' || k === 'fut' ? 'al_f10' : k === 'fx2' ? (I.metal ? 'al_f20' : 'al_fHour') : k === 'ir' || k === 'bs' ? 'al_f30' : 'al_fDay';
     return T('al_src', { s: fsi(String(from)) }) + ' · ' + (age ? T('al_old', { t: age }) : T(how));
   }
@@ -95,14 +95,14 @@
     var bar = $('.al-tabs', f); function go(k) { $$('button', bar).forEach(function (b) { var on = b.getAttribute('data-k') === k; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); }); $$('.al-tab', f).forEach(function (p) { p.hidden = p.getAttribute('data-p') !== k; }); $('.al-body', f).scrollTop = 0; if (f._tab) f._tab(k); }
     list.forEach(function (x) { var b = h('<button type="button" role="tab" data-k="' + x[0] + '"></button>'); b.textContent = T(x[1]); b.onclick = function () { go(x[0]); }; bar.appendChild(b); }); go(list[0][0]); return go;
   }
-  var SHELL = '<form class="pm-af al-d" novalidate><div class="al-tabs pm-seg" role="tablist"></div><div class="al-body"><div class="al-tab" data-p="set"></div><div class="al-tab" data-p="msg"></div><div class="al-tab" data-p="ntf"></div></div><p class="al-err" role="alert" hidden></p><div class="al-foot"><button class="pm-btn" type="button" data-x></button><button class="pm-btn pri" type="submit"></button></div></form>';
+  var SHELL = '<form class="al-d" novalidate><div class="al-tabs pm-seg" role="tablist"></div><div class="al-body"><div class="al-tab" data-p="set"></div><div class="al-tab" data-p="msg"></div><div class="al-tab" data-p="ntf"></div></div><p class="al-err" role="alert" hidden></p><div class="al-foot"><button class="pm-btn" type="button" data-x></button><button class="pm-btn pri" type="submit"></button></div></form>';
   var TABS = [['set', 'al_tSet'], ['msg', 'al_tMsg'], ['ntf', 'al_tNtf']];
 
   E.dialog = function (cell, preset) {
     preset = preset || {}; if (preset.edit && !byId(preset.edit.id)) preset.edit = null;
     var E0 = preset.edit || null, sym = E0 ? E0.sym : cell.cfg.sym, here = cell.cfg.sym === sym, bars = here && !cell.replay ? cell.bars : [];
     function live() { var t = livePx(sym); return t ? t.c : bars.length ? bars[bars.length - 1].c : null; }          /* never the price of a replay */
-    var f = h(SHELL), G = $('[data-p=set]', f), ERR = $('.al-err', f); $('[data-x]', f).textContent = T('cancel'); $('[type=submit]', f).textContent = T(E0 ? 'al_save' : 'create'); $('[data-x]', f).onclick = A.closeModal;
+    var f = h(SHELL), G = $('[data-p=set]', f), ERR = $('.al-err', f); f.classList.add('pm-af'); $('[data-x]', f).textContent = T('cancel'); $('[type=submit]', f).textContent = T(E0 ? 'al_save' : 'create'); $('[data-x]', f).onclick = A.closeModal;
     G.innerHTML = '<div class="al-sym"><img alt="" width="24" height="24"><div><b></b><small></small></div><span class="pm-num" dir="ltr"></span></div>' +
       field('cond', sel('src') + sel('gk') + '<span class="al-q"><i></i>' + num('len') + num('len2') + '<select class="pm-in" name="ma"><option value="ema">EMA</option><option value="sma">SMA</option></select></span>' + sel('c')) +
       field('al_val', sel('gt') + '<span class="al-v"><i></i>' + num('v') + '<i></i>' + num('v2') + num('nb') + '<i></i></span>', 'al-vr') +
@@ -120,7 +120,7 @@
     if (here) (cell.cfg.inds || []).forEach(function (x) {
       var D = P.ind.DEF[x.id]; if (!D || x.off) return; var nm = String(A.indName ? A.indName(x) : x.id).slice(0, 60);
       if (D.pub) { var al = P.ind.PUB ? P.ind.PUB.alerts(x.id) : []; if (al.length) add(gi, 'g:' + x.u, nm, { t: 'pub', def: x.id, nm: nm, al: al, ov: x.pn && x.pn.ov }); return; }
-      if (D.ours) { var B = bars, o = { sym: sym, tf: cell.cfg.tf, ind: { def: x.id } }, sg = B.length ? ['buy', 'sell', 'exit'].filter(function (c) { var r = ourSig(Object.assign({ c: c }, o), B); return r && r.some(Boolean); }) : []; if (sg.length) add(gi, 'g:' + x.u, nm, { t: 'our', def: x.id, nm: nm, sig: sg.concat(['any']) }); return; }
+      if (D.ours) { add(gi, 'g:' + x.u, nm, { t: 'our', def: x.id, nm: nm }); return; }
       if (D.plots && D.plots.length) add(gi, 'g:' + x.u, nm, { t: 'gen', def: x.id, p: x.p, nm: nm, x: x, plots: D.plots.map(function (p) { return p[0]; }), lv: (D.levels || [])[0] });
     });
     (A.DRAW()[sym] || []).filter(function (q) { return LINES[q.k]; }).slice(-40).reverse().forEach(function (q) {
@@ -130,7 +130,7 @@
     ['rsi', 'ma', 'xma', 'macd', 'bb', 'st', 'stoch', 'vol'].forEach(function (x) { add(gq, 'q:' + x, T('ai_' + x), { t: 'q', id: x }); });
     if (E0 && E0.ind) {                                    /* the alert's own indicator, when the open chart does not have it */
       var ex = E0.ind, D0 = P.ind.DEF[ex.def], own = { nm: ex.nm || ex.def, def: ex.def, p: ex.p };
-      if (E0.k === 'our') { own.t = 'our'; own.sig = ['buy', 'sell', 'exit', 'any']; add(gi, 'e', own.nm, own); }
+      if (E0.k === 'our') { own.t = 'our'; own.sig = ['buy', 'sell', 'exit', 'any']; own.tf = E0.tf; add(gi, 'e', own.nm, own); }
       else if (ex.id === 'pubc') { own.t = 'pub'; own.ov = ex.ov; own.al = P.ind.PUB ? P.ind.PUB.alerts(ex.def) : []; add(gi, 'e', own.nm, own); }
       else if (ex.id === 'gen') { own.t = 'gen'; own.x = { id: ex.def, p: ex.p || {} }; own.plots = D0 && D0.plots ? D0.plots.map(function (p) { return p[0]; }) : [ex.k]; add(gi, 'e', own.nm, own); }
     }
@@ -141,16 +141,23 @@
     var trig = trigPart({ on: ui }, E0), exp = expPart({}, E0), ntf = ntfPart({ bot: 1 }, E0), msg = msgPart({ draft: function () { var r = build(); return r.a || null; }, live: live }, E0);
     G.appendChild(trig.el); G.appendChild(exp.el); var wh = h('<p class="al-where"></p>'); G.appendChild(wh); $('[data-p=msg]', f).appendChild(msg.el); $('[data-p=ntf]', f).appendChild(ntf.el);
     var ms0 = Math.max(60, minSec(sym)), tf0 = E0 ? (E0.tf || E0.btf) : cell.cfg.tf;
-    A.st().fav.concat(['1h', '4h', '1d', tf0]).filter(function (x, i, L) { var t = P.parseTF(x); return L.indexOf(x) === i && t && !t.tick && t.sec >= ms0; }).sort(function (a, b) { return secOf(a) - secOf(b); }).forEach(function (x) { opt(TF, x, A.tfLabel(x)); });
+    A.st().fav.concat(['5m', '15m', '1h', '4h', '1d', '1w', tf0]).filter(function (x, i, L) { var t = P.parseTF(x); return L.indexOf(x) === i && t && !t.tick && t.sec >= ms0; }).sort(function (a, b) { return secOf(a) - secOf(b); }).forEach(function (x) { opt(TF, x, A.tfLabel(x)); });
     TF.value = tf0; if (!TF.value) TF.value = TF.querySelector('[value="1h"]') ? '1h' : TF.options[0].value;
     function ops() {
       var x = cur(), was = C.value; C.innerHTML = '';
       if (x.t === 'draw') (x.d.k === 'channel' ? ['out', 'in', 'cup', 'cdown', 'ins'] : ['cross', 'up', 'down', 'gt', 'lt']).forEach(function (o) { opt(C, o, T(/^(gt|lt|in|ins)$/.test(o) ? 'al_d_' + o : 'dc_' + o)); });
       else if (x.t === 'pub') x.al.forEach(function (t, i) { opt(C, String(i), t); });
-      else if (x.t === 'our') x.sig.forEach(function (s) { opt(C, s, T('al_s_' + s)); });
+      else if (x.t === 'our') { if (x.sig && x.sig.length) x.sig.forEach(function (s) { opt(C, s, T('al_s_' + s)); }); else opt(C, '', x.sig ? '—' : T('loading')); }
       else if (x.t === 'q') (QOPS[x.id] || ['up', 'down']).forEach(function (o) { opt(C, o, T('ac_' + x.id + '_' + o, { v: '…' })); });
       else OPG.slice(0, x.t === 'price' ? 4 : 2).forEach(function (g) { var og = group(C, T(g[0])); g[1].forEach(function (o) { og.appendChild(new Option(opLabel(o), o)); }); });
       if ($$('option', C).some(function (o) { return o.value === was; })) C.value = was;
+    }
+    /* a strategy of Entekhab's own: which signals it has here, asked of the server that runs it (ours.js); up to 15 seconds */
+    function ourLook() {
+      var x = cur(); if (x.t !== 'our' || !bars.length || (x.sig && x.tf === TF.value)) return; if (x.tf !== TF.value) { x.tf = TF.value; x.sig = null; x.t0 = Date.now(); ops(); }
+      var got = ['buy', 'sell', 'exit', 'any'].map(function (c) { return ourSig({ c: c, sym: sym, tf: x.tf, ind: { def: x.def } }, bars); });
+      if (got[0]) { x.sig = ['buy', 'sell', 'exit', 'any'].filter(function (c, i) { return got[i].some(Boolean); }); if (x.sig.length === 2) x.sig.pop(); } else if (Date.now() - x.t0 > 15000) x.sig = []; else return;
+      ops(); ui();
     }
     function srcUI(keep) {
       var x = cur(); ops();
@@ -172,7 +179,7 @@
       if (MOVE[o] && !(numIn(NB.value) > 0)) NB.value = 3;
     }
     function ui() {
-      var x = cur(), o = C.value, val = x.t === 'price' || (x.t === 'gen' && !GT.value) || (x.t === 'q' && !!LV[x.id]), rng = val && RANGE[o] && x.t !== 'q', mv = x.t === 'price' && MOVE[o], pc = PCT[o] || o === 'mupp' || o === 'mdnp';
+      ourLook(); var x = cur(), o = C.value, val = x.t === 'price' || (x.t === 'gen' && !GT.value) || (x.t === 'q' && !!LV[x.id]), rng = val && RANGE[o] && x.t !== 'q', mv = x.t === 'price' && MOVE[o], pc = PCT[o] || o === 'mupp' || o === 'mdnp';
       GT.hidden = x.t !== 'gen' || x.plots.length < 2 || !!RANGE[o]; if (RANGE[o] && x.t === 'gen') val = rng = true;
       $('.al-vr', f).hidden = !(val || (x.t === 'gen' && !GT.hidden)); $('.al-v', f).hidden = !val; V2.hidden = !rng; NB.hidden = !mv;
       VI[0].textContent = x.t === 'price' && pc ? '%' : rng ? T('al_from') : x.id === 'vol' && x.t === 'q' ? '×' : ''; VI[1].textContent = rng ? T('al_to') : mv ? T('al_within') : ''; VI[2].textContent = mv ? T('al_candles') : ''; VI.forEach(function (i) { i.hidden = !i.textContent; });
@@ -193,7 +200,7 @@
         else { a.k = 'price'; a.v = v; if (PCT[o]) { if (!(v > 0) || (o !== 'pup' && v >= 100)) return bad('al_ePct', V); if (!(a.px > 0)) return bad('al_eNoPx'); a.base = E0 && E0.base > 0 && E0.c === o && E0.v === v ? E0.base : a.px; } }
       } else if (x.t === 'draw') {
         a.k = 'draw'; a.did = x.d.id; a.dk = x.d.k; a.btf = btf; if (x.lg) a.lg = 1; a.px = live(); if (!levelsAt(a, Date.now() / 1000)) return bad('lineEnded');
-      } else if (x.t === 'our') { a.k = 'our'; a.tf = btf; a.ind = { def: x.def, nm: x.nm }; }
+      } else if (x.t === 'our') { if (!o) return bad(x.sig ? 'al_ourNo' : 'al_ourWait'); a.k = 'our'; a.tf = btf; a.ind = { def: x.def, nm: x.nm }; }
       else {
         a.k = 'ind'; a.tf = btf; if (a.mode !== 'close' && !WT.checked) a.rt = 1; if (x.t === 'pub') delete a.rt;
         if (x.t === 'pub') { a.c = 'pub'; a.ind = { id: 'pubc', def: x.def, k: +o || 0, nm: x.nm, kn: String(x.al[+o || 0] || '').slice(0, 60) }; if (x.ov) a.ind.ov = JSON.parse(JSON.stringify(x.ov)); }
@@ -219,9 +226,9 @@
         if (a.k === 'price' && PCT[a.c]) t = T('pctTargets', { p: px(sym, p), t: targets(a).map(function (v) { return px(sym, v); }).join(' / ') });
         else if (a.k === 'price') { var ds = p ? (a.v / p - 1) * 100 : 0; t = Math.abs(ds) < 0.005 ? T('al_same') : T('al_dist', { d: lri((ds >= 0 ? '+' : '−') + Math.abs(ds).toFixed(2) + '%') }); if (a.c === 'up' && p >= a.v) t += ' ' + T('al_isUp'); if (a.c === 'down' && p <= a.v) t += ' ' + T('al_isDn'); }
         else if (a.k === 'move') t = T('al_moveH');
-        else if (a.k === 'draw') { var L = levelsAt(a, Date.now() / 1000); t = T('lineNow', { p: L[0] === L[1] ? px(sym, L[0]) : px(sym, L[0]) + ' – ' + px(sym, L[1]) }) + ' ' + T('drawNote'); }
+        else if (a.k === 'draw') { var L = levelsAt(a, Date.now() / 1000); t = T('lineNow', { p: L[0] === L[1] ? px(sym, L[0]) : E.span(fmtP(sym, L[0]), fmtP(sym, L[1])) }) + ' ' + T('drawNote'); }
         if (STATE[a.c] && (a.k === 'price' || a.k === 'range' || a.k === 'draw') && hitOf(a, p, p, Date.now() / 1000, Date.now() / 1000) != null) t += ' ' + T('al_isTrue');
-      } else if (!a && r.err === 'lineEnded') t = T('lineEnded'); else if (p == null) t = T('al_eNoPx');
+      } else if (!a && /^(lineEnded|al_our)/.test(r.err)) t = T(r.err); else if (p == null) t = T('al_eNoPx');
       if (a && a.k === 'ind' && here && a.tf === cell.cfg.tf && bars.length > 50) {
         var B = bars.slice(-1500), s = null; try { s = a.ind.id === 'pubc' ? null : indSeries(a, B); } catch (e) { }
         if (s && P.ind.ok(s.v[B.length - 1]) && a.ind.id !== 'st') t = T('al_valNow', { v: gv(+s.v[B.length - 1].toPrecision(5)) + (s.ref && P.ind.ok(s.ref[B.length - 1]) ? ' / ' + gv(+s.ref[B.length - 1].toPrecision(5)) : '') });
@@ -261,7 +268,7 @@
       A.toast(T(E0 ? 'al_saved' : 'alertSet', { c: saying(a) })); ntf.keep(a); if (tg) sendToBot(a);
     };
     if (P.want) P.want('alertdlg', [sym]);
-    var tm = setInterval(function () { if (!f.isConnected) return clearInterval(tm); var p = live(); $('.al-sym .pm-num', f).textContent = p != null ? fmtP(sym, p) : '—'; $('.al-sym small', f).textContent = freshText(sym); if (ERR.hidden && (last0 == null) !== (p == null)) { last0 = p; if (!V.value && cur().t === 'price') srcUI(false); else paint(); } }, 1000);
+    var tm = setInterval(function () { if (!f.isConnected) return clearInterval(tm); ourLook(); var p = live(); $('.al-sym .pm-num', f).textContent = p != null ? fmtP(sym, p) : '—'; $('.al-sym small', f).textContent = freshText(sym); if (ERR.hidden && (last0 == null) !== (p == null)) { last0 = p; if (!V.value && cur().t === 'price') srcUI(false); else paint(); } }, 1000);
     whole(E0 ? T('al_editT', { s: P.pair(sym) }) : T('al_newT', { s: P.pair(sym) }), f, { onclose: function () { clearInterval(tm); E.PV = null; if (P.want) P.want('alertdlg', []); redraw(); } });
     if (matchMedia('(pointer:fine)').matches && !V.hidden && !$('.al-v', f).hidden) setTimeout(function () { try { V.focus(); V.select(); } catch (e) { } }, 40);
   };
@@ -325,7 +332,7 @@
     else if (PCT[a.c]) { var pc = +(Math.abs(v / a.base - 1) * 100).toFixed(2); if (!(pc > 0)) return; a.v = pc; }
     else a.v = v;
     E.put(a, a);
-    A.toast(T('al_moved', { c: saying(a) }), '', { label: T('undo'), act: function () { fresh(); var z = byId(id); if (!z) return; z.v = was.v; if (was.v2 != null) z.v2 = was.v2; E.put(z, z); } });
+    A.toast(T('al_moved', { c: saying(a) }), '', { label: T('undo'), act: function () { fresh(); var z = byId(id); if (!z) return; z = JSON.parse(JSON.stringify(z)); z.v = was.v; if (was.v2 != null) z.v2 = was.v2; E.put(z, z); } });
   }
   var HOV = null;
   d.addEventListener('pointermove', function (e) {
@@ -356,7 +363,7 @@
     return L.map(function (v) { return (v / p - 1) * 100; }).sort(function (x, y) { return Math.abs(x) - Math.abs(y); })[0];
   }
   function awayT(a) { var v = a.on ? away(a) : null; return v == null ? '' : lri((v >= 0 ? '+' : '−') + Math.abs(v).toFixed(2) + '%'); }
-  function norm(s) { return String(s || '').toLowerCase().replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/[\u200c\u2066-\u2069]/g, '').replace(/[\u06F0-\u06F9]/g, function (c) { return c.charCodeAt(0) - 0x6F0; }).replace(/,/g, ''); }
+  function norm(s) { return String(s || '').toLowerCase().replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/[\u200c\u2066-\u2069]/g, '').replace(/[\u06F0-\u06F9]/g, function (c) { return c.charCodeAt(0) - 0x6F0; }).replace(/[,\u066C]/g, '').replace(/\u066B/g, '.'); }
   function shown() {
     var q = norm(Q).trim(), me = A.active() ? A.active().cfg.sym : '';
     var L = E.list().filter(function (a) { return (FILT === 'all' || (FILT === 'sym' ? a.sym === me : FILT === 'on' ? a.on : !a.on)) && (!q || norm(a.sym + ' ' + P.pair(a.sym) + ' ' + (a.nm || '') + ' ' + condText(a) + ' ' + (a.msg || '')).indexOf(q) >= 0); });
@@ -366,13 +373,14 @@
   }
   function drawAlerts(box) {
     BOX = box;
-    box.innerHTML = '<div class="pm-ph al-hd"><b></b><span class="pm-grow"></span><button type="button" class="pm-btn pri sm" data-a="new">' + ic('plus') + ' <span></span></button><button type="button" class="pm-ib" data-a="bulk">' + ic('more') + '</button></div>' +
+    box.innerHTML = '<div class="pm-ph al-hd"><b></b><span class="pm-grow"></span><button type="button" class="pm-ib" data-a="bulk">' + ic('more') + '</button></div>' +
+      '<div class="al-new"><button type="button" class="pm-btn pri" data-a="new">' + ic('plus') + ' <span></span></button><button type="button" class="pm-btn wide" data-a="smart"><span></span></button></div>' +
       '<div class="pm-seg al-seg" role="tablist"><button type="button" role="tab" data-t="list"></button><button type="button" role="tab" data-t="log"></button></div>' +
       '<div class="al-tools"><input class="pm-in" type="search" name="q" autocomplete="off"><select class="pm-in" name="filt"></select><select class="pm-in" name="sort"></select></div>' +
       '<div class="al-perm"></div><div class="pm-al"></div><div class="pm-alog"></div><p class="pm-note al-foot2"></p>' +
       '<label class="pm-field pm-nal"><span></span><select class="pm-in" name="na"></select><small></small></label>';
     $('.al-hd b', box).textContent = T('alerts'); $('[data-a=new] span', box).textContent = T('newAlert'); var bk = $('[data-a=bulk]', box); bk.title = bk.ariaLabel = T('more'); bk.onclick = function () { bulk(bk); };
-    $('[data-a=new]', box).onclick = function () { P.alertDialog(A.active()); };
+    $('[data-a=new]', box).onclick = function () { P.alertDialog(A.active()); }; var sm = $('[data-a=smart]', box); $('span', sm).textContent = T('saTab'); sm.hidden = !P.smartAlert; sm.onclick = function () { P.smartAlert(A.active()); };
     $$('.al-seg button', box).forEach(function (b) { b.onclick = function () { TAB = b.getAttribute('data-t'); LONLY = null; paintViews(); }; });
     var q = $('[name=q]', box); q.value = Q; q.placeholder = q.ariaLabel = T('al_find'); q.oninput = function () { Q = q.value; paintViews(); }; q.addEventListener('keydown', function (e) { e.stopPropagation(); });
     var F = $('[name=filt]', box), O = $('[name=sort]', box); F.ariaLabel = T('al_show'); O.ariaLabel = T('al_sort');
@@ -384,11 +392,10 @@
   }
   function bulk(b) {
     var on = E.list().filter(function (a) { return a.on; }), off = E.list().filter(function (a) { return !a.on; });
-    A.menu(b, [P.smartAlert ? { label: T('saTab'), icon: 'plus', act: function () { P.smartAlert(A.active()); } } : null, { sep: 1 },
+    A.menu(b, [
       { label: T('al_allOff'), icon: 'pause', hint: String(on.length), disabled: !on.length, act: function () { on.forEach(function (a) { toggle(a, false); }); } },
       { label: T('al_allOn'), icon: 'play', hint: String(off.length), disabled: !off.length, act: function () { off.forEach(function (a) { toggle(a, true); }); } },
       { label: T('al_delOff'), icon: 'trash', hint: String(off.length), disabled: !off.length, act: function () { var g = P.delAlerts(function (a) { return !a.on; }); undoable(g); } },
-      { label: T('alDelAll', { n: A.loc(E.list().length) }), icon: 'trash', disabled: !E.list().length, act: function () { A.confirm(T('alDelAll', { n: A.loc(E.list().length) }), T('alDelAllQ', { n: A.loc(E.list().length) }), function () { undoable(P.delAlerts(function () { return true; })); }, T('remove')); } },
       { sep: 1 }, { label: T('al_csv'), icon: 'down', disabled: !E.log().length, act: csv }]);
   }
   function undoable(g) { if (g.length) A.toast(T('ctxAlGone', { n: A.loc(g.length) }), '', { label: T('undo'), act: function () { P.putAlerts(g); } }); }
@@ -417,10 +424,11 @@
       var act = $('.al-act', r); function btn(k, icon, tip, fn, txt) { var b = h('<button type="button" class="pm-ib" data-a="' + k + '">' + (txt || ic(icon)) + '</button>'); b.title = b.ariaLabel = tip; b.onclick = function (e) { e.stopPropagation(); fn(b); }; act.appendChild(b); }
       btn('tog', a.on ? 'pause' : 'play', T(a.on ? 'al_stop' : 'al_start'), function () { toggle(a); }); btn('edit', 'edit', T('al_edit'), function () { edit(a); });
       if (botOK(a)) btn('tg', '', T('tgAlso'), function () { sendToBot(a); }, '✈');
-      btn('more', 'more', T('more'), function (b) { A.menu(b, [{ label: T('al_dup'), icon: 'copy', act: function () { copyOf(a); } }, a.n || a.ms ? { label: T('al_hist'), icon: 'replay', act: function () { TAB = 'log'; LONLY = a.id; paintViews(); } } : null, { label: T('openChart'), icon: 'candle', act: function () { A.applySym(a.sym); } }, { sep: 1 }, { label: T('remove'), icon: 'trash', act: function () { delOne(a); } }]); });
+      btn('more', 'more', T('more'), function (b) { A.menu(b, [{ label: T('al_dup'), icon: 'copy', act: function () { copyOf(a); } }, a.n || a.ms ? { label: T('al_hist'), icon: 'replay', act: function () { TAB = 'log'; LONLY = a.id; paintViews(); } } : null, { label: T('openChart'), icon: 'candle', act: function () { A.applySym(a.sym); } }]); }); btn('del', 'trash', T('remove'), function () { delOne(a); });
       host.appendChild(r);
     });
     if (L.length > 200) { var m = h('<p class="pm-note"></p>'); m.textContent = T('al_only', { n: A.loc(200), m: A.loc(L.length) }); host.appendChild(m); }
+    if (E.list().length > 1) { var all = h('<button type="button" class="pm-link pm-aldel" data-a="delall">' + ic('trash') + ' <span></span></button>'), tx = T('alDelAll', { n: A.loc(E.list().length) }); $('span', all).textContent = tx; all.onclick = function () { A.confirm(tx, T('alDelAllQ', { n: A.loc(E.list().length) }), function () { undoable(P.delAlerts(function () { return true; })); }, T('remove')); }; host.appendChild(all); }
   }
   function paintLog(host) {
     host.innerHTML = ''; var q = norm(Q).trim(), one = LONLY && byId(LONLY);
