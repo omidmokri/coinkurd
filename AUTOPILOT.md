@@ -2080,6 +2080,7 @@ is untouched.
   2026-12-26 (owner: «قیمت اصلا دیده نمیشه», «این لایه ها چندتاشون کار نمیکنند», «باید بتونم بزرگ نمایی و کوچک نمایی کنم», «توضیح نداره»): **no layer may ever hide a candle**. Price meshes go through `K.onTop` and are drawn last;
   `tests/m3c_clear.mjs` counts the candle pixels a layer hides and must give 0. Every layer is a row of `LDEF`/`LOPT` in `m3d.js` (size, opacity, least amount, place, colours, kept in `ek_m3d.ly`) with its switch and settings in `m3u.js`;
   a layer that has nothing to show says why (`why(k)`), it is never dead: `tests/m3l_live.mjs` presses every switch and setting with the mouse. `assets/pro/m3z.js` is the zoom (to the pointer, a frame, the axes, a step back).
+  A switch of the 3D menu moves at the touch and the picture follows; the panel is never rewritten between press and release. Kept settings, reset and taps: `tests/m3l_keep.mjs`; the view inside Entekhab TV: `tests/m3l_tv.mjs`.
   Every view names its coin, what is counted and what each line means on the screen itself; in `fan` one trade can be pointed at or held, and opened on the flat chart.
 - 2026-12-25 · Trend Life («جان روند») in the 3D view, `assets/pro/m3j.js` (loaded by `m3d.js` when the style is picked; version `P.M3D_V`), asked for by the owner («جان روند رو سه‌بعدی کن»). It has no rules
   of its own: every number, colour and price comes from the 2D chart type (`P.LifeView`, `TrendLife`), so change the rule only there. Depth of the leaf at the close = how clear the chance is; the floor rows are this

@@ -70,7 +70,10 @@
     [bar, end].forEach(function (e) { e.addEventListener('click', function (ev) { var b = ev.target.closest('[data-p],[data-k]'); if (!b) return; ev.stopPropagation(); var q = b.getAttribute('data-p'), k = b.getAttribute('data-k'); if (q) toggle(U.open === q ? null : q, b); else { press(k); later(); } }); });
     pop.addEventListener('click', function (ev) {
       var g = ev.target.closest('[data-g],[data-lr],[data-lv]'); if (g) { ev.stopPropagation(); if (g.hasAttribute('data-g')) { var gk = g.getAttribute('data-g'); U.cfg = U.cfg === gk ? null : gk; } else if (g.hasAttribute('data-lr')) K.resetLy(g.getAttribute('data-lr') || null); else { var lv = g.getAttribute('data-lv').split('|'); K.setLy(lv[0], lv[1], /^[0-9.]+$/.test(lv[2]) ? +lv[2] : lv[2]); } U.hold = false; body(); room(); return; }
-      var b = ev.target.closest('[data-k]'); if (!b) return; var k = b.getAttribute('data-k'); if (b.getAttribute('aria-disabled') === 'true') return; press(k);
+      var b = ev.target.closest('[data-k]'); if (!b) return; var k = b.getAttribute('data-k'); if (b.getAttribute('aria-disabled') === 'true') return;
+      /* the switch answers the finger at once; the picture, which can take a moment on a weak machine, follows it */
+      if (b.classList.contains('mu-sw')) { var o1 = !b.classList.contains('on'); b.classList.toggle('on', o1); b.setAttribute('aria-checked', String(o1)); U._p = null; U.pr = (U.pr || 0) + 1; var u0 = U; requestAnimationFrame(function () { setTimeout(function () { if (U !== u0) return; U.pr--; press(k); later(); }, 0); }); return; }
+      press(k);
       /* a place to look from is one choice: the panel has done its work. Layers are several: it stays */
       if (U && (U.open === 'view' || U.open === 'more' || U.open === 'tools' && (k === 'cut' || k === 'rule') || U.open === 'style' && U.ph)) toggle(null); later();
     });
@@ -80,6 +83,8 @@
     pop.addEventListener('change', function (ev) { var e = ev.target; if (!e.hasAttribute || !e.hasAttribute('data-l')) return; clearTimeout(lq); put(e); U.hold = false; later(); });
     dim.addEventListener('click', function () { toggle(null); });
     /* a sheet is put away by pulling it down */
+    /* the panel is not written anew between a press and its release: the thing pressed would be gone and the click lost */
+    pop.addEventListener('pointerdown', function () { U.dn = true; }); U.free = function () { if (U && U.dn) { U.dn = false; later(); } }; ['pointerup', 'pointercancel'].forEach(function (n) { window.addEventListener(n, U.free); });
     var y0 = null; pop.addEventListener('pointerdown', function (e) { if (!U.ph || !(e.target.closest('.mu-grip') || e.target.closest('.mu-hd'))) return; y0 = e.clientY; pop.style.transition = 'none'; try { pop.setPointerCapture(e.pointerId); } catch (x) { } });
     pop.addEventListener('pointermove', function (e) { if (y0 != null) pop.style.transform = 'translateY(' + Math.max(0, e.clientY - y0) + 'px)'; });
     ['pointerup', 'pointercancel'].forEach(function (n) { pop.addEventListener(n, function (e) { if (y0 == null) return; var dy = e.clientY - y0; y0 = null; pop.style.transition = pop.style.transform = ''; if (dy > 60) toggle(null); }); });
@@ -89,7 +94,7 @@
     size(); paint();
   }
   var q = 0; function later() { if (!q) q = requestAnimationFrame(function () { q = 0; paint(); }); }
-  function close() { if (!U) return; if (U.ob) U.ob.disconnect(); d.removeEventListener('pointerdown', U.off, true); var pr = d.getElementById('pro'); if (pr) pr.classList.remove('m3d-ph'); U = null; }
+  function close() { if (!U) return; if (U.ob) U.ob.disconnect(); d.removeEventListener('pointerdown', U.off, true); ['pointerup', 'pointercancel'].forEach(function (n) { window.removeEventListener(n, U.free); }); var pr = d.getElementById('pro'); if (pr) pr.classList.remove('m3d-ph'); U = null; }
 
   function size() {
     if (!U) return; var ph = phone(), ly = lying(), was = U.ph + '|' + U.ly; U.ph = ph; U.ly = ly; U.el.classList.toggle('mu-ph', ph); U.el.classList.toggle('mu-ly', ly); var pr = d.getElementById('pro'); if (pr) pr.classList.toggle('m3d-ph', ph);
@@ -148,7 +153,7 @@
   function hex(c) { return '#' + K.col(c).getHexString(); }
   function hd(t) { return '<h4>' + K.esc(t) + '</h4>'; }
   function body() {
-    if (U.hold) return;
+    if (U.hold || U.dn || U.pr) return;
     var w = U.open, s = '', O = one();
     if (w === 'view') s = hd(T('mu_angle')) + '<div class="mu-grid c3">' + ANG.map(function (k) { return tile(k); }).join('') + '</div>' + hd(T('mu_other')) + '<div class="mu-grid c2">' + OTH.map(function (k) { return tile(k, 1); }).join('') + '</div>';
     if (w === 'style') { var fk = K.C().style; s = '<div class="mu-grid c2">' + STY.map(function (k) { return tile(k, 1); }).join('') + '</div>'; fk = fk === 'candles' ? 'candles' : fk === 'life' || fk === 'weave' ? null : 'form'; if (fk) s += '<button type="button" class="mu-sw mu-go mu-fs" data-g="' + fk + '" aria-expanded="' + (U.cfg === fk) + '">' + ic('gear') + '<span><b>' + K.esc(T('m3y_setS', { l: name(K.C().style) })) + '</b></span>' + ic('chev') + '</button>' + (U.cfg === fk ? conf(fk) : ''); }
@@ -163,7 +168,7 @@
     if (U._p !== s) { U._p = s; var bd = U.pop.lastChild, y = bd.scrollTop; fill(bd, s); bd.scrollTop = y; }
   }
   function toggle(w, btn) {
-    if (!U) return; U.hold = false; if (U.open !== w) U.cfg = null; U.open = w; U._p = null; U.dim.hidden = !w || !U.ph; if (w) K.hideTip();
+    if (!U) return; U.hold = U.dn = false; if (U.open !== w) U.cfg = null; U.open = w; U._p = null; U.dim.hidden = !w || !U.ph; if (w) K.hideTip();
     if (!w) { if (U.pop.contains(d.activeElement)) try { U.V.cv.focus({ preventScroll: true }); } catch (x) { } U.pop.hidden = true; paint(); return; }
     body(); U.pop.hidden = false; U.pop.className = 'mu-pop w-' + w; U.pop.style.cssText = '';
     if (!U.ph && btn) { var o = U.el.getBoundingClientRect(), r = btn.getBoundingClientRect(), pw = U.pop.offsetWidth, x = U.el.dir === 'rtl' ? r.right - o.left - pw : r.left - o.left; U.pop.style.left = Math.max(8, Math.min(o.width - pw - 8, x)) + 'px'; U.pop.style.top = (r.bottom - o.top + 9) + 'px'; U.pop.style.maxHeight = (o.height - (r.bottom - o.top) - 24) + 'px'; }
