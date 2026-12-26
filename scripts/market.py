@@ -18,6 +18,9 @@ from datetime import datetime, timezone
 
 import requests
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import fresh as FR  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "market.json")
 LOG = os.path.join(ROOT, "data", "opps_log.json")
@@ -275,10 +278,16 @@ def main():
         out["global"] = {"mcap": g["total_market_cap"]["usd"], "vol": g["total_volume"]["usd"],
                          "btc_d": round(g["market_cap_percentage"]["btc"], 2),
                          "eth_d": round(g["market_cap_percentage"]["eth"], 2),
-                         "mcap_chg24": cap_change_24h(g["total_market_cap"]["usd"], now.timestamp(), past, g.get("market_cap_change_percentage_24h_usd")),
                          "stable_d": round(sum(g["market_cap_percentage"].get(k, 0) for k in ("usdt", "usdc", "dai", "usde", "fdusd")), 2),
                          # every share CoinGecko publishes (its ten largest coins), for the dominance charts on /market
                          "pct": {str(k)[:12]: round(float(v), 3) for k, v in g["market_cap_percentage"].items() if isinstance(v, (int, float))}}
+        # the change must fit the coins it is made of (scripts/fresh.py). With no record of a day ago (2026-12-26, after a
+        # day without saves) CoinGecko said -3.5% beside coins that had moved -0.6%: then the coins' own weighted move is used
+        chg = {c["coin"]: c.get("chg24") for c in out["coins"]}
+        own = FR.weighted(out["global"], chg)
+        v = cap_change_24h(g["total_market_cap"]["usd"], now.timestamp(), past,
+                           own if own is not None else g.get("market_cap_change_percentage_24h_usd"))
+        out["global"]["mcap_chg24"] = v if own is None or FR.fits(v, out["global"], chg) else round(own, 2)
         out["sources"]["coingecko"] = now.isoformat()
     except Exception as e:  # noqa: BLE001
         out["errors"].append(f"coingecko: {e}")
