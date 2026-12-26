@@ -130,6 +130,13 @@ module.exports = async (S, L) => {
     await page.evaluate(() => PRO.app.applySym('FX_EURUSD')); await page.waitForTimeout(100);
     const fxB = L.bars('BTC', 86400, Date.now() / 1000 - 86400 * 600, Date.now() / 1000).map(b => ({ ...b, o: b.o / 45000, h: b.h / 45000, l: b.l / 45000, c: b.c / 45000 }));
     await page.evaluate(B => { const c = PRO.app.active(); c.bars = B; PRO.app.emit('data', c); }, fxB); await ready(page, 'FX_EURUSD|'); D = await take(page); ok('[FX_EURUSD] runs in dollars', D.m && D.m.tr.length > 5 && await page.evaluate(() => /USD/.test(document.querySelector('.pm-stb').textContent)), D.err);
+    /* a script's own strategy() line sets the account */
+    await page.evaluate(() => { PRO.app.applySym('BTC'); PRO.script.save('', 'mine', 'strategy("mine", overlay=true, initial_capital=2500, default_qty_type=strategy.percent_of_equity, default_qty_value=50, commission_value=0.2)\nn = input.int(9, "Quick")\na = ta.ema(close, n)\nb = ta.ema(close, 21)\nif ta.crossover(a, b)\n    strategy.entry("L", strategy.long)\nif ta.crossunder(a, b)\n    strategy.entry("S", strategy.short)'); PRO.stester.add(PRO.app.active(), PRO.script.strats()[0]); }); await ready(page, 'BTC|'); D = await take(page); X = D.bars && sim(D.bars, emaCross(D.bars, 9, 21), { bal: 2500, pct: 50, fee: 0.2 });
+    ok('a written strategy runs with the capital, size and commission of its strategy() line', D.start === 2500 && D.m.tr.length === X.T.length && near(D.m.tot, X.tot), { start: D.start, err: D.err });
+    /* taller: laid over the whole workspace, so the chart is not squeezed to a strip */
+    const big = await page.evaluate(async () => { document.querySelector('#pm-st [data-a="max"]').click(); await new Promise(f => setTimeout(f, 200)); const q = s => document.querySelector(s).getBoundingClientRect(); return { gapT: q('#pm-st').top - q('.pm-top').bottom, gapB: q('.pm-bot').top - q('#pm-st').bottom, cv: q('.pm-steq').height }; }); await S.shot(page, 'bt_max'); await page.click('#pm-st [data-a="max"]');
+    ok('maximized: from the top bar to the bottom bar, the equity chart taking the room', Math.abs(big.gapT) < 2 && Math.abs(big.gapB) < 2 && big.cv > 300, big);
+    await page.evaluate(() => PRO.app.applySym('FX_EURUSD')); await page.waitForTimeout(100); await page.evaluate(B => { const c = PRO.app.active(); c.bars = B; PRO.app.emit('data', c); }, fxB); await page.waitForTimeout(300);
     /* a young market */
     await page.evaluate(() => { const c = PRO.app.active(); c.bars = c.bars.slice(-18); c._btHist = null; PRO.app.emit('data', c); }); await page.waitForTimeout(300); ok('18 candles: said in words with the number', await page.evaluate(() => /۱۸/.test((document.querySelector('.pm-bke') || {}).textContent || '')));
     /* the published signals belong to Bitcoin */
@@ -155,6 +162,13 @@ module.exports = async (S, L) => {
     await page.click('#pm-st [data-a="set"]'); await page.click('[data-tb="pr"]'); await look('settings', '.pm-mbox'); if (lang === 'ckb') await S.shot(page, `bt_${lang}_${w}_set`); await page.evaluate(() => PRO.app.closeModal());
     await page.click('.pm-bkn'); await page.click('.pm-menu .pm-mi:nth-child(2)'); await page.waitForSelector('.pm-bko form'); await look('optimizer', '.pm-mbox'); if (/fa|ar/.test(lang)) { await page.click('.pm-bko [type="submit"]'); await page.waitForSelector('.pm-bkot', { timeout: 20000 }); await look('results', '.pm-mbox'); if (lang === 'ar') await S.shot(page, `bt_${lang}_${w}_opt`); }
     ok(`[${lang} ${w}] nothing cut, no raw key, nothing over anything`, !bad.length, bad.join(' | ')); await ctx.close();
+  }
+  /* ---- 11b. bar replay: the strategy trades as far as the replay has gone; the practice account keeps its own report */
+  {
+    const { page, ctx } = await S.open({ lang: 'fa' }); await page.evaluate(() => PRO.stester.add(PRO.app.active(), 'macross')); await ready(page); await page.evaluate(() => { const c = PRO.app.active(); PRO._replay.begin(c, c.bars.slice(), c.bars.length - 300); PRO._replay.step(c, 1); }); await page.waitForTimeout(500); let D = await take(page);
+    ok('in bar replay the test ends at the candle shown', D.bars.length === await page.evaluate(() => PRO.app.active().replay.i + 1), D.bars && D.bars.length);
+    const r = await page.evaluate(() => { const c = PRO.app.active(); PRO.bt.market(c, 1); for (let i = 0; i < 20; i++) PRO._replay.step(c, 1); PRO.bt.market(c, 0); const A = c.replay.acct; PRO.bt.report(c); return { n: A.trades.length, net: A.trades[0].pnl, want: A.trades[0].qty * (A.trades[0].exit - A.trades[0].entry) - A.trades[0].qty * (A.trades[0].exit + A.trades[0].entry) * 0.001, cards: document.querySelectorAll('.pm-btr .pm-btc').length, s: document.querySelector('.pm-btr').textContent }; });
+    ok('the practice account of the replay still counts and reports', r.n === 1 && near(r.net, r.want) && r.cards >= 18 && !/NaN|undefined|bk_/.test(r.s), { net: r.net, want: r.want, cards: r.cards }); await ctx.close();
   }
   /* ---- 12. light theme */
   { const { page, ctx } = await S.open({ lang: 'fa' }); await page.click('#pm-theme').catch(() => { }); await page.evaluate(() => PRO.stester.add(PRO.app.active(), 'st')); await ready(page); await S.shot(page, 'bt_light'); await page.click('.pm-sttab[data-t="perf"]'); await page.evaluate(() => { document.querySelector('.pm-stb').scrollTop = 1e4; }); await S.shot(page, 'bt_light_perf'); await ctx.close(); }

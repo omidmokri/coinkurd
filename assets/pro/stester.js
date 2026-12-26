@@ -245,7 +245,10 @@
   function size(el) {
     var mob = d.documentElement.classList.contains('pm-mob') || window.innerWidth < 760, H = window.innerHeight, c = A.active(), empty = !(c && c.cfg.strat);
     var def = mob ? Math.round(H * (empty ? 0.42 : 0.55)) : empty ? 252 : Math.round(Math.max(330, H * 0.47));
-    var hh = V.max ? Math.round(H * (mob ? 0.84 : 0.8)) : empty ? def : Math.min(V.hgt || def, Math.round(H * 0.8));
+    /* the whole workspace, as on TradingView: laid over the chart, so the chart itself is not squeezed to a strip */
+    var pro = $('#pro').getBoundingClientRect(), tp = $('#pro .pm-top'), bt = $('#pro .pm-bot'), y0 = tp ? tp.getBoundingClientRect().bottom - pro.top : 0, full = Math.round((bt ? bt.getBoundingClientRect().top : pro.bottom) - pro.top - y0);
+    el.classList.toggle('pm-bkfull', !!V.max); el.style.top = V.max ? y0 + 'px' : '';
+    var hh = V.max ? Math.max(220, full) : empty ? def : Math.min(V.hgt || def, Math.round(H * 0.8));
     el.style.height = V.min ? '' : hh + 'px'; el.classList.toggle('pm-stmin', !!V.min);
     el.style.setProperty('--steq', Math.max(mob ? 150 : 104, hh - (mob ? 330 : 194)) + 'px');      /* the equity chart takes the room the dock has */
     window.dispatchEvent(new Event('resize'));
@@ -337,7 +340,7 @@
     cv.addEventListener('pointermove', function (e) {
       if (!geo) return; var r = cv.getBoundingClientRect(), x = e.clientX - r.left, i = geo.at(x); if (i < 0) { tip.hidden = true; return; }
       var c = geo.C[i], dd = geo.DD[i], bh = geo.BH[i], sym = R.cell.cfg.sym, tr = R.m.tr.concat(R.m.op).filter(function (x) { return x.t.t0 <= c.t && (x.open || x.t.t1 >= c.t); }).pop();
-      tip.innerHTML = '<b>' + esc(A.fmtT(c.t)) + '</b>' + (tr ? '<span>' + esc(T('st_no')) + ' ' + N(int(tr.n)) + ' · ' + esc(T(tr.t.side > 0 ? 'long' : 'short')) + '</span>' : '') + '<span>' + esc(T('st_eq')) + ': ' + N(money(c.e, sym)) + ' ' + N(pct((c.e / R.acct.start - 1) * 100), ud(c.e - R.acct.start)) + '</span>' +
+      tip.innerHTML = '<b>' + N(esc(A.fmtT(c.t))) + '</b>' + (tr ? '<span>' + esc(T('st_no')) + ' ' + N(int(tr.n)) + ' · ' + esc(T(tr.t.side > 0 ? 'long' : 'short')) + '</span>' : '') + '<span>' + esc(T('st_eq')) + ': ' + N(money(c.e, sym)) + ' ' + N(pct((c.e / R.acct.start - 1) * 100), ud(c.e - R.acct.start)) + '</span>' +
         (V.dd ? '<span>' + esc(T('st_dd')) + ': ' + N(money(-dd, sym) + ' (' + (geo.PK[i] > 0 ? dd / geo.PK[i] * 100 : 0).toFixed(2) + '%)', dd > 0 ? 'dn' : '') + '</span>' : '') + (V.bh && bh != null ? '<span>' + esc(T('st_bh')) + ': ' + N(money(bh, sym)) + '</span>' : '');
       tip.hidden = false; var tw = tip.offsetWidth; tip.style.left = Math.max(2, Math.min(r.width - tw - 2, x + 12)) + 'px';
       geo.cross(x);
@@ -700,6 +703,9 @@
   A.on('grid', function () { render(); var c = A.active(); if (c && c.cfg.strat) later(c, 60); });
   A.on('ready', function () { render(); var c = A.active(); if (c && c.cfg.strat) later(c, 300); });
   A.on('tz', function () { render(); });
+  /* another window size: the panel's own height follows (size() itself sends a resize for the chart, hence the check) */
+  var win = window.innerWidth + 'x' + window.innerHeight;
+  window.addEventListener('resize', function () { var w = window.innerWidth + 'x' + window.innerHeight, el = $('#pm-st'); if (w === win) return; win = w; if (el && !el.hidden) size(el); });
 
   P.stester = { add: add, remove: remove, toggle: toggle, show: show, hide: hide, run: run, open: function (cell) { if (cell && cell.cfg.strat) show(cell); }, result: function () { return cur; } };
   /* the old door to the tester's window (saved links and the site's checks) */

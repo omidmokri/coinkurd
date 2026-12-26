@@ -301,11 +301,10 @@
     var f = h('<div class="pm-btr">' + head + grid + '<div class="pm-btcv"></div>' + extra +
       (acct.trades.length ? '<div class="pm-tw"><table class="pm-tbl pm-btt" dir="ltr"><tr><th>#</th><th></th><th>' + esc(T('btIn')) + '</th><th>' + esc(T('entry')) + '</th><th>' + esc(T('btOut')) + '</th><th>' + esc(T('exit')) + '</th><th>' + esc(q) + '</th><th>%</th><th></th></tr>' + rows + '</table></div>' : '<p class="pm-note">' + esc(T('btNoTrades')) + '</p>') +
       '<p class="pm-note">' + esc(T('btNote', { b: money(acct.start, sym), q: q, s: c.size, l: c.lev, f: c.fee, p: c.slip })) + (acct.trades.length > 300 ? ' ' + esc(T('btLast300')) : '') + (s.liq ? ' ' + esc(T('btLiqN', { n: A.loc(s.liq) })) : '') + (s.open ? ' ' + esc(T('btOpenNote')) : '') + '</p>' +
-      '<div class="pm-row"><button type="button" class="pm-btn" data-a="csv">' + esc(T('btCsv')) + '</button>' + (opts.reset ? '<button type="button" class="pm-btn" data-a="reset">' + esc(T('btReset')) + '</button>' : '') + (opts.back ? '<button type="button" class="pm-btn" data-a="back">' + esc(T('btBack')) + '</button>' : '') + '</div></div>');
+      '<div class="pm-row"><button type="button" class="pm-btn" data-a="csv">' + esc(T('btCsv')) + '</button>' + (opts.reset ? '<button type="button" class="pm-btn" data-a="reset">' + esc(T('btReset')) + '</button>' : '') + '</div></div>');
     $('.pm-btcv', f).appendChild(curveCanvas(acct, 640, 150));
     $('[data-a="csv"]', f).onclick = function () { csv(cell, acct); };
     if (opts.reset) $('[data-a="reset"]', f).onclick = function () { A.closeModal(); opts.reset(); };
-    if (opts.back) $('[data-a="back"]', f).onclick = function () { A.closeModal(); opts.back(); };
     A.modal(opts.title || T('btReport'), f, { wide: true, nofocus: true });
   }
   function csv(cell, acct) {
@@ -519,7 +518,6 @@
     }
     return acct;
   }
-  function label(id, q) { var k = Object.keys(q || {}); return T('sg_' + id) + (k.length ? ' (' + k.map(function (x) { return q[x]; }).join(', ') + ')' : ''); }
   function baseOf(sym) { return String(sym).replace(/_[A-Z]{3}$/, ''); }
   var SIGS = null;
   function sigsFor(sym) {
@@ -602,7 +600,7 @@
     },
     settings: function (cell, after) { settings(cell, after); },
     /* for the docked Strategy Tester (stester.js) */
-    sane: sane, forSym: forSym, barsFor: barsFor, sigsFor: sigsFor, csv: csv, quote: quote, stats: stats, label: label,
+    sane: sane, forSym: forSym, barsFor: barsFor, sigsFor: sigsFor, csv: csv, quote: quote, stats: stats,
     setCfg: function (o) { CFG = sane(o); saveCfg(); },
     money: money, pct: pct, defBal: defBal, field: field
   };
