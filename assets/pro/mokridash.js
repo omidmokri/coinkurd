@@ -150,7 +150,7 @@
     if (t) { var p = pair(t.tx); res += '<div class="mk-net ' + tone(t.tc) + '"' + tip(t) + '><small>' + esc(p[0]) + '</small><b class="n" dir="ltr">' + esc(p[1]) + '</b></div>'; }
     if (o.la) res += '<div class="mk-la"' + tip(o.la) + '><small>' + esc(bare(o.la.tx).replace(/[🟢🔴🟡⚪]/gu, '').trim()) + '</small>' + bars(o.la.tx) + '</div>';
     if (res) res = '<div class="mk-r1">' + res + '</div>';
-    if (o.st.length || nx.length) res += '<dl class="mk-st">' + o.st.map(function (q) { return '<div' + tip(q[1].tt ? q[1] : q[0]) + '><dt>' + rich(q[0].tx) + '</dt><dd class="' + tone(q[1].tc) + '">' + rich(q[1].tx) + '</dd></div>'; }).join('') + nx.map(function (c) { var p2 = pair(c.tx); return '<div class="nx"' + tip(c) + '><dt>' + esc(p2[0]) + '</dt><dd class="' + tone(c.tc) + '">' + rich(p2[1]) + '</dd></div>'; }).join('') + '</dl>';
+    if (o.st.length || nx.length) res += '<dl class="mk-st">' + o.st.map(function (q) { return '<div' + tip(q[1].tt ? q[1] : q[0]) + '><dt>' + rich(q[0].tx) + '</dt><dd class="' + tone(q[1].tc) + '">' + rich(q[1].tx) + '</dd></div>'; }).join('') + nx.map(function (c) { var p2 = pair(c.tx); return '<div class="mk-nr"' + tip(c) + '><dt>' + esc(p2[0]) + '</dt><dd class="' + tone(c.tc) + '">' + rich(p2[1]) + '</dd></div>'; }).join('') + '</dl>';
     if (res) s += '<div class="mk-res">' + res + '</div>';
     var L = [];
     if (o.lv.length) L.push(['lv', bare((o.lh[0] || {}).tx), levels(o)]);
