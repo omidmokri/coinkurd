@@ -23,6 +23,11 @@ def trim(a, sr):
     if not len(i): return a
     return a[max(0, i[0] - int(.03 * sr)):min(len(a), i[-1] + int(.09 * sr))]
 model = state = None; rep = []
+def load():
+    import subprocess; from pocket_tts import TTSModel
+    m = TTSModel.load_model(config="hf://" + tts.POCKET_REPO + "/model.yaml"); cut = "/tmp/prompt5.wav"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", PROMPT, "-t", "5", cut], check=True)
+    return m, m.get_state_for_audio_prompt(cut)
 jobs = [l for l in narration.L if not only or l[0] in only][part::parts]
 for l in jobs:
     lid, text = l[0], REP.get(l[0]) or (l[2] if len(l) > 2 else l[1]); text = text.replace("«", "").replace("»", ""); segs = re.findall(r"[^،:؛.؟!]+[،:؛.؟!]?", text); aud = []; phs = []; t0 = time.time(); worst = 0
@@ -38,7 +43,7 @@ for l in jobs:
         ph = tts.pocket_phonemise(s)
         for a, b in FIX: ph = re.sub(a, b, ph)
         phs.append(ph); ps = pieces(ph); ref = s
-        if model is None: model, state = tts._pocket_state(PROMPT)
+        if model is None: model, state = load()
         sr = model.sample_rate; best = None
         for k in range(TRIES):
             chunk = []
