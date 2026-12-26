@@ -99,3 +99,17 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: app-shots, path: /tmp/shots, retention-days: 5 }
+  web:
+    needs: plan
+    if: contains(needs.plan.outputs.what, 'web')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright-core@1.63.0 >/dev/null && npx playwright-core install --with-deps chromium >/dev/null
+      - run: PW=/tmp/pw node film/web.mjs /tmp/webshots
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: web-shots, path: /tmp/webshots, retention-days: 5 }
