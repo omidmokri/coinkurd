@@ -379,6 +379,9 @@ The site's strategy (agreed with the owner, 2026-11-07):
     repository's Branches page. Harmless meanwhile (it points at a commit already on main). Do not retry.
 
 ## Log (newest first)
+### 2026-12-26 · «تار و پود» forecasts again (twelfth part of the owner's whole-site check)
+- The chance of the running four hours stood still from 08:00 UTC on: `scripts/market.py` imports `scripts/fresh.py` since this morning, and the job of `weave-dir.yml` takes only the files on its own list. The file is on the list now. `tests/test_sparse_checkout.py` follows the imports of every job that takes only some files and names what is missing: **run it after adding an import to a script.**
+- Live after the last release: 212 kinds of page on phone and laptop without a jump over 0.1; 14,302 addresses inside the site, none broken.
 ### 2026-12-26 · The homepage asks for the graphics chip later (eleventh part of the owner's whole-site check)
 - The homepage asked the graphics chip its name before its first paint, once a day, because the 3D coin needs the answer: a tenth of a second on a good machine, up to seconds on one that draws without a chip, and Google's own speed test runs on such machines. The answer is asked for after the page has loaded, and the coin waits for it (`w.ekChip(f)`, `assets/nx.js`). A phone always has a chip: it is not asked at all, and its 3D coin starts three seconds after the page has loaded, in a quiet moment; the still coin stands there until then.
 - `/charts/dormant/`: the numbers above the chart come with the data and pushed it down by 300 px on a phone (the one page of 212 that still jumped, 0.12); their place is kept by width (`#dm-stats:empty`).
