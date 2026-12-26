@@ -21,7 +21,7 @@ try {
     const i = q.indexOf(':'), a = i < 0 ? q : q.slice(0, i), v = i < 0 ? '' : q.slice(i + 1);
     if (a === 'shot') { await p.screenshot({ path: path.join(OUT, NAME + (n ? '_' + n : '') + '.jpg'), type: 'jpeg', quality: 88 }); n++; }
     else if (a === 'set') { await p.evaluate(() => { const c = PRO.app.cells()[0], u = Object.keys(c.series).find(u => c.series[u] && c.series[u].pine), r = c.series[u]; PRO.Pine.settings(c, r.x, r); }); await p.waitForTimeout(700); }
-    else if (a === 'click') { await p.click(v, { timeout: 5000 }); await p.waitForTimeout(500); }
+    else if (a === 'click') { await p[ph ? 'tap' : 'click'](v, { timeout: 5000 }); await p.waitForTimeout(500); }
     else if (a === 'sel') { const [c, x] = v.split('|'); await p.selectOption(c, { label: x }, { timeout: 5000 }); await p.waitForTimeout(400); }
     else if (a === 'reload') { await p.reload({ waitUntil: 'domcontentloaded' }); await p.waitForFunction(() => { const c = window.PRO && PRO.app && PRO.app.cells()[0]; return c && Object.keys(c.series || {}).some(u => c.series[u] && c.series[u].pine); }, null, { timeout: 60000 }); await p.waitForTimeout(2500); }
     else if (a === 'wait') await p.waitForTimeout(+v);

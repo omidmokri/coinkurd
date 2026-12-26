@@ -116,4 +116,6 @@
   .mk .mk-go{height:54px;gap:6px 12px;flex-wrap:wrap;padding:5px 12px;align-content:center}.mk-go .mk-s3,.mk-go .mk-s5{display:none}.mk-s1{flex:0 1 auto;min-width:0}.mk-s4{margin-inline-start:auto}.mk-go .mk-s2{display:none}
   .mk-dock .mk-sw{flex-basis:92px}.mk .mk-tb button{padding-block:9px}
 }
+/* the half chart belongs to the candles: the indicators' rows wait until the dashboard is folded */
+html.pm-mob #pro.mk-half .pm-linds,html.pm-mob #pro.mk-half .pm-plg .pm-lact{display:none!important}
 @media (prefers-reduced-motion:no-preference){.mk-sun .on{animation:mk-ray .5s both;animation-delay:calc(var(--k)*18ms)}@keyframes mk-ray{from{opacity:.13}}}
