@@ -1,0 +1,16 @@
+/* What the reader sets in the 3D view is still there after the page is opened again, the reset brings all of it back, and a phone's first tap on a layer counts. Author: Omid Dabbaghchi Mokri
+   Usage: PW=…/playwright node tests/m3l_keep.mjs OUT NAME [phone] */
+import { createRequire } from 'module';
+const { chromium } = createRequire(import.meta.url)(process.env.PW || 'playwright'), [,, OUT, NAME, PH] = process.argv, ph = PH === 'phone', err = [];
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+const p = await (await b.newContext({ viewport: ph ? { width: 390, height: 844 } : { width: 1366, height: 768 }, isMobile: ph, hasTouch: ph, timezoneId: 'UTC', serviceWorkers: 'block' })).newPage(); p.on('pageerror', e => err.push(e.message));
+let nth = 0; const open = async () => { await p.goto('https://entekhab.net/market/?lang=fa&r=' + nth++ + '#ours=kurdistani-mokri-strategy&s=BTC&tf=1h', { waitUntil: 'domcontentloaded', timeout: 60000 }); await p.waitForFunction(() => window.PRO && PRO.app && PRO.app.cells()[0] && PRO.app.cells()[0].bars.length > 200, null, { timeout: 60000 }); await p.waitForTimeout(3000);
+  await p.evaluate(() => PRO.m3d && PRO.m3d.open ? PRO.m3d.open(PRO.app.cells()[0]) : document.querySelector('#pm-3d').click()); await p.waitForFunction(() => PRO.m3d && PRO.m3d.state() && !PRO.m3d.state().loading && PRO.m3d.state().cols > 5 && PRO.m3u, null, { timeout: 90000 }); await p.waitForTimeout(5000); };
+const C = () => p.evaluate(() => { const c = PRO.m3d.kit.C(); return JSON.stringify({ relief: c.relief, call: c.call, liq: c.liq, ly: c.ly }); });
+try { await open();
+  const tap = async q => { const r = await p.evaluate(q => { const e = document.querySelector(q); e.scrollIntoView({ block: 'center' }); const b = e.getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; }, q); ph ? await p.touchscreen.tap(...r) : await p.mouse.click(...r); await p.waitForTimeout(900); return p.evaluate(q => document.querySelector(q).getAttribute('aria-checked'), q); };
+  await p.evaluate(() => PRO.m3u.open('layers')); await p.waitForTimeout(1500); const q = '.mu-pop .mu-sw[data-k="liq"]', L = [await p.evaluate(q => document.querySelector(q).getAttribute('aria-checked'), q)]; for (let i = 0; i < 6; i++) L.push(await tap(q)); console.log(NAME, 'taps on liquidations', L.join(' '), L.every((x, i) => !i || x !== L[i - 1]) ? 'ok' : 'FAULT');
+  await tap('.mu-pop .mu-sw[data-k="call"]'); await p.evaluate(() => { const k = PRO.m3d.kit; k.setLy('liq', 'sz', 1.5); k.setLy('liq', 'a', '#22aa88'); k.setLy('strip', 'op', 0.5); }); const was = await C(); await open(); const now = await C(); console.log(NAME, 'after opening again', was === now ? 'ok' : 'FAULT', now);
+  await p.evaluate(() => PRO.m3d.kit.resetLy()); const r = JSON.parse(await C()); console.log(NAME, 'reset', Object.keys(r.ly).length === 0 ? 'ok' : 'FAULT', JSON.stringify(r.ly)); await p.screenshot({ path: OUT + '/' + NAME + '.jpg', type: 'jpeg', quality: 80 });
+} catch (e) { console.log(NAME, 'FAIL', String(e.message || e).slice(0, 300)); }
+console.log(NAME, 'END errors', JSON.stringify(err.slice(0, 3))); await b.close();
