@@ -86,7 +86,7 @@
       var can = !!(I && I.mail && I.mail.can), to = I && I.mail && I.mail.to; ei.disabled = !on || !to; ei.checked = on && !!to && want.em;
       $('small', em).textContent = !on ? T('al_nSign') : !I ? '…' : !can ? T('al_nMailNo') : to ? T('al_nMailTo', { m: lri(to) }) : T('al_nMailD');
       var me = $('.al-nx', em); if (!(on && can && !to)) { me.innerHTML = ''; FL = null; } else if (!me.firstChild) mailForm(me);
-      priv.textContent = (on && (want.ib || want.em) && a ? (lag ? T('al_nSrv', { n: A.loc(Math.max(2, Math.ceil(lag / 60) + 1)) }) : T(I && I.server && I.server.now - I.server.seen > 9e5 ? 'al_nSrvOff' : 'al_nSrvNo')) + ' ' : '') + T('al_nPriv');
+      priv.textContent = (on && (want.ib || want.em) && a ? (lag > 5400 ? T('al_shut') : lag ? T('al_nSrv', { n: A.loc(Math.max(2, Math.ceil(lag / 60) + 1)) }) : T(I && I.server && I.server.now - I.server.seen > 9e5 ? 'al_nSrvOff' : 'al_nSrvNo')) + ' ' : '') + T('al_nPriv');
     }
     function mailForm(host) {
       host.innerHTML = ''; var i = h('<input class="pm-in" type="email" dir="ltr" autocomplete="email" inputmode="email" maxlength="254">'), b, e = h('<small class="al-me" role="status"></small>'), dead = false; i.placeholder = i.ariaLabel = T('al_nMailP');
