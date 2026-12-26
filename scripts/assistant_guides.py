@@ -296,4 +296,10 @@ GUIDES = [
        "لە پەڕەی «ئاسایشی تۆکن» ناونیشانی گرێبەست بلکێنە: هانیپۆت، باج، قوفڵی شلەیی و دارندەکان پیشان دەدات.",
        "On the Token safety page, paste the contract address: it shows honeypot risk, buy and sell tax, mint ability, hidden owner, liquidity lock, holder concentration and pair age on Ethereum, BNB, Base, Arbitrum, Polygon and Solana. The Telegram bot does the same when you send it the address."),
      "/safety/"),
+    (["رمز عبور", "پسورد", "مدیریت رمز", "رمزهایم", "keepassxc", "keepass", "password", "password manager", "وشەی نهێنی", "پاسۆرد"],
+     L("رمزهایم را چطور امن نگه دارم؟", "وشە نهێنییەکانم چۆن بە پارێزراوی هەڵبگرم؟", "How do I keep my passwords safe?"),
+     L("برای هر سایت یک رمز جدا بسازید و همه را در KeePassXC نگه دارید: رایگان است و رمزها در یک فایل رمزنگاری‌شده روی کامپیوتر خودتان می‌مانند. راهنمای نصب، رمز اصلی، استفاده در مرورگر و پشتیبان‌گیری در صفحهٔ «نگهداری رمزها» است. عبارت بازیابی کیف پول را در آن نگذارید و رمزتان را به هیچ‌کس ندهید؛ انتخاب هم آن را نمی‌پرسد.",
+       "بۆ هەر ماڵپەڕێک وشەیەکی نهێنیی جیا دروست بکە و هەموویان لە KeePassXC هەڵبگرە: بێبەرامبەرە و وشەکان لە فایلێکی نهێنیکراودا لەسەر کۆمپیوتەری خۆت دەمێننەوە. ڕێنمایی دامەزراندن، وشەی نهێنیی سەرەکی، بەکارهێنان لە وێبگەڕ و پاشەکەوت لە پەڕەی «پاراستنی وشە نهێنییەکان»دایە. ڕستەی گەڕاندنەوەی جزدانی تێدا دامەنێ و وشەی نهێنیت بە کەس مەدە؛ ئینتیخابیش داوای ناکات.",
+       "Make a separate password for every site and keep them all in KeePassXC: it is free, and the passwords stay in one encrypted file on your own computer. The guide to installing it, the master password, the browser and backups is on the Password manager page. Do not put wallet recovery phrases in it and give your password to nobody; Entekhab never asks for it either."),
+     "/safety/passwords/"),
 ]

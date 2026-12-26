@@ -780,6 +780,8 @@
     eD: ['هشدار سایت‌های فیشینگ و فهرست مسدود خودتان', 'ئاگادارکردنەوە لە ماڵپەڕی فیشینگ و لیستی بلۆکی خۆت', 'Phishing site warnings and your own block list'],
     wT: ['فایروال', 'فایەروۆڵ', 'Firewall'],
     wD: ['قطع اینترنت برنامه‌ها و سایت‌هایی که می‌خواهید', 'بڕینی ئینتەرنێتی ئەو بەرنامە و ماڵپەڕانەی دەتەوێت', 'Cut the internet of the apps and sites you choose'],
+    pT: ['نگهداری رمزها', 'پاراستنی وشە نهێنییەکان', 'Password manager'],
+    pD: ['راهنمای KeePassXC: نصب، استفاده و پشتیبان‌گیری', 'ڕێنمایی KeePassXC: دامەزراندن، بەکارهێنان و پاشەکەوت', 'KeePassXC guide: install, use and back up'],
     card: ['🛡 امنیت همین گوشی، داخل همین اپ:', '🛡 ئاسایشی ئەم مۆبایلە، لە ناو ئەم ئەپەدا:', '🛡 Security for this phone, inside this app:']
   };
   var esc = function (t) { return t.replace(/"/g, '&quot;'); };
@@ -790,6 +792,7 @@
     shield: svg('<path d="M12 3 4.5 6v6c0 4.9 3.2 8.2 7.5 9 4.3-.8 7.5-4.1 7.5-9V6Z"/><path d="M12 8v5M12 16h.01"/>'),
     wall: svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M3 15h18M9 5v5M15 10v5M9 15v4"/>'),
     look: svg('<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4M8.5 11l1.8 1.8 3.2-3.3"/>'),
+    key: svg('<circle cx="8" cy="15" r="4.5"/><path d="m11.2 11.8 8.3-8.3"/><path d="m15.5 7.5 3 3"/>'),
     plug: svg('<path d="M9 3h6v4a2 2 0 1 0 0 4v4h-4a2 2 0 1 1-4 0H3V9h4a2 2 0 1 0 0-4Z" transform="translate(2 3)"/>')
   };
   var item = function (href, ic, t, ds) {
@@ -798,8 +801,8 @@
   };
   var fwHref = fw ? '/app/firewall/' : '/app/';
   var its = app
-    ? item(guard ? '/app/guard/' : '/app/', 'shield', 'gT', guard ? 'gD' : 'gU') + item(fwHref, 'wall', 'fT', fw ? 'fD' : 'fU') + item('/safety/', 'look', 'sT', 'sD')
-    : item('/safety/', 'look', 'sT', 'sD') + item('/app/', 'shield', 'aT', 'aD') + item('/extension/', 'plug', 'eT', 'eD') + item('/safety/#fw', 'wall', 'wT', 'wD');
+    ? item(guard ? '/app/guard/' : '/app/', 'shield', 'gT', guard ? 'gD' : 'gU') + item(fwHref, 'wall', 'fT', fw ? 'fD' : 'fU') + item('/safety/', 'look', 'sT', 'sD') + item('/safety/passwords/', 'key', 'pT', 'pD')
+    : item('/safety/', 'look', 'sT', 'sD') + item('/app/', 'shield', 'aT', 'aD') + item('/extension/', 'plug', 'eT', 'eD') + item('/safety/#fw', 'wall', 'wT', 'wD') + item('/safety/passwords/', 'key', 'pT', 'pD');
   /* the group is in the page's own header (scripts/chrome.py NAV, «امنیت»); a page built before that gets it here */
   var g = H.querySelector('.ek-mi[data-k="sec"]'), first = H.querySelector('.ek-mi'), more = H.querySelector('.ek-mi[data-k="more"]');
   if (!g) {

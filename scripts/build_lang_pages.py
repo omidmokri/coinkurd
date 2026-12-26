@@ -65,7 +65,7 @@ SEO_FA = re.compile(r'(<div id="seo" class="disc"[^>]*>)(.*?)(</div>)', re.S)
 # reader from abroad looks for first: 26 pages × 50 languages ≈ 1,300 files.
 CORE = ["/", "/indicators/", "/fear-greed/", "/heatmap/", "/bubbles/", "/liquidity/", "/charts/liquidation-heatmap/",
         "/etf/", "/money-flow/", "/coins/", "/derivatives/", "/world/", "/onchain/", "/track-record/", "/reality/",
-        "/today/", "/calendar/", "/dca/", "/trader/", "/compare/", "/swap/", "/bitcoin/", "/safety/", "/tools/", "/app/",
+        "/today/", "/calendar/", "/dca/", "/trader/", "/compare/", "/swap/", "/bitcoin/", "/safety/", "/safety/passwords/", "/tools/", "/app/",
         "/about/", "/podcast/", "/time/", "/games/", "/chat/", "/quotes/", "/journal/", "/notes/", "/board/", "/floor/",
         "/strategy-lab/"]
 MARKET = "/market/"

@@ -20,7 +20,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VER = "72"  # bump to bust caches of chrome.css / chrome.js
+VER = "73"  # bump to bust caches of chrome.css / chrome.js
 LANGS = ("fa", "ckb", "en")
 # Arabic is a layer over the English page (assets/ar.js, scripts/i18n_ar.py). Its «ع» switch shows once the owner
 # turns it on (the file data/ar_on), after the dictionaries are filled and checked.
@@ -58,6 +58,7 @@ _P = {
     "info": '<circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.5h.01"/>',
     "activity": '<path d="M3 12h4l2.5-6 5 12 2.5-6h4"/>',
     "phone": '<rect x="6" y="2" width="12" height="20" rx="2.6"/><path d="M12 6.5v7"/><path d="m9 10.5 3 3 3-3"/><path d="M10.5 18h3"/>',
+    "key": '<circle cx="8" cy="15" r="4.5"/><path d="m11.2 11.8 8.3-8.3"/><path d="m15.5 7.5 3 3"/>',
     "lock": '<rect x="4" y="10" width="16" height="11" rx="2.2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2.5"/>',
     "file": '<path d="M14 3H6.2A1.2 1.2 0 0 0 5 4.2v15.6A1.2 1.2 0 0 0 6.2 21h11.6a1.2 1.2 0 0 0 1.2-1.2V8Z"/><path d="M14 3v5h5"/><path d="M8 13h8M8 17h5"/>',
     "grid": '<rect x="3" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.8"/>',
@@ -347,6 +348,8 @@ NAV = [
          L("هشدار سایت‌های فیشینگ و فهرست مسدود خودتان", "ئاگادارکردنەوە لە ماڵپەڕی فیشینگ و لیستی بلۆکی خۆت", "Phishing site warnings and your own block list")),
         ("/safety/#fw", "lock", L("فایروال", "فایەروۆڵ", "Firewall"),
          L("قطع اینترنت برنامه‌ها و سایت‌هایی که می‌خواهید", "بڕینی ئینتەرنێتی ئەو بەرنامە و ماڵپەڕانەی دەتەوێت", "Cut the internet of the apps and sites you choose")),
+        ("/safety/passwords/", "key", L("نگهداری رمزها", "پاراستنی وشە نهێنییەکان", "Password manager"),
+         L("راهنمای KeePassXC: نصب، استفاده و پشتیبان‌گیری", "ڕێنمایی KeePassXC: دامەزراندن، بەکارهێنان و پاشەکەوت", "KeePassXC guide: install, use and back up")),
     ]},
     {"k": "more", "t": L("بیشتر", "زیاتر", "More"), "items": [
         ("/about/", "info", L("درباره انتخاب", "دەربارەی Entekhab", "About Entekhab"),
@@ -776,7 +779,7 @@ def inject_doc(doc, lang="fa", credits_from_footer=True):
     return with_csp(async_katex(async_css(doc)))
 
 
-STATIC = ["about", "battle", "chat", "developers", "dna", "indicators", "lab", "me", "safety", "status", "terminal", "tools", "unlocks",
+STATIC = ["about", "battle", "chat", "developers", "dna", "indicators", "lab", "me", "safety", "safety/passwords", "status", "terminal", "tools", "unlocks",
           "privacy", "terms", "trade-bot", "market", "heatmap", "bubbles", "money-flow", "liquidity", "etf", "bitcoin", "calendar",
           "world", "dex", "time", "swap", "quotes"]   # /time/: scripts/build_time.py   # /dex/: scripts/build_dex.py   # /swap/: scripts/build_swap.py   # /world/: scripts/build_world.py   # the market map: scripts/build_mm.py          # /app/ is built by scripts/build_apps.py
 

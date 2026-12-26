@@ -6,6 +6,7 @@
 'use strict';
 const API = 'https://guard.77-216-236-152.sslip.io/guard/';
 Object.assign(I.fa, {
+  pwH: '🔑 رمزهایتان را در KeePassXC نگه دارید', pwL: 'اگر یک رمز چند حسابتان را باز می‌کند، لو رفتن یک سایت برای از دست دادن همه کافی است. KeePassXC برنامه‌ای رایگان است که برای هر سایت یک رمز قوی و جدا می‌سازد و همه را در یک فایل رمزنگاری‌شده روی کامپیوتر خودتان نگه می‌دارد. شما فقط یک رمز را به خاطر می‌سپارید.', pwGo: 'راهنمای قدم‌به‌قدم', pwDl: 'صفحهٔ رسمی دانلود',
   phApp: '🛡 <b>محافظ گوشی (آنتی‌ویروس)</b>: برنامه‌ها و فایل‌های گوشی را حتی وقتی اپ بسته است بررسی می‌کند؛ فقط اثر انگشت فایل‌ها فرستاده می‌شود.', phOpen: 'باز کردن محافظ گوشی',
   phWeb: '🛡 <b>آنتی‌ویروس گوشی</b> در اپ اندروید انتخاب: برنامه‌ها و فایل‌های گوشی را حتی وقتی اپ بسته است بررسی می‌کند.', phGet: 'دریافت اپ اندروید',
   fwH: '🧱 فایروال: قطع اینترنت برنامه‌ها و سایت‌ها', fwA: '<b>اندروید</b>: در اپ انتخاب (نسخهٔ ۱.۲.۰ به بعد) اینترنت هر برنامه‌ای را که انتخاب کنید قطع می‌کند، بدون روت، با یک VPN محلی روی خود گوشی.', fwW: '<b>ویندوز</b>: برنامهٔ انتخاب (نسخهٔ ۱.۱.۰ به بعد) اینترنت هر برنامه را در فایروال خود ویندوز قطع می‌کند و فایل‌ها را هم با اثر انگشت بررسی می‌کند (منوی آیکون کنار ساعت).', fwE: '<b>مرورگر</b>: در افزونهٔ انتخاب (نسخهٔ ۱.۱۰.۰ به بعد) سایت‌هایی را که خودتان مسدود می‌کنید دیگر در آن مرورگر باز نمی‌شوند.', fwNote: 'یک سایت نمی‌تواند خودش فایروال گوشی یا رایانهٔ شما باشد؛ این کار فقط از برنامه‌ها برمی‌آید و هر تغییر با اجازهٔ خود شماست.', fwOpenA: 'باز کردن فایروال', fwGetA: 'اپ اندروید', fwGetW: 'برنامهٔ ویندوز', fwGetE: 'افزونهٔ مرورگر',
@@ -33,6 +34,7 @@ Object.assign(I.fa, {
   type: ['نوع فایل', 'اجرایی '], hidden: ['محتوای فایل', 'فایل اجرایی با پسوند دیگر'], macro: ['ماکرو', 'سند دارای ماکرو'],
 });
 Object.assign(I.ckb, {
+  pwH: '🔑 وشە نهێنییەکانت لە KeePassXC بپارێزە', pwL: 'ئەگەر یەک وشەی نهێنی چەند هەژمارت بکاتەوە، دزەکردنی یەک ماڵپەڕ بەسە بۆ ئەوەی هەموویان لەدەست بدەیت. KeePassXC بەرنامەیەکی بێبەرامبەرە کە بۆ هەر ماڵپەڕێک وشەیەکی نهێنیی بەهێز و جیا دروست دەکات و هەموویان لە یەک فایلی نهێنیکراودا لەسەر کۆمپیوتەری خۆت هەڵدەگرێت. تۆ تەنها یەک وشە لەبیر دەکەیت.', pwGo: 'ڕێنمایی هەنگاو بە هەنگاو', pwDl: 'پەڕەی فەرمیی داگرتن',
   phApp: '🛡 <b>پارێزەری مۆبایل (دژەڤایرۆس)</b>: بەرنامە و فایلەکانی مۆبایل دەپشکنێت تەنانەت کاتێک ئەپەکە داخراوە؛ تەنها پەنجەمۆری فایلەکان دەنێردرێت.', phOpen: 'کردنەوەی پارێزەری مۆبایل',
   phWeb: '🛡 <b>دژەڤایرۆسی مۆبایل</b> لە ئەپی ئەندرۆیدی ئینتیخاب: بەرنامە و فایلەکانی مۆبایل دەپشکنێت تەنانەت کاتێک ئەپەکە داخراوە.', phGet: 'وەرگرتنی ئەپی ئەندرۆید',
   fwH: '🧱 فایەروۆڵ: بڕینی ئینتەرنێتی بەرنامە و ماڵپەڕەکان', fwA: '<b>ئەندرۆید</b>: لە ئەپی ئینتیخاب (وەشانی ١.٢.٠ بەولاوە) ئینتەرنێتی هەر بەرنامەیەک کە هەڵیبژێریت دەبڕێت، بێ ڕووت، بە VPNێکی ناوخۆیی لەسەر خودی مۆبایلەکە.', fwW: '<b>ویندۆز</b>: بەرنامەی ئینتیخاب (وەشانی ١.١.٠ بەولاوە) ئینتەرنێتی هەر بەرنامەیەک لە فایەروۆڵی خودی ویندۆزدا دەبڕێت و فایلەکانیش بە پەنجەمۆر دەپشکنێت (مێنیوی ئایکۆنی تەنیشت کاتژمێر).', fwE: '<b>وێبگەڕ</b>: لە پێوەکراوی ئینتیخاب (وەشانی ١.١٠.٠ بەولاوە) ئەو ماڵپەڕانەی خۆت دایاندەخەیت لەو وێبگەڕەدا ناکرێنەوە.', fwNote: 'ماڵپەڕێک ناتوانێت خۆی فایەروۆڵی مۆبایل یان کۆمپیوتەرەکەت بێت؛ ئەمە تەنها لە بەرنامەکانەوە دەکرێت و هەر گۆڕانکارییەک بە ڕێگەی خۆتە.', fwOpenA: 'کردنەوەی فایەروۆڵ', fwGetA: 'ئەپی ئەندرۆید', fwGetW: 'بەرنامەی ویندۆز', fwGetE: 'پێوەکراوی وێبگەڕ',
@@ -60,6 +62,7 @@ Object.assign(I.ckb, {
   type: ['جۆری فایل', 'جێبەجێکراو '], hidden: ['ناوەڕۆکی فایل', 'فایلی جێبەجێکراو بە پاشگری تر'], macro: ['ماکرۆ', 'بەڵگەنامەی خاوەن ماکرۆ'],
 });
 Object.assign(I.en, {
+  pwH: '🔑 Keep your passwords in KeePassXC', pwL: 'If one password opens several of your accounts, one leaked site is enough to lose them all. KeePassXC is a free program that makes a different strong password for every site and keeps them in one encrypted file on your own computer. You remember only one.', pwGo: 'Step-by-step guide', pwDl: 'Official download page',
   phApp: '🛡 <b>Phone guard (antivirus)</b>: checks the apps and files on this phone even when the app is closed; only fingerprints are sent.', phOpen: 'Open the phone guard',
   phWeb: '🛡 <b>Phone antivirus</b> in the Entekhab Android app: checks the apps and files on your phone even when the app is closed.', phGet: 'Get the Android app',
   fwH: '🧱 Firewall: cut the internet of apps and sites', fwA: '<b>Android</b>: the Entekhab app (version 1.2.0 and later) cuts the internet of any app you choose, without root, with a local VPN on the phone itself.', fwW: '<b>Windows</b>: the Entekhab program (version 1.1.0 and later) cuts any program\'s internet in Windows\' own firewall and checks files by their fingerprint (tray icon menu).', fwE: '<b>Browser</b>: in the Entekhab extension (version 1.10.0 and later) the sites you block yourself no longer open in that browser.', fwNote: 'A website cannot be your phone\'s or computer\'s firewall by itself; only the apps can do this, and every change waits for your own consent.', fwOpenA: 'Open the firewall', fwGetA: 'Android app', fwGetW: 'Windows program', fwGetE: 'Browser extension',
@@ -129,6 +132,9 @@ const appV = (/EntekhabApp\/(\d+)\.(\d+)/.exec(UAg) || []).slice(1).map(Number),
 const fw = document.createElement('section'); fw.className = 'card gd-fw'; fw.id = 'fw';
 fw.innerHTML = `<h3 data-t="fwH" aria-level="2"></h3><ul><li><p data-t="fwA"></p><a class="btn${onAndroid ? ' p' : ''}" href="${fwInApp ? '/app/firewall/' : '/app/'}" data-t="${fwInApp ? 'fwOpenA' : 'fwGetA'}"></a></li>` +
   `<li><p data-t="fwW"></p><a class="btn" href="/app/" data-t="fwGetW"></a></li><li><p data-t="fwE"></p><a class="btn" href="/extension/" data-t="fwGetE"></a></li></ul><p class="gd-src" data-t="fwNote"></p>`;
+/* the password manager the site recommends (Omid Dabbaghchi Mokri, 2026-12-26); the guide itself is /safety/passwords/ */
+const pw = document.createElement('section'); pw.className = 'card gd-fw'; pw.id = 'pass';
+pw.innerHTML = `<h3 data-t="pwH" aria-level="2"></h3><ul><li><p data-t="pwL"></p><a class="btn p" href="/safety/passwords/" data-t="pwGo"></a><a class="btn" href="https://keepassxc.org/download/" target="_blank" rel="noopener" data-t="pwDl"></a></li></ul>`;
 const mk = (k, html) => { const s = document.createElement('section'); s.className = 'card gd-pane'; s.dataset.k = k; s.innerHTML = html; return s; };
 const P = {
   url: mk('url', `<form class="gd-in"><input id="gdU" autocomplete="off" spellcheck="false" inputmode="url" dir="ltr"><button class="btn p" data-t="go"></button></form><p class="gd-note" data-t="keep"></p><div class="gd-out"></div>`),
@@ -138,7 +144,7 @@ const P = {
 };
 tok.classList.add('gd-pane'); tok.dataset.k = 'tok';
 const honest = tok.nextElementSibling; if (honest && honest.querySelector('.honest')) { honest.classList.add('gd-pane'); honest.dataset.k = 'tok'; }
-tok.before(P.url); (honest && honest.dataset.k === 'tok' ? honest : tok).after(P.addr); P.addr.after(P.text); P.text.after(P.file); P.file.after(fw);
+tok.before(P.url); (honest && honest.dataset.k === 'tok' ? honest : tok).after(P.addr); P.addr.after(P.text); P.text.after(P.file); P.file.after(fw); fw.after(pw);
 const ph = () => { $('#gdU').placeholder = T('phUrl'); $('#gdA').placeholder = T('phAddr'); $('#gdT').placeholder = T('phText'); };
 const mine = () => { document.querySelectorAll('.gd-tabs [data-t],.gd-pane [data-t],.hero [data-t],.gd-phone [data-t],.gd-fw [data-t]').forEach(e => { const v = T(e.dataset.t); if (v !== undefined) e.innerHTML = v; }); ph(); for (const k in last) if (last[k]) show(k, last[k]); };
 function tab(k) {

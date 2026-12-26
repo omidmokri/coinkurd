@@ -870,7 +870,8 @@ def _render(s, uid, key, page=0):
             kb["inline_keyboard"][0:0] = [[wa("b_sc_url", "url"), wa("b_sc_tok", "tok")],
                                           [wa("b_sc_addr", "addr"), wa("b_sc_text", "text")],
                                           [wa("b_sc_file", "file"),   # + the firewall of the apps (Omid Dabbaghchi Mokri, 2026-12-22)
-                                           {"text": t("b_sc_fw", lang), "web_app": {"url": D.SITE + "/safety/#fw"}}]]
+                                           {"text": t("b_sc_fw", lang), "web_app": {"url": D.SITE + "/safety/#fw"}}],
+                                          [{"text": t("b_sc_pw", lang), "web_app": {"url": D.SITE + "/safety/passwords/"}}]]   # the KeePassXC guide
         if key == "pages":                              # one Web App button per page, above the standard navigation
             kb["inline_keyboard"][0:0] = PGB.open_rows(lang)
         if key == "world":                              # the page with its post studio inside Telegram, and in the browser
