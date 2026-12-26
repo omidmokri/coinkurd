@@ -9,7 +9,7 @@ const WORDS = (() => { const vm = require('vm'), sb = { window: {} }; vm.runInNe
 /* the menu itself: fifteen items, each with its own picture and name, each opening something that carries ITS name */
 async function menu(S) {
   for (const lang of ['fa', 'en']) {
-    const { page, ctx } = await S.open({ lang }), T = k => WORDS[lang][k];
+    const { page, ctx } = await S.open({ lang, lazy: 1 }), T = k => WORDS[lang][k];
     await page.click('#pm-xt');
     const M = await page.evaluate(() => [...document.querySelectorAll('.pm-menu .pm-mi')].map(b => ({ t: b.querySelector('span').textContent, svg: (b.querySelector('svg') || {}).innerHTML, all: b.textContent.trim() })));
     L.ok(`[${lang}] the Tools menu: every item has a name and a picture no other item has`, M.length >= 15 && new Set(M.map(x => x.t)).size === M.length && new Set(M.map(x => x.svg)).size === M.length && M.every(x => x.svg), M.map(x => x.t).join(' · '));
@@ -17,6 +17,14 @@ async function menu(S) {
     const title = async name => { await S.tool(page, name); const t = await page.evaluate(() => (document.querySelector('.pm-modal .pm-mhead b') || {}).textContent || ''); await page.keyboard.press('Escape'); await page.evaluate(() => PRO.app.closeModal()); return t; };
     for (const [item, words] of [['pfShort', 'pfTitle'], ['screenerBtn', 'screenerBtn'], ['xt_deriv', 'xt_deriv'], ['xt_ratio', 'xt_ratio'], ['xt_season', 'xt_season'], ['rcTitle', 'rcTitle']]) {
       const t = await title(T(item)); L.ok(`[${lang}] «${T(item)}» opens under its own title`, t.includes(T(words)), t);
+    }
+    /* the heavy tools come with their first press; a file that did not come is said in words and asked for again at the next press */
+    if (lang === 'en') {
+      const p2 = await S.open({ lang, lazy: 1 }), n0 = await p2.page.evaluate(() => performance.getEntriesByType('resource').filter(x => /\/pro\/(w_)?(portfolio|screener|risk|deriv|season)\.js/.test(x.name)).length); let cut = true;
+      await p2.page.route('**/assets/pro/season.js*', r => cut ? r.abort() : r.continue()); await S.tool(p2.page, T('xt_season')); await p2.page.waitForTimeout(300);
+      const said = await p2.page.evaluate(() => [!!document.querySelector('.pm-modal'), (document.querySelector('.pm-toast') || {}).textContent || document.body.innerText.slice(-200)]); cut = false;
+      await S.tool(p2.page, T('xt_season')); const t = await p2.page.evaluate(() => (document.querySelector('.pm-modal .pm-mhead b') || {}).textContent || '');
+      L.ok('the heavy tools are fetched at the first press; a file that did not come is said so, and the next press brings it', n0 === 0 && !said[0] && /could not|did not|load/i.test(said[1]) && t.includes(T('xt_season')), JSON.stringify([n0, said, t])); await p2.ctx.close();
     }
     /* the switch of the automatic levels carries one tick, not two */
     await S.tool(page, 13); await page.click('#pm-xt'); const two = await page.evaluate(() => { const b = [...document.querySelectorAll('.pm-menu .pm-mi.on')].map(b => b.textContent + (getComputedStyle(b, '::after').content || '')); return b.map(t => (t.match(/✓/g) || []).length); });
