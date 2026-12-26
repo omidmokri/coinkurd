@@ -19,7 +19,9 @@ from datetime import datetime, timedelta, timezone
 log = logging.getLogger("fresh")
 HOURS = 2.0                                                # older than this, the market file is not "now"
 MAJORS = ("BTC", "ETH", "BNB", "SOL", "XRP", "DOGE", "ADA", "TRX")
-APART = 2.0                                                # points the total may differ from its coins' weighted move
+APART = 0.7                                                # points the total may differ from its coins' weighted move, and
+SLACK = 0.15                                               # so much more for every point of that move. It was 2.0 until 26 Dec 2026,
+                                                           # when -2.0% was printed while the coins said -0.2%
 
 
 def when(d, key="updated_at"):
@@ -55,7 +57,7 @@ def fits(v, g, chg):
     if abs(v) >= .05 and sum(1 for x in big if x * v < 0) * 2 > len(big):
         return False
     w = weighted(g, chg)
-    return w is not None and abs(w - v) <= APART
+    return w is not None and abs(w - v) <= APART + SLACK * abs(w)
 
 
 def change(g, chg, old):
