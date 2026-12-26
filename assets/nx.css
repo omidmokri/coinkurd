@@ -321,7 +321,7 @@ html[lang=en] .nx .ekd-t{font:700 .95rem/1.5 'Space Grotesk',var(--ek-font);lett
 .nx-p:nth-child(2){--i:1}.nx-p:nth-child(3){--i:2}.nx-p:nth-child(4){--i:3}
 [dir=rtl] .nx-a .nx-p,[dir=ltr] .nx-b .nx-p{--ex:54px}
 [dir=rtl] .nx-b .nx-p,[dir=ltr] .nx-a .nx-p{--ex:-54px}
-@keyframes nx-coin{from{scale:.86;translate:0 16px}}
+@keyframes nx-coin{from{scale:1.05;translate:0 16px}}   /* it settles into its place instead of growing into it: the browser counts a picture that grows as painted again, a second later (Omid Dabbaghchi Mokri, 2026-12-26) */
 @keyframes nx-up{from{opacity:0;translate:0 22px}}
 @keyframes nx-side{from{opacity:0;translate:var(--ex,0px) 0}}
 /* under the stage: the reading floor (owner 2026-11-27). One frame for everything below the first screen, the same one

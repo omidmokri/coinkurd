@@ -379,6 +379,8 @@ The site's strategy (agreed with the owner, 2026-11-07):
     repository's Branches page. Harmless meanwhile (it points at a commit already on main). Do not retry.
 
 ## Log (newest first)
+### 2026-12-26 · The coin settles instead of growing (ninth part of the owner's whole-site check)
+- The coin of the home page came in at 86% and grew to its size within a second. For a browser a picture that grows is painted again, larger: the largest picture of the page counted as shown after 2.7 seconds on a slow phone, though the reader saw it after 1.6. It comes in at 105% now and settles (`@keyframes nx-coin`, `assets/nx.css`): 1.7 seconds. **An entrance for a page's main picture or heading never starts smaller than it ends.** 105 kinds of page looked at on phone and laptop: the main picture stands within half a second of the first one everywhere but /battle/ (a note for browsers without a graphics chip) and /station/ (the story comes after the start screen, by design).
 ### 2026-12-26 · The personal page's first line, the last empty labels, a renamed fund (eighth part of the owner's whole-site check)
 - `/me/` opened with «…» where the line of the day belongs: on a slow phone the line came after 4.2 seconds, behind the scripts and the list of a thousand lines. `scripts/prefill.py` writes the day's line of the release into the page in three languages (`quote()`, the bot's own day index), `assets/early.js` shows the reader's own, `me/mine.js` keeps it while it is still today's. Now it is there with the first picture (1.7 seconds), and its place has its real height from the start.
 - `prefill.py` also fills the labels that hold no Persian letter (the heading of /developers/, the tags of /indicators/, two numbers of /bitcoin/): 623 labels, none left empty.
