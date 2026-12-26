@@ -252,6 +252,8 @@ def steps(B):
     ok(bool(t) and "invoice.pdf.exe" in t, "a program dressed as a document is held", t)
     if t:
         B.pic("download-held", result=True)
+    else:
+        print("     tabs:", [getattr(x, "url", x) for x in (B.cx.pages if WHICH == "chrome" else B.op("tabs"))], B.get().get("secN"))
     st = B.dl_state()
     ok(st.get("paused") is True, "it is paused, not deleted", st)
     if t:
@@ -366,7 +368,11 @@ class Chrome:
 
     def result_tab(self):
         for x in self.cx.pages:
-            if "/check.html#" in x.url:
+            try:
+                at = x.evaluate("location.href")
+            except Exception:
+                continue
+            if "/check.html#" in at:
                 self.res = x
                 return x.inner_text("body")
         return ""
@@ -376,7 +382,9 @@ class Chrome:
 
     def page_check(self, u):
         self.go(u)
+        self.ui.reload()
         self.ui.bring_to_front()
+        time.sleep(1)
         self.ui.evaluate("async u => { const [t] = (await chrome.tabs.query({})).filter(x => x.url === u); chrome.tabs.query = async () => [t]; document.querySelector('[data-tab=sec]').click(); document.querySelector('#sp').click(); }", u)
         t = self.wait(lambda: (lambda x: x if len(x) > 20 else "")(self.ui.inner_text("#sout")))
         ok(bool(t) and "عبارت بازیابی" in t and "collector.example" in t and "رمز عبور" in t, "“check this page” sees the phrase box, the password and the foreign form", t)
