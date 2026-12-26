@@ -25,6 +25,7 @@ module.exports = async (S, L) => {
   const h1 = await page.evaluate(() => document.querySelector('.al-hint').textContent.replace(/[\u2066-\u2069]/g, ''));
   ok('the dialog says how far that price is', Math.abs(+(/[+−]\d+\.\d\d(?=%)/.exec(h1) || ['NaN'])[0].replace('−', '-') - (50000 / p0 - 1) * 100) < 0.2, h1);
   /* the preview line is on the chart and can be dragged */
+  await page.waitForFunction(() => /50,000/.test((document.querySelector('.al-tag') || {}).textContent || ''), null, { timeout: 3000 }).catch(() => { });
   const y = await page.evaluate(() => { const c = PRO.app.active(), r = c.box.getBoundingClientRect(); return { x: r.right - 160, y: r.top + c.main.priceToCoordinate(50000), y2: r.top + c.main.priceToCoordinate(54000), tag: (document.querySelector('.al-tag') || {}).textContent, from: JSON.stringify(c.chart.timeScale().getVisibleLogicalRange()) }; });
   await page.mouse.move(y.x, y.y); await page.mouse.down(); await page.mouse.move(y.x, (y.y + y.y2) / 2, { steps: 4 }); await page.mouse.move(y.x, y.y2, { steps: 4 }); await page.mouse.up();
   const dr = await page.evaluate(() => ({ v: PRO.numIn(document.querySelector('.al-d [name=v]').value), from: JSON.stringify(PRO.app.active().chart.timeScale().getVisibleLogicalRange()) }));
