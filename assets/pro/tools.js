@@ -4,7 +4,7 @@
    of these files. */
 (function () {
   'use strict';
-  var P = window.PRO = window.PRO || {}, V = 5, d = document, st = {};
+  var P = window.PRO = window.PRO || {}, V = 6, d = document, st = {};
   var L = { portfolio: ['w_portfolio', 'portfolio'], screener: ['w_screener', 'screener'], riskCentre: ['w_portfolio', 'portfolio', 'w_risk', 'risk'], deriv: ['w_deriv', 'deriv'], season: ['w_season', 'season'] };
   P.xtools = P.xtools || {};
   function home(k) { return k === 'deriv' || k === 'season' ? P.xtools : P; }

@@ -786,11 +786,26 @@
       if (y + mh > R.height - 4 && r.top - R.top - mh - 4 > 0) y = r.top - R.top - mh - 4;
     }
     m.style.left = Math.max(4, x) + 'px'; m.style.top = Math.max(4, y) + 'px';
+    m._from = anchor;
+    d.removeEventListener('keydown', menuKeys, true); d.addEventListener('keydown', menuKeys, true);
     setTimeout(function () { d.addEventListener('mousedown', outside, true); d.addEventListener('touchstart', outside, true); }, 0);
     return m;
   }
+  /* the arrows walk the open menu, Home and End jump, Enter presses the row, the side arrow opens and leaves a side menu */
+  function menuKeys(e) {
+    var m = openMenu, t = e.target, k = e.key; if (!m || e.ctrlKey || e.altKey || e.metaKey) return;
+    if (!/^(ArrowDown|ArrowUp|ArrowLeft|ArrowRight|Home|End)$/.test(k) || (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    var cur = t && t.closest && m.contains(t) ? t.closest('.pm-mi') : null; if (t && t !== m && m.contains(t) && !cur) return;     /* a colour board, a slider: they have their own arrows */
+    var box = cur ? cur.parentNode : m, rows = [].filter.call(box.children, function (x) { return x.classList.contains('pm-mi') && !x.disabled; }), i = rows.indexOf(cur), go = null;
+    if (!rows.length) return;
+    if (k === 'ArrowDown') go = rows[(i + 1) % rows.length]; else if (k === 'ArrowUp') go = rows[i < 1 ? rows.length - 1 : i - 1];
+    else if (k === 'Home') go = rows[0]; else if (k === 'End') go = rows[rows.length - 1];
+    else if (k === (RTL() ? 'ArrowLeft' : 'ArrowRight')) { if (cur && cur.classList.contains('pm-misub')) { cur.click(); go = $('.pm-msub .pm-mi', m); } }
+    else if (box !== m) { go = box._of; box.parentNode.removeChild(box); go.classList.remove('open'); }
+    e.preventDefault(); e.stopPropagation(); if (go) go.focus();
+  }
   function outside(e) { if (openMenu && !openMenu.contains(e.target)) closeMenu(); }
-  function closeMenu() { if (openMenu) { openMenu.remove(); openMenu = null; } d.removeEventListener('mousedown', outside, true); d.removeEventListener('touchstart', outside, true); }
+  function closeMenu() { if (openMenu) { var m = openMenu, back = m.contains(d.activeElement) && m._from; openMenu = null; m.remove(); if (back && back.focus && back.isConnected) back.focus(); d.removeEventListener('keydown', menuKeys, true); } d.removeEventListener('mousedown', outside, true); d.removeEventListener('touchstart', outside, true); }
   function download(name, data, type) {
     var blob = data instanceof Blob ? data : new Blob([data], { type: type || 'text/plain' }), a = d.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = name; d.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);

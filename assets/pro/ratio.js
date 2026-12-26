@@ -286,7 +286,7 @@
     var opts = { list: K.markets, label: function (x) { return P.pair(x); } };
     var pA = K.picker(Object.assign({ cur: def(sym).syms[0], title: T('rx_a'), onpick: function () { from(); } }, opts)), pB = K.picker(Object.assign({ cur: def(sym).syms[1] || 'BTC', title: T('rx_b'), onpick: function () { from(); } }, opts)), op = (two() || { o: '/' }).o;
     var ops = K.chips([['/', '÷'], ['-', '−'], ['+', '+'], ['*', '×']], op, function (o) { op = o; from(); }, T('rx_op')), sw = btn('pm-btn sm pm-rxw', '⇄', function () { var a = pA.cur; pA.set(pB.cur); pB.set(a); from(); }); sw.title = T('rx_swap'); sw.setAttribute('aria-label', T('rx_swap'));
-    [pA, ops, pB, sw].forEach(function (x) { row.appendChild(x); });
+    ops.classList.add('pm-rxo'); [pA, sw, pB, ops].forEach(function (x) { row.appendChild(x); });
     function from() { put({ o: op, a: { s: pA.cur }, b: { s: pB.cur } }); }
     function put(ast) { var s = enc(ast); if (ast.a && ast.a.s && ast.a.s === (ast.b || {}).s) { bad = 'rx_eSame'; inp.value = code(ast.a.s) + ast.o + code(ast.b.s); return say(); } if (def(s)) set(s); }
     function set(s, typed) {

@@ -413,7 +413,7 @@
     var m = /^([+-]?(?:\d+\.?\d*|\.\d+)(?:E[+-]?\d+)?)([KMBT])?$/.exec(s); return m ? +m[1] * ({ K: 1e3, M: 1e6, B: 1e9, T: 1e12 }[m[2]] || 1) : NaN;
   }
   function short(v) { var a = Math.abs(v), u = a >= 1e12 ? [1e12, 'T'] : a >= 1e9 ? [1e9, 'B'] : a >= 1e6 ? [1e6, 'M'] : a >= 1e5 ? [1e3, 'K'] : [1, '']; return String(+(v / u[0]).toPrecision(6)) + u[1]; }
-  function n2(v, d) { return v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  function n2(v, d) { if (Math.abs(v) < Math.pow(10, -d) / 2) v = 0; return v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); }
   function bdi(txt, cls, title) { return '<bdi dir="ltr"' + (cls ? ' class="' + cls + '"' : '') + (title ? ' title="' + esc(title) + '"' : '') + '>' + txt + '</bdi>'; }
   function px(o, v) { var u = o.I && o.I.unit; return H.fmtP(o.s, v) + (u === '%' ? '%' : u === 'B$' ? 'B' : ''); }       /* dominance in percent, market value in billions of dollars */
   function ud(v) { return v > 0 ? 'up' : v < 0 ? 'dn' : ''; }

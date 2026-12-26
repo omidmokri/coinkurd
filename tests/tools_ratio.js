@@ -58,6 +58,7 @@ module.exports = async (S, L) => {
     /* the pickers, swap, 1/x */
     await page.locator('.pm-rxr .pm-chip', { hasText: 'SOL ÷ ETH' }).click(); await page.click('.pm-rxw'); v = await val(); L.ok('ratio: swap turns A ÷ B into B ÷ A', v.v === 'ETHUSDT/SOLUSDT' && /ETH/.test(v.a) && /SOL/.test(v.b), v);
     await page.locator('.pm-rxk .pm-chip', { hasText: '1/x' }).click(); v = await val(); L.ok('ratio: 1/x turns it over', v.v === 'SOLUSDT/ETHUSDT', v.v);
+    { const cut = await page.evaluate(() => [...document.querySelectorAll('.pm-rxb .pm-xkb *')].filter(x => x.scrollWidth > x.clientWidth + 1 && getComputedStyle(x).overflow !== 'visible' && getComputedStyle(x).display !== 'inline').map(x => x.textContent)); L.ok('both names in the pickers are whole', !cut.length, cut); }
     await page.locator('.pm-rxb .pm-xkb').nth(1).click(); await page.waitForTimeout(400); await page.keyboard.type('XRP'); await page.waitForTimeout(150); await page.keyboard.press('Enter'); v = await val(); L.ok('ratio: a market picked in the second box goes into the formula', v.v === 'SOLUSDT/XRPUSDT', v.v);
     /* the preview's figures, counted again from the market of the test */
     await page.locator('.pm-rxr .pm-chip', { hasText: /^ETH ÷ BTC$/ }).click(); await page.waitForFunction(() => document.querySelectorAll('.pm-rxp .pm-xc').length === 4, null, { timeout: 9000 }); await page.waitForTimeout(900);
