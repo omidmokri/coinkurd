@@ -405,7 +405,7 @@ def render(sp, chrome=None, more=""):
     page_ = ("<!doctype html><meta charset=utf-8><style>" + font("Vazirmatn-Black.ttf", 900) + font("Vazirmatn-Bold.ttf", 700) + font("Vazirmatn-Medium.ttf", 500)
              + "body{margin:0;background:#000}</style><canvas id=c width=1080 height=1350></canvas><script>window.SPEC="
              + json.dumps(doc, ensure_ascii=False).replace("</", "<\\/") + "</script><script>" + open(os.path.join(HERE, "deck.js"), encoding="utf-8").read()
-             + (open(os.path.join(HERE, more), encoding="utf-8").read() if more else "") + "</script>")
+             + "".join(open(os.path.join(HERE, m), encoding="utf-8").read() for m in ([more] if isinstance(more, str) else more) if m) + "</script>")
     out = []
     with sync_playwright() as pw:
         br = pw.chromium.launch(executable_path=chrome or os.environ.get("CHROME") or "/usr/bin/google-chrome", timeout=40000,

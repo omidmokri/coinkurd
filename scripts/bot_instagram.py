@@ -6,7 +6,8 @@ Two feeds, because Omid wants one compact report a day on Instagram (24 Dec 2026
   report  after a morning/evening report is in the Telegram channel, and only then, bot_album.py hands the same
           pictures and the same text to this module. For the Facebook Page.
   daily   once a day at DAILY_AT, the three pictures and the text of daily_find.py: one finding
-          from the site's own tools, and nothing on a day without one. For Instagram. DAILY_APPROVED
+          from the site's own tools, and nothing on a day without one. On the evening of a big US release that a reel
+          promised (macro_night.py, NIGHT_APPROVED) the result takes its place. For Instagram. DAILY_APPROVED
           (and PAGE_APPROVED for the Page) switches it off again: False, and nothing more goes there.
 Each feed has a branch of its own (one commit, replaced every time) and a note beside the bot for the poster
 (server/instagram on Omid's server), which holds the key and does the posting. The bot never sees that key. Everything
@@ -34,7 +35,8 @@ BRANCH = "instagram-outbox"
 FEEDS = {"report": ("pending", "edition.json", BRANCH), "daily": ("pending-daily", "daily.json", "instagram-daily")}
 DAILY_AT = (5, 30)                            # UTC: nine in the morning in Tehran; the evening (17:30) is for the reels
 PAGE_APPROVED = True                          # held 26 Dec 2026 for the new design; on again the same day after his typed yes («بذارشون», 12:15 UTC)
-DAILY_APPROVED = False                        # held 26 Dec 2026: Omid wants a finding from the site's tools, not the price. On again only after his typed yes
+DAILY_APPROVED = True                         # the finding of the day: on since his typed yes of 26 Dec 2026, 19:51 UTC (first one 27 Dec). False switches it off
+NIGHT_APPROVED = True                         # the results of 8, 13 and 27 Jan 2027 (macro_night.py): on since the same typed yes. False switches it off
 MAX_AGE = timedelta(hours=2)                  # a report older than this is not handed over: its prices are stale
 CAP_MAX = 2200                                # Instagram's caption limit
 CFG = {"home": None, "tell": None, "daily": None}   # daily: a function of the time → (one to ten JPEGs, plain text)
@@ -127,10 +129,19 @@ def hand_over(key, slot, pics, cap, sig=""):
         return False
 
 
+def tonight(t):
+    """the hour of the result a reel promised for today and what makes it, or None on every other day"""
+    if not NIGHT_APPROVED:
+        return None
+    import macro_night
+    due = macro_night.slot(t)
+    return due and (due, macro_night.make)
+
+
 def daily(h, t):
-    """the one finding of the day for Instagram, made from ten minutes before DAILY_AT to an hour after it, once"""
-    due = t.replace(hour=DAILY_AT[0], minute=DAILY_AT[1], second=0, microsecond=0)
-    if not CFG["daily"] or not due - timedelta(minutes=10) <= t <= due + timedelta(hours=1):
+    """the one post of the day for Instagram, made from ten minutes before its hour to an hour after it, once"""
+    due, maker = tonight(t) or (t.replace(hour=DAILY_AT[0], minute=DAILY_AT[1], second=0, microsecond=0), CFG["daily"])
+    if not maker or not due - timedelta(minutes=10) <= t <= due + timedelta(hours=1):
         return False
     key, p = f"{t:%Y-%m-%d}:d", os.path.join(h, "bot", "daily_last.json")
     try:
@@ -142,7 +153,7 @@ def daily(h, t):
     finds = [m for m in last.get("finds") or [] if isinstance(m, dict)]      # the findings of the days before
     tries = last.get("tries", 0) + 1 if last.get("key") == key else 1
     try:
-        got = CFG["daily"](t, finds)
+        got = maker(t, finds)
         if got is None:                                    # no tool has anything worth telling today: no post, no fuss
             _write(p, json.dumps({"key": key, "made": True, "finds": finds}))
             log.info("no finding for Instagram today")

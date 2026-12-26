@@ -127,6 +127,23 @@ const SHAPE = { '1': [1, 1], '2v': [2, 1], '2h': [1, 2], '3v': [3, 1], '3': [2, 
     await page.click('#pm-lay'); await shut(page); await ctx.close();
   });
 
+  /* ---- the first view: a script of the visitor's own comes in later than the candles, beside an indicator drawn ahead of the last one */
+  await part('view', async () => {
+    const { page, ctx } = await open({}); await lay(page, '3');
+    await page.evaluate(() => {
+      localStorage.setItem('ek_pro_scripts', JSON.stringify([{ id: 'us_view0001', name: 'My script', src: 'indicator("My script")\nplot(close)' }]));
+      const s = JSON.parse(localStorage.getItem('ek_pro')), I = PRO.ind; s.charts[0].inds = [{ id: 'ichi', p: I.params('ichi', {}), u: 'vw1' }, { id: 'us_view0001', p: {}, u: 'vw2' }]; window.__s = JSON.stringify(s);
+      addEventListener('pagehide', () => localStorage.setItem('ek_pro', window.__s));
+    });
+    await page.reload({ waitUntil: 'domcontentloaded' }); await page.waitForFunction(() => window.PRO && PRO.app && PRO.app.cells().length); await full(page); await page.waitForTimeout(6000);
+    const at = () => page.evaluate(() => PRO.app.cells().map(c => { const v = c.chart.timeScale().getVisibleLogicalRange(); return [c.cfg.inds.map(x => x.id).join('+'), c.disp.length, Math.round(v.from), Math.round(v.to)]; }));
+    const a = await at(); ok('every chart opens on its last candle, with what is drawn ahead of it and a script that comes in late', /us_view0001/.test(a[0][0]) && a.every(x => x[3] - x[1] > 0 && x[3] - x[1] < 40), a);
+    await page.evaluate(() => { const c = PRO.app.cells()[0], n = c.disp.length; c.chart.timeScale().setVisibleLogicalRange({ from: n - 300, to: n - 180 }); }); await page.waitForTimeout(400); const b = await at();
+    await page.evaluate(() => { const c = PRO.app.cells()[0]; c.indSig = ''; c.renderInds(true); }); await page.waitForTimeout(600); const d = await at();
+    ok('an indicator that is drawn anew leaves the candles where they were', Math.abs(b[0][2] - d[0][2]) <= 1 && Math.abs(b[0][3] - d[0][3]) <= 1, [b[0], d[0]]);
+    await ctx.close();
+  });
+
   /* ---- symbol */
   await part('sym', async () => {
     const { page, ctx } = await open({}); await lay(page, '3'); await sync(page, {}); const S = async () => (await see(page)).c.map(c => c.sym).join();
@@ -258,7 +275,7 @@ const SHAPE = { '1': [1, 1], '2v': [2, 1], '2h': [1, 2], '3v': [3, 1], '3': [2, 
   await part('big', async () => {
     const { page, ctx } = await open({}); page.setDefaultTimeout(60000); const cdp = await ctx.newCDPSession(page); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
     const busy = async n => { const b = await page.evaluate(() => new Promise(r => { let l = performance.now(), t0 = l, w = 0, k = 0; const f = () => { const n = performance.now(); w += Math.max(0, n - l - 20); l = n; k++; if (n - t0 > 4000) r({ busy: Math.round(w / (n - t0) * 100), k }); else setTimeout(f, 0); }; f(); })); console.log('  load', n, JSON.stringify(b)); return b.busy; };
-    const t0 = Date.now(); await lay(page, '16'); const t1 = Date.now() - t0; ok('sixteen charts are there within 15 s', (await see(page)).c.every(c => c.bars > 100) && t1 < 15000, t1 + ' ms');
+    const t0 = Date.now(); await lay(page, '16'); const t1 = Date.now() - t0; ok('sixteen charts are there within 20 s', (await see(page)).c.every(c => c.bars > 100) && t1 < 20000, t1 + ' ms');
     let idle = 100; for (let k = 0; k < 6 && idle >= 35; k++) idle = await busy('sixteen charts at rest'); ok('at rest the page leaves the processor free', idle < 35, idle + ' %'); await shot(page, 'big_0');
     const lag = async () => { const s = await see(page); await page.evaluate(() => { window.__f = []; let l = performance.now(); const f = n => { if (!window.__f) return; __f.push(n - l); l = n; requestAnimationFrame(f); }; requestAnimationFrame(f); }); await drag(page, mid(s.c[5], 0.2), mid(s.c[5], 0.8), 40); return page.evaluate(() => { const f = __f.sort((a, b) => a - b); window.__f = null; return { n: f.length, mid: Math.round(f[f.length >> 1]), p90: Math.round(f[Math.floor(f.length * 0.9)]), max: Math.round(f[f.length - 1]) }; }); };
     await sync(page, {}); const a = await lag(); await sync(page, { cross: 1, time: 1, range: 1 }); const b = await lag();

@@ -81,7 +81,9 @@ The site's strategy (agreed with the owner, 2026-11-07):
   tools, on Telegram and, the same pictures and text, on Facebook's Page. If the pages can't be made or checked, Telegram
   gets the old ten pictures and Facebook nothing. Instagram never gets this report. Its own feed is the
   finding of the day (`scripts/daily_find.py`: one question, one counted answer from one of the site's tools, three pictures;
-  nothing on a day without a finding), OFF until his typed yes: `DAILY_APPROVED` in `scripts/bot_instagram.py`. The old price
+  nothing on a day without a finding), at 05:30 UTC, ON since his typed yes of 2026-12-26 (`DAILY_APPROVED` in
+  `scripts/bot_instagram.py`; False switches it off). On 8, 13 and 27 Jan 2027 the result of the US release takes its place in the
+  evening (`scripts/macro_night.py`, 18:30, 18:30 and 20:15 UTC; `NIGHT_APPROVED`; `python tests/test_macro_night.py`). The old price
   card (`scripts/daily_report.py`) is not used any more: he wants no price-only posts. `server/instagram` on his server posts through Buffer's free plan, only reports the bot marks as approved
   (`PAGE_APPROVED` for Facebook), with seven to ten pictures. It never touches the Telegram report and sends no "Instagram
   package" messages. Tests: `python tests/test_instagram.py` and `python tests/test_daily_find.py`.

@@ -944,6 +944,9 @@
   P.parseTF = parseTF; P.aggregate = aggregate; P.bucket = bucket; P.NATIVE = NATIVE; P.getJSON = getJSON;
   /* price precision from the size of the price (Binance sends 8 decimals whatever the tick) */
   P.prec = function (p) { p = Math.abs(p); if (!(p > 0)) return 2; if (p >= 100) return 2; if (p >= 10) return 3; if (p >= 1) return 4; return Math.min(10, Math.ceil(-Math.log10(p)) + 3); };
-  P.fmt = function (p, d) { if (p == null || !isFinite(p)) return '—'; d = d == null ? P.prec(p) : d; return p.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); };
+  /* one writer for each number of decimals, kept: making it anew for every number was the largest single cost of sixteen
+     charts under the mouse (Omid Dabbaghchi Mokri, 2026-12-26) */
+  var NF = {};
+  P.fmt = function (p, d) { if (p == null || !isFinite(p)) return '—'; d = d == null ? P.prec(p) : d; return (NF[d] || (NF[d] = new Intl.NumberFormat('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }))).format(p); };
   P.fmtV = function (v) { if (v == null || !isFinite(v)) return '—'; var a = Math.abs(v); return a >= 1e9 ? (v / 1e9).toFixed(2) + 'B' : a >= 1e6 ? (v / 1e6).toFixed(2) + 'M' : a >= 1e3 ? (v / 1e3).toFixed(1) + 'K' : v.toFixed(a >= 10 ? 0 : 2); };
 })();

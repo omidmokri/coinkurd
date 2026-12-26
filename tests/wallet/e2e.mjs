@@ -100,6 +100,9 @@ async function nearby() {
   /* a cheat: the same token spent before the receiver is online */
   const t3 = await make(A, U, 2); B.cut = true; await B.context().setOffline(true); await take(B, t3); await until(async () => (await store(B)).pend.length === 1); await tab(A, 'Send'); await wbtn(A, 'Take back').click(); await until(async () => (await store(A)).hist.at(-1).k === 'back'); const was = await bal(B, U);
   await tab(B, 'Wallet'); await shot(B, 'kept-list-en'); B.cut = false; await B.context().setOffline(false); ok(await until(async () => (await store(B)).bad.length === 1 && !(await store(B)).pend.length, 12000) && await bal(B, U) === was, 'a token spent elsewhere meanwhile gives nothing and is marked');
+  /* the Android app has no 'online' event: with nobody touching the page, a kept token is still offered to its mint again */
+  const t4 = await make(A, U, 4), had = await bal(B, U); m.ctl.down = true; await take(B, t4); ok(await until(async () => (await store(B)).pend.length === 1), 'mint out of reach: kept'); m.ctl.down = false;
+  ok(await until(async () => await bal(B, U) === had + 4, 40000) && !(await store(B)).pend.length, 'no online event: received by itself anyway');
 }
 async function looks() {
   for (const [lang, w] of [['fa', 390], ['ckb', 390], ['fa', 1280]]) { const p = await person('S' + lang, { lang, w }); await p.goto(BASE + '/chat/#wallet'); await p.waitForSelector('#ch-help:not([hidden])'); await p.waitForTimeout(500); await shot(p, `guide-${lang}-${w}`);

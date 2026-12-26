@@ -704,6 +704,8 @@
   }
 
   win.addEventListener('online', function () { setTimeout(settle, 1500); });
+  /* the Android app is never told that the internet came back, so what still waits is offered again while the page is in view */
+  setInterval(function () { if (S.on && !doc.hidden && (S.pend.length || S.work.length || S.hold.length)) { settle(); } }, 30000);
   win.EKWALLET = { settle: settle, open: open, card: card, on: function () { return S.on; }, balance: total, receive: receive, mintUrl: mintUrl };
   H.ready(); settle();
 })();
