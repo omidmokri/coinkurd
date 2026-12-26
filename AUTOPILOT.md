@@ -76,12 +76,14 @@ The site's strategy (agreed with the owner, 2026-11-07):
   @Coin_Kurd every night at 24:00 Tehran for the day that ended, and after it the week (Friday 24:00), the Jalali month
   (the night its last day ends) and the Jalali year (the eve of Nowruz). Keep them running; don't change their schedule,
   content, captions or checks without the owner. Ledger: `data/world_posts.json` (never post a period twice).
-  **The market report on Instagram and Facebook (owner's request, 2026-12-24).** Facebook's Page gets the ten pictures and
-  text of the 07:30/19:30 report after it is in the channel; Instagram gets one compact report a day at 05:30 UTC (three
-  pictures, `scripts/daily_report.py`), and nothing while `DAILY_APPROVED` in `scripts/bot_instagram.py` is False: that waits
-  for his yes to the design. `server/instagram` on his server posts both through Buffer's free plan. It posts only
-  reports the bot marks as approved: `PAGE_APPROVED` (Facebook) and `DAILY_APPROVED` (Instagram) are on since his
-  typed yes of 2026-12-25; False switches one off. It never touches the Telegram report and sends no "Instagram package" messages. Tests: `python tests/test_instagram.py` and `python tests/test_daily_report.py`.
+  **The market report on Instagram and Facebook (owner's request, 2026-12-24).** Since 2026-12-26 (his typed yes) the
+  morning and evening report is eight pages made by `scripts/report_deck.py`, each with one finding from the site's own
+  tools, on Telegram and, the same pictures and text, on Facebook's Page. If the pages can't be made or checked, Telegram
+  gets the old ten pictures and Facebook nothing. Instagram never gets this report; its own daily price card
+  (`scripts/daily_report.py`) is OFF: he wants no price-only posts there, so `DAILY_APPROVED` in `scripts/bot_instagram.py`
+  stays False. `server/instagram` on his server posts through Buffer's free plan, only reports the bot marks as approved
+  (`PAGE_APPROVED` for Facebook), with seven to ten pictures. It never touches the Telegram report and sends no "Instagram
+  package" messages. Tests: `python tests/test_instagram.py` and `python tests/test_daily_report.py`.
 - **Nothing destructive.** Don't delete pages, data or history; no force-push or history rewriting; don't touch secrets,
   the `refbot-state` branch or existing page URLs; don't change the visual identity.
 - **Channel posts are sent once and never deleted (owner, 2026-12-04).** No job may delete a post the bot published in
