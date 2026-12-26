@@ -16,7 +16,7 @@ jobs:
       - run: |
           curl -s -L -m 30 -w ' openphish %{http_code} %{size_download}\n' -o /dev/null https://openphish.com/feed.txt || true
           cp server/guard/guard.mjs g.mjs; [ ${{ matrix.v }} = new ] || curl -s https://raw.githubusercontent.com/omidmokri/coinkurd/66c6d297febb97b5f3bf6d368c6563348afa33bb/server/guard/guard.mjs -o g.mjs
-          docker run -d --name g -m 384m --memory-swap 384m --restart unless-stopped -p 8095:8095 -e PORT=8095 -v "$PWD/g.mjs:/app/guard.mjs:ro" node:22-alpine node /app/guard.mjs
-          for i in $(seq 1 11); do sleep 5; docker inspect g -f '{{.State.Status}} restarts={{.RestartCount}}'; docker stats --no-stream --format '{{.MemUsage}}' g || true; curl -s -m 3 localhost:8095/guard/health | cut -c1-600 || true; echo; done; docker logs g 2>&1 | tail -20
+          docker run -d --name gchk -m 384m --memory-swap 384m --restart unless-stopped -p 8095:8095 -e PORT=8095 -v "$PWD/g.mjs:/app/guard.mjs:ro" node:22-alpine node /app/guard.mjs
+          for i in $(seq 1 11); do sleep 5; docker inspect gchk -f '{{.State.Status}} restarts={{.RestartCount}}'; docker stats --no-stream --format '{{.MemUsage}}' gchk || true; curl -s -m 3 localhost:8095/guard/health | cut -c1-600 || true; echo; done; docker logs gchk 2>&1 | tail -20
           curl -s -m 9 -w ' prefix %{http_code} %{size_download}\n' -o /dev/null localhost:8095/guard/prefix || true
           curl -s -m 9 localhost:8095/guard/hit?p=00000000 || true
