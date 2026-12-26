@@ -1,4 +1,5 @@
-/* entekhab.net — keeps this browser's saved data (watchlists, notes, alerts, progress, settings…) in step with the
+/* Author: Omid Dabbaghchi Mokri.
+   entekhab.net — keeps this browser's saved data (watchlists, notes, alerts, progress, settings…) in step with the
    visitor's account, only after they chose to sign in. Without sign-in this file is never loaded.
    - Never blocks or slows a page: it starts after the page, and any failure (offline, filtered network) is silent.
    - Day to day the newer change of a key wins; the first time a browser joins an account nothing is lost
@@ -66,11 +67,19 @@
 
   function setLocal(k, v) { try { if (v == null) rawDel.call(ls, k); else rawSet.call(ls, k, v); return true; } catch (e) { return false; } }
 
+  /* whose script is whose (ek_ps_own_cache, never leaves the device): a browser two people sign in on in turn never hands the
+     first one's scripts to the second one's account, nor shows them there (upine.js reads the same note) */
+  var OWN = 'ek_ps_own_cache';
+  function owners() { try { var o = JSON.parse(ls.getItem(OWN) || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } }
+  function foreign(s, k, o) { return isScript(k) && o[k] != null && o[k] !== M.fp(String(s.acct)); }
+  function own(s) { var o = owners(), n = {}, me = M.fp(String(s.acct)); keys().forEach(function (k) { if (isScript(k)) n[k] = foreign(s, k, o) ? o[k] : s.fp[k] ? me : o[k]; }); Object.keys(n).forEach(function (k) { if (n[k] == null) delete n[k]; }); var v = JSON.stringify(n); if (v !== ls.getItem(OWN) && (v !== '{}' || ls.getItem(OWN))) setLocal(OWN, v); }
+  function mineOf(s, map) { var o = owners(); Object.keys(map).forEach(function (k) { if (foreign(s, k, o)) delete map[k]; }); }
+
   // local changes since the last sync, found by comparing fingerprints (catches every way a page writes storage)
   function changes(s) {
-    var now = Date.now(), out = [], seen = {};
+    var now = Date.now(), out = [], seen = {}, ow = owners();
     keys().forEach(function (k) {
-      seen[k] = 1;
+      seen[k] = 1; if (foreign(s, k, ow)) return;
       var v = ls.getItem(k), f = M.fp(v);
       if (v.length > M.MAX_VALUE) return;                       // too big for the account: stays on the device
       if (s.fp[k] !== f) out.push({ k: k, v: v, t: s.lt[k] && s.lf[k] === f ? s.lt[k] : now });
@@ -82,6 +91,19 @@
     return out;
   }
 
+  /* a script of the visitor changed on both sides since they last agreed: the newer keeps its place, the other becomes a
+     second script (merge.js). known: the fingerprint both sides had. Returns false when the browser's storage is full. */
+  function script(s, x, known, changed) {
+    var cur = ls.getItem(x.k), mine = M.fp(cur) !== known;
+    if (cur === x.v) { mark(s, x.k, x.v, x.t); return true; }
+    if (!mine) { if (!setLocal(x.k, x.v)) return false; changed.push(x.k); mark(s, x.k, x.v, x.t); return true; }          // only the other side changed it
+    var same = x.v != null && M.fp(x.v) === known, m = cur == null ? { v: same ? null : x.v, copy: null } : x.v == null || same ? { v: cur, copy: null } : M.mergeScript(x.k, cur, x.v);
+    if (m.copy && ls.getItem(m.copy.k) == null) { if (!setLocal(m.copy.k, m.copy.v)) return false; changed.push(m.copy.k); }
+    if (m.v !== cur) { if (!setLocal(x.k, m.v)) return false; changed.push(x.k); }
+    if (m.v === x.v) mark(s, x.k, x.v, x.t); else { s.fp[x.k] = M.fp(x.v); s.t[x.k] = x.t; s.lt[x.k] = Math.max(Date.now(), x.t + 1); s.lf[x.k] = M.fp(m.v); }     // what stands here goes up, later than what is there
+    again = true; return true;
+  }
+  function isScript(k) { return !!(M.isScript && M.isScript(k)); }
   function mark(s, k, v, t) { s.fp[k] = M.fp(v); s.t[k] = t; delete s.lt[k]; delete s.lf[k]; }
 
   function push(s, list, keepalive) {
@@ -97,9 +119,10 @@
       chain = chain.then(function () {
         return call('POST', '/v1/data', { changes: ch }, keepalive).then(function (r) {
           var by = {}; ch.forEach(function (c) { by[c.k] = c; });
-          r.applied.forEach(function (k) { mark(s, k, by[k].v, by[k].t); });
-          (r.quota || []).forEach(function (k) { mark(s, k, by[k].v, by[k].t); s.full = 1; });
+          r.applied.forEach(function (k) { mark(s, k, by[k].v, by[k].t); if (s.nq) delete s.nq[k]; });
+          (r.quota || []).forEach(function (k) { mark(s, k, by[k].v, by[k].t); s.full = 1; if (isScript(k)) (s.nq = s.nq || {})[k] = 1; });   // nq: scripts the account had no room for, so the editor can say so
           (r.stale || []).forEach(function (x) {
+            if (isScript(x.k)) { script(s, x, s.fp[x.k] == null ? '' : s.fp[x.k], stale); return; }
             if (M.isDraw && M.isDraw(x.k)) {                    // a newer copy is in the account: join the two and send the result
               var mine = ls.getItem(x.k), mv = M.mergeDraw(mine, x.v);
               if (mv !== mine && !setLocal(x.k, mv)) return;
@@ -120,6 +143,7 @@
       var changed = [], failRev = Infinity;
       r.items.forEach(function (x) {
         if (!M.syncable(x.k)) return;
+        if (isScript(x.k)) { if (!script(s, x, s.fp[x.k] == null ? '' : s.fp[x.k], changed)) { failRev = Math.min(failRev, x.rev); s.err = 'storage_full'; } return; }
         var cur = ls.getItem(x.k), local = s.fp[x.k] !== M.fp(cur) && s.lt[x.k];
         if (M.isDraw && M.isDraw(x.k) && (cur != null || x.v != null)) {   // chart drawings: both copies join, nothing is lost
           var mv = M.mergeDraw(cur, x.v);
@@ -145,6 +169,7 @@
   function join(s) {
     var before = {}, size = 0;
     keys().forEach(function (k) { var v = ls.getItem(k); if (v.length <= M.MAX_VALUE) { before[k] = v; size += v.length; } });
+    mineOf(s, before);
     if (size < 1500000 && Object.keys(before).length) {
       try { rawSet.call(ls, BK, JSON.stringify({ at: Date.now(), acct: s.acct, data: before })); } catch (e) { /* no room: the join still loses nothing */ }
     }
@@ -152,6 +177,12 @@
       var server = {}, ups = [], changed = [], now = Date.now(), failed = false;
       r.items.forEach(function (x) { if (M.syncable(x.k)) server[x.k] = x; });
       Object.keys(before).forEach(function (k) {
+        if (isScript(k) && server[k]) {                          // first meeting: both texts are kept
+          var x = server[k], m = M.mergeScript(k, before[k], x.v), up = m.v !== x.v;
+          if (m.copy && !(m.copy.k in before) && !server[m.copy.k]) { if (setLocal(m.copy.k, m.copy.v)) { changed.push(m.copy.k); ups.push({ k: m.copy.k, v: m.copy.v, t: now }); s.fp[m.copy.k] = M.fp(m.copy.v); s.t[m.copy.k] = now; } else failed = true; }
+          if (m.v !== before[k]) { if (setLocal(k, m.v)) changed.push(k); else { failed = true; s.fp[k] = M.fp(before[k]); s.t[k] = x.t; return; } }
+          if (up) ups.push({ k: k, v: m.v, t: Math.max(now, x.t + 1) }); s.fp[k] = M.fp(m.v); s.t[k] = up ? now : x.t; return;
+        }
         var sv = server[k], lv = { v: before[k], t: 0 };       // an untimed local value: the account's plain values win, lists and objects are united
         var j = M.isDraw && M.isDraw(k) && sv ? { v: M.mergeDraw(before[k], sv.v) } : M.joinKey(lv, sv ? { v: sv.v, t: sv.t } : null);
         if (!sv || j.v !== sv.v) ups.push({ k: k, v: j.v, t: now });
@@ -193,9 +224,9 @@
     return work.then(function (res) {
       unpack(res.changed);
       s.at = Date.now(); lastErr = s.err || null;      // a full storage is noted, the rest synced
-      if (getState()) putState(s);           // not signed out meanwhile
+      if (getState()) { putState(s); own(s); }           // not signed out meanwhile
       emit('ek:sync', res);
-      if (!res.first && res.changed.length && !opts.quiet) toast();
+      if (!res.first && !opts.quiet && res.changed.some(function (k) { return !isScript(k); })) toast();      // scripts show in the editor at once, no refresh needed
       return res;
     }, function (e) {
       lastErr = e.code || 'network';

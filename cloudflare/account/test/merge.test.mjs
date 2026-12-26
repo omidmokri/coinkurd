@@ -32,3 +32,19 @@ test('a joined value that would be too big falls back to the newer one', () => {
   const j = M.joinKey({ v: big, t: 0 }, { v: big2, t: 5 });
   assert.equal(j.v, big2);
 });
+
+/* the visitor's Pine scripts, one key each (Omid Dabbaghchi Mokri) */
+test('a Pine script edited on two computers: both texts stay, on every device the same way', () => {
+  const k = 'ek_ps_abc123', a = JSON.stringify({ v: 1, n: 'Mine', s: 'plot(open)', u: 10 }), b = JSON.stringify({ v: 1, n: 'Mine', s: 'plot(close)', u: 20 });
+  assert.ok(M.syncable(k) && M.isScript(k) && !M.isScript('ek_ps_own_cache'));
+  const x = M.mergeScript(k, a, b), y = M.mergeScript(k, b, a);
+  assert.deepEqual(x, y);
+  assert.equal(x.v, b);
+  assert.ok(M.isScript(x.copy.k) && M.syncable(x.copy.k) && x.copy.k !== k);
+  assert.equal(JSON.parse(x.copy.v).s, 'plot(open)');
+  assert.equal(JSON.parse(x.copy.v).n, 'Mine (2)');
+  const same = JSON.stringify({ v: 1, n: 'Renamed', s: 'plot(close)', u: 30 });
+  assert.equal(M.mergeScript(k, b, same).copy, null);          // only the name changed
+  assert.deepEqual(M.mergeScript(k, a, null), { v: a, copy: null });
+  assert.equal(M.joinKey({ v: a, t: 9 }, { v: b, t: 5 }).v, b); // never mixed line by line: the later edit whole
+});

@@ -1,4 +1,7 @@
-/* entekhab.net — /market/ Entekhab Script: a small Pine-like language for the visitor's own indicators.
+/* entekhab.net — /market/ Entekhab Script: a small Pine-like reader for the one-line conditions of the alerts
+   («rsi(14) < 30 and close > ema(200)»), and the examples the script editor offers. The visitor's own scripts are kept by
+   upine.js and run by the Pine engine (pvm.js) in a worker.
+   Author: Omid Dabbaghchi Mokri
    Safety first: the source is never handed to eval / Function. It is tokenised, parsed and run by the interpreter
    below, which knows only numbers, series, strings and a fixed list of functions. There are no loops and no way to
    reach the page, the network or storage, so a script always ends and can only produce numbers to plot.
@@ -271,42 +274,13 @@
     return R;
   }
 
-  /* ---------------------------------------------------------------- the visitor's scripts as indicators */
-  var KEY = 'ek_pro_scripts', LIST = [], STRAT = {};
+  /* the visitor's own scripts are kept and run by upine.js and the Pine engine (pvm.js); this reader stays for the alerts' one-line conditions */
   function sample() { var b = [], p = 100; for (var i = 0; i < 300; i++) { var o = p; p = p * (1 + 0.01 * Math.sin(i / 7) + 0.004 * Math.cos(i * 1.7)); b.push({ t: 1700000000 + i * 3600, o: o, h: Math.max(o, p) * 1.003, l: Math.min(o, p) * 0.997, c: p, v: 100 + 40 * Math.sin(i / 3) }); } return b; }
   /* check(src) → { ok, meta } or { ok: false, err, line } — runs the script once on a small made-up chart */
   function check(src) {
     try { var tree = parse(String(src || '')), R = run(tree, sample(), null); return { ok: true, tree: tree, meta: R }; }
     catch (e) { return { ok: false, err: String(e && e.message || e).slice(0, 160), line: e && e.line || 1 }; }
   }
-  function register(s) {
-    var r = check(s.src); if (!r.ok) return r;
-    var M = r.meta, p = {}; M.inputs.forEach(function (x) { p[x.key] = x.def; });
-    var nm0 = (s.name || M.title || 'Script').slice(0, 60);
-    delete STRAT[s.id];
-    if (M.strat) {
-      var lb = {}, zr = {}; M.inputs.forEach(function (x) { lb[x.key] = x.title; zr[x.key] = 1; });
-      STRAT[s.id] = { name: nm0, p: p, labels: lb, zero: zr, pr: M.props, script: 1, sig: function (bars, q) {
-        var o = run(r.tree, bars, q, true), n = bars.length, e = new Array(n), x = new Array(n), i, k;
-        for (i = 0; i < n; i++) { e[i] = 0; x[i] = 0; }
-        o.ords.forEach(function (od) { for (k = 0; k < n; k++) if (od.s[k] && isFinite(od.s[k])) { if (od.e) e[k] = od.e; else x[k] = od.x; } });
-        return { e: e, x: x };
-      } };
-      Object.keys(P.STR || {}).forEach(function (l) { P.STR[l]['sg_' + s.id] = nm0; });
-      if (!M.plots.length && !M.shapes.length) { delete I.DEF[s.id]; delete I.USER[s.id]; Object.keys(P.STR || {}).forEach(function (l) { M.inputs.forEach(function (x) { P.STR[l]['p_' + x.key] = x.title; }); }); return r; }
-    }
-    I.DEF[s.id] = { pane: M.overlay ? undefined : true, p: p, free: 1, user: 1, plots: M.plots.map(function (x) { return [x[0], x[1], x[2]]; }), levels: M.hlines.length ? M.hlines : undefined, shapes: M.shapes, labels: M.inputs };
-    I.USER[s.id] = function (bars, q) { try { return run(r.tree, bars, q).out; } catch (e) { return {}; } };
-    var nm = (s.name || M.title || 'Script').slice(0, 60);
-    Object.keys(P.STR || {}).forEach(function (l) { P.STR[l]['in_' + s.id] = nm; P.STR[l]['ind_' + s.id] = 'Entekhab Script'; M.inputs.forEach(function (x) { P.STR[l]['p_' + x.key] = x.title; }); });
-    return r;
-  }
-  function load() {
-    var a = []; try { a = JSON.parse(root.localStorage.getItem(KEY) || '[]'); } catch (e) { a = []; }
-    LIST = (Array.isArray(a) ? a : []).filter(function (s) { return s && /^us_[a-z0-9]{4,16}$/.test(s.id) && typeof s.src === 'string' && s.src.length <= MAXSRC; }).map(function (s) { return { id: s.id, name: String(s.name || '').slice(0, 60), src: s.src }; });
-    LIST.forEach(function (s) { try { register(s); } catch (e) { } });
-  }
-  function store() { try { root.localStorage.setItem(KEY, JSON.stringify(LIST)); } catch (e) { } }
   /* one line that is true or false on each bar, for the alerts: cond(text) → { ok, test(bars) → the last two values } */
   function cond(text) {
     try {
@@ -318,14 +292,7 @@
     } catch (e) { return { ok: false, err: String(e && e.message || e).slice(0, 160) }; }
   }
   P.script = {
-    cond: cond, check: check, list: function () { return LIST.slice(); },
-    strat: function (id) { return STRAT[id] || null; }, strats: function () { return LIST.filter(function (x) { return STRAT[x.id]; }).map(function (x) { return x.id; }); }, isStrat: function (id) { return !!STRAT[id]; },
-    save: function (id, name, src) {
-      var s = id ? LIST.filter(function (x) { return x.id === id; })[0] : null;
-      if (!s) { s = { id: 'us_' + (Date.now().toString(36) + Math.random().toString(36).slice(2, 6)).slice(-12), name: '', src: '' }; LIST.push(s); }
-      s.name = String(name || '').replace(/[<>]/g, '').slice(0, 60); s.src = String(src).slice(0, MAXSRC); var r = register(s); if (!r.ok) { if (!id) LIST.pop(); return r; } store(); r.id = s.id; return r;
-    },
-    remove: function (id) { LIST = LIST.filter(function (x) { return x.id !== id; }); delete I.DEF[id]; delete I.USER[id]; delete STRAT[id]; store(); },
+    cond: cond,
     EXAMPLES: [
       ['RSI + signal', 'indicator("My RSI")\nlen = input(14, "Length")\nr = ta.rsi(close, len)\nsig = ta.ema(r, 9)\nplot(r, "RSI", color=#c084fc)\nplot(sig, "Signal", color=#f7931a)\nhline(70)\nhline(30)\nplotshape(ta.crossover(r, 30), "Buy", location=location.belowbar, color=color.green, text="B")\nplotshape(ta.crossunder(r, 70), "Sell", location=location.abovebar, color=color.red, text="S")'],
       ['EMA cross', 'indicator("EMA cross", overlay=true)\nfast = input(9, "Fast")\nslow = input(21, "Slow")\na = ta.ema(close, fast)\nb = ta.ema(close, slow)\nplot(a, "Fast", color=color.green)\nplot(b, "Slow", color=color.red)\nplotshape(ta.crossover(a, b), "Long", location=location.belowbar, text="L")\nplotshape(ta.crossunder(a, b), "Short", location=location.abovebar, text="S")'],
@@ -335,5 +302,4 @@
       ['Volume spike', 'indicator("Volume spike")\nlen = input(20, "Average")\nk = input(2.0, "Times")\navg = ta.sma(volume, len)\nratio = volume / avg\nplot(ratio, "Volume / average", style=plot.style_columns)\nhline(k)']
     ]
   };
-  load();
 })(typeof window !== 'undefined' ? window : globalThis);

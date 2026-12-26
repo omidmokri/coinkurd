@@ -4,7 +4,9 @@
    Trades analysis, Risk/performance ratios, List of trades and Properties; a range of dates; the strategy's own
    settings (Inputs and Properties); the optimizer; a CSV of the trades. The strategy is recalculated when the chart's
    symbol or timeframe changes and on every closed bar. Trades are drawn on the chart as TradingView draws them.
-   Everything runs in this browser on past prices: no order is sent anywhere. */
+   Everything runs in this browser on past prices: no order is sent anywhere.
+   A strategy the visitor wrote in Pine runs in the script engine (upine.js), which gives its own trades and equity.
+   Author: Omid Dabbaghchi Mokri */
 (function () {
   'use strict';
   var P = window.PRO, A = P && P.app; if (!A || !P.bt) return;
@@ -60,11 +62,27 @@
     Promise.all([P.bt.barsFor(cell, wantBars(cell)), S.btc ? P.bt.sigsFor(cell.cfg.sym) : Promise.resolve([])]).then(function (r) {
       if (my !== seq || !cell.cfg.strat) return;
       var bars = cut(cell, r[0]), q = params(cell), cfg = props(cell);
+      if (S.vm) { runVm(cell, s, r[0], bars, my); return; }
       if (bars.length < 60) { cur = { cell: cell, id: s.id, err: T('needMore') }; render(); marks(cell, null); return; }
       var acct = P.btRun(cell.cfg.sym, bars, S, q, cfg, { sigs: r[1] });
       cur = { cell: cell, id: s.id, q: q, cfg: cfg, bars: bars, acct: acct, m: metrics(acct, bars, cell.tfSec(), cfg) };
       marks(cell, acct); render();
     }, function () { if (my !== seq) return; cur = { cell: cell, id: s.id, err: T('netErr') }; render(); });
+  }
+  /* a Pine strategy of the visitor: the engine sees every candle there is and places orders only inside the chosen dates */
+  function runVm(cell, s, all, bars, my) {
+    marks(cell, null); if (!bars.length) { cur = { cell: cell, id: s.id, err: T('needMore') }; render(); return; }
+    P.UP.report(cell, s.id, all, bars[0].t, bars[bars.length - 1].t).then(function (r) {
+      if (my !== seq || !cell.cfg.strat) return; var X = r && r.ok && r.strat;
+      if (!X) { cur = { cell: cell, id: s.id, err: r && r.errors && r.errors[0] ? P.UP.say(r.errors[0]) : T('needMore') }; render(); return; }
+      var pp = X.props, e0 = X.open[0], tr = X.trades.map(function (t) { return { side: t.d, entry: t.ep, exit: t.xp, qty: t.q, t0: t.et, t1: t.xt, pnl: t.pnl, pct: t.ep * t.q > 0 ? t.pnl / (t.ep * t.q) * 100 : 0, ret: t.pnl / pp.cap * 100, why: 'vm', nm: t.xc || t.xi, en: t.ec || t.ei, com: t.com, ru: t.ru, dd: t.dd }; });
+      var oq = X.open.reduce(function (a, l) { return a + l.q; }, 0), ov = X.open.reduce(function (a, l) { return a + l.q * l.ep; }, 0), k0 = Math.max(0, bi(bars, bars[0].t));
+      var acct = { cfg: { sl: 0, tp: 0 }, trades: tr, start: pp.cap, bal: pp.cap + X.net, fees: X.comm, nb: bars.length, nin: X.bars, px: X.px, lastT: bars[bars.length - 1].t, orders: [],
+        curve: X.curve.map(function (e, i) { return bars[k0 + i] ? { t: bars[k0 + i].t, e: e } : null; }).filter(Boolean), pos: e0 ? { side: e0.d, entry: ov / oq, qty: oq, t: e0.et, margin: ov, lev: 1 } : null, equity: function () { return X.eq; } };
+      var cfg = { bal: pp.cap, size: pp.qt === 'percent_of_equity' ? pp.qv : 0, lev: 1, fee: 0, slip: 0, sl: 0, tp: 0, trail: 0, dir: 'both', vm: pp };
+      cur = { cell: cell, id: s.id, q: {}, cfg: cfg, bars: bars, acct: acct, vm: X, m: metrics(acct, bars, cell.tfSec(), cfg) }; cur.m.tr.forEach(function (x) { x.fee = x.t.com; x.ru = x.t.ru; x.dd = x.t.dd; x.rup = x.t.ru / (x.t.entry * x.t.qty) * 100; x.ddp = x.t.dd / (x.t.entry * x.t.qty) * 100; }); ['all', 'long', 'short'].forEach(function (w) { cur.m[w].fee = cur.m.tr.filter(function (x) { return w === 'all' || (x.t.side > 0) === (w === 'long'); }).reduce(function (a, x) { return a + x.t.com; }, 0); });
+      cur.m.opl = X.opl; cur.m.oplp = X.opl / pp.cap * 100; render();
+    });
   }
   function later(cell, ms) { clearTimeout(timer); timer = setTimeout(function () { if (cell.cfg.strat && cell === A.active()) run(cell); }, ms || 60); }
 
@@ -117,7 +135,7 @@
     if (acct.pos) out.push({ time: acct.pos.t, position: acct.pos.side > 0 ? 'belowBar' : 'aboveBar', color: acct.pos.side > 0 ? '#2962ff' : '#f23645', shape: acct.pos.side > 0 ? 'arrowUp' : 'arrowDown', size: 1, text: acct.pos.side > 0 ? L : S });
     cell.btMarks = out; cell._stMarks = 1; cell.marks();
   }
-  function exitName(t) { return t.why === 'rev' ? T(t.side > 0 ? 'short' : 'long') : t.why === 'sig' ? T('st_close') : T('why_' + t.why); }
+  function exitName(t) { return t.why === 'vm' ? String(t.nm || '') : t.why === 'rev' ? T(t.side > 0 ? 'short' : 'long') : t.why === 'sig' ? T('st_close') : T('why_' + t.why); }
 
   /* ================================================================ the dock */
   function mount() {
@@ -398,11 +416,11 @@
     var cl = R.cell, c = R.cfg, sym = cl.cfg.sym, q = quote(sym), bars = R.bars, S = strat(R.id);
     var grp = function (title, rows) { return '<details class="pm-stpg" open><summary>' + esc(T(title)) + '</summary><table class="pm-tbl pm-stkv">' + rows.map(function (r) { return '<tr><th>' + esc(r[0]) + '</th><td>' + r[1] + '</td></tr>'; }).join('') + '</table></details>'; };
     var dts = bars.length ? esc(A.fmtT(bars[0].t, 'date')) + ' — ' + esc(A.fmtT(bars[bars.length - 1].t, 'date')) : '—';
-    var I = P.inst ? P.inst(sym) : null;
+    var I = P.inst ? P.inst(sym) : null, vm = c.vm;
     var html = grp('st_dr', [[T('st_trange'), dts], [T('st_bars'), A.loc(bars.length)]]) +
       grp('st_symi', [[T('st_symbol'), esc(P.pair(sym))], [T('st_tf'), esc(A.tfLabel(cl.cfg.tf))], [T('st_ctype'), esc(T('ty_' + cl.cfg.type))], [T('st_qcur'), esc(q)], [T('st_tick'), '<span class="pm-num">' + esc(tick(cl, bars)) + '</span>']]) +
       grp('st_si', Object.keys(R.q).length ? Object.keys(R.q).map(function (k) { return [T('p_' + k), '<span class="pm-num">' + R.q[k] + '</span>']; }) : [[T('btNoParams'), '']]) +
-      grp('st_sp', [[T('st_cap'), '<span class="pm-num">' + money(c.bal, sym) + '</span> ' + esc(q)], [T('st_os'), esc(T('st_osv', { v: c.size }))], [T('bt_lev'), '<span class="pm-num">' + c.lev + '×</span>'],
+      grp('st_sp', vm ? vmRows(vm, sym, q) : [[T('st_cap'), '<span class="pm-num">' + money(c.bal, sym) + '</span> ' + esc(q)], [T('st_os'), esc(T('st_osv', { v: c.size }))], [T('bt_lev'), '<span class="pm-num">' + c.lev + '×</span>'],
         [T('st_pyr'), esc(T('st_pyrv'))], [T('bt_fee'), '<span class="pm-num">' + c.fee + '%</span>'], [T('bt_slip'), '<span class="pm-num">' + c.slip + '%</span>'],
         [T('bt_sl'), c.sl ? '<span class="pm-num">' + c.sl + '%</span>' : '—'], [T('bt_tp'), c.tp ? '<span class="pm-num">' + c.tp + '%</span>' : '—'], [T('bt_trail'), c.trail ? '<span class="pm-num">' + c.trail + '%</span>' : '—'],
         [T('bt_dir'), esc(T('dir_' + c.dir))], [T('st_fill'), esc(T('st_fillv'))], [T('st_recalc'), esc(T('st_recalcv'))]]);
@@ -412,10 +430,29 @@
     if (S && S.desc) { var p = h('<p class="pm-note"></p>'); p.textContent = S.desc; b.appendChild(p); }
   }
 
+  function vmSize(v, q) { return v.qt === 'percent_of_equity' ? T('st_osv', { v: v.qv }) : v.qt === 'cash' ? v.qv + ' ' + q : v.qv + ' ' + T('st_ct'); }
+  function vmRows(v, sym, q) {
+    var n = function (x) { return '<span class="pm-num">' + esc(String(x)) + '</span>'; };
+    return [[T('st_cap'), n(money(v.cap, sym)) + ' ' + esc(v.cur || q)], [T('st_os'), esc(vmSize(v, v.cur || q))], [T('st_pyr'), n(v.pyr)], [T('st_com'), n(v.cv) + ' ' + esc(v.ct === 'percent' ? '%' : T(v.ct === 'cash_per_order' ? 'st_cperO' : 'st_cperC'))], [T('st_slipT'), n(v.slip)], [T('st_poc'), esc(T(v.poc ? 'px_yes' : 'px_no'))], [T('st_recalc'), esc(T('st_recalcv'))]];
+  }
+  /* the Properties of a Pine strategy, under the names TradingView uses; what is left as the script says is not stored */
+  function settingsVm(cell, s) {
+    var R = cur && cur.vm && cur.cell === cell ? cur.vm.props : null; if (!R) return; var A0 = P.UP, f = h('<form class="pm-iset pm-stset"><div data-p></div><div class="pm-row"><button class="pm-btn pri" type="submit"></button><button class="pm-btn" type="button" data-i></button><button class="pm-btn" type="button" data-r></button><button class="pm-btn" type="button" data-x></button></div></form>'), box = $('[data-p]', f);
+    function nf(label, name, val, mn) { var r = h('<label class="pm-field"><span></span><input class="pm-in" type="number" step="any" inputmode="decimal"></label>'); $('span', r).textContent = label; var i = $('input', r); i.name = name; i.min = mn; i.value = val; box.appendChild(r); return i; }
+    function sf(label, name, opts, val) { var r = h('<label class="pm-field"><span></span><select class="pm-in"></select></label>'); $('span', r).textContent = label; var e = $('select', r); e.name = name; opts.forEach(function (o, i) { e.appendChild(new Option(o, String(i))); }); e.value = String(val); box.appendChild(r); return e; }
+    var cy = R.cur || quote(cell.cfg.sym); nf(T('st_cap') + ' (' + cy + ')', 'cap', R.cap, 1); nf(T('st_os'), 'qv', R.qv, 0); sf(T('st_osu'), 'qt', [T('st_ct'), cy, T('st_pe')], A0.QT.indexOf(R.qt)); nf(T('st_pyr'), 'pyr', R.pyr, 1); nf(T('st_com'), 'cv', R.cv, 0); sf(T('st_comu'), 'ct', ['%', T('st_cperC'), T('st_cperO')], A0.CT.indexOf(R.ct)); nf(T('st_slipT'), 'slip', R.slip, 0); sf(T('st_poc'), 'poc', [T('px_no'), T('px_yes')], R.poc ? 1 : 0);
+    $('[type="submit"]', f).textContent = T('apply'); $('[data-i]', f).textContent = T('st_inputs'); $('[data-r]', f).textContent = T('reset'); $('[data-x]', f).textContent = T('cancel'); $('[data-x]', f).onclick = A.closeModal;
+    function again() { A.save(); A.closeModal(); if (cell.renderInds) { cell.renderInds(true); cell.legend(); } run(cell); }
+    $('[data-r]', f).onclick = function () { s.pr = {}; again(); };
+    var x = cell.cfg.inds.filter(function (z) { return z.id === s.id; })[0]; if (x) $('[data-i]', f).onclick = function () { A.closeModal(); A.indSettings(cell, x); }; else $('[data-i]', f).hidden = true;
+    f.onsubmit = function (e) { e.preventDefault(); var o = Object.assign({}, s.pr), was = { cap: R.cap, qv: R.qv, qt: A0.QT.indexOf(R.qt), pyr: R.pyr, cv: R.cv, ct: A0.CT.indexOf(R.ct), slip: R.slip, poc: R.poc ? 1 : 0 }, bad = false; Object.keys(was).forEach(function (k) { var v = +$('[name="' + k + '"]', f).value; if (!isFinite(v) || v < 0 || (k === 'cap' || k === 'qv') && !(v > 0)) bad = true; if (v !== was[k]) o[k] = v; }); if (bad) { A.toast(T('badParams')); return; } s.pr = o; again(); };
+    A.modal(sname(s.id) + ' — ' + T('st_props'), f, { nofocus: true });
+  }
+
   function tick(cl, bars) { var t = bars.length ? cl.fmt(bars[bars.length - 1].c) : '0', m = /[.,](\d+)$/.exec(t); return m ? '0.' + new Array(m[1].length).join('0') + '1' : '1'; }
   /* ================================================================ the strategy's settings: Inputs and Properties, as on TradingView */
   function settings(cell) {
-    var s = cell.cfg.strat; if (!s) return; var S = strat(s.id); if (!S) return;
+    var s = cell.cfg.strat; if (!s) return; var S = strat(s.id); if (!S) return; if (S.vm) { settingsVm(cell, s); return; }
     var q = params(cell), c = props(cell), tab = 'in';
     var f = h('<form class="pm-iset pm-stset"><div class="pm-dtabs" role="tablist"><button type="button" class="pm-dtab" data-tb="in"></button><button type="button" class="pm-dtab" data-tb="pr"></button></div><div data-p="in"></div><div data-p="pr" hidden></div>' +
       '<div class="pm-row"><button class="pm-btn pri" type="submit"></button><button class="pm-btn" type="button" data-r></button><button class="pm-btn" type="button" data-x></button></div></form>');
@@ -451,11 +488,12 @@
   function add(cell, id) {
     if (!strat(id)) return;
     cell.cfg.strat = { id: id, q: {}, pr: {} }; A.save(); V.min = 0; keep(); shown = 50;
-    if (cell !== A.active()) A.setActive(cell);
+    if (cell !== A.active()) A.setActive(cell.i);
     cur = null; render(); run(cell);
   }
   function remove(cell) {
-    delete cell.cfg.strat; A.save(); marks(cell, null); cur = null; render();
+    var s = cell.cfg.strat, S = s && strat(s.id); delete cell.cfg.strat; A.save(); marks(cell, null); cur = null; render();
+    if (S && S.vm && cell.cfg.inds.some(function (x) { return x.id === s.id; })) { cell.cfg.inds = cell.cfg.inds.filter(function (x) { return x.id !== s.id; }); cell.indsChanged(); }   /* a Pine strategy is one thing on the chart, as on TradingView */
   }
   function toggle(cell) {
     if (!cell) return;
@@ -464,6 +502,10 @@
   }
 
   /* ================================================================ wiring */
+  A.on('inds', function (cell) {                         /* a Pine strategy taken off the chart leaves the tester; new inputs count here too */
+    var s = cell.cfg.strat, S = s && strat(s.id); if (!s || !S || !S.vm) return; var x = cell.cfg.inds.filter(function (z) { return z.id === s.id; })[0];
+    if (!x) remove(cell); else { var k = JSON.stringify(x.pn && x.pn.ov || 0); if (cell._stOv !== undefined && cell._stOv !== k && cell === A.active()) later(cell, 120); cell._stOv = k; }
+  });
   A.on('data', function (cell) { if (cell.cfg.strat && cell === A.active()) later(cell, 80); });
   A.on('tick', function (cell, b, closed) { if (closed && cell.cfg.strat && cell === A.active()) later(cell, 400); });
   A.on('replay', function (cell) { if (cell.cfg.strat && cell === A.active()) later(cell, 120); });

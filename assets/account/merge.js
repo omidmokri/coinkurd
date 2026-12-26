@@ -4,6 +4,7 @@
    A saved item is one localStorage entry: a key, its text value (null when deleted) and the time it last changed.
    Two rules:
    - Day to day, the newer change of a key wins (last-writer-wins), so a deletion on one device stays deleted.
+   - A visitor's own Pine scripts (ek_ps_…) are never overwritten unseen: see mergeScript below.
    - When two sets of data meet for the first time (a device signs in, or two accounts are joined), nothing may be
      lost: lists are united, objects are merged field by field (the newer side wins a field both have), and for a
      plain value the newer one is kept. */
@@ -73,6 +74,7 @@
     var an = a.t > b.t || (a.t === b.t && String(a.v) >= String(b.v));
     var newer = an ? a : b, older = an ? b : a;
     if (newer.v === older.v) return newer;
+    if (newer.v && older.v && scriptObj(newer.v) && scriptObj(older.v) && scriptObj(newer.v).v === 1 && scriptObj(newer.v).u) return num(scriptObj(older.v).u) > num(scriptObj(newer.v).u) ? older : newer;   // a script is never mixed line by line
     if (newer.v == null) return older.v == null ? newer : older;      // first contact: a deletion never wipes data
     if (older.v == null) return newer;
     var pn = parse(newer.v), po = parse(older.v);
@@ -134,7 +136,25 @@
     return stable(out);
   }
 
-  return { syncable: syncable, joinKey: joinKey, wins: wins, mergeValues: mergeValues, uniteLists: uniteLists,
+  /* the visitor's Pine scripts of /market/ (assets/pro/upine.js): one key each, ek_ps_<id>, {n: name, s or z: the text, u: when it
+     was changed}. When both sides hold a different text and neither is simply the older state of the other, the newer one keeps
+     the name and the other is kept beside it as a script of its own; its id comes from its text, so every device makes the same
+     second copy and copies do not multiply. Omid Dabbaghchi Mokri */
+  var SCRIPT_RE = /^ek_ps_[a-z0-9]{4,24}$/;
+  function isScript(k) { return typeof k === 'string' && SCRIPT_RE.test(k); }
+  function scriptObj(s) { var p = s == null ? { ok: false } : parse(s); return p.ok && isObj(p.v) && (typeof p.v.s === 'string' || typeof p.v.z === 'string') ? p.v : null; }
+  /* → {v: what this key holds from now on, copy: null or {k, v}} */
+  function mergeScript(k, a, b) {
+    if (a === b || b == null) return { v: a, copy: null }; if (a == null) return { v: b, copy: null };
+    var x = scriptObj(a), y = scriptObj(b); if (!x || !y) return { v: x || !y ? a : b, copy: null };
+    var first = num(x.u) > num(y.u) || (num(x.u) === num(y.u) && a > b), n = first ? x : y, o = first ? y : x, nv = first ? a : b;
+    if ((n.s != null ? n.s : '\u0000' + n.z) === (o.s != null ? o.s : '\u0000' + o.z)) return { v: nv, copy: null };       // the same text: only its name or its notes differ
+    var c = {}; Object.keys(o).forEach(function (q) { c[q] = o[q]; }); c.n = (String(o.n || 'Script').slice(0, 70) + ' (2)').replace(/ \(2\) \(2\)$/, ' (3)'); c.cp = 1; delete c.e;
+    var h = fp(o.s != null ? o.s : o.z).split('.')[0], id = k.slice(6).replace(/x[a-z0-9]{6}$/, '').slice(0, 16) + 'x' + ('000000' + h).slice(-6);
+    return { v: nv, copy: { k: 'ek_ps_' + id, v: JSON.stringify(c) } };
+  }
+
+  return { isScript: isScript, mergeScript: mergeScript, syncable: syncable, joinKey: joinKey, wins: wins, mergeValues: mergeValues, uniteLists: uniteLists,
            fp: fp, stable: stable, KEY_RE: KEY_RE, SKIP_RE: SKIP_RE, MAX_VALUE: MAX_VALUE,
            isDraw: isDraw, mergeDraw: mergeDraw, mergeSym: mergeSym };
 });

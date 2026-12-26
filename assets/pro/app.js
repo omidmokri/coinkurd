@@ -1741,7 +1741,7 @@
     this.cfg.inds.forEach(function (x, j) {
       var D = I.DEF[x.id], rec = self.series[x.u], v = self.lastVals && self.lastVals[x.u];
       var slOn = function (k, g) { var v = x.st && x.st[k]; return v === 1 || (v !== 0 && !!g); }, name = statusName(x, slOn('si', st.look.iInp)), vals = '';
-      if (rec && rec.pine && !x.off) { var bare = !slOn('si', st.look.iInp); name = P.Pine.title(rec, bare) || name; if (bare) name = String(name).replace(/\s*\([^()]*\)\s*$/, ''); var n0 = (self.replay ? self.replay.i + 1 : self.bars.length); vals = P.Pine.legend(rec, idx == null ? null : Math.min(idx, n0 - 1)); }
+      if (rec && rec.pine && !x.off) { var bare = !slOn('si', st.look.iInp); name = P.Pine.title(rec, bare) || name; if (bare) name = String(name).replace(/\s*\([^()]*\)\s*$/, ''); var n0 = (self.replay ? self.replay.i + 1 : self.bars.length); vals = P.Pine.legend(rec, idx == null ? null : Math.min(idx, n0 - 1)); var sEr = rec.pine.sc && rec.pine.sc.d && rec.pine.sc.d.er; if (sEr) vals = '<span class="pm-scbad" title="' + esc(sEr) + '">' + esc(sEr) + '</span>'; }
       else if (rec && rec.pend && !x.off) vals = '<span class="pm-mute">' + esc(T(PENDK[rec.pend] || 'loading')) + '</span>';
       else if (D && rec && v && !x.off) {
         var n = (self.replay ? self.replay.i + 1 : self.bars.length), i = idx == null ? n - 1 : idx;
@@ -1749,7 +1749,7 @@
         else vals = rec.keys.map(function (k, q) { var a = v[k], val = a ? a[i] : null; if (!I.ok(val) || (D.sparse && D.sparse[k])) return ''; var PQ = D.tvb ? plotSt(x, D, q) : null; if (PQ && PQ.h) return ''; var col = PQ && D.plots[q][1] !== 'hist' ? PQ.c : D.plots[q][2] || '#9ca3af'; return '<b style="color:' + col + '">' + (x.id === 'vol' && k === 'vol' ? P.fmtV(val) : Math.abs(val) >= 1000 || D.pane !== true ? self.fmt(val) : val.toFixed(2)) + '</b>'; }).join(' ');
       }
       DW[x.u] = vals;   /* the Data window shows every value, as TradingView's, even when the legend hides them */
-      if (!slOn('sv', st.look.iVals) && !(rec && rec.pend && !rec.pine && !x.off)) vals = ''; if (!st.look.iTitle) name = ''; if (rec && rec.pine && rec.spot && !x.off) vals += ' <span class="pm-mute" title="' + esc(T('oursSpotH', { s: rec.spot })) + '">' + esc(T('oursSpot')) + '</span>';   /* the «spot» tag stays even with values off */   /* «not ready yet» shows even with values off */
+      if (!slOn('sv', st.look.iVals) && !(rec && rec.pend && !rec.pine && !x.off) && !/^<span class="pm-scbad"/.test(vals)) vals = ''; if (!st.look.iTitle) name = ''; if (rec && rec.pine && rec.spot && !x.off) vals += ' <span class="pm-mute" title="' + esc(T('oursSpotH', { s: rec.spot })) + '">' + esc(T('oursSpot')) + '</span>';   /* the «spot» tag stays even with values off */   /* «not ready yet» shows even with values off */
       /* an indicator drawn in its own pane (RSI, MACD, «our» oscillators): its row sits at the top of that pane, as in TradingView */
       var pk = rec && !x.off && rec.pane > 0 ? rec.pane : 0;
       VALS.push(vals); VU[x.u] = vals; SIG.push(x.u + '|' + (x.off ? 1 : 0) + '|' + name + '|' + pk);
@@ -3123,13 +3123,24 @@
       if (P.stester) { if (a.cfg.strat && a.cfg.strat.id === id) P.stester.run(a); else P.stester.add(a, id); }
       return 'strat';
     }
-    cells.forEach(function (c) { c.cfg.inds.forEach(function (x) { if (x.id === id) { x.p = I.params(id, x.p); used = true; } }); if (c.cfg.inds.some(function (x) { return x.id === id; })) { c.indSig = ''; c.indsChanged(); } });
+    /* it is refreshed wherever it stands, and goes on the active chart when it is not there yet: in a layout of several charts each has its own (Omid Dabbaghchi Mokri) */
+    used = a.cfg.inds.some(function (x) { return x.id === id; });
+    cells.forEach(function (c) { c.cfg.inds.forEach(function (x) { if (x.id === id) x.p = I.params(id, x.p); }); if (c.cfg.inds.some(function (x) { return x.id === id; })) { c.indSig = ''; c.indsChanged(); } });
     if (!used) addInd(a, id);
     return used ? 'upd' : 'add';
   }
   function dropScript(id) {
     cells.forEach(function (c) { var k = c.cfg.inds.length; c.cfg.inds = c.cfg.inds.filter(function (x) { return x.id !== id; }); if (c.cfg.inds.length !== k) c.indsChanged(); if (c.cfg.strat && c.cfg.strat.id === id && P.stester) P.stester.remove(c); });
     P.script.remove(id); save();
+  }
+  /* the visitor's scripts changed elsewhere (another tab, another computer through the account): what is gone leaves the
+     charts, the rest is drawn again (Omid Dabbaghchi Mokri) */
+  function scriptsChanged() {
+    cells.forEach(function (c) {
+      var k = c.cfg.inds.length; c.cfg.inds = c.cfg.inds.filter(function (x) { return !/^us_/.test(x.id) || I.DEF[x.id]; });
+      if (c.cfg.strat && /^us_/.test(c.cfg.strat.id) && !(P.script.isStrat && P.script.isStrat(c.cfg.strat.id)) && P.stester) P.stester.remove(c);
+      if (c.cfg.inds.length !== k) c.indsChanged(); else if (c.cfg.inds.some(function (x) { return /^us_/.test(x.id); })) { c.renderInds(true); c.legend(); }
+    });
   }
   function scriptEditor(id) {
     if (!P.script) return;
@@ -6496,7 +6507,7 @@
     applySym: applySym, symInfo: symInfo, fmtT: fmtT, fmtD: fmtD, tzLabel: tzLabel, panels: PANELS, setSide: setSide, DRAW: function () { return DRAW; }, mutate: mutate, removeDrawing: removeDrawing,
     plotName: function (x, key) { var D = I.DEF[x.id] || { plots: [] }; return D.tvb ? TL(TVPN[x.id + '.' + key] || TVPN[key] || key) : D.plots.length === 1 ? T('in_' + x.id) : key; },   /* for the alert dialog (Omid Dabbaghchi Mokri) */
     goDate: goDate, tzOffset: tzOffset, indName: indName, tfLabel: tfLabel, download: download, SYM_RE: SYM_RE, debounce: debounce, symbolSearch: function (q, cb) { symbolSearch(q, cb); },
-    indDialog: function (m) { indDialog(m); }, applyScript: function (id) { return applyScript(id); }, dropScript: function (id) { dropScript(id); }, floatBox: function (m) { floatBox(m); }, indSettings: function (c, x) { indSettings(c, x); }, chartSettings: function (t) { chartSettings(t); }, look: function () { return st.look; },
+    indDialog: function (m) { indDialog(m); }, applyScript: function (id) { return applyScript(id); }, dropScript: function (id) { dropScript(id); }, scriptsChanged: function () { scriptsChanged(); }, floatBox: function (m) { floatBox(m); }, indSettings: function (c, x) { indSettings(c, x); }, chartSettings: function (t) { chartSettings(t); }, look: function () { return st.look; },
 
     langDialog: function () { langDialog(); }, curDialog: function () { curDialog(); }, curLabel: function (c) { return curLabel(c); },
     undo: function () { doUndo(); }, redo: function () { doRedo(); }
