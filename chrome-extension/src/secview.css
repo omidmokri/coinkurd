@@ -1,0 +1,8 @@
+/* Entekhab extension: the rows of a security check. Author: Omid Dabbaghchi Mokri */
+.sv{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;background:var(--card);min-width:0}.sv.sm{padding:8px 10px}
+.sv-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;margin-bottom:4px}.sv-h bdi,.sv-a{font-family:ui-monospace,Consolas,monospace;font-size:.88em;color:var(--mute);overflow-wrap:anywhere}
+.sv-h.bad b{color:var(--dn)}.sv-h.warn b{color:var(--acc)}.sv-h.ok b{color:var(--up)}.sv-a{display:block;margin:4px 0}
+.sv-r{display:flex;gap:9px;padding:5px 0;border-top:1px solid var(--line)}.sv-r span{min-width:0;overflow-wrap:anywhere}
+.sv-r i{flex:none;font-style:normal;font-weight:800;font-size:.72em;line-height:1;width:1.75em;height:1.75em;margin-top:.45em;border-radius:50%;display:grid;place-items:center}
+.sv-r.r i{background:rgba(239,68,68,.16);color:var(--dn)}.sv-r.a i{background:rgba(247,147,26,.16);color:var(--acc)}.sv-r.g i{background:rgba(34,197,94,.16);color:var(--up)}
+.sv-n{color:var(--mute);font-size:.86em;margin:6px 0 0}

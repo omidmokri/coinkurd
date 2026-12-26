@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Entekhab</title>
 <link rel="stylesheet" href="popup.css">
+<link rel="stylesheet" href="secview.css">
 </head>
 <body>
 <!-- ⚠️ THE LOGO RULE (the site owner's, repeated): the logo is NEVER covered. The header wraps to a second line
@@ -13,7 +14,7 @@
 <header>
   <a class="brand" href="https://entekhab.net/" target="_blank" rel="noopener"><img id="logo" src="icons/icon128.png" alt="Entekhab" width="28" height="28"><b data-t="brand">انتخاب</b></a>
   <div class="hr">
-    <div class="lang" role="group" aria-label="language"><button data-l="ckb" lang="ckb">کوردی</button><button data-l="fa" lang="fa">فارسی</button><button data-l="ar" lang="ar">العربية</button><button data-l="en" lang="en">English</button></div>
+    <div class="lang" role="group" aria-label="language"><button data-l="ckb" lang="ckb">کوردی</button><button data-l="kmr" lang="kmr">Kurmancî</button><button data-l="fa" lang="fa">فارسی</button><button data-l="ar" lang="ar">العربية</button><button data-l="en" lang="en">English</button></div>
     <button id="refresh" class="ib" title="refresh" aria-label="refresh">↻</button>
   </div>
 </header>
@@ -22,6 +23,7 @@
 <a class="swc" href="https://entekhab.net/swap/" target="_blank" rel="noopener"><span class="swc-i" aria-hidden="true">⇄</span><span class="swc-t"><b data-t="swapT">تبدیل رمزارز</b><small data-t="swapD">بین ۴۶ شبکه، از کیف پول خودتان</small></span><i data-t="swapGo">باز کردن</i></a>
 <nav class="tabs" role="tablist">
   <button data-tab="market" class="on" data-t="tMarket">بازار</button>
+  <button data-tab="sec" data-w="tSec">امنیت</button>
   <button data-tab="report" data-t="tReport">گزارش</button>
   <button data-tab="analysis" data-t="tAnalysis">تحلیل</button>
   <button data-tab="reality" data-t="tReality">واقعیت‌سنج</button>
@@ -35,6 +37,25 @@
   <section data-pane="market" class="on">
     <input id="q" type="search" autocomplete="off" data-tp="search">
     <div id="list" class="list"></div>
+  </section>
+  <!-- security: what each switch does and needs is written beside it (Omid Dabbaghchi Mokri) -->
+  <section data-pane="sec">
+    <div id="secCard" class="sec-card"><b id="secState"></b><button id="secAll" type="button" data-w="allOn">همه را روشن کن</button><small id="secN" hidden></small></div>
+    <label class="row sw"><span><b data-w="gT">هشدار سایت فیشینگ و کلاهبرداری</b><small data-w="gD"></small></span><input type="checkbox" id="guardOn"></label>
+    <label class="row sw"><span><b data-w="pT">محافظت داخل صفحه</b><small data-w="pD"></small></span><input type="checkbox" id="pageOn"></label>
+    <label class="row sw"><span><b data-w="dT">بررسی دانلودها</b><small data-w="dD"></small></span><input type="checkbox" id="dlOn"></label>
+    <h4 data-w="askT">بررسی لینک، نشانی کیف پول یا پیام</h4>
+    <form id="sf" class="sf"><textarea id="sq" rows="2" maxlength="8000" dir="auto" autocomplete="off" spellcheck="false" data-wp="askP" required></textarea><button type="submit" data-w="askB">بررسی</button></form>
+    <button id="sp" class="sp" type="button" data-w="pageB">همین صفحه را بررسی کن</button>
+    <div id="sout" class="sout" aria-live="polite"></div>
+    <!-- site firewall: the reader's own block list (Omid Dabbaghchi Mokri) -->
+    <h4 data-t="fwHead">فایروال سایت‌ها</h4>
+    <p class="note" data-t="fwNote">سایتی را که می‌خواهید هرگز در این مرورگر باز نشود اضافه کنید (زیردامنه‌هایش هم بسته می‌شوند). فهرست فقط روی همین مرورگر می‌ماند.</p>
+    <form id="bf" class="af" style="grid-template-columns:1fr auto"><input id="bHost" type="text" dir="ltr" autocomplete="off" spellcheck="false" maxlength="253" placeholder="example.com" required><button type="submit" data-t="fwAdd">مسدود کن</button></form>
+    <div id="blocks" class="list"></div>
+    <h4 data-w="privH">چه چیزی فرستاده می‌شود</h4>
+    <p class="note" data-w="priv"></p>
+    <p class="note"><a href="https://entekhab.net/safety/" target="_blank" rel="noopener" data-w="seeMore">همه‌ی ابزارهای امنیت در سایت</a></p>
   </section>
   <section data-pane="report"><div id="report" class="report"></div></section>
   <section data-pane="analysis"><div id="analysis" class="report"></div></section>
@@ -65,13 +86,6 @@
     <label class="row"><span data-t="tip">قیمت در راهنمای آیکون</span><select id="tip"></select></label>
     <p class="note" data-t="tipNote">روی خود آیکون هیچ عددی نوشته نمی‌شود تا لوگو همیشه کامل دیده شود؛ قیمت با نگه‌داشتن ماوس روی آیکون دیده می‌شود.</p>
     <label class="row"><span data-t="notifyPosts">اعلان پست‌های تازهٔ Coin_Kurd</span><input type="checkbox" id="notifyPosts"></label>
-    <label class="row"><span data-t="guardOn">محافظ مرورگر: هشدار پیش از باز شدن سایت‌های کلاهبرداری</span><input type="checkbox" id="guardOn"></label>
-    <p class="note" data-t="guardNote">فهرست‌های عمومی کلاهبرداری روی همین مرورگر بررسی می‌شود و سایت‌هایی که باز می‌کنید به جایی فرستاده نمی‌شود. با روشن کردن، مرورگر یک اجازهٔ تازه می‌خواهد.</p>
-    <!-- site firewall: the reader's own block list (Omid Dabbaghchi Mokri) -->
-    <h4 data-t="fwHead">فایروال سایت‌ها</h4>
-    <p class="note" data-t="fwNote">سایتی را که می‌خواهید هرگز در این مرورگر باز نشود اضافه کنید (زیردامنه‌هایش هم بسته می‌شوند). فهرست فقط روی همین مرورگر می‌ماند.</p>
-    <form id="bf" class="af" style="grid-template-columns:1fr auto"><input id="bHost" type="text" dir="ltr" autocomplete="off" spellcheck="false" maxlength="253" placeholder="example.com" required><button type="submit" data-t="fwAdd">مسدود کن</button></form>
-    <div id="blocks" class="list"></div>
     <p class="note" data-t="privacy">همهٔ تنظیمات فقط روی همین مرورگر ذخیره می‌شود و هیچ اطلاعاتی از شما ارسال نمی‌شود.</p>
   </section>
   <section data-pane="pages">
@@ -93,6 +107,9 @@
 </footer>
 <p class="nfa"><span id="upd"></span> · <span data-t="nfa">توصیهٔ مالی نیست</span></p>
 <script src="pages.js"></script>
+<script src="sec.js"></script>
+<script src="sec-words.js"></script>
+<script src="secview.js"></script>
 <script src="popup.js"></script>
 </body>
 </html>

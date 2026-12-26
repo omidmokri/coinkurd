@@ -1,4 +1,4 @@
-/* Entekhab browser extension — service worker
+/* Entekhab browser extension — service worker. Author: Omid Dabbaghchi Mokri.
    Every 5 minutes: market snapshot from entekhab.net (+ live prices from Binance's public data API when reachable),
    the toolbar tooltip price, price alerts and (optional) new Coin_Kurd post notifications. Nothing about the user is sent anywhere.
 
@@ -76,6 +76,7 @@ async function tick() {
       const N = {
         fa: ['هشدار قیمت', `${a.coin} ${up ? 'بالاتر از' : 'پایین‌تر از'} $${a.price} رسید — ${px}`],
         ckb: ['ئاگاداریی نرخ', `${a.coin} گەیشتە ${up ? 'سەرووی' : 'خوارووی'} $${a.price} — ${px}`],
+        kmr: ['Hişyariya bihayê', `${a.coin} gihîşt ${up ? 'jorî' : 'jêrî'} $${a.price} — ${px}`],
         ar: ['تنبيه السعر', `بلغ ${a.coin} ${up ? 'أعلى من' : 'أدنى من'} $${a.price} — ${px}`],
         en: ['Price alert', `${a.coin} went ${up ? 'above' : 'below'} $${a.price} — ${px}`]
       }[s.lang] || [];
@@ -127,7 +128,8 @@ chrome.storage.onChanged.addListener((ch, area) => { if (area === 'local' && (ch
 
 // omnibox:  "ek btc" → coin page,  "ek academy" / "ek lab" / … → section
 /* every page of the site's menu, from the same generated list as the popup (Chrome's worker loads it here, Firefox lists it in its manifest) */
-if (typeof importScripts === 'function') importScripts('pages.js');
+/* …and the security part: the checks themselves, their words, and the listeners (secbg.js) */
+if (typeof importScripts === 'function') importScripts('pages.js', 'sec.js', 'sec-words.js', 'secbg.js');
 const PAGES = [
   ['encyclopedia', '/encyclopedia/', 'دانشنامهٔ بازارهای مالی · Encyclopedia of financial markets'],
   ['enc', '/encyclopedia/', 'دانشنامه · Encyclopedia'],
@@ -160,56 +162,4 @@ chrome.omnibox.onInputEntered.addListener(text => {
   if (q.startsWith(SITE + '/')) url = q;
   else { const p = PAGES.find(x => x[0] === q.toLowerCase()); url = p ? SITE + p[1] : /^[a-z0-9]{2,12}$/i.test(q) ? `${SITE}/coins/${q.toLowerCase()}/` : `${SITE}/academy/`; }
   chrome.tabs.update({ url });
-});
-
-/* ---------- Browser guard (Omid Dabbaghchi Mokri) ----------
-   Off until the reader turns it on in Settings, which also asks the browser for the one extra permission it needs
-   (webNavigation: see which site a tab is about to open). It never sends the sites you visit anywhere. Once a day it
-   downloads the first 4 bytes of the SHA-256 of every domain on the public scam lists (MetaMask, ScamSniffer,
-   Phishing.Database, OpenPhish) from entekhab's checker; a site is looked up here, in the browser, and only
-   when its 4 bytes match does it ask for the full hashes behind those 4 bytes — thousands of names share each — to be
-   sure. A listed site is replaced by a warning page; "continue anyway" lets that one site through for this session. */
-const GUARD = 'https://guard.77-216-236-152.sslip.io/guard/';
-let GP = null;
-function gDec(b64) { const s = atob(b64), u = new Uint32Array(s.length / 4); for (let i = 0; i < u.length; i++) u[i] = ((s.charCodeAt(i * 4) << 24) | (s.charCodeAt(i * 4 + 1) << 16) | (s.charCodeAt(i * 4 + 2) << 8) | s.charCodeAt(i * 4 + 3)) >>> 0; return u; }
-async function guardLoad(force) {
-  const s = await chrome.storage.local.get(['gPre', 'gAt']);
-  if (!force && s.gPre && Date.now() - (s.gAt || 0) < 864e5) { GP = gDec(s.gPre); return; }
-  try { const d = await getJSON(GUARD + 'prefix', 60000); if (d && d.p) { await chrome.storage.local.set({ gPre: d.p, gAt: Date.now(), gN: d.n }); GP = gDec(d.p); return; } } catch (e) { }
-  if (s.gPre) GP = gDec(s.gPre);
-}
-async function sha(s) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
-function gHas(p) { let lo = 0, hi = GP.length; while (lo < hi) { const m = (lo + hi) >> 1; if (GP[m] < p) lo = m + 1; else hi = m; } return lo < GP.length && GP[lo] === p; }
-async function guardNav(d) {
-  if (d.frameId !== 0 || !/^https?:/.test(d.url)) return;
-  const { guardOn, blockList = [] } = await chrome.storage.local.get(['guardOn', 'blockList']); if (!guardOn && !blockList.length) return;
-  let host; try { host = new URL(d.url).hostname.toLowerCase().replace(/^www\./, ''); } catch (e) { return; }
-  if (host === 'entekhab.net' || host.endsWith('.entekhab.net')) return;
-  /* site firewall (owner 2026-12-22, Omid Dabbaghchi Mokri): the sites the reader blocked themselves, with their
-     subdomains, never open; the list stays in this browser and is changed only in the extension's settings */
-  if (blockList.length) {
-    const hp = host.split('.');
-    for (let i = 0; i < hp.length - 1; i++) if (blockList.includes(hp.slice(i).join('.'))) { chrome.tabs.update(d.tabId, { url: chrome.runtime.getURL('guard.html') + '?b#' + encodeURIComponent(d.url) }); return; }
-  }
-  if (!guardOn) return;
-  const ses = chrome.storage.session ? await chrome.storage.session.get('gAllow') : {}; if ((ses.gAllow || []).includes(host)) return;
-  if (!GP) await guardLoad(false); if (!GP || !GP.length) return;
-  const parts = host.split('.'), cands = []; for (let i = 0; i < parts.length - 1; i++) cands.push(parts.slice(i).join('.'));
-  for (const c of cands) {
-    const h = await sha(c), p = parseInt(h.slice(0, 8), 16); if (!gHas(p)) continue;
-    let full = []; try { full = (await getJSON(GUARD + 'hit?p=' + h.slice(0, 8), 10000)).h || []; } catch (e) { }
-    if (full.includes(h)) { chrome.tabs.update(d.tabId, { url: chrome.runtime.getURL('guard.html') + '#' + encodeURIComponent(d.url) }); return; }
-  }
-}
-function guardWire() { if (chrome.webNavigation && !chrome.webNavigation.onBeforeNavigate.hasListener(guardNav)) chrome.webNavigation.onBeforeNavigate.addListener(guardNav); }
-guardWire();
-if (chrome.permissions && chrome.permissions.onAdded) chrome.permissions.onAdded.addListener(() => { guardWire(); guardLoad(true); });
-chrome.alarms.create('guard', { periodInMinutes: 720 });
-chrome.alarms.onAlarm.addListener(a => { if (a.name === 'guard') chrome.storage.local.get('guardOn').then(s => { if (s.guardOn) guardLoad(false); }); });
-chrome.runtime.onMessage.addListener((m, sender, reply) => {
-  if (m && m.guard === 'allow' && m.host && sender.url && sender.url.startsWith(chrome.runtime.getURL('guard.html'))) {
-    (chrome.storage.session ? chrome.storage.session.get('gAllow') : Promise.resolve({})).then(s => { const a = (s.gAllow || []).concat(m.host).slice(-50); return chrome.storage.session ? chrome.storage.session.set({ gAllow: a }) : null; }).then(() => reply(true));
-    return true;
-  }
-  if (m && m.guard === 'load') { guardLoad(true).then(() => reply(!!(GP && GP.length))); return true; }
 });

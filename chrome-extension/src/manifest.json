@@ -3,7 +3,7 @@
   "name": "__MSG_extName__",
   "short_name": "Entekhab",
   "description": "__MSG_extDesc__",
-  "version": "1.11.0",
+  "version": "1.12.0",
   "default_locale": "fa",
   "homepage_url": "https://entekhab.net/extension/",
   "icons": {
@@ -27,7 +27,10 @@
   "permissions": [
     "storage",
     "alarms",
-    "notifications"
+    "notifications",
+    "activeTab",
+    "scripting",
+    "contextMenus"
   ],
   "host_permissions": [
     "https://entekhab.net/*",
@@ -38,6 +41,14 @@
   },
   "minimum_chrome_version": "116",
   "optional_permissions": [
-    "webNavigation"
-  ]
+    "webNavigation",
+    "downloads"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://entekhab.net https://data-api.binance.vision https://guard.77-216-236-152.sslip.io; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'"
+  }
 }

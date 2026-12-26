@@ -100,3 +100,13 @@ html[dir=rtl] .cf select{direction:rtl;text-align:right}
 .swc-t{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35}
 .swc-t b{font-size:12.5px}.swc-t small{color:var(--mute);font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .swc i{flex:none;font-style:normal;font-size:11px;font-weight:700;color:var(--acc);white-space:nowrap}
+
+/* the Security tab (Omid Dabbaghchi Mokri) */
+.sec-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:4px;background:var(--card)}
+.sec-card b{font-size:13.5px}.sec-card.ok b{color:var(--up)}.sec-card.warn b{color:var(--acc)}.sec-card.bad b{color:var(--dn)}.sec-card small{flex-basis:100%;color:var(--mute);font-size:11px}
+.sec-card button,.sf button{background:var(--acc);color:#000;border:0;border-radius:8px;padding:5px 12px;font:inherit;font-weight:700;cursor:pointer}
+.sec-card [hidden],.sec-card button[hidden]{display:none}
+.row.sw{align-items:flex-start;border-bottom:1px solid var(--line);padding:8px 2px;cursor:pointer}.row.sw span{min-width:0}.row.sw b{display:block;font-size:13px}.row.sw small{display:block;color:var(--mute);font-size:11px;line-height:1.65}.row.sw input{flex:none;margin-top:4px}
+.sf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}.sf textarea{resize:vertical;min-height:46px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px 8px;font:inherit}
+.sp{width:100%;margin-top:6px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:7px;font:inherit;cursor:pointer}.sp:hover{border-color:var(--acc)}
+.sout .sv{font-size:12.5px}.sout h4{margin-top:8px}

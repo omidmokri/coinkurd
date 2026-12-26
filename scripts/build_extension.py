@@ -86,7 +86,7 @@ def firefox_manifest(man):
     """the same extension for Firefox: no MV3 service worker there, and it wants an add-on id.
     Generated from the Chrome manifest so the two can never drift apart."""
     m = dict(man)
-    m["background"] = {"scripts": ["pages.js", "background.js"]}          # Firefox MV3 uses an event page
+    m["background"] = {"scripts": ["pages.js", "sec.js", "sec-words.js", "secbg.js", "background.js"]}          # Firefox MV3 uses an event page
     m["browser_specific_settings"] = {"gecko": {"id": GECKO_ID, "strict_min_version": "128.0"}}
     m.pop("minimum_chrome_version", None)
     return m

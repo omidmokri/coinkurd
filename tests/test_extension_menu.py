@@ -69,10 +69,10 @@ ok("the popup has a tab for it", 'data-tab="pages"' in html and 'data-pane="page
 js = open(os.path.join(E.SRC, "popup.js"), encoding="utf-8").read()
 ok("the popup renders the list when that tab is opened", "renderPages()" in js and "EK_PAGES" in js)
 for lang in ("fa", "ckb", "ar", "en"):
-    ok(f"the tab is named in {lang}", f"tPages:" in js and js.count("tPages:") == 4, js.count("tPages:"))
+    ok(f"the tab is named in {lang}", f"tPages:" in js and js.count("tPages:") == 5, js.count("tPages:"))
     break
-ok("the tab is named in all four languages the popup speaks", js.count("tPages:") == 4, js.count("tPages:"))
-ok("the search box is named in all four languages", js.count("pagesSearch:") == 4, js.count("pagesSearch:"))
+ok("the tab is named in all five languages the popup speaks", js.count("tPages:") == 5, js.count("tPages:"))
+ok("the search box is named in all five languages", js.count("pagesSearch:") == 5, js.count("pagesSearch:"))
 
 # the Telegram bot has its own list of every page, built from the same menu; the two must not disagree,
 # or a user would find a page in one place and not the other

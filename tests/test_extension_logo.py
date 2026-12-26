@@ -63,7 +63,7 @@ def test_popup_logo_is_never_covered(browser, lang, scheme, latest, wide):
             pg.wait_for_timeout(100)
         errors = []
         pg.on("pageerror", lambda e: errors.append(str(e)))
-        for tab in ("market", "report", "alerts", "calc", "posts"):   # the header is the same for every tab; the panes are not
+        for tab in ("market", "sec", "report", "alerts", "calc", "posts"):   # the header is the same for every tab; the panes are not
             pg.evaluate(f"document.querySelector('.tabs button[data-tab={tab}]').click()")
             pg.wait_for_timeout(150)
             r = pg.evaluate(H.LOGO_CHECK)

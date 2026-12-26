@@ -17,7 +17,7 @@ import time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "chrome-extension", "src")
 CHROME = os.environ.get("CHROME_BIN", "/usr/bin/google-chrome")
-LANGS = ("ckb", "fa", "ar", "en")
+LANGS = ("ckb", "kmr", "fa", "ar", "en")
 
 
 def serve():
@@ -62,7 +62,8 @@ STUB = r"""(() => {
   window.chrome = {
     storage: { local: { get: async k => pick(k), set: async o => { Object.assign(mem, o); }, remove: async k => { [].concat(k).forEach(x => delete mem[x]); } },
                onChanged: { addListener: f => ls.push(f) } },
-    runtime: { sendMessage: (m, cb) => setTimeout(() => cb && cb({ ok: true }), 30), getManifest: () => man },
+    runtime: { sendMessage: (m, cb) => setTimeout(() => { const L = l => { l.why.unshift({ k: 'unlisted', lv: 'g', v: '' }); return l; }, q = m.sec === 'check' ? EKS.what(m.q) : null; if (q && q.t === 'link') L(q.l); if (q && q.t === 'text') q.m.links.forEach(L); cb && cb(m.sec === 'check' ? q : m.sec === 'look' ? L(EKS.link(m.u)) : { ok: true }); }, 30), getManifest: () => man },
+    permissions: { request: async () => true, remove: async () => true, contains: async () => true },
     notifications: { getPermissionLevel: cb => cb && cb('granted') },
     i18n: { getMessage: () => '' }
   };
