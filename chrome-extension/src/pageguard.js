@@ -44,8 +44,12 @@
     if (K.kind(sel) && put && K.kind(put) && !K.same(sel, put)) { mine = sel; mineAt = Date.now(); say({ sec: 'copy', a: sel }); warn('swap'); return; }
     const a = K.kind(sel) ? sel : K.kind(put) ? put : ''; mine = a; mineAt = Date.now(); say({ sec: 'copy', a });
   }
-  /* last of all listeners, so the page's own changes to the clipboard are already there */
-  addEventListener('copy', copied, false); addEventListener('cut', copied, false);
+  /* the page may change what goes to the clipboard: we look last. Each time a copy begins, our listener is put at the end of
+     the line again; if the page stops the event before it reaches us, what was remembered is forgotten */
+  for (const k of ['copy', 'cut']) addEventListener(k, e => {
+    if (!e.isTrusted) return; let came = false; const last = x => { came = true; copied(x); }; addEventListener(k, last, false);
+    setTimeout(() => { removeEventListener(k, last, false); if (!came) { mine = ''; say({ sec: 'copy', a: '' }); } }, 0);
+  }, true);
   /* a "copy" button writes the clipboard without a copy event: what was remembered is no longer what is on the clipboard */
   addEventListener('click', e => {
     if (!e.isTrusted) return; let n = e.composedPath()[0], s = ''; for (let i = 0; n && n.nodeType === 1 && i < 4; i++, n = n.parentElement) s += ' ' + [n.id, n.getAttribute('class'), n.getAttribute('aria-label'), n.getAttribute('title'), n.getAttribute('data-clipboard-text') ? 'copy' : '', (n.textContent || '').length < 60 ? n.textContent : ''].join(' ');

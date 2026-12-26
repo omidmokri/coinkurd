@@ -224,10 +224,12 @@ def steps(B):
     B.download(U("good-site.example", "/invoice"))
     t = B.wait(B.result_tab)
     ok(bool(t) and "invoice.pdf.exe" in t, "a program dressed as a document is held", t)
-    B.pic("download-held", result=True)
+    if t:
+        B.pic("download-held", result=True)
     st = B.dl_state()
     ok(st.get("paused") is True, "it is paused, not deleted", st)
-    B.result_click(0)
+    if t:
+        B.result_click(0)
     B.wait(lambda: B.dl_state().get("state") == "interrupted")
     ok(B.dl_state().get("state") == "interrupted", "“cancel” cancels it", B.dl_state())
 
@@ -264,6 +266,10 @@ class Chrome:
         self.ui.on("pageerror", lambda e: self.errs.append(str(e)))
         self.ui.goto(f"chrome-extension://{self.id}/popup.html")
         self.p = self.cx.new_page()
+        self.res = None
+        self.p.goto("about:blank?tab")
+        self.tab = self.ui.evaluate("() => chrome.tabs.query({}).then(a => a.find(t => t.url === 'about:blank?tab').id)")
+        self.cx.new_cdp_session(self.p).send("Browser.setDownloadBehavior", {"behavior": "default"})     # the browser's own downloads, not Playwright's
         time.sleep(1.5)
 
     def now(self): return int(time.time() * 1000)
@@ -279,7 +285,7 @@ class Chrome:
             if not wait:
                 print("     (", str(e).splitlines()[0][:120], ")")
         if wait:
-            self.wait(lambda: wait in self.p.url)
+            self.wait(lambda: wait in self.url())
         time.sleep(.6)
 
     def wait(self, f, s=8):
@@ -294,7 +300,8 @@ class Chrome:
             time.sleep(.2)
         return None
 
-    def url(self): return self.p.url
+    # the address the browser itself shows for the tab: Playwright's own note of it can lag behind a tab an extension moved
+    def url(self): return self.ui.evaluate("id => chrome.tabs.get(id).then(t => t.url)", self.tab)
     def text(self): return self.p.inner_text("body")
     def click(self, s): self.p.click(s)
     def pic(self, name, result=False):
