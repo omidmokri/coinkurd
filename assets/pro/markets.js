@@ -1003,6 +1003,21 @@
     irHidAt = 0;
   });
 
+  /* past candles of a world pair (FX_EURUSD, FX_XAUUSD) for whoever asks without a chart: the same store and the same bars as
+     its feed, else the two reference rates day by day (it went to tgju without a name and always failed; Omid Dabbaghchi Mokri) */
+  function fx2Hist(I, tf, startMs, endMs) {
+    var pair = I.base + I.quote, now = Date.now() / 1000, cut = function (l) { return l.filter(function (b) { return b.t * 1000 >= startMs && b.t * 1000 <= endMs; }); };
+    var q15 = !!M15[pair] && tf.sec < 3600 && tf.sec % 900 === 0 && !tf.dec;
+    if (!q15 && (tf.sec < 3600 || (tf.sec < 86400 && tf.sec % 3600 && !tf.dec))) return Promise.reject(new Error('tf'));
+    var base = q15 ? '15m' : tf.sec >= 86400 ? '1d' : '1h', bsec = q15 ? 900 : base === '1d' ? 86400 : 3600;
+    function ref() {
+      if (I.metal || tf.sec < 86400) return Promise.reject(new Error('nodata'));
+      var RB = xrate(I.base), RQ = xrate(I.quote); return Promise.all([RB.load(), RQ.load()]).then(function () { return cut(crossBars(RB, RQ, tf)); });
+    }
+    if (FXR.indexOf(pair) < 0) return ref();
+    return fxoRows(pair, base, Math.min(60000, Math.max(60, Math.ceil((now - startMs / 1000) / bsec * 0.75))), null).then(function (S) { if (!S.rows.length) throw new Error('nodata'); return cut(fxoBars(S.rows, tf, bsec)); }).catch(ref);
+  }
+
   /* history for a replay that starts before what is loaded */
   var histUsdt = P.history;
   P.history = function (sym, tfId, startMs, endMs) {
@@ -1011,6 +1026,7 @@
     if (I.kind === 'irt' || I.kind === 'fiat') { var R = quoteRate(I.quote); return Promise.all([R.load(), histUsdt(I.base, tfId, startMs, endMs)]).then(function (r) { return r[1].map(function (b) { return conv(b, tf.sec, R); }).filter(Boolean); }); }
     if (I.kind === 'fxr') { var X = P.fx.rate(I.quote); return X.load().then(function () { return rateBars(X, tf).filter(function (b) { return b.t * 1000 >= startMs && b.t * 1000 <= endMs; }); }); }
     if (I.kind === 'fut') return futHist(I, tfId, startMs, endMs);
+    if (I.kind === 'fx2') return fx2Hist(I, tf, startMs, endMs);
     if (I.kind === 'gm') { if (tf.sec < (I.grp === 'crypto' ? 3600 : 86400) || (tf.sec < 86400 && tf.sec % 3600)) return Promise.reject(new Error('tf')); return gmFile(I.base).then(function (r) { var f = function (x) { return x.t * 1000 >= startMs && x.t * 1000 <= endMs; }; return gmBars({ b: r.b.filter(f), hb: r.hb.filter(f) }, tf); }); }
     var nr = tgRes(tf); if (!nr) return Promise.reject(new Error('tf'));
     return tgHist(I.grade, nr[1]).then(function (j) {
