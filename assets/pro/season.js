@@ -5,7 +5,7 @@
      Days of the week        close to close, from the same daily candles
      Hours of the day        open to close of each hour, from hourly candles that are read only when this view is opened
    Everything is counted from the symbol's own candles; the month and the year still running are shown as running and are in no
-   average. The maths is in P.xcalc (pure; tests/test_pro_xtools.js, tests/test_pro_season.js). */
+   average. The maths is in P.xcalc (pure; tests/test_pro_xtools.js). */
 (function () {
   'use strict';
   var P = window.PRO = window.PRO || {}, d = document, X = P.xcalc = P.xcalc || {}, DAY = 86400;

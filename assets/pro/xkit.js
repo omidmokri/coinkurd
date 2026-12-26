@@ -159,7 +159,7 @@
   K.find = function (q, list, max) {
     q = K.latin(q).trim(); if (!q) return list.slice(0, max || 40);
     var up = q.toUpperCase().replace(/[^A-Z0-9]/g, ''), r = [], seen = {};
-    list.forEach(function (x, i) { if (seen[x]) return; seen[x] = 1; var s = score(q, x), b = x.replace(/_.*$/, ''); if (x === up || b === up || b + 'USDT' === up) s += 1000; if (s) r.push([s, i, x]); });
+    list.forEach(function (x, i) { if (seen[x]) return; seen[x] = 1; var s = score(q, x), b = x.replace(/_.*$/, '').replace(/^1000(000)?(?=[A-Z])/, ''); if (x === up || b === up || b + 'USDT' === up) s += 1000; if (s) r.push([s, i, x]); });
     r.sort(function (a, b) { return b[0] - a[0] || a[1] - b[1]; }); if (r.length && r[0][0] >= 300) r = r.filter(function (a) { return a[0] >= 40; });
     return r.slice(0, max || 40).map(function (a) { return a[2]; });
   };

@@ -1,10 +1,8 @@
 /* entekhab.net — /market/: more tools (the "Tools" button of the top bar).
-     1. Derivatives desk   funding, open interest and long/short ratios of a perpetual contract, from Binance Futures'
-                           public market data, read in the visitor's own browser. Read-only: no account, no order.
-     2. Market heatmap     every coin of the site's market map (data/mm.json) as a tile: size by market value or
+     Market heatmap        every coin of the site's market map (data/mm.json) as a tile: size by market value or
                            volume, colour by the change over the chosen period. A tile opens that coin's chart.
    Nothing is predicted and nothing is filled in: a figure that cannot be read says so. The maths is in P.xcalc (pure;
-   tests/test_pro_xtools.js). The ratio chart is in ratio.js, the seasonality in season.js.
+   tests/test_pro_xtools.js). The derivatives desk is in deriv.js, the ratio chart in ratio.js, the seasonality in season.js.
    Author: Omid Dabbaghchi Mokri */
 (function () {
   'use strict';
@@ -47,105 +45,6 @@
   function sgn(v, dp) { return (v >= 0 ? '+' : '') + v.toFixed(dp == null ? 2 : dp) + '%'; }
   function iso(t, time) { try { var x = new Date(t * 1000).toISOString(); return time ? x.slice(5, 16).replace('T', ' ') : x.slice(0, 10); } catch (e) { return ''; } }
   function el(tag, cls, txt) { var e = d.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-
-  /* ================================================================ small canvas charts */
-  function css(n, dflt) { try { return getComputedStyle($('#pro') || d.body).getPropertyValue(n).trim() || dflt; } catch (e) { return dflt; } }
-  /* pts [{t, v}], kind 'line' | 'bars'; base: the value bars grow from and the line is compared with (0 or 1) */
-  function plot(cv, pts, kind, base, fmt) {
-    var dpr = window.devicePixelRatio || 1, W = cv.clientWidth || 300, H = cv.clientHeight || 110;
-    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    var g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
-    var mute = css('--mute', '#8b8b85'), up = '#22c55e', dn = '#ef4444';
-    g.font = '10.5px "Space Grotesk",sans-serif'; g.textBaseline = 'middle';
-    if (!pts.length) { g.fillStyle = mute; g.textAlign = 'center'; g.fillText('—', W / 2, H / 2); return; }
-    var mn = Infinity, mx = -Infinity; pts.forEach(function (p) { if (p.v < mn) mn = p.v; if (p.v > mx) mx = p.v; });
-    if (base != null) { mn = Math.min(mn, base); mx = Math.max(mx, base); }
-    if (mx === mn) { mx += Math.abs(mx) * 0.01 || 1; mn -= Math.abs(mn) * 0.01 || 1; }
-    var padR = 58, top = 8, bot = 16, w = W - padR - 4, hh = H - top - bot;
-    function X0(i) { return 2 + (pts.length === 1 ? w / 2 : i / (pts.length - 1) * w); }
-    function Y(v) { return top + (mx - v) / (mx - mn) * hh; }
-    g.strokeStyle = 'rgba(255,255,255,.08)'; g.lineWidth = 1;
-    [mx, (mx + mn) / 2, mn].forEach(function (v) { g.beginPath(); g.moveTo(2, Math.round(Y(v)) + 0.5); g.lineTo(2 + w, Math.round(Y(v)) + 0.5); g.stroke(); g.fillStyle = mute; g.textAlign = 'left'; g.fillText(fmt(v), 8 + w, Y(v)); });
-    if (base != null) { g.strokeStyle = 'rgba(255,255,255,.28)'; g.setLineDash([3, 3]); g.beginPath(); g.moveTo(2, Math.round(Y(base)) + 0.5); g.lineTo(2 + w, Math.round(Y(base)) + 0.5); g.stroke(); g.setLineDash([]); }
-    if (kind === 'bars') {
-      var bw = Math.max(1, w / pts.length - 1);
-      pts.forEach(function (p, i) { var y0 = Y(base == null ? mn : base), y1 = Y(p.v); g.fillStyle = p.v >= (base == null ? mn : base) ? up : dn; g.fillRect(X0(i) - bw / 2, Math.min(y0, y1), bw, Math.max(1, Math.abs(y1 - y0))); });
-    } else {
-      g.strokeStyle = css('--acc', '#f0b90b'); g.lineWidth = 1.6; g.lineJoin = 'round'; g.beginPath();
-      pts.forEach(function (p, i) { if (i) g.lineTo(X0(i), Y(p.v)); else g.moveTo(X0(i), Y(p.v)); }); g.stroke();
-    }
-    g.fillStyle = mute; g.textAlign = 'left'; g.fillText(iso(pts[0].t, 1), 2, H - 7);
-    g.textAlign = 'right'; g.fillText(iso(pts[pts.length - 1].t, 1), 2 + w, H - 7);
-  }
-
-  /* ================================================================ 1. derivatives desk */
-  var FAPI = 'https://fapi.binance.com/fapi/v1/', FDAT = 'https://fapi.binance.com/futures/data/', PERIODS = ['5m', '15m', '1h', '4h', '1d'], DPER = '1h';
-  function futBase(sym) {
-    var I = P.inst(sym); if (!I) return null;
-    if (I.kind === 'ratio') I = P.inst(I.base) || {};
-    var b = I.kind === 'perp' || I.kind === 'usdt' || I.kind === 'irt' || I.kind === 'fiat' || I.kind === 'fut' ? I.base : null;
-    return b && /^[A-Z0-9]{1,12}$/.test(b) && b !== 'USDT' ? b : null;
-  }
-  function fj(url) { return P.ifUp('binancef', function () { return P.getJSON(url, 12000); }); }
-  function num(v) { v = +v; return isFinite(v) ? v : null; }
-  function deriv() {
-    var base = futBase(A.active().cfg.sym), timer = null, dead = false;
-    var box = h('<div class="pm-xd"><div class="pm-xdh"><b class="pm-xds"></b><div class="pm-idt pm-xdp"></div></div><div class="pm-xdc"></div><div class="pm-xdg"></div><p class="pm-note"></p></div>');
-    $('.pm-note', box).textContent = T('xt_dNote');
-    var m = A.modal(T('xt_deriv'), box, { wide: 1, nofocus: true, onclose: function () { dead = true; clearInterval(timer); } });
-    if (m) $('.pm-mbox', m).classList.add('pm-xwide');
-    var cards = $('.pm-xdc', box), grid = $('.pm-xdg', box);
-    if (!base) { cards.appendChild(el('div', 'pm-enote', T('xt_dNoSym'))); return; }
-    var sym = base + 'USDT'; $('.pm-xds', box).textContent = sym + '.P';
-    PERIODS.forEach(function (p) { var b = el('button', 'pm-chip' + (p === DPER ? ' on' : ''), A.tfLabel ? A.tfLabel(p) : p); b.type = 'button'; b.onclick = function () { DPER = p; $$('.pm-chip', $('.pm-xdp', box)).forEach(function (x) { x.classList.toggle('on', x === b); }); hist(); }; $('.pm-xdp', box).appendChild(b); });
-    var CH = [['fund', 'xt_dFund', 'bars', 0, function (v) { return v.toFixed(4) + '%'; }], ['oi', 'xt_dOi', 'line', null, function (v) { return '$' + P.fmtV(v); }],
-      ['ls', 'xt_dLs', 'line', 1, function (v) { return v.toFixed(2); }], ['top', 'xt_dTop', 'line', 1, function (v) { return v.toFixed(2); }], ['tk', 'xt_dTaker', 'bars', 1, function (v) { return v.toFixed(2); }]], cvs = {};
-    CH.forEach(function (c) { var f = el('figure', 'pm-xdf'); f.appendChild(el('figcaption', null, T(c[1]))); var cv = el('canvas'); cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', T(c[1])); f.appendChild(cv); grid.appendChild(f); cvs[c[0]] = cv; });
-    function draw(k, pts) { var c = CH.filter(function (x) { return x[0] === k; })[0]; plot(cvs[k], pts, c[2], c[3], c[4]); }
-    var S = {};
-    function card(label, val, sub, cls) { var c = el('div', 'pm-xc'); c.appendChild(el('small', null, label)); c.appendChild(el('b', cls || null, val)); if (sub) c.appendChild(el('i', null, sub)); return c; }
-    function paintCards() {
-      cards.textContent = '';
-      if (S.err && !S.p) { cards.appendChild(el('div', 'pm-enote', T('xt_dDown'))); return; }
-      var p = S.p || {}, fr = num(p.lastFundingRate), mk = num(p.markPrice), ix = num(p.indexPrice), per = S.fint || 8, nx = +p.nextFundingTime || 0;
-      var left = nx ? Math.max(0, Math.floor((nx - Date.now()) / 1000)) : null;
-      cards.appendChild(card(T('xt_dMark'), mk != null ? P.fmt(mk, P.prec(mk)) : '—', ix != null ? T('xt_dIndex') + ' ' + P.fmt(ix, P.prec(ix)) : ''));
-      cards.appendChild(card(T('xt_dBasis'), mk != null && ix ? sgn((mk / ix - 1) * 100, 3) : '—', '', mk != null && ix ? (mk >= ix ? 'up' : 'dn') : ''));
-      cards.appendChild(card(T('xt_dFundNow'), fr != null ? sgn(fr * 100, 4) : '—', fr != null ? T('xt_dYear') + ' ' + sgn(fr * 100 * (24 / per) * 365, 1) + ' · ' + T('xt_dEvery', { h: per }) : '', fr != null ? (fr >= 0 ? 'up' : 'dn') : ''));
-      cards.appendChild(card(T('xt_dNext'), left != null ? Math.floor(left / 3600) + ':' + ('0' + Math.floor(left % 3600 / 60)).slice(-2) + ':' + ('0' + left % 60).slice(-2) : '—', ''));
-      var oi = num((S.oi || {}).openInterest), oh = S.oih || [], d24 = null;
-      if (oh.length > 1) { var t0 = oh[oh.length - 1].t - 86400, ref = null; oh.forEach(function (x) { if (x.t <= t0) ref = x; }); if (ref && ref.v > 0) d24 = (oh[oh.length - 1].v / ref.v - 1) * 100; }
-      cards.appendChild(card(T('xt_dOiNow'), oi != null && mk != null ? '$' + P.fmtV(oi * mk) : '—', (oi != null ? P.fmtV(oi) + ' ' + base : '') + (d24 != null ? ' · 24h ' + sgn(d24) : ''), d24 != null ? (d24 >= 0 ? 'up' : 'dn') : ''));
-      [['ls', 'xt_dLsNow'], ['top', 'xt_dTopNow'], ['tk', 'xt_dTkNow']].forEach(function (q) {
-        var a = S[q[0]] || [], L = a[a.length - 1];
-        cards.appendChild(card(T(q[1]), L ? L.v.toFixed(2) : '—', L && L.l != null ? T('xt_dLong') + ' ' + (L.l * 100).toFixed(1) + '% · ' + T('xt_dShort') + ' ' + (L.s * 100).toFixed(1) + '%' : '', L ? (L.v >= 1 ? 'up' : 'dn') : ''));
-      });
-    }
-    function live() {
-      if (dead || d.hidden) return;
-      Promise.all([fj(FAPI + 'premiumIndex?symbol=' + sym), fj(FAPI + 'openInterest?symbol=' + sym).catch(function () { return null; })]).then(function (r) {
-        if (dead) return; S.p = r[0] && r[0].symbol === sym ? r[0] : null; S.oi = r[1]; S.err = !S.p; paintCards();
-      }, function () { if (dead) return; S.err = true; paintCards(); });
-    }
-    function rows(a, f) { return (Array.isArray(a) ? a : []).map(f).filter(function (x) { return x && x.t > 0 && x.v != null && isFinite(x.v); }).sort(function (x, y) { return x.t - y.t; }); }
-    function hist() {
-      var q = '?symbol=' + sym + '&period=' + DPER + '&limit=200', run = (hist.run = (hist.run || 0) + 1);
-      function ok() { return !dead && run === hist.run; }
-      fj(FAPI + 'fundingRate?symbol=' + sym + '&limit=200').then(function (a) {
-        if (!ok()) return; var r = rows(a, function (x) { return { t: Math.floor(+x.fundingTime / 1000), v: num(x.fundingRate) * 100 }; });
-        if (r.length > 2) { var g = (r[r.length - 1].t - r[r.length - 2].t) / 3600; S.fint = g > 0.9 && g <= 24 ? Math.round(g) : 8; }
-        draw('fund', r); paintCards();
-      }, function () { if (ok()) draw('fund', []); });
-      fj(FDAT + 'openInterestHist' + q).then(function (a) { if (!ok()) return; S.oih = rows(a, function (x) { return { t: Math.floor(+x.timestamp / 1000), v: num(x.sumOpenInterestValue) }; }); draw('oi', S.oih); paintCards(); }, function () { if (ok()) draw('oi', []); });
-      [['ls', 'globalLongShortAccountRatio', 'longShortRatio', 'longAccount', 'shortAccount'], ['top', 'topLongShortPositionRatio', 'longShortRatio', 'longAccount', 'shortAccount'], ['tk', 'takerlongshortRatio', 'buySellRatio', null, null]].forEach(function (c) {
-        fj(FDAT + c[1] + q).then(function (a) {
-          if (!ok()) return; S[c[0]] = rows(a, function (x) { return { t: Math.floor(+x.timestamp / 1000), v: num(x[c[2]]), l: c[3] ? num(x[c[3]]) : null, s: c[4] ? num(x[c[4]]) : null }; });
-          draw(c[0], S[c[0]]); paintCards();
-        }, function () { if (ok()) draw(c[0], []); });
-      });
-    }
-    paintCards(); live(); hist(); timer = setInterval(live, P.saver ? 60000 : 15000);
-  }
 
   /* ================================================================ 2. market heatmap */
   var SEC = ['btc', 'l1', 'l2', 'defi', 'ai', 'meme', 'rwa', 'exch', 'infra', 'game', 'privacy', 'stable', 'other'], HS = { tf: 5, size: 'mc', sec: 'all', stable: 0 };
@@ -205,7 +104,7 @@
 
   /* ================================================================ the door */
   function door(f) { return function () { if (boot()) f(); }; }
-  P.xtools = P.xtools || {}; P.xtools.deriv = door(deriv); P.xtools.heat = door(heat);
+  P.xtools = P.xtools || {}; P.xtools.heat = door(heat);
   function tool(k) { return function () { if (P.xtools[k]) P.xtools[k](); }; }              /* each lives in a file of its own: deriv.js, ratio.js, season.js */
   P.xtMenu = function (anchor) {
     if (!boot()) return;
@@ -213,7 +112,7 @@
     var press = function (id) { return function () { var b = d.getElementById(id); if (b) setTimeout(function () { b.click(); }, 0); }; };
     A.menu(anchor, [{ label: T('testerShort'), icon: 'bt', act: press('pm-bt') }, { label: T('pfShort'), icon: 'wallet', act: press('pm-pf') }, { label: T('screenerBtn'), icon: 'scan', act: press('pm-scr') },
       { label: T('scriptShort'), icon: 'code', act: press('pm-code') }, { label: T('alert'), icon: 'bell', act: press('pm-alert') }, { sep: 1 },
-      { label: T('xt_deriv'), icon: 'deriv', act: deriv }, { label: T('xt_heat'), icon: 'grid', act: heat }, { label: T('xt_ratio'), icon: 'ratio', act: tool('ratio') }, { label: T('xt_season'), icon: 'cal', act: tool('season') },
+      { label: T('xt_deriv'), icon: 'deriv', act: tool('deriv') }, { label: T('xt_heat'), icon: 'grid', act: heat }, { label: T('xt_ratio'), icon: 'ratio', act: tool('ratio') }, { label: T('xt_season'), icon: 'cal', act: tool('season') },
       /* owner 2026-12-13: the timeframe matrix and the risk centre live in Tools */
       { sep: 1 }, { label: T('mtfTitle'), icon: 'matrix', act: function () { if (P.mtf) P.mtf(); } }, { label: T('rcTitle'), icon: 'shield', act: function () { if (P.riskCentre) P.riskCentre(); } },
       /* owner 2026-12-14: the keyboard shortcuts, each one changeable (keys.js) */
