@@ -27,15 +27,15 @@
   var LEV = /(UP|DOWN|BULL|BEAR)$/;
   var IV = { '1m': 60, '3m': 180, '5m': 300, '15m': 900, '30m': 1800, '1h': 3600, '2h': 7200, '4h': 14400, '6h': 21600, '8h': 28800, '12h': 43200, '1d': 86400, '3d': 259200, '1w': 604800 };
   var LADDER = [60, 180, 300, 900, 1800, 3600, 7200, 14400, 21600, 43200, 86400, 259200, 604800];
-  var CAMS = ['front', 'turned', 'tape', 'profile', 'above', 'whole', 'ride'], MODES = ['floors', 'walls', 'days', 'fan', 'plan'], MFILE = { floors: 'm3m', walls: 'm3v', days: 'm3m', fan: 'm3t', plan: 'm3t' };   /* views with a scene of their own, opened from the same row, and their files */
+  var CAMS = ['front', 'turned', 'tape', 'profile', 'above', 'whole', 'ride'], MODES = ['floors', 'walls', 'days', 'fan', 'plan', 'level', 'hours'], MFILE = { level: 'm3p', hours: 'm3p', floors: 'm3m', walls: 'm3v', days: 'm3m', fan: 'm3t', plan: 'm3t' };   /* views with a scene of their own, opened from the same row, and their files */
   var STYLES = ['candles', 'life', 'weave', 'blocks', 'two', 'net', 'imb'];
-  var TOGS = ['liq', 'prof', 'relief', 'netf', 'call', 'strip'];
-  var FOC = ['style', 'prof', 'relief', 'call', 'netf'];   /* what the strategy layer keeps apart: its own look of the chart, and the one before it */
+  var TOGS = ['liq', 'prof', 'relief', 'netf', 'flow', 'call', 'strip'];
+  var FOC = ['style', 'prof', 'relief', 'call', 'netf', 'flow'];   /* what the strategy layer keeps apart: its own look of the chart, and the one before it */
   /* every layer has settings of its own: size, opacity, the least amount it shows, its place and its colours ('' = the view's own colour). What a layer cannot have it does not offer */
   var LDEF = {
     liq: { sz: 1, op: 1, min: 0, pos: 'by', a: '', b: '' }, prof: { sz: 1, op: 1, pos: 'day', a: '', b: '' }, relief: { sz: 1, op: 1, min: 0, pos: 'near', a: '' }, netf: { sz: 1, min: 0, a: '', b: '' }, call: { sz: 1, op: 1, n: 9 },
-    strip: { sz: 1, op: 1, a: '', b: '' }, form: { sz: 1, op: 1, a: '', b: '' }, candles: { sz: 1, a: '', b: '' }, draws: { sz: 1, op: 1, pos: 'on' }, ahead: { op: 1, min: 0, a: '' } };
-  var LOPT = { liq: { min: [0, 1e4, 5e4, 1e5, 25e4, 5e5], pos: ['by', 'top', 'floor'] }, prof: { pos: ['day', 'right'] }, relief: { min: [0, 0.1, 0.25, 0.5], pos: ['near', 'far'] }, netf: { min: [0, 0.1, 0.25, 0.5] }, call: { n: [3, 5, 9] }, draws: { pos: ['on', 'sheet'] }, ahead: { min: [0, 0.25, 0.5, 0.75] } };
+    strip: { sz: 1, op: 1, a: '', b: '' }, form: { sz: 1, op: 1, a: '', b: '' }, candles: { sz: 1, a: '', b: '' }, draws: { sz: 1, op: 1, pos: 'on' }, ahead: { op: 1, min: 0, a: '' }, flow: { sz: 1, op: 1, n: 3, a: '', b: '' } };
+  var LOPT = { liq: { min: [0, 1e4, 5e4, 1e5, 25e4, 5e5], pos: ['by', 'top', 'floor'] }, prof: { pos: ['day', 'right'] }, relief: { min: [0, 0.1, 0.25, 0.5], pos: ['near', 'far'] }, netf: { min: [0, 0.1, 0.25, 0.5] }, call: { n: [3, 5, 9] }, flow: { n: [1, 3, 9] }, draws: { pos: ['on', 'sheet'] }, ahead: { min: [0, 0.25, 0.5, 0.75] } };
   function lsane(L) {
     var o = {}; if (!L || typeof L !== 'object') return o;
     Object.keys(LDEF).forEach(function (k) {
@@ -75,7 +75,7 @@
   function ltr(s) { return '\u2066' + s + '\u2069'; }      /* numbers keep their own order inside right-to-left text */
   function cfg() { var c = P.store ? P.store.get(LS, null) : null; c = c && typeof c === 'object' ? c : {};
     return { cam: CAMS.indexOf(c.cam) >= 0 && c.cam !== 'whole' && c.cam !== 'ride' ? c.cam : 'turned', style: STYLES.indexOf(c.style) >= 0 ? c.style : 'imb',
-      prof: c.prof !== false, relief: !!c.relief, call: c.call !== false, netf: !!c.netf, draws: c.draws !== false, ahead: !!c.ahead, liq: c.liq !== false, strip: c.strip !== false, ly: lsane(c.ly),
+      prof: c.prof !== false, relief: !!c.relief, call: c.call !== false, netf: !!c.netf, flow: !!c.flow, draws: c.draws !== false, ahead: !!c.ahead, liq: c.liq !== false, strip: c.strip !== false, ly: lsane(c.ly),
       ours: c.ours !== false, corr: c.corr !== false, otab: c.otab == null ? !MOBILE && innerWidth >= 1100 : !!c.otab, foc: !!c.foc, alt: c.alt && typeof c.alt === 'object' && STYLES.indexOf(c.alt.style) >= 0 ? c.alt : null,
       sort: c.sort === 'strong' ? 'strong' : 'like', nmk: [40, 80, 150, 250].indexOf(c.nmk) >= 0 ? c.nmk : (MOBILE ? 40 : 150), speed: [1, 2, 4].indexOf(c.speed) >= 0 ? c.speed : 1 }; }
   var C = null;
@@ -84,7 +84,7 @@
      switching it off brings back the look that was there before */
   function focus(on) {
     if (!!C.foc === !!on) return false;
-    var cur = {}, alt = C.alt || { style: 'candles', prof: false, relief: false, call: false, netf: false };
+    var cur = {}, alt = C.alt || { style: 'candles', prof: false, relief: false, call: false, netf: false, flow: false };
     FOC.forEach(function (k) { cur[k] = C[k]; C[k] = k === 'style' ? alt[k] : !!alt[k]; }); C.alt = cur; C.foc = !!on; saveCfg(); return true;
   }
   function niceStep(raw) {
@@ -650,6 +650,9 @@
     if (E.ah) ahead();
     if (C.call) callouts();
     if (C.netf) netFigures();
+    if (C.flow && M.fp) { if (P.m3p) P.m3p.flow(); else loadMd('m3p').then(function (ok) { if (ok && V && V.mode === 'one' && C.flow) K.rebuild(); }); }
+    /* a layer with a room of its own over the chart: the picture takes its place again when that room comes, goes or changes its height */
+    var fy = C.flow && M.fp && P.m3p ? Math.round(V.flowY) : 0; if (fy !== (V.fitY || 0)) { V.fitY = fy; if (nu() && !V.own && V.fitAt && V.cam_ !== 'ride') setTimeout(function () { if (V && V.mode === 'one' && !V.own && V.cam_ !== 'ride') goCam(V.cam_ || 'turned'); }, 0); }
     if (P.m3x) P.m3x.build();
     if (M.rp) P.m3r.deco();
     priceTag();
@@ -1448,7 +1451,7 @@
     u.play = $('.m3d-play', el); u.pb = $('.m3d-pb', el); u.prange = $('.m3d-pr', el); u.pdate = $('.m3d-pd', el); u.sp = $('.m3d-sp', el); u.leg = $('.m3d-leg', el);
     u.load = $('.m3d-load', el); u.msg = $('.m3d-msg', el); u.help = $('.m3d-help', el);
     u.cams.setAttribute('aria-label', T('m3_cams'));
-    u.cams.innerHTML = CAMS.map(function (k, i) { return chip(k, esc(T('m3c_' + k)), T('m3c_' + k) + ' (' + (i + 1) + ')'); }).join('') + '<span class="m3d-sep"></span>' + MODES.map(function (k, i) { return chip(k, esc(T('m3c_' + k)), T('m3c_' + k) + ' (' + (i + 8) % 10 + ')'); }).join('');
+    u.cams.innerHTML = CAMS.map(function (k, i) { return chip(k, esc(T('m3c_' + k)), T('m3c_' + k) + ' (' + (i + 1) + ')'); }).join('') + '<span class="m3d-sep"></span>' + MODES.map(function (k, i) { return chip(k, esc(T('m3c_' + k)), T('m3c_' + k) + (i < 3 ? ' (' + (i + 8) % 10 + ')' : '')); }).join('');
     u.tr.innerHTML = '<button type="button" class="m3d-tb" data-a="draws">' + svg(ICO.draws) + '<span></span></button><button type="button" class="m3d-tb" data-a="ahead">' + svg(ICO.ahead) + '<span></span></button>' +
       '<button type="button" class="m3d-ib" data-a="reset">' + svg(ICO.reset) + '</button><button type="button" class="m3d-ib" data-a="save">' + svg(ICO.save) + '</button><button type="button" class="m3d-ib" data-a="full">' + svg(ICO.full) + '</button>' +
       '<button type="button" class="m3d-ib" data-a="help">' + svg(ICO.help) + '</button><button type="button" class="m3d-tb m3d-close" data-a="close">' + svg(ICO.x) + '<span></span></button>';
@@ -1456,7 +1459,7 @@
     [['reset', 'm3_reset'], ['save', 'm3_save'], ['full', 'm3_full'], ['help', 'm3_help'], ['close', 'm3Close']].forEach(function (q) { var b = $('[data-a="' + q[0] + '"]', u.tr); b.title = T(q[1]); b.setAttribute('aria-label', T(q[1])); });
     u.pb.setAttribute('aria-label', T('m3_play')); u.prange.setAttribute('aria-label', T('m3_time')); u.sp.title = T('m3_speed');
     $('.m3d-help h3', el).textContent = T('m3_help');
-    $('.m3d-hb', el).innerHTML = ['m3_h1', 'm3_h2', 'm3_h3', 'm3_h4', 'm3_h5', 'm3_h6', 'm3_h7', 'm3j_h', 'm3w_h', 'm3r_h', 'm3x_h1', 'm3x_h2', 'm3f_h', 'm3v_h', 'm3d_h', 'm3t_hF', 'm3t_hP', 'm3z_h', 'm3y_h', 'm3_h8'].map(function (k) { return '<p>' + esc(T(k)) + '</p>'; }).join('') + '<p class="m3d-keys">' + esc(T('m3_keys')) + '</p>';
+    $('.m3d-hb', el).innerHTML = ['m3_h1', 'm3_h2', 'm3_h3', 'm3_h4', 'm3_h5', 'm3_h6', 'm3_h7', 'm3j_h', 'm3w_h', 'm3r_h', 'm3x_h1', 'm3x_h2', 'm3f_h', 'm3v_h', 'm3d_h', 'm3t_hF', 'm3t_hP', 'm3p_h', 'm3z_h', 'm3y_h', 'm3_h8'].map(function (k) { return '<p>' + esc(T(k)) + '</p>'; }).join('') + '<p class="m3d-keys">' + esc(T('m3_keys')) + '</p>';
     /* actions */
     u.cams.addEventListener('click', function (e) { var b = e.target.closest('.m3d-chip'); if (b) camClick(b.getAttribute('data-k')); });
     u.sub.addEventListener('click', function (e) { var b = e.target.closest('.m3d-chip'); if (b) subClick(b.getAttribute('data-k')); });
@@ -1471,7 +1474,7 @@
   /* why a layer cannot be shown here ('' when it can): its switch then says so instead of doing nothing */
   function why(k) {
     var M = V && V.M; if (!M || V.mode !== 'one') return ''; var nofp = M.fp ? '' : T(M.soon ? 'm3_soon' : M.pair ? 'm3l_noFp' : 'm3l_kind');
-    if (k === 'prof' || k === 'relief' || k === 'netf') return nofp;
+    if (k === 'prof' || k === 'relief' || k === 'netf' || k === 'flow') return nofp;
     if (k === 'liq') return M.soon ? T('m3_soon') : !M.pair || !M.fp ? T('m3y_liqX') : V.liqAll || cnt('liq', 0) ? '' : T(M.rp ? 'm3y_liqR' : LIVE.wait || LIVE.sym !== M.pair ? 'm3y_liqW' : 'm3y_liq0');
     if (k === 'strip') return living() && P.m3j.rows() ? T('m3y_stripL') : V.cols && !V.cols.some(function (c) { return c.v > 0; }) ? T('m3y_noVol') : '';
     if (k === 'draws') return !V.drawN ? T('m3y_dr0') : V.drawOut >= V.drawN ? T('m3y_drOut', { n: V.drawN }) : '';
@@ -1497,7 +1500,7 @@
     else {
       var fp = V.M && V.M.fp, pk = V.days && V.days.kind === 'w' ? 'm3t_profW' : V.days && V.days.kind === 'm' ? 'm3t_profM' : 'm3t_prof';
       u.sub.innerHTML = '<span class="m3d-grp">' + STYLES.map(function (k) { return chip(k, esc(T('m3s_' + k))); }).join('') + '</span><span class="m3d-sep"></span><span class="m3d-grp">' +
-        TOGS.map(function (k) { return chip(k, esc(T(k === 'prof' ? pk : k === 'liq' || k === 'strip' ? 'm3y_' + k : 'm3t_' + k))); }).join('') + '</span>';
+        TOGS.map(function (k) { return chip(k, esc(T(k === 'prof' ? pk : k === 'liq' || k === 'strip' ? 'm3y_' + k : k === 'flow' ? 'm3p_flow' : 'm3t_' + k))); }).join('') + '</span>';
       $$('.m3d-chip', u.sub).forEach(function (b) {
         var k = b.getAttribute('data-k'), on = STYLES.indexOf(k) >= 0 ? C.style === k : !!C[k];
         b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));

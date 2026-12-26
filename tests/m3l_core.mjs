@@ -3,7 +3,7 @@
    settings(): each slider, choice and colour of each layer must change what is seen, and must still be there after a reload (asked by the caller)
    zoom():     what is pointed at stays under the pointer; buttons, frame, axes, a step back, everything in view
    Used by m3l_live.mjs (the live page, real prices) and by the bench. */
-export const LAY = ['liq', 'prof', 'relief', 'netf', 'call', 'strip', 'draws', 'ahead'];
+export const LAY = ['liq', 'prof', 'relief', 'netf', 'call', 'strip', 'draws', 'ahead', 'flow'];
 const eyeOf = p => k => p.evaluate(k => { const V = PRO.m3d.kit.V(), R = V.renderer, gl = R.getContext(), W = gl.drawingBufferWidth, H = gl.drawingBufferHeight, a = new Uint8Array(W * H * 4); PRO.m3d.kit.trim && PRO.m3d.kit.trim(); R.render(V.scene, V.cam); gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, a);
   const L = [...V.el.querySelectorAll('.m3d-labs > *')].filter(e => e.style.display !== 'none').map(e => e.className + e.innerText + e.style.color + e.style.fontSize + e.style.opacity).sort().join('|'), E = window.__eye = window.__eye || {}; let r = null; if (k === 'b') { let n = 0; const b = E.a; if (b.length !== a.length) r = { px: 1e6, lab: 1 }; else { for (let i = 0; i < a.length; i += 4) if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) > 18) n++; r = { px: Math.round(n / (W / V.cv.clientWidth) ** 2), lab: L !== E.L ? 1 : 0 }; } } E.a = a; E.L = L; return r; }, k);
 export const stillOf = p => async () => { let n = 0; for (let i = 0; i < 80 && n < 2; i++) { await p.waitForTimeout(80); n = await p.evaluate(() => { const s = PRO.m3d.state(); return s.moving || s.loading; }) ? 0 : n + 1; } /* two drawn frames, so the words stand where they belong */ await p.evaluate(() => new Promise(r => { PRO.m3d.kit.V().dirty = true; requestAnimationFrame(() => requestAnimationFrame(() => { PRO.m3d.kit.V().dirty = true; requestAnimationFrame(() => requestAnimationFrame(r)); })); })); };
@@ -15,7 +15,7 @@ const pick = (p, s) => p.evaluate(s => { const x = document.querySelector(s); if
 export async function layers(p, { styles, cams, tag = '', say = () => 0 }) {
   const still = stillOf(p), eye = eyeOf(p), out = [], off = {}; let n = 0;
   for (const st of styles) { await pick(p, `.m3d-sub [data-k="${st}"]`); await p.waitForTimeout(500); await still();
-    for (const cam of cams) { await pick(p, `.m3d-cams [data-k="${cam}"]`); await p.waitForTimeout(200); await still(); await p.evaluate(() => PRO.m3u.open('layers')); await rest(p);
+    for (const cam of cams) { await pick(p, `.m3d-cams [data-k="${cam}"]`); await p.waitForTimeout(200); await still(); await p.evaluate(() => PRO.m3u.open('layers')); await p.waitForTimeout(900); await rest(p);
       for (const k of LAY) { const id = [tag, st, cam, k].join(' '), q = `.mu-pop .mu-sw[data-k="${k}"]`, r = await at(p, q); if (!r) { out.push(id + ': no row'); continue; } if (!r.free) out.push(id + ': something lies on the switch');
         if (r.off) { off[k] = r.say; if (r.say.length < 9) out.push(id + ': off without a reason'); continue; } let was = r.on; await eye('a');
         for (let i = 0; i < 2; i++) { await p.mouse.click(r.x, r.y); await p.waitForTimeout(60); await still(); const d = await eye('b'), now = await p.evaluate(q => document.querySelector(q).getAttribute('aria-checked'), q); n++; if (!(d.px > 12 || d.lab)) out.push(id + (now === 'true' ? ' on' : ' off') + ': nothing seen ' + JSON.stringify(d)); if (now === was) out.push(id + ': the switch did not move'); was = now; } }

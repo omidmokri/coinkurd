@@ -29,6 +29,8 @@
     days: p('M3 18c5-8 8 2 12-4s5 2 7-2', 'stroke="var(--mu-acc)" stroke-width="1.6" fill="none"') + p('M3 22c5-9 8 0 12-5s5 2 7-1 8-9 19-8', L) + p('M3 14c5-6 8 4 12-3s5 3 7-2 8 6 19 9', L) + p('M22 3v22', L + ' stroke-dasharray="2 2"'),
     fan: p('M4 15c6-1 8-8 14-9s12-1 22-3M4 15c7 0 9-5 16-5s12 1 20-1', 'stroke="var(--mu-up)" stroke-width="1.4" fill="none"') + p('M4 15c5 1 8 5 13 6M4 15c6 0 10 8 17 9', 'stroke="var(--mu-dn)" stroke-width="1.4" fill="none"') + r(2.5, 13.5, 3, 3, 'fill="var(--mu-acc)"'),
     plan: r(20, 4, 18, 11, UP, 0.35) + r(20, 15, 18, 7, DN, 0.4) + p('M20 15h18', 'stroke="var(--mu-acc)" stroke-width="1.8"') + r(18, 8, 22, 2, DN) + r(6, 12, 3, 6, DN) + r(11, 10, 3, 7, UP),
+    level: p('M3 17 9 12l5 4 6-9 6 8 5-6 9 5', L) + p('M3 14h38', 'stroke="var(--mu-acc)" stroke-width="1.8"') + r(7, 14, 4, 6, B) + r(7, 20, 4, 3, S) + r(20, 14, 4, 4, B) + r(20, 18, 4, 6, S) + r(33, 14, 4, 7, B) + r(33, 21, 4, 2, S),
+    hours: r(4, 16, 4, 8, UP, 0.6) + r(10, 19, 4, 5, DN, 0.6) + r(16, 14, 4, 10, UP, 0.6) + r(22, 6, 4, 18, DN) + r(28, 9, 4, 15, UP) + r(34, 15, 4, 9, DN, 0.6) + p('M3 17h6v3h6v-5h6V8h6v3h6v5h6', 'stroke="var(--mu-acc)" stroke-width="1.6" fill="none"'),
     candles: p('M9 5v18M18 4v15M27 8v17M36 3v14', L) + r(7, 9, 4, 9, DN) + r(16, 7, 4, 8, UP) + r(25, 12, 4, 9, DN) + r(34, 6, 4, 8, UP),
     life: p('M4 21h10v-5h12v-4h14', 'stroke="var(--mu-up)" stroke-width="1.6" fill="none"') + r(7, 12, 4, 7, UP, 0.55) + r(15, 8, 4, 7, UP) + r(23, 5, 4, 6, UP) + r(38, 4, 3, 8, UP) + r(38, 12, 3, 4, 'fill="currentColor"', 0.4) + r(38, 16, 3, 8, DN),
     weave: p('M7 22V8h7v12h7V6h7v14h7V9', 'stroke="currentColor" stroke-opacity=".7" stroke-width="1.6" fill="none"') + r(6, 11, 9, 2, UP) + r(13, 15, 9, 2, DN) + r(20, 9, 9, 2, UP) + r(27, 16, 9, 2, DN),
@@ -45,13 +47,14 @@
     ours: '<path d="M3 17 9 9l4 4 8-9"/><path d="M15 4h6v6"/>', cut: '<path d="M12 3v18"/><path d="M5 7l7-3 7 3v10l-7 4-7-4z" stroke-dasharray="3 2.4"/>', rule: '<path d="M3 15 15 3l6 6L9 21z"/><path d="m7 11 2 2M10 8l3 3M13 5l2 2"/>',
     reset: '<path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 3.5v5h5"/>', save: '<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>', full: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14"/><path d="M12 17.5h.01"/>',
     corr: '<path d="M4 18l5-3 6 2 5-3V6l-5 3-6-2-5 3z"/>', otab: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M10 10v9"/>', prof: '<path d="M5 4v16M5 7h6M5 11h12M5 15h8"/>', relief: '<path d="M3 18l5-8 4 5 3-4 6 7z"/>', call: '<path d="M5 5h14v9h-8l-4 4v-4H5z"/>', netf: '<path d="M7 5v14M4 8l3-3 3 3M17 19V5M14 16l3 3 3-3"/>',
+    flow: '<path d="M3 19c4 0 5-9 9-9s4 4 9-6"/><path d="M3 21h18" stroke-dasharray="2 2.4"/>',
     liq: '<circle cx="7" cy="6" r="2.6"/><circle cx="15.5" cy="18.5" r="3.2"/><path d="M4 13h4l3-3 3 4 6-2"/>', strip: '<path d="M3 12h18"/><path d="M6 12V8M10 12V5M14 12V9M18 12V6M6 12v4M10 12v3M14 12v6M18 12v3"/>', gear: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
     draws: '<path d="M4 20l3-1 9-9-2-2-9 9z"/><path d="M14 6l2-2 2 2-2 2"/>', ahead: '<path d="M3 12h9"/><path d="M12 12c4 0 5-5 9-6M12 12c4 0 5 5 9 6"/>'
   };
   function ic(k) { return '<svg class="mu-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[k] + '</svg>'; }
 
   /* ---------------------------------------------------------------- the buttons that do the work */
-  var ANG = ['front', 'turned', 'tape', 'profile', 'above', 'ride'], OTH = ['one', 'whole', 'floors', 'walls', 'days', 'fan', 'plan'], STY = ['candles', 'life', 'weave', 'blocks', 'two', 'net', 'imb'], VOL = ['liq', 'prof', 'relief', 'netf', 'call', 'strip'];
+  var ANG = ['front', 'turned', 'tape', 'profile', 'above', 'ride'], OTH = ['one', 'whole', 'floors', 'walls', 'days', 'fan', 'plan', 'level', 'hours'], STY = ['candles', 'life', 'weave', 'blocks', 'two', 'net', 'imb'], VOL = ['liq', 'prof', 'relief', 'netf', 'flow', 'call', 'strip'];
   function src(k) {
     var u = K.V().ui; if (ANG.indexOf(k) >= 0 || OTH.indexOf(k) >= 0) return u.cams.querySelector('[data-k="' + k + '"]'); if (STY.indexOf(k) >= 0 || VOL.indexOf(k) >= 0) return u.sub.querySelector('[data-k="' + k + '"]');
     if (['ours', 'corr', 'otab', 'cut', 'rule'].indexOf(k) >= 0) return K.V().el.querySelector('.m3d-xrow [data-x="' + k + '"]'); return u.tr.querySelector('[data-a="' + k + '"]');

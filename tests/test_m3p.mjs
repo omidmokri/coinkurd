@@ -1,0 +1,9 @@
+/* The counting of the view «One price»: on prices that move by pure chance about half of the visits must turn back, no visit may overlap another, and a hand-made row must be counted right.
+   Author: Omid Dabbaghchi Mokri.   Usage: node tests/test_m3p.mjs */
+import fs from 'fs'; import vm from 'vm'; const src = fs.readFileSync(new URL('../assets/pro/m3p.js', import.meta.url), 'utf8'), w = { PRO: {} }; vm.runInNewContext(src, { window: w, Math, Infinity, NaN, Date, Intl, setTimeout }); const C = w.PRO.m3p.calc; let bad = 0; const ok = (n, x, i = '') => { if (!x) bad++; console.log(x ? 'ok  ' : 'FAIL', n, i); };
+let s = 7; const R = () => ((s = (s * 16807) % 2147483647) / 2147483647), g = () => Math.sqrt(-2 * Math.log(R())) * Math.cos(6.2831853 * R());
+let back = 0, all = 0, over = 0; for (let k = 0; k < 40; k++) { let p = 100; const b = []; for (let i = 0; i < 1300; i++) { const o = p; let h = o, l = o; for (let j = 0; j < 20; j++) { p += g() * 0.05; h = Math.max(h, p); l = Math.min(l, p); } b.push({ t: i, o, h, l, c: p, v: 10, tb: 5 }); }
+  const a = C.atr(b, 200), lo = Math.min(...b.map(q => q.l)), hi = Math.max(...b.map(q => q.h)); for (let q = lo; q < hi; q += a) { const v = C.visits(b, q, a / 4, a); v.forEach((x, i) => { if (x.e != null) { all++; if (x.back) back++; } if (i && x.a < v[i - 1].e) over++; }); } }
+ok('by chance about half turn back', Math.abs(back / all - 0.5) < 0.04, (back / all).toFixed(3) + ' of ' + all); ok('no two visits overlap', !over, over);
+const q = (o, h, l, c) => ({ o, h, l, c, v: 10, tb: 6 }), v = C.visits([q(110, 111, 109, 110), q(110, 110, 100, 101), q(101, 112, 101, 111), q(111, 111, 95, 95), q(95, 100, 94, 96), q(96, 97, 90, 90)], 100, 1, 4); ok('a hand-made row', v.length === 3 && v[0].back && v[1].back === false && v[2].back, JSON.stringify(v.map(x => [x.a, x.e, x.back])));
+process.exit(bad ? 1 : 0);
