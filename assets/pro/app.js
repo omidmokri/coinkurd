@@ -818,7 +818,8 @@
       e.preventDefault(); if (st.active !== self0.i) setActive(self0.i); cellMenu(self0, e);
     });
     this.el.addEventListener('pointerdown', function (e) { setActive(self.i); self._altAt = e.altKey && !e.ctrlKey && !e.shiftKey && !e.button && !curTool ? Date.now() : 0; }, true);
-    this.chart = LW.createChart(this.box, Object.assign({ autoSize: true }, allOpts(this)));
+    var o0 = allOpts(this); o0.timeScale.minBarSpacing = minGap();
+    this.chart = LW.createChart(this.box, Object.assign({ autoSize: true }, o0));
     this.ovl = new Overlay(this); this.chart.panes()[0].attachPrimitive(this.ovl.prim);
     /* the wheel over a price scale stretches or squeezes that pane's prices, as in TradingView; over the chart it still zooms time */
     this.box.addEventListener('wheel', function (e) {
@@ -2642,6 +2643,8 @@
     var a = active(); if (a && curTool) a.drawer.setTool(curTool);
     paintTop(); save(); emit('active', a);
   }
+  /* a small chart may squeeze its candles further, or «one month» would show half of it there */
+  function minGap() { return (LAYOUTS[st.layout] || 1) > 1 ? 0.1 : 0.5; }
   /* keep: only the layout changed, so the charts that stay are left as they are, with their place in time and their zoom */
   function buildGrid(keep) {
     var n = LAYOUTS[st.layout] || 1, i;
@@ -2667,8 +2670,8 @@
     cells.forEach(function (c) { c.el.classList.toggle('on', c.i === st.active); });
     grid.classList.toggle('multi', n > 1);
     gridSizes(); splitters();
-    /* a small chart may squeeze its candles further, or «one month» would show half of it there */
-    cells.forEach(function (c) { try { c.chart.timeScale().applyOptions({ minBarSpacing: n > 1 ? 0.1 : 0.5 }); } catch (e) { } });
+    /* only where it changes: told to a chart that has no width yet, the library squeezes its candles to the limit (and the first view then asked for older ones it did not need) */
+    cells.forEach(function (c) { try { var ts = c.chart.timeScale(); if (ts.options().minBarSpacing !== minGap()) ts.applyOptions({ minBarSpacing: minGap() }); } catch (e) { } });
     paintTop(); emit('grid');
   }
   function setLayout(l) { if (!LAYOUTS[l]) return; var same = l === st.layout; st.layout = l; if (same) { maxed(null); return; } buildGrid(true); save(); }
