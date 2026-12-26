@@ -1669,11 +1669,12 @@
   Cell.prototype.lateAt = function () {
     var F = this.feed, s = this.cfg.sym, I, D = this.bars, z = D && D[D.length - 1]; if (!F || !z || this.replay || this.blind || F.state !== 'snap') return 0;
     I = P.inst(s) || {}; if (!(F._old || I.kind === 'usdt' || (P.isPerp && P.isPerp(s)))) return 0;
-    return F.at || (z.t + this.tfSec()) * 1000;
+    var at = F.at || (z.t + this.tfSec()) * 1000; return at > Date.now() ? z.t * 1000 : at;   /* a day or week still being formed */
   };
   Cell.prototype.lateUpd = function () {
     var e = $('.pm-late', this.el); if (!e) return; var t = this.lateAt(), a = t && P.pxAge ? P.pxAge({ t: t }) : '';
-    if (e.textContent !== a) { e.textContent = a; e.title = a ? fmtT(Math.floor(t / 1000)) : ''; $('.pm-l1', this.el).classList.toggle('late', !!a); }
+    if (e.textContent !== a) { e.textContent = a; e.title = a ? fmtT(Math.floor(t / 1000)) : ''; }
+    $('.pm-l1', this.el).classList.toggle('late', !!t);
   };
   Cell.prototype.legend = function () {
     var c = this.cfg, F = this.feed, self = this;
