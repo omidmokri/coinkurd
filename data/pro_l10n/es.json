@@ -13313,6 +13313,10 @@
 "e2ae932cb9",
 "Desde {p}: se activa en {t}."
 ],
+"pe_acc": [
+"8f28343e9c",
+"Tus scripts se guardan en tu propia cuenta y se abren en cualquier computadora en la que inicies sesión"
+],
 "pe_add": [
 "4af853adfa",
 "Añadir al gráfico"
@@ -13320,6 +13324,10 @@
 "pe_added": [
 "dc3277d644",
 "Añadido al gráfico"
+],
+"pe_clearLog": [
+"233a4a9313",
+"Limpiar la consola"
 ],
 "pe_compiled": [
 "4c8cfe717c",
@@ -13341,9 +13349,25 @@
 "355d7012e6",
 "Eliminar el script"
 ],
+"pe_delAcc": [
+"5149b06b7f",
+"También se elimina de tu cuenta y de tus otros dispositivos."
+],
+"pe_delQ": [
+"81b37b15f7",
+"¿Eliminar “{n}”? Esta acción no se puede deshacer."
+],
+"pe_delY": [
+"f6fdbe48dc",
+"Eliminar"
+],
 "pe_deleted": [
 "5063129b21",
 "Script eliminado"
+],
+"pe_deletedN": [
+"7679e6d695",
+"Eliminado: {n}"
 ],
 "pe_discard": [
 "2630168381",
@@ -13353,9 +13377,41 @@
 "29267269c0",
 "Cambios sin guardar"
 ],
+"pe_dl": [
+"b5b0284a0d",
+"Descargar como archivo"
+],
 "pe_ex": [
 "eb01bf04c9",
 "Ejemplos"
+],
+"pe_f_full": [
+"21bd2f72a8",
+"No hay espacio para más scripts. Elimina algunos antiguos primero."
+],
+"pe_f_long": [
+"d5ec607bdb",
+"El script es demasiado largo para guardarlo"
+],
+"pe_f_many": [
+"ce3ca33d6a",
+"Tienes {n} scripts, el máximo permitido. Elimina uno primero."
+],
+"pe_f_store": [
+"f1f278e432",
+"El navegador no permitió guardar (su almacenamiento está lleno o bloqueado)"
+],
+"pe_fullT": [
+"3e215c00fa",
+"Tu cuenta no tiene espacio disponible. Elimina scripts antiguos y vuelve a guardar."
+],
+"pe_guest": [
+"bff431137e",
+"Guardado solo en este navegador."
+],
+"pe_guestL": [
+"bed61ceb65",
+"No has iniciado sesión, por lo que estos scripts están solo en este navegador. Al iniciar sesión en Mi espacio, todos se trasladarán a tu cuenta."
 ],
 "pe_local": [
 "27fb7f06c0",
@@ -13369,6 +13425,10 @@
 "4bab2d8fe1",
 "Más"
 ],
+"pe_nameT": [
+"a3be21fc84",
+"Nombre del script"
+],
 "pe_newInd": [
 "937416e462",
 "Nuevo indicador"
@@ -13377,25 +13437,97 @@
 "2639c877fd",
 "Nueva estrategia"
 ],
+"pe_newer": [
+"470ea14315",
+"“{n}” fue modificado en otro dispositivo; el texto más reciente está abierto"
+],
 "pe_none": [
 "cd09458643",
 "Aún no hay scripts guardados"
+],
+"pe_off": [
+"46f66d1653",
+"Quitar del gráfico"
+],
+"pe_offT": [
+"c31e576c58",
+"No hay conexión. El script está seguro en este navegador y se sincronizará automáticamente más tarde."
+],
+"pe_open": [
+"1f1da6ab0f",
+"Abrir script"
+],
+"pe_pos": [
+"3cce2f295b",
+"Línea {l}, Col {c}"
+],
+"pe_recent": [
+"cc5bc923e8",
+"Utilizados recientemente"
 ],
 "pe_ref": [
 "055bbbb91a",
 "Referencia del lenguaje"
 ],
+"pe_rename": [
+"d3f4cb898f",
+"Cambiar nombre"
+],
+"pe_sAcc": [
+"01dbc43e4b",
+"Guardado en tu cuenta"
+],
+"pe_sFull": [
+"2c80d8ccf6",
+"Guardado solo aquí: la cuenta está llena"
+],
+"pe_sGoing": [
+"b73be7c812",
+"Guardando en tu cuenta…"
+],
+"pe_sHere": [
+"87222e82bf",
+"Guardado en este dispositivo"
+],
+"pe_sOff": [
+"9b6a78bbb4",
+"Guardado aquí, se enviará a tu cuenta al conectarse"
+],
 "pe_save": [
 "0b80b10455",
 "Guardar (Ctrl+S)"
+],
+"pe_saveAs": [
+"f313a0b181",
+"Guardar como"
+],
+"pe_saveB": [
+"efc007a393",
+"Guardar"
+],
+"pe_savedN": [
+"acde9d4def",
+"Guardado: {n}"
+],
+"pe_signin": [
+"43e6e2f6f4",
+"Inicia sesión para guardarlos en tu cuenta"
 ],
 "pe_strat": [
 "892ec00247",
 "La estrategia se ejecuta en el Probador de estrategias bajo el gráfico"
 ],
+"pe_twin": [
+"00469575fe",
+"segunda copia: fue editado en dos dispositivos"
+],
 "pe_unsaved": [
 "29267269c0",
 "Cambios sin guardar"
+],
+"pe_unsaved1": [
+"2ab06e252c",
+"Sin guardar"
 ],
 "pe_untitled": [
 "4f44533ab9",
@@ -14068,6 +14200,198 @@
 "ps_volat": [
 "d43573e430",
 "Más volátil"
+],
+"px_arg": [
+"6d457f9a4d",
+"{0}: ningún parámetro llamado “{1}”"
+],
+"px_argn": [
+"fcf7d47b46",
+"{0}: demasiados argumentos"
+],
+"px_arrmax": [
+"750d8170bc",
+"Una matriz no puede contener más de 100 000 valores"
+],
+"px_assign": [
+"2e17ec8ca7",
+"“{0}” no está declarado: usa “=” la primera vez y “:=” después"
+],
+"px_big": [
+"d0240e5b91",
+"El script es demasiado grande para ejecutarse"
+],
+"px_block": [
+"2e88e8913f",
+"Se esperaba un bloque con sangría (4 espacios) después de esta línea"
+],
+"px_brk": [
+"d28dec0167",
+"“{0}” solo se puede usar dentro de un bucle"
+],
+"px_char": [
+"f74d991277",
+"Carácter inesperado “{0}”"
+],
+"px_eol": [
+"2b09e53a81",
+"La línea termina demasiado pronto"
+],
+"px_every": [
+"101cd4cfbf",
+"{0} se ejecuta solo en algunas velas aquí, por lo que cuenta solo esas. Calcúlalo en una línea propia, fuera del “if”, y usa el resultado"
+],
+"px_expect": [
+"abe9c04456",
+"Se esperaba “{0}” pero se encontró “{1}”"
+],
+"px_expr": [
+"d441c0d1f1",
+"Se esperaba un valor aquí, se encontró “{0}”"
+],
+"px_field": [
+"f840ddc8b1",
+"Ningún campo llamado “{0}”"
+],
+"px_fn": [
+"234fad5b3f",
+"No se pudo encontrar la función o la referencia de función “{0}”"
+],
+"px_funds": [
+"79ce19b621",
+"Dinero insuficiente para algunas órdenes: se omitieron porque el patrimonio de la estrategia no las cubría"
+],
+"px_idx": [
+"52aaaede6d",
+"El índice {0} está fuera de los límites, el tamaño es {1}"
+],
+"px_indent": [
+"389ef87478",
+"Sangría incorrecta: un bloque debe tener una sangría de 4 espacios o un tabulador"
+],
+"px_inp": [
+"20e7de1cbe",
+"input: falta el valor predeterminado"
+],
+"px_intern": [
+"11462d088c",
+"No se pudo ejecutar el script: {0}"
+],
+"px_len": [
+"74e7eec4ae",
+"{0}: la longitud debe ser 1 o más"
+],
+"px_lib": [
+"bf16aa2ee7",
+"import no está disponible aquí: coloca las funciones de la biblioteca dentro del propio script"
+],
+"px_load": [
+"1bdf537d8d",
+"No se pudo cargar el motor de scripts. Recarga la página."
+],
+"px_long": [
+"cfaf74f148",
+"El script es demasiado largo"
+],
+"px_loop": [
+"de5ed98885",
+"Un bucle tarda demasiado (más de 500 ms en una barra)"
+],
+"px_matdim": [
+"f465c67e67",
+"Los tamaños de las matrices no coinciden"
+],
+"px_mem": [
+"6a77c8b6cc",
+"El script necesita demasiada memoria"
+],
+"px_miss": [
+"fc98f21fd3",
+"{0}: falta el valor de “{1}”"
+],
+"px_nahist": [
+"c078f154a3",
+"El índice de histórico no puede ser negativo o na"
+],
+"px_name": [
+"da7d024ca7",
+"Identificador no declarado “{0}”"
+],
+"px_naobj": [
+"2999b6693d",
+"El objeto es na, “{0}” no se puede leer"
+],
+"px_no": [
+"816c52fd2b",
+"No"
+],
+"px_nodecl": [
+"5dae5568a1",
+"El script necesita una línea indicator() o strategy()"
+],
+"px_nodraw": [
+"ac48ff5a11",
+"El script no dibuja nada: necesita al menos un plot(), plotshape(), línea, etiqueta, cuadro, tabla u orden de estrategia"
+],
+"px_notobj": [
+"64fc61f6d2",
+"“{0}” no se puede usar en este valor"
+],
+"px_opt": [
+"5cad890bf8",
+"input: el valor predeterminado no está en la lista de opciones"
+],
+"px_plots": [
+"c7d13886b0",
+"Demasiados trazados: un script puede tener {0}"
+],
+"px_recur": [
+"fae9a41c46",
+"Una función no puede llamarse a sí misma"
+],
+"px_redecl": [
+"8ea2b35e34",
+"“{0}” ya está definido"
+],
+"px_ret": [
+"19838e75ac",
+"El número de nombres no coincide con el número de valores"
+],
+"px_slow": [
+"4f23465322",
+"El script tarda demasiado en ejecutarse (más de {0} segundos), por lo que se detuvo"
+],
+"px_step": [
+"aa01d9bfd6",
+"El paso del bucle no puede ser 0"
+],
+"px_str": [
+"9f3f0339a0",
+"El texto no está cerrado: falta un “{0}”"
+],
+"px_sym": [
+"39304e66a0",
+"El mercado “{0}” no está disponible aquí"
+],
+"px_tf": [
+"c1669fd517",
+"La temporalidad “{0}” no es válida"
+],
+"px_unexp": [
+"d9353b89f1",
+"Inesperado “{0}”"
+],
+"px_unsup": [
+"734385e297",
+"“{0}” aún no está disponible aquí"
+],
+"px_user": [
+"0b0c6f90d1",
+"{0}"
+],
+"px_yes": [
+"5397e0583f",
+"Sí"
 ],
 "qrNote": [
 "bcd49f2e1c",
@@ -16537,13 +16861,33 @@
 "bbfa773e5a",
 "Cierre"
 ],
+"st_com": [
+"4bfc46bc92",
+"Comisión"
+],
 "st_comm": [
 "8b950d2274",
 "Comisión pagada"
 ],
+"st_comu": [
+"89313da919",
+"Unidad de comisión"
+],
+"st_cperC": [
+"4dc028a9f9",
+"por contrato"
+],
+"st_cperO": [
+"8a5fc65cb1",
+"por orden"
+],
 "st_csv": [
 "f1521bbdca",
 "Exportar las operaciones (CSV)"
+],
+"st_ct": [
+"80cff89574",
+"contratos"
 ],
 "st_ctype": [
 "25590b02d9",
@@ -16733,6 +17077,10 @@
 "f5dd984b6c",
 "Tamaño de la orden"
 ],
+"st_osu": [
+"c43a992878",
+"Unidad de tamaño de orden"
+],
 "st_osv": [
 "1232994d80",
 "{v}% del equity"
@@ -16745,6 +17093,10 @@
 "c4519ac7cc",
 "Porcentaje"
 ],
+"st_pe": [
+"be8e887225",
+"% del patrimonio"
+],
 "st_perf": [
 "63c9045599",
 "Rendimiento"
@@ -16756,6 +17108,10 @@
 "st_pnl": [
 "db5938d075",
 "P&L total"
+],
+"st_poc": [
+"d20d310c78",
+"Ejecutar órdenes al cierre de la barra"
 ],
 "st_poll": [
 "52d0ef4ee0",
@@ -16848,6 +17204,10 @@
 "st_size": [
 "d0f5a2cffb",
 "Tamaño de la posición"
+],
+"st_slipT": [
+"a7683fd960",
+"Deslizamiento (slippage), ticks"
 ],
 "st_snap": [
 "dd679a8380",
