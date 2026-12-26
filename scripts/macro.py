@@ -14,7 +14,7 @@ import json
 import math
 import os
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import requests
 
@@ -131,8 +131,12 @@ def main():
     chg = {}
     for a in assets:
         ds = sorted(series[a])
-        if len(ds) > 22:
-            chg[a] = round((series[a][ds[-1]] / series[a][ds[-22]] - 1) * 100, 2) if a != "US10Y" else round(series[a][ds[-1]] - series[a][ds[-22]], 2)
+        # one month = the last value at least 30 calendar days back: 21 rows are a month of trading days, but only
+        # 21 days for what trades every day (gold here is PAXG), and the report prints this figure
+        back = (datetime.fromisoformat(ds[-1]) - timedelta(days=30)).date().isoformat() if ds else ""
+        old = [d for d in ds if d <= back]
+        if old and old[-1] >= (datetime.fromisoformat(back) - timedelta(days=7)).date().isoformat():
+            chg[a] = round((series[a][ds[-1]] / series[a][old[-1]] - 1) * 100, 2) if a != "US10Y" else round(series[a][ds[-1]] - series[a][old[-1]], 2)
     out = {"updated_at": datetime.now(timezone.utc).isoformat(), "assets": assets, "names": NAMES, "windows": windows, "rolling_btc_spx_30d": rolling[-80:],
            "last": last, "chg_1m": chg, "sources": src,
            "method": "Pearson correlation of daily log returns on common US trading days (US10Y: daily change in yield). Gold = PAXG on Binance."}
