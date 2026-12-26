@@ -1499,8 +1499,11 @@
     A.push(whaleScene()); if (n % 2 === 0) A.push(pageScene('/whales/', 'نهنگ‌ها', { dur: 40 }));
     A.push(chartScene(sym, T[2]));
     A.push(countScene());
-    A = A.concat(showScenes(1));
-    A.push(iranScene());
+    /* the dollar and the gold/silver funds: a passing mention, at most once every two hours (owner 2026-12-25: «نه فقط اشاره کن»);
+       otherwise that airtime goes to one more of the site's own scenes (3D, Warp and Weft, Trend Life, ODM) */
+    var iranAt = +ls.get('tv_iran_at') || 0;
+    if (Date.now() - iranAt > 2 * 36e5) { ls.set('tv_iran_at', String(Date.now())); A = A.concat(showScenes(1)); A.push(iranScene()); }
+    else A = A.concat(showScenes(2));
     A = A.concat(n % 2 ? etfScenes() : flowScenes());
     A.push(talkScene());
     A.push(moreScene());
