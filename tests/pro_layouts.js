@@ -92,14 +92,15 @@ const SHAPE = { '1': [1, 1], '2v': [2, 1], '2h': [1, 2], '3v': [3, 1], '3': [2, 
       await shut(page);
       const off = C.map((c, i) => Math.max(Math.abs((c.x - g.x + c.w / 2) / g.w - ic.r[i][0]), Math.abs((c.y - g.y + c.h / 2) / g.h - ic.r[i][1])));
       ok(lang + ' ' + l + ': its picture in the menu shows the same places, and is marked', ic.on && Math.max(...off) < 0.08, { on: ic.on, off: Math.max(...off).toFixed(2) });
-      /* every chart can be picked, zoomed and read by itself */
-      let picked = 0, zoomed = 0, alone = 0;
+      /* every chart can be picked, zoomed and read by itself, once the last candles have come in and nothing moves by itself any more */
+      for (let k = 0, was = '', same = 0; k < 40 && same < 4; k++) { const now = (await see(page)).c.map(c => Math.round(c.t0 / c.sec) + ':' + c.bars).join(); same = now === was ? same + 1 : 0; was = now; await page.waitForTimeout(250); }
+      let picked = 0, zoomed = 0, alone = 0, moved = [];
       for (let i = 0; i < N[l]; i++) {
         await pick(page, i); const a = await see(page); picked += a.c[i].on && a.c.filter(c => c.on).length === (1) ? 1 : 0;
         await page.mouse.move(...mid(a.c[i])); await page.mouse.wheel(0, -240); await page.waitForTimeout(160); const b = await see(page);
-        zoomed += Math.abs((b.c[i].to - b.c[i].from) - (a.c[i].to - a.c[i].from)) > 1 ? 1 : 0; alone += b.c.every((c, j) => j === i || near(c.from, a.c[j].from, 0.6)) ? 1 : 0;
+        zoomed += Math.abs((b.c[i].to - b.c[i].from) - (a.c[i].to - a.c[i].from)) > 1 ? 1 : 0; const mv = b.c.map((c, j) => j === i || near(c.t0, a.c[j].t0, c.sec) ? 0 : i + '>' + j + ' ' + ((c.t0 - a.c[j].t0) / c.sec).toFixed(1) + ' bars ' + a.c[j].bars + '>' + c.bars).filter(Boolean); alone += mv.length ? 0 : 1; moved.push(...mv);
       }
-      ok(lang + ' ' + l + ': every chart is picked by a click and zoomed by the wheel, alone', picked === N[l] && zoomed === N[l] && alone === N[l], { picked, zoomed, alone });
+      ok(lang + ' ' + l + ': every chart is picked by a click and zoomed by the wheel, alone', picked === N[l] && zoomed === N[l] && alone === N[l], { picked, zoomed, alone, moved });
       if (lang === 'fa' || l === '3') await shot(page, 'lay_' + lang + '_' + l);
     }
     await ctx.close();
