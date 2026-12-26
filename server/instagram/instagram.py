@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
 Posts the market report of @Coin_Kurd: one compact post a day on instagram.com/coin_kurd, and the ten pictures of the
-morning and the evening on Entekhab's Facebook Page — Author: Omid Dabbaghchi Mokri.
+morning and the evening on Entekhab's Facebook Page, and the planned posts of x.com/omid_mokri, each at its hour —
+Author: Omid Dabbaghchi Mokri.
 
 Through Buffer's free plan and its own API (api.buffer.com), Python's standard library only, no open port.
 The Telegram bot leaves a note for each page (FEEDS); this service, the only place that holds the Buffer key, then makes
@@ -20,6 +21,10 @@ What it guarantees
     again, and a post Buffer could not publish is reported, not repeated
   • a report older than MAX_AGE is dropped, never posted late with old prices
   • the key goes to Buffer only, over HTTPS, and is cut out of every message and log line
+
+X (omid_mokri): the list x-plan.json on the branch «x-outbox» holds each post with its hour, its text and the checksum of its
+picture or video. Only a post marked approved goes, once, at its hour, through Buffer's own API; one more than X_LATE late is
+dropped; one with the same text that Buffer already has on X (put there by hand, or sent before an answer was lost) is not sent.
 
 instagram.py run | link (reads only: the key and the pages) | check (everything except publishing) | status
 """
@@ -49,6 +54,10 @@ RETRY = float(os.environ.get("IG_RETRY", "300"))
 MAX_TRIES = 8
 KEEP = 60
 MAX_TAGS = 5                                  # what Buffer lets through on Instagram
+X_ACCOUNT = os.environ.get("IG_X", "omid_mokri")
+X_PLAN = os.environ.get("IG_X_PLAN", "x-outbox")          # the branch
+X_LATE = timedelta(hours=6)
+X_LOAD = float(os.environ.get("IG_X_LOAD", "900"))
 PAGES = {"instagram": "اینستاگرام", "facebook": "فیسبوک"}
 # page → the bot's note for it, the reports it takes (d: the one of the day, m/e: morning and evening), how many pictures
 FEEDS = {"instagram": ("daily.json", re.compile(r"^\d{4}-\d{2}-\d{2}:d$"), range(1, 11)),
@@ -170,7 +179,8 @@ def find_pages():
         if len(fb) > 1:
             raise Refused("more than one Facebook Page is connected to Buffer; leave only the one for the reports: " + ", ".join(map(named, fb)), final=True)
         out = {"org": o["id"]}
-        for kind, c in [("instagram", ig[0])] + [("facebook", c) for c in fb]:
+        tw = [c for c in rows if c["service"] == "twitter" and X_ACCOUNT.lower() in (named(c).lower(), str(c.get("displayName") or "").lstrip("@").lower())]
+        for kind, c in [("instagram", ig[0])] + [("facebook", c) for c in fb] + [("twitter", c) for c in tw[:1]]:
             usable(c)
             out[kind] = {"id": c["id"], "name": str(c.get("displayName") or named(c))}
         return out
@@ -179,7 +189,7 @@ def find_pages():
 
 def usable(c):
     if c.get("isDisconnected") or c.get("isLocked"):
-        raise Refused(f"{PAGES.get(c['service'], c['service'])} در Buffer قطع شده و باید همان‌جا دوباره وصل شود", final=True)
+        raise Refused(f"{ {**PAGES, 'twitter': 'ایکس'}.get(c['service'], c['service'])} در Buffer قطع شده و باید همان‌جا دوباره وصل شود", final=True)
     return c
 
 
@@ -253,14 +263,14 @@ def verify(ed, count=range(10, 11)):
 
 
 # ------------------------------------------------------------------ Buffer
-def upload(org, name, b):
-    """one picture into Buffer's storage → its id"""
+def upload(org, name, b, looks=10):
+    """one picture or video into Buffer's storage → its id"""
     enc = lambda v: base64.b64encode(v.encode()).decode()
     r = send(UPLOADS, b, {"Tus-Resumable": "1.0.0", "Content-Type": "application/offset+octet-stream", "Upload-Length": str(len(b)),
                           "Upload-Metadata": f"filename {enc(name)},organizationId {enc(org)}"})
     if not r.get("id") or r.get("status") == "failed":
         raise Refused(f"Buffer could not take picture {name}")
-    for _ in range(10):
+    for _ in range(looks):
         if r.get("status") in (None, "ready"):
             return str(r["id"])
         time.sleep(POLL)
@@ -388,6 +398,153 @@ def tick():
         persist()
 
 
+# ------------------------------------------------------------------ X
+XQ = {"at": 0.0, "posts": []}
+
+
+def x_len(t):
+    """X's own count: links 23, letters up to U+10FF and general punctuation 1, everything else 2"""
+    t = re.sub(r"(?i)(?:https?://)?(?:[a-z0-9-]+\.)+(?:net|com|org|me|gg|io)(?:/[^\s]*)?", "x" * 23, t)
+    return sum(1 if (o := ord(c)) <= 4351 or 8192 <= o <= 8205 or 8208 <= o <= 8223 or 8242 <= o <= 8247 else 2 for c in t)
+
+
+def x_plan():
+    """the list, read again every X_LOAD seconds; GitHub away = the last one that was read, also after a restart"""
+    keep = os.path.join(SHARED, "poster", "x-plan.json")
+    if time.time() - XQ["at"] >= X_LOAD:
+        XQ["at"] = time.time()
+        try:
+            doc = json.loads(fetch(RAW + X_PLAN + "/x-plan.json")[0])
+            if isinstance(doc.get("posts"), list):
+                write(keep, doc)
+        except Exception as ex:
+            log("the X list cannot be read now, the last one stays:", type(ex).__name__, ex)
+        XQ["posts"] = (read(keep) or {}).get("posts") or []
+    return XQ["posts"]
+
+
+def x_step(pg, p, rec, persist):
+    ch, org, texts = pg["twitter"]["id"], pg["org"], p["texts"]
+    at = datetime.fromisoformat(p["at"].replace("Z", "+00:00"))
+    if not rec.get("post"):
+        if not texts or any(not t.strip() or x_len(t) > 280 for t in texts):
+            raise Refused("the text does not fit X", final=True)
+        usable(next((c for c in channels(org) if c["id"] == ch), None) or {"service": "twitter", "isDisconnected": True})
+        rec["post"] = already(org, ch, texts[0], at - timedelta(days=3))
+        if not rec["post"]:
+            m = p.get("media")
+            if m and not rec.get("asset"):
+                if not re.fullmatch(r"[\w.-]+\.(mp4|jpg)", m["name"]):
+                    raise Refused("unexpected file name", final=True)
+                try:
+                    b, _ = fetch(RAW + X_PLAN + "/" + m["name"], 45_000_000)
+                except Exception as ex:
+                    raise Lost(f"{m['name']} is not reachable yet: {clean(ex)}")
+                if hashlib.sha256(b).hexdigest() != m["sha256"]:
+                    raise Refused(f"{m['name']} is not the approved file", final=True)
+                rec["asset"] = upload(org, m["name"], b, looks=30)
+                persist()
+            if now() - at > X_LATE or not switched_on():
+                raise Refused("no longer due", final=True)
+            kind = "video" if m and m["name"].endswith(".mp4") else "image"
+            i = {"channelId": ch, "text": texts[0], "schedulingType": "automatic", "mode": "shareNow", "saveToDraft": False, "needsApproval": False,
+                 "assets": [{kind: {"id": rec["asset"]}}] if m else []}
+            if len(texts) > 1:                      # a thread: the first text again, each next one answers the one before
+                i["metadata"] = {"twitter": {"thread": [{"text": t, "assets": i["assets"] if not n else []} for n, t in enumerate(texts)]}}
+            r = ask(M_CREATE, i=i)["createPost"]
+            t = r.get("__typename")
+            if t in ("UnexpectedError", "RestProxyError"):
+                raise Lost(f"{t}: {r.get('message')}")
+            if t != "PostActionSuccess":
+                raise Refused(f"{t}: {r.get('message')}", final=t in ("InvalidInputError", "UnauthorizedError", "NotFoundError"))
+            rec["post"] = str(r["post"]["id"])
+        rec["looks"] = 0
+        persist()                                  # from here on nothing is ever sent again for this post
+        return
+    q = ask(Q_POST, i={"id": rec["post"]})["post"]
+    if q.get("status") == "sent":
+        rec.update(state="ok", link=q.get("externalLink") or "", at=now().isoformat())
+        rec.pop("why", None)
+        log("X post", p["k"], "is on", rec["link"])
+    elif q.get("status") in ("error", "needs_approval", "draft"):
+        raise Refused(f"Buffer: {(q.get('error') or {}).get('message') or q['status']}", final=True)
+    else:
+        rec["looks"] = rec.get("looks", 0) + 1
+
+
+def x_failed(p, rec, why):
+    rec.update(state="failed", why=clean(why), at=now().isoformat())
+    log("X post", p["k"], "given up on:", rec["why"])
+    notice(f"x:{p['k']}", f"پست {p['k']} روی ایکس نرفت. علت: {rec['why']}")
+
+
+def x_tick():
+    pg = pages()
+    if "twitter" not in pg or not switched_on():
+        return
+    st = state()
+    done = st.setdefault("x", {})
+    persist = lambda: save(st)
+    for p in x_plan():
+        try:
+            k, at = str(p["k"]), datetime.fromisoformat(p["at"].replace("Z", "+00:00"))
+        except (KeyError, ValueError, AttributeError, TypeError):
+            continue
+        rec = done.get(k)
+        if p.get("approved") is not True or now() < at or (rec or {}).get("state", "pending") != "pending" or time.time() < (rec or {}).get("next", 0):
+            continue
+        if rec is None:
+            if now() - at > X_LATE:                 # was due before this service knew it
+                continue
+            rec = done[k] = {"state": "pending", "tries": 0}
+        sending = bool(rec.get("post"))
+        if (now() - at > X_LATE and (not sending or rec.get("looks", 0) > 24)) or (rec["tries"] >= MAX_TRIES and not sending):
+            x_failed(p, rec, rec.get("why") or ("Buffer هنوز نتیجه را نگفته؛ یک نگاه به صفحه بینداز" if sending else "وقتش گذشت"))
+            persist()
+            continue
+        if not sending:
+            rec["tries"] += 1
+            rec["next"] = time.time() + RETRY
+        persist()
+        try:
+            x_step(pg, p, rec, persist)
+            rec["next"] = 0 if rec.get("looks", 0) < 12 else time.time() + RETRY
+        except Lost as ex:
+            rec["why"], rec["next"] = clean(ex), time.time() + RETRY
+            log("X post", k, "no answer, looking again:", ex)
+        except Refused as ex:
+            if ex.final:
+                x_failed(p, rec, ex)
+            else:
+                rec["why"], rec["next"] = clean(ex), time.time() + (ex.wait or RETRY)
+                log("X post", k, "refused:", ex)
+        except Exception as ex:
+            rec["why"], rec["next"] = clean(f"{type(ex).__name__} {ex}"), time.time() + RETRY
+            log("X post", k, "error:", type(ex).__name__, ex)
+        persist()
+
+
+def x_check():
+    """reads only: X's place at Buffer, the list, and every picture and video in it against its checksum"""
+    pg, left = pages(), 0
+    if "twitter" not in pg:
+        raise Refused(f"@{X_ACCOUNT} is not connected to this Buffer account", final=True)
+    XQ["at"] = 0
+    for p in x_plan():
+        if any(x_len(t) > 280 for t in p["texts"]):
+            raise Refused(f"{p['k']}: the text is too long for X", final=True)
+        if datetime.fromisoformat(p["at"].replace("Z", "+00:00")) < now():
+            continue
+        m = p.get("media")
+        if m and hashlib.sha256(fetch(RAW + X_PLAN + "/" + m["name"], 45_000_000)[0]).hexdigest() != m["sha256"]:
+            raise Refused(f"{m['name']} is not the approved file", final=True)
+        left += p.get("approved") is True
+    if not left:
+        raise Refused("no approved X post is waiting in the list", final=True)
+    nxt = min((p for p in x_plan() if p.get("approved") is True and p["at"] > now().strftime("%Y-%m-%dT%H:%M:%SZ")), key=lambda p: p["at"])
+    print(f"[OK] X «{pg['twitter']['name']}»: {left} approved posts wait, all files are right; the next one: {nxt['at']}")
+
+
 def watch(st):
     """once a day: tell the admins when the key or a page's connection has stopped working"""
     if time.time() - st.get("checked", 0) < 86400:
@@ -399,7 +556,7 @@ def watch(st):
     save(st)
     try:
         rows = {c["id"]: c for c in channels(pg["org"])}
-        for kind in PAGES:
+        for kind in [*PAGES, "twitter"]:
             if kind in pg:
                 try:
                     usable(rows.get(pg[kind]["id"]) or {"service": kind, "isDisconnected": True})
@@ -419,6 +576,7 @@ def run():
         try:
             if switched_on():
                 tick()
+                x_tick()
                 watch(state())
         except Exception as ex:
             log("error:", type(ex).__name__, ex)
@@ -433,10 +591,11 @@ def link():
     pg = find_pages()
     if "facebook" not in pg:
         raise Refused("no Facebook Page is connected to this Buffer account", final=True)
-    for kind in PAGES:
+    for kind in [*PAGES, *(["twitter"] if "twitter" in pg else [])]:
         already(pg["org"], pg[kind]["id"], "-", now() - timedelta(days=1))          # may the key read a page's posts?
     write(os.path.join(SHARED, "poster", "pages.json"), pg)
     print("[OK] the key works; the reports will go to: " + ", ".join(f"{k} «{pg[k]['name']}»" for k in PAGES))
+    print(f"[OK] X: «{pg['twitter']['name']}»" if "twitter" in pg else f"[--] X @{X_ACCOUNT} is not connected to Buffer")
 
 
 def check():
@@ -479,11 +638,13 @@ def status():
     for k in sorted(st["done"], reverse=True)[:6]:
         for kind, r in st["done"][k].items():
             print(f"  {k}  {kind:9}  {r['state']}  {r.get('link') or clean(r.get('why') or '')}")
+    for k, r in sorted(st.get("x", {}).items(), reverse=True)[:6]:
+        print(f"  X {k}  {r['state']}  {r.get('link') or clean(r.get('why') or '')}")
 
 
 if __name__ == "__main__":
     try:
-        {"run": run, "link": link, "check": check, "status": status}[sys.argv[1] if len(sys.argv) > 1 else "run"]()
+        {"run": run, "link": link, "check": check, "status": status, "x": x_check}[sys.argv[1] if len(sys.argv) > 1 else "run"]()
     except (Refused, Lost) as ex:
         print("[FAIL]", clean(ex))
         sys.exit(1)

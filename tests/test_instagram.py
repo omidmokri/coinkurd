@@ -50,10 +50,13 @@ input AssetsInput { organizationId: ID! ids: [ID!] }
 input PostsFiltersInput { channelIds: [ID!] startDate: DateTime endDate: DateTime status: [PostStatus!] }
 input PostsInput { organizationId: ID! filter: PostsFiltersInput }
 input ImageAssetInput { id: ID }
-input AssetInput { image: ImageAssetInput }
+input VideoAssetInput { id: ID }
+input AssetInput { image: ImageAssetInput video: VideoAssetInput }
+input ThreadedPostInput { assets: [AssetInput!]! = [] text: String }
+input TwitterPostMetadataInput { isAiGenerated: Boolean thread: [ThreadedPostInput!] }
 input InstagramPostMetadataInput { type: PostType! shouldShareToFeed: Boolean! firstComment: String }
 input FacebookPostMetadataInput { type: PostTypeFacebook! firstComment: String }
-input PostInputMetaData { instagram: InstagramPostMetadataInput facebook: FacebookPostMetadataInput }
+input PostInputMetaData { instagram: InstagramPostMetadataInput facebook: FacebookPostMetadataInput twitter: TwitterPostMetadataInput }
 input CreatePostInput { assets: [AssetInput!]! channelId: ID! dueAt: DateTime metadata: PostInputMetaData mode: ShareMode!
   needsApproval: Boolean! saveToDraft: Boolean schedulingType: SchedulingType! text: String }
 interface MutationError { message: String! }
@@ -80,6 +83,8 @@ def ch(i, service, name, **kw):
     return {"id": i, "name": name, "displayName": name, "service": service, "isDisconnected": False, "isLocked": False, **kw}
 
 
+FILES = {"v.mp4": b"video" * 400, "p.jpg": b"\xff\xd8\xffpic" * 90}
+TW = ch("ch-tw", "twitter", "omid_mokri")
 IG, FB = ch("ch-ig", "instagram", "coin_kurd"), ch("ch-fb", "facebook", "انتخاب")
 
 
@@ -109,6 +114,11 @@ class H(BaseHTTPRequestHandler):
         n = self.path.rsplit("/", 1)[1]
         if n == "edition.json":
             return self.out(200, G["sample"])
+        if n == "x-plan.json":
+            assert self.path.endswith("/raw/x-outbox/x-plan.json")
+            return self.out(200, G["plan"]) if G.get("plan") else self.out(404, {})
+        if n in FILES:
+            return self.out(200, raw=FILES[n] + (b"!" if G["tamper"] else b""), kind="application/octet-stream")
         b = PICS[int(n[:2]) - 1]
         return self.out(200, raw=b + b"!" if G["tamper"] else b, kind="image/jpeg")
 
@@ -122,7 +132,7 @@ class H(BaseHTTPRequestHandler):
             meta = dict(x.split(" ") for x in self.headers["Upload-Metadata"].split(","))
             name = base64.b64decode(meta["filename"]).decode()
             assert base64.b64decode(meta["organizationId"]).decode() == "org1" and int(self.headers["Upload-Length"]) == len(body)
-            assert self.headers["Tus-Resumable"] == "1.0.0" and body == PICS[int(name[:2]) - 1]
+            assert self.headers["Tus-Resumable"] == "1.0.0" and body == (FILES.get(name) or PICS[int(name[:2]) - 1])
             if G["up_fail"] == len(G["uploads"]) + 1:
                 G["up_fail"] = None
                 return self.out(503, {})
@@ -146,8 +156,8 @@ class H(BaseHTTPRequestHandler):
             return data(assets={"edges": [{"node": {"id": i["ids"][0], "status": "ready"}}]})
         if "createPost" in q:
             G["created"].append(i)
-            kind = "instagram" if i["channelId"] == "ch-ig" else "facebook"
-            assert i["channelId"] in ("ch-ig", "ch-fb") and list(i["metadata"]) == [kind], "a post for another page"
+            kind = {"ch-ig": "instagram", "ch-fb": "facebook", "ch-tw": "twitter"}[i["channelId"]]
+            assert list(i.get("metadata") or {"twitter": 0}) == [kind], "a post for another page"
             if G["lose"] == "before":
                 G["lose"] = None
                 return self.connection.close()
@@ -155,7 +165,7 @@ class H(BaseHTTPRequestHandler):
             if t:
                 return data(createPost={"__typename": t, "message": "no"})
             p = {"id": f"p{len(G['posts']) + 1}", "status": "draft" if i["saveToDraft"] else "sending", "text": i["text"], "channelId": i["channelId"],
-                 "assets": [{"id": a["image"]["id"]} for a in i["assets"]], "externalLink": None, "error": None, "looks": 0,
+                 "assets": [{"id": next(iter(a.values()))["id"]} for a in i["assets"]], "externalLink": None, "error": None, "looks": 0,
                  "createdAt": datetime.now(timezone.utc).isoformat()}
             G["posts"].append(p)
             if G["lose"] == "after":
@@ -184,7 +194,7 @@ threading.Thread(target=srv.serve_forever, daemon=True).start()
 URL = f"http://127.0.0.1:{srv.server_port}"
 T = tempfile.mkdtemp()
 os.environ.update(IG_API=URL + "/", IG_UPLOADS=URL + "/uploads", IG_RAW=URL + "/raw/", IG_CONFIG=T + "/config", IG_SHARED=T + "/ig",
-                  IG_RETRY="0", IG_POLL="0.01", IG_SAMPLE=SHA)
+                  IG_RETRY="0", IG_X_LOAD="0", IG_POLL="0.01", IG_SAMPLE=SHA)
 for d in ("config", "ig/bot", "ig/poster"):
     os.makedirs(os.path.join(T, d))
 open(T + "/config/token", "w").write(TOKEN + "\n")
@@ -218,7 +228,7 @@ BOTH = {"org": "org1", "instagram": {"id": "ch-ig", "name": "coin_kurd"}, "faceb
 def fresh(on=True, ed=None, day=None, pages=BOTH, **kw):
     """ed: the morning/evening note (Facebook); day: the note of the one daily report (Instagram), by default ed with its key"""
     reset(**kw)
-    for f in ("ig/poster/state.json", "ig/poster/notice.json", "ig/poster/pages.json", "config/on", "ig/bot/edition.json", "ig/bot/daily.json"):
+    for f in ("ig/poster/state.json", "ig/poster/notice.json", "ig/poster/pages.json", "config/on", "ig/bot/edition.json", "ig/bot/daily.json", "ig/poster/x-plan.json"):
         with contextlib.suppress(FileNotFoundError):
             os.remove(os.path.join(T, f))
     if on:
@@ -332,6 +342,51 @@ except P.Refused:
     bad = False
 ok(not bad and not P.pages(), "link without the Facebook Page says so")
 ok(TOKEN not in buf.getvalue(), "and shows no key")
+
+print("X")
+XP = {**BOTH, "twitter": {"id": "ch-tw", "name": "omid_mokri"}}
+
+
+def xp(k, age=1, texts=("متن یک",), media=None, approved=True):
+    return {"k": k, "at": (datetime.now(timezone.utc) - timedelta(minutes=age)).strftime("%Y-%m-%dT%H:%M:%SZ"), "texts": list(texts), "approved": approved,
+            "media": media and {"name": media, "sha256": hashlib.sha256(FILES[media]).hexdigest()}}
+
+
+def xs(*posts, pages=XP, chans=(IG, FB, TW), **kw):
+    fresh(ed=False, pages=pages, channels=[dict(c) for c in chans], plan={"posts": list(posts)}, **kw)
+    P.XQ.update(at=0.0, posts=[])
+
+
+def xt(n=1):
+    with contextlib.redirect_stdout(LOG):
+        for _ in range(n):
+            P.x_tick()
+
+
+xr = lambda k="a": P.state().get("x", {}).get(k) or {}
+xs(xp("a", media="v.mp4"), xp("b", age=-30), xp("c", approved=False), xp("d", age=400)); xt(5)
+ok(len(on("ch-tw")) == 1 == len(G["created"]) and G["created"][0]["assets"] == [{"video": {"id": "as1"}}] and xr()["state"] == "ok" and not xr("b") and not xr("c") and not xr("d"),
+   "a due post goes once with its video; a later one, one without Omid's yes and one long past stay")
+ok(G["created"][0]["mode"] == "shareNow" and not G["created"][0].get("metadata") and not notes(), "at once, as one post")
+xs(xp("a", media="p.jpg", texts=["یک", "دو", "سه"])); xt(4)
+ok(G["created"][0]["metadata"]["twitter"]["thread"] == [{"text": "یک", "assets": [{"image": {"id": "as1"}}]}, {"text": "دو", "assets": []}, {"text": "سه", "assets": []}] and G["created"][0]["text"] == "یک", "a thread in order, the picture on the first")
+xs(xp("a")); G["posts"].append({"id": "p9", "status": "scheduled", "text": "متن  یک", "channelId": "ch-tw", "looks": 0}); xt(4); ok(not G["created"] and xr()["post"] == "p9", "a post Buffer already has is not sent again")
+xs(xp("a"), lose="after"); xt(6); ok(len(on("ch-tw")) == 1 == len(G["created"]), "answer lost after sending: looked up, not posted twice")
+xs(xp("a", media="v.mp4"), lose="before"); xt(6); ok(len(on("ch-tw")) == 1 and len(G["uploads"]) == 1, "request lost before Buffer had it: sent once, the video not uploaded again")
+xs(xp("a", media="v.mp4"), tamper=True); xt(3); ok(not G["uploads"] and xr()["state"] == "failed" and "ایکس" in notes()[0], "a changed video never reaches Buffer, the admins hear it")
+xs(xp("a", texts=["ا" * 281])); xt(2); ok(not G["created"] and xr()["state"] == "failed", "a text X would refuse is not sent")
+xs(xp("a"), typed={"twitter": "LimitReachedError"}); xt(5); ok(len(on("ch-tw")) == 1, "Buffer's limit: tried again")
+xs(xp("a"), typed={"twitter": "InvalidInputError"}); xt(5); ok(len(G["created"]) == 1 and xr()["state"] == "failed" and len(notes()) == 1, "a refusal is told once, not repeated")
+xs(xp("a"), pages=BOTH); xt(3); ok(not G["asked"], "X not connected: nothing")
+xs(xp("a"), on=False); xt(3); ok(not G["asked"] or not G["created"], "switch off: nothing is posted")
+xs(xp("a", age=-1)); xt(); G["plan"] = None; P.XQ["posts"][0]["at"] = xp("a")["at"]; P.write(T + "/ig/poster/x-plan.json", {"posts": [xp("a")]}); xt(4); ok(len(on("ch-tw")) == 1, "GitHub away: the last list is used")
+fresh(day=False, channels=[dict(c) for c in (IG, FB, TW)], pages=XP); tick(4); ok(len(on("ch-fb")) == 1 and not made("ch-tw"), "a report never goes to X")
+xs(xp("b", age=-30, media="v.mp4"), pages=None)
+with contextlib.redirect_stdout(buf):
+    P.link(); P.x_check()
+ok(P.pages() == XP and not G["created"] and not G["uploads"] and "1 approved posts wait" in buf.getvalue(), "link finds X and the check only reads")
+ok(P.x_len("entekhab.net/academy/lab/ سلام 🙂") == 23 + 1 + 4 + 1 + 2, "X's own way of counting")
+ok(TOKEN not in LOG.getvalue() + buf.getvalue(), "no key in the log")
 
 print("bot")
 SIG = '<a href="https://t.me/x">CK</a> 📸<a href="https://www.instagram.com/coin_kurd">Instagram</a>'
