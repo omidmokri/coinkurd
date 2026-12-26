@@ -29,7 +29,7 @@ WINDOW, TOP, HIST = 90, 50, 90
 # not "altcoins" in the index's sense: dollar/euro coins, wrapped or staked copies of other coins, gold tokens
 EXCLUDE = {
     "BTC", "USDT", "USDC", "DAI", "FDUSD", "TUSD", "USDP", "BUSD", "USDE", "USDS", "SUSDS", "SUSDE", "PYUSD", "USD1", "USDTB",
-    "RLUSD", "BFUSD", "USDD", "GUSD", "FRAX", "LUSD", "EURC", "EURI", "AEUR", "USDX", "USDF", "USDG", "USDO", "BUIDL", "USYC",
+    "RLUSD", "BFUSD", "U", "USDD", "GUSD", "FRAX", "LUSD", "EURC", "EURI", "AEUR", "USDX", "USDF", "USDG", "USDO", "BUIDL", "USYC",
     "OUSG", "USTB", "BSC-USD", "SYRUPUSDC", "SYRUPUSDT", "USDAI", "USR", "DEUSD", "CRVUSD", "GHO", "PAXG", "XAUT", "KAU",
     "WBTC", "CBBTC", "TBTC", "LBTC", "SOLVBTC", "BTCB", "WETH", "STETH", "WSTETH", "WEETH", "EETH", "RETH", "METH", "CBETH",
     "WBETH", "RSETH", "EZETH", "OSETH", "SWETH", "ETHX", "BNSOL", "JITOSOL", "MSOL", "JUPSOL", "BBSOL", "STSOL", "WBNB",
@@ -137,6 +137,9 @@ def main():
             break
         px = daily_closes(s, today_ms)
         if not px or len(px) < WINDOW + 1:
+            skipped.append(s)
+            continue
+        if max(px.values()) < 1.03 * min(px.values()):      # a price that never moves is a stablecoin the list above does not know yet
             skipped.append(s)
             continue
         coins[s] = px

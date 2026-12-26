@@ -79,11 +79,12 @@ The site's strategy (agreed with the owner, 2026-11-07):
   **The market report on Instagram and Facebook (owner's request, 2026-12-24).** Since 2026-12-26 (his typed yes) the
   morning and evening report is eight pages made by `scripts/report_deck.py`, each with one finding from the site's own
   tools, on Telegram and, the same pictures and text, on Facebook's Page. If the pages can't be made or checked, Telegram
-  gets the old ten pictures and Facebook nothing. Instagram never gets this report; its own daily price card
-  (`scripts/daily_report.py`) is OFF: he wants no price-only posts there, so `DAILY_APPROVED` in `scripts/bot_instagram.py`
-  stays False. `server/instagram` on his server posts through Buffer's free plan, only reports the bot marks as approved
+  gets the old ten pictures and Facebook nothing. Instagram never gets this report. Its own feed is the
+  finding of the day (`scripts/daily_find.py`: one question, one counted answer from one of the site's tools, three pictures;
+  nothing on a day without a finding), OFF until his typed yes: `DAILY_APPROVED` in `scripts/bot_instagram.py`. The old price
+  card (`scripts/daily_report.py`) is not used any more: he wants no price-only posts. `server/instagram` on his server posts through Buffer's free plan, only reports the bot marks as approved
   (`PAGE_APPROVED` for Facebook), with seven to ten pictures. It never touches the Telegram report and sends no "Instagram
-  package" messages. Tests: `python tests/test_instagram.py` and `python tests/test_daily_report.py`.
+  package" messages. Tests: `python tests/test_instagram.py` and `python tests/test_daily_find.py`.
 - **Nothing destructive.** Don't delete pages, data or history; no force-push or history rewriting; don't touch secrets,
   the `refbot-state` branch or existing page URLs; don't change the visual identity.
 - **Channel posts are sent once and never deleted (owner, 2026-12-04).** No job may delete a post the bot published in

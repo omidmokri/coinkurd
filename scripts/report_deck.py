@@ -397,14 +397,15 @@ def check(sp, f):
     return bad
 
 
-def render(sp, chrome=None):
+def render(sp, chrome=None, more=""):
     """→ one JPEG for every page, drawn by headless Chrome from a page that holds everything it needs (no network)"""
     from playwright.sync_api import sync_playwright
     font = lambda w, k: f"@font-face{{font-family:V;src:url({data(os.path.join(A.ROOT, 'assets', 'fonts', w), 'font/ttf')});font-weight:{k}}}"
     doc = dict(sp, sea=data(os.path.join(HERE, "sea.jpg"), "image/jpeg"), logo=data(os.path.join(A.ROOT, "assets", "brand", "coinkurd-logo.png"), "image/png"))
     page_ = ("<!doctype html><meta charset=utf-8><style>" + font("Vazirmatn-Black.ttf", 900) + font("Vazirmatn-Bold.ttf", 700) + font("Vazirmatn-Medium.ttf", 500)
              + "body{margin:0;background:#000}</style><canvas id=c width=1080 height=1350></canvas><script>window.SPEC="
-             + json.dumps(doc, ensure_ascii=False).replace("</", "<\\/") + "</script><script>" + open(os.path.join(HERE, "deck.js"), encoding="utf-8").read() + "</script>")
+             + json.dumps(doc, ensure_ascii=False).replace("</", "<\\/") + "</script><script>" + open(os.path.join(HERE, "deck.js"), encoding="utf-8").read()
+             + (open(os.path.join(HERE, more), encoding="utf-8").read() if more else "") + "</script>")
     out = []
     with sync_playwright() as pw:
         br = pw.chromium.launch(executable_path=chrome or os.environ.get("CHROME") or "/usr/bin/google-chrome", timeout=40000,

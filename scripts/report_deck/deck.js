@@ -17,7 +17,7 @@ function frameUI(p,i){const s=96,N=D.pages.length;x.drawImage(I.logo,56,40,s,s*I
  const w=30,g=9;for(let k=0;k<N;k++){x.fillStyle=k==i?O:'rgba(255,246,226,.2)';rr(60+k*(w+g),1287,w,6,3);x.fill()}t(p.tool,1020,1284,28,700,A);num(p.url,1020,1318,24,500,S)}
 function head(p,y=236){t(p.a,1020,y,p.sa,900,A,'right',960);t(p.b,1020,y+p.sb*1.18,p.sb,900,p.cb,'right',960)}
 /* figures side by side, right to left, however many there are */
-function cells(L,y,w0=960){const n=L.length,w=w0/n;L.forEach((q,i)=>{const X=1020-i*w,m=w-16;t(q.lab,X,y,26,500,S,'right',m);num(q.val,X,y+58,n>4?44:48,900,q.col,'right',m);if(q.sub)(/[آ-ی]/.test(q.sub)?t:num)(q.sub,X,y+96,28,700,q.sc,'right',m)})}
+function cells(L,y,w0=960){const n=L.length,w=w0/n;L.forEach((q,i)=>{const X=1020-i*w,m=w-16;t(q.lab,X,y,26,500,S,'right',m);(/[\u0621-\u064a\u067e-\u06cc]/.test(q.val)?t:num)(q.val,X,y+58,n>4?44:48,900,q.col,'right',m);if(q.sub)(/[\u0621-\u064a\u067e-\u06cc]/.test(q.sub)?t:num)(q.sub,X,y+96,28,700,q.sc,'right',m)})}
 /* the coin of our own films */
 function coin(X,Y,r,t,under){x.save();x.translate(X,Y);x.rotate(Math.sin(t*1.7)*.13);const sq=.93+.07*Math.cos(t*1.3);x.scale(sq,1);
  let g=x.createRadialGradient(0,0,r*.6,0,0,r*3.1);g.addColorStop(0,under?'rgba(255,190,90,.34)':'rgba(255,176,64,.55)');g.addColorStop(1,'rgba(255,160,40,0)');x.fillStyle=g;x.beginPath();x.arc(0,0,r*3.1,0,7);x.fill();

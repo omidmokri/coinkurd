@@ -5,7 +5,8 @@ Author: Omid Dabbaghchi Mokri.
 Two feeds, because Omid wants one compact report a day on Instagram (24 Dec 2026) and not the ten pictures twice:
   report  after a morning/evening report is in the Telegram channel, and only then, bot_album.py hands the same
           pictures and the same text to this module. For the Facebook Page.
-  daily   once a day at DAILY_AT, the three pictures and the text of daily_report.py. For Instagram. DAILY_APPROVED
+  daily   once a day at DAILY_AT, the three pictures and the text of daily_find.py: one finding
+          from the site's own tools, and nothing on a day without one. For Instagram. DAILY_APPROVED
           (and PAGE_APPROVED for the Page) switches it off again: False, and nothing more goes there.
 Each feed has a branch of its own (one commit, replaced every time) and a note beside the bot for the poster
 (server/instagram on Omid's server), which holds the key and does the posting. The bot never sees that key. Everything
@@ -127,7 +128,7 @@ def hand_over(key, slot, pics, cap, sig=""):
 
 
 def daily(h, t):
-    """the one report of the day for Instagram, made from ten minutes before DAILY_AT to an hour after it, once"""
+    """the one finding of the day for Instagram, made from ten minutes before DAILY_AT to an hour after it, once"""
     due = t.replace(hour=DAILY_AT[0], minute=DAILY_AT[1], second=0, microsecond=0)
     if not CFG["daily"] or not due - timedelta(minutes=10) <= t <= due + timedelta(hours=1):
         return False
@@ -138,18 +139,24 @@ def daily(h, t):
         last = {}
     if last.get("key") == key and (last.get("made") or time.time() < last.get("next", 0)):
         return False
+    finds = [m for m in last.get("finds") or [] if isinstance(m, dict)]      # the findings of the days before
     tries = last.get("tries", 0) + 1 if last.get("key") == key else 1
     try:
-        pics, text = CFG["daily"](t)
+        got = CFG["daily"](t, finds)
+        if got is None:                                    # no tool has anything worth telling today: no post, no fuss
+            _write(p, json.dumps({"key": key, "made": True, "finds": finds}))
+            log.info("no finding for Instagram today")
+            return False
+        pics, text, memo = got
         pics = list(pics)
         if not 1 <= len(pics) <= 10:
             raise ValueError(f"{len(pics)} pictures")
         save(os.path.join(h, "bot", "pending-daily"), key, due.isoformat(), pics, caption_for(text), True)
-        _write(p, json.dumps({"key": key, "made": True}))
+        _write(p, json.dumps({"key": key, "made": True, "finds": (finds + [memo])[-60:]}))
         return True
     except Exception as ex:
         log.exception("the daily report for Instagram was not made (try %d)", tries)
-        _write(p, json.dumps({"key": key, "tries": tries, "next": time.time() + 600}))
+        _write(p, json.dumps({"key": key, "tries": tries, "next": time.time() + 600, "finds": finds}))
         if tries == 5:
             _tell(f"گزارش روزانه‌ی اینستاگرام {t:%Y-%m-%d} ساخته نشد: {type(ex).__name__}")
         return False
@@ -206,8 +213,8 @@ def relay_notice(h):
 def start(tell):
     CFG["tell"] = tell
     if DAILY_APPROVED:
-        import daily_report
-        CFG["daily"] = daily_report.make
+        import daily_find
+        CFG["daily"] = daily_find.make
 
     def loop():
         wait = 30

@@ -420,7 +420,7 @@ ok(not B.deliver(T + "/ig"), "nothing left to push")
 day = lambda h, m: datetime(2026, 12, 25, h, m, tzinfo=timezone.utc)
 made_at = []
 ok(not B.daily(T + "/ig", day(5, 30)), "no daily report before its design is there")
-B.CFG["daily"] = lambda t: (made_at.append(t), (PICS[:2], "متن روز\n\n#بیت_کوین"))[1]
+B.CFG["daily"] = lambda t, seen: (made_at.append(t), (PICS[:2], "متن روز\n\n#بیت_کوین", {"id": "twins", "day": f"{t:%Y-%m-%d}"}))[1]
 ok(not B.daily(T + "/ig", day(5, 19)) and not B.daily(T + "/ig", day(6, 31)) and not made_at, "outside its hour nothing is made")
 ok(B.daily(T + "/ig", day(5, 21)) and not B.daily(T + "/ig", day(5, 40)) and len(made_at) == 1, "once a day")
 ok(B.deliver(T + "/ig", "daily"), "pushed")
@@ -428,12 +428,16 @@ dd, ee = P.read(T + "/ig/bot/daily.json"), P.read(T + "/ig/bot/edition.json")
 ok(dd["approved"] is True and dd["key"] == "2026-12-25:d" and dd["slot"] == day(5, 30).isoformat() and len(dd["files"]) == 2 and ee["key"] == "2026-12-25:e", "a note of its own, due at 05:30 UTC; Facebook's note untouched")
 ok(g("rev-list", "--count", "instagram-daily").strip() == "1" and ee["base"].split("/")[-2] == g("rev-parse", B.BRANCH).strip(), "a branch of its own")
 said.clear(); real_time = B.time.time
-B.CFG["daily"] = lambda t: 1 / 0
+B.CFG["daily"] = lambda t, seen: 1 / 0
 for i in range(7):
     B.time.time = lambda i=i: real_time() + i * 700
     B.daily(T + "/ig", datetime(2026, 12, 26, 5, 25, tzinfo=timezone.utc))
 B.time.time = real_time
 ok(len(said) == 1 and "2026-12-26" in said[0], "a daily report that cannot be made: tried again, told once")
+told = []
+B.CFG["daily"] = lambda t, seen: told.append(list(seen))
+ok(not B.daily(T + "/ig", datetime(2026, 12, 27, 5, 25, tzinfo=timezone.utc)) and not B.daily(T + "/ig", datetime(2026, 12, 27, 5, 45, tzinfo=timezone.utc))
+   and len(told) == 1 and told[0][0]["id"] == "twins" and not os.path.exists(T + "/ig/bot/pending-daily"), "a day without a finding: nothing goes out, asked once, and the days before are remembered")
 B.CFG["daily"] = None
 B.push = lambda folder, branch: (_ for _ in ()).throw(RuntimeError("no GitHub"))
 B.hand_over("2026-12-26:m", "s", PICS, cap, SIG)
