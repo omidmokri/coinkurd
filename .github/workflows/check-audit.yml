@@ -91,3 +91,13 @@ jobs:
       - uses: actions/checkout@v4
         with: { sparse-checkout: tests/audit }
       - run: npm i -g --silent lighthouse@12 && PAGESFILE=./pages_sel.txt FORMS=mobile TOP=3 node tests/audit/lh.mjs 0 1
+  edge:
+    if: contains(github.event.head_commit.message, '[edge')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tests/audit }
+      - env: { MSG: '${{ github.event.head_commit.message }}' }
+        run: python3 tests/audit/edge.py $(printf '%s' "$MSG" | grep -oP '\[edge:\K[0-9]+' || true)
+      - run: npm i --silent --no-save playwright-core && node tests/audit/edge.mjs
