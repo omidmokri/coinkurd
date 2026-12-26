@@ -212,6 +212,7 @@ const TG = [...fs.readFileSync(path.join(ROOT, 'assets/pro/markets.js'), 'utf8')
     ok('how old it is stands beside the source, and no countdown runs', /\d|[۰-۹]/.test(r.age) && !r.cd, JSON.stringify([r.lab, r.age, r.cd]));
     await page.screenshot({ path: path.join(OUT, '12_bank.png') });
     const more = await page.evaluate(() => { const F = PRO.app.cells()[0].feed, f = F.feed || F, n = f.bars.length; return f.more().then(() => [n, f.bars.length]); });
+    (await page.evaluate(() => (window.__rl||[]).filter(x=>x[1]==='JUP').slice(0,14))).forEach(x=>console.log('RL', JSON.stringify(x)));
     ok('its older candles come too', more[1] > more[0], more.join(' → '));
     r = await show(page, 'FLOKI', '4h'); ok('a coin kept a thousand at a time is shown in its own price', r.src === 'hyper' && Math.abs(r.c / px('FLOKI') - 1) < 0.1, JSON.stringify(r));
     r = await show(page, '1000FLOKI_PERP', '1h'); ok('the perpetual too', r.src === 'hyper' && r.n > 500 && Math.abs(r.c / px('FLOKI') / 1000 - 1) < 0.1 && /Hyperliquid/.test(r.lab), JSON.stringify(r));

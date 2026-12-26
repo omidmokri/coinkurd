@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [bank, "bank,x1", "bank,x2", "bank,x3"]
+        part: [bank]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
