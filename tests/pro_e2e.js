@@ -633,11 +633,11 @@ async function mockNet(page, stats) {
       PRO.app.mutate('LINK', L => { L.push({ id: 'tl1', k: 'ray', pts: [{ t: now - 36000, p: p * 0.99 }, { t: now - 18000, p: p * 0.995 }], s: {} }); L.push({ id: 'ch1', k: 'channel', pts: [{ t: now - 36000, p: p * 0.98 }, { t: now - 18000, p: p * 0.99 }, { t: now - 30000, p: p * 1.02 }], s: { r: true } }); });
       const d = PRO.app.DRAW().LINK.find(x => x.id === 'tl1');
       PRO.alertDialog(c, { draw: d });
-      return { p, L: PRO.alertLevels({ sym: 'LINK', did: 'tl1' }, now), C: PRO.alertLevels({ sym: 'LINK', did: 'ch1' }, now), tab: document.querySelector('.pm-af [data-k="draw"].on') ? 1 : 0, opts: [...document.querySelectorAll('.pm-af [name=dc] option')].map(o => o.value).join(',') };
+      return { p, L: PRO.alertLevels({ sym: 'LINK', did: 'tl1' }, now), C: PRO.alertLevels({ sym: 'LINK', did: 'ch1' }, now), tab: document.querySelector('.pm-af [name=src]').value === 'd:tl1' ? 1 : 0, opts: [...document.querySelectorAll('.pm-af [name=c] option')].map(o => o.value).join(',') };
     }, now);
     const lineAt = lv.p * 0.99 + lv.p * 0.005 * 36000 / 18000, base = lv.p * 0.98 + lv.p * 0.01 * 2, off = lv.p * 1.02 - (lv.p * 0.98 + lv.p * 0.01 * 6000 / 18000);
-    ok('a ray: the alert reads the line where it is now; a channel gives both sides', lv.tab === 1 && lv.opts === 'cross,up,down' && Math.abs(lv.L[0] / lineAt - 1) < 1e-4 && Math.abs(lv.C[0] / base - 1) < 1e-4 && Math.abs(lv.C[1] / (base + off) - 1) < 1e-4, JSON.stringify(lv));
-    await page.selectOption('.pm-af [name=dc]', 'up'); await page.click('.pm-af button[type=submit]'); await page.waitForTimeout(300);
+    ok('a ray: the alert reads the line where it is now; a channel gives both sides', lv.tab === 1 && lv.opts === 'cross,up,down,gt,lt' && Math.abs(lv.L[0] / lineAt - 1) < 1e-4 && Math.abs(lv.C[0] / base - 1) < 1e-4 && Math.abs(lv.C[1] / (base + off) - 1) < 1e-4, JSON.stringify(lv));
+    await page.selectOption('.pm-af [name=c]', 'up'); await page.click('.pm-af button[type=submit]'); await page.waitForTimeout(300);
     const L1 = await page.evaluate(() => PRO.alertLevels({ sym: 'LINK', did: 'tl1' }, Date.now() / 1000)[0]);
     for (let k = 0; k < 8 && !(await page.evaluate(() => PRO._alerts()[0].k === 'draw' && PRO._alerts()[0].n >= 1)); k++) {
       OVR.LINKUSDT = [L1 * 0.997, L1 * 0.999, L1 * 1.004, L1 * 1.006]; await page.waitForTimeout(2500);
@@ -645,7 +645,7 @@ async function mockNet(page, stats) {
     const df = await page.evaluate(() => { const a = PRO._alerts()[0]; return { k: a.k, c: a.c, n: a.n, dk: a.dk }; });
     ok('…and fires when the price breaks above the ray', df.k === 'draw' && df.c === 'up' && df.n === 1 && df.dk === 'ray', JSON.stringify(df));
     /* the end date: an expired alert switches off and says so */
-    const ex = await page.evaluate(() => { const a = PRO._alerts()[1]; a.on = true; a.exp = Date.now() - 1000; PRO._alertSweep(); return { on: a.on, expd: a.expd, log: JSON.parse(localStorage.getItem('ek_pro_alert_log') || '[]')[0].msg }; });
+    const ex = await page.evaluate(() => { const a = PRO._alerts()[1]; a.on = true; a.exp = Date.now() - 1000; localStorage.setItem('ek_pro_alerts', JSON.stringify(PRO._alerts())); PRO._alertSweep(); return { on: a.on, expd: a.expd, log: JSON.parse(localStorage.getItem('ek_pro_alert_log') || '[]')[0].msg }; });
     ok('an alert past its end date switches off and is logged', ex.on === false && ex.expd === 1 && ex.log.length > 5, JSON.stringify(ex));
     /* the new indicator conditions fire on the bar that crosses */
     const ev = await page.evaluate(() => {
@@ -2325,7 +2325,7 @@ for code, mark, seo in (("de", "ᴰᴱ ", True), ("iw", "עב ", True), ("jp", "
       return { code: (m.querySelector('.pm-saexp code') || {}).textContent || '', now: m.querySelector('.pm-sast').className, groups: m.querySelectorAll('.pm-sagrp').length,
         rows: m.querySelectorAll('.pm-sacr').length, dots: [...m.querySelectorAll('.pm-sadot')].map(d => d.className.replace('pm-sadot', '').trim()),
         vals: [...m.querySelectorAll('.pm-saval')].map(v => v.textContent), hist: m.querySelector('.pm-sahist').textContent, fires: m.querySelectorAll('.pm-safires li').length,
-        err: m.querySelector('.pm-saerr').hidden ? '' : m.querySelector('.pm-saerr').textContent, save: !m.querySelector('.pm-sasave').disabled,
+        err: document.querySelector('.pm-saerr').hidden ? '' : document.querySelector('.pm-saerr').textContent, save: !document.querySelector('.pm-sasave').disabled,
         fits: box.getBoundingClientRect().right <= innerWidth + 1 && box.getBoundingClientRect().left >= -1, hscroll: body.scrollWidth - body.clientWidth };
     });
     let s0 = await st();
@@ -2367,7 +2367,7 @@ for code, mark, seo in (("de", "ᴰᴱ ", True), ("iw", "עב ", True), ("jp", "
     const n0 = await page.evaluate(() => PRO._alerts().length), s4 = await st();
     await page.evaluate(() => document.querySelector('.pm-sasave').click()); await page.waitForTimeout(300);
     const sv = await page.evaluate(() => {
-      const a = PRO._alerts().slice(-1)[0], c = PRO.app.active(), t = PRO.parseTF(a.tf), B = PRO.mtfCalc.closedOnly(c.bars, t.sec, Date.now() / 1000, false).slice(-1500);
+      const a = PRO._alerts()[0], c = PRO.app.active(), t = PRO.parseTF(a.tf), B = PRO.mtfCalc.closedOnly(c.bars, t.sec, Date.now() / 1000, false).slice(-1500);
       return { toast: (document.querySelector('.pm-toast') || {}).textContent || '', k: a.k, spec: !!(a.spec && a.spec.g && a.spec.g.length === 2), expr: a.expr, on: a.on, tf: a.tf, test: PRO.script.cond(a.expr).test(B), modal: !!document.querySelector('.pm-sa'), n: PRO._alerts().length,
         text: [...document.querySelectorAll('.pm-ar')].map(x => x.textContent).join(' | ') };
     });
@@ -2386,14 +2386,14 @@ for code, mark, seo in (("de", "ᴰᴱ ", True), ("iw", "עב ", True), ("jp", "
     ok(`[${tag}] "RSI (14) < 30" reads left to right and stays on one line, also in a right-to-left page`, bd.rsiX < bd.x30 && bd.sameLine, JSON.stringify(bd));
     ok(`[${tag}] the alert list shows the rule in words, not as script`, lt.includes(PRO_T(lang, 'saS_rsi')) && lt.includes(PRO_T(lang, 'saTx_or')) && !lt.includes('ta.rsi') && lt.includes('\u2068'), lt.slice(0, 300));
     await shot(page, `89_sa_list_${lang}_${vw}`);
-    /* the price alert dialog has a Smart tab that opens the builder */
+    /* the price alert dialog leads to the builder */
     const tab = await page.evaluate(async () => {
       PRO.alertDialog(PRO.app.active()); await new Promise(r => setTimeout(r, 200));
-      const b = document.querySelector('.pm-af [data-k="smart"]'); if (!b) return { b: false };
+      const b = document.querySelector('.pm-af .al-more'); if (!b) return { b: false };
       const lbl = b.textContent; b.click(); await new Promise(r => setTimeout(r, 300));
       const r = { b: true, lbl, sa: !!document.querySelector('.pm-sa'), af: !!document.querySelector('.pm-af') }; PRO.app.closeModal(); return r;
     });
-    ok(`[${tag}] the alert dialog's Smart tab opens the builder`, tab.b && tab.lbl === PRO_T(lang, 'saTab') && tab.sa && !tab.af, JSON.stringify(tab));
+    ok(`[${tag}] the alert dialog's «more conditions» opens the builder`, tab.b && tab.lbl.length > 5 && tab.sa && !tab.af, JSON.stringify(tab));
     ok(`[${tag}] no JS errors in the smart alert checks`, errors.length === e0, errors.slice(e0).join(' || '));
     await ctx.close();
   }

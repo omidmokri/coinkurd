@@ -554,7 +554,7 @@
      /market (owner 2026-12-21). The watcher keeps out of /market's way itself and downloads nothing when no alert is on. */
   try {
     if ((/"on":true/.test(localStorage.getItem('ek_pro_alerts') || '') || localStorage.getItem('ek_push')) && !d.querySelector('script[src*="/assets/alert-watch.js"]')) {
-      var aw = d.createElement('script'); aw.src = '/assets/alert-watch.js?v=4'; aw.defer = true; d.body.appendChild(aw);
+      var aw = d.createElement('script'); aw.src = '/assets/alert-watch.js?v=5'; aw.defer = true; d.body.appendChild(aw);
     }
   } catch (e) { /* storage blocked: no alerts to check */ }
 

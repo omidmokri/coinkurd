@@ -98,9 +98,10 @@ async function start(opt = {}) {
   const { chromium } = require(PW), srv = await serve(), url = 'http://127.0.0.1:' + srv.address().port, out = opt.out || process.argv[2] || '/tmp/tools_shots';
   fs.mkdirSync(out, { recursive: true });
   const browser = await chromium.launch({ executablePath: CHROME, args: ['--no-sandbox', '--disable-gpu', '--headless=new', '--font-render-hinting=none'] });
+  /* ctx: the context of a page opened before: a second tab of the same browser, with the same storage */
   async function open(o = {}) {
     const w = o.w || 1366, hgt = o.h || (w < 600 ? 844 : 768), lang = o.lang || 'fa';
-    const ctx = await browser.newContext({ viewport: { width: w, height: hgt }, locale: 'en-US', timezoneId: o.tz || 'UTC', serviceWorkers: 'block', hasTouch: w < 600, acceptDownloads: true });
+    const ctx = o.ctx || await browser.newContext({ viewport: { width: w, height: hgt }, locale: 'en-US', timezoneId: o.tz || 'UTC', serviceWorkers: 'block', hasTouch: w < 600, acceptDownloads: true });
     const page = await ctx.newPage(); page.hosts = Object.assign({}, o.hosts); page.asked = {}; page.LIVE = {};   /* LIVE.BTC = 50000 : the socket sends this price instead */
     page.on('pageerror', e => errors.push(`[${lang} ${w}] ` + e.message + ' ' + (e.stack || '').split('\n')[1]));
     page.on('console', m => { if (m.type() === 'error' && !/Failed to load|ERR_|net::|CORS|Content Security/.test(m.text())) errors.push(`[${lang} ${w}] console: ` + m.text()); });
@@ -127,7 +128,7 @@ async function start(opt = {}) {
       }); }, 1000); ws.onClose(() => clearInterval(timer));
     });
     /* the page's own storage: empty at the first load, then kept over reloads; ls: what a returning visitor already has */
-    await page.addInitScript(({ ls, shell }) => { try { if (sessionStorage.getItem('kept')) return; localStorage.clear(); Object.keys(ls).forEach(k => localStorage.setItem(k, ls[k])); if (!shell) localStorage.setItem('ek_mshell', '0'); sessionStorage.setItem('kept', '1'); } catch (e) { } }, { ls: o.ls || {}, shell: w < 600 });
+    if (!o.ctx) await page.addInitScript(({ ls, shell }) => { try { if (sessionStorage.getItem('kept')) return; localStorage.clear(); Object.keys(ls).forEach(k => localStorage.setItem(k, ls[k])); if (!shell) localStorage.setItem('ek_mshell', '0'); sessionStorage.setItem('kept', '1'); } catch (e) { } }, { ls: o.ls || {}, shell: w < 600 });
     await page.goto(url + '/market/?lang=' + lang + (o.hash || ''), { waitUntil: 'domcontentloaded' });
     if (o.wait !== false) { await page.waitForFunction(() => window.PRO && PRO.app && PRO.app.cells().length && PRO.app.cells()[0].bars.length > 100, null, { timeout: 30000 }); await page.waitForTimeout(600); }
     return { page, ctx };

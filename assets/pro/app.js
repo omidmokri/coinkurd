@@ -3944,6 +3944,7 @@
       { sep: 1 },
       { label: T('scMore'), icon: 'gear', act: function () { if (st.active !== cell.i) setActive(cell.i); chartSettings('scales'); } }
     ];
+    try { var hy = ev.clientY - cell.box.getBoundingClientRect().top, hi = P.alertHereItem && hy < cell.chart.panes()[0].getHeight() && P.alertHereItem(cell, cell.main.coordinateToPrice(hy)); if (hi) items.unshift(hi, { sep: 1 }); } catch (e) { }
     menu(cell.box, items, { cls: 'pm-tvm', at: { x: ev.clientX, y: ev.clientY } });
   }
   /* TradingView's time scale menu (Omid Dabbaghchi Mokri): reset the chart view, the time zone, the full settings */
@@ -3993,6 +3994,7 @@
     if (!oh && P.alertLines) P.alertLines(sym).forEach(function (a) { var yy = null; try { yy = cell.main.priceToCoordinate(a.v); } catch (e) { } if (yy != null && Math.abs(yy - y) <= 6 && (!ah || Math.abs(yy - y) < ah.d)) ah = { a: a, d: Math.abs(yy - y) }; });
     if (ah) {
       items.push({ head: '🔔 ' + fmtP(sym, ah.a.v) });
+      if (P.alertEdit) items.push({ label: T('al_edit'), icon: 'edit', act: function () { P.alertEdit(ah.a.id); } });
       items.push({ label: T('ctxAlDel'), icon: 'trash', act: function () { delAlertsUndo(function (z) { return z.id === ah.a.id; }); } });
       items.push({ sep: 1 });
     }
@@ -4013,7 +4015,7 @@
     if (price != null && isFinite(price)) {
       var pt = fmtP(sym, price), cp = pt.replace(/[^0-9.\-]/g, '');
       if (!cp || !isFinite(+cp)) cp = String(+price.toPrecision(10));
-      items.push({ label: T('ctxCopyP', { p: pt }), icon: '-', act: function () { copyText(cp); } });
+      items.push({ label: T('ctxCopyP', { p: pt }), icon: '-', act: function () { copyText(cp); } }); if (P.alertHereItem) items.push(P.alertHereItem(cell, price));
     }
     items.push({ label: T('ctxPaste'), icon: '-', hint: 'Ctrl + V', disabled: !dClip, act: function () { pasteDrawing(cell); } });
     items.push({ sep: 1 });
@@ -4029,7 +4031,7 @@
     if (nI) items.push({ label: T(nI === 1 ? 'ctxRmInd1' : 'ctxRmInd', { n: nI }), icon: '-', act: function () { removeInd(cell, cell.cfg.inds.slice()); } });
     /* Entekhab's own lines (ODM levels, price alerts) go the same way, under TradingView's two rows */
     if (nOdm || nOal) items.push({ label: T('ctxOdmLv'), icon: '-', act: function () { P.odmClear(cell, true); } });
-    if (nAl) items.push({ label: T('ctxAlAll'), icon: '-', hint: String(nAl), act: function () { delAlertsUndo(function (a) { return a.on && a.k === 'price' && a.sym === sym; }); } });
+    if (nAl) items.push({ label: T('ctxAlAll'), icon: '-', hint: String(nAl), act: function () { delAlertsUndo(function (a) { return P.isLineAlert ? P.isLineAlert(a, sym) : a.on && a.k === 'price' && a.sym === sym; }); } });
     items.push({ sep: 1 });
     items.push({ label: T('settings') + '…', icon: 'gear', act: function () { chartSettings('sym'); } });
     menu(cell.box, items, { at: { x: ev.clientX, y: ev.clientY }, touch: ev.pointerType === 'touch' || !!(ev.sourceCapabilities && ev.sourceCapabilities.firesTouchEvents) });
@@ -4093,7 +4095,7 @@
       menu(cell.box, it, at);
     } });
     if (nOdm || nOal) o.push({ label: T('ctxOdmLv'), icon: 'long', act: function () { P.odmClear(cell, true); } });
-    if (nAl) o.push({ label: T('ctxAlAll'), icon: 'bell', hint: String(nAl), act: function () { delAlertsUndo(function (a) { return a.on && a.k === 'price' && a.sym === sym; }); } });
+    if (nAl) o.push({ label: T('ctxAlAll'), icon: 'bell', hint: String(nAl), act: function () { delAlertsUndo(function (a) { return P.isLineAlert ? P.isLineAlert(a, sym) : a.on && a.k === 'price' && a.sym === sym; }); } });
     var any = L.length + I0.length + nOdm + nOal;
     if (any && (!!L.length + !!I0.length + !!(nOdm || nOal)) > 1) o.push({ label: T('ctxClearAll'), icon: 'trash', act: function () {
       confirmBox(T('ctxClearAll'), T('ctxClearQ', { s: P.pair ? P.pair(sym) : sym }), function () {
@@ -6420,7 +6422,7 @@
     wb.onclick = function (e) { e.stopPropagation(); menu(wb, [1, 2, 3, 4].map(function (n) { var ln = h('<span class="pm-mwl"><i></i></span>'); $('i', ln).style.height = n + 'px'; return { label: n + 'px', pre: ln, on: w0 === n, act: function () { upd(function (x) { x.s.w = n; }); } }; }), { cls: 'pm-tvm' }); };
     if (LINEK[k]) { var d0 = s0.d || 0, sb = btn(sbi('sty' + d0), T('stLine')); sb.onclick = function (e) { e.stopPropagation(); menu(sb, [['lnLine', 0], ['lnDashed', 1], ['lnDotted', 2]].map(function (z) { return { label: T(z[0]), pre: h('<span class="pm-mwl">' + sbi('sty' + z[1]) + '</span>'), on: d0 === z[1], act: function () { upd(function (x) { x.s.d = z[1]; }); } }; }), { cls: 'pm-tvm' }); }; }
     var gs = btn(sbi('gear'), T('settings'), 'pm-gsb'); gs.onclick = function () { drawSettings(cell, cell.drawer.find(dd.id) || dd); };
-    if (['hline', 'hray', 'trend', 'ray', 'ext', 'channel'].indexOf(k) >= 0 && P.alertDialog) { var al = btn(sbi('bell'), T('alertHere')); al.onclick = function () { P.alertDialog(cell, k === 'hline' || k === 'hray' ? { price: dd.pts[0].p } : { draw: dd }); }; }
+    if (['hline', 'hray', 'trend', 'ray', 'ext', 'channel'].indexOf(k) >= 0 && P.alertDialog) { var al = btn(sbi('bell'), T('alertHere')); al.onclick = function () { P.alertDialog(cell, { draw: cell.drawer.find(dd.id) || dd }); }; }
     var lk = btn(sbi(dd.lk ? 'lock' : 'unlock'), T(dd.lk ? 'unlock' : 'lock'), dd.lk ? 'on' : ''); lk.onclick = function () { upd(function (x) { x.lk = !x.lk; }); };
     var del = btn(sbi('trash'), T('remove'), 'pm-del'); del.onclick = function () { removeDrawing(cell, dd.id); };
     var mo = btn(sbi('dots'), T('more')); mo.onclick = function (e) {
