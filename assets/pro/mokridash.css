@@ -13,7 +13,7 @@
 .mk :focus-visible{outline:2px solid var(--or);outline-offset:1px;border-radius:6px}
 
 /* the column */
-.mk-dock[dir=ltr]{flex-basis:calc(312px*var(--z,1))!important;width:calc(312px*var(--z,1))}
+.mk-dock[dir=ltr]{flex-basis:calc(320px*var(--z,1))!important;width:calc(320px*var(--z,1))}
 .mk-dock{flex:0 0 calc(300px*var(--z,1));width:calc(300px*var(--z,1));display:flex;flex-direction:column;min-height:0;background:var(--bg);border-inline:1px solid var(--ln);overflow:hidden}
 .mk-sc{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--s2) transparent;display:flex;flex-direction:column}
 .mk-hd{flex:0 0 auto;display:flex;align-items:center;gap:2px;padding:7px 14px 7px 8px;border-bottom:1px solid var(--ln)}
@@ -89,8 +89,11 @@
 .mk-al time{font:500 calc(11px*var(--z,1))/1.4 var(--fn);color:var(--q);flex:0 0 auto}
 .mk-pl{display:flex;justify-content:space-between;gap:8px;padding:3px 0}
 
+/* Latin words are longer */
+.mk[dir=ltr] .mk-t.en th{font-size:calc(10.5px*var(--z,1))}.mk[dir=ltr] .mk-t.en :is(th,td):not(:first-child){padding-inline-start:4px}.mk[dir=ltr] .mk-tot{min-width:54px}.mk[dir=ltr] .mk-t.en td{font-size:calc(12px*var(--z,1))}
+
 /* little height (a small laptop): closer together, nothing dropped */
-.tight .mk-hd{padding-block:4px!important}.tight .mk-hero{padding-block:8px}.tight .mk-sw{flex-basis:72px}.tight .mk-rg{padding-block:4px}.tight .mk-ch{padding-block:6px 8px}.tight .mk-res{padding-block:7px 5px}.tight .mk-net b{font-size:21px}.tight .mk-st{margin-top:4px}.tight .mk-st>div{flex-direction:row;align-items:baseline;justify-content:space-between;padding-block:2px;padding-inline-end:6px;flex-wrap:wrap}.tight .mk-st>div:not(:nth-child(3n+1)){padding-inline-start:6px}.tight .mk-st dd{font-size:12.5px}.tight .mk-t td{padding-block:2.5px}.tight .mk-tb{padding-top:5px}.tight .mk-al li{padding-block:2.5px}.tight .mk-v strong{font-size:17.5px}
+.tight .mk-hd{padding-block:4px!important}.tight .mk-hero{padding-block:8px}.tight .mk-sw{flex-basis:72px}.tight .mk-rg{padding-block:4px}.tight .mk-ch{padding-block:6px 8px}.tight .mk-res{padding-block:7px 5px}.tight .mk-net b{font-size:21px}.tight .mk-st{margin-top:4px}.tight .mk-st>div{padding-block:2px;line-height:1.25}.tight .mk-st dd{font-size:12.5px}.tight .mk-t td{padding-block:2.5px}.tight .mk-tb{padding-top:5px}.tight .mk-al li{padding-block:2.5px}.tight .mk-v strong{font-size:17.5px}
 
 /* folded: one line under the chart */
 .mk-bar{flex:0 0 auto;background:var(--bg);border-top:1px solid var(--ln)}
