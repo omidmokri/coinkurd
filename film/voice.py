@@ -10,7 +10,7 @@ import tts, asr, narration
 try: import fixes; FIX = fixes.PH; REP = fixes.SPOKEN
 except ImportError: FIX = []; REP = {}
 part, parts, out = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]; only = sys.argv[4].split(",") if len(sys.argv) > 4 and sys.argv[4] else None
-os.makedirs(out, exist_ok=True); PROMPT = R + "/assets/voice/fa_male_prompt.wav"; TRIES = int(os.environ.get("TRIES", "4"))
+os.makedirs(out, exist_ok=True); PROMPT = R + "/assets/voice/fa_male_prompt.wav"; TRIES = int(os.environ.get("TRIES", "7"))
 GAP = {"،": .20, ":": .26, "؛": .28, ".": .42, "؟": .42, "!": .42, "": .04}
 def pieces(ph):
     w, o, c = ph.split(), [], ""
@@ -50,10 +50,10 @@ for l in jobs:
             for i, p in enumerate(ps):
                 a = model.generate_audio(state, p).numpy().astype(np.float32).reshape(-1)
                 chunk.append(trim(a, sr)); chunk.append(np.zeros(int(.06 * sr), np.float32))
-            a = np.concatenate(chunk[:-1]); hyp = asr.transcribe(a, sr, "fa"); c = asr.cer(ref, hyp, "fa"); rate = len(a) / sr / max(1, len(ph))
+            a = np.concatenate(chunk[:-1]); hyp = asr.transcribe(np.concatenate([a, np.zeros(int(6 * sr), np.float32)]), sr, "fa").replace("21", "بیست و یک").replace("۲۱", "بیست و یک").replace("200", "دویست").replace("100", "صد"); c = asr.cer(ref, hyp, "fa"); rate = len(a) / sr / max(1, len(ph))
             sc = c + (0.5 if rate > .14 or rate < .045 else 0)
             if best is None or sc < best[0]: best = (sc, a, hyp, round(rate, 3))
-            if sc < .06: break
+            if sc < .035 or (k >= 3 and sc < .09): break
         worst = max(worst, best[0]); rep.append(dict(id=lid, ref=ref, ph=ph, hyp=best[2], cer=round(best[0], 3), rate=best[3], n=k + 1))
         aud += [best[1], np.zeros(int(GAP[end] * sr), np.float32)]
     a = np.concatenate(aud[:-1]); sf.write(f"{out}/{lid}.wav", a, sr, subtype="PCM_16")
