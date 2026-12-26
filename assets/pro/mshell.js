@@ -147,7 +147,7 @@
   function first(kind) {
     var k = kept()[kind]; if (k >= 0.2 && k <= 0.95) return k;
     if (/odm|pm-od/.test(kind)) return 0.5;                     /* ODM: the plan below, the chart and its lines above */
-    if (/sym|search|pm-ss|pm-cud|pm-ind|pm-id/.test(kind)) return 0.88;
+    if (/sym|search|pm-ss|pm-cud|pm-ind|pm-id|pm-sx$/.test(kind)) return 0.88;
     if (kind === 'tools') return 0.62;
     return 0.58;
   }
