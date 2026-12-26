@@ -387,6 +387,20 @@ def hero_img(src, alt):
     return tag
 
 
+def card_img(src, lead=False):
+    """a picture inside a card (/dossier/, /onchain/): the small copies when they are there (scripts/webp.py), its box reserved;
+    the first card's is above the fold and loads first, the others wait until the reader comes near (Omid Dabbaghchi Mokri)"""
+    how = 'fetchpriority="high"' if lead else 'loading="lazy"'
+    tag = f'<img class="img" src="{e(src)}" alt=""{wh_attr(src)} {how} decoding="async">'
+    full, half = src[:-4] + ".webp", src[:-4] + "-540.webp"
+    have = lambda u: os.path.exists(os.path.join(ROOT, u.lstrip("/")))  # noqa: E731
+    if not (src.endswith(".jpg") and have(full)):
+        return tag
+    wh = img_dims(src) or img_dims(full)
+    srcset = (f"{half} 540w, " if have(half) else "") + f"{full} {wh[0]}w"
+    return f'<picture><source type="image/webp" srcset="{e(srcset)}" sizes="(max-width:960px) calc(100vw - 64px), 894px">{tag}</picture>'
+
+
 def jlen(t):
     """Length as search tools count it (JavaScript string length: an emoji or other astral character is 2)."""
     return len(t.encode("utf-16-le")) // 2
@@ -1710,7 +1724,7 @@ def build_feeds():
                 block += f'<details class="fd-ck" style="margin-top:10px"><summary>کوردی سۆرانی</summary><div lang="ckb" dir="rtl">{ckb}</div></details>'
             block += "</article>"
             cards.append(block)
-        head = OP.analysis_block(load, e, fmt_date, wh_attr) if path == "onchain/" else ""
+        head = OP.analysis_block(load, e, fmt_date, card_img) if path == "onchain/" else ""
         def fl(fa_, ckb_, en_, tag="span", cls="", ar_=None):
             c = f' class="{cls}"' if cls else ""
             return (f'<{tag}{c} data-fl="fa" lang="fa">{fa_}</{tag}><{tag}{c} data-fl="ckb" lang="ckb" hidden>{ckb_}</{tag}>'
@@ -1745,9 +1759,7 @@ def build_feeds():
         # are not fetched until the reader asks for them
         cards.append(f'<article class="txt dsr{"" if n < lim else " more"}"{"" if n < lim else " hidden"} '
                      'style="border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0">'
-                     + (f'<picture><source srcset="{e(img[:-4])}.webp" type="image/webp">'
-                        f'<img class="img" src="{e(img)}" alt=""{wh_attr(img)} loading="lazy" decoding="async"></picture>'
-                        if img.startswith("/data/deepimg/") and img.endswith(".jpg") else "")
+                     + (card_img(img, lead=n == 0) if img.startswith("/data/deepimg/") and img.endswith(".jpg") else "")
                      + f'<small class="note">{fmt_date(it.get("at", ""))}</small><div lang="fa" dir="rtl">{body}</div></article>')
     vt, vd = "پرونده‌های تحلیلی", "تحلیل عمیق مهم‌ترین رویدادهای روز کریپتو از دل گزارش معتبرترین رسانه‌های جهان، به پارسی"
     urls.append(page("dossier/", vt, vd, f'<div class="meta"><a href="/">خانه</a> / {vt}</div><h1>{vt}</h1><p class="note">{vd}</p>'

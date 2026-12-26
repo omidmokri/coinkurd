@@ -342,4 +342,6 @@ nMsg = T3.dkNo; renderDesk(); nMsg = '';
   window.renderDesk = function () { if (!(document.activeElement && document.activeElement.id === 'mnNi')) renderDesk(); };
   window.addEventListener('ek:sync', function () { if (!jOpen) renderMine(); });
   renderMine();
+  /* the account box keeps its place while the account service answers (me/mine.css); if it never comes, the place closes */
+  setTimeout(function () { var h = $('.mx-hr'); if (h && !h.querySelector('.ek-ac-out,.ek-ac-bar,.ek-ac-top')) h.classList.add('mx-none'); }, 8000);
 })();

@@ -69,8 +69,8 @@ def _t(fa, ckb, ar, en):
             f'<span data-fl="ar" lang="ar" hidden>{ar}</span><span data-fl="en" lang="en" hidden>{en}</span>')
 
 
-def analysis_block(load, e, fmt_date, wh_attr=lambda src: ""):
-    """the full block for the page; `load`, `e` and `fmt_date` come from build_pages. The analysis itself and its method are written in
+def analysis_block(load, e, fmt_date, card_img=lambda src, lead=False: ""):
+    """the full block for the page; `load`, `e`, `fmt_date` and `card_img` come from build_pages. The analysis itself and its method are written in
     Persian and say so to the browser; the headings around them speak the reader's language"""
     d = load("onchain_analysis.json", {})
     items = d.get("items", [])
@@ -97,7 +97,7 @@ def analysis_block(load, e, fmt_date, wh_attr=lambda src: ""):
         img = it.get("img") or ""
         txt = e(it.get("fa", "")).replace("\n", "<br>")
         cards += ('<article class="txt" style="border:1px solid var(--acc);border-radius:14px;padding:16px;margin:14px 0">'
-                  + (f'<img class="img" src="{e(img)}" alt=""{wh_attr(img)} loading="lazy">' if img.startswith("/data/analysis/") and os.path.exists(ROOT + img) else "")
+                  + (card_img(img, lead=not cards) if img.startswith("/data/analysis/") and os.path.exists(ROOT + img) else "")
                   + f'<small class="note">{_t("تحلیل بازار", "شیکاریی بازاڕ", "تحليل السوق", "Market analysis")} · <bdi>{fmt_date(it.get("at", ""))}</bdi></small>'
                   f'<div lang="fa" dir="rtl">{txt}</div></article>')
     if not cards:

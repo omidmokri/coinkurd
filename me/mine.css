@@ -196,9 +196,13 @@
 .mn-dk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.mn-dk .hb-row{margin:0;min-width:0}.mn-dk .hb-row small{white-space:nowrap}
 @media(max-width:1000px){.mn-dk{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.mn-dk .hb-row{padding:8px;gap:8px}.mn-dk .hb-row b{font-size:.86rem;line-height:1.35}}
 @media(max-width:560px){.mn-nm label{flex-basis:100%}}
-/* places held until their content arrives by script, so nothing jumps under the reader (Omid Dabbaghchi Mokri, 2026-12-25) */
+/* places held until their content arrives by script, so nothing jumps under the reader (Omid Dabbaghchi Mokri, 2026-12-25). The heights
+   are the live box's own in its three widths (measured 2026-12-26 in Persian, Sorani and English); a plain height, not an animated one:
+   Chrome dropped the animated one for a moment in one visit of eight, and the page fell and rose by 180 px. If the account box never
+   comes, me/mine.js closes its place after eight seconds (.mx-none) */
 .mx-kick:empty::before{content:"\00a0"}#mnQ{min-height:126px}#mxKpi:empty{min-height:75px}.mx-flow:empty{min-height:64px}
-.mx-hr{grid-column:1/-1;justify-self:stretch;order:5}.mx-hr:not(:has(.ek-ac-out,.ek-ac-bar,.ek-ac-top)){animation:mx-hold 8s step-end forwards}@keyframes mx-hold{from{min-height:429px}to{min-height:0}}   /* if the account box never comes, its place closes after a while */
-@media (max-width:560px){#mnQ{min-height:237px}#mxKpi:empty{min-height:235px}.mx-hr{order:5}.mx-hr:not(:has(.ek-ac-out,.ek-ac-bar,.ek-ac-top)){animation-name:mx-holdp}@keyframes mx-holdp{from{min-height:665px}to{min-height:0}}}
+.mx-hr{grid-column:1/-1;justify-self:stretch;order:5}.mx-hr:not(.mx-none):not(:has(.ek-ac-out,.ek-ac-bar,.ek-ac-top)){min-height:565px}
+@media (max-width:900px){#mxKpi:empty{min-height:160px}.mx-hr:not(.mx-none):not(:has(.ek-ac-out,.ek-ac-bar,.ek-ac-top)){min-height:calc(990px - 30vw)}}
+@media (max-width:560px){#mnQ{min-height:237px}#mxKpi:empty{min-height:235px}.mx-hr{order:5}.mx-hr:not(.mx-none):not(:has(.ek-ac-out,.ek-ac-bar,.ek-ac-top)){min-height:calc(1270px - 85vw)}}
 /* a reader who is signed in has only the small button there (html.ek-in is set in the page, before the first picture) */
-.ek-in .mx-hr:not(:has(.ek-ac-out,.ek-ac-top)){animation:none;min-height:46px}
+.ek-in .mx-hr:not(.mx-none):not(:has(.ek-ac-out,.ek-ac-top)){min-height:46px}

@@ -240,6 +240,7 @@ def render(now, brain, fr, finds, todays, audit, path, day=None, n_finds=None, n
     body = BR.finish("", BR.tri(b)) + ("" if day else f"<script>{js}</script>")
     css = (".td-ks{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}.td-k{flex:1 1 140px;background:var(--card);border:1px solid var(--line);"
            "border-radius:16px;padding:12px 14px}.td-k small{display:block;opacity:.75}.td-k b{font-size:1.35em}"
+           ".rc-sec p>a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}"
            ".td-ai{margin-top:8px}.td-ai summary{cursor:pointer;color:var(--acc)}.td-po li{margin:6px 0}.td-cd b{color:var(--acc)}")
     extra = f"<style>{BR.RCSS}{TR.CSS}{css}</style>"
     ttl = s("ar_t", "fa", d=day) if day else s("title", "fa") + " — " + s("desc", "fa")

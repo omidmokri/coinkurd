@@ -544,6 +544,30 @@ jobs:
           sys.exit((d.datetime.now(d.timezone.utc) - t).total_seconds() > 3000)
           PY
 
+      # a fresh checkout makes every picture look new, and all 370 were compressed again on every run (100 s):
+      # the copies are kept between runs under the SHA-256 of their picture. Saved right here, not at the end of
+      # the job, so a run that is cut off later still leaves them for the next one.
+      # Before the pages, not after them (Omid Dabbaghchi Mokri, 2026-12-26): build_pages.py names a copy only when it is there, so
+      # 290 post pages of every full release asked for the original (364 KB on average) instead of a copy (92 KB, 37 on a small screen).
+      - name: WebP copies of earlier runs
+        id: webpcache
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/entekhab-webp
+          key: webp1-${{ hashFiles('data/deepimg/*.jpg', 'data/analysis/*.jpg', 'assets/ic3d/*.png', 'assets/coin-*.png') }}
+          restore-keys: webp1-
+      - name: Make the WebP copies of new pictures
+        continue-on-error: true
+        run: WEBP_CACHE="$HOME/.cache/entekhab-webp" python -I scripts/webp.py
+      - name: Keep the WebP copies for the next run
+        if: steps.webpcache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.cache/entekhab-webp
+          key: ${{ steps.webpcache.outputs.cache-primary-key }}
+
       - name: Build static SEO pages (posts, coins, sitemap)
         run: python scripts/build_pages.py
 
@@ -594,28 +618,6 @@ jobs:
       - name: Build the learning map (/map/)
         continue-on-error: true
         run: python scripts/build_map.py
-
-      # a fresh checkout makes every picture look new, and all 370 were compressed again on every run (100 s):
-      # the copies are kept between runs under the SHA-256 of their picture. Saved right here, not at the end of
-      # the job, so a run that is cut off later still leaves them for the next one.
-      - name: WebP copies of earlier runs
-        id: webpcache
-        continue-on-error: true
-        uses: actions/cache/restore@v4
-        with:
-          path: ~/.cache/entekhab-webp
-          key: webp1-${{ hashFiles('data/deepimg/*.jpg', 'assets/ic3d/*.png', 'assets/coin-*.png') }}
-          restore-keys: webp1-
-      - name: Make the WebP copies of new pictures
-        continue-on-error: true
-        run: WEBP_CACHE="$HOME/.cache/entekhab-webp" python -I scripts/webp.py
-      - name: Keep the WebP copies for the next run
-        if: steps.webpcache.outputs.cache-hit != 'true'
-        continue-on-error: true
-        uses: actions/cache/save@v4
-        with:
-          path: ~/.cache/entekhab-webp
-          key: ${{ steps.webpcache.outputs.cache-primary-key }}
 
       - name: Rebuild the markets library (data/library.json)
         continue-on-error: true

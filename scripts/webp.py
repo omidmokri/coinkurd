@@ -5,11 +5,12 @@ Nothing is deleted: every original stays where it is, so an old browser that can
 still gets its JPEG or PNG. The site asks for the WebP only when the browser says it can decode it.
 
 Three sets:
-  data/deepimg/*.jpg   -> name.webp (full size) and name-540.webp (half width, for phones)
+  data/deepimg/*.jpg and data/analysis/*.jpg (the pictures of /onchain/)
+                       -> name.webp (full size) and name-540.webp (half width, for phones)
   assets/ic3d/*.png    -> name.webp (the category icons)
   assets/coin-*.png    -> name.webp at 512 px (the textures of the 3D coin)
 
-Run from the repository root:  python3 -I scripts/webp.py
+Run from the repository root, before build_pages.py (a page names a copy only when it is there):  python3 -I scripts/webp.py
 It only rebuilds a file whose source is newer. A fresh checkout gives every file the same age, though, so on the
 build server that saves nothing. With WEBP_CACHE=<folder> each copy is also kept there under the SHA-256 of its
 source, and a picture that has not changed is copied back instead of being compressed again (update.yml keeps that
@@ -82,7 +83,7 @@ def main():
     before = after = 0
 
     # ---- the analysis pictures: the heaviest thing the site serves
-    for f in sorted(glob.glob("data/deepimg/*.jpg")):
+    for f in sorted(glob.glob("data/deepimg/*.jpg")) + sorted(glob.glob("data/analysis/*.jpg")):
         base = f[:-4]
         full, half = base + ".webp", base + "-540.webp"
         if fresh(f, full) and fresh(f, half):
