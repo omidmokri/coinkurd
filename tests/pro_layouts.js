@@ -177,9 +177,10 @@ const SHAPE = { '1': [1, 1], '2v': [2, 1], '2h': [1, 2], '3v': [3, 1], '3': [2, 
       a = await see(page); for (let k = 0; k < 3; k++) await drag(page, mid(a.c[i], 0.2), mid(a.c[i], 0.75)); await page.waitForTimeout(500); b = await see(page);
       ok('on, dragged in chart ' + (i + 1) + ': all show the same moment, each with its own zoom', !near(b.c[i].from, a.c[i].from, 5) && Math.max(...right(b)) - Math.min(...right(b)) <= tol(b) && b.c.every((c, j) => near(wid(c) / wid(a.c[j]), 1, 0.05)), { r: right(b).map(t => new Date(t * 1000).toISOString().slice(0, 16)), w: b.c.map(wid), w0: a.c.map(wid) });
     }
-    /* a wheel over a chart that is not the one in use */
+    /* a wheel over a chart that is not the one in use; the click that picked the first chart holds its moment at that place */
+    const held = s => { const f = 90 / (s.c[0].w - 60); return s.c.map(c => c.t0 + f * (c.t1 - c.t0)); };
     await pick(page, 0); a = await see(page); await page.mouse.move(...mid(a.c[1], 0.5)); await page.keyboard.down('Shift'); await page.mouse.wheel(-900, 0); await page.keyboard.up('Shift'); await page.waitForTimeout(600); b = await see(page);
-    ok('on: moved with the wheel over a chart not in use, the others follow too', b.act === 0 && !near(b.c[1].from, a.c[1].from, 1) && Math.max(...right(b)) - Math.min(...right(b)) <= tol(b), right(b).map(t => new Date(t * 1000).toISOString().slice(0, 16)));
+    ok('on: moved with the wheel over a chart not in use, the others follow too', b.act === 0 && !near(b.c[1].from, a.c[1].from, 1) && Math.max(...held(b)) - Math.min(...held(b)) <= tol(b), held(b).map(t => new Date(t * 1000).toISOString().slice(0, 16)));
     /* a click on a candle */
     b = await see(page); const cx = 0.3; const tc = await page.evaluate(f => { const c = PRO.app.cells()[0], x = c.el.getBoundingClientRect().width * f; return PRO.l2t(c.disp, c.chart.timeScale().coordinateToLogical(x), c.tfSec()); }, cx);
     await page.mouse.click(b.c[0].x + b.c[0].w * cx, b.c[0].y + b.c[0].h * 0.42); await page.waitForTimeout(700); b = await see(page);
@@ -191,6 +192,8 @@ const SHAPE = { '1': [1, 1], '2v': [2, 1], '2h': [1, 2], '3v': [3, 1], '3': [2, 
   await part('range', async () => {
     const { page, ctx } = await open({}); await lay(page, '3'); await sync(page, {}); await pick(page, 1); await tf(page, '4h'); await pick(page, 2); await tf(page, '1d'); await pick(page, 0); await tf(page, '1h');
     const same = s => { const len = s.c[0].t1 - s.c[0].t0, e = Math.max(...s.c.map(c => c.sec)) * 1.1 + len * 0.02; return s.c.every(c => near(c.t0, s.c[0].t0, e) && near(c.t1, s.c[0].t1, e)); }, say = s => s.c.map(c => new Date(c.t0 * 1000).toISOString().slice(0, 13) + '..' + new Date(c.t1 * 1000).toISOString().slice(0, 13));
+    /* until these charts show so many days (older candles come in pages) */
+    const days = (page, I, lo, hi = 1e9) => page.waitForFunction(([I, lo, hi]) => I.every(i => { const c = PRO.app.cells()[i], v = c.disp.length && c.chart.timeScale().getVisibleLogicalRange(), n = v ? (PRO.l2t(c.disp, v.to, c.tfSec()) - PRO.l2t(c.disp, v.from, c.tfSec())) / 86400 : 0; return n > lo && n < hi; }), [I, lo, hi], { timeout: 15000 }).then(() => page.waitForTimeout(800), () => 0);
     await sync(page, { range: 1 }); await page.waitForTimeout(400); let b = await see(page); ok('turned on: every chart shows the dates of the chart in use', same(b), say(b));
     for (const i of [0, 1, 2]) {
       let a = await see(page); await drag(page, mid(a.c[i], 0.25), mid(a.c[i], 0.6)); await page.waitForTimeout(700); b = await see(page); const m = same(b) && !near(a.c[i].from, b.c[i].from, 0.5);
@@ -198,9 +201,9 @@ const SHAPE = { '1': [1, 1], '2v': [2, 1], '2h': [1, 2], '3v': [3, 1], '3': [2, 
       ok('on, scrolled and zoomed in chart ' + (i + 1) + ': the same dates on all', m && same(z) && !near(z.c[i].t1 - z.c[i].t0, b.c[i].t1 - b.c[i].t0, 1), say(z));
     }
     await shot(page, 'range'); await pick(page, 1); await page.locator('.pm-rg, .pm-ranges button, [data-r]').first().count();
-    const tfs = (await see(page)).c.map(c => c.tf).join(); await page.getByRole('button', { name: '3M', exact: true }).click(); await page.waitForTimeout(1200); await full(page); await page.waitForTimeout(600); b = await see(page);
+    const tfs = (await see(page)).c.map(c => c.tf).join(); await page.getByRole('button', { name: '3M', exact: true }).click(); await days(page, [0, 1, 2], 85); b = await see(page);
     ok('on: a range button below the chart sets it on every chart', same(b) && b.c.every(c => near((c.t1 - c.t0) / 86400, 91, 8)), { tfs, d: b.c.map(c => (c.t1 - c.t0) / 86400), t: b.c.map(c => c.tf) });
-    await sync(page, {}); await pick(page, 2); await page.getByRole('button', { name: '1M', exact: true }).click(); await page.waitForTimeout(1200); await full(page); const z = await see(page);
+    await sync(page, {}); await pick(page, 2); await page.getByRole('button', { name: '1M', exact: true }).click(); await days(page, [2], 27, 33); const z = await see(page);
     ok('off: a range button changes the chart in use only', near(z.c[0].t0, b.c[0].t0, b.c[0].sec * 2) && near(z.c[1].t0, b.c[1].t0, b.c[1].sec * 2) && near((z.c[2].t1 - z.c[2].t0) / 86400, 30, 4), z.c.map(c => (c.t1 - c.t0) / 86400)); await ctx.close();
   });
 
@@ -236,7 +239,8 @@ const SHAPE = { '1': [1, 1], '2v': [2, 1], '2h': [1, 2], '3v': [3, 1], '3': [2, 
   await part('phone', async () => {
     const { page, ctx } = await open({ w: 390, h: 844, touch: 1 }); await shot(page, 'phone_0');
     for (const l of ['1', '2v', '2h', '3', '3v', '4']) {
-      const set = await page.evaluate(() => { const b = document.querySelector('#pm-lay'); return !!(b && b.offsetWidth); }); if (set) { await page.locator('#pm-lay').scrollIntoViewIfNeeded(); await page.tap('#pm-lay'); await page.tap('.pm-layb[data-l="' + l + '"]'); } else { ok('phone: the layout button is on the page', false); break; }
+      await page.tap('.pm-mmore'); await page.waitForSelector('.pm-mgrid'); await page.waitForTimeout(350); const n = await page.evaluate(() => [...document.querySelectorAll('.pm-mgi')].findIndex(b => b.textContent.trim() === PRO.app.T('layout')));
+      await page.locator('.pm-mgi').nth(n).tap(); await page.waitForSelector('.pm-lays'); await page.waitForTimeout(350); if (l === '3') await shot(page, 'phone_menu'); await page.tap('.pm-layb[data-l="' + l + '"]'); await page.waitForTimeout(400);
       await full(page); const s = await see(page), v = await page.evaluate(() => { const g = document.querySelector('#pm-grid').getBoundingClientRect(); return { x: g.left, w: g.width, b: g.bottom, sw: document.documentElement.scrollWidth, iw: innerWidth }; });
       ok('phone ' + l + ': every chart is on the screen, readable, with candles', s.n === N[l] && s.c.every(c => c.bars > 100 && c.w >= 150 && c.h >= 90 && c.x >= v.x - 1 && c.x + c.w <= v.x + v.w + 1 && c.y + c.h <= v.b + 1) && v.sw <= v.iw + 1, { c: s.c.map(c => [c.w | 0, c.h | 0].join('×')), v }); await shot(page, 'phone_' + l);
     }

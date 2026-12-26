@@ -1921,7 +1921,7 @@
   }
   Cell.prototype.onCross = function (p) {
     this.plusMove(p);
-    var prog = this._prog && Date.now() - this._prog < 80;
+    var prog = cells.length > 1 && (p && p.time != null && p.point ? crossSrc !== this : crossBy !== this);      /* the line was put here by another chart */
     if (!p || p.time == null || !p.point) { this.legendLast(); if (this.legInds) this.legendInds(); emit('xbar', { cell: this, i: -1 }); this.tip(null); if (!prog) syncCross(this, null); return; }
     var D = this.disp, t = p.time, i = -1, lo = 0, hi = D.length - 1;
     while (lo <= hi) { var m = (lo + hi) >> 1; if (D[m].t === t) { i = m; break; } if (D[m].t < t) lo = m + 1; else hi = m - 1; }
@@ -2354,7 +2354,7 @@
      time       every chart shows the same moment, each with its own zoom: scrolling one moves the others, a click on a candle brings that moment to them;
      range      every chart shows the same dates: scrolling or zooming any of them sets all.
      The chart that leads is the one the person last touched, picked or not; a move made by this code never starts another one. */
-  var syncing = false, syncSrc = null, syncA = null;
+  var syncing = false, syncSrc = null, syncA = null, crossSrc = null, crossBy = null;
   function syncLead() { return cells.indexOf(syncSrc) >= 0 ? syncSrc : active(); }
   ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(function (ev) {
     d.addEventListener(ev, function (e) {
@@ -2364,14 +2364,19 @@
       syncSrc = c;                                        /* outside the charts: the buttons and keys act on the chart in use */
     }, { capture: true, passive: true });
   });
+  /* the crosshair is led by the chart under the pointer only: a new price in another chart also reports its line again */
+  d.addEventListener('pointerover', function (e) {
+    var x = root && cells.length > 1 && e.target && e.target.closest && e.target.closest('.pm-cell'); crossSrc = null;
+    if (x) cells.forEach(function (q) { if (q.el === x) crossSrc = q; });
+  }, { capture: true, passive: true });
   function syncCross(src, t, p) {
+    crossBy = t == null ? null : src;
     if (!st.sync.cross || cells.length < 2 || syncing) return;
     syncing = true;
     var pr = null;
     if (t != null && p && p.point && !p.paneIndex) try { pr = src.main.coordinateToPrice(p.point.y); } catch (e) { }
     cells.forEach(function (c) {
       if (c === src) return;
-      c._prog = Date.now();
       try {
         if (t == null || !c.disp.length) { c.chart.clearCrosshairPosition(); return; }
         var D = c.disp, lg = Math.floor(P.t2l(D, t, c.tfSec())); if (lg < 0 || lg > D.length - 1) { c.chart.clearCrosshairPosition(); return; }
@@ -2395,7 +2400,7 @@
     var v2 = syncView(c); if (!v2) return; w = v2.b - v2.a;
     if (!syncA && v.b >= D.length) b = D2.length + Math.min(v.b - D.length, w * 0.8);      /* the leader shows its live candle: so do the others, as far from the edge */
     else { f = syncA ? syncA.f : 1; b = P.t2l(D2, P.l2t(D, v.a + f * (v.b - v.a), s), s2) + (1 - f) * w; }
-    if (Math.abs(b - v2.b) > 0.01) syncPut(c, b - w, b);
+    syncPut(c, b - w, b);
   }
   function syncTime(src) {
     if (syncing || cells.length < 2 || !src || src.blind || src.replay) return;
@@ -2434,7 +2439,7 @@
       if (k === 'tf') O.forEach(function (c) { c.setTF(a.cfg.tf); c.setType(a.cfg.type); if (a.xform() && JSON.stringify(c.cfg.tp || {}) !== JSON.stringify(a.cfg.tp || {})) c.setTP(a.cfg.tp); });
       if (k === 'time' || k === 'range') { syncSrc = null; syncA = null; syncTime(a); }
     }
-    if (!on && k === 'cross') cells.forEach(function (c) { try { c._prog = Date.now(); c.chart.clearCrosshairPosition(); } catch (e) { } });
+    if (!on && k === 'cross') cells.forEach(function (c) { try { c.chart.clearCrosshairPosition(); } catch (e) { } });
     paintTop(); save();
   }
 
