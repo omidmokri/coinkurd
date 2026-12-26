@@ -59,7 +59,7 @@ COINS = {"BTC": ("بیت‌کوین", "بیتکۆین"), "ETH": ("اتریوم",
 # owner, 2026-12-26: gold, UNI, HBAR, ZEC, NEAR, HYPE, ORDI and INJ on the same timeframes as the others
 GOLD = "FX_XAUUSD"                                          # the ounce in dollars; no exchange here trades it, so its candles come from the engine
 MORE = (GOLD, "UNI", "HBAR", "ZEC", "NEAR", "HYPE", "ORDI", "INJ")
-MORE_ON = False                                             # switched on when the engine keeps up with them; each begins at that moment
+FAST = ("15m", "1h")                                        # on these the engine must have them on its own list («more» in deep.json, runner of 2026-12-26)
 # the nine coins of the strategies, and the fifteen biggest coins for Eagle (CoinGecko by market value, 2026-12-25, without
 # stable coins, tokens of gold or funds, and without LEO, XMR and WBT, which Binance does not trade)
 NINE = ("BTC", "ETH", "SOL", "BNB", "XRP", "ADA", "DOGE", "AVAX", "LINK")
@@ -86,8 +86,10 @@ CLOSED = {MOKRI}                                            # its run holds clos
 AT_OPEN = {OMID}                                            # its orders fill at the open of the candle after the signal, the others' in or at the end of theirs
 HEAD = {OMID: 0.33}                                         # the part of the picture's height its table takes at the top
 WIDE = {MOKRI: 0.75, OMID: 0.45, ROJ: 0.52, RSI: 0.6, EAGLE: 0.5}                             # room for the indicator's own table, as a share of the candles shown
-# not followed: gold on Mokri Strategy (see AUTOPILOT.md)
-OFF = {(MOKRI, GOLD, tf) for tf in ("15m", "1h", "4h", "1d")}
+# Not followed on gold, each held against TradingView (OANDA:XAUUSD) on 2026-12-26: Mokri Strategy (282 trades there on 1 hour, none
+# here), Roj RSI on 4 hours (our history is 500 candles, other trend lines), and the day and the week (their candles begin at 22:00
+# there and at midnight here). Roj on 15m and 4h and Roj RSI on 15m and 1h had the same trades.
+OFF = {(i, GOLD, tf) for i, tfs in ((MOKRI, ("15m", "1h", "4h", "1d")), (RSI, ("4h", "1d")), (ROJ, ("1d",)), (EAGLE, ("1d", "1w"))) for tf in tfs}
 REST = 610                                                  # the engine runs one market at most once in ten minutes
 CAP = {"day": 24, "15m": 9, "hour": 6}                      # new trades from the engine in 24 hours, of them on 15m, in one hour
 ECODE = re.compile(r"^(?:MK|R)?[LS](x|X|a|b|c|h|r)?$")
@@ -790,7 +792,7 @@ class Desk:
         self.d.setdefault("esince", time.time())            # the engine's trades from here on
         self.d.setdefault("eagle", time.time())             # Eagle's marks from here on
         self.d.setdefault("on", {})
-        for m in MORE if MORE_ON else ():                                      # each new market from the moment it was switched on
+        for m in MORE:                                      # each new market from the moment it was switched on
             self.d["on"].setdefault(m, time.time())
         self.d.setdefault("loose", [])                      # alerts posted before the engine showed their trade
         self.d.setdefault("new", [])                        # new trades posted: [time, coin, timeframe, side, indicator, from the engine]
@@ -878,7 +880,7 @@ class Desk:
     def since(self, x):
         """nothing older than the day its indicator and its market were switched on"""
         a = self.d["eagle" if x["ind"] == EAGLE else "esince"]
-        return a if x["ind"] == EAGLE and x["sym"] in FIFTEEN else max(a, self.d["on"].get(x["sym"], 0))
+        return a if x["ind"] == EAGLE and x["sym"] in FIFTEEN else max(a, self.d["on"].get(x["sym"], 0), self.d["on"].get(f"{x['ind']}|{x['sym']}|{x.get('tf')}", 0))
 
     def said(self, x):
         """the alert of this same event, posted before the engine had shown its trade"""
@@ -1000,13 +1002,37 @@ class Scan:
         self.desk, self.due, self.live, self.n = desk, {}, {}, {"ok": 0, "old": 0, "none": 0}
         # trades posted before their indicator left the list are followed to their end
         old = {(q[4], q[1], q[2]) for q in desk.d["new"] if q[4] and q[4] not in (*SCAN, EAGLE)}
-        self.keys = list(dict.fromkeys(sorted(old) + [(EAGLE, s, tf) for tf in ("1w", "1d") for s in (*FIFTEEN, *(m for m in MORE if MORE_ON and m not in FIFTEEN))] +
-                                       [(i, s, tf) for tf in ("1d", "4h", "1h", "15m") for i, tfs in SCAN.items() if tf in tfs for s in (*NINE, *(MORE if MORE_ON else ())) if (i, s, tf) not in OFF]))
+        self.keys = list(dict.fromkeys(sorted(old) + [(EAGLE, s, tf) for tf in ("1w", "1d") for s in (*FIFTEEN, *(m for m in MORE if m not in FIFTEEN)) if (EAGLE, s, tf) not in OFF] +
+                                       [(i, s, tf) for tf in ("1d", "4h", "1h", "15m") for i, tfs in SCAN.items() if tf in tfs for s in (*NINE, *MORE) if (i, s, tf) not in OFF]))
+        self.more, self.asked = {}, 0                       # what the engine says of the added markets, and when it was asked
         self.held = {}                                      # key -> (tag of its picture, its events, its last candle)
 
+    def open(self, k):
+        """an added market on 15 minutes and 1 hour only while the engine keeps it ready there, and from that moment on"""
+        if k[1] not in MORE or k[2] not in FAST:
+            return True
+        return k[1] in (self.more.get("syms") or []) and (k[0] != MOKRI or k[2] != "15m" or self.more.get("m15") is True)
+
+    def ask(self, now):
+        """the engine's own list of the added markets, every ten minutes"""
+        if now - self.asked < 600:
+            return
+        self.asked = now
+        try:
+            self.more = requests.get(ENGINES[0] + "state", headers=UA, timeout=20).json()["deep"].get("more") or {}
+        except Exception as ex:
+            log.info("engine's state: %s", str(ex)[:120])   # the last answer stays
+        new = [f"{i}|{s}|{tf}" for i, s, tf in self.keys if s in MORE and tf in FAST and self.open((i, s, tf)) and f"{i}|{s}|{tf}" not in self.desk.d["on"]]
+        if new:
+            self.desk.d["on"].update({k: now for k in new})
+            self.desk.save()
+
     def round(self, now=None, many=24, get=None):
-        now, get = now or time.time(), get or scene
-        ks = sorted((k for k in self.keys if self.due.get(k, (0, 0))[0] <= now), key=lambda k: self.due.get(k, (0, 0))[0])[:many]
+        now = now or time.time()
+        if not get:
+            self.ask(now)
+        get = get or scene
+        ks = sorted((k for k in self.keys if self.due.get(k, (0, 0))[0] <= now and self.open(k)), key=lambda k: self.due.get(k, (0, 0))[0])[:many]
         if not ks:
             return
         with ThreadPoolExecutor(6) as ex:
