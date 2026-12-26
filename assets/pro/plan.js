@@ -1,4 +1,4 @@
-/* entekhab.net — /market/ trade planner and the open-risk board.
+/* Author: Omid Dabbaghchi Mokri. entekhab.net — /market/ trade planner and the open-risk board.
    The planner belongs to the chart's own long/short position tool: select one and a card appears beside it with
    the whole plan — size from the money at risk, notional, margin, fees, break-even, up to three targets with the
    share closed at each, the average exit and the result in R and in money. Drag the entry, the stop or the target on
@@ -133,6 +133,8 @@
   if (['linear', 'inverse', 'spot'].indexOf(ACC.contract) < 0) delete ACC.contract; if (['isolated', 'cross'].indexOf(ACC.marginMode) < 0) delete ACC.marginMode;
   function acc(k, d) { return isFinite(ACC[k]) ? +ACC[k] : d; }
   function saveAcc() { S.set('ek_pro_acct', ACC); }
+  /* the account settings are one set for the plan card and the risk centre (risk.js) — Omid Dabbaghchi Mokri */
+  P.acct = { get: function (k) { return ACC[k]; }, set: function (k, v) { if (ACC[k] === v) return; if (v == null || (typeof v === 'number' && !isFinite(v))) delete ACC[k]; else ACC[k] = v; saveAcc(); } };
   function plans() { return P.planClean(S.get('ek_pro_plans', []), A.SYM_RE); }
   function savePlans(L) { S.set('ek_pro_plans', L.slice(0, 200)); }
   /* add a plan from elsewhere (ODM): 'dup' when the same open plan is already saved */

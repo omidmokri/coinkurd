@@ -273,6 +273,9 @@
     if (c === 'BTC' || c === 'ETH' || c === 'BNB') { if (t) { var v = closeOf(c, Math.floor(t / 86400)); if (v > 0) return v; if (HIST[c] || t < nowS() - 172800) return null; } var k = P.tickers.d[c]; return k && k.c > 0 ? k.c : null; }
     var R = P.quoteRate && P.quoteRate(c), r = R ? R.at(t || Date.now() / 1000) : null; return r > 0 ? 1 / r : null;
   }
+  /* the currencies, for the risk centre too */
+  P.money = { rate: rate, quote: quote, name: cName, label: cl, list: function (first) { var top = ['USDT', 'USD', 'IRT', homeCur(), 'EUR'].concat(first || []).filter(function (x, i, a) { return a.indexOf(x) === i; }); return top.concat(curs().filter(function (x) { return top.indexOf(x) < 0; })); },
+    load: function (c) { if (c === 'USDT') return Promise.resolve(true); if (/^(BTC|ETH|BNB)$/.test(c)) return Promise.resolve(!!rate(c, 0)); return P.quoteRate ? P.quoteRate(c).load().then(function () { return true; }) : Promise.reject(new Error('no rate')); } };
   function env(l) { return { base: l.cur, rate: rate, quote: quote, now: nowS() }; }
   /* the price of now; when no list has one, the last daily close, with its own age */
   function tick(s) {
@@ -380,7 +383,7 @@
         '<div class="pm-foleft">' + b(leftText) + '</div><div class="pm-dtabs" role="tablist">' + ['hold', 'tx', 'perf', 'alloc'].map(function (k) { return '<button type="button" role="tab" class="pm-dtab' + (k === tab ? ' on' : '') + '" aria-selected="' + (k === tab) + '" data-tab="' + k + '">' + esc(T('pf_t_' + k)) + '</button>'; }).join('') + '</div><div class="pm-fobody"></div>' :
         '<div class="pm-foempty">' + A.ic('wallet') + '<b>' + esc(T('pf_empty')) + '</b><p>' + esc(T('pf_emptyWhy')) + '</p><div class="pm-row"><button type="button" class="pm-btn pri" data-a="add">' + A.ic('plus') + '<span>' + esc(T('pf_first')) + '</span></button><button type="button" class="pm-btn" data-a="imp">' + esc(T('pf_import')) + '</button></div></div>');
     $('.pm-fopick span', OPEN).textContent = nameOf(l);
-    var sel = $('[data-a="cur"]', OPEN), top = ['USDT', 'USD', 'IRT', homeCur(), 'EUR'].filter(function (x, i, a) { return a.indexOf(x) === i; }); top.concat(curs().filter(function (x) { return top.indexOf(x) < 0; })).forEach(function (x) { sel.appendChild(new Option(cName(x), x)); }); sel.value = c;
+    var sel = $('[data-a="cur"]', OPEN); P.money.list().forEach(function (x) { sel.appendChild(new Option(cName(x), x)); }); sel.value = c;
     sel.onchange = function () { var v = sel.value; sel.blur(); change(function (B) { B.lists.forEach(function (x) { if (x.id === l.id) { x.cur = v; x.u = Date.now(); } }); if (!B.lists.some(function (x) { return x.id === l.id; })) B.lists[0].cur = v; }); };
     $$('[data-a="add"]', OPEN).forEach(function (x) { x.onclick = function () { if (!F) F = blank(); demand(); redraw(); }; });
     var u = $('[data-a="undo"]', OPEN); u.disabled = !UNDO.length; u.onclick = undo;
@@ -486,7 +489,7 @@
       '<div class="pm-fosum"></div><div class="pm-foerr" role="alert"></div><div class="pm-row"><button class="pm-btn pri" type="submit">' + esc(T(f.id ? 'pf_saveEdit' : 'pf_save')) + '</button><button type="button" class="pm-btn" data-x>' + esc(T('cancel')) + '</button></div></form>';
     var fm = $('form', OPEN); $('.pm-fofh small', fm).textContent = nameOf(l);
     ['q', 'p', 'f', 'd', 'h', 'n'].forEach(function (k) { if (fm[k]) fm[k].value = f[k]; }); fm.d.max = local(nowS()).slice(0, 10);
-    if (fm.c) { ['USDT', 'USD', 'IRT', l.cur, homeCur()].concat(curs()).filter(function (x, i, a) { return a.indexOf(x) === i; }).forEach(function (x) { fm.c.appendChild(new Option(cName(x), x)); }); fm.c.value = f.c; }
+    if (fm.c) { P.money.list([l.cur]).forEach(function (x) { fm.c.appendChild(new Option(cName(x), x)); }); fm.c.value = f.c; }
     function read() { ['q', 'p', 'f', 'd', 'h', 'n', 'c'].forEach(function (k) { if (fm[k]) f[k] = fm[k].value; }); }
     function auto() {                                         /* the price: filled in from the market until the visitor types one, and it says where it is from */
       if (!trade || !f.auto) return; var t = whenOf(f), k = P.tickers.d[f.s];
