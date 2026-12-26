@@ -1,18 +1,15 @@
-# Omid Dabbaghchi Mokri: the long runs of the last minutes, and whether the engine answers a reader that is not the site
-import sys, os, json, time, requests
+# Omid Dabbaghchi Mokri: gold on the engine: candles, tables, codes; the reader's etag (nothing is sent)
+import sys, os, json, time, requests, collections
 sys.path.insert(0, "scripts"); import bot_signals as B
-os.makedirs("out", exist_ok=True); U = B.ENGINES[0]
-seen = {}; t0 = time.time()
-while time.time() - t0 < 45:
-    d = requests.get(U + "state", headers=dict(B.UA), timeout=20).json()
-    for x in d["deep"]["last"]: seen[tuple(map(str, x))] = x
-    time.sleep(11)
-print("lanes", json.dumps(d["deep"]["page"]["lanes"]), "look", d["deep"]["look"], "checked", d["deep"]["checked"], "wait", d["deep"]["wait"], "sig", d["deep"]["sig"], "late", d["deep"]["sigLate"], "ms", json.dumps(d["deep"]["ms"]))
-for x in sorted(seen.values(), key=lambda x: x[0]): print(time.strftime("%H:%M:%S", time.gmtime(x[0])), x[1:])
-for i, s, tf in ((B.RSI, "SOL", "1h"), (B.MOKRI, "BTC", "15m"), (B.EAGLE, "TRX", "1d")):
-    for h in ({}, {"origin": B.SITE}):
-        r = requests.get(U + "scene/" + i, params={"s": s, "tf": tf}, headers=dict(B.UA, **h), timeout=30); print(i, s, tf, h, r.status_code, len(r.content), r.json().get("a"))
-r = requests.get(U + "scene/" + B.ROJ, params={"s": "FX_XAUUSD", "tf": "1h"}, headers=B.UA, timeout=30); d = r.json(); print("gold", r.status_code, list(d), len(d.get("x") or []), d.get("a"), (d.get("TR") or [])[-2:])
-for i in (B.RSI, B.ROJ, B.MOKRI, B.EAGLE):
-    for tf in ("15m", "1h", "4h", "1d", "1w"):
-        d = requests.get(U + "scene/" + i, params={"s": "FX_XAUUSD", "tf": tf}, headers=B.UA, timeout=30).json(); a = d.get("a"); print("gold", i, tf, len(d.get("x") or []), a and time.strftime("%m-%d %H:%M", time.gmtime(a)), len(d.get("TR") or []), [(t["ei"], time.strftime("%m-%d %H:%M", time.gmtime(t["et"])), t["ep"], t.get("xp")) for t in (d.get("TR") or [])[-2:]], d.get("queued"))
+os.makedirs("out", exist_ok=True); U = B.ENGINES[0]; T = lambda t: time.strftime("%a %m-%d %H:%M", time.gmtime(t))
+for tf in ("15m", "1h", "4h", "1d", "1w"):
+    r = requests.get(U + "candles", params={"s": "FX_XAUUSD", "tf": tf}, headers=dict(B.UA, origin=B.SITE), timeout=30); d = r.json(); k = d.get("k") or d.get("r") or []
+    print("candles", tf, r.status_code, list(d)[:6], len(k), [(T(q[0]), q[1:7]) for q in k[-3:]])
+def tab(sc): return [str(c.get("t") if isinstance(c, dict) else c)[:40] for t in (sc.get("T") or [])[:2] for c in (t.get("c") or [])][:70]
+for s, tf in (("FX_XAUUSD", "1h"), ("FX_XAUUSD", "4h"), ("FX_XAUUSD", "1d"), ("BTC", "1h"), ("UNI", "4h"), ("INJ", "4h"), ("PAXG", "4h")):
+    r = requests.get(U + "scene/" + B.MOKRI, params={"s": s, "tf": tf}, headers=B.UA, timeout=30); d = r.json(); tr = d.get("TR") or []
+    print("\nMOKRI", s, tf, r.status_code, r.headers.get("etag"), d.get("a") and T(d["a"]), len(tr), collections.Counter(str(t["ei"]).rstrip("0123456789") + "/" + str(t.get("ec")) for t in tr).most_common(8), "keys", list(d), json.dumps(d.get("T"), ensure_ascii=False)[:1500])
+    e = r.headers.get("etag")
+    if e: q = requests.get(U + "scene/" + B.MOKRI, params={"s": s, "tf": tf}, headers=dict(B.UA, **{"if-none-match": e}), timeout=30); print("again", q.status_code, len(q.content))
+for i in (B.RSI, B.ROJ): 
+    d = requests.get(U + "scene/" + i, params={"s": "FX_XAUUSD", "tf": "4h"}, headers=B.UA, timeout=30).json(); print(i, json.dumps(d.get("T"), ensure_ascii=False)[:900])
