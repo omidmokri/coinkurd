@@ -1965,6 +1965,7 @@
         var w2 = Math.max(20, r2.to - r2.from); try { ts2.setVisibleLogicalRange({ from: n2 + 5 - w2, to: n2 + 5 }); } catch (e) { }
       });
     }
+    (window.__rl=window.__rl||[]).push([Math.round(performance.now()),this.cfg.sym,Math.round(r.from),Math.round(r.to),this.disp.length,(new Error()).stack.split('\n').slice(2,9).map(function(x){return (x.match(/at (\S+)/)||[])[1]+(x.match(/:\d+:\d+/)||[''])[0]}).join('<')]);
     if (r.from < 40 && this.feed && !this.feed.full && !this.feed.busy) this.feed.more();
     if (st.sync.time && !syncing && st.active === this.i) syncTime(this);
     this.ovl.update();
