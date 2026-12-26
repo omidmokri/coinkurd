@@ -356,7 +356,7 @@ namespace Entekhab
         }
     }
 
-    /// <summary>file checks: the fingerprint goes to entekhab's checker (MalwareBazaar, VirusTotal), the file itself stays here</summary>
+    /// <summary>file checks: the fingerprint goes to entekhab's checker (VirusTotal), the file itself stays here</summary>
     static class Files_
     {
         static readonly string[] Risky = "exe msi scr com bat cmd ps1 vbs vbe js jse wsf hta lnk dll jar iso img docm xlsm pptm doc xls rtf pdf zip rar 7z apk".Split(' ');

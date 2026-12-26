@@ -5,7 +5,7 @@
 # Run again any time: it only replaces what changed. Keys (Gemini, VirusTotal) are optional and typed later with
 #   entekhab-guard key gemini      /   entekhab-guard key virustotal
 set -euo pipefail
-COMMIT="66c6d297febb97b5f3bf6d368c6563348afa33bb"
+COMMIT="a3087ca5369aebd3325dbb283a3ec0cc18a43a69"
 DIR=/opt/entekhab/guard; IND=/opt/entekhab/indicators; SEC=/etc/entekhab/guard; RUID=10900
 say(){ echo; echo "== $*"; }; ok(){ echo "[ok] $*"; }; die(){ echo "[!!] $*"; exit 1; }
 exec 9>/run/entekhab-guard.lock; flock -n 9 || { echo "[..] another install is running; waiting"; flock 9; }
@@ -29,7 +29,7 @@ say "2/5 files"
 getent passwd "$RUID" >/dev/null || useradd -r -u "$RUID" -U -M -d /nonexistent -s /usr/sbin/nologin entekhab-runner
 mkdir -p "$DIR" "$SEC"; chown "$RUID:$RUID" "$SEC"; chmod 700 "$SEC"; cd "$DIR"
 get(){ curl -fsSL "https://raw.githubusercontent.com/omidmokri/coinkurd/$COMMIT/server/guard/$1" -o "$1.new"; echo "$2  $1.new" | sha256sum -c --quiet || die "$1 did not match its checksum"; mv "$1.new" "$1"; }
-get guard.mjs 32fdd7da34125617a1dd01c80e5b8b2b5bfa545c9ee73a1e730dd8ec2eb626ec
+get guard.mjs c6758d24934f45086010e84f57260f9bacaac1fe75704709102b16c5d39ce09e
 get docker-compose.yml 08c9bf580d793b9f951aa9d403b781dc19a2e261c59fe25f79d5a410a2c7275d
 get guard.caddy 45ae8592351ab83fdef90baae1f3aef3ad0341b04593e1e79f049d36a21beaa4
 chmod 644 guard.mjs docker-compose.yml guard.caddy
@@ -65,5 +65,10 @@ HLP
 chmod 755 /usr/local/bin/entekhab-guard
 O=""; for _ in $(seq 1 24); do O=$(curl -fs -m 10 "https://guard.$SITE_HOST/guard/health" || true); [ -n "$O" ] && break; sleep 5; done
 [ -n "$O" ] || { docker logs --tail 15 entekhab-guard; die "https://guard.$SITE_HOST/guard/health does not answer yet"; }
-ok "scam checker answers: $O"
+ok "scam checker answers"
+# the lists of scam sites arrive after the start; the older service ran out of memory right here and started over and over
+N=0; for _ in $(seq 1 48); do O=$(curl -fs -m 10 "https://guard.$SITE_HOST/guard/health" || true); N=$(grep -oP '"lists":\{\K[^}]*' <<<"$O" | grep -oP ':\K[0-9]+' | awk '{n+=$1} END {print n+0}' || echo 0); [ "${N:-0}" -gt 100000 ] && break; sleep 5; done
+R=$(docker inspect -f '{{.RestartCount}}' entekhab-guard)
+[ "${N:-0}" -gt 100000 ] && [ "$R" = 0 ] || { echo "$O"; docker logs --tail 15 entekhab-guard; die "the lists did not load (names: ${N:-0}, restarts: $R)"; }
+ok "lists loaded: $N names, memory $(docker stats --no-stream --format '{{.MemUsage}}' entekhab-guard), restarts $R"
 echo; echo "=== done. Optional keys (hidden typing): ssh -t root@<server> 'entekhab-guard key gemini'  and  'entekhab-guard key virustotal' ==="

@@ -21,7 +21,7 @@ namespace Entekhab
     ///    named "Entekhab block: …"); Windows asks for the administrator's consent each time (UAC), and allowing the
     ///    program again removes exactly those two rules. Of the rest of the firewall only the on/off of a kind of network
     ///    can be changed, and only when the person asks. The rules keep working when this app is closed or uninstalled (they can also be removed in Windows Defender Firewall).
-    ///  • File check: only the file's SHA-256 fingerprint is sent to entekhab's checker (MalwareBazaar + VirusTotal);
+    ///  • File check: only the file's SHA-256 fingerprint is sent to entekhab's checker (VirusTotal);
     ///    the file never leaves the computer.
     /// </summary>
     static class Sec
