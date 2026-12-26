@@ -17,7 +17,7 @@ concurrency:
 jobs:
   forecast:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40   # 9 to 13 minutes, twice in three days over 25 on a slow runner: cut off at its last step, the forecasts were lost (Omid Dabbaghchi Mokri, 2026-12-26)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
