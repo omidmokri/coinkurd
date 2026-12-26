@@ -144,7 +144,7 @@
     A.menu(anchor, items);
   }
   function offChart(id) { var a = A.active(); a.cfg.inds = a.cfg.inds.filter(function (x) { return x.id !== id; }); a.indsChanged(); head(); }
-  function del(id, done) { var s = U.get(id); if (!s) return; A.confirm(T('pe_del'), T('pe_delQ', { n: s.name }) + (U.signed() ? ' ' + T('pe_delAcc') : ''), function () { A.dropScript(id); if (V.id === id) load('', NEW_IND); log('i', T('pe_deletedN', { n: s.name })); if (done) done(); }, T('pe_delY')); }
+  function del(id, done) { var s = U.get(id); if (!s) return; A.confirm(T('pe_del'), T('pe_delQ', { n: s.name }) + (U.signed() ? ' ' + T('pe_delAcc') : ''), function () { var was = V.id === id; A.dropScript(id); if (was) load('', NEW_IND); log('i', T('pe_deletedN', { n: s.name })); if (done) done(); }, T('pe_delY')); }
   function rename(id, done) { var s = U.get(id); if (!s) return; A.ask(T('pe_rename'), s.name, function (v) { if (!v || v === s.name) { if (done) done(); return; } var r = U.put(id, { name: U.freeName(v, id) }); if (!r.ok) fault(r.why); else { A.cells().forEach(function (c) { if (c.cfg.inds.some(function (x) { return x.id === id; })) c.legend(); }); head(); } if (done) done(); }); }
   function saveAs() {
     var c = cur(), src = view.ta.value; A.ask(T('pe_saveAs'), U.freeName((c ? c.name : titleOf(src)) || T('pe_untitled')), function (v) { if (!v) return; store(null, U.freeName(v), src, function (id) { log('o', T('pe_savedN', { n: U.get(id).name })); }); });
@@ -155,11 +155,11 @@
     var f = h('<div class="pm-pelist"><input class="pm-in" type="search"><div class="pm-pels" role="list"></div><p class="pm-note"></p></div>'), q = $('input', f), box = $('.pm-pels', f); q.placeholder = T('pe_open'); q.setAttribute('aria-label', T('pe_open'));
     function row(s) {
       var r = h('<div class="pm-pelr' + (s.id === V.id ? ' on' : '') + '" role="listitem"><button type="button" class="pm-pelo">' + ic(s.kind === 'str' ? 'bt' : 'fx') + '<span><b><bdi></bdi></b><small></small></span></button><button type="button" class="pm-ib" data-a="ren">' + ic('edit') + '</button><button type="button" class="pm-ib" data-a="del">' + ic('trash') + '</button></div>');
-      $('bdi', r).textContent = s.name; $('small', r).textContent = A.fmtT(Math.floor(s.u / 1000)) + ' · ' + T(ST[U.where(s.id)] || 'pe_sHere') + (s.copy ? ' · ' + T('pe_twin') : ''); $('[data-a="ren"]', r).title = T('pe_rename'); $('[data-a="del"]', r).title = T('pe_del'); $('[data-a="ren"]', r).setAttribute('aria-label', T('pe_rename') + ' ' + s.name); $('[data-a="del"]', r).setAttribute('aria-label', T('pe_del') + ' ' + s.name);
+      $('bdi', r).textContent = s.name; $('small', r).textContent = '\u2066' + A.fmtT(Math.floor(s.u / 1000)) + '\u2069 · ' + T(ST[U.where(s.id)] || 'pe_sHere') + (s.copy ? ' · ' + T('pe_twin') : ''); $('[data-a="ren"]', r).title = T('pe_rename'); $('[data-a="del"]', r).title = T('pe_del'); $('[data-a="ren"]', r).setAttribute('aria-label', T('pe_rename') + ' ' + s.name); $('[data-a="del"]', r).setAttribute('aria-label', T('pe_del') + ' ' + s.name);
       $('.pm-pelo', r).onclick = function () { A.closeModal(); if (s.id !== V.id) leave(function () { load(s.id); }); }; $('[data-a="ren"]', r).onclick = function () { A.closeModal(); rename(s.id, openList); }; $('[data-a="del"]', r).onclick = function () { A.closeModal(); del(s.id, openList); }; return r;
     }
     function paintL() { var t = q.value.trim().toLowerCase(), L = U.list().filter(function (s) { return !t || s.name.toLowerCase().indexOf(t) >= 0; }); box.innerHTML = ''; L.forEach(function (s) { box.appendChild(row(s)); }); if (!L.length) { var e = h('<p class="pm-empty"></p>'); e.textContent = T('pe_none'); box.appendChild(e); } }
-    q.oninput = paintL; q.onkeydown = function (e) { e.stopPropagation(); if (e.key === 'Enter') { var b = $('.pm-pelo', box); if (b) b.click(); } };
+    q.oninput = paintL; q.onkeydown = function (e) { if (e.key === 'Escape') return; e.stopPropagation(); if (e.key === 'Enter') { var b = $('.pm-pelo', box); if (b) b.click(); } };
     $('.pm-note', f).textContent = U.signed() ? T('pe_acc') : T('pe_guestL'); paintL(); A.modal(T('pe_open'), f, { wide: true }); setTimeout(function () { q.focus(); }, 40);
   }
   function ref() {

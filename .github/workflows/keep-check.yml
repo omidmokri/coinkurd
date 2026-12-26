@@ -97,8 +97,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: "20" }
-      - run: node tests/test_pine_vm.js && node --test cloudflare/account/test/merge.test.mjs
+        with: { node-version: "22" }
+      - run: node tests/test_pine_vm.js && node --experimental-sqlite --test cloudflare/account/test/merge.test.mjs cloudflare/account/test/scripts.test.mjs
       - name: Install Playwright (uses the runner's own Chrome)
         env: { PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1" }
         run: mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm install --no-audit --no-fund playwright@1.63.0
