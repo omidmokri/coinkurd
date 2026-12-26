@@ -58,7 +58,7 @@ jobs:
     if: contains(needs.plan.outputs.what, 'app')
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    strategy: { fail-fast: false, matrix: { v: [ { n: a, api: 35, gpu: swangle_indirect }, { n: b, api: 34, gpu: swangle_indirect }, { n: c, api: 35, gpu: lavapipe } ] } }
+    strategy: { fail-fast: false, matrix: { v: [ { n: a, api: 35, gpu: lavapipe }, { n: b, api: 34, gpu: lavapipe }, { n: c, api: 35, gpu: lavapipe } ] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -90,6 +90,7 @@ jobs:
             for i in $(seq 1 60); do [ "$(adb -s $d shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && adb -s $d shell pm list packages 2>/dev/null | grep -q webview && break; sleep 4; done
             adb -s $d shell settings put system screen_off_timeout 1800000; adb -s $d shell input keyevent 82; adb -s $d shell settings put system font_scale 1.0; adb -s $d shell settings put global animator_duration_scale 0; adb -s $d shell settings put global window_animation_scale 0; adb -s $d shell settings put global transition_animation_scale 0; adb -s $d shell settings put secure show_ime_with_hard_keyboard 0; adb -s $d shell settings put secure long_press_timeout 1500
             adb -s $d shell cmd bluetooth_manager enable || adb -s $d shell svc bluetooth enable
+            adb -s $d shell "echo '_ --force-gpu-mem-available-mb=700' > /data/local/tmp/webview-command-line; chmod 644 /data/local/tmp/webview-command-line"
             adb -s $d install -r /tmp/app.apk; adb -s $d shell dumpsys webviewupdate | grep -i "current" | head -2; echo "$d ready"
           done
       - name: Film

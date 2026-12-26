@@ -67,8 +67,8 @@ async function walletOn(d) {
 async function make(d, n, pre) {
   await press(d, pre + '-tab-send', find('.ch-wtabs button', 'ارسال'), { scroll: 'center' });
   await rect(d, find(W + 'input[type=number]'), 'center'); await shot(d, pre + '-amount0', { box: await rect(d, find(W + 'input[type=number]')) });
-  await type(d, find(W + 'input[type=number]'), String(n)); await press(d, pre + '-amount', wbtn('ساخت توکن'), { wait: 500 });
-  const had = (await store(d)).sent.length; await until(async () => (await store(d)).sent.length > had, 60000, 'token'); await sleep(1500);
+  await type(d, find(W + 'input[type=number]'), String(n)); const had = (await store(d)).sent.length; await press(d, pre + '-amount', wbtn('ساخت توکن'), { wait: 500 });
+  await until(async () => (await store(d)).sent.length > had, 60000, 'token'); await sleep(1500);
   await rect(d, find(W + '.ch-wcode'), 'center'); await shot(d, pre + '-token', { box: await rect(d, find(W + '.ch-wcode')) });
   await rect(d, wbtn('پس گرفتن'), 'center'); await shot(d, pre + '-list', { back: await rect(d, wbtn('پس گرفتن')), row: await rect(d, find(W + '.ch-wrow', 'پس گرفتن')) });
 }
