@@ -7,6 +7,7 @@ language codes Google reads (seo_hreflang.py), sitemap dates (seo_lastmod.py) an
 Run: python3 tests/test_seo_small.py"""
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -181,6 +182,44 @@ def old_addresses(tmp):
     check("old address: a second run changes nothing", OA.main(tmp, old) == (done, left))
 
 
+def left_with_the_market(tmp):
+    """scripts/seo_old_addresses.py gone(): a page that dropped off today's list leads to the closest one, and is remembered"""
+    import seo_old_addresses as OA
+    page = '<html lang="fa" dir="rtl"><head><title>امروز</title></head></html>'
+    today = ["compare/", "compare/btc-vs-eth/", "compare/xrp-vs-zec/", "compare/btc-vs-strk/", "compare/btc-vs-sol/", "dna/", "dna/btc/", "dna/eth/", "coins/", "coins/btc/", "coins/eth/", "coins/nvdab/"]
+    for x in today:
+        w(tmp, x + "index.html", page)
+    S = "https://entekhab.net"
+    first, OA.FIRST = OA.FIRST, ("2026-12-25", [])
+    urls = today + ["compare/zec-vs-xrp/", "compare/btc-vs-nvdab/", "dna/nvdab/", "dna/pepe/", "p/12/", "coins/BAD%22x/", "sectors/none/"]
+    live = {"sitemap.xml": "".join(f"<url><loc>{S}/{x}</loc></url>" for x in urls), OA.STATE: ""}
+    r = OA.gone(tmp, live.get, "2026-12-26")
+    to = lambda a: re.search(r'url=([^"]*)"', rd(tmp, a + "index.html")).group(1)                             # noqa: E731
+    check("left with the market: the pair the other way round, the coin's own page, or the list", to("compare/zec-vs-xrp/") == "/compare/xrp-vs-zec/" and to("compare/btc-vs-nvdab/") == "/compare/"
+          and to("dna/nvdab/") == "/coins/nvdab/" and to("dna/pepe/") == "/dna/")
+    check("left with the market: only these families, only plain names, and no forward without a page to lead to", sorted(r) == ["/compare/btc-vs-nvdab/", "/compare/zec-vs-xrp/", "/dna/nvdab/", "/dna/pepe/"]
+          and not any(os.path.exists(os.path.join(tmp, x)) for x in ("p", "sectors")))
+    check("left with the market: a page of today is not touched", rd(tmp, "compare/btc-vs-eth/index.html") == page)
+    # the next build: a fresh tree, the pair is back, and the published sitemap no longer names the ones that left
+    t2 = tmp + "2"
+    for x in today + ["compare/btc-vs-nvdab/"]:
+        w(t2, x + "index.html", page)
+    live2 = {"sitemap.xml": "".join(f"<url><loc>{S}/{x}</loc></url>" for x in today), OA.STATE: rd(tmp, OA.STATE)}
+    r2 = OA.gone(t2, live2.get, "2027-01-20")
+    check("left with the market: remembered by the next build with its first day; a page that is back is a page", r2 == {"/compare/zec-vs-xrp/": "2026-12-26", "/dna/nvdab/": "2026-12-26", "/dna/pepe/": "2026-12-26"}
+          and rd(t2, "compare/btc-vs-nvdab/index.html") == page and json.loads(rd(t2, OA.STATE))["u"] == r2)
+    check("left with the market: forgotten after its time", OA.gone(t2, live2.get, "2028-06-01") == {})
+    t3 = tmp + "3"
+    for x in ("dna/", "coins/"):
+        w(t3, x + "index.html", page)
+    many = {"sitemap.xml": "".join(f"<url><loc>{S}/dna/c{i}/</loc></url>" for i in range(20)), OA.STATE: ""}
+    check("left with the market: a whole family missing is a broken build, not the market", OA.gone(t3, many.get, "2026-12-26") == {} and not os.path.exists(os.path.join(t3, "dna", "c1")))
+    check("left with the market: nothing is written when the published site cannot be read", OA.gone(t3, lambda p: None) is None)
+    OA.FIRST = first
+    r = OA.gone(tmp, {"sitemap.xml": "", OA.STATE: ""}.get, "2026-12-26")
+    check("left with the market: the thirty that left before the builds remembered", len(first[1]) == 30 and all(OA.FAMILY.fullmatch(x) for x in first[1]) and r.get("/dna/hbar/") == "2026-12-25" and to("compare/nvdab-vs-doge/") == "/compare/")
+
+
 def main():
     tmp = tempfile.mkdtemp(prefix="seo_")
     try:
@@ -190,6 +229,7 @@ def main():
         dates(tmp)
         articles(tmp)
         old_addresses(os.path.join(tmp, "old"))
+        left_with_the_market(os.path.join(tmp, "gone"))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     print("\nall passed" if not FAILS else f"\n{len(FAILS)} failed")
