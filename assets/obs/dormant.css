@@ -17,6 +17,11 @@
 .dm-st b { font-size: 1.32rem; font-weight: 700; color: #eef1ff; line-height: 1.25; font-variant-numeric: tabular-nums }
 .dm-st small { font-size: .68rem; color: #7b86ad; direction: ltr; unicode-bidi: plaintext }
 
+/* the numbers above the chart come with the data: their rows' place is kept, by the width at which they break (Omid Dabbaghchi Mokri, 2026-12-26) */
+#dm-stats:empty { min-height: 105px }
+@media (max-width: 850px) { #dm-stats:empty { min-height: 202px } }
+@media (max-width: 535px) { #dm-stats:empty { min-height: 299px } }
+@media (max-width: 370px) { #dm-stats:empty { min-height: 492px } }
 .dm-leg { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 10px 14px 4px; font-size: .76rem; color: #a3aed8 }
 .dm-li { display: inline-flex; align-items: center; gap: 7px }
 .dm-li i { width: 14px; height: 10px; border-radius: 3px; flex: 0 0 auto }
