@@ -204,8 +204,10 @@
     var self = this, tf = this.tf, sec = IV[tf.base]; clearInterval(this.poller); this.poller = null;
     if (this.I.trad || !P.bankRows) return Promise.reject(new Error('none'));
     return P.bankRows(this.sym, sec, tf.ratio === 1 ? 1000 : Math.min(6000, 600 * tf.ratio), null).then(function (S) {
-      if (self.dead) return; var z = S.rows[S.rows.length - 1];
-      if (!z || !P._sameCoin(self.sym, z.c)) throw new Error('none');
+      var z = S.rows[S.rows.length - 1]; if (!z) throw new Error('none');
+      return P._sameCoin(self.sym, z.c).then(function () { return S; });
+    }).then(function (S) {
+      if (self.dead) return;
       self.base = S.rows; self.bank = true; self.stored = false; self.full = S.done; self.src = 'hyper'; self.err = null; self.at = S.last * 1000; self.state = 'snap';
       self.rebuild(); self.tell('reset'); self.tell('state');
       clearTimeout(self.retryT); self.retryT = setTimeout(function () { if (!self.dead && self.refs) { P.forget(HOST); self.start(); } }, 120000);

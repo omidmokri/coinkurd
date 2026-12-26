@@ -391,7 +391,10 @@
   }
   P.bankRows = bankRows;
   /* the same letters can be another coin elsewhere: a price far from the last one known here is not taken */
-  function sameCoin(sym, c) { var k = P._keep && P._keep.known && P._keep.known(sym), r = k && k[0] > 0 ? c / k[0] : 1; return r > 0.4 && r < 2.5; }
+  function sameCoin(sym, c) {
+    var K = P._keep; if (!K || !K.known) return Promise.resolve();
+    return K.load().then(function () { var k = K.known(sym), r = k && k[0] > 0 ? c / k[0] : 1; if (!(r > 0.4 && r < 2.5)) throw new Error('another coin'); });
+  }
   P._sameCoin = sameCoin;
 
   /* ---------------------------------------------------------------- a feed: one symbol + timeframe, shared by every chart that shows it */
@@ -625,8 +628,7 @@
     if (!E || !E.get || !bsec) return this.fromAlt(i + 1);
     return ifUp(id, function () { return E.get(self.sym, bsec, E.max || 300); }).then(function (rows) {
       if (!rows || !rows.length) throw new Error('empty');
-      if (E.snap && !sameCoin(self.sym, rows[rows.length - 1].c)) throw new Error('another coin');
-      return rows;
+      return E.snap ? sameCoin(self.sym, rows[rows.length - 1].c).then(function () { return rows; }) : rows;
     }).then(function (rows) {
       if (self.dead) return;
       self.tf = { id: tf.id, sec: tf.sec, base: 'x' + bsec, ratio: tf.sec / bsec, u: tf.u, n: tf.n, mon: tf.u === 'M' ? tf.n : undefined };

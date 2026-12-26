@@ -283,5 +283,5 @@
   P.feed = function () { var h = feed0.apply(P, arguments); if (h && h.feed) guard(h.feed); return h; };
 
   setTimeout(function () { last().catch(function () { }); }, 4000);      /* small; kept in the browser for a day the site itself does not answer */
-  P._keep = { K: K, SITE: SITE, look: look, save: save, fx: fxPrices, known: known };      /* for the tests */
+  P._keep = { K: K, SITE: SITE, look: look, save: save, fx: fxPrices, known: known, load: function () { return last().catch(function () { }).then(coins); } };      /* for the tests */
 })();
