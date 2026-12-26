@@ -1,0 +1,16 @@
+name: Scam checker probe (temporary)
+# Author: Omid Dabbaghchi Mokri. Reads the checker's public health page for a few minutes, to see whether it stays up.
+on:
+  push:
+    branches: ['security-*']
+    paths: ['.github/workflows/guard-probe.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - run: |
+          G=https://guard.77-216-236-152.sslip.io/guard
+          for i in $(seq 1 24); do date -u +%T; curl -s -m 12 -w ' [%{http_code} %{time_total}s]\n' $G/health | cut -c1-900; if [ $((i % 8)) = 1 ]; then curl -s -m 40 -o /tmp/p -w 'prefix %{http_code} %{size_download} %{time_total}s\n' $G/prefix; curl -s -m 12 -w ' hit [%{http_code}]\n' "$G/hit?p=00000000" | cut -c1-200; fi; sleep 12; done
