@@ -78,56 +78,77 @@ const OFFICIAL = new Set(Object.values(BRANDS).flat());
 const GENERIC = new Set(['gate', 'ledger', 'blockchain', 'phantom', 'tether', 'entekhab', 'aban', 'exir', 'telegram', 'okx', 'htx', 'mexc', 'lbank', 'coinex']);   /* plain words too: flagged only beside bait words */
 
 /* ---------- public lists (refresh every 6 h) ---------- */
-const L = { dom: new Map(), url: new Set(), addr: new Map(), allow: new Set(), fuzzy: [], at: 0, n: {} };
-function addDom(m, d, src) { d = String(d || '').trim().toLowerCase().replace(/^\*\./, '').replace(/^www\./, ''); if (!d || d.length > 253 || d.includes(' ')) return; const s = m.get(d); if (!s) m.set(d, src); else if (!s.includes(src)) m.set(d, s + ',' + src); }
+const L = { url: new Set(), addr: new Map(), allow: new Set(), fuzzy: [], at: 0, n: {} };
+/* v8 (2026-12-27): the lists are read line by line and kept only as SHA-256 fingerprints. Until v7 every download was held as
+   text, then as an array, then in a table, several times over; when the lists grew, that passed the 384 MB this service may
+   use and it was restarted again and again, with no lists at all. A name now costs 33 bytes for each source, once. */
+const NAMES = ['MetaMask', 'ScamSniffer', 'Phishing.Database', 'OpenPhish'], MOST = 3e6;
+const h32 = d => crypto.createHash('sha256').update(d).digest();
+const cleanDom = d => { d = String(d || '').trim().toLowerCase().replace(/^\*\./, '').replace(/^www\./, ''); return !d || d.length > 253 || d.includes(' ') ? '' : d; };
+class Bag {   /* fingerprints in blocks of 1 MB, so growing never copies */
+  constructor() { this.b = []; this.n = 0; }
+  add(d) { d = cleanDom(d); if (!d || this.n >= MOST) return; const at = this.n & 32767; if (!at) this.b.push(Buffer.allocUnsafe(1 << 20)); h32(d).copy(this.b[this.n >> 15], at * 32); this.n++; }
+}
 const SRC = {}, SRCERR = {};   /* each source's last good download, so one failed download never shrinks the lists */
-async function fetchSrc(name, url, opt, parse) {
-  const r = await get(url, opt); let v = null; try { v = r.body ? parse(r.body) : null; } catch { v = null; }
-  if (v && v.n) { SRC[name] = { ...v, at: Date.now() }; delete SRCERR[name]; } else { SRCERR[name] = r.status; console.log('list', name, 'failed', r.status, SRC[name] ? '(kept the last one)' : ''); }
-  return SRC[name] || null;
+const keep = (name, v, status) => { if (v && v.n) { SRC[name] = v; delete SRCERR[name]; } else { SRCERR[name] = status; console.log('list', name, 'failed', status, SRC[name] ? '(kept the last one)' : ''); } };
+async function eachLine(url, { ms, max }, fn) {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
+  try {
+    const r = await fetch(url, { signal: c.signal, headers: { 'user-agent': UA }, redirect: 'follow' }); if (!r.ok) return r.status;
+    const dec = new TextDecoder(); let rest = '', size = 0;
+    for await (const part of r.body) { size += part.length; if (size > max) { c.abort(); return 413; } const p = (rest + dec.decode(part, { stream: true })).split('\n'); rest = p.pop(); if (rest.length > 5000) rest = ''; for (const l of p) { const x = l.trim(); if (x && x[0] !== '#') fn(x); } }
+    if (rest.trim() && rest[0] !== '#') fn(rest.trim()); return 200;
+  } catch { return 0; } finally { clearTimeout(t); }
 }
-const lines = t => t.split('\n').map(x => x.trim()).filter(x => x && x[0] !== '#');
 async function loadLists() {
-  const dom = new Map(), url = new Set(), addr = new Map(), allow = new Set(); let fuzzy = [];
-  const mm = await fetchSrc('MetaMask', 'https://raw.githubusercontent.com/MetaMask/eth-phishing-detect/main/src/config.json', { ms: 45000 },
-    b => ({ d: (b.blacklist || []).map(String), w: (b.whitelist || []).map(String), f: (b.fuzzylist || []).map(String), n: (b.blacklist || []).length }));
-  if (mm) { mm.d.forEach(d => addDom(dom, d, 'MetaMask')); mm.w.forEach(d => allow.add(d.toLowerCase())); fuzzy = mm.f; }
-  const ssd = await fetchSrc('ScamSniffer', 'https://raw.githubusercontent.com/scamsniffer/scam-database/main/blacklist/domains.json', { ms: 45000 }, b => Array.isArray(b) ? { d: b.map(String), n: b.length } : null);
-  if (ssd) ssd.d.forEach(d => addDom(dom, d, 'ScamSniffer'));
-  const ssa = await fetchSrc('ScamSnifferAddr', 'https://raw.githubusercontent.com/scamsniffer/scam-database/main/blacklist/address.json', { ms: 45000 }, b => Array.isArray(b) ? { a: b.map(String), n: b.length } : null);
-  if (ssa) ssa.a.forEach(a => addr.set(a.toLowerCase(), 'ScamSniffer'));
-  const pdParse = b => { const d = lines(b); return { d, n: d.length }; };   /* the project's own download address first, its GitHub copy second */
-  let pd = await fetchSrc('Phishing.Database', 'https://phish.co.za/latest/phishing-domains-ACTIVE.txt', { ms: 180000, json: false, max: 120e6 }, pdParse);
-  if (SRCERR['Phishing.Database']) pd = await fetchSrc('Phishing.Database', 'https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/refs/heads/master/phishing-domains-ACTIVE.txt', { ms: 180000, json: false, max: 120e6 }, pdParse);
-  if (pd) pd.d.forEach(d => addDom(dom, d, 'Phishing.Database'));
-  for (const [name, u] of [['OpenPhish', 'https://openphish.com/feed.txt']]) {   /* URLhaus stopped free downloads (410 Gone) */
-    const x = await fetchSrc(name, u, { ms: 45000, json: false }, b => { const d = lines(b).filter(v => /^https?:\/\//.test(v)); return { d, n: d.length }; });
-    if (x) x.d.forEach(v => { url.add(v); try { addDom(dom, new URL(v).hostname, name); } catch { } });
+  let r = await get('https://raw.githubusercontent.com/MetaMask/eth-phishing-detect/main/src/config.json', { ms: 45000 }), v = null;
+  if (r.body && Array.isArray(r.body.blacklist)) { const bag = new Bag(); r.body.blacklist.forEach(d => bag.add(d)); v = { bag, n: bag.n, w: (r.body.whitelist || []).map(d => String(d).toLowerCase()), f: (r.body.fuzzylist || []).map(String) }; }
+  keep('MetaMask', v, r.status); r = v = null;
+  r = await get('https://raw.githubusercontent.com/scamsniffer/scam-database/main/blacklist/domains.json', { ms: 45000 });
+  if (Array.isArray(r.body)) { const bag = new Bag(); r.body.forEach(d => bag.add(d)); v = { bag, n: bag.n }; }
+  keep('ScamSniffer', v, r.status); r = v = null;
+  r = await get('https://raw.githubusercontent.com/scamsniffer/scam-database/main/blacklist/address.json', { ms: 45000 });
+  keep('ScamSnifferAddr', Array.isArray(r.body) ? { a: r.body.map(a => String(a).toLowerCase()), n: r.body.length } : null, r.status); r = null;
+  { const bag = new Bag(), st = await eachLine('https://phish.co.za/latest/phishing-domains-ACTIVE.txt', { ms: 240000, max: 200e6 }, d => bag.add(d)); keep('Phishing.Database', st === 200 && bag.n ? { bag, n: bag.n } : null, st); }
+  { const bag = new Bag(), url = new Set(), st = await eachLine('https://openphish.com/feed.txt', { ms: 45000, max: 20e6 }, x => { if (/^https?:\/\//.test(x) && url.size < 1e5) { url.add(x); try { bag.add(new URL(x).hostname); } catch { } } }); keep('OpenPhish', st === 200 && url.size ? { bag, url, n: url.size } : null, st); }   /* URLhaus stopped free downloads (410 Gone) */
+  { const d = new Set(), st = await eachLine('https://bazaar.abuse.ch/export/txt/sha256/recent/', { ms: 60000, max: 30e6 }, x => { x = x.toLowerCase(); if (/^[0-9a-f]{64}$/.test(x) && d.size < 2e5) d.add(x); }); keep('MalwareBazaar', st === 200 && d.size ? { d, n: d.size } : null, st); if (d.size) MB = d; }
+  const mm = SRC.MetaMask || { w: [], f: [] }, adr = SRC.ScamSnifferAddr;
+  L.allow = new Set(mm.w); L.fuzzy = mm.f; L.url = (SRC.OpenPhish || {}).url || new Set(); L.addr = new Map((adr ? adr.a : []).map(a => [a, 'ScamSniffer']));
+  await buildHashes(); L.at = Date.now(); L.n = { domains: L.hb ? L.hb.length / 32 : 0, urls: L.url.size, addresses: L.addr.size }; L.src = Object.fromEntries(Object.entries(SRC).map(([k, x]) => [k, x.n]));
+  console.log('lists', JSON.stringify(L.n), JSON.stringify(L.src), Math.round(process.memoryUsage().rss / 1048576) + ' MB');
+}
+/* every listed name's SHA-256, sorted, and beside it which lists name it. The checker looks names up here, and so does the
+   browser extension: it keeps only the first 4 bytes of each and asks for the full hashes behind one 4-byte prefix when a
+   visited site matches, so the server never learns which site the reader opened (thousands of names share a prefix). */
+async function buildHashes() {
+  const bags = NAMES.map((k, i) => [SRC[k] && SRC[k].bag, 1 << i]).filter(b => b[0]), total = bags.reduce((a, b) => a + b[0].n, 0); if (!total) return;
+  const skip = new Set([...OFFICIAL, ...L.allow].map(d => h32(d).toString('hex'))), at = new Uint32Array(65537), hb = Buffer.allocUnsafe(total * 32), sb = Buffer.allocUnsafe(total), one = Buffer.allocUnsafe(32), rest = () => new Promise(r => setImmediate(r));
+  const each = async f => { for (const [g, bit] of bags) for (let i = 0; i < g.n; i++) { f(g.b[i >> 15], (i & 32767) * 32, bit); if (!(i & 65535)) await rest(); } };
+  await each((b, o) => { at[b.readUInt16BE(o) + 1]++; }); for (let i = 0; i < 65536; i++) at[i + 1] += at[i];   /* first into 65,536 drawers by the first two bytes */
+  const put = at.slice(); await each((b, o, bit) => { const p = put[b.readUInt16BE(o)]++; b.copy(hb, p * 32, o, o + 32); sb[p] = bit; });
+  let m = 0;                                                                                                      /* then each drawer in order, and doubles into one */
+  for (let k = 0; k < 65536; k++) {
+    const a = at[k], z = at[k + 1];
+    for (let i = a + 1; i < z; i++) { hb.copy(one, 0, i * 32, i * 32 + 32); const bit = sb[i]; let j = i; while (j > a && one.compare(hb, (j - 1) * 32, j * 32) < 0) { hb.copy(hb, j * 32, (j - 1) * 32, j * 32); sb[j] = sb[j - 1]; j--; } one.copy(hb, j * 32); sb[j] = bit; }
+    for (let i = a; i < z; i++) { if (m && hb.compare(hb, i * 32, i * 32 + 32, (m - 1) * 32, m * 32) === 0) { sb[m - 1] |= sb[i]; continue; } if (m !== i) { hb.copy(hb, m * 32, i * 32, i * 32 + 32); sb[m] = sb[i]; } m++; }
+    if (!(k & 2047)) await rest();
   }
-  const mbs = await fetchSrc('MalwareBazaar', 'https://bazaar.abuse.ch/export/txt/sha256/recent/', { ms: 60000, json: false, max: 30e6 },
-    b => { const d = lines(b).map(x => x.toLowerCase()).filter(x => /^[0-9a-f]{64}$/.test(x)); return { d, n: d.length }; });
-  if (mbs) MB = new Set(mbs.d);
-  if (dom.size || addr.size) { L.dom = dom; L.url = url; L.addr = addr; L.allow = allow; L.fuzzy = fuzzy; L.at = Date.now(); L.n = { domains: dom.size, urls: url.size, addresses: addr.size }; L.src = Object.fromEntries(Object.entries(SRC).map(([k, v]) => [k, v.n])); buildHashes(); }
-  console.log('lists', JSON.stringify(L.n), JSON.stringify(L.src || {}));
+  let n = 0; const pre = Buffer.allocUnsafe(m * 4); let q = 0, prev = -1;
+  for (let i = 0; i < m; i++) { if (skip.has(hb.toString('hex', i * 32, i * 32 + 32))) continue; if (n !== i) { hb.copy(hb, n * 32, i * 32, i * 32 + 32); sb[n] = sb[i]; } const p = hb.readUInt32BE(n * 32); if (p !== prev) { pre.writeUInt32BE(p, q * 4); q++; prev = p; } n++; if (!(i & 131071)) await rest(); }
+  const small = n * 32 < hb.length * 0.9; L.hb = small ? Buffer.from(hb.subarray(0, n * 32)) : hb.subarray(0, n * 32); L.sb = small ? Buffer.from(sb.subarray(0, n)) : sb.subarray(0, n);
+  L.pre = pre.subarray(0, q * 4).toString('base64'); L.preN = q; L.preAt = Date.now();
 }
-/* for the browser extension's guard: SHA-256 of every listed domain, sorted. The extension keeps only the first 4 bytes
-   of each and asks for the full hashes behind one 4-byte prefix when a visited site matches, so the server never learns
-   which site the reader opened (it only sees a prefix that thousands of names share). */
-function buildHashes() {
-  const hs = []; for (const d of L.dom.keys()) if (!OFFICIAL.has(d) && !L.allow.has(d)) hs.push(crypto.createHash('sha256').update(d).digest());
-  hs.sort(Buffer.compare); const all = Buffer.concat(hs), out = []; let last = null;
-  for (let i = 0; i < all.length; i += 32) { const h = all.subarray(i, i + 32); if (!last || !h.equals(last)) out.push(h); last = h; }
-  L.hb = Buffer.concat(out); const n = out.length, pre = Buffer.alloc(n * 4); let m = 0, prev = -1;
-  for (let i = 0; i < n; i++) { const p = L.hb.readUInt32BE(i * 32); if (p !== prev) { pre.writeUInt32BE(p, m * 4); m++; prev = p; } }
-  L.pre = pre.subarray(0, m * 4).toString('base64'); L.preN = m; L.preAt = Date.now();
-}
+function firstAt(p) { const hb = L.hb; let lo = 0, hi = hb.length / 32; while (lo < hi) { const mid = (lo + hi) >> 1; if (hb.readUInt32BE(mid * 32) < p) lo = mid + 1; else hi = mid; } return lo; }
 function hashesFor(p) {   /* binary search on the sorted hashes for one 4-byte prefix */
-  const hb = L.hb; if (!hb) return []; const n = hb.length / 32; let lo = 0, hi = n;
-  while (lo < hi) { const mid = (lo + hi) >> 1; if (hb.readUInt32BE(mid * 32) < p) lo = mid + 1; else hi = mid; }
-  const out = []; for (let i = lo; i < n && hb.readUInt32BE(i * 32) === p && out.length < 64; i++) out.push(hb.subarray(i * 32, i * 32 + 32).toString('hex'));
+  const hb = L.hb; if (!hb) return []; const n = hb.length / 32, out = [];
+  for (let i = firstAt(p); i < n && hb.readUInt32BE(i * 32) === p && out.length < 64; i++) out.push(hb.toString('hex', i * 32, i * 32 + 32));
   return out;
 }
-function listed(host) { const p = host.split('.'); for (let i = 0; i < p.length - 1; i++) { const d = p.slice(i).join('.'); const s = L.dom.get(d); if (s) return s; } return ''; }
+function listed(host) {   /* the names of the lists that hold this site or a site above it, '' when none does */
+  const hb = L.hb; if (!hb) return ''; const p = host.split('.'), n = hb.length / 32;
+  for (let i = 0; i < p.length - 1; i++) { const h = h32(p.slice(i).join('.')), k = h.readUInt32BE(0); for (let j = firstAt(k); j < n && hb.readUInt32BE(j * 32) === k; j++) if (h.compare(hb, j * 32, j * 32 + 32) === 0) return NAMES.filter((_, b) => L.sb[j] & (1 << b)).join(','); }
+  return '';
+}
 
 /* ---------- checks ---------- */
 async function rdapAge(dom) {
@@ -385,7 +406,7 @@ export function handle(req, res) {
   const send = (code, body) => { if (res.headersSent) return; res.writeHead(code, cors(o)); res.end(JSON.stringify(body)); };
   const path = (req.url || '').split('?')[0], kind = (/^\/guard\/(url|addr|text|file|hashes|seen)$/.exec(path) || [])[1];
   if (req.method === 'OPTIONS') { res.writeHead(204, cors(o)); return res.end(); }
-  if (path === '/guard/health' && req.method === 'GET') return send(200, { ok: true, v: 7, lists: L.n, mb: MB.size, hq: HQ.length, vtToday: vtN, src: L.src || {}, srcErr: SRCERR, listsAt: L.at ? new Date(L.at).toISOString() : null, ai: !!GEMINI, aiErr: AIERR || null, vt: !!VT });
+  if (path === '/guard/health' && req.method === 'GET') return send(200, { ok: true, v: 8, rss: Math.round(process.memoryUsage().rss / 1048576), lists: L.n, mb: MB.size, hq: HQ.length, vtToday: vtN, src: L.src || {}, srcErr: SRCERR, listsAt: L.at ? new Date(L.at).toISOString() : null, ai: !!GEMINI, aiErr: AIERR || null, vt: !!VT });
   if (req.method === 'GET' && (path === '/guard/prefix' || path === '/guard/hit')) {   /* public list data for the extension: any origin */
     const pub = (code, body, age) => { res.writeHead(code, { 'access-control-allow-origin': '*', 'content-type': 'application/json', 'cache-control': `public, max-age=${age}`, 'x-content-type-options': 'nosniff' }); res.end(JSON.stringify(body)); };
     if (!L.pre) return pub(503, { error: 'lists not ready' }, 60);
@@ -415,7 +436,7 @@ export function handle(req, res) {
     } catch (e) { console.error(kind, String(e && e.message || e).slice(0, 200)); send(503, { error: 'check' }); }
   });
 }
-export const _t = { checkUrl, checkAddr, checkText, checkFile, regDomain, lev, L, loadLists, RULES, checkHashes, checkSeen, SEEN, vtStep, HC, HQ, setMB: x => { MB = x; },
+export const _t = { buildHashes, listed, hashesFor, Bag, SRC, checkUrl, checkAddr, checkText, checkFile, regDomain, lev, L, loadLists, RULES, checkHashes, checkSeen, SEEN, vtStep, HC, HQ, setMB: x => { MB = x; },
   pageLook, certOf, privateIP: x => privateIP(x), test: (ask, inside) => { if (ask) resolve = ask; if (inside) privateIP = inside; } };   /* the last ones are for tests/test_guard_net.mjs */
 
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop())) {

@@ -10,13 +10,13 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     timeout-minutes: 8
+    strategy: { fail-fast: false, matrix: { v: [live, new] } }
     steps:
       - uses: actions/checkout@v4
       - run: |
-          curl -s -m 60 -o p.txt -w 'phish.co.za %{http_code} %{size_download} %{time_total}s\n' https://phish.co.za/latest/phishing-domains-ACTIVE.txt; wc -l p.txt; head -c 300 p.txt
-          curl -s -m 30 -o b.txt -w 'bazaar %{http_code} %{size_download}\n' https://bazaar.abuse.ch/export/txt/sha256/recent/; wc -l b.txt
-          curl -s -m 30 -o o.txt -w 'openphish %{http_code} %{size_download}\n' https://openphish.com/feed.txt; wc -l o.txt
-      - run: |
-          docker run -d --name g -m 384m -p 8095:8095 -e PORT=8095 -v "$PWD/server/guard/guard.mjs:/app/guard.mjs:ro" node:22-alpine node /app/guard.mjs
-          for i in $(seq 1 12); do sleep 6; docker inspect g -f '{{.State.Status}} oom={{.State.OOMKilled}} exit={{.State.ExitCode}}'; docker stats --no-stream --format '{{.MemUsage}}' g; curl -s -m 3 localhost:8095/guard/health | cut -c1-500; echo; done; docker logs g 2>&1 | tail -30
-          curl -s -m 9 -w ' prefix %{http_code} %{size_download}\n' -o /dev/null localhost:8095/guard/prefix
+          curl -s -L -m 30 -w ' openphish %{http_code} %{size_download}\n' -o /dev/null https://openphish.com/feed.txt || true
+          cp server/guard/guard.mjs g.mjs; [ ${{ matrix.v }} = new ] || curl -s https://raw.githubusercontent.com/omidmokri/coinkurd/66c6d297febb97b5f3bf6d368c6563348afa33bb/server/guard/guard.mjs -o g.mjs
+          docker run -d --name g -m 384m --memory-swap 384m --restart unless-stopped -p 8095:8095 -e PORT=8095 -v "$PWD/g.mjs:/app/guard.mjs:ro" node:22-alpine node /app/guard.mjs
+          for i in $(seq 1 11); do sleep 5; docker inspect g -f '{{.State.Status}} restarts={{.RestartCount}}'; docker stats --no-stream --format '{{.MemUsage}}' g || true; curl -s -m 3 localhost:8095/guard/health | cut -c1-600 || true; echo; done; docker logs g 2>&1 | tail -20
+          curl -s -m 9 -w ' prefix %{http_code} %{size_download}\n' -o /dev/null localhost:8095/guard/prefix || true
+          curl -s -m 9 localhost:8095/guard/hit?p=00000000 || true
