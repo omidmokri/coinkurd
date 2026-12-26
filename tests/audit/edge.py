@@ -46,7 +46,8 @@ print("== a page that is not there", [(a["code"], a["cf"], a["cc"], a["age"]) fo
 q = f"/?look={random.randrange(10**9)}"
 print("== the same page with another question mark", [(a["code"], a["cf"], a["age"]) for a in (ask(q), ask(q))], "\n")
 print("== DNS")
-for n, t in [("entekhab.net", "TXT"), ("_dmarc.entekhab.net", "TXT"), ("entekhab.net", "MX"), ("_dnslink.entekhab.net", "TXT"), ("entekhab.net", "A"), ("www.entekhab.net", "A"), ("data.entekhab.net", "A"), ("api.entekhab.net", "AAAA"), ("sig.entekhab.net", "AAAA")]:
+for n, t in [("entekhab.net", "TXT"), ("_dmarc.entekhab.net", "TXT"), ("entekhab.net", "MX"),
+                 ("cf2024-1._domainkey.entekhab.net", "TXT"), ("_dnslink.entekhab.net", "TXT"), ("entekhab.net", "A"), ("www.entekhab.net", "A"), ("data.entekhab.net", "A"), ("api.entekhab.net", "AAAA"), ("sig.entekhab.net", "AAAA")]:
     out = [subprocess.run(["dig", "+short", n, t, "@" + s], capture_output=True, text=True).stdout.strip().replace("\n", " ") for s in ("1.1.1.1", "8.8.8.8")]
     print(f"{n} {t}: {out[0] or '(nothing)'}" + ("" if out[0] == out[1] or t in ("A", "AAAA") else f"   but 8.8.8.8 says: {out[1] or '(nothing)'}"))
 wait = float(sys.argv[1]) if len(sys.argv) > 1 else 0
