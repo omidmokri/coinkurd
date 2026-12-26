@@ -50,7 +50,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: ["menu,bt", "screener,portfolio", "risk,deriv,ratio", "season,alert,mtf", "levels,keys,pad"]
+        part: ["menu,bt,watch", "screener,portfolio", "risk,deriv,ratio", "season,alert,mtf", "levels,keys,pad"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

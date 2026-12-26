@@ -3,7 +3,8 @@
    from them. It lives in this browser and, for a visitor who signed in, in their own account. Nothing else is sent
    anywhere and it never asks for an exchange key.
    The arithmetic is P.pf (pure functions, tests/test_pro_portfolio.js). The rules, in one place:
-   - average cost: a purchase moves the average price, a sale does not;
+   - a sale takes what was bought first (FIFO), as TradingView does; or, when chosen, every sale is counted at the average
+     cost of the whole position (env.how 'avg'); the average price on screen is that of what is still held;
    - the fee of a purchase is part of its cost, the fee of a sale is taken off what the sale brought;
    - nobody can sell more than they held at that moment, nor withdraw more cash than there was;
    - each amount is turned into the portfolio's currency at the rate of its own day; what is held now at the rate of now;
@@ -47,7 +48,7 @@
 
   /* ================================================================ the ledger
      env: { base: currency code, rate(code, t) → USDT for one unit of that currency at time t (seconds; 0 = now) or null,
-            quote(symbol) → the currency its price is in }                                                        */
+            quote(symbol) → the currency its price is in, how: 'avg' = average cost, else first in first out }                                                        */
   function Book(env) { this.env = env; this.pos = {}; this.cash = {}; this.tracked = false; this.real = 0; this.income = 0; this.cost = 0; this.bought = 0; this.err = null; this.lost = {}; }
   Book.prototype.cv = function (v, from, to, t) {
     if (!v) return 0; if (from === to) return v;
@@ -66,19 +67,31 @@
     return v > 1e-12 ? v : 0;
   };
   Book.prototype.earn = function (c, v) { this.cash[c] = (this.cash[c] || 0) + v; };
+  /* what a sale of q takes out of the purchases, the oldest first; returns what those had cost */
+  function first(lots, q) {
+    var out = { cost: 0, costB: 0 };
+    while (q > 0 && lots.length) {
+      var l = lots[0], k = q >= l.q * (1 - EPS) ? 1 : q / l.q; out.cost += l.cost * k; out.costB += l.costB * k; q -= l.q * k;
+      if (k === 1) lots.shift(); else { l.q *= 1 - k; l.cost *= 1 - k; l.costB *= 1 - k; }
+    }
+    return out;
+  }
   /* one transaction; returns { flow: money from outside in the portfolio's currency (+ in, − out), real: realised profit } or
      null when it cannot be (this.err says why) */
   Book.prototype.add = function (x) {
     var B = this.env.base, t = x.t, out = { flow: 0, real: 0 }, r;
     if (x.k === 'b' || x.k === 's') {
-      var Q = this.env.quote(x.s) || 'USDT', o = this.pos[x.s] || (this.pos[x.s] = { q: 0, cost: 0, costB: 0, real: 0, realB: 0, inB: 0, quote: Q, n: 0 }), f = num(x.f); o.n++;
+      var Q = this.env.quote(x.s) || 'USDT', o = this.pos[x.s] || (this.pos[x.s] = { q: 0, cost: 0, costB: 0, real: 0, realB: 0, inB: 0, quote: Q, n: 0, lots: [] }), f = num(x.f); o.n++;
       if (x.k === 'b') {
-        var a = x.q * x.p + f; r = this.cv(a, Q, B, t); o.q += x.q; o.cost += a; o.costB += r; o.inB += r; if (isFinite(r)) this.bought += r;
+        var a = x.q * x.p + f; r = this.cv(a, Q, B, t); o.q += x.q; o.lots.push({ q: x.q, cost: a, costB: r }); o.cost += a; o.costB += r; o.inB += r; if (isFinite(r)) this.bought += r;
         out.flow = this.tracked ? this.cv(this.spend(Q, a, t), Q, B, t) : r; out.amt = r;
       } else {
         if (x.q > o.q * (1 + EPS)) { this.err = { why: 'over', x: x, held: o.q }; o.n--; return null; }
-        var k = Math.min(1, x.q / o.q), got = x.q * x.p - f, gb = this.cv(got, Q, B, t), re = got - o.cost * k, rb = gb - o.costB * k;
-        o.real += re; o.realB += rb; if (isFinite(rb)) this.real += rb; o.q -= x.q; o.cost *= 1 - k; o.costB *= 1 - k; if (1 - k < EPS) o.q = o.cost = o.costB = 0;
+        var k = Math.min(1, x.q / o.q), got = x.q * x.p - f, gb = this.cv(got, Q, B, t), was = 1 - k < EPS ? { cost: o.cost, costB: o.costB } : this.env.how === 'avg' ? { cost: o.cost * k, costB: o.costB * k } : first(o.lots, x.q), re = got - was.cost, rb = gb - was.costB;
+        o.real += re; o.realB += rb; if (isFinite(rb)) this.real += rb; o.q -= x.q;
+        if (1 - k < EPS) { o.q = o.cost = o.costB = 0; o.lots = []; }
+        else if (this.env.how === 'avg') { o.cost *= 1 - k; o.costB *= 1 - k; }
+        else { o.cost = o.costB = 0; o.lots.forEach(function (l) { o.cost += l.cost; o.costB += l.costB; }); }      /* added up anew: a purchase without a rate no longer spoils the rest once it is sold */
         if (this.tracked) this.earn(Q, got); else out.flow = -gb; out.amt = gb; out.real = rb; out.realQ = re;
       }
       return out;
@@ -251,7 +264,7 @@
 
   /* ---- what is looked at (the list, the tab, the chart's range), apart from the book itself */
   var V = S.get(VKEY, {}); if (!isObj(V)) V = {};
-  function keepV() { S.set(VKEY, { b: V.b, g: V.g, l: V.l, m: V.m, r: V.r, sold: V.sold ? 1 : 0, so: V.so, tab: V.tab }); }
+  function keepV() { S.set(VKEY, { b: V.b, g: V.g, how: V.how === 'avg' ? 'avg' : '', l: V.l, m: V.m, r: V.r, sold: V.sold ? 1 : 0, so: V.so, tab: V.tab }); }
   function list() { return PF.lists.filter(function (l) { return l.id === V.l; })[0] || PF.lists[0]; }
   function nameOf(l) { return l.n || T('pfName', { n: PF.lists.indexOf(l) + 1 }); }
 
@@ -276,7 +289,7 @@
   /* the currencies, for the risk centre too */
   P.money = { rate: rate, quote: quote, name: cName, label: cl, list: function (first) { var top = ['USDT', 'USD', 'IRT', homeCur(), 'EUR'].concat(first || []).filter(function (x, i, a) { return a.indexOf(x) === i; }); return top.concat(curs().filter(function (x) { return top.indexOf(x) < 0; })); },
     load: function (c) { if (c === 'USDT') return Promise.resolve(true); if (/^(BTC|ETH|BNB)$/.test(c)) return Promise.resolve(!!rate(c, 0)); return P.quoteRate ? P.quoteRate(c).load().then(function () { return true; }) : Promise.reject(new Error('no rate')); } };
-  function env(l) { return { base: l.cur, rate: rate, quote: quote, now: nowS() }; }
+  function env(l) { return { base: l.cur, rate: rate, quote: quote, now: nowS(), how: V.how }; }
   /* the price of now; when no list has one, the last daily close, with its own age */
   function tick(s) {
     var k = P.tickers.d[s]; if (k && k.c > 0) return k; var L = HIST[s] && HIST[s].a, n = L ? L.length : 0; if (!n || L[n - 1][0] < nowS() / 86400 - 12) return null;
@@ -378,7 +391,7 @@
       (n ? '<div class="pm-btg pm-focards">' + card(T('pfValue'), b(function (H) { return amt(H.T.val, c) + unit(c); }), H.tracked ? b(function (H) { return esc(T('pf_cash')) + ' ' + amt(H.T.cash, c); }) : '') +
         card(T('pf_day'), b(function (H) { return gain(H.T.day, c); }), b(function (H) { return H.T.dayBase > 0 ? pct(H.T.day / H.T.dayBase * 100) : ''; }), T('pf_dayTip')) +
         card(T('pf_un'), b(function (H) { return gain(H.T.un, c); }), b(function (H) { return H.T.cost > 0 ? pct(H.T.un / H.T.cost * 100) : ''; }), T('pf_unTip')) +
-        card(T('pf_real'), b(function (H) { return gain(H.T.real + H.T.income - H.T.costs, c); }), '', T('pf_realTip')) +
+        card(T('pf_real'), b(function (H) { return gain(H.T.real + H.T.income - H.T.costs, c); }), '', T(V.how === 'avg' ? 'pf_realTip' : 'pf_realTipF')) +
         card(T('pf_gain'), b(function (H) { return gain(H.T.gain, c); }), b(function (H) { return H.T.bought > 0 ? pct(H.T.gain / H.T.bought * 100) : ''; }), T('pf_gainTip')) + '</div>' +
         '<div class="pm-foleft">' + b(leftText) + '</div><div class="pm-dtabs" role="tablist">' + ['hold', 'tx', 'perf', 'alloc'].map(function (k) { return '<button type="button" role="tab" class="pm-dtab' + (k === tab ? ' on' : '') + '" aria-selected="' + (k === tab) + '" data-tab="' + k + '">' + esc(T('pf_t_' + k)) + '</button>'; }).join('') + '</div><div class="pm-fobody"></div>' :
         '<div class="pm-foempty">' + A.ic('wallet') + '<b>' + esc(T('pf_empty')) + '</b><p>' + esc(T('pf_emptyWhy')) + '</p><div class="pm-row"><button type="button" class="pm-btn pri" data-a="add">' + A.ic('plus') + '<span>' + esc(T('pf_first')) + '</span></button><button type="button" class="pm-btn" data-a="imp">' + esc(T('pf_import')) + '</button></div></div>');
@@ -445,8 +458,9 @@
           td('un', b(function (H) { var r = row(H, s); return held && !r.out ? gain(r.un, c) + '<small>' + (r.costB > 0 ? pct(r.un / r.costB * 100) : '') + '</small>' : bd('—'); })) + td('real', r.real ? gain(r.real, c) : bd('—')) +
           '<td class="c-act"><button type="button" class="pm-ib" data-m aria-label="' + esc(T('pf_acts') + ' · ' + P.pair(s)) + '">' + A.ic('more') + '</button></td></tr>';
       }).join('') + H.cash.map(function (p) { return '<tr class="pm-focashr"><td class="c-sym"><span class="pm-fosy">' + A.ic('wallet') + '<span><b>' + esc(T('pf_cash')) + '</b><small>' + esc(cl(p.c)) + '</small></span></span></td><td class="c-qty">' + amt(p.q, p.c) + '</td><td class="c-avg"></td><td class="c-px"></td><td class="c-val">' + b(function (H) { var x = H.cash.filter(function (y) { return y.c === p.c; })[0]; return x ? amt(x.val, c) : bd('—'); }) + '</td><td class="c-share">' + pct(p.share, 1) + '</td><td class="c-day"></td><td class="c-un"></td><td class="c-real"></td><td class="c-act"></td></tr>'; }).join('') + '</tbody></table></div>' +
-      '<div class="pm-fofoot">' + (sold.length ? '<button type="button" class="pm-chip' + (V.sold ? ' on' : '') + '" data-sold aria-pressed="' + !!V.sold + '">' + esc(T('pf_sold', { n: sold.length })) + '</button>' : '') + '<span class="pm-note">' + esc(T('pf_foot') + (R.some(function (r) { return r.quote !== c && !(/^USD[TC]?$/.test(r.quote) && /^USD[TC]?$/.test(c)); }) ? ' ' + T('pf_footCur', { c: cl(c) }) : '')) + '</span></div>';
+      '<div class="pm-fofoot">' + (sold.length ? '<button type="button" class="pm-chip' + (V.sold ? ' on' : '') + '" data-sold aria-pressed="' + !!V.sold + '">' + esc(T('pf_sold', { n: sold.length })) + '</button>' : '') + '<span class="pm-foh" role="group" aria-label="' + esc(T('pf_how')) + '"><small>' + esc(T('pf_how')) + '</small>' + [['', 'pf_fifo'], ['avg', 'pf_avgM']].map(function (x) { var on = (V.how === 'avg' ? 'avg' : '') === x[0]; return '<button type="button" class="pm-chip' + (on ? ' on' : '') + '" data-how="' + x[0] + '" aria-pressed="' + on + '">' + esc(T(x[1])) + '</button>'; }).join('') + '</span><span class="pm-note">' + esc(T(V.how === 'avg' ? 'pf_foot' : 'pf_footF') + (R.some(function (r) { return r.quote !== c && !(/^USD[TC]?$/.test(r.quote) && /^USD[TC]?$/.test(c)); }) ? ' ' + T('pf_footCur', { c: cl(c) }) : '')) + '</span></div>';
     $$('[data-so]', body).forEach(function (x) { x.onclick = function () { var k = x.getAttribute('data-so'); V.so = so[0] === k ? [k, -so[1]] : [k, k === 'sym' ? 1 : -1]; keepV(); redraw(); }; });
+    $$('[data-how]', body).forEach(function (x) { x.onclick = function () { V.how = x.getAttribute('data-how'); keepV(); redraw(); }; });
     var sb = $('[data-sold]', body); if (sb) sb.onclick = function () { V.sold = !V.sold; keepV(); redraw(); };
     $$('[data-m]', body).forEach(function (x) {
       var s = x.closest('tr').getAttribute('data-s'), r = row(H, s);
@@ -481,7 +495,7 @@
   function heldAt(f, t) { var L = list().tx.filter(function (x) { return x.id !== f.id && x.s === f.s && (!x.t || x.t <= t); }), b = M.run(L, env(list())); return b.pos[f.s] ? b.pos[f.s].q : 0; }
   function drawForm() {
     var f = F, l = list(), trade = f.k === 'b' || f.k === 's', q = trade ? quote(f.s) : f.c, I = trade && A.symInfo(f.s);
-    OPEN.innerHTML = '<form class="pm-fof" novalidate><div class="pm-fofh"><button type="button" class="pm-btn sm" data-x>' + esc(T('pf_back')) + '</button><b>' + esc(T(f.id ? 'pf_edit' : 'pf_add')) + '</b><small></small></div><div class="pm-seg pm-fok" role="radiogroup" aria-label="' + esc(T('pf_kind')) + '">' + KINDS.map(function (k) { return '<button type="button" role="radio" data-k="' + k + '" class="' + (k === f.k ? 'on' : '') + '" aria-checked="' + (k === f.k) + '">' + esc(T('pf_k_' + k)) + '</button>'; }).join('') + '</div><p class="pm-note">' + esc(T('pf_h_' + f.k)) + '</p>' +
+    OPEN.innerHTML = '<form class="pm-fof" novalidate><div class="pm-fofh"><button type="button" class="pm-btn sm" data-x>' + esc(T('pf_back')) + '</button><b>' + esc(T(f.id ? 'pf_edit' : 'pf_add')) + '</b><small></small></div><div class="pm-seg pm-fok" role="radiogroup" aria-label="' + esc(T('pf_kind')) + '">' + KINDS.map(function (k) { return '<button type="button" role="radio" data-k="' + k + '" class="' + (k === f.k ? 'on' : '') + '" aria-checked="' + (k === f.k) + '">' + esc(T('pf_k_' + k)) + '</button>'; }).join('') + '</div><p class="pm-note">' + esc(T('pf_h_' + f.k + (f.k === 's' && V.how !== 'avg' ? 'F' : ''))) + '</p>' +
       (trade ? '<button type="button" class="pm-fosym" data-sym>' + symCell(f.s) + '<small dir="ltr">' + esc(I.ex) + '</small><span class="pm-btn sm">' + esc(T('pf_change')) + '</span></button>' : '') +
       '<div class="pm-fog">' + (trade ? '<label class="pm-cf"><span>' + esc(T('pfQty')) + '</span><input class="pm-in" name="q" inputmode="decimal" dir="ltr" autocomplete="off"><small data-held></small></label><label class="pm-cf"><span>' + esc(T('pf_price')) + '&nbsp;' + unit(q) + '</span><input class="pm-in" name="p" inputmode="decimal" dir="ltr" autocomplete="off"><small data-pxs></small></label><label class="pm-cf"><span>' + esc(T('pf_fee')) + '&nbsp;' + unit(q) + '</span><input class="pm-in" name="f" inputmode="decimal" dir="ltr" autocomplete="off" placeholder="0"><small>' + esc(T('pf_feeWhy')) + '</small></label>' :
         '<label class="pm-cf"><span>' + esc(T('pf_amount')) + '</span><input class="pm-in" name="q" inputmode="decimal" dir="ltr" autocomplete="off"><small data-held></small></label><label class="pm-cf"><span>' + esc(T('pf_curOf')) + '</span><select class="pm-in" name="c"></select></label>') +

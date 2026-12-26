@@ -317,15 +317,25 @@
     if (age) r.title = (r.title ? r.title + ' · ' : '') + P.pxWhen(t);
   }
   function ageOf(t) { var a = P.pxAge ? P.pxAge(t) : ''; return a ? '<small class="pm-old" dir="auto" title="' + esc(P.pxWhen(t)) + '">' + esc(a) + '</small>' : ''; }
+  /* the 24-hour volume of a symbol: what ONE exchange traded, its name, and the money it is counted in. The site's own copy holds
+     the sum of all exchanges and a kept price holds yesterday's figure: neither is this symbol's volume, so nothing is shown then */
+  var EXN = { binance: 'Binance', binancef: 'Binance', okx: 'OKX', bybit: 'Bybit', gate: 'Gate' };
+  function volOf(s) {
+    var I = P.inst(s), t = P.tickers.d[s]; if (!I || !t) return null;
+    var made = I.kind === 'irt' || I.kind === 'fiat', b = made ? P.tickers.d[I.base] : t, n = b && !b.kept && EXN[b.src];
+    if (!n || !(t.q > 0)) return null;
+    return { v: t.q, from: n, unit: I.kind === 'irt' ? T('toman') : I.kind === 'fut' ? 'USD' : I.quote || 'USDT' };
+  }
+  P.volOf = volOf;
   function summary(box) {
     var e = $('.pm-wsum', box), a = A.active(); if (!e || !a) return;
     var s = a.cfg.sym, t = P.tickers.d[s];
     if (!t) { e.innerHTML = ''; want('sum', [s]); return; }
     var pos = t.h > t.l ? (t.c - t.l) / (t.h - t.l) * 100 : 50;
-    var In = P.inst ? P.inst(s) : {}, qv = In && In.kind === 'usdt' ? '$' + P.fmtV(t.q) : In && In.kind === 'irt' ? P.fmtV(t.q) + ' ' + T('toman') : In && (In.kind === 'fiat' || In.kind === 'xq') ? P.fmtV(t.q) + ' ' + In.quote : '';
+    var vo = volOf(s);
     e.innerHTML = '<div class="pm-sumh"><img src="' + esc(P.logo(s)) + '" alt="" width="22" height="22"><b>' + esc(P.pair(s)) + '</b><span class="pm-num ' + (t.chg >= 0 ? 'up' : 'dn') + '">' + fmtP(s, t.c) + ageOf(t) + '</span></div>' + det(s) +
       '<div class="pm-range"><span class="pm-num">' + fmtP(s, t.l) + '</span><i><b style="inset-inline-start:' + pos.toFixed(1) + '%"></b></i><span class="pm-num">' + fmtP(s, t.h) + '</span></div>' +
-      '<div class="pm-sumf">' + (qv ? '<span>' + esc(T('vol24')) + ' <b class="pm-num">' + qv + '</b></span>' : '<span></span>') + '<span>' + esc(T('chg24')) + ' <b class="pm-num ' + (t.chg >= 0 ? 'up' : 'dn') + '">' + (t.chg >= 0 ? '+' : '') + (t.chg || 0).toFixed(2) + '%</b></span></div>' + perf(s, t.c);
+      '<div class="pm-sumf">' + (vo ? '<span>' + esc(T('vol24')) + ' <small><bdi>' + esc(vo.from) + '</bdi></small> <b class="pm-num"><bdi>' + P.fmtV(vo.v) + '</bdi> <bdi>' + esc(vo.unit) + '</bdi></b></span>' : '<span></span>') + '<span>' + esc(T(t.day ? 'chgDay' : 'chg24')) + ' <b class="pm-num ' + (t.chg >= 0 ? 'up' : 'dn') + '">' + (t.chg >= 0 ? '+' : '') + (t.chg || 0).toFixed(2) + '%</b></span></div>' + perf(s, t.c);
   }
   /* as in TradingView's symbol details: the market's full name, its kind and where its price comes from */
   function det(s) {

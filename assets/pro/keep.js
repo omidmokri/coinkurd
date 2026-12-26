@@ -117,7 +117,7 @@
     return ask('okx', 'https://www.okx.com/api/v5/market/tickers?instType=' + (perp ? 'SWAP' : 'SPOT'), 'https://www.okx.com/api/v5/market/ticker?instId=', Object.keys(by), function (j) {
       (j && Array.isArray(j.data) ? j.data : []).forEach(function (x) {
         var b = x && by[x.instId]; if (!b) return; var m = b[1], c = +x.last, o = +x.sodUtc0 || +x.open24h || c;
-        put(b[0], { c: c * m, o: o * m, h: Math.max(c, o) * m, l: Math.min(c, o) * m, q: +x.volCcy24h * (perp ? c : 1) || 0, src: 'okx', t: +x.ts });
+        put(b[0], { c: c * m, o: o * m, h: Math.max(c, o) * m, l: Math.min(c, o) * m, q: +x.volCcy24h * (perp ? c : 1) || 0, src: 'okx', day: +x.sodUtc0 > 0, t: +x.ts });
       });
     });
   }

@@ -749,11 +749,11 @@
     if (was && o.kept && !was.kept && now - was.at < 6e5) return;
     if (!o.src) {
       var D = DAY[sym];
-      if (D && D.t === dayStart()) { op = D.o; D.h = Math.max(D.h, c); D.l = Math.min(D.l, c); o = { c: c, o: op, h: D.h, l: D.l, q: o.q }; }
+      if (D && D.t === dayStart()) { op = D.o; D.h = Math.max(D.h, c); D.l = Math.min(D.l, c); o = { c: c, o: op, h: D.h, l: D.l, q: o.q, day: 1 }; }
       else if (!D || !D.ask || Date.now() - D.ask > 6e4) { DAY[sym] = D = D || {}; D.ask = Date.now(); dayAsk(sym); }
     }
     var prev = TK.d[sym];
-    TK.d[sym] = { c: c, o: op, h: +o.h, l: +o.l, q: +o.q, chg: op > 0 ? (c / op - 1) * 100 : null, at: Date.now(), prev: prev ? prev.c : null, src: o.src || 'binance', t: t, kept: !!o.kept, fall: !!o.fall };
+    TK.d[sym] = { c: c, o: op, h: +o.h, l: +o.l, q: +o.q, chg: op > 0 ? (c / op - 1) * 100 : null, at: Date.now(), prev: prev ? prev.c : null, src: o.src || 'binance', t: t, kept: !!o.kept, fall: !!o.fall, day: !!o.day };   /* day: its change counts from the start of the UTC day, else from 24 hours ago */
     tkTell(sym);
   }
   /* one name Binance no longer trades makes it refuse the whole list (400): the list is halved until that name is alone,

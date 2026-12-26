@@ -314,7 +314,7 @@
     var m = /^([A-Z0-9]{1,12})USDT$/.exec(x && x.symbol || ''); if (!m) return;
     var s = m[1] + '_PERP', on = WATCH.indexOf(s) >= 0; if (!on && !MORE[s]) return; delete MORE[s];
     var c = +x.lastPrice, D = on ? dayOf(s, m[1]) : null;
-    if (D && c > 0) { D.h = Math.max(D.h, c); D.l = Math.min(D.l, c); return void P._tkPut(s, { c: c, o: D.o, h: D.h, l: D.l, q: +x.quoteVolume || 0, src: HOST }); }
+    if (D && c > 0) { D.h = Math.max(D.h, c); D.l = Math.min(D.l, c); return void P._tkPut(s, { c: c, o: D.o, h: D.h, l: D.l, q: +x.quoteVolume || 0, src: HOST, day: 1 }); }
     P._tkPut(s, { c: c, o: +x.openPrice, h: +x.highPrice, l: +x.lowPrice, q: +x.quoteVolume || 0, src: HOST });
   }
   /* rows of a list that are not on screen: one price each from the same table (keep.js) */
