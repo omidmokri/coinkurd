@@ -169,6 +169,10 @@
 "9481d12afe",
 "De <b>ODM</b>-knop plant een volledige trade: gespreide instapmomenten, een ATR-stop, gespreide uitstapmomenten op basis van prijs, percentage of R, een trailing stop voor de rest, elk mogelijk scenario, een backtest op historische candles en een alert voor elk niveau."
 ],
+"about.94db876990": [
+"94db876990",
+"De gekleurde stip naast elke grafiek geeft aan welke het is, en voor elke grafiek kun je in plaats daarvan Coinbase, Bybit, OKX of Kraken kiezen. Hyperliquid is daar de eigen open bank van de site: candles gemaakt op basis van de trades van de Hyperliquid-blockchain in <a href=\"https://registry.opendata.aws/aws-public-blockchain/\" rel=\"nofollow noopener\" target=\"_blank\">AWS Public Blockchain Data</a>, enkele uren achter; dagen van vóór mei 2025 komen van de markprijs en hebben geen volume."
+],
 "about.9610510e4e": [
 "9610510e4e",
 "De toman-prijs van een munt = de Binance-prijs × de tether-koers in toman. De goud- en zilverfondsen hebben dagelijkse candles."
@@ -584,6 +588,14 @@
 "badjT": [
 "2fd393c2ea",
 "B-ADJ — pas de historie aan bij elke contract-rollover"
+],
+"bankNo": [
+"3250d3dc7d",
+"Hyperliquid heeft geen candles van {s}. Kies een andere exchange."
+],
+"bankTf": [
+"4bbefb3fea",
+"De Hyperliquid bank heeft candles van 1 uur en langer. Kies 1 uur, 4 uur, een dag of een week."
 ],
 "bar": [
 "62cdb7020f",
@@ -3182,8 +3194,8 @@
 "Niet verlengen"
 ],
 "exNote": [
-"0eb4c03240",
-"Binance streamt live; de anderen worden elke tien seconden uitgelezen van hun eigen publieke endpoint, met hun eigen geschiedenis."
+"62fb6da4b2",
+"Binance streamt live; de andere worden elke tien seconde uitgelezen van hun eigen publieke endpoint, met hun eigen historie. Hyperliquid is de open bank van de site: candles van 1 uur en langer gemaakt van de trades op zijn blockchain, een paar uur achter."
 ],
 "exRight": [
 "fbff580b3d",
@@ -6213,6 +6225,14 @@
 "dd19f98875",
 "Voorkant"
 ],
+"m3c_hours": [
+"87f0d28568",
+"Uren van de dag"
+],
+"m3c_level": [
+"37c4d4cdd6",
+"Één prijs"
+],
 "m3c_plan": [
 "3c9d10485d",
 "Je tradeplan"
@@ -6557,13 +6577,193 @@
 "cb829d9568",
 "Sterkst aan de achterkant"
 ],
+"m3p_away": [
+"bf14b6329a",
+"Vanaf de huidige prijs"
+],
+"m3p_bHere": [
+"29c7a38760",
+"Gekocht op deze prijs"
+],
+"m3p_back": [
+"416bea3ba8",
+"omgekeerd"
+],
 "m3p_busiest": [
 "33a4a0df67",
 "{d}, drukst"
 ],
+"m3p_closed": [
+"50987e5756",
+"Van open tot slot"
+],
+"m3p_few": [
+"4709dd5cd2",
+"Te weinig historie hier voor deze weergave."
+],
+"m3p_flow": [
+"fccd0e2a10",
+"Geld in en uit"
+],
+"m3p_h": [
+"1821647109",
+"Drie metingen extra. Één prijs (Weergave): klik op een willekeurige prijs en elke keer dat de markt erkwam wordt geteld, met wat er werd gekocht en verkocht en of het omkeerde of erdoorheen ging; door puur toeval zou ongeveer de helft omkeren. Uren van de dag (Weergave): de afgelopen dagen uur voor uur, sterkere kleur waar het uur meer beweegde, met vandaag en het gebruikelijke uur vooraan. Geld in en uit (Lagen): gekocht minus verkocht, opgeteld in een eigen ruimte over de candles; een oranje lijn verbindt de plekken waar de prijs en het geld scheiden. Ze tellen wat er is gebeurd, geen enkele is een voorspelling."
+],
+"m3p_hB": [
+"1286d43b6a",
+"Beweegt het meest"
+],
+"m3p_hBest": [
+"b9710935f8",
+"beweegt het meest"
+],
+"m3p_hN": [
+"73512c5cab",
+"Gebruikelijk nu ({h})"
+],
+"m3p_hNote": [
+"2cb0d02c03",
+"Het geeft aan hoeveel een uur beweegt, niet welke kant op."
+],
+"m3p_hQ": [
+"1810e46b20",
+"Rustigste"
+],
+"m3p_hT": [
+"8dc7111906",
+"Vandaag tot nu toe, tegenover gebruikelijk"
+],
+"m3p_howH": [
+"da4b7d6293",
+"Elke rij is een dag, vandaag vooraan. Elke kolom is een uur van je klok."
+],
+"m3p_howL": [
+"820d5148d7",
+"Klik op een willekeurige prijs op de chart en het blad gaat daarheen."
+],
+"m3p_ht": [
+"3b675bbe14",
+"{s}: welke uren bewegen"
+],
+"m3p_ht2": [
+"aa0225c02c",
+"{n} dagen, uur voor uur, je eigen klok"
+],
+"m3p_lDn": [
+"7584f96588",
+"uur sloot lager"
+],
+"m3p_lH": [
+"233ded0a60",
+"hoogte en helderheid: hoog minus laag van dat uur"
+],
+"m3p_lSheet": [
+"a24b3143a3",
+"de prijs die je koos"
+],
+"m3p_lStick": [
+"4a035bb016",
+"de paal: hoe ver het ging na het bezoek; bleek = het ging erdoorheen"
+],
+"m3p_lUp": [
+"138094c574",
+"uur sloot hoger"
+],
+"m3p_lastV": [
+"ed5ddebad4",
+"Laatste bezoek"
+],
+"m3p_load": [
+"2636059a7f",
+"Candles lezen…"
+],
+"m3p_lt": [
+"ab7da16656",
+"{s} op"
+],
+"m3p_lt2": [
+"1e707e8741",
+"{n} dagen op {tf} candles, {k} bezoeken"
+],
+"m3p_moved": [
+"0fc28db091",
+"Bewogen"
+],
+"m3p_nBack": [
+"416bea3ba8",
+"omgekeerd"
+],
+"m3p_nFlow": [
+"2c9ffe18dd",
+"gekocht minus verkocht"
+],
+"m3p_nThru": [
+"87d5fc4764",
+"ging erdoorheen"
+],
+"m3p_nd": [
+"c752c6dea2",
+"{n} dagen"
+],
+"m3p_nextD": [
+"295a853eb1",
+"Volgende drukke prijs omlaag"
+],
+"m3p_nextU": [
+"6af067daf3",
+"Volgende drukke prijs omhoog"
+],
+"m3p_note": [
+"4ea19cf8a5",
+"Geteld vanaf {n} voltooide bezoeken. Door puur toeval zou ongeveer de helft omkeren, dus zoek naar ruim meer dan de helft."
+],
+"m3p_noteF": [
+"1cfb3f3196",
+"Slechts {n} voltooide bezoeken, te weinig om op te bouwen."
+],
+"m3p_nowThere": [
+"7ac7cc820a",
+"de prijs is er nu"
+],
+"m3p_partD": [
+"a0bc531cd3",
+"Lager dieptepunt, maar minder verkoop erachter"
+],
+"m3p_partU": [
+"83755daf6f",
+"Hoger hoogtepunt, maar minder koop erachter"
+],
+"m3p_sAll": [
+"6a72085653",
+"Alle"
+],
+"m3p_sHere": [
+"c57b402b1e",
+"Verkocht op deze prijs"
+],
 "m3p_sofar": [
 "f7bf573ba1",
 "{d} tot nu toe, drukst"
+],
+"m3p_through": [
+"4b87f16b72",
+"Het ging hier doorheen"
+],
+"m3p_thru": [
+"87d5fc4764",
+"ging erdoorheen"
+],
+"m3p_today": [
+"24345a1437",
+"Vandaag"
+],
+"m3p_turned": [
+"3502c57c6d",
+"Het keerde hier om"
+],
+"m3p_usual": [
+"31717e4b54",
+"Gebruikelijk uur"
 ],
 "m3r_blind": [
 "d9df07d150",
@@ -7293,6 +7493,10 @@
 "2038bdec92",
 "Omhoog"
 ],
+"m3y_a_flow": [
+"6ea4a03474",
+"Gekocht"
+],
 "m3y_a_liq": [
 "3316c8ddab",
 "Longs"
@@ -7312,6 +7516,10 @@
 "m3y_b_candles": [
 "bf93e5ce8b",
 "Omlaag"
+],
+"m3y_b_flow": [
+"e6560d9c29",
+"Verkocht"
 ],
 "m3y_b_liq": [
 "2acf35cdb9",
@@ -7368,6 +7576,10 @@
 "m3y_n": [
 "503ce86651",
 "Hoeveel"
+],
+"m3y_n_flow": [
+"650cbf7c21",
+"Scheidingen"
 ],
 "m3y_noVol": [
 "6655b345db",
@@ -7452,6 +7664,10 @@
 "m3y_sz_draws": [
 "ad48f34186",
 "Dikte"
+],
+"m3y_sz_flow": [
+"3f608b4935",
+"Hoogte"
 ],
 "m3y_sz_form": [
 "df0e298e35",
@@ -7797,9 +8013,17 @@
 "2e92bc4f5d",
 "15 minuten tot dagelijks, de ene boven de andere"
 ],
+"mu_d_hours": [
+"894d6c13c1",
+"welke uren bewegen, dag voor dag"
+],
 "mu_d_imb": [
 "3bc7a6407a",
 "Prijzen waar de ene kant vier keer zoveel handelde als de andere"
+],
+"mu_d_level": [
+"f2edcf0bd9",
+"elke keer dat de markt naar een prijs kwam"
 ],
 "mu_d_life": [
 "96908fd5cd",
@@ -7860,6 +8084,10 @@
 "mu_l_draws": [
 "bdbf1deddd",
 "De lijnen die je op de grafiek hebt getekend"
+],
+"mu_l_flow": [
+"59d1d362f8",
+"gekocht minus verkocht, opgeteld over de candles, en waar het afwijkt van de prijs"
 ],
 "mu_l_liq": [
 "53a56992b7",

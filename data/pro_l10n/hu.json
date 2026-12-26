@@ -169,6 +169,10 @@
 "9481d12afe",
 "Az <b>ODM</b> gomb egy teljes pozíciót tervez meg: lépcsőzetes belépések, ATR stop, lépcsőzetes kilépések ár, százalék vagy R alapján, egy követő stop a maradékra, az összes lehetséges kimenetel, teszt múltbeli gyertyákon és riasztás minden egyes szinthez."
 ],
+"about.94db876990": [
+"94db876990",
+"A színes pont az egyes chartok mellett mutatja, hogy melyikről van szó, és bármelyik chartnál választhatsz helyette Coinbase, Bybit, OKX vagy Kraken szolgáltatást is. A Hyperliquid az oldal saját nyílt bankja: a Hyperliquid blokklánc kereskedéseiből származó gyertya az <a href=\"https://registry.opendata.aws/aws-public-blockchain/\" rel=\"nofollow noopener\" target=\"_blank\">AWS Public Blockchain Data</a> adatbázisából, néhány órás késéssel; a 2025 májusa előtti napok az elszámolóárán alapulnak, és nincs volumenük."
+],
 "about.9610510e4e": [
 "9610510e4e",
 "Egy érme toman ára = a Binance ár × a tether árfolyama tomanban. Az arany- és ezüstalapok napi gyertyákkal rendelkeznek."
@@ -584,6 +588,14 @@
 "badjT": [
 "2fd393c2ea",
 "B-ADJ — előzmények visszakorrekciója minden szerződéslejáratkor"
+],
+"bankNo": [
+"3250d3dc7d",
+"A Hyperliquidnek nincsenek {s} gyertyái. Válassz másik tőzsdét."
+],
+"bankTf": [
+"4bbefb3fea",
+"A Hyperliquid bank 1 órás és annál nagyobb időkeretű gyertyákkal rendelkezik. Válassz 1 órát, 4 órát, 1 napot vagy 1 hetet."
 ],
 "bar": [
 "62cdb7020f",
@@ -3186,8 +3198,8 @@
 "Nincs kiterjesztés"
 ],
 "exNote": [
-"0eb4c03240",
-"A Binance élőben közvetít; a többiek tíz másodpercenként olvassák a saját nyilvános végpontjukat, saját előzményekkel."
+"62fb6da4b2",
+"A Binance élőben továbbít; a többit a saját nyilvános végpontjukról olvassák be tíz másodpercenként, a saját történetükkel. A Hyperliquid az oldal nyílt bankja: a blokkláncán lévő ügyletekből készített, 1 órás és annál nagyobb időkeretű gyertyák, néhány órás késéssel."
 ],
 "exRight": [
 "fbff580b3d",
@@ -6118,8 +6130,8 @@
 "Eladott {r}-szerese a vásároltnak"
 ],
 "m3_keys": [
-"05d2f0f2e0",
-"Húzd a forgatáshoz · görgő vagy csippentés a nagyításhoz · jobb gombbal húzás, Shift+húzás vagy két ujj a mozgatáshoz · dupla kattintás a közelítéshez · 1–7 billentyűk nézetváltáshoz · Szóköz a lejátszáshoz · R a visszaállításhoz · Esc a bezáráshoz"
+"df18991f3d",
+"Húzd a forgatáshoz · görgess vagy csípd össze a nagyításhoz ott, ahová mutatsz · jobb egérgombbal húzás, Shift + húzás vagy két ujj a elmozdításhoz · húzd az árakat vagy dátumokat a nyújtáshoz · duplakattintás a közelebbi megnézéshez · + és − nagyítás · F mindent · Z keret · Backspace utolsó nézet · 1–7 nézet · Space indít · Esc zár"
 ],
 "m3_like": [
 "dde523003f",
@@ -6249,6 +6261,14 @@
 "dd19f98875",
 "Elölről"
 ],
+"m3c_hours": [
+"87f0d28568",
+"A nap órái"
+],
+"m3c_level": [
+"37c4d4cdd6",
+"Egy ár"
+],
 "m3c_plan": [
 "3c9d10485d",
 "A kereskedési terved"
@@ -6349,6 +6369,14 @@
 "7d65da962b",
 "Hasonlóság szerint {n}. hely a(z) {a} napból"
 ],
+"m3d_t": [
+"982a4a97ec",
+"{n} nap, mint {s} elmúlt 24 órája"
+],
+"m3d_t2": [
+"a88196261b",
+"Mi történt az utána következő 24 órában?"
+],
 "m3d_title": [
 "794b6eaccb",
 "A(z) {n} leghasonlóbb nap: ami utána jött"
@@ -6365,9 +6393,25 @@
 "bf14b6329a",
 "A jelenlegi ártól"
 ],
+"m3f_dn": [
+"39c3d20694",
+"Következő közös szint lefelé"
+],
 "m3f_h": [
 "cd771e8432",
 "Időkeret szintek: 15m, 1h, 4h és 1D állnak egymás mögött egy ár-tengelyen. A szint az az ár, ahol az adott időkeret legalább kétszer fordult (tizenegy gyertya legmagasabb vagy legalacsonyabb értéke). Ha több időkeret szintek találkoznak, sugár fut át a paneleken; minél több az időkeret, annál világosabb."
+],
+"m3f_kN": [
+"942784b5e5",
+"Az árfolyam most"
+],
+"m3f_kO": [
+"d4e6323fc4",
+"Itt fordult meg korábban, egyetlen időkereten"
+],
+"m3f_kS": [
+"4bda9d6caa",
+"Egy szint, amin osztozik több időkeret"
 ],
 "m3f_lHow": [
 "4e15c6f8c4",
@@ -6389,6 +6433,10 @@
 "1a4b9e3b75",
 "{n} / {a} időkeret"
 ],
+"m3f_none": [
+"65e916d934",
+"Nincs közös szint ebben az ártartományban."
+],
 "m3f_note": [
 "8625fe3a69",
 "Ahol az ár korábban fordult; nem ígéret arra, hogy újra ott fordul"
@@ -6397,9 +6445,21 @@
 "48c75d4b26",
 "Csak a megosztott szintek"
 ],
+"m3f_t": [
+"841387ad55",
+"{s}: egy áerskála, {n} időkeret"
+],
+"m3f_t2": [
+"512c0348af",
+"Minden szint egy időkeret, a legkisebb elöl."
+],
 "m3f_turns": [
 "a3be37c4cd",
 "{n} alkalommal fordult"
+],
+"m3f_up": [
+"c78f8c7b48",
+"Következő közös szint felfelé"
 ],
 "m3f_wide": [
 "1cd99f36d5",
@@ -6428,6 +6488,10 @@
 "m3j_top": [
 "9eeddd3852",
 "utolsó csúcs"
+],
+"m3j_what": [
+"37db9b0dc1",
+"annak esélye, hogy először éri el a felső árat"
 ],
 "m3k_busiest": [
 "6e33ee5fb6",
@@ -6549,13 +6613,193 @@
 "cb829d9568",
 "Legerősebb hátul"
 ],
+"m3p_away": [
+"bf14b6329a",
+"A jelenlegi ártól"
+],
+"m3p_bHere": [
+"29c7a38760",
+"Ezen az áron vették"
+],
+"m3p_back": [
+"416bea3ba8",
+"visszafordult"
+],
 "m3p_busiest": [
 "33a4a0df67",
 "{d}, legforgalmasabb"
 ],
+"m3p_closed": [
+"50987e5756",
+"Nyitástól zárásig"
+],
+"m3p_few": [
+"4709dd5cd2",
+"Túl kevés az előzmény itt ehhez a nézethez."
+],
+"m3p_flow": [
+"fccd0e2a10",
+"Be- és áramló tőke"
+],
+"m3p_h": [
+"1821647109",
+"Még három leolvasás. Egy ár (Nézet): kattints bármilyen árra, és minden alkalommal megszámlálják, amikor a piac elérte, azzal együtt, hogy mit vettek és adtak ott, és hogy visszafordult-e vagy áttörte; tiszta véletlenből körülbelül a fele fordulna vissza. A nap órái (Nézet): az elmúlt napok óránként, erősebb színnel ott, ahol az óra többet mozgott, a mai nappal és a szokásos órával elöl. Be- és áramló tőke (Rétegek): vett mínusz eladott, összeadva egy saját külön helyiségben a gyertyák felett; egy narancssárga vonal köti össze azokat a helyeket, ahol az ár és a tőke elválik egymástól. A történteket számlálják, egyik sem előrejelzés."
+],
+"m3p_hB": [
+"1286d43b6a",
+"Legtöbbet mozgó"
+],
+"m3p_hBest": [
+"b9710935f8",
+"legtöbbet mozog"
+],
+"m3p_hN": [
+"73512c5cab",
+"Szokásos most ({h})"
+],
+"m3p_hNote": [
+"2cb0d02c03",
+"Azt mutatja, hogy mennyit mozog egy óra, nem azt, hogy merrefelé."
+],
+"m3p_hQ": [
+"1810e46b20",
+"Legcsendesebb"
+],
+"m3p_hT": [
+"8dc7111906",
+"A mai nap eddig, a szokásoshoz képest"
+],
+"m3p_howH": [
+"da4b7d6293",
+"Minden sor egy nap, a mai elöl. Minden oszlop a te órád egy órája."
+],
+"m3p_howL": [
+"820d5148d7",
+"Kattints a chart bármely árára, és a lap odaugrik."
+],
+"m3p_ht": [
+"3b675bbe14",
+"{s}: mely órák mozognak"
+],
+"m3p_ht2": [
+"aa0225c02c",
+"{n} nap, óránként, a te órád szerint"
+],
+"m3p_lDn": [
+"7584f96588",
+"az óra eséssel zárt"
+],
+"m3p_lH": [
+"233ded0a60",
+"magasság és fényesség: az adott óra maximuma mínusz minimuma"
+],
+"m3p_lSheet": [
+"a24b3143a3",
+"az általad választott ár"
+],
+"m3p_lStick": [
+"4a035bb016",
+"aoszlop: milyen messzire ment a látogatás után; halvány = áttörte"
+],
+"m3p_lUp": [
+"138094c574",
+"az óra emelkedéssel zárt"
+],
+"m3p_lastV": [
+"ed5ddebad4",
+"Utolsó látogatás"
+],
+"m3p_load": [
+"2636059a7f",
+"Gyertyák betöltése…"
+],
+"m3p_lt": [
+"ab7da16656",
+"{s} ekkor:"
+],
+"m3p_lt2": [
+"1e707e8741",
+"{n} nap {tf} gyertyákon, {k} látogatás"
+],
+"m3p_moved": [
+"0fc28db091",
+"Mozgott"
+],
+"m3p_nBack": [
+"416bea3ba8",
+"visszafordult"
+],
+"m3p_nFlow": [
+"2c9ffe18dd",
+"vett mínusz eladott"
+],
+"m3p_nThru": [
+"87d5fc4764",
+"áttörte"
+],
+"m3p_nd": [
+"c752c6dea2",
+"{n} nap"
+],
+"m3p_nextD": [
+"295a853eb1",
+"Következő aktív ár lefelé"
+],
+"m3p_nextU": [
+"6af067daf3",
+"Következő aktív ár felfelé"
+],
+"m3p_note": [
+"4ea19cf8a5",
+"{n} befejezett látogatás alapján számlálva. Tiszta véletlenből a fele visszafordult volna, úgyhogy keress jóval több mint a felét."
+],
+"m3p_noteF": [
+"1cfb3f3196",
+"Csak {n} befejezett látogatás, túl kevés ahhoz, hogy erre támaszkodj."
+],
+"m3p_nowThere": [
+"7ac7cc820a",
+"az ár jelenleg ott van"
+],
+"m3p_partD": [
+"a0bc531cd3",
+"Alacsonyabb alj, de kevesebb eladás van mögötte"
+],
+"m3p_partU": [
+"83755daf6f",
+"Magasabb csúcs, de kevesebb vásárlás van mögötte"
+],
+"m3p_sAll": [
+"6a72085653",
+"Összes"
+],
+"m3p_sHere": [
+"c57b402b1e",
+"Ezen az áron adták el"
+],
 "m3p_sofar": [
 "f7bf573ba1",
 "{d} eddig, legforgalmasabb"
+],
+"m3p_through": [
+"4b87f16b72",
+"Itt áttörte"
+],
+"m3p_thru": [
+"87d5fc4764",
+"áttörte"
+],
+"m3p_today": [
+"24345a1437",
+"Ma"
+],
+"m3p_turned": [
+"3502c57c6d",
+"Innen fordult vissza"
+],
+"m3p_usual": [
+"31717e4b54",
+"Szokásos óra"
 ],
 "m3r_blind": [
 "d9df07d150",
@@ -6633,9 +6877,17 @@
 "f48376fd8b",
 "Túl kevés lezárt kereskedés ezen a chart-on az összehasonlításhoz."
 ],
+"m3t_fewN": [
+"ef584845f2",
+"Csak {n} kereskedés: túl kevés ahhoz, hogy messzemenő következtetéseket lehessen levonni."
+],
 "m3t_free": [
 "72ecc1a0ce",
 "semmi sem látható"
+],
+"m3t_go": [
+"27f46a2199",
+"Mutasd ezt a kereskedést a fő charton"
 ],
 "m3t_hF": [
 "7e1d1343ed",
@@ -6646,12 +6898,12 @@
 "A kereskedési terved: építs tervet az ODM-ben, és az a árfolyam előtt áll testként, pirosan a belépéstől a stopig, zölden a célokig, és olyan mélyen, amennyi a pozícióból ott még nyitva van. A tömör téglák a könyvben most várakozó nagy megbízások (BTC, ETH és SOL), a narancssárga gerendák pedig a több időkeret által megosztott szintek."
 ],
 "m3t_howF": [
-"61a3b3af83",
-"Százalékban a kereskedés saját irányában; a legújabb kereskedések elöl"
+"a91123b7ef",
+"A fenti a profit, a lenti a veszteség. Mutass rá egy vonalra az adott kereskedés megtekintéséhez."
 ],
 "m3t_howP": [
-"49e2f147d1",
-"Mélység = a pozíció mekkora része van még ott nyitva"
+"10b2734130",
+"Mélység = a pozíciód mekkora része van még ott nyitva"
 ],
 "m3t_lBand": [
 "c683761ad5",
@@ -6681,13 +6933,21 @@
 "e9cfe7a6f4",
 "Nyereséggel zárva"
 ],
+"m3t_lastN": [
+"cdb96c88b3",
+"az utolsó {n} kereskedés"
+],
 "m3t_left": [
-"1a22ad8f29",
-"{n} régebbi kereskedés nincs megszámolva."
+"41bf3b6383",
+"{n} régebbi kereskedés nincs itt feltüntetve."
 ],
 "m3t_len": [
 "fad29404d2",
 "Gyertyák"
+],
+"m3t_less": [
+"ba54319982",
+"Kevesebb adat"
 ],
 "m3t_lev": [
 "d526d60837",
@@ -6701,9 +6961,53 @@
 "f31041bd5b",
 "A terved, a falak és a szintek olvasása…"
 ],
+"m3t_loss": [
+"b3e8eac511",
+"veszteséggel"
+],
+"m3t_more": [
+"c15c52ab1a",
+"Több adat"
+],
+"m3t_n50": [
+"159bcdc574",
+"a nyertesek fele először ennyit ment ellene"
+],
+"m3t_n90": [
+"7323478b48",
+"10-ből 9 nyertes soha nem ment tovább ellene"
+],
+"m3t_nAll": [
+"cef2b5dd0d",
+"{n} kereskedés"
+],
+"m3t_nBand": [
+"8c9d688404",
+"a felük az ezt körülvevő sávban helyezkedik el"
+],
+"m3t_nDot": [
+"41093105b7",
+"Minden vékony vonal egy kereskedés, a pontja pedig ott van, ahol zárult"
+],
+"m3t_nL": [
+"5d1e1e97fd",
+"Középső vesztes"
+],
+"m3t_nW": [
+"4ddc67ec08",
+"Középső nyertes"
+],
+"m3t_name": [
+"1b9b567190",
+"Kurdistani Mokri stratégia"
+],
 "m3t_netf": [
 "bfca6965f7",
 "Nettó számok"
+],
+"m3t_new": [
+"d044282472",
+"Legújabb"
 ],
 "m3t_nl": [
 "5d8d2399cc",
@@ -6725,9 +7029,33 @@
 "32ac5e364a",
 "falak: {n}"
 ],
+"m3t_old": [
+"c47bb88fdb",
+"Legrégebbi"
+],
 "m3t_other": [
 "c64d6398b4",
 "Az ODM terved ehhez tartozik: {s}. Nyisd meg azt a piacot, vagy építs tervet ehhez."
+],
+"m3t_pL": [
+"ab672604dd",
+"A terved: {s} eladása"
+],
+"m3t_pS": [
+"afdd934069",
+"A terved: {s} vétele"
+],
+"m3t_pSub": [
+"2044169a95",
+"ODM-ből, a belépés előtt"
+],
+"m3t_past": [
+"a41663b3b8",
+"Ezek múltbeli kereskedések, nem előrejelzés."
+],
+"m3t_pin": [
+"b30218aca8",
+"Belépési ár"
 ],
 "m3t_pnote": [
 "5f01c5d9a8",
@@ -6736,6 +7064,10 @@
 "m3t_pnoteN": [
 "02a360511f",
 "A falak BTC-hez, ETH-hoz és SOL-hoz ismertek. Nem előrejelzés."
+],
+"m3t_pout": [
+"6a55015140",
+"Kilépési ár"
 ],
 "m3t_prof": [
 "66c6caadfe",
@@ -6769,6 +7101,18 @@
 "89677cad37",
 "SL"
 ],
+"m3t_span": [
+"15a6106a98",
+"{a} - {b}"
+],
+"m3t_t1": [
+"dffde99696",
+"Zárt kereskedések:"
+],
+"m3t_tap": [
+"ef84f9d4a4",
+"Kattints a kereskedés megtartásához"
+],
 "m3t_tf": [
 "4f74f56e80",
 "A stratégia 15m, 1h, 4h és 1D időkereten működik. Válassz egyet."
@@ -6800,6 +7144,26 @@
 "m3t_wall": [
 "a3f8958b1e",
 "Megbízási fal"
+],
+"m3t_win": [
+"ec47dfb43d",
+"nyereséggel"
+],
+"m3t_x": [
+"bbfa773e5a",
+"Bezárás"
+],
+"m3t_xR": [
+"87b105229a",
+"× a kockázatod"
+],
+"m3t_xavg": [
+"f64480e47d",
+"Átlagos kilépési ár"
+],
+"m3t_zero": [
+"b30218aca8",
+"Belépési ár"
 ],
 "m3v_ask": [
 "eb1535fa95",
@@ -6849,6 +7213,10 @@
 "da033a3e29",
 "{u} és nagyobb megbízások"
 ],
+"m3v_hr": [
+"bc7107f4a7",
+"{n} óra"
+],
 "m3v_lAsk": [
 "6bbb960b31",
 "Álló eladási megbízás"
@@ -6877,6 +7245,10 @@
 "c03ad1635c",
 "Az árfolyam elérte. Kereskedtek vele vagy eltávolították ott; a nyilvános könyv nem mutatja, hogy melyik."
 ],
+"m3v_min": [
+"5bac86d4ed",
+"{n} perc"
+],
 "m3v_moved": [
 "11066bbae5",
 "Eltávolítva mielőtt az árfolyam elérte volna; ugyanakkora méretben azonnal megjelent itt:"
@@ -6884,6 +7256,18 @@
 "m3v_mvN": [
 "574ce01e6a",
 "Az eltűntek közül {n} csak másik árra mozgott."
+],
+"m3v_nB": [
+"ad6458f163",
+"vételre vár"
+],
+"m3v_nP": [
+"d0451ba3e2",
+"Ez a vonal az ár"
+],
+"m3v_nS": [
+"082eefcb51",
+"eladásra vár"
 ],
 "m3v_no": [
 "7e3e90314d",
@@ -6920,6 +7304,14 @@
 "m3v_stand": [
 "5873c5abdd",
 "Még mindig a könyvben."
+],
+"m3v_t": [
+"2f32f0cc1a",
+"{s}: nagy megbízások várnak a Binance-en"
+],
+"m3v_t2": [
+"c8bfe00dca",
+"Az utolsó {d} alatt kiszámítva; kirajzolva: az utolsó {v}"
 ],
 "m3v_title": [
 "5ea6e5f031",
@@ -6958,8 +7350,8 @@
 "Sorok: vett jobbra és Ön felé, eladott balra és el"
 ],
 "m3w_lThread": [
-"6b9ff01ba3",
-"Szál: az ár valós útja; vastagabb = nagyobb volumen"
+"4e8ec6d0f8",
+"Szál: az ár valódi útja, zölddel fel és pirossal le; vastagabb = nagyobb volumen"
 ],
 "m3w_lZoom": [
 "5b2e828c2d",
@@ -7124,6 +7516,250 @@
 "m3x_worst": [
 "a6ac300b85",
 "Legrosszabb pillanat"
+],
+"m3y_a": [
+"6ea4a03474",
+"Vett"
+],
+"m3y_a_ahead": [
+"a16c5bbe4b",
+"Tartomány"
+],
+"m3y_a_candles": [
+"2038bdec92",
+"Fel"
+],
+"m3y_a_flow": [
+"6ea4a03474",
+"Vett"
+],
+"m3y_a_liq": [
+"3316c8ddab",
+"Longok"
+],
+"m3y_a_relief": [
+"d11a885651",
+"Csúcsok"
+],
+"m3y_all": [
+"6a72085653",
+"Összes"
+],
+"m3y_b": [
+"e6560d9c29",
+"Eladott"
+],
+"m3y_b_candles": [
+"bf93e5ce8b",
+"Le"
+],
+"m3y_b_flow": [
+"e6560d9c29",
+"Eladott"
+],
+"m3y_b_liq": [
+"2acf35cdb9",
+"Shortok"
+],
+"m3y_col": [
+"f28563a477",
+"Szín"
+],
+"m3y_dr0": [
+"f9ca82522c",
+"Még nem rajzoltál semmit erre a coinra."
+],
+"m3y_drOut": [
+"e2d0d1311a",
+"A rajzaid mind a {n} darabja kívül esik ezen az ártartományon."
+],
+"m3y_h": [
+"56cb254c2d",
+"Rétegek: mindegyiknek saját kapcsolója van, és a mellette lévő csúszkák nyitják meg a méretét, átlátszóságát, minimális összegét, helyét és színeit. Ezek ebben a böngészőben vannak tárolva. Az a réteg, amelynek nincs itt mit mutatnia, megmondja, hogy miért. Egyetlen réteg sem takarja el az árat."
+],
+"m3y_liq": [
+"30d1693268",
+"Likvidációk"
+],
+"m3y_liq0": [
+"35295d9ae0",
+"Itt eddig még nem láttam egyet sem. Az első kapcsolja ezt be."
+],
+"m3y_liqMin": [
+"44f224d824",
+"{n} látható, nincs ennél nagyobb. Csökkentse a minimális összeget."
+],
+"m3y_liqR": [
+"ff02781ebe",
+"Nincs rögzítve likvidáció a visszajátszás ezen szakaszára."
+],
+"m3y_liqW": [
+"e3dae5312f",
+"Az utolsó nap likvidációinak olvasása…"
+],
+"m3y_liqX": [
+"a6d8c03c9b",
+"A likvidációk csak a Binance és Bybit futures érméi esetében ismertek."
+],
+"m3y_min": [
+"2233bfd2f5",
+"Legalább"
+],
+"m3y_min_ahead": [
+"cded093321",
+"Megbízások"
+],
+"m3y_n": [
+"503ce86651",
+"Mennyi"
+],
+"m3y_n_flow": [
+"650cbf7c21",
+"Elválások"
+],
+"m3y_noVol": [
+"6655b345db",
+"Ennek a piacnak nincs volumene."
+],
+"m3y_op": [
+"f0fa69f38b",
+"Átlátszóság"
+],
+"m3y_p_draws_on": [
+"ea96760037",
+"Vonal"
+],
+"m3y_p_draws_sheet": [
+"ed76f892d5",
+"Mélységi lap"
+],
+"m3y_p_liq_by": [
+"9ce5ab2dfc",
+"A gyertyánál"
+],
+"m3y_p_liq_floor": [
+"ac7360035d",
+"A padlón"
+],
+"m3y_p_liq_top": [
+"d836635cfa",
+"Sor felül"
+],
+"m3y_p_prof_day": [
+"a91e799c66",
+"Minden időszakban"
+],
+"m3y_p_prof_right": [
+"9ed6462dde",
+"Egy, jobbra"
+],
+"m3y_p_relief_far": [
+"ec6ee4aa1b",
+"A hátsó falon"
+],
+"m3y_p_relief_near": [
+"460a8285ba",
+"A gyertyák közelében"
+],
+"m3y_pos": [
+"c32a0147f2",
+"Hely"
+],
+"m3y_reset": [
+"3b082022c9",
+"Vissza az alapbeállításokra"
+],
+"m3y_resetAll": [
+"d993b99155",
+"Minden réteg vissza az alapbeállításokra"
+],
+"m3y_set": [
+"242cdb04ca",
+"Beállítások: {l}"
+],
+"m3y_setS": [
+"2f1883ffb2",
+"Ezen stílus beállításai: {l}"
+],
+"m3y_strip": [
+"e4591a6cf1",
+"Volumen a padlón"
+],
+"m3y_stripL": [
+"d7c3a70538",
+"A Trend Life-ban a padló az időkereteket mutatja."
+],
+"m3y_sz": [
+"b7152342a2",
+"Méret"
+],
+"m3y_sz_candles": [
+"a58ddf50c5",
+"Szélesség"
+],
+"m3y_sz_draws": [
+"ad48f34186",
+"Vastagság"
+],
+"m3y_sz_flow": [
+"3f608b4935",
+"Magasság"
+],
+"m3y_sz_form": [
+"df0e298e35",
+"Mélység"
+],
+"m3y_sz_prof": [
+"a58ddf50c5",
+"Szélesség"
+],
+"m3y_sz_relief": [
+"3f608b4935",
+"Magasság"
+],
+"m3y_sz_strip": [
+"df0e298e35",
+"Mélység"
+],
+"m3z_axP": [
+"ccc8a8e68e",
+"Húzza fel vagy le az árak nyújtásához; dupla kattintással visszavonható"
+],
+"m3z_axT": [
+"91b3b47d18",
+"Húzza oldalra az idő nyújtásához; dupla kattintással visszavonható"
+],
+"m3z_back": [
+"8d760c17ba",
+"Vissza az előző nézethez (Backspace)"
+],
+"m3z_bar": [
+"9b3cbed5c4",
+"Nagyítás"
+],
+"m3z_box": [
+"19fe24c12c",
+"Nagyítás keretre (Z)"
+],
+"m3z_boxH": [
+"1316713b9e",
+"Rajzoljon keretet a megtekinteni kívánt rész köré"
+],
+"m3z_fit": [
+"5025f97487",
+"Minden látható (F)"
+],
+"m3z_h": [
+"94e513fd99",
+"Nagyítás: az egérgörgő vagy kétujjas nagyítás a mutatóhely felé zoomol. Két ujjal oldalra, vagy Shift a görgővel, az időben mozog. Húzza az árakat oldalt vagy a dátumokat alul a nyújtásukhoz, mint a sík grafikonon; egy dupla kattintás visszaállítja őket. Az alsó gombok közelítenek, távolítanak, mindent mutatnak, keretre nagyítanak, és visszalépnek."
+],
+"m3z_in": [
+"d9ab107345",
+"Közelítés (+)"
+],
+"m3z_out": [
+"ca156d7ca8",
+"Távolítás (−)"
 ],
 "mMode": [
 "659eba1219",
@@ -7413,9 +8049,17 @@
 "2e92bc4f5d",
 "15 percestől a napiig, egymás felett"
 ],
+"mu_d_hours": [
+"894d6c13c1",
+"mely órák mozognak, napról napra"
+],
 "mu_d_imb": [
 "3bc7a6407a",
 "Árak, ahol az egyik oldal négyszer annyit kereskedett, mint a másik"
+],
+"mu_d_level": [
+"f2edcf0bd9",
+"minden alkalommal, amikor a piac egy árhoz ért"
 ],
 "mu_d_life": [
 "96908fd5cd",
@@ -7477,6 +8121,14 @@
 "bdbf1deddd",
 "A grafikonra rajzolt vonalak"
 ],
+"mu_l_flow": [
+"59d1d362f8",
+"vásárolt mínusz eladott, gyertyánként összegezve, és ahol elválik az ártól"
+],
+"mu_l_liq": [
+"53a56992b7",
+"Kényszerrel lezárt longok a gyertya alatt, shortok felette"
+],
 "mu_l_netf": [
 "a2100905f6",
 "Vásárlások mínusz eladások, a gyertyák alatt"
@@ -7500,6 +8152,10 @@
 "mu_l_rule": [
 "566221cf03",
 "Egyik ponttól a másikig: ár, százalék, gyertyák"
+],
+"mu_l_strip": [
+"2afca79cf7",
+"Minden oszlop vett és eladott mennyisége"
 ],
 "mu_layers": [
 "f055f18aea",

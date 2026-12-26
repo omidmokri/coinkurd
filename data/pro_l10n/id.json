@@ -169,6 +169,10 @@
 "9481d12afe",
 "Tombol <b>ODM</b> merencanakan seluruh perdagangan: entri bertahap, ATR stop, keluar bertahap berdasarkan harga, persen atau R, trailing stop untuk sisanya, setiap kemungkinan hasil, backtest pada candles masa lalu dan alert untuk setiap level."
 ],
+"about.94db876990": [
+"94db876990",
+"Titik berwarna di sebelah setiap chart menunjukkan keterangannya, dan untuk chart apa pun, Anda dapat memilih Coinbase, Bybit, OKX, atau Kraken sebagai gantinya. Hyperliquid di sana adalah bank terbuka milik situs ini sendiri: candle yang dibentuk dari perdagangan blockchain Hyperliquid di <a href=\"https://registry.opendata.aws/aws-public-blockchain/\" rel=\"nofollow noopener\" target=\"_blank\">AWS Public Blockchain Data</a>, terlambat beberapa jam; hari-hari sebelum Mei 2025 berasal dari harga mark-nya dan tidak memiliki volume."
+],
 "about.9610510e4e": [
 "9610510e4e",
 "Harga toman koin = harga Binance × kurs tether dalam toman. Reksa dana emas dan perak memiliki candle harian."
@@ -584,6 +588,14 @@
 "badjT": [
 "2fd393c2ea",
 "B-ADJ — sesuaikan kembali riwayat pada setiap roll kontrak"
+],
+"bankNo": [
+"3250d3dc7d",
+"Hyperliquid tidak memiliki candle dari {s}. Pilih exchange lain."
+],
+"bankTf": [
+"4bbefb3fea",
+"Bank Hyperliquid memiliki candle 1 jam dan lebih lama. Pilih 1 jam, 4 jam, sehari, atau seminggu."
 ],
 "bar": [
 "62cdb7020f",
@@ -3186,8 +3198,8 @@
 "Jangan diperpanjang"
 ],
 "exNote": [
-"0eb4c03240",
-"Binance melakukan streaming langsung; yang lainnya dibaca dari endpoint publik mereka sendiri setiap sepuluh detik, dengan riwayat masing-masing."
+"62fb6da4b2",
+"Binance melakukan streaming secara langsung; yang lainnya dibaca dari endpoint publik mereka sendiri setiap sepuluh detik, beserta riwayatnya masing-masing. Hyperliquid adalah bank terbuka situs ini: candle 1 jam dan lebih lama yang dibuat dari perdagangan di blockchain-nya, tertinggal beberapa jam."
 ],
 "exRight": [
 "fbff580b3d",
@@ -6066,8 +6078,8 @@
 "Dijual {r} kali lipat dari yang dibeli"
 ],
 "m3_keys": [
-"05d2f0f2e0",
-"Seret untuk memutar · roda atau cubit untuk zoom · seret kanan, Shift-seret atau dua jari untuk memindahkan · klik dua kali untuk melihat lebih dekat · tombol 1–7 mengubah tampilan · Spasi untuk memutar · R untuk reset · Esc untuk menutup"
+"df18991f3d",
+"Seret untuk memutar · roda atau cubit untuk memperbesar/memperkecil di tempat yang Anda tunjuk · seret kanan, seret dengan Shift, atau dua jari untuk memindahkan · tarik harga atau tanggal untuk meregangkan · klik dua kali untuk melihat lebih dekat · + dan − untuk memperbesar/memperkecil · F untuk semuanya · Z untuk membingkai · Backspace untuk tampilan terakhir · 1–7 tampilan · Spasi untuk memutar · Esc untuk menutup"
 ],
 "m3_like": [
 "dde523003f",
@@ -6197,6 +6209,14 @@
 "dd19f98875",
 "Depan"
 ],
+"m3c_hours": [
+"87f0d28568",
+"Jam dalam sehari"
+],
+"m3c_level": [
+"37c4d4cdd6",
+"Satu harga"
+],
 "m3c_plan": [
 "3c9d10485d",
 "Rencana trade Anda"
@@ -6297,6 +6317,14 @@
 "7d65da962b",
 "Nomor {n} dalam kemiripan dari {a} hari"
 ],
+"m3d_t": [
+"982a4a97ec",
+"{n} hari seperti 24 jam terakhir {s}"
+],
+"m3d_t2": [
+"a88196261b",
+"Apa yang terjadi dalam 24 jam setelahnya?"
+],
 "m3d_title": [
 "794b6eaccb",
 "{n} hari yang paling mirip: apa yang terjadi selanjutnya"
@@ -6313,9 +6341,25 @@
 "bf14b6329a",
 "Dari harga saat ini"
 ],
+"m3f_dn": [
+"39c3d20694",
+"Level bersama berikutnya ke bawah"
+],
 "m3f_h": [
 "cd771e8432",
 "Lantai timeframe: 15m, 1h, 4h, dan 1D berdiri berdampingan pada satu sumbu harga. Level adalah harga di mana timeframe tersebut berbalik arah setidaknya dua kali (tertinggi atau terendah dari sebelas candle). Ketika level dari beberapa timeframe bertemu, sebuah garis melintasi panelnya; semakin banyak timeframe, semakin terang."
+],
+"m3f_kN": [
+"942784b5e5",
+"Harga saat ini"
+],
+"m3f_kO": [
+"d4e6323fc4",
+"Berbalik di sini sebelumnya, pada satu timeframe"
+],
+"m3f_kS": [
+"4bda9d6caa",
+"Level yang dibagikan oleh beberapa timeframe"
 ],
 "m3f_lHow": [
 "4e15c6f8c4",
@@ -6337,6 +6381,10 @@
 "1a4b9e3b75",
 "{n} dari {a} timeframe"
 ],
+"m3f_none": [
+"65e916d934",
+"Tidak ada level bersama dalam rentang harga ini."
+],
 "m3f_note": [
 "8625fe3a69",
 "Tempat harga berbalik sebelumnya; bukan jaminan harga akan berbalik di sana lagi"
@@ -6345,9 +6393,21 @@
 "48c75d4b26",
 "Hanya level bersama"
 ],
+"m3f_t": [
+"841387ad55",
+"{s}: satu skala harga, {n} timeframe"
+],
+"m3f_t2": [
+"512c0348af",
+"Setiap lantai adalah timeframe, yang terkecil di depan."
+],
 "m3f_turns": [
 "a3be37c4cd",
 "berbalik {n} kali"
+],
+"m3f_up": [
+"c78f8c7b48",
+"Level bersama berikutnya ke atas"
 ],
 "m3f_wide": [
 "1cd99f36d5",
@@ -6376,6 +6436,10 @@
 "m3j_top": [
 "9eeddd3852",
 "high terakhir"
+],
+"m3j_what": [
+"37db9b0dc1",
+"kemungkinan mencapai harga tertinggi terlebih dahulu"
 ],
 "m3k_busiest": [
 "6e33ee5fb6",
@@ -6497,13 +6561,193 @@
 "cb829d9568",
 "Terkuat di belakang"
 ],
+"m3p_away": [
+"bf14b6329a",
+"Dari harga saat dibeli/dijual"
+],
+"m3p_bHere": [
+"29c7a38760",
+"Dibeli pada harga ini"
+],
+"m3p_back": [
+"416bea3ba8",
+"berbalik"
+],
 "m3p_busiest": [
 "33a4a0df67",
 "{d}, tersibuk"
 ],
+"m3p_closed": [
+"50987e5756",
+"Dari open ke close"
+],
+"m3p_few": [
+"4709dd5cd2",
+"Terlalu sedikit riwayat di sini untuk tampilan ini."
+],
+"m3p_flow": [
+"fccd0e2a10",
+"Uang masuk dan keluar"
+],
+"m3p_h": [
+"1821647109",
+"Tiga pembacaan lagi. Satu harga (Tampilan): klik harga berapa pun dan setiap kali pasar mencapainya akan dihitung, beserta apa yang dibeli dan dijual di sana serta apakah harga tersebut berbalik atau menembus; secara kebetulan murni sekitar setengahnya akan berbalik. Jam dalam hari (Tampilan): hari-hari lalu jam demi jam, warna lebih pekat di tempat jam tersebut lebih banyak bergerak, dengan hari ini dan jam biasa di depan. Uang masuk dan keluar (Layer): dibeli dikurangi dijual, dijumlahkan di ruang tersendiri di atas candle; garis oranye menghubungkan tempat-tempat di mana harga dan uang terpisah. Ini menghitung apa yang terjadi, bukan ramalan."
+],
+"m3p_hB": [
+"1286d43b6a",
+"Paling banyak bergerak"
+],
+"m3p_hBest": [
+"b9710935f8",
+"paling banyak bergerak"
+],
+"m3p_hN": [
+"73512c5cab",
+"Biasanya sekarang ({h})"
+],
+"m3p_hNote": [
+"2cb0d02c03",
+"Ini menunjukkan seberapa besar pergerakan suatu jam, bukan arahnya."
+],
+"m3p_hQ": [
+"1810e46b20",
+"Paling tenang"
+],
+"m3p_hT": [
+"8dc7111906",
+"Hari ini sejauh ini, dibandingkan biasanya"
+],
+"m3p_howH": [
+"da4b7d6293",
+"Setiap baris adalah satu hari, hari ini di depan. Setiap kolom adalah satu jam dari jam Anda."
+],
+"m3p_howL": [
+"820d5148d7",
+"Klik harga berapa pun pada chart dan lembar akan berpindah ke sana."
+],
+"m3p_ht": [
+"3b675bbe14",
+"{s}: jam berapa yang bergerak"
+],
+"m3p_ht2": [
+"aa0225c02c",
+"{n} hari, jam demi jam, jam Anda sendiri"
+],
+"m3p_lDn": [
+"7584f96588",
+"jam ditutup turun"
+],
+"m3p_lH": [
+"233ded0a60",
+"tinggi dan tingkat kecerahan: tinggi dikurangi rendah dari jam tersebut"
+],
+"m3p_lSheet": [
+"a24b3143a3",
+"harga yang Anda pilih"
+],
+"m3p_lStick": [
+"4a035bb016",
+"tiang: seberapa jauh harganya bergerak setelah kunjungan; pucat = tembus"
+],
+"m3p_lUp": [
+"138094c574",
+"jam ditutup naik"
+],
+"m3p_lastV": [
+"ed5ddebad4",
+"Kunjungan terakhir"
+],
+"m3p_load": [
+"2636059a7f",
+"Membaca candle…"
+],
+"m3p_lt": [
+"ab7da16656",
+"{s} pada"
+],
+"m3p_lt2": [
+"1e707e8741",
+"{n} hari pada candle {tf}, {k} kunjungan"
+],
+"m3p_moved": [
+"0fc28db091",
+"Bergerak"
+],
+"m3p_nBack": [
+"416bea3ba8",
+"berbalik"
+],
+"m3p_nFlow": [
+"2c9ffe18dd",
+"dibeli dikurangi dijual"
+],
+"m3p_nThru": [
+"87d5fc4764",
+"menembus"
+],
+"m3p_nd": [
+"c752c6dea2",
+"{n} hari"
+],
+"m3p_nextD": [
+"295a853eb1",
+"Harga sibuk berikutnya ke bawah"
+],
+"m3p_nextU": [
+"6af067daf3",
+"Harga sibuk berikutnya ke atas"
+],
+"m3p_note": [
+"4ea19cf8a5",
+"Dihitung dari {n} kunjungan selesai. Berdasarkan kebetulan murni sekitar setengahnya akan berbalik, jadi cari yang jauh lebih dari separuhnya."
+],
+"m3p_noteF": [
+"1cfb3f3196",
+"Hanya ada {n} kunjungan selesai, terlalu sedikit untuk dijadikan pegangan."
+],
+"m3p_nowThere": [
+"7ac7cc820a",
+"harga sedang berada di sana sekarang"
+],
+"m3p_partD": [
+"a0bc531cd3",
+"Low lebih rendah, tetapi tekanan jual di baliknya lebih sedikit"
+],
+"m3p_partU": [
+"83755daf6f",
+"High lebih tinggi, tetapi tekanan beli di baliknya lebih sedikit"
+],
+"m3p_sAll": [
+"6a72085653",
+"Semua"
+],
+"m3p_sHere": [
+"c57b402b1e",
+"Dijual pada harga ini"
+],
 "m3p_sofar": [
 "f7bf573ba1",
 "{d} sejauh ini, tersibuk"
+],
+"m3p_through": [
+"4b87f16b72",
+"Harga menembus di sini"
+],
+"m3p_thru": [
+"87d5fc4764",
+"menembus"
+],
+"m3p_today": [
+"24345a1437",
+"Hari ini"
+],
+"m3p_turned": [
+"3502c57c6d",
+"Harga berbalik dari sini"
+],
+"m3p_usual": [
+"31717e4b54",
+"Jam biasa"
 ],
 "m3r_blind": [
 "d9df07d150",
@@ -6581,9 +6825,17 @@
 "f48376fd8b",
 "Terlalu sedikit trade yang selesai pada chart ini untuk dibandingkan."
 ],
+"m3t_fewN": [
+"ef584845f2",
+"Hanya {n} trade: terlalu sedikit untuk disimpulkan."
+],
 "m3t_free": [
 "72ecc1a0ce",
 "tidak ada yang terlihat"
+],
+"m3t_go": [
+"27f46a2199",
+"Tampilkan trade ini pada chart utama"
 ],
 "m3t_hF": [
 "7e1d1343ed",
@@ -6594,12 +6846,12 @@
 "Rencana trade Anda: buat rencana di ODM dan rencana tersebut berdiri di depan harga sebagai tubuh, merah dari entry ke stop, hijau ke target, dan sedalam bagian posisi yang masih terbuka di sana. Blok padat adalah order besar yang sedang menunggu di order book (BTC, ETH, dan SOL), balok oranye adalah level yang dibagikan oleh beberapa timeframe."
 ],
 "m3t_howF": [
-"61a3b3af83",
-"Persentase dalam arah trade itu sendiri; trade terbaru di depan"
+"a91123b7ef",
+"Ke atas adalah profit, ke bawah adalah loss. Arahkan kursor ke garis untuk melihat satu trade tersebut."
 ],
 "m3t_howP": [
-"49e2f147d1",
-"Kedalaman = seberapa banyak posisi yang masih terbuka di sana"
+"10b2734130",
+"Kedalaman = seberapa banyak posisi Anda yang masih open di sana"
 ],
 "m3t_lBand": [
 "c683761ad5",
@@ -6629,13 +6881,21 @@
 "e9cfe7a6f4",
 "Ditutup profit"
 ],
+"m3t_lastN": [
+"cdb96c88b3",
+"{n} trade terakhir"
+],
 "m3t_left": [
-"1a22ad8f29",
-"{n} trade lama tidak dihitung."
+"41bf3b6383",
+"{n} trade yang lebih lama tidak ditampilkan di sini."
 ],
 "m3t_len": [
 "fad29404d2",
 "Candle"
+],
+"m3t_less": [
+"ba54319982",
+"Angka lebih sedikit"
 ],
 "m3t_lev": [
 "d526d60837",
@@ -6649,9 +6909,53 @@
 "f31041bd5b",
 "Membaca rencana Anda, dinding, dan level…"
 ],
+"m3t_loss": [
+"b3e8eac511",
+"mengalami loss"
+],
+"m3t_more": [
+"c15c52ab1a",
+"Angka lebih banyak"
+],
+"m3t_n50": [
+"159bcdc574",
+"separuh dari pemenang awalnya bergerak sejauh ini berlawanan"
+],
+"m3t_n90": [
+"7323478b48",
+"9 dari 10 pemenang tidak pernah bergerak lebih jauh berlawanan"
+],
+"m3t_nAll": [
+"cef2b5dd0d",
+"{n} trade"
+],
+"m3t_nBand": [
+"8c9d688404",
+"separuhnya berada di dalam pita di sekitarnya"
+],
+"m3t_nDot": [
+"41093105b7",
+"Setiap garis tipis adalah satu trade, titiknya adalah tempat trade tersebut close"
+],
+"m3t_nL": [
+"5d1e1e97fd",
+"Loser tengah"
+],
+"m3t_nW": [
+"4ddc67ec08",
+"Winner tengah"
+],
+"m3t_name": [
+"1b9b567190",
+"Strategi Kurdistani Mokri"
+],
 "m3t_netf": [
 "bfca6965f7",
 "Angka net"
+],
+"m3t_new": [
+"d044282472",
+"Terbaru"
 ],
 "m3t_nl": [
 "5d8d2399cc",
@@ -6673,9 +6977,33 @@
 "32ac5e364a",
 "dinding: {n}"
 ],
+"m3t_old": [
+"c47bb88fdb",
+"Terlama"
+],
 "m3t_other": [
 "c64d6398b4",
 "Rencana ODM Anda adalah untuk {s}. Buka market tersebut, atau buat rencana untuk market ini."
+],
+"m3t_pL": [
+"ab672604dd",
+"Rencana Anda: beli {s}"
+],
+"m3t_pS": [
+"afdd934069",
+"Rencana Anda: jual {s}"
+],
+"m3t_pSub": [
+"2044169a95",
+"Dari ODM, sebelum entry"
+],
+"m3t_past": [
+"a41663b3b8",
+"Ini adalah trade masa lalu, bukan ramalan."
+],
+"m3t_pin": [
+"b30218aca8",
+"Harga entry"
 ],
 "m3t_pnote": [
 "5f01c5d9a8",
@@ -6684,6 +7012,10 @@
 "m3t_pnoteN": [
 "02a360511f",
 "Dinding diketahui untuk BTC, ETH, dan SOL. Bukan ramalan."
+],
+"m3t_pout": [
+"6a55015140",
+"Harga exit"
 ],
 "m3t_prof": [
 "66c6caadfe",
@@ -6717,6 +7049,18 @@
 "89677cad37",
 "SL"
 ],
+"m3t_span": [
+"15a6106a98",
+"{a} hingga {b}"
+],
+"m3t_t1": [
+"dffde99696",
+"Trade yang sudah close dari"
+],
+"m3t_tap": [
+"ef84f9d4a4",
+"Klik untuk menahan trade ini"
+],
 "m3t_tf": [
 "4f74f56e80",
 "Strategi bekerja pada 15m, 1h, 4h, dan 1D. Pilih salah satunya."
@@ -6748,6 +7092,26 @@
 "m3t_wall": [
 "a3f8958b1e",
 "Order wall"
+],
+"m3t_win": [
+"ec47dfb43d",
+"dalam profit"
+],
+"m3t_x": [
+"bbfa773e5a",
+"Close"
+],
+"m3t_xR": [
+"87b105229a",
+"× risiko Anda"
+],
+"m3t_xavg": [
+"f64480e47d",
+"Harga exit rata-rata"
+],
+"m3t_zero": [
+"b30218aca8",
+"Harga entry"
 ],
 "m3v_ask": [
 "eb1535fa95",
@@ -6797,6 +7161,10 @@
 "da033a3e29",
 "Order sebesar {u} atau lebih"
 ],
+"m3v_hr": [
+"bc7107f4a7",
+"{n} jam"
+],
 "m3v_lAsk": [
 "6bbb960b31",
 "Order jual berdiri"
@@ -6825,6 +7193,10 @@
 "c03ad1635c",
 "Harga mencapainya. Itu ditransaksikan atau diambil di sana; order book publik tidak dapat menunjukkan yang mana."
 ],
+"m3v_min": [
+"5bac86d4ed",
+"{n} menit"
+],
 "m3v_moved": [
 "11066bbae5",
 "Diambil sebelum harga mencapainya; ukuran yang sama langsung muncul di"
@@ -6832,6 +7204,18 @@
 "m3v_mvN": [
 "574ce01e6a",
 "{n} dari order yang lenyap hanya berpindah ke harga lain."
+],
+"m3v_nB": [
+"ad6458f163",
+"menunggu untuk membeli"
+],
+"m3v_nP": [
+"d0451ba3e2",
+"Garis ini adalah harganya"
+],
+"m3v_nS": [
+"082eefcb51",
+"menunggu untuk menjual"
 ],
 "m3v_no": [
 "7e3e90314d",
@@ -6868,6 +7252,14 @@
 "m3v_stand": [
 "5873c5abdd",
 "Masih di dalam order book."
+],
+"m3v_t": [
+"2f32f0cc1a",
+"{s}: order besar menanti di Binance"
+],
+"m3v_t2": [
+"c8bfe00dca",
+"Dihitung selama {d} terakhir; digambar: {v} terakhir"
 ],
 "m3v_title": [
 "5ea6e5f031",
@@ -6906,8 +7298,8 @@
 "Baris: beli ke kanan dan mendekati Anda, jual ke kiri dan menjauh"
 ],
 "m3w_lThread": [
-"6b9ff01ba3",
-"Benang: jalur asli harga; lebih tebal = lebih banyak volume"
+"4e8ec6d0f8",
+"Thread: jalur nyata harga, hijau naik dan merah turun; lebih tebal = volume lebih besar"
 ],
 "m3w_lZoom": [
 "5b2e828c2d",
@@ -7072,6 +7464,250 @@
 "m3x_worst": [
 "a6ac300b85",
 "Momen terburuk"
+],
+"m3y_a": [
+"6ea4a03474",
+"Dibeli"
+],
+"m3y_a_ahead": [
+"a16c5bbe4b",
+"Rentang"
+],
+"m3y_a_candles": [
+"2038bdec92",
+"Naik"
+],
+"m3y_a_flow": [
+"6ea4a03474",
+"Dibeli"
+],
+"m3y_a_liq": [
+"3316c8ddab",
+"Long"
+],
+"m3y_a_relief": [
+"d11a885651",
+"Puncak"
+],
+"m3y_all": [
+"6a72085653",
+"Semua"
+],
+"m3y_b": [
+"e6560d9c29",
+"Dijual"
+],
+"m3y_b_candles": [
+"bf93e5ce8b",
+"Turun"
+],
+"m3y_b_flow": [
+"e6560d9c29",
+"Dijual"
+],
+"m3y_b_liq": [
+"2acf35cdb9",
+"Short"
+],
+"m3y_col": [
+"f28563a477",
+"Warna"
+],
+"m3y_dr0": [
+"f9ca82522c",
+"Anda belum menggambar apa pun pada koin ini."
+],
+"m3y_drOut": [
+"e2d0d1311a",
+"Semua {n} gambar Anda berada di luar rentang harga ini."
+],
+"m3y_h": [
+"56cb254c2d",
+"Layer: masing-masing memiliki tombol pengaktifannya sendiri, dan slider di sampingnya membuka ukuran, opasitas, jumlah minimum, tempat, dan warnanya. Pengaturan ini disimpan di browser ini. Layer yang tidak memiliki apa pun untuk ditampilkan di sini akan memberikan alasannya. Tidak ada layer yang akan menutupi harga."
+],
+"m3y_liq": [
+"30d1693268",
+"Likuidasi"
+],
+"m3y_liq0": [
+"35295d9ae0",
+"Tidak ada yang terlihat di sini sejauh ini. Yang pertama akan mengaktifkan ini."
+],
+"m3y_liqMin": [
+"44f224d824",
+"{n} terlihat, tidak ada yang sebesar ini. Turunkan jumlah minimumnya."
+],
+"m3y_liqR": [
+"ff02781ebe",
+"Tidak ada likuidasi yang tercatat untuk rentang replay ini."
+],
+"m3y_liqW": [
+"e3dae5312f",
+"Membaca likuidasi dari hari terakhir..."
+],
+"m3y_liqX": [
+"a6d8c03c9b",
+"Likuidasi hanya diketahui untuk koin di futures Binance dan Bybit."
+],
+"m3y_min": [
+"2233bfd2f5",
+"Setidaknya"
+],
+"m3y_min_ahead": [
+"cded093321",
+"Order"
+],
+"m3y_n": [
+"503ce86651",
+"Berapa banyak"
+],
+"m3y_n_flow": [
+"650cbf7c21",
+"Pemisahan"
+],
+"m3y_noVol": [
+"6655b345db",
+"Pasar ini tidak memiliki volume."
+],
+"m3y_op": [
+"f0fa69f38b",
+"Opasitas"
+],
+"m3y_p_draws_on": [
+"ea96760037",
+"Garis"
+],
+"m3y_p_draws_sheet": [
+"ed76f892d5",
+"Lembar dengan kedalaman"
+],
+"m3y_p_liq_by": [
+"9ce5ab2dfc",
+"Pada candle"
+],
+"m3y_p_liq_floor": [
+"ac7360035d",
+"Di lantai"
+],
+"m3y_p_liq_top": [
+"d836635cfa",
+"Baris di atas"
+],
+"m3y_p_prof_day": [
+"a91e799c66",
+"Setiap periode"
+],
+"m3y_p_prof_right": [
+"9ed6462dde",
+"Satu, di sebelah kanan"
+],
+"m3y_p_relief_far": [
+"ec6ee4aa1b",
+"Di dinding belakang"
+],
+"m3y_p_relief_near": [
+"460a8285ba",
+"Dekat candle"
+],
+"m3y_pos": [
+"c32a0147f2",
+"Posisi"
+],
+"m3y_reset": [
+"3b082022c9",
+"Kembali ke pengaturan awal"
+],
+"m3y_resetAll": [
+"d993b99155",
+"Semua layer kembali ke pengaturan awal"
+],
+"m3y_set": [
+"242cdb04ca",
+"Pengaturan: {l}"
+],
+"m3y_setS": [
+"2f1883ffb2",
+"Pengaturan gaya ini: {l}"
+],
+"m3y_strip": [
+"e4591a6cf1",
+"Volume di lantai"
+],
+"m3y_stripL": [
+"d7c3a70538",
+"Di Trend Life, lantai menampilkan timeframe."
+],
+"m3y_sz": [
+"b7152342a2",
+"Ukuran"
+],
+"m3y_sz_candles": [
+"a58ddf50c5",
+"Lebar"
+],
+"m3y_sz_draws": [
+"ad48f34186",
+"Ketebalan"
+],
+"m3y_sz_flow": [
+"3f608b4935",
+"Tinggi"
+],
+"m3y_sz_form": [
+"df0e298e35",
+"Kedalaman"
+],
+"m3y_sz_prof": [
+"a58ddf50c5",
+"Lebar"
+],
+"m3y_sz_relief": [
+"3f608b4935",
+"Tinggi"
+],
+"m3y_sz_strip": [
+"df0e298e35",
+"Kedalaman"
+],
+"m3z_axP": [
+"ccc8a8e68e",
+"Tarik ke atas atau ke bawah untuk merentangkan harga; klik dua kali untuk membatalkan"
+],
+"m3z_axT": [
+"91b3b47d18",
+"Tarik ke samping untuk merentangkan waktu; klik dua kali untuk membatalkan"
+],
+"m3z_back": [
+"8d760c17ba",
+"Kembali ke tampilan terakhir (Backspace)"
+],
+"m3z_bar": [
+"9b3cbed5c4",
+"Zoom"
+],
+"m3z_box": [
+"19fe24c12c",
+"Zoom ke bingkai (Z)"
+],
+"m3z_boxH": [
+"1316713b9e",
+"Gambar bingkai di sekitar bagian yang ingin Anda lihat"
+],
+"m3z_fit": [
+"5025f97487",
+"Semua dalam tampilan (F)"
+],
+"m3z_h": [
+"94e513fd99",
+"Zoom: scroll mouse atau cubitan layar mengarah ke titik yang Anda tunjuk. Dua jari menyamping, atau Shift dengan scroll mouse, bergerak sepanjang waktu. Tarik harga di bagian samping atau tanggal di bawah untuk merentangkannya, seperti pada chart datar; klik dua kali mengembalikannya. Tombol di bagian bawah memperbesar, memperkecil, menampilkan semua, zoom ke bingkai, dan mundur."
+],
+"m3z_in": [
+"d9ab107345",
+"Lebih dekat (+)"
+],
+"m3z_out": [
+"ca156d7ca8",
+"Lebih jauh (−)"
 ],
 "mMode": [
 "659eba1219",
@@ -7361,9 +7997,17 @@
 "2e92bc4f5d",
 "15 menit hingga harian, bertumpuk satu di atas yang lain"
 ],
+"mu_d_hours": [
+"894d6c13c1",
+"jam berapa yang bergerak, dari hari ke hari"
+],
 "mu_d_imb": [
 "3bc7a6407a",
 "Harga di mana satu sisi bertrading empat kali lipat sisi lainnya"
+],
+"mu_d_level": [
+"f2edcf0bd9",
+"setiap kali pasar mencapai suatu harga"
 ],
 "mu_d_life": [
 "96908fd5cd",
@@ -7425,6 +8069,14 @@
 "bdbf1deddd",
 "Garis yang Anda gambar pada chart"
 ],
+"mu_l_flow": [
+"59d1d362f8",
+"beli dikurangi jual, dijumlahkan dari waktu ke waktu pada candle, dan di mana posisinya terpisah dari harga"
+],
+"mu_l_liq": [
+"53a56992b7",
+"Posisi long yang dilikuidasi paksa di bawah candle, short di atasnya"
+],
 "mu_l_netf": [
 "a2100905f6",
 "Dibeli dikurangi dijual, di bawah candle"
@@ -7448,6 +8100,10 @@
 "mu_l_rule": [
 "566221cf03",
 "Dari satu titik ke titik lain: harga, persen, candle"
+],
+"mu_l_strip": [
+"2afca79cf7",
+"Beli dan jual dari setiap kolom"
 ],
 "mu_layers": [
 "f055f18aea",

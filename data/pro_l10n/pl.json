@@ -169,6 +169,10 @@
 "9481d12afe",
 "Przycisk <b>ODM</b> planuje całą transakcję: wejścia etapowe, stop ATR, wyjścia etapowe według ceny, procentu lub R, trailing stop dla reszty, każdy możliwy scenariusz zakończenia, test na historycznych świecach oraz alert dla każdego poziomu."
 ],
+"about.94db876990": [
+"94db876990",
+"Kolorowa kropka obok każdego wykresu wskazuje, który to jest, a dla każdego wykresu możesz zamiast tego wybrać Coinbase, Bybit, OKX lub Kraken. Hyperliquid jest tutaj własnym otwartym bankiem strony: świece utworzone z transakcji na blockchainie Hyperliquid w <a href=\"https://registry.opendata.aws/aws-public-blockchain/\" rel=\"nofollow noopener\" target=\"_blank\">AWS Public Blockchain Data</a>, z kilkugodzinnym opóźnieniem; dni sprzed maja 2025 roku pochodzą z jego ceny mark i nie mają wolumenu."
+],
 "about.9610510e4e": [
 "9610510e4e",
 "Cena monety w tomanach = cena Binance × kurs tethera w tomanach. Fundusze złota i srebra mają dzienne świece."
@@ -580,6 +584,14 @@
 "badjT": [
 "2fd393c2ea",
 "B-ADJ — koryguj historię wstecz przy każdej rolce kontraktu"
+],
+"bankNo": [
+"3250d3dc7d",
+"Hyperliquid nie ma świec dla {s}. Wybierz inną giełdę."
+],
+"bankTf": [
+"4bbefb3fea",
+"Baza Hyperliquid zawiera świece 1-godzinne i dłuższe. Wybierz 1 godzinę, 4 godziny, dzień lub tydzień."
 ],
 "bar": [
 "62cdb7020f",
@@ -3182,8 +3194,8 @@
 "Nie przedłużaj"
 ],
 "exNote": [
-"0eb4c03240",
-"Binance przesyła dane na żywo; pozostałe są odczytywane z ich własnych publicznych endpointów co dziesięć sekund, wraz z ich własną historią."
+"62fb6da4b2",
+"Binance przesyła dane na żywo; pozostałe są wczytywane z ich własnego publicznego punktu końcowego co dziesięć sekund, wraz z własną historią. Hyperliquid to otwarta baza serwisu: świece 1-godzinne i dłuższe tworzone na podstawie transakcji w jej łańcuchu, opóźnione o kilka godzin."
 ],
 "exRight": [
 "fbff580b3d",
@@ -6245,6 +6257,14 @@
 "dd19f98875",
 "Przód"
 ],
+"m3c_hours": [
+"87f0d28568",
+"Godziny dnia"
+],
+"m3c_level": [
+"37c4d4cdd6",
+"Jedna cena"
+],
 "m3c_plan": [
 "3c9d10485d",
 "Twój plan transakcyjny"
@@ -6589,13 +6609,193 @@
 "cb829d9568",
 "Najsilniejsze z tyłu"
 ],
+"m3p_away": [
+"bf14b6329a",
+"Od aktualnej ceny"
+],
+"m3p_bHere": [
+"29c7a38760",
+"Kupiono po tej cenie"
+],
+"m3p_back": [
+"416bea3ba8",
+"zawrócił"
+],
 "m3p_busiest": [
 "33a4a0df67",
 "{d}, najbardziej aktywny"
 ],
+"m3p_closed": [
+"50987e5756",
+"Od otwarcia do zamknięcia"
+],
+"m3p_few": [
+"4709dd5cd2",
+"Zbyt mało historii w tym miejscu dla tego widoku."
+],
+"m3p_flow": [
+"fccd0e2a10",
+"Napływ i odpływ kapitału"
+],
+"m3p_h": [
+"1821647109",
+"Trzy kolejne odczyty. Jedna cena (Widok): kliknij dowolną cenę, a każdy powrót rynku do niej zostanie zliczony, wraz z informacją, co tam kupiono i sprzedano oraz czy cena zawróciła, czy przeszła dalej; przez czysty przypadek około połowa by zawróciła. Godziny dnia (Widok): minione dni godzina po godzinie, silniejszy kolor tam, gdzie godzina poruszała się mocniej, z dzisiejszym dniem i zwykłą godziną z przodu. Napływ i odpływ kapitału (Warstwy): kupione minus sprzedane, zsumowane we własnej przestrzeni ponad świecami; pomarańczowa linia łączy miejsca, w których cena i kapitał się rozchodzą. One liczą to, co się stało, żadne nie jest prognozą."
+],
+"m3p_hB": [
+"1286d43b6a",
+"Największy ruch"
+],
+"m3p_hBest": [
+"b9710935f8",
+"największy ruch"
+],
+"m3p_hN": [
+"73512c5cab",
+"Zwykle teraz ({h})"
+],
+"m3p_hNote": [
+"2cb0d02c03",
+"To informuje, jak mocno porusza się dana godzina, a nie w którą stronę."
+],
+"m3p_hQ": [
+"1810e46b20",
+"Najspokojniejsze"
+],
+"m3p_hT": [
+"8dc7111906",
+"Dzisiaj jak dotąd, w porównaniu do normy"
+],
+"m3p_howH": [
+"da4b7d6293",
+"Każdy wiersz to jeden dzień, dzisiaj z przodu. Każda kolumna to godzina Twojego zegara."
+],
+"m3p_howL": [
+"820d5148d7",
+"Kliknij dowolną cenę na wykresie, a arkusz przesunie się tam."
+],
+"m3p_ht": [
+"3b675bbe14",
+"{s}: które godziny się poruszają"
+],
+"m3p_ht2": [
+"aa0225c02c",
+"{n} dni, godzina po godzinie, według Twojego zegara"
+],
+"m3p_lDn": [
+"7584f96588",
+"godzina zamknięta spadkiem"
+],
+"m3p_lH": [
+"233ded0a60",
+"wysokość i jasność: maksimum minus minimum tej godziny"
+],
+"m3p_lSheet": [
+"a24b3143a3",
+"wybrana przez Ciebie cena"
+],
+"m3p_lStick": [
+"4a035bb016",
+"słupek: jak daleko cena poszła po wizycie; blady = przeszła dalej"
+],
+"m3p_lUp": [
+"138094c574",
+"godzina zamknięta wzrostem"
+],
+"m3p_lastV": [
+"ed5ddebad4",
+"Ostatnia wizyta"
+],
+"m3p_load": [
+"2636059a7f",
+"Odczytywanie świec…"
+],
+"m3p_lt": [
+"ab7da16656",
+"{s} przy"
+],
+"m3p_lt2": [
+"1e707e8741",
+"{n} dni na świecach {tf}, {k} wizyt"
+],
+"m3p_moved": [
+"0fc28db091",
+"Przesunięto"
+],
+"m3p_nBack": [
+"416bea3ba8",
+"zawrócił"
+],
+"m3p_nFlow": [
+"2c9ffe18dd",
+"kupione minus sprzedane"
+],
+"m3p_nThru": [
+"87d5fc4764",
+"przeszedł dalej"
+],
+"m3p_nd": [
+"c752c6dea2",
+"{n} dni"
+],
+"m3p_nextD": [
+"295a853eb1",
+"Kolejna istotna cena w dół"
+],
+"m3p_nextU": [
+"6af067daf3",
+"Kolejna istotna cena w górę"
+],
+"m3p_note": [
+"4ea19cf8a5",
+"Zliczone z {n} zakończonych wizyt. Przez czysty przypadek około połowa by zawróciła, więc szukaj wyniku wyraźnie przewyższającego połowę."
+],
+"m3p_noteF": [
+"1cfb3f3196",
+"Tylko {n} zakończonych wizyt, zbyt mało, by na nich polegać."
+],
+"m3p_nowThere": [
+"7ac7cc820a",
+"cena jest tam teraz"
+],
+"m3p_partD": [
+"a0bc531cd3",
+"Niższe minimum, ale mniej sprzedaży za nim"
+],
+"m3p_partU": [
+"83755daf6f",
+"Wyższe maksimum, ale mniej zakupów za nim"
+],
+"m3p_sAll": [
+"6a72085653",
+"Wszystkie"
+],
+"m3p_sHere": [
+"c57b402b1e",
+"Sprzedano po tej cenie"
+],
 "m3p_sofar": [
 "f7bf573ba1",
 "{d} do tej pory, najbardziej aktywny"
+],
+"m3p_through": [
+"4b87f16b72",
+"Cena przeszła tutaj"
+],
+"m3p_thru": [
+"87d5fc4764",
+"przeszedł dalej"
+],
+"m3p_today": [
+"24345a1437",
+"Dzisiaj"
+],
+"m3p_turned": [
+"3502c57c6d",
+"Cena zawróciła stąd"
+],
+"m3p_usual": [
+"31717e4b54",
+"Zwykła godzina"
 ],
 "m3r_blind": [
 "d9df07d150",
@@ -7325,6 +7525,10 @@
 "2038bdec92",
 "W górę"
 ],
+"m3y_a_flow": [
+"6ea4a03474",
+"Kupiono"
+],
 "m3y_a_liq": [
 "3316c8ddab",
 "Longi"
@@ -7344,6 +7548,10 @@
 "m3y_b_candles": [
 "bf93e5ce8b",
 "W dół"
+],
+"m3y_b_flow": [
+"e6560d9c29",
+"Sprzedano"
 ],
 "m3y_b_liq": [
 "2acf35cdb9",
@@ -7400,6 +7608,10 @@
 "m3y_n": [
 "503ce86651",
 "Ile"
+],
+"m3y_n_flow": [
+"650cbf7c21",
+"Rozdźwięki"
 ],
 "m3y_noVol": [
 "6655b345db",
@@ -7484,6 +7696,10 @@
 "m3y_sz_draws": [
 "ad48f34186",
 "Grubość"
+],
+"m3y_sz_flow": [
+"3f608b4935",
+"Wysokość"
 ],
 "m3y_sz_form": [
 "df0e298e35",
@@ -7829,9 +8045,17 @@
 "2e92bc4f5d",
 "Od 15 minut do wykresów dziennych, jedne nad drugimi"
 ],
+"mu_d_hours": [
+"894d6c13c1",
+"które godziny się poruszają, dzień po dniu"
+],
 "mu_d_imb": [
 "3bc7a6407a",
 "Ceny, przy których jedna strona miała czterokrotnie większy obrót niż druga"
+],
+"mu_d_level": [
+"f2edcf0bd9",
+"za każdym razem, gdy rynek docierał do ceny"
 ],
 "mu_d_life": [
 "96908fd5cd",
@@ -7892,6 +8116,10 @@
 "mu_l_draws": [
 "bdbf1deddd",
 "Linie narysowane na wykresie"
+],
+"mu_l_flow": [
+"59d1d362f8",
+"kupione minus sprzedane, zsumowane nad świecami oraz miejsce, w którym cena rozchodzi się z kapitałem"
 ],
 "mu_l_liq": [
 "53a56992b7",

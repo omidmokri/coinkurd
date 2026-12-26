@@ -169,6 +169,10 @@
 "9481d12afe",
 "Tlačidlo <b>ODM</b> plánuje celý obchod: postupné vstupy, stop-loss podľa ATR, postupné výstupy podľa ceny, percent alebo R, kĺzavý stop-loss pre zvyšok, každý možný koniec, test na minulých sviečkach a upozornenie na každú úroveň."
 ],
+"about.94db876990": [
+"94db876990",
+"Farebná bodka vedľa každého grafu označuje, ktorý to je, a pre každý graf si môžete vybrať Coinbase, Bybit, OKX alebo Kraken. Hyperliquid je tu vlastná otvorená banka stránky: sviečky vytvorené z obchodov na the blockchaini Hyperliquid v <a href=\"https://registry.opendata.aws/aws-public-blockchain/\" rel=\"nofollow noopener\" target=\"_blank\">AWS Public Blockchain Data</a>, niekoľko hodín pozadu; dni pred májom 2025 pochádzajú z jeho mark price a nemajú objem."
+],
 "about.9610510e4e": [
 "9610510e4e",
 "Tomanová cena coinu = cena na Binance × kurz tetheru v tomanoch. Fondy zlata a striebra majú denné sviečky."
@@ -584,6 +588,14 @@
 "badjT": [
 "2fd393c2ea",
 "B-ADJ — spätne upraviť históriu pri každom rolovaní kontraktu"
+],
+"bankNo": [
+"3250d3dc7d",
+"Hyperliquid nemá žiadne sviečky pre {s}. Vyberte inú burzu."
+],
+"bankTf": [
+"4bbefb3fea",
+"Banka Hyperliquid má sviečky od 1 hodiny a dlhšie. Vyberte 1 hodinu, 4 hodiny, denný alebo týždenný časový rámec."
 ],
 "bar": [
 "62cdb7020f",
@@ -3186,8 +3198,8 @@
 "Nepredlžovať"
 ],
 "exNote": [
-"0eb4c03240",
-"Binance streamuje naživo; ostatné sa načítavajú z ich vlastných verejných koncových bodov každých desať sekúnd, s vlastnou históriou."
+"62fb6da4b2",
+"Binance vysiela naživo; ostatné sa načítavajú z vlastného verejného koncového bodu každých desať sekúnd spolu s vlastnou históriou. Hyperliquid je otvorená banka stránky: sviečky od 1 hodiny a dlhšie vytvorené z obchodov na jej blockchaine, s niekolkohodinovým oneskorením."
 ],
 "exRight": [
 "fbff580b3d",
@@ -6114,8 +6126,8 @@
 "Predané {r}-krát viac, než bolo nakúpené"
 ],
 "m3_keys": [
-"05d2f0f2e0",
-"Ťahajte pre otočenie · koliesko alebo zovretie pre priblíženie · pravé ťahanie, Shift-ťahanie alebo dva prsty pre posun · dvojklik pre bližší pohľad · klávesy 1–7 menia pohľad · Medzerník prehráva · R resetuje · Esc zatvára"
+"df18991f3d",
+"Ťahaním otočte · kolieskom alebo stiahnutím priblížite tam, kam ukazujete · potiahnutím pravým tlačidlom, so Shiftom alebo dvoma prstami posuniete · potiahnutím cien alebo dátumov roztiahnete · dvojitým kliknutím pozriete bližšie · + a − priblížia · F všetko · Z rámec · Backspace posledný pohľad · 1–7 pohľadov · Medzerník spustí · Esc zatvorí"
 ],
 "m3_like": [
 "dde523003f",
@@ -6245,6 +6257,14 @@
 "dd19f98875",
 "Spredu"
 ],
+"m3c_hours": [
+"87f0d28568",
+"Hodiny dňa"
+],
+"m3c_level": [
+"37c4d4cdd6",
+"Jedna cena"
+],
 "m3c_plan": [
 "3c9d10485d",
 "Váš obchodný plán"
@@ -6345,6 +6365,14 @@
 "7d65da962b",
 "Poradie {n} v podobnosti z {a} dní"
 ],
+"m3d_t": [
+"982a4a97ec",
+"{n} dní ako posledných 24 hodín pre {s}"
+],
+"m3d_t2": [
+"a88196261b",
+"Čo sa stalo v 24 hodinách po nich?"
+],
 "m3d_title": [
 "794b6eaccb",
 "{n} najpodobnejších dní: čo prišlo potom"
@@ -6361,9 +6389,25 @@
 "bf14b6329a",
 "Od aktuálnej ceny"
 ],
+"m3f_dn": [
+"39c3d20694",
+"Ďalšia spoločná úroveň dole"
+],
 "m3f_h": [
 "cd771e8432",
 "Podlahy časového rámca: 15m, 1h, 4h a 1D stoja za sebou na jednej cenovej osi. Úroveň je cena, na ktorej sa daný časový rámec otočil aspoň dvakrát (najvyššia alebo najnižšia z jedenástich sviečok). Keď sa stretnú úrovne viacerých časových rámcov, ich sklami prechádza lúč; čím viac časových rámcov, tým jasnejší."
+],
+"m3f_kN": [
+"942784b5e5",
+"Cena teraz"
+],
+"m3f_kO": [
+"d4e6323fc4",
+"Tu sa už odrazilo predtým, na jednom časovom rámci"
+],
+"m3f_kS": [
+"4bda9d6caa",
+"Úroveň, ktorú zdieľa viacero časových rámcov"
 ],
 "m3f_lHow": [
 "4e15c6f8c4",
@@ -6385,6 +6429,10 @@
 "1a4b9e3b75",
 "{n} z {a} časových rámcov"
 ],
+"m3f_none": [
+"65e916d934",
+"V tomto cenovom rozsahu nie je žiadna spoločná úroveň."
+],
 "m3f_note": [
 "8625fe3a69",
 "Kde sa cena otočila predtým; žiadny sľub, že sa tam otočí znova"
@@ -6393,9 +6441,21 @@
 "48c75d4b26",
 "Iba zdieľané úrovne"
 ],
+"m3f_t": [
+"841387ad55",
+"{s}: jedna cenová os, {n} časových rámcov"
+],
+"m3f_t2": [
+"512c0348af",
+"Každé poschodie je časový rámec, najmenší vpredu."
+],
 "m3f_turns": [
 "a3be37c4cd",
 "otočilo sa {n}-krát"
+],
+"m3f_up": [
+"c78f8c7b48",
+"Ďalšia spoločná úroveň hore"
 ],
 "m3f_wide": [
 "1cd99f36d5",
@@ -6424,6 +6484,10 @@
 "m3j_top": [
 "9eeddd3852",
 "posledné maximum"
+],
+"m3j_what": [
+"37db9b0dc1",
+"pravdepodobnosť, že najskôr dosiahne hornú cenu"
 ],
 "m3k_busiest": [
 "6e33ee5fb6",
@@ -6545,13 +6609,193 @@
 "cb829d9568",
 "Najsilnejšie vzadu"
 ],
+"m3p_away": [
+"bf14b6329a",
+"Od aktuálnej ceny"
+],
+"m3p_bHere": [
+"29c7a38760",
+"Nákup na tejto cene"
+],
+"m3p_back": [
+"416bea3ba8",
+"odrazilo sa"
+],
 "m3p_busiest": [
 "33a4a0df67",
 "{d}, najrušnejšie"
 ],
+"m3p_closed": [
+"50987e5756",
+"Od otvorenia po zatvorenie"
+],
+"m3p_few": [
+"4709dd5cd2",
+"Príliš málo histórie pre tento pohľad."
+],
+"m3p_flow": [
+"fccd0e2a10",
+"Peniaze dnu a von"
+],
+"m3p_h": [
+"1821647109",
+"Tri ďalšie zobrazenia. Jedna cena (Pohľad): kliknite na akúkoľvek cenu a spočíta sa, koľkokrát k nej trh prišiel, čo sa tam kúpilo a predalo a či sa odrazila alebo prešla cez ňu; čistou náhodou by sa asi polovica odrazila. Hodiny dňa (Pohľad): minulé dni hodinu po hodine, silnejšia farba tam, kde sa hodina viac hýbala, s dneškom a obvyklou hodinou vpredu. Peniaze dnu a von (Vrstvy): nakúpené mínus predané, sčítané vo vlastnom priestore nad sviečkami; oranžová čiara spája miesta, kde sa cena a peniaze rozchádzajú. Zaznamenávajú, čo sa stalo, nič nie je prognóza."
+],
+"m3p_hB": [
+"1286d43b6a",
+"Najväčší pohyb"
+],
+"m3p_hBest": [
+"b9710935f8",
+"najväčší pohyb"
+],
+"m3p_hN": [
+"73512c5cab",
+"Obvykle teraz ({h})"
+],
+"m3p_hNote": [
+"2cb0d02c03",
+"Uvádza, o koľko sa hodina hýbe, nie ktorým smerom."
+],
+"m3p_hQ": [
+"1810e46b20",
+"Najpokojnejšia"
+],
+"m3p_hT": [
+"8dc7111906",
+"Dnes zatiaľ, oproti obvyklému"
+],
+"m3p_howH": [
+"da4b7d6293",
+"Každý riadok je deň, dnes vpredu. Každý stĺpec je hodina vašich hodín."
+],
+"m3p_howL": [
+"820d5148d7",
+"Kliknite na akúkoľvek cenu na grafe a hárčik sa presunie tam."
+],
+"m3p_ht": [
+"3b675bbe14",
+"{s}: ktoré hodiny sa hýbu"
+],
+"m3p_ht2": [
+"aa0225c02c",
+"{n} dní, hodinu po hodine, váš vlastný čas"
+],
+"m3p_lDn": [
+"7584f96588",
+"hodina zatvorila nižšie"
+],
+"m3p_lH": [
+"233ded0a60",
+"výška a jas: maximum mínus minimum danej hodiny"
+],
+"m3p_lSheet": [
+"a24b3143a3",
+"cena, ktorú ste vybrali"
+],
+"m3p_lStick": [
+"4a035bb016",
+"tyč: ako ďaleko zašla po návšteve; bledá = prešla cez"
+],
+"m3p_lUp": [
+"138094c574",
+"hodina zatvorila vyššie"
+],
+"m3p_lastV": [
+"ed5ddebad4",
+"Posledná návšteva"
+],
+"m3p_load": [
+"2636059a7f",
+"Načítavajú sa sviečky…"
+],
+"m3p_lt": [
+"ab7da16656",
+"{s} o"
+],
+"m3p_lt2": [
+"1e707e8741",
+"{n} dní na sviečkach {tf}, {k} návštev"
+],
+"m3p_moved": [
+"0fc28db091",
+"Pohyb"
+],
+"m3p_nBack": [
+"416bea3ba8",
+"odrazilo sa"
+],
+"m3p_nFlow": [
+"2c9ffe18dd",
+"nakúpené mínus predané"
+],
+"m3p_nThru": [
+"87d5fc4764",
+"prešlo cez"
+],
+"m3p_nd": [
+"c752c6dea2",
+"{n} dní"
+],
+"m3p_nextD": [
+"295a853eb1",
+"Ďalšia frekventovaná cena dole"
+],
+"m3p_nextU": [
+"6af067daf3",
+"Ďalšia frekventowana cena hore"
+],
+"m3p_note": [
+"4ea19cf8a5",
+"Spočítané z {n} dokončených návštev. Čistou náhodou by sa asi polovica odrazila, takže hľadajte výrazne viac ako polovicu."
+],
+"m3p_noteF": [
+"1cfb3f3196",
+"Len {n} dokončených návštev, príliš málo na spoliehanie."
+],
+"m3p_nowThere": [
+"7ac7cc820a",
+"cena je tam teraz"
+],
+"m3p_partD": [
+"a0bc531cd3",
+"Nižšie minimum, ale za ním je menej predajcov"
+],
+"m3p_partU": [
+"83755daf6f",
+"Vyššie maximum, ale za ním je menej kupujúcich"
+],
+"m3p_sAll": [
+"6a72085653",
+"Všetky"
+],
+"m3p_sHere": [
+"c57b402b1e",
+"Predaj na tejto cene"
+],
 "m3p_sofar": [
 "f7bf573ba1",
 "{d} doteraz, najrušnejšie"
+],
+"m3p_through": [
+"4b87f16b72",
+"Tu prešlo cez"
+],
+"m3p_thru": [
+"87d5fc4764",
+"prešlo cez"
+],
+"m3p_today": [
+"24345a1437",
+"Dnes"
+],
+"m3p_turned": [
+"3502c57c6d",
+"Odtiaľto sa odrazilo späť"
+],
+"m3p_usual": [
+"31717e4b54",
+"Obvyklá hodina"
 ],
 "m3r_blind": [
 "d9df07d150",
@@ -6629,9 +6873,17 @@
 "f48376fd8b",
 "Príliš málo dokončených obchodov na tomto grafe na porovnanie."
 ],
+"m3t_fewN": [
+"ef584845f2",
+"Iba {n} obchodov: príliš málo na závery."
+],
 "m3t_free": [
 "72ecc1a0ce",
 "nič nie je vidieť"
+],
+"m3t_go": [
+"27f46a2199",
+"Zobraziť tento obchod na hlavnom grafe"
 ],
 "m3t_hF": [
 "7e1d1343ed",
@@ -6642,12 +6894,12 @@
 "Váš obchodný plán: vytvorte si plán v ODM a ten stojí pred cenou ako teleso, červené od vstupu po stop, zelené po ciele a tak hlboko, ako je tam stále otvorená časť pozície. Pevné bloky sú veľké objednávky, ktoré teraz čakajú v knihe (BTC, ETH a SOL), oranžové lúče sú úrovne, ktoré zdieľa viacero časových rámcov."
 ],
 "m3t_howF": [
-"61a3b3af83",
-"Percento vo vlastnom smere obchodu; najnovšie obchody vpredu"
+"a91123b7ef",
+"Hore je zisk, dole je strata. Ukážte na čiaru pre zobrazenie daného obchodu."
 ],
 "m3t_howP": [
-"49e2f147d1",
-"Hĺbka = koľko z pozície je tam stále otvorených"
+"10b2734130",
+"Hĺbka = koľko z vašej pozície je tam stále otvorených"
 ],
 "m3t_lBand": [
 "c683761ad5",
@@ -6677,13 +6929,21 @@
 "e9cfe7a6f4",
 "Uzavreté v zisku"
 ],
+"m3t_lastN": [
+"cdb96c88b3",
+"posledných {n} obchodov"
+],
 "m3t_left": [
-"1a22ad8f29",
-"{n} starších obchodov sa nepočíta."
+"41bf3b6383",
+"{n} starších obchodov sa tu nezobrazuje."
 ],
 "m3t_len": [
 "fad29404d2",
 "Sviečky"
+],
+"m3t_less": [
+"ba54319982",
+"Menej údajov"
 ],
 "m3t_lev": [
 "d526d60837",
@@ -6697,9 +6957,53 @@
 "f31041bd5b",
 "Načítava sa váš plán, steny a úrovne…"
 ],
+"m3t_loss": [
+"b3e8eac511",
+"v strate"
+],
+"m3t_more": [
+"c15c52ab1a",
+"Viac údajov"
+],
+"m3t_n50": [
+"159bcdc574",
+"polovica víťazných najprv zašla takto ďaleko proti"
+],
+"m3t_n90": [
+"7323478b48",
+"9 z 10 víťazných nikdy nezašlo ďalej proti"
+],
+"m3t_nAll": [
+"cef2b5dd0d",
+"{n} obchodov"
+],
+"m3t_nBand": [
+"8c9d688404",
+"polovica z nich leží v pásme okolo neho"
+],
+"m3t_nDot": [
+"41093105b7",
+"Každá tenká čiara je jeden obchod, jej bodka je tam, kde sa zatvoril"
+],
+"m3t_nL": [
+"5d1e1e97fd",
+"Stredný stratový"
+],
+"m3t_nW": [
+"4ddc67ec08",
+"Stredný ziskový"
+],
+"m3t_name": [
+"1b9b567190",
+"Kurdistani Mokri Strategy"
+],
 "m3t_netf": [
 "bfca6965f7",
 "Čisté hodnoty"
+],
+"m3t_new": [
+"d044282472",
+"Najnovšie"
 ],
 "m3t_nl": [
 "5d8d2399cc",
@@ -6721,9 +7025,33 @@
 "32ac5e364a",
 "steny: {n}"
 ],
+"m3t_old": [
+"c47bb88fdb",
+"Najstaršie"
+],
 "m3t_other": [
 "c64d6398b4",
 "Váš ODM plán je pre {s}. Otvorte tento trh alebo vytvorte plán pre tento."
+],
+"m3t_pL": [
+"ab672604dd",
+"Váš plán: nákup {s}"
+],
+"m3t_pS": [
+"afdd934069",
+"Váš plán: predaj {s}"
+],
+"m3t_pSub": [
+"2044169a95",
+"Z ODM, pred vstupom"
+],
+"m3t_past": [
+"a41663b3b8",
+"Toto sú minulé obchody, nie predikcia."
+],
+"m3t_pin": [
+"b30218aca8",
+"Vstupná cena"
 ],
 "m3t_pnote": [
 "5f01c5d9a8",
@@ -6732,6 +7060,10 @@
 "m3t_pnoteN": [
 "02a360511f",
 "Steny sú známe pre BTC, ETH a SOL. Nejde o predpoveď."
+],
+"m3t_pout": [
+"6a55015140",
+"Výstupná cena"
 ],
 "m3t_prof": [
 "66c6caadfe",
@@ -6765,6 +7097,18 @@
 "89677cad37",
 "SL"
 ],
+"m3t_span": [
+"15a6106a98",
+"{a} až {b}"
+],
+"m3t_t1": [
+"dffde99696",
+"Zatvorené obchody"
+],
+"m3t_tap": [
+"ef84f9d4a4",
+"Kliknutím podržíte tento obchod"
+],
 "m3t_tf": [
 "4f74f56e80",
 "Stratégia funguje na 15m, 1h, 4h a 1D. Vyberte si jeden z nich."
@@ -6796,6 +7140,26 @@
 "m3t_wall": [
 "a3f8958b1e",
 "Stena objednávok"
+],
+"m3t_win": [
+"ec47dfb43d",
+"v zisku"
+],
+"m3t_x": [
+"bbfa773e5a",
+"Zatvoriť"
+],
+"m3t_xR": [
+"87b105229a",
+"× vaše riziko"
+],
+"m3t_xavg": [
+"f64480e47d",
+"Priemerná výstupná cena"
+],
+"m3t_zero": [
+"b30218aca8",
+"Vstupná cena"
 ],
 "m3v_ask": [
 "eb1535fa95",
@@ -6845,6 +7209,10 @@
 "da033a3e29",
 "Objednávky od {u} a viac"
 ],
+"m3v_hr": [
+"bc7107f4a7",
+"{n} hodín"
+],
 "m3v_lAsk": [
 "6bbb960b31",
 "Stojaca predajná objednávka"
@@ -6873,6 +7241,10 @@
 "c03ad1635c",
 "Cena dosiahla túto úroveň. Bola tu realizovaná alebo stiahnutá; verejná kniha objednávok nedokáže ukázať, čo presne."
 ],
+"m3v_min": [
+"5bac86d4ed",
+"{n} minút"
+],
 "m3v_moved": [
 "11066bbae5",
 "Stiahnuté pred dosiahnutím ceny; rovnaká veľkosť sa okamžite objavila na"
@@ -6880,6 +7252,18 @@
 "m3v_mvN": [
 "574ce01e6a",
 "{n} z tých, čo zmizli, sa presunulo len na inú cenu."
+],
+"m3v_nB": [
+"ad6458f163",
+"čaká na nákup"
+],
+"m3v_nP": [
+"d0451ba3e2",
+"Táto čiara je cena"
+],
+"m3v_nS": [
+"082eefcb51",
+"čaká na predaj"
 ],
 "m3v_no": [
 "7e3e90314d",
@@ -6916,6 +7300,14 @@
 "m3v_stand": [
 "5873c5abdd",
 "Stále v knihe objednávok."
+],
+"m3v_t": [
+"2f32f0cc1a",
+"{s}: veľké príkazy čakajú na Binance"
+],
+"m3v_t2": [
+"c8bfe00dca",
+"Počítané za posledných {d}; zobrazené: posledných {v}"
 ],
 "m3v_title": [
 "5ea6e5f031",
@@ -6954,8 +7346,8 @@
 "Riadky: nakúpené doprava a k vám, predané doľava a preč"
 ],
 "m3w_lThread": [
-"6b9ff01ba3",
-"Vlákno: skutočná cesta ceny; hrubšie = väčší objem"
+"4e8ec6d0f8",
+"Vlákno: skutočná cesta ceny, zelená nahor a červená nadol; hrubšie = väčší objem"
 ],
 "m3w_lZoom": [
 "5b2e828c2d",
@@ -7120,6 +7512,250 @@
 "m3x_worst": [
 "a6ac300b85",
 "Najhorší moment"
+],
+"m3y_a": [
+"6ea4a03474",
+"Nakúpené"
+],
+"m3y_a_ahead": [
+"a16c5bbe4b",
+"Rozsah"
+],
+"m3y_a_candles": [
+"2038bdec92",
+"Nahor"
+],
+"m3y_a_flow": [
+"6ea4a03474",
+"Nakúpené"
+],
+"m3y_a_liq": [
+"3316c8ddab",
+"Longy"
+],
+"m3y_a_relief": [
+"d11a885651",
+"Vrcholy"
+],
+"m3y_all": [
+"6a72085653",
+"Všetky"
+],
+"m3y_b": [
+"e6560d9c29",
+"Predané"
+],
+"m3y_b_candles": [
+"bf93e5ce8b",
+"Nadol"
+],
+"m3y_b_flow": [
+"e6560d9c29",
+"Predané"
+],
+"m3y_b_liq": [
+"2acf35cdb9",
+"Shorty"
+],
+"m3y_col": [
+"f28563a477",
+"Farba"
+],
+"m3y_dr0": [
+"f9ca82522c",
+"Pre túto mincu ste zatiaľ nič nakreslili."
+],
+"m3y_drOut": [
+"e2d0d1311a",
+"Všetkých {n} vašich kresieb je mimo tohto cenového rozsahu."
+],
+"m3y_h": [
+"56cb254c2d",
+"Vrstvy: každá má vlastný spínač a posuvníky vedľa nej otvárajú jej veľkosť, krytie, minimálne množstvo, miesto a farby. Sú uložené v tomto prehliadači. Vrstva, ktorá tu nemá čo zobraziť, povie prečo. Žiadna vrstva nikdy nezakrýva cenu."
+],
+"m3y_liq": [
+"30d1693268",
+"Likvidácie"
+],
+"m3y_liq0": [
+"35295d9ae0",
+"Zatiaľ tu nebola žiadna. Prvá toto zapne."
+],
+"m3y_liqMin": [
+"44f224d824",
+"Zaznamenané {n}, žiadne takto veľké. Znížte minimálnu sumu."
+],
+"m3y_liqR": [
+"ff02781ebe",
+"Pre tento úsek prehrávania nie sú zaznamenané žiadne."
+],
+"m3y_liqW": [
+"e3dae5312f",
+"Načítavajú sa likvidácie za posledný deň…"
+],
+"m3y_liqX": [
+"a6d8c03c9b",
+"Likvidácie sú známe iba pre mince na futures pre Binance a Bybit."
+],
+"m3y_min": [
+"2233bfd2f5",
+"Najmenej"
+],
+"m3y_min_ahead": [
+"cded093321",
+"Príkazy"
+],
+"m3y_n": [
+"503ce86651",
+"Koľko"
+],
+"m3y_n_flow": [
+"650cbf7c21",
+"Delenia"
+],
+"m3y_noVol": [
+"6655b345db",
+"Tento trh nemá žiadny objem."
+],
+"m3y_op": [
+"f0fa69f38b",
+"Nepriehľadnosť"
+],
+"m3y_p_draws_on": [
+"ea96760037",
+"Čiara"
+],
+"m3y_p_draws_sheet": [
+"ed76f892d5",
+"Hárok s hĺbkou"
+],
+"m3y_p_liq_by": [
+"9ce5ab2dfc",
+"Pri sviečke"
+],
+"m3y_p_liq_floor": [
+"ac7360035d",
+"Na podlahe"
+],
+"m3y_p_liq_top": [
+"d836635cfa",
+"Riadok navrchu"
+],
+"m3y_p_prof_day": [
+"a91e799c66",
+"Každé obdobie"
+],
+"m3y_p_prof_right": [
+"9ed6462dde",
+"Jedno, vpravo"
+],
+"m3y_p_relief_far": [
+"ec6ee4aa1b",
+"Na zadnej stene"
+],
+"m3y_p_relief_near": [
+"460a8285ba",
+"Blízko sviečok"
+],
+"m3y_pos": [
+"c32a0147f2",
+"Miesto"
+],
+"m3y_reset": [
+"3b082022c9",
+"Späť na pôvodné nastavenia"
+],
+"m3y_resetAll": [
+"d993b99155",
+"Všetky vrstvy späť na pôvodné nastavenia"
+],
+"m3y_set": [
+"242cdb04ca",
+"Nastavenia: {l}"
+],
+"m3y_setS": [
+"2f1883ffb2",
+"Nastavenia tohto štýlu: {l}"
+],
+"m3y_strip": [
+"e4591a6cf1",
+"Objem na podlahe"
+],
+"m3y_stripL": [
+"d7c3a70538",
+"V Trend Life podlaha zobrazuje časové rámce."
+],
+"m3y_sz": [
+"b7152342a2",
+"Veľkosť"
+],
+"m3y_sz_candles": [
+"a58ddf50c5",
+"Šírka"
+],
+"m3y_sz_draws": [
+"ad48f34186",
+"Hrúbka"
+],
+"m3y_sz_flow": [
+"3f608b4935",
+"Výška"
+],
+"m3y_sz_form": [
+"df0e298e35",
+"Hĺbka"
+],
+"m3y_sz_prof": [
+"a58ddf50c5",
+"Šírka"
+],
+"m3y_sz_relief": [
+"3f608b4935",
+"Výška"
+],
+"m3y_sz_strip": [
+"df0e298e35",
+"Hĺbka"
+],
+"m3z_axP": [
+"ccc8a8e68e",
+"Potiahnutím nahor alebo nadol roztiahnete ceny; dvojitým kliknutím vrátite zmenu"
+],
+"m3z_axT": [
+"91b3b47d18",
+"Potiahnutím do strany roztiahnete čas; dvojitým kliknutím vrátite zmenu"
+],
+"m3z_back": [
+"8d760c17ba",
+"Späť na posledné zobrazenie (Backspace)"
+],
+"m3z_bar": [
+"9b3cbed5c4",
+"Priblíženie"
+],
+"m3z_box": [
+"19fe24c12c",
+"Priblížiť na rám (Z)"
+],
+"m3z_boxH": [
+"1316713b9e",
+"Nakreslite rám okolo časti, ktorú chcete vidieť"
+],
+"m3z_fit": [
+"5025f97487",
+"Všetko v zornom poli (F)"
+],
+"m3z_h": [
+"94e513fd99",
+"Priblíženie: koliesko alebo gesto štipnutia smeruje tam, kam ukazujete. Dva prsty do strany alebo Shift s kolieskom posúvajú v čase. Potiahnutím cien na boku alebo dátumov dole ich roztiahnete, ako na plochom grafe; dvojité kliknutie ich vráti späť. Tlačidlá dole približujú, oddialujú, zobrazujú všetko, približujú na rám a vracajú krok späť."
+],
+"m3z_in": [
+"d9ab107345",
+"Bližšie (+)"
+],
+"m3z_out": [
+"ca156d7ca8",
+"Ďalej (−)"
 ],
 "mMode": [
 "659eba1219",
@@ -7409,9 +8045,17 @@
 "2e92bc4f5d",
 "Od 15 minút po denný, jeden nad druhým"
 ],
+"mu_d_hours": [
+"894d6c13c1",
+"ktoré hodiny sa hýbu, deň po dni"
+],
 "mu_d_imb": [
 "3bc7a6407a",
 "Ceny, kde jedna strana obchodovala štvornásobok druhej"
+],
+"mu_d_level": [
+"f2edcf0bd9",
+"zakaždým, keď trh prišiel na cenu"
 ],
 "mu_d_life": [
 "96908fd5cd",
@@ -7473,6 +8117,14 @@
 "bdbf1deddd",
 "Čiary, ktoré ste nakreslili do grafu"
 ],
+"mu_l_flow": [
+"59d1d362f8",
+"nakúpené mínus predané, sčítané cez sviečky a miesto, kde sa oddeľuje od ceny"
+],
+"mu_l_liq": [
+"53a56992b7",
+"Longy zatvorené silou pod sviečkou, shorty nad ňou"
+],
 "mu_l_netf": [
 "a2100905f6",
 "Nákupy mínus predaje pod sviečkami"
@@ -7496,6 +8148,10 @@
 "mu_l_rule": [
 "566221cf03",
 "Od jedného bodu k druhému: cena, percentá, sviečky"
+],
+"mu_l_strip": [
+"2afca79cf7",
+"Nakúpené a predané z každého stĺpca"
 ],
 "mu_layers": [
 "f055f18aea",

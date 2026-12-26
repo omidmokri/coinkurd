@@ -165,6 +165,10 @@
 "9481d12afe",
 "Knappen <b>ODM</b> planerar en hel trade: trappade ingångar, en ATR-stop, trappade exit efter pris, procent eller R, en trailing stop för resten, varje sätt den kan sluta på, ett test på tidigare ljusstakar och ett larm för varje nivå."
 ],
+"about.94db876990": [
+"94db876990",
+"Den färgade pricken bredvid varje diagram visar vilket, och för valfritt diagram kan du välja Coinbase, Bybit, OKX eller Kraken istället. Hyperliquid där är sajtens egna öppna bank: ljusstakar skapade från affärerna på Hyperliquid-blockkedjan i <a href=\"https://registry.opendata.aws/aws-public-blockchain/\" rel=\"nofollow noopener\" target=\"_blank\">AWS Public Blockchain Data</a>, några timmar efter; dagar före maj 2025 kommer från dess markpris och saknar volym."
+],
 "about.9610510e4e": [
 "9610510e4e",
 "Ett mynts pris i toman = Binance-priset × tether-kursen i toman. Guld- och silverfonderna har dagliga ljusstakar."
@@ -572,6 +576,14 @@
 "badjT": [
 "2fd393c2ea",
 "B-ADJ — justera historiken bakåt vid varje kontraktsrullning"
+],
+"bankNo": [
+"3250d3dc7d",
+"Hyperliquid har inga ljusstakar för {s}. Välj en annan börs."
+],
+"bankTf": [
+"4bbefb3fea",
+"Hyperliquids bank har ljusstakar på 1 timme och längre. Välj 1 timme, 4 timmar, en dag eller en vecka."
 ],
 "bar": [
 "62cdb7020f",
@@ -3166,8 +3178,8 @@
 "Förläng inte"
 ],
 "exNote": [
-"0eb4c03240",
-"Binance streamar live; de andra läses från deras egna publika endpoint var tionde sekund, med sin egen historik."
+"62fb6da4b2",
+"Binance strömmar live; de andra läses från sin egen publika ändpunkt var tionde sekund, med sin egen historik. Hyperliquid är webbplatsens öppna bank: ljusstakar på 1 timme och längre gjorda av affärerna på dess blockkedja, några timmar efter."
 ],
 "exRight": [
 "fbff580b3d",
@@ -6078,8 +6090,8 @@
 "Såld {r} gånger vad som köptes"
 ],
 "m3_keys": [
-"05d2f0f2e0",
-"Dra för att rotera · hjul eller nyp för att zooma · högerklicka-dra, Shift-dra eller två fingrar för att flytta · dubbelklicka för att se närmare · tangenter 1–7 ändrar vy · Mellanslag spelar · R återställer · Esc stänger"
+"df18991f3d",
+"Dra för att vrida · hjul eller nyp för att zooma där du pekar · högerdra, Skift-dra eller två fingrar för att flytta · dra i priserna eller datumen för att tänja · dubbelklicka för att titta närmare · + och − zoomar · F allt · Z ram · Backsteg sista vyn · 1–7 vyer · Mellanslag spelar · Esc stänger"
 ],
 "m3_like": [
 "dde523003f",
@@ -6209,6 +6221,14 @@
 "dd19f98875",
 "Framifrån"
 ],
+"m3c_hours": [
+"87f0d28568",
+"Dygnet timmar"
+],
+"m3c_level": [
+"37c4d4cdd6",
+"Ett pris"
+],
 "m3c_plan": [
 "3c9d10485d",
 "Din tradeplan"
@@ -6309,6 +6329,14 @@
 "7d65da962b",
 "Nummer {n} i likhet av {a} dagar"
 ],
+"m3d_t": [
+"982a4a97ec",
+"{n} dagar som {s} sista 24 timmar"
+],
+"m3d_t2": [
+"a88196261b",
+"Vad hände de 24 timmarna efter dem?"
+],
 "m3d_title": [
 "794b6eaccb",
 "{n} mest liknande dagar: vad som kom härnäst"
@@ -6325,9 +6353,25 @@
 "bf14b6329a",
 "Från priset nu"
 ],
+"m3f_dn": [
+"39c3d20694",
+"Nästa gemensamma nivå nedåt"
+],
 "m3f_h": [
 "cd771e8432",
 "Tidsramsgolv: 15m, 1h, 4h och 1D står bakom varandra på en prisaxel. En nivå är ett pris där den tidsramen vände minst två gånger (högsta eller lägsta av elva ljusstakar). När nivåer från flera tidsramar möts går en stråle genom deras rutor; ju fler tidsramar, desto klarare."
+],
+"m3f_kN": [
+"942784b5e5",
+"Priset nu"
+],
+"m3f_kO": [
+"d4e6323fc4",
+"Vände här tidigare, på en tidsram"
+],
+"m3f_kS": [
+"4bda9d6caa",
+"En nivå som delas av flera tidsramar"
 ],
 "m3f_lHow": [
 "4e15c6f8c4",
@@ -6349,6 +6393,10 @@
 "1a4b9e3b75",
 "{n} av {a} tidsramar"
 ],
+"m3f_none": [
+"65e916d934",
+"Ingen gemensam nivå i detta prisintervall."
+],
 "m3f_note": [
 "8625fe3a69",
 "Där priset vände tidigare; ingen garanti för att det vänder där igen"
@@ -6357,9 +6405,21 @@
 "48c75d4b26",
 "Endast delade nivåer"
 ],
+"m3f_t": [
+"841387ad55",
+"{s}: en prisskala, {n} tidsramar"
+],
+"m3f_t2": [
+"512c0348af",
+"Varje våning är en tidsram, den minsta längst fram."
+],
 "m3f_turns": [
 "a3be37c4cd",
 "vände {n} gånger"
+],
+"m3f_up": [
+"c78f8c7b48",
+"Nästa gemensamma nivå uppåt"
 ],
 "m3f_wide": [
 "1cd99f36d5",
@@ -6388,6 +6448,10 @@
 "m3j_top": [
 "9eeddd3852",
 "senaste toppen"
+],
+"m3j_what": [
+"37db9b0dc1",
+"chans att nå topppriset först"
 ],
 "m3k_busiest": [
 "6e33ee5fb6",
@@ -6509,13 +6573,193 @@
 "cb829d9568",
 "Starkast längst bak"
 ],
+"m3p_away": [
+"bf14b6329a",
+"Från priset nu"
+],
+"m3p_bHere": [
+"29c7a38760",
+"Köpt till detta pris"
+],
+"m3p_back": [
+"416bea3ba8",
+"vände tillbaka"
+],
 "m3p_busiest": [
 "33a4a0df67",
 "{d}, mest aktiv"
 ],
+"m3p_closed": [
+"50987e5756",
+"Från open till close"
+],
+"m3p_few": [
+"4709dd5cd2",
+"För lite historik här för denna vy."
+],
+"m3p_flow": [
+"fccd0e2a10",
+"Pengar in och ut"
+],
+"m3p_h": [
+"1821647109",
+"Tre avläsningar till. Ett pris (Vy): klicka på valfritt pris och varje gång marknaden kom till det räknas, med vad som köptes och såldes där och om det vände tillbaka eller gick igenom; av ren slump skulle ungefär hälften vända tillbaka. Dygnet timmar (Vy): de gångna dagarna timme för timme, starkare färg där timmen rörde sig mer, med idag och den vanliga timmen längst fram. Pengar in och ut (Lager): köpt minus sålt, adderat i ett eget rum ovanför ljusstakarna; en orange linje förenar platserna där priset och pengarna skiljs åt. De räknar samman vad som hände, ingen är en prognos."
+],
+"m3p_hB": [
+"1286d43b6a",
+"Rör sig mest"
+],
+"m3p_hBest": [
+"b9710935f8",
+"rör sig mest"
+],
+"m3p_hN": [
+"73512c5cab",
+"Vanligt nu ({h})"
+],
+"m3p_hNote": [
+"2cb0d02c03",
+"Det anger hur mycket en timme rör sig, inte åt vilket håll."
+],
+"m3p_hQ": [
+"1810e46b20",
+"Lugnast"
+],
+"m3p_hT": [
+"8dc7111906",
+"Idag hittills, mot det vanliga"
+],
+"m3p_howH": [
+"da4b7d6293",
+"Varje rad är en dag, idag längst fram. Varje kolumn är en timme på din klocka."
+],
+"m3p_howL": [
+"820d5148d7",
+"Klicka på valfritt pris i diagrammet så flyttas bladet dit."
+],
+"m3p_ht": [
+"3b675bbe14",
+"{s}: vilka timmar som rör sig"
+],
+"m3p_ht2": [
+"aa0225c02c",
+"{n} dagar, timme för timme, din egen klocka"
+],
+"m3p_lDn": [
+"7584f96588",
+"timmen stängde ner"
+],
+"m3p_lH": [
+"233ded0a60",
+"höjd och ljusstyrka: hög minus låg för den timmen"
+],
+"m3p_lSheet": [
+"a24b3143a3",
+"priset du valde"
+],
+"m3p_lStick": [
+"4a035bb016",
+"stolpen: hur långt det gick efter besöket; blek = det gick igenom"
+],
+"m3p_lUp": [
+"138094c574",
+"timmen stängde upp"
+],
+"m3p_lastV": [
+"ed5ddebad4",
+"Senaste besök"
+],
+"m3p_load": [
+"2636059a7f",
+"Läser av ljusstakarna…"
+],
+"m3p_lt": [
+"ab7da16656",
+"{s} vid"
+],
+"m3p_lt2": [
+"1e707e8741",
+"{n} dagar på {tf} ljusstakar, {k} besök"
+],
+"m3p_moved": [
+"0fc28db091",
+"Rört sig"
+],
+"m3p_nBack": [
+"416bea3ba8",
+"vände tillbaka"
+],
+"m3p_nFlow": [
+"2c9ffe18dd",
+"köpt minus sålt"
+],
+"m3p_nThru": [
+"87d5fc4764",
+"gick igenom"
+],
+"m3p_nd": [
+"c752c6dea2",
+"{n} dagar"
+],
+"m3p_nextD": [
+"295a853eb1",
+"Nästa livliga pris nedåt"
+],
+"m3p_nextU": [
+"6af067daf3",
+"Nästa livliga pris uppåt"
+],
+"m3p_note": [
+"4ea19cf8a5",
+"Räknat från {n} färdiga besök. Av ren slump skulle ungefär hälften vända tillbaka, så leta efter en bra bit över hälften."
+],
+"m3p_noteF": [
+"1cfb3f3196",
+"Endast {n} färdiga besök, för få för att lita på."
+],
+"m3p_nowThere": [
+"7ac7cc820a",
+"priset är där nu"
+],
+"m3p_partD": [
+"a0bc531cd3",
+"Lägre botten, men mindre säljtryck bakom"
+],
+"m3p_partU": [
+"83755daf6f",
+"Högre topp, men mindre köptryck bakom"
+],
+"m3p_sAll": [
+"6a72085653",
+"Alla"
+],
+"m3p_sHere": [
+"c57b402b1e",
+"Sålt till detta pris"
+],
 "m3p_sofar": [
 "f7bf573ba1",
 "{d} hittills, mest aktiv"
+],
+"m3p_through": [
+"4b87f16b72",
+"Det gick igenom här"
+],
+"m3p_thru": [
+"87d5fc4764",
+"gick igenom"
+],
+"m3p_today": [
+"24345a1437",
+"Idag"
+],
+"m3p_turned": [
+"3502c57c6d",
+"Det vände tillbaka härifrån"
+],
+"m3p_usual": [
+"31717e4b54",
+"Vanlig timme"
 ],
 "m3r_blind": [
 "d9df07d150",
@@ -6593,9 +6837,17 @@
 "f48376fd8b",
 "För få avslutade trades på det här diagrammet för att jämföra."
 ],
+"m3t_fewN": [
+"ef584845f2",
+"Endast {n} affärer: för få för att dra några större slutsatser."
+],
 "m3t_free": [
 "72ecc1a0ce",
 "ingenting ses"
+],
+"m3t_go": [
+"27f46a2199",
+"Visa denna affär i huvuddiagrammet"
 ],
 "m3t_hF": [
 "7e1d1343ed",
@@ -6606,12 +6858,12 @@
 "Din tradeplan: bygg en plan i ODM och den står framför priset som en kropp, röd från entry till stopp, grön till målen, och så djup som den del av positionen som fortfarande är öppen där. De solida blocken är stora order som väntar i orderboken nu (BTC, ETH och SOL), de orangea balkarna är nivåer som flera tidsramar delar."
 ],
 "m3t_howF": [
-"61a3b3af83",
-"Procent i tradens egen riktning; de nyaste tradsen framför"
+"a91123b7ef",
+"Upp är vinst, ner är förlust. Peka på en linje för att se just den affären."
 ],
 "m3t_howP": [
-"49e2f147d1",
-"Djup = hur mycket av positionen som fortfarande är öppen där"
+"10b2734130",
+"Djup = hur stor del av din position som fortfarande är öppen där"
 ],
 "m3t_lBand": [
 "c683761ad5",
@@ -6641,13 +6893,21 @@
 "e9cfe7a6f4",
 "Stängd med vinst"
 ],
+"m3t_lastN": [
+"cdb96c88b3",
+"de senaste {n} affärerna"
+],
 "m3t_left": [
-"1a22ad8f29",
-"{n} äldre trades räknas inte."
+"41bf3b6383",
+"{n} äldre affärer visas inte här."
 ],
 "m3t_len": [
 "fad29404d2",
 "Ljusstakar"
+],
+"m3t_less": [
+"ba54319982",
+"Färre siffror"
 ],
 "m3t_lev": [
 "d526d60837",
@@ -6661,9 +6921,53 @@
 "f31041bd5b",
 "Läser in din plan, väggarna och nivåerna…"
 ],
+"m3t_loss": [
+"b3e8eac511",
+"med förlust"
+],
+"m3t_more": [
+"c15c52ab1a",
+"Fler siffror"
+],
+"m3t_n50": [
+"159bcdc574",
+"hälften av vinnarna gick först så här långt emot"
+],
+"m3t_n90": [
+"7323478b48",
+"9 av 10 vinnare gick aldrig längre emot"
+],
+"m3t_nAll": [
+"cef2b5dd0d",
+"{n} affärer"
+],
+"m3t_nBand": [
+"8c9d688404",
+"hälften av dem ligger i bandet runt den"
+],
+"m3t_nDot": [
+"41093105b7",
+"Varje tunn linje är en affär, dess punkt där den stängdes"
+],
+"m3t_nL": [
+"5d1e1e97fd",
+"Mellersta förlorare"
+],
+"m3t_nW": [
+"4ddc67ec08",
+"Mellersta vinnare"
+],
+"m3t_name": [
+"1b9b567190",
+"Kurdistani Mokri Strategy"
+],
 "m3t_netf": [
 "bfca6965f7",
 "Netto-siffror"
+],
+"m3t_new": [
+"d044282472",
+"Nyaste"
 ],
 "m3t_nl": [
 "5d8d2399cc",
@@ -6685,9 +6989,33 @@
 "32ac5e364a",
 "väggar: {n}"
 ],
+"m3t_old": [
+"c47bb88fdb",
+"Äldsta"
+],
 "m3t_other": [
 "c64d6398b4",
 "Din ODM-plan är för {s}. Öppna den marknaden eller bygg en plan för denna."
+],
+"m3t_pL": [
+"ab672604dd",
+"Din plan: köp {s}"
+],
+"m3t_pS": [
+"afdd934069",
+"Din plan: sälj {s}"
+],
+"m3t_pSub": [
+"2044169a95",
+"Från ODM, före entry"
+],
+"m3t_past": [
+"a41663b3b8",
+"Detta är tidigare affärer, inte en prognos."
+],
+"m3t_pin": [
+"b30218aca8",
+"Entrypris"
 ],
 "m3t_pnote": [
 "5f01c5d9a8",
@@ -6696,6 +7024,10 @@
 "m3t_pnoteN": [
 "02a360511f",
 "Väggar är kända för BTC, ETH och SOL. Ingen prognos."
+],
+"m3t_pout": [
+"6a55015140",
+"Exitpris"
 ],
 "m3t_prof": [
 "66c6caadfe",
@@ -6729,6 +7061,18 @@
 "89677cad37",
 "SL"
 ],
+"m3t_span": [
+"15a6106a98",
+"{a} till {b}"
+],
+"m3t_t1": [
+"dffde99696",
+"Stängda affärer för"
+],
+"m3t_tap": [
+"ef84f9d4a4",
+"Klicka för att hålla fast denna affär"
+],
 "m3t_tf": [
 "4f74f56e80",
 "Strategin fungerar på 15m, 1h, 4h och 1D. Välj en av dem."
@@ -6760,6 +7104,26 @@
 "m3t_wall": [
 "a3f8958b1e",
 "Ordervägg"
+],
+"m3t_win": [
+"ec47dfb43d",
+"med vinst"
+],
+"m3t_x": [
+"bbfa773e5a",
+"Stäng"
+],
+"m3t_xR": [
+"87b105229a",
+"× din risk"
+],
+"m3t_xavg": [
+"f64480e47d",
+"Genomsnittligt exitpris"
+],
+"m3t_zero": [
+"b30218aca8",
+"Entrypris"
 ],
 "m3v_ask": [
 "eb1535fa95",
@@ -6809,6 +7173,10 @@
 "da033a3e29",
 "Order på {u} och mer"
 ],
+"m3v_hr": [
+"bc7107f4a7",
+"{n} timmar"
+],
 "m3v_lAsk": [
 "6bbb960b31",
 "Säljorder som står kvar"
@@ -6837,6 +7205,10 @@
 "c03ad1635c",
 "Priset nådde den. Den handlades eller togs bort där; den publika orderboken kan inte visa vilken."
 ],
+"m3v_min": [
+"5bac86d4ed",
+"{n} minuter"
+],
 "m3v_moved": [
 "11066bbae5",
 "Togs bort innan priset nådde den; samma storlek dök omedelbart upp vid"
@@ -6844,6 +7216,18 @@
 "m3v_mvN": [
 "574ce01e6a",
 "{n} av de försvunna flyttade bara till ett annat pris."
+],
+"m3v_nB": [
+"ad6458f163",
+"väntar på att köpa"
+],
+"m3v_nP": [
+"d0451ba3e2",
+"Denna linje är priset"
+],
+"m3v_nS": [
+"082eefcb51",
+"väntar på att sälja"
 ],
 "m3v_no": [
 "7e3e90314d",
@@ -6880,6 +7264,14 @@
 "m3v_stand": [
 "5873c5abdd",
 "Fortfarande i orderboken."
+],
+"m3v_t": [
+"2f32f0cc1a",
+"{s}: stora order väntar på Binance"
+],
+"m3v_t2": [
+"c8bfe00dca",
+"Räknat över de senaste {d}; ritade: de senaste {v}"
 ],
 "m3v_title": [
 "5ea6e5f031",
@@ -6918,8 +7310,8 @@
 "Rader: köpt till höger och mot dig, sålt till vänster och bort"
 ],
 "m3w_lThread": [
-"6b9ff01ba3",
-"Tråd: prisets verkliga väg; tjockare = mer volym"
+"4e8ec6d0f8",
+"Tråd: prisets verkliga väg, grönt upp och rött ner; tjockare = mer volym"
 ],
 "m3w_lZoom": [
 "5b2e828c2d",
@@ -7084,6 +7476,250 @@
 "m3x_worst": [
 "a6ac300b85",
 "Sämsta ögonblick"
+],
+"m3y_a": [
+"6ea4a03474",
+"Köpt"
+],
+"m3y_a_ahead": [
+"a16c5bbe4b",
+"Intervall"
+],
+"m3y_a_candles": [
+"2038bdec92",
+"Upp"
+],
+"m3y_a_flow": [
+"6ea4a03474",
+"Köpt"
+],
+"m3y_a_liq": [
+"3316c8ddab",
+"Longs"
+],
+"m3y_a_relief": [
+"d11a885651",
+"Toppar"
+],
+"m3y_all": [
+"6a72085653",
+"Alla"
+],
+"m3y_b": [
+"e6560d9c29",
+"Sålt"
+],
+"m3y_b_candles": [
+"bf93e5ce8b",
+"Ner"
+],
+"m3y_b_flow": [
+"e6560d9c29",
+"Sålt"
+],
+"m3y_b_liq": [
+"2acf35cdb9",
+"Shorts"
+],
+"m3y_col": [
+"f28563a477",
+"Färg"
+],
+"m3y_dr0": [
+"f9ca82522c",
+"Du har inte ritat något på det här myntet ännu."
+],
+"m3y_drOut": [
+"e2d0d1311a",
+"Alla {n} av dina ritningar ligger utanför detta prisintervall."
+],
+"m3y_h": [
+"56cb254c2d",
+"Lager: var och en har sin egen strömbrytare, och reglagen bredvid öppnar dess storlek, opacitet, minimibelopp, plats och färger. De sparas i den här webbläsaren. Ett lager som inte har något att visa här anger varför. Inget lager täcker någonsin priset."
+],
+"m3y_liq": [
+"30d1693268",
+"Likvidationer"
+],
+"m3y_liq0": [
+"35295d9ae0",
+"Inga synliga här hittills. Den första slår på detta."
+],
+"m3y_liqMin": [
+"44f224d824",
+"{n} sedda, ingen så här stor. Sänk minimibeloppet."
+],
+"m3y_liqR": [
+"ff02781ebe",
+"Inga registrerade för denna del av uppspelet."
+],
+"m3y_liqW": [
+"e3dae5312f",
+"Läser in likvidationerna från det senaste dygnet..."
+],
+"m3y_liqX": [
+"a6d8c03c9b",
+"Likvidationer är endast kända för mynt på Binance- och Bybit-futures."
+],
+"m3y_min": [
+"2233bfd2f5",
+"Minst"
+],
+"m3y_min_ahead": [
+"cded093321",
+"Ordrar"
+],
+"m3y_n": [
+"503ce86651",
+"Hur många"
+],
+"m3y_n_flow": [
+"650cbf7c21",
+"Delningar"
+],
+"m3y_noVol": [
+"6655b345db",
+"Denna marknad saknar volym."
+],
+"m3y_op": [
+"f0fa69f38b",
+"Opacitet"
+],
+"m3y_p_draws_on": [
+"ea96760037",
+"Linje"
+],
+"m3y_p_draws_sheet": [
+"ed76f892d5",
+"Blad med djup"
+],
+"m3y_p_liq_by": [
+"9ce5ab2dfc",
+"Vid ljusstaken"
+],
+"m3y_p_liq_floor": [
+"ac7360035d",
+"På golvet"
+],
+"m3y_p_liq_top": [
+"d836635cfa",
+"Rad överst"
+],
+"m3y_p_prof_day": [
+"a91e799c66",
+"Varje period"
+],
+"m3y_p_prof_right": [
+"9ed6462dde",
+"En, till höger"
+],
+"m3y_p_relief_far": [
+"ec6ee4aa1b",
+"Vid bakre väggen"
+],
+"m3y_p_relief_near": [
+"460a8285ba",
+"Nära ljusstakarna"
+],
+"m3y_pos": [
+"c32a0147f2",
+"Plats"
+],
+"m3y_reset": [
+"3b082022c9",
+"Tillbaka till standardinställningarna"
+],
+"m3y_resetAll": [
+"d993b99155",
+"Alla lager tillbaka till standardinställningarna"
+],
+"m3y_set": [
+"242cdb04ca",
+"Inställningar: {l}"
+],
+"m3y_setS": [
+"2f1883ffb2",
+"Inställningar för denna stil: {l}"
+],
+"m3y_strip": [
+"e4591a6cf1",
+"Volym på golvet"
+],
+"m3y_stripL": [
+"d7c3a70538",
+"I Trend Life visar golvet tidsramarna."
+],
+"m3y_sz": [
+"b7152342a2",
+"Storlek"
+],
+"m3y_sz_candles": [
+"a58ddf50c5",
+"Bredd"
+],
+"m3y_sz_draws": [
+"ad48f34186",
+"Tjocklek"
+],
+"m3y_sz_flow": [
+"3f608b4935",
+"Höjd"
+],
+"m3y_sz_form": [
+"df0e298e35",
+"Djup"
+],
+"m3y_sz_prof": [
+"a58ddf50c5",
+"Bredd"
+],
+"m3y_sz_relief": [
+"3f608b4935",
+"Höjd"
+],
+"m3y_sz_strip": [
+"df0e298e35",
+"Djup"
+],
+"m3z_axP": [
+"ccc8a8e68e",
+"Dra uppåt eller nedåt för att sträcka ut priserna; dubbelklicka för att ångra"
+],
+"m3z_axT": [
+"91b3b47d18",
+"Dra i sidled för att sträcka ut tiden; dubbelklicka för att ångra"
+],
+"m3z_back": [
+"8d760c17ba",
+"Tillbaka till den senaste vyn (Backsteg)"
+],
+"m3z_bar": [
+"9b3cbed5c4",
+"Zooma"
+],
+"m3z_box": [
+"19fe24c12c",
+"Zooma till en ruta (Z)"
+],
+"m3z_boxH": [
+"1316713b9e",
+"Rita en ruta runt den del du vill titta på"
+],
+"m3z_fit": [
+"5025f97487",
+"Allt i vyn (F)"
+],
+"m3z_h": [
+"94e513fd99",
+"Zoom: mushjulet eller en nypa zoomar in mot det du pekar på. Två fingrar i sidled, eller Shift med mushjulet, flyttar längs tiden. Dra i priserna på sidan eller datumen nedan för att sträcka ut dem, precis som på det platta diagrammet; ett dubbelklick återställer dem. Knapparna längst ner zoomar in, zoomar ut, visar allt, zoomar till en ruta och går ett steg bakåt."
+],
+"m3z_in": [
+"d9ab107345",
+"Närmare (+)"
+],
+"m3z_out": [
+"ca156d7ca8",
+"Längre bort (−)"
 ],
 "mMode": [
 "659eba1219",
@@ -7373,9 +8009,17 @@
 "2e92bc4f5d",
 "15 minuter till dagligt, den ena ovanför den andra"
 ],
+"mu_d_hours": [
+"894d6c13c1",
+"vilka timmar som rör sig, dag för dag"
+],
 "mu_d_imb": [
 "3bc7a6407a",
 "Priser där ena sidan handlade fyra gånger den andra"
+],
+"mu_d_level": [
+"f2edcf0bd9",
+"varje gång marknaden nådde ett pris"
 ],
 "mu_d_life": [
 "96908fd5cd",
@@ -7437,6 +8081,14 @@
 "bdbf1deddd",
 "Linjerna du ritade på grafen"
 ],
+"mu_l_flow": [
+"59d1d362f8",
+"köpta minus sålda, summerade över ljusstakarna, och var de skiljer sig från priset"
+],
+"mu_l_liq": [
+"53a56992b7",
+"Longs som stängts med tvång under ljusstaken, shorts över den"
+],
 "mu_l_netf": [
 "a2100905f6",
 "Köpt minus sålt, under ljusstakarna"
@@ -7460,6 +8112,10 @@
 "mu_l_rule": [
 "566221cf03",
 "Från en punkt till en annan: pris, procent, ljusstakar"
+],
+"mu_l_strip": [
+"2afca79cf7",
+"Köpta och sålda för varje kolumn"
 ],
 "mu_layers": [
 "f055f18aea",

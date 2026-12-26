@@ -169,6 +169,10 @@
 "9481d12afe",
 "El botón <b>ODM</b> planifica toda una operación: entradas escalonadas, un stop por ATR, salidas escalonadas por precio, porcentaje o R, un trailing stop para el resto, todas las formas en que puede terminar, una prueba en velas anteriores y una alerta para cada nivel."
 ],
+"about.94db876990": [
+"94db876990",
+"El punto de color junto a cada gráfico indica cuál es, y para cualquier gráfico puedes elegir Coinbase, Bybit, OKX o Kraken en su lugar. Hyperliquid es el propio banco abierto del sitio: velas hechas a partir de las operaciones de la cadena de bloques de Hyperliquid en <a href=\"https://registry.opendata.aws/aws-public-blockchain/\" rel=\"nofollow noopener\" target=\"_blank\">AWS Public Blockchain Data</a>, con unas horas de retraso; los días anteriores a mayo de 2025 provienen de su precio de marca y no tienen volumen."
+],
 "about.9610510e4e": [
 "9610510e4e",
 "El precio en toman de una moneda = el precio en Binance × la tasa de tether en toman. Los fondos de oro y plata tienen velas diarias."
@@ -584,6 +588,14 @@
 "badjT": [
 "2fd393c2ea",
 "B-ADJ — ajustar el historial retroactivamente en cada rollover de contrato"
+],
+"bankNo": [
+"3250d3dc7d",
+"Hyperliquid no tiene velas de {s}. Selecciona otro exchange."
+],
+"bankTf": [
+"4bbefb3fea",
+"El banco Hyperliquid tiene velas de 1 hora y superiores. Selecciona 1 hora, 4 horas, un día o una semana."
 ],
 "bar": [
 "62cdb7020f",
@@ -3186,8 +3198,8 @@
 "No extender"
 ],
 "exNote": [
-"0eb4c03240",
-"Binance transmite en vivo; los otros se leen de su propio endpoint público cada diez segundos, con su propio historial."
+"62fb6da4b2",
+"Binance transmite en vivo; los demás se leen de su propio endpoint público cada diez segundos, con su propio historial. Hyperliquid es el banco abierto del sitio: velas de 1 hora y superiores hechas a partir de las operaciones en su blockchain, con unas pocas horas de retraso."
 ],
 "exRight": [
 "fbff580b3d",
@@ -6245,6 +6257,14 @@
 "dd19f98875",
 "Frente"
 ],
+"m3c_hours": [
+"87f0d28568",
+"Horas del día"
+],
+"m3c_level": [
+"37c4d4cdd6",
+"Un precio"
+],
 "m3c_plan": [
 "3c9d10485d",
 "Tu plan de trade"
@@ -6589,13 +6609,193 @@
 "cb829d9568",
 "Más fuerte al fondo"
 ],
+"m3p_away": [
+"bf14b6329a",
+"Desde el precio actual"
+],
+"m3p_bHere": [
+"29c7a38760",
+"Comprado a este precio"
+],
+"m3p_back": [
+"416bea3ba8",
+"rebotó"
+],
 "m3p_busiest": [
 "33a4a0df67",
 "{d}, más activo"
 ],
+"m3p_closed": [
+"50987e5756",
+"De apertura a cierre"
+],
+"m3p_few": [
+"4709dd5cd2",
+"Muy poco historial aquí para esta vista."
+],
+"m3p_flow": [
+"fccd0e2a10",
+"Dinero entrante y saliente"
+],
+"m3p_h": [
+"1821647109",
+"Tres lecturas más. Un precio (Vista): haz clic en cualquier precio y se cuenta cada vez que el mercado llegó a él, con lo que se compró y vendió allí y si rebotó o lo atravesó; por pura casualidad alrededor de la mitad rebotaría. Horas del día (Vista): los días pasados hora por hora, color más intenso donde la hora se movió más, con el día de hoy y la hora habitual al frente. Dinero entrante y saliente (Capas): comprado menos vendido, sumado en una sala propia sobre las velas; una línea naranja une los lugares donde el precio y el dinero se separan. Cuentan lo que pasó, ninguno es un pronóstico."
+],
+"m3p_hB": [
+"1286d43b6a",
+"Se mueve más"
+],
+"m3p_hBest": [
+"b9710935f8",
+"se mueve más"
+],
+"m3p_hN": [
+"73512c5cab",
+"Habitual ahora ({h})"
+],
+"m3p_hNote": [
+"2cb0d02c03",
+"Indica cuánto se mueve una hora, no en qué dirección."
+],
+"m3p_hQ": [
+"1810e46b20",
+"Más tranquilo"
+],
+"m3p_hT": [
+"8dc7111906",
+"Hoy hasta ahora, frente a lo habitual"
+],
+"m3p_howH": [
+"da4b7d6293",
+"Cada fila es un día, hoy al frente. Cada columna es una hora de tu reloj."
+],
+"m3p_howL": [
+"820d5148d7",
+"Haz clic en cualquier precio del gráfico y la hoja se moverá allí."
+],
+"m3p_ht": [
+"3b675bbe14",
+"{s}: qué horas se mueven"
+],
+"m3p_ht2": [
+"aa0225c02c",
+"{n} días, hora por hora, tu propio reloj"
+],
+"m3p_lDn": [
+"7584f96588",
+"hora cerró a la baja"
+],
+"m3p_lH": [
+"233ded0a60",
+"altura y brillo: máximo menos mínimo de esa hora"
+],
+"m3p_lSheet": [
+"a24b3143a3",
+"el precio que elegiste"
+],
+"m3p_lStick": [
+"4a035bb016",
+"el poste: qué tan lejos llegó tras la visita; pálido = lo atravesó"
+],
+"m3p_lUp": [
+"138094c574",
+"hora cerró al alza"
+],
+"m3p_lastV": [
+"ed5ddebad4",
+"Última visita"
+],
+"m3p_load": [
+"2636059a7f",
+"Leyendo las velas…"
+],
+"m3p_lt": [
+"ab7da16656",
+"{s} en"
+],
+"m3p_lt2": [
+"1e707e8741",
+"{n} días en velas de {tf}, {k} visitas"
+],
+"m3p_moved": [
+"0fc28db091",
+"Movido"
+],
+"m3p_nBack": [
+"416bea3ba8",
+"rebotó"
+],
+"m3p_nFlow": [
+"2c9ffe18dd",
+"comprado menos vendido"
+],
+"m3p_nThru": [
+"87d5fc4764",
+"atravesó"
+],
+"m3p_nd": [
+"c752c6dea2",
+"{n} días"
+],
+"m3p_nextD": [
+"295a853eb1",
+"Siguiente precio con actividad a la baja"
+],
+"m3p_nextU": [
+"6af067daf3",
+"Siguiente precio con actividad al alza"
+],
+"m3p_note": [
+"4ea19cf8a5",
+"Contado a partir de {n} visitas finalizadas. Por pura casualidad alrededor de la mitad rebotaría, así que busca que sea bastante más de la mitad."
+],
+"m3p_noteF": [
+"1cfb3f3196",
+"Solo {n} visitas finalizadas, muy pocas para confiarse."
+],
+"m3p_nowThere": [
+"7ac7cc820a",
+"el precio está ahí ahora"
+],
+"m3p_partD": [
+"a0bc531cd3",
+"Mínimo más bajo, pero con menos presión vendedora detrás"
+],
+"m3p_partU": [
+"83755daf6f",
+"Máximo más alto, pero con menos presión compradora detrás"
+],
+"m3p_sAll": [
+"6a72085653",
+"Todos"
+],
+"m3p_sHere": [
+"c57b402b1e",
+"Vendido a este precio"
+],
 "m3p_sofar": [
 "f7bf573ba1",
 "{d} hasta ahora, más activo"
+],
+"m3p_through": [
+"4b87f16b72",
+"Atravesó aquí"
+],
+"m3p_thru": [
+"87d5fc4764",
+"atravesó"
+],
+"m3p_today": [
+"24345a1437",
+"Hoy"
+],
+"m3p_turned": [
+"3502c57c6d",
+"Rebotó desde aquí"
+],
+"m3p_usual": [
+"31717e4b54",
+"Hora habitual"
 ],
 "m3r_blind": [
 "d9df07d150",
@@ -7325,6 +7525,10 @@
 "2038bdec92",
 "Arriba"
 ],
+"m3y_a_flow": [
+"6ea4a03474",
+"Comprado"
+],
 "m3y_a_liq": [
 "3316c8ddab",
 "Longs"
@@ -7344,6 +7548,10 @@
 "m3y_b_candles": [
 "bf93e5ce8b",
 "Abajo"
+],
+"m3y_b_flow": [
+"e6560d9c29",
+"Vendido"
 ],
 "m3y_b_liq": [
 "2acf35cdb9",
@@ -7400,6 +7608,10 @@
 "m3y_n": [
 "503ce86651",
 "Cuántos"
+],
+"m3y_n_flow": [
+"650cbf7c21",
+"Separaciones"
 ],
 "m3y_noVol": [
 "6655b345db",
@@ -7484,6 +7696,10 @@
 "m3y_sz_draws": [
 "ad48f34186",
 "Grosor"
+],
+"m3y_sz_flow": [
+"3f608b4935",
+"Altura"
 ],
 "m3y_sz_form": [
 "df0e298e35",
@@ -7829,9 +8045,17 @@
 "2e92bc4f5d",
 "De 15 minutos a diario, uno sobre otro"
 ],
+"mu_d_hours": [
+"894d6c13c1",
+"qué horas se mueven, día a día"
+],
 "mu_d_imb": [
 "3bc7a6407a",
 "Precios donde un lado negoció cuatro veces el otro"
+],
+"mu_d_level": [
+"f2edcf0bd9",
+"cada vez que el mercado llegó a un precio"
 ],
 "mu_d_life": [
 "96908fd5cd",
@@ -7892,6 +8116,10 @@
 "mu_l_draws": [
 "bdbf1deddd",
 "Las líneas que dibujaste en el gráfico"
+],
+"mu_l_flow": [
+"59d1d362f8",
+"comprado menos vendido, sumado sobre las velas, y dónde se separa del precio"
 ],
 "mu_l_liq": [
 "53a56992b7",

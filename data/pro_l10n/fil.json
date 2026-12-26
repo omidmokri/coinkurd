@@ -169,6 +169,10 @@
 "9481d12afe",
 "Ang pindutang <b>ODM</b> ay nagpaplano ng buong trade: sunod-sunod na entry, ATR stop, sunod-sunod na exit ayon sa presyo, porsyento o R, trailing stop para sa natitira, sa bawat posibleng paraan ng pagtatapos nito, test sa mga nakaraang candle, at alert para sa bawat antas."
 ],
+"about.94db876990": [
+"94db876990",
+"Ang kulay na tuldok sa tabi ng bawat chart ay nagsasabi kung alin, at para sa anong chart ay maaari kang pumili ng Coinbase, Bybit, OKX o Kraken sa halip. Ang Hyperliquid doon ay ang sariling bukas na bangko ng site: ang mga candle na ginawa mula sa mga trade ng Hyperliquid blockchain sa <a href=\"https://registry.opendata.aws/aws-public-blockchain/\" rel=\"nofollow noopener\" target=\"_blank\">AWS Public Blockchain Data</a>, na ilang oras ang huli; ang mga araw bago ang Mayo 2025 ay nagmumula sa mark price nito at walang volume."
+],
 "about.9610510e4e": [
 "9610510e4e",
 "Presyo ng toman ng isang coin = ang presyo ng Binance × ang rate ng tether sa toman. Ang mga pondo ng ginto at pilak ay may mga pang-araw-araw na candle."
@@ -584,6 +588,14 @@
 "badjT": [
 "2fd393c2ea",
 "B-ADJ — i-adjust pabalik ang history sa bawat kontrata roll"
+],
+"bankNo": [
+"3250d3dc7d",
+"Walang mga candle para sa {s} ang Hyperliquid. Pumili ng ibang exchange."
+],
+"bankTf": [
+"4bbefb3fea",
+"May mga candle na 1 oras pataas ang Hyperliquid bank. Pumili ng 1 oras, 4 na oras, isang araw, o isang linggo."
 ],
 "bar": [
 "62cdb7020f",
@@ -3182,8 +3194,8 @@
 "Huwag palawigin"
 ],
 "exNote": [
-"0eb4c03240",
-"Ang Binance ay nag-i-stream nang live; ang iba ay binabasa mula sa kanilang sariling pampublikong endpoint bawat sampung segundo, kasama ang kanilang sariling history."
+"62fb6da4b2",
+"Live na nag-i-stream ang Binance; ang iba ay binabasa mula sa kanilang sariling public endpoint tuw-tuwing sampung segundo, kasama ang kanilang sariling history. Ang Hyperliquid ay ang bukas na bank ng site: mga candle na 1 oras pataas na ginawa mula sa mga trade sa blockchain nito, ilang oras ang huli."
 ],
 "exRight": [
 "fbff580b3d",
@@ -6030,8 +6042,8 @@
 "Ibinenta nang {r} beses kaysa sa binili"
 ],
 "m3_keys": [
-"05d2f0f2e0",
-"I-drag para paikutin · wheel o i-pinch para mag-zoom · right-drag, Shift-drag o dalawang daliri para igalaw · double-click para mas tignan nang malapitan · keys 1–7 para palitan ang view · Space para i-play · R para i-reset · Esc para isara"
+"df18991f3d",
+"I-drag para umikot · i-scroll ang wheel o i-pinch para mag-zoom kung saan nakaturo ang cursor · i-drag pakanan, Shift-drag, o gamitin ang dalawang daliri para lumipat · hilahin ang mga presyo o petsa para i-stretch · i-double click para masusing matingnan · + at − para mag-zoom · F para sa lahat · Z para sa frame · Backspace para sa huling view · 1–7 mga view · Space para mag-play · Esc para isara"
 ],
 "m3_like": [
 "dde523003f",
@@ -6161,6 +6173,14 @@
 "dd19f98875",
 "Harap"
 ],
+"m3c_hours": [
+"87f0d28568",
+"Mga oras ng araw"
+],
+"m3c_level": [
+"37c4d4cdd6",
+"Isang presyo"
+],
 "m3c_plan": [
 "3c9d10485d",
 "Ang iyong trade plan"
@@ -6261,6 +6281,14 @@
 "7d65da962b",
 "Numero {n} sa pagkakatulad sa {a} araw"
 ],
+"m3d_t": [
+"982a4a97ec",
+"{n} na araw tulad ng huling 24 oras ng {s}"
+],
+"m3d_t2": [
+"a88196261b",
+"Ano ang nangyari sa sumunod na 24 oras pagkatapos nito?"
+],
 "m3d_title": [
 "794b6eaccb",
 "{n} pinakakatulad na araw: kung ano ang sumunod"
@@ -6277,9 +6305,25 @@
 "bf14b6329a",
 "Mula sa presyo ngayon"
 ],
+"m3f_dn": [
+"39c3d20694",
+"Susunod na ibinahaging level sa ibaba"
+],
 "m3f_h": [
 "cd771e8432",
 "Mga timeframe floor: 15m, 1h, 4h at 1D ay nakatayo nang sunod-sunod sa isang price axis. Ang level ay isang presyo kung saan ang timeframe na iyon ay umikot nang hindi mababa sa dalawang beses (ang pinakamataas o pinakamababang candle sa labing-isa). Kapag nagtagpo ang mga level ng ilang timeframe, ang isang sinag ay dumadaloy sa kanilang mga pane; mas maraming timeframe, mas maliwanag."
+],
+"m3f_kN": [
+"942784b5e5",
+"Ang presyo ngayon"
+],
+"m3f_kO": [
+"d4e6323fc4",
+"Nag-turn dito dati, sa isang timeframe"
+],
+"m3f_kS": [
+"4bda9d6caa",
+"Isang level na ibinabahagi ng ilang timeframe"
 ],
 "m3f_lHow": [
 "4e15c6f8c4",
@@ -6301,6 +6345,10 @@
 "1a4b9e3b75",
 "{n} ng {a} mga timeframe"
 ],
+"m3f_none": [
+"65e916d934",
+"Walang ibinahaging level sa saklaw ng presyong ito."
+],
 "m3f_note": [
 "8625fe3a69",
 "Kung saan umikot ang presyo noon; walang pangako na umikot ito roon muli"
@@ -6309,9 +6357,21 @@
 "48c75d4b26",
 "Mga ibinahaging level lamang"
 ],
+"m3f_t": [
+"841387ad55",
+"{s}: iisang price scale, {n} mga timeframe"
+],
+"m3f_t2": [
+"512c0348af",
+"Ang bawat palapag ay isang timeframe, ang pinakamaliit ang nasa unahan."
+],
 "m3f_turns": [
 "a3be37c4cd",
 "umikot ng {n} beses"
+],
+"m3f_up": [
+"c78f8c7b48",
+"Susunod na ibinahaging level sa itaas"
 ],
 "m3f_wide": [
 "1cd99f36d5",
@@ -6340,6 +6400,10 @@
 "m3j_top": [
 "9eeddd3852",
 "huling mataas"
+],
+"m3j_what": [
+"37db9b0dc1",
+"tiyansa na maabot muna ang pinakamataas na presyo"
 ],
 "m3k_busiest": [
 "6e33ee5fb6",
@@ -6461,13 +6525,193 @@
 "cb829d9568",
 "Pinakamalakas sa likod"
 ],
+"m3p_away": [
+"bf14b6329a",
+"Mula sa kasalukuyang presyo"
+],
+"m3p_bHere": [
+"29c7a38760",
+"Bumili sa presyong ito"
+],
+"m3p_back": [
+"416bea3ba8",
+"nag-turn back"
+],
 "m3p_busiest": [
 "33a4a0df67",
 "{d}, pinaka-abala"
 ],
+"m3p_closed": [
+"50987e5756",
+"Mula open hanggang close"
+],
+"m3p_few": [
+"4709dd5cd2",
+"Turing kulang ang history dito para sa view na ito."
+],
+"m3p_flow": [
+"fccd0e2a10",
+"Pera na pumasok at lumabas"
+],
+"m3p_h": [
+"1821647109",
+"Tatlo pang pagbasa. Isang presyo (View): i-click ang anumang presyo at bawat pagbalik ng market dito ay binibilang, kasama ang binili at ibinenta roon at kung ito ba ay nag-turn back o lumagos; sa purong swerte ay halos kalahati ang mag-turn back. Mga oras ng araw (View): ang mga nakaraang araw oras-oras, mas matingkad na kulay kung saan mas gumalaw ang oras, kasama ang ngayon at ang karaniwang oras sa unahan. Pera na pumasok at lumabas (Layers): binili minus ibinenta, pinagsama-sama sa sarili nitong silid sa ibabaw ng mga candle; ang kulay kahel na linya ay nag-uugnay sa mga lugar kung saan naghiwalay ang presyo at ang pera. Binibilang nila ang nangyari, walang forecast dito."
+],
+"m3p_hB": [
+"1286d43b6a",
+"Pinakamaraming galaw"
+],
+"m3p_hBest": [
+"b9710935f8",
+"pinakamaraming galaw"
+],
+"m3p_hN": [
+"73512c5cab",
+"Karaniwan ngayon ({h})"
+],
+"m3p_hNote": [
+"2cb0d02c03",
+"Sinasabi nito kung gaano kalaki ang galaw ng isang oras, hindi kung saang direksyon."
+],
+"m3p_hQ": [
+"1810e46b20",
+"Pinakatahimik"
+],
+"m3p_hT": [
+"8dc7111906",
+"Ngayon sa ngayon, kumpara sa karaniwan"
+],
+"m3p_howH": [
+"da4b7d6293",
+"Ang bawat row ay isang araw, kasalukuyang araw sa unahan. Ang bawat column ay isang oras ng iyong orasan."
+],
+"m3p_howL": [
+"820d5148d7",
+"I-click ang anumang presyo sa chart at lilipat doon ang sheet."
+],
+"m3p_ht": [
+"3b675bbe14",
+"{s}: aling mga oras ang gumagalaw"
+],
+"m3p_ht2": [
+"aa0225c02c",
+"{n} na araw, oras-oras, gamit ang sarili mong orasan"
+],
+"m3p_lDn": [
+"7584f96588",
+"nagsara ang oras pababa"
+],
+"m3p_lH": [
+"233ded0a60",
+"taas at liwanag: mataas minus mababa ng oras na iyon"
+],
+"m3p_lSheet": [
+"a24b3143a3",
+"ang presyong iyong napili"
+],
+"m3p_lStick": [
+"4a035bb016",
+"ang post: kung gaano kalayo ang narating pagkatapos ng pagbisita; maputla = lumagos ito"
+],
+"m3p_lUp": [
+"138094c574",
+"nagsara ang oras pataas"
+],
+"m3p_lastV": [
+"ed5ddebad4",
+"Huling pagbisita"
+],
+"m3p_load": [
+"2636059a7f",
+"Binabasa ang mga candle..."
+],
+"m3p_lt": [
+"ab7da16656",
+"{s} sa"
+],
+"m3p_lt2": [
+"1e707e8741",
+"{n} na araw sa mga {tf} candle, {k} na pagbisita"
+],
+"m3p_moved": [
+"0fc28db091",
+"Gumagalaw"
+],
+"m3p_nBack": [
+"416bea3ba8",
+"nag-turn back"
+],
+"m3p_nFlow": [
+"2c9ffe18dd",
+"binili minus ibinenta"
+],
+"m3p_nThru": [
+"87d5fc4764",
+"lumagos"
+],
+"m3p_nd": [
+"c752c6dea2",
+"{n} na araw"
+],
+"m3p_nextD": [
+"295a853eb1",
+"Susunod na abalang presyo pababa"
+],
+"m3p_nextU": [
+"6af067daf3",
+"Susunod na abalang presyo pataas"
+],
+"m3p_note": [
+"4ea19cf8a5",
+"Binilang mula sa {n} natapos na pagbisita. Sa purong swerte ay halos kalahati ang mag-turn back, kaya maghanap ng lampas sa kalahati."
+],
+"m3p_noteF": [
+"1cfb3f3196",
+"{n} lang ang natapos na pagbisita, masyadong kaunti para pagbatayan."
+],
+"m3p_nowThere": [
+"7ac7cc820a",
+"naroroon na ang presyo ngayon"
+],
+"m3p_partD": [
+"a0bc531cd3",
+"Mas mababang low, pero mas kaunting bentahan sa likod nito"
+],
+"m3p_partU": [
+"83755daf6f",
+"Mas mataas na high, pero mas kaunting bilihin sa likod nito"
+],
+"m3p_sAll": [
+"6a72085653",
+"Lahat"
+],
+"m3p_sHere": [
+"c57b402b1e",
+"Nagbenta sa presyong ito"
+],
 "m3p_sofar": [
 "f7bf573ba1",
 "{d} sa ngayon, pinaka-abala"
+],
+"m3p_through": [
+"4b87f16b72",
+"Lumagos ito rito"
+],
+"m3p_thru": [
+"87d5fc4764",
+"lumagos"
+],
+"m3p_today": [
+"24345a1437",
+"Ngayon"
+],
+"m3p_turned": [
+"3502c57c6d",
+"Nag-turn back ito mula rito"
+],
+"m3p_usual": [
+"31717e4b54",
+"Karaniwang oras"
 ],
 "m3r_blind": [
 "d9df07d150",
@@ -6545,9 +6789,17 @@
 "f48376fd8b",
 "Turing sa chart na ito ay masyadong kakaunti ang natapos na trade para maikumpara."
 ],
+"m3t_fewN": [
+"ef584845f2",
+"{n} na trade lamang: masyadong kaunti para makakuha ng kongklusyon."
+],
 "m3t_free": [
 "72ecc1a0ce",
 "walang nakita"
+],
+"m3t_go": [
+"27f46a2199",
+"Ipakita ang trade na ito sa pangunahing chart"
 ],
 "m3t_hF": [
 "7e1d1343ed",
@@ -6558,12 +6810,12 @@
 "Ang iyong trade plan: bumuo ng plan sa ODM at nakatayo ito sa harap ng presyo bilang isang katawan, pula mula sa entry hanggang sa stop, berde patungo sa mga target, at kasing-lalim ng bahagi ng posisyon na bukas pa rin doon. Ang mga solid na slab ay malalaking order na naghihintay sa book ngayon (BTC, ETH at SOL), ang mga orange na beam ay mga level na pinagsasaluhan ng ilang timeframe."
 ],
 "m3t_howF": [
-"61a3b3af83",
-"Porsyento sa sariling direksyon ng trade; ang pinakabagong mga trade sa unahan"
+"a91123b7ef",
+"Ang pataas ay tubo, ang pababa ay talo. Ituro ang isang linya para makita ang trade na iyon."
 ],
 "m3t_howP": [
-"49e2f147d1",
-"Lalim = kung gaano kalaki sa posisyon ang bukas pa rin doon"
+"10b2734130",
+"Lalim = kung gaano kalaki sa iyong position ang bukas pa roon"
 ],
 "m3t_lBand": [
 "c683761ad5",
@@ -6593,13 +6845,21 @@
 "e9cfe7a6f4",
 "Isinara sa panalo"
 ],
+"m3t_lastN": [
+"cdb96c88b3",
+"ang huling {n} na mga trade"
+],
 "m3t_left": [
-"1a22ad8f29",
-"{n} mas lumang trade ang hindi binilang."
+"41bf3b6383",
+"{n} mas lumang mga trade ang hindi ipinapakita dito."
 ],
 "m3t_len": [
 "fad29404d2",
 "Mga candle"
+],
+"m3t_less": [
+"ba54319982",
+"Mas kaunting numero"
 ],
 "m3t_lev": [
 "d526d60837",
@@ -6613,9 +6873,53 @@
 "f31041bd5b",
 "Binabasa ang iyong plan, ang mga pader at ang mga level…"
 ],
+"m3t_loss": [
+"b3e8eac511",
+"natalo"
+],
+"m3t_more": [
+"c15c52ab1a",
+"Mas maraming numero"
+],
+"m3t_n50": [
+"159bcdc574",
+"kalahati ng mga panalo ay unang nagpunta nang ganito kalayo laban sa posisyon"
+],
+"m3t_n90": [
+"7323478b48",
+"9 sa 10 panalo ay hindi na lumayo laban sa posisyon"
+],
+"m3t_nAll": [
+"cef2b5dd0d",
+"{n} na mga trade"
+],
+"m3t_nBand": [
+"8c9d688404",
+"kalahati sa kanila ay nasa loob ng band sa paligid nito"
+],
+"m3t_nDot": [
+"41093105b7",
+"Ang bawat manipis na linya ay isang trade, ang tuldok nito ay kung saan nag-close"
+],
+"m3t_nL": [
+"5d1e1e97fd",
+"Gitnang talunan"
+],
+"m3t_nW": [
+"4ddc67ec08",
+"Gitnang panalo"
+],
+"m3t_name": [
+"1b9b567190",
+"Kurdistani Mokri Strategy"
+],
 "m3t_netf": [
 "bfca6965f7",
 "Mga net figure"
+],
+"m3t_new": [
+"d044282472",
+"Pinakabago"
 ],
 "m3t_nl": [
 "5d8d2399cc",
@@ -6637,9 +6941,33 @@
 "32ac5e364a",
 "mga pader: {n}"
 ],
+"m3t_old": [
+"c47bb88fdb",
+"Pinakaluma"
+],
 "m3t_other": [
 "c64d6398b4",
 "Ang iyong ODM plan ay para sa {s}. Buksan ang market na iyon, o bumuo ng plan para dito."
+],
+"m3t_pL": [
+"ab672604dd",
+"Ang iyong plano: bumili ng {s}"
+],
+"m3t_pS": [
+"afdd934069",
+"Ang iyong plano: magbenta ng {s}"
+],
+"m3t_pSub": [
+"2044169a95",
+"Mula sa ODM, bago ang entry"
+],
+"m3t_past": [
+"a41663b3b8",
+"Mga nakaraang trade ito, hindi isang forecast."
+],
+"m3t_pin": [
+"b30218aca8",
+"Entry price"
 ],
 "m3t_pnote": [
 "5f01c5d9a8",
@@ -6648,6 +6976,10 @@
 "m3t_pnoteN": [
 "02a360511f",
 "Ang mga pader ay kilala para sa BTC, ETH at SOL. Hindi hula."
+],
+"m3t_pout": [
+"6a55015140",
+"Exit price"
 ],
 "m3t_prof": [
 "66c6caadfe",
@@ -6681,6 +7013,18 @@
 "89677cad37",
 "SL"
 ],
+"m3t_span": [
+"15a6106a98",
+"{a} hanggang {b}"
+],
+"m3t_t1": [
+"dffde99696",
+"Mga closed trade ng"
+],
+"m3t_tap": [
+"ef84f9d4a4",
+"I-click para i-hold ang trade na ito"
+],
 "m3t_tf": [
 "4f74f56e80",
 "Gumagana ang strategy sa 15m, 1h, 4h at 1D. Pumili ng isa sa mga ito."
@@ -6712,6 +7056,26 @@
 "m3t_wall": [
 "a3f8958b1e",
 "Order wall"
+],
+"m3t_win": [
+"ec47dfb43d",
+"kumita"
+],
+"m3t_x": [
+"bbfa773e5a",
+"Isara"
+],
+"m3t_xR": [
+"87b105229a",
+"× ng iyong risk"
+],
+"m3t_xavg": [
+"f64480e47d",
+"Karaniwang exit price"
+],
+"m3t_zero": [
+"b30218aca8",
+"Entry price"
 ],
 "m3v_ask": [
 "eb1535fa95",
@@ -6761,6 +7125,10 @@
 "da033a3e29",
 "Mga order na {u} pataas"
 ],
+"m3v_hr": [
+"bc7107f4a7",
+"{n} na oras"
+],
 "m3v_lAsk": [
 "6bbb960b31",
 "Nakatayong benta sa order book"
@@ -6789,6 +7157,10 @@
 "c03ad1635c",
 "Naabot ito ng presyo. Ito ay nakalakal o inalis doon; hindi ipakita ng pampublikong order book kung alin."
 ],
+"m3v_min": [
+"5bac86d4ed",
+"{n} na minuto"
+],
 "m3v_moved": [
 "11066bbae5",
 "Inalis bago maabot ng presyo; ang parehong laki ay lumitaw agad sa"
@@ -6796,6 +7168,18 @@
 "m3v_mvN": [
 "574ce01e6a",
 "{n} sa mga nawala ay lumipat lamang sa ibang presyo."
+],
+"m3v_nB": [
+"ad6458f163",
+"naghihintay na bumili"
+],
+"m3v_nP": [
+"d0451ba3e2",
+"Ang linyang ito ay ang presyo"
+],
+"m3v_nS": [
+"082eefcb51",
+"naghihintay na magbenta"
 ],
 "m3v_no": [
 "7e3e90314d",
@@ -6832,6 +7216,14 @@
 "m3v_stand": [
 "5873c5abdd",
 "Nasa order book pa rin."
+],
+"m3v_t": [
+"2f32f0cc1a",
+"{s}: mga malalaking order na naghihintay sa Binance"
+],
+"m3v_t2": [
+"c8bfe00dca",
+"Binilang sa nakaraang {d}; iginuhit: ang huling {v}"
 ],
 "m3v_title": [
 "5ea6e5f031",
@@ -6870,8 +7262,8 @@
 "Rows: binili sa kanan at papalapit sa iyo, ibinenta sa kaliwa at papalayo"
 ],
 "m3w_lThread": [
-"6b9ff01ba3",
-"Thread: ang totoong daan ng presyo; mas makapal = mas maraming volume"
+"4e8ec6d0f8",
+"Thread: ang totoong landas ng presyo, berde para sa pataas at pula para sa pababa; mas makapal = mas maraming volume"
 ],
 "m3w_lZoom": [
 "5b2e828c2d",
@@ -7036,6 +7428,250 @@
 "m3x_worst": [
 "a6ac300b85",
 "Pinakamasamang sandali"
+],
+"m3y_a": [
+"6ea4a03474",
+"Binili"
+],
+"m3y_a_ahead": [
+"a16c5bbe4b",
+"Range"
+],
+"m3y_a_candles": [
+"2038bdec92",
+"Pataas"
+],
+"m3y_a_flow": [
+"6ea4a03474",
+"Binili"
+],
+"m3y_a_liq": [
+"3316c8ddab",
+"Longs"
+],
+"m3y_a_relief": [
+"d11a885651",
+"Mga Taluktok"
+],
+"m3y_all": [
+"6a72085653",
+"Lahat"
+],
+"m3y_b": [
+"e6560d9c29",
+"Ibinenta"
+],
+"m3y_b_candles": [
+"bf93e5ce8b",
+"Pababa"
+],
+"m3y_b_flow": [
+"e6560d9c29",
+"Ibinenta"
+],
+"m3y_b_liq": [
+"2acf35cdb9",
+"Shorts"
+],
+"m3y_col": [
+"f28563a477",
+"Kulay"
+],
+"m3y_dr0": [
+"f9ca82522c",
+"Wala ka pang iginuhit sa coin na ito."
+],
+"m3y_drOut": [
+"e2d0d1311a",
+"Lahat ng {n} mong drawing ay nasa labas ng price range na ito."
+],
+"m3y_h": [
+"56cb254c2d",
+"Layers: ang bawat isa ay may sariling switch, at ang mga slider sa tabi nito ay nagbubukas ng laki, opacity, pinakamababang halaga, lugar, at mga kulay. Itinatago ang mga ito sa browser na ito. Ang layer na walang maipapakita rito ay nagsasabi kung bakit. Walang layer na tumatakip sa presyo."
+],
+"m3y_liq": [
+"30d1693268",
+"Liquidations"
+],
+"m3y_liq0": [
+"35295d9ae0",
+"Wala pang nakikitang ganyan dito sa ngayon. Ang una ang mag-a-activate nito."
+],
+"m3y_liqMin": [
+"44f224d824",
+"Nakita ang {n}, wala nang ganito kalaki. Ibaba ang pinakamababang halaga."
+],
+"m3y_liqR": [
+"ff02781ebe",
+"Walang naitala para sa bahaging ito ng replay."
+],
+"m3y_liqW": [
+"e3dae5312f",
+"Binabasa ang mga liquidation ng huling araw…"
+],
+"m3y_liqX": [
+"a6d8c03c9b",
+"Ang mga liquidation ay para lamang sa mga barya sa Binance at Bybit futures."
+],
+"m3y_min": [
+"2233bfd2f5",
+"Kahit man lang"
+],
+"m3y_min_ahead": [
+"cded093321",
+"Mga order"
+],
+"m3y_n": [
+"503ce86651",
+"Ilang"
+],
+"m3y_n_flow": [
+"650cbf7c21",
+"Mga hiwalay"
+],
+"m3y_noVol": [
+"6655b345db",
+"Ang pamilihang ito ay walang volume."
+],
+"m3y_op": [
+"f0fa69f38b",
+"Opacity"
+],
+"m3y_p_draws_on": [
+"ea96760037",
+"Linya"
+],
+"m3y_p_draws_sheet": [
+"ed76f892d5",
+"Sheet na may lalim"
+],
+"m3y_p_liq_by": [
+"9ce5ab2dfc",
+"Sa candle"
+],
+"m3y_p_liq_floor": [
+"ac7360035d",
+"Sa sahig"
+],
+"m3y_p_liq_top": [
+"d836635cfa",
+"Row sa itaas"
+],
+"m3y_p_prof_day": [
+"a91e799c66",
+"Bawat panahon"
+],
+"m3y_p_prof_right": [
+"9ed6462dde",
+"Isa, sa kanan"
+],
+"m3y_p_relief_far": [
+"ec6ee4aa1b",
+"Sa likod na pader"
+],
+"m3y_p_relief_near": [
+"460a8285ba",
+"Malapit sa mga candle"
+],
+"m3y_pos": [
+"c32a0147f2",
+"Posisyon"
+],
+"m3y_reset": [
+"3b082022c9",
+"Bumalik sa unang settings"
+],
+"m3y_resetAll": [
+"d993b99155",
+"Lahat ng layer ay bumalik sa unang settings"
+],
+"m3y_set": [
+"242cdb04ca",
+"Settings: {l}"
+],
+"m3y_setS": [
+"2f1883ffb2",
+"Settings ng style na ito: {l}"
+],
+"m3y_strip": [
+"e4591a6cf1",
+"Volume sa sahig"
+],
+"m3y_stripL": [
+"d7c3a70538",
+"Sa Trend Life, ang sahig ay nagpapakita ng mga timeframe."
+],
+"m3y_sz": [
+"b7152342a2",
+"Laki"
+],
+"m3y_sz_candles": [
+"a58ddf50c5",
+"Lapad"
+],
+"m3y_sz_draws": [
+"ad48f34186",
+"Kapal"
+],
+"m3y_sz_flow": [
+"3f608b4935",
+"Taas"
+],
+"m3y_sz_form": [
+"df0e298e35",
+"Lalim"
+],
+"m3y_sz_prof": [
+"a58ddf50c5",
+"Lapad"
+],
+"m3y_sz_relief": [
+"3f608b4935",
+"Taas"
+],
+"m3y_sz_strip": [
+"df0e298e35",
+"Lalim"
+],
+"m3z_axP": [
+"ccc8a8e68e",
+"Hilahin pataas o pababa para i-stretch ang mga presyo; i-double click para i-undo"
+],
+"m3z_axT": [
+"91b3b47d18",
+"Hilahin pahalang para i-stretch ang oras; i-double click para i-undo"
+],
+"m3z_back": [
+"8d760c17ba",
+"Bumalik sa huling view (Backspace)"
+],
+"m3z_bar": [
+"9b3cbed5c4",
+"Zoom"
+],
+"m3z_box": [
+"19fe24c12c",
+"I-zoom sa isang frame (Z)"
+],
+"m3z_boxH": [
+"1316713b9e",
+"Gumuhit ng frame sa paligid ng bahaging nais mong makita"
+],
+"m3z_fit": [
+"5025f97487",
+"Lahat sa view (F)"
+],
+"m3z_h": [
+"94e513fd99",
+"Zoom: ang wheel o pag-pinch ay papunta sa itinuturo mo. Ang dalawang daliri nang pahalang, o Shift kasama ang wheel, ay gumagalaw kasabay ng oras. Hilahin ang mga presyo sa gilid o ang mga petsa sa ibaba para i-stretch ang mga ito, tulad sa patag na tsart; ang double click ay nagpapanumbalik sa mga ito. Ang mga button sa ibaba ay lumalapit, lumalayo, nagpapakita ng lahat, nag-i-zoom sa frame, at umaurong."
+],
+"m3z_in": [
+"d9ab107345",
+"Palapit (+)"
+],
+"m3z_out": [
+"ca156d7ca8",
+"Palayo (−)"
 ],
 "mMode": [
 "659eba1219",
@@ -7325,9 +7961,17 @@
 "2e92bc4f5d",
 "15 minuto hanggang araw-araw, nakapatong ang isa sa ibabaw ng isa"
 ],
+"mu_d_hours": [
+"894d6c13c1",
+"kung aling mga oras ang gumagalaw, araw-araw"
+],
 "mu_d_imb": [
 "3bc7a6407a",
 "Mga presyo kung saan ang isang panig ay nag-trade ng apat na beses kaysa sa kabila"
+],
+"mu_d_level": [
+"f2edcf0bd9",
+"sa tuwing dumating ang merkado sa isang presyo"
 ],
 "mu_d_life": [
 "96908fd5cd",
@@ -7389,6 +8033,14 @@
 "bdbf1deddd",
 "Ang mga linyang iginuhit mo sa chart"
 ],
+"mu_l_flow": [
+"59d1d362f8",
+"binili minus ibinezta, pinagsama-sama sa mga candle, at kung saan ito humiwalay sa presyo"
+],
+"mu_l_liq": [
+"53a56992b7",
+"Ang mga long na sapilitang isinara sa ilalim ng candle, ang mga short sa ibabaw nito"
+],
 "mu_l_netf": [
 "a2100905f6",
 "Binili minus binenta, sa ilalim ng mga candle"
@@ -7412,6 +8064,10 @@
 "mu_l_rule": [
 "566221cf03",
 "Mula sa isang punto patungo sa iba: presyo, porsyento, mga candle"
+],
+"mu_l_strip": [
+"2afca79cf7",
+"Binili at ibinebenta ng bawat column"
 ],
 "mu_layers": [
 "f055f18aea",

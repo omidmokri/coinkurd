@@ -169,6 +169,10 @@
 "9481d12afe",
 "Gumb <b>ODM</b> planira cijelu trgovinu: postepene ulaze, ATR stop, postepene izlaze po cijeni, postotku ili R, praćenjski stop (trailing stop) za ostatak, svaki mogući završetak, test na prošlim svijećama i upozorenje za svaku razinu."
 ],
+"about.94db876990": [
+"94db876990",
+"Obojeni točkić pored svakog grafikona pokazuje koji je, a za bilo koji grafikon možete umjesto toga odabrati Coinbase, Bybit, OKX ili Kraken. Hyperliquid tamo je vlastita otvorena banka stranice: svijeće napravljene od trgovina na blockchainu Hyperliquid u <a href=\"https://registry.opendata.aws/aws-public-blockchain/\" rel=\"nofollow noopener\" target=\"_blank\">AWS Public Blockchain Data</a>, s nekoliko sati zakašnjenja; dani prije svibnja 2025. dolaze iz njegove referentne cijene (mark price) i nemaju volumen."
+],
 "about.9610510e4e": [
 "9610510e4e",
 "Toman cijena novčića = Binance cijena × tečaj tethera u tomanu. Fondovi zlata i srebra imaju dnevne svijeće."
@@ -584,6 +588,14 @@
 "badjT": [
 "2fd393c2ea",
 "B-ADJ — prilagodi povijest unazad pri svakom prelasku ugovora"
+],
+"bankNo": [
+"3250d3dc7d",
+"Hyperliquid nema svijeća za {s}. Odaberi drugu burzu."
+],
+"bankTf": [
+"4bbefb3fea",
+"Hyperliquid banka ima svijeće od 1 sata i dulje. Odaberi 1 sat, 4 sata, dan ili tjedan."
 ],
 "bar": [
 "62cdb7020f",
@@ -6114,8 +6126,8 @@
 "Prodano {r} puta više od kupljenog"
 ],
 "m3_keys": [
-"05d2f0f2e0",
-"Povucite za okretanje · kotačić ili prstima za zumiranje · desni klik, Shift-povlačenje ili dva prsta za pomicanje · dvoklik za približavanje · tipke 1–7 mijenjaju pogled · Razmaknica za reprodukciju · R za reset · Esc za zatvaranje"
+"df18991f3d",
+"Povuci za okretanje · kotačić ili prstima raširi za zumiranje gdje pokazuješ · desno-povlačenje, Shift-povlačenje ili dva prsta za pomicanje · povuci cijene ili datume za rastezanje · dvostruki klik za bliži pogled · + i − zumiranje · F sve · Z okvir · Backspace posljednji pogled · 1–7 pogleda · Space reproducira · Esc zatvara"
 ],
 "m3_like": [
 "dde523003f",
@@ -6245,6 +6257,14 @@
 "dd19f98875",
 "Sprijeda"
 ],
+"m3c_hours": [
+"87f0d28568",
+"Sati u danu"
+],
+"m3c_level": [
+"37c4d4cdd6",
+"Jedna cijena"
+],
 "m3c_plan": [
 "3c9d10485d",
 "Vaš plan trgovanja"
@@ -6345,6 +6365,14 @@
 "7d65da962b",
 "Broj {n} po sličnosti od {a} dana"
 ],
+"m3d_t": [
+"982a4a97ec",
+"{n} dana poput posljednja 24 sata za {s}"
+],
+"m3d_t2": [
+"a88196261b",
+"Što se dogodilo u 24 sata nakon njih?"
+],
 "m3d_title": [
 "794b6eaccb",
 "Najsličniji dani ({n}): što je uslijedilo"
@@ -6361,9 +6389,25 @@
 "bf14b6329a",
 "Od trenutne cijene"
 ],
+"m3f_dn": [
+"39c3d20694",
+"Sljedeća zajednička razina dolje"
+],
 "m3f_h": [
 "cd771e8432",
 "Podovi vremenskog okvira: 15m, 1h, 4h i 1D stoje jedan iza drugoga na jednoj osi cijena. Razina je cijena na kojoj se taj vremenski okvir okrenuo najmanje dva puta (najviša ili najniža od jedanaest svijeća). Kada se razine nekoliko vremenskih okvira susretnu, greda prolazi kroz njihova okna; što je više vremenskih okvira, to je svjetlije."
+],
+"m3f_kN": [
+"942784b5e5",
+"Cijena sada"
+],
+"m3f_kO": [
+"d4e6323fc4",
+"Ovdje se okrenulo prije, na jednom vremenskom okviru"
+],
+"m3f_kS": [
+"4bda9d6caa",
+"Razina koju dijeli nekoliko vremenskih okvira"
 ],
 "m3f_lHow": [
 "4e15c6f8c4",
@@ -6385,6 +6429,10 @@
 "1a4b9e3b75",
 "{n} od {a} vremenskih okvira"
 ],
+"m3f_none": [
+"65e916d934",
+"Nema zajedničke razine u ovom rasponu cijena."
+],
 "m3f_note": [
 "8625fe3a69",
 "Gdje se cijena prije okrenula; nema obećanja da će se tamo ponovno okrenuti"
@@ -6393,9 +6441,21 @@
 "48c75d4b26",
 "Samo zajedničke razine"
 ],
+"m3f_t": [
+"841387ad55",
+"{s}: jedna ljestvica cijena, {n} vremenskih okvira"
+],
+"m3f_t2": [
+"512c0348af",
+"Svaki kat je vremenski okvir, najmanji sprijeda."
+],
 "m3f_turns": [
 "a3be37c4cd",
 "okrenulo se {n} puta"
+],
+"m3f_up": [
+"c78f8c7b48",
+"Sljedeća zajednička razina gore"
 ],
 "m3f_wide": [
 "1cd99f36d5",
@@ -6424,6 +6484,10 @@
 "m3j_top": [
 "9eeddd3852",
 "zadnji high"
+],
+"m3j_what": [
+"37db9b0dc1",
+"vjerojatnost da se prvo dosegne najviša cijena"
 ],
 "m3k_busiest": [
 "6e33ee5fb6",
@@ -6545,13 +6609,193 @@
 "cb829d9568",
 "Najjače straga"
 ],
+"m3p_away": [
+"bf14b6329a",
+"Od cijene sada"
+],
+"m3p_bHere": [
+"29c7a38760",
+"Kupljeno po ovoj cijeni"
+],
+"m3p_back": [
+"416bea3ba8",
+"okrenulo se natrag"
+],
 "m3p_busiest": [
 "33a4a0df67",
 "{d}, najprometnije"
 ],
+"m3p_closed": [
+"50987e5756",
+"Od otvaranja do zatvaranja"
+],
+"m3p_few": [
+"4709dd5cd2",
+"Premalo povijesti ovdje za ovaj pogled."
+],
+"m3p_flow": [
+"fccd0e2a10",
+"Novac unutra i van"
+],
+"m3p_h": [
+"1821647109",
+"Još tri očitavanja. Jedna cijena (Pogled): kliknite bilo koju cijenu i svako putovanje tržišta do nje se računa, uz ono što je tamo kupljeno i prodano te je li se okrenulo natrag ili prošlo; čistom slučajnošću oko polovica bi se okrenula natrag. Sati u danu (Pogled): protekli dani sat po sat, jača boja tamo gdje se sat više pomaknuo, s današnjim i uobičajenim satom sprijeda. Novac unutra i van (Slojevi): kupljeno minus prodano, zbrojeno u vlastitoj prostoriji preko svijeća; narančasta linija spaja mjesta na kojima se cijena i novac razilaze. Oni računaju što se dogodilo, nijedno nije predviđanje."
+],
+"m3p_hB": [
+"1286d43b6a",
+"Najviše se miče"
+],
+"m3p_hBest": [
+"b9710935f8",
+"najviše se miče"
+],
+"m3p_hN": [
+"73512c5cab",
+"Uobičajeno sada ({h})"
+],
+"m3p_hNote": [
+"2cb0d02c03",
+"Govori koliko se sat miče, ne u kojem smjeru."
+],
+"m3p_hQ": [
+"1810e46b20",
+"Najtiši"
+],
+"m3p_hT": [
+"8dc7111906",
+"Danas do sada, u odnosu na uobičajeno"
+],
+"m3p_howH": [
+"da4b7d6293",
+"Svaki red je dan, danas sprijeda. Svaki stupac je sat vašeg sata."
+],
+"m3p_howL": [
+"820d5148d7",
+"Kliknite bilo koju cijenu na grafikonu i tablica ide tamo."
+],
+"m3p_ht": [
+"3b675bbe14",
+"{s}: koji sati se miču"
+],
+"m3p_ht2": [
+"aa0225c02c",
+"{n} dana, sat po sat, vaš vlastiti sat"
+],
+"m3p_lDn": [
+"7584f96588",
+"sat zatvoren dolje"
+],
+"m3p_lH": [
+"233ded0a60",
+"visina i svjetlina: visoka minus niska tog sata"
+],
+"m3p_lSheet": [
+"a24b3143a3",
+"cijena koju ste odabrali"
+],
+"m3p_lStick": [
+"4a035bb016",
+"stup: koliko je daleko otišlo nakon posjeta; blijedo = prošlo je"
+],
+"m3p_lUp": [
+"138094c574",
+"sat zatvoren gore"
+],
+"m3p_lastV": [
+"ed5ddebad4",
+"Posljednji posjet"
+],
+"m3p_load": [
+"2636059a7f",
+"Čitanje svijeća…"
+],
+"m3p_lt": [
+"ab7da16656",
+"{s} na"
+],
+"m3p_lt2": [
+"1e707e8741",
+"{n} dana na {tf} svijećama, {k} posjeta"
+],
+"m3p_moved": [
+"0fc28db091",
+"Pomaknuto"
+],
+"m3p_nBack": [
+"416bea3ba8",
+"okrenulo se natrag"
+],
+"m3p_nFlow": [
+"2c9ffe18dd",
+"kupljeno minus prodano"
+],
+"m3p_nThru": [
+"87d5fc4764",
+"prošlo kroz"
+],
+"m3p_nd": [
+"c752c6dea2",
+"{n} dana"
+],
+"m3p_nextD": [
+"295a853eb1",
+"Sljedeća prometna cijena dolje"
+],
+"m3p_nextU": [
+"6af067daf3",
+"Sljedeća prometna cijena gore"
+],
+"m3p_note": [
+"4ea19cf8a5",
+"Izračunato iz {n} završenih posjeta. Čistom slučajnošću oko polovica bi se okrenula natrag, stoga tražite dobro preko polovice."
+],
+"m3p_noteF": [
+"1cfb3f3196",
+"Samo {n} završenih posjeta, premalo za oslanjanje."
+],
+"m3p_nowThere": [
+"7ac7cc820a",
+"cijena je sada tamo"
+],
+"m3p_partD": [
+"a0bc531cd3",
+"Niže dno, ali manje prodaje iza toga"
+],
+"m3p_partU": [
+"83755daf6f",
+"Viši vrh, ali manje kupnje iza toga"
+],
+"m3p_sAll": [
+"6a72085653",
+"Sve"
+],
+"m3p_sHere": [
+"c57b402b1e",
+"Prodano po ovoj cijeni"
+],
 "m3p_sofar": [
 "f7bf573ba1",
 "{d} do sada, najprometnije"
+],
+"m3p_through": [
+"4b87f16b72",
+"Prošlo je ovdje"
+],
+"m3p_thru": [
+"87d5fc4764",
+"prošlo"
+],
+"m3p_today": [
+"24345a1437",
+"Danas"
+],
+"m3p_turned": [
+"3502c57c6d",
+"Okrenulo se natrag odavde"
+],
+"m3p_usual": [
+"31717e4b54",
+"Uobičajeni sat"
 ],
 "m3r_blind": [
 "d9df07d150",
@@ -6629,9 +6873,17 @@
 "f48376fd8b",
 "Premalo završenih trgovanja na ovom grafu za usporedbu."
 ],
+"m3t_fewN": [
+"ef584845f2",
+"Samo {n} trgovanja: premalo za donošenje zaključaka."
+],
 "m3t_free": [
 "72ecc1a0ce",
 "ništa nije viđeno"
+],
+"m3t_go": [
+"27f46a2199",
+"Prikaži ovo trgovanje na glavnom grafikonu"
 ],
 "m3t_hF": [
 "7e1d1343ed",
@@ -6642,12 +6894,12 @@
 "Vaš plan trgovanja: složite plan u ODM-u i on stoji ispred cijene kao tijelo, crveno od ulaza do stopa, zeleno do ciljeva, i duboko koliko i dio pozicije koji je tamo još uvijek otvoren. Pune ploče su veliki nalozi koji sada čekaju u knjizi (BTC, ETH i SOL), narančaste grede su razine koje dijeli više vremenskih okvira."
 ],
 "m3t_howF": [
-"61a3b3af83",
-"Postotak u vlastitom smjeru trgovanja; najnoviji trgovi sprijeda"
+"a91123b7ef",
+"Gore je dobit, dolje je gubitak. Pokažite na liniju da vidite to jedno trgovanje."
 ],
 "m3t_howP": [
-"49e2f147d1",
-"Dubina = koliko je pozicije još uvijek otvoreno tamo"
+"10b2734130",
+"Dubina = koliko je vaše pozicije još uvijek otvoreno tamo"
 ],
 "m3t_lBand": [
 "c683761ad5",
@@ -6677,13 +6929,21 @@
 "e9cfe7a6f4",
 "Zatvoreno u dobitku"
 ],
+"m3t_lastN": [
+"cdb96c88b3",
+"posljednjih {n} trgovanja"
+],
 "m3t_left": [
-"1a22ad8f29",
-"{n} starijih trgovanja se ne broji."
+"41bf3b6383",
+"{n} starijih trgovanja nije prikazano ovdje."
 ],
 "m3t_len": [
 "fad29404d2",
 "Svijeće"
+],
+"m3t_less": [
+"ba54319982",
+"Manje brojki"
 ],
 "m3t_lev": [
 "d526d60837",
@@ -6697,9 +6957,53 @@
 "f31041bd5b",
 "Čitanje vašeg plana, zidova i razina…"
 ],
+"m3t_loss": [
+"b3e8eac511",
+"s gubitkom"
+],
+"m3t_more": [
+"c15c52ab1a",
+"Više brojki"
+],
+"m3t_n50": [
+"159bcdc574",
+"polovica pobjednika je najprije otišla ovoliko suprotno"
+],
+"m3t_n90": [
+"7323478b48",
+"9 od 10 pobjednika nikada nije otišlo dalje suprotno"
+],
+"m3t_nAll": [
+"cef2b5dd0d",
+"{n} trgovanja"
+],
+"m3t_nBand": [
+"8c9d688404",
+"polovica njih leži u pojasu oko toga"
+],
+"m3t_nDot": [
+"41093105b7",
+"Svaka tanka linija je jedno trgovanje, njegova točka je tamo gdje se zatvorilo"
+],
+"m3t_nL": [
+"5d1e1e97fd",
+"Srednji gubitnik"
+],
+"m3t_nW": [
+"4ddc67ec08",
+"Srednji pobjednik"
+],
+"m3t_name": [
+"1b9b567190",
+"Kurdistani Mokri strategija"
+],
 "m3t_netf": [
 "bfca6965f7",
 "Neto brojke"
+],
+"m3t_new": [
+"d044282472",
+"Najnovije"
 ],
 "m3t_nl": [
 "5d8d2399cc",
@@ -6721,9 +7025,33 @@
 "32ac5e364a",
 "zidovi: {n}"
 ],
+"m3t_old": [
+"c47bb88fdb",
+"Najstarije"
+],
 "m3t_other": [
 "c64d6398b4",
 "Vaš ODM plan je za {s}. Otvorite to tržište ili složite plan za ovo."
+],
+"m3t_pL": [
+"ab672604dd",
+"Vaš plan: kupi {s}"
+],
+"m3t_pS": [
+"afdd934069",
+"Vaš plan: prodaj {s}"
+],
+"m3t_pSub": [
+"2044169a95",
+"Iz ODM-a, prije ulaza"
+],
+"m3t_past": [
+"a41663b3b8",
+"Ovo su prošla trgovanja, a ne predviđanje."
+],
+"m3t_pin": [
+"b30218aca8",
+"Cijena ulaza"
 ],
 "m3t_pnote": [
 "5f01c5d9a8",
@@ -6732,6 +7060,10 @@
 "m3t_pnoteN": [
 "02a360511f",
 "Zidovi su poznati za BTC, ETH i SOL. Nije prognoza."
+],
+"m3t_pout": [
+"6a55015140",
+"Cijena izlaza"
 ],
 "m3t_prof": [
 "66c6caadfe",
@@ -6765,6 +7097,18 @@
 "89677cad37",
 "SL"
 ],
+"m3t_span": [
+"15a6106a98",
+"{a} do {b}"
+],
+"m3t_t1": [
+"dffde99696",
+"Zatvorena trgovanja za"
+],
+"m3t_tap": [
+"ef84f9d4a4",
+"Kliknite za držanje ovog trgovanja"
+],
 "m3t_tf": [
 "4f74f56e80",
 "Strategija radi na 15m, 1h, 4h i 1D. Odaberite jedan od njih."
@@ -6796,6 +7140,26 @@
 "m3t_wall": [
 "a3f8958b1e",
 "Zid naloga"
+],
+"m3t_win": [
+"ec47dfb43d",
+"u dobiti"
+],
+"m3t_x": [
+"bbfa773e5a",
+"Zatvori"
+],
+"m3t_xR": [
+"87b105229a",
+"× vaš rizik"
+],
+"m3t_xavg": [
+"f64480e47d",
+"Prosječna cijena izlaza"
+],
+"m3t_zero": [
+"b30218aca8",
+"Cijena ulaza"
 ],
 "m3v_ask": [
 "eb1535fa95",
@@ -6845,6 +7209,10 @@
 "da033a3e29",
 "Nalozi od {u} i više"
 ],
+"m3v_hr": [
+"bc7107f4a7",
+"{n} sati"
+],
 "m3v_lAsk": [
 "6bbb960b31",
 "Prodajni nalog stoji"
@@ -6873,6 +7241,10 @@
 "c03ad1635c",
 "Cijena ga je dosegnula. Tu je istrgovan ili maknut; javna knjiga ne može pokazati što od toga."
 ],
+"m3v_min": [
+"5bac86d4ed",
+"{n} minuta"
+],
 "m3v_moved": [
 "11066bbae5",
 "Maknuto prije nego što je cijena stigla do toga; ista veličina se odmah pojavila na"
@@ -6880,6 +7252,18 @@
 "m3v_mvN": [
 "574ce01e6a",
 "{n} nestalih se samo pomaknulo na drugu cijenu."
+],
+"m3v_nB": [
+"ad6458f163",
+"čeka se kupnja"
+],
+"m3v_nP": [
+"d0451ba3e2",
+"Ova linija je cijena"
+],
+"m3v_nS": [
+"082eefcb51",
+"čeka se prodaja"
 ],
 "m3v_no": [
 "7e3e90314d",
@@ -6916,6 +7300,14 @@
 "m3v_stand": [
 "5873c5abdd",
 "Još uvijek u knjizi naloga."
+],
+"m3v_t": [
+"2f32f0cc1a",
+"{s}: velike narudžbe čekaju na Binance-u"
+],
+"m3v_t2": [
+"c8bfe00dca",
+"Izračunato preko posljednjih {d}; nacrtano: posljednjih {v}"
 ],
 "m3v_title": [
 "5ea6e5f031",
@@ -6954,8 +7346,8 @@
 "Redovi: kupljeno desno i prema vama, prodano lijevo i od vas"
 ],
 "m3w_lThread": [
-"6b9ff01ba3",
-"Nit: stvarni put cijene; deblje = veći volumen"
+"4e8ec6d0f8",
+"Nit: stvarna putanja cijene, zeleno gore i crveno dolje; deblje = veći volumen"
 ],
 "m3w_lZoom": [
 "5b2e828c2d",
@@ -7120,6 +7512,250 @@
 "m3x_worst": [
 "a6ac300b85",
 "Najgori trenutak"
+],
+"m3y_a": [
+"6ea4a03474",
+"Kupljeno"
+],
+"m3y_a_ahead": [
+"a16c5bbe4b",
+"Raspon"
+],
+"m3y_a_candles": [
+"2038bdec92",
+"Gore"
+],
+"m3y_a_flow": [
+"6ea4a03474",
+"Kupljeno"
+],
+"m3y_a_liq": [
+"3316c8ddab",
+"Long pozicije"
+],
+"m3y_a_relief": [
+"d11a885651",
+"Vrhovi"
+],
+"m3y_all": [
+"6a72085653",
+"Sve"
+],
+"m3y_b": [
+"e6560d9c29",
+"Prodano"
+],
+"m3y_b_candles": [
+"bf93e5ce8b",
+"Dolje"
+],
+"m3y_b_flow": [
+"e6560d9c29",
+"Prodano"
+],
+"m3y_b_liq": [
+"2acf35cdb9",
+"Short pozicije"
+],
+"m3y_col": [
+"f28563a477",
+"Boja"
+],
+"m3y_dr0": [
+"f9ca82522c",
+"Još niste nacrtali ništa na ovoj koti."
+],
+"m3y_drOut": [
+"e2d0d1311a",
+"Svi vaši {n} crteži su izvan ovog raspona cijena."
+],
+"m3y_h": [
+"56cb254c2d",
+"Slojevi: svaki ima svoj prekidač, a klizači pored njega otvaraju njegovu veličinu, neprozirnost, najmanju količinu, mjesto i boje. Čuvaju se u ovom pregledniku. Sloj koji ovdje nema što pokazati navodi zašto. Nijedan sloj nikada ne prekriva cijenu."
+],
+"m3y_liq": [
+"30d1693268",
+"Likvidacije"
+],
+"m3y_liq0": [
+"35295d9ae0",
+"Nijedna viđena ovdje do sada. Prva uključuje ovo."
+],
+"m3y_liqMin": [
+"44f224d824",
+"Viđeno {n}, niti jedna ovako velika. Smanjite najmanji iznos."
+],
+"m3y_liqR": [
+"ff02781ebe",
+"Nije zabilježeno za ovaj dio replay-a."
+],
+"m3y_liqW": [
+"e3dae5312f",
+"Učitavanje likvidacija za posljednji dan…"
+],
+"m3y_liqX": [
+"a6d8c03c9b",
+"Likvidacije su poznate samo za kriptovalute na Binance i Bybit futures."
+],
+"m3y_min": [
+"2233bfd2f5",
+"Najmanje"
+],
+"m3y_min_ahead": [
+"cded093321",
+"Nalozi"
+],
+"m3y_n": [
+"503ce86651",
+"Koliko"
+],
+"m3y_n_flow": [
+"650cbf7c21",
+"Razdvajanja"
+],
+"m3y_noVol": [
+"6655b345db",
+"Ovo tržište nema volumen."
+],
+"m3y_op": [
+"f0fa69f38b",
+"Prozirnost"
+],
+"m3y_p_draws_on": [
+"ea96760037",
+"Linija"
+],
+"m3y_p_draws_sheet": [
+"ed76f892d5",
+"List s dubinom"
+],
+"m3y_p_liq_by": [
+"9ce5ab2dfc",
+"Kod svijeće"
+],
+"m3y_p_liq_floor": [
+"ac7360035d",
+"Na podu"
+],
+"m3y_p_liq_top": [
+"d836635cfa",
+"Red na vrhu"
+],
+"m3y_p_prof_day": [
+"a91e799c66",
+"Svako razdoblje"
+],
+"m3y_p_prof_right": [
+"9ed6462dde",
+"Jedno, desno"
+],
+"m3y_p_relief_far": [
+"ec6ee4aa1b",
+"Na stražnjem zidu"
+],
+"m3y_p_relief_near": [
+"460a8285ba",
+"Blizu svijeća"
+],
+"m3y_pos": [
+"c32a0147f2",
+"Mjesto"
+],
+"m3y_reset": [
+"3b082022c9",
+"Natrag na početne postavke"
+],
+"m3y_resetAll": [
+"d993b99155",
+"Svi slojevi natrag na početne postavke"
+],
+"m3y_set": [
+"242cdb04ca",
+"Postavke: {l}"
+],
+"m3y_setS": [
+"2f1883ffb2",
+"Postavke ovog stila: {l}"
+],
+"m3y_strip": [
+"e4591a6cf1",
+"Volumen na podu"
+],
+"m3y_stripL": [
+"d7c3a70538",
+"U Trend Life pod prikazuje vremenske okvire."
+],
+"m3y_sz": [
+"b7152342a2",
+"Veličina"
+],
+"m3y_sz_candles": [
+"a58ddf50c5",
+"Širina"
+],
+"m3y_sz_draws": [
+"ad48f34186",
+"Debljina"
+],
+"m3y_sz_flow": [
+"3f608b4935",
+"Visina"
+],
+"m3y_sz_form": [
+"df0e298e35",
+"Dubina"
+],
+"m3y_sz_prof": [
+"a58ddf50c5",
+"Širina"
+],
+"m3y_sz_relief": [
+"3f608b4935",
+"Visina"
+],
+"m3y_sz_strip": [
+"df0e298e35",
+"Dubina"
+],
+"m3z_axP": [
+"ccc8a8e68e",
+"Povucite gore ili dolje za rastezanje cijena; dvoklik za poništavanje"
+],
+"m3z_axT": [
+"91b3b47d18",
+"Povucite bočno za rastezanje vremena; dvoklik za poništavanje"
+],
+"m3z_back": [
+"8d760c17ba",
+"Natrag na posljednji prikaz (Backspace)"
+],
+"m3z_bar": [
+"9b3cbed5c4",
+"Zumiranje"
+],
+"m3z_box": [
+"19fe24c12c",
+"Zumiraj na okvir (Z)"
+],
+"m3z_boxH": [
+"1316713b9e",
+"Nacrtajte okvir oko dijela koji želite vidjeti"
+],
+"m3z_fit": [
+"5025f97487",
+"Sve u prikazu (F)"
+],
+"m3z_h": [
+"94e513fd99",
+"Zumiranje: kotačić miša ili štipanje zumira prema mjestu na koje pokazujete. Dva prsta bočno, ili Shift s kotačićem, pomiču se duž vremena. Povucite cijene sa strane ili datume ispod kako biste ih rastegnuli, kao na ravnom grafu; dvoklik ih vraća natrag. Gumbi na dnu približavaju, udaljavaju, prikazuju sve, zumiraju na okvir i vraćaju korak natrag."
+],
+"m3z_in": [
+"d9ab107345",
+"Približi (+)"
+],
+"m3z_out": [
+"ca156d7ca8",
+"Udalji (−)"
 ],
 "mMode": [
 "659eba1219",
@@ -7409,9 +8045,17 @@
 "2e92bc4f5d",
 "Od 15 minuta do dnevnog, jedan iznad drugoga"
 ],
+"mu_d_hours": [
+"894d6c13c1",
+"koji sati se kreću, iz dana u dan"
+],
 "mu_d_imb": [
 "3bc7a6407a",
 "Cijene gdje je jedna strana trgovala četiri puta više od druge"
+],
+"mu_d_level": [
+"f2edcf0bd9",
+"svaki put kad je tržište došlo do cijene"
 ],
 "mu_d_life": [
 "96908fd5cd",
@@ -7473,6 +8117,14 @@
 "bdbf1deddd",
 "Linije koje ste nacrtali na grafikonu"
 ],
+"mu_l_flow": [
+"59d1d362f8",
+"kupljeno minus prodano, zbrojeno kroz svijeće, i gdje se odvaja od cijene"
+],
+"mu_l_liq": [
+"53a56992b7",
+"Long pozicije prisilno zatvorene ispod svijeće, short iznad nje"
+],
 "mu_l_netf": [
 "a2100905f6",
 "Kupljeno minus prodano, ispod svijeća"
@@ -7496,6 +8148,10 @@
 "mu_l_rule": [
 "566221cf03",
 "Od jedne točke do druge: cijena, postotak, svijeće"
+],
+"mu_l_strip": [
+"2afca79cf7",
+"Kupljeno i prodano za svaku kolonu"
 ],
 "mu_layers": [
 "f055f18aea",
@@ -18262,6 +18918,10 @@
 "dl_ccd": [
 "66dee06dc3",
 3
+],
+"exNote": [
+"62fb6da4b2",
+1
 ],
 "in_vixfix": [
 "f6152b3b33",
