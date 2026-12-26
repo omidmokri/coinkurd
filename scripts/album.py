@@ -2674,7 +2674,7 @@ def caption(f, tx, sig=""):
     return out
 
 
-def check_caption(cap, sig=""):
+def check_caption(cap, sig="", pics=10):
     p = []
     body = cap[: -len(sig)].rstrip() if sig and cap.endswith(sig) else cap
     vis = visible(cap)
@@ -2692,7 +2692,7 @@ def check_caption(cap, sig=""):
         p.append("تگ‌های کپشن بسته نشده‌اند")
     if BANNED.search(vb.replace(DISCLAIMER, "")):
         p.append("واژهٔ تضمین یا توصیهٔ خرید و فروش در کپشن")
-    for need in ("۱۰ تصویر", "entekhab.net", "توصیهٔ خرید یا فروش نیست"):
+    for need in (fnum(pics) + " تصویر", "entekhab.net", "توصیهٔ خرید یا فروش نیست"):
         if need not in body:
             p.append("کپشن این بخش را ندارد: " + need)
     return p
