@@ -11,6 +11,7 @@ module.exports = async (S, L) => {
   const fxBar = (p, i) => { const o = p * (1 + 0.004 * Math.sin(i)), c = p * (1 + 0.004 * Math.sin(i + 1)); return [i * D, o, Math.max(o, c) * 1.003, Math.min(o, c) * 0.997, c, 1]; }, today = Math.floor(Date.now() / 864e5), BASE = { EURUSD: 1.17, USDJPY: 156, XAUUSD: 4300 };
   const world = async page => {
     await page.route(/\/data\/fxo\//, r => { const u = new URL(r.request().url()).pathname; if (/index\.json/.test(u)) return r.fulfill({ json: { t: 1, s: Object.fromEntries(Object.keys(BASE).map(k => [k, { '1d': [(today - 700) * D, (today - 1) * D] }])) } }); const [, , , p, , y] = u.split('/'); const rows = []; for (let i = today - 700; i < today; i++) if (new Date(i * 864e5).getUTCFullYear() === parseInt(y)) rows.push(fxBar(BASE[p], i)); return r.fulfill({ json: rows }); });
+    await page.route(/\/data\/fx\/latest\.json/, r => r.fulfill({ status: 404, body: '' }));      /* the site's own table knows every currency: without it a rate can be missing */
     await page.route(/\/data\/fx\/(USDT|EUR|JPY)\.json/, r => { const c = /(\w+)\.json/.exec(r.request().url())[1]; return r.fulfill({ json: { c, src: 'x', from: '2024-03-01', v: Array(1100).fill({ USDT: 0.999, EUR: 0.85, JPY: 156 }[c]) } }); });
   };
   const show = async (page, sym) => { await page.evaluate(s => { PRO.app.closeModal(); PRO.app.applySym(s); }, sym); await page.waitForFunction(s => { const c = PRO.app.active(); return c.cfg.sym === s && c.bars.length > 50; }, sym, { timeout: 9000 }); };
