@@ -25,8 +25,8 @@ header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:cen
 .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 8px}
 .kpi small{display:block;color:var(--mute);font-size:10.5px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kpi b{font-size:14px;direction:ltr;unicode-bidi:isolate;display:inline-block}
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px 4px;border-bottom:1px solid var(--line);margin-bottom:8px}
-.tabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--mute);padding:6px 2px;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tabs{display:flex;flex-wrap:wrap;gap:0 2px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--mute);padding:6px 5px;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap;flex:1 1 auto}
 .tabs button.on{color:var(--acc);border-color:var(--acc);font-weight:700}
 main{position:relative}
 /* a small nudge instead of a rail: it appears only when the pane has more to show */

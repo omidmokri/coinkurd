@@ -128,6 +128,8 @@ def copy_ext(firefox):
     man["content_security_policy"]["extension_pages"] = man["content_security_policy"]["extension_pages"].replace("connect-src", f"connect-src http://127.0.0.1:{PORT}")
     if firefox:
         man = BE.firefox_manifest(man)
+        # geckodriver may not open a page of an extension itself: the copy opens its own window once
+        open(os.path.join(d, "background.js"), "a", encoding="utf-8").write("\nchrome.tabs.create({ url: chrome.runtime.getURL('popup.html') });\n")
     json.dump(man, open(os.path.join(d, "manifest.json"), "w", encoding="utf-8"), ensure_ascii=False)
     p = os.path.join(d, "secbg.js")
     s = open(p, encoding="utf-8").read()
@@ -366,6 +368,7 @@ class Firefox(Chrome):
                      "dom.events.testing.asyncClipboard": True, "browser.download.folderList": 2, "browser.download.dir": tempfile.mkdtemp(), "browser.helperApps.neverAsk.saveToDisk": "application/octet-stream", "browser.download.always_ask_before_handling_new_types": False,
                      "dom.security.https_first": False, "browser.fixup.alternate.enabled": False}.items():
             o.set_preference(k, v)
+        o.add_argument("-remote-allow-system-access")
         o.page_load_strategy = "eager"
         self.d = webdriver.Firefox(options=o)
         self.d.set_window_size(1100, 800)
@@ -374,11 +377,13 @@ class Firefox(Chrome):
         shutil.make_archive(z, "zip", d)
         self.d.install_addon(z + ".zip", temporary=True)
         time.sleep(2)
-        self.base = f"moz-extension://{uid}/"
-        self.d.get(self.base + "popup.html")
-        self.h_ui = self.d.current_window_handle
-        self.d.switch_to.new_window("tab")
-        self.h_p = self.d.current_window_handle
+        first = self.d.current_window_handle
+        for _ in range(40):
+            if len(self.d.window_handles) > 1:
+                break
+            time.sleep(.3)
+        self.h_ui, self.h_p = [w for w in self.d.window_handles if w != first][0], first
+        self.d.switch_to.window(first)
         self.errs = []
         time.sleep(1)
 
