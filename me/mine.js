@@ -106,7 +106,10 @@
     var l = QW() || L3(), d = QD[l], box = $('#mnQ');
     if (!box) return;
     if (!d) {
-      box.innerHTML = '<span class="mn-qk" aria-hidden="true">❝</span><div><small>' + e(t().qT) + '</small><p>…</p></div>';
+      /* the release wrote today's line into the page in three languages (scripts/prefill.py): it stays while the list is on its way */
+      var here = !QW() && +box.getAttribute('data-qn') === day() % 1000 + 1 && box.querySelector('div[data-rl="' + l + '"]');
+      if (here) [].forEach.call(box.querySelectorAll('[data-rl]'), function (x) { x.hidden = x.getAttribute('data-rl') !== l; });
+      else box.innerHTML = '<span class="mn-qk" aria-hidden="true">❝</span><div><small>' + e(t().qT) + '</small><p>…</p></div>';
       qLoad(l).then(function () { if ((QW() || L3()) === l) renderQuote(); });
       return;
     }

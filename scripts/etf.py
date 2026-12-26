@@ -30,12 +30,14 @@ FARSIDE = {"btc": "https://farside.co.uk/bitcoin-etf-flow-all-data/", "eth": "ht
 CG = "https://api.coingecko.com/api/v3/companies/public_treasury/"
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36 entekhab.net",
       "Accept": "text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8", "Accept-Language": "en-GB,en;q=0.9"}
-# sponsor and listing of each fund (as SoSoValue lists them, checked 2026-11-12); a fund missing here shows its ticker only
+# sponsor and listing of each fund (as SoSoValue lists them, checked 2026-11-12); a fund missing here shows its ticker only.
+# TBIT was ARKB, the ARK 21Shares Bitcoin ETF, until 2026-12-15 (same fund, same history): Farside renamed its column that day
 FUNDS = {
-    "IBIT": ("BlackRock", "NASDAQ"), "FBTC": ("Fidelity", "CBOE"), "BITB": ("Bitwise", "NYSE"), "ARKB": ("ARK & 21Shares", "CBOE"),
+    "IBIT": ("BlackRock", "NASDAQ"), "FBTC": ("Fidelity", "CBOE"), "BITB": ("Bitwise", "NYSE"), "TBIT": ("21shares", "CBOE"),
     "BTCO": ("Invesco Galaxy", "CBOE"), "EZBC": ("Franklin Templeton", "CBOE"), "BRRR": ("CoinShares Valkyrie", "NASDAQ"),
     "HODL": ("VanEck", "CBOE"), "BTCW": ("WisdomTree", "CBOE"), "MSBT": ("Morgan Stanley", "NYSE"), "GBTC": ("Grayscale", "NYSE"),
     "BTC": ("Grayscale Mini", "NYSE"), "DEFI": ("Hashdex", "NYSE"),
+    "ARKB": ("ARK & 21Shares", "CBOE"),
     "ETHA": ("BlackRock", "NASDAQ"), "ETHB": ("BlackRock (staked)", "NASDAQ"), "FETH": ("Fidelity", "CBOE"), "ETHW": ("Bitwise", "NYSE"),
     "TETH": ("21Shares", "CBOE"), "ETHV": ("VanEck", "CBOE"), "QETH": ("Invesco Galaxy", "CBOE"), "EZET": ("Franklin Templeton", "CBOE"),
     "MSSE": ("Morgan Stanley", "NYSE"), "ETHE": ("Grayscale", "NYSE"), "ETH": ("Grayscale Mini", "NYSE"),
