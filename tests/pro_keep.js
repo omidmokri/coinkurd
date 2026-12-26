@@ -204,11 +204,12 @@ const TG = [...fs.readFileSync(path.join(ROOT, 'assets/pro/markets.js'), 'utf8')
   }
   /* the site's own lists broken after a first good visit, and on a first visit */
   if (run('bank')) {
-    const see = p => p.evaluate(() => { const c = PRO.app.cells()[0], F = c.feed && (c.feed.feed || c.feed); return { sym: c.cfg.sym, tf: c.cfg.tf, n: c.bars.length, st: F && F.state, src: F && F.src, late: F && F.at ? Math.round((Date.now() - F.at) / 36e5) : null, c: c.bars.length ? c.bars[c.bars.length - 1].c : 0, lab: (document.querySelector('.pm-src') || {}).textContent, msg: ((document.querySelector('.pm-msg') || {}).textContent || '').slice(0, 90) }; });
+    const see = p => p.evaluate(() => { const c = PRO.app.cells()[0], F = c.feed && (c.feed.feed || c.feed); return { sym: c.cfg.sym, tf: c.cfg.tf, n: c.bars.length, st: F && F.state, src: F && F.src, late: F && F.at ? Math.round((Date.now() - F.at) / 36e5) : null, c: c.bars.length ? c.bars[c.bars.length - 1].c : 0, lab: (document.querySelector('.pm-src') || {}).textContent, age: (e => e && e.offsetWidth ? e.textContent : '')(document.querySelector('.pm-late')), cd: c._cd ? c._cd.txt : '', over: document.documentElement.scrollWidth - innerWidth, msg: ((document.querySelector('.pm-msg') || {}).textContent || '').slice(0, 90) }; });
     const show = async (p, sym, tf, ms = 6500) => { await p.evaluate(([s, t]) => { const c = PRO.app.cells()[0]; if (c.cfg.tf !== t) c.setTF(t); PRO.app.applySym(s); }, [sym, tf]); await p.waitForTimeout(ms); return see(p); };
     const { page, ctx } = await open({ binance: 'cut', fapi: 'cut', okx: 'cut', bybit: 'cut', server: 'cut' });
     let r = await show(page, 'JUP', '1h', 9000);
     ok('no exchange answers, first visit: the coin’s chart comes from the open bank, under its own name and with its time', r.sym === 'JUP' && r.n >= 900 && r.src === 'hyper' && r.st === 'snap' && /Hyperliquid/.test(r.lab) && r.late >= 1 && r.late < 4, JSON.stringify(r));
+    ok('how old it is stands beside the source, and no countdown runs', /\d|[۰-۹]/.test(r.age) && !r.cd, JSON.stringify([r.lab, r.age, r.cd]));
     await page.screenshot({ path: path.join(OUT, '12_bank.png') });
     const more = await page.evaluate(() => { const F = PRO.app.cells()[0].feed, f = F.feed || F, n = f.bars.length; return f.more().then(() => [n, f.bars.length]); });
     ok('its older candles come too', more[1] > more[0], more.join(' → '));
@@ -220,8 +221,15 @@ const TG = [...fs.readFileSync(path.join(ROOT, 'assets/pro/markets.js'), 'utf8')
     r = await see(q); ok('picked in the exchange list on 15 minutes: the chart goes to 1 hour and shows it', r.tf === '1h' && r.src === 'hyper' && r.n >= 900, JSON.stringify(r));
     r = await show(q, 'KAS', '15m', 4000); ok('shorter than an hour says what there is', r.n === 0 || /Hyperliquid/.test(r.msg), JSON.stringify(r));
     r = await show(q, 'NEAR', '1h', 4000); ok('a coin the bank does not have says so', /Hyperliquid/.test(r.msg), JSON.stringify(r));
-    await q.evaluate(() => { PRO.app.cells()[0].setEx('binance'); }); await q.waitForTimeout(4000); r = await see(q); ok('back to Binance', r.src === 'binance' || r.src === 'store', JSON.stringify(r));
+    await q.evaluate(() => { PRO.app.cells()[0].setEx('binance'); }); await q.waitForTimeout(4000); r = await see(q); ok('back to Binance', (r.src === 'binance' || r.src === 'store') && !r.age, JSON.stringify(r));
     await q.evaluate(() => document.querySelector('#pm-ex').click()); await q.waitForTimeout(600); await q.screenshot({ path: path.join(OUT, '13_ex_menu.png') }); await b.ctx.close();
+  }
+  if (run('bank')) {
+    const { page, ctx } = await open({ binance: 'cut', fapi: 'cut', okx: 'cut', bybit: 'cut', server: 'cut' }, { w: 390, h: 800 });
+    await page.evaluate(() => PRO.app.applySym('JUP')); await page.waitForTimeout(9000);
+    const r = await page.evaluate(() => { const a = document.querySelector('.pm-late'), s = document.querySelector('.pm-src'), q = a && a.getBoundingClientRect(); return { src: s && s.offsetWidth ? s.textContent : '', age: a && a.offsetWidth ? a.textContent : '', in: !!q && q.left >= 0 && q.right <= innerWidth, over: document.documentElement.scrollWidth - innerWidth }; });
+    await page.screenshot({ path: path.join(OUT, '14_bank_phone.png') });
+    ok('narrow screen: the source and the age are in view', /Hyperliquid/.test(r.src) && /\d|[۰-۹]/.test(r.age) && r.in && r.over <= 0, JSON.stringify(r)); await ctx.close();
   }
   if (run('files')) for (const how of ['cut', '404', 'half', 'empty']) {
     const files = 'logos/index|market.json|mm.json|last.json|markets/index|fx/latest|ohlc/index|fxo/index';
