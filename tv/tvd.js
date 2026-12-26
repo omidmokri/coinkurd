@@ -1315,7 +1315,10 @@
      An entry is either a page (p: '/journal/') or a live view of /market (v: { s, tf, type, ind, d3, cam, style, wdir, ev }).
      Pages and views are the real thing working with live data, in the channel's own frame; nothing of an indicator's code is
      shown, the chart draws it exactly as /market does. ---------- */
-  var NEWJ = null, NEWI = (function () { try { return JSON.parse(ls.get('tv_new') || '{}') || {}; } catch (e) { return {}; } })();
+  /* the stream server can start with an empty browser profile: then every list starts from a point set by the clock, so a
+     restart never replays the same first scenes */
+  var SEED = Math.floor(Date.now() / 18e5);
+  var NEWJ = null, NEWI = (function () { try { return JSON.parse(ls.get('tv_new') || 'null') || { show: SEED, iran: SEED, more: SEED }; } catch (e) { return { show: SEED, iran: SEED, more: SEED }; } })();
   function newLoad() { return J('/tv/new.json?t=' + Math.floor(Date.now() / 600e3), 12000).then(function (j) { if (j && typeof j === 'object') { NEWJ = j; (j.more || []).forEach(function (x) { if (x.p && !PG[x.p]) PG[x.p] = [x.p, x.t, x.d, 'more']; }); } }, function () { }); }
   newLoad(); setInterval(newLoad, 3600e3);
   function newNext(k) {
@@ -1406,7 +1409,7 @@
   }
 
   /* ---------- the director: one chapter per market; rules choose the story ---------- */
-  var CH = +ls.get('tv_ch') || 0, TOUR = +ls.get('tv_tour') || 0, PROMOI = +ls.get('tv_promo') || 0, SEEN = {}, OBSI = +ls.get('tv_obs') || 0, OCI = 0, EI = 0, FI = 0, WI = 0;
+  var CH = ls.get('tv_ch') != null ? +ls.get('tv_ch') || 0 : SEED, TOUR = ls.get('tv_tour') != null ? +ls.get('tv_tour') || 0 : SEED, PROMOI = ls.get('tv_promo') != null ? +ls.get('tv_promo') || 0 : SEED, SEEN = {}, OBSI = ls.get('tv_obs') != null ? +ls.get('tv_obs') || 0 : SEED, OCI = 0, EI = 0, FI = 0, WI = 0;
   var TOURL = PAGES.filter(function (p) { return !/^\/(market|battle|fear-greed)\/$/.test(p[0]); }).map(function (p) { return p[0]; });
   function fresh(path) { var t = SEEN[path]; return !t || Date.now() - t > 40 * 60e3; }
   function seen(path) { SEEN[path] = Date.now(); }
@@ -1499,10 +1502,12 @@
     A.push(whaleScene()); if (n % 2 === 0) A.push(pageScene('/whales/', 'نهنگ‌ها', { dur: 40 }));
     A.push(chartScene(sym, T[2]));
     A.push(countScene());
-    /* the dollar and the gold/silver funds: a passing mention, at most once every two hours (owner 2026-12-25: «نه فقط اشاره کن»);
+    /* the dollar and the gold/silver funds: a passing mention, about once every three hours (owner 2026-12-25: «نه فقط اشاره کن»);
        otherwise that airtime goes to one more of the site's own scenes (3D, Warp and Weft, Trend Life, ODM) */
     var iranAt = +ls.get('tv_iran_at') || 0;
-    if (Date.now() - iranAt > 2 * 36e5) { ls.set('tv_iran_at', String(Date.now())); A = A.concat(showScenes(1)); A.push(iranScene()); }
+    /* by the clock too, since the server's browser may forget: only chapters that start in the first 95 minutes of each
+       three-hour block, so about one passing mention every three hours */
+    if (Date.now() - iranAt > 2 * 36e5 && (Date.now() / 6e4) % 180 < 95) { ls.set('tv_iran_at', String(Date.now())); A = A.concat(showScenes(1)); A.push(iranScene()); }
     else A = A.concat(showScenes(2));
     A = A.concat(n % 2 ? etfScenes() : flowScenes());
     A.push(talkScene());
