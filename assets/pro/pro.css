@@ -102,6 +102,7 @@ body{margin:0}
 .pm-grid[data-l="12"]{grid-template:repeat(3,1fr)/repeat(4,1fr)}
 .pm-grid[data-l="16"]{grid-template:repeat(4,1fr)/repeat(4,1fr)}
 .pm-grid.multi{position:relative}
+@media (min-width:900px){.pm-grid.multi .pm-cell{contain:layout}}      /* what changes in one chart is laid out in that chart alone */
 .pm-grid.maxed{grid-template:1fr/1fr!important;overflow:hidden!important}.pm-grid.maxed .pm-cell:not(.pm-mx){display:none}.pm-grid.maxed .pm-cell.pm-mx{grid-area:1/1!important}
 /* on a narrow screen three charts stand one big over two small, or one under the other, and the pictures in the menu show just that; more than four scroll in two columns */
 @media (max-width:759px){
