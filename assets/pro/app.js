@@ -1070,13 +1070,13 @@
       if (this._flat !== this.closeOnly()) this.makeMain();
       this.applyPrec(); this.render();
       /* older history arrived: keep the same items in view (bricks/columns are counted, not bars) */
-      if (what === 'more' && this._sr && !this.pendingRange) this.pendingRange = this._sr;      /* a range asked for a moment ago is not drawn yet: ask again rather than keep the view before it */
+      if (this._sr && !this.pendingRange) this.pendingRange = this._sr;      /* a range asked for a moment ago is not drawn yet: ask again rather than keep the view before it */
       if (what === 'more' && r && x > 0) { var dx = this.xform() ? this.disp.length - n0 : x; if (dx > 0) ts.setVisibleLogicalRange({ from: r.from + dx, to: r.to + dx }); }
       else if (!had) { this.fit(); }
       /* the same market reloaded (spot gold's live candles, a reconnect): the view stays where it was, moved along by the
          new candles when it showed the newest one; the chart library would otherwise jump to the end of the indicators'
          drawings ahead of the last candle (Eagle's cloud), leaving a phone's narrow chart empty (Omid Dabbaghchi Mokri, 2026-12-23) */
-      else if (what === 'reset' && this.disp.length) {
+      else if (what === 'reset' && this.disp.length && !this.pendingRange) {
         var nR = this.disp.length, keep = null;
         if (!r || r.to >= n0 - 2 || r.from >= nR) { var wR = r ? r.to - r.from : 120, offR = r ? Math.max(2, r.to - (n0 - 1)) : 6; keep = { from: nR - 1 + offR - wR, to: nR - 1 + offR }; }
         else keep = { from: r.from, to: r.to };
@@ -1603,6 +1603,7 @@
       var kp = this._keepV, ts1 = this.chart.timeScale(), sh = 0; this._keepV = null;
       try { if (kp.i0 != null) { var i1 = ts1.timeToIndex(kp.t0, true); if (i1 != null && isFinite(i1)) sh = i1 - kp.i0; } } catch (e) { sh = 0; }
       try { if (kp.lr) ts1.setVisibleLogicalRange({ from: kp.lr.from + sh, to: kp.lr.to + sh }); } catch (e) { }
+      if (this._sr) this.showRange(this._sr);              /* a range asked for a moment ago was not drawn yet when the view was noted down */
       /* never past the last candle: a picture that reaches beyond it (a fund whose prices end earlier) moved the chart into empty space (Omid Dabbaghchi Mokri) */
       try { var vr = ts1.getVisibleLogicalRange(), nD = this.disp.length; if (nD > 10 && vr && vr.from > nD - 10) this.fit(); } catch (e) { }
     }
