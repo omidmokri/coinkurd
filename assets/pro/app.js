@@ -1070,6 +1070,7 @@
       if (this._flat !== this.closeOnly()) this.makeMain();
       this.applyPrec(); this.render();
       /* older history arrived: keep the same items in view (bricks/columns are counted, not bars) */
+      if (what === 'more' && this._sr && !this.pendingRange) this.pendingRange = this._sr;      /* a range asked for a moment ago is not drawn yet: ask again rather than keep the view before it */
       if (what === 'more' && r && x > 0) { var dx = this.xform() ? this.disp.length - n0 : x; if (dx > 0) ts.setVisibleLogicalRange({ from: r.from + dx, to: r.to + dx }); }
       else if (!had) { this.fit(); }
       /* the same market reloaded (spot gold's live candles, a reconnect): the view stays where it was, moved along by the
@@ -1768,7 +1769,7 @@
     var sig = LANG + '#' + (de.classList.contains('pm-mob') ? 'm' : 'd') + (LEGF ? 'f' : '') + '#' + SIG.join('~');
     if (box._sig === sig) {   /* folded too: the one arrow stays put, so it can be hovered and clicked while prices tick */
       var rows = (LEGF ? [] : $$('.pm-li', box)).concat(this._plg ? $$('.pm-li', this._plg) : []);
-      if (LEGF || rows.length === VALS.length) { rows.forEach(function (r) { var e = r.querySelector('.pm-lvv'), q = VU[r.getAttribute('data-u')]; if (e && q != null && e._v !== q) { e._v = q; e.innerHTML = q; } }); this.plgPos(); return; }
+      if (LEGF || rows.length === VALS.length) { rows.forEach(function (r) { var e = r.querySelector('.pm-lvv'), q = VU[r.getAttribute('data-u')]; if (e && q != null && e._v !== q) { e._v = q; e.innerHTML = q; } }); this.plgSoon(); return; }
     }
     box._sig = sig;
     box.innerHTML = html;
@@ -1883,17 +1884,34 @@
     menu(anchor, items, at ? { cls: 'pm-tvm', at: at } : { cls: 'pm-tvm' });
   }
   /* place each pane's indicator rows at the top-left of that pane; called after a rebuild and whenever the panes move */
-  Cell.prototype.plgPos = function () {
-    var plg = this._plg; if (!plg || !this.chart) return;
-    var lw0 = 0, leg0 = $('.pm-leg', this.el); try { lw0 = this.chart.priceScale('left').width(); } catch (e) { }
-    if (leg0) { var lft = (lw0 > 0 ? lw0 + 6 : 6) + 'px'; if (leg0.style.left !== lft) leg0.style.left = lft; }   /* as on TradingView, the legend starts right of a left price scale (Omid Dabbaghchi Mokri) */
-    var ps = this.chart.panes(), cr = this.el.getBoundingClientRect(), leg = $('.pm-leg', this.el), lx = leg ? leg.offsetLeft : 6;
-    if (leg) { plg.classList.toggle('pm-lbg', leg.classList.contains('pm-lbg')); plg.style.setProperty('--pm-lbga', leg.style.getPropertyValue('--pm-lbga') || '.5'); }
-    $$('.pm-plk', plg).forEach(function (d) {
-      var pn = ps[+d.getAttribute('data-k')], he = pn && pn.getHTMLElement && pn.getHTMLElement(), r = he && he.getBoundingClientRect();
-      if (!r || r.height < 18) { d.style.display = 'none'; return; }
-      d.style.display = ''; d.style.top = Math.round(r.top - cr.top + 3) + 'px'; d.style.left = lx + 'px'; d.style.maxHeight = Math.max(18, Math.round(r.height - 6)) + 'px';
-    });
+  Cell.prototype.plgPos = function () { var w = this.plgRead(); if (w) w(); };
+  /* the numbers alone changed and the rows stand where they stood: looked at once a picture for all charts together. Asking
+     the browser for a place right after writing makes it lay out the whole page, which sixteen charts did at every move of
+     the mouse (Omid Dabbaghchi Mokri, 2026-12-26) */
+  var plgQ = [], plgRaf = 0;
+  Cell.prototype.plgSoon = function () {
+    if (plgQ.indexOf(this) < 0) plgQ.push(this);
+    if (!plgRaf) plgRaf = requestAnimationFrame(function () { plgRaf = 0; var Q = plgQ; plgQ = []; Q.map(function (c) { return cells.indexOf(c) >= 0 ? c.plgRead() : null; }).forEach(function (w) { if (w) w(); }); });
+  };
+  /* first only reads; what it answers writes */
+  Cell.prototype.plgRead = function () {
+    var plg = this._plg; if (!plg || !this.chart) return null;
+    var lw0 = 0, leg = $('.pm-leg', this.el); try { lw0 = this.chart.priceScale('left').width(); } catch (e) { }
+    var lx = lw0 > 0 ? lw0 + 6 : 6, ps = this.chart.panes(), rows = $$('.pm-plk', plg), cr = rows.length ? this.el.getBoundingClientRect() : null;
+    var at = rows.map(function (d) { var pn = ps[+d.getAttribute('data-k')], he = pn && pn.getHTMLElement && pn.getHTMLElement(); return he ? he.getBoundingClientRect() : null; });
+    function put(d, k, v) { if (d.style[k] !== v) d.style[k] = v; }
+    return function () {
+      if (leg) {
+        put(leg, 'left', lx + 'px');                       /* as on TradingView, the legend starts right of a left price scale (Omid Dabbaghchi Mokri) */
+        var bg = leg.classList.contains('pm-lbg'), ga = leg.style.getPropertyValue('--pm-lbga') || '.5';
+        if (plg.classList.contains('pm-lbg') !== bg) plg.classList.toggle('pm-lbg', bg);
+        if (plg.style.getPropertyValue('--pm-lbga') !== ga) plg.style.setProperty('--pm-lbga', ga);
+      }
+      rows.forEach(function (d, i) {
+        var r = at[i]; if (!r || r.height < 18) { put(d, 'display', 'none'); return; }
+        put(d, 'display', ''); put(d, 'top', Math.round(r.top - cr.top + 3) + 'px'); put(d, 'left', (leg ? lx : 6) + 'px'); put(d, 'maxHeight', Math.max(18, Math.round(r.height - 6)) + 'px');
+      });
+    };
   };
   Cell.prototype.liveBox = function () {
     var box = $('.pm-live', this.el); if (!box) return;
@@ -2012,6 +2030,7 @@
     var to = D[D.length - 1].t, from = sec === 'all' ? D[0].t : sec === 'ytd' ? Date.UTC(new Date().getUTCFullYear(), 0, 1) / 1000 : to - sec;
     if (from < D[0].t && sec !== 'all' && this.feed && !this.feed.full) { this.pendingRange = sec; this.feed.more(); }
     this.chart.timeScale().setVisibleRange({ from: Math.max(D[0].t, from), to: to });
+    var self = this, k = this._srN = (this._srN || 0) + 1; this._sr = sec; requestAnimationFrame(function () { requestAnimationFrame(function () { if (self._srN === k) self._sr = null; }); });
   };
   Cell.prototype.destroy = function () {
     if (this.sub) this.sub.off(); if (this._wv) { this._wv.off(); this._wv = null; } if (this.replay && P.replayStop) P.replayStop(this, true);
