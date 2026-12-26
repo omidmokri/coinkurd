@@ -538,7 +538,7 @@
         '<button type="button" class="pm-sxpill add" data-a="addf">+ <span>' + esc(T('sxFilter')) + '</span></button>' + (SC.f.length ? '<button type="button" class="pm-sxpill clr" data-a="clr">' + esc(T('sxClear')) + '</button>' : ''));
       head(); note();
     }
-    var WD = { pr: 108, prc: 100, pc: 92, pn: 96, vo: 98, nm: 88, rt: 118, rg: 118, tr: 92, ma: 108, ct: 112 };
+    var WD = { pr: 108, prc: 100, pc: 92, pn: 96, vo: 98, nm: 98, rt: 118, rg: 118, tr: 92, ma: 108, ct: 112 };
     var WX = {}; function cols() { return SC.cols[SC.tab].filter(function (k) { return !none(k); }); }
     function head() {
       var C = cols(), K = sortKey(), fw = innerWidth < 600 ? 146 : none('p24') ? 270 : 218, w = fw + 40;

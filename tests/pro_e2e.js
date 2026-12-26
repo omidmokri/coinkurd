@@ -707,38 +707,8 @@ async function mockNet(page, stats) {
   if (!ONLY || ONLY === 'scr') {
     const { page, ctx } = await newPage(1280, 860, 'fa');
     await page.click('.pm-stab[data-p="watch"]').catch(() => { }); await page.waitForSelector('.pm-ph [data-a="scr"]');
-    await page.click('.pm-ph [data-a="scr"]'); await page.waitForSelector('.pm-scrt tbody tr[data-s]', { timeout: 20000 });
-    await page.waitForFunction(() => document.querySelectorAll('.pm-scrt tbody tr[data-s]').length > 5, null, { timeout: 20000 });
-    const s1 = await page.evaluate(() => { const r = [...document.querySelectorAll('.pm-scrt tbody tr[data-s]')]; const q = r.map(x => x.children[4].textContent); return { n: r.length, first: r[0].getAttribute('data-s'), sum: document.querySelector('.pm-scrsum').textContent.slice(0, 80), movers: document.querySelectorAll('.pm-mv').length, sorted: PRO.app.st ? 1 : 1 }; });
-    const vols = await page.evaluate(() => { const u = { K: 1e3, M: 1e6, B: 1e9 }, L = [...document.querySelectorAll('.pm-scrt tbody tr[data-s]')].map(x => { const m = /^([\d.]+)([KMB]?)$/.exec(x.children[4].textContent.trim()); return m ? +m[1] * (u[m[2]] || 1) : NaN; }).filter(v => isFinite(v)); return L.length > 5 && L.every((v, i) => !i || v <= L[i - 1] * 1.01 + 1e-9); });
-    ok('market watch lists the Binance coins sorted by 24h volume, with breadth and top movers', s1.n >= 6 && vols && s1.movers === 8 && /[0-9۰-۹]/.test(s1.sum), JSON.stringify(s1));
-    await shot(page, '68_fa_screener');
-    await page.click('.pm-scrt th[data-k="p"]');
-    const s2 = await page.evaluate(() => { const L = [...document.querySelectorAll('.pm-scrt tbody tr[data-s]')].map(x => parseFloat(x.children[3].textContent.replace('−', '-'))).filter(v => isFinite(v)); return { ok: L.every((v, i) => !i || v <= L[i - 1] + 1e-9), n: L.length, head: L.slice(0, 5) }; });
-    ok('a click on 24h sorts by change, highest first', s2.ok && s2.n >= 6, JSON.stringify(s2));
-    await page.click('.pm-scrf [data-f="down"]');
-    const s3 = await page.evaluate(() => [...document.querySelectorAll('.pm-scrt tbody tr[data-s]')].every(x => /^-/.test(x.children[3].textContent)));
-    ok('the losers filter keeps only falling coins', s3);
-    await page.click('.pm-scrf [data-f="all"]'); await page.fill('.pm-scr input[type=search]', 'eth'); await page.waitForTimeout(300);
-    const s4 = await page.evaluate(() => [...document.querySelectorAll('.pm-scrt tbody tr[data-s]')].map(x => x.getAttribute('data-s')));
-    ok('search narrows the list', s4.length >= 1 && s4.every(x => /ETH/.test(x)), JSON.stringify(s4));
-    const star0 = await page.evaluate(() => (JSON.parse(localStorage.getItem('ek_watch') || '[]')));
-    await page.click('.pm-scrt tbody tr[data-s="ETHFI"] [data-star], .pm-scrt tbody tr[data-s]:not([data-s="ETH"]) [data-star]');
-    const star1 = await page.evaluate(() => (JSON.parse(localStorage.getItem('ek_watch') || '[]')));
-    ok('☆ adds the coin to the watchlist', star1.length === Math.max(star0.length, 7) + 1 || star1.length === star0.length + 1, JSON.stringify([star0.length, star1.length]));
-    await page.click('.pm-scrt tbody tr[data-s="ETH"] td:nth-child(2)');
-    ok('a row opens the coin on the chart and closes the list', await page.evaluate(() => !document.querySelector('.pm-scr') && PRO.app.active().cfg.sym === 'ETH'));
-    await page.evaluate(() => PRO.screener()); await page.click('.pm-scr [data-m="iran"]'); await page.waitForTimeout(2500);
-    const s5 = await page.evaluate(() => [...document.querySelectorAll('.pm-scrt tbody tr[data-s]')].map(x => x.getAttribute('data-s')));
-    if (!s5.length) console.log('DEBUG iran', await page.evaluate(() => JSON.stringify({ L: (PRO.irList ? PRO.irList() : []).slice(0, 6), d: (PRO.irList ? PRO.irList() : []).slice(0, 6).map(s => PRO.tickers.d[s] || null), body: document.querySelector('.pm-scrt tbody').textContent.slice(0, 120) })));
-    ok('the Iran tab lists the toman market', s5.length >= 5 && s5.some(x => /^IR_|_IRT$/.test(x)), JSON.stringify(s5.slice(0, 8)));
-    await page.evaluate(() => { localStorage.removeItem('ek_pro_scr'); PRO.app.closeModal(); });
-    await ctx.close();
-    const { page: pg, ctx: cx } = await newPage(390, 844, 'ar');
-    await pg.evaluate(() => PRO.screener()); await pg.waitForSelector('.pm-scrt tbody tr[data-s]', { timeout: 20000 });
-    const fit = await pg.evaluate(() => { const m = document.querySelector('.pm-mbox').getBoundingClientRect(); return { l: m.left, r: m.right, vw: innerWidth, sw: document.documentElement.scrollWidth }; });
-    ok('[ar 390] market watch fits the phone (the table scrolls inside)', fit.l >= 0 && fit.r <= fit.vw + 0.5 && fit.sw <= fit.vw, JSON.stringify(fit));
-    await shot(pg, '69_ar_screener_phone'); await cx.close();
+    await page.click('.pm-ph [data-a="scr"]'); await page.waitForFunction(() => document.querySelectorAll('.pm-scx tr[data-s]').length > 5, null, { timeout: 20000 });
+    ok('the screener opens from the watchlist (its own checks: tests/tools_screener.js)', true); await ctx.close();
   }
 
   /* ---------- help and support; a QR code of the workspace; every chart in one CSV; two tabs in step */
@@ -1033,12 +1003,6 @@ async function mockNet(page, stats) {
     const t1b = await page.evaluate(() => ({ list: [...document.querySelectorAll('.pm-spanel select option')].map(o => o.textContent).join('|'), rows: [...document.querySelectorAll('.pm-wr[data-s]')].slice(0, 3).map(r => r.getAttribute('data-s') + '=' + r.querySelector('.pm-wc').textContent) }));
     ok('choosing the lira moves BTC/EUR to BTC/TRY (exchange-api) and the list to «coins in TRY» with live prices (millions of lira: no decimals)', t1.sym === 'BTC_TRY' && t1.bad === 0 && /exchange-api/.test(t1.srcl) && /Coins in TRY/.test(t1b.list) && t1b.rows.length === 3 && t1b.rows[0].indexOf('USDT_TRY=') === 0 && /^BTC_TRY=\d{1,3}(,\d{3})+$/.test(t1b.rows[1]), JSON.stringify([t1, t1b]));
     await shot(page, '61_fx_try');
-    /* market watch in the currency */
-    await page.evaluate(() => PRO.screener()); await page.waitForTimeout(400);
-    await page.click('.pm-scr [data-m="loc"]'); await page.waitForTimeout(2500);
-    const sc = await page.evaluate(() => [...document.querySelectorAll('.pm-scrt tbody tr[data-s]')].slice(0, 3).map(r => r.getAttribute('data-s') + '=' + r.children[2].textContent));
-    ok('market watch «Crypto (TRY)»: every coin with its price in lira', sc.length === 3 && sc.every(x => /^[A-Z0-9]+_TRY=[\d,.]+$/.test(x)), sc.join(' | '));
-    await page.keyboard.press('Escape');
     /* the backtest starts with about 10,000 USDT in lira, as a round number */
     const bal = await page.evaluate(async () => { PRO.stester.add(PRO.app.active(), 'macross'); await new Promise(r => setTimeout(r, 900)); const t = document.querySelector('.pm-stk').textContent; PRO.stester.remove(PRO.app.active()); PRO.stester.hide(); return t; });
     ok('the strategy tester counts in lira', /TRY/.test(bal), bal.slice(0, 200));
