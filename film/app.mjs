@@ -42,11 +42,13 @@ async function press(d, name, e, o = {}) { let r = await rect(d, e, o.scroll); i
 async function type(d, e, t) { await ev(d, `(()=>{const e=${e};e.focus({preventScroll:true});})()`); await sleep(300); await send(d, 'Input.insertText', { text: t }); await sleep(700); if (/mInputShown=true/.test(sh(d, 'dumpsys input_method'))) { await ev(d, `document.activeElement&&document.activeElement.blur()`); await sleep(900); } }
 const store = d => ev(d, `JSON.parse(localStorage.getItem('ek_cashu_v1')||'null')`);
 const bal = async d => { const s = await store(d); let n = 0; for (const u in s.mints) for (const p of s.mints[u].proofs) n += +p.amount; return n; };
+const ask = d => ev(d, `Promise.race([fetch('https://testnut.cashu.space/v1/info',{cache:'no-store'}).then(r=>'answered '+r.status),new Promise(r=>setTimeout(()=>r('no answer'),6000))]).catch(e=>'failed')`);
 /* flight mode with Bluetooth left on: no Wi-Fi, no mobile data */
 const net = async (d, on) => {
   if (!on) sh(d, 'settings put global airplane_mode_radios cell,wifi,nfc,wimax; svc wifi disable; svc data disable; cmd connectivity airplane-mode enable'); else sh(d, 'cmd connectivity airplane-mode disable; svc wifi enable; svc data enable');
-  await until(() => ev(d, `navigator.onLine===${on}`), 60000, d + ' net ' + on); await sleep(on ? 3000 : 2500);
-  log(d, 'net', on, '| a real request:', await ev(d, `Promise.race([fetch('https://testnut.cashu.space/v1/info',{cache:'no-store'}).then(r=>'answered '+r.status),new Promise(r=>setTimeout(()=>r('no answer'),8000))]).catch(e=>'failed')`), '| bluetooth', sh(d, 'settings get global bluetooth_on'));
+  /* the app has no network-state permission, so navigator.onLine never changes in it: ask for a real page instead */
+  await until(async () => (await ask(d)).startsWith('answered') === on, 90000, d + ' net ' + on); await sleep(on ? 2500 : 2000);
+  log(d, 'net', on, '| a real request:', await ask(d), '| onLine', await ev(d, 'navigator.onLine'), '| bluetooth', sh(d, 'settings get global bluetooth_on'));
 };
 async function native(d, name, re, ms = 15000) { let n; await until(() => { n = dump(d).split('<node').find(x => re.test(x)); return !!n; }, ms, 'dialog ' + name); const r = nb(n); await sleep(500); await shot(d, name, { tap: r }); touch(d, r); await sleep(1500); }
 const W = '#ch-wallet ', wbtn = (t, last) => find(W + 'button', t, last);
@@ -115,15 +117,16 @@ async function main() {
   await shot('B', 'B-hello-sent'); await press('A', 'A-hello', find('.ch-msg:not(.me) .ch-who')); await press('A', 'A-menu', find('#ch-m-dm')); await giveToken('S1');
   await until(() => ev('B', `!!document.querySelector('#ch-dms .ch-dmrow')`), 60000, 'private message'); await sleep(1000); await shot('B', 'B-got-note', { tap: await rect('B', find('#ch-side-btn')) }); await side('B', null);
   await press('B', 'B-dms', find('#ch-dms .ch-dmrow'), { scroll: 'center', wait: 2500 }); await takeToken('R1');
-  await net('B', true); await until(async () => await bal('B') === 21, 90000, 'B has 21'); await sleep(2000); await rect('B', find('.ch-tok', '', true), 'center'); await shot('B', 'R1-done', { box: await rect('B', find('.ch-tok', '', true)) });
-  await press('B', '', find('#ch-pay'), { wait: 2000 }); await press('B', '', find('.ch-wtabs button', 'کیف')); await ev('B', `document.querySelector('#ch-wallet .ch-wbal').scrollIntoView({block:'center'})`); await sleep(500); await shot('B', 'B-has21', { box: await rect('B', find('.ch-wbal .ch-wtest')) }); await closeW('B');
+  await net('B', true); await sleep(1500); await shot('B', 'B-online', { box: await rect('B', find('.ch-tok', '', true)), tap: await rect('B', find('#ch-pay')) });
+  if (await bal('B') !== 21) { log('not taken by itself yet, the wallet is opened'); } await press('B', '', find('#ch-pay'), { wait: 1500 }); await until(async () => await bal('B') === 21, 90000, 'B has 21'); await sleep(2000);
+  await press('B', '', find('.ch-wtabs button', 'کیف')); await ev('B', `document.querySelector('#ch-wallet .ch-wbal').scrollIntoView({block:'center'})`); await sleep(500); await shot('B', 'B-has21', { box: await rect('B', find('.ch-wbal .ch-wtest')) }); await closeW('B'); await sleep(1200); await rect('B', find('.ch-tok', '', true), 'center'); await shot('B', 'R1-done', { box: await rect('B', find('.ch-tok', '', true)) });
   await net('A', true); await press('A', '', find('#ch-pay'), { wait: 2000 }); await press('A', 'A-check', wbtn('بررسی وضعیت'), { scroll: 'center', wait: 500 }); await until(() => ev('A', `!!(${find(W + '.ch-wrow', 'گیرنده دریافت کرد')})`), 60000, 'A sees it'); await sleep(600); await shot('A', 'A-checked', { box: await rect('A', find(W + '.ch-wrow', 'گیرنده دریافت کرد')) });
   /* the cheat: a token of 5 handed over offline, taken back by the sender first */
   await closeW('A'); await press('A', '', find('#ch-pay'), { wait: 1500 }); await make('A', 5, 'A5'); await closeW('A'); await net('A', false); await net('B', false);
   await until(async () => /۱ دستگاه/.test(await count('A')) && /۱ دستگاه/.test(await count('B')), 180000, 'in range again'); await giveToken('S2');
   await until(() => ev('B', `[...document.querySelectorAll('.ch-tok .ch-btn')].some(b=>b.textContent.includes('دریافت در کیف'))`), 60000, 'second token'); await takeToken('R2', true);
   await net('A', true); await press('A', '', find('#ch-pay'), { wait: 2000 }); await press('A', 'S2-back', wbtn('پس گرفتن'), { scroll: 'center', wait: 500 }); await until(async () => (await store('A')).hist.at(-1).k === 'back', 60000, 'taken back'); await sleep(600); await shot('A', 'S2-backed');
-  await net('B', true); await until(async () => (await store('B')).bad.length > 0, 90000, 'B sees it is spent'); await sleep(1500); await rect('B', find('.ch-tok', '', true), 'center'); await shot('B', 'R2-bad', { box: await rect('B', find('.ch-tok', '', true)) });
+  await net('B', true); await press('B', '', find('#ch-pay'), { wait: 1500 }); await until(async () => (await store('B')).bad.length > 0, 90000, 'B sees it is spent'); await closeW('B'); await sleep(1500); await rect('B', find('.ch-tok', '', true), 'center'); await shot('B', 'R2-bad', { box: await rect('B', find('.ch-tok', '', true)) });
   log('ALL DONE', 'A', await bal('A'), 'B', await bal('B'));
 }
 main().then(() => process.exit(0), async e => { log('FAILED', e.message); for (const d of 'AB') { try { await shot(d, 'ERR-' + d); } catch { } } process.exit(1); });
