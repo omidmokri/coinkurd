@@ -1003,6 +1003,20 @@
     irHidAt = 0;
   });
 
+  /* a currency pair's or the ounce's past: the site's own candles (fxoRows), the daily reference rates for a pair without
+     them. It was asked of tgju under no name, so a replay, a ratio or the seasonality of a pair never got its history
+     (Omid Dabbaghchi Mokri) */
+  function fx2Hist(I, tf, startMs, endMs) {
+    var pair = I.base + I.quote, inside = function (b) { return b.t * 1000 >= startMs && b.t * 1000 <= endMs; };
+    function ref(e) { if (I.metal || tf.sec < 86400) throw e || new Error('tf'); var RB = xrate(I.base), RQ = xrate(I.quote); return Promise.all([RB.load(), RQ.load()]).then(function () { return crossBars(RB, RQ, tf).filter(inside); }); }
+    if (FXR.indexOf(pair) < 0) return Promise.resolve().then(ref);
+    var q15 = tf.sec < 3600 && tf.sec % 900 === 0 && !tf.dec, base = q15 ? '15m' : tf.sec >= 86400 ? '1d' : '1h', sec = q15 ? 900 : base === '1d' ? 86400 : 3600;
+    if (!q15 && (tf.sec < 3600 || (tf.sec < 86400 && tf.sec % 3600))) return Promise.reject(new Error('tf'));
+    /* counted back from the end asked for; one week more, for the days a market is closed */
+    var end = Math.floor(endMs / 1000) + 1, need = Math.max(1, Math.ceil((end - Math.max(startMs / 1000, 0) + 604800) / sec));
+    return fxoRows(pair, base, need, end).then(function (S) { if (!S.rows.length) throw new Error('empty'); return fxoBars(S.rows, tf, sec).filter(inside); }).catch(ref);
+  }
+
   /* history for a replay that starts before what is loaded */
   var histUsdt = P.history;
   P.history = function (sym, tfId, startMs, endMs) {
@@ -1012,6 +1026,7 @@
     if (I.kind === 'fxr') { var X = P.fx.rate(I.quote); return X.load().then(function () { return rateBars(X, tf).filter(function (b) { return b.t * 1000 >= startMs && b.t * 1000 <= endMs; }); }); }
     if (I.kind === 'fut') return futHist(I, tfId, startMs, endMs);
     if (I.kind === 'gm') { if (tf.sec < (I.grp === 'crypto' ? 3600 : 86400) || (tf.sec < 86400 && tf.sec % 3600)) return Promise.reject(new Error('tf')); return gmFile(I.base).then(function (r) { var f = function (x) { return x.t * 1000 >= startMs && x.t * 1000 <= endMs; }; return gmBars({ b: r.b.filter(f), hb: r.hb.filter(f) }, tf); }); }
+    if (I.kind === 'fx2') return fx2Hist(I, tf, startMs, endMs);
     var nr = tgRes(tf); if (!nr) return Promise.reject(new Error('tf'));
     return tgHist(I.grade, nr[1]).then(function (j) {
       var base = []; for (var i = 0; i < j.t.length; i++) if (j.c[i] > 0 && j.t[i] * 1000 >= startMs && j.t[i] * 1000 <= endMs) base.push({ t: j.t[i], o: j.o[i] / I.div, h: j.h[i] / I.div, l: j.l[i] / I.div, c: j.c[i] / I.div, v: 0 });

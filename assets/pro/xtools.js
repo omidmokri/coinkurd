@@ -1,33 +1,17 @@
-/* entekhab.net — /market/: four more tools (the "Tools" button of the top bar).
+/* entekhab.net — /market/: more tools (the "Tools" button of the top bar).
      1. Derivatives desk   funding, open interest and long/short ratios of a perpetual contract, from Binance Futures'
                            public market data, read in the visitor's own browser. Read-only: no account, no order.
      2. Market heatmap     every coin of the site's market map (data/mm.json) as a tile: size by market value or
                            volume, colour by the change over the chosen period. A tile opens that coin's chart.
-     3. Ratio and spread   one chart made of two symbols: RT_<A>__<B> is A ÷ B, SP_<A>__<B> is A − B, candle by
-                           candle on the candles both have (open with open, high with high, low with low, close with
-                           close, as TradingView does; the high and low are widened to hold the open and the close).
-     4. Seasonality        what each month and each weekday did in the past, from the symbol's own daily candles.
-   Nothing is predicted and nothing is filled in: a figure that cannot be read says so. The maths of 3 and 4 is in
-   P.xcalc (pure; tests/test_pro_xtools.js). */
+   Nothing is predicted and nothing is filled in: a figure that cannot be read says so. The maths is in P.xcalc (pure;
+   tests/test_pro_xtools.js). The ratio chart is in ratio.js.
+   Author: Omid Dabbaghchi Mokri */
 (function () {
   'use strict';
   var P = window.PRO = window.PRO || {}, d = document;
-  var X = P.xcalc = {};
+  var X = P.xcalc = P.xcalc || {};
 
   /* ================================================================ maths (pure) */
-  /* two candle lists -> one, on the times both have. op '/' or '-' */
-  X.combine = function (A, B, op) {
-    var out = [], i = 0, j = 0;
-    function f(a, b) { return op === '-' ? a - b : b ? a / b : NaN; }
-    while (i < A.length && j < B.length) {
-      var a = A[i], b = B[j];
-      if (a.t < b.t) { i++; continue; } if (b.t < a.t) { j++; continue; }
-      var o = f(a.o, b.o), c = f(a.c, b.c), h = f(a.h, b.h), l = f(a.l, b.l);
-      if (isFinite(o) && isFinite(c) && isFinite(h) && isFinite(l)) out.push({ t: a.t, o: o, h: Math.max(o, c, h, l), l: Math.min(o, c, h, l), c: c, v: 0 });
-      i++; j++;
-    }
-    return out;
-  };
   /* daily candles -> month table. years: {y: [12 returns in % or null]}, and for each month the average, the median,
      how often it rose and how many years it has. A month counts only when its first and last trading days are both in
      the data (the first month of a listing and the month still running are left out). */
@@ -100,123 +84,6 @@
   function sgn(v, dp) { return (v >= 0 ? '+' : '') + v.toFixed(dp == null ? 2 : dp) + '%'; }
   function iso(t, time) { try { var x = new Date(t * 1000).toISOString(); return time ? x.slice(5, 16).replace('T', ' ') : x.slice(0, 10); } catch (e) { return ''; } }
   function el(tag, cls, txt) { var e = d.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-
-  /* ================================================================ 3. ratio and spread symbols */
-  var RRE = /^(RT|SP)_([A-Z0-9]{1,12}(?:_[A-Z0-9]{1,12})?)__([A-Z0-9]{1,12}(?:_[A-Z0-9]{1,12})?)$/;
-  function legs(sym) {
-    var m = RRE.exec(String(sym || '')); if (!m || m[2] === m[3]) return null;
-    var a = inst0(m[2]), b = inst0(m[3]); if (!a || !b || RRE.test(m[2]) || RRE.test(m[3])) return null;
-    return { op: m[1] === 'RT' ? '/' : '-', a: m[2], b: m[3], A: a, B: b };
-  }
-  function sh(x) { var I = inst0(x); return I && I.kind === 'usdt' ? I.base : pair0(x, true); }
-  var inst0 = P.inst, pair0 = P.pair, prec0 = P.precFor, feed0 = P.feed, hist0 = P.history, first0 = P.firstBars, watch0 = P.tickers.watch;
-  P.inst = function (sym) {
-    if (!RRE.test(String(sym || ''))) return inst0(sym);
-    var L = legs(sym); if (!L) return null;
-    return { sym: sym, kind: 'ratio', base: L.a, quote: L.b, op: L.op, unit: (L.op === '/' ? '÷ ' : '− ') + sh(L.b), logo: L.A.logo, coin: null, src: 'entekhab', minSec: Math.max(L.A.minSec || 1, L.B.minSec || 1) };
-  };
-  P.pair = function (sym, short) { var L = RRE.test(String(sym || '')) ? legs(sym) : null; return L ? sh(L.a) + (L.op === '/' ? ' ÷ ' : ' − ') + sh(L.b) : pair0(sym, short); };
-  P.precFor = function (sym, p) { if (!RRE.test(String(sym || ''))) return prec0(sym, p); p = Math.abs(p); return p >= 1000 ? 2 : p >= 1 ? 4 : p >= 0.01 ? 6 : 8; };
-  P.isRatio = function (sym) { return RRE.test(String(sym || '')); };
-  P.ratioSym = function (a, b, op) { var s = (op === '-' ? 'SP_' : 'RT_') + a + '__' + b; return P.inst(s) ? s : null; };
-
-  var RF = {};
-  function RFeed(sym, tf) {
-    this.sym = sym; this.tf = tf; this.key = sym + '|' + tf.id; this.L = legs(sym); this.bars = []; this.subs = []; this.refs = 0;
-    this.state = 'load'; this.src = 'ratio'; this.at = null; this.err = null; this.full = false; this.busy = false; this.dead = false;
-  }
-  RFeed.prototype.tell = function (what, x) { var s = this; this.subs.slice().forEach(function (f) { try { f(what, s, x); } catch (e) { if (window.console) console.error(e); } }); };
-  RFeed.prototype.start = function () {
-    var self = this, L = this.L;
-    function on(what, F, x) {
-      if (self.dead) return;
-      var a = self.sa && self.sa.feed, b = self.sb && self.sb.feed; if (!a || !b) return;
-      if (what === 'state') {
-        if (a.state === 'error' || b.state === 'error') { self.state = 'error'; self.err = (a.state === 'error' ? a : b).err || 'nodata'; }
-        else self.state = a.state === 'live' && b.state === 'live' ? 'live' : a.state === 'snap' || b.state === 'snap' ? 'snap' : a.state === 'load' || b.state === 'load' ? (self.bars.length ? self.state : 'load') : 'poll';
-        self.tell('state'); return;
-      }
-      if (!a.bars.length || !b.bars.length) return;
-      if (what === 'tick' && self.bars.length) {
-        var la = a.bars[a.bars.length - 1], lb = b.bars[b.bars.length - 1], last = self.bars[self.bars.length - 1];
-        if (la.t === lb.t && la.t >= last.t) {
-          var nb = X.combine([la], [lb], L.op)[0]; if (!nb) return;
-          var isNew = nb.t > last.t; if (isNew) self.bars.push(nb); else self.bars[self.bars.length - 1] = nb;
-          self.at = Date.now(); self.tell('tick', { bar: nb, isNew: isNew, closed: false }); return;
-        }
-        if (la.t !== lb.t) return;                                      /* one leg has opened a candle the other has not yet */
-      }
-      var before = self.bars.length;
-      self.bars = X.combine(a.bars, b.bars, L.op); self.at = Date.now(); self.full = !!(a.full && b.full);
-      if (self.bars.length && self.state === 'load') on('state');
-      self.tell(what === 'more' ? 'more' : 'reset', self.bars.length - before);
-    }
-    this.sa = P.feed(L.a, this.tf.id, on); this.sb = P.feed(L.b, this.tf.id, on);
-    if (!this.sa || !this.sb) { this.state = 'error'; this.err = 'tf'; this.tell('state'); }
-  };
-  RFeed.prototype.more = function () {
-    var a = this.sa && this.sa.feed, b = this.sb && this.sb.feed, self = this;
-    if (this.busy || !a || !b || !a.bars.length || !b.bars.length) return Promise.resolve(false);
-    this.busy = true;
-    /* the leg whose history starts later is the one that limits the chart: ask it (or both when they start together) */
-    var ta = a.bars[0].t, tb = b.bars[0].t, ask = ta > tb ? [a] : tb > ta ? [b] : [a, b];
-    return Promise.all(ask.map(function (F) { return F.more ? F.more() : false; })).then(function (r) { self.busy = false; return r.some(Boolean); }, function () { self.busy = false; return false; });
-  };
-  RFeed.prototype.catchup = function () { };
-  RFeed.prototype.stop = function () { this.dead = true; if (this.sa) this.sa.off(); if (this.sb) this.sb.off(); delete RF[this.key]; };
-  P.feed = function (sym, tfId, fn, ex) {
-    if (!RRE.test(String(sym || ''))) return feed0(sym, tfId, fn, ex);
-    var tf = P.parseTF(tfId); if (!tf || !legs(sym)) return null;
-    var key = sym + '|' + tf.id, F = RF[key];
-    if (!F) { F = RF[key] = new RFeed(sym, tf); F.start(); }
-    clearTimeout(F.killT); F.subs.push(fn); F.refs++;
-    if (F.bars.length) setTimeout(function () { if (F.subs.indexOf(fn) >= 0) fn('reset', F); }, 0);
-    return { feed: F, off: function () { var i = F.subs.indexOf(fn); if (i < 0) return; F.subs.splice(i, 1); if (--F.refs <= 0) F.killT = setTimeout(function () { if (F.refs <= 0) F.stop(); }, 20000); } };
-  };
-  function both(fn, sym, args) { var L = legs(sym); if (!L) return Promise.reject(new Error('sym')); return Promise.all([fn.apply(P, [L.a].concat(args)), fn.apply(P, [L.b].concat(args))]).then(function (r) { return X.combine(r[0], r[1], L.op); }); }
-  P.history = function (sym, tfId, s, e) { return RRE.test(String(sym || '')) ? both(P.history, sym, [tfId, s, e]) : hist0(sym, tfId, s, e); };
-  P.firstBars = function (sym, tfId) { return RRE.test(String(sym || '')) ? both(P.history, sym, [tfId, 0, Date.now()]).then(function (b) { return b.slice(0, 1000); }) : first0(sym, tfId); };
-  P.tickers.watch = function (syms) { watch0((syms || []).filter(function (s) { return !RRE.test(s); })); };
-
-  /* the dialog: two symbols and the operation */
-  function ratioDialog() {
-    var a0 = A.active().cfg.sym, L0 = legs(a0), M = null, pick = { a: L0 ? L0.a : a0, b: L0 ? L0.b : (a0 === 'ETH' ? 'BTC' : 'ETH') }, op = L0 ? L0.op : '/';
-    var box = h('<div class="pm-xr"><p class="pm-note"></p><div class="pm-xrg"><div class="pm-xrf" data-k="a"><label></label><input class="pm-in" type="search" autocomplete="off" spellcheck="false" dir="ltr"><div class="pm-xrl" role="listbox"></div></div>' +
-      '<div class="pm-xrop" role="group"><button type="button" class="pm-chip" data-op="/">÷</button><button type="button" class="pm-chip" data-op="-">−</button></div>' +
-      '<div class="pm-xrf" data-k="b"><label></label><input class="pm-in" type="search" autocomplete="off" spellcheck="false" dir="ltr"><div class="pm-xrl" role="listbox"></div></div></div>' +
-      '<div class="pm-xrp"></div><div class="pm-row"><button type="button" class="pm-btn pri" data-go></button></div></div>');
-    $('.pm-note', box).textContent = T('xt_rNote'); $('[data-go]', box).textContent = T('xt_rGo');
-    $('[data-k=a] label', box).textContent = T('xt_rA'); $('[data-k=b] label', box).textContent = T('xt_rB');
-    function names(x) { var I = inst0(x); return I && I.name ? [I.name.fa, I.name.ckb, I.name.ar, I.name.en].join(' ').toLowerCase() : ''; }
-    function all() { return !M ? [] : [].concat(M.usdt || [], M.perp || [], M.dom || [], M.gm || [], M.fx2 || [], M.ir || []); }
-    function paint() {
-      $$('[data-op]', box).forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-op') === op); });
-      var s = P.ratioSym(pick.a, pick.b, op), pv = $('.pm-xrp', box);
-      pv.textContent = s ? P.pair(s) : T('xt_rBad'); pv.classList.toggle('bad', !s); $('[data-go]', box).disabled = !s;
-    }
-    $$('.pm-xrf', box).forEach(function (f) {
-      var k = f.getAttribute('data-k'), inp = $('input', f), list = $('.pm-xrl', f);
-      inp.value = sh(pick[k]);
-      function draw() {
-        var raw = inp.value.trim(), s = raw.toUpperCase().replace(/[^A-Z0-9]/g, ''), low = raw.toLowerCase();
-        var r = all().filter(function (x) { return (s && x.indexOf(s) >= 0) || (low && names(x).indexOf(low) >= 0) || (low && pair0(x).toLowerCase().indexOf(low) >= 0); });
-        r.sort(function (p, q) { return (p === s ? 0 : p.indexOf(s) === 0 ? 1 : 2) - (q === s ? 0 : q.indexOf(s) === 0 ? 1 : 2); });
-        list.textContent = '';
-        r.slice(0, 8).forEach(function (x) {
-          var b = el('button', 'pm-ssi'); b.type = 'button'; b.setAttribute('role', 'option');
-          var im = el('img'); im.src = P.logo(x); im.alt = ''; im.width = 20; im.height = 20; im.loading = 'lazy'; b.appendChild(im); b.appendChild(el('b', null, pair0(x)));
-          b.onclick = function () { pick[k] = x; inp.value = sh(x); list.textContent = ''; paint(); };
-          list.appendChild(b);
-        });
-      }
-      inp.oninput = draw; inp.onfocus = function () { inp.select(); };
-    });
-    $$('[data-op]', box).forEach(function (b) { b.onclick = function () { op = b.getAttribute('data-op'); paint(); }; });
-    $('[data-go]', box).onclick = function () { var s = P.ratioSym(pick.a, pick.b, op); if (!s) return; A.closeModal(); A.applySym(s); };
-    A.modal(T('xt_ratio'), box, { nofocus: true });
-    (P.markets ? P.markets() : Promise.resolve({})).then(function (m) { M = m; }, function () { M = {}; });
-    paint();
-  }
 
   /* ================================================================ small canvas charts */
   function css(n, dflt) { try { return getComputedStyle($('#pro') || d.body).getPropertyValue(n).trim() || dflt; } catch (e) { return dflt; } }
@@ -414,14 +281,15 @@
 
   /* ================================================================ the door */
   function door(f) { return function () { if (boot()) f(); }; }
-  P.xtools = { deriv: door(deriv), heat: door(heat), ratio: door(ratioDialog), season: door(season) };
+  P.xtools = P.xtools || {}; P.xtools.deriv = door(deriv); P.xtools.heat = door(heat); P.xtools.season = door(season);
+  function tool(k) { return function () { if (P.xtools[k]) P.xtools[k](); }; }              /* each lives in a file of its own: ratio.js */
   P.xtMenu = function (anchor) {
     if (!boot()) return;
     /* owner 2026-12-14: backtest, portfolio and screener moved here from the top bar; the script editor and alerts too */
     var press = function (id) { return function () { var b = d.getElementById(id); if (b) setTimeout(function () { b.click(); }, 0); }; };
     A.menu(anchor, [{ label: T('testerShort'), icon: 'bt', act: press('pm-bt') }, { label: T('pfShort'), icon: 'wallet', act: press('pm-pf') }, { label: T('screenerBtn'), icon: 'scan', act: press('pm-scr') },
       { label: T('scriptShort'), icon: 'code', act: press('pm-code') }, { label: T('alert'), icon: 'bell', act: press('pm-alert') }, { sep: 1 },
-      { label: T('xt_deriv'), icon: 'deriv', act: deriv }, { label: T('xt_heat'), icon: 'grid', act: heat }, { label: T('xt_ratio'), icon: 'ratio', act: ratioDialog }, { label: T('xt_season'), icon: 'cal', act: season },
+      { label: T('xt_deriv'), icon: 'deriv', act: deriv }, { label: T('xt_heat'), icon: 'grid', act: heat }, { label: T('xt_ratio'), icon: 'ratio', act: tool('ratio') }, { label: T('xt_season'), icon: 'cal', act: season },
       /* owner 2026-12-13: the timeframe matrix and the risk centre live in Tools */
       { sep: 1 }, { label: T('mtfTitle'), icon: 'matrix', act: function () { if (P.mtf) P.mtf(); } }, { label: T('rcTitle'), icon: 'shield', act: function () { if (P.riskCentre) P.riskCentre(); } },
       /* owner 2026-12-14: the keyboard shortcuts, each one changeable (keys.js) */

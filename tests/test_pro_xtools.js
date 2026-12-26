@@ -3,7 +3,7 @@
 'use strict';
 const path = require('path'), fs = require('fs');
 global.window = { PRO: {} }; global.document = {};
-new Function('window', 'document', fs.readFileSync(path.join(__dirname, '..', 'assets', 'pro', 'xtools.js'), 'utf8'))(global.window, global.document);
+['xtools.js', 'ratio.js'].forEach(f => new Function('window', 'document', fs.readFileSync(path.join(__dirname, '..', 'assets', 'pro', f), 'utf8'))(global.window, global.document));
 const X = global.window.PRO.xcalc; let n = 0, fails = 0;
 const ok = (c, m) => { n++; if (!c) { fails++; console.log('FAIL', m); } }, near = (a, b, e) => Math.abs(a - b) < (e || 1e-9);
 const D = (y, m, d) => Date.UTC(y, m - 1, d) / 1000;
