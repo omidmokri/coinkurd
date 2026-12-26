@@ -38,7 +38,7 @@ const touch = (d, r) => sh(d, `input tap ${Math.round(r[0] + r[2] / 2)} ${Math.r
 /* a touch inside the page: a short one, because on a slow emulator 'input tap' turns into a long press */
 const tapIn = async (d, r) => { const o = origin(d), k = await ev(d, 'devicePixelRatio'); await send(d, 'Input.synthesizeTapGesture', { x: (r[0] + r[2] / 2 - o[0]) / k, y: (r[1] + r[3] / 2 - o[1]) / k, duration: 40, tapCount: 1, gestureSourceType: 'touch' }); };
 /* keep the screen with the place marked, then press it */
-async function press(d, name, e, o = {}) { let r = await rect(d, e, o.scroll); if (r) { const w = origin(d); if (r[1] < w[1] + 170 && !/ch-side-btn|ch-x/.test(e) || r[1] + r[3] > w[1] + w[3] - 40 || r[1] < w[1]) r = await rect(d, e, 'center'); } if (!r) { await shot(d, 'ERR-' + name); throw new Error('not found: ' + name); } if (name) await shot(d, name, { tap: r }); await tapIn(d, r); await sleep(o.wait || 1200); return r; }
+async function press(d, name, e, o = {}) { let r = await rect(d, e, o.scroll); if (r) { const w = origin(d); if (r[1] < w[1] + 170 && !/ch-side-btn|ch-x/.test(e) || r[1] + r[3] > w[1] + w[3] - 40 || r[1] < w[1]) r = await rect(d, e, 'center'); } if (!r) { await shot(d, 'ERR-' + name); throw new Error('not found: ' + name); } if (name) await shot(d, name, { tap: r }); const g = tapIn(d, r); if (o.dialog) g.catch(() => { }); else await g; await sleep(o.wait || 1200); return r; }
 async function type(d, e, t) { await ev(d, `(()=>{const e=${e};e.focus({preventScroll:true});})()`); await sleep(300); await send(d, 'Input.insertText', { text: t }); await sleep(700); if (/mInputShown=true/.test(sh(d, 'dumpsys input_method'))) { await ev(d, `document.activeElement&&document.activeElement.blur()`); await sleep(900); } }
 const store = d => ev(d, `JSON.parse(localStorage.getItem('ek_cashu_v1')||'null')`);
 const bal = async d => { const s = await store(d); let n = 0; for (const u in s.mints) for (const p of s.mints[u].proofs) n += +p.amount; return n; };
@@ -92,7 +92,7 @@ async function giveToken(pre) {                       /* A, in the private talk 
   await ev('A', `document.getElementById('ch-list').scrollTop=1e6`); await sleep(600); await shot('A', pre + '-sent', { box: await rect('A', find('.ch-msg.me', '', true)), ok: await rect('A', find('.ch-okn', '', true)) });
 }
 async function takeToken(pre, known) {
-  await press('B', pre + '-card', find('.ch-tok .ch-btn', 'دریافت در کیف', true), { scroll: 'center', wait: 1500 });
+  await press('B', pre + '-card', find('.ch-tok .ch-btn', 'دریافت در کیف', true), { scroll: 'center', wait: 1500, dialog: !known });
   if (!known) await native('B', pre + '-ask', /android:id\/button1"/);
   await until(async () => (await store('B')).pend.length > 0, 60000, 'kept'); await sleep(1500); await rect('B', find('.ch-tok', '', true), 'center'); await shot('B', pre + '-kept', { box: await rect('B', find('.ch-tok', '', true)) });
 }
