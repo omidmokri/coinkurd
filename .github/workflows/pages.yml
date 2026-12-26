@@ -27,9 +27,18 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -r requirements.txt
+      # the copies the full release keeps (update.yml): without them this run compressed all 400 pictures again, 90 to 110 seconds of
+      # every light release (Omid Dabbaghchi Mokri, 2026-12-26). Read only: the full release is the one that writes them
+      - name: WebP copies of earlier runs
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/entekhab-webp
+          key: webp1-${{ hashFiles('data/deepimg/*.jpg', 'data/analysis/*.jpg', 'assets/ic3d/*.png', 'assets/coin-*.png') }}
+          restore-keys: webp1-
       - name: Make the WebP copies of new pictures
         continue-on-error: true
-        run: python -I scripts/webp.py
+        run: WEBP_CACHE="$HOME/.cache/entekhab-webp" python -I scripts/webp.py
       - name: The last price of every market the site keeps, for the lists of /market/ (Omid Dabbaghchi Mokri)
         continue-on-error: true
         run: python scripts/last_prices.py
