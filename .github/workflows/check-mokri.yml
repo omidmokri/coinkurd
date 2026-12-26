@@ -1,0 +1,33 @@
+name: check-mokri
+# Kurdistani Mokri Strategy on the live /market/ in headless Chrome; pictures go to the side branch shots-mokri. Publishes nothing. (Omid Dabbaghchi Mokri)
+on:
+  push:
+    branches: ["check-mokri"]
+permissions:
+  contents: write
+concurrency:
+  group: check-mokri
+  cancel-in-progress: true
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            assets/pro
+            tests
+            .github
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-audit --no-fund playwright@1.63.0
+      - run: |
+          export PW=/tmp/pw/node_modules/playwright; mkdir -p /tmp/o; [ -f tests/mk_local ] && export LOCAL=1
+          if [ -f tests/mk_scenes ]; then for q in $(cat tests/mk_scenes); do s=${q%:*}; t=${q#*:}; curl -sS -m 60 -o /tmp/o/sc_${s}_$t.json -w "$s $t %{http_code} %{size_download}\n" "https://77-216-236-152.sslip.io/v1/scene/kurdistani-mokri-strategy?s=$s&tf=$t" & done; wait; fi 2>&1 | tee /tmp/o/scenes.txt
+          if [ -f tests/mk_harvest ]; then node tests/mk_en.mjs /tmp/o 2>&1 | tee -a /tmp/o/scenes.txt; fi
+          sh tests/mk_list.sh > /tmp/list; [ -s /tmp/list ] || exit 0
+          xargs -d '\n' -P 4 -I{} sh -c 'x="$1"; timeout 170 node tests/mk_live.mjs /tmp/o "${x%%|*}" "${x#*|}"' _ {} < /tmp/list 2>&1 | tee /tmp/o/log.txt
+      - run: |
+          cd /tmp/o && git init -q; git checkout -q -b w; git add -A; git -c user.name="market-check" -c user.email="actions@users.noreply.github.com" commit -q -m "mokri check"; git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/shots-mokri
