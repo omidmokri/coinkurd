@@ -1,7 +1,7 @@
 // Lighthouse on the live pages, one line of figures per run and what costs the most. Author: Omid Dabbaghchi Mokri
 // node tests/audit/lh.mjs <shard> <shards>
 import { execFileSync } from 'child_process'; import fs from 'fs';
-const S = +process.argv[2] || 0, N = +process.argv[3] || 1, B = process.env.BASE || 'https://entekhab.net', P = fs.readFileSync(new URL('./pages.txt', import.meta.url), 'utf8').split('\n').filter(x => x && x[0] !== '#');
+const S = +process.argv[2] || 0, N = +process.argv[3] || 1, B = process.env.BASE || 'https://entekhab.net', P = fs.readFileSync(new URL(process.env.PAGESFILE || './pages.txt', import.meta.url), 'utf8').split('\n').filter(x => x && x[0] !== '#');
 const runs = []; for (const p of P) for (const f of (process.env.FORMS || 'mobile,desktop').split(',')) runs.push([p, f]);
 for (const [i, [p, f]] of runs.entries()) {
   if (i % N !== S) continue; let j;
