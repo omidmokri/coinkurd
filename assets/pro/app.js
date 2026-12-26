@@ -1923,7 +1923,10 @@
     this.plusMove(p);
     var prog = cells.length > 1 && (p && p.time != null && p.point ? crossSrc !== this : crossBy !== this);      /* the line was put here by another chart */
     if (!p || p.time == null || !p.point) { this.legendLast(); if (this.legInds) this.legendInds(); emit('xbar', { cell: this, i: -1 }); this.tip(null); if (!prog) syncCross(this, null); return; }
-    if (prog) return;                                  /* reported again after a new price: this chart only shows another one's line */
+    if (prog) {                                        /* reported again after a new price: this chart only shows another one's line, and its row stays on that candle */
+      var xa = this._xAt; if (xa != null && this.disp[xa]) { this.legendLast(this.disp[xa], this.disp[xa - 1]); this.legendInds(xa); }
+      return;
+    }
     this._xAt = null;
     var D = this.disp, t = p.time, i = -1, lo = 0, hi = D.length - 1;
     while (lo <= hi) { var m = (lo + hi) >> 1; if (D[m].t === t) { i = m; break; } if (D[m].t < t) lo = m + 1; else hi = m - 1; }
