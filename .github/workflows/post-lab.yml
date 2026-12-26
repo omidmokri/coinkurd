@@ -1,27 +1,27 @@
 name: post-lab
-# Pictures and numbers of the site's own tools for the sample posts, in headless Chrome; everything goes to the side branch post-shots. Publishes nothing. (Omid Dabbaghchi Mokri)
-on:
-  push:
-    branches: ["post-lab"]
-permissions:
-  contents: write
-concurrency:
-  group: post-lab
-  cancel-in-progress: true
+on: { push: { branches: [post-lab] } }
+permissions: { contents: write }
 jobs:
-  shots:
+  facts:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
-    strategy:
-      fail-fast: false
-      matrix:
-        k: [a, b, c, d]
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: social }
-      - uses: actions/setup-node@v4
-        with: { node-version: "22" }
-      - run: mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-audit --no-fund playwright@1.63.0
-      - run: mkdir -p /tmp/o && PW=/tmp/pw/node_modules/playwright timeout 1500 node social/lab.mjs /tmp/o ${{ matrix.k }} 2>&1 | tee /tmp/o/${{ matrix.k }}.txt
+        with: { ref: main, fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
       - run: |
-          cd /tmp/o && for i in 1 2 3 4 5 6; do rm -rf .git; git init -q; git checkout -q -b w; git add -A; git -c user.name="market-check" -c user.email="actions@users.noreply.github.com" commit -q -m "tool pictures ${{ matrix.k }}"; git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/post-shots-${{ matrix.k }} && break; sleep 5; done
+          pip install -q requests pillow arabic-reshaper python-bidi 2>&1 | tail -1
+          mkdir -p /tmp/o && git show origin/main:requirements.txt >/dev/null 2>&1; pip install -q -r requirements.txt 2>&1 | tail -1 || true
+          cat > /tmp/facts.py <<'P'
+          # Author: Omid Dabbaghchi Mokri. Writes down the report's checked figures. Posts nothing.
+          import sys, json; sys.path.insert(0, 'scripts')
+          from datetime import datetime, timezone
+          import album as A
+          f = A.gather(datetime.now(timezone.utc), 'e'); tx = A.write(f, use_ai=False)
+          json.dump({'f': f, 'tx': tx}, open('/tmp/o/facts.json', 'w'), default=str, ensure_ascii=False)
+          P
+          python /tmp/facts.py > /tmp/o/log.txt 2>&1 || true; tail -20 /tmp/o/log.txt
+          python scripts/album.py --render /tmp/o/old --slot e --no-ai >> /tmp/o/log.txt 2>&1 || true
+          cd /tmp/o && git init -q && git checkout -q -b x && git add -A && git -c user.name="Omid Dabbaghchi Mokri" -c user.email=omidmokri@users.noreply.github.com commit -qm facts
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" x:post-shots-facts
