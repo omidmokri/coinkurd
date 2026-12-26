@@ -30,7 +30,7 @@
     lib: 'import is not available here: put the library’s functions into the script itself', nodecl: 'The script needs one indicator() or strategy() line', nodraw: 'The script draws nothing: it needs at least one plot(), plotshape(), line, label, box, table or strategy order',
     recur: 'A function cannot call itself', big: 'The script is too big to run', plots: 'Too many plots: a script can have {0}', loop: 'A loop takes too long (over 500 ms on one bar)', slow: 'The script takes too long to run (over {0} seconds)',
     idx: 'Index {0} is out of bounds, the size is {1}', arrmax: 'An array cannot hold more than 100,000 values', nahist: 'The history index cannot be negative or na', naobj: 'The object is na, “{0}” cannot be read', field: 'No field named “{0}”', notobj: '“{0}” cannot be used on this value',
-    len: '{0}: the length must be 1 or more', user: '{0}', sym: 'The market “{0}” is not available here', tf: 'The timeframe “{0}” is not valid', unsup: '“{0}” is not available here yet', step: 'The step of the loop cannot be 0',
+    len: '{0}: the length must be 1 or more', user: '{0}', sym: 'The market “{0}” is not available here', tf: 'The timeframe “{0}” is not valid', unsup: '“{0}” is not available here yet', every: '{0} runs only on some candles here, so it counts only those. Work it out on a line of its own, outside the “if”, and use the result', step: 'The step of the loop cannot be 0',
     matdim: 'The sizes of the matrices do not match', brk: '“{0}” can only be used inside a loop', ret: 'The number of names does not match the number of values', inp: 'input: the default value is missing', opt: 'input: the default value is not in the list of options', mem: 'The script needs too much memory', funds: 'Not enough money for some orders: they were skipped, as the strategy’s equity did not cover them', intern: 'The script could not be run: {0}'
   };
   class PineError extends Error { constructor(code, node, a) { super(fill(ERR[code] || code, a)); this.code = code; this.args = a || []; this.line = node && node.l || 0; this.col = node && node.c || 0; this.pine = 1; } }
@@ -436,7 +436,8 @@
       for (let i = 0; i < e.length; i++) { a[i] = e[i] ? comp(e[i], S) : given[i]; ex[i] = e[i]; }
       for (const k in n.nm) { const j = sig.indexOf(k); if (j < 0) { if (IGN[k]) continue; fail('arg', n.nm[k].nmAt || n, full + '()', k); } a[j] = comp(n.nm[k], S); ex[j] = n.nm[k]; }
       for (let i = 0; i < d.req; i++) if (!a[i]) fail('miss', n, full + '()', sig[i]);
-      return quietly(full, a, d.mk(X, a, n, ex, S, sig));
+      const g = quietly(full, a, d.mk(X, a, n, ex, S, sig)); if (X.quiet || full.slice(0, 3) !== 'ta.' || full === 'ta.tr' || full === 'ta.pivot_point_levels') return g;
+      const c = { nm: full, n, k: 0, at: -1 }; X.runs.push(c); return () => { if (c.at !== X.i) { c.at = X.i; c.k++; } return g(); };      /* how many candles it was asked on: see notEvery() */
     }
 
     /* ---- structures */
@@ -1190,7 +1191,7 @@
     X.now = up ? up.now : o.clock || (typeof performance !== 'undefined' ? () => performance.now() : Date.now); X.TC = b.tc || closes(X); b.tc = X.TC;
     X.pal = { blue: '#2962ffff', green: '#4caf50ff', red: '#ff5252ff' }; X.quiet = !!up; X.reg = !up; X.sub = !!up; X.lvl = 0; X.steps = up ? up.steps : 0; X.barAt = 0; X.end = up ? up.end : X.now() + (o.ms || RUN_MS); X.brk = 0; X.defs = []; X.inN = 0; X.inId = new Map(); X.ins = []; X.out = []; X.al = []; X.D = { t: '', st: '', ov: 0 }; X.cap = null; X.inT = 0; X.tst = false; X.top = 0; X.bk = null;
     X.max = { line: 50, label: 50, box: 50, polyline: 50, table: 50, linefill: 500 }; X.live = {}; X.first = {}; X.dr = {}; X.made = 0; Object.keys(X.max).forEach(k => { X.dr[k] = []; X.live[k] = 0; X.first[k] = 0; });
-    X.logs = up ? up.logs : []; X.warns = up ? up.warns : []; X.warn = (c, nd, ...a) => { if (X.warns.length < 20 && !X.warns.some(w => w.code === c && w.args[0] === a[0])) X.warns.push({ code: c, args: a, line: nd && nd.l || 0, col: nd && nd.c || 0, text: fill(ERR[c] || c, a) }); }; X.log = (k, s) => { if (X.logs.length < 500) X.logs.push({ k, s: String(s).slice(0, 2000), t: X.T[X.i] }); };
+    X.runs = []; X.logs = up ? up.logs : []; X.warns = up ? up.warns : []; X.warn = (c, nd, ...a) => { if (X.warns.length < 20 && !X.warns.some(w => w.code === c && w.args[0] === a[0])) X.warns.push({ code: c, args: a, line: nd && nd.l || 0, col: nd && nd.c || 0, text: fill(ERR[c] || c, a) }); }; X.log = (k, s) => { if (X.logs.length < 500) X.logs.push({ k, s: String(s).slice(0, 2000), t: X.T[X.i] }); };
     X.needs = up ? up.needs : new Map(); X.me = { bars: b, sy: X.sy, open: X.open }; X.self = up ? up.self : X.me; X.selfK = up ? up.selfK : X.sy.tickerid + '|' + X.tf; const D = o.data || {}; X.data = (s, tf) => { const ha = /^HA\|/.test(s), k = s.replace(/^HA\|/, '') + '|' + tf; let d = k === X.selfK ? X.self : own(D, k) ? D[k] : undefined; if (d && ha) d = d.ha || (d.ha = Object.assign({}, d, { bars: heikin(d.bars) })); return d; };
     return X;
   }
@@ -1203,6 +1204,9 @@
   }
   function declOk(X) { if (!X.decl) fail('nodecl', { l: 1, c: 1 }); if (X.decl === 'indicator' && !X.out.length && !X.al.length) { const u = usesOf(X.prog.body, new Set()); if (!['line', 'label', 'box', 'table', 'polyline', 'linefill', 'alert', 'log'].some(k => u.has(k))) fail('nodraw', X.declAt); } }
   const LS = s => String(s || 'solid').replace(/^style_/, ''), SZ = s => typeof s === 'number' ? s : String(s || 'normal'), col = c => isCol(c) ? c : null;
+  /* a function that looks back, asked only on some candles (inside an if, or behind and / or in version 6), counts only those
+     candles: TradingView works it out the same way and warns of it, so this does too */
+  function notEvery(X) { X.runs.forEach(c => { if (c.k && c.k < X.n - 1) X.warn('every', c.n, c.nm + '()'); }); }
   function run(src, o) {
     const t0 = Date.now(); let X = null;
     const bad = e => { if (!e || !e.pine) { const m = e && /call stack/i.test(e.message) ? 'big' : 'intern'; e = new PineError(m, null, [e && e.message || String(e)]); } return { ok: false, errors: [{ code: e.code, args: (e.args || []).map(q => String(q).slice(0, 300)), line: e.line, col: e.col, text: e.message, bar: X && X.started ? X.i : -1 }], warns: X ? X.warns : [], logs: X ? X.logs : [], needs: X ? [...X.needs.values()] : [], ms: Date.now() - t0 }; };
@@ -1216,7 +1220,7 @@
         if (i === 0 && X.needs.size) return { ok: true, needs: [...X.needs.values()], ms: Date.now() - t0 };
       }
       if (X.needs.size) return { ok: true, needs: [...X.needs.values()], ms: Date.now() - t0 };
-      const sc = scene(X); return { ok: true, kind: X.decl, scene: sc, strat: X.bk ? report(X) : null, alerts: X.al.map(a => ({ t: a.t, v: a.v })), inputs: sc.in, warns: X.warns, logs: X.logs, needs: [], ms: Date.now() - t0 };
+      notEvery(X); const sc = scene(X); return { ok: true, kind: X.decl, scene: sc, strat: X.bk ? report(X) : null, alerts: X.al.map(a => ({ t: a.t, v: a.v })), inputs: sc.in, warns: X.warns, logs: X.logs, needs: [], ms: Date.now() - t0 };
     } catch (e) { return bad(e); }
   }
   /* only look for mistakes: the script is read, put together and run on a few made-up candles by the page's own choice of bars */

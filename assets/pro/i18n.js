@@ -1120,7 +1120,7 @@ Object.assign(S.ar, {"odFixHint": "أرني كيف أصلحه", "odFixT": "ما 
     px_recur: 'A function cannot call itself', px_big: 'The script is too big to run', px_plots: 'Too many plots: a script can have {0}', px_loop: 'A loop takes too long (over 500 ms on one bar)',
     px_slow: 'The script takes too long to run (over {0} seconds), so it was stopped', px_idx: 'Index {0} is out of bounds, the size is {1}', px_arrmax: 'An array cannot hold more than 100,000 values',
     px_nahist: 'The history index cannot be negative or na', px_naobj: 'The object is na, “{0}” cannot be read', px_field: 'No field named “{0}”', px_notobj: '“{0}” cannot be used on this value',
-    px_len: '{0}: the length must be 1 or more', px_user: '{0}', px_sym: 'The market “{0}” is not available here', px_tf: 'The timeframe “{0}” is not valid', px_unsup: '“{0}” is not available here yet',
+    px_len: '{0}: the length must be 1 or more', px_user: '{0}', px_sym: 'The market “{0}” is not available here', px_tf: 'The timeframe “{0}” is not valid', px_unsup: '“{0}” is not available here yet', px_every: '{0} runs only on some candles here, so it counts only those. Work it out on a line of its own, outside the “if”, and use the result',
     px_step: 'The step of the loop cannot be 0', px_matdim: 'The sizes of the matrices do not match', px_brk: '“{0}” can only be used inside a loop', px_ret: 'The number of names does not match the number of values',
     px_inp: 'input: the default value is missing', px_opt: 'input: the default value is not in the list of options', px_mem: 'The script needs too much memory',
     px_funds: 'Not enough money for some orders: they were skipped, as the strategy’s equity did not cover them', px_intern: 'The script could not be run: {0}', px_load: 'The script engine could not be loaded. Reload the page.'
@@ -1149,7 +1149,7 @@ Object.assign(S.ar, {"odFixHint": "أرني كيف أصلحه", "odFixT": "ما 
     px_plots: 'تعداد plotها زیاد است: هر اسکریپت تا {0} تا', px_loop: 'یک حلقه خیلی طول می‌کشد (بیش از ۵۰۰ میلی‌ثانیه روی یک کندل)', px_slow: 'اجرای اسکریپت خیلی طول کشید (بیش از {0} ثانیه) و متوقف شد',
     px_idx: 'شمارهٔ {0} بیرون از محدوده است؛ اندازه {1} است', px_arrmax: 'یک آرایه بیشتر از ۱۰۰٬۰۰۰ مقدار جا ندارد', px_nahist: 'شمارهٔ داخل [ ] نمی‌تواند منفی یا na باشد', px_naobj: 'این شیء na است و «{0}» از آن خوانده نمی‌شود',
     px_field: 'فیلدی به نام «{0}» وجود ندارد', px_notobj: '«{0}» روی این مقدار کار نمی‌کند', px_len: '{0}: طول باید ۱ یا بیشتر باشد', px_user: '{0}', px_sym: 'بازار «{0}» اینجا موجود نیست', px_tf: 'تایم‌فریم «{0}» درست نیست',
-    px_unsup: '«{0}» هنوز اینجا کار نمی‌کند', px_step: 'گام حلقه نمی‌تواند صفر باشد', px_matdim: 'اندازهٔ ماتریس‌ها با هم جور نیست', px_brk: '«{0}» فقط داخل حلقه کار می‌کند', px_ret: 'تعداد نام‌ها با تعداد مقدارها برابر نیست',
+    px_unsup: '«{0}» هنوز اینجا کار نمی‌کند', px_every: '{0} اینجا فقط روی بعضی کندل‌ها اجرا می‌شود، پس فقط همان‌ها را می‌شمارد. آن را در خطی جدا و بیرون از «if» حساب کنید و نتیجه را به کار ببرید', px_step: 'گام حلقه نمی‌تواند صفر باشد', px_matdim: 'اندازهٔ ماتریس‌ها با هم جور نیست', px_brk: '«{0}» فقط داخل حلقه کار می‌کند', px_ret: 'تعداد نام‌ها با تعداد مقدارها برابر نیست',
     px_inp: 'input: مقدار پیش‌فرض داده نشده است', px_opt: 'input: مقدار پیش‌فرض در فهرست گزینه‌ها نیست', px_mem: 'اسکریپت حافظهٔ زیادی می‌خواهد', px_funds: 'سرمایهٔ استراتژی برای بعضی سفارش‌ها کافی نبود و انجام نشدند',
     px_intern: 'اسکریپت اجرا نشد: {0}', px_load: 'موتور اسکریپت بارگذاری نشد. صفحه را تازه کنید.'
   });
@@ -1177,7 +1177,7 @@ Object.assign(S.ar, {"odFixHint": "أرني كيف أصلحه", "odFixT": "ما 
     px_plots: 'ژمارەی plot زۆرە: هەر سکریپتێک تا {0}', px_loop: 'لووپێک زۆر دەخایەنێت (زیاتر لە ٥٠٠ میلی‌چرکە لەسەر یەک کەندڵ)', px_slow: 'کارکردنی سکریپتەکە زۆری خایاند (زیاتر لە {0} چرکە) و ڕاگیرا',
     px_idx: 'ژمارەی {0} لە دەرەوەی سنوورە؛ قەبارە {1} ە', px_arrmax: 'یەک ئەڕەی زیاتر لە ١٠٠٬٠٠٠ نرخ هەڵناگرێت', px_nahist: 'ژمارەی ناو [ ] ناتوانێت نەرێنی یان na بێت', px_naobj: 'ئەم شتە na یە و «{0}» ی لێ ناخوێندرێتەوە',
     px_field: 'خانەیەک بە ناوی «{0}» نییە', px_notobj: '«{0}» لەسەر ئەم نرخە کار ناکات', px_len: '{0}: درێژی دەبێت ١ یان زیاتر بێت', px_user: '{0}', px_sym: 'بازاڕی «{0}» لێرە نییە', px_tf: 'تایم‌فرەیمی «{0}» دروست نییە',
-    px_unsup: '«{0}» هێشتا لێرە کار ناکات', px_step: 'هەنگاوی لووپ ناتوانێت سفر بێت', px_matdim: 'قەبارەی ماتریکسەکان لەگەڵ یەک ناگونجێن', px_brk: '«{0}» تەنها لەناو لووپدا کار دەکات',
+    px_unsup: '«{0}» هێشتا لێرە کار ناکات', px_every: '{0} لێرە تەنها لەسەر هەندێک کەندڵ کار دەکات، بۆیە تەنها ئەوانە دەژمێرێت. لە دێڕێکی جیا و لە دەرەوەی «if» حسابی بکە و ئەنجامەکەی بەکاربهێنە', px_step: 'هەنگاوی لووپ ناتوانێت سفر بێت', px_matdim: 'قەبارەی ماتریکسەکان لەگەڵ یەک ناگونجێن', px_brk: '«{0}» تەنها لەناو لووپدا کار دەکات',
     px_ret: 'ژمارەی ناوەکان لەگەڵ ژمارەی نرخەکان یەکسان نییە', px_inp: 'input: نرخی سەرەتایی نەدراوە', px_opt: 'input: نرخی سەرەتایی لە لیستی هەڵبژاردنەکاندا نییە', px_mem: 'سکریپتەکە بیرگەیەکی زۆری دەوێت',
     px_funds: 'سەرمایەی ستراتیژییەکە بۆ هەندێک داواکاری بەس نەبوو و جێبەجێ نەکران', px_intern: 'سکریپتەکە کاری نەکرد: {0}', px_load: 'بزوێنەری سکریپت بار نەبوو. پەڕەکە نوێ بکەوە.'
   });
@@ -1203,7 +1203,7 @@ Object.assign(S.ar, {"odFixHint": "أرني كيف أصلحه", "odFixT": "ما 
     px_plots: 'عدد plot كبير: لكل سكربت حتى {0}', px_loop: 'حلقة تستغرق وقتاً طويلاً (أكثر من 500 مللي ثانية على شمعة واحدة)', px_slow: 'استغرق تشغيل السكربت وقتاً طويلاً (أكثر من {0} ثانية) فتوقف',
     px_idx: 'الرقم {0} خارج الحدود؛ الحجم {1}', px_arrmax: 'لا تتسع المصفوفة لأكثر من 100,000 قيمة', px_nahist: 'لا يمكن أن يكون الرقم داخل [ ] سالباً أو na', px_naobj: 'هذا الكائن na ولا يمكن قراءة «{0}» منه',
     px_field: 'لا يوجد حقل باسم «{0}»', px_notobj: 'لا يمكن استخدام «{0}» على هذه القيمة', px_len: '{0}: يجب أن يكون الطول 1 أو أكثر', px_user: '{0}', px_sym: 'السوق «{0}» غير متاح هنا', px_tf: 'الإطار الزمني «{0}» غير صحيح',
-    px_unsup: '«{0}» غير متاح هنا بعد', px_step: 'لا يمكن أن تكون خطوة الحلقة صفراً', px_matdim: 'أحجام المصفوفات غير متطابقة', px_brk: '«{0}» يعمل داخل حلقة فقط', px_ret: 'عدد الأسماء لا يساوي عدد القيم',
+    px_unsup: '«{0}» غير متاح هنا بعد', px_every: 'تعمل {0} هنا على بعض الشموع فقط، لذلك تحسب تلك الشموع وحدها. احسبها في سطر مستقل خارج «if» ثم استخدم النتيجة', px_step: 'لا يمكن أن تكون خطوة الحلقة صفراً', px_matdim: 'أحجام المصفوفات غير متطابقة', px_brk: '«{0}» يعمل داخل حلقة فقط', px_ret: 'عدد الأسماء لا يساوي عدد القيم',
     px_inp: 'input: القيمة الافتراضية ناقصة', px_opt: 'input: القيمة الافتراضية ليست في قائمة الخيارات', px_mem: 'يحتاج السكربت إلى ذاكرة كبيرة', px_funds: 'رأس مال الاستراتيجية لم يكفِ لبعض الأوامر فلم تُنفّذ',
     px_intern: 'لم يعمل السكربت: {0}', px_load: 'تعذّر تحميل محرك السكربت. أعد تحميل الصفحة.'
   });
