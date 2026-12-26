@@ -1107,6 +1107,7 @@
     var n = this.disp.length; if (!n) return;
     var w = this.box.clientWidth || 600, show = Math.max(40, Math.min(n, Math.round(w / 7)));
     this.chart.timeScale().setVisibleLogicalRange({ from: n - show, to: n + 6 });
+    var self = this, k = this._fpN = (this._fpN || 0) + 1; this._fp = 1; requestAnimationFrame(function () { requestAnimationFrame(function () { if (self._fpN === k) self._fp = 0; }); });
     this.guardScale();
   };
   /* last resort: if the price scale puts the newest candle on the very edge of the pane, nothing is visible -- go back to auto */
@@ -1415,8 +1416,10 @@
   };
   Cell.prototype.buildInds = function () {
     /* owner 2026-12-15: turning an indicator on or off rebuilds them all; the candles stay put (the same bars in view, the panes at the heights they had) */
+    /* also when one of them changed its shape by itself (a picture or a script that came in later): without the old lines that
+       reach ahead of the last candle the library moves the whole chart back by as many candles (Omid Dabbaghchi Mokri) */
     var keep = null;
-    if (this.indSig && this.bars.length) try {
+    if ((this.indSig || Object.keys(this.series).length) && this.bars.length) try {
       var ts0 = this.chart.timeScale(), ps0 = this.chart.panes(), m0 = this.paneMap(), D0 = this.disp;
       keep = { lr: ts0.getVisibleLogicalRange(), t0: D0.length ? D0[0].t : null, i0: null, sf: { main: ps0[0].getStretchFactor() } };
       try { if (keep.t0 != null) keep.i0 = ts0.timeToIndex(keep.t0, true); } catch (e) { }
@@ -1607,7 +1610,7 @@
       var kp = this._keepV, ts1 = this.chart.timeScale(), sh = 0; this._keepV = null;
       try { if (kp.i0 != null) { var i1 = ts1.timeToIndex(kp.t0, true); if (i1 != null && isFinite(i1)) sh = i1 - kp.i0; } } catch (e) { sh = 0; }
       try { if (kp.lr) ts1.setVisibleLogicalRange({ from: kp.lr.from + sh, to: kp.lr.to + sh }); } catch (e) { }
-      if (this._sr) this.showRange(this._sr);              /* a range asked for a moment ago was not drawn yet when the view was noted down */
+      if (this._sr) this.showRange(this._sr); else if (this._fp) this.fit();      /* a range or a first view asked for a moment ago was not drawn yet when the view was noted down */
       /* never past the last candle: a picture that reaches beyond it (a fund whose prices end earlier) moved the chart into empty space (Omid Dabbaghchi Mokri) */
       try { var vr = ts1.getVisibleLogicalRange(), nD = this.disp.length; if (nD > 10 && vr && vr.from > nD - 10) this.fit(); } catch (e) { }
     }

@@ -127,6 +127,23 @@ const SHAPE = { '1': [1, 1], '2v': [2, 1], '2h': [1, 2], '3v': [3, 1], '3': [2, 
     await page.click('#pm-lay'); await shut(page); await ctx.close();
   });
 
+  /* ---- the first view: a script of the visitor's own comes in later than the candles, beside an indicator drawn ahead of the last one */
+  await part('view', async () => {
+    const { page, ctx } = await open({}); await lay(page, '3');
+    await page.evaluate(() => {
+      localStorage.setItem('ek_pro_scripts', JSON.stringify([{ id: 'us_view0001', name: 'My script', src: 'indicator("My script")\nplot(close)' }]));
+      const s = JSON.parse(localStorage.getItem('ek_pro')), I = PRO.ind; s.charts[0].inds = [{ id: 'ichi', p: I.params('ichi', {}), u: 'vw1' }, { id: 'us_view0001', p: {}, u: 'vw2' }]; window.__s = JSON.stringify(s);
+      addEventListener('pagehide', () => localStorage.setItem('ek_pro', window.__s));
+    });
+    await page.reload({ waitUntil: 'domcontentloaded' }); await page.waitForFunction(() => window.PRO && PRO.app && PRO.app.cells().length); await full(page); await page.waitForTimeout(6000);
+    const at = () => page.evaluate(() => PRO.app.cells().map(c => { const v = c.chart.timeScale().getVisibleLogicalRange(); return [c.cfg.inds.map(x => x.id).join('+'), c.disp.length, Math.round(v.from), Math.round(v.to)]; }));
+    const a = await at(); ok('every chart opens on its last candle, with what is drawn ahead of it and a script that comes in late', /us_view0001/.test(a[0][0]) && a.every(x => x[3] - x[1] > 0 && x[3] - x[1] < 40), a);
+    await page.evaluate(() => { const c = PRO.app.cells()[0], n = c.disp.length; c.chart.timeScale().setVisibleLogicalRange({ from: n - 300, to: n - 180 }); }); await page.waitForTimeout(400); const b = await at();
+    await page.evaluate(() => { const c = PRO.app.cells()[0]; c.indSig = ''; c.renderInds(true); }); await page.waitForTimeout(600); const d = await at();
+    ok('an indicator that is drawn anew leaves the candles where they were', Math.abs(b[0][2] - d[0][2]) <= 1 && Math.abs(b[0][3] - d[0][3]) <= 1, [b[0], d[0]]);
+    await ctx.close();
+  });
+
   /* ---- symbol */
   await part('sym', async () => {
     const { page, ctx } = await open({}); await lay(page, '3'); await sync(page, {}); const S = async () => (await see(page)).c.map(c => c.sym).join();
